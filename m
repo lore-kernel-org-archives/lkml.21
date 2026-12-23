@@ -1,67 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798030836;
-	b=Flw5X/TkFmUUoMX5abvTTiLEoNBdChbv159CLaFPypiXg3NApS/yk5VZtBlvGqtGQ2B4
-	 us503Y3qA2bxhbAq5g5bxAGM1GNISmzVBrBLpXi0ivVL4F0ZQPu2BAEoVnBDpsHSMCilG
-	 Wa8pfyqzptlfsT9e5rc7qiBpe2nNj8NIOLBXL127yxxPxLapmt4vHaKQm+y29U4W8c8/x
-	 kFAXQpt0fbhSXO1z04iAGXtyv7NX55+bcoR9hkuGAet+Y2pdGtqC4zke/MoHCnwoJYHOY
-	 McDQoU+dYoFeXk0L9Ehli62cepsC8FZuU0st+iSfLEHqd64OM5UqWC0yA5q7hBJT4lw==
+	t=1798030895;
+	b=hIifk2FCAsuU4iBbYTHzD3Zt/OTh8MaNEgMCgdacPaZJ0oH1OrUUiK+u6YoF3Tcfwao7
+	 Jpb0zrxq/AigMKsso/MMXYrBzO5XGZKYDsMio8itJ1Tj9w5cjML3WnMaOxt5++9k6xiva
+	 rIYVAjPWYnJiCH/ddnKN5Zfh893svTScDELgoST2Ow9MM1DipuQlds+zwU4SNpR34JZRm
+	 dd0uaZhozjzCjgqdhKX8YqMeNVgdyWbYQyQ6nHDCLvkJFT/oV2UkEZsS1K7+zt8wdgI8E
+	 oK7uQbsudA+6wvMS3IXwFl5jc8XiXE9HHnlGn8ZZykNYEVg3oQaNN0L98zYJmvgChJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798030836;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=CTutHBLAQ6mPJvJW2W+ii1wUANB6ClSbwx7HUaf1g2U=;
-	b=v7NEst4qPPWL+9UiAxPeY6rCnKHirL+OYnnt1T4kY4MNGWBx2qnrU2XSEB5LhNzuKNRJ
-	 h10SLssC7o6OHk5cZVY6/I4IELTaDOGBM04KHXKBdVG47bfMhhPKjIGEDgPs6JQ/wdTcM
-	 LC+fSQSxvsiBAVSO7JXsFUL3UccLk7Idqxo4vsy8ksbXet91nSA6SUc7dETHNve6HwJj2
-	 hy7mz3/I4xwEID+uiq3mtcZefiD4he+osqGWw1DOPHsfcmkx0RJN9a8Onphci6dens/Y4
-	 3RQXYyORCX0bCQTJyFiyYzkQqakzRWTibuaaP33kky3wAameQXl1HF6T/taQwoPZwrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798030895;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=KsDhx65yxg2yDTqYlvQ0kEM9g8I6xEw16crboBxS4P0=;
+	b=C/IsuxlWj88/PHoywinf5KWXcDIlRQwVfNuKG34CAMOjS924mD4LcUlClMSUg75ul9gM
+	 TYk91A/A3Rb97qeW1bgdd0v0bIFoW14AJ01PQOnXzSSo6luhp+kUOQ/o9WD8IB8vOT7+L
+	 DxzBQW5DgBkZqmokmR5zxHdwnBcFBM1nJLitkn+dSejoIaPfn5HyqohZFOK/mc+JkFxAA
+	 JycpE/RSYpCB3AGGS1RJVUW5GechHEo2cSb6gYfsBr22MvhmMiMCe7XLyd4cpUDCBYeFK
+	 bZ3WEjUlUhXPBxdYH0czxC9xxKIpyv7xxoTTUuR82InO1B3TWlV3dOnNR7HXx6oZdaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YCj1qc3e;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=YV5T54pE;
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D17FC606A333;
-	Wed, 23 Dec 2026 13:00:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFB93606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 13:01:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFB93606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YCj1qc3e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01E981F000E8;
-	Wed, 23 Dec 2026 13:00:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798030836;
-	bh=CTutHBLAQ6mPJvJW2W+ii1wUANB6ClSbwx7HUaf1g2U=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YCj1qc3eT548ggQseIeETdkbMxi2lJFQoLa7Z2xwvjEC0dZVJijCDQ39ayIMJnPJf
-	 YEH7DUuyH8h1y+o6BvFhWkxN3XFGLCzXhitkzDDqxNktel+F5QU6v8Z8iI88kw+PL2
-	 qeP1s+aML2FLrkOfkevCy4qUqNqXozkrD76LF5hMnANln5wRq3havqJ5zHfdWFt1IY
-	 btpt63ppFDVBNE1eQ2c2iIYZvxV7OQzRk9pakUhrPOCrjWVrUFrg4bDVoggoNyOtkE
-	 xv+0tyz6s9tIRtcVht1vI+5kAX+n0KsFeIty+P0WmjuLV/CrUJbvYd9sk18admqm5O
-	 c4SBHZjrjQllg==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Peng Fan <peng.fan@nxp.com>,
-	Pengfei Li <pengfei.li_1@nxp.com>,
-	linux-pm@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v4 5/5] thermal/drivers/imx91: Return -EAGAIN when disabled in imx91_tmu_get_temp()
-Date: Wed, 23 Dec 2026 12:58:30 +0000
-Message-ID: <20261223125922.157209-6-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-In-Reply-To: <20261223125922.157209-1-lee@kernel.org>
-References: <20261223125922.157209-1-lee@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=YV5T54pE
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c566b9e2899so297317066b.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 05:01:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1798030893; x=1798635693; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=KsDhx65yxg2yDTqYlvQ0kEM9g8I6xEw16crboBxS4P0=;
+        b=YV5T54pEPQCBDMOwYLNwbx8n5WQHCkRDiZY9/9XTEZFgXgZL0Ctlqe8QqFP1jJ4ciN
+         r23acGuYUjJ5qdusFrbN4pOVETgriivM7e3ETsPSmhItCRevGRBHknfvEk4AB7XX2EPf
+         yR+654BxBZTp1kFAvNCfmb+SQpiOAnylwYQqcfat5yvH00WR+w/99eHiY6qn+GbFeO7u
+         ovlD8rjfgV9WIA4K7+EmGuXE6rLyghkMPmgusNJ+DyHDYIUbu6UOjM3ZFmdRXnJHtCbG
+         is2WI6fuXUWIX8SNu7TmK4bPbQwGNi50rJrAGP/hOECeDXx/kWx4lYB6FT5Eo+1P8IzI
+         4K3w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798030893; x=1798635693;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KsDhx65yxg2yDTqYlvQ0kEM9g8I6xEw16crboBxS4P0=;
+        b=QrCjYbSFEb5KsuHONms9GBPd99dh1wJb9qPkT0fPeegbrMNJnLuzVJFxace0/gMl5s
+         lLRMhvSlnwS3Q/3AYj7ABzLZ61U/EKmve5F8LV4HhTpf2iBuqw8DcpYskiwCcznjpVCO
+         balGFJ+/P3NBkPJm2MujwuaUnO44BxK6yK+yJpMa9sMlxjwhq+pyn2MNPsQqCUhCHLWo
+         86sveo7EsHSdmYpHYkE/wCz6EATsDBW2TZHJ+ds1DZXXJsfzXeMyY54jehEzK6SV7mNe
+         bjOEKkvv1ANv5lYurjsEa8DSrjE3QMPo+dG45R3yWkE9NCkSOTQL9HSE9CW23AVE9H6u
+         mCHQ==
+X-Forwarded-Encrypted: i=1; AL+hErEK96+dMsTwLwAWmMVSDVvBPInDHF13fuK8gTeuVCCs+CCYMkKs/w3Be0+BaPs+DkYL8JQCqJypk5MW8j8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHpYfx0Uh11X2G8fe7uch8o7whTWLHD2HwHk32KUXeNozRfGU92
+	TiB6Rmd8fAt5wfDwSZrmtiZspUTibTUtjowfGh4d0yQqCPF/K/kscQvkFkMHO5kiGA==
+X-Gm-Gg: AZFdTZcWEimk9zUcwOR1MPPbsMmPGTVI0Ea+NJoU5HuxFrUXQAUEX32sXqH/6I/Qgee
+	WCyO8UKTHTHEydjT6SrtsVct5d392p3zT5NXILkWssnlRc9S0UoweYwXlWKHG71C8ZAMdl1Yv51
+	Fjo5vIFKy/Qn5kvxUisztL+GM8WN1Q5jPywY9rAJpoFr1c2Zb/EsBg4NHvpNXYKoQCJe0nfNtXo
+	0qXCe6M5RcBTyuc1qD/v31ggA+Y5MF2g+tuem0NFcCrmhVCX1RoQGUAmyu7jCD579NGLw1Rj/zc
+	nbRu+1idC0dMaWuflSglSHWZcCP1Erc1ZsA7lb9ZzQ3dVGNv5vbeGbONZwfErbnWumNi8/7HCGX
+	eeDv/K6QDQ/UCczaqX+J9o2QnCg0njHy55ymyv711v5qaF+Fmon8eol3F2kIngp4OuHbngjJivs
+	FmizBYctXtVqWQ0Lfcf98iLXo/2TqWlK7RueuXHIg8vwF7gKC4N0hGk7a/WSvwPc8h+W9vxnuPq
+	Hd4ZjzGAaMm1VmrWmSmbCzBS70su0FHTy80B7Sm+vnDXFs3BO1FpptREUWYbD4qJe6mCubfMiJM
+	rGQaQY7FyTU+nUZrG4tWpOaIWmYlg5gkH23vzxI4qoIUedrJZ+0cILEtaZMMwMhrFqUFe/02qM4
+	qdiETOWRU/rOWpw54C19EWsEjLy9tyZJaK2k3pHpBT9gkQ91AYQCk+PPnD2T99+Y5cU/+36er5H
+	QsX16EzQeE6o6YMbL0Wl+vrNbEoeYjuCOPOa6cRXI1tvREjaqukkTGXlQZTmUDNrphEli80B/3m
+	7TTxztg6J/GXVtt83tZZmCOj5e+vjOAV5rMxy//9HTkkKMgCCPbbKqya+NA2WuWzM1ugYtCXYjH
+	Uu4EVzqqG/Ka20IhTUKaNCQSTWFxvou/Ww==
+X-Received: by 2002:a17:907:8690:b0:c3f:84aa:af0d with SMTP id a640c23a62f3a-c59ea818b89mr402068966b.18.1798030893253;
+        Wed, 23 Dec 2026 05:01:33 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5cc84csm325443666b.27.2026.12.23.05.01.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 05:01:32 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: varadarajan.narayanan@oss.qualcomm.com
+Cc: andersson@kernel.org,
+	konradybcio@kernel.org,
+	mathieu.poirier@linaro.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	manikanta.mylavarapu@oss.qualcomm.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-remoteproc@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	vignesh.viswanathan@oss.qualcomm.com,
+	gokul.sriram.p@oss.qualcomm.com,
+	george.moussalem@outlook.com,
+	dmitry.baryshkov@oss.qualcomm.com
+Subject: Re: [PATCH v14 3/9] remoteproc: qcom: add hexagon based WCSS secure PIL driver
+Date: Wed, 23 Dec 2026 14:01:31 +0100
+Message-ID: <20261223130131.314891-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20260803-rproc-v14-3-a1f87b0b0ad2@oss.qualcomm.com>
+References: <20260803-rproc-v14-0-a1f87b0b0ad2@oss.qualcomm.com> <20260803-rproc-v14-3-a1f87b0b0ad2@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,89 +115,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When the thermal zone is disabled via imx91_tmu_change_mode(), the TMU
-is stopped and its runtime PM reference is dropped, allowing
-imx91_tmu_runtime_suspend() to gate tmu->clk.  Subsequent temperature
-reads via thermal_zone_get_temp() (which does not check tz->mode) then
-access IMX91_TMU_DATA0 while clocks are gated, risking an imprecise
-external abort or stale data.  The same stale read can occur during the
-brief registration window before thermal_of_zone_register() enables the
-zone.
+On Mon, Aug 03, 2026 at 04:16:09PM +0530, Varadarajan Narayanan wrote:
+> +	if (!segment->io_ptr)
+> +		segment->io_ptr = ioremap_wc(segment->da, segment->size);
+[ ... ]
+> +	if (offset + size <= segment->size) {
+> +		memcpy_fromio(dest, segment->io_ptr + offset, size);
+> +	} else {
+> +		iounmap(segment->io_ptr);
+> +		segment->io_ptr = NULL;
+> +	}
 
-Track the current thermal device mode in struct imx91_tmu (initialised
-to THERMAL_DEVICE_DISABLED in imx91_tmu_probe() and updated in
-imx91_tmu_change_mode()) and return -EAGAIN from imx91_tmu_get_temp()
-whenever the zone is not enabled.  Because change_mode() and get_temp()
-are serialised under the thermal zone lock and imx91_tmu_change_mode()
-already holds a runtime PM reference while enabled, no additional
-runtime PM calls are needed in imx91_tmu_get_temp().
+The remoteproc core never asks for more than the segment holds, so the
+else branch does not run and every dump leaks one mapping per segment.
+When ioremap_wc() fails, dest goes into the dump unwritten. Mapping
+each chunk on its own fixes both, and io_ptr can go away:
 
-Fixes: c411d8bf0699 ("thermal/drivers/imx91: Add support for i.MX91 thermal monitoring unit")
-Closes: https://sashiko.dev/#/bug/linux-366503cb-0dfd-43b0-9c97-f75af5382e66
-Cc: stable@vger.kernel.org
-Suggested-by: Frank Li <Frank.Li@nxp.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+	void __iomem *ptr = ioremap_wc(segment->da + offset, size);
 
-v3 => v4:
- - Collect Reviewed-by tag from Frank Li
- - Rebase onto latest linux-next
+	if (!ptr) {
+		memset(dest, 0xff, size);
+		return;
+	}
+	memcpy_fromio(dest, ptr, size);
+	iounmap(ptr);
 
-v2 => v3:
- - Drop redundant runtime PM calls from imx91_tmu_get_temp() per Frank
-   Li, add Suggested-by, and describe disabled-zone clock gating
-   accurately in the commit message
- - Rebase onto latest linux-next
+> +	const struct wcss_data *desc = of_device_get_match_data(&pdev->dev);
 
-v1 => v2:
- - Track tmu->mode and return -EAGAIN from imx91_tmu_get_temp() when the
-   thermal zone is disabled
+This is NULL for a device bound through driver_override whose node has
+a firmware-name but none of the compatibles, and desc->ss_name then
+oopses. Returning -EINVAL for !desc avoids that.
 
- drivers/thermal/imx91_thermal.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+> +	ret = devm_rproc_add(&pdev->dev, rproc);
+[ ... ]
+> +	qcom_remove_ssr_subdev(rproc, &wcss->ssr_subdev);
+> +	qcom_remove_glink_subdev(rproc, &wcss->glink_subdev);
 
-diff --git a/drivers/thermal/imx91_thermal.c b/drivers/thermal/imx91_thermal.c
-index 081e9f812886..b5d3d5850a1d 100644
---- a/drivers/thermal/imx91_thermal.c
-+++ b/drivers/thermal/imx91_thermal.c
-@@ -78,6 +78,7 @@ struct imx91_tmu {
- 	struct clk *clk;
- 	struct device *dev;
- 	struct thermal_zone_device *tzd;
-+	enum thermal_device_mode mode;
- };
- 
- static void imx91_tmu_start(struct imx91_tmu *tmu, bool start)
-@@ -111,6 +112,9 @@ static int imx91_tmu_get_temp(struct thermal_zone_device *tz, int *temp)
- 	struct imx91_tmu *tmu = thermal_zone_device_priv(tz);
- 	s16 data;
- 
-+	if (tmu->mode != THERMAL_DEVICE_ENABLED)
-+		return -EAGAIN;
-+
- 	/* DATA0 is 16bit signed number */
- 	data = readw_relaxed(tmu->base + IMX91_TMU_DATA0);
- 	*temp = imx91_tmu_to_mcelsius(data);
-@@ -222,6 +226,8 @@ static int imx91_tmu_change_mode(struct thermal_zone_device *tz, enum thermal_de
- 		pm_runtime_put(tmu->dev);
- 	}
- 
-+	tmu->mode = mode;
-+
- 	return 0;
- }
- 
-@@ -244,6 +250,7 @@ static int imx91_tmu_probe(struct platform_device *pdev)
- 		return -ENOMEM;
- 
- 	tmu->dev = dev;
-+	tmu->mode = THERMAL_DEVICE_DISABLED;
- 
- 	tmu->base = devm_platform_ioremap_resource(pdev, 0);
- 	if (IS_ERR(tmu->base))
--- 
-2.98.0.rc2.307.g244b56dba8-goog
+rproc_del() runs from devres, after wcss_sec_remove() took both
+subdevices off the list. Its shutdown then stops neither of them: the
+glink edge stays registered and the SSR notifiers are not called.
+rproc_add() here and rproc_del() as the first call in wcss_sec_remove()
+fix it, as in qcom_q6v5_pas.c.
 
+Julius
