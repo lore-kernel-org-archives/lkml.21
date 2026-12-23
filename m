@@ -1,81 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798035452;
-	b=Fy7ox/9vgv3akTPv3JnC3b6tQiUdB37QLJu+wrELD+zmU3vsK39LgRk/TadCTT7fzm7L
-	 prsz08Fv/BkChwALEFb/ZieqNAiuARg2OMRn/GOFqd59dto3+Go/Dgg2Gd9nGIDbYoXLz
-	 zVaIV+7/1pOFC+0eQm4+XcukJXnOsqRW69swGf2xFqRchVZGO1u/hPEalfLXbXxZcgUdp
-	 Z7ARzblPizI89FPpm+fEulBqbRj9Tgb2ThrOWDJJYxdP0SakG+HVgMSFDKQEYdwAigupY
-	 43uH9kxhu4sEFy0C65S5rYx16RD1H3q6BfUXCPuinkKEi1kfgd0ujhJWnSFf3XwX5EQ==
+	t=1798035517;
+	b=jiElLUTIhHkkeGmbDGZcmcWiFkjzQdoyQjn07EjWI/P8DbiHgn/AeOaV9/GDw15x3gcB
+	 V8ONIPjFb0nBq7Zrs1cfWNlcHqWcceSuo8PtwlnQb9Usg3yOQVGaI4A/1GoP6JZqoskag
+	 NRfoodi+w+/JgxXuOSL73eC30+fy1h3kKlTP1oYYhOoYFTc9+HojYk75ibj8xyeJY8ru7
+	 gkcw9/2MjEQyj9qASA6BpijB8oXd5oszGZJHlF4QEXl4R7znID8b0P/kEYVJNPBscvHkB
+	 43W2EBrEN+Wn0Am83XPyzPSffWwqysrNZRYCwep9DMoP439Ev5IYWdjIjn7kSEv+6RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798035452;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=4P7n5A65ZHcODo1cDznxpV5csRIpP8FmBmdtwEtaRv4=;
-	b=3fj9RyDvKfYtnGz5u6tWP26LVEFti7Tp6imKQZsbR4cagieZNJy2ButUc3xqvfMGLUTW
-	 2d1T0gbj5bgDpGYAANyv79kdCK77TRhmIOBLoDx/DOjmKKYYLZ9fKS/pUOyBYTdw7AqI5
-	 5dDLkeoVpPzKDcVwX3kKKL1QV4gluhvajrgggbRW8s0edB9swKsTg3fWRjDmGOgcHMy2K
-	 MFkVmNeeBGI+ATxdL110H7zv+qAkSONZ6/e4pT+RyJBkQMCxzfe4MCpUQ/9YLBKF7yWiu
-	 ljU3pjY9nFW7j8kDfKiFTnl3Xaf4+aMt0gmG0rI5UJQW7CNOkeo4+lFXMsU3g3VD3mg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798035517;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=2j+AA4tq6e52OoE72VRv2Ym1XQySi0iB74NKcUVB51s=;
+	b=DELciklWmgTWcqaAUmYZep7kq0g80H598NicMFJOO6rniXHpfoAH24ERqdB9p43s47Lm
+	 B2HF9I1PamO8sHmAqiA8nUkFZZi9DW+ydujhQLUrUFfl0o1UsRq7WWA5CfrXPa7n3frt0
+	 Jfq2I4A8hKbJp/6eXgsLgulZtQgS8vXMN35CgqZscB8cU2l+GsKI0bHlVt74+n2FbQdzL
+	 /DZXkU8JzJ+7O/SXFlkTpaYd5WeT4fxcMtdClhyKZAJehEnOt8UW5bZoSTlKfx7VB8VZo
+	 XsG1TtsjinzNMbXTGTB7q79msJ8DGXFmnWIcDKH5Esr7jWvouW/iOFw3z9G4vJn3hDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=BQNvMWXh;
-	arc=none smtp.remote-ip=35.89.44.39
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DF94606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 14:17:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DF94606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=crZWbH6q;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BAC76606A31A;
+	Wed, 23 Dec 2026 14:18:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAC76606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=BQNvMWXh
-Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
-	by cmsmtp with ESMTPS
-	id gDWFxYOSpyb4YgN9nxvcXe; Wed, 23 Dec 2026 14:17:31 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id gN9mxzKZJl0cZgN9mxnwKg; Wed, 23 Dec 2026 14:17:30 +0000
-X-Authority-Analysis: v=2.4 cv=JNI7s9Kb c=1 sm=1 tr=0 ts=6b2bd7fb
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=GyXw6SiNlJdsU65MfZIA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=4P7n5A65ZHcODo1cDznxpV5csRIpP8FmBmdtwEtaRv4=; b=BQNvMWXh8zGepU0YjdCNDCveic
-	/fMo5jMINk0EHsdh8GpDe7+oS0ygnTH62zULMRkazd0Y2+xbQKiHA6CpZ1MPnRXKS8IxwwcDferof
-	ju//wHSNrtBBVBtSLg1N0nuANSihjXHN+e8n5PATEwe4U37WESGito8LvX6t9g6moJM+q1nk6Viu6
-	JE3qJZ1ePqbPOZRJO1xiuhq1w3WcYeH/aym+hrFyy3UGrgdUiGXOFm9A2HEHfzWiKfkps72hjbZA+
-	UDoOLgYs4sdTrXNFuaGzM6Ly+46kUWTNrVD0/JTWPRKboz8TSDifmaU98i033c6Y3CCCL6bE+jFnR
-	38ba0Lkw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:43996 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xgN9l-00000004B7r-3xmK;
-	Wed, 23 Dec 2026 19:47:30 +0530
-Date: Wed, 23 Dec 2026 06:17:29 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Jerome Tollet <jerome.tollet@gmail.com>
-Cc: Vegard Hagen <veghag@gmail.com>, jdelvare@suse.com,
-	linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org,
-	yahoo@perenite.com, brian@bmak.me, vegard@stonegarden.dev,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] hwmon: (it87) Select register bank 0 on IT8613E
-Message-ID: <aab1cb4e-29db-47e2-967e-944d35a65d34@roeck-us.net>
-References: <20261223112410.48011-1-veghag@gmail.com>
- <20261223112410.48011-2-veghag@gmail.com>
- <179803164996.8367.8201755523464244673.it87-v2@gmail.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=crZWbH6q
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CCE911477;
+	Wed, 23 Dec 2026 06:18:32 -0800 (PST)
+Received: from [10.57.4.8] (unknown [10.57.4.8])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DE0533FA21;
+	Wed, 23 Dec 2026 06:18:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1798035515; bh=itUBqKrysKeEVw3f65U8qD2JRUSTP9PRxQqZ9rniN+g=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=crZWbH6q58cjYweKgQJyjuYydI5GGHrH7yU4HC1xo84KSXtD2Hkzwp44FZfx+2yDH
+	 duRl7UqRGNslUaHK3oxlVOjtyolbvELgc2pXA1xm95YfBbWbjaq6y0EKHtQgh4AK7X
+	 jv21Hq7YzU4WDl1fJBifTuuslnnTKHbVg/roxFAg=
+Message-ID: <c4f1c778-3f2e-4b03-b53c-92f8c34407e9@arm.com>
+Date: Wed, 23 Dec 2026 14:18:29 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,46 +53,118 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179803164996.8367.8201755523464244673.it87-v2@gmail.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xgN9l-00000004B7r-3xmK
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:43996
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 14
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfIQBKnrvMXj0dk2zEhVKM5orOVKAtBk0Tv+68ZGjlgFNVnjqHGytgVo/UNQiYbQ5HCKxqWl08Okg+bm+NvxtBq8EuKWXB1oJ07YGsim8jizRD8Gqe542
- gf5pxBZrzj0eHcGBEl26o43eWVG02OMf4kxUWLQL9OWP4JnavRW+yqFCqGGPn7gWC4Gp9ZYfoHWP4eAu3U5d51yuyHHX+UUHVJGOT6Imztkw1KogzpFMUFQC
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 1/3] cpufreq: fix policy max not returning to non-boost
+ freq on boost disable
+To: Ananthu C V <ananthu.cv@oss.qualcomm.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Viresh Kumar <viresh.kumar@linaro.org>,
+ Vincent Guittot <vincent.guittot@linaro.org>,
+ Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
+ Pierre Gondois <pierre.gondois@arm.com>, Jie Zhan <zhanjie9@hisilicon.com>,
+ Sudeep Holla <sudeep.holla@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>
+Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+ linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ driver-core@lists.linux.dev, Oleg Keri <okerixx@gmail.com>,
+ Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
+References: <20261218-schedutil-boost-frequency-handling-v5-0-9724fe992c7d@oss.qualcomm.com>
+ <20261218-schedutil-boost-frequency-handling-v5-1-9724fe992c7d@oss.qualcomm.com>
+From: Christian Loehle <christian.loehle@arm.com>
+Content-Language: en-US
+In-Reply-To: <20261218-schedutil-boost-frequency-handling-v5-1-9724fe992c7d@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 23, 2026 at 09:14:09AM -0400, Jerome Tollet wrote:
-> On Wed, Dec 23, 2026, Vegard Hagen wrote:
-> > Select bank 0 before accessing the chip, and restore the previous bank
-> > afterwards in case the firmware depends on it.
+On 12/18/26 12:38, Ananthu C V wrote:
+> Commit 538b0188da46 ("cpufreq: ACPI: Set cpuinfo.max_freq directly if
+> max boost is known") introduced a guard for cpuinfo max updates to only
+> increase, to preserve driver-set values above the freq table maximum.
+> Later commit db80ad776cd2 ("cpufreq: Remove driver default policy->min/max
+> init") dropped the 'policy->max = max_freq' assignment from
+> cpufreq_frequency_table_cpuinfo, leaving that one-way-guard to be the only
+> path for cpuinfo max and consequently policy max to be updated, causing
+> both values to be stuck at boost frequency even when boost is disabled.
 > 
-> I tested both v2 patches on the same Intel N100 system with an IT8613E,
-> running Linux 7.4. The chip probed successfully, and all three
-> temp*_type attributes remained visible and reported the same types as
-> before. Repeated concurrent reads of those attributes and fan2_input
-> all succeeded.
+> Add a forced update argument to cpufreq_frequency_table_cpuinfo() and
+> use it when changing the software boost state. This allows
+> cpuinfo.max_freq to decrease to the highest non-boost table frequency
+> when boost is disabled. Keep the existing guard during frequency table
+> validation to preserve driver-provided maximum frequencies.
 > 
-> I used OpenAI Codex to build the module and run the checks. Patch 2
-> needed a context-only adjustment to apply to 7.4.
-> 
-Your call to make, but if you want to be officially acknowledged as tester
-you would have to send a reply with a Tested-by: tag.
+> Fixes: db80ad776cd2 ("cpufreq: Remove driver default policy->min/max init")
 
-Thanks,
-Guenter
+AFAICS the stale QoS request should already make this
+Fixes: 6e39ba4e5a82 ("cpufreq: Add boost_freq_req QoS request")
+
+(Testing this with boost disabled after enabling it, policy->max
+falls to 3916800 kHz but the request stays at 4185600 kHz.)
+
+> Suggested-by: Viresh Kumar <viresh.kumar@linaro.org>
+> Signed-off-by: Ananthu C V <ananthu.cv@oss.qualcomm.com>
+> ---
+>  drivers/cpufreq/cpufreq.c    | 2 +-
+>  drivers/cpufreq/freq_table.c | 6 +++---
+>  include/linux/cpufreq.h      | 2 +-
+>  3 files changed, 5 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
+> index 48b2ccaa8c0b..994888e16708 100644
+> --- a/drivers/cpufreq/cpufreq.c
+> +++ b/drivers/cpufreq/cpufreq.c
+> @@ -2872,7 +2872,7 @@ int cpufreq_boost_set_sw(struct cpufreq_policy *policy, int state)
+>  	if (!policy->freq_table)
+>  		return -ENXIO;
+>  
+> -	ret = cpufreq_frequency_table_cpuinfo(policy);
+> +	ret = cpufreq_frequency_table_cpuinfo(policy, true);
+>  	if (ret)
+>  		pr_err("%s: Policy frequency update failed\n", __func__);
+>  
+> diff --git a/drivers/cpufreq/freq_table.c b/drivers/cpufreq/freq_table.c
+> index ea994647abc8..2650fa98c263 100644
+> --- a/drivers/cpufreq/freq_table.c
+> +++ b/drivers/cpufreq/freq_table.c
+> @@ -28,7 +28,7 @@ static bool policy_has_boost_freq(struct cpufreq_policy *policy)
+>  	return false;
+>  }
+>  
+> -int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy)
+> +int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy, bool forced)
+>  {
+>  	struct cpufreq_frequency_table *pos, *table = policy->freq_table;
+>  	unsigned int min_freq = ~0;
+> @@ -54,7 +54,7 @@ int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy)
+>  	 * If the driver has set its own cpuinfo.max_freq above max_freq, leave
+>  	 * it as is.
+>  	 */
+> -	if (policy->cpuinfo.max_freq < max_freq)
+> +	if (forced || policy->cpuinfo.max_freq < max_freq)
+>  		policy->cpuinfo.max_freq = max_freq;
+>  
+>  	if (min_freq == ~0)
+> @@ -351,7 +351,7 @@ int cpufreq_table_validate_and_sort(struct cpufreq_policy *policy)
+>  		return 0;
+>  	}
+>  
+> -	ret = cpufreq_frequency_table_cpuinfo(policy);
+> +	ret = cpufreq_frequency_table_cpuinfo(policy, false);
+>  	if (ret)
+>  		return ret;
+>  
+> diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
+> index be1eaa43aeb0..17beab6eac69 100644
+> --- a/include/linux/cpufreq.h
+> +++ b/include/linux/cpufreq.h
+> @@ -795,7 +795,7 @@ struct cpufreq_frequency_table {
+>  		else
+>  
+>  
+> -int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy);
+> +int cpufreq_frequency_table_cpuinfo(struct cpufreq_policy *policy, bool forced);
+>  
+>  int cpufreq_frequency_table_verify(struct cpufreq_policy_data *policy);
+>  
+> 
+
