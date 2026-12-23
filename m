@@ -1,91 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.201
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798068770;
-	b=i3iAeWkUaJ6h/tqZOfYvNy9KcfTsT5xgN8SnCenI3Qlbur3awSA5scv/krm5s6zS0kAW
-	 F7gv0LoRITWazrhfkbIvu2irLufmKGyH6QJz56c8OEU1AJekPQCmX/A7VNM4WaL/88c5L
-	 tNimYUoHwpZXrssSfz8AEB+nudEOo197qORQlqs+H7XclfBbYDeeL4x6M8AQaQRcMY1j+
-	 KwrQnbebyzDH01OgZloSz7xBNEdCMXhVCtk5loXBKGeE9URYg6Xpm7zKppMkkz3BJX6zU
-	 tw/uOAWxUceJxblrKYBGmlyKmbSRBAJmnOr9Wli8+orVzhhImBRb8Upb5S4pdNjOO2g==
+	t=1798068815;
+	b=ne9+sbQYA0IzPCavnzojhWp/AsEIBQ+8dfDnxqOcIwfRUNCFdwuhaiQFKe+rRWag0pg8
+	 s/PcvXV3N3Hip/fFuBxS8K3vxdcyHfsLlS1TMebZwjBJIc49wD9GwDWHwrIxQpbunlWh7
+	 SC5TeH+KoQoQDhMgjvvyNtRDF1dM2bD0Py40mrcbQZUzpqaCmiAOca/oL4J3EBHz1xkNz
+	 e5OarZZLYeZ98n7xx+SmwlO8ggE2+rWgxI1y6pZUyIOx1MriXPHU4/c5ZiV6Y4ax4JFXF
+	 xDFLRfGwL2DTzmbvUaD/meTa8OWZenqbNbKbTQbdhcR+SqpIe2c+5kA6VNxysVw2g3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798068770;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=q0B9f54eS47Riu56cOfyl8nqR7mkxZ32K2mZrQQizeg=;
-	b=p2OehovfqFfqHXyPC9ilJfHP8WuzcfePHYHv4n31WuOobZ6nSEja6hw4y1HHuF9vykl5
-	 7swQpc47X8aqZqSoUxnRszMTwJHxtTpaU+1KW2q7O0Slr2iuNY8K4u9r7jT2n6gqabgOL
-	 njA2rGkFwfVzW2dwk0iUT5QY7ew0cc1VBTNLmi+uNEI3wzRelxzlda3DEPry4GHhRf0Hl
-	 0eIOiXMMzpjkc88Ymiw8a2TSshulDauObcPjqPVJRmzSD/yS0vUR04Duqydfcau1dnEOZ
-	 1h+eDtK/qaWsTXwyIC+sB0lXVB8XSwAOiqcL8gFHpsgZP5QWXvWp16kJNioSryGT/0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798068815;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=91W16ujJfCLp624sYEEe11V0XtgOuQyB2vwGcaBaC6g=;
+	b=1g+WorjViygjbKJNCJzQNhanaLpn3AXuCIPacr0zavcu5lgFjcAkUTAJzX59el8yIM2t
+	 NriQ9N6mie4lYBIFCGlEidV72BiYIhiXxHU1W7ld4iEv09lchXCPMT630x1fR8z1itAQ2
+	 JvQd2ANF/Fla/RvnzWDuDe9u9ugu7dI9WazRRNFP7lKNPRGuGTXV62dL5DMV2oDtp2tUg
+	 xNQJ9n4yCaEWKMaHbWdU2HE16WZm8tgvzEPSgKAMgVxafozsDTY11t5giqEPH6gbwf3ii
+	 8DIWPaF3wyuQDOjEt0xQYYlNWDjKycQ2FkSyeSuQ8Dghu+OFhb0IEWVGxPaYmMuzB5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R3aHtrFD;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.201
+Received: from mail-oi2-f9.google.com (mail-oi2-f9.google.com [74.125.231.201])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EF02606A31F;
-	Wed, 23 Dec 2026 23:32:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EF02606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R3aHtrFD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798068770; x=1829604770;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=q0B9f54eS47Riu56cOfyl8nqR7mkxZ32K2mZrQQizeg=;
-  b=R3aHtrFDuuw6zJcQKYECLQydLpgJYk01/fINx4sWy6YzY99WKkB4+/UE
-   BNi8WiO2/LGY/CxYHwZDOX9Ku1kIoHIn7+5RAAjS9qpElz04MeVQLJgDD
-   JUr9uyxiAQDoPoenKQNY8IBGOq7458aG8S9MxvpIvhhLFDVrvmL4zKNJt
-   qFvoKmR+OgNwFibEUMgCsw3xkHlD6x89Y2oyiDIMWeFTcr27dYGM1BqLB
-   8sjNnIiUvsGzDIlYet+NglII/NiFI4G+iMQ7W2kiXRjbeUS+veS47kNkk
-   O0UNn9yt9/LSROqouc5baMA+hy2Cw7bvmfyMFmZ6PprQxFvZ3gE5JgKPy
-   A==;
-X-CSE-ConnectionGUID: 2FKGbRsoTlyjDzX9q5nrkw==
-X-CSE-MsgGUID: r26ljaG7R2mv/JS+dTPypQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7083858"
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="7083858"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 15:32:49 -0800
-X-CSE-ConnectionGUID: 0mv6PSN/SK2GJB1WNLip7g==
-X-CSE-MsgGUID: VH8twePkRsuUmUGj+qLRlA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="19166537"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa004.jf.intel.com with ESMTP; 23 Dec 2026 15:32:44 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xgVp4-000000001Yt-0WFp;
-	Wed, 23 Dec 2026 23:32:42 +0000
-Date: Thu, 24 Dec 2026 00:32:19 +0100
-From: kernel test robot <lkp@intel.com>
-To: Wenjie Qiao via B4 Relay <devnull+wenjie.qiao.amlogic.com@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
-	Wenjie Qiao <wenjie.qiao@amlogic.com>
-Subject: Re: [PATCH 1/3] drm/meson: add IVCS HDMI TX bridge support [1/3]
-Message-ID: <20261224002602.nQiOEdhd-lkp@intel.com>
-References: <20261223-ivcs-bridge-v1-1-fafd18e39de8@amlogic.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 803D5606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 23:33:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 803D5606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f9.google.com with SMTP id 5614622812f47-4f61e12e8e0so186040b6e.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 15:33:35 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798068814; x=1798673614;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=91W16ujJfCLp624sYEEe11V0XtgOuQyB2vwGcaBaC6g=;
+        b=S19whdBRM29HecBqi4KDrgbSoJf9LCsVdoMO1ekyiwDGeA+cHoE4VAku5C+QooDVjV
+         PkUXOSsdWtgVE+2xpTv0jAg+lBtsRKxEfsJTeHnXO4b/m/3/hcu7KPJwUC+b1bi+th+v
+         5kns/45amNKp+aIkQGYofWLjp3tHjCJjtNzb9JgYemwpEGt7vdCrK8HOkys9Nz759ukF
+         LMLCdXUFuNpHRfcwwPBteMH4jaXZyA5IOHiK1gYadvXO935/fA+lVrXE4v/oQy6fC20p
+         MwdxbJqQjviBmKAQamI3/F7a3wEmCHRiBIiNAEjoh2mWFHpjGv40m+xq6OIEprzaTgHs
+         LoUA==
+X-Forwarded-Encrypted: i=1; AL+hErGfgDSCpGdPowyoIDDlvqIXe+pX/pB5tcLTzQGTmBSVgLYIvlrNzeMS3H5/6wCWlZL8IxNe1pqDXjVrOa4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFVvYFUOkJu1KoUGUeb4arO8Pe5DofbXJHAwWbvTqlPFeJPmMJn
+	JiDVz4BHthD8P4+k5YUNErXe8pupciU+1tJcyL3p6K2AceFXlyvriLa1BUE+zPtwpshv2m8DxTI
+	kkADRoAlHLai6ldwvff2d+Ltby1bzkQSI0eWcHNEo3WttXE8v//sge6msRSQ=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,85 +58,122 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261223-ivcs-bridge-v1-1-fafd18e39de8@amlogic.com>
+X-Received: by 2002:a05:6808:1902:b0:582:11e6:f72a with SMTP id
+ 5614622812f47-5899d9c1598mr6026181b6e.33.1798068814431; Wed, 23 Dec 2026
+ 15:33:34 -0800 (PST)
+Date: Wed, 23 Dec 2026 15:33:34 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2c5a4e.730ae3bf.1c51ce.0036.GAE@google.com>
+Subject: [syzbot] [io-uring?] WARNING in io_sq_thread_stop (2)
+From: syzbot <syzbot+d8744aae9bc6488aa7a9@syzkaller.appspotmail.com>
+To: axboe@kernel.dk, io-uring@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Wenjie,
+Hello,
 
-kernel test robot noticed the following build errors:
+syzbot found the following issue on:
 
-[auto build test ERROR on 204d9a62039b78714199e4e77b03d07618af1f3e]
+HEAD commit:    5789f030ad97 riscv: hwprobe: Document that keys describe t..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/riscv/linux.git for-next
+console output: https://syzkaller.appspot.com/x/log.txt?x=156e99e9580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=3d8ad646ea6fb76a
+dashboard link: https://syzkaller.appspot.com/bug?extid=d8744aae9bc6488aa7a9
+compiler:       riscv64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+userspace arch: riscv64
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Wenjie-Qiao-via-B4-Relay/drm-meson-add-IVCS-HDMI-TX-bridge-support-1-3/20261223-075224
-base:   204d9a62039b78714199e4e77b03d07618af1f3e
-patch link:    https://lore.kernel.org/r/20261223-ivcs-bridge-v1-1-fafd18e39de8%40amlogic.com
-patch subject: [PATCH 1/3] drm/meson: add IVCS HDMI TX bridge support [1/3]
-config: m68k-randconfig-r2109-20261223 (https://download.01.org/0day-ci/archive/20261224/20261224002602.nQiOEdhd-lkp@intel.com/config)
-compiler: m68k-linux-gcc (GCC) 9.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224002602.nQiOEdhd-lkp@intel.com/reproduce)
+Unfortunately, I don't have any reproducer for this issue yet.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261224002602.nQiOEdhd-lkp@intel.com/
+Downloadable assets:
+disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/a741b348759c/non_bootable_disk-5789f030.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/58d503ca4d07/vmlinux-5789f030.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/10d5537be659/Image-5789f030.xz
 
-All errors (new ones prefixed by >>):
+The issue was bisected by AI to:
 
-   m68k-linux-ld: drivers/gpu/drm/meson/meson_ivcs_hdmi.o: in function `meson_ivcs_hdmi_audio_set_acr':
->> drivers/gpu/drm/meson/meson_ivcs_hdmi.c:1499: undefined reference to `__udivdi3'
->> m68k-linux-ld: drivers/gpu/drm/meson/meson_ivcs_hdmi.c:1497: undefined reference to `__udivdi3'
-   m68k-linux-ld: drivers/gpu/drm/meson/meson_ivcs_hdmi.c:1504: undefined reference to `__udivdi3'
+commit 22d9db9fd64a493525d692b32c556875b7254665
+Author: Jens Axboe <axboe@kernel.dk>
+Date:   Fri Oct 30 13:27:28 2026 +0000
+
+    io_uring/sqpoll: don't attach to a thread that is canceling
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=e696e38c-a02b-451c-bad4-5a1fc7e1cf87
+
+AI-generated root cause summary:
+io_sq_thread_stop() emits WARN_ON_ONCE(test_bit(IO_SQ_THREAD_SHOULD_STOP,
+&sqd->state)) at io_uring/sqpoll.c:88 based on the stale assumption that it is
+the only place setting IO_SQ_THREAD_SHOULD_STOP. However, when an SQPOLL thread
+(io_sq_thread()) exits early due to a fatal signal (get_signal() returning true
+in io_sqd_handle_event()), it unconditionally sets IO_SQ_THREAD_SHOULD_STOP on
+sqd->state at io_uring/sqpoll.c:441 before calling io_uring_cancel_generic() so
+concurrent io_sq_offload_create() attach attempts reject the dying thread. When
+the last ring reference to sqd is later released via io_ring_exit_work() ->
+io_ring_ctx_free() -> io_sq_thread_finish() -> io_put_sq_data() ->
+io_sq_thread_stop(), the bit is already set and triggers the warning. The
+condition is otherwise benign and cleanup proceeds safely.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=d8744aae9bc6488aa7a9
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+d8744aae9bc6488aa7a9@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 22d9db9fd64a ("io_uring/sqpoll: don't attach to a thread that is canceling")
+
+------------[ cut here ]------------
+WARNING: [test_bit(IO_SQ_THREAD_SHOULD_STOP, &sqd->state)] io_uring/sqpoll.c:88 at io_sq_thread_stop+0x17a/0x1cc io_uring/sqpoll.c:88, CPU#0: kworker/u8:5/4973
+Modules linked in:
+CPU: 0 UID: 0 PID: 4973 Comm: kworker/u8:5 Not tainted syzkaller #0 PREEMPT 
+Hardware name: riscv-virtio,qemu (DT)
+Workqueue: iou_exit io_ring_exit_work
+epc : io_sq_thread_stop+0x17a/0x1cc io_uring/sqpoll.c:88
+ ra : io_sq_thread_stop+0x17a/0x1cc io_uring/sqpoll.c:88
+epc : ffffffff81954d60 ra : ffffffff81954d60 sp : ffff8f8003487780
+ gp : ffffffff8b14b300 tp : ffffaf801c1c5040 t0 : 1ffffffff2471f5c
+ t1 : fffff5ef04662381 t2 : ffffffff9238fae0 s0 : ffff8f80034877c0
+ s1 : ffffaf8023311c00 a0 : 0000000000000001 a1 : 0000000000000000
+ a2 : 0000000000000002 a3 : ffffffff81954d60 a4 : 0000000000000000
+ a5 : ffffaf801c1c6040 a6 : 0000000000000003 a7 : ffffaf8023311c0b
+ s2 : 0000000000000001 s3 : ffffaf8023311d18 s4 : ffffaf801c0ee480
+ s5 : ffffaf80233117c0 s6 : ffffaf801c0ee4e0 s7 : 0000000000000000
+ s8 : ffffaf8023311c98 s9 : 1ffff5f00381dc00 s10: 0000000000000000
+ s11: 1ffff5f00381dccf t3 : ffffffff882fda08 t4 : fffff5ef04662381
+ t5 : fffff5ef04662382 t6 : 0000000000000002 ssp : 0000000000000000
+status: 0000000200000120 badaddr: ffffffff81954d60 cause: 0000000000000003
+[<ffffffff81954d60>] io_sq_thread_stop+0x17a/0x1cc io_uring/sqpoll.c:88
+[<ffffffff81954e7a>] io_put_sq_data io_uring/sqpoll.c:105 [inline]
+[<ffffffff81954e7a>] io_put_sq_data+0xc8/0x11e io_uring/sqpoll.c:100
+[<ffffffff819550c8>] io_sq_thread_finish+0x1f8/0x2a0 io_uring/sqpoll.c:130
+[<ffffffff80017252>] io_ring_ctx_free io_uring/io_uring.c:2322 [inline]
+[<ffffffff80017252>] io_ring_exit_work+0x3f2/0x9cc io_uring/io_uring.c:2658
+[<ffffffff801d9be2>] process_one_work+0x9c8/0x2328 kernel/workqueue.c:3495
+[<ffffffff801ddffc>] process_scheduled_works kernel/workqueue.c:3578 [inline]
+[<ffffffff801ddffc>] worker_thread+0x532/0xcaa kernel/workqueue.c:3659
+[<ffffffff801ff2dc>] kthread+0x310/0x436 kernel/kthread.c:436
+[<ffffffff8006c99e>] ret_from_fork_kernel+0x94/0xec6 arch/riscv/kernel/process.c:230
+[<ffffffff867605e6>] ret_from_fork_kernel_asm+0x16/0x18 arch/riscv/kernel/entry.S:368
 
 
-vim +1499 drivers/gpu/drm/meson/meson_ivcs_hdmi.c
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-  1473	
-  1474	/*
-  1475	 * ACR configuration, ports the vendor set_aud_acr_pkt(). The N tables
-  1476	 * are keyed by the pixel clock: it equals the TMDS char rate for
-  1477	 * YUV422, is scaled by 16/bpc for YUV420 and by 8/bpc for RGB/YUV444.
-  1478	 * N must be a multiple of 4 for Dolby Digital Plus, but the audio
-  1479	 * codec type is not conveyed by the DRM bridge audio API, so that
-  1480	 * case is skipped.
-  1481	 */
-  1482	static void meson_ivcs_hdmi_audio_set_acr(struct meson_ivcs_hdmi *priv,
-  1483						  unsigned int sample_rate,
-  1484						  enum drm_output_color_format cs,
-  1485						  unsigned int bpc,
-  1486						  unsigned long long tmds_char_rate)
-  1487	{
-  1488		unsigned long long pixel_freq = tmds_char_rate;
-  1489		u32 n;
-  1490	
-  1491		/* CTS is generated from the measured TMDS clock, no FRL */
-  1492		regmap_clear_bits(priv->regmap_core, ACR_CTS_CLK_DIV_IVCTX,
-  1493				  ACR_CTS_CLK_DIV_IVCTX_FRL_SEL);
-  1494	
-  1495		if (cs == DRM_OUTPUT_COLOR_FORMAT_YCBCR420)
-  1496			/* half of the pixels are carried by the TMDS link */
-> 1497			pixel_freq = tmds_char_rate * 16 / bpc;
-  1498		else if (cs != DRM_OUTPUT_COLOR_FORMAT_YCBCR422)
-> 1499			pixel_freq = tmds_char_rate * 8 / bpc;
-  1500	
-  1501		if (cs == DRM_OUTPUT_COLOR_FORMAT_YCBCR422)
-  1502			n = meson_ivcs_hdmi_audio_get_n_paras(sample_rate,
-  1503							      COLORDEPTH_24B,
-  1504							      pixel_freq / 1000);
-  1505		else if (cs == DRM_OUTPUT_COLOR_FORMAT_YCBCR420)
-  1506			n = meson_ivcs_hdmi_audio_get_n_paras(sample_rate, bpc,
-  1507							      pixel_freq / 2 / 1000);
-  1508		else
-  1509			n = meson_ivcs_hdmi_audio_get_n_paras(sample_rate, bpc,
-  1510							      pixel_freq / 1000);
-  1511	
-  1512		/* reg_aud_n is a 24 bits value, programmed as 3 bytes, little endian */
-  1513		regmap_write(priv->regmap_core, N_SVAL1_IVCTX, n & 0xff);
-  1514		regmap_write(priv->regmap_core, N_SVAL2_IVCTX, (n >> 8) & 0xff);
-  1515		regmap_write(priv->regmap_core, N_SVAL3_IVCTX, (n >> 16) & 0xff);
-  1516	}
-  1517	
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
