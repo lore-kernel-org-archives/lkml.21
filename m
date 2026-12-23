@@ -1,88 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798012233;
-	b=Jy1Rr+56DbBUvA4VKnWKI1G8YThC7GswElavqOpd21pfhZVw/VOP8eCry7xb/uTpxqe6
-	 I9MFzwg6o1CFMguZkewhqdstFdqdqVpNMqkFwUUh48jheNxx0eTNZzlqMTg+WgUgz8Fci
-	 8R7iF+9Ssx8K7xUCFDRDo5+pgD+tCcA77Mxeq5/2Q/FZ/176vQXAM45LlqNfAgtaBg8f+
-	 T6sCofNL4DFAPBCG80qEdHB0TynWWvDUrywVQKKgogHZjgUqTcOgB3xVBK8flN7vOX/Vt
-	 UBmytDNNszTxOYpD5wLWwJ+7BT+QdEBFh6C5JK0VvMG68V4BhZemdZXYJSmb3nhytPQ==
+	t=1798012288;
+	b=nEJs01DpZ9L9BjkTz/FUyRUr3eEebaJBQ4IuZDjSBTgtwjm5hcwho+JAO3BQi15eIxJC
+	 7DidiVsFhxs6ZF38CiEHIjRwYS3K5y/jCdInGKtp8A/IrrmgkohlZFNqkH6BhCdWy9g54
+	 +raLXrS9DQsbXjSYug+DltunlyqJuyuuOoU59TS4ZzbyVTUDjvcvSW3Nm2G+WGlgr4ejg
+	 dR0yo73AADoUvtceXcr1A5X0KXHvQMLmzoKE81XWPlyYWnY7Pkd6lD+j4O/VicSxKDnUV
+	 Rfz06K571QGJAGU5KsfGGb6FsjHuHS63cSHnQbcNwGieuyfTpDwLV1KN+oiu6MbXeqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798012233;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798012288;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Subject:From:To:Cc:
-	 Date:Message-ID;
-	bh=tGpShVTcmdRGzj3EAov5E1akWUg06oxl8tWDV6B7OU8=;
-	b=z8ctYKDZZLh48RZGmKcb+UiVbUIOb40YdTF/IyfET/2QiN1MNzW8jo7nRw7zaxIqW+7d
-	 wz+JQ9Sq/pqzCzRpa+Eb5R2xC/cXTt9FTLLC6jdv1d4WLA3cXL6kI4WEGChrnBW5MnBBo
-	 V3g20ouEuw8ZKJ9qbuBYkZ8xxuCfDSiP9BT7+eVpQjUq2wjE8vJ6TzJRuSlkCi635vCn8
-	 lt7QC8CrPa4Q2/InxsETId7qVzCUayU5OPeTaE7cNeZP0rBcLSqvn8Bo6aU/lhOXdpffi
-	 Ku5sukVcIaprLLGsL5kUhZXSiS7idmp2yXuk8DksDtF/qYS7LQG9uRIMu/RSCE0o03Q==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Subject:From:To:Cc:Date:Message-ID;
+	bh=EgdW0FR0+bdckVuXzoafCha+YGDvsLvh2rL/84U3EYY=;
+	b=ntBTIhIRtXqUoR/NQ88cvoxlUoZfWH4P/lFIpPdir9T+NqrvrNv8jl3zKWj9V/09Uil7
+	 VQC6OSbJkFUD/iIq/Eg9oEXHhVetL9c/dLjAPHP/u9oRNtwiJAtvoEq9JQfmT30yjqtFt
+	 u82Q/HTs2LGfuCHsvG78yNx071jnlhiLxA4AaqVTSUIVZc0AIMVEu724N5ghdooCUAtzL
+	 j2GwsFRrI2nBH9Ut0GtW/gQZy+ZQnhLhNPmCFu7C2dOw50TOxcOrEB2PPZBYFynKEvRWN
+	 +rfZwbmPz4Ik1WDDZ6YK/nxZPEbN8RWUlIkXu5rEcDy3yl3q4PjNeXVTo/a21RNHbPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rI6PW+MU;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E7ZFqhO4;
+	arc=none smtp.remote-ip=209.85.215.170
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35FB2606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 07:50:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35FB2606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 969CB606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 07:51:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 969CB606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rI6PW+MU
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3bb73409ab1so1094226a91.3
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 23:50:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E7ZFqhO4
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cc4aa18f9afso666792a12.3
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 23:51:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798012233; x=1798617033; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798012287; x=1798617087; darn=vger.kernel.org;
         h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tGpShVTcmdRGzj3EAov5E1akWUg06oxl8tWDV6B7OU8=;
-        b=rI6PW+MUDbx04kL7DUlenQCObZF3B7OTGHV43plhOSaI4uBI7GyaYYrh1kLHl/ON9m
-         2dNBu83aUlYN2HJrQbRieNt8dFCiAcyqde3Xtf/EtVQn1UF8jg2AFwTsu27Pro2XuLq/
-         qNfOJe3sAKYT8hbxlh65IZoOlJKZugezmgWPh7km5HnpbCP8/wwtxrMf4kcTPRZQ41y0
-         nzxJMCA6yOc5QnTCTYttTUsCIEGYeG3lxPzqGDICo/adzxrfzx4KyQ+gacTFaxyulj/n
-         nPSAK29K7ewNtptKO4pHJDvkH6MuHxout5QRkecdVb2L0tiqFNg/RZxdv/ht08VpuoBT
-         g4rw==
+        bh=EgdW0FR0+bdckVuXzoafCha+YGDvsLvh2rL/84U3EYY=;
+        b=E7ZFqhO4bHvJjuZYZfy3SZBxWuI0fPbPocVnzJlgg6UrEZ7OkVtevvQVvik9PEacUi
+         16HK0JE34WG+Z4FqB3arzqI8YkUNZEVUIhjPsCfcvnvqds+Q4OlXiMylvn+XeCMgydOZ
+         D2bHCdH7K2ttNy7GH1MxVgvEli7KautAwCs0uep98dreBB/y3n8YCNU6V/xEmaV/b9tN
+         2KpU7Eo6Z2H4OmQWd9WM5b5Ubz03HnD9+J8Jeh9Gpvfri+efTzsppaLmWrt1bRO9gXsF
+         ldQaZZmb9fP9X+0en9rGISszNTt2hlT6xZ4vF8z/OgUabaRwerl/i/5BDa8joGWwtrTE
+         Katg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798012233; x=1798617033;
+        d=1e100.net; s=20260707; t=1798012287; x=1798617087;
         h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tGpShVTcmdRGzj3EAov5E1akWUg06oxl8tWDV6B7OU8=;
-        b=RBXbkxhSl85JfVgQNMYFESBNRjLPuQupmHjSHqwnJOPhZFyoM9ScBcpyX66GC6evls
-         dj41opORUaqwe/b08LmihvaEO4uBGzIXndJyzru1tXYzfnMPOkr01ZnYC9SZp9xF29y8
-         7O+HkZRR228/aoFxDfAVutOhUaoijyiTpuSmz5gtNrxDOeWg9xTl6YDQwGX5IpaBsDvJ
-         Fq0XFW6kanHysCAKnz40y45O5mKlm6eTbRUozeY4+o/xzQNX11W4VEbEd+VRCh1xfQM1
-         UEUlAGOkMq05qRw3bUQxmNETZuX9RHgWYNLgo17aGoprbI4buOd5LWgJ/bx2vYj7e65+
-         qFJw==
-X-Gm-Message-State: AB4q+uEkJNuy6Ah+q6nOV5oN8fqaftVs833UDvfXmARMrISosbxdiYRR
-	tXVgj1KBKXVW933spC7VYHGuKzWOWLV16AQMrvO+C2iHNBnjy0hD3aGW
-X-Gm-Gg: AZFdTZcm1SHiPP187tFwF6VP7jzX1380Qvg9Yb2fA1VfXtJ4wbT4LVfslRTGM1an78i
-	t1lAl6cPUNaKuBa1959FfgWh09XVBe+rh9Xbx3URvjxx8yPRwLCBFpJh1yzHmCncr3hOceUZKIj
-	p0+v5z/Hs5edk1hKpdXVunniustYGsYStN9yl5QoHq/5MRzckVWXMRqqgN4w34ykizoQuJ9fz+z
-	Y+gsXDQ9A1nI3LfXYSIpzf3B2qwivNq56hrdhc3YMirj+vCeBrrzavePKoIX37VVwkDPhNGWCbS
-	D7YOBg1cEqMtIctXauRK0MSJwC6wrIg5Ftz2qe+68YZjybb3X1HmOWuC2M0j+lN3RSVFMCHa67Q
-	hN6Z2vg5b93w4IQ4Xyl8rBEUTP/xvl7CyxQWCvsD5LvvVr8DH70CHd8DYa/tOGNIJpmNzFfyWI0
-	WlcYQU2oZFfsscRwzhJlf3+NkC1xHCSpZ+azacr1ebhuvaljshKexFRM44partnKCvl9NS0aTHq
-	xrNFT/ciJPLqsNXFF6P69LfbtJw00Bf+JCtJAcyX6xcteIEU+/kI3jh1GskHgi6FOgl6ED6R5Jq
-	/KRMnSvmSJAtcb/FZwQ/FqydJ7PhRe7xUFUA8Q77863tsN6zyM5ceSAwN518PQ==
-X-Received: by 2002:a17:90b:4a47:b0:3bb:f479:e26c with SMTP id 98e67ed59e1d1-3bbf479e358mr215996a91.61.1798012232296;
-        Tue, 22 Dec 2026 23:50:32 -0800 (PST)
+        bh=EgdW0FR0+bdckVuXzoafCha+YGDvsLvh2rL/84U3EYY=;
+        b=RMRi9rSkmpPwuq4CRo9cTU+3s95JwX10TAENY0ZDuw0x1sn0GNuF/9Y3/cT2FYECc2
+         YKWprCAPxLo17R5lM8E+fvPfsVtxG+KBIs+oDpAKjTRMWqXIXMxxxvfDIJM9gFPdJXUh
+         vXMOU9pL6r3rvFuOeFzi7mjs8rMfPFm+lw5ZGzYUL6dZWdCx7ZHGsr2NE8TI8WJmYWkK
+         HntnmV1dFCymLMhdRA9iYSFHNaM+HyoiFxChddEHJoLGx8FZ/lL0fYH4Gw2ipadAmSVf
+         w7zM5UBQLU+cdFEFcgRb1Yoc4wUm+lzVCLY5Pu/ktt2qT45S6bWpY0mLm8+6njCM9Xge
+         mERA==
+X-Forwarded-Encrypted: i=1; AL+hErFY2F564W+XyHy3CQ7RFK4Pr0HONcuC2nFGM1LA6yvMon5PwL8QLXy3b5E7sxBg6v8bzndw5gv5/agarl4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHoBOfroiWqj81Xz8BewUEJIQle1HcIbPIK9Kky5vbYU1CXotPU
+	TRUlwH296Fel9cTDJbu+1j1FUWWpINyv2WhRoNgfeyqe+Bjn7y9tCWGh
+X-Gm-Gg: AZFdTZd/ON8GNEAxQllj5HUyRvHl0m8yK0kHH7vc5VvhDWKo9Tog7stxjYXfGLJ7N60
+	g/A8BgclH4B0Z6lARspMINAGKbCNIrh0ivM/ihTkHja9pGRTX2ZhDUssX2u4d+U6E8PMGUfwRGL
+	kxi5TNLpJF8PLf1i0xmWAT8KPwT6I6JqvHz0tUsqEZ0m6yfUQgpBQDvQ414Eqk4nsRCCs5fp0+C
+	7OTRjyg4+rtxjhZqbHrB5gjKrTqzNLX+6+BVmE/t/+MTb40b5NnUMZLEb+r4fB/lgil9bIYA1Sz
+	ShLk4YZ/IDJi94LjsX+5BEF9ZQBHpuqoMGw8+rvbpUe9yhLfRD6WX9Qtpv7sOA14OVNQjEFjz1I
+	MmA1mdJHqLSwvM4mjO0YJEGFQ4WU1jn3VO0hov8XFBQooYiMoq3wkoA61+505J+uSAEg/75F9No
+	FaIDd2u2I+Peol/AwmkX1e0+pisRqs19QgMGJ68KOXl7rfDyicieIrOKx7Xb257U5mCm9AqLVy5
+	c2b3ZJj/KXBgZJaMHRwdFgTkBTdTJd8LkqCeJp5CSzzt78DBi9VgZaCusDUSVpV1jChRRuhE2cG
+	ar+LwcQaIoDUrNEK1nOrmn0VfpPuh3zxD5K7E8S9YeClbouKlYjpBmzIykJrVw==
+X-Received: by 2002:a17:90a:c56:b0:3bb:bfe9:5884 with SMTP id 98e67ed59e1d1-3bbbfe95c2dmr3094055a91.7.1798012286768;
+        Tue, 22 Dec 2026 23:51:26 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b372sm10134604b3a.13.2026.12.22.23.50.29
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb9190443dsm13051757a91.3.2026.12.22.23.51.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 23:50:31 -0800 (PST)
-Subject: [PATCH net] net: dsa: sja1105: unregister the PTP clock if the PTP
- reset fails
+        Tue, 22 Dec 2026 23:51:26 -0800 (PST)
+Subject: [PATCH net] net: systemport: Stop RDMA and UniMAC before freeing RX
+ ring on resume
 From: Alex Guo <alexguo1023@gmail.com>
-To: Vladimir Oltean <olteanv@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org
-Date: Wed, 23 Dec 2026 07:50:25 +0000
-Message-ID: <179801222589.3130495.14977763803577291865@gmail.com>
+To: Florian Fainelli <florian.fainelli@broadcom.com>,
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>
+Cc: Florian Fainelli <f.fainelli@gmail.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Wed, 23 Dec 2026 07:51:19 +0000
+Message-ID: <179801227981.3131752.13658350696527818514@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,67 +96,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 
-sja1105_ptp_clock_register() registers the PHC with ptp_clock_register()
-and then returns the result of sja1105_ptp_reset(), which writes to the
-switch over SPI and can fail. In that case the clock stays registered, but
-sja1105_setup() treats the failure as 'not registered' and unwinds from
-out_flower_teardown, skipping sja1105_ptp_clock_unregister().
+In bcm_sysport_resume(), RDMA and the UniMAC receiver and transmitter
+are already enabled when tdma_enable_set() is called. If enabling TDMA
+times out, the error path jumps to out_free_rx_ring, which unmaps and
+frees all RX buffers while the RX DMA engine and the MAC receiver are
+still running.
 
-The PHC and its aux worker are then left live while the driver's private
-data is torn down, and the ptp_clock object is leaked.
+This only happens when the TDMA enable times out during system resume,
+but incoming frames can then be written by the controller into unmapped
+and freed skb memory. bcm_sysport_fini_rx_ring() expects the caller to
+have disabled RDMA, and warns "RDMA not stopped!" otherwise.
 
-Unregister the clock in sja1105_ptp_clock_register() when
-sja1105_ptp_reset() fails. sja1105_ptp_clock_unregister() is a no-op once
-ptp_data->clock is NULL, so the later unwind remains safe.
+Disable the UniMAC RX/TX and RDMA before freeing the rings on this error
+path, in the same order as bcm_sysport_suspend().
 
-Fixes: bb77f36ac21d ("net: dsa: sja1105: Add support for the PTP clock")
+Fixes: 40755a0fce17 ("net: systemport: add suspend and resume support")
 Signed-off-by: Alex Guo <alexguo1023@gmail.com>
 ---
 
     Evidence that the bug can trigger:
-    sja1105_setup() -> sja1105_ptp_clock_register() (sja1105_main.c:3062) -> ptp_clock_register() at sja1105_ptp.c:908 succeeds, then sja1105_ptp_reset() -> sja1105_ptp_commit() SPI write fails; sja1105_setup() jumps to out_flower_teardown (main.c:3066), which skips out_ptp_clock_unregister (main.c:3109).
+    - PM resume (SIMPLE_DEV_PM_OPS) -> bcm_sysport_resume()
+      drivers/net/ethernet/broadcom/bcmsysport.c
+      -> bcm_sysport_init_rx_ring() :2822, rdma_enable_set(priv, 1) :2832
+      -> umac_enable_set(priv, CMD_RX_EN, 1) :2852, CMD_TX_EN :2857
+      -> tdma_enable_set(priv, 1) :2859 fails (-ETIMEDOUT, :1631-1655)
+      -> goto out_free_rx_ring -> bcm_sysport_fini_rx_ring() :2874
+         (dma_unmap_single + free skbs, :1725-1735) with RDMA and MAC RX on.
+    - bcm_sysport_suspend() (:2732-2734) and bcm_sysport_stop() (:2087-2098)
+      disable UniMAC RX and RDMA before freeing; fini_rx_ring() says the
+      caller must disable RDMA (:1717-1720).
+    - Trigger: TDMA enable timeout on resume, i.e. a hardware malfunction.
+      Rare, but the consequence is DMA into freed memory.
     
     Similar fixes:
-    - dc596e3fe63f net: dsa: sja1105: call dsa_unregister_switch when allocating memory fails (error-unwind fix in the same driver)
-    - 022522aca430 net: dsa: sja1105: reorganize probe, remove, setup and teardown ordering (defines the unwind order used in sja1105_setup())
+    - 25c1f6111034 ("net: stmmac: stop DMA before freeing descriptors on open"):
+      same shape, DMA engine left running while rings are freed on an error
+      path; adds the stop before the free, matching the normal teardown.
+    - 0f7ba7bc46fa ("net/sonic: Fix some resource leaks in error handling paths"):
+      seed fix, error path missing a step that the normal teardown has.
     
-    Not done: no reproducer; not run on hardware.
-
-    Build: Compile-tested with x86_64 allmodconfig: drivers/net/dsa/sja1105/sja1105_ptp.c.
+    Build: Compile-tested with x86_64 allmodconfig: drivers/net/ethernet/broadcom/bcmsysport.c.
     
     How it was found: by an LLM-based static analysis tool that starts from
     existing bug fixes and looks for other code with a similar bug pattern,
     then confirmed by reading the code. It has not been reproduced at
-    runtime.
+    runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
+    hardware.
 
- drivers/net/dsa/sja1105/sja1105_ptp.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/broadcom/bcmsysport.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/dsa/sja1105/sja1105_ptp.c b/drivers/net/dsa/sja1105/sja1105_ptp.c
-index 350f958dcb2a..9c8b68fbbc4d 100644
---- a/drivers/net/dsa/sja1105/sja1105_ptp.c
-+++ b/drivers/net/dsa/sja1105/sja1105_ptp.c
-@@ -879,6 +879,7 @@ int sja1105_ptp_clock_register(struct dsa_switch *ds)
- {
- 	struct sja1105_private *priv = ds->priv;
- 	struct sja1105_ptp_data *ptp_data = &priv->ptp_data;
-+	int rc;
+diff --git a/drivers/net/ethernet/broadcom/bcmsysport.c b/drivers/net/ethernet/broadcom/bcmsysport.c
+index bc88a27da16b..a25a73ccf9e2 100644
+--- a/drivers/net/ethernet/broadcom/bcmsysport.c
++++ b/drivers/net/ethernet/broadcom/bcmsysport.c
+@@ -2859,7 +2859,7 @@ static int __maybe_unused bcm_sysport_resume(struct device *d)
+ 	ret = tdma_enable_set(priv, 1);
+ 	if (ret) {
+ 		netdev_err(dev, "TDMA timeout!\n");
+-		goto out_free_rx_ring;
++		goto out_disable_rdma;
+ 	}
  
- 	ptp_data->caps = (struct ptp_clock_info) {
- 		.owner		= THIS_MODULE,
-@@ -914,7 +915,11 @@ int sja1105_ptp_clock_register(struct dsa_switch *ds)
+ 	phy_resume(dev->phydev);
+@@ -2870,6 +2870,9 @@ static int __maybe_unused bcm_sysport_resume(struct device *d)
  
- 	timer_setup(&ptp_data->extts_timer, sja1105_ptp_extts_timer, 0);
+ 	return 0;
  
--	return sja1105_ptp_reset(ds);
-+	rc = sja1105_ptp_reset(ds);
-+	if (rc)
-+		sja1105_ptp_clock_unregister(ds);
-+
-+	return rc;
- }
- 
- void sja1105_ptp_clock_unregister(struct dsa_switch *ds)
++out_disable_rdma:
++	umac_enable_set(priv, CMD_RX_EN | CMD_TX_EN, 0);
++	rdma_enable_set(priv, 0);
+ out_free_rx_ring:
+ 	bcm_sysport_fini_rx_ring(priv);
+ out_free_tx_rings:
 -- 
 2.43.0
 
