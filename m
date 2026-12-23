@@ -1,84 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.218.115.239
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798038282;
-	b=JQoohT56G9kGjUASFb+vJ2nIyMxKtvREWkeTe+Z4PCM1Pujj7VBBygKCY+aAjTrL8xu4
-	 7qLYhkMHQvifoFDPT6RPWJI/hEO1y5XJW8rke09l2YcRQUPSDOWoR8IUfB6gIpM9r0Vev
-	 y2xElWOeROpglBbRlkvwOizLIioU/WD40dMs39y+XoAF6LuTaBtWhm/VLhv6pCU7q1Ul1
-	 Mkh7zbyoVP7CuqfRxFOZh29ujBNNBpa6OTYEomMN0Oi4EkCRHpoQWOiPrMkDgPsukXGEL
-	 hq6kH2X+fJJCmVSEK0L5UOWSIhztQ9hrVGeIAb429BCZ0pA1T7RFhhaKM5Sd9l6QI+Q==
+	t=1798038324;
+	b=JXN5yOzxVHzd+KQH+QZ1tIVFT8z/6HsXlXnOdU/TIEL6HOJZEf3imPrl6xEZTW9i5Y2c
+	 x2l0oNB7GREY/krVF92nHLkTvqiV+ImCYQlKnb20wVgiPvbY4nERaKjJZqn17ViGuC4DX
+	 1tcAnnEtYILFMIbafnB52YLf5iawnju1XE3QCeKB3oVVPBzspB98ZVoFYD0GEiAcu4epZ
+	 g3oO6IFbtWbJ3ZVSU+9HRIXgWMFOFGjPFRPaW84kzdCKVuJIMh0luy5fSNMjRlL0TgZtZ
+	 rjAnMOrxvJqY1xTZC02Y6d6pgpNa8yx/8XAKjudbX6uy/c7NYvK7AZuvyHZORMrIPLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798038282;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:X-Originating-IP:X-ClientProxiedBy:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798038324;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=jCc31z8qf7HI3c6tw+JRnXb84IYbrYCIFKSH87eI1Mg=;
-	b=K3j5jYoBcc56hz3305kwaSbf7Q1SRtgtS1ioVfNMXbJ4zN08KiQspQFqeETV3lq2k5Z4
-	 ItCO7kP2m03r4h6erV5j2tjKe55fRP3VirZP5b3QFkg88aA3DSDL4xztZzff3F5608w7B
-	 hnxJnmo1FNuLIiq9mUt0Gxlb9ETmoHokVDOvtI6pADFPrhfYekG1dmRmunwGT4reONuO1
-	 xmdK0n6SXEc2jRwGbqGE195FWnScYYDoadcdM9ljp6DRPWbW5DqQ+VifYM4EXCnANXUf3
-	 SpdGKjeGilnEm9S0Wq7nmNlaJeU5RGSPtp7qiR2YvNmhYefgQ5p6HBCxuItBwjNtgAQ==
+	bh=Jil+DQA7mP+/CrBuUM1dJJfcr6XSgu3e6pTFALbe2a8=;
+	b=O9ISi5z7RgBvdW0gwPUSno1sLpBe7UIicMxKquxKYV5yS7fBDtLBbx4DZvOQq6cywbDZ
+	 kLJ7EpTbo8vEx+selTXXQlxTbw9iSkxOmcHmKAaFPG1VTj1EwjninIQVmfFL7aBaf/4jb
+	 mR0MTbXSb3CIrlKtNCl4XyNjW+wo0RjcqZxjMJdVwz3naQWhLzzbae6fuWZpXTvYGyniH
+	 BpYNCp9WjBltuH291fBEnonhLPfgHzFjJDdMmss/1aUDluXlYektHoez0VRmJviIcHmk9
+	 Le0KjhASJ54yS89XeOFZWlrLmwy2m0y8uCKCSO4eY+8taQRsyE4ZtvhesPQmPb1Vqzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=aFeIVy2q;
-	arc=none smtp.remote-ip=34.218.115.239
-Received: from pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com [34.218.115.239])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b="bQAFO/4f";
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 891F2606A31A;
-	Wed, 23 Dec 2026 15:04:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 891F2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB87606A31A;
+	Wed, 23 Dec 2026 15:05:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FB87606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=aFeIVy2q
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1798038282; x=1829574282;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=jCc31z8qf7HI3c6tw+JRnXb84IYbrYCIFKSH87eI1Mg=;
-  b=aFeIVy2q9vwZmzcCCmoTI25tlErvkce638pwuNGMR2GucznDyjC1plYA
-   zDCfl4H3pRFapeKgYjzpJf/DMd+GYJMZVXgnAuQgti0GGwiPWWpH0XFO1
-   yWoDd8nbIb0lOPwIOonzB70XDSLyuz/OFXjgmzSH8NK15u0W4iJStDG/h
-   ILY4lgK3rE8Ofu2CtgI/izDBU4VO95Z/m45Y2OM94U2zQE+49bHLcu1si
-   /4MjD0+BmWY5pKSUAcoX/hUfY2A63dc+cS1Ap03WTa/MhfHmLGL8PazfB
-   GECCULl4JNGVZfF1ax+ZnWN1zgav1lzgSIE7oKjz4hylGzP9ZxiFMFolk
-   g==;
-X-CSE-ConnectionGUID: KS0PDf+dT/yyaUH2/vHzjw==
-X-CSE-MsgGUID: g3NnGCQoSmqGHvHRMPRjHw==
-X-IronPort-AV: E=Sophos;i="6.29,122,1794873600"; 
-   d="scan'208";a="37611909"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 15:04:40 +0000
-Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:3413]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.40.20:2525] with esmtp (Farcaster)
- id 17441fbe-2851-45b6-8c40-56e0659703d2; Wed, 23 Dec 2026 15:04:40 +0000 (UTC)
-X-Farcaster-Flow-ID: 17441fbe-2851-45b6-8c40-56e0659703d2
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 23 Dec 2026 15:04:39 +0000
-Received: from dev-dsk-sieberf-metal-1a-7543e84d.eu-west-1.amazon.com
- (172.19.116.227) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58; Wed, 23 Dec 2026
- 15:04:38 +0000
-From: Fernand Sieber <sieberf@amazon.com>
-To: Bjorn Helgaas <bhelgaas@google.com>
-CC: Lukas Wunner <lukas@wunner.de>, =?UTF-8?q?Ilpo=20J=C3=A4rvinen?=
-	<ilpo.jarvinen@linux.intel.com>, Shuai Xue <xueshuai@linux.alibaba.com>,
-	Priyank Rathod <rathodpriyank@google.com>, <linux-pci@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <nh-open-source@amazon.com>, "Hendrik
- Borghorst" <hborghor@amazon.de>, Fernand Sieber <sieberf@amazon.com>
-Subject: [PATCH v4 3/3] PCI: pciehp: Remove devices below a slot whose power control reads off
-Date: Wed, 23 Dec 2026 17:03:37 +0200
-Message-ID: <20261223150337.65562-4-sieberf@amazon.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261223150337.65562-1-sieberf@amazon.com>
-References: <20261223150337.65562-1-sieberf@amazon.com>
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=bQAFO/4f
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
+	Cc:To:From:From:Reply-To; bh=Jil+DQA7mP+/CrBuUM1dJJfcr6XSgu3e6pTFALbe2a8=;
+	t=1798038324; x=2113398324; b=bQAFO/4fUL8EEnXWTIuaw4XEbaNQ5kNsY9DjsGDnwGXfyKh
+	Llc/I+ISQS2XIlQSLioBpwofWuLSC1QxLwLrGyL+rXyDhBtz752X2dEOV9FcXmQn1RDOO6vy+OSem
+	RE70qWzxGh9gPlWapD0LCr+UFcWQ8t3y/0nPSOZARR+HyBotHVmmGm/0p3vpPSDid0BIzt8YeX7dW
+	80QE8V4EEWza/cS+8y2h4SbezmH/u9pDOhrFEVSgRD6VN+SzeHshDQtIOPeysep1BvIh6QnXUc/tR
+	QI7Nj97o29H0bLXRe6X65vFcyZY25x1IU013SuSQn2wzTgD+YSgHmOPE1XW/Bqbg==;
+Received: from [58.29.145.179] (helo=localhost)
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
+	(envelope-from <changwoo@igalia.com>)
+	id 1xgNu3-00000009WEa-3ss2;
+	Wed, 23 Dec 2026 16:05:21 +0100
+From: Changwoo Min <changwoo@igalia.com>
+To: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>
+Cc: Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	david.dai@linux.dev,
+	Gavin Guo <gavinguo@igalia.com>,
+	bpf@vger.kernel.org,
+	sched-ext@lists.linux.dev,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	changwoo@igalia.com,
+	kernel-dev@igalia.com
+Subject: [PATCH bpf-next v4 1/3] selftests/bpf: libarena: Order equal rbtree keys FIFO
+Date: Thu, 24 Dec 2026 00:05:04 +0900
+Message-ID: <20261223150506.447388-2-changwoo@igalia.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261223150506.447388-1-changwoo@igalia.com>
+References: <20261223150506.447388-1-changwoo@igalia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,75 +83,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-__pciehp_disable_slot() returns early when Power Controller Control
-reads off, on the assumption that nothing is enumerated below a slot
-without power.  Power Controller Control only reflects the last value
-written, so the assumption fails when the platform hands over a
-populated slot with it set to off.  A removal request, whether from the
-Attention Button, sysfs or a presence or link change, then logs
-"Already disabled" and leaves the devices bound, and
-pciehp_disable_slot() still moves the slot to OFF_STATE.  The driver
-keeps a device that may be gone, and I/O to it doesn't complete.
+An RB_DUPLICATE tree links a new key to the left of an equal one, so
+rb_least() and rb_pop() return the newest of several equal keys. A
+queue of tasks keyed by vtime should instead serve equal keys in
+arrival order, as sched_ext's vtime-ordered DSQs do.
 
-Skip the early return while devices are enumerated below the slot, and
-remove them as for a slot that reads powered on.
+Send equal keys right on insert, as the kernel's rb_add() does. A new
+node then lands after every node with an equal key. Rotations and
+removals preserve the in-order sequence, so equal keys stay in
+insertion order without a tie-break field.
 
-Link: https://lore.kernel.org/all/20261218134501.3198-1-sieberf@amazon.com/
-Signed-off-by: Fernand Sieber <sieberf@amazon.com>
-Reviewed-by: Priyank Rathod <rathodpriyank@google.com>
+Add a selftest that interleaves equal keys while the tree grows and
+checks the pop order.
+
+Signed-off-by: Changwoo Min <changwoo@igalia.com>
+Reviewed-by: Alexei Starovoitov <ast@kernel.org>
+Reviewed-by: Emil Tsalapatis <emil@etsalapatis.com>
 ---
- drivers/pci/hotplug/pciehp_ctrl.c | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ .../bpf/libarena/include/libarena/rbtree.h    |  6 +--
+ .../bpf/libarena/selftests/test_rbtree.bpf.c  | 37 +++++++++++++++++++
+ .../selftests/bpf/libarena/src/rbtree.bpf.c   |  6 +--
+ 3 files changed, 43 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/pci/hotplug/pciehp_ctrl.c b/drivers/pci/hotplug/pciehp_ctrl.c
-index 88e29e0bb0448..4fb5c46488453 100644
---- a/drivers/pci/hotplug/pciehp_ctrl.c
-+++ b/drivers/pci/hotplug/pciehp_ctrl.c
-@@ -363,17 +363,29 @@ static int pciehp_enable_slot(struct controller *ctrl)
+diff --git a/tools/testing/selftests/bpf/libarena/include/libarena/rbtree.h b/tools/testing/selftests/bpf/libarena/include/libarena/rbtree.h
+index 486428911d96..00e63b12d82e 100644
+--- a/tools/testing/selftests/bpf/libarena/include/libarena/rbtree.h
++++ b/tools/testing/selftests/bpf/libarena/include/libarena/rbtree.h
+@@ -45,9 +45,9 @@ enum rbtree_alloc {
+  * the existing node.
+  *
+  * RB_DUPLICATE: Allow nodes with identical keys in the rbtree.
+- * Finding/popping/removing a key acts on any of the nodes
+- * with the appropriate key - there is no ordering by time
+- * of insertion.
++ * Nodes with identical keys are kept in insertion order, so
++ * rb_least() and rb_pop() return the oldest of them. Finding
++ * or removing by key acts on any of them.
+  */
+ enum rbtree_insert_mode {
+ 	RB_DEFAULT,
+diff --git a/tools/testing/selftests/bpf/libarena/selftests/test_rbtree.bpf.c b/tools/testing/selftests/bpf/libarena/selftests/test_rbtree.bpf.c
+index 856c484a009a..1e2a0fac1e4f 100644
+--- a/tools/testing/selftests/bpf/libarena/selftests/test_rbtree.bpf.c
++++ b/tools/testing/selftests/bpf/libarena/selftests/test_rbtree.bpf.c
+@@ -248,6 +248,43 @@ __weak int test_rbtree_duplicate(void)
+ 	return rb_destroy(rbtree);
+ }
  
- static int __pciehp_disable_slot(struct controller *ctrl, bool safe_removal)
++#define FIFO_NR_NODES	64
++#define FIFO_NR_KEYS	4
++
++SEC("syscall")
++__weak int test_rbtree_duplicate_fifo(void)
++{
++	const u64 per_key = FIFO_NR_NODES / FIFO_NR_KEYS;
++	struct rbtree __arena *rbtree;
++	u64 key, value;
++	int ret, i;
++
++	rbtree = rb_create(RB_ALLOC, RB_DUPLICATE);
++	if (!rbtree)
++		return 1;
++
++	for (i = 0; i < FIFO_NR_NODES && can_loop; i++) {
++		ret = rb_insert(rbtree, i % FIFO_NR_KEYS, i);
++		if (ret)
++			return 2;
++	}
++
++	for (i = 0; i < FIFO_NR_NODES && can_loop; i++) {
++		ret = rb_pop(rbtree, &key, &value);
++		if (ret)
++			return 3;
++
++		/* All of key 0 in insertion order, then all of key 1, ... */
++		if (key != i / per_key)
++			return 4;
++
++		if (value != key + FIFO_NR_KEYS * (i % per_key))
++			return 5;
++	}
++
++	return rb_destroy(rbtree);
++}
++
+ static inline int
+ clean_up_noalloc_tree(struct rbtree __arena *rbtree)
  {
-+	struct pci_bus *parent = ctrl->pcie->port->subordinate;
- 	u8 getstatus = 0;
- 	int ret;
-+	bool empty;
+diff --git a/tools/testing/selftests/bpf/libarena/src/rbtree.bpf.c b/tools/testing/selftests/bpf/libarena/src/rbtree.bpf.c
+index 7f0f6dc3e17d..831a1ef1c2a1 100644
+--- a/tools/testing/selftests/bpf/libarena/src/rbtree.bpf.c
++++ b/tools/testing/selftests/bpf/libarena/src/rbtree.bpf.c
+@@ -171,7 +171,7 @@ struct rbnode __arena *rbnode_least_upper_bound(struct rbnode __arena *subtree,
+ 		return NULL;
  
- 	if (POWER_CTRL(ctrl)) {
- 		ret = pciehp_get_power_status(ctrl, &getstatus);
- 		if (ret)
- 			return ret;
- 		if (!getstatus) {
--			ctrl_info(ctrl, "Slot(%s): Already disabled\n",
--				  slot_name(ctrl));
--			return -EINVAL;
-+			/*
-+			 * Power Controller Control only reflects the last
-+			 * write, so devices may still be enumerated below a
-+			 * slot that reads off.  Remove them nonetheless.
-+			 */
-+			down_read(&pci_bus_sem);
-+			empty = list_empty(&parent->devices);
-+			up_read(&pci_bus_sem);
-+			if (empty) {
-+				ctrl_info(ctrl, "Slot(%s): Already disabled\n",
-+					  slot_name(ctrl));
-+				return -EINVAL;
-+			}
- 		}
+ 	while (can_loop) {
+-		dir = (key <= node->key) ? 0 : 1;
++		dir = (key < node->key) ? 0 : 1;
+ 
+ 		if (!node->child[dir])
+ 			break;
+@@ -278,8 +278,8 @@ int rb_node_insert(struct rbtree __arena *rbtree,
  	}
  
+ 	node->parent = parent;
+-	/* Also works if key == parent->key. */
+-	if (key <= parent->key)
++	/* An equal key goes right, after the existing ones. */
++	if (key < parent->key)
+ 		parent->left = node;
+ 	else
+ 		parent->right = node;
 -- 
-2.47.3
-
-
-
-
-Amazon Development Centre (South Africa) (Proprietary) Limited
-29 Gogosoa Street, Observatory, Cape Town, Western Cape, 7925, South Africa
-Registration Number: 2004 / 034463 / 07
+2.56.1
 
