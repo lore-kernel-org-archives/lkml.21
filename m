@@ -1,63 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=49.128.194.67
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798019908;
-	b=3uVSCXBEQzqtf8awHTlSB98+yRtv8T7iP4gebgaqyHr8cPNa7hox8FKu410IBW4yFnuz
-	 sNmAXOl4hP5eTORTQgtOPPWRrpI8PjjrLIa5YOrbTRG4tESa7rQW1/XaqTAGRqYChM5AR
-	 EcTMcbO/95CJlwDHJ51Aw8oEHM0H2d+W1uqd5/mKuLDJJ2JmMGEeDdZ9RGyXlK5nBsk5s
-	 S6TwUp2VyhJXh4vLbUCVe5zzQcpweJodQ2GqNraKgBXs0FUl2dCpNK2OD4IXAT1ZilRam
-	 Flwi4MY9oBkZZsKjgE4F9I1Qh58M2gC/yXkvNpkqzCjuFwKHgT/j4BWjDXhQnRDfJuQ==
+	t=1798020042;
+	b=Q3VLb4cH7KL+6WEsHlGAqT37JOxTPz86SINqay3fAZ6+pa95/Hez1VmEL/Wchr3fqWOA
+	 oTuS27RiBqiRnXjbm5vpu/JmJFeCdE0OyvUYYHVVEKetAk8pc9q+6y6+z0r/LOZ9XHI9/
+	 oS9NNvtGNywPjNm9ilCAWehtdcLLNyL42qQq2sWuj+dFCGmgEtduPv5GNF4m/fdN2kCI7
+	 kQ+fcZkY2rmYc0/xxZlHI/ytezlalXR38Zs+HGziK37ss3qNiFLhsK2ScqMuN2DeXPgkH
+	 co3r58POWcAXSiFdBpUbhNge61XGiVKJwRfq+T8LIeSq2iQ2vvFIG4oKmLsf8Z6h6nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798019908;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=b6ROEvOg2vgXn2vzni0mXSo+/BEggHH9YScuiNduQDg=;
-	b=y7NluBi8u3z7xHpVH8Fx1RjFO5k6uywpLK13NU5zBa3re6b9Yhj1NFVga/vO3NdtU2qx
-	 mSbOXkKnjfV2JAjTsk1081mPxf+0FJnTEqCk8VRHj5B8fE5V4r8JRl8bWblE3nrONeqRA
-	 QVx/16yA9tVJLqsEs4wx9gFqnDrWPZ5Wu9kvfC9hWN3O9pp+lsXdg1PEE+ELNVzHwJZH5
-	 zMSFYBRbPd8RWHmy7fRMc7Wwr4GPrdufoeh+iUXluZ+thaW96ZdNapqxMC7SEkIg8qLNw
-	 Q0iaDyWdDRfkdQRyIPIATKeUSd2yZ3Dh98qMIUj2pz5utl+w1Ne0F6Ptaor9nYj3QGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798020042;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4dVVp/bNcAxY4vaoDeZpRe9DZ8jwp7AMbTNDP5Xes+I=;
+	b=X94MIaR1ypsZuZaSsZnfNup3NFyNVTQHyRzAJaj1R3XYZKKEvynp2+oFAnOAR98pVCH1
+	 O9cGryM+d5yjVN8EAw36K6Sw2e6102AQnqC8ACizC3AelchnUj//M+aZOlHlIEvMZixSl
+	 wtGMiGTPZSwe8boS07TP2zNzcKgwrc3fgZDJoJTdtw/6viU/rxJ5A44L70a7MsBBoibBb
+	 SMSH0Y0AVEsoEq4YX63X05l28Tu6MSJVJthmfglDM54idYojHfec0HQO34cY1RwrTiMBJ
+	 +6cuhGu+n7Vle1RymPthKw/6Hc2heEfkDGpRe5tOsIzuBlpjZGhPduCLJ4I0Vmyg1sQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ucgroup.io;
-	spf=pass smtp.mailfrom=ucgroup.io;
-	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=ed25519-sha256 header.s=v1-ed25519-20260727 header.b=SQeSvFyu;
-	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=rsa-sha256 header.s=v1-rsa-20260727 header.b=HvTQm4TC;
-	arc=none smtp.remote-ip=49.128.194.67
-Received: from starwalt.ucgroup.io (starwalt.ucgroup.io [49.128.194.67])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UZ3GyesK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54FF7606A31A;
-	Wed, 23 Dec 2026 09:58:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54FF7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ucgroup.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ucgroup.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F57A606A334;
+	Wed, 23 Dec 2026 10:00:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=ed25519-sha256 header.s=v1-ed25519-20260727 header.b=SQeSvFyu;
-	dkim=pass (2048-bit key, unprotected) header.d=ucgroup.io header.i=@ucgroup.io header.a=rsa-sha256 header.s=v1-rsa-20260727 header.b=HvTQm4TC
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20260727; d=ucgroup.io; c=relaxed/relaxed; r=y;
-	h=Message-ID:Date:Subject:To:From; t=1798019889; bh=b6ROEvOg2vgXn2vzni0mXSo
-	+/BEggHH9YScuiNduQDg=; b=SQeSvFyu/gWJMW8TSKA31yssc9vusoaZ1CUpOfRDb+uw7pOFrN
-	3fjxSCjrDLLFx7/peqYtzZ4JUkQxuAOIWXAA==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20260727; d=ucgroup.io; c=relaxed/relaxed; r=y;
-	h=Message-ID:Date:Subject:To:From; t=1798019889; bh=b6ROEvOg2vgXn2vzni0mXSo
-	+/BEggHH9YScuiNduQDg=; b=HvTQm4TCAx3chYkCiNSQZwcMgbkf2/C9skmr6CURmQqHrlVWHq
-	G/o3ydvtIISsXU/OfECqIXfojtgTS5q1FGOXvB7JTyvZ/iW7bXhYztnEZzZGUd5L7T23fvvHl8X
-	c6fhfoCXUm3XzYkDK4wOynCGRnUWZhhOIdgf4nSj5OiOTVGZzGiFqtrjP4C09mmhKn60KIje2ii
-	2n+7UtzSaWy6U7PE0WPGj7CKT0znR8tQkc5d5Thw/+mrW1dbcBVUOJbbK1RaZ3s2SJ8HXd+2pTG
-	9taeo2dQ0YBr3X9zOA5MQGIKTd6eOfx+krlQXw6GuVujCZ/oEuBCtvRd6K3/7PtUbTw==;
-From: Bongjin Jeong <raum.jeong@ucgroup.io>
-To: Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] arm64: tegra: Fix VDD_3V3_AO voltage on Jetson Orin NX/Nano module
-Date: Wed, 23 Dec 2026 18:58:01 +0900
-Message-ID: <20261223095801.1353-1-raum.jeong@ucgroup.io>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UZ3GyesK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D22D1F000DA;
+	Wed, 23 Dec 2026 10:00:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798020041;
+	bh=4dVVp/bNcAxY4vaoDeZpRe9DZ8jwp7AMbTNDP5Xes+I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UZ3GyesKZeKmw091GBMffKBFZWQWZED3qArrwr701ULBcXe8w99W+r4qMXt0nxtbh
+	 gkRzsJWhRZTAgT7wDAUGDt7WGZAS+gClChpMSgXdPOVFQw4tBRfRHobIVxaCdNvv2F
+	 DtGJWWDh9WfWXsBp6HDsnqdLde4kmx6UZTi5RceVYmIX/vMTHLQ9Q4LTfF5rVZElBj
+	 oKrlcpD9lxAfxhj6i5yvFyi4RyP1IAGPEOh8WiVXpskvEA2fE9pb1W6fl3alGvFCEJ
+	 LO+27hh520NIK/IOR4SyqoWbEB6hPxUFlndCL9mHnGrv7jYDQS7pug+pKiqN/hp4R/
+	 2S2zLPTXozWkQ==
+Date: Wed, 23 Dec 2026 11:00:39 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: "lianfeng.ouyang" <lianfeng.ouyang@starfivetech.com>
+Cc: Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Alexandre Ghiti <alex@ghiti.fr>, linux-edac@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-kernel@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
+	devicetree@vger.kernel.org, Albert Ou <aou@eecs.berkeley.edu>, 
+	Paul Walmsley <pjw@kernel.org>, Rob Herring <robh@kernel.org>, linux-riscv@lists.infradead.org
+Subject: Re: [PATCH v3 1/2] dt-bindings: edac: Add RISC-V RERI error bank
+Message-ID: <20261223-wise-tested-bull-941ef4@quoll>
+References: <20261222122507.3572-1-lianfeng.ouyang@starfivetech.com>
+ <20261222122507.3572-2-lianfeng.ouyang@starfivetech.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,33 +60,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261222122507.3572-2-lianfeng.ouyang@starfivetech.com>
 
-The fixed regulator VDD_3V3_AO on the P3767 module is described with
-33000000 microvolts (33 V). The rail is 3.3 V, as its name says and as
-the same rail is described for P3701.
 
-Fixes: 13b0aca303e9 ("arm64: tegra: Support Jetson Orin NX")
-Signed-off-by: Bongjin Jeong <raum.jeong@ucgroup.io>
----
- arch/arm64/boot/dts/nvidia/tegra234-p3767.dtsi | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+On Tue, 22 Dec 2026 20:25:06 +0800, lianfeng.ouyang wrote:
+> From: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
+> 
+> Add a binding for the error banks that implement the RISC-V RAS
+> Error-record Register Interface (RERI). An error bank logs the errors
+> detected by a hardware component in its error records, and can signal
+> them with a high-priority and a low-priority RAS signal. Each error
+> source of the component is wired to one error record of the bank.
+> 
+> The RERI registers do not tell which error source a record belongs to.
+> Describe the component with the standard "label" property and the error
+> sources with "riscv,record-names", one name per record, so that an error
+> can be attributed to the hardware that reported it.
+> 
+> The first user is the StarFive JHB100 SoC, which collects the SRAM ECC
+> and datapath parity errors of its partitions in RERI error banks. Its
+> error banks are clocked and reset by the Peripheral-1 clock and reset
+> generator. They do not record errors while the clock is gated or the
+> reset is asserted, and asserting the reset clears the error records.
+> 
+> RERI does not specify how the RAS signals are wired, so only require the
+> [...]
 
-diff --git a/arch/arm64/boot/dts/nvidia/tegra234-p3767.dtsi b/arch/arm64/boot/dts/nvidia/tegra234-p3767.dtsi
-index 9e9e80d57..8dd479f43 100644
---- a/arch/arm64/boot/dts/nvidia/tegra234-p3767.dtsi
-+++ b/arch/arm64/boot/dts/nvidia/tegra234-p3767.dtsi
-@@ -165,8 +165,8 @@ vdd_1v8_ao: regulator-vdd-1v8-ao {
- 	vdd_3v3_ao: regulator-vdd-3v3-ao {
- 		compatible = "regulator-fixed";
- 		regulator-name = "VDD_3V3_AO";
--		regulator-min-microvolt = <33000000>;
--		regulator-max-microvolt = <33000000>;
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
- 		regulator-always-on;
- 		vin-supply = <&vdd_5v0_sys>;
- 	};
--- 
-2.43.0
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+
+Best regards,
+Krzysztof
+
+
+
 
