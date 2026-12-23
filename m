@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797984886;
-	b=dT0BGp6LA+7Rtbv4p7zAG0RsbOODbTjjkYFglEX0LMPxLrPizbCcVHODRIBO3O1bjeeQ
-	 OkE5l1Mnjt0TKnUUPGiNMN/sKwVB98IaG0ut3Evd4KrNCsTaO24WwSFfItj1LjBSQFK5h
-	 bsz6bdTCPGFiAYXfERz0xo5JqMBwzKglPE7gM2Hix2PEptsmQr4jNVbkDInDljPDzAIm+
-	 tTWzf7ae834dAfSZ3dWGDktaSYwCCiot0N0I+gy9jkZH8PTgHinLBg5Jwb0OIWWChRviU
-	 RX59I08VzQ2k31mmPpSSow6incabsnGGX2dvrLPPlKgQVFbR8LwrOASi0yucc1GCDOQ==
+	t=1797984888;
+	b=D3kh2/ptgh5P+cqc5Mr6RFZrdEW1CCtabtoStIA5k/DXsRXl0JsXFaugQDKHnjINBOA8
+	 s47QTJS8VNhEzRXZA0RNYFYd6HaJ0dbS3CKVhOPBFfOiNMjnLJJ6nCo6MWSFAo0bKIkMM
+	 zypzwoBpedGeCAEaQ7LNjv/XnlbxcgOloZdm9gVa5T0wwSyhINwXxdBUN4WOzgSP4P9Wo
+	 gXGRR2qLY+rEaJ/xW2MFVPF5BU8ZrEwRNkRRfrU+2G5ekabPWPNqEtUv2ztpgY6h6U0sh
+	 1EJVRHL43RcxmReivum3EhUmiHgM9KOYRlwKRzIOXpUgK7HIOUJxbPCeiydR9Sua+7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797984886;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797984888;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=aJ8XzASVtc/H3veGkDdwXVUa5l8ZqQROPlnltaskumY=;
-	b=rvJe4PWS08iSFZtn9EeHdeKlOCWDmqMZp0NKiZj0KDjDk3JQZ+YfbKqDAXdHdwV7bWZC
-	 UY+B02FAE1lSDKLTnqcGvy9Tg0hWiO6tOhkfYg/C4hAN04SJH6YBKIcHAQKIG9tRp2iHe
-	 mThJVT66GEDwjhRKPzZw+pEVq/picvHTUWkcJveb4lgN2M3Q90fctjacRStJ5UDWFUNhI
-	 oHZT+8IhfQzqSeXpwTNkOTRyigea4HyhC3OIiVGvEXf/4oGlBMgCaIqCUXz1zdCvISJj4
-	 XYMTyJgdUQrwedeolSEO9Hru8CyNWFK8A6A7epwi9+9NbY8E04FxJpiwkVQW8SMFHBA==
+	bh=Mu09KhzKFras4DpFs+KilWoXJB+VCSrq7jV8gaG1Dq4=;
+	b=CYyaO8TvObZb0btVAf1PzvFitxAWUxD1hKEm9AM9jAwQzwqysPKkIfrjMU5sGUitlK5C
+	 K5wdI/R9Pp3erpooa9J7pt5otD91vEIIt6ndv6PcBuKwg0Lf1amxAcypZO9ZFCunPM4Qc
+	 R9qydP9zLTGTvHwAhONwg+7TyQjfBTV2kbH7KKgB9+Z52jIZTL3wVNXaW0x1NhAyoGEIQ
+	 7+l317E6cbmwnw+ClZ/jtIZcPzp6nMcGUoN4wlmoWSOOQT7I//BNLikV//r9fXaZWVS4l
+	 PAuYGGA/Z+91bUJ9eOUKGpoA7wkznwGi6EayCroztEKsYoogVOUaszz5h7s2+DxKY/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZuihF5t;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LU3lhrvK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5A1F606A33E;
-	Wed, 23 Dec 2026 00:14:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5673C606A68D;
+	Wed, 23 Dec 2026 00:14:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZuihF5t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCF1E1F000D9;
-	Wed, 23 Dec 2026 00:14:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LU3lhrvK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8157C1F000DE;
+	Wed, 23 Dec 2026 00:14:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797984886;
-	bh=aJ8XzASVtc/H3veGkDdwXVUa5l8ZqQROPlnltaskumY=;
+	s=k20260515; t=1797984888;
+	bh=Mu09KhzKFras4DpFs+KilWoXJB+VCSrq7jV8gaG1Dq4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=DZuihF5t4uVOczDMtj4nAjWQaT8PV47mcyQPKeVVM6nbWQ4V9qP1c+/rKWTSQfzcB
-	 WlX1yClLBGt3xYTAbSfK8zs6PrheOYFJW9HgHOuhajDedoSbaz4iREaIc4qJrh+K+7
-	 /rUSej7HQ4l94Kumg+JdBZWGKw0W1ebI8x7CM9Qbx/w7wR0gn88p8ECOUMBbgjfNJ8
-	 +NAtwfRczguRJw0b1D3IPDrcE3UQ/+qh/mokso41s4wMjNyor5Ig4Ev+3Ec5XZlgbd
-	 ZVRjXbHjWd5gjAAEeCLgY/pv0KyvH3BrM39hH/cBXrAsgpjDSbyi1TVcesObF1eDBC
-	 WwyZ3E2eIVzrg==
-Subject: Re: [PATCH net v2 2/2] hv_netvsc: fall back to one queue when a sub
- channel fails to open
+	b=LU3lhrvKwP3tsY0b1itxzFbXmwVJxbctDUNk50k1anr7NamJHPRe6ZX0w3jHRPUxO
+	 A2neip2CRMJsrfKoteJVfKBfxA1eEBH+aN/z3UVBcn99BT67TrTiSLjH0k1vhCtZU9
+	 /Z/r2Hz/Wh6x/jwT045Dn74VGPb1XrKD4dGM0JlGF7YeM4EEtFZqMly1TA746qsx0v
+	 e61obXnSqfKb98om+Ht+xkXKkIdqcSKacVi5rzEVyVpgOlfEK15L9tJ9j5dfJF6FGw
+	 YArJ1fDpFmdTs2FXYKZFgguQfbAkqvW4Gnd0DaqvuLPe1g0ZUNvNQ/snNhf4GyDvrY
+	 4z3+dj4esnvnA==
+Subject: Re: [PATCH net v2] net/iucv: reconcile the socket state when
+ connect() severs the path
 From: netdev-bot+sashiko@kernel.org
-To: julius@bairaktaris.de
-Cc: netdev@vger.kernel.org, linux-hyperv@vger.kernel.org,
- haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- ernis@linux.microsoft.com, stephen@networkplumber.org,
+To: hexlabsecurity@proton.me
+Cc: kuba@kernel.org, wintera@linux.ibm.com, edumazet@kernel.org,
+ pabeni@redhat.com, willemb@google.com, davem@davemloft.net,
+ hidayath@linux.ibm.com, netdev@vger.kernel.org, nagamani@linux.ibm.com,
+ linux-s390@vger.kernel.org, horms@kernel.org, twinkler@linux.ibm.com,
  linux-kernel@vger.kernel.org
-Date: Wed, 23 Dec 2026 00:14:45 +0000
-Message-ID: <179798488535.179043.18354237003973513444@kernel.org>
-In-Reply-To: <20261218155018.993217-3-julius@bairaktaris.de>
-References: <20261218155018.993217-3-julius@bairaktaris.de>
+Date: Wed, 23 Dec 2026 00:14:47 +0000
+Message-ID: <179798488711.179043.11383135053382852375@kernel.org>
+In-Reply-To: <20261219-b4-disp-2c508754-v2-1-7895d7e943a4@proton.me>
+References: <20261219-b4-disp-2c508754-v2-1-7895d7e943a4@proton.me>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -67,10 +66,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 8 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 (1) · Medium: 4 · Low: 3
+Critical: 0 · High: 1 · Medium: 2 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,457 +77,194 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The new reopen/drop decision reads per-channel `opened` flags
-  that may not be final.
-- [Medium] After a sub channel fallback, the patch keeps nvdev->max_chn
-  so that `ethtool -L` can raise the channel count again.
-- [Medium] netvsc_sc_open() publishes its result with
-  `atomic_inc_return(&nvscdev->open_chn) == nvscdev->num_chn` and only…
-- [Medium] On the reopen path, netvsc_subchan_work(), which is the
-  subchan_work of the old nvdev queued on system_percpu_wq, frees its…
-- [Medium] hv_netvsc: orphaned unopened subchannels break CPU offline
-  when none open
-- [Low] The commit message lists only the hang in
-  netvsc_wait_until_empty() / napi_disable() as the pre-patch impact.
-- [Low] netvsc_subchan_setup() now calls netvsc_devinfo_get(nvdev) before
-  it sends the sub channel request.
-- [Low] When netvsc_subchan_setup() takes the reopen path, it calls
-  __netvsc_detach(ndev, nvdev).
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but there is still
-  a window during reconfiguration where netvsc_ndoxdp_xmit() can pick a…
+- [High] The fix's correctness argument ("Once the sever has returned,
+  the iucv tasklet runs no callback for the path") assumes the socket…
+- [Medium] The commit body understates what the bug does.
+- [Medium] The patch puts sk_state right only after iucv_sever_path() has
+  returned, so a CONNECTED-with-NULL-path window remains.
 
 --
 
-hv_netvsc: fall back to one queue when a sub channel fails to open
+net/iucv: reconcile the socket state when connect() severs the path
 
-netvsc_sc_open() now records which sub channels actually opened. If not
-all of them did, rndis_set_subchannel() fails. netvsc_attach() and the
-probe time sub channel work then fall back to one channel, and they set
-the device up again when some sub channel had already opened.
-netvsc_attach() also resets the real queue counts to 1 whenever it ends
-up with one channel.
+This patch handles a connack that arrives between iucv_sock_wait()
+failing and the iucv_sever_path() call in iucv_sock_connect(). If the
+socket is still IUCV_CONNECTED after the sever, it is moved to
+IUCV_DISCONN, so it no longer claims a connection whose path is gone.
 
-Link: https://github.com/microsoft/WSL/issues/41622
-
-> The next netvsc_detach() or netvsc_close() then hangs in
-> netvsc_wait_until_empty(), with RTNL held: napi_synchronize() waits for
-> NAPI_STATE_SCHED to clear, and a disabled NAPI keeps it set.
-
-[Severity: Low]
-The commit message only describes the hang. Before this patch, wasn't
-there also a NULL pointer dereference on the TX path?
-
-netvsc_sc_open() sets nvchan->channel = new_sc before it calls
-vmbus_open(). When vmbus_alloc_ring() fails with -ENOMEM, it returns
-before the ring info is set up, so new_sc->outbound.ring_buffer stays
-NULL.
-
-rndis_set_subchannel() then returned 0 and ran:
-
-	for (i = 0; i < VRSS_SEND_TAB_SIZE; i++)
-		ndev_ctx->tx_table[i] = i % nvdev->num_chn;
-	...
-	netif_set_real_num_tx_queues(ndev, nvdev->num_chn);
-
-A flow hashed to the failed queue then reaches netvsc_send_pkt():
-
-	u32 ring_avail = hv_get_avail_to_write_percent(&out_channel->outbound);
-
-That ends in hv_get_bytes_to_write() reading rbi->ring_buffer->read_index
-through a NULL ring_buffer.
-
-The patch fixes this as well. Could the commit message mention the oops,
-so that stable and CVE triage can see it?
-
-> diff --git a/drivers/net/hyperv/netvsc.c b/drivers/net/hyperv/netvsc.c
-> index a9d7afce4a753..a830018ee4ab5 100644
-> --- a/drivers/net/hyperv/netvsc.c
-> +++ b/drivers/net/hyperv/netvsc.c
-
-[ ... ]
-
-> @@ -130,16 +148,8 @@ static void netvsc_subchan_work(struct work_struct *w)
->  	}
->  
->  	rdev = nvdev->extension;
-> -	if (rdev) {
-> -		ret = rndis_set_subchannel(rdev->ndev, nvdev, NULL);
-> -		if (ret == 0) {
-> -			netif_device_attach(rdev->ndev);
-> -		} else {
-> -			/* fallback to only primary channel */
-> -			netvsc_drop_channels(nvdev, 1);
-> -			nvdev->max_chn = 1;
-> -		}
-> -	}
-> +	if (rdev)
-> +		netvsc_subchan_setup(rdev->ndev, nvdev);
->  
->  	rtnl_unlock();
->  }
+> it no longer has. A later sendmsg() or poll() reads iucv->path->msglim
+> through the NULL pointer in iucv_below_msglim(). The sever runs on
 
 [Severity: Medium]
-On the reopen path, netvsc_subchan_setup() frees the netvsc_device that
-owns this work item, through __netvsc_detach(). netvsc_attach() then
-publishes a new netvsc_device whose subchan_work is never queued. After
-that, what waits for this work, which is still running?
+Does this sentence cover the full impact? AF_IUCV depends on S390. The
+test notes after the --- separator say the NULL access lands in lowcore
+and does not fault. Later calls then run real IUCV operations with a
+struct iucv_path read from address 0, not just a read of msglim.
 
-netvsc_remove() cancels the work of the current device:
+iucv_sock_shutdown() checks only sk_state before it sends:
 
-	cancel_work_sync(&nvdev->subchan_work);
+net/iucv/af_iucv.c:iucv_sock_shutdown() {
+    ...
+	if ((how == SEND_SHUTDOWN || how == SHUTDOWN_MASK) &&
+	    sk->sk_state == IUCV_CONNECTED) {
+		if (iucv->transport == AF_IUCV_TRANS_IUCV) {
+			...
+			err = pr_iucv->message_send(iucv->path, &txmsg,
+				IUCV_IPRMDATA, 0, (void *) iprm_shutdown, 8);
+    ...
+}
 
-That is now the new, idle work item, so the call returns immediately.
-netvsc_drv_exit() only does rcu_barrier() and
-destroy_workqueue(netvsc_wq). This work runs on system_percpu_wq, which
-nothing flushes.
+iucv_sock_sendmsg() reads iucv->path->flags and passes iucv->path to
+iucv_send_iprm() or pr_iucv->message_send(). Either way,
+__iucv_message_send() then does:
 
-The old worker releases RTNL inside rtnl_unlock()->netdev_run_todo() and
-still has to return into netvsc_subchan_work(). If it is preempted there,
-can rmmod finish netvsc_remove() and free the module text before the
-worker resumes?
+	parm->dpl.ippathid = path->pathid;
 
-Before the patch, this work never replaced its own netvsc_device, so
-cancel_work_sync() in netvsc_remove() always waited for it.
+So the IUCV SEND goes out on a path id taken from lowcore. The notes
+mention this ("sent an IUCV SEND on path 0"), but that text does not go
+into git.
 
-> diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_drv.c
-> index beaa67c0c9194..ff30a9f2969c7 100644
-> --- a/drivers/net/hyperv/netvsc_drv.c
-> +++ b/drivers/net/hyperv/netvsc_drv.c
+Every IUCV user in the guest shares the path id space. An unprivileged
+user could send the 8 byte shutdown message, or a sendmsg() payload, on
+a path that may belong to another connection.
 
-[ ... ]
+Could the commit message mention shutdown() and the misdirected IUCV
+SEND? Stable and CVE triage rely on that information.
 
-> @@ -1032,13 +1040,31 @@ static int netvsc_attach(struct net_device *ndev,
->  	if (nvdev->num_chn > 1) {
->  		ret = rndis_set_subchannel(ndev, nvdev, dev_info);
+> diff --git a/net/iucv/af_iucv.c b/net/iucv/af_iucv.c
+> index ce13fe3c85b52..654056c6a05c4 100644
+> --- a/net/iucv/af_iucv.c
+> +++ b/net/iucv/af_iucv.c
+> @@ -789,8 +789,16 @@ static int iucv_sock_connect(struct socket *sock, struct sockaddr_unsized *addr,
+>  	if (sk->sk_state == IUCV_DISCONN || sk->sk_state == IUCV_CLOSED)
+>  		err = -ECONNREFUSED;
 >  
-> -		/* if unavailable, just proceed with one queue */
-> +		/*
-> +		 * If unavailable, proceed with one queue. A sub channel that
-> +		 * opened is closed only together with the primary channel, so
-> +		 * then set the device up again with one channel.
+> -	if (err && iucv->transport == AF_IUCV_TRANS_IUCV)
+> +	if (err && iucv->transport == AF_IUCV_TRANS_IUCV) {
+>  		iucv_sever_path(sk, 0);
+> +		/* A connack may have landed while the wait was unwinding; the
+> +		 * path is gone, so the socket must not still claim it.
 > +		 */
->  		if (ret) {
-> +			reopen = netvsc_subchan_opened(nvdev);
->  			netvsc_drop_channels(nvdev, 1);
-> -			nvdev->max_chn = 1;
+> +		if (sk->sk_state == IUCV_CONNECTED) {
+> +			sk->sk_state = IUCV_DISCONN;
+> +			sk->sk_state_change(sk);
+> +		}
 
 [Severity: Medium]
-What happens to the sub channels the host allocated when none of them
-opened?
+Can a lockless poll() still see IUCV_CONNECTED with a NULL path? The
+state is fixed only after iucv_sever_path() returns, but the connack can
+land during the sever:
 
-In that case netvsc_subchan_opened() returns false. netvsc_attach() and
-netvsc_subchan_setup() then only call netvsc_drop_channels(nvdev, 1) and
-keep the primary channel open.
+iucv_sock_connect()
+  iucv_sever_path(sk, 0)
+    xchg(&iucv->path, NULL)
+    pr_iucv->path_sever()
+      iucv_path_sever()
+        spin_lock_bh(&iucv_table_lock)   <- waits for the tasklet
 
-That case is not rare. In the fragmented memory scenario this patch is
-about, the order-8 ring allocation in vmbus_alloc_ring() is likely to
-fail for every offered sub channel. That gives opened == 0.
+iucv_tasklet_fn() (holding iucv_table_lock)
+  iucv_path_complete()
+    path = iucv_path_table[ipc->ippathid]   <- still registered
+    iucv_callback_connack()
+      sk->sk_state = IUCV_CONNECTED;
 
-By then NVSP_SUBCHANNEL_ALLOCATE has succeeded with num_subchn > 0, and
-the host has offered that many sub channels. For each one:
+The notes describe this ordering: "the sever waited for the callback,
+which set IUCV_CONNECTED before the sever returned".
 
-- vmbus_process_offer() binds a target_cpu with init_vp_index() and
-  links the channel on primary_channel->sc_list.
-- vmbus_add_channel_work() sets the state to CHANNEL_OPEN_STATE and
-  registers the sysfs kobjects before it calls netvsc_sc_open().
-- When vmbus_open() fails, the state stays CHANNEL_OPEN_STATE.
+>From that point until the new sk->sk_state = IUCV_DISCONN store, the
+socket is IUCV_CONNECTED with iucv->path == NULL. That span covers the
+rest of the sever hypercall, iucv_path_free() and the message_q drain.
 
-Nothing closes the primary channel on this path. So nothing makes the
-host take these sub channels back. They stay on sc_list for the life of
-the device and keep their host side NetVSP resources.
+iucv_sock_poll() takes neither lock_sock() nor bh_lock_sock(), so a
+second thread can reach this during the window:
 
-When one of their target CPUs is later taken offline,
-hv_synic_cleanup() walks channel->sc_list. It calls hv_pick_new_cpu()
-for each sub channel whose target_cpu matches.
-vmbus_channel_set_cpu() then fails with -EIO, because channel->state is
-not CHANNEL_OPENED_STATE. Doesn't that make CPU offline fail for every
-CPU that one of these orphaned sub channels is bound to?
+iucv_sock_poll()
+  iucv_below_msglim()
+	if (sk->sk_state != IUCV_CONNECTED)
+		return 1;
+	if (iucv->transport == AF_IUCV_TRANS_IUCV)
+		return (atomic_read(&iucv->skbs_in_xmit) < iucv->path->msglim);
 
-The failed sub channels were left like this before the patch too. Now,
-though, the patch has a path that sets the device up again, and the
-commit message says it is skipped on purpose when none opened.
+It then reads msglim through NULL. sendmsg() and shutdown() are not
+affected because they take lock_sock().
 
-Should the reopen depend on whether the host allocated sub channels
-(num_subchn > 0), not on whether one of them opened? And does closing
-the primary channel actually make the host rescind sub channels that
-were never opened? vmbus_close_internal() returns early for channels
-that are not in CHANNEL_OPENED_STATE, so vmbus_close() would not close
-them itself.
+The patch does shrink the window from permanent to transient. Would
+closing it fully need iucv_callback_connack() and the failed connect to
+be serialised? For example, connack could check under bh_lock_sock()
+that path is still iucv->path. The other option is for readers to
+tolerate a missing path.
 
-[Severity: Medium]
-max_chn is no longer forced to 1 here, so ethtool -L can raise the
-channel count after a fallback. Does the rndis_device left behind by the
-fallback ever get a valid rss_key?
+iucv_callback_connrej() uses the same order: iucv_sever_path() first,
+then the state change. So the pattern is not limited to this spot.
 
-get_rndis_device() allocates the rndis_device with kzalloc. The only
-writer of rdev->rss_key is rndis_set_rss_param_msg(), once the host
-accepts new RSS parameters:
+As a minor point, the tasklet writes sk_state and connect() and poll()
+read it with plain accesses. KCSAN will likely flag that.
 
-	memcpy(rdev->rss_key, rss_key, NETVSC_HASH_KEYLEN);
-
-None of the fallback paths reach rndis_filter_set_rss_param():
-
-- the new -EIO return in rndis_set_subchannel()
-- the plain drop to one channel in netvsc_attach() and
-  netvsc_subchan_setup()
-- the reopen path, which adds the device again with num_chn = 1 and
-  skips rndis_set_subchannel()
-
-A later ethtool -L combined N goes through
-netvsc_set_channels()->netvsc_devinfo_get(), which copies the zero key:
-
-	memcpy(dev_info->rss_key, nvdev->extension->rss_key,
-	       NETVSC_HASH_KEYLEN);
-
-Then netvsc_attach()->rndis_set_subchannel(ndev, nvdev, dev_info) sends
-that key to the host:
-
-	if (dev_info)
-		rndis_filter_set_rss_param(rdev, dev_info->rss_key);
-
-Won't an all-zero Toeplitz key hash every flow to the same queue?
-netvsc_get_rxfh() would also report the zero key through ethtool -x.
-
-Before the patch, max_chn = 1 made netvsc_set_channels() reject the
-raise, so this path could not be reached after a fallback. The sequence
-ethtool -L 1 followed by ethtool -L N already had the same root cause.
-
-> +			if (reopen) {
-> +				rndis_filter_device_remove(hdev, nvdev);
+> +	}
+>  
+>  done:
+>  	release_sock(sk);
 
 [Severity: High]
-Can the opened flags still change after netvsc_subchan_opened() reads
-them above?
+The commit message says "Once the sever has returned, the iucv tasklet
+runs no callback for the path". Does that still hold when two threads
+call connect() on the same socket and it ends up with more than one
+registered path?
 
-rndis_set_subchannel() has two early returns. Both come before
-netvsc_drop_channels() and before the wait_event() on subchan_open:
+iucv_sock_connect() checks the state before lock_sock() and does not
+check it again after taking the lock:
 
-	if (init_packet->msg.v5_msg.subchn_comp.status != NVSP_STAT_SUCCESS) {
-		netdev_err(ndev, "sub channel request failed\n");
-		return -EIO;
-	}
+	if (sk->sk_state != IUCV_OPEN && sk->sk_state != IUCV_BOUND)
+		return -EBADFD;
 	...
-	if (num_subchn > nvdev->num_chn - 1) {
-		netdev_err(ndev, "invalid number of allocated sub channel\n");
-		return -EINVAL;
-	}
+	lock_sock(sk);
 
-Suppose the host still offers sub channels after reporting a bad status
-or count. netvsc_sc_open() then runs from vmbus_add_channel_work() with no
-lock held. num_chn was never lowered, so it passes the chn_index check,
-calls napi_enable() and sleeps in vmbus_open(). Only after that does it
-set nvchan->opened and increment open_chn.
+iucv_sock_wait() drops the socket lock while it sleeps, so this can
+happen:
 
-If no flag is set yet, reopen is false. netvsc_drop_channels(nvdev, 1)
-then calls netif_napi_del() on NAPIs that netvsc_sc_open() may be
-enabling. A sub channel that opens later stays open, with chan_table[i]
-as its callback context and an enabled but deleted NAPI.
-netvsc_device_remove() never disables that NAPI, because num_chn is now
-1.
+thread A
+iucv_sock_connect()
+  afiucv_path_connect()      <- pathA in iucv_path_table[], private = sk
+  iucv_sock_wait()           <- releases lock, state still IUCV_BOUND
 
-If a flag is set, reopen is true. rndis_filter_device_remove() here, or
-__netvsc_detach() in netvsc_subchan_setup(), then reaches
-netvsc_device_remove()->free_netvsc_device_rcu(). Another
-netvsc_sc_open() may still hold nvscdev and nvchan, taken outside any RCU
-read section:
+thread B (passed the same unlocked check)
+iucv_sock_connect()
+  lock_sock(sk)
+  afiucv_path_connect()
+    iucv->path = iucv_path_alloc(...)   <- overwrites pathA
+  iucv_sock_wait()           <- O_NONBLOCK, fails immediately
+  iucv_sever_path(sk, 0)     <- severs pathB, iucv->path = NULL
 
-	nvscdev = rcu_dereference_raw(ndev_ctx->nvdev);
-	if (!nvscdev || chn_index >= nvscdev->num_chn)
-		return;
+The state is still IUCV_BOUND, so the new check does nothing.
 
-When it returns from vmbus_open(), it writes nvchan->opened and open_chn
-in freed memory. The channel it opened also has the freed nvchan as its
-callback context.
+A connack for pathA then goes through iucv_path_complete() and
+iucv_callback_connack(). That sets IUCV_CONNECTED without checking that
+path == iucv->path, and wakes thread A.
 
-The missing wait on these early returns predates this patch. Aren't the
-reopen or drop decision taken from this unsynchronized read, and the
-immediate free after it, new here? On these paths, sub channels that
-opened are also not closed together with the primary channel, as the
-commit message says they are.
+Thread A sees IUCV_CONNECTED with err == 0 and skips the sever. Its
+connect() returns success with iucv->path == NULL. Later sendmsg(),
+poll() and shutdown() calls then hit the NULL path and the misdirected
+IUCV SEND. iucv_sock_create() has no capability check, so an
+unprivileged process can do this.
 
-> +
-> +				one_chn = *dev_info;
-> +				one_chn.num_chn = 1;
-> +				nvdev = rndis_filter_device_add(hdev, &one_chn);
-> +				if (IS_ERR(nvdev))
-> +					return PTR_ERR(nvdev);
-> +			}
->  		}
->  	}
->  
-> +	if (nvdev->num_chn == 1) {
-> +		netif_set_real_num_tx_queues(ndev, 1);
-> +		netif_set_real_num_rx_queues(ndev, 1);
-> +	}
-> +
+Is pathA also leaked here? __iucv_sock_close() severs only iucv->path.
+After close() frees sk, pathA stays in iucv_path_table[] and
+handler->paths, with private pointing at the freed sock. A later sever
+from the peer on pathA would run this on freed memory:
 
-[Severity: High]
-This isn't a bug introduced by this patch, but during reconfiguration
-there is still a window where XDP redirect can pick a TX queue with no
-channel.
+iucv_callback_connrej()
+	bh_lock_sock(sk);
+	iucv_sever_path(sk, 1);
+	sk->sk_state = IUCV_DISCONN;
 
-netvsc_device_add() publishes the new device early:
+The rx and shutdown callbacks on pathA have the same problem.
 
-	rcu_assign_pointer(net_device_ctx->nvdev, net_device);
+The missing recheck under lock_sock() is older than this patch. However,
+the fix relies on a one-path-per-socket invariant that this race breaks.
 
-At that point chan_table[i > 0].channel is still NULL, or points to a sub
-channel that has not finished opening. real_num_tx_queues keeps the old
-value until rndis_set_subchannel() succeeds, or until the reset above
-runs.
-
-Before picking a queue, netvsc_ndoxdp_xmit() only checks for a NULL or
-destroyed device. It does not check device presence or tx_disable:
-
-	q_idx = smp_processor_id() % ndev->real_num_tx_queues;
-
-The frame then goes through
-netvsc_xdp_xmit()->netvsc_xmit()->netvsc_send()->netvsc_send_pkt(), which
-uses nvchan->channel without a NULL check:
-
-	u32 ring_avail = hv_get_avail_to_write_percent(&out_channel->outbound);
-
-devmap redirect only checks IFF_UP, and netif_device_detach() does not
-clear it. Redirected traffic can therefore arrive during ethtool -L or an
-MTU change. Can this oops in softirq context?
-
-The patch removes the permanent form of this state (ethtool -L combined 1
-used to keep the old real counts). However, the reopen path in
-netvsc_attach() adds another window, between the second
-rndis_filter_device_add() and this reset.
-
-[ ... ]
-
-> @@ -1077,6 +1103,50 @@ static int netvsc_attach(struct net_device *ndev,
->  	return ret;
->  }
->  
-
-[ ... ]
-
-> +void netvsc_subchan_setup(struct net_device *ndev, struct netvsc_device *nvdev)
-> +{
-> +	struct netvsc_device_info *dev_info;
-> +	bool reopen;
-> +	int ret;
-> +
-> +	/* Taken before a sub channel opens: the fallback needs it */
-> +	dev_info = netvsc_devinfo_get(nvdev);
-> +	if (!dev_info) {
-> +		netvsc_drop_channels(nvdev, 1);
-> +		return;
-> +	}
-
-[Severity: Low]
-netvsc_devinfo_get() allocates with GFP_ATOMIC:
-
-	dev_info = kzalloc_obj(*dev_info, GFP_ATOMIC);
-
-This caller runs from a workqueue in process context with RTNL held, so
-it could sleep.
-
-If the allocation fails, the sub channel request is never sent. The
-device then runs with one queue, and the driver logs nothing, even if
-the host would have granted every sub channel. Only ethtool -L brings
-multi-queue back.
-
-Before the patch, probe time multi-queue did not depend on any
-allocation in netvsc_subchan_work(). Should this path log a message, or
-use an allocation that may sleep?
-
-> +
-> +	ret = rndis_set_subchannel(ndev, nvdev, NULL);
-> +	if (ret == 0) {
-> +		netif_device_attach(ndev);
-> +		goto out;
-> +	}
-> +
-> +	/* fallback to only primary channel */
-> +	reopen = netvsc_subchan_opened(nvdev);
-> +	netvsc_drop_channels(nvdev, 1);
-> +	if (reopen) {
-> +		dev_info->num_chn = 1;
-> +		ret = __netvsc_detach(ndev, nvdev);
-> +		if (!ret)
-> +			ret = netvsc_attach(ndev, dev_info);
-> +		if (ret)
-> +			netdev_err(ndev, "unable to set up one channel: %d\n",
-> +				   ret);
-
-[Severity: Low]
-What state is the interface left in if __netvsc_detach() fails here?
-
-By then, __netvsc_detach() has removed XDP with
-netvsc_xdp_set(ndev, NULL, NULL, nvdev). If the interface is running, it
-has also called netvsc_tx_disable(). It returns early if
-rndis_filter_close() fails or netvsc_wait_until_empty() times out:
-
-		ret = rndis_filter_close(nvdev);
-		if (ret) {
-			netdev_err(ndev,
-				   "unable to close device (ret %d).\n", ret);
-			return ret;
-		}
-
-netvsc_attach() is then skipped, and netvsc_devinfo_put() drops the saved
-XDP program reference. The interface stays up with TX stopped, the
-packet filter possibly closed and no XDP program. Nothing retries until
-an administrator bounces the link.
-
-netvsc_set_channels() and netvsc_change_mtu() handle a detach failure the
-same way. There, though, the error goes back to the user who asked for
-the change. Here it follows an automatic fallback at probe time that no
-one requested.
-
-> +	}
-> +out:
-> +	netvsc_devinfo_put(dev_info);
-> +}
-
-[ ... ]
-
-> diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis_filter.c
-> index b42eaf44188c8..48f0381a1f349 100644
-> --- a/drivers/net/hyperv/rndis_filter.c
-> +++ b/drivers/net/hyperv/rndis_filter.c
-> @@ -1272,6 +1272,8 @@ static void netvsc_sc_open(struct vmbus_channel *new_sc)
->  		netif_queue_set_napi(ndev, chn_index, NETDEV_QUEUE_TYPE_RX,
->  				     NULL);
->  		napi_disable(&nvchan->napi);
-> +	} else {
-> +		nvchan->opened = true;
->  	}
->  
->  	if (atomic_inc_return(&nvscdev->open_chn) == nvscdev->num_chn)
-
-[Severity: Medium]
-netvsc_sc_open() still touches nvscdev after the final count is visible:
-
-	if (atomic_inc_return(&nvscdev->open_chn) == nvscdev->num_chn)
-		wake_up(&nvscdev->subchan_open);
-
-wait_event() in rndis_set_subchannel() checks the condition before it
-sleeps. If every offer was handled first, the waiter goes on without
-waiting for this wake_up().
-
-With this patch, a partial failure leads straight to teardown.
-rndis_set_subchannel() returns -EIO. If any sub channel opened,
-netvsc_attach() calls rndis_filter_device_remove() and
-netvsc_subchan_setup() calls __netvsc_detach(). Both reach
-netvsc_device_remove()->free_netvsc_device_rcu(), and the netvsc_device
-is freed after one grace period.
-
-netvsc_sc_open() holds no lock, no reference and no RCU read section
-here. If it is preempted between atomic_inc_return() and wake_up() for
-longer than the teardown plus a grace period, does wake_up() then take
-the spinlock of the freed subchan_open waitqueue?
-
-The same pattern existed before, when a user reconfiguration followed a
-successful wait. The patch now runs a teardown automatically right after
-the wait.
-
-[ ... ]
+Could iucv_sock_connect() recheck the state under lock_sock() and refuse
+a second connect while one is in progress? For example, it could return
+-EALREADY if iucv->path is already set.
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218155018.993217-1-julius%40bairaktaris.de
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219-b4-disp-2c508754-v2-1-7895d7e943a4%40proton.me
