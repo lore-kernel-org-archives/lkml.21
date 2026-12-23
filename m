@@ -1,59 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798006694;
-	b=Qtw/iRVnTHP99t8OAt+NME4QhcP5xXyfY42uHzpE5QICwfKVuu+ojObduIMVJcgoOuT2
-	 oNRT0PigWiilzTaRVY/RB0d6jhQrg97IxGRC0LOcZkGAQmGt2/vOdcebvVJPdIrjn26mz
-	 tO5wv5aPRviRoziZt/Zwo2zxecJ4iPdkYts1XOlwmS2OAmFojO5kZPPe83aM4xKAQhSyW
-	 rBBtnlTpeO8zsUeMS+ZcY42YlxxjP/RipSt6OB3vHelC261C6AJgWyXdNofG8k7ifpRfu
-	 sWea5p6CQXZQwp6a/DXDiLnURzfc2myiXyGuUmOzhL0/PSvlV9vFpbwoRpZ7FDbeEpA==
+	t=1798006724;
+	b=RZ3BHwH3s2mzlD22opHu9XPXxl5nC0fGmqUh3wMH/XV+oWOP2xoU4qxzFwSD4oLTkbsM
+	 HnoEIKaDEsHPqwWiUJX+xwISMnFlMGaQw2RGCjc5Rhb3svdwauOW5e3QPoE7DT4LDbUL0
+	 OKONv0N2eEcLxGIdstWwaJM8V9luhYUZ+wkmWU+IbzKNXdoz6O/wT5/iokRM91m+dKNH/
+	 BKHORdhq5Y7tGXctdYrJv2t7tAkn0cb2md5AySwwsTMP7IDpLVEmENkPwNy7em7gf/7+k
+	 iHfE7GUkNbqV26iQOxo/jAc07waK9VgN+lA0YBvpmg2mzBH2Ks524QBhvh8rG8tvpFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798006694;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=HKaIUoLmPwy+9JeVpMVVQMEHISLXwTSEJQo1i33kXGM=;
-	b=ejQMALQNzgIVOACswS2odubeTPfp8E1vC7bTVbcOJ4KMn3WII2Wp8KSEVVLKF6wY13Iu
-	 8QeuafrMo9dl6abc7uIbhqrWid8eiUeoayrOocU2AVXZi1Wp2MVTsVhReWRgEvyRcYNVX
-	 GWMLauB5t8O8+hguWenZIMTJqZ8UFvQJEfYgE7bskhVbTJK9HsbOkDJjLcPdGnqdn1k0u
-	 Od9iXM270mzd+6WNmXjlqzypWC8bz12m2XDcTx43OQsWudYxLZOKtUaMJCWbdUfB5Jdpb
-	 LQnlop2VBo6f8Sx/L5s8afB6vxA+6rmCLvV879BdvH5CziJ9p7TjHq2guTMSo9B7K3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798006724;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Debian-User;
+	bh=mWAC/UgMAdBe/7AlfY6bgZ27E5cpl/XAK42nHAvzDq4=;
+	b=ILmu/XxRb/BgO19UELBwtBHk8iI/eM5331ZiGJnWyk4PhTklwmjyrPVFBww9rGXiA11b
+	 IkvCZgkHxYSK+vZZJDB3dAlCifBorYP+g4jEtJZ5qMtQBWIQ/Hny0JDbCnlbw7K4G4Hd9
+	 3J/wPLqgmkxKYHT3YYibeax4AT/XJawH7RGKmSCreaNQmE3lxRfi3s/cJI8+VtBvn+Y9o
+	 FJN5fnlnIUDQiHPyXdreoACKvsFSeul7CB9tdITFiMc5Y+WooJ1w09OzjZp84vjXpXRU2
+	 ActrKO+VPtqRJsfzYbPPRSyxJ6spDOGncpkBchz5KNDXtgMHX9m4jj4s4BBaouXqoxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VieJrs/6";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=ar7in2G+;
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 727B9606A333;
-	Wed, 23 Dec 2026 06:18:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D50BC606A31A;
+	Wed, 23 Dec 2026 06:18:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D50BC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VieJrs/6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE9B71F000E4;
-	Wed, 23 Dec 2026 06:18:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798006694;
-	bh=HKaIUoLmPwy+9JeVpMVVQMEHISLXwTSEJQo1i33kXGM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=VieJrs/6HEKu87evxADkGmcItLsJE7TJPHElbe/3YEsRz4zKJGJn7KWJOtMyrxgg8
-	 qxeUFkjv7HTvUobyziTWrXJwDE6tne8gZQWgENmprWmYpV0rHth2jB+b7j6VFCJRTS
-	 oLn3ZDWx4pxEYJmeq+oDEZTS58IoMJHr5z/earQXf0l+qTPHqP7SBXvb7auOTnelsa
-	 imVDmpSo3yJomRvjBfSZpF0iUbpCaHH+XTN1e7B7L7x4f2p2m8kI+x4Otf8JJq+5BY
-	 vsPOQOVmvGjkts0UrTAgw4D7LL8D7NX6XMSVvYVaXmePvYB4TS07eWdnEy+d1nCz9Z
-	 OPNbNrf01T60Q==
-Date: Wed, 23 Dec 2026 07:18:09 +0100
-From: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>, Hermes Wu
- <Hermes.wu@ite.com.tw>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Andrew Morton
- <akpm@linux-foundation.org>, Linux Media Mailing List
- <linux-media@vger.kernel.org>, Linux Kernel Mailing List
- <linux-kernel@vger.kernel.org>, Hans Verkuil <hverkuil+cisco@kernel.org>
-Subject: Re: [GIT PULL for v7.5] media updates
-Message-ID: <20261223071809.3cbfaed4@foz.lan>
-In-Reply-To: <CAHk-=wgkJXcdv=KDdv1nxmm6AiigEB8TjNA6QBV=0ZzdGigp-A@mail.gmail.com>
-References: <20261219165855.4e4afaee@foz.lan>
-	<CAHk-=wgkJXcdv=KDdv1nxmm6AiigEB8TjNA6QBV=0ZzdGigp-A@mail.gmail.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=ar7in2G+
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:Content-Type
+	:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=mWAC/UgMAdBe/7AlfY6bgZ27E5cpl/XAK42nHAvzDq4=; b=ar7in2G+n++DZ/Jt25BZOEzQf2
+	BW/26W9aQPbTO+gouvCmuTzEhqE2EJHPF+LbZzzPvNbinrXRyE2MibuEWJRWBE8Z8mn347lf/z8YJ
+	2ugGUsf+KqTUIo1hap5NeHjXB8ZM1KU3LL0+GfnLOiLFw/nJKgOv2U0cnsutOxSc0LZGKmzpsVtT1
+	DhbtofdCVz5Vw2LFH2NQnte4a+//pmh/4HL/ABgeVgH/wSHe0cOBk9BmS3kHHgrLCmzzVwUh6AiUk
+	Ah7HJpB3kzLv2bm3zrp+rRnH+HYGE2jA/mix80/0PsKcuR+jC1JybBp40b9yD6Vha0PTi1bg9Vp60
+	E92sfHtw==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <emfox@debian.org>)
+	id 1xgFgE-0025lt-0C;
+	Wed, 23 Dec 2026 06:18:30 +0000
+From: Emfox Zhou <emfox@debian.org>
+To: Even Xu <even.xu@intel.com>,
+    Xinpeng Sun <xinpeng.sun@intel.com>,
+    Jiri Kosina <jikos@kernel.org>,
+    Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-input@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    linux-doc@vger.kernel.org
+Subject: Re: [PATCH v14 3/6] HID: intel-thc-hid: intel-ipts: Receive reports
+Date: Wed, 23 Dec 2026 14:18:18 +0800
+Message-ID: <1798006698.3.emfox@debian.org>
+In-Reply-To: <SJ0PR11MB77040324506D46AA53E38719F427A@SJ0PR11MB7704.namprd11.prod.outlook.com>
+References: <20261222083114.4-1-emfox@debian.org>
+ <20261222083114.4-4-emfox@debian.org>
+ <SJ0PR11MB77040324506D46AA53E38719F427A@SJ0PR11MB7704.namprd11.prod.outlook.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,66 +73,17 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Debian-User: emfox
 
-On Tue, 22 Dec 2026 11:49:06 -0800
-Linus Torvalds <torvalds@linux-foundation.org> wrote:
+Hi Even,
 
-> On Sat, 19 Dec 2026 at 07:59, Mauro Carvalho Chehab
-> <mchehab+huawei@kernel.org> wrote:
-> >
-> > Hermes Wu (17):
-> >       media: uapi: it6625: remove the driver-specific audio controls  
-> 
-> More notes from my trusty automated side-kick that I decided I should
-> try to use this merge window...
-> 
-> This would seem to potentially break user space.
-> 
-> It seems like these driver-specific controls were new in 7.4, but if
-> people notice, maybe the *standard* controls should be back-ported to
-> 7.4 so that you don't have people who start using 7.4 and then the
-> controls change?
+Thanks for the review. I will go through the code again more carefully and
+rework it along your suggestions. I expect to send the next revision after
+the holidays.
 
-Hi Linus,
-
-In this specific case, driver-specific controls:
-  - V4L2_CID_IT6625_AUDIO_SAMPLING_RATE and V4L2_CID_IT6625_AUDIO_PRESENT
-
-were replaced by the standard ones:
-  - V4L2_CID_DV_RX_AUDIO_SAMPLING_RATE and V4L2_CID_DV_RX_AUDIO_PRESENT controls
-
-On V4L2 apps, controls are dynamically discovered, so, except if are
-out there an application hard-coded to use the it6625-specific ones,
-this shouldn't be be noticed in practice. That's specially true for
-controls outside the "standard" range: usually only embedded apps
-would rely on them.
-
-Hermes,
-
-Could you please double check if there weren't any apps with the past
-controls hardcoded? If there are any, then the driver should likely
-be mapping the it6625-specific controls into the standard ones, perhaps
-adding a warn_once notice for the app developers to fix it.
- 
-> IOW, maybe asking stable to take
-> 
->   4ea8c13d30f5 media: v4l2-ctrls: add DV RX audio sampling rate and
-> present controls
->   2d80995a1329 media: i2c: it6625: use the standard audio rate and
-> present controls
->   62dfd7c0e599 media: uapi: it6625: remove the driver-specific audio controls
-> 
-> would make sense (I didn't check if that's sufficient?)
-
-Backporting the logic that added support for V4L2_CID standard
-controls makes sense to me.
-
-Hermes,
-
-What patches are needed to be backported to 7.4 to avoid future
-usage of the it6625-specific controls?
+Merry Christmas and Happy New Year!
 
 Thanks,
-Mauro
+Emfox
