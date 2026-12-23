@@ -1,57 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797997300;
-	b=aMnqonjbaqy933uhmaIMB48fnjlJZcYE/+BgLTpctI/jCMLPL4uHkbMiqJ3N3EtpJoca
-	 AD+0nyxMBEA1GXw0OgiAOsqPWcBT1wVzkkQhJLGvTBw/qpQMObT99RoW95HHmPTuDkbns
-	 J4sWb4jzcWF6c9YgSwrEi9q8KbpQ5SJP/D9rIw7IogLr8/96A0xH0gIT1/e1ht8v/ypt9
-	 /EFf/a5xHKj/ohmOBnskagl+RjlD8/Iml3p43Oh1ee7qb6J2NFt99jpUtTpgmdoyv3L8h
-	 dDms2Ikmy1MvcIsHrkKGqXfdCsARzVTnsNBngTyt07UUYwueHqrPFtC5Pe0Rd1rRF9g==
+	t=1797997301;
+	b=Vo32HtJdeWkEqobDk7I+X/01Q69R5EojyXYgh8RJjsALpY3ZM1wpt3CQzyAlSG3877h2
+	 3WGe8R8br9V4C49IVJcG9oLqeB++Jl3Ydbh1r13WvDGYEh4InFFuVWhJnVGS3xpijXmuE
+	 b0k5dGqdPfg6CLwbkSrpivUGi7/D3ItHArXh1hMNkpNVVkG9Oqt+2Gzi1QnVHvB/cDCtO
+	 +BfN3rViGJvIW8bYJhsxgOxGU5yQfLYpeSK+BTOFRQ9NDawzMp0/zs/lIBA6U+ZtVOZIE
+	 HMmiRJZntstd8picbTHBQu//eBByZN3x3mqoMNorP372ZTG62AY9sPHwou8toqGE6VQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797997300;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=XSHtiy1/ZIafRHcGI7aLFFUx7YNwoCDS4NPql+DYRCA=;
-	b=dhiSF7V6tXZ6QW/u6eNZOXEJcis+qGug0nWqtMAhzbv8prJOh6H3DC9uyMSWis0kSYx7
-	 uuieJHzr6BmFDsRbj+TAXm6xAQoMmuhANU46SghC5M5EW6hVqQZzL2fOmt9HWYFAIbuNr
-	 +qkRgdCG0M+u5xT7N+D/ktMvfQUwA4t4fWHV44egj2je7+Xrvppss9K3S8GnAYvEvsyC3
-	 KtAmqcU3qdi9AJNbwYteP1qxVvPHO6fHo6hB5D7VUZmolRgfT4iPeuZS0of/FC74cwCXg
-	 4N63I0KSXCfD3ohrQ2BEDrwU7kpbRsCn8rU9WoJKdW4Kw7SsK3GGvufIYAiv7fMnp7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797997301;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=yb2NB76yrG5wAIv0e5I1skpcf/cU7A0+IysRHySUcoU=;
+	b=EYIk5JMLu1u/PR6HGmjYQh3745WW1nK7XP445DtByhlhXs7EAF3td16N+ojWzXtR8Idb
+	 ZHjarCbXx5wbo7OSw+2h6DGQq5plK4ZamC3puegKqH3BwzRvt08tS7cYQtK63uuI6Q2xw
+	 be/cm85EoW7t+vmp3OY+reiUpjT1krP8+aUmHn7ejbWyRNEqJncbcBjCnA1NcMIwXdV5m
+	 EVjudEYuaaoUA5z31AcIZksUkPGi6gT9yiO+mbA9+HxF1LS9b13gAP/8e8xKT8vCqOJ3v
+	 O6dVHOERYNg0y93FPcVCt0SUoMb6MTcqZuwk1fHQ6HpD6AUhYV4fIyI2oCQDbvN1dBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQQkPQW6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=jRgMxEJs;
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62D98606A336;
-	Wed, 23 Dec 2026 03:41:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0179606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 03:41:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0179606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQQkPQW6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC31A1F000DC;
-	Wed, 23 Dec 2026 03:41:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797997300;
-	bh=XSHtiy1/ZIafRHcGI7aLFFUx7YNwoCDS4NPql+DYRCA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AQQkPQW6JOJ/sMVXSvkpVuYlA6b6qteX4vsW6NYSg0Cj20SQ8nEk6FbutOvbZtSgy
-	 gPury8BjXz2nG+5GRVbaN/9U2ys0c0QtLjDlUQ8Fu5XuB2rq1vmHZePj8TH4VnPvtn
-	 6POCFkL92CddFa/UxJBZUWWkpnPJZTMRw65siy5RwskIhbP9Wp2UgPRnQ607fkJPK3
-	 QeE0vilPbUtP6XgUT2/yVTXZd4qIbZb6CB4xXh3MyEvHcBmuLlW2/69Ih61Q8zZp3g
-	 WiPvHujx2Lk6giIQtXEyeUJfkGx/7q86IgLZJKJaulKE4m+pQ22d8bEYt7QQVg3m1n
-	 J2H6T2B8VhCrw==
-Message-ID: <sashiko-outbox-285395@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/2] mmc: meson-mx-sdio: Handle command IRQs in the
- IRQ thread
-Reply-To: sashiko-reviews@lists.linux.dev
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: linux-amlogic@lists.infradead.org, linux-rt-devel@lists.linux.dev, neil.armstrong@linaro.org, linux-kernel@vger.kernel.org
-In-Reply-To: <45cc385e0f4acb0495ead182cdf197e64780acda.1797996154.git.shanshanzhang711@gmail.com>
-References: <cover.1797996154.git.shanshanzhang711@gmail.com>
- <45cc385e0f4acb0495ead182cdf197e64780acda.1797996154.git.shanshanzhang711@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=jRgMxEJs
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3bb719a2acdso879331a91.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 19:41:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1797997300; x=1798602100; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yb2NB76yrG5wAIv0e5I1skpcf/cU7A0+IysRHySUcoU=;
+        b=jRgMxEJsGRNfF4RYvFjBx9MATVE3HB20WVDw0vM+sftoge0Yg0ALjdbLL63qa7YWQx
+         8CKnn2rBNZVr/btXa2S9dUwbunH+EXYaJ+Kd+LJgogIxvqc8aM8GHliC+XAFyxypQ6Tk
+         lp1sPf7eOCTOczZjobJHzptc5gHMyYWafPNUWhjCQw2VuRxzBQfB3Biy1CT/obQ3ZOcA
+         ShAD61jOffrMIJ0Eg7LUHKmW6V+K1ITqgiARs5V4+j1U/sc87LcQggt8dAMlf0O4Cw9V
+         oi8Nj5kjiSWa1IIQDPwv6IrSXNb64A9WrmErtmbCsGuDvpPvAF5Bwi7xd/rn2Li0hjqW
+         /y3Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797997300; x=1798602100;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yb2NB76yrG5wAIv0e5I1skpcf/cU7A0+IysRHySUcoU=;
+        b=ye5MOMWMCoWvG7uh3TakPeScZ0H1HKVboYKq/sqGD+7p38BDg6HMRFwfA8scWTDUDi
+         8EoIjoQyOElb4BzDpuqcFVcYvgIOdNVr1nz9UmmkfFr1pV445v6iL74D0tDFj/J50P25
+         aMkhJ4wM6cjI6J/kkviljnDSKIJ3NMah0gsHtcgEN/pLeUu6cl8CV8UPB6xkiofoaDx+
+         z8WwxvxmBcz86HfkdMXp80cdUfGcYNBo32yltGuA/RUBOX1Hc9oz+9Twv1GhfVoKgFfo
+         51PLpwIZWzBYHxMSKUKQxkVcIt1DPsU4wRWUSX5JCj98iFE04vjvt8iotGA14xe7eKrU
+         JO0w==
+X-Forwarded-Encrypted: i=1; AL+hErGW7+tJ2o+2y/chz4kChc3i+VeysXX0jVkBNIMFA+kC135uWDYyRb3iUiSJtiouifAZF/sXMjxYBPKhUCU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEsoB0Q8gvHNGa2u/qPcUPrJ7eKekhLdh+dMa0dCuGGd9ceAIr3
+	WrbSNvTIe5vWdUlPX4xsG0nS9VnIDMWYecGt8IRhJTfr4T/S1XCsKpPoPOoeBUsUWAE=
+X-Gm-Gg: AZFdTZc9PuNySPhoQnOzAiLhGje7MsH9XgK7SKXxDBIUMj9LTTcr6NHUc6hLy6brQE7
+	5Hkv1BvjeqVD/S0rcx6SIrQVmE97Ot8bViY7CF4mo7AWbdUMx7yevucQAuzEzwFL7oHU+GZRVEU
+	uOEA+XXvKRRxhqYLZqG/y3Xq0WU0+rr/u08SJ5T/1zXRplkYkiVtC5DlQQSPU20hcIWsSPCex1c
+	YNTany7RDBj0lvIdWw2tSRAa3N4YwyOLzgYsSzS9M06sZsvfT+6+f1SP54IbTHHsuQJxHQdKAyf
+	ORAG6h96t7bmATFa/JbLYgh121ijW3p03dbYGvvYijEGqnpyUg5PGPgFnZOlWC//epqZ+ZH5Z0J
+	9o7rhiVBaosVaiDNkLfapPK1fzexsIC1+kc84MagtSpSpXtaJup+3kh+CZtzw4nFf6nmwvLbUq5
+	giArJK+jGIe43HMddoDz5AJzqsTob4R6PQ+iJ5ZgsMFMx4w5ZZ9qvkxQiTFhFcymXvu+7IUmosg
+	Y7zSmiPQjI+60heSrkW8XJ6KxDWk6uv5/Ho3Eb2Le7O23+kqpDuxljqGE9GJuACskDlJEyZNb1Q
+	KGARFVXWm70LTza5qvCy1QnnRjIuf7Azhmj//xp3xxc80m+10j7/qOwNYcbPH2CM0eC+yv84q9I
+	/w5qiHwir/9Fr
+X-Received: by 2002:a17:90a:d884:b0:3b9:4bd7:fde8 with SMTP id 98e67ed59e1d1-3bbbaeb7ab8mr3752540a91.8.1797997300055;
+        Tue, 22 Dec 2026 19:41:40 -0800 (PST)
+Received: from FR9WL0RHKY.bytedance.net ([139.177.225.241])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097e7bsm9603991b3a.4.2026.12.22.19.41.30
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 22 Dec 2026 19:41:39 -0800 (PST)
+From: Yunhui Cui <cuiyunhui@bytedance.com>
+To: tony.luck@intel.com,
+	reinette.chatre@intel.com,
+	ben.horgan@arm.com,
+	james.morse@arm.com
+Cc: Dave.Martin@arm.com,
+	babu.moger@amd.com,
+	fustini@kernel.org,
+	tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	hpa@zytor.com,
+	fenghuay@nvidia.com,
+	shuah@kernel.org,
+	skhan@linuxfoundation.org,
+	corbet@lwn.net,
+	rdunlap@infradead.org,
+	brendan.higgins@linux.dev,
+	david@davidgow.net,
+	raemoar63@gmail.com,
+	x86@kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-riscv@lists.infradead.org,
+	linux-kselftest@vger.kernel.org,
+	kunit-dev@googlegroups.com,
+	linux-doc@vger.kernel.org
+Subject: [RFC PATCH v2 13/25] arm_mpam: Bind a request PARTID to a policy entry
+Date: Wed, 23 Dec 2026 11:39:08 +0800
+Message-Id: <20261223033920.69380-14-cuiyunhui@bytedance.com>
+X-Mailer: git-send-email 2.39.2 (Apple Git-143)
+In-Reply-To: <20261223033920.69380-1-cuiyunhui@bytedance.com>
+References: <20261223033920.69380-1-cuiyunhui@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,91 +122,283 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 03:41:39 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mmc: meson-mx-sdio: regmap_set_bits() and threaded IRQ leave
-  stale CMD_INT
---
+A request must select the same policy entry on all MSCs in its scope.
+Verify the mappings before publishing a binding and restore the previous
+mappings if a write fails.
 
-commit 77ea05615baeffc3251c42e2b744d86e46476838
-Author: ShanShanZhang <shanshanzhang711@gmail.com>
+Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
+---
+ drivers/resctrl/mpam_devices.c  | 199 ++++++++++++++++++++++++++++++++
+ drivers/resctrl/mpam_internal.h |   5 +
+ 2 files changed, 204 insertions(+)
 
-mmc: meson-mx-sdio: Handle command IRQs in the IRQ thread
+diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
+index 651a65c34..7222d1138 100644
+--- a/drivers/resctrl/mpam_devices.c
++++ b/drivers/resctrl/mpam_devices.c
+@@ -547,6 +547,7 @@ static void mpam_init_policies(struct mpam_component *comp)
+ {
+ 	mutex_init(&comp->policy_lock);
+ 	xa_init_flags(&comp->policies, XA_FLAGS_ALLOC);
++	xa_init(&comp->policy_bindings);
+ }
+ 
+ static struct mpam_component *
+@@ -582,6 +583,7 @@ static void mpam_destroy_policies(struct mpam_component *comp)
+ 
+ 	xa_for_each(&comp->policies, index, policy)
+ 		kfree(policy);
++	xa_destroy(&comp->policy_bindings);
+ 	xa_destroy(&comp->policies);
+ 	mutex_destroy(&comp->policy_lock);
+ }
+@@ -2956,10 +2958,14 @@ static void mpam_build_partid_scopes(struct list_head *classes,
+ 		struct mpam_component *scope = NULL;
+ 		struct mpam_msc_ris *ris;
+ 
++		msc->partid_ris = NULL;
+ 		list_for_each_entry(ris, &msc->ris, msc_list) {
+ 			if (!FIELD_GET(MPAMF_IDR_HAS_PARTID_NRW, ris->idr))
+ 				continue;
+ 
++			if (!msc->partid_ris && ris->nr_intpartids)
++				msc->partid_ris = ris;
++
+ 			comp = mpam_partid_scope_root(ris->vmsc->comp);
+ 			if (scope)
+ 				comp->partid_scope = scope;
+@@ -3063,6 +3069,199 @@ int mpam_free_policy(struct mpam_policy *policy)
+ 	return 0;
+ }
+ 
++struct mpam_map_access {
++	struct mpam_msc	*msc;
++	u16		reqpartid;
++	u16		intpartid;
++	bool		write;
++};
++
++static int __mpam_access_policy_map(void *data)
++{
++	struct mpam_map_access *access = data;
++	struct mpam_msc *msc = access->msc;
++	u32 reg;
++	int ret;
++
++	guard(mutex)(&msc->part_sel_lock);
++	ret = __mpam_part_sel(msc->partid_ris->ris_idx, access->reqpartid, msc);
++	if (ret)
++		return ret;
++
++	if (access->write) {
++		reg = MPAMCFG_INTPARTID_INTERNAL | access->intpartid;
++		ret = mpam_write_partsel_reg(msc, INTPARTID, reg);
++		if (ret)
++			return ret;
++	}
++
++	ret = _mpam_read_partsel_reg(msc, MPAMCFG_INTPARTID, &reg);
++	if (ret)
++		return ret;
++
++	reg = FIELD_GET(MPAMCFG_INTPARTID_INTPARTID, reg);
++	if (access->write)
++		return reg == access->intpartid ? 0 : -EIO;
++
++	access->intpartid = reg;
++	return 0;
++}
++
++static int mpam_access_policy_map(struct mpam_msc *msc, u16 reqpartid,
++				  u16 *intpartid, bool write)
++{
++	struct mpam_map_access access = {
++		.msc = msc,
++		.reqpartid = reqpartid,
++		.intpartid = write ? *intpartid : 0,
++		.write = write,
++	};
++	int ret;
++
++	guard(mutex)(&msc->cfg_lock);
++	ret = mpam_touch_msc(msc, __mpam_access_policy_map, &access);
++	if (!ret && !write)
++		*intpartid = access.intpartid;
++
++	return ret;
++}
++
++struct mpam_map_change {
++	struct list_head	list;
++	struct mpam_msc		*msc;
++	u16			old_intpartid;
++	bool			attempted;
++};
++
++static int mpam_snapshot_policy_maps(struct mpam_component *scope,
++				     struct list_head *mscs, u16 reqpartid,
++				     struct list_head *changes)
++{
++	struct mpam_msc *msc;
++
++	list_for_each_entry_srcu(msc, mscs, all_msc_list,
++				 mscs != &mpam_all_msc || srcu_read_lock_held(&mpam_srcu)) {
++		struct mpam_map_change *change;
++		int ret;
++
++		if (!msc->partid_ris || msc->partid_ris->vmsc->comp->partid_scope != scope)
++			continue;
++		if (reqpartid > msc->partid_max)
++			return -EINVAL;
++
++		change = kzalloc_obj(*change);
++		if (!change)
++			return -ENOMEM;
++
++		change->msc = msc;
++		list_add_tail(&change->list, changes);
++		ret = mpam_access_policy_map(msc, reqpartid, &change->old_intpartid,
++					     false);
++		if (ret)
++			return ret;
++	}
++
++	return list_empty(changes) ? -ENODEV : 0;
++}
++
++static int mpam_commit_policy_maps(struct mpam_component *scope, u16 reqpartid,
++				   u16 intpartid, struct list_head *changes)
++{
++	struct mpam_map_change *change;
++	int ret;
++
++	list_for_each_entry(change, changes, list) {
++		if (change->old_intpartid == intpartid)
++			continue;
++
++		change->attempted = true;
++		ret = mpam_access_policy_map(change->msc, reqpartid, &intpartid,
++					     true);
++		if (ret)
++			goto restore;
++	}
++
++	return 0;
++
++restore:
++	/* A failed write may have reached the controller before it failed. */
++	list_for_each_entry_reverse(change, changes, list) {
++		if (!change->attempted)
++			continue;
++		if (mpam_access_policy_map(change->msc, reqpartid,
++					   &change->old_intpartid, true))
++			scope->policy_mapping_failed = true;
++	}
++
++	return scope->policy_mapping_failed ? -EIO : ret;
++}
++
++static int mpam_bind_policy_scope(struct mpam_component *comp, u16 reqpartid,
++				  struct mpam_policy *policy,
++				  struct list_head *mscs)
++{
++	struct mpam_component *scope = comp->partid_scope;
++	void *target = policy ? (void *)policy : xa_mk_value(0);
++	struct mpam_map_change *change, *tmp;
++	void *old;
++	int ret;
++	LIST_HEAD(changes);
++
++	if (!scope || !scope->scope_nr_intpartids)
++		return -EOPNOTSUPP;
++	if (!reqpartid || (policy && policy->scope != scope))
++		return -EINVAL;
++
++	guard(mutex)(&scope->policy_lock);
++	if (scope->policy_mapping_failed)
++		return -EIO;
++
++	old = xa_load(&scope->policy_bindings, reqpartid);
++	if (old == target)
++		return 0;
++
++	/* Reserve metadata before touching registers. */
++	ret = xa_reserve(&scope->policy_bindings, reqpartid, GFP_KERNEL);
++	if (ret)
++		return ret;
++
++	ret = mpam_snapshot_policy_maps(scope, mscs, reqpartid, &changes);
++	if (ret)
++		goto release;
++
++	ret = mpam_commit_policy_maps(scope, reqpartid,
++				      policy ? policy->intpartid : 0, &changes);
++	if (ret)
++		goto release;
++
++	xa_store(&scope->policy_bindings, reqpartid, target, GFP_NOWAIT);
++	if (old && !xa_is_value(old))
++		((struct mpam_policy *)old)->nr_bindings--;
++	if (policy)
++		policy->nr_bindings++;
++	goto free;
++
++release:
++	xa_release(&scope->policy_bindings, reqpartid);
++free:
++	list_for_each_entry_safe(change, tmp, &changes, list) {
++		list_del(&change->list);
++		kfree(change);
++	}
++	return ret;
++}
++
++int mpam_bind_policy(struct mpam_component *comp, u16 reqpartid,
++		     struct mpam_policy *policy)
++{
++	lockdep_assert_cpus_held();
++	if (!mpam_is_enabled())
++		return -EIO;
++
++	guard(srcu)(&mpam_srcu);
++	return mpam_bind_policy_scope(comp, reqpartid, policy, &mpam_all_msc);
++}
++
+ static char *mpam_errcode_names[16] = {
+ 	[MPAM_ERRCODE_NONE]			= "No error",
+ 	[MPAM_ERRCODE_PARTID_SEL_RANGE]		= "PARTID_SEL_Range",
+diff --git a/drivers/resctrl/mpam_internal.h b/drivers/resctrl/mpam_internal.h
+index f09431cf8..523ed5a20 100644
+--- a/drivers/resctrl/mpam_internal.h
++++ b/drivers/resctrl/mpam_internal.h
+@@ -114,6 +114,8 @@ struct mpam_msc {
+ 
+ 	/* mpam_msc_ris of this component */
+ 	struct list_head	ris;
++	/* A narrowing RIS used to select the shared request mapping table. */
++	struct mpam_msc_ris	*partid_ris;
+ 
+ 	/*
+ 	 * part_sel_lock protects access to the MSC hardware registers that are
+@@ -391,6 +393,7 @@ struct mpam_component {
+ 	/* Serializes entry ownership and binding changes in this scope. */
+ 	struct mutex		policy_lock;
+ 	struct xarray		policies;
++	struct xarray		policy_bindings;
+ 	bool			policy_mapping_failed;
+ 
+ 	cpumask_t		affinity;
+@@ -536,6 +539,8 @@ int mpam_apply_config(struct mpam_component *comp, u16 partid,
+ 		      struct mpam_config *cfg);
+ struct mpam_policy *mpam_alloc_policy(struct mpam_component *comp);
+ int mpam_free_policy(struct mpam_policy *policy);
++int mpam_bind_policy(struct mpam_component *comp, u16 reqpartid,
++		     struct mpam_policy *policy);
+ 
+ int mpam_msmon_read(struct mpam_component *comp, struct mon_cfg *ctx,
+ 		    enum mpam_device_features, u64 *val);
+-- 
+2.39.2 (Apple Git-143)
 
-This commit removes the primary hardirq handler and moves IRQ status
-reading, response reading, and interrupt acknowledgment into the threaded
-IRQ handler so spinlock_t locks are no longer taken in hardirq context on
-PREEMPT_RT.
-
-> diff --git a/drivers/mmc/host/meson-mx-sdio.c b/drivers/mmc/host/meson-mx=
--sdio.c
-> index 1ee0d28db1005..83ae131060929 100644
-> --- a/drivers/mmc/host/meson-mx-sdio.c
-> +++ b/drivers/mmc/host/meson-mx-sdio.c
-
-[ ... ]
-
-> @@ -681,9 +665,8 @@ static int meson_mx_mmc_probe(struct platform_device =
-*pdev)
->  		goto error_unregister_slot_pdev;
->  	}
-> =20
-> -	ret =3D devm_request_threaded_irq(host->controller_dev, irq,
-> -					meson_mx_mmc_irq,
-> -					meson_mx_mmc_irq_thread, IRQF_ONESHOT,
-> +	ret =3D devm_request_threaded_irq(host->controller_dev, irq, NULL,
-> +					meson_mx_mmc_irq, IRQF_ONESHOT,
->  					NULL, host);
->  	if (ret)
->  		goto error_unregister_slot_pdev;
-
-[Severity: Medium]
-Can deferring the MESON_MX_SDIO_IRQS read and ACK to the IRQ thread allow
-a delayed meson_mx_mmc_irq() to steal a newly started host->cmd?
-
-With handler set to NULL, irq_default_primary_handler() only masks the
-line and wakes the IRQ thread without claiming host->cmd or clearing
-MESON_MX_SDIO_IRQS_CMD_INT.  If a command completes right as its timeout
-fires, TIMER_SOFTIRQ can run before the woken IRQ thread is scheduled:
-
-CPU0                                  CPU1
-<hardirq>
-  irq_default_primary_handler()
-    wake irq thread (CMD_INT stays 1)
-<softirq>
-  meson_mx_mmc_timeout()
-    meson_mx_mmc_take_cmd(host) [cmd1]
-    regmap_clear_bits(..._CMD_INT_EN)
-    meson_mx_mmc_request_done(cmd1)
-meson_mx_mmc_start_cmd(cmd2)
-  host->cmd =3D cmd2
-  regmap_set_bits(..., CMD_INT)
-    /* tmp =3D=3D orig, write skipped */
-  regmap_write(..., MESON_MX_SDIO_SEND)
-                                      meson_mx_mmc_irq()
-                                        regmap_read(..., IRQS) [stale 1]
-                                        meson_mx_mmc_take_cmd() [cmd2]
-                                        dma_unmap_sg(...) <-- active DMA
-
-meson_mx_mmc_timeout() disables MESON_MX_SDIO_IRQC_ARC_CMD_INT_EN without
-ACKing MESON_MX_SDIO_IRQS_CMD_INT.
-
-In meson_mx_mmc_start_cmd(), regmap_set_bits() from 59472e8c2943 ("mmc:
-meson-mx-sdio: Switch to regmap for register access") passes
-force_write =3D false to _regmap_update_bits(), so the write-1-to-clear
-write is skipped whenever MESON_MX_SDIO_IRQS_CMD_INT is already 1.
-
-If meson_mx_mmc_soft_reset() does not clear MESON_MX_SDIO_IRQS_CMD_INT,
-the delayed IRQ thread sees the stale bit, takes cmd2 with stale status,
-calls dma_unmap_sg() while DMA is active, and completes the request
-prematurely, risking DMA use-after-free and data corruption.
-
-Using regmap_write_bits() in meson_mx_mmc_start_cmd() and ACKing
-MESON_MX_SDIO_IRQS_CMD_INT under host->irq_lock in meson_mx_mmc_timeout()
-would prevent a stale interrupt bit from surviving into the next command.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797996154.gi=
-t.shanshanzhang711@gmail.com?part=3D2
