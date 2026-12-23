@@ -1,65 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798060533;
-	b=PiOmkxojsvd2irtn6BZw2fUFoyXR8A7zSJik7/W0zIqMy7gunHS0hQCQ6QamnKdzsu+T
-	 ybisgLz7wmovSwZHuHPPSXJqkMeQkZqJKtiEV7C9YMKtypPYTRn5Kt1MLZwlTZxqAojNb
-	 S4QVScbpoMxJeCFocmWkohdVyB5DBNsryYBkXeIK9HQZGMlt8sfGXnwfV/W0H4WvetWov
-	 e7SDVnK+5ZvmBhSYOgMMvFcUsajUSwA+EfLz1BsT3K+u7552g0NAUTSr7GQJjuz+q/FV0
-	 K/HkQij4iNUsW7Hzl5DAaGfZ3uUj3CB9oLdpi6rOWx/D0/RRjnWnruCDcvHvR5YNIyw==
+	t=1798060606;
+	b=iEDpgp2TUmciMhKj73R1qFDid5vJWk2mYzM++I04q+ohpVfGYIcLcb2se98efT7u5+g/
+	 tMbC1aRlThFqNOQl0A6UmT2Nj5X/ToUD2LEUm3SsDRp1PS5lR1bdpLI96tPeezZmeyKNn
+	 9rYsU26FAmlWQ+rDz2h71sABVmQttEbLXF/S+e8JfNaHRSw5XvdMWRsL6nEexN/EE656m
+	 NGxU2xCx6CHk7hSCxPMqmrLiC48OMabT4HrOYdo3ALiah8NeYUW4a73kQImnff/aldizB
+	 8v1+M19gBnmuyAmlisLUgCeCIr8kjJ5T8+MB4Zr2Bfd3XWTcnPaP7o1CU+tLFe2e/ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798060533;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=dxD7T1s/l3fjnEvxXCTnXG2Q+sYfbdVmensi1qUOi88=;
-	b=t/y0ZFTFFC/RI0WIvIDXDTVT6IW4OHoiPorDeHXpi0/OkgWTzfHGzgyFovtaqvUHcCQN
-	 WVy1G6XkE6w8aO+LUuX/ebw4sIPd+nCfLlIE/eoYKcDHhYVJDrviV0H5Mo+GdA52rBe/t
-	 QGJoDqqtX0ZvC4VB3FEhleq1gc3I/sYvFJzJcJ8GvUM1+G5p0TankdHEeyMcovpmm5nRl
-	 7FWmzc6kPcBfIGJ2oBUCxI5soL7U+JO5gw+X6uuhyYjD6DZvhQ0uCWJJzlTTt7MjI3imb
-	 j4JtBcQMPtFItlrOruFoAlaLFil9X4KpzF7NVcovj08/UzcvtQWc0iSz9phWAhOzqwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798060606;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=0xl1rhxnYsRdWaCCqLaMf5/1adQQeUlbvQFyGwzSM70=;
+	b=DpF4EyP6lyqfpX55u/5OVxpN2J/j1bVTwxJb1+6QFYmHpjkeWY1lHoab5tigrlsxRUED
+	 p50rz9dCpL5Qwq63TQA0rcIA7Juv+fYxGNrlvapLw53+79A5jl2mIHAQz1XiMSWQtlvLa
+	 Jxno+OuhKTvrsFgNF9ArRqAtyhVdUWpql3UhfToXH1fAPdZhTQLw8Oz41uWSZwsW37ibN
+	 7HpO810rTDQyA2d++CjhKDyxIvCFdc1ndopzU5Vc6XuOPrYzc4ekRVdQdlogsnZNOAv0c
+	 2KXLjFtrqovE83yuiKFfruNwR+lsNBE0GF9j35Ck9j72HbfuVkewA4aYHZttya+5xfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raidlab.org;
-	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=MoyiE3KO;
-	arc=none smtp.remote-ip=79.135.106.111
-Received: from mail-106111.protonmail.ch (mail-106111.protonmail.ch [79.135.106.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=9elements.com;
+	spf=pass smtp.mailfrom=9elements.com;
+	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b="UH0/PlHX";
+	arc=none smtp.remote-ip=209.85.218.44
+Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9C00606A68F
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 21:15:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9C00606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13FC1606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 21:16:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13FC1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=MoyiE3KO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1798060530; x=1798319730;
-	bh=dxD7T1s/l3fjnEvxXCTnXG2Q+sYfbdVmensi1qUOi88=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
-	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=MoyiE3KOMF/rUGgHReRJ/G4cyiCemnGJBpxC3QwMZjaiiVBDvx5gBlD/B+PNThxk/
-	 4EE/L543KNiVEQc8s1Y/laS8WwQfGFIJ3MbaRG5F4v2EdK7zq4rowTQnfv8WTmIcjk
-	 bZvH6/8dGOh2jTgNand+Ix9Pg8Nx/kDHbhHmk6/7Uvh+XlAzAdhBadHUzmeght/evv
-	 7WmkTBmBtWQ9mhOlEm06VQOnlkUWhR3qKNhEr/2n/DuvqCUOdigd3ebAW1UYOow6PN
-	 DNfLmwYcz5BsISnJDCe2P2RUtcMJ92ooq46wPPTkOYBysveO9ttveOIVwPm8En/9Gt
-	 Y9Z9R4KX4TJDw==
-X-Pm-Submission-Id: 4jvlC41hlyz1DDLP
-From: Miroslav Cimerman <mc@raidlab.org>
-To: Jens Axboe <axboe@kernel.dk>,
-	Damien Le Moal <dlemoal@kernel.org>
-Cc: "Martin K. Petersen" <mkp@kernel.org>,
-	Hannes Reinecke <hare@suse.de>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Christoph Hellwig <hch@lst.de>,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 2/2] block: handle zone write plug errors when the bio fails
-Date: Wed, 23 Dec 2026 21:15:16 +0000
-Message-ID: <20261223211516.2422186-3-mc@raidlab.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261223211516.2422186-1-mc@raidlab.org>
-References: <20261223211516.2422186-1-mc@raidlab.org>
+	dkim=pass (2048-bit key) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=UH0/PlHX
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c526cd606f0so321171666b.3
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 13:16:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=9elements.com; s=google; t=1798060604; x=1798665404; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=0xl1rhxnYsRdWaCCqLaMf5/1adQQeUlbvQFyGwzSM70=;
+        b=UH0/PlHXAHMiApJTH8TTa3TTloMGNqoEfGTl2mePUG6QFc4rzuOUeQbDBRVCykJRl/
+         a5eiQguEunzZMFEaxKl+Yqutde7XyKkfmG6mPv8KLyDSE/eysC7HSEENqQei+V5sTam2
+         mfDsGBQ/t+6V7VQkr1LycvgfWig/KmHsY/OhbrmdxyXJWuaVZTma71Zr8fDItCOV+kUd
+         VXxBp3uumTGfypNtKzhJDsPnyJd9yLAypzlGZAcwU4pjWd9GnZriQED55o7H6exOm8f5
+         l7O7raR/iEQRKVedqjHjpNnCxlEdr+VW9NFYNfmbzvy0nHgtCNIoW4MR40bswCMiWJz0
+         sMlA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798060604; x=1798665404;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0xl1rhxnYsRdWaCCqLaMf5/1adQQeUlbvQFyGwzSM70=;
+        b=p5qCLZnA52ohrcoBqvK23/4uBm9wPWWTRmaLUYuG7ZL7DcyaKdYcYqBNeGkXLsERyR
+         rVCS0avv7WUKDbrV4DEvMpmStcv88Jyx0JZu/ds0aBdBfhauoggjSkLsHblNJSpDbLKx
+         esGMBjewnGjx+cdb/gqFfUScv82RvYkIGfE1EeKjDVFnOqCuroo4nT/v1pBnPtmsaZPL
+         6QbX0ZnMeHFb2Sy+5SODkIauk0dub88blZhXeFeOV1ulLpJn8txtIqhkv9Ms7apqSQtc
+         B5Z7yvZA+uMhuDsCLUXU1tkuG1l22vqBzf0ru5ArxN7QtQ0xA1fg4qPXLiNYT/R0wP/0
+         PPAw==
+X-Forwarded-Encrypted: i=1; AL+hErHzg4ArVjm4VMJ8gNYVwZ06bRUb/iSJQFiVGVbae6Jjf7Vf0sTxMZm8GJq2QyD9RGfUxnWpWcmiDCpn/dQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHEZpR2KJPp2yoGojFX+rru6hNA2+VP0cM82UqcanpdyG2OJqVy
+	VXV95XQomuDQKqLOn6xxorSzk/QjUVivfYPOCse82zFPaDwayWd/2a1rxUpbO4m/eA==
+X-Gm-Gg: AZFdTZfaEpKXUlLPIUN6NuvgxWGMZ5ksF8j5lVsKBYZNL1NdcnSbVJgGTnG8RCQQYbC
+	EWGBtGP7WbScu0saxq5Zggey0GIlFMGH4x9SUFXvVgQ4aJF+EE2UT44dLbVLemrFjPIK8Zb2FbD
+	TaH3mZ5soLDbO/A3oglQDd2A4+1mPrlZ6bH8J5gpx6ZUNuJWatblTHID7xmlqKASCzvG6fV1kD3
+	LfKMYDhM+F+OEP50ZCgqZ6Ge4CkP/JKr2HMk1W/DCL+jtAIz/h/f0le5X0diFLMPvZQ0GVk7ewk
+	aBkBqsfqtV1t5WHPzr+PB5lZ7Jc1ZBduy3p4Vzg3rIm3+2CxHQ2XOA0XPFSKnebEU4LXwersT2x
+	W4W1gQnfmsPxrJQ+/4PiJRbpU/p9CZBUQpdlpUUkXDIxginVIaeYDUdUPWq0kn6gDxxBUX9V12m
+	8n24oiuuyus3nrR38eQkQi26Jqvv0Qafk1vEGlEIFD4vQt/cgjZ9hbLVT70RaicbZGgTuojZebc
+	p0JaOsuaF4Kz9J5LhjhttPct7R6Rm8MIG54aRqeMHTplaO3i1gdAMFXpfc5AbC07cxTTl64syqJ
+	xo9ovaDluNTyvi/bmlluJAxWApMo5CwNxmVueJ82IaEtlZGiqOmhVnTPYGHloGbzg3iy5lP/exl
+	KSQ+kX+R5hqQBTRU=
+X-Received: by 2002:a17:907:7294:b0:c4c:ddd1:cffa with SMTP id a640c23a62f3a-c59ea81c1f1mr440230466b.29.1798060604245;
+        Wed, 23 Dec 2026 13:16:44 -0800 (PST)
+Received: from localhost (c131-94.icpnet.pl. [85.221.131.94])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6386e5sm361757866b.66.2026.12.23.13.16.42
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 23 Dec 2026 13:16:43 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,163 +88,97 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 23 Dec 2026 22:16:42 +0100
+Message-Id: <DNSFADI4LFRO.2EAN29JTKISY4@9elements.com>
+Cc: <netdev-bot+sashiko@kernel.org>, <verdun@hpe.com>,
+ <nick.hawkins@hpe.com>, <p.zabel@pengutronix.de>, <robh@kernel.org>,
+ <krzk+dt@kernel.org>, <conor+dt@kernel.org>, <andrew+netdev@lunn.ch>,
+ <davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
+ <pabeni@redhat.com>, <hkallweit1@gmail.com>, <ratbert@faraday-tech.com>,
+ <marcello.bauer@9elements.com>, <linux@armlinux.org.uk>,
+ <tan.siewert@9elements.com>, <devicetree@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>,
+ <georg.hackel@9elements.com>
+Subject: Re: [PATCH net-next v4 4/6] dt-bindings: net: add HPE GXP UMAC
+ Ethernet controller
+From: "Michal Gorlas" <michal.gorlas@9elements.com>
+To: "Andrew Lunn" <andrew@lunn.ch>
+X-Mailer: aerc 0.22.1
+References: <20261217-umac-v4-4-5b09ed224277@9elements.com>
+ <179787964602.3147.1865819792049186051@kernel.org>
+ <DNQS97RVBW38.2T8Y0GJN7PB7Q@9elements.com>
+ <e10fb559-4ef5-43d2-a1c4-c69caa7fe58e@lunn.ch>
+ <DNRDFFK56LWU.3USPL92JU0SUK@9elements.com>
+ <d47172c8-6f0d-4c63-9c08-65e42ec20eae@lunn.ch>
+In-Reply-To: <d47172c8-6f0d-4c63-9c08-65e42ec20eae@lunn.ch>
 
-A failed zone write aborts the plugged bios and sets
-BLK_ZONE_WPLUG_NEED_WP_UPDATE only when its bio ends. On a blk-mq
-device, the zone is already unplugged when the request ends. If the
-failed bio still waits for other work, the plugged bios are sent to the
-device after the failure, and the device rejects them.
+On Tue Dec 22, 2026 at 10:46 PM CET, Andrew Lunn wrote:
+>> The MDIO as independent dev was how HPE's fork modelled these. Tho, the
+>> reset line that is used for the umac also covers MDIO buses, thus I mode=
+lled
+>> them as child nodes of UMAC.
+>
+> So it is not clear one way or the another. But a shared reset line is
+> always a bad idea, and often forces you to make two otherwise
+> independent blocks of hardware one logical device.
+>
+> [You should go talk to the hardware design crew and get it fixed for
+> the next generation of the hardware.]
 
-This happens with btrfs in two cases:
-- With RAID1, because the original bio waits for its clone.
-- On a single device that needs zone append emulation, because the bio
-  waits for its data checksum.
+I wish I had influence on how vendors design their hw :D After all, me=20
+and my peers are just doing OpenBMC enablements on whatever vendors=20
+provide.=20
 
-With RAID1 on two zoned null_blk devices, 12 more writes were sent to
-the zone after the failed one.
+>
+>> What I *believe* could silence the LLM is to allow
+>> the nsci block to yield only the MDIO bus. Not sure if its good idea (my=
+ gut
+>> tells me its kinda dirty). Do you think it makes sense? Or leaving it as=
+ is
+>> woudl be fine with you?
+>
+> I would leave it as it is. As i said, there are other SoCs out there
+> with one MAC providing a shared MDIO bus for two MACs. They do tend to
+> be symmetrical, both MACs offer the same features, so if you ever only
+> need one, you pick the one with the MDIO bus. I would leave it to the
+> poor sole who has to support a board with the wrong MAC in uses.
 
-Handle the failure in blk_update_request(), before the request unplugs
-the next bio. Keep handling it at the end of the bio only for bio-based
-devices, which have no request.
+Alright.
 
-If the plug rejects a bio, do not set the flag. The bio never reaches
-the device, so the write pointer does not change.
+>
+> [I would also again go talk to the hardware design crew, tell them to
+> stop penny pinching gates and make the two MACs identical in the next
+> generation. The saved software NRE will probably be cheaper than the
+> grains of sand needed for the silicon.]
+>
+>> > however extend the commit message, to try to give it more information,
+>> > to avoid the comments. It is just a tool, so don't get
+>>=20
+>> Sure, I just didnt want to make the commit msg overly verbose.=20
+>
+> We have an interesting problem here. LLM generated commit messages
+> tend to be way too verbose for a human and we ask for them to be
+> shorter. Human written ones are sometimes too short, missing important
+> details answering questions human reviewers have. And if the commit
+> message is to keep an LLM happy, they often need to be more verbose
+> due to the lack of context between reviews.
 
-An emulated zone append that the device completes in parts still ends
-with an error, but on blk-mq the next writes to the zone no longer fail.
-All its data was written, so the write pointer offset is correct.
+That's a bit out of topic, but it could be interesting to see whether
+sashiko could include the whole threads in context for the followups.
+Just a thought, there's a lot to consider in how this could even work
+and ofc more appropriate channels than this thread for discussing it=20
+(i believe).
 
-Found with FuzzyRAID, a fault injection tester for RAID.
+>
+> The happy balance is hard to find.
 
-Fixes: dd291d77cc90 ("block: Introduce zone write plugging")
-Suggested-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
----
- block/blk-mq.c    |  5 ++++-
- block/blk-zoned.c | 44 +++++++++++++++++++++++++++++++++++++++-----
- block/blk.h       |  4 ++++
- 3 files changed, 47 insertions(+), 6 deletions(-)
+Indeed.
 
-diff --git a/block/blk-mq.c b/block/blk-mq.c
-index b6b5012a644b..7e574514eaf3 100644
---- a/block/blk-mq.c
-+++ b/block/blk-mq.c
-@@ -1064,8 +1064,11 @@ bool blk_update_request(struct request *req, blk_status_t error,
- 		struct bio *bio = req->bio;
- 		unsigned bio_bytes = min(bio->bi_iter.bi_size, nr_bytes);
- 
--		if (unlikely(error))
-+		if (unlikely(error)) {
- 			bio->bi_status = error;
-+			if (bio_zone_write_plugging(bio))
-+				blk_zone_write_plug_bio_failed(bio);
-+		}
- 
- 		if (bio_bytes == bio->bi_iter.bi_size) {
- 			req->bio = bio->bi_next;
-diff --git a/block/blk-zoned.c b/block/blk-zoned.c
-index df5eb3ec26d1..8247a946a41e 100644
---- a/block/blk-zoned.c
-+++ b/block/blk-zoned.c
-@@ -942,6 +942,18 @@ static void disk_zone_wplug_update_cond(struct gendisk *disk,
- 		zwplug->cond = BLK_ZONE_COND_ACTIVE;
- }
- 
-+/*
-+ * After a failed write, abort all plugged BIOs of a zone write plug and mark
-+ * the plug as needing a write pointer update.
-+ */
-+static void disk_mark_zone_wplug_need_wp_update(struct blk_zone_wplug *zwplug)
-+{
-+	lockdep_assert_held(&zwplug->lock);
-+
-+	disk_zone_wplug_abort(zwplug);
-+	zwplug->flags |= BLK_ZONE_WPLUG_NEED_WP_UPDATE;
-+}
-+
- /*
-  * Set a zone write plug write pointer offset to the specified value.
-  * This aborts all plugged BIOs, which is fine as this function is called for
-@@ -1698,7 +1710,9 @@ static bool blk_zone_wplug_handle_write(struct bio *bio, unsigned int nr_segs)
- 		goto queue_bio;
- 
- 	if (!blk_zone_wplug_prepare_bio(zwplug, bio)) {
-+		bio_clear_flag(bio, BIO_ZONE_WRITE_PLUGGING);
- 		spin_unlock_irqrestore(&zwplug->lock, flags);
-+		disk_put_zone_wplug(zwplug);
- 		bio_io_error(bio);
- 		return true;
- 	}
-@@ -1869,6 +1883,26 @@ void blk_zone_append_update_request_bio(struct request *rq, struct bio *bio)
- 	trace_blk_zone_append_update_request_bio(rq);
- }
- 
-+/*
-+ * Handle a failed write before its request unplugs the next BIO. The failed BIO
-+ * may end much later, so blk_zone_write_plug_bio_endio() is too late for this.
-+ */
-+void blk_zone_write_plug_bio_failed(struct bio *bio)
-+{
-+	struct gendisk *disk = bio->bi_bdev->bd_disk;
-+	struct blk_zone_wplug *zwplug =
-+		disk_get_zone_wplug(disk, bio->bi_iter.bi_sector);
-+	unsigned long flags;
-+
-+	if (WARN_ON_ONCE(!zwplug))
-+		return;
-+
-+	spin_lock_irqsave(&zwplug->lock, flags);
-+	disk_mark_zone_wplug_need_wp_update(zwplug);
-+	spin_unlock_irqrestore(&zwplug->lock, flags);
-+	disk_put_zone_wplug(zwplug);
-+}
-+
- void blk_zone_write_plug_bio_endio(struct bio *bio)
- {
- 	struct gendisk *disk = bio->bi_bdev->bd_disk;
-@@ -1893,13 +1927,13 @@ void blk_zone_write_plug_bio_endio(struct bio *bio)
- 	}
- 
- 	/*
--	 * If the BIO failed, abort all plugged BIOs and mark the plug as
--	 * needing a write pointer update.
-+	 * BIO-based devices have no request, so handle a failed write here. For
-+	 * blk-mq devices, blk_update_request() already handled it.
- 	 */
--	if (bio->bi_status != BLK_STS_OK) {
-+	if (bio->bi_status != BLK_STS_OK &&
-+	    bdev_test_flag(bio->bi_bdev, BD_HAS_SUBMIT_BIO)) {
- 		spin_lock_irqsave(&zwplug->lock, flags);
--		disk_zone_wplug_abort(zwplug);
--		zwplug->flags |= BLK_ZONE_WPLUG_NEED_WP_UPDATE;
-+		disk_mark_zone_wplug_need_wp_update(zwplug);
- 		spin_unlock_irqrestore(&zwplug->lock, flags);
- 	}
- 
-diff --git a/block/blk.h b/block/blk.h
-index 851a1baf902b..6bdfe98a2721 100644
---- a/block/blk.h
-+++ b/block/blk.h
-@@ -556,6 +556,7 @@ static inline bool blk_req_bio_is_zone_append(struct request *rq,
- 	       bio_flagged(bio, BIO_EMULATES_ZONE_APPEND);
- }
- void blk_zone_write_plug_bio_merged(struct bio *bio);
-+void blk_zone_write_plug_bio_failed(struct bio *bio);
- void blk_zone_write_plug_init_request(struct request *rq);
- void blk_zone_append_update_request_bio(struct request *rq, struct bio *bio);
- void blk_zone_mgmt_bio_endio(struct bio *bio);
-@@ -620,6 +621,9 @@ static inline bool blk_req_bio_is_zone_append(struct request *req,
- static inline void blk_zone_write_plug_bio_merged(struct bio *bio)
- {
- }
-+static inline void blk_zone_write_plug_bio_failed(struct bio *bio)
-+{
-+}
- static inline void blk_zone_write_plug_init_request(struct request *rq)
- {
- }
--- 
-2.53.0
+>
+>     Andrew
 
+Best,
+Michal
