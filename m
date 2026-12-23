@@ -1,67 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798060225;
-	b=Z7Ge+6SGajtxe8Zs7HceF0OWFH0M3aQvJdLFSvPGn4A0w/Ly/kshCFBxsIeCrCvLkMPd
-	 rgDUkKB2Gqq0IQvyRXm3wl8WRhERhAkIDyyfqcYUQkH3RgRthQVNOtM3fWy7bRgJPN3Jc
-	 fUbIFijvH3zVWa6u/Nh0ksILRXbxCDDnU1JCWFGCIq0ZwbwcuXleIypZsQw8rbOLhEER2
-	 Kjios3c4+c2tWVFUowWXZiETBIaSVSdW6DAB++n8rClaGKKdIgxGuv6JmNnBkRvo8CMnJ
-	 eljHTDBdMYox0ZkA7PbEDwOJau683s/2W3bhQJr7BC/quW9HeZgk42/hWjh25+HP7yQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798060225;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=UdRuY9N1y+VXiL6QRwy68nI9n1shKNIqLH80l7JBVi8=;
-	b=c7oZexF4CCYQwgslIPnNlomX6rYcnzws+Sdrd/GApJlHIVPunagFTVOreQ51V7MKfeYn
-	 M81M0Ja3Z691mjH7lyOn5TlIhQDB4nbKu9aFcgR03eZMmaGCLPnCqXOHfseTOg4ahAKIv
-	 HeSycHwA2ZYweAUfq1N/NunbYqBnuAianux+tUtDn6uqRMeo08FpKb/bQiBIdVff3dNOd
-	 nJyGMKiIR0WmJ0klM8KuPOsKWkGkLMnkoz0WwvISIN5yI07JZCF+hgpzJr/J+2my7IjGr
-	 ustJe4321/mRJPJkHmzaU5f39OmkAtdzGkX15CET2IooJTVywmes6ofkS2RCFXETjGA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=laveeshbansal.com;
-	spf=pass smtp.mailfrom=laveeshbansal.com;
-	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=E41LGMS0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798060303;
+	b=Shn8h9e5Os9JWwII6hu4Gp8j7iVqV3h5IeskAv+cJRvwd/OzwoOaSxDdOCAdTUMgrcLs
+	 baxaQCOsLl4FYcwhjy3lPfQUAOGPl4lMzwvMagKNiH8ok88IAgpKEH3Ru+84s7elpqPfx
+	 fdi81tpVBXhhMMxwhP+1xFfWR3WkR5AslJ7adUM8OD4ao5VnERykryvfmBgpXYYn7KSAY
+	 I4RtH/Gz5+73xgx/OuwI92VBcyQKlPcD94cvFD96U/Uo4FJsUvHnpJ1mXfHHY/3SG4LEj
+	 20ARg/Fe7Vy6PcU6+mjH0NZw9ElszILGmrjS0hncfMv/d8iEQPU8pma4hrMaHD6wu+A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798060303;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=+R/5/jy+KKdHJB2xWYa+Gs/cpmTfhAiVKgotJ/tAwbA=;
+	b=LxNw2e6M05a7Vr1rblpwRA44kc+sy08Bk4M3AHhtUga24/sVdfNd+sSFtBoy/X8aHwos
+	 pK3KmMCDMuivRW81CMVp9KgytmHzNQHesqHz6sOUjUA29ComB8QgmOIAOzZGc4CZozgHV
+	 XsiXPX3dq720ZklzH2HlQZaQrlcte6Zd1WwWeQwZIIw1bXDyh3+SG0Ni2be04Tc2ey4iZ
+	 YJ9r0QpblUSQFsPggIGsx/z31t5wb0QBO6g0D2mnlvS1xeYwIou6yGYN0fSLIt3ZYujre
+	 yGNCE8c24g5G1XD0pJgf/yXDybKwKlFDGgSyJoRqI4/8nHwzI2MDT9CmBplNYOrX1yg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bNClCHQY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E340606A31F;
-	Wed, 23 Dec 2026 21:10:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E340606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17C06606A31A;
+	Wed, 23 Dec 2026 21:11:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=E41LGMS0
-ARC-Seal: i=1; a=rsa-sha256; t=1798060215; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=Ea1GS2UHfXe+yirCCGbVvucsUW24zFyR9jGVtf/oATbpjSeDEr3FIItZZnsqBx0GO/kh0fzo1I9w5fRwHsbgGq+RU86x+vuMV/OiEehMWQjzRwXIa2Px7EZY6eK42SUmrkjhD2B2AkvLRkcJtVR4ixo5YoTDxFgdTGPuWHVv2cI=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798060215; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=UdRuY9N1y+VXiL6QRwy68nI9n1shKNIqLH80l7JBVi8=; 
-	b=khXbirP6OQnNSnHTqKHwk9DaysJ2G37mq8Hh03MGjG3/aB/zqEHiU7FEJ6INcemC8WbZ3OvbJKQI3QqtHUKbxY+PaNUpQ4CmA3z3svH9T/133mBbGvq/1lcuYIOdExuT7yp8cq2M3brrpmZ38cLIwqv9IX+zuR1DIwusEsFd+Es=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=laveeshbansal.com;
-	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
-	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
-DKIM-Signature: a=rsa-sha256; b=E41LGMS0ULEpGYKmIt7U11/iN3Nfz/L48BqwKZZkvQBVBWSnccLjjNLtPmYBno7OK23utuag9v7YnWSVlFjDzdps+covkfMUG1ImGbPmPgwyil7YZ1cya9F51xMIJh5JkZvuqSNN4EZVPBHMkeVp+RL7W1QHJwzoAd+4QmpAxvk=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=UdRuY9N1y+VXiL6QRwy68nI9n1shKNIqLH80l7JBVi8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798060213047325.5191645413306;
-	Wed, 23 Dec 2026 13:10:13 -0800 (PST)
-From: Laveesh Bansal <laveeshb@laveeshbansal.com>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>,
-	linux-crypto@vger.kernel.org,
-	Ard Biesheuvel <ardb@kernel.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bNClCHQY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0477F1F000D9;
+	Wed, 23 Dec 2026 21:11:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798060302;
+	bh=+R/5/jy+KKdHJB2xWYa+Gs/cpmTfhAiVKgotJ/tAwbA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bNClCHQYVzJHKF+xzY1ifP4i7cEYqKC3Fddy3dsBwr60tBdmu9RRpsgMnjretyMSH
+	 vSi9oKC2kdGlOiFyV8gjzHVtWNec4usRojqN3xbf3JPgc8esIpwX+yLe6pDFLBI8SE
+	 QmxjCxyQcyExfgJVLMq8Yrr8UJ/39n72YM5+KnCrfRRL2sZiJF4jMHrFpPCoArEywN
+	 TTbkVOJCH8lIVbmWdv7WrSvfxu/H8sDg669QJEyxYVoKi3wQ5RhYRsfZbRH6llWShk
+	 dSiQEiC0GCGFEKX4B70JcztTu5pEq9hkg+OCkjwINNDqgNc/XB2X2JHlOumJNdjUAq
+	 TWmrUw2MiiqKw==
+Date: Wed, 23 Dec 2026 13:11:40 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: james@jamessawyer.co.uk
+Cc: Simon Horman <horms@verge.net.au>, Julian Anastasov <ja@ssi.bg>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
 	"David S. Miller" <davem@davemloft.net>,
-	Milan Broz <gmazyland@gmail.com>,
-	dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/5] crypto: Remove the obsolete block ciphers
-Date: Wed, 23 Dec 2026 13:10:08 -0800
-Message-ID: <20261223211008.71032-1-laveeshb@laveeshbansal.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261223205249.GH6642@quark>
-References: <20261223205249.GH6642@quark>
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
+	lvs-devel@vger.kernel.org, netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH nf] ipvs: use a keyed hash for the LBLC and LBLCR caches
+Message-ID: <20261223211140.GI6642@quark>
+References: <20261223-ipvs-lblc-siphash-v1-1-148742b106ab@jamessawyer.co.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,36 +63,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261223-ipvs-lblc-siphash-v1-1-148742b106ab@jamessawyer.co.uk>
 
-Thanks for the quick review.
+On Wed, Dec 23, 2026 at 11:14:19AM +0000, James Sawyer via B4 Relay wrote:
+> From: James Sawyer <james@jamessawyer.co.uk>
+> 
+> ip_vs_lblc_hashkey() and ip_vs_lblcr_hashkey() pick the cache bucket
+> with hash_32() of the packet's destination address. hash_32() has no
+> key, and an IPv6 address is first folded by XOR-ing its four words, so
+> anyone who can send traffic through a fwmark LBLC/LBLCR service can
+> choose destinations that all land in one of the 1024 buckets. Commit
+> 2a3c3de660f9 ("ipvs: bound LBLCR and LBLC cache growth") caps the cache
+> at max_size * 3 / 2 = 24576 entries, but one bucket can hold all of
+> them.
+> 
+> A packet for an uncached destination walks its bucket twice: in
+> ip_vs_lblc_get() under RCU and again in ip_vs_lblc_new() under
+> svc->sched_lock. Once the cache is full no entry is added, so the same
+> uncached destinations can be sent again and again.
+> 
+> Measured on a 2 vCPU x86_64 VM running a 7.0 stable kernel that has the
+> cap, with the modules rebuilt from v7.0 sources plus the cap (and plus
+> this patch for the "patched" rows). The service is fwmark-based with the
+> usual "local 0/0" policy route, the cache is pre-filled with 24576
+> entries, and each figure is the mean ip_vs_*_schedule() time over 2000
+> new destinations:
+> 
+>                    spread over buckets   all in one bucket
+>   LBLC                     4.2 us              970 us
+>   LBLC, patched            5.2 us              5.4 us
+>   LBLCR                    6.1 us             1028 us
+>   LBLCR, patched           6.3 us              6.6 us
+> 
+> Unpatched, about 1000 one-byte UDP datagrams per second keep a CPU busy
+> in softirq.
+> 
+> Hash the whole address with siphash and a random per-table key, as the
+> connection table already does.
+> 
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+> ---
+>  net/netfilter/ipvs/ip_vs_lblc.c  | 21 ++++++++++++---------
+>  net/netfilter/ipvs/ip_vs_lblcr.c | 21 ++++++++++++---------
+>  2 files changed, 24 insertions(+), 18 deletions(-)
+> 
+> diff --git a/net/netfilter/ipvs/ip_vs_lblc.c b/net/netfilter/ipvs/ip_vs_lblc.c
+> index e1111c3b2721..949cb270664f 100644
+> --- a/net/netfilter/ipvs/ip_vs_lblc.c
+> +++ b/net/netfilter/ipvs/ip_vs_lblc.c
+> @@ -42,7 +42,8 @@
+>  #include <linux/kernel.h>
+>  #include <linux/skbuff.h>
+>  #include <linux/jiffies.h>
+> -#include <linux/hash.h>
+> +#include <linux/random.h>
+> +#include <linux/siphash.h>
+>  
+>  /* for sysctl */
+>  #include <linux/fs.h>
+> @@ -99,6 +100,7 @@ struct ip_vs_lblc_entry {
+>   */
+>  struct ip_vs_lblc_table {
+>  	struct rcu_head		rcu_head;
+> +	siphash_key_t		hash_key;	/* hash key for bucket */
+>  	struct hlist_head	bucket[IP_VS_LBLC_TAB_SIZE];  /* hash bucket */
+>  	struct timer_list       periodic_timer; /* collect stale entries */
+>  	struct ip_vs_service	*svc;		/* pointer back to service */
+> @@ -145,16 +147,16 @@ static inline void ip_vs_lblc_del(struct ip_vs_lblc_entry *en)
+>   *	Returns hash value for IPVS LBLC entry
+>   */
+>  static inline unsigned int
+> -ip_vs_lblc_hashkey(int af, const union nf_inet_addr *addr)
+> +ip_vs_lblc_hashkey(const struct ip_vs_lblc_table *tbl, int af,
+> +		   const union nf_inet_addr *addr)
+>  {
+> -	__be32 addr_fold = addr->ip;
+> -
+>  #ifdef CONFIG_IP_VS_IPV6
+>  	if (af == AF_INET6)
+> -		addr_fold = addr->ip6[0]^addr->ip6[1]^
+> -			    addr->ip6[2]^addr->ip6[3];
+> +		return siphash(&addr->in6, sizeof(addr->in6), &tbl->hash_key) &
+> +		       IP_VS_LBLC_TAB_MASK;
 
-On Wed, Dec 23, 2026 at 12:52:49PM -0800, Eric Biggers wrote:
+siphash_4u32() would be a bit more efficient for IPv6:
 
-> This seems to have been sent out against cryptodev/master.  We
-> are in the merge window now, so it will need to be rebased against
-> mainline and resent.  No hurry, since it cannot be applied until after
-> v7.5-rc1 anyway.
+		return siphash_4u32(addr->all[0], addr->all[1], addr->all[2],
+				    addr->all[3], &tbl->hash_key) &
+		       IP_VS_LBLC_TAB_MASK;
 
-I will rebase once v7.5-rc1 is out. I'll address all the feedback in v2.
+Likewise in ip_vs_lblcr_hashkey().
 
-> Commit 1 mentions that the cipher was marked as obsolete since September
-> 2020, but the other commits don't mention that even though it applies to
-> them too.  I think it would be worth mentioning in all of them.
+Otherwise this patch looks good.
 
-I hear you. The reason I mentioned it in patch 1 is because I had found
-one report of that cipher (Anubis) in 2023. So, I provided the date when
-it was marked obsolete to provide full context.
-I agree it would be helpful to provide that date in each patch though.
-
-> Interestingly, I found an use of XTEA in fs/fuse/file.c, but it uses a
-> local implementation so it is unaffected by this series.  (No surprise
-> there -- there are many examples of people avoiding the crypto API due
-> to it being unreliable and difficult to use.)  That code is outdated of
-> course, and it probably should be replaced with SipHash.
-
-I will look into it as a separate patch.
-
-Thanks
-Laveesh
+- Eric
