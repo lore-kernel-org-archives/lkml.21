@@ -1,60 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798044581;
-	b=G+xDuCz4iLSTWwwdvTH/yFp4kqV01mixcpcJL1odklr9DxIrrDTafSLTh/1EqJCHGdcF
-	 TcSyBwrnpEtqzsQbu7EXmVYtDYUywqnjA1V5W32zfoXq3jQSDKwDbrsNvyl9TryCh16SI
-	 bLjawHpl8EMA+mpUWzBg2iMzUVG/PAlA8zyV/ywnYmrARO0VHYjPFveVNrQJfNemIfilQ
-	 9hdDacUk/9eo20WoGoaNqgVEtYzZYfyVFXPqBc+8WDU/PduHjdXeB2OmPdHgtgwrMqA4Z
-	 gAeM8W83wZAQfebe0ZWPMNOdUrWbvoanh4Rp/sZplarPHSYqgXpcWZwSBSttE0dZsbg==
+	t=1798044628;
+	b=4tmA+TQrlMfluP8dlBdtzQ7K7e6oUpvIh4e9gw7bhUEFCxkDHEJT8EJshcsooiGsPeiq
+	 8w2a3k2v4a7ojbSaOmYKOu6aypntvzPUMv3QOrlve2RnhL4ZB1JmUIo0V3YcHeRGPcULc
+	 GFyV81RBDFU+YXGfZInu6JCzY/9KxgPw3xDnkxCXo79/23RHzsdvEIL2xKWfdf9Q4Nx84
+	 MmT6NSRaO4xGjCnsgfcHChs4LhRyipt3vYv6SZljuy8sTNuive1n7PWOtXdnY2CZ8JHNE
+	 rAvKvqqMpa6xrz+rDQ++osoEq7VgA1tbgGjp1s9mc76Sz3b+urpGO7OTT9x4niudRnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798044581;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798044628;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=RDlOs7yIMkV352CIzhtfMNHO2Xjxw5qyb2PkZFEmNXQ=;
-	b=JpKT2frCZis/UB/IGWROQz1baQbZl7bIs/janIp/riH5hyHzNahSG1TS0Xo/Awp1nlxF
-	 F1itGvvujn6H+DYAti5nKtb/aH0mrJkY6EsBe4ni1L3R8DwBCdPEHUfOMqWHWDqEDV5Jy
-	 nI/fxaDxkCaefyQysVllmdh7KaO5Y81wBKxBX77Cy9yxLaA6wsbxptlTjRu7aOH5IbKf/
-	 F6FOf0YSIHUowE2aO/h6eU/6tbEAA0w6xCrsh23xL7slQJ4HD7hB1OvA7HhmmiWm6zPLn
-	 Ej/pWvk/n+djRpEJBwbI/91G7Xu1kwpaGsmHKCRTFPr4PEvA25eseedkp7YLMcsro0A==
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=oTMHUbHayro+3Je8tZXNxMro+Xq2rWbaUs1trK/tYGw=;
+	b=M4/oxnQKBYrpbUuRwM3oK7lYRZx5zRSQB8jimR5ADFUZhtDtAttbb+HojW8WHvYan5KN
+	 CkT3TfQaPiUppEr8oMXBmKf7AWoD5tmG1XaSuBYvM04OegPREgINPuv0Y7rDkVycAJUGC
+	 tB0U04OctjM0PM8VlOegs2QLlgqO1CC6q62ZOCOD/lfvZUBRVAQ1fTi14UyN3Bf6R1Kfs
+	 0+6S0qvZWlKVyHgxCTYFn9uuRceQiDHu5RNQC7k8GwfM5nCGcSlolDIEJ+LBwmlCBL2tS
+	 PCBKoakjoXvyEwLLwLl2PxCbQCBxFkP6E4URIqk5HUoctAPSz5tnZZ7ekcJPWztaepQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBik9wP4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OAFJ3b1e;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10AFF606A31A;
-	Wed, 23 Dec 2026 16:49:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E191A606A31A;
+	Wed, 23 Dec 2026 16:50:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBik9wP4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D7171F000D9;
-	Wed, 23 Dec 2026 16:49:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OAFJ3b1e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D00931F000D9;
+	Wed, 23 Dec 2026 16:50:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798044580;
-	bh=RDlOs7yIMkV352CIzhtfMNHO2Xjxw5qyb2PkZFEmNXQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=nBik9wP4oZzoauKdOUuAk8METpkrDdjudbLK/Ik5kEsd6Df8mD3So3R8zdFmGN2SX
-	 z09SKzZ9PSo/mfC/Ju3zMPG/RvXMQZTUM11j4kkf9g6C7EypQOHRDDfGgf5cLUaCED
-	 FPkAA4wfKF9asOktIzRPjxb0jjKkuoOaBE7V1laGw26Q7TVz9TEBZBbYMqrVryIAKL
-	 ZuwmUPVSOpSqlfpluleC0Gfce/xSiPU+hZ62tx2XYbYksOarhlT98XSUyut8llQvZD
-	 /UXx/lkHNt5M17UmIc7Xl/eyocP6yANozaXzerbJJuTbhQs7Q8JXCKAT8wnKNqoS/v
-	 vAyIsWZusKh9w==
-Date: Wed, 23 Dec 2026 08:49:39 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Veltos-Core via B4 Relay <devnull+veltoscore.proton.me@kernel.org>
-Cc: veltoscore@proton.me, Felix Fietkau <nbd@nbd.name>, Johannes Berg
- <johannes@sipsolutions.net>, Kalle Valo <kvalo@kernel.org>, Matthias
- Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
- <angelogioacchino.delregno@collabora.com>, linux-wireless@vger.kernel.org,
- linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH wireless-next v3 2/2] wifi: mt7601u: add Access Point
- (AP) mode support
-Message-ID: <20261223084939.7beeee79@kernel.org>
-In-Reply-To: <20261224-mt7601u-ap-mode-v3-2-85e71a813470@proton.me>
-References: <20261224-mt7601u-ap-mode-v3-0-85e71a813470@proton.me>
-	<20261224-mt7601u-ap-mode-v3-2-85e71a813470@proton.me>
+	s=k20260515; t=1798044627;
+	bh=oTMHUbHayro+3Je8tZXNxMro+Xq2rWbaUs1trK/tYGw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OAFJ3b1eOTe2c1vOynxEmX+V1/kEJjMm9Rbr4dIgqHXBAVnw8sSQdQNAWn6mXIrnQ
+	 HyYoP+qZ8tGsetU1d9a8DzNlOg5+dmPZZIJyLZ1U1wc5Hhn7IUi5JzGPGSL9aP8BoY
+	 c0KRWXoFsre1Xi/EpnZ6lPofysMQUD6/zIYSgtVr0FhLlnYgHbK7IvyYJa3dwOEw7t
+	 J7En0E1ZXJV9/nsAkfb5lAG337dvVtgW8Cf7aXwwTUuZSHJDzcGjv0B5rv0087zcJL
+	 U8rp0diuqKO+4NGkhEYzdqE/zAp9d8Qj0MZDcDQwLTiNxp3gSIgaYMdyxH0DIsFH0T
+	 eCNCk9vO1cDfA==
+Date: Wed, 23 Dec 2026 22:20:17 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Jason Yang <jason98166@gmail.com>
+Cc: Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Heiko Stuebner <heiko@sntech.de>, Guochun Huang <hero.huang@rock-chips.com>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, Michael Riesch <michael.riesch@collabora.com>, 
+	Sebastian Reichel <sebastian.reichel@collabora.com>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+	Quentin Schulz <quentin.schulz@cherry.de>, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v9 09/10] phy: rockchip-samsung-dcphy: Add MIPI D-PHY
+ receiver support
+Message-ID: <ayv7j9snrsM7qTbE@debian>
+References: <20261204-dcphy-rx-v1-v9-0-fad1cfe7f536@gmail.com>
+ <20261204-dcphy-rx-v1-v9-9-fad1cfe7f536@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,18 +65,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261204-dcphy-rx-v1-v9-9-fad1cfe7f536@gmail.com>
 
-On Thu, 24 Dec 2026 00:02:57 +0800 Veltos-Core via B4 Relay wrote:
-> - Expose BIT(NL80211_IFTYPE_AP) in wiphy->interface_modes. Intentionally
->   omit IEEE80211_HW_HOST_BROADCAST_PS_BUFFERING because USB has no
->   hardware TBTT/beacondone interrupt to release buffered bc/mc frames
->   deterministically after a DTIM beacon.
+On Fri, Dec 04, 2026 at 11:18:59AM +0800, Jason Yang wrote:
+> Add the receiver half of the block, so a MIPI CSI-2 camera can use the
+> same PHY that already drives a MIPI DSI output on RK3588. It follows the
+> receiver start-up sequence in the RK3588 TRM [1]. The HS-RX settle values
+> come from the RK3588 vendor kernel.
+> 
+> The initial deskew calibration that the D-PHY specification asks for
+> above 1.5 Gbps is not implemented; the vendor kernel programs it from
+> RK3576 onwards only. Data rates above 4.5 Gbps, the end of the settle
+> table, are rejected at configure time.
+> 
+> Tested on RK3588 with an IMX219 on the receiver and a DSI panel on the
+> transmitter of the same PHY.
+> 
+> [1] RK3588 TRM: sections 22.6.3 (start-up sequence, step 3 for
+>     slave-only use) and 22.6.4.3 (worked receiver example)
+> 
+> Signed-off-by: Jason Yang <jason98166@gmail.com>
 
-This is why AP support is intentionally left out.
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-These USB chips are not suitable for AP use. Please point your LLM at
-something else.
+- Mani
 
-Nacked-by: Jakub Kicinski <kuba@kernel.org>
+-- 
+மணிவண்ணன் சதாசிவம்
