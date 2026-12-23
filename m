@@ -1,68 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.229
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797986794;
-	b=rGQas914sCqXchBcGJSr5EASqPAoSHuz5hhI3ZfjQ21HAEUrd8FbpfjkzWKfpn1ZUNGR
-	 9UR2jhqnRKvwwi4byoBIeAcyZ/3inlHIssyYcBnMepYIts9XLNtw56HIzNSffT4GeGVWf
-	 NHz68BLIGNiKOutkg1nctrCVaXUTlMm7YnUg6Bkz9A/4zIsBquIr3151gHButcoCTAqc5
-	 LvH0tkBc0YjKo/HQNPZuHUS3CSkcaINgi6ZEoCN54uLjdkmTkkQ6HZzH15WZ7luMYLWM/
-	 5QuDHzaBkIgBTHy1DvZfEVHk8FQKwGnTVjEhHWLISqwLPvTPdgRH7ZsrSIv5yQNvXVw==
+	t=1797986827;
+	b=1gsKpBKfYucM3NRP03739Xjs/7PhD+0221rCBcAonqzszp0hQ/AKcb3w5oN67J2VR7vG
+	 5Y4gDyr7z98giyjuTHf2SCPh3pupjFmYUwSoVKEtf0lluU08J4BScGhmZfWmRjig62zPf
+	 8fbeeoY1Z3hsEJJRBvjpID2FDXMImoB379OjwJ1TyheWCRN7D0aqgG+VGkTnJztoBWSdt
+	 0y+o/t2V//kDFTtnLGyvLSaLbG4gfK+IUxOIxODxLHeVif2yOgRKt4FRffSbzsBlXFzPB
+	 ICrLlARJENhcC4t6UZsLOQZMBZj60/s7rNUGwGM4XhH4ag5J5rMMDl89jAnf+2YDDig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797986794;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dT7wrHKBFsq+T7W+OEWul/MMZS89Zyx1LpmMnEV9rTk=;
-	b=QBgXKv1Vb7U/jyJtew3jmaa/cLok3DUu8qwMM5poSZY+sFsgmzDRgEMzap+9q9Rxi9pE
-	 lYFcsZgF+riOVZJouVlYXJN1LKzg7Hm/RNK7aEP5RCYq3Wnl4pWds+4gUSYp91ox2FQAh
-	 aA05P/XvlDNArnpoiI7xdBAdxmXRK3Qkbr/vw7secq32M0V0wFj47pd0KbiVpiWcWKrGw
-	 SyIjBb9yC0GLBthNFXUEHuQSvJ7uS5SJHo7AOJcxzT094Y6dV9jFC5JymhHpCwGdGkNpl
-	 84pG6sdte2xMwYHiIRWfrHqTyhJ8F3GaFJbAWz5+WIHzAdWfCn7K0Ce22pNHQr7ezDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797986827;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=IqIy3lBLMXG5p1CJ0KIGLW6YAJt9i+kiwGLwbyLy534=;
+	b=5ELtiKcWOO0vmZG3ikkaEsX6Oz9iXHVhucdcWHfMHkZr9c9+Y6xYNmfcsIdAzGTEfXLe
+	 Y18rCPg2D2FnL7IM5ybcdDgePuvNPYiVKki/u4YJuURXyflfbU5w8hLCSh8TkXgviqn0V
+	 FwrBbM4C0lUwv/GtUmA7YQeK8EZasQQa0xwtWWTlIE+pSgIB6dWQisyZU16QI/mWugFKq
+	 /p1BQmlYdhIlhXcPsEiOfAWGooU/2/6GkDKBFI9DtdSCHOOhJXHTqNYChRG/tkSeGjtn6
+	 IGnWRWIs5znFfdxBkLd0oSm6DYkYz07F0Ev3X0AuvBxycA+R3d4ytfLi4x3TIWMnYAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T9BNuU7T;
-	arc=none smtp.remote-ip=91.218.175.229
-Received: from mta0.migadu.com (out-229.mta0.migadu.com [91.218.175.229])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PniBcQ2E;
+	arc=none smtp.remote-ip=74.125.224.135
+Received: from mail-yx2-f7.google.com (mail-yx2-f7.google.com [74.125.224.135])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C1E6606A337
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 00:46:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C1E6606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E408606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 00:47:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E408606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T9BNuU7T
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=FFCUYXyA97Dh096PHEY6+cWFWiL5Xm+ITL54fbZUGd8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797986791; v=1; x=1798591591;
- b=T9BNuU7T0kufO+5PlzcsoqGQ7cLL9CKWVanHAZbf30VZZf0bXHmC9W1hBX97b93zXOxp4GHX
- qlAOUCOcKJ6Ygr8R07bzvCcPT44S8/me/DVB8iRndsrumkOYimCcyqDByacftufOjjZ0saDhHu7
- OqbseIY/Nwe1q2Qehs6G8c8c=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 107376a78212845c;
-	Wed, 23 Dec 2026 00:46:30 +0000
-X-Mizu-Trace-ID: 107376a78212845c
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 23 Dec 2026 08:46:14 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Weiming Shi <bestswngs@gmail.com>
-Cc: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, Kees Cook <kees@kernel.org>,
-	"Gustavo A . R . Silva" <gustavoars@kernel.org>,
-	netdev@vger.kernel.org, linux-hardening@vger.kernel.org,
-	bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
-	co+beaa1ed2d7aaec16@bugs.sh, Ido Schimmel <idosch@idosch.org>,
-	Xiang Mei <xmei5@asu.edu>, stable@vger.kernel.org
-Subject: Re: [PATCH net v2] net: initialize ICMP error queue opt_stats
-Message-ID: <aysZ1hBbZlQWSDtg@fedora>
-References: <20261222190014.1231546-2-bestswngs@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PniBcQ2E
+Received: by mail-yx2-f7.google.com with SMTP id 00721157ae682-8b91f27840cso2447327b3.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:47:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797986826; x=1798591626; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IqIy3lBLMXG5p1CJ0KIGLW6YAJt9i+kiwGLwbyLy534=;
+        b=PniBcQ2EAQNyZ2XYV7GEt8Z9nlsAFz10ZzXXP10tPi5AlbPmpMQDER55OJ9oIq8JZR
+         cC/qQXxxxY+nBoFK7vB1Q+UP0grno2cUTmQ4gBJQ8a95YfyNOu71l/J3VRFO6Gymz6Rg
+         HRAABg8/CvHKzv1zxOZdfEGtHh7r1ajrB6S5jBh5bdGoT4Q35HGX9TleL2O5UeMV6Y/r
+         6OrKxv4MPXT3GPiAe6IX7y3sdANc+AN3WnE5hxYYZwWC46A3RJTv6ppd2Rhz0MDmQUtN
+         1gHEOSRIuiLCahiCQhBfGQdPUUgXQAndhESWo2fXxEdVIqZPlvQVyigGnGAI0OJ754Tt
+         3YEg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797986826; x=1798591626;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IqIy3lBLMXG5p1CJ0KIGLW6YAJt9i+kiwGLwbyLy534=;
+        b=mmy3UKCTRtfvEQIMETt+NWpLwlrgtlM87WUKcudhawx2AWoqE+9KzNMF8sZMIwablF
+         7yDUTVWopLYPyEnlzL3gwe/42n4X42ECpId1iUfdJegId3NYJIJZe6fbIsSEx1g4wWlG
+         6ho/U4eBy5wnMDmU29zO+33idBpCjgaJtPKGKKXOzwa8NsurcgW0pbESxuN8gxNI566a
+         V2iWf67I1qEtHvnDcONI/wwHU5l2zmo7dyxneQiBtFuYl53YC+fpYL6ILPqi7cnbCyxB
+         e+rdyEFlHYNTa2cyMDfS3gwke6BJoIbN0pzD2++6N0Kk5LijHi61sX7uTIXE5DqVlX2T
+         tmgw==
+X-Forwarded-Encrypted: i=1; AL+hErHRr0FnIVac815DPB5Y0UjN3TJlnDAfOAhlMvf1Bs2C/w6DziZMg+fWpJEPOXecd50D0dzqxCrdwm5/Erw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE3bsPCof3p9MyLCF1gMvc+rpsfJWtgWneKauhAlVhmfbn08aMS
+	1CSI+4GZO72tKdPVacCkqsBo/YLr/K+aZirhgb3Uk2+fduOBfJUnuS8=
+X-Gm-Gg: AZFdTZeRGsrZgf0ZO3iOUJVIAQ0dtfe3Ab3cVWYKux2DLNkvF1QTAdiDUe66YxYr0SU
+	hdUOzwul5jDlHOyOoU7SnFTL6UNDmoEa52McMPDkXLjuURJq2n3oSOHUW0l/4VTpWlo+/Ocw3AR
+	rGvfoY5iEYuYT2nwxs2VnEn4uCJqI6s/OfipTT1a67hPU3ZON4Z46DUdjuZj3RwmPrEaQoAYjdz
+	acGN5M5V3fNElMiM51A47/boJLVg57u9QJT46POAnoin9Xwj45aDLEmIFR7JdnoP/R9heqDBSTA
+	9JQLS1GipeGaKBYcNQPXlL9b55vxC6k08Z954ItsDHE0ydlxjLqROOglWqujruYcsp7OI5AP/0i
+	Ex3evQKECmzQ9PL+0hzCtqMuIOGnna1+mWRVODxxISYQuqhY7Vnz9b2XQsoOzO68Zmo2dFPY928
+	KBLwoJpQNLesIiU2QYalgoUBEZI+xCAKL6DhQeqMvhv/FnnbxXjtwt4qjbxC/ZWoHpd5Oq57FmV
+	80V103p6Roxbmo/MDF3ZBjsLgXfvabaMKCesZBhCZ4ExWqon/tQ45KuAGhqoEoo69wnmsX8TqQD
+	b+d4wkQ5y6REHzc7ad6evhcSqFmBB27nOnwYch03vvOwdncURLlf3YsvrcnF+Pc9cDYzcrPHtlp
+	y948FtM0ND6Glc93PbtAImoHTjdmaLiyMyTLU5oFK
+X-Received: by 2002:a05:690e:13cc:b0:682:1116:dbe3 with SMTP id 956f58d0204a3-6821116dfeemr1448059d50.91.1797986825909;
+        Tue, 22 Dec 2026 16:47:05 -0800 (PST)
+Received: from localhost.localdomain ([2600:1700:4577:1050:f035:d760:a593:1c71])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681e24219a8sm4383429d50.21.2026.12.22.16.47.03
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 22 Dec 2026 16:47:05 -0800 (PST)
+From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
+To: SJ Park <sj@kernel.org>
+Cc: Ravi Jonnalagadda <ravis.opensrc@gmail.com>,
+	akpm@linux-foundation.org,
+	dave@stgolabs.net,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	gourry@gourry.net,
+	rientjes@google.com,
+	weixugc@google.com,
+	corbet@lwn.net,
+	bijan311@gmail.com,
+	ajayjoshi@micron.com,
+	honggyu.kim@sk.com,
+	yunjeong.mun@sk.com,
+	akinobu.mita@gmail.com,
+	lianux.mm@gmail.com,
+	kunwu.chan@gmail.com,
+	jic23@kernel.org
+Subject: Re: [RFC PATCH v6 0/9] mm/damon: PMU-agnostic hardware-sampled producer
+Date: Tue, 22 Dec 2026 16:47:02 -0800
+Message-ID: <20261223004702.99759-1-ravis.opensrc@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261220225447.112200-1-sj@kernel.org>
+References: <20261220193733.65292-1-ravis.opensrc@gmail.com> <20261220225447.112200-1-sj@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,110 +114,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222190014.1231546-2-bestswngs@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 22, 2026 at 11:00:15AM -0800, Weiming Shi wrote:
-> ip_icmp_error() and ipv6_icmp_error() clone a received ICMP skb before
-> building its error queue entry.  skb_clone() preserves the complete control
-> buffer, while the IP receive paths initialize only the portion aliased by
-> sock_exterr_skb::header.  The two functions initialize ee, addr_offset, and
-> port, but leave the final byte containing opt_stats and unused untouched.
-> A TCX classifier can leave bpf_skb_data_end::data_end across that byte,
-> forging opt_stats and making __sock_recv_timestamp() pass skb->len bytes
-> from skb->data to put_cmsg().  For a non-linear ICMP skb, this reads beyond
-> its linear head.
-> 
-> Use memset_after(serr, 0, header) in both functions to zero everything
-> after the saved IP control-buffer header, and drop the now-redundant
-> zeroing of ee_pad and ee_data.
-> 
->   usercopy: Kernel memory exposure attempt detected from SLUB object
->             'skbuff_small_head' (offset 72, size 59964)!
->   kernel BUG at mm/usercopy.c:102!
->   Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
->   RIP: usercopy_abort (mm/usercopy.c:102)
->   Call Trace:
->    __check_heap_object (mm/slub.c:8146)
->    __check_object_size (mm/usercopy.c:258)
->    put_cmsg (net/core/scm.c:276)
->    __sock_recv_timestamp (net/socket.c:1061)
->    ip_recv_error (net/ipv4/ip_sockglue.c:550)
->    udp_recvmsg (net/ipv4/udp.c:2034)
->    inet_recvmsg (net/ipv4/af_inet.c:896)
->    sock_recvmsg (net/socket.c:1159)
->    ____sys_recvmsg (net/socket.c:2918)
->    ___sys_recvmsg (net/socket.c:2961)
->    __sys_recvmsg (net/socket.c:2993)
->    do_syscall_64 (arch/x86/entry/syscall_64.c:94)
->    entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:130)
->   Kernel panic - not syncing: Fatal exception
-> 
-> With HARDENED_USERCOPY enabled, the reproducer aborted the unpatched kernel
-> on its first packet.  With runtime usercopy checks disabled and KASAN left
-> in report mode, the same recvmsg() returned 59,964 control-message data
-> bytes sourced past a 704-byte skb head.  Beyond offset 1,024, 58,932 bytes
-> differed from the prefilled userspace marker, including 6,288 nonzero
-> bytes.  The patched build completed 2,000 packets under both configurations
-> without a forged SCM_TIMESTAMPING_OPT_STATS message or sanitizer report.
-> Networking selftests were not run.
-> 
-> Fixes: 4ef1b2869447 ("tcp: mark skbs with SCM_TIMESTAMPING_OPT_STATS")
-> Cc: stable@vger.kernel.org
-> Reported-by: <co+beaa1ed2d7aaec16@bugs.sh>
-> Suggested-by: Ido Schimmel <idosch@idosch.org>
-> Signed-off-by: Weiming Shi <bestswngs@gmail.com>
-> ---
-> v2:
->   - Use memset_after(serr, 0, header) and drop the redundant ee_pad and
->     ee_data zeroing (Ido Schimmel).
-> v1: https://lore.kernel.org/bpf/20261111170528.495116-3-bestswngs@gmail.com/
-> 
->  net/ipv4/ip_sockglue.c | 3 +--
->  net/ipv6/datagram.c    | 3 +--
->  2 files changed, 2 insertions(+), 4 deletions(-)
-> 
-> diff --git a/net/ipv4/ip_sockglue.c b/net/ipv4/ip_sockglue.c
-> index 90d0b5bee68b..baf90e063ae0 100644
-> --- a/net/ipv4/ip_sockglue.c
-> +++ b/net/ipv4/ip_sockglue.c
-> @@ -419,13 +419,12 @@ void ip_icmp_error(struct sock *sk, struct sk_buff *skb, int err,
->  		return;
->  
->  	serr = SKB_EXT_ERR(skb);
-> +	memset_after(serr, 0, header);
->  	serr->ee.ee_errno = err;
->  	serr->ee.ee_origin = SO_EE_ORIGIN_ICMP;
->  	serr->ee.ee_type = icmp_hdr(skb)->type;
->  	serr->ee.ee_code = icmp_hdr(skb)->code;
-> -	serr->ee.ee_pad = 0;
->  	serr->ee.ee_info = info;
-> -	serr->ee.ee_data = 0;
->  	serr->addr_offset = (u8 *)&(((struct iphdr *)(icmp_hdr(skb) + 1))->daddr) -
->  				   skb_network_header(skb);
->  	serr->port = port;
-> diff --git a/net/ipv6/datagram.c b/net/ipv6/datagram.c
-> index a6fd6bafe9dc..524e8da31db4 100644
-> --- a/net/ipv6/datagram.c
-> +++ b/net/ipv6/datagram.c
-> @@ -330,13 +330,12 @@ void ipv6_icmp_error(struct sock *sk, struct sk_buff *skb, int err,
->  	skb->protocol = htons(ETH_P_IPV6);
->  
->  	serr = SKB_EXT_ERR(skb);
-> +	memset_after(serr, 0, header);
->  	serr->ee.ee_errno = err;
->  	serr->ee.ee_origin = SO_EE_ORIGIN_ICMP6;
->  	serr->ee.ee_type = icmph->icmp6_type;
->  	serr->ee.ee_code = icmph->icmp6_code;
-> -	serr->ee.ee_pad = 0;
->  	serr->ee.ee_info = info;
-> -	serr->ee.ee_data = 0;
->  	serr->addr_offset = (u8 *)&(((struct ipv6hdr *)(icmph + 1))->daddr) -
->  				  skb_network_header(skb);
->  	serr->port = port;
-> -- 
-> 2.56.1
-> 
+On Sun, 20 Dec 2026, SJ Park <sj@kernel.org> wrote:
 
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+>> This remains a prototype until the ABIs are explicitly
+>> indicated as frozen.
+>>
+>> Questions for review:
+>> - Does reports/producers/<P>/ align with milestone 2 for
+>>   hardware perf samplers, overflow PMUs now and Perf-AUX
+>>   later?
+>> - Should reports carry cpu/write fields for probe filtering?
+>> - How much naming should the kernel do for perf events?
+>
+> Unfortuantely I don't have a very clear answers because everything is subject
+> to be changed at this stage.  Hopefully the milestone 2 completion will make
+> things clearer and stabilizied.
+
+Understood.
+
+[...]
+
+>> Changes from v5 [3]:
+>
+> From the next time, please do following though.
+>
+> - Post a new version as a new thread, instead of a reply to the previous
+>   version thread.
+> - Take time (~1 day) before posting a new version after the last message on the
+>   previous version thread.
+> - Add full changelog for whole versions.
+
+Will do.
+
+[...]
+
+>> Companion patches, posted separately:
+>> - node eligibility core filters v2
+>> - damos_quota_goal tracepoint v3
+>> - report queue helpers/tests v3
+>
+> This is unnecessary information.  I'd suggest to drop.
+
+Will drop these.
+
+> I think we already aligned on the high level direction.  And apparently this
+> RFC is not changing the fact.  So I will skip reviewing details of this RFC.
+
+Understood.
+
+Thanks, SJ. I'll keep the interface provisional and follow
+up once milestone 2 gives us a clearer basis for review.
+I'll drop the companion links from the next cover.
+
+Best,
+Ravi
