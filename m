@@ -1,81 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798046661;
-	b=Wg2Xw+FUyrWsU7D0EbEizmsfkHOofjOOXTHSmtGPERZ/XdrNUSEOeI0HjYiygQjDrrQO
-	 7XBJQnj/M7wh8CpSg7a5lyzBL/7pPjbjqBVu4J4xaHX5Yk6hwowlKqh0I5Tat/wy/q9NQ
-	 H8OQPHRLEQYqTw1UsP01LibmAwYM+m8J8Lo7gLYgdJ0Ydeg3CnrrRuQBwfglc0Yin5RWm
-	 lqmBLPEpPw9pGJhJ1MAjDi3WhM2p/xbiLyR8ZxujO7MY/KCeIbC3V47nv1BDGK/jbennT
-	 8dB5XH1NWP2zQY1SC8sH1wy8H4N9+NuPr+EXPdDVYywC+o5Or5r5BOcGGujg/nL2inQ==
+	t=1798046662;
+	b=A4/J3tJAy/Nb60ZzGM27UNho4utEMQ6RC2qdItPyhGlqysDwnfEyG9SkIQIx3EI18k39
+	 EtpfmgciminOPsUkglUUaRmdtOR5xNKFCATZh8Ita4uJdOLa74doU2NGdXWVTqy3LZBh8
+	 lR5rpJh7ojhBVSWaPo4cf4z4lyt1RLPN2+JB+E8XoZN3zeNPJbxZIeKajoi383/ZMOH3a
+	 SyraTlc1tlDAb7ulgltTbOUPF+sPVXVVrrdUis71LXxs2TinMmaHLo/6QiNMBzRsrAnIE
+	 69MEKrGjQPVJFVthH9z6UDW9xl0D+YXmz7pGER1LxfhNmZbDfwBNJJP+fcotaMPwLwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798046661;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798046662;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=1Pv1i/TqpQQT54bGCbxIOqxwx/t8YyFB4uNPwis9yOU=;
-	b=ianV4nZs+6fcQBkekfDPMXtNF2YtKmYYI85yXFMs45sozqFxkPukEL1fuy00GU+9ukgB
-	 +P4bl87W+FHEtO/2/l1wL46MIUTtp0MT+GiurC3AJnwFQ3qM6FnmOTqMG95r7rhlc17by
-	 uOiDFHQGHmn0rJ87dcHykJw2XGxBlXR4BHZ1tvUiJDzEll/9BdlrcDmgGKJUOPK/uqiXl
-	 G8V29G1yY7S3Q1k+cyeqwviAIQyIwe9x8CPKqINb6186nk9/AbASUyMmHkxDMv45LC+w6
-	 CA8akTgV6JtUisMRwABFlG9OMZi7JBukg70XDXdzsV/pFAz/KtPtwBFaWJObt+obkJw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=UhFTjSUnqDX1UXVbEcLMovlPCn30QhKXXjeegsx1+xQ=;
+	b=puWvPATLtQ+RfgG9lv9as9xM1rWfK7pYv23/Mp/KJkglqghFL5siNCwkcrsue1wMajj/
+	 I02bmTc7yABbd7VejNqSJ5gyV09MBaPWssj9NqiE7PCluRAmXRp/4gnw11uLqA1b/7Dl1
+	 ghldHZFIDchnemUaT2QTVYFgIxlTQNq2rCHiw1p6Z8F5d973gazdzbAwpjHXFrey/gSWO
+	 atevmfUEDS4cXfbaPhhBu6bmuFPVNclFtq2IdLPPv+3+lvv1bkdTaiYbkWNzPv5bVzvV8
+	 dparCq3gWFelyLC5ndaGF4oaGt/sRCkAp6ixKP3DBhxyJa7ehxfLAehNp8CfKfT9zrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amarulasolutions.com;
 	spf=pass smtp.mailfrom=amarulasolutions.com;
-	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=p8ZIwtoB;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=OpwTrSef;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE847606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:24:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE847606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57A4F606A33E
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:24:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57A4F606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=p8ZIwtoB
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bdbc3dd062so15368985e9.0
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 09:24:20 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=OpwTrSef
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so19257505e9.1
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 09:24:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amarulasolutions.com; s=google; t=1798046659; x=1798651459; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1Pv1i/TqpQQT54bGCbxIOqxwx/t8YyFB4uNPwis9yOU=;
-        b=p8ZIwtoB/LN7tt5ztoY+pJMA28VulmqalkMCz1PWnWXBlwBPjj/COL9wk6ge7Ydc/6
-         X1ZlIuCfXkkFCES3wJNdXBd1E2ty5Kr2QdQkLfqmROH43Rs/SPxKr4wqS5tZz8rjQ/dN
-         4eB0HX6oYQTa/+Vp4/bPetwuFRQl+5VkOGUH8=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798046659; x=1798651459;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=amarulasolutions.com; s=google; t=1798046661; x=1798651461; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1Pv1i/TqpQQT54bGCbxIOqxwx/t8YyFB4uNPwis9yOU=;
-        b=luO2+t2Ov/0s+CfWsDX0h4bpxvKQu/I1B261O4vePoQysSE6/B1UGo5N/iN/5pA7je
-         SiB6QTtu/NBCYc67Qw1Z6cjeDRjIO9VjF4fvysoHjeokNRMlqRfaZMmjmrpFcsTrJyK9
-         9ied5NcLVuRxshSTXeF2/HUg9vE5G72XoBif4yOeJ+ljunhUS4yfr78H2S1PD52juBDW
-         e1/JmjkF1bjBXKn3yZBFI9MeVBH5r7yCthqgaOlNsvT2xGHK1OAee7GhoW+FsUZ61vHY
-         D2XxouS9g+mcH81STgk8Gf1T0TehhUTcXj6VOFoX2poIj+g9FiTgCUD+RCEaqaxxIQbi
-         VAEg==
-X-Forwarded-Encrypted: i=1; AL+hErHMFq/AR/dV7DZxyMFiiSt49JIMIx2Z3kCSnJG4xe4JtSoDqakosJbniIYETDukeuMv9+l4ZgMY/mi6xEA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGUn0dWRo3e9KgUmVR4miM3yY3YdjuqxSJfLvRvqTiCceXYbDA0
-	P7pa2pIr/aivh3WOqLUBqFzjvZMCv7fDVcFeztesFNIhmnFwuSmJjr5ShyvQdP1ypRc=
-X-Gm-Gg: AZFdTZdY5wX3KO45SJD15inlPHkObn3I4fjXl0aHKFgwc1dTakbTUMI/fg6cBgpXz9+
-	hVpuOt6tKZO9KERpLqBfv9oe9FoLssGm6IthDRDQ2Imj4O196gp+cS5RnPGwXpgrZa0pKNTyqlR
-	4JC/nujQJORr3NwUVjxUmg9KaMKXf7NerIsKtKiMo7AMJHHcjYAU6NJDW5i5jaZVoiiOWtHECZB
-	A/poyp0ojzw8jPaN5fh0UFK0kwqM7nGevHnrZhfUj2AIgAASR1ONIITAIk2Ai5HLkVPLQqO3xQO
-	TKPI2QprnlwNmt9g+tPVz4GPB6jRT7+V1HiOYd7n/D6psDJL8Awc11nwGu4oUdofcHF3YjcXIoF
-	ahfzlf2Ek4t0Ra7UV0Z7ZeBPry2oDW1E44FY4gBKyiQUVUeITdnVmnfGH6m3tZxWXx634HpsvP8
-	dZFkhPe95p/6wywSoDJ0PBXyjcp+waT/6LgkqtBmllayVm+BvxX8zq3QYXareKM87E1v8m7pNNg
-	S5FxPY/21RC5ILLu8pihc5AXZuIc/gcoUMpHLXpzm0AzhbqCS7ncc0oFg5e7RN5cUL8oo5OuT9G
-	awdPh4b57V4Gstz9MQfaSEGEH/2hubuAo8kk1rBvFawh7Wy9AdtxU5TJGd5gzG/PzKZdAW3jDj/
-	KO9+YevUPSoifrf6UBEPk0Ma3zp3dsspUvuZYXtLjmDm7+yAhhmp9WyvAdZwlstGodh3GCq4aH/
-	XNwPdgvBSWElvb5JBuTprh7uqbcWiNJMSnLf68bx4vHpyj76RaEA==
-X-Received: by 2002:a05:600c:310e:b0:4bc:3ac7:ad24 with SMTP id 5b1f17b1804b1-4bdcf8cc5f5mr127006355e9.19.1798046659210;
-        Wed, 23 Dec 2026 09:24:19 -0800 (PST)
+        bh=UhFTjSUnqDX1UXVbEcLMovlPCn30QhKXXjeegsx1+xQ=;
+        b=OpwTrSefKRQioEWyRB70Uw9xobSq5DfV+7YclMf1JOeRPWWReSVtYQDj6g9RVeKpz5
+         xM6QmLsZsOotuv6MdIKYQKQOnA/SsiatSepjvjs1V9+hsM2Dba8nDaBtk51Ee/ThYRGu
+         nvfO5kxoQGQ89Li17SOcd+G9GBKbAQgFkJVyI=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798046661; x=1798651461;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UhFTjSUnqDX1UXVbEcLMovlPCn30QhKXXjeegsx1+xQ=;
+        b=y++EeTCbhqje5B51NhYoc47Bf1b/mobVi2B4bltXb0XB2w6dbXbwksScAkeDtgKtbR
+         rWCkY3PpLW+8DfXoU8KCTUYIX/M3qf4SgCJAtz9VS73sbSmPOzQ/XpOBnJYMUfPsEK0V
+         VUS7mBxCrCsKk8pRJYtJ0M72izGQA61kGNLtNBiN3BYD/W0q+VyiiOjqoJdRB8N5V/Np
+         DjG6JBeehMSbY2WWKj5v9sPPGz7S9qtp3oAKAxS9BhOX8/Q7HldzmPVyp6gVKE/9K7MK
+         ehELtN45emiBcAE0rJtd0kdwo6XTgPAd6wgoK3xcq7jBi1dSjdYkDW4aadFQ4xhRs8nI
+         jknQ==
+X-Forwarded-Encrypted: i=1; AL+hErG9ZQ/OImRb+1++nk79wvYRYuj/ZQWqTGi/wY0IaiNs3UfmdeycjVCZB1f8lEFGDgawkk+YhJF0IJ1Dtqo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHj8iY0upjge48dOJeRFYesH1EJ5Kp43mZvDk3vEX6rI6nzNk9Z
+	efVtf/PWnnARQiBoGNspGjUpMl9J47zcQF/vIwVTKFG2njzCZxOQlZ7YXG8jaTPPbvw=
+X-Gm-Gg: AZFdTZflRDyW3oFuK4PLe0rw61xJOp2kGQvCy4wfcD4kcCtd5KEFZNeIN+lN39gJxgg
+	WlkF3mLemgdf0d2eNMqgF+3RG+uzlTqWpQwZhu2NJIuJGsggl7tHZSIm8/o4j3ljgLBIZWKRVbG
+	A9vJIQ6bfJwAva8LbCwN/XNXN9huNOyhw18HThdEIIWCEaA6OHraoR2Vs9r3ZKt7xk+FhofYC83
+	IwVDZ9cXuP49Z9GY/YutNjUKRFH+whqOqrskoxCvpH2Da3UelJ4cFy+xv95FAzb9Q/Y/GqpaG8m
+	a9OcV+cVU2qIUkBka59Kc8KQgvTCdugn3Z3aJHjFOBqS0kuvVIQ+OHgALuyEn33OGzHl/ie7Ld+
+	E8URrBKG6GTdqjGJOmx6IKRqmSZJrl1hJOY6Y793VfrWkYzpYE9GkgMVhFHc5HKbYDpZHzI9CC+
+	W6wgc2zvQXf9i4hKL4ou+WHCxbPrwxkS5MPKCnls8xjICL9mh/zpCSTGNM51/boND+SFUDU13Ft
+	1dWwzkaX4wH4oeTBY7joCntGBseb1eUyiSO8XCN1hJOHGKrOKoROxmyCwddBImnYd3hz60APLns
+	Tn/s/EwbQB7jScOnpDNZcBoGWuN5jQ67Kq0jDagVgbRiq1J5mB/4rDzauKFz9Xmp3qkyRhUqQXs
+	dQ5jWzyl8iSGvK/o1w2bVpkHk6tkFIAn9exaheNVxu63nUKSLqSFgbnt+47x8f7cb5j9bCcSdQr
+	VyAjhywlLhB1TcMChAqiwkow7gK0SwA/rsBzau7gsieg6PWszIGw==
+X-Received: by 2002:a05:600c:34d6:b0:4bd:cc46:866b with SMTP id 5b1f17b1804b1-4bdcf896c32mr106909305e9.12.1798046660725;
+        Wed, 23 Dec 2026 09:24:20 -0800 (PST)
 Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-79-50-119-237.retail.telecomitalia.it. [79.50.119.237])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0e76c8086sm10476614f8f.55.2026.12.23.09.24.17
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0e76c8086sm10476614f8f.55.2026.12.23.09.24.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 09:24:18 -0800 (PST)
+        Wed, 23 Dec 2026 09:24:20 -0800 (PST)
 From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Cc: michael@amarulasolutions.com,
@@ -84,19 +85,16 @@ Cc: michael@amarulasolutions.com,
 	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
 	Alexandre Hamamdjian <azkali.limited@gmail.com>,
 	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Jonathan Corbet <corbet@lwn.net>,
 	=?UTF-8?q?Kamil=20Go=C5=82da?= <kamil.golda@protonmail.com>,
 	Kees Cook <kees+treewide@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Simon Budig <simon.budig@kernelconcepts.de>,
 	Yedaya Katsman <yedaya.ka@gmail.com>,
-	linux-doc@vger.kernel.org,
 	linux-input@vger.kernel.org
-Subject: [PATCH 0/3] Input: edt-ft5x06 - fix report_rate sysfs handling
-Date: Wed, 23 Dec 2026 18:23:57 +0100
-Message-ID: <20261223172403.8502-1-dario.binacchi@amarulasolutions.com>
+Subject: [PATCH 1/3] Input: edt-ft5x06 - hide report_rate when not supported
+Date: Wed, 23 Dec 2026 18:23:58 +0100
+Message-ID: <20261223172403.8502-2-dario.binacchi@amarulasolutions.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261223172403.8502-1-dario.binacchi@amarulasolutions.com>
+References: <20261223172403.8502-1-dario.binacchi@amarulasolutions.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,34 +106,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The report_rate sysfs attribute is exposed on controllers without a
-report rate register and accepts out-of-range values on M06 and M12.
+The report_rate sysfs attribute is exposed on all controllers, but the
+driver defines a report rate register only for M06 and M12. On M09 and
+generic FocalTech controllers the attribute still reads and writes the
+M12 register, while on EV controllers it only caches the value without
+reaching the hardware.
 
-This series hides the attribute where it is not supported, restores
-the range checks and documents the units used on each controller.
+Hide the attribute on controllers without a report rate register.
 
-The value exposed through sysfs is still the raw register value, so
-the ABI is unchanged.
-
-Tested on i.MX6ULL and i.MX28 boards with the following controllers:
-- M06: values outside the 3-14 range are rejected
-- M12: attribute still available
-- M09 and generic FocalTech: attribute hidden
-
-
-Dario Binacchi (3):
-  Input: edt-ft5x06 - hide report_rate when not supported
-  Input: edt-ft5x06 - restore report_rate range checks
-  Input: edt-ft5x06 - document report_rate units
-
- Documentation/input/devices/edt-ft5x06.rst |  6 ++++-
- drivers/input/touchscreen/edt-ft5x06.c     | 27 ++++++++++++++++++++--
- 2 files changed, 30 insertions(+), 3 deletions(-)
-
+Fixes: 23ea98f4bafa ("Input: edt-ft5x06 - get/set M12 report rate by sysfs")
+Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 ---
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
-branch: edt-ft5x06-report-rate
 
+ drivers/input/touchscreen/edt-ft5x06.c | 21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/input/touchscreen/edt-ft5x06.c b/drivers/input/touchscreen/edt-ft5x06.c
+index 32eed64e2c49..ec4aeccf8944 100644
+--- a/drivers/input/touchscreen/edt-ft5x06.c
++++ b/drivers/input/touchscreen/edt-ft5x06.c
+@@ -567,7 +567,26 @@ static struct attribute *edt_ft5x06_attrs[] = {
+ 	&dev_attr_crc_errors.attr,
+ 	NULL
+ };
+-ATTRIBUTE_GROUPS(edt_ft5x06);
++
++static umode_t edt_ft5x06_attr_is_visible(struct kobject *kobj,
++					  struct attribute *attr, int n)
++{
++	struct device *dev = kobj_to_dev(kobj);
++	struct i2c_client *client = to_i2c_client(dev);
++	struct edt_ft5x06_ts_data *tsdata = i2c_get_clientdata(client);
++
++	if (attr == &edt_ft5x06_attr_report_rate.dattr.attr &&
++	    tsdata->reg_addr.reg_report_rate == NO_REGISTER)
++		return 0;
++
++	return attr->mode;
++}
++
++static const struct attribute_group edt_ft5x06_group = {
++	.attrs = edt_ft5x06_attrs,
++	.is_visible = edt_ft5x06_attr_is_visible,
++};
++__ATTRIBUTE_GROUPS(edt_ft5x06);
+ 
+ static void edt_ft5x06_restore_reg_parameters(struct edt_ft5x06_ts_data *tsdata)
+ {
 -- 
 2.43.0
 
