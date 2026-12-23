@@ -1,101 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.45
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797995306;
-	b=JBh69hGBnAOQnbyMExzWr5MZtt7OD7QLY8uv4GjtM4Yh8Gc3sI+84tQPZW0yKxnptU3O
-	 L3U/8arr2At7RTVyzgAsqGBxvxKvVVof9LU24WXnWH9n5KFjiRvxF6MizoRxLSbx6D7ep
-	 FI+BvaYpWFIPc+9XJtZFQJli/yNdNyy2UPQ289YMsls94Ig28NdAY/53LvmtfZqyYhQSi
-	 cawoeB93kOCtgZ+3gS/k8pFDO8qxN/fCuJatPJA27RUuWKAZnnVNgbATqGm+A5RGsuaWw
-	 J13OABmiLf7BeY7uQ7FI/HiaG5qksMU4rFdD115O14bUGG8HlzjMzK9FcIo+KRf7g4A==
+	t=1797995315;
+	b=GAGEN8a9Il3Z5Nw0V0YfqfVLd2mK6RoxP8pQtksrVSk+Ezupne04VKvZXZ9IWG44liY/
+	 Drrj1nf4W3XFRT4+auvjMaPm7/uE3YKDWabtiYym9Y4mWVcI2KdY1gWsQQS93s38lUMeh
+	 N9aBU3FoGvXYXVt2UjJJUYjEbf1rOl3u4ZpFjonTKtyVcwcoUqfHhyS8j9amvO1WKaGv6
+	 GM7wTgo5NvaJTLdiorJxNC76mFurWY2g0C5Gefwue3RQb3KbXCB5LxH2mi0JOtC6d2nPh
+	 Y2se7bvNLToQwvKqDTXtlPf9bcuwEbhGKZVfYIWxrq5oF6cDWcr5Sn/e0H1A1AFPt9w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797995306;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=woYCKAQpWYc3UXf2WsQGIYUl5VDKCZYlrf8Gk/ORf0c=;
-	b=1jAxC8hq3wiFTweM5SWuBFMapn05D0LzByfHxz51wdQyId4o27u/XwdmEL37dECjLREN
-	 9ejEySvy95tjDfrv8sK1xsCt22rqYeN2qtAqheQMfVlirTLftINitTIMCekDOfUE5VbCv
-	 LSk53YaSgP2Rxgr8DXfr5lRHwFqfWsOugQG/iBvy3KlbfBCMgatXSRK4siR5ENFtgtyTe
-	 1tc6KnhZkGhxVQSehvBruZHDeo/KiCygx5GubxxLRhzrMgWTAokIsB2nt/ZBRH55lW1zE
-	 UtZ0lPldHl7R15OE6wJfB8jgmYSYCetLYB/SiAxRhfs9o3BVLP7AZ10w2bzhgKeAffQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797995315;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=mW4rxTHiK541QjMbAl/ylB6zxkRMewvAFyelVify4QE=;
+	b=g6q7h56O6P88v24tDTytMIkscH5wcx2HSUcrvnmzdR60ip2khyzcPpVmIJeFm/zQvaO/
+	 vGzFBZpncgZvMeMcGPD4vSgVKISbAh4KM/Pndx6mO2K8dLkt8FlqlYIziKkY2rBVxkWkz
+	 dGOW5GjfaynjS6t7BMWb7mMi9U1d10bcD6L5fcQPZe2ecegPrJbFp9xPMxa/2ZgBRUNQh
+	 wCUctAaAssFr8PZK6jmDRBLsUXSpo/iMexz5qO3/zcDVLMQCVWbLVzAW6q5M+/PgUBVoR
+	 XnysiyQ+rTsV35yUh1sP4Ax5lcJ595MQluYOe9dfGGXIRoVoZCAfwThFqqvZEZlKbtA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M94OOHEC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.45
-Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J5xxRqlr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E715606A31A;
+	Wed, 23 Dec 2026 03:08:34 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J5xxRqlr
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797995314;
+	b=ADC9GEXZ4BAzN42gYFNNZg6pViSh13R1czgsnPY4zYzVURbsJPnwmeiK2+epJWG5ZRW7
+	 vodHAn/iLKGWumOS2yev19VSyqz1q/JlmPAoCqbsakzyHI5cDrYqXtZRKaDd1n2lQCQCN
+	 i8+y9rJePv0XTkVUkfdN2qJZNT7lC0b/fEb9Q3Q68Jkxwin0RFvyv9j1N+scYkj2MbBTs
+	 qJlLpM0BKjKmOue4aaa9Y5En1S88EhxncW50qB62au+FSvnAWntiB1g4hikn4t0DqMhUm
+	 yvy1JM10nZgziHXfHukvhJnr2bwwqNSkzqRSHjC3c58HGKaMeOx2zr+mRcikWisEeKA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797995314;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=mW4rxTHiK541QjMbAl/ylB6zxkRMewvAFyelVify4QE=;
+	b=oEmArnnmDoIFIOrRSejutCJqH7sreFR1thHnbTE9fEspgkGIopKHi26arO1j+m5WrzhD
+	 GOKCOMmdTYiCQTT8uuS0UF+p9LckM6dDGlDotJSp8wX8G3in1NcBDZbLPL1qtX92+4aOu
+	 i3hdU9yEZlKFYAarUOvyiGWK9hLUncTHBHizGmtKeGktqSpNUFpS06SnEJgCnys1N3z3o
+	 mmQLgqktIWesngVlTYbeNS7O+aoXKq6dBPk9RCPr2rWDi89eFj9dEeutfVZeefkZyS3Nx
+	 DIeu3bdwpTbznCstRPJq+n19+cmEg2HyE9ifUZKRUE7HGXJOc0xkTQrzxZULv+hnzkQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA0E1606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 03:08:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA0E1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M94OOHEC
-Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-8654b652497so880373a34.0
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 19:08:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797995304; cv=none;
-        d=google.com; s=arc-20260327;
-        b=HP6DnshCeg+EXWmUaunFZW42BMtjXoYhC9/9fWD9GjGZ5Nn1GsWFOCyB+PUGrfnRbE
-         49R4wll7HWzqGFg7NMobmLOMb26Pv/zho++mSN8O/wP6tv5WVLmDlOwbQL4BGCWIElWs
-         GTvX4AuUM3Xnjm9NAwetR0pZ7Vd0Di+Jf8ZEdvZh6oZnXDY4ZEvg16h2OJFGIwoi+lPE
-         FMod/WU3z539htpQL6CMQHqL1sWjVW+9huN9GMUEsidzsnCfVVz3yrRbdllMJw0r1ReA
-         3uoERCuKldEqONagHD5EyTtwAYQ+qxdJwRysO9iY038cN7CjNobRHcKM6VQUbSVpzUas
-         powQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=woYCKAQpWYc3UXf2WsQGIYUl5VDKCZYlrf8Gk/ORf0c=;
-        fh=itSFQ9ro9dSmLUK5IWAUiI8dHVBNbTNg+Ph20rwTqjQ=;
-        b=P2s7Cmu2p2a+8kA2Djo1UQC6bmUtw6/kfNrffIaeUYvr42rU+05pwMMRbTvJ2vWLqj
-         CbyTIzxcrm+ucJuURZpob13hI++HjTJY0hKz2N57gToAsffNcYmW+g5kxffhLqWdvh8r
-         g6OAPaPH18RupIZ/8qYJ4anwB8OM+TTBNyrPclQrdZfRzht8BmrtZTiu0jQULgWdr8sk
-         Wr1ezYSvzrx9dIRA8qwJ/w/Zon7iXH4J41kKhvFrVK6edoLAZVlWGAYL2U5tW2fcQMU0
-         bVmOhyIcibdmgiZJhkvWca6odI0X1t6Ly5JBhTOjWPoiAXIhywvCPfOMZfOVE8LqJS17
-         7B/Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797995304; x=1798600104; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=woYCKAQpWYc3UXf2WsQGIYUl5VDKCZYlrf8Gk/ORf0c=;
-        b=M94OOHEC5mLOZkQnp7ZzjkwRZ9TLJdS0F473vobTSB0ezwmHnfMLuvtoITVZAUAs7n
-         3G01DMBA/OrVB5yqgDltl4h2RFKsee4JrIP2IFJYSNrVoqkT1uJBKdWL9ziYmIdSWjzu
-         ISJr+e4hntcT/7BD/snKFDzjWCfrYr/tW2OILBF7aNkI2bjvHGObuDLfT+C0EPGHgRjK
-         YyVbl/neg7zVWXWWGZIGaVCPuL8Qs0sRfjVIas3IW9zasI5Wmbpx4MMv7K8pVUlYwG/O
-         2bp3DFLUWsckdQ4VRP1jxNbjdN8pkN+LYEQ4n+NIfPxa0spA/HwCCI1ws9DuDbShZChu
-         ehlA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797995304; x=1798600104;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=woYCKAQpWYc3UXf2WsQGIYUl5VDKCZYlrf8Gk/ORf0c=;
-        b=yodTYsZZ5+mihuW8D9Xqld2PIA6QKPT1tai3gmVnhvaD8hRariWcXR1OQ/0n/rgKeD
-         sYtuD0psfW2IKEusnBMdfd85T/IbVtHIlDHOudjcXLAExDa6Vg2wC5N0tQYGUWd6RKJE
-         mYOpeTi/e6HDWEquKVHCv53KEI/3fUI/kLKZ5J+7rvwrj123auL4TbjqeqDB3jXLDu2k
-         ja4I5PFjE1Jka/lK2/lFilzvdp/cBZ0HPKm/kRslNlPVa/czDKyagnxRH5/mSW8OFgxr
-         EIT9WRaTLA3YL/Xw9BIWHzgTK8+zocRhx4ml3He3RSmIOhFjM2jU6ciK6FLrJO4tPcGe
-         jNbA==
-X-Forwarded-Encrypted: i=1; AL+hErHlzJT/fS0NaTeAbZycNBElXImH++IGFlK8JPpqNhQGKkSOoViffQklF4vlXse/s40SpgRic4/SXEI8Z1k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHLYpzj7xeFzAZ3XsQgwDsSRdhqMiVdFMXUbrgcOB+RcLRdy5Bw
-	jADQPV6LwX/T7Lnt3/sqU9Ups93qRwTWITFm3sHFD0DyXL1VMg4qZTUWsluxqvSjyIXjHJnnQSV
-	pZwGKCDcvslzXvYvoMCFJbfIHC5W+gNI=
-X-Gm-Gg: AZFdTZfqP3MiTtvV6k7Gj812do1QXjMO2cyno96K2aXLgbOyg7j7c7TLyjixajb+I8i
-	lOI6VUe7WemxUPvcwOKQSxQ1EtLkzoAA49rqZp8wVSNsANqCi/CBdf88zF6wtPI2t3XlKdvKlUm
-	rqZ0PF0uuFuqcB7TJJHvkZ0tWY5q4gghoBogjSiUYnOweDdh4XRh/1qao9yFiSe+abq9jvyz/zJ
-	UJwsIgOcY5/Z5GtwXUABtWFsj4mjY5T7LhH8JQxCc5omWuaARQ4o0loBe+FuZP8zqMn/tjxbqpS
-	CWZVNw8EjXTgEmUuUKRC4PIQPqYBydm71s9coW5gOrI0TXqUiI2+JSXZbyEgreSnxsHoAuLV0iC
-	ormbllnPCS1tYC+C/8vQn07Vlsf3QWp6xWFWQgSge+SPAtuMSEDzc2mMnteDgG0MzGtvRFGJWeV
-	MIEYZ0jFEOg+72OPxiAKa86w==
-X-Received: by 2002:a05:6830:44a6:b0:866:58b0:e6bb with SMTP id
- 46e09a7af769-8668405b402mr3449453a34.27.1797995304211; Tue, 22 Dec 2026
- 19:08:24 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 03F731F000D9;
+	Wed, 23 Dec 2026 03:08:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797995314;
+	bh=mW4rxTHiK541QjMbAl/ylB6zxkRMewvAFyelVify4QE=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=J5xxRqlrJn3ZNqjqefVc613fGXHr3ZuZdqBaQ1q6ggI7J5h3d73742RtKZSav+gfJ
+	 Yfz/MehK5jgQJDFr5pldgK3pKyJfqxMGO8uKgQu8JYYlZZmgYWNvkW7IUk8vPD0jmv
+	 KookrZzLbYMEMRHAYqXy7/Pzmy81HCJJjkIeDUwFKKNMt2TwXDCB5+D90mWVbSJS4v
+	 w3wWB3PU58EwP9j8sZlKR/4+wCTtuHRjWihr8hwc+gkBZSgdSTMe3OEf4jnMmVujPt
+	 QWMrJztCeWKN9AuPT/D7SoVFIILXrBiZHyZOlXpUya0FNdgsOa9KqEWVpy9WOdkFSb
+	 TzA9sCsniODSg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 588E856D5E;
+	Wed, 23 Dec 2026 03:08:33 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: Neill Kapron <nkapron@google.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+Subject: [PATCH v2] usb: gadget: f_printer: fix cdev lifetime and rebind
+ use-after-free
+Date: Wed, 23 Dec 2026 11:08:32 +0800
+Message-ID: <20261223030832.361-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,221 +90,225 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261221101637.2175315-1-wirsbf@gmail.com> <20261221101637.2175315-2-wirsbf@gmail.com>
-In-Reply-To: <20261221101637.2175315-2-wirsbf@gmail.com>
-From: Qiang Yu <yuq825@gmail.com>
-Date: Wed, 23 Dec 2026 11:08:13 +0800
-X-Gm-Features: Aa3M54pZr6s7HdJNo-_FR6eWLwIYom7r2YbVGYIavgNOm2g7a5K0sqkQKvlxpaA
-Message-ID: <CAKGbVbs4oHfc7CW-5JcRZzyT=kXBZAe_vyezHqCKNA9M9xSj5g@mail.gmail.com>
-Subject: Re: [PATCH v5 1/2] drm/lima: fix NULL entity dereference in error
- task dump
-To: Li Sheng <wirsbf@gmail.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	dri-devel@lists.freedesktop.org, lima@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797995312; l=7477;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=NpWlcHyUsUB6vU2S4336lDKzogj13QJHgiH39Mg0mxM=;
+ b=PwRBfalniLz0drojBlyrmr1xqjnqCoNBk5DhHbV6tB3vY9jqTuU2/CovvYbjFUrKOM06wHele
+ QiclYAgxNbUClQYKENNFpffxsCIIT8+/Gz9fnvezslsJFaPyvxDBkdB
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-Reviewed-by: Qiang Yu <yuq825@gmail.com>
+From: Bin Luo <luob87709@gmail.com>
 
-On Mon, Dec 21, 2026 at 6:16=E2=80=AFPM Li Sheng <wirsbf@gmail.com> wrote:
->
-> lima_sched_build_error_task_list() derives the lima_ctx from
-> task->base.entity, but since commit 96c7c2f4d5bd ("drm/scheduler: set
-> entity to NULL in drm_sched_entity_pop_job()") the entity is cleared
-> before the job runs, so a timed-out job oopses when error task dumping
-> is enabled. Before that commit the ctx could already be freed, as
-> lima_ioctl_gem_submit() drops its reference right after queuing.
->
-> Move the pname and pid debug info from lima_ctx to lima_vm, which is
-> already referenced for the lifetime of each task, initialize them in
-> lima_drm_driver_open() before exposing the VM to userspace, and read
-> them from task->vm in lima_sched_build_error_task_list(). This avoids
-> per-task submission overhead and leaves the driver-load empty_vm
-> untouched.
->
-> Fixes: b78edd46f6a9 ("drm/lima: save task info dump when task fail")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Qiang Yu <yuq825@gmail.com>
-> Signed-off-by: Li Sheng <wirsbf@gmail.com>
-> ---
-> v4 -> v5:
-> - Move vm->pid and vm->pname initialization from lima_vm_create() to
->   lima_drm_driver_open() so it does not run for empty_vm at driver load
->   time (Qiang Yu).
->
-> v3 -> v4:
-> - Move pname and pid from lima_ctx to lima_vm (and initialize in
->   lima_vm_create()) instead of copying them into lima_sched_task on
->   submit, as suggested by Qiang Yu. This also fixes the data race on
->   lima_ctx_create() initialization reported by Sashiko.
->
->  drivers/gpu/drm/lima/lima_ctx.c   |  4 ----
->  drivers/gpu/drm/lima/lima_ctx.h   |  5 -----
->  drivers/gpu/drm/lima/lima_drv.c   |  4 ++++
->  drivers/gpu/drm/lima/lima_sched.c | 18 +++++++-----------
->  drivers/gpu/drm/lima/lima_vm.h    |  5 +++++
->  5 files changed, 16 insertions(+), 20 deletions(-)
->
-> diff --git a/drivers/gpu/drm/lima/lima_ctx.c b/drivers/gpu/drm/lima/lima_=
-ctx.c
-> index 68ede7a72..c3f993378 100644
-> --- a/drivers/gpu/drm/lima/lima_ctx.c
-> +++ b/drivers/gpu/drm/lima/lima_ctx.c
-> @@ -1,7 +1,6 @@
->  // SPDX-License-Identifier: GPL-2.0 OR MIT
->  /* Copyright 2018-2019 Qiang Yu <yuq825@gmail.com> */
->
-> -#include <linux/pid.h>
->  #include <linux/slab.h>
->
->  #include "lima_device.h"
-> @@ -28,9 +27,6 @@ int lima_ctx_create(struct lima_device *dev, struct lim=
-a_ctx_mgr *mgr, u32 *id)
->         if (err < 0)
->                 goto err_out0;
->
-> -       ctx->pid =3D task_pid_nr(current);
-> -       get_task_comm(ctx->pname, current);
-> -
->         return 0;
->
->  err_out0:
-> diff --git a/drivers/gpu/drm/lima/lima_ctx.h b/drivers/gpu/drm/lima/lima_=
-ctx.h
-> index 5b1063ce9..95cdb305f 100644
-> --- a/drivers/gpu/drm/lima/lima_ctx.h
-> +++ b/drivers/gpu/drm/lima/lima_ctx.h
-> @@ -5,7 +5,6 @@
->  #define __LIMA_CTX_H__
->
->  #include <linux/xarray.h>
-> -#include <linux/sched.h>
->
->  #include "lima_device.h"
->
-> @@ -13,10 +12,6 @@ struct lima_ctx {
->         struct kref refcnt;
->         struct lima_device *dev;
->         struct lima_sched_context context[lima_pipe_num];
-> -
-> -       /* debug info */
-> -       char pname[TASK_COMM_LEN];
-> -       pid_t pid;
->  };
->
->  struct lima_ctx_mgr {
-> diff --git a/drivers/gpu/drm/lima/lima_drv.c b/drivers/gpu/drm/lima/lima_=
-drv.c
-> index 9a0eb1092..99f533fd8 100644
-> --- a/drivers/gpu/drm/lima/lima_drv.c
-> +++ b/drivers/gpu/drm/lima/lima_drv.c
-> @@ -3,6 +3,7 @@
->
->  #include <linux/module.h>
->  #include <linux/of.h>
-> +#include <linux/pid.h>
->  #include <linux/platform_device.h>
->  #include <linux/uaccess.h>
->  #include <linux/slab.h>
-> @@ -225,6 +226,9 @@ static int lima_drm_driver_open(struct drm_device *de=
-v, struct drm_file *file)
->                 goto err_out0;
->         }
->
-> +       priv->vm->pid =3D task_pid_nr(current);
-> +       get_task_comm(priv->vm->pname, current);
-> +
->         lima_ctx_mgr_init(&priv->ctx_mgr);
->
->         file->driver_priv =3D priv;
-> diff --git a/drivers/gpu/drm/lima/lima_sched.c b/drivers/gpu/drm/lima/lim=
-a_sched.c
-> index 9a1e6b9ec..2457286f1 100644
-> --- a/drivers/gpu/drm/lima/lima_sched.c
-> +++ b/drivers/gpu/drm/lima/lima_sched.c
-> @@ -277,11 +277,7 @@ static void lima_sched_build_error_task_list(struct =
-lima_sched_task *task)
->         struct lima_ip *ip =3D pipe->processor[0];
->         int pipe_id =3D ip->id =3D=3D lima_ip_gp ? lima_pipe_gp : lima_pi=
-pe_pp;
->         struct lima_device *dev =3D ip->dev;
-> -       struct lima_sched_context *sched_ctx =3D
-> -               container_of(task->base.entity,
-> -                            struct lima_sched_context, base);
-> -       struct lima_ctx *ctx =3D
-> -               container_of(sched_ctx, struct lima_ctx, context[pipe_id]=
-);
-> +       struct lima_vm *vm =3D task->vm;
->         struct lima_dump_task *dt;
->         struct lima_dump_chunk *chunk;
->         struct lima_dump_chunk_pid *pid_chunk;
-> @@ -294,15 +290,15 @@ static void lima_sched_build_error_task_list(struct=
- lima_sched_task *task)
->         mutex_lock(&dev->error_task_list_lock);
->
->         if (dev->dump.num_tasks >=3D lima_max_error_tasks) {
-> -               dev_info(dev->dev, "fail to save task state from %s pid %=
-d: "
-> -                        "error task list is full\n", ctx->pname, ctx->pi=
-d);
-> +               dev_info(dev->dev, "fail to save task state from %s pid %=
-d: error task list is full\n",
-> +                        vm->pname, vm->pid);
->                 goto out;
->         }
->
->         /* frame chunk */
->         size =3D sizeof(struct lima_dump_chunk) + pipe->frame_size;
->         /* process name chunk */
-> -       size +=3D sizeof(struct lima_dump_chunk) + sizeof(ctx->pname);
-> +       size +=3D sizeof(struct lima_dump_chunk) + sizeof(vm->pname);
->         /* pid chunk */
->         size +=3D sizeof(struct lima_dump_chunk);
->         /* buffer chunks */
-> @@ -340,14 +336,14 @@ static void lima_sched_build_error_task_list(struct=
- lima_sched_task *task)
->         chunk =3D (void *)(chunk + 1) + chunk->size;
->         memset(chunk, 0, sizeof(*chunk));
->         chunk->id =3D LIMA_DUMP_CHUNK_PROCESS_NAME;
-> -       chunk->size =3D sizeof(ctx->pname);
-> -       memcpy(chunk + 1, ctx->pname, sizeof(ctx->pname));
-> +       chunk->size =3D sizeof(vm->pname);
-> +       memcpy(chunk + 1, vm->pname, sizeof(vm->pname));
->         dt->num_chunks++;
->
->         pid_chunk =3D (void *)(chunk + 1) + chunk->size;
->         memset(pid_chunk, 0, sizeof(*pid_chunk));
->         pid_chunk->id =3D LIMA_DUMP_CHUNK_PROCESS_ID;
-> -       pid_chunk->pid =3D ctx->pid;
-> +       pid_chunk->pid =3D vm->pid;
->         dt->num_chunks++;
->
->         buffer_chunk =3D (void *)(pid_chunk + 1) + pid_chunk->size;
-> diff --git a/drivers/gpu/drm/lima/lima_vm.h b/drivers/gpu/drm/lima/lima_v=
-m.h
-> index 3a7c74822..e0d237022 100644
-> --- a/drivers/gpu/drm/lima/lima_vm.h
-> +++ b/drivers/gpu/drm/lima/lima_vm.h
-> @@ -6,6 +6,7 @@
->
->  #include <drm/drm_mm.h>
->  #include <linux/kref.h>
-> +#include <linux/sched.h>
->
->  #define LIMA_PAGE_SIZE    4096
->  #define LIMA_PAGE_MASK    (LIMA_PAGE_SIZE - 1)
-> @@ -36,6 +37,10 @@ struct lima_vm {
->
->         struct lima_vm_page pd;
->         struct lima_vm_page bts[LIMA_VM_NUM_BT];
-> +
-> +       /* debug info */
-> +       char pname[TASK_COMM_LEN];
-> +       pid_t pid;
->  };
->
->  int lima_vm_bo_add(struct lima_vm *vm, struct lima_bo *bo, bool create);
-> --
-> 2.56.1
+struct printer_dev embeds struct cdev directly and frees itself through
+an independent dev->kref dropped in printer_close() and gprinter_free().
+This breaks character device lifetime rules in two ways:
+
+1. If userspace keeps /dev/g_printerN open across gadget unbind and
+   removal, closing the fd runs printer_close() before __fput() calls
+   cdev_put(). printer_close() drops the last dev->kref and frees dev
+   together with the embedded cdev, causing a slab-use-after-free in
+   cdev_put().
+
+2. If the gadget is unbound and bound again while an old fd is still
+   open, printer_func_bind() calls cdev_init() on the in-use embedded
+   cdev, corrupting its kobject refcount and triggering a refcount
+   underflow / use-after-free when the old fd is closed.
+
+Replace dev->kref with an embedded struct kobject and allocate a fresh
+struct cdev via cdev_alloc() on each bind with cdev_set_parent() pointed
+at &dev->kobj. That keeps struct printer_dev alive until the last cdev
+reference is released after cdev_put(), and avoids reinitializing a live
+cdev on rebind.
+
+Also clear dev->current_rx_req, dev->current_rx_bytes, and
+dev->current_rx_buf under dev->lock when freeing dev->current_rx_req in
+printer_func_unbind() so a partial read before unbind does not leave
+stale RX state across rebind or in printer_poll().
+
+Fixes: e8d5f92b8d30 ("usb: gadget: function: printer: fix use-after-free in __lock_acquire")
+Fixes: b26394bd567e ("usb: gadget: f_printer: convert to new function interface with backward compatibility")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Luo <luob87709@gmail.com>
+---
+Changes in v2:
+- Also reset dev->current_rx_bytes and dev->current_rx_buf under dev->lock
+  when freeing dev->current_rx_req in printer_func_unbind() so partial reads
+  before unbind cannot leave dangling RX state after rebind.
+- Replace Fixes: 30adce93d5c4 with Fixes: b26394bd567e.
+- Tested on dummy_hcd KVM including a partial-read -> unbind -> rebind ->
+  poll/read regression test in addition to close-after-removal and rebind
+  cycles.
+ drivers/usb/gadget/function/f_printer.c | 54 +++++++++++++++++--------
+ 1 file changed, 37 insertions(+), 17 deletions(-)
+
+diff --git a/drivers/usb/gadget/function/f_printer.c b/drivers/usb/gadget/function/f_printer.c
+index 10eeeed..b8afeae 100644
+--- a/drivers/usb/gadget/function/f_printer.c
++++ b/drivers/usb/gadget/function/f_printer.c
+@@ -31,7 +31,7 @@
+ #include <linux/types.h>
+ #include <linux/ctype.h>
+ #include <linux/cdev.h>
+-#include <linux/kref.h>
++#include <linux/kobject.h>
+ 
+ #include <asm/byteorder.h>
+ #include <linux/io.h>
+@@ -70,7 +70,7 @@ struct printer_dev {
+ 	struct usb_gadget	*gadget;
+ 	s8			interface;
+ 	struct usb_ep		*in_ep, *out_ep;
+-	struct kref             kref;
++	struct kobject		kobj;
+ 	struct list_head	rx_reqs;	/* List of free RX structs */
+ 	struct list_head	rx_reqs_active;	/* List of Active RX xfers */
+ 	struct list_head	rx_buffers;	/* List of completed xfers */
+@@ -88,7 +88,7 @@ struct printer_dev {
+ 	u8			printer_status;
+ 	u8			reset_printer;
+ 	int			minor;
+-	struct cdev		printer_cdev;
++	struct cdev		*printer_cdev;
+ 	u8			printer_cdev_open;
+ 	wait_queue_head_t	wait;
+ 	unsigned		q_len;
+@@ -225,13 +225,17 @@ static inline struct usb_endpoint_descriptor *ep_desc(struct usb_gadget *gadget,
+ 
+ /*-------------------------------------------------------------------------*/
+ 
+-static void printer_dev_free(struct kref *kref)
++static void printer_dev_release(struct kobject *kobj)
+ {
+-	struct printer_dev *dev = container_of(kref, struct printer_dev, kref);
++	struct printer_dev *dev = container_of(kobj, struct printer_dev, kobj);
+ 
+ 	kfree(dev);
+ }
+ 
++static const struct kobj_type printer_dev_ktype = {
++	.release = printer_dev_release,
++};
++
+ static struct usb_request *
+ printer_req_alloc(struct usb_ep *ep, unsigned len, gfp_t gfp_flags)
+ {
+@@ -348,7 +352,7 @@ printer_open(struct inode *inode, struct file *fd)
+ 	unsigned long		flags;
+ 	int			ret = -EBUSY;
+ 
+-	dev = container_of(inode->i_cdev, struct printer_dev, printer_cdev);
++	dev = container_of(inode->i_cdev->kobj.parent, struct printer_dev, kobj);
+ 
+ 	spin_lock_irqsave(&dev->lock, flags);
+ 
+@@ -363,7 +367,6 @@ printer_open(struct inode *inode, struct file *fd)
+ 		ret = 0;
+ 		/* Change the printer status to show that it's on-line. */
+ 		dev->printer_status |= PRINTER_SELECTED;
+-		kref_get(&dev->kref);
+ 	}
+ 
+ 	spin_unlock_irqrestore(&dev->lock, flags);
+@@ -384,8 +387,6 @@ printer_close(struct inode *inode, struct file *fd)
+ 	dev->printer_status &= ~PRINTER_SELECTED;
+ 	spin_unlock_irqrestore(&dev->lock, flags);
+ 
+-	kref_put(&dev->kref, printer_dev_free);
+-
+ 	return 0;
+ }
+ 
+@@ -1168,9 +1169,16 @@ autoconf_fail:
+ 	 * Register a character device as an interface to a user mode
+ 	 * program that handles the printer specific functionality.
+ 	 */
+-	cdev_init(&dev->printer_cdev, &printer_io_operations);
+-	dev->printer_cdev.owner = THIS_MODULE;
+-	ret = cdev_add(&dev->printer_cdev, devt, 1);
++	dev->printer_cdev = cdev_alloc();
++	if (!dev->printer_cdev) {
++		ERROR(dev, "Failed to allocate char device\n");
++		ret = -ENOMEM;
++		goto fail_cdev_alloc;
++	}
++	dev->printer_cdev->ops = &printer_io_operations;
++	dev->printer_cdev->owner = THIS_MODULE;
++	cdev_set_parent(dev->printer_cdev, &dev->kobj);
++	ret = cdev_add(dev->printer_cdev, devt, 1);
+ 	if (ret) {
+ 		ERROR(dev, "Failed to open char device\n");
+ 		goto fail_cdev_add;
+@@ -1179,6 +1187,10 @@ autoconf_fail:
+ 	return 0;
+ 
+ fail_cdev_add:
++	dev->printer_cdev->kobj.parent = NULL;
++	kobject_put(&dev->printer_cdev->kobj);
++	dev->printer_cdev = NULL;
++fail_cdev_alloc:
+ 	device_destroy(&usb_gadget_class, devt);
+ 
+ fail_rx_reqs:
+@@ -1437,7 +1449,7 @@ static void gprinter_free(struct usb_function *f)
+ 
+ 	opts = container_of(f->fi, struct f_printer_opts, func_inst);
+ 
+-	kref_put(&dev->kref, printer_dev_free);
++	kobject_put(&dev->kobj);
+ 	mutex_lock(&opts->lock);
+ 	--opts->refcnt;
+ 	mutex_unlock(&opts->lock);
+@@ -1448,13 +1460,15 @@ static void printer_func_unbind(struct usb_configuration *c,
+ {
+ 	struct printer_dev	*dev;
+ 	struct usb_request	*req;
++	unsigned long		flags;
+ 
+ 	dev = func_to_printer(f);
+ 
+ 	device_destroy(&usb_gadget_class, MKDEV(major, dev->minor));
+ 
+ 	/* Remove Character Device */
+-	cdev_del(&dev->printer_cdev);
++	cdev_del(dev->printer_cdev);
++	dev->printer_cdev = NULL;
+ 
+ 	/* we must already have been disconnected ... no i/o may be active */
+ 	WARN_ON(!list_empty(&dev->tx_reqs_active));
+@@ -1468,8 +1482,14 @@ static void printer_func_unbind(struct usb_configuration *c,
+ 		printer_req_free(dev->in_ep, req);
+ 	}
+ 
+-	if (dev->current_rx_req != NULL)
+-		printer_req_free(dev->out_ep, dev->current_rx_req);
++	spin_lock_irqsave(&dev->lock, flags);
++	req = dev->current_rx_req;
++	dev->current_rx_req = NULL;
++	dev->current_rx_bytes = 0;
++	dev->current_rx_buf = NULL;
++	spin_unlock_irqrestore(&dev->lock, flags);
++	if (req)
++		printer_req_free(dev->out_ep, req);
+ 
+ 	while (!list_empty(&dev->rx_reqs)) {
+ 		req = container_of(dev->rx_reqs.next,
+@@ -1506,7 +1526,7 @@ static struct usb_function *gprinter_alloc(struct usb_function_instance *fi)
+ 		return ERR_PTR(-ENOMEM);
+ 	}
+ 
+-	kref_init(&dev->kref);
++	kobject_init(&dev->kobj, &printer_dev_ktype);
+ 	++opts->refcnt;
+ 	dev->minor = opts->minor;
+ 	dev->pnp_string = &opts->pnp_string;
+-- 
+2.43.0
+
+
+
