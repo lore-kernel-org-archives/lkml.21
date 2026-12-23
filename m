@@ -1,65 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.251.196.230
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798010170;
-	b=5g28TWfpeaZj2np6F7sGzDZ+Q40p8bxNxnJnkD3q6xRpntN42ZDLJg70wYd0DpaWta9t
-	 YnKHawkCfBI5b+dyAepwICXn6GH9D2BgAo6YNg2W2YiFH4pbpjllikTGQYylBcNxN7Y2D
-	 IwehJjcR6x226KzXkpZcRACLlurhiagwG7ugOgghowrVCF/ncd3WaAHLxf057yfAyaf9+
-	 pQ6ow5NU2/iGqFmpKCsNWCZd6p+jV4QTwySJCVeAwHfxTM5gdPl8u0ozO2dYpIXpSE7iD
-	 44nDo2Q1kCF4RT758pEM21hUsiYPzvqGRxREGlTHUfDo9O0fS2Z8PGKAUZl+Ub3VCZA==
+	t=1798010308;
+	b=sSjgdzbrhnkVwEytNeZAOv96dYiEBlp45dtkgYMMzXCdOpZlLc21KRejU/uIlKv5fP1+
+	 kVsf8oR5lYbp1Vr2UqPZO5z7434w1p/UczWwRbkCnhqVhKqvKabOXgVpVpeAOgF5WS6Ap
+	 hjqG9lBXWVAWWWTUoTmCbMzJ/kerHvbyM/o1jKmgocrSDv1U2Q28QfKUBHjTWrwRlAqam
+	 /K2godZiBAPNvzayrHayQwyq+jYveoNJb8Ya320i0IdEuGTUCcu9mvH43VANkR0ob5Bdf
+	 v69kPHWshNHBbEogE/JxKuHP90JJl3+WUdy3LCXH8j5h61cRZMZJTKuvY2Jf5SvSeYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798010170;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=GIR7fJOwE/KkIfYo3eOSeBUoFfxYkUD/GrJt456O2Hk=;
-	b=Yi01FLnG+XBAid72pNl9NKrkhVTSt0QxQVsHEYcdD0HaVTSwfZ2Dk18xD+JV8PUYYypB
-	 6OXvUY8yEiK1f/e2svQfmic3eseoGdWlBP2ngrAKRRjJazufWfCiUQq36rOiNP16zrD4J
-	 p44Gdx/+QDbMnf6eqsOPQLB0U2mC/pmZ1KpxzIJW+DCDw4ubsJctEL+YZJRtnWxLVgRsW
-	 V0YLWpCH+Vl8cfkKMjwce2wyAs/OshJI4wB0DfLrEnp8XvTMvKWtg8MgTEU53IITTj9Xe
-	 jo1aDHSlj9HvRfDDZgHOlzsFQj9Vjv6/vQ+MYf3xNOWTa28CTkCIN7BUYWJyJAGkG+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798010308;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 Received:Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-originating-ip:x-tm-snts-smtp:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-MAIL;
+	bh=zJxhks83C0jiUw8+hmKaJNAWKkLGATu8MSs/aXmK+xE=;
+	b=Uw4SD1jR1/7kWr1dRYS3n+hVoIC3IN/25g0LyNr7s2ixOqgVs1iolgxousS6cIVXvz6a
+	 gh3qxtZAveFTN6aE9YYnkXxV8NNmTqk9U/+gQ7T2owaQN2vD8UjfpkBNpIJlgy9JB7huF
+	 4H7oOPQWX/vV6PlsBZn3wpGTsjgP1dvvTsM/sHVa0ZzYftCjqUThhpWfHRD41jYkDQiAU
+	 cjJErT6p8dwZFgEwMcomAshVeaRG2OO/akuoVaCjNEhaRnGFFEpRg4T0ulkDbkXE2cLQA
+	 M5Y+yutpABWDTw1e2SCMFkz7mZAxExYlzD9WMtfWrRZduOPBDYT9IY3p1GQY8o8AOnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=V14Oi6PV;
-	arc=none smtp.remote-ip=113.46.200.222
-Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=ite.com.tw;
+	spf=pass smtp.mailfrom=ite.com.tw;
+	dkim=pass header.d=ite.com.tw header.i=@ite.com.tw header.a=rsa-sha256 header.s=dkim header.b="JkowJ5/Z";
+	arc=none smtp.remote-ip=60.251.196.230
+Received: from ironport.ite.com.tw (itemail.ite.com.tw [60.251.196.230])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3D11606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 07:16:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3D11606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14077606A333;
+	Wed, 23 Dec 2026 07:18:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14077606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ite.com.tw
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ite.com.tw
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=V14Oi6PV
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=GIR7fJOwE/KkIfYo3eOSeBUoFfxYkUD/GrJt456O2Hk=;
-	b=V14Oi6PV1SKb9oxMq1m/jiaHSqwG4J/Us3p8K9nDnJndasVOqQNTYM0NYidE58ZNGMTuJkzOq
-	nV1IHw3o0f/bPSAgYrXhgpPSterE5W95G4cEct83zQFKTEhd/AJR+DY0FBKO4s4C0rPOjTYwAx5
-	zK2f4XwsTab4cTOg+7WB4qM=
-Received: from mail.maildlp.com (unknown [172.19.163.15])
-	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jvNXZ26KhzLlVY;
-	Wed, 23 Dec 2026 15:14:22 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 673AA40586;
-	Wed, 23 Dec 2026 15:16:05 +0800 (CST)
-Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 23 Dec
- 2026 15:16:04 +0800
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-To: <david@kernel.org>, <xu.xin@linux.dev>, <chengming.zhou@linux.dev>,
-	<akpm@linux-foundation.org>, <shr@devkernel.io>, <linux-mm@kvack.org>,
-	<linux-kernel@vger.kernel.org>
-CC: <ruanjinjie@huawei.com>
-Subject: [PATCH] mm/ksm: reject a zero or truncated advisor pages_to_scan bound
-Date: Wed, 23 Dec 2026 15:16:23 +0800
-Message-ID: <20261223071623.1954855-1-ruanjinjie@huawei.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=ite.com.tw header.i=@ite.com.tw header.a=rsa-sha256 header.s=dkim header.b=JkowJ5/Z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=ite.com.tw; s=dkim;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=zJxhks83C0jiUw8+hmKaJNAWKkLGATu8MSs/aXmK+xE=;
+  b=JkowJ5/ZQ2UXCXW47Z8nT4sCfdSRhc+oOML/78hlDS88H9vLMS9tWWMv
+   5XwHjGChW2+B6cgfq6rTVIyrpN/j+aAar5+yLhHdRkhIp9rundoWoPn0o
+   6jHjIv4DLM7XQMYKaUW8iVWKOtfyAaCVL4sMl1ySj8yW4xdwurJCWWTDT
+   1sJ+KkTV7Q5pqenehuSnwRUcD5AktspGWUPprCWZ8cVWownTn6ZMid9zo
+   KwH3jvcrdFNMhqJvY9I73kpMddy5o+HOdvM9Rw/nFHqQTNCI6IKJzfGEC
+   m8kCQa2iKDJv7tlGZ5C6qsTmexOO01cMOXX6P1RYW2SQDXsrT6rr+6rkr
+   A==;
+X-CSE-ConnectionGUID: LwDQLnQ+To6s3qaOK7FM7g==
+X-CSE-MsgGUID: iFr2WWkfRpKD6LbVuBtakg==
+Received: from unknown (HELO mse.ite.com.tw) ([192.168.35.30])
+  by ironport.ite.com.tw with ESMTP; 23 Dec 2026 15:18:23 +0800
+Received: from hscmail1.internal.ite.com.tw (HSCMAIL2.internal.ite.com.tw [192.168.35.41])
+	by mse.ite.com.tw with ESMTP id 6BN7IIwu064993;
+	Wed, 23 Dec 2026 15:18:18 +0800 (+08)
+	(envelope-from Hermes.Wu@ite.com.tw)
+Received: from HSCMAIL1.internal.ite.com.tw (192.168.35.58) by
+ HSCMAIL2.internal.ite.com.tw (192.168.35.41) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 23 Dec 2026 15:18:17 +0800
+Received: from HSCMAIL1.internal.ite.com.tw ([fe80::d4ad:7d1f:bb56:79ee]) by
+ HSCMAIL1.internal.ite.com.tw ([fe80::d4ad:7d1f:bb56:79ee%6]) with mapi id
+ 15.02.2562.058; Wed, 23 Dec 2026 15:18:17 +0800
+From: <Hermes.Wu@ite.com.tw>
+To: <mchehab+huawei@kernel.org>, <torvalds@linux-foundation.org>
+CC: <gregkh@linuxfoundation.org>, <akpm@linux-foundation.org>,
+        <linux-media@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+        <hverkuil+cisco@kernel.org>
+Subject: RE: [GIT PULL for v7.5] media updates
+Thread-Topic: [GIT PULL for v7.5] media updates
+Thread-Index: AQHdkqVpRd5xbAqBRkCfg2RhO2hXfLdqNJdw
+Date: Wed, 23 Dec 2026 07:18:17 +0000
+Message-ID: <4d7fa59c03c5464894f3134bda970210@ite.com.tw>
+References: <20261219165855.4e4afaee@foz.lan>
+	<CAHk-=wgkJXcdv=KDdv1nxmm6AiigEB8TjNA6QBV=0ZzdGigp-A@mail.gmail.com>
+ <20261223071809.3cbfaed4@foz.lan>
+In-Reply-To: <20261223071809.3cbfaed4@foz.lan>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-tm-snts-smtp: BF1F72406F6E64C878866F842FCB203648D6A7FE9CBFFB3213105638771CF26C2002:8
+Content-Type: text/plain; charset="big5"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,61 +92,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- kwepemk200008.china.huawei.com (7.202.194.74)
+X-MAIL:mse.ite.com.tw 6BN7IIwu064993
 
-The scan time advisor only recalculates pages_to_scan at the end of a
-full scan. Once pages_to_scan is zero, ksmd scans no page and no full
-scan ends, so the advisor never runs again; with pages_to_scan_store()
-rejecting writes while an advisor is enabled, only switching advisor_mode
-to none recovers ksmd.
-
-set_advisor_defaults() copies advisor_min_pages_to_scan into the unsigned
-int pages_to_scan when the advisor is enabled, and scan_time_advisor()
-caps the unsigned long pages by advisor_max_pages_to_scan before
-assigning pages to pages_to_scan. Both stores accept zero, or a bound
-that truncates to zero in that assignment. Reject them in both stores.
-
-Fixes: 66790e9a735b ("mm/ksm: add sysfs knobs for advisor")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
----
- mm/ksm.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
-
-diff --git a/mm/ksm.c b/mm/ksm.c
-index d24b129932bf..11c274aa79e4 100644
---- a/mm/ksm.c
-+++ b/mm/ksm.c
-@@ -3965,6 +3965,13 @@ static ssize_t advisor_min_pages_to_scan_store(struct kobject *kobj,
- 	err = kstrtoul(buf, 10, &value);
- 	if (err)
- 		return -EINVAL;
-+	/*
-+	 * set_advisor_defaults() copies this bound into the unsigned int
-+	 * pages_to_scan, so a value that does not fit truncates; zero
-+	 * leaves ksmd unable to finish a scan and run the advisor again.
-+	 */
-+	if (!value || value != (unsigned int)value)
-+		return -EINVAL;
- 
- 	ksm_advisor_min_pages_to_scan = value;
- 	return count;
-@@ -3987,6 +3994,12 @@ static ssize_t advisor_max_pages_to_scan_store(struct kobject *kobj,
- 	err = kstrtoul(buf, 10, &value);
- 	if (err)
- 		return -EINVAL;
-+	/*
-+	 * Zero stops ksmd at the end of the next full scan; a larger
-+	 * bound than pages_to_scan can hold truncates when it caps pages.
-+	 */
-+	if (!value || value != (unsigned int)value)
-+		return -EINVAL;
- 
- 	ksm_advisor_max_pages_to_scan = value;
- 	return count;
--- 
-2.34.1
-
+T24gVHVlLCAyMiBEZWMgMjAyNiwgTWF1cm8gQ2FydmFsaG8gQ2hlaGFiIHdyb3RlOg0KPiBIZXJt
+ZXMsDQo+DQo+IENvdWxkIHlvdSBwbGVhc2UgZG91YmxlIGNoZWNrIGlmIHRoZXJlIHdlcmVuJ3Qg
+YW55IGFwcHMgd2l0aCB0aGUgcGFzdA0KPiBjb250cm9scyBoYXJkY29kZWQ/IElmIHRoZXJlIGFy
+ZSBhbnksIHRoZW4gdGhlIGRyaXZlciBzaG91bGQgbGlrZWx5IGJlDQo+IG1hcHBpbmcgdGhlIGl0
+NjYyNS1zcGVjaWZpYyBjb250cm9scyBpbnRvIHRoZSBzdGFuZGFyZCBvbmVzLCBwZXJoYXBzDQo+
+IGFkZGluZyBhIHdhcm5fb25jZSBub3RpY2UgZm9yIHRoZSBhcHAgZGV2ZWxvcGVycyB0byBmaXgg
+aXQuDQoNCkhpIE1hdXJvDQoNClRoZSBkcml2ZXIgd2FzIGludHJvZHVjZWQgaW4gdjcuNCwgYW5k
+IEknbSBub3QgYXdhcmUgb2YgYW55IGFwcGxpY2F0aW9uDQp1c2luZyB0aGVzZSBjb250cm9scy4g
+U28gSSBkb24ndCB0aGluayBhIGNvbXBhdGliaWxpdHkgbWFwcGluZyBpcyBuZWVkZWQuDQoNCj4g
+SGVybWVzLA0KPg0KPiBXaGF0IHBhdGNoZXMgYXJlIG5lZWRlZCB0byBiZSBiYWNrcG9ydGVkIHRv
+IDcuNCB0byBhdm9pZCBmdXR1cmUgdXNhZ2Ugb2YNCj4gdGhlIGl0NjYyNS1zcGVjaWZpYyBjb250
+cm9scz8NCg0KVGhlIHRocmVlIGNvbW1pdHMgTGludXMgbGlzdGVkIGFyZSBlbm91Z2g6DQoNCiAg
+NGVhOGMxM2QzMGY1ICgibWVkaWE6IHY0bDItY3RybHM6IGFkZCBEViBSWCBhdWRpbyBzYW1wbGlu
+ZyByYXRlIGFuZCBwcmVzZW50IGNvbnRyb2xzIikNCiAgMmQ4MDk5NWExMzI5ICgibWVkaWE6IGky
+YzogaXQ2NjI1OiB1c2UgdGhlIHN0YW5kYXJkIGF1ZGlvIHJhdGUgYW5kIHByZXNlbnQgY29udHJv
+bHMiKQ0KICA2MmRmZDdjMGU1OTkgKCJtZWRpYTogdWFwaTogaXQ2NjI1OiByZW1vdmUgdGhlIGRy
+aXZlci1zcGVjaWZpYyBhdWRpbyBjb250cm9scyIpDQouDQoNClRoYW5rcywNCkhlcm1lcw0K
