@@ -1,64 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798054966;
-	b=yxjN138SahRtbqKdv+j+2l1d5tqyvN00fZdFRYAKIJFfwSMsOxXLbQKrwOH2ge+uOZA1
-	 T645fk0vf7L5Yxv7IplnSev2LdbEx+Rbt4tDrgT4K9Nec8kP5NjjMc1OflmLIhpRY1n+w
-	 IaLEVimJDtG6Gf6VXZqHsBLgyrQjkp6MAyHrSM6PxhfuEPfSKivVZ3rrwLq0VWcwf3uM+
-	 m3Zkw81H9wpww1mm+2QeBJ1yZQ9Qeg+cd277+N7sEKz588b8uE9KdYc9K4B0HQ9mmmwSb
-	 ZFSbUDryX2yGj37Mz7rpHCssCj1qjUv9xBKyW92cJoAX2SlotsoUY1nYZxCsvFKNgrg==
+	t=1798055024;
+	b=HcNarkE9fOzVgM5OBlbH+fMxHZP4Wjc7y4BhrCcMow2RwULyXJE5PELpRL3qCvSi2cAd
+	 F+4myHWRnVLMIX8T+cRjYl+iBwQGfM4QSfOgdIE0Rjz/S2ebl3K1PkrE1Ob5Xt+xUlD7A
+	 mpKN4JLZLnirfoEw5JC+21N3p6oY1bB24Yev3/CP9BbdLJ+TTf2lNbKMJjkw556URA2OJ
+	 PXTWUU9omMupeLyefzTOcd4XMQO/pYucve+JnW8AHIp9fXaCY6p5IVhgAmsd9vvj7/68q
+	 nahVgFKNMxvMcKMETF6xlAMLFKx3BMG6v8x2wzWrLaI3GxAU9F5yJwV00N46Wy5zCjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798054966;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=L/ZI0qbHouoZH0CVxG20WbOTo8o3nvDaJJejImHgE0I=;
-	b=qO4oTiDbmh27xWODXP//1Vmm8X25K23r681siCcBTqdnbFpZKo9pdILP+yPmiYTZZRyd
-	 HsyjjSOQ2p/jAD0KELu2XtVx0Hw/8CUhhIIlaNNa3bRqfXGJlN/GAOQ1QGVyGwr4pIWpU
-	 dzTpupKP8s7FAsLWzW9+oDoXwK7WRlbzgf7vJk4CsIBcwYQ5vbCEQ57YDdcmEuM2Vvhns
-	 d/9uY5awwtGIqHCTLHpnlrb0xVIqEwemeG5r6N1FROR1A4fxHBG7utMHKB0O94SQXklfR
-	 wDcJl766AeDdaZTrivcV+L4LmIXAVyiWZiy90dK4E6DQP4z2Ajrx+9AJ1o9Cblxuh4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798055024;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=kqZq1YYwQkYC7dkan7WwaLswBP2yR0jOEAji1qKkZaY=;
+	b=VwSh9jWb3wTBm74BpVXfg2zZ5HJ+rbVLhWzXoSltFrZ9RwuW9jXr7UgBXmnzmLNIaDvY
+	 VZRTfbps5gTk5H1ybhRFtNxgJ8CifnyeTA40l8Ser9o/eAx8h8otCOkeSk5YggqTuItw4
+	 H0Tq/TEtpcQgt0slzPTtIYC4txbdQcaIqszTwDgGwhNWHFoa3sQ6xnRKf4CqylPEo8zi0
+	 Wy24t2mopB4GcvXBi78KUtZQoQ6MJz4u27zNSREGjQumwIgvFHDidSEXvZX1cRRPZcQGz
+	 aN5PKkBzUM+SP0GC8/N3C3Qzk2V9kzU8PQP3bvnD9ngMN43dLQGHC7cz+9Xv8rB+QHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fo2TMKpu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DCeHj5Bt;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A392E606A336
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 19:42:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 362EB606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 19:43:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 362EB606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fo2TMKpu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BCDB1F000D9;
-	Wed, 23 Dec 2026 19:42:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798054966;
-	bh=L/ZI0qbHouoZH0CVxG20WbOTo8o3nvDaJJejImHgE0I=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=fo2TMKpuvPTzWf0RVStNoCGIyLgt1SSGwpXRepfD1/ZNKE5qRoOcZTr6yCn+dpCwL
-	 ev41EwBi9HIS+NqkhShGTN9fYM3nBW9ZQXMCXBREwxLi8quhsacmEcnjMUcSm+6YuK
-	 xZ0gQRWD4C3XYTSCnhLYcoJftNXolehxJFtZfHRZ1iM3bFOp8+DlzMLxcv3+wg3HAz
-	 yeMLB2fD4JMD8VqRoVYAQlZR9HMm/mSP7cef18VJRR+3+LwMPt7zjFrdLDruqFSd07
-	 xLxFqPN5EVTovsrypQ0MC0xxs2xqpr+6/WGiF8XGfaYAr49thOcTQy7AQspyPDKp3h
-	 IQSkY6T4FscrA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FBBE3808236;
-	Wed, 23 Dec 2026 19:42:46 +0000 (UTC)
-Subject: Re: [GIT PULL] KCSAN updates for v7.5
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <aymwhz_v_qd5ztHg@elver.google.com>
-References: <aymwhz_v_qd5ztHg@elver.google.com>
-X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
-X-PR-Tracked-Message-Id: <aymwhz_v_qd5ztHg@elver.google.com>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/melver/linux.git tags/kcsan-20261218-v7.5-rc1
-X-PR-Tracked-Commit-Id: 88e55a4470381dc32f28fb0a116d7de079a8f748
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 71fc8b5a3b016d96e0be8862c3c11ab6a3724e94
-Message-Id: <179805496492.1912100.6726554250862878672.pr-tracker-bot@kernel.org>
-Date: Wed, 23 Dec 2026 19:42:44 +0000
-To: Marco Elver <elver@google.com>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, "Paul E. McKenney" <paulmck@kernel.org>, Alexander Potapenko <glider@google.com>, Dmitry Vyukov <dvyukov@google.com>, Boqun Feng <boqun@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, Gary Guo <gary@garyguo.net>, kasan-dev@googlegroups.com, linux-kernel@vger.kernel.org
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DCeHj5Bt
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4ee39ea767aso1776505f8f.1
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 11:43:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798055021; x=1798659821; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kqZq1YYwQkYC7dkan7WwaLswBP2yR0jOEAji1qKkZaY=;
+        b=DCeHj5BtJ/OPr3zZfMSFhnjFl/W409BItv9F/TJWbYf+lvUGMolGU89dKlP2E+hd62
+         HN6cq7h/J2LeLSZRAnFx/uiNLfA9ZjsE5Q1pqv6M+W+oMOEhOIaTga5SKWDl47PULX3F
+         MYP1MrFTCems0Qp8+fNLt23GXCLA/qlvPrmMHup38skhDfhh++GyxfrB9UCs5XXWLOsp
+         r5nYPdyL5pF+ZfwATMWt51wA980g+xR3HYRlI7DZbxgfVdb8MLq9eVw7y8UHPmSwxPXZ
+         AHU+2ej1ZUTWKBjc87pOqNPyGiCZH3Xo2TC5oB7CYOlAArZcnpbVavlyiZs1f088BtiW
+         bc2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798055021; x=1798659821;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kqZq1YYwQkYC7dkan7WwaLswBP2yR0jOEAji1qKkZaY=;
+        b=ZOahExjLGXUuTumrorF3SIRNnS5AG/iZGPT77GkIhBeQa9iRmupyhcFG6jsF0BP/Dj
+         lfgNCNT2ETZ08GDurWegKtEfrymrTtBD0I77hIaSwkfLUrjRYHr+v5mobgJ1rEmc85KU
+         NAueSRD59R3hYXqu6Yi24L2e5MZSXSOVhuZt/KjrJvTGEapS1fQhMK/QQce921ww1O9z
+         mGLGyLpyBpFi7XHKpZGrxNECnImdepMws7TMYjbp0sV4wigxLlF7ANrEX/YyQtxSI+OP
+         daxlhKOEaM2DxaIq54mFw+RfQSRzz5AgBqAm1HlreuI2HdMl9Re5NC4CUuM+6JOwqHlt
+         E7Ig==
+X-Forwarded-Encrypted: i=1; AL+hErG2DHW8pGrgDJcKyLO0Zt3KXPvCle2yjAMui3p729LGhKDx1fl9LvvzU/f9bkl/PdASoIopmp9vZSx8tz8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFfArOYDsXTx28CcpVK+hZqojgfQ1IeDv8vmklEg1Ri1mXpX81J
+	um1fikRRJoJrafoDeIlILi7otHGSOiWIDs5J/Jv3d945BzPDy1njS7Y=
+X-Gm-Gg: AZFdTZc6GSmD4g/ws43v97oew5sa2heRTUTMU+UZC+4R6xESb54GzZZoeuKHwwbiO6p
+	4CJA3kaGAJlwy9MhmeSN6UXgAbqgIvKJxTEW0jC4v5Yq2Sn5ieNCJGGxUMc2bnF4AziUFqb5nXc
+	4KgzPZzoaQF3tdiT+QkOMzl5bHISywcfyws8fhlACuBSvTcaVl2E+UuYFXV77qMz4vL4mI55Kjp
+	URm6yRLl5Q5OHjlEJ3R9PK/AuyQLqngejS65ouznMuRYATTHbh1mSHeDrveEpTckt8zyWDaYJc9
+	AVwt1vfLBOFjaisBWJnaubWOdzuXlybM9qruJ2S3wzNBedAhZ747tA9cnWRNPR78onOkX90pa2c
+	/NJfQixWCSIS1t2UUxdquMLtfB9ToiE52oe00t5gKh5NdxJqu6mPprHdgZUBefQEJZtcnODXMA4
+	R8319wLnw7G6zo0O6bc3wrFQdHWgBUOn0YsXjWKoXw/CbhDFGaPcUVFdRp4q3Vg4loibiZylGvg
+	W3z+vGVYVySDnntMBZ0RN4UCWdUlVCuMFnRiSk0LQ+nRoSJdNVKYaZ32YUoKOZngJs94MEiTI7Z
+	UrGcgidFf+1JUlfIkn00w4r5Hgl7354WnvH5VqKkyXWCBV2XLw==
+X-Received: by 2002:a05:6000:454e:b0:4ef:f7c7:a408 with SMTP id ffacd0b85a97d-4f005f070edmr8199556f8f.11.1798055021337;
+        Wed, 23 Dec 2026 11:43:41 -0800 (PST)
+Received: from localhost.localdomain ([2001:41d0:303:db6b::])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee238c2f9sm33030781f8f.57.2026.12.23.11.43.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 11:43:40 -0800 (PST)
+From: Tristan Madani <tristmd@gmail.com>
+X-Google-Original-From: Tristan Madani <tristan@talencesecurity.com>
+To: robin@protonic.nl,
+	o.rempel@pengutronix.de,
+	socketcan@hartkopp.net,
+	mkl@pengutronix.de
+Cc: kernel@pengutronix.de,
+	linux-can@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Tristan Madani <tristan@talencesecurity.com>
+Subject: [PATCH] can: j1939: cancel ECU timers in j1939_ecu_unmap_all()
+Date: Wed, 23 Dec 2026 19:43:32 +0000
+Message-ID: <20261223194332.3608401-1-tristan@talencesecurity.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,16 +100,43 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-The pull request you sent on Mon, 21 Dec 2026 23:04:39 +0000:
+j1939_ecu_unmap_all() removes ECUs from the address table but does
+not cancel their address claim timer. If the 250 ms timer fires after
+unmapping, j1939_ecu_timer_handler() re-maps the ECU into priv->ents[],
+creating a stale reference that keeps priv and ndev pinned.  Repeated
+interface creation and removal leaks network namespaces.
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/melver/linux.git tags/kcsan-20261218-v7.5-rc1
+Cancel each ECU timer before unmapping so the reference held by
+j1939_ecu_timer_start() is released synchronously.
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/71fc8b5a3b016d96e0be8862c3c11ab6a3724e94
+Fixes: 93a27b5891b8 ("can: j1939: add missing calls in NETDEV_UNREGISTER notification handler")
+Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
+---
+ net/can/j1939/bus.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-Thank you!
-
+diff --git a/net/can/j1939/bus.c b/net/can/j1939/bus.c
+index eb9a3fd847f42..e66f82997b376 100644
+--- a/net/can/j1939/bus.c
++++ b/net/can/j1939/bus.c
+@@ -110,9 +110,12 @@ void j1939_ecu_unmap_all(struct j1939_priv *priv)
+ 	int i;
+ 
+ 	write_lock_bh(&priv->lock);
+-	for (i = 0; i < ARRAY_SIZE(priv->ents); i++)
+-		if (priv->ents[i].ecu)
++	for (i = 0; i < ARRAY_SIZE(priv->ents); i++) {
++		if (priv->ents[i].ecu) {
++			j1939_ecu_timer_cancel(priv->ents[i].ecu);
+ 			j1939_ecu_unmap_locked(priv->ents[i].ecu);
++		}
++	}
+ 	write_unlock_bh(&priv->lock);
+ }
+ 
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+2.47.3
+
