@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798006932;
-	b=2/fI6NtfJqjXCuSMFKTR1Wx/oK/JqmMtJHIZCgSQFu0whP6l1fUvFSrATwTOU+vKJQ6q
-	 SWYqBKl2iGzsI6E6ks+QrrWAjTQyfukai7VaLHGWI7OiPxpZ23Ztwq//F5LoxkAFZY7iu
-	 dUlT9LZWBzfC8HAMNWtrUx0vMztw/lv1/S+Xu4pEcOr36tZkCjnKuF94pF0qmhYOsTDGa
-	 jgJvYVSnLwSrGKuuSgo84gQI0ocQsZRlUTtqFwDegvLSTFUgfSTyOmGa+cUfM0Zc5R7i+
-	 FjdFNmgkOVFRMiSPAOtoIFn4aBw6SUKhk4GvOR+yxdoQgRy5QXRlntc0UG1lvJlD/0Q==
+	t=1798006974;
+	b=tMLraQolBVx1hmWc55B5M+WMgv6ToGj1kgFAugekdi+eEr6IzwIq3I8UjnjbIeYSGKH2
+	 5u972L4hLHmNUDPJPw0/FUuxu6HgFXBBdsz8wIA3oVe7hlaNwW4tzCSNTXylnd4xhwiih
+	 vgD+2PuosQjNrxlkXWKWvP1aRS3BRnwqDtgHNvaZwMPRx48ZfTSyTLvXmUR4FcLMnIcpI
+	 2X1EcBDWLUGugwtLKH9NHHA7hbTjTD/oirhIorc3nPbvCER5aMLSG1tmbKcCGm2ck8nDx
+	 ONpJdgoH0Z3230TyBhYKJeWdpII6RGBjXCEKMIeCutCqvCWpDYd2g/3oIewySiNqtGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798006932;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798006974;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=TVjXdKE5wYmvdV/er8OftVF/M9Yt2AZ8WSjCdyA79Ok=;
-	b=WZ6l8twOg2Mhicu4gn1p14dxlt/6XCms76M+3FzocdwcBfk9WIO3q5xTCPETPuCJpOAV
-	 keHI88W8JNPF/DTAmP9tUy9iVdzUoEPBq6Szqv9Vew9jkcEMEDHdi/o2kzmLKqANWqThM
-	 GIlEbD1h4QQfzoI4qr42ffozQ7A8mm3BLEgHOQH9iqSgwuZcKuZl4MnP3BqPKD7T6rO9G
-	 iz2mx+nMLcDTHCtsaRbapGU3mpqfun/XIz7ZQrLthfagOnrc0jVVau2L65+BLd94twyPX
-	 oL9ApnX4nqVK5GzBFiyUJBC5IXsdXiLjpEPOLsDMpg81rN5yAIKoi8XAZ5Xdrt3336Q==
+	bh=/Ndf29FHPYCB2saBmqIaQTcKzxNOCCFvDUa5ulNoKcs=;
+	b=gj3qUq1w2sOEku8IwuPdLYZ7VZz5aAmqaZioO0vcUra36lTo7dPqD8BZYCJS5zlrVRWT
+	 RZlVsO8k+gZQOFkevSIsH46gkKyLmzxRyILkV6ZTFvYPBs+4cl9HZpXqdpiQCgtXdoYL0
+	 nR1VRS7HGtMj9DZ8AjySzbWxkaUL42aHDT0x2rS439EkjPuskHZyPVF1xi9ymUn324fV7
+	 +wq1x/7t9yew95zyN/epQHrpJ1hA3zbE+6j1gumG7H9VRV/yKQ6439oBPkkcak+Z+zyzL
+	 gt4bWpHlDqapG1P14LPy3iNP0FBVvrYp81HuXwlwy3686ELQDDHVx/Erh2VMGTaLBZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gSXGUjLN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M7vtkoua;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB8DE606A31A;
-	Wed, 23 Dec 2026 06:22:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23565606A31A;
+	Wed, 23 Dec 2026 06:22:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gSXGUjLN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB22F1F000D9;
-	Wed, 23 Dec 2026 06:22:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M7vtkoua
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D06161F000D9;
+	Wed, 23 Dec 2026 06:22:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798006932;
-	bh=TVjXdKE5wYmvdV/er8OftVF/M9Yt2AZ8WSjCdyA79Ok=;
+	s=k20260515; t=1798006973;
+	bh=/Ndf29FHPYCB2saBmqIaQTcKzxNOCCFvDUa5ulNoKcs=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=gSXGUjLNfRxvDMs4/qX6ft96VhL3guTJ+pwk9rHI5YlNHekKN0EGiI3j+6REnejK3
-	 OGxmlThubEgrN7hF8cn4I9iLZRaspYw/Gq02QxJFfGtPos9LZay31yVsdXUYKPe+Cl
-	 Vgo/qHCubxykLPGG/VTAQdYVP64NdBfsyQZh80FeDcumPUvPsiELmAVYgMsR7LuNHB
-	 0lvD/XW4p6g0CJB13oSUw0aDvJ2og9gS6bjo7VD6htTPdr/YPhyk7mce1HSwEUVI7X
-	 mIZLoHyuQ/1W51jPwTWcUD+mv3yFliH4Fez84QNntK8Aj9kpGNwTJfJxx+mt+iRuoB
-	 dTDXYTe5hOCCg==
-Message-ID: <58bbe3cf-63d4-4d62-8d15-3613a64b1c31@kernel.org>
-Date: Wed, 23 Dec 2026 07:22:00 +0100
+	b=M7vtkoua3n6/JDeaWdC4LWRWravJsD4qNmJar+/HkHcafEI5JtHZ7zNgJBQFdrY40
+	 RO+JrwFyvKiHJo7/nvo2eHiqkkOMz+CktTJfMfAB0bO1aP9gJa6EXiY4zgDYKtDC8i
+	 EHBBUeuTSWPL7nXVdZPBwUILcz2A2xQLuhZ7Rp3LeDbGqDbYRUsA7ik1m9l2SZreN8
+	 ZfAEufzlECCy8Ml36SHQfRGILspxauaRQRndDrllr1LChI88/H3WqYk/3CoEtBi9QA
+	 4oBUPJDJYyQm+XlPF2K8UXXQXULozGVQdXqnf+zuSFpihqeC4fG95JHK3SOR6DE0La
+	 cNik390ZV405w==
+Message-ID: <8bec511f-0752-4a68-957f-c33081f9cb3b@kernel.org>
+Date: Wed, 23 Dec 2026 07:22:44 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,29 +52,24 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v2 0/4] mm/mglru: walk page tables under per-VMA locks
-To: Kairui Song <ryncsn@gmail.com>, Chuanhua Han <hanchuanhua802@gmail.com>,
- Barry Song <baohua@kernel.org>, Baoquan He <baoquan.he@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
- Chuanhua Han <hanchuanhua@xiaomi.com>, Suren Baghdasaryan
- <surenb@google.com>, Lorenzo Stoakes <ljs@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Wei Xu <weixugc@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Michal Hocko <mhocko@kernel.org>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
- Matthew Wilcox <willy@infradead.org>, Yu Zhao <yuzhao@google.com>,
- Kalesh Singh <kaleshsingh@google.com>, Hugh Dickins <hughd@google.com>,
- Ridong Chen <ridong.chen@linux.dev>, Zicheng Wang <wangzicheng@honor.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261217120221.4124777-1-hanchuanhua802@gmail.com>
- <9afaa6b5-851f-4df9-960c-7499ec84f885@kernel.org>
- <ayPzHjoPXMe8kEgT@KASONG-MC4>
+Subject: Re: [PATCH v3 1/1] mm/vmstat: decay pcp->high of isolated CPUs from
+ vmstat_shepherd
+To: "Ionut Nechita (Wind River)" <ionut.nechita@windriver.com>,
+ Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org
+Cc: Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Johannes Weiner <hannes@cmpxchg.org>, Suren Baghdasaryan
+ <surenb@google.com>, Brendan Jackman <brendan.jackman@linux.dev>,
+ Zi Yan <ziy@nvidia.com>, Harry Yoo <harry@kernel.org>,
+ "Liam R . Howlett" <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>,
+ Huang Ying <ying.huang@linux.alibaba.com>,
+ Marcelo Tosatti <mtosatti@redhat.com>,
+ Frederic Weisbecker <frederic@kernel.org>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
+ linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
+ ionut_n2001@yahoo.com, sunlightlinux@gmail.com
+References: <20261222170112.32786-1-ionut.nechita@windriver.com>
+ <20261222170112.32786-2-ionut.nechita@windriver.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -121,47 +116,77 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <ayPzHjoPXMe8kEgT@KASONG-MC4>
+In-Reply-To: <20261222170112.32786-2-ionut.nechita@windriver.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/22/26 17:25, Kairui Song wrote:
-> On Thu, Dec 17, 2026 at 03:21:20PM +0800, David Hildenbrand (Arm) wrote:
->>> Series layout> =============
->>>
->>>  1.   Preparation, no functional change: should_skip_vma() takes the
->>>       VMA and the walk, so that the new walk can call it directly.
->>>
->>>  2.   Walk each mm under per-VMA locks instead of mmap_lock.
->>>
->>>  3.   Keep the PTE lock across a handoff at the PTE level, instead of
->>>       dropping and retaking it for each VMA in the table.
->>>
->>
->> There is a lot of hand-crafted VMA lookup+walking code in there that makes me a
->> bit uneasy.
->>
->> Does it really make sense that vmscan.c implements all that itself?
->>
->> I mean walk_trylock_next_vma, walk_mm_per_vma and get_next_vma_rcu.
->>
->> From a quick glimpse this is open-coding too much in vmscan.c
->>
->> VMA (lock) maintainers, please have a look if/how it should be done cleanly.
->>
->>
->> Last but not least, it was raised in the past that we don't want to make MGLRU
->> ever more special. What's the plan here?
+On 12/22/26 18:01, Ionut Nechita (Wind River) wrote:
+> From: Ionut Nechita <ionut.nechita@windriver.com>
 > 
-> What I have in mind is, for the page table walking part, it can be
-> merged into the generic walker, and optimize the generic walker instead,
-> so others can benefit too, while de-bloating the code. I had a try locally
-> and it worked fine, with even better performance for some cases, while
-> removing the burden of re-implementing page table walking in vmscan.c
-> competely.
+> Since commit be5e015d107d ("vmstat: skip periodic vmstat update for
+> isolated CPUs"), vmstat_shepherd() never queues vmstat_update() on CPUs
+> for which cpu_is_isolated() is true, and quiet_vmstat() only folds the
+> counters with refresh_cpu_vm_stats(false). In current mainline these
+> are the CPUs isolated from the scheduler domains (isolcpus=domain or an
+> isolated cpuset partition); in older kernels such as 6.12 and 6.18,
+> cpu_is_isolated() also covers nohz_full CPUs (HK_TYPE_TICK).
+> 
+> Commit 51a755c56dc0 ("mm: tune PCP high automatically") later made
+> pcp->high grow on demand, up to roughly 1/8 of the zone's managed
+> memory spread over the node's CPUs, and relies on decay_pcp_high(),
+> called from refresh_cpu_vm_stats(true), to shrink it again and to give
+> back the pages cached above it. That path never runs on isolated CPUs.
+> 
+> As a result, once a workload on an isolated CPU has allocated and freed
+> enough to push pcp->high up, both pcp->high and the pages on the pcp
+> lists stay there for good, even after the workload is gone. Those pages
+> are neither counted in MemFree/MemAvailable nor attributed in
+> /proc/allocinfo, so the memory looks lost. Lowering
+> vm.percpu_pagelist_high_fraction at run time does not give them back
+> either: the new limit is only applied when the isolated CPU itself
+> frees a page.
+> 
+> On a single-node, 64-CPU Sapphire Rapids system (256 GB) running a
+> 6.18-rt kernel with the workload CPUs isolated (isolcpus=domain,nohz,
+> nohz_full=1-31,33-63) and a containerized telco workload, about 28 GiB
+> ended up on the pcp lists of the isolated CPUs (pcp->count close to
+> pcp->high_max on most of them) after 8 days of uptime. Only
+> drain_all_pages() gave the memory back (MemFree went from 126.5 to
+> 154.5 GiB).
+> 
+> Do the decay remotely: for isolated CPUs, let vmstat_shepherd(), which
+> runs on a housekeeping CPU, call decay_pcp_high() on their pagesets.
+> decay_pcp_high() now takes pcp->lock while it adjusts pcp->high, as the
+> pageset may belong to a remote CPU, and evaluates the excess to drain
+> again under the lock before each batch: the remote CPU may allocate from
+> or drain its lists while the lock is dropped between batches, and
+> draining the amount computed before would take its lists below
+> pcp->high. Remote pcp access under pcp->lock is already done by
+> drain_pages_zone(). No IPI is sent, and an allocation on the isolated
+> CPU that races with the decay does not spin on pcp->lock: it falls back
+> to zone->lock through pcp_spin_trylock().
+> 
+> To keep the interference on isolated CPUs minimal, the remote pcp->lock
+> is only taken when pcp->high is above high_min or pcp->count is above
+> pcp->high, which is only the case after auto-tuning raised pcp->high or
+> after the sysctl lowered it.
+> 
+> With this change, pcp->high of an isolated CPU is lowered at the same
+> rate as on a housekeeping CPU: by 1/8 per vmstat_shepherd() run, and by
+> at most batch << CONFIG_PCP_BATCH_SCALE_MAX pages per run. On an AMD
+> EPYC 9745 (128 CPUs, 8 nodes, 6.18-rt, 112 isolated CPUs), after an 8G
+> allocation burst on an isolated CPU its pcp lists went from 62475 pages
+> back to high_min (643) in 50 seconds; without the change they still
+> held 64446 pages 300 seconds later.
+> 
+> Fixes: 51a755c56dc0 ("mm: tune PCP high automatically")
+> Signed-off-by: Ionut Nechita <ionut.nechita@windriver.com>
 
-Yeah, the page table walking part is one thing, but the lockless VMA lookup part
-another. This definitely shouldn't live in vmscan.c like that.
+Hi,
+
+please follow up after the holiday season:
+
+https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
 
 -- 
 Cheers,
