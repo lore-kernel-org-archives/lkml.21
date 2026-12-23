@@ -1,68 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797992804;
-	b=Qiof/Ksd5L/561dozLhiIa8Wi89fxV12cmIYE3hEiuRYnq8ol5isr+1paJSi4dH8Vh8t
-	 SU0hJMxL6CfWtdCGkHQ3zJfkYkNV3GWjPaUg6EWOngVpwdiTY6j+zbLck8pH8eaR52VIl
-	 cLqUBhifFl4EhFuAqLWxqrrr4Vz201CyR12UjFNhNPtZJwKDl+rtcrn9bqsOQZLedG++Q
-	 NkR+5C0zTmW5fnHn6en+nc3tm44fNR0VGsmkmcV0iqpNF9+YSPk9yDgtHVT/zpy2kct2L
-	 iC8s1cshFMVugNlS3cBOru8IJSNiIMNSmndZaSKYFyWP+C0+l29saJ9eKpyt3LxuUfQ==
+	t=1797992969;
+	b=Oe4NuJE6yVqY29/AyJca3undo4pMzoUoKIEYyiLanTUlHYQ/wXUN2RZB56XeXFRuqlCB
+	 5TNF5b1yhjJlz9Lwjhqu+K2yE62kew1OZg4YuYIsy0E1TKZ0JatslRTWvtHwGe6T03+hf
+	 1/URbYxmSVE3BG7ar/sr9G3n/qcJV5XGToYrt69LC5ylnOd5HjvibOAVUM2JJSyG6uhsY
+	 MiU8pUh71ZCh3nwMaZNh/Y5lnfLzh/xs4dQYYSWhBf9TrPt3UtY06tpnkyOUIwc14FdFw
+	 62s4lcHtPmvtR1g2ba4rz4AHPvXpEFKiF/RNezL+DSECLHkb5Rhy2HDWplfHkbAv27A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797992804;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=FEa6nm9W8LM8NRHzVlD1L3h4n3737Qq/ZlGXTkBf6LQ=;
-	b=f0cwXp+DWXwa+sCVZ4OA10u7epM4J+W2hsv88Rr8h61qDKPEUfRY7vU7+1JBm1dFRxIO
-	 ffzZrMqjzoKNE6V9GAckKuRLEeHY/OH7dwvOxPjujGgu4mlYtmLu+GSACkxhNKg5l1b0H
-	 aqlCSECTraHqWy7fkiWKUtpQCYB49r8K81vLvu2DGGiwly6IWO2AWsHKO5AfpwDo7jW1L
-	 Qs6WN/5VpOMVmM9hXuy8/GfzlbxFrNUXNk2Fp4psCPY9+E+BrTfV9USSkNU5+HdQYmxPd
-	 hMpxW79EMElnDjazTzkfi/ME11nXtRYVGciSR/BGod2DsVAw6P9M2ydnx/ZvctpG4cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797992969;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=AZL+Mlod/M3LCyVrLlkCFKP3IRdhS+RCLuzibCM8leY=;
+	b=cJ3wRR0LptCWR6C4cyU1xYRacAXOC7QK090Y1/2A8WbyBBIHkpa4fG0CYEmgpO5O9/7T
+	 B13EXaAS7bdGDbPF5TnVVghkuPyNZE8NL3jJcnRaTUDtL+rUkWc6kFn6gwJ1vRn7ly0Ku
+	 88/CQ5Q5XVZpeSMFhC2pl8tRkU3+Ws8s8jz+HfrJN3fZ+fXYozjDFjmIF3yHLt2Z1Eh1b
+	 Jk0u6yFYUw4LCaHB4jmNK4czuEc7m+t3o7+gJeqJZjtyYzDNPGQ1ORK3JB51OlPqunxG5
+	 KDArUmodjFJchMy/sWnI5mHzeg2/z9ky/1P7E2zvgqmBmu4S5ElouNhBKyPOH2wzIng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LPl8ByBq;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LDk6nTuT;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5FEB606A31A;
-	Wed, 23 Dec 2026 02:26:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5FEB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5022E606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 02:29:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5022E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LPl8ByBq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797992804; x=1829528804;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=HJZel2h/lQ7WoPd3hmsiaJOLkRwR3cP5Fn8VvnGavkI=;
-  b=LPl8ByBqD2Vm4p70P1MRzYx+I3Doeh5KDpuyu6msnaRfN/2Nqr4QBBLf
-   wnQO4gj6TsT6kAZKMtFby3alNfg49+WDJssbmyjg7JieiClW7q/VdewQL
-   nsTajmQVKPlavBIFtEl/59GWIqWGuhw/AkmZQjfFViOkZLopq+JYFESrV
-   37kLTP5MS89jJuper0ZIjq1OwlDR5fA3oPciCwrGoB+Ploi7/Omqhsihu
-   870+bZJ+WG9yg5Pf4Ro3yUj6T3wJwNXYUoUmmqMwEx95s1cNvn/uQ1zeN
-   aaR87arHeotF89RD1h6oTcVGe5d9qXYhr2NDXA1+mL8RLWrxENiiBIvHt
-   Q==;
-X-CSE-ConnectionGUID: zoFlOtR2SvuDpfwHqWz8rw==
-X-CSE-MsgGUID: /HIpiWzHSyy7tHCegxcsDw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="1864724"
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="1864724"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 18:26:43 -0800
-X-CSE-ConnectionGUID: o0AtrqhRSlaHMW77NEo6CA==
-X-CSE-MsgGUID: hSiPM7N6RCazlq088hts3Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="16944362"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 18:26:41 -0800
-Message-ID: <00c0b7d6-5054-4396-815f-454f1d493381@linux.intel.com>
-Date: Wed, 23 Dec 2026 10:26:38 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LDk6nTuT
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b775568b02so26079c88.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 18:29:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797992968; x=1798597768; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AZL+Mlod/M3LCyVrLlkCFKP3IRdhS+RCLuzibCM8leY=;
+        b=LDk6nTuThXg0ZUiyf/q76cCbzTgK43s4bq7zhFRIQyLQOYw9mVV+hLjW26rCo2SsD9
+         n/lUk6XonqH5n0M9twN35NdMgmS8HRyhHhQ8REaXgH76ngXGkh8jneQlgPeln7ClF4Ds
+         KXchdyqLVWEmM/d1t0J7lLRB7vhNudn7YK9t5V7cVZ0Mu0GYCNYfAL3PNX6FIAfdYxUm
+         GZLSn4VU3j2ucNeHIH4PXXsZquc42QfUfW/f6jlnvnVqqBwNsE6xrQudlnvrTaPfJnjA
+         D8Yg6nnJW1OCql2MO4DAA0q0onqPsoAAM5zsPyjN5sePHyodhAuilcDs2nc+mAWG8Scp
+         mpJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797992968; x=1798597768;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=AZL+Mlod/M3LCyVrLlkCFKP3IRdhS+RCLuzibCM8leY=;
+        b=lglzA3l0ubpKRdgVT04mAoufEXZmF0xHyPUcwikp6mLHEuypTAxtdMcVQGowA1efb7
+         yMgmndNRsg+KedDUyHDX4buddkpf2KXexv3VZcbGYIuDD3G6A571CNWWn01x8MdOqQyQ
+         g4KAyu0nmJQJXXhzWtT9SnwwX8sxfPI71h5veahMpGzvUn2ZbQ4/iF1ydFA1DkzfAmBS
+         QBUqnKE1AwGaqZq2sio9LNN4/rlydW9L6yMG2bxtgAZB8s5mgY2RBZXMduFQS4/QRqo6
+         46Zw8vab2Hk2fgnE4wopL1cn1nAYbiFuJv7gQyAkeASR0u2KD/OU8yAtXAbbxlizDSeG
+         rIaQ==
+X-Forwarded-Encrypted: i=1; AL+hErF2uZmvRrCFXWcv4gz6LFbjX11AgDe5v3PzR4uMQUd0LekAGzsNzO8Svdrlux5TCJFUVK8AlfZtFtElikw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEeMUDEWg6lAjc3984K1nOwHCVGZMCmT0L8mwm21XJ2k6siqkZ7
+	Al3jLPTuTq+1WSUeYINSsIYiDFsUhvRrYr2skMJwh7hHe7IGh94yiqx4
+X-Gm-Gg: AZFdTZdSmwmMvqMEP6R4Ihnx3NTBJxQJ7T9/NmOB2Q7x4oly5p7O6Up3hKPthnRARZh
+	BwzG8NvLr29/OxuKjtaEBBpqb5JVI/7NKVqf5AcUXS4H8Tzo3StwTXPl0tc5G/6vgktk8f21G2w
+	/rGarmCGrDiQce1rAV+pXqmdilpYs2fEwjsKvW8adhmYsnLIT8HhqJqGZbjDAoJfqr1M/R5Hhd+
+	dB+0l8HUaCWmQ/5CxeGweJbmOpnxK4W16ZOQ2qCcGoz+obU/jPJgGJpmcRRK5BD4b1SMAHlXyrz
+	TKpErWYuve3F4czkA6YeIQ7L7bwgiWOowYyder0hWhUeX5M+WpZTDQurPtDjC1cB52gtSogpp5L
+	njZBtxoUolJDW2aId+w5iplXkfI4ie57fVA+VnoFG9d/xUzm31r8L+VuU+44q41gl2H4H2TIF7A
+	T+b7XANZ/eXROYu7qsWTLcGGURegg9MkNxgXJfYzxjWJ0fQoMrAAJv9rl9Ad3+/cQpUJXuGZYmX
+	FWA4YCKlBBMdA+LebkV0utdUkIdkrBxftNdJtVoZfuc7ny0kjsckaPWzHn9uXOHtc/SZhbH9hYR
+	bRRCU/uo/csclisHVJsOEf58CWkuayOIizs7immgYgyvkQ==
+X-Received: by 2002:a05:701a:6991:10b0:1c4:52cd:f659 with SMTP id a92af1059eb24-1c9b8c27386mr4910427c88.1.1797992968221;
+        Tue, 22 Dec 2026 18:29:28 -0800 (PST)
+Received: from [127.0.0.1] ([204.152.208.132])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm41259513c88.8.2026.12.22.18.29.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 18:29:27 -0800 (PST)
+From: Li Sheng <wirsbf@gmail.com>
+To: Lizhi Hou <lizhi.hou@amd.com>, Min Ma <mamin506@gmail.com>
+Cc: Oded Gabbay <ogabbay@kernel.org>, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v2] accel/amdxdna: Validate element_size in amdxdna_drm_get_bo_usage()
+Date: Wed, 23 Dec 2026 10:29:19 +0800
+Message-ID: <20261223022919.2928943-1-wirsbf@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,68 +93,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 20/23] perf/x86/intel/uncore: Reject generic events on
- fixed-only PMUs
-To: Zide Chen <zide.chen@intel.com>, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
-Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org
-References: <20261218025839.6536-1-zide.chen@intel.com>
- <20261218025839.6536-21-zide.chen@intel.com>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <20261218025839.6536-21-zide.chen@intel.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
+amdxdna_drm_get_bo_usage() copies min(args->element_size, sizeof(tmp))
+bytes from userspace into an uninitialized stack variable tmp and then
+reads tmp.pid. Because amdxdna_drm_get_array_ioctl() only rejects
+args->element_size == 0, passing an element_size smaller than
+sizeof(tmp.pid) leaves the remaining bytes of tmp.pid uninitialized.
 
-On 12/18/2026 10:58 AM, Zide Chen wrote:
-> Fixed-counter-only PMUs do not define event_ctl registers.
->
-> When userspace requests UNCORE_FIXED_EVENT (e.g. clockticks), the driver
-> follows the dedicated fixed-counter path, which functions properly.
->
-> However, if a generic event is requested on such a PMU, the driver
-> evaluates the control and counter register offsets to 0x0. Depending
-> on the access type (MSR, MMIO or PCI), accessing register offset 0
-> causes unexpected behavior, and it may misleadingly report a count
-> of zero.
->
-> Since fixed counters cannot be programmed for generic events, reject
-> generic events with -EINVAL on PMUs that have a fixed counter but no
-> event_ctl.
->
-> With this fix, scheduling a generic event on a fixed-only PMU:
->   # perf stat -e uncore_clock/event=0x01/ -- sleep 1
->   Error:
->   No supported events found.
->
-> Fixes: 6e394376ee89 ("perf/x86/intel/uncore: Add Intel Icelake uncore support")
-> Signed-off-by: Zide Chen <zide.chen@intel.com>
-> ---
->  arch/x86/events/intel/uncore.c | 3 +++
->  1 file changed, 3 insertions(+)
->
-> diff --git a/arch/x86/events/intel/uncore.c b/arch/x86/events/intel/uncore.c
-> index f0cb66a655dd..2b8c64101e69 100644
-> --- a/arch/x86/events/intel/uncore.c
-> +++ b/arch/x86/events/intel/uncore.c
-> @@ -811,6 +811,9 @@ static int uncore_pmu_event_init(struct perf_event *event)
->  		 */
->  		event->hw.event_base = uncore_freerunning_counter(box, event);
->  	} else {
-> +		if (pmu->type->fixed_ctl && !pmu->type->event_ctl)
-> +			return -EINVAL;
+Zero-initialize tmp and reject args->element_size < sizeof(tmp.pid)
+with -EINVAL.
 
-Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Signed-off-by: Li Sheng <wirsbf@gmail.com>
+---
+v1 -> v2:
+- Drop Fixes and Cc: stable tags and drop the leak claim per Lizhi Hou's
+  review.
 
+v1: https://lore.kernel.org/dri-devel/20261212065048.366739-1-wirsbf@gmail.com/
 
-> +
->  		hwc->config = event->attr.config &
->  			      (pmu->type->event_mask | ((u64)pmu->type->event_mask_ext << 32));
->  		if (pmu->type->ops->hw_config) {
+Compile-tested drivers/accel/amdxdna/amdxdna_gem.o (x86_64 gcc, W=1);
+not tested on AMD XDNA hardware.
+
+ drivers/accel/amdxdna/amdxdna_gem.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/accel/amdxdna/amdxdna_gem.c b/drivers/accel/amdxdna/amdxdna_gem.c
+index 3de8e1b55..112aabfe6 100644
+--- a/drivers/accel/amdxdna/amdxdna_gem.c
++++ b/drivers/accel/amdxdna/amdxdna_gem.c
+@@ -1603,11 +1603,11 @@ int amdxdna_drm_get_bo_usage(struct drm_device *dev, struct amdxdna_drm_get_arra
+ 	char __user *buf = u64_to_user_ptr(args->buffer);
+ 	struct amdxdna_dev *xdna = to_xdna_dev(dev);
+ 	struct amdxdna_client *tmp_client;
+-	struct amdxdna_drm_bo_usage tmp;
++	struct amdxdna_drm_bo_usage tmp = {};
+ 
+ 	drm_WARN_ON(dev, !mutex_is_locked(&xdna->dev_lock));
+ 
+-	if (args->num_element != 1)
++	if (args->num_element != 1 || args->element_size < sizeof(tmp.pid))
+ 		return -EINVAL;
+ 
+ 	if (copy_from_user(&tmp, buf, min_sz))
+
+base-commit: a1759ac578acbc52d6ad1513bb5caee47387b114
+-- 
+2.56.1
