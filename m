@@ -1,54 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.13
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798017494;
-	b=rPShB8Jvks5fTM+padWB5n3Fn+EoNbkY32+W2qn4V83x9trp0Xw/bEk/Jr6POrVMzIOh
-	 6iGhGDHYK5jc7WKmnN2zbnPS9x69KPsc8CYRI+FP0pGpPrNw5Oyt/JDceYOx70g+jdbU+
-	 RLFgUHz5QS+lnT6CtokKBYwHij2FLwIfBth4Kkpk4/TUiLc7IF3flOjpxJX4oMTkSbSBK
-	 0E9LDUwLapOVeCsiZ05cGbGPnpF/wuXf6BBpsN2fg0mvravQzjjH4JS6qL+oGf7Yy5g76
-	 1hTCMxDKiH1R8FMgU16BVvltvzw9KCYdTnlVbDEaCu2QrVMFDuDiGNfFc5LsOfNfmRQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798017494;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=qo4i4F/y0ooFk2Xsupji9L43WmSJgvHeHH92Joz4//o=;
-	b=e/N/0AXJnn4wS2K24kNEcV3kopbhqherVtYm+bvkpiwD+b/eXlSNcTMnEXR8qk77SlaQ
-	 2QO/OIpLvtYZaNbmyqoj7wVt5zpD0aQ8fiUZpT76RfJqNlhXHismqug5l62RCuixHjenu
-	 qjpjqQi+LPN0Y7eiRmP1Wg3w7wAfcg6HDErbKhsChaZ/Gfoe1SJt/Xi8AdTssXQvuzJc5
-	 2fH9jmaVGxHRiiHWHw0ayyV81HuBNyCNY0KoQsS7DIGP9I9s1fOh75UA1YZcCPAm6r0BD
-	 mmv1rbVOyiEfpPsfJbeFn64vR8Y+2icehe8HwPQmEhpSMIuHPQxuz+t6ddYHkBTKnGg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QOEtRowE;
-	arc=none smtp.remote-ip=95.215.58.13
-Received: from mta1.migadu.com (out-13.mta1.migadu.com [95.215.58.13])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798017846;
+	b=2kPC9WsYaEK708k0LIkEd44pihq5zsxY9iycS0VhxIlhBKUG54ci7W7Xkvg3raI6a/xH
+	 j8+Mx9SYgREqmnYiFPBUSJw4BlJCr387JFX7ZLBRWmeHVm4M1AfPMEcD9w7bXsAQ3q4l0
+	 2hU/Qq6KXKxXnZVqjfeBGnfAEFif5KHUT2k7nXMjyp24pAznqTd2Gfnu0UHaGOt3ac5xx
+	 nlr+W/WuURh9QS7MFQIanhVEqiYdOdsJu5R1IT6ZHbLAk2HsUstAoo1V71ZS56vXpzWms
+	 Z7vXFV0REsT9fKsePs7yGkjD6/QgSurRe0keCYKdYRu7B8F76jztMQYkaVWbW8J5aog==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798017846;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=Wsvp2hO6XGsvExtiImb7hWCXuE3AW29zUy25QtXkrH8=;
+	b=ZtATCgHuiEIfF1odfUV2NCEYmwbG8hU49KRIhtRyPb9DTzciP5goicrvqKd5nThsW75j
+	 fRhrFidsw11/6Ugf/daMkf/E+GsVJMj7a4pYvdZwp1xumCBuNL2KX9SGs7ii2ESwtSnG5
+	 5V3X0YmWrFYqbSiAOCTCB30oTwwLrKYzLcmW7LurPmdZdiHRrnk2gopWljrktczAZq0CP
+	 vfWdTYoNdGYEWW3o+a8pzkQy8hh9DyJVIA604sm85tFJz1kNpqVuac696YzhIf6c6Kcwd
+	 zP6CDEx+foHBtxeI92+XCbll8UtXy39N0cSZHmJokbqxTEkOFQRjkgAjFAMqKlW35cg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AilNoRNU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAB25606A31A;
+	Wed, 23 Dec 2026 09:24:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AilNoRNU
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798017846;
+	b=Yv/ZsAuvTjWwyrg7eR6DKsIFU3DlTuawuw9yFeH+dX/C6jJVw3vDuOilj72ZU8OsXz1B
+	 v2cv3FhPGroMkXFkiWurqGl/w2CAqawBQnGTjpk04qjZYtmB+wMgPCbkNRAwZOCMXQbAB
+	 mtqBlX9hZfBVPOHntu73JDglKjuzqRAz81/bhPxftpwBqZSzotsXWOnoJIrF1TfHY2hm1
+	 tM8imjXn/3L6maLy4xvf6ljwOMDFVUOXRgvDapoZQLyoF3LFZNBudldgm19JH9vucsBu1
+	 NtJze224Q06qzQXU2ybFkSDs1kimtIXRqVoLZ2Xjems3zE1nooVa8nI97qo+LQN0a8w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798017846;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=Wsvp2hO6XGsvExtiImb7hWCXuE3AW29zUy25QtXkrH8=;
+	b=uIEtNqv9DuFIy8e3IIm0OelcP1C1EMUEDbTvws2JDSzVKSWB9cU2XT1j3Ctv7+LGH6uM
+	 42sV0l8E0LkBHM6XoBMIVU4foGWqwOWQ0/T7iFc1zNwEAvbsdvmtutH127nrmeAtgKWyA
+	 +zDowoh7miQtu71rNDBEe2C1o+ZmVsBJtTXsFizXUXXgYSR/jmFrmK8G640av5jTmeLtz
+	 KbqrpJBpNO8DreJWrJY1fKK1BXXELA4ZqwCVpNdg74TvcSoqdr0S6OgLlk7JgZkAQfvbt
+	 qWDeHlJhNiPbLVsdYrIitklQaHOs+LFTKUN3fLJqtVKDLCICGSEvfC0bhDV5JUBUNWw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44D6A606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 09:18:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44D6A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QOEtRowE
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=jZAC3z+syiY02fMRivyLJ+T32PYy0S22AAjdRAkv0hU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798017488; v=1; x=1798622288;
- b=QOEtRowEi5ACKdRrHYNgz1UikwL1rV1b/fQyjSOP23oIpX00iM6Rt7sM84fh/7SkSO5YJaIK
- vr3mfnxngqMojPrPJa+CPay1T2jKRuKBdAhDK0EaOSHtVuzqBTdGKv0hWKAMitnwoSVE0tMUuvV
- Fr07yruuGCQLtCf9YVVAocxE=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 2c1cf6bad23d29fa;
-	Wed, 23 Dec 2026 09:18:07 +0000
-X-Mizu-Trace-ID: 2c1cf6bad23d29fa
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <8630ba2b-0b0a-4f67-a653-a8866582ea25@linux.dev>
-Date: Wed, 23 Dec 2026 17:18:01 +0800
+	by smtp.kernel.org (Postfix) with ESMTPS id BAFE61F000D9;
+	Wed, 23 Dec 2026 09:24:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798017846;
+	bh=Wsvp2hO6XGsvExtiImb7hWCXuE3AW29zUy25QtXkrH8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=AilNoRNUCjzoLGDc4Ppajg5XdQMntTjI5Q100IVKBk26ACbu+3gwzaedjhWI5v+kt
+	 McB5rNhcTT3Yy3db96sYi1ouia6XgvSJ1oPh0fSsaOomMKqFU9HclQhueDzBd1FNQD
+	 ETir7Rtu2qyDbwKiDMtS6FlqGh5PW1ddH2m9sNGNYT2bvy9jl3D/vNYWx/zNM2dPFn
+	 tiJR0FQ64KG3jreTeUvTLilsO1d3e57sbQ+pEge3c2N/OLk2v8wJmpYm4HrS4i/BX2
+	 uV2NZfD2Cse4qeRjdlRTuzSmmpyZQ07ohiSskKQdbdK3cAtWClw3zYZDK/oWQBFypz
+	 zfJtCXPCKc02Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1645C56EF6;
+	Wed, 23 Dec 2026 09:24:05 +0000 (UTC)
+From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
+Subject: [PATCH 0/3] nfsd: two cases where a layout recall is given up too
+ early
+Date: Wed, 23 Dec 2026 18:24:04 +0900
+Message-Id: <20261223-nfsd-layout-recall-lost-v1-0-8ba00d1a531e@samsung.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,44 +84,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH -next 2/2] mm: move multi-gen LRU implementation to
- mm/lru_gen.c
-To: Jinjie Ruan <ruanjinjie@huawei.com>, akpm@linux-foundation.org,
- hannes@cmpxchg.org, mhocko@kernel.org, shakeel.butt@linux.dev,
- kasong@tencent.com, baohua@kernel.org, axelrasmussen@google.com,
- baoquan.he@linux.dev, baolin.wang@linux.alibaba.com,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org
-References: <20261223085442.2106710-1-ruanjinjie@huawei.com>
- <20261223085442.2106710-3-ruanjinjie@huawei.com>
-From: Qi Zheng <qi.zheng@linux.dev>
-In-Reply-To: <20261223085442.2106710-3-ruanjinjie@huawei.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIADSTK2sC/x3MQQrDIBBA0avIrDvQKIjpVUoWomMyIFocUxJC7
+ l7p8i3+v0CoMQm81AWNvixcy8D0UBA2X1ZCjsOgn9pOWhssSSJmf9a9Y6Pgc8ZcpaObQ7TOzcb
+ 6BKP+NEp8/M/v5b5/WVSHJmkAAAA=
+To: Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
+ NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, 
+ Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>
+Cc: Christoph Hellwig <hch@lst.de>, linux-nfs@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, pdaejun@gmail.com, 
+ Daejun Park <daejun7.park@samsung.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798017844; l=1841;
+ i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
+ bh=7uNZu06l6kFeuKPdcD83C1jpzH+wX4c+fpvTab7v/TU=;
+ b=sC6S72ejB0gTaJ7NIfBQ6Gk3zAgFo7YKytaw+WyJm3QHsdYnrLssDaAYaly8U+vD50GiYMWZ5
+ JBio9pTrC83CACuLJ63Ay1Ou9uuKoQ0Hc7EoyR2UzBDefjZt0XnDn76
+X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
+ pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
+X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
+ auth_id=1122
+X-Original-From: Daejun Park <daejun7.park@samsung.com>
+Reply-To: daejun7.park@samsung.com
 
-Hi Jinjie,
+nfsd gives up a layout recall too early in two cases. Without a
+backchannel it drops the layout, and the operation that waits frees
+blocks the client still writes to (patch 2). After a lost reply it
+fences a client that is alive (patch 3, which needs patch 2).
 
-On 12/23/26 4:54 PM, Jinjie Ruan wrote:
-> mm/vmscan.c has grown past 8500 lines, with roughly 3500 of those
-> lines being the entire multi-gen LRU (MGLRU) implementation wrapped
-> in a single #ifdef CONFIG_LRU_GEN block. This makes the classic
-> active/inactive LRU reclaim path harder to read and forces anyone
-> changing MGLRU to navigate a very large file.
-> 
-> Move the MGLRU implementation, along with the referenced-count
-> feedback helpers, into its own mm/lru_gen.c, built when
-> CONFIG_LRU_GEN is enabled.
-> 
-> No functional change intended: the code is moved verbatim apart from
-> removing the enclosing #ifdef and keeping the entry points called
-> from vmscan.c non-static.
-> 
+Conflicting operations now wait for a layout holder that cannot be
+reached. In my tests a write took 103 seconds instead of 0.2 when the
+holder was dead, and a LAYOUTGET took 182 seconds instead of going
+through at once when it was alive without a backchannel.
 
-No objection to the change itself.
+Not fixed here:
 
-But the `MEMORY MANAGEMENT - MGLRU (MULTI-GEN LRU)` entry in MAINTAINERS
-should also be updated.
+- nfsd grants layouts to a client that has no backchannel.
+- A layout is lost without a fence when CB_SEQUENCE fails, when the
+  client is expired, and when the fence in nfsd4_cb_layout_done() fails.
+- A layout recall that is sent but never answered has no time limit.
+- A CB_RECALL that finds no backchannel is dropped, and nothing revokes
+  its delegation then.
 
-Thanks,
-Qi
+Tested with block layouts and O_DIRECT writers, which get no delegation,
+on a KASAN and lockdep kernel.
+
+This applies before or after patch 7 of Jeff's "nfsd: a pile of
+bugfixes" v4. I will rebase my "nfsd: keep a layout whose recall
+overtakes the LAYOUTGET reply" v2, which conflicts.
+
+---
+Daejun Park (3):
+      nfsd: split two helpers out of the layout recall code
+      nfsd: keep a layout whose recall has no backchannel to go out on
+      nfsd: ask again when a layout recall gets NFS4ERR_RETRY_UNCACHED_REP
+
+ fs/nfsd/nfs4callback.c |  15 ++++-
+ fs/nfsd/nfs4layouts.c  | 163 +++++++++++++++++++++++++++++++++++--------------
+ fs/nfsd/state.h        |  12 +++-
+ 3 files changed, 142 insertions(+), 48 deletions(-)
+---
+base-commit: eff2527c79d4b233fb7b57dcd499dcf2945a3f1c
+change-id: 20261223-nfsd-layout-recall-lost-89cd688936af
+
+Best regards,
+-- 
+Daejun Park <daejun7.park@samsung.com>
+
 
