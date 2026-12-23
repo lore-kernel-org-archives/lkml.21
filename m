@@ -1,54 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798022199;
-	b=F9ub9u16TnfMnJgdR5kT0bR7MQpXcyapfCJuArpFEU38D7kde0QlJE0g09UN8GhS0Ydq
-	 IwNjvXoZswNgzsUC9murQmchZ2wRKqp6stJqWIr35FOaqIgKHgKb0pAipCrRCZ3wjtKGO
-	 bXF3g/MkRGQKftUNGpNEhkGHhHnXUCo3TzZz9EJz9Q3BZqChPzCqSlyPl9oZ2c2oSpJLH
-	 EkMIuXdNXjKN2rcJ/y+S3CJzuGyAtQSeTALbLqTjhlP6l8rMrpOedKPs3j/2kk/WecGGA
-	 GCESVjTnmE9K3Zjycx4P/WWDMAiOIpxQgOLB9ATnnpQWKlymOqZwz4GaYACxzEen/Ww==
+	t=1798022498;
+	b=Zc0QbS43x9uo31Z4fh6qJZ23jhscrGzlTBGZ7ogodfIDdhnpjXfgHj6uAn8GrvZr8anf
+	 UJ+4dsrTpUL9syzr54bN/FjG9oPhum8hv6WFxKT7cIYq9MiQ2ZX9mEkOeNon9EoLVPvde
+	 c1vvVZEGVBPJrTI5xiByYj/BrbIU6cR1Lvwucw8DE3IifZbFwW5fqwrqw3IxJB+G8QeH2
+	 Kf/C3EscmZ9/gj+FPF9xDYK0SYq9DpR/j45kkA+GrMpzAgAr6sMiNj5LTjKzOilAyqI+j
+	 Tsc9o4JxkohLf/InhiA5Q87s+cZ4rYcHCn+mRm4NdjwqfqclbcybiwCR7Ezxi+KIFgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798022199;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=9vrT1CgSB+uKiY6exeNZUFIXCDYeP+rnBRbPDKHHVQ8=;
-	b=NP4rp4MgRCo6koIJtWzPyomsw5q1pfv14FzP2A+/3+wBwlYQtV04wZqKIr6m/4Buyv0I
-	 o9fDflWABpJA+VuibNOEmTpaMllAcoc5bBg7TRNkgmR3v4bxGhQvaHOBFrCalCPStF5Jx
-	 1J1YRCKbtSeAtxreuAkuiQaW8h0AS7J4f4FNQOkrEd1zr3vCV825j08MxmJ34TjMskeXT
-	 B9kIcjyRq+gjHUBEnN97fplSaE0/V+JjLX5zWBKVZfZUbVTac5EXu81TCkOSKnleCNNxG
-	 tMkXKTE8/kng1DUtkLjqFy2glidJSkAJrSkQS8A9Fkwkr6p6ZMwowbNzdhYnlRBycOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798022498;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=PUWpeVUMkKJZ6Yb11k0ZC+tUzBjZpSpMgDYiCEwTMzY=;
+	b=EtZ7OJ1hJKAbXYgPDWq7NcP28kmGlnZn/+W1ADRUTHAveqciAaNtNHhFRI26tLnUY774
+	 2HXAmLyVXYbW3kTHx2DFmRIdAR8wo+gww1nanVHuWuP4sIeV61rKOx17pUlmT1LkG1oGA
+	 8CP3dEL4ynpMDnYYgLmhhoyZ/M9OsvaiDF678rxpWulNWsyeQ7al4qms9MXHb0OJKFOFR
+	 fNcWusNTQBJrGI731qqxRlhzkOSW7EXE6vwumVPEcOOlDTImeFAtEsfviDM47xRaHOZ+U
+	 zCtEVg+fvQ39x/fkYXLW5MtlmWl4InKwOa3AsHXTVHTjxhQRnwlXLSw5V1oSO2NJR4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TfGcpFvG;
-	arc=none smtp.remote-ip=91.218.175.3
-Received: from mta0.migadu.com (out-3.mta0.migadu.com [91.218.175.3])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hvPSB9TJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB7C9606A333
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 10:36:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB7C9606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC17E606A31A;
+	Wed, 23 Dec 2026 10:41:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TfGcpFvG
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=yTTBDv5AzKxR0og6pxfepxmSQiUtoMVq14WLCpT10EU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798022195; v=1; x=1798626995;
- b=TfGcpFvGFy89huA2AWuIgIoXtwpH/ovaIP142s1zCiHr7WhGmbarEstlw5tztrDElz99m1Si
- DBOLoSZzq8l8aqgOF3pGbZNjpf7A48xryHbuEGkOjOm3QOukRdmoSRW9cW8kU9EvQMGzvG/oDsU
- yAHcFl3tl92hLsyp1uFDZxW8=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id acf477c08d35c907;
-	Wed, 23 Dec 2026 10:36:35 +0000
-X-Mizu-Trace-ID: acf477c08d35c907
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <2147fefa-420f-41e8-b5fe-ccdee052f759@linux.dev>
-Date: Wed, 23 Dec 2026 18:36:30 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hvPSB9TJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBEAC1F000DA;
+	Wed, 23 Dec 2026 10:41:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798022498;
+	bh=PUWpeVUMkKJZ6Yb11k0ZC+tUzBjZpSpMgDYiCEwTMzY=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=hvPSB9TJGa0VlKKKn5qPACkekJ7zJp+tKtyubGfvPK4hOm80SWKGh4Iybg99s9Jjf
+	 LWGdGs+1VyUIyJJf6rU8JEOF9Fx9cnqVQFe7aUlhgnjU3xmsNOtuxWbRkvXDgXR23u
+	 vwKErsXI9Vnp+ofA2Mo0/MtXX5DM+7EParqsrRsfU71TlLtSDrFAUudDRnVfaIJJki
+	 5cKGcIqBsWMVC0FYN4dhF4RqI42wNvyO5faH0duh7aPd+xiRNjwEffPerGfqhGnS0k
+	 5v1V8kjs5Zaaa/VAfrSge35Nt8hhs2LncgvBZhVFGzljRaTsDHM3UCqJdbASL0qKsB
+	 MmSVqK6296E1g==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,32 +49,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: cui.tao@linux.dev, linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
- loongarch@lists.linux.dev
-Subject: Re: [PATCH 1/5] iommu/loongarch: Add IOMMU driver core
-To: Bibo Mao <maobibo@loongson.cn>, Joerg Roedel <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
- Huacai Chen <chenhuacai@kernel.org>
-References: <20261222120057.2134283-1-maobibo@loongson.cn>
- <20261222120057.2134283-2-maobibo@loongson.cn>
-From: Tao Cui <cui.tao@linux.dev>
-In-Reply-To: <20261222120057.2134283-2-maobibo@loongson.cn>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v5 13/22] objtool: Refactor elf_add_data() to use a
+ growable data buffer
+From: Miroslav Benes <mbenes@kernel.org>
+To: Josh Poimboeuf <jpoimboe@kernel.org>
+Cc: x86@kernel.org, linux-kernel@vger.kernel.org, 
+ live-patching@vger.kernel.org, Peter Zijlstra <peterz@infradead.org>, 
+ Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ linux-arm-kernel@lists.infradead.org, Mark Rutland <mark.rutland@arm.com>, 
+ Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
+ Herbert Xu <herbert@gondor.apana.org.au>, Miroslav Benes <mbenes@suse.cz>, 
+ Petr Mladek <pmladek@suse.com>, Miroslav Benes <mbenes@kernel.org>
+In-Reply-To: <30172a41e4e4c3647a016c8294e79d2d38dbc3b3.1797232818.git.jpoimboe@kernel.org>
+References: <cover.1797232818.git.jpoimboe@kernel.org>
+ <30172a41e4e4c3647a016c8294e79d2d38dbc3b3.1797232818.git.jpoimboe@kernel.org>
+Date: Wed, 23 Dec 2026 11:41:34 +0100
+Message-Id: <179802249415.22970.17238209467953024747.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=344; i=mbenes@kernel.org;
+ h=from:subject:message-id; bh=f0yddKSgQg8IT2/aHUhywteIwjFzvPs6x9T3humhZ58=;
+ b=owGbwMvMwMHYWJt9x2W1tA7jabUkhmztpfGvTrjZhefd6jx65P775IwlJ2ZJ+WdPmTd/waQLa
+ 2uMjUVedjL6szAwcjBYiimyvN7rLGc4JddAs/rdXZhBrEwgU6RFGhiAgIWBLzcxr9RIx0jPVNtQ
+ zxDI0DFi4OIUgKnOOsz+P2rrKom5U0VnTH7NICPA8crbKufbB6W9c84vTZB4c/XxcyeT6ue/jOX
+ fnTjMdFG5+/zUDcvsq/YuLtHXmmff/nvF5wmH4sRVBfbwrNcuTXa6YrZonZ2F+YYHDSelT//vN8
+ s66+uRcbf8Sle9BI+Mh/lV8x1/Fh1fHSVWnuqX8CQm9+UGo30TOayvGpbvz4hi/KzwVFhDbP/sg
+ rT0vSpmevMCfoa8n6U+q/9ScWqTU1F+SOvlghf5rpX9CodWa5/jzuquPzpPyuP54ZvsEt8vasSo
+ FqyOOeSj6D1Bqe315O81/T+uWPDJMM62/nl/58RWxyCOR/ea9zmte6FwPrSPUc6Z1/0v77HkBoe
+ LintmAwA=
+X-Developer-Key: i=mbenes@kernel.org; a=openpgp;
+ fpr=91BB0699882EF39D46654BB3FF98A38DA80834DA
 
-Hi, Bibo,
+On Sun, 13 Dec 2026 23:28:05 -0800, Josh Poimboeuf <jpoimboe@kernel.org> wrote:
+> Instead of calling elf_newdata() for each new piece of data with its own
+> separate buffer, keep it all in the same growable buffer so the
+> section's entire data can be accessed if needed.
 
-在 2026/12/22 20:00, Bibo Mao 写道:
-> +static const struct pci_device_id loongson_iommu_pci_tbl[] = {
-> +	{ PCI_DEVICE(0x14, 0x3c0f) },
-> +	{ PCI_DEVICE(0x14, 0x7a1f) },
-> +	{ 0, }
-> +};
-> +MODULE_DEVICE_TABLE(pci, loongson_iommu_pci_tbl);
-A small nit. Perhaps we could use PCI_VENDOR_ID_LOONGSON
-instead of 0x14 here, as in drivers/spi/spi-loongson-pci.c.
+Reviewed-by: Miroslav Benes <mbenes@kernel.org>
 
-Thanks,
-Tao
+-- 
+Miroslav
 
