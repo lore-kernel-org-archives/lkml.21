@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798029536;
-	b=MLWHTYovc1erpswwtZBgBQEddQnb4DlPzFH9qL3hEJo9msHwbzEUnk2ixUIdb3hnEpj9
-	 R07hF2kDjkSq6GnAvHFnwC2S1F2joulPZnUKkYD8BjJQ7uR9vjOAu0mPBvfsm/d3s0N3s
-	 2uyQN9GHTsm3YnHH1uY2faNtJCE3qrSy4zUb0qUECavASE/7+h6RMjU/AMzGjU65TTsqg
-	 km7Sc64UyvgY/y21BOM2hcTQ1Z2iAcccW2dr55iA0+PtGD5gz7IjOPZr8DDKU6fnJ9AXB
-	 Ibg/OvBGcfn2we4DLE0ppwfE/N9tFZd5/gWdEBqvahp9TviHIu9QpwtOMCTslW5E/Cg==
+	t=1798029541;
+	b=tGQ/LpIdTMX1IRaCtt/5kG7Kkj8Jm7Lw33GGxUN6tFcQpn9w+W7T/k7ecabBFXA0E9ZS
+	 ouqhfyuZVX9/tF6wgZQ9MkXzUCXVsOWcpmNqKc/5+vP6Z7SqwVoXXi5rmVP1lKR3tRZbU
+	 ClndHJx0J8yN27WmBdSs82azplvNxMCnpC4yXSSt2KjJ4lYfz9IpHcjKmbrV34jHZPcTn
+	 WG3DZd9LRXxAjyv60rEPz0mlVqu1cy7b6+zUIjkflAHLyfWQud+krR8DJh725JsJY4Zvi
+	 A9aOKKl/QmrmxB5GlrB3Cfgv8zBQLnqU0wInpluDg6RH7XWJ/LebsC/N1BuX+7B83Lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798029536;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798029541;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=yVRCH/5b4PkRDHecfjqRgE/9MW7pXyJ7bN/ulp4F8gM=;
-	b=qkD2XDcAKVCA+M1AwALdm+RTbL0mzL4XhXIWkhVgz5kX+sBNQM5Un668+7Kft1dWz0jG
-	 0q47qu8xwyWyq4pl9cDeBaMxNWFJiWavqf97N7pkDHHlGVtJAVi+hr/cxBzKUn1QJyrtG
-	 SLVDoXr+B/WdC8QtA+yHkuIptcSmbTETfaijXOFkrW3bBkWLHl5egAdq0In0lWUPePExr
-	 Y7G8NJfBIHP61hboGYQCWu/TX5KTQT+b90HMSM3xlYg5EvuDGX677fQ0zj8/jHy8Fn+ib
-	 a35Ek+p3HCTl6hRZtjjxW4WgilgraPwTj6ryOP5eVZ7F4AqS2/sKueh4wTBqIWt7UMA==
+	bh=18n7nz5tl+lMbF4SobXaGlZ8EyT50eT2PT/4VUuO160=;
+	b=v9GVJq6ACDL6Fwbi419c+35EfxQRcSDTK24lqUZAZ4U33jx4CHtn8OhMQDYNBlxNVh9s
+	 0wImjDRoSsLP6C5IpKyX5sesJFGL8OgjssYN58CiZCf+0iYQHzPe4ukNN2RDkU1mmhTXR
+	 IyQ8273mjNn/zHFiAxyRCuPiaeA8J4//yXge16zfd8BUrpEGztN89ZoWF53ParU4DvwPi
+	 O97LGzw4h22G+h40r7TfTn1IEmPSPG91URpf6nfagpzIFfGXk1ZHoK5/V0euDKKqH11Bc
+	 MSTqJ0zyO9ZQ5VS16/+i3vNB+OgVXT8ZqlU/68v/Oe2Z0EpPV62StSJA1xqoBo8RkUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Px2lj0BV;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b="nzJ/haNF";
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FB7F60A2601;
-	Wed, 23 Dec 2026 12:38:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FB7F60A2601
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA51260A6F5F;
+	Wed, 23 Dec 2026 12:39:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA51260A6F5F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Px2lj0BV
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=nzJ/haNF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1798029534;
-	bh=bfyQPc5SDI6J4AnauFhmsTog57mVhjBsBTD4vAbZpFw=;
+	s=mail; t=1798029539;
+	bh=HXoA+wcWLEHemxooZIfUtilc8JK0hPrl5Kd7whaIQG0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=Px2lj0BVxYWhQR/EIweTXOGvPSQXGrz6QNvsfLs8EgACD/15UnpmlLY5kUlgPA9c0
-	 /bDvwMJUv9iIW5xnRSIk0J8Whblk9gR1nTQZMWe2ThtYIqoZJpe5Y54wMDIvgzf+xS
-	 uJYvKMqVUXWLJ1twNTo1/4wFxu0ElZUWoQ5pdosUQ/zlVw8kpgZH1gXjKT+rRbw4+k
-	 ADqTCuwpbNHnUC5xzW0cTwDDBhatVvhfjR6Zeqj/P96O0AR0gaNyZy8tEb6en+9pc0
-	 AgpUEngmPk7mhvNys0UC3PLWjxvziCbxVECTldP9iHCy1VmmzPGPFz+UZIt8Pa6d1V
-	 fmdBsgmDgk0Dg==
+	b=nzJ/haNFsqCCCpD5Gf5oZUJcRAsZrOnadJjYYWWlT5lAOKbfDQWzD8QJL346Oarmy
+	 VoFrQu63Q7rKdZaJ0QqwB+zOKB6dfs2TVgpRW8ugRiB6FxwPyquAvzL7ChJTcHXsnf
+	 miRFxMLVLV3Pg/VR6k+8MmHwGovq/wY7kZekMqGCM5LNQ+rqS56YXT6WWhUkl+aiHP
+	 yOkUn1x2jFBstZNQMlNu4dEXOHHyZ4WlCS/LriyI3td7MumRBLsQKMr8a4wCl6QGx4
+	 b4iakPrBgEenJTJRgsAqqbqimDl/vkcA6hr7ZpY3Zr+ZRcb9ilDq8hOCA/hneffOaS
+	 K0FC5g6EYazzw==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id E8FF117E3CBB;
-	Wed, 23 Dec 2026 13:38:53 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 2440917E3CC9;
+	Wed, 23 Dec 2026 13:38:59 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 23 Dec 2026 14:38:44 +0200
-Subject: [PATCH 16/27] drm/rockchip: dw_hdmi_qp: Wire up FRL operating mode
+Date: Wed, 23 Dec 2026 14:38:51 +0200
+Subject: [PATCH 23/27] drm/tests: edid: Add 4K@60Hz EDID with 48Gbps FRL
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,7 +64,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-hdmi21-frl-v1-16-ec4c74878c2e@collabora.com>
+Message-Id: <20261223-hdmi21-frl-v1-23-ec4c74878c2e@collabora.com>
 References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 In-Reply-To: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 To: Helge Deller <deller@gmx.de>, 
@@ -83,243 +83,182 @@ Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org,
  linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.15.2
 
-Enable HDMI 2.1 FRL mode in the Rockchip platform glue driver for the
-DesignWare HDMI QP controller:
+Add a new test EDID advertising the following capabilities:
 
-- Switch PHY mode selection to use phy_set_mode_ext() with
-  PHY_HDMI_MODE_FRL or PHY_HDMI_MODE_TMDS depending on the active link
-  operation mode, tracked via the frl_enabled flag in the CRTC state.
+Max resolution: 3840x2160@60Hz with RGB, YUV444, YUV422, YUV420
+Max BPC:        16
+Max TMDS rate:  600 MHz
+Max FRL:        48 Gbps (12 Gbps/lane x 4 lanes)
 
-- Drive the frl_enable GPIO and set the HDMI 2.1 mode bit in the
-  relevant GRF SoC control registers to reflect the active link mode.
+This is based on test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz, with the
+HF-VSDB extended to advertise HDMI 2.1 Fixed Rate Link capability.
 
-- Implement .set_frl_rate() to allow the bridge's FLT state machine to
-  reconfigure the PHY to a lower FRL rate during training fallback.
-
-- Provide the FRL rate limits at bind time, capping RK3588 at 10 Gbps
-  per lane due to a known flicker issue at higher rates.
+Its preferred 4K@60Hz mode fits in the TMDS limits at 8 bpc, but needs
+FRL at higher bit depths, which makes it suitable for exercising the
+TMDS to FRL transition.
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c | 101 +++++++++++++++++++++----
- 1 file changed, 86 insertions(+), 15 deletions(-)
+ drivers/gpu/drm/tests/drm_kunit_edid.c | 134 +++++++++++++++++++++++++++++++++
+ drivers/gpu/drm/tests/drm_kunit_edid.h |   1 +
+ 2 files changed, 135 insertions(+)
 
-diff --git a/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c b/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
-index 166cb1b2f845..bee257d89a7a 100644
---- a/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
-+++ b/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
-@@ -1,7 +1,7 @@
- // SPDX-License-Identifier: GPL-2.0-or-later
- /*
-  * Copyright (c) 2021-2022 Rockchip Electronics Co., Ltd.
-- * Copyright (c) 2024 Collabora Ltd.
-+ * Copyright (c) 2024-2026 Collabora Ltd.
-  *
-  * Author: Algea Cao <algea.cao@rock-chips.com>
-  * Author: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-@@ -60,6 +60,7 @@
- #define RK3588_HDMI0_HPD_INT_CLR	BIT(12)
- #define RK3588_HDMI1_HPD_INT_MSK	BIT(15)
- #define RK3588_HDMI1_HPD_INT_CLR	BIT(14)
-+
- #define RK3588_GRF_SOC_CON7		0x031c
- #define RK3588_HPD_HDMI0_IO_EN_MASK	BIT(12)
- #define RK3588_HPD_HDMI1_IO_EN_MASK	BIT(13)
-@@ -68,7 +69,11 @@
- #define RK3588_HDMI0_OHPD_INT		BIT(17)
- #define RK3588_HDMI1_LEVEL_INT		BIT(24)
- #define RK3588_HDMI1_OHPD_INT		BIT(25)
-+
- #define RK3588_GRF_VO1_CON3		0x000c
-+#define RK3588_GRF_VO1_CON4		0x0010
-+#define RK3588_HDMI21_MASK		BIT(0)
-+
- #define RK3588_GRF_VO1_CON6		0x0018
- #define RK3588_COLOR_DEPTH_MASK		GENMASK(7, 4)
- #define RK3588_8BPC			0x0
-@@ -78,6 +83,8 @@
- #define RK3588_SDAIN_MASK		BIT(10)
- #define RK3588_MODE_MASK		BIT(11)
- #define RK3588_I2S_SEL_MASK		BIT(13)
-+
-+#define RK3588_GRF_VO1_CON7		0x001c
- #define RK3588_GRF_VO1_CON9		0x0024
- #define RK3588_HDMI0_GRANT_SEL		BIT(10)
- #define RK3588_HDMI1_GRANT_SEL		BIT(12)
-@@ -152,10 +159,18 @@ dw_hdmi_qp_rockchip_encoder_atomic_enable(struct drm_encoder *encoder,
- {
- 	struct rockchip_hdmi_qp *hdmi = to_rockchip_hdmi_qp(encoder);
- 	struct drm_crtc *crtc = encoder->crtc;
-+	struct drm_connector_state *conn_state;
- 	struct drm_crtc_state *crtc_state;
-+	struct drm_connector *connector;
-+	struct rockchip_crtc_state *rks;
- 
--	/* Unconditionally switch to TMDS as FRL is not yet supported */
--	gpiod_set_value_cansleep(hdmi->frl_enable_gpio, 0);
-+	connector = drm_atomic_get_new_connector_for_encoder(state, encoder);
-+	if (WARN_ON(!connector))
-+		return;
-+
-+	conn_state = drm_atomic_get_new_connector_state(state, connector);
-+	if (WARN_ON(!conn_state))
-+		return;
- 
- 	if (!crtc)
- 		return;
-@@ -164,8 +179,17 @@ dw_hdmi_qp_rockchip_encoder_atomic_enable(struct drm_encoder *encoder,
- 	if (!crtc_state)
- 		return;
- 
-+	rks = to_rockchip_crtc_state(crtc_state);
-+
-+	gpiod_set_value_cansleep(hdmi->frl_enable_gpio, rks->frl_enabled);
-+
- 	if (hdmi->ctrl_ops->enc_init)
--		hdmi->ctrl_ops->enc_init(hdmi, to_rockchip_crtc_state(crtc_state));
-+		hdmi->ctrl_ops->enc_init(hdmi, rks);
-+
-+	dev_dbg(hdmi->dev, "%s port=%d tmds=%llu frl=%ux%u bpc=%u\n",
-+		__func__, hdmi->port_id, conn_state->hdmi.tmds_char_rate,
-+		conn_state->hdmi.frl_rate_per_lane, conn_state->hdmi.frl_lanes,
-+		conn_state->hdmi.output_bpc);
- }
- 
- /**
-@@ -225,6 +249,7 @@ dw_hdmi_qp_rockchip_encoder_atomic_check(struct drm_encoder *encoder,
- 	struct rockchip_crtc_state *s = to_rockchip_crtc_state(crtc_state);
- 	struct rockchip_hdmi_qp *hdmi = to_rockchip_hdmi_qp(encoder);
- 	union phy_configure_opts phy_cfg = {};
-+	enum phy_hdmi_mode mode;
- 	int ingest_fmt;
- 	int ret;
- 
-@@ -256,20 +281,37 @@ dw_hdmi_qp_rockchip_encoder_atomic_check(struct drm_encoder *encoder,
- 		return -EINVAL;
- 	}
- 
--	phy_cfg.hdmi.tmds_char_rate = conn_state->hdmi.tmds_char_rate;
--	phy_cfg.hdmi.bpc = dw_hdmi_qp_rockchip_phy_bpc(s, conn_state);
--
--	ret = phy_configure(hdmi->phy, &phy_cfg);
--	if (!ret) {
--		hdmi->tmds_char_rate = conn_state->hdmi.tmds_char_rate;
--		s->output_type = DRM_MODE_CONNECTOR_HDMIA;
--		s->output_bpc = conn_state->hdmi.output_bpc;
--		s->bus_format = ingest_fmt;
-+	if (conn_state->hdmi.frl_rate_per_lane) {
-+		s->frl_enabled = true;
-+		mode = PHY_HDMI_MODE_FRL;
-+		phy_cfg.hdmi.frl.rate_per_lane = conn_state->hdmi.frl_rate_per_lane;
-+		phy_cfg.hdmi.frl.lanes = conn_state->hdmi.frl_lanes;
- 	} else {
--		dev_err(hdmi->dev, "Failed to configure phy: %d\n", ret);
-+		s->frl_enabled = false;
-+		mode = PHY_HDMI_MODE_TMDS;
-+		phy_cfg.hdmi.tmds_char_rate = conn_state->hdmi.tmds_char_rate;
-+		phy_cfg.hdmi.bpc = dw_hdmi_qp_rockchip_phy_bpc(s, conn_state);
- 	}
- 
--	return ret;
-+	ret = phy_set_mode_ext(hdmi->phy, PHY_MODE_HDMI, mode);
-+	if (ret) {
-+		dev_err(hdmi->dev, "Failed to switch phy mode: %d\n", ret);
-+		return ret;
-+	}
-+
-+	ret = phy_configure(hdmi->phy, &phy_cfg);
-+	if (ret) {
-+		dev_err(hdmi->dev, "Failed to configure phy: %d\n", ret);
-+		return ret;
-+	}
-+
-+	hdmi->tmds_char_rate = conn_state->hdmi.tmds_char_rate;
-+
-+	s->output_type = DRM_MODE_CONNECTOR_HDMIA;
-+	s->output_bpc = conn_state->hdmi.output_bpc;
-+	s->bus_format = ingest_fmt;
-+
-+	return 0;
- }
- 
- static const struct
-@@ -355,12 +397,28 @@ static void dw_hdmi_qp_rk3588_disable_hpd(struct dw_hdmi_qp *dw_hdmi, void *data
- 	cancel_delayed_work(&hdmi->hpd_work);
- }
- 
-+static int dw_hdmi_qp_rk3588_set_frl_rate(struct dw_hdmi_qp *dw_hdmi, void *data,
-+					  u8 rate_per_lane, u8 lanes)
-+{
-+	struct rockchip_hdmi_qp *hdmi = (struct rockchip_hdmi_qp *)data;
-+	union phy_configure_opts phy_cfg = {};
-+
-+	if (!rate_per_lane || !lanes)
-+		return -EINVAL;
-+
-+	phy_cfg.hdmi.frl.rate_per_lane = rate_per_lane;
-+	phy_cfg.hdmi.frl.lanes = lanes;
-+
-+	return phy_configure(hdmi->phy, &phy_cfg);
-+}
-+
- static const struct dw_hdmi_qp_phy_ops rk3588_hdmi_phy_ops = {
- 	.init		= dw_hdmi_qp_rk3588_phy_init,
- 	.disable	= dw_hdmi_qp_rk3588_phy_disable,
- 	.read_hpd	= dw_hdmi_qp_rk3588_read_hpd,
- 	.enable_hpd	= dw_hdmi_qp_rk3588_enable_hpd,
- 	.disable_hpd	= dw_hdmi_qp_rk3588_disable_hpd,
-+	.set_frl_rate	= dw_hdmi_qp_rk3588_set_frl_rate,
+diff --git a/drivers/gpu/drm/tests/drm_kunit_edid.c b/drivers/gpu/drm/tests/drm_kunit_edid.c
+index f2023e05046a..958c5f069a04 100644
+--- a/drivers/gpu/drm/tests/drm_kunit_edid.c
++++ b/drivers/gpu/drm/tests/drm_kunit_edid.c
+@@ -1155,6 +1155,140 @@ const unsigned char test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz[] = {
  };
+ EXPORT_SYMBOL(test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz);
  
- static enum drm_connector_status
-@@ -418,6 +476,7 @@ static const struct dw_hdmi_qp_phy_ops rk3576_hdmi_phy_ops = {
- 	.read_hpd	= dw_hdmi_qp_rk3576_read_hpd,
- 	.enable_hpd	= dw_hdmi_qp_rk3576_enable_hpd,
- 	.disable_hpd	= dw_hdmi_qp_rk3576_disable_hpd,
-+	.set_frl_rate	= dw_hdmi_qp_rk3588_set_frl_rate,
- };
- 
- static void dw_hdmi_qp_rk3588_hpd_work(struct work_struct *work)
-@@ -531,6 +590,9 @@ static void dw_hdmi_qp_rk3576_enc_init(struct rockchip_hdmi_qp *hdmi,
- 	int color = dw_hdmi_qp_rockchip_bus_fmt_to_reg(state->bus_format);
- 	u32 val;
- 
-+	val = FIELD_PREP_WM16(RK3576_HDMI_FRL_MOD, state->frl_enabled);
-+	regmap_write(hdmi->vo_regmap, RK3576_VO0_GRF_SOC_CON1, val);
++/*
++ * Max resolution: 3840x2160@60Hz with RGB, YUV444, YUV422, YUV420
++ * Max BPC:        16 for all modes
++ * Max TMDS rate:  600 MHz
++ * Max FRL:        48 Gbps (12 Gbps/lane x 4 lanes)
++ *
++ * This is based on test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz, with the
++ * HF-VSDB extended to advertise HDMI 2.1 Fixed Rate Link capability.
++ *
++ * edid-decode (hex):
++ *
++ * 00 ff ff ff ff ff ff 00 31 d8 34 00 00 00 00 00
++ * 00 23 01 03 80 a0 5a 78 0f ee 91 a3 54 4c 99 26
++ * 0f 50 54 20 00 00 01 01 01 01 01 01 01 01 01 01
++ * 01 01 01 01 01 01 08 e8 00 30 f2 70 5a 80 b0 58
++ * 8a 00 40 84 63 00 00 1e 00 00 00 fc 00 54 65 73
++ * 74 20 45 44 49 44 0a 20 20 20 00 00 00 fd 00 18
++ * 55 18 8c 3c 00 0a 20 20 20 20 20 20 00 00 00 10
++ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 a9
++ *
++ * 02 03 28 b1 41 61 6c 03 0c 00 10 00 78 44 20 00
++ * 00 01 03 6d d8 5d c4 01 78 80 67 00 00 00 00 00
++ * 00 e2 00 ca e3 0f 01 00 00 00 00 00 00 00 00 00
++ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
++ * 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 b0
++ *
++ * ----------------
++ *
++ * Block 0, Base EDID:
++ *   EDID Structure Version & Revision: 1.3
++ *   Vendor & Product Identification:
++ *     Manufacturer: LNX
++ *     Model: 52
++ *     Made in: 2025
++ *   Basic Display Parameters & Features:
++ *     Digital display
++ *     Maximum image size: 160 cm x 90 cm
++ *     Gamma: 2.20
++ *     RGB color display
++ *     Default (sRGB) color space is primary color space
++ *     First detailed timing is the preferred timing
++ *     Supports GTF timings within operating range
++ *   Color Characteristics:
++ *     Red  : 0.6396, 0.3300
++ *     Green: 0.2998, 0.5996
++ *     Blue : 0.1503, 0.0595
++ *     White: 0.3125, 0.3291
++ *   Established Timings I & II:
++ *     DMT 0x04:   640x480    59.940476 Hz   4:3     31.469 kHz     25.175000 MHz
++ *   Standard Timings: none
++ *   Detailed Timing Descriptors:
++ *     DTD 1:  3840x2160   60.000000 Hz  16:9    135.000 kHz    594.000000 MHz (1600 mm x 900 mm)
++ *                  Hfront  176 Hsync  88 Hback  296 Hpol P
++ *                  Vfront    8 Vsync  10 Vback   72 Vpol P
++ *     Display Product Name: 'Test EDID'
++ *     Display Range Limits:
++ *       Monitor ranges (GTF): 24-85 Hz V, 24-140 kHz H, max dotclock 600 MHz
++ *     Dummy Descriptor:
++ *   Extension blocks: 1
++ * Checksum: 0xa9
++ *
++ * ----------------
++ *
++ * Block 1, CTA-861 Extension Block:
++ *   Revision: 3
++ *   Underscans IT Video Formats by default
++ *   Supports YCbCr 4:4:4
++ *   Supports YCbCr 4:2:2
++ *   Native detailed modes: 1
++ *   Video Data Block:
++ *     VIC  97:  3840x2160   60.000000 Hz  16:9    135.000 kHz    594.000000 MHz
++ *   Vendor-Specific Data Block (HDMI), OUI 00-0C-03:
++ *     Source physical address: 1.0.0.0
++ *     DC_48bit
++ *     DC_36bit
++ *     DC_30bit
++ *     DC_Y444
++ *     Maximum TMDS clock: 340 MHz
++ *     Extended HDMI video details:
++ *   Vendor-Specific Data Block (HDMI Forum), OUI C4-5D-D8:
++ *     Version: 1
++ *     Maximum TMDS Character Rate: 600 MHz
++ *     SCDC Present
++ *     Max Fixed Rate Link: 3 and 6 Gbps per lane on 3 lanes, 6, 8, 10 and 12 Gbps on 4 lanes
++ *     Supports 16-bits/component Deep Color 4:2:0 Pixel Encoding
++ *     Supports 12-bits/component Deep Color 4:2:0 Pixel Encoding
++ *     Supports 10-bits/component Deep Color 4:2:0 Pixel Encoding
++ *     VRRmin: 0 Hz
++ *     VRRmax: 0 Hz
++ *   Video Capability Data Block:
++ *     YCbCr quantization: Selectable (via AVI YQ)
++ *     RGB quantization: Selectable (via AVI Q)
++ *     PT scan behavior: No Data
++ *     IT scan behavior: Always Underscanned
++ *     CE scan behavior: Always Underscanned
++ *   YCbCr 4:2:0 Capability Map Data Block:
++ *     VIC  97:  3840x2160   60.000000 Hz  16:9    135.000 kHz    594.000000 MHz
++ * Checksum: 0xb0  Unused space in Extension Block: 87 bytes
++ *
++ * ----------------
++ *
++ * edid-decode 1.33.0
++ *
++ * EDID conformity: PASS
++ */
++const unsigned char test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz_frl_48gbps[] = {
++	0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x00, 0x31, 0xd8, 0x34, 0x00,
++	0x00, 0x00, 0x00, 0x00, 0x00, 0x23, 0x01, 0x03, 0x80, 0xa0, 0x5a, 0x78,
++	0x0f, 0xee, 0x91, 0xa3, 0x54, 0x4c, 0x99, 0x26, 0x0f, 0x50, 0x54, 0x20,
++	0x00, 0x00, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01,
++	0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x08, 0xe8, 0x00, 0x30, 0xf2, 0x70,
++	0x5a, 0x80, 0xb0, 0x58, 0x8a, 0x00, 0x40, 0x84, 0x63, 0x00, 0x00, 0x1e,
++	0x00, 0x00, 0x00, 0xfc, 0x00, 0x54, 0x65, 0x73, 0x74, 0x20, 0x45, 0x44,
++	0x49, 0x44, 0x0a, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00, 0xfd, 0x00, 0x18,
++	0x55, 0x18, 0x8c, 0x3c, 0x00, 0x0a, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
++	0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0xa9, 0x02, 0x03, 0x28, 0xb1,
++	0x41, 0x61, 0x6c, 0x03, 0x0c, 0x00, 0x10, 0x00, 0x78, 0x44, 0x20, 0x00,
++	0x00, 0x01, 0x03, 0x6d, 0xd8, 0x5d, 0xc4, 0x01, 0x78, 0x80, 0x67, 0x00,
++	0x00, 0x00, 0x00, 0x00, 0x00, 0xe2, 0x00, 0xca, 0xe3, 0x0f, 0x01, 0x00,
++	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++	0x00, 0x00, 0x00, 0xb0
++};
++EXPORT_SYMBOL(test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz_frl_48gbps);
 +
- 	if (state->output_bpc == 10)
- 		val = FIELD_PREP_WM16(RK3576_COLOR_DEPTH_MASK, RK3576_10BPC);
- 	else
-@@ -548,6 +610,11 @@ static void dw_hdmi_qp_rk3588_enc_init(struct rockchip_hdmi_qp *hdmi,
- 	int color = dw_hdmi_qp_rockchip_bus_fmt_to_reg(state->bus_format);
- 	u32 val;
+ MODULE_AUTHOR("Maxime Ripard <mripard@kernel.org>");
+ MODULE_DESCRIPTION("EDID Definitions for KUnit tests");
+ MODULE_LICENSE("GPL");
+diff --git a/drivers/gpu/drm/tests/drm_kunit_edid.h b/drivers/gpu/drm/tests/drm_kunit_edid.h
+index fb5b0295e35e..5c3f2f0b9c82 100644
+--- a/drivers/gpu/drm/tests/drm_kunit_edid.h
++++ b/drivers/gpu/drm/tests/drm_kunit_edid.h
+@@ -13,5 +13,6 @@ extern const unsigned char test_edid_hdmi_1080p_rgb_yuv_dc_max_340mhz[256];
+ extern const unsigned char test_edid_hdmi_1080p_rgb_yuv_4k_yuv420_dc_max_200mhz[256];
+ extern const unsigned char test_edid_hdmi_4k_rgb_yuv420_dc_max_340mhz[256];
+ extern const unsigned char test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz[256];
++extern const unsigned char test_edid_hdmi_4k_rgb_yuv420_dc_max_600mhz_frl_48gbps[256];
  
-+	val = FIELD_PREP_WM16(RK3588_HDMI21_MASK, state->frl_enabled);
-+	regmap_write(hdmi->vo_regmap,
-+		     hdmi->port_id ? RK3588_GRF_VO1_CON7 : RK3588_GRF_VO1_CON4,
-+		     val);
-+
- 	if (state->output_bpc == 10)
- 		val = FIELD_PREP_WM16(RK3588_COLOR_DEPTH_MASK, RK3588_10BPC);
- 	else
-@@ -580,6 +647,8 @@ struct rockchip_hdmi_qp_cfg {
- 	unsigned int port_ids[MAX_HDMI_PORT_NUM];
- 	const struct rockchip_hdmi_qp_ctrl_ops *ctrl_ops;
- 	const struct dw_hdmi_qp_phy_ops *phy_ops;
-+	u8 max_frl_rate_per_lane;
-+	u8 max_frl_lanes;
- };
- 
- static const struct rockchip_hdmi_qp_cfg rk3576_hdmi_cfg = {
-@@ -665,6 +734,8 @@ static int dw_hdmi_qp_rockchip_bind(struct device *dev, struct device *master,
- 	plat_data.phy_ops = cfg->phy_ops;
- 	plat_data.phy_data = hdmi;
- 	plat_data.max_bpc = 10;
-+	plat_data.max_frl_rate_per_lane = cfg->max_frl_rate_per_lane;
-+	plat_data.max_frl_lanes = cfg->max_frl_lanes;
- 
- 	plat_data.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444) |
- 				      BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR444) |
+ #endif // DRM_KUNIT_EDID_H_
 
 -- 
 2.56.0
