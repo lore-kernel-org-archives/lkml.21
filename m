@@ -1,64 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798068457;
-	b=bteRTHnsh8kuJyoq+WNcAHz+CVLDpxy30wDIB4kvvHkIs9vnH4zQHlre12EM3i0Ktwhb
-	 coh9ZDc5n+PTM0VfErepF2MSesiLLnt8Ia1bExjx3ptatLemy5HoRczk1T62Pkhh9bXzR
-	 EZm+PAQvLVQ0bwHVNmqvfshvSvz2RItEpvNdaIPxVcooU8icvw4rNfeJCTILpHf9xd7Sg
-	 zyxIRHX7mufuoUdTbmKeYXkzjbkVFYZUWvQ3BT3rcuK383Jd64sqZmeFSKRRNu1s4QrFS
-	 P+LVoVWWCl2G+b+AjtuJhAeFSpFyOj73T5vU2uKrdLZ1FTWZV8Lu35GOAW+hm/UccLw==
+	t=1798068524;
+	b=dWF+fDDlZw86yvGfUIZS6MqqeXrDtG4UdOTHeRC13IVJI5kdCcuqEIwMKZNfhFdQ3S0O
+	 TsQ2ZhLdjARs4l6PoRcNppJzCscSAhLNWAGd+QoP5vvkgiyuN9il5SSEL5ya2KRaCXrRS
+	 PvfrKPVrY877Eh+MsZ43fYXzFar+65+j2GffpAm6UCTkrmSZrv/GDNOUIEk89MWIewigs
+	 8iIECwjKbk4qDFYdAEOC1zngzl1m2GuZrAaN3F19UKnDnZcNuQf0Svy3wRHUMQ5RSaOvQ
+	 WNB4NkW5Y8EUJsJwFG12qqTEDzGSS/FEDaUIodI1lUPCs7Ox8DGHpEC4RZjpiqzYfRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798068457;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=7qTu7JzYYiCFYtI5ZMLqBQG9zqUKCwsKvJP0KzyGnDI=;
-	b=Cn95zfX1hiptzyhzuOXh08YzwW6gIbu57MpT2/+kG785mfWVpYVacp6UK8oC7o8NvcNc
-	 OaRc7k3sYLK1LuJs6k+UPGsJnG5RP9ppgsBbNI4SgfkxRVYWTEDMt8EcD1NfcasNMUtwg
-	 Bb8EQxo/+EyguCNhzIiUxr/lgdIoGEh7OcuKfX3mcjKwFpml7SpbHPrWhZ7vL503Bgw3q
-	 UYoQeUyw3zklqNdLnD9PJPsBzbQmxSYCq8IQBb6uazPkfCgx6r7M/7+bEcAJHGTQC4TKH
-	 Ru+UYQPWsJpENHS8gv9RHHF8gnUFRj9kZSufrlZ04SFAue+GKd/04I+jg6G5tPW5iHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798068524;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=/UZmzZtU0750FAdaGbZXTqSiDxGi2T69gEFQuuk1cBo=;
+	b=ImEvRmXq3SBNmrXrJ/vObHa0Of8etgxZZ1D4uL14v8wpwUX5ggt+siRR5VTeVjxsnQs7
+	 MZLIYLhjJ7QfiEXWoxXZ8cBuxdFeVyDOVrp1XJ41H+sDn7IMzzYtSCDzekC7n8OqOTGlz
+	 rPCe1PjsEhto+ZUmPWBuGiOpUQK/Hz2VLuzGeOXfB5SAXZl6pcQz1ApS8Vx3bXeV/fbTF
+	 PfFTfb2hJzVqb47dx+/+qe9T2AMmY5ik6DUXzcqCwprC73ld1JUlGgrZKu1PM9d5hwQT0
+	 ChzC9oqNiebOFEG20jU0t3gR60d/IyYq6EGdKSg1mf1NxVItwY3viRL2hkDDhBtbHPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f9cm/bzH";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WtnT+B8x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A55C8606A339;
-	Wed, 23 Dec 2026 23:27:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A8C1606A31A;
+	Wed, 23 Dec 2026 23:28:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f9cm/bzH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BB0F1F000DA;
-	Wed, 23 Dec 2026 23:27:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WtnT+B8x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E47781F000D9;
+	Wed, 23 Dec 2026 23:28:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798068457;
-	bh=7qTu7JzYYiCFYtI5ZMLqBQG9zqUKCwsKvJP0KzyGnDI=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=f9cm/bzHAObhkryOzzbIGTf7oT1OOaxieOTeyRL4bzkDr5uHCLL+zWEHxv8b+CC0V
-	 Orbd8vt9cQuWeCG0Ow9MW9Uf4znWZLUSat4mQgJSJBV0j0r7yJzXeVHzga9ThQUFWB
-	 zTrNs4Nc8ssK7RMVpIWyhhAOptWn5kXsmVb7lliEMcwcZD0VtmHa5EkvPjW88D9pli
-	 JgQ8kREvYYLl3R9CSBTQpJUzKe9jKrFXgzzznpxs0xRs1I9R30x0WONTTA7stty/4Q
-	 K/p9JdjeIbAjxhS1RBlfhtG7lbdPZIDu2pE0gJLDaSLNHRbH/ItvIdY57DYyMnN2vA
-	 Hb+a78M0RAwjg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FAD93808236;
-	Wed, 23 Dec 2026 23:27:37 +0000 (UTC)
-Subject: Re: [GIT PULL] rpmsg updates for v7.5
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <20261223162855.42851-1-andersson@kernel.org>
-References: <20261223162855.42851-1-andersson@kernel.org>
-X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
-X-PR-Tracked-Message-Id: <20261223162855.42851-1-andersson@kernel.org>
-X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/remoteproc/linux.git rpmsg-v7.5
-X-PR-Tracked-Commit-Id: e4a3ce840f78363d281bf1ff4da1961b63b58bd1
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: ad76644d3cad2f3a82ad83309a77020d96e71e14
-Message-Id: <179806845611.2030591.9084745119298518706.pr-tracker-bot@kernel.org>
-Date: Wed, 23 Dec 2026 23:27:36 +0000
-To: Bjorn Andersson <andersson@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-remoteproc@vger.kernel.org, linux-kernel@vger.kernel.org, Brian Masney <bmasney@redhat.com>, Chrispine Tinega <dev@chrispinetinega.com>, Francesco Valla <francesco@valla.it>, Lianjie Wang <karin0.zst@gmail.com>, Lianjie Wang <lian@is.s.u-tokyo.ac.jp>, Yu Zhang <yuz08559@gmail.com>
+	s=k20260515; t=1798068524;
+	bh=/UZmzZtU0750FAdaGbZXTqSiDxGi2T69gEFQuuk1cBo=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=WtnT+B8xiXxdzSh4hnu2THzksQ9+5AvipzFsCI8byKsXiNiAg020Dwr/WhBHRsYnl
+	 Rc8PGEJKL+vQlteKobBx1PqMYuCk5WqH0SNRf28RjS0jS3V/u7dQDvUhENP/uNDAkE
+	 CRMfduggMm4sQm630HTBWM4MR84popr/m6g5/Lk20ZZRM+tMlOU7B7j80Rovxqop8o
+	 Kv+ncYhtL1userlF5VUqJP7R0xXA/aa+v8rl9C3Wy5ndnfuFzGNBkh2Vh8QTH0zc+c
+	 8jEGmHA+Zb/oyP7w/KbxRq6DuDBVgyXaDFyRHeUuEulZR7t0FfIwNxbGRno2sYisSR
+	 l/xEkeKSDTm0Q==
+Date: Wed, 23 Dec 2026 15:28:43 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Javen <javen_xu@realsil.com.cn>
+Cc: "andrew@lunn.ch" <andrew@lunn.ch>, "hkallweit1@gmail.com"
+ <hkallweit1@gmail.com>, "linux@armlinux.org.uk" <linux@armlinux.org.uk>,
+ "davem@davemloft.net" <davem@davemloft.net>, "edumazet@google.com"
+ <edumazet@google.com>, "pabeni@redhat.com" <pabeni@redhat.com>,
+ "nb@tipi-net.de" <nb@tipi-net.de>, "maxime.chevallier@bootlin.com"
+ <maxime.chevallier@bootlin.com>, "netdev@vger.kernel.org"
+ <netdev@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+ <linux-kernel@vger.kernel.org>, "daniel@makrotopia.org"
+ <daniel@makrotopia.org>, "vladimir.oltean@nxp.com"
+ <vladimir.oltean@nxp.com>
+Subject: Re: [PATCH net-next v8 1/4] net: ethtool: tsconfig: allow selecting
+ a provider
+Message-ID: <20261223152843.68c66669@kernel.org>
+In-Reply-To: <15b6faa82d134906b2ff17dfbd668c26@realsil.com.cn>
+References: <20261214064136.617-1-javen_xu@realsil.com.cn>
+	<20261214064136.617-2-javen_xu@realsil.com.cn>
+	<20261219131934.7a36dbf3@kernel.org>
+	<b72f392c972347e8a60937794e27545c@realsil.com.cn>
+	<20261222120511.59be4527@kernel.org>
+	<15b6faa82d134906b2ff17dfbd668c26@realsil.com.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,16 +71,44 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-The pull request you sent on Wed, 23 Dec 2026 10:28:55 -0600:
+On Wed, 23 Dec 2026 02:53:27 +0000 Javen wrote:
+> diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
+> index b39e945..f8ecb67 100644
+> --- a/drivers/net/phy/phy_device.c
+> +++ b/drivers/net/phy/phy_device.c
+> @@ -1973,6 +1973,8 @@ int phy_attach_direct(struct net_device *dev, struct phy_device *phydev,
+>  	if (dev) {
+>  		phydev->attached_dev = dev;
+>  		dev->phydev = phydev;
+> +		phydev->mac_no_hwtstamp = dev->netdev_ops &&
+> +					  !dev->netdev_ops->ndo_hwtstamp_set;
+>  
+>  		if (phydev->sfp_bus_attached)
+>  			dev->sfp_bus = phydev->sfp_bus;
+> diff --git a/include/linux/phy.h b/include/linux/phy.h
+> index 21afc20..6ca8a4d 100644
+> --- a/include/linux/phy.h
+> +++ b/include/linux/phy.h
+> @@ -655,6 +655,7 @@ struct phy_oatc14_sqi_capability {
+>   *             requiring a rerun of the interrupt handler after resume
+>   * @default_timestamp: Flag indicating whether we are using the phy
+>   *		       timestamp as the default one
+> + * @mac_no_hwtstamp: The attached MAC has no hardware time stamping
+>   * @interface: enum phy_interface_t value
+>   * @possible_interfaces: bitmap if interface modes that the attached PHY
+>   *			 will switch between depending on media speed.
+> @@ -730,6 +731,7 @@ struct phy_device {
+>  	unsigned irq_rerun:1;
+>  
+>  	unsigned default_timestamp:1;
+> +	unsigned mac_no_hwtstamp:1;
 
-> https://git.kernel.org/pub/scm/linux/kernel/git/remoteproc/linux.git rpmsg-v7.5
+I'm very far from being a PHY expert but why do we need this state?
+Can't we evaluate the condition that attach uses every time we need
+to know?
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/ad76644d3cad2f3a82ad83309a77020d96e71e14
-
-Thank you!
-
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+But in broad strokes - yes that's what I meant
