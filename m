@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798006974;
-	b=tMLraQolBVx1hmWc55B5M+WMgv6ToGj1kgFAugekdi+eEr6IzwIq3I8UjnjbIeYSGKH2
-	 5u972L4hLHmNUDPJPw0/FUuxu6HgFXBBdsz8wIA3oVe7hlaNwW4tzCSNTXylnd4xhwiih
-	 vgD+2PuosQjNrxlkXWKWvP1aRS3BRnwqDtgHNvaZwMPRx48ZfTSyTLvXmUR4FcLMnIcpI
-	 2X1EcBDWLUGugwtLKH9NHHA7hbTjTD/oirhIorc3nPbvCER5aMLSG1tmbKcCGm2ck8nDx
-	 ONpJdgoH0Z3230TyBhYKJeWdpII6RGBjXCEKMIeCutCqvCWpDYd2g/3oIewySiNqtGQ==
+	t=1798007032;
+	b=RXmpjEiFRgR4Q/NwWJunPYGvSlHAneGp9fSUPOXw57wMfC8z7AEaIpM/eoJKSys8gWWs
+	 BeKgckKF0xYEuhikj8R+nAYm8/Qp2W762/y1sMmYPoSYUkn//eowoIRkdGKbbbUU3D2c4
+	 R0aiV6mt7UcMOH00fnDrEggCoeC4jkFjB2MKEGoLIkwiWBBjtFNGQVp6zY3TOprNV6Q8q
+	 cDCB+UmZNASQEaEshxCxe6oFVLGiOWSx8v4AXgCgQUTt1h7s1Y+jFHv2uDF/secTeqBVb
+	 t2p9KBDTOMzGbxIu0ypXafhiu6ZafbXu9fdiCzulMoyOcXyr6H6EFXVns9jTBvWlMTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798006974;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798007032;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=/Ndf29FHPYCB2saBmqIaQTcKzxNOCCFvDUa5ulNoKcs=;
-	b=gj3qUq1w2sOEku8IwuPdLYZ7VZz5aAmqaZioO0vcUra36lTo7dPqD8BZYCJS5zlrVRWT
-	 RZlVsO8k+gZQOFkevSIsH46gkKyLmzxRyILkV6ZTFvYPBs+4cl9HZpXqdpiQCgtXdoYL0
-	 nR1VRS7HGtMj9DZ8AjySzbWxkaUL42aHDT0x2rS439EkjPuskHZyPVF1xi9ymUn324fV7
-	 +wq1x/7t9yew95zyN/epQHrpJ1hA3zbE+6j1gumG7H9VRV/yKQ6439oBPkkcak+Z+zyzL
-	 gt4bWpHlDqapG1P14LPy3iNP0FBVvrYp81HuXwlwy3686ELQDDHVx/Erh2VMGTaLBZw==
+	bh=Gm/qCucEYVCbOdG0nJ1evhuf9cY2M6f/po+lzYqctCM=;
+	b=3e2cOXKiA/QRrhNw+MFg4mt4RbKT/lTu+oXM5szsTE7EF+Ccg/LTj04wnwZzcWaUCQKD
+	 M6dLDH3mTnc5EpOekiFdL5/e5nL05tIERLnqkSw4efIx0Pk2/vT62j/UcvCijwv6VTaSE
+	 J6mtBxFD6MMTFpf0ReDgKk8FxGS44AtZNVuMQPi+s6vDJf1jqS+sd1Ol6pDlcArnq+JiB
+	 SyWFUHe0XYgorjmwsDODdspKcbdq+LbxE8Z9BG82GCXp6oQjJEH+SQFMzTKfuyLQAtVA9
+	 VXPVvo59hdtFUIeA/hGlGE8b2HzZTUCYxl3TE95VcXILOn6p6NZ0xAbOIgzUQ71Ia4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M7vtkoua;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TToliQr6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23565606A31A;
-	Wed, 23 Dec 2026 06:22:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB68E606A31A;
+	Wed, 23 Dec 2026 06:23:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M7vtkoua
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D06161F000D9;
-	Wed, 23 Dec 2026 06:22:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TToliQr6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE5771F000D9;
+	Wed, 23 Dec 2026 06:23:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798006973;
-	bh=/Ndf29FHPYCB2saBmqIaQTcKzxNOCCFvDUa5ulNoKcs=;
+	s=k20260515; t=1798007032;
+	bh=Gm/qCucEYVCbOdG0nJ1evhuf9cY2M6f/po+lzYqctCM=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=M7vtkoua3n6/JDeaWdC4LWRWravJsD4qNmJar+/HkHcafEI5JtHZ7zNgJBQFdrY40
-	 RO+JrwFyvKiHJo7/nvo2eHiqkkOMz+CktTJfMfAB0bO1aP9gJa6EXiY4zgDYKtDC8i
-	 EHBBUeuTSWPL7nXVdZPBwUILcz2A2xQLuhZ7Rp3LeDbGqDbYRUsA7ik1m9l2SZreN8
-	 ZfAEufzlECCy8Ml36SHQfRGILspxauaRQRndDrllr1LChI88/H3WqYk/3CoEtBi9QA
-	 4oBUPJDJYyQm+XlPF2K8UXXQXULozGVQdXqnf+zuSFpihqeC4fG95JHK3SOR6DE0La
-	 cNik390ZV405w==
-Message-ID: <8bec511f-0752-4a68-957f-c33081f9cb3b@kernel.org>
-Date: Wed, 23 Dec 2026 07:22:44 +0100
+	b=TToliQr64KPoaK40RQA7pCxhhI7gOQEeq5V+rUmTwEyEyWv5dK17uY1io2IlGR7tU
+	 8JIQZ2x1Y7b0MTKdMJH+Fq5LKdz1wo3WQ7NlJEogg5+c9Op7sK/ouMfME9wUDgWqZF
+	 b9A4G7UqHVkaUby3KriYxld1dNttFOlIV1uYo18eF3//LETUibxZ69h1LbmW0ICoex
+	 CSkuqgnOrVJOmCN28Tq2SKIPPxOn5D+4+cY1ET731oC93mz2oz0u+IoNR486xa2/nf
+	 XU7gKX6j9J62mJW2FWndly6LpmimTI9GiQXo28oGP5IwCtCXzoLyGZcIXOhente6NV
+	 jnu1FCjACs3SQ==
+Message-ID: <25469452-a77f-4850-88c5-abecd0aa8ca1@kernel.org>
+Date: Wed, 23 Dec 2026 07:23:45 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,24 +52,15 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/1] mm/vmstat: decay pcp->high of isolated CPUs from
- vmstat_shepherd
-To: "Ionut Nechita (Wind River)" <ionut.nechita@windriver.com>,
- Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org
-Cc: Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Johannes Weiner <hannes@cmpxchg.org>, Suren Baghdasaryan
- <surenb@google.com>, Brendan Jackman <brendan.jackman@linux.dev>,
- Zi Yan <ziy@nvidia.com>, Harry Yoo <harry@kernel.org>,
- "Liam R . Howlett" <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>,
- Huang Ying <ying.huang@linux.alibaba.com>,
- Marcelo Tosatti <mtosatti@redhat.com>,
- Frederic Weisbecker <frederic@kernel.org>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
- linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
- ionut_n2001@yahoo.com, sunlightlinux@gmail.com
-References: <20261222170112.32786-1-ionut.nechita@windriver.com>
- <20261222170112.32786-2-ionut.nechita@windriver.com>
+Subject: Re: [PATCH 0/2] hugetlb: fix UFFDIO_COPY vs mmap() reservation race
+To: tom <tom.fw8687@gmail.com>, Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@suse.de>, Andrew Morton <akpm@linux-foundation.org>
+Cc: "Liam R . Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, Shuah Khan <shuah@kernel.org>,
+ Andy Whitcroft <apw@shadowen.org>, linux-mm@kvack.org,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261222143648.13115-1-tom.fw8687@gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -116,75 +107,25 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261222170112.32786-2-ionut.nechita@windriver.com>
+In-Reply-To: <20261222143648.13115-1-tom.fw8687@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/22/26 18:01, Ionut Nechita (Wind River) wrote:
-> From: Ionut Nechita <ionut.nechita@windriver.com>
+On 12/22/26 15:36, tom wrote:
+> This series fixes a reservation loss bug in hugetlb when a failing
+> UFFDIO_COPY into a shared VM_NORESERVE mapping races with a concurrent
+> mmap(MAP_SHARED) on the same file, and adds a selftest reproducer.
 > 
-> Since commit be5e015d107d ("vmstat: skip periodic vmstat update for
-> isolated CPUs"), vmstat_shepherd() never queues vmstat_update() on CPUs
-> for which cpu_is_isolated() is true, and quiet_vmstat() only folds the
-> counters with refresh_cpu_vm_stats(false). In current mainline these
-> are the CPUs isolated from the scheduler domains (isolcpus=domain or an
-> isolated cpuset partition); in older kernels such as 6.12 and 6.18,
-> cpu_is_isolated() also covers nohz_full CPUs (HK_TYPE_TICK).
+> Patch 1 skips the initial real folio allocation for shared VM_NORESERVE
+> mappings on the UFFDIO_COPY missing-page path so resv_map is not mutated
+> and later rolled back under fault/inode locks. Patch 2 adds
+> hugetlb_uffd_resv_race under selftests/mm.
 > 
-> Commit 51a755c56dc0 ("mm: tune PCP high automatically") later made
-> pcp->high grow on demand, up to roughly 1/8 of the zone's managed
-> memory spread over the node's CPUs, and relies on decay_pcp_high(),
-> called from refresh_cpu_vm_stats(true), to shrink it again and to give
-> back the pages cached above it. That path never runs on isolated CPUs.
-> 
-> As a result, once a workload on an isolated CPU has allocated and freed
-> enough to push pcp->high up, both pcp->high and the pages on the pcp
-> lists stay there for good, even after the workload is gone. Those pages
-> are neither counted in MemFree/MemAvailable nor attributed in
-> /proc/allocinfo, so the memory looks lost. Lowering
-> vm.percpu_pagelist_high_fraction at run time does not give them back
-> either: the new limit is only applied when the isolated CPU itself
-> frees a page.
-> 
-> On a single-node, 64-CPU Sapphire Rapids system (256 GB) running a
-> 6.18-rt kernel with the workload CPUs isolated (isolcpus=domain,nohz,
-> nohz_full=1-31,33-63) and a containerized telco workload, about 28 GiB
-> ended up on the pcp lists of the isolated CPUs (pcp->count close to
-> pcp->high_max on most of them) after 8 days of uptime. Only
-> drain_all_pages() gave the memory back (MemFree went from 126.5 to
-> 154.5 GiB).
-> 
-> Do the decay remotely: for isolated CPUs, let vmstat_shepherd(), which
-> runs on a housekeeping CPU, call decay_pcp_high() on their pagesets.
-> decay_pcp_high() now takes pcp->lock while it adjusts pcp->high, as the
-> pageset may belong to a remote CPU, and evaluates the excess to drain
-> again under the lock before each batch: the remote CPU may allocate from
-> or drain its lists while the lock is dropped between batches, and
-> draining the amount computed before would take its lists below
-> pcp->high. Remote pcp access under pcp->lock is already done by
-> drain_pages_zone(). No IPI is sent, and an allocation on the isolated
-> CPU that races with the decay does not spin on pcp->lock: it falls back
-> to zone->lock through pcp_spin_trylock().
-> 
-> To keep the interference on isolated CPUs minimal, the remote pcp->lock
-> is only taken when pcp->high is above high_min or pcp->count is above
-> pcp->high, which is only the case after auto-tuning raised pcp->high or
-> after the sysctl lowered it.
-> 
-> With this change, pcp->high of an isolated CPU is lowered at the same
-> rate as on a housekeeping CPU: by 1/8 per vmstat_shepherd() run, and by
-> at most batch << CONFIG_PCP_BATCH_SCALE_MAX pages per run. On an AMD
-> EPYC 9745 (128 CPUs, 8 nodes, 6.18-rt, 112 isolated CPUs), after an 8G
-> allocation burst on an isolated CPU its pcp lists went from 62475 pages
-> back to high_min (643) in 50 seconds; without the change they still
-> held 64446 pages 300 seconds later.
-> 
-> Fixes: 51a755c56dc0 ("mm: tune PCP high automatically")
-> Signed-off-by: Ionut Nechita <ionut.nechita@windriver.com>
+> Tested on aarch64 with 2 free hugepages over 200000 iterations.
 
 Hi,
 
-please follow up after the holiday season:
+please note that anything non-urgent during the holiday season will be ignored:
 
 https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
 
