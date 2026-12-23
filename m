@@ -1,59 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.202
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798051603;
-	b=Uy/DC0puSYRbPdJPDPOhD1UxrzFIlAw3ABguYZ4QDmQaHXERObpbv4N0UYg18JPhhWpA
-	 u5l+UvL1sEwxH9dgD7ahi+3CcPNnK74Ntr3P4c+H0sw2odct5Xo4AGOOrNj1lr3J+5bvZ
-	 ActFBQj2XBeUHWVBbxDWS2WGJOcEzDxHu3qM2xx5+Bh4SOyPPAKoG1w7znZMlyGaL7vy7
-	 Ow4NbeHx2n5GDszz4orVF3jAryMJ4VkrcVlGz8mRyoquI62/SSwkfJQAkUgE4lleV1Jc9
-	 g68OomHkcpg93RiPj9IA6MVjxeYj8HlHSM3YTDveMMkoXDgd4ZHE1jEoZxDnelmCkYw==
+	t=1798051906;
+	b=kdYghUzm6k3/n20beMuI5DI+ykLNELSIzD/vtjpBPftNDBwIoDRA6rhSHx5jaeRFaVTW
+	 WY966K+g/Ym1KnyfoT8CWx1oqfRdabDVBKPXGvDIdLMEoyMWvdw4ReaA6ZkMpo59rMxIu
+	 dAh573sRce6eVfRNKWbECKOihQq4IyCUOXorVNHwgquHtQUYHtBqPs6BIp4AlNn8tbjrM
+	 wse52D8suhgyrsaJwhUOYbpjR9f4nwblDL+6/1Vx+WAu7KSObTGo8fPBPijvw+kWzResi
+	 pSEXjgdjx1WleSjobZduR3Da2NaMVRKPeXAXdPaTqegpUFcYncJK9EaRU2sg7F1dtNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798051603;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=GXVAOYoXPDVU3iaO+phzxpLFYTkWxQY9GEHT+4nLy5w=;
-	b=Yq53kLbqboKNIX8Fy44gaqNoxDVkc6c46Ww2dYNT0P4MVpExli7xyzMbROG5t+jWbQSW
-	 qKrywBPBEnRrOEIm2rWtBwr8wl7OxG70Xp/N0YCLUT4LHbay7yqaPpJKh/NWNxOMVY5gu
-	 /DiOBiOwYRK3tQviCcIGOFlGVcpS74fxQ0E9ZntbCnZkb6yxq+w3mykNkQND5aOTDteUf
-	 glbB/VwApKWXKm2aRLHfp4b1rZoBA59FEMrB6qREp0f3nAs1vNZrEaWKkGg2FpPTMkR06
-	 XF7BDN8gEaiJRO4MHqHGHGDkl6Ntzl5qUx9jHQIT21Wnj7DFF6+swd/6XQjLchpExeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798051906;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=jraOOdmAiOsQpy1Fxwa473WemrT9KoDo2w2MkYfGDNk=;
+	b=DN+MGTvoP+0hZmc9YrQeq5xi4lnr9YcxFfv0k8gR4yn2QpgueomrTVMI32ReiYygWYcd
+	 BnLcXt+yPu+CPfLapCHd7L51hZb408CSK9jnbCpGju/jwDkC+FcYDETagxlQza8WWqAnf
+	 2k4QCIEbUlsoIs6cRCFTmzwnyYfhGBhfNZ2cZVvuuXre31LQUpaFStAnHtG1enq3plZQJ
+	 BGKDq5cDXjDzyw3vuJpA/NZzbr5uQ9GIY1ww57G5CYbYHXo+RAbRYQgoYTxnrGtj/Gv8e
+	 +/f8Kbhw5hKTAtukF3hmBd0NLaQIU58R+U759SHcomFhBDLV2+sCbimPyvHEwj6sV7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4msGbsD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.202
+Received: from mail-oi2-f10.google.com (mail-oi2-f10.google.com [74.125.231.202])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 635BC606A31A;
-	Wed, 23 Dec 2026 18:46:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4msGbsD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AB701F000D9;
-	Wed, 23 Dec 2026 18:46:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798051603;
-	bh=GXVAOYoXPDVU3iaO+phzxpLFYTkWxQY9GEHT+4nLy5w=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=W4msGbsDRitFUUmQjqPdwBzvrcelRXhblyLAQhIk7g+lPhNimC4pwDeDfuEasnqgx
-	 WMq83leadPlBzlSKkh8hVQteWie+SNfqSe8zRzKDCq9eXAPIeaohp8alSzW4H1PlWP
-	 7/Si/WReF4EAxG2XG/58B4bXmBqPTgBUE2dTaxbG7RKD0JOFf9BKwm/N0FZuW3XKyK
-	 1Kmm+AxA0Oyle4WN9jGwlL9wtrFEXjMZ7e8+xLZO7UPe/K0XnOEd5vJXyRZ8oOE/+h
-	 Nnq/Mh8ioZ9jp0BDCgD/e2pKWlfvQe0N+roek9nhEX0ne96pZegnTjbqGpdXkZW5yu
-	 5lHKUeIojnAxg==
-Subject: Re: [PATCH] net: stmmac: fix TX ring use-after-free during XDP reload
-From: netdev-bot+sashiko@kernel.org
-To: wen.yang@linux.dev
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- boon.leong.ong@intel.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Wed, 23 Dec 2026 18:46:41 +0000
-Message-ID: <179805160193.179043.2164931129194150252@kernel.org>
-In-Reply-To: <20261220194515.141565-1-wen.yang@linux.dev>
-References: <20261220194515.141565-1-wen.yang@linux.dev>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A450606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 18:51:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A450606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f10.google.com with SMTP id 5614622812f47-5803be34d75so757045b6e.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 10:51:46 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798051905; x=1798656705;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jraOOdmAiOsQpy1Fxwa473WemrT9KoDo2w2MkYfGDNk=;
+        b=rGqxZeW8aE7h7iXgR653IxfSOC1mSSjwh+GQ7sRIJ0W6iFw1cQ3ypWdwhKe2IrWY6N
+         hduT+siiatvqnxsenIqQvrA2xcllow8+OTtubCMKOFLaqBlULMlR+7Z1X16gvrNoz8sV
+         c6nYqMJOPz4aj2LXaP36npkc9zH/Fnb6ahhkCnL0ZPFSOS2nnR8vUMdR5rpR5BYjxT7X
+         zlGmpDQLmcJV4ZM4rfDTTEsV5cH+D+gN2d20l5cTNQraDss9XpBmTlccoxliDpR6I1Wg
+         bALMuUUEecJnVMRmzzs/iUL9e5pfwWElImuHcu5XPa7IfbWKI0cpT9xn2V295QigSAFx
+         LH1Q==
+X-Forwarded-Encrypted: i=1; AL+hErGjvFcX8BxXmWOoMT5nYpChPoOd7LmMOcGVFwQiUoacKaAC0xBMqtGI+RBxjYGZUGiTx4pN4O9MWEY3eFg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE3PdeUFISjzX/by9NDuer/Q3Frx/NHvjuQFLl2OL5p5UTclFUK
+	F1AnR8s2bixPfg+FA7XjUECDmwAcZNUMUMRj01Bfrh/OYiY8cPurNr7b/v/MKk7RmzJnnBGg7aK
+	KYkN0t2VGHz5JTRDkCWnD8QgrdTO0ceyJSCYLhrrVmPTl4XZIbnZZ/aEhSxE=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,253 +58,232 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-Received: by 2002:a05:6808:1308:b0:55c:856:8216 with SMTP id
+ 5614622812f47-5899ddc4a3fmr5325713b6e.37.1798051905464; Wed, 23 Dec 2026
+ 10:51:45 -0800 (PST)
+Date: Wed, 23 Dec 2026 10:51:45 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2c1841.17e21be8.380889.0505.GAE@google.com>
+Subject: [syzbot] [fs?] possible deadlock in configfs_rmdir (2)
+From: syzbot <syzbot+ab423ab5d38db503f961@syzkaller.appspotmail.com>
+To: a.hindborg@kernel.org, andrzej.p@samsung.com, bigeasy@linutronix.de, 
+	leitao@debian.org, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, nab@linux-iscsi.org, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Hello,
 
-Critical: 0 · High: 1 (2) · Medium: 0 · Low: 1
+syzbot found the following issue on:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+HEAD commit:    c912c0c963de Merge tag 'for-linus' of git://git.kernel.org..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=1613366b580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=bea75b31ac37a3ca
+dashboard link: https://syzkaller.appspot.com/bug?extid=ab423ab5d38db503f961
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
 
-- [High] Before this patch, netif_tx_disable() was the first step in
-  stmmac_xdp_release().
-- [Low] The commit message has typos ('whiile', 'in-flignt') and stray
-  double spaces ('rings whiile', 'the queue').
+Unfortunately, I don't have any reproducer for this issue yet.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the same TX-
-  ring use-after-free that the patch fixes in stmmac_xdp_release() is…
-- [High] This problem wasn't introduced by this patch, but
-  stmmac_xdp_set_prog()…
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/76136ab1ffaa/disk-c912c0c9.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/958ee29b263a/vmlinux-c912c0c9.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/28da50f27f0f/bzImage-c912c0c9.xz
 
---
+The issue was bisected by AI to:
 
-net: stmmac: fix TX ring use-after-free during XDP reload
+commit 4bb8548df632187d5db50878e71804af5f7c51ad
+Author: Andrzej Pietrasiewicz <andrzej.p@samsung.com>
+Date:   Fri Dec 11 15:06:26 2015 +0000
 
-This patch changes the order in stmmac_xdp_release(). netif_tx_disable()
-now runs after NAPI is disabled, the TX hrtimers are cancelled and the IRQs
-are freed. It also adds a synchronize_net() so that in-flight XDP redirects
-finish before the descriptor rings are freed.
+    usb: gadget: f_tcm: add configfs support
 
-> stmmac_xdp_release() frees the descriptor rings  whiile the netdev is
-> still up. It calls netif_tx_disable before stmmac_disable_all_queues,
-> hrtimer_cancel, and stmmac_free_irq, so a concurrent stmmac_tx_clean
-> or stmmac_tx_err can call netif_tx_wake_queue after the  queue was
-> stopped. stmmac_xmit() then writes the freed tx_q->dma_tx in
-> dwmac4_setr_addr()/dwxgmac2_set_addr().
->
-> Move netif_tx_disable() after NAPI, tx timers and IRQs are stopped,
-> and wait for in-flignt XDP redirects before freeing the rings.
+reasoning:      https://syzkaller.appspot.com/ai_job?id=266dbe13-2878-4236-85aa-34e21638a59a
 
-[Severity: Low]
-This isn't a bug, but the commit message has typos ("whiile",
-"in-flignt") and double spaces ("rings  whiile", "the  queue").
+AI-generated root cause summary:
+This is a lockdep false positive caused by lock-class aliasing in configfs
+between the root directory inode and non-default child group directory inodes.
+Neither the configfs root inode (created in configfs_fill_super()) nor
+non-default group inodes (sd->s_depth == -1 in configfs_set_inode_lock_class())
+are given a distinct lockdep class, so both share the default superblock i_rwsem
+class (&sb->s_type->i_mutex_key). During mkdir, configfs_mkdir() holds
+subsys->su_mutex while usbg_make_tpg() holds tpg_instances_lock and calls
+configfs_depend_item_unlocked(), which locks the configfs root inode (creating
+su_mutex -> tpg_instances_lock -> i_mutex_key). During rmdir, vfs_rmdir() holds
+a non-root child directory's inode lock while configfs_rmdir() acquires
+subsys->su_mutex (creating i_mutex_key -> su_mutex). Because the configfs root
+inode is never passed to rmdir and no root-inode-locking path acquires
+subsys->su_mutex or tpg_instances_lock, no actual deadlock can occur at runtime.
 
-stmmac_xdp_xmit() also ignores the TX queue stopped state, so
-netif_tx_disable() does not gate it. The added synchronize_net() only stops
-new redirects for two reasons. First, the only caller,
-stmmac_xdp_set_prog(), clears the redirect target before calling
-stmmac_xdp_release() when the program is removed:
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=ab423ab5d38db503f961
 
-	if (!prog)
-		xdp_features_clear_redirect_target(dev);
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+ab423ab5d38db503f961@syzkaller.appspotmail.com
 
-Second, the redirect target is not advertised before a program is
-attached.
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 4bb8548df632 ("usb: gadget: f_tcm: add configfs support")
 
-Could the commit message or a comment mention that this depends on the
-caller?
+======================================================
+WARNING: possible circular locking dependency detected
+syzkaller #0 Not tainted
+------------------------------------------------------
+syz.2.1296/18336 is trying to acquire lock:
+ffffffff903b3840 (gadget_subsys.su_mutex){+.+.}-{4:4}, at: configfs_rmdir+0x5f0/0x950 fs/configfs/dir.c:1565
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 296ada1990f90..e538c8ae9de73 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> @@ -7268,9 +7268,6 @@ void stmmac_xdp_release(struct net_device *dev)
->  	struct stmmac_priv *priv = netdev_priv(dev);
->  	u8 chan;
->  
-> -	/* Ensure tx function is not running */
-> -	netif_tx_disable(dev);
-> -
->  	/* Disable NAPI process */
->  	stmmac_disable_all_queues(priv);
->  
-> @@ -7280,6 +7277,12 @@ void stmmac_xdp_release(struct net_device *dev)
->  	/* Free the IRQ lines */
->  	stmmac_free_irq(dev, REQ_IRQ_ERR_ALL, 0);
->  
-> +	/* Ensure tx function is not running */
-> +	netif_tx_disable(dev);
+but task is already holding lock:
+ffff88803f226830 (&sb->s_type->i_mutex_key#24){++++}-{4:4}, at: inode_lock include/linux/fs.h:1031 [inline]
+ffff88803f226830 (&sb->s_type->i_mutex_key#24){++++}-{4:4}, at: vfs_rmdir+0xf8/0x700 fs/namei.c:5620
 
-[Severity: High]
-netif_tx_disable() now runs after stmmac_disable_all_queues() and the
-hrtimer_cancel() loop. Can stmmac_xmit() arm txtimer again after it has
-been cancelled?
+which lock already depends on the new lock.
 
-stmmac_xmit() always ends with stmmac_tx_timer_arm(), which checks a
-condition and then acts on it:
 
-stmmac_tx_timer_arm() {
-	...
-	if (unlikely(!napi_is_scheduled(napi))) {
-		if (unlikely(!(hrtimer_active(&tx_q->txtimer))))
-			hrtimer_start(&tx_q->txtimer,
-				      STMMAC_COAL_TIMER(tx_coal_timer),
-				      HRTIMER_MODE_REL);
-	...
-}
+the existing dependency chain (in reverse order) is:
 
-One possible interleaving:
+-> #3 (&sb->s_type->i_mutex_key#24){++++}-{4:4}:
+       down_write+0x35/0x50 kernel/locking/rwsem.c:1641
+       inode_lock include/linux/fs.h:1031 [inline]
+       configfs_depend_item_unlocked+0x153/0x420 fs/configfs/dir.c:1268
+       usbg_make_tpg+0x1e0/0x550 drivers/usb/gadget/function/f_tcm.c:1701
+       target_fabric_make_tpg+0xa8/0x6d0 drivers/target/target_core_fabric_configfs.c:947
+       configfs_mkdir+0x4f6/0x9e0 fs/configfs/dir.c:1369
+       vfs_mkdir_no_perm+0x1a9/0x3b0 fs/namei.c:4266
+       vfs_mkdir+0x29e/0x2e0 fs/namei.c:5534
+       filename_mkdirat+0x288/0x560 fs/namei.c:5563
+       __do_sys_mkdirat fs/namei.c:5584 [inline]
+       __se_sys_mkdirat+0x35/0x150 fs/namei.c:5581
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-CPU1: stmmac_xmit() -> stmmac_tx_timer_arm(), txq lock held
-  napi_is_scheduled(napi) == false
+-> #2 (tpg_instances_lock){+.+.}-{4:4}:
+       __mutex_lock_common kernel/locking/rtmutex_api.c:561 [inline]
+       mutex_lock_nested+0x55/0x1d0 kernel/locking/rtmutex_api.c:580
+       tcm_alloc_inst+0x65/0x1a0 drivers/usb/gadget/function/f_tcm.c:2696
+       try_get_usb_function_instance drivers/usb/gadget/functions.c:28 [inline]
+       usb_get_function_instance+0xe3/0x2f0 drivers/usb/gadget/functions.c:44
+       function_make+0x127/0x360 drivers/usb/gadget/configfs.c:626
+       configfs_mkdir+0x4f6/0x9e0 fs/configfs/dir.c:1369
+       vfs_mkdir_no_perm+0x1a9/0x3b0 fs/namei.c:4266
+       vfs_mkdir+0x29e/0x2e0 fs/namei.c:5534
+       filename_mkdirat+0x288/0x560 fs/namei.c:5563
+       __do_sys_mkdirat fs/namei.c:5584 [inline]
+       __se_sys_mkdirat+0x35/0x150 fs/namei.c:5581
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-CPU0: stmmac_xdp_release()
-  stmmac_disable_all_queues() -> napi_disable() completes
-  hrtimer_cancel(&tx_q->txtimer) returns, timer not armed yet
+-> #1 (func_lock){+.+.}-{4:4}:
+       __mutex_lock_common kernel/locking/rtmutex_api.c:561 [inline]
+       mutex_lock_nested+0x55/0x1d0 kernel/locking/rtmutex_api.c:580
+       try_get_usb_function_instance drivers/usb/gadget/functions.c:18 [inline]
+       usb_get_function_instance+0x2e/0x2f0 drivers/usb/gadget/functions.c:44
+       function_make+0x127/0x360 drivers/usb/gadget/configfs.c:626
+       configfs_mkdir+0x4f6/0x9e0 fs/configfs/dir.c:1369
+       vfs_mkdir_no_perm+0x1a9/0x3b0 fs/namei.c:4266
+       vfs_mkdir+0x29e/0x2e0 fs/namei.c:5534
+       filename_mkdirat+0x288/0x560 fs/namei.c:5563
+       __do_sys_mkdirat fs/namei.c:5584 [inline]
+       __se_sys_mkdirat+0x35/0x150 fs/namei.c:5581
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-CPU1:
-  hrtimer_active(&tx_q->txtimer) == false
-  hrtimer_start(&tx_q->txtimer, ...)
+-> #0 (gadget_subsys.su_mutex){+.+.}-{4:4}:
+       check_prev_add kernel/locking/lockdep.c:3209 [inline]
+       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+       validate_chain kernel/locking/lockdep.c:3952 [inline]
+       __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
+       lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
+       __mutex_lock_common kernel/locking/rtmutex_api.c:561 [inline]
+       mutex_lock_nested+0x55/0x1d0 kernel/locking/rtmutex_api.c:580
+       configfs_rmdir+0x5f0/0x950 fs/configfs/dir.c:1565
+       vfs_rmdir+0x3e9/0x700 fs/namei.c:5635
+       filename_rmdir+0x276/0x510 fs/namei.c:5692
+       __do_sys_rmdir fs/namei.c:5715 [inline]
+       __se_sys_rmdir+0x2e/0x140 fs/namei.c:5712
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-CPU0:
-  netif_tx_disable(dev)
-  synchronize_net()
+other info that might help us debug this:
 
-After this, nothing cancels the timer again. stmmac_xdp_open() then calls
-hrtimer_setup(&tx_q->txtimer, ...) without cancelling it first.
-__hrtimer_setup() memsets the hrtimer while it is still queued in the
-per-CPU hrtimer base.
+Chain exists of:
+  gadget_subsys.su_mutex --> tpg_instances_lock --> &sb->s_type->i_mutex_key#24
 
-Could that corrupt the hrtimer rbtree, or trigger "ODEBUG: init active"
-when debugobjects is enabled?
+ Possible unsafe locking scenario:
 
-In-flight ndo_xdp_xmit calls can do the same thing. synchronize_net() only
-waits for them after the cancel:
+       CPU0                    CPU1
+       ----                    ----
+  lock(&sb->s_type->i_mutex_key#24);
+                               lock(tpg_instances_lock);
+                               lock(&sb->s_type->i_mutex_key#24);
+  lock(gadget_subsys.su_mutex);
 
-stmmac_xdp_xmit() {
-	...
-	if (flags & XDP_XMIT_FLUSH) {
-		stmmac_flush_tx_descriptors(priv, queue);
-		stmmac_tx_timer_arm(priv, queue);
-	}
-	...
-}
+ *** DEADLOCK ***
 
-tx_coal_timer defaults to 5000 us and can be as high as 100 ms, so the
-timer can easily still be pending when the reopen runs. On PREEMPT_RT the
-txq lock region is preemptible, which makes the window wider.
+locks held by syz.2.1296/18336: 3, on CPU#0:
+ #0: ffff88801efee528 (sb_writers#17){.+.+}-{0:0}, at: mnt_want_write+0x41/0x90 fs/namespace.c:534
+ #1: ffff88803f287868 (&default_group_class[depth - 1]#2/1){++++}-{4:4}, at: inode_lock_nested include/linux/fs.h:1076 [inline]
+ #1: ffff88803f287868 (&default_group_class[depth - 1]#2/1){++++}-{4:4}, at: __start_dirop fs/namei.c:2982 [inline]
+ #1: ffff88803f287868 (&default_group_class[depth - 1]#2/1){++++}-{4:4}, at: start_dirop fs/namei.c:3006 [inline]
+ #1: ffff88803f287868 (&default_group_class[depth - 1]#2/1){++++}-{4:4}, at: filename_rmdir+0x1c4/0x510 fs/namei.c:5685
+ #2: ffff88803f226830 (&sb->s_type->i_mutex_key#24){++++}-{4:4}, at: inode_lock include/linux/fs.h:1031 [inline]
+ #2: ffff88803f226830 (&sb->s_type->i_mutex_key#24){++++}-{4:4}, at: vfs_rmdir+0xf8/0x700 fs/namei.c:5620
 
-The commit message says netif_tx_disable() is moved "after NAPI, tx timers
-and IRQs are stopped". With this race, are the tx timers really stopped at
-that point? Would cancelling the hrtimers after netif_tx_disable() and
-synchronize_net() close the window?
+stack backtrace:
+CPU: 0 UID: 0 PID: 18336 Comm: syz.2.1296 Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ print_circular_bug+0x2e2/0x300 kernel/locking/lockdep.c:2087
+ check_noncircular+0x12f/0x150 kernel/locking/lockdep.c:2219
+ check_prev_add kernel/locking/lockdep.c:3209 [inline]
+ check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+ validate_chain kernel/locking/lockdep.c:3952 [inline]
+ __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
+ lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
+ __mutex_lock_common kernel/locking/rtmutex_api.c:561 [inline]
+ mutex_lock_nested+0x55/0x1d0 kernel/locking/rtmutex_api.c:580
+ configfs_rmdir+0x5f0/0x950 fs/configfs/dir.c:1565
+ vfs_rmdir+0x3e9/0x700 fs/namei.c:5635
+ filename_rmdir+0x276/0x510 fs/namei.c:5692
+ __do_sys_rmdir fs/namei.c:5715 [inline]
+ __se_sys_rmdir+0x2e/0x140 fs/namei.c:5712
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f7556fc9c99
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f75551f5028 EFLAGS: 00000246 ORIG_RAX: 0000000000000054
+RAX: ffffffffffffffda RBX: 00007f7557256098 RCX: 00007f7556fc9c99
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000200000000ec0
+RBP: 00007f755705d203 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f7557256130 R14: 00007f7557256098 R15: 00007fffba0dc8a8
+ </TASK>
 
-> +
-> +	/* Wait for in-flight XDP redirects */
-> +	synchronize_net();
 
-[Severity: High]
-This isn't a bug introduced by this patch, but does __stmmac_release()
-still use the ordering that this patch fixes here?
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-__stmmac_release() {
-	...
-	stmmac_disable_all_queues(priv);
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
-	for (chan = 0; chan < priv->plat->tx_queues_to_use; chan++)
-		hrtimer_cancel(&priv->dma_conf.tx_queue[chan].txtimer);
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
-	netif_tx_disable(dev);
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
 
-	/* Free the IRQ lines */
-	stmmac_free_irq(dev, REQ_IRQ_ERR_ALL, 0);
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
 
-	/* Stop TX/RX DMA and clear the descriptors */
-	stmmac_stop_all_dma(priv);
-
-	/* Release and free the Rx/Tx resources */
-	free_dma_desc_resources(priv, &priv->dma_conf);
-	...
-}
-
-It is also called while the netdev stays up, from stmmac_change_mtu(),
-stmmac_reinit_ringparam() (ethtool -G) and stmmac_reinit_queues()
-(ethtool -L).
-
-A TX hard-error IRQ can arrive between netif_tx_disable() and
-stmmac_free_irq(). It runs stmmac_dma_interrupt() or stmmac_msi_intr_tx()
--> stmmac_tx_err(), which ends with:
-
-	netif_tx_wake_queue(netdev_get_tx_queue(priv->dev, chan));
-
-In stmmac_change_mtu() the real qdisc is still attached and
-dev_deactivate() has not run. Could stmmac_xmit() then write into
-tx_q->dma_tx while it is being freed?
-
-These paths also don't call synchronize_net() or set STMMAC_RESETING. With
-an XDP program attached, the device stays IFF_UP and is still advertised as
-a redirect target. stmmac_xdp_xmit() only checks:
-
-	if (unlikely(test_bit(STMMAC_RESETING, &priv->state)))
-		return -ENETDOWN;
-
-Can a devmap redirect from a peer device reach stmmac_xdp_xmit_xdpf() on
-priv->dma_conf.tx_queue[].dma_tx after free_dma_desc_resources()? The ring
-pointers are only replaced when __stmmac_open() copies in the new
-dma_conf, so the window would span the whole release/open sequence.
-
-> +
->  	/* Stop TX/RX DMA channels */
->  	stmmac_stop_all_dma(priv);
->  
-
-[Severity: High]
-This is a pre-existing issue, but what happens if the stmmac_xdp_open()
-after this release fails? stmmac_xdp_set_prog() ignores its return value:
-
-stmmac_xdp_set_prog() {
-	...
-	if (if_running && need_update)
-		stmmac_xdp_open(dev);
-
-	if (prog)
-		xdp_features_set_redirect_target(dev, true);
-
-	return 0;
-}
-
-alloc_dma_desc_resources(), init_dma_desc_rings() or stmmac_request_irq()
-can fail. When they do, the error paths in stmmac_xdp_open() either free
-the rings again or never reallocate them, and then return.
-
-__free_dma_tx_desc_resources() does not clear tx_q->dma_tx or
-tx_q->tx_skbuff_dma. NAPI and the IRQs stay torn down, and the device stays
-IFF_UP.
-
-If prog != NULL, the redirect target is then advertised and 0 is returned.
-stmmac_xdp_xmit() only checks STMMAC_RESETING. Can a peer devmap redirect
-then reach stmmac_xdp_xmit() -> stmmac_xdp_xmit_xdpf() and write into the
-freed TX ring?
-
-There is a separate problem on the next teardown. A later dev_close(),
-ethtool -G or ethtool -L goes through __stmmac_release() ->
-stmmac_disable_all_queues() -> napi_disable() on NAPIs that are already
-disabled. Wouldn't napi_disable_locked() then loop forever here while rtnl
-is held?
-
-net/core/dev.c:napi_disable_locked() {
-	...
-		while (val & (NAPIF_STATE_SCHED | NAPIF_STATE_NPSVC)) {
-			usleep_range(20, 200);
-			val = READ_ONCE(n->state);
-		}
-	...
-}
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220194515.141565-1-wen.yang%40linux.dev
+If you want to undo deduplication, reply with:
+#syz undup
