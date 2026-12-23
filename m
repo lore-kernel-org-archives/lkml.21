@@ -1,44 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.224.83.79
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797986949;
-	b=hQPefM9trizaO+QX+/nXiRL1stc4HbMEmLyOxUdaN0TNrlyl9n53RSn0u2guFPD447fW
-	 qFV4NvB7/RPyqK3VsOMXR/uH78a7Sl6XB2Rwe9h7SGrmI5wYeU7MBtcoK8zQkvCm38pek
-	 v8j4Ckef0bgb5QwuosblbPoBMYq8aHKJD2IHMGC35KdQNpfuDNhwHnQvG0Blu6tBV/1qP
-	 IchGm2l6t7Hfkf/EYCdNh2AN+v68aHUYKjgjM+DVz9RcDBQ0pyU74vhSLLB4oW2n2w2Tp
-	 QYBqSSCd03RzcAwvUV3yfKR2PKTTlH8hRuE+H1geluwfq8gXB78J6T9s0aLCzxqGuTA==
+	t=1797986965;
+	b=mVaaKqrncFtu0I0pFiKgVh/JYYFSogH5Ll2ypzuNQLEssosIJK6/28L5wszRD5exx/ZK
+	 4NIeAbknnxPK6Kbx7/ZusJQpaxN/+EwEQjev+jMAtHck/pURwM/NBYYpat0nfKR1dhuIb
+	 Fq8MVwD6kW6tIUuW5ew+Erx/z0SpScJVmNfcENPSKc//vfzdpoJXXqhhpiCBK1+s9Ob4I
+	 /zZYN5Jy6IHPtutt/lDqldZVfa88nCcwfoTvA0o6ixdspERxiuWpDiR913y5M0j8ulNNi
+	 APWwD/xPRPX02IGc6O+X4i3tIS7pUHa/7A39DUyKWt6HP0onTmMFmnVaG6cwPSkjeaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797986949;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=Q7+U1wSN8EDEX6GNJPdde3IReJtcswL4GwGB87FncIY=;
-	b=GciuwFtCZtCr1UbmOuhHAb82cla5ZBwtGkSCy/zqoIL0bhkBihbIkYjY22bsTujyvEq+
-	 Bnrwnts9X/Ne/od9+h0XQFE5Xc2U5X7k4OcD5RqKjXv/sksB6IlqyxeS2Q/CrEN+JfNhW
-	 rdp7MxEzi3YYfJAhUYHuUnA5zcAMts/KyDl4hnelrGq0RK193HRv5S5DPtlZ6NvnyzLi6
-	 YY9emyGji8zPOc2YyLEcr3IxmW4Mcdd3CWu6xmXONGzcQokaLlaMfrjuFQe7sZRO6o+HP
-	 I0+Gjmh6br6aJUAnejaXk/vQLrHUrH9XIIXZYI1UP2jZOwDZ3vQfMGO7kEDhkOvMnnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797986965;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=ZwOXBGS+vBDWa8zFmzXSqQU/ShinfLZ2ldfSDQKlVkc=;
+	b=U2xIc3mFmlTCnMUmjEWDhPvLS+kU3LQMLsCZmw4XKPDnjRPuzCWzcXbCvbI0McsO9079
+	 j6ZwPckDFrgXtO9WJ7zJF5tavohvzINPYiDfAy+kk4/fUQTH4AvuwgH7yCOT+D3SFPbQx
+	 uWmTDFPbduyUPkIvCtJSIsvHelNqu6wwyec9dHNa3HZ3pyBmYAwKgGs0se7I14CqzwJTP
+	 zWA1SzVO8/uGAo2JsLhxmh/1klYc3+bFNb4k9X5s8MKSkk11Nkm92LVvpGsmVauPOprff
+	 oa9UtnojVKX9ZihPdEP7zbg8YV5wOLftFuDuT1SR6ly03ouaix6YXonqrTWIpUTCx3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=DAdeOpX+;
-	arc=none smtp.remote-ip=156.224.83.79
-Received: from mail-m8379.xmail.ntesmail.com (mail-m8379.xmail.ntesmail.com [156.224.83.79])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXhnF29E;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6842C606A333;
-	Wed, 23 Dec 2026 00:49:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6842C606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB6AC606A31A;
+	Wed, 23 Dec 2026 00:49:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=DAdeOpX+
-Received: from [172.16.12.48] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71e506c7b;
-	Wed, 23 Dec 2026 08:48:56 +0800 (GMT+08:00)
-Message-ID: <9faf03ba-ecc9-44f6-ab97-4d5e84e5fe09@rock-chips.com>
-Date: Wed, 23 Dec 2026 08:48:53 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXhnF29E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DB6F1F000D9;
+	Wed, 23 Dec 2026 00:49:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797986965;
+	bh=ZwOXBGS+vBDWa8zFmzXSqQU/ShinfLZ2ldfSDQKlVkc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=JXhnF29ESAIlwVIMIHvDILcFDdCGlTcwJ4qOIhCSmRLk3jrOwdRZnDgELVxb5V9gh
+	 60+MvpTpcvqePcYn6j297X+nzJgExyrrdHeSoKg6eckC14EfjEbwXSh6lFBQJREdJQ
+	 D7W/gNWDB2bVSoLqOGeTYdb3TsD+J82IkczaweWiqWeU6yk7Wn6cXJNWnsKu8k/6ld
+	 NAEJL/qgysSE/GZSn0zAdtGVSFm6pr/7q254/B246EP/qbz6OT2s56XfYUZDUTekU6
+	 NYRsmUWiOTlU7FMzYvyaKSG/vhQOZvRSrEshLr82qQPK0ZQt6EzGUEqM4Dkyh84p3F
+	 p3Y8+URembveQ==
+Subject: Re: [PATCH net] net: ftgmac100: Use phy_get_pause() to resolve
+ negotiated pause
+From: netdev-bot+sashiko@kernel.org
+To: william@wkennington.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
+ joel@jms.id.au, andrew@codeconstruct.com.au, ryan_chen@aspeedtech.com,
+ billy_tsai@aspeedtech.com, jacky_chou@aspeedtech.com,
+ benh@kernel.crashing.org, linux-aspeed@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org
+Date: Wed, 23 Dec 2026 00:49:24 +0000
+Message-ID: <179798696414.179043.4309114362920804744@kernel.org>
+In-Reply-To: <20261220104733.891104-1-william@wkennington.com>
+References: <20261220104733.891104-1-william@wkennington.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,243 +66,161 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: shawn.lin@rock-chips.com, linux-scsi@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, linux-renesas-soc@vger.kernel.org,
- linux-rockchip@lists.infradead.org, imx@lists.linux.dev,
- devicetree@vger.kernel.org, clizzi@redhat.com, aruizrui@redhat.com,
- eballetb@redhat.com, echanude@redhat.com
-Subject: Re: [PATCH v14 11/15] ufs: pltfrm: Add a flags argument to
- ufshcd_pltfrm_init()
-To: Larisa Grigore <larisa.grigore@oss.nxp.com>,
- Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>,
- Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>,
- Adrian Hunter <adrian.hunter@intel.com>,
- Asutosh Das <quic_asutoshd@quicinc.com>, Can Guo <quic_cang@quicinc.com>,
- Pedro Sousa <pedrom.sousa@synopsys.com>,
- Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>,
- Ajay Neeli <ajay.neeli@amd.com>, Manivannan Sadhasivam <mani@kernel.org>,
- Peter Griffin <peter.griffin@linaro.org>,
- Krzysztof Kozlowski <krzk@kernel.org>, Peter Wang <peter.wang@mediatek.com>,
- Chaotian Jing <chaotian.jing@mediatek.com>,
- Stanley Jhu <chu.stanley@gmail.com>,
- Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
- Heiko Stuebner <heiko@sntech.de>, Orson Zhai <orsonzhai@gmail.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Chunyan Zhang <zhang.lyra@gmail.com>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- NXP S32 Linux Team <s32@nxp.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-References: <20261222-b4-ufs-s32n7-v14-0-3de35659645a@oss.nxp.com>
- <20261222-b4-ufs-s32n7-v14-11-3de35659645a@oss.nxp.com>
-From: Shawn Lin <shawn.lin@rock-chips.com>
-In-Reply-To: <20261222-b4-ufs-s32n7-v14-11-3de35659645a@oss.nxp.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2a05f65cb03a4kunm2e77598054b59
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSEMfVk0aGk4fTx4YGB4aGFYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	tNT01VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=DAdeOpX+agHkwe6ge7QnRAasB7SAtsihHGMBnY6mxhEzSCGu9PDI5ylt9KxHbTCx+YP/uM7HJo4UTMg9z0Cky7oqUvlzLCnh/NoRUe1sLqu3hP67Pfrciaxnh4sZdfkTuebKmAL4IhHE4bRb413QOcdYK7wiXtjE+UF/u8fB8SI=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=Q7+U1wSN8EDEX6GNJPdde3IReJtcswL4GwGB87FncIY=;
-	h=date:mime-version:subject:message-id:from;
 
-在 2026/12/22 星期二 19:34, Larisa Grigore 写道:
-> Add a flags argument to ufshcd_pltfrm_init() so that glue drivers can
-> request optional behavior from the common platform code without
-> affecting the other users of the helper.
-> 
-> No flags are defined yet, so all callers pass 0. No functional change.
-> 
-> Signed-off-by: Larisa Grigore <larisa.grigore@oss.nxp.com>
-> ---
->   drivers/ufs/host/cdns-pltfrm.c        | 2 +-
->   drivers/ufs/host/tc-dwc-g210-pltfrm.c | 2 +-
->   drivers/ufs/host/ufs-amd-versal2.c    | 2 +-
->   drivers/ufs/host/ufs-exynos.c         | 2 +-
->   drivers/ufs/host/ufs-hisi.c           | 2 +-
->   drivers/ufs/host/ufs-mediatek.c       | 2 +-
->   drivers/ufs/host/ufs-qcom.c           | 2 +-
->   drivers/ufs/host/ufs-renesas.c        | 2 +-
->   drivers/ufs/host/ufs-rockchip.c       | 2 +-
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Acked-by: Shawn Lin <shawn.lin@rock-chips.com> # rockchip
+Critical: 0 · High: 0 · Medium: 1 (1) · Low: 0 (1)
 
->   drivers/ufs/host/ufs-sprd.c           | 2 +-
->   drivers/ufs/host/ufshcd-pltfrm.c      | 4 +++-
->   drivers/ufs/host/ufshcd-pltfrm.h      | 3 ++-
->   12 files changed, 15 insertions(+), 12 deletions(-)
-> 
-> diff --git a/drivers/ufs/host/cdns-pltfrm.c b/drivers/ufs/host/cdns-pltfrm.c
-> index 3ef62acb04fa..f6a19a5d7f14 100644
-> --- a/drivers/ufs/host/cdns-pltfrm.c
-> +++ b/drivers/ufs/host/cdns-pltfrm.c
-> @@ -292,7 +292,7 @@ static int cdns_ufs_pltfrm_probe(struct platform_device *pdev)
->   	vops = (struct ufs_hba_variant_ops *)of_id->data;
->   
->   	/* Perform generic probe */
-> -	err = ufshcd_pltfrm_init(pdev, vops);
-> +	err = ufshcd_pltfrm_init(pdev, vops, 0);
->   	if (err)
->   		dev_err(dev, "ufshcd_pltfrm_init() failed %d\n", err);
->   
-> diff --git a/drivers/ufs/host/tc-dwc-g210-pltfrm.c b/drivers/ufs/host/tc-dwc-g210-pltfrm.c
-> index 454ac88c357d..5ac1bc8ee7ce 100644
-> --- a/drivers/ufs/host/tc-dwc-g210-pltfrm.c
-> +++ b/drivers/ufs/host/tc-dwc-g210-pltfrm.c
-> @@ -62,7 +62,7 @@ static int tc_dwc_g210_pltfm_probe(struct platform_device *pdev)
->   	vops = (struct ufs_hba_variant_ops *)of_id->data;
->   
->   	/* Perform generic probe */
-> -	err = ufshcd_pltfrm_init(pdev, vops);
-> +	err = ufshcd_pltfrm_init(pdev, vops, 0);
->   	if (err)
->   		dev_err(dev, "ufshcd_pltfrm_init() failed %d\n", err);
->   
-> diff --git a/drivers/ufs/host/ufs-amd-versal2.c b/drivers/ufs/host/ufs-amd-versal2.c
-> index d9dc6716257d..03f5ded60d3e 100644
-> --- a/drivers/ufs/host/ufs-amd-versal2.c
-> +++ b/drivers/ufs/host/ufs-amd-versal2.c
-> @@ -385,7 +385,7 @@ static int ufs_versal2_probe(struct platform_device *pdev)
->   	int ret;
->   
->   	/* Perform generic probe */
-> -	ret = ufshcd_pltfrm_init(pdev, &ufs_versal2_hba_vops);
-> +	ret = ufshcd_pltfrm_init(pdev, &ufs_versal2_hba_vops, 0);
->   	if (ret)
->   		dev_err(dev, "ufshcd_pltfrm_init() failed %d\n", ret);
->   
-> diff --git a/drivers/ufs/host/ufs-exynos.c b/drivers/ufs/host/ufs-exynos.c
-> index 265e01467a9b..c96ebf12c218 100644
-> --- a/drivers/ufs/host/ufs-exynos.c
-> +++ b/drivers/ufs/host/ufs-exynos.c
-> @@ -2137,7 +2137,7 @@ static int exynos_ufs_probe(struct platform_device *pdev)
->   	if (drv_data && drv_data->vops)
->   		vops = drv_data->vops;
->   
-> -	err = ufshcd_pltfrm_init(pdev, vops);
-> +	err = ufshcd_pltfrm_init(pdev, vops, 0);
->   	if (err)
->   		dev_err(dev, "ufshcd_pltfrm_init() failed %d\n", err);
->   
-> diff --git a/drivers/ufs/host/ufs-hisi.c b/drivers/ufs/host/ufs-hisi.c
-> index 5217e2e294f8..8537602a594a 100644
-> --- a/drivers/ufs/host/ufs-hisi.c
-> +++ b/drivers/ufs/host/ufs-hisi.c
-> @@ -528,7 +528,7 @@ static int ufs_hisi_probe(struct platform_device *pdev)
->   
->   	of_id = of_match_node(ufs_hisi_of_match, pdev->dev.of_node);
->   
-> -	return ufshcd_pltfrm_init(pdev, of_id->data);
-> +	return ufshcd_pltfrm_init(pdev, of_id->data, 0);
->   }
->   
->   static void ufs_hisi_remove(struct platform_device *pdev)
-> diff --git a/drivers/ufs/host/ufs-mediatek.c b/drivers/ufs/host/ufs-mediatek.c
-> index 1a25fa0814d1..af3d61ae858d 100644
-> --- a/drivers/ufs/host/ufs-mediatek.c
-> +++ b/drivers/ufs/host/ufs-mediatek.c
-> @@ -2457,7 +2457,7 @@ static int ufs_mtk_probe(struct platform_device *pdev)
->   
->   skip_phy:
->   	/* perform generic probe */
-> -	err = ufshcd_pltfrm_init(pdev, &ufs_hba_mtk_vops);
-> +	err = ufshcd_pltfrm_init(pdev, &ufs_hba_mtk_vops, 0);
->   	if (err) {
->   		dev_err(dev, "probe failed %d\n", err);
->   		goto out;
-> diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
-> index 059be29f32c6..9e7785cffb76 100644
-> --- a/drivers/ufs/host/ufs-qcom.c
-> +++ b/drivers/ufs/host/ufs-qcom.c
-> @@ -2980,7 +2980,7 @@ static int ufs_qcom_probe(struct platform_device *pdev)
->   		vops = &ufs_hba_qcom_vops;
->   
->   	/* Perform generic probe */
-> -	err = ufshcd_pltfrm_init(pdev, vops);
-> +	err = ufshcd_pltfrm_init(pdev, vops, 0);
->   	if (err)
->   		return dev_err_probe(dev, err, "ufshcd_pltfrm_init() failed\n");
->   
-> diff --git a/drivers/ufs/host/ufs-renesas.c b/drivers/ufs/host/ufs-renesas.c
-> index e418c5878038..4267202185d8 100644
-> --- a/drivers/ufs/host/ufs-renesas.c
-> +++ b/drivers/ufs/host/ufs-renesas.c
-> @@ -535,7 +535,7 @@ MODULE_DEVICE_TABLE(of, ufs_renesas_of_match);
->   
->   static int ufs_renesas_probe(struct platform_device *pdev)
->   {
-> -	return ufshcd_pltfrm_init(pdev, &ufs_renesas_vops);
-> +	return ufshcd_pltfrm_init(pdev, &ufs_renesas_vops, 0);
->   }
->   
->   static void ufs_renesas_remove(struct platform_device *pdev)
-> diff --git a/drivers/ufs/host/ufs-rockchip.c b/drivers/ufs/host/ufs-rockchip.c
-> index a97d1523f016..20336d9a8d1f 100644
-> --- a/drivers/ufs/host/ufs-rockchip.c
-> +++ b/drivers/ufs/host/ufs-rockchip.c
-> @@ -254,7 +254,7 @@ static int ufs_rockchip_probe(struct platform_device *pdev)
->   	if (!vops)
->   		return dev_err_probe(dev, -ENODATA, "ufs_hba_variant_ops not defined.\n");
->   
-> -	err = ufshcd_pltfrm_init(pdev, vops);
-> +	err = ufshcd_pltfrm_init(pdev, vops, 0);
->   	if (err)
->   		return dev_err_probe(dev, err, "ufshcd_pltfrm_init failed\n");
->   
-> diff --git a/drivers/ufs/host/ufs-sprd.c b/drivers/ufs/host/ufs-sprd.c
-> index c812eb3e6b11..4ccba216fb03 100644
-> --- a/drivers/ufs/host/ufs-sprd.c
-> +++ b/drivers/ufs/host/ufs-sprd.c
-> @@ -423,7 +423,7 @@ static int ufs_sprd_probe(struct platform_device *pdev)
->   	const struct of_device_id *of_id;
->   
->   	of_id = of_match_node(ufs_sprd_of_match, dev->of_node);
-> -	err = ufshcd_pltfrm_init(pdev, of_id->data);
-> +	err = ufshcd_pltfrm_init(pdev, of_id->data, 0);
->   	if (err)
->   		dev_err(dev, "ufshcd_pltfrm_init() failed %d\n", err);
->   
-> diff --git a/drivers/ufs/host/ufshcd-pltfrm.c b/drivers/ufs/host/ufshcd-pltfrm.c
-> index c238f6073ad0..f8b2d64b6b4b 100644
-> --- a/drivers/ufs/host/ufshcd-pltfrm.c
-> +++ b/drivers/ufs/host/ufshcd-pltfrm.c
-> @@ -641,11 +641,13 @@ EXPORT_SYMBOL_GPL(ufshcd_init_host_params);
->    * ufshcd_pltfrm_init - probe routine of the driver
->    * @pdev: pointer to Platform device handle
->    * @vops: pointer to variant ops
-> + * @flags: bitmask of UFSHCD_PLTFRM_* flags
->    *
->    * Return: 0 on success, non-zero value on failure.
->    */
->   int ufshcd_pltfrm_init(struct platform_device *pdev,
-> -		       const struct ufs_hba_variant_ops *vops)
-> +		       const struct ufs_hba_variant_ops *vops,
-> +		       unsigned int flags)
->   {
->   	struct ufs_hba *hba;
->   	void __iomem *mmio_base;
-> diff --git a/drivers/ufs/host/ufshcd-pltfrm.h b/drivers/ufs/host/ufshcd-pltfrm.h
-> index 0a18a8aed94d..0dc48c8d89d5 100644
-> --- a/drivers/ufs/host/ufshcd-pltfrm.h
-> +++ b/drivers/ufs/host/ufshcd-pltfrm.h
-> @@ -31,7 +31,8 @@ int ufshcd_negotiate_pwr_params(const struct ufs_host_params *host_params,
->   void ufshcd_init_host_params(struct ufs_host_params *host_params);
->   void ufshcd_parse_gear_limits(struct ufs_hba *hba, struct ufs_host_params *host_params);
->   int ufshcd_pltfrm_init(struct platform_device *pdev,
-> -		       const struct ufs_hba_variant_ops *vops);
-> +		       const struct ufs_hba_variant_ops *vops,
-> +		       unsigned int flags);
->   void ufshcd_pltfrm_remove(struct platform_device *pdev);
->   int ufshcd_populate_vreg(struct device *dev, const char *name,
->   			 struct ufs_vreg **out_vreg, bool skip_current);
-> 
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
+- [Medium] The commit message gives a reason for the new `&& new_speed`
+  guard in ftgmac100_adjust_link() that does not hold for this tree.
+
+Pre-existing issues:
+- [Medium] ftgmac100 uses priv->rx_pause/tx_pause both for the user's
+  ethtool pause configuration and for the negotiated MAC state.
+- [Low] ftgmac100_set_pauseparam() runs under RTNL only.
+
+--
+
+net: ftgmac100: Use phy_get_pause() to resolve negotiated pause
+
+This patch changes ftgmac100_adjust_link() to resolve rx/tx pause with
+phy_get_pause(). The local advertisement is now taken into account
+alongside the link partner's, per IEEE 802.3. It also updates the
+negotiated pause state only when the link is up, to avoid a spurious MAC
+reset on NC-SI reopen.
+
+> diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
+> index 6d2fe5c2f3903..85e7ca356022e 100644
+> --- a/drivers/net/ethernet/faraday/ftgmac100.c
+> +++ b/drivers/net/ethernet/faraday/ftgmac100.c
+> @@ -1447,10 +1447,8 @@ static void ftgmac100_adjust_link(struct net_device *netdev)
+>  		new_speed = phydev->speed;
+>  
+>  	/* Grab pause settings from PHY if configured to do so */
+> -	if (priv->aneg_pause) {
+> -		rx_pause = tx_pause = phydev->pause;
+> -		if (phydev->asym_pause)
+> -			tx_pause = !rx_pause;
+> +	if (priv->aneg_pause && new_speed) {
+
+[Severity: Medium]
+The commit message says:
+
+    Only update negotiated pause when the link is up (new_speed != 0) so
+    link-down/phy_stop() does not clear priv->rx_pause/tx_pause to false
+    and trigger a spurious MAC reset on NC-SI reopen.
+
+Can that reset happen with the current code?
+
+The NC-SI fixed PHY is registered from ncsi_phy_status:
+
+static struct fixed_phy_status ncsi_phy_status = {
+	...
+	.pause = 0,
+	.asym_pause = 0
+};
+
+The partner never advertises Pause or Asym_Pause. So in NC-SI mode the
+resolved pause is false both before this patch (phydev->pause) and after
+it (phy_get_pause()). Once the first link-up has stored false, a later
+link-down has nothing to clear.
+
+Without the guard, phy_get_pause() on link-down would also return false.
+The PHY_HALTED handling in _phy_state_machine() sets duplex to
+DUPLEX_UNKNOWN and zeroes lp_advertising, which matches the old
+behaviour.
+
+In NC-SI mode, the one sequence where the guard changes anything seems
+to cause the reset it is meant to prevent:
+
+1. The NC-SI interface is up.
+
+2. The user runs "ethtool -A ethX autoneg on rx on tx on".
+   ftgmac100_set_pauseparam() sets priv->rx_pause/tx_pause = true. It
+   skips ftgmac100_config_pause() because phydev && priv->aneg_pause is
+   true. The fixed link does not bounce, so adjust_link is not called
+   again.
+
+3. On ifdown, the guarded else branch copies priv (true) and keeps it.
+
+4. On ifup, ftgmac100_open() sets cur_speed = SPEED_100 and the MAC is
+   programmed with pause enabled from priv. Link-up then resolves to
+   false, the comparison fails, and ftgmac100_reset() runs.
+
+Before this patch, and with this patch minus the guard, link-down stored
+false, so reopen did not reset.
+
+For real PHYs, ftgmac100_open() and link-down both set cur_speed to 0,
+so every link-up already fails the speed comparison and resets. The
+visible change there is different: while the link is down,
+ftgmac100_get_pauseparam() now reports the last negotiated tx/rx pause
+instead of off.
+
+Should the guard be dropped, or should the rationale in the commit
+message be corrected?
+
+> +		phy_get_pause(phydev, &tx_pause, &rx_pause);
+
+[Severity: Medium]
+This is a pre-existing issue, but it now affects the local resolution
+because that depends on phydev->advertising. priv->rx_pause and
+priv->tx_pause hold both the ethtool pause configuration and the
+negotiated MAC state.
+
+ftgmac100_adjust_link() stores the phy_get_pause() result there:
+
+	priv->rx_pause = rx_pause;
+	priv->tx_pause = tx_pause;
+
+ftgmac100_get_pauseparam() reports those values as the configuration.
+ethnl_set_pause() calls get_pauseparam(), updates only the attributes
+the user passed, then calls set_pauseparam(). ftgmac100_set_pauseparam()
+passes the values to phy_set_asym_pause(), which rewrites
+phydev->advertising.
+
+Can a partial ethtool -A turn a negotiated "no pause" into the local
+advertisement?
+
+For example, after linking to a partner without pause, false/false is
+stored. "ethtool -A eth0 autoneg off" then clears Pause and Asym_Pause
+from advertising, and they stay cleared after "autoneg on". With this
+patch, a later pause-capable partner then resolves to no pause.
+
+The same feedback loop cleared the advertisement before this patch too,
+and the commit message does not claim to address it.
+
+>  	} else {
+>  		rx_pause = priv->rx_pause;
+>  		tx_pause = priv->tx_pause;
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but is anything serializing
+ftgmac100_set_pauseparam() and ftgmac100_adjust_link() for these fields?
+
+ftgmac100_set_pauseparam() runs under RTNL only. It writes
+priv->aneg_pause, tx_pause and rx_pause, then calls
+phy_set_asym_pause(), which modifies phydev->advertising without
+phydev->lock.
+
+ftgmac100_adjust_link() runs from the PHY state machine under
+phydev->lock and without RTNL. It reads priv->aneg_pause, now also reads
+phydev->advertising through phy_get_pause(), and writes
+priv->rx_pause/tx_pause.
+
+Could adjust_link resolve against a half-updated advertisement, or
+overwrite priv between the user's write and the renegotiation? That
+could briefly reset the MAC with pause settings that match neither the
+user's request nor the final negotiated result.
+
+The old code had the same race on the priv fields and phydev->pause.
+This patch adds phydev->advertising as one more unsynchronized read.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220104733.891104-1-william%40wkennington.com
