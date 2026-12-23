@@ -1,54 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798051365;
-	b=kUVHS4eUpkt9uSx1F+q2OPk5PnnZsmMO+SYBEcZIf1SxG8JwLkh5GHZ0HvLTwlZWYz2C
-	 38xrgWFuHmMC6NUXnb/LN3Es/5rGHwa27wQKz0erATsU/rxfPZGndeLHTTV+mln42u1pM
-	 RTiAkisjGwdw9H5144gwNaw1u+LOA3qq40RLQvgJ9FH8bhdIAGsamvOBF64JZMvdZdzi5
-	 X+M+px2jF6gzKHiXpSzFWLDQn2tgCyd/VXoX7UWQZ3+O0xjsd3iX5S94u9hS3JwAae6OU
-	 tgPHoGLuqI5i5jzHqV6fuguw3RwWvzo5EoVIEQLawOob8EbGLBBDKYvB8DxpDv4sziw==
+	t=1798051399;
+	b=UHj8a7hoEUroBEookqtu/T681ziYqCBVqUM6rO2tuzZS5QyMfLaANVBNEHhNDlZ+nDRj
+	 iagm2hGf6m+76Mv7hC0oQqsJ7Mbpg4bCJbjvrmAFLP+KVrE3Q/oR9GUcCtU3Nl1OvRVi2
+	 S8AGmzsvnKwRR4rEK1/np2kvK6F0bB6DN/hEI/g3vIYYQW+2b/96UDgp2aBllSuXNyj2t
+	 TQ331QzcBq3zL6LDMqsTPkjdNyKTqTPLi+ygXnRQYOZeTWS4AZz5lVsKjADaxcLM+DNka
+	 jn1oFRk/0DG+e9eJr+YV8OSOI7uKSI/2RQgTAfOkgfUvGxIJal2/t5OhSZGCzkDgNIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798051365;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=UxZAKyDQS/gQpZcsXQwuhskfFORya1S45cF70ZJIBhs=;
-	b=cGRsK+kati95foGEEXkZwmEA7I3QdjoaH5fcN3Abi7YQbHhuPQPNvPHnpxYnKx0Wl7nN
-	 b86Ww2aBnhk55KlKd7dVacC4ZO7AkDvTKiMKPnC9BnoJFCHD1EhxR6FsKFmCZZDlVywcL
-	 tMbjD/Uo07Q5Efb24KajVCHAcoqYWciyYryzE+gp6gg1TvPWE8400ePFJnIIzTEGKpeGT
-	 kR3G6hy+p38XF+zstk71XdqaT+c2jjaY30wndExpdOYOx26mt+dAlNlNRZhTIavb+SB34
-	 br10WJ4gzPnKCNq3zOYGj+OfRsNriPWOHxxkciXwdUPMr/F8c1e/DS0Reejcf6AOUJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798051399;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=HB7xXZsOQPIRAADE/f1G3R37f+VFPJ7EhnrtYosQxFU=;
+	b=Z/zgoN0bHbNzeWun0enMJJTNL2pvB43d4ayt9YVdqi2gn415TswSutjcxmz1DDYLUFJX
+	 znNAeRgjxjOP82tTlgckhfRQsdCf6uGk1RqWb4/Y4uRdKztqV29aBCS8qlljD/g1A4EVr
+	 6x2SMHKa/0RfUvy/DOIv4loQSPjVJ1+66vbFrq7na5SiRLtuzifUzBmsmX1SqlGy1c3LE
+	 ykJ2XsHvEw6nvSEe6t6aIu/l/Ab/By8bhAMfRYQooapWFIySdTcITzxs9ZiFoYixNKDAf
+	 fcl4D/YamjheUgPE6TbAkyewo5Xxl2A5M3sXrO3qYU2m+5Qt2vIrJbtlkNFkblPwJnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.200
-Received: from mail-oi2-f8.google.com (mail-oi2-f8.google.com [74.125.231.200])
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=zpMd7geo;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 974D8606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 18:42:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 974D8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f8.google.com with SMTP id 5614622812f47-53c4858eb76so765898b6e.1
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 10:42:44 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798051363; x=1798656163;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D8E4606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 18:43:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D8E4606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=zpMd7geo
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1a2761c69fbso3742899c88.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 10:43:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1798051397; x=1798656197; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=UxZAKyDQS/gQpZcsXQwuhskfFORya1S45cF70ZJIBhs=;
-        b=fQk/nWJZ+W6WUNnlfq+4dUgDWmKVuy/yKq7rseCs0hejuTJJupIlnT2fIXqQiPMCG3
-         7AmIz21Yx+za7P04i+vqix6wRzVHl1lDHAgEDpK96+vNT5WSpasDm84SaLLXaZLOvgDL
-         nY5wH+bPuWx0Ach4Amg81CnXxPjPVMP19lYCNwjTBx8FxvgVMnDWEJ8tsRfVJ1X2BXqC
-         dUcPmDDiM/6OnWOtpapKPHzpdLYj0RL2zhtuwT4fHbBcqk4miu8VN/lvY1JkJkkAxD/N
-         dCuA35TDttkXTy/GXjgC8caYrbHJG6bOufioMA1U3y9pl9DbDyjAAqRSkl+wCNhPJccD
-         0s6g==
-X-Forwarded-Encrypted: i=1; AL+hErHpoCP0CEA0O0bKN5pSDeUH2hAO0uqHwawJMx7ynmSTK29mugnz69XXNRZF1iXA0oSMlXmuCzVIUD1fjEM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFjsREZjfLdPQJLyAKHCpDZdDooNmhSdzU+4nGxI9CKkAQYHIjm
-	EYtNltt2rXMCAYlxn7hEQAVFDWkasJvPFt7KHQivSrz1xFLAp7YSeIrYC7m7k/Q/cBaJE5XhLBj
-	8zY4jvM64jl+gJH6zIBJOmdUSnGqS3RQmh6hk7uVk/mqzdlnn97jVbdVc20U=
+        bh=HB7xXZsOQPIRAADE/f1G3R37f+VFPJ7EhnrtYosQxFU=;
+        b=zpMd7georupY8h112EvELTwhOh+tNOHYE2CatIZEbiItVWkGzDHblC2381+Lo1bdiw
+         SBaAaY7ZvB+z8Z9qo618znYF0SBfkvUpOGzlvA7f4tgwZ8xv+Mw3DThTCQut8/3O5cxv
+         vB+CersUcY/oi3Hl6PZzEJ7I4R0XKuwa3tlJKRJIWxVHBbMFcGdVl4itSSSN5r8BPqBJ
+         RQaOv5FtyVwgWqTIoXpDxw3eb2yg52rGlXykckknJ8L+JPnOxwB96fYeofL20KWInO85
+         KHlImYDWB+Lsr3nV61K+wwfqihDFnZZAByc7mm1U4/CKhcHR/OJFp6R9C4cBbeYdjOmy
+         VrFg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798051397; x=1798656197;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HB7xXZsOQPIRAADE/f1G3R37f+VFPJ7EhnrtYosQxFU=;
+        b=wJSWBez8QEw8gYDpqCZKvqgmyMVSZFH+9cxqz8+Kcbci3FEUqNpiHmmXdf+LhveIZy
+         7wW2ftqGQeRkXOHSe1+bDsvYh8XY6tS+nmXDwGi3/EkJ2pHGWqgcmRzRJm1aleP4eVCf
+         AadIhDxIr08di/2LgWrcrt1OqugYnp9EmVIE7qBHF5nJrUhPtUpDRT4lEHoMa5mLqdOX
+         5vkquPO/bqwXvoif1ymKjBb5PyfMG028nsDEfLMIgj5HkFxQfImjuxuYEyYYld9e30FB
+         jy4xYPPGRTqaZ9ybnDjwQgu8mXhiGzzMn/Hku2FPgGDk/LeZwcEuyQsh9cwNm5/Xi2hN
+         o4hA==
+X-Forwarded-Encrypted: i=1; AL+hErEkTmWgg1Z/YJKhao5Hxx68d/VYLxbtK0IffPnPB/BOBTucDj9JQmpw9GYJZ2E0GcQ3lYC2UWblQPYnLpY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHAyPYNC4Qc3nk1ut6tvzBTXumgNa20oQ+/E93+PKTJl6aAdqwt
+	zHte54R4E/kbp75QaK9TRItyD5Go+f174lThSTvOBzAlfQG+l42HRsnidLt+krE6XSk=
+X-Gm-Gg: AZFdTZcpvNSBUJZA/J5P9fvlsCdxHcg5DRgm1/uthEVqub4Ar6Oep+1vesl1z92VZ9v
+	JfRCsAH4VS/MpZEMdcwnHcgR46WPUPE3aBiqR/W9ZQtwCqRm2vDm2Tb42WVcBKK9c7lfYsJo/Rr
+	k97yIn5pX90wFYUsyf58AP1VfZySFCvc4e+38hcxz9k9XgcPKr5NF1StlpqhP3cf4ZFj9GIVxjH
+	OZUIMCX3bkwQdjip7M/g4KXMuZwF0+UbrBSDh4XTQX01o9B0HOtAzDpxelZgA60aOvsWihvhPx4
+	bgiSKSSjpk4AoViqx/1vqzkob4KzPjl99avnh3SAxoTUDT7jS3yIGEDeP6Jh0muil8rfa1SIByW
+	8iR8QfAD7yEZuB5VStdoNR8MykpiUr2bYlauCVfOI0Mr/DUm5Ncrgzn2hmuCl+uiY+LbZBTxs3V
+	ttXKrkUE5SZSeICrTV5TREqKkHUCZNfybEDRn8lL4Vy2P/Gc7DT9PnqWUzqVelUhfqVhLMt98LF
+	hkzvyYD/0s1JWlir7bfc5kzR2Z1Cd1ls4m4s6uMKjW6piUfAH0kxRr865vhjhoStc3U67gB2c1i
+	/oHABdaSbEL2g4c0f6dtKSZ9KLLj7Ju3zPNvo8D4J/n1moUtY9tf7Q6M98O9Jx8WxpGtKRvevDC
+	4p2OhwV8hPOA6+dFDesHWyBghqRL3PWPuqYy1fsOTuTz2fUB5y/xkQN0cOJZJwAMK5VVbWIOe
+X-Received: by 2002:a05:701a:69a1:10b0:1b2:48db:23dd with SMTP id a92af1059eb24-1c9b731b8dcmr5995969c88.16.1798051397356;
+        Wed, 23 Dec 2026 10:43:17 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c49572fea9sm32813336c88.4.2026.12.23.10.43.16
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 23 Dec 2026 10:43:16 -0800 (PST)
+Message-ID: <e953b382-d6c2-4f3f-b55b-b81b3f43971f@kernel.dk>
+Date: Wed, 23 Dec 2026 11:43:15 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,147 +93,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:4fe3:b0:580:4e95:e93b with SMTP id
- 5614622812f47-5899e5aede7mr5990598b6e.40.1798051363601; Wed, 23 Dec 2026
- 10:42:43 -0800 (PST)
-Date: Wed, 23 Dec 2026 10:42:43 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2c1623.eb87b31e.378437.0012.GAE@google.com>
-Subject: [syzbot] [bpf?] KMSAN: uninit-value in check_ptr_to_map_access
-From: syzbot <syzbot+b91a44b39eb17d062f5c@syzkaller.appspotmail.com>
-To: andrii@kernel.org, ast@kernel.org, bpf@vger.kernel.org, 
-	daniel@iogearbox.net, eddyz87@gmail.com, emil@etsalapatis.com, 
-	ihor.solodrai@linux.dev, john.fastabend@gmail.com, jolsa@kernel.org, 
-	kafai@fb.com, linux-kernel@vger.kernel.org, martin.lau@linux.dev, 
-	memxor@gmail.com, rdna@fb.com, song@kernel.org, 
-	syzkaller-bugs@googlegroups.com, yonghong.song@linux.dev
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] io_uring: defer request file release in completion flush
+To: Ruofan Zhu <zhuzhuzhuzai@gmail.com>, io-uring@vger.kernel.org
+Cc: Miklos Szeredi <miklos@szeredi.hu>, fuse-devel@lists.linux.dev,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261223170200.76021-1-zhuruofan.zrf@alibaba-inc.com>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <20261223170200.76021-1-zhuruofan.zrf@alibaba-inc.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hello,
+On 12/23/26 10:02 AM, Ruofan Zhu wrote:
+> __io_submit_flush_completions() holds ctx->uring_lock and calls
+> io_req_put_file(req, true), which can invoke __fput_sync() and block in
+> a file's ->release while still holding uring_lock.  For FUSE with
+> writeback cache, fuse_release() waits for writeback and the FUSE daemon
+> needs uring_lock to process the ring, creating an ABBA deadlock.
+> 
+> Use deferred fput in the completion flush loop so ->release runs after
+> uring_lock is dropped.  Task work still runs before returning to
+> userspace.
+> 
+> Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
+> ---
+>  io_uring/io_uring.c | 12 ++++++++----
+>  1 file changed, 8 insertions(+), 4 deletions(-)
+> 
+> diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
+> index e04c869..43e2353 100644
+> --- a/io_uring/io_uring.c
+> +++ b/io_uring/io_uring.c
+> @@ -1249,16 +1249,20 @@ void __io_submit_flush_completions(struct io_ring_ctx *ctx)
+>  	bool drain_done = false;
+>  
+>  	/*
+> -	 * Drop the files before the CQEs are posted, so they're released by
+> -	 * the time the completions are visible. Not for requests that are
+> -	 * requeued or still referenced, those aren't freed below.
+> +	 * Drop the request file references before posting CQEs, but use
+> +	 * deferred fput here: this runs with uring_lock held and a
+> +	 * synchronous __fput_sync can block in ->release (e.g. FUSE
+> +	 * writeback) while the FUSE daemon needs uring_lock to make
+> +	 * progress.  fput() task work runs before returning to userspace.
+> +	 * Not for requests that are requeued or still referenced, those
+> +	 * aren't freed below.
+>  	 */
+>  	__wq_list_for_each(node, &state->compl_reqs) {
+>  		struct io_kiocb *req = container_of(node, struct io_kiocb,
+>  					    comp_list);
+>  
+>  		if (!io_req_shared(req))
+> -			io_req_put_file(req, true);
+> +			io_req_put_file(req, false);
+>  	}
+>  
+>  	__io_cq_lock(ctx);
 
-syzbot found the following issue on:
+As far as I can tell, this regresses what aa001b5a2660 fixed. This patch
+also doesn't apply to any current tree, fwiw. I think the best way to
+make this work is by passing in ctx->clags & IORING_SETUP_SQPOLL,
+potentially mirrored in ->int_flags.
 
-HEAD commit:    204d9a62039b Merge tag 'liveupdate-v7.5-rc1' of git://git...
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=14fb9fbb580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=e827de4d0c646b4
-dashboard link: https://syzkaller.appspot.com/bug?extid=b91a44b39eb17d062f5c
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+And please generate this against for-7.5/io_uring.
 
-Unfortunately, I don't have any reproducer for this issue yet.
-
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/8ab3b45173a6/disk-204d9a62.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/e76b1142288d/vmlinux-204d9a62.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/1520606c3d42/bzImage-204d9a62.xz
-
-The issue was bisected by AI to:
-
-commit 41c48f3a98231738c5ce79f6f2aa6e40ba924d18
-Author: Andrey Ignatov <rdna@fb.com>
-Date:   Fri Jun 19 21:11:43 2020 +0000
-
-    bpf: Support access to bpf map fields
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=1b4e9fee-b7d8-487f-9074-db0c3e205797
-
-AI-generated root cause summary:
-In check_ptr_to_map_access() (kernel/bpf/verifier.c:6914), the local variable
-`u32 btf_id` is declared uninitialized and passed to btf_struct_access() at line
-6955. When a BPF program reads a scalar field (WALK_SCALAR -> SCALAR_VALUE) or a
-pointer to a non-struct field (WALK_PTR_UNTRUSTED -> PTR_TO_MEM) from a
-CONST_PTR_TO_MAP register, btf_struct_access() returns without writing
-*next_btf_id. check_ptr_to_map_access() then passes the uninitialized btf_id by
-value to mark_btf_ld_reg() at line 6960, triggering a KMSAN uninit-value report
-under CONFIG_KMSAN_CHECK_PARAM_RETVAL=y even though mark_btf_ld_reg() ignores
-btf_id for all types other than PTR_TO_BTF_ID.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=b91a44b39eb17d062f5c
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+b91a44b39eb17d062f5c@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 41c48f3a9823 ("bpf: Support access to bpf map fields")
-
-=====================================================
-BUG: KMSAN: uninit-value in check_ptr_to_map_access+0xe5f/0xec0 kernel/bpf/verifier.c:7456
- check_ptr_to_map_access+0xe5f/0xec0 kernel/bpf/verifier.c:7456
- check_mem_access+0x2fb6/0x3ee0 kernel/bpf/verifier.c:7990
- check_load_mem+0xfbf/0x1a60 kernel/bpf/verifier.c:8107
- do_check_insn+0x1cae/0x11f00 kernel/bpf/verifier.c:21664
- do_check_block kernel/bpf/verifier.c:23295 [inline]
- do_check kernel/bpf/verifier.c:23429 [inline]
- do_check_common+0xbc2a/0x19140 kernel/bpf/verifier.c:24785
- do_check_main kernel/bpf/verifier.c:24892 [inline]
- check_funcs+0xffb/0x2d90 kernel/bpf/verifier.c:25168
- check_pass kernel/bpf/verifier.c:25186 [inline]
- do_check_all kernel/bpf/verifier.c:25456 [inline]
- do_check_mains+0x3760/0xbb20 kernel/bpf/verifier.c:25712
- bpf_check+0x7637/0x78a0 kernel/bpf/verifier.c:27994
- bpf_prog_load+0x1f5/0xd70 kernel/bpf/syscall.c:3367
- __sys_bpf+0x16a4/0x1860 kernel/bpf/syscall.c:6764
- __do_sys_bpf kernel/bpf/syscall.c:6886 [inline]
- __se_sys_bpf kernel/bpf/syscall.c:6883 [inline]
- __x64_sys_bpf+0x111/0x310 kernel/bpf/syscall.c:6883
- x64_sys_call+0x1203/0x3350 arch/x86/include/generated/asm/syscalls_64.h:322
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Uninit was stored to memory at:
- check_ptr_to_map_access+0xe58/0xec0 kernel/bpf/verifier.c:7456
- check_mem_access+0x2fb6/0x3ee0 kernel/bpf/verifier.c:7990
- check_load_mem+0xfbf/0x1a60 kernel/bpf/verifier.c:8107
- do_check_insn+0x1cae/0x11f00 kernel/bpf/verifier.c:21664
- do_check_block kernel/bpf/verifier.c:23295 [inline]
- do_check kernel/bpf/verifier.c:23429 [inline]
- do_check_common+0xbc2a/0x19140 kernel/bpf/verifier.c:24785
- do_check_main kernel/bpf/verifier.c:24892 [inline]
- check_funcs+0xffb/0x2d90 kernel/bpf/verifier.c:25168
- check_pass kernel/bpf/verifier.c:25186 [inline]
- do_check_all kernel/bpf/verifier.c:25456 [inline]
- do_check_mains+0x3760/0xbb20 kernel/bpf/verifier.c:25712
- bpf_check+0x7637/0x78a0 kernel/bpf/verifier.c:27994
- bpf_prog_load+0x1f5/0xd70 kernel/bpf/syscall.c:3367
- __sys_bpf+0x16a4/0x1860 kernel/bpf/syscall.c:6764
- __do_sys_bpf kernel/bpf/syscall.c:6886 [inline]
- __se_sys_bpf kernel/bpf/syscall.c:6883 [inline]
- __x64_sys_bpf+0x111/0x310 kernel/bpf/syscall.c:6883
- x64_sys_call+0x1203/0x3350 arch/x86/include/generated/asm/syscalls_64.h:322
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Local variable btf_id created at:
- check_ptr_to_map_access+0xc8/0xec0 kernel/bpf/verifier.c:7410
- check_mem_access+0x2fb6/0x3ee0 kernel/bpf/verifier.c:7990
-
-CPU: 1 UID: 0 PID: 8292 Comm: syz.1.941 Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-=====================================================
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+-- 
+Jens Axboe
