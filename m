@@ -1,52 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.158.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798042107;
-	b=ZITJ3Nocxeb7Ks6L3vGEy8IT2PMnZ8HiGBjBu3ICyBUnush8fF8qgojOzbxv5z8llH9+
-	 97IuLHwGRPTFWmooDPUIagJ0wrM7QWRJrtMVi9adwsVgtSJ3XnK+tu3+jWRVr2jHW0vn7
-	 K4kubvQvrJHjlWv8Fr4452M8OEe4JGOjaxjRo5jOn+fTAF+WFDYIrytMm0iLPRuEphsZC
-	 CnZigfIRJl8rAFtCsNwHO4JADvCmCqNzm4N5BO2EgyUX0E3dohKCsMA3NmkHTrYqYHdUB
-	 4NSJIamP3emvBfd/bqAkF4h37athDtnv9zAJ08nyD422cTVjx/NsjsXU+BTkVB9cP5A==
+	t=1798042149;
+	b=UUKdoe0LiTVb4lP3CguofMSsQKXeexnwYXjMTs4S5EuZEVIqjH1IGzi8cAUKOQsQOvlp
+	 SKM8Wk+JRv+kNqOPsUu3mMdrbmhx1zZY1uviAN1yKIARYG90UkSXZ/MeBC5rzrln+dNWv
+	 +CAfRXvIiouro11+IUZrziIIjtYBEMzPJO0NO14PHoP7EqiG3RyqORxOaVABcSFdapgP4
+	 ZtMMZJwWMpW3t1q7/GuFgiZK+7y1LnN3Q3daVN9JsJV2jUgFZam0roR72uskDyMcfiAJD
+	 2h/uuS0luAIA76lz6MeJpgaeg8mPt4zs8z0txyS/CNXRpgVy5piVnMj8JqD4UgUwZhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798042107;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=tpWmVK8j7NWAu47Dt+msz4OHaiC+9tEBAfVBmIxmRic=;
-	b=FoIzd9oReNyV4NEuPs4WH495Oq7D2fEBnAMeSNLnvTwHEq34O2hlbSYdxBtt2WEtyWL2
-	 7uWQdrLX2yvc1kaulOmT4+BiX8hJVAC5kle5SNuCCE4Nm7CtXo6F7I/gn5KD80+ptZWAi
-	 7vgwGsH3x2AzV5AHVUNvhI8U/r0rBFThjrdFugonQSzjHMzB16Nhmx4rfxBUx6PivZcWp
-	 3lfeyoINUv2qCEDuVwfJyHMl3apVFVjBI61kiPn2hEtWUvr+1Dtm8eVf7VTrmPjC918b3
-	 mRdEheLPp7wsBr7suLgp2W0qelMH3ocyfu/3AjGfLcvSyKDRIL/wTRLrqOy4bN12+gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798042149;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=9kiQibuqhZ80LO/+/wBA+Ntcy+KX3KXgD743HPJ/LqA=;
+	b=KfxpzywsDYduSGi2ceX4c+uCBkr1FhQLn/IQ1TpEocmqrVXqNRQKd4fONuxUGUL4PkpN
+	 QJC5PwNM9Sy7ftt4BY+nyl2KDAp7QzhhMDB9gyVI+cAVBzTmhy0GB46WxcAILq+tCVtlA
+	 8HNuGBbK4oUiaEqdfOdGj0f+f7KQpATUqsrMV7G5I1+OjMnnVVqPKJN5Jc/k7bwVYcxKX
+	 UiHRu5uEPqntdESfu2IZJGUs1UKahUeP/OszH5jKUR7KZ+FG/akWoxjtqdXEIm5oxINjX
+	 xHaKv6BlWzaQ5DsOKyabhyVpS9jSCHxIp3p/C3wsPdGtmum52zKI+hSAzN2V8uhajog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=enneenne.com;
-	spf=pass smtp.mailfrom=enneenne.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=NmBr2eMJ;
-	arc=none smtp.remote-ip=62.149.158.147
-Received: from smtpweb147.aruba.it (smtpweb147.aruba.it [62.149.158.147])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=linux-foundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=UCsWNjcE;
+	arc=none smtp.remote-ip=209.85.208.48
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1342606A687
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 16:08:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1342606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=enneenne.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=enneenne.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D30B9606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 16:09:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D30B9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=NmBr2eMJ
-Received: from [192.168.0.184] ([151.47.158.112])
-	by Aruba SMTP with ESMTPSA
-	id gOt3xeDp7hnl0gOt7xtnLS; Wed, 23 Dec 2026 17:08:26 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
-	t=1798042106; bh=keZ9UQHssZNWngs2sVC1qvFaewtUnMigeqC1ygQ/oeQ=;
-	h=Date:MIME-Version:Subject:To:From:Content-Type;
-	b=NmBr2eMJLTzUHgGYsRXdFM0cR0pZvIToWWu+zW8HIicVqvoYbYu2+sO0IfXMQpwvo
-	 NTl86B16zsYBsgmfvIEni/7/MCegBb1MDCi3pvdY2L/0HGYQeap2Kh18puaNt3s4TG
-	 +B9zMXn4GNAcMJNYr8kxGiwp7vdQtuDc6nH0PqcYMcB8SydTrIK1/dlIP3mXjEz+w7
-	 IeZgc/Tw4ys1VyXgWM3ckmHz2VYlb2/fVn64ayik1AWDOEtMDJ9VGGbBWN3Y+3JeQ3
-	 g40Lze7FabaeNwvZJNiDskpeGGOXBdl67FQAKs3gjCK5NR+MF4vZFfKkVN1rBy0Va+
-	 p+J1MZzN18+zA==
-Message-ID: <bb9dbbf0-73c0-44b5-b42c-b520b7720f51@enneenne.com>
-Date: Wed, 23 Dec 2026 17:08:25 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=UCsWNjcE
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6d27e65e629so3198427a12.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 08:09:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linux-foundation.org; s=google; t=1798042146; x=1798646946; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9kiQibuqhZ80LO/+/wBA+Ntcy+KX3KXgD743HPJ/LqA=;
+        b=UCsWNjcEtXGrFNYwWFFZ5M43TnwlPz3unU9tEgv1rlNBRgA+mL9Jph8tkAlqngLDiH
+         CfupemXMrn5a3iGt/WaJMLUIn7H98BbR0CAY1yf2/qUkHPGYcjpXOv2d+R29O5ZcuHDo
+         Jliv6ujm+oKlaU5/ULhzAYQwvlsXsK+gRY/VA=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798042146; x=1798646946;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=9kiQibuqhZ80LO/+/wBA+Ntcy+KX3KXgD743HPJ/LqA=;
+        b=s3YgndjRfuWDQl5lbyj8piEjf4kZAh4wkTTvKeAD+i3vEi6+H0xl8g+n6nqb3DoSE0
+         /93ux1hEfdNOdCDYx3msW20faIz0E8ilkBt4hW65otr1y5r3V1o80z0VIFnOviV1V7Zy
+         fA3wKhkpHiuIKwtvt6CajOYIbqZkcVQ7HyTWU5rag4D2jdNLOrNBezlC/mM+msToFEoU
+         GWxdi79uEegAWJohRv9TzrogYkRbV71db/ZZZcGjV2ROsspS/l2ZmZcfwFdtzo/f0ouY
+         Ynrf2y0IvSiqnScvw4Xe2w2KsN2egilDPd8nUTppYS6IOSaZCMAsC1yg0xBFxQuONWz6
+         ZYXg==
+X-Forwarded-Encrypted: i=1; AL+hErFHeVVADxZlG+s6n5uu5uEus+4njo1uURZ2cIScRjYPrItH9MsZ0+CDcubb/UW/khgHP4BMTVSaCMLUxhE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHEbKndTONDXZesfDlHFpUm46HIAoeNH/XLB1bjumN/vE0cEv8q
+	0Qi82ZCv9kng88cERrYw7Az3QjB9gF2y4Kon+Dq8ci76bTD3p1JmZzIw23tHtEwCs3qTj4kde3S
+	G9OWvRTM=
+X-Gm-Gg: AZFdTZcli/9QSP3LzjVmbXnF1Zl52k6LXFTCNB248BvWYk4S3r0S0aZeu/H/As/gAVK
+	aSsBAzllGqI8JcKOgb3caqqjLHpfw6qsbVaiq7JUfMI0tJB1n2i1IeEZ3b1hJlOQazs2Wtz2RIy
+	CX5g5na2qnth4ZqcJ0VXquLlJ6WuvEbqwLmTeyp0f7l3mqGR+4psMvEvo1deWDo/1r/9mLs7SFi
+	oWRoBJLpUu7m11C5CVZwTabJFICJeQcN67l1eLaBPouBoSdKllVXeJs5Jfz5G/mlR8XBsyT3bL2
+	vNhhLCDj0APsn7npnx2DqdvLbX+LI9QuqHyDMzQiUEM/iTNZW97bYGsMv8mFLFGrEfy96893ZwY
+	LYunTmDHng+jYrUrx3++v6wj3aByX82nliQa+t75E5u+gh3v16aezNc+5JUmdQueCVc6DAahTjh
+	NaIqGFPT0XdBgCryPHUKSRn6QeDlPGup7MsCxYXvgRUfhM3AOs/jL80LtBYyE8Wk8OSNNtGC9Fy
+	TO70vQAkhnJIFZZCZg5rLyxCDqf4rmx6gEJv9K97NhcFK3g0KFOyuDuwhqVtxSclj0NVecQHiSn
+	l6VxPfyc4Q9lrIwWS56DkH2iSgcT0x2ZGIrVW2kTGhYferYFy5ZJK6AQ3Q0tsMhQY6rHjGz8BFU
+	o9Mj3kW2xspqb3Ki6+7vnuTlj
+X-Received: by 2002:a17:907:7904:b0:c52:590f:5919 with SMTP id a640c23a62f3a-c59ea803c29mr422213866b.13.1798042146145;
+        Wed, 23 Dec 2026 08:09:06 -0800 (PST)
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com. [209.85.208.46])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a77407asm345969066b.87.2026.12.23.08.09.05
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 23 Dec 2026 08:09:05 -0800 (PST)
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6ceed5105cbso2563580a12.1
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 08:09:05 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFg/DTNVp1UA7eeqsFlgXFwzRxjfFK/I1MsSyNK3TRCFcep/0ls3BRS/xlazajcSYENxbAaaMbfg6S/uTg=@vger.kernel.org
+X-Received: by 2002:a05:6402:2811:b0:6d4:55ba:6443 with SMTP id
+ 4fb4d7f45d1cf-6d455ba6786mr1869809a12.20.1798042145602; Wed, 23 Dec 2026
+ 08:09:05 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,64 +94,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/4] pps: clients: add Intel TIO PPS capture
-Content-Language: en-US
-To: KhaiWenTan <khai.wen.tan@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Jonathan Corbet <corbet@lwn.net>
-Cc: Thomas Gleixner <tglx@kernel.org>,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, david.zage@intel.com,
- weifeng.voon@intel.com, hong.aun.looi@intel.com,
- christopher.s.hall@intel.com, khai.wen.tan@intel.com,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
-References: <20261202172254.1188109-1-khai.wen.tan@linux.intel.com>
- <20261202172254.1188109-5-khai.wen.tan@linux.intel.com>
- <364ad34a-0785-4b84-85c1-9cc3a881cdb6@enneenne.com>
- <a82077b0-1da1-45a8-8b97-5ee9feffb720@linux.intel.com>
-From: Rodolfo Giometti <giometti@enneenne.com>
-In-Reply-To: <a82077b0-1da1-45a8-8b97-5ee9feffb720@linux.intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-CMAE-Envelope: MS4xfExawDYMypWcpuO364MdyGKiVUC2CHlL/0T5IpzraRySVfBDKw7mdWpjOt5faSzofJkqZ6T6/uqoApI7Ku/BF7ZlactB+nlV5jAPkTyfBXaxsIGhXzM6
- pEMxfJqtA+k/NFCLoKnsAeDWuRsgVVWr4YeW4MdeTsE7eTWKKo1sSQEbC7xgNIiCvdVN7DE458go19DjydE3I9I6ybJtvNwrqSU0T6Ck6cTpIN1hGdmHqHrQ
- as5O9koLk28wux2wXapNeTz27OGCtdzy10UzCnUoCnZFNmSKkj7s3/vZiLBWezsxmdZuoxpbnqzNyXv51QCX97sum/Fyn6K23GlCAFy+dsQnxmy6to7x+pOO
- 9gGTkR3tfCsAtbUd5/RKu1Dr2bv6lceD69HTATfb+lLd7kCZpJa20y1xe0GDIJudHrNbEFW1OroneaI8YvAC5JRWOORqoQ7CLvak4XGPfd58D0r76csfWj7Y
- sbordzEb7KJrmaZ7Qkh4wgFubtEEIqSROgXML4PG3jhWxVox1vnA3P2fUHLi7kZo98Pjnf/3TWS/PdIlv1ya9rKk+GINpQPz6VPeAiu1YIZngj5k3BifaF2Z
- UDqLrSVPlQfrhSz+RFSSBvu6
+References: <20261219165855.4e4afaee@foz.lan> <CAHk-=wgkJXcdv=KDdv1nxmm6AiigEB8TjNA6QBV=0ZzdGigp-A@mail.gmail.com>
+ <20261223071809.3cbfaed4@foz.lan> <4d7fa59c03c5464894f3134bda970210@ite.com.tw>
+In-Reply-To: <4d7fa59c03c5464894f3134bda970210@ite.com.tw>
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Wed, 23 Dec 2026 08:08:48 -0800
+X-Gmail-Original-Message-ID: <CAHk-=wh2aqTOM2CECreZxhD7JH_Yr=QJyZcndiH1ZE59-4T33g@mail.gmail.com>
+X-Gm-Features: Aa3M54ppuqTSA0LZD2uDGe4vqe2KdGEW_teY6aGo64W9yD4p-Xs38ZT5PRhHClM
+Message-ID: <CAHk-=wh2aqTOM2CECreZxhD7JH_Yr=QJyZcndiH1ZE59-4T33g@mail.gmail.com>
+Subject: Re: [GIT PULL for v7.5] media updates
+To: Hermes.Wu@ite.com.tw
+Cc: mchehab+huawei@kernel.org, gregkh@linuxfoundation.org, 
+	akpm@linux-foundation.org, linux-media@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, hverkuil+cisco@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 23/12/2026 09:43, KhaiWenTan wrote:
-> The TIO pin is exposed as a bidirectional interface, we would like to preserve the flexibility to configure its role at runtime.
-> 
-> Would it be acceptable to retain capture_enable to support such use cases?
+On Tue, 22 Dec 2026 at 23:18, <Hermes.Wu@ite.com.tw> wrote:
+>
+> The driver was introduced in v7.4, and I'm not aware of any application
+> using these controls. So I don't think a compatibility mapping is needed.
 
-Do you have a real use case for this? The role depends on what is wired
-to the pin: if it is a GPS, wouldn't enabling the generator put two
-outputs one against the other?
+Good. Let's just keep this in mind in case somebody complains. Thanks,
 
-I'd prefer the role from the firmware, with the generator as default so
-nothing changes on current systems. And if somebody needs to swap it at
-runtime, wouldn't unbinding one driver and binding the other be enough,
-without a new attribute?
-
-[snip]
-
-> However, the TIO hardware supports runtime configuration of the physical edge used for timestamping. We would therefore like to retain the capture_edge attribute solely for configuring the hardware edge-selection register, independently of the logical PPS event type.
-> 
-> As PPS_SETPARAMS does not currently propagate the requested capture mode to the underlying hardware, it cannot directly configure the physical edge selection.
-> 
-> What is your thought on this?
-
-You are right about PPS_SETPARAMS, but the edge is still a property of
-the board: can't you read assert-falling-edge at probe with
-device_property_read_bool(), as pps-gpio does?
-
-Ciao,
-
-Rodolfo
-
--- 
-GNU/Linux Solutions                  e-mail: giometti@enneenne.com
-Linux Device Driver                          giometti@linux.it
-Embedded Systems                     phone:  +39 349 2432127
-UNIX programming
+           Linus
