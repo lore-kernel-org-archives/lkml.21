@@ -1,54 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798042885;
-	b=uLKqyVrinRpK9NeixSe4Q4DXiDXoXZ+UNtxHm7uIbI0kj9xSynNDE3EVQDNVFjx3FIZC
-	 eoOh6ZmoviS16c4jSO+koAtWD6IGyQb8an0IYjpRAxKpKOqTgyR+h8d11+tAErdIeBUHa
-	 L9tVJZeKp1gybg0za6cqjAA7vqzl41Ah4xgB9fNjavVpte16DSuexe5YiIIkgLmSAjYSU
-	 eFwyHHQqIGkeTONSnNQZCk4MQgHlHRYdJ3xr4WMhwEkYBeoScV3ZuJXc893563bYLn7e1
-	 2rFlDVb4Sixr/MwFrT4DwoQLsh8qFKVlgsxLErT+4h3r8y3YVXp/8kEWGmuHOrRkHew==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798042885;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ibKoacmzGSb6yFDvBNTUqP87lpPuRi6x/lq4B8tRvnA=;
-	b=4FQQ1+ZwQTv7TizCZrSlWpTJh8iKTXfsmSxV0jK58OKMsOLngtIhtKANvuzqfBfD8MI4
-	 g7VeVT+fAjZ3AbLBQIY9wQpfWuSIf9O+Q2YfTSaIJUToUgx96/mDKcDfwom7Husf2pKvK
-	 Saozkame1sEZCYcsDf2dQh80LXZYTR7fGCGnwh9xiLQhhMrF7MnqRHNNt1rVyOolrgZuq
-	 3nUgJQQ5VefpnSKRCtpk61MpLcNJhjHjJyy985826GInx2+KiZTE0jUmvrwAHbXhXmGAy
-	 XpXaFbm4ExV2SfQaMeNfOx95i+74DREGb2GyiRURwqJ04U46VT478pxG8RuElfefA/Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HYeAKcyA;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.20
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798042948;
+	b=0dHhY6o9r9G4bSZ1UAuudjisLnM8lSNtbM81KFQccWuLqCyaY9ooASnBeDDzUcBv+zWz
+	 TN+Ck4q0Nw5k6qEGtVuDDU+sLaL8XaHH8nABjDSLvWzNm6tuMCRLx4ue4u5b2Sv5yRdmx
+	 a2pwWxgubDhDOMlWWtPccjtpk5End9S4IqARg0lV8SLr1svgzbM0rt1h7cIF4nmmZt+3a
+	 WBZOihujaHvM/HSf3NT6JMg5eSbXOPwjtAIS/FaR25Agwe2gpl8S4D5Kv+3nYaRUMRzuv
+	 t7MBBMsiIvkK8c4eS2jGU1FV81VTqIHb26y0k8O7NBueTO6avjpiCcpD+JM8MGy/63g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798042948;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=cwpJe/a42NZ3ebV7A4Ke2cOPebOAdGMnRllxlWzeRj4=;
+	b=V9h+zAiYldESQOkvyFAcpDAU8riqTDQ9lvHKEvEErTilWIVflJMZ89GZpI0HlTyt81l4
+	 sGG3r5aRAp0WGVSHOisdqRXD9wG06LbOB0I16/EDbC/fhOTjQJTKyhWv3kP5rkjyG61Bu
+	 Manax6tdz3jY2kEC8ijns027NPjIMtDP4BVk6FF0RwzXhwYdZWVT2PZi9WTkP2gRb6A6X
+	 uDEi3Pldo5aqrsKVO2cbq/ET4aoWfXhP51pUnVZphilfFwmmhhGGgkS5giVOGQZ3HmiX2
+	 PsbwXrM9vGJ/EDrBiLXkgdHTJhJ7SsgMY0ANK7pYMp75g9LAuZmp51lZnLtRSTIPGVA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=kjzk9GXz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.20
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011020.outbound.protection.outlook.com [40.93.194.20])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE2A6606A31A;
-	Wed, 23 Dec 2026 16:21:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE2A6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51187606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 16:22:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51187606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HYeAKcyA
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
-	bh=ibKoacmzGSb6yFDvBNTUqP87lpPuRi6x/lq4B8tRvnA=; b=HYeAKcyATPqSpdQd8XYmj/VKR7
-	QCPykzcRKKHagUVLdRAq0PtcM4sxH5iSkwhCTT+CEteIVP1yEhr0KJNeUMxgfjJq4zwPlsj8bE7/d
-	3Rg7d2G9NK+CwaizaqOb5Mkv1PKQVXt1AxV05eEyOgcu6Vx4hJ8PqfvuwEXOQ2BgZjQnHuXDzMWMC
-	ntFUCxvXn+pqqRgi5fJ3JFvx2UN8q7Oueh2aSSswvSudp4x077IeNYdRaM4qYD5Y6rQnp9ruKToEw
-	N0OXQ+R9pJZ3VsuloVVvhA/UCLibu23kB+X3kbvoCooVZIQFOtMYElCR1BTY6NydOuCRV1nmirOI8
-	mVBt3Z0Q==;
-Received: from [50.53.43.113] (helo=[192.168.254.34])
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgP5Z-0000000DnTY-2Xl7;
-	Wed, 23 Dec 2026 16:21:17 +0000
-Message-ID: <454cbbdb-b198-4617-b1bf-bb073d47dc05@infradead.org>
-Date: Wed, 23 Dec 2026 08:21:16 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=kjzk9GXz
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=FgkS+7AILcbXiBYoiKtf6DdcKtfENfeZ46fmWZTrOOStZKh1WvPZcki3UeT0uDwzmL8TSvuJnKNK+xICMMUFFcMp4baynGNyuMxwkLGzdNa9+P1ebev5fQ2pbjPzb6suqkXr0qYfaLLFOCAHVIh+GP9E1gd7WW4hFB+CjgHuwZYDiFFDZh/bUo4rFDp5ZTtxsrXyrkaQvbBXNiiQIIjn8wXDjazJORxsPAb5icLq3b2n8GCTnp3pkf0wAqwOB5aHRTv6fYiSgfvRsEu4zs9Yw5Ehi5cXA9GOU5xNbiAADLPAIiEF5KSAcrsvs2eyYwT+IhUeoe/Tget89eRHggmlgA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=cwpJe/a42NZ3ebV7A4Ke2cOPebOAdGMnRllxlWzeRj4=;
+ b=HMxi0qQgoYoReF3gUF4y7CqXJnG2Mw3/yb75pYmzRCow3aSBhECY7Kxuzp3spzHteWv/b7SMTS9qFcEf2FDogPw4h2TTdmeiGTMBt+gE2C3cyG29ZnWgp+/s+52PCNhdOdZ8BuF2XQA6MFK9RlnNP7j+oUv9BBpaEywrKKgfdZH7zupL1/vBvsnSy1rlJhYhR8HpuvdIuFDJ6LcVHnUNSgrW5sQX6FfPvQZypUAZ1pgav1hZh4JP0y6aYjWB/2JmLejuD3UL+hEu6lg8WqDQfvFJFHvc0g/ZbuEPLQBBVXmW3kHyOgM01pwi0Qt+WPvYZxxIYoqfWlidTKjVgi/SoQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=linux.alibaba.com smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=cwpJe/a42NZ3ebV7A4Ke2cOPebOAdGMnRllxlWzeRj4=;
+ b=kjzk9GXzdqd149jPHGw/CbCFAVFgI7Bp9N49VHLlLUy55t+URhOpf/aBahZ6QkCMTR6d7yzli3HKpB547x78Bbzd6l8QBhSA0bJEsLJOm9v6L3AONwMm9dMShdZCZ1PzCNx+GMo+ZDLtT7y6gxHf8S0zNbgb3MjhAxsJ1aCgPoM=
+Received: from MW4PR03CA0242.namprd03.prod.outlook.com (2603:10b6:303:b4::7)
+ by PH0PR12MB999090.namprd12.prod.outlook.com (2603:10b6:510:38c::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Wed, 23 Dec
+ 2026 16:22:23 +0000
+Received: from EA8PEPF00000008.namprd05.prod.outlook.com
+ (2603:10b6:303:b4:cafe::aa) by MW4PR03CA0242.outlook.office365.com
+ (2603:10b6:303:b4::7) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend Transport; Wed,
+ 23 Dec 2026 16:22:23 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ EA8PEPF00000008.mail.protection.outlook.com (10.167.249.231) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.755.12 via Frontend Transport; Wed, 23 Dec 2026 16:22:23 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 23 Dec
+ 2026 10:22:22 -0600
+Received: from amd.com (10.180.168.240) by Satlexmb09.amd.com (10.181.42.218)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57 via Frontend
+ Transport; Wed, 23 Dec 2026 10:22:19 -0600
+Date: Wed, 23 Dec 2026 16:22:17 +0000
+From: Ankit Soni <Ankit.Soni@amd.com>
+To: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+CC: <joro@8bytes.org>, <vasant.hegde@amd.com>,
+	<suravee.suthikulpanit@amd.com>, <will@kernel.org>, <robin.murphy@arm.com>,
+	<iommu@lists.linux.dev>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 2/2] iommu/amd: Clear stale GA log status when enabling
+ the GA log
+Message-ID: <mhrnh7cyat4cdc2rkouvrrcowjug2fwgu52jqt5rahzlpe24kd@cgiv6yo2tlqb>
+References: <20261218145834.1269554-1-guanghuifeng@linux.alibaba.com>
+ <20261218145834.1269554-3-guanghuifeng@linux.alibaba.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,55 +110,122 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] docs: iio: Link to the hwmon documentation
-To: Andy Shevchenko <andriy.shevchenko@intel.com>,
- Jared Frazier <cscidev001@gmail.com>
-Cc: jic23@kernel.org, David Lechner <dlechner@baylibre.com>,
- =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, linux-iio@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261223112013.46640-1-cscidev001@gmail.com>
- <ayvvhHYsyznUUvFB@ashevche-desk.local>
-Content-Language: en-US
-From: Randy Dunlap <rdunlap@infradead.org>
-In-Reply-To: <ayvvhHYsyznUUvFB@ashevche-desk.local>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261218145834.1269554-3-guanghuifeng@linux.alibaba.com>
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: EA8PEPF00000008:EE_|PH0PR12MB999090:EE_
+X-MS-Office365-Filtering-Correlation-Id: e3830395-0cb0-4b1e-bac0-08df6110ecfb
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|82310400026|1800799024|23010399003|376014|4143699003|56012099006|11063799006|6133799003|18002099003|22082099003|261021121427099003|261028144727099003|261026121527099003|261102123227099003|261022105027099003|261022075727099003|261021123027099003|261009223027099003|10067099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info:
+	3DK+TYTE/hzohGdMS5E2aulZiqxa3lewtvJaZAmFCjdH4Il8XUJ0EqFBUABIsBeN7XJG9GOsFDsdm6gCm6EBmDC5duhBf7fzLl55ci801CH753KzQ6mfr0v+l4lq85U1MqThX8EU8cazqF52vEKKGzzJNWKRfrvVNEytiSYKj7g7HwlpV4ZeQX91UjGZkKc3ctH9X/amXFv2eqcay8GGD3m/11+fSqwhrk5dUd2w2GgCF0huP4+4TA1ePhfB6R560RPKrCu9gKYCtg5M/W96p5uFoWbAch+j+d3NU4NnD6M08pCRjWXlRw9ecnEV7otbbUjGNLpP9Hd2fBjmT6neSGlldJ3e2x2k9fbUtioqdBvx1FU5GOA3+toyOSxGjwThN/G0y2dVGb1znqqUznQ6Td50KrlYD0OtorwyxRfQ/Lqdu7dc4NP72HLx1Wt2fTxxB1nEkkrn2NwYY+pak684S06koaMmxZohptKWKPm7XDP/K+Qq9WAQcB+tHgwAnfaEedT+NHsZPRXi5qf9R2p2GH6ai38QlL1OqdqQD3WInHyCDQ/H/6Pz7Q+dBM0bk2JZEmE4ibtbuhuUBO9CFS/vy6ljK2QFhK4LHDubPEY6RTqK9VEi0RgnzkqX9RK9fDTM1n5egLuJcmaC/24TNPJ2OIhEp5KtbBktpHA8f+EvcIr7/mEkwWzpgW6ziVzG7h/ePc2lL1cH3nDxpL0nC2QSLw==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(82310400026)(1800799024)(23010399003)(376014)(4143699003)(56012099006)(11063799006)(6133799003)(18002099003)(22082099003)(261021121427099003)(261028144727099003)(261026121527099003)(261102123227099003)(261022105027099003)(261022075727099003)(261021123027099003)(261009223027099003)(10067099003)(261026140227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	TF+PWxbqbClXjpno8+CjMrSJUrgokR2ePpwvHKufT8KxkW0s/dZEq98pmjkik89OnFsRU5PFqnKXSBpT/SM8hGUoSUqAGhX2J9LwWRqh3FhD5uKtbQDD6PZT+E5DU6SL7CRIFusgWRrLePM3XH1yfyzJUQG7m9ea2vHaBCFhLEgxtd0q7wnpEQ3VwFy23/0GRaxqttQ94HDEDiBUzBJfnHy9Om8oUL+m8h6svQEhcdcyvw2BhpJtJ3uP45+vbjmCAcmmUctS3rhjZhRKKUhjKguVByvrDwLhnZSRGVU9tEy3PfXlO7iO7eGrWltawsv2qZwWtdmWCXbOcktk/hCO75SfvrxvbuFtAILozD/uGVMcE9hMV6Grz3vNdg9P4qYgScuDZiZol+e/MeEc/Ibs0j/ynenfN9diCCnGD21KvST5WKBMahuYCWJ2twvY8NIg
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 16:22:23.1839
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: e3830395-0cb0-4b1e-bac0-08df6110ecfb
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	EA8PEPF00000008.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB999090
 
+On Fri, Dec 18, 2026 at 10:58:34PM +0800, Guanghui Feng wrote:
+> GAInt and GALOverflow (MMIO status bits 10 and 9) are only cleared by
+> a system reset or an explicit W1C, not by toggling GALogEn, and
+> neither iommu_ga_log_enable() nor the kdump disable path in
+> enable_iommus_vapic() clears them. A stale GAInt suppresses the 0->1
+> edge for the first entry of the new GA log. A sticky GALOverflow
+> stops log writes, and its own 0->1 transition does not raise an MSI;
+> with no interrupt in flight at enable time, the overflow restart
+> path can never run, leaving the GA log permanently silent. With
+> AVIC, interrupts targeting non-running vCPUs are then not delivered.
 
+The interrupt is still posted to the vAPIC backing page; only the GA
+log wakeup notification is lost. Please reword.
 
-On 12/23/26 7:57 AM, Andy Shevchenko wrote:
-> On Wed, Dec 23, 2026 at 12:20:12PM +0100, Jared Frazier wrote:
->> Link both mentions of hwmon in the IIO introduction to the hardware
->> monitoring documentation. Rewrap the paragraph to keep the source lines
->> within 80 columns.
->>
->> I proposed the links and chose the final line breaks. I used an LLM to
->> interpret the kernel's submission guidelines, suggest the Sphinx link
->> syntax, and draft the commit message.
 > 
-> Move this paragraph to the comment block after '---' line below.
+> W1C both bits in iommu_ga_log_enable() after programming the ring
+> and resetting the head/tail pointers, before GAInt/GALog are
+> enabled, and in the kdump disable path once GALogRun has been
+> observed clear. The log is disabled or not running at both points,
+> so this matches the clear-before-enable step of the overflow restart
+> flow. Runtime overflow recovery still goes through the restart path.
 > 
->> Assisted-by: LLM
+> This restores the first notification edge and log writing after
+> takeover or kdump. Wake notifications lost while the log was silent
+> are not replayed. The spec does not say whether GALogEn itself
+> clears GALOverflow; the explicit W1C is correct either way.
 > 
-> No tag is required.
+> Fixes: 8bda0cfbdc1a ("iommu/amd: Detect and initialize guest vAPIC log")
+> Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+> ---
+>  drivers/iommu/amd/init.c | 24 ++++++++++++++++++++++++
+>  1 file changed, 24 insertions(+)
 > 
->> Signed-off-by: Jared Frazier <cscidev001@gmail.com>
-> 
-> ...
-> 
->> +:doc:`hwmon <../../hwmon/index>` and :doc:`input <../input>` subsystems.
->> +:doc:`Hwmon <../../hwmon/index>` is directed at low sample rate sensors used to
->> +monitor and control the system itself, like fan speed control or temperature
->> +measurement. :doc:`Input <../input>` is, as its name suggests,
-> 
-> Wouldn't be better to use full pathnames as other documentation files do, like
-> Documentation/hwmon/index.rst?
+> diff --git a/drivers/iommu/amd/init.c b/drivers/iommu/amd/init.c
+> index 69f38ca8ff87..5f4991a49253 100644
+> --- a/drivers/iommu/amd/init.c
+> +++ b/drivers/iommu/amd/init.c
+> @@ -987,6 +987,18 @@ static bool iommu_ga_log_enable(struct amd_iommu *iommu)
+>  	writel(0x00, iommu->mmio_base + MMIO_GA_HEAD_OFFSET);
+>  	writel(0x00, iommu->mmio_base + MMIO_GA_TAIL_OFFSET);
+>  
+> +	/*
+> +	 * Toggling GALogEn clears neither GAInt nor GALOverflow. A stale
+> +	 * GAInt suppresses the 0->1 edge for the first log entry; a stale
+> +	 * GALOverflow stops log writes and its own 0->1 transition does
+> +	 * not raise an MSI. No interrupt is in flight at enable time, so
+> +	 * the restart path would never run and the log would stay silent.
+> +	 * The log is disabled here, so W1C both bits, matching the
+> +	 * clear-before-enable step of the restart flow. Runtime overflow
+> +	 * recovery still goes through the restart path.
 
-Yes, please. automarkup will pull the titles into the generated output.
+This is too much verbose, something like below would be enough,
 
--- 
-~Randy
+	/*
+	 * GAInt and GALOverflow may be left set by the previous kernel,
+	 * and toggling GALogEn may not clear them. Clear both so the
+	 * first entry raises an interrupt and logging is not blocked.
+	 */
 
+-Ankit
+
+> +	 */
+> +	writel(MMIO_STATUS_GALOG_INT_MASK | MMIO_STATUS_GALOG_OVERFLOW_MASK,
+> +	       iommu->mmio_base + MMIO_STATUS_OFFSET);
+>  
+>  	iommu_feature_enable(iommu, CONTROL_GAINT_EN);
+>  	iommu_feature_enable(iommu, CONTROL_GALOG_EN);
+> @@ -3120,6 +3132,18 @@ static void enable_iommus_vapic(void)
+>  
+>  		if (WARN_ON(i >= MMIO_STATUS_TIMEOUT))
+>  			return;
+> +
+> +		/*
+> +		 * Clear stale GAInt and GALOverflow left by the previous
+> +		 * kernel: GALogEn transitions clear neither. A stale GAInt
+> +		 * masks the first 0->1 edge; a sticky GALOverflow stops log
+> +		 * writes without an MSI, and with the log halted no restart
+> +		 * can ever run. This W1C matches the clear-before-enable
+> +		 * step of the restart flow.
+> +		 */
+> +		writel(MMIO_STATUS_GALOG_INT_MASK |
+> +		       MMIO_STATUS_GALOG_OVERFLOW_MASK,
+> +		       iommu->mmio_base + MMIO_STATUS_OFFSET);
+>  	}
+>  
+>  	if (!AMD_IOMMU_GUEST_IR_VAPIC(amd_iommu_guest_ir))
+> -- 
+> 2.43.7
+> 
