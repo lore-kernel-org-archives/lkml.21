@@ -1,112 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798015350;
-	b=Tzviztnc8EPUFyb57ET62VITcSmW4KC7MKChEHynjQeIk7gRl/V1Kz2xFZTnKaRsV4tm
-	 Ll4XKuuWZayu7bA5ymkbdVSKax/wM0O9hZkx0IrIDgTn1tdl7D/S5wAKj4Q5bhiC3O1yU
-	 ay6vNd7AEY1G8XCRJB1wSSy5igxjxCkAkly31oXkA2MdroGEBS5s/oMleMtUdecSUH6R8
-	 ZBcmRL3myBhGXetVlFP1IKwg+GBpKZ12cbiG4MYp7MrGpTfOKeLddwY8rqcJsqfqc45oo
-	 uklGTGDSTb4drf5ckEBjBL8jnj/ndVeT4Mw0ZkNAY8HwF5M0Rf+Y+TcqImLPdtHEOyQ==
+	t=1798015358;
+	b=YzgJFDI0zbjDRTyOnLwPz27Ik3ed3cIo6vmD714cuPZS2uSmQKoZTjPEltbce9QU4Ytg
+	 OswxHz4WPzEjs2uXi9VtWnjO6O1UFqHPc1PSm7gEE3wz/JymR3S/CFAK1B5UFw6dE1srK
+	 kiErkSd6MqFxNSrHrzNRf62F5ihN/qhalkyx2+0Dkgp1i0OCzsUqiGVqA5SR5F0tu/WaH
+	 jCh6PzxXnRvozFrJxFpa9DOUQBlIC4qPyW+pxfNkdFb3pAgEpxb+JumuqxAspquhryE1j
+	 Rk5A93BtpQ+S57Iszrc+VNOTQd/CETVSoUIad+HZUzrCtYtTRVQeQLeHGMm9oDlaoMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798015350;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=YgDzBTM08Ucc3qBwH7n3TaOMgqHAQ/G+AhafGKBGp/k=;
-	b=EX7RY9urNiJHynn2mKz3kq/Jbc0izCvGNxn2P6xf6hBBLaCGDWKkaN7gGUmORlvYinXL
-	 8jEOxtdc1pF+/8FISxNXBteG1UMiekUQ1IqJH8arB565O2tjKND/JG6rZu0jDlg9SFXDa
-	 S5NcN1/x79uZgOSHVsiJFZIjhFOtojqabq5dy9ot8oWFrBdWectZizXqO//qGD7CjQMyU
-	 AGJVw4uW6CjV0Nm6C6IhHi1qGdED6gRA287gALG4JLWNZd2/Y6WNLs2SrmMMTXXTV49GE
-	 /sZj/muJSIKYA5LfdVRz2Il3Q3iop969vsOuBG1kw417AaQX548NXWVTt+doeEpwd5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798015358;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=RbDOptqgMv8St2LlNsCUe4+S7mmYkKV+esz3meHgkyw=;
+	b=pLeMCus1in0NQJFHT3y3/hBWFIdg8JunzJYZYKzSqwn/8HsnuejeIJ0WmgXw0SQDvw8c
+	 2p9TArR+KdfnurYd+duAgvBGgVBQcoVusxDtGD+QdaTdGwlHqi6xV+KJcbWuKEzRXOgyN
+	 wIib6+RVJ+W+7QUfmpa76Z8/3ZcKroDtzm+aDK/NDhPK+l28aAGqEGtoIwm5WIWPRtjQi
+	 nwKRT6hm3Z6hV0AknfPV+3q0pFkzzEdOb2srNpvgOBl2IoKIZYQzzW5V08ikvibSI4c1T
+	 tKGqCFyfdTdWLlRsrB/5CuTiG+wpHWXrLQvzgtKMM/re2DpAbEbYN+3Bs0a2frJ9/TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KTxnaga9;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eDeG9zqk;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EGPJilP+;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DEEA606A33D
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 08:42:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DEEA606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72D70606A31A;
+	Wed, 23 Dec 2026 08:42:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72D70606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KTxnaga9;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eDeG9zqk
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN7pI9X1020685
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 08:42:29 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	YgDzBTM08Ucc3qBwH7n3TaOMgqHAQ/G+AhafGKBGp/k=; b=KTxnaga9Dhb3Lmt+
-	/ChGg5s7i4PL4X/LsDoH1kM0M6MPxuAhmhyZau+cP512mRIlPj+Ovt2XKNGvgv81
-	NX/h7aeJFBITynkfm3UGWQ6UKjRpTbbDKUjnJgEOSVxqaI2P8n+/5FXysXc7uHES
-	ZegNtMmV/kClVs7wHWHKNkeJ8trU09EnHFfB9j/s4GNAyGCnxjTxNCvZoXwdlbaP
-	tDW5gQtvPA6B09pi6YmTSbz1F98QuVjFmCrZjYgfNKe2d4kD1xQLkv6HzjlvJcWV
-	xnanOnxziG+ZKpw402IJPjN/vjhsIlDUfmQZfL3pjjCtgqlNgd5pBAxWapmpksYm
-	U59jNg==
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jr8q1rh21-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 08:42:28 +0000 (GMT)
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38d063f057aso86219eec.3
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 00:42:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EGPJilP+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798015348; x=1798620148; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YgDzBTM08Ucc3qBwH7n3TaOMgqHAQ/G+AhafGKBGp/k=;
-        b=eDeG9zqk/jvgnBe8zbWBL0rv/0alhGVmN3DpBvtx6yA3bnyU7XWSf3xz1zqpHAeU/J
-         XiEoHThM+O3LUwCMZPCDhaPfgLeme+uJ/+bhkr4D7+S728awYn2nm4x8HHhw49LqmXc1
-         XPRptY4G0U3FZXVn/nmRaG5j6fAKVxhKG7OB9OhTA+wJJkS2QT66XDvScVtvbXNDIRyv
-         q/JoFdgLb9677IhLkwhyyKY4lXMhg8DPGXDnI6xBiEzW2mVsuOGPOzse7VYRauHoy1UI
-         1ditEgJz5NE5jRW2bHm0esnDqsbupCWSq/cFVce6ly2nPYQ7ORh0Nr8IApvkMm16jgKp
-         M1tQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798015348; x=1798620148;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YgDzBTM08Ucc3qBwH7n3TaOMgqHAQ/G+AhafGKBGp/k=;
-        b=Gex1RwW5I5Vsb/FfYTlI/ZHeIAl5UHGrAXWeGCqOHQaKNomcYsq763o8VuPVi32ns0
-         9kc9I8E5zOjrSe3plVi9L7IbE1qToeasaIa9LB+5Vv7BMJJfIHGLgiu5ixtnudNujyVB
-         VfEwwmrqQP8VkCQUXdJTn8vTGe17GpN38Ph/EwT0FySmWtYxr8sjVfJ/mdLw1UfrZrlR
-         Svb/9N3XqgAIK/21Pz4MQW8Oo2aFsSaps0O6YSY0CfzZRbOgTn28U2gn8SlPLS2wAHxS
-         1esYxGpUExKKbGRfDEA2bJZ8ZaMzkWgFCJ1o1B0tOtl4Fb0V1XVTnFiOI5canbTTauT0
-         ydFA==
-X-Forwarded-Encrypted: i=1; AL+hErHkfYzjQ8RYjkA17hd6592+sVJ4OmwVVOSX+cvrQHi4EefAgfg8RsuV45sg6MBUt4OfS4jXg0SANsqejtA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEf9IXzlwUNsv7cRhgNH+yVEmv7CD39OWkf3cO0zf/78fy8Nwb0
-	w4ks560tosmhQQUZkKd3l0wfxNjbnpsEIhAuYPkSSs1XB06OQgbNx92dgIZa4jdLKQkO15K7qzV
-	QussuClln83tsycpEirdpnis+2RYxIja+KwhHOYK3gMX9+0hce/8coEXCNxqyVP7WaMU=
-X-Gm-Gg: AZFdTZcfdpbh3RknEH2L9X5OQEGfAiJIOu1K/qAtG4xLf47R37D1pcWGJuJy6I7ScAX
-	rO3plgrATUdH2u17ioNAgBFiheFMr+U9MpZGTlqZJO4tMl2WJ4aStCKtAW8qot11SoCKvID1MK6
-	12Vsx/FJo9fTda1HW+009Z45rk7+XE0xPx+I/cl49pu5zsctv5rwPAIxQKrW4cBfygH+kpzFv2S
-	jRh2VOJHV96+KyG8nwhmGNumSvbEOStAtiOuvk7Ng9VGWlVTYzdYxAZLgUcO4jNJhytVNeigOb1
-	qM8Ik6RUPffT7R9X6sj0vOJHzLtOA0pxodzBy/RcOaKnbz6364wn6Qn5EnXMZ+VFzOkTWLWKLLA
-	l1DKltTK2Mu4ytL/NludbKj3HinF7y/Yqv/79UU0c+a7PC1Lzb/mrDbtyRbTm7tF4CtEHoUaozA
-	1l6hH+q7g=
-X-Received: by 2002:a05:7301:428c:b0:38a:b758:a26f with SMTP id 5a478bee46e88-38b27838a6cmr5775513eec.2.1798015347960;
-        Wed, 23 Dec 2026 00:42:27 -0800 (PST)
-X-Received: by 2002:a05:7301:428c:b0:38a:b758:a26f with SMTP id 5a478bee46e88-38b27838a6cmr5775474eec.2.1798015347450;
-        Wed, 23 Dec 2026 00:42:27 -0800 (PST)
-Received: from hu-weiden-sha.qualcomm.com ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38adaa0ad4fsm15227221eec.15.2026.12.23.00.42.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 00:42:27 -0800 (PST)
-From: Wei Deng <wei.deng@oss.qualcomm.com>
-Date: Wed, 23 Dec 2026 14:11:58 +0530
-Subject: [PATCH v2 3/3] Bluetooth: hci_qca: Add QCC2072 to the PCIe M.2
- auxiliary driver
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798015359; x=1829551359;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=RbDOptqgMv8St2LlNsCUe4+S7mmYkKV+esz3meHgkyw=;
+  b=EGPJilP+7lSAIwh/qdT+0XbjAxnnokqIDc4Fjonms/lVWPN8F/mAL0oC
+   m4VDDuH/ewRC92Gy4duAZ0PKTi2ZFJQfBGpCzo5rMUGpzgBIAp3iAonjt
+   fz6368Y00oI1SOA7UpbJzQCF+7Lq4wqo7ICAuYx8blagSX+WJvCt/+mMa
+   Wuz2JsTe+ZdgUiThTfP3tob9XzDCRJE09zvo0BDDXa3OFrs7+ABgEfFph
+   90FJmc+cwSr3b424MNREMJuHdsBS6POZ3aY7EaJAKm+J+cKd9tTa22hJQ
+   tLAxX40TcQpoPiXDJkfWegXQmPX4HxWK0bZJhllFQgALnzoVCdmq/yedz
+   w==;
+X-CSE-ConnectionGUID: Lot8uZ2sTvWyY2Yft6pYjQ==
+X-CSE-MsgGUID: 9hNfqYO1RnWNBBAi5LhPZg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7056832"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="7056832"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 00:42:38 -0800
+X-CSE-ConnectionGUID: vO8D6Z9tSjqydgGpWHe0eQ==
+X-CSE-MsgGUID: /bZv85lKTLq5Ep4+B0M78w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="19796380"
+Received: from linux.intel.com ([10.54.29.200])
+  by fmviesa006.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 00:42:38 -0800
+Received: from [10.107.18.217] (unknown [10.107.18.217])
+	by linux.intel.com (Postfix) with ESMTP id 301CC20B8CEE;
+	Wed, 23 Dec 2026 00:42:35 -0800 (PST)
+Message-ID: <c5da05e7-f915-49c0-a6c3-80e86b96a35a@linux.intel.com>
+Date: Wed, 23 Dec 2026 16:42:33 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,81 +76,172 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/4] pps: generators: synchronize sysfs and registration
+ failure
+To: Rodolfo Giometti <giometti@enneenne.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jonathan Corbet <corbet@lwn.net>
+Cc: Thomas Gleixner <tglx@kernel.org>,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, david.zage@intel.com,
+ weifeng.voon@intel.com, hong.aun.looi@intel.com,
+ christopher.s.hall@intel.com, khai.wen.tan@intel.com,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
+References: <20261202172254.1188109-1-khai.wen.tan@linux.intel.com>
+ <20261202172254.1188109-2-khai.wen.tan@linux.intel.com>
+ <86d64577-1cc7-432d-a2fb-077d44bd4b1e@enneenne.com>
+Content-Language: en-US
+From: KhaiWenTan <khai.wen.tan@linux.intel.com>
+In-Reply-To: <86d64577-1cc7-432d-a2fb-077d44bd4b1e@enneenne.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-b4-qcc2072-aux-v2-3-477c63dbf9fc@oss.qualcomm.com>
-References: <20261223-b4-qcc2072-aux-v2-0-477c63dbf9fc@oss.qualcomm.com>
-In-Reply-To: <20261223-b4-qcc2072-aux-v2-0-477c63dbf9fc@oss.qualcomm.com>
-To: Bartosz Golaszewski <brgl@kernel.org>,
-        Marcel Holtmann <marcel@holtmann.org>,
-        Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-        Manivannan Sadhasivam <mani@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
-        linux-pm@vger.kernel.org, quic_chezhou@quicinc.com,
-        cheng.jiang@oss.qualcomm.com, shuai.zhang@oss.qualcomm.com,
-        jinwang.li@oss.qualcomm.com, xiuzhuo.shang@oss.qualcomm.com,
-        mengshi.wu@oss.qualcomm.com,
-        Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
-        Rahul Samana <rahul.samana@oss.qualcomm.com>,
-        Yepuri Siddu <yepuri.siddu@oss.qualcomm.com>,
-        Vivek Sahu <vivek.sahu@oss.qualcomm.com>,
-        Wei Deng <wei.deng@oss.qualcomm.com>
-X-Mailer: b4 0.14.3
-X-Proofpoint-ORIG-GUID: ZR_1htCZsp1UuOyCdOz57aAHHcmtYEmI
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAzMiBTYWx0ZWRfX9MOrWzXEQ4eC
- w/1f6azvK0wNx5FUC7mJCAaEFFAJ5572YVSU3IvCvE5zjaRt9f6GB65u6hUJZnImaaUVQcLeN8G
- 0l4OSoBW9e2tPZIYkUBN7TTumge5TjY=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAzMiBTYWx0ZWRfX71HPSiNjpBkW
- +w8dPTormxTbTxCPdfQ1TNv/d0W3wnDtrC08/v3QrSYvVToU+UfnVjkbNiyRwTBrRh3kBj2z2tn
- uZJmTXHepze0M5ESxNnPL9YqBOO3JwBTFhyw0IizgcwZqDJpTE8KPnWMKWL6/QKqLMMqI4v5eMp
- s/cLtXQYkbvNDWOSX0Hk1ZerZsA365f5HA1JPGtc7eSL3QPZiKGUjNuB0Pq1JoiOVtp3Kryj57G
- VIEZqguXjZ9+9Ay55btrH7Kp9Ee/ujWAJmRzaKjajgDK5iQaIhD8ewFF3uIsW10fO8bkCTWwRPb
- GlEJXeoa9IAld1dedekEg8s2/MWQfLNpiRao4MvVgH/gNmzjGFAqC6LyOGXBsFwXl3k//r7+PdF
- jHb2yhHyWLLxNbQCXl+1tqjrRvOYSDzkk1+qk4k8hFsB6fa74abtvbgchhvxUQz3SLl9zMcvvvj
- 7Fk7HsldhGDVm32OVPw==
-X-Authority-Analysis: v=2.4 cv=eZ6o7LEH c=1 sm=1 tr=0 ts=6b2b8975 cx=c_pps
- a=Uww141gWH0fZj/3QKPojxA==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EUspDBNiAAAA:8 a=URzXOxsbkQoo8dNX-AYA:9 a=QEXdDO2ut3YA:10
- a=PxkB5W3o20Ba91AHUih5:22
-X-Proofpoint-GUID: ZR_1htCZsp1UuOyCdOz57aAHHcmtYEmI
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_03,2026-12-22_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 suspectscore=0 bulkscore=0 priorityscore=1501
- lowpriorityscore=0 malwarescore=0 phishscore=0 impostorscore=0 spamscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612230032
 
-Add the QCC2072 Bluetooth device exposed by the pwrseq-pcie-m2 driver as
-"qcc2072-bt" to the auxiliary device ID table, so that the auxiliary
-driver binds to it with the existing QCC2072 device data.
+On 12/21/2026 5:28 PM, Rodolfo Giometti wrote:
+> On 02/12/2026 18:21, KhaiWenTan wrote:
+>> From: Voon Weifeng <weifeng.voon@intel.com>
+>>
+>> Serialize sysfs callbacks with ioctls and source removal using the
+>> existing info lock. Reject opens and report a hangup after removal.
+>>
+>> If cdev_device_add() fails after making the character device available,
+>> stop the generator, invalidate its driver info and wake event readers
+>> before releasing the device.
+> 
+> IMHO this patch does several things at once: are you sure it cannot
+> be split into simpler, independent patches? If so, could each message
+> also say what a user would see without the fix (an oops, a hang, a
+> wrong value, ...) and how to trigger it?
+> 
+1/4 do can be split into few smaller and simpler independent patches. If 
+do so, the commit message for each small patches can be explained in 
+more detailed.
+>>
+>> Fixes: 86b525bed275 ("drivers pps: add PPS generators support")
+>> Signed-off-by: Voon Weifeng <weifeng.voon@intel.com>
+>> Signed-off-by: KhaiWenTan <khai.wen.tan@linux.intel.com>
+>> ---
+>>   drivers/pps/generators/pps_gen.c | 20 ++++++++++++++++++--
+>>   drivers/pps/generators/sysfs.c   | 27 +++++++++++++++++++++++----
+>>   2 files changed, 41 insertions(+), 6 deletions(-)
+>>
+>> diff --git a/drivers/pps/generators/pps_gen.c b/drivers/pps/generators/pps_gen.c
+>> index 474e17c36458..8f68061b8698 100644
+>> --- a/drivers/pps/generators/pps_gen.c
+>> +++ b/drivers/pps/generators/pps_gen.c
+>> @@ -42,6 +42,8 @@ static __poll_t pps_gen_cdev_poll(struct file *file, poll_table *wait)
+>>   	struct pps_gen_device *pps_gen = file->private_data;
+>>   
+>>   	poll_wait(file, &pps_gen->queue, wait);
+>> +	if (!READ_ONCE(pps_gen->info))
+>> +		return EPOLLHUP | EPOLLERR;
+>>   	return EPOLLIN | EPOLLRDNORM;
+>>   }
+>>   
+>> @@ -134,10 +136,18 @@ static int pps_gen_cdev_open(struct inode *inode, struct file *file)
+>>   {
+>>   	struct pps_gen_device *pps_gen = container_of(inode->i_cdev,
+>>   				struct pps_gen_device, cdev);
+>> +	int ret = 0;
+>>   
+>>   	get_device(&pps_gen->dev);
+>> -	file->private_data = pps_gen;
+>> -	return 0;
+>> +	mutex_lock(&pps_gen->info_lock);
+>> +	if (pps_gen->info)
+>> +		file->private_data = pps_gen;
+>> +	else
+>> +		ret = -ENODEV;
+>> +	mutex_unlock(&pps_gen->info_lock);
+>> +	if (ret)
+>> +		put_device(&pps_gen->dev);
+>> +	return ret;
+>>   }
+>>   
+>>   static int pps_gen_cdev_release(struct inode *inode, struct file *file)
+>> @@ -209,6 +219,12 @@ static int pps_gen_register_cdev(struct pps_gen_device *pps_gen)
+>>   	if (err) {
+>>   		pr_err("failed to add char device %d:%d\n",
+>>   				MAJOR(pps_gen_devt), pps_gen->id);
+>> +		mutex_lock(&pps_gen->info_lock);
+>> +		if (pps_gen->enabled)
+>> +			pps_gen->info->enable(pps_gen, false);
+>> +		WRITE_ONCE(pps_gen->info, NULL);
+>> +		mutex_unlock(&pps_gen->info_lock);
+>> +		wake_up_interruptible_all(&pps_gen->queue);
+>>   		goto put_dev;
+>>   	}
+>>   
+>> diff --git a/drivers/pps/generators/sysfs.c b/drivers/pps/generators/sysfs.c
+>> index 6d6bc0006fea..43d833383fe9 100644
+>> --- a/drivers/pps/generators/sysfs.c
+>> +++ b/drivers/pps/generators/sysfs.c
+>> @@ -18,8 +18,15 @@ static ssize_t system_show(struct device *dev, struct device_attribute *attr,
+>>   				char *buf)
+>>   {
+>>   	struct pps_gen_device *pps_gen = dev_get_drvdata(dev);
+>> +	ssize_t ret;
+>>   
+>> -	return sysfs_emit(buf, "%d\n", pps_gen->info->use_system_clock);
+>> +	mutex_lock(&pps_gen->info_lock);
+>> +	if (pps_gen->info)
+>> +		ret = sysfs_emit(buf, "%d\n", pps_gen->info->use_system_clock);
+>> +	else
+>> +		ret = -ENODEV;
+>> +	mutex_unlock(&pps_gen->info_lock);
+>> +	return ret;
+> 
+> pps_gen_unregister_cdev() says the sysfs files are gone before info is
+> cleared: can a sysfs callback ever see info == NULL?
+> 
+pps_gen_unregsiter_cdev() will be calling cdev_device_del() before 
+clearing pps_gen->info. cdev_device_del() will guarantees that the 
+associated sysfs callbacks are not running or runnable, so sysfs 
+callback won't be seeing pps_gen->info == NULL.
 
-Signed-off-by: Wei Deng <wei.deng@oss.qualcomm.com>
----
- drivers/bluetooth/hci_qca.c | 4 ++++
- 1 file changed, 4 insertions(+)
+Since the info NULL check are not needed, I will be removing it.
+>>   }
+>>   static DEVICE_ATTR_RO(system);
+>>   
+>> @@ -30,7 +37,12 @@ static ssize_t time_show(struct device *dev, struct device_attribute *attr,
+>>   	struct timespec64 time;
+>>   	int ret;
+>>   
+>> -	ret = pps_gen->info->get_time(pps_gen, &time);
+>> +	mutex_lock(&pps_gen->info_lock);
+>> +	if (pps_gen->info)
+>> +		ret = pps_gen->info->get_time(pps_gen, &time);
+>> +	else
+>> +		ret = -ENODEV;
+>> +	mutex_unlock(&pps_gen->info_lock);
+>>   	if (ret)
+>>   		return ret;
+>>   
+>> @@ -49,10 +61,17 @@ static ssize_t enable_store(struct device *dev, struct device_attribute *attr,
+>>   	if (ret)
+>>   		return ret;
+>>   
+>> -	ret = pps_gen->info->enable(pps_gen, status);
+>> +	mutex_lock(&pps_gen->info_lock);
+>> +	if (pps_gen->info) {
+>> +		ret = pps_gen->info->enable(pps_gen, status);
+>> +		if (!ret)
+>> +			pps_gen->enabled = status;
+>> +	} else {
+>> +		ret = -ENODEV;
+>> +	}
+>> +	mutex_unlock(&pps_gen->info_lock);
+>>   	if (ret)
+>>   		return ret;
+>> -	pps_gen->enabled = status;
+>>   
+>>   	return count;
+>>   }
+> 
+> Ciao,
+> 
+> Rodolfo
+> 
+I agree with the reviews for 1/4, will update in v2.
 
-diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
-index c0361dc0d960..24d166a4579c 100644
---- a/drivers/bluetooth/hci_qca.c
-+++ b/drivers/bluetooth/hci_qca.c
-@@ -2986,6 +2986,10 @@ static const struct auxiliary_device_id qca_bt_aux_id_table[] = {
- 		.name = "pwrseq_pcie_m2.qca2066-bt",
- 		.driver_data = (kernel_ulong_t)&qca_soc_data_qca2066,
- 	},
-+	{
-+		.name = "pwrseq_pcie_m2.qcc2072-bt",
-+		.driver_data = (kernel_ulong_t)&qca_soc_data_qcc2072,
-+	},
- 	{
- 		.name = "pwrseq_pcie_m2.wcn6855-bt",
- 		.driver_data = (kernel_ulong_t)&qca_soc_data_wcn6855,
-
--- 
-2.34.1
-
+Best Regards,
+KhaiWen
