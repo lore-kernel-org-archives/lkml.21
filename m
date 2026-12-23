@@ -1,99 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797984228;
-	b=C9UBljdCiNHh8x+aI4o7wGdIUXABlOXUSFsMpXApCGL+zhtbAHfHRy4x2XXoVhwahNnD
-	 a/9QmXoK0huohr73LASeUK03QWFaKb8TZPiBEf2unv1ealHhCEVFAKHqbszCm2JDaz96a
-	 IAh8y5Y3CEWims2gVchNB897ega2tcwYvJb+lB1itwh1sR8ueQLK2LOn2bKzsQGBt6iAr
-	 hyzhcrOMqY5eKMB8wjwT6z8jSrXuwSsXO1Wk6ZGKtziA94dhDEtT1ubNqs3HwCUDrRTwv
-	 HRVHrzY5GI1PNnhnFDIIczdu3UYhhch+dXqiwysP8pvkxZQ9M9xOaTKtAujK9vUcgjA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797984228;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797984721;
+	b=l2S0iCn1U/svsYfNNuv/x6HF9jo53UDjVd+DtvZj7nb40LiWlWCl2yPR+Wyfwhklzv2D
+	 EPgo5sQj6GUwFekD+ylc5rfryJu/+lZbvFqO29RqqGNWe8GtRPGWEcphflJCiZq2EKQF0
+	 ADFzLGxrUpKgxb9Machr7HQc1K2X3f8p+/Jt1mCLoeGDsZma5oxSNgvE+F4fTdiSPOwzY
+	 zmZsNppLNEMb0vq869Gt4g0s2/DJjJw+gVupjhVLIhmuC+URh97VPCnkLQFROmeFypq0P
+	 2UCe6dVVa7VNyagz+BGvbZuHMJb3dGWGvqzWAfsI5Wr3HSY7kKyuLfAjn+hH5chS4OA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797984721;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=tVFt4MKtwDSuWwHZKW6ooi+cYUYzm3/XmnQppH3CETE=;
-	b=An6juh0OCUjCUjYcyLDZ3VZ4kip9KaFVg8nedMsaoO3P0MEWTYx0b7Io9Najdvm45qOf
-	 8HN6OsA+YpYZWi+WFQdpmreEYD5DQX44mpXkoB8tbFxJbJEBLuwuaPQCrRNcHqs5Y/kk/
-	 3fc5dyv9ei6k2r0p57ZLhy1gWIT9wi7d2pg3UoBS1GTMdQ4u6qAbCNIUMILquhmFsLfxi
-	 QfhY9/WI5JuqgkKBOJDKeXEE1a2T/5ad3qYofypxgD/n+ji3Zwr+yzBxhmspZpjL2v1Wi
-	 GZtCbYSJgCEJExSOY/LcCnwKHryXyNxnBHERrEz+jcMHtTTHtQ9PQsoDidSYwvH0n2Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vs4C4PQV;
-	arc=fail smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=lXd78Jn+azz9yNbL7+PMcZZPx2RjKj3v3TPhY1UAHeg=;
+	b=EQiJfZ4zq1y2dzxsLWs23pvJdKqL0jVtJ+Sjg9myxCvX4Fd03bUtBblUYyTbJbIQtT3X
+	 WOXmuM8q7X1lobvccG5SXiLW7xdZLvLAniU+l8A4fTcnVyb013SO51itrTw/dqS3IDIcJ
+	 VyfdurXMjsfEjX3jhKm3xDUsEGmb7xJ2VfZkplxUCHg0m8TAwbnxgg+gHRFMgqRBzasIR
+	 UWROZ5zlGUUnAye23qbh9G7pA2Tg0UHvq8oVe4eWKk89MtOBbVdVQXVLJwfYCq8Vx3mMI
+	 /okkVtvHbgoT+lUnOWDcqsdauPO3Vm6M2fmKQtoDn2yn7G1AdRfqXZl7Kvv6LDxX7fA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iFEZvoBe;
+	arc=none smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DD75606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 00:03:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DD75606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 799B8606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 00:12:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 799B8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vs4C4PQV
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1c9so21689a12.0
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:03:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797984227; cv=none;
-        d=google.com; s=arc-20260327;
-        b=LsgdAJNopGlpl/BAN7kWbdI0IrDpl+rZFlip7O6bE0XB1DYw+UQ0zAQrgrY6V6yxD9
-         7ThrNoYZ+Jl+00MRWi3ej/6ir69vmhBk04ADd/Bc79JwNFBT2Cvn1XtgM0yQc81z31b9
-         yNkU2rObk0WgykUppdlBtYBZ8fXJdZlBtgfezDfI4dFirEVpWHDKTqIlZlbzHAjA12Ss
-         LfJv0CVq+EdkbCJvl375pq8NNdvJ87VI/Q66VxoLmx83vu9qRGkxgaUtqktMPKl0G0Wr
-         JRPRGQ9RNKmkofq7doDFYTeF0Us4vPXcSil93lEJNA+ILDj6Ol+NdiDiwdeA0LjmB+ya
-         J01w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=tVFt4MKtwDSuWwHZKW6ooi+cYUYzm3/XmnQppH3CETE=;
-        fh=PG40M9wNJD9jSbDBGnt63kiPL6KQd91r1cR3mz/VDec=;
-        b=oFb4KJJ1qaneyuxC8cy2KgaaTnavNCTp5eOSbOx1RBA40iEIqGjqrNjsvGO6EXMgeZ
-         MPNRY9B/nDBm8Ksv0xTjYRQIwNTuiZLxkrR7NlClkVyM8tKkp0OY/Xj2PthhL1rrDV2+
-         j14KuTQStYnYuZmqmxgDUMxCNk3GVIiMBvg2hf81iPCkNwioIapUWACvYfAXXDnEZwk+
-         6JWHi7nIb4BbJ2MYW0lpQ6xanBl6KODe5McP3DqXheGYL5YBbwjwX5hllBaVfvTer1M9
-         KZ5Vg+ngV53YvF7trf6NRSnfkh75MsGqRdu/mndJl4nipyY5XtU1sTIrHBMBRaBYp8yz
-         sjVw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iFEZvoBe
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so670789a91.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:12:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797984227; x=1798589027; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tVFt4MKtwDSuWwHZKW6ooi+cYUYzm3/XmnQppH3CETE=;
-        b=Vs4C4PQVrM4FTRuwImooqpEmSq+o20P8RDqogmsfQloqLI8dVkU963efJFcC6TTbx+
-         oNH641bdIJvHlWj+dN1/L9Ris8TkpXqShpg8BLQ36F48qh+c2lHGkeoq6ExK4MuRcUml
-         8xcfqhXhKC/Vs9HubEHb66RbOJ1zixKqocI64Qt4HCCPmyiLXKR4xn5tY0nwGUwoqtMa
-         uBfNYc+/Fbxyd4JZ2FDc15ENWj1n2IdqAwyXoqkxm9r0FKIXFyxKtoL3smrkvNQaqLkZ
-         Xecb/GWXeZjSeKJC1CL4eJ/ahzXJ2uRMImSbLq8PzJQfIr2K9kcI1ANA0LsnUdtvx+WI
-         xqvg==
+        d=gmail.com; s=20260707; t=1797984721; x=1798589521; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lXd78Jn+azz9yNbL7+PMcZZPx2RjKj3v3TPhY1UAHeg=;
+        b=iFEZvoBeCZm8Dt0hxTxjfMHyCfPkQy3sh6Fo5ruc1BsSpp+UlF/+TapUzcXud8zUE/
+         G50IoxRQiWp3ZZyvDLJTMsAWsim5IwAOzh68sJTPQ6xzTbm9/xQXXx+OpSXwMGgIaBBF
+         XtdDPYpqN56b7RZwMVoGKysy3zFJ6KG2Nlk12K4dCV3rP3CaaBdoN8eI3bZqgOE+y7G6
+         q8Tjf7uGdNMlYIOPYEJoVNgckTv8NnmPHUXCzDyox10yxf/Q0dPrSDygGTga0r/F/lX+
+         d8hyP24lDP0wH3d9Rrbz7PX4p2cGCUDhZhYJHjSdQqTA5meli68j0dfkmdM6FTZNyMc/
+         eVoA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797984227; x=1798589027;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=tVFt4MKtwDSuWwHZKW6ooi+cYUYzm3/XmnQppH3CETE=;
-        b=rVICqjCE/bJS5uv5mygCql4tomLzcUTMRNjDBlfTb3dUD60SgPaAGHyXOo622qlM6Q
-         eZ+5K3tRySrZhedG6yxJ9iNj9HCId9A0pxnhBFtobyyNfzHI8BSOnJ6utH7GvN2S6xhZ
-         t17XjJHBIaSK9vXDFyw7hgOpuxBSirN9EVXdvLnqOoeyVycYTB4ufq1UeRKshYf/Vnpq
-         Z9yopcGDG8SB+rrQU4NoqocIizs5I7TprttoQyBTAomj0yf2QYsCmXwilhsN/Ml+dxkr
-         lUzQOzb/maxRcRX7O1IQ0Fj79JR2dsdh956V6JcGHNyVIgbySLv9wQ9TVUfU2Zw8eMhM
-         Eo3Q==
-X-Forwarded-Encrypted: i=1; AL+hErHc3zcQ/MW32lLogcPWI8dz/g+hJoAmN4VddZkcNWlbDOxKgoyZ6Bj3+Etr6FFcw6npAIJ+i88TSIeqIlg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGxH9DzforIKFJ1Xa/bRLCX/+Gb2Y8QGfGtbmUJlDYbKxQKW+0W
-	2Gfg7WaLM8V9/X36Xj6JXfI78n8siIjcSNs0gTx53YHP/22vIteavZoQ5U8QWQF5Ft+x69JsfKt
-	M4pVjDtvHh6HCI+e/jNxE9leGYZ6AnCANj4GdaKsL
-X-Gm-Gg: AZFdTZdfwzCzwMHsIQgwupGQRcxmtGpk/3Y2snuYQSE2BYSJSacPTfa11ngzb5Xg7gI
-	wjVpF5jMokfc8zZvTXdiNUhPiiho4trEfMBjGuWpDExL5hxkYuSFb1tgauYJZnSVxTYiNIdCPqt
-	q1Vs2/IILM+lSQrMLGDf3USCLc5DiH91GbFSm4ZKznQCholA1FhF6i3MAijSVUS480KB/dwZJiH
-	MNJZhHdv2eXklXOym42F2yuAXOHmghTL2glKuSRqLckfieQU7fYBJtrmotiyPeCM3IBCTmnZmJq
-	lmJYCwVCvq/Sa5lnO8KxWywk1A8rspwzeMmtZunS7em9jfiS8YxJr5rbq5Gqv6djFV1VQGWtT4T
-	xnNFLwyFrzb7LKWiZxVYsiJc+BxidFGMs5vyoU90WuYi2ZEspeqYmpn2lnw==
-X-Received: by 2002:a05:6402:1ec8:b0:6ce:f23c:14c9 with SMTP id
- 4fb4d7f45d1cf-6d2b2e317damr100142a12.18.1797984226222; Tue, 22 Dec 2026
- 16:03:46 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797984721; x=1798589521;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lXd78Jn+azz9yNbL7+PMcZZPx2RjKj3v3TPhY1UAHeg=;
+        b=eW3WoXY5rPCXGWNzGQoVSWIvsLqsWIC9OD8iGx/wd47ZMI68cUMaAn/baTQ04BvWMk
+         oilwAMcv2G5hBLlLdE+ma/Ismv7HmKilIUDwG+3W5uHohZhAzZKDQEgyr+r0kGUw0Gt5
+         B1dKnFybEKBYwN7fpm+3QCSKmLqP+YZd9yd+U5fmI9IwowXbzkq7ovi8oT0vM/3zY8dQ
+         U/Tz3Ke7vFXowfaor/ozWT+0XNQp25duXXQXYtkYzBPKOSMT2/puzKjlQwVh/aJkOxo9
+         qJryRdlJnD2O2YzkNS+SG56A/RR7MiQaFsr1R1RuGgljt2zjz8+fMfWiXAFv10xsNAmt
+         hDGw==
+X-Forwarded-Encrypted: i=1; AL+hErFWhG+9QSNUvm59ODnqHSYjTuAgHYQAtnwFjPWkggWcJjRSW3VYrbkKawpZ06AznOvNFiuIjN7Ks7wQ+mE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFPVMZwnehT9tizW8Hgyv34I0ojZoaHnEPwpX40I7BeO3XG2nPn
+	jrgg9jVHz2CbKOvPZKH87ps0frfNP1Hz0CwSK5Jp/RA5R1Be/3YZhe74
+X-Gm-Gg: AZFdTZfBj41TDcUCoJUMRfvOOppLBZsjZw+t+3GNH7bS3NuvOaz+ETBBeEHOuG6swkW
+	vbLCoWxfBRoy/7T1PV7/MoO43GjXV6RHh3nJFByjo8HgrD5vUBUpYhowtiVp1d0MKI9dD4LfFVy
+	YAoTpQKPCTa9DmSAeGWVNo5YzGBKYGoVeKmROrF+yXwQDmYB7Q3CJEXiJjpQwPpH5C0CiRTwMIO
+	sb094Xj/pvSInF/GzROFFaRb9ooPMmU45ZhE3Cx4gFZeS4vizDXIUr75vH1UB+2aAIO/DAzSTIx
+	eE+jB0DmheyHDD2JcD7M9NHTKEIQXahJhQJi66nAnTS35Cp4lT2M7QTn0/Bv1lg98FT2XWZ8HiW
+	JER65i7tzB1Pqj9FYtKk9P11N+au17vAxGWa3Pa3XHbcYUJGqAKvpA5kePIVFgG3YrLGyEEG8Sy
+	sInrLoqBSRAtZgThDyNOd7yREQmlz38LuIRaBndVLjr9ljq560TPtZrhbZAURjHbmpujPCIh84J
+	5b0hwlUKonEQYLCDtnqbKChrGv/RSZwoD0zckmHm9VoRIYG9FB+1uV/PhQvmReHkEEwbyerb5V0
+	aXIs3MJEXsngGxboiHYDUjQPOA1JtPF9GJrGLY8XIUY1wv2JPDDjpDMj/9f1szG6l0cS3HinEHK
+	4ZlmsYFpJ4knEcIO4wd3MhbOE7LPQyjHjESb4rPZsNYxjooBY69Y/6DDqsmRNTJDL+nFg4j6ItK
+	aa3Tev5+sjlJUf6xmXKcEVIfZMXcM=
+X-Received: by 2002:a17:90b:33c9:b0:3bb:730b:45bb with SMTP id 98e67ed59e1d1-3bbbb499e85mr3225566a91.39.1797984720723;
+        Tue, 22 Dec 2026 16:12:00 -0800 (PST)
+Received: from manbing-B360-AORUS-GAMING-3-WIFI.dynamic.kbronet.com.tw (180-177-201-98.dynamic.kbronet.com.tw. [180.177.201.98])
+        by smtp.googlemail.com with ESMTPSA id 98e67ed59e1d1-3bb6df083f4sm8511065a91.0.2026.12.22.16.11.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 16:12:00 -0800 (PST)
+From: Eren Chou <manbing3@gmail.com>
+To: netdev@vger.kernel.org
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	linux-rdma@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>,
+	Jay Vosburgh <jv@jvosburgh.net>,
+	Doug Ledford <dledford@redhat.com>,
+	linux-kernel@vger.kernel.org,
+	Eren Chou <manbing3@gmail.com>,
+	syzbot+d74535df2e7569594384@syzkaller.appspotmail.com
+Subject: [PATCH net v3] net: annotate data-races around dev->flags
+Date: Wed, 23 Dec 2026 08:11:40 +0800
+Message-Id: <20261223001140.1940787-1-manbing3@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,31 +109,138 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261222122110.689729-7-powenkao@google.com> <71ede451-993f-4bf2-8f5c-0abce0166ae5@web.de>
-In-Reply-To: <71ede451-993f-4bf2-8f5c-0abce0166ae5@web.de>
-From: Brian Kao <powenkao@google.com>
-Date: Wed, 23 Dec 2026 08:03:34 +0800
-X-Gm-Features: Aa3M54q1w5xaELrBtQbCE5wP4IsL1m74xSRPGOc2cmyVusl5CAYEbrdEg7KNi0k
-Message-ID: <CA+=0d2bv+qLxydNrRU4bVhNfhJC1QVyg3k5a-=Uz41c4UbAceg@mail.gmail.com>
-Subject: Re: [PATCH v2 6/9] scsi: ufs: core: Stop EH work during ufshcd_remove()
-To: Markus Elfring <Markus.Elfring@web.de>
-Cc: linux-scsi@vger.kernel.org, Alim Akhtar <alim.akhtar@samsung.com>, 
-	Avri Altman <Avri.Altman@sandisk.com>, Bart Van Assche <bvanassche@acm.org>, 
-	Bean Huo <beanhuo@micron.com>, Can Guo <can.guo@oss.qualcomm.com>, 
-	Chanwoo Lee <cw9316.lee@samsung.com>, Hyeoncheol Jeong <hyenc.jeong@samsung.com>, 
-	James Bottomley <James.Bottomley@hansenpartnership.com>, John Garry <john.garry@linux.dev>, 
-	"Martin K. Petersen" <mkp@kernel.org>, Peter Wang <peter.wang@mediatek.com>, 
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, Randall Huang <huangrandall@google.com>, 
-	Stanley Chu <stanley.chu@mediatek.com>, Stanley Jhu <stanleyjhu@google.com>, 
-	Konstantin Vyshetsky <vkon@google.com>, stable@vger.kernel.org, 
-	LKML <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Tue, 22 Dec 2026 13:52:44 +0100, Markus Elfring wrote:
-> Under which circumstances would you become interested to apply a macro call
-> like "scoped_guard(spinlock_irq, &hba->host->host_lock)"?
+syzbot/KCSAN reported a data-race between __dev_open() and
+is_eth_port_of_netdev_filter():
 
-Patch 6 carries Cc: stable@vger.kernel.org # v5.12+, whereas
-scoped_guard() was added in v6.5, so avoiding it keeps v5.15 and v6.1
-LTS backports clean. Does keeping plain spin_lock_irq()/spin_unlock_irq()
-here look appropriate to you?
+  BUG: KCSAN: data-race in __dev_open / is_eth_port_of_netdev_filter
+
+  read-write to 0xffff8881178020b0 of 4 bytes by task 3644 on cpu 0:
+   __dev_open+0x354/0x550
+   __dev_change_flags+0x1c8/0x490
+   rtnl_configure_link+0x171/0x2a0
+   rtnl_newlink_create+0x219/0x4a0
+   rtnl_newlink+0x1255/0x1510
+   ...
+
+  read to 0xffff8881178020b0 of 4 bytes by task 12 on cpu 1:
+   is_eth_port_of_netdev_filter+0x8c/0x1b0
+   ib_enum_roce_netdev+0x117/0x1d0
+   ib_enum_all_roce_netdevs+0x89/0x100
+   netdevice_event_work_handler+0x253/0x3d0
+   ...
+
+  value changed: 0x00001002 -> 0x00001103
+
+Writers of dev->flags in net/core hold the device instance lock taken
+by netdev_lock_ops_compat(): RTNL for most devices, dev->lock for
+ops-locked devices. __dev_change_flags() asserts this with
+netdev_assert_locked_ops_compat(). Some readers hold neither lock. For
+example, the RoCE GID code reads dev->flags through
+netif_is_bond_master() and netif_is_bond_slave() from a workqueue
+under rcu_read_lock() only.
+
+In net/core, __dev_set_promiscuity() and netif_set_allmulti() already
+update dev->flags with WRITE_ONCE(). Do the same for the remaining
+plain stores in net/core, in netif_set_up() and __dev_change_flags(),
+and use READ_ONCE() in netif_is_bond_master() and
+netif_is_bond_slave().
+
+This patch only converts writers in net/core. Drivers that update
+dev->flags directly are not covered. In particular, the bonding driver
+still uses plain read-modify-writes in bond_master_upper_dev_link(),
+bond_upper_dev_unlink(), bond_setup_by_slave() and bond_ether_setup().
+Those will be handled in a separate patch.
+
+Fixes: 238fdf48f2b5 ("IB/core: Add RoCE table bonding support")
+Reported-by: syzbot+d74535df2e7569594384@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=d74535df2e7569594384
+Signed-off-by: Eren Chou <manbing3@gmail.com>
+---
+
+Notes:
+    Compile-tested only; not yet verified against the syzbot reproducer.
+    
+    v3:
+     - use full name in From: and Signed-off-by: (no code change)
+     - rebase on net/main
+    
+    v2: https://lore.kernel.org/all/20261216232740.1787637-1-manbing3@gmail.com/
+     - also use READ_ONCE() in netif_is_bond_slave()
+     - describe writer locking in terms of netdev_lock_ops_compat()
+       instead of RTNL
+     - s/__dev_set_allmulti()/netif_set_allmulti()/
+     - state that only net/core writers are converted; bonding will
+       follow separately
+     - rebase on net/main
+    
+    v1: https://lore.kernel.org/all/20261215152734.1478335-1-manbing3@gmail.com/
+
+ include/linux/netdevice.h |  6 ++++--
+ net/core/dev.c            | 11 ++++++-----
+ net/core/dev.h            |  4 ++--
+ 3 files changed, 12 insertions(+), 9 deletions(-)
+
+diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+index e7a91d3febc0..9fb525d10352 100644
+--- a/include/linux/netdevice.h
++++ b/include/linux/netdevice.h
+@@ -5656,12 +5656,14 @@ static inline bool netif_is_macvlan_port(const struct net_device *dev)
+ 
+ static inline bool netif_is_bond_master(const struct net_device *dev)
+ {
+-	return dev->flags & IFF_MASTER && dev->priv_flags & IFF_BONDING;
++	return READ_ONCE(dev->flags) & IFF_MASTER &&
++	       dev->priv_flags & IFF_BONDING;
+ }
+ 
+ static inline bool netif_is_bond_slave(const struct net_device *dev)
+ {
+-	return dev->flags & IFF_SLAVE && dev->priv_flags & IFF_BONDING;
++	return READ_ONCE(dev->flags) & IFF_SLAVE &&
++	       dev->priv_flags & IFF_BONDING;
+ }
+ 
+ static inline bool netif_supports_nofcs(struct net_device *dev)
+diff --git a/net/core/dev.c b/net/core/dev.c
+index c28fc8e415ed..5b73e4c9c984 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -10068,11 +10068,12 @@ int __dev_change_flags(struct net_device *dev, unsigned int flags,
+ 	 *	Set the flags on our device.
+ 	 */
+ 
+-	dev->flags = (flags & (IFF_DEBUG | IFF_NOTRAILERS | IFF_NOARP |
+-			       IFF_DYNAMIC | IFF_MULTICAST | IFF_PORTSEL |
+-			       IFF_AUTOMEDIA)) |
+-		     (dev->flags & (IFF_UP | IFF_VOLATILE | IFF_PROMISC |
+-				    IFF_ALLMULTI));
++	WRITE_ONCE(dev->flags,
++		   (flags & (IFF_DEBUG | IFF_NOTRAILERS | IFF_NOARP |
++			     IFF_DYNAMIC | IFF_MULTICAST | IFF_PORTSEL |
++			     IFF_AUTOMEDIA)) |
++		   (dev->flags & (IFF_UP | IFF_VOLATILE | IFF_PROMISC |
++				  IFF_ALLMULTI)));
+ 
+ 	/*
+ 	 *	Load in the correct multicast list now the flags have changed.
+diff --git a/net/core/dev.h b/net/core/dev.h
+index 4e9e8cd15697..25f84922d379 100644
+--- a/net/core/dev.h
++++ b/net/core/dev.h
+@@ -200,9 +200,9 @@ void unregister_netdevice_many_notify(struct list_head *head,
+ static inline void netif_set_up(struct net_device *dev, bool value)
+ {
+ 	if (value)
+-		dev->flags |= IFF_UP;
++		WRITE_ONCE(dev->flags, dev->flags | IFF_UP);
+ 	else
+-		dev->flags &= ~IFF_UP;
++		WRITE_ONCE(dev->flags, dev->flags & ~IFF_UP);
+ 
+ 	if (!netdev_need_ops_lock(dev))
+ 		netdev_lock(dev);
+-- 
+2.34.1
+
