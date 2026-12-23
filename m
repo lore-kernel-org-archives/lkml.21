@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797992381;
-	b=qgC4gc2lo7XfywSnvwLERiEwPW9UupJFF3JbsgZpL+KZ8rkGRMbpMgEuvn0mOIz5/wtj
-	 nrJSCFm7d+KatMYYvpkqJandwtAxh11STcQTb2DFgQ5Q9Nj92Hh5lCJEjkYt8WhAdRUQh
-	 sOGsP6d+b47ph46k0LyeZ34cPgR+Ms8rhaIvxu64hzmsJbTyGN3uZOQ7GAhMswzsh7WFV
-	 NDVyKkU1+RRAAfcu2teDAv5R/8/FIyE5Gywrzgzz77burLGajdxpYU5gxqcwGSVdfhCDf
-	 s36/3L63HVmIfkpr2Kl1tDAglp6njyfQxtkzk7d+WTkf7uj0nKVP3eGg+anu0Tz0XGA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797992381;
-	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type;
-	bh=0HjtcBO8crqlwvEvLInPpmIjj1EydYqUIygV9oGDUFY=;
-	b=XTQL6ZT/H33O53sHJAfL1K2fAk0D0Sx8GoZq6nExWeQqQaIf+HvfJEL0/S+/5b5V9n62
-	 l1owaR5BwmtXXhc3FV04V1HweFeVYHET76qrjdqgeQkB0EzDQgReaBKU5hRQ+SgU++SBk
-	 zTyqZyk7BWEBdvWKeNZvQu8uhPkd8nrICxUZoKbGBe7FU9WzhMQHjcL0pbRVet9JeUEos
-	 PxW106q1Ea2PN7yZERPs9pHsaLhslU46WAIFxYRHPk0TX9fLb3oWTi1E8UmFBT+s+tnf1
-	 Bx4Z+Dl+Mgd00XKfwQNpo0WxYO/Ep0E76r+Ak9sHYlKxQcaagXk1CVnMuLHzu4Wa+kA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGHt+F8p;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797992395;
+	b=Q5+/u+EsnXGJXxNEUv3B3pNLJwTFMM4gzzctkD31xTvWshOMvpgj+EYuNQYqfDtXKRfu
+	 ulyhCiDtcUrE6cYftgSGyk0En1pLH7mtITohN0b7ibf2oY3iXM6NS0O2v35eXDUNe+5mx
+	 5IEhMbMrDseWb+3Gj/ddtkrOCpgV5x7Spkndl0BEewMCMX+1+fpzhgu3Uo3kqi1kn3shp
+	 EkR7KpQ5GYV2Jla0m0+kvEbdoE6Obki1viY/qhyg46e20cWLdtbd4qJ4yv5J/i+mz5Nfg
+	 HhWocT6RSD6igAj7v3IjfgQre3mhpR4I03HcFPgL75rS5CXeKHKCmlcNOTDkUvbE26w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797992395;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=ocP3pcmaVmMpTZYJ9npKpM+cwRaECUY/eKvrUE1aTlc=;
+	b=y0yM+vpCp9QlcW9Y9VqkonnWII5BzK9thM/gtWPLpdfiKQSeS0YnHMeodXl96wrM6AWz
+	 P3DNd4zofMa9Ga1qttiAY9kDFIzOFbDVKfnOKupbvEVZeFkZHdXiSrZ3YEh5FmPRge+9y
+	 sAPa7dVV2bXFf6+j9f31LMtFNOQuYtE5nsuZOB3bA7QI422U7cL9b2j1rzmYmkSXDO6Xq
+	 6+kxaspVBqi8bsOXjK3rUdJtROx/3a4V+ka4lJ/E7UZApsF6AWO8QatG6qC7aqwzTfKf+
+	 QrZuNQsBp7N418tOMxWT8jqQTabkKBulQ9NcVleiFUjAA8CKtLdrX1mWq+wk/42/fqA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=luLkCmUL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D686606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 02:19:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67DEC606A31A;
+	Wed, 23 Dec 2026 02:19:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGHt+F8p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 885BB1F000D9;
-	Wed, 23 Dec 2026 02:19:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=luLkCmUL
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797992395;
+	b=JsDRgM3czLtc0qb1phUvMUl9gaU7UjroeJa+T2xEbofrLNFkFrnNPNBoNGkN2DJTTAxM
+	 zTRCuKTercRvkRpqg+sIsqENa+bSWYGP1Z4p31kaD/HM3rFECcdBHeheEqnO2mgZhSqQQ
+	 i1K59AniHzw+hTb91BkhybOwWzzQH11nLzJvSf8vOIb1G33gKIPEQzrdWgl3PLquiKhgx
+	 hag5EN9LbBvYacRWAm5xSLgAKRcLndE34/mkRzcYFo8yF1Irawryk1Vh2DILOGEqgXFvE
+	 +37i50xk08pBAITXKSVJThqQX6d17vJE4bOF6In3dWm29ZT8XqF+Cr97eUfI3RoyFcA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797992395;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=ocP3pcmaVmMpTZYJ9npKpM+cwRaECUY/eKvrUE1aTlc=;
+	b=D+e3rl+RCc60d+MvyYVCmOOH25xdm5cRh8/aNeDKS12IRG/BvmEYFAawdpWY4hS0YG9c
+	 myzUv2K6VizLPLzqFn54EyFKFEcD6TVFInL6G0hSCbc5+I1qRar/0oG9TPmfJVsmHi39n
+	 ZdzpyzOBBBuHVEfvKzxR64cl21x/bdg8HLyYzsK9aBP7WvRfag7ujkx7UgzQAwtu5oPf+
+	 MpUbHH1yN+38CM4hM1lyG/LRtp9FXVH/W1J04ZLCKQ4lJyRrUy5JVS04+1nDDGghO253+
+	 CgWi1vFqoCHoLw9hI4lh2gPCVbdfzZAONgm7ZdsJcGE4792qkQ4+H7OjwZxg+IIkGXg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 757261F000D9;
+	Wed, 23 Dec 2026 02:19:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797992380;
-	bh=0HjtcBO8crqlwvEvLInPpmIjj1EydYqUIygV9oGDUFY=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=XGHt+F8p9gESVLjsFTLicoStLwq30fDix7SCUMb6Eu8FyqG2ZoAFfTcWv6AogSOGw
-	 AVv0RlPpYz9g5lRm2CC/BII3pmwZOsGYS7r7fo05GCq7Jb22y0A47EuhZ01ei1bRCo
-	 DKIB3u6t4dhbyI0Ou9lL+oOwmSakmuzBppRV5McSLqvpXZC0u4/FT7T4L3IbQACPXq
-	 4T2eHwc5WM+QlhwIBZTAhWbsJb+AklyvLiWPDCeioAYXiFB5/sA9OzRGI4sUR8oVUK
-	 /GYYOFYy4wfE0pCAxgFVhUri4gFyh7432ZimCykM5Refx8FdLmaZy0q06NIE5aszrL
-	 uK0dIKacTTk1Q==
-Date: Tue, 22 Dec 2026 18:19:38 -0800 (PST)
-From: Stefano Stabellini <sstabellini@kernel.org>
-To: Edwin Thankachan <Edwin.Thankachan@electrifex.com>
-cc: Juergen Gross <jgross@suse.com>, 
-    Stefano Stabellini <sstabellini@kernel.org>, 
-    Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>, 
-    "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>, 
-    "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] xen/gntdev: split dma-buf segments at bus frame breaks
-In-Reply-To: <PN3PPFE3DC477796FCFBED78B4DB3D2A00EEC532@PN3PPFE3DC47779.INDPRD01.PROD.OUTLOOK.COM>
-Message-ID: <93dcbc37-49e4-fdba-7b68-5d7ba0f327d7@kernel.org>
-References: <PN3PPFE3DC477796FCFBED78B4DB3D2A00EEC532@PN3PPFE3DC47779.INDPRD01.PROD.OUTLOOK.COM>
+	s=k20260515; t=1797992395;
+	bh=ocP3pcmaVmMpTZYJ9npKpM+cwRaECUY/eKvrUE1aTlc=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=luLkCmULUyRoOtKWUFEFJuK1oithMrRMP09nGHU+EWxEINhVGJMGLTwHVrVNdRMK1
+	 FLtGYaWVunShMNu82hoyX9Pn0zZNT9Pj40ONPjb0ctSho/gdtaCBQmKLIWu3GLjiNH
+	 gVOxYomDGyDT30kQGTyPbAiBY+VC4w4JnuCuBd3RJ00Gz22O4AbhygDBMQ4GzYQXIr
+	 9OxJiFC5si2Ob26MQLJXPyZ2Nf2Db4Yc4oKBedtTuYOgkBnBXE0sjwos7bQf1bqqd2
+	 TwYED7XvpJwhediReaZqdU2WOY5olRlqR4wPsqti8CH1ry/rkacU08BoFbPq5G+Wqw
+	 qyhDoF400Qwzw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C334856D34;
+	Wed, 23 Dec 2026 02:19:53 +0000 (UTC)
+From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
+Subject: [PATCH v7 0/2] thermal: Add support A9
+Date: Wed, 23 Dec 2026 02:19:50 +0000
+Message-Id: <20261223-a9-thermal-v7-0-c0caca5835c9@amlogic.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,100 +83,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAMYvK2sC/2XPTWrDMBCG4asErauiGVl/XfUepQtZGsWCOC5yM
+ C3Bd68cSmPh5Sd4XjR3NlPJNLO3050VWvKcp2sd5uXEwuCvZ+I51s1QoBZGSO4dvw1URn/hSWO
+ gpMk7SKyCr0Ipfz9iH591D3m+TeXn0V5ge/3LSLHPLMAFj8bqKE3ovbLvfrxM5xxewzSyLbTgE
+ 1uABmPFJsYgZQ/QO3/EcoexxbJiQcb3SboOSB5xt8eqwd32bZuCs8qFhHjE6okdtDeriq3DaJw
+ 1KAmOWP9jQLAN1tvNZKzTlJIOpsXruv4CtsM0KtcBAAA=
+X-Change-ID: 20260703-a9-thermal-f62cef6ea91f
+To: Guillaume La Roque <glaroque@baylibre.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-pm@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xianwei Zhao <xianwei.zhao@amlogic.com>, 
+ Conor Dooley <conor.dooley@microchip.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797992392; l=2401;
+ i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
+ bh=hHbg9xaGr01DkZ+cKzh9rjyz+te3S0NiioFZ/zsjX5A=;
+ b=Rct6PsXOmaXyVXPm7VCn6Qk6nG/sS8Dmgswusdo+sOQtbHpYMWVBT8tBqCT2AYO6HkHoNIRUZ
+ lgQHhd764ITCRd3+K4buyNSAKrBAL8HZxte3tCEiBnmLLTHM/0Q9WAv
+X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
+ pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
+X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
+ auth_id=578
+X-Original-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
+Reply-To: xianwei.zhao@amlogic.com
 
-On Fri, 11 Dec 2026, Edwin Thankachan wrote:
-> dmabuf_pages_to_sgt() merges pages with consecutive pfns into one
-> segment. For grant-mapped pages, pfn_to_bfn() returns the granted
-> machine frame, so consecutive pfns can have non-consecutive bus frames.
-> xen-swiotlb then has to bounce the segment, which fails above the
-> 256 KiB swiotlb limit, so dma_map_sgtable() fails and the importer gets
-> -ENOMEM. Seen when importing a 4.6 MB guest framebuffer.
-> 
-> Start a new segment wherever the pfn or the bus frame of the next page
-> does not follow on, as range_straddles_page_boundary() checks. Where
-> pfn_to_bfn() returns the pfn, the table is unchanged.
-> 
-> Fixes: a240d6e42e28 ("xen/gntdev: Implement dma-buf export functionality")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Edwin Thankachan <edwin.thankachan@electrifex.com>
+Document the thermal controller compatibles for the Amlogic A9 SoC
+And add driver support for the Amlogic A9 thermal controller.
 
-Reviewed-by: Stefano Stabellini <sstabellini@kernel.org>
+Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
+---
+Changes in v7:
+- Remove redundant descriptions "bindings".
+- Reuse existing register definitions and FIELD_PREP() for reboot time configuration.
+- Improve temperature code calculation and ensure hardware reset is disabled safely during thermal sensor setup and teardown.
+- Link to v6: https://lore.kernel.org/r/20261218-a9-thermal-v6-0-7e7896eff6c7@amlogic.com
+
+Changes in v6:
+- Bindings: rebase code, only add compatibles for A9.
+- Driver: rebase code, adapt the exit code, and modify reset_temp only support A9.
+- Link to v5: https://lore.kernel.org/r/20260910-a9-thermal-v5-0-892d798723e1@amlogic.com
+
+Changes in v5:
+- Check enable clock func returns and set the restart time of register separately.
+- Link to v4: https://lore.kernel.org/r/20260825-a9-thermal-v4-0-d8fc9859cf22@amlogic.com
+
+Changes in v4:
+- Fix type error in comit mesage, and set factor valid value. 
+- Link to v3: https://lore.kernel.org/r/20260821-a9-thermal-v3-0-0e7abf3941e3@amlogic.com
+
+Changes in v3:
+- Binding: add restrictive conditions for clock, and remove remove "amlogic,hw-reset-temp" property.
+- Driver: add private data reset_temp instead of get value from DTS.
+- Link to v2: https://lore.kernel.org/r/20260811-a9-thermal-v2-0-7ddc33b11b9a@amlogic.com
+
+Changes in v2:
+- Fix the spelling mistakes (clock-names) and reset-temp properties is visible to old chips.
+- Adjust the clock enable sequence in resume func and remove the clock disable in remove func.
+- Add the judgment on the divisor zero.
+- Add description of support for over-temperature reset for old chips in commit message.
+- Link to v1: https://lore.kernel.org/r/20260730-a9-thermal-v1-0-d786d37cba58@amlogic.com
+
+---
+Xianwei Zhao (2):
+      dt-bindings: thermal: amlogic: Add A9 thermal controller
+      thermal: amlogic: Add support for A9 thermal controller
+
+ .../bindings/thermal/amlogic,thermal.yaml          |  5 +-
+ drivers/thermal/amlogic_thermal.c                  | 91 ++++++++++++++++++++++
+ 2 files changed, 95 insertions(+), 1 deletion(-)
+---
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+change-id: 20260703-a9-thermal-f62cef6ea91f
+
+Best regards,
+-- 
+Xianwei Zhao <xianwei.zhao@amlogic.com>
 
 
-> ---
-> Tested on i.MX95 with Xen 4.21, dom0 and an Android domU.
-> 
->  drivers/xen/gntdev-dmabuf.c | 34 +++++++++++++++++++++++++++++++---
->  1 file changed, 31 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/xen/gntdev-dmabuf.c b/drivers/xen/gntdev-dmabuf.c
-> index 80fc91dc88e8..8596321c1a24 100644
-> --- a/drivers/xen/gntdev-dmabuf.c
-> +++ b/drivers/xen/gntdev-dmabuf.c
-> @@ -19,6 +19,7 @@
->  
->  #include <xen/xen.h>
->  #include <xen/grant_table.h>
-> +#include <xen/page.h>
->  
->  #include "gntdev-common.h"
->  #include "gntdev-dmabuf.h"
-> @@ -194,24 +195,51 @@
->  
->  /* DMA buffer export support. */
->  
-> +/*
-> + * Grant-mapped pages with consecutive pfns can still have discontiguous
-> + * bus frames. Use the same test as xen-swiotlb, so that no segment
-> + * crosses a bus frame break and has to be bounced.
-> + */
-> +static bool dmabuf_pages_contiguous(struct page *a, struct page *b)
-> +{
-> +	unsigned long pa = page_to_xen_pfn(a), pb = page_to_xen_pfn(b);
-> +
-> +	return pb == pa + XEN_PFN_PER_PAGE &&
-> +	       pfn_to_bfn(pb) == pfn_to_bfn(pa) + XEN_PFN_PER_PAGE;
-> +}
-> +
->  static struct sg_table *
->  dmabuf_pages_to_sgt(struct page **pages, unsigned int nr_pages)
->  {
-> +	unsigned int i, start, nents = 0;
-> +	struct scatterlist *sg;
->  	struct sg_table *sgt;
->  	int ret;
->  
-> +	for (i = 0; i < nr_pages; i++)
-> +		if (!i || !dmabuf_pages_contiguous(pages[i - 1], pages[i]))
-> +			nents++;
-> +
->  	sgt = kmalloc_obj(*sgt);
->  	if (!sgt) {
->  		ret = -ENOMEM;
->  		goto out;
->  	}
->  
-> -	ret = sg_alloc_table_from_pages(sgt, pages, nr_pages, 0,
-> -					nr_pages << PAGE_SHIFT,
-> -					GFP_KERNEL);
-> +	ret = sg_alloc_table(sgt, nents, GFP_KERNEL);
->  	if (ret)
->  		goto out;
->  
-> +	sg = sgt->sgl;
-> +	for (start = 0, i = 1; i <= nr_pages; i++) {
-> +		if (i < nr_pages &&
-> +		    dmabuf_pages_contiguous(pages[i - 1], pages[i]))
-> +			continue;
-> +		sg_set_page(sg, pages[start], (i - start) << PAGE_SHIFT, 0);
-> +		sg = sg_next(sg);
-> +		start = i;
-> +	}
-> +
->  	return sgt;
->  
->  out:
-> 
-> base-commit: b3b75d4f18c4fe2f2be3cb718095483d46330808
-> 
