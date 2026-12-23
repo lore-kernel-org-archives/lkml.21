@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798029524;
-	b=GPFsUgRA4piWeB+eDjALEP3jLZl+evFXP5RR/UtdMfe+RNU+1FzgyfvH6qXqqupeMSFC
-	 eZbIzf0wJw33NW5eAt5ql1ugif5ZiNnok4m/nQPTjBygN8CLhbVVoVYoPjPhvMiEHWjh2
-	 Cscx02CEocVnKqfCSQNxu0BMxvhSzKLXlbiythUaiHfNIIPBgkMSY1AU0gS0wMvC8Vmyc
-	 JAkRxGG2XnZUebAbsDzZRN2gYTPn964tfNCgFIY+GxIHs8Lxr7gUzzlqacTFwh0GoRHjM
-	 +uSeSGzxMURMfCiXW13SkOWG0vFTYQLsZWNupO6wz4rUBaRxLRCCdLnIbSAjqsxezZw==
+	t=1798029531;
+	b=GUBx+Fh0RS3lfNFaibD2E0UfwoU+VsG17eJYJ/s9GohKyGlL2Y4c9JxkslZwmP9MnQfR
+	 2EJxkRhUGEy2Z9sAYENEAyccuM675HftWsXXfKhxvngxDL22JVLTTcua9cuh/fmQtt/Hp
+	 DNjd72SBuA6qjH6lkTTAInwLtIUfEZyFwIVqhExB1GdIO2NfVMFsZQRGDD9CO3Y4IGQyU
+	 h09Kmin5VYyUQxxMO6gmyDzkziaLi1+UKqI+KfjDEMXChllJoP/wToWu4DDPGsB8ZIsPv
+	 JxjfisbmDHCmxC0/JVLBvE0REFqubzUGVrh6+Xv/8sepsDDyuX07RmGNfd2PDz+ufKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798029524;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer;
-	bh=l0YY/OuKzdP0QXtuXupfuIGd8hvspxbw66vOqhXYa04=;
-	b=oYlOy/RPGzZhtSA04kbMsQBCaGDlhc26r0BkQhrRlAWm88QiIrWBAhllX6C7ZWPH+/18
-	 1TO6FVxE7CsBuqRvS4unRrNoAYsE/m64BNyxkSwJAkS8Q+jlGMrc3Nveq1Lre3xUaiBcK
-	 +lw9IovlnuHlELTCz555CxbyzjVkTaJsHiprnhgRNmY5ld/NqzUM+nG5Y8EOJ0QyR2Osg
-	 7oZ7BkclUJUxeRO9NM3mPO9w//MmEAivFx8umcEQxvnxeZs/n+9Rf1IheOsvr4hozwAF2
-	 EGHcGuUy1kuTgzMDbohrsR1bBPmGoA8S4O8SKdM1BtSfGy+Pd6s4iOM7QN/4IXCJ8Eg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798029531;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=TQC22evjL1vm236L1l7mLOyuAQXX79CuS0Gu3KRrqE8=;
+	b=RGTa2/CaVI/RZHON0Mbc+6n5T9Q8KSTrqGdOQ/xdQou9AtMppnx/uPEYNt7AN+ZeRXJJ
+	 ZhJ2oRlF9G8xTXwqRy34ZIa0sDnVsC/Lj2Dh7K0kqppZaL28S5BEu9Y/8YvZXo1yyYaXI
+	 R0j3JCngxrnquogKYzP0UVWxlpBJcEKs3H44tgXwL2OfZhbw8zzFcoBgmEXeSAzATcTAM
+	 mAEN8aD3h4phbVzxsWcxL3mNH7QI0wSC+p7X8t/JpiM5BWvGOLZ9xNskB34iPvQwnkEgl
+	 0O87FDByypHLEiDanrZNLqqWlsgb1K94sdcBaynZkI2oPxGfCzw5t8z5Osv7dKo0DYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=gD0pARGA;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=BpDeL+KG;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 431FA606A31A;
-	Wed, 23 Dec 2026 12:38:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 431FA606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CAC560A2615;
+	Wed, 23 Dec 2026 12:38:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CAC560A2615
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=gD0pARGA
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=BpDeL+KG
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1798029522;
-	bh=Yh/BXFl6Nk3mNsh+ek4opdGlFR1vY9emqgU4J70ttmg=;
-	h=From:Subject:Date:To:Cc:From;
-	b=gD0pARGAQZDk8SjaxCgUCuet+UUFbKBlXw5srzzSYK3BWP6Q11FGtTgwFJgNcEb88
-	 BtpLQPfoAquvF9wzmAnpAc24V15OBAAQJ3o6PhTgXbtYsSB9rXWMo2k8NM6wY1T0jW
-	 7VsnBzaDpSlqW6jJiPoXFZVRhM16noZPtoJKLbUhvkti0+fH80leTV1lWsVuvB3Iyw
-	 NVkYOr8qdukoIHZWGoR9tWaCahJ2MWhdFanbEXwTQBsp9vq3WSrJNdu4dByLRXJSFa
-	 vcWl0IKjlujWiEV15+wCKtUXFPJmqLvjbdz7P4PMT0BpIhdPSNdv6zHAs77Ybfkms2
-	 XnAVfKXROIpnQ==
+	s=mail; t=1798029528;
+	bh=ZymmOnkN98eYPkUOxPW3VcqApotl+YQT49qhxKlk00U=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=BpDeL+KG/CfL8iU+5oMq1pCCGrlZ6viHP9IlF4+Aqt1R54AIWyKsu3UaTCpETuFPG
+	 U/zcnWWvvycTNWbCQsVfPSlgo1ULSGSM+SUpgByOX2C6ZGmvF+D6rpYCoYdgkoAYfa
+	 Vf18Ug/6pCyWbPL7PnVa3F62m8CFreRUGmEtajpkXW5ixezogi3TUjzEgj4CVR4Ljp
+	 U0GTuQcfS8fvs3Kk3LVnPkJxAIsTfjZfd/hBoofNIo2wG+gQK37vqKluOTs40TdKdZ
+	 Jryuma2mJtE5i17eNkk3rEgyhtiE0sSIlBNeDvsqG+nVgx+OKKKfMKP8Oan06U8lIe
+	 3izAaFEeVgTLw==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 1CF3F17E0522;
-	Wed, 23 Dec 2026 13:38:42 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id BB8FC17E3C74;
+	Wed, 23 Dec 2026 13:38:48 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Subject: [PATCH 00/27] drm: Add initial HDMI 2.1 FRL support
-Date: Wed, 23 Dec 2026 14:38:28 +0200
-Message-Id: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
+Date: Wed, 23 Dec 2026 14:38:37 +0200
+Subject: [PATCH 09/27] drm/display: hdmi: Add helper for ACR params in FRL
+ mode
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,12 +65,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/02OQW6DMBBFr4K87qTYxiRh1XtUWdjjIXGFDbUBo
- Ua5ew00ajaj+dK8/+bOEkVHiTXFnUWaXXJ9yIG/FQxvOlwJnM2ZiVLUXAgJN+ud4NDGDkRJEmt
- 51IZaloEhUuuWrezzsuc0mS/CcW34u4j0PWXLuJ/9S5piU/Cy2hSQ0GIeUXsDWyscVakqpYWsS
- 9nMnL2++KR5BTZ6wD6EvQY70mEawJ7tucITt0immdUKe0pJv9Ii20/qqPiBC6lyFYfol+GnMx9
- Xr113wN6voNGJssJ7NzbFqvMu4ftzgUDLyC6Pxy9QFG4uXAEAAA==
-X-Change-ID: 20261223-hdmi21-frl-20e3c637abef
+Message-Id: <20261223-hdmi21-frl-v1-9-ec4c74878c2e@collabora.com>
+References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
+In-Reply-To: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 To: Helge Deller <deller@gmx.de>, 
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
@@ -87,182 +84,128 @@ Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org,
  linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.15.2
 
-This series adds HDMI 2.1 Fixed Rate Link (FRL) support to the DRM HDMI
-connector framework, and enables it for the Synopsys DesignWare HDMI QP
-TX controller found on Rockchip RK3576 and RK3588 SoCs.
+Commit fec450ca15af ("drm/display: hdmi: provide central data authority
+for ACR params") introduced drm_hdmi_acr_get_n_cts() as the generic
+helper for the Audio Clock Regeneration N and CTS values, but it only
+covers TMDS operation, where the reference clock is the TMDS character
+rate.
 
-FRL replaces TMDS for modes whose bandwidth exceeds the 600 MHz TMDS
-character rate limit, e.g. 4K@120Hz at 8/10 bpc.  The source-agnostic
-parts, i.e. the FRL mode validation, the SCDC-based link training (FLT)
-state machine and the TxFFE level handling, are implemented as generic
-helpers, so that drivers only need to provide the IP and PHY specific
-programming via a set of connector or bridge callbacks.
-
-Known limitations
-=================
-
-- Only the HDMI 2.1 FRL rates (up to 12 Gbps/lane) are supported, as the
-  SCDC encoding of the HDMI 2.2-specific ones is not handled yet.
-
-- DSC over FRL is not supported.
-
-- The FRL bandwidth required by a mode is estimated from its TMDS
-  character rate and the 16b/18b encoding only, hence the highest rate
-  allowed by both ends is used by default.
-
-- A link training failure makes the link fall back to TMDS, but it is
-  not yet reported to userspace via the link-status property.
-
-Patch series structure
-======================
-
-Patch 1 adds the HDMI 2.1+ FRL limits and helpers validating rate/lane
-combinations and computing the FRL bandwidth range required by a mode.
-
-Patch 2 extends the HDMI connector with the FRL callbacks, capability
-limits and state, which are validated by drmm_connector_hdmi_init().
-
-Patches 3-5 convert the SCDC bit-field macros to BIT()/GENMASK(), add
-the register definitions required by the link training and provide the
-SCDC-side primitives to set the FRL rate, read the per-lane LTP requests
-and compute the rate fallback.
-
-Patches 6-7 extend hdmi_clock_valid() to validate modes exceeding the
-TMDS limits against the FRL capabilities of both ends, and add the
-optional .frl_rate_valid() hook allowing drivers to apply further
-constraints and select a preferred rate.
-
-Patch 8 implements the generic FRL link training state machine, running
-from the existing SCDC work item and controlled via the new
-drm_connector_hdmi_{enable,disable}_frl() helpers.
-
-Patch 9 adds the counterpart to drm_hdmi_acr_get_n_cts() for computing
-the Audio Clock Regeneration parameters in FRL mode.
-
-Patches 10-12 add the source-side FRL bridge ops and wire them up,
-together with the rate validation, in the bridge connector.
-
-Patches 13-17 implement FRL support in the DW HDMI QP bridge and the
-Rockchip platform driver, scale the RK3588 VOP2 ACLK up for FRL modes,
-and finally advertise HDMI 2.1 when the PHY supports FRL.
-
-Patches 18-22 add the optional TxFFE level control to the connector,
-bridge connector, link training helper, DW HDMI QP bridge and Rockchip
-platform driver.
-
-Patches 23-27 add a 4K@60Hz EDID advertising 48 Gbps FRL, and KUnit
-coverage for the connector initialization, the FRL-related helpers and
-the FRL mode validation and rate negotiation in the HDMI state helper.
-
-Testing
-=======
-
-The series has been verified on Radxa ROCK 5B (RK3588) and Radxa ROCK 4D
-(RK3576), using an Acer XV275K P3 display.
-
-I've been able to exercise modes up to 3840x2160@160Hz 8 bpc and
-3840x2160@144Hz 10 bpc, including 3840x2160@120Hz 10 bpc.
-
-Screen flickering has been observed at higher rates (>= 10 Gbps/lane) on
-the Radxa ROCK 5B v1.42 board, when using the HDMI0 port (HDMI1 is not
-affected). Depending on the testing environment (e.g. HDMI cable
-quality, display hardware), the following workarounds can help:
-
-- Limiting the link rate to 10 Gbps or below
-- Forcing the minimum TxFFE level to 2 or 3
-
-For now this requires patching the code; I'll consider providing a way
-to override these FRL parameters in a follow-up.
-
-Dependencies
-============
-
-This series is based on the following patchsets:
-
-- "[PATCH 0/3] drm/display: hdmi: Fix SCDC scrambling corner cases" [1],
-  which has already landed in drm-misc-fixes
-
-- "[PATCH v5 0/5] drm: HDMI connector API cleanup and HDMI 2.0 test
-  coverage" [2], which now only contains a few remaining unit tests, as
-  all the other patches have been applied to drm-misc-next
-
-- "[PATCH v9] drm/bridge: dw-hdmi-qp: serialize HDMI audio callbacks
-  with PHY enable/disable" [3], addressing some ALSA/DRM races
-
-[1] https://lore.kernel.org/all/20261104-hdmi-scdc-scramb-fixes-v1-0-16a9bb3d64a6@collabora.com/
-[2] https://lore.kernel.org/all/20261223-drm-conn-hdmi-cleanup-v5-0-542723c217b7@collabora.com/
-[3] https://lore.kernel.org/all/20261211085751.123514-1-rmxpzlb@gmail.com/
+Introduce the drm_hdmi_acr_get_frl_n_cts() companion helper for FRL
+mode, where the recommended N values are keyed by the FRL rate per lane,
+while the expected CTS is derived from the FRL character rate, i.e. the
+FRL rate / 18.
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
-Cristian Ciocaltea (27):
-      video/hdmi: Add HDMI 2.1+ FRL constants and helpers
-      drm/connector: Add HDMI 2.1 FRL infrastructure
-      drm/display: scdc: Convert bit-field macros to use BIT() and GENMASK()
-      drm/display: scdc: Add missing HDMI 2.1 FRL register definitions
-      drm/display: scdc-helper: Add FRL link training control functions
-      drm/display: hdmi-state-helper: Support HDMI 2.1 FRL mode validation
-      drm/connector: hdmi: Add custom hook to filter FRL rates
-      drm/display: hdmi: Add FRL link training helpers
-      drm/display: hdmi: Add helper for ACR params in FRL mode
-      drm/bridge: Add bridge ops for source-side HDMI 2.1 FRL
-      drm/display: bridge-connector: Wire up HDMI 2.1 FRL bridge ops
-      drm/display: bridge-connector: Wire up FRL rate validation
-      drm/bridge: dw-hdmi-qp: Add HDMI 2.1 FRL support
-      drm/rockchip: vop2: Scale ACLK rate up for RK3588 FRL display modes
-      drm/rockchip: dw_hdmi_qp: Switch to .atomic_enable() encoder hook
-      drm/rockchip: dw_hdmi_qp: Wire up FRL operating mode
-      drm/bridge: dw-hdmi-qp: Advertise HDMI 2.1 support
-      drm/connector: Add optional HDMI 2.1 TxFFE level control
-      drm/display: bridge-connector: Wire up HDMI 2.1 TxFFE level control
-      drm/display: hdmi: Add TxFFE level control to FRL helper
-      drm/bridge: dw-hdmi-qp: Add TxFFE level control support
-      drm/rockchip: dw_hdmi_qp: Wire up TxFFE level control
-      drm/tests: edid: Add 4K@60Hz EDID with 48Gbps FRL
-      drm/tests: connector: Add HDMI 2.1 FRL init coverage
-      drm/tests: hdmi_frl: Add coverage for the HDMI 2.1 FRL helpers
-      drm/tests: hdmi_state_helper: Add HDMI 2.1 FRL mode validation coverage
-      drm/tests: hdmi_state_helper: Cover HDMI 2.1 FRL rate negotiation
+ drivers/gpu/drm/display/drm_hdmi_helper.c | 76 +++++++++++++++++++++++++++++++
+ include/drm/display/drm_hdmi_helper.h     |  6 +++
+ 2 files changed, 82 insertions(+)
 
- drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c       | 211 +++++-
- drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.h       |   3 +
- drivers/gpu/drm/display/drm_bridge_connector.c     | 143 +++-
- drivers/gpu/drm/display/drm_hdmi_helper.c          | 820 ++++++++++++++++++++-
- drivers/gpu/drm/display/drm_hdmi_state_helper.c    |  84 ++-
- drivers/gpu/drm/display/drm_scdc_helper.c          | 142 ++++
- drivers/gpu/drm/drm_connector.c                    |  71 +-
- drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c     | 133 +++-
- drivers/gpu/drm/rockchip/rockchip_drm_drv.h        |   1 +
- drivers/gpu/drm/rockchip/rockchip_drm_vop2.c       |  47 ++
- drivers/gpu/drm/rockchip/rockchip_drm_vop2.h       |   3 +
- drivers/gpu/drm/tests/Makefile                     |   1 +
- drivers/gpu/drm/tests/drm_connector_test.c         | 424 ++++++++++-
- drivers/gpu/drm/tests/drm_hdmi_frl_test.c          | 328 +++++++++
- drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 709 ++++++++++++++++++
- drivers/gpu/drm/tests/drm_kunit_edid.c             | 134 ++++
- drivers/gpu/drm/tests/drm_kunit_edid.h             |   1 +
- drivers/video/hdmi.c                               | 140 ++++
- include/drm/bridge/dw_hdmi_qp.h                    |  12 +-
- include/drm/display/drm_hdmi_helper.h              |   9 +
- include/drm/display/drm_scdc.h                     | 123 ++--
- include/drm/display/drm_scdc_helper.h              |   7 +
- include/drm/drm_bridge.h                           | 159 ++++
- include/drm/drm_connector.h                        | 279 ++++++-
- include/linux/hdmi.h                               |  54 ++
- 25 files changed, 3902 insertions(+), 136 deletions(-)
----
-base-commit: a1759ac578acbc52d6ad1513bb5caee47387b114
-change-id: 20261223-hdmi21-frl-20e3c637abef
-prerequisite-change-id: 20261104-hdmi-scdc-scramb-fixes-750545a23603:v1
-prerequisite-patch-id: acfccd9b8cd0a20c56afa2a8f6fa48a82078ea87
-prerequisite-patch-id: fee8a647b129c5f7e8e5d193c24904853c7caad3
-prerequisite-patch-id: 0b96a56fb3874c7912914d8fb5f31a12819dfa02
-prerequisite-change-id: 20261114-drm-conn-hdmi-cleanup-d9d94c81dceb:v5
-prerequisite-patch-id: c075029922ca6c0214628f24c95b3a955ddeeb1f
-prerequisite-patch-id: 00c3cb8daa9848bd75c399b67ff2521fd370a837
-prerequisite-patch-id: 45650b3e9143814938bd78c8b25b5868d731b090
-prerequisite-patch-id: 25c8fe632dc7af34f04ecc1f0f28225352468913
-prerequisite-patch-id: a33b3d3b8c7608dcf5c122d241f1e06948abf01b
-prerequisite-message-id: 20261211085751.123514-1-rmxpzlb@gmail.com
-prerequisite-patch-id: 256a6aa0f115aecf5d79f9fcfa54d3c72d58dc71
+diff --git a/drivers/gpu/drm/display/drm_hdmi_helper.c b/drivers/gpu/drm/display/drm_hdmi_helper.c
+index 44f7cf542cbc..2b8230fabe4c 100644
+--- a/drivers/gpu/drm/display/drm_hdmi_helper.c
++++ b/drivers/gpu/drm/display/drm_hdmi_helper.c
+@@ -442,6 +442,82 @@ drm_hdmi_acr_get_n_cts(unsigned long long tmds_char_rate,
+ }
+ EXPORT_SYMBOL(drm_hdmi_acr_get_n_cts);
+ 
++struct drm_hdmi_acr_frl_n_entry {
++	u8 frl_rate_per_lane;
++	u16 n_32k;
++	u16 n_44k1;
++	u16 n_48k;
++};
++
++static const struct drm_hdmi_acr_frl_n_entry hdmi_acr_frl_n[] = {
++	{ .frl_rate_per_lane = 3,  .n_32k = 4224, .n_44k1 = 5292, .n_48k = 5760, },
++	{ .frl_rate_per_lane = 6,  .n_32k = 4032, .n_44k1 = 5292, .n_48k = 6048, },
++	{ .frl_rate_per_lane = 8,  .n_32k = 4032, .n_44k1 = 3969, .n_48k = 6048, },
++	{ .frl_rate_per_lane = 10, .n_32k = 3456, .n_44k1 = 3969, .n_48k = 5184, },
++	{ .frl_rate_per_lane = 12, .n_32k = 3072, .n_44k1 = 3969, .n_48k = 4752, },
++};
++
++/**
++ * drm_hdmi_acr_get_frl_n_cts() - get N and CTS values for ACR in FRL mode
++ *
++ * @frl_rate_per_lane: FRL bit rate per lane (Gbps) as used by the HDMI connector
++ * @sample_rate: audio sample rate
++ * @out_n: a pointer to write the N value
++ * @out_cts: a pointer to write the CTS value
++ *
++ * Get the N and CTS values when the link operates in Fixed Rate Link (FRL)
++ * mode, following the recommended N and expected CTS values defined by the
++ * HDMI 2.1 specification. @sample_rate corresponds to the Fs value, see HDMI
++ * 1.4b sections 7.2.4 - 7.2.6 on how to select Fs for non-L-PCM formats.
++ *
++ * Note that only the HDMI 2.1 FRL rates are currently supported, for any
++ * other @frl_rate_per_lane the recommended optimal N value is used instead.
++ */
++void
++drm_hdmi_acr_get_frl_n_cts(u8 frl_rate_per_lane,
++			   unsigned int sample_rate,
++			   unsigned int *out_n,
++			   unsigned int *out_cts)
++{
++	const struct drm_hdmi_acr_frl_n_entry *entry = NULL;
++	unsigned int n = 0, mult = 1;
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(hdmi_acr_frl_n); i++) {
++		if (hdmi_acr_frl_n[i].frl_rate_per_lane == frl_rate_per_lane) {
++			entry = &hdmi_acr_frl_n[i];
++			break;
++		}
++	}
++
++	if (entry) {
++		/*
++		 * Don't change the order, 192 kHz is divisible by 48k and 32k,
++		 * but it should use 48k entry.
++		 */
++		if (sample_rate % 48000 == 0) {
++			n = entry->n_48k;
++			mult = sample_rate / 48000;
++		} else if (sample_rate % 44100 == 0) {
++			n = entry->n_44k1;
++			mult = sample_rate / 44100;
++		} else if (sample_rate % 32000 == 0) {
++			n = entry->n_32k;
++			mult = sample_rate / 32000;
++		}
++	}
++
++	if (n)
++		n *= mult;
++	else /* Recommended optimal value, HDMI 1.4b, Section 7.2.1 */
++		n = 128 * sample_rate / 1000;
++
++	*out_n = n;
++	*out_cts = DIV_ROUND_CLOSEST_ULL(frl_rate_per_lane * 1000000000ULL * n,
++					 18ULL * 128 * sample_rate);
++}
++EXPORT_SYMBOL(drm_hdmi_acr_get_frl_n_cts);
++
+ /**
+  * drm_hdmi_mode_needs_scrambling() - Check if an HDMI mode requires scrambling
+  * @mode: Display mode to check
+diff --git a/include/drm/display/drm_hdmi_helper.h b/include/drm/display/drm_hdmi_helper.h
+index 0b88e4dc08c6..282799d0ad4b 100644
+--- a/include/drm/display/drm_hdmi_helper.h
++++ b/include/drm/display/drm_hdmi_helper.h
+@@ -36,6 +36,12 @@ drm_hdmi_acr_get_n_cts(unsigned long long tmds_char_rate,
+ 		       unsigned int *out_n,
+ 		       unsigned int *out_cts);
+ 
++void
++drm_hdmi_acr_get_frl_n_cts(u8 frl_rate_per_lane,
++			   unsigned int sample_rate,
++			   unsigned int *out_n,
++			   unsigned int *out_cts);
++
+ bool
+ drm_hdmi_mode_needs_scrambling(const struct drm_display_mode *mode,
+ 			       unsigned int bpc, enum drm_output_color_format fmt);
+
+-- 
+2.56.0
 
