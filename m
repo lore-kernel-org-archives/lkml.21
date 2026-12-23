@@ -1,90 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798029116;
-	b=USZTP5t8orcOZ9jZ60vMVo4m3WNb1Xi0S9gNaUPAS6icSNzjnyLli/DvqEyVNvJ8+WBO
-	 lEjthGbuClDOnmmMMcE2YvO6u3tNUhKgVl1dkUXeK5XODGtTSukG1rRk3QG4ONfj2ndww
-	 wHpNHPi4JGn22QZRZ0OBUzBXmUSbPDK0xd2wQ/8n4GLru39+0Xe/uIcQoxe+UOcHnDwcm
-	 gIUmoQW5aWf3sLJ4SjYb6NsxIuo+dKHQqdTlmBXLQ8fR9Ui9DJahDvIOKg/JUfeyecyoQ
-	 G5m1osLwY7MQ1syrYLjvh3g69X34ixDdfbLPLb5n4L/c63WNO6mIdzVoaBYPn5kmGsQ==
+	t=1798029174;
+	b=uV5yG/0q75/vPyGXQ3gR7UxbFAWbIoQkI5ktfJ4wS7GJXb/8+n19mJwL7jS0fG3eaaP0
+	 xwamf1vgL2Tr6JG0hebYVWC/3BdPG954rc5M+3BwHlXb3lD1kXOcHnnfsLYnrFlSAnZTf
+	 k1ujP/j2mjDWSRjBZ/8pTfPYHAx0goOms0mSC8TCVIARAV1l9IsQXVzdXx4S2h0x4A6Gn
+	 7mQw5VLPEiWk3M2XL2Gkyb1nfWcp2X4DWjgG9hVI7qMB+tp0ak3ZcAtePZQB3SJ1u7Jld
+	 78CfacW9jLk0TNN1IQ3cVGTG+ga1bgCnvV4otouoWa1yv0T1uomTURbRFoqo9se/z6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798029116;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=HflFCRLQrPzXKFoOZgc1x15Vt7/bxKveFSZgiuKHplQ=;
-	b=lpBQbJj5/+Ee90Bm/nA+HhEF7P6b5QYVk2GIlPXORDfpbRrR/sr2pIItHxr6VwOy3M8U
-	 0iIDSS97rjGsUG10WI/ajciBZG5hHXGviputZFNO21fHA0aXmdFG9AqGTMDImsCV0na+U
-	 JKbPF++jyX7XCatgy3l6pYLUe/c36UAECk2RQR3fZ+vuaHVhmzZhGeaR5S7ZYAu8hz78x
-	 +wM9RmP42Y9Cr4g6i2t/wCTFDoP4B4dp56eCS06WacI6hZ+MaQxI95rnW1trdUHcZDlp0
-	 nJNhtfaVGkIXJg9uBa/gyggBlOKI2knC+Q004xLBXKRr0WcyTsSNMOFe0UA2oR28Gzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798029174;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=zDZIzkcashTHJaN6vjQxZMxEeMByW4V3PGI1H2iKTJo=;
+	b=kTaK9ZMiHi4XAYCF7SADhK3azwdYXKkF99njg5Ie84gvfxaYjMe3ZHldg8WaIgyuWson
+	 c2Wic+qDh9RI76wBT9aYCXic2kU/JEUVtRglq+PbEbCAluASdNQKbxurccmiiYm6b8yi3
+	 0bihIbJ1UaHfHezlWmpgoR8u/jbkhwDm7j+KL5l26det2RYILh16q27+rUK2xw2jEgJFA
+	 42kQ2zmwO3Z7Y1McK9jp+HHW+FLrCBg3SzDoWHbJoMJ9SdxQwbl2aliG2dk2xVcB0rLD2
+	 KQrlUXryvHilRxLDHai4f5Nm6qi3ruX+5smSx6QxatvoHFtXsygR5f+vGoVAe7U/I9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=AJdt1onn;
-	arc=none smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GjDZNABF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 362E7606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 12:31:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 362E7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB75D606A31A;
+	Wed, 23 Dec 2026 12:32:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=AJdt1onn
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c566eb60272so297476566b.1
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 04:31:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798029114; x=1798633914; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HflFCRLQrPzXKFoOZgc1x15Vt7/bxKveFSZgiuKHplQ=;
-        b=AJdt1onnMB5EvWoqbY6Wm9GNjPFuO6xpkr8+IuJGcLva8QzgNr1BkPIPDLWdrzcNGE
-         RVR2b8rHIFkEv1R5l4OH1LyMw1n0S5E0lqPttZnREtHs2CtXIj43ckTagih5iMn9IDwA
-         2jD8hHf51VCVNR1qwfHte2f2B/E4wVj1A/z5yQNSOZ2MJBmI2aenT4QGlT6D2gpHqfwe
-         Rdj+mVlN9DRpUbgetkgXJ7rgoO3csGIcbIqhs2qgzuNwFvqL9ChzCetFT79RUeQ20Ict
-         DcqFEfIqtF8gmzAow5gkvXNfaoj0dha/a+2s9zviby11Gy5G6ugQQAyEV5AWYP1/nsc4
-         G9aA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798029114; x=1798633914;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HflFCRLQrPzXKFoOZgc1x15Vt7/bxKveFSZgiuKHplQ=;
-        b=wSMWXyB4zztMJxlkl0cRt9/7hjaQq3BRM6a8AW+zT20MXf+xyCOdcaBnXoa6T0M9BL
-         l1ckuOS8VCqL0CTwDLAvpJFpX/B0/uOvaQomwjI5FSN0/MdRwF1lDIwAkkiJV/M4GJv9
-         QKSJsFxrMTGk7e2JSJA6jC2X4y9nABeD+i0HJinzSlQVso4jDEDfr2eTgxp6ZEVJXYGc
-         jk8fXO0U7YNlldICtE1keiw8nI8JWFVplO0M0TdjG+B4EvKMfv9u5XagLCQ8PvHSs5U6
-         lo+47qQRgyu9kgseKHo9tyXRQXPlFMOsC+GVsM93bn4oGMMIXMSYESooQ4tO+Vuh8RWa
-         3QoQ==
-X-Forwarded-Encrypted: i=1; AL+hErGWokV2cG1PtARFQmD61R5K7mNarep97mW0LaRH+Dg8Us1H4lvgKoPrw++UCBElpn2bkuhOt0hY4Usi+Bc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEPgU9ej+eykmszP/o7PdD5+gaSwmxcRxGzFOKetffYiRW2UGT+
-	pmSsCwswIilfXqhqi4Gr72yr+0rqISMedpGjeTfOZPMgSRXgTxxMsl59COAA+i/cLMY=
-X-Gm-Gg: AZFdTZfzipboQPbMtIYlKoRhiDtLl5xP/Af7J0F6qvGfRl1LNrgGVheIsqX0HsR9sOy
-	z8k1U7daeXqaeDnaiYlRb+HWUfIVub4B0SE5dV2Mn0HGatsDhYg89nnHLOxqIL6ctuVCUmNq9Ry
-	VgAumFzKM1fiFD48U6fbIxpZ8XRKegSom1oIgoWzURmIGt84IyXgv/YaoBBD/YhpeH45KuzmsQ6
-	dBTzXWrAeY3ZSGZ7xvh8k+yNIu5/9/CrkfQCM41iidTaRjR8TEwKWBIaF1GTegxrirM6RFPp48d
-	oQ/RWGFHPmFPEmjy8Uhn8VJRL30gav4/Q6iPzjc/GL0tL5H7J7Ij65/VGvI2P6qqtlB8unbygDv
-	iLSbowlKLO8VjVpBtP6463MOPDdHlA1EiXZMXYgl7G1yTJQcMKyKnmlA+MMEP0c1fynT2EatTZg
-	LZEu7bL2NAeAefHrLtOtXG/ZnWa4N9myF1UVHdwDjsqFXUD5Sce4YCxIgAirtWjracLaUPLw6Lp
-	ktrsvy3fNJ8pWiY9xlBovRAoI2iI0dNs0n9WAZkVNSmkqAaNgSzVsaX2+JdgVIuUQZrdLND62HB
-	5UGXxkE0Z1COYOhe8IL7LMFL5ILC69Hn9WKS3eytDekAu/ZxsVSnW1VIsfejCnaOUTjvEs+/RBd
-	6BSAQCGZM5zVtr0hm0iA6nIwFM4DsYQsm0ixofPOUdBkxAMUzLl3XmjMMk2vtIYHKa7rGlJsBJR
-	Jp6YfZq2A=
-X-Received: by 2002:a17:906:d54c:b0:c59:9709:f352 with SMTP id a640c23a62f3a-c59ea82d96fmr470881966b.46.1798029114600;
-        Wed, 23 Dec 2026 04:31:54 -0800 (PST)
-Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24625346fsm10925696b3a.27.2026.12.23.04.31.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 23 Dec 2026 04:31:53 -0800 (PST)
-Message-ID: <b9622b7d-aaeb-4fa3-877a-93822934124f@clyso.com>
-Date: Wed, 23 Dec 2026 13:31:49 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GjDZNABF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 916A61F000D9;
+	Wed, 23 Dec 2026 12:32:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798029174;
+	bh=zDZIzkcashTHJaN6vjQxZMxEeMByW4V3PGI1H2iKTJo=;
+	h=From:To:Cc:Subject:Date;
+	b=GjDZNABFSkmd4yNjPInjuUuw+tbuDlestgwo55Gbb1gqf8JLIZDcj9pnA6Mk3vqqq
+	 pQvBrw3ITl2RQTZ7t2w4zpEZzKgXxMNnQ85HIc7cSdxC71DUIGoPJsAgtf3byMAqlD
+	 Oy9JblVsFTIJn/3vkUpTZgctQZoY+syQCvDuPdwRbk/fQyDjUzkchRY77S9qnGJSR1
+	 Jdw5ZU8S97OnpmnZ2qqRIUJ71SKy9LkbY40Jhpc3G9qlvCgYud+Q+nEgH67GAcucO9
+	 hFhP19Qp8mT5Uw0+9+hlobHPjPQUjME6Kx7UnUwIEFx5hyfGU0+igx/9YcyOmMwzd4
+	 r25icEYwj7DPg==
+From: Imre Kaloz <kaloz@kernel.org>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	linux-mips@vger.kernel.org
+Cc: Nick Terrell <terrelln@fb.com>,
+	David Sterba <dsterba@suse.com>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] MIPS: boot: compressed: Pass the image size to __decompress()
+Date: Wed, 23 Dec 2026 13:32:48 +0100
+Message-ID: <20261223123248.3640-1-kaloz@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,100 +59,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 3/3] rbd: add "full-force" unmap option
-To: Daolong Zhang <dlzhangak@isoftstone.com>,
- Alex Markuze <amarkuze@redhat.com>, Ilya Dryomov <idryomov@gmail.com>,
- Jens Axboe <axboe@kernel.dk>
-Cc: Dongsheng Yang <dongsheng.yang@linux.dev>,
- Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org,
- linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261222005849.455903-1-dlzhangak@isoftstone.com>
- <1797901134.6B29CB49.002.4jtcFl1Vgwz4Dnw@fangwg01>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <1797901134.6B29CB49.002.4jtcFl1Vgwz4Dnw@fangwg01>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Daolong,
+The decompressor passes an out_len of 0 to __decompress(), which zstd
+takes as an unbounded output buffer. Since the import of zstd v1.5.2,
+single-shot decompression with room to spare keeps each block's literals
+in the output buffer, up to 256 KiB past the start of the block. vmlinuz
+is linked within 64 KiB of the end of the image unless
+CONFIG_ZBOOT_LOAD_ADDRESS is set, so the last blocks overwrite the
+decompressor itself and it crashes.
 
-Thanks for v3. It applies cleanly to current testing (52117d176e39). I
-tested it there with a KASAN + lockdep kernel and a vstart cluster with
-1 MON and 2 OSDs, against the unpatched base.
+Pass the image size from the size trailer the appended DTB code already
+reads, as s390 does since commit 7ab41c2c08a3 ("s390/decompressor:
+specify __decompress() buf len to avoid overflow").
 
-Patch 1: with an injected failure of either allocation in
-ceph_osdc_unwatch(), and a second device keeping the client alive, a 
-resize of the unmapped image gives a KASAN use-after-free in 
-rbd_watch_cb() on the base. With your patch the linger is gone after the 
-unmap and there is no report.
+Fixes: 2aa14b1ab2c4 ("zstd: import usptream v1.5.2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Imre Kaloz <kaloz@kernel.org>
+---
+ arch/mips/boot/compressed/decompress.c | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-Patches 2 and 3: "full-force" returned within 0.6s in all of these 
-cases, with no KASAN report and a clean rmmod of rbd and libceph afterwards:
-- all daemons stopped, with writes, clone reads or reads of a read-only
-   mapping in flight, or with a mounted ext4 being written;
-- a "force" remove, a plain remove and a header refresh that were 
-already hung, all released by a second "full-force" write;
-- a lock request notify, or the "osd blocklist" command, in flight;
-- writes held back by the pauserd/pausewr flags.
-It also waited correctly for a watch callback that was still running, 
-and for lock work that had already passed the RBD_DEV_FLAG_ABORTING 
-check (both with injected delays). A second device on the same client 
-kept its data in a loop of 30 map / write / resize / "full-force" 
-rounds. Plain "force" behaves as on the base again.
+diff --git a/arch/mips/boot/compressed/decompress.c b/arch/mips/boot/compressed/decompress.c
+index 90021c6a8cab..12c31297b66f 100644
+--- a/arch/mips/boot/compressed/decompress.c
++++ b/arch/mips/boot/compressed/decompress.c
+@@ -79,11 +79,15 @@ void __stack_chk_fail(void)
+ void decompress_kernel(unsigned long boot_heap_start)
+ {
+ 	unsigned long zimage_start, zimage_size;
++	unsigned int image_size;
+ 
+ 	zimage_start = (unsigned long)(__image_begin);
+ 	zimage_size = (unsigned long)(__image_end) -
+ 	    (unsigned long)(__image_begin);
+ 
++	/* last four bytes is always image size in little endian */
++	image_size = get_unaligned_le32((void *)__image_end - 4);
++
+ 	puts("zimage at:     ");
+ 	puthex(zimage_start);
+ 	puts(" ");
+@@ -99,19 +103,19 @@ void decompress_kernel(unsigned long boot_heap_start)
+ 	puthex(VMLINUX_LOAD_ADDRESS_ULL);
+ 	puts("\n");
+ 
+-	/* Decompress the kernel with according algorithm */
++	/*
++	 * Decompress the kernel with according algorithm. Pass the image
++	 * size, as zstd otherwise uses the memory past it as scratch space.
++	 */
+ 	__decompress((char *)zimage_start, zimage_size, 0, 0,
+-		   (void *)VMLINUX_LOAD_ADDRESS_ULL, 0, 0, error);
++		   (void *)VMLINUX_LOAD_ADDRESS_ULL, image_size, 0, error);
+ 
+ 	if (IS_ENABLED(CONFIG_MIPS_RAW_APPENDED_DTB) &&
+ 	    fdt_magic((void *)&__appended_dtb) == FDT_MAGIC) {
+-		unsigned int image_size, dtb_size;
++		unsigned int dtb_size;
+ 
+ 		dtb_size = fdt_totalsize((void *)&__appended_dtb);
+ 
+-		/* last four bytes is always image size in little endian */
+-		image_size = get_unaligned_le32((void *)__image_end - 4);
+-
+ 		/* The device tree's address must be properly aligned  */
+ 		image_size = ALIGN(image_size, STRUCT_ALIGNMENT);
+ 
 
-The remaining points are about the documentation and the changelog.
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+-- 
+2.47.3
 
- > +		Because "full-force" skips network unlock and unwatch so any
- > +		aborted in-flight writes remain fenced, any held exclusive
- > +		lock and watch stay on the OSD until the watch times out,
- > +		after which the next lock owner will blocklist the client
- > +		address -- terminating any other mappings sharing the same
- > +		ceph_client unless mapped with "noshare".
-
-1) The next lock owner can be the same host. On a healthy cluster, with 
-A and B mapped through one client, I did "<A> full-force" and then 
-mapped A again. krbd broke the lock of its own client and blocklisted 
-itself: the map of A failed with ESHUTDOWN and writes to B failed with EIO:
-
-   rbd: rbd0: breaking header lock owned by client4160
-   rbd: rbd1: encountered watch error: -107
-
-With "force" on the base the same sequence works, and with your patch it
-works if A was mapped with "noshare" the first time. Please say in the 
-ABI text that this also happens on a healthy cluster, and that mapping 
-the image again on the same host fails and takes the other mappings down 
-with it.
-
-2) The lock does not stay only until the watch times out. After the 
-timeout "rbd status" shows no watcher, but the lock stays until the next 
-owner breaks it.
-
-3) "aborted in-flight writes remain fenced" is too strong. I stopped the
-OSDs, started a 4M write, did "full-force" (the write failed with EIO) 
-and resumed the OSDs. With another device keeping the client alive, the 
-data was in the image afterwards in 3 of 3 runs without exclusive-lock 
-and in 3 of 3 runs with it. Nothing blocks these writes until a new lock 
-owner blocklists the client, and without exclusive-lock nobody does 
-that. I would say that writes which failed with EIO may still reach the 
-image.
-
- > -	spin_lock(&rbd_dev_list_lock);
- > -	list_del_init(&rbd_dev->node);
- > -	spin_unlock(&rbd_dev_list_lock);
- >  	device_del(&rbd_dev->dev);
-
-4) With the list_del_init() moved to the end, a second plain remove that
-comes in while the first one is tearing down the image now gets 
--EINPROGRESS instead of -ENOENT. That looks fine to me, but it also 
-changes removes that do not use "full-force", so please mention it in 
-the changelog.
-
- > -	ceph_osdc_flush_notifies(&rbd_dev->rbd_client->client->osdc);
- > +	ceph_osdc_wait_notifies_ctx(rbd_dev->abort_ctx);
-
-5) This was the last caller of ceph_osdc_flush_notifies(), so it can be
-removed.
-
-Thanks,
-Xiubo
