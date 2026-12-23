@@ -1,96 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798021597;
-	b=LqlOZQks8/RMnjT0leDOT1rT4Ko3nh3w57im55qqvXztoj6WmR1TsrmPTRlUeaPWm38+
-	 uCxNV/wbqG+h06Z9Pp4sBzcyjble23GLtd0kTLeXNOp0w8VZqzwiuGSXfgFYlexPIU3w7
-	 NKPYIytQGX4qgLP/sqSlMnt5m4MY1o1HRRoN9aPgrl1v8Iz2iYQxlwLtp2vVM2p+BQ99f
-	 Ckj0LAPaFzqlv9+0PvEryDG/qUXBXxfyIZ3puBQHHJJsHoowGR3hiFBgiZ3zzrTiHI3ZO
-	 VhMtGvxmPaxEY0Ho4ZzO2EY/LA2NcMG/7+EVKP/UEja+xrr26B22JOeeOHzccWNaeXQ==
+	t=1798021642;
+	b=Mu5SEbzoqtybYkxkt1TUCBULxJIjQiJ9Bp4NoAo0Q8e9ccXiK8qIIdGUqwsLDLHpHZg6
+	 eh98DmuCfRKHED24tswqvYDFoVFEmwG6GWkTWGEa6mmp7xQdtSR8vAsfca+nzaPp6g4La
+	 u4dS7i2mfqazJvhlfcsiaUSjwZF2QrQ69CexIEe+40gUVE+5FcG1ozN/SMSs5+usV/ubh
+	 /f3pfLOJPKANjjDOD89iYmr+OH6t1rz6ELyW6Bec9o4+TE4m03MreZRerjYL+3faZd+rt
+	 ONmaMXwrPoRBMYO81iJwVPn5T0YrCnOn1MlJOidxpkfUX2bJfo7jgPMtgSlbIAJQWkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798021597;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=qIx/uZkwDFkXyud8m30bzYa5T68sAJ3dnFVvm0GXhlI=;
-	b=QUnratWv1QG+OurXI5a4xHGkFFLES1vMjZ6LGtTQP9egBhB6X/ZjbUafioDi4In6zo6y
-	 QnsmPTbgt79zQ+I102ugMAndN/rQCIt7Gr1q7ZEODEZG2JqapmDBSln8avs7liCG9vsT1
-	 yaC77i552J03EHIifl/FZMuv5fuxPOzKp+oPuqULM3hjGl7C4ZuK24MDR15T4rGUUgs6k
-	 Ku2Unr+yvBPEcGg7a9prLrSUA2KHXQjzJnS4j07cnGUKSpdPhaKLUqt0Jauan3wz1clzb
-	 lFl7RsICAKKAFcbaS8au+umUmdimKa17grq4Pl7t/3RZ+JqcIw5j2RY8KnkaJf2XoLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798021642;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ycDhDeLj+asz5oGz3ji0R46WoZi69D3DXZu9yf2JZko=;
+	b=FuAVq3Nw0pB1/AnXB+5R8LnD+mo7CTxQPF5/RMlr96HiHzQ53IuJqpQaZX9StFq+OCYS
+	 lg2felfPpccOkl0KNm3Eo5fbnapy5RRR4seyiykZLK4P+Qthk2mRdepVXvSw50vLOCeK/
+	 3MO4RXAFeosT2+gR4JsTY6R/8pbYi0Ebmu2nVqQkqzfNXMHyiEhdwshEKRXqOBLyvwqji
+	 0ZuFc3+PvguCz0JmgNGxwVLkyNh/nioso427Y5enwhqRu7rEdGCvtgA7ADfpNcoKrHje7
+	 ZVHmjbYn07aIpeL6Q74wN1mSLo3lVGZPdMWDAG8IdjtlbMW/+l/lFLpDqzi/4kQfKRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=byB+L7h2;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 142BB606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 10:26:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 142BB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YTD1MH3r;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 46E95606A333;
+	Wed, 23 Dec 2026 10:27:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46E95606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=byB+L7h2
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so12683615e9.2
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 02:26:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798021594; x=1798626394; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qIx/uZkwDFkXyud8m30bzYa5T68sAJ3dnFVvm0GXhlI=;
-        b=byB+L7h2UwKylakTgE6GZg749BVL4FMOjRs0bBP143f/xcZi47G9tZTXXuSHFqNnJn
-         428S7gnuasWBcfaJoYlLG1nAsKc/lcEfB3yBtTSh7x4ASXFtpY/gFX9WJHn8Fex0qrmq
-         WlClS721LaA/ucfbVNV1RaWJKDr1gqWZwcnKoP20ym5CleEbSgKYkX51HSm7CBEvdf4V
-         HnMVQQgXmur1XqRkFk3NBNS7Z2IQP2rYkbhlBHuZDO8EUoGhcpvqFgflwxdwD4O9YYxa
-         ckjAnWnIILVSs69UPwBti8Do/N4oln7/r28N4635A9Cyrj8DztcIcgQX3iilP6wtWTcJ
-         gQ7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798021594; x=1798626394;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qIx/uZkwDFkXyud8m30bzYa5T68sAJ3dnFVvm0GXhlI=;
-        b=qQKdTu4XuCbF67+b1SX0OvEGc/SRwZHdhs0bqroV9vY6/s/H+YhcApeNK/r4LeONY2
-         9a3NlfqIgen4cmYfH7H8Pl/lYPmXPjPdDWnf4m33CXYXtrfjtLzuFiZJbGIzK7R9JpVY
-         ETFNfpk+dIrDu2jX8KPfgKYOe1V4a+7XAr3FTTveQ4soMFYsQglUGbJ0MMrkL3HLdymX
-         ldlad+8L+OKA/MkTgm8bT7OursuTLdxFrvvae1GW+MbMfF0R+YglzZsby7krAw65j71w
-         7LSiR/ZbuNtFOYq7iuZ6u/6/mejkYgk8SkouLTvYI5ySpBhdFNfLJxTVUC/hXwpN5Fgb
-         G3+w==
-X-Forwarded-Encrypted: i=1; AL+hErG0GRYD826mkafOK9rsatxmac1oOIsMU5MpOiGokt9cU7UMftRFmnPhRuBPc5+hLpcmYK4Hq6deigXyX8U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF2EZg5cXxBNNO9iRPRbw+kqGWRNM7yuSdGCe1pYJPdUiE/eXUD
-	rf9KdQek930HdMyI6KRGD5c5tnpNDGgrreZoWdA3GyFqz1rs5Xil7GuLw2CZsAmubQ==
-X-Gm-Gg: AZFdTZeAWqhbtaVAHXUdQs1t8DRC91GjPa6eTWVnnSNNAMj4WvD9RZrph8jhU/B7AYn
-	AD5NCbQ3Cx4wIp/+2j1iMGj9EzMX9ToNXgpAaSCMB2PVD9pHXyIvAciAF6jPsHg3Zek5fLhQiYs
-	X+BbLk6hM032khKNm342yt4tf40K9s8e3qE3rHiGqLbBdSsZFOlQExRyfas0ESr925azZgLYsrv
-	6M066BaAIstbb5o8xIODKcYUZkj7FQGB6l7Si0vnW94ai9XJ1wR99Cu3msLH/GWakmbg7kHRPhG
-	WgaBgkphPJ4Q+eW/AmI/mxgfys5X8JIZz2YrSzE70Gob4gIfcOP+Ciy8gYvGKpeB7lghkbgiu+P
-	0Qo0X9Kjy1QPMaI5cMrP1k4QkvSFBjYlI7+eZtUnXfCkB6cStbh4UmpjPA+K91yeGhcOuOrPda9
-	dwxLoRGlzZikoJMWS02ozdvLM1mE6eK6QmdcFOn1dpZ/K2DGI4geQP5N6nFOkRblOx5XieR3pNq
-	YGy1nKufV5mC/d4QN74K4Pv/8gMBrStXoQ1gz8hinAMOtfiGtvXGUiH4zh9ah4l/Kh85+pbi4/Q
-	vizA1fm8KRrB7lM7no7LKg/jiuKyW3h1AnVHCMag1SWkuU15e/PtcCGk2U65Jy3ZCA3oRxe0aLL
-	Qu+v0doVPeQrb7mp/mo3qh93Xfsm0QDJmp6rHaB/BAok=
-X-Received: by 2002:a05:600c:46cd:b0:4bd:d4b0:c688 with SMTP id 5b1f17b1804b1-4bdd4b0c6e3mr79554785e9.8.1798021593928;
-        Wed, 23 Dec 2026 02:26:33 -0800 (PST)
-Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4effb00e476sm10398134f8f.41.2026.12.23.02.26.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 02:26:33 -0800 (PST)
-Date: Wed, 23 Dec 2026 10:26:29 +0000
-From: Vincent Donnefort <vdonnefort@google.com>
-To: Qiliang Yuan <qiliang.yuan@linux.dev>
-Cc: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] tracing: Reset ring buffers with a single grace
- period
-Message-ID: <ayuh1f5zz0PoH7pY@google.com>
-References: <20261222-feat-trace-reset-gp-v3-0-c9d213a6d8af@linux.dev>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YTD1MH3r
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B0190152B;
+	Wed, 23 Dec 2026 02:27:11 -0800 (PST)
+Received: from entos-yitian-01.Arm.com (unknown [10.168.197.87])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 8B0663FA21;
+	Wed, 23 Dec 2026 02:27:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1798021634; bh=FD5W1994zsmxDthgFLKfG3T6XGEFa9kaNUmdVLk8PE4=;
+	h=From:To:Cc:Subject:Date:From;
+	b=YTD1MH3rOi3fDFJh6/RovHWa1a6ccsop7GyFvjd2Wast0bXI9udg5oYqHvsxedbMO
+	 JDIc+m5r0oZ0DV0hVXjmuJZpd6cF1kUXlM1ZJLqErgZytXAqQjO2ROX2OVGNuOfjSN
+	 1UVVe2TWusO3SSviALs/0HgZM5Fdl1zSqZuRZirw=
+From: Jia He <justin.he@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Cc: nd@arm.com,
+	Jia He <justin.he@arm.com>,
+	Wei-Lin Chang <weilin.chang@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] KVM: arm64: nv: Exclude LRs with a pending EOI from ICH_ELRSR_EL2
+Date: Wed, 23 Dec 2026 10:26:53 +0000
+Message-Id: <20261223102653.63935-1-justin.he@arm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,55 +71,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222-feat-trace-reset-gp-v3-0-c9d213a6d8af@linux.dev>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 22, 2026 at 09:35:43PM -0500, Qiliang Yuan wrote:
-> Resetting a trace buffer waits for two grace periods back to back, one in
-> trace.c and one in the ring buffer reset helpers.
-> 
-> The outer one also waits for a ring_buffer_swap_cpu() that has already
-> passed its checks, which the helpers do not handle on their own. Patch 1
-> makes the helpers safe against such a swap, and patch 2 drops the outer
-> grace period.
-> 
-> Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
-> ---
-> V2 -> V3:
-> - Add patch 1: without the outer grace period, a concurrent
->   ring_buffer_swap_cpu() could leave a per-CPU buffer with recording and
->   resizing disabled, or get the wrong buffer reset (Sashiko review)
-> 
-> V1 -> V2:
-> - Read time_start after the reset so events left on a CPU that went
->   offline mid-reset stay filtered (Vincent Donnefort, Sashiko review)
-> - Name the tracing tools that reset the buffer on every session
->   (Vincent Donnefort)
-> 
-> v2: https://lore.kernel.org/r/20261221-feat-trace-reset-gp-v2-1-1ec5a783a1ab@linux.dev
-> v1: https://lore.kernel.org/r/20261220-feat-trace-reset-gp-v1-1-5b784e7137c2@linux.dev
-> 
-> ---
-> Qiliang Yuan (2):
->       ring-buffer: Look up per-CPU buffers after the reset grace period
->       tracing: Drop the grace period before resetting a ring buffer
-> 
->  kernel/trace/ring_buffer.c | 104 ++++++++++++++-------------------------------
->  kernel/trace/trace.c       |  13 +-----
->  2 files changed, 34 insertions(+), 83 deletions(-)
-> ---
-> base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
-> change-id: 20261220-feat-trace-reset-gp-9fce43750b6d
-> 
-> Best regards,
-> -- 
-> Qiliang Yuan <qiliang.yuan@linux.dev>
-> 
+An L1 hypervisor can use ICH_ELRSR_EL2 to find a free list register.
+KVM reports every invalid LR as empty, including software LRs with
+EOI set. If L1 reuses such an LR before reading ICH_EISR_EL2, it
+loses the EOI indication for the previous interrupt.
 
-While this looks better and the list is quiet at this time of year, please
-rate-limit your posting to the list. Once a week is considered good practice.
-This isn't exactly an urgent bug.
+Arm IHI 0069G, sections 12.4.3 and 12.4.4, excludes these LRs from
+the empty list. Report each invalid LR in either EISR or ELRSR.
+Count both sets of invalid LRs when checking for underflow, which
+depends only on the number of valid LRs.
 
--- 
-Vincent
+Fixes: 96c2f03311de ("KVM: arm64: nv: Plumb handling of GICv3 EL2 accesses")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jia He <justin.he@arm.com>
+---
+
+ arch/arm64/kvm/vgic/vgic-v3-nested.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/arch/arm64/kvm/vgic/vgic-v3-nested.c b/arch/arm64/kvm/vgic/vgic-v3-nested.c
+index 82bfc4d4f122..2e1fdbbad83a 100644
+--- a/arch/arm64/kvm/vgic/vgic-v3-nested.c
++++ b/arch/arm64/kvm/vgic/vgic-v3-nested.c
+@@ -150,7 +150,7 @@ static void vgic_compute_mi_state(struct kvm_vcpu *vcpu, struct mi_state *mi_sta
+ 
+ 		if (lr_triggers_eoi(lr))
+ 			eisr |= BIT(i);
+-		if (!(lr & ICH_LR_STATE))
++		else if (!(lr & ICH_LR_STATE))
+ 			elrsr |= BIT(i);
+ 		pend |= (lr & ICH_LR_STATE) == ICH_LR_PENDING_BIT;
+ 	}
+@@ -192,7 +192,7 @@ u64 vgic_v3_get_misr(struct kvm_vcpu *vcpu)
+ 	if (__vcpu_sys_reg(vcpu, ICH_HCR_EL2) & ICH_HCR_EL2_UIE) {
+ 		int used_lrs = kvm_vgic_global_state.nr_lr;
+ 
+-		used_lrs -= hweight16(mi_state.elrsr);
++		used_lrs -= hweight16(mi_state.elrsr | mi_state.eisr);
+ 		reg |= (used_lrs <= 1) ? ICH_MISR_EL2_U : 0;
+ 	}
+ 
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
