@@ -1,96 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797993744;
-	b=zVYMinF1TahOGDOd5KJPUXOiuAZjBjUqsH/IIMV38XnEcRnJ+NxjbQUi+2GZj+GDjWW6
-	 IMKfAWh4ncDNl7Zdh2YVqZGDobyuHnAu1JIHqwB8aBAeHJAdYU87DxtXQJZR6vmEviueA
-	 pBQ4jqhqg78sRJ8ckCoIiSEZI8NTgVOKTxgnqbrORYM850+82bD4Km4Mv88040mgv9kw9
-	 zmHvG/IPCNeSBJQ3dAse90WM7v+PkTkqGb4KhdOd4C9hl6x/+AfTVqI+PFUcHVHEOos/d
-	 szY9aKQHVVoY0z+3jdIvSRMTPDqhS30zQ41w9xFY1Xkrnnea+CLY+5WsuzhpuDOd09Q==
+	t=1797993801;
+	b=Qwoho3OFjXkW1PPL2BKzaWgJVnMKMKGK3zagdpspa2iEPeERMI4q3KR8Qhe5ff1pDAkB
+	 FAJ7ytLUjATkorYiIPRsX4fL46Zibmx7vdrkmhD2ls/UhBdpB8GsNdMusrGtht9YxrREy
+	 jT2VjkRAzFipjkzxk3oujlZug/+7tLQUsHjQQGsUWR3Nq9DawerLypq2nVhFWN+7dFgs0
+	 FnmXquMjbXLNUDU37XxWYJU2eC0UL/SjcGDkyfdrUUW+usqPQ/RJzR4XzQjlEVeFmSDaf
+	 cpj1HYrX4AGcRz0V5Y/DNH1XqEB/ZS7JuUZSEmWBbvFIpCZt6Vysk1hBMvrATcZ3W+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797993744;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=euWSLomYopghEWEH8eC8Nmm5eumWR+bDGloFqPble6E=;
-	b=0RyGpKI3j/+0qaP0SCkXaSQIkrpBcM7pL+KXKGTCrcZSZb1Z8dgcNwUHrNzuXmyjxZ14
-	 l1zHwA45YXJgulPZnpRF9DpzB6oNiKSkhbs+4MOkn0F46DT5xJh+6VbZan6n66S8D28pF
-	 0zPpq1IGWdm6G8/JbRx6my1cJA1eOjgYT+7KtdriRyGCSe4Ezpgb9e2vPnfLW1rsXwNPv
-	 LBUyi/18CG4cf4Ff/T+CoyQJ7k3fk0trPcR6XwbOIdXPNCL1DEfv8NLLnCUE7WMe/EBXX
-	 vVM2RjRV12frF8W8HCVPJvT4PwKyAAdumv8vfqlSA3S3/pX9iigWjfO7HLQS3lxbLfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797993801;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=qnva7l2hCcEDWgnANxWjlhkNtmDehbhulg3MbXU0gEo=;
+	b=n4uruVwgmySHm5NwVm6AIggvvP4FcqlfXEUUGo9QPXWbWUcvJxdXSr+A0SdZXYHJA+jA
+	 ddjFVhxNXxwYKt3vxIC09YQ0dwd6weS8f69s3nKyznbmGl/blol1VCiYZp8m8vy/8Ncrw
+	 6CehjhhpB5pA/K/q3yY7m1EBa/aFM2n0kI/4ATvugGUQVdZI82asNL+DFex5XXuQ5Q/A3
+	 Pa+E6ADAxzhN9oRT/fkOsl3UyOYgCU3p9u7hBkeITKvuPQBAvq4AIGF2JnPpxpggMkAvY
+	 rzAkG2UtQCMDbeYeC+SsSUiYWs2N+XaqAL3p58jgH39DZerdVNt72MGDVUm32AP0C9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NY9Y98Zc;
-	arc=none smtp.remote-ip=209.85.160.170
-Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V3lGaVYw;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0437B606A33C
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 02:42:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0437B606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58E9A606A31A;
+	Wed, 23 Dec 2026 02:43:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58E9A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NY9Y98Zc
-Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-56078cd1033so18450041cf.3
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 18:42:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V3lGaVYw
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797993742; x=1798598542; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=euWSLomYopghEWEH8eC8Nmm5eumWR+bDGloFqPble6E=;
-        b=NY9Y98ZcT1nS65ILe+NTF6Sd0tERzWXzF76LEI6VZZpIpwf/NE7doqdcJeHj9Lkv9z
-         FQ0vvoqFqj6asPX37cwmP2ALNwhJJFK6bDpaw2atxSJeKn8x77Dzp+1Y/I9fn/dlQ11I
-         E/SlfeREZxrnNGaB2uYeiWxLBtIpM9xlceGVUkvQ0XNBflmUeBQUAVoyCInAsvYEs3dI
-         2ikVxZkokjPeSsaT2lmjLY54cU/8GvV4ty1gphl02CgMj7894rh0QPu1y7yMIJkWZ4UQ
-         sm6IcKn1xt6nQdwZUgv/U//PtQDPb/xC1HWDBHgzctmURPoyxhJEOvFPzHPj0LJhOeVW
-         59Rg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797993742; x=1798598542;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=euWSLomYopghEWEH8eC8Nmm5eumWR+bDGloFqPble6E=;
-        b=U571f763vH2oyR4OyJA7MZhHA8kBZ42F8+37A+JXNl0o9kBF0dQD1pxA19NOjkQdfp
-         BZ5ElLdD5k9HPD4O8PiojaH5hrTPL59PZ82gGILMFPO4CsZkn57QvYmDA4UMjCH5XS2O
-         6voH6zFL2th8YtQ9elzZtbYc7Cwx4CVhBktEgk37YZXOobtLM15liBuPML9oT4YFys2f
-         DwKit2YkBBGDi4oT/OjzhzqMwwTBZ1xugfnNVAMX2CZAJzwbnThVR4soQpg+N5yO75a3
-         OdWlHk9BKE8OteE5975XRX2KcXyOn0VDlu0RoqsSL5rpyIv4KHzGwOSfri9cdM75TjC4
-         1uGA==
-X-Forwarded-Encrypted: i=1; AL+hErHNuJRVIix4f02/uVZWLamFsF1LpWowMVx0nqfXubcMDd/MyyMMCI65U0tcTc/Jq4F8Dwp8ISpj9LWO7JY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFkebKwyIHVzbflo7icaUh4FZrMXq2Wv6ZSRY15IPqHIdRGw0Sd
-	KI1GRnGdYh25jtRM2aFHKpeWTiCdSRi0Q0h3q/tmO0um6Tf8tuwAw37LcFqDgE42EgF10Q==
-X-Gm-Gg: AZFdTZegGaHAWyQcM4MS8em1TPAopLYAhenBwtKMppsjxXQnnWg4mcSgtwxHGbXdVpu
-	DewIG4q9kFQQJ5S+ykFJLs+A0+QDTElDR6hXVmPQgOegCQJvTTe5ztb3i+KjGqohpqahcuAaTxT
-	izw7IzeJ3Q/Wr54pIZjNpvR+87PFxap5ScnlhrgePljCj8OJNfFmw1sw/2dmmabN1ooJ8ixQYzR
-	d1EVu1F9id4/v7WMbS66soCvYrK1Vv6TNr/xCJhipNdCOwsmT8/IEiX/J1KSmodPvD73z+Eg0Pf
-	ZJtGRrJCaj9gEdp9u8XcUQRfXNVcyFrQLm8qAsNN+ksRYyVi9XHZLMdJj6cHrZapsa6ipsgGBCD
-	7qp5iWfYyD0xvpSYEDv9Xwg6ShorUOM6BOZaHXnrVXEnCoLKCRJcaGhtTOjg1HuDYBDrXfYOsol
-	fo5LEZORxwmRJ1AV1gHXHx3ShBo7R2gMxTuHVd0l4USH8FZ+PLHpQqCryWnb7RjEj+G5M++PA1W
-	8NL3R/k7QT0vXqnZf58gxcFOi5dbE1V92V65HtGKFctaz1Mgaqx/3amdqgwUDEMozKF1Ka388Xo
-	c+pzNjtcoNpbbjRagCFLjCCh8unaFUrvm3yOOfCGnURsQvOTwSvYIv5xYex40x1ffkt/bX7K/w9
-	uX03HfjqiWGz74LDeDIdoiijux1g=
-X-Received: by 2002:ac8:598b:0:b0:560:7e79:4c62 with SMTP id d75a77b69052e-5608f3bc9bfmr76878221cf.3.1797993741799;
-        Tue, 22 Dec 2026 18:42:21 -0800 (PST)
-Received: from localhost.localdomain (dsl253-046-181.wdc1.dsl.speakeasy.net. [66.253.46.181])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-56088dd424fsm47327271cf.3.2026.12.22.18.42.17
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 18:42:21 -0800 (PST)
-From: Jingbo Fan <fanjingbo1@gmail.com>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	Thomas Graf <tgraf@suug.ch>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>,
-	linux-crypto@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] rhashtable: Serialize table publication with walker registration
-Date: Wed, 23 Dec 2026 10:42:08 +0800
-Message-Id: <20261223024208.87850-1-fanjingbo1@gmail.com>
-X-Mailer: git-send-email 2.40.0
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797993802; x=1829529802;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=qnva7l2hCcEDWgnANxWjlhkNtmDehbhulg3MbXU0gEo=;
+  b=V3lGaVYwLF2xfSFFRdQKKMFYA66mbKTRUXDVLDzEu6M7cqvYiuAWahPu
+   EKO1DbkikxostasD1cUZbzwMqwta37uIzy7jKGx8OsbX0NW7ICoMsa8Ef
+   Q+N5MusAOSAWQVLKCo61O3MgxtgNQ3w+8aavP/dr52hDu4yWG5xkS0Jf5
+   y26lW5WNFXOHlcZ4HSjklQA9dcg2JFL+apE25xWdFXtGHoJL4rtLw/bH8
+   LcwnDoAe4nDrsEhhaPaMqNJBe53xQgJQ5nh0QT/wIBDXvvNrbs094s0AN
+   P7mP2u7nxSQ2OLcMvV/qkK3hCppvTFaci3ihT0CKh5SgjVbXCUORAN7wX
+   A==;
+X-CSE-ConnectionGUID: 81yqbzJrQl2XqAx58DJMhQ==
+X-CSE-MsgGUID: m8fn11DeR0qfbqrrq9bGNg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7024009"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="7024009"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 18:43:21 -0800
+X-CSE-ConnectionGUID: yEaSZDd8SW2BX4mWZLxkwA==
+X-CSE-MsgGUID: UTApZEoYTt2j7rZofQ7TMw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="19070606"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 18:43:18 -0800
+Message-ID: <1e85e609-1f72-400e-a3f1-d51fd1360963@linux.intel.com>
+Date: Wed, 23 Dec 2026 10:43:15 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,102 +72,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 23/23] perf/x86/intel/uncore: Add cNCU fixed clock PMU for
+ Lunar Lake
+To: Zide Chen <zide.chen@intel.com>, Peter Zijlstra <peterz@infradead.org>,
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
+Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org
+References: <20261218025839.6536-1-zide.chen@intel.com>
+ <20261218025839.6536-24-zide.chen@intel.com>
+Content-Language: en-US
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <20261218025839.6536-24-zide.chen@intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-rhashtable_walk_enter() reads ht->tbl with rcu_dereference_protected()
-under ht->lock.  The lock keeps the old table alive because the rehasher
-must take it to invalidate walkers and queue the RCU callback.  However,
-rhashtable_rehash_table() publishes the new table before taking the lock.
+Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
 
-A walker that sees the new table in this window has no lock handoff
-from the publisher.  On SMP Alpha it needs a data dependency barrier
-between the load of ht->tbl and the load of walkers.next in list_add().
-The barrier in spin_lock() precedes both loads.  The protected
-dereference omits READ_ONCE() and hence its trailing mb() on Alpha.
-Even if ht->tbl is loaded only once, list_add() can read a value of
-walkers.next that predates INIT_LIST_HEAD() and use it to update
-next->prev.
-
-rhashtable_flush_and_free() also changes ht->tbl outside ht->lock,
-first clearing it and then installing a new table.  Either change
-can race with the plain load.  A compiler refetch could make the NULL
-test and the saved table pointer disagree.
-
-Take ht->lock before publishing the new table in both paths and
-also hold it while clearing ht->tbl in the flush path.  This keeps
-ht->tbl stable during registration and orders initialization of the
-new table before a walker can register on it.  Keep the RCU stores
-for lockless readers.
-
-KCSAN reported the resize race during concurrent nf_tables set dumps
-and resizes on x86-64; no list corruption was observed.  The flush
-case was found by inspection.
-
-Tested with KCSAN, lockdep, and PROVE_RCU using test_rhashtable,
-concurrent nf_tables set resize/dump loops (which no longer trigger
-the KCSAN report), and concurrent ipset hash:ip flush/list loops.
-
-Fixes: c6ff5268293e ("rhashtable: Fix walker list corruption")
-Fixes: 4a8e2951642b ("rhashtable: Add rhashtable_flush_and_free helper")
-Cc: <stable@vger.kernel.org> # Rehash only if flush helper is absent
-Signed-off-by: Jingbo Fan <fanjingbo1@gmail.com>
----
-Changes in v2:
-- Describe the missing data dependency barrier on SMP Alpha.
-- Include the rhashtable_flush_and_free() fixes in the same patch
-  now that commit 4a8e2951642b is in mainline.
-
-v1: https://lore.kernel.org/r/20261218023826.81764-1-fanjingbo1@gmail.com/
-
- lib/rhashtable.c | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
-
-diff --git a/lib/rhashtable.c b/lib/rhashtable.c
-index 7b33dd046..89a2fe9f0 100644
---- a/lib/rhashtable.c
-+++ b/lib/rhashtable.c
-@@ -346,10 +346,10 @@ static int rhashtable_rehash_table(struct rhashtable *ht)
- 		cond_resched();
- 	}
- 
--	/* Publish the new table pointer. */
--	rcu_assign_pointer(ht->tbl, new_tbl);
--
- 	spin_lock(&ht->lock);
-+
-+	/* Serialize publication with rhashtable_walk_enter(). */
-+	rcu_assign_pointer(ht->tbl, new_tbl);
- 	old_tbl->dying = true;
- 
- 	list_for_each_entry(walker, &old_tbl->walkers, list)
-@@ -1405,7 +1405,9 @@ void rhashtable_flush_and_free(struct rhashtable *ht,
- 
- 	mutex_lock(&ht->mutex);
- 	old_tbl = rht_dereference(ht->tbl, ht);
-+	spin_lock(&ht->lock);
- 	RCU_INIT_POINTER(ht->tbl, NULL);
-+	spin_unlock(&ht->lock);
- 	mutex_unlock(&ht->mutex);
- 
- 	/* Wait for insertions/removals on the old ht->tbl to complete. */
-@@ -1417,12 +1419,13 @@ void rhashtable_flush_and_free(struct rhashtable *ht,
- 
- 	atomic_set(&ht->nelems, 0);
- 
-+	tbl = old_tbl;
-+	spin_lock(&ht->lock);
-+
- 	/* No need for mutex as rehashes have all stopped. */
- 	rcu_assign_pointer(ht->tbl, new_tbl);
- 
- 	/* Detach walkers from the old hash table. */
--	tbl = old_tbl;
--	spin_lock(&ht->lock);
- 	do {
- 		tbl->dying = true;
- 		list_for_each_entry(walker, &tbl->walkers, list) {
-
-base-commit: e51ed5144bffe60cda785c4f4cf1538450211eda
--- 
-2.53.0
-
+On 12/18/2026 10:58 AM, Zide Chen wrote:
+> Add the missing cNCU fixed clock PMU to lnl_msr_uncores[] to match
+> Meteor Lake, Arrow Lake, and Panther Lake.
+>
+> Currently, lnl_uncore_msr_ops uses CBOX box 0 to write the uncore
+> global enable bit to the cNCU box_ctl MSR, because LNL lists no PMU
+> that owns that register.
+>
+> With the cNCU PMU listed, its mtl_uncore_msr_init_box() sets the
+> global enable bit, so lnl_uncore_msr_init_box() is no longer needed,
+> making lnl_uncore_msr_ops redundant. Drop it.
+>
+> The following commands now work on Lunar Lake:
+>
+>   perf stat -e uncore_cncu/event=0xff/
+>   perf stat -e uncore_cncu/clockticks/
+>
+> Fixes: 9bd7dfe3a526 ("perf/x86/intel/uncore: Add Lunar Lake support")
+> Suggested-by: Ian Rogers <irogers@google.com>
+> Signed-off-by: Zide Chen <zide.chen@intel.com>
+> ---
+>  arch/x86/events/intel/uncore_snb.c | 19 +------------------
+>  1 file changed, 1 insertion(+), 18 deletions(-)
+>
+> diff --git a/arch/x86/events/intel/uncore_snb.c b/arch/x86/events/intel/uncore_snb.c
+> index 822497edb141..3ed42fd203b9 100644
+> --- a/arch/x86/events/intel/uncore_snb.c
+> +++ b/arch/x86/events/intel/uncore_snb.c
+> @@ -777,32 +777,15 @@ void mtl_uncore_cpu_init(void)
+>  }
+>  
+>  static struct intel_uncore_type *lnl_msr_uncores[] = {
+> +	&mtl_uncore_cncu,
+>  	&mtl_uncore_cbox,
+>  	&mtl_uncore_arb,
+>  	NULL
+>  };
+>  
+> -#define LNL_UNC_MSR_GLOBAL_CTL			0x240e
+> -
+> -static int lnl_uncore_msr_init_box(struct intel_uncore_box *box)
+> -{
+> -	if (box->pmu->pmu_idx == 0)
+> -		wrmsrq(LNL_UNC_MSR_GLOBAL_CTL, SNB_UNC_GLOBAL_CTL_EN);
+> -
+> -	return 0;
+> -}
+> -
+> -static struct intel_uncore_ops lnl_uncore_msr_ops = {
+> -	.init_box	= lnl_uncore_msr_init_box,
+> -	.disable_event	= snb_uncore_msr_disable_event,
+> -	.enable_event	= snb_uncore_msr_enable_event,
+> -	.read_counter	= uncore_msr_read_counter,
+> -};
+> -
+>  void lnl_uncore_cpu_init(void)
+>  {
+>  	mtl_uncore_cbox.num_boxes = 4;
+> -	mtl_uncore_cbox.ops = &lnl_uncore_msr_ops;
+>  	uncore_msr_uncores = lnl_msr_uncores;
+>  }
+>  
