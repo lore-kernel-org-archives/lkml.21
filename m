@@ -1,143 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798046131;
-	b=C4lbJKmUV8GE35lea/XlobxhpOyZ0omZMqOP/fPYzP0/McywQSVUzBLLrqD4fyh6YQoF
-	 99MvAC06SgAa/dkOMCs66NO/oAAKvTDnCACY4MNLctEC+J+Su9m4dONqXSyhAJDmHFAjh
-	 9euqpStCiddO8NTtmWPKCWTEqfju4N+KKelev60974aFHSqSxVtSq3nMqOnH755RF6+/q
-	 oXzF1EGiyJiTvLI1Shn174udVu7fEcCluW00mU9ZFpVpy7nokZ3HnmFmtuRh+BQ7DTchx
-	 Pi41vzsq+KYDiDN4DQAN1OW2atlIZhlKXl/5cX5Dh80gF6GozC5dCwrhBueX5XE5tjg==
+	t=1798046250;
+	b=bGkRKn8FbYkzbZRUVeMivwPy1LXpBiCsKTzfutsqIxwr78qW4FsbdpbQM9GlmQ/03eoW
+	 rVqUhYZ6OmaIOvCf3pm4DR8XkfuaC4jwme2GJVhmExFXJszEsyIuSMSmNhzQm/emyDQb4
+	 q/vPHPfCINalpYcrOoO0C5+jBR6v+hyjAafp7Z4QmSd/n1OS5RJsf3fIZ/wizeAxYilum
+	 Os6XZuQT9nhfoGWjiLWyBGhHv3/mmBHNorroPILq3ZP223m0jCL+YxWBaM2vldCl52PP7
+	 +KKuHoqeMBBntU58LZQQiT+4io7Lf8jOZXhHmbXBaxXT1+hcxviGc9QEky9/2rLCs5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798046131;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=hh30xsOnIQxPWkXmf080N0dUWQD1dDC5NGbv8yRD30w=;
-	b=PmHImiKbPoVab4FkUD9/05y0mMUV45Gc/QS3yhSSgseECQb2VGifQ8jYycpnk4WdhCmj
-	 YeTl1fnBRHBYhIWMzqmmMjVmi0eW7+6oMVBm9W49V2Nb3ZoTEBarJTQgCTp8a8d/fd9Mn
-	 LiiF5S5kM6Z0/FxWrQoD8TK6NmVs0wGhrWg7cX+c2Dk13844JPBC7d8Es7N72XDc6gImf
-	 FhXwWx4RKN241ItXHTS2HB8M9+qS+Uf842OqjqF3ckEnMI+wglWQLLq2wYnuavRWYE4fM
-	 UU+5645qYC4N6SIqQR4sgiGoIxJ08aSU+0fRmMUkflGUkuGB7TxYTNEC4GEOHN24kHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798046250;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Proofpoint-Reinject:
+	 X-QCInternal:X-QCInternal:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=WCTSKzKB/lJ7bZeIuOO2ihUJRgnjA6dKui9XiGb8xq0=;
+	b=hamO40yCfsMhTbei4BDISQUuMWttm3opTiWwTpTzO3tf92wyPjx1wX0HktvE4E2A+p9g
+	 Dl/kKEbvPYizZSZmvcOG+nTcdWqb2ARODNx4fyNSA6nyt1TTADcFXQxx2SJjKC/0dbz0m
+	 S9UTp9A24XqAdFXuAkX9VWX9NYZnEvbedfWYNrFdULYzRGVadK638Gyw5VsNLkERnUDbd
+	 Qm3iB1VD0xJXRdHaDvujDeF1bU7EXStm/kK+3GMIvEsHDGSGr4LLMB1WLpyAny0ZM07rV
+	 sgrBAanPKomt/L8AtCzrfndqUS1tHyo/upC1kkR4AYODRjMRNPRhFiQIOWaDJx36MJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LnovUAp0;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=R4mdo3sy;
+	spf=pass smtp.mailfrom=qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nZZ3K79q;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51C7E606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:15:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51C7E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BB89606A31F;
+	Wed, 23 Dec 2026 17:17:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BB89606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LnovUAp0;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=R4mdo3sy
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNFpCZR994800
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:15:28 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nZZ3K79q
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNFpbJU4119689;
+	Wed, 23 Dec 2026 17:16:58 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=hh30xsOnIQxPWkXmf080N0dU
-	WQD1dDC5NGbv8yRD30w=; b=LnovUAp0IQT6s2OQ8QFpjJhD7GGZRkuSoYx9YJje
-	YFuDPq3RDIvAbMR6l9g0q2oBnFBLLmie8L8fhIVVzt5idyvYXp4FayPO+SDueL6A
-	K6nGvcZcLkxJwYPjIFRvW5428rQKuhk3qR5Z5/meAzHOKekmX6DAnRH9X7ha5HJ5
-	rAIqBY5N8oZpl5JRDYE9EFFkeriutmXSSc9xloIakPwcwOdn1v+lhMYVrNn1jc66
-	8uMUlyeckLCMNooLs9k3LxDdTgJ0KxLsTeqMVoJOj4a6H28OabJ2zympNN1/Gn7t
-	nMQTpLc/A5uUce4VpEkfeuxCA+Nx1lF/41pnzhMzZ4xZzg==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrd4bs620-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:15:28 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94e09c4d687so305222385a.0
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 09:15:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798046127; x=1798650927; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hh30xsOnIQxPWkXmf080N0dUWQD1dDC5NGbv8yRD30w=;
-        b=R4mdo3syYxGxTxVHqd4LyzUbqPejIWpvglGEcusqg8O8z/fn2qbHzaP5ILh5sbXLTq
-         89T6KtGkDLP2S+PJpbv81YC5xPS9D9j6j+o3OloWNt+unNLXvVOFba4VRr94FXNrsRb2
-         wvgV4FeFrGULe1qH8qE42n3hTZDT7040e1JkOIArb4H2TX26UD/99jOUnOgmynjd6bev
-         AFvlI+mSBCk2d/ME2p+ndbVNlaN0JeCkIW1RNraMPP95+gwSEel9pKsutLcvy+x+twQI
-         8yT9sH5tp3DGqKXp3tikz8ishePSKdfZyrk4UiKNNNvmvKt4qMbPpEK+RTPXBtWSQqrD
-         du+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798046127; x=1798650927;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hh30xsOnIQxPWkXmf080N0dUWQD1dDC5NGbv8yRD30w=;
-        b=GS8Y0BYv3ds5+93b+ZzC7C7g/whuk6L8oQWrtuVxXzdlDdLceNgyWhi4ZfiR8U5UWm
-         bzbx47+K2CfGpJt9bQiFAP3q/Bnovm811jtrzkieE/6rcne/WEIBkBk6sT+wNzYzRrzf
-         U9/SH6RoPGHbiOqq6k/RddZgYnUl3FKCn4KdEOGrCFyKzdoqecxcRfynlh8ER3fZGGIM
-         nieSttkY2OpbwGTfU80U1d+tb7pP+d4w6/WLj3p0T/Lo8gQ24MrBggegQx3sO+1WIk7N
-         5vVvQ7duoP1zWBBF27fI/myPyApiMMRr16plY0ZEBbad+2c+90mYnUsnXjBOctOb3lCU
-         k5lQ==
-X-Forwarded-Encrypted: i=1; AL+hErHQTS63itTqhs+j5q1OBcIWHdNNziQRGKHPW4NZ9V1RAqavpgJmEql+EgtRt5LD7M3YD8rB0kIixBsS8tY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGuGguRbMQIZQx2GJy07hpmceqJwwvPAMtUjwM4mJ9iBWAcx3OB
-	rnp53KAHFxTIHr/UHqv0hLjNYs9ZbjYWFk4PYT2e0SymY6AaY7x3pZ0bTC5ow+yg/F5IqsE2X/I
-	2RWqq9K/HOMlKv4gjc+ELxxAzAtsudFKZ2Cl8VtrtqFEETkdRmWLqabgQhCkGwbFg7QM=
-X-Gm-Gg: AZFdTZcsbCiWh+kS7E5ya6zaAr0inlK8TzwWNW516klPUWPPakpp4k9u/imYUCbgZRM
-	Iu7rO2cxGrsRa4K6KOxV4k+/N1vLkx4Khm+MbWKC6dTPEGTc8nBru1NZ+jKLGv9CvBxFue4wdYF
-	fN+X2L27GYUZVELMgrz9/ZqwUqYoQXCNTY3RFsiXC4TE/x1UIdgX9ho/Rh5w2NYtgSTOcRxlYgD
-	8w5gFvuLAJlyYdB/kvyeRIHDagynGhBYv/ijkeUgYETpTLDzMSgDH1VRq07M98O16FNDseX5Y6T
-	XbT1oKubCzh1G1sS0rXY3SBehC2JhKQkycJiSs2Mt4/di6Uv2eXyF/UN7N5JGA4luqyyP6GFc07
-	+2a+fTWTuFOHQjBdpCSagiATdcTeUWCDQ6dvwgkADGwajmN+ncRfxZ7Icury987G7Zc799BsZKa
-	o=
-X-Received: by 2002:a05:620a:290e:b0:94a:c232:5bf3 with SMTP id af79cd13be357-9562dffc72bmr1139529385a.48.1798046126807;
-        Wed, 23 Dec 2026 09:15:26 -0800 (PST)
-X-Received: by 2002:a05:620a:290e:b0:94a:c232:5bf3 with SMTP id af79cd13be357-9562dffc72bmr1139517685a.48.1798046125946;
-        Wed, 23 Dec 2026 09:15:25 -0800 (PST)
-Received: from localhost ([130.25.106.143])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8a077ccsm15833218f8f.26.2026.12.23.09.15.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 09:15:24 -0800 (PST)
-Date: Wed, 23 Dec 2026 18:15:24 +0100
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-To: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Serge Semin <fancer.lancer@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
-        Heiner Kallweit <hkallweit1@gmail.com>,
-        Russell King <linux@armlinux.org.uk>,
-        Richard Cochran <richardcochran@gmail.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Alexandre Torgue <alexandre.torgue@foss.st.com>,
-        Giuseppe Cavallaro <peppe.cavallaro@st.com>,
-        Jose Abreu <joabreu@synopsys.com>,
-        Maxime Chevallier <maxime.chevallier@bootlin.com>,
-        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-        Eric Dumazet <edumazet@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
-        netdev@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-stm32@st-md-mailman.stormreply.com,
-        linux-arm-kernel@lists.infradead.org,
-        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-        Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-        Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>,
-        Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>,
-        linux-rockchip@lists.infradead.org,
-        bcm-kernel-feedback-list@broadcom.com
-Subject: Re: [PATCH RFC net-next v2 07/11] net: stmmac: Support custom XGMAC
- MTL and DMA layouts
-Message-ID: <aywBrKz5BFgErESI@lore-desk>
-References: <20261222-qcom_xpcs_nord_emac-v2-0-8c0578d96f8a@oss.qualcomm.com>
- <20261222-qcom_xpcs_nord_emac-v2-7-8c0578d96f8a@oss.qualcomm.com>
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	WCTSKzKB/lJ7bZeIuOO2ihUJRgnjA6dKui9XiGb8xq0=; b=nZZ3K79qwOWKSCQM
+	s/bVl1RFobc5GePvy6hPzSNrGem69buCJ14nSOhCXeoHX3Dmi/Wr4CYFNH1Q/hVO
+	ya/94wAVc6VSlb+YfVjSddYpEk1gsJS7aELrq/UaEuhDjW7Fai6jqad4DXmOnKvl
+	k9c1oVVUnJfEKqDQ7MdDgOIBIrxN8AKhHFpDEEW6ww5SzL6QONeW0MfSxJv5+chx
+	X8K0cJT26SEAu6CeG65A39v/S82J68cvwf864cGk5tp85Gcc/gPhiW2Zz+RwUrYd
+	su6u9LdgjylWVMDWSpLifjervSPbQXZ+/H64KyiZsizC+JWiNmhD+y1GZFAbb23O
+	yEppKw==
+Received: from apblrppmta01.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrb3ysnvh-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 23 Dec 2026 17:16:57 +0000 (GMT)
+Received: from pps.filterd (apblrppmta01.qualcomm.com [127.0.0.1])
+	by APBLRPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNHGtla2975417;
+	Wed, 23 Dec 2026 17:16:55 GMT
+Received: from hu-devc-hyd-u22-c.qualcomm.com (hu-mdsor-hyd.qualcomm.com [10.147.243.209])
+	by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6BNHGsAi2975408
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 23 Dec 2026 17:16:55 +0000 (GMT)
+Received: by hu-devc-hyd-u22-c.qualcomm.com (Postfix, from userid 4770534)
+	id CE671698; Wed, 23 Dec 2026 22:46:54 +0530 (+0530)
+From: mohit.dsor@oss.qualcomm.com
+Date: Wed, 23 Dec 2026 22:46:49 +0530
+Subject: [PATCH v21 2/2] drm/bridge: Add Lontium LT9611C(EX/UXD) MIPI DSI
+ to HDMI driver
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -147,915 +77,1648 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="cE/xhcnbV5HpnzaN"
-Content-Disposition: inline
-In-Reply-To: <20261222-qcom_xpcs_nord_emac-v2-7-8c0578d96f8a@oss.qualcomm.com>
-X-Proofpoint-ORIG-GUID: QJBYbFrxmx3bi-d7Pd6q317ubS_apWxg
-X-Proofpoint-GUID: QJBYbFrxmx3bi-d7Pd6q317ubS_apWxg
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA2NiBTYWx0ZWRfX/x7hBgEcI8O0
- wrvM2aA5cN5lwU/Xi+D6KNk9F5/TBHnu5p95W3oOyQ24gqQl6gZusF+wLht1lXtLPms8h5SJNXT
- Kkv7MkAXKvjYlNHvBPVEq1MSQm3wPmo=
-X-Authority-Analysis: v=2.4 cv=ANQlMPdo c=1 sm=1 tr=0 ts=6b2c01b0 cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=S00WxFU/ru2S6GfaO9xsmw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=EUspDBNiAAAA:8
- a=OlDmeYzIEVIJ3hIMvB0A:9 a=CjuIK1q_8ugA:10 a=Qbrs2a8JXpwYRu_Iy0EA:9
- a=IoWCM6iH3mJn3m4BftBB:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA2NiBTYWx0ZWRfX2sJpEE2bJo6r
- wchzwds6mPuQaxU3GQqUqMFVWNLtkYH/twkDOTQL2JbOAZl+3fyM8KQxruNXdqCD/0cxECWRRQr
- 08Iep/yOJQEidvbWVYcDg2Q1g43ivV2N627cMUOKiHETvTx6RplC/2sS8MYnNzligvdr4bKgP0Y
- Oz3YcbWFV7kisPun1ChjP4JNRtmA1yxJuxe+c19CF0VW6xz3qtojQ9wHKaGHfHfPSkh8p6PeaCk
- EDh6SoGYkgBKFhogq+KGTMBf3QM61i0a4iq9h7R6vS2hzhWncbX16gvJqZHM4Tx2j9+eUszasXw
- KnLozqtjfd1EXcWgopxJb0IpKOMYyS02FGHV75p2+k46lPeoAyuy63wSLjUjh/rhjhAzCBiAT+n
- A/WriPsKnjrGnk0qFOwEGrrwzd8bUetRzPxVQtZpQkCMCVAVU9RbVQ3RAxS0COhaK7CQtUfiK9K
- 8cGE97hoV25enyJnIsQ==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261223-lt9611c-v7-v21-2-b0af163803fd@oss.qualcomm.com>
+References: <20261223-lt9611c-v7-v21-0-b0af163803fd@oss.qualcomm.com>
+In-Reply-To: <20261223-lt9611c-v7-v21-0-b0af163803fd@oss.qualcomm.com>
+To: Andrzej Hajda <andrzej.hajda@intel.com>,
+        Neil Armstrong <neil.armstrong@linaro.org>,
+        Robert Foss <rfoss@kernel.org>,
+        Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+        Jonas Karlman <jonas@kwiboo.se>,
+        Jernej Skrabec <jernej.skrabec@gmail.com>,
+        Luca Ceresoli <luca.ceresoli@bootlin.com>,
+        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Vinod Koul <vkoul@kernel.org>
+Cc: Mohit Dsor <mohit.dsor@oss.qualcomm.com>, dri-devel@lists.freedesktop.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        venkata.valluru@oss.qualcomm.com,
+        Jessica Zhang <jesszhan0024@gmail.com>,
+        Sunyun Yang <syyang@lontium.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798046214; l=49244;
+ i=mohit.dsor@oss.qualcomm.com; s=20260808; h=from:subject:message-id;
+ bh=E/wZeUULxprXvmXn41upJT4iRpD0cxrl/nECd4uC19w=;
+ b=HEQRKz9jefiRSly8BWhyjGM4bd0os7ULC+siGIV3ApXLxJDw+QjC6eqifx+yxIN3JDmIS09RV
+ rlpVIOAtNQBC2xXMHr397FnRJPc6hX2QJq/aK+nzB4UV2x/hQyFP1mN
+X-Developer-Key: i=mohit.dsor@oss.qualcomm.com; a=ed25519;
+ pk=outHVBN53JhozDw1xkj3G1qrqqE5scMBP7M4WL3aHQQ=
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Proofpoint-GUID: CAwCJb-Kbfl0NWH-PeovH6se-Q3GDhHF
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA2NiBTYWx0ZWRfX8yYWNocvdcxF
+ /aQjYykY2GV8i67N8D5H7FeBVlHLZn0WXc3Wb0y+DdNRUeTbEI7jGBb1Q95IdCg4zFyng2yviob
+ hXk3TgAOtIsBF0Ols/ggq4tibWXDCDbKBBXigyudiYO2ZInz7wRPkF0HEedlQxZ9JMN4Y8n/tJG
+ 1xlqM3plvXRzlrhYQjFuHC671Nqd7mLmt1ZUIqKeEK4o+YUQJkxipnl42q2yaI9FJb1jjRWzE+9
+ yYJQT6nL3rN2QqDcgjtGzma0wXwpmbvJXugaJMkoBm0jjor3X7haPdD7OStdGvzIb/Fnq1dHfbN
+ 6AnVMrb8R6TWIYoJh0Y7Ec2MC4lccMcauwC16E86NOAAG2hSv4fuBotO0F0KqmT9d2dZZQn82L8
+ qTGrkIm/1uIQNfNUJBuX/hRez2CKTCrLZUsPxutdgTeef6uCqDst2+SMBgymZetFt4Blco+v56q
+ gfDyEmQR+z2mfqBAbLA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA2NiBTYWx0ZWRfX/3ANrc8J1gXf
+ BZSjWa+qoxdsNIK1v1aj67WPV3hNJhjJvZRfvYBvpHXVEYtk2zp1YbL28MMG4/tOSBeH8+i7SDO
+ miiowpDMnIKaCj/UF02loe0sRzQ1YJY=
+X-Proofpoint-ORIG-GUID: CAwCJb-Kbfl0NWH-PeovH6se-Q3GDhHF
+X-Authority-Analysis: v=2.4 cv=c78+0h9l c=1 sm=1 tr=0 ts=6b2c020a cx=c_pps
+ a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=Kz8-B0t5AAAA:8
+ a=EUspDBNiAAAA:8 a=-sOGT8eL-z6ReVyhqX8A:9 a=QEXdDO2ut3YA:10
+ a=RuZk68QooNbwfxovefhk:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-23_05,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 bulkscore=0 adultscore=0 malwarescore=0 phishscore=0
- suspectscore=0 clxscore=1015 priorityscore=1501 spamscore=0
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612230066
+ spamscore=0 bulkscore=0 impostorscore=0 priorityscore=1501 malwarescore=0
+ adultscore=0 clxscore=1015 suspectscore=0 lowpriorityscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230066
 
---cE/xhcnbV5HpnzaN
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+From: Sunyun Yang <syyang@lontium.com>
 
-> Some XGMAC integrations place their MTL queues and DMA channels at
-> different offsets from the standard register layout. Allow platform
-> data to override these addresses while retaining the standard layout
-> by default.
->=20
-> Nord uses separate even and odd DMA channel bases. Select the base by
-> channel parity and add the absolute channel index times the platform
-> stride. Apply the resolved layout to all XGMAC channel accesses,
-> including the new DW25GMAC functions.
->=20
-> Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
-> ---
->  drivers/net/ethernet/stmicro/stmmac/common.h       |   1 +
->  drivers/net/ethernet/stmicro/stmmac/dw25gmac.c     |  18 +--
->  drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h     |  79 +++++++++----
->  .../net/ethernet/stmicro/stmmac/dwxgmac2_core.c    |  26 +++--
->  drivers/net/ethernet/stmicro/stmmac/dwxgmac2_dma.c | 127 +++++++++++++--=
-------
->  drivers/net/ethernet/stmicro/stmmac/hwif.c         |  32 ++++++
->  drivers/net/ethernet/stmicro/stmmac/stmmac_fpe.c   |   9 +-
->  include/linux/stmmac.h                             |   5 +
->  8 files changed, 199 insertions(+), 98 deletions(-)
->=20
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/e=
-thernet/stmicro/stmmac/common.h
-> index 734e8fdab877..0282a54d354b 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/common.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/common.h
-> @@ -642,6 +642,7 @@ struct mac_device_info {
->  	const struct stmmac_mmc_ops *mmc;
->  	const struct stmmac_est_ops *est;
->  	const struct stmmac_vlan_ops *vlan;
-> +	struct dwxgmac_addrs dwxgmac_addrs;
->  	struct dw_xpcs *xpcs;
->  	struct phylink_pcs *phylink_pcs;
->  	struct mii_regs mii;	/* MII register Addresses */
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dw25gmac.c b/drivers/net=
-/ethernet/stmicro/stmmac/dw25gmac.c
-> index e5485aec8448..64bc40482ad5 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dw25gmac.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dw25gmac.c
+LT9611C(EX/UXD) is an I2C-controlled chip that receives single or dual
+port MIPI DSI and outputs HDMI. Differences in hardware features:
+- LT9611C:   supports 1-port MIPI DSI to HDMI 1.4
+- LT9611EX:  supports 2-port MIPI DSI to HDMI 1.4
+- LT9611UXD: supports 2-port MIPI DSI to HDMI 1.4/2.0
 
-This patch does not apply since we do not have dw25gmac.c yet.
+The driver supports:
+- EDID read and mode filtering via custom MCU command protocol
+- HPD detection and interrupt handling
+- HDMI audio output via I2S
+- Firmware upgrade via sysfs
+- Dual DSI bonded mode for LT9611EX and LT9611UXD variants
 
-> @@ -108,6 +108,7 @@ void dw25gmac_dma_init_tx_chan(struct stmmac_priv *pr=
-iv,
->  			       struct stmmac_dma_cfg *dma_cfg,
->  			       dma_addr_t dma_addr, u32 chan)
->  {
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
->  	u32 value;
->  	int ret;
->  	u32 tc;
-> @@ -139,15 +140,15 @@ void dw25gmac_dma_init_tx_chan(struct stmmac_priv *=
-priv,
->  		return;
-> =20
->  	/* 1-to-1 VDMA to TC mapping */
-> -	value =3D readl(ioaddr + XGMAC_DMA_CH_TX_CONTROL(chan));
-> +	value =3D readl(ioaddr + XGMAC_DMA_CH_TX_CONTROL(addrs, chan));
->  	value &=3D ~XXVGMAC_TVDMA2TCMP;
->  	value |=3D FIELD_PREP(XXVGMAC_TVDMA2TCMP, tc);
-> -	writel(value, ioaddr + XGMAC_DMA_CH_TX_CONTROL(chan));
-> +	writel(value, ioaddr + XGMAC_DMA_CH_TX_CONTROL(addrs, chan));
-> =20
->  	writel(upper_32_bits(dma_addr),
-> -	       ioaddr + XGMAC_DMA_CH_TxDESC_HADDR(chan));
-> +	       ioaddr + XGMAC_DMA_CH_TxDESC_HADDR(addrs, chan));
->  	writel(lower_32_bits(dma_addr),
-> -	       ioaddr + XGMAC_DMA_CH_TxDESC_LADDR(chan));
-> +	       ioaddr + XGMAC_DMA_CH_TxDESC_LADDR(addrs, chan));
->  }
-> =20
->  void dw25gmac_dma_init_rx_chan(struct stmmac_priv *priv,
-> @@ -155,6 +156,7 @@ void dw25gmac_dma_init_rx_chan(struct stmmac_priv *pr=
-iv,
->  			       struct stmmac_dma_cfg *dma_cfg,
->  			       dma_addr_t dma_addr, u32 chan)
->  {
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
->  	u32 value;
->  	int ret;
->  	u32 tc;
-> @@ -186,13 +188,13 @@ void dw25gmac_dma_init_rx_chan(struct stmmac_priv *=
-priv,
->  		return;
-> =20
->  	/* 1-to-1 VDMA to TC mapping */
-> -	value =3D readl(ioaddr + XGMAC_DMA_CH_RX_CONTROL(chan));
-> +	value =3D readl(ioaddr + XGMAC_DMA_CH_RX_CONTROL(addrs, chan));
->  	value &=3D ~XXVGMAC_RVDMA2TCMP;
->  	value |=3D FIELD_PREP(XXVGMAC_RVDMA2TCMP, tc);
-> -	writel(value, ioaddr + XGMAC_DMA_CH_RX_CONTROL(chan));
-> +	writel(value, ioaddr + XGMAC_DMA_CH_RX_CONTROL(addrs, chan));
-> =20
->  	writel(upper_32_bits(dma_addr),
-> -	       ioaddr + XGMAC_DMA_CH_RxDESC_HADDR(chan));
-> +	       ioaddr + XGMAC_DMA_CH_RxDESC_HADDR(addrs, chan));
->  	writel(lower_32_bits(dma_addr),
-> -	       ioaddr + XGMAC_DMA_CH_RxDESC_LADDR(chan));
-> +	       ioaddr + XGMAC_DMA_CH_RxDESC_LADDR(addrs, chan));
->  }
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h b/drivers/net=
-/ethernet/stmicro/stmmac/dwxgmac2.h
-> index c637ff62d521..cc2f8cc8079d 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-> @@ -292,37 +292,53 @@
->  #define XGMAC_MTL_ECC_INT_STATUS	0x000010cc
->  #define XGMAC_MTL_DPP_CONTROL		0x000010e0
->  #define XGMAC_DPP_DISABLE		BIT(0)
-> -#define XGMAC_MTL_TXQ_OPMODE(x)		(0x00001100 + (0x80 * (x)))
-> +/* Resolved MTL per-queue layout. */
-> +#define XGMAC_MTL_CHAN_BASE_ADDR	0x00001100
-> +#define XGMAC_MTL_CHAN_OFFSET		0x80
-> +
-> +static inline u32
-> +xgmac_mtl_chanx_base_addr(const struct dwxgmac_addrs *addrs, u32 x)
-> +{
-> +	return addrs->mtl_chan_base + x * addrs->mtl_chan_offset;
-> +}
-> +
-> +#define XGMAC_MTL_TXQ_OPMODE(a, x)		xgmac_mtl_chanx_base_addr(a, x)
->  #define XGMAC_TQS			GENMASK(25, 16)
->  #define XGMAC_Q2TCMAP			GENMASK(10, 8)
->  #define XGMAC_TTC			GENMASK(6, 4)
->  #define XGMAC_TXQEN			GENMASK(3, 2)
->  #define XGMAC_TSF			BIT(1)
-> -#define XGMAC_MTL_TCx_ETS_CONTROL(x)	(0x00001110 + (0x80 * (x)))
-> -#define XGMAC_MTL_TCx_QUANTUM_WEIGHT(x)	(0x00001118 + (0x80 * (x)))
-> -#define XGMAC_MTL_TCx_SENDSLOPE(x)	(0x0000111c + (0x80 * (x)))
-> -#define XGMAC_MTL_TCx_HICREDIT(x)	(0x00001120 + (0x80 * (x)))
-> -#define XGMAC_MTL_TCx_LOCREDIT(x)	(0x00001124 + (0x80 * (x)))
-> +#define XGMAC_MTL_TCx_ETS_CONTROL(a, x)	(xgmac_mtl_chanx_base_addr(a, x)=
- + 0x10)
-> +#define XGMAC_MTL_TCx_QUANTUM_WEIGHT(a, x)	(xgmac_mtl_chanx_base_addr(a,=
- x) + 0x18)
-> +#define XGMAC_MTL_TCx_SENDSLOPE(a, x)		(xgmac_mtl_chanx_base_addr(a, x) =
-+ 0x1c)
-> +#define XGMAC_MTL_TCx_HICREDIT(a, x)		(xgmac_mtl_chanx_base_addr(a, x) +=
- 0x20)
-> +#define XGMAC_MTL_TCx_LOCREDIT(a, x)		(xgmac_mtl_chanx_base_addr(a, x) +=
- 0x24)
->  #define XGMAC_CC			BIT(3)
->  #define XGMAC_TSA			GENMASK(1, 0)
->  #define XGMAC_SP			(0x0 << 0)
->  #define XGMAC_CBS			(0x1 << 0)
->  #define XGMAC_ETS			(0x2 << 0)
-> -#define XGMAC_MTL_RXQ_OPMODE(x)		(0x00001140 + (0x80 * (x)))
-> +#define XGMAC_MTL_RXQ_OPMODE(a, x)		(xgmac_mtl_chanx_base_addr(a, x) + 0=
-x40)
->  #define XGMAC_RQS			GENMASK(25, 16)
->  #define XGMAC_EHFC			BIT(7)
->  #define XGMAC_RSF			BIT(5)
->  #define XGMAC_RTC			GENMASK(1, 0)
-> -#define XGMAC_MTL_RXQ_FLOW_CONTROL(x)	(0x00001150 + (0x80 * (x)))
-> +#define XGMAC_MTL_RXQ_FLOW_CONTROL(a, x)	(xgmac_mtl_chanx_base_addr(a, x=
-) + 0x50)
->  #define XGMAC_RFD			GENMASK(31, 17)
->  #define XGMAC_RFA			GENMASK(15, 1)
-> -#define XGMAC_MTL_QINTEN(x)		(0x00001170 + (0x80 * (x)))
-> +#define XGMAC_MTL_QINTEN(a, x)			(xgmac_mtl_chanx_base_addr(a, x) + 0x70)
->  #define XGMAC_RXOIE			BIT(16)
-> -#define XGMAC_MTL_QINT_STATUS(x)	(0x00001174 + (0x80 * (x)))
-> +#define XGMAC_MTL_QINT_STATUS_OFFSET	0x74
-> +#define XGMAC_MTL_QINT_STATUS(a, x)		(xgmac_mtl_chanx_base_addr(a, x) + \
-> +						 XGMAC_MTL_QINT_STATUS_OFFSET)
->  #define XGMAC_RXOVFIS			BIT(16)
->  #define XGMAC_ABPSIS			BIT(1)
->  #define XGMAC_TXUNFIS			BIT(0)
-> -#define XGMAC_MAC_REGSIZE		(XGMAC_MTL_QINT_STATUS(15) / 4)
-> +#define XGMAC_MTL_MAX_QUEUES		16
-> +#define XGMAC_MAC_REGSIZE		((XGMAC_MTL_CHAN_BASE_ADDR + \
-> +					  XGMAC_MTL_CHAN_OFFSET * \
-> +					  (XGMAC_MTL_MAX_QUEUES - 1) + \
-> +					  XGMAC_MTL_QINT_STATUS_OFFSET) / 4)
-> =20
->  /* DMA Registers */
->  #define XGMAC_DMA_MODE			0x00003000
-> @@ -360,28 +376,41 @@
->  #define XGMAC_TCEIE			BIT(0)
->  #define XGMAC_DMA_ECC_INT_STATUS	0x0000306c
->  #define XGMAC_DMA_DPP_INT_STATUS	0x00003074
-> -#define XGMAC_DMA_CH_CONTROL(x)		(0x00003100 + (0x80 * (x)))
-> +/* DMA per-channel registers */
-> +#define XGMAC_DMA_CHAN_BASE_ADDR	0x00003100
-> +#define XGMAC_DMA_CHAN_OFFSET		0x80
-> +
-> +static inline u32
-> +xgmac_dma_chanx_base_addr(const struct dwxgmac_addrs *addrs, u32 x)
-> +{
-> +	u32 base =3D x & 1 ? addrs->dma_odd_chan_base :
-> +			   addrs->dma_even_chan_base;
-> +
-> +	return base + x * addrs->dma_chan_offset;
-> +}
-> +
-> +#define XGMAC_DMA_CH_CONTROL(a, x)		(xgmac_dma_chanx_base_addr(a, x))
->  #define XGMAC_SPH			BIT(24)
->  #define XGMAC_PBLx8			BIT(16)
-> -#define XGMAC_DMA_CH_TX_CONTROL(x)	(0x00003104 + (0x80 * (x)))
-> +#define XGMAC_DMA_CH_TX_CONTROL(a, x)		(xgmac_dma_chanx_base_addr(a, x) =
-+ 0x04)
->  #define XGMAC_EDSE			BIT(28)
->  #define XGMAC_TxPBL			GENMASK(21, 16)
->  #define XGMAC_TSE			BIT(12)
->  #define XGMAC_OSP			BIT(4)
->  #define XGMAC_TXST			BIT(0)
-> -#define XGMAC_DMA_CH_RX_CONTROL(x)	(0x00003108 + (0x80 * (x)))
-> +#define XGMAC_DMA_CH_RX_CONTROL(a, x)		(xgmac_dma_chanx_base_addr(a, x) =
-+ 0x08)
->  #define XGMAC_RxPBL			GENMASK(21, 16)
->  #define XGMAC_RBSZ			GENMASK(14, 1)
->  #define XGMAC_RXST			BIT(0)
-> -#define XGMAC_DMA_CH_TxDESC_HADDR(x)	(0x00003110 + (0x80 * (x)))
-> -#define XGMAC_DMA_CH_TxDESC_LADDR(x)	(0x00003114 + (0x80 * (x)))
-> -#define XGMAC_DMA_CH_RxDESC_HADDR(x)	(0x00003118 + (0x80 * (x)))
-> -#define XGMAC_DMA_CH_RxDESC_LADDR(x)	(0x0000311c + (0x80 * (x)))
-> -#define XGMAC_DMA_CH_TxDESC_TAIL_LPTR(x)	(0x00003124 + (0x80 * (x)))
-> -#define XGMAC_DMA_CH_RxDESC_TAIL_LPTR(x)	(0x0000312c + (0x80 * (x)))
-> -#define XGMAC_DMA_CH_TxDESC_RING_LEN(x)		(0x00003130 + (0x80 * (x)))
-> -#define XGMAC_DMA_CH_RxDESC_RING_LEN(x)		(0x00003134 + (0x80 * (x)))
-> -#define XGMAC_DMA_CH_INT_EN(x)		(0x00003138 + (0x80 * (x)))
-> +#define XGMAC_DMA_CH_TxDESC_HADDR(a, x)	(xgmac_dma_chanx_base_addr(a, x)=
- + 0x10)
-> +#define XGMAC_DMA_CH_TxDESC_LADDR(a, x)	(xgmac_dma_chanx_base_addr(a, x)=
- + 0x14)
-> +#define XGMAC_DMA_CH_RxDESC_HADDR(a, x)	(xgmac_dma_chanx_base_addr(a, x)=
- + 0x18)
-> +#define XGMAC_DMA_CH_RxDESC_LADDR(a, x)	(xgmac_dma_chanx_base_addr(a, x)=
- + 0x1c)
-> +#define XGMAC_DMA_CH_TxDESC_TAIL_LPTR(a, x)	(xgmac_dma_chanx_base_addr(a=
-, x) + 0x24)
-> +#define XGMAC_DMA_CH_RxDESC_TAIL_LPTR(a, x)	(xgmac_dma_chanx_base_addr(a=
-, x) + 0x2c)
-> +#define XGMAC_DMA_CH_TxDESC_RING_LEN(a, x)	(xgmac_dma_chanx_base_addr(a,=
- x) + 0x30)
-> +#define XGMAC_DMA_CH_RxDESC_RING_LEN(a, x)	(xgmac_dma_chanx_base_addr(a,=
- x) + 0x34)
-> +#define XGMAC_DMA_CH_INT_EN(a, x)		(xgmac_dma_chanx_base_addr(a, x) + 0x=
-38)
->  #define XGMAC_NIE			BIT(15)
->  #define XGMAC_AIE			BIT(14)
->  #define XGMAC_RBUE			BIT(7)
-> @@ -392,9 +421,9 @@
->  					XGMAC_RIE | XGMAC_TIE)
->  #define XGMAC_DMA_INT_DEFAULT_RX	(XGMAC_RIE)
->  #define XGMAC_DMA_INT_DEFAULT_TX	(XGMAC_TIE)
-> -#define XGMAC_DMA_CH_Rx_WATCHDOG(x)	(0x0000313c + (0x80 * (x)))
-> +#define XGMAC_DMA_CH_Rx_WATCHDOG(a, x)		(xgmac_dma_chanx_base_addr(a, x)=
- + 0x3c)
->  #define XGMAC_RWT			GENMASK(7, 0)
-> -#define XGMAC_DMA_CH_STATUS(x)		(0x00003160 + (0x80 * (x)))
-> +#define XGMAC_DMA_CH_STATUS(a, x)		(xgmac_dma_chanx_base_addr(a, x) + 0x=
-60)
->  #define XGMAC_NIS			BIT(15)
->  #define XGMAC_AIS			BIT(14)
->  #define XGMAC_FBE			BIT(12)
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/driver=
-s/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> index 672842c360a2..af10db232091 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> @@ -218,6 +218,7 @@ static void dwxgmac2_prog_mtl_rx_algorithms(struct ma=
-c_device_info *hw,
->  static void dwxgmac2_prog_mtl_tx_algorithms(struct mac_device_info *hw,
->  					    u32 tx_alg)
->  {
-> +	const struct dwxgmac_addrs *addrs =3D &hw->dwxgmac_addrs;
->  	void __iomem *ioaddr =3D hw->pcsr;
->  	bool ets =3D true;
->  	u32 value;
-> @@ -245,11 +246,11 @@ static void dwxgmac2_prog_mtl_tx_algorithms(struct =
-mac_device_info *hw,
-> =20
->  	/* Set ETS if desired */
->  	for (i =3D 0; i < MTL_MAX_TX_QUEUES; i++) {
-> -		value =3D readl(ioaddr + XGMAC_MTL_TCx_ETS_CONTROL(i));
-> +		value =3D readl(ioaddr + XGMAC_MTL_TCx_ETS_CONTROL(addrs, i));
->  		value &=3D ~XGMAC_TSA;
->  		if (ets)
->  			value |=3D XGMAC_ETS;
-> -		writel(value, ioaddr + XGMAC_MTL_TCx_ETS_CONTROL(i));
-> +		writel(value, ioaddr + XGMAC_MTL_TCx_ETS_CONTROL(addrs, i));
->  	}
->  }
-> =20
-> @@ -257,9 +258,10 @@ static void dwxgmac2_set_mtl_tx_queue_weight(struct =
-stmmac_priv *priv,
->  					     struct mac_device_info *hw,
->  					     u32 weight, u32 queue)
->  {
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
->  	void __iomem *ioaddr =3D hw->pcsr;
-> =20
-> -	writel(weight, ioaddr + XGMAC_MTL_TCx_QUANTUM_WEIGHT(queue));
-> +	writel(weight, ioaddr + XGMAC_MTL_TCx_QUANTUM_WEIGHT(addrs, queue));
->  }
-> =20
->  static void dwxgmac2_map_mtl_to_dma(struct mac_device_info *hw, u32 queu=
-e,
-> @@ -284,18 +286,19 @@ static void dwxgmac2_config_cbs(struct stmmac_priv =
-*priv,
->  				u32 send_slope, u32 idle_slope,
->  				u32 high_credit, u32 low_credit, u32 queue)
->  {
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
->  	void __iomem *ioaddr =3D hw->pcsr;
->  	u32 value;
-> =20
-> -	writel(send_slope, ioaddr + XGMAC_MTL_TCx_SENDSLOPE(queue));
-> -	writel(idle_slope, ioaddr + XGMAC_MTL_TCx_QUANTUM_WEIGHT(queue));
-> -	writel(high_credit, ioaddr + XGMAC_MTL_TCx_HICREDIT(queue));
-> -	writel(low_credit, ioaddr + XGMAC_MTL_TCx_LOCREDIT(queue));
-> +	writel(send_slope, ioaddr + XGMAC_MTL_TCx_SENDSLOPE(addrs, queue));
-> +	writel(idle_slope, ioaddr + XGMAC_MTL_TCx_QUANTUM_WEIGHT(addrs, queue));
-> +	writel(high_credit, ioaddr + XGMAC_MTL_TCx_HICREDIT(addrs, queue));
-> +	writel(low_credit, ioaddr + XGMAC_MTL_TCx_LOCREDIT(addrs, queue));
-> =20
-> -	value =3D readl(ioaddr + XGMAC_MTL_TCx_ETS_CONTROL(queue));
-> +	value =3D readl(ioaddr + XGMAC_MTL_TCx_ETS_CONTROL(addrs, queue));
->  	value &=3D ~XGMAC_TSA;
->  	value |=3D XGMAC_CC | XGMAC_CBS;
-> -	writel(value, ioaddr + XGMAC_MTL_TCx_ETS_CONTROL(queue));
-> +	writel(value, ioaddr + XGMAC_MTL_TCx_ETS_CONTROL(addrs, queue));
->  }
-> =20
->  static void dwxgmac2_dump_regs(struct mac_device_info *hw, u32 *reg_spac=
-e)
-> @@ -347,18 +350,19 @@ static int dwxgmac2_host_irq_status(struct stmmac_p=
-riv *priv,
->  static int dwxgmac2_host_mtl_irq_status(struct stmmac_priv *priv,
->  					struct mac_device_info *hw, u32 chan)
->  {
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
->  	void __iomem *ioaddr =3D hw->pcsr;
->  	int ret =3D 0;
->  	u32 status;
-> =20
->  	status =3D readl(ioaddr + XGMAC_MTL_INT_STATUS);
->  	if (status & BIT(chan)) {
-> -		u32 chan_status =3D readl(ioaddr + XGMAC_MTL_QINT_STATUS(chan));
-> +		u32 chan_status =3D readl(ioaddr + XGMAC_MTL_QINT_STATUS(addrs, chan));
-> =20
->  		if (chan_status & XGMAC_RXOVFIS)
->  			ret |=3D CORE_IRQ_MTL_RX_OVERFLOW;
-> =20
-> -		writel(~0x0, ioaddr + XGMAC_MTL_QINT_STATUS(chan));
-> +		writel(~0x0, ioaddr + XGMAC_MTL_QINT_STATUS(addrs, chan));
->  	}
-> =20
->  	return ret;
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_dma.c b/drivers=
-/net/ethernet/stmicro/stmmac/dwxgmac2_dma.c
-> index 078e7c1c58ca..a88b4ec6be19 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_dma.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_dma.c
-> @@ -48,13 +48,14 @@ static void dwxgmac2_dma_init_chan(struct stmmac_priv=
- *priv,
->  				   void __iomem *ioaddr,
->  				   struct stmmac_dma_cfg *dma_cfg, u32 chan)
->  {
-> -	u32 value =3D readl(ioaddr + XGMAC_DMA_CH_CONTROL(chan));
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
-> +	u32 value =3D readl(ioaddr + XGMAC_DMA_CH_CONTROL(addrs, chan));
-> =20
->  	if (dma_cfg->pblx8)
->  		value |=3D XGMAC_PBLx8;
-> =20
-> -	writel(value, ioaddr + XGMAC_DMA_CH_CONTROL(chan));
-> -	writel(XGMAC_DMA_INT_DEFAULT_EN, ioaddr + XGMAC_DMA_CH_INT_EN(chan));
-> +	writel(value, ioaddr + XGMAC_DMA_CH_CONTROL(addrs, chan));
-> +	writel(XGMAC_DMA_INT_DEFAULT_EN, ioaddr + XGMAC_DMA_CH_INT_EN(addrs, ch=
-an));
->  }
-> =20
->  static void dwxgmac2_dma_init_rx_chan(struct stmmac_priv *priv,
-> @@ -62,15 +63,16 @@ static void dwxgmac2_dma_init_rx_chan(struct stmmac_p=
-riv *priv,
->  				      struct stmmac_dma_cfg *dma_cfg,
->  				      dma_addr_t phy, u32 chan)
->  {
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
->  	u32 rxpbl =3D dma_cfg->rxpbl ?: dma_cfg->pbl;
->  	u32 value;
-> =20
-> -	value =3D readl(ioaddr + XGMAC_DMA_CH_RX_CONTROL(chan));
-> +	value =3D readl(ioaddr + XGMAC_DMA_CH_RX_CONTROL(addrs, chan));
->  	value =3D u32_replace_bits(value, rxpbl, XGMAC_RxPBL);
-> -	writel(value, ioaddr + XGMAC_DMA_CH_RX_CONTROL(chan));
-> +	writel(value, ioaddr + XGMAC_DMA_CH_RX_CONTROL(addrs, chan));
-> =20
-> -	writel(upper_32_bits(phy), ioaddr + XGMAC_DMA_CH_RxDESC_HADDR(chan));
-> -	writel(lower_32_bits(phy), ioaddr + XGMAC_DMA_CH_RxDESC_LADDR(chan));
-> +	writel(upper_32_bits(phy), ioaddr + XGMAC_DMA_CH_RxDESC_HADDR(addrs, ch=
-an));
-> +	writel(lower_32_bits(phy), ioaddr + XGMAC_DMA_CH_RxDESC_LADDR(addrs, ch=
-an));
->  }
-> =20
->  static void dwxgmac2_dma_init_tx_chan(struct stmmac_priv *priv,
-> @@ -78,15 +80,16 @@ static void dwxgmac2_dma_init_tx_chan(struct stmmac_p=
-riv *priv,
->  				      struct stmmac_dma_cfg *dma_cfg,
->  				      dma_addr_t phy, u32 chan)
->  {
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
->  	u32 txpbl =3D dma_cfg->txpbl ?: dma_cfg->pbl;
->  	u32 value;
-> =20
-> -	value =3D readl(ioaddr + XGMAC_DMA_CH_TX_CONTROL(chan));
-> +	value =3D readl(ioaddr + XGMAC_DMA_CH_TX_CONTROL(addrs, chan));
->  	value =3D u32_replace_bits(value, txpbl, XGMAC_TxPBL);
-> -	writel(value, ioaddr + XGMAC_DMA_CH_TX_CONTROL(chan));
-> +	writel(value, ioaddr + XGMAC_DMA_CH_TX_CONTROL(addrs, chan));
-> =20
-> -	writel(upper_32_bits(phy), ioaddr + XGMAC_DMA_CH_TxDESC_HADDR(chan));
-> -	writel(lower_32_bits(phy), ioaddr + XGMAC_DMA_CH_TxDESC_LADDR(chan));
-> +	writel(upper_32_bits(phy), ioaddr + XGMAC_DMA_CH_TxDESC_HADDR(addrs, ch=
-an));
-> +	writel(lower_32_bits(phy), ioaddr + XGMAC_DMA_CH_TxDESC_LADDR(addrs, ch=
-an));
->  }
-> =20
->  static void dwxgmac2_dma_axi(void __iomem *ioaddr, struct stmmac_axi *ax=
-i)
-> @@ -121,14 +124,15 @@ static void dwxgmac2_dma_dump_regs(struct stmmac_pr=
-iv *priv,
->  {
->  	int i;
-> =20
-> -	for (i =3D (XGMAC_DMA_MODE / 4); i < XGMAC_REGSIZE; i++)
-> +	for (i =3D XGMAC_DMA_MODE / 4; i < XGMAC_REGSIZE; i++)
->  		reg_space[i] =3D readl(ioaddr + i * 4);
->  }
-> =20
->  static void dwxgmac2_dma_rx_mode(struct stmmac_priv *priv, void __iomem =
-*ioaddr,
->  				 int mode, u32 channel, int fifosz, u8 qmode)
->  {
-> -	u32 value =3D readl(ioaddr + XGMAC_MTL_RXQ_OPMODE(channel));
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
-> +	u32 value =3D readl(ioaddr + XGMAC_MTL_RXQ_OPMODE(addrs, channel));
->  	unsigned int rqs =3D fifosz / 256 - 1;
->  	unsigned int rtc;
-> =20
-> @@ -150,7 +154,7 @@ static void dwxgmac2_dma_rx_mode(struct stmmac_priv *=
-priv, void __iomem *ioaddr,
->  	value =3D u32_replace_bits(value, rqs, XGMAC_RQS);
-> =20
->  	if ((fifosz >=3D 4096) && (qmode !=3D MTL_QUEUE_AVB)) {
-> -		u32 flow =3D readl(ioaddr + XGMAC_MTL_RXQ_FLOW_CONTROL(channel));
-> +		u32 flow =3D readl(ioaddr + XGMAC_MTL_RXQ_FLOW_CONTROL(addrs, channel)=
-);
->  		unsigned int rfd, rfa;
-> =20
->  		value |=3D XGMAC_EHFC;
-> @@ -179,16 +183,17 @@ static void dwxgmac2_dma_rx_mode(struct stmmac_priv=
- *priv, void __iomem *ioaddr,
->  		flow =3D u32_replace_bits(flow, rfd, XGMAC_RFD);
->  		flow =3D u32_replace_bits(flow, rfa, XGMAC_RFA);
-> =20
-> -		writel(flow, ioaddr + XGMAC_MTL_RXQ_FLOW_CONTROL(channel));
-> +		writel(flow, ioaddr + XGMAC_MTL_RXQ_FLOW_CONTROL(addrs, channel));
->  	}
-> =20
-> -	writel(value, ioaddr + XGMAC_MTL_RXQ_OPMODE(channel));
-> +	writel(value, ioaddr + XGMAC_MTL_RXQ_OPMODE(addrs, channel));
->  }
-> =20
->  static void dwxgmac2_dma_tx_mode(struct stmmac_priv *priv, void __iomem =
-*ioaddr,
->  				 int mode, u32 channel, int fifosz, u8 qmode)
->  {
-> -	u32 value =3D readl(ioaddr + XGMAC_MTL_TXQ_OPMODE(channel));
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
-> +	u32 value =3D readl(ioaddr + XGMAC_MTL_TXQ_OPMODE(addrs, channel));
->  	unsigned int tqs =3D fifosz / 256 - 1;
->  	unsigned int ttc, txqen;
-> =20
-> @@ -226,45 +231,48 @@ static void dwxgmac2_dma_tx_mode(struct stmmac_priv=
- *priv, void __iomem *ioaddr,
->  	value =3D u32_replace_bits(value, txqen, XGMAC_TXQEN);
->  	value =3D u32_replace_bits(value, tqs, XGMAC_TQS);
-> =20
-> -	writel(value, ioaddr +  XGMAC_MTL_TXQ_OPMODE(channel));
-> +	writel(value, ioaddr +  XGMAC_MTL_TXQ_OPMODE(addrs, channel));
->  }
-> =20
->  static void dwxgmac2_enable_dma_irq(struct stmmac_priv *priv,
->  				    void __iomem *ioaddr, u32 chan,
->  				    bool rx, bool tx)
->  {
-> -	u32 value =3D readl(ioaddr + XGMAC_DMA_CH_INT_EN(chan));
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
-> +	u32 value =3D readl(ioaddr + XGMAC_DMA_CH_INT_EN(addrs, chan));
-> =20
->  	if (rx)
->  		value |=3D XGMAC_DMA_INT_DEFAULT_RX;
->  	if (tx)
->  		value |=3D XGMAC_DMA_INT_DEFAULT_TX;
-> =20
-> -	writel(value, ioaddr + XGMAC_DMA_CH_INT_EN(chan));
-> +	writel(value, ioaddr + XGMAC_DMA_CH_INT_EN(addrs, chan));
->  }
-> =20
->  static void dwxgmac2_disable_dma_irq(struct stmmac_priv *priv,
->  				     void __iomem *ioaddr, u32 chan,
->  				     bool rx, bool tx)
->  {
-> -	u32 value =3D readl(ioaddr + XGMAC_DMA_CH_INT_EN(chan));
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
-> +	u32 value =3D readl(ioaddr + XGMAC_DMA_CH_INT_EN(addrs, chan));
-> =20
->  	if (rx)
->  		value &=3D ~XGMAC_DMA_INT_DEFAULT_RX;
->  	if (tx)
->  		value &=3D ~XGMAC_DMA_INT_DEFAULT_TX;
-> =20
-> -	writel(value, ioaddr + XGMAC_DMA_CH_INT_EN(chan));
-> +	writel(value, ioaddr + XGMAC_DMA_CH_INT_EN(addrs, chan));
->  }
-> =20
->  static void dwxgmac2_dma_start_tx(struct stmmac_priv *priv,
->  				  void __iomem *ioaddr, u32 chan)
->  {
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
->  	u32 value;
-> =20
-> -	value =3D readl(ioaddr + XGMAC_DMA_CH_TX_CONTROL(chan));
-> +	value =3D readl(ioaddr + XGMAC_DMA_CH_TX_CONTROL(addrs, chan));
->  	value |=3D XGMAC_TXST;
-> -	writel(value, ioaddr + XGMAC_DMA_CH_TX_CONTROL(chan));
-> +	writel(value, ioaddr + XGMAC_DMA_CH_TX_CONTROL(addrs, chan));
-> =20
->  	value =3D readl(ioaddr + XGMAC_TX_CONFIG);
->  	value |=3D XGMAC_CONFIG_TE;
-> @@ -274,11 +282,12 @@ static void dwxgmac2_dma_start_tx(struct stmmac_pri=
-v *priv,
->  static void dwxgmac2_dma_stop_tx(struct stmmac_priv *priv, void __iomem =
-*ioaddr,
->  				 u32 chan)
->  {
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
->  	u32 value;
-> =20
-> -	value =3D readl(ioaddr + XGMAC_DMA_CH_TX_CONTROL(chan));
-> +	value =3D readl(ioaddr + XGMAC_DMA_CH_TX_CONTROL(addrs, chan));
->  	value &=3D ~XGMAC_TXST;
-> -	writel(value, ioaddr + XGMAC_DMA_CH_TX_CONTROL(chan));
-> +	writel(value, ioaddr + XGMAC_DMA_CH_TX_CONTROL(addrs, chan));
-> =20
->  	value =3D readl(ioaddr + XGMAC_TX_CONFIG);
->  	value &=3D ~XGMAC_CONFIG_TE;
-> @@ -288,11 +297,12 @@ static void dwxgmac2_dma_stop_tx(struct stmmac_priv=
- *priv, void __iomem *ioaddr,
->  static void dwxgmac2_dma_start_rx(struct stmmac_priv *priv,
->  				  void __iomem *ioaddr, u32 chan)
->  {
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
->  	u32 value;
-> =20
-> -	value =3D readl(ioaddr + XGMAC_DMA_CH_RX_CONTROL(chan));
-> +	value =3D readl(ioaddr + XGMAC_DMA_CH_RX_CONTROL(addrs, chan));
->  	value |=3D XGMAC_RXST;
-> -	writel(value, ioaddr + XGMAC_DMA_CH_RX_CONTROL(chan));
-> +	writel(value, ioaddr + XGMAC_DMA_CH_RX_CONTROL(addrs, chan));
-> =20
->  	value =3D readl(ioaddr + XGMAC_RX_CONFIG);
->  	value |=3D XGMAC_CONFIG_RE;
-> @@ -302,11 +312,12 @@ static void dwxgmac2_dma_start_rx(struct stmmac_pri=
-v *priv,
->  static void dwxgmac2_dma_stop_rx(struct stmmac_priv *priv, void __iomem =
-*ioaddr,
->  				 u32 chan)
->  {
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
->  	u32 value;
-> =20
-> -	value =3D readl(ioaddr + XGMAC_DMA_CH_RX_CONTROL(chan));
-> +	value =3D readl(ioaddr + XGMAC_DMA_CH_RX_CONTROL(addrs, chan));
->  	value &=3D ~XGMAC_RXST;
-> -	writel(value, ioaddr + XGMAC_DMA_CH_RX_CONTROL(chan));
-> +	writel(value, ioaddr + XGMAC_DMA_CH_RX_CONTROL(addrs, chan));
->  }
-> =20
->  static int dwxgmac2_dma_interrupt(struct stmmac_priv *priv,
-> @@ -314,9 +325,10 @@ static int dwxgmac2_dma_interrupt(struct stmmac_priv=
- *priv,
->  				  struct stmmac_extra_stats *x, u32 chan,
->  				  u32 dir)
->  {
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
->  	struct stmmac_pcpu_stats *stats =3D this_cpu_ptr(priv->xstats.pcpu_stat=
-s);
-> -	u32 intr_status =3D readl(ioaddr + XGMAC_DMA_CH_STATUS(chan));
-> -	u32 intr_en =3D readl(ioaddr + XGMAC_DMA_CH_INT_EN(chan));
-> +	u32 intr_status =3D readl(ioaddr + XGMAC_DMA_CH_STATUS(addrs, chan));
-> +	u32 intr_en =3D readl(ioaddr + XGMAC_DMA_CH_INT_EN(addrs, chan));
->  	int ret =3D 0;
-> =20
->  	if (dir =3D=3D DMA_DIR_RX)
-> @@ -355,7 +367,7 @@ static int dwxgmac2_dma_interrupt(struct stmmac_priv =
-*priv,
->  	}
-> =20
->  	/* Clear interrupts */
-> -	writel(intr_en & intr_status, ioaddr + XGMAC_DMA_CH_STATUS(chan));
-> +	writel(intr_en & intr_status, ioaddr + XGMAC_DMA_CH_STATUS(addrs, chan)=
-);
-> =20
->  	return ret;
->  }
-> @@ -504,105 +516,120 @@ static int dw25gmac_get_hw_feature(void __iomem *=
-ioaddr,
->  static void dwxgmac2_rx_watchdog(struct stmmac_priv *priv, void __iomem =
-*ioaddr,
->  				 u32 riwt, u32 queue)
->  {
-> -	writel(riwt & XGMAC_RWT, ioaddr + XGMAC_DMA_CH_Rx_WATCHDOG(queue));
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
-> +
-> +	writel(riwt & XGMAC_RWT, ioaddr + XGMAC_DMA_CH_Rx_WATCHDOG(addrs, queue=
-));
->  }
-> =20
->  static void dwxgmac2_set_rx_ring_len(struct stmmac_priv *priv,
->  				     void __iomem *ioaddr, u32 len, u32 chan)
->  {
-> -	writel(len, ioaddr + XGMAC_DMA_CH_RxDESC_RING_LEN(chan));
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
-> +
-> +	writel(len, ioaddr + XGMAC_DMA_CH_RxDESC_RING_LEN(addrs, chan));
->  }
-> =20
->  static void dwxgmac2_set_tx_ring_len(struct stmmac_priv *priv,
->  				     void __iomem *ioaddr, u32 len, u32 chan)
->  {
-> -	writel(len, ioaddr + XGMAC_DMA_CH_TxDESC_RING_LEN(chan));
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
-> +
-> +	writel(len, ioaddr + XGMAC_DMA_CH_TxDESC_RING_LEN(addrs, chan));
->  }
-> =20
->  static void dwxgmac2_set_rx_tail_ptr(struct stmmac_priv *priv,
->  				     void __iomem *ioaddr, u32 ptr, u32 chan)
->  {
-> -	writel(ptr, ioaddr + XGMAC_DMA_CH_RxDESC_TAIL_LPTR(chan));
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
-> +
-> +	writel(ptr, ioaddr + XGMAC_DMA_CH_RxDESC_TAIL_LPTR(addrs, chan));
->  }
-> =20
->  static void dwxgmac2_set_tx_tail_ptr(struct stmmac_priv *priv,
->  				     void __iomem *ioaddr, u32 ptr, u32 chan)
->  {
-> -	writel(ptr, ioaddr + XGMAC_DMA_CH_TxDESC_TAIL_LPTR(chan));
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
-> +
-> +	writel(ptr, ioaddr + XGMAC_DMA_CH_TxDESC_TAIL_LPTR(addrs, chan));
->  }
-> =20
->  static void dwxgmac2_enable_tso(struct stmmac_priv *priv, void __iomem *=
-ioaddr,
->  				bool en, u32 chan)
->  {
-> -	u32 value =3D readl(ioaddr + XGMAC_DMA_CH_TX_CONTROL(chan));
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
-> +	u32 value =3D readl(ioaddr + XGMAC_DMA_CH_TX_CONTROL(addrs, chan));
-> =20
->  	if (en)
->  		value |=3D XGMAC_TSE;
->  	else
->  		value &=3D ~XGMAC_TSE;
-> =20
-> -	writel(value, ioaddr + XGMAC_DMA_CH_TX_CONTROL(chan));
-> +	writel(value, ioaddr + XGMAC_DMA_CH_TX_CONTROL(addrs, chan));
->  }
-> =20
->  static void dwxgmac2_qmode(struct stmmac_priv *priv, void __iomem *ioadd=
-r,
->  			   u32 channel, u8 qmode)
->  {
-> -	u32 value =3D readl(ioaddr + XGMAC_MTL_TXQ_OPMODE(channel));
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
-> +	u32 value =3D readl(ioaddr + XGMAC_MTL_TXQ_OPMODE(addrs, channel));
->  	u32 flow =3D readl(ioaddr + XGMAC_RX_FLOW_CTRL);
->  	unsigned int txqen;
-> =20
->  	if (qmode !=3D MTL_QUEUE_AVB) {
->  		txqen =3D 0x2;
-> -		writel(0, ioaddr + XGMAC_MTL_TCx_ETS_CONTROL(channel));
-> +		writel(0, ioaddr + XGMAC_MTL_TCx_ETS_CONTROL(addrs, channel));
->  	} else {
->  		txqen =3D 0x1;
->  		writel(flow & (~XGMAC_RFE), ioaddr + XGMAC_RX_FLOW_CTRL);
->  	}
-> =20
->  	value =3D u32_replace_bits(value, txqen, XGMAC_TXQEN);
-> -	writel(value, ioaddr +  XGMAC_MTL_TXQ_OPMODE(channel));
-> +	writel(value, ioaddr +  XGMAC_MTL_TXQ_OPMODE(addrs, channel));
->  }
-> =20
->  static void dwxgmac2_set_bfsize(struct stmmac_priv *priv, void __iomem *=
-ioaddr,
->  				int bfsize, u32 chan)
->  {
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
->  	u32 value;
-> =20
-> -	value =3D readl(ioaddr + XGMAC_DMA_CH_RX_CONTROL(chan));
-> +	value =3D readl(ioaddr + XGMAC_DMA_CH_RX_CONTROL(addrs, chan));
->  	value =3D u32_replace_bits(value, bfsize, XGMAC_RBSZ);
-> -	writel(value, ioaddr + XGMAC_DMA_CH_RX_CONTROL(chan));
-> +	writel(value, ioaddr + XGMAC_DMA_CH_RX_CONTROL(addrs, chan));
->  }
-> =20
->  static void dwxgmac2_enable_sph(struct stmmac_priv *priv, void __iomem *=
-ioaddr,
->  				bool en, u32 chan)
->  {
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
->  	u32 value =3D readl(ioaddr + XGMAC_RX_CONFIG);
-> =20
->  	value &=3D ~XGMAC_CONFIG_HDSMS;
->  	value |=3D XGMAC_CONFIG_HDSMS_256; /* Segment max 256 bytes */
->  	writel(value, ioaddr + XGMAC_RX_CONFIG);
-> =20
-> -	value =3D readl(ioaddr + XGMAC_DMA_CH_CONTROL(chan));
-> +	value =3D readl(ioaddr + XGMAC_DMA_CH_CONTROL(addrs, chan));
->  	if (en)
->  		value |=3D XGMAC_SPH;
->  	else
->  		value &=3D ~XGMAC_SPH;
-> -	writel(value, ioaddr + XGMAC_DMA_CH_CONTROL(chan));
-> +	writel(value, ioaddr + XGMAC_DMA_CH_CONTROL(addrs, chan));
->  }
-> =20
->  static int dwxgmac2_enable_tbs(struct stmmac_priv *priv, void __iomem *i=
-oaddr,
->  			       bool en, u32 chan)
->  {
-> -	u32 value =3D readl(ioaddr + XGMAC_DMA_CH_TX_CONTROL(chan));
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
-> +	u32 value =3D readl(ioaddr + XGMAC_DMA_CH_TX_CONTROL(addrs, chan));
-> =20
->  	if (en)
->  		value |=3D XGMAC_EDSE;
->  	else
->  		value &=3D ~XGMAC_EDSE;
-> =20
-> -	writel(value, ioaddr + XGMAC_DMA_CH_TX_CONTROL(chan));
-> +	writel(value, ioaddr + XGMAC_DMA_CH_TX_CONTROL(addrs, chan));
-> =20
-> -	value =3D readl(ioaddr + XGMAC_DMA_CH_TX_CONTROL(chan)) & XGMAC_EDSE;
-> +	value =3D readl(ioaddr + XGMAC_DMA_CH_TX_CONTROL(addrs, chan)) & XGMAC_=
-EDSE;
->  	if (en && !value)
->  		return -EIO;
-> =20
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/hwif.c b/drivers/net/eth=
-ernet/stmicro/stmmac/hwif.c
-> index 5594fbadf219..f893d6265e76 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/hwif.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/hwif.c
-> @@ -391,6 +391,38 @@ int stmmac_hwif_init(struct stmmac_priv *priv)
->  	mac->est =3D mac->est ? : entry->est;
->  	mac->vlan =3D mac->vlan ? : entry->vlan;
-> =20
-> +	if (priv->plat->dwmac4_addrs && priv->plat->dwxgmac_addrs) {
-> +		dev_err(priv->device,
-> +			"GMAC4 and XGMAC address maps cannot both be set\n");
-> +		return -EINVAL;
-> +	}
-> +
-> +	if (core_type =3D=3D DWMAC_CORE_XGMAC) {
-> +		const struct dwxgmac_addrs *addrs =3D priv->plat->dwxgmac_addrs;
-> +
-> +		mac->dwxgmac_addrs.dma_even_chan_base =3D
-> +			XGMAC_DMA_CHAN_BASE_ADDR;
-> +		mac->dwxgmac_addrs.dma_odd_chan_base =3D
-> +			XGMAC_DMA_CHAN_BASE_ADDR;
-> +		mac->dwxgmac_addrs.dma_chan_offset =3D XGMAC_DMA_CHAN_OFFSET;
-> +		mac->dwxgmac_addrs.mtl_chan_base =3D XGMAC_MTL_CHAN_BASE_ADDR;
-> +		mac->dwxgmac_addrs.mtl_chan_offset =3D XGMAC_MTL_CHAN_OFFSET;
-> +		if (addrs) {
-> +			struct dwxgmac_addrs *layout =3D &mac->dwxgmac_addrs;
-> +
-> +			layout->dma_even_chan_base =3D addrs->dma_even_chan_base ?:
-> +				layout->dma_even_chan_base;
-> +			layout->dma_odd_chan_base =3D addrs->dma_odd_chan_base ?:
-> +				layout->dma_even_chan_base;
-> +			layout->dma_chan_offset =3D addrs->dma_chan_offset ?:
-> +				layout->dma_chan_offset;
-> +			layout->mtl_chan_base =3D addrs->mtl_chan_base ?:
-> +				layout->mtl_chan_base;
-> +			layout->mtl_chan_offset =3D addrs->mtl_chan_offset ?:
-> +				layout->mtl_chan_offset;
-> +		}
-> +	}
-> +
->  	priv->hw =3D mac;
->  	priv->fpe_cfg.reg =3D entry->regs.fpe_reg;
->  	priv->ptpaddr =3D priv->ioaddr + entry->regs.ptp_off;
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_fpe.c b/drivers/n=
-et/ethernet/stmicro/stmmac/stmmac_fpe.c
-> index b6b5ef7c8fc4..ebd18b26f214 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_fpe.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_fpe.c
-> @@ -260,14 +260,15 @@ int dwxgmac3_fpe_map_preemption_class(struct net_de=
-vice *ndev,
->  {
->  	u32 val, offset, count, preemptible_txqs =3D 0;
->  	struct stmmac_priv *priv =3D netdev_priv(ndev);
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
->  	int num_tc =3D netdev_get_num_tc(ndev);
-> =20
->  	if (!num_tc) {
->  		/* Restore default TC:Queue mapping */
->  		for (u32 i =3D 0; i < priv->plat->tx_queues_to_use; i++) {
-> -			val =3D readl(priv->ioaddr + XGMAC_MTL_TXQ_OPMODE(i));
-> +			val =3D readl(priv->ioaddr + XGMAC_MTL_TXQ_OPMODE(addrs, i));
->  			writel(u32_replace_bits(val, i, XGMAC_Q2TCMAP),
-> -			       priv->ioaddr + XGMAC_MTL_TXQ_OPMODE(i));
-> +			       priv->ioaddr + XGMAC_MTL_TXQ_OPMODE(addrs, i));
->  		}
->  	}
-> =20
-> @@ -288,9 +289,9 @@ int dwxgmac3_fpe_map_preemption_class(struct net_devi=
-ce *ndev,
->  			preemptible_txqs |=3D GENMASK(offset + count - 1, offset);
-> =20
->  		for (u32 i =3D 0; i < count; i++) {
-> -			val =3D readl(priv->ioaddr + XGMAC_MTL_TXQ_OPMODE(offset + i));
-> +			val =3D readl(priv->ioaddr + XGMAC_MTL_TXQ_OPMODE(addrs, offset + i));
->  			writel(u32_replace_bits(val, tc, XGMAC_Q2TCMAP),
-> -			       priv->ioaddr + XGMAC_MTL_TXQ_OPMODE(offset + i));
-> +			       priv->ioaddr + XGMAC_MTL_TXQ_OPMODE(addrs, offset + i));
->  		}
->  	}
-> =20
-> diff --git a/include/linux/stmmac.h b/include/linux/stmmac.h
-> index fc7f468b8e10..eef2473e1e8c 100644
-> --- a/include/linux/stmmac.h
-> +++ b/include/linux/stmmac.h
-> @@ -189,6 +189,11 @@ struct dwmac4_addrs {
->  };
-> =20
->  struct dwxgmac_addrs {
-> +	u32 dma_even_chan_base;
-> +	u32 dma_odd_chan_base;
-> +	u32 dma_chan_offset;
-> +	u32 mtl_chan_base;
-> +	u32 mtl_chan_offset;
->  	u32 timestamp_base;
->  };
-> =20
->=20
-> --=20
-> 2.34.1
->=20
+Signed-off-by: Sunyun Yang <syyang@lontium.com>
+Co-developed-by: Mohit Dsor <mohit.dsor@oss.qualcomm.com>
+Signed-off-by: Mohit Dsor <mohit.dsor@oss.qualcomm.com>
+---
+ drivers/gpu/drm/bridge/Kconfig           |   17 +
+ drivers/gpu/drm/bridge/Makefile          |    1 +
+ drivers/gpu/drm/bridge/lontium-lt9611c.c | 1508 ++++++++++++++++++++++++++++++
+ 3 files changed, 1526 insertions(+)
 
---cE/xhcnbV5HpnzaN
-Content-Type: application/pgp-signature; name=signature.asc
+diff --git a/drivers/gpu/drm/bridge/Kconfig b/drivers/gpu/drm/bridge/Kconfig
+index c7da6b02d7b6..0a66831fb482 100644
+--- a/drivers/gpu/drm/bridge/Kconfig
++++ b/drivers/gpu/drm/bridge/Kconfig
+@@ -177,6 +177,23 @@ config DRM_LONTIUM_LT9611
+ 	  HDMI signals
+ 	  Please say Y if you have such hardware.
+ 
++config DRM_LONTIUM_LT9611C
++	tristate "Lontium LT9611C DSI/HDMI bridge"
++	select SND_SOC_HDMI_CODEC if SND_SOC
++	depends on OF && I2C
++	select CRC8
++	select FW_LOADER
++	select DRM_KMS_HELPER
++	select DRM_MIPI_DSI
++	select DRM_DISPLAY_HELPER
++	select DRM_DISPLAY_HDMI_STATE_HELPER
++	select REGMAP_I2C
++	help
++	  Driver for the Lontium LT9611C(EX/UXD) DSI to HDMI bridge chip.
++	  It converts single or dual MIPI DSI and I2S signals to HDMI
++	  output. Supports HDMI 1.4 (LT9611C/EX) and HDMI 2.0 (LT9611UXD).
++	  Say Y if you have hardware using this chip.
++
+ config DRM_LONTIUM_LT9611UXC
+ 	tristate "Lontium LT9611UXC DSI/HDMI bridge"
+ 	select SND_SOC_HDMI_CODEC if SND_SOC
+diff --git a/drivers/gpu/drm/bridge/Makefile b/drivers/gpu/drm/bridge/Makefile
+index 15cc821d85b7..f322f3f89f6b 100644
+--- a/drivers/gpu/drm/bridge/Makefile
++++ b/drivers/gpu/drm/bridge/Makefile
+@@ -16,6 +16,7 @@ obj-$(CONFIG_DRM_ITE_IT6505) += ite-it6505.o
+ obj-$(CONFIG_DRM_LONTIUM_LT8912B) += lontium-lt8912b.o
+ obj-$(CONFIG_DRM_LONTIUM_LT9211) += lontium-lt9211.o
+ obj-$(CONFIG_DRM_LONTIUM_LT9611) += lontium-lt9611.o
++obj-$(CONFIG_DRM_LONTIUM_LT9611C) += lontium-lt9611c.o
+ obj-$(CONFIG_DRM_LONTIUM_LT9611UXC) += lontium-lt9611uxc.o
+ obj-$(CONFIG_DRM_LONTIUM_LT8713SX) += lontium-lt8713sx.o
+ obj-$(CONFIG_DRM_LVDS_CODEC) += lvds-codec.o
+diff --git a/drivers/gpu/drm/bridge/lontium-lt9611c.c b/drivers/gpu/drm/bridge/lontium-lt9611c.c
+new file mode 100644
+index 000000000000..7d4b8a7bf2b1
+--- /dev/null
++++ b/drivers/gpu/drm/bridge/lontium-lt9611c.c
+@@ -0,0 +1,1508 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Copyright (C) 2026 Lontium Semiconductor, Inc.
++ * Copyright (C) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#include <linux/crc8.h>
++#include <linux/firmware.h>
++#include <linux/gpio/consumer.h>
++#include <linux/i2c.h>
++#include <linux/interrupt.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/of_graph.h>
++#include <linux/regmap.h>
++#include <linux/regulator/consumer.h>
++#include <drm/drm_atomic_helper.h>
++#include <drm/drm_bridge.h>
++#include <drm/drm_connector.h>
++#include <drm/drm_edid.h>
++#include <drm/drm_mipi_dsi.h>
++#include <drm/drm_modes.h>
++#include <drm/display/drm_hdmi_state_helper.h>
++#include <sound/hdmi-codec.h>
++
++#define FW_SIZE (64 * 1024)
++#define LT_PAGE_SIZE 256
++#define FW_FILE  "Lontium/lt9611c_fw.bin"
++#define LT9611C_CRC_POLYNOMIAL 0x31
++#define LT9611C_PAGE_CONTROL 0xff
++#define LT9611C_INFOFRAME_MAX_SIZE 32
++#define LT9611C_CMD_HDR_SIZE 4
++#define LT9611C_CMD_Y0_SIZE  1  /* Y0 echo byte in ACK response */
++#define LT9611C_EDID_BUF_SIZE 32
++#define LT9611C_MIN_TMDS_RATE	25000000ULL
++
++/* Regmap address space */
++#define LT9611C_REG_MAX		0xfe9c
++
++/* MCU command protocol registers and values */
++#define LT9611C_MCU_TRIG		0xe0de
++#define LT9611C_MCU_TRIG_REQUEST	0x01	/* signal command request to MCU */
++#define LT9611C_MCU_TRIG_EXECUTE	0x02	/* signal command execute to MCU */
++#define LT9611C_MCU_STATUS		0xe0ae
++#define LT9611C_MCU_STATUS_READY	0x01	/* MCU ready for command */
++#define LT9611C_MCU_STATUS_DONE		0x02	/* MCU command complete */
++#define LT9611C_MCU_CMD_BUF		0xe0b0	/* command header + params buffer start */
++#define LT9611C_MCU_CMD_BUF_END		0xe0dd	/* command buffer end */
++#define LT9611C_MCU_RSP_BUF		0xe085	/* response header + data buffer start */
++#define LT9611C_MCU_HALT		0xe0ee
++#define LT9611C_MCU_HALT_ENABLE		BIT(0)	/* halt MCU for direct register access */
++#define LT9611C_MCU_HALT_DISABLE	0	/* resume MCU */
++#define LT9611C_MCU_FW_VER		0xe080	/* 2-byte firmware version */
++
++/* SPI flash controller registers and values */
++#define LT9611C_FLASH_FIFO_CTRL		0xe103
++#define LT9611C_FLASH_FIFO_RST		0x3f	/* FIFO reset assert */
++#define LT9611C_FLASH_FIFO_RUN		0xff	/* FIFO reset deassert */
++#define LT9611C_FLASH_SRAM_SEL		0xe051
++#define LT9611C_FLASH_SRAM_SEL_CRC	0x00	/* select CRC region */
++#define LT9611C_FLASH_SRAM_SEL_DATA	0xff	/* select firmware data region */
++#define LT9611C_FLASH_CMD		0xe055
++#define LT9611C_FLASH_CMD_ERASE_SET	0x25	/* chip erase setup */
++#define LT9611C_FLASH_CMD_ERASE_GO	0x01	/* chip erase execute */
++#define LT9611C_FLASH_CMD_DATA_WR	0x80	/* write data to SRAM */
++#define LT9611C_FLASH_CMD_CRC_WR	0xc0	/* write CRC to SRAM */
++#define LT9611C_FLASH_MODE		0xe056
++#define LT9611C_FLASH_MODE_RD_STS	0x05	/* SPI read-status-register opcode */
++#define LT9611C_FLASH_CS		0xe058
++#define LT9611C_FLASH_CS_IDLE		0x00	/* chip-select deasserted */
++#define LT9611C_FLASH_CS_ACTIVE		0x21	/* chip-select asserted */
++#define LT9611C_FLASH_DATA		0xe059	/* SRAM data write register */
++#define LT9611C_FLASH_DATA_CFG		0x50	/* initial SRAM configuration byte */
++#define LT9611C_FLASH_OP		0xe05a
++#define LT9611C_FLASH_OP_WR_EN		0x04	/* write-enable pulse */
++#define LT9611C_FLASH_OP_CFG_PUSH	0x10	/* push config byte from DATA to SPI */
++#define LT9611C_FLASH_OP_ERASE		0x01	/* trigger sector erase */
++#define LT9611C_FLASH_OP_PROGRAM	0x30	/* program SRAM contents to flash */
++#define LT9611C_FLASH_OP_WR_DIS		0x08	/* write-disable pulse */
++#define LT9611C_FLASH_OP_NOP		0x00	/* clear / no-op */
++#define LT9611C_FLASH_ADDR_H		0xe05b	/* flash address bits 23:16 */
++#define LT9611C_FLASH_ADDR_M		0xe05c	/* flash address bits 15:8 */
++#define LT9611C_FLASH_ADDR_L		0xe05d	/* flash address bits 7:0 */
++#define LT9611C_FLASH_CTRL		0xe05e
++#define LT9611C_FLASH_CTRL_DATA_WR	0xc1	/* SRAM data write mode */
++#define LT9611C_FLASH_CTRL_RD_STS	0x40	/* read-status mode */
++#define LT9611C_FLASH_CTRL_WR		0xc0	/* write mode */
++#define LT9611C_FLASH_STATUS		0xe05f	/* flash WIP status */
++#define LT9611C_FLASH_CRC		0xe021	/* flash CRC result */
++
++/* Interrupt registers and values */
++#define LT9611C_IRQ_STATUS		0xe084
++#define LT9611C_IRQ_CLR			0xe0df
++#define LT9611C_IRQ_HPD			BIT(0)	/* HPD interrupt bit */
++
++/* Chip identification */
++#define LT9611C_CHIP_ID			0xe100	/* 2-byte chip ID */
++
++struct lt9611c_cmd_hdr {
++	u8 func;
++	u8 type;
++	u8 seq;
++	u8 sep;
++};
++
++/* lt9611c_cmd_hdr.func values */
++#define LT9611C_FUNC_WRITE	0x57 /* 'W' */
++#define LT9611C_FUNC_READ	0x52 /* 'R' */
++#define LT9611C_FUNC_ACK	0x41 /* 'A' */
++
++/* lt9611c_cmd_hdr.type values */
++#define LT9611C_TYPE_MIPI	0x4d /* 'M' */
++#define LT9611C_TYPE_LVDS	0x4c /* 'L' */
++#define LT9611C_TYPE_HDMI	0x48 /* 'H' */
++#define LT9611C_TYPE_AUDIO	0x41 /* 'A' */
++#define LT9611C_TYPE_CUSTOM	0x43 /* 'C' */
++
++/* lt9611c_cmd_hdr.sep is always ':' */
++#define LT9611C_CMD_SEP		0x3a /* ':' */
++
++struct lt9611c_cmd {
++	struct lt9611c_cmd_hdr hdr;
++	const u8 *data;
++	size_t data_len;
++};
++
++struct lt9611c_rsp {
++	struct lt9611c_cmd_hdr hdr;
++	u8 *data;
++	unsigned int data_len;
++};
++
++enum lt9611_chip_type {
++	CHIP_LT9611C = 0,
++	CHIP_LT9611EX,
++	CHIP_LT9611UXD,
++};
++
++struct lt9611c_chip_data {
++	enum lt9611_chip_type chip_type;
++	unsigned long long max_tmds_rate;
++};
++
++static const struct lt9611c_chip_data lt9611c_chip_data[] = {
++	[CHIP_LT9611C]   = { CHIP_LT9611C,   340000000 },
++	[CHIP_LT9611EX]  = { CHIP_LT9611EX,  340000000 },
++	[CHIP_LT9611UXD] = { CHIP_LT9611UXD, 600000000 },
++};
++
++struct lt9611c {
++	struct device *dev;
++	struct i2c_client *client;
++	struct drm_bridge bridge;
++	struct regmap *regmap;
++	struct mutex mcu_lock;
++	struct work_struct work;
++	struct gpio_desc *reset_gpio;
++	struct regulator_bulk_data supplies[2];
++	const struct lt9611c_chip_data *cdata;
++	bool dual_dsi;
++	struct fw_upload *fw_upload;
++	u8 fw_crc;
++	atomic_t fw_cancel;
++};
++
++DECLARE_CRC8_TABLE(lt9611c_crc8_table);
++
++static const struct regmap_range_cfg lt9611c_ranges[] = {
++	{
++		.name = "register_range",
++		.range_min =  0,
++		.range_max = LT9611C_REG_MAX,
++		.selector_reg = LT9611C_PAGE_CONTROL,
++		.selector_mask = 0xff,
++		.selector_shift = 0,
++		.window_start = 0,
++		.window_len = 0x100,
++	},
++};
++
++static const struct regmap_config lt9611c_regmap_config = {
++	.reg_bits = 8,
++	.val_bits = 8,
++	.max_register = LT9611C_REG_MAX,
++	.ranges = lt9611c_ranges,
++	.num_ranges = ARRAY_SIZE(lt9611c_ranges),
++};
++
++static int lt9611c_read_write_flow(struct lt9611c *lt9611c,
++				   const struct lt9611c_cmd *cmd,
++				   struct lt9611c_rsp *rsp)
++{
++	int ret;
++	unsigned int i;
++	unsigned int temp;
++	unsigned int max_params = LT9611C_MCU_CMD_BUF_END - LT9611C_MCU_CMD_BUF + 1;
++
++	regmap_write(lt9611c->regmap, LT9611C_MCU_TRIG, LT9611C_MCU_TRIG_REQUEST);
++
++	ret = regmap_read_poll_timeout(lt9611c->regmap, LT9611C_MCU_STATUS, temp,
++				       temp == LT9611C_MCU_STATUS_READY, 1000, 200 * 1000);
++	if (ret)
++		return -ETIMEDOUT;
++
++	ret = regmap_bulk_write(lt9611c->regmap, LT9611C_MCU_CMD_BUF, &cmd->hdr,
++				LT9611C_CMD_HDR_SIZE);
++	if (ret)
++		return ret;
++
++	for (i = 0; cmd->data && i < cmd->data_len &&
++	     (LT9611C_CMD_HDR_SIZE + i) < max_params; i++)
++		regmap_write(lt9611c->regmap,
++			     LT9611C_MCU_CMD_BUF + LT9611C_CMD_HDR_SIZE + i, cmd->data[i]);
++
++	regmap_write(lt9611c->regmap, LT9611C_MCU_TRIG, LT9611C_MCU_TRIG_EXECUTE);
++
++	ret = regmap_read_poll_timeout(lt9611c->regmap, LT9611C_MCU_STATUS, temp,
++				       temp == LT9611C_MCU_STATUS_DONE, 1000, 200 * 1000);
++	if (ret)
++		return -ETIMEDOUT;
++
++	ret = regmap_bulk_read(lt9611c->regmap, LT9611C_MCU_RSP_BUF,
++			       &rsp->hdr, LT9611C_CMD_HDR_SIZE);
++	if (ret)
++		return ret;
++
++	if (rsp->data && rsp->data_len)
++		ret = regmap_bulk_read(lt9611c->regmap,
++				       LT9611C_MCU_RSP_BUF + LT9611C_CMD_HDR_SIZE,
++				       rsp->data, rsp->data_len);
++
++	return ret;
++}
++
++static void lt9611c_lock(struct lt9611c *lt9611c)
++{
++	mutex_lock(&lt9611c->mcu_lock);
++	regmap_write(lt9611c->regmap, LT9611C_MCU_HALT, LT9611C_MCU_HALT_ENABLE);
++}
++
++static void lt9611c_unlock(struct lt9611c *lt9611c)
++{
++	regmap_write(lt9611c->regmap, LT9611C_MCU_HALT, LT9611C_MCU_HALT_DISABLE);
++	mutex_unlock(&lt9611c->mcu_lock);
++}
++
++static void lt9611c_config_parameters(struct lt9611c *lt9611c)
++{
++	const struct reg_sequence seq_write_paras[] = {
++		REG_SEQ0(LT9611C_MCU_HALT, LT9611C_MCU_HALT_ENABLE),
++		REG_SEQ0(LT9611C_FLASH_FIFO_CTRL, LT9611C_FLASH_FIFO_RST), /* fifo rst */
++		REG_SEQ0(LT9611C_FLASH_FIFO_CTRL, LT9611C_FLASH_FIFO_RUN),
++		REG_SEQ0(LT9611C_FLASH_CTRL, LT9611C_FLASH_CTRL_DATA_WR),
++		REG_SEQ0(LT9611C_FLASH_CS, LT9611C_FLASH_CS_IDLE),
++		REG_SEQ0(LT9611C_FLASH_DATA, LT9611C_FLASH_DATA_CFG),
++		REG_SEQ0(LT9611C_FLASH_OP, LT9611C_FLASH_OP_CFG_PUSH),
++		REG_SEQ0(LT9611C_FLASH_OP, LT9611C_FLASH_OP_NOP),
++		REG_SEQ0(LT9611C_FLASH_CS, LT9611C_FLASH_CS_ACTIVE),
++	};
++
++	regmap_multi_reg_write(lt9611c->regmap, seq_write_paras, ARRAY_SIZE(seq_write_paras));
++}
++
++static void lt9611c_wr_enable(struct lt9611c *lt9611c)
++{
++	regmap_write(lt9611c->regmap, LT9611C_FLASH_OP, LT9611C_FLASH_OP_WR_EN);
++	regmap_write(lt9611c->regmap, LT9611C_FLASH_OP, LT9611C_FLASH_OP_NOP);
++}
++
++static void lt9611c_wr_disable(struct lt9611c *lt9611c)
++{
++	regmap_write(lt9611c->regmap, LT9611C_FLASH_OP, LT9611C_FLASH_OP_WR_DIS);
++	regmap_write(lt9611c->regmap, LT9611C_FLASH_OP, LT9611C_FLASH_OP_NOP);
++}
++
++static void lt9611c_erase_op(struct lt9611c *lt9611c, u32 addr)
++{
++	const struct reg_sequence seq_write[] = {
++		REG_SEQ0(LT9611C_MCU_HALT, LT9611C_MCU_HALT_ENABLE),
++		REG_SEQ0(LT9611C_FLASH_OP, LT9611C_FLASH_OP_WR_EN),
++		REG_SEQ0(LT9611C_FLASH_OP, LT9611C_FLASH_OP_NOP),
++		REG_SEQ0(LT9611C_FLASH_ADDR_H, (addr >> 16) & 0xff),
++		REG_SEQ0(LT9611C_FLASH_ADDR_M, (addr >> 8) & 0xff),
++		REG_SEQ0(LT9611C_FLASH_ADDR_L, addr & 0xff),
++		REG_SEQ0(LT9611C_FLASH_OP, LT9611C_FLASH_OP_ERASE),
++		REG_SEQ0(LT9611C_FLASH_OP, LT9611C_FLASH_OP_NOP),
++	};
++
++	regmap_multi_reg_write(lt9611c->regmap, seq_write, ARRAY_SIZE(seq_write));
++}
++
++static unsigned int read_flash_reg_status(struct lt9611c *lt9611c)
++{
++	const struct reg_sequence seq_write[] = {
++		REG_SEQ0(LT9611C_FLASH_FIFO_CTRL, LT9611C_FLASH_FIFO_RST),
++		REG_SEQ0(LT9611C_FLASH_FIFO_CTRL, LT9611C_FLASH_FIFO_RUN),
++		REG_SEQ0(LT9611C_FLASH_CTRL, LT9611C_FLASH_CTRL_RD_STS),
++		REG_SEQ0(LT9611C_FLASH_MODE, LT9611C_FLASH_MODE_RD_STS),
++		REG_SEQ0(LT9611C_FLASH_CMD, LT9611C_FLASH_CMD_ERASE_SET),
++		REG_SEQ0(LT9611C_FLASH_CMD, LT9611C_FLASH_CMD_ERASE_GO),
++		REG_SEQ0(LT9611C_FLASH_CS, LT9611C_FLASH_CS_ACTIVE),
++	};
++	unsigned int status;
++	int ret;
++
++	regmap_multi_reg_write(lt9611c->regmap, seq_write, ARRAY_SIZE(seq_write));
++	ret = regmap_read(lt9611c->regmap, LT9611C_FLASH_STATUS, &status);
++	if (ret)
++		return 0xff;
++
++	return status;
++}
++
++static void lt9611c_crc_to_sram(struct lt9611c *lt9611c)
++{
++	const struct reg_sequence seq_write[] = {
++		REG_SEQ0(LT9611C_FLASH_SRAM_SEL, LT9611C_FLASH_SRAM_SEL_CRC),
++		REG_SEQ0(LT9611C_FLASH_CMD, LT9611C_FLASH_CMD_CRC_WR),
++		REG_SEQ0(LT9611C_FLASH_CMD, LT9611C_FLASH_CMD_DATA_WR),
++		REG_SEQ0(LT9611C_FLASH_CTRL, LT9611C_FLASH_CTRL_WR),
++		REG_SEQ0(LT9611C_FLASH_CS, LT9611C_FLASH_CS_ACTIVE),
++	};
++
++	regmap_multi_reg_write(lt9611c->regmap, seq_write, ARRAY_SIZE(seq_write));
++}
++
++static void lt9611c_data_to_sram(struct lt9611c *lt9611c)
++{
++	const struct reg_sequence seq_write[] = {
++		REG_SEQ0(LT9611C_FLASH_SRAM_SEL, LT9611C_FLASH_SRAM_SEL_DATA),
++		REG_SEQ0(LT9611C_FLASH_CMD, LT9611C_FLASH_CMD_DATA_WR),
++		REG_SEQ0(LT9611C_FLASH_CTRL, LT9611C_FLASH_CTRL_WR),
++		REG_SEQ0(LT9611C_FLASH_CS, LT9611C_FLASH_CS_ACTIVE),
++	};
++
++	regmap_multi_reg_write(lt9611c->regmap, seq_write, ARRAY_SIZE(seq_write));
++}
++
++static void lt9611c_sram_to_flash(struct lt9611c *lt9611c, size_t addr)
++{
++	const struct reg_sequence seq_write[] = {
++		REG_SEQ0(LT9611C_FLASH_ADDR_H, (addr >> 16) & 0xff),
++		REG_SEQ0(LT9611C_FLASH_ADDR_M, (addr >> 8) & 0xff),
++		REG_SEQ0(LT9611C_FLASH_ADDR_L, addr & 0xff),
++		REG_SEQ0(LT9611C_FLASH_OP, LT9611C_FLASH_OP_PROGRAM),
++		REG_SEQ0(LT9611C_FLASH_OP, LT9611C_FLASH_OP_NOP),
++	};
++
++	regmap_multi_reg_write(lt9611c->regmap, seq_write, ARRAY_SIZE(seq_write));
++}
++
++static int lt9611c_block_erase(struct lt9611c *lt9611c)
++{
++	struct device *dev = lt9611c->dev;
++	unsigned int block_num;
++	unsigned int flash_status = 0;
++	u32 flash_addr = 0;
++	int ret;
++
++	for (block_num = 0; block_num < 2; block_num++) {
++		flash_addr = block_num * 0x008000;
++		lt9611c_erase_op(lt9611c, flash_addr);
++		msleep(100);
++		ret = read_poll_timeout(read_flash_reg_status, flash_status,
++					!(flash_status & 0x01),
++					50 * USEC_PER_MSEC, 2500 * USEC_PER_MSEC,
++					false, lt9611c);
++		if (ret) {
++			dev_err(dev, "flash erase timeout for block %u\n", block_num);
++			return ret;
++		}
++	}
++
++	return 0;
++}
++
++static int lt9611c_write_data(struct lt9611c *lt9611c,
++			      const u8 *data, size_t size, size_t addr)
++{
++	struct device *dev = lt9611c->dev;
++	unsigned int npages;
++	unsigned int flash_status;
++	int ret;
++
++	npages = DIV_ROUND_UP(size, LT_PAGE_SIZE);
++	if (npages * LT_PAGE_SIZE > FW_SIZE) {
++		dev_err(dev, "firmware size out of range\n");
++		return -EINVAL;
++	}
++
++	dev_dbg(dev, "%u pages, total size %zu byte\n", npages, size);
++
++	for (unsigned int num = 0; num < npages; num++) {
++		lt9611c_data_to_sram(lt9611c);
++
++		for (unsigned int i = 0; i < LT_PAGE_SIZE; i++) {
++			size_t index = num * LT_PAGE_SIZE + i;
++			u8 value = (index < size) ? data[index] : 0xff;
++
++			ret = regmap_write(lt9611c->regmap, LT9611C_FLASH_DATA, value);
++			if (ret < 0) {
++				dev_err(dev, "write error at page %u, index %u\n", num, i);
++				return ret;
++			}
++		}
++
++		lt9611c_wr_enable(lt9611c);
++		lt9611c_sram_to_flash(lt9611c, addr);
++
++		ret = read_poll_timeout(read_flash_reg_status, flash_status,
++					!(flash_status & 0x01),
++					50 * USEC_PER_MSEC, 2500 * USEC_PER_MSEC,
++					false, lt9611c);
++		if (ret) {
++			dev_err(dev, "flash write timeout at page %u\n", num);
++			return ret;
++		}
++
++		addr += LT_PAGE_SIZE;
++	}
++
++	lt9611c_wr_disable(lt9611c);
++
++	return 0;
++}
++
++static int lt9611c_write_crc(struct lt9611c *lt9611c, u8 fw_crc, size_t addr)
++{
++	struct device *dev = lt9611c->dev;
++	unsigned int flash_status;
++	int ret;
++
++	lt9611c_crc_to_sram(lt9611c);
++	ret = regmap_write(lt9611c->regmap, LT9611C_FLASH_DATA, fw_crc);
++	if (ret < 0) {
++		dev_err(dev, "failed to write crc\n");
++		return ret;
++	}
++
++	lt9611c_wr_enable(lt9611c);
++	lt9611c_sram_to_flash(lt9611c, addr);
++
++	ret = read_poll_timeout(read_flash_reg_status, flash_status,
++				!(flash_status & 0x01),
++				50 * USEC_PER_MSEC, 2500 * USEC_PER_MSEC,
++				false, lt9611c);
++	if (ret) {
++		dev_err(dev, "flash crc write timeout\n");
++		return ret;
++	}
++
++	lt9611c_wr_disable(lt9611c);
++
++	dev_dbg(dev, "crc 0x%02x written to flash at addr 0x%zx\n", fw_crc, addr);
++
++	return 0;
++}
++
++static void lt9611c_reset(struct lt9611c *lt9611c)
++{
++	gpiod_set_value_cansleep(lt9611c->reset_gpio, 1);
++	usleep_range(10000, 12000);
++
++	gpiod_set_value_cansleep(lt9611c->reset_gpio, 0);
++	msleep(400);
++}
++
++static int lt9611c_upgrade_result(struct lt9611c *lt9611c, u8 fw_crc)
++{
++	struct device *dev = lt9611c->dev;
++	unsigned int crc_result;
++	int ret;
++
++	regmap_write(lt9611c->regmap, LT9611C_MCU_HALT, LT9611C_MCU_HALT_ENABLE);
++	ret = regmap_read(lt9611c->regmap, LT9611C_FLASH_CRC, &crc_result);
++	if (ret) {
++		dev_err(dev, "failed to read firmware crc\n");
++		return ret;
++	}
++
++	if (crc_result != fw_crc) {
++		dev_err(dev, "lt9611c fw upgrade failed, expected crc=0x%02x, read crc=0x%02x\n",
++			fw_crc, crc_result);
++		return -EIO;
++	}
++
++	dev_info(dev, "lt9611c firmware upgrade success, crc=0x%02x\n", crc_result);
++	return 0;
++}
++
++static int lt9611c_firmware_upgrade(struct lt9611c *lt9611c)
++{
++	struct device *dev = lt9611c->dev;
++	const struct firmware *fw;
++	const size_t total_size = FW_SIZE - 1;
++	u8 fw_crc;
++	int ret;
++
++	ret = request_firmware(&fw, FW_FILE, dev);
++	if (ret) {
++		dev_err(dev, "failed to load '%s'\n", FW_FILE);
++		return ret;
++	}
++
++	if (fw->size == 0) {
++		dev_err(dev, "firmware file is empty\n");
++		ret = -EINVAL;
++		goto out_release_fw;
++	}
++
++	if (fw->size > total_size) {
++		dev_err(dev, "firmware too large (%zu > %zu)\n", fw->size, total_size);
++		ret = -EINVAL;
++		goto out_release_fw;
++	}
++	dev_dbg(dev, "firmware size: %zu bytes\n", fw->size);
++
++	fw_crc = crc8(lt9611c_crc8_table, fw->data, fw->size, 0);
++	for (unsigned int i = 0; i < total_size - fw->size; i++)
++		fw_crc = lt9611c_crc8_table[(fw_crc ^ 0xff) & 0xff];
++
++	dev_info(dev, "starting firmware upgrade, size: %zu bytes, crc: 0x%02x\n",
++		 fw->size, fw_crc);
++
++	/* hardware access requires mcu_lock */
++	lt9611c_lock(lt9611c);
++
++	lt9611c_config_parameters(lt9611c);
++	ret = lt9611c_block_erase(lt9611c);
++	if (ret < 0)
++		goto out_unlock;
++
++	ret = lt9611c_write_data(lt9611c, fw->data, fw->size, 0);
++	if (ret < 0) {
++		dev_err(dev, "failed to write firmware data\n");
++		goto out_unlock;
++	}
++
++	ret = lt9611c_write_crc(lt9611c, fw_crc, total_size);
++	if (ret < 0) {
++		dev_err(dev, "failed to write firmware crc\n");
++		goto out_unlock;
++	}
++
++	lt9611c_reset(lt9611c);
++	ret = lt9611c_upgrade_result(lt9611c, fw_crc);
++
++out_unlock:
++	lt9611c_unlock(lt9611c);
++out_release_fw:
++	release_firmware(fw);
++	return ret;
++}
++
++static struct lt9611c *bridge_to_lt9611c(struct drm_bridge *bridge)
++{
++	return container_of(bridge, struct lt9611c, bridge);
++}
++
++static const struct lt9611c *bridge_to_lt9611c_const(const struct drm_bridge *bridge)
++{
++	return container_of_const(bridge, struct lt9611c, bridge);
++}
++
++static irqreturn_t lt9611c_irq_thread_handler(int irq, void *dev_id)
++{
++	struct lt9611c *lt9611c = dev_id;
++	struct device *dev = lt9611c->dev;
++	int ret;
++	unsigned int irq_status;
++
++	guard(mutex)(&lt9611c->mcu_lock);
++
++	ret = regmap_read(lt9611c->regmap, LT9611C_IRQ_STATUS, &irq_status);
++	if (ret) {
++		dev_err(dev, "failed to read irq status: %d\n", ret);
++		return IRQ_HANDLED;
++	}
++
++	if (!(irq_status & LT9611C_IRQ_HPD))
++		return IRQ_NONE;
++
++	/* Clear interrupt: hardware requires two writes with delay */
++	regmap_write(lt9611c->regmap, LT9611C_IRQ_CLR, LT9611C_IRQ_HPD);
++	usleep_range(10000, 12000);
++	regmap_write(lt9611c->regmap, LT9611C_IRQ_CLR, 0);
++
++	schedule_work(&lt9611c->work);
++
++	return IRQ_HANDLED;
++}
++
++/*
++ * Read HPD status from the MCU. msleep_ms > 0 adds a debounce delay before
++ * reading, needed after an interrupt when the MCU hasn't latched the new state
++ * yet. Pass 0 for a direct read (e.g. from bridge detect).
++ */
++static enum drm_connector_status lt9611c_detect_hpd(struct lt9611c *lt9611c,
++						    unsigned int msleep_ms)
++{
++	static const u8 hpd_data[] = { 0x00 };
++	struct lt9611c_cmd cmd = {
++		.hdr = { LT9611C_FUNC_READ, LT9611C_TYPE_HDMI, 0x31, LT9611C_CMD_SEP },
++		.data = hpd_data,
++		.data_len = 1,
++	};
++	u8 hpd_status;
++	struct lt9611c_rsp rsp = { .data = &hpd_status, .data_len = 1 };
++	bool connected = false;
++	int ret;
++
++	if (msleep_ms)
++		msleep(msleep_ms);
++
++	guard(mutex)(&lt9611c->mcu_lock);
++
++	ret = lt9611c_read_write_flow(lt9611c, &cmd, &rsp);
++	if (ret)
++		dev_err(lt9611c->dev, "failed to read HPD status (err=%d)\n", ret);
++	else
++		connected = (hpd_status == 0x02);
++
++	return connected ? connector_status_connected : connector_status_disconnected;
++}
++
++static void lt9611c_hpd_work(struct work_struct *work)
++{
++	struct lt9611c *lt9611c = container_of(work, struct lt9611c, work);
++	enum drm_connector_status status;
++
++	/*
++	 * Wait for the MCU to debounce and latch the HPD state after the
++	 * interrupt fires. The MCU needs time to update its internal HPD
++	 * register; reading immediately after the interrupt returns stale
++	 * state. 200 ms is empirically sufficient.
++	 */
++	status = lt9611c_detect_hpd(lt9611c, 200);
++
++	drm_bridge_hpd_notify(&lt9611c->bridge, status);
++}
++
++static int lt9611c_bridge_attach(struct drm_bridge *bridge,
++				 struct drm_encoder *encoder,
++				 enum drm_bridge_attach_flags flags)
++{
++	struct lt9611c *lt9611c = bridge_to_lt9611c(bridge);
++
++	if (!(flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR))
++		return -EINVAL;
++
++	return drm_bridge_attach(encoder, lt9611c->bridge.next_bridge, bridge, flags);
++}
++
++static enum drm_mode_status
++lt9611c_hdmi_tmds_char_rate_valid(const struct drm_bridge *bridge,
++				  const struct drm_display_mode *mode,
++				  unsigned long long tmds_rate)
++{
++	const struct lt9611c *lt9611c = bridge_to_lt9611c_const(bridge);
++
++	if (tmds_rate > lt9611c->cdata->max_tmds_rate)
++		return MODE_CLOCK_HIGH;
++
++	if (tmds_rate < LT9611C_MIN_TMDS_RATE)
++		return MODE_CLOCK_LOW;
++
++	return MODE_OK;
++}
++
++static int lt9611c_video_setup(struct lt9611c *lt9611c,
++			       const struct drm_display_mode *mode)
++{
++	static const u8 dual_port_data[] = { 0x02, 0x70 };
++	struct device *dev = lt9611c->dev;
++	u8 ack = 0;
++	int ret;
++	struct {
++		__be16 htotal;
++		__be16 hactive;
++		__be16 hfront_porch;
++		__be16 hsync_len;
++		__be16 hback_porch;
++		__be16 vtotal;
++		__be16 vactive;
++		__be16 vfront_porch;
++		__be16 vsync_len;
++		__be16 vback_porch;
++		u8 framerate;
++		u8 vic;
++	} timing_data;
++	struct lt9611c_rsp rsp = {};
++	struct lt9611c_cmd cmd = {
++		.hdr = { LT9611C_FUNC_WRITE, LT9611C_TYPE_MIPI, 0x33, LT9611C_CMD_SEP },
++		.data = (u8 *)&timing_data,
++		.data_len = sizeof(timing_data),
++	};
++	struct lt9611c_rsp dual_rsp = { .data = &ack, .data_len = 1 };
++	struct lt9611c_cmd dual_cmd = {
++		.hdr = { LT9611C_FUNC_WRITE, LT9611C_TYPE_MIPI, 0x31, LT9611C_CMD_SEP },
++		.data = dual_port_data,
++		.data_len = ARRAY_SIZE(dual_port_data),
++	};
++
++	timing_data.htotal      = cpu_to_be16(mode->htotal);
++	timing_data.hactive     = cpu_to_be16(mode->hdisplay);
++	timing_data.hfront_porch = cpu_to_be16(mode->hsync_start - mode->hdisplay);
++	timing_data.hsync_len   = cpu_to_be16(mode->hsync_end - mode->hsync_start);
++	timing_data.hback_porch = cpu_to_be16(mode->htotal - mode->hsync_end);
++	timing_data.vtotal      = cpu_to_be16(mode->vtotal);
++	timing_data.vactive     = cpu_to_be16(mode->vdisplay);
++	timing_data.vfront_porch = cpu_to_be16(mode->vsync_start - mode->vdisplay);
++	timing_data.vsync_len   = cpu_to_be16(mode->vsync_end - mode->vsync_start);
++	timing_data.vback_porch = cpu_to_be16(mode->vtotal - mode->vsync_end);
++	timing_data.framerate   = drm_mode_vrefresh(mode);
++	timing_data.vic         = drm_match_cea_mode(mode);
++
++	dev_dbg(dev, "hactive=%d, vactive=%d\n", mode->hdisplay, mode->vdisplay);
++	dev_dbg(dev, "framerate=%d\n", timing_data.framerate);
++	dev_dbg(dev, "vic = 0x%02x\n", timing_data.vic);
++
++	guard(mutex)(&lt9611c->mcu_lock);
++
++	ret = lt9611c_read_write_flow(lt9611c, &cmd, &rsp);
++	if (ret) {
++		dev_err(dev, "video set failed\n");
++		return ret;
++	}
++
++	if (!lt9611c->dual_dsi)
++		return 0;
++
++	ret = lt9611c_read_write_flow(lt9611c, &dual_cmd, &dual_rsp);
++	if (ret || !ack) {
++		dev_err(dev, "failed to enable dual DSI port (err=%d)\n", ret);
++		return ret ? ret : -EIO;
++	}
++
++	return 0;
++}
++
++static void lt9611c_bridge_atomic_enable(struct drm_bridge *bridge,
++					 struct drm_atomic_commit *state)
++{
++	struct lt9611c *lt9611c = bridge_to_lt9611c(bridge);
++	struct drm_connector *connector;
++	struct drm_connector_state *conn_state;
++	struct drm_crtc_state *crtc_state;
++	struct drm_display_mode *mode;
++	int ret;
++
++	connector = drm_atomic_get_new_connector_for_encoder(state, bridge->encoder);
++	if (WARN_ON(!connector))
++		return;
++
++	conn_state = drm_atomic_get_new_connector_state(state, connector);
++	if (WARN_ON(!conn_state))
++		return;
++
++	crtc_state = drm_atomic_get_new_crtc_state(state, conn_state->crtc);
++	if (WARN_ON(!crtc_state))
++		return;
++
++	mode = &crtc_state->adjusted_mode;
++
++	ret = lt9611c_video_setup(lt9611c, mode);
++	if (ret)
++		return;
++
++	drm_atomic_helper_connector_hdmi_update_infoframes(connector, state);
++}
++
++static enum drm_connector_status
++lt9611c_bridge_detect(struct drm_bridge *bridge, struct drm_connector *connector)
++{
++	struct lt9611c *lt9611c = bridge_to_lt9611c(bridge);
++
++	return lt9611c_detect_hpd(lt9611c, 0);
++}
++
++static int lt9611c_get_edid_block(void *data, u8 *buf,
++				  unsigned int block, size_t len)
++{
++	struct lt9611c *lt9611c = data;
++	struct device *dev = lt9611c->dev;
++	u8 edid_raw[LT9611C_CMD_Y0_SIZE + LT9611C_EDID_BUF_SIZE];
++	u8 y0;
++	int ret, i, offset = 0;
++	struct lt9611c_cmd cmd = {
++		.hdr = { LT9611C_FUNC_READ, LT9611C_TYPE_HDMI, 0x33, LT9611C_CMD_SEP },
++	};
++	struct lt9611c_rsp rsp = {
++		.data = edid_raw,
++		.data_len = LT9611C_CMD_Y0_SIZE + LT9611C_EDID_BUF_SIZE,
++	};
++
++	if (len != 128)
++		return -EINVAL;
++
++	/* block * 4 + i must fit in u8 (max block = 63) */
++	if (block >= 64)
++		return -EINVAL;
++
++	guard(mutex)(&lt9611c->mcu_lock);
++
++	for (i = 0; i < 4; i++) {
++		y0 = block * 4 + i;
++		cmd.data = &y0;
++		cmd.data_len = 1;
++		ret = lt9611c_read_write_flow(lt9611c, &cmd, &rsp);
++		if (ret) {
++			dev_err(dev, "Failed to read EDID block %u packet %d\n",
++				block, i);
++			return ret;
++		}
++		memcpy(buf + offset, &edid_raw[LT9611C_CMD_Y0_SIZE], LT9611C_EDID_BUF_SIZE);
++		offset += LT9611C_EDID_BUF_SIZE;
++	}
++
++	return 0;
++}
++
++static const struct drm_edid *lt9611c_bridge_edid_read(struct drm_bridge *bridge,
++						       struct drm_connector *connector)
++{
++	struct lt9611c *lt9611c = bridge_to_lt9611c(bridge);
++
++	return drm_edid_read_custom(connector, lt9611c_get_edid_block, lt9611c);
++}
++
++static int lt9611c_write_infoframe(struct lt9611c *lt9611c, u8 type,
++				   const u8 *buffer, size_t len)
++{
++	u8 extra[1 + LT9611C_INFOFRAME_MAX_SIZE];
++	struct lt9611c_rsp rsp = {};
++	struct lt9611c_cmd cmd = {
++		.hdr = { LT9611C_FUNC_WRITE, LT9611C_TYPE_HDMI, 0x35, LT9611C_CMD_SEP },
++	};
++
++	if (WARN_ON(len > LT9611C_INFOFRAME_MAX_SIZE))
++		return -EINVAL;
++
++	extra[0] = type;
++	memcpy(&extra[1], buffer, len);
++	cmd.data = extra;
++	cmd.data_len = 1 + len;
++
++	lockdep_assert_held(&lt9611c->mcu_lock);
++
++	return lt9611c_read_write_flow(lt9611c, &cmd, &rsp);
++}
++
++static int lt9611c_clear_infoframe(struct lt9611c *lt9611c, u8 type)
++{
++	u8 clear_data = type;
++	struct lt9611c_cmd cmd = {
++		.hdr = { LT9611C_FUNC_WRITE, LT9611C_TYPE_HDMI, 0x42, LT9611C_CMD_SEP },
++		.data = &clear_data,
++		.data_len = 1,
++	};
++	struct lt9611c_rsp rsp = {};
++
++	lockdep_assert_held(&lt9611c->mcu_lock);
++
++	return lt9611c_read_write_flow(lt9611c, &cmd, &rsp);
++}
++
++static int lt9611c_hdmi_write_avi_infoframe(struct drm_bridge *bridge,
++					    const u8 *buffer, size_t len)
++{
++	struct lt9611c *lt9611c = bridge_to_lt9611c(bridge);
++
++	guard(mutex)(&lt9611c->mcu_lock);
++	return lt9611c_write_infoframe(lt9611c, 0x01, buffer, len);
++}
++
++static int lt9611c_hdmi_clear_avi_infoframe(struct drm_bridge *bridge)
++{
++	struct lt9611c *lt9611c = bridge_to_lt9611c(bridge);
++
++	guard(mutex)(&lt9611c->mcu_lock);
++	return lt9611c_clear_infoframe(lt9611c, 0x01);
++}
++
++static int lt9611c_hdmi_write_hdmi_infoframe(struct drm_bridge *bridge,
++					     const u8 *buffer, size_t len)
++{
++	struct lt9611c *lt9611c = bridge_to_lt9611c(bridge);
++
++	guard(mutex)(&lt9611c->mcu_lock);
++	return lt9611c_write_infoframe(lt9611c, 0x04, buffer, len);
++}
++
++static int lt9611c_hdmi_clear_hdmi_infoframe(struct drm_bridge *bridge)
++{
++	struct lt9611c *lt9611c = bridge_to_lt9611c(bridge);
++
++	guard(mutex)(&lt9611c->mcu_lock);
++	return lt9611c_clear_infoframe(lt9611c, 0x04);
++}
++
++static int lt9611c_hdmi_write_audio_infoframe(struct drm_bridge *bridge,
++					      const u8 *buffer, size_t len)
++{
++	struct lt9611c *lt9611c = bridge_to_lt9611c(bridge);
++
++	guard(mutex)(&lt9611c->mcu_lock);
++	return lt9611c_write_infoframe(lt9611c, 0x02, buffer, len);
++}
++
++static int lt9611c_hdmi_clear_audio_infoframe(struct drm_bridge *bridge)
++{
++	struct lt9611c *lt9611c = bridge_to_lt9611c(bridge);
++
++	guard(mutex)(&lt9611c->mcu_lock);
++	return lt9611c_clear_infoframe(lt9611c, 0x02);
++}
++
++static int lt9611c_hdmi_audio_prepare(struct drm_bridge *bridge,
++				      struct drm_connector *connector,
++				      struct hdmi_codec_daifmt *fmt,
++				      struct hdmi_codec_params *hparms)
++{
++	struct lt9611c *lt9611c = bridge_to_lt9611c(bridge);
++	u8 audio_extra[2];
++	struct lt9611c_rsp rsp = {};
++	int ret;
++	struct lt9611c_cmd cmd = {
++		.hdr = { LT9611C_FUNC_WRITE, LT9611C_TYPE_HDMI, 0x36, LT9611C_CMD_SEP },
++				   .data = audio_extra,
++				   .data_len = ARRAY_SIZE(audio_extra) };
++
++	if (hparms->sample_width == 32)
++		return -EINVAL;
++
++	switch (fmt->fmt) {
++	case HDMI_I2S:
++		audio_extra[0] = 0x01;
++		break;
++	case HDMI_SPDIF:
++		audio_extra[0] = 0x02;
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	audio_extra[1] = hparms->channels;
++
++	mutex_lock(&lt9611c->mcu_lock);
++	ret = lt9611c_read_write_flow(lt9611c, &cmd, &rsp);
++	mutex_unlock(&lt9611c->mcu_lock);
++	if (ret < 0) {
++		dev_err(lt9611c->dev, "set audio info failed!\n");
++		return ret;
++	}
++
++	return drm_atomic_helper_connector_hdmi_update_audio_infoframe(connector,
++									&hparms->cea);
++}
++
++static void lt9611c_hdmi_audio_shutdown(struct drm_bridge *bridge,
++					struct drm_connector *connector)
++{
++	drm_atomic_helper_connector_hdmi_clear_audio_infoframe(connector);
++}
++
++static const struct drm_bridge_funcs lt9611c_bridge_funcs = {
++	.attach = lt9611c_bridge_attach,
++	.detect = lt9611c_bridge_detect,
++	.edid_read = lt9611c_bridge_edid_read,
++	.atomic_enable = lt9611c_bridge_atomic_enable,
++	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
++	.atomic_destroy_state = drm_atomic_helper_bridge_destroy_state,
++	.atomic_create_state = drm_atomic_helper_bridge_create_state,
++
++	.hdmi_tmds_char_rate_valid = lt9611c_hdmi_tmds_char_rate_valid,
++	.hdmi_write_avi_infoframe = lt9611c_hdmi_write_avi_infoframe,
++	.hdmi_clear_avi_infoframe = lt9611c_hdmi_clear_avi_infoframe,
++	.hdmi_write_hdmi_infoframe = lt9611c_hdmi_write_hdmi_infoframe,
++	.hdmi_clear_hdmi_infoframe = lt9611c_hdmi_clear_hdmi_infoframe,
++	.hdmi_write_audio_infoframe = lt9611c_hdmi_write_audio_infoframe,
++	.hdmi_clear_audio_infoframe = lt9611c_hdmi_clear_audio_infoframe,
++
++	.hdmi_audio_prepare = lt9611c_hdmi_audio_prepare,
++	.hdmi_audio_shutdown = lt9611c_hdmi_audio_shutdown,
++};
++
++static int lt9611c_parse_dt(struct device *dev,
++			    struct lt9611c *lt9611c,
++			    struct device_node **dsi0_node,
++			    struct device_node **dsi1_node)
++{
++	struct device_node *dsi0 __free(device_node) =
++		of_graph_get_remote_node(dev->of_node, 0, -1);
++	if (!dsi0)
++		return dev_err_probe(dev, -ENODEV, "failed to get remote node for primary dsi\n");
++
++	struct device_node *dsi1 __free(device_node) =
++		of_graph_get_remote_node(dev->of_node, 1, -1);
++
++	if (dsi1 && lt9611c->cdata->chip_type == CHIP_LT9611C)
++		return dev_err_probe(dev, -EINVAL, "LT9611C does not support dual DSI\n");
++
++	if (dsi1)
++		lt9611c->dual_dsi = true;
++
++	lt9611c->bridge.next_bridge = of_drm_get_bridge_by_endpoint(dev->of_node, 2, -1);
++	if (IS_ERR(lt9611c->bridge.next_bridge))
++		return PTR_ERR(lt9611c->bridge.next_bridge);
++
++	*dsi0_node = no_free_ptr(dsi0);
++	*dsi1_node = no_free_ptr(dsi1);
++	return 0;
++}
++
++static int lt9611c_read_fw_version(struct lt9611c *lt9611c)
++{
++	u8 buf[2];
++	int ret;
++
++	ret = regmap_write(lt9611c->regmap, LT9611C_MCU_HALT, LT9611C_MCU_HALT_ENABLE);
++	if (ret)
++		return ret;
++
++	ret = regmap_bulk_read(lt9611c->regmap, LT9611C_MCU_FW_VER, buf, ARRAY_SIZE(buf));
++	if (ret)
++		return ret;
++
++	return (buf[0] << 8) | buf[1];
++}
++
++static int lt9611c_read_chipid(struct lt9611c *lt9611c)
++{
++	struct device *dev = lt9611c->dev;
++	u8 chipid[2];
++	int ret;
++
++	ret = regmap_write(lt9611c->regmap, LT9611C_MCU_HALT, LT9611C_MCU_HALT_ENABLE);
++	if (ret)
++		return ret;
++
++	ret = regmap_bulk_read(lt9611c->regmap, LT9611C_CHIP_ID, chipid, 2);
++	if (ret)
++		return ret;
++
++	if (chipid[0] != 0x23 || chipid[1] != 0x06) {
++		dev_err(dev, "ChipID: 0x%02x 0x%02x\n", chipid[0], chipid[1]);
++		return -ENODEV;
++	}
++
++	return 0;
++}
++
++static enum fw_upload_err lt9611c_fw_upload_prepare(struct fw_upload *fwl,
++						    const u8 *data, u32 size)
++{
++	struct lt9611c *lt9611c = fwl->dd_handle;
++	struct device *dev = lt9611c->dev;
++	const size_t total_size = FW_SIZE - 1;
++	int ret;
++
++	if (size == 0 || size > total_size) {
++		dev_err(dev, "firmware size invalid (%u)\n", size);
++		return FW_UPLOAD_ERR_INVALID_SIZE;
++	}
++
++	lt9611c->fw_crc = crc8(lt9611c_crc8_table, data, size, 0);
++	for (unsigned int i = 0; i < total_size - size; i++)
++		lt9611c->fw_crc = lt9611c_crc8_table[(lt9611c->fw_crc ^ 0xff) & 0xff];
++
++	dev_info(dev, "starting firmware upgrade, size: %u bytes, crc: 0x%02x\n",
++		 size, lt9611c->fw_crc);
++
++	atomic_set(&lt9611c->fw_cancel, 0);
++
++	lt9611c_lock(lt9611c);
++	lt9611c_config_parameters(lt9611c);
++	ret = lt9611c_block_erase(lt9611c);
++	if (ret) {
++		dev_err(dev, "flash erase failed: %d\n", ret);
++		lt9611c_unlock(lt9611c);
++		return FW_UPLOAD_ERR_HW_ERROR;
++	}
++
++	return FW_UPLOAD_ERR_NONE;
++}
++
++static enum fw_upload_err lt9611c_fw_upload_write(struct fw_upload *fwl,
++						  const u8 *data, u32 offset,
++						  u32 size, u32 *written)
++{
++	struct lt9611c *lt9611c = fwl->dd_handle;
++	struct device *dev = lt9611c->dev;
++	u32 chunk = min_t(u32, size, LT_PAGE_SIZE);
++	unsigned int flash_status;
++	int ret;
++
++	if (atomic_read(&lt9611c->fw_cancel))
++		return FW_UPLOAD_ERR_CANCELED;
++
++	lt9611c_data_to_sram(lt9611c);
++	for (u32 i = 0; i < LT_PAGE_SIZE; i++) {
++		u8 val = (i < chunk) ? data[offset + i] : 0xff;
++
++		ret = regmap_write(lt9611c->regmap, LT9611C_FLASH_DATA, val);
++		if (ret) {
++			dev_err(dev, "flash write failed at offset %u+%u\n", offset, i);
++			return FW_UPLOAD_ERR_RW_ERROR;
++		}
++	}
++
++	lt9611c_wr_enable(lt9611c);
++	lt9611c_sram_to_flash(lt9611c, offset);
++
++	ret = read_poll_timeout(read_flash_reg_status, flash_status,
++				!(flash_status & 0x01),
++				50 * USEC_PER_MSEC, 2500 * USEC_PER_MSEC,
++				false, lt9611c);
++	if (ret) {
++		dev_err(dev, "flash write timeout at offset %u\n", offset);
++		return FW_UPLOAD_ERR_TIMEOUT;
++	}
++
++	*written = chunk;
++	return FW_UPLOAD_ERR_NONE;
++}
++
++static enum fw_upload_err lt9611c_fw_upload_poll_complete(struct fw_upload *fwl)
++{
++	struct lt9611c *lt9611c = fwl->dd_handle;
++	struct device *dev = lt9611c->dev;
++	int ret;
++
++	if (atomic_read(&lt9611c->fw_cancel))
++		return FW_UPLOAD_ERR_CANCELED;
++
++	ret = lt9611c_write_crc(lt9611c, lt9611c->fw_crc, FW_SIZE - 1);
++	if (ret) {
++		dev_err(dev, "failed to write firmware crc\n");
++		return FW_UPLOAD_ERR_HW_ERROR;
++	}
++
++	lt9611c_reset(lt9611c);
++
++	ret = lt9611c_upgrade_result(lt9611c, lt9611c->fw_crc);
++	if (ret)
++		return FW_UPLOAD_ERR_HW_ERROR;
++
++	ret = lt9611c_read_fw_version(lt9611c);
++	if (ret >= 0)
++		dev_info(dev, "firmware upgrade succeeded, version: 0x%04x\n", ret);
++
++	return FW_UPLOAD_ERR_NONE;
++}
++
++static void lt9611c_fw_upload_cancel(struct fw_upload *fwl)
++{
++	struct lt9611c *lt9611c = fwl->dd_handle;
++
++	atomic_set(&lt9611c->fw_cancel, 1);
++}
++
++static void lt9611c_fw_upload_cleanup(struct fw_upload *fwl)
++{
++	struct lt9611c *lt9611c = fwl->dd_handle;
++
++	lt9611c_unlock(lt9611c);
++}
++
++static const struct fw_upload_ops lt9611c_fw_upload_ops = {
++	.prepare      = lt9611c_fw_upload_prepare,
++	.write        = lt9611c_fw_upload_write,
++	.poll_complete = lt9611c_fw_upload_poll_complete,
++	.cancel       = lt9611c_fw_upload_cancel,
++	.cleanup      = lt9611c_fw_upload_cleanup,
++};
++
++
++static int lt9611c_regulator_init(struct lt9611c *lt9611c)
++{
++	struct device *dev = lt9611c->dev;
++	int ret;
++
++	lt9611c->supplies[0].supply = "vcc";
++	lt9611c->supplies[1].supply = "vdd";
++
++	ret = devm_regulator_bulk_get(dev, ARRAY_SIZE(lt9611c->supplies), lt9611c->supplies);
++	if (ret)
++		return ret;
++
++	return regulator_bulk_enable(ARRAY_SIZE(lt9611c->supplies), lt9611c->supplies);
++}
++
++static struct mipi_dsi_device *lt9611c_attach_dsi(struct lt9611c *lt9611c,
++						  struct device_node *dsi_node)
++{
++	const struct mipi_dsi_device_info info = { "lt9611c", 0, NULL };
++	struct mipi_dsi_device *dsi;
++	struct mipi_dsi_host *host;
++	struct device *dev = lt9611c->dev;
++	int ret;
++
++	host = of_find_mipi_dsi_host_by_node(dsi_node);
++	if (!host)
++		return ERR_PTR(dev_err_probe(dev, -EPROBE_DEFER, "failed to find dsi host\n"));
++
++	dsi = devm_mipi_dsi_device_register_full(dev, host, &info);
++	if (IS_ERR(dsi))
++		return ERR_PTR(dev_err_probe(dev, PTR_ERR(dsi), "failed to create dsi device\n"));
++
++	dsi->lanes = 4;
++	dsi->format = MIPI_DSI_FMT_RGB888;
++	dsi->mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_SYNC_PULSE |
++			 MIPI_DSI_MODE_VIDEO_HSE;
++
++	ret = devm_mipi_dsi_attach(dev, dsi);
++	if (ret < 0)
++		return ERR_PTR(dev_err_probe(dev, ret, "failed to attach dsi to host\n"));
++
++	return dsi;
++}
++
++/*
++ * Read the firmware version, upgrading from the firmware file if the MCU
++ * reports version 0. Only one upgrade attempt is made. Returns the version
++ * on success, or a negative error code.
++ */
++static int lt9611c_check_firmware(struct lt9611c *lt9611c)
++{
++	struct device *dev = lt9611c->dev;
++	int fw_version;
++	int ret;
++
++	lt9611c_lock(lt9611c);
++	fw_version = lt9611c_read_fw_version(lt9611c);
++	lt9611c_unlock(lt9611c);
++
++	if (fw_version < 0)
++		return dev_err_probe(dev, fw_version, "failed to read fw version\n");
++
++	if (fw_version == 0) {
++		ret = lt9611c_firmware_upgrade(lt9611c);
++		if (ret < 0)
++			return ret;
++
++		lt9611c_lock(lt9611c);
++		fw_version = lt9611c_read_fw_version(lt9611c);
++		lt9611c_unlock(lt9611c);
++
++		if (fw_version < 0)
++			return dev_err_probe(dev, fw_version,
++					     "failed to read fw version after upgrade\n");
++
++		if (fw_version == 0) {
++			dev_err(dev, "firmware upgrade failed, version still 0\n");
++			return -EOPNOTSUPP;
++		}
++	}
++
++	dev_dbg(dev, "firmware version: 0x%04x\n", fw_version);
++	return fw_version;
++}
++
++static int lt9611c_probe(struct i2c_client *client)
++{
++	struct lt9611c *lt9611c;
++	struct device *dev = &client->dev;
++	struct device_node *dsi0_node = NULL;
++	struct device_node *dsi1_node = NULL;
++	struct mipi_dsi_device *dsi;
++	int ret;
++
++	if (!i2c_check_functionality(client->adapter, I2C_FUNC_I2C))
++		return dev_err_probe(dev, -ENODEV, "device doesn't support I2C\n");
++
++	lt9611c = devm_drm_bridge_alloc(dev, struct lt9611c, bridge, &lt9611c_bridge_funcs);
++	if (IS_ERR(lt9611c))
++		return dev_err_probe(dev, PTR_ERR(lt9611c), "drm bridge alloc failed.\n");
++
++	lt9611c->dev = dev;
++	lt9611c->client = client;
++	i2c_set_clientdata(client, lt9611c);
++
++	const struct lt9611c_chip_data *cdata = i2c_get_match_data(client);
++
++	if (!cdata)
++		return dev_err_probe(dev, -EINVAL, "no match data for device\n");
++
++	lt9611c->cdata = cdata;
++
++	ret = devm_mutex_init(dev, &lt9611c->mcu_lock);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to init mutex\n");
++
++	lt9611c->regmap = devm_regmap_init_i2c(client, &lt9611c_regmap_config);
++	if (IS_ERR(lt9611c->regmap))
++		return dev_err_probe(dev, PTR_ERR(lt9611c->regmap), "regmap i2c init failed\n");
++
++	ret = lt9611c_parse_dt(dev, lt9611c, &dsi0_node, &dsi1_node);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to parse device tree\n");
++
++	lt9611c->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
++	if (IS_ERR(lt9611c->reset_gpio))
++		return dev_err_probe(dev, PTR_ERR(lt9611c->reset_gpio),
++				     "failed to get reset gpio\n");
++
++	ret = lt9611c_regulator_init(lt9611c);
++	if (ret < 0)
++		return ret;
++
++	lt9611c_reset(lt9611c);
++
++	lt9611c_lock(lt9611c);
++	ret = lt9611c_read_chipid(lt9611c);
++	lt9611c_unlock(lt9611c);
++	if (ret < 0) {
++		dev_err(dev, "failed to read chip id\n");
++		goto err_disable_regulators;
++	}
++
++	ret = lt9611c_check_firmware(lt9611c);
++	if (ret < 0)
++		goto err_disable_regulators;
++
++	INIT_WORK(&lt9611c->work, lt9611c_hpd_work);
++
++	ret = devm_request_threaded_irq(&client->dev, client->irq, NULL,
++					lt9611c_irq_thread_handler,
++					IRQF_TRIGGER_FALLING |
++					IRQF_ONESHOT |
++					IRQF_NO_AUTOEN,
++					"lt9611c", lt9611c);
++	if (ret) {
++		dev_err(dev, "failed to request irq\n");
++		goto err_disable_regulators;
++	}
++
++	lt9611c->bridge.of_node = client->dev.of_node;
++	lt9611c->bridge.ops = DRM_BRIDGE_OP_DETECT |
++			DRM_BRIDGE_OP_EDID |
++			DRM_BRIDGE_OP_HPD |
++			DRM_BRIDGE_OP_HDMI |
++			DRM_BRIDGE_OP_HDMI_AUDIO;
++	lt9611c->bridge.type = DRM_MODE_CONNECTOR_HDMIA;
++
++	lt9611c->bridge.vendor = "Lontium";
++	lt9611c->bridge.product = "LT9611C";
++
++	lt9611c->bridge.hdmi_audio_dev = dev;
++	lt9611c->bridge.hdmi_audio_max_i2s_playback_channels = 8;
++	lt9611c->bridge.hdmi_audio_dai_port = 2;
++
++	drm_bridge_add(&lt9611c->bridge);
++
++	/* Attach primary DSI */
++	dsi = lt9611c_attach_dsi(lt9611c, dsi0_node);
++	if (IS_ERR(dsi)) {
++		ret = PTR_ERR(dsi);
++		goto err_remove_bridge;
++	}
++
++	/* Attach secondary DSI, if specified */
++	if (dsi1_node) {
++		dsi = lt9611c_attach_dsi(lt9611c, dsi1_node);
++		if (IS_ERR(dsi)) {
++			ret = PTR_ERR(dsi);
++			goto err_remove_bridge;
++		}
++	}
++
++	lt9611c->fw_upload = firmware_upload_register(THIS_MODULE, dev,
++						      "lt9611c-firmware",
++						      &lt9611c_fw_upload_ops,
++						      lt9611c);
++	if (IS_ERR(lt9611c->fw_upload)) {
++		ret = PTR_ERR(lt9611c->fw_upload);
++		dev_err(dev, "failed to register firmware upload: %d\n", ret);
++		goto err_remove_bridge;
++	}
++
++	enable_irq(client->irq);
++
++	of_node_put(dsi0_node);
++	of_node_put(dsi1_node);
++
++	return 0;
++
++err_remove_bridge:
++	drm_bridge_remove(&lt9611c->bridge);
++	cancel_work_sync(&lt9611c->work);
++
++err_disable_regulators:
++	regulator_bulk_disable(ARRAY_SIZE(lt9611c->supplies), lt9611c->supplies);
++	of_node_put(dsi0_node);
++	of_node_put(dsi1_node);
++
++	return ret;
++}
++
++static void lt9611c_remove(struct i2c_client *client)
++{
++	struct lt9611c *lt9611c = i2c_get_clientdata(client);
++
++	firmware_upload_unregister(lt9611c->fw_upload);
++	disable_irq(client->irq);
++	cancel_work_sync(&lt9611c->work);
++	drm_bridge_remove(&lt9611c->bridge);
++	regulator_bulk_disable(ARRAY_SIZE(lt9611c->supplies), lt9611c->supplies);
++}
++
++static int lt9611c_bridge_suspend(struct device *dev)
++{
++	struct lt9611c *lt9611c = dev_get_drvdata(dev);
++	int ret;
++
++	disable_irq(lt9611c->client->irq);
++	cancel_work_sync(&lt9611c->work);
++
++	mutex_lock(&lt9611c->mcu_lock);
++	gpiod_set_value_cansleep(lt9611c->reset_gpio, 1);
++	ret = regulator_bulk_disable(ARRAY_SIZE(lt9611c->supplies), lt9611c->supplies);
++	if (ret) {
++		dev_err(lt9611c->dev, "regulator bulk disable failed\n");
++		gpiod_set_value_cansleep(lt9611c->reset_gpio, 0);
++		msleep(400);
++		mutex_unlock(&lt9611c->mcu_lock);
++		enable_irq(lt9611c->client->irq);
++		return ret;
++	}
++	mutex_unlock(&lt9611c->mcu_lock);
++
++	return 0;
++}
++
++static int lt9611c_bridge_resume(struct device *dev)
++{
++	struct lt9611c *lt9611c = dev_get_drvdata(dev);
++	int ret;
++
++	ret = regulator_bulk_enable(ARRAY_SIZE(lt9611c->supplies), lt9611c->supplies);
++	if (ret) {
++		dev_err(lt9611c->dev, "regulator bulk enable failed\n");
++		return ret;
++	}
++
++	mutex_lock(&lt9611c->mcu_lock);
++	lt9611c_reset(lt9611c);
++	mutex_unlock(&lt9611c->mcu_lock);
++
++	enable_irq(lt9611c->client->irq);
++
++	/*
++	 * Re-read HPD after reset so cable changes during suspend are not
++	 * missed. lt9611c_detect_hpd() acquires mcu_lock internally.
++	 */
++	drm_bridge_hpd_notify(&lt9611c->bridge,
++			      lt9611c_detect_hpd(lt9611c, 0));
++
++	return 0;
++}
++
++static DEFINE_SIMPLE_DEV_PM_OPS(lt9611c_bridge_pm_ops,
++			 lt9611c_bridge_suspend, lt9611c_bridge_resume);
++
++static const struct i2c_device_id lt9611c_id[] = {
++	{ .name = "lt9611c",   .driver_data = (kernel_ulong_t)&lt9611c_chip_data[CHIP_LT9611C]   },
++	{ .name = "lt9611ex",  .driver_data = (kernel_ulong_t)&lt9611c_chip_data[CHIP_LT9611EX]  },
++	{ .name = "lt9611uxd", .driver_data = (kernel_ulong_t)&lt9611c_chip_data[CHIP_LT9611UXD] },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(i2c, lt9611c_id);
++
++static const struct of_device_id lt9611c_match_table[] = {
++	{ .compatible = "lontium,lt9611c",   .data = &lt9611c_chip_data[CHIP_LT9611C]   },
++	{ .compatible = "lontium,lt9611ex",  .data = &lt9611c_chip_data[CHIP_LT9611EX]  },
++	{ .compatible = "lontium,lt9611uxd", .data = &lt9611c_chip_data[CHIP_LT9611UXD] },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(of, lt9611c_match_table);
++
++static struct i2c_driver lt9611c_driver = {
++	.driver = {
++		.name = "lt9611c",
++		.of_match_table = lt9611c_match_table,
++		.pm = pm_sleep_ptr(&lt9611c_bridge_pm_ops),
++	},
++	.probe = lt9611c_probe,
++	.remove = lt9611c_remove,
++	.id_table = lt9611c_id,
++};
++
++static int __init lt9611c_init(void)
++{
++	crc8_populate_msb(lt9611c_crc8_table, LT9611C_CRC_POLYNOMIAL);
++	return i2c_add_driver(&lt9611c_driver);
++}
++module_init(lt9611c_init);
++
++static void __exit lt9611c_exit(void)
++{
++	i2c_del_driver(&lt9611c_driver);
++}
++module_exit(lt9611c_exit);
++
++MODULE_AUTHOR("SunYun Yang <syyang@lontium.com>");
++MODULE_DESCRIPTION("Lontium LT9611C(EX/UXD) MIPI DSI to HDMI driver");
++MODULE_LICENSE("GPL");
++MODULE_FIRMWARE(FW_FILE);
 
------BEGIN PGP SIGNATURE-----
+-- 
+2.34.1
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaywBrAAKCRA6cBh0uS2t
-rMPJAP9HgmWtV4sE1o16R7fRAHJCDs0TGOg60J+GqV46bGpqCAEA1pdcHDfpaiwQ
-HccH/lysHqNnce9sCj/YyxbAfSzL5g0=
-=SU4/
------END PGP SIGNATURE-----
-
---cE/xhcnbV5HpnzaN--
