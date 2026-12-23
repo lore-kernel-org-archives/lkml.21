@@ -1,83 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798008855;
-	b=SfZpT0SK/W7tOU2Ql3BgmBw3MZCy41mU7SdYRPPfE/LGspcrFw3zynARhhZv3J64r+Z+
-	 n+Yhhty08woXO/oAVVl0cyU9jXVoQOAoj8uDuyIxqRrhkbJ0PLpoThbZ6CTV43a3QIwyM
-	 nFwSi0zxCRhytsSwRAuTmsi0v9VAhnx7lS7Ix/qpNL9IWp7BpDMmf1br+p8hGKI/jwCTr
-	 jAc2E1vtOvuNo42KHcWefIZCg1kwMOQcvQcCUTaE/PV17DAn2iiWHvHMsQVexUbgnlt2Z
-	 6E913iPYcvkjlIW7cCuoN0WqZyBC4umknKmEnYBxzqejjRqhpX3HMA+Qg/HwEi3QF9w==
+	t=1798008852;
+	b=hAMaSUN8EEpxRhyeITsNfSESonaz7L0/1dUC/tbjQqXi4RrzVuEu4Be2MHvdXuh1PbHx
+	 nx3hDvQu1TWFZmcPShIf+okW4Nvfx9sTPeKzETYSgQNSrMkxdguW5GrWwfAVf1HJ/99zY
+	 0oWstDNl39sMdOn5HQHt4WUeYO+7h/7RNla8WINwM73QLzXwby2eChoqfaMYR/JNy+5jb
+	 nIt7rtfm4hNq8KZgOpPpgC9RmTzruv+sM+ggk2dZGUIIOh7R0yyjjW+qvnvLdYRkQVe9f
+	 gkHG7KFLJmPVqme1KolQaEWFBvJ/faWc1F6IiXUZYH0nHHzhFSvbyX8MRBKBicwbL9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798008855;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798008852;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Subject:From:To:Cc:Date:Message-ID:In-Reply-To:References;
-	bh=dusMRpmVZVo8kMN38ypJYoL1sMbVQFb3QwD6XwVbjPQ=;
-	b=g1lkIcwr3CG7RnfO3aOlANceOW4fCjzUudTIHcZwr23wL3d1pJFbSDwDyLayx07LpZdC
-	 1NWS1vbepZbS24Nfc6rnHdDkFANLv8Zo8UJHKE06BzapMUvPnDNszHwjFJwRUGzWVyca0
-	 5KdaD7FQ/VzfKCva+Xd/hhD8QjhqRBAR7r7HJwjLG9OAcxcmKfosB17amFVxlkdYs3d3A
-	 zGJDfAslnM1spgX3LTVi65UkFd7CBcBYnuPfIKdYw8cEk9Wq4UqWyhpQBU9t6vLghFaZU
-	 jTlDYPALHtFEtlJzmAky3tP1Ai980zymLtK/KelE8qPROfKDVWLP5DVYUnrmKnB2NAg==
+	 Subject:From:To:Cc:Date:Message-ID;
+	bh=Y6yBHm3u2pguNELlbqRWwK+DPWJsviFjAZ8x7/5QuhM=;
+	b=kkKY0vFhCfW7kc9wqXhRs/3DCSF4Z9VrAdnqwgkNcQt2beKoKT92HVBMBqCYPxSz7eHn
+	 7OuuANoN1Tj/Ae4vApGEhkdLqJVV7f7vhFK7E+cyFySw096oF0ginpOVf5Ipjvk8n+CXz
+	 yweDI7H98LG2DjlmMG7i/Bl8ySpXfYjYgOYf2/ky0AjLZ6Tv05EIjnSzuOFiuAG2ObNQF
+	 3t79pCOi1NSjyqUGlefmWU3ZfchRrezVuqaLSRUHYpy0FaU1PoTwlQC8+dWdujtAAlcOP
+	 W0SLQmxabDKthkOe9v3VVzcRGD/uyi0FmLbp5FWAARS5+/D2g+GWEUPjDhK9hGqYxoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SRIkFeiP;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="aUi/cWkB";
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07C55606A336
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 06:54:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07C55606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00C19606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 06:54:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00C19606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SRIkFeiP
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38adbe81e8dso1904917eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 22:54:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aUi/cWkB
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38ab58f2d41so3575869eec.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 22:54:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798008854; x=1798613654; darn=vger.kernel.org;
-        h=references:in-reply-to:message-id:date:cc:to:from:subject:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=dusMRpmVZVo8kMN38ypJYoL1sMbVQFb3QwD6XwVbjPQ=;
-        b=SRIkFeiPNd+BeVQFVRYri9LUcsq69InLH0rw1uATrq7dq9CpGJ5PpEbx+apSTfpkF1
-         555AuwM2DchsXrXGG9cOPxq1MOnBeZxFslo7pbh5beoNumYWcYz+H4QZVD2c+aF4wCno
-         xigmq4vXIMWWXeMrD0QGc0Zc+Lyg0eRfgfZoiF8Igz7azjKiZ01rAtNhPcaiwEM9K49a
-         ENabJJbOAAXbsaq4obLJ1l6zXYUGs7D+Zwbzgb/EVGaoreC7A1ykSi9E6SYh0/mmpc56
-         BRNcjfCmcGvVUvt/sGFhRY6H0QP5TRsnwZzCWmvvKGB9oCJCowq6/cm9Il1bmra/F0Wm
-         gpEA==
+        d=gmail.com; s=20260707; t=1798008851; x=1798613651; darn=vger.kernel.org;
+        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Y6yBHm3u2pguNELlbqRWwK+DPWJsviFjAZ8x7/5QuhM=;
+        b=aUi/cWkB/m8OG0qt4iDlXC8SeIaffMHbOY0EL6HdwdhUiHBQlPEtLSpJi2R3HQ9xzr
+         8flTIFhXUth/g/bkq4kJEjA3jnlAEJ8K77aBJR20LtyIzLx5efxjz+SZHtJn4un7wxXx
+         x9Bdg/HlpR96sAb8g99v9EkV+E7kKg00AzN9FrBNUy9RiJqlQAbd1UaMRbUxerCSKI7Q
+         hiQdmGAZFLIgvKvdpAFUgHaq8LWp76CbPeLEFGS2UYxOswGzX9gk087QAlnDzSP06jQ1
+         3AEbvd2oPV+15lASAjLgIsc+Wq0b7AWWAtBbe6EdA2aRM+/74ZM0PCknU1k+Go0ofzin
+         K29g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798008854; x=1798613654;
-        h=references:in-reply-to:message-id:date:cc:to:from:subject:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dusMRpmVZVo8kMN38ypJYoL1sMbVQFb3QwD6XwVbjPQ=;
-        b=SHuADKZH8bqihoxbcBeHhkVqRsFQzJOosxfQ/Re45xVR117MYaM05GayuBiFbxzcgt
-         Us1vijNUKrP3tnFjdOD8aeAMnPyebaRFmIQBpps8iB1a8HKuk8R7Du3p4ipEz/9o0SXj
-         hfSeKZQQ7DjZDoRDndlnezwGQvv57hh1RI2B60BHaAZegTkCdRJ7p4DxOakZV+P2zvs5
-         04wC5IGxRKdhlVvxe1nVHF7UNDPML/jlcKvEhm65tH1aKoxo1vhq3gYyCypBNKtJXgcc
-         hp4mzG3/e/ZSbvmEmgEbPC+JSu8PYRRVKzou+UifImQnfKCd8h8ik+u974/HjBG5Zx+9
-         /WDw==
-X-Forwarded-Encrypted: i=1; AL+hErGfmF1AsrPs6UEc6GP9h+erOt//AUcMcQSrNxa76sGbNMTnUlxSWPQyouo0OdhKk648KZv2vlX+ECpjs3g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF6I2FF3fBJQoB1dgRLCos/+VF5iPSL+jH6hf6adJnldyvW899s
-	3Mh2owv9/o0DnvJDDXaD+QDOMuct4rGLRjO9Q00RmtdpqAoiSlADn3gg
-X-Gm-Gg: AZFdTZdVrLD/LmfaECCMMTwYfY2402/y/01zMdKtvO7Hch5q3JLnZP3igPUGca0pG1J
-	qG6Lx6CpJTo53fxwdCM4NjjOu/76UjQpEDtl6Nb4Zj9VqovkFVhqLhLqeXYuQkY3FNy2Twr6l6H
-	BwklL6t7dEAcW90Ihh0b+bAUuvdc3kB0Xptk7cNltLKwHpaaRQ5s2nQmfq/ebkASQbGaqXGqaWI
-	1mS9JRGzSsRIAgxwv5SVCni/i1L2I+TVvgrNvE6luFZZjvfnYgoOHbRfYvEN26/VdNlug2hCsil
-	U8pGpAo9d+CDrIy4kcuz388mfaz1HkWBylcV7CsToNd5OpfDwt3ThfTfh3S/nKWkIxQA4MES91J
-	FpyjugSH+iSRmS4+CkOt+Pv7ggpDw9s2iwsnoAOEeQAoHA/1WarEPnDCdK4S4+911+q5Lv9NsHi
-	MdbL9qoDwLDFpQtPMYSEaoTME5zZqVDeAlM14Nlq/3DllGBNbuLourowiZ2PRqGnMzQAoFt/9IF
-	+LiM1YIFjLfmdwgAb+zuLCf0KQpNSmMyLsyk2ppmt4U84zLT8+VFoevjrvYkuoJ87nJHSyQ6YmP
-	u9Ovd6WfpvGOYBblkm4WMVPBaga952Am/AHwVxcHorVFgrimGv48niLtahuAzg==
-X-Received: by 2002:a05:7301:9f04:b0:385:4c54:3c8c with SMTP id 5a478bee46e88-38b180cde9amr6641154eec.1.1798008853893;
-        Tue, 22 Dec 2026 22:54:13 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798008851; x=1798613651;
+        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Y6yBHm3u2pguNELlbqRWwK+DPWJsviFjAZ8x7/5QuhM=;
+        b=t1RvSLGt+sykfukBDaGTkZmK3md6nfcPj/4aFg5PwrN7THACv9EZ4/Pi2ebj4yoRiu
+         vrrblL4HON15NJtdHVOfCxBHDsvlb5quNEd5x9+MoHiOjJGoESi+b0EXvGL7F7qzdHVb
+         3t8fRSXp8cgMSeCy8Awv2Fr88vUrT3wX2aT37uzl15AZo+x5ZX+vfvLaao9KTOWJnNWm
+         6TxKinafX+ORk3deLfi2IAhpuQXamq64iWk44ezA9kyE7mJLGUHxdLoAx/BPInaRBRDg
+         8ADF5f6bvDrS1qdLw+VlW2InHdzJPz4sKGkMBrSg2QSywJiQ6qr9jUYd9uj6xWn6sI+r
+         ZCyQ==
+X-Forwarded-Encrypted: i=1; AL+hErENaOKmgIQ+8ktsPSdsnvZo/izsbAFDPivsGMuPUMyc1/Xzft2i3I0NjMtYxCvdiYvAT6S4u0Aan1oQkJk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE/3AapiLh0YXBZK1YL8Gln8riXpc0B22qOAmwMc0Dp4kaEe63/
+	yI18aF/a2mtvzSYlA9C3AI1HznMIKaDrP52qMMtGcXJlIcfqZ+WFowGMPQqNUQ==
+X-Gm-Gg: AZFdTZdQfSN0m33QcjlS6625yG8wJ4qTpFdVqHGu6uhzhNYdO1zUr7RPAZYrq1vSok0
+	7i6Y5/FQ25PWueTUIgZj91bbnqXcY1GscUsu1hoUyV6ecg0VxJ11IPF6egXuqYJZAfnLQbJCNJL
+	7QnrE5Q04rWGFiMy3MlEE/+6E2vi1pUFLDIFyE/RCbjMlt/5QS3IzeMRi3qJP7J0qeiKRwMYCo8
+	EVk0vMl9T00TjtG1QH/t+SglSW/rqAp/2vtY/lp/BXaIOnB80c3JXmCn6LqC+8zU6xSFVXDzoPM
+	zOePygz0cKlTidjN+dWNmbpwHOdDQ0dbgqOni+ZZiOPl92C8rwSoMf5pyBAaXq9raIkbTj6OzCc
+	ENsJwUXAunlensSHujoUoOC9vmtcOXn9bQuHhmedit/4AKE0Bx/Qm9ojrBYdnqv4MY2OGJ16sLq
+	JiLLTwrQzDRzUSZuqEZblBUryBhtt0b4vQkqOFL6bdlDGadxunXzmX7Qs/2F+4e+fPnSk9K//Ei
+	EY9vScC6cOt6wvqH70S1hA+DLJbjP4GsC44vSlc3SoSR02Bi3bnf19yB3KWK8AF1m/zspshHcyq
+	R9SwB2c/dLOU+MkyRpMdVxy6h+DBK19IafQmdW4CFGaC6hY2Gaq4K/ZYACCsNg==
+X-Received: by 2002:a05:7301:2f85:b0:38a:abc3:9e67 with SMTP id 5a478bee46e88-38b27967bf8mr6435674eec.27.1798008851093;
+        Tue, 22 Dec 2026 22:54:11 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm43233436c88.8.2026.12.22.22.54.11
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm43233436c88.8.2026.12.22.22.54.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 22:54:13 -0800 (PST)
-Subject: [PATCH net v2 1/2] net: mscc: ocelot: set the entry type in
- ocelot_mact_read()
+        Tue, 22 Dec 2026 22:54:10 -0800 (PST)
+Subject:
+ [PATCH net v2 0/2] net: mscc: ocelot: fix entry types in "bridge fdb show"
 From: Alex Guo <alexguo1023@gmail.com>
 To: Vladimir Oltean <vladimir.oltean@nxp.com>, UNGLinuxDriver@microchip.com,
  Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
@@ -86,9 +85,7 @@ To: Vladimir Oltean <vladimir.oltean@nxp.com>, UNGLinuxDriver@microchip.com,
 Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>, netdev@vger.kernel.org,
  linux-kernel@vger.kernel.org
 Date: Wed, 23 Dec 2026 06:53:34 +0000
-Message-ID: <179800881489.3073250.9549582078165736940@gmail.com>
-In-Reply-To: <179800881488.3073250.1300029679272127517@gmail.com>
-References: <179800881488.3073250.1300029679272127517@gmail.com>
+Message-ID: <179800881488.3073250.1300029679272127517@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,42 +95,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 
-ocelot_fdb_dump() derives the is_static argument of the dump callback
-from entry.type, but ocelot_mact_read() only fills in the MAC address and
-the VLAN of the entry. entry is an on-stack variable that is not
-initialized, so whether "bridge fdb show" reports an entry as static
-depends on leftover stack contents.
+ocelot_fdb_dump() reads the type of a MAC table entry that is never filled
+in, and reports the IP multicast entries of the MDB as FDB entries of
+port 0. Patch 1 fills in the entry type, and patch 2 uses it to skip the
+IP multicast entries.
 
-Fill in the type from the ENTRYTYPE field of ANA_TABLES_MACACCESS, which
-ocelot_mact_read() has already read.
+Vladimir Oltean reproduced the second bug and tested v1 on an LS1028A-RDB.
+This version has only been compile-tested.
 
-Fixes: 531ee1a6a325 ("net: mscc: ocelot: break out fdb operations into abstract implementations")
-Signed-off-by: Alex Guo <alexguo1023@gmail.com>
----
+Changes in v2:
+- Split into two patches (Vladimir Oltean).
+- Skip the entries in ocelot_fdb_dump() instead of returning an error
+  from ocelot_mact_read() (Vladimir Oltean).
+- Use the output from a real board in the commit message (Vladimir
+  Oltean).
+- v1: https://lore.kernel.org/r/179707928761.2594662.8419723664523340250@gmail.com
 
-    Changes in v2:
-    - New patch, split out of v1 (Vladimir Oltean).
-    
-    How it was found: by an LLM-based static analysis tool that starts from
-    existing bug fixes and looks for other code with a similar bug pattern,
-    then confirmed by reading the code.
-    Compile-tested only (x86_64 allmodconfig).
+Alex Guo (2):
+  net: mscc: ocelot: set the entry type in ocelot_mact_read()
+  net: mscc: ocelot: hide IP multicast entries from "bridge fdb show"
 
- drivers/net/ethernet/mscc/ocelot.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/net/ethernet/mscc/ocelot.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/net/ethernet/mscc/ocelot.c b/drivers/net/ethernet/mscc/ocelot.c
-index 9dfddad1aaea..c6d5d1883d87 100644
---- a/drivers/net/ethernet/mscc/ocelot.c
-+++ b/drivers/net/ethernet/mscc/ocelot.c
-@@ -1563,6 +1563,7 @@ static int ocelot_mact_read(struct ocelot *ocelot, int port, int row, int col,
- 
- 	entry->vid = (mach >> 16) & 0xfff;
- 	ether_addr_copy(entry->mac, mac);
-+	entry->type = ANA_TABLES_MACACCESS_ENTRYTYPE_X(val);
- 
- 	return 0;
- }
 -- 
 2.43.0
 
