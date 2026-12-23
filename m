@@ -1,61 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798048608;
-	b=Vl1vltqShFC64nFOs5JGsKwKbzPlVlqvZAtFK3lamYR2+Y2GHy3fob5AmPVEtPXDWwRU
-	 hqeO6DxTVjncy/n1QsoC4bBs1j5CLdgI0rhautbnvHS1akijFTk0+jqYcpPGEwyufoIui
-	 9GnAOWJRs0hco7LRibboL2nphwDJy8fncGQ509GMMRV9CATHwV+vJv0hOae2HpiRNyaHK
-	 gmKMeHcBt0lHt6pkcaIK4OGoCC4Q/RYS7dC8nB1BiGYkB3aDG+Qvv+IRYxHWBB5n9fvfo
-	 sPxLxsnaGNVeZUaQ/T4QKS0whcBfFdfFcZa8YlDGGYpMkfknpQezWufJuztInAnnH4g==
+	t=1798048742;
+	b=y+kcNK1Jfz2KbYiFnbWLDUv8th3whp0FxDJ1UdeIMAYbTMwrnuahIdbhxY2L7RE7jVId
+	 G2CjMcrlnQrwE7jK7rEO/zA/vkm6lnWRfdj9BO0QaiRgHB7Uz0zsVTwF9lrMBnjwItQ82
+	 YBSn3GmlnNkaG8M3NBRFZeQqxCDzKbsrpg0V9A0yJUxTgAskMt7kHJ1QlFS+DfhVOiryF
+	 UeOsa2B9Ze82Uk947/5yppd2QZ+WYikON5HIATJpHSmIMek04bpL2g6jXrY+H2PyRLxHV
+	 SNY8p3z4iI1fqcfaQhXAdytSsIwsPKo2c0HYxhQt/NdefxxWDV0rzgFffmMm2zQU9sQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798048608;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=n3sCtpSfJBIFPvKtLmT/Jj9+WRhtslL92GhaU+noYhU=;
-	b=BMuHN4Ar4R9YMoKcdh2KpUvX8TGj+G+7pbVxzBd4epj7eDgAAkn314KTqrKEsR98nqbT
-	 excDUh+l9Jgzidv27Yp+NicsR3PXjMANau2mT0D04fSa2OObpO+ODmX4aC5Hfvn8zjgcz
-	 KvZQy86pGUw77iCZ2YbLG3bQvYw8/tG+l0CS8rpbtWB87J7Vml1R47RG1RtQvsXIHZGQ1
-	 T+CfjLjUzq8Sl5SsMxNGx/lL7um7/ug0PN9EHdkTbWTW9uPypZNwuVZ9GPk9ALAYE7Mdw
-	 MuCoXdw7SvwCeO2EtbdVXU01o5g+iM5eLCou0ALN3FoAkev598Nu9auPa+kW1ao1dNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798048742;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=rfQYSCjXr6LTtUUT4D5WSoUDp8mOedSKBKc/Og7+Tuo=;
+	b=jw/JnsGK9OVztdAhWFK3m+zlrnEQoJ7E2roYYWLKsBt53BeiSoT2tpkVkACW9C8QY3fl
+	 I9V07wY5UPlyvRKfTmfeyZStk9H1eDtoGEj+NSsdfPKoi3iOM+j/rZ2nabN4Ddg+MqJWY
+	 K1JJ+1i7UiWSdmnPhClUMZcBW6k2BpkwIov6o7r7L/kw3XIttFubVB2PxvCUNBhON7l/E
+	 +tO0NXEj4qzxrSaiVWuQa2kXOV/Fzl+5nfr7U6e+e6yZNGML0GxTqNWwwTpIqVd7ySuZj
+	 7vCKLu0Cjp+f9guxC5XVC2E2/nxf9vAP3jL4F14XqNcDQEi2oaAEwYQM9zO5bQttGkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YXVBYIA4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rDB47ZFm;
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B507606A31A;
-	Wed, 23 Dec 2026 17:56:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96DB6606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:59:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96DB6606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YXVBYIA4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B07A1F000DB;
-	Wed, 23 Dec 2026 17:56:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798048608;
-	bh=n3sCtpSfJBIFPvKtLmT/Jj9+WRhtslL92GhaU+noYhU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=YXVBYIA4IrHJPMBk8xWlXAo+AnaU3n0gpJMjo4Jq5kmaqA5iQX1mFXT7FCVCEcn+0
-	 lueShxnbOQrhJhTKPopqwwapRnxqs2svGsgt41CmoAqbYAgeytVmk+tdJGvI83fEP6
-	 fE+D1rwkLpin5veHPaf6o/xBY6x0HZDF1sGhznzUBnJ3e4r6tzIWR9V3mscA2lS2vj
-	 n7PFcuqqkgQpUjwnkk3/68Ubqp+AF+u3ktQ2CW3Wb5dqHV/Xhijv2Fw2QF12lj0xKh
-	 lHkrIBE+9UKXICickj8/gq37IuWgo811R8JjuGDjFwcIj0MQYq1PXENpcOZCUv9gTT
-	 q8zIjbV6fQemg==
-Date: Wed, 23 Dec 2026 17:56:37 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Marcelo Schmitt <marcelo.schmitt@analog.com>
-Cc: <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <devicetree@vger.kernel.org>, <linux@analog.com>,
- <Michael.Hennerich@analog.com>, <nuno.sa@analog.com>,
- <eblanc@baylibre.com>, <dlechner@baylibre.com>, <andy@kernel.org>,
- <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
- <olivier.moysan@foss.st.com>, <marcelo.schmitt1@gmail.com>
-Subject: Re: [PATCH v3 5/5] iio: adc: Add support for ADA4355 and similar
- ADCs
-Message-ID: <20261223175637.1bb23667@jic23-hlaptop>
-In-Reply-To: <1dea198b957440a86489e1848600dd419bf87d74.1797961545.git.marcelo.schmitt@analog.com>
-References: <cover.1797961545.git.marcelo.schmitt@analog.com>
-	<1dea198b957440a86489e1848600dd419bf87d74.1797961545.git.marcelo.schmitt@analog.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rDB47ZFm
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1a3c08d6928so2421179c88.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 09:59:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798048742; x=1798653542; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rfQYSCjXr6LTtUUT4D5WSoUDp8mOedSKBKc/Og7+Tuo=;
+        b=rDB47ZFm/Hd35xSe5kbtePZU098g0jKzTkjt8G1FiNl1TA45Fhla779X3cNv3rhSSc
+         EXbDaIbxvXeE4FAi0xc3ZkIBbWasQ9M9sgfBbwAaSZU7CsOqAVvXuBtV1VwhQa3hnHGu
+         i+c2HcZymIkd8F2cHOIoKNDQkJETIec12gTbXGsHJ91zTjyitLkaIIbjFT+adwfzKrgr
+         bymxh60ilhzQdeO++9ChPobbJdnNFeQSAzgxZ1I2qXe4pFCZDfDbd0KnMSDCLdwb8HGJ
+         iU2M0yT/iiwcOsQmEWeNJnE60e3T0S112wjZcKez3VEcesaH2CFbLdnqC5OvgegvJ7bM
+         dkIw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798048742; x=1798653542;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rfQYSCjXr6LTtUUT4D5WSoUDp8mOedSKBKc/Og7+Tuo=;
+        b=b5US8Cgd8VC3sGF0KZZBStCrbszpMjNbvSOnSVdVd+j3s4vmlbiwImYpAgSnastxhd
+         3PjEfr/JhVEtaYn41n3ObKWYnGjbECTIndglBQUsd4FefALVY3kRzTqJgT5YuYGnIGx/
+         XbKnDx4GlWE/NJWn61EYJ0j7csk01Xs4fhqHjXnVOMBw2bhephucb3ZANi9TL2J64Uww
+         N+rXzqGmqe0XYj/Blc5fukZL3G3OhAG0RyF01QYSUmFfl39li9ax4HT/qPIZaVdFD6v8
+         4+PJdgL9tW1N3We2P0zO5LSiCn5i7I2zcp9o8wsTYcM6IOqcoCCWn9fjPvr4oT+OrnnT
+         n0Sg==
+X-Forwarded-Encrypted: i=1; AL+hErEtZQ8uJMOde96JBsim53463mhlskyhL8PJlJDHUJj0TE/wZYIL5XuR3Jsoswzl9kPueg9evJAbT4H6H3I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF5oV3HqCO3Pdj+8Ouza/cCYtcwnaxQZUWxWyrhmrhTdaeWCuQ7
+	92YSijjswCcCRYEsulgpBdJPpKs2UWil8CYEZspNao5F3iWOYCcZyHp0qyrigHv2C7WQ6O8L
+X-Gm-Gg: AZFdTZfVxPwjucMG9gpH2dwuk3hXpZk6jauJSTkER3iBBQIcJCK84/aMVSVa4VB2r+F
+	fNyzm+whqtEl4e+X1PCCqagmsWhVYUQaDUf/u1Shj7yFpJh4+6tVi6zpmOE5fvtp1uJCs4jh07B
+	xJTw5e+YR/NT6FbAo541sBBGUrfdU0rCai/Mydw97wIl0/4RLjjsZFM8lQGNBtVltFji5b0Svvj
+	nFhxlJyBW6X0LtgBfRCj3WWgIoMKH/4He6ikiv+UTMXQg+/qMaF42dZH8K1bHPUWTQtPEr4EFF2
+	rRsUBpLyb+BBgyU81ZFLG+3KaN2FKHMn2Nh3Y1lpb5p7q525KH9QhXoWjfqZygWQ38rr9jU9t0a
+	6kfL5Bysd6dD1m8i5Pv3k8NwnW8bxm6SJNtKw9vl+EOmpztZoRUmWDw0iVGlQn6ul432TDgdUzm
+	P5HHrwZZLwIGFsp+WCErekrgyt5wh/GYO13E6BPz0I0AoC61epVigpdtyv4GE6z6ncA4DLulv/0
+	JhkFQGtIHSSxbtmAxGY9RkLwbKKPSB2J9iAKyAH3lNyVuQRkXwz2A1ptcmrpngHjUp4igpsBpyN
+	7HYE4717Tmzn91DCkW+ZvVATZaSR51VWhP/uTc+r2ftpeK8FxgrSwdOocnYVKNsQ5OL5PfF8oTa
+	2NdLwzZiyCItMkJlOA95JfRfleJKvq5Johagm
+X-Received: by 2002:a05:7023:c9cc:20b0:1b7:72bd:c9b8 with SMTP id a92af1059eb24-1c9b2109cc6mr5631418c88.4.1798048741601;
+        Wed, 23 Dec 2026 09:59:01 -0800 (PST)
+Received: from localhost.localdomain ([128.14.31.132])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160189a4csm42125543c88.13.2026.12.23.09.59.00
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 23 Dec 2026 09:59:01 -0800 (PST)
+From: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
+X-Google-Original-From: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
+To: Namjae Jeon <linkinjeon@kernel.org>,
+	Hyunchul Lee <hyc.lee@gmail.com>,
+	ntfs@lists.linux.dev
+Cc: linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] ntfs: check attribute header length before reading length
+Date: Thu, 24 Dec 2026 01:58:56 +0800
+Message-ID: <20261223175856.93952-1-zhuruofan.zrf@alibaba-inc.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,211 +98,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Tue, 22 Dec 2026 15:01:09 -0300
-Marcelo Schmitt <marcelo.schmitt@analog.com> wrote:
+The do_next_attr_loop label in ntfs_external_attr_find() only verifies
+that four bytes remain before reading a->type, then unconditionally
+reads a->length at offset 4.  A malformed attribute record with only
+four bytes left before bytes_in_use reaches past the end of the
+resident MFT record and triggers a slab-out-of-bounds read in
+ntfs_external_attr_find().
 
-> The ADA4355 and AD4356 are 14-bit, 125 MSPS, analog-to-digital converters
-> with integrated analog front-end. These chips can be embedded in different
-> applications and mainly operate as programmable transimpedance, current to
-> bits receiver micro modules. Device configuration is made over SPI while
-> conversion data is streamed over a serial LVDS interface handled by an IIO
-> backend.
-> 
-> Add an IIO device driver for ADA4355 and similar designs, providing device
-> configuration, debugfs register access and buffered captures through the
-> IIO backend framework.
-> 
-> Signed-off-by: Marcelo Schmitt <marcelo.schmitt@analog.com>
-Our old friend sashiko found various things I missed such as the naming
-being out of sync for gpios here and in the dt binding.
-https://sashiko.dev/#/patchset/cover.1797961545.git.marcelo.schmitt%40analog.com
+Require the full fixed attribute header (type and length) before reading
+a->length, while keeping the existing early AT_END handling.
 
+Fixes: a198a0c4b898 ("ntfs: add bound checking to ntfs_external_attr_find")
 
-A few other things inline from me.
+Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
+---
+ fs/ntfs/attrib.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-> diff --git a/drivers/iio/adc/ada4355.c b/drivers/iio/adc/ada4355.c
-> new file mode 100644
-> index 000000000000..c4462f57ca26
-> --- /dev/null
-> +++ b/drivers/iio/adc/ada4355.c
-> @@ -0,0 +1,823 @@
-> +// SPDX-License-Identifier: GPL-2.0+
-> +/*
-> + * Analog Devices ADA4355 device driver
-> + *
-> + * Copyright (C) 2026 Analog Devices, Inc.
-> + * Author: Marcelo Schmitt <marcelo.schmitt@analog.com>
-> + *
-> + * Expanded and improved version made on top of preliminary code from:
-> + *	Antoniu Miclaus <antoniu.miclaus@analog.com>
-> + *	Pop Ioan Daniel <pop.ioan-daniel@analog.com>
-> + */
-> +
-> +#include <linux/bitfield.h>
-> +#include <linux/bitmap.h>
-> +#include <linux/bitops.h>
-> +#include <linux/cleanup.h>
-> +#include <linux/clk.h>
-> +#include <linux/debugfs.h>
-
-Needed?  I only spot the IIO callback that doesn't need this header.
-Check all these includes one more time to make sure they are in use.
-
-> +#include <linux/delay.h>
-> +#include <linux/device.h>
-
-Do we need device.h?  Generally there are more specific headers that are
-a better choice but I haven't checked carefully enough to be sure here.
-
-> +#include <linux/err.h>
-> +#include <linux/gpio/consumer.h>
-> +#include <linux/minmax.h>
-> +#include <linux/module.h>
-> +#include <linux/mutex.h>
-> +#include <linux/property.h>
-> +#include <linux/regmap.h>
-> +#include <linux/regulator/consumer.h>
-> +#include <linux/seq_file.h>
-> +#include <linux/slab.h>
-> +#include <linux/spi/spi.h>
-> +#include <linux/units.h>
-> +
-> +#include <linux/iio/backend.h>
-> +#include <linux/iio/iio.h>
-> +
-> +#define ADA4355_CHIP_CONFIG_REG			0x00
-> +#define ADA4355_CHIP_ID_REG			0x01
-> +#define ADA4355_CHIP_ID				0x8B
-> +
-> +#define ADA4355_DEVICE_INDEX_REG		0x05
-> +#define ADA4355_TRANSFER_REG			0xFF
-> +#define ADA4355_TRANSFER_OVERRIDE		BIT(0)
-I'm a big fan of indenting _REG and the fields differently to make the
-difference stand out a little. E.g.
-
-#define ADA4355_TRANSFER_REG			0xFF
-#define   ADA4355_TRANSFER_OVERRIDE		BIT(0)
-
-But this one is up to you if you strongly prefer to not do that for some
-reason.
-
-
-> +
-> +#define ADA4355_USER_PATT1_LSB_REG		0x19
-> +#define ADA4355_USER_PATT1_MSB_REG		0x1A
-> +#define ADA4355_USER_PATT2_LSB_REG		0x1B
-> +#define ADA4355_USER_PATT2_MSB_REG		0x1C
-
-These are treated as a 32 bit value for the pattern later. I'd treat
-it as a pair of 16bit to match the register definitions.
-
-> +#define ADA4355_USER_PATT_LSB_MASK		GENMASK(7, 0)
-> +#define ADA4355_USER_PATT_MSB_MASK		GENMASK(15, 8)
-
-That sounds like an endian conversion being hand coded. Better to just
-do the endian conversions.
-
-
-> +#define ADA4355_SERIAL_OUT_DATA_CNTRL_REG	0x21
-> +#define ADA4355_SERIAL_OUT_LANE_MODE_MASK	GENMASK(6, 4)
-> +#define ADA4355_DDR_ONE_LANE_WORDWISE		0x4
-> +#define ADA4355_DDR_TWO_LANE_BITWISE		0x2
-> +
-> +#define ADA4355_SERIAL_CHANNEL_STATUS_REG	0x22
-> +#define ADA4355_RESOLUTION_SAMPLE_RATE_REG	0x100
-> +#define ADA4355_125_RATE			0x06
-
-> +
-> +static int ada4355_calibrate_prepare(struct ada4355_state *st)
-> +{
-> +	unsigned int reg_vals[ADA4355_USER_PATT2_MSB_REG - ADA4355_USER_PATT1_LSB_REG];
-> +	struct iio_backend_data_fmt data = {
-> +		.enable = false,
-> +	};
-> +	int ret;
-> +
-> +	/*
-> +	 * The channel spec already accounts for the 14-bit sample being left
-> +	 * aligned in a 16-bit word, so the backend format conversion stays off
-> +	 * both during and after the calibration.
-> +	 */
-> +	ret = iio_backend_data_format_set(st->back, 0, &data);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = ada4355_testmode_set(st, ADA4355_TEST_MODE_USER);
-> +	if (ret)
-> +		return ret;
-> +
-> +	reg_vals[0] = FIELD_GET(ADA4355_USER_PATT_LSB_MASK, ADA4355_CALIB_PATTERN);
-> +	reg_vals[1] = FIELD_GET(ADA4355_USER_PATT_MSB_MASK, ADA4355_CALIB_PATTERN);
-> +	reg_vals[2] = FIELD_GET(ADA4355_USER_PATT_LSB_MASK, ADA4355_CALIB_PATTERN);
-> +	reg_vals[3] = FIELD_GET(ADA4355_USER_PATT_MSB_MASK, ADA4355_CALIB_PATTERN);
-
-
-For SPI we are still assuming (I think) that regmap might require dma
-safe buffers and the reg_vals here isn't DMA safe.  In practice regmap might
-always copy them but we shouldn't assume it does as maybe that will change in future.
-
-These seem to be a pair of endian conversions of 16bit values.  Use that rather
-than FIELD_GET() with 8 bit masks.  Sure endian conversion is a bit odd for
-a pattern, but then the registers are called MSB and LSb so I think it makes sense anyway.
-
-
-> +
-> +	ret = regmap_bulk_write(st->regmap, ADA4355_USER_PATT1_LSB_REG, reg_vals,
-> +				ARRAY_SIZE(reg_vals));
-> +	if (ret)
-> +		return ret;
-> +
-> +	return iio_backend_chan_enable(st->back, 0);
-> +}
-
-
-> +static int ada4355_setup(struct ada4355_state *st,
-> +			 struct ada4355_chip_info const *chip_info)
-> +{
-> +	struct device *dev = &st->spi->dev;
-> +	struct gpio_desc *gpio_vld_en;
-> +	struct gpio_desc *gpio_lfp;
-> +	unsigned int id;
-> +	int ret;
-> +
-> +	gpio_vld_en = devm_gpiod_get(dev, "adi,vld-en", GPIOD_OUT_LOW);
-> +	if (IS_ERR(gpio_vld_en))
-> +		return dev_err_probe(dev, PTR_ERR(gpio_vld_en),
-> +				     "Failed to find adi,vld-en-gpios\n");
-> +
-> +	if (gpio_vld_en) {
-> +		gpiod_set_value_cansleep(gpio_vld_en, 1);
-> +		fsleep(1000);
-> +	}
-> +
-> +	gpio_lfp = devm_gpiod_get(dev, "adi,lfp", GPIOD_OUT_LOW);
-
-Seems to be fsel now... (sashiko actually caught this, not me! :)
-
-> +	if (IS_ERR(gpio_lfp))
-> +		return dev_err_probe(dev, PTR_ERR(gpio_lfp),
-> +				     "Failed to find adi,lfp-gpios\n");
-
-> +
-> +static int ada4355_interface_setup(struct ada4355_state *st)
-> +{
-> +	int ret;
-> +
-> +	ret = iio_backend_num_lanes_set(st->back, ADA4355_MAX_DATA_LANES);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return iio_backend_interface_data_align(st->back,
-> +						ADA4355_SYNC_TIMEOUT_US);
-
-Things are getting more relaxed about line lengths in IIO over time and
-this sort of thing where it goes a bit over is now fine one line.
-
-> +}
+diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+index 6ab27cc..97840cc 100644
+--- a/fs/ntfs/attrib.c
++++ b/fs/ntfs/attrib.c
+@@ -1469,6 +1469,9 @@ do_next_attr_loop:
+ 		if (mft_free_len >= sizeof(a->type) && a->type == AT_END)
+ 			continue;
+ 
++		if (mft_free_len < sizeof(a->type) + sizeof(a->length))
++			break;
++
+ 		attr_len = le32_to_cpu(a->length);
+ 		if (!attr_len ||
+ 		    attr_len < offsetof(struct attr_record, data.resident.reserved) +
+-- 
+2.50.1 (Apple Git-155)
 
