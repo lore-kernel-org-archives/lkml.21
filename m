@@ -1,79 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.19
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798023179;
-	b=fWM82VLfVxE17b0u59h9hhOcoaLKOY5wWdARpJ3sNWZT14b9QFuEp2e0OLbWbGXkfIMN
-	 XFLP/t+1ph7fOn4Ziqm9Rpczw44E+89BPC5AgfjMScFEHP2orsnCccH8E+XYkg9QLTJkh
-	 47vSftm1t4EgZDjDYWAPWc4RyCGE/H8edCX1FMXcpWziisvjqstW/U3SWVFQgC2XROXLL
-	 nJq6H4AevOZfvZI7aJOK8gTyB/EDkXoHHSUTc+r6fVm6BERq58PDGKvajMPYJYWvUXhBw
-	 TXR7tv6GrO6a1BSsv6/bVQd1DXPjN0ErG7iHPA5KB+YWg5+MKi0l/x/RnUzJYIppvpQ==
+	t=1798023192;
+	b=Ic9Pl/TPXaiQAuRpKWijwb5y2nyGLptkaWzEsCpfyi+SPA5iN+TeRVv9ann6IEzC5kmM
+	 IHuIPep/521Iqks92U70p6RzV6GTubzbKUqe9Gx05pTPsIgKpX9fr1ESONLU7O6/P2CZD
+	 bwA4ynSu5OrxMUp8hPWxJfqziJx45TXvwa4NaozPRVfGCRK6FsHlYk6CGmy+wVZaOeIHN
+	 yt9ag1C+jgxN85+xDr4tD+qI1TGNioe8uL1TZfPp5lIoVluIrYJU/SeIqptlnyLyuzvug
+	 8vyxWJM0z4Y1EcFSwV9rIjOTVHNIzUdd0B1b1xeqZbGV3SWGZ3KgyoTCLYnODyGRrsQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798023179;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XKFHJPNlRFyt92NJWnIRPHwnA780JZ0IzhNTDS632lY=;
-	b=ZYw/Ig3MV5y6S5rA1PvTd983sKf+IBHjgK5hP5+QrRrdHWrh8LfFuzvZXrMnGSXPBjJB
-	 JyQxUDwZ4ha0s5MHjhI0sfVPudu5Mi9bUNs80dZd5yQPCfoR5vsNcxSpa4YPfYR/iLu8e
-	 tEXcwUuFKOk1c+uQgWCOxnpCB29qKeMGmz68ipmrNQHKtnc28nKCl/H/oPg8s1nsVsEYs
-	 YeTj/BKCp7Oy/PooBtevDmL1KH7MEB8h+YTXBVg9Wf6/QcrcaKpkyBmgYdHTqMxSTk46d
-	 JaNYV28UGgBz06aXEBEW/hkuZ8skwGJe6Vc6KDLp/cHd5G5lk5DNw0Z5325SLZ909hA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798023192;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=EyvgCYKAl5A6aKBCCGboSdEDME8HPHwuOS72KrqTT34=;
+	b=umw89hq9FjQsK7hFc5le+Yu6iIVpa4wcP36Ht2DyEDysMsvoQLDRIU5x8diI59nK56VU
+	 XrNgdLWsAa4eeANuIbl+MuS9lW588/5uV8ofIJ5m0MjMk/SVao2VnbC+hi1pInQHC9Wrc
+	 6aR1bRbcfUEZuz1yg/nB0W4BGqJb3pDiwfFnNQzIsHDyM0XkOcLLL8E/sDNMg6oFoUzOf
+	 kyw4EaI6BwwwehbuFdPx4iO/7WBWg0kLpE9SMM7p6JXNrsMF1bWZE1nZ9VsFDu7bTiv4n
+	 sYVn4PO+LmF7rC+BHUIRippb7dtXXSmbMZYP9uuQSdzzl2Rwhpm8UFBNTM5cucN3/0g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MBhR6G4e;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EhIz96WJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24552606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 10:52:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE2E2606A33A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 10:53:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE2E2606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MBhR6G4e
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798023178;
-	b=zRbsicqQ2AGCvIMalg+4R1zep9WlzSVB/eOuEAkQ4bhjX457AadKajTjXOxMHbZVhdyx
-	 TDmCKGWi8jC2lSNTcYm1mR2dRJhwJOs4b2h2jDPnuZw3LH6BfDZJRM7R4aYX2LaMuO/0b
-	 +cVLOqV5FO5A+yHohwYd1mjIJEGMg3VrwIu7MNNnnGfzVgUuLsJ86uOJ21E4BNeeH6UmF
-	 +l66dwfSJycNyl0f90LllLGcpb+6AQdWPZf5Tyc9xPme+mYIa6UM6HFEFb7Tl+OwqeblU
-	 EP8nINQSBu5+qmKLaWVSZbpftaI81XUBEYs1MKsX1qcQQIQfo8AVh1ZW3C4D3y3WtAg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798023178;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XKFHJPNlRFyt92NJWnIRPHwnA780JZ0IzhNTDS632lY=;
-	b=hhRj1Vq1rkjH1rA7HNGDymfLSTAXifa2Fcgq4MYcXDTJuQnIiZ6hKFQtd6falwId92EO
-	 oSK7uaz0TI4etfz96EJXQDpX+1W8Czfq0jNnvew4cEBBjAxPCIfB4JR0p8irMGbwbe2h7
-	 TfW6jvIdSwNqUBlgP7LDMpfInMHYDUR+ANlyzfovxakDzK3e63xHr3YxNk8ILpcsvPMya
-	 BKXbGmB4IKzODHDVppw26Qlf1EmgoNoCXFltH39B0EFQr9qttr2n+iGdIW216IBDkvhcy
-	 el+ZagapdInrK9N2b3rby4MT216iDOROn/JA3eY1t/n/hodv+Tll97rzS1Q4Dhp4nTA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3396D1F000DA;
-	Wed, 23 Dec 2026 10:52:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798023178;
-	bh=XKFHJPNlRFyt92NJWnIRPHwnA780JZ0IzhNTDS632lY=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=MBhR6G4egHNgeFvuTZ5aveu+eI2Q+kSRweDSSMKZVxlg1CFTb11aIOhi7uA0lDkXE
-	 WYM7IyU+VFvbal31obIC/zw0W7PBpZX80yG7PiU3gC26/BJBb3iyDELGrIlgVWbjiE
-	 9nSG6wn/CDLa/4qBtjID1nIcK/McwosiReJfXzo4MDk2M7/AWLzSLKLENAFZYML+8m
-	 wVacr1+Er47sPxdKrZlrMhbV5uM9uCEIY7fbtnyoBnIsS/Gl/BrW/Tl2fjQ7cHHBZ3
-	 m3u0RatOKRc6jzIfYDv8sOFy8eY5ndb42uL2/3y79Gx1iDn9mLzBKkunkRFtqHQiQd
-	 OkXGTHQDiMUdg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8937856F30;
-	Wed, 23 Dec 2026 10:52:57 +0000 (UTC)
-From: Rahul Kumar Rai via B4 Relay <devnull+learn.rahul.rai.gmail.com@kernel.org>
-Date: Wed, 23 Dec 2026 16:22:56 +0530
-Subject: [PATCH] drm/xe/pagefault: Wake a worker which is asleep for a new
- page fault
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EhIz96WJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798023192; x=1829559192;
+  h=date:from:to:cc:subject:message-id:references:
+   in-reply-to:mime-version;
+  bh=EyvgCYKAl5A6aKBCCGboSdEDME8HPHwuOS72KrqTT34=;
+  b=EhIz96WJxM8Rk+f3vEbsHWw2fNqEYY1cTpHl8/TYKWP+v5N4P6ODbz0c
+   ukgGNyVLobkywOoXXVD+X4+PhgTz/tQlZlCjiuy1Jniqg/Ci3xpL5Z/m2
+   Kv58rhDp3A7iMFgavJ65MwOBF7t084uDnOJ4s3fU2kguGyNqmWq8wepdB
+   EGgnOkhuzmRqMMpC/0rFbsBn93FdqYh79SQ5kd968IW9nSy0y7oTy2bux
+   lu7i8g8hUyP0cfOruwWIQTIagOvIBzP/jM05KPdtw1fm839YA1qID/FS0
+   /koMUE5VxpOz8wkFDbNeON1C6DPVbsKm+tEjUpEvOIZqOOn58oW93HLzU
+   Q==;
+X-CSE-ConnectionGUID: 70fjpoIqQaOzUED7rabfyg==
+X-CSE-MsgGUID: ea8HuSaKSF6VmiwyGJR/Rg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7158724"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="7158724"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 02:53:11 -0800
+X-CSE-ConnectionGUID: xDa2SUKyQlm8IW5f6dhTrg==
+X-CSE-MsgGUID: fTM1mjz7Tt69znqkz/t5Nw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="19355957"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+  by fmviesa005.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 02:53:11 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 23 Dec 2026 02:53:10 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Wed, 23 Dec 2026 02:53:10 -0800
+Received: from BL2PR02CU003.outbound.protection.outlook.com (52.101.52.37) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 23 Dec 2026 02:53:10 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ALPnd7leN8FQ7wk6munEwOrcS61BBhaTegAKIs88V96g+S0CnROddeGHawPfG/7x1sxQEyOysm2krKOyss65ameLnNnEnKVJ/z4CjYH/xtK5Qk0cR8WrIXniHuNoz7VRZjlhvG5wvc5CCgS4f52e1Z9ybZWjinVKvFjmnvgTdmB5FmvADhnw4Pj00Yoa0vOi7yo4yUgZ8gyW6ULRi33eH9IoCuJSkmgb+VEi96TDqCLqHPMHvZ5/Dm1XHw1yVmZouTw9/FTODlkVgahptd7qnzG8kotYcsyO7Dh/KnS1vOi6GDbgwQyiLhLck+y6lvHQ7P9Tdm2hSGmQLXp3hyy0kA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=EyvgCYKAl5A6aKBCCGboSdEDME8HPHwuOS72KrqTT34=;
+ b=SXWr3HaJoJx5Isz0KcXRAGRYXtfTJWT5z3nhsy1djwbP9fvV5/9lVV4yEwNRCnFrDaLy5ABXlfZk1mpZfXC8Odp07Da6Fgjkyx0nfbU861VhITpFIv8lUdWI3m1S2erH1BeFaBCxrmFbsKF9+Ihu42PHOvRaVKNVqHpsJZraBD8201KCzc3jHV0v0/RqDKxD+JQcOpGTGYbg57HO4S0rGaWj75A6Ls64wI6WyRkKgdWELxnpqXnVZEpz4MfLvdc6fkTzlwPaUwN9DPMkoYEbvVAj/LUr8bAZw71NgSStN4E8SKSf3QYjWuCO9YST4442q+VOpr+arjx55u8Z7P58yA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from DM4PR11MB6020.namprd11.prod.outlook.com (2603:10b6:8:61::19) by
+ DM4PR11MB8204.namprd11.prod.outlook.com (2603:10b6:8:17d::22) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.755.12; Wed, 23 Dec 2026 10:53:03 +0000
+Received: from DM4PR11MB6020.namprd11.prod.outlook.com
+ ([fe80::3058:1480:e4ac:5765]) by DM4PR11MB6020.namprd11.prod.outlook.com
+ ([fe80::3058:1480:e4ac:5765%6]) with mapi id 15.21.0755.012; Wed, 23 Dec 2026
+ 10:53:03 +0000
+Date: Wed, 23 Dec 2026 18:42:09 +0800
+From: Chen Yu <yu.c.chen@intel.com>
+To: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+CC: Tim Chen <tim.c.chen@linux.intel.com>, Peter Zijlstra
+	<peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, Juri Lelli
+	<juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt
+	<rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman
+	<mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak
+	<kprateek.nayak@amd.com>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] sched/cache: Fix incorrect accounting of throttled tasks
+ in llc_counts
+Message-ID: <ayulgSTJV67dmtoG@chenyu-dev>
+References: <20261221162510.429809-1-keisuke.nishimura@inria.fr>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221162510.429809-1-keisuke.nishimura@inria.fr>
+X-ClientProxiedBy: SI1PR02CA0020.apcprd02.prod.outlook.com
+ (2603:1096:4:1f4::9) To DM4PR11MB6020.namprd11.prod.outlook.com
+ (2603:10b6:8:61::19)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,245 +136,143 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-pagefault-wake-v1-1-c4412fc147e5@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMOw6DMBBF0a2gqWMJD3IKthKlGMyDDCCCbH4SY
- u84pDzFvQdFBEWkMjsoYNWo3zHBPjLyHxlbGK2TiXN+WubCTNKikWWYzSY9jBfH1rncgStK0RT
- Q6H4PX++/41J18PPvQud5AemA2zFyAAAA
-X-Change-ID: 20261223-pagefault-wake-ca5215505e2b
-To: Matthew Brost <matthew.brost@intel.com>, 
- =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- Rodrigo Vivi <rodrigo.vivi@intel.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, 
- Maciej Patelczyk <maciej.patelczyk@intel.com>
-Cc: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, matthew.auld@intel.com, 
- Rahul Kumar Rai <learn.rahul.rai@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798023176; l=8168;
- i=learn.rahul.rai@gmail.com; s=20260822; h=from:subject:message-id;
- bh=1uV3xRJZqw65QyqfMvGsYdPLhKL081jqTUOTGOMkdAo=;
- b=brh5ENDJDZoCjQrBkSLLUmtFmU/bgAZDB7/SsIIoD2Kpz32uVLa65TvTNSa0rVCnvIHQ0J0SQ
- UtSJD+lbgy2BgR05c24FZG2fssyAyHRWlkrTlL87MWdX2fPRD6yDNw/
-X-Developer-Key: i=learn.rahul.rai@gmail.com; a=ed25519;
- pk=FKMDyIZj21KmruJbeSaCjxqun1AusvFUl0dM21tRMF4=
-X-Endpoint-Received: by B4 Relay for learn.rahul.rai@gmail.com/20260822
- with auth_id=970
-X-Original-From: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
-Reply-To: learn.rahul.rai@gmail.com
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DM4PR11MB6020:EE_|DM4PR11MB8204:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6f4828bb-152c-4e7c-4263-08df60e2ead1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|7416014|22082099003|18002099003|10067099003|261022075727099003|261026140227099003|261021123027099003|261022105027099003|261021121427099003|261102123227099003|261028144727099003|261026121527099003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info: AAwsmgTOzppM5f57WmUpUNCCpOLn7GICkm8PWamsYp+KShBzifW3B2+OvZ6dq7Y3GJUaRR6oLlRGBM30XJTOPm7Ge3m2rjSVIb+OSFR4/ErNchOFani/79JKaSdL7YeJt9Fiv57XrMZzqIEAZsAY/8Xtm1JTtmEG7FwqcloqMdx0iKyWjUdO+3JJ5bHiWQgNqE2YplPEB4M6cuw2hRstZu3yAUIP5HIVV+AW3cr2pgTDvGx3l6gCVeqxAnNsMWqsLDbmAgWXMJQNF4Qava0tACSj6UYgEFcIGG317oGJtZPc3tMJE4g24MLE8WNIE+TewvHiWh0dwxOPpV1eGXUajxQb/ol+wYQ3K805FspgbTtM7DaaCC0P9v+YHcCRJHvAEQ68gUfNt9TcCiDUc6iXD1Zgv5YGcMo6ak6GX1z7agTZxL5FwCLSfMvjqEUI35ciJEW/SvffjESxbTfefeaGQtlIZ7opdkS7gIdGVjvzsuA5oUkbebexvY1peUiEO/0GRstaEMDF/ARvtbycVdkmH5S8tjw6ede+5lX0GrTyoLW1ttHCd3rgTZ+1WGs6LJGheViAf7W+otVCDBS3RNXIqwZXW8xFsZ28H6KZtlQMjU/3z0MY/qNnsmj7E298QCU8CGIJgVJKk0ZwK4Yn5VOlaHc/caM1UYtzPaJ1Q5M6dlw=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR11MB6020.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(7416014)(22082099003)(18002099003)(10067099003)(261022075727099003)(261026140227099003)(261021123027099003)(261022105027099003)(261021121427099003)(261102123227099003)(261028144727099003)(261026121527099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?l+cqv8jghvYRaeYZWYlWeIEf0MEJpI2ECRkLXzPDJrV8XHR1d2tQeAzxh/g8?=
+ =?us-ascii?Q?XIIEYI3U50GcpYESmSP2uFqQThBQbwAjwWlPyHs3lbfTluE+gVDhVp8byBHE?=
+ =?us-ascii?Q?RPLYc4WNa5eb14FvJPgQVTjIgPAJr7RN8YTRbQMm3DwqUy5bWJCJIGHMH75s?=
+ =?us-ascii?Q?gRsCgGC+2vmgE6ghi25DznTI+QbnV67eJbizZ156bLl7lYe1bA6Gyy3OV3bu?=
+ =?us-ascii?Q?5Z7OhgXlismrPu9oCZUB/TfIBVe9pFvscFpjesGIs+XFMefwijKNNSJyVl+k?=
+ =?us-ascii?Q?VVv13j45frrZG+mcvjltnK80EUgspKeaG0pw7dwzn3QDnk/Q9m6ozT+zWPn3?=
+ =?us-ascii?Q?iqhMJKZMIry67VHlajG4blWuXxBbeQ4Pkr4qxHWI7TK/UqamKcmA49iOP8F7?=
+ =?us-ascii?Q?kuIk7dVM8yoTuAUv0jrONbIUdryubxoWGOMY6NgwAM3ra8VJGPz8nM2uYKZq?=
+ =?us-ascii?Q?5HNPYZ4x16+9Z4U9pgKT7Y5QDXqnBRP3leEnWvLsDGYupH8Xb8MG9KlAHF6O?=
+ =?us-ascii?Q?EQOi9PY0aMfqDkQQVLihYOcN4PoWKiSlJlsl9aiRf2NeKjCdrIAXAg1LyULI?=
+ =?us-ascii?Q?M3T911euBXaZQhglnE/xalYfudDa/roLZW3r5vcswjI6vaS4O8lO/WCaQWgg?=
+ =?us-ascii?Q?xVWgXRCvUDsCXL7+ZSoRzQfoH/aQT4lUlUkqVz1TPfPIQgzURCIRrO/EKYIT?=
+ =?us-ascii?Q?fST/HRaN4nuWbks/SQoJ0YoidJ4ttq8hIWUQ8nwvyh43PyBVFVBxBsaxw5kK?=
+ =?us-ascii?Q?2ijT8bt7+AS7DR9uyzrP5lGSO0BYSRYs0lppHCzEqQCecZrCQIxmTgaiDMul?=
+ =?us-ascii?Q?GRgZcGUiwHBjtFb76PoIijYqymjOCwcimLFB0BmlnVnL8sQAORl9cCXqj8l/?=
+ =?us-ascii?Q?+L9hizEVOh9qJAPTiSlPIUEnavew8Qb4U/QAoVLsE/agwwD8nA5G6S+ypxkj?=
+ =?us-ascii?Q?cCHvcKWrbvqQJFoJqhI1NtTg+rVoRdh8yWym0W6unfFaA+Kcd5qL7NuAglW+?=
+ =?us-ascii?Q?ymEVXTEwBLTnuO7KmKK+dTeTNroIrBYatfMzfCHnxCNVHczkBK03entuetnf?=
+ =?us-ascii?Q?CLu0VxtF+Th+65gIaE4CR26fQjunl5oQQog3/5Zxb6ZLS/tXBxD8PLaLZsiu?=
+ =?us-ascii?Q?Rsm8v+S6etAGMyAAfGHG1o3O//5Gx1bTMUHN1Kntm9GTdObtgruhu9vLml4V?=
+ =?us-ascii?Q?1ygiJeIbhQ7a/G35mkhyQVtRd6hP7j6SEKabk9I/PpnDvQtQAi4Uq53gEGq7?=
+ =?us-ascii?Q?uHZc8fUSfPVeRcqMKM8thF8v2a0qjC0Misb1a2dLcj/P1TT6AfEU7lyEDU8h?=
+ =?us-ascii?Q?fQtpcgD7HEI0o58DYOzkYYA2vvPX9yNMaaCIOWnplb5ICQ6BGLrr7n8CIdil?=
+ =?us-ascii?Q?qsb4VZltH62k6XsMjroqPpGHsrRYSC3uoQSso5lEzY3GpaEjNiv1MCfaQjZr?=
+ =?us-ascii?Q?PDin5PXERjAzTEYe2XPkCLCWHbzmFjeIl7X+rRBQftewng99uQSgirck7prQ?=
+ =?us-ascii?Q?eD6A+xJ1b70E5HwXnnziy/nLq9Lyv0gh+76U8tkMZCy3ylIO8q0/Vdza2KmI?=
+ =?us-ascii?Q?q2g/aWLTEkast+j6lfxMRDwe8WZ4FaS5Me/sGXiKx7hVaXo+ylFcDS3QeXs+?=
+ =?us-ascii?Q?f0jT04I/FPcFWbROiyeODmNXYWa4fzHZopXXHt93QcMZN56LLDszOiqmggip?=
+ =?us-ascii?Q?FuJqtLKMzmDMr9IrLUwSq97w5s2+p3yGU4ed8iapeOTGv1aXLAO99LfZwr7R?=
+ =?us-ascii?Q?BSXTlx84uQ=3D=3D?=
+X-Exchange-RoutingPolicyChecked: QcXAu22PJ0ezNX75ixN3VBVp9hSuoQ4BfxBwjuWVFhaa1OAAxJImCIlN6ppCuPnGZcSgEoiXvfvDM8Kxei5MjoZo5IBg4pdUNOTyTCdanZO3/5/XOs0jLnapULS9zbQvgjsJJGwi3vhckU3arT9qm5OJiDJ/qlfjOW1k5odwO297M8+xGL+sfcXtULz9lqjC+4MoIsZkZnenCBCkRVOjCyxOFOav7wQotCoF8+PWGTEZELvdj9ZXvRdSfTd74NvI9UqrEoB83ZrxOMcBmy/7W+t7OWiCBs6urmp4z/KQvwAgJCEZsj0nfL7houwpZDLQUGt7jVvnac2Otzk5xAQKQw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6f4828bb-152c-4e7c-4263-08df60e2ead1
+X-MS-Exchange-CrossTenant-AuthSource: DM4PR11MB6020.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 10:53:03.0460
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: vy1NycGYPsbTYR7RO9PYU0LHmbfTnSePkUjJ7fKqv5nT1SNs4Wamoa8xbmLfYnY7jGvIpbV5s5sGKWpsM88BKA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR11MB8204
+X-OriginatorOrg: intel.com
 
-From: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+On Mon, Dec 21, 2026 at 05:25:11PM +0100, Keisuke Nishimura wrote:
+> When throttling is activated, a fair task in a runqueue may be
+> !p->se.on_rq.  In the cache-aware scheduling, llc_counts tracks the
+> number of tasks preferable on the LLC. When updating llc_counts,
+> account_mm_sched() does not check p->se.on_rq, so llc_counts is updated
+> wrongly when all of the following happen:
+> 1. On CPU0, current (p) runs out of its bandwidth and is dequeued by
+>    throttle_cfs_rq_work(), but is not switched out yet.
+> 2. Before p is switched out, the period timer on CPU1 calls
+>    update_curr() for p.
+> 3. At that point, p's preferred LLC has changed.
+> 
+> Consider the following situation where LLC A has two LLC-preferable
+> tasks (p and the other):
+> 
+>   CPU0 (current = p)          CPU1                         llc_counts
+>                                                            [A]  [B]
+>                                                             2    0
+>   throttle_cfs_rq_work()
+>     dequeue_task_fair()
+>       ...
+>       account_llc_dequeue()                                 1    0
+>     resched_curr()
+> 
+>   /* p->on_rq == TASK_ON_RQ_QUEUED, !p->se.on_rq */
+> 
+>                               distribute_cfs_runtime()
+>                                 update_curr()
+>                                   ...
+>                                   account_mm_sched()
+>                                     account_llc_dequeue()   0    0*
+>                                     p->preferred_llc = B
+>                                     account_llc_enqueue()   0    1*
+> 
+>   unthrottle_cfs_rq()
+>     ...
+>     enqueue_task_fair()
+>       ...
+>       account_llc_enqueue()                                 0    2
+> 
+> The updates with * should not occur. The resulting counts are (0, 2)
+> instead of (1, 1).
+> 
+> Check p->se.on_rq before updating llc_counts in account_mm_sched().
+> 
+> This issue was found through random testing. I used coding agents to
+> help write this patch.
+> 
+> Fixes: 46afe3af7ead ("sched/cache: Track LLC-preferred tasks per runqueue")
+> Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
 
-All page fault workers pull from a single queue, so that a fault does
-not have to wait for an unrelated one. The wakeup, however, is addressed
-to a single worker: xe_pagefault_handler() queues the work item of worker
-current_pf_work++ % num_pf_work, whatever that worker is doing.
+Ah, this is a window that we missed,
 
-A work item never runs on two threads at once. If the chosen worker is
-servicing a fault, queue_work() only marks its work item as pending, and
-it runs again once that fault is done. If the other workers have found
-the queue empty and returned, nobody else looks at the queue, and the new
-fault waits for the unrelated one although there is a worker which could
-service it:
+Reviewed-by: Chen Yu <yu.c.chen@intel.com>
 
-  IRQ                    worker 0           worker 1
-  fault A, wake 0
-                         service A
-  fault B, wake 1
-                         .                  service B
-                         .                  queue empty, return
-  fault C, wake 0
-                         .                  (asleep)
-                         A done
-                         service C
+As we have received several cache-aware-scheduling fix patches recently, would
+you mind if we folded your patch into a larger fix series so that it is easier
+for the maintainer to review?
 
-With the default of two workers this happens to every other fault which
-arrives while one worker is busy and the other one is asleep. Servicing a
-fault can take long, when a large BO is migrated or a userptr is repinned
-for example, and the queue is shared by all VMs of the device, so C may
-well belong to another process than A.
+thanks,
+Chenyu
 
-Faults which were chained but do not match the range which has been
-serviced are affected as well. They are put back into the queue without
-waking anybody, so the worker which puts them back services all of them,
-one after the other.
-
-Keep track of which workers are going to look at the queue again. Wake
-one which is not for a new fault, and let a worker which takes a fault
-and leaves others behind wake another one. If every worker is awake, no
-wakeup is needed, since each of them looks at the queue before it
-returns.
-
-The state can be seen in debugfs: for as long as A takes, pagefault_info
-shows a queued fault and a worker whose cache is invalid. In the second
-case parallel_pagefault_count does not go up, no matter how many workers
-there are.
-
-The problem was found by checking a TLA+ model of the wakeup logic with
-the TLC model checker. It was reproduced without a GPU by running
-xe_pagefault.c on the workqueues of a User Mode Linux kernel, with the
-functions which service a fault replaced by a sleep. With fault A held
-for three seconds, C is not serviced during that time while worker 1 is
-asleep. With this change C is serviced right away. It has not been tested
-on hardware.
-
-The model, the test, this change and this message were written with the
-help of an AI coding assistant (Claude Code, Anthropic).
-
-Fixes: 6c1004142270 ("drm/xe: Use a single page-fault queue with multiple workers")
-Signed-off-by: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
----
- drivers/gpu/drm/xe/xe_device_types.h    |  2 --
- drivers/gpu/drm/xe/xe_pagefault.c       | 53 +++++++++++++++++++++------------
- drivers/gpu/drm/xe/xe_pagefault_types.h |  7 +++++
- 3 files changed, 41 insertions(+), 21 deletions(-)
-
-diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe_device_types.h
-index 8c82dfc893a3..79a03f968a1f 100644
---- a/drivers/gpu/drm/xe/xe_device_types.h
-+++ b/drivers/gpu/drm/xe/xe_device_types.h
-@@ -336,8 +336,6 @@ struct xe_device {
- 		struct xarray asid_to_vm;
- 		/** @usm.next_asid: next ASID, used to cyclical alloc asids */
- 		u32 next_asid;
--		/** @usm.current_pf_work: current page fault work item */
--		u32 current_pf_work;
- 		/** @usm.lock: protects UM state */
- 		struct rw_semaphore lock;
- 		/** @usm.pagefault_wq: page fault work queue, unbound, high priority */
-diff --git a/drivers/gpu/drm/xe/xe_pagefault.c b/drivers/gpu/drm/xe/xe_pagefault.c
-index 162903db99cd..cb82fbc1633d 100644
---- a/drivers/gpu/drm/xe/xe_pagefault.c
-+++ b/drivers/gpu/drm/xe/xe_pagefault.c
-@@ -505,6 +505,29 @@ static bool xe_pagefault_queue_empty(struct xe_pagefault_queue *pf_queue)
- 	return pf_queue->head == pf_queue->tail;
- }
- 
-+/*
-+ * Workers share the queue, but a wakeup is addressed to a single worker, and
-+ * queueing the work of a worker which is servicing a fault does not run it
-+ * until that fault is done. So wake a worker which is asleep. If there is none,
-+ * every worker is going to look at the queue again and no wakeup is needed.
-+ */
-+static void xe_pagefault_wake_worker(struct xe_device *xe)
-+{
-+	struct xe_pagefault_work *pf_work = xe->usm.pf_workers;
-+	int i;
-+
-+	lockdep_assert_held(&xe->usm.pf_queue.lock);
-+
-+	for (i = 0; i < xe->info.num_pf_work; ++i, ++pf_work) {
-+		if (pf_work->awake)
-+			continue;
-+
-+		pf_work->awake = true;
-+		queue_work(xe->usm.pagefault_wq, &pf_work->work);
-+		break;
-+	}
-+}
-+
- static bool xe_pagefault_queue_pop(struct xe_pagefault_queue *pf_queue,
- 				   struct xe_pagefault **pf, int id)
- {
-@@ -517,9 +540,13 @@ static bool xe_pagefault_queue_pop(struct xe_pagefault_queue *pf_queue,
- 
- 	guard(spinlock_irq)(&pf_queue->lock);
- 
-+	pf_work = xe->usm.pf_workers + id;
-+
- 	for (*pf = NULL; !*pf;) {
--		if (xe_pagefault_queue_empty(pf_queue))
-+		if (xe_pagefault_queue_empty(pf_queue)) {
-+			pf_work->awake = false;
- 			return false;
-+		}
- 
- 		lpf = xe_pagefault_queue_tail_fault(pf_queue);
- 		xe_pagefault_queue_advance(pf_queue);
-@@ -540,7 +567,6 @@ static bool xe_pagefault_queue_pop(struct xe_pagefault_queue *pf_queue,
- 	 * false, the mismatched fault is requeued after the initial fault is
- 	 * acknowledged.
- 	 */
--	pf_work = xe->usm.pf_workers + id;
- 	if (FIELD_GET(XE_PAGEFAULT_REQUEUE_MASK,
- 		      lpf->consumer.fault_type_level))
- 		align = SZ_4K;
-@@ -578,8 +604,11 @@ static bool xe_pagefault_queue_pop(struct xe_pagefault_queue *pf_queue,
- 			continue;
- 		}
- 
--		if (!xe_pagefault_try_chain(pf_queue, lpf))
-+		if (!xe_pagefault_try_chain(pf_queue, lpf)) {
-+			/* More to do than this worker can service at once */
-+			xe_pagefault_wake_worker(xe);
- 			break;
-+		}
- 
- 		xe_pagefault_queue_advance(pf_queue);
- 	}
-@@ -926,23 +955,12 @@ void xe_pagefault_reset(struct xe_device *xe, struct xe_gt *gt)
- 	xe_pagefault_queue_reset(xe, gt, &xe->usm.pf_queue);
- }
- 
--/*
-- * This function can race with multiple page fault producers, but worst case we
-- * stick a page fault on the same queue for consumption.
-- */
--static int xe_pagefault_work_index(struct xe_device *xe)
--{
--	lockdep_assert_held(&xe->usm.pf_queue.lock);
--
--	return xe->usm.current_pf_work++ % xe->info.num_pf_work;
--}
--
- /**
-  * xe_pagefault_handler() - Page fault handler
-  * @xe: xe device instance
-  * @pf: Page fault
-  *
-- * Sink the page fault to a queue (i.e., a memory buffer) and queue a worker to
-+ * Sink the page fault to a queue (i.e., a memory buffer) and wake a worker to
-  * service it. Safe to be called from IRQ or process context. Reclaim safe.
-  *
-  * Return: 0 on success, errno on failure
-@@ -969,10 +987,7 @@ int xe_pagefault_handler(struct xe_device *xe, struct xe_pagefault *pf)
- 			xe_pagefault_queue_advance(pf_queue);
- 		}
- 	} else {
--		int work_index = xe_pagefault_work_index(xe);
--
--		queue_work(xe->usm.pagefault_wq,
--			   &xe->usm.pf_workers[work_index].work);
-+		xe_pagefault_wake_worker(xe);
- 	}
- 
- 	return 0;
-diff --git a/drivers/gpu/drm/xe/xe_pagefault_types.h b/drivers/gpu/drm/xe/xe_pagefault_types.h
-index cebc9d8f6c13..c34df7f09c7e 100644
---- a/drivers/gpu/drm/xe/xe_pagefault_types.h
-+++ b/drivers/gpu/drm/xe/xe_pagefault_types.h
-@@ -289,6 +289,13 @@ struct xe_pagefault_work {
- 	struct xe_device *xe;
- 	/** @id: Identifier for this work item */
- 	int id;
-+	/**
-+	 * @awake: Worker has been woken and has not found the queue empty since,
-+	 * so it is going to look at the queue again.
-+	 *
-+	 * Protected by the page fault queue lock.
-+	 */
-+	bool awake;
- 	/**
- 	 * @cache: Page fault cache for the currently processed fault
- 	 *
-
----
-base-commit: 98209c0af1b6728dbf0f9092b0c970016ad9faaf
-change-id: 20261223-pagefault-wake-ca5215505e2b
-
-Best regards,
---  
-Rahul Kumar Rai <learn.rahul.rai@gmail.com>
-
-
+> ---
+>  kernel/sched/fair.c | 8 ++++++--
+>  1 file changed, 6 insertions(+), 2 deletions(-)
+> 
+> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+> index ea90e0c3d0ce..38b84437b350 100644
+> --- a/kernel/sched/fair.c
+> +++ b/kernel/sched/fair.c
+> @@ -1929,8 +1929,12 @@ void account_mm_sched(struct rq *rq, struct task_struct *p, s64 delta_exec)
+>  
+>  	mm_sched_llc = get_pref_llc(p, grp);
+>  
+> -	/* task not on rq accounted later in account_entity_enqueue() */
+> -	if (task_running_on_cpu(rq->cpu, p) &&
+> +	/*
+> +	 * Task not on rq accounted later in account_entity_enqueue().
+> +	 * Check p->se.on_rq too, since throttling can clear it while
+> +	 * p->on_rq remains set.
+> +	 */
+> +	if (task_running_on_cpu(rq->cpu, p) && p->se.on_rq &&
+>  	    READ_ONCE(p->preferred_llc) != mm_sched_llc) {
+>  		account_llc_dequeue(rq, p);
+>  		WRITE_ONCE(p->preferred_llc, mm_sched_llc);
+> -- 
+> 2.34.1
+> 
