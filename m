@@ -1,100 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.180
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798001564;
-	b=5C2RI36j4RNfnCJaF4VJ/bub8/E60l2tafp3LE2gvFD8KZRgUjUxluxLsY45NHiLYCCB
-	 hwZkQ2zxW7imAoId+B6cTGtvmMdy7kc/aEYIhfcVEaobBSEkceIfCmQaXUNSregNCBycl
-	 olGy6svtrJv3gwYuum6AMIlIOa5GKqRDFxElwxJJoPDedgHeZqqZNQ/Ai/zgA7NhmtbCG
-	 A6vcQGrWXuW6id1mD+qxM9rLWZpFKUxuF/u8Zt6EHv1xhGA5zcU1VJ4WuSo1pov6rKLE7
-	 6AUU7ZXIxxtlnCHaxvsEHm7eGjASThIgo7Nroy16UCFAJec2FgtQXTTZPxeGZsTkc/Q==
+	t=1798001720;
+	b=GNfwuHZfy4nKsvJK3sze9YduazlIRKd1jpU7U4MYYLX4tMsuOyihURYMqgY6fHBMWJpN
+	 R3SbaziNjHFgPmSdJZpEH5s9c04uBggrddg8RM0Sx1u3bavbuuriJ3rAVj1D8rSSj0fBo
+	 m4GLlrRex52t1HNWOz0OPoiLVwR+0uj0jg4pDxjzid+RZ+AGoB4Z+SPdF0UyHbbIlP275
+	 gyIPnGuI1t9FymO4YIH6l53uoRCWBeUc6gO7e9THlYNhEcBqvmJfauzd0x0hHKCLMdQ5Y
+	 QqxW4QjM848QdYU3RhN83dd0beh/UFrjcV38dI13H7kcnrNQ3MQCGSNa3dsxEwv4GVQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798001564;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=w0xCOyVZzZVuz9BuMWrrvfpw6MS/Wh5VnOwkM/1VvNM=;
-	b=nVRijvw4LkYmkVv1I4a3k9nsNMLoTWSiDe+QGYtYVRAklxA6NT5kJUHZjY4evagSl+Fw
-	 gmTSADrAburgC+IazlYylbopxzMuKIxkdA5of86aPFNJ5wU0TOC2Rix5OtSjuPzx4pqPw
-	 3XPTnqnyJlezhGJZN4U8bhdHu7/fGRzfblJEPUrqMoI0qqfXq4vaq5yiJEq+wLHenh4gH
-	 ScPKqtyasVdNuiML4jkXL/uij3yeh+BCzfDv1tI+uERml7jVcL3zGSG0CjMKtaqhQHKoO
-	 fjFMTL9Fm61arpemuUU9C9c8DlbuTBhRAwqUvr/55aKp0I/z8P6deClXvIhrZdYa/Zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798001720;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=JWHLgDgdQXUAE5g5gGzoTvrDaI5wuCq78nB/6s02570=;
+	b=A+ZiTtZNvdAfZvxmv2yBgYzd835PK9+D2D5aSSksn1pDkggVr2/cepk1DMoq9H+kMO9K
+	 h6G2SXRHxNspa+Hz0dkkwcFIZjixIOAddMJitjy4nV0D2bvnY1e6NdcNjjsfJ6O4t7qzm
+	 7vEEF+Anm+GCSf9dLVhpaX0VwSjdkZLfi5ETcdeA9ALklphJAHKmpAu2ThmHZli+09WF+
+	 gCVwrMNbG6KhEWZeZFXDZMTBfI21ceMfHt0numicAseuRARH+yzhpNdWSlom82AxBjmgM
+	 auRRel2kB3tyltN8X8Jp2MYreYU4JoBrLWKDpkrIRtcuM7sGyO4S3a9MisNoyRy/43w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m1hwK2ip;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.180
-Received: from mail-lj1-f180.google.com (mail-lj1-f180.google.com [209.85.208.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l0tyCbEk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35278606A31A;
+	Wed, 23 Dec 2026 04:55:20 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l0tyCbEk
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798001720;
+	b=PU1F2R1uLf0ne09ZqXa3C7q6C+Mg54x6UdkF2VWSWNjynX5c9bx1uf0sHF8NVDrRvCbS
+	 HQkDclZXuu4jV8iH+Hg2sXBqGF3y2plNmIb37+5c/P63JnqxanaxJhdQtwYcpKFytGHJ2
+	 leA2JlrbYmfGc1fd0pH6kzYkdLTZipPMA5hAYO3dWh0HqzBHbKVqez3l0SFdyhOfJQ2lN
+	 NpbpTXj2iLl3/u9PRzP/b4jGVG/JAqjSC1Xl4cxmxxE7pikkg/eIu6gThTPLVai2rfX9T
+	 u2poZbmV0TdmxD44xNmqa+K3BNu/NUMVgGjfsvjWt5buKn2lg7yZxDpu+HePcLCS18Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798001720;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=JWHLgDgdQXUAE5g5gGzoTvrDaI5wuCq78nB/6s02570=;
+	b=bB5sD2PA97kSM1aIh3r360Q3scekwU6MLZHGIWuL3FeQuRLK+rtfw6Rsc/0JguyCyNoc
+	 e4cC4sIZiAYmBcDc8pfbnEcwmLUCA9nLqt1HrzPJaIKgs/foVQDc+ACx7bB3dtVcPMUIz
+	 BUd9xah5/5Q22MBCFbwPAHQK2OW+vwGG0XAcnF05VLeCvm3pfi+KeaTyhmwEJdQvdRJ6l
+	 SCfnPTrYQ4ToSq4XbINIOQCv3MLPdhyDQ3tn54kLrL5CveQchLlCayP2gCdtJKii49tOu
+	 AyUneJAAJloRnajdQGFVBOAc+cvwXR4DC9floRfivxqmND6z/+VjxruecC9xOfB56qw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D8B3606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 04:52:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D8B3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m1hwK2ip
-Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3c29300ebadso9869501fa.3
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 20:52:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798001562; cv=none;
-        d=google.com; s=arc-20260327;
-        b=PUAqezw1T1Lrkdh6VmHHCUK48elJpY9WVQY+SasiOZcmG3NPa/coJm6bPeaShKVeui
-         Rnk5U9PiJhIWKND/oXFJWEQMFOdRYV0PBo07eum46j1dsbC9gd9yc/2w4bcXtLKrHeoI
-         7PXX9vBkcjC7RieKerWYaYcyG+yULAn3BSk/OagWq2W3cFak0YHnoJOHL1acJBoJKRsN
-         oimAjCqLHZfu7s49iNgjNZN0uoOpWGzJb38AhnNvj5XM73SSTs0f6Gfkubj8rbomu4jo
-         I17Gu10yscqZjKuDjhv93kxYYEa8J88ofYyefCB5ehZ3ZOtSapKv00LHlwDw+SP2mQ4B
-         B+Ag==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=w0xCOyVZzZVuz9BuMWrrvfpw6MS/Wh5VnOwkM/1VvNM=;
-        fh=BK5Jm4yAyG7aB00Ov0sR2K+R8WE1gootHRrQCSpiIG8=;
-        b=fFogYg9PufW2AoL+7izszW4T8F4W1Dqg+GyPSsP9qoRTWq+5kQ7P2VptEiMEalJqFQ
-         UFmy2QP3MMZXrbVd/vNFzFux9t265kKC/gZpfrkhdErzGqRijtnH3tfq0iXBDa/cEm/5
-         ToiH6BzDpuX6dey5FTe+DFx4AR0sOqXOAZqYn0ufoZBC1S/WlV4j/Worqinj4r+2vMtS
-         hVOMUME0ESd0srrVkx6YoPiwoVNMVvczf0K6PxZ7hiHKdIjDG5/oe26W575JwldqXkQ/
-         ZQXOyjwU1rTEAPhqybFMNEnLOLXzObbAUQlTC0gdiFEyOHh75zY4JCUFikO1gh5AqvHd
-         S61g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798001562; x=1798606362; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=w0xCOyVZzZVuz9BuMWrrvfpw6MS/Wh5VnOwkM/1VvNM=;
-        b=m1hwK2ipoXHRZcbVgcgRJljkNxBKzrRfZij9+cStYPPX55QdEa46gie3/hfZmqnn1Q
-         W9KLE8YGitqOxrXpxBYJPma8RV5ZfFPSdRdPexKBk3cYDitopFbdvg3jxLMM5QFU2HHm
-         5jFQoKtmFl95P9/HEporFy46hNoMnUvcMOQzlTVmCblzwE6MzvhmPpqBoxMiU9Pnd+L0
-         jQehWCx/yO+N1FUn0JQWsTIZFJSmVjc3tlHm3Gwi4dd/o5IYxC5nrXGrdwFhIA0788J2
-         9hTcr5LzyH4rMeLeWOm4z6z2DBuUOI/KxoPi1dISYCqxvw/Po+95jbjeK0s4U9d7MVzU
-         oA2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798001562; x=1798606362;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=w0xCOyVZzZVuz9BuMWrrvfpw6MS/Wh5VnOwkM/1VvNM=;
-        b=Xm0NmFQWpV4Z+O6NHADtLUWoun3oPbWiqtVCwBF++e5U28odTW67sLv70tF725e/cK
-         YgZNxzrgLpqekVONQv9ce1ZQ0RlhXz+qe+RE3f+WjIIA581bvyzfrDlx/KJ66+Fki/qm
-         FTyr3y+2DyvlDrfk3kC5xDLDCqv6FLVi/GIl7ZaAwvuZHGvFI0RRUbTvKYfMCoPJagfZ
-         zZv1nK91ruWBhNZkCryVdORThhd6n7SblaT9bgbDnW3HKLJiGCGoBgUFsNKoQ3+fBBs8
-         RtzPlGVDxaQmHK2HkvAJ9wW+1RP0LfvH2muVmwUIlfY3OBi7xTWKyP48m7CwTKkzYSD0
-         aU9Q==
-X-Gm-Message-State: AB4q+uGBvrHpia/vu92xV2S9BIZ+igMuUonFzjnOWqhycPLDRDtFtAUw
-	mGoCtiNjhO4kpV4esVtgSOAme8e8tknSgXJyQnzNQcIS1Yv3QUB51i3zKB/UrDPxqhp/kRNb2VT
-	8XWQrWK5UCvMMDjNl6t7wRQcAblcHystXtAS6
-X-Gm-Gg: AZFdTZdvSqqKCzAd5lrzBghr0OJiAGKKdf8331ERBtTgDHmhOlmgXVtwjJOvKFEnT7h
-	mwYh/rQ4LfU56Fvat9oY6SC84FhqnD+tZMvsrwJFUJLgPY25ezUib8Gd/0ZFefQJz7+DOb5sKfb
-	n2bUZAeigDgYfKmit1Y6HZLHC3pDLgPkaeEMiKvZq6SoE0YodHbTe4Ad/vOC8CtxGwPrhzsz5rl
-	GHGDnXI/mu+T1iikREQXpOgiGYVZtZITYlTsB2M14UHvhIO6J9dVFMoz0mTk4dhvPs/D9GxX6U9
-	DvQcurRI2bOFQF3E2cq/1diNQLPZ84VD9Vyr0vhZkVmiLMiA1ikFJ5BYGIMKUEVTmrNm1vc50zk
-	6meQhwdbLEd/7FMH8ryXhVdDQ8V9o0MQJ8xxkHrI0ZsN3XbaprfpqOziomx2w8bi0qCYVGd1l1U
-	JchGrrSgZ+6m4s2qygDTYyASoTPPhJZM6I30LbrRFLXWpZ85aT
-X-Received: by 2002:a05:651c:3135:b0:3aa:e460:a1e with SMTP id
- 38308e7fff4ca-3c3f0717165mr1137871fa.8.1798001562120; Tue, 22 Dec 2026
- 20:52:42 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 350731F000D9;
+	Wed, 23 Dec 2026 04:55:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798001720;
+	bh=JWHLgDgdQXUAE5g5gGzoTvrDaI5wuCq78nB/6s02570=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=l0tyCbEkyQa6j06PLMYL2tenuxuXvH6SRNjRJBd1OEro3p06Lv22tJP95BXrvnC3I
+	 4lurqF96LQXyVeMZ0k1jlp5akExcuqvmQS1DJW9U82+STG5AJl8f+D4z43e/xtYVqE
+	 UJdTijt0JnizGNumIFx8Dd7j3xk/cQJz/37K0eY3IE2aMidWqGxHIaQtU7zNK9Av+1
+	 +H06gZb9/RzW6zRkO/lmlyVn7/egWS23FyskE47Jl86/aY8S02RE88IwksyAh3JTT/
+	 /GCyjLYaOE0g51DFZ2IUD3wBtP2rsNF/xT/M5Y4qKllXKa2v9YB8tpfnHkLBVKI4K1
+	 wtiE+YWNugMFw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8A34156DD6;
+	Wed, 23 Dec 2026 04:55:18 +0000 (UTC)
+From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
+Date: Wed, 23 Dec 2026 13:55:19 +0900
+Subject: [PATCH] xfs: skip the left rmap neighbor search when there is none
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,118 +82,343 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261020001124.974063-1-xiyou.wangcong@gmail.com> <20261217051515.828f66-kees@kernel.org>
-In-Reply-To: <20261217051515.828f66-kees@kernel.org>
-From: Cong Wang <xiyou.wangcong@gmail.com>
-Date: Tue, 22 Dec 2026 20:52:30 -0800
-X-Gm-Features: Aa3M54p5uNVzgVYhujv9c_Jk0S4rmuP9eilylueRZfsqf7rfJRptohggre2oLNM
-Message-ID: <CAM_iQpW6yNVnAmbi-fqbzu-op8tRStcm3K=oUzk5H-2nYCkxkQ@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/9] seccomp: report the result of continued system calls
-To: Kees Cook <kees@kernel.org>
-Cc: linux-kernel@vger.kernel.org, Andy Lutomirski <luto@amacapital.net>, 
-	Will Drewry <wad@chromium.org>, Christian Brauner <brauner@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261223-xfs-rmap-noleft-v1-1-deab5ce6313f@samsung.com>
+X-B4-Tracking: v=1; b=H4sIADZUK2sC/x3MQQqAIBBA0avErBuwkSK6SrSQHGugVDQiCO+et
+ HyL/1/InIQzTM0LiW/JEnxF1zaw7sZvjGKrgRQNHZHGx2VMp4now8HuQj06a7Qlq3oFtYqJnTz
+ /cV5K+QBM+P9BYQAAAA==
+To: Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org
+Cc: "Darrick J. Wong" <djwong@kernel.org>, Dave Chinner <dgc@kernel.org>, 
+ Christoph Hellwig <hch@lst.de>, Eric Sandeen <sandeen@redhat.com>, 
+ Jianyun Gao <jianyungao89@gmail.com>, linux-kernel@vger.kernel.org, 
+ pdaejun@gmail.com, Daejun Park <daejun7.park@samsung.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798001718; l=11909;
+ i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
+ bh=xjZgGBAxNrhl8f1mOFEDRhuqreLw2Ohl/dsV9Zz8iEc=;
+ b=l+fvm6iQ9rQQTAZxaVdbArPK/A0Dq7Ieub8wXfy2W2KDtJSDS0D6xWCvEJlSxqkiaiklboH7G
+ X1t8ZExVd+2C0QO1fN0PvLXvfEdJgqjEJGVgSVF5Ercfiu+iFBSW08w
+X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
+ pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
+X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
+ auth_id=1122
+X-Original-From: Daejun Park <daejun7.park@samsung.com>
+Reply-To: daejun7.park@samsung.com
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 16, 2026 at 9:15=E2=80=AFPM Kees Cook <kees@kernel.org> wrote:
->
-> On Mon, Oct 19, 2026 at 05:11:15PM -0700, Cong Wang wrote:
-> > A seccomp user notification supervisor that continues a fork never
-> > learns whether it succeeded or which task it created, so it cannot trac=
-k
-> > the tasks below it. Today the only way is ptrace fork events, which tak=
-e
-> > the one tracer slot from every task, may be forbidden by Yama or an LSM=
-,
-> > report nothing for a failed fork, interfere with signals and waitpid(),
-> > and cost several stops per fork.
->
-> Sorry for the slow reply! I think the problem is real, and I like the
-> shape of RESULT: it's opt-in per reply, it keeps struct seccomp_notif
-> the same size, and allocating the record at SEND means the syscall
-> itself never has to. The tests and documentation are thorough too.
+From: Daejun Park <daejun7.park@samsung.com>
 
-Thanks for taking a look.
+Cloning a fragmented file spends a quarter of its CPU time searching the
+rmapbt for a left neighbor to merge with. The extent map already shows
+whether there is one.
 
->
-> The series doesn't apply to v7.4-rc2: patch 5 conflicts with commit
-> f7952251ecc37 ("seccomp: allow restarting interrupted unreceived
-> notifications"), which changed the same wait loop. There are also two
-> fixes coming for the RECV rollback that this series touches[1]. Please
-> base the next version on v7.5-rc2, which I'm hoping will have both.
+When filling a hole, skip the search if there is none. Do this only for
+files created with the current in-core inode. For an inode read from
+disk, repair may have zapped the data fork and left its rmap records
+behind.
 
-Sure, will do.
+Median FICLONE time in ms. The source has 1000 written 4KiB extents with
+holes between them. 32 vCPU guest, memory-backed null_blk:
 
->
-> >   - SECCOMP_USER_NOTIF_FLAG_HOLD, given with RESULT, reports the result
-> >     as a notification the supervisor must answer, and the task waits
-> >     until it does. For a fork, the new task does not run until then
-> >     either, so the supervisor can act on it before its first
-> >     instruction.
->
-> This is the part I'm least comfortable with. Holding the parent before
-> wake_up_new_task() leaves the child in TASK_NEW, which the freezer cannot
-> freeze. The supervisor is an ordinary process, so if it gets frozen
-> first, nobody answers, and suspend fails for as long as the fork is held.
-> Any unprivileged user who can run a supervisor can do that.
+                                       before    after
+  1 clone                                9.24     7.02
+  1 clone, 1000 others exist            19.54    14.85
+  100 clones at once                   599.30   468.63
+  1 clone into a file read from disk     9.51     9.44
 
-Good catch!
+Signed-off-by: Daejun Park <daejun7.park@samsung.com>
+---
+I looked at this because VMs and sandboxes are often started from clones
+of one image, many at the same time.
 
->
-> Could the child be held instead, at its first return to user space,
-> with task work queued on the child and a killable, freezable wait? That
-> keeps the guarantee you want (the child executes nothing in user space
-> before the answer) without leaving it in TASK_NEW, and the parent
-> wouldn't need to wait inside kernel_clone() at all.
+Delalloc conversion still does the search.
 
-Yes, I think so. A child in TASK_NEW cannot be frozen, and a supervisor
-that never answers would block suspend too.
+Tested with the fstests groups clone, rmap, fsr, swapext and fiexchange,
+with and without XFS_DEBUG, and shutdown, recoveryloop, log and
+online_repair with XFS_DEBUG. Only generic/794 fails, also without the
+patch. It syncs only the block that it appends, and XFS does not write
+out the zeroed old EOF block with it.
+---
+ fs/xfs/libxfs/xfs_bmap.c | 19 +++++++++++--------
+ fs/xfs/libxfs/xfs_rmap.c | 46 ++++++++++++++++++++++++++++++++--------------
+ fs/xfs/libxfs/xfs_rmap.h |  4 +++-
+ fs/xfs/scrub/trace.h     |  1 +
+ fs/xfs/xfs_inode.c       |  1 +
+ fs/xfs/xfs_inode.h       |  8 ++++++++
+ fs/xfs/xfs_rmap_item.c   |  2 ++
+ fs/xfs/xfs_trace.h       |  1 +
+ 8 files changed, 59 insertions(+), 23 deletions(-)
 
->
-> A held notification also reuses the id of the notification it reports
-> on. Since that id has already been replied to, a late or duplicate SEND
-> for the original notification can now release the hold. A fresh id, with
-> the original one carried in struct seccomp_notif_result (the union has 32
-> spare bytes), would avoid that.
+diff --git a/fs/xfs/libxfs/xfs_bmap.c b/fs/xfs/libxfs/xfs_bmap.c
+index f2627ec2dd2..749d6644ddd 100644
+--- a/fs/xfs/libxfs/xfs_bmap.c
++++ b/fs/xfs/libxfs/xfs_bmap.c
+@@ -1934,7 +1934,7 @@ xfs_bmap_add_extent_delay_real(
+ 
+ 	/* add reverse mapping unless caller opted out */
+ 	if (!(bma->flags & XFS_BMAPI_NORMAP))
+-		xfs_rmap_map_extent(bma->tp, bma->ip, whichfork, new);
++		xfs_rmap_map_extent(bma->tp, bma->ip, whichfork, new, false);
+ 
+ 	/* convert to a btree if necessary */
+ 	if (xfs_bmap_needs_btree(bma->ip, whichfork)) {
+@@ -2525,6 +2525,7 @@ xfs_bmap_add_extent_hole_real(
+ 	int			rval=0;	/* return value (logging flags) */
+ 	uint32_t		state = xfs_bmap_fork_to_state(whichfork);
+ 	struct xfs_bmbt_irec	old;
++	bool			left_adj;
+ 
+ 	ASSERT(!isnullstartblock(new->br_startblock));
+ 	ASSERT(!cur || !(cur->bc_flags & XFS_BTREE_BMBT_WASDEL));
+@@ -2552,14 +2553,16 @@ xfs_bmap_add_extent_hole_real(
+ 
+ 	/*
+ 	 * We're inserting a real allocation between "left" and "right".
+-	 * Set the contiguity flags.  Don't let extents get too large.
++	 * Set the contiguity flags.  Don't let extents get too large. Rmap
++	 * records can be longer, so left_adj does not depend on the length.
+ 	 */
+-	if ((state & BMAP_LEFT_VALID) && !(state & BMAP_LEFT_DELAY) &&
++	left_adj = (state & BMAP_LEFT_VALID) && !(state & BMAP_LEFT_DELAY) &&
+ 	    left.br_startoff + left.br_blockcount == new->br_startoff &&
+ 	    left.br_startblock + left.br_blockcount == new->br_startblock &&
+ 	    left.br_state == new->br_state &&
+-	    left.br_blockcount + new->br_blockcount <= XFS_MAX_BMBT_EXTLEN &&
+-	    xfs_bmap_same_rtgroup(ip, whichfork, &left, new))
++	    xfs_bmap_same_rtgroup(ip, whichfork, &left, new);
++	if (left_adj &&
++	    left.br_blockcount + new->br_blockcount <= XFS_MAX_BMBT_EXTLEN)
+ 		state |= BMAP_LEFT_CONTIG;
+ 
+ 	if ((state & BMAP_RIGHT_VALID) && !(state & BMAP_RIGHT_DELAY) &&
+@@ -2711,7 +2714,7 @@ xfs_bmap_add_extent_hole_real(
+ 
+ 	/* add reverse mapping unless caller opted out */
+ 	if (!(flags & XFS_BMAPI_NORMAP))
+-		xfs_rmap_map_extent(tp, ip, whichfork, new);
++		xfs_rmap_map_extent(tp, ip, whichfork, new, !left_adj);
+ 
+ 	/* convert to a btree if necessary */
+ 	if (xfs_bmap_needs_btree(ip, whichfork)) {
+@@ -5534,7 +5537,7 @@ xfs_bmse_merge(
+ 	xfs_rmap_unmap_extent(tp, ip, whichfork, got);
+ 	memcpy(&new, got, sizeof(new));
+ 	new.br_startoff = left->br_startoff + left->br_blockcount;
+-	xfs_rmap_map_extent(tp, ip, whichfork, &new);
++	xfs_rmap_map_extent(tp, ip, whichfork, &new, false);
+ 	return 0;
+ }
+ 
+@@ -5578,7 +5581,7 @@ xfs_bmap_shift_update_extent(
+ 
+ 	/* update reverse mapping */
+ 	xfs_rmap_unmap_extent(tp, ip, whichfork, &prev);
+-	xfs_rmap_map_extent(tp, ip, whichfork, got);
++	xfs_rmap_map_extent(tp, ip, whichfork, got, false);
+ 	return 0;
+ }
+ 
+diff --git a/fs/xfs/libxfs/xfs_rmap.c b/fs/xfs/libxfs/xfs_rmap.c
+index ecd81b24c77..26026d79d84 100644
+--- a/fs/xfs/libxfs/xfs_rmap.c
++++ b/fs/xfs/libxfs/xfs_rmap.c
+@@ -2305,13 +2305,14 @@ xfs_rmap_map_shared(
+ 	xfs_agblock_t			bno,
+ 	xfs_extlen_t			len,
+ 	bool				unwritten,
+-	const struct xfs_owner_info	*oinfo)
++	const struct xfs_owner_info	*oinfo,
++	bool				noleft)
+ {
+ 	struct xfs_mount		*mp = cur->bc_mp;
+ 	struct xfs_rmap_irec		ltrec;
+ 	struct xfs_rmap_irec		gtrec;
+ 	int				have_gt;
+-	int				have_lt;
++	int				have_lt = 0;
+ 	int				error = 0;
+ 	int				i;
+ 	uint64_t			owner;
+@@ -2324,13 +2325,15 @@ xfs_rmap_map_shared(
+ 	trace_xfs_rmap_map(cur, bno, len, unwritten, oinfo);
+ 
+ 	/* Is there a left record that abuts our range? */
+-	error = xfs_rmap_find_left_neighbor(cur, bno, owner, offset, flags,
+-			&ltrec, &have_lt);
+-	if (error)
+-		goto out_error;
+-	if (have_lt &&
+-	    !xfs_rmap_is_mergeable(&ltrec, owner, flags))
+-		have_lt = 0;
++	if (!noleft) {
++		error = xfs_rmap_find_left_neighbor(cur, bno, owner, offset,
++				flags, &ltrec, &have_lt);
++		if (error)
++			goto out_error;
++		if (have_lt &&
++		    !xfs_rmap_is_mergeable(&ltrec, owner, flags))
++			have_lt = 0;
++	}
+ 
+ 	/* Is there a right record that abuts our range? */
+ 	error = xfs_rmap_lookup_eq(cur, bno + len, len, owner, offset + len,
+@@ -2470,7 +2473,7 @@ xfs_rmap_map_raw(
+ 	return xfs_rmap_map_shared(cur, rmap->rm_startblock,
+ 			rmap->rm_blockcount,
+ 			rmap->rm_flags & XFS_RMAP_UNWRITTEN,
+-			&oinfo);
++			&oinfo, false);
+ }
+ 
+ struct xfs_rmap_query_range_info {
+@@ -2544,7 +2547,9 @@ __xfs_rmap_finish_intent(
+ 	case XFS_RMAP_MAP:
+ 		return xfs_rmap_map(rcur, bno, len, unwritten, oinfo);
+ 	case XFS_RMAP_MAP_SHARED:
+-		return xfs_rmap_map_shared(rcur, bno, len, unwritten, oinfo);
++	case XFS_RMAP_MAP_NOLEFT:
++		return xfs_rmap_map_shared(rcur, bno, len, unwritten, oinfo,
++				op == XFS_RMAP_MAP_NOLEFT);
+ 	case XFS_RMAP_FREE:
+ 	case XFS_RMAP_UNMAP:
+ 		return xfs_rmap_unmap(rcur, bno, len, unwritten, oinfo);
+@@ -2702,7 +2707,8 @@ xfs_rmap_map_extent(
+ 	struct xfs_trans	*tp,
+ 	struct xfs_inode	*ip,
+ 	int			whichfork,
+-	struct xfs_bmbt_irec	*PREV)
++	struct xfs_bmbt_irec	*PREV,
++	bool			noleft)
+ {
+ 	enum xfs_rmap_intent_type type = XFS_RMAP_MAP;
+ 	bool			isrt = xfs_ifork_is_realtime(ip, whichfork);
+@@ -2710,8 +2716,20 @@ xfs_rmap_map_extent(
+ 	if (!xfs_rmap_update_is_needed(tp->t_mountp, whichfork))
+ 		return;
+ 
+-	if (whichfork != XFS_ATTR_FORK && xfs_is_reflink_inode(ip))
+-		type = XFS_RMAP_MAP_SHARED;
++	/*
++	 * If no left neighbor in the extent map continues this mapping, the
++	 * rmapbt has none either when this update runs: the ILOCK of a reflink
++	 * file is held until then, and no transaction maps or unmaps blocks
++	 * directly after queueing a deferred map. Trust this only for files
++	 * created with this in-core inode. For an inode read from disk, repair
++	 * may have zapped the data fork and left its rmap records behind.
++	 */
++	if (whichfork != XFS_ATTR_FORK && xfs_is_reflink_inode(ip)) {
++		if (noleft && xfs_iflags_test(ip, XFS_ICREATED))
++			type = XFS_RMAP_MAP_NOLEFT;
++		else
++			type = XFS_RMAP_MAP_SHARED;
++	}
+ 
+ 	__xfs_rmap_add(tp, type, I_INO(ip), isrt, whichfork, PREV);
+ }
+diff --git a/fs/xfs/libxfs/xfs_rmap.h b/fs/xfs/libxfs/xfs_rmap.h
+index 4afa33575ce..d4963c4fa4e 100644
+--- a/fs/xfs/libxfs/xfs_rmap.h
++++ b/fs/xfs/libxfs/xfs_rmap.h
+@@ -154,6 +154,7 @@ int xfs_rmap_query_all(struct xfs_btree_cur *cur, xfs_rmap_query_range_fn fn,
+ enum xfs_rmap_intent_type {
+ 	XFS_RMAP_MAP,
+ 	XFS_RMAP_MAP_SHARED,
++	XFS_RMAP_MAP_NOLEFT,	/* MAP_SHARED without a left neighbor */
+ 	XFS_RMAP_UNMAP,
+ 	XFS_RMAP_UNMAP_SHARED,
+ 	XFS_RMAP_CONVERT,
+@@ -165,6 +166,7 @@ enum xfs_rmap_intent_type {
+ #define XFS_RMAP_INTENT_STRINGS \
+ 	{ XFS_RMAP_MAP,			"map" }, \
+ 	{ XFS_RMAP_MAP_SHARED,		"map_shared" }, \
++	{ XFS_RMAP_MAP_NOLEFT,		"map_noleft" }, \
+ 	{ XFS_RMAP_UNMAP,		"unmap" }, \
+ 	{ XFS_RMAP_UNMAP_SHARED,	"unmap_shared" }, \
+ 	{ XFS_RMAP_CONVERT,		"cvt" }, \
+@@ -184,7 +186,7 @@ struct xfs_rmap_intent {
+ 
+ /* functions for updating the rmapbt based on bmbt map/unmap operations */
+ void xfs_rmap_map_extent(struct xfs_trans *tp, struct xfs_inode *ip,
+-		int whichfork, struct xfs_bmbt_irec *imap);
++		int whichfork, struct xfs_bmbt_irec *imap, bool noleft);
+ void xfs_rmap_unmap_extent(struct xfs_trans *tp, struct xfs_inode *ip,
+ 		int whichfork, struct xfs_bmbt_irec *imap);
+ void xfs_rmap_convert_extent(struct xfs_mount *mp, struct xfs_trans *tp,
+diff --git a/fs/xfs/scrub/trace.h b/fs/xfs/scrub/trace.h
+index 6b14b149b60..7c290e4f0dc 100644
+--- a/fs/xfs/scrub/trace.h
++++ b/fs/xfs/scrub/trace.h
+@@ -139,6 +139,7 @@ TRACE_DEFINE_ENUM(XFS_SCRUB_TYPE_RTREFCBT);
+ 
+ TRACE_DEFINE_ENUM(XFS_RMAP_MAP);
+ TRACE_DEFINE_ENUM(XFS_RMAP_MAP_SHARED);
++TRACE_DEFINE_ENUM(XFS_RMAP_MAP_NOLEFT);
+ TRACE_DEFINE_ENUM(XFS_RMAP_UNMAP);
+ TRACE_DEFINE_ENUM(XFS_RMAP_UNMAP_SHARED);
+ TRACE_DEFINE_ENUM(XFS_RMAP_CONVERT);
+diff --git a/fs/xfs/xfs_inode.c b/fs/xfs/xfs_inode.c
+index 0584ad11f92..0e30b6d5535 100644
+--- a/fs/xfs/xfs_inode.c
++++ b/fs/xfs/xfs_inode.c
+@@ -605,6 +605,7 @@ xfs_icreate(
+ 	ASSERT(ip != NULL);
+ 	xfs_trans_ijoin(tp, ip, 0);
+ 	xfs_inode_init(tp, args, ip);
++	xfs_iflags_set(ip, XFS_ICREATED);
+ 
+ 	/* now that we have an i_mode we can setup the inode structure */
+ 	xfs_setup_inode(ip);
+diff --git a/fs/xfs/xfs_inode.h b/fs/xfs/xfs_inode.h
+index b16eee99b56..58ae644abe7 100644
+--- a/fs/xfs/xfs_inode.h
++++ b/fs/xfs/xfs_inode.h
+@@ -428,6 +428,14 @@ static inline bool xfs_inode_can_sw_atomic_write(const struct xfs_inode *ip)
+  */
+ #define XFS_IREMAPPING		(1U << 15)
+ 
++/*
++ * The file was created with this in-core inode, not read from disk. Its rmap
++ * records match its in-core extent maps when no deferred update is pending,
++ * unless repair had zapped the data fork of an earlier file with this inode
++ * number. Recycling the inode keeps the maps and this flag.
++ */
++#define XFS_ICREATED		(1U << 16)
++
+ /* All inode state flags related to inode reclaim. */
+ #define XFS_ALL_IRECLAIM_FLAGS	(XFS_IRECLAIMABLE | \
+ 				 XFS_IRECLAIM | \
+diff --git a/fs/xfs/xfs_rmap_item.c b/fs/xfs/xfs_rmap_item.c
+index be2d5d6fe86..f0a2896d5bc 100644
+--- a/fs/xfs/xfs_rmap_item.c
++++ b/fs/xfs/xfs_rmap_item.c
+@@ -303,6 +303,8 @@ xfs_rmap_update_log_item(
+ 		map->me_flags |= XFS_RMAP_EXTENT_MAP;
+ 		break;
+ 	case XFS_RMAP_MAP_SHARED:
++	case XFS_RMAP_MAP_NOLEFT:
++		/* Recovery always searches, so NOLEFT is not logged. */
+ 		map->me_flags |= XFS_RMAP_EXTENT_MAP_SHARED;
+ 		break;
+ 	case XFS_RMAP_UNMAP:
+diff --git a/fs/xfs/xfs_trace.h b/fs/xfs/xfs_trace.h
+index 2508b2872d3..880fc17a2b7 100644
+--- a/fs/xfs/xfs_trace.h
++++ b/fs/xfs/xfs_trace.h
+@@ -3401,6 +3401,7 @@ DEFINE_EVENT(xfs_rmapbt_class, name, \
+ 
+ TRACE_DEFINE_ENUM(XFS_RMAP_MAP);
+ TRACE_DEFINE_ENUM(XFS_RMAP_MAP_SHARED);
++TRACE_DEFINE_ENUM(XFS_RMAP_MAP_NOLEFT);
+ TRACE_DEFINE_ENUM(XFS_RMAP_UNMAP);
+ TRACE_DEFINE_ENUM(XFS_RMAP_UNMAP_SHARED);
+ TRACE_DEFINE_ENUM(XFS_RMAP_CONVERT);
 
-Agreed, I will use a fresh id and carry the original one in struct
-seccomp_notif_result.
+---
+base-commit: 22d6f14a698a1c2d5cc96be523c466e928016272
+change-id: 20261223-xfs-rmap-noleft-38fda3d2d050
 
->
-> I'd also like to see HOLD split out from RESULT, so the RESULT part can
-> move on its own while HOLD gets worked out.
+Best regards,
+-- 
+Daejun Park <daejun7.park@samsung.com>
 
-Will do. The next non-RFC version will contain only RESULT, and HOLD
-will follow as separate.
 
->
-> > The interface is generic; only the fork family is supported so far.
-> > Results are reported from task work on the way back to user space,
-> > which needs nothing per system call. A successful fork is the one
->
-> Reporting from task work means the record can carry the kernel's
-> internal -ERESTART* values, as the documentation patch says, and that
-> makes them ABI. They won't be rare for forks: copy_process() returns
-> -ERESTARTNOINTR whenever a signal is pending, so a shell reaping its
-> children will produce them routinely. get_signal() runs task work before
-> the restart is resolved, so the record can't know which way it went
-> either. I'd rather the record said the call was restarted (a flag, say),
-> since the restarted call comes back through the filter as a new
-> notification, than expose the raw values.
-
-Agreed, the raw values should not become ABI. I will add a flag and
-report val as -EINTR with it, so a negative val still always means that
-the call failed.
-
->
-> One more small one: the pointer and the callback_head in struct seccomp
-> add 24 bytes to every task_struct. If the callback_head lives in struct
-> seccomp_kresult, only the pointer has to be in the task.
-
-Yes, will do. I will cancel the work with task_work_cancel() before
-queueing the record in those two places.
-
-Thanks for the review!
-
-Regards,
-Cong
