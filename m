@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797996746;
-	b=qGcpKOw5J30wY/5vBlVHiPsEfXhuMAHiQiB3x/qmcqS/XGH2aAUlpE7JIKqGRUmItOud
-	 PgmdaEBiQzrQ0tSetWDerHhN7Dg3n5gO3FYEUQtvJmLq4B32Cd+chMO8y8+tU6YDpPpoV
-	 IkZ+8J2b6hqS1un26dUGUVy08xsnWsyVk/u4GPAY+U+qsauTVltXR4fRJQ0Mb7lStCI9H
-	 WTT2nObcN/4IpkDx1s5KOydvlzW7ZE6ltJSCJPTDQuscP4pRYIT4zqalya7s70A7w1y2l
-	 RyilUuakTvHvk+8H4xvQ5umRq6l4XYWACp5FgZeed3SXmJogRQ3KAwWRu4nNv5lA6+w==
+	t=1797996741;
+	b=yT6ncffjIhxAKe7QtK4YcQtrwFtKQACO3JRcsRcBMNpp74f2nLp+2HHnzYv/INvfnbuw
+	 VazNo1nEOS3yw8eehlGjn+xRwzVBkxWSdwrkBwS9fN8BALkhrPeKFbDaOzKodYfG/Jn+K
+	 vN/nD1R63XJyN0Fh62dNHYr84USOj72sbPNLkNmpp7EYtv78UXd8D6OnSGAvprMI3ALVQ
+	 tKvtspJg6/m7QqTBIV6imzM25eu/vZgSP4W3H1dntAKAR0psnJTt2pgOpBBL9LZKTSZuo
+	 /wr8pvIj1FNg7LAqT0xc7erhlCt3U1pIky+60O4IiqgXHDxv1dAZRDn2pg02H3+nGfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996746;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797996741;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=r1l4BKfjWiKOxzkcbWm8xoLHa1xt+UegRdl/16YVBq0=;
-	b=J0B0fPmO02Prw8uNuemhXxyFdYwMkb02/G+bw+DHN1czgPlgkg7GdBcxD70lAyBz4T+3
-	 RSVH1ip16DrYAdnOsoz3z9uvzyEgymohO8wzjhrED56+UYjn+9bdCRqudU42R6Pr0+oGj
-	 cPl8mLIoPmduBI0bwzulpIujnk8uZZZrwAa5WwQMQtzFoFosO8R6rKuhvtCWPLzV570hn
-	 1FyoWng4Byci1J6Ku9AV3lUQ0ePwNJLggJ4aS/ySjpP1mNFsS5s5cImi+OMoXS+ub3TGO
-	 gJaecYZrQVGVwyEWnVhX4G+/NKj+qLL2oTS2A0zPB24ZvsBAjint+DlZV9GHQcGSAmA==
+	bh=OCcfl+ucjNubNBBg3mPnWAzvbFjq8TO40nd+L2W8N1M=;
+	b=gj/yecGVUyFyjt4UDaleUzr/8FrFpTSTSP8DLDTMo/jpi3sfjis8n705SqnNWsqrhe2f
+	 6DtQYBKgqUS5Nj/rkMI6Ssl1CZcB8uY2QHv3xDBr0PqB+O5PTpsWvrILmIJjFb8sAlovx
+	 PRSTiHRWs/nWDQYZw5PCCdU2mMBbqqGjzeCsB8WVH3M4/my450Y1OFvMpjPqzMUgfdwr8
+	 wo6kqe89Tgi+ulHyewOGu54Rym2WhsuHl7Or6+cXAEay+J+4hq4O/f5FqzvU+5ypSHG+G
+	 yAdu/817aE74ZMgrPQKy6EP/wvk5lFCOWfpCKVlcS3lB8lXmrsoYp/cLQlcA5EIu7sA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V9VUYmYn;
-	arc=none smtp.remote-ip=209.85.210.41
-Received: from mail-ot1-f41.google.com (mail-ot1-f41.google.com [209.85.210.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N98hAmUS;
+	arc=none smtp.remote-ip=209.85.210.42
+Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5E9E606A6AD
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 03:32:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5E9E606A6AD
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B361560A3817
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 03:32:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B361560A3817
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V9VUYmYn
-Received: by mail-ot1-f41.google.com with SMTP id 46e09a7af769-8661bde0190so946404a34.0
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 19:32:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N98hAmUS
+Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-865be8e64d5so915077a34.0
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 19:32:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797996745; x=1798601545; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797996740; x=1798601540; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=r1l4BKfjWiKOxzkcbWm8xoLHa1xt+UegRdl/16YVBq0=;
-        b=V9VUYmYnY4l62g6QemPznCec9qTRzXIW4phbP7YRkU+Nf5V+aGr+AtntwSPATgBBKJ
-         u6nYQvTlc9D4z8Cd9BFhGvbMds7jaQd6KY3EuJR6A3/fpv4hJTiQxEHb/fevH5+6olep
-         1OdxH6HQ3lZrOxh9wixjdUJ1mo0HM8xIsgnmtLVAhPvwYZoWsoB25rX/DPqucugNFGcS
-         zXVYJ+dJo2IIu2JaVBBCi5esFnH4UlRPNk1XqbdXz1thAk99K6/RXO4TZSjCL4jz2iiu
-         xA64swNnu9RqEG1guB2lB8t/GEWkj+ZNBWb0G63sY7BbFuCACVNyKgTNkxMjwexxNFsH
-         a22A==
+        bh=OCcfl+ucjNubNBBg3mPnWAzvbFjq8TO40nd+L2W8N1M=;
+        b=N98hAmUSah0MOnH2rS4O7WetvEgx4OlcImcCB7fDOj7y8hOZtUxWw+V8ZpsRlkyCfs
+         7zVv23mY2qM8OaJmJlw4EPxrP1MvrqJcQgpUad/9P5HXw8ByxoRXd4Pe+dJiKHrtnEJA
+         LRMY/Hcf0B4n95gojxXdRrq4ye9MaQMYEITgJQ0fYN1RhPeFjBF1yZpzbjXpF6TFTl+j
+         zs0/oZZBFYQgto/vcQSP7tZYBYd8hQ7QsFIg5nWfG0ko3STVmakaeWDdVz94kcKRq3/9
+         GVJMijRBwm9R2x06chxPRAMAMcZQC4LtbmkGW8hfUBiFlCCC0QLferszPPiwbZuCN46i
+         MtxQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797996745; x=1798601545;
+        d=1e100.net; s=20260707; t=1797996740; x=1798601540;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=r1l4BKfjWiKOxzkcbWm8xoLHa1xt+UegRdl/16YVBq0=;
-        b=h2VnGZ9IZdOnIaQPDBK0KroNgLTxsZXEBlCJy4hJVkBoiJnSVnWRm4NZN8AqpJeR4E
-         5pVuf3iLumb31UXElWQtdQq8qteOjzI2hhRklLcDLPTWzrUI217p9ibPoaHa+M0Lc+iw
-         cOcQNDO9i2gLVIVST/Qq6SvvISgQgjQXJRGxG2kU8QZu0EU+akRfNR5sXk32fJGJezAo
-         0ddhD/DMhUNvCE2K7Tt5wnh/ud1RkxV7mi8pcE8jdLt2d7r7Udgm144T/w/Ps6icknjk
-         3wunhcubo+MVpX/zoRZ6StKpk1i0dMUnYXNeqMcpecbp0XIsnAQ+ekD325MtIvqZUwwX
-         SUPQ==
-X-Forwarded-Encrypted: i=1; AL+hErGCWx5qZRFhvmBSwokqAQLW8116fTvQkViTWLieiEkAq43rv2/41mqk1JOAd78SFl7FkNNuUytLhWjLW2o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEWoB82XKM0Ivvt2I5r3PyY2U9KikbxMZKdXfzgxZYJvygC7O9S
-	5ixlKGzTEwYOAACosEC7S19ZXhESK470cMmPMMoNNxx75KlioJ6zLkeB
-X-Gm-Gg: AZFdTZc0/sKM9xnwYpLPH/Aw9bBuSkyNtvd0vFGUSvNI72D3xe/02SIzoDmJjsREryU
-	ChuIjpoQ4+wSmfHIcaxTfMkaAzxXeH1YEWK4IcSICcDx0LJ+10hdZSM10L92VBBgD/Nixzum36F
-	PLwthzVpld61PSWFP9EIHlqQmY1T3yt0A03ZE0CNo+wHkXcf20CLzaDk9hMStlGda0IDwzMm2Qg
-	79MypYaQgHu/kUDmXXJzjn3h16F4ZEmavaxgVIDF6oSZiyExL/IhmvAVZCQ9FZyU1oyN/zXfeSl
-	+CVZFksBmy6vM+uIbdV/3SiV2VCuWxjtn7TOlvnZWCE9qmfCiuyWmO7COi3buHy5ImTDNH95KtS
-	fpRb4vcwRDk62NZstask0njqPEp5TWFNnH60E68k/HhUx8cqLTirxLEMehgJT/euuDZXzIEPowp
-	mzdI2niAZACyBwQo+cKJz0PSRYPlM4IPH+cjIcLH9Ku+vJMv8wl49k9/hw7mE7LxDxSgQNBY1Bd
-	uES/uRkCe7/Cg3yBGMSUAD8Kbw2z9BY2kJKrJZIQx+yr6wpdwTjE37HxjQCjH/EK/pzYWfJKCVN
-	goW+wuM+RM2oxSPqgpwWdhiJx5Pkz8UZYBV8mIwkHKWDqx8bYjIR3nn5qEwU++Dhp8N9N+8x8Dt
-	9R6xDwHxRea6tfUhUc2RMW8FABMxfK4ci2VjVbQZVxtKw8gj2UxpLQKWZ/OZyBdRZdcL4TDZOrq
-	Rxk6MXLwlCckWTJEeHyNdSPWufHeHi7OgW+tBiL85qbm+4J+41ON3+M260cKuW5C+T0961iOahl
-	8Q=
-X-Received: by 2002:a05:6830:439f:b0:81f:acdd:bd0c with SMTP id 46e09a7af769-86683ffcd54mr3648132a34.12.1797996744837;
-        Tue, 22 Dec 2026 19:32:24 -0800 (PST)
+        bh=OCcfl+ucjNubNBBg3mPnWAzvbFjq8TO40nd+L2W8N1M=;
+        b=snbNG9Uj2xzW5eiim1E8+u/nfBc6J5E1p+nB146qgeUGBT0UTSpLV0mAqM2GFI/C2s
+         kn9Vpx5zLIAEUrf1yktCOknqlCa2RyeemU/UhIn3tXBdJRs5c3qJ+V5dBgvqeyR9NTxS
+         n4pvjGKKEi9fxYvf7DCHA/khuzRruZmLIMfoSijsrvbHTwJCByf9V+hdQs+npMBFfraB
+         OsthaWsHtDr9p3KRSLGPRXJ36FND5kXWwIo7Z0br+V7vVlcW9L0bUp25dzYyG0nz3bhn
+         Cb9kxpK7eDgZh3Eb1zA8Cm8MH3UN8QqlDzgF/z9j7Lq2D45PMlSfM5IJ0wdvruGP8enL
+         qLmQ==
+X-Forwarded-Encrypted: i=1; AL+hErG4ANLp2E3HTXq2BQZyjewsFoqHKkl85CVApv10sRL8IxCtvyY8DAqfwKvzEv5kBJX7BAOd9rKTEcYw4SE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFaofDv9w58qRq1oSJPPYmm+uaQ4m9r8PCvdr3/nkYTd/oxy8Up
+	BtzH1RfM4YNE+vthgDQVJ6YpkYX0oWiOSIMio8DzpyaS5Rw/kgAqFTsiVLVsQUL37Q4=
+X-Gm-Gg: AZFdTZejOy369GlkXHqhlNImZ2Vtmz+81RylU9ZxkHKLFIQb5diqlbsr984xl49nOB8
+	hoLd3sCH1vISk2z9Dm4eAQUTyYKuxSz2QKbHg43JbfZE7PdsOgoNx7oNReg+7rRyiyg1m6GGpTY
+	CU9zTY0vC3BqSK678oZifKJ/NgVfbENLvJodiGp6mBcNmf4M2HCaKuhiwQl8gVmaY5pHvLKFPgR
+	0OF3VtBsOJid4+5JsgVP2gH8+IcyB3z/urzCXBgd7fNNMSJHJQ62+0N9ZvsvALykuyTbG5tLaVN
+	PufSYCb7hHy1T1WuG+WP1vxaB3cyhMas5NF3ZX/ybl22RBSimw/E/LCEggbVuEmnKrdL0AqoG2a
+	9VLobllU+Td49D/w/8Y2XnzYiKzI1pGixt4jK1UiMeGlnf6R7WQXsFwN1RSFngaX6VH3XusPF9C
+	5EDOBm/bI0P9ZjvOYquLgmU5IRIgubL+Fc/RXkijlxdiC5eDYC2J++asywms6wHbyCFphJC34QU
+	DJjWilJW6V33XRffDcwCHr2c0C6yIXwiyUa5WQ65vQzqXVvMNqAiswpgLZNRgfjO48/kr100ueE
+	GpvPNG+VfRQh8vJ8PtsrCs9GrYDPvps3yfhfX9TviysReWhzU5Eg1Wnu1FudL5uecgiR4cU+7lV
+	o6Kg/kTI/5nFXDsK+XbOZzU7+1whJFMvnWsVzjlmzBYZgThH4hZZM6lCCE8HDrVUyvzlwbOK9mi
+	BiBI8jlyTrP3ITmuYk6fo0jyLI8BUEREIgZSygXC37m1fipOtDIeyvEDZPWpEIPzp6LPmfSDfoW
+	wVNFcyodjzj5RnnvUjXY1/L
+X-Received: by 2002:a05:6830:925:b0:866:6be3:9d08 with SMTP id 46e09a7af769-8668405b124mr3333152a34.27.1797996739731;
+        Tue, 22 Dec 2026 19:32:19 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1ab624sm12978470a34.4.2026.12.22.19.32.23
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1ab624sm12978470a34.4.2026.12.22.19.32.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 19:32:24 -0800 (PST)
+        Tue, 22 Dec 2026 19:32:19 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Tue, 22 Dec 2026 20:31:56 -0700
-Subject: [PATCH v19 14/26] serial: 8250_omap: quiesce DMA IRQ handling
- before shutdown
+Date: Tue, 22 Dec 2026 20:31:51 -0700
+Subject: [PATCH v19 09/26] serial: zs: serialize modem status updates with
+ the port lock
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,80 +97,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-submit-serial-8250-dma-cancel-v1-v19-14-40097e38d7bc@gmail.com>
+Message-Id: <20261222-submit-serial-8250-dma-cancel-v1-v19-9-40097e38d7bc@gmail.com>
 References: <20261222-submit-serial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com>
 In-Reply-To: <20261222-submit-serial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
  Jiri Slaby <jirislaby@kernel.org>
 Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
  James Hilliard <james.hilliard1@gmail.com>, 
- Raul E Rangel <rrangel@chromium.org>, Tony Lindgren <tony@atomide.com>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Peter Ujfalusi <peter.ujfalusi@ti.com>, 
- Vignesh Raghavendra <vigneshr@ti.com>
+ "Maciej W. Rozycki" <macro@orcam.me.uk>
 X-Mailer: b4 0.17-dev
 
-In omap_8250_shutdown(), clearing UART_OMAP_EFR2 before disable_irq()
-can let a concurrent interrupt handler still running on another CPU
-observe changed timeout settings or submit new DMA after shutdown has
-begun.
+Calling uart_handle_cts_change() without the port lock lets a modem
+status interrupt race with writes and termios changes and restart TX
+using stale flow-control state.
 
-Keep UART_OMAP_EFR2 untouched until disable_irq() has synchronized
-in-flight handlers, and short-circuit omap_8250_dma_handle_irq() as
-soon as up->dma->shutting_down is set under the port lock.
+Snapshot the changed modem levels under the SCC lock, release it and
+report DCD/CTS changes under the UART port lock.
 
-Fixes: 9e91597f2423 ("serial: 8250_omap: provide complete custom startup & shutdown callbacks")
-Fixes: c26389f998a8 ("serial: 8250: 8250_omap: Add DMA support for UARTs on K3 SoCs")
-Closes: https://lore.kernel.org/r/sashiko-outbox-206203@kernel.org/
-Reviewed-by: Raul E Rangel <rrangel@chromium.org>
-Cc: Tony Lindgren <tony@atomide.com>
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Cc: Peter Ujfalusi <peter.ujfalusi@ti.com>
-Cc: Vignesh Raghavendra <vigneshr@ti.com>
+Fixes: 8b4a40809e53 ("zs: move to the serial subsystem")
+Cc: "Maciej W. Rozycki" <macro@orcam.me.uk>
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/tty/serial/8250/8250_omap.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/tty/serial/zs.c | 32 ++++++++++++++++----------------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
 
-diff --git a/drivers/tty/serial/8250/8250_omap.c b/drivers/tty/serial/8250/8250_omap.c
-index bb5dbad7901f..f32d60c6a0d0 100644
---- a/drivers/tty/serial/8250/8250_omap.c
-+++ b/drivers/tty/serial/8250/8250_omap.c
-@@ -956,8 +956,6 @@ static void omap_8250_shutdown(struct uart_port *port)
- 		port->status &= ~UPSTAT_SYNC_FIFO;
- 		if (accessible) {
- 			serial_out(up, UART_OMAP_WER, 0);
--			if (priv->habit & UART_HAS_EFR2)
--				serial_out(up, UART_OMAP_EFR2, 0x0);
- 			serial_out(up, UART_IER, 0);
- 		} else {
- 			up->lcr &= ~UART_LCR_SBC;
-@@ -966,6 +964,7 @@ static void omap_8250_shutdown(struct uart_port *port)
+diff --git a/drivers/tty/serial/zs.c b/drivers/tty/serial/zs.c
+index 8f92b4129a38..7ac694a3ae50 100644
+--- a/drivers/tty/serial/zs.c
++++ b/drivers/tty/serial/zs.c
+@@ -647,7 +647,7 @@ static void zs_status_handle(struct zs_port *zport, struct zs_port *zport_a)
+ {
+ 	struct uart_port *uport = &zport->port;
+ 	struct zs_scc *scc = zport->scc;
+-	unsigned int delta;
++	unsigned int delta, mctrl;
+ 	u8 status, brk;
  
- 	/* Stop retries before synchronizing the IRQ; neither path can rearm it. */
- 	cancel_delayed_work_sync(&priv->irq_resume_work);
-+	/* An in-flight handler may still be using up->dma. */
- 	disable_irq(port->irq);
- 	scoped_guard(uart_port_lock_irqsave, port)
- 		unmask = omap8250_take_irq_unmask_locked(priv, true);
-@@ -973,6 +972,8 @@ static void omap_8250_shutdown(struct uart_port *port)
- 	if (unmask)
- 		enable_irq(port->irq);
- 
-+	if (accessible && (priv->habit & UART_HAS_EFR2))
-+		serial_out(up, UART_OMAP_EFR2, 0x0);
- 	/* Discarding RX bypasses the normal end-of-transfer unmask. */
- 	if (accessible && (priv->habit & UART_HAS_RHR_IT_DIS))
- 		serial_out(up, UART_OMAP_IER2, serial_in(up, UART_OMAP_IER2) &
-@@ -1455,6 +1456,8 @@ static int omap_8250_dma_handle_irq(struct uart_port *port)
+ 	spin_lock(&scc->zlock);
+@@ -668,23 +668,23 @@ static void zs_status_handle(struct zs_port *zport, struct zs_port *zport_a)
+ 		zport->brk = brk;
  	}
  
- 	lockdep_assert_held_once(&port->lock);
-+	if (up->dma->shutting_down)
-+		return IRQ_HANDLED;
+-	if (zport != zport_a) {
+-		delta = zs_raw_xor_mctrl(zport);
++	delta = zport != zport_a ? zs_raw_xor_mctrl(zport) : 0;
++	if (delta) {
++		mctrl = zport->mctrl;
+ 		spin_unlock(&scc->zlock);
  
- 	status = serial_port_in(port, UART_LSR);
+-		if (delta & TIOCM_CTS)
+-			uart_handle_cts_change(uport,
+-					       zport->mctrl & TIOCM_CTS);
+-		if (delta & TIOCM_CAR)
+-			uart_handle_dcd_change(uport,
+-					       zport->mctrl & TIOCM_CAR);
+-		if (delta & TIOCM_RNG)
+-			uport->icount.rng++;
+-		if (delta & TIOCM_DSR)
+-			uport->icount.dsr++;
+-
+-		if (delta)
+-			wake_up_interruptible(&uport->state->port.delta_msr_wait);
++		scoped_guard(uart_port_lock, uport) {
++			if (delta & TIOCM_CTS)
++				uart_handle_cts_change(uport, mctrl & TIOCM_CTS);
++			if (delta & TIOCM_CAR)
++				uart_handle_dcd_change(uport, mctrl & TIOCM_CAR);
++			if (delta & TIOCM_RNG)
++				uport->icount.rng++;
++			if (delta & TIOCM_DSR)
++				uport->icount.dsr++;
++		}
++
++		wake_up_interruptible(&uport->state->port.delta_msr_wait);
  
+ 		spin_lock(&scc->zlock);
+ 	}
 
 -- 
 2.53.0
