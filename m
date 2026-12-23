@@ -1,90 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798013477;
-	b=M0UCVDlE+Na0uULJWbw3tNFGTuZ/ADq3MwT24wCmax1qWtR/kxJt38lWn+pC2T2LwBCG
-	 RSsqwxaVqNzTpf5TFfc8TCjNkMvPfO2WfoAFw8RqSrRFYdGj2kEfpJ+R2ACgW6oS5HmCr
-	 ipOrszTJfk63qm+Ce9iJ36LA4TujH24si0bYhnmyenztsNj/CvK9rdpE72Su0/gz5gvZN
-	 juQbB3Vf8XhMULnGCRgVni+y38uQ42Z//xgTV8HrrQNHM431lqIAuFwFlj5UlE/4XJCO2
-	 ow7Ab6EWwkF5w3RKPTyLgbndZD9pUBUA/fMSGU4cLU3J1KIYK22mCHW65VnXA5w3u+g==
+	t=1798013562;
+	b=gJsM6OV5UWK7veShlGL3CmPU9xrDWwo05Ay221sFwoEM5a+ba7b7WD+3HgwJjP0QT8BJ
+	 NR0grV1Zx6CJQs3u+ov/DMNCXtLnPaJv21HujUPwu99fsxHm+LchPSqxIcaq3MQPfx/sT
+	 SLuJfFbiXEF93VQWW95+qvDTT1MGSoASC9cV4rnWYlCgTJcUiuFOM727pLWjijep4H4Tt
+	 vir1IuxNotK7qCcyKOndTdlDk7OnVAq1DqkCbMxikJLs2ABFFS7er2W8aNjW40/tf2Csi
+	 Iw1mAiiVDLpjbPanJ8i57AG32hDjVqipZLT2CwBc/DU5ikLpmh6lMKyfbZqsuOhL9RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798013477;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Subject:From:To:Cc:Date:Message-ID;
-	bh=AuaptMWlR7lNYD/uKNemWB0TYFckGmb+SGkBDrF2TwE=;
-	b=IeOs6AxHh6KXuLWkJ5mX9nMJXWePLTTbr+Q0RvLU72FMWLbn+OjPy/sXd3mC2fNsVwLT
-	 RhRMWZ+PRz6Lr5JBWizHuao+WvJ7YcGGOA8S5a3aGWKlwCdpv3P2qEc8PnoF2LKh9V82t
-	 eZzzurs+k5fMFC6isEEuQaT4y6MupVc2rME5KFfjCjq0PCqeYyD7Mgan1Ee6iPUDAZj8c
-	 WYh4SJqgTpH7WR6IFDsOHdaenfc24K88xc/GaVb5lqBNTv0ELoEQAPDeGFAks+E3bObTy
-	 iqVighzp9gB01SNdv2qxeGksHMhSyKrE4oqFTSEE5gR8V3+6ZUWX788HL0NShAPG2bA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798013562;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=1NzsoZDO2aUD04j7JLIY48n6G3xAMAJJ7nUFsCrcRrE=;
+	b=rLlFZUMBqnUSAmR+9BFJTDIHQa+HFDZL9+Si3zSN0l2dNY1SGyV8PpwVIzICJCzPMW+M
+	 2xgtHAuHK9H+Dxo10aM+YoQEqL2zbu9K7hf81FJhuXKa8JSFYReol12x7SQv15oqB+9LW
+	 2C4rodk5HcU5W/MqiVyjRJH9aGXoul6SOxUs4mLbcyQHT5LfN61HmPBUzKvWJ0EmqqnZ+
+	 NdVtsZZDEIPgUMEa6jzx71olc3lnnTQ/xlI+8NaZpiknjpd4Lv7V3oT3KkSC5RqtuO2Yn
+	 w1erypiSP4fmYpG4+JXCdnDaryq2rm0/pmCwF3LKILeHa1F4au0QkZMafOdbD/njiMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JcHZFxlW;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvjiwB8c;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE777606A333
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 08:11:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE777606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3BCF606A31A;
+	Wed, 23 Dec 2026 08:12:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JcHZFxlW
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38adbe81e8dso1967609eec.1
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 00:11:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798013476; x=1798618276; darn=vger.kernel.org;
-        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AuaptMWlR7lNYD/uKNemWB0TYFckGmb+SGkBDrF2TwE=;
-        b=JcHZFxlWoiys7KjYTHcTIFHIyZEheOYy3wgEu3Q7HyFabACp/1BEZpi/37KA4WLpTw
-         teAdosd5diYHq4qn2KvHPeqXZLWMZ4RNp96ZQ0NbnZYZ5sqFR6C8vtP6szpXu9jEEDr+
-         KJOHvS2/fcfvydwz0azAJlvhZdiN09cNl9Lyucok9rsig7vpDH52ZIZD0sFmak84rhMX
-         3G5MPN0LzoYP46TC20emy1wl7ECcvdQK/BofMCMxOcgsfXCrdvV+TFDCc0FgujXMpiun
-         XOb51ZfEe2GXyoTIW6WggcstYffxIWsvlDBZ/dlrWqyIHLLspKjPNQuoFHu35KupmBvq
-         TigA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798013476; x=1798618276;
-        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AuaptMWlR7lNYD/uKNemWB0TYFckGmb+SGkBDrF2TwE=;
-        b=zNpnpj9E2EITAVu5pW0Xmjgkq5NykpS80fM7UU+kK4H158nSUzUtX1p11bk7IGl1LQ
-         z4GvRTb9AwbZzfliBmajqyXKdPnPordA4N1GZuCKR5hVqcJQp8Ret65Bu1qyG+nucghc
-         8FqZqzJM4cvpY8fdfEPusZbYmV4e5sC7nVvAHfUVPnhnju054eQ2zv91HxOctTraFCS7
-         yO2U8gfZ0lQr/V0q1Xcd1kgMICDL4LfI85D6ECo/oPC0ZHD0HIawoWCyX9TpmKj0KRYM
-         ZOCuwGbt2gI+UqPn2/ywzBONgNoRrt6AgghUy0WoN0mg6UHWp6i9+PkssIY0HjlXE0O7
-         Q44A==
-X-Forwarded-Encrypted: i=1; AL+hErFxWCzjkCqsTE9kbIlK18dlMwJ7SS86w0uudxtCFge6EWRVdmEw4lFQTcpCIcJhxKBVwJpjRg5PdileqjY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHavoRE/u4sQU/757oWDB3Wbg0kiK6YRd+1pG/evRvHxUbBrtN1
-	0fxysbA+1vUWEuliyP8C283VSg41qaD3kCrzpukpDc4jlulh4B/qaEVe
-X-Gm-Gg: AZFdTZfelJr7/+7EZDwI7C7s5qbbR3RwPsCq/haHWAWfjgA6CL3Yt0DGNHloU7mex+G
-	YqvGg+AgN8zajAwVizrXPFZU/Atz7qMGQuo0Qyt2m2v75DbH1IEbHgP8XpfqDTdQ3Af3wtKOyJc
-	FbXJ3CEmYyoqt/4qTQz2h7jBOyXD5nDE6HzDXi4iSQgB/MJPeUexWmrHLPXv4zthf7VVncZiWlB
-	r5F/CbShaO4WTbBGzx5h37GatJt7VDjyHuyMf42o6g9YsMR9TO3qWCDuGqcHRraXqZtaQ6OyOgw
-	ukWE2fGAiHOG5fDcJDESEikFE3a63dvR0ViRCxtcHMJHTFNzPOgAW4TLWtqru1RI6fs1opzjw+s
-	WLubUU4mIUVLz/9TOe7nZN0QINp+mW8rTTxFBrVxdDztpImO59CGpEcfCS+f4We3AjF7pag0YLM
-	Z/2eJCBsAqDq8065XXuhHKc4AW3u9vn9StzpHyMpwazYTinVBPNkdHbbDSvaUZHpqnvQg31c5OE
-	y7hAaPtRS1HJhc4v6x3khWyrWcSePA787ly6JW4Zhuel/QR2Z11FAcWDfIjPxSEKcjCgRcAxclq
-	Rj8p757SHiOrxIyGmvxL5C8v8We1yeAWVzi+rNIZu7MQzWaAtajfk/tlnPpM4w==
-X-Received: by 2002:a05:7300:80d6:b0:389:cbf4:eb31 with SMTP id 5a478bee46e88-38b18345007mr6090447eec.8.1798013475633;
-        Wed, 23 Dec 2026 00:11:15 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d11f40658sm1820802eec.28.2026.12.23.00.11.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 00:11:15 -0800 (PST)
-Subject: [PATCH] scsi: fnic: Free io_req tables on fnic_scsi_drv_init()
- failure
-From: Alex Guo <alexguo1023@gmail.com>
-To: Satish Kharat <satishkh@cisco.com>, Sesidhar Baddela <sebaddel@cisco.com>,
- Karan Tilak Kumar <kartilak@cisco.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Wed, 23 Dec 2026 08:11:11 +0000
-Message-ID: <179801347142.3158229.4933497850938522152@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvjiwB8c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13DCA1F000D9;
+	Wed, 23 Dec 2026 08:12:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798013562;
+	bh=1NzsoZDO2aUD04j7JLIY48n6G3xAMAJJ7nUFsCrcRrE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=dvjiwB8cEizRw+C5Qzq7EywuzJKTXfmFzRKKRW3b299Rx5egy9ykOYxLUZtVdI85E
+	 Gz8ox4tALjYWTtX610kTsCPlN9yM32io0G2/duLAh1XwTkIr4VC8mBmBrUEiIsYkR4
+	 uzWs3u3SAkIiww5+gjRxypPVQAgMzTqau5D85R8Z9U7Yw3WCs6ZEpvGXF8SJMnplPp
+	 L04T7gd88lRAUYVSDLSp5k3STTz3Bosjmc5sLiIcoENQanHP8jmt9AtcARbhf9/Ae7
+	 rEW+QtHXwb8rmfDwlEJNeSmHtlI3zttUMYNBURA5spnAE/49QB5klxZvXoehCVx9nP
+	 Uh8ex/6Wfepmg==
+Message-ID: <69555042-1d0c-42eb-8fbb-e3b74b44d06d@kernel.org>
+Date: Wed, 23 Dec 2026 09:12:36 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,54 +50,85 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 2/4] dt-bindings: mfd: add Metanoia MT2824 CFG system
+ controller
+To: =?UTF-8?Q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Jun Chang <jun.chang@metanoia-comm.com>,
+ Lee Jones <lee@kernel.org>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ =?UTF-8?B?UmFuZG9scGggU2hlbmctS2FpIExpbijmnpfogZblh7Ep?=
+ <randolph@andestech.com>, linux-clk@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, mfd@lists.linux.dev
+References: <20261218-mt2824-clk-v4-0-e0b6d7f79c2f@bootlin.com>
+ <20261218-mt2824-clk-v4-2-e0b6d7f79c2f@bootlin.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261218-mt2824-clk-v4-2-e0b6d7f79c2f@bootlin.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-fnic_scsi_drv_init() allocates one io_req_table per copy WQ in
-fnic->sw_copy_wq[]. If scsi_add_host() fails, or if the later
-mempool_create_slab_pool() fails (after which scsi_remove_host() is
-called), the function returns an error without freeing these tables.
+On 18/12/2026 10:47, Benoît Monin wrote:
+> +
+> +description:
+> +  The MT2824 CFG block is a shared system controller, containing system
+> +  configuration, clock gates and pin mux registers. The clock gate
+> +  provider consumes the platform clock dividers and exposes one gate
+> +  clock per peripheral.
+> +
+> +properties:
+> +  compatible:
+> +    items:
+> +      - const: metanoia,mt2824-cfg
+You need to be clear in commit msg that you have dependency and this
+CANNOT be merged before vendor prefix reaches next.
 
-fnic_probe() then jumps to err_out_scsi_drv_init, which does not call
-fnic_free_ioreq_tables_mq(); that is only done under
-err_out_free_stats_debugfs, which this jump skips. Probe ends with
-kfree(fnic), so the tables are leaked.
-
-Call fnic_free_ioreq_tables_mq() on both failure paths of
-fnic_scsi_drv_init(), as the function already does for a failed
-allocation of one of the tables, and as fnic_nvme_drv_init() does on its
-error paths.
-
-Fixes: 9243626c211e ("scsi: fnic: Modify fnic interfaces to use FDLS")
-Signed-off-by: Alex Guo <alexguo1023@gmail.com>
----
-
-    Similar fixes:
-    - 54428671aac8 scsi: fnic: Test for memory allocation failure and return error code (introduced fnic_free_ioreq_tables_mq() for the first-table-failure path in the same function)
-    
-    Build: Compile-tested with x86_64 allmodconfig: drivers/scsi/fnic/fnic_main.c.
-    
- drivers/scsi/fnic/fnic_main.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/scsi/fnic/fnic_main.c b/drivers/scsi/fnic/fnic_main.c
-index a19c0b0d812d..3ccb46969a5d 100644
---- a/drivers/scsi/fnic/fnic_main.c
-+++ b/drivers/scsi/fnic/fnic_main.c
-@@ -656,6 +656,7 @@ static int fnic_scsi_drv_init(struct fnic *fnic)
- 	err = scsi_add_host(fnic->host, &pdev->dev);
- 	if (err) {
- 		dev_err(&fnic->pdev->dev, "fnic: scsi add host failed: aborting\n");
-+		fnic_free_ioreq_tables_mq(fnic);
- 		return err;
- 	}
- 	fc_host_maxframe_size(fnic->host) = iport->max_payload_size;
-@@ -688,6 +689,7 @@ static int fnic_scsi_drv_init(struct fnic *fnic)
- 	fnic->io_req_pool = mempool_create_slab_pool(2, fnic_io_req_cache);
- 	if (!fnic->io_req_pool) {
- 		scsi_remove_host(fnic->host);
-+		fnic_free_ioreq_tables_mq(fnic);
- 		return -ENOMEM;
- 	}
- 
--- 
-2.43.0
-
+Best regards,
+Krzysztof
