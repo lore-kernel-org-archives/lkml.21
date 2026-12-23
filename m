@@ -1,93 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.148.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798035414;
-	b=U+fC/zu8Vgok8eCXPi1syyWoUcc/TXkn+g5gfaVGTdr1R5HQ8kVZwmzupiqu0seANwbI
-	 6a6q2kmzgfExeXiZHnNvITSnhfuL6+kkrPmHFx2V9S93pLc/Ct6Q6mUZp8tNon81/HJMG
-	 ZfzHyBIn0P/ccBbxDeQ2/ABo264dQmPyFrk934hrSn8Zl+t6BPHYTtBXiFSeaDxHmuIiW
-	 /mhwP0CgHL03wSa6fPrcnod8Df/4Y9ogTjzqhy7jrhJV0N8WXxLKpB/e7s88X1uMP3fSw
-	 arJCfQecBWbsngPIxTtc4EXp3XtiSlcBvw9u8wdEjW7c2gMqmvyiDEDpbc++dnokzBQ==
+	t=1798035430;
+	b=jgCAuyw/IiYsX8BnBbjDuXG55ZbUoCWnihp87x0mt3snJfGO6kOkjCec2n11m0bHIGFl
+	 al7ELn2Sdp3yF6fwnJMuoeCNY2ORYEIyIVYtinQGPk4e8rPUe/iJe41cZxedOSFv22Ewk
+	 /6ykIM98N7txqdTU/C6kipPtcHH34tTOZZ7hAAaveerRwiMdRHP+X//3RNizsapHBDpPu
+	 37WWi0R52Qp6S8D23SdxcBNspE8XgJO8TeiHm/9DY2ZT422TLC6VwBzHsrVu8HH5ZkjQf
+	 4svpj88C1Tdwpaeu5ewl0B2u+8VvQpdnsz9jNoY/ifsj1A9oFIuhyjh1gLnV2fhB1eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798035414;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=QagdW/aZAmyjeGFCy8SXtj1ipxztcVqeyCAIrLCpnsQ=;
-	b=WV3cAbJ4WEoLOCVZ0FiDVwuI+0UDtFEY83ST5G4asfmSVXYRF+RKhgIDqc5kuN21moOG
-	 ZNUSmfn+8Iu9/t9UmHIS+YAPm+GCB8PEsPc6rnN1v0YvVQc+FtfhMB+otWjrKlq8UEtqv
-	 aCyj23IAUbvSHiLrhuleYRFSEvPr7CnqDkYzTr2fqosohcJAF1MN8YRlMMebomX3lIJsH
-	 m8X4uEbCW2we+1RusepBiWG/N6ay1+PECeyH+1y63+Rwl4Z/iexBb0+acNSH6gsMuZ8ye
-	 pq+/Noo63kIH6HeVGitjDMCHTRjFddZ/oXR3H82x9OPVUchLqQ6pskBps2xISi1sffQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798035430;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version;
+	bh=eI3TNFdDh9FxVidXAtmyNWzrU0ZubnPmyRLE6VQecwM=;
+	b=mSFFKI5Ef/GqOkm20MsNwFCDjXgneTCs//Ol4ZFzTyJcCRHcmh0JRgri2HlnZL2uDSF8
+	 KRfpl2VnzhYxK+BSxmA6H609WZMs1uE4Mox4tR8kkW57zZO/1s831XYJEl+m5eEE6b7jv
+	 9R8gjQGq0rGi8+e71K/rFEytLIePj0JWb5RD4WZ53efMH8k1BjqM3rfWG0U8Ui2EEyzrd
+	 QBQjSofwZTJqICw1VReXqSGudxN8XBzSSb35lrN/RfWQ9VYRXdzL+028HSv3+fGy6VMzE
+	 E8j9jDSPIOdDfP9udWhdt6qyCTFUx3wTTzyYaYqZ48fTjhkEtZrKVUNdCmZs26sFzPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p0jwEfzo;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=marvell.com;
+	spf=pass smtp.mailfrom=marvell.com;
+	dkim=pass header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=QF4oabRU;
+	arc=none smtp.remote-ip=67.231.148.174
+Received: from mx0a-0016f401.pphosted.com (mx0a-0016f401.pphosted.com [67.231.148.174])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 157C1606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 14:16:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 157C1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F8B3606A337;
+	Wed, 23 Dec 2026 14:17:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F8B3606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=marvell.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marvell.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p0jwEfzo
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso13063675e9.2
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 06:16:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798035412; x=1798640212; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QagdW/aZAmyjeGFCy8SXtj1ipxztcVqeyCAIrLCpnsQ=;
-        b=p0jwEfzowxyBwCrBjtkR7rxoE62HnHwdNmoCW+wZCxOUbITpR6OUioCOBWOIbXAXED
-         HCJXAfwGeHuLXjjkgbSNmzCVmiTULUp7SumGjLbTCyVkCQjCQsfZMohYNKtJOgqja+Pj
-         bG6liury8Dd4tCef1XFDDuK6s17MiGHKPXJcnQovlCffFhz7p5L6Cp8u4DAxJ0+yDg7K
-         lYlKa40XgqcAQ56EHvzpw+KUK+bsV5cbUTesmbkGVQ3z31wRCJdg4i3qEXOWOyopkzDz
-         0a/e42H+hE+RxOWhzickMAiGGk+IT6hGRQMrCYXYYky1GLs27H8utIUQRFp39BGusx6p
-         5Qpw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798035412; x=1798640212;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QagdW/aZAmyjeGFCy8SXtj1ipxztcVqeyCAIrLCpnsQ=;
-        b=pj9LtZHI6QjqMdVdfqkjR5w29vu7AEzYzwriY6DSIHOLUNUwEvlharwi8yKboUXvIF
-         XYCjMD0ych2slylintE4vyre55AchrTeumYyQyrp+4fbOso6BgCve4i4l5ccpHBEYnzj
-         NDkp5qwNW1hSl4jNo7ZAX+V3qScyL+XmuSCW1Gu7R7nQoOzqr5vI2G0uI7x2JvcsTwwI
-         8EgbA8dMZmEgderobSR46nvKvmlmILNdro6Aq0ync5fTQFU3/VWDSvB/Hcv1siJ104ee
-         BIqMopy4/O/0A4RqtaTYC1jXrleh5BsxNBGolMtZtl1cO9ajL0nty8OkkAaLw4KuSRXx
-         ENFg==
-X-Forwarded-Encrypted: i=1; AL+hErF8Z9saBYZYD+6JZIk57xpoN4ykITLlfw+HFDwdBMod9wIfilG29aZ2ybo88Dm1M8RJkknhPOT+yVvqgs0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEuKQpgydadurEkRfSXWrpGBMkvX5pnSevWgrgPUAmNuV8lyO/N
-	nNF9XNvEt7XxNQJLa4c4xAzZm92wNF9DiTSvf8U7K113sy+SLzfUALCz
-X-Gm-Gg: AZFdTZew9ul5I/5cS02OUADCq7nSU9Bn9qx1D7FNR1uxKlGXNbk/58p/E376Z+pBZhR
-	BHiOr0WBgaFZeQs+SUDJicMj0KQs6PM0YWvWDp3e6FuX6bnI8J2vRBgn3ZoiTFFgQjYIlQ1e3/J
-	63WuUqXzSLX0/wPMHzpyt5L5EY918yP5HbARTVIRs5/8pHMz4t26LOM6A56tmsiy1gP48zwxUjg
-	zOcdcV5yuK9UPlqlJAyoDZzeDWMNWS9KL0qqUupL4aUAG/7R+pwyQyMG85SxUQ8UtlUF/bysx+A
-	UEduSn6G4ZJcVHRLJjSP531iZIG5CUAtueCkJ43E84BR42cMxlm8Tf/Yjp7Ka0v9OB4gfOhVhe2
-	pBsHbo3QY50e1eSs2KQI8Bg4EeUIq2jsKmGcK+crUXPdH6c0mYHeIMMdWMmRSCp4HQVsL9Fzn24
-	CMPBjVhlFmzeKSXgmXmhWBNojAkvgYS0FD55Ds2eT28GU64ntRXShXG1sjb5ExRka/eFiI00TKx
-	0hOgxm8FZVAW1Pkp2u4b67+GP44IM7DSV2MXTe0bcVXDff6Sjlw/j37Unl1wz5yDwpiFdGO2frG
-	4hqoZimMrM769kkcELqmxp/CEybfFqTj5o3duZnfJsgS6KPexWs=
-X-Received: by 2002:a05:600c:1990:b0:4bd:cad9:6b39 with SMTP id 5b1f17b1804b1-4bdcf8d76a3mr109966545e9.25.1798035412197;
-        Wed, 23 Dec 2026 06:16:52 -0800 (PST)
-Received: from alex-laptop ([2a00:6020:4693:df00:94f:9cbe:dd9f:65b4])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdadf61d5esm379407735e9.0.2026.12.23.06.16.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 06:16:51 -0800 (PST)
-From: Alexander Mergel <alexion4@gmail.com>
-To: Takashi Iwai <tiwai@suse.com>,
-	Jaroslav Kysela <perex@perex.cz>
-Cc: linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Mark Brown <broonie@kernel.org>,
-	Andrei Rusu de Castro <arc@empyreal.works>
-Subject: [PATCH] ALSA: hda/realtek: Fix headphone detection on HP Laptop 15s-eq3xxx
-Date: Wed, 23 Dec 2026 15:16:45 +0100
-Message-ID: <20261223141645.22619-1-alexion4@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=QF4oabRU
+Received: from pps.filterd (m0431384.ppops.net [127.0.0.1])
+	by mx0a-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNCZJV3658983;
+	Wed, 23 Dec 2026 06:16:57 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pfpt0220; bh=e
+	I3TNFdDh9FxVidXAtmyNWzrU0ZubnPmyRLE6VQecwM=; b=QF4oabRUtyfbqsxIJ
+	xZvD2l4x7oEIVpOsReqS+UA0Yl/uvvwO3g3h9W4ZX1hoxtu7NkHIasOBCrH19jux
+	PtmlbO9Q5Li2shROI7WTVYnBoCjI4rnBWtKXVnM4EwXQ1tSRbDl4L509ZHJyILP1
+	LFf2+c9X/zYR2W0C9SJpLnveWhviHILFnMWQtqQhlviGGaxp7zFD85RmJyfwfRZM
+	ZVxP0zRLYuwPee/6PH3fuFy5hFIxdSdFzNBEvz225ZAtqQwSVLu9A6JPxhVBOFMM
+	cW2URZsxhF1zynO/MmTwS5pcQn7gPBE3jhCfB0bexHhjn3n416zBh9D2CKsYFBu/
+	ly1yg==
+Received: from dc6wp-exch02.marvell.com ([4.21.29.225])
+	by mx0a-0016f401.pphosted.com (PPS) with ESMTPS id 4jqhjy5sqt-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 23 Dec 2026 06:16:57 -0800 (PST)
+Received: from DC6WP-EXCH02.marvell.com (10.76.176.209) by
+ DC6WP-EXCH02.marvell.com (10.76.176.209) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.17; Wed, 23 Dec 2026 06:16:56 -0800
+Received: from maili.marvell.com (10.69.176.80) by DC6WP-EXCH02.marvell.com
+ (10.76.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
+ Transport; Wed, 23 Dec 2026 06:16:56 -0800
+Received: from hyd11181.caveonetworks.com (unknown [10.29.36.134])
+	by maili.marvell.com (Postfix) with ESMTP id 707AD3F7075;
+	Wed, 23 Dec 2026 06:16:52 -0800 (PST)
+From: Nishok A <na@marvell.com>
+To: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
+        <kuba@kernel.org>, <pabeni@redhat.com>, <sgoutham@marvell.com>,
+        <rkannoth@marvell.com>, <gakula@marvell.com>, <bbhushan2@marvell.com>
+CC: Subbaraya Sundeep <sbhatta@marvell.com>, <netdev@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, Nishok A <na@marvell.com>
+Subject: [net-next PATCH v7 1/4] octeontx2-af: Simplify NPA context writing and reading
+Date: Wed, 23 Dec 2026 19:45:58 +0530
+Message-ID: <20261223141607.2146054-2-na@marvell.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261223141607.2146054-1-na@marvell.com>
+References: <20261223141607.2146054-1-na@marvell.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,114 +85,124 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA1NCBTYWx0ZWRfX8M0o44c1tN0n
+ VYTv5hiXt9XridFXCacuuZrbSExwjp5d9skYiisl6fMoDpAFh6sBmhjIs9tru5rVKhhkCWSEjtK
+ MK+0H1L1+yrhNRnTthDwDuu1zyQJlFEajhYX9WmTijCf70mrrL5+5vYJj38N8MOyNwttgwr9vEy
+ NT3bGgGQyntf6GJg7ZUB1KA8/4ZYMZVyrsULQJMKB7TYxBv8YcwMNsVbadL08yMCg3oD/ZRtuS9
+ ot4q56pHy05Y7oO/TfnO/rQYQSfI1kujo+ig7wR7cVmr7IIX5iXgmBd3j2vze3QLwELBSfcwXRM
+ BSTrkpbQ7/BsoaSyj2J2DkmC767nQ6BuSQoiWIe0e3bLof4KsO1KOzUyXAF53Ww2QTf5WStsXlu
+ yBhDkGz2FtTy2nCwK2nGXgvsC9GbqSBPMahqNRel6+QGVY6Qf6qpOxhyYH7K1jswFc6CK3p5OK5
+ CsqBqY2HGzRNwT9hloQ==
+X-Authority-Analysis: v=2.4 cv=b70ncdGx c=1 sm=1 tr=0 ts=6b2bd7d9 cx=c_pps
+ a=gIfcoYsirJbf48DBMSPrZA==:117 a=gIfcoYsirJbf48DBMSPrZA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=l0iWHRpgs5sLHlkKQ1IR:22
+ a=TtqV-g6YmW1Jfm2GSLaY:22 a=M5GUcnROAAAA:8 a=mNpYCGKi7hMDfxw8H_gA:9
+ a=OBjm3rFKGHvpk9ecZwUJ:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA1NCBTYWx0ZWRfX38N+mGJ91r1t
+ fvMJoRmVZDwo16GDHMhsV6K0EbDGeGQhKIzC/Ms03cEi6qTgqVKFQT+4eiiMv68nbZA1eentNz/
+ +MzIFjTHwqOM5z+1Xb0B9WBoJqG4VaU=
+X-Proofpoint-GUID: VSrhjAvJaHdD74c7rmG3AQuhw6v2JZ-9
+X-Proofpoint-ORIG-GUID: VSrhjAvJaHdD74c7rmG3AQuhw6v2JZ-9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_04,2026-12-23_01,2025-10-01_01
 
-On the HP Laptop 15s-eq3xxx (board 89FC, ALC236, PCI SSID 103c:89fc),
-writing 0x5757 to COEF 0x36 in alc256_init() makes later parameter,
-amp and pin sense reads return 0xfe05. As a result, plugging in
-headphones is not detected during playback.
+From: Subbaraya Sundeep <sbhatta@marvell.com>
 
-Any write to this COEF reproduces the problem after an AFG function
-reset, independent of the value. This was checked with 0x7151 (the
-value found after boot), 0x5757, 0x3717 and every single-bit flip of
-0x7151. Another function reset recovers the codec. The root cause is
-unknown.
+Simplify NPA context reading and writing by using hardware
+maximum context size instead of using individual sizes of
+each context type, to have a uniform size and convention across
+contexts. NIX_MAX_CTX_SIZE (128 bytes) is reused for this, as the NIX
+code already does.
 
-With the write skipped, COEF 0x36 reads 0x7151, both before and after
-suspend. This keeps the 1Ah loopback to the speaker enabled, unlike
-0x5757. I noticed no audible side effects.
+struct npa_aura_s is padded from 64 to 128 bytes so that the 128 byte
+copies stay within the object size under FORTIFY_SOURCE. As a result,
+aura WRITE and INIT also copy the padding bytes supplied by the
+requester into the AQ result memory. The mailbox layout is unchanged, as
+the request unions were already 128 bytes wide.
 
-The machine already has a quirk using
-ALC236_FIXUP_HP_MUTE_LED_COEFBIT2, which does not avoid the problem.
-Add a fixup that skips the write and chain it to the existing one.
-
-Tested on BIOS F.24 with the same change in a patched 7.0.0-48 Ubuntu
-kernel module. On for-next it has only been compile tested.
-
-An AI assistant (Claude) was used to analyse an HDA verb trace and to
-suggest the bisection steps that identified the COEF write. It also
-wrote the code of this patch and drafted this changelog. I ran all
-tests on the affected machine.
-
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-sonnet-5-6
-Signed-off-by: Alexander Mergel <alexion4@gmail.com>
+Signed-off-by: Subbaraya Sundeep <sbhatta@marvell.com>
+Signed-off-by: Nishok A <na@marvell.com>
 ---
- sound/hda/codecs/realtek/alc269.c  | 21 +++++++++++++++++++--
- sound/hda/codecs/realtek/realtek.h |  1 +
- 2 files changed, 20 insertions(+), 2 deletions(-)
+ .../ethernet/marvell/octeontx2/af/rvu_npa.c   | 20 ++++++++-----------
+ .../marvell/octeontx2/af/rvu_struct.h         |  6 ++++++
+ 2 files changed, 14 insertions(+), 12 deletions(-)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 4914343ea..25a225c99 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -499,7 +499,17 @@ static void alc256_init(struct hda_codec *codec)
- 	 * Documentation/sound/hd-audio/realtek-pc-beep.rst for details of
- 	 * this register.
- 	 */
--	alc_write_coef_idx(codec, 0x36, 0x5757);
-+	if (!spec->skip_coef36)
-+		alc_write_coef_idx(codec, 0x36, 0x5757);
-+}
-+
-+static void alc236_fixup_hp_skip_coef36(struct hda_codec *codec,
-+					const struct hda_fixup *fix, int action)
-+{
-+	struct alc_spec *spec = codec->spec;
-+
-+	if (action == HDA_FIXUP_ACT_PRE_PROBE)
-+		spec->skip_coef36 = true;
- }
+diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_npa.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_npa.c
+index 334dc3e888f4..63c885e6ae2c 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_npa.c
++++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_npa.c
+@@ -116,13 +116,11 @@ int rvu_npa_aq_enq_inst(struct rvu *rvu, struct npa_aq_enq_req *req,
+ 	case NPA_AQ_INSTOP_WRITE:
+ 		/* Copy context and write mask */
+ 		if (req->ctype == NPA_AQ_CTYPE_AURA) {
+-			memcpy(mask, &req->aura_mask,
+-			       sizeof(struct npa_aura_s));
+-			memcpy(ctx, &req->aura, sizeof(struct npa_aura_s));
++			memcpy(mask, &req->aura_mask, NIX_MAX_CTX_SIZE);
++			memcpy(ctx, &req->aura, NIX_MAX_CTX_SIZE);
+ 		} else {
+-			memcpy(mask, &req->pool_mask,
+-			       sizeof(struct npa_pool_s));
+-			memcpy(ctx, &req->pool, sizeof(struct npa_pool_s));
++			memcpy(mask, &req->pool_mask, NIX_MAX_CTX_SIZE);
++			memcpy(ctx, &req->pool, NIX_MAX_CTX_SIZE);
+ 		}
+ 		break;
+ 	case NPA_AQ_INSTOP_INIT:
+@@ -134,9 +132,9 @@ int rvu_npa_aq_enq_inst(struct rvu *rvu, struct npa_aq_enq_req *req,
+ 			/* Set pool's context address */
+ 			req->aura.pool_addr = pfvf->pool_ctx->iova +
+ 			(req->aura.pool_addr * pfvf->pool_ctx->entry_sz);
+-			memcpy(ctx, &req->aura, sizeof(struct npa_aura_s));
++			memcpy(ctx, &req->aura, NIX_MAX_CTX_SIZE);
+ 		} else { /* POOL's context */
+-			memcpy(ctx, &req->pool, sizeof(struct npa_pool_s));
++			memcpy(ctx, &req->pool, NIX_MAX_CTX_SIZE);
+ 		}
+ 		break;
+ 	case NPA_AQ_INSTOP_NOP:
+@@ -190,11 +188,9 @@ int rvu_npa_aq_enq_inst(struct rvu *rvu, struct npa_aq_enq_req *req,
+ 		/* Copy read context into mailbox */
+ 		if (req->op == NPA_AQ_INSTOP_READ) {
+ 			if (req->ctype == NPA_AQ_CTYPE_AURA)
+-				memcpy(&rsp->aura, ctx,
+-				       sizeof(struct npa_aura_s));
++				memcpy(&rsp->aura, ctx, NIX_MAX_CTX_SIZE);
+ 			else
+-				memcpy(&rsp->pool, ctx,
+-				       sizeof(struct npa_pool_s));
++				memcpy(&rsp->pool, ctx, NIX_MAX_CTX_SIZE);
+ 		}
+ 	}
  
- static void alc256_shutup(struct hda_codec *codec)
-@@ -4791,6 +4801,7 @@ enum {
- 	ALC287_FIXUP_TAS2781_I2C_DAC,
- 	ALC245_FIXUP_ONEXPLAYER_AMP,
- 	ALC294_FIXUP_ASUS_GZ302_MIC,
-+	ALC236_FIXUP_HP_SKIP_COEF36,
+diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_struct.h b/drivers/net/ethernet/marvell/octeontx2/af/rvu_struct.h
+index 8e868f815de1..1e51ed197b29 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_struct.h
++++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_struct.h
+@@ -227,8 +227,12 @@ struct npa_aura_s {
+ 	u64 fc_msh_dst            : 11;
+ 	u64 reserved_435_447      : 13;
+ 	u64 reserved_448_511;		/* W7 */
++	/* Ensure all context sizes are 128 bytes */
++	u64 padding[8];
  };
  
- /* A special fixup for Lenovo C940 and Yoga Duet 7;
-@@ -4888,6 +4899,12 @@ static void alc287_fixup_legion_s7_amp(struct hda_codec *codec,
- }
++static_assert(sizeof(struct npa_aura_s) == NIX_MAX_CTX_SIZE);
++
+ struct npa_pool_s {
+ 	u64 stack_base;			/* W0 */
+ 	u64 ena                   : 1;
+@@ -285,6 +289,8 @@ struct npa_pool_s {
+ 	u64 reserved_960_1023;		/* W15 */
+ };
  
- static const struct hda_fixup alc269_fixups[] = {
-+	[ALC236_FIXUP_HP_SKIP_COEF36] = {
-+		.type = HDA_FIXUP_FUNC,
-+		.v.func = alc236_fixup_hp_skip_coef36,
-+		.chained = true,
-+		.chain_id = ALC236_FIXUP_HP_MUTE_LED_COEFBIT2,
-+	},
- 	[ALC298_FIXUP_RAZER_BLADE16_2025_PINS] = {
- 		.type = HDA_FIXUP_PINS,
- 		.v.pins = (const struct hda_pintbl[]) {
-@@ -8116,7 +8133,6 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x8870, "HP ZBook Fury 15.6 Inch G8 Mobile Workstation PC", ALC285_FIXUP_HP_GPIO_AMP_INIT),
- 	SND_PCI_QUIRK(0x103c, 0x8873, "HP ZBook Studio 15.6 Inch G8 Mobile Workstation PC", ALC285_FIXUP_HP_GPIO_AMP_INIT),
- 	SND_PCI_QUIRK(0x103c, 0x887a, "HP Laptop 15s-eq2xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
--	SND_PCI_QUIRK(0x103c, 0x89fc, "HP Laptop 15s-eq3xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
- 	SND_PCI_QUIRK(0x103c, 0x887c, "HP Laptop 14s-fq1xxx", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
- 	SND_PCI_QUIRK(0x103c, 0x888a, "HP ENVY x360 Convertible 15-eu0xxx", ALC245_FIXUP_HP_X360_MUTE_LEDS),
- 	SND_PCI_QUIRK(0x103c, 0x888d, "HP ZBook Power 15.6 inch G8 Mobile Workstation PC", ALC236_FIXUP_HP_GPIO_LED),
-@@ -8170,6 +8186,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x89e7, "HP Elite x2 G9", ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x89f6, "HP Pavilion 15-eg2xxx", ALC287_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x89fa, "HP Pavilion Aero Laptop 13-be1xxx", ALC287_FIXUP_HP_GPIO_LED),
-+	SND_PCI_QUIRK(0x103c, 0x89fc, "HP Laptop 15s-eq3xxx", ALC236_FIXUP_HP_SKIP_COEF36),
- 	SND_PCI_QUIRK(0x103c, 0x8a05, "HP Dragonfly Folio G3 2-in-1", ALC245_FIXUP_CS35L41_SPI_4_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8a06, "HP Dragonfly Folio G3 2-in-1", ALC245_FIXUP_CS35L41_SPI_4_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8a0e, "HP Pavilion Laptop 15-eh2xxx", ALC287_FIXUP_HP_GPIO_LED),
-diff --git a/sound/hda/codecs/realtek/realtek.h b/sound/hda/codecs/realtek/realtek.h
-index de95642bb..37edb1cfd 100644
---- a/sound/hda/codecs/realtek/realtek.h
-+++ b/sound/hda/codecs/realtek/realtek.h
-@@ -86,6 +86,7 @@ struct alc_spec {
- 	unsigned int gpio_dir;
- 	unsigned int gpio_data;
- 	bool gpio_write_delay;	/* add a delay before writing gpio_data */
-+	bool skip_coef36;	/* writing COEF 0x36 breaks verb reads */
- 
- 	/* mute LED for HP laptops, see vref_mute_led_set() */
- 	int mute_led_polarity;
++static_assert(sizeof(struct npa_pool_s) == NIX_MAX_CTX_SIZE);
++
+ /* NIX admin queue completion status */
+ enum nix_aq_comp {
+ 	NIX_AQ_COMP_NOTDONE        = 0x0,
 -- 
-2.53.0
+2.43.0
 
