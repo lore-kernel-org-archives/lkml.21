@@ -1,103 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798048352;
-	b=07LWD6gerlNVpVmfXZBkVKo87XKdTBL/AAb4+C7mzNhKyIxVJztipCfnSFM13KIZhEL7
-	 A9aR+nupDviYcpRnyTtFoaOsH5Hb/dNg2soir8raH72iYKyHfhe+ws3CNMriI2b6CpBnx
-	 bstPGi31l/bUZRL1CxsP1tfemZMdfEKLVrwpLLGrhYCXyjhQ9NPhPst+VKAc343tXojHK
-	 uPo6DUDRosOrw2yotsz839wFjb4Ro/8dxwLjRX4F9rJRaM624SHwT4tR23wJYDcI/aWiW
-	 aM+grk5Hukd8/ni0ZMJCanc2NIVoiWUhNpLypgDRLws7uJmx3n0Bgmwl8mUmJmKw2yA==
+	t=1798048453;
+	b=l/09/d/f+h82lNWJvmV8LEUqE8Vc4it+uD/owW1hPG78J8BMGstgeGaLY6HlTE5MvTvP
+	 lsGrVCTyiUKjmMBgjac5RNXX193LNPc2GEJM1DTIlWF/sf/zKXWNRWcDfPKlFc24/Xrgd
+	 3rEz72WLAv3+tDh/TzWSfYiPnjEFqUDxZptZn+Q15f/edF4sM/IJpi/JZLyfSnLMwsxMI
+	 N5d9XtHQsYx2DQuwnmuTkK85VSJ9s4Vm6BsKF4/8VXYayPigEHZS7KC4Y/37h6eYaG5cY
+	 9ist1UXhb/eC7O5exMFFD1RdEwlkIFoMKfiq5SxZ4i8WPMN748LsOKpSb0K3OHhQcLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798048352;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=e49fu7t0ObDlO530Hxk6C7J6rtwuvU2/lbaHMpAw78U=;
-	b=UyLeeIrKDV0VQt8pB+v4xZixRH80X4cCEty1UU0dusFkQagQIyjuEbFqQxJ6yx4113PJ
-	 /D4k7HajKhExeh/6/o72gOR9J9Q+xKekrtKE12+6DdiMnsCJoQ4XpXcfr3ifEXw85ZFgq
-	 ldlPZn04P+qNGnfMsqfOvbZbc05c1oLeCg0BnJdbNi4ik3Nf5y785t2Y73Bg7NGd4Z8Jx
-	 WxGRgV2BeoanpGAlr/bEbFo/4XiH5NHfdJWYfKOLV4Wjwp1gkzGfdDSHlj8yyhoJUenPR
-	 XmwF3I2Uz+WQfPFytMcmtOTU3dZrqm16FW0pD+x+mbzga7DQAd4K90tUNoZhlMMcUrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798048453;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=2qUNBVG+TMZW+fgazM97innkLjhAm/p9X/MIrb0GVpI=;
+	b=ceT7SiDc+ggQFORN+maYTf1PiZowsVuSXa22zN85Me8g7ypG2cDFyg+kmDoHobqxa0nR
+	 9X8E0LLXuW1YeNz0qo7sSsC1C1mmkbAOMcBVphJPP1vMO67BvPCbp64167J9hkOAY875j
+	 7I3L3GTdOc6WOLO+Xvg9oMyTY2WP90+O8JO7TNnujAhM9y+kAO+1Xyk7cQ90B7teGtWq/
+	 qEtm2KccF+eSfof/rz829l2SX74VYdYfDOvO7z12dlv+oB8FQwdXFRRIBobbNAXfVhIk7
+	 6NEP4E2uf4NTy98FUBPT4zLIZxtsUdT8JqxNAuQWkCWHlW92xuKwh9QjyKKIRj1uLmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=PPmhY70s;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="C/1mjCoj";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83C7A606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:52:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83C7A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 97CEC606A31A;
+	Wed, 23 Dec 2026 17:54:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=PPmhY70s
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd8154f27bso16483555e9.0
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 09:52:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798048350; x=1798653150; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=e49fu7t0ObDlO530Hxk6C7J6rtwuvU2/lbaHMpAw78U=;
-        b=PPmhY70s16SuBrQpjl/XJ+FM99q2UsT20TOk6szLxBHOMY9AejQnvDjWj0d3p8gjOW
-         wfXhtkMm1I+ViSkO8PpqtkebRRbrRpm++NgLH/C0Zkie1ubt7WpXI8jnvknaG22wsVPV
-         ani5v0GQopNYWIjmQDsmkFpAjqH3B6D4vALZzv/7wKBXlhYdDV+e/AlZTdgCxWpdTOUz
-         SDHSkOzdVAEHc5072tVrnXAMHn8nTdmV/tMqfgY8dvTI2f7Z+KTl4ce7xZLLRFw0pCgx
-         2HhYyN2cjGa0xEo7Ws468wJpOwvQFIr3PneseXLbRSNNcxnEezjEGhuB9FUJQd7rdkE3
-         lj+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798048350; x=1798653150;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e49fu7t0ObDlO530Hxk6C7J6rtwuvU2/lbaHMpAw78U=;
-        b=bOwONbEZp3Pne9f0+si8+LkzB4nUSZ+AMDGt85noL7IVAm4Z/CW0vEkSsDW/UEBwU+
-         uoamWXhsTI02nbPtpC+1S5E10F9Ne7dAQOJNbDSJMnGfYhtmLeBxddukq2B+hxnm531A
-         Ktq+VxRxfRPaBWj4oX09ABFZRxbyrprB58BMUo8+xNLGfxB02u4IQgq5RPT2tG9ALv/8
-         7D8K+yZL4CWzlfwLKf4n36QfXWZXk/8geF1DJ2247XJQBSXLxo38brHxh62F0znQDojp
-         k9LAcV1M5bNQ0PqIRRjmhgvy7sqmb+3OnGrsT/om5Vj4vWbd2NkUBRcU/i6ZfAkC2fwM
-         vXxg==
-X-Forwarded-Encrypted: i=1; AL+hErHIKsx5TzASOpZrO1p0VuPOQFcmACFLPYu68Kb2bB5xBsEsLCyWjke42N4XbNLRrzxdpbRSS+o1gm+YGaY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFZbP1cXmpXQgxgdr+JCGKpy5xGh24GZaFh2ZJoVDOGjZLdgfGF
-	egXpBQtaM1WdtPqiIrB2y59szVYn++Q/0zDo6F14XGwTN/N/FrZycHGbNNlKPuH69xg=
-X-Gm-Gg: AZFdTZc9a24EvaDL+zJztmP34Y8beouLOxH0A/c1vLMeKdNOzFriiUC6zKNquEJN4v8
-	QZojVaYwCFt2pmmRwPDP8UrjTvVDaKtb/F/qzKH+S+Da/K4rUvSiuMDEFLRNo6u6hzHstVMQDyl
-	aTPC6JkjkVQQZAGQHlNKLTOmEJ2g8bkinQiEnNFE6SEFquOLjrxY8gW85vYPd8c9OMAZqEX+HdO
-	d5nSgDuMDG6PCD/l+AFbE9r/dWSZG6Ww03Jz3zjmfIeKNURbM2HeK1UpEhNBao8yPDIHNsSY5+Y
-	HlnnaRYozPFI5g2H4D6vZAoXWjuvTA7CJWasASWKs6uVGAqeL0UjQf9LVmNlLPB4gBH1Wfg/klH
-	tvSW2Ba+sKPBExLa5A6NtJ6ZXUt0d+5cdbv49RYW5TjoJUNKdfQKWIhfA2wQgsuYZyLdaU7pDo4
-	E2PEpBFh+sOu9sEAg2QsdCJUphJ3RFIXEBa/jQoC3aOlgXjBUB2Ki7sicxwon21irPFdz2eJY/Z
-	enAm5NOjsvykDagw/fS6oPmE4acDZE7njJ3/bQSkiQDUDDgHceGpLg7Mm77DZg6eMyuVUz6DXjt
-	wIZZbQqGs4oEtnLPlAYAteK2KVaCyCxoDo3YvCH+6d2E7XsISsGKOTLnidwurSq5Z9QvJr9dbA=
-	=
-X-Received: by 2002:a05:600c:5246:b0:4bd:c0ee:2050 with SMTP id 5b1f17b1804b1-4bdcf8e35ffmr111010495e9.28.1798048349946;
-        Wed, 23 Dec 2026 09:52:29 -0800 (PST)
-Received: from pathway.suse.cz ([176.114.240.130])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f95dcsm391245755e9.7.2026.12.23.09.52.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 09:52:29 -0800 (PST)
-Date: Wed, 23 Dec 2026 18:52:27 +0100
-From: Petr Mladek <pmladek@suse.com>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	John Ogness <john.ogness@linutronix.de>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-	Peter Zijlstra <peterz@infradead.org>, printk@lists.linux.dev,
-	linux-kernel@vger.kernel.org, Kees Cook <kees@kernel.org>
-Subject: [GIT PULL] printk for 7.5 without the controversial changes
-Message-ID: <aywKW2RlP7DJ-Sdu@pathway.suse.cz>
-References: <ayqzfj2Z0jcme4Y4@pathway.suse.cz>
- <CAHk-=wgOs=mO_zSA3PH9sgFwh1jmw=Xn=wkjOpd=R3o0=d6jtA@mail.gmail.com>
- <ayvkYvMHUaXayMX8@pathway.suse.cz>
- <CAHk-=wji=o8Sbx+JgFa+yjBAT+9uPttJFYE3OE9zvUW7hzrmnw@mail.gmail.com>
- <aywHlyeD69f-XJBt@pathway.suse.cz>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C/1mjCoj
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A4FE01F000D9;
+	Wed, 23 Dec 2026 17:54:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798048453;
+	bh=2qUNBVG+TMZW+fgazM97innkLjhAm/p9X/MIrb0GVpI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=C/1mjCojI/kCepcOehiLsXGFziFWBnvfOPxR+IC8fwRa1WW/cTpOt2MWH19zo/uMg
+	 wyRha4BteX80kzZbzbNLDuP6MfSKHbdJgTwfjulUMYbM4i1w+Q11sP14z0trj99S4v
+	 4MCrwahCVqtXgluRIBZA52z17DXjsekr7AqOpLyDMINzsZNju1Zk40Bw29z5otJL6j
+	 1QUa4/nU5bGID75vMkj9DA9lrsLMpWHX1ia+uyN6d8NrpyhpIfDL1lvGjcqg/KhOu2
+	 8qgeDCDPWa3qLCIO19UYKAyJ9qcDM3XRsZVpxMQ1tMGadzKSIhHndj0jdvggMLQ9u6
+	 JyMlc4+rjptmg==
+Date: Wed, 23 Dec 2026 19:54:09 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Li Zao <l1za0.sec@gmail.com>
+Cc: peterhuewe@gmx.de, jgg@ziepe.ca, ae878000@gmail.com, mhun512@gmail.com,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
+Subject: Re: [PATCH] tpm: nuvoton: balance IRQ disable after a raced interrupt
+Message-ID: <aywKwRC94oKFdpMU@kernel.org>
+References: <20261219081937.720847-1-l1za0.sec@gmail.com>
+ <ayr5VmdfX23zpobN@kernel.org>
+ <CAAwbnpfy7H6x0ZSpE6bGr3-fD6KWk+Z5BxiwYSLu4ZmHqzR73A@mail.gmail.com>
+ <ayvxZYWqiM_gV4GK@kernel.org>
+ <ayvxpTCxC6f7Onhx@kernel.org>
+ <ayvyR6vufmwkMiyb@kernel.org>
+ <CAAwbnpcb5ziEZ1p4ae2wKX_+qxBi=td-sB4xjO-gAWa_1t2SvA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,62 +65,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <aywHlyeD69f-XJBt@pathway.suse.cz>
+In-Reply-To: <CAAwbnpcb5ziEZ1p4ae2wKX_+qxBi=td-sB4xjO-gAWa_1t2SvA@mail.gmail.com>
 
-Hi Linus,
+On Wed, Dec 23, 2026 at 08:56:16AM -0800, Li Zao wrote:
+> Hi Jarkko,
+> 
+> Got it, sorry about that.
+> 
+> I checked your table against myself the code and it is right.
+> The last enable_irq() is from the next wait. It only gets the depth down
+> to 1, so the IRQ is still off. That wait times out, disable_irq() puts
+> it back to 2, and it just stays stuck like that.
+> 
+> With the patch we undo the extra disable right away, so depth is back
+> to 1 before the next wait and enable_irq() really turns the IRQ on.
+> disable_irq() already waits for the handler to finish, so it's safe to
+> check intrs after it. I think the patch is correct.
+> 
+> Sorry again and thanks a lot for looking into this, we learned a lot from it.
+> 
+> Yihe
 
-please pull the latest printk changes, without the controversial
-vsprintf-kallsyms topic branch, from
+Thank you for the contribution :-) I keep a brickwall what I
+can cope and what I don't. I'd like to also believe that in
+the end of the day, some deamnds also make you by yourself
+appreciate your own work.
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/printk/linux.git tags/printk-for-7.5-without-vsprintf-kallsyms
+We're all learning how this LLM works  for the industry.
+And this is how it the "define" part is executed (i.e.
+necessary friction).
 
-================================================================
+Nothing personal.
 
-- Preserve the sign of seconds in %ptSp
-
-- Prevent infinite spinning for nbcon context under port lock
-
-- Print irqtrace events in emergency section only from lockdep
-
-- Do not skip entries on page border in printk index
-
-- Code and documentation cleanup
-
-----------------------------------------------------------------
-Avi Weiss (1):
-      printk: Fix skipped entries after index iterator restart
-
-Breno Leitao (1):
-      lockdep: Move the emergency section out of print_irqtrace_events()
-
-Chris Down (2):
-      docs: filesystems: proc: Document the nbcon flag in /proc/consoles
-      docs: filesystems: proc: Clarify the p flag in /proc/consoles
-
-Eliav Farber (1):
-      serial: core: Don't spin for nbcon ownership with the port lock held
-
-Hungyu Lin (1):
-      lib/vsprintf: Preserve the sign of seconds in %ptSp
-
-Nguyen Ngoc Thang (1):
-      printk: annotate the intentional data race on the data block id
-
-Petr Mladek (1):
-      Merge branch 'for-7.5-uart-lock-fix' into for-linus
-
-Safocl Stollmannovic (1):
-      printk: fix duplicate extern declarations
-
-Zhu Jun (1):
-      printk: ringbuffer: Annotate speculative record reads
-
- Documentation/filesystems/proc.rst |  7 ++++---
- include/linux/printk.h             |  6 +++---
- include/linux/serial_core.h        | 38 ++++++++++++++++++++++++--------------
- kernel/locking/lockdep.c           |  9 ++++-----
- kernel/printk/index.c              |  2 +-
- kernel/printk/printk_ringbuffer.c  | 28 ++++++++++++++++++----------
- lib/tests/printf_kunit.c           | 15 +++++++++++++++
- lib/vsprintf.c                     |  9 ++++++++-
- 8 files changed, 77 insertions(+), 37 deletions(-)
+Br, Jarkko
