@@ -1,122 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797994883;
-	b=wgVYQEByTAlKjI5Wf8SZqrhsNiX6EboNuwrdAoNL1mCAHm6+flVWjFjsoYyDknWeZGd4
-	 dmbxyAIdY+Jk+I53Z6qT61p+GB11nVsCt593OKTZDSsEKUQjrKro5CohcGoDn6IzzCvs7
-	 4lKyMTU2L397/SyfSacxEqBBs0kFW/2raAJ9eRXIGqABKIGxQuOGwFGVNXfjmXGAXVkHQ
-	 kkKmDiIOTPNN0ipQUUtnxcty4PJlY2Y0M6o5ididwOVgevuQqV45JvCvxOPaA7lpYb/3Y
-	 ONajHUVmIehXc4Ty7Wq8YhJjsvLyri5H2cVNAB39T46ajk79+PCpMdezZhxKHX0Uoqg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797994883;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=KMHJjpy193zsgHMS9rUk8QZq1G6UJYjuxBsKwuGgg4g=;
-	b=UyBzsKmT5IkFSsw6SPq8EnSFsx9w/Pbt84Wl++0VP9z/zamAmeznxS2tJhBXXkjPkEhL
-	 Ww/s2fh6Qhh3oKrH2cXmgjFX74gRNs11oINnqGWmYZKC7+wuT6uYrN0ijiJP5DM6cwQRe
-	 J4D8WlMen+nODHUfRUOinZl78y766RftfCtoe8P1gs68KOELrJxdI2Isv+0YVdkD2tvNX
-	 ClEJhQEy5o99QKIoz3MGKtyFlagvMc8TtAFd+hxxdKSH9r9kVTiYAQrL4/HDtJwjQQ/nL
-	 5WkDEOU81D+sqEZh8eLNvCIv9NxzRQPaOczaAZ6PE4DuOjxr28TcZ23GANmf489mfuQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=G1wSv1EI;
-	arc=none smtp.remote-ip=209.85.218.44
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.38
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797994994;
+	b=WFFKXNY5RlGOx7icZxHDxJ+dSgeAA+2yGsN+UzHZTkGWMHjLv8Ha/V4UX6HSbex4G2+Y
+	 TycWTWgDXLslcbOoT+HnMx3NFbpRDFT56zyyJQX6ob5SRhP7SuIFz5sXTI7run7FJT5ul
+	 jPLToNopVmKmFxBeRuFg4/yjiZJV4tH0+JqRgs1magbbVCnk1cxrUUnjy2oXtq255XqHe
+	 w5mZt8HZMC6ADk/X6Y+ih/ZH8xYcdwiusb/rti74jjfEPZu1+71XFr5/v+2SlYfrTCrE2
+	 ybHFrI3quAvDVmgsoUG7tZ6tO3ochhZ4q2Vj/UhC4nyn/tfD8AWlDEmgA2vG7PUN6Yw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797994994;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
+	 CC:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=VNqH5RjPpKx6Xf7DzmzuAMPM8/rR6TZFVhT21PAvxMY=;
+	b=Sjr9A7ImykCAsLNH9XGXSfkbQW4EroDu8wOYOtqQT+mSsla1oP2lK4j8V0AKZQzq3DXA
+	 mcUdpP9U5pAyae7WivR/SVyyvUBKhLz5ARyP2lBIk9XOmLiqZBgzgIa7JAiCUvIm0ZA7/
+	 wj0snxheSiMNAkElrKW4Vgx67E8DKOd3jUWtm838A2Uwu7a/X3b6NEXmAZ/3EdlvdI7dv
+	 Z31zxh3va7CHDaUnbyk9dsyH4GcxQU5Dr0KMJ37PXq1vcNWD+/Io+HDkZWFxcLzEfBD/t
+	 dEqeRB75bMx71Rzw6/NiNx4DUVX82G7Cb23J+Sr9sC1PdZPC4PC4t50mMlkkjKQk4aA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="d94p/qC2";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.38
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010038.outbound.protection.outlook.com [52.101.201.38])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C9CC60A5BCB
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 03:01:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C9CC60A5BCB
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D13E606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 03:03:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D13E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=G1wSv1EI
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c56c646b924so222142566b.3
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 19:01:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797994881; x=1798599681; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KMHJjpy193zsgHMS9rUk8QZq1G6UJYjuxBsKwuGgg4g=;
-        b=G1wSv1EIsBF36k2qvoAUEyhDq78J9hqNbPPcaCNYMCYSn2TqKJ/DE/1FfhJKFL33wH
-         D/3LiaP9UWBkeiD6oV4/ltbH8bkMoWAiBcIsWcW74BE6Sjja3TyFkk1QJ0gxj2HUDzgT
-         ok3Np5MSNpzGqQZOapD7WDMykLwNp9KH8j+VsgbJfbYYinSynaC7yHv5MZvhC0gAajVZ
-         pZTp7sWX2YGoebY6I6oFubMGoClPCojnG7cOGsRbR+sZ9akaZ9+zfLSUhIdbluRwvsoH
-         mocI4kXhUIqpIpS8YSyV6S2m6GhYb/6kWR3XDlJa8qfLKPea649A8yuj4PLzaXQsbbWS
-         VdvQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797994881; x=1798599681;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KMHJjpy193zsgHMS9rUk8QZq1G6UJYjuxBsKwuGgg4g=;
-        b=fKsx40Vc3ABojl+aaKpBRjEV/BFaQ1Ga8fz8IU4irIBl8bSyoMQmUchCf4tjBOQk9W
-         WtIH9kL5vvDw/+8Y0KJXFMxq3lyj4lDzqWzrHseykXMd14bML7A3wz008CPh8C2l7LgC
-         XGfWOWIebqV4L8QN1WliZU0MBcUBtz1MPGrf3eG5EpAFwBHzEUSY8AwycMFsiIZSP4zZ
-         V5Muynf9BYQOzui94Rf2NLuqmpOqNKHrEZ00V1f49VpPrVFFJO9UCjeB0wfKN5+v02Hh
-         8mrTk8Q1EEuGrzH9R1wfN19sGcP+qcyaikG3pMTNeQniSz9siN/LT8wlDNT2blaajmV2
-         puVg==
-X-Forwarded-Encrypted: i=1; AL+hErHiHruZRKdGvCM4wfUBt+L1J+vCSuEP/DwNgcffhhf4Bta9fW//FAcV776LOY4Hy9edOF9rkjZuJP8aQeo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGLl9afBqEEL4CHna2IZgn7XVuoWCwcjeymJP2z0YM67/peWRC3
-	uHVtQSC5tcIptq4r0VU8j7wqLajRdN0BxwixMeHp+hIH62kEOqFiLGkDCLN6jwePgQ==
-X-Gm-Gg: AZFdTZcH44fChwPuLqirVOyBLT9pn9bLufwk8Mi8U4jA1MRjAfDmQ/sZXvg8BlE4mRd
-	ZnIXgOG/t+ACSfOI6M6c18D0Z5unrJTKSBp4pLCTG6bBCcXJssIK5dcHmjAiSHc3JK4fBTiK5g5
-	XkQ3Kqx5jqf+P+9J8Ufz71Vge+PqVhZnvPSFKpiMzX7sDk1c4BNrrclxUhGYktguIPZ5CRtvNhd
-	DbCZLrW3j5x/mme1Q9xeKwgF3Eo0w+u3nsCw9APj8URt/v+1giUmbNZadl6SGIsfiLOOUUYiHv2
-	Jfy061BWrDjGdmHN8foPaGdDiSIj0ajVSgjJSyDdB1OD6B+Hc0+nrvHzFADJETMYmxvtaf8wmcC
-	KAuABoirV98fpLCvRCWm8DZdx66EU12y3zcGMnN0cyLqwv59UOBStJldutpqobVlU0gC46j6y3o
-	b1mOQhex9lqejM/xhfAu9zukeiXKzc8eoht4u0l6LfPBub8ELHr3R8vrp+Rl09DefhbQfZueHQT
-	jti5TDgD8goCak8xI288++NLhvl6gLgA6uayUlwNOyPKbfrju2k7AJ9txVxFfmSUwmVIob2AUQH
-	wpMfbfd5bBMZUetnP25W0tqm6aSnqSQU2Vlqai9Rf7ewiL79VsCNq3fouilMo8pBFzK1fI+zmNY
-	kkxIsjLE5p9zkAa/qRHODTC7PQ+uWaYK0xd+V6q4qQCnfGBmu+GAlE+Kir3aYubiUVk4pr6qvqW
-	B9GYsm2o14Pq7TguRKJaVf8pY/gF8i3wpOnEKN4M8X4IEsVYbhXxPF7oxgWcP8ToxEHXYoqeI1M
-	cC3WgC3m2IntRJiABjZBthGaqH0nfZ72/HwDknZ46qcpWIVS3xqxlK2zbDxyhQf4pbb2Mq3QluM
-	jPCxFhcP3yuvEfp3K4ft9H1pZ7gIPaCyaA==
-X-Received: by 2002:a17:907:3da3:b0:c52:750d:881c with SMTP id a640c23a62f3a-c59ea945d0dmr260371566b.42.1797994881362;
-        Tue, 22 Dec 2026 19:01:21 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a663265sm290831166b.84.2026.12.22.19.01.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 19:01:20 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: linux-wireless@vger.kernel.org,
-	ath11k@lists.infradead.org,
-	ath12k@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
-	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
-	Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
-	Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>,
-	Aaradhana Sahu <aaradhana.sahu@oss.qualcomm.com>,
-	P Praneesh <praneesh.p@oss.qualcomm.com>,
-	Sriram R <sriram.ramachandran@oss.qualcomm.com>,
-	Tamizh Chelvam Raja <tamizh.raja@oss.qualcomm.com>,
-	Kalle Valo <kvalo@kernel.org>,
-	John Crispin <john@phrozen.org>,
-	Manikanta Pubbisetty <quic_mpubbise@quicinc.com>,
-	Pradeep Kumar Chitrapu <quic_pradeepc@quicinc.com>,
-	Venkateswara Naralasetty <quic_vnaralas@quicinc.com>,
-	Muna Sinada <quic_msinada@quicinc.com>,
-	Sowmiya Sree Elavalagan <quic_ssreeela@quicinc.com>,
-	Balamurugan Selvarajan <quic_bselvara@quicinc.com>,
-	Jouni Malinen <quic_jouni@quicinc.com>,
-	Ramya Gnanasekar <quic_rgnanase@quicinc.com>,
-	Carl Huang <quic_cjhuang@quicinc.com>,
-	Maharaja Kennadyrajan <quic_mkenna@quicinc.com>,
-	Sathishkumar Muruganandam <quic_murugana@quicinc.com>,
-	Sven Eckelmann <sven@narfation.org>,
-	Gaole Zhang <gaole.zhang@oss.qualcomm.com>
-Subject: [PATCH ath-next v5 13/15] wifi: ath11k: check the RX error codes before counting them
-Date: Wed, 23 Dec 2026 04:00:47 +0100
-Message-ID: <22c1a2b966d24ad2ed896b75aafd09162b568802.1797994596.git.julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1797994596.git.julius@bairaktaris.de>
-References: <cover.1797994596.git.julius@bairaktaris.de>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=d94p/qC2
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=a2vtAkfCFFaHGMjECXTTjbVWFcbgAw2y45pe9VbmzIxof/02+sD5P84FWCC/kFON0VkK8TNBXrarpzpnJ7QtNwpLFPKxBqqoXynRRl60tSwY9J8AULmdP/lHiFfhEAfTwGQga6TKyFU/9QAy207q+swIMkdf6TKRnurq4E0rZq//nWbuKBQOu6tkbHmoDMc50Lsl+pwa+pwB+x24+OWFXE7AggoRT9uqEhKMNPprJqEpYaer8nRMVeImkx1Kh8/1dkt4046hno8w8c14e2pM1Xt/ujk1ophE1P2RGmCRlvK0GeFVR8JQm2UNsVtnOr3BaWPp8galPsB9W70wwzp6YA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=VNqH5RjPpKx6Xf7DzmzuAMPM8/rR6TZFVhT21PAvxMY=;
+ b=RRi2GGR/3UH/PyibuveIAiWINKoflty0CX6JGC5e/ALaWF7kw8I3lI5VxTgG5L8N/ZYCbbML0jvBHWE3N/dgJ1YGPY4k7/JDy6TMl6MKqWkJnaOG4kaUYX+411W4XanIbOr6IC1oNV8ukI3e+ytoR3zNxQ8BTZIkTzDHQDV0Mtg6OS8M7GZTx4haS7OH66pe9NaEC9yk/TqahlkvxnyygIv05lJuK0iSLzlkycnXdebuTxDwNSemdjqshHAr5yEwpL1uibdUqxyy8+NQ6OMEA5qdFqPKgFWy5WZOIzpDCT/SfJULgFdll/I5YZyMjJZTTBn4Qghem/agln/JbH/22A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=gmail.com smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=VNqH5RjPpKx6Xf7DzmzuAMPM8/rR6TZFVhT21PAvxMY=;
+ b=d94p/qC26yl0cEUDHmgDIwI7YZHJEIJ0FnenVTzO40GwfUn1J8bVKfiKyHXpfVmfjvoUUvpUJP10Qhs2xAva/Xyqy4j5uQUi5WG/A586l7t4I/tI9n96zTDiz0qKdKobMEoaNdMV2IYwHezZ69mSK5BlLl1lYUEt2nSxhf+oN94=
+Received: from BN0PR04CA0177.namprd04.prod.outlook.com (2603:10b6:408:eb::32)
+ by MW9PR12MB999210.namprd12.prod.outlook.com (2603:10b6:303:301::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Wed, 23 Dec
+ 2026 03:03:10 +0000
+Received: from BL2PEPF000352CF.namprd02.prod.outlook.com
+ (2603:10b6:408:eb:cafe::af) by BN0PR04CA0177.outlook.office365.com
+ (2603:10b6:408:eb::32) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend Transport; Wed,
+ 23 Dec 2026 03:03:09 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ BL2PEPF000352CF.mail.protection.outlook.com (10.167.249.137) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.13 via Frontend Transport; Wed, 23 Dec 2026 03:03:09 +0000
+Received: from SATLEXMB11.amd.com (10.181.35.170) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 22 Dec
+ 2026 21:03:09 -0600
+Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB11.amd.com
+ (10.181.35.170) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 22 Dec
+ 2026 19:03:09 -0800
+Received: from [10.85.37.185] (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Tue, 22 Dec 2026 21:03:05 -0600
+Message-ID: <30e4e3e4-802f-4f26-ad11-ed3eb544e012@amd.com>
+Date: Wed, 23 Dec 2026 08:32:59 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -126,70 +105,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] sched/fair: Cap per-CPU group shares at tg->shares in
+ calc_concur_shares()
+To: Taehyun Kim <taehyunkim.mail@gmail.com>, Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>
+CC: Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt
+	<rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman
+	<mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
+	<linux-kernel@vger.kernel.org>
+References: <20261222163945.101132-1-taehyunkim.mail@gmail.com>
+Content-Language: en-US
+From: K Prateek Nayak <kprateek.nayak@amd.com>
+In-Reply-To: <20261222163945.101132-1-taehyunkim.mail@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL2PEPF000352CF:EE_|MW9PR12MB999210:EE_
+X-MS-Office365-Filtering-Correlation-Id: e16ec985-df06-4627-a313-08df60a14657
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|23010399003|36860700016|1800799024|376014|7416014|22082099003|18002099003|10067099003|261028144727099003|261026140227099003|261022105027099003|261021121427099003|261021135927099003|261102123227099003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	6WpPpF2s2mmLQdEboH4yf6Gbi0Aznn3GEY8KghPfTmqr7ZjLvQuBqZotU/Fag6HNHD39df272QQURDEiRlfSqWjwBCjy+yoX13F4j/GTu61axBsB/oxD/mrVpN1cI+TT59Cys9lrxBe3ROEaThoAnmoytUI+e/GeV6bUhSVdwt/RrCPBHVsECS+CHTNxcN0YPzKnQgE+WNZCL8kfEvFyRUEiUpUOfE5MAFJqCiaM1oOnDBbLJmy3KMvLkn8sMgyggyP2PmAFYBdioPvVGvopSLWa8cPH2vr0WbkJE3gRMv2uEaSLFzrMNauRPR+TTtlPpRWqXLAlyTIE4kDLoS5ndr39YihdsiX0OnNAMSKtESF0NhbGc4ZUEsxJNRqNuZOcx5Qn7iyCdvRYa88hJTqX4YRRCRwXdX6xjIYVbA8IcRiERnDaMYQlJ3AU+I8+qGId89tf9DDca+axY3h2EHop1cWiWxDel/giFpDHZhapkilu6L53p0gwG75wImC0Y0lbBeD8QlqSe3/8HkOgP/dk2AE2CuJegeMrFnvxZXo12b5uX57ItJEDsUVWAQN7zqpjZhSfUSZSfmqNK4mWcgtr3saodpCYwRbIBptHcdBizDMxJHRfthyrs1E0oyWkHUcmn4yYikyCiCcmLwz5JsynjW19uhVwHe9o667PPJVdaJSpu0Ah3Sc3P6n9rgnZtVrXPwab5CvDcrwL2UQ4hqd4JQ==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(36860700016)(1800799024)(376014)(7416014)(22082099003)(18002099003)(10067099003)(261028144727099003)(261026140227099003)(261022105027099003)(261021121427099003)(261021135927099003)(261102123227099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	XmePAbg/jo+qdDToQvGB5LwsirFyx1XXXkbQa+YPySWohVqJgQwjMSEE2XAKkxvUwjQlharrrtVBS5DGj3nZ+EGIpI4IMg5XvjMz3wUQ4Vg3rh622zgG9NMkG5YJx6rkqyN7TNPWB4uDUJb/MWvnRRTn9GpC7nxdAmAHoB6SrQ3DcjIQ0FNQ4R7fbocgtp1/saJGLHufnyj+oGDEP8xrxvyakGLgf+Cet4MlbklMhGDmu3MUZG6plNlod21Fr/tU5pb707bpdtaLaUW8T3/Uu6h1bVcAb8Mrc8PhLlk0wrEzCChVlQI/nNeRgIPuT74WyEjcBOj1GMYDWsTHynkhYD8C76b5ex9+lGtAwRnet/6AYTxLLqtVxQalwb+bcp1ShzxjfLBnJveDRMl6dbGh85HMQng8vewtwY7fFQse4VjVKZhwOhLPpQ168yxYppa+
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 03:03:09.5668
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: e16ec985-df06-4627-a313-08df60a14657
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BL2PEPF000352CF.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW9PR12MB999210
 
-The error codes in the REO and RXDMA descriptors are 5-bit fields, but
-soc_stats.reo_error[] has 15 entries and soc_stats.rxdma_error[] 14. A code
-above the last one the driver knows increments a counter behind the array.
+Hello Taehyun,
 
-Count only the codes the arrays have room for. What happens to the frame
-does not change.
+On 12/22/2026 10:09 PM, Taehyun Kim wrote:
+> calc_concur_shares() scales tg->shares by nr = min(tg_tasks(tg),
+> tg_cpus(tg)) and passes nr * tg_shares as both the total group shares
+> and shares_max to __calc_smp_shares(), assuming nr scaling avoids
+> unnatural per-CPU weight inflation without clipping.
+> 
+> However, tg_tasks() derives from tg->runnable_avg, which still scales
+> up to tg_cpus(tg) even when load concentrates on a single CPU:
+>   - Pinning N threads to one CPU via sched_setaffinity() raises
+>     tg_tasks() to N while keeping all load on that single CPU.
+>   - Running one nice-0 thread on a target CPU and N-1 nice-+19 threads
+>     on the remaining CPUs via setpriority() keeps tg_tasks() at N
+>     (runnable_avg is weight-agnostic) while skewing load/tg_weight
+>     toward the nice-0 CPU.
+> 
+> In both cases, an unprivileged user in a sibling cgroup (with read-only
+> cgroup access) can inflate its per-CPU entity weight up to
+> nr * tg->shares, breaking cpu.weight proportional isolation.
+> 
+> Cap shares_max at tg_shares in calc_concur_shares() and update the
+> comment accordingly.
 
-Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
----
- drivers/net/wireless/ath/ath11k/dp_rx.c  | 9 ++++++---
- drivers/net/wireless/ath/ath11k/hal_rx.c | 3 ++-
- 2 files changed, 8 insertions(+), 4 deletions(-)
+calc_max_shares() uses a nice -20 equivalent load cap to prevent this
+exact problem. I suppose calc_concur_shares() can use the same scheme to
+be consistent. Thoughts?
 
-diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
-index 426ba22c6de93..0dd7fa0d11cf4 100644
---- a/drivers/net/wireless/ath/ath11k/dp_rx.c
-+++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
-@@ -4155,7 +4155,8 @@ static bool ath11k_dp_rx_h_reo_err(struct ath11k *ar, struct sk_buff *msdu,
- 	struct ath11k_skb_rxcb *rxcb = ATH11K_SKB_RXCB(msdu);
- 	bool drop = false;
- 
--	ar->ab->soc_stats.reo_error[rxcb->err_code]++;
-+	if (likely(rxcb->err_code < HAL_REO_DEST_RING_ERROR_CODE_MAX))
-+		ar->ab->soc_stats.reo_error[rxcb->err_code]++;
- 
- 	switch (rxcb->err_code) {
- 	case HAL_REO_DEST_RING_ERROR_CODE_DESC_ADDR_ZERO:
-@@ -4226,7 +4227,8 @@ static bool ath11k_dp_rx_h_rxdma_err(struct ath11k *ar,  struct sk_buff *msdu,
- 	struct ath11k_skb_rxcb *rxcb = ATH11K_SKB_RXCB(msdu);
- 	bool drop;
- 
--	ar->ab->soc_stats.rxdma_error[rxcb->err_code]++;
-+	if (likely(rxcb->err_code < HAL_REO_ENTR_RING_RXDMA_ECODE_MAX))
-+		ar->ab->soc_stats.rxdma_error[rxcb->err_code]++;
- 
- 	switch (rxcb->err_code) {
- 	case HAL_REO_ENTR_RING_RXDMA_ECODE_TKIP_MIC_ERR:
-@@ -4435,7 +4437,8 @@ int ath11k_dp_process_rxdma_err(struct ath11k_base *ab, int mac_id, int budget)
- 		rxdma_err_code =
- 			FIELD_GET(HAL_REO_ENTR_RING_INFO1_RXDMA_ERROR_CODE,
- 				  entr_ring->info1);
--		ab->soc_stats.rxdma_error[rxdma_err_code]++;
-+		if (likely(rxdma_err_code < HAL_REO_ENTR_RING_RXDMA_ECODE_MAX))
-+			ab->soc_stats.rxdma_error[rxdma_err_code]++;
- 
- 		link_desc_va = link_desc_banks[desc_bank].vaddr +
- 			       (paddr - link_desc_banks[desc_bank].paddr);
-diff --git a/drivers/net/wireless/ath/ath11k/hal_rx.c b/drivers/net/wireless/ath/ath11k/hal_rx.c
-index 75f7b8d8a0d79..e60a0d73a4d72 100644
---- a/drivers/net/wireless/ath/ath11k/hal_rx.c
-+++ b/drivers/net/wireless/ath/ath11k/hal_rx.c
-@@ -328,7 +328,8 @@ int ath11k_hal_desc_reo_parse_err(struct ath11k_base *ab, u32 *rx_desc,
- 				desc->info0);
- 	err_code = FIELD_GET(HAL_REO_DEST_RING_INFO0_ERROR_CODE,
- 			     desc->info0);
--	ab->soc_stats.reo_error[err_code]++;
-+	if (likely(err_code < HAL_REO_DEST_RING_ERROR_CODE_MAX))
-+		ab->soc_stats.reo_error[err_code]++;
- 
- 	if (push_reason != HAL_REO_DEST_RING_PUSH_REASON_ERR_DETECTED &&
- 	    push_reason != HAL_REO_DEST_RING_PUSH_REASON_ROUTING_INSTRUCTION) {
+Also, this same problem exists for calc_tasks_shares() too. Could you
+please update that as well while you at it.
+
 -- 
-2.53.0
+Thanks and Regards,
+Prateek
 
