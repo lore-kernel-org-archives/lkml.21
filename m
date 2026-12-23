@@ -1,69 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798027915;
-	b=nG3gthXcnSJZroWUzUGYcEquVS85oSgQk9ckgSatYud3Z8SjmjYYy8A85EomPGMG9PV1
-	 N/uq0U/T/00h1jyqofZP/HyFSXdK3bd92L0k2d26VX1bMhRV+orBb7emyaPjlQI8lyx/3
-	 7mRImLthzkea9POjMe7LCc/gDC+fhTghXSb5K/mqxJXDeQ78L5K5sHEJaNMQN1B7o3mqe
-	 IXX6n9yAtxLAdVOzQDRnCg1194YpF8UUy6dUXk3pWUmo20lrVV7iOc7MyUGt9fXFbO1jl
-	 uwAtqaE40EG17FCWRheBzemlo98ALgF8laVrrSOYkY7b4xKbhuYTElyEabtls5KXlTw==
+	t=1798028065;
+	b=eC5xm/qpD0zhEQifsJakpWaxEy56+Hd59nUZ77eHoOcgLBjLaf/nvKdicdhx0CVJWT7L
+	 qp1QX7KsruIIIyG/2DWBLG3xZFv+aEBfhG5rvs4J9dZuqjYenNciz9ZBB5LAtJs+rWkdh
+	 pjK8+cc4eFbsBk+bv8536AuOmjy77ADQvwFp+LqBeRCJVU+UJgB/Kf85Cz5OxFbIrLQzd
+	 i9qfzNPgewRVcp7jnmBS67eOGv7rTrALC1J13vOsfc31DRZsTCFwOwfmTwCHbzUf42OoE
+	 ZhYwntHJmRcaJJQY0S7GvETnoMip/JnR5+nOtyZjzOZcMCngao+7FuaeAaHMfi+A4pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798027915;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=PJd3Tz2ZFuxfQytR7PUgECLOlUmvsdWE7Z5KyGoAzDo=;
-	b=Es0IkmGvlckVRevINrL62Ebl4D/o3nVSJFCAQUfyiUbOS1LUEPV8hUYzz/S4YqMgEDW+
-	 OXrIuGa+q6j3dyh6JL9WmeWKSxMfgilqoRN7hhl5ta//uMkwXrsYhqVVWyRtBUPrS9n+9
-	 192sQM8QX5si3Ig5SPLQ6O1Whzk2KdcHAlK0t7sVSUzQgoCPl3tafC4L80O2v66T62JoC
-	 6g5diUEdnXtYxq4jeykWvK0IIm9xvCuJ/z3TymXqZZfJRMNzie4LgK+UXAWMapx5QZ3BM
-	 mZbFpxRRc30J94z0FFMVJDtFpl6EYkSDMHI57MPSDhtf+QYPrvIRuGvA6ALyWpWLNKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798028065;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:Reply-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=Zvpvwxl9qJlfi2toPlYfoM3H+7+Al493L47Ih91Q3Fs=;
+	b=27wVmsfCuk/ZfvIIIRdGeMDrdefVyNF+NZC2KrKAt62f0C9vEoAji/l4u1EbZHS9eLj0
+	 MKjo0prsuEShgptu6jZIma0Wd9739E8iw21C09S9lR1ObT0tcATsgiChIgehpYde4Q+F4
+	 P9lDECVJTlU2QslImRIsalLr5xR8u8uzC2sI8t2MODrRbOp2jVwmSWbqlQ1sCVqYQiab7
+	 mbxCEYtQluJ7zWnuSNTN7ZWXAqTlQ7jBhLWtOxxhF2zdRdPs5ManUpvcJTd1YeeImknUp
+	 I9tnekS29HLPiK9SE9FvNB6pQUVfyp1Rj/30tVBYxdundyqrl6xurExJltgyLC4373w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KyvQPA1o;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=V5Cy4KO9;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 094CC606A31A;
-	Wed, 23 Dec 2026 12:11:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83BAA606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 12:14:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83BAA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KyvQPA1o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38E0D1F000DB;
-	Wed, 23 Dec 2026 12:11:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798027914;
-	bh=PJd3Tz2ZFuxfQytR7PUgECLOlUmvsdWE7Z5KyGoAzDo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KyvQPA1omqIeYHST/QY71d0/b3swcY4mJDzrdefvB6u4RIFf0guwdkEocPUbCr3PJ
-	 HqupLVh/76k7E0gK5TbTBhw8arYJ1pKKbMigaXUVzpAB88naVyzYc+Bgw84tRDhkdZ
-	 g8eRPhX5CTB3+6C6yushHtKPbnqXweuIMYgy2IfQU0WHLXiauFQlbmZgPhnNATksbl
-	 wz5voL8jYM8TB9jM+ySpsa5L0qABMlEfG5CEWzcmns0Grke/fmUvYmIdKsu9NX2Ovb
-	 2yP27TzXZRQPS0E2W3IPlp13oRknYG2uvTYgLPvWe4TTsRfLJayu0fGwz8LIu5qSn9
-	 Dtb18KqILb0Vw==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Minghuan Lian <minghuan.Lian@nxp.com>,
-	Mingkai Hu <mingkai.hu@nxp.com>,
-	Roy Zang <roy.zang@nxp.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Ioana Ciornei <ioana.ciornei@nxp.com>,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-pci@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	imx@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 4/4] PCI: layerscape: Read populated phandle argument instead of uninitialised stack slot
-Date: Wed, 23 Dec 2026 12:10:19 +0000
-Message-ID: <20261223121058.1406652-5-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-In-Reply-To: <20261223121058.1406652-1-lee@kernel.org>
-References: <20261223121058.1406652-1-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=V5Cy4KO9
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNC4jfX2224107;
+	Wed, 23 Dec 2026 12:14:09 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:to; s=pp1; bh=Zvpvwxl9qJlfi2toPlYfo
+	M3H+7+Al493L47Ih91Q3Fs=; b=V5Cy4KO9BhtcPvArCLF1ARJ6cQG9gYVPL1oNR
+	k4mV8+FIYjPrX8iWJHXcZBb1Y4yl64jbj91ai02ZLjNMV3W1j7bO9n4bLN2vm2mx
+	R/h7z4sTD+fyFW2Bp3dSIXaCIFQucH4aZcAf6vXNljcuQvn+uyPEyWeIv3PKmad0
+	RJjtr8T3iTkPaDYsRVgeZc2y+8dJ/SpGYOMfge0HdcO0Ww6bwJB8QBuRtNcA92az
+	slWeNUftCCAVr4aflTaL7Zq1FD8Oq8/VOCHc7twIcPOMHw2Ayv1ya6iEQp6DAZBq
+	CzwZ+SxmryLdPPIM7ZEjRuHQMTl52PKF4YFHd45+jnuvST09g==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2sfy3m2-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 23 Dec 2026 12:14:06 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNC5Qiw1519069;
+	Wed, 23 Dec 2026 12:14:06 GMT
+Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jrctgg7d8-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 23 Dec 2026 12:14:06 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BNCE4Qw3473964
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 23 Dec 2026 12:14:04 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 6E16D58056;
+	Wed, 23 Dec 2026 12:14:04 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 34F655805A;
+	Wed, 23 Dec 2026 12:14:01 +0000 (GMT)
+Received: from linux.ibm.com (unknown [9.126.150.29])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with SMTP;
+	Wed, 23 Dec 2026 12:14:00 +0000 (GMT)
+Date: Wed, 23 Dec 2026 17:43:59 +0530
+From: Srikar Dronamraju <srikar@linux.ibm.com>
+To: Greg KH <gregkh@linuxfoundation.org>
+Cc: Shrikanth Hegde <sshegde@linux.ibm.com>, maddy@linux.ibm.com,
+        linuxppc-dev@lists.ozlabs.org, christophe.leroy@csgroup.eu,
+        linux-kernel@vger.kernel.org, ritesh.list@gmail.com, npiggin@gmail.com,
+        mpe@ellerman.id.au
+Subject: Re: [PATCH 03/11] powerpc/setup: Remove stale
+ ppc_do_canonicalize_irqs
+Message-ID: <ayu7B17CvIzRIz5-@linux.ibm.com>
+Reply-To: Srikar Dronamraju <srikar@linux.ibm.com>
+References: <20261222133726.206675-1-sshegde@linux.ibm.com>
+ <20261222133726.206675-4-sshegde@linux.ibm.com>
+ <aytK7tyzYcude9wa@linux.ibm.com>
+ <a39c3161-76b7-4f12-b814-48c43db10188@linux.ibm.com>
+ <2026122326-dallying-thespian-20d8@gregkh>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,62 +98,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+In-Reply-To: <2026122326-dallying-thespian-20d8@gregkh>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: pvjfjMWA59SCr9s7F-1R1zqIwguJWo4O
+X-Proofpoint-GUID: 1nvwOG70wuIoRNjwicb7AtcLPRuG_47y
+X-Authority-Analysis: v=2.4 cv=frBJ914f c=1 sm=1 tr=0 ts=6b2bbb10 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
+ a=ag1SF4gXAAAA:8 a=VnNF1IyMAAAA:8 a=RXGfJ0mP54cXTTutrFcA:9 a=wPNLvfGTeEIA:10
+ a=Yupwre4RP9_Eg_Bd0iYG:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA0NSBTYWx0ZWRfX0ZJ9BJFPenf4
+ ieQybDEYY6FBTllv4TyMu/Nr8vlEbYdpouNMXEqfKKbyp5sANKr3Q1eVzUkKF58FH6hNjvvigLl
+ BUjm+cRKsHTbCW05ctexOJXVcFBtWAQ=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA0NSBTYWx0ZWRfX6tfCfrHmu0Hn
+ vMhsqGXbWcFan0ByxN6hYzLLWXh4hO+i01S09Pdcs7Bv/hW6+uwkXHgFnp11eLdr8nQOzjIv5Tn
+ cwcaHFr1Ka7UWyFFL/ahxgV5tifh0KnZ+KvG8MmVFN1w/66Nk4LjiTtcQKvJFINDGmzaEowHwup
+ hPLCkau2XMrG0MnufV/FF7APfax37S7AEFFb2JHRf91jPj0OG6zPxV6KQ1R8tOXbJ6tfTCH7+Mu
+ +Q2Lr3EPuZJASpS4v+FVGMjpHpcymUGkk50d4G6dui9O3+iAyG/jS4uM98ry0HyuaU5cYMnVd9j
+ ZaIAd1enOkvkjo3Ataxo4jS9dlfMhoDWPPsS5RcHJmwvb0HJjeVlP7DJU/3OvboMYWlZcyrWlRc
+ thxb1RIXR0vEBlBaXKBiBvD3TM8YcbL8D+6OoI4ii2rBLQ+KVlNkJmZceMFJI4nCX1sEFXWLyrY
+ qsO7GoUdBy3yUYVDazw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_04,2026-12-22_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 suspectscore=0 adultscore=0 malwarescore=0 bulkscore=0
+ impostorscore=0 lowpriorityscore=0 phishscore=0 clxscore=1015
+ priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612230045
 
-ls_pcie_probe() passes arg_count == 1 to
-syscon_regmap_lookup_by_phandle_args(), which populates only index[0],
-and then assigns pcie->index from the uninitialised stack element
-index[1].
+* Greg KH <gregkh@linuxfoundation.org> [2026-12-23 06:35:08]:
 
-Replace u32 index[2] with a single u32 index and assign pcie->index
-from it.
+> On Wed, Dec 23, 2026 at 10:12:34AM +0530, Shrikanth Hegde wrote:
+> > Hi Srikar, thanks for going through the patches.
+> > 
+> > On 12/23/26 9:45 AM, Srikar Dronamraju wrote:
+> > > * Shrikanth Hegde <sshegde@linux.ibm.com> [2026-12-22 19:07:18]:
+> > > 
+> > > > -#ifdef __DO_IRQ_CANON
+> > > > -/* XXX should go elsewhere eventually */
+> > > > -int ppc_do_canonicalize_irqs;
+> > > > -EXPORT_SYMBOL(ppc_do_canonicalize_irqs);
+> > > > -#endif
+> > > > -
+> > > 
+> > > If exported, they can be used by modules outside the kernel tree.
+> > > Now those start failing. Should we deprecate first and remove?
+> > > 
+> > 
+> > AFAIU, there is no stable kernel ABI for out of tree modules.
+> > 
+> > https://www.kernel.org/doc/html/latest/process/stable-api-nonsense.html
+> > "Kernel interfaces are cleaned up over time. If there is no one using a current interface, it is deleted. This ensures that the kernel remains as small as possible, and that all potential interfaces are tested as well as they can be (unused interfaces are pretty much impossible to test for validity.)"
+> > 
+> > 
+> > > I am not sure if anyone is using but need verification on whats the removal
+> > > process for exported symbols.
+> > > 
+> > 
+> > I don't know if there is any standard process.
+> > greg, is there one?
+> 
+> The process is "if there is no in-kernel user, remove the export".  As
+> you point out, we do not, and really can not, care about external kernel
+> modules.
+> 
+> thanks,
+> 
+> greg k-h
 
-Fixes: 4c8c0ffd41d1 ("PCI: layerscape: Fix arg_count to syscon_regmap_lookup_by_phandle_args()")
-Closes: https://sashiko.dev/#/bug/linux-8ffdafa5-5a21-45d2-be37-1b51f2bf47a8
-Cc: stable@vger.kernel.org
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+Fair enough
 
-v2 => v3:
- - Collect Reviewed-by tag from Frank Li
- - Rebase onto latest linux-next
+@shrikanth,
 
-v1 => v2:
- - Rebase onto latest linux-next (no functional change)
+Reviewed-by: Srikar Dronamraju <srikar@linux.ibm.com>
 
- drivers/pci/controller/dwc/pci-layerscape.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/pci/controller/dwc/pci-layerscape.c b/drivers/pci/controller/dwc/pci-layerscape.c
-index 9dffcceafe56..35243ba26674 100644
---- a/drivers/pci/controller/dwc/pci-layerscape.c
-+++ b/drivers/pci/controller/dwc/pci-layerscape.c
-@@ -323,7 +323,7 @@ static int ls_pcie_probe(struct platform_device *pdev)
- 	struct dw_pcie *pci;
- 	struct ls_pcie *pcie;
- 	struct resource *dbi_base;
--	u32 index[2];
-+	u32 index;
- 
- 	pcie = devm_kzalloc_obj(dev, *pcie);
- 	if (!pcie)
-@@ -352,13 +352,13 @@ static int ls_pcie_probe(struct platform_device *pdev)
- 		pcie->scfg =
- 			syscon_regmap_lookup_by_phandle_args(dev->of_node,
- 							     "fsl,pcie-scfg", 1,
--							     index);
-+							     &index);
- 		if (IS_ERR(pcie->scfg)) {
- 			dev_err(dev, "No syscfg phandle specified\n");
- 			return PTR_ERR(pcie->scfg);
- 		}
- 
--		pcie->index = index[1];
-+		pcie->index = index;
- 	}
- 
- 	if (!ls_pcie_is_bridge(pcie))
 -- 
-2.98.0.rc2.307.g244b56dba8-goog
-
+Thanks and Regards
+Srikar Dronamraju
