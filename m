@@ -1,68 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797985401;
-	b=g0mo8Z5/rCmcptVDWSWfHD/llAyo/x6d/rHyhsnjMuekvCJfCizYGiquE5KoYZNg2MzW
-	 dZvyPNUZiCnhiZEzIIpGvjKkDPYBh2GXiD7QegPEX63Rmmem1HpylzB/rD6UFwGtHgrDI
-	 yOMl6qggQxMyYag8JpAexEL8meWpDfzXOTdgT80MQjrs/fnH992e5OP99lSIVTZ5EjG4j
-	 q7VDpH+W2Bt1I8YgkigxnFiEm0fGOwtxm7Tzt6Hv06KHaoqx7LHvOjHlEMHR89y8zzR8H
-	 lWDvf1gFdvNKKaOs4uDdq7LXO/CkfVim3+eEJmtsheQe/icggQoK5pzQr5dcsFI5h9A==
+	t=1797985441;
+	b=qK1JVcWzUEI/KUVdwt5WmmJGgsy/CYnsq4zonG1z9jOlCVdQfx8I4j2V2ucfSVTYy/IF
+	 x20N5JF06O4U0iPtjSDopJ13B1E8dJ6Eq/SxqxWF5917Cv1aItiRiHDbdwpwaanJQ/RIy
+	 QGsiKm54GYr0xukWBDO9tTtki/gwGgH3QddA8UtMBtr6l9TZiK/VviA+DVft1ogXIbL1r
+	 jLwxDu6FVY78lI692taSpcN/Fzui9ppt5+2rOWXHJEgH28+dvJgCT2lsJkvmcn1ruEkcS
+	 SrHXFRcIup0N/7LHV+kPbwT6Xkx5j3CYSYqBg5oYlZSgAROZOgn4OLe0uX/CAyHCFzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797985401;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797985441;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=/9NoleqbBmTnDHvhCqsfS64r7I+YeDx1Num/kBxQqjg=;
-	b=XeLjPzgYQIZ13BWns+Y75ej1tNy3RkWChdbw58Au0Rpamp9JFXxmc1TLZfcI74Xg2sSp
-	 4btTTzHZLaDHOcCJy7+6nizOBDMUGLelVdDS0qMc09r9+yPscBLRvbMkNBYe5MSUZ9qYw
-	 kj5753W+JHYV9uoVTbvIaPZIC4ZN8F5p0aQ63anOUEdCzQmbHhQOlk0lzKQ5NV3Kp2cfr
-	 rbrMhl7r6WJPilXuenR9vIdsoN2sw8V/jqiSF+5M3zysArxEAmLGWUyMlWEBD+kmsYxM2
-	 kWGWDoua44X6wZo5aEN93mxjMQb6935/MeDO3lVTAxtNkO6VXyxabkFC1NE9ocDT46Q==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=ll6DdEn6XPT3qnfk8lkB6A8gSAuNMOdkSUbR454CLj0=;
+	b=A01lu/vyTjB7ER1fHye7gEm7K3vzeUulnydPtz1rLxxmRvmV7ur0+c2MPt0hz+hjwE1h
+	 +UVza+ExuyxKq3fwKttgPUxQvPE10fadX/uAnaaeYW1t6wOZZBh+xZ9fmzpvTVf84G+2M
+	 0VQ8Vr9lcwtL/WIYAuU7z37FqO8ZQzPS4OBvVmdWfuClXKkynXT797eRFrgVQwGysWXEZ
+	 j1Hn9pwrzs1W32M2thSGPIUY+o4YWUGn3OaWvXZb3Utefm0gZe8b5A8j13BNBxYBoq7GS
+	 2eb7mggECDvE+9qFxMqzWroXWTLiNbaWd7RkBsREPuatJEwO0kt8G9CrFgb7A5iug2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W7DIycsH;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W3xtena5;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAAB5606A333;
-	Wed, 23 Dec 2026 00:23:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAAB5606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3790D606A31A;
+	Wed, 23 Dec 2026 00:24:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3790D606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W7DIycsH
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W3xtena5
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797985401; x=1829521401;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=/9NoleqbBmTnDHvhCqsfS64r7I+YeDx1Num/kBxQqjg=;
-  b=W7DIycsHVHMoCS7dUHjn1c9xqyAFGHHV12VemvtMzBKGmmpOTyOuBtrz
-   9ZqpGmE4zLCTz6CtiQUSbXOB6beXZwJn30THOfRc3EwZWHv3BxVXRaAi2
-   bWKHW95d6tXCuX7AarZkoBMKJEJ5vXvAjUpLjsMZ/JFbcLFuOXWw9Jip3
-   S6kHv7ZR38NriB0OfFdp8V3oXGIuxyLWeebQViTs4AEqM4xIn+jdwMGjb
-   y0QieU8eog5njnUs+JosaJ5tOitz+sFePh59Y9Bw/rrM2veVNU3WdCIgJ
-   0MD26qczlaLqc2Ol+yeLjWq6+wYlCGAx1Rkv8mPw4SZP01LOHdY2c+WTm
-   g==;
-X-CSE-ConnectionGUID: /+Cu6cZsTQShCJ3KzEc+GQ==
-X-CSE-MsgGUID: WWIcMgv/T7+5E6Gk42U6Sw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="6987682"
+  t=1797985440; x=1829521440;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=ll6DdEn6XPT3qnfk8lkB6A8gSAuNMOdkSUbR454CLj0=;
+  b=W3xtena5dyAfojD1rAPRCynKeLYiNqjqz7TTIht+x/eTwWi26Ss9OUu1
+   g9vW61QwBeVa/TSFMA8F5kcejyv4BIcgy+2we3wYEIGr0MozI+dJMuDFJ
+   dIDFLwopYCJsH2jfJKS2zsMH8wvjXzk1eZfuW2IO2AqEtiwdLm7VYiM5u
+   eYWesSDOB4VNp+s1wugfQHW+kA9bHhxXcjeoHYtdaWoP458Iwcr+jXmtl
+   1taRoXtoDjHtxHOxF14fvD23FF8Fs4WkXIl6bkwZVnqB80uBDYbyryJdV
+   PmXmH5pR22KPEIBMHL2mLUogmlRazuzVuhfRz/6DxVXit1zXCYuRuHREA
+   A==;
+X-CSE-ConnectionGUID: w4ZGloVqQSOK6SB2wj+XEQ==
+X-CSE-MsgGUID: VOY7QzhfS1O+Dhh0KRecyQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7035523"
 X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="6987682"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 16:23:20 -0800
-X-CSE-ConnectionGUID: ltxd7NSQTvC2CHVAex29+Q==
-X-CSE-MsgGUID: h6dhn/TfSh2xYA1pnG0g0A==
+   d="scan'208";a="7035523"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 16:23:59 -0800
+X-CSE-ConnectionGUID: VDOFJBWQQi2iD9io2HLKkw==
+X-CSE-MsgGUID: lqXvRtxuSuSbTZNEyJwzHw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="10742568"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 16:23:17 -0800
-Message-ID: <fcb4ed24-a9ca-4f99-ba28-18a599360b7a@linux.intel.com>
-Date: Wed, 23 Dec 2026 08:23:15 +0800
+   d="scan'208";a="18931576"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.138])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 16:23:58 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Wed, 23 Dec 2026 02:23:54 +0200 (EET)
+To: Yifan Feng <evanfengff@gmail.com>
+cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, 
+    LKML <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] PCI: Keep the size found in a bridge memory window as
+ optional size
+In-Reply-To: <20261222223934.65512-1-evanfengff@gmail.com>
+Message-ID: <95627a3b-b197-324c-41fb-8cbdf7e68157@linux.intel.com>
+References: <20261221221534.54405-1-evanfengff@gmail.com> <fda03a07-762a-aa5d-b9cb-de84eb9f67bc@linux.intel.com> <20261222223934.65512-1-evanfengff@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,74 +79,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 01/23] perf/x86/intel/uncore: Fix PCU occ_edge format and
- add occ_edge_det
-To: Zide Chen <zide.chen@intel.com>, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
-Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org
-References: <20261218025839.6536-1-zide.chen@intel.com>
- <20261218025839.6536-2-zide.chen@intel.com>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <20261218025839.6536-2-zide.chen@intel.com>
+Content-Type: multipart/mixed; boundary="8323328-192843895-1797985434=:1254"
+
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
+
+--8323328-192843895-1797985434=:1254
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+On Tue, 22 Dec 2026, Yifan Feng wrote:
 
+> On Tue, 22 Dec 2026, Ilpo J=C3=A4rvinen wrote:
+>=20
+> > Kernel saw very much correctly that the window is unused. For future
+> > hoptplug reserve, we've hpmemsize parameter. If that parameter doesn't
+> > work in your case, then it should be fixed.
+>=20
+> Thanks for the review. You are right, and the parameter does not work
+> here. __pci_bus_size_bridges() adds the reserve only when
+> is_hotplug_bridge is set, and nothing sets it for this bridge: it is a
+> conventional PCI bridge whose slots are handled by acpiphp, and acpiphp
+> sets the flag only in enable_slot(), for a bridge it finds in a slot.
+> With pci=3Dhpmmiosize=3D64M,hpmmioprefsize=3D256M,hpiosize=3D8K,hpbussize=
+=3D8 the
+> card fails in the same way.
+>=20
+> > This proposed change means a window can never shrink, doesn't it? Which=
+ in
+> > turn means some other cases will break.
+>=20
+> It does. In my own test a 512 MiB BAR below a rescanned bridge is
+> assigned without the patch and fails with it. Please drop this patch.
+>
+> > Too little information to actually see the root cause. This is just
+> > secondary effects and the root cause occurs earlier.
+>=20
+> The setup is QEMU -M pc with an empty "-device pci-bridge" (00:03.0,
+> bus 04). I remove the bridge through sysfs and rescan.
 
-On 12/18/2026 10:58 AM, Zide Chen wrote:
-> In {snbep,ivbep}_uncore_pcu_formats_attr[] (shared by SNB-EP, IVB-EP,
-> HSW-EP, and BDX-EP), occ_edge was mistakenly defined with
-> "config:14-51" instead of "config:31".
->
-> In hardware specifications, bit 31 of PCU_MSR_PMON_CTL is named
-> occ_edge_det to distinguish it from the generic edge detect bit
-> (bit 18).  Later platforms (KNL, SKX, etc.) already expose this
-> field as occ_edge_det.
->
-> Fix occ_edge to cover bit 31 only, and add an occ_edge_det format
-> file (new ABI) so the spec name is available on all platforms. Keep
-> occ_edge as an alias so existing users keep working.
->
-> Fixes: 7c94ee2e0917 ("perf/x86: Add Intel Nehalem and Sandy Bridge-EP uncore support")
-> Signed-off-by: Zide Chen <zide.chen@intel.com>
-> ---
->  arch/x86/events/intel/uncore_snbep.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
->
-> diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
-> index 26bac8b06eb1..f9d7a579373b 100644
-> --- a/arch/x86/events/intel/uncore_snbep.c
-> +++ b/arch/x86/events/intel/uncore_snbep.c
-> @@ -512,7 +512,7 @@ DEFINE_UNCORE_FORMAT_ATTR(thresh6, thresh, "config:24-29");
->  DEFINE_UNCORE_FORMAT_ATTR(thresh5, thresh, "config:24-28");
->  DEFINE_UNCORE_FORMAT_ATTR(occ_sel, occ_sel, "config:14-15");
->  DEFINE_UNCORE_FORMAT_ATTR(occ_invert, occ_invert, "config:30");
-> -DEFINE_UNCORE_FORMAT_ATTR(occ_edge, occ_edge, "config:14-51");
-> +DEFINE_UNCORE_FORMAT_ATTR(occ_edge, occ_edge, "config:31");
->  DEFINE_UNCORE_FORMAT_ATTR(occ_edge_det, occ_edge_det, "config:31");
->  DEFINE_UNCORE_FORMAT_ATTR(port_en, port_en, "config:32-35");
->  DEFINE_UNCORE_FORMAT_ATTR(rs3_sel, rs3_sel, "config:36");
-> @@ -732,6 +732,7 @@ static struct attribute *snbep_uncore_pcu_formats_attr[] = {
->  	&format_attr_thresh5.attr,
->  	&format_attr_occ_invert.attr,
->  	&format_attr_occ_edge.attr,
-> +	&format_attr_occ_edge_det.attr,
->  	&format_attr_filter_band0.attr,
->  	&format_attr_filter_band1.attr,
->  	&format_attr_filter_band2.attr,
-> @@ -1600,6 +1601,7 @@ static struct attribute *ivbep_uncore_pcu_formats_attr[] = {
->  	&format_attr_thresh5.attr,
->  	&format_attr_occ_invert.attr,
->  	&format_attr_occ_edge.attr,
-> +	&format_attr_occ_edge_det.attr,
->  	&format_attr_filter_band0.attr,
->  	&format_attr_filter_band1.attr,
->  	&format_attr_filter_band2.attr,
+Yeah, it would nice to have remove+rescan cycle always working, because=20
+that's the user expectation.
+
+> The kernel then
+> prints
+>=20
+>   pci 0000:00:03.0: disabling bridge window [mem 0xfe200000-0xfe3fffff] t=
+o [bus 04] (unused)
+>=20
+> and an e1000 added to that bus later gets no memory for its BAR 0.
+
+I wonder why this actually occurred. Didn't it try to size it again at all=
+=20
+or was the upstream window pinned so there wasn't enough space there and=20
+it couldn't be enlarged?
+
+> > Don't you specifically ask for this problem to happen with hpmemsize=3D=
+0
+> > param (that no reserve is left by the kernel)?
+>=20
+> No, it happens without any pci=3D option. hpmemsize=3D0 was only needed f=
+or
+> a second setup with PCIe root ports.
+
+Ack.
+
+> > In addition, I actually would want to do realloc=3Doff such that nothin=
+g is
+> > released or downsized, it would just keeps the sizes as they are
+>=20
+> Would it be acceptable to set is_hotplug_bridge when acpiphp registers
+> slots below a bridge,
+
+I'm not sure, sorry. These things are very delicate but I'd tend to think=
+=20
+that flag is supposed to be set on for anything that does some kind of=20
+hotplug.
+
+Quickly looking through all is_hotplug_bridge use, it doesn't look very=20
+dangerous flag to set.
+
+> as quirk_hotplug_bridge() does for one bridge
+> model, so that hpmemsize works there? Or is it better to wait for your
+> pending changes? I can test them with this setup.
+
+Up to you.
+
+In any case, there won't be much happening until January from my part. I=20
+was planning on making the large part of my pending changes available=20
+through my own git.kernel.org tree once I get the ReBAR aware stuff tested=
+=20
+so people could better test them early (they are in multiple stacked=20
+series so upstreaming them all is expected to take some time).
+
+--=20
+ i.
+
+--8323328-192843895-1797985434=:1254--
