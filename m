@@ -1,100 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798040777;
-	b=2ViavN2Otku482m2QCvZqe6uzWmPjEgHJTVursMpfUqR01vi8/cif5BBxANo1svA+YMA
-	 rFPhHJtvSrTzczaBeWJSLmgh4Vl74rHZ13kGEhG6NR873ERcjFYciwW/YhgJ6lngz11fQ
-	 JKODCygJulMDoYLJfH/EhiMnyv86jSxF0L3SZEeIQ0Irw8iBybsgoROxrXE7+jerDaLdP
-	 0WCaylYNuRp3PG5fsZVuMxuH610L+hDsGbd5j9/dAStbdvHXbZwmDe21OBtVVXd8ZrpzJ
-	 3XtOU8M1nDSaHISqKRPe3sMgFFuqQLjmi57XJc41uOuQSvy1Wajek15ZKmAeOnhmA+w==
+	t=1798040915;
+	b=b2upj7X2xYkp9KObAFnJObVgkKFf7b/y2AmjSDSuY57brGm+0QKk5sn7Z+yUzh477Teo
+	 1mvnjQ2sH5Okxfo6QqSiL1Bq5dLOmMldwtYCfCuGoG0yWVu8zYXAeqG51lEawgXBvcI4j
+	 Qe3YhvnkMsokOpRVokO1ggpn/6B9wBkbrT1qzogK5SJreMbSoMRPN5Ut0298aGCeJNMpo
+	 c7Rd6zUxRmv1Q1Z2m0i/xoT9JRRJWJV2nvHU6i4N0kxp1rILiiq03HoygJhHL59NFymFV
+	 q2/so3BMOfak+fCh85M6lGAUpm6uDkl3fRSOOzlbjR01mFrRT4LcWmDGf3GQ8Kmeazg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798040777;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=Aoppmli1AkuwbpFM+Z8gCDAE9V8XmP5VLi2PBivRSHQ=;
-	b=Qd8Ec9KIag91fyL8qscrzx+iC9NRraJ2xHY2R08z+9j4Fywru848MmgBTtzGEusmBbeq
-	 eEwQJHk0zOq8ZnESTRXqkGgB5UvJ8lrfedf5BN+JhYauS7Xhp/LfAWSOpAIfsR5HNxkeL
-	 W11cGwD7OPElk17ZpY/CJd440Cq06/k9Hk5NVZRs2hixk5Ur7m1WiL7BjNNA391FPYNnA
-	 dV9djOd8l6URBwJnBX7IWNakFunAjAS+236vxoDFikX60M1op/AJNNtoBUMLcYyXPYCf5
-	 9zaPLBM8sQtFk4zMJlfJ3Vg6E3J/xEz1wdacjAVvPaYxWYN8I2pQRrPj5PVCNHkGa6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798040915;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=5hslJ9Ydu4N/ohoyk0TkafneoNe2RaRvFkcVX9qMjG0=;
+	b=UtQH2GuHXAAg2oebgzZ6QLJwD4tNBlgf9UM0qLA5IUkkPHc0tBaWWpPAzVjdAELNE8um
+	 VGYPkBPak6qya0WF+xIURux/x82iDpZHYfV0+foBh2dZcRiCD7YirowPOycIY+X9+ivkf
+	 6i8BT4QlqofJgKTxM5Lc4BGZ34/9ZivLiKDm2FGWLgqI43QGpHR55IVEzvC+WG5v4o7b3
+	 oETsv4OC8bKbnAjN45tef+dSvfAgrBmwciGEiv07JcIkbxC95wnmuqJGj7rstrkjkoLcE
+	 xK3p42v16tZeZgfUIa+Ozxd9Gm/W2n2km+cokzpZl2QOES++PbfidD17YkuGFbOqFPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amutable.com;
-	spf=pass smtp.mailfrom=amutable.com;
-	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Qlddmppr;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjMZVinn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56A6C606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 15:46:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56A6C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 402A8606A31A;
+	Wed, 23 Dec 2026 15:48:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Qlddmppr
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so16171005e9.2
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 07:46:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1798040775; x=1798645575; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=Aoppmli1AkuwbpFM+Z8gCDAE9V8XmP5VLi2PBivRSHQ=;
-        b=Qlddmppre5pWbQOtdMoKVlNt/zySUG2vKpBOojiiZipFHAuaCR9dP6p6EkaUE5XvBD
-         uZdbUBQK5iCmEa2VHrFxk7K5/Q2r8Vfsz9o4iWK4pSpopDOPEu91H4aY5jUWSc0z0fqX
-         hm+3HJmfhfBD2lBopPb6a+n3rQC6nsYlBpO/g+8FehUuYYRXvWu+GMIeW4taMETM3KiH
-         Gj1/vLZC22c7cf2c/3ETdZbLDqn31ywF1FjUFYrunH65RFHSeoxpQu719MwiBJfCyDe/
-         p9aGEXM5tu412dXB9Ul+mllA7/gDyUQcRTTw0MkjA3K37tHi2eBJ1DqRmY8xKkncxT2b
-         3w8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798040775; x=1798645575;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Aoppmli1AkuwbpFM+Z8gCDAE9V8XmP5VLi2PBivRSHQ=;
-        b=osQ/ZhcFbRFSx9H2LUCnPMP9hT33Izt2uFhauCV+XxP3GsvgEAxq/h0LtajRTbcn0y
-         TDKsL9ZnvFSTwNs2pewkh6OAsMI+5ABFaxzhMoFQzxor6yS8IXnjgtGb1O8Em2kYAiHC
-         vlGEVP4wlJ+TSdkPL3IhUZdewY1wBVawMGRWCrpeRqiQ2/KWaFokJDHR9I0CfVyd3zZf
-         vEFt8QokDPadwLOdhz62JPmgm3mBesOr01OkJSNILLiBPYJmIJi1QHu6gkjqxYEPiLkt
-         VJLDcMaYjwzALoxo+BSxWPqWeSiNThZ5uJ1ZLnd6ZkWEuNVLXnmHwvusOcADJgUFnUqD
-         Q4ig==
-X-Forwarded-Encrypted: i=1; AL+hErGuc2rcFfVaa9leBDfE3Zyay9DI5eNgXryjwJipiXiE+F6ndUg3YHVML+1kwjPb3JJZJ6kk8p6REEScyiA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGguTbEhp5eTdGbtE8waW/PFui5vyzScJKWt+ldKZbXFSlw+6ju
-	oX33UYqDwlJXU/jSDpfuwt1TQ5Oc6PTVdE/qYj3+ZUBV3lnhEYRV82XNYwld6jeT6Ero
-X-Gm-Gg: AZFdTZdULZ3q3mzqXQajygHBszsXLQ6d+QqFFbq6jeCOW0W2/2i+2asERv0+yfIGhse
-	sfnXzlstT9Jv+V/webHLH3BB5VCiCoIhc6loW84gHgTiCz0O0wNe1mi6BYJVZX1hgpgMoN5UfF3
-	zOzM6QP6ZWDFnI5+XSpA41rSro83zGgcvuNSOEzkJ42tCGYoSmVdw75/spBM4/EuHv6Y8BeFz0h
-	aG5SO47oWDqP0zxT+3iSXMJx+5rQBTPvx2dKxEsQwrYMjaQWU0/GFMH8t3iDB3mHLCKtc1gLZ2M
-	cwRuZK/v6CyzOiKKVCtM/j9roIKqLm58olG+1MYdVksaXnLaVgYkFh9PEaNq7QMcr9xvQ8CrUJY
-	ufEu+oA8lSkeE9/OuJma7eCbY4ExsjecxbL7Wdd1wyG+mE45Yw6SN7WhHzrnRv46AFYIxQU0TQ/
-	ltuSVbgIVsPc4e+E84L8VNuyN5trXYm2H3ESPVom29ES/+ebkt1jQP6xS12CQ83OXGo9a13xs8q
-	azqClC21hnOtGQwsPugiXSmiOXXXejfi1LNKNF+y+627TbVrA0C8ihH0iZZ2LSgODytn8AGbb3b
-	rpEN7+i2xfkxvKjeKH0EneKPHMoOWzYW097ZCrEHz61HQF4dTEzSLS58lmJOEkBNQMWzHcV3Ie3
-	NKXffNZwGCjzOM1bbRDC7+SKe0h51fY3TNynYzRzLDuVnq4sJB65DCmD1vZi4cFhplif74pfqi4
-	XeOA==
-X-Received: by 2002:a05:600c:474f:b0:4bd:c336:88d2 with SMTP id 5b1f17b1804b1-4bdcf8bff47mr114825325e9.34.1798040774669;
-        Wed, 23 Dec 2026 07:46:14 -0800 (PST)
-Received: from ?IPv6:2003:cf:5713:9e00:93eb:9a9e:51c8:7407? (p200300cf57139e0093eb9a9e51c87407.dip0.t-ipconnect.de. [2003:cf:5713:9e00:93eb:9a9e:51c8:7407])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdadf61d5esm384538985e9.0.2026.12.23.07.46.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 07:46:14 -0800 (PST)
-Message-ID: <68fee64c284c51724458aa4b23634b0f5d32791f.camel@amutable.com>
-Subject: Re: [PATCH] nsproxy: fix pidfd setns() TOCTOU between access check
- and snapshot
-From: Alexander Mikhalitsyn <alex@amutable.com>
-To: Syh-Xiong <1850029304@qq.com>, brauner@kernel.org, 
-	ptikhomirov@virtuozzo.com
-Cc: alexander@mihalicyn.com, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org
-Date: Wed, 23 Dec 2026 16:46:13 +0100
-In-Reply-To: <tencent_567FF1E7BADB5A499E9CFD7884ABD0024106@qq.com>
-References: <tencent_567FF1E7BADB5A499E9CFD7884ABD0024106@qq.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjMZVinn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECE381F000D9;
+	Wed, 23 Dec 2026 15:48:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798040914;
+	bh=5hslJ9Ydu4N/ohoyk0TkafneoNe2RaRvFkcVX9qMjG0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=DjMZVinnAfPF62Vvn+DHGKtz/faLbr0ga1Dulm9PTE/evbFLhQQahis2CkcrPzZSU
+	 dq4ft9NYfYuXsbwJG/OZDeTg7r/xIuf+olIdnkJPY1C0CbA4jV0Kn0HBpq94jEd2ZB
+	 KrEKh82/S6iNPnS0SHrLE5A55YZkRCK0y8IoGJPFCcywv4xYEjdNeNKKMAtdpdPUHd
+	 xQt5xh1j/Ij2H94Z0ug4zAhrhISuH9rnhIJ3mhlsMancpnHbLO1fZyCECLvm+dNGmd
+	 yvHb2sbHnQ/j/QBmIe/xYkmFWbogtlv1OCxUiZzskyWI1i0xUy+UujsEsEIe4Qz9EJ
+	 YJpSy0tjG+Kow==
+Subject: Re: [PATCH net v2] e1000e: close interface if reopen fails after
+ offline self-test
+From: netdev-bot+sashiko@kernel.org
+To: zihengw03@163.com
+Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, intel-wired-lan@lists.osuosl.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Wed, 23 Dec 2026 15:48:33 +0000
+Message-ID: <179804091342.179043.97271594620538072@kernel.org>
+In-Reply-To: <20261220084649.83189-1-zihengw03@163.com>
+References: <20261220084649.83189-1-zihengw03@163.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,170 +65,230 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Tue, 2026-12-22 at 22:17 +0800, Syh-Xiong wrote:
-> validate_nsset() checks access to the target task with
-> ptrace_may_access() and then snapshots the target's nsproxy, active
-> pid
-> namespace, and credential user namespace. These operations are not
-> atomic:
->=20
-> - ptrace_may_access() only holds task_lock() for the duration of the
-> =C2=A0 check. The target task can concurrently exec(), setns(), unshare()=
-,
-> =C2=A0 change credentials, or transition its LSM credentials between the
-> =C2=A0 check and the snapshot.
-> - nsproxy is sampled under task_lock(), while cred->user_ns and the
-> =C2=A0 active pid namespace are read afterwards under RCU only.
-> Credentials
-> =C2=A0 and nsproxy can change independently, so the resulting namespace
-> set
-> =C2=A0 may combine state from different points in time.
-> - pid_task(pid, PIDTYPE_PID) can return a different task if a non-
-> leader
-> =C2=A0 thread executes and takes over the thread-group PID in de_thread()=
-.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Dear Syh-Xiong,
+Critical: 0 · High: 0 (2) · Medium: 1 · Low: 1
 
-first of all thanks for your submission. Good catches :-)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> As a result, the permission check may apply to a stale target state
-> and
-> the namespaces installed by commit_nsset() may never have belonged to
-> the task state that was checked.
+- [Medium] When e1000e_open() fails after an offline self-test, the new
+  recovery path leaves the PHY powered and the link possibly up, even…
+- [Low] The patch has `Cc: stable@vger.kernel.org` and `Fixes:
+  d5ea45da1f04`, a 2016 commit, so every maintained stable tree is a…
 
-This statement is incorrect. Correct is to say that by the time we do
-commit_nsset() task state may be different and namespaces may be
-different too. And your description sounds much more serious and
-dangerous than mine ;-)
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but three sibling
+  Intel drivers share the hang this patch fixes in e1000e: e1000…
+- [High] This problem wasn't introduced by this patch, but the
+  e1000e_open() err_req_irq unwind frees RX DMA memory while the receive…
 
->=20
-> Fix this by pinning the target's cred, nsproxy and active pid
-> namespace
+--
 
-Can active pid namespace change?..
+e1000e: close interface if reopen fails after offline self-test
 
-> before the access check, using the pinned credentials as the source
-> of
-> the user namespace, and verifying after ptrace_may_access() that the
-> pinned objects are still the current state of the task. The pinned
-> objects are immutable and cannot be recycled while references are
-> held,
-> so pointer identity proves that the check and the installation refer
-> to
-> the same task state. If a concurrent change is detected, fail with
-> -EAGAIN so callers can retry against the new state.
->=20
-> Fixes: 303cc571d107 ("nsproxy: attach to namespaces via pidfds")
-> Signed-off-by: Syh-Xiong <1850029304@qq.com>
-> ---
-> =C2=A0kernel/nsproxy.c | 40 ++++++++++++++++++++++++++++++----------
-> =C2=A01 file changed, 30 insertions(+), 10 deletions(-)
->=20
-> diff --git a/kernel/nsproxy.c b/kernel/nsproxy.c
-> index 2dcf105e8ee2..2b2746cfd33f 100644
-> --- a/kernel/nsproxy.c
-> +++ b/kernel/nsproxy.c
-> @@ -14,6 +14,7 @@
-> =C2=A0#include <linux/nsproxy.h>
-> =C2=A0#include <linux/ns/ns_common_types.h>
-> =C2=A0#include <linux/init_task.h>
-> +#include <linux/cred.h>
-> =C2=A0#include <linux/mnt_namespace.h>
-> =C2=A0#include <linux/utsname.h>
-> =C2=A0#include <linux/pid_namespace.h>
-> @@ -409,6 +410,7 @@ static int validate_nsset(struct nsset *nsset,
-> struct pid *pid)
-> =C2=A0	struct pid_namespace *pid_ns =3D NULL;
-> =C2=A0	struct nsproxy *nsp;
-> =C2=A0	struct task_struct *tsk;
-> +	const struct cred *cred;
-> =C2=A0
-> =C2=A0	/* Take a "snapshot" of the target task's namespaces. */
-> =C2=A0	rcu_read_lock();
-> @@ -418,11 +420,6 @@ static int validate_nsset(struct nsset *nsset,
-> struct pid *pid)
-> =C2=A0		return -ESRCH;
-> =C2=A0	}
-> =C2=A0
-> -	if (!ptrace_may_access(tsk, PTRACE_MODE_READ_REALCREDS)) {
-> -		rcu_read_unlock();
-> -		return -EPERM;
-> -	}
-> -
-> =C2=A0	task_lock(tsk);
-> =C2=A0	nsp =3D tsk->nsproxy;
-> =C2=A0	if (nsp)
-> @@ -433,13 +430,14 @@ static int validate_nsset(struct nsset *nsset,
-> struct pid *pid)
-> =C2=A0		return -ESRCH;
-> =C2=A0	}
-> =C2=A0
-> +	cred =3D get_task_cred(tsk);
+This patch checks the return value of e1000e_open() in the offline
+self-test path of e1000_diag_test(). On failure it calls netif_close().
+It also adds an __E1000_OPEN state bit so that e1000e_close() does nothing
+when the adapter was never reopened, and it clears ring buffer_info
+pointers when ring setup fails.
+
+> diff --git a/drivers/net/ethernet/intel/e1000e/ethtool.c b/drivers/net/ethernet/intel/e1000e/ethtool.c
+> index 6f45a37b17d4c..28634b036ec90 100644
+> --- a/drivers/net/ethernet/intel/e1000e/ethtool.c
+> +++ b/drivers/net/ethernet/intel/e1000e/ethtool.c
+> @@ -1854,8 +1854,18 @@ static void e1000_diag_test(struct net_device *netdev,
+>  		e1000e_reset(adapter);
+>  
+>  		clear_bit(__E1000_TESTING, &adapter->state);
+> -		if (if_running)
+> -			e1000e_open(netdev);
+
+[Severity: High]
+This isn't a bug introduced by this patch, but do e1000, igb and igc have
+the same hang that this patch fixes for e1000e?
+
+Three functions do this: e1000_diag_test() in e1000_ethtool.c,
+igb_diag_test() and igc_ethtool_diag_test(). Each one calls its ndo_stop
+helper directly, so IFF_UP stays set. Each one then ignores the return
+value of the reopen:
+
+drivers/net/ethernet/intel/igb/igb_ethtool.c:igb_diag_test() {
+    ...
+		if (if_running)
+			igb_open(netdev);
+    ...
+}
+
+In __igb_open(), __igc_open() and e1000_open(), napi_enable() only runs
+after request_irq succeeds. None of the err_req_irq, err_setup_rx or
+err_setup_tx unwinds re-enable NAPI.
+
+If the reopen fails, a later ifdown or unregister_netdev() would run this
+on an already disabled NAPI:
+
+__igb_close()
+  igb_down()
+    napi_disable()
+      napi_disable_locked()
+        while (val & (NAPIF_STATE_SCHED | NAPIF_STATE_NPSVC))
+                usleep_range(20, 200);
+
+That loop spins forever with RTNL held, and igb_free_irq() frees the IRQ
+a second time. igc_down() and e1000_down() also call napi_disable() with
+no guard.
+
+ixgbe_diag_test() and i40e_diag_test() also ignore the reopen return
+value. They are less exposed:
+
+- ixgbe_down() returns early on test_and_set_bit(__IXGBE_DOWN).
+- i40e_vsi_close() only calls i40e_down() when __I40E_VSI_DOWN is clear.
+
+A failed reopen there leaves a dead interface that still has IFF_UP set,
+but no NAPI hang.
+
+Should the sibling drivers get the same fix, or at least be mentioned in
+the commit message?
+
+> +		if (if_running) {
+> +			int err = e1000e_open(netdev);
 > +
-> =C2=A0#ifdef CONFIG_PID_NS
-> =C2=A0	if (flags & CLONE_NEWPID) {
-> =C2=A0		pid_ns =3D task_active_pid_ns(tsk);
-> =C2=A0		if (unlikely(!pid_ns)) {
-> -			rcu_read_unlock();
-> =C2=A0			ret =3D -ESRCH;
-> -			goto out;
-> +			goto out_unlock;
-> =C2=A0		}
-> =C2=A0		get_pid_ns(pid_ns);
-> =C2=A0	}
-> @@ -447,8 +445,26 @@ static int validate_nsset(struct nsset *nsset,
-> struct pid *pid)
-> =C2=A0
-> =C2=A0#ifdef CONFIG_USER_NS
-> =C2=A0	if (flags & CLONE_NEWUSER)
-> -		user_ns =3D get_user_ns(__task_cred(tsk)->user_ns);
-> +		user_ns =3D get_user_ns(cred->user_ns);
-> =C2=A0#endif
-> +	if (!ptrace_may_access(tsk, PTRACE_MODE_READ_REALCREDS)) {
-> +		ret =3D -EPERM;
-> +		goto out_unlock;
-> +	}
-> +#ifdef CONFIG_PID_NS
-> +	if ((flags & CLONE_NEWPID) &&
-> +	=C2=A0=C2=A0=C2=A0 task_active_pid_ns(tsk) !=3D pid_ns) {
-> +		ret =3D -EAGAIN;
-> +		goto out_unlock;
-> +	}
-> +#endif
+> +			if (err) {
+> +				e_err("Failed to reopen interface after offline test: %d\n",
+> +				      err);
+> +				eth_test->flags |= ETH_TEST_FL_FAILED;
+> +				if (adapter->flags & FLAG_HAS_AMT)
+> +					e1000e_release_hw_control(adapter);
+> +				netif_close(netdev);
 
-Can you explain this chunk? In which circumstances
-`task_active_pid_ns(tsk) !=3D pid_ns`?
+[Severity: Medium]
+Does this failure path leave the PHY powered and the link up after the
+interface has been closed?
 
-Kind regards,
-Alex
+e1000e_reset() only powers down the PHY here:
 
+drivers/net/ethernet/intel/e1000e/netdev.c:e1000e_reset() {
+    ...
+	if (!netif_running(adapter->netdev) &&
+	    !test_bit(__E1000_TESTING, &adapter->state))
+		e1000_power_down_phy(adapter);
+    ...
+}
+
+On a normal ifdown, __dev_close_many() clears __LINK_STATE_START before
+it calls ndo_stop. So e1000e_close()->e1000e_down()->e1000e_reset() runs
+with netif_running() false and powers down the PHY.
+
+On this path, every e1000e_reset() runs with netif_running() still true.
+That covers the calls during the self-test and the one in the
+err_setup_tx unwind of e1000e_open(). The err_setup_tx and err_setup_rx
+unwinds also never call e1000_power_down_phy().
+
+netif_close() then clears __LINK_STATE_START. But ndo_stop now returns
+right away because of the new check in e1000e_close():
+
+	if (!test_and_clear_bit(__E1000_OPEN, &adapter->state))
+		return 0;
+
+The local if_running is still true, so the tail of e1000_diag_test() is
+skipped as well:
+
+	if (!if_running) {
+		e1000e_reset(adapter);
+
+		if (adapter->flags & FLAG_HAS_AMT)
+			e1000e_release_hw_control(adapter);
+	}
+
+After the link test, the link partner would keep seeing carrier from a
+host whose interface is down.
+
+Would setting if_running = false after netif_close() let that tail block
+power down the PHY and hand AMT control back to firmware?
+
+[Severity: Low]
+This patch has Cc: stable and Fixes: d5ea45da1f04, which is a 2016
+commit. Will it build on the older stable trees?
+
+netif_close() came in with the 2025 netdev instance locking rework.
+Trees such as 6.12 and older don't have it, so the patch won't build
+there.
+
+The commit message explains the use of netif_close() by pointing to
+netdev_lock_ops() in dev_ethtool(), which those trees also lack.
+
+Could a backport note say that dev_close() under RTNL is the equivalent
+call on older kernels?
+
+> +			}
+> +		}
+>  	} else {
+>  		/* Online tests */
+>  
+> diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
+> index 6f85dab5c55c5..c4955da298303 100644
+> --- a/drivers/net/ethernet/intel/e1000e/netdev.c
+> +++ b/drivers/net/ethernet/intel/e1000e/netdev.c
+
+[ ... ]
+
+> @@ -4734,6 +4736,8 @@ int e1000e_open(struct net_device *netdev)
+>  
+>  	e1000e_trigger_lsc(adapter);
+>  
+> +	set_bit(__E1000_OPEN, &adapter->state);
 > +
-> +	if (pid_task(pid, PIDTYPE_PID) !=3D tsk ||
-> +	=C2=A0=C2=A0=C2=A0 READ_ONCE(tsk->nsproxy) !=3D nsp ||
-> +	=C2=A0=C2=A0=C2=A0 __task_cred(tsk) !=3D cred) {
-> +		ret =3D -EAGAIN;
-> +		goto out_unlock;
-> +	}
-> =C2=A0	rcu_read_unlock();
-> =C2=A0
-> =C2=A0	/*
-> @@ -522,11 +538,15 @@ static int validate_nsset(struct nsset *nsset,
-> struct pid *pid)
-> =C2=A0out:
-> =C2=A0	if (pid_ns)
-> =C2=A0		put_pid_ns(pid_ns);
-> -	if (nsp)
-> -		put_nsproxy(nsp);
-> +	put_nsproxy(nsp);
-> +	put_cred(cred);
-> =C2=A0	put_user_ns(user_ns);
-> =C2=A0
-> =C2=A0	return ret;
-> +
-> +out_unlock:
-> +	rcu_read_unlock();
-> +	goto out;
-> =C2=A0}
-> =C2=A0
-> =C2=A0/*
+>  	return 0;
+>  
+>  err_req_irq:
+
+[Severity: High]
+This is a pre-existing issue, but can the NIC DMA into freed RX memory
+during the err_req_irq unwind?
+
+e1000_configure() runs before e1000_request_irq(). It leaves the receive
+unit enabled with buffers posted:
+
+e1000e_open()
+  e1000_configure()
+    e1000_setup_rctl()
+      rctl |= E1000_RCTL_EN | E1000_RCTL_BAM | ...
+    e1000_configure_rx()
+      ew32(RCTL, rctl);    /* Enable Receives */
+    adapter->alloc_rx_buf(rx_ring, e1000_desc_unused(rx_ring), GFP_KERNEL);
+  e1000_request_irq()      /* or e1000_test_msi() fails */
+
+The unwind then does:
+
+err_req_irq:
+	cpu_latency_qos_remove_request(&adapter->pm_qos_req);
+	e1000e_release_hw_control(adapter);
+	e1000_power_down_phy(adapter);
+	e1000e_free_rx_resources(adapter->rx_ring);
+err_setup_rx:
+	e1000e_free_tx_resources(adapter->tx_ring);
+err_setup_tx:
+	e1000e_reset(adapter);
+
+e1000e_free_rx_resources() unmaps and frees the RX buffers and calls
+dma_free_coherent() on the descriptor ring. RCTL.EN is still set at that
+point. The MAC is only stopped later, by e1000e_reset().
+
+e1000_power_down_phy() doesn't close this window when management mode is
+active or the PHY reset is blocked. In that case
+e1000_power_down_phy_copper_ich8lan() skips the power down. Even with the
+PHY down, frames already in the RX FIFO can still be written out.
+
+The changelog says this ordering is left for a separate patch. With this
+change, though, the failure becomes a recovery path after ethtool -t
+offline, where the link test has usually just brought the link up.
+
+Should the receive and transmit units be stopped before the rings are
+freed here?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220084649.83189-1-zihengw03%40163.com
