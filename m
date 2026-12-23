@@ -1,68 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797993338;
-	b=GIr9R/A9jzTtFShed1nelZ8ENw6pIWe6fkmwL3nXnzDYBjxnmQlVu0mILub8OxnbtdrD
-	 vxzHnj5HW+4Nzt2jxMQZWLGHpQr3lKC6tooTpS+LnTjmmGfsG2O/rCyvCukGspy/aJOzI
-	 UOTVxzE/HcOUYIwk1/w/XRJpTZVrcXF1rjikUhweY5aj7kGO2Oc4vmUk/uhR7WE+cFjv/
-	 5o+g+dxoElDyDQooAxWtYiY+gr11YwaIgXBhs0pCBgXsrjWorXow9A3QRKPjFmJ6PE371
-	 SKE0suAJpvMadHWn79WBO/ANRDMZBYHEUAH4m64PRiKQ8qT+Dodo561IHWD+qdDOWzw==
+	t=1797993355;
+	b=3S+ax06LnHPZkVyDNKu48lE2I1gfpBssEMXfL9ZCLRj4xtllvJJUx2/qxsWNg99TqII0
+	 hVuPxChGd3Sf4MitpnYlmtUOWtlC96rYesY8K4+hcUc1fMeCL5yI6+b2R4r/+3Gng47Fw
+	 l3+HTbmy+N9cVvpYOczIe9Tz/Wz7wEtM3MnsnKiWHPpzIGvgKZpS2QtvZx9jdNDYcIkUM
+	 b9Pg5SXvkSScl5yiSPK5bAsrmZ/zfNJ5qyL8/32ZXcnRn6LGlIE5zti7vz6+VNfszVzdm
+	 g7CSJ/qAVw0Jc1OIOT4vu7zYJa+W/0VQ0JAIZeVaGztGu1pSrk9quKjol4C6aHuhcZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797993338;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Vh5v+jpO/+DXTVlY97cf0cJj651Z0AEprDvPovapyeE=;
-	b=Nh6EHeH2dhB8+MymHoYOMsEhKmKrit1NaVf4/DTGRcuiQ4hv2H5Pa5BjEj2tlK8b4V4w
-	 k/kusD6muHUudcmdfOotGKE3473SPz/OqEtM7n+5eygceEFw7qXicuuc5QRVcgl/wGS/3
-	 Z8TuoJBn+CCK6ELQK0iK6HZHoELGLiKEQzGQufrPjiM8+7kR+257PWXxA+xmrQ6jUZQPp
-	 JX7pjNDoeGOB+6n8hcM1tqxe+zv6d8Qs+dgqSLoHvTJOevTpbNwwDYnKg8kEIwVrFE9ci
-	 5/OE7vru08LJ5R4EEeRNjn52iJgjwRDJUSnsy88mFS0RkK+R7W12S5qQaP85QbywOAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797993355;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
+	 Cc:X-Mailer;
+	bh=zrzzmTGYxduUnOfv4dQdlmX+DNpwzQ9ZDsz9lVdQNyE=;
+	b=Z4bPCNxxhVXsVx0QoOvqyrxw4ujync3/v17VckDOu96rO7k+7TQcyb+/qKQpASYqDznA
+	 jRfx7dVehSI0lvnEG6iUmLkvHjoCST4vVaj/v5IfXa2dKVGaTQCIEJB+AqOtP1XP5K51q
+	 5xcsCzIVYGjbNY3qptwEzn9qcvuoUAg67vvW+zBONw6G9WnkZPk0FpzUIoYpdqe9jA4XT
+	 QL20A8cbsVB7XZ9hVL4y5qaICuJoGFqY/HUu1Zq21/g16nTWGw7unfz1m8dCIzA66FXYv
+	 xVDbn7dPTk4GL7ytrYslU8u+86L9keTRz+XFaRfW09BpSVYIAWldbiOJtPmqlZGQ7AA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Xo6EuaCA;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Kg3uSw7y;
+	arc=none smtp.remote-ip=95.215.58.172
+Received: from mta1.migadu.com (out-172.mta1.migadu.com [95.215.58.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1658606A31A;
-	Wed, 23 Dec 2026 02:35:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1658606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E69C1606A336
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 02:35:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E69C1606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Xo6EuaCA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797993338; x=1829529338;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=Vh5v+jpO/+DXTVlY97cf0cJj651Z0AEprDvPovapyeE=;
-  b=Xo6EuaCABKYapc+XW0hMkwJPOwnE/1DD59nyV9YdcOAUs7zXLn6K5sxf
-   TyuEki6jTRSisWlQ4tBRP3RU5ilFfOdb6bxJP1p3qg0dN5duPjZZrX8Lp
-   6EokWKcHjFeQchxncPwZHaWpBKfvhGMaGbW/4O4nxId7YY/+In1qssOF4
-   70OtVGqYG0X75TBsjyJRBZNK+8Qr11cDzAFgRpKAFoJZJNOzCdKS/yufn
-   z9jBLvxUbr2eKBIJQximTcpiqMCYYeHqbuqVl0FD4b3qn7r8m89LNrkxR
-   +h2i6mZ9ByJRVZ33kP2YBdlCREZtTYPqhwDXJWRI+8bMwJclyaKZx5mI/
-   Q==;
-X-CSE-ConnectionGUID: OPZ2di5FQmKGZUrxLlCThg==
-X-CSE-MsgGUID: MQ0W7/baQSinhGRyP8wUpQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="6713567"
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="6713567"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 18:35:38 -0800
-X-CSE-ConnectionGUID: JqB5TSNMTQGv5/Ubwu6ctw==
-X-CSE-MsgGUID: Q7/V1z5MQW2B2sbbe86IEg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="21132342"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 18:35:34 -0800
-Message-ID: <d1910582-75f0-4da1-9f86-67a956c922d4@linux.intel.com>
-Date: Wed, 23 Dec 2026 10:35:31 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Kg3uSw7y
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=GY+wJbYXGnYVp9526P7tL9as5PFHW3czt+h8qRc9XaY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797993352; v=1; x=1798598152;
+ b=Kg3uSw7yQvJHjDhgvgPV+CAo4G/wtm2RY6D4KDHTZerIcf0TxhirzAiXYW0VbxKkakWkrDPe
+ B2qRDsxfN8OSqVaAxudszvLQbUnJOVBGchrAzygFqhxhnu871MNCIXqpw9ux+CNdwdEA7wux+Bo
+ pDFGFHrg0N3k9j6pCOqInT1E=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 528608a471aac920;
+	Wed, 23 Dec 2026 02:35:52 +0000
+X-Mizu-Trace-ID: 528608a471aac920
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Subject: [PATCH v3 0/2] tracing: Reset ring buffers with a single grace
+ period
+Date: Tue, 22 Dec 2026 21:35:43 -0500
+Message-Id: <20261222-feat-trace-reset-gp-v3-0-c9d213a6d8af@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,109 +61,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 21/23] perf/x86/intel/uncore: Initialize global control
- PMUs first
-To: Zide Chen <zide.chen@intel.com>, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
-Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org
-References: <20261218025839.6536-1-zide.chen@intel.com>
- <20261218025839.6536-22-zide.chen@intel.com>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <20261218025839.6536-22-zide.chen@intel.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAH8zK2sC/33NQQ6CMBCF4auQrh3DtEDRlfcwLkoZYBKDpK0Nh
+ nB3CysWxuX/kvlmEZ4ckxfXbBGOInt+jSnUKRN2MGNPwG1qIXNZoZQ5dGQCBGcsgSNPAfoJLp2
+ lQukyb6pWpMvJUcfzrt4fqQf24eU++5OI2/rfiwgIZaPrgjQqbeXtyeN7PrcUxeZFeTTwtyGTg
+ WRLo2tl0DRHY13XL7Z0QRb6AAAA
+To: Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+ Vincent Donnefort <vdonnefort@google.com>, 
+ Qiliang Yuan <qiliang.yuan@linux.dev>
+X-Mailer: b4 0.13.0
 
-Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Resetting a trace buffer waits for two grace periods back to back, one in
+trace.c and one in the ring buffer reset helpers.
 
-On 12/18/2026 10:58 AM, Zide Chen wrote:
-> Some client platforms have a global enable bit, and no uncore PMU can
-> function until the uncore is globally enabled through the box_ctl of a
-> designated PMU (such as cNCU or sNCU).
->
-> PMUs are registered in array order. If PMUs without box_ctl are placed
-> before the global control PMU, they are exposed to userspace while
-> global control is still disabled.
->
-> Theoretically, there is a short window during registration where
-> perf_event_open() could start an event on an already-registered PMU
-> while the hardware counter is still frozen.
->
-> Move the cNCU and sNCU global control PMUs to the front of the Meteor
-> Lake, Lunar Lake, Panther Lake, and Nova Lake uncore arrays so global
-> control is enabled before other PMUs in each array are registered.
->
-> Unlike discovery tables where array indices map to hardware unit IDs,
-> the order of these static arrays does not otherwise matter because PMUs
-> register independently by name.
->
-> Signed-off-by: Zide Chen <zide.chen@intel.com>
-> ---
->  arch/x86/events/intel/uncore_snb.c | 16 ++++++++++------
->  1 file changed, 10 insertions(+), 6 deletions(-)
->
-> diff --git a/arch/x86/events/intel/uncore_snb.c b/arch/x86/events/intel/uncore_snb.c
-> index 055131c508ff..15e48b13b568 100644
-> --- a/arch/x86/events/intel/uncore_snb.c
-> +++ b/arch/x86/events/intel/uncore_snb.c
-> @@ -756,13 +756,17 @@ static struct intel_uncore_type mtl_uncore_sncu = {
->  	.event_descs	= icl_uncore_events,
->  };
->  
-> +/*
-> + * Each uncore array must list its global control PMU (cNCU/sNCU) first
-> + * to enable the uncore before other PMUs in the array are registered.
-> + */
->  static struct intel_uncore_type *mtl_msr_uncores[] = {
-> +	&mtl_uncore_cncu,
-> +	&mtl_uncore_sncu,
->  	&mtl_uncore_cbox,
->  	&mtl_uncore_hac_arb,
->  	&mtl_uncore_arb,
->  	&mtl_uncore_hac_cbox,
-> -	&mtl_uncore_cncu,
-> -	&mtl_uncore_sncu,
->  	NULL
->  };
->  
-> @@ -1879,9 +1883,9 @@ static struct intel_uncore_type lnl_uncore_sncu = {
->  };
->  
->  static struct intel_uncore_type *lnl_mmio_uncores[] = {
-> -	&adl_uncore_imc,
-> -	&lnl_uncore_hbo,
->  	&lnl_uncore_sncu,
-> +	&adl_uncore_imc,
-> +	&lnl_uncore_hbo,
->  	&adl_uncore_imc_free_running,
->  	NULL
->  };
-> @@ -1986,10 +1990,10 @@ static struct intel_uncore_type ptl_uncore_santa = {
->  };
->  
->  static struct intel_uncore_type *ptl_msr_uncores[] = {
-> +	&mtl_uncore_cncu,
->  	&mtl_uncore_cbox,
->  	&ptl_uncore_ia_core_bridge,
->  	&ptl_uncore_santa,
-> -	&mtl_uncore_cncu,
->  	NULL
->  };
->  
-> @@ -2011,9 +2015,9 @@ void ptl_uncore_cpu_init(void)
->  /* Nova Lake uncore support */
->  
->  static struct intel_uncore_type *nvl_msr_uncores[] = {
-> +	&mtl_uncore_cncu,
->  	&mtl_uncore_cbox,
->  	&ptl_uncore_santa,
-> -	&mtl_uncore_cncu,
->  	NULL
->  };
->  
+The outer one also waits for a ring_buffer_swap_cpu() that has already
+passed its checks, which the helpers do not handle on their own. Patch 1
+makes the helpers safe against such a swap, and patch 2 drops the outer
+grace period.
+
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+---
+V2 -> V3:
+- Add patch 1: without the outer grace period, a concurrent
+  ring_buffer_swap_cpu() could leave a per-CPU buffer with recording and
+  resizing disabled, or get the wrong buffer reset (Sashiko review)
+
+V1 -> V2:
+- Read time_start after the reset so events left on a CPU that went
+  offline mid-reset stay filtered (Vincent Donnefort, Sashiko review)
+- Name the tracing tools that reset the buffer on every session
+  (Vincent Donnefort)
+
+v2: https://lore.kernel.org/r/20261221-feat-trace-reset-gp-v2-1-1ec5a783a1ab@linux.dev
+v1: https://lore.kernel.org/r/20261220-feat-trace-reset-gp-v1-1-5b784e7137c2@linux.dev
+
+---
+Qiliang Yuan (2):
+      ring-buffer: Look up per-CPU buffers after the reset grace period
+      tracing: Drop the grace period before resetting a ring buffer
+
+ kernel/trace/ring_buffer.c | 104 ++++++++++++++-------------------------------
+ kernel/trace/trace.c       |  13 +-----
+ 2 files changed, 34 insertions(+), 83 deletions(-)
+---
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+change-id: 20261220-feat-trace-reset-gp-9fce43750b6d
+
+Best regards,
+-- 
+Qiliang Yuan <qiliang.yuan@linux.dev>
+
