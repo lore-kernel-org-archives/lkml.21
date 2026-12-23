@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798019816;
-	b=aURCepps6XyW1OsAhSFntJH2D6/ZQUA32xYj8uj39apQQJ7F/Y4WacwH1jeSHQLb8GuO
-	 iVdUyU1vGSHXvl94PmvBmoI+0vrEVVc9o91IDcnCLl++faGg6ZOuSDtpXmQGCr8VNwe2K
-	 eYc0VAh7WTaM6s0NsNdLXyglSrjKQqWJtMao6rkmas+hKZ1ycUFol3FckR4B6O8y1mfGe
-	 sbYeQ4zjN+xotmrxa7SszJGdZNnS7lpI51ot8NaXQsGeGUeT/GDU+TH217EcfCiA5W0Ta
-	 JcLf5kttEOC50cRsOihl/FgAtqOFMNfQSXU09GlRjAWKo7PFP/qRurnCpPmnkPG1Bdg==
+	t=1798019819;
+	b=lxs38Hde6VGxpyqwX0dUFKGYjZ07o1anbrKWSvf4HdXlYEO3poynej3sKZVpZTJTnWnN
+	 Q3wA9wvBMFK9uN9WDUmck7m2wheHje2YQd/PpZATBVtQKG9Kz0o+F14eKSB+Ayb9F1D1E
+	 pAzP+6RE/25AcsgFZMAGcQ8eOiGUxf+G/9Qn4MZhQC/1RKwWT77FFHwfWPFlncZJZAUh1
+	 U+M6MrTw867McHz6k96EIviqmY4P0FWdyUUn72bUx0r+yd6orKKSyKtE8ZRnbqLC+fdQR
+	 5tCvn/gz4sd9dGXl6ke4DnPZ1395gPWC0IESC2Zyw29s2vc0YRRl5T4pTBBlXHQsmBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798019816;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798019819;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=aUO3DX3SQWnZlg+YRk5O1PLW6WEkNs0GJAYFy6VJHUM=;
-	b=eOtLk4XKiyie2DnhQfERyA9l4ss0VpNIJniigDYnXlCYDa0b7nNooQLWfTEUHlC3yh/W
-	 Aro3WT/g0AdsxgpVGgmSQVA3Hu5njuaXzuqRhJ84aqHkjZmsux0jytCmVXgvdjDEcUbdG
-	 jeNId5/fcd+UywAj6TEkr1f91xHnucJK9heO6/RY6TYqRAkBJGKF/Di1rIoXLK7eYONPl
-	 +roDRFGFPQXgIlMaPwtddmJV5EAziu8bh4Fv7Aq9NrkSSxWsSMu6w9E/X3rkO+3TMFwHS
-	 0Nqn1mixc+Ft5f/+eD3fU11o0eTTl1b/pL776eY8uq8QTiDG7QquaXFWqURqjOyqUlQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=4L/07f4wze5sK7tqxkUwt24X40jJHQ0wvit0bjesMMM=;
+	b=Olu+Bu8OCROTMQoB7u34GZ7joqm+ndhHnuf8O2/+oWpTuRVrq0BS3fiKmHgfnkD0RLPZ
+	 iHbeNb8GJvIsIm6XCurI8jzOWYGnnhXzJWgHAi+h02rcZKyusBuAN2zbzzhA2Sczl+mOG
+	 YicLyio23HE/NM0gM+PYIIx3++GyvFTGKBV1ASOQf8LEs5VHRM7qOftg5X7SO07s1dhqJ
+	 hi72eHtFYt5lG++PQqcAkCRv5wh0ONa8lNhKMfLiwNdsXV3ZkXYx0/dfyXMcfaBdKTCKT
+	 D8Ywuuu/vqF2AkLTJl+skPHkEHw06CDyoDgMkITf8CEcP9hQyC7xaPbM7chrwTokGxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p7q54ZbC;
-	arc=none smtp.remote-ip=209.85.215.181
-Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HrzusiB7;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8203606A334
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 09:56:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8203606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66292606A689
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 09:56:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66292606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p7q54ZbC
-Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-ce3f051738eso1114173a12.2
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 01:56:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HrzusiB7
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8e1a4dbdabfso1119206b3a.2
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 01:56:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798019815; x=1798624615; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aUO3DX3SQWnZlg+YRk5O1PLW6WEkNs0GJAYFy6VJHUM=;
-        b=p7q54ZbC9z10yMZdXslMj43mKaeNgvyO3YAViOs4a0Eze7Y3jLtFBQtHLwDdIUPyzI
-         cdMZiyUN6EUcdU9cN8sXbR6W/Sdry67yum3slMmJ77hg9+dnu9fSGKJ/jlYLxyDXYbqV
-         myrWAb8PxyCRDXP1KElnUutD4ilSl+ZZOnb37W1e7k3WdWmcmh0xuo+XalgHZhxKYxTD
-         BYIHQg5FQngBxOKJqN29bSd+3BbA7eUtY+s/CdyOBDvfcCWJZmrahgQJmTXokYNSDVWC
-         LgywTgJytpREYbvJn/ITyi/Du9RhkVhMid5NY5WoFCaP8fLlpLgm/jkaSKIz5bXN7Hpx
-         ELQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798019815; x=1798624615;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798019818; x=1798624618; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=aUO3DX3SQWnZlg+YRk5O1PLW6WEkNs0GJAYFy6VJHUM=;
-        b=cwEqQFWpG3x+BvjQCs16jXFMUwq35KoCU7fdklK3MKioBp9UH5yoKZBbOk5WjL/EoH
-         anuuzSk9ZsjXW4hNIIG/jArEQf/F3wI+P8D40p/3VjTj1NStkio0F6FTFGFKpU4rVspV
-         Dtbsd7cKmdPEe9YFQR6gNnBE3IEp94P3qEVkzBqPPtratZWqLxgM6KrSOS4768pp5LYb
-         2kzYpHtq23aSKpF5BjjMyj8Fa2ovH1GpCdWUovcF2CiQmslWj1iznjDliRIrCHF4oRoj
-         1D4mrBDJZdt+pXHHslztvvaAZP39ODxwxaq0Y+2ab1n9XGrqMvlHAEQhei+j20T+kt/R
-         zGhw==
-X-Forwarded-Encrypted: i=1; AL+hErG16NjdEL5YWqD6y4tY8DPijQzGbkLm8KgJwOted0KnTTeShunNKr8KY4xbxGpLntt6HSskNqXO3Cgj21I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEZJ4D5jp5WNmlURDeM1FqHy2BUPyIRMdURBiLLcg1KjkbWx7Hj
-	PTzCcXIe8YvZ8ioWV6gN7X1kH8/65KxjAUuur5Y8wXTnrBlcT20S015F
-X-Gm-Gg: AZFdTZf4mX9AI8VdkitcBD2HIbxfU69FCE4I7s8T7xEEdU/x1pV7T/5v8eXd8zyEvTM
-	2DFrmtdF2bu0g+HtvoaLHvD8bwCR0B2x/XURc27MN0Gk41vDNbgMHUIEytxOiZC6xe2norgWbYw
-	PR8X2JSGITQzpPQ0Nw0vxL7xmR7PbRgSWSI19OKobozhFRpelfy41QMA/WMtwtmF/uEF9zY4k8k
-	bTyhz0Pa49c2hHEoXkRvZY9Zo3PP7Bnn8mKI/KZ9Qg2/l1oSAEtcMWtTqZ/qGpUXrlAWEHwWrpe
-	tlABosnq74evQyOmyyHqouVksy0OjkCqu71C3e+RTcJySA6deQ6dOsTaB0gCN1gZHWgo/v0Waz9
-	uVAodOr0eqPuqIQ9peYtZGtMUVC1GDGvP3uBQ3MK6WTXZT3K9Bh5d8BxLsVrddk++R3oE8mqWrN
-	gQRg4fBnT6B6tkIYDYojvMk6qVvkv7DACtJ6x6Oyz3ccNeJ+/GF6ySLwefKfbWiqPf4iNbiemIB
-	5pH910lbo1W3Iy1LbbQiJSKiwiUS6ZiaFBGt1NftSsJv6RBdCYelMiZwcUejENa+MV+uIFmkvY9
-	eRSIS0IicdaXWsTXa9Gmztf3smA0PUCPUOibIzHHKIhUMoAEtE6g9IC4eYt0StM=
-X-Received: by 2002:a17:90b:588d:b0:3bb:9176:cfbd with SMTP id 98e67ed59e1d1-3bbbb5bf91emr4518964a91.30.1798019815030;
-        Wed, 23 Dec 2026 01:56:55 -0800 (PST)
+        bh=4L/07f4wze5sK7tqxkUwt24X40jJHQ0wvit0bjesMMM=;
+        b=HrzusiB7z6cLfIEp6NOEnZAu34jYwKsJ8XUuxupbTzuGtDmCUQJcup1NtAF4a1XCUg
+         hAbthu4zB7whgckV3yPLvzW8EkdyQbRupe2fqFVCjxAUJ+eOU9JiPIDKm6CvxPi3Yg3f
+         ugWtHXCTnNO9DM+AFwJng74HQ1xiWa9G7q7bnT5bptCYrGIJ7AK95Wz0JHYSkZ7jPS55
+         6roo2Tekk+OdEuMUfDwAVJz3MXdA6OmneDKiAKPMPdV03CTYZFa11p794nmXodHdMwXG
+         InrOueHkmW6FpQuKXmUMZyD+B+zlorOiTmZHJxnQshp5Y0rIOIVld+ln+tOe4qvulaHV
+         awbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798019818; x=1798624618;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4L/07f4wze5sK7tqxkUwt24X40jJHQ0wvit0bjesMMM=;
+        b=yxzDA5FNnYx7t994vSFEWFmNBrrJfZFYqrpaXya5hBPwvDLETFuc94JS9uozOS8u0u
+         jb0vIecSn2OMbHt7fzpZasVM22ZLd3wQcIiAqQi1Xg1aaKmTvaR0Dp6PDM63y5zPduIf
+         jcj/fJVHP0a9/3r74Smc8p/+TpMekM6HKA3fy2zI7FJpJlyPQ5HncshUm64jtKObOzej
+         aCtQUuJD0iSMmyQDCv8XIqLJzaQIOyd1jBa4fQhcAlrCx7W+6rQnIYrDxXZ/82ZeEfMB
+         DdpAG5+P9UQqNOOmFH065TxfPnPYMypopp8pvQZDheBuJcqmvKLWdr9830eZ+9XhgM0L
+         vBbA==
+X-Forwarded-Encrypted: i=1; AL+hErG5WYZ3uzT+aUrj2Qj4nQnMtBINUAJbEvx1n7S3aTMUQ+tCYZWlcQds2oWk0hn1uunLpMA1V8+7y0g7YOw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE9l3mJX/SkWRNtMBuirWUfrM9DF47hoMzvVU592OLZ1KKx/k+1
+	hPgqU9Ut5sHYS/qPmKQYwWmtpeKELgD2+WRd6AhcHzXgTo/efPq3pghjIpH9GQ==
+X-Gm-Gg: AZFdTZd9pvp65zuYFeY0DS4SnmC/6JqmMxJHEsBSN5l0vVDn29RPZioaTT/jKRw6Cl2
+	fXeoejY1S9XBDoSQ2HteUCsWCejQngO5RePI2BcZ7FjO3AMGTJHJ4OghF0eCJGS/31BVmpfiX/o
+	OvMr0XfOSxxL6y2Ebe9SVUC8jluhAQ3DC/W41rDE5EbBIGVElE2RBMqJJ1tlHfWrK+We2vp2lb0
+	fDqw9Zx4AQtUSh8AniiCLLtfEFGPLLlebHyn4Wi0j8axtBB6ndIhxskZBQVRorL6C9cOUSmV4wB
+	gzEslXWcZ4HyWm3ewVEUmRQNDTnWjap46uu9Kw+NGmcbmel88RHeom2HOwVvmn/GJbGzYa0gfYy
+	fU2t5gHRMipkF788cJk010sXxtggHmgG2uzxAqDmpXZEU8cPyBq5O7bNGdmRgShPWaI/zLe18w5
+	tOUxX2ieGo8m2eIyFH7SFRPSzLzeoV0ECjxdVXnZI9iHBIkmwejCwzhrXJcveQr5TZgEYF2/D02
+	VBrx28aLnrt8/2FliFNZL8BTVdMJPkWFir5lnVnwmh+deHa2/UPn7hcWhGeYYwINJNnlwa+yfup
+	fORjE2mageilDTlFiawRCYQ05m0sfj44+ygom/cFaJUC56clhnMcJknR/9pqBPT0
+X-Received: by 2002:a05:6a00:b48:b0:8e1:6df7:662 with SMTP id d2e1a72fcca58-8f274da3fbbmr4602082b3a.11.1798019817663;
+        Wed, 23 Dec 2026 01:56:57 -0800 (PST)
 Received: from buffalo-ssd.taila54753.ts.net ([2a09:bac1:3b00:a18::2ff:51])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2460984d9sm10315005b3a.5.2026.12.23.01.56.52
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2460984d9sm10315005b3a.5.2026.12.23.01.56.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 01:56:54 -0800 (PST)
+        Wed, 23 Dec 2026 01:56:57 -0800 (PST)
 From: Akari Tsuyukusa <akkun11.open@gmail.com>
 To: Wim Van Sebroeck <wim@linux-watchdog.org>,
 	Guenter Roeck <linux@roeck-us.net>,
@@ -93,10 +94,12 @@ Cc: Ryder Lee <ryder.lee@mediatek.com>,
 	linux-arm-kernel@lists.infradead.org (moderated list:ARM/Mediatek SoC support),
 	linux-mediatek@lists.infradead.org (moderated list:ARM/Mediatek SoC support),
 	Akari Tsuyukusa <akkun11.open@gmail.com>
-Subject: [PATCH 0/2] watchdog: mediatek: Fix MT7629 TOPRGU resets
-Date: Wed, 23 Dec 2026 18:55:27 +0900
-Message-ID: <20261223095529.953352-1-akkun11.open@gmail.com>
+Subject: [PATCH 1/2] dt-bindings: watchdog: mediatek,mtk-wdt: Fix MT7629 compatible
+Date: Wed, 23 Dec 2026 18:55:28 +0900
+Message-ID: <20261223095529.953352-2-akkun11.open@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261223095529.953352-1-akkun11.open@gmail.com>
+References: <20261223095529.953352-1-akkun11.open@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,35 +111,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Patch series [1] added support for the MT7629 TOPRGU reset controller,
-which made it incompatible with the mediatek,mt6589-wdt fallback
-compatible string.
-Additionally, it appears that the DTS patch [2] from that series was
-not applied.
+Since MT7629's TOPRGU reset layout is not compatible with that of
+MT6589, so commit f20038554558 ("watchdog: mediatek: add MT7629 reset
+controller support") added dedicated reset support for MT7629.
+As a result, `mediatek,mt7629-wdt` is no longer compatible with
+`mediatek,mt6589-wdt`.
 
-Following the same approach as [3], this series fixes the compatible
-string in dt-bindings and dts, and adds `#reset-cells = <1>;` to dts.
+Move `mediatek,mt7629-wdt` to a standalone compatible and mark the
+fallback as deprecated.
 
-[1] [PATCH 0/3] Add MT7629 TOPRGU reset support
-https://lore.kernel.org/all/20260926-b4-mt7629-toprgu-v1-0-c124bf9ac273@gmail.com/
-
-[2] [PATCH 3/3] ARM: dts: mediatek: expose the MT7629 TOPRGU reset controller
-https://lore.kernel.org/all/20260926-b4-mt7629-toprgu-v1-3-c124bf9ac273@gmail.com/
-
-[3] [PATCH 0/3] watchdog: mediatek: fix mt6797
-https://lore.kernel.org/all/20261110-6797-wdt-v1-0-7f07755b6074@protonmail.com/
-
-Akari Tsuyukusa (2):
-  dt-bindings: watchdog: mediatek,mtk-wdt: Fix MT7629 compatible
-  arm: dts: mediatek: mt7629: Drop MT6589 wdt fallback and add
-    reset-cells
-
+Signed-off-by: Akari Tsuyukusa <akkun11.open@gmail.com>
+---
  .../devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml      | 6 ++++--
- arch/arm/boot/dts/mediatek/mt7629.dtsi                      | 4 ++--
- 2 files changed, 6 insertions(+), 4 deletions(-)
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+diff --git a/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml b/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml
+index 55e687b4a6fa..7bd7838faeca 100644
+--- a/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml
++++ b/Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml
+@@ -28,6 +28,7 @@ properties:
+           - mediatek,mt6797-wdt
+           - mediatek,mt6833-wdt
+           - mediatek,mt6895-wdt
++          - mediatek,mt7629-wdt
+           - mediatek,mt7986-wdt
+           - mediatek,mt7988-wdt
+           - mediatek,mt8163-wdt
+@@ -44,7 +45,6 @@ properties:
+               - mediatek,mt6582-wdt
+               - mediatek,mt7622-wdt
+               - mediatek,mt7623-wdt
+-              - mediatek,mt7629-wdt
+               - mediatek,mt8127-wdt
+               - mediatek,mt8173-wdt
+               - mediatek,mt8188-wdt
+@@ -53,7 +53,9 @@ properties:
+               - mediatek,mt8516-wdt
+           - const: mediatek,mt6589-wdt
+       - items:
+-          - const: mediatek,mt6797-wdt
++          - enum:
++              - mediatek,mt6797-wdt
++              - mediatek,mt7629-wdt
+           - const: mediatek,mt6589-wdt
+         deprecated: true
+ 
 -- 
 2.56.1
 
