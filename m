@@ -1,53 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.101.131.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797993518;
-	b=da/tiS2w1hIzOyy2WBu9MDIQMRguxIh9rZRGxIXJNrrHezmrE6qIFDiQrC0XmcZbI66p
-	 PbGg7mDBQQ9+EEB113tFWWG5aBJQcc3k6zGgTjAHgwlvPOuTow0b2dkF2Chce5THjDFxg
-	 IJ3q7TtBifudASP8ay3G50wlyQclO/YjD4QpbqisA6njg0Siu8S/WXlqHfKPXFpL1zha5
-	 CG+nfx8i9q4C+konLc3GV4G3y8A1llSxgzt0h+aaB555ki90XFOzaDaUpXnSoD31Y0GqD
-	 U9gacDVabyo3TA23uvSCaSQyDyAQzFzkuPc1Ikm6dI+5gTJSBgC/2DQTkxJMGmDOP2Q==
+	t=1797993687;
+	b=qpsnUSjt1WiH1zPKWv8eODCNL/m+3dbWYs4xd7Ts8sqb05C1KpgDYo06/PCmOEJbHSyd
+	 35B5Qmx1DIuV1PCy4/NH5htjoakGASWL0JJ9dgbff8fEu+y+x0UffxUaI6Ys54LvB8cih
+	 i4ABm7/421qSHJ6DUGsbwbLsRWwtlq/v9Kbi45zYd69+HQte+ItAmTAXZ0Tpbla+3ilzk
+	 QEyCIrxZbi36DHkcxlCRcfDEaILoAVboMGyk/Y4icBgFpbkRIS9ndcS/kro2M5mNtn3Zy
+	 Qr8mqS9u1zpwV2FTZMOEuFxJ0VWtTOFxu06KF7jBUu4zMAmMIpGt9zyLntHgOHwd5PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797993518;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=yH3nhFGeOGcJNkwjMZgWosLZHD0L+DmTrCvx3N8ZeCo=;
-	b=1IjdwdXSHay/xi1s92hiv+zBRF0sjj+/muQXiRWT+62Wss/mqrwqmoUhsTNXRFjI9RDd
-	 cGZ8Wwtx1EOvebt1Ld6QIChiJmbab5MtHhpAAaP9Yk8rO67CrBRRdzTn0cLWuChxz+mMm
-	 VSDo70XoLU13BsuPMAh/Va811iBTxSCEEKzknxzU/+G5ibLvLDRuzhd0fkuOFW3CVEzBu
-	 EbQ+6cj/xXsKLLL5CQCW9PdGu/mY7X0+2xMQT+vJHrDV8jmPHp24HUmy6TVAFKd1/YmvI
-	 lCigUM+PNLu1V3dYnvxLY82W6W3moN1HqeTJfN0yIMqoECadDKlP4urtpMNGD7+6DDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797993687;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Ij2LFOfJWq4INacUv/okhHyt9EdFmlpfx7nNvgVM3w4=;
+	b=OFvimFzjArm/AkRNDsK7934JOQhUfI3WrzitDRCsg/4cgH8nn2qs7O38cvLFwufQ6025
+	 b/mrt2MUP1SkeV2zmaMnQWINoCChRo2+WNtEtomJBkh5+EjAkZquuWZnRHeOOXOYcjw27
+	 71A5ZFjCCM7rZG/684nbU3htBVbHSUhOymEBTX/37wh8OgLgx+0TnxnFoPRB1xX/oQry6
+	 aPem4cUzKzfIjGjUEMzfuOIAhsdHXwneyYWA2GmYMDrlhqi/GBJSNy2NihZJaXx+pT4Ld
+	 5OfnsAv6BQ66R3LiOLcZ5c7V5K157+FdcBMi6Axsh+Q1saIj2DXlW13I6hIeNyo5lJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=citrix.com;
-	spf=pass smtp.mailfrom=citrix.com;
-	arc=none smtp.remote-ip=160.101.131.9
-Received: from na1pdmzitismtp02.tibco.com (unknown [160.101.131.9])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kxzAO4km;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08098606A31A;
-	Wed, 23 Dec 2026 02:38:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08098606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=citrix.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrix.com
-Received: from cdev-nkg (unknown [10.113.40.46])
-	by na1pdmzitismtp02.tibco.com (Postfix) with ESMTP id 2664785C0108;
-	Tue, 22 Dec 2026 21:36:07 -0500 (EST)
-From: Lin Liu <lin.liu01@citrix.com>
-To: chunjie.zhu@citrix.com
-Cc: boris.ostrovsky@oracle.com,
-	jgross@suse.com,
-	lin.liu01@citrix.com,
-	linux-kernel@vger.kernel.org,
-	oleksandr_tyshchenko@epam.com,
-	sstabellini@kernel.org,
-	stable@vger.kernel.org,
-	xen-devel@lists.xenproject.org
-Subject: Re: [PATCH RESEND] xenbus: Avoid shutdown deadlock on requests to a stopped xenstored
-Date: Wed, 23 Dec 2026 02:38:24 +0000
-Message-ID: <20261223023824.1388030-1-lin.liu01@citrix.com>
-X-Mailer: git-send-email 2.52.0
-In-Reply-To: <20261222083015.113261-1-chunjie.zhu@citrix.com>
-References: <20261222083015.113261-1-chunjie.zhu@citrix.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA29C606A333;
+	Wed, 23 Dec 2026 02:41:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA29C606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kxzAO4km
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797993687; x=1829529687;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=Ij2LFOfJWq4INacUv/okhHyt9EdFmlpfx7nNvgVM3w4=;
+  b=kxzAO4kmuG2ORwnRP0j1KSmXrFH1tFYk4gvRf/XUGD0NyDN1Uro8eFUl
+   ZsA8BriZ+KEMZb9ZcGM423Ok9nYotIsb71graOQFk5Cml4276bJkGZ/53
+   JTIs0ZpkW2DCrH9CoAncbqLSQ2OxC3chdRYj9KNcFQ2AmiXH7FTHPSWq9
+   ANrWXf74K0b1pT1X3HCbt03YEJ5w57Bfk51TGiTAkB4yt+071HLWtLWkl
+   G6sRzopoyzP8E4GgctqhD3a7sVlFf6niRkjHJbR/trjW93FinWjpH0Tk3
+   uBW7LEaH+4vCLjeMdsTGIjrxCEW5KMWc5OlYTnlZZw+7LTFHG8joBQWcq
+   A==;
+X-CSE-ConnectionGUID: BrbNzQQ2SSesSgki0TKGzA==
+X-CSE-MsgGUID: odx8xRh8RhCQPEhlNyfqoQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="6997944"
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="6997944"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 18:41:26 -0800
+X-CSE-ConnectionGUID: 3Y1WxTngTR+jyFI3mJmALQ==
+X-CSE-MsgGUID: 6kQe3zDMRGmDpdHKbu9EIg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
+   d="scan'208";a="18916183"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 18:41:22 -0800
+Message-ID: <c890f074-4015-4cb8-84fe-075f952c6151@linux.intel.com>
+Date: Wed, 23 Dec 2026 10:41:20 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,18 +72,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 22/23] perf/x86/intel/uncore: Drop redundant CBOX ops for
+ Panther Lake
+To: Zide Chen <zide.chen@intel.com>, Peter Zijlstra <peterz@infradead.org>,
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
+Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org
+References: <20261218025839.6536-1-zide.chen@intel.com>
+ <20261218025839.6536-23-zide.chen@intel.com>
+Content-Language: en-US
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <20261218025839.6536-23-zide.chen@intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 22, 2026 at 08:30:15AM +0000, Chunjie Zhu wrote:
-> On Fri, Dec 18, 2026 at 10:22:20AM +0000, Lin Liu wrote:
->> +/* Set by the reboot notifier: a local xenstored may never reply again. */
->> +static bool xs_shutting_down;
+Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+
+On 12/18/2026 10:58 AM, Zide Chen wrote:
+> Panther Lake lists mtl_uncore_cncu at the beginning of ptl_msr_uncores[],
+> whose init callback mtl_uncore_msr_init_box() already enables uncore
+> global control through the cNCU box_ctl register (MSR 0x240e).
 >
-> Nit: this could be __read_mostly.
-
-Thanks Chunjie. It is written once at shutdown and read on every request
-before that, so __read_mostly fits. I'll fold it into a v2 if one is
-needed for other comments.
-
-Thanks,
-Lin
+> There is no longer a need to rely on lnl_uncore_msr_ops to write the
+> global enable bit from CBOX box 0. Drop the redundant CBOX ops override
+> in ptl_uncore_cpu_init().
+>
+> Signed-off-by: Zide Chen <zide.chen@intel.com>
+> ---
+>  arch/x86/events/intel/uncore_snb.c | 1 -
+>  1 file changed, 1 deletion(-)
+>
+> diff --git a/arch/x86/events/intel/uncore_snb.c b/arch/x86/events/intel/uncore_snb.c
+> index 15e48b13b568..822497edb141 100644
+> --- a/arch/x86/events/intel/uncore_snb.c
+> +++ b/arch/x86/events/intel/uncore_snb.c
+> @@ -2000,7 +2000,6 @@ static struct intel_uncore_type *ptl_msr_uncores[] = {
+>  void ptl_uncore_cpu_init(void)
+>  {
+>  	mtl_uncore_cbox.num_boxes = 6;
+> -	mtl_uncore_cbox.ops = &lnl_uncore_msr_ops;
+>  
+>  	mtl_uncore_cncu.num_counters = 2;
+>  	mtl_uncore_cncu.num_boxes = 2;
