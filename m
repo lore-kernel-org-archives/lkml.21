@@ -1,48 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798054227;
-	b=n+x8I5SiAg511gqxPg167FG0hFR0qWFlJusR0OhVLUzdTyCZJG2Y2alaR4aOKB78PLxi
-	 I1w1unAPaNMhvYVKRsViI6K2+OTFrtYpZ/VAKc5/WkDx6uno0DEtaKpiqWjrJt+pXZlJU
-	 +stqy/X7pOkKeALot2lawV+qRAsOZ4ECDZNQMwWTSaw+1Phh5axJc2/5FsMoBTg2evBwV
-	 tspZj++4KZ4t7Iz/bwWkKLNrYRMQtOqv4ss0UhCKmY2raRCokT86gSa2XPuJDLgvu6R0c
-	 3o09k+UVCf+PW9arJf4oEP95oiGwySfmVbrKtHTN9M2WQVCNFaI4ZyijlGrccQCE6JQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798054227;
-	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ZkThdvU5U3T53I8iXYZ6A2MgqnzHOqPg5SBRr2B7jtY=;
-	b=pBmnK0fg5MjwFN90v/N2nu/xDzxqlZiRqeUDdNyFByQlYTDWM46gxYhB+jmlTVrX9mIp
-	 HYmmQSWn1IqS3j58NMUbldw2a/NR+2vAc5vrgZHg2VdrLaTAnH6APh2lIsu5kiEdTjlBs
-	 jdis9HuYApoWjTMcdWmkNKNbqj2KWyCo3zVuaGEmoYM3bxc78YJgFZSIyAq5qwDmmsYV6
-	 13QOu8alhTHfmFO8RwKjHpms9FOrjiQlK7KfHcbMgE9XdiXDe0H494StY2j39M4O2E0QO
-	 4gh0bejnWU5DxHll+p+ByjNfKz8FgfB+ykqNlreuXcaaEc95j8JDcJyE1lB7tDy36zA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gqddLIei;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798054443;
+	b=NN7yCZXS1Vzh8G9IFEj0wQBIDGk8YjBMmUjPe3XkqKVIKi/gFYhFNyE80ai3UJe7sBNX
+	 uVGwh53DZims5F4EvmV5Ell+M6MOI8s6dHVdZKj5Zij5+VlNWHNQYYFY8qZAN+ncuDwxw
+	 C4Ulnr5N6YJZuY8YQ9mK3/GfZlt1QB/uX6OT9iXGmX0Qk6CWxzd0QcduhAh5Cwj2pq+F/
+	 gBkFSCy32vxXZwY4SonI/vM1tMc7lXNuyMkDnuvW8NBDSnB9s6Wgz/iDmy0K5rQaVFlPA
+	 gXa20/ikz3GXJJ+uQTiHLK/Cs/uRJr28ZZ65WRvtf5+P0kiI48ZiFIxOjvMD4yRbZzQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798054443;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=RwcziJa9/sfqf7nb62Q2px3EM9bPUSl94XpjgWeYwbs=;
+	b=gSfdpibOvDDLOXGXPA+i34TdFXCYKS4qlQZfVffSdRv24RHkYVAKd7jQdJz8n9qvakV2
+	 UsQSIFn+iiDVCtnw8mmWoi6o+Bn1x8QKIR32uNZQFjYLy3qIhGv/eDLy4Vud5XqttnyHG
+	 5p1bzfhuuE7oXPPwWQTaYXsx0K7qf+IsJsxpb9foDOpREHsiR0JIaf76dKwoiXc+dDnXK
+	 NzyxtY8dMyIoSrrZXPHwACB9FAQUKy6GV+DUFHcCcmVWnkmtb72hKv0ol4gWJBiwXl3qz
+	 szEIQE27q1VKtm/MqPcUB1awlTV0+BPGB0/MtgYJpVEw6qSIVUTaDWrFWi56kVrRq/Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QC1mymZ9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA665606A31A;
-	Wed, 23 Dec 2026 19:30:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70ED4606A31A;
+	Wed, 23 Dec 2026 19:34:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gqddLIei
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9028C1F000D9;
-	Wed, 23 Dec 2026 19:30:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QC1mymZ9
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798054443;
+	b=CbUYv7Zv6UkT5hKzfdaIXfriQJk5/fgktKRkoZEHz0+mNc2dCBUR/nOfXSt1qfJlnKwd
+	 7f9EFnvRMZHI44cKqS9DMR/vCgx45b06JA2pi8KqwTis7g4tuwoZWSYD1Nigsy0S7L2hv
+	 iK+t4IUUPZteO3kMXn9d7DAmtH2iatHYQDI2Pmf0c0sIlrwuN8+IbgJx5Q8EYZX1GjGTS
+	 3vKZ5lhuTHNYkE11r4D9v20xpYveJJGzkicSJ0/qlfrVc8XjasXjNFOH/kQjixC7PNUjp
+	 BLVGuQtA2VViE2pESBb+N9gH4gxx/wR6g3V1WQRBJOGDjOBzhdwQOHXUPHpPps4Gk1A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798054443;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=RwcziJa9/sfqf7nb62Q2px3EM9bPUSl94XpjgWeYwbs=;
+	b=Rzrp/PayKlGoTABCp3XAYL6RGAFj1ST9YjbExkIHzhd4vCPlrKg+OKN/eK2omODddKUa
+	 Z6wF5Sy2YbVItlgTVrz9vcE9Nz1rICCJf6pE78saFGFwYs/Xnaq3kzTgbEilSVbs1c9bP
+	 jVLtScK24hsJ7lyK6QiR4yslASX0ZNIS7QghrdlMTmyhOR4h3ryXtVMj6WXxW1ifxtoOX
+	 2R/T0lRrLXhcGyzEvNoREkK+x1xsyTdH3Yx13EQb8CHs6klXrWE5V5LHdyeOHW42DfsvB
+	 FuhW/A8Ae3p0/x5+1NxGP+MFk4filGcRWkoYGhK/64lGze+Wkd/vbUnd46D6655ZRoQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8ED1E1F000D9;
+	Wed, 23 Dec 2026 19:34:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798054226;
-	bh=ZkThdvU5U3T53I8iXYZ6A2MgqnzHOqPg5SBRr2B7jtY=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=gqddLIeirv/nXZWxbp6ilZ4OIeTEO3aiH5Z2QiFlr8/mLVyy4rS7bVU6UrtJZAAM6
-	 bwd88BV0L408uJwdhEd1bJrTbRmVHtj5uorShewZEbTd0tfsJ0ZYjdvAQpc3Bi17lP
-	 73e1JZLLq1IniDRFzSVDySKYsD7HqGEjdeVZJHIsLeZVq0RYi0b1sPQrUDef/Ioq+d
-	 GfSBefdV85TTHjS5wYuem0tu8ibMD/BUxvsnKMCYh5n28sArlc6/Y/yja8TOVNQUJz
-	 XAoxb6ikS3h38j5XaCA+bVuj4iV4izGw/tKyfSm6DaghhUJD+kvHhW+JIhmYW8g59u
-	 q4nKun6FSRLSA==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id 8B1943B67E2A;
-	Wed, 23 Dec 2026 19:30:24 +0000 (GMT)
+	s=k20260515; t=1798054443;
+	bh=RwcziJa9/sfqf7nb62Q2px3EM9bPUSl94XpjgWeYwbs=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=QC1mymZ9Bz13ZjR/+6ge4PZtzSIZOs5Dc+efT2kBA44f1TBAkIzcSiUcAIcK+b1fe
+	 JNt7/o8XrAt+kiQf59f4VeWt2tyBvObGsGQlcGYVIwZa6Vv8LpncGLjRKUzrYA+/Ka
+	 L/7j4ZgU99gryrHd5LHgYSrU3JgrEhyy2kMPABIR245cqgRzfHrKnKrISU+/bLt4tz
+	 H0dWTleAFpPj1xO2XbsBD1vLLVGnEP9kL+uLd08AGSkM1BIk/mBDw+dnW0RD/s4bvg
+	 SjmBLtaMu8HNIioYqVoeOPrnYR7y6xYJfwxj38CKSYW0LTqDEiWWcKdNxKJYhD/dZj
+	 lEsw2tvY6+R3A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1BAAB5710B;
+	Wed, 23 Dec 2026 19:34:02 +0000 (UTC)
+From: Arijit Desai via B4 Relay <devnull+arijit.desai.crusoe.ai@kernel.org>
+Date: Wed, 23 Dec 2026 19:33:57 +0000
+Subject: [PATCH] mm/damon/paddr: keep the workingset classification on
+ pageout
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,47 +84,91 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261223-damon-paddr-ws-v1-1-fd46b02824e1@crusoe.ai>
+X-B4-Tracking: v=1; b=H4sIACQiLGsC/yXMQQqDQAxA0atI1g1oRKW9SulinGQ0hY4ysbUg3
+ r1jXb7F/xuYJBWDW7FBko+aTjGjuhTgRxcHQeVsoJLaiqhGdq8p4uyYE66GjQvB9x2R8BVyNCc
+ J+v0P74/T9u6f4pfjAvv+Az0m4hRyAAAA
+X-Change-ID: 20261223-damon-paddr-ws-5affcb722ed9
+To: SJ Park <sj@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
+Cc: Aveline Noir <jm5905938@gmail.com>, Kairui Song <kasong@tencent.com>, 
+ damon@lists.linux.dev, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ Arijit Desai <arijit.desai@crusoe.ai>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798054441; l=2192;
+ i=arijit.desai@crusoe.ai; s=20261130; h=from:subject:message-id;
+ bh=y/mI84G2u1DxHVhMgqhDeNtO9Lw3eZdlyV5RAc47KR4=;
+ b=0rxQIxU3nLzh+45fVR8g64h10W9okgpYSEpx920TJhx2UWI8/4+zeWapNq53ITJckHDEozfNa
+ pYHqR/1ImXfDLwDQxob307FNugAWrb86f5JC8jIqT56rlnUmCEoPljZ
+X-Developer-Key: i=arijit.desai@crusoe.ai; a=ed25519;
+ pk=fhZ7RksdC2CoJKc9JE6T3wo7VKQBq4PybPWqWa0K248=
+X-Endpoint-Received: by B4 Relay for arijit.desai@crusoe.ai/20261130 with
+ auth_id=1704
+X-Original-From: Arijit Desai <arijit.desai@crusoe.ai>
+Reply-To: arijit.desai@crusoe.ai
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 2/5] spi: atcspi200: add missing REGMAP_MMIO dependency
-From: Mark Brown <broonie@kernel.org>
-To: =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>
-Cc: Jun Chang <jun.chang@metanoia-comm.com>, CL Wang <cl634@andestech.com>, 
- Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- =?utf-8?q?Randolph_Sheng-Kai_Lin=28=E6=9E=97=E8=81=96=E5=87=B1=29?= <randolph@andestech.com>, 
- linux-spi@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261216-mt2824-spi-v1-2-f588a5bd1082@bootlin.com>
-References: <20261216-mt2824-spi-v1-0-f588a5bd1082@bootlin.com>
- <20261216-mt2824-spi-v1-2-f588a5bd1082@bootlin.com>
-Date: Wed, 23 Dec 2026 19:30:23 +0000
-Message-Id: <179805422369.962067.15211260163210693192.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=788; i=broonie@kernel.org;
- h=from:subject:message-id; bh=SqLNcfgDM4wYsZFkbl80YI/xc4lE+8q3/UVMCFoiiq8=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ1FANSjryZUn3rmENwQcnklr03+RIe+9+5s8HufMbu+
- PlH/GZ0dJSyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAilpcY/gr5rf+dn6pU+F9k
- kWSj0LzZ3z6tr3s/cRPjiiS972H/5wcz/FM92lHksP5raJlNzt1pFgKul4W+rzhtdnFb6GmZtVs
- 88lkA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-> For PIO transfers, the driver busy-polls the FIFO empty/full flags and
-> the SPI active bit for completion. When the controller's interrupt is
-> available, use it instead of polling to keep the FIFO serviced and to
-> detect the end of transfer.
-> 
-> Interrupts are optional. Controllers without an interrupt keep using the
-> polling path, as do command-only transfers; the driver also falls back to
-> polling when the interrupt cannot be requested.
+From: Arijit Desai <arijit.desai@crusoe.ai>
 
-Would it make sense to have a copybreak so we use PIO for very short
-transfers (eg, a few bytes for register read/write)?  It's fairly common
-for the overhead of interrupt handling to substantially worsen
-performance on very small transfers which can really hurt some
-applications.
+Under MGLRU, damon_pa_pageout() clears the workingset classification of
+a folio before paging it out, so memory PSI does not count its next
+swap-in.  Keep it, as MADV_PAGEOUT does: clear the young bit, then cap
+the refs at LRU_REFS_WORKINGSET.  The classic LRU is unchanged.
 
--- 
-Mark Brown <broonie@kernel.org>
+Tested with a 256 MiB anon slice made workingset, paged out by DAMOS
+paddr, then read back.  Before, no swap-in was counted in PSI.  After,
+every swap-in was counted, as with MADV_PAGEOUT.
+
+Fixes: 65e4e46b5c31 ("mm/damon: convert to LRU refs based operations for MGLRU")
+Link: https://patch.msgid.link/20261209-mglru-fg-v9-12-9a20fce0c70d@tencent.com
+Signed-off-by: Arijit Desai <arijit.desai@crusoe.ai>
+---
+Changes from RFC:
+- Sent on its own, as SJ suggested.
+- Open-coded in paddr.c instead of a shared helper, which fixes the
+  CONFIG_LRU_GEN=n build.
+- Added the Fixes tag.
+- RFC: https://patch.msgid.link/20261219-psi6-2p-v1-0-4b87777e7d23@crusoe.ai
+---
+ mm/damon/paddr.c | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
+
+diff --git a/mm/damon/paddr.c b/mm/damon/paddr.c
+index 76eb45267283..1f89144b54be 100644
+--- a/mm/damon/paddr.c
++++ b/mm/damon/paddr.c
+@@ -296,10 +296,23 @@ static unsigned long damon_pa_pageout(struct damon_region *r,
+ 		else
+ 			*sz_filter_passed += folio_size(folio) / addr_unit;
+ 
+-		/* The region is cold, better drop the hotness info. */
+-		folio_clear_lru_refs(folio);
++		/*
++		 * The region is cold, better drop the hotness info, but keep
++		 * the workingset classification like MADV_PAGEOUT does.
++		 */
++		if (lru_gen_enabled())
++			folio_test_clear_young(folio);
++		else
++			folio_clear_lru_refs(folio);
+ 		if (!folio_isolate_lru(folio))
+ 			goto put_folio;
++		if (lru_gen_enabled()) {
++			unsigned int refs = folio_lru_refs(folio);
++
++			__folio_set_lru_refs(folio,
++					     refs >= LRU_REFS_WORKINGSET ?
++					     LRU_REFS_WORKINGSET : 0);
++		}
+ 		if (folio_test_unevictable(folio))
+ 			folio_putback_lru(folio);
+ 		else
+
+---
+base-commit: 0e0e2f5d12322892964a2717c1b63ab239d6ec71
+change-id: 20261223-damon-paddr-ws-5affcb722ed9
+
+Best regards,
+--  
+Arijit Desai <arijit.desai@crusoe.ai>
+
+
