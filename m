@@ -1,107 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798028489;
-	b=CDQvYPpFN3EKUH6tbNJmxlUmN011AHrpkePSDa3fsXW6aXVWa588xj6Sz1wKxB+emRgF
-	 KgixugmtEwUn9i3aDAHlVpdX7Hus5NRj8OdblWX0FiBJbqSFi+11IAXPFrPrHmvpleEyA
-	 zcXRKfs0yDYPR8qs1KHdOQAxKI43ESzZkM95a8UrWCwyyFjumKPhtF/CC9kNrTby26GZG
-	 nAjMsEnT/64HAvu+pzhx0eD+3ZpP7nCE0mNtn5WDf6LOEJpf8/TbJIG7jWa1hz0vTkMXA
-	 Q84fcB5bZGACobhb4PvH7JMBrhJ0vBHaI9KMaN7ooDzzX7EirVrfs2fSyFENyXPYbbA==
+	t=1798028492;
+	b=TiETWPLw7eiehP84C+oTM0tu0u7LVURobVdzwz2BFegmzYrCKN5jTeQRvwuI9DhslUNg
+	 KZzJk8sT/e4KAcTeJgpRqWh03Bn2H8BpwwdGXPcrC3dlP5rhn1dK/7XrYnmny/Je9zNAc
+	 3fie2gdVKTuwgFdS5RDOFo8OifmxaTZTwiZRDLhQN3WBQ1ZdgmfP64kZHb4boQ7YtDbAc
+	 IBbirNzAIblqWhWzriMUKvSpjpCbmyJxhA6sZqj/8BlQFsnkShuZeNlqGExWZl8FTicHw
+	 bRHdpUKloZbMvLDh0mnuTVuYMk6qLPUYzHwnz1kh/upjfjtTXjUnN4gnzcvxRgpmHtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798028489;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798028492;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=qn+luHf0YDmWW9Ytcb2pupTaIC7UNTKeIYQyFb1016U=;
-	b=fo7ytHUg8dISIgov7oKHHGT9WqOhMnDlrVV+K9RVS5eWVjIAJ2DTK9GJjMT3D+tY99n/
-	 1oUA47No7UoZUw7aj1rbD75D6y0DRHWOW89I43DSLHIUupaTF4qIDmHBepH4oll94bncm
-	 TRsH+Q8Ls1tciqbgu8UROaCWUYFtXaJnPVo+XbZszhzm3p2a3vOfduCFPtI/VOkaC2Jcz
-	 AVJ3MQ3GIDuyk0fmcPR6RJYIJDaxjPHTjdHqEA5yyyFjQe5Pi/3/RLXAULeqbu1mcfh5J
-	 OPmqotxqq0B3RgIcUNxrAkvHaZiHA9qyvpSm9q3pEa+P5xFTrxGV/MTLg6kZITj0Wrg==
+	 Subject:From:To:Cc:Date:Message-ID;
+	bh=b8UdROO18+5GJ8vq/PHvW8ZcG56Lr2JFEmnDWiZPcB4=;
+	b=Hfu6qzYEePccfZwP6jZkhvMeCm8sOnAZmO2TUEQiqVExlD1H0FtsU/FImgQGsHiXBHjh
+	 o0Hq7QxRf+7+TwaDyX1YFOxVUhVK4/vPijhbrH+yekAuyBHah1NnYXE8Hx68U+/R4V5D5
+	 fApbbWqa3d70UMSeTvcyIJdZERWgqFU+m1ZKhS/JrWHyCGXpqp/RpvK+1PmC4Fap0twgn
+	 CIVo9wLPwPlJysIMA+xfruwSAxU6Pdze4AJ+jGvlMRYqjwqYq29x84g57Eprg2u1Gk+f2
+	 H/kY16zg0uYwX4svUBrNBHcSHpOyHxBJAYeUIXbyJa5PtwjDutmbgeKIaMXYjK8U8lQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=vvdMHtT2;
-	arc=none smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OJHRMLYr;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 785D060A2622
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 12:21:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 785D060A2622
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4E6960A3801
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 12:21:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4E6960A3801
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=vvdMHtT2
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c56c8410f28so362729766b.0
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 04:21:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OJHRMLYr
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-33fb4680717so15562eec.1
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 04:21:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798028488; x=1798633288; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qn+luHf0YDmWW9Ytcb2pupTaIC7UNTKeIYQyFb1016U=;
-        b=vvdMHtT2vXU+/sIwUctZhPrm7nGFK8IAFFBPumP0C0QIpukodDPf03nKzz5uRLymoV
-         efZNQTX9m+X3RAtBo84S/jROghn9TwFrk9PcgryWg0J+aIl+Gpj1cDIE9DsYEaGpt2zm
-         ToNpRB7yf0AFv+QnWI9UZpOLH8wwXrUdKEH6htyF663ABR7iDZ1Ir5/81UYTtdrzVYCU
-         mNhfyDDugGacAj0JnoeQd+3tQpKqJaKGd9Slg4sjz37kb3G/UhenoKwiIlcmYLG9jyMN
-         kvqXHzP2iqCG8qj/FD+NWaFjE4+PrTo8b9xSxHkM1dnxfK1HeqCaCdenEuyxGUkc1ExE
-         X12Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798028488; x=1798633288;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798028491; x=1798633291; darn=vger.kernel.org;
+        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qn+luHf0YDmWW9Ytcb2pupTaIC7UNTKeIYQyFb1016U=;
-        b=qXi5Lz0cj32oCCgjpcNJXmnrOr8Jvw5hyl1C/nAE9P2NsE8I+ZbaJoh39ynLeyifOO
-         5C9UtlNsvdrvt83JD/rQiBWl03vYZHDvD2sQ90ezJgapJDMYNyP5GCdSHmrzckFTqvv6
-         Si0yfURXyya+UV9ZCNk+GR3PWfF+p2ut9kVjMfbJLIThw/pIY/sQym8QdawXJ2wGu+MB
-         /D2/yI5N2CxFEJ3wUwINtlK/NyBEwYzim8mGpRsD7JXPyzzKJwcZVdh0N5xVuTOwiQi4
-         q8sOs+pM+ggb9KIADaM/cF/sHqO46jcpquj0xkfwoxaqMNqSKbakFM0GFfZ+v4x/Y26W
-         eVDg==
-X-Forwarded-Encrypted: i=1; AL+hErGWIMVKP3kRy9Q7VIpY898s75cDd6cmOpMoaOJ0vTAVLKlH8jxCm2iG2StB0z8wD7NjZpDPwyoUFxKA6pQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFxkfFOTfGwwgYDZcECwuMXDJbIaJWMukIxSuWdRP2gS1ZrBC2e
-	Re/OnvLFiRmZmh/aKHRjt9GWoIBwZO6Yj3zjtdkg9lDK3cwvlyO5pgpRmQmj9m9YnQ==
-X-Gm-Gg: AZFdTZcqV5SPUCNmGjORY+EPyoZaPf9oHBsmtFXrvkoAxow9lwujrSoPNvpwWFKZK+q
-	JsWecfUMDjrlOcu5Ot94O+AtdJRljA5/s9xYRLpPiRTvACW4Pn2ZhquVwxbBiBYNTWu76vHt87G
-	ujh14xHCa8qcfwW60LmEwaO60nOMaV+ax357uDnCE2qIAuhFpFULzhCf8KtzVv/hs+hlPLHebvz
-	RSI0zhfgGa6d6a98U7A55nr47U1XVBqVTBD1Dk4lf1NWdFF5HB0Hz3Q9uDRLhM+S88EEWFzggaU
-	Mt6BdKFB3hJ6AKHPNXPJe2vzluf5XBd0fO9YhsG2FdgpIDTjL0JeusUU5z2Ndym2lNbgiO1POCr
-	fIOJsLdxfhRAbqrpYpE9lVUKYqFGjs0GKLrkM9Mh/yRPjM1o/EqQVzcotq2lLoanznjj5b1utLb
-	mdPEe0sss+2nBngg7KMg9ThP/J/l29OUzuU16HY+QKZU//xekvrWJ5oTy9DF/uBaXLVJ19dbago
-	MpuSGcJ2tqzkGguVKMVZ8R/+ntyj0CdEcV3QBxNYP3EdmZ+tDJP0oHHPIQMT1NwKhjwCx0Mrsae
-	/1nxOzSXy1+zFuor96+i2bvIn19s89spjLQAomXqXB91QyY2etZXx1PJG2yVVbZaS3S3QvNwgED
-	rFCjMNT0sXfcHqAn04Zjc1murkaCsIDjEeooiDloirVBtc+448Gbz1L9jku6LS+W1X5V3bE2VaE
-	S7mQQOEzG9V7lDy5PYa7M6rqb/IOKWnvIo1BxB3egieYOjsUaSJ8LyrGhxCgUjYaHPkvi9iq/DM
-	M8IkMA5WqAN+hmxLpvqrFIn53Jp8IdR0LoyaSZ/KkvsH9m0iZ2c023CxPrOMbYtK1JqzbFI6cp/
-	CQsod4+5rRek2lCFb+/OG3FfYt1WMuMA9A==
-X-Received: by 2002:a17:907:d310:b0:c3e:2224:1b86 with SMTP id a640c23a62f3a-c59ea5d4c59mr387343266b.2.1798028487747;
-        Wed, 23 Dec 2026 04:21:27 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5999fa7f9esm318152866b.0.2026.12.23.04.21.26
+        bh=b8UdROO18+5GJ8vq/PHvW8ZcG56Lr2JFEmnDWiZPcB4=;
+        b=OJHRMLYrspldYHilAdhIzp1AjMeTA6CRA6DDfuC/zQ8z18Xmofr0lFHkO1wa95qOYj
+         gjDyOPIbpyUA3SXMmiW9NThJ9BNR0vWFH9Y/e4u0gEKkUTLgnxuJcbP4KVo91kMHN/WQ
+         c6M8hE9obJvZGrBpR5E6u+tMWIhkCmIrlLiXUhywRvLbB7tp+4NteY8NGwQPu5mrjhUe
+         9Q0UMdG3oTy3EJ4KQBP78qU8kxcmhKNnkvPLL2P9d6WFMEWtudsj6+EJkKNuqeAqsOLJ
+         n/x6s5Ea6P8/fMLjYsjpqDD3Lic3M5KEPTQAAAPzsDnT3Re+b+5TP3Zhpjyjvy25GAXC
+         xg0Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798028491; x=1798633291;
+        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=b8UdROO18+5GJ8vq/PHvW8ZcG56Lr2JFEmnDWiZPcB4=;
+        b=pb9yNllvjbQpBnQtNwUQIuBXthjWrhLQC0hhWUY7ehzz4b1klwj2E8ZqYbWOiTxlmO
+         Hl3g/ApLOtGa2VavMl3CZAZDV32hXUlrtpGjUUQAaFYYrrRwewXmo6at52ZG32a/pPBw
+         LOAZc5tkC8oakG6NiNHOJkatSQEs5LKkQevHcHeth9/M1GLep9rv0n2nJ5Jj9L4vtDiB
+         aGgb8dbWg7IqjpY8vXxralqRwP8pU5tiBWhlmInmVrnzGjUsfLoCAR/I0Cd2LA7PJqp6
+         IgbP9eEAIN8XVow9UeTHWTBcpC+Q5CXyoBKnECG6k6KltjgRFVNE5SHOgO1wLfMy1y4k
+         p3rA==
+X-Forwarded-Encrypted: i=1; AL+hErHFfStJ0YdbaZj0wXbosUSlnBw0JacOv0qdXNRP/QOeu+VYhYPJj7BDK37LpGyrnBP3eNaVCrXEJZ4a3Rk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHqiV9IcBUNB3iyBwpm4cV+nBncDwZ+44mM6bCuk7eVkfhlwyh/
+	Ozz6Ssl2f3XkUTYE/0bjrcJn/ZSE7J4l72S6x4aqvTSSbqpMO2kgo+DwIWQ8d3qf
+X-Gm-Gg: AZFdTZe4JGAOwtCiYGqAI6mvIrfidIl87MrLwS0NgVdKjWNoUTKz01oTlScVCuAsjvd
+	09OmcOPWcTHeG66RP+IcLjNJzprqdxUZkogvgdPYOV0vxOfv0pIMvSmGoY08a3PXaW1ApRXnIsy
+	3/y1ciJZpuKtrNiqXj/m5URKgRM74FgCWOv4e9D2jw+R2uvblLQ+e2ACWKuWcxLk4suBlOIDvaA
+	8t7NqldVRGOw3CFhyjxl32fEsg+kJfMTlY4LPWfBxbIfh+UFHDMxIkNOrxWR8YdgUbz6TbiiRzf
+	1wRBvCPCNPIOq5zR8IS5ZM3YLpQGe+U7sh8q74KD5z+tL0K6I/bwnkRb5ku23tI3dpcee8tZXnh
+	IE7+NN8pLayP6rnSx6pIHRwamV0xmw3w6yDba3QtLnff0J9hIk2ku+CJtybWrYzt8759niV7rbc
+	uI5kOrEBOY7ooFans7SEQzVftt7dQjmGX1vkRQHDViHV/xR/ygv2Ha1gL3BB5RudRNWjZp7qOFO
+	VDgdYBTGDS9NXH3xE+jPUCmSUVKafyNhb/q84ckfQ+dcan4tLeUYiQS6K12zoVIsV1hQ4p4L0wG
+	3EF2TZpQ4dsPx3YPFP4yG6JUCtLgQIuRI+Oa7TPyhiU0oFbvGFteVUS5tTygog==
+X-Received: by 2002:a05:7300:50a:b0:385:ce95:2e14 with SMTP id 5a478bee46e88-38b27b0042amr7440982eec.30.1798028490477;
+        Wed, 23 Dec 2026 04:21:30 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d0f373596sm6483630eec.16.2026.12.23.04.21.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 04:21:27 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: linux-wireless@vger.kernel.org,
-	ath11k@lists.infradead.org,
-	ath12k@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Kalle Valo <kvalo@kernel.org>,
-	Manikanta Pubbisetty <quic_mpubbise@quicinc.com>,
-	Carl Huang <quic_cjhuang@quicinc.com>,
-	Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
-	Kang Yang <kang.yang@oss.qualcomm.com>,
-	Aloka Dixit <quic_alokad@quicinc.com>,
-	Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>,
-	P Praneesh <praneesh.p@oss.qualcomm.com>,
-	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
-	John Crispin <john@phrozen.org>,
-	Sriram R <sriram.ramachandran@oss.qualcomm.com>
-Subject: [PATCH ath-next 00/11] wifi: ath11k, ath12k: monitor mode fixes and filter flags
-Date: Wed, 23 Dec 2026 13:21:15 +0100
-Message-ID: <cover.1798009677.git.julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
+        Wed, 23 Dec 2026 04:21:30 -0800 (PST)
+Subject: [PATCH v2] scsi: be2iscsi: Fix memory leak on beiscsi_enable_port()
+ IRQ failure
+From: Alex Guo <alexguo1023@gmail.com>
+To: Ketan Mukadam <ketan.mukadam@broadcom.com>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Wed, 23 Dec 2026 12:21:26 +0000
+Message-ID: <179802848667.3383344.13299021238037915154@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,61 +92,56 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-1/11 to 8/11 are fixes. The users of the monitor status ring overwrite
-each other's filter, and the chips that receive a monitor's frames through
-the data ring keep the filter of the monitor after it stops. When an AP
-switches its channel, the monitor beside it stays on the old one, and the
-radio divides its time between the two (7/11, 8/11).
+beiscsi_enable_port() calls beiscsi_init_port(), which allocates the
+io/eh SGL handle arrays, ep_array, conn_table and the CID tables. These
+are only released by beiscsi_cleanup_port(). If beiscsi_init_irqs() then
+fails, the cleanup_port error path calls only hwi_cleanup_port() and
+leaves them allocated.
 
-9/11 and 10/11 let the hardware leave out what the flags of a monitor
-interface exclude. 11/11 shows a monitor on an ath11k access point the
-frames that the firmware sends by itself, such as beacons.
+BEISCSI_HBA_ONLINE is not set on this path, so a later
+beiscsi_disable_port() returns early without calling
+beiscsi_cleanup_port() either, and a retry of beiscsi_enable_port()
+overwrites the pointers. The allocations are leaked.
 
-On IPQ8074 hw2.0 with WLAN.HK.2.12-01460, an AP with a monitor that goes
-from channel 36 to 44 sends its beacons every 102 ms after the switch, and
-every 204.8 ms without 7/11. A monitor without flags captures 87 frames in
-the time in which one with otherbss captures 88, control 111, and both
-together 347.
+Call beiscsi_cleanup_port() after hwi_cleanup_port() on the error path,
+the same way beiscsi_disable_port() tears the port down.
 
-I found the bugs in a code review with an LLM (Claude), except the one of
-7/11 and 8/11, which I saw in a capture.
+Fixes: dd940972f367 ("scsi: be2iscsi: Reinit SGL handle, CID tables after TPE")
+Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+---
 
-I used Claude (Anthropic) to help write these patches.
+    Changes in v2:
+    - Correct the Fixes tag, no code change (Sashiko review). dd940972f367
+      made beiscsi_enable_port() call beiscsi_init_port() without undoing it
+      on this error path.
+    - v1: https://lore.kernel.org/r/179801266651.3142210.6155767892438769334@gmail.com
+    
+    Similar fixes:
+    - 4e2bdf7a2b84 be2iscsi : Fix memory leak in the unload path (same driver)
+    - 0c88740dd207 be2iscsi: Fix memory leak in beiscsi_alloc_mem() (same driver)
+    
+    How it was found: by an LLM-based static analysis tool that starts from
+    existing bug fixes and looks for other code with a similar bug pattern,
+    then confirmed by reading the code. It has not been reproduced at
+    runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
+    hardware.
 
-Julius Bairaktaris (11):
-  wifi: ath11k: do not warn about a vdev without an interface
-  wifi: ath11k: tell the firmware the real size of the RX buffers in
-    monitor mode
-  wifi: ath11k: restore the filter of the data ring after monitor mode
-  wifi: ath12k: restore the filter of the data ring after monitor mode
-  wifi: ath11k: set the filter of the status ring for all its users
-    together
-  wifi: ath12k: keep the monitor filter when ext_rx_stats is written
-  wifi: ath11k: move the monitor to the new channel on a channel switch
-  wifi: ath12k: move the monitor to the new channel on a channel switch
-  wifi: ath11k: give a monitor only the frames it asked for
-  wifi: ath12k: give a monitor only the frames it asked for
-  wifi: ath11k: show a monitor the frames of the firmware
+ drivers/scsi/be2iscsi/be_main.c | 1 +
+ 1 file changed, 1 insertion(+)
 
- drivers/net/wireless/ath/ath11k/core.h        |   1 -
- drivers/net/wireless/ath/ath11k/debugfs.c     | 133 +++----------
- drivers/net/wireless/ath/ath11k/debugfs.h     |  18 +-
- drivers/net/wireless/ath/ath11k/dp.h          |  17 ++
- drivers/net/wireless/ath/ath11k/dp_rx.c       |  76 ++++++++
- drivers/net/wireless/ath/ath11k/dp_tx.c       | 177 +++++++++++++-----
- drivers/net/wireless/ath/ath11k/dp_tx.h       |   4 +-
- drivers/net/wireless/ath/ath11k/mac.c         |  82 ++++----
- drivers/net/wireless/ath/ath12k/debugfs.c     |   5 +
- drivers/net/wireless/ath/ath12k/dp_htt.c      |  56 ++++--
- drivers/net/wireless/ath/ath12k/mac.c         |  48 +++--
- .../net/wireless/ath/ath12k/wifi7/dp_mon.c    |   7 +
- 12 files changed, 378 insertions(+), 246 deletions(-)
-
-
-base-commit: 6c17058df51333bde765894cdb421862187d8c9d
+diff --git a/drivers/scsi/be2iscsi/be_main.c b/drivers/scsi/be2iscsi/be_main.c
+index cadcaefaa8a5..c7c724df53db 100644
+--- a/drivers/scsi/be2iscsi/be_main.c
++++ b/drivers/scsi/be2iscsi/be_main.c
+@@ -5359,6 +5359,7 @@ static int beiscsi_enable_port(struct beiscsi_hba *phba)
+ 		irq_poll_disable(&pbe_eq->iopoll);
+ 	}
+ 	hwi_cleanup_port(phba);
++	beiscsi_cleanup_port(phba);
+ 
+ disable_msix:
+ 	pci_free_irq_vectors(phba->pcidev);
 -- 
-2.53.0
+2.43.0
 
