@@ -1,76 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798039482;
-	b=kFEA3SE5XtYWTmkbIIq3gO2eB7ULMth9lDiCKvmWpwZ83nMIlsDjLvbdSCD9DOqygiGS
-	 hsaIaevqpdl6+dW5keT7JjL+lxazvLmiUkx7BpJos8AG1ij1ysvxGXlbPO7UphG7GO+qj
-	 9y7/KpoewP+eqGpfjWPdh4m3cqC4U4U45YA+J3mxPdCrKVnAs9l7GlFfVPJQpQzJwCusc
-	 8eMzaErQnRbQPI6kH6WfDq4/HEgbtV8rRToH1MIR/YvZGjLlficKkdxsScLrWvjrO+hRK
-	 WpwfpvzMZ867uCWNM3bQm0kkuc2Aqy6GAX5VcfgSOZ3RmI+wuAoFCRpAgLk7oe9OF0g==
+	t=1798039545;
+	b=NhWE4bjPGIhLstJDgWvU7hFSbefdSueKnIZHnrVXszOMTTWOzPCI9mDlR8VOd4INZ32m
+	 2kDTLyCfOVRWwqZs6LhB6xIvsu9TdjIRTRpY1tNCsljQF4zLAtj/oP/llC7EranUfOwZS
+	 NO8OyFjvyuKHy2BQnHwUngnCuYOjWzvzItMcDrGeQNtWETxtMVZebfQo1VgCeOqc/1kkM
+	 eLO/2HcUeSPW/cz5sj8mDgZEvaIkKmHZHQnM2zUPQ2eC8OQOAgWl5t/21+h38Ku2Xtr/T
+	 xeV7SOEBto6bfoetQBXQeHIfKHeCFmsbfvP1TzjXbRKTl6Tar6MoXwVuZc2nP+CO3Dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798039482;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=vE5XZKpk1dzy10cDMxBiJVCwDCRuF6hYk/TR07pykzQ=;
-	b=akDLQOT2lMaLI8Irn8E4wXbuxYiJeIp8hnTsuZU+SUyKo/633Ph/DR/o9KXc8CCo7cjW
-	 DTuKBbe1t9n0FathIys+/ikOk7E08su1ftmUkGodWLMLpDKcWroRy+uIDRew78Oqd0qZI
-	 gpQ6+7Eo3cG2n5kZAgrpq6RZNtSuvqiACY8iaxw6mSvK/Fq7NB7ftXQmMgKGp+A1qrhLC
-	 qUImyyX/lZn+CLlT1ns9biKM5Fmnu74RQekJAYYxN2JIH6ElDNjNnRmQ798n48zLf6Ecw
-	 Lnfhe17uNhD8naiZVWjBT1Q63Pgtveq9rWCis9woskwocUuvGKrXLIyx4c2vg+uTdBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798039545;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Date;
+	bh=1sCVhrGNnkoYcoAXMaJiF9rXwWVAzu+ZZhKoDMHJjKY=;
+	b=bYzeZDzj+jHFKg3HgOuXb+UtXx3UdH6ruKxmvpiz223E/iELfZnBlnfCVTvmOP0mBZh6
+	 I2MvmWVvkvXQNjP50M1Ce5zIqIWIegQa1DudGlIclyLSjkZSNVLxyh6bz1zZN8WEBcCW4
+	 vG73NZt24D0qnwWLDHEs/MSQXl4GtF5z9ltL3oTNCkxcHZVNzx2mYwwWBzNsVrcUqsSBL
+	 uBHhifwrR+gUMyvMRhhojunXIG9ZprI2cggH31htcHSs+CQWUdvJTxQ+k4+9En324o37h
+	 ts6fWzBm7phOiBSqeBaK12jmaNm8R4L/1cXJDu10L1DzMikgQbTkC52hQGrozcbtYFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OLcPvAjp;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89CA1606A31F;
-	Wed, 23 Dec 2026 15:24:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89CA1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=sR7l5AE+;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BD4D6606A337;
+	Wed, 23 Dec 2026 15:25:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD4D6606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OLcPvAjp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798039481; x=1829575481;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=lwp/PXntDFZpMDUdwcHO+LAxGL1KVb8N7DaXZiBcqLo=;
-  b=OLcPvAjpltxkmuRCdZz84xdMYCAmBG6Pf8yt5YLFe7Z3T2IOHaZAXz5I
-   saPunGoy6UXzDBDYI5ujnTxAFZme2eIitBE66sicCfHaL0/KBDvzUMztr
-   +T+ne6t8choOqLCw9nkTCRcgr664gYfWk3Pp0cCihxcM8ligqvmHB6+lZ
-   qDC/PXkp/Zu6Ljt3/UclpHLa1RgpPE8yqJhWjvOem3BnOldBiM0/X1x7r
-   rnHLw5nbvqx6Is5Wq7fAkAkdNaBKwaOvs0iZK3rVOVe8tv47673JfNZjI
-   QsyUSutHFzt2w3r29rj2/5OduYKheUz8NKHfGhyDpep3BO3upXw4Xrgu7
-   w==;
-X-CSE-ConnectionGUID: puaQoNCsQVOWahHMpDEQLw==
-X-CSE-MsgGUID: KSsPdD1fSPmLQzWoVm6oZg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="242763"
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="242763"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 07:24:41 -0800
-X-CSE-ConnectionGUID: AhaSZ2DJS7W9URjfzqukyw==
-X-CSE-MsgGUID: nP1DUUPuTyGydSmW+lwEJg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="19199465"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 07:24:39 -0800
-From: Pawel Chmielewski <pawel.chmielewski@intel.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	linux-kernel@vger.kernel.org,
-	Pawel Chmielewski <pawel.chmielewski@intel.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] intel_th: pci: Add Wildcat Lake support
-Date: Wed, 23 Dec 2026 16:24:05 +0100
-Message-ID: <20261223152405.3489998-1-pawel.chmielewski@intel.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key, unprotected) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=sR7l5AE+
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id 02201C9358; Thu, 24 Dec 2026 00:25:42 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
+	s=bambi; t=1798039543;
+	bh=2qeMELX6GBDHH+MEB2nFuIcaPu3WXLLGbb4CAeKemog=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=sR7l5AE+aQbk322dybrjU5Zvt+Ym6AyC1lHaoLlnFAzRTNTGuUnireThyx/CqJ0nb
+	 j5Gjx14Ix9aEaRxq3tBKuLo5VAA2ZjixCXz/vIfw/HQKZaScZ5Op6MwKxb5cRrZTXI
+	 uEeNRtPZ/6E+AsFxQZEGupul1vwJzKjBJ0VS27TmwiKYr39vu5sJTjS93R7qlu9ubl
+	 32TgpSV8cmpw6WPtVwlGw/XTNgZrQemULb+iJytXlOqFNYre6a18/1M0n0QYJNfVZp
+	 OrH9k15kjVaT0WKlaDzkgbQrBS7nTcscetxVXrX/0ArXXLmIYJRN8/YrP/pRIpeok5
+	 XZ1wWvroq8XVA==
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: Chuck Lever <cel@kernel.org>, Christoph Hellwig <hch@infradead.org>,
+ Christian Brauner <brauner@kernel.org>
+Cc: linux-nfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Jeff Layton <jlayton@kernel.org>,
+ NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>,
+ Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>,
+ Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
+ Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
+ Andreas Gruenbacher <agruenba@redhat.com>,
+ "J. Bruce Fields" <bfields@fieldses.org>, Christoph Hellwig <hch@lst.de>,
+ Mike Snitzer <snitzer@kernel.org>,
+ Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: Re: [RFC PATCH v2 0/3] NFSv4 ACLs between filesystems and nfsd
+Message-ID: <20261224-acl-reply-chuck-1@snowrabbit.org>
+In-Reply-To: <0f7d4e48-6c6b-4c71-9436-09410421d935@app.fastmail.com>
+References: <20261221112732.23296-1-zakinko@snowrabbit.org>
+ <d3ad0ac5-5666-4475-9a4c-c5a04ef0e6f9@app.fastmail.com>
+ <ayk0JP-aCenlzl6h@infradead.org>
+ <20261223-acl-reply-hch-1@snowrabbit.org>
+ <0f7d4e48-6c6b-4c71-9436-09410421d935@app.fastmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,41 +72,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Date: Thu, 24 Dec 2026 00:25:42 +0900 (JST)
 
-Add support for the Trace Hub in Wildcat Lake.
+Hi Chuck,
 
-Signed-off-by: Pawel Chmielewski <pawel.chmielewski@intel.com>
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: stable@vger.kernel.org
----
- drivers/hwtracing/intel_th/pci.c     | 1 +
- drivers/hwtracing/intel_th/pci_ids.h | 1 +
- 2 files changed, 2 insertions(+)
+Thank you. It helps to know that the re-export case is what is needed,
+and that others already carry patches for it.
 
-diff --git a/drivers/hwtracing/intel_th/pci.c b/drivers/hwtracing/intel_th/pci.c
-index 6cd5ac3c6430..59c2e0d42958 100644
---- a/drivers/hwtracing/intel_th/pci.c
-+++ b/drivers/hwtracing/intel_th/pci.c
-@@ -190,6 +190,7 @@ static const struct pci_device_id intel_th_pci_id_table[] = {
- 	{ PCI_DEVICE_DATA(INTEL, NPK_NVL_S,	&intel_th_2x) },   /* Nova Lake-S */
- 	{ PCI_DEVICE_DATA(INTEL, NPK_PTL_H,	&intel_th_2x) },   /* Panther Lake-H */
- 	{ PCI_DEVICE_DATA(INTEL, NPK_PTL_PU,	&intel_th_2x) },   /* Panther Lake-P/U */
-+	{ PCI_DEVICE_DATA(INTEL, NPK_WCL_PU,	&intel_th_2x) },   /* Wildcat Lake-P/U */
- 	{ }
- };
- 
-diff --git a/drivers/hwtracing/intel_th/pci_ids.h b/drivers/hwtracing/intel_th/pci_ids.h
-index 4a0c53beac22..19369a0eab73 100644
---- a/drivers/hwtracing/intel_th/pci_ids.h
-+++ b/drivers/hwtracing/intel_th/pci_ids.h
-@@ -56,5 +56,6 @@
- #define PCI_DEVICE_ID_INTEL_NPK_NVL_S	0xd424
- #define PCI_DEVICE_ID_INTEL_NPK_PTL_H	0xe324
- #define PCI_DEVICE_ID_INTEL_NPK_PTL_PU	0xe424
-+#define PCI_DEVICE_ID_INTEL_NPK_WCL_PU	0x4d24
- 
- #endif /* __INTEL_TH_PCI_IDS_H__ */
--- 
-2.50.1
+I will hold the reworked series back and start from the concerns, as you
+suggest. These are the ones I have found, in this thread and in the
+richacl threads from March 2016:
 
+  - There has to be a really good reason to have NFSv4 ACLs in the VFS.
+  - They have to be integrated with the existing ACL code, and share a
+    common base with POSIX ACLs where they can.
+  - Mixing allow and deny entries breaks assumptions about how
+    permissions work on Linux.
+  - An interface must not be there for the sake of code outside the
+    kernel.
+
+For the re-export, the NFS client would provide the ACL and nfsd would
+use it, so both sides are in the tree. The server underneath checks the
+permissions, and the kernel in between only carries the ACL. No local
+filesystem would get a new permission model.
+
+What I do not know is what the second point means for an ACL that the
+kernel never evaluates. Christoph, Christian, would an API that only
+carries the ACL be something to discuss, or would the evaluation have to
+be part of it from the start? And is there a concern that I have missed?
+
+I agree about Windows ACLs, and will leave them out of this.
+
+Regards,
+Showta
