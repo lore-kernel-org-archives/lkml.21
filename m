@@ -1,90 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798012330;
-	b=WcvdNAgPSs2VkuwFInxv5VMPYkn6Hb6uxYoorJ5Dd7Qx67y8oaDtYGnCxShy+aFP8kQt
-	 vNwfSVsvC4h1y5HUXPLXelbAzZg+TPdc5O6p2VJ9tyiZMpUDSU+PW/6TBiWK8/I42EBsX
-	 CFvDhvjEwIqbOn9L9bIKdRp6DTFDxBb4rfPjuDTJzXIcN9Whwz+b6T001mMSmGoQ4HP8Q
-	 XFN9d4N3MXsQ9dtrDYqG8wnGmOCb5mLA5e1yihn8Akk1Xqff0gJh5X8Xxz9ybSKd4+XSG
-	 bHbeSGT2emdOWyplxs5vhcIM4b1RVp5i6CYgLr6slLu0TJTCrwHx/j1eEvWwT4nWPeg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798012330;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=P26TQo6OeMUXXxMEPI9RD9+a/NVcbRBDq8eBY2gr7XY=;
-	b=kKQyJ59B21KSPOAU7PxsSozsQY7deBonbXPZQSmDbMnp9bl8nyCiZbNcS0dxAdm0PG+V
-	 Q0NVhABXdeT0GPNGJl0dUtp5Kf9OfzbSC3ALu4BUprm+hOAB4MggF5yWHTn5yAQltIPYK
-	 nIdw9Wp62U4671w9QPMfz2NDHyN/9ZKuR9LS6sgJhfWBvaZf/ztJg6R5hhYUaoNyHkPXS
-	 Ji37OiKwaF/yJzQcrkk+2cwB78xQvUmmiw8j3Un5SNVGF0ckUpaNmIR9EJ+cPu7C1Hq+C
-	 NEMTzoDIN83uDkwe5HOa/dZGeU7fctBqnmb9jbvr03K8mgUkS4CZRdmZP0YLlHAgeaA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VPA+NeCE;
-	arc=none smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798012352;
+	b=Mr+wGZawVUsOISFSWv9JFedvY9IYtJSg5DAy8qOR7ufrjDdt65pkFwWVvM+QC+uluW/O
+	 E2qSAkbXrKUMU5c31tc37mHy8KIM3OrmjnbqhCH0IsV+NfzBBIE9kgI1vfaRS9emPHfbd
+	 iU1HXQycDb+VJYboNiiANzgsI+nldrEp7LF/bmsLVOjthR9os3wZc23kbRlYPrxOl6mhf
+	 +emIx1daMWn/jdMoYobAjLxvqjW+gxn4iq4q05tFmsIdqC3TfT7wfDUtEsWXS0xHxlyuk
+	 Tbv2XKYixBx/vGPEV/rDWKnxa7NASXboYzh8o+TpltgYt8ruew7BcCNF/hwb8YigTZw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798012352;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=VChhfg/qpm1UB4tsuXHk5HlhAzYQktkZiSneozsetxo=;
+	b=MfAU8pzo/GlntEd+oMIctSB8e5b/CZy5o3id9YiVXoBqBTRRejWCq/HoHRh6kUZtf2MV
+	 V2UEnaBTVVRqu/Q55y1ETO3iLjHn8ebXLSL5/YNbVxc0b5Bft7BCrE59qAU8uQfB9uANj
+	 dZTlR86/TvOI3eya0kP/sRTI0rBgx+/rM9g8qHWROB5qYrFUjVuvuIqrBjnQ0VLB3z+gP
+	 8mUk73IAlo2HNQGKc2jFl1noON8kB+uSyJ5YyxlSWTv8SMJvNNgGkw3Xoe9cilIFxboPW
+	 3GxVILyA6WYjKNCQ7MmmmZN+ZAiZSOkSU2XBby9PQe2wzeYsCC+ZtY3Z5lRBJJ1JNew==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NgLu7BLg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0082C606A334;
+	Wed, 23 Dec 2026 07:52:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NgLu7BLg
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798012351;
+	b=g/X2xOIWKLJDIshtSvzDnw68+kGGDxVn4soRkCq8M/LPIYepwTUYyOxAA5aa4SBUe/zk
+	 fyISCZgQJWORQCV6YluMqbZdwKAeqn5+4mj8lRiScW2j+6INRnoTuLGVWmsCxUcFtn0Zm
+	 qoELU6R/8eLeY6ZyIFO13mwlTO9V1dwL6cEqAmVa/Rm/M0gaS6+gmB1b6U6lzJXQCKYZG
+	 WM5Hg5f7HazGFE0Fsyh2ZU0/2pyIXAFINvW2Sc1e4GAiCYMGKIw/o0NElk7qulm0daspK
+	 NUhmj+OeZcCO1do9EO36aieVP9mq/U2kwg9glu586uVidWb9n5IVaUS6Ma/aZtBUH7g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798012351;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=VChhfg/qpm1UB4tsuXHk5HlhAzYQktkZiSneozsetxo=;
+	b=VK4E9Sqj42a3/qAwtoZDSRdbG7xW2+qOmv3WZ8g1+UD63/0bGrZJjmAN4L367VAdeWxM
+	 MSK8bXX3SgkoWWkCZguZdHinVXhDTbCk3Vp+PauDe84+TsVpMt1h/wgs0BcwLkKs3REeC
+	 fltSivViTvxQs9li6TMAgCfQ2ErgYy7Kl19b62UTSBEvpov8HYKkYtU/YrsPt80CFs4H+
+	 yorkNjfK1tFAAkMl+ri0CRB0T8F0xD93QtS4wsrF+m5VgblZFCpDYtXdVIkutEhK7bvA+
+	 b8ooe9LRdb7c3Cf4el03TUwHbnJRPkquuT7hhhK+29NySiY2jgurQOMek7QF8KclQSA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3313D606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 07:52:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3313D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VPA+NeCE
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8e9fb9ca464so765609b3a.3
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 23:52:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798012329; x=1798617129; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=P26TQo6OeMUXXxMEPI9RD9+a/NVcbRBDq8eBY2gr7XY=;
-        b=VPA+NeCERTnq3HGn3Nu+1jWGiuWEh9csoE2PzY7uJUJCPKSLqJN79GnC1cpl/dXOvZ
-         4DY0fcXJz5GxGv0j1LLug54kTUIbqqwqCev1PFviKi4Kd/vwoiu9bEBzei5xRf7Y2zdR
-         +39uXio96kLM7Dj6GNkRq4jkUCGef2qD0G+qBktxxqq5dbi+xn0QEbD+TdbEeRi3y5Bv
-         VWht6A4UMDrqr+eJSDRg6iGL8kH+L5ru5BpnoDo+EJ04wy0JZHfLKRqhyK2Ii1TWbFbw
-         SorqAtwhvPeGN7B+369H3ONzi4uchO+ShUccaqbCrMJnRWvW5qeYpfaMpeUZGPh+VjQP
-         /Uyg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798012329; x=1798617129;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=P26TQo6OeMUXXxMEPI9RD9+a/NVcbRBDq8eBY2gr7XY=;
-        b=qBbvF9/O9cyQH1SCnXjy3tyfSFe3grrw0G78B4agPrHVtfT9aQd1XeIPBpcc/Lenio
-         D8Oh++yD3I2sImM/sxgTx5eMjp0JquzCJW0U9nmy/MzkSBqa7XWwWlW1fB+xvMgHZdAo
-         aA1xRE3zSKF52z+hcqKqqJypHHKjv4pDOc7yayVjnmKNAImE2lBGq1obJxXaTDNXglcY
-         AuAmd5U9E2J5sr9lUZda3yg5alGsD4AvQM9nVNLUVxz6GAAIN0i+RnYrtsp7s2GvKeG6
-         h01NzSEmJdYzBmQdkmy6xZnn5IbHprzmVSdTFAKEIgNFjWUIA+J213m/P1W+3uS6h4Bp
-         2G8A==
-X-Gm-Message-State: AB4q+uGGjEFTxvgDqfHlhguxI37EWkv2TZf4PPn17eRzEVWaeZgJzUdG
-	RVOOXu121UM99MvWbgQ5DMDbiK0EtUWR++ESCO9tT493rPm7uVYWZcqI0eW23NhB
-X-Gm-Gg: AZFdTZfVpZWiPW8LHDvNG+jvxoRmfh8dxobLANGGxeRWN7veTKE01LLpZRDfeS0VAuk
-	b7h1tEbcdtA5Y51PT759B1wYLQzNRbJVHucSLCupoWVUcnri4jQHW4BhMh9aHQfSxQqa4SBpacm
-	7O8n0Uu7B1Nw14Rlq4DAYJHr4BDh3wFv/naQZ0IeLa1FFn2/gonQpqWAkKbIBJ5ia+hqc1p3IBy
-	CT72VGk37SE8viH5UwWCGw8qUbY00rPrIBXH6L1u33Rt0cjBONHo53lrARPH8/TCG2PKMGw5b8j
-	gFbYWyKo3+gAVG0PbkhMej01oE9gvWjL6t0nv+TY0OK7V35rIHkS7sgrn6aDRRc00tFxOJ9rkKF
-	fjiSu1aQSesr3QCJkOEf75Qp009IrOMd/dFzduaK2ikjPe/ssy0jdluLHIVh+05SIV1jYgaIP2i
-	SmFuzY0bn9SP8oCqGRrDBdDPoCifSUhbuRf/hpv7Q41zzRuJO+1tbACWEV1ozdS+Dnf4TspDTQ6
-	gOJl/hXaEgQg90FpTTb+vIoJ547iaINtx9SQxNCYX75HmqT4bMgUhLAMFuS0ROMcyQGurYC5M+p
-	jux8NlOuDWiGC8/UGFgirdGmut3RydWjFyKVP/DBfWOMZoT0LRABwRqhphrwbRerUuxqi3mDv5A
-	2JGSYVNiw/wFs+PLXnAoiEWON00mApS90s8SY1Hc6tJHmhWzfd+T9Abs01Ycs1nyXI6ymYiea8a
-	xwauE8Vin0TKQiQ1laK5RPiAOVcoRe9FlS/XFGcPTUDDKddvxAtfoqWSJd
-X-Received: by 2002:a05:6a00:218c:b0:8e0:4cad:4928 with SMTP id d2e1a72fcca58-8f274dfc6d5mr4224671b3a.53.1798012329222;
-        Tue, 22 Dec 2026 23:52:09 -0800 (PST)
-Received: from spider.bream-herring.ts.net ([103.6.151.236])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626cba8sm10409207b3a.35.2026.12.22.23.52.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 23:52:08 -0800 (PST)
-From: Matthias Goergens <matthias.goergens@gmail.com>
-To: hirofumi@mail.parknet.co.jp
-Cc: linux-kernel@vger.kernel.org,
-	syzkaller-bugs@googlegroups.com
-Subject: [PATCH v2] fat: mark the race when copying a FAT block to its mirror
-Date: Wed, 23 Dec 2026 15:52:03 +0800
-Message-ID: <20261223075203.1930310-1-matthias.goergens@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	by smtp.kernel.org (Postfix) with ESMTPS id E67AD1F000D9;
+	Wed, 23 Dec 2026 07:52:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798012351;
+	bh=VChhfg/qpm1UB4tsuXHk5HlhAzYQktkZiSneozsetxo=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=NgLu7BLg72qlRwcbO3BaxCZNS2ZUOrRYAqZWXOXmJsrhSji1X/Lw/GDnp1kZBomBi
+	 n4VHwY/5TXI/ugrpTY4UDYOFn3QVrET6mLeOBFqCWRkTypQgbJ0+npvWNc3vrkorkH
+	 SzPV8oTITvWy8PSVXJ8j9Fy2pcukSC9sochsMEQN2EmnHyErSt3n/vDLflcMAGNZWX
+	 4NW4o1pOl1p6N1SiNsV0FcJZ6m1aC3JrV2xHXtF79xBDVVKz7uKtd0su2UJ9i1WhMn
+	 XecqnlOsc4dsmcaTGWlVJJVQO41z76EBySBs4975xOxhTCbhc+sfMxjYSel2jPPCWj
+	 iHmBvWVOC1p9g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3D0B756E77;
+	Wed, 23 Dec 2026 07:52:30 +0000 (UTC)
+From: Wenjie Qiao via B4 Relay <devnull+wenjie.qiao.amlogic.com@kernel.org>
+Subject: [PATCH 0/3] drm: meson: Add IVCS HDMI TX bridge support
+Date: Wed, 23 Dec 2026 07:52:23 +0000
+Message-Id: <20261223-ivcs-bridge-v1-0-fafd18e39de8@amlogic.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,60 +83,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIALd9K2sC/yXMyw5AMBCF4VeRWWtSI66vIhZag7FAOjQS8e6K5
+ ZeT818g5JgE6ugCR56F1yUgiSOwU7eMpLgPBtSYJ4ipYm9FGcd9mCosCySrM6MzCI/N0cDnV2v
+ a33KYmez+JuC+H1VSBzZvAAAA
+X-Change-ID: 20261223-ivcs-bridge-92872ec05b05
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ devicetree@vger.kernel.org, Wenjie Qiao <wenjie.qiao@amlogic.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798012348; l=2958;
+ i=wenjie.qiao@amlogic.com; s=20261223; h=from:subject:message-id;
+ bh=2kUqx1SgBFZmo9myKSK5K6KRwU99s1s+Dmaoa4PcjH8=;
+ b=kh+jEVEYbTl64aYpOjkRwN02yEMOIavOFlUdCVRVoAPaE2aDOB4yr5GybSZxmqT4fJTc1zPUy
+ 1AY9OeNqM2dDZSZsbQUzw5pVrHR3oMa+rerCRCE7LiiR2cSOja6uuui
+X-Developer-Key: i=wenjie.qiao@amlogic.com; a=ed25519;
+ pk=cuwaEIAXbeUkQh9w+f/oJ9ZCei1JcBeA854qs492Ab0=
+X-Endpoint-Received: by B4 Relay for wenjie.qiao@amlogic.com/20261223 with
+ auth_id=1974
+X-Original-From: Wenjie Qiao <wenjie.qiao@amlogic.com>
+Reply-To: wenjie.qiao@amlogic.com
 
-syzbot reports a data race between fat16_ent_put() and fat_mirror_bhs():
-fat_mirror_bhs() copies a block of the primary FAT to the backup FAT
-while another task updates an entry in that block.
+This series adds support for the Amlogic IVCS HDMI 2.x transmitter found
+on the T7C, S7D and A9 SoCs.
 
-This is only about the KCSAN report; I know of no effect on disk.
-I/O errors aside, every task mirrors the block after its own update, and
-the backup buffer's lock orders the copies, so if a copy catches an
-entry in the middle of an update, a later copy replaces it.
+The IVCS HDMI TX block is split into two register regions:
 
-Mark the copy with data_race() and say in a comment why it is harmless.
+ - TOP: interrupt handling and HPD signal management
+ - CORE: DDC master, HDCP and infoframe engines
 
-Reported-by: syzbot+018e6f695ad9bccb182a@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=018e6f695ad9bccb182a
-Signed-off-by: Matthias Goergens <matthias.goergens@gmail.com>
+Pixel data is fed from the VENC block in 4:4:4 format, and the TMDS
+output is driven by an external HDMI PHY. The HPD and DDC pins are
+muxed through a pinctrl state named "default".
+
+The driver is implemented as a DRM bridge and hooks into the DRM HDMI
+bridge API. It provides:
+
+ - HPD detection and EDID read through the hardware DDC master
+ - TMDS character rate validation up to 600MHz, with SCDC scrambling
+   enabled above 3.4GHz
+ - AVI, SPD, Audio, Vendor and DRM infoframe generation
+ - HDMI audio through the bridge audio API, supporting I2S up to
+   8 channels and S/PDIF
+
+Design notes:
+
+ - The driver uses the DRM HDMI bridge API rather than a standalone
+   HDMI helper, so it can be chained with the VENC and PHY bridges on
+   the Amlogic display pipeline.
+ - SCDC scrambling is enabled based on the TMDS character rate, with
+   the threshold set at 3.4GHz as required by the HDMI 2.0 spec.
+ - Infoframe handling is delegated to the DRM HDMI infoframe helpers;
+   the driver only programs the hardware registers.
+ - Audio is handled through the bridge audio API, keeping the ASoC
+   integration out of the display driver.
+
+Scope and follow-up work:
+
+This series covers only the HDMI TX bridge core. PHY, clock integration
+are not yet implemented and will be added incrementally once this base
+lands, each step kept compilable and testable.
+
+Follow-up:
+- PHY: configure the external IVCS PHY via the generic PHY API or regmap;
+  pass TMDS character rate and bpc through phy_configure(), handle reset
+  and initial state restore in phy_power_on()/phy_power_off().
+- CLK: enable TMDS, pixel and CTS clocks in order in atomic_enable() with
+  rollback on failure, disable symmetrically in atomic_disable(), and make
+  any cts_encp-style clock ready before vblank is enabled.
+
+Signed-off-by: Wenjie Qiao <wenjie.qiao@amlogic.com>
 ---
-Changes since v1:
-- Mark the copy with data_race() instead of taking fat_lock, as you
-  preferred.
-- Say in the commit message that this is only about the KCSAN report,
-  and add my missing Signed-off-by.
+Wenjie Qiao (3):
+      drm/meson: add IVCS HDMI TX bridge support [1/3]
+      arm64: dts: amlogic: add IVCS HDMI TX nodes on A9 [2/3]
+      dt-bindings: display: add Amlogic IVCS HDMI TX [3/3]
 
-Testing: in a VM with KCSAN set to report every race it sees, eight
-tasks allocating and freeing clusters on one FAT16 volume gave thousands
-of these reports in two minutes without the patch, and none with it.
-The two FAT copies matched at unmount either way.
-
-v1: https://lore.kernel.org/all/20261031033232.2490931-1-matthias.goergens@gmail.com/
-
- fs/fat/fatent.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/fs/fat/fatent.c b/fs/fat/fatent.c
-index acb77bc56ca9..76f5c38cc412 100644
---- a/fs/fat/fatent.c
-+++ b/fs/fat/fatent.c
-@@ -396,7 +396,13 @@ static int fat_mirror_bhs(struct super_block *sb, struct buffer_head **bhs,
- 			}
- 			/* Avoid race with userspace read via bdev */
- 			lock_buffer(c_bh);
--			memcpy(c_bh->b_data, bhs[n]->b_data, sb->s_blocksize);
-+			/*
-+			 * This can race with ->ent_put() on the primary block.
-+			 * That is harmless: whoever changes an entry mirrors
-+			 * the block again afterwards, replacing this copy.
-+			 */
-+			data_race(memcpy(c_bh->b_data, bhs[n]->b_data,
-+					 sb->s_blocksize));
- 			set_buffer_uptodate(c_bh);
- 			unlock_buffer(c_bh);
- 			mmb_mark_buffer_dirty(c_bh,
-
+ .../bindings/display/amlogic,ivcs-hdmi-tx.yaml     |   98 +
+ arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi        |   28 +
+ drivers/gpu/drm/meson/Kconfig                      |   19 +
+ drivers/gpu/drm/meson/Makefile                     |    1 +
+ drivers/gpu/drm/meson/meson_ivcs_hdmi.c            | 2114 ++++++++++++++++++++
+ drivers/gpu/drm/meson/meson_ivcs_hdmi.h            |  977 +++++++++
+ 6 files changed, 3237 insertions(+)
+---
 base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
--- 
-2.56.1
+change-id: 20261223-ivcs-bridge-92872ec05b05
+
+Best regards,
+--  
+Wenjie Qiao <wenjie.qiao@amlogic.com>
+
 
