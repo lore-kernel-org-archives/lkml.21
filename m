@@ -1,93 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797985988;
-	b=G+q9IcurNZxKlZUiqaMLzGtWsDKzIz1aiChYlS2jnzbCg5dowMSGzJXmvhKiX81TIrvU
-	 OfiveGPqX1aKDksxYn5TzrPKpjUhUdx3+tt2konr8OtV+sN4vASsi390Mveqe2iZ3r+Sp
-	 pfieloQHAT6f0BC2Alc40GnWX9M2WE0HWq75G5HC2NEr8zsvdmnr80Dk5zVUip5T620JV
-	 IQAfTQ4UmHU7ROpU9Oq1/4HLJXhxg7ft/Llj6nkipRcrY372eFoGB0Kkwjte8VHIL/h3+
-	 /Sxsuz1ohLhagOolFouTsBYrR+ULpExphopZ/0MPMSN1wjQQwh3c7UdjcLgwfZi8npg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797985988;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Subject:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:In-Reply-To:References;
-	bh=x92bQKgOnda1b1INRUns4rAPN7WGKw1kHenNyKeeGqU=;
-	b=n1W8KpK/u3KzeiI+Sa2AD1hoCu1qPJ8xbRUXIGGapYJNf/mdJpQAPqayLp7Ec4nVqB7C
-	 fNMtAqPAx3+Z5Zv/eQ3gV34BKF/AK13En0Y/NL6H/Q3559SGDrbFZ4S8V4eB2ajdUowKv
-	 dHIoeGF7cP3ppCBbhM5iC+4UanIBv1t2NeCfw9OysW9trRYO3js4njy1G0D6XyOxvRZr6
-	 51niL7Kz26TxiKnj4Di05n5IhSV8Y1lM+rucvKnRE2iHqzBxMv1Zbnoyve69s+9daFj1o
-	 REGCBzQVdVKu7J3UBgsx6RVhmLQqsQ7/7P47nCWJZDb6ZgMc6WcLI0lf4i9XhG3AdxQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ilJBtSi3;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797986058;
+	b=MpmQxXF17k94jf3anqSnQcxel8+wbu2eziiJeczibM74k5NI9d4miVOSPW2WC9Gjt326
+	 XAoODsLtaOUcXAU+LF0eyKnxXJTbjV8xw4Y6sEOoLJCDDgh17yaFLf1+hXG7+N6284V+e
+	 idKn6SnJb9CGkdePQLqmrkR+QYyF/3jqpd1qA79/BZtuqImhfsAVFowsFSILpklRf+jJw
+	 ozT3JyVJDli9DwxLbJwjmHHWJOMbWCcU6XpFw32+TPcBEi5TVHG+royrCD1qnWn3I1cAu
+	 w7aArDMgOhRmNkeycp38KtD/tL/BlB8tmTcpFkgJ3Lb7OOrxCfyxff2QKCpLia9cTLw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797986058;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=fySdlBccIU5hsaLP1Rt9BNSYbLdHe1RfLvPN/OkqFhk=;
+	b=pbN58GuyElZG5a7igffPBx1bB0sukeoGIb2eSIja/Jtws3OOopvxEjuns5CgNC13JN02
+	 q6xedoG/izDehCjSIbxYZ86KqN4UhvsSjgE17L+AlZ52lt0UQl3rvZoSXaBSJSFktZcVa
+	 cloyGqnzeUnEdphsVyzJ8OmvIKi9KUy6KFWKuWMD9zmo96VvrydaNWfSTuXUfyta4K/oF
+	 9fxkrYmH9noKqzXTrwilp7FscSxUU6aAuUXsaMejOBosk4gzH3IduV4o7tevy2R+egWGy
+	 0GPFwIlFfMKIlP8Bjz9GuxLv5jrrJPW/zq0cQp4t8Gw25nv2nR10Ic8opjdUQonWkcw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d0CpovBt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91E56606A339;
+	Wed, 23 Dec 2026 00:34:18 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d0CpovBt
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797986058;
+	b=AmTl5hjgTeytb5iqwOfJeAHrHMvLmAuYfHiSJVLKKEWqs7j+jP6ZSujdnvB5PLh3nsBY
+	 Mr9xJYbIOmYVMYSX9HHPc8z78IkWgqGPJykmChYof2Sq9bRaWwjmPYXhiIVKpCTSV1J0L
+	 UpBUWWw2gzeqS9sWPKCruMA3fta0C9JP1520ohYEbWr0MiX4M6mveGNkq1ZzDeqx7aX34
+	 m3gboOFmyLVYR+VQKXtbSE9YSNnRANENzJi5n2E9/CxshyjAg9RGYd+CopCGNXGcf8E+E
+	 Q8XPQISXBAvonZljCPoPu8teE1vrBGI1E9hvWPnL6XQeTxYVhT8rdB534oKbTCmxT4w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797986058;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=fySdlBccIU5hsaLP1Rt9BNSYbLdHe1RfLvPN/OkqFhk=;
+	b=PnfiezMcnO1VRAyFHldWKglG7o32ljU8HvWEbbRul0GZiBw//gn/tEHFcV9cydKa4mlr
+	 UNDSclKTtap7B6bbr3Ei/4zNfj5R4wCvTHWITgcb1eRy7oT7M+rh+mBIDgFQ1MQadFZKd
+	 XRbB+liG9DSxGBjt56W6d7sltFcwxXZpFDyqFM9WxVvJXNv0Oqp+55lKKOR816mE3YA0z
+	 tAKxvdO4+Aw3DYwPA+UGBLwIoK8eF18Q0bbL7y7CS1yKU8AVGlHM3//hV3HPMjoQwW8YJ
+	 BqQ26Xw5Sq0ABl6m/ifPI8FCiA6z3EmPhK3mZlGgIHmVxiVwqLEEsqkYGbS7XZhMXnA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AF84606A334
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 00:33:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AF84606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ilJBtSi3
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1bbf8d5afe9so941206c88.0
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:33:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797985987; x=1798590787; darn=vger.kernel.org;
-        h=references:in-reply-to:mime-version:content-transfer-encoding
-         :content-type:message-id:date:subject:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=x92bQKgOnda1b1INRUns4rAPN7WGKw1kHenNyKeeGqU=;
-        b=ilJBtSi3a5he19RNz6Z3hiFV/dtFxWPj1QH7w//t2MiB+z7/ea4kqFtBP88JsBODZw
-         idl8mc/aWF88vSRc10Rffq1AQfYG7wOvYu6tZ8A5DOygzV8b7dbk98KYq/wZATHfrjrt
-         8koMvVIrwvgJAsvwrJ7CQc5Xb20yeDPQHiZejY5zDd8xLCD/qVhg56AQMRHWzPcCDKVp
-         A0BEy126rGOBPxdbtwUopWG3bRG+QW1CDdr0jUxJtMEcefUEJm/P3MREr/LuLTby1tnr
-         EUj9e9kiLWejm3nl7lokfsWdxwEqpmM51qpSbUcc6lCsYVQvUnXNJblUdIZCrDoFH34T
-         QDug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797985987; x=1798590787;
-        h=references:in-reply-to:mime-version:content-transfer-encoding
-         :content-type:message-id:date:subject:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=x92bQKgOnda1b1INRUns4rAPN7WGKw1kHenNyKeeGqU=;
-        b=h4W2ge1yYeToA+PPerW1mMIsrJtfmqCHF2wBk9dpdHo4HFvXLgxF8SElRO1w4Fp7L6
-         XOkVXz4J5JrZqkNgruDwrotxcq5d7XvUjRUwKxeuJrhVcSJGOuHHD8m8DBfkNBRybIgK
-         RzeodT/zGCGWcrr4xW+zYmvFlCiU2rLlIFMIWu3QrqQ5+/4CkFa9yf0TPGM7oox6LvH2
-         NmemuvXQGT+VpbtbrnRVxgmDS+lvfX3jFm7bwWNc/2aLieTv3z9ojqA2S/s0XN2BUpoN
-         KT1UYVnXjXbCBS3A6uqS+DmD5Ctsa0oakJbyUDqULhU/zk2KXOx2R8N2a8GlQ25vsnZ0
-         dlJQ==
-X-Forwarded-Encrypted: i=1; AL+hErHyXFSJK4szWW9MYQ2qpv8DBQ4isl4yBPqr92VplqmHXZ1XGosKAnxYBre79OFhSy7YTQ+t0CLPGdYnXX4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFlSOLhkTtOzyg23nthEUOHM8Ak5FW1vU3ZLjwKuSHb7xf33lmQ
-	oT4i/3s0l8aIEWOW7pf7QmIAm/7fIcEv0pBpy3pqcctsQo5K/JIGJ60wceBOxQ==
-X-Gm-Gg: AZFdTZfn1uvKez2qF3lSpl3pHnF2+4/G0tbX2Jd6kprm3OG9HYClJLAwfIkmtqt+Dzl
-	9HtF4Bp3frCR+UfDGTLySZt8AwHWw+CilLEG/TBpXOel2QJkmQHKOEj606UXBVtUp2JloudIMMO
-	KYcPJ3a7rlYVzXlrJIadnpRax4ZGSSEJhfZVuWDW42IRI3SWADTBMa5mfc2Yq9EF735bz55vx1E
-	Zfz2YeUuWQSZhxyZ3fwzT3WyhfY2eaj2t3+9XqJWIfjBZHW0xjlVxCBeeyRokRM3lAP2dquhkhr
-	8UOsvt5zQVj1JfCnimjTikd+He6eUSfhpejNXcdD9zmOOztkYLTBkDh843M/u+eRrl5FfQs2lQF
-	/s36HgfV90tNPCX0ilh9Y3wngUCIaYwNxjixA+1onAzUgBclQATBMoPD6g7GyfnsaM0Qu3pXo4N
-	C5DS3u2g3FIHpeQEKJjs2OVeb6K+r6DJDsrnCo7IlyA7eU1Tj4dXjOA/ZuApxN6oAB+fVfYtVH7
-	CvCMFveMf/6F7P5QE023XvsbwgK00lk8eg6+xpZ/9hRGZmpkFfqVH8rd+NDuG3sg75q8+qReaON
-	HMoWe10ePcAWEwq6avzhvIh2OHaeCe+TAp36HuRm8qSk9Rq2sc3XVQ==
-X-Received: by 2002:a05:7022:b19b:20b0:1c5:d0d1:4e41 with SMTP id a92af1059eb24-1c9b96d2a87mr3228428c88.20.1797985987181;
-        Tue, 22 Dec 2026 16:33:07 -0800 (PST)
-Received: from [127.0.1.1] ([137.132.219.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm36794757c88.7.2026.12.22.16.33.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 16:33:06 -0800 (PST)
-From: Yeqi Fu <tombox1337@gmail.com>
-To: Chris Mason <clm@fb.com>, David Sterba <dsterba@suse.com>,
- linux-btrfs@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject:
- [PATCH 2/2] btrfs: update mtime and ctime on equal-length pathname truncate()
-Date: Wed, 23 Dec 2026 08:32:51 +0800
-Message-ID: <179798597157.477337.10115025587100857201@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.kernel.org (Postfix) with ESMTPS id A636E1F000DD;
+	Wed, 23 Dec 2026 00:34:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797986058;
+	bh=fySdlBccIU5hsaLP1Rt9BNSYbLdHe1RfLvPN/OkqFhk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=d0CpovBttVp5Gf5Vp66AWL0DKKZNEpn3tCVUN6uMh1iATLCCMTGYUNZcoXQxudmQh
+	 AOa8h1bBxCFdTldRW2dnWOLjlWwY38ItYUrRwpEN//d9Ll+Xh14eqJlrS5T2umMkWC
+	 QwLGmy73K2NVT7KAhp+x1PLmknXxpViN9Iw6gPLmRq4LfqHGo/+8YLYz6vTYGSW/mR
+	 sQkp8nqnE0f6PVWreeYysQHw1dRQZMWmfUrUHHb88UUSNTdxd/dUhVnk6gZjDxLGtd
+	 tfYpbPb+q6VD46OREO69LUvLT80RHht+hMXYz3S0aVhofHswxujZzabmv1JSYPuX+8
+	 Xa+e9Mus7xB5w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 33A9F56C7F;
+	Wed, 23 Dec 2026 00:34:17 +0000 (UTC)
+From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Date: Wed, 23 Dec 2026 00:34:12 +0000
+Subject: [PATCH net v3 3/8] net: ethernet: mtk_eth_soc: disable clocks on
+ MT7628 reset failure
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,51 +83,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <179798597148.477337.2652574015069209074@gmail.com>
-References: <179798597148.477337.2652574015069209074@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261223-mtk-eth-resource-fixes-v3-3-1d01af3e6104@gmail.com>
+References: <20261223-mtk-eth-resource-fixes-v3-0-1d01af3e6104@gmail.com>
+In-Reply-To: <20261223-mtk-eth-resource-fixes-v3-0-1d01af3e6104@gmail.com>
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Russell King <linux@armlinux.org.uk>, Alexei Starovoitov <ast@kernel.org>, 
+ Daniel Borkmann <daniel@iogearbox.net>, 
+ Jesper Dangaard Brouer <hawk@kernel.org>, 
+ John Fastabend <john.fastabend@gmail.com>, 
+ Stanislav Fomichev <sdf@fomichev.me>, Sean Wang <sean.wang@mediatek.com>
+Cc: Frank Wunderlich <frank-w@public-files.de>, 
+ =?utf-8?q?Ar=C4=B1n=C3=A7_=C3=9CNAL?= <arinc.unal@arinc9.com>, 
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ John Crispin <john@phrozen.org>, Michael Lee <igvtee@gmail.com>, 
+ Stefan Roese <sr@denx.de>, bpf@vger.kernel.org, 
+ Piotr Kubik <piotr@kubik.pl>, Gleb Pesin <dormancygrace@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797986055; l=1877;
+ i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
+ bh=RbMbUWAZPOMB3C7bfCByLgAJD6Ko1AidSa7Qib/FfN8=;
+ b=AT7QycrBIY52/oqzFNTYwnZxgl/z5Q8/CflorCg8+hnruOvFNX8+9uaBKJ3P3b7m4VyJ5Y9WN
+ 3aMVAIeOvMRBPAsCc5JBok/yy6/nu+Zj4G996zw8kyNS2Tff+h3Wm5K
+X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
+ pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
+X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
+ auth_id=1799
+X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
+Reply-To: dormancygrace@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Calling truncate(path, size) with size equal to the file's current
-length leaves st_mtime and st_ctime unchanged on Btrfs, whereas
-ftruncate(fd, size), size-changing truncate(), and ext4 update both
-timestamps. Under POSIX.1-2024, successful truncate() on a regular file
-must mark st_ctime and st_mtime for update regardless of whether the
-size changes.
+From: Gleb Pesin <dormancygrace@gmail.com>
 
-In btrfs_setsize(), update st_ctime and st_mtime whenever neither
-ATTR_CTIME nor ATTR_MTIME was passed by the VFS (the pathname
-vfs_truncate() case), independent of whether newsize != oldsize, while
-continuing to increment iversion only when the size actually changes.
+If device_reset() fails during probe, mtk_hw_init() drops the
+runtime PM reference but leaves the clocks enabled. Probe skips
+mtk_hw_deinit() when initialization fails.
 
-Signed-off-by: Yeqi Fu <tombox1337@gmail.com>
+Unwind the clocks on this path and clear MTK_HW_INIT when undoing
+initialization. mtk_clk_enable() unwinds its own partial failure.
+Leave clocks and runtime PM alone during a running device reset.
+
+This came up during independent review of the MT7620 RFC. OpenAI
+Codex (GPT-6) helped isolate the failure path and prepare the fix.
+
+With stubbed PM and clock operations I injected clock enable and
+reset errors into the probe path. I also checked that a failed
+runtime reset keeps the original resources. I did not test these
+errors on MT7628 hardware or run kernel selftests.
+
+Fixes: 296c9120752b ("net: ethernet: mediatek: Add MT7628/88 SoC support")
+Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
 ---
-diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-index 9e3dea6..eee4d18 100644
---- a/fs/btrfs/inode.c
-+++ b/fs/btrfs/inode.c
-@@ -5386,19 +5386,12 @@ static int btrfs_setsize(struct inode *inode, struct iattr *attr)
- 	int mask = attr->ia_valid;
- 	int ret;
- 
--	/*
--	 * The regular truncate() case without ATTR_CTIME and ATTR_MTIME is a
--	 * special case where we need to update the times despite not having
--	 * these flags set.  For all other operations the VFS set these flags
--	 * explicitly if it wants a timestamp update.
--	 */
--	if (newsize != oldsize) {
-+	if (newsize != oldsize)
- 		inode_inc_iversion(inode);
--		if (!(mask & (ATTR_CTIME | ATTR_MTIME))) {
--			inode_set_mtime_to_ts(inode,
--					      inode_set_ctime_current(inode));
--		}
--	}
-+
-+	/* Pathname truncate leaves the timestamp flags to the filesystem. */
-+	if (!(mask & (ATTR_CTIME | ATTR_MTIME)))
-+		inode_set_mtime_to_ts(inode, inode_set_ctime_current(inode));
- 
- 	if (newsize > oldsize) {
- 		/*
+ drivers/net/ethernet/mediatek/mtk_eth_soc.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+index 8880416632ec..cb237372aef1 100644
+--- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
++++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+@@ -4200,7 +4200,7 @@ static int mtk_hw_init(struct mtk_eth *eth, bool reset)
+ 		ret = device_reset(eth->dev);
+ 		if (ret) {
+ 			dev_err(eth->dev, "MAC reset failed!\n");
+-			goto err_disable_pm;
++			goto err_disable_clks;
+ 		}
+ 
+ 		/* set interrupt delays based on current Net DIM sample */
+@@ -4358,8 +4358,12 @@ static int mtk_hw_init(struct mtk_eth *eth, bool reset)
+ 
+ 	return 0;
+ 
++err_disable_clks:
++	if (!reset)
++		mtk_clk_disable(eth);
+ err_disable_pm:
+ 	if (!reset) {
++		clear_bit(MTK_HW_INIT, &eth->state);
+ 		pm_runtime_put_sync(eth->dev);
+ 		pm_runtime_disable(eth->dev);
+ 	}
+
+-- 
+2.53.0
+
+
