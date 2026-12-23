@@ -1,102 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798066301;
-	b=iGLVs8yFFOHG/D9WyijXpL+KD/waGx/FQYwd2vKIOpw5CRlD1vUUOd6hcB/6hnHH2g1R
-	 AMCl8B+y105IRPG0XGoAJJEoUorITnkbwtikT8zfEc4OBxsZByjudlLKjv/iafInvd87q
-	 MnYk3HN47qicgSOkzpqJmRiwBWYqP9/+t3ot9ax1Ey0kbr1Cbonq0rkn+IB7RQgIaqbdI
-	 zC1gz9xrB2T4GBC7m27naOcMSeVSjs7VImCFTs72/CWmqZCZEofFlZGD8v2Oht/2gpaT0
-	 TNkxCBir5gRdH8eWgqVQeFtEOVuoBsFK04l01P1nY7LVjJB2vVDBUmkvOTMdDa723NA==
+	t=1798066468;
+	b=N6FkVAmq4Wf5f1/l5KHkJ3n7XyaRbHDSVsr0/kFyF2Xyoto9mATtuJCwiCXbaJez2ev0
+	 oTyWiHhtf8jaaQfV73orXu4ZVOBq8WGvJERqCogI3tMwg3fzdmkLzFlGVc5UG+KbvhUcu
+	 GX+gtPnIpAnIXi7sbaZjN5X5S4l9gVTUQsgDv8dvYu8UO0k3wMIXTHI5Hv12v1zTvBGoK
+	 Y/CZXdNisDlhc03J8Uy7aKLO5qSeVj/BtAUCC+nQyqtTLWPkQPWxBiT1ilL7gpycJPFI/
+	 JIRu0AOEPNeybPs8YhLU8+PZlYdmazYoZrm6DJhq1hQnT7sAA5XKcJ63afwAEhj+w+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798066301;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=8MqV1MvLesxmN3/rfUDBWuo9q4DHWGVYLjI34L46saQ=;
-	b=eNAJvuYsu5oUGhX6wzBZGAyruJ+mz6CXieJR3f+M4VeZ9i5HrEg/yGR+javSWZi4iBGH
-	 HxhyKyikHVvQUhtcjotptS0sN1IYJSgxRv7/wPXwgRQ0kP6+OYHtPHbiwPmB0BoLq9/mn
-	 pLGWh0Oml9/jcuTEKKSm67hHUV/V3/k63Hedp/rl3GCdxAdIHARprGls6pIfhghJ7rGuy
-	 XCio8gUey8755wwwO5mtQKAes7wzC0nRkzA3eZIj935KJPQ+z94ZotNw0G34f4h7AsqXt
-	 nnS6f06oAM6iqcPLQI5IGKFHh6qKR7tYC/np75q3mvfEHCr26tcCdPhq9xOQFLoZc3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798066468;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=LaOx8GV/NtN6DGpvXvAG8ctQiNdacSpVAuB2OsRCTlA=;
+	b=3BmQdBQHHkX3ZTTrQEjopZSvrHfhcX43ss76hzsEUhag+11hC3bQw3lhHQ8CNltgiBGc
+	 wRbgi8HrVmTqHcGaK6qwoU+F+xd63I7tJwp4cSQn6b6iQBNa4F6xVmjp6PxDvei41tC4M
+	 C8srF8SyGuuoqMi8wn9t/XfHU6CHaymscBItpRTObsnR0fFwT31uV9XbWDnyULO3kI3xO
+	 GjCZyiLJRkd7q3pRrB6+Zb/e29YZ4S28WkdQXc1Sww0ctrntYbIe6v44ivzw02CTpex/P
+	 VvhxiIwh7hxmHOh/dfzGI+YlntPUqamHrx2EkoE12RL1C63xHRNuYNQVo0JTQHMpyyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CGncg2Gs;
-	arc=none smtp.remote-ip=209.85.160.178
-Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gahingwoo.com;
+	spf=pass smtp.mailfrom=gahingwoo.com;
+	dkim=pass header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=J00gVjKQ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=HGthwoZI;
+	arc=none smtp.remote-ip=202.12.124.158
+Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2D72606A6A0
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 22:51:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2D72606A6A0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A029606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 22:54:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A029606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gahingwoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gahingwoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CGncg2Gs
-Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-560203069c7so21389861cf.1
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 14:51:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798066300; x=1798671100; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8MqV1MvLesxmN3/rfUDBWuo9q4DHWGVYLjI34L46saQ=;
-        b=CGncg2GsJT4wE+JZ87hHxf6TYm8KlwQO2GXs6HIj1hUFuwuDZPIrrCID6r0CgRB3pK
-         3+KZBU6Yx2xoaHEr0J90AFUBTNtrXKe2w+swS1m7IcgCpLmgU/G3EIJq6sEGVAFzMvNW
-         5A+tIDBGJVTmP6gxzVZb3RDArplj2nqW7IqISgBA5dJ/nC1KiiLi93gXl9JfNs+Jb9Mz
-         AekLRhPBYQPY8RRsn03iwq1ZR9soWZJOAuBYOYpU3ePgwoz5k767lOwZjXHV1GLg4WWm
-         nvUaQxTfTEF/1NhFbUO8Vk5Z5eyM/PGGy0yfp/DUmvZa7WPqc/sFR2ccTXh343k19T7C
-         gGCg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798066300; x=1798671100;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8MqV1MvLesxmN3/rfUDBWuo9q4DHWGVYLjI34L46saQ=;
-        b=NUItLrizsBxlFg1AIQ+jOPlocFG+zIypDnWisddnUng3v6BvlX6MMqHNbluMwQammU
-         KsIIulXvWjidUmBQIKrSpYY1E0Bxt6GcOQcEX/c2PphfywCTOqX6GghCOwKWRrbiMmXR
-         5BPDXYNEWzwKrOSsY9aZiTXi+THISXQ838coMak7GY7z7YleLqG3THVPodAYNGU5V2Nb
-         2rEu5hs+7K/5Fkg5UD6QN8fgezLuQbr01RNvds5kL6FOU0ovp1OC8a9jq33yfnRgRVn4
-         wtoWfbF9FdeRSL8kcngKMKbc7Z5sM8FO1APCMYCLfv42Yy7vaDQfoLk8wBP31G4QVrO0
-         trvg==
-X-Forwarded-Encrypted: i=1; AL+hErE8lcL3hedy4UqC0/QcuwpJHOFEVt6u1d1s4jTPu468196tQB+/CwrkRp9YDLFUymMDPUbBmv+PjSkOlWE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFTzVXz94xHgnw1j1VmvWiDwjg88Pyrn7E3u7BILZ25wKbiYuJg
-	mGxynVBeSBUUpD9C7dILFedf1ueOhSdLYnsChFvsPGg41wyoF525B6sjceZWcU4IimE=
-X-Gm-Gg: AZFdTZeHXYPkwETF0bcCHoKeqQbM/HMhRkzc9jlxN0oXKoX/8Oa8dzwTMtJTC/V8xl7
-	ogqGHt1KT4gUkpUHXJ4Zrox8YbrkT2z5zIMtbdfbW6Xqp9aFWgsCAF2so44r9SRNs5UIgJQZxfn
-	a6IMi9mHR2EJswVHSRhA5sKEoOk59HM8voPce8lmPttCoSRvWxLFIqhx1Vt/VLcOECPf8C2KzNw
-	df+UJtkooWKRPqhzE17FgpdAQOVKx9fEbEVZWoTOP1p9hgHofVhYEKZ15u5QGNtN2YfWeHy7OWi
-	WVpjnN50N5Hm95U20MIL+zixOyEqzDAqv4CYi1GR6UGGk8seXJfpgj/iP0dnLM6F6EZZegucgTv
-	0HAlgCn+wI5nW1J8zfsUOECOfDb74bR6nDlxNq313J0xR2F6I3/gEUHvLw121nJzH1iRRkXvWuj
-	OBJSK1xzONuYMK8nNqMn8VxW3IaNab8R8xGhWpFHvkWXsApljcaR2kbhPs4XK586+/l+1a9PXLU
-	OYOe9yUc1WDtg8pob/dqaPQsdeW/mpAx8cti7/X+ZYTWic8xiYmrfHdkOWj5W4EfZUQYH5F6fiE
-	0kZg4q9LSex8WbCFN28eJooUChKHkawLx3+7wssje654zf4SsRbdtA+lOKUH4ev6Bi6UyOwq1/r
-	dUb2G824Dr2KmGNM3SsQGDXNhPA==
-X-Received: by 2002:ac8:5746:0:b0:55e:296a:d6df with SMTP id d75a77b69052e-5608f4a0964mr121278111cf.71.1798066299856;
-        Wed, 23 Dec 2026 14:51:39 -0800 (PST)
-Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef2f5e4sm120413896d6.27.2026.12.23.14.51.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 14:51:39 -0800 (PST)
-From: Nikolai Dokutovich <ndokutovich@gmail.com>
-To: jack@suse.cz,
-	konishi.ryusuke@gmail.com,
-	brauner@kernel.org,
-	viro@zeniv.linux.org.uk,
-	willy@infradead.org
-Cc: linux-nilfs@vger.kernel.org,
-	linux-ext4@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Nikolai Dokutovich <ndokutovich@gmail.com>
-Subject: [PATCH v2 06/10] ext2: reject directory growth beyond 32-bit size limit
-Date: Thu, 24 Dec 2026 01:51:17 +0300
-Message-ID: <20261223225121.304-7-ndokutovich@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=J00gVjKQ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=HGthwoZI
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id D6ECE7A0160
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:54:26 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-05.internal (MEProxy); Wed, 23 Dec 2026 17:54:26 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gahingwoo.com;
+	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
+	:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to; s=fm3; t=1798066465; x=1798152865; bh=LaOx8GV/Nt
+	N6DGpvXvAG8ctQiNdacSpVAuB2OsRCTlA=; b=J00gVjKQc1jZpsFh9m5vCWwXyB
+	fD81gv1uxxsnQuin4yKnGbo3ZhcKXB91XB0E4oUDVx2O6jHyZDcIPy+/iSLHxUnF
+	4w8HKcrVvFpM0uacJ4OAJiE87APlLtzuJFSk5QT8ke8t0YSENP/62ydJ0hJTFJso
+	azurjyyTrMxcC+GpH7z2qHfiUAwe6BeMgHLm5Oyq0GqE6FOr5k7tMxjGIgp9t07e
+	H4UV0rENx3qMucurDMmKIgw+GMPbT1V0NM1fVJO3A/2IheiGX2hWou+/Ew/1q3O8
+	wut2nYFY+6NX9/8FATd4rODUkVSXZou4f/OVlpt9UhgZ5HkDifJlth8vw1Ww==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1798066465; x=1798152865; bh=LaOx8GV/NtN6DGpvXvAG8ctQiNdacSpVAuB
+	2OsRCTlA=; b=HGthwoZIxoEG992blzWF/pHIY+UhOl/Bxtb/AAfLCxEKBUs3uEv
+	l82E+/NxPI1OJZrmI5/y7BQSQRyqtkG1VrgvRK+gPJHcsra7tI3XkhKsYUl9eXR6
+	K7LKpKmI0YfOyv8pIxSQZJN6Qfg9kFbORBfi5YEKxwilaop/MjOyotkhKrYu0BEe
+	/SAgSI1a9JvpTgzNFNDubyh7rKrOEFoeE+eKL3HHDJcvku0vwNUIkUKjvOf4a+Gb
+	7D9kx3C8hAFTuElV6ExOk0PTc8BPHAR4pGN0q7ePL1kcUl+ZZzq0ik346dxG7jP5
+	hauHm2nSBtUlUZzevKahJPRWPgVEUfjVUVQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=gahingwoo.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798066465; d=gahingwoo.com;
+	mf=PGdhaGluZ0BnYWhpbmd3b28uY29tPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:HqW5Hcq9Nn+7DtCPeN906M4SKauEJ+zK68UO0dO2ObEhS4U
+	HyBuQUp0ZhNAHLgtM4xeXQKqC1i8WprRgZw2FxWHfc8ntHK9p9PCPhV9q7+bFzr/
+	PFlRapmlpvO7aA9lwcIs3H4fAmlnZ/eCsfylN/WT1yDBHY+2CvM64xuYQQ9RbfnT
+	Qs+SlbsAWQb3uiXcyj9yCE7ESS4VpdQFNqAmKShfV1BaXHY05R7RD1+WgORB1XX2
+	//6alOlbkBB++eXPr+2KUnXLHlTpANgLS8wbhAefJOO+NIp+xZV2o42RqDH8E8qq
+	ghftMOUtBywPUyJAzOeGyHyBylkDp4OSw5Z2BBQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:yZ21q0dURUWdKs8O+tMsBdQKRVuUDCxTHxTF43tJKGM=:rAh3fRoOs6yOlECb8nj3GT4DeHjJotLBanBCZxWvZ4U=;
+X-ME-Sender: <xms:IVEsa6cv5fmc84M1XUdpuCPuphayzaEdL3h1ijsPj2NyMGzcS2v0Nw>
+    <xme:IVEsa-SzpmEHTLjkCLbfbUD3UdUhTZ-xX_lhiKIR8AmYQufUraqUiWNnC-sv0HjTO
+    -LapZevZBq6WOwr8w0bJpim2HfKDY4APuHAcMt6jYVr7t2P6xYsW5s>
+X-ME-Received: <xmr:IVEsa7bLo1vUQ-_eNxAYYhDA0h3BqRmbuyRbxM4IBEaCgxLGNkNV40xRfXNQVOe5_21XyTsxhVhHB6BT7NOJidm90lI2OD1jay_sKbgZYg>
+X-ME-Proxy-Cause: dmFkZTGT+YJl7maRnLwvVrIZKom6Lv+70s4xY1WOsJRnKVvCTFPUOOWuHYSLmKRRwoBrf7
+    csB4h8uxZy3SHVFP5eTMgwyb7rfbLI6BZg9NdrbUltwfYJSArojt9mWpBtkpAzUwR4S1gW
+    ecSMds4wu3OUhHuuTBz84WdWrWVWWdkgta7Rg66A71cRJui4+DDzxO+hm9W+pB8E3Yn+RF
+    e+2qbTq/BzyMemLz7wWkUcb37VCvkgPhUWuGs3gtXVL71bhIkr+cBDbzSTkS23DkR0q3ku
+    vOjFBOMT/jFWFzWKVMIyObb4cYS0xaCHL4kzPqDfuF65tCtZZrPxG1R5VwWjP84bqWVnHR
+    /mH4gHPITMNxoNB+MhC1iyixOfi/6FOfLQ7mOrV/rGNqXECOrfw5+k1q/lH9MH4IQVxoeJ
+    N1Y5xijknfDfOXC19yYPvaEtLceDO1ZaX6E7E4u2qsY229bgQpn0+LTTNVCvHdQzcOmYF+
+    vx8Vho3xd2IDt868JCK958j0rUJ5fDoqJp0RJGW/tXRFLLMqTqAK4O+JSRaGkszQcWT92U
+    4/430kPMsWCedVptgS3hHVxDho9OOxCeKwFaSHHvAL5KsoTNEtpBWodOYVcd0Kf90UXvZo
+    MSxXmtmecDcJmzZqS0t+BCN2ZnXb0uY2RTHpTb4Qg/50QzKFCw0bDTYfDYfw
+X-ME-Proxy: <xmx:IVEsa5c79FsC1hfyCs1APmsuw8_hl5z0cqyr_LX0a7LRL87Tu2cdDQ>
+    <xmx:IVEsa0LHRwmjSj03ajJqK5sEuC1YnqZTS9WmNDJmDEPGE7PyWj7NfA>
+    <xmx:IVEsa-JAVtKjrpOsAiv9RhrtI_Uj63phHBu9u4ZXFJI04f1eUwhCCQ>
+    <xmx:IVEsa7U6mwFbcO91YlwMbD7bcLvuUQCaywYzTA8nqHuLX7I_C93QKw>
+    <xmx:IVEsa7b9q3-KmXnE7PnK8FMasq70UrMJOpLkd2rDckNYP_a1sAuME2N6>
+Feedback-ID: i7a5e4b5f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 23 Dec 2026 17:54:23 -0500 (EST)
+From: Jiaxing Hu <gahing@gahingwoo.com>
+To: heikki.krogerus@linux.intel.com,
+	gregkh@linuxfoundation.org
+Cc: aiyengar1990@gmail.com,
+	sebastian.reichel@collabora.com,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] usb: typec: fusb302: Don't stop toggling at a lone Ra
+Date: Thu, 24 Dec 2026 11:53:59 +1300
+Message-ID: <20261223225359.57126-1-gahing@gahingwoo.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261223225121.304-1-ndokutovich@gmail.com>
-References: <20261223225121.304-1-ndokutovich@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,40 +126,109 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ext2 directory inodes store i_size in the 32-bit raw_inode->i_size
-field; the high 32 bits (i_size_high) are only used for regular files.
-Growing a directory to 4 GiB sets the in-memory i_size to 4 GiB, but
-writing the inode back stores zero and the directory appears empty after
-eviction or remount.
+A powered cable with nothing at its far end shows Ra on one CC pin and
+nothing on the other. While toggling as a source the FUSB302 stops at Ra
+as well as at Rd. fusb302_handle_togdone_src() finds no Rd and restarts
+toggling, the chip stops at the same Ra, and so on for as long as the
+cable is plugged in.
 
-This is already reachable on 64-bit kernels, and on 32-bit kernels with
-page-sized blocks.  The fixed directory page arithmetic also lets 32-bit
-kernels with sub-page blocks grow a directory up to 4 GiB.  Refuse to
-append a new chunk when it would make the directory size exceed U32_MAX
-and return -ENOSPC.
+Set TOG_RD_ONLY while toggling as a source or dual role, so that Ra alone
+does not stop it. Rockchip's vendor driver does the same. With Rd on the
+other pin the driver still measures both pins and still sees Ra.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Reviewed-by: Jan Kara <jack@suse.cz>
-Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+This needs the default Rp current while toggling, which the driver uses
+since commit 59e4dc9e1f8c ("usb: typec: fusb302: Toggle with the default
+Rp current"). With a higher current the chip still stops at Ra.
+
+On a TaishanPi 4M with an empty powered cable, FUSB302 interrupts go from
+68 per second to 0, and those of its I2C controller from 3800 to 0.
+
+Fixes: c034a43e72dd ("staging: typec: Fairchild FUSB302 Type-c chip driver")
+Cc: stable@vger.kernel.org # 59e4dc9e1f8c: usb: typec: fusb302: Toggle with the default Rp current
+Assisted-by: LLM
+Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
 ---
- fs/ext2/dir.c | 4 ++++
- 1 file changed, 4 insertions(+)
+Based on usb-next. Tested on a source-only port, not on a dual role one.
 
-diff --git a/fs/ext2/dir.c b/fs/ext2/dir.c
-index de6d95d8113e..55fc953782e8 100644
---- a/fs/ext2/dir.c
-+++ b/fs/ext2/dir.c
-@@ -556,6 +556,10 @@ int ext2_add_link (struct dentry *dentry, struct inode *inode)
- 		kaddr += folio_size(folio) - reclen;
- 		while ((char *)de <= kaddr) {
- 			if ((char *)de == dir_end) {
-+				if (dir->i_size > U32_MAX - chunk_size) {
-+					err = -ENOSPC;
-+					goto out_unlock;
-+				}
- 				/* We hit i_size */
- 				name_len = 0;
- 				rec_len = chunk_size;
+ drivers/usb/typec/tcpm/fusb302.c     | 28 +++++++++++++++++++---------
+ drivers/usb/typec/tcpm/fusb302_reg.h |  1 +
+ 2 files changed, 20 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/usb/typec/tcpm/fusb302.c b/drivers/usb/typec/tcpm/fusb302.c
+index 67f2993..bf4d8fb 100644
+--- a/drivers/usb/typec/tcpm/fusb302.c
++++ b/drivers/usb/typec/tcpm/fusb302.c
+@@ -520,7 +520,11 @@ static int fusb302_set_toggling(struct fusb302_chip *chip,
+ 		return ret;
+ 	chip->intr_bc_lvl = false;
+ 	chip->intr_comp_chng = false;
+-	/* configure toggling mode: none/snk/src/drp */
++	/*
++	 * Configure toggling mode: none/snk/src/drp. As a source only stop at
++	 * Rd: a powered cable with nothing at its far end shows a lone Ra,
++	 * which is not a connection.
++	 */
+ 	switch (mode) {
+ 	case TOGGLING_MODE_OFF:
+ 		ret = fusb302_i2c_mask_write(chip, FUSB_REG_CONTROL2,
+@@ -531,22 +535,27 @@ static int fusb302_set_toggling(struct fusb302_chip *chip,
+ 		break;
+ 	case TOGGLING_MODE_SNK:
+ 		ret = fusb302_i2c_mask_write(chip, FUSB_REG_CONTROL2,
+-					     FUSB_REG_CONTROL2_MODE_MASK,
++					     FUSB_REG_CONTROL2_MODE_MASK |
++					     FUSB_REG_CONTROL2_TOG_RD_ONLY,
+ 					     FUSB_REG_CONTROL2_MODE_UFP);
+ 		if (ret < 0)
+ 			return ret;
+ 		break;
+ 	case TOGGLING_MODE_SRC:
+ 		ret = fusb302_i2c_mask_write(chip, FUSB_REG_CONTROL2,
+-					     FUSB_REG_CONTROL2_MODE_MASK,
+-					     FUSB_REG_CONTROL2_MODE_DFP);
++					     FUSB_REG_CONTROL2_MODE_MASK |
++					     FUSB_REG_CONTROL2_TOG_RD_ONLY,
++					     FUSB_REG_CONTROL2_MODE_DFP |
++					     FUSB_REG_CONTROL2_TOG_RD_ONLY);
+ 		if (ret < 0)
+ 			return ret;
+ 		break;
+ 	case TOGGLING_MODE_DRP:
+ 		ret = fusb302_i2c_mask_write(chip, FUSB_REG_CONTROL2,
+-					     FUSB_REG_CONTROL2_MODE_MASK,
+-					     FUSB_REG_CONTROL2_MODE_DRP);
++					     FUSB_REG_CONTROL2_MODE_MASK |
++					     FUSB_REG_CONTROL2_TOG_RD_ONLY,
++					     FUSB_REG_CONTROL2_MODE_DRP |
++					     FUSB_REG_CONTROL2_TOG_RD_ONLY);
+ 		if (ret < 0)
+ 			return ret;
+ 		break;
+@@ -1390,9 +1399,10 @@ static int fusb302_handle_togdone_src(struct fusb302_chip *chip,
+ 	enum typec_cc_status cc1, cc2;
+ 
+ 	/*
+-	 * The toggle-engine will stop in a src state if it sees either Ra or
+-	 * Rd. Determine the status for both CC pins, starting with the one
+-	 * where toggling stopped, as that is where the switches point now.
++	 * The toggle-engine stops in a src state if it sees Rd. Determine the
++	 * status for both CC pins, as the other one may have Ra. Start with
++	 * the one where toggling stopped, as that is where the switches point
++	 * now.
+ 	 */
+ 	if (togdone_result == FUSB_REG_STATUS1A_TOGSS_SRC1)
+ 		ret = fusb302_get_src_cc_status(chip, TYPEC_POLARITY_CC1, &cc1);
+diff --git a/drivers/usb/typec/tcpm/fusb302_reg.h b/drivers/usb/typec/tcpm/fusb302_reg.h
+index edc0e4b..e3b2630 100644
+--- a/drivers/usb/typec/tcpm/fusb302_reg.h
++++ b/drivers/usb/typec/tcpm/fusb302_reg.h
+@@ -51,6 +51,7 @@
+ #define FUSB_REG_CONTROL1_ENSOP2		BIT(1)
+ #define FUSB_REG_CONTROL1_ENSOP1		BIT(0)
+ #define FUSB_REG_CONTROL2			0x08
++#define FUSB_REG_CONTROL2_TOG_RD_ONLY		BIT(5)
+ #define FUSB_REG_CONTROL2_MODE			BIT(1)
+ #define FUSB_REG_CONTROL2_MODE_MASK		(0x6)
+ #define FUSB_REG_CONTROL2_MODE_DFP		(0x6)
 -- 
 2.43.0
-
