@@ -1,57 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798031624;
-	b=m8pA502P+IOBtdQUSQ9PYcFUMrgQxeujgPIgh/7UDavlDPSDDMrJHIVPWUl1/ktsgLYs
-	 xNorkE+mMGYtC+nz/pUFJmy5TO9S4Nw+XpYsnAt6c7j8wnzR2MFF5qZBEtXdZyg31qAw5
-	 74Jq5zMSwIUrfzl5tYy/2Thsuk8I5RJ2DdOmu6lEXFP3tcqq7vhwtS5bIxQOBK1P80J58
-	 YYaqr/+WnvH1gzYXB8avSYcntIYKNxCe615XD6evm+OmNqC/xLB30C0vP8rwQj4c3ywdt
-	 goGBrdDyiYW/YcB3oowJROQXoBKFueTxCEZiszGEBAGtHZ2ftnNqDjh7w78Oa0PPHgw==
+	t=1798031703;
+	b=CrDmsuxsTe6lwGhSuecHoByFs+VzL42xgsJSeWX8voNIg0/xLakGC5kDbSEbWnxcFlnL
+	 WMjUp46iV9JDxH/FTTIuYWgfVX3K0Dq/USgYnwNFAZqXpBz6+MlsR3i24X1CTbmbU2AeK
+	 XAuLUjVvUKIDgb8E1ybR0GCLin0yoKfMIYiJGxR9uDT8w+arNAElm5uFt906ptyUShU8P
+	 sDqTHZuGDtQMOjO3DE9GC40KszgPMQgooMmatz1DpjZOI3U1HVxjWObVGVMICljhXPdpN
+	 apEqEY78bf3AAE+dLPHnCRtrjJfc96F4TVSIP2OV4cG0IsdbasJ/2zh4Oq8rlnudYBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798031624;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:User-Agent;
-	bh=6DDrZOqk0P/f78lWJi+J400a9uFG+gCOx0d+pzweOPI=;
-	b=PVxqNWsB4zbPV99K6U8rS/eN0bEYh15Zf3mjKk+noFBEWfatfl9XF1FkkKB7pN3XdQJY
-	 18Xz3bL/edY4tPrbyCWYfb0orkL+9ZIKNnpOWLoKSDHSVMDrieY2Yr5HqTGhrlVZwtEP3
-	 NB7r7qyketht4xonznIP6RD/cq6PFGvLQFi+92suOWCBdz0VI5r0Z3Hsfwvn4StJkl2O/
-	 aCBu222iOfGGlMgcl6XtRL06Yqo7YRGOXYOd+flJLuJOMGBjKdJAMtov0IEBzDBVAeBzA
-	 CJoZ7KMVEABd+EG5Jep27iM1QJiQeDjeLIkgYxe2LXPAB9DvxmlvSQpahmkuqSzoY5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798031703;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=3LQPdL/qGj4GgY+LlWsSv/XYn38ePb+lIGa8hqEgGGk=;
+	b=gw2JgCzbbjfhH7p67QK1wZKAcNyhSLQ2OFW6A/uTHmRb75E+cl9wNliLYDVmeMrvac/N
+	 lurx74Y0zWKmsvREGOUZGMIKmbHifSSKqXaB7mVHQwn3MS0Z2b6ucwwI+OXcgxJ3+MEFR
+	 /bipNMJwbxY07MWGW18+uO7ZdYrOg4Qo4ZSAhqjyl/a54zrlyiOLyeB6XxuO9REPWDhrM
+	 HZ8u5G8yJ4xbT4nGEy2u2eZhjbxBUhX/ldbqWPcUdVGp5+84EWng+kVdugdlh+kpyDU5H
+	 hVTATukg96LX3fnMsSrqyI4wIudF385p59LZpDvWNVEr/fXQxsz+uQpLWtpzGClhYYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e4Mhqlyn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YwKRp3qW;
+	arc=none smtp.remote-ip=209.85.221.174
+Received: from mail-vk1-f174.google.com (mail-vk1-f174.google.com [209.85.221.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EF0E606A333;
-	Wed, 23 Dec 2026 13:13:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBAFB606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 13:15:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBAFB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e4Mhqlyn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8F221F000E4;
-	Wed, 23 Dec 2026 13:13:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798031624;
-	bh=6DDrZOqk0P/f78lWJi+J400a9uFG+gCOx0d+pzweOPI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=e4Mhqlyn7tZoTLM/oDfZf9B1yrPSOPuUHkTP2DW+woWNgjlIMMS7YEu8NWHe350Fv
-	 v8B1zzfnw5es2mDyE/Wx5ywpygWwCRjpG4DFbs6Vv7U7Xc7l/N+VMXkDHPOXU8SDUw
-	 F5r6DFmVV1ihc7Yem2KW2zqgZZpHL2CU1tIvu1D7vf2orCVsDIbfaJfgbnpySvy7lM
-	 9KkiBdZ+Ur3s69+MVCVoZNu8x4s/0eS3yJGNGxi8SpxNc8MYPqWOIukI59yWivM2fr
-	 /eAHl4/blQifGDFL6qerZ4CJX8cAr8yg22duWCEQcxdGGxI1x6TTrR0Wea55mMH6HI
-	 KCyF/loOOF1hA==
-Received: by pali.im (Postfix)
-	id 90D443D4; Wed, 23 Dec 2026 14:13:40 +0100 (CET)
-Date: Wed, 23 Dec 2026 14:13:40 +0100
-From: Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>
-To: Paulo Alcantara <pc@manguebit.org>, Namjae Jeon <linkinjeon@kernel.org>
-Cc: linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v7.3 0/9] Various changes
-Message-ID: <20261223131340.dwcuvppiil4hxu2z@pali>
-References: <20261026222600.17323-1-pali@kernel.org>
- <CAKYAXd84MA0R+3Xd-SPq4jWqcQR7+Wu5voHAJWKOmVzdhwkRYw@mail.gmail.com>
- <20261120133100.skp7fow2tenxbgo5@pali>
- <20261205202648.aypn4qd6voqsjueb@pali>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YwKRp3qW
+Received: by mail-vk1-f174.google.com with SMTP id 71dfb90a1353d-5f1cbd04987so524999e0c.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 05:15:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798031702; x=1798636502; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=3LQPdL/qGj4GgY+LlWsSv/XYn38ePb+lIGa8hqEgGGk=;
+        b=YwKRp3qWU8ixrpUQ8uWQDPm3DMXFpvsHcL1q3wGpwl7RTC4QmaNmiSlbJ4d0p7rVwl
+         XArpjhxXEq+2xVwSCJNhm0Y6WYy7Xy3Jyv8KgX87i3FgfT+LPUb7Wb3xvNDvsqwNzQb7
+         ySQ9n62AB5lONa9yV6ZQJ/sJzg2aLW/cXJyHa0QjsHgxuUplMhBbTbG5qgu9z/AZ9yVO
+         v7idlScB6UIOyeOQCyO9f6ctlbeavX+bHAql7sSl8fSHXNHdqh1nOOlSUqyeNKzNa0Ez
+         PeSob5GqWXP/Ngfmjkd/zUkpBFGLxDQnuXLhEdsVVmDXpqFkhBMN858Ha+8jUCXxY89F
+         Jm4Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798031702; x=1798636502;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3LQPdL/qGj4GgY+LlWsSv/XYn38ePb+lIGa8hqEgGGk=;
+        b=pbdwZtxXj2JC+BFtWe2bxGBArqaow+umtNafXM56Ja3ykPFwi5x8AbZMkUD4YI8xPD
+         F00n9zWhvfOJUc4FwPY0E7MH05dIQ1JhYqRBJrZLRPAissnzSKS31vGoijZCwEIPR3xy
+         XdJs1rU9/DOxnkdDM9QkZgR1OsGn+m6U19mUhrImS6Typ9NYBqZp259lMYWWRpkJD8MX
+         2Oj1+Rc9RYKt/qrlnPVu0Dbdt9QKozurxxQGfroipCwHgZ2+4tTLnUpkSS7bVfpvDElz
+         2db6uH/4+gHW+pVsICkHkET8D9MGTHlTyaBQhPhlQtGK1XwesZu16fV+Gi4kS1MuoVuU
+         RocQ==
+X-Forwarded-Encrypted: i=1; AL+hErEH7PufO3hX4cWYl6wnxW+otoEpCmEjNPsVO+tl02zl9bDhqlOIChFS+u3J54zA57X+h3ZpcGMgm0BdPMs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFH3w+CvhcYnj4mR0cboQUxrWzt9Q4IZ4llhwgn9u3DylniaaQI
+	kFLI2rbGePFniFQwg2ZQIA/4dsHtSp6Q4SO3RZPs2QhMFxrUSeIrlvM9
+X-Gm-Gg: AZFdTZd/xzFbO+JRDv7VGVzgkPUR2K2JoJ+sQU3Ge4RuRD80gPN0CIKy8RcU4wx+3ls
+	wj2KGe+90Y0tarqWFl65XcuUtujC2Y7X+wwUDgzxN8JTrkR3YZhGyEQGorVJfc7+bd5zH5bZ/hm
+	cYM2V7OQ9JmcMd5SgY4glqZdwE8WlBZQEwXNnxwEpR3cHeFKI3Tm+qPX0xPid5Xc9WbbNHZc0rf
+	KnOcaKa9TAuoPl+NjSjI0OiSNDnx7mhbXO5ogiLEHvsic+Kw71Lvrx+2aTDhOwcQl6009CPD6Ln
+	Iq0YamBIZaMHv1HyFaRJfIVmY4zvpM3qJtzUjGC8tispABXyHib9sGozV1XXH8MhEUQ7KptxyMg
+	XTUB5LSW/gJiaJmJySnzF0oRPmBfie0lS4kdrt494Ya1k+xZQrjBI61O0dX7bmoCVa1lnD0JoVQ
+	IwL2S0ZsHLDINQRyD72f8Obfz3MUjXtRL7J+duOfDY9yJjq99g5Ak0mntzDm+6z1a4uMhbZ7NyD
+	1jydb4V4+D3FSCgtJY5NNlfj78aDg32VL8dNqnioIxSOqq6NnP0FMLoekt8a4COhhlMcvKyFBQ/
+	rAHt0Pbf4nusF9EuJY2/hIiIZxmZnyWzF5IDSRhS3EbBN1qIt1GQmZgDv/v5xc9qBNajxPSUOsX
+	ags61xRQVbi7Dnc+r9PBNbRNSLLJ34W+PIqIw7SzVlVZa6e+5PiiF371tn4eITaTW95U4+4WGug
+	ybCdCEM1SimCX0fA==
+X-Received: by 2002:a05:6122:4907:b0:5ea:91d2:32f8 with SMTP id 71dfb90a1353d-5f1f4b78b50mr1713960e0c.8.1798031701723;
+        Wed, 23 Dec 2026 05:15:01 -0800 (PST)
+Received: from localhost (2a01cb20411d7100bdb7ed5f58fe8dbd.ipv6.abo.wanadoo.fr. [2a01:cb20:411d:7100:bdb7:ed5f:58fe:8dbd])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d902913esm3872744e0c.10.2026.12.23.05.15.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 05:15:01 -0800 (PST)
+From: Jerome Tollet <jerome.tollet@gmail.com>
+To: Vegard Hagen <veghag@gmail.com>
+Cc: linux@roeck-us.net, jdelvare@suse.com, linux-hwmon@vger.kernel.org,
+ linux-kernel@vger.kernel.org, yahoo@perenite.com, brian@bmak.me,
+ vegard@stonegarden.dev, stable@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] hwmon: (it87) Select register bank 0 on IT8613E
+Date: Wed, 23 Dec 2026 09:14:09 -0400
+Message-ID: <179803164996.8367.8201755523464244673.it87-v2@gmail.com>
+In-Reply-To: <20261223112410.48011-2-veghag@gmail.com>
+References: <20261223112410.48011-1-veghag@gmail.com>
+ <20261223112410.48011-2-veghag@gmail.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,64 +103,19 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261205202648.aypn4qd6voqsjueb@pali>
-User-Agent: NeoMutt/20180716
 
-PING?
+On Wed, Dec 23, 2026, Vegard Hagen wrote:
+> Select bank 0 before accessing the chip, and restore the previous bank
+> afterwards in case the firmware depends on it.
 
-On Saturday 05 December 2026 21:26:48 Pali Rohár wrote:
-> PING?
-> 
-> On Friday 20 November 2026 14:31:00 Pali Rohár wrote:
-> > Paulo, do you have any comments for patches 1-7?
-> > 
-> > On Thursday 29 October 2026 09:49:45 Namjae Jeon wrote:
-> > > On Tue, Oct 27, 2026 at 7:26 AM Pali Rohár <pali@kernel.org> wrote:
-> > > >
-> > > > Rebased changes on top of the v7.3.
-> > > > No functional change, just fixed 3 oneliners from Sashiko.
-> > > > Link to previous: https://lore.kernel.org/linux-cifs/20260825230622.24617-1-pali@kernel.org/
-> > > >
-> > > > Pali Rohár (9):
-> > > >   cifs: Remove code for querying FILE_INFO_STANDARD via
-> > > >     CIFSSMBQPathInfo()
-> > > >   cifs: Remove cifs_backup_query_path_info() and replace it by
-> > > >     cifs_query_path_info()
-> > > >   cifs: Fix validation of EAs for WSL reparse points
-> > > >   cifs: Validate presence of EA $LXMOD for WSL reparse points
-> > > >   cifs: Check if server supports EAs before trying to set it for WSL
-> > > >   cifs: Extend ->set_EA() callback to allow operate on reparse point
-> > > >   cifs: Create native Window socket file compatible also with WSL
-> > > >     subsystem
-> > > For patches 1–7:
-> > > 
-> > > Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
-> > > 
-> > > Paulo, Let me know your thoughts.
-> > > 
-> > > Thanks.
-> > > 
-> > > >   cifs: Add support for parsing WSL symlinks in version 1 format
-> > > >   cifs: Add support for creating WSL symlinks in version 1 format
-> > > >
-> > > >  fs/smb/client/cifsglob.h   |  10 +-
-> > > >  fs/smb/client/cifsproto.h  |   1 +
-> > > >  fs/smb/client/cifssmb.c    |  43 ++++---
-> > > >  fs/smb/client/fs_context.c |  11 +-
-> > > >  fs/smb/client/fs_context.h |   3 +-
-> > > >  fs/smb/client/inode.c      |  98 +-------------
-> > > >  fs/smb/client/link.c       |   3 +-
-> > > >  fs/smb/client/reparse.c    | 257 ++++++++++++++++++++++++++++++++-----
-> > > >  fs/smb/client/smb1ops.c    |  11 +-
-> > > >  fs/smb/client/smb1proto.h  |   4 +-
-> > > >  fs/smb/client/smb2ops.c    |   6 +-
-> > > >  fs/smb/client/xattr.c      |   3 +-
-> > > >  fs/smb/common/fscc.h       |   5 +-
-> > > >  13 files changed, 287 insertions(+), 168 deletions(-)
-> > > >
-> > > > --
-> > > > 2.20.1
-> > > >
+I tested both v2 patches on the same Intel N100 system with an IT8613E,
+running Linux 7.4. The chip probed successfully, and all three
+temp*_type attributes remained visible and reported the same types as
+before. Repeated concurrent reads of those attributes and fan2_input
+all succeeded.
+
+I used OpenAI Codex to build the module and run the checks. Patch 2
+needed a context-only adjustment to apply to 7.4.
+
+Thanks,
+Jerome
