@@ -1,94 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798045715;
-	b=08Z3rPRhohLG95SH0XDYJZrzMJEjIdNDgFw5S0rqVlgopM372n3zu4dmP+lGPHeHzaGf
-	 H1tEw4q0MD26MDgI5NItbFY/NFsAF76k07Hz8ykawrBN/5gg48WXrwJ7aMtIVn5jhqhVJ
-	 q5SRTPc8cBarztkjmfFjsABkBwQAZG/jAjLzIJ3hJ+mYoqsB2oSqjRM3Vctx4N12hEges
-	 m8towEY86VBjdqeeAfeP5duJ1oy1Wz1RX9I+5xS+MuuXOxYMFfbQ1ouWLWAhUZe1r4Ycl
-	 483D6ffBEpt5WY7FIJGcPe9EmAk8gXFo92DrU1a5N9LeN20J+hVEmnK0K39RzZb9l7w==
+	t=1798045987;
+	b=esIx5RqCty6h/n6TwhjyfyuV5CKBibCcVFDf2nFjsZ4y8FAKvoMuhlzlpCH3gXJhtPlP
+	 LHdXs2qNZ9yIAy7PhFoiVznva57kpCu0ivlt9LKaPr6OogxMJGMGZuf1LM+7Obfo07klC
+	 4zutisXLJOE38ru12Quty2/fjKgjPAOY8ux+veZMN5evuRpBnrgutXSepCsS3cGlIx+uJ
+	 7iwuRHJ2Ids+3buPviEajizE2F0mUqc5q7bSxQ55MuMUOsq0k6u4CaF7gWTibdloY8C9I
+	 Wx5I0P9oiW88TKcLIM050NSMb27u9nBE+oyWTBD3gjaCA44vE9raCp/ut5IE87dCefg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798045715;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798045987;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=53jCxpSgjP+HxchsxUFbDJ2ZBoUq1JBE7YbiH//Jj1Q=;
-	b=YnK5K0CHsq61KPzgSSPZ1GO7INLKA3wlVSuIq4fjHlmjUak8jtr5yBnQHi3lotfFWNF3
-	 SJqmFbG5IeXRAZLKSXtQrXBdHO/GDV6ZLNFdikY/Clew+GdEUnfjVwFOdP9yGadfCxgL1
-	 c8mtdlDklxa4EUlc3hUW2j4UxZSftMEgVIqpN/qOnTwJhE/vUXL73uq77HtQJaQD+721l
-	 AHMDftpBcN8oCt3+dMsuVIA/9rElBuJNeurp11Tgw5zdtbmExHOyJCNKYusyzQU2W2kCP
-	 +58AYMLBXxULwmajr7nBQ7wLugYm2ZSJmX9kic826D4/2eSbwxkRBC3tG9FtLy129Sg==
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type;
+	bh=FdnTxKHtmjhgTEdyKarbMFhom7Ly9Ja/TqPC98KyZTM=;
+	b=k5Cbhfa54iIFx7RcGewnUxIc+RVICBHTULcQYpKLJzG8tS5fEGJxF5UTNjPcCanWhbKn
+	 XwAMUXcrBYB6Kh8mxTdyqNbTBhFSEOC5dXU9IuMwJK5Q6uD64W296DVji9BO7UyURyzSH
+	 3MspD405kw8ZXlVnxt1CtEzV5vfWtG7g0u+O1OA/4pF2tvSexz2BOLRsxFjmXfT8lP/t0
+	 bzwfiCUaNEV9gN59Y0Nsm6nFwfaNMbaSHs4BVr4wqDjF2SW2h4vwdh1AeRHoozPJxigcC
+	 dikwtNpjHh3z9LeG8ZdV39k8KE0FR3nKll7xbP2e3otZEjkZXHWAgbdC3zGA2sIRp7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lg8dIgwP;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QIF7zGdx;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D86E2606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:08:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D86E2606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39C4A606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:13:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39C4A606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lg8dIgwP
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bdc46187d0so14389355e9.3
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 09:08:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QIF7zGdx
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1a3c08d6928so2380750c88.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 09:13:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798045713; x=1798650513; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=53jCxpSgjP+HxchsxUFbDJ2ZBoUq1JBE7YbiH//Jj1Q=;
-        b=Lg8dIgwPBbobjphpcPJ6mHDmDnoNZKVWE7VWQytpdqK/GIFs1P6PDrZMTkK8sMWU7J
-         wNxfQZWkD5P7atMMfFqBScArjPcUz5FeyiBdDP4eJkas40XK5pngD30xAALWBQB7BkRD
-         sgM0knapc+9jdlu9wOyrjqAyruSHSkG3rqur0Nc+wvCggk6f99Fi9zkiFugR3hA8aqR6
-         h2aPLxwVEKCOyiVlXlwVTtUXo29x8vkw/jpksbbz/+wb/e85lrQ6Gghsd8h7Hh0DHT1+
-         nSVXsTOCnMHgrlfeIIJ+O7if8sS57CgCX/RW2Cyhd8uveVkeli2rgWxCPev9HjK7HVQ2
-         SRBA==
+        d=gmail.com; s=20260707; t=1798045986; x=1798650786; darn=vger.kernel.org;
+        h=content-type:mime-version:references:in-reply-to:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FdnTxKHtmjhgTEdyKarbMFhom7Ly9Ja/TqPC98KyZTM=;
+        b=QIF7zGdxt2tQbCPNkxO67Zl+Q5YXv5py74+fb76yYfSl5UiqqofHCOrmWkHUSg/hNN
+         Nx04k3JRJ+HEuq7s6WelMKccCP0aSGYiDe0U2kZ2y1fjEt+3yz69xEDZG6/o7UaujCO4
+         SXaOLu9c7So92F8RmiKq4ulKq/NXRfS8FnbqojJ7HCfKFsRfgPxa5wU7GaMCtMxoY539
+         U61RHjEi2DUJkr+t0qHFsMvKesW+/I0BYo5MECjbRcDMCs9zoRMBoERbeEe4bfqX0Ooc
+         Myglzp7j8+Ud9jDD8LgDSdksB2Xa/u3K1epLr6eaQLqtWvpB+ZcSQbiEWiSaAchkHtUo
+         vPKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798045713; x=1798650513;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=53jCxpSgjP+HxchsxUFbDJ2ZBoUq1JBE7YbiH//Jj1Q=;
-        b=d6lm6kRL+mqF++DmbxOp6GO0uwfxtRoGQmmDBhEkXxqCw7o3IpFMM6dHLALXSXx4Wj
-         ZMyQE9zczOhv+VzTlHDAH/moATPVajt+ngVQ6/bZRbvtfxEIAxgOEwXBXiOXUa7wpm2L
-         ImhmU43opr5n3LpFSA4/R6bUhytcAzLBL1U+pjlj0qC8TIFP+QRtGTLUJgiHI1heOffd
-         Q0AAzgjEYGaSA+wtcxxbrMsAY+8ZY1bI5eQ8R8iMuRZXrVMdecz+6bEJMm0xbNEJ8coe
-         f9he9U3vw96535zBC8Ji7sRNQ+aEz4P3LhDMTDZuTu3ldggKhiYYyWSsMJC27H25PoIR
-         S7JQ==
-X-Forwarded-Encrypted: i=1; AL+hErHQV+/7Ta976ADjL+V0ArUfNvFyCPQ3w1zihgnp7rn2fCEwa8AsfmODLizhz5x24TCRKzAoRCQqWN5Vj3k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEq8NeFKEZzBgsDLlKBckPbNLhESui0Iwyq/CKWxYHg6g+k3VAC
-	l4ETftnr21HuZQYnOO8RsP4OSwcUyBqyOr1SPLmyR5dme3b3ThLw0iuG
-X-Gm-Gg: AZFdTZeqv5lJClLuvQNQkEGMCJa+t5gmUayZs1oa5DkvHdIceb915nD7hxVC04Q2S7h
-	gnDuIE5Op1MgDy3tGbrOqqk7BSPDIALOvvyvAWUr+iha2TH2IQa6rshGBq9YfSCrvN7f4SU1GvC
-	pBmOrkOpUYv45LOYGF3IjPv1WuY6uBl1QdypOEiHyuk4UkVe59YBmtpndMF921xXn5NFSV6AtPw
-	qzad3g9u5i687ZrZbkYKyNCp+O9IdNxLfFh6RSMSzVB3weXOYsE3WCc3s/TLE7l1y9wc8+LaZOa
-	12lOZ1BzHgT0k0T/UgtdSxm6WtxNw1FxNMuwRTwy9ucz6QCIfzewWWmJUwsH3jxRIg7is35scKX
-	cDeeyi21MCFvCBl4ReM0lQnQU/YyzRHXeHhs2yu3XgBNwpnQ8izZB9F79Xrat1Ld1m5NCiRszLa
-	Tyrzw8FGaWuNQg96eqp2C4csQBR3I7MYhobb0JtRptA3qWFOBrUhkOtidDOue5zXF0tToL7d5o/
-	G3MddGk4DQCwS8AKmZNeVZDkSLo64hfCPsu8Dk4SlM9MfXYbEOywVEST4IAjF+pKvulphveHiHr
-	Ls5m0chX4WYBIGJ6DqyUNzcylTVCiZWf+ov3+jBvwZ3wRSCTT2ESzBHFetj7YYEMQnBDRkGBxHE
-	cNSGjjzhlzBBWQiE=
-X-Received: by 2002:a05:600d:8492:b0:4bd:831c:e8d1 with SMTP id 5b1f17b1804b1-4bdcf8b7aa5mr78888645e9.26.1798045712989;
-        Wed, 23 Dec 2026 09:08:32 -0800 (PST)
-Received: from roman (089144216011.atnat0025.highway.a1.net. [89.144.216.11])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0bcc1ee0bsm11011145f8f.4.2026.12.23.09.08.31
+        d=1e100.net; s=20260707; t=1798045986; x=1798650786;
+        h=content-type:mime-version:references:in-reply-to:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FdnTxKHtmjhgTEdyKarbMFhom7Ly9Ja/TqPC98KyZTM=;
+        b=SyIUOSgNNGWPzS7CEb373UAt4DS/XIWHRGpZAjcZf3Jknw0J7QwTa7bThzkN6/A5Bh
+         HtnA/Qjmvmh6bZn8wxXR0zGfA/2xWCjFo7ApvFprIJhof2Z0/XGlGfanO2/ov3ueuLwe
+         vASnj2nJ3yqtYPSDN2ngwmwvXXv95X8HB+Zm/wk3J/bC6+W9mfDWmSlEvCMf6dy+B14i
+         S8FESYAFtjsbkECHnRtXBoT8DKl6kv9k0hgrl3vX8vzNRu0tRxvPa9GhUjJTGp3Usmtw
+         yr0DT7P3nQnejx2KEcnJcqwuGsKSbYab38h+VWLf6ZzfSMs3G6k7GwQTOl+GsK1pEmpK
+         xaag==
+X-Forwarded-Encrypted: i=1; AL+hErFMb5DimdSovjb5dI7OGL4CVjjY1HRh7FyBgOxDd1A8ZOurU2Gv9EHB1ckeB9rp9+cN8vYzg/Dd/wbEmZQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFYnk553yQOgWNflDLatorYz3DVpCbDtOs2THpLcSlG5joRonKp
+	/xKYCi/dpggFOCOIfQUDL9IAQnjofHaorhL68phjnR1ezPVhPGWPLpfA
+X-Gm-Gg: AZFdTZeVtGBZ5s4tQF9QvCKUH7IukZq6qjouRptu5w0FVJtY4b8gLgZcU5AFHCdpEYD
+	1ehnEPn9a9ymId/V//SBpEgu45ZeXB/F4NBTLwXbCOhOFOJnrAmcuVC0rri/e1kYhvQpHXV4anm
+	YtUXZI/rneyhSCqjb10uH7IZQbMFcebGPlFK+6NfAl+dd9QxnsaJpFGF4bL02/RVidwZeAzJdw9
+	IEUX6FxW+79T9rUiBBeKfJHEJJDg3EmYRC5LWc7Qr7vex/UThh6c1nFdPE65QZgEo8dk5/jbpi5
+	6Wao5Hohcd3EmOm0H2Qw3KSvKCG3a6emYAicOLYJ2cwDIXptJ2N1R2U86XCF+kdbi055nW9HfPF
+	TynFRa0QIkEbTt0bByLCDeFH1akqLpd8XnxQrL7ADzV3gFxga69Ao/OnVkdh7LWsU3uTnQstVEA
+	pCOOkpLXEmgPnUX6uwjuy/+jY0JkBv+uY/iJX+KNHtU91+33A/VfO9RI+5zLzNRN3eY0h8rd80P
+	5LxhICL+RnYCdbuzVmWXE/vM9VZY20Y3yiaNjCoN80g/W3cKMm7PnPQ/mCjsJqRjrTi7c1BJp1x
+	kq0poOAxA67h/5fdJDBAqzfXMFQ/fDNjuQQSbqvELvShYgIlG/jo2stEDNcBcHMZ7HIT12tAzo8
+	G/vmeB8KQZWjC/9gJ5QFs+OLCZbS7uruzQiGTY9Y+h8ghIlTjzYMnfY+KCIvOq7wjF+tHLMoazT
+	w=
+X-Received: by 2002:a05:701b:53:10b0:1b6:2eff:951 with SMTP id a92af1059eb24-1c9b71329c7mr5853145c88.19.1798045986076;
+        Wed, 23 Dec 2026 09:13:06 -0800 (PST)
+Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([128.14.31.132])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm41582125c88.12.2026.12.23.09.13.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 09:08:32 -0800 (PST)
-From: Roman Stingler <roman.stingler@gmail.com>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	linux-sound@vger.kernel.org
-Cc: linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Roman Stingler <roman.stingler@gmail.com>,
-	Volodymyr Patuta <fiplox@users.noreply.github.com>
-Subject: [PATCH v2] ASoC: codecs: lpass-rx-macro: apply compander switch to live path
-Date: Wed, 23 Dec 2026 18:07:57 +0100
-Message-ID: <20261223170757.89261-1-roman.stingler@gmail.com>
-X-Mailer: git-send-email 2.98.0
+        Wed, 23 Dec 2026 09:13:05 -0800 (PST)
+From: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
+To: netdev-bot+sinfo@kernel.org
+Cc: D. Wythe <alibuda@linux.alibaba.com>, Dust Li <dust.li@linux.alibaba.com>,
+ Sidraya Jayagond <sidraya@linux.ibm.com>,
+ Mahanta Jambigi <mjambigi@linux.ibm.com>,
+ linux-rdma <linux-rdma@vger.kernel.org>,
+ linux-s390 <linux-s390@vger.kernel.org>, Tony Lu <tonylu@linux.alibaba.com>,
+ Wen Gu <guwen@linux.alibaba.com>, netdev <netdev@vger.kernel.org>,
+ linux-kernel <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] net/smc: update link references in smc_cdc_msg_validate()
+Date: Thu, 24 Dec 2026 01:13:02 +0800
+Message-ID: <179804598243.14107.13184745656134319779@mail.gmail.com>
+In-Reply-To: <179804542085.3287.8006338285816503365@kernel.org>
+References: <20261223170145.74857-1-zhuruofan.zrf@alibaba-inc.com>
+ <179804542085.3287.8006338285816503365@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,143 +104,157 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/mixed; boundary="===============1394697210443315069=="
 
-RX_COMP1 Switch / RX_COMP2 Switch only stored rx->comp_enabled[].
-The hardware compander is programmed in rx_macro_config_compander()
-on DAPM PRE_PMU/POST_PMD, so toggling either switch on an already
-powered HPH path had no effect until the next power cycle.
+--===============1394697210443315069==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 
-Make the switch take effect on a powered path: when the requested
-value differs and main_clk_users[comp] > 0, program the live
-compander under the DAPM mutex (the lock under which
-rx_macro_enable_interp_clk() maintains main_clk_users[]), reusing
-the existing DAPM sequences:
-- enable: load coefficients, then config_compander(PRE_PMU)
-  (clock on, soft reset, COMP_EN=1)
-- disable: new rx_macro_compander_disable() helper extracted from
-  the POST_PMD path (halt, COMP_EN=0, clock off, halt released)
+Hi,
 
-When the path is down the flag is still only recorded, as before.
+Thanks for the note. The missing information:
 
-Validate the requested value is 0 or 1 before using it, since
-CONFIG_SND_CTL_INPUT_VALIDATION can be disabled and raw userspace
-long values would otherwise reach the live enable/disable path.
-An out-of-range value like 2 would reload coefficients and pulse
-soft reset without halting; 1L << 32 on 64-bit would truncate to
-0 and disable the live compander. Return -EINVAL for those.
+- How it was discovered: found during a source-code audit of net/smc
+  (static review of smc_cdc_msg_validate() and link lifetime handling),
+  not from a production report or syzbot.
 
-This also lets userspace disable the companders as a workaround
-for a latch seen on the ASUS Zenbook A16 (UX3607OA, WCD9378):
-under fast level swings one HPH channel goes quiet and the other
-loud until the path powers down. With the companders genuinely
-disabled (COMP_EN=0) the output stays balanced.
+- Triggered or theoretical: triggered in a local QEMU/KVM guest on Linux
+  7.4.0-rc7 with KASAN enabled. A custom AF_SMC PoC establishes an SMC-R
+  connection with two links, uses a userspace tap relay to rewrite a
+  link1 TEST_LINK_V2 RoCEv2 packet into a CDC SEND with
+  failover_validation=1/seqno=1/token=2, and closes the victim socket.
+  smc_cdc_msg_validate() then sets conn->lnk = link1 without proper
+  refcounting, link1 is torn down while its QP/receive path is still
+  active, and a subsequent SEND causes:
 
-Tested on Zenbook A16 with a pumped-tone reproducer (rapid
-amplitude swings at constant volume): companders on latches,
-toggling off on the live stream stays balanced, toggling back
-on latches again. Also confirmed on a second unit with the patch
-built into the kernel.
+  Oops: divide error: 0000 [#1] SMP KASAN NOPTI
+  RIP: 0010:smc_wr_rx_tasklet_fn+0x326/0x9c0
+  Kernel panic - not syncing: Fatal exception in interrupt
 
-Tested-by: Volodymyr Patuta <fiplox@users.noreply.github.com>
-Signed-off-by: Roman Stingler <roman.stingler@gmail.com>
----
-Changes in v2:
-- Validate ucontrol->value.integer.value[0] is 0 or 1 before using it and
-  return -EINVAL otherwise, so raw userspace values cannot drive the live
-  enable/disable path when CONFIG_SND_CTL_INPUT_VALIDATION is disabled.
-  Noted by sashiko-bot in review of v1.
-- Move multi-line comment openers to their own lines for checkpatch.
-- Link to v1: https://lore.kernel.org/linux-sound/20261220191437.165424-1-roman.stingler@gmail.com/
----
-diff --git a/sound/soc/codecs/lpass-rx-macro.c b/sound/soc/codecs/lpass-rx-macro.c
---- a/sound/soc/codecs/lpass-rx-macro.c
-+++ b/sound/soc/codecs/lpass-rx-macro.c
-@@ -2165,6 +2165,19 @@
- 	return 0;
- }
- 
-+static void rx_macro_compander_disable(struct snd_soc_component *component,
-+				       struct rx_macro *rx, int comp)
-+{
-+	snd_soc_component_write_field(component, CDC_RX_COMPANDERn_CTL0(comp),
-+				      CDC_RX_COMPANDERn_HALT_MASK, 0x1);
-+	snd_soc_component_write_field(component, CDC_RX_RXn_RX_PATH_CFG0(rx, comp),
-+				      CDC_RX_RXn_COMP_EN_MASK, 0x0);
-+	snd_soc_component_write_field(component, CDC_RX_COMPANDERn_CTL0(comp),
-+				      CDC_RX_COMPANDERn_CLK_EN_MASK, 0x0);
-+	snd_soc_component_write_field(component, CDC_RX_COMPANDERn_CTL0(comp),
-+				      CDC_RX_COMPANDERn_HALT_MASK, 0x0);
-+}
-+
- static int rx_macro_config_compander(struct snd_soc_component *component,
- 				struct rx_macro *rx,
- 				int comp, int event)
-@@ -2207,16 +2220,8 @@
- 					      CDC_RX_RXn_COMP_EN_MASK, 0x1);
- 	}
- 
--	if (SND_SOC_DAPM_EVENT_OFF(event)) {
--		snd_soc_component_write_field(component, CDC_RX_COMPANDERn_CTL0(comp),
--					      CDC_RX_COMPANDERn_HALT_MASK, 0x1);
--		snd_soc_component_write_field(component, CDC_RX_RXn_RX_PATH_CFG0(rx, comp),
--					      CDC_RX_RXn_COMP_EN_MASK, 0x0);
--		snd_soc_component_write_field(component, CDC_RX_COMPANDERn_CTL0(comp),
--					      CDC_RX_COMPANDERn_CLK_EN_MASK, 0x0);
--		snd_soc_component_write_field(component, CDC_RX_COMPANDERn_CTL0(comp),
--					      CDC_RX_COMPANDERn_HALT_MASK, 0x0);
--	}
-+	if (SND_SOC_DAPM_EVENT_OFF(event))
-+		rx_macro_compander_disable(component, rx, comp);
- 
- 	return 0;
- }
-@@ -2443,14 +2448,45 @@
- }
- 
- static int rx_macro_set_compander(struct snd_kcontrol *kcontrol,
--			       struct snd_ctl_elem_value *ucontrol)
-+				  struct snd_ctl_elem_value *ucontrol)
- {
- 	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
-+	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(component);
- 	int comp = ((struct soc_mixer_control *)  kcontrol->private_value)->shift;
--	int value = ucontrol->value.integer.value[0];
-+	long value = ucontrol->value.integer.value[0];
- 	struct rx_macro *rx = snd_soc_component_get_drvdata(component);
- 
--	rx->comp_enabled[comp] = value;
-+	if (value < 0 || value > 1)
-+		return -EINVAL;
-+
-+	/*
-+	 * rx_macro_enable_interp_clk() maintains main_clk_users[] under the
-+	 * DAPM mutex, so take it to keep the live update consistent with
-+	 * power changes.
-+	 */
-+	snd_soc_dapm_mutex_lock(dapm);
-+
-+	if (rx->comp_enabled[comp] != value) {
-+		rx->comp_enabled[comp] = value;
-+
-+		/*
-+		 * The path may already be powered: apply the change to the live
-+		 * compander instead of only recording the flag for the next
-+		 * power-up.
-+		 */
-+		if (rx->main_clk_users[comp] > 0) {
-+			if (value) {
-+				rx_macro_load_compander_coeff(component, rx, comp,
-+							      SND_SOC_DAPM_PRE_PMU);
-+				rx_macro_config_compander(component, rx, comp,
-+							  SND_SOC_DAPM_PRE_PMU);
-+			} else {
-+				rx_macro_compander_disable(component, rx, comp);
-+			}
-+		}
-+	}
-+
-+	snd_soc_dapm_mutex_unlock(dapm);
- 
- 	return 0;
- }
+  With the patch applied, the same PoC completes without the divide
+  error/panic.
+
+The trimmed reproduction log with the crash trace is attached
+(smc1-repro.log).
+
+Thanks,
+Ruofan
+
+--===============1394697210443315069==
+Content-Type: text/plain
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="smc1-repro.log"
+MIME-Version: 1.0
+
+WyAgICAwLjAwMDAwMF0gTGludXggdmVyc2lvbiA3LjQuMC1yYzcgKHpodXJ1b2Zhbi56cmZAY29k
+ZXNjYW5uZXItY29tbW9uMDExMTYxMTIwMDM5LmVhMTM0KSAoZ2NjIChHQ0MpIDEwLjIuMSAyMDIw
+MDgyNSAoQWxpYmFiYSAxMC4yLjEtMy45IDIuMzIpLCBHTlUgbGQgdmVyc2lvbiAyLjM1LTEyLjMu
+YWw4KSAjNyBTTVAgUFJFRU1QVF9EWU5BTUlDIFdlZCBEZWMgMjMgMTc6NTY6NDIgQ1NUIDIwMjYK
+WyAgICAwLjAwMDAwMF0gQ29tbWFuZCBsaW5lOiBjb25zb2xlPXR0eVMwIHBhbmljPTEgbm9rYXNs
+ciBvb3BzPXBhbmljIAouLi4KVEFSR0VUX0JfUzJDX1RFU1RMSU5LIHBzbj0xNjc1MjY0MSBsZW49
+MTAyIGljcmM9T0sgY2FsYz0zZTkyMDM0NyBhY3Q9M2U5MjAzNDcKTVVUQVRFRF9URVNUTElOS19U
+T19DREMgdG9rZW49MiBzZXFubz0xIGZhaWxvdmVyX3ZhbGlkYXRpb249MSBwc249MTY3NTI2NDEg
+ZHFwbj0weDExClBLVCBCX0MyUyBsZW49MTAyIG9wPTB4MDQgZHFwbj0weDExIHBzbj0xMjQ3OTM0
+MyBzbWN0eXBlPTB4Mjcgc21jbGVuPTQ0IGljcmM9T0sgY2FsYz04OTFlZGY1OCBhY3Q9ODkxZWRm
+NTgKUEtUIEJfUzJDIGxlbj02MiBvcD0weDExIGRxcG49MHgxMSBwc249MTI0NzkzNDMgc21jdHlw
+ZT0weDFmIHNtY2xlbj00IGljcmM9T0sgY2FsYz1hZTExZWQ2MSBhY3Q9YWUxMWVkNjEKUEtUIEJf
+QzJTIGxlbj02MiBvcD0weDExIGRxcG49MHgxMSBwc249MTY3NTI2NDEgc21jdHlwZT0weDFmIHNt
+Y2xlbj00IGljcmM9T0sgY2FsYz0wNzI4MzZmNSBhY3Q9MDcyODM2ZjUKUEtUIEJfUzJDIGxlbj0x
+MDIgb3A9MHgwNCBkcXBuPTB4MTEgcHNuPTE2NzUyNjQyIHNtY3R5cGU9MHgyNyBzbWNsZW49NDQg
+aWNyYz1PSyBjYWxjPTkzZGNmNTI3IGFjdD05M2RjZjUyNwpQS1QgQl9DMlMgbGVuPTEwMiBvcD0w
+eDA0IGRxcG49MHgxMSBwc249MTI0NzkzNDQgc21jdHlwZT0weGZlIHNtY2xlbj00NCBpY3JjPU9L
+IGNhbGM9ODIzY2QxNWMgYWN0PTgyM2NkMTVjClBLVCBCX1MyQyBsZW49NjIgb3A9MHgxMSBkcXBu
+PTB4MTEgcHNuPTEyNDc5MzQ0IHNtY3R5cGU9MHgxZiBzbWNsZW49NCBpY3JjPU9LIGNhbGM9YTZi
+NGNhZjYgYWN0PWE2YjRjYWY2ClBLVCBCX0MyUyBsZW49NjIgb3A9MHgxMSBkcXBuPTB4MTEgcHNu
+PTE2NzUyNjQyIHNtY3R5cGU9MHgxZiBzbWNsZW49NCBpY3JjPU9LIGNhbGM9ZDZkYTU0NTYgYWN0
+PWQ2ZGE1NDU2ClNFTkRJTkdfQ0xPU0VfQ01EX1ZJQ1RJTQpbQ0xJXSBjbG9zZSBjbWQgcnI9MSBj
+bWQ9QwpbQ0xJXSBjbG9zZWQgdmljdGltIHNvY2tldApDVEwgdHlwZT0yIGE9MCBiPTAKWyAgICA0
+LjI3ODkwN10gT29wczogZGl2aWRlIGVycm9yOiAwMDAwIFsjMV0gU01QIEtBU0FOIE5PUFRJClsg
+ICAgNC4yNzkyOTldIENQVTogMCBVSUQ6IDAgUElEOiAzNyBDb21tOiBrd29ya2VyL3U5OjEgTm90
+IHRhaW50ZWQgNy40LjAtcmM3ICM3IFBSRUVNUFQobGF6eSkgClsgICAgNC4yNzk4MjNdIEhhcmR3
+YXJlIG5hbWU6IFJlZCBIYXQgS1ZNLCBCSU9TIDEuMTYuMC00LmFsOCAwNC8wMS8yMDE0ClsgICAg
+NC4yODAyMjNdIFdvcmtxdWV1ZTogcnhlX3dxIGRvX3dvcmsKWyAgICA0LjI4MDUwN10gUklQOiAw
+MDEwOnNtY193cl9yeF90YXNrbGV0X2ZuKzB4MzI2LzB4OWMwClsgICAgNC4yODA4NjFdIENvZGU6
+IDAyIDAwIDAwIDQ4IDg5IGZhIDQ4IGMxIGVhIDAzIDBmIGI2IDE0IDFhIDg0IGQyIDc0IDA5IDgw
+IGZhIDAzIDBmIDhlIGVlIDA0IDAwIDAwIDhiIDhkIDYwIDAyIDAwIDAwIDMxIGQyIDQ4IDhkIGJk
+IDIwIDAyIDAwIDAwIDw0OD4gZjcgZjEgNDggODkgZjggNDggYzEgZTggMDMgODAgM2MgMTggMDAg
+MGYgODUgYjcgMDQgMDAgMDAgNDggOGQKWyAgICA0LjI4MjAxM10gUlNQOiAwMDE4OmZmMTEwMDAw
+NmM4MDhhZDAgRUZMQUdTOiAwMDAxMDI0NgpbICAgIDQuMjgyMzUxXSBSQVg6IDAwMDAwMDAwMDAw
+MDAwMDQgUkJYOiBkZmZmZmMwMDAwMDAwMDAwIFJDWDogMDAwMDAwMDAwMDAwMDAwMApbICAgIDQu
+MjgyODA5XSBSRFg6IDAwMDAwMDAwMDAwMDAwMDAgUlNJOiAwMDAwMDAwMDAwMDAwMjQ2IFJESTog
+ZmYxMTAwMDAxMTIzOGFhMApbICAgIDQuMjgzMjY0XSBSQlA6IGZmMTEwMDAwMTEyMzg4ODAgUjA4
+OiAwMDAwMDAwMDAwMDAwMDAxIFIwOTogZmZlMjFjMDAwZDkwMTE0NwpbICAgIDQuMjgzNzE2XSBS
+MTA6IDAwMDAwMDAwMDAwMDAwMDMgUjExOiBmZjExMDAwMDZjODA4ZmY4IFIxMjogZmYxMTAwMDAx
+MTIzODg4MApbICAgIDQuMjg0MTY4XSBSMTM6IDAwMDAwMDAwMDAwMDAwMDQgUjE0OiBmZjExMDAw
+MDExMGU5MTA4IFIxNTogZmYxMTAwMDA2YzgwOGI2OApbICAgIDQuMjg0NjU2XSBGUzogIDAwMDAw
+MDAwMDAwMDAwMDAoMDAwMCkgR1M6ZmYxMTAwMDBlMmEyZTAwMCgwMDAwKSBrbmxHUzowMDAwMDAw
+MDAwMDAwMDAwClsgICAgNC4yODUyMTldIENTOiAgMDAxMCBEUzogMDAwMCBFUzogMDAwMCBDUjA6
+IDAwMDAwMDAwODAwNTAwMzMKWyAgICA0LjI4NTYxOV0gQ1IyOiAwMDAwMDAwMDAwNGMzMzk0IENS
+MzogMDAwMDAwMDAwZmM0NjAwMSBDUjQ6IDAwMDAwMDAwMDA3NzFlZjAKWyAgICA0LjI4NjA3M10g
+UEtSVTogNTU1NTU1NTQKWyAgICA0LjI4NjI1OF0gQ2FsbCBUcmFjZToKWyAgICA0LjI4NjQyNl0g
+IDxJUlE+ClsgICAgNC4yODY1NjhdICA/IF9fcGZ4X3NtY193cl9yeF90YXNrbGV0X2ZuKzB4MTAv
+MHgxMApbICAgIDQuMjg2ODg3XSAgPyB0cnlpbmNfbm9kZV9ucl9hY3RpdmUrMHhkZS8weDE1MApb
+ICAgIDQuMjg3MjA0XSAgPyBfX3BmeF90cnlfdG9fd2FrZV91cCsweDEwLzB4MTAKWyAgICA0LjI4
+NzUwMl0gID8gX19wZnhfd2FrZV91cF9iaXQrMHgxMC8weDEwClsgICAgNC4yODc3NjhdICA/IHNl
+cmlhbDgyNTBfZGVmYXVsdF9oYW5kbGVfaXJxKzB4N2IvMHgxNDAKWyAgICA0LjI4ODEyMF0gID8g
+c2VyaWFsODI1MF9pbnRlcnJ1cHQrMHgxMDIvMHgxNjAKWyAgICA0LjI4ODQxN10gIHRhc2tsZXRf
+YWN0aW9uX2NvbW1vbisweDFmZS8weDdhMApbICAgIDQuMjg4NzA3XSAgPyBoYW5kbGVfaXJxX2V2
+ZW50KzB4MTBkLzB4MWMwClsgICAgNC4yODg5NzldICBoYW5kbGVfc29mdGlycXMrMHgxY2EvMHg2
+MjAKWyAgICA0LjI4OTI0NF0gIGRvX3NvZnRpcnErMHgzZi8weDYwClsgICAgNC4yODk0NjJdICA8
+L0lSUT4KWyAgICA0LjI4OTYwNl0gIDxUQVNLPgpbICAgIDQuMjg5NzUwXSAgX19sb2NhbF9iaF9l
+bmFibGVfaXArMHg2Ni8weDgwClsgICAgNC4yOTAwMTddICBfX2FsbG9jX3NrYisweDc0ZC8weDhi
+MApbICAgIDQuMjkwMjY4XSAgPyBfcmF3X3NwaW5fbG9ja19pcnFzYXZlKzB4ODYvMHhlMApbICAg
+IDQuMjkwNTY3XSAgPyBfX3BmeF9fX2FsbG9jX3NrYisweDEwLzB4MTAKWyAgICA0LjI5MDgzMF0g
+ID8gX3Jhd19yZWFkX3VubG9ja19pcnFyZXN0b3JlKzB4MTYvMHg1MApbICAgIDQuMjkxMTQ1XSAg
+cnhlX2luaXRfcGFja2V0KzB4MTY1LzB4NjcwClsgICAgNC4yOTE0MDRdICBwcmVwYXJlX2Fja19w
+YWNrZXQrMHhiZC8weDg5MApbICAgIDQuMjkxNjcyXSAgcnhlX3JlY2VpdmVyKzB4Mjc3My8weDg4
+ODAKWyAgICA0LjI5MTkyMF0gID8gdXBkYXRlX2Nmc19ycV9sb2FkX2F2ZysweDVhLzB4NTcwClsg
+ICAgNC4yOTIyMjFdICA/IF9fcGZ4X3J4ZV9yZWNlaXZlcisweDEwLzB4MTAKWyAgICA0LjI5MjQ4
+OF0gID8gX3Jhd19zcGluX2xvY2srMHg4MC8weGUwClsgICAgNC4yOTI3MzZdICA/IF9fcGZ4X19y
+YXdfc3Bpbl9sb2NrKzB4MTAvMHgxMApbICAgIDQuMjkzMDE2XSAgPyBfX3BmeF91cGRhdGVfc2Ur
+MHgxMC8weDEwClsgICAgNC4yOTMyNzVdICA/IHJhd19zcGluX3JxX2xvY2tfbmVzdGVkKzB4MTUv
+MHgzMApbICAgIDQuMjkzNTc1XSAgPyBwaWNrX3Rhc2tfZmFpcisweGNlMy8weDE5YjAKWyAgICA0
+LjI5MzgzOF0gID8gX19wZnhfX3Jhd19zcGluX2xvY2tfaXJxc2F2ZSsweDEwLzB4MTAKWyAgICA0
+LjI5NDE1N10gID8gX19wZnhfX3Jhd19zcGluX2xvY2tfaXJxc2F2ZSsweDEwLzB4MTAKWyAgICA0
+LjI5NDQ3OV0gID8gaHJ0aW1lcl9zdGFydF9yYW5nZV9ucysweGE3LzB4MjYwClsgICAgNC4yOTQ3
+ODddICA/IF9fcGZ4X3J4ZV9yZWNlaXZlcisweDEwLzB4MTAKWyAgICA0LjI5NTA1NV0gIGRvX3dv
+cmsrMHgxNDMvMHg0NzAKWyAgICA0LjI5NTI3MV0gIHByb2Nlc3Nfb25lX3dvcmsrMHg3MDMvMHgx
+MTEwClsgICAgNC4yOTU1MzldICA/IG1vdmVfbGlua2VkX3dvcmtzKzB4MTI1LzB4MmEwClsgICAg
+NC4yOTU4MTVdICA/IF9fcGZ4X3Byb2Nlc3Nfb25lX3dvcmsrMHgxMC8weDEwClsgICAgNC4yOTYx
+MDVdICA/IF9yYXdfc3Bpbl9sb2NrX2lycSsweDgxLzB4ZTAKWyAgICA0LjI5NjM3Nl0gID8gX19w
+ZnhfZG9fd29yaysweDEwLzB4MTAKWyAgICA0LjI5NjYyM10gID8gYXNzaWduX3dvcmsrMHgxMWQv
+MHgzZTAKWyAgICA0LjI5Njg2Nl0gIHdvcmtlcl90aHJlYWQrMHg0YjcvMHhiMzAKWyAgICA0LjI5
+NzExMF0gID8gX19rdGhyZWFkX3BhcmttZSsweDk1LzB4MTgwClsgICAgNC4yOTczODJdICA/IF9f
+cGZ4X3dvcmtlcl90aHJlYWQrMHgxMC8weDEwClsgICAgNC4yOTc2NjNdICBrdGhyZWFkKzB4MmU4
+LzB4M2MwClsgICAgNC4yOTc4ODNdICA/IF9fcGZ4X2t0aHJlYWQrMHgxMC8weDEwClsgICAgNC4y
+OTgxMzFdICByZXRfZnJvbV9mb3JrKzB4M2IzLzB4NjMwClsgICAgNC4yOTgzODldICA/IF9fcGZ4
+X3JldF9mcm9tX2ZvcmsrMHgxMC8weDEwClsgICAgNC4yOTg2NzBdICA/IF9fcGZ4X2t0aHJlYWQr
+MHgxMC8weDEwClsgICAgNC4yOTg5MTZdICA/IF9fc3dpdGNoX3RvKzB4NTNjLzB4ZGMwClsgICAg
+NC4yOTkxNjldICA/IF9fcGZ4X2t0aHJlYWQrMHgxMC8weDEwClsgICAgNC4yOTk0MTldICByZXRf
+ZnJvbV9mb3JrX2FzbSsweDFhLzB4MzAKWyAgICA0LjI5OTY4MV0gIDwvVEFTSz4KWyAgICA0LjI5
+OTgzMl0gTW9kdWxlcyBsaW5rZWQgaW46CklOSkVDVDJfTElOSzFfU0VORCBkcXBuPTB4MTEgbGFz
+dF9mb3J3YXJkZWRfcHNuPTE2NzUyNjQyIG5leHRfcHNuPTE2NzUyNjQzIGxlbj0xMDIgd3JpdGU9
+MTAyIGVycm5vPTAKWyAgICA0LjMwMDY2OV0gLS0tWyBlbmQgdHJhY2UgMDAwMDAwMDAwMDAwMDAw
+MCBdLS0tClsgICAgNC4zMDA5NjldIFJJUDogMDAxMDpzbWNfd3JfcnhfdGFza2xldF9mbisweDMy
+Ni8weDljMApbICAgIDQuMzAwOTcyXSBDb2RlOiAwMiAwMCAwMCA0OCA4OSBmYSA0OCBjMSBlYSAw
+MyAwZiBiNiAxNCAxYSA4NCBkMiA3NCAwOSA4MCBmYSAwMyAwZiA4ZSBlZSAwNCAwMCAwMCA4YiA4
+ZCA2MCAwMiAwMCAwMCAzMSBkMiA0OCA4ZCBiZCAyMCAwMiAwMCAwMCA8NDg+IGY3IGYxIDQ4IDg5
+IGY4IDQ4IGMxIGU4IDAzIDgwIDNjIDE4IDAwIDBmIDg1IGI3IDA0IDAwIDAwIDQ4IDhkClsgICAg
+NC4zMDA5NzRdIFJTUDogMDAxODpmZjExMDAwMDZjODA4YWQwIEVGTEFHUzogMDAwMTAyNDYKWyAg
+ICA0LjMwMDk3NV0gUkFYOiAwMDAwMDAwMDAwMDAwMDA0IFJCWDogZGZmZmZjMDAwMDAwMDAwMCBS
+Q1g6IDAwMDAwMDAwMDAwMDAwMDAKWyAgICA0LjMwMDk4M10gUkRYOiAwMDAwMDAwMDAwMDAwMDAw
+IFJTSTogMDAwMDAwMDAwMDAwMDI0NiBSREk6IGZmMTEwMDAwMTEyMzhhYTAKWyAgICA0LjMwMDk4
+NF0gUkJQOiBmZjExMDAwMDExMjM4ODgwIFIwODogMDAwMDAwMDAwMDAwMDAwMSBSMDk6IGZmZTIx
+YzAwMGQ5MDExNDcKWyAgICA0LjMwMDk4NV0gUjEwOiAwMDAwMDAwMDAwMDAwMDAzIFIxMTogZmYx
+MTAwMDA2YzgwOGZmOCBSMTI6IGZmMTEwMDAwMTEyMzg4ODAKWyAgICA0LjMwMDk5Ml0gUjEzOiAw
+MDAwMDAwMDAwMDAwMDA0IFIxNDogZmYxMTAwMDAxMTBlOTEwOCBSMTU6IGZmMTEwMDAwNmM4MDhi
+NjgKWyAgICA0LjMwMDk5M10gRlM6ICAwMDAwMDAwMDAwMDAwMDAwKDAwMDApIEdTOmZmMTEwMDAw
+ZTJhMmUwMDAoMDAwMCkga25sR1M6MDAwMDAwMDAwMDAwMDAwMApbICAgIDQuMzAwOTk2XSBDUzog
+IDAwMTAgRFM6IDAwMDAgRVM6IDAwMDAgQ1IwOiAwMDAwMDAwMDgwMDUwMDMzClsgICAgNC4zMDA5
+OTddIENSMjogMDAwMDAwMDAwMDRjMzM5NCBDUjM6IDAwMDAwMDAwMGZjNDYwMDEgQ1I0OiAwMDAw
+MDAwMDAwNzcxZWYwClsgICAgNC4zMDA5OThdIFBLUlU6IDU1NTU1NTU0ClsgICAgNC4zMDEwMDBd
+IEtlcm5lbCBwYW5pYyAtIG5vdCBzeW5jaW5nOiBGYXRhbCBleGNlcHRpb24gaW4gaW50ZXJydXB0
+ClsgICAgNC4zMDY5ODNdIEtlcm5lbCBPZmZzZXQ6IGRpc2FibGVkClsgICAgNC4zMDcyMTRdIFJl
+Ym9vdGluZyBpbiAxIHNlY29uZHMuLgo=
+
+--===============1394697210443315069==--
