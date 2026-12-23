@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798029533;
-	b=olTHmPG24NcXSA8cLXVXM+0CnX+nxsg1XBgbiLC4YfrUKOjEnujHxDaiUcNQXS/zfG2V
-	 8If/823U90n96quEAL4mzmw1ebpFCma+nROgHMRu4YHh0JLsKhqjBROOnUc2ID0+Y8ywH
-	 kOM5gDL5CI6rLJ/9SSIGcGfID0Or7zkIeQHA2/CIk4VYDuyJpb5v0u0Qp6Wx59UzzpywI
-	 yCPaobSW73aMvTmG0WPn7IQYzSsdgVoMnB1vMGZmm26/u+iq1X9SbXEofxiGqTBZxPkoR
-	 9CU/jHi2cj+OyEjeo8Wo0QzI27vCTXTja4Ev7fB7X3g3HUdEZ/3lI/ni8wPCENKAXEQ==
+	t=1798029539;
+	b=3Zqov/t6QP8jkp4tJJJRy7l55J+DUDRVZcQlMvRHXTWGOqH2l4TDYun/vUEQx2gEVQMe
+	 5guwnOTZ13UbUsphacf2phR6AfZ9T9COQa2Uv/0ASRcdMWwjkbn9BNy8qeAlr0RrtIv1Y
+	 Tgw+A5Oimsr9yO4OjuXStd+iiZzdnXAQ59LwkWH16zQ1XmZhqJFjFeT+bWuXv+HdZz2Pb
+	 6T7TWkOCbjB2F6MgxRpRWtMcjasYSgzRB3KyD0JdnfzQbDBg3JY1vYytId5oTqkrvFI6A
+	 76hOxp/bjWG33tsd9P6YHeOoDgxjkAVfCo83ueeQho4egrGbMbOenc4L6tAuT9AWQTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798029533;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798029539;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=/Nz0bXOG1i6Pzgj0fXxWKoFJpj2XUGVIt+UIjrEXmHI=;
-	b=CMIwgBsRbe6dNKFlvxxNee8HZXscWHYYkeMvxo56/eLNS/MqCzdjJd4l0BRc1Y4gfE2c
-	 cJVmK/o1mT840EC5AXc0viu6KlJkmsaiNIZhHQaJMMM/WvLDS12FsGBA+q4kvQqoAPTdM
-	 QH8W/NUm95ufu3jz3EfM7c/lxMD98+wjXyK5uS8Ogui/6ndI5nTHwPCofpdUg/Fwtc5iP
-	 3o849Qz2Plzo/Z104BPzLjMTNX+Z7tAlck1G9+6v5aN1yS8pza/K9qeJ+5GnLkWpf2IFJ
-	 CFJEkBIhgryo/CZGI7MGp83j11UZeY9OKrfadkYp2S4pJg/EjufAePOGec1wVHtDiUQ==
+	bh=xofaNQsS0ikc87JCkzETNa10r8toYw0r+L/er0Av1qM=;
+	b=XvDtEaQ+3jNIpqcrifvh2g5joa9F4CjpI06oXRb2VSBa8GQEO2siUZQ/b/gZ8EsUFHsO
+	 fCXRduvdXacInjy2B82TeUOZJardCV7Vf5sg6u/LhVQ2H6a9m856V8iyRHkKCplUnU4dH
+	 YAKpZeNubzkg+Q3NYucig4tGQ8521X2y5Y/fDjoApNm/uiE28E0c+Fwl37fMGF6E8HB48
+	 wtc2lfPMpTTI+O9XrWHJBAUyxMQ6eQAxg+Ht7cIrhizNMya09zcx2RjTMv6NyuX5UEqF2
+	 tXWaGsINGpkHkpdJYfY4mDItTCjwlNx+3OZx/gMjWhK4prkRxTNmWnNv0CyhLIBipZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=HDE3vYP4;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ibI2Iw4X;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D25E606A698;
-	Wed, 23 Dec 2026 12:38:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D25E606A698
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71BAB60A5BDE;
+	Wed, 23 Dec 2026 12:38:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71BAB60A5BDE
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=HDE3vYP4
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ibI2Iw4X
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1798029531;
-	bh=ic0ZlqBFgYHVWAywpsMfxs6bN5YQaEwte8E0G6JQ4+8=;
+	s=mail; t=1798029537;
+	bh=nYDH09JGpbD8XC7DaVaOB+wqQzPo6vOu3KErYTv/abY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=HDE3vYP498eNGOrjj9vey56rXO5w8dP4sJ7NlS9Ndn9Cnzdj4zdDQN/tmAQBlDhmZ
-	 lkipKnGCxfwWEY9Y0LOICMEibmmaabLv7OS3zNgQHXVGszb0RIZxi0OpnYXpGqvf2N
-	 n2bbvFzC6+nhPopsvW9eH16TSQeeY3pbrN6NLJJFnHrkaEAiVXUyBBF5uBqYPg0cre
-	 Ipo66dV7XGxBMythIqqALe3gIaYWZUB7wIIWFKv2u7rKKPRVodwnfAAmH1RqocP/ob
-	 Yjx8hcAYcVTrvdGzl/g9/iLkxpZ+6bVNK6IjwE2lcuqgokTQtzbI7OMUgNHV62RcDQ
-	 MOghP64las0kA==
+	b=ibI2Iw4X5WRFu6+QHkHXrBWzX5IN+49MKLpQG25NtzDlidpqJ4+3oGfX1aQqMuu+x
+	 2yTfMbFZG1JOvNMUw84jjYHf8fC3QhR0ljjiz0WvcYRQ0cYKd6Y2fazMEh7Hnzc/4Z
+	 u+KRTNkO31iVaobYh+B5UvbzjcN1EkAwFNIBsoP8Ot8TQD//+sKGTB6xJzqnsifhnD
+	 iGCi7zy8MrxDg+kFqtqjdlsT/qYLcJITPMMsYeoRd0SNJNIuj2WIP2p3HchMYFr/Gm
+	 u/lvHz7L5vEiyWsXjjINy8hXm8S/v5dKoHR/odNlshk/MKzGS6qHC9VDx6FI+RdHb/
+	 seANdts/myzIw==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 008D117E3C93;
-	Wed, 23 Dec 2026 13:38:51 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id E3BA317E3CC3;
+	Wed, 23 Dec 2026 13:38:56 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 23 Dec 2026 14:38:40 +0200
-Subject: [PATCH 12/27] drm/display: bridge-connector: Wire up FRL rate
- validation
+Date: Wed, 23 Dec 2026 14:38:48 +0200
+Subject: [PATCH 20/27] drm/display: hdmi: Add TxFFE level control to FRL
+ helper
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-hdmi21-frl-v1-12-ec4c74878c2e@collabora.com>
+Message-Id: <20261223-hdmi21-frl-v1-20-ec4c74878c2e@collabora.com>
 References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 In-Reply-To: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 To: Helge Deller <deller@gmx.de>, 
@@ -84,96 +84,156 @@ Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org,
  linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.15.2
 
-Similarly to .hdmi_tmds_char_rate_valid(), add an optional
-.hdmi_frl_rate_valid() hook to struct drm_bridge_funcs, and implement
-the .frl_rate_valid() connector callback in the bridge connector by
-forwarding the call to the HDMI bridge.
+Extend the FRL link training state machine to handle sink requested
+Transmitter Feed-Forward Equalization (TxFFE) level increases.
+
+During LTS:3, a sink can signal that it needs a higher TxFFE level on
+the source to improve signal integrity at a given FRL rate, instead of
+immediately requesting a rate downgrade.  Incrementally raise the level,
+applied to all lanes, via the new .frl_set_ffe_level() connector
+callback, rather than dropping straight to LTS:L.
+
+In LTS:2 and LTS:4, advertise the maximum level supported by the source
+(supported_ffe_level) to the sink via drm_scdc_set_frl(), while also
+resetting the active TxFFE level to 0 on the source, as required by the
+HDMI 2.1 specification.
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/display/drm_bridge_connector.c | 23 ++++++++++++++++++++++
- include/drm/drm_bridge.h                       | 27 ++++++++++++++++++++++++++
- 2 files changed, 50 insertions(+)
+ drivers/gpu/drm/display/drm_hdmi_helper.c | 59 ++++++++++++++++++++++++++-----
+ include/drm/drm_connector.h               |  6 ++++
+ 2 files changed, 57 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/gpu/drm/display/drm_bridge_connector.c b/drivers/gpu/drm/display/drm_bridge_connector.c
-index 1caa6d16845c..1421a254a136 100644
---- a/drivers/gpu/drm/display/drm_bridge_connector.c
-+++ b/drivers/gpu/drm/display/drm_bridge_connector.c
-@@ -450,6 +450,28 @@ drm_bridge_connector_tmds_char_rate_valid(const struct drm_connector *connector,
- 		return MODE_OK;
+diff --git a/drivers/gpu/drm/display/drm_hdmi_helper.c b/drivers/gpu/drm/display/drm_hdmi_helper.c
+index 2b8230fabe4c..f796dea8841d 100644
+--- a/drivers/gpu/drm/display/drm_hdmi_helper.c
++++ b/drivers/gpu/drm/display/drm_hdmi_helper.c
+@@ -940,7 +940,7 @@ drm_connector_hdmi_frl_lts1(struct drm_connector *connector)
  }
  
-+static enum drm_mode_status
-+drm_bridge_connector_frl_rate_valid(const struct drm_connector *connector,
-+				    const struct drm_display_mode *mode,
-+				    unsigned int min_frl_gbps,
-+				    unsigned int max_frl_gbps,
-+				    unsigned int *pref_frl_gbps)
-+{
-+	struct drm_bridge_connector *bridge_connector =
-+		to_drm_bridge_connector(connector);
-+	struct drm_bridge *bridge;
-+
-+	bridge = bridge_connector->bridge_hdmi;
-+	if (!bridge)
-+		return MODE_ERROR;
-+
-+	if (bridge->funcs->hdmi_frl_rate_valid)
-+		return bridge->funcs->hdmi_frl_rate_valid(bridge, mode, min_frl_gbps,
-+							  max_frl_gbps, pref_frl_gbps);
-+	else
-+		return MODE_OK;
-+}
-+
- static int drm_bridge_connector_clear_avi_infoframe(struct drm_connector *connector)
- {
- 	struct drm_bridge_connector *bridge_connector =
-@@ -696,6 +718,7 @@ static const struct drm_connector_hdmi_funcs drm_bridge_connector_hdmi_funcs = {
- 	.supported_formats = BIT(DRM_OUTPUT_COLOR_FORMAT_RGB444),
- 	.max_bpc = 8,
- 	.tmds_char_rate_valid = drm_bridge_connector_tmds_char_rate_valid,
-+	.frl_rate_valid = drm_bridge_connector_frl_rate_valid,
- 	.read_edid = drm_bridge_connector_read_edid,
- 	.avi = {
- 		.clear_infoframe = drm_bridge_connector_clear_avi_infoframe,
-diff --git a/include/drm/drm_bridge.h b/include/drm/drm_bridge.h
-index 4cd4d61843a7..915f2cc1f566 100644
---- a/include/drm/drm_bridge.h
-+++ b/include/drm/drm_bridge.h
-@@ -688,6 +688,33 @@ struct drm_bridge_funcs {
- 	 */
- 	int (*hdmi_frl_fallback_tmds)(struct drm_bridge *bridge);
+ /*
+- * Check if sink is ready to training. Set FRL rate.
++ * Check if sink is ready to training. Set FRL rate & max FFE level.
+  */
+ static enum drm_hdmi_frl_lts
+ drm_connector_hdmi_frl_lts2(struct drm_connector *connector)
+@@ -972,6 +972,7 @@ drm_connector_hdmi_frl_lts2(struct drm_connector *connector)
+ 		if (val & SCDC_FLT_READY) {
+ 			u8 rate_per_lane = connector->hdmi.scdc_work_data.frl_rate_per_lane;
+ 			u8 lanes = connector->hdmi.scdc_work_data.frl_lanes;
++			u8 max_ffe = connector->hdmi.funcs->supported_ffe_level;
  
-+	/**
-+	 * @hdmi_frl_rate_valid:
-+	 *
-+	 * Check whether a particular mode is supported by the driver within
-+	 * the inclusive [@min_frl_gbps, @max_frl_gbps] FRL rate range.
-+	 *
-+	 * The driver may optionally write a preferred rate into @pref_frl_gbps,
-+	 * see &drm_connector_hdmi_funcs.frl_rate_valid for how it gets handled
-+	 * by the core.
-+	 *
-+	 * This callback is optional and should only be implemented by the
-+	 * bridges that take part in the HDMI connector implementation.
-+	 * Bridges that implement it shall set the DRM_BRIDGE_OP_HDMI flag in
-+	 * their &drm_bridge->ops.
-+	 *
-+	 * Returns:
-+	 *
-+	 * Either &drm_mode_status.MODE_OK or one of the failure reasons
-+	 * in &enum drm_mode_status.
-+	 */
-+	enum drm_mode_status
-+	(*hdmi_frl_rate_valid)(const struct drm_bridge *bridge,
-+			       const struct drm_display_mode *mode,
-+			       unsigned int min_frl_gbps,
-+			       unsigned int max_frl_gbps,
-+			       unsigned int *pref_frl_gbps);
+ 			ret = connector->hdmi.funcs->frl_configure(connector,
+ 								   rate_per_lane, lanes);
+@@ -981,14 +982,25 @@ drm_connector_hdmi_frl_lts2(struct drm_connector *connector)
+ 				return DRM_HDMI_FRL_LTSL;
+ 			}
+ 
+-			drm_dbg_kms(connector->dev, "FRL LTS:2 set rate=%ux%u\n",
+-				    rate_per_lane, lanes);
++			drm_dbg_kms(connector->dev, "FRL LTS:2 set rate=%ux%u max_ffe=%u\n",
++				    rate_per_lane, lanes, max_ffe);
 +
++			if (max_ffe) {
++				ret = connector->hdmi.funcs->frl_set_ffe_level(connector, 0);
++				if (ret) {
++					drm_err(connector->dev,
++						"FRL LTS:2 set_ffe_level failed: %d\n", ret);
++					return DRM_HDMI_FRL_LTSL;
++				}
++			}
++
++			connector->hdmi.scdc_work_data.ffe_level = 0;
+ 
+ 			/*
+ 			 * Disable Read Requests and allow the sink to request
+ 			 * re-training.
+ 			 */
+-			if (drm_scdc_set_frl(connector, rate_per_lane, lanes, 0))
++			if (drm_scdc_set_frl(connector, rate_per_lane, lanes, max_ffe))
+ 				ret = drm_scdc_writeb(connector->ddc, SCDC_CONFIG_0, 0);
+ 			else
+ 				ret = -EIO;
+@@ -1123,8 +1135,27 @@ drm_connector_hdmi_frl_lts3(struct drm_connector *connector)
+ 			}
+ 
+ 			if (drm_hdmi_frl_ltp_any(ltp, lanes, 0xe)) {
+-				drm_err(dev, "FRL LTS:3 FFE level update not expected\n");
+-				return DRM_HDMI_FRL_LTSL;
++				u8 ffe_level = hdmi->scdc_work_data.ffe_level + 1;
++
++				if (!hdmi->funcs->supported_ffe_level) {
++					drm_err(dev, "FRL LTS:3 FFE level update not expected\n");
++					return DRM_HDMI_FRL_LTSL;
++				}
++
++				if (ffe_level > hdmi->funcs->supported_ffe_level) {
++					drm_err(dev, "FRL LTS:3 FFE level limit (%u) reached\n",
++						hdmi->funcs->supported_ffe_level);
++					return DRM_HDMI_FRL_LTSL;
++				}
++
++				ret = hdmi->funcs->frl_set_ffe_level(connector, ffe_level);
++				if (ret) {
++					drm_err(dev, "FRL LTS:3 set_ffe_level failed: %d\n", ret);
++					return DRM_HDMI_FRL_LTSL;
++				}
++
++				hdmi->scdc_work_data.ffe_level = ffe_level;
++				drm_dbg_kms(dev, "FRL LTS:3 FFE level up to %u\n", ffe_level);
+ 			} else if (drm_hdmi_frl_ltp_any(ltp, lanes, 0x3) &&
+ 				   !hdmi->scdc_work_data.flt_no_timeout) {
+ 				drm_dbg_kms(dev, "FRL LTS:3 ignore Nyquist clock pattern\n");
+@@ -1162,7 +1193,7 @@ drm_connector_hdmi_frl_lts3(struct drm_connector *connector)
+ static enum drm_hdmi_frl_lts
+ drm_connector_hdmi_frl_lts4(struct drm_connector *connector)
+ {
+-	u8 try_rate_per_lane, try_lanes;
++	u8 try_rate_per_lane, try_lanes, max_ffe;
+ 	int ret;
+ 
+ 	if (!drm_scdc_calc_lower_frl(connector->hdmi.scdc_work_data.frl_rate_per_lane,
+@@ -1182,10 +1213,22 @@ drm_connector_hdmi_frl_lts4(struct drm_connector *connector)
+ 		return DRM_HDMI_FRL_LTSL;
+ 	}
+ 
++	max_ffe = connector->hdmi.funcs->supported_ffe_level;
++	if (max_ffe) {
++		ret = connector->hdmi.funcs->frl_set_ffe_level(connector, 0);
++		if (ret) {
++			drm_err(connector->dev,
++				"FRL LTS:4 set_ffe_level failed: %d\n", ret);
++			return DRM_HDMI_FRL_LTSL;
++		}
++	}
++
++	connector->hdmi.scdc_work_data.ffe_level = 0;
++
+ 	connector->hdmi.scdc_work_data.frl_rate_per_lane = try_rate_per_lane;
+ 	connector->hdmi.scdc_work_data.frl_lanes = try_lanes;
+ 
+-	if (drm_scdc_set_frl(connector, try_rate_per_lane, try_lanes, 0))
++	if (drm_scdc_set_frl(connector, try_rate_per_lane, try_lanes, max_ffe))
+ 		ret = drm_scdc_writeb(connector->ddc, SCDC_UPDATE_0, SCDC_FLT_UPDATE);
+ 	else
+ 		ret = -EIO;
+diff --git a/include/drm/drm_connector.h b/include/drm/drm_connector.h
+index 1b0df6b3a8b0..f25ef654ce18 100644
+--- a/include/drm/drm_connector.h
++++ b/include/drm/drm_connector.h
+@@ -2457,6 +2457,12 @@ struct drm_connector_hdmi {
+ 		 * @scdc_work only monitors the link for re-train requests.
+ 		 */
+ 		bool flt_passed;
++
++		/**
++		 * @ffe_level: Current TxFFE level, reset to 0 when training
++		 * starts at a given FRL rate.
++		 */
++		u8 ffe_level;
+ 	} scdc_work_data;
+ 
  	/**
- 	 * @hdmi_clear_avi_infoframe:
- 	 *
 
 -- 
 2.56.0
