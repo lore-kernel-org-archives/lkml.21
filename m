@@ -1,94 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798048755;
-	b=TXL8nGV32Tp94ETpUoBSiZdSz/MvRQ38jkBcK4/vvECzI3axQU6Jpg+xxLmw/W5vf1Sl
-	 DeqiXOfqB/lkdRiYMASxN55SqNomAakQOh48H7cYDhes44y9kZQLbKuCP3JTxc0nsLmcv
-	 eNbSCYZVG+NBok0NhM5F7n6cRLfSU9bi+J7fFoQsqU1eWwHGIunAJZizeSDEzwdVJoWuP
-	 32DdXB2DnKDzWBw8podaz0SsNMbANEVQuLz2nTc/OSryqP1H5nWxNkRO+R/xsNvlabDIO
-	 hfoFh4kjdTSyCjgf3xXULQNBFoeQu9h+iVuUeXLY5xSaj6EqOsHs4biIjm8AaAPIv/A==
+	t=1798048760;
+	b=kM2fWOPi3StwLOcPxqKgMqLxcNNlCJTz3DKIp6JRPByZDnKyDOvTcp9Riiw5oUB7jmFz
+	 oa4C3UvOTn26/qN9mvJpb5UJ+/Jz3u7DWTZBgd/CymmahzTvpvSDXYb5sRCPCseBGleRS
+	 WzDQ2Ex6Cp3ky2vEqlYFS+ZDeM7MQMTgiTK2ttZf8yw68RVP+McahIWvNCaOFHCFRJzBg
+	 mXVdEhEydu3HFD5YQC3qw9eGam7MBTYQA9sv/63sq1h6zEoAGc8H/Pta0IObYeRZI4TLF
+	 bKKbWCsoXLdRp1UqdkcepQylsPNAIcT+vyD7pvtEzqsZCi4lEf5tHUVH9p5592p0OVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798048755;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798048760;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vJpaq4/7txfmEfaJeH9QXLspesLMamEEmah5LlVbswA=;
-	b=ZxST/UFvQfV1FqnA/T+nNCS4r2UneD/xtnFqQRd14Ji5ux3hDOAQAecLTTmDERFo01oq
-	 JUk9f52hZiuTRULqrmVtUt54K2rGfcG4lRb2pw1OnmKpsGtOTtqOT8nPsIVoeR3l7g/M6
-	 YnkhRBoxI/F4thJc9TZHBtv6Tbn306MreZlz/3Ag5rCWTKQJKG8/7jd+ODhVBRVjm/ZjP
-	 czFX6ec7ph4m2ZNe983lN3BWD4nwsA3ux3AvkMp96/7/Zi3nEGhYZydMqg8+v3jy/rtfV
-	 L3TmOZoskLuNZie9zsIJT3q6vmiJWt2EGcFTwTjyRjQuWbK+U4cxI6Ftl8YC+n1zoNQ==
+	bh=DcxHyNFVEG900/S/svhh91+6uKInTKJdW5Is0XIWv4M=;
+	b=Yczf+Be4ZRoyfhxMAun7YS/2fvdh8KEJQDeWn18HQLJMv6TFVKZvuuGpWlwVOLtV0W5z
+	 lAe5UoTWoxnJqtazvn5tKdMBd46EggqfF9L3gvNaR1cbR+dMa60eh4Q1oMEYTFn/WPmpo
+	 9GyBf4H2Ns7toO/W4db2NZgNFysQEcF+QnXxI8S7YjVJn95GC+eIV74z2yEn6YA5j5VtF
+	 GD+332f0hDHSOcvXyLLNK1FqwXBZiyXqXBnkvIYJQGmpd96AHLicjnhUkGKwfeJ+KutXX
+	 2zGqWMGQDJVnc8MaR5igIDB3QfFTqbA7ya+bRlf+mx9RP6qHVYvbtOE780grywFnFHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Szsab668;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="QT16+RS/";
+	arc=none smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DE65606A337
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:59:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DE65606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA75E606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:59:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA75E606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Szsab668
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38abd922fc3so3321951eec.0
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 09:59:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QT16+RS/
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b6202bd026so666481c88.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 09:59:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798048754; x=1798653554; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798048759; x=1798653559; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vJpaq4/7txfmEfaJeH9QXLspesLMamEEmah5LlVbswA=;
-        b=Szsab668WECbiUi0G4qA4AlK5rKkrQshSsUODZGn91uFJr62S/H/NYE4zd4/VG/sK8
-         WOQuxgzklzXjVMiqjiQ1IZzzrlKDluLEqQrirpX/1O45JkH61f6Y4rdc5fX5QKHlpMTu
-         GmBQISdXUUiSLiWWwGaZ+tKNNpsIRFzpVzPQnYWsUw82suOPbqEVujytiGKjR3lZOX0p
-         WEMF1kjJ2onlnI+AymPdbwSkzzPESwMf8isM6z46UHQ/6PZeF9RJNS2j+EbnWGmEnrvj
-         hBetEj0xelKHNebx3DHOY7u/PvZsHZoRwlFnxKAnkhkbGeSnPzwycf4+veHhV+gxA2xA
-         lCpA==
+        bh=DcxHyNFVEG900/S/svhh91+6uKInTKJdW5Is0XIWv4M=;
+        b=QT16+RS/GhmCugHCEBQPe4vyY8WJ/FaJO/qgOK5eI+P/ei9iPXTX7GECkQtKJexZmS
+         DQ2n4AKsaGONb7DaT+tCYM9MhfOuhL5kda54Jbol8LZpI3+SX6rv8bqctiku9tQXvX4j
+         SBXVI2+fw2QuOrhhSkW9h9HmznXMMIJ8HSLibhe++CaByPgH4PB/nfjXdflYJbwFqsk9
+         nBa/MNuEXwgZ0fcyGExECRqQky6PpvbjCPGtsv7ELHP1kIthegF+NqxYwXRAZBiS/uuo
+         kApXwUZvB16VJ483ybR1TY50GSbu8kGaWJ54mFQvdjyXuGQQgK0cjVIufn5R4sGnZmJy
+         QR/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798048754; x=1798653554;
+        d=1e100.net; s=20260707; t=1798048759; x=1798653559;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vJpaq4/7txfmEfaJeH9QXLspesLMamEEmah5LlVbswA=;
-        b=H57LAWnB/8kT1Nzsk1oNNxyisg8PX7tBzm8HA6JVaAoDZg8M+58UUGUPZ2VZCncieX
-         PxUCcs1K0Co9rQZUV4nuLQiks7Dm0u/1UyMQAWNKZEAkc8Y2kWt1YuDd2lTwzgU+VheS
-         aTPHg0OMVZ6nehpd4aKqucL0QmUX95QKn87QtzIlQEaLTqj7nmxb6PLGk7z8RYODVVAY
-         uhHdvMA+9g1MPeRRVJfw+3VuJZp1QWgOAGgLq7162d6H83Z36APlxyScFXe9RudClCiB
-         bWsSCTHKelHT7Pmx9u9qgsg2vwjSllQhhhColNCD9YyBLHP4RjzuFz08qdQar0UUGW+X
-         PuXA==
-X-Forwarded-Encrypted: i=1; AL+hErFgG3Jf9det9Ve5mugaZ8BCUiEVDK1IgpnmFcXKffiELJDC25lrjICUbtamFGCqESrALeGOcNCR27QJT3E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFmg84zA4QAJ6Ed6i3/6pdPtPJ+jKnkcbZun01QAK48i9Wdz2c0
-	piwrE3i1DegroiP4N4dj3UZBeJz/U+aWlNGMCFaebdGO9UQs6TLUoFfq
-X-Gm-Gg: AZFdTZdJEn8+xSalkjJ93NAjHTBwxuyKFORJr2YE9yzyX0aPhhyJzd5KnnLApoz0ZKu
-	MsrO18AQc5Bz0V9eQycwDtBHewF7NwwDJHMbMD5BS1eiwI2adF0HA+PNboKRNUmIyZQv7J+udvG
-	f3twP+71SvaMIe1nbVA0iRznvfgfXXAbFRNa5Y8HW0VQjZODyuuneBR4mqiCvCLPEOoij4b4T2H
-	e9Oswkn9+CsDcwKFS6ap7DHuZ6y6Hly1GtFJzAQqnP+q9LHTU8I/d1zCNsH+rnf+TeS0bvUj8Jy
-	8tTiTLXiqc5R+XTPOT+xTHbFwJInerp+ES0E/so3r4hZElKLjCETOarx+9a+JU2ntbLQz+bDV27
-	bB5R2XMA4/gQj4cl4ILbmaQ9g752WXef+7heAYW8xJtuyieJd3VG2fRThDbapfm/DzkWdX7VMyD
-	7upw11bhGP9h09yEko8BDYCqGKASam9bEWC4ymQwXJNtUthE2Z7MnbzPeO7KEMqcEr6IpbRg2HZ
-	pC/+CkibT7mvoEeJQ/h172NqUiu1cxUqOKjutlFEupjgvSOlMM67z49m70fOU82/f+zggg19iDv
-	oRJBHUN9nFuru4YXvB+8r4MgKdmK5kLL1H+Kjnr857I4wl62SdukKF4qcsEcXTMQPlRur1mU3JL
-	7K27HtShE5wxD41M=
-X-Received: by 2002:a05:7300:4349:b0:38a:c775:11b8 with SMTP id 5a478bee46e88-38b278484cbmr8533065eec.7.1798048754268;
-        Wed, 23 Dec 2026 09:59:14 -0800 (PST)
+        bh=DcxHyNFVEG900/S/svhh91+6uKInTKJdW5Is0XIWv4M=;
+        b=YjM16f/D6iug9HjhqWn5tYRH2RIJqGERNoikLcXfFnMHbnWmWloYxlIOLQyrA82iR0
+         6NS/n34YAAfu7Xmtbl0cXCnnjQiV7WxCCig4A07nlDI7Oly/nWFNH+kAPCcOz7/Cqtpz
+         9xf1MBmkU+43EpXIOMlEOYF8AI3AiW+W/mJpkcNPBjQ0VfGKNLs1i418lDG+qF68O1du
+         diDT17Iy5LvdrOhh5sez5muwChyZgU8ekI+idHptHUFckOTomqis83NHy3gGX9MSzZQu
+         DL1Eg/2Ux3k8g2ypFQ86qGYkXZUTsMVdLbIl3uHSmcakoHOSRwiE+6rvxpeG5z7h10xW
+         gRwQ==
+X-Forwarded-Encrypted: i=1; AL+hErFrZZgoTX6FRKKoAIkLdt33Meeeb1izS8BW/uNjJxTdis4npOzlrmXDkuGNMyy24KUJmEj1yHP2r+HLtvk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEKd29XBSd1+Dacrm2jfk1SrGWiygMyVvszyxp80Qp576lSfHoO
+	TmioGy0tBThLGvHeMjHMb7UsuJHOSt0FDKd6P8bNAxDgCUf5XP0hGTSRU22LJbx23QPObnsa
+X-Gm-Gg: AZFdTZdPMGeyT5vIhZpjvazal1qpn5FptS8iS5MVxv0B9A0sMu0vW8zewShJXTF+jZM
+	NoLHO//4Qre/r+Azr1pZKMUqZckZRkWkJ9E1CEBR0QyY6B7LW4qzNTtQCBd9GqzOQ4qiYOJBeDm
+	imOProkavuNPICjkH9LnpsubgZgyVod87O6+er7UT6qIkJFhCPz3Tw6upJnyVBUleoHuNQeHkgO
+	4bo2zCLOBLokcQILO1M9yxgzzhoTcGwB3xsCYIoY8DmR0Endf7wa9tebbf/FOiQN7hatTozO+Ka
+	mawETf5SF5XWzdScLZ4kN1AnJN9lYkTdDMWSR5ftto2/w7ISSpoDA+V35VBN7EBe4COrBt3qwHc
+	jX3czXkQjvLKhGnRgcCsSee5ArNxDfa4h9woHh3KFnMM3PNUTueBTVfg0o29X/YnHc1uiDSvmbt
+	hDJv4zMStRL+SOBPybgr2SptgHJXgMPHF2VIXYoVW/91bTMKdQOTy82DE5Z/dY9mFOOeg9FV9pc
+	UPGLxQllAKgLqotVvR8ZJNGamY1M4Vk+S7+WMK0MmOKa4f3oCuWrYf6MoNcRRTfBvrAePGl+W04
+	HA0hsXVopElTtLdvnnebyqO9A2U8seM4U19MxtM4hwIGkxthRveFz1n4o+Rr/yxvAHAG9toD84/
+	kYtHn8k4lFP18/CM=
+X-Received: by 2002:a05:701b:450f:20b0:1b7:721e:ec17 with SMTP id a92af1059eb24-1c8b5f023c6mr7230653c88.7.1798048758840;
+        Wed, 23 Dec 2026 09:59:18 -0800 (PST)
 Received: from localhost.localdomain ([128.14.31.132])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3652besm45791550eec.19.2026.12.23.09.59.12
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm41784609c88.12.2026.12.23.09.59.17
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 23 Dec 2026 09:59:14 -0800 (PST)
+        Wed, 23 Dec 2026 09:59:18 -0800 (PST)
 From: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
 X-Google-Original-From: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
-To: Paulo Alcantara <pc@manguebit.org>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org,
-	linux-fsdevel@vger.kernel.org,
+To: Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S . Miller" <davem@davemloft.net>,
+	linux-crypto@vger.kernel.org
+Cc: Eric Biggers <ebiggers@kernel.org>,
+	"Jason A . Donenfeld" <Jason@zx2c4.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] cifs: reject large encrypted READ response for sync mids
-Date: Thu, 24 Dec 2026 01:59:10 +0800
-Message-ID: <20261223175910.94103-1-zhuruofan.zrf@alibaba-inc.com>
+Subject: [PATCH v2] crypto: aes-xts: honor continuation requests in xts-aes-lib
+Date: Thu, 24 Dec 2026 01:59:14 +0800
+Message-ID: <20261223175914.94137-1-zhuruofan.zrf@alibaba-inc.com>
 X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -101,47 +102,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-receive_encrypted_read() assumes a large (> CIFSMaxBufSize) encrypted
-READ response belongs to an async netfs read and passes mid->callback_data
-to handle_read_data() as a struct cifs_io_subrequest.  For synchronous
-READs such as the related READ in smb2_query_mf_symlink(), callback_data
-is the waiting task_struct, so a malicious server can make
-handle_read_data() write I/O vector fields into task_struct and corrupt
-scheduler state.
+The AF_ALG skcipher interface marks continuation requests with
+CRYPTO_SKCIPHER_REQ_CONT.  The library xts(aes) implementation always
+passes cont=false to aes_xts_encrypt() and aes_xts_decrypt(), so a
+partial AF_ALG recvmsg() that resumes with the next tweak stored in
+req->iv encrypts that tweak again and returns wrong ciphertext for all
+blocks after the first chunk.
 
-Only route the response to handle_read_data() when the mid has an async
-receive callback.  For a synchronous READ mid, complete it as malformed
-and return an error to the waiter.  Keep other commands such as echo and
-write on the existing handle_read_data() path, which rejects them
-without invoking their callbacks with a NULL resp_buf.
-
-Fixes: c42a6abe3012 ("CIFS: Add capability to decrypt big read responses")
+Honor CRYPTO_SKCIPHER_REQ_CONT in both the linear and nonlinear
+AES-XTS paths so incremental requests continue from the saved tweak.
 
 Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
 ---
- fs/smb/client/smb2ops.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ crypto/aes.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
-index 54f6d54..5f51fb0 100644
---- a/fs/smb/client/smb2ops.c
-+++ b/fs/smb/client/smb2ops.c
-@@ -5522,6 +5522,15 @@ receive_encrypted_read(struct TCP_Server_Info *server, struct mid_q_entry **mid,
- 		cifs_dbg(FYI, "mid not found\n");
- 		smb2_add_credits_from_hdr(buf, server);
- 		rc = -1;
-+	} else if (!(*mid)->receive &&
-+		   ((struct smb2_hdr *)buf)->Command == SMB2_READ) {
-+		cifs_server_dbg(VFS,
-+			"Unexpected large encrypted read for sync mid %llu\n",
-+			(*mid)->mid);
-+		smb2_add_credits_from_hdr(buf, server);
-+		dequeue_mid(server, *mid, true);
-+		rc = 0;
-+		goto free_pages;
- 	} else {
- 		cifs_dbg(FYI, "mid found\n");
- 		(*mid)->decrypted = true;
+diff --git a/crypto/aes.c b/crypto/aes.c
+index 367bd4f..167c842 100644
+--- a/crypto/aes.c
++++ b/crypto/aes.c
+@@ -564,7 +564,7 @@ static noinline int crypto_aes_xts_crypt_nonlinear(struct skcipher_request *req,
+ 	u8 tmp[2 * AES_BLOCK_SIZE] __aligned(__alignof__(long));
+ 	unsigned int main_len = req->cryptlen;
+ 	unsigned int tail_len = main_len % AES_BLOCK_SIZE;
+-	bool cont = false;
++	bool cont = !!(req->base.flags & CRYPTO_SKCIPHER_REQ_CONT);
+ 
+ 	if (unlikely(tail_len)) {
+ 		/*
+@@ -592,13 +592,14 @@ static __maybe_unused int crypto_aes_xts_encrypt(struct skcipher_request *req)
+ {
+ 	const struct aes_xts_key *key =
+ 		crypto_skcipher_ctx(crypto_skcipher_reqtfm(req));
++	bool cont = !!(req->base.flags & CRYPTO_SKCIPHER_REQ_CONT);
+ 
+ 	if (unlikely(req->cryptlen < AES_BLOCK_SIZE))
+ 		return -EINVAL;
+ 	if (likely(skcipher_request_is_linear_lowmem(req))) {
+ 		/* Fast path */
+ 		aes_xts_encrypt(sg_virt(req->dst), sg_virt(req->src),
+-				req->cryptlen, req->iv, key, /* cont= */ false);
++				req->cryptlen, req->iv, key, cont);
+ 		sg_flush_dcache(req->dst, 0, req->cryptlen);
+ 		return 0;
+ 	}
+@@ -609,13 +610,14 @@ static __maybe_unused int crypto_aes_xts_decrypt(struct skcipher_request *req)
+ {
+ 	const struct aes_xts_key *key =
+ 		crypto_skcipher_ctx(crypto_skcipher_reqtfm(req));
++	bool cont = !!(req->base.flags & CRYPTO_SKCIPHER_REQ_CONT);
+ 
+ 	if (unlikely(req->cryptlen < AES_BLOCK_SIZE))
+ 		return -EINVAL;
+ 	if (likely(skcipher_request_is_linear_lowmem(req))) {
+ 		/* Fast path */
+ 		aes_xts_decrypt(sg_virt(req->dst), sg_virt(req->src),
+-				req->cryptlen, req->iv, key, /* cont= */ false);
++				req->cryptlen, req->iv, key, cont);
+ 		sg_flush_dcache(req->dst, 0, req->cryptlen);
+ 		return 0;
+ 	}
 -- 
 2.50.1 (Apple Git-155)
 
