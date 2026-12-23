@@ -1,67 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798046984;
-	b=MiZhRuBZxvPXy3uvSqIkzcZkcJTu4hgj50NSD9q5v8r69DzwXB1H+48qISvj149SkVfi
-	 m091aJripO3bHGRMPbUrMXksebfjDl7NmaglQVT7AN8HFDEMEbGgJhLEdvOcjoW9ALkm2
-	 65Gy7McmPyUoRqlqbCWp7EvhjAkGzVn+kfh3hrwc6lj5mr4zL9MJvE0zKFtrItfweVDmM
-	 UY5jndYlze7IprprqMNz3QjEIZ3eUkPZlby3aLPkA/8Lb3U9wdqKBNvmlmoc7cPjn7Nfa
-	 Q/pa7S5/Bicqa3sqNxuYrB2DnoRhzC/PjO6lNYAM3Kz8Vtwtogi67MTq4Nbb3jWP4Lg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798046984;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=r+/8b0sDlusNF2hj8R4RixQHVtiBx3gnC9qDqaju9Y4=;
-	b=gWxLRn40sOvdS1NOHosA1MjKoOT2RFyA6O6fwJQCkW9u67yg2Rlw0+kPg54+3yTN7G+Z
-	 IrhSCACZdzWX2+PwPR5DBFOT/tiuB+26xjFELkNSVUplE6yR67kDN59MlTyOOwy8f1orG
-	 SxyttdZyZV4UgD/zs7eCWmWYQjr1DUlA6uBkKyz//3nW3JJn6VfrIMQQ9twgd8DhVA48k
-	 y/pEzQmglv6PKlt7lhFzC/SHjc8kWxBNkVMCgXuiWNciTF81QrWpbF/CY/y6Brm2NBmmE
-	 LRBVFNzK5hibHooR5ioDmpmh8/YXqxO2zjCTB1TwCTJmLHxTV9gGiMVYFIN43fA50Sg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=laveeshbansal.com;
-	spf=pass smtp.mailfrom=laveeshbansal.com;
-	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b="E/yps9Yf";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798047123;
+	b=G89mhzVDqSPhpSqhJruI/0tTbwGvm0bbq+V8KolsBal6Tjz+fXnAFNJ1dfWsaFyKdQsx
+	 mGqtvrr/iMKlkghpBp3Hlw3qbOMIZHIzHhrrzXFWQup/dUK+2MVkbhP1vavN2UDXcYX95
+	 pazFkARH3tXned9rq9kncMPKRhP0Pz0Xa0vLgfHAW7squsOGJ3k/mu/J2cg0015+W/Xqn
+	 F0Nq2xjqDlJ+GvAFrcdlDS/hnZYGSkpwi4iZF/rwuPIc73onpd22V6ugDKDWte3111khA
+	 1h88Liv7ePrShkCy05hgVfpXDPw/t7WMJeIo0ulHu1yW6b5U4W+B/e22rZN0EiLvJPg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798047123;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Y2lgfO9oHcZ8vt9w+kpzIw9cDQBzaJbpBwo3yxHZfl8=;
+	b=wqJPnqWKtpbUwZ/miQ911UKx+IvcDyFee8WNyEOHJR2MyI/mGo2OoCXAkVavMja5IzcD
+	 B2SU8PDVf/MPi9WX2ud8a/EnlzCN0mDO7BGuGpgyxwxiYPp+H4POxgF7DhbQ2gukZn87g
+	 Q75hYOgFzkvhQqhZrZZeQs9hRWGzye3s2lNBtLlMA5RKQTQMb8D0OLuZb9ZFhIeeW4vqY
+	 OOESfD5bVYk/xySnefV+vqAdI4Lm9WldiOuh/0MH/Ecy4SjeUosorIvlGlOw75Pwt2T1y
+	 R5pao3QAVwjzD5rFLFCCOGXcaIq9ipoz4FAWGpore/OUa728Ba8CSSg9UVTF2Odil5Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jLgr63AA;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1035606A681;
-	Wed, 23 Dec 2026 17:29:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1035606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D741B606A33A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:32:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D741B606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=E/yps9Yf
-ARC-Seal: i=1; a=rsa-sha256; t=1798046936; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=DHpGWRPzJVP6YLEtCpqn74x8DtBuGchs96rCXnjDnZQbsrAeVfIiri9il1IL4yYfcwRrG5BaFX0Z9tWgghLQhrLze9H6xEsjmWxGb1VQf7B1NV3Bv2v9AdpCazcXfWwPgbGEG7HBfPHEVg2F4L88dUYpBVGfIIEfpn5iNFbplAk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798046936; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=r+/8b0sDlusNF2hj8R4RixQHVtiBx3gnC9qDqaju9Y4=; 
-	b=al0LZtCWyvQVriIh0lLCCMXpCqSufGd4X3FyxBSMZWaS+auKeISnmd2u4muRC5cxzh/CsXqdjaiV/goN3u2OC+3cuSLZk2dqbJQYBrFyzgAOkPux1CiIkMOp8fn9PXXk+NW2Q7eDDft6ypQLb7J4U/6ZGBaHd9f5/ibczhMZGvk=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=laveeshbansal.com;
-	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
-	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
-DKIM-Signature: a=rsa-sha256; b=E/yps9YfiKDvwIZYHJFGQyft0Coilb3bPFR/dqIOyN/Db/3j/OMyhfmt18GX2Y46WNSCSnPEGg1m4Lz6lafmGklcqPJjQPnflYlm2yvkldug1AybF2Q+bAd962ftKWsigC9YDUCt6sC/1MR59QEilklbA5pHf2SeotrFgfo51sM=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=r+/8b0sDlusNF2hj8R4RixQHVtiBx3gnC9qDqaju9Y4=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798046927997999.6267752614445;
-	Wed, 23 Dec 2026 09:28:47 -0800 (PST)
-From: Laveesh Bansal <laveeshb@laveeshbansal.com>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	linux-crypto@vger.kernel.org
-Cc: Eric Biggers <ebiggers@kernel.org>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Milan Broz <gmazyland@gmail.com>,
-	dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 5/5] crypto: Kconfig - Remove CRYPTO_USER_API_ENABLE_OBSOLETE
-Date: Wed, 23 Dec 2026 09:28:38 -0800
-Message-ID: <a0c11912836f924bd8b47d885f52c8e74af29ce7.1798010647.git.laveeshb@laveeshbansal.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <cover.1798010647.git.laveeshb@laveeshbansal.com>
-References: <cover.1798010647.git.laveeshb@laveeshbansal.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jLgr63AA
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1a2761c69fbso3667699c88.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 09:32:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798047122; x=1798651922; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Y2lgfO9oHcZ8vt9w+kpzIw9cDQBzaJbpBwo3yxHZfl8=;
+        b=jLgr63AA30980Vi6bdpHpUZZlkv26MJc9MPGMLdnGr+Z3rM5dNF63Adwpzxzhetij8
+         uGL19r365T4/qf5qVpdXnwowZBalcnZuD3bvTVzZSl4/TR1DB5yl1Ipt46pJXE1A70CQ
+         DEl5RMQ6/Fv/rC2/h3Kl4gHQjDxzZ2Ds0Gqs37qorxaG/gn0GNz1x0D0qRu92EPw6Nho
+         1sLKQ+kkYdWZf1SEFMqqRBFQWkL30v3ohAXlNsOtUTqFOUCLyX1VJ+z563NsnMU9HdWw
+         BkHpXCir81UDPsFVBHsFU6YI6wGLXur8sgPnU6V8r7Pi0P0NC9U5xzH8AkdIBU0eIvhE
+         VSBQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798047122; x=1798651922;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Y2lgfO9oHcZ8vt9w+kpzIw9cDQBzaJbpBwo3yxHZfl8=;
+        b=Vrm9pEBkljzbcHxBq+FtRkH8l86RLyWKFE/jGyO3TxMC23L+xa3kECBiOy9kto/XhJ
+         vWCrKqy5jRMFBRjBLojQASZYP88gopXBhv+7DpL0LqE58MCe3UB3yJIY1iiSRGaOy3Qs
+         7JgM8/akXvR0jD5/95c0i0kPHC1O8Db58GPZQZJm0nJqrVJ3OTNJ/aOLQYcTSMgljcQ3
+         /4ZJX4muh2uTpRE8fyBUsXTGeRrfA17jv+mHjB2Rb42/zoc24iNAOYijymmWp3gb2CY3
+         bMyi2PXm+HnZEQWa4pBvTqiOlRfJECW8Kcyj5p3xCqo3dzFB2FdkKlKArbrG+oh+GdUS
+         e6iw==
+X-Forwarded-Encrypted: i=1; AL+hErEbFTF7gaLnG+C9ddK40spgK39td1+s7KU9mgADGTjjK/Q2Wd34yBVKoqhsx0Cjc4Z0HTG6vy6P3M89td8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGwNF4aCFW5a3nJTbgO+EQ33Xuj5mJo7a8oNuNj5E96ZJKm6K6D
+	CLxHXPhes+Usxkg+T+YOaN+HGBTLQ/d5RQdNK2FcBWYhEaQ++awbKzkR
+X-Gm-Gg: AZFdTZfW1wXcS4TNMWFfLeuTo++t5Etp846drmmhc2yEZaFhRgUdcUGNys3WHtWXRx+
+	8nEeZfIuyd5PvuP1mVkVKUgC0MmmLQZZoLWZRuZut/nYdsWvPFmKOeufWQGTz6O7Jv+sHCuYk52
+	DCZn7h/ytuRo0QvzYOCD+VEnS+b5FwQQlE3lwpIej5vhqD+WS2zhPE5WbCDu+Ov0HnH6ipODA88
+	E96HBnDu1f+8DVE1cJ5KjeW1Df0URqGiIuyhIt1m+tUI2rMKcwDCWMfC0AvQ2KoOhdh2lziHF1y
+	Ik7DCJXhfXF3Iaopgi+nTKtqn+z+cy3HCl/cPBEqvF5okBantZODRdEDL3D3eJ7+PvpKRPG2IHH
+	2y6nyjzMPR1/l4NlOmwV9Q5Dd+frxcRiyuS5M0ot58l8Vwm5m87sdddc085FzpVQHirAjITrGNJ
+	zW1qxuaL6glSAIL16+YQihnKuZFuGbYVnjIZYSDLB/4qYWozQrzhvkt8vDawbc1PzEzlI1xJlpu
+	ZBHzWLN6eAsUWWcW6av8dmfMQAeM8Ykm3taFHRYeH7TKiYtczpaT1jDzIsiN6Yct7GQpzfISQdh
+	LMV1oxKgVRGA6oAT3/SQNAKt39YbqNuZYqSGOud/zk2kB6Z87qgso5vSDCu0O/VYb+0tSsbmAn0
+	Cqhkx9agq3tkwp85MY0du009Rf0xDgsO2tf7YgJ1L
+X-Received: by 2002:a05:701a:6958:20b0:1c3:b66d:e147 with SMTP id a92af1059eb24-1c9b7db1eb8mr5814457c88.23.1798047121876;
+        Wed, 23 Dec 2026 09:32:01 -0800 (PST)
+Received: from theseus.tailc17344.ts.net ([2803:9800:98cd:8e7c:c46:a473:cdc:7e2b])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm47621922c88.8.2026.12.23.09.31.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 09:32:01 -0800 (PST)
+From: Franco Biasin <franconbiasin@gmail.com>
+X-Google-Original-From: Franco Biasin <franconbiasin+kernel@gmail.com>
+To: Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: linux-media@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Franco Biasin <franconbiasin+kernel@gmail.com>
+Subject: [PATCH 0/2] media: i2c: Add OmniVision OV12A10 sensor driver
+Date: Wed, 23 Dec 2026 14:31:37 -0300
+Message-ID: <20261223173139.3673586-1-franconbiasin+kernel@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,36 +103,54 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
 
-Nothing depends on CRYPTO_USER_API_ENABLE_OBSOLETE any more. Remove it.
+Hi! this is my first contribution attempt. I'm trying to add support
+for the rear camera of a Mi A2 Lite running postmarketOS. The bulk of
+the work was done by Claude Opus 5.5. I read all the code and ran as
+many checks as I could.
 
-Suggested-by: Eric Biggers <ebiggers@kernel.org>
-Signed-off-by: Laveesh Bansal <laveeshb@laveeshbansal.com>
----
- crypto/Kconfig | 9 ---------
- 1 file changed, 9 deletions(-)
+These patches add a devicetree binding and a V4L2 driver for the
+OmniVision OV12A10, a 12 megapixel 1/2.8" image sensor with a 4-lane
+MIPI CSI-2 interface. It is the rear camera of the Xiaomi Mi A2 Lite
+(daisy, MSM8953).
 
-diff --git a/crypto/Kconfig b/crypto/Kconfig
-index 9874c503f2539..699e643554719 100644
---- a/crypto/Kconfig
-+++ b/crypto/Kconfig
-@@ -1250,15 +1250,6 @@ config CRYPTO_USER_API_AEAD
- 
- 	  See also Documentation/crypto/userspace-if.rst
- 
--config CRYPTO_USER_API_ENABLE_OBSOLETE
--	bool "Obsolete cryptographic algorithms"
--	depends on CRYPTO_USER_API
--	default y
--	help
--	  Allow obsolete cryptographic algorithms to be selected that have
--	  already been phased out from internal use by the kernel, and are
--	  only useful for userspace clients that still rely on them.
--
- endmenu
- 
- if !KMSAN # avoid false positives from assembly
+The driver supports 4096x3072 and 2x2 binned 2048x1536, both at 30 fps
+in SBGGR10, with exposure, analogue gain and vertical blanking controls.
+
+Testing: on a Mi A2 Lite with qcom-camss and libcamera's simple
+pipeline handler, on a v7.1-based kernel. The sensor probes on cold
+boot, both modes stream at 30 fps, 20 consecutive capture sessions power
+the sensor up and down with balanced regulator use counts, and switching
+between it and the front ov5675 (which shares AVDD) works. On media/next
+the series is build-tested only (W=1, clang), and the binding passes
+dt_binding_check.
+
+The board devicetree for the Mi A2 Lite is not part of this series: it
+needs the MSM8953 CAMSS node, which is not upstream yet. I will send it
+to linux-arm-msm once that lands.
+
+Claude (Anthropic) was used to review the driver against media/next,
+port it to the current pad op signatures, remove duplicated register
+writes, make the supply power-up order explicit, check the frame timing
+against OmniVision's reference driver in Xiaomi's open-source Redmi 6
+kernel, run the tests above on the phone, and draft the changelogs. I
+have reviewed all of these changes.
+
+Franco Biasin (2):
+  dt-bindings: media: i2c: Add OmniVision OV12A10
+  media: i2c: Add OmniVision OV12A10 image sensor driver
+
+ .../bindings/media/i2c/ovti,ov12a10.yaml      | 109 ++++
+ MAINTAINERS                                   |   8 +
+ drivers/media/i2c/Kconfig                     |  10 +
+ drivers/media/i2c/Makefile                    |   1 +
+ drivers/media/i2c/ov12a10.c                   | 612 ++++++++++++++++++
+ 5 files changed, 740 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/media/i2c/ovti,ov12a10.yaml
+ create mode 100644 drivers/media/i2c/ov12a10.c
+
+
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
 -- 
-2.43.0
+2.56.1
 
