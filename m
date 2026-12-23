@@ -1,75 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798031196;
-	b=c8iCCy6FCnLHOAhGXvNjNf/NnVmix3XFixzbOwb8JRRARP2Atk7slcUzWhwpk1VBkcqP
-	 5iYfsODLHquw7vxixUIfuqsetzjAQmi1ebRIZqD4zXhONB3BTnbO3FqiM7w9nEVHzzqOi
-	 zGGCBcupv3aPxTyGal58rikr7UC09O4NNGa4qugjGQVCa2iugU54syU0s31EPmW/5fqu4
-	 0tqngwlaBxhMU3gKj+35YAyBKT4O4wWM6pfSJ8JaCBL8ZY1GKnkXSbznCiJdDWdHqPeIY
-	 yCL5N2gZ3ECHrOdhhgeSE4rwrCHZnVQZhdgnMVwNEDJx+VxOYvTJJObk/nkPb2lvO+w==
+	t=1798031197;
+	b=WjrxesUIi1ENVn69INrHsswjbs/BDSvt7sYMaPB5uXFJ4Vkev19Cy/RBpwQlTyfG/laD
+	 m50cJpK03JnoNvgJzwE9u5Bt7lEsnrBShvZziPzEdMqZvcGj1F+D2j2FD04Q4ALVPC7Sa
+	 9uhtTL5lIcj4e/nccAgW7XRiXh120txDgZyHAJxstk1Y7p77sAYzV8cV4JXPx7GSWqvtt
+	 f04S0HC7MYf52FNh6QlJNgS1gJxomtAiaclJTbHeE5Q4UI54fUslPQA1qLiBr6Mo3yhNl
+	 pTaKszQLG0IBzY7qDor0SgF2AupMVkh6oKEtRc4zd1wIwDWDp3HGGH55mr7yaeeXUsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798031196;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
-	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
-	bh=TH31jAh+3/yEzXMv3q5Mk3kLI6tHDxBMtM2tJv9bRIc=;
-	b=FwW2Xs3WPYIniSyaPyEA9wihC8tZNHbES2mvIeW/t5RNJK9kDlw3uCwBVQQ4AoRvCeQY
-	 uepX7+1HtHE0arqGDciU5BNXWgGHVLd0TZldEhckujq8wXHA3xxnay9NmVO6JMBqPur6j
-	 9m62KPWVEVZp3S5qGAXR/nc1SVJO1i/gMZb6N6LzaFDHhHIJIaGx0UytINjXOSKOCiG00
-	 rOMM/87xq1oGE+Of2HxW9PRCixNcJ8cJ/qewIGHQayPlDWmrVrTtbKFp8NTmAuVSQjc6y
-	 fa6MhTsn3kEaquNeSVV3P3SzZocXXULDGPTFc7zFKgEbxZUn4WblIQG9siYFIiD1ayw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798031197;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=9so9OymSLcpJ0r9ZssAuu5C1EtoVnkl2BaXwr8/OhwM=;
+	b=AR+40LWQ3BZ20ohGzh86wz1B63ZIi7kVbvsdfmixabWlo7cGoVceYaBdUQMUkoMWA+Gp
+	 vRJft9KqwC+lIZc7bIQVLyjtLexzMzOn+9PWcpDsQMPeKVy60nFEs6xXXbQmkd3UXPk9/
+	 ZfMlA5bCWefIpvYiUxKjUyAss2T1Py3Ixgyu1JnoiJLVDO8fTA1T08TLCfnrT/Iz2lev/
+	 cGItH2nL+QSDzs2dYzAQDDiXrQsaYBwmLyInygJu8h81w9gbMMCpcPboWr632MvqSrUR/
+	 dHT82ZxJYPb2p3ayCbPMoY1uyAL8HHPgrdat/bM5E5i0/MQQjyfxVhXvTRPi76gCUgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OvZEPdEp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=Cr7aoJAs;
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03AFC606A33E;
-	Wed, 23 Dec 2026 13:06:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED930606A338;
+	Wed, 23 Dec 2026 13:06:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED930606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OvZEPdEp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F5CC1F00AC4;
-	Wed, 23 Dec 2026 13:06:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798031195;
-	bh=TH31jAh+3/yEzXMv3q5Mk3kLI6tHDxBMtM2tJv9bRIc=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=OvZEPdEpLLIieCQ8kmn5XVAhF2DLPGTvWPqCR31krOBXl0xyADgVu3tjzA6ijyE09
-	 YYD1TC+/kU51upte3cQTjsxmMAPvpTv81iNgZydyijGrcvjEFyXaMakxCL7VX2Wke0
-	 D93GA/kQo2pyDAY00WVxteU6f807+eIN34IKQNsDscP8FCE8fkqNSK+At/sA6DCuv4
-	 4HbU+YmI4G/0q/LKJoi1w3VY65ZXJDoYjdCgWSzlAl3AT5CRjcRXCciH6eViJi3czP
-	 VHxdDqO03gKNg+ZkDBGgakRbI3k8caz8rek3dbd1kiHUWB3ZoN8Wl5E1BSqGsJcqiL
-	 vFkhSUYAfPN5Q==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xgM37-0000000EvIk-18oQ;
-	Wed, 23 Dec 2026 13:06:33 +0000
-Date: Wed, 23 Dec 2026 13:08:28 +0000
-Message-ID: <87wlp0m9f7.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Mayank Rungta <mrungta@google.com>
-Cc: Thomas Gleixner <tglx@kernel.org>,
-	Radu Rendec <radu@rendec.net>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-watchdog@vger.kernel.org,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Douglas Anderson <dianders@chromium.org>
-Subject: Re: [PATCH v5 1/5] irqchip/gic-v3: Make NMI EOI safe against concurrent affinity updates
-In-Reply-To: <CABz7rdDUE1GXB3BhH44VuZwSC_RGBPOC=-u75hjJYj_yMyYN2g@mail.gmail.com>
-References: <20261216182337.2106581-1-mrungta@google.com>
-	<20261216182337.2106581-2-mrungta@google.com>
-	<86zeu4tfge.wl-maz@kernel.org>
-	<CABz7rdDUE1GXB3BhH44VuZwSC_RGBPOC=-u75hjJYj_yMyYN2g@mail.gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=Cr7aoJAs
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1798031196; x=1829567196;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=a5fHbPupBmbP+1vO+PFAhdFdINOQlG5JOoF3OkYCjhs=;
+  b=Cr7aoJAsAKZ/uWVXgUaiRFR9TswQt44GWPlbWU/JV2tSCdQNqxqwJr6/
+   6FevJteWdeT3sKDPzSUm0z2Tivqj1HzYfp9SK78sx+q4SHKVWIccr6pg4
+   bVkCh4ylZ92HIDHi0xpQMJ1VA7WA2ClH3hiq9XXMPDmt2xLSJ/zXfSN5B
+   7GNrER+ksnWWNy8R63lROqbQICMQ+uLBNRN0pFwSrS+UechyBFFaOoylJ
+   juwgEfzjMbKnBaZINsJkcG9S8AhXdxJ+KcZ5KbL/UuzwKPMBVLPJP8nui
+   c8kaeGjBBeoLxydCZKrXIFWBXH6A33d+6tmDkXJja3GsIOXfuuzkW/xPX
+   w==;
+X-CSE-ConnectionGUID: LND8y4rOQJG3H18bjlaH5w==
+X-CSE-MsgGUID: b9ZNHzTESdy+E7mICloiiQ==
+X-IronPort-AV: E=Sophos;i="6.29,122,1794898800"; 
+   d="scan'208";a="235289775"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa6.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 23 Dec 2026 06:06:36 -0700
+Received: from chn-vm-ex03.mchp-main.com (10.10.85.151) by
+ chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Wed, 23 Dec 2026 06:06:35 -0700
+Received: from che-ll-i71840.microchip.com (10.10.85.11) by
+ chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server id
+ 15.1.2507.58 via Frontend Transport; Wed, 23 Dec 2026 06:06:33 -0700
+From: Balakrishnan Sambath <balakrishnan.s@microchip.com>
+To: <ehristev@kernel.org>
+CC: <linux-media@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<mchehab@kernel.org>, <conor+dt@kernel.org>, <krzk+dt@kernel.org>,
+	<robh@kernel.org>
+Subject: [PATCH v2 13/14] media: microchip-isc: skip histogram restart on AWB writes
+Date: Wed, 23 Dec 2026 18:35:54 +0530
+Message-ID: <20261223130555.697160-12-balakrishnan.s@microchip.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261223130555.697160-1-balakrishnan.s@microchip.com>
+References: <20261223130545.696994-1-balakrishnan.s@microchip.com>
+ <20261223130555.697160-1-balakrishnan.s@microchip.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,54 +81,35 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=UTF-8
+MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: mrungta@google.com, tglx@kernel.org, radu@rendec.net, wim@linux-watchdog.org, linux@roeck-us.net, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-watchdog@vger.kernel.org, konrad.dybcio@oss.qualcomm.com, dianders@chromium.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+Content-Type: text/plain
 
-On Mon, 21 Dec 2026 20:58:40 +0000,
-Mayank Rungta <mrungta@google.com> wrote:
->=20
-> On Thu, Dec 17, 2026 at 1:38=E2=80=AFAM Marc Zyngier <maz@kernel.org> wro=
-te:
-> > [...]
-> > > @@ -688,10 +692,12 @@ static void gic_eoi_irq(struct irq_data *d)
-> > >  static void gic_eoimode1_eoi_irq(struct irq_data *d)
-> > >  {
-> > >       /*
-> > > -      * No need to deactivate an LPI, or an interrupt that
-> > > -      * is getting forwarded to a vcpu.
-> > > +      * No need to deactivate an LPI, or an interrupt that is getting
-> > > +      * forwarded to a vcpu. Use data_race() because handle_fasteoi_=
-nmi()
-> > > +      * runs EOI without desc->lock while sibling state bits may upd=
-ate
-> > > +      * concurrently (e.g. during affinity migration).
-> > >        */
-> > > -     if (irqd_to_hwirq(d) >=3D 8192 || irqd_is_forwarded_to_vcpu(d))
-> > > +     if (irqd_to_hwirq(d) >=3D 8192 || data_race(irqd_is_forwarded_t=
-o_vcpu(d)))
-> > >               return;
-> >
-> > As I said above, I don't think this belongs here. Either the helpers
-> > are always safe and the annotation belongs to the helper, or this
-> > isn't safe at all.
-> >
->=20
-> Understood. I will drop the data_race() annotations from irq-gic-v3.c
-> and leave gic_eoimode1_eoi_irq() untouched. I'll defer to Thomas on
-> whether the helper in include/linux/irq.h should be annotated.
+isc_s_awb_ctrl() re-arms the histogram on every AWB control write while
+streaming. isc_set_histogram() resets hist_id to the GR channel, so the
+channel rotation starts over. Skip the re-arm when hist_stat is
+HIST_ENABLED.
 
-More importantly, is accessing any of the irqd bits safe when no lock
-is taken? This is the question you need to ask yourself. My take is
-that it isn't, but you should be able to solve the problem in a
-different way: should an NMI be forwarded to a vcpu? Probably not.
+Signed-off-by: Balakrishnan Sambath <balakrishnan.s@microchip.com>
+---
+ drivers/media/platform/microchip/microchip-isc-base.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-	M.
-
-
+diff --git a/drivers/media/platform/microchip/microchip-isc-base.c b/driver=
+s/media/platform/microchip/microchip-isc-base.c
+index a0a40c1bfffe..8e631e4503f4 100644
+--- a/drivers/media/platform/microchip/microchip-isc-base.c
++++ b/drivers/media/platform/microchip/microchip-isc-base.c
+@@ -1635,7 +1635,8 @@ static int isc_s_awb_ctrl(struct v4l2_ctrl *ctrl)
+ 		if (ctrls->awb =3D=3D ISC_WB_AUTO &&
+ 		    (isc->config.bits_pipeline & WB_ENABLE) &&
+ 		    vb2_is_streaming(&isc->vb2_vidq) &&
+-		    ISC_IS_FORMAT_RAW(isc->config.sd_format->mbus_code))
++		    ISC_IS_FORMAT_RAW(isc->config.sd_format->mbus_code) &&
++		    ctrls->hist_stat !=3D HIST_ENABLED)
+ 			isc_set_histogram(isc, true);
+=20
+ 		/*
 --=20
-Jazz isn't dead. It just smells funny.
+2.34.1
+
