@@ -1,45 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798023282;
-	b=wSh0Q+c9hWAg5nf74umsgwS5jxAM0+G7ffi/dZVVkMyn9P6beUzhg+YP/hMrAkhpU9me
-	 FH/Jx+vseTF+NGzQSQUYkNiPXFmU6QZahI1hoWKoBtaYGizmti6i3vil1A+P/9ssHSxps
-	 W+EJJNQVgzACJkrQrHlS0H0sbgnGhk3v9SrLSPf1hiv+QsOzXvrls1V2T7GY95lMNOauq
-	 IaVznKbCxKw+qO0+iu5NTdqoO7v8jqA5lNxt7vYViUVuZeMPQx8vxdK7CFFv1eXOU2xmH
-	 TwhLM05hM25OnoZ76r4Fl8GVnWcck4AKc93iRDt48Taz5Rk65pUzM3LfPD0CQUISFgQ==
+	t=1798023314;
+	b=eXUityr3X24lbCjQwOT/xQtSUgH8UatPbbV0qCe0IjsuQRZCYq/oTNtrbfs6oJ6P+4gV
+	 dN+w5YpbXJSsuviwzdGGLRQ0+iXg8Jud10kBUEfym7QR0d46DE4Pk//faWo8kgaOC4meY
+	 0pXQYqW7NDRZ4Ujd8WKlUkFZaJGgkp8liA8WOIWL1uNIMZWYlZmSbh7GrO3NtqUv3hZCW
+	 1JtZpG93gM35QFne3bXu6UwfWPpLmp9Cw9aNwhsPwbj0zR4D9uSyB8fOOWeExcwR2Xr7R
+	 4wjLH8smOYlIYunsGIyP8l57fEAQxg8oLiFr16Fo/nteblZ0Au1o36S/3Ko3VWMXulw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798023282;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=LVq8EvgjEWij6BTSxv6avrRePxIQ8GpzEBAp7R+ubgM=;
-	b=CfMzumosgW5tVEbDprLiwZ0Blk+mFhG9yusbxEvHfsN8cNqwhRftwZSnta1wdiM2reji
-	 z5ijsuiHwoEPN/HB2w9gTLim2NdZbmYyHK/xbSDAUmeuxGAx/btrmWBm1+l0Z1YDrmADw
-	 HT2tctcZ8uYH+zMedsYrq0cMXcNcSCf9t1Grs+2ri0IAvJPMzzb4eDqkTq80J1ZWuf42h
-	 d2nbvQa09CcYyqEd8pkMrMWbqljXpozwVlrq5Awutsi32qYdoQovyEPIs0SEVfhOdtFLE
-	 bVN4sPxJ52enKWNGqlqtp0x4rIEWxIYuP/bw67MnPxKJqjUngKmoZ9SJphtru3OHsKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798023314;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=a6X20o7rfiu5avLXSdhxzrzIsZXbZLf26ReP0vLy39s=;
+	b=XkQzhdjvQIUH8fTQAWWhKdSNc8xpRdf5739ryJH8lWDgRMEchrBLjDR1ytF7PtN4unjU
+	 yXlvGY7k+cUtdgBjQ1AgdkRpij5XgxiWEcw9ZGa1mfeP2CW/JQbwb31nTkkDP7gXJepie
+	 /Oh/8luogO9oe5Tda+RW2DNe/pzTEQ/b/GtFFqY9wg26Tho2rYg28CUtewavHs/EtzJ/l
+	 Lp4d5g3uTL1XnGEp/jZn3iCQiJd2YgMcNEHEhqQUgt1y8PI9ENS4OniEONh6rgeKyMS1h
+	 f6gEubom8wNHwaNPT91cBbwIbmyt2S3xC7s7g/Yfk5t8U06XOvim2YX+XEt8egN+Ndg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRIL2sjy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=txuicdAF;
+	arc=none smtp.remote-ip=192.134.164.104
+Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2D52606A31A;
-	Wed, 23 Dec 2026 10:54:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 822E2606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 10:55:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 822E2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRIL2sjy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0ED8A1F000D9;
-	Wed, 23 Dec 2026 10:54:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798023281;
-	bh=LVq8EvgjEWij6BTSxv6avrRePxIQ8GpzEBAp7R+ubgM=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=CRIL2sjy/+oKSbetUIvFDt7qUeH2RDVlJocHyTgtASaVIkq3fA9JyTfvKSspgGfs/
-	 zy7DgkOKa41fg3zVUA+7//lBPmIjrAaL8OC0Mw/rJzGaTi2XhFwqsGM48tIJYATtZe
-	 gOfs8zk1MZ4ZAZPPJuoIghZiFtbU8bUER3bj2cvK0xCVBf5IJhLM8uXTkKhErBUhvr
-	 f1g6GW1WhZJtLTVD6nCpT4p4e/a3oYBskmuLBzTScblKfGZidtn/kq/jZu0cnVF4hf
-	 M+6Im3jHQZKtkuhcHg4QyhTBA+aVdiTW6aQEUFHemdBRxgkPMWx3uXRHymGDqju9Rx
-	 7G/jw+/LD3tLA==
+	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=txuicdAF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=inria.fr; s=dc;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=a6X20o7rfiu5avLXSdhxzrzIsZXbZLf26ReP0vLy39s=;
+  b=txuicdAFbNQfCBIFOsi39clfCuIbxpoKh8pOFrKMy3Hz5GUbOQflpYWV
+   Y1jb9hs5v8ADm38s/wC6Ah9crbUf2MTW1EAuRD+6h5Dj095v4e/3P6xyI
+   SRmg/xvkVI2ckhlm02GG5xL1aNP8FMyt+PuvY3nfyBhp6SrJq0ighJc9K
+   E=;
+X-CSE-ConnectionGUID: 4YYPBC2JTj61x1cFiI/wRQ==
+X-CSE-MsgGUID: iBm8kLoARmeo686y5YhCvQ==
+Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=keisuke.nishimura@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,122,1794870000"; 
+   d="scan'208";a="166389400"
+Received: from unknown (HELO [10.20.176.145]) ([193.52.24.23])
+  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 11:54:49 +0100
+Message-ID: <6f95918e-1ecb-453d-a71c-d1af99d8f34a@inria.fr>
+Date: Wed, 23 Dec 2026 11:54:47 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,167 +60,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] sched/cache: Fix incorrect accounting of throttled tasks
+ in llc_counts
+To: Chen Yu <yu.c.chen@intel.com>
+Cc: Tim Chen <tim.c.chen@linux.intel.com>,
+ Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Juri Lelli <juri.lelli@redhat.com>,
+ Vincent Guittot <vincent.guittot@linaro.org>,
+ Dietmar Eggemann <dietmar.eggemann@arm.com>,
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
+ K Prateek Nayak <kprateek.nayak@amd.com>, linux-kernel@vger.kernel.org
+References: <20261221162510.429809-1-keisuke.nishimura@inria.fr>
+ <ayulgSTJV67dmtoG@chenyu-dev>
+Content-Language: en-US
+From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+In-Reply-To: <ayulgSTJV67dmtoG@chenyu-dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v5 14/22] objtool: Reuse string references
-From: Miroslav Benes <mbenes@kernel.org>
-To: x86@kernel.org
-Cc: linux-kernel@vger.kernel.org, live-patching@vger.kernel.org, 
- Peter Zijlstra <peterz@infradead.org>, 
- Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- linux-arm-kernel@lists.infradead.org, Mark Rutland <mark.rutland@arm.com>, 
- Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
- Herbert Xu <herbert@gondor.apana.org.au>, Petr Mladek <pmladek@suse.com>, 
- Miroslav Benes <mbenes@kernel.org>
-In-Reply-To: <250e72a3868f6302566a9b41f8bcca6499a98e24.1797232818.git.jpoimboe@kernel.org>
-References: <cover.1797232818.git.jpoimboe@kernel.org>
- <250e72a3868f6302566a9b41f8bcca6499a98e24.1797232818.git.jpoimboe@kernel.org>
-Date: Wed, 23 Dec 2026 11:54:36 +0100
-Message-Id: <179802327634.22970.16347335833279295523.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5043; i=mbenes@kernel.org;
- h=from:subject:message-id; bh=7BzUbjtdxmwmNUG4vxLG1TRDebyqQOJjkNMx81P9wLo=;
- b=owGbwMvMwMHYWJt9x2W1tA7jabUkhmztFXm7/jqW3ltUwHrO8pPGzJcnJKZ0aTyV7jcUepawM
- mDtlhNXOhn9WRgYORgsxRRZXu91ljOckmugWf3uLswgViaQKdIiDQxAwMLAl5uYV2qkY6Rnqm2o
- Zwhk6BgxcHEKwFTrmrL/L+05lh/g3vLu2P8jRrd2uvtrB6h+/8nAli7jEL5jy9bi5c/fG7Ve0Hq
- idbYk+EnX5uTLZkdZKpmuGgla/tlqfORC0YPKT0cFGB3Yq+Kf8G+yCuVP7LM4uq1PYfETTplNK9
- SPnJFxOWGocOtk8tei1HUzXXnfmt07vep9wNTO/43b0gp3hK5JD2Bp/5foos+hdMNc3i9bZCXrp
- ZXyXT0a7wPf/haIVP8ll3jppFjKXtEnr07LRN6+fFGS9ZFxTWN837MCkWOTgzRKAuTvXJK90ON9
- NDllkuTPV4lchp6fXSa+2n1gY9yHNpF7L4o/Za0PuOP3Vfhg9zctox2bdt7NjjgZ0l31Z425jhv
- rtsJzAA==
-X-Developer-Key: i=mbenes@kernel.org; a=openpgp;
- fpr=91BB0699882EF39D46654BB3FF98A38DA80834DA
 
-> For duplicate strings, elf_add_string() just blindly adds duplicates.
+
+
+On 2026/12/23 11:42, Chen Yu wrote:
+> On Mon, Dec 21, 2026 at 05:25:11PM +0100, Keisuke Nishimura wrote:
+>> When throttling is activated, a fair task in a runqueue may be
+>> !p->se.on_rq.  In the cache-aware scheduling, llc_counts tracks the
+>> number of tasks preferable on the LLC. When updating llc_counts,
+>> account_mm_sched() does not check p->se.on_rq, so llc_counts is updated
+>> wrongly when all of the following happen:
+>> 1. On CPU0, current (p) runs out of its bandwidth and is dequeued by
+>>     throttle_cfs_rq_work(), but is not switched out yet.
+>> 2. Before p is switched out, the period timer on CPU1 calls
+>>     update_curr() for p.
+>> 3. At that point, p's preferred LLC has changed.
+>>
+>> Consider the following situation where LLC A has two LLC-preferable
+>> tasks (p and the other):
+>>
+>>    CPU0 (current = p)          CPU1                         llc_counts
+>>                                                             [A]  [B]
+>>                                                              2    0
+>>    throttle_cfs_rq_work()
+>>      dequeue_task_fair()
+>>        ...
+>>        account_llc_dequeue()                                 1    0
+>>      resched_curr()
+>>
+>>    /* p->on_rq == TASK_ON_RQ_QUEUED, !p->se.on_rq */
+>>
+>>                                distribute_cfs_runtime()
+>>                                  update_curr()
+>>                                    ...
+>>                                    account_mm_sched()
+>>                                      account_llc_dequeue()   0    0*
+>>                                      p->preferred_llc = B
+>>                                      account_llc_enqueue()   0    1*
+>>
+>>    unthrottle_cfs_rq()
+>>      ...
+>>      enqueue_task_fair()
+>>        ...
+>>        account_llc_enqueue()                                 0    2
+>>
+>> The updates with * should not occur. The resulting counts are (0, 2)
+>> instead of (1, 1).
+>>
+>> Check p->se.on_rq before updating llc_counts in account_mm_sched().
+>>
+>> This issue was found through random testing. I used coding agents to
+>> help write this patch.
+>>
+>> Fixes: 46afe3af7ead ("sched/cache: Track LLC-preferred tasks per runqueue")
+>> Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
 > 
-> That can be a problem for arm64 which often uses two consecutive
-> instructions (and corresponding relocations) to put an address into a
-> register, like:
+> Ah, this is a window that we missed,
 > 
->   d8:   90000001        adrp    x1, 0 <meminfo_proc_show>       d8: R_AARCH64_ADR_PREL_PG_HI21  .rodata.meminfo_proc_show.str1.8
->   dc:   91000021        add     x1, x1, #0x0    dc: R_AARCH64_ADD_ABS_LO12_NC   .rodata.meminfo_proc_show.str1.8
+> Reviewed-by: Chen Yu <yu.c.chen@intel.com>
 > 
-> Referencing two different addresses in the ADRP+ADD pair would corrupt
-> the memory access.  Avoid that by detecting and reusing duplicates when
-> cloning string relocs.
+> As we have received several cache-aware-scheduling fix patches recently, would
+> you mind if we folded your patch into a larger fix series so that it is easier
+> for the maintainer to review?
 > 
-> Acked-by: Song Liu <song@kernel.org>
-> Signed-off-by: Josh Poimboeuf <jpoimboe@kernel.org>
-> ---
->  tools/objtool/elf.c                 | 34 ++++++++++++++++++++++++-----
->  tools/objtool/include/objtool/elf.h |  3 ++-
->  tools/objtool/klp-diff.c            |  4 +++-
->  3 files changed, 33 insertions(+), 8 deletions(-)
->
-> diff --git a/tools/objtool/elf.c b/tools/objtool/elf.c
-> index 8bf225d70d91..f7dda8ce95d2 100644
-> --- a/tools/objtool/elf.c
-> +++ b/tools/objtool/elf.c
-> @@ -1379,9 +1379,32 @@ struct elf *elf_create_file(GElf_Ehdr *ehdr, const char *name)
->  	return elf;
->  }
->  
-> -unsigned int elf_add_string(struct elf *elf, struct section *strtab, const char *str)
-> +int elf_find_string(struct elf *elf, struct section *strtab, const char *str)
->  {
-> -	unsigned int offset;
-> +	char *d_buf;
-> +	int i;
-> +
-> +	if (!strtab->data)
-> +		return -1;
-> +
-> +	d_buf = strtab->data->d_buf;
-> +
-> +	for (i = 0; i < strtab->data->d_size; i += strlen(d_buf + i) + 1) {
-> +		if (!strcmp(d_buf + i, str))
-> +			return i;
-> +	}
-> +
-> +	return -1;
-> +}
-> +
-> +/*
-> + * Add a static string to the strtab section.
-> + *
-> + * Returns string offset on success, -1 on error.
-> + */
-> +int elf_add_string(struct elf *elf, struct section *strtab, const char *str)
-> +{
-> +	void *data;
->  
->  	if (!strtab)
->  		strtab = find_section_by_name(elf, ".strtab");
-> @@ -1395,12 +1418,11 @@ unsigned int elf_add_string(struct elf *elf, struct section *strtab, const char
->  		return -1;
->  	}
->  
-> -	offset = ALIGN(sec_size(strtab), strtab->sh.sh_addralign);
-> -
-> -	if (!elf_add_data(elf, strtab, str, strlen(str) + 1))
-> +	data = elf_add_data(elf, strtab, str, strlen(str) + 1);
-> +	if (!data)
->  		return -1;
->  
-> -	return offset;
-> +	return data - strtab->data->d_buf;
->  }
->  
->  void *elf_add_data(struct elf *elf, struct section *sec, const void *data, size_t size)
-> diff --git a/tools/objtool/include/objtool/elf.h b/tools/objtool/include/objtool/elf.h
-> index 092c7c8baaa0..34572d8fccc6 100644
-> --- a/tools/objtool/include/objtool/elf.h
-> +++ b/tools/objtool/include/objtool/elf.h
-> @@ -189,7 +189,8 @@ struct symbol *elf_create_section_symbol(struct elf *elf, struct section *sec);
->  void *elf_add_data(struct elf *elf, struct section *sec, const void *data,
->  		   size_t size);
->  
-> -unsigned int elf_add_string(struct elf *elf, struct section *strtab, const char *str);
-> +int elf_find_string(struct elf *elf, struct section *strtab, const char *str);
-> +int elf_add_string(struct elf *elf, struct section *strtab, const char *str);
->  
->  struct reloc *elf_create_reloc(struct elf *elf, struct section *sec,
->  			       unsigned long offset, struct symbol *sym,
-> diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
-> index e7ebbc153add..b5010ac738dd 100644
-> --- a/tools/objtool/klp-diff.c
-> +++ b/tools/objtool/klp-diff.c
-> @@ -1593,7 +1593,9 @@ static int clone_reloc(struct elfs *e, struct reloc *patched_reloc,
->  
->  		__dbg_clone("\"%s\"", escape_str(str));
->  
-> -		addend = elf_add_string(e->out, out_sym->sec, str);
-> +		addend = elf_find_string(e->out, out_sym->sec, str);
-> +		if (addend == -1)
-> +			addend = elf_add_string(e->out, out_sym->sec, str);
->  		if (addend == -1)
->  			return -1;
 
-I did not check but I guess the compiler will optimize this nicely :)
+Hi,
 
->  	}
+Yes sure. Thank you for your review!
 
-> sashiko-bot@kernel.org <sashiko-bot@kernel.org>:
->
-> [Severity: Low]
-> Does calling elf_find_string() on every cloned string relocation make string
-> cloning quadratic in klp-diff?
->
-> Previously elf_add_string() appended via elf_add_data() with power-of-two
-> overallocation for amortized linear scaling.  Now clone_sym_relocs() ->
-> clone_reloc() linearly scans the entire section from offset 0 on each string
-> relocation, calling both strcmp() and strlen() on every prior string.
->
-> When many functions share a string section like .rodata.str1.1, this makes
-> large livepatch builds quadratic, and the second half of each arm64 adrp+add
-> pair for a new string always rescans to the tail.  Indexing section strings
-> in a hash table would keep lookup and insertion amortized linear.
->
-> via: https://patch.msgid.link/sashiko-outbox-268032@kernel.org
+Best,
+Keisuke
 
-I think that the optimization could be done later in a separate patch.
-
--- 
-Miroslav
+> thanks,
+> Chenyu
+> 
+>> ---
+>>   kernel/sched/fair.c | 8 ++++++--
+>>   1 file changed, 6 insertions(+), 2 deletions(-)
+>>
+>> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+>> index ea90e0c3d0ce..38b84437b350 100644
+>> --- a/kernel/sched/fair.c
+>> +++ b/kernel/sched/fair.c
+>> @@ -1929,8 +1929,12 @@ void account_mm_sched(struct rq *rq, struct task_struct *p, s64 delta_exec)
+>>   
+>>   	mm_sched_llc = get_pref_llc(p, grp);
+>>   
+>> -	/* task not on rq accounted later in account_entity_enqueue() */
+>> -	if (task_running_on_cpu(rq->cpu, p) &&
+>> +	/*
+>> +	 * Task not on rq accounted later in account_entity_enqueue().
+>> +	 * Check p->se.on_rq too, since throttling can clear it while
+>> +	 * p->on_rq remains set.
+>> +	 */
+>> +	if (task_running_on_cpu(rq->cpu, p) && p->se.on_rq &&
+>>   	    READ_ONCE(p->preferred_llc) != mm_sched_llc) {
+>>   		account_llc_dequeue(rq, p);
+>>   		WRITE_ONCE(p->preferred_llc, mm_sched_llc);
+>> -- 
+>> 2.34.1
+>>
 
