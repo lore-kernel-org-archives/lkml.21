@@ -1,54 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.185
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798028690;
-	b=QejVoYaSv16uDCe+h1lfQHikUHIB8Ps/j+0BR9Q0juJWVUUgwKxz2KywBQJcXFpFUmbL
-	 YKu9vLtUbsryaLZowMucYd6J/HgvZPUWouNejhWI2ccwY0N0crXNWjHzp0W7VH82BV4ZT
-	 Dzw2isEQ2KCuSeYHtwnwrqahqyenrkYn6tuLqmq/22Gzg/VLVwlB47wLakphHP7YX/sGn
-	 qYB/fmDWp6sxFKyC8j/EJCGhBAGujPKJEYUH1OtW3AOZOb11ow3IO75FcWoM/IttW63L2
-	 NsxS03d6PVv1Hf20qXumiHJNfpAwsf8+epIOAyGB3PVj6K3XvBWNkBnNDh4YbkxZTAA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798028690;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=hbfF+HhasksbutFW6PfiYKVsZYZYE1+sJfo8ijlmAe0=;
-	b=fDVnL2UOq8iEWSb7QYpXQdQkpv8PJoDiRYJ0ojHNyeKn6DxIvM4ccFdTpA11sT4sG+4U
-	 zg2jluZQG95XynTyOOL21nkYPZ4A0bONatrFZUkEmB8C37lMcFCkIiAbxsDNTqn6Kvnqk
-	 kj034V9mc0zoRUfdrLYIQRS2tCe0WVCMSJzbwQKQSeEyhfOxVQIU22rnLJCTOg7zkRUr2
-	 OkRIyBJ64ji67RCCcb3MKa6QC3mIRarvlryIllvZ8dYF0hEz48XWHdgzKtob7pKd+ZHJO
-	 zbwmE9q+tV2kH29W2a2eng9GgfYiR1uvjrc0fzeT6Hm0sUZ18nbQA71gUCX+wgDODOg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="gVoZRGC/";
-	arc=none smtp.remote-ip=91.218.175.185
-Received: from mta0.migadu.com (out-185.mta0.migadu.com [91.218.175.185])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798028701;
+	b=otndutI38+k/qeGNuYAe9lyzayyvhPpNQ9qQsYnZ4Ip3mIOb1xlmhEA+WxFnDXam56he
+	 DzMHnLBhKi9VPgoDNiL8MFXEKc0cgOArQeQ3XYIiD3KzAlN9xkbuHs2WpqiuMNeuOE6Aq
+	 5yx7E9718NUd5xezZCaMyGbYVahMQlYZWRLVUTYLbJ41pXzU/IiAQ5zB2hEirNuHjO6Ua
+	 FoQ0Aq6+I1OBja0wjIl4UvR431uCAeu1Oj/2HUR+nKxNAgRZ6uQyoYIeoLrcv76QHVY1z
+	 dESugZmMMdwW/UZZDx0T+3MOZi5kJxLdb3vW+RWNwRdk909YH/aTalYnFcyZDLCvkBA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798028701;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=oiMeY1fQBF2W1kqYtoFcfqObD1G8QNfzyaoI5c+lDZ8=;
+	b=RDnVlP11OWSna7Ns7uLvh49xLn6xq8vk2khXO/VM0TCVEKD7nqAOcMp4u6xG8cNquimK
+	 fTNgTXutrUSMGWo4uQNUURcBFBYgDWaL+RNuqCdXbPERc7Qv9gIllhbXjWnEGHhUQXjFY
+	 xakV7DAN3MCEmv1Cq0QCHDNqlWpXJjl5QWm+RZSqX6crlZ4uSQxSuTskJbwnAwHRunKVj
+	 84qIgJ7Wkgyz4fDxpoBMZ3Y570olI0SqhZx7jY8tA2yE3E6MxWj5c02+OGLya/lGvuaAG
+	 rd1WmaPQqyFrvS3wHVSTtHH6phHFUbHaoJ6dWMXKDeMbbYTj9Fd3fekBHINbRc+Qq5A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MWHJGMV9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E784606A31A;
+	Wed, 23 Dec 2026 12:25:01 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MWHJGMV9
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798028701;
+	b=WEPnIAb/1ys7PSLv5hgfpb/zsM1BmMy+pKtmNv444kgCMETQ98t8VvX6RDygn8YV+QEL
+	 7m+irpE0zR7Uu2HPhQUNbPyva49hEaHT5nG7QuTWvD5bpUR85h2ecX397Nd+dISAW7AEt
+	 1a+ksYG5XwQe3d6lnM8Mh11+jMAFvG/EHDj35r3B+UlaYgfGOjU83UQjGON/Jf1V14CD4
+	 MphueH61X5iNAu0l6MgjxB33JJVLeFat1WMRLnLV1ncdb0FUncx5dChHLSCpGTdPLKl4F
+	 i8dYOvSz4ktIW16HmdxiF55mCLTro3he6tSX5JqdgFnJ0BCWmXegn4L2aCLee7/kgiQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798028701;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=oiMeY1fQBF2W1kqYtoFcfqObD1G8QNfzyaoI5c+lDZ8=;
+	b=NO/hrPxL7tnVG4Fmh4MfEOea1+XvXFzgE1qlb9mXegUAtwQ6FLMbvyk8sfAft0NQahBR
+	 SmhUzs1coiY3Gu31DSqCcJtjzd+aI6nID68OPg7mj15NrKVEGy0xgcTU23I5PuuWDkw+J
+	 lgDV5vj57v9PfvHPizYkLjL8zIJV8Mzc8tHeUT0i0DCHpSJN7w6gQFX2RBW46+60hLzRd
+	 ZHi2imkg9/FlY2mPBGsQiYhk89fgqfcjUiajEzT1u2Rlw4fgOH+fuFFHJqe7kHsfWZCcN
+	 CKcJsrjOM4SDp3lOoxBqhYf+KsjbvAE+89LMMJ2u+uQMv4/ifNXdgx/KfYbavSaPbEQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFF20606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 12:24:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFF20606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gVoZRGC/
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=M/PvXfuQERVODYEQCbpvSOP55lKRwa89ckrmUm975xo=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798028687; v=1; x=1798633487;
- b=gVoZRGC/TC4mwRKGApnUXGeFUzmnP9qisAdCCoST6pVXCSZnoHHMdTIeec5vCIGe4bBa6Ruj
- Qt22jFQyBWelJ5d+PV5sYCTtj4DFVogTn+BAUfizEOA4bz4EYR6igkmEVbgbPIw0++5MfiTHp1q
- Vv4g1Fp6DOAZ2Vu8COfBFi0E=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 93ee13dd57f32d10;
-	Wed, 23 Dec 2026 12:24:47 +0000
-X-Mizu-Trace-ID: 93ee13dd57f32d10
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <376a6105-9d36-4041-81fb-649b1951e5b0@linux.dev>
-Date: Wed, 23 Dec 2026 12:24:46 +0000
+	by smtp.kernel.org (Postfix) with ESMTPS id A19031F000D9;
+	Wed, 23 Dec 2026 12:25:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798028701;
+	bh=oiMeY1fQBF2W1kqYtoFcfqObD1G8QNfzyaoI5c+lDZ8=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=MWHJGMV9VkCLSp7KHIDVUORwz6dMqqWXFrVMCcsKvUQb8jMQ+ov7pBs6zlhZVEQ7e
+	 XBHcdgDUV4VKXZWqLTk5ObKNzELMBEaXSJJRDpIit6AnU6JrGFAh3JFP/qiqyISsY4
+	 zxAY6i62mnFubucGq1s3GyZ1Tj/Ij7TWZEjU6jTcwC1JJUzhKkf09ouoTk79WtcXtJ
+	 yLFcxcHAF8X1VI6GcDIfZKFCCEaUNE+8t0NGzWWFGOLSJ83sM71Us07yMG7J2QTMUb
+	 C3TUZRSh5aDPJYBy6hyA2dCSYHKeqy51CEPFyoRFX7IHnfjj7ze8mp5vP0+ULSh+Ij
+	 LYmi4cKjpsC8Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0369256F97;
+	Wed, 23 Dec 2026 12:25:00 +0000 (UTC)
+From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
+Date: Wed, 23 Dec 2026 12:24:59 +0000
+Subject: [PATCH] misc: genwqe: require CAP_SYS_ADMIN to update the card
+ flash
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,138 +83,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] mm, swap: prefer nonfull clusters when zswap is
- enabled
-To: Nhat Pham <nphamcs@gmail.com>, Kairui Song <ryncsn@gmail.com>
-Cc: Yosry Ahmed <yosry@kernel.org>, Andrew Morton
- <akpm@linux-foundation.org>, chrisl@kernel.org, shikemeng@huaweicloud.com,
- baoquan.he@linux.dev, baohua@kernel.org, youngjun.park@lge.com,
- alex@ghiti.fr, hannes@cmpxchg.org, chengming.zhou@linux.dev,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org
-References: <20261217141511.3973653-1-usama.arif@linux.dev>
- <CAO9r8zOE0BgzA049Rq+QQibvxmyrhaRPqbd6U+1Ae4W2hH-uHw@mail.gmail.com>
- <e897bb93-3cdd-44a3-b4b5-a9be122b47e0@linux.dev>
- <CAO9r8zMa_GvsSAN=3_4RNt_FAnDLAbmYiAEkmf-Z2FnNj-XwCQ@mail.gmail.com>
- <e5cf78c9-35df-431a-82e4-bc06340d153e@linux.dev>
- <CAO9r8zP6ibRdzndW5HFm+i48Jekskh8rcQ1aDMG+J9bqQXTNRw@mail.gmail.com>
- <347652fc-1c80-46a3-b9b3-06e98a2bd865@linux.dev>
- <CAMgjq7CBsA5U7tvnpNHwa+FAjiDTQY7mtuigACsgdKW9wPzoag@mail.gmail.com>
- <CAKEwX=PhUvwHYv0_Zhy5GWoSgPmKK7cHgTGbYsvHKQFV6NGw7Q@mail.gmail.com>
-Content-Language: en-US
-From: Usama Arif <usama.arif@linux.dev>
-In-Reply-To: <CAKEwX=PhUvwHYv0_Zhy5GWoSgPmKK7cHgTGbYsvHKQFV6NGw7Q@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261223-genwqe-flash-cap-v1-1-c29749a7d979@jamessawyer.co.uk>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CQAxA0auQrm0iBQnxKsbFMLRQYwacKpAQ7
+ s6Ay7f4fwXjqGxwz1aIPKnpEBLySwa+d6Fj1DYZ6EpVTlRgx2H+MMrbWY/ejViSVHKra6HCQcr
+ GyKLLuXw8/7Zf82L/PT6wbTtFysAidAAAAA==
+X-Change-ID: 20261223-genwqe-flash-cap-42f6f588f23a
+To: Frank Haverkamp <haver@linux.ibm.com>, Arnd Bergmann <arnd@arndb.de>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ James Sawyer <james@jamessawyer.co.uk>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798028699; l=1941;
+ i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
+ bh=XUEmhwSXbho2k4a1sl43xyOZvj0kIO90go13PdNDJWA=;
+ b=tiwEE6Q2GQIJJQ+j2R85QOLu/Mev/v2rKXyD9e00EUKWH82PF+VwuUrL0oVUJxJD8nT7yZQWe
+ pZJmV/Wh3nZAzwyx0rIEG/9TdjQoXU18uam2R5zXtUdPHeNBqbjzDap
+X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
+ pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
+X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
+ auth_id=1733
+X-Original-From: James Sawyer <james@jamessawyer.co.uk>
+Reply-To: james@jamessawyer.co.uk
+Content-Transfer-Encoding: 7bit
 
+From: James Sawyer <james@jamessawyer.co.uk>
 
+The GenWQE character device is created with mode 0666
+(genwqe_devnode()), and the GENWQE_SLU_UPDATE ioctl only checks that the
+device is the physical function and that the file was opened for
+writing. Any user who can open the device can therefore erase and
+rewrite either FPGA image partition ('0' or '1') or the VPD area ('v').
+The kernel computes the CRC of each block itself, so the data does not
+have to be a valid image, and genwqe_update(1) warns that an incorrect
+or interrupted update makes the card unusable.
 
-On 23/12/2026 00:28, Nhat Pham wrote:
-> On Wed, Dec 23, 2026 at 1:07 AM Kairui Song <ryncsn@gmail.com> wrote:
->>
->> On Wed, Dec 23, 2026 at 1:49 AM Usama Arif <usama.arif@linux.dev> wrote:
->>> On 18/12/2026 07:56, Yosry Ahmed wrote:
->>>>>>>> zswap_pool_reached_full is transient, unlike the rest of the items we
->>>>>>>> check here. It could be a sign that zswap is heavily used, and even if
->>>>>>>> it goes below the limit it may hit it again soon, but it's all very
->>>>>>>> hand wavy tbh.
->>>>>>>>
->>>>>>>
->>>>>>> It's transient, but while it's set zswap_store() rejects every folio
->>>>>>> until usage drops to the accept threshold, so those folios go to the
->>>>>>> device at swapout, and shrink_worker writes back stored entries at the
->>>>>>> same time. The flag can stay set after usage drops, but only until the
->>>>>>> next store rechecks it. In a VM with the pool always full, a cgroup
->>>>>>> writing 192M to swap needed 244 write requests with free-first and
->>>>>>> 19,623 without this check. With a small pool that fills and drains,
->>>>>>> the check removed a third to a half of the extra requests.
->>>>>>
->>>>>> But do we often hit the pool limit in practice? I wonder if we should
->>>>>> just only check the shrinker.
->>>>>>
->>>>>
->>>>> Not often: on a given day about 0.4% of our zswap hosts hit it. But
->>>>> the ones that do usually hit it thousands of times a day, across a mix
->>>>> of workloads, and about half of their device swap writes happen while
->>>>> the pool is full. They run with the shrinker off, so a shrinker-only
->>>>> check would put those writes in nonfull clusters, which is what
->>>>> 2ec6ad932675 avoids. That's the 244 vs 19,623 write requests case from
->>>>> my last mail, so I'd rather keep it, but I can drop it if you feel
->>>>> strongly.
->>>>
->>>> Yeah let's keep it if we have data to back it up. I thought you just
->>>> included that check for completeness.
->>>>
->>>>>>>> I am generally not a big fan of this heuristic, but IIUC this is just
->>>>>>>> temporary until vswap lands, so it's probably fine, as long as we come
->>>>>>>> up with something reasonable and not too tailed for a specific
->>>>>>>> situation.
->>>>>>>
->>>>>>> Yes, it's meant to hold until vswap. Once that lands, we won't need
->>>>>>> this.
->>>>>>>
->>>>>>> Until then, hosts that only use zswap regress memory usage as soon as
->>>>>>> they pick up 2ec6ad932675, for e.g. upgrading to 7.4 will result in
->>>>>>> increased memory usage of ~180M without this patch within 2 hours
->>>>>>> of running one of Meta's big workloads.
->>>>>>
->>>>>> I was gonna say let's revert 2ec6ad932675 instead, but apparently that
->>>>>> fixes a regression from 9a42aed48421, so we'd need to revert both. Not
->>>>>> sure how people would feel about that.
->>>>>
->>>>> Yes, as Alex said, reverting both wouldn't help zswap: before 9a42aed48421
->>>>> every device was free-first, which is what 2ec6ad932675 gives non-synchronous
->>>>> devices now, and it would bring back the zram mTHP swapout fallbacks
->>>>> that 9a42aed48421 reduced. Reverting only 2ec6ad932675 brings back
->>>>> Alexandre's regression for disk swap. zswap needs nonfull-first for
->>>>> the folios it keeps, on a device that stays free-first for the ones it
->>>>> writes.
->>>>
->>>> Yeah, it seems like we are stuck between a rock and a hard place, and
->>>> the heuristic is probably the easiest way out of it. So I am not
->>>> objecting to that.
->>>>
->>>> I am curious though, when did all of this start? The swap table
->>>> rework? Or were we always doing something similar and it's just that
->>>> new workloads started hitting that problem?
->>>
->>> The swap table rework. Before 6.18, swap_map and the swap cgroup array
->>> were allocated for the whole device at swapon, so slot placement
->>> didn't matter. Now the tables are per cluster and freed only when the
->>> cluster is empty, so spreading slots costs memory: a fully populated
->>> 256G swapfile needs 640M of tables, against 192M for the old arrays.
->>>
->>> 9a42aed48421 made allocation nonfull-first in the same release, so
->>> free-first and per-cluster tables didn't meet until 2ec6ad932675.
-> 
-> Just to be clear, before swap table rework, it's *always bad*, i.e
-> either way we're paying the full metadata cost, which is statically
-> allocated.
-> 
-> After the swap table rework, we get to be smart with the allocation strategy :)
-> 
+The register write and raw DDCB ioctls of the same driver already
+require CAP_SYS_ADMIN. Require it for the flash update as well. The
+device mode and every other ioctl, including GENWQE_SLU_READ, are
+unchanged, so users of the compression interface are not affected;
+genwqe_update and genwqe_vpdupdate need to run with CAP_SYS_ADMIN to
+write the flash.
 
-yes!
+Fixes: eaf4722d4645 ("GenWQE Character device and DDCB queue")
+Cc: stable@vger.kernel.org
+Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+---
+Found by reading the source with LLM assistance; not tested on GenWQE
+hardware. I first sent this to security@kernel.org by mistake; Greg
+asked for it to go to the public lists.
+---
+ drivers/misc/genwqe/card_dev.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
->>
->> Hmm so if we shrink the metadata down to ~1 byte per slot then we are
->> also good? I have a series for that (discussed about that many
->> times... plus the recent objcg_map) but considering the load of
->> ongoing works in swap I deferred that swap table shrinking series on
->> propose to avoid more conflict, and pushed on other parts first.
-> 
-> Always good to reduce metadata overhead (to save it for something else
-> *hint hint*).
-> 
->>
->> But anyway, having a smarter swap_prefer_free_cluster looks good to me
->> at the moment, we can always simplify it later.
-> 
-> But yeah I agree. I think this patch is small, works out of the box,
-> and is backportable. This will unblock real deployments.
-> 
-> Let's just land this now? :)
+diff --git a/drivers/misc/genwqe/card_dev.c b/drivers/misc/genwqe/card_dev.c
+index 5a07e8403e97..2f58cdf91d38 100644
+--- a/drivers/misc/genwqe/card_dev.c
++++ b/drivers/misc/genwqe/card_dev.c
+@@ -1150,6 +1150,9 @@ static long genwqe_ioctl(struct file *filp, unsigned int cmd,
+ 	case GENWQE_SLU_UPDATE: {
+ 		struct genwqe_bitstream load;
+ 
++		if (!capable(CAP_SYS_ADMIN))
++			return -EPERM;
++
+ 		if (!genwqe_is_privileged(cd))
+ 			return -EPERM;
+ 
 
-Thanks! I will send v4 with Yosrys' guard(rcu) recommendation in the new
-year and hopefully that will be good!
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261223-genwqe-flash-cap-42f6f588f23a
+
+Best regards,
+--  
+James Sawyer <james@jamessawyer.co.uk>
+
 
