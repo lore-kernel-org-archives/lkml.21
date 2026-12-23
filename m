@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.249
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798031910;
-	b=vq5ZwnS9RFdVyyVFbClcdbXLUmfxfm981l83+feNc4o/vxSrsJQ3lX+6eBMZ8qduoVdt
-	 a5M5hsIXb7a3xwvkHFAoWtmLwtJm3Y6MNPa1W2b4p0Ock9Mv4VmYDQvEzpwHsE8y7rwgp
-	 MORpIpJy/xoBjfOIjtsXt1qVBS9fTFGViVPkE0TsG8VeCV/A6WjcPRh7dVxxotdYR2ehm
-	 P9VbjqorTYqU/nE8fowJ9QRtMucWCR5BWZGPy0gNlQmlO7jwcB40fS//uGIwoYO1biKX4
-	 PAUpLebqPa5xTZytIX5WNfXCCi51v8qqBkh7lX24gbiWhM3ixx2NA1Hef9JSPGLzA0A==
+	t=1798031946;
+	b=a+sMaWyk2cBpmk5a2ao4DiC4+drODvxgSsnow4QEw6zS5ukBvpyBILCCzp5CUlvFAhW3
+	 23oZE0zv638bS1tJ0J9cYnj0aHA2xaJT28TJ9z7X+Ifm5krLXCUPx600YFFJn6fS0ZSmz
+	 +/CkZSyGu6hLeBbsSqeC0pgMe1NLAuJvCjvVRwA5SHjdu0VRJmx+8cKpMVaBGYi36kmyP
+	 YwoeEWgYwQMxyzOx7VcQUcgIO3SLi5ziyRCwbSI/pu5zHcuMjDQ6PkCEytzBBgqrkiQoc
+	 ogTF8HcQriY62Wbbcy6SMW/4oPnSv7OpLztqu41JvPBXrN4Vw0X8iKY10gRDZ6j9hcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798031910;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-USESPAMBG:From:To:Cc:Subject:Date:
-	 X-OQ-MSGID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=rcZ0XmeqsmR7AOM+9YK4w9OiBELKxVu+OQUQIg3qVBw=;
-	b=4qi1iK4gdrki+obC+cBRqTcmQfSevp07KVF/UC0+BPXZoUmEHKX/VBsbR3qQcLEMl3+2
-	 djox14j4uTIMnxDE/BCz3OM0DeZ+vZs5HAg370kUBLZv19NWQ1t+1M7HWcBGqFs7Rshbe
-	 T2kKmgMCAIci83P9a5c/nGQkPhcw3NHQjLgdrhB0U0I+Rhu7VQtc+arImao64zCmco3Cp
-	 dNt1gsQydFZHFEQ8ON6ZuKNU5dc74r4YLlZrl6dWQ1N18l1abrAgqJefS4AxiofFZ3Lkq
-	 QfPkbbiKTR3FDodqfagUeDR1f/Zkd9fn5VTt5fBl0sPg4Lo81Xrox0S195C67oct8TA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798031946;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=hpvN+hh25kC1zVp6DPhwHzxw/x++vArNC5/u1MxABfU=;
+	b=NG2riPekr3Tm8wy3mahZwu3sRgavJoVBFJ4VmwgkE3NhW0EVWjyyB2FMS+nSfwxCYaYf
+	 SywPfZy+MV1xOknRUhYxMPQSFjh7pt2YpMeGZWawMmxgPS4AApaaBmH607aP/iGBAqrdS
+	 XW2zIk0Mo3MSj/jj2L6/GIFRVX3jfFo5gBos197MpsxCuFQ/oRIveBbQy0vMZ7vrsUqCL
+	 Z2h2kx6hWbBXiwunv3dMSHjLvBlBHLJntio1UPqIX4q+fAN3YRXcGPqeJptH5k6FiMAZx
+	 srWB8UA3SB/NI/MPtHmVVmGx4IkMqYoK+dGi28RRC+cHXlPhKm+oyhKeXn9dp0j+9bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=A7qw6IaD;
-	arc=none smtp.remote-ip=203.205.221.249
-Received: from out203-205-221-249.mail.qq.com (out203-205-221-249.mail.qq.com [203.205.221.249])
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b="PaZGncb/";
+	arc=none smtp.remote-ip=192.134.164.81
+Received: from mail2-smtp-roc.national.inria.fr (mail2-smtp-roc.national.inria.fr [192.134.164.81])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 649C8606A31A;
-	Wed, 23 Dec 2026 13:18:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 649C8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A141F606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 13:19:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A141F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=A7qw6IaD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1798031906;
-	bh=rcZ0XmeqsmR7AOM+9YK4w9OiBELKxVu+OQUQIg3qVBw=;
-	h=From:To:Cc:Subject:Date;
-	b=A7qw6IaDZx3meh7rFX//KdriMH8gVBxHmVPYZGSvmmu9lpqLbCULGe+tJHW35lAj7
-	 /OtO8+d6LW6+96PA6Y2yctwKMFQW/Ts0E0qx9bY2CW3tMhS/5a/4fdzpGXzmBnWVeA
-	 ViDHDqzkFRhfUSiIQG5EXuiv8V+sWD9PelDLrXbU=
-Received: from [192.168.3.119] ([2406:280:1003:bf72::a7f])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id 49785E9A; Wed, 23 Dec 2026 21:18:23 +0800
-X-QQ-mid: xmsmtpt1798031903t0ocnhire
-Message-ID: <tencent_2E5E2B621ACC42565CE3B660BF47D5777505@qq.com>
-X-QQ-XMAILINFO: NWz9UcDegcjfZmHUtCQc67RTc9OE39zmjACqZdJS3DWJXVIOMHfwzrcp45TYTx
-	 F6IwXwxag2NsQ1KD9j2cRADpijiUA1esFxiW+HKjcDucPy7f1Ph56gQzSVRQtz5HuHrlTB7BQ1vT
-	 qwjh1nKZw1p9cPKf4erxn9dSXeonYIbmeFd6WilSeF6YmmwZctyTanEZzs+MMlmCU25Frm8eMz7I
-	 1E8edc0B1O3CGMAF1l+o4Oq/Y4opwAxzdAAzJkuThvpMmU/WjlrPhUBbmXcg3bptRV2751hmQ62U
-	 Vtrh9vscBjkickxlE56nXts2TmaFAAafhqqaAcsGZZkb72E2BU+iqxyRtfBZoXT9r9s83dSIubiX
-	 nxzZEZYCiZsY8FwIclEoIRdYHtIBJcopfvMS3mwOlaDOnkhwsMITpeuUJZMLYrqLSVNHP1xnnqKr
-	 /kk5kUs9lmXworaXZ6rV6eZJSC+uBWPe14bSOcIZJx/lfGhLE5c81s7LAvg681tR4659JkYBKCDG
-	 v8+EXzb6f/t9y8HEvkriAH0bUH1J5BhT62pAqKa4aAL9LZ0Slbmjpq9Pa4vW/ovjI4pxAmKKnhJb
-	 18TLClKxeslcLU7ncNBDdhI4vfhQ1Ek+1Kec6vPRAZQhO14tfLBqVlfzXTxTj/C8J7FgwAzksit1
-	 eEh3oglHaxd9jqupnRNe8EOUe12KtDSkl/GAHglHTg5AznrXt8dEk5nmAr05pFx0GMwUsl+uVFF7
-	 l5Npn0JbKgDXe+AX/KVK+vZ89nqIw5o0+IcoOjae+4VzInmm0st6jm3bkmtNBoZV0NS/uJ3ncsq0
-	 lWqkUoA+68d/MOazsNa+05Ki/5nB6IbbCPlFlIf30V6OyLdsbXaJeyTpbP+Z5Wq+SspyYx7+OaNK
-	 6tReNH7ftCF8Z7w0503A9DyNwy5bkziXWfdNKATNFE8DkKBR0vR7bChaRAuAhjxfaOuSy+d2cwm0
-	 L/FZtFMxQDsjDWX57grG5a69OC0Blm0uYIQc3ud6zuk9PTg8ZVFyB01WvWbbCbneFWXFncpg95oB
-	 cs/Vqiv5iXiSVW4tPur6DGKOqzZaIicoWShENYzWGoRoobPsi5ZWqxRoKXoJH3cPLoD/2nQXMZeP
-	 QDuJK52ij8LDgp/yQPV9ZZW0yyQHihFdtujNFW0zGX9IYyf0dwlXmYwIKcZMT30pt8OOXRSCAxWJ
-	 oRd/WyCgW5oHuKCOWmf8SJL7al2hjAnmACklj/cQh0a1eZxw==
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-X-QQ-USESPAMBG: true
-From: pikaball <pikaball@foxmail.com>
-To: Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=PaZGncb/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=inria.fr; s=dc;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=hpvN+hh25kC1zVp6DPhwHzxw/x++vArNC5/u1MxABfU=;
+  b=PaZGncb//Rmqs5RsUYbyej11w9bYPPXab6KtbKCosa1AvaYi6t38TWtL
+   Vp1hb9/zUeoQgLb/SjCfuoYrRPst7aMorbaFFexMazGbkqhGSyUeG6myp
+   nLAbiwMDkXeSf2HYXOUovyRYz72609VKVOBSwvwZUdlGr3Z0D4nO98aro
+   U=;
+X-CSE-ConnectionGUID: 4RHP0TMfTrGbCvK6xG5zCQ==
+X-CSE-MsgGUID: rWnTlhB5SKq7gkZvCc9KiQ==
+Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=keisuke.nishimura@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,122,1794870000"; 
+   d="scan'208";a="311753689"
+Received: from nr-lil-536.grid5000.fr (HELO gros-76.nancy.grid5000.fr) ([194.254.60.35])
+  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 14:18:52 +0100
+From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+To: Frederic Weisbecker <frederic@kernel.org>,
+	Kees Cook <kees@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	David Hildenbrand <david@kernel.org>,
+	Rik van Riel <riel@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Frederic Weisbecker <fweisbec@gmail.com>,
+	Wanpeng Li <wanpeng.li@hotmail.com>
+Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Ingo Molnar <mingo@kernel.org>,
 	linux-kernel@vger.kernel.org,
-	Jeremy Jean <Jeremy.Jean@oss.cyber.gouv.fr>,
-	pikaball <pikaball@foxmail.com>
-Subject: [PATCH net] net/sched: sch_qfq: handle reentrant qlen_notify in qfq_dequeue()
-Date: Wed, 23 Dec 2026 21:17:32 +0800
-X-OQ-MSGID: <20261223131732.b251d18a-1-pikaball@foxmail.com>
+	linux-mm@kvack.org,
+	Keisuke Nishimura <keisuke.nishimura@inria.fr>
+Subject: [PATCH v2 1/4] sched/cputime: Clear pending vtime at fork
+Date: Wed, 23 Dec 2026 14:18:28 +0100
+Message-Id: <20261223131830.478701-1-keisuke.nishimura@inria.fr>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,125 +89,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-qfq_dequeue() caches q->in_serv_agg in a local pointer before calling
-qfq_peek_skb(), which invokes the active child qdisc's ->peek()
-callback. A child qdisc may drop its last queued packet during ->peek()
-(for instance sch_netem feeding a zero-limit child qdisc) and call
-qdisc_tree_reduce_backlog(), synchronously re-entering
-qfq_qlen_notify() -> qfq_deactivate_class() -> qfq_deactivate_agg().
+With generic vtime, CPU time below TICK_NSEC stays pending in
+task_struct->vtime. A forked child inherits the parent's pending vtime,
+which can then be accounted twice.
 
-When that occurs for the last active class of the current in-service
-aggregate, qfq_deactivate_agg() already charges it and selects a new
-q->in_serv_agg via qfq_choose_next_agg(), unlinking that newly chosen
-aggregate from its group slot with hlist_del() (setting pprev to
-LIST_POISON2) and advancing grp->S.
+Clear the pending vtime of the new task in copy_process().
 
-Once qfq_peek_skb() returns NULL (len == 0), qfq_dequeue() continues
-with its stale local in_serv_agg pointer and invokes
-qfq_choose_next_agg() a second time:
+This bug was found with the help of verification and testing. I used
+coding agents to help write this patch.
 
-1. If another aggregate is eligible, the second qfq_choose_next_agg()
-   overwrites q->in_serv_agg and strands the previously chosen
-   aggregate: it still holds active queued packets, is no longer
-   q->in_serv_agg, and has already been unlinked with LIST_POISON1/2.
-   Subsequent class deletion, qdisc reset, or netns teardown enters
-   qfq_slot_remove() and faults in hlist_del() on LIST_POISON2:
-
-  [    5.827915] Oops: general protection fault, probably for non-canonical address 0xfbd59c0000000024: 0000 [#1] PREEMPT SMP KASAN NOPTI
-  [    5.830230] KASAN: maybe wild-memory-access in range [0xdead000000000120-0xdead000000000127]
-  [    5.832782] RIP: 0010:qfq_deactivate_agg+0x1a3/0xc40
-  [    5.842289]  <TASK>
-  [    5.842538]  qfq_qlen_notify+0x1b8/0x260
-  [    5.843489]  qdisc_tree_reduce_backlog+0x13f/0x440
-  [    5.844013]  qfq_delete_class+0x24a/0x530
-  [    5.845912]  tc_ctl_tclass+0xf5e/0x1230
-  [    5.851647]  rtnetlink_rcv_msg+0x37a/0xab0
-
-2. If no further aggregate is eligible on the second call,
-   qfq_choose_next_agg() returns NULL and qfq_peek_skb(NULL, ...)
-   dereferences a NULL pointer.
-
-Reload q->in_serv_agg and retry whenever q->in_serv_agg changes or the
-peeked class becomes inactive across qfq_peek_skb() (bounded because
-each deactivation removes an active class and reduces sch->q.qlen), and
-return NULL when qfq_choose_next_agg() finds no eligible aggregate.
-
-Discovered by an AI code review agent and reproduced in QEMU (KASAN) on
-an unmodified kernel without error injection: attach a root qfq qdisc
-with two classes on lo, place sch_netem (delay) feeding a zero-limit
-child pfifo under the first class and a normal pfifo under the second,
-enqueue one packet into each class, let the delayed packet expire on
-peek, and delete the second class.
-
-Before this patch, deleting the second class faults on LIST_POISON2 in
-qfq_deactivate_agg(). Tested against the reproducer in QEMU after this
-patch, confirming clean packet delivery from the second class and clean
-class deletion and qdisc teardown; tc-testing selftests were not run.
-
-Fixes: 462dbc9101ac ("pkt_sched: QFQ Plus: fair-queueing service at DRR cost")
-Cc: stable@vger.kernel.org
-Signed-off-by: pikaball <pikaball@foxmail.com>
+Fixes: 2a42eb9594a1 ("sched/cputime: Accumulate vtime on top of nsec clocksource")
+Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
 ---
-Note: A separate stalled series on netdev from Nov 2026
-(https://lore.kernel.org/r/20261112164954.2786444-2-Jeremy.Jean@oss.cyber.gouv.fr,
-currently in changes-requested due to issues in its deferred_enqueues
-replay logic for duplicating netem) also touched qfq_dequeue() peek
-revalidation. The crash fixed here does not involve netem duplication
-or recursive qfq_enqueue(); it triggers via ordinary drop-on-peek ->
-qdisc_tree_reduce_backlog() -> qfq_qlen_notify() and needs only the
-minimal qfq_dequeue() recheck above.
+v2:
+- Split the fork and exit fixes into separate patches (Frederic)
+---
+ kernel/fork.c | 1 +
+ 1 file changed, 1 insertion(+)
 
- net/sched/sch_qfq.c | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
-
-diff --git a/net/sched/sch_qfq.c b/net/sched/sch_qfq.c
-index 3e2b40b..bdade13 100644
---- a/net/sched/sch_qfq.c
-+++ b/net/sched/sch_qfq.c
-@@ -1104,17 +1104,24 @@ static void qfq_schedule_agg(struct qfq_sched *q, struct qfq_aggregate *agg);
- static struct sk_buff *qfq_dequeue(struct Qdisc *sch)
- {
- 	struct qfq_sched *q = qdisc_priv(sch);
--	struct qfq_aggregate *in_serv_agg = q->in_serv_agg;
-+	struct qfq_aggregate *in_serv_agg;
- 	struct qfq_class *cl;
--	struct sk_buff *skb = NULL;
-+	struct sk_buff *skb;
- 	/* next-packet len, 0 means no more active classes in in-service agg */
--	unsigned int len = 0;
-+	unsigned int len;
+diff --git a/kernel/fork.c b/kernel/fork.c
+index 5efceb8d58a7..ebf5efa58423 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -2229,6 +2229,7 @@ __latent_entropy struct task_struct *copy_process(
+ 	seqcount_init(&p->vtime.seqcount);
+ 	p->vtime.starttime = 0;
+ 	p->vtime.state = VTIME_INACTIVE;
++	p->vtime.utime = p->vtime.stime = p->vtime.gtime = 0;
+ #endif
  
-+retry:
-+	in_serv_agg = q->in_serv_agg;
- 	if (in_serv_agg == NULL)
- 		return NULL;
- 
--	if (!list_empty(&in_serv_agg->active))
-+	len = 0;
-+	skb = NULL;
-+	if (!list_empty(&in_serv_agg->active)) {
- 		skb = qfq_peek_skb(in_serv_agg, &cl, &len);
-+		if (q->in_serv_agg != in_serv_agg || !cl_is_active(cl))
-+			goto retry;
-+	}
- 
- 	/*
- 	 * If there are no active classes in the in-service aggregate,
-@@ -1151,7 +1158,11 @@ static struct sk_buff *qfq_dequeue(struct Qdisc *sch)
- 		 * choose the new aggregate to serve.
- 		 */
- 		in_serv_agg = q->in_serv_agg = qfq_choose_next_agg(q);
-+		if (!in_serv_agg)
-+			return NULL;
- 		skb = qfq_peek_skb(in_serv_agg, &cl, &len);
-+		if (q->in_serv_agg != in_serv_agg || !cl_is_active(cl))
-+			goto retry;
- 	}
- 	if (!skb)
- 		return NULL;
+ #ifdef CONFIG_IO_URING
 -- 
-2.56.1
+2.34.1
 
