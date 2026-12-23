@@ -1,107 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.134
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798031565;
-	b=WZL09hH/Xhhohmxwn7USJ9JAz0o8nzeSezxs78XTMmzJFNEJZIEzCNgvzargTE8pTVsU
-	 qfgX36bWBtmJAlITtkzJk7dSLqg9JzGd/bZjK8bNFwYSL7OU9gfS7BbVwPMoiqSjepsrr
-	 1AaYjmsIMTJvcyrWRpXumjDVaQLOs/WQdTPsqmIMeDSBVefcXPCJXTmawledKjtK3cbrc
-	 TzK++i4tVhsVxfCNnygoFG8EgPzrNljKrvdGHaBf5Wj88Npe35x+ycmkyoW8aQRZJSDj3
-	 c4p9/B4jOs2xP0pZkkVcJjXvUlhO0GKcv3AdLPc3vMYN/WkTWxW/sqvqFFb3hspSBpg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798031565;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=vsIM0YFBg1Dj3PbhJJV1cU1O+66S4DqJUFi0I58XAgM=;
-	b=fxDQo/TNP/lXIizEzLYVQ9qDR4FfcFx164xy1au907f1nDK69Hx4gTPb1SBGP4jDouMo
-	 xcfWVfXG6fSZCsJN7lfIK8ea8rE02ZAAC/x5Nj/QY5uYYE/gbq0MfTBxw18u04dVlTNQU
-	 f/7V+k2+vVHJYfSUAKaCJulXjHEGt/XcMucjl67nXRdhnWp7+fZy2Qmcw/gsnIkWdrQwz
-	 VEKlfRvZdcaJFdkcTbAte7Fj0tyZfWD4zB/inWzLLb9IBTYMd23MqabKM8fGsvAzJWmH7
-	 tnRBu40tElgAy74BLjZD/Bc2xXylXXLUHhOnI9FVOCkCNOVdeWnaTaxSIx4bYtyPpIQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nqcakzj2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.134
-Received: from mail-oo2-f6.google.com (mail-oo2-f6.google.com [74.125.231.134])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=116.203.77.234
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798031598;
+	b=cxZZXza8VWCZYAo1ccb3r6Eny2DHyY6eNhMlPxSaDwEwLDBG+0Rno3TIcL/uc4kBFH/M
+	 Ul/3tKDjPlEmcNGKpxhBBqcNqLYJEbQ8FpqAu2RgjDGthzyyG0Zmwfkl9dXm9j6ZnPZa5
+	 +kLVtVvvqe/ytvKkT0BVZHuNssK7QlVih/G94HvP7MRKzhB4LLcY/sgZ57Q3CP8vSDXVb
+	 v5xjMIcjPBiRzm2EzNJ5QEyaaqTpd9/MAuukBdh+e6Wjse3GLVJfAB82tmLOtC4KuXRGS
+	 uIymeBkRE/k7c5id9uGNtsgDNWzueFJLX84gC30+s36sdQ4zvW6QjO/ipC72JV4cFyA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798031598;
+	h=DMARC-Filter:From:DKIM-Signature:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Developer-Signature:X-Developer-Key;
+	bh=iWuragCELbJmYNXQEEEoTNr6KTL7htnRrhd65guvBHc=;
+	b=PV19Q2O7XU7qK1/NJixEtkRWa56zeW/BsgXFxK5fZFMDJk6AwcX5zPnbbkL274acjxAa
+	 cLVFXeemcmhEjIfrMF2G/gQALHtoSB2wbfzpgsaVQHKTv9WySPeBAf3/A8ne5Gr8rQz6Q
+	 HM1ym44xE/hrJHQMbOmbBCuMo/FAAmabsqnbiFW1g/HmXJ188CMmAvOvmH0FjUM5zkVZK
+	 R/rC7Eo+h/quViLUIGvxKGp1zQLiOLbUE341RkNZSa7wVLV2SLYMKcWFA71vWu2tFlBAy
+	 kL5w8xMTySsWAESCbZH5Dbc9ioP25XZsARfx7JV2nuRVELNMUPgin8Fo80mwE9s2uvA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=fris.de;
+	spf=pass smtp.mailfrom=fris.de;
+	dkim=pass header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=pVpiAPxi;
+	arc=none smtp.remote-ip=116.203.77.234
+Received: from mail.fris.de (mail.fris.de [116.203.77.234])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93639606A337
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 13:12:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93639606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8946E606A31A;
+	Wed, 23 Dec 2026 13:13:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8946E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nqcakzj2
-Received: by mail-oo2-f6.google.com with SMTP id 46e09a7af769-86656924352so432774a34.1
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 05:12:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798031564; cv=none;
-        d=google.com; s=arc-20260327;
-        b=qqHfiPnDhvjp0opk+Hf5buR918+g7i0qd9kXSzFeuL6Gzyf4fCnpTmE/OWC8n+1KiU
-         HGJHstonQfd/K0sKhqXrxoZpqRSdXhj43tuhuTTjOxceXWCnBNm1UPiW4a2XNQES329O
-         TVLUjjNFsP6kxmoT3q1NHmXcQjmxaXWFH48Mu7FQmabOHpAKC8rdwAG+aPPagWJjg79y
-         Kc6Qs1C/qw+jBEUbhaCtDgBb0DSq9fbVdWCni4cG1oBtuXchoHS14/GHQCkga7Pdqb3e
-         mHjCvsbFmVDXUBwCqK9x0c9YMlwhEYpVPqoUx/pzaMEqBNPkZ62PCKxMVvdSdOeWVJCK
-         h7lQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :mime-version:references:in-reply-to:dkim-signature;
-        bh=vsIM0YFBg1Dj3PbhJJV1cU1O+66S4DqJUFi0I58XAgM=;
-        fh=EwozsxqJn9ZZApEDtmV8fyYW4IPqszRK7uUGXd8SPK8=;
-        b=GNoQvdbIgJpqL+jIiQypm/3u5va342T2MyVUV9yMYHW67JjyXZOKzkffnOmWDp9+Ha
-         kPQqQuiegyFhjeafSoUhE2JLCRZuRZcaYZgto7lSe7DpMRxm3UbMqAbZTW1TWleC82DC
-         gMOFodastqp2zz/eUVDqV2QMyKgnHrN11Aso9g1GOJRNtFieFKwVyYj/85du4sCRGyxo
-         l9rb+aw0E3CeK0PPn0l8zSota3OfBVaxKyv2UErqjZHtYpYwUeLsMMXmowG+gDM1ISJ1
-         iaTePnIY/F8o+t17G7QZCKekuIqh6gdbSJ5yxy+2Kov2wdPR9QhJdpcuZyJkqeACqd5o
-         wRMg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798031564; x=1798636364; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:references:in-reply-to:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vsIM0YFBg1Dj3PbhJJV1cU1O+66S4DqJUFi0I58XAgM=;
-        b=Nqcakzj2/1i3cGG+ShCdL/Uw0rc2U7mcV2xRGHeKcY2Db53mrD+JZPDm5QkEFkZLvs
-         hVimrCaMk4kgQ6t0uhiyd1SfIYHqcWEX29IAOr/w7n70PK1lVa4DHNCef7ytv2cfOBp7
-         x4M4TT4ZEiggTQihcutFWw6vn5a/i0L1OfoHUJbG2iG3aNJ8utdBKBG46Go8feEM/UqE
-         TOAHuon+WhDmt6qFcpohbrok7TBSoEicF4biSoAkXYd6ufcIjftqVLuWySmVl4GEZtKO
-         1NEYG0yVZLZBTFI/CG7tZ4JzEAzqncv4NtgunGx4cMhYeHVMbiYCfpMsJ392k6YnW3sj
-         wmXw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798031564; x=1798636364;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:references:in-reply-to:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vsIM0YFBg1Dj3PbhJJV1cU1O+66S4DqJUFi0I58XAgM=;
-        b=xYr0lStlBCfnVOeDYSjMMA/5FNoobyUpm5PKO3DUfrfYKFAg4MOsitheiwkipvSTfU
-         wIvLOBjyy11YVQ23/b+KctecKzdTtoLmIW97xbi5uChsKnlri9me+OdHN1RdDRs/6Xsg
-         pBXnvIdd3O7kBm3dk7bi6VrISYQtjRtUqQTlKhjZlyDY/utJHJ17OTZiT8NXl+8b2m0P
-         RDbeLsXmTcEW4ZYWY4y5okYf8LjXnY5jtowV7l3gJ98n1I7Yo/Mynsjv63w3vhNJ5IHv
-         VFnoJlu/+3A++9JgvAs23obVhEfVyutqy9B/SQWSFqZhC2syhj9mzRGAL85UawnvG7Bi
-         ZmCw==
-X-Forwarded-Encrypted: i=1; AL+hErHZjw6VfAalxqLqJbnwh9oOQCY2mFWTnyZf1fQZLzdr+IKpvHnH6uFbnz9QZIGGGKxIRKlc+iSwbh5x2Gc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE0hcQaXSWs0dIeIAC4/YZr5kLzE+8yu4inCMRqi5XenfJbHi6D
-	f+9AHl1NDyOL60rcAtJcl7hgwTAGDaoU4A4/6dMqGPlmwHYYEUqsUtQchz6iOBDcUGTt2HuJZpz
-	GIckh+JoH9mflyRdY8jTh2QaEdeZjLGU=
-X-Gm-Gg: AZFdTZdSQ2cDjwLG8uHxDIaJ7OGMaVRRLwBUOW90VKgtpleALalodeE0V4j2sM+9L/U
-	HzN9E/LKcNf3EdXCNGMCWr4/CHnn8Gnn9Ws7UnTpb9ErK/+dpvhJZsbUQOk6wMybZmFPUFmRlYw
-	qtGeN3MeisDIOMdZFYskjpE0K9tdW8IQNnKPUGDu5eGt8Dc6+E4a+RvO8V2dOYpHw4v5QMU4Fvy
-	AuHL/15/yQfYUYIB7H2ISz+eHTvUCC0WMCAsbbdqRkF8pfNsHWnVimHsGDRcLSM1Ds/T1k9XY7z
-	wK70wUnnKABHkkkLDyyQVLj7uj5D2/gSYXPtiPdTzzyvUzjumAgHmiZkXwrTiFj2ewinREvdFbz
-	3shwQB3ume232gKxcUwhMTj/5G2cZJJZfdTQ1VV5cKznKjX0sMmNFzZpQ
-X-Received: by 2002:a05:6820:341c:20b0:717:da:ba2f with SMTP id
- 006d021491bc7-73ac62a34abmr3321929eaf.49.1798031564482; Wed, 23 Dec 2026
- 05:12:44 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 23 Dec 2026 05:12:44 -0800
-In-Reply-To: <6b9249c94c4e036fc1d9bfcf506e382f13900314.camel@linaro.org>
-References: <20261221-regulator-s2mpb02-v3-0-98160fd7eabf@gmail.com>
-		 <20261221-regulator-s2mpb02-v3-3-98160fd7eabf@gmail.com>
-	 <87d888170d540764f8e64c5fa127b9190072a775.camel@linaro.org>
-	 <CANiBRxfM4Edo0YRWFeyGUQqrB1J-WgJkdSrbnUoj9-Jg0-Wouw@mail.gmail.com> <6b9249c94c4e036fc1d9bfcf506e382f13900314.camel@linaro.org>
+	dkim=pass (2048-bit key) header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=pVpiAPxi
+From: Frieder Schrempf <frieder@fris.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fris.de; s=mail;
+	t=1798031594;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=iWuragCELbJmYNXQEEEoTNr6KTL7htnRrhd65guvBHc=;
+	b=pVpiAPxinrtH5tHxk/wrvDK16ZmquS2pxLXGLtGz0pK+9Ye7OJjy93KY4ED2annXOqMNIR
+	l20z/Rm2Zrac66uC/v2Epq5JltfKGqM7iqASrtzqP7iBVn4fDl9pS0uirES+nfnE4mln91
+	TFYFwAwKrOWdeiQhqlgd7fpUNx573DNOCWUADehaw4/nSfLnllc7Wdo+JJLxt15f8ePZv9
+	XZfYV2CS3ggaWOW/436j+rqxKKXcaIzXUomJvtAj2qFFqiSH2IoGzhFlXFi8EaqW75LDD5
+	poBdRU5vkISZzdHZuHxGpNU035QCkptbSmmnSEawhXBox2ysh2nYOYRifZTjwA==
+Date: Wed, 23 Dec 2026 14:12:58 +0100
+Subject: [PATCH v7] firmware: dmi: Add support for reading the SMBIOS3
+ entry point from DT
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,65 +57,203 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Jiang Tianyou <jiangtianyou189@gmail.com>
-Date: Wed, 23 Dec 2026 05:12:44 -0800
-X-Gm-Features: Aa3M54qQmCWQkQ1wxMvOFkOQiGb6Ckl4vwVd20NrOVN49HubTZcekJv9-ImBV5s
-Message-ID: <CANiBRxdxe7OSKOeyyK2NCR-jWpgRL5xWtQnoJvWhQX7QhdJW9w@mail.gmail.com>
-Subject: Re: [PATCH v3 3/4] mfd: sec: Add support for Samsung S2MPB02
-To: andre.draszik@linaro.org
-Cc: krzk+dt@kernel.org, conor+dt@kernel.org, lee@kernel.org, 
-	broonie@kernel.org, lgirdwood@gmail.com, robh@kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-leds@vger.kernel.org, mfd@lists.linux.dev, 
-	linux-samsung-soc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261223-dmi-smbios-from-dt-v7-1-6195c162e1cc@kontron.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ6CMBBFr2K6dowdpEZX3sOwoO0go2lrOpVoC
+ HcXcO/yJe+/PyqhzCTqvBlVpoGFU5zhuN0o17fxRsB+ZoV7NBqxAh8YJFhOAl1OAXwBU2Nb6a4
+ +1Cer5uEzU8fvNXptfiwveydXltJi9Cwl5c/6OpjF+3swGNBQOWzRWSLt6fJIseQUdy4F1UzT9
+ AUBas5jyAAAAA==
+X-Change-ID: 20261223-dmi-smbios-from-dt-652a31f5459b
+To: Jean Delvare <jdelvare@suse.com>
+Cc: Adriana Nicolae <adriana@arista.com>, Ard Biesheuvel <ardb@kernel.org>, 
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
+ Rob Herring <robh@kernel.org>, linux-efi@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Frieder Schrempf <frieder.schrempf@kontron.com>
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6308;
+ i=frieder.schrempf@kontron.com; h=from:subject:message-id;
+ bh=RLB3RXDo1P3Z7Gc2fhnD6i2nPQRm4VmxcX0MGH1ZKOc=;
+ b=owGbwMvMwCWWWSatKlDTJMZ4Wi2JIVv7xMPcaecZjszLTp5y/Pf2uLAfPtm56sb7Wjas9c/c3
+ Gt+5p1NRykLgxgXg6yYIosUv8VrW7NYH/lj1VEwc1iZQIYwcHEKwERC5zMy9L/5fLTmxOxbD//v
+ ruI1Wt7Duv/mqe2mX9T57mXM75j19ifDP5vCOap/zGsELXsvWe6WvSG198K9oKff2ryeh6q8O6C
+ 5hxsA
+X-Developer-Key: i=frieder.schrempf@kontron.com; a=openpgp;
+ fpr=1A0F38EB3D365D4C1FC67B5A69761B25107C8216
 
-Hi Andr=C3=A9,
+From: Adriana Nicolae <adriana@arista.com>
 
-On Tue, 2026-12-22 at 17:12 +0000, Andr=C3=A9 Draszik wrote:
-> I'd prefer adding a regmap_irq_chip for S2MPB02 in sec-irq.c to match
-> the other Samsung PMICs rather than special-casing it together with
-> S2DOS05 (which has no interrupt support at all).
->
-> Both S2MPU02 (regulator child only) and S2MPG11 (no child consuming a
-> PMIC IRQ) already register their regmap_irq_chip in sec-irq.c even
-> without an active consumer. That way:
->
-> - With 'interrupts' in DT: regmap_add_irq_chip() masks the
->   interrupts in INT1M at probe and avoids potential spurious
->   interrupts.
->   For the remaining undocumented bits in INT1/INT1M, you can add an
->   _UNUSED entry covering the rest of the register (similar to
->   S2MPG10_COMMON_IRQ_UNUSED / S2MPG11_COMMON_IRQ_UNUSED) so all 8
->   bits get masked.
-> - Without 'interrupts' in DT: sec_irq_init() already returns NULL
->   without requesting an IRQ (and with your patch 1, suspend/resume
->   won't touch it).
-> - Future child drivers (like the flash LED) get the IRQ domain
->   without needing another MFD change.
->
-> Marking INT1 (0x01) as precious in s2mpb02_regmap_config (and INT1M
-> as non-volatile if cached) does make sense.
+On non-EFI systems booted with a device tree, the kernel has no way to
+find the SMBIOS tables. The SMBIOS reference specification only defines
+discovery through the EFI configuration table on non-x86 systems.
 
-That makes sense, and I have updated my local v5 draft accordingly:
-adding s2mpb02_irq_chip in sec-irq.c with S2MPB02_IRQ_IRLED_END
-(BIT(5)) and S2MPB02_IRQ_UNUSED (GENMASK(7, 6) | GENMASK(4, 0)),
-marking INT1 (0x01) precious, and keeping INT1M (0x02) non-volatile
-under REGCACHE_FLAT_S.
+The "smbios3-entrypoint" property of the /chosen node (dt-schema
+chosen.yaml) carries the physical address of the SMBIOS3 entry point
+structure. U-Boot sets it when it generates SMBIOS tables, so the
+tables are also available to kernels booted without EFI.
 
-I also checked INT1M on an SM-G9209 (Exynos7420) board: its boot
-value is 0xdf (bit 5 unmasked, matching the remaining 7 bits), and
-masking it to 0xff works cleanly without affecting the regulator rails.
+When not booted via EFI, read the entry point address from that
+property and parse the tables from there. EFI configuration tables
+keep taking precedence, and the legacy memory scan fallback still runs
+if the property is absent or does not point to a valid entry point.
+Entry point addresses that do not fit into phys_addr_t are rejected.
 
-One small detail: since INT1 is clear-on-read in Samsung's vendor
-driver (so ack_base is omitted), would you prefer setting
-.init_ack_masked =3D true on s2mpb02_irq_chip so regmap_add_irq_chip()
-performs one initial read of INT1 to clear any bootloader-latched
-status, or keeping it omitted to match s2mpg10/s2mpg11?
+On arm, arm64 and riscv, DMI support depends on CONFIG_EFI, so the
+kernel must still be built with EFI support, even though it is not
+booted via EFI. On x86, the device tree is unflattened only after the
+DMI scan, so the property is not used there; non-EFI x86 systems keep
+relying on the legacy memory scan defined by the SMBIOS specification.
 
-I'll hold v5 until the rest of the review comments settle so we don't
-reroll too quickly.
+Signed-off-by: Adriana Nicolae <adriana@arista.com>
+Signed-off-by: Frieder Schrempf <frieder.schrempf@kontron.com>
+---
+This is a resend of Adriana's series [1], which got reviews from Ard and
+Ilias up to v4 but was never applied. The DT property it relies on has
+since been added to dt-schema (chosen.yaml, "smbios3-entrypoint") [2],
+and U-Boot already sets it when booting without EFI.
+
+I dropped the Reviewed-by tags from v4, because the property parsing
+changed in v6.
+
+Changes in v7:
+  - Reject entry point addresses that do not fit into phys_addr_t, to
+    avoid truncation on 32-bit kernels without 64-bit physical addresses
+    (Sashiko).
+  - Document in the commit message that the property is not used on x86
+    and that arm, arm64 and riscv still need CONFIG_EFI (Sashiko).
+  - Link to v6: https://patch.msgid.link/20261223-dmi-smbios-from-dt-v6-1-3c2a2cbee1de@kontron.com
+
+Changes in v6:
+  - Accept the property as one or two cells, matching its "address"
+    type in the dt-schema binding (U-Boot writes two cells).
+  - Use of_chosen instead of looking up /chosen.
+  - Fix the comment at the call site: the DT is only consulted when not
+    booted via EFI, not when the EFI lookup fails.
+  - Fix kernel-doc and checkpatch warnings.
+  - Change the subject prefix to "firmware: dmi:" and reword the commit
+    message.
+  - Drop the Reviewed-by tags (see above).
+
+Changes in v5:
+  - Removed linux,smbios3-entrypoint.yaml file and the first patch.
+  - Renamed property to "smbios3-entrypoint".
+
+Changes in v4:
+  - Renamed linux,smbios3-table.yaml file, removed mention of ARM/ARM64
+    (Patch 1/2).
+  - Drop the second definition of dmi_scan_from_dt() and fold checking
+    for CONFIG_OF (Patch 2/2).
+  - Drop unnecessary goto on the success case (Patch 2/2).
+  - Replace magic number for entrypoint size with SMBIOS3_ENTRY_POINT_SIZE
+    definition (Patch 2/2).
+
+Changes in v3:
+  - Removed linux,smbios-table property, only keep the SMBIOSv3 property
+    (Patch 1/2).
+  - Search DT for linux,smbios3-table only, removed the code searching
+    for the previous property (Patch 2/2).
+
+Changes in v2:
+  - Add missing Device Tree binding documentation (Patch 1/2).
+  - Split the original patch into a 2-part series (binding + driver).
+  - (No functional changes to the driver code in patch 2/2).
+
+[1] https://lore.kernel.org/all/20251031115917.713105-1-adriana@arista.com/
+[2] https://github.com/devicetree-org/dt-schema/pull/177
+---
+ drivers/firmware/dmi_scan.c | 52 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+
+diff --git a/drivers/firmware/dmi_scan.c b/drivers/firmware/dmi_scan.c
+index a3f7dabd49554..4597dab574903 100644
+--- a/drivers/firmware/dmi_scan.c
++++ b/drivers/firmware/dmi_scan.c
+@@ -11,6 +11,7 @@
+ #include <linux/efi.h>
+ #include <linux/memblock.h>
+ #include <linux/random.h>
++#include <linux/of.h>
+ #include <asm/dmi.h>
+ #include <linux/unaligned.h>
+ 
+@@ -18,6 +19,8 @@
+ #define SMBIOS_ENTRY_POINT_SCAN_START 0xF0000
+ #endif
+ 
++#define SMBIOS3_ENTRY_POINT_SIZE 32
++
+ struct kobject *dmi_kobj;
+ EXPORT_SYMBOL_GPL(dmi_kobj);
+ 
+@@ -674,6 +677,48 @@ static int __init dmi_smbios3_present(const u8 *buf)
+ 	return 1;
+ }
+ 
++/**
++ * dmi_scan_from_dt - Find the SMBIOS3 entry point via the device tree
++ *
++ * Non-EFI bootloaders can pass the physical address of the SMBIOS3 entry
++ * point structure in the "smbios3-entrypoint" property of the /chosen node.
++ * The property is encoded as one or two cells.
++ *
++ * Return: true if a valid SMBIOS3 entry point was found, false otherwise.
++ */
++static bool __init dmi_scan_from_dt(void)
++{
++	char buf[SMBIOS3_ENTRY_POINT_SIZE];
++	const void *prop;
++	void __iomem *p;
++	u64 addr;
++	int len;
++
++	if (!IS_ENABLED(CONFIG_OF) || !of_chosen)
++		return false;
++
++	prop = of_get_property(of_chosen, "smbios3-entrypoint", &len);
++	if (!prop || (len != sizeof(u32) && len != sizeof(u64)))
++		return false;
++
++	if (len == sizeof(u64))
++		addr = get_unaligned_be64(prop);
++	else
++		addr = get_unaligned_be32(prop);
++
++	if (addr > PHYS_ADDR_MAX - SMBIOS3_ENTRY_POINT_SIZE)
++		return false;
++
++	p = dmi_early_remap(addr, SMBIOS3_ENTRY_POINT_SIZE);
++	if (!p)
++		return false;
++
++	memcpy_fromio(buf, p, sizeof(buf));
++	dmi_early_unmap(p, SMBIOS3_ENTRY_POINT_SIZE);
++
++	return !dmi_smbios3_present(buf);
++}
++
+ static void __init dmi_scan_machine(void)
+ {
+ 	char __iomem *p, *q;
+@@ -722,6 +767,13 @@ static void __init dmi_scan_machine(void)
+ 			dmi_available = 1;
+ 			return;
+ 		}
++	} else if (dmi_scan_from_dt()) {
++		/*
++		 * Not booted via EFI: the bootloader may have passed the
++		 * SMBIOS3 entry point in the device tree.
++		 */
++		dmi_available = 1;
++		return;
+ 	} else if (IS_ENABLED(CONFIG_DMI_SCAN_MACHINE_NON_EFI_FALLBACK)) {
+ 		p = dmi_early_remap(SMBIOS_ENTRY_POINT_SCAN_START, 0x10000);
+ 		if (p == NULL)
+
+---
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+change-id: 20261223-dmi-smbios-from-dt-652a31f5459b
 
 Best regards,
-Jiang Tianyou
+--  
+Frieder Schrempf <frieder.schrempf@kontron.com>
+
