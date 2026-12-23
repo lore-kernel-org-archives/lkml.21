@@ -1,98 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798057489;
-	b=D3+/rUCiCRj3dywXjgkHVDdaksS52+zwG583u4uk5jfyT7XB2Z2/J0UWwaeaZDImc8aT
-	 PzEvfWm9TwLs82ptcw/G6D+NfOTfWm7xvEzaLoPcLPpTDgRDiWV+SlVLETtLfUlEevxAQ
-	 FwnW8HbJHvO8T27/3HBjndN6LC7sW+Vb07uhyXR9xXdy3hv1abWBbnX8auVwyzEOenC1l
-	 CdrGKrt4SmmG2uqH24x3dB/dMAfXOcvXnVGggu5xtfwn/cg7Hma6BJtsU75KpxmPam2ST
-	 OtLzUyJCxLQOWNB/fgoXnql6iD3MBR/jz9YJ/jvXwA7NWVGjdaEJ1PF8KkPJ59ivu2w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798057489;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798057667;
+	b=xa1SOT4hE7m+Y2sGu++Ol22KAt68PGZddUXR5Vcd56u3IjVBdCMi7iz2QTWkWupEKDp+
+	 RPnZ8L5Yzn9NckGdMgXaoBlzL0T+GU+cpoOCrNgjPrV7904n3Ve1LM85WyGw9I/e8Jw7r
+	 mq3M3G9WH0dUOx0vxc3j0UmHW3ewlAn+MaKdKQGG3z4530oP3N58e/zPheUOWPirxwuLf
+	 FfNqu9tVgk29YszxIegiBWq0RD0xSMEjvk34d2nGnH2L5Kqb0sHbutEdIAx9YRfhecCY9
+	 8rJ88zj2v+2jzpzHX9RdewSTpExx5EaTMvbmGihNN1JscvFD8R/R2GyaVrCG4jPL3Pw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798057667;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=zGVy0mURIyj1HGYbtecLITlIuJ4KxhMiWmb1tMBE268=;
-	b=J2Dsa7wcYRgVN9gWqs9Hqqe6Cz6gejAQR/+wXYF965nWrhKv3h+TFEBNbNETvH7ITYmr
-	 Avp/XeP7Cc+YcnNaV7oK4tnyREQ/VRdTp79cTDXigslAkmg7c1D+Ix5h3kp8OxdtPqOod
-	 kx8HVP820z4igYrUo/pnMZgzSTuV0Vce5D74l/uIBpZepVIxMgFoUUHOfReYlJSxx0q6a
-	 BO7/sQsD3L3Yd6Skkc6jH4XrdfR/8twyhdhkezKfHzCEJIBhVEbloJcDH/ipHdZ8iYO10
-	 zR9wEdXCUxkBtvdiu/5GoqAfTLKvdsC+RIWLt7Nf04Pd9T5hdkgtLj8GT7SJAjVNoiQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=obVUQGPG;
-	arc=none smtp.remote-ip=209.85.219.54
-Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=nHywSR8K2VGHvPzEGFGRfGSEdhCW9MF78VHO8xR+Zw4=;
+	b=Pnq77zmc5+hoBHk7hk0+xWmrShxYLFutNnH1njjB2ct4JGVm2eO8YDGzJ0MjurErsBo6
+	 tnNHuNjJi4dL4uV1oFjTo+39rxvKQfeyXXRmj3N5huxDoI5htsyR6zyDjuHLK3xlDCpva
+	 KSVRl4IKLa6gWxZ8vLZ7RCOl7tOiPQbi1KUIsceOIlomSOczSpGOTBAF9eZCQ/PsXHkFR
+	 NAC7vvEDw2KNVlxtgIyB/YPCD3I2juyslqE9xVpFXhLfj+bVB/mcgnmIOI9CZiVI0CFlc
+	 jTF/HaYg3BlJ83QKi9Q/mvGlYerPIkZXu9RaSwXX3li3AS+TZ6jJQ8uqtX/8zHpPiWA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p2mYBgRj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8194D606A334
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 20:24:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8194D606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 174B2606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 20:27:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 174B2606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=obVUQGPG
-Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-926556efd5eso10771446d6.2
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 12:24:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p2mYBgRj
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8e1a4dbdabfso1453364b3a.2
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 12:27:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798057666; cv=none;
+        d=google.com; s=arc-20260327;
+        b=VYOsg6wEZOXyVH2fjNLENoFqVuVaxfW7pm66ndhNByEj5myWhITMmEA6dAtB8MlLl4
+         NmnFKyJ4TqyU0dpTUN7aUgEBrw1KHZCl1+0mANRWJBJV9k+BQ1y2F9UbFCWudwb36LE8
+         6n/qTbgk+zwg9IC/zM67MrMKFfDDAvlugE1Bnz0A6V++sLUq1j7vAsutvG75yv0xYrs4
+         9sWzuwNcJQpuAIiTLTw2CJBKHnuOscZ04Mh+BDoyMgmL0wOQ30/ZJGGGT+0DTpHegpbX
+         QBpLSlm+dIa8RnRBnlUV/Zy5U6ETiev+1wiXstaMYudZZOAV1gIr5N7hRViHfUqpL6w0
+         lTsQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=nHywSR8K2VGHvPzEGFGRfGSEdhCW9MF78VHO8xR+Zw4=;
+        fh=wi1MKxlQpyqXr0FqiWkg+fHswoeTIPSg0X6hP5cwkDU=;
+        b=PFnJHP2uSddtDz/5mfAJF2eINnnsplwDxlrUFxcnmzxz38MOU0z5WeWSCNEL7jmllv
+         LHY/kz0UUzsKJveXg/i7HWFyfUzX6+Rjkf8xM3Gz1AnwyuqJyX2CDk+7V+afCwvugn3h
+         zz5WC9vFBnUT5Q5FDlgGCIDtL2EQX3EOlpsje3f9sWxEcOFtHF7SRVugn80APKuAvY7d
+         0MNU50Bp42m2GWa/BkCQq4UtGy/6+rgCAmnHjH07ioLokrdFgizMDwDJsjhmCVZ3AkEb
+         bCYB/n0Wbp2IddEbjJC8ublcwKk5nfmOrHIGxWHlwUxpDSPf4RucJn7hCLOFSgvstA6M
+         RdJQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1798057488; x=1798662288; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1798057666; x=1798662466; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=zGVy0mURIyj1HGYbtecLITlIuJ4KxhMiWmb1tMBE268=;
-        b=obVUQGPGg3o62chlPB2a+jpu3wlffC1soEvP11foxAU2Ranhp1kooS1J17eSpezz4L
-         Yq2rBSvIeBT+SDnEL1MDDqc1WML4UBksvKDt4VGJ/1sT8DuV27QI9GigsU5VR844uY51
-         RAuPUQqkwXjIIQF0qeql/VXrnnTAHBlz1IrDK4nRMVJUM1o6hGmfmfWWqbqytc+tOOut
-         CgaPl+G5jGG4AVZj+PSWmVvdliiaFIwhS0p7cYKREm0pe5eJQi62kkP0ldswG/F87A1W
-         k+QArPzdxXOSlsxuq49nC8QASENP3hWDa5QxURMtcv3DkYc8uLeWMTdemzmtOzmT+iKE
-         S9Vw==
+        bh=nHywSR8K2VGHvPzEGFGRfGSEdhCW9MF78VHO8xR+Zw4=;
+        b=p2mYBgRjuEwgBx4A8+WgmsX6HHTx5PlTPrJss8oh+wsYn27TztzRcB8o47QDioGO/j
+         3Ahhxm6258EnwTHpyYtUs2HyOn9eTOHZsAPyeapYHudhmGxVgJZpA9d/R7aN8td7pZ5m
+         RXF/LAyAh24JuNq/tYZFOuz/ZT5iAh5skPK78ETBixbqzzBryegA2i63iYjzLhTcbvFC
+         lusb/F25FNo6+qlBugAG8OL2DWbBe87/FiJ+gQu3/CGSmUsu55Q64tUsjYN1Wh6tOlfK
+         6z6pqoTmc/R1TagYdUD5p5ZHb9XHob9Ife5c/hxP12I5s3d09cVT3+PYkalfTtW8DLzh
+         toxQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798057488; x=1798662288;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1798057666; x=1798662466;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zGVy0mURIyj1HGYbtecLITlIuJ4KxhMiWmb1tMBE268=;
-        b=D3fSIM9to11GX4aiaf2OUphETlLkMm6L4Vmv24tY/blv72Qpsp337XxVEIyDw4Y2yf
-         Hnqkr+TtPz0R02pDhfm0DQDCvwl3pGiWnUxOk5rJ8AlbibecjgPVxQIlITbkKqG/gI6k
-         FNo+2/4SSVLMiW4kI0qjl2AkogKcGv+DF3E8kvzKmWja7i6cqd630fn4u52TH3XzdXEc
-         UGFScPMwjIje7N1RHOHbOq2WOV1JaVi3HfiMOhVouGTYVBXYzH3f3dhFgiE/y6zj9/My
-         Xdop0AqyV9+fMyGPXAoQ7yQsodHFAziAly/fL+EGei4WrSmZ1TWfHsLMrMZM6wpLo5kd
-         VQRA==
-X-Forwarded-Encrypted: i=1; AL+hErHDpiuNancrKuomz8zIhFGwsWx6iK0ws446SNhuBh/y2KlX7mMxuMT+SYUyX/X3hRf4+3CTGdiSKhg/hlE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGHmae/UWqb6F24nDT0y3+N40pQSayfEK2phR/IC0GKRarWdcl7
-	mVOeSy/5MgG7SAfVK3NZNKlttDz1unWtPHiBMHH3PH4gLbiabVTDCamwJ//kwFzL4w==
-X-Gm-Gg: AZFdTZf6Z82CXu88ZxFj8VP4asNMBhwRPBusGGK3Jn6W+5LpmLjfUbfg02gkLupWnHS
-	xSN82Mp2LAaA0wu9gLhA4ilWCHnEe8zXYfWvvkt9vDK4V5KiBQMkitV7SgcOedqx91pUujeg7mh
-	yvu1e7z1l3lxiyrUEN8hfdMFps3Nwlvt7Dnw84JOi4urCe9y0xARPANqqCyir236RjsDB//sObf
-	WkhdkFPEYQgB0NaFKpy2iLfPAkAK0UoJFnCyf4A7mzJbo9+/Kd3wLyvL8u3hgQE0CXB6Afl8fw5
-	8+FKyQ+L8qSH7e6WaOJCKNxaT+XbTEB0Sp8Pz/+AhDt01UmFOTegBcsek79wmfy0Kzn74qRis/c
-	EOmkvx6rX+WNCBBiJ4NAor05Ny5enDp9WGWkPTrxFHEcWdkNRTACjZpC9F6mroqedfZbE8ojpQG
-	AghD6qY4yC1ndK8aqITGzZR+ZzwyRgz3JbWcNdMXiUNJPq/J23a/9EY/S0T7Bn1heWzvbVwHGKK
-	b5IgMQ7prNn8NeeVGhicAdhn9qsQuUrrUNAcU2dGhaR9+dKVpFjXJSgR2JQ/NAiXZ9BrVbLfB91
-	/lE1t7ODDZpqw4Y4HMvJA62IKcxNvBicJVLIKf9BiaxmTcpZlGnRQgaS82PMfuvXhkxskb4xddO
-	HavhA/xe82XY2Eu4vZg==
-X-Received: by 2002:a05:6214:c4c:b0:924:487e:d783 with SMTP id 6a1803df08f44-9249fc5ac32mr127314706d6.3.1798057488363;
-        Wed, 23 Dec 2026 12:24:48 -0800 (PST)
-Received: from rowland.harvard.edu ([2607:fb60:1011:2006:2008:aeb7:73d7:d8ff])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef37f30sm113912316d6.33.2026.12.23.12.24.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 12:24:47 -0800 (PST)
-Date: Wed, 23 Dec 2026 15:24:45 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: kayano050408@gmail.com
-Cc: Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v11 5/6] usb: gadget: gadgetfs: prevent ep0 event counter
- underflow
-Message-ID: <a080914e-b26c-4c54-838c-6398d0f4ebc7@rowland.harvard.edu>
-References: <20261212-gadgetfs-ep0-v11-0-a3b194680dd5@gmail.com>
- <20261212-gadgetfs-ep0-v11-5-a3b194680dd5@gmail.com>
+        bh=nHywSR8K2VGHvPzEGFGRfGSEdhCW9MF78VHO8xR+Zw4=;
+        b=wLkoxDpKhm8x/dSw612MjS48EqSdLOaoKWoEhTbHtxJETb/+l8o75zdt1CM39VlJ1C
+         igVZZod03Lzb0Xz3T67SxK3qXGfz2kgFqPmAJoLWuNw/Q6q1dWDCFVnRk3RrPIU4N8PB
+         Pfe4+KKWcrFGE4BEXXI+m/4Ye5PCOv6GBbFVpKVMmFteWSFCMkhM7NotmLpEmLn+0VX9
+         93+9XYWST8fWDwfJFfwhi1NUjEpyvkGSjWy4Ogt1tKDem41TA0tdJfDA99Z34688EhQ4
+         GjYNj0MC0zYxpYIh2eVPhDLwn8XrKPPec++UTwLaXAQWs/bc5FDOD2fCr0zxCnPTUHyw
+         FpzA==
+X-Forwarded-Encrypted: i=1; AL+hErH18/H65lUjlTf7KJBBP3PdXwg5H+eSFpT7xom+ZjKhbgCnAXtfC65Lmh2b98swNGJJ4wGBHpKhoAhqJpE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHD0ark7seKSlyL2p7fpbq5bzt7NAN7c2Cq0hWoHjYEgZ5Tj58C
+	WnsGDv6oMhjKiI2t227HDhvkKLgsqTqY9I9uK35AJXIsxjXK1Lm3kntpnJPDQCOywOMx+ZaHpUn
+	54y+sEOHLjJyqZSLR/lVU91ltLC1Wz8M=
+X-Gm-Gg: AZFdTZc3mTCuFRHOxrfZmNNoxSEhVX7q0NwYsem9LRMh9CJSqNSEyBENQtY0SSXm4Yc
+	aa2AnGjsFp1uiEmapjxwSQYy2b42tm5b+w7hb4Bur/riEkIxqBDd/bU280InGBD/ckJcgt5uKNs
+	7KrVYs1OiTSm8fYlQwJWCnb88y4PRyHSaC6fSDFZxD0YUIxA1rUdE5du8EimeU0YDElv/3o4YjR
+	DRaRRfERx5YTO38HWnuGjdLRhw2ETTKIFcqF19XYGwEdWQ+J54kJMIvADHGjFbWm8ebEUd5q9cF
+	7tf0b/p20q+oTC3dNd1wz/XqklbyUSnE4nwRuLjVpMjQj59WxLK04+nxdBggbOM9Ooh8vbRdcqD
+	2O3nKLSiMkcAi8JdYAs8s5u/0lWmo1DS5HJ3LKngeFZiAq9vb6qhDadIM2TxN6ew+HkxhZupRVn
+	jbfNWGHBTocm3SpXcEOrxmRaok4AjgRWxiKC9GW25KGfcRcv0N9hwTQaoKmjxcodfLe1X+qBAei
+	DHLDHY=
+X-Received: by 2002:a05:6a00:2e98:b0:8f2:280c:6b6e with SMTP id
+ d2e1a72fcca58-8f274e38675mr6130824b3a.57.1798057666377; Wed, 23 Dec 2026
+ 12:27:46 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,89 +106,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212-gadgetfs-ep0-v11-5-a3b194680dd5@gmail.com>
+References: <20261219044738.3926117-1-l1za0.sec@gmail.com>
+In-Reply-To: <20261219044738.3926117-1-l1za0.sec@gmail.com>
+From: Xin Long <lucien.xin@gmail.com>
+Date: Wed, 23 Dec 2026 15:27:34 -0500
+X-Gm-Features: Aa3M54p2Y0bI0Wkz3nn-bR7Byh9yf3LNQlskXsIf03mouN2Uot6UTNNslI97JQ8
+Message-ID: <CADvbK_eg5StGe5ryu=42Wx62orfsjvdzySxK-30hpGHjCvFgtg@mail.gmail.com>
+Subject: Re: [PATCH] sctp: include the last complete chunk header in OOTB scan
+To: l1za0.sec@gmail.com
+Cc: marcelo.leitner@gmail.com, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
+	linux-sctp@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, Dec 12, 2026 at 11:41:19PM +0900, Jing Lin via B4 Relay wrote:
-> From: Jing Lin <kayano050408@gmail.com>
-> 
-> ep0_read() snapshots dev->ev_next, drops dev->lock while copy_to_user()
-> runs directly from dev->event[], and subtracts the snapshot afterwards.
-> A concurrent disconnect, connect, setup, or another reader can reset,
-> deduplicate, or consume the queue in that window.  This races on
-> dev->event[], can drop newly arrived GADGETFS_SETUP events, and wraps
-> dev->ev_next if the queue shrinks below the snapshot.
-> 
-> Dequeue the events into a local buffer and update dev->ev_next before
-> dropping dev->lock for copy_to_user().
-> 
-> Fixes: 1da177e4c3f41 ("Linux-2.6.12-rc2")
+On Fri, Dec 18, 2026 at 11:47=E2=80=AFPM <l1za0.sec@gmail.com> wrote:
+>
+> From: Haocheng Yu <l1za0.sec@gmail.com>
+>
+> The out-of-the-blue chunk scan stops when exactly one chunk header
+> remains. A final four-byte COOKIE ACK or SHUTDOWN ACK is consequently
+> missed and the packet may receive the wrong response.
+>
+> Continue when a complete header remains, while still excluding a
+> truncated header.
+>
+> Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+> Fixes: 0ead60804b64 ("sctp: properly validate chunk size in sctp_sf_ootb(=
+)")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Jing Lin <kayano050408@gmail.com>
+> Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
 > ---
+>  net/sctp/sm_statefuns.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
+> index 6a4205d..c319a6e 100644
+> --- a/net/sctp/sm_statefuns.c
+> +++ b/net/sctp/sm_statefuns.c
+> @@ -3799,7 +3799,7 @@ enum sctp_disposition sctp_sf_ootb(struct net *net,
+>                 }
+>
+>                 ch =3D (struct sctp_chunkhdr *)ch_end;
+> -       } while (ch_end + sizeof(*ch) < skb_tail_pointer(skb));
+> +       } while (ch_end + sizeof(*ch) <=3D skb_tail_pointer(skb));
+>
+>         if (ootb_shut_ack)
+>                 return sctp_sf_shut_8_4_5(net, ep, asoc, type, arg, comma=
+nds);
+> base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+> --
+> 2.43.0
 
-This patch seems to be fine.  Probably because it addresses such a 
-limited and well defined problem.
-
->  drivers/usb/gadget/legacy/inode.c | 27 +++++++++++----------------
->  1 file changed, 11 insertions(+), 16 deletions(-)
-> 
-> diff --git a/drivers/usb/gadget/legacy/inode.c b/drivers/usb/gadget/legacy/inode.c
-> index 11a15040e..e0657b395 100644
-> --- a/drivers/usb/gadget/legacy/inode.c
-> +++ b/drivers/usb/gadget/legacy/inode.c
-> @@ -1278,6 +1278,7 @@ ep0_read (struct file *fd, char __user *buf, size_t len, loff_t *ptr)
->  scan:
->  	/* return queued events right away */
->  	if (dev->ev_next != 0) {
-> +		struct usb_gadgetfs_event	events[N_EVENT];
->  		unsigned		i, n;
->  
->  		n = len / sizeof (struct usb_gadgetfs_event);
-> @@ -1292,25 +1293,19 @@ ep0_read (struct file *fd, char __user *buf, size_t len, loff_t *ptr)
->  				break;
->  			}
->  		}
-> -		spin_unlock_irq (&dev->lock);
-> -		len = n * sizeof (struct usb_gadgetfs_event);
-> -		if (copy_to_user (buf, &dev->event, len))
-> +		len = n * sizeof(struct usb_gadgetfs_event);
-> +		memcpy(events, &dev->event, len);
-> +		if (dev->ev_next > n) {
-> +			memmove(&dev->event[0], &dev->event[n],
-> +				sizeof(struct usb_gadgetfs_event)
-> +					* (dev->ev_next - n));
-> +		}
-> +		dev->ev_next -= n;
-> +		spin_unlock_irq(&dev->lock);
-> +		if (copy_to_user(buf, events, len))
->  			retval = -EFAULT;
->  		else
->  			retval = len;
-
-I guess it really doesn't matter that the events get consumed even when 
-copy_to_user() fails.  Not much we can do about that, and it shouldn't 
-happen in the first place.
-
-Alan Stern
-
-> -		if (len > 0) {
-> -			/* NOTE this doesn't guard against broken drivers;
-> -			 * concurrent ep0 readers may lose events.
-> -			 */
-> -			spin_lock_irq (&dev->lock);
-> -			if (dev->ev_next > n) {
-> -				memmove(&dev->event[0], &dev->event[n],
-> -					sizeof (struct usb_gadgetfs_event)
-> -						* (dev->ev_next - n));
-> -			}
-> -			dev->ev_next -= n;
-> -			spin_unlock_irq (&dev->lock);
-> -		}
->  		return retval;
->  	}
->  	if (fd->f_flags & O_NONBLOCK) {
-> 
-> -- 
-> Git-155)
+Acked-by: Xin Long <lucien.xin@gmail.com>
