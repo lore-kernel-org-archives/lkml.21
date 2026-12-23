@@ -1,68 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797990834;
-	b=yV+rA6GZlastWsAXueLmmMAn0z1tIOniIFk02k5Jw0rFP3z+AClF42rXIt8lRVFrmDc/
-	 Qz1RNGdZmsvkz4oHRBe7PNxIqvny+GRRCw08In8Njs11niiRRtUWjc6Zg4HNRrVyMPypS
-	 fcl/6s7IMjCWg8r70n2kqQKV45V4HgzKQlxw2o4BjtMTKwXEeO4hUPoUaLQMx4MtTcF5u
-	 qxv7D5tIOTktk3xYDE7ZhqBEeOvc8GPOvjte1xaDWvPw/7j1+ut586DBDszKOJqzrcoNY
-	 B2PqVY/VrjxyOHRL1KJYVsHwVmaI/BVgxnGzFsoa3X0GB+OrXROpKpR2NEM8BgngO/Q==
+	t=1797990843;
+	b=UTXpMBYHPbcklyvFLHapj40dE+JBhhOr//bMbYbqgikcTTLa82w4EuBKBc99APD7sxLR
+	 v+KMzB3sSFXARWu+KlcGEui9OoLRJbeKmKyWw9EDke24cYfaQE2lCLG3ly/2Nuf9JS9Ti
+	 gvJaY7CSGMy5iLbFIp0PO4ZxtpOG3p4mHkFxyWX5rcT2AJHRR0B5ewzYAaiIBBXrQ+PF1
+	 zjwtfaLql8/C5oxfQMoynlIhMksiQukHAAMK+UHKaCOz6z+jUEHqAsDLjsTDmstIsJmaI
+	 eBwZyks58sMfugbNvwsKm4peNk+Q8AvCa3UZdcdL6knbnci8Grxr2DX6il1+NWXZc7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797990834;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=TzzkRwlXFk2TAhK+eOC6d5/FBlZE52j/WfAJzgASHmg=;
-	b=L5lNFY39Oj8efKalxdYuE46JxcBv3tI5uaqqLnz1RRgloyarO+su+eF9klw01LGFU1qi
-	 +Q2hUL5ymHg2ZkS1HokqY3RR4Zh6ZZQlDVz8EfqkXdboYp3Vb31YEfd82yE1jXCTQga0L
-	 jmRN9kLj711eGNtbLH97M5MFE8ufyjr+U0cZq0ilzulhrixeAqeZ8n3VjbH71i9MfGtCz
-	 lnviTzYDTyQDl09XHxR1x08wvWPZzomzjcQN1Bt93VTWzBL2xyEooxdUpHsXvpyafKJQD
-	 e+3INeGJP5AKDXh9aygdgzzBQDyQIcARB8J7YChgJBrMGIEBTCHU3JZrxbYabrk17zA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797990843;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=94GRH1hqr3PVeifOKiWBLsAAqGQSDan+epSLKgQih8g=;
+	b=fjp8X95OCdEp0b8mEQ3I64a3gW7n9YthRNPDElHQsnjZREtZ0qY/jmdxJCKYJEpIVAIB
+	 9gCY/r/CfCOroog2BDwt2qg6oFIzstOQgZrQEobyC3YScvoBjDL4kt3OFOjCmvCoMQDOH
+	 2v/T13UYtkdp3IRHOI939FoxX4mAvIttj2tAF2hEmznVM3VBU72kWV/J69z6EzVhfN7my
+	 UbSJ7wQ7m+w0DedBM9P7Aim6xeplDjy9A227URsSIzWfraVdLJ5EIHjWzNK0Y3LZ9tz/D
+	 Dw72MJclF0KD9CdhzPMn7kre08XZf0RQgehvhqNKoXmqP4j6ecRHTH42T45A4tUdOlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=edFITq86;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KatfBrBh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78E6D606A31A;
-	Wed, 23 Dec 2026 01:53:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78E6D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FA25606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 01:54:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=edFITq86
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797990835; x=1829526835;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=TzzkRwlXFk2TAhK+eOC6d5/FBlZE52j/WfAJzgASHmg=;
-  b=edFITq86CBXDXJD5s7Z0oxevU4nJWGj/Sk2ySi+fJxNdpgFeOeFqqe8R
-   RFJz9cpktWv3lxdggiEawmvgCsa2BkOD+yK2UGVAOEWIyFXypdYz/aAGc
-   PItWhqX9DmfJPV6gy8FFoAhK4GQXQkUc5e6/tMc6sT9hfOUtC9N2rjQpy
-   kmHDTSVfPsGViauFzwV5Xyrh+VnAOqsiCmuJKj5FFhtZhrSpGg3UtgeGW
-   lLmtVJBLdwfN9k4RT3KReReyN/+tIczDZhWdHvmTssJ/KOBaHrCJHS4kL
-   UuWx2J+MPeZoP360r2f7VMqnpVmcVAGRu0QTPIFnG+QS1INtE7ets8k/R
-   Q==;
-X-CSE-ConnectionGUID: gqt1nyFVSCqWf+2QMJ3sjQ==
-X-CSE-MsgGUID: 7Ydpzuf6Syyr54mXk9w+fA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7107937"
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="7107937"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 17:53:54 -0800
-X-CSE-ConnectionGUID: vO0luqbATk2EplDmzC+hgg==
-X-CSE-MsgGUID: QWqIIXYoSKqN93CFibMURQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="19063713"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 17:53:50 -0800
-Message-ID: <e9e2f85f-bf30-49bc-abfb-fafb56ce57fc@linux.intel.com>
-Date: Wed, 23 Dec 2026 09:53:47 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KatfBrBh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4DE31F000DD
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 01:54:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797990842;
+	bh=94GRH1hqr3PVeifOKiWBLsAAqGQSDan+epSLKgQih8g=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=KatfBrBhPeTXQkpOc320ZDyD2WJfIlV2az23y5N4SF72U1I1EIQbf/RwoIY9AQRx4
+	 s4OJZXO/m2uRxE+J9qjdFzNC1T2WWtjJCylqK70jmfMaQfgNzj0axsqHeUX7lhbB5B
+	 xVIkDS1ecjDNvw384fj+6aEjCLA4QgMAPn30+P3sWTC+N/E8ezDx/SuzO/GzmsRloO
+	 EX89u6L+1OaYVwR6jyR4xtxdmB5X/Ik6VXEDzCyCIRKAWyz5qUaL68Xw1ltR12iXWS
+	 1nUIZ23paD7wrmK695rrnKp12CwxtW77xOmbx49KKI52gdxPV+v0r+t0gHa0Ozk2qZ
+	 qJzeZr0Wmap6A==
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6d3aed79e43so1337960a12.3
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 17:54:02 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGqc+qk6Vi7Qc+k3DdyJEFcertkKTKFCFckqoRzzkhTHf7m5Xi7bcddbQeIg90vW9eoj4dp+A2ViS7mpK8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF3F5MTQFa2FjpKnJpkq2OXebI5v5XGI3/swQasVLfve2mXaqB4
+	KghEE92i8n7jb2Ct1C6v8l+TBtAUdfAMPOIWvgia54vtvSNJW+VJZoNKIKAM5x8fMypn7JWABt/
+	7dqwZhJcbqEoIH4H4OFTNmw5MQa9PaDQ=
+X-Received: by 2002:a05:6402:2410:b0:6d1:c8a5:cad1 with SMTP id
+ 4fb4d7f45d1cf-6d2ffda14e8mr2319871a12.26.1797990841324; Tue, 22 Dec 2026
+ 17:54:01 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,107 +59,120 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 16/23] perf/x86/intel/uncore: Skip offline dies in
- topology discovery
-To: Zide Chen <zide.chen@intel.com>, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
-Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org
-References: <20261218025839.6536-1-zide.chen@intel.com>
- <20261218025839.6536-17-zide.chen@intel.com>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <20261218025839.6536-17-zide.chen@intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261221-ksmbd-conn-state-rsp-v8-1-a9e23753d541@aclaesson.com>
+In-Reply-To: <20261221-ksmbd-conn-state-rsp-v8-1-a9e23753d541@aclaesson.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Wed, 23 Dec 2026 10:53:48 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd9pxrX7AeBpu74=Y+k+GfOabHZZ72UzeiCjVxnaPQojHA@mail.gmail.com>
+X-Gm-Features: Aa3M54obEDY4NY87BLNfdAhf9EIldI8KpKKiARxjnmjXgPVuN7FBpk3UYOtqd5k
+Message-ID: <CAKYAXd9pxrX7AeBpu74=Y+k+GfOabHZZ72UzeiCjVxnaPQojHA@mail.gmail.com>
+Subject: Re: [PATCH v8] ksmbd: build a response when the connection state
+ stops a request
+To: andreas@aclaesson.com
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, linux-cifs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Ian Bridges <icb@fastmail.org>, 
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+> +static void ksmbd_conn_state_rsp(struct ksmbd_work *work)
+> +{
+> +       struct ksmbd_conn *conn = work->conn;
+> +       struct ksmbd_session *sess = work->sess;
+> +       bool signed_req = false, charged = false, verified = false;
+> +       struct smb2_hdr *hdr;
+> +
+> +       if (!work->next_smb2_rcv_hdr_off &&
+> +           conn->ops->get_cmd_val(work) == SMB2_CANCEL_HE) {
+> +               work->send_no_response = 1;
+> +               return;
+> +       }
+> +
+> +       if (conn->ops->is_sign_req)
+> +               signed_req = conn->ops->is_sign_req(work,
+> +                                                   conn->ops->get_cmd_val(work));
+> +
+> +       /*
+> +        * Pairs with smp_store_release() in smb2_sess_setup(): the keys are
+> +        * set before the session becomes valid.
+> +        */
+> +       if (sess && smp_load_acquire(&sess->state) == SMB2_SESSION_VALID &&
+> +           (work->encrypted ? sess->enc : signed_req)) {
+> +               u64 sess_id;
+> +
+> +               hdr = ksmbd_req_buf_next(work);
+> +               sess_id = le64_to_cpu(hdr->SessionId);
+> +               if ((sess_id == sess->id || sess_id == ULLONG_MAX) &&
+> +                   !ksmbd_verify_smb_message(work)) {
+> +                       charged = true;
+> +                       verified = work->encrypted ||
+> +                                  conn->ops->check_sign_req(work);
+> +               }
+> +       }
+> +
+> +       if (!verified && !work->next_smb2_rcv_hdr_off &&
+> +           (signed_req || work->encrypted ||
+> +            (sess && smb2_sess_needs_protection(sess))))
+> +               work->send_no_response = 1;
+> +       else
+> +               conn->ops->set_rsp_status(work, STATUS_CONNECTION_DISCONNECTED);
+This can reply to a valid unsigned, unencrypted request without
+consuming its MessageId. If the transport stays up after
+KSMBD_SESS_NEED_RECONNECT, the client won't reuse that MID, but it
+remains available in the server's sequence window. That can pin
+seq_low and eventually prevent further credit grants. The old state
+check also skipped MessageId validation, so this need not hold up this
+patch. Could you address it in follow-up patch by validating and
+accounting for requests we can safely respond to, or closing the
+transport if we cannot do that?
 
+> +
+> +       if (verified && !work->send_no_response) {
+> +               if (!ksmbd_set_failed_rsp_credits(work)) {
+> +                       charged = false;
+> +               } else {
+> +                       verified = false;
+> +                       if (!work->next_smb2_rcv_hdr_off)
+> +                               work->send_no_response = 1;
+> +               }
+> +       }
+> +       if (charged)
+> +               ksmbd_charge_req_credits(work);
+> +
+> +       if (work->send_no_response || !conn->ops->set_rsp_credits)
+> +               return;
+> +
+> +       smb2_end_compound_rsp(work);
+> +       hdr = ksmbd_resp_buf_curr(work);
+> +       hdr->CreditRequest = cpu_to_le16(work->credits_granted);
+> +       if (verified && !work->encrypted)
+> +               conn->ops->set_sign_rsp(work);
+Signed but unencrypted ECHO can reach here even when
+Session.EncryptData is set. Since the send path only encrypts replies
+when work->encrypted is set, the new error response goes out in
+plaintext. The old path did not pin a response in this case. Please
+make sure we either encrypt the new error response or don't send it.
 
-On 12/18/2026 10:58 AM, Zide Chen wrote:
-> In sad_cfg_iio_topology() and discover_upi_topology(), encountering an
-> offline or unpopulated die (negative die ID) aborts the discovery loop
-> with -EPERM, preventing remaining online dies from being discovered.
->
-> Skip offline dies with continue instead of aborting the walk, and return
-> -EPERM if no valid topology entries were populated for any die. In
-> sad_cfg_iio_topology(),  check the die ID before reading SAD_CONTROL_CFG
-> so offline devices are skipped without unnecessary PCI config reads.
->
-> Fixes: c1777be3646b ("perf/x86/intel/uncore: Enable I/O stacks to IIO PMON mapping on SNR")
-> Fixes: 1692cf434ba1 ("perf/x86/intel/uncore: Fix NULL pointer dereference issue in upi_fill_topology()")
-> Signed-off-by: Zide Chen <zide.chen@intel.com>
-> ---
->  arch/x86/events/intel/uncore_snbep.c | 21 ++++++++++++++-------
->  1 file changed, 14 insertions(+), 7 deletions(-)
->
-> diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
-> index 3115bb625aad..2096c30ede23 100644
-> --- a/arch/x86/events/intel/uncore_snbep.c
-> +++ b/arch/x86/events/intel/uncore_snbep.c
-> @@ -4623,15 +4623,18 @@ static int sad_cfg_iio_topology(struct intel_uncore_type *type, u8 *sad_pmon_map
->  	struct pci_dev *dev = NULL;
->  
->  	while ((dev = pci_get_device(PCI_VENDOR_ID_INTEL, SNR_ICX_MESH2IIO_MMAP_DID, dev))) {
-> +		die = uncore_pcibus_to_dieid(dev->bus);
-> +		if (die < 0)
-> +			continue;
+> +}
 > +
->  		ret = pci_read_config_dword(dev, SNR_ICX_SAD_CONTROL_CFG, &sad_cfg);
->  		if (ret) {
->  			ret = pcibios_err_to_errno(ret);
->  			break;
->  		}
->  
-> -		die = uncore_pcibus_to_dieid(dev->bus);
->  		stack_id = SAD_CONTROL_STACK_ID(sad_cfg);
-> -		if (die < 0 || stack_id >= type->num_boxes) {
-> +		if (stack_id >= type->num_boxes) {
->  			ret = -EPERM;
->  			break;
->  		}
-> @@ -5407,6 +5410,7 @@ static int discover_upi_topology(struct intel_uncore_type *type, int ubox_did, i
->  	int idx, lgc_pkg, ret = -EPERM;
->  	struct intel_uncore_topology *upi;
->  	unsigned int devfn;
-> +	bool found = false;
->  
->  	/* GIDNIDMAP method supports machines which have less than 8 sockets. */
->  	if (uncore_max_dies() > 8)
-> @@ -5420,10 +5424,8 @@ static int discover_upi_topology(struct intel_uncore_type *type, int ubox_did, i
->  		}
->  
->  		lgc_pkg = topology_gidnid_map(nid, gid);
-> -		if (lgc_pkg < 0) {
-> -			ret = -EPERM;
-> -			goto err;
-> -		}
-> +		if (lgc_pkg < 0)
-> +			continue;
->  		for (idx = 0; idx < type->num_boxes; idx++) {
->  			upi = &type->topology[lgc_pkg][idx];
->  			devfn = PCI_DEVFN(dev_link0 + idx, ICX_UPI_REGS_ADDR_FUNCTION);
-> @@ -5435,12 +5437,17 @@ static int discover_upi_topology(struct intel_uncore_type *type, int ubox_did, i
->  				pci_dev_put(dev);
->  				if (ret)
->  					goto err;
-> +				found = true;
->  			}
->  		}
->  	}
->  err:
->  	pci_dev_put(ubox);
-> -	return ret;
-> +
-> +	if (ret)
-> +		return ret;
-> +
-> +	return found ? 0 : -EPERM;
->  }
->  
->  static int icx_upi_get_topology(struct intel_uncore_type *type)
+>  #define SERVER_HANDLER_CONTINUE                0
+>  #define SERVER_HANDLER_ABORT           1
+>
+> @@ -188,8 +293,10 @@ static int __process_request(struct ksmbd_work *work, struct ksmbd_conn *conn,
+>         bool signed_req;
+>         int ret;
+>
+> -       if (check_conn_state(work))
+> -               return SERVER_HANDLER_CONTINUE;
+> +       if (check_conn_state(work)) {
+> +               ksmbd_conn_state_rsp(work);
+> +               return SERVER_HANDLER_ABORT;
+If this is not the last command, the rest of the compound goes
+unanswered. If the transport stays up, cifs.ko waits for the remaining
+MIDs before checking the status of the response we did send. The old
+path could already leave compound requests unanswered, so this need
+not be fixed in this patch either. In follow-up patches, could we
+return errors for the remaining commands that require a reply, or
+close the transport if we cannot do so? SMB2 CANCEL itself should not
+get a reply in the compound requests.
+
+Thanks.
