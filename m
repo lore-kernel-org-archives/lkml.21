@@ -1,80 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.15
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798069755;
-	b=w75j/l5fH2yGGtFEEWgulwEyg5Rt+t34bCp318h406rItgei4SPxRUBheqF2eYMhR6bL
-	 jOnIMkrRsP1sUyUykpy9978o1LIVKr/2AB6P2JmQBuFjjnvGiHq8veex7ZZXAY65jW/nT
-	 ALqZ3NyYDtrFrQul5PLTBZLcj+wLnwVDZajDszW+vAoQwKzn9xBxuCjUC3jvufKtl0ZlC
-	 nAtfwv/2bs6Kql3Pxl/vhPqtETdb+frpZQ1PH+ekOxe6vGOn4Z3H/vbann1uWEQraHvJB
-	 hBGbpUmJzlo+hMhsm4qZh+GxYG9wS+G/OfXluXO9mjoMeGcdD/52fitf8Fit27KdfGQ==
+	t=1798070106;
+	b=Kjmtzagrf15p7JVGlmlpbUJuQQsxWDKeYkMwm/MrMvk2iNAzie/Rzfiz0qBKtFQa6F6w
+	 JifiuPuDN8yceCxxTsRElvdCbxW7eqzFcBA6rcM4JOZ/ktrUkJJuOBlffeRFUdSOF92kE
+	 STeNDE8iwH7QfitO7wqLaUEIMuXLFraURGubmytM1HMuvmT9Mi+/YlEHkYnQWdQDmTVeG
+	 W748j9ZRdXheXgC1fvBYgdhOR5qFE6fUFLg1yjR5lE9vrIO99NTKbYUmogsNwAKSw2/1C
+	 J/8c0UHBXOhV7tlmwn8vGktQuZgP+ZxZhOUyPbh9ZP7Tqj3ofFfM1llxnujVNe+3r1w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798069755;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=BWQQXMOsljZpGlp1B0eEqa8CQbhEpzQ4LsDP2+UL8+4=;
-	b=qsQYfylvdVsW7CKOul8CZaxX9CbItcUpgsdqj3YkF/3DOWEJmKQoJflYAcELJg7PAmqM
-	 zjLtCq6/Zo8HcALXtXI5BkOkhUx4dP4dP+BUsgDiKqJYswGhAlVxczT6S/x9ksqb2TUcI
-	 Bf1I0M/eeq4TBhlwFZNYcihNfJwTsWBNHgP94T66UQyN9BZzypDL7d2QhhpLBEhf2z2Tz
-	 zOM8pvpdm1T6nUBfnaUXT/tiWjVrZFIRAAG3LmtFOJ86KPh3lbRKmk81fNEhFC9D+ouZs
-	 ENHTfBE43FgnAlLSf7ZUQXcorxeL5dMAET3m2Na6XAlIkNtahNyuEFCpNpEKn3LZGcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798070106;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=gtu2cSRpHtePKTHfqY6JiCtMo3Fggs171luWLxF4LMw=;
+	b=l9JDwCz/l5RuCvYFT+mOnyseipt9D23ezCIstv2WcftgWRug7FmyMne0YYPePmSqF72C
+	 Sz5CkbfawDuJSJXOtpttz0WmhHRolWmYdAi2g24bNPgCQv+U0MSU1Dz43H2gC6Mf0s/8J
+	 ro9G320H0zbCrJ/pPQ+JSG6HUN6RiFbJp7GwJVXYKqfhvE7QF1ghGK+fMZrnCdbMF8ygz
+	 uXewVmeA5l63JEkCYdl+C9HTmWZK2l+pcqMqiJjjTVL1ci7RA7tKCqHKNvw6byY4bBxGk
+	 mWi5lg8/m9ZBvUZedWLQ/J0qW+Jyp1QKbxx8YNXpfN0bOPlQm6B6iYJDec/ALKPG4Eg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EKGpMWsK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Ec0tvxrX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.15
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012015.outbound.protection.outlook.com [40.93.195.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A9FA606A339;
-	Wed, 23 Dec 2026 23:49:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11B18606A31A;
+	Wed, 23 Dec 2026 23:55:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11B18606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EKGpMWsK
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798069754;
-	b=TzDYNcG2Iyytcuc+sjlfyR718RzeY1UrowJvp2B0OxOk1ZwjuKLFS/KW9S0evWZlOcJ0
-	 suzPc+1tnpn9LcOoArrBv9m/AN8ZmI7lImzk8GSvHksqKrHHp/3LmHbz/dutDjJ4wRFRY
-	 s/yQtGKxeIIObqlSTbeIw9ik9ligUmi/eKEqXaVYuO1WUIxqQbrzk5lBRlpCLQr4QJ/3z
-	 o8HuqR6b4lXa8kNNvZHO9txXX/suUYdGbeOSLiRFzRdrvQWrDrS+HXjYUZ6QInSmR4vB3
-	 7lFUt5FW0x7GR2rKK3PIydDExZehxd1l3KucgJwKtsUdLlnsZWNpjTFohUXTnRCPHtA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798069754;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=BWQQXMOsljZpGlp1B0eEqa8CQbhEpzQ4LsDP2+UL8+4=;
-	b=XAthwPPr3hl3Zgphxkwsg1SxChvL1bPWIW4PuEPV2y411os+01l7gIU9PR1C8s3hJu1/
-	 VG7oIwepMiEdod0m36LJVdb6F6BKlcRyo7rsXJnARGcYSYmFLwNgeHLsJX78tyJ/yXTzd
-	 oRvNM1j+26M7riMFcVz1MKZNhkzFOPDCW3kNArLLbVweE3zrXvfexrJbc6SjUm1I0n5rd
-	 ZOHZNS4xjViA8U7e1d1E9rNN+aRwzD/KhcgK+fWKB9sIO+4ycJc4GuzQL8/TmT13vs1x1
-	 +fJoE9fwzxF6Z8oDrtTKFSKl3PVAxnR5zOtm64Pb7QVgddrx7PZrwIQFcBMvwxBcKOg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DA35E1F000D9;
-	Wed, 23 Dec 2026 23:49:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798069754;
-	bh=BWQQXMOsljZpGlp1B0eEqa8CQbhEpzQ4LsDP2+UL8+4=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=EKGpMWsKRSpDSfPctmYK5IcNoLY3H+nh5q6uewSv+8SPFbjVQ0Wq8orOmERibFZay
-	 6w7N8ahuryCGx1q14X5rHpJJW/H+XamlPu4c+QG93miRk38pSXnb0N/AMCsPwktqQj
-	 AbrxxsKaJ1B6MS0PEg83qQGoAxcpyklcC+KXrxxJEijB7Kp+vemnM7ZCaUVP8jPBbL
-	 i2KdNqdLUTADGeQovOdWsy00MNqOs6cK8cXaQeaZAHMOQ9CP7nBZ+vy9R/GiUJsJCV
-	 TK9mel37OvXl40zIdf7SMUKilPRi0p8zTPrEuIXn0pkyPVXMOyeppHexs5vmUdJ/Y1
-	 mG9QYGbzgZyvQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 68F5957227;
-	Wed, 23 Dec 2026 23:49:13 +0000 (UTC)
-From: Will Martindale via B4 Relay <devnull+wmartindale.gmail.com@kernel.org>
-Subject: [PATCH v2 0/2] arm64: dts: broadcom: bcm2712: rpi-5: Pass the
- Wi-Fi and Bluetooth addresses
-Date: Wed, 23 Dec 2026 15:49:05 -0800
-Message-Id: <20261223-rpi5-wifi-bt-address-v2-0-59039f70c480@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Ec0tvxrX
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=HaC+VBysBFNQeS5f31LzDBnA47qg39QzVYMj4h31JIEiNVmeOy5FXBdRY/tuhC9o5bWjlN21wWULdL3KegM+l14B2jbLAVtv2if1Tl0hAzGwUTFHiwsOc6PyJsIRALtgbcoobtThH9JIB1q/tpzwAILfHuxhzmQSg8vOc3e0Y4bNH+aRKOCIKejCNkah5ZuSrR6prRcUYP8fsDiKFbT0+cPRd3f5yTxhqHX6a+FiiqT5J/sg33YVojTGvZPpOQyof/jqZFW4em1Rfrm9jjmHTHYqFBrMtn1F/wDMgowFVvzAvsYtE1aLqfhUdWT2UmetCZRJNiYf2SJGSOIHMDf75Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=gtu2cSRpHtePKTHfqY6JiCtMo3Fggs171luWLxF4LMw=;
+ b=sOtFxm0QA6w2aKeS/aOhHI1sEIGzJYmGh/kmBVTa1eJimd1zpCldzlz8gkmglxN8uGb6BVY4+pXNJWj4333eQ0w7XcFkuL1+sIjuW+HQmkUOeQcfniR9GUhIHm8ttMNtlB6TLtgFPj3jkbZoDW4I/r/5RKU5Jv5rFqQAPpoPO+LkcpIp8pYeDLq3mOeWtp4todksC7QdJLSyxS8AHoPps97p3alrwr4u1ayLhbLExJHgZJSMmPSMcWAQiYOiWUWZ0PbmYvPVKmw8s2ZpYDPTer3m0erJ8lNlajuOBkCQwnkYQJOXDItuqB7o9HMFUzIJFIwUp9p8VeWKAa/e4j8Kow==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=gtu2cSRpHtePKTHfqY6JiCtMo3Fggs171luWLxF4LMw=;
+ b=Ec0tvxrXGTIuApm/14mscbBaS6ku1xMRGxmmWEIiAW3no6hCvpWO54WxPoM5QJAjW2VFjSMxzyjCyDFhKeCJj17waP6mfa1bYiLzw1umA3bontjv5rb1bMHTk6xYHGiMnAv7ZZczieRgphVCCV/GKH3W0zpD1tse+qBr9tujpzo=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10) by PH8PR12MB999274.namprd12.prod.outlook.com
+ (2603:10b6:510:40d::16) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Wed, 23 Dec
+ 2026 23:55:01 +0000
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0755.012; Wed, 23 Dec 2026
+ 23:55:01 +0000
+Message-ID: <3a596cda-88a0-4e76-b813-a5f8a0add4d5@amd.com>
+Date: Thu, 24 Dec 2026 10:54:47 +1100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH kernel 4/4] crypto/ccp/tio: Move the SEV-TIO host TSM to
+ drivers/attestation/amd/host as a module
+To: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: x86@kernel.org, linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+ linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ "H. Peter Anvin" <hpa@zytor.com>, Sean Christopherson <seanjc@google.com>,
+ Paolo Bonzini <pbonzini@redhat.com>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, Lukas Wunner
+ <lukas@wunner.de>, Jiri Pirko <jiri@resnulli.us>,
+ Tom Lendacky <thomas.lendacky@amd.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ "David S. Miller" <davem@davemloft.net>, Ashish Kalra
+ <ashish.kalra@amd.com>, "Steven Rostedt (VMware)" <rostedt@goodmis.org>,
+ Jonathan Corbet <corbet@lwn.net>, Jakub Kicinski <kuba@kernel.org>,
+ Vincent Donnefort <vdonnefort@google.com>,
+ Randy Dunlap <rdunlap@infradead.org>, "Tycho Andersen (AMD)"
+ <tycho@kernel.org>, Ard Biesheuvel <ardb@kernel.org>,
+ Eric Biggers <ebiggers@kernel.org>, Michael Roth <michael.roth@amd.com>,
+ Liam Merwick <liam.merwick@oracle.com>, Pavan Kumar Paluri
+ <papaluri@amd.com>, Joerg Roedel <jroedel@suse.de>,
+ "Pratik R. Sampat" <prsampat@amd.com>, linux-coco@lists.linux.dev,
+ Santosh Shukla <santosh.shukla@amd.com>,
+ Scott Soule Cheloha <scott.cheloha@amd.com>,
+ Ackerley Tng <ackerleytng@google.com>, Fuad Tabba <tabba@google.com>,
+ Xu Yilun <yilun.xu@linux.intel.com>, aik@ozlabs.ru
+References: <20261211103813.3880585-1-aik@amd.com>
+ <20261211103813.3880585-5-aik@amd.com> <20261211203031.GJ2497031@ziepe.ca>
+ <73832d0f-7da9-4135-960c-4a123ab134af@amd.com>
+ <20261221200153.GH134039@ziepe.ca>
+From: Alexey Kardashevskiy <aik@amd.com>
+Content-Language: en-US
+In-Reply-To: <20261221200153.GH134039@ziepe.ca>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SY6PR01CA0107.ausprd01.prod.outlook.com
+ (2603:10c6:10:111::22) To SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,162 +121,122 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNTQ6CMBBGr0Jm7Zi2xoKuuIdhQdsBxshPOogaw
- t0FPIDLl7zvfTMIRSaBazJDpImF+24Fc0jAN2VXE3JYGYwyVhutMQ58xhdXjG7EMoRIIqhsIKu
- y1AVfwTodIlX83rO34sfydHfy49bajIZl7ONn/5305v25mDQqtCd/MZRm2rksr9uSH0fft1Asy
- /IFQMI2bsoAAAA=
-X-Change-ID: 20261211-rpi5-wifi-bt-address-06de6087bdcf
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
-Cc: devicetree@vger.kernel.org, linux-rpi-kernel@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, Stefan Wahren <wahrenst@gmx.net>, 
- "Ivan T. Ivanov" <iivanov@suse.de>, 
- Andrea della Porta <andrea.porta@suse.com>, 
- Stanimir Varbanov <svarbanov@suse.de>, 
- Peter Robinson <pbrobinson@gmail.com>, Phil Elwell <phil@raspberrypi.com>, 
- Dave Stevenson <dave.stevenson@raspberrypi.com>, 
- linux-kernel@vger.kernel.org, Luciano Nery <luciano@lucianonery.dev>, 
- Simon Mikuda <simon.mikuda@streamunlimited.com>, 
- Luiz Augusto von Dentz <luiz.von.dentz@intel.com>, 
- linux-bluetooth@vger.kernel.org, Will Martindale <wmartindale@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798069753; l=5983;
- i=wmartindale@gmail.com; s=20261211; h=from:subject:message-id;
- bh=7E6yIMamt0nJOt//Dd3vTeUzuXx/l5tPYKper3k/vdM=;
- b=o6fYWyF+1qO/ZY3dILlr4wbCgRCkHJAPqLaRkpCEgPIpHGxWodgcW9kmP94DfnF58TIqtDJ1D
- bGefjfCjAJfAqlapWFiDNWJDwlFR53HCvfu8QgkiRESvrx9ARn5BjlN
-X-Developer-Key: i=wmartindale@gmail.com; a=ed25519;
- pk=9AYVTFwIAYubaIQFzHClG/JF10FmJwR8KY7CJ9qkaFs=
-X-Endpoint-Received: by B4 Relay for wmartindale@gmail.com/20261211 with
- auth_id=1846
-X-Original-From: Will Martindale <wmartindale@gmail.com>
-Reply-To: wmartindale@gmail.com
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|PH8PR12MB999274:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4e7a12f5-7a53-4ff4-56e1-08df6150284d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|1800799024|23010399003|376014|366016|4143699003|56012099006|11063799006|22082099003|18002099003|6133799003|3023799007|10067099003|261028144727099003|261009223027099003|261022105027099003|261021121427099003|261102123227099003|261026140227099003|261026121527099003|261102130727099003|261022075727099003;
+X-Microsoft-Antispam-Message-Info:
+	x3o2ihmQSD+Ya1hn8k5XOBdKlpe3ov5POhW6K8q8DXS90gRXTebYVnpqFsf83DxRaUQTPqbsPQAoGfDhUmo6VqOL2DfCAlqf6Qlzwv9RFV9QxBSHetqX0YUuIhZpy1Ti1DirSU/Kw8CY9ZAxV3XyX4jEUZow5/q7x50k95fSycdTxR850CKgJwhNXD1rB2C3l0uALbIoWQ7AfZmWZDu5CcS0kgyK1rg6ZAD3dYDC6WBHGW6zVj6ubBff+w3Pfpx7E7Qyu0yIsh/hzZXoqWVhLX2PAZvkMbwWzlTCQhnV67sVr/BSjH+54/PbtgcUJSTUwEPqWVLx7hvgejmxepPlZJRG7QLeyvXQoR5Pm8tjdfv3imiFJAcL2dVReFkeoOEF8QdG3ljz2bhXBqlPyLu81yohV8sPYY2EcTRo8hhNudyc79liyWTjg7CVRqAuqwn+sNxKttcuMb/cAjgkE5Iut9DdKnL2pxALkwCRwKQuMM8XwSqfakPS9JCzjj936g/u+8WHZ3URBg9KTQCNxxPl7vZ6QH1WLq8gIc0tBO7cJeYtjvO6ecBx1ifSXklwuN4f433OsbcRVJYrpmty/Vx7XEbaUViQF4+4XXwAnyueWcRdfch3pJE1fRb1CaN2hzP4WAYwd50h5ln5Fzx8SJ4nQ/n+Nm/K0f43x5woPZ+FJug=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(1800799024)(23010399003)(376014)(366016)(4143699003)(56012099006)(11063799006)(22082099003)(18002099003)(6133799003)(3023799007)(10067099003)(261028144727099003)(261009223027099003)(261022105027099003)(261021121427099003)(261102123227099003)(261026140227099003)(261026121527099003)(261102130727099003)(261022075727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?aFZCamxaek42YWZFU3JxY1dDTEFXU3c1MlNFTzFIbGVVKy9GaWRoNWMrQjho?=
+ =?utf-8?B?Ly9uNDR0VkgxK3NDSmdQblZUTWlRL3JlV0ZnR2I1emVWK2s4eCs5YTFldURI?=
+ =?utf-8?B?TnlzR2N1cmpSSmlRUSttM3B5MkdDamNvaEwvbUFDRGQyYk51QVQxd21uQVEx?=
+ =?utf-8?B?V0ErWWN5Nlpha2RWTXlwUHBXZUhrai8xZ05MV0hnU0U0cHlTZkFEUGY0Rm9w?=
+ =?utf-8?B?M3huRE9WZE1mTU5QeGtodzJ5RjdYVzVBa00wOWZMQ0ZIQkJPRmtXQ0NwWEo0?=
+ =?utf-8?B?RmZvS1dVOS9tR0h6VEtpSkFoTXgySlFzanRYaEpzM3BoYUhCS0xjVUVwRzRH?=
+ =?utf-8?B?VElNRTdubDVSOTB4YllGcmpGSzJLVllha0srUHk4elcxT0dxN1RhTVJzT21k?=
+ =?utf-8?B?bEV5MWlMOVcrUHlRZkNhNndYWTFuU1ZmRGdXUzNWbG5vTHlJUWNQMWZncmtn?=
+ =?utf-8?B?clpGWXNQTWM1eUtSOVlpMWZpMEcrTWJLdHpKeG9DVHMrZTlTNWlLODd3aVlS?=
+ =?utf-8?B?aXYvT1dzQlVpOHlUeitXOXgzdkhoZkM4K1R6azVmd3hZSWJPNGVMVCtoeXZI?=
+ =?utf-8?B?OWlkbWl0cTFFK0tzUUpTUFdJdDVHckZTT0gvM3IveTFrR0NkZ05ydDQ0Y3JM?=
+ =?utf-8?B?ZmdTeE90ZmorMlBPc3dlbzNaekZacnNIN05VUFpNOVBiZVQ5NWF6akgrd3Bo?=
+ =?utf-8?B?MTY1bE1VemxtR3NGU0o3L3VZM1RObkptWEUwTlpyT2JUNFBsQWJZN2ZKNWlj?=
+ =?utf-8?B?N2dhYTVXcFJBNGRCRkZ0RmdxVWJSbk44QXI3c0Z4K0QxRDhzSWVEWE9ySWJG?=
+ =?utf-8?B?WExsUVU0Z3pDbFQxL1U5WkxKeWZnbWVqTFlNK1VOc29RUnowQXlTUVFHbitQ?=
+ =?utf-8?B?SWpKdnZDY1FFQ3VBSVpHcmliVFcwdmF3Uk9OQW9yWU9VcmxHeUZjbVFMRjJp?=
+ =?utf-8?B?aTNRd1E5NlBFOG5TYkFOVTlHc29FV2NrbzRHWHB2dWJUN0c4VHVTOHkwZWxp?=
+ =?utf-8?B?dE9KOEVEem4rQkVoMDdMZHYzOHpYZEwydmptMEJsWlhDN3IrQXp3SW1udkph?=
+ =?utf-8?B?S2JndDIrNWtVVGJyUm1WandXelliWVB0cGxJbUVPSkxIYVlVcGpEUzZ5N2pI?=
+ =?utf-8?B?TDQvOGJxVWxqTUZyUTZqdy8ra0RtMWdOOUpTcld5SDV6aDR0NTlLZTlBMVA5?=
+ =?utf-8?B?M0lIa3liUkVVdnFFb0lWRU42aUN5aldKTzBXQ0h0cFVNY0dkWTdrQXVvNDVk?=
+ =?utf-8?B?TGlUdXBEUVcxdU9WVi9vdzFiMVFuRzFIVEdiOEEyU3NPNi8vSzB2Vy9MTEFt?=
+ =?utf-8?B?bU9Bb0xWcVk5SkQzb05EdURJS3d3N2FrSm9PVVd6QlZZRVF1b1dHWmpBcmZV?=
+ =?utf-8?B?YWp4MEJmSHBRenJrZENYZVdBY29RNTFiMHlLRk9lWWhOTWwyNzNURXBzeU9O?=
+ =?utf-8?B?ZzVLZitJeEpYRnVzSTFybkZaQWgrdDdiM01xNGY4LzlOMmNhbXNhNFRvRlFG?=
+ =?utf-8?B?YmlnTjVMMHVDbmtkSU9FRmJxUWNhYzRZcHNtVzRYNVgvNGVjMGM0ellEV2lB?=
+ =?utf-8?B?RTRKMjg0MGlSa0JtMnRsVzNlV0ZrdmRmMXovRnVKcDhmNDhGUFdMVWxpRHZL?=
+ =?utf-8?B?eVZNRW9JWWcxbk5UMTVmL1hJQXFwVFB2QXJYM1lGaWFuZUxFRE1jaXoxYzF5?=
+ =?utf-8?B?OWlNdjJvYzE2ckJidjNvWWk2K3RNSkVrOG9FaWRIbHpEN0daaTY2RmkyWDNC?=
+ =?utf-8?B?dFYrRmRYcnhRTVNSTWJicFZBYmVXN2cwam5CdXcvd0ZKNGcwa216cFhFVVVp?=
+ =?utf-8?B?RmgwZTRncWwyUlRuSUI2YmdPZ2lHUk1DcTNkUStwOFpNWnE0NmlKaEc0d0ZR?=
+ =?utf-8?B?enhIMUd2YS9kaDdENWtTZjBzQmVqdXQxOXkxbVZ1ejA5bWFmQkROc2JscVU5?=
+ =?utf-8?B?YmM0bTB0NzJwU3BtNjNMN2RPN1RBcDVscTA4SEM5b1BQVDk5M3locGRFRHNo?=
+ =?utf-8?B?QnFDdThqdExCeS9oSlRnTWJMMUtPUkduRk9STmJyMnNTa1pwNmxGeDBuVEhr?=
+ =?utf-8?B?NytqeTZacyswSGMzMW1aRVJzdHBxZk40bWdiVURqSFRxVDRhc1lFK3VBYjZj?=
+ =?utf-8?B?dkhFNHd5OWc2b2RtaVlXYU9xTHFxRVhWWVhiT2ZiVEg3NnQxMDlZN0dqQndy?=
+ =?utf-8?B?QXVSb0I1b1Q1aUkzY0NxM2JSTmZWN1lSZi9nT280TUNSR0VWRWZHTDBBWW9s?=
+ =?utf-8?B?emN2RlQvMUVzVWI4MnRGaTBxWEQzaXYvV2oyTWsybmkyME5ia3ZLK2M3dkoz?=
+ =?utf-8?B?N2xiakpkS3lQdlllM2xUem5nU2J6WG55MXgvWGVEWUhRWkt3UWdmdz09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4e7a12f5-7a53-4ff4-56e1-08df6150284d
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 23:55:01.2544
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: hB11VIrwI/ZWmjTRq9tu6L+xSan7m0YX+Zvf8FN5emTuIW5gp2TXinL4tJ1civDT2mNOLzHphIqPtr7BeXUwFQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB999274
 
-The Raspberry Pi bootloader passes the board's Wi-Fi and Bluetooth
-addresses to the kernel in the local-mac-address and local-bd-address
-properties of the nodes that the wifi0 and bluetooth aliases point to.
-It fills in a property that is already there and does not create one.
-The Raspberry Pi 5 device tree has neither the aliases nor the
-properties, so every board has the same Wi-Fi address
-(b8:27:eb:74:f2:6c, from the NVRAM file in linux-firmware) and the same
-Bluetooth address (43:45:C0:00:1F:AC, the BCM4345C0 default).
+On 22/12/26 07:01, Jason Gunthorpe wrote:
+> On Mon, Dec 14, 2026 at 08:00:52PM +1100, Alexey Kardashevskiy wrote:
+>> On 12/12/26 07:30, Jason Gunthorpe wrote:
+>>> On Fri, Dec 11, 2026 at 09:38:13PM +1100, Alexey Kardashevskiy wrote:
+>>>> Move the SEV-TIO host TSM sources (sev-dev-tio.c, sev-dev-tsm.c and their
+>>>> headers) out of crypto/ccp to drivers/attestation/amd/host/ and build them
+>>>> as a separate module, sev-tio-host, instead of linking the objects into
+>>>> ccp. ccp does not know about the TSM anymore.
+>>>>
+>>>> The module calls what ccp exports: sev_do_cmd(), snp_alloc_firmware_page(),
+>>>> snp_free_firmware_page() and sev_get_device() which is exported now.
+>>>> SEV-TIO commands start with the length of the command buffer, ccp uses it
+>>>> so it does not have to know the structure of every command.
+>>>>
+>>>> sev_tio_host_init() and sev_tio_host_uninit() are exported by the module,
+>>>> KVM calls them as before. The module also tries to create the TSM device
+>>>> when it is loaded, and destroys it when it is unloaded. The state of the
+>>>> host TSM is the driver data of the TSM device, the module finds it there,
+>>>> it does not keep it in a global.
+>>>
+>>> The module init/exit functions seem really weird, can this exist
+>>> independently of KVM or not? If we have to wait for kvm then kvm
+>>> should be the only one to init. If we don't then kvm shouldn't be
+>>> involved..
+>>
+>> The module init/exit for the built-in KVM (which is allowed),
+>> otherwise not needed. I moved the setup calls to KVM to make the
+>> cross module calls simpler (like that now dropped
+>> __sev_do_cmd_locked).
+> 
+> You can't have built in kvm calling a function in a module, so this is
+> impossible.
 
-Patch 1 is the Wi-Fi half. It stands on its own.
+I could make the SEV TSM module register itself in the TSM code with init/uninit hooks though.
 
-Patch 2 is the Bluetooth half. The two changes it builds on were only
-in linux-next when I sent v1 and are now in mainline, after v7.4:
+>> In general we do not init SNP in the PSP until KVM asks for it, and
+>> TIO is initialized by the same SNP_INIT_EX call. Which would not be
+>> really needed if we wanted baremetal IDE without SNP but this is
+>> what it is now.
+> 
+> So what happens if I want to do SPDM but I don't start KVM? I think
+> that's going to be the expected flow from the initrd?
 
-  6154ee87a3e4 ("dt-bindings: bluetooth: brcm: Allow a platform BD
-  address") allows local-bd-address in this node.
+It was not expected like that before as we were aiming to support the virtualization case only so the host did not rely/require IDE setup. Not anymore :-/
 
-  e0658261d1d2 ("Bluetooth: btbcm: Add default address for BCM4345C0")
-  makes the kernel treat the default address as invalid. Luciano's
-  unpatched boot below shows the result on a Raspberry Pi 5: BlueZ
-  lists no controller. So patch 2 now has a Fixes tag for that commit,
-  and it would be good to have it in v7.5 as well.
+> It sounds backwards to me, you should have the shared cross-functional
+> SNP parts in their own stuff and TSM can init SNP, or KVM depending on
+> need.
 
-e0658261d1d2 names the Raspberry Pi 3B+ and 4 as well. Their device
-trees (bcm283x-rpi-wifi-bt.dtsi) have no local-bd-address either. I
-have not tested those boards.
+> 
+> Jason
 
-Tested by me on a Raspberry Pi 5 Model B Rev 1.0 (8 GB, BCM2712 C1,
-bootloader 2025-05-08) with v7.3.6, the DTB loaded by the Raspberry Pi
-bootloader and the kernel started through EDK2:
-
-  unpatched:     neither property; Wi-Fi address b8:27:eb:74:f2:6c
-  aliases only:  the same, the bootloader creates neither property
-  both patches:  the bootloader fills in both properties. The Wi-Fi
-                 interface has the address from local-mac-address (the
-                 Ethernet address + 1) and connects with it.
-                 local-bd-address holds the Ethernet address + 2, least
-                 significant byte first.
-
-Tested by Luciano Nery [4] on a Raspberry Pi 5 Model B Rev 1.1 (2 GB,
-BCM2712 D0, bootloader 2026-01-21) with next-20261221 and
-bcm2712-d-rpi-5-b.dtb, loaded by the Raspberry Pi bootloader without
-EDK2:
-
-  unpatched:     Wi-Fi address b8:27:eb:74:f2:6c. The Bluetooth driver
-                 reports the default address and BlueZ lists no
-                 controller.
-  both patches:  the bootloader fills in both properties. Wi-Fi has
-                 the board's own address (Ethernet + 1). Bluetooth
-                 powers on with the board's own address (Ethernet + 2).
-                 No Wi-Fi network was joined and no device was paired.
-
-None of these tests was run with v2 itself. My tests were run before
-v1 was posted, with the same changes on v7.3.6, and Luciano tested v1.
-v2 changes no property. It adds two comments, and the DTBs it builds
-are identical to v1's (compared for bcm2712-rpi-5-b.dtb and
-bcm2712-d-rpi-5-b.dtb). Patch 1 was not booted on its own, and I have
-not booted linux-next myself.
-
-The bluetooth alias has no number because that is the name the
-bootloader follows. With bluetooth0 as the only alias it leaves
-local-bd-address all-zero, and it does not find the node without an
-alias (bootloader 2026-12-02, details in [5]). Nothing in the kernel
-looks this alias up, and bcm2711-rpi.dtsi already has unnumbered
-aliases (emmc2bus, blconfig).
-
-dtbs_check (dtschema 2026.12) for bcm2712-rpi-5-b.dtb and
-bcm2712-d-rpi-5-b.dtb, run with v1: no warnings on next-20261210 before
-the series, after patch 1 or after patch 2, and no new warning on
-v7.3.6 after patch 1. I have not run it again on mainline. The series
-is based on next-20261211. The file it changes is the same in
-next-20261221 and in mainline as of 23 December.
-
-With a wifi0 alias systemd (262 here) names the interface wld0 instead
-of wlan0.
-
-Both all-zero properties were in the first posting of these nodes [2]
-[3]. A review comment on each asked to drop them, dtbs_check rejected
-local-bd-address at the time, and the nodes were merged without them.
-The "aliases only" result above shows that the bootloader does not
-create them.
-
-This touches the aliases node that "arm64: dts: broadcom: reorganise the
-bcm2712 dts" [1] moves to bcm2712-rpi.dtsi. I am happy to rebase onto
-that series if it goes in first.
-
-An AI coding assistant (Claude) helped me find the cause and write these
-patches. The tests listed as mine were run on my own board.
-
-[1] https://lore.kernel.org/all/20261209153639.727669-1-pbrobinson@gmail.com/
-[2] https://lore.kernel.org/all/20240731062814.215833-7-iivanov@suse.de/
-[3] https://lore.kernel.org/all/20240731062814.215833-8-iivanov@suse.de/
-[4] https://lore.kernel.org/all/1a2a50eafa8.125d72c0832434.2963462842972043228@lucianonery.dev/
-[5] https://lore.kernel.org/all/CAEgUAZxb_=ApVcDM_ouUJ=3gPA-4BjV4DaX4RBFrm_o1mH9K0Q@mail.gmail.com/
-
-Signed-off-by: Will Martindale <wmartindale@gmail.com>
----
-Changes in v2:
-- New subjects for both patches (Stefan)
-- Shorter commit messages that give the reason only (Stefan)
-- A comment above each all-zero property (Stefan)
-- Patch 2: Fixes tag, as e0658261d1d2 is now in mainline
-- Tested-by from Luciano on both patches (D0 board, next-20261221)
-- Cover letter: Luciano's results, why the bluetooth alias has no
-  number, and Cc to the Bluetooth list and the people behind
-  e0658261d1d2
-- Link to v1: https://patch.msgid.link/20261211-rpi5-wifi-bt-address-v1-0-63c92e781bb8@gmail.com
-
----
-Will Martindale (2):
-      arm64: dts: broadcom: bcm2712: rpi-5: Make Wifi MAC address unique
-      arm64: dts: broadcom: bcm2712: rpi-5: Make Bluetooth address unique
-
- arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi | 6 ++++++
- 1 file changed, 6 insertions(+)
----
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-change-id: 20261211-rpi5-wifi-bt-address-06de6087bdcf
-
-Best regards,
---  
-Will Martindale <wmartindale@gmail.com>
-
+-- 
+Alexey
 
