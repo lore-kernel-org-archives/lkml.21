@@ -1,99 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798046666;
-	b=MX/GVEBvWLl1R19Ogh6P7zWTQDQ2k6y2qhddM91JWvheuiICaBAP4+2V8JKJnbQwiYLj
-	 DJzmFpVJveZVv5p1x49rPAUf1xzauRVMWFoajG3quico8tqJbrTGSJJka8PilW68hUQ2p
-	 +dQog0AeQoyUg69fdFw7OvF/dj0Wl0P7dyVIp6M2g1fn72tkcNDOwPtcpG6T1cmV0WJo1
-	 iYgA96vppV0tyKQHyQlLgP2xujF65UYmWK5Anr2+hTs8pQVTJEtJneKo96lmu41MJR1nY
-	 OjF2aObT8WBUyxmkANg0uhhYzvLz4OHRS+OwF9+f13VisSpUqeFmQQaH8t77gZDEjlw==
+	t=1798046766;
+	b=uwVhBwuh/viqiHJYPoMYyqy7n1Q72F8T2txGjQ3Y4SBLUn/nHNilci6KxKZd4oe0+9CB
+	 krlKcx/XKnX5WRGtm512GXJTtq5Ls2Xq3igkWACETRn9zPfQskqFclnTM0pLsjjs8WIpZ
+	 jf+Cw65FUYfiyjNslQoX4vCGUb28b/7Oq3EHw+s0wdtsE3ghtdJnIJpVmeCdvPwR9Ga8q
+	 ck/HSNOmJ0BbyGPO1lSAXhN/+K7qINFzhW3J37GBV2px1BU8jdGogUY6yS3YfMbzs9nGW
+	 OJw6bZpA//601QUIkUjxEogVMaqIxK1Qu4fQl5UnKE5pMIisH7soRZAeLl5GcTQd/7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798046666;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798046766;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=r/iDeD6FS0C4trX3nUmfAwB+96CcHDjjaopFod3n4YY=;
-	b=3dZJYEkXOeCw5UbOy0CNJoONi/BAzL5TxRFyve6cot+XUKTdroyhS+1gF07HMDniW1hu
-	 9XHpVvgQ7Q+9sHbQlf9YK3tudxwws0+UuFTCale+XJsbvq7QOY+UWJvIXj1WD4Ih2ufHt
-	 8gjSrFxPR2wpEMxh559HYQX2Q2bcFgq9wEnyDeLaMD8yzVicdvhAOAXCO1zUIVZn+32tT
-	 WiaR2NlQ1btiYfP/gKmL6NFEOGRHzB7qW69Yu3r9Xd2vfzLiM7Jcu5tyeJsNrHN2fOqGz
-	 ke6YsEXpAd+Q/NLbh2L0AfPLXefUEZ7skMotSMYYZjKHMvrPHQg6PljCg9G7B+5tPdw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=XmVQd9SvRCU2XUYQBnDZKQhba/XIDYUbSu+ge2FW/3E=;
+	b=n3udoRQusCJZB/gAnw8t1Nrq3VHiyKrI6U2iVEiadc92G1zqexyidcZ3wBr4v/medz+T
+	 iObEjWo7NLOUrv3wmaJADR8pRkq9s8pJU2ccqbGd/6akZzwBY5/a1dUfpaQmh/ijIF35t
+	 iWCCV9xigyJ/QPMhIaoVgFZYKWNvzs20jemK5cuGRef7VPWaz5YNKSl8ZNNJaDoJ5MnqZ
+	 w93cOh2Wj8pfCer5amCBsWEMkdjUCFXFoWN1vOMlfWdXkWiR48UnLrDEyAh5rJATZR9me
+	 sb+RUptBlcmR2pPqCYImAsY4g8dQbxWEuA3wk61OHwAITmwAl1Q4DMVc13Hq/dL00Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amarulasolutions.com;
-	spf=pass smtp.mailfrom=amarulasolutions.com;
-	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=Xf56Zx95;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--elbadrym.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fySSZIc+;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFDBC606A689
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:24:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFDBC606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07D6B606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:26:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07D6B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elbadrym.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=Xf56Zx95
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4efee1d20d1so1116866f8f.2
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 09:24:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fySSZIc+
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso2774637eec.1
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 09:26:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amarulasolutions.com; s=google; t=1798046664; x=1798651464; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=r/iDeD6FS0C4trX3nUmfAwB+96CcHDjjaopFod3n4YY=;
-        b=Xf56Zx95ECPbc5Rvu29Lr/uDgOF3BPjR9yLfKSnee2uQ/bxxy6ahcZ9F2PTivZcj/y
-         /IXNyBBFFW/HGJoworVuuE4zDJEdRYdLdUAABo9DxdwhQV7BVkRCe0W4ekeUyRBd85yY
-         T6CCCklEOFUrwmhj9pINld0uKOW9rxjmaluF8=
+        d=google.com; s=20260707; t=1798046764; x=1798651564; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XmVQd9SvRCU2XUYQBnDZKQhba/XIDYUbSu+ge2FW/3E=;
+        b=fySSZIc+1digzdWeLCDae14FxVXXIlTWK1VDpvHQCOFvlru8iJ9DDYqmMAb62+Azi8
+         tUFsxxdppItcJ7u5UZtA6DFtEAtBja/fYnrevlHHEyZnBxsXuU7cebc3RRHJ52eL2VjQ
+         wDWzoo6uVIjcxePn0mOsSMLgk5edenh05S+ydjuNlxv0ovwCF32WFkmjQEvwVRB94zHU
+         ERmcPcepVpLSealhKNmsw9c4GKOp7KoKYr4MsKUsLFJxkOfKVSctkwehS7YH/23r03vX
+         u+fEclcRnNQoqkzoOOhiDalrrs5qtomTexdyzeEyI0QMB3ejfUeDmYUKUZsJmoVXgjnq
+         mf2A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798046664; x=1798651464;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=r/iDeD6FS0C4trX3nUmfAwB+96CcHDjjaopFod3n4YY=;
-        b=y3vh6gPZxL2gcvrqlSwrB8AY8Qowdz6b1LCuZD3vjO6N+DIg9fCFxp47Hpgx/TCAt1
-         LBRDLj757otPUt87nX0TpHuZHdbhBudWW5Ifc9NEIIWpMXmvK2ut6beFtupbaRV6bUSt
-         6b0a8vFDHbPE4LRsDr1sj/WdQKHSvE14lo4bQVAg5cz0kJRqfFr0xXldr74MRNkZwvD8
-         CHtQV4lTZjhbLpQCRaVFZlSMdZyrA9ud2px2oxPJ9DH5dyulTB91+M8AYhs6/YnDfrDQ
-         KNHsEzLKXb5hZyjeZ6M9SNKhvllzFoySHbgEjGYERawRQu5fZ5ItWC/1E/3fB1Y9CnzL
-         ZlLA==
-X-Forwarded-Encrypted: i=1; AL+hErFunAforoMpK/H7bDgA1ez5huKwa63gBilMpT6ILXMw9sue/Ycqd1YpXMyutpjuCTZJkYV2QP/qQTpmibE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEQ6yAEp7GA35mYJCq9FWzgRvDBR4YJRP3MzrPXET/BqDjUaxI1
-	mFH9kMyiZF9KZ2nCRjC5P3UgSIi7cVFeZx/ukBlrA8v2pp5IfBu9fgNw0dUhbKGqJho=
-X-Gm-Gg: AZFdTZd30BNXoZ5qIfsTN79RwaKDSSXMvihGQjUwTc/6PmOq4Zfm+E0o0ctRWOQKGAp
-	90aE/7Bnl/p1kiMJTV8cfx7d8gFq9/7M/NkqhyqBY8XYdljLb3GOaAcCl8q/14ewKNIMPiSL9b1
-	vKybsvtpWuDWSAOiZfwXbc26u6t7VuSSpPemG8vecsnObT3hCENtjbmIWYVc/WNovgfYkRJxDLU
-	BmLdx4PwIyyh419/wOxj6154JLFtjjjWoS2kvWqwus1C4g/cbcpelB8YneyVjp+mpGLCHj7Ct5x
-	2hlbrRyjCtgul0utZ8QIToSP2ICeX7GVXgaD4QMrlhLKVK37ErqOL+3SyN+u0y74OD4iQoJQe9Y
-	xl9vRO3WkSFC0PT4AYeOmlCMNQe11H3vQQ0Y/IrlfE37nsVNrc8ZNp3veNV6/dhIJGbMJUSTY2R
-	/gg5U1/gHsbkK4hAyEKnw+wXIsC2/4RCnT2x7jNTFu3RF3vHkA6qD9wgEngTKxsbnJqZ8n9wVWA
-	hIvwCLnoC9vyXTwlMWMcOE7KgftunIqEG8x/gXLqF820cozzyLIlQsaTApsJCUXFC2oXBKdMySE
-	Z4KlXSNAKsUCWKG5cVWhp1OZpzMJodLHT1E+DtPF3iZLZXerfoqTFRQ9K0xRZtEt11TyYQz/ttq
-	g7fzty2dhQFocKyYlMLtkDAWIQbeGaBI9bXYGjWWREw8UmWYAdgbDLm6e7mtt+eJHBZ4zDX6Uq9
-	1nyVr8r7gOTDWpL0l0WsmpPtDEWmsNohdTSLRWcsC/gDd7nre8kQ==
-X-Received: by 2002:a05:6000:260b:b0:4f1:44a9:19b with SMTP id ffacd0b85a97d-4f144a90af0mr4520480f8f.9.1798046664143;
-        Wed, 23 Dec 2026 09:24:24 -0800 (PST)
-Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-79-50-119-237.retail.telecomitalia.it. [79.50.119.237])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0e76c8086sm10476614f8f.55.2026.12.23.09.24.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 09:24:23 -0800 (PST)
-From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: michael@amarulasolutions.com,
-	linux-amarula@amarulasolutions.com,
-	linux-kernel@vger.kernel.org,
-	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	linux-doc@vger.kernel.org,
-	linux-input@vger.kernel.org
-Subject: [PATCH 3/3] Input: edt-ft5x06 - document report_rate units
-Date: Wed, 23 Dec 2026 18:24:00 +0100
-Message-ID: <20261223172403.8502-4-dario.binacchi@amarulasolutions.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261223172403.8502-1-dario.binacchi@amarulasolutions.com>
-References: <20261223172403.8502-1-dario.binacchi@amarulasolutions.com>
+        d=1e100.net; s=20260707; t=1798046764; x=1798651564;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XmVQd9SvRCU2XUYQBnDZKQhba/XIDYUbSu+ge2FW/3E=;
+        b=YZPwwsWZ7RMhonDSJjezd1dpbdcK4XQ1lTMfGq8mwiFgo80btHG5hL8EYL2IpZ01mP
+         vDLeatlmewQOe/KdozaigLsWzYE75RsVqg7mW5dM7OAQDfs+80lnAj/L6pNBNE6/+yOj
+         VsXnDOmG59/r0IqQIH2WW1Pdd0xiNwZMkdcPwuOI0sv9BRE+hLKfOdIXLU3BiKdzN7xZ
+         v08o151Mhi7GyrtMfA91KYN1ojpl3B0DMs2NWTYyY2+Y0WcPAudTnnACSAEpIgp07i0r
+         s/rcSRsXmC57v1G0uPGFhmp+3+NnV6H/EzZfoZnsGvnQmBV64m5eoasLE15tDhR2UKmu
+         pG8g==
+X-Forwarded-Encrypted: i=1; AL+hErHi849OFe7bPWfwPn7EkO63eDt6Nthzbo5XP1fwUHEZ79QXdMTYZKH4pI+oxwBp02C2BSePOhFHtoZkEfQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHX+gcBp2x+aHpHmEhh2RYW4r/7rVZ4E5aI5xDrWELX3IlFwUGK
+	SNhNayKPSgVLUBapK07wum5UfF/jQlAsUdJ2ugDUP13CA4lo7xSWsHFA36qc5Y00l7C3KtKTBXZ
+	md/Ei123X+B7mWg==
+X-Received: from dybnb34.prod.google.com ([2002:a05:7300:cca2:b0:387:516e:e611])
+ (user=elbadrym job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:7300:2d15:b0:389:a95f:28ed with SMTP id 5a478bee46e88-38b18345f18mr8915203eec.11.1798046763681;
+ Wed, 23 Dec 2026 09:26:03 -0800 (PST)
+Date: Wed, 23 Dec 2026 17:26:03 GMT
+In-Reply-To: <PUZPR06MB7874918CEECE8D6FFC9333586FF258A@PUZPR06MB787491.apcprd06.prod.outlook.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,37 +77,165 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <1797372954.series_2_clk_ast2700.00.elbadrym@google.com>
+ <1797374303.series_2_clk_ast2700.v2.elbadrym@google.com> <1797378648.series_2_clk_ast2700.withdraw.elbadrym@google.com>
+ <1797531294.series_2_clk_ast2700.ping.elbadrym@google.com>
+ <1797617040.series_2_clk_ast2700.v3.elbadrym@google.com> <PUZPR06MB7874918CEECE8D6FFC9333586FF258A@PUZPR06MB787491.apcprd06.prod.outlook.com>
+Message-ID: <1798046763.series_2_clk_ast2700.v4.elbadrym@google.com>
+Subject: [PATCH v4] clk: aspeed: ast2700: Fix orphaned BCLK and MAC clock gate parents
+From: Mo Elbadry <elbadrym@google.com>
+To: Ryan Chen <ryan_chen@aspeedtech.com>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: Cooper Huang <cooper_huang@aspeedtech.com>, Joel Stanley <joel@jms.id.au>, 
+	Andrew Jeffery <andrew@codeconstruct.com.au>, Billy Tsai <billy_tsai@aspeedtech.com>, 
+	Yongbing Chen <yongbingchen@google.com>, linux-clk@vger.kernel.org, 
+	linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-The report_rate sysfs attribute takes the raw register value, which is
-in units of 10 Hz on M06 and in Hz on M12, while the report-rate-hz
-device tree property is always in Hz. Document units and ranges for
-each controller.
+In drivers/clk/aspeed/clk-ast2700.c, SCU0_CLK_GATE_BCLK ("bclk-gate")
+and SCU1_CLK_GATE_MAC{0,1,2}CLK ("mac{0,1,2}clk-gate") are registered
+with parent_id = -1, leaving them as parentless root gates that report
+0 Hz in the Common Clock Framework.
 
-Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+On AST2700:
+- SCU0_CLK_SEL1[22:20] (SCU0 0x280) selects the P-Bus BCLK divider from
+  MPLL as MPLL / ((div + 1) * 4) (divisors 4..32, default 0 = MPLL/4),
+  gated by SCU0_CLK_STOP[4] (SCU0 0x240).
+- SCU1_CLK_STOP[10:8] (SCU1 0x240) gate the MAC controller bus clock
+  (SCU1_CLK_MACHCLK, selected by SCU1_CLK_SEL1[31:29]) for all three
+  MAC controllers (MAC0/MAC1/MAC2).
+
+Register an internal read-only "soc0-bclk" divider using a dedicated
+ast2700_bclk_div_table ((div + 1) * 4) via
+devm_clk_hw_register_divider_table_parent_hw() parented to
+hws[SCU0_CLK_MPLL] when registering SCU0_CLK_GATE_BCLK, and reparent
+SCU1_CLK_GATE_MAC{0,1,2}CLK to SCU1_CLK_MACHCLK. The "soc0-bclk"
+divider is kept internal because no consumer needs it directly. Since
+ast2700_clk_hw_register_gate() is already devm-managed on clk-next,
+LIFO devres teardown unregisters bclk-gate before soc0-bclk,
+soc0-mpll, and clk_ctrl.
+
+Signed-off-by: Mo Elbadry <elbadrym@google.com>
 ---
+Changes in v4:
+- Renamed internal divider clock from "bclk" to "soc0-bclk" to match the
+  other SCU0 clocks (per Ryan Chen).
+- Dropped the DT binding ABI / __counted_by rationale from the commit
+  message; kept "soc0-bclk" internal simply because no consumer needs it
+  directly (per Ryan Chen).
+- Wrapped the comment and MAC gate table lines to <=80 columns. (Note: the v3 email reached
+  vger.kernel.org / Patchwork unwrapped, so the wrapping seen on reply
+  appears to have happened on the receiving mail client side; Patchwork
+  v3: https://patchwork.kernel.org/project/linux-clk/patch/1797617040.series_2_clk_ast2700.v3.elbadrym@google.com/)
+- v3: https://lore.kernel.org/r/1797617040.series_2_clk_ast2700.v3.elbadrym@google.com
+- v2: https://lore.kernel.org/r/1797374303.series_2_clk_ast2700.v2.elbadrym@google.com
+- v1: https://lore.kernel.org/r/1797372954.series_2_clk_ast2700.00.elbadrym@google.com
 
- Documentation/input/devices/edt-ft5x06.rst | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Testing: compile-tested only against clk-next (ARM64, W=1 with -Werror,
+both CONFIG_PM=y + CONFIG_UBSAN_BOUNDS=y and CONFIG_PM=n). Runtime
+/sys/kernel/debug/clk/clk_summary on AST2700 hardware has not been
+exercised yet.
 
-diff --git a/Documentation/input/devices/edt-ft5x06.rst b/Documentation/input/devices/edt-ft5x06.rst
-index e410d73d4841..978eb2be613f 100644
---- a/Documentation/input/devices/edt-ft5x06.rst
-+++ b/Documentation/input/devices/edt-ft5x06.rst
-@@ -25,7 +25,11 @@ The driver allows configuration of the touch screen via a set of sysfs files:
-     allows setting the edge compensation in the range from 0 to 31.
+Disclosure: An AI coding assistant (Gemini) assisted with drafting and
+compile verification against clk-next; code and register definitions
+were reviewed by the author.
+
+ drivers/clk/aspeed/clk-ast2700.c | 51 +++++++++++++++++++++++++++-----
+ 1 file changed, 44 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/clk/aspeed/clk-ast2700.c b/drivers/clk/aspeed/clk-ast2700.c
+index 963cc271e..d73a62e87 100644
+--- a/drivers/clk/aspeed/clk-ast2700.c
++++ b/drivers/clk/aspeed/clk-ast2700.c
+@@ -183,6 +183,18 @@ static const struct clk_div_table ast2700_clk_div_table2[] = {
+ 	{ 0 }
+ };
  
- /sys/class/input/eventX/device/device/report_rate:
--    allows setting the report rate in the range from 3 to 14.
-+    allows setting the report rate. On M06 the value is in units of 10 Hz,
-+    in the range from 3 to 14. On M12 the value is in Hz, in the range from
-+    1 to 255. Unlike the report-rate-hz device tree property, which is
-+    always in Hz, the value is written to the controller as is. The file
-+    is only available on controllers supporting it.
++static const struct clk_div_table ast2700_bclk_div_table[] = {
++	{ 0x0, 4 },
++	{ 0x1, 8 },
++	{ 0x2, 12 },
++	{ 0x3, 16 },
++	{ 0x4, 20 },
++	{ 0x5, 24 },
++	{ 0x6, 28 },
++	{ 0x7, 32 },
++	{ 0 }
++};
++
+ static const struct clk_div_table ast2700_hclk_div_table[] = {
+ 	{ 0x0, 6 },
+ 	{ 0x1, 5 },
+@@ -413,6 +425,7 @@ static const struct ast2700_clk_info ast2700_scu0_clk_info[] __initconst = {
+ 	GATE_CLK(SCU0_CLK_GATE_ECLK, CLK_GATE_ASPEED, "eclk-gate", -1, SCU0_CLK_STOP, 1, 0),
+ 	GATE_CLK(SCU0_CLK_GATE_2DCLK, CLK_GATE_ASPEED, "gclk-gate", -1, SCU0_CLK_STOP, 2, 0),
+ 	GATE_CLK(SCU0_CLK_GATE_VCLK, CLK_GATE_ASPEED, "vclk-gate", -1, SCU0_CLK_STOP, 3, 0),
++	/* Parent overridden with internal "soc0-bclk" divider during probe */
+ 	GATE_CLK(SCU0_CLK_GATE_BCLK, CLK_GATE_ASPEED, "bclk-gate", -1,
+ 		 SCU0_CLK_STOP, 4, CLK_IS_CRITICAL),
+ 	GATE_CLK(SCU0_CLK_GATE_VGA0CLK,  CLK_GATE_ASPEED, "vga0clk-gate", -1,
+@@ -540,12 +553,12 @@ static const struct ast2700_clk_info ast2700_scu1_clk_info[] __initconst = {
+ 		 SCU1_CLK_STOP, 6, CLK_IS_CRITICAL),
+ 	GATE_CLK(SCU1_CLK_GATE_LPCHCLK, CLK_GATE_ASPEED, "lpchclk-gate", -1,
+ 		 SCU1_CLK_STOP, 7, CLK_IS_CRITICAL),
+-	GATE_CLK(SCU1_CLK_GATE_MAC0CLK, CLK_GATE_ASPEED, "mac0clk-gate", -1,
+-		 SCU1_CLK_STOP, 8, 0),
+-	GATE_CLK(SCU1_CLK_GATE_MAC1CLK, CLK_GATE_ASPEED, "mac1clk-gate", -1,
+-		 SCU1_CLK_STOP, 9, 0),
+-	GATE_CLK(SCU1_CLK_GATE_MAC2CLK, CLK_GATE_ASPEED, "mac2clk-gate", -1,
+-		 SCU1_CLK_STOP, 10, 0),
++	GATE_CLK(SCU1_CLK_GATE_MAC0CLK, CLK_GATE_ASPEED, "mac0clk-gate",
++		 SCU1_CLK_MACHCLK, SCU1_CLK_STOP, 8, 0),
++	GATE_CLK(SCU1_CLK_GATE_MAC1CLK, CLK_GATE_ASPEED, "mac1clk-gate",
++		 SCU1_CLK_MACHCLK, SCU1_CLK_STOP, 9, 0),
++	GATE_CLK(SCU1_CLK_GATE_MAC2CLK, CLK_GATE_ASPEED, "mac2clk-gate",
++		 SCU1_CLK_MACHCLK, SCU1_CLK_STOP, 10, 0),
+ 	GATE_CLK(SCU1_CLK_GATE_UART0CLK, CLK_GATE_ASPEED, "uart0clk-gate", SCU1_CLK_UART0,
+ 		 SCU1_CLK_STOP, 11, CLK_IS_CRITICAL),
+ 	GATE_CLK(SCU1_CLK_GATE_UART1CLK, CLK_GATE_ASPEED, "uart1clk-gate", SCU1_CLK_UART1,
+@@ -873,6 +886,20 @@ static inline const struct clk_hw *get_parent_hw_or_null(struct clk_hw **hws, in
+ 		return hws[idx];
+ }
  
++static struct clk_hw *
++ast2700_soc0_register_bclk_div(struct device *dev,
++			       struct ast2700_clk_ctrl *clk_ctrl,
++			       const struct clk_hw *mpll_hw)
++{
++	return devm_clk_hw_register_divider_table_parent_hw(dev, "soc0-bclk",
++							    mpll_hw, 0,
++							    clk_ctrl->base + SCU0_CLK_SEL1,
++							    20, 3,
++							    CLK_DIVIDER_READ_ONLY,
++							    ast2700_bclk_div_table,
++							    &clk_ctrl->lock);
++}
++
+ static int ast2700_soc_clk_probe(struct platform_device *pdev)
+ {
+ 	const struct ast2700_clk_data *clk_data;
+@@ -1000,7 +1027,17 @@ static int ast2700_soc_clk_probe(struct platform_device *pdev)
+ 		} else if (clk->type == CLK_GATE_ASPEED) {
+ 			const struct ast2700_clk_gate_data *gate = &clk->data.gate;
  
- For debugging purposes the driver provides a few files in the debug
+-			phw = get_parent_hw_or_null(hws, gate->parent_id);
++			if (!clk_data->scu && id == SCU0_CLK_GATE_BCLK) {
++				struct clk_hw *bclk_hw;
++
++				bclk_hw = ast2700_soc0_register_bclk_div(dev, clk_ctrl,
++									 hws[SCU0_CLK_MPLL]);
++				if (IS_ERR(bclk_hw))
++					return PTR_ERR(bclk_hw);
++				phw = bclk_hw;
++			} else {
++				phw = get_parent_hw_or_null(hws, gate->parent_id);
++			}
+ 			reg = clk_ctrl->base + gate->reg;
+ 			hws[id] = ast2700_clk_hw_register_gate(dev, clk->name, phw, reg, gate->bit,
+ 							       gate->flags, &clk_ctrl->lock);
 -- 
-2.43.0
+2.98.0.rc2.307.g244b56dba8-goog
 
+base-commit: b8fd42bc9aa0277d658e13ec485df7eabf04772e
