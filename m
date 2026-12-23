@@ -1,61 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798043804;
-	b=G7dzuYqHtHKygJIwrLbpE1UTCw2tYPrpv94Mv6ASwNwfqJ1MAbmtM4rCQ8Fajfjs0d2r
-	 TfiKqCiQA592QG1+gpO7XU9X9NdFC7P9EF4g8OxNXkXO/J5WxfNW1rYHuBh1MaZK+BDQu
-	 JnbRv+Vu1Bbm726naaXFO93zaawl/Cy0aIQgELrqaUDmVum7anUt1dw1v8QeWzT7N/2Jv
-	 8TFS+R3rBT+Csu3+ukuJHxhTyRnXsp+gPm7i5jdrmKY3EfZSu1ulK9r4CquFBO/SmWyAr
-	 lA0yUXRXNFB3PVyy2Kd95TzuHPdy6r2Pd7wgT970+D45Zn6Fky/ksOyzvy+UINzpo5g==
+	t=1798043822;
+	b=Fiy3jetRnk+sqj5x7+lsmqwf1m8XOgItln++4xxjkxySsw+OaQ7plHqNF4ii0kFLK7gm
+	 XE90zKtQQAuU7cV74tsHkDuvStG8cRAfTYFN79gilI+833Fg8ccYEZSn4hJ+fRO+pxRgp
+	 m5s5GlWVfevLMcqqLApJK75Kx3LKOoibn3Nx2h5vymNe9F5Y/O6CiN2zfFQVICA5e7U9q
+	 kELr1EOg3iv3ij4/3F06szIVZLqm/KSyV4Bg1cAo4EfqjtqEsG4t9CfouGWV3NEhm3yX0
+	 Zowc4pZAKshWjCXcRlxWBX8i25QXtUwTc6oNDSlhxUYcTzpTzzgYmNS5nuSORE1YWjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798043804;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=F+HGP/mg5yhSqJpb/cEUmMEalrwmdwknel/3W9VRQIk=;
-	b=ksiGIXmMmWD9Te0MDq25qRJlzQHAnm4kfApzVQ0tZ5PXzUahd5PIx7ucrwCtz/prRmbD
-	 4h03Yhiy2QTMb1iYScJx6LtDFX1lhJsP6K5JXfQRczBGvjdSpC2bekznr5ZrRYTeER3yX
-	 drrM/sXrQUJjeb+00lV5t+YzgilmThuCrtBNu2fv4rJz6+kVciMefVfc5qY8lpiwUWT4N
-	 NeuNgzFGtBmvYWdfGKcp870OENeM8Fih4VKtsSFkpuqtrfBxxtjX/S9OXMNEk9yzKVORy
-	 1V85h7Lmu8amaEAiPgAz+KANaYqNdFU7WBTGNnHTW7Y6IPw4ZsLMwubTmdEAanTBqTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798043822;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=eHNYJ39rrMt+9Fi/E4aNylXMWmB1l8z9g31GXBUI/Lo=;
+	b=IOW32/shFSMQ7Vp306LFPLLmtsjMbAkAXK/4VZsnYEDPZ3Rnj2zz7u0+H4VQtcSh3plm
+	 R1KyE24K1ZUQuRkr5kqVdeJKCzMxqgTJRbizrSVxmknNI4tAyQi9ItL5ftr7J7TDaqQV6
+	 HG2c4WP5/t01vGIjMIuXjb0Z7IafoQYDpa2v3BVnnCmbMvETJL180ZsUUQ3bPVkqTk+rE
+	 8fJ3hsf5NtHQE8n7TBp1Uo7N3+dqpAPpPMCICCGbNHno2vWco9INeWHG1zqDuUmzqoHlc
+	 CcfxudLrSUs9vgsl4gyPzybbxvhSstN/8utnV3kxD3TVeT3xjymCjWkJ6WrPuehht8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HCjEJ5Et;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FwcdgKPw;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4972606A31F;
-	Wed, 23 Dec 2026 16:36:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C06E4606A31F;
+	Wed, 23 Dec 2026 16:36:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C06E4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HCjEJ5Et
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85E781F000DA;
-	Wed, 23 Dec 2026 16:36:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798043804;
-	bh=F+HGP/mg5yhSqJpb/cEUmMEalrwmdwknel/3W9VRQIk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HCjEJ5EtWHiTOuLIJ/A+wadIlBv4M8/GhcKQiKY9X6DmL+QZrHLhgL9Tt1gBbCJzc
-	 fqOF2NVt3tk9F6OsTUP8g24nxKghnhMhWLC+zkNKYKzFePyP9GJ+CqDnrbIS+V04nS
-	 rP3MNdRhNcMY9uDPP/uxhLVU2YOX5s+/b7z64me4D7BqdiycuQGOPXcYZ2QcrL35up
-	 x809iIo/e+DY0xOz40B+Co4JLC16cPcWouoa9oTP6CAJieycNOBqKkeWPnE2O+Bd0k
-	 GfJ0by2zILZlE4PreOMaCCiJJLdlhqZOMxplq6WL2D9JIqTSEUMAnZ/7lvBmtFRrvz
-	 WqPzcLXkyN9xQ==
-Date: Wed, 23 Dec 2026 22:06:34 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Jason Yang <jason98166@gmail.com>
-Cc: Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Heiko Stuebner <heiko@sntech.de>, Guochun Huang <hero.huang@rock-chips.com>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, Michael Riesch <michael.riesch@collabora.com>, 
-	Sebastian Reichel <sebastian.reichel@collabora.com>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
-	Quentin Schulz <quentin.schulz@cherry.de>, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v9 05/10] phy: rockchip-samsung-dcphy: Move block-level
- setup to runtime resume
-Message-ID: <ayv4g5XAhaPwzdrt@debian>
-References: <20261204-dcphy-rx-v1-v9-0-fad1cfe7f536@gmail.com>
- <20261204-dcphy-rx-v1-v9-5-fad1cfe7f536@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FwcdgKPw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798043817; x=1829579817;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=eHNYJ39rrMt+9Fi/E4aNylXMWmB1l8z9g31GXBUI/Lo=;
+  b=FwcdgKPwCWQ22RINS5AONS4TPX9Fk4heNCXUMFNZyWOpQ5TQXU6gEMv0
+   vqTWUmusDU9k6iMDTv5YPv9Dw+/k0dmJejowpMW+uw7MX+gHnUB/ThAEw
+   TG3gDV1mtMLoeRdM+F/2hHMipGuH236kL4dvvLXf5DvKk6Q6cF3GJ7D+n
+   Xe9SLrg8Fs/fbsilzV8Efd0uHL3BWZQPiWs8vC7DIV2xED7pRsXC0LTq3
+   Xm2MXhR5aq9PQf/wm1sgh8QgOZYmtdr5FAMjHXmnx4s9neyjqjRuEowlX
+   R3oNlr9d5MJTjlUVV5RXcrCqGLZa9Co89fIN03OYA5hpe9gvdpSOoiHl+
+   Q==;
+X-CSE-ConnectionGUID: XocMR7HbS0yPJrUZMsCqjw==
+X-CSE-MsgGUID: LZ405u31SIGXZu9yZoWSGw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7301077"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="7301077"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 08:36:57 -0800
+X-CSE-ConnectionGUID: xgOcX43XQHGL6oK5vfW9Mg==
+X-CSE-MsgGUID: ZAduDR9zTUexOz8e3n0l2Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="19062248"
+Received: from xiaoyaol-hp-g830.ccr.corp.intel.com (HELO [10.124.240.8]) ([10.124.240.8])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 08:36:48 -0800
+Message-ID: <4d8b5eb9-bb56-4e5d-925b-5b21b1a997c3@intel.com>
+Date: Thu, 24 Dec 2026 00:36:45 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,37 +72,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261204-dcphy-rx-v1-v9-5-fad1cfe7f536@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 10/51] x86/tdx: Force TSC frequency with CPUID-based
+ info provided by the TDX-Module
+To: Sean Christopherson <seanjc@google.com>, Kiryl Shutsemau
+ <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>,
+ Ajay Kaher <ajay.kaher@broadcom.com>,
+ Alexey Makhalov <alexey.makhalov@broadcom.com>,
+ Jan Kiszka <jan.kiszka@siemens.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
+ <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Juergen Gross <jgross@suse.com>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>
+Cc: Vitaly Kuznetsov <vkuznets@redhat.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>,
+ Boris Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd
+ <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org,
+ linux-coco@lists.linux.dev, kvm@vger.kernel.org,
+ linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev,
+ linux-kernel@vger.kernel.org, xen-devel@lists.xenproject.org,
+ Michael Kelley <mhklinux@outlook.com>, Tom Lendacky
+ <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>,
+ David Woodhouse <dwmw@amazon.co.uk>, David Woodhouse <dwmw2@infradead.org>,
+ Thomas Gleixner <tglx@linutronix.de>
+References: <20260806233609.212337-1-seanjc@google.com>
+ <20260806233609.212337-11-seanjc@google.com>
+Content-Language: en-US
+From: Xiaoyao Li <xiaoyao.li@intel.com>
+In-Reply-To: <20260806233609.212337-11-seanjc@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 04, 2026 at 11:18:55AM +0800, Jason Yang wrote:
-> The APB reset and the BIAS references have to be treated as block-level
-> [1]: both the transmitter and the receiver need them, and they only have
-> to be programmed once. They are programmed from the transmitter's
-> power-on path today.
-> 
-> A later change registers one struct phy for each of them, and a second
-> consumer coming up would then reset the block underneath a PHY that is
-> already running.
-> 
-> Program them from runtime resume instead, where whichever of the two
-> comes up first brings the block up and a second one no longer resets it.
-> 
-> This puts the BIAS writes ahead of the per-PHY reset assert, where the
-> TRM's worked example has them after [1]. That is safe: neither M_RESETN
-> nor S_RESETN covers the BIAS registers, and the values written are those
-> registers' reset defaults.
-> 
-> [1] RK3588 TRM: sections 22.4.1 (address map), 22.4.2 (reset values),
->     22.6.1.2 (reset) and 22.6.4.1 (D-PHY transmitter start-up)
-> 
-> Signed-off-by: Jason Yang <jason98166@gmail.com>
+On 8/7/2026 7:35 AM, Sean Christopherson wrote:
+> When running as a TDX guest, explicitly set the TSC frequency to a known
+> value, using CPUID-based information, instead of potentially relying on a
+> hypervisor-controlled PV routine. 
 
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+I wasn't getting it until I realize that x86_platform.calibrate_tsc can be
+overridden by various hypervisor's calibrate callbacks. Call this out clearly
+can be helpful.
 
-- Mani
+Another thinking is how about making the CPUID-based TSC information a general
+higher priority. It's architecturally defined for Intel CPUs at least, which
+covers TDX as well. But the WARN_ON_ONCE() is still needed for TDX.
 
--- 
-மணிவண்ணன் சதாசிவம்
+Out of curiosity, before or after this series, KVM's get_tsc_khz() callback
+takes precedence over native_calibrate_tsc() when kvmclock is configured. It
+makes virtualizing CPUID.0x15 uesless in this case. Is this the reason why CPUID
+0x15 is not supported by QEMU? (I don't know if any other hypervisor supports
+CPUID 0x15)
