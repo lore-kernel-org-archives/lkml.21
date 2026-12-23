@@ -1,96 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798047989;
-	b=XDjPIETSLpqTbXA4DAVx2yDuOqkhO2/9eWDmFmiIhObCzaJRMoCfrMsgVMb724xGZE0v
-	 lUqomK9zC6Il/gmJkoS26JcaogiRcX14HqA/xPVa+/Af9v0fO+jwtO4bh4YdRk84qTCkG
-	 whBt+OH2lIum8SJFEmVtlqMxj8v72mRfiQfcMv99KaugEfaBcByPAEkkwc7qIsCV7EjS0
-	 r68u/gYAzLlYffLN79VqAJ22nJODUQO3DSoP+JTY2hSD+5t3ZJ8wvmOUOeKpZ+DtGnKwL
-	 t6rpkG8+qE7H7GVZ2RY6jJbR8CyCjok0Bw00RlOkEJ0ys7xWew0MczzrJti8OIfes7w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798047989;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798048074;
+	b=GYmeu9Fja2V8DVqNjRQGWXl/hQnLZ1cuvDxHMZkVnjU8DMXiPHxlzG0zf1QIzQmNgByd
+	 6+45msrsJ6VovquoytMlwEytCgiGG3PSuu5HsZ7j6nzxp0fhX3iUo8/px0xrL1LoyMNUZ
+	 XZD6DUpw8Qu+CwWR7q4dWaceeA09Ngs7fUfIJC/o5dJpHxXMK79T5v5EdqgDzG4Y7KAEV
+	 v7G1stP7CtZ8MrQLVDBu+BjszOCB0UJLSZQhXD+iiTCPupEieM0qm1Cgj0NbIA1FwBL9x
+	 u3JOsXfAugnJ7DpkC1fSkB43DeJ8w38XxTwjcFEq4qFGJDxjTR68x1Dj1gPOiHVtXJA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798048074;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=4eYaGUvV34yH+AAXyoFUVfXjTs8qryiX6qoPnFTm2eM=;
-	b=vtoK63aPd6NqgU91vQqgCmu92Gl3jwwXuUqjJlnRqLpG/yLG2bccsAzf980kx/xGt46+
-	 kLfWZCxiRd02kETkruARxatik21lj5dKyOleoVuVUDLbLln2acz8fn/LmrqFT+wEd4+yb
-	 xgzNsY5YHW+GJdvLMGQJpCr+JS3yhz6PKBN9wW6/GoC/dzakeE5pBN0hxH4JVeOL+viLp
-	 IcuxEkfeM7YatPQBKI1yJfmWl1UYTehi4XRVMSHBIvICuPNUPRXA13YmNNCJjAxHEnUUj
-	 buruy/ZAhVi0rDU5fJIYwF2vW+Tm5jlCp2rfxN4WkOF/FCUce36cbDAg9/5a6l2OwHQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xIKCXeBM;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=0sOV72f/31XPhxAV9tT6P6by0CfRUeCDvBeJeFP61hY=;
+	b=1oHLhLNDNIk4tL+2T//ZlJXxUNYKE5fZyiU2XhiT41APpIuxGlj5TqkWC3iHaab4WTjI
+	 3ioBN+AVvADRW0SzKAuMWona6AbrmY4QAwNRKcSxB0L9SwTV3Z7A+g2dLtSyrFTT6LR0b
+	 WO8gt1tO/wRWg8dmWiLh0AwwoMZ1YNWeVhw5+ACE+ObFx+1w4M/XbGu4P91PvLopadxqy
+	 8h46/CZeM1UG8OJDXor6Qc+zMS1vqXWTZU44ch2zb6+Maz0RidWcf6aAEUlkWq/TabZnN
+	 L84yiwuNkgjAMoJSG5fkgbI2cvM912JBfQLC1aYO0EOd5DXuJOKXI/NEZeqtnSggUJg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=purestorage.com;
+	spf=pass smtp.mailfrom=purestorage.com;
+	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=C3ObXthM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.45
+Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 070D3606A333
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:46:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 070D3606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2690D606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:47:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2690D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xIKCXeBM
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f5a104417eso16954465ad.0
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 09:46:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=C3ObXthM
+Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-8643c9b8a28so232822a34.2
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 09:47:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798048072; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hJL4vYiMu1ah+OKRTHYC2OeOwP3o+YyMnAv5fhC8Tt1i1+iBMdFmbkskbCdLtsCPMA
+         rNcBb4U6SaFpMX9KBP+fYfWOufJZ2RL50ovW/2XA32xWaQDokSuPW5bEfa1Vl/cLviwO
+         +OcOc7JBcWbEAXBrU9IXAWhnEM5egJQJ62LFYKmN076wvFtoSHiqdM6RD2l9NUqHGN0N
+         vLEo9twJ/n0KXZPOuhJQoP7R/Z7WjY+ev55OQI6wv/sSwvJGUwuOSQm3S40gJLB5R5St
+         nhyS/GQF7o7wXEe7LcomX3VVfUwCZ+h+n0qvAiMwj+2qX6qXGErhStaVwKwOLy/kcGYa
+         pO+A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=0sOV72f/31XPhxAV9tT6P6by0CfRUeCDvBeJeFP61hY=;
+        fh=KIhdub6bwUXOiE2SrDbSVTeqDA4JYTydIXFHExvxFxA=;
+        b=rs+Gxnb8z6K3lQkRUDRrzQS+EjGUgzR4fJAxl6KgkuveFBBmu6M4BA3zkTOZI06UHc
+         nGhp4et5cC9Lul19KXt1a++YqmnYjCYBHtPyvEgBbrRCA0VhToSnx6gs3k6QXNVFCgEq
+         A/qAgMzpRw9nrZl7QJOPgd7fLYLeplhaFrGJb1OqlpVBbzBUo8mnQgyakya0+V4LaUK2
+         J479J9CRjy8HGOMvdjBgPbSUUrFYjE3aTBs0bSu/5qExeVvEezxa/n4DG/n6owplJPIP
+         Bmak+stmLvNwRsdx0i8MNDJ8LRXaDJXQBa1ajKYslo1G3kj4OAdQeY3DIsIWf2TWycS2
+         NtUA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798047988; x=1798652788; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4eYaGUvV34yH+AAXyoFUVfXjTs8qryiX6qoPnFTm2eM=;
-        b=xIKCXeBMJkoU1MOsu4lapcpjlphyZtkGIgRN8z7y3xYqxxa7iAVc6paDBCUXHZTdKk
-         ytklpEazInFfdewQC9KVyxILSJlLqt+gvi4qwh2mJ12hq/4+n70TkBeq1xcb6aLM3uD0
-         UfJwXI0/bZzew2wpIuUqrMjPgdjk+gYtQSu/XnLDvl7T2ndnmao6z4Pd0o/Qc754Y8tQ
-         exei5uVlwqX9w7oewYuYJXSathRmKGlL6/BC0iowwW+djIiObJUVtqxHNKZYUJdhT9V5
-         Jy20FkLxJE1eo15DaLtj0pvV86OmDDnxLfhryI28E+KXets0PFP0J6Jl66yyCpcXtZj8
-         zr+A==
+        d=purestorage.com; s=google2022; t=1798048072; x=1798652872; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0sOV72f/31XPhxAV9tT6P6by0CfRUeCDvBeJeFP61hY=;
+        b=C3ObXthMzEHwP42flGhpBqBj5IR3h/ng6lD1Jj6yx/rrN9fLzEUTiHSyIaXOq8+M4Z
+         5kUtSdqE8LNBZ05elpcGk68Hp6XqcBHH+gyxTbkBTKB3Owzzsn0raB6WFjF4EOFV0mAf
+         LO3spK8CZSP0PHSSlRDvLQ0Os55tIqWLPqrgfgOsnwzLzSqywg01pH9cewgsEfBtTht7
+         vjwULw9F4Wsk7jA0zDzmQcWdOoEvVcLEKMSh05+A1cOh4xjTT6c8BvdbmdhZZRwZ4a0J
+         96vQyk8GXdiV5wn3KJD/04F5M/HfEPnQI1uTxL2WXRu65omIXjqscCNVOBaGQc5deI9O
+         10bg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798047988; x=1798652788;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4eYaGUvV34yH+AAXyoFUVfXjTs8qryiX6qoPnFTm2eM=;
-        b=vKgi+JwYnzit9Psl2/mCKAE4nr8KIe2T4WK3cvhznB0oNzuIzAWpVyKhkd9w6Lpha2
-         00zgRHejF0RtZyMwrzXPzrtR7/rOZu5b3Xcs6kQUJf1S/dFDa+8DVtHmK7jsqDdkfunH
-         YhRoiMEo7y1TO13jzlVDwfZwSPrIJrPTWuY48FScrRFqBBVd+BcHQU84ruHrz6Oa/oyC
-         2bOLErHpgpamlJpSCZ4KVhcoAR45NAh1MAiSg8YWYmGmlqhjiaGq3p7cdtP6m6R/TSLh
-         DLZMjq8oo2YQeX3p03COE6pU2if7nc3I0jzx/+mP6cwDZS+7o/s67k4oIy4sQgiveopp
-         lzfA==
-X-Forwarded-Encrypted: i=1; AL+hErHGolLX7groNIu9b7zKTG1XhssyRgAAys3bgC0dk/5IILVB4ogLRB3J4vsa3si8V2AC/8bZCRCxQDIWTP4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHsByaSarcoq96n/U31KyAyhsqKEv2kW9aesu51AF8czefU8kNo
-	MiEvaIsMsvSD9olQdQq0DbdzNYJwzrfTOxHOH32nde3sDeBzhRyMu+s6
-X-Gm-Gg: AZFdTZdLvDPFEg97JiOkgdgOAUoYkh6b2dfxUcvwdwl2F6T7PlYO0ro1uQ7JvsyZOo6
-	CxE44yM3dycjlxbrfonIF1iE9nA9Dhgxyr9g0l2/NolNXw3nnLiP8zLuMQtpR3tP19JK3xO6EC5
-	jB7+Hn+Blf6OmM1D5xEJHincQTTmc46EKtVWSC/vaj9Xf0Nw7ypIUrbeMbvOBpezNkzCx1Er8H7
-	wn1uqlc2MLZDHStNs7f8dcJ3lN77DoiqBvOszfM9lqgc8/cMgCs011x3tAWKHSEC6f1G5eleoLW
-	J+930S0xMdTWWCMKLGF9AK7lyyo8FvJOwdKT+4HenF899qh4/WS8CL/wrci2Ylf/qGD3XUFmL9f
-	e9kRFhQMXO0J8quQjRA0eppU8gtkgkByFWxQ2hqB7viVUiWm3R+PQvLsmvmm5nssb9HFTMNq0Ke
-	qbEtyyeCd2kG9BYaR8/9z6sFban8fvVoRvHXTbe003QEEBnqcAoOxhyF0S18awPomAl1jAaA4yI
-	IlT6ouUAT+h85ItOGSTjLAgv+4Vm0hKiiSfJame663kVoHBSbwJRiIU6K3tVBnOGY/6o+yGLcRs
-	/EGL8uZCXRgKzPyr957E2xFFrBTTGgwTq7tdylq2/GbseaIGIkUtqHc/Nr41oA==
-X-Received: by 2002:a17:902:ce92:b0:2f0:a112:cf02 with SMTP id d9443c01a7336-2f765998eb8mr52085975ad.21.1798047987966;
-        Wed, 23 Dec 2026 09:46:27 -0800 (PST)
-Received: from vikash-ThinkPad-P14s-Gen-2i.. ([2406:7400:56:d913:9274:a43f:e52c:b2c5])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628eef4sm11271139b3a.46.2026.12.23.09.46.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 09:46:27 -0800 (PST)
-From: vikashdyota-star <vikash.dyota@gmail.com>
-To: lee@kernel.org
-Cc: danielt@kernel.org,
-	jingoohan1@gmail.com,
-	deller@gmx.de,
-	mfd@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-fbdev@vger.kernel.org,
-	vikashdyota-star <vikash.dyota@gmail.com>
-Subject: [PATCH] mfd: Add EP93xx MFD driver
-Date: Wed, 23 Dec 2026 23:16:12 +0530
-Message-Id: <20261223174612.639100-1-vikash.dyota@gmail.com>
-X-Mailer: git-send-email 2.34.1
+        d=1e100.net; s=20260707; t=1798048072; x=1798652872;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0sOV72f/31XPhxAV9tT6P6by0CfRUeCDvBeJeFP61hY=;
+        b=V1MKGlq/4L0pvVFBL/69zidiuKtqiwNrFzRdhkW3zpueKo/6v0BXW/i0DFTEkYNEZV
+         hk8IPKLI6+NpuiC2+ZCsptPBFehIeYdx6LO3HL+u06npSQWuSZGGyDZNss3bEHW1+aHh
+         w7ck3zq1r1OTKN4WYMMm6+9fMTSe7IqdzOZa9Hq8n3hp3k++FllZDQIEUaII9lsQj/IM
+         p/mZmOwyj1Z1/f8QksPALoLEMtjniYwXMAy/sUmcuQ1pEPUSDRa82oGW9Zg6Jg+sia9P
+         49p1wLoITARo15f9vrevqNhCAFvRbIrJfbSJ8XahfDFErKatS8DCPNrw5YQOIjXsfOKi
+         RBiA==
+X-Forwarded-Encrypted: i=1; AL+hErGZOid57NHomqL5mc9ywWwvmrhd7xqN+PSBIHNinRRBXsPkrowIxACCPBYDz87gT5N32kUkwody3YH0g/o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF1P3P1FqVxWr6/aVafdxiRuwBw1bMIvEEgxuigyrsHOGZuo3yr
+	SeIAU5I2ECl6R/4pLesb2WsMOo6qi3R2kA/byXWDs2+L/uDa51+EzvbUPsW629psntSFH+n/E+Y
+	tQ+B/QK7lmLh1p1bxXchYudfY3jBsLsXPvMI3Gx5u8g==
+X-Gm-Gg: AZFdTZfsTISJKaLZWN4gcj9Wceg8LoAsi3sZF3XaGpkC4DzIC+JzaSBFhbdk0ujACni
+	rUVcLN9Wt0e/+IUh6z3Anr5xCR2v3LH1jMz+3Oj741GU9PoCBQ6XWPHWErO4N4c5Wa2ZdqX/ssG
+	K6bQPwN+N6zQrkc9eoeaR/5gMZjFuVphfzKWzWvZOcq4BIhN183QZ9j4y6l/WbPlkPGPzx0CHQs
+	HVgmd59+KBpuzGBJlGfWwtsr+1yN5TihVvXp6rDy6NuTWxNMS9OrfTliXZCf0vUbonaUNsIrVKk
+	64F2SqBUp3nZE3xS+8XIWhGDMyEf3vK6HvsW4QPbO+pt1jWv/Hq4dGJqG6Jgu4VRwzPbIe+w7NL
+	xs3bRbiVi1f66nFBkhQAtFHNnPc4CMXyrDltPnvfBiOP20spbWdPu7XxHNg==
+X-Received: by 2002:a05:6820:a284:10b0:71a:ef18:ef3 with SMTP id
+ 006d021491bc7-73ab46a8bbamr5386675eaf.0.1798048071838; Wed, 23 Dec 2026
+ 09:47:51 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,362 +104,189 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261121042743.1139584-1-csander@purestorage.com>
+In-Reply-To: <20261121042743.1139584-1-csander@purestorage.com>
+From: Caleb Sander Mateos <csander@purestorage.com>
+Date: Wed, 23 Dec 2026 09:47:41 -0800
+X-Gm-Features: Aa3M54qB7PoVQn300uL5jJgXE5POHhoCiH_0atxNZ4gh0wZrNRVzqW1zEDdAtMo
+Message-ID: <CADUfDZqBdrpOzL5rqx5G6Bj86-Ssm3XNSkwY85zfVJg7_sqpiQ@mail.gmail.com>
+Subject: Re: [PATCH v2] block/t10-pi: deduplicate blk_reftag_remap_{prepare,complete}()
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Christoph Hellwig <hch@infradead.org>, Keith Busch <kbusch@kernel.org>, linux-block@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Signed-off-by: vikashdyota-star <vikash.dyota@gmail.com>
----
- drivers/mfd/Kconfig                 | 11 +++++
- drivers/mfd/Makefile                |  1 +
- drivers/mfd/ep93xx-mfd.c            | 68 +++++++++++++++++++++++++++++
- drivers/video/backlight/ep93xx_bl.c | 62 +++++++++++---------------
- drivers/video/fbdev/ep93xx-fb.c     | 47 ++++++++------------
- 5 files changed, 123 insertions(+), 66 deletions(-)
- create mode 100644 drivers/mfd/ep93xx-mfd.c
+Hi Jens,
+Christoph has reviewed this patch. Do you think it's ready to merge?
 
-diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
-index 7758b06774f3..f639546eda47 100644
---- a/drivers/mfd/Kconfig
-+++ b/drivers/mfd/Kconfig
-@@ -6,6 +6,17 @@
- if HAS_IOMEM
- menu "Multifunction device drivers"
- 
-+config MFD_EP93XX
-+	tristate "Cirrus Logic EP93xx Display MFD support"
-+	depends on ARCH_EP93XX || COMPILE_TEST
-+	select MFD_CORE
-+	select REGMAP_MMIO
-+	help
-+	  Say yes here to enable support for the Cirrus Logic EP93xx
-+	  shared display and backlight Multi-Function Device core.
-+	  This driver claims the shared MMIO register space and registers
-+	  the ep93xx-fb and ep93xx-bl child platform devices.
-+
- config MFD_CORE
- 	tristate
- 	select IRQ_DOMAIN
-diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
-index 166b25638f7f..99c23d0a7811 100644
---- a/drivers/mfd/Makefile
-+++ b/drivers/mfd/Makefile
-@@ -4,6 +4,7 @@
- #
- 
- 88pm860x-objs			:= 88pm860x-core.o 88pm860x-i2c.o
-+obj-$(CONFIG_MFD_EP93XX)	+= ep93xx-mfd.o
- obj-$(CONFIG_MFD_88PM860X)	+= 88pm860x.o
- obj-$(CONFIG_MFD_88PM800)	+= 88pm800.o 88pm80x.o
- obj-$(CONFIG_MFD_88PM805)	+= 88pm805.o 88pm80x.o
-diff --git a/drivers/mfd/ep93xx-mfd.c b/drivers/mfd/ep93xx-mfd.c
-new file mode 100644
-index 000000000000..db6028665f7e
---- /dev/null
-+++ b/drivers/mfd/ep93xx-mfd.c
-@@ -0,0 +1,68 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <linux/io.h>
-+#include <linux/ioport.h>
-+#include <linux/mfd/core.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+
-+static const struct mfd_cell ep93xx_cells[] = {
-+	{ .name = "ep93xx-fb", },
-+	{ .name = "ep93xx-bl", },
-+};
-+
-+static const struct regmap_config ep93xx_mfd_regmap_config = {
-+	.reg_bits = 32,
-+	.val_bits = 32,
-+	.reg_stride = 4,
-+	.max_register = 0x400,
-+};
-+
-+static int ep93xx_mfd_probe(struct platform_device *pdev)
-+{
-+	struct regmap_config const regmap_config = ep93xx_mfd_regmap_config;
-+	struct resource *mem_res;
-+	void __iomem *base;
-+	struct regmap *regmap;
-+
-+	/* Get the MMIO resource from the platform device */
-+	mem_res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-+	if (!mem_res)
-+		return -ENXIO;
-+
-+	/* Reserve the MMIO resource */
-+	if (!devm_request_mem_region(&pdev->dev, mem_res->start,
-+				     resource_size(mem_res),
-+				     dev_name(&pdev->dev)))
-+		return -EBUSY;
-+
-+	/* Map the MMIO resource into kernel virtual address space */
-+	base = devm_ioremap(&pdev->dev, mem_res->start,
-+			    resource_size(mem_res));
-+	if (!base)
-+		return -ENOMEM;
-+
-+	/* Initialize regmap using the MMIO base address */
-+	regmap = devm_regmap_init_mmio(&pdev->dev, base,
-+				       &regmap_config);
-+	if (IS_ERR(regmap))
-+		return PTR_ERR(regmap);
-+
-+	/* Spawn BOTH "ep93xx-fb" and "ep93xx-bl" platform_devices */
-+	return devm_mfd_add_devices(&pdev->dev, PLATFORM_DEVID_AUTO,
-+				    ep93xx_cells, ARRAY_SIZE(ep93xx_cells),
-+				    NULL, 0, NULL);
-+}
-+
-+static struct platform_driver ep93xx_mfd = {
-+	.driver = {
-+		.name = "ep93xx_mfd",
-+	},
-+	.probe = ep93xx_mfd_probe,
-+};
-+module_platform_driver(ep93xx_mfd);
-+
-+MODULE_AUTHOR("VikashKV");
-+MODULE_DESCRIPTION("Parent MFD driver for shared framebuffer and backlight");
-+MODULE_LICENSE("GPL");
-diff --git a/drivers/video/backlight/ep93xx_bl.c b/drivers/video/backlight/ep93xx_bl.c
-index bcfbea77abd1..83cb5399d3d1 100644
---- a/drivers/video/backlight/ep93xx_bl.c
-+++ b/drivers/video/backlight/ep93xx_bl.c
-@@ -8,25 +8,30 @@
-  * BRIGHT, on the Cirrus EP9307, EP9312, and EP9315 processors.
-  */
- 
-+#include <linux/backlight.h>
- #include <linux/module.h>
- #include <linux/platform_device.h>
--#include <linux/io.h>
--#include <linux/backlight.h>
-+#include <linux/regmap.h>
- 
-+#define EP93XX_BRIGHTNESS_REG		0x28
- #define EP93XX_MAX_COUNT		255
- #define EP93XX_MAX_BRIGHT		255
- #define EP93XX_DEF_BRIGHT		128
- 
- struct ep93xxbl {
--	void __iomem *mmio;
-+	struct regmap *regmap;
- 	int brightness;
- };
- 
- static int ep93xxbl_set(struct backlight_device *bl, int brightness)
- {
- 	struct ep93xxbl *ep93xxbl = bl_get_data(bl);
-+	int ret;
- 
--	writel((brightness << 8) | EP93XX_MAX_COUNT, ep93xxbl->mmio);
-+	ret = regmap_write(ep93xxbl->regmap, EP93XX_BRIGHTNESS_REG,
-+			   (brightness << 8) | EP93XX_MAX_COUNT);
-+	if (ret)
-+		return ret;
- 
- 	ep93xxbl->brightness = brightness;
- 
-@@ -50,53 +55,38 @@ static const struct backlight_ops ep93xxbl_ops = {
- 	.get_brightness	= ep93xxbl_get_brightness,
- };
- 
--static int ep93xxbl_probe(struct platform_device *dev)
-+static int ep93xxbl_probe(struct platform_device *pdev)
- {
-+	struct device *dev = &pdev->dev;
- 	struct ep93xxbl *ep93xxbl;
- 	struct backlight_device *bl;
--	struct backlight_properties props;
--	struct resource *res;
-+	struct backlight_properties props = {
-+		.type = BACKLIGHT_RAW,
-+		.max_brightness = EP93XX_MAX_BRIGHT,
-+	};
- 
--	ep93xxbl = devm_kzalloc_obj(&dev->dev, *ep93xxbl);
-+	ep93xxbl = devm_kzalloc(dev, sizeof(*ep93xxbl), GFP_KERNEL);
- 	if (!ep93xxbl)
- 		return -ENOMEM;
- 
--	res = platform_get_resource(dev, IORESOURCE_MEM, 0);
--	if (!res)
--		return -ENXIO;
--
--	/*
--	 * FIXME - We don't do a request_mem_region here because we are
--	 * sharing the register space with the framebuffer driver (see
--	 * drivers/video/ep93xx-fb.c) and doing so will cause the second
--	 * loaded driver to return -EBUSY.
--	 *
--	 * NOTE: No locking is required; the framebuffer does not touch
--	 * this register.
--	 */
--	ep93xxbl->mmio = devm_ioremap(&dev->dev, res->start,
--				      resource_size(res));
--	if (!ep93xxbl->mmio)
--		return -ENXIO;
--
--	memset(&props, 0, sizeof(struct backlight_properties));
--	props.type = BACKLIGHT_RAW;
--	props.max_brightness = EP93XX_MAX_BRIGHT;
--	bl = devm_backlight_device_register(&dev->dev, dev->name, &dev->dev,
--					ep93xxbl, &ep93xxbl_ops, &props);
-+	ep93xxbl->regmap = dev_get_regmap(dev->parent, NULL);
-+	if (!ep93xxbl->regmap)
-+		return -ENODEV;
-+
-+	bl = devm_backlight_device_register(dev, pdev->name, dev, ep93xxbl,
-+					    &ep93xxbl_ops, &props);
- 	if (IS_ERR(bl))
- 		return PTR_ERR(bl);
- 
- 	bl->props.brightness = EP93XX_DEF_BRIGHT;
- 
--	platform_set_drvdata(dev, bl);
-+	platform_set_drvdata(pdev, bl);
- 
- 	ep93xxbl_update_status(bl);
- 
- 	return 0;
- }
- 
--#ifdef CONFIG_PM_SLEEP
- static int ep93xxbl_suspend(struct device *dev)
- {
- 	struct backlight_device *bl = dev_get_drvdata(dev);
-@@ -111,14 +101,14 @@ static int ep93xxbl_resume(struct device *dev)
- 	backlight_update_status(bl);
- 	return 0;
- }
--#endif
- 
--static SIMPLE_DEV_PM_OPS(ep93xxbl_pm_ops, ep93xxbl_suspend, ep93xxbl_resume);
-+static DEFINE_SIMPLE_DEV_PM_OPS(ep93xxbl_pm_ops, ep93xxbl_suspend,
-+				ep93xxbl_resume);
- 
- static struct platform_driver ep93xxbl_driver = {
- 	.driver		= {
- 		.name	= "ep93xx-bl",
--		.pm	= &ep93xxbl_pm_ops,
-+		.pm	= pm_sleep_ptr(&ep93xxbl_pm_ops),
- 	},
- 	.probe		= ep93xxbl_probe,
- };
-diff --git a/drivers/video/fbdev/ep93xx-fb.c b/drivers/video/fbdev/ep93xx-fb.c
-index 801ef427f1ba..702f50648b0d 100644
---- a/drivers/video/fbdev/ep93xx-fb.c
-+++ b/drivers/video/fbdev/ep93xx-fb.c
-@@ -19,7 +19,7 @@
- #include <linux/slab.h>
- #include <linux/clk.h>
- #include <linux/fb.h>
--#include <linux/io.h>
-+#include <linux/regmap.h>
- 
- #include <linux/platform_data/video-ep93xx.h>
- 
-@@ -109,8 +109,7 @@
- struct ep93xx_fbi {
- 	struct ep93xxfb_mach_info	*mach_info;
- 	struct clk			*clk;
--	struct resource			*res;
--	void __iomem			*mmio_base;
-+	struct regmap			*regmap;
- 	unsigned int			pseudo_palette[256];
- };
- 
-@@ -122,13 +121,16 @@ MODULE_PARM_DESC(check_screenpage_bug,
- static inline unsigned int ep93xxfb_readl(struct ep93xx_fbi *fbi,
- 					  unsigned int off)
- {
--	return __raw_readl(fbi->mmio_base + off);
-+	unsigned int val = 0;
-+
-+	regmap_read(fbi->regmap, off, &val);
-+	return val;
- }
- 
- static inline void ep93xxfb_writel(struct ep93xx_fbi *fbi,
- 				   unsigned int val, unsigned int off)
- {
--	__raw_writel(val, fbi->mmio_base + off);
-+	regmap_write(fbi->regmap, off, val);
- }
- 
- /*
-@@ -464,13 +466,20 @@ static int ep93xxfb_probe(struct platform_device *pdev)
- 	struct ep93xxfb_mach_info *mach_info = dev_get_platdata(&pdev->dev);
- 	struct fb_info *info;
- 	struct ep93xx_fbi *fbi;
--	struct resource *res;
-+	struct regmap *regmap;
- 	char *video_mode;
- 	int err;
- 
-+	if (!mach_info && pdev->dev.parent)
-+		mach_info = dev_get_platdata(pdev->dev.parent);
-+
- 	if (!mach_info)
- 		return -EINVAL;
- 
-+	regmap = dev_get_regmap(pdev->dev.parent, NULL);
-+	if (!regmap)
-+		return -ENODEV;
-+
- 	info = framebuffer_alloc(sizeof(struct ep93xx_fbi), &pdev->dev);
- 	if (!info)
- 		return -ENOMEM;
-@@ -478,6 +487,7 @@ static int ep93xxfb_probe(struct platform_device *pdev)
- 	platform_set_drvdata(pdev, info);
- 	fbi = info->par;
- 	fbi->mach_info = mach_info;
-+	fbi->regmap = regmap;
- 
- 	err = fb_alloc_cmap(&info->cmap, 256, 0);
- 	if (err)
-@@ -487,29 +497,6 @@ static int ep93xxfb_probe(struct platform_device *pdev)
- 	if (err)
- 		goto failed_videomem;
- 
--	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
--	if (!res) {
--		err = -ENXIO;
--		goto failed_resource;
--	}
--
--	/*
--	 * FIXME - We don't do a request_mem_region here because we are
--	 * sharing the register space with the backlight driver (see
--	 * drivers/video/backlight/ep93xx_bl.c) and doing so will cause
--	 * the second loaded driver to return -EBUSY.
--	 *
--	 * NOTE: No locking is required; the backlight does not touch
--	 * any of the framebuffer registers.
--	 */
--	fbi->res = res;
--	fbi->mmio_base = devm_ioremap(&pdev->dev, res->start,
--				      resource_size(res));
--	if (!fbi->mmio_base) {
--		err = -ENXIO;
--		goto failed_resource;
--	}
--
- 	strcpy(info->fix.id, pdev->name);
- 	info->fbops		= &ep93xxfb_ops;
- 	info->fix.type		= FB_TYPE_PACKED_PIXELS;
-@@ -569,7 +556,7 @@ static int ep93xxfb_probe(struct platform_device *pdev)
- failed_videomem:
- 	fb_dealloc_cmap(&info->cmap);
- failed_cmap:
--	kfree(info);
-+	framebuffer_release(info);
- 
- 	return err;
- }
--- 
-2.34.1
+Thanks,
+Caleb
 
+On Fri, Nov 20, 2026 at 8:27=E2=80=AFPM Caleb Sander Mateos
+<csander@purestorage.com> wrote:
+>
+> blk_set_{t10,ext}_map_ref() and blk_set_{t10,ext}_unmap_ref() are
+> identical except that one updates the PI ref tag from virt to ref_tag
+> and the other does the opposite. And since blk_reftag_remap_prepare()
+> and blk_reftag_remap_complete() just dispatch to the corresponding
+> map/unmap functions based on the PI tuple format, they too are identical
+> except for the ref tag update direction.
+>
+> Combine blk_set_{t10,ext}_{un,}map_ref() into new functions
+> blk_remap_{t10,ext}_ref() taking arguments "from" and "to". Also combine
+> blk_reftag_remap_prepare() and blk_reftag_remap_complete() into
+> a new function blk_tuple_remap(). In __blk_reftag_remap(), use the
+> value of prep to select which value to pass as "from" and "to" to
+> blk_tuple_remap().
+>
+> blk_set_ext_unmap_ref()'s check to skip setting already correct ref tags
+> also had an extra lower_48_bits() that blk_set_ext_map_ref() lacked.
+> Either approach is correct since the check is purely an optimization.
+> blk_set_ext_unmap_ref()'s tighter condition would skip more redundant
+> put_unaligned_be48() calls on a theoretical block device with more than
+> 2 ** 48 integrity intervals. So keep that tighter check in the combined
+> blk_remap_ext_ref().
+>
+> Signed-off-by: Caleb Sander Mateos <csander@purestorage.com>
+> ---
+> v2:
+> - Avoid ternaries to compute from and to (Christoph)
+> - Rename blk_reftag_remap() to blk_tuple_remap() (Christoph)
+> - Rename blk_set_{t10,ext}_remap_ref() to blk_remap_{t10,ext}_ref()
+>
+> v1: https://lore.kernel.org/linux-block/20261120064806.752251-1-csander@p=
+urestorage.com/
+>
+>  block/t10-pi.c | 73 ++++++++++++++------------------------------------
+>  1 file changed, 20 insertions(+), 53 deletions(-)
+>
+> diff --git a/block/t10-pi.c b/block/t10-pi.c
+> index a19b4e102a83..06d4eaa6d292 100644
+> --- a/block/t10-pi.c
+> +++ b/block/t10-pi.c
+> @@ -434,73 +434,36 @@ static void blk_tuple_remap_end(union pi_tuple *tup=
+le, void *ptuple,
+>         }
+>
+>         bvec_iter_advance(bip->bip_vec, iter, len);
+>  }
+>
+> -static void blk_set_ext_unmap_ref(struct crc64_pi_tuple *pi, u64 virt,
+> -                                 u64 ref_tag)
+> +static void blk_remap_ext_ref(struct crc64_pi_tuple *pi, u64 from, u64 t=
+o)
+>  {
+>         u64 ref =3D get_unaligned_be48(&pi->ref_tag);
+>
+> -       if (ref =3D=3D lower_48_bits(ref_tag) && ref !=3D lower_48_bits(v=
+irt))
+> -               put_unaligned_be48(virt, pi->ref_tag);
+> +       if (ref =3D=3D lower_48_bits(from) && ref !=3D lower_48_bits(to))
+> +               put_unaligned_be48(to, pi->ref_tag);
+>  }
+>
+> -static void blk_set_t10_unmap_ref(struct t10_pi_tuple *pi, u32 virt,
+> -                                 u32 ref_tag)
+> +static void blk_remap_t10_ref(struct t10_pi_tuple *pi, u32 from, u32 to)
+>  {
+>         u32 ref =3D get_unaligned_be32(&pi->ref_tag);
+>
+> -       if (ref =3D=3D ref_tag && ref !=3D virt)
+> -               put_unaligned_be32(virt, &pi->ref_tag);
+> +       if (ref =3D=3D from && ref !=3D to)
+> +               put_unaligned_be32(to, &pi->ref_tag);
+>  }
+>
+> -static void blk_reftag_remap_complete(struct blk_integrity *bi,
+> -                                     union pi_tuple *tuple, u64 virt, u6=
+4 ref)
+> +static void blk_tuple_remap(struct blk_integrity *bi, union pi_tuple *tu=
+ple,
+> +                           u64 from, u64 to)
+>  {
+>         switch (bi->csum_type) {
+>         case BLK_INTEGRITY_CSUM_CRC64:
+> -               blk_set_ext_unmap_ref(&tuple->crc64_pi, virt, ref);
+> +               blk_remap_ext_ref(&tuple->crc64_pi, from, to);
+>                 break;
+>         case BLK_INTEGRITY_CSUM_CRC:
+>         case BLK_INTEGRITY_CSUM_IP:
+> -               blk_set_t10_unmap_ref(&tuple->t10_pi, virt, ref);
+> -               break;
+> -       default:
+> -               WARN_ON_ONCE(1);
+> -               break;
+> -       }
+> -}
+> -
+> -static void blk_set_ext_map_ref(struct crc64_pi_tuple *pi, u64 virt,
+> -                               u64 ref_tag)
+> -{
+> -       u64 ref =3D get_unaligned_be48(&pi->ref_tag);
+> -
+> -       if (ref =3D=3D lower_48_bits(virt) && ref !=3D ref_tag)
+> -               put_unaligned_be48(ref_tag, pi->ref_tag);
+> -}
+> -
+> -static void blk_set_t10_map_ref(struct t10_pi_tuple *pi, u32 virt, u32 r=
+ef_tag)
+> -{
+> -       u32 ref =3D get_unaligned_be32(&pi->ref_tag);
+> -
+> -       if (ref =3D=3D virt && ref !=3D ref_tag)
+> -               put_unaligned_be32(ref_tag, &pi->ref_tag);
+> -}
+> -
+> -static void blk_reftag_remap_prepare(struct blk_integrity *bi,
+> -                                    union pi_tuple *tuple,
+> -                                    u64 virt, u64 ref)
+> -{
+> -       switch (bi->csum_type) {
+> -       case BLK_INTEGRITY_CSUM_CRC64:
+> -               blk_set_ext_map_ref(&tuple->crc64_pi, virt, ref);
+> -               break;
+> -       case BLK_INTEGRITY_CSUM_CRC:
+> -       case BLK_INTEGRITY_CSUM_IP:
+> -               blk_set_t10_map_ref(&tuple->t10_pi, virt, ref);
+> +               blk_remap_t10_ref(&tuple->t10_pi, from, to);
+>                 break;
+>         default:
+>                 WARN_ON_ONCE(1);
+>                 break;
+>         }
+> @@ -519,17 +482,21 @@ static void __blk_reftag_remap(struct bio *bio, str=
+uct blk_integrity *bi,
+>                 *ref +=3D bio->bi_iter.bi_size >> bi->interval_exp;
+>                 return;
+>         }
+>
+>         while (iter.bi_size && *intervals) {
+> -               ptuple =3D blk_tuple_remap_begin(&tuple, bi, bip, &iter);
+> -
+> -               if (prep)
+> -                       blk_reftag_remap_prepare(bi, ptuple, virt, *ref);
+> -               else
+> -                       blk_reftag_remap_complete(bi, ptuple, virt, *ref)=
+;
+> +               u64 from, to;
+>
+> +               ptuple =3D blk_tuple_remap_begin(&tuple, bi, bip, &iter);
+> +               if (prep) {
+> +                       from =3D virt;
+> +                       to =3D *ref;
+> +               } else {
+> +                       from =3D *ref;
+> +                       to =3D virt;
+> +               }
+> +               blk_tuple_remap(bi, ptuple, from, to);
+>                 blk_tuple_remap_end(&tuple, ptuple, bi, bip, &iter);
+>                 (*intervals)--;
+>                 (*ref)++;
+>                 virt++;
+>         }
+>
+> base-commit: 6e6d4b23e92742a9f56008beb35c20ed4902611b
+> --
+> 2.56.1
+>
