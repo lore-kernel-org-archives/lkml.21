@@ -1,111 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798036311;
-	b=AakhfmeZJFxJ8ZCetWlMqcCdBQkr/P4cQ2YFssI5GZDHsXSjcKIvb3pDTdlzcVZtoKll
-	 V1hLkkBjnYk4XEMF1Pbs5nbEJymb7l6Vq0y0zEbnp/E0MhtwrCVeICDeqlnQzwUhWmzdm
-	 M5AWiOk9TbgtxTpRgPtP3ssANKDpyi6zgdUfZwrKKnL8fKcvH7Fw1qYqtlAsu8FAoNvZL
-	 PM3quOu7VXjm6keG5JWnhPUWHXd4YyytUHEn0KFvL8qlbvVsMFY2s2rtFKPYFPBbuZITu
-	 zgtGejIhFQ17//dvdVreDr3ILitAbU01gSg1qPRDNCZvdM9cNnCQ9N9zcg9VcuWwnOw==
+	t=1798036352;
+	b=Oj8H8+Bhfck1gkokTL/8HZ8F53DbjLtJayNWgDznmFt7JDGe6PfUCdCG8l5GKPDzcKBF
+	 ++YSBu4+hUlwfh+O5PzkJMEgM672trbGaLLp6M+/iZMOa3UZ9MAdGiuPR7C8Aw5NT4mFT
+	 ig7s/SiV01kVmO14fVGz0cmYIvrhTWz7MmLvgCp+3qfP0tIwXade6ggu93oZYfl/lfZfR
+	 8cHBTIMoFbmdE1h6xGrnhqk3QI16h/NU8dZo4SdKioXJx4cZUzTgmpTo5RlsHtxK/ys5y
+	 QqStSU9wNrKonOStIWdJ7+xR7iF8F+RCVsCroT8LasLealXaKmJfNrzQEfJLq/Mo0EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798036311;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798036352;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Q/nBHRtnIxD/LmoSKiLQ+LB2nCq9u9fyJJdSWrQe/A8=;
-	b=VsMPbzwy6BLIjO1Got1dCk0Uc5dn5uE4tf81Kbakeewm9IYAt8snrXlT9QSbDwE03uKB
-	 haMvPrvOOL72oDB2KCbZU9gHT16rWZl2yD4w+RHW3iRpjtqK+R1RW6/2jqZdGAjOt0cmc
-	 /S5gdsCnSKgXLQ1CCjKQUP5Ind5Bm/rRGkZ2TY0SVqIVhAIBNLFQQhOQeXRNlavJMvnXu
-	 pzai+nJ1q2NeO84KIsFClXTF1lx1Lfo//i8/vLDDXSWeUGHNcoz3YQbeH4EU1yE+36tUp
-	 Vy9AGq8VRIwUUWZty5QesDv6PgtRZHeoCEq2gAT+u3/Mlp3JEBhZUzub1eAb9Isia+w==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=BMscWNQnpSQlbh4G26jx/MjYT9tW45dToIBJya+pzgA=;
+	b=sOpFkO8+bhN068PjmarDh2LRaMKNNQSPlPY3+oFpMqZ8gdaY0KbK33NEYCXT7DZSkhX2
+	 j5i8PStsyrakPeEKKTr22CW9UIwyqZ5slVCiL65mrr88MCDuoZZMDftDJErDLiCS5LCKy
+	 TlakIYNhqYE8hzM+HiM7O6XFPUfKFWAvnfLqQHN0YBE6ncM7xb4tzkr2jqpwFdj4UpATx
+	 uy9UEk9mRtHG3pQyago/vP1pFsSm1QLEkH9k//2DAPXCbMYxi2PUAPrlNSMxB2CRQxL/m
+	 aiir4UuTP2an+3YcObQTpOM0W6EdAFoaSIxNYW4SOeWRIjIsgKL76HzD1vppZrL9Lug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=illinois.edu;
-	spf=pass smtp.mailfrom=illinois.edu;
-	dkim=pass header.d=illinois-edu.20260707.gappssmtp.com header.i=@illinois-edu.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="OK/TJf+V";
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uCNxSkTk;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA345606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 14:31:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA345606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=illinois.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=illinois.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B13A7606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 14:32:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B13A7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=illinois-edu.20260707.gappssmtp.com header.i=@illinois-edu.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=OK/TJf+V
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b7839816d1so219877c88.1
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 06:31:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uCNxSkTk
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f712c0186cso12318965ad.3
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 06:32:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=illinois-edu.20260707.gappssmtp.com; s=20260707; t=1798036310; x=1798641110; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Q/nBHRtnIxD/LmoSKiLQ+LB2nCq9u9fyJJdSWrQe/A8=;
-        b=OK/TJf+VEm1LPY24cTMhn5PDwF8EEKfWNRmWQ9FL2gtU2wi5X/PpxU6E1/rgQ7tfZE
-         DJ+FvZVI4b86z0CmUqHQfS8M1H4AJ8MKF/1iAS5ZrJgGJykdeWojL0CrW/Jo8q+TwPhP
-         QcBEnpkJUp4lzaB6XPrHST0J5Q/hxAIJJKNAyzCfCYJsZcNIeTQFpyUdro+aVUJ8drbo
-         T29H3O1qHBvxNI+//rvEngi6GJ1SrpCVT/2sjqopufSY9ZI9Tzo7xElNtegZGBpEZlk1
-         z6FPBzbgSBJ+c8bCHxtZpjQ9QMhBJISWlYdX0R6A+1eCljwDhPdLPOkn8RIiiZhk6qCp
-         x3cQ==
+        d=gmail.com; s=20260707; t=1798036351; x=1798641151; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BMscWNQnpSQlbh4G26jx/MjYT9tW45dToIBJya+pzgA=;
+        b=uCNxSkTkAlgxYmcjrOrmigUixIK8eQso0bnpfAaof5Rl9ZH2aMYCmpASVJdRSNKNOh
+         GoMNX16DSdrQYU2WP+U8gZUaHca8+N0C8sjTlNFibtCxGDnldy0sYi3K+lrHYHZIiR8t
+         Ken3DEzHMiHuPAHPKHmumyS0zvq1GV9Z0S4g9Is6rPekRmjEKH9EK8v6RObDU4sLK+Kd
+         EwpZv33r4BwiEEne/lRNWaHTinpr4/Uh6OAoUtuAIEcRSH/VmzcodE/7gUht9c6h3cGD
+         zTFkbV1AY6bur/eJdzTH6psyla6gqM9bqLV1gXqxzHf+gIJ2yRgU4FongUrMcFpCATCn
+         cm7Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798036310; x=1798641110;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Q/nBHRtnIxD/LmoSKiLQ+LB2nCq9u9fyJJdSWrQe/A8=;
-        b=gbUMo0DV+ZE99rrzbPArF3kmSW3Hiq0UnvTHSgCpIHdfqgSYqA5+CQUXCccTRMvWki
-         YkkmY5fCnaEvvybZeer6xCNY1HOg29jqGUqGYmiwoBmAopGLxzYFiihzPnCY0TfPL2T3
-         4hKUZrJBmZKt8VvvC9HjZEK6ilx4DBNeWBZsfvpkKQZRGTUzKL6Y7oudb/CRY34Yzgc5
-         m7gUlv+OaZ7yWqFIu0MVpj/7L8zz5S3SV9Vz4vAnj3smCtYPLIqU7IJM+eLfBwK1FwAl
-         MPVQlrobAUrKS3HMdyYz2q+6WRq8Lx2fBDhv1SatIDRFVBPZTYAJ837DUU9Qb5vnz9cX
-         hW5Q==
-X-Forwarded-Encrypted: i=1; AL+hErFIvvB5aA2N7daaJJWW80DUKPbcWHJ2jvQMxaUOaIibyd+EkA+W71qQrOQ9u31QItfCdhzy5nCoHXKAzfc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHlQsjepBFzOzgbOr+8eLITAKKOilH7gH4Ed0t+SrMQijC/pIzo
-	HBPSPrMOn3octDWa8IXcSSU/897EMiOlHDnQyUFh9AxxeQQCclwcd4d4aTPfHo1Rqw==
-X-Gm-Gg: AZFdTZdEyCYq9jIhytG8gwTuCjwXP03NMFGi84k+Yoe88W+pBq0PG72wp1Eq/6vr/i7
-	0Pet+3wJS3crVubUsv4GyYbnojfmEUK8svsM2SltHqvRmZMOoPCm/Qsik3iR/ITt/GMMO3h5Ooi
-	qJLNPUt2CrC1QGowtgInYgcmijinjEziTtK4WeMe7B5UTF4G3NUhClF0M0+4YUjHLQtFIsnUzEH
-	jEyAwYkEDPgMiLQA5Gx7JNmC0J0hhAA7qH499hd+iBUNCLAGtKCFdZtc/k9HYI0r/c4/XTfhjvV
-	qh2ZIYgELm1FqyuNhRodZKt1NXcx/GHA047meb+1f+7TSltB0mYe9yWm8eUCAjJZgiWiiSLFVxD
-	U5ffQ9tlPHccOJVgGglaU/FZdUl47a1lBCjX5Q20Dx0ypFtKX8lwQj56isAqnNVlWD86nEPmQ6q
-	26o9/QBj0FwLYGmk7UZWyb/jmHfjbsJ5oY02BR9hjDu3gVzg+63IFNSPRIKaUueWHQklRmxz1tD
-	na9J33kB3qUBe8XCGfIGYihvA8f6P6Tbp/fLR9CR1iQsKkcbdoWk/NqXpbPmYCH14Vx9hLz48RX
-	1ec6bQeZ+5lJx+VXjHsdedrhg3DMrYvxfJmSFrasB35JTLiS8n4HX0vUFzQ9P1jwlLqREQ==
-X-Received: by 2002:a05:701a:cbdd:20b0:1c3:b66d:e161 with SMTP id a92af1059eb24-1c9b76f9b86mr5256823c88.11.1798036309677;
-        Wed, 23 Dec 2026 06:31:49 -0800 (PST)
-Received: from localhost.localdomain ([2602:294:1:a858:e2b4:98dc:5b16:ab9b])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm40736185c88.9.2026.12.23.06.31.45
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 23 Dec 2026 06:31:49 -0800 (PST)
-From: Wentao Zhang <wentaoz5@illinois.edu>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Andrey Konovalov <andreyknvl@gmail.com>,
-	Chuck Wolber <chuck@wolber.net>,
-	Dmitry Vyukov <dvyukov@google.com>,
-	Marco Elver <elver@google.com>,
-	Alexander Potapenko <glider@google.com>,
-	Josh Poimboeuf <jpoimboe@kernel.org>,
-	Justin Stitt <justinstitt@google.com>,
-	kasan-dev@googlegroups.com,
-	linux-kbuild@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	llvm@lists.linux.dev,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Bill Wendling <morbo@google.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Nicolas Schier <nsc@kernel.org>,
-	Peter Oberparleiter <oberpar@linux.ibm.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Wentao Zhang <wentaoz5@illinois.edu>
-Subject: Re: [PATCH v3 15/19] coverage: add MC/DC measurement
-Date: Wed, 23 Dec 2026 22:31:40 +0800
-Message-ID: <20261223143140.43945-1-wentaoz5@illinois.edu>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261125020603.3934222-16-sashal@kernel.org>
-References: <20261125020603.3934222-16-sashal@kernel.org>
+        d=1e100.net; s=20260707; t=1798036351; x=1798641151;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BMscWNQnpSQlbh4G26jx/MjYT9tW45dToIBJya+pzgA=;
+        b=RjYK1fePs10581dWhY1YwdDu7AeisoRold7QHHE+qtNAnWc8x4SWSEsftufw08CuTG
+         2hg9uK7KD7u3zG91TkKmPJQE30k1EWobHm9+Xh92KcNOBrwjje3TmLZMd6qXkldUiO6F
+         IuJRrfplys5l3Yrp20pkrbAP02KeQUqF5QUR6tzBODAUNMYH4T6ybQwl01sgyAqB7B8b
+         8m4cw33PLDPpCEYrOz+51E8BfTQmB/ukvnOO0rZ5eNOsR+mT07nFGSQXjXE5ybIKFh/P
+         eC6OMzmlL+JXGM/0fOgB2ScfkjgVOR/rTDnR3cYVTpmJO5OKRkQ2/agI4n+oP31AmD3H
+         Zqaw==
+X-Forwarded-Encrypted: i=1; AL+hErEMMCL0E1VOm/yWNntIt0MEVKbPGy9rBWyXRjB2LB+HZgl4pOr8f5M/iuz07mLjKYnAFxh/gQSqWjU7eEY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEt1swIj3ZSVsKT7viFH3Tuz89LU2jZAsB9SO5QVD4tYhgRUpr/
+	j0nHSkG5Ow777FOjlpxKMiyuABTJ+SpJV1UqRfFdkR3eKRhApXPV4RQz
+X-Gm-Gg: AZFdTZf43ZkbCgdn+v7HTglnfd5rXdOB3pIqHnOJtOobHu559CcQ0UF3lpI1Q29pZTJ
+	26H8BxgKiuAjBgREGHchXsTv4mg8GM5GRTHjotYGEcbMRBReBzZotHdo22xIdzaYTn0Ti4/NCOj
+	Ze3RzMfejDIrCLiw1/YCsJLZDSAu8EKSWNgBk+1jvwQegNDOsyQeq0RAk1IlIZGoyxDtruZmuo+
+	UGxwP7LCgGhmi9Uo/tweIpGh0Hq3sqCPwxZmBooadE3aD/SkVcSVC/KMQiJ84OG1dLzsuWQUEE1
+	WA6qDJfLpp1hRhV6M5LosxICZ4u0nO2rU0Eiesbnsd/0qvdF24GMisVQKKgA4K5InoIsFbQR9md
+	H9dxBaG3QXhEDYk7pXWdSyn7JIUh1CKc/yG985KPW23GlWU67O6xvKNZM2NGIsDQLrkZMphw+si
+	s7YgKyZdskt+fIL0cPqM8Sp/uuAJCbGr5rTyUdAa8kZilkqMguEypvtU4e6TsfTjk/GnBfvGc/5
+	yJ1AOMN62RgeyRInmQ/xmEmS76jOhVLMz/WeqG0amNUl9Otz46K0w80dO94Cp10mt9BiOALJIey
+	z0Ix4AmAdnQGkHjC9NgAUV8qYlKp1B3gZxs6g/jza1+hTA/bRy5eRACBCQuXRL9FW7UQSNPvQb3
+	EE5fAxR/eytong8mVn9pn0avMEmZZJ2E6G+VLFhcT
+X-Received: by 2002:a17:902:ea05:b0:2f7:609b:f7df with SMTP id d9443c01a7336-2f77157bca6mr52759795ad.0.1798036350919;
+        Wed, 23 Dec 2026 06:32:30 -0800 (PST)
+Received: from Soun.skbroadband ([211.176.214.155])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a511353sm94996075ad.54.2026.12.23.06.32.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 06:32:30 -0800 (PST)
+From: Kyungjae Lee <holyting07@gmail.com>
+To: seanjc@google.com,
+	pbonzini@redhat.com
+Cc: tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	hpa@zytor.com,
+	kbusch@kernel.org,
+	x86@kernel.org,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] KVM: x86: Read YMM registers only after checking that AVX is usable
+Date: Wed, 23 Dec 2026 23:32:06 +0900
+Message-ID: <20261223143206.390740-1-holyting07@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,39 +105,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On 2026-11-25 10:05, Sasha Levin wrote:
-> Add CONFIG_COVERAGE_MCDC to measure Modified Condition/Decision
-> Coverage (MC/DC) [1], which is required by several automotive and
-> aviation standards for certifying safety critical software [2]. Start
-> with Clang's source-based code coverage, which supports it since Clang
-> 18 [3].
->
-[snip]
+Fetch YMM operands in x86_emulate_insn(), after the CR0, CR4.OSXSAVE and
+XCR0 checks, instead of in __decode_register_operand().
 
-Hi Sasha,
+KVM reads YMM registers with VMOVDQA, which takes a #UD if AVX isn't
+enabled on the host.  The guest can set XCR0.YMM only if the host supports
+it, i.e. the XCR0 check in x86_emulate_insn() also protects the host, but
+KVM reads the registers while decoding, before that check.  As a result,
+decoding a VEX.256 instruction on a host without AVX takes a #UD in the
+host kernel.  And because kvm_fpu_get() disables softirqs on non-RT
+kernels, the oops panics the host even with panic_on_oops=0:
 
-I appreciate your and Chuck's effort in putting things together!
+  Oops: invalid opcode: 0000 [#1] SMP
+  RIP: 0010:__decode_register_operand+0x2ef/0x350 [kvm]
+  Kernel panic - not syncing: Fatal exception in interrupt
 
-I tested the Clang source-based code coverage part of the v3 series with
-LLVM 23.1.4 and had two assertion failures, both regarding MC/DC, one in
-the compiler [1], the other in llvm-cov [2].
+This affects CPUs that don't support AVX, and CPUs where the kernel
+disables AVX, e.g. with gather_data_sampling=force on a CPU that doesn't
+have the updated microcode.
 
-[1] https://github.com/llvm/llvm-project/issues/92216#issuecomment-7742882433
-[2] https://github.com/llvm/llvm-project/issues/255403
+Follow the approach used for MMX operands, which are also fetched only
+once it's known to be safe.  XMM operands aren't affected, KVM reads them
+with MOVDQA.
 
-In those bug reports, you can find how to reproduce them either with the
-whole Linux + MC/DC workflow, or using just reduced C programs. I also
-attach there the bug-triggering expressions I can identify from Linux
-codebase.
+Fixes: 4cb21be4c3b0 ("KVM: x86: Add AVX support to the emulator's register fetch and writeback")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kyungjae Lee <holyting07@gmail.com>
+---
+Tested in VMs: without usable AVX the host panics without the patch and
+survives with it (kvm_intel, and kvm_amd under QEMU TCG).  On a CPU with AVX,
+the kvm-unit-tests xsave test passes and KVM selftests show no new failures.
 
-Even when assertions are off, I believe the toolchain just silently (if not
-segfault) drops coverage mapping regions or computes test vectors wrong.
+I used an AI assistant to find the bug and to write the fix and the changelog.
+I'll send a reproducer to the maintainers privately.
 
-On the other hand, unofficially I have some LLM-generated LLVM fixes that
-let the Linux + MC/DC workflow run from end to end. I will work with LLVM
-developers on them. Source coverage without MC/DC is unaffected and I could
-generate llvm-cov reports using stock LLVM 23.1.4 for defconfig (plus
-coverage, virtio/9p guest and debugfs options).
+ arch/x86/kvm/emulate.c | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
 
-Thanks,
-Wentao
+diff --git a/arch/x86/kvm/emulate.c b/arch/x86/kvm/emulate.c
+index e071b1de1dac..2b07f30b9450 100644
+--- a/arch/x86/kvm/emulate.c
++++ b/arch/x86/kvm/emulate.c
+@@ -1086,7 +1086,6 @@ static void __decode_register_operand(struct x86_emulate_ctxt *ctxt,
+ 		op->type = OP_YMM;
+ 		op->bytes = 32;
+ 		op->addr.xmm = reg;
+-		kvm_read_avx_reg(reg, &op->vec_val2);
+ 		return;
+ 	}
+ 	if (ctxt->d & (Avx|Sse)) {
+@@ -5271,6 +5270,12 @@ static void fetch_possible_mmx_operand(struct operand *op)
+ 		kvm_read_mmx_reg(op->addr.mm, &op->mm_val);
+ }
+ 
++static void fetch_possible_avx_operand(struct operand *op)
++{
++	if (op->type == OP_YMM)
++		kvm_read_avx_reg(op->addr.xmm, &op->vec_val2);
++}
++
+ void init_decode_cache(struct x86_emulate_ctxt *ctxt)
+ {
+ 	/* Clear fields that are set conditionally but read without a guard. */
+@@ -5340,6 +5345,17 @@ int x86_emulate_insn(struct x86_emulate_ctxt *ctxt, bool check_intercepts)
+ 			goto done;
+ 		}
+ 
++		if (ctxt->d & Avx) {
++			/*
++			 * The host has AVX enabled if the guest does, i.e. it is
++			 * safe to access YMM registers only after checking XCR0.
++			 */
++			fetch_possible_avx_operand(&ctxt->src);
++			fetch_possible_avx_operand(&ctxt->src2);
++			if (!(ctxt->d & Mov))
++				fetch_possible_avx_operand(&ctxt->dst);
++		}
++
+ 		if (ctxt->d & Mmx) {
+ 			rc = flush_pending_x87_faults(ctxt);
+ 			if (rc != X86EMUL_CONTINUE)
+
+base-commit: 692aec42b44998269c8c70b6160b127308bc9114
+-- 
+2.43.0
+
