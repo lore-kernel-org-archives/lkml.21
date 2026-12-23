@@ -1,65 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798022171;
-	b=wMixoM80Bma8WMVrZ7ztGBMQvoeimn1GymWHajujI+uuTTW5TKSjkCJFp9qPavxANx+o
-	 aDRMKYMd3Cgj08Xhvh/aKED/lcZqlWMh/bzgn7jIpcuJ9F7ym4y/1YtlA6/vRHxhSRkMP
-	 hoJfKCHRPS3fuoyVMG3cgDkbU+ZicZto1SYXEPunukoozEbHJIJxPAkQBA3AiLSStGk67
-	 T8xOK0cHiJhu5iOO2iPOAbw5M4uAFYf1PDVwTi3MI8xfiBOIRWyzFPhXZ7ePgEkRFNjC3
-	 c9YYYdlqj1ZzKWVQUDFUOT6VqghsyqT0cpYH48mKe8waRwYqW52u6l4X9hl36nB9pZA==
+	t=1798022199;
+	b=F9ub9u16TnfMnJgdR5kT0bR7MQpXcyapfCJuArpFEU38D7kde0QlJE0g09UN8GhS0Ydq
+	 IwNjvXoZswNgzsUC9murQmchZ2wRKqp6stJqWIr35FOaqIgKHgKb0pAipCrRCZ3wjtKGO
+	 bXF3g/MkRGQKftUNGpNEhkGHhHnXUCo3TzZz9EJz9Q3BZqChPzCqSlyPl9oZ2c2oSpJLH
+	 EkMIuXdNXjKN2rcJ/y+S3CJzuGyAtQSeTALbLqTjhlP6l8rMrpOedKPs3j/2kk/WecGGA
+	 GCESVjTnmE9K3Zjycx4P/WWDMAiOIpxQgOLB9ATnnpQWKlymOqZwz4GaYACxzEen/Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798022171;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=lpcD/aEa4Cbmw4p2BVYRjkIOnibACiqtewYTQpS4uAk=;
-	b=dTwK08JBQNfhz3awIozg/LX7gruMpvXvA8PP8LFlS13u9dyFojyjw+15GsiP2eirdn1G
-	 zfPJrlDyMpUILhPJyn9BTCVLUw9ATIP5BToZlZObbRxe+k/GhQrf0yxplPn5RlZ+32p/i
-	 Ty/cXxRjB+4VrZW2/dH81KqVlvDIeT/3C663eNp3hAL00/UUIRWOvodaJjOiaqc/pO1gR
-	 PUUQhnFCce7nBzUx5w7pJysnCpqeBgAuhMR36G/b4dZdPnVuPy6QCHQeU7ZONp5t/TbEM
-	 kkUzmwGGpE4I5tbcD9dmISeElpI0Uh1TxYEJZuTGCMxnFraLsiCTv5qluN6jX4fpUyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798022199;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=9vrT1CgSB+uKiY6exeNZUFIXCDYeP+rnBRbPDKHHVQ8=;
+	b=NP4rp4MgRCo6koIJtWzPyomsw5q1pfv14FzP2A+/3+wBwlYQtV04wZqKIr6m/4Buyv0I
+	 o9fDflWABpJA+VuibNOEmTpaMllAcoc5bBg7TRNkgmR3v4bxGhQvaHOBFrCalCPStF5Jx
+	 1J1YRCKbtSeAtxreuAkuiQaW8h0AS7J4f4FNQOkrEd1zr3vCV825j08MxmJ34TjMskeXT
+	 B9kIcjyRq+gjHUBEnN97fplSaE0/V+JjLX5zWBKVZfZUbVTac5EXu81TCkOSKnleCNNxG
+	 tMkXKTE8/kng1DUtkLjqFy2glidJSkAJrSkQS8A9Fkwkr6p6ZMwowbNzdhYnlRBycOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yz6fUg25;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TfGcpFvG;
+	arc=none smtp.remote-ip=91.218.175.3
+Received: from mta0.migadu.com (out-3.mta0.migadu.com [91.218.175.3])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43C24606A31A;
-	Wed, 23 Dec 2026 10:36:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB7C9606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 10:36:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB7C9606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yz6fUg25
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A1891F000D9;
-	Wed, 23 Dec 2026 10:36:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798022171;
-	bh=lpcD/aEa4Cbmw4p2BVYRjkIOnibACiqtewYTQpS4uAk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Yz6fUg25M2n2ne4SLk7JPZxkl/V20eqe7xtjKt78K8fSD0gs3FCXmul5NLVokNFbU
-	 Vk2g5pEcdzgm9ovf+OdydwHNAzg1tszMvw9wlitWJyWdcmSkSX9LSp8HVXCjl6E8VZ
-	 zEcmWzxdpLlrMrXHYm8tPanj0T3LCgPZNB639wHwF7sW815H4TpvJBRmfv7/ewLkKq
-	 +KwfDsHUEFeV2oD2xfbC0JPr4C8GJi437fg3/6Wmu9QiOc1Vj0W8zcYqcviQH7R+l+
-	 HtIKVD6zGJRf4rrqz69T3TyC2ho3roCFrxfA94S7FA0elgH/mEeZg0Cqr3he5VtDj2
-	 iocZk1SO5yVDw==
-Date: Wed, 23 Dec 2026 16:05:59 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Michal Wilczynski <m.wilczynski@samsung.com>
-Cc: Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Heiko Stuebner <heiko@sntech.de>, Emil Renner Berthing <kernel@esmil.dk>, 
-	Hal Feng <hal.feng@starfivetech.com>, Dominique Belhachemi <db@domibel.de>, 
-	Andy Yan <andyshrk@163.com>, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-rockchip@lists.infradead.org, linux-riscv@lists.infradead.org, 
-	Marek Szyprowski <m.szyprowski@samsung.com>, Icenowy Zheng <zhengxingda@iscas.ac.cn>, 
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>, Joshua Peisach <jpeisach@ubuntu.com>, 
-	Byron Stanoszek <gandalf@winds.org>
-Subject: Re: [PATCH v8 3/5] phy: rockchip: inno-hdmi: Use the common
- Innosilicon PHY helpers
-Message-ID: <ayujvK0G7F0ZBU4j@debian>
-References: <20261124-jh7110-inno-hdmi-phy-v8-0-5e3008122cba@samsung.com>
- <CGME20261124095557eucas1p2c0a2eb2c433a7fdb2b9535674b10906f@eucas1p2.samsung.com>
- <20261124-jh7110-inno-hdmi-phy-v8-3-5e3008122cba@samsung.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TfGcpFvG
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=yTTBDv5AzKxR0og6pxfepxmSQiUtoMVq14WLCpT10EU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798022195; v=1; x=1798626995;
+ b=TfGcpFvGFy89huA2AWuIgIoXtwpH/ovaIP142s1zCiHr7WhGmbarEstlw5tztrDElz99m1Si
+ DBOLoSZzq8l8aqgOF3pGbZNjpf7A48xryHbuEGkOjOm3QOukRdmoSRW9cW8kU9EvQMGzvG/oDsU
+ yAHcFl3tl92hLsyp1uFDZxW8=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id acf477c08d35c907;
+	Wed, 23 Dec 2026 10:36:35 +0000
+X-Mizu-Trace-ID: acf477c08d35c907
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <2147fefa-420f-41e8-b5fe-ccdee052f759@linux.dev>
+Date: Wed, 23 Dec 2026 18:36:30 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,38 +58,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Cc: cui.tao@linux.dev, linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
+ loongarch@lists.linux.dev
+Subject: Re: [PATCH 1/5] iommu/loongarch: Add IOMMU driver core
+To: Bibo Mao <maobibo@loongson.cn>, Joerg Roedel <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+ Huacai Chen <chenhuacai@kernel.org>
+References: <20261222120057.2134283-1-maobibo@loongson.cn>
+ <20261222120057.2134283-2-maobibo@loongson.cn>
+From: Tao Cui <cui.tao@linux.dev>
+In-Reply-To: <20261222120057.2134283-2-maobibo@loongson.cn>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261124-jh7110-inno-hdmi-phy-v8-3-5e3008122cba@samsung.com>
 
-On Tue, Nov 24, 2026 at 10:54:00AM +0100, Michal Wilczynski wrote:
-> The RK3328 pre-PLL programming, its table lookup and its recalc_rate and
-> determine_rate implementations are the generic Innosilicon ones, so drop
-> the local copies and use the shared helpers instead.
-> 
-> The RK3228 pre-PLL sits at different register addresses, so it keeps its
-> own register level code and only shares the table lookup.
-> 
-> The now unused RK3328 pre-PLL register macros go with it, as does the
-> local pre-PLL config lookup wrapper; both call sites already have the
-> TMDS clock to hand and call inno_hdmi_phy_pre_pll_lookup() directly.
-> 
-> The RK3328 recalc_rate used to log the pre-PLL output as "vco". The
-> shared helper logs it too, and reports the actual VCO frequency
-> alongside the rate, which is the value with the 1.4-3.2 GHz constraint.
-> 
-> The register writes, their order and the values written are unchanged.
-> No functional change intended.
-> 
-> Reviewed-by: Heiko Stuebner <heiko@sntech.de>
-> Reviewed-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-> Tested-by: Byron Stanoszek <gandalf@winds.org>
-> Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
+Hi, Bibo,
 
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+在 2026/12/22 20:00, Bibo Mao 写道:
+> +static const struct pci_device_id loongson_iommu_pci_tbl[] = {
+> +	{ PCI_DEVICE(0x14, 0x3c0f) },
+> +	{ PCI_DEVICE(0x14, 0x7a1f) },
+> +	{ 0, }
+> +};
+> +MODULE_DEVICE_TABLE(pci, loongson_iommu_pci_tbl);
+A small nit. Perhaps we could use PCI_VENDOR_ID_LOONGSON
+instead of 0x14 here, as in drivers/spi/spi-loongson-pci.c.
 
-- Mani
+Thanks,
+Tao
 
--- 
-மணிவண்ணன் சதாசிவம்
