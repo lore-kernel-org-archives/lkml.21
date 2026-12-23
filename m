@@ -1,89 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797985980;
-	b=npgqqaT/8ICudLp+UvINL2S7wY5+gt/JCmLsq4qW8z9/YTQa/TE1diVPMYgiu55nN8+D
-	 Tj33qeBXdwluTqt+7SDI5PHwGDnUJ6vULw/FgQBSUFB65jpuUUmbcwnk6M1pnJwJ+YBt5
-	 xFN5GxyJa/U1Hf6KDk/Vo7YrZaPO5Dr7yx0S6ilgmlBuwLmS31Xm+HbylJRA78MqfMRHJ
-	 A9AgaKHDtM0cm5MQy3ZLrBjeDkjveh10uV18yDgxg55b3vFlza9JqpZCU2oHbZHh6EBM+
-	 SIsFFDR+s0fuge+u4alGU1aqQdrRabaKQvHoWUrNNFoXQxmq+zYvcVjVvrjBB6lXgMw==
+	t=1797985984;
+	b=R4bEclHAy36r3pVt+T/SgJ2ETciuMk+I/ab21kd0shS0chIXKtPFx7mrVWo2aE4WmYlV
+	 bbIsswx/eDSsItAvdw2ZF2TWKsuruFSshHwLBjoqGRKinaQmSxjLdZqFuWW7NI0jX1Aym
+	 7ZQSbbf2LL0kIYCpmvgZVqDxmrtEEib9pDyeTixJlWu2wfPr6T8dESL9D0mG5k5sRKxes
+	 r22LpLIHj5fWrLHAXMoY5sBmvuPtxz4AcRz50XO8l+iC8ZJcPG8fBTre89fnjh1XZlJfz
+	 5HnrwQExlqd7ucdUru2lvaW4TlBRp3Kwl0zZQIbFIayJQmA2czD1IXzK9zNEJ+INTDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797985980;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797985984;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Subject:Date:Message-ID:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=E+tfQnLule5holu0GUOd3myAXKIL8huFFFtePLIhhxg=;
-	b=3xG276L39Ux24b8fL8QeJAmnMTUUQN2FJHm8O6sV3ciAQX/ZH4xEGK+hB+NBYGC3BxFk
-	 KHnOyewF2UcCuiyz6HhFrJe5d9rKh2IdZ8rb5JqWuhyO4IjVzlIXrV+8k0jdZocX/Ans4
-	 E5NtThNMNVzl1hebLGG2ojyzspT1gBrrh8h5fvLH5iFnTHMR0XIToHn3NO0/8kDn0JoPP
-	 KiKPqv6nUfpQ1GecZCiI21HMd9+qIJpNj0bPyPGxPuEq3cItXl/EQvs1o2S6299XQ0Sq7
-	 4sJB5A+ZErGelBmMkarUwvqJcpsrSCpVot94GYRhCA3yaumZszkIJEvYRHOEGa6E14Q==
+	bh=1dmJM9G6XKQzQy91eOYxv/cD7wxiQc2BsWDvxgGJvro=;
+	b=zpqUgv/k2PNZMnoC6jWhRxpfZQfV9mMDaYhK0JvRvuK3PJ4mXEPXXzHRPlxTg8hEouQC
+	 HrZDEJEsBt6Dl7S8V3yADCraE6LSKLsDD5NVd2rZZIpS4oCYWQ+puCAYOWLTxXBiKsVpu
+	 z3yUDXqc2Q2OuQCwlnw8CtubMp3o6ZaBFtx2Fo9w8sKQ8fUbGUWsdBEF0g1Uo+2qSGSIn
+	 B0yOZJLh2LwzAhZgBoG7p9vucO+ky5g+Y6s2rXZN7gMFE8AfQqk/EjsQftsdOWhGQqbhX
+	 zpibB9Wt6EXiEuf7bQrei11ovtx5k0OpkJKRlLgRH8Koh0T3zlaoUEl9YRb8ZLKjVFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c1uej66r;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZeTznF8M;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1739D606A334
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 00:32:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1739D606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38909606A334
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 00:33:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38909606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c1uej66r
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-3869f03af6aso1534292eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:32:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZeTznF8M
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38a2a394335so1768871eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:33:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797985979; x=1798590779; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797985983; x=1798590783; darn=vger.kernel.org;
         h=mime-version:content-transfer-encoding:content-type:message-id:date
          :subject:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=E+tfQnLule5holu0GUOd3myAXKIL8huFFFtePLIhhxg=;
-        b=c1uej66rPf4SFxw8nOYitEy/ASjiTnSTse0ag3rqQ10ZXSFBhJfk+88axegkzAG4+s
-         6saOGoinkjtNzfTEKiWFTXTlJJW4kvPN1FZDoX7WbNJXqG301zfIzb7I3yANXYRsQ5Kv
-         SeRP5zetWVZmTM/ir94s7mJJxGHJgmc1mRhpKqZ590LKDqY7vIQBxpNpm73EpM4niQkn
-         IMnp5rPLACjR32R7rvsy+gRboR8/YKe6E4ZYed8m6NDACFnfONxVQEaiAqIW0+h+hV1c
-         wpJVX56Gqk23a+N9mtqWvo0ljfgLfCCU7q6Wyb0YM+TwN+jOFkVsGsnR4XpSeNJYhoPm
-         R9PQ==
+        bh=1dmJM9G6XKQzQy91eOYxv/cD7wxiQc2BsWDvxgGJvro=;
+        b=ZeTznF8MAX6QCtRvtnuwD4JitdmQ5JDoMnGedF5foPQ4mfy9cayHp4ydSBWtmEbaHX
+         KMmVXhPH3EDcDR9lwh1mEAdRDhRnTo7Xxr7ySiHgQzh6/KBmtGT1Ocjj0dLjmwWmEWuM
+         vY1IGv0n/ywWI61/V5JG+f1MZX1Er/2aZSrtBmTQ/H+zNG5buzK4QwwUJn4DXbsxVm67
+         fxUbwRdbCaQGNLzrgzRRaIrVYtzeDwgPK3HWM9rGx36ySnhuCxjbXtqvn3nqiGzNweSh
+         QnUcnPux0mPeU5e7HEiJ9PcZ3fhdPxXnXAa7fXXapH2frHcYeEXDcn45XzGTfUb8h6NX
+         mFew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797985979; x=1798590779;
+        d=1e100.net; s=20260707; t=1797985983; x=1798590783;
         h=mime-version:content-transfer-encoding:content-type:message-id:date
          :subject:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=E+tfQnLule5holu0GUOd3myAXKIL8huFFFtePLIhhxg=;
-        b=QKV5Lfpo7LUYDFHd91qis4FK4nTBbvQgqwRo5qmQhSf00Pn475bZZZNgLGS55vW4/F
-         oKkBTdP/ODgUIYPXWTJomLX2VW/3s4usAH9zrlduvr+jRyI1pUdo1cCZvrSOc+Gw1P1i
-         xALFHjvAuHsE2oAGj3vvHELW4Zrj+HV/GVTiC3A4k3mS2ft9vukGwUwcZzM27q2jVtzJ
-         Ima/62mf7B5yrYrA7Z4a0Fkh1He+jJMnmUCsanFcq5raWDYyXSY1VXZqK3tGhSzl2jX/
-         mrIPSq+SJRzQUrslefKYdten6IVjYegWyxRb7lXvIYlzXpGXLD+EzM3K1EhpJsXdD13h
-         /hgw==
-X-Forwarded-Encrypted: i=1; AL+hErH5QuUYZmHS1xqES9j88UmSOv8M1vhjU1lZYnIpaIbYVva8PfaT+/1+U1N0QesOZwrBuq6X09ta+OmJpiU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHq+ghDeEiRYC2IZVT3QlTisX/PoO3qa3KKj1GRFak8oQiheTdH
-	qK3X+x8SMkSK2D1Fom3irqJjDyrCTz1sSq41Q96SXtsaeb4KqsDvzXN8W+4yoA==
-X-Gm-Gg: AZFdTZeOf//Wv71atqAKrZ8AVuOkS/UffoZs/HFa7IIID8ygmT7RiF9MGifncjlXK9t
-	N9rrpe0yfsxULgXz5WOH3x1eJPBRwS9N/KKGBv/JN63xhCYKXF9knv2mn/No6SSGa7aSV4SxMdV
-	92zuewumAsAlXXd+P3SWHaINAysCvge/OZhhO65AaYcWuR6WgXYywvn/5r6g48g38C/v7l/9Urs
-	4hKDEwUvqszHCgMtP9l467P7FEWSapTH+ADiaSY5Mx6Kjmf2apLVFKex8ublOiS/mO/GVxzWxoS
-	cRtCzfKzsRXlUKInhRMfGHM4emYML0Mv1TUzrnqzRHHVyuYWCoysm6t7AqRU1au0ZASKAjscE+C
-	663ueBlmoPjzOLsGExDHdKOay7pe5kab7Mh2ZBAcMqpNKSbMKvpjDJP4QGZ2JCllA5XlmrEueov
-	zGNlDXGL1xf47+aDhEB0S+A0TwUOCy0HYFZLOPXNwA0wEUx6/tamg5g10rGmT8u+Pk+UYh3xDjH
-	2xPJ3o65PWqNftrap4+zVNs7Z6r5eig/VTkKkaoEHRkl2TgnfdpuYQQPFPgscE2QwMH42ehLpmw
-	HRtJ1XFyr5WGuIRp+eyroUL3lrmefc5ovf3xeSGuzI/iUIipTlAnidY=
-X-Received: by 2002:a05:7300:5b83:b0:386:9ff1:7f7d with SMTP id 5a478bee46e88-38b278ae184mr5563227eec.4.1797985979245;
-        Tue, 22 Dec 2026 16:32:59 -0800 (PST)
+        bh=1dmJM9G6XKQzQy91eOYxv/cD7wxiQc2BsWDvxgGJvro=;
+        b=zvgKyGWDZx1TaWr3R1SZd1O2SDZ/OMM59dScTixOVrxO8u5vDZWmRf+tn4MdBbDSFT
+         kxsUk2PcdTUh1XLV3Yb1SE9UZ8lQpvNXyuRGstpqYqFg8Qly4+UMQ2vt5PAyYTcMdfFm
+         QclPKn06EUMWQWMIqiKpv1hGRe1QLZEvCIZmmcslbDm2pZYkFH4MD1iHKkDuxQlZSeUU
+         WOqg01HRCtcO3gjWGcknRii3Z08O23tEUYi0Q3p22l+hxRi8FCVQSn7ZzU16dY65mQzp
+         n1rLoJ9DBXs7OkwH4R86VdWlIClsJAmnr8Q8NnsHPUsbeYEbbZ+MiZWpBLO1VwntC/rL
+         UwwQ==
+X-Forwarded-Encrypted: i=1; AL+hErGCVEazX+HI9A2dRMxQfPFB9FgxgURPambjpbfZxKiMXKNiw6kZ0iFIC54tdufkiEfkzND1utKfzrjdDBI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFP0RMNJwb+QnvHCA6vIsr/4524T6qm8NJHNA8mdDdTndVUh1oA
+	cpYf6luu2rHTqtuok4RBpE/ZHsF2HaOaPzGKiWbUpeI7IJxUmhHU3u88WTYYWA==
+X-Gm-Gg: AZFdTZcXcKXnQLw5TzXrFA8d+ZpEV18WhL///qsIz+hXZBjQc6fzyMS5nh4IMOGlhzE
+	8YODjPdPhH7nAgSjUATDdWLFmrUVL+WW3x1w8p55A3h1T6xatv54I3ShyFQVA7+bUXum5t/FzKM
+	Zavz06i4lFMZF6yG4X93dWNjNpgF7ujW2wtxCt68T7ytITwD/ghBcdiic0nGcTq+I9ETQfIZYrM
+	wgOrzz7XlCMSjnQsLGrE2IkTSSKJEIdT9i3bo+topGIcvUtWlFYo40vByp02qDYZCZx/c/9erKs
+	gsSPjWc+1CCl99V/HipD7vDbO3rYh1nNX8pVsGAVrGkqcgVATX2kyRaIR5Kv7mns1cFh/U2GSlu
+	xjCX24PH1uGqpIAqwnda5etWIHaFepe4H9JtJuN0Derkb5N3Fmk4pM1356edhHejQ/a+JfkKAnv
+	TFxFOgXwBx+pnbedRhFRVIkYhRVw/dE/9i9xOIXy8SVwpBD7kQ/2ugTnAgWwDh0fdFTVh9cNsEx
+	p6d2VQtmkbHz6zkd3VecDH7jam7Ek8ItQM5G/QPpL23rXS6jNiSeOILspdmPtKJu281yt19dkio
+	vMh0qqtw2iqbwDWV+WPCpBCPDOS0RoXdArWDwGjlZZBmN4SK4xTf6g==
+X-Received: by 2002:a05:7300:504:b0:379:f7aa:1013 with SMTP id 5a478bee46e88-38b182a901cmr5125023eec.15.1797985983146;
+        Tue, 22 Dec 2026 16:33:03 -0800 (PST)
 Received: from [127.0.1.1] ([137.132.219.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d047cd103sm5117160eec.0.2026.12.22.16.32.57
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d032063cdsm5248554eec.29.2026.12.22.16.33.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 16:32:58 -0800 (PST)
+        Tue, 22 Dec 2026 16:33:02 -0800 (PST)
 From: Yeqi Fu <tombox1337@gmail.com>
-To: Miklos Szeredi <miklos@szeredi.hu>, Amir Goldstein <amir73il@gmail.com>,
- linux-unionfs@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] ovl: report st_nlink=0 for removed merged directories
-Date: Wed, 23 Dec 2026 08:32:50 +0800
-Message-ID: <179798597087.477337.6839633131337914641@gmail.com>
+To: Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject:
+ [PATCH 1/2] xfs: update mtime and ctime on equal-length pathname truncate()
+Date: Wed, 23 Dec 2026 08:32:51 +0800
+Message-ID: <179798597148.477337.2652574015069209074@gmail.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -96,31 +97,69 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-When a merged overlayfs directory is held open and removed with rmdir(),
-ovl_getattr() unconditionally sets stat->nlink = 1 whenever
-OVL_TYPE_MERGE(type) is true, even after the overlay inode link count
-has dropped to zero. Calling fstat() on the open directory descriptor
-therefore reports st_nlink=1 while pathname lookup returns -ENOENT,
-unlike upper-only directories and plain ext4/xfs/btrfs.
+Calling truncate(path, size) with size equal to the file's current
+length leaves st_mtime and st_ctime unchanged on XFS (both for non-empty
+files and for zero-length files), whereas ftruncate(fd, size) and
+size-changing truncate() update both timestamps and ext4 updates both in
+all cases. Under POSIX.1-2024, successful truncate() on a regular file
+must mark st_ctime and st_mtime for update even when the file size does
+not change.
 
-Check inode->i_nlink in ovl_getattr() when formatting the link count for
-merged directories so removed directories report 0 while live merged
-directories continue reporting 1.
+Because vfs_truncate() omits ATTR_CTIME and ATTR_MTIME from ia_valid
+(unlike do_sys_ftruncate()), xfs_vn_setattr_size() previously skipped
+timestamp updates whenever newsize == oldsize and returned early on the
+zero-length fast path. Set ATTR_CTIME | ATTR_MTIME at the start of
+xfs_vn_setattr_size() whenever neither flag is set, so both the zero-length
+fast path (via xfs_setattr_nonsize()) and the general truncate path
+update st_ctime and st_mtime consistently.
 
 Signed-off-by: Yeqi Fu <tombox1337@gmail.com>
 ---
-diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
-index b2cf151..b0f311c 100644
---- a/fs/overlayfs/inode.c
-+++ b/fs/overlayfs/inode.c
-@@ -295,7 +295,7 @@ int ovl_getattr(const struct mnt_idmap *idmap, const struct path *path,
- 	 * other utilities.
- 	 */
- 	if (is_dir && OVL_TYPE_MERGE(type))
--		stat->nlink = 1;
-+		stat->nlink = inode->i_nlink ? 1 : 0;
+diff --git a/fs/xfs/xfs_iops.c b/fs/xfs/xfs_iops.c
+index bb7c5b5..abf31e0 100644
+--- a/fs/xfs/xfs_iops.c
++++ b/fs/xfs/xfs_iops.c
+@@ -948,13 +948,14 @@ xfs_vn_setattr_size(
+ 	if (error)
+ 		return error;
  
++	/* Pathname truncate leaves the timestamp flags to the filesystem. */
++	if (!(iattr->ia_valid & (ATTR_CTIME | ATTR_MTIME)))
++		iattr->ia_valid |= ATTR_CTIME | ATTR_MTIME;
++
  	/*
- 	 * Return the overlay inode nlinks for indexed upper inodes.
+ 	 * Short circuit the truncate case for zero length files.
+ 	 */
+ 	if (newsize == 0 && oldsize == 0 && ip->i_df.if_nextents == 0) {
+-		if (!(iattr->ia_valid & (ATTR_CTIME|ATTR_MTIME)))
+-			return 0;
+-
+ 		/*
+ 		 * Use the regular setattr path to update the timestamps.
+ 		 */
+@@ -1077,23 +1078,6 @@ xfs_vn_setattr_size(
+ 	xfs_ilock(ip, XFS_ILOCK_EXCL);
+ 	xfs_trans_ijoin(tp, ip, 0);
+ 
+-	/*
+-	 * Only change the c/mtime if we are changing the size or we are
+-	 * explicitly asked to change it.  This handles the semantic difference
+-	 * between truncate() and ftruncate() as implemented in the VFS.
+-	 *
+-	 * The regular truncate() case without ATTR_CTIME and ATTR_MTIME is a
+-	 * special case where we need to update the times despite not having
+-	 * these flags set.  For all other operations the VFS set these flags
+-	 * explicitly if it wants a timestamp update.
+-	 */
+-	if (newsize != oldsize &&
+-	    !(iattr->ia_valid & (ATTR_CTIME | ATTR_MTIME))) {
+-		iattr->ia_ctime = iattr->ia_mtime =
+-			current_time(inode);
+-		iattr->ia_valid |= ATTR_CTIME | ATTR_MTIME;
+-	}
+-
+ 	/*
+ 	 * The first thing we do is set the size to new_size permanently on
+ 	 * disk.  This way we don't have to worry about anyone ever being able
 
 base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
