@@ -1,117 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798070106;
-	b=Kjmtzagrf15p7JVGlmlpbUJuQQsxWDKeYkMwm/MrMvk2iNAzie/Rzfiz0qBKtFQa6F6w
-	 JifiuPuDN8yceCxxTsRElvdCbxW7eqzFcBA6rcM4JOZ/ktrUkJJuOBlffeRFUdSOF92kE
-	 STeNDE8iwH7QfitO7wqLaUEIMuXLFraURGubmytM1HMuvmT9Mi+/YlEHkYnQWdQDmTVeG
-	 W748j9ZRdXheXgC1fvBYgdhOR5qFE6fUFLg1yjR5lE9vrIO99NTKbYUmogsNwAKSw2/1C
-	 J/8c0UHBXOhV7tlmwn8vGktQuZgP+ZxZhOUyPbh9ZP7Tqj3ofFfM1llxnujVNe+3r1w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798070106;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=gtu2cSRpHtePKTHfqY6JiCtMo3Fggs171luWLxF4LMw=;
-	b=l9JDwCz/l5RuCvYFT+mOnyseipt9D23ezCIstv2WcftgWRug7FmyMne0YYPePmSqF72C
-	 Sz5CkbfawDuJSJXOtpttz0WmhHRolWmYdAi2g24bNPgCQv+U0MSU1Dz43H2gC6Mf0s/8J
-	 ro9G320H0zbCrJ/pPQ+JSG6HUN6RiFbJp7GwJVXYKqfhvE7QF1ghGK+fMZrnCdbMF8ygz
-	 uXewVmeA5l63JEkCYdl+C9HTmWZK2l+pcqMqiJjjTVL1ci7RA7tKCqHKNvw6byY4bBxGk
-	 mWi5lg8/m9ZBvUZedWLQ/J0qW+Jyp1QKbxx8YNXpfN0bOPlQm6B6iYJDec/ALKPG4Eg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Ec0tvxrX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.15
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012015.outbound.protection.outlook.com [40.93.195.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798070365;
+	b=MVsh/m2bcAQZlVcRd7Hz+PvO9MtbFshTs1n3xlXZABhvaEOdj7S44nJiPglj8JTQikB/
+	 QP4sA3wNuHhZdS+VO5h6NMKQQKKgHeGCd5HXMG+P2z1RfeO83wlQ2KFPVjRZPhruN9/ui
+	 /LHzeWh7ETx+81vfgystgbnk2bFYBr2pPFtEcJFupT0GZPAl+Y5ekL+ZtoG5A7vcEimFz
+	 oJq5zAgdBLABn/IPUB3GftDt4yBYRCciU8gYUdAqkI73iiNQrSqka7B3ST2XpJCGLm1cv
+	 6bRz7Xso8cqwZQJkmpC12VNXgkQq0Rc7V1gVULGR9BUHmSgpxGeMgx6Oxc2iGARr5XA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798070365;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To;
+	bh=MkP5y6WIQQrdSkeUwvc+AQCEilnK+MU86eUkFTe2Lvk=;
+	b=eY/XTGXwgwNqm5R7JWA5Nz/gCpo0pf7vJpmSuVlH4D256CRxmoZ34pE2GnRZLwOLh2Tj
+	 MFZG1FQx+C3H6aBIWRaj3Qs5cRpJAE7X1+7qLVcB2ZjG0cASAqzTMfMKaXq1Te7mZk+c8
+	 eG1fERIWNx1Wam5XCVp7oT9LzA/SUFDklYMN1sZFJD/hn6Nl3aHofGAewrLn+n4lF/ELL
+	 dY/fC/c0UzJhtbTs3lE6OmaMbw8ueIOFbVMr92NnSS7Z52d2nmg/2BrCcc71oG9UV/7Gf
+	 buiTxkhlnjcVfHVOv+75PKORLbPAosKNm1APs2EhdpF766FpMCyKE6rwlSmKy40dcxA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=BrQe2ach;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11B18606A31A;
-	Wed, 23 Dec 2026 23:55:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11B18606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C539606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 23:59:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C539606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Ec0tvxrX
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=HaC+VBysBFNQeS5f31LzDBnA47qg39QzVYMj4h31JIEiNVmeOy5FXBdRY/tuhC9o5bWjlN21wWULdL3KegM+l14B2jbLAVtv2if1Tl0hAzGwUTFHiwsOc6PyJsIRALtgbcoobtThH9JIB1q/tpzwAILfHuxhzmQSg8vOc3e0Y4bNH+aRKOCIKejCNkah5ZuSrR6prRcUYP8fsDiKFbT0+cPRd3f5yTxhqHX6a+FiiqT5J/sg33YVojTGvZPpOQyof/jqZFW4em1Rfrm9jjmHTHYqFBrMtn1F/wDMgowFVvzAvsYtE1aLqfhUdWT2UmetCZRJNiYf2SJGSOIHMDf75Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=gtu2cSRpHtePKTHfqY6JiCtMo3Fggs171luWLxF4LMw=;
- b=sOtFxm0QA6w2aKeS/aOhHI1sEIGzJYmGh/kmBVTa1eJimd1zpCldzlz8gkmglxN8uGb6BVY4+pXNJWj4333eQ0w7XcFkuL1+sIjuW+HQmkUOeQcfniR9GUhIHm8ttMNtlB6TLtgFPj3jkbZoDW4I/r/5RKU5Jv5rFqQAPpoPO+LkcpIp8pYeDLq3mOeWtp4todksC7QdJLSyxS8AHoPps97p3alrwr4u1ayLhbLExJHgZJSMmPSMcWAQiYOiWUWZ0PbmYvPVKmw8s2ZpYDPTer3m0erJ8lNlajuOBkCQwnkYQJOXDItuqB7o9HMFUzIJFIwUp9p8VeWKAa/e4j8Kow==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=gtu2cSRpHtePKTHfqY6JiCtMo3Fggs171luWLxF4LMw=;
- b=Ec0tvxrXGTIuApm/14mscbBaS6ku1xMRGxmmWEIiAW3no6hCvpWO54WxPoM5QJAjW2VFjSMxzyjCyDFhKeCJj17waP6mfa1bYiLzw1umA3bontjv5rb1bMHTk6xYHGiMnAv7ZZczieRgphVCCV/GKH3W0zpD1tse+qBr9tujpzo=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10) by PH8PR12MB999274.namprd12.prod.outlook.com
- (2603:10b6:510:40d::16) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Wed, 23 Dec
- 2026 23:55:01 +0000
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0755.012; Wed, 23 Dec 2026
- 23:55:01 +0000
-Message-ID: <3a596cda-88a0-4e76-b813-a5f8a0add4d5@amd.com>
-Date: Thu, 24 Dec 2026 10:54:47 +1100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH kernel 4/4] crypto/ccp/tio: Move the SEV-TIO host TSM to
- drivers/attestation/amd/host as a module
-To: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: x86@kernel.org, linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
- linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- "H. Peter Anvin" <hpa@zytor.com>, Sean Christopherson <seanjc@google.com>,
- Paolo Bonzini <pbonzini@redhat.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, Lukas Wunner
- <lukas@wunner.de>, Jiri Pirko <jiri@resnulli.us>,
- Tom Lendacky <thomas.lendacky@amd.com>,
- Herbert Xu <herbert@gondor.apana.org.au>,
- "David S. Miller" <davem@davemloft.net>, Ashish Kalra
- <ashish.kalra@amd.com>, "Steven Rostedt (VMware)" <rostedt@goodmis.org>,
- Jonathan Corbet <corbet@lwn.net>, Jakub Kicinski <kuba@kernel.org>,
- Vincent Donnefort <vdonnefort@google.com>,
- Randy Dunlap <rdunlap@infradead.org>, "Tycho Andersen (AMD)"
- <tycho@kernel.org>, Ard Biesheuvel <ardb@kernel.org>,
- Eric Biggers <ebiggers@kernel.org>, Michael Roth <michael.roth@amd.com>,
- Liam Merwick <liam.merwick@oracle.com>, Pavan Kumar Paluri
- <papaluri@amd.com>, Joerg Roedel <jroedel@suse.de>,
- "Pratik R. Sampat" <prsampat@amd.com>, linux-coco@lists.linux.dev,
- Santosh Shukla <santosh.shukla@amd.com>,
- Scott Soule Cheloha <scott.cheloha@amd.com>,
- Ackerley Tng <ackerleytng@google.com>, Fuad Tabba <tabba@google.com>,
- Xu Yilun <yilun.xu@linux.intel.com>, aik@ozlabs.ru
-References: <20261211103813.3880585-1-aik@amd.com>
- <20261211103813.3880585-5-aik@amd.com> <20261211203031.GJ2497031@ziepe.ca>
- <73832d0f-7da9-4135-960c-4a123ab134af@amd.com>
- <20261221200153.GH134039@ziepe.ca>
-From: Alexey Kardashevskiy <aik@amd.com>
-Content-Language: en-US
-In-Reply-To: <20261221200153.GH134039@ziepe.ca>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SY6PR01CA0107.ausprd01.prod.outlook.com
- (2603:10c6:10:111::22) To SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10)
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=BrQe2ach
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so18723505e9.2
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 15:59:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1798070362; x=1798675162; darn=vger.kernel.org;
+        h=in-reply-to:from:content-language:references:cc:to:subject
+         :user-agent:mime-version:date:message-id:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=MkP5y6WIQQrdSkeUwvc+AQCEilnK+MU86eUkFTe2Lvk=;
+        b=BrQe2achEsOCxnPXSqEM3V9h+UnxyTJtlhCdiTfQOxGnZXw+caw9eLNzJVVR1sjcXY
+         AqARp5aODMa3et2I4VbTGUweldDOWUNXUetxWA9U7QGCyik6axve39qK6/u3woDCrYAA
+         PD5xPHcbQs2shHAz1QLLUT4iEwYxff4zH80qE1RIogS01/EaVkAyg/Xm0XiT8wBAhX6s
+         vbd0KDgmeyfIkkwO4NNIfWZzVc53cKVfn3kDXQwFrL4LhBrzZ9mRtptGZfRWtU/ElQ+6
+         039bVAmMZODVOP9WEmO68DzWYAIZ0YDoWuuxf4KCzN7Qe12lDe1XQ4QsWWUN0dffYBnA
+         h+DA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798070362; x=1798675162;
+        h=in-reply-to:from:content-language:references:cc:to:subject
+         :user-agent:mime-version:date:message-id:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MkP5y6WIQQrdSkeUwvc+AQCEilnK+MU86eUkFTe2Lvk=;
+        b=FV+2xOm1WjxoHAvZbyxb4kWqafDGtusWpUV4swu4vbz7/mVIsekQ9ocLtYQhBkWHQ3
+         Y2Xy0gs9XeJ4TbdUeRuvfe4Fa35lX+Lei76Jib09nFWYzKASkTHZKUta8F1t/zT+1WLz
+         AzBRSCLLCh8FPpv5Esbyqs1KfKijUUzwGcNJu4JQT+P65KP3yc0U2vvpHm6O4HBaaO/G
+         2a8P20+Qv++MBDObed0YfBZKB/hf+PHepjOdQIN+s5Pceq2qpwioQ31jR5mwzEq2k6SK
+         /PrH43FeAXnhYbfFpe+yVUTRCwsh033hMtR1DgeCxX4BLRK1W91QPHmCYsfOxXRKX1/l
+         0FBw==
+X-Forwarded-Encrypted: i=1; AL+hErGAaJ0lEkxUtFOOyQXWosLwX4I18DiI6phljfk2xVY1QHkF3GwjAWRc3Zj2fRsTXTFOg4c3LxfL74XzVpw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFCZev7vJ7dPSYepm9O7kSg/AxFR4KqjVyDYju1GTcVcYlOIP5d
+	riWPqIIOzrTQocw0N5sdNqXjdOtYBYjtALukGuLdBWfiKJ6Guwj+0fAQ/U7XwBWBmj0QEQkhphv
+	Ar5wT5wI=
+X-Gm-Gg: AZFdTZdxujSLfA4roaa1ldUvYya8PNijDO++tb+oYVaJkMmxAi0nz76uDtfaIuJXJ4W
+	4kK09glWaXjC74hcPV+gHRqeKU50NjnPSkvkYHuCZQ1+EXtYJeJZT44/NRmeIye65NHqqhNmpRc
+	Wg5fYwVqMD4nhT1s7B23mSXqUu+J9n+EwYOW9KgD5x8bgqWdCdiaqQ2jrP+JHkp6M33XQykYPG8
+	0pfuBwYvka+nY/O2DS5CcsQU22/Vs0USym2/UaGcWA8/6zampacQLsT4MsmwuuOtGSDwUlBe44U
+	1/S03l2q/CeadL+p/y7Rfh1hk5oudJ8fQt8bXinyrGjK77d0+oO6wtC1Ny8+ulX+zQY1WJP8wXA
+	uouLoS6UvTDbOSaPzkKBB/PnoPo8L4sFjFikRnvobvZjeV/aQ6hOtYdy/xdtvoDtNrqMcUmA3+o
+	Hg1Zic6m1fhn4Xuc/jjcmloLs4LNXHq04uMrmMta3or7vgGafKoD7LvFa2zP0cMXyPr9K7AFNBZ
+	MIMjwUtkma4dRhvUSeK3RHYdzHjaui6OOgoItZupCRERAUNYCoBAUaH7lsxN74uLo7DHfYHjw5Z
+	mU8SyaRqd7Q+oNoswH21hnvAGXIdLPdn59L8j4sRdqzZE2AKEYN7JvdlzRe9OEorKwe6D2Ej1lp
+	QMS3sC90tF7dzgl90HciZ/luske/sOfDIrnC654nD0zJLcaOicOt7r1q2oLSzR+ibCbmjTsd4le
+	bdJH16LHE=
+X-Received: by 2002:a05:600c:a316:b0:4bd:828c:22fc with SMTP id 5b1f17b1804b1-4bdcf85c5e6mr93586145e9.3.1798070362263;
+        Wed, 23 Dec 2026 15:59:22 -0800 (PST)
+Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc08e62bd5sm784023a91.9.2026.12.23.15.59.18
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 23 Dec 2026 15:59:21 -0800 (PST)
+Content-Type: multipart/mixed; boundary="------------ex7gmW4aFchId3tAV8xFBXI7"
+Message-ID: <ac91ce16-be9c-45a1-b190-3539ff71c9b9@clyso.com>
+Date: Thu, 24 Dec 2026 00:59:16 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -121,122 +94,193 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|PH8PR12MB999274:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4e7a12f5-7a53-4ff4-56e1-08df6150284d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|1800799024|23010399003|376014|366016|4143699003|56012099006|11063799006|22082099003|18002099003|6133799003|3023799007|10067099003|261028144727099003|261009223027099003|261022105027099003|261021121427099003|261102123227099003|261026140227099003|261026121527099003|261102130727099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info:
-	x3o2ihmQSD+Ya1hn8k5XOBdKlpe3ov5POhW6K8q8DXS90gRXTebYVnpqFsf83DxRaUQTPqbsPQAoGfDhUmo6VqOL2DfCAlqf6Qlzwv9RFV9QxBSHetqX0YUuIhZpy1Ti1DirSU/Kw8CY9ZAxV3XyX4jEUZow5/q7x50k95fSycdTxR850CKgJwhNXD1rB2C3l0uALbIoWQ7AfZmWZDu5CcS0kgyK1rg6ZAD3dYDC6WBHGW6zVj6ubBff+w3Pfpx7E7Qyu0yIsh/hzZXoqWVhLX2PAZvkMbwWzlTCQhnV67sVr/BSjH+54/PbtgcUJSTUwEPqWVLx7hvgejmxepPlZJRG7QLeyvXQoR5Pm8tjdfv3imiFJAcL2dVReFkeoOEF8QdG3ljz2bhXBqlPyLu81yohV8sPYY2EcTRo8hhNudyc79liyWTjg7CVRqAuqwn+sNxKttcuMb/cAjgkE5Iut9DdKnL2pxALkwCRwKQuMM8XwSqfakPS9JCzjj936g/u+8WHZ3URBg9KTQCNxxPl7vZ6QH1WLq8gIc0tBO7cJeYtjvO6ecBx1ifSXklwuN4f433OsbcRVJYrpmty/Vx7XEbaUViQF4+4XXwAnyueWcRdfch3pJE1fRb1CaN2hzP4WAYwd50h5ln5Fzx8SJ4nQ/n+Nm/K0f43x5woPZ+FJug=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(1800799024)(23010399003)(376014)(366016)(4143699003)(56012099006)(11063799006)(22082099003)(18002099003)(6133799003)(3023799007)(10067099003)(261028144727099003)(261009223027099003)(261022105027099003)(261021121427099003)(261102123227099003)(261026140227099003)(261026121527099003)(261102130727099003)(261022075727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?aFZCamxaek42YWZFU3JxY1dDTEFXU3c1MlNFTzFIbGVVKy9GaWRoNWMrQjho?=
- =?utf-8?B?Ly9uNDR0VkgxK3NDSmdQblZUTWlRL3JlV0ZnR2I1emVWK2s4eCs5YTFldURI?=
- =?utf-8?B?TnlzR2N1cmpSSmlRUSttM3B5MkdDamNvaEwvbUFDRGQyYk51QVQxd21uQVEx?=
- =?utf-8?B?V0ErWWN5Nlpha2RWTXlwUHBXZUhrai8xZ05MV0hnU0U0cHlTZkFEUGY0Rm9w?=
- =?utf-8?B?M3huRE9WZE1mTU5QeGtodzJ5RjdYVzVBa00wOWZMQ0ZIQkJPRmtXQ0NwWEo0?=
- =?utf-8?B?RmZvS1dVOS9tR0h6VEtpSkFoTXgySlFzanRYaEpzM3BoYUhCS0xjVUVwRzRH?=
- =?utf-8?B?VElNRTdubDVSOTB4YllGcmpGSzJLVllha0srUHk4elcxT0dxN1RhTVJzT21k?=
- =?utf-8?B?bEV5MWlMOVcrUHlRZkNhNndYWTFuU1ZmRGdXUzNWbG5vTHlJUWNQMWZncmtn?=
- =?utf-8?B?clpGWXNQTWM1eUtSOVlpMWZpMEcrTWJLdHpKeG9DVHMrZTlTNWlLODd3aVlS?=
- =?utf-8?B?aXYvT1dzQlVpOHlUeitXOXgzdkhoZkM4K1R6azVmd3hZSWJPNGVMVCtoeXZI?=
- =?utf-8?B?OWlkbWl0cTFFK0tzUUpTUFdJdDVHckZTT0gvM3IveTFrR0NkZ05ydDQ0Y3JM?=
- =?utf-8?B?ZmdTeE90ZmorMlBPc3dlbzNaekZacnNIN05VUFpNOVBiZVQ5NWF6akgrd3Bo?=
- =?utf-8?B?MTY1bE1VemxtR3NGU0o3L3VZM1RObkptWEUwTlpyT2JUNFBsQWJZN2ZKNWlj?=
- =?utf-8?B?N2dhYTVXcFJBNGRCRkZ0RmdxVWJSbk44QXI3c0Z4K0QxRDhzSWVEWE9ySWJG?=
- =?utf-8?B?WExsUVU0Z3pDbFQxL1U5WkxKeWZnbWVqTFlNK1VOc29RUnowQXlTUVFHbitQ?=
- =?utf-8?B?SWpKdnZDY1FFQ3VBSVpHcmliVFcwdmF3Uk9OQW9yWU9VcmxHeUZjbVFMRjJp?=
- =?utf-8?B?aTNRd1E5NlBFOG5TYkFOVTlHc29FV2NrbzRHWHB2dWJUN0c4VHVTOHkwZWxp?=
- =?utf-8?B?dE9KOEVEem4rQkVoMDdMZHYzOHpYZEwydmptMEJsWlhDN3IrQXp3SW1udkph?=
- =?utf-8?B?S2JndDIrNWtVVGJyUm1WandXelliWVB0cGxJbUVPSkxIYVlVcGpEUzZ5N2pI?=
- =?utf-8?B?TDQvOGJxVWxqTUZyUTZqdy8ra0RtMWdOOUpTcld5SDV6aDR0NTlLZTlBMVA5?=
- =?utf-8?B?M0lIa3liUkVVdnFFb0lWRU42aUN5aldKTzBXQ0h0cFVNY0dkWTdrQXVvNDVk?=
- =?utf-8?B?TGlUdXBEUVcxdU9WVi9vdzFiMVFuRzFIVEdiOEEyU3NPNi8vSzB2Vy9MTEFt?=
- =?utf-8?B?bU9Bb0xWcVk5SkQzb05EdURJS3d3N2FrSm9PVVd6QlZZRVF1b1dHWmpBcmZV?=
- =?utf-8?B?YWp4MEJmSHBRenJrZENYZVdBY29RNTFiMHlLRk9lWWhOTWwyNzNURXBzeU9O?=
- =?utf-8?B?ZzVLZitJeEpYRnVzSTFybkZaQWgrdDdiM01xNGY4LzlOMmNhbXNhNFRvRlFG?=
- =?utf-8?B?YmlnTjVMMHVDbmtkSU9FRmJxUWNhYzRZcHNtVzRYNVgvNGVjMGM0ellEV2lB?=
- =?utf-8?B?RTRKMjg0MGlSa0JtMnRsVzNlV0ZrdmRmMXovRnVKcDhmNDhGUFdMVWxpRHZL?=
- =?utf-8?B?eVZNRW9JWWcxbk5UMTVmL1hJQXFwVFB2QXJYM1lGaWFuZUxFRE1jaXoxYzF5?=
- =?utf-8?B?OWlNdjJvYzE2ckJidjNvWWk2K3RNSkVrOG9FaWRIbHpEN0daaTY2RmkyWDNC?=
- =?utf-8?B?dFYrRmRYcnhRTVNSTWJicFZBYmVXN2cwam5CdXcvd0ZKNGcwa216cFhFVVVp?=
- =?utf-8?B?RmgwZTRncWwyUlRuSUI2YmdPZ2lHUk1DcTNkUStwOFpNWnE0NmlKaEc0d0ZR?=
- =?utf-8?B?enhIMUd2YS9kaDdENWtTZjBzQmVqdXQxOXkxbVZ1ejA5bWFmQkROc2JscVU5?=
- =?utf-8?B?YmM0bTB0NzJwU3BtNjNMN2RPN1RBcDVscTA4SEM5b1BQVDk5M3locGRFRHNo?=
- =?utf-8?B?QnFDdThqdExCeS9oSlRnTWJMMUtPUkduRk9STmJyMnNTa1pwNmxGeDBuVEhr?=
- =?utf-8?B?NytqeTZacyswSGMzMW1aRVJzdHBxZk40bWdiVURqSFRxVDRhc1lFK3VBYjZj?=
- =?utf-8?B?dkhFNHd5OWc2b2RtaVlXYU9xTHFxRVhWWVhiT2ZiVEg3NnQxMDlZN0dqQndy?=
- =?utf-8?B?QXVSb0I1b1Q1aUkzY0NxM2JSTmZWN1lSZi9nT280TUNSR0VWRWZHTDBBWW9s?=
- =?utf-8?B?emN2RlQvMUVzVWI4MnRGaTBxWEQzaXYvV2oyTWsybmkyME5ia3ZLK2M3dkoz?=
- =?utf-8?B?N2xiakpkS3lQdlllM2xUem5nU2J6WG55MXgvWGVEWUhRWkt3UWdmdz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4e7a12f5-7a53-4ff4-56e1-08df6150284d
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 23:55:01.2544
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: hB11VIrwI/ZWmjTRq9tu6L+xSan7m0YX+Zvf8FN5emTuIW5gp2TXinL4tJ1civDT2mNOLzHphIqPtr7BeXUwFQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB999274
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 12/30] libceph: follow pool migrations
+To: aainscow@uk.ibm.com, Ilya Dryomov <idryomov@gmail.com>,
+ Alex Markuze <amarkuze@redhat.com>, Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>,
+ Alejandro Pacheco <ale@alepacheco.dev>,
+ Daolong Zhang <dlzhangak@isoftstone.com>, ceph-devel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org
+References: <20261222-libceph-ec-direct-reads-pool-migration-v3-0-a0d2eba46bc1@uk.ibm.com>
+ <20261222-libceph-ec-direct-reads-pool-migration-v3-12-a0d2eba46bc1@uk.ibm.com>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <20261222-libceph-ec-direct-reads-pool-migration-v3-12-a0d2eba46bc1@uk.ibm.com>
 
-On 22/12/26 07:01, Jason Gunthorpe wrote:
-> On Mon, Dec 14, 2026 at 08:00:52PM +1100, Alexey Kardashevskiy wrote:
->> On 12/12/26 07:30, Jason Gunthorpe wrote:
->>> On Fri, Dec 11, 2026 at 09:38:13PM +1100, Alexey Kardashevskiy wrote:
->>>> Move the SEV-TIO host TSM sources (sev-dev-tio.c, sev-dev-tsm.c and their
->>>> headers) out of crypto/ccp to drivers/attestation/amd/host/ and build them
->>>> as a separate module, sev-tio-host, instead of linking the objects into
->>>> ccp. ccp does not know about the TSM anymore.
->>>>
->>>> The module calls what ccp exports: sev_do_cmd(), snp_alloc_firmware_page(),
->>>> snp_free_firmware_page() and sev_get_device() which is exported now.
->>>> SEV-TIO commands start with the length of the command buffer, ccp uses it
->>>> so it does not have to know the structure of every command.
->>>>
->>>> sev_tio_host_init() and sev_tio_host_uninit() are exported by the module,
->>>> KVM calls them as before. The module also tries to create the TSM device
->>>> when it is loaded, and destroys it when it is unloaded. The state of the
->>>> host TSM is the driver data of the TSM device, the module finds it there,
->>>> it does not keep it in a global.
->>>
->>> The module init/exit functions seem really weird, can this exist
->>> independently of KVM or not? If we have to wait for kvm then kvm
->>> should be the only one to init. If we don't then kvm shouldn't be
->>> involved..
->>
->> The module init/exit for the built-in KVM (which is allowed),
->> otherwise not needed. I moved the setup calls to KVM to make the
->> cross module calls simpler (like that now dropped
->> __sev_do_cmd_locked).
-> 
-> You can't have built in kvm calling a function in a module, so this is
-> impossible.
+This is a multi-part message in MIME format.
+--------------ex7gmW4aFchId3tAV8xFBXI7
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-I could make the SEV TSM module register itself in the TSM code with init/uninit hooks though.
+On Tue, Dec 22, 2026 at 04:08:13PM +0000, Alex Ainscow wrote:
+ > +	checked_pool = t->target_oloc.pool;
+ > +	if (force_resend && is_write)
+ > +		t->ask_source = true;
+ > +	if (calc_migration_target(osdc, t, &pi,
+ > +				  force_resend || t->ask_source)) {
 
->> In general we do not init SNP in the PSP until KVM asks for it, and
->> TIO is initialized by the same SNP_INIT_EX call. Which would not be
->> really needed if we wanted baremetal IDE without SNP but this is
->> what it is now.
-> 
-> So what happens if I want to do SPDM but I don't start KVM? I think
-> that's going to be the expected flow from the initrd?
+Hi Alex,
 
-It was not expected like that before as we were aiming to support the virtualization case only so the host did not rely/require IDE setup. Not anymore :-/
+The watches are fine now, thanks: see my reply to the cover letter.
 
-> It sounds backwards to me, you should have the shared cross-functional
-> SNP parts in their own stuff and TSM can init SNP, or KVM depending on
-> need.
+There are still two cases where a write that the source has applied, and
+whose reply was lost, doesn't get ->ask_source and is applied again in
+the target.  I tested both with debug code in libceph that drops the
+reply of one DELETE, drops the osdmap messages while a pool is migrated,
+and then lets the client fetch all the epochs in one message.  The
+DELETE is a blkdiscard of a whole object of an rbd image; another client
+writes the object again after the migration.
 
-> 
-> Jason
+1) The primary of the PG goes down before the migration starts.
 
--- 
-Alexey
+scan_requests() moves the request to need_resend in the epoch that
+changes the primary.  It is not on any OSD then, so scan_requests()
+doesn't see it in the later epochs of the message, and kick_requests()
+calls calc_target() for the last epoch only, which isn't the force
+resend epoch:
 
+   primary marked down after e461, migration started in e467, last force
+   resend epoch 474, 15 epochs in one message:
+   send DELETE tid 46 pool 22 osd1 e460 attempt 0 ask_source 0
+   (reply dropped)
+   send DELETE tid 46 pool 23 osd4 e476 attempt 1 ask_source 0
+
+Pool 22 is the source, 23 the target.  The object that the other client
+wrote is gone.  Without the primary going down, the DELETE is sent to
+the source with ask_source 1, and the object is still there.
+
+2) The pool is migrated a second time, with the image mapped before the
+first migration.
+
+->base_oloc is the first pool of the chain then.  The monitors set the
+force resend epoch of the source and the target of the new migration,
+not that of the older stub, so force_resend is false here, and it only
+becomes true after calc_migration_target(), for the target.  No OSD has
+to go down for this one:
+
+   24 .migrate-2   target 26  force resend epoch 497  (the mapped pool)
+   25 .migrate-3   target 26  force resend epoch 515
+   26 del                     force resend epoch 515
+
+   send DELETE tid 70 pool 25 osd3 e498 attempt 0 ask_source 0
+   (reply dropped)
+   send DELETE tid 70 pool 26 osd1 e517 attempt 1 ask_source 0
+
+The object is gone here too.  I got the same result in two runs of each
+case.
+
+For 1), comparing the epoch the request was last targeted in with the
+pool's force resend epoch, instead of relying on seeing that epoch,
+fixes it for me:
+
++	last_epoch = t->epoch;
+  	t->epoch = osdc->osdmap->epoch;
+...
+-	if (force_resend && is_write)
++	/* also if that epoch went by since @t was last targeted */
++	if (is_write && (force_resend || (last_epoch &&
++	    last_epoch < pi->last_force_request_resend)))
+  		t->ask_source = true;
+
+2) still fails with that alone.  It needs the same check on the source
+of the latest migration rather than on the base pool.  Once the
+migration has finished, no stub but that source itself says which one it
+was, and calc_migration_target() goes back to the root, so I also look
+it up there: the pool with the same ->migration_target and the highest
+force resend epoch.  With both changes the DELETE goes to the latest
+source with ask_source 1 in both cases, and the other client's object
+is still there.
+
+I just attached my two patches to fix them and with them applying to 
+this patch directly there is not data lose anymore. You can apply them 
+directly or just use your better fixes of this.
+
+Thanks,
+Xiubo
+--------------ex7gmW4aFchId3tAV8xFBXI7
+Content-Type: text/x-patch; charset=UTF-8;
+ name="ecdr-v3-fix1-missed-epoch.patch"
+Content-Disposition: attachment; filename="ecdr-v3-fix1-missed-epoch.patch"
+Content-Transfer-Encoding: base64
+
+ZGlmZiAtLWdpdCBhL25ldC9jZXBoL29zZF9jbGllbnQuYyBiL25ldC9jZXBoL29zZF9jbGll
+bnQuYwppbmRleCBmYTgwN2YwLi40ZDk2NDg2IDEwMDY0NAotLS0gYS9uZXQvY2VwaC9vc2Rf
+Y2xpZW50LmMKKysrIGIvbmV0L2NlcGgvb3NkX2NsaWVudC5jCkBAIC0xOTY2LDYgKzE5NjYs
+NyBAQCBzdGF0aWMgZW51bSBjYWxjX3RhcmdldF9yZXN1bHQgY2FsY190YXJnZXQoc3RydWN0
+IGNlcGhfb3NkX2NsaWVudCAqb3NkYywKIAlib29sIHNob3VsZF9iZV9wYXVzZWQ7CiAJYm9v
+bCBpc19yZWFkID0gdC0+ZmxhZ3MgJiBDRVBIX09TRF9GTEFHX1JFQUQ7CiAJYm9vbCBpc193
+cml0ZSA9IHQtPmZsYWdzICYgQ0VQSF9PU0RfRkxBR19XUklURTsKKwl1MzIgbGFzdF9lcG9j
+aDsKIAlib29sIGZvcmNlX3Jlc2VuZCA9IGZhbHNlOwogCXM2NCBjaGVja2VkX3Bvb2w7CiAJ
+Ym9vbCB1bnBhdXNlZCA9IGZhbHNlOwpAQCAtMTk3OCw2ICsxOTc5LDcgQEAgc3RhdGljIGVu
+dW0gY2FsY190YXJnZXRfcmVzdWx0IGNhbGNfdGFyZ2V0KHN0cnVjdCBjZXBoX29zZF9jbGll
+bnQgKm9zZGMsCiAJYm9vbCBlY19vcHRpbWl6YXRpb25zLCBwZ19taWdyYXRpbmcsIHBvb2xf
+cGdzX21pZ3JhdGluZzsKIAllbnVtIGNhbGNfdGFyZ2V0X3Jlc3VsdCBjdF9yZXM7CiAKKwls
+YXN0X2Vwb2NoID0gdC0+ZXBvY2g7CiAJdC0+ZXBvY2ggPSBvc2RjLT5vc2RtYXAtPmVwb2No
+OwogCXBpID0gY2VwaF9wZ19wb29sX2J5X2lkKG9zZGMtPm9zZG1hcCwgdC0+YmFzZV9vbG9j
+LnBvb2wpOwogCWlmICghcGkpIHsKQEAgLTIwMjAsNyArMjAyMiw5IEBAIHN0YXRpYyBlbnVt
+IGNhbGNfdGFyZ2V0X3Jlc3VsdCBjYWxjX3RhcmdldChzdHJ1Y3QgY2VwaF9vc2RfY2xpZW50
+ICpvc2RjLAogCQkJICAgICAgQ0VQSF9PU0RfRkxBR19MT0NBTElaRV9SRUFEUyk7CiAKIAlj
+aGVja2VkX3Bvb2wgPSB0LT50YXJnZXRfb2xvYy5wb29sOwotCWlmIChmb3JjZV9yZXNlbmQg
+JiYgaXNfd3JpdGUpCisJLyogYWxzbyBpZiB0aGF0IGVwb2NoIHdlbnQgYnkgc2luY2UgQHQg
+d2FzIGxhc3QgdGFyZ2V0ZWQgKi8KKwlpZiAoaXNfd3JpdGUgJiYgKGZvcmNlX3Jlc2VuZCB8
+fCAobGFzdF9lcG9jaCAmJgorCSAgICBsYXN0X2Vwb2NoIDwgcGktPmxhc3RfZm9yY2VfcmVx
+dWVzdF9yZXNlbmQpKSkKIAkJdC0+YXNrX3NvdXJjZSA9IHRydWU7CiAJaWYgKGNhbGNfbWln
+cmF0aW9uX3RhcmdldChvc2RjLCB0LCAmcGksCiAJCQkJICBmb3JjZV9yZXNlbmQgfHwgdC0+
+YXNrX3NvdXJjZSkpIHsK
+--------------ex7gmW4aFchId3tAV8xFBXI7
+Content-Type: text/x-patch; charset=UTF-8;
+ name="ecdr-v3-fix2-chain-source.patch"
+Content-Disposition: attachment; filename="ecdr-v3-fix2-chain-source.patch"
+Content-Transfer-Encoding: base64
+
+ZGlmZiAtLWdpdCBhL25ldC9jZXBoL29zZF9jbGllbnQuYyBiL25ldC9jZXBoL29zZF9jbGll
+bnQuYwppbmRleCA0ZDk2NDg2Li5jZDZmNzcxIDEwMDY0NAotLS0gYS9uZXQvY2VwaC9vc2Rf
+Y2xpZW50LmMKKysrIGIvbmV0L2NlcGgvb3NkX2NsaWVudC5jCkBAIC0xODYyLDYgKzE4NjIs
+MzggQEAgaW50IGNlcGhfb2JqZWN0X2xvY2F0b3JfdG9fY3VycmVudF9wZyhzdHJ1Y3QgY2Vw
+aF9vc2RtYXAgKm1hcCwKIH0KIEVYUE9SVF9TWU1CT0woY2VwaF9vYmplY3RfbG9jYXRvcl90
+b19jdXJyZW50X3BnKTsKIAorLyoKKyAqIFRoZSBzb3VyY2Ugb2YgdGhlIGxhdGVzdCBtaWdy
+YXRpb24gdGhhdCBAcGkgdG9vayBwYXJ0IGluLiAgRXZlcnkgc3R1YiBvZgorICogYSBjaGFp
+biBwb2ludHMgYXQgdGhlIGNoYWluJ3MgdGlwLCBhbmQgdGhlIG1vbml0b3JzIHNldCB0aGUg
+Zm9yY2UgcmVzZW5kCisgKiBlcG9jaCBvZiB0aGUgbGF0ZXN0IHNvdXJjZSBvbmx5LgorICov
+CitzdGF0aWMgc3RydWN0IGNlcGhfcGdfcG9vbF9pbmZvICoKK2xhdGVzdF9taWdyYXRpb25f
+c291cmNlKHN0cnVjdCBjZXBoX29zZG1hcCAqbWFwLCBzdHJ1Y3QgY2VwaF9wZ19wb29sX2lu
+Zm8gKnBpKQoreworCXN0cnVjdCBjZXBoX3BnX3Bvb2xfaW5mbyAqdHBpLCAqc3JjID0gTlVM
+TDsKKwlzdHJ1Y3QgcmJfbm9kZSAqbjsKKworCWlmIChwaS0+bWlncmF0aW9uX3Jvb3QgPj0g
+MCkKKwkJcGkgPSBjZXBoX3BnX3Bvb2xfYnlfaWQobWFwLCBwaS0+bWlncmF0aW9uX3Jvb3Qp
+OworCWlmICghcGkgfHwgcGktPm1pZ3JhdGlvbl90YXJnZXQgPCAwKQorCQlyZXR1cm4gTlVM
+TDsKKworCXRwaSA9IGNlcGhfcGdfcG9vbF9ieV9pZChtYXAsIHBpLT5taWdyYXRpb25fdGFy
+Z2V0KTsKKwlpZiAodHBpICYmIHRwaS0+bWlncmF0aW9uX3NyYyA+PSAwKQorCQlyZXR1cm4g
+Y2VwaF9wZ19wb29sX2J5X2lkKG1hcCwgdHBpLT5taWdyYXRpb25fc3JjKTsKKworCWZvciAo
+biA9IHJiX2ZpcnN0KCZtYXAtPnBnX3Bvb2xzKTsgbjsgbiA9IHJiX25leHQobikpIHsKKwkJ
+c3RydWN0IGNlcGhfcGdfcG9vbF9pbmZvICpwID0KKwkJCXJiX2VudHJ5KG4sIHN0cnVjdCBj
+ZXBoX3BnX3Bvb2xfaW5mbywgbm9kZSk7CisKKwkJaWYgKHAtPm1pZ3JhdGlvbl90YXJnZXQg
+PT0gcGktPm1pZ3JhdGlvbl90YXJnZXQgJiYKKwkJICAgICghc3JjIHx8IHAtPmxhc3RfZm9y
+Y2VfcmVxdWVzdF9yZXNlbmQgPgorCQkJICAgICBzcmMtPmxhc3RfZm9yY2VfcmVxdWVzdF9y
+ZXNlbmQpKQorCQkJc3JjID0gcDsKKwl9CisJcmV0dXJuIHNyYzsKK30KKwogLyoKICAqIFdo
+aWxlIGl0cyBwb29sIHRha2VzIHBhcnQgaW4gYSBwb29sIG1pZ3JhdGlvbiwgc2VuZCBAdCB0
+byB0aGUgcG9vbAogICogdGhhdCBob2xkcyB0aGUgb2JqZWN0LCBhcyBPYmplY3RlciBkb2Vz
+LiAgVGhlIHRpcCBvZiBhIG1pZ3JhdGlvbiBjaGFpbgpAQCAtMTkwOCw2ICsxOTQwLDExIEBA
+IHN0YXRpYyBpbnQgY2FsY19taWdyYXRpb25fdGFyZ2V0KHN0cnVjdCBjZXBoX29zZF9jbGll
+bnQgKm9zZGMsCiAJCW1pZ3JhdGVkID0gdHJ1ZTsJLyogZmFpbGluZyBhbGwgb3BzICovCiAJ
+fSBlbHNlIGlmICh0cGktPm1pZ3JhdGlvbl9zcmMgPCAwKSB7CiAJCW1pZ3JhdGVkID0gIWZv
+cmNlX3Jlc2VuZDsJLyogZmluaXNoZWQgKi8KKwkJaWYgKCFtaWdyYXRlZCkgeworCQkJcGkg
+PSBsYXRlc3RfbWlncmF0aW9uX3NvdXJjZShtYXAsIHBpKTsKKwkJCWlmICghcGkpCisJCQkJ
+cmV0dXJuIC1FTk9FTlQ7CisJCX0KIAl9IGVsc2UgewogCQlpZiAodHBpLT5taWdyYXRpb25f
+c3JjICE9IHBpLT5pZCkgewogCQkJLyogY2FzY2FkZWQgbWlncmF0aW9uOiBzdGFydCBmcm9t
+IHRoZSBsYXRlc3Qgc291cmNlICovCkBAIC0yMDIzLDggKzIwNjAsMTQgQEAgc3RhdGljIGVu
+dW0gY2FsY190YXJnZXRfcmVzdWx0IGNhbGNfdGFyZ2V0KHN0cnVjdCBjZXBoX29zZF9jbGll
+bnQgKm9zZGMsCiAKIAljaGVja2VkX3Bvb2wgPSB0LT50YXJnZXRfb2xvYy5wb29sOwogCS8q
+IGFsc28gaWYgdGhhdCBlcG9jaCB3ZW50IGJ5IHNpbmNlIEB0IHdhcyBsYXN0IHRhcmdldGVk
+ICovCi0JaWYgKGlzX3dyaXRlICYmIChmb3JjZV9yZXNlbmQgfHwgKGxhc3RfZXBvY2ggJiYK
+LQkgICAgbGFzdF9lcG9jaCA8IHBpLT5sYXN0X2ZvcmNlX3JlcXVlc3RfcmVzZW5kKSkpCisJ
+aWYgKGlzX3dyaXRlICYmIGxhc3RfZXBvY2gpIHsKKwkJc3RydWN0IGNlcGhfcGdfcG9vbF9p
+bmZvICpzcmMgPQorCQkJbGF0ZXN0X21pZ3JhdGlvbl9zb3VyY2Uob3NkYy0+b3NkbWFwLCBw
+aSk7CisKKwkJaWYgKHNyYyAmJiBsYXN0X2Vwb2NoIDwgc3JjLT5sYXN0X2ZvcmNlX3JlcXVl
+c3RfcmVzZW5kKQorCQkJdC0+YXNrX3NvdXJjZSA9IHRydWU7CisJfQorCWlmIChpc193cml0
+ZSAmJiBmb3JjZV9yZXNlbmQpCiAJCXQtPmFza19zb3VyY2UgPSB0cnVlOwogCWlmIChjYWxj
+X21pZ3JhdGlvbl90YXJnZXQob3NkYywgdCwgJnBpLAogCQkJCSAgZm9yY2VfcmVzZW5kIHx8
+IHQtPmFza19zb3VyY2UpKSB7Cg==
+
+--------------ex7gmW4aFchId3tAV8xFBXI7--
