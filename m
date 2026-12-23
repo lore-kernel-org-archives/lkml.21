@@ -1,49 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797985824;
-	b=lfCzHEF0PGdm2tUm621coYjMOsjZx2b54A4ve3RwFIxmflTHeWePNxFZJI7xNDH00yt5
-	 aHzBY8uVCNHw7gy7MdiIxvT1Zm68xAnz1vQaYPcI2bn7S2y7igFpBhaBBdU/rxDwvQY4w
-	 BCFGYDhQ4gWQMBuP3RyM1yYIzwIGcoKQBnSPQmS9uW4yu8vFfzKI/WUS7GJVTxk3vPixc
-	 Pa3LGLpvE9e4AaArxaA4TAXK1v+Y4bJ0OY1HB7XdNI1XBGPss1H22Iqpk7qq4vSiKUStf
-	 ws94ZR9J8lc1nICki7bj/9juXwgFeQxF5DN8rV1WYs6fRa9V8D/A8pGudsnLydshx+w==
+	t=1797985968;
+	b=fbKhazKIp2R8LNKPRaV+s5dFt8G3e1/9rm3becHRxJt1bHm2ThKzW9XCG0cHxIy5dVmP
+	 YyYXG4/gUoSmdVI9gKS2okuX/0R/V6JKnl+qbX8xOJTvIFAjuKLf76WfiCzk8EOXhzYHO
+	 BmP8PATTRTaTajfyMhu4J4xIJSwR5u0NXiTSBs8YZR3uiISIhAuIZEr29lCapTjVS8UTq
+	 b4pg52bDX2shd1QVH4zPwMb/jS7w0xHpYDDH7FUzAxlRSpyTaXvrS7hZC20kByiR7GrTF
+	 eYYVPFNb+13rEDMu/kuhESkPUJVF3qciP7n6gIN04z3W6vjZblwVRlRIyT1b1UNBh7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797985824;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=NbxP2hgXKFQbrmzbvKYQKVF6AV557Owsoi98Y+JcPx0=;
-	b=ZZkfimIe9MmA3GfNnrX4ydF+hvIUoaw7POwHZtWKv15zji35qLQeqK4ReF5J+2jJgQMr
-	 c9crDuvvduw8Imwz34xpJ/baoLwtUsaPTT1J1UUZCytIZxqrcFDHAq9/Ung4BH1AzFAK6
-	 srUj6ovFVWC6wWurR2RfWPg/2oYuOWJeTp+tV0Yc1xDxPw+eNuB402cv0n59vQ5zD5h9p
-	 my1QVDjtxuZ0oEr/Wr3JJjlbavZ17gF7t+kvyBFYMQmaJpBpu4v8zY0AOxmFgnjtPqwxn
-	 AhZDKtjLmbF8fyqFU+SqnBnm20I7xzEVakih2FkjqesbnQ5YdU/gtPJsVStSNQYCs1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797985968;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=NVzsKPgrYTpAyWPubqJhtJdqI5PrvZA/mUdkRofjXEI=;
+	b=gAnpkJf0fTWE8Ik7S1PBGJQukTalFhOU8TAsqPWwrjb0FOk8/tfnuJ2ApmxUMtZ2izYx
+	 ykSZEAY4UwRr5z6OV25LKz7IwEcLbcHq36CNG+tpyKMDtsL+IudSj5sSqqzxcUNDW6FtE
+	 5Wl1A2OSBzW49C7P3O0bwpbmMgd03aSJQu6J9loIbAoEb/lShZc8Va5zxuSPvz/omhdcW
+	 aSv91KAzg8G2/L++m7J9iAljStKazjfOZA//jemgc/lmbG4cleX8p+lmel6Dzau1Nj4zr
+	 /dvId4L8YNO85M8IjPAcoRo3GYz1c3d3WLCZ5QPtvethcfNEYNJNQ794JL7Grz++SJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DAhjGWf+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xLmJQRyz;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B5E606A33B;
-	Wed, 23 Dec 2026 00:30:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0CED606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 00:32:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0CED606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DAhjGWf+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1F5E1F000D9;
-	Wed, 23 Dec 2026 00:30:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797985824;
-	bh=NbxP2hgXKFQbrmzbvKYQKVF6AV557Owsoi98Y+JcPx0=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=DAhjGWf+wFbK7r6LkKx5ba9SvGDse8JcHMMKLqKUwGn/vSdyTrkBaWkeFX/BbRWm6
-	 b55MVMdKmQL1eja5Bh+w6+QPQUf0u1klOdRdHORQUiSuerWgpVV/YYSONErLU4U9MU
-	 eaBThloPQZ3ZSNivDvFR+3+4kZmFCGeoKWjFwbZMoA4dcd2reLCQyEVAiWu6XAasej
-	 TFkxVWxMkIXUJnwlY1MH34rzklLwKQ3uApqft8Yffnyqxg4JPbNxaolzQNpvgSrONc
-	 sSoYKMmxqkAm55exE4fta0g+aPwTNxtsRRkTeCx/On/+sOU4uOVbNyRkc1xJs7SpPM
-	 ICJkl8H964Odg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9DD83808236;
-	Wed, 23 Dec 2026 00:30:23 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xLmJQRyz
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38af265f23cso2462610eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 22 Dec 2026 16:32:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797985967; x=1798590767; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NVzsKPgrYTpAyWPubqJhtJdqI5PrvZA/mUdkRofjXEI=;
+        b=xLmJQRyzQhmpml+xEdKHgK/vZQceXrNJcHpcePx3fUDJ2OHPE5otNlZCnbnNQZCYsx
+         pUSAmrOynT2RGAYrdYwL0QkpnXMvH3G8X3tdeJ8zW+sGDD5QzVPNNt6rtN3Q2DpJCYWk
+         kxQkU6ceWqIE9o9C59EIl8/ng69qWrdNs1wSfkFhEFCUdHHYb4pT8kYZ5IPRsM1nscK1
+         S6MyU+KR3NaS3piB4DqU5mB/xHwu9dbXJWjEC3EuFYsZUb+RtmqkcuPyNbVcIA9x1oQm
+         jWb80FiTKCZyhMXVPBNJ+Nwf+2yRZjdTDcDnzyn9diSoc9Y/k0Fi02+SQtQyJwi2aO2o
+         AZog==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797985967; x=1798590767;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NVzsKPgrYTpAyWPubqJhtJdqI5PrvZA/mUdkRofjXEI=;
+        b=rj7VGK/a0Vgr5rWuiymTrV8VEpECsxgI9+jPqbgkQz5bTB8WiqdIahTkE096oIOlQA
+         lID8uBA6PUEpT2Osh8Ys+o45kK4/uYmJ6u0sJLC/8fXeWF1YGx6yMkfle3IJ9VZbE48q
+         hr6M4HsK7D35fynsez3QsKGpwSMcAunhXuAdsARorICH5KUPlHuPJFLFv3OkbiXuxq59
+         2PEo+j2TFAcc/hJ/oVWRoC0wnyiuSXJg5B08FRlGWkroA+fkQnBekaa23jiAiWcUrBWR
+         vEJBk6oJmR1g2xM9MylP/ozc5ASUfmGq1xKWOLER7YYs/dtZqjGkt8CZoIsQY+SVJyo3
+         4Hmw==
+X-Forwarded-Encrypted: i=1; AL+hErH8lS7yVYT7r1evFkVhLF9UVOYjv0UrUPrDiCntk+8GnqeUoEhD2M1cAHY9C6Vf3koQAdui1ZYVI41KG5A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEzb5DZLJ20tsUNbL2YTCDWTMr4fxijuvTbatirSQ3157Ty6gU4
+	3aTwhan6R7UtGcmEiZb2QUPaLnWlq0wQsI1PSqS8wDRK5aaP0txRyJCb
+X-Gm-Gg: AZFdTZd1cTpe4UP2NpWMx4jMBTKruJo0O8nOd9GYYOnKBX1D09ylCNC834UDPAjKt2J
+	QUBHQ+kwXhh5kMcTsMhO3qKNJqfvkCHS+Oxk+Qfb1sBiJnF90ysFnCR/SN5+I+TgZyGdiJ4rf0C
+	yB+3N/arS0/VqgiqC5+Lq9xqqSbvv+webyWOr0hu3SsComFG7ekaulEECLEYT17vTeCqzEJ+Xum
+	8WfyGyY7IJuWCZrrg5GWh9HdHwJjb8cvUq+L48at0ZUhHpvNPnF+SrV1X8q1/1zdzCVcW0xD+fK
+	LG+IFh1ygUSMsJFKy2xBAeA9D00dRfu6clBKTuyltP/9sF7KOAXF2Na/vK+goHywtx7pYOYBTl5
+	YJC5XXfi1quTzkMmgPe7uSAH69JcuDmWTu6nZEFyfa+UVwh0DzV6r9DCvdGUYTEFhrII7dBUmXy
+	82spv486lV+/ObWnye/9+41c73fl7oj0HPrGMHBYF75W87CjoVfGP9Q4SOsc4mDMXrYAok5K/Wa
+	5PBUolxZN3TLGMcWo2E86HM9BABDIv0LWEilthZ7w6woX1ZBxVVZ8B4V2rrXFiBIY2fvi0vkX7R
+	gqzPtyQ5AJJCLJ3BCwCF9goA4yvFhG40auTwme82a7RMu3tufAyVBpm3yBaRQIAxBNAk+oGkD9V
+	J+bQwhQ/BGg8qO5B1rJUC56qNc9ZF
+X-Received: by 2002:a05:701b:2084:20b0:1b6:2b65:a576 with SMTP id a92af1059eb24-1c9b8091ee8mr4138474c88.17.1797985966632;
+        Tue, 22 Dec 2026 16:32:46 -0800 (PST)
+Received: from ?IPV6:2600:8800:1aa1:b100:5c70:4857:2193:507e? ([2600:8800:1aa1:b100:5c70:4857:2193:507e])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160d18635sm35594707c88.15.2026.12.22.16.32.45
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 16:32:46 -0800 (PST)
+Message-ID: <4c5f0766-7f50-49de-842c-26280031fd71@gmail.com>
+Date: Tue, 22 Dec 2026 17:32:44 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,45 +93,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/5] drm/vkms: Add KUnit tests for packed RGB format
+ conversions
+To: Oarora Etimis <oaroraetimis@gmail.com>,
+ Louis Chauvet <louis.chauvet@bootlin.com>,
+ Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Melissa Wen <melissa.srw@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+References: <20261221-rgb565-test-v2-0-f6826e52c6f8@gmail.com>
+ <e8293b2e-f0c1-4f6e-8784-c2d7140e5609@gmail.com>
+Content-Language: en-US
+From: Sidharth Saha <ssaha2000@gmail.com>
+In-Reply-To: <e8293b2e-f0c1-4f6e-8784-c2d7140e5609@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net/mlx5e: save NIC TC table error before unlock
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179798582249.1371170.1617531346734834264.git-patchwork-notify@kernel.org>
-Date: Wed, 23 Dec 2026 00:30:22 +0000
-References: <20261220093510.183504-1-junlin_0118@163.com>
-In-Reply-To: <20261220093510.183504-1-junlin_0118@163.com>
-To: Junlin Li <junlin_0118@163.com>
-Cc: saeedm@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- linux-rdma@vger.kernel.org, stable@vger.kernel.org,
- linux-kernel@vger.kernel.org
 
-Hello:
+On 12/22/2026 12:54 AM, Oarora Etimis wrote: 
+> Put the converter pointer in the parameter row and the format name in
+> the case description (like "RGB565/red-only"), and one test function per
+> signature covers the whole family: u8 read, __le16 read, and write
+> (expected bytes and width in the row). A new format then costs one table
+> row instead of another function — that's the reusable shape worth keeping.
 
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+Thanks for the review, that makes sense. I'll restructure the tests
+that way in v3: one test function per signature, with the converter
+in each row.
 
-On Sun, 20 Dec 2026 17:35:10 +0800 you wrote:
-> mlx5e_add_offloaded_nic_rule() creates the NIC TC root table while
-> holding tc->t_lock. If creation fails, it drops the lock and then
-> reads tc->t again to form the error return. mlx5e_setup_tc() sets
-> unlocked_driver_cb, and tc_setup_cb_add() skips rtnl_lock() when
-> lockeddevcnt is zero, so flower replace can run concurrently. A
-> second add can replace the saved error pointer with a valid table,
-> and the failed caller then returns that table pointer as a rule
-> handle.
-> 
-> [...]
-
-Here is the summary with links:
-  - [net] net/mlx5e: save NIC TC table error before unlock
-    https://git.kernel.org/netdev/net/c/05077ba4d842
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+Thanks,
+Sidharth
 
