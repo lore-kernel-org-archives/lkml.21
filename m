@@ -1,77 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.156.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798035438;
-	b=siYn1agtdG8c5zNRnVoXMGltvEFQpozyZ2fUARb2Rg245O0PvjxfR2OlxtBOslpnzHZH
-	 hEXQlPVDDPY3O/SaOKN3R81wf6FYjqJUGEA8IkVWe7w1k9WuAcZPwC9ruJZVF1d2pEVy4
-	 wXZkwfMNiQexoF1Xbk5rN/7bqUbnc4S6DePgN/X5dIS9fV2PnyD108gRLZSj/z0baxfYf
-	 nHSlMol1Q5R9UNP3ndhtRGSDm9aNUmqVnpien/VJFyOTyEzo0HrwipQRMaaS5gcw7g12T
-	 mX3iEQOPMPZe7sfWlyAkr0x+T2H2RdvRdjMSXhPN8YRI6enioSDp2ocP9bjc5gP9OdA==
+	t=1798035433;
+	b=E0rC0LHfzgDa7jelJjOi7qbbXyp8zPp+7pIWh75ufx1cwxOR+eTCiVfSNeHHT18wtwmF
+	 jPZCR8fP03UHku6yH7fXKWUvB+UQWg5JmeAiWM4GOVEDmbvbaWHfO87P0d1JoGxuiBRqd
+	 1BaRDfo+WtzPlNshg3nJqOirrhHRqO20vNHtwLpvEBw0xbCt/p4gUFd9Unek+HTDFiadf
+	 ozxep91NyrWhDzMYac6fWLGW01Z5RLZuTPzLaxrfKAR6na9TrqboHpZqmrvECA7dEzzs7
+	 3/bJZBtxRui0+x1BM2wK50Rgk+eZeiWrPnLI9LkbtGj1UTiy8KvQ14WAD2QKqhKKEWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798035438;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798035433;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
 	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-Virus-Version;
-	bh=xv/+NwIdT9OI/nM2apNgP/gCQqSllgXxvRHxo6t+iFY=;
-	b=LLfXyw3roH39mgkJqU/WjgNJAIFNgsSentLRUd01IwbX4VskIQFbb1De5Cm+XMIjvaz9
-	 sMs9DLuBtbpbIexLnNxF3IpSaTugT9rF5ujqVYHj/0c8GXcPKdQnql7vfjZCOinHSmDip
-	 BBVDrWb83+LFs2lFepemY9L7ycZUhuigLkh2FHoZGy/p6AhxeTa1q9mfG8AtP/lH4NWSC
-	 mFNNAgndQH1Zj60uJAbLwXdcgxu4CCylsw2bmTL5tbESi41UYMEl8z5ajPzBbvd2zd6Xa
-	 phhcoY98dnvprdrTUzEgfn9nL7by+qjtntpS3w5CdJ55y33sOQlDpYAaY/8SixeCA8A==
+	bh=tVorfmrQFswWkV7eiit6dGKyWNiXPRtMoJbcQ0JFhHo=;
+	b=m2X8YLOG/cidowBDgAcbOtpVQ8g8SyVMG7ZZe8eEw7nZjM4KFVbj3u0h8FNjdvfcOSH7
+	 eDlyNPpFTBZqQGdNp7gShO3/kBk2TNF6p9+IYqY8AV76xSjTDJjBSGzhNzED4wmJk4KBX
+	 5vdfiuFv0V0Xacnb0k/9NSTSrYO3TlX0ouIP4MbV7KZd+NSaicuPv5IHqcVDQ+I7Mfldt
+	 Hnw9XxHscXBHmtMtIDhkIRRQQjfF8G7Q1H3Hthq1ZhTF2+K2oS5esdA8l+7tLlOeUlZlA
+	 PiRlOZ07aMqBY2X7zS7Aa34rp8HsEd3FwJmKKJLY8b2ZQROcaAyApHAGYiMn1GnhyJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=marvell.com;
 	spf=pass smtp.mailfrom=marvell.com;
-	dkim=pass header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=KjPaWGSd;
+	dkim=pass header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b="MsnESh/2";
 	arc=none smtp.remote-ip=67.231.156.173
 Received: from mx0b-0016f401.pphosted.com (mx0b-0016f401.pphosted.com [67.231.156.173])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F570606A33A;
-	Wed, 23 Dec 2026 14:17:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F570606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27B81606A682;
+	Wed, 23 Dec 2026 14:17:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27B81606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=marvell.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marvell.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=KjPaWGSd
+	dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=MsnESh/2
 Received: from pps.filterd (m0431383.ppops.net [127.0.0.1])
-	by mx0b-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNCZFag1977841;
-	Wed, 23 Dec 2026 06:17:11 -0800
+	by mx0b-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNCZ5eM1977732;
+	Wed, 23 Dec 2026 06:17:06 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pfpt0220; bh=x
-	v/+NwIdT9OI/nM2apNgP/gCQqSllgXxvRHxo6t+iFY=; b=KjPaWGSd8eUlcQ6uY
-	pLnRknWKRBXJZhRo6BBbCoxqME7vkI8q84SyJl0ZR8ncvCFN6uLOwSSUQ4a+mZka
-	LdEP4VPmdL5uTIIiLEt8TprEb0eywfTc2y8cc0uM4S9htzaaF0DziXgEx9BSa6/a
-	QXjpQJx2tY7eq2PUgYfRA2BFPmM/6z6oPLwylu/DJrzY0dBiedbmoj4go3OoTIwx
-	zLYrG52LdRgBjYUnncRFW28qpJ0UuGdaxLKTbeOAKPy+0Rp08/ZHu91kezxbPa7Y
-	Su1NOOtaL6c1q7KDJ3QrTzDENEDAYcFaIR2kuzthl6OohQa6CB+4XAY+SeHQCCAi
-	UrI0w==
+	:message-id:mime-version:references:subject:to; s=pfpt0220; bh=t
+	VorfmrQFswWkV7eiit6dGKyWNiXPRtMoJbcQ0JFhHo=; b=MsnESh/2vIERR926x
+	njK3L3ZV4ndOk3cQys91pkwXNA2KJ4PjQ086cZvD4pMsA+VK4+Zd/FxHJ/0BSTdH
+	TGo7n7sLgQSxiN4/kdDEMWWKspyB/qOFwrEHVslX7B9/YjVBxOPoTefNwSU/PVr1
+	8hIFT4BHk+A0ri74qP8r/cwFQ4tbPk4xOvDLhim2cxhvsoYAdOkQoyFiUw1eCCVP
+	oMA+nGjIdo3lr/luBpilzFIMurovBTb4CcROTskcJU1eCw4bGNT3bJF83Jmv1mfs
+	iASIQaLxCQLL3RR0jenJcLQIOyxO0XqEyKDmd3uCa6MSME4S7pLtzJ/rNg/oH/Kr
+	M0+nA==
 Received: from dc6wp-exch02.marvell.com ([4.21.29.225])
-	by mx0b-0016f401.pphosted.com (PPS) with ESMTPS id 4jqnqkcwbh-1
+	by mx0b-0016f401.pphosted.com (PPS) with ESMTPS id 4jqnqkcwbe-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 23 Dec 2026 06:17:10 -0800 (PST)
+	Wed, 23 Dec 2026 06:17:06 -0800 (PST)
 Received: from DC6WP-EXCH02.marvell.com (10.76.176.209) by
  DC6WP-EXCH02.marvell.com (10.76.176.209) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.17; Wed, 23 Dec 2026 06:17:10 -0800
+ 15.2.2562.17; Wed, 23 Dec 2026 06:17:05 -0800
 Received: from maili.marvell.com (10.69.176.80) by DC6WP-EXCH02.marvell.com
  (10.76.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
- Transport; Wed, 23 Dec 2026 06:17:10 -0800
+ Transport; Wed, 23 Dec 2026 06:17:05 -0800
 Received: from hyd11181.caveonetworks.com (unknown [10.29.36.134])
-	by maili.marvell.com (Postfix) with ESMTP id EC5E33F7075;
-	Wed, 23 Dec 2026 06:17:05 -0800 (PST)
+	by maili.marvell.com (Postfix) with ESMTP id 535813F7075;
+	Wed, 23 Dec 2026 06:17:01 -0800 (PST)
 From: Nishok A <na@marvell.com>
 To: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
         <kuba@kernel.org>, <pabeni@redhat.com>, <sgoutham@marvell.com>,
         <rkannoth@marvell.com>, <gakula@marvell.com>, <bbhushan2@marvell.com>
-CC: Subbaraya Sundeep <sbhatta@marvell.com>, <netdev@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, Nishok A <na@marvell.com>
-Subject: [net-next PATCH v7 4/4] octeontx2-pf: cn20k: Use unified Halo context
-Date: Wed, 23 Dec 2026 19:46:01 +0530
-Message-ID: <20261223141607.2146054-5-na@marvell.com>
+CC: Linu Cherian <lcherian@marvell.com>, <netdev@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>,
+        Subbaraya Sundeep <sbhatta@marvell.com>, Nishok A <na@marvell.com>
+Subject: [net-next PATCH v7 3/4] octeontx2-af: npa: cn20k: Add debugfs for Halo
+Date: Wed, 23 Dec 2026 19:46:00 +0530
+Message-ID: <20261223141607.2146054-4-na@marvell.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261223141607.2146054-1-na@marvell.com>
 References: <20261223141607.2146054-1-na@marvell.com>
@@ -86,410 +87,339 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-Proofpoint-GUID: 4JYUJYXUeH8_MdvKbwGwR7VW0KKWvaPY
-X-Authority-Analysis: v=2.4 cv=A5v5rKWG c=1 sm=1 tr=0 ts=6b2bd7e6 cx=c_pps
+X-Proofpoint-GUID: csM_OsWhy0ZWTZC_YyN855rRoEuJwwhT
+X-Authority-Analysis: v=2.4 cv=A5v5rKWG c=1 sm=1 tr=0 ts=6b2bd7e2 cx=c_pps
  a=gIfcoYsirJbf48DBMSPrZA==:117 a=gIfcoYsirJbf48DBMSPrZA==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=l0iWHRpgs5sLHlkKQ1IR:22
- a=qit2iCtTFQkLgVSMPQTB:22 a=M5GUcnROAAAA:8 a=hXvXmNwKgmQ0TVgLk48A:9
+ a=qit2iCtTFQkLgVSMPQTB:22 a=M5GUcnROAAAA:8 a=eUVPSeg-cL5Zcc8TFtAA:9
  a=OBjm3rFKGHvpk9ecZwUJ:22
-X-Proofpoint-ORIG-GUID: 4JYUJYXUeH8_MdvKbwGwR7VW0KKWvaPY
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA1NCBTYWx0ZWRfX8YfkjzHjL7/K
- y6HAgsqdb5Y8j7ZL35vOpwiTALnhec6frHQqPVO7iSiD8ECKDvIIvS8wUbfkF6rnPvlLWWZr9Tw
- L47UUT30vG45F2popVv1PbjO8rWOpiA=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA1NCBTYWx0ZWRfX3y+9QpmWZo45
- wv+Q31bvoS+vcFO1TQxjlAutiEs0cBKugURFXKLb8yDTsX0rcT+c5WU9DLyGWAjyUfu3ckX0x1i
- wEWN+BXneVb6vDJw51JBDQTrTCiDwyu8Yrv/ZD+e3D6Q/rObsIEn2Mm9sccPJWasO2XdR9d1pGG
- L/yuqaVOfbEltbP4Pj1aAe15hAqgaTwZ7hluBFtT3UVoDOG5/NQ9t/9zNMw4tbtSu50HOZwA53C
- RB/d9yu5HN8NZ71WJQ6ewk4m4bWRr7zfZkKbSQyKG558wHpAxMZ8ckBjoWcyYgRZG9ARVZXTDnw
- ZWHYt63PYOLueIvCRwQswj9XS0LQERAZ7lQ8DLeMZkyLYanyelh7hnTfA6L5zKDrnYyihx5YDNm
- rV+EIg0ruHTvXjcoG//YFPhmyEBj5VLn1Ic8WnxjYfnOp2vOq4Di+R/zurOWOz2j5a9smoOGvs4
- S0Y5o7qKJbRVHRQuJZg==
+X-Proofpoint-ORIG-GUID: csM_OsWhy0ZWTZC_YyN855rRoEuJwwhT
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA1NCBTYWx0ZWRfX9t4bX90Hvf3t
+ ff4SIlpNSHrKGLDIha0pbRvYLo3oyWxyzKMDiaJoNcN7ugxweiycoH5JqdLqryzAjDvHj1egKTI
+ qD/nFzYxQofR35kxIxnudX71ZR1OgAU=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA1NCBTYWx0ZWRfX3Psh6g9ClT40
+ GPZAizQtN65yt3wzQyECEXhRPyCkJgajfM7ritnVU/6tPR2RqC501RSEGMpX0os4VAGS2KkEdEW
+ bSFtdZesCvAlRGwrjSIhqc/9nl0l9cxejP0bbxBymbLhUjYWOofLS+0kZBGmk8inNQXDSsXEIBJ
+ A2ZVrO4QuLF5NN01W2WmU9XCUxAjH3MYTjgePFLtGIpxAl0qAyxAx71lbJ48PrADaJLdyp+eT3I
+ 4MErGASF2EhU2X73FopV7OiFoAJFFHJww8qg2ek+tOMqOD/3K8oF7sovwE36Uxpi8PSV31yzXNa
+ ulVwrqeQRswmjqzK0gIb+a9gj5s/vQrjjj2HWHi5jofOVh1k++17Bg7P843RzMzARpQPVqQhonf
+ iqFBbvj7MzNo4MP/qfp8nPrANijPe/6xdZWFuhcmlf5hzK75nWAZ0GCW8dauf6vbrD3pTZ/0P3H
+ XuxwJdGPeh3PsLsaz0A==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-23_04,2026-12-23_01,2025-10-01_01
 
-From: Subbaraya Sundeep <sbhatta@marvell.com>
+From: Linu Cherian <lcherian@marvell.com>
 
-Use unified Halo context present in CN20K hardware for
-octeontx2 netdevs instead of aura and pool contexts.
+Similar to other hardware contexts add debugfs support for
+unified Halo context. The halo_ctx file keeps its own lf and id
+selection, independent of aura_ctx.
 
-Since a Halo has a single level and no aura level, the aura level
-NIX reads for it is always 0 and the aura pass/drop check in the RQ
-would drop every packet. Disable the aura check in the RQ context
-(pass = drop = 0) and check the Halo level as the pool level instead.
+Sample output on cn20k:
 
-Note that with this halo context in place RQ backpressure
-is not being configured and the same will be supported
-later.
+  /sys/kernel/debug/cn20k/npa # cat halo_ctx
+  ======HALO : 2=======
+  W0: Stack base          ffffff790000
+  W1: ena                 1
+  W1: nat_align           0
+  W1: stack_caching       1
+  W1: aura drop ena       0
+  W1: aura drop           0
+  W1: buf_offset          0
+  W1: buf_size            32
+  W1: ref_cnt_prof	0
+  W2: stack_max_pages     13
+  W2: stack_pages         11
+  W3: bp_0                0
+  W3: bp_1                0
+  W3: bp_2                0
+  ...
 
+Signed-off-by: Linu Cherian <lcherian@marvell.com>
 Signed-off-by: Subbaraya Sundeep <sbhatta@marvell.com>
 Signed-off-by: Nishok A <na@marvell.com>
 ---
- .../ethernet/marvell/octeontx2/nic/cn20k.c    | 157 ++++++------------
- .../marvell/octeontx2/nic/otx2_common.c       |  12 ++
- .../marvell/octeontx2/nic/otx2_dcbnl.c        |   6 +
- .../ethernet/marvell/octeontx2/nic/otx2_pf.c  |   6 +
- .../ethernet/marvell/octeontx2/nic/otx2_xsk.c |  18 ++
- .../ethernet/marvell/octeontx2/nic/qos_sq.c   |  20 +++
- 6 files changed, 117 insertions(+), 102 deletions(-)
+ .../marvell/octeontx2/af/cn20k/debugfs.c      | 57 +++++++++++++
+ .../marvell/octeontx2/af/cn20k/debugfs.h      |  2 +
+ .../net/ethernet/marvell/octeontx2/af/rvu.h   |  1 +
+ .../marvell/octeontx2/af/rvu_debugfs.c        | 83 +++++++++++++++++--
+ 4 files changed, 135 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/cn20k.c b/drivers/net/ethernet/marvell/octeontx2/nic/cn20k.c
-index 6698e0ee3f15..fbfb09f3cb16 100644
---- a/drivers/net/ethernet/marvell/octeontx2/nic/cn20k.c
-+++ b/drivers/net/ethernet/marvell/octeontx2/nic/cn20k.c
-@@ -239,8 +239,6 @@ int cn20k_register_pfvf_mbox_intr(struct otx2_nic *pf, int numvfs)
- 	return 0;
+diff --git a/drivers/net/ethernet/marvell/octeontx2/af/cn20k/debugfs.c b/drivers/net/ethernet/marvell/octeontx2/af/cn20k/debugfs.c
+index 16b0ba6e1d41..a27f59939e12 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/af/cn20k/debugfs.c
++++ b/drivers/net/ethernet/marvell/octeontx2/af/cn20k/debugfs.c
+@@ -625,3 +625,60 @@ void print_npa_cn20k_pool_ctx(struct seq_file *m,
+ 		   pool->thresh_qint_idx, pool->err_qint_idx);
+ 	seq_printf(m, "W8: fc_msh_dst\t\t%d\n", pool->fc_msh_dst);
+ }
++
++void print_npa_cn20k_halo_ctx(struct seq_file *m,
++			      struct npa_cn20k_aq_enq_rsp *rsp)
++{
++	struct npa_cn20k_halo_s *halo = &rsp->halo;
++
++	seq_printf(m, "W0: Stack base\t\t%llx\n", halo->stack_base);
++
++	seq_printf(m, "W1: ena \t\t%d\nW1: nat_align \t\t%d\n",
++		   halo->ena, halo->nat_align);
++	seq_printf(m, "W1: stack_caching\t%d\n",
++		   halo->stack_caching);
++	seq_printf(m, "W1: aura drop ena\t%d\n", halo->aura_drop_ena);
++	seq_printf(m, "W1: aura drop\t\t%d\n", halo->aura_drop);
++	seq_printf(m, "W1: buf_offset\t\t%d\nW1: buf_size\t\t%d\n",
++		   halo->buf_offset, halo->buf_size);
++	seq_printf(m, "W1: ref_cnt_prof\t%d\n", halo->ref_cnt_prof);
++	seq_printf(m, "W2: stack_max_pages \t%d\nW2: stack_pages\t\t%d\n",
++		   halo->stack_max_pages, halo->stack_pages);
++	seq_printf(m, "W3: bp_0\t\t%d\nW3: bp_1\t\t%d\nW3: bp_2\t\t%d\n",
++		   halo->bp_0, halo->bp_1, halo->bp_2);
++	seq_printf(m, "W3: bp_3\t\t%d\nW3: bp_4\t\t%d\nW3: bp_5\t\t%d\n",
++		   halo->bp_3, halo->bp_4, halo->bp_5);
++	seq_printf(m, "W3: bp_6\t\t%d\nW3: bp_7\t\t%d\nW3: bp_ena_0\t\t%d\n",
++		   halo->bp_6, halo->bp_7, halo->bp_ena_0);
++	seq_printf(m, "W3: bp_ena_1\t\t%d\nW3: bp_ena_2\t\t%d\n",
++		   halo->bp_ena_1, halo->bp_ena_2);
++	seq_printf(m, "W3: bp_ena_3\t\t%d\nW3: bp_ena_4\t\t%d\n",
++		   halo->bp_ena_3, halo->bp_ena_4);
++	seq_printf(m, "W3: bp_ena_5\t\t%d\nW3: bp_ena_6\t\t%d\n",
++		   halo->bp_ena_5, halo->bp_ena_6);
++	seq_printf(m, "W3: bp_ena_7\t\t%d\n", halo->bp_ena_7);
++	seq_printf(m, "W4: stack_offset\t%d\nW4: shift\t\t%d\nW4: avg_level\t\t%d\n",
++		   halo->stack_offset, halo->shift, halo->avg_level);
++	seq_printf(m, "W4: avg_con \t\t%d\nW4: fc_ena\t\t%d\nW4: fc_stype\t\t%d\n",
++		   halo->avg_con, halo->fc_ena, halo->fc_stype);
++	seq_printf(m, "W4: fc_hyst_bits\t%d\nW4: fc_up_crossing\t%d\n",
++		   halo->fc_hyst_bits, halo->fc_up_crossing);
++	seq_printf(m, "W4: update_time\t\t%d\n", halo->update_time);
++	seq_printf(m, "W5: fc_addr\t\t%llx\n", halo->fc_addr);
++	seq_printf(m, "W6: ptr_start\t\t%llx\n", halo->ptr_start);
++	seq_printf(m, "W7: ptr_end\t\t%llx\n", halo->ptr_end);
++	seq_printf(m, "W8: bpid_0\t\t%d\n", halo->bpid_0);
++	seq_printf(m, "W8: err_int \t\t%d\nW8: err_int_ena\t\t%d\n",
++		   halo->err_int, halo->err_int_ena);
++	seq_printf(m, "W8: thresh_int\t\t%d\nW8: thresh_int_ena \t%d\n",
++		   halo->thresh_int, halo->thresh_int_ena);
++	seq_printf(m, "W8: thresh_up\t\t%d\nW8: thresh_qint_idx\t%d\n",
++		   halo->thresh_up, halo->thresh_qint_idx);
++	seq_printf(m, "W8: err_qint_idx \t%d\n", halo->err_qint_idx);
++	seq_printf(m, "W9: thresh\t\t%llu\n", (u64)halo->thresh);
++	seq_printf(m, "W9: fc_msh_dst\t\t%d\n", halo->fc_msh_dst);
++	seq_printf(m, "W9: op_dpc_ena\t\t%d\nW9: op_dpc_set\t\t%d\n",
++		   halo->op_dpc_ena, halo->op_dpc_set);
++	seq_printf(m, "W9: stream_ctx\t\t%d\nW9: unified_ctx\t\t%d\n",
++		   halo->stream_ctx, halo->unified_ctx);
++}
+diff --git a/drivers/net/ethernet/marvell/octeontx2/af/cn20k/debugfs.h b/drivers/net/ethernet/marvell/octeontx2/af/cn20k/debugfs.h
+index 0c5f05883666..1b9e7628a6b4 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/af/cn20k/debugfs.h
++++ b/drivers/net/ethernet/marvell/octeontx2/af/cn20k/debugfs.h
+@@ -27,5 +27,7 @@ void print_npa_cn20k_aura_ctx(struct seq_file *m,
+ 			      struct npa_cn20k_aq_enq_rsp *rsp);
+ void print_npa_cn20k_pool_ctx(struct seq_file *m,
+ 			      struct npa_cn20k_aq_enq_rsp *rsp);
++void print_npa_cn20k_halo_ctx(struct seq_file *m,
++			      struct npa_cn20k_aq_enq_rsp *rsp);
+ 
+ #endif
+diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu.h b/drivers/net/ethernet/marvell/octeontx2/af/rvu.h
+index 010f0ce54127..c43e8acf49d7 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/af/rvu.h
++++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu.h
+@@ -101,6 +101,7 @@ struct rvu_debugfs {
+ 	struct dentry *mcs_rx;
+ 	struct dentry *mcs_tx;
+ 	struct dump_ctx npa_aura_ctx;
++	struct dump_ctx npa_halo_ctx;
+ 	struct dump_ctx npa_pool_ctx;
+ 	struct dump_ctx nix_cq_ctx;
+ 	struct dump_ctx nix_rq_ctx;
+diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_debugfs.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_debugfs.c
+index 5cacd770020c..a7a9a4558fa8 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_debugfs.c
++++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_debugfs.c
+@@ -937,6 +937,9 @@ static void print_npa_qsize(struct seq_file *m, struct rvu_pfvf *pfvf)
+ 		seq_printf(m, "Aura count : %d\n", pfvf->aura_ctx->qsize);
+ 		seq_printf(m, "Aura context ena/dis bitmap : %*pb\n",
+ 			   pfvf->aura_ctx->qsize, pfvf->aura_bmap);
++		if (pfvf->halo_bmap)
++			seq_printf(m, "Halo context ena/dis bitmap : %*pb\n",
++				   pfvf->aura_ctx->qsize, pfvf->halo_bmap);
+ 	}
+ 
+ 	if (!pfvf->pool_ctx) {
+@@ -1164,6 +1167,26 @@ static void print_npa_pool_ctx(struct seq_file *m, struct npa_aq_enq_rsp *rsp)
+ 		seq_printf(m, "W8: fc_msh_dst\t\t%d\n", pool->fc_msh_dst);
  }
  
--#define RQ_BP_LVL_AURA   (255 - ((85 * 256) / 100)) /* BP when 85% is full */
--
- static int cn20k_tc_get_entry_index(struct otx2_flow_config *flow_cfg,
- 				    struct otx2_tc_flow *node)
- {
-@@ -507,90 +505,14 @@ int cn20k_tc_alloc_entry(struct otx2_nic *nic,
- 	return 0;
- }
- 
--static int cn20k_aura_aq_init(struct otx2_nic *pfvf, int aura_id,
--			      int pool_id, int numptrs)
--{
--	struct npa_cn20k_aq_enq_req *aq;
--	struct otx2_pool *pool;
--	u8 bpid_idx;
--	int err;
--
--	pool = &pfvf->qset.pool[pool_id];
--
--	/* Allocate memory for HW to update Aura count.
--	 * Alloc one cache line, so that it fits all FC_STYPE modes.
--	 */
--	if (!pool->fc_addr) {
--		err = qmem_alloc(pfvf->dev, &pool->fc_addr, 1, OTX2_ALIGN);
--		if (err)
--			return err;
--	}
--
--	/* Initialize this aura's context via AF */
--	aq = otx2_mbox_alloc_msg_npa_cn20k_aq_enq(&pfvf->mbox);
--	if (!aq) {
--		/* Shared mbox memory buffer is full, flush it and retry */
--		err = otx2_sync_mbox_msg(&pfvf->mbox);
--		if (err)
--			return err;
--		aq = otx2_mbox_alloc_msg_npa_cn20k_aq_enq(&pfvf->mbox);
--		if (!aq)
--			return -ENOMEM;
--	}
--
--	aq->aura_id = aura_id;
--
--	/* Will be filled by AF with correct pool context address */
--	aq->aura.pool_addr = pool_id;
--	aq->aura.pool_caching = 1;
--	aq->aura.shift = ilog2(numptrs) - 8;
--	aq->aura.count = numptrs;
--	aq->aura.limit = numptrs;
--	aq->aura.avg_level = 255;
--	aq->aura.ena = 1;
--	aq->aura.fc_ena = 1;
--	aq->aura.fc_addr = pool->fc_addr->iova;
--	aq->aura.fc_hyst_bits = 0; /* Store count on all updates */
--
--	/* Enable backpressure for RQ aura */
--	if (aura_id < pfvf->hw.rqpool_cnt && !is_otx2_lbkvf(pfvf->pdev)) {
--		aq->aura.bp_ena = 0;
--		/* If NIX1 LF is attached then specify NIX1_RX.
--		 *
--		 * Below NPA_AURA_S[BP_ENA] is set according to the
--		 * NPA_BPINTF_E enumeration given as:
--		 * 0x0 + a*0x1 where 'a' is 0 for NIX0_RX and 1 for NIX1_RX so
--		 * NIX0_RX is 0x0 + 0*0x1 = 0
--		 * NIX1_RX is 0x0 + 1*0x1 = 1
--		 * But in HRM it is given that
--		 * "NPA_AURA_S[BP_ENA](w1[33:32]) - Enable aura backpressure to
--		 * NIX-RX based on [BP] level. One bit per NIX-RX; index
--		 * enumerated by NPA_BPINTF_E."
--		 */
--		if (pfvf->nix_blkaddr == BLKADDR_NIX1)
--			aq->aura.bp_ena = 1;
--
--		bpid_idx = otx2_get_bpid_idx(pfvf, aura_id);
--		aq->aura.bpid = pfvf->bpid[bpid_idx];
--
--		/* Set backpressure level for RQ's Aura */
--		aq->aura.bp = RQ_BP_LVL_AURA;
--	}
--
--	/* Fill AQ info */
--	aq->ctype = NPA_AQ_CTYPE_AURA;
--	aq->op = NPA_AQ_INSTOP_INIT;
--
--	return 0;
--}
--
--static int cn20k_pool_aq_init(struct otx2_nic *pfvf, u16 pool_id,
-+static int cn20k_halo_aq_init(struct otx2_nic *pfvf, u16 pool_id,
- 			      int stack_pages, int numptrs, int buf_size,
- 			      int type)
- {
- 	struct page_pool_params pp_params = { 0 };
- 	struct npa_cn20k_aq_enq_req *aq;
- 	struct otx2_pool *pool;
-+	struct page_pool *pp;
- 	int err, sz;
- 
- 	pool = &pfvf->qset.pool[pool_id];
-@@ -600,38 +522,51 @@ static int cn20k_pool_aq_init(struct otx2_nic *pfvf, u16 pool_id,
- 	if (err)
- 		return err;
- 
-+	/* Allocate memory for HW to update Aura count.
-+	 * Alloc one cache line, so that it fits all FC_STYPE modes.
-+	 */
-+	if (!pool->fc_addr) {
-+		err = qmem_alloc(pfvf->dev, &pool->fc_addr, 1, OTX2_ALIGN);
-+		if (err)
-+			goto free_stack;
++static const char *npa_ctype_str(int ctype, bool upper)
++{
++	switch (ctype) {
++	case NPA_AQ_CTYPE_AURA:
++		return upper ? "AURA" : "aura";
++	case NPA_AQ_CTYPE_HALO:
++		return upper ? "HALO" : "halo";
++	case NPA_AQ_CTYPE_POOL:
++		return upper ? "POOL" : "pool";
++	default:
++		return upper ? "UNKNOWN" : "unknown";
 +	}
-+
- 	pool->rbsize = buf_size;
- 
--	/* Initialize this pool's context via AF */
-+	/* Initialize this Halo's context via AF */
- 	aq = otx2_mbox_alloc_msg_npa_cn20k_aq_enq(&pfvf->mbox);
- 	if (!aq) {
- 		/* Shared mbox memory buffer is full, flush it and retry */
- 		err = otx2_sync_mbox_msg(&pfvf->mbox);
--		if (err) {
--			qmem_free(pfvf->dev, pool->stack);
--			pool->stack = NULL;
--			return err;
--		}
-+		if (err)
-+			goto free_stack;
- 		aq = otx2_mbox_alloc_msg_npa_cn20k_aq_enq(&pfvf->mbox);
- 		if (!aq) {
--			qmem_free(pfvf->dev, pool->stack);
--			pool->stack = NULL;
--			return -ENOMEM;
-+			err = -ENOMEM;
-+			goto free_stack;
- 		}
- 	}
- 
- 	aq->aura_id = pool_id;
--	aq->pool.stack_base = pool->stack->iova;
--	aq->pool.stack_caching = 1;
--	aq->pool.ena = 1;
--	aq->pool.buf_size = buf_size / 128;
--	aq->pool.stack_max_pages = stack_pages;
--	aq->pool.shift = ilog2(numptrs) - 8;
--	aq->pool.ptr_start = 0;
--	aq->pool.ptr_end = ~0ULL;
-+
-+	aq->halo.stack_base = pool->stack->iova;
-+	aq->halo.stack_caching = 1;
-+	aq->halo.ena = 1;
-+	aq->halo.buf_size = buf_size / 128;
-+	aq->halo.stack_max_pages = stack_pages;
-+	aq->halo.shift = ilog2(numptrs) - 8;
-+	aq->halo.ptr_start = 0;
-+	aq->halo.ptr_end = ~0ULL;
-+
-+	aq->halo.avg_level = 255;
-+	aq->halo.fc_ena = 1;
-+	aq->halo.fc_addr = pool->fc_addr->iova;
-+	aq->halo.fc_hyst_bits = 0; /* Store count on all updates */
-+
-+	aq->halo.unified_ctx = 1;
- 
- 	/* Fill AQ info */
--	aq->ctype = NPA_AQ_CTYPE_POOL;
-+	aq->ctype = NPA_AQ_CTYPE_HALO;
- 	aq->op = NPA_AQ_INSTOP_INIT;
- 
- 	if (type != AURA_NIX_RQ) {
-@@ -647,12 +582,30 @@ static int cn20k_pool_aq_init(struct otx2_nic *pfvf, u16 pool_id,
- 	pp_params.dev = pfvf->dev;
- 	pp_params.dma_dir = DMA_FROM_DEVICE;
- 	pp_params.netdev = pfvf->netdev;
--	pool->page_pool = page_pool_create(&pp_params);
--	if (IS_ERR(pool->page_pool)) {
-+
-+	pp = page_pool_create(&pp_params);
-+	if (IS_ERR(pp)) {
- 		netdev_err(pfvf->netdev, "Creation of page pool failed\n");
--		return PTR_ERR(pool->page_pool);
-+		pool->page_pool = NULL;
-+		return PTR_ERR(pp);
- 	}
- 
-+	pool->page_pool = pp;
-+
-+	return 0;
-+
-+free_stack:
-+	qmem_free(pfvf->dev, pool->stack);
-+	pool->stack = NULL;
-+	return err;
 +}
 +
-+/* There is no separate aura context on CN20K, the Halo set up by
-+ * cn20k_halo_aq_init() is the unified aura and pool context.
-+ */
-+static int cn20k_aura_aq_init(struct otx2_nic *pfvf, int aura_id,
-+			      int pool_id, int numptrs)
++/* Dumps given NPA Halo's context */
++static void print_npa_halo_ctx(struct seq_file *m, struct npa_aq_enq_rsp *rsp)
 +{
- 	return 0;
- }
- 
-@@ -699,7 +652,7 @@ static struct dev_hw_ops cn20k_hw_ops = {
- 	.aura_freeptr = cn10k_aura_freeptr,
- 	.refill_pool_ptrs = cn10k_refill_pool_ptrs,
- 	.aura_aq_init = cn20k_aura_aq_init,
--	.pool_aq_init = cn20k_pool_aq_init,
-+	.pool_aq_init = cn20k_halo_aq_init,
- };
- 
- void cn20k_init(struct otx2_nic *pfvf)
-diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
-index 6bc42e7a3547..cf9a7b55e5d3 100644
---- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
-+++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
-@@ -909,6 +909,18 @@ int otx2_rq_init(struct otx2_nic *pfvf, u16 qidx, u16 lpb_aura)
- 	aq->rq.xqe_drop = RQ_DROP_LVL_CQ(pfvf->hw.rq_skid, qset->rqe_cnt);
- 	aq->rq.lpb_aura_pass = RQ_PASS_LVL_AURA;
- 	aq->rq.lpb_aura_drop = RQ_DROP_LVL_AURA;
-+	/* On CN20K the LPBs come from a Halo, which has a single level and
-+	 * no aura level: the aura level NIX reads for it is always 0, so the
-+	 * aura pass/drop check always fails and RED drops every packet.
-+	 * Disable the aura check (pass = drop = 0) and check the Halo's
-+	 * level as the pool level instead.
-+	 */
-+	if (is_cn20k(pfvf->pdev)) {
-+		aq->rq.lpb_pool_pass = RQ_PASS_LVL_AURA;
-+		aq->rq.lpb_pool_drop = RQ_DROP_LVL_AURA;
-+		aq->rq.lpb_aura_pass = 0;
-+		aq->rq.lpb_aura_drop = 0;
-+	}
- 
- 	/* Fill AQ info */
- 	aq->qidx = qidx;
-diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_dcbnl.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_dcbnl.c
-index e3d54009180d..8e683d0caeec 100644
---- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_dcbnl.c
-+++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_dcbnl.c
-@@ -366,6 +366,12 @@ void otx2_update_bpid_in_rqctx(struct otx2_nic *pfvf, int vlan_prio, int qidx,
- 
- 	otx2_sync_mbox_msg(&pfvf->mbox);
- 
-+	/* RQs use a unified Halo context on CN20K, there is no Aura context
-+	 * to update and the Aura layout must not be written to a Halo.
-+	 */
-+	if (is_cn20k(pfvf->pdev))
-+		goto out;
++	print_npa_cn20k_halo_ctx(m, (struct npa_cn20k_aq_enq_rsp *)rsp);
++}
 +
- 	npa_aq = otx2_mbox_alloc_msg_npa_aq_enq(&pfvf->mbox);
- 	if (!npa_aq) {
- 		err = -ENOMEM;
-diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c
-index e1c0ebc6d2ed..fe24c4e891eb 100644
---- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c
-+++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c
-@@ -1768,6 +1768,9 @@ int otx2_init_hw_resources(struct otx2_nic *pf)
- 	otx2_free_aura_ptr(pf, AURA_NIX_RQ);
- 	otx2_ctx_disable(mbox, NPA_AQ_CTYPE_POOL, true);
- 	otx2_ctx_disable(mbox, NPA_AQ_CTYPE_AURA, true);
-+	/* RQ/SQ pools use the unified Halo context on CN20K */
-+	if (is_cn20k(pf->pdev))
-+		otx2_ctx_disable(mbox, NPA_AQ_CTYPE_HALO, true);
- 	otx2_aura_pool_free(pf);
- err_free_nix_lf:
- 	mutex_lock(&mbox->lock);
-@@ -1858,6 +1861,9 @@ void otx2_free_hw_resources(struct otx2_nic *pf)
- 	/* Disable NPA Pool and Aura hw context */
- 	otx2_ctx_disable(mbox, NPA_AQ_CTYPE_POOL, true);
- 	otx2_ctx_disable(mbox, NPA_AQ_CTYPE_AURA, true);
-+	/* RQ/SQ pools use the unified Halo context on CN20K */
-+	if (is_cn20k(pf->pdev))
-+		otx2_ctx_disable(mbox, NPA_AQ_CTYPE_HALO, true);
- 	otx2_aura_pool_free(pf);
- 
- 	mutex_lock(&mbox->lock);
-diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_xsk.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_xsk.c
-index 0e8a6a6486c4..7bf7af167523 100644
---- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_xsk.c
-+++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_xsk.c
-@@ -36,6 +36,7 @@ int otx2_xsk_pool_alloc_buf(struct otx2_nic *pfvf, struct otx2_pool *pool,
- static int otx2_xsk_ctx_disable(struct otx2_nic *pfvf, u16 qidx, int aura_id)
+ /* Reads aura/pool's ctx from admin queue */
+ static int rvu_dbg_npa_ctx_display(struct seq_file *m, void *unused, int ctype)
  {
- 	struct nix_cn10k_aq_enq_req *cn10k_rq_aq;
-+	struct npa_cn20k_aq_enq_req *halo_aq;
- 	struct npa_aq_enq_req *aura_aq;
- 	struct npa_aq_enq_req *pool_aq;
- 	struct nix_aq_enq_req *rq_aq;
-@@ -60,6 +61,23 @@ static int otx2_xsk_ctx_disable(struct otx2_nic *pfvf, u16 qidx, int aura_id)
- 		rq_aq->op = NIX_AQ_INSTOP_WRITE;
+@@ -1185,6 +1208,12 @@ static int rvu_dbg_npa_ctx_display(struct seq_file *m, void *unused, int ctype)
+ 		all = rvu->rvu_dbg.npa_aura_ctx.all;
+ 		break;
+ 
++	case NPA_AQ_CTYPE_HALO:
++		npalf = rvu->rvu_dbg.npa_halo_ctx.lf;
++		id = rvu->rvu_dbg.npa_halo_ctx.id;
++		all = rvu->rvu_dbg.npa_halo_ctx.all;
++		break;
++
+ 	case NPA_AQ_CTYPE_POOL:
+ 		npalf = rvu->rvu_dbg.npa_pool_ctx.lf;
+ 		id = rvu->rvu_dbg.npa_pool_ctx.id;
+@@ -1204,6 +1233,9 @@ static int rvu_dbg_npa_ctx_display(struct seq_file *m, void *unused, int ctype)
+ 	} else if (ctype == NPA_AQ_CTYPE_POOL && !pfvf->pool_ctx) {
+ 		seq_puts(m, "Pool context is not initialized\n");
+ 		return -EINVAL;
++	} else if (ctype == NPA_AQ_CTYPE_HALO && !pfvf->aura_ctx) {
++		seq_puts(m, "Halo context is not initialized\n");
++		return -EINVAL;
  	}
  
-+	/* On CN20K the RQ's NPA context is a unified Halo, so disable it
-+	 * with a Halo WRITE instead of aura and pool requests.
-+	 */
-+	if (is_cn20k(pfvf->pdev)) {
-+		halo_aq = otx2_mbox_alloc_msg_npa_cn20k_aq_enq(&pfvf->mbox);
-+		if (!halo_aq)
-+			goto fail;
-+
-+		halo_aq->aura_id = aura_id;
-+		halo_aq->halo.ena = 0;
-+		halo_aq->halo_mask.ena = 1;
-+		halo_aq->ctype = NPA_AQ_CTYPE_HALO;
-+		halo_aq->op = NPA_AQ_INSTOP_WRITE;
-+
-+		return otx2_sync_mbox_msg(&pfvf->mbox);
-+	}
-+
- 	aura_aq = otx2_mbox_alloc_msg_npa_aq_enq(&pfvf->mbox);
- 	if (!aura_aq)
- 		goto fail;
-diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/qos_sq.c b/drivers/net/ethernet/marvell/octeontx2/nic/qos_sq.c
-index 683efce519af..c745ec4c2b5c 100644
---- a/drivers/net/ethernet/marvell/octeontx2/nic/qos_sq.c
-+++ b/drivers/net/ethernet/marvell/octeontx2/nic/qos_sq.c
-@@ -166,6 +166,7 @@ static void otx2_qos_sqb_flush(struct otx2_nic *pfvf, int qidx)
- static int otx2_qos_ctx_disable(struct otx2_nic *pfvf, u16 qidx, int aura_id)
- {
- 	struct nix_cn10k_aq_enq_req *cn10k_sq_aq;
-+	struct npa_cn20k_aq_enq_req *halo_aq;
- 	struct npa_aq_enq_req *aura_aq;
- 	struct npa_aq_enq_req *pool_aq;
- 	struct nix_aq_enq_req *sq_aq;
-@@ -190,6 +191,25 @@ static int otx2_qos_ctx_disable(struct otx2_nic *pfvf, u16 qidx, int aura_id)
- 		sq_aq->op = NIX_AQ_INSTOP_WRITE;
+ 	memset(&aq_req, 0, sizeof(struct npa_aq_enq_req));
+@@ -1213,6 +1245,9 @@ static int rvu_dbg_npa_ctx_display(struct seq_file *m, void *unused, int ctype)
+ 	if (ctype == NPA_AQ_CTYPE_AURA) {
+ 		max_id = pfvf->aura_ctx->qsize;
+ 		print_npa_ctx = print_npa_aura_ctx;
++	} else if (ctype == NPA_AQ_CTYPE_HALO) {
++		max_id = pfvf->aura_ctx->qsize;
++		print_npa_ctx = print_npa_halo_ctx;
+ 	} else {
+ 		max_id = pfvf->pool_ctx->qsize;
+ 		print_npa_ctx = print_npa_pool_ctx;
+@@ -1220,8 +1255,7 @@ static int rvu_dbg_npa_ctx_display(struct seq_file *m, void *unused, int ctype)
+ 
+ 	if (id < 0 || id >= max_id) {
+ 		seq_printf(m, "Invalid %s, valid range is 0-%d\n",
+-			   (ctype == NPA_AQ_CTYPE_AURA) ? "aura" : "pool",
+-			max_id - 1);
++			   npa_ctype_str(ctype, false), max_id - 1);
+ 		return -EINVAL;
  	}
  
-+	/* On CN20K the SQ's NPA context is a unified Halo, so disable it
-+	 * with a Halo WRITE instead of aura and pool requests.
-+	 */
-+	if (is_cn20k(pfvf->pdev)) {
-+		halo_aq = otx2_mbox_alloc_msg_npa_cn20k_aq_enq(&pfvf->mbox);
-+		if (!halo_aq) {
-+			otx2_mbox_reset(&pfvf->mbox.mbox, 0);
-+			return -ENOMEM;
+@@ -1234,12 +1268,15 @@ static int rvu_dbg_npa_ctx_display(struct seq_file *m, void *unused, int ctype)
+ 		aq_req.aura_id = aura;
+ 
+ 		/* Skip if queue is uninitialized */
++		if (ctype == NPA_AQ_CTYPE_HALO &&
++		    !test_bit(aura, pfvf->halo_bmap))
++			continue;
++
+ 		if (ctype == NPA_AQ_CTYPE_POOL && !test_bit(aura, pfvf->pool_bmap))
+ 			continue;
+ 
+ 		seq_printf(m, "======%s : %d=======\n",
+-			   (ctype == NPA_AQ_CTYPE_AURA) ? "AURA" : "POOL",
+-			aq_req.aura_id);
++			   npa_ctype_str(ctype, true), aq_req.aura_id);
+ 		rc = rvu_npa_aq_enq_inst(rvu, &aq_req, &rsp);
+ 		if (rc) {
+ 			seq_puts(m, "Failed to read context\n");
+@@ -1268,6 +1305,12 @@ static int write_npa_ctx(struct rvu *rvu, bool all,
+ 			return -EINVAL;
+ 		}
+ 		max_id = pfvf->aura_ctx->qsize;
++	} else if (ctype == NPA_AQ_CTYPE_HALO) {
++		if (!pfvf->aura_ctx) {
++			dev_warn(rvu->dev, "Halo context is not initialized\n");
++			return -EINVAL;
 +		}
++		max_id = pfvf->aura_ctx->qsize;
+ 	} else if (ctype == NPA_AQ_CTYPE_POOL) {
+ 		if (!pfvf->pool_ctx) {
+ 			dev_warn(rvu->dev, "Pool context is not initialized\n");
+@@ -1278,8 +1321,8 @@ static int write_npa_ctx(struct rvu *rvu, bool all,
+ 
+ 	if (id < 0 || id >= max_id) {
+ 		dev_warn(rvu->dev, "Invalid %s, valid range is 0-%d\n",
+-			 (ctype == NPA_AQ_CTYPE_AURA) ? "aura" : "pool",
+-			max_id - 1);
++			 npa_ctype_str(ctype, false),
++			 max_id - 1);
+ 		return -EINVAL;
+ 	}
+ 
+@@ -1290,6 +1333,12 @@ static int write_npa_ctx(struct rvu *rvu, bool all,
+ 		rvu->rvu_dbg.npa_aura_ctx.all = all;
+ 		break;
+ 
++	case NPA_AQ_CTYPE_HALO:
++		rvu->rvu_dbg.npa_halo_ctx.lf = npalf;
++		rvu->rvu_dbg.npa_halo_ctx.id = id;
++		rvu->rvu_dbg.npa_halo_ctx.all = all;
++		break;
 +
-+		halo_aq->aura_id = aura_id;
-+		halo_aq->halo.ena = 0;
-+		halo_aq->halo_mask.ena = 1;
-+		halo_aq->ctype = NPA_AQ_CTYPE_HALO;
-+		halo_aq->op = NPA_AQ_INSTOP_WRITE;
+ 	case NPA_AQ_CTYPE_POOL:
+ 		rvu->rvu_dbg.npa_pool_ctx.lf = npalf;
+ 		rvu->rvu_dbg.npa_pool_ctx.id = id;
+@@ -1343,12 +1392,12 @@ static ssize_t rvu_dbg_npa_ctx_write(struct file *filp,
+ 				     const char __user *buffer,
+ 				     size_t count, loff_t *ppos, int ctype)
+ {
+-	char *cmd_buf, *ctype_string = (ctype == NPA_AQ_CTYPE_AURA) ?
+-					"aura" : "pool";
++	const char *ctype_string = npa_ctype_str(ctype, false);
+ 	struct seq_file *seqfp = filp->private_data;
+ 	struct rvu *rvu = seqfp->private;
+ 	int npalf, id = 0, ret;
+ 	bool all = false;
++	char *cmd_buf;
+ 
+ 	if ((*ppos != 0) || !count)
+ 		return -EINVAL;
+@@ -1386,6 +1435,21 @@ static int rvu_dbg_npa_aura_ctx_display(struct seq_file *filp, void *unused)
+ 
+ RVU_DEBUG_SEQ_FOPS(npa_aura_ctx, npa_aura_ctx_display, npa_aura_ctx_write);
+ 
++static ssize_t rvu_dbg_npa_halo_ctx_write(struct file *filp,
++					  const char __user *buffer,
++					  size_t count, loff_t *ppos)
++{
++	return rvu_dbg_npa_ctx_write(filp, buffer, count, ppos,
++				     NPA_AQ_CTYPE_HALO);
++}
 +
-+		return otx2_sync_mbox_msg(&pfvf->mbox);
-+	}
++static int rvu_dbg_npa_halo_ctx_display(struct seq_file *filp, void *unused)
++{
++	return rvu_dbg_npa_ctx_display(filp, unused, NPA_AQ_CTYPE_HALO);
++}
 +
- 	aura_aq = otx2_mbox_alloc_msg_npa_aq_enq(&pfvf->mbox);
- 	if (!aura_aq) {
- 		otx2_mbox_reset(&pfvf->mbox.mbox, 0);
++RVU_DEBUG_SEQ_FOPS(npa_halo_ctx, npa_halo_ctx_display, npa_halo_ctx_write);
++
+ static ssize_t rvu_dbg_npa_pool_ctx_write(struct file *filp,
+ 					  const char __user *buffer,
+ 					  size_t count, loff_t *ppos)
+@@ -2773,6 +2837,9 @@ static void rvu_dbg_npa_init(struct rvu *rvu)
+ 			    &rvu_dbg_npa_qsize_fops);
+ 	debugfs_create_file("aura_ctx", 0600, rvu->rvu_dbg.npa, rvu,
+ 			    &rvu_dbg_npa_aura_ctx_fops);
++	if (is_cn20k(rvu->pdev))
++		debugfs_create_file("halo_ctx", 0600, rvu->rvu_dbg.npa, rvu,
++				    &rvu_dbg_npa_halo_ctx_fops);
+ 	debugfs_create_file("pool_ctx", 0600, rvu->rvu_dbg.npa, rvu,
+ 			    &rvu_dbg_npa_pool_ctx_fops);
+ 
 -- 
 2.43.0
 
