@@ -1,79 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798023228;
-	b=UdBZHG0eMmVRBMq9Gqzt1POUcqkhHsS5EexrR8fDXwyZe9XjihlG6Nkom2bfjcOwDPcM
-	 qybm0L7RTaNd8tD7O5xE7c5NshYKSuO94idf8pMnWS4Fsk35M/9J+UUGwQrlFpO0QOIgo
-	 urBoS+N3Tp2zupeONTLMl55Pk8MZxMPIY/KdezL3UltGM+Adhb1zaCYRgOfxsxHko2lD+
-	 LifN35qdo8mTLFubCb+ojhOo/v4gND25x03qqI53Qq9I48Xqb29/dKuMLcf0rOngQuiwq
-	 8LC2E2N6/6fbozPuQe5nnNzaD6crUur+GKGKBJU6c/wRNBcSrbGiV3cHNA/2B5gHrRw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798023228;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=C2x9rwAERy1zs2BYBmKCaFAIMfcDtkoFuwjDMP7u36Q=;
-	b=F0uuJXB9MnB5u7VvguNZdsamk/GoLG5If2oRU2NgExoArXeBHohnQ8TGyqllFPsCsFFF
-	 ZYeYdpemxH8tK9fjX5Uie8Tavpt9VeeFnAaKcjK2DsR7cx7QMtq5IHRNbE7ErYg4VFkUV
-	 Hp6L1dTrQySdUsk9MlyOgGVFgGxN6if8kfdW8SLuZFP1hZbAmuWw6qaIyTsFzFW6L7Xtc
-	 CsECXPS1QG6QNq3TGOWWH83RZ30m7Tq+K3V96QfhnSOuwLKOaYxIJYbhv/dMXdEL8z4TL
-	 CwL1cQGEk5X2lhfrWOaT6j5/Q4vYVk7PzJ7MXThjwJHFlQub+I+SthNsloxRLEoAbEQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="h93/51qk";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDCB1606A31A;
-	Wed, 23 Dec 2026 10:53:48 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h93/51qk
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798023228;
-	b=3PRxQtU88IYWVSf3gJ6SU2kReBaPMlyuSos5cTNIWfbcgmKn2Qsp2vDHa358zMf5qQSW
-	 6yd+xq8lvL5eVbPL+nye7/9LOX+bfrcM95I2MQyQkPAMAEQ5KcPzKMCoRLDrkpTyo3RfI
-	 kUYHLz43q3tK2UbCQ/SQXSIYErGsBS8O83+QwfoeSjhB6B2ZSKr4CaG8xgIYDMmf5MPIq
-	 lSs4+dWFWxnWrRK1Oj0xck1DVMmLj4QVouGN+VppnH3UcaX8602K9iWa9ozf4aHhpiyI1
-	 MzOuW3I9F6uF9oHqarkChvmS1kny7yNwNfR+0ewWHUeCxtb76LkE1KGup43qRsrKCSg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798023228;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=C2x9rwAERy1zs2BYBmKCaFAIMfcDtkoFuwjDMP7u36Q=;
-	b=r+TtGdlMXnDnVHB22Vo1h/AeO/6l7kAwAcmExH1VW+G6scvAefv88Prya538LzeU49J+
-	 OW6knrVK3dm+pgiORUIs8TM3xxcj/wXCpzMc2oE6b+0X0fPWJAclv1evIB7QeM2OhamC6
-	 tAzKX/nmheb2xoXz/dFjquZ8O0u65SJnO8Yb4QeUbHOyUs6Vh5DNMrKX9vhrukH0deSzI
-	 tSawwqQdN+OvXuDAY5krzRo+VJAyrUdMnFAGtlWsrizKELAbH/L1XBYRcDQjvNv2i1cgU
-	 kMqMuF6H2jq0l8ywckYD33Hcm5N4mzu7p+a8KK+31JTNqUSx2NNzzxdkQhsrNyXlCAA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.78.233
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798023255;
+	b=y5VMjcYkT3TJWcrc9t2LxOnZIToaAxEUA9HZgD4iiE0OIutCauD94eWNNW7JuScnrAjE
+	 PqvZ2qEDbm++Pj1ii45jTARf+FO6ip3gCt6OTu4PWuQd2JfY0St5+uPDzO576LRzXrLH0
+	 SCeKHfXJ0MgKPRwpRW+d5eHLRBPReUc0Bs5P2AFYDgn8N0KInpx1dCCHmix5UUve19Ijx
+	 h1R3qwCpQlWVWQOtT8h68eGEolgdwN9tcFpCsY5c3qkbaWzxGaxe2Q9AlpfbL13wgy+K5
+	 r5jpQLu8H9V6jOE3kMkU/Wli1ZCp2Xfr4w9E7eQ7eaPgjv3MlTBCV862KDacjhsLbWQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798023255;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=rN4w20NG5vC2n/zaD8/MajNBPbIVve6eHUENPVX3DnE=;
+	b=hqY2SMwV15b8oPIF+S3eS3crIbKhTT+cGr9SI5Qzkkb2BX7d/dewjhSmYrUuk3G0Wulg
+	 /v7oQdX00KSkvZ6YzA5Ap2aDWuHSpJHeM7moYMEwwRsHUcfEUrLqScMzYJeqGQqyCEil3
+	 Ond/YIRS7CkBb8/B0CNrxY7YmXCtKmNnRki7K8mUr3SEPbdrsbDIXp/je++kvaosTygYD
+	 cmRQnIvjblhhU9/u9E1EIb90+bfxbN10EUHNsBbPQEwwku8GdrFCDM+1fIBvZQ97SWB6p
+	 u/wGxCdjQqKXo7nx0JPJNsFcQ/sOeLWY4TKPkcB3q43eeP8y/a63vKhOD0oZcjhHR+w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=wunner.de;
+	spf=pass smtp.mailfrom=wunner.de;
+	arc=none smtp.remote-ip=83.223.78.233
+Received: from mailout2.hostsharing.net (mailout2.hostsharing.net [83.223.78.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EFF811F000DA;
-	Wed, 23 Dec 2026 10:53:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798023228;
-	bh=C2x9rwAERy1zs2BYBmKCaFAIMfcDtkoFuwjDMP7u36Q=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=h93/51qkfslGhVezymDXoJAayyPynzvOIURhbUt6AyKECc0Eajx17OifMr9qCwi5L
-	 X+LPUSlp50C24E06xO6ROMWjV2GPco0NkK3dZ/YZ1LfzATnw7T5rWFz8/Y5T42n3Ib
-	 oA/Swi9hsuc+NtGgi+LEF5nMhXbJvQa6v5pTQsQwcz6loFSknNJ00Gc2f1f1+ZmMzn
-	 WKs9r6j4V3CrVB0TGDlOktBc2v0QW4Mcjo/K3em36FcZWxA+i5b9QcAA/bXeCtyIS5
-	 FOcRYE41dehFiuLs5KrSwpa9Yj2pDFKlJ1veWFTtZfjKK8sxRx968rnb11071wa/rb
-	 W57RQZYenyQXg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7DE5E56F18;
-	Wed, 23 Dec 2026 10:53:47 +0000 (UTC)
-From: Alexandre Rapaille via B4 Relay <devnull+arapaille.atlr-engineering.com@kernel.org>
-Date: Wed, 23 Dec 2026 11:53:48 +0100
-Subject: [PATCH] rpmsg: qcom_smd: Don't add pollers to the channel wait
- queue
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 668D7606A31A;
+	Wed, 23 Dec 2026 10:54:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 668D7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
+Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
+	by mailout2.hostsharing.net (Postfix) with ESMTPS id 44BD910EE8;
+	Wed, 23 Dec 2026 11:54:06 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id 33A0F600B00C; Wed, 23 Dec 2026 11:54:06 +0100 (CET)
+Date: Wed, 23 Dec 2026 11:54:06 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: Mario Limonciello <mario.limonciello@amd.com>
+Cc: Mika Westerberg <westeri@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Andreas Noever <andreas.noever@gmail.com>,
+	Yehezkel Bernat <YehezkelShB@gmail.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, linux-usb@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
+	"S, Sanath" <Sanath.S@amd.com>,
+	"Natikar, Basavaraj" <Basavaraj.Natikar@amd.com>,
+	"Mario Limonciello (AMD)" <superm1@kernel.org>,
+	Freeman Z <SHD-ISAC@outlook.com>
+Subject: Re: [PATCH 3/3] x86/PCI: Disable native PME on AMD USB4 tunneled
+ Root Ports
+Message-ID: <ayuoTvkr_eaYyPqg@wunner.de>
+References: <20261222-amd-usb4-rp-no-msi-v1-0-2edac94e0a1d@amd.com>
+ <20261222-amd-usb4-rp-no-msi-v1-3-2edac94e0a1d@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,92 +68,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-smd-poll-uaf-v1-1-9355a2489940@atlr-engineering.com>
-X-B4-Tracking: v=1; b=H4sIADuoK2sC/y2NwQqDMBBEf0X23AUTqYX+Sulhk6x1i42SVRHEf
- 29ie3zDzJsdlJOwwr3aIfEqKmPMYC4V+J7ii1FCZrC1bY21Deon4DQOAy7Uoavp5pvWB3M1kCd
- T4k62U/d4/lgX92Y/F0dpOFJGlyj6vkQnRt5m/B8YOI4vLVZcFJUAAAA=
-X-Change-ID: 20261223-smd-poll-uaf-b0a7c36cd151
-To: Bjorn Andersson <andersson@kernel.org>, 
- Mathieu Poirier <mathieu.poirier@linaro.org>
-Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Stephan Gerhold <stephan@gerhold.net>, linux-remoteproc@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Alexandre Rapaille <arapaille@atlr-engineering.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798023227; l=2206;
- i=arapaille@atlr-engineering.com; s=20261118; h=from:subject:message-id;
- bh=viclZKw6ED13SqVbH5gXxL10A8fOxNO3hrVm6OAkKVM=;
- b=cFmJTptqsYzN0G/QTWh/Cs3F3oj2kNtj8AfknXxs/NhhrPLkuWpRIMvgkNLSIEpBjgw0HSeVH
- 7DFMS5Q4gU6Chq2nhh80gUTmLET2Q63jArt1HK3jO/FOG3eyT295Wj3
-X-Developer-Key: i=arapaille@atlr-engineering.com; a=ed25519;
- pk=xskH/sIiNU/aZCeGeBB1TK/AuiG3MXlX0m2wMlbMl08=
-X-Endpoint-Received: by B4 Relay for
- arapaille@atlr-engineering.com/20261118 with auth_id=1560
-X-Original-From: Alexandre Rapaille <arapaille@atlr-engineering.com>
-Reply-To: arapaille@atlr-engineering.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222-amd-usb4-rp-no-msi-v1-3-2edac94e0a1d@amd.com>
 
-From: Alexandre Rapaille <arapaille@atlr-engineering.com>
+On Tue, Dec 22, 2026 at 11:06:47AM -0600, Mario Limonciello wrote:
+> +	nhi = to_pci_dev(nhi_dev);
+> +	if (nhi->vendor != PCI_VENDOR_ID_AMD ||
+> +	    nhi->class != PCI_CLASS_SERIAL_USB_USB4)
+> +		return;
+> +
+> +	pdev->no_native_pme = 1;
+> +	pci_info(pdev, "Disabling native PME for AMD USB4 tunneled root port\n");
+> +}
+> +DECLARE_PCI_FIXUP_CLASS_FINAL(PCI_VENDOR_ID_AMD, PCI_ANY_ID,
+> +			      PCI_CLASS_BRIDGE_PCI, 8,
+> +			      quirk_amd_usb4_rp_no_native_pme);
 
-A file polling an SMD channel can stay open after the modem stops and
-the channel is freed. It is still on the channel's wait queue then, so
-removing it writes to freed memory.
+Instead of applying the quirk to any bridge, why not apply it to the NHI?
+Also, can this be #ifdef'ed to CONFIG_ACPI?
 
-On a Fairphone 2, keeping /dev/wwan0at0 in an epoll set during a modem
-crash triggers it every time:
+Thanks,
 
-  list_del corruption. prev->next should be c5122a9c, but was 6b6b6b6b.
-   remove_wait_queue+0x24/0x50
-   eventpoll_release_file+0x80/0xe4
-   __fput+0x2a0/0x2f0
-   sys_close+0x30/0x70
-
-That queue is only woken after a blocking sender asks for it, and
-poll() never does. Drop the poll_wait().
-
-Fixes: adaa11b02c34 ("rpmsg: qcom_smd: Implement endpoint "poll"")
-Cc: stable@vger.kernel.org
-Signed-off-by: Alexandre Rapaille <arapaille@atlr-engineering.com>
----
-Tested with epoll and poll() on next-20261221, plus my smem fix [1] and
-Loic's patch [2]. His patch uses the same queue but doesn't fix this.
-
-Another thread's blocking write could also wake a poller by accident.
-That no longer happens.
-
-virtio_rpmsg_poll() seems to have the same problem, but it needs its
-wakeup, so this fix won't work there. I have no hardware to test it.
-
-I used Claude to help find the bug and write this patch.
-
-[1] https://lore.kernel.org/r/20261218-smem-msgram-device-v1-1-7866eb6a692d@atlr-engineering.com
-[2] https://lore.kernel.org/r/20261222-wwan-fix-remove-abba-v1-1-b46ee0968956@oss.qualcomm.com
----
- drivers/rpmsg/qcom_smd.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/drivers/rpmsg/qcom_smd.c b/drivers/rpmsg/qcom_smd.c
-index 7dbe1c6efe41..a76102b7a6ed 100644
---- a/drivers/rpmsg/qcom_smd.c
-+++ b/drivers/rpmsg/qcom_smd.c
-@@ -997,8 +997,7 @@ static __poll_t qcom_smd_poll(struct rpmsg_endpoint *ept,
- 	struct qcom_smd_channel *channel = qsept->qsch;
- 	__poll_t mask = 0;
- 
--	poll_wait(filp, &channel->fblockread_event, wait);
--
-+	/* No poll_wait(): the polling file can outlive the channel */
- 	if (qcom_smd_get_tx_avail(channel) > 20)
- 		mask |= EPOLLOUT | EPOLLWRNORM;
- 
-
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261223-smd-poll-uaf-b0a7c36cd151
-
-Best regards,
---  
-Alexandre Rapaille <arapaille@atlr-engineering.com>
-
-
+Lukas
