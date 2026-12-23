@@ -1,101 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798022042;
-	b=szuIn1pqM4Jz5XXiO/Xim+IOKqobWMqiS469ov6aN2VqvPfL/zw0dBTzJIksfnZ8ihXh
-	 V9S38Ih47uHsenTVIQXok+/FSOkiywXUFhvCIxibTyC+nU0x5AX5zXZzoVcXG8ZoHrI/o
-	 NFbqlk3YR8eaisP84XNyB9LVGF09hiasDcNDkp7iY+D1LNyfWQdqIjEwJDethUoDeu8Ou
-	 uatt91TWDERf6YW4YvT4ZtmfqVzlw+neCCHDi5Ooi3pIZvQ9USUWQQQl58fi3llj4qryy
-	 xjzszkmFxsW9uXlBl2Z9EtL9jOmG0Ryc5dwLF8CrUYVr20ntNsOAkHAWisFVwlWpS8w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798022042;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=NteW27HrEeZRk/wtTgnJVlFNg7SRxJNdynPwzFWM9nA=;
-	b=yDVN6tMMXOHoggSyKv7y5Owhg+hA7YTBAIU8QA8KTka0QwurdONvvUYAilny4GaN20LP
-	 SN/toA1VdZRTFA4j2y0diIvJrYblfXmB5onMqqTw6ka65pCYjTz6MkUkxNTvcV/YONr8+
-	 +E3HAP7O0RDqHPgSKoFdnPD6JL1DZBGE4LgrdoKddGjyOC6xIRq5CoIrUd16tWenH3NwQ
-	 1ndnNVBUEcyON+ikQKOovX6yp5di2KY6gYSfwc6hPt5d7Jytumo7p+UCU0g9k6vEnvoOD
-	 Gkcf535s1MgBm7/5ApE5Vr2weqZ+/lDfgtvKsR4vTiUXEdzmh2GcguYfAK/Z3M2FoPw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GRpk8CGT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798022070;
+	b=O4s4i//vlzAybswUZ4EVZcYBPp/NHZQMAEqMqG2Y+8hWcouiV0Zz7Y4bZKFYMRnx3lmW
+	 FOcYX45T77ojUvW9Sjw2EzrFnjatytVzvcb5fWFKTL7NHMOUOoAfhlpBTG3GeGBlDH7FP
+	 VYJjIsC5nlcZAEULY8VsmV2P5nI+krNy6PaKxK3h7cMAu69RO76c7znvLGuM4qFyVsd31
+	 Yi8h1VwspO46PeAaY/RmUWuELllEmceSn1Eh5p5sHWHi/FZz1WspruQTDvmbviXOB2TTC
+	 nsCUGmmeq2/vovq79uSnWz93sGK21w/QUoMxNVQzEmlKqle0n/DCdh/yr8L9yTnsKZw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798022070;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=erUPD46ho4flBT7w4yFcele4eGqH0CwlRc9SZPsWtz0=;
+	b=HC8B2A60wOvuSiq7yNgVIuIYJyvSYRh4Agks5rzJoGuyZswjYVrAFk5J9ODsNt45+LWJ
+	 ZWDE0YzgTNO6pGRipGLJju4W+t/lrC6QygVIhjFW+D06ZCerwuXWAMVBv4MO4wbyVytIa
+	 63GqVQ51dC41en1Ymw/3zTFBBS4X13th4JlLehAxI45fi5DRcgFvlQT7JGmTotENoWoXp
+	 GYYPAaSfH7WDm3oIZ67j6gX9GsZ9oyVy6KE+yTHEqdNRR4BUZvjnheiRs5/KKJ1kryFIF
+	 zh3trCyyKejwRSLGLpe2sm9Skg5FPGhMabnsflyvsC5BvfIHBjBfeFYgsD78CJNfTmw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BgnfYQU6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F7C1606A31A
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 10:34:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F7C1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34391606A31A;
+	Wed, 23 Dec 2026 10:34:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GRpk8CGT
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b546061d58so3714441c88.1
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 02:34:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798022041; cv=none;
-        d=google.com; s=arc-20260327;
-        b=SqWuR85g0HPbSz7sO693GgIyvaDYdzCyuoGhr4IhPJtUaZJ+NmI/0zPwrGGgoHvgz2
-         oc2woOHZ4j8Lqh7Tqx2HyM3ce7hDR3AUCGRlyjPGynv7OWa0/rkWU0vBGepUrhJVmURq
-         x3ofmmYHw0SUDDDLyCpSWXwnVFul4Gu35gRTT3O2/0UKopOAM3JosLcyDUlQqxUYcssZ
-         FIaP6Czsh56fYA4CcaEFirjIKXiUuRQU7GDTqH5EAbN4PfnOXwIuF8Z2FjFXyXI5/vnk
-         rhKoeqPhrWNtsUOuiysAPkM1j1gAquPRMO0vyKs+s+AEqKrGWgThlDDRykoDIQ/EFvRU
-         raRQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
-        bh=NteW27HrEeZRk/wtTgnJVlFNg7SRxJNdynPwzFWM9nA=;
-        fh=+1BjRsPgMwUH27zS4Qr7YIsytFkzkp9pBCiy9JkxgUw=;
-        b=Ekp4QBuC/O5mEEsDg0JjvNfsz2v5+UDPha0PuJerYgEihUnlndvkeNb9q4kmQYjR7B
-         iMu/dyikvVJF0DjxrPQlB03Mv5kJw+kee/O+P381oQhc4H155qdZhFX/pLe7kmUgL65E
-         FF+26mPOfwGMiqlfliicKYm6rD9RH3ud4P7SUNQ1TvIcceMoiHcSRsiwKw6mgNw41API
-         qDrAWh0C2tjhKDVzTBHdV9mLxODFla3cXjrvJAH9UTyE7VgAQ2KezFsd7QHi9qXwRMFC
-         lU74isvb05ygzCU54Yc/ccpFyaJv+eGA0gLfhb6tWihSkoLdqvKsi6niMFFAvlQ/7KFO
-         swdg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798022041; x=1798626841; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NteW27HrEeZRk/wtTgnJVlFNg7SRxJNdynPwzFWM9nA=;
-        b=GRpk8CGT7ITqghcMW7xgjRy6pU2FhxLCX1XMBnv1XpaFvjs/PvKrgLx21a+AXroUpp
-         zMV3tJ+/n4HdJnls4PaClrFrX1f8pfO1Vyui/zwH0ngw7mQGnJqc0nT2TF9DfZapKcA/
-         hU1z5lGRdw1sbmjdYQJQRNAbzM6D47TrayKdxKvu8VXrUXovFRC/+O//epXRoxd8dIsw
-         QEw1Pe6Le5ejNHw9JQX66CZJsEFrpU7Wvt+rRu0XcDEtxsL/3poa658+ju5/llzX38wr
-         iNxf+cvix88zmwhgdoQvejxUx5C4nkWfHiNHczjuDreKQTIcdXjihiIjjrA/Wq8WjfhW
-         LjNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798022041; x=1798626841;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=NteW27HrEeZRk/wtTgnJVlFNg7SRxJNdynPwzFWM9nA=;
-        b=UdZTpJW8tr8nScmYy1svE4ubPpgyT7f7n8lPiQB8rGpf0+6Az5JWZtRQTefPIUlvHG
-         ha2cr2nmC3XswjNBUTkftZ6GYdO9fk0qiLQhMpR8ZVWrcBwRfEQ9BH3Q5QHGdl1R9F5a
-         vxA0Xd07zLEM5vK28g1uldAucwe4iIIjV91OygBoZCLFR0budxipYsDrFSS4ZawANX5F
-         hHoPfAQPadFy+SUAzkr0Bmt5yVdYifRJAQtkpcrul/REu0OqOTtQ49KLB2alwcSmpF5u
-         TbBBdpp7KpwRxN8qXkLTS1TOEP6Kx+WoRWd44CwL7g6HON68wI/cJmBS9C20pYmQ4uHS
-         59ew==
-X-Forwarded-Encrypted: i=1; AL+hErH6lwesz4D/MkKkGIJjIx50qtF2C6DuDHDLt5BBofj14iGaGgcmbzvrfFeokaxNagQZpy7Z9b+Exc85iSA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE4MaWnoGq1yokXJehh+6lQaNqi5UoFV5g00VhA8CxqNh5+q3o+
-	fnGNuvfV9yGPLhkGy5DNufTRD7ch8FdplT6+HyRICo3DHCcrf5iKXhdOrDsA0Y0vkqe7f3XSIE4
-	ga/7obb97GyyZByJHwc+EEVcrAI5MPFNJB0/qGCs=
-X-Gm-Gg: AZFdTZeHxVF0NPLye2VGdxCQVhWihirEwicgpoDBQ7MQhBoqUKQFiQ+WRagD1Zc/BSi
-	91YO88GsjTBTf8Cxg0y5MnC/sBgv3RW3w0k0N5FD7x47wr2rNC3IrKaRQVoA2J0UGyAHsa3T6I7
-	LBcmgN968Oo1SOCsSWOgNSDIR7mQ08RS31ky+vS8bOTWYG3f6ZbZ5oq0/20vp80ydz5CQmx1Vzu
-	Xr9tiube1rYBvDhaxUFbmktKbWZ3iMTxJxufDb2D+SHvoSSifwV0SaW7s28JETscSMA8qbUQo7B
-	yNhyQQWrNxr3jOR+8YWljtVy8qTdPXVkLZN82vsUpWNY3p0yDPq66TSy/SpGV1sEc7mzuyGoC/k
-	r2fWDp1VjxGRcBKQNXECshf99LV+HzyreQOl5H4KVRrYV0MPxssWdsUwXj90/56BafPO4kb3zh0
-	BJSlmO2Bh5GCBW694wvHwA++aKng==
-X-Received: by 2002:a05:701a:cc81:20b0:1b6:1ed4:a11 with SMTP id
- a92af1059eb24-1c9b94db820mr4544483c88.28.1798022041110; Wed, 23 Dec 2026
- 02:34:01 -0800 (PST)
-Received: from 407408718192 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 23 Dec 2026 04:34:00 -0600
-From: Hanyang Zhou <justiceupholdyqm@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BgnfYQU6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60ECA1F000DA;
+	Wed, 23 Dec 2026 10:34:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798022070;
+	bh=erUPD46ho4flBT7w4yFcele4eGqH0CwlRc9SZPsWtz0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BgnfYQU6abYnvS1IkcJnmFEJmIDdeMDhyqhgOBjgS4KmtIU48nMSgIfhTJjqkr2+C
+	 RjVj1AO6Oy4h9GTdSyn34IoCluROoKQjPhZsSQifijnX88+8nWCCJjen713SRDN1E1
+	 Nrj0gxEJS6tvZkrAdqV4AQp6PL1zi3KyfLrGwUBVXSP3tI3CscX3RR4UQ4VvkCXIzW
+	 eCaHsDmp0WPB4px+2/mlRtZP1Ugc34WM41tLzZB9Sw6TxmfHLb2KQEvqPGD//Ea278
+	 9gF0vXPhxkMaiUE5+PPq+DwFCQHRXpn2QZbPprFZfJsIH6TRyFblw59LweK70mF6Wc
+	 A9FTiTWgNd8RA==
+Date: Wed, 23 Dec 2026 16:04:17 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Michal Wilczynski <m.wilczynski@samsung.com>
+Cc: Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Heiko Stuebner <heiko@sntech.de>, Emil Renner Berthing <kernel@esmil.dk>, 
+	Hal Feng <hal.feng@starfivetech.com>, Dominique Belhachemi <db@domibel.de>, 
+	Andy Yan <andyshrk@163.com>, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-rockchip@lists.infradead.org, linux-riscv@lists.infradead.org, 
+	Marek Szyprowski <m.szyprowski@samsung.com>, Icenowy Zheng <zhengxingda@iscas.ac.cn>, 
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>, Joshua Peisach <jpeisach@ubuntu.com>, 
+	Byron Stanoszek <gandalf@winds.org>, OOHehir <oo.hehir@gmail.com>
+Subject: Re: [PATCH v8 2/5] phy: Add common Innosilicon HDMI PHY helpers
+Message-ID: <ayujdMowd3Knmtrf@debian>
+References: <20261124-jh7110-inno-hdmi-phy-v8-0-5e3008122cba@samsung.com>
+ <CGME20261124095556eucas1p13d3736e03b086733d417c7f4eafc6953@eucas1p1.samsung.com>
+ <20261124-jh7110-inno-hdmi-phy-v8-2-5e3008122cba@samsung.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,111 +68,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:34:00 -0600
-X-Gm-Features: Aa3M54plsVQd93UBdPCEcRrAQdATgtrwFAzmzADvdB-fZMTeWpHYM9j3IoJLySI
-Message-ID: <CA+TLk-7m307apoFun8-3W6y0zs=wkstf5fSDLymD_JR6rm7pjQ@mail.gmail.com>
-Subject: [PATCH net v4] cxgb4: fix unbounded ETHTOOL_GRXCLSRLALL walk and NULL deref
-To: netdev@vger.kernel.org
-Cc: Potnuri Bharat Teja <bharat@chelsio.com>, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261124-jh7110-inno-hdmi-phy-v8-2-5e3008122cba@samsung.com>
 
-cxgb4: fix unbounded ETHTOOL_GRXCLSRLALL walk and NULL deref
+On Tue, Nov 24, 2026 at 10:53:59AM +0100, Michal Wilczynski wrote:
+> The Innosilicon HDMI PHY IP is used by several SoCs. They differ in
+> where the PHY register block sits in the register space and in which
+> pixel clocks they support, but the pre-PLL programming sequence and the
+> layout of its registers are the same.
+> 
+> Add a small library holding that shared part: the pre-PLL configuration
+> table format, a lookup, clk_ops determine_rate and recalc_rate helpers,
+> and the pre-PLL register programming. Callers pass a regmap, a register
+> offset for the PHY block, and their own pixel clock table and its
+> size.
+> 
+> No driver uses it yet; the users are converted separately.
+> 
+> Reviewed-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+> Reviewed-by: Joshua Peisach <jpeisach@ubuntu.com>
+> Reviewed-by: Heiko Stuebner <heiko@sntech.de>
+> Tested-by: Byron Stanoszek <gandalf@winds.org>
+> Tested-by: OOHehir <oo.hehir@gmail.com>
+> Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
 
-get_rxnfc() implements ETHTOOL_GRXCLSRLALL by collecting filter
-locations until the caller's array is full.  rule_cnt is the array
-capacity on entry, not the number of filters installed on the port.
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-The old loop incremented index unconditionally and ignored every error
-from cxgb4_ntuple_get_filter().  Past the end of the filter table the
-helper returns -ERANGE, count never grows, and the loop keeps running
-with RTNL held.  The command is available to unprivileged users, so a
-caller that passes a rule_cnt larger than the port's filter count can
-stall the kernel on a cxgb4 port.
+- Mani
 
-adap->ethtool_filters is also dereferenced without a check.  It stays
-NULL when init_one() takes the fw_attach_fail path, when tid_init()
-fails, or when cxgb4_init_ethtool_filters() fails, while the port
-netdevs remain registered.  A plain "ethtool -n ethX" from an
-unprivileged user then oopses on ETHTOOL_GRXCLSRLCNT or
-ETHTOOL_GRXCLSRLALL.
-
-Walk the filter table once, bounded by nentries.  Skip empty slots
-(-ENOENT) and propagate any other error.  Return -EAGAIN up front while
-CXGB4_FULL_INIT_DONE is clear, as the set and delete paths already do,
-so a device that is going down does not report an empty list as
-complete.  Return -EMSGSIZE when the caller's buffer is too small, so a
-truncated list is not reported as complete either.  Do not dereference
-a filter table that failed to initialize.
-
-Fixes: 27ee29936443 ("cxgb4: add support to fetch ethtool n-tuple filters")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hanyang Zhou <justiceupholdyqm@gmail.com>
-
----
-v4:
- - resend; no code change.  v3 could not be parsed because one
-   changelog line started with the word "diff", which a patch splitter
-   took for the beginning of the patch
-
-v3:
- - return -EAGAIN up front while CXGB4_FULL_INIT_DONE is clear, so a
-   device that is going down cannot report an empty list as complete
- - describe the unprivileged NULL pointer dereference in the message
- - correct the testing note; the subject now covers both fixes
-
-v2:
- - propagate errors other than -ENOENT instead of ignoring them
- - return -EMSGSIZE when the caller's buffer is too small
- - align From and Signed-off-by on the sending identity
-
-Correction to the v1 note: the hunk context only exists after
-8d90593fd539 (ETHTOOL_GRXFH moved to cxgb4_get_rxfh_fields()) and
-ceec168d03db (ETHTOOL_GRXRINGS moved to get_rx_ring_count()), so the
-change does not apply to v5.15; stable backports will need a rebased
-version.  v3 was checked with patch --dry-run against the
-cxgb4_ethtool.c from net at 3caa9b7e43fc (2026-12-14), and was not
-built here.  No cxgb4 hardware is available, so the hang and the oops
-are verified by code inspection only.
-
- drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-index c72c0bcd45c80..320f791292534 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-+++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-@@ -1801,19 +1801,31 @@
-
- 	switch (info->cmd) {
- 	case ETHTOOL_GRXCLSRLCNT:
-+		if (!adap->ethtool_filters)
-+			return -EOPNOTSUPP;
- 		info->rule_cnt =
- 		       adap->ethtool_filters->port[pi->port_id].in_use;
- 		return 0;
- 	case ETHTOOL_GRXCLSRULE:
- 		return cxgb4_ntuple_get_filter(dev, info, info->fs.location);
- 	case ETHTOOL_GRXCLSRLALL:
-+		if (!(adap->flags & CXGB4_FULL_INIT_DONE))
-+			return -EAGAIN;
-+		if (!adap->ethtool_filters)
-+			return -EOPNOTSUPP;
- 		info->data = adap->ethtool_filters->nentries;
--		while (count < info->rule_cnt) {
-+		if (adap->ethtool_filters->port[pi->port_id].in_use >
-+		    info->rule_cnt)
-+			return -EMSGSIZE;
-+		for (index = 0; index < adap->ethtool_filters->nentries &&
-+		     count < info->rule_cnt; index++) {
- 			ret = cxgb4_ntuple_get_filter(dev, info, index);
- 			if (!ret)
- 				rules[count++] = index;
--			index++;
-+			else if (ret != -ENOENT)
-+				return ret;
- 		}
-+		info->rule_cnt = count;
- 		return 0;
- 	}
+-- 
+மணிவண்ணன் சதாசிவம்
