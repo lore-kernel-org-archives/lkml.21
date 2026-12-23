@@ -1,54 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.202
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798051906;
-	b=kdYghUzm6k3/n20beMuI5DI+ykLNELSIzD/vtjpBPftNDBwIoDRA6rhSHx5jaeRFaVTW
-	 WY966K+g/Ym1KnyfoT8CWx1oqfRdabDVBKPXGvDIdLMEoyMWvdw4ReaA6ZkMpo59rMxIu
-	 dAh573sRce6eVfRNKWbECKOihQq4IyCUOXorVNHwgquHtQUYHtBqPs6BIp4AlNn8tbjrM
-	 wse52D8suhgyrsaJwhUOYbpjR9f4nwblDL+6/1Vx+WAu7KSObTGo8fPBPijvw+kWzResi
-	 pSEXjgdjx1WleSjobZduR3Da2NaMVRKPeXAXdPaTqegpUFcYncJK9EaRU2sg7F1dtNA==
+	t=1798052169;
+	b=lRBrSs84e+WmqkCk1FjYTN7cjbKen2AaEJTrBL+I3yw47C2FOIUNMRxlfz5J/NjN1RS5
+	 WyiZr2w6Kj/zDwNy/7XvWQFcr3bo9hvGxGcp10bY3SvKKmstR70vmrgscZlDVV+9eMGQH
+	 zRz6bSQt9/b42kcS/l3kLZonRMUSZQb9+spQcxs2GCQBei7YCM1+FytwrLbsK8imbohxY
+	 mLsQ4lLNVKuXhdqttick6BziaXxeT9SE2NZpjD7IeIIQqYqMPHMdn0OxCfC3LjkMto3ET
+	 9h8WPoKCgoaD8Df5QBTJAbpfDWxwzXOUtDGNlAmUgXBpdubLM0ZYPbC/8MsgjLq7VoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798051906;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=jraOOdmAiOsQpy1Fxwa473WemrT9KoDo2w2MkYfGDNk=;
-	b=DN+MGTvoP+0hZmc9YrQeq5xi4lnr9YcxFfv0k8gR4yn2QpgueomrTVMI32ReiYygWYcd
-	 BnLcXt+yPu+CPfLapCHd7L51hZb408CSK9jnbCpGju/jwDkC+FcYDETagxlQza8WWqAnf
-	 2k4QCIEbUlsoIs6cRCFTmzwnyYfhGBhfNZ2cZVvuuXre31LQUpaFStAnHtG1enq3plZQJ
-	 BGKDq5cDXjDzyw3vuJpA/NZzbr5uQ9GIY1ww57G5CYbYHXo+RAbRYQgoYTxnrGtj/Gv8e
-	 +/f8Kbhw5hKTAtukF3hmBd0NLaQIU58R+U759SHcomFhBDLV2+sCbimPyvHEwj6sV7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798052169;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=ARcxaHJCgz78Q/asJ4CNryd/F+aNc79rgd3wR2Z8Jzs=;
+	b=UVmKKMWzUOTXYlj2oZSyJ6KWCki/3FAMBnxMBuO+gP6O5ADf++R6vlU7w5j1ENC1u3TV
+	 lyiTSJ+yGOAcJENdRUy1J1OYlYK5w25/dpTiPq/UUsQRkHXvM0zDvcR0Yr18nJCmqEeoc
+	 BjICTIAtWFXVeLcKbGNyAg+yU9NNkHdPgPxjOHmMTORzTplsEK3939syWuZCzqyzGvE7z
+	 H/i1JhvdgH4F/Nil9MwVx0NCBTBAVuja3Zp9GH+1PHZaa9T41gzMRTHxSkR/kjZNzWq1Z
+	 RTjgqjIHSqA7qaF/ZiOc1Zz5zzBsoTS3L8GXbrhA9FLHumpwiTyCmRRum2098GAcAiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.202
-Received: from mail-oi2-f10.google.com (mail-oi2-f10.google.com [74.125.231.202])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=RbheRDy1;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A450606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 18:51:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A450606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f10.google.com with SMTP id 5614622812f47-5803be34d75so757045b6e.0
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 10:51:46 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798051905; x=1798656705;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9066606A31A
+	for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 18:56:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9066606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=RbheRDy1
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bdd71a0288so8184645e9.1
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 10:56:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1798052167; x=1798656967; darn=vger.kernel.org;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=jraOOdmAiOsQpy1Fxwa473WemrT9KoDo2w2MkYfGDNk=;
-        b=rGqxZeW8aE7h7iXgR653IxfSOC1mSSjwh+GQ7sRIJ0W6iFw1cQ3ypWdwhKe2IrWY6N
-         hduT+siiatvqnxsenIqQvrA2xcllow8+OTtubCMKOFLaqBlULMlR+7Z1X16gvrNoz8sV
-         c6nYqMJOPz4aj2LXaP36npkc9zH/Fnb6ahhkCnL0ZPFSOS2nnR8vUMdR5rpR5BYjxT7X
-         zlGmpDQLmcJV4ZM4rfDTTEsV5cH+D+gN2d20l5cTNQraDss9XpBmTlccoxliDpR6I1Wg
-         bALMuUUEecJnVMRmzzs/iUL9e5pfwWElImuHcu5XPa7IfbWKI0cpT9xn2V295QigSAFx
-         LH1Q==
-X-Forwarded-Encrypted: i=1; AL+hErGjvFcX8BxXmWOoMT5nYpChPoOd7LmMOcGVFwQiUoacKaAC0xBMqtGI+RBxjYGZUGiTx4pN4O9MWEY3eFg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE3PdeUFISjzX/by9NDuer/Q3Frx/NHvjuQFLl2OL5p5UTclFUK
-	F1AnR8s2bixPfg+FA7XjUECDmwAcZNUMUMRj01Bfrh/OYiY8cPurNr7b/v/MKk7RmzJnnBGg7aK
-	KYkN0t2VGHz5JTRDkCWnD8QgrdTO0ceyJSCYLhrrVmPTl4XZIbnZZ/aEhSxE=
+        bh=ARcxaHJCgz78Q/asJ4CNryd/F+aNc79rgd3wR2Z8Jzs=;
+        b=RbheRDy1ND7y9wGTeqUDlGZWSOm/IH+NWjhG3Sk8mbZLQZsFUjzbyNGTThqwbCFPKP
+         PzWTXrc75y7S9ClLXUI4VJnmZDEsHNGbfyG/Y8teocZV+Ah+/nko6/HoUqB/yMBe6wr3
+         ynkSix+OWHzsm20gxZfiADENMhvNffCBnj7IjqcyoZB/tCsVPSyRj9DCmO+gbrTScd9q
+         CGR6M57LTUE7RvIjzbd/Kpt9EBJzPEAauWCOYXYhzkDOU0dTp7a3u0SRjpHxAngYmgq5
+         jmRygfCDplrFlha7XRH0rRSRAs5Cz8bcTMhgeSwfRJBQCyujWvDVnIucbmBFNOBXgXok
+         KFsA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798052167; x=1798656967;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ARcxaHJCgz78Q/asJ4CNryd/F+aNc79rgd3wR2Z8Jzs=;
+        b=tonxtG8IYYQaBncSx0obfez6HfQ+7veQzNrqepWQ2M148gHB4+SeW6d9zlVZ6Czp6Y
+         USadAdbmVqhWRiqDeZviNm9I7ulBsq21qRgje/7AqUMoL589qyaqNqozZ1K1gTCYF/r8
+         l0U90ahmTxAnZb3ifAo80awW2d5KI6heWIpkcauvvv8MaudSxRoHbl2ogMeF/1aBJd5M
+         wZOzMDtDhsFpvQgn9U3l5xT93F3RqZaLEZXR4iiIWsQ/zB3frenZ3QX3B2y7SrV520+B
+         tRo3uoCNPnORZiC/FuQK+Eh/lqK3Gq1s5NKZimYf7Y25GAQGBILoCuznjHWDaouT/syJ
+         7eTA==
+X-Gm-Message-State: AB4q+uEzDuq1rQ0CUuUas/cl2zM+EopPZ6sjb0wQNFyCil70ixdOqOdc
+	Vtpdk0czBqMJptrvkBOvXPze6exg+o0I24eoj3Dnwkbxw2yP99R0cmmxH35ywYL+5IQ=
+X-Gm-Gg: AZFdTZfdL4GTrM9dyVtqzRF4+5NqhWAqEWwkV83m67FhwX0/nPj+GqJOfmk5YwssXsF
+	dNxp+w2ZqMEv0k8GqdheEh6cC4fZYe0VdC8Rpav8XcSamIydO50AVWGpoiVPfXy16Qq7/+vcQdo
+	0neMKuDKTsHqL7uTbtw5XU7cWfAsVyszLXy8MjjMnjMYAxiLbM43MiUjGUvTf2xWmsXrAWCgZmR
+	AsDPTUjKKBhbybvdAyduuxu5P/yLOsbG0LQI/CHMV2M302djNM3It/QkjvxLEBRbZ92eBDEKmAF
+	DGPMqsy9imPUC5GOpFPGgkOaUoiLthNDp5z1kgKjEA6gKZ+qYjXWplkC0aH1gKnOCJ+77qB9gAR
+	Kyg03HeQvJ6rbkH68OJPiMBdLvkbU0OKuUeTL913o0ACbPGwf7aJGRdwA2Xy75SSoBdr7mO8Ag1
+	Lb9HBDGCpwzsahXoCDlqKhtECtRigO+IGXW7LfiG/KH6JRtRYLxIs1gtY5vSdiCZTael1CmLmZJ
+	zRHgYwuPjMhezY0nlQc3foIj4ry4TXAuD97FqaS5zp1Jy09dpyFLSNrdKCYRg8k83sPiMa5V7aq
+	rKj9E4ojK4ySJtj0cauZMeYhKcBliE+pMpi4mgU2in+f3qIVleJ7
+X-Received: by 2002:a05:600c:42d1:b0:4bd:b781:bde9 with SMTP id 5b1f17b1804b1-4bdccf5d10dmr102915835e9.13.1798052167050;
+        Wed, 23 Dec 2026 10:56:07 -0800 (PST)
+Received: from pathway.suse.cz ([176.114.240.130])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef02241455sm32505499f8f.23.2026.12.23.10.56.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 10:56:06 -0800 (PST)
+Date: Wed, 23 Dec 2026 19:56:04 +0100
+From: Petr Mladek <pmladek@suse.com>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: linux-kernel@vger.kernel.org, live-patching@vger.kernel.org
+Subject: [GIT PULL] livepatching for 7.5
+Message-ID: <aywZRK0jHPZsvavu@pathway.suse.cz>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,232 +91,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1308:b0:55c:856:8216 with SMTP id
- 5614622812f47-5899ddc4a3fmr5325713b6e.37.1798051905464; Wed, 23 Dec 2026
- 10:51:45 -0800 (PST)
-Date: Wed, 23 Dec 2026 10:51:45 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2c1841.17e21be8.380889.0505.GAE@google.com>
-Subject: [syzbot] [fs?] possible deadlock in configfs_rmdir (2)
-From: syzbot <syzbot+ab423ab5d38db503f961@syzkaller.appspotmail.com>
-To: a.hindborg@kernel.org, andrzej.p@samsung.com, bigeasy@linutronix.de, 
-	leitao@debian.org, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, nab@linux-iscsi.org, 
-	syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Hello,
+Hi Linus,
 
-syzbot found the following issue on:
+please pull the latest livepatching changes from
 
-HEAD commit:    c912c0c963de Merge tag 'for-linus' of git://git.kernel.org..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=1613366b580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=bea75b31ac37a3ca
-dashboard link: https://syzkaller.appspot.com/bug?extid=ab423ab5d38db503f961
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+  git://git.kernel.org/pub/scm/linux/kernel/git/livepatching/livepatching.git tags/livepatching-for-7.5
 
-Unfortunately, I don't have any reproducer for this issue yet.
+================================================================
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/76136ab1ffaa/disk-c912c0c9.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/958ee29b263a/vmlinux-c912c0c9.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/28da50f27f0f/bzImage-c912c0c9.xz
+- Replace the wild non-replace mode with a scoped atomic replace one.
+  It allows to install more non-conflicting livepatches in parallel
+  and update them separately using the atomic replace.
 
-The issue was bisected by AI to:
+  Two livepatches are conflicting when they either livepatch the same
+  function, or change the same system state or use the same shadow
+  variable ID. It is just the best effort and a co-ordination between
+  the livepatch authors is important.
 
-commit 4bb8548df632187d5db50878e71804af5f7c51ad
-Author: Andrzej Pietrasiewicz <andrzej.p@samsung.com>
-Date:   Fri Dec 11 15:06:26 2015 +0000
+  The use of a single scope, aka an accumulative livepatch, is still
+  the preferred and the most safe solution. Though, some users clearly
+  want to use separate livepatches, for example, for tuning particular
+  drivers or subsystems which are not affected by other livepatches.
 
-    usb: gadget: f_tcm: add configfs support
+  The feature removes the `replace` field in `struct klp_patch` and
+  `stack_order` sysfs attribute. Instead, it adds `provides` and
+  `obsoletes` fields into `struct klp_patch`, see
+  Documentation/livepatch/cumulative-patches.rst for more details.
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=266dbe13-2878-4236-85aa-34e21638a59a
+  The feature has been discussed and approved during the Livepatching
+  MC at Linux Plumbers 2026, see the summary at
+  https://lore.kernel.org/r/asdwx-BENZy6dajG@pathway.suse.cz
 
-AI-generated root cause summary:
-This is a lockdep false positive caused by lock-class aliasing in configfs
-between the root directory inode and non-default child group directory inodes.
-Neither the configfs root inode (created in configfs_fill_super()) nor
-non-default group inodes (sd->s_depth == -1 in configfs_set_inode_lock_class())
-are given a distinct lockdep class, so both share the default superblock i_rwsem
-class (&sb->s_type->i_mutex_key). During mkdir, configfs_mkdir() holds
-subsys->su_mutex while usbg_make_tpg() holds tpg_instances_lock and calls
-configfs_depend_item_unlocked(), which locks the configfs root inode (creating
-su_mutex -> tpg_instances_lock -> i_mutex_key). During rmdir, vfs_rmdir() holds
-a non-root child directory's inode lock while configfs_rmdir() acquires
-subsys->su_mutex (creating i_mutex_key -> su_mutex). Because the configfs root
-inode is never passed to rmdir and no root-inode-locking path acquires
-subsys->su_mutex or tpg_instances_lock, no actual deadlock can occur at runtime.
+- Fix building and running of the livepatch selftests in more scenarios
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=ab423ab5d38db503f961
+- Update Miroslav's mail address
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+ab423ab5d38db503f961@syzkaller.appspotmail.com
+----------------------------------------------------------------
 
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 4bb8548df632 ("usb: gadget: f_tcm: add configfs support")
+The "scoped atomic replace" feature is controversial and has been
+heavily discussed. The motivation is:
 
-======================================================
-WARNING: possible circular locking dependency detected
-syzkaller #0 Not tainted
-------------------------------------------------------
-syz.2.1296/18336 is trying to acquire lock:
-ffffffff903b3840 (gadget_subsys.su_mutex){+.+.}-{4:4}, at: configfs_rmdir+0x5f0/0x950 fs/configfs/dir.c:1565
+  + There are companies which use this mode in practice.
 
-but task is already holding lock:
-ffff88803f226830 (&sb->s_type->i_mutex_key#24){++++}-{4:4}, at: inode_lock include/linux/fs.h:1031 [inline]
-ffff88803f226830 (&sb->s_type->i_mutex_key#24){++++}-{4:4}, at: vfs_rmdir+0xf8/0x700 fs/namei.c:5620
+  + It provides at least some safety over the original wild
+    non-replace mode which allowed to install any livepatches
+    in parallel and the behavior was unclear.
 
-which lock already depends on the new lock.
+  + It prevents adding workarounds, like `stack_order` sysfs attribute,
+    which were needed to manage the wild non-replace mode from the user
+    space.
 
+By other words, it seems to be a step in the right direction.
+All maintainers accepted it in the end.
 
-the existing dependency chain (in reverse order) is:
+----------------------------------------------------------------
 
--> #3 (&sb->s_type->i_mutex_key#24){++++}-{4:4}:
-       down_write+0x35/0x50 kernel/locking/rwsem.c:1641
-       inode_lock include/linux/fs.h:1031 [inline]
-       configfs_depend_item_unlocked+0x153/0x420 fs/configfs/dir.c:1268
-       usbg_make_tpg+0x1e0/0x550 drivers/usb/gadget/function/f_tcm.c:1701
-       target_fabric_make_tpg+0xa8/0x6d0 drivers/target/target_core_fabric_configfs.c:947
-       configfs_mkdir+0x4f6/0x9e0 fs/configfs/dir.c:1369
-       vfs_mkdir_no_perm+0x1a9/0x3b0 fs/namei.c:4266
-       vfs_mkdir+0x29e/0x2e0 fs/namei.c:5534
-       filename_mkdirat+0x288/0x560 fs/namei.c:5563
-       __do_sys_mkdirat fs/namei.c:5584 [inline]
-       __se_sys_mkdirat+0x35/0x150 fs/namei.c:5581
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+Miroslav Benes (1):
+      livepatch: Use my kernel.org address
 
--> #2 (tpg_instances_lock){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/rtmutex_api.c:561 [inline]
-       mutex_lock_nested+0x55/0x1d0 kernel/locking/rtmutex_api.c:580
-       tcm_alloc_inst+0x65/0x1a0 drivers/usb/gadget/function/f_tcm.c:2696
-       try_get_usb_function_instance drivers/usb/gadget/functions.c:28 [inline]
-       usb_get_function_instance+0xe3/0x2f0 drivers/usb/gadget/functions.c:44
-       function_make+0x127/0x360 drivers/usb/gadget/configfs.c:626
-       configfs_mkdir+0x4f6/0x9e0 fs/configfs/dir.c:1369
-       vfs_mkdir_no_perm+0x1a9/0x3b0 fs/namei.c:4266
-       vfs_mkdir+0x29e/0x2e0 fs/namei.c:5534
-       filename_mkdirat+0x288/0x560 fs/namei.c:5563
-       __do_sys_mkdirat fs/namei.c:5584 [inline]
-       __se_sys_mkdirat+0x35/0x150 fs/namei.c:5581
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+Petr Mladek (2):
+      Merge branch 'for-7.5/scoped-atomic-replace' into for-linus
+      Merge branch 'for-7.5/selftests-build' into for-linus
 
--> #1 (func_lock){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/rtmutex_api.c:561 [inline]
-       mutex_lock_nested+0x55/0x1d0 kernel/locking/rtmutex_api.c:580
-       try_get_usb_function_instance drivers/usb/gadget/functions.c:18 [inline]
-       usb_get_function_instance+0x2e/0x2f0 drivers/usb/gadget/functions.c:44
-       function_make+0x127/0x360 drivers/usb/gadget/configfs.c:626
-       configfs_mkdir+0x4f6/0x9e0 fs/configfs/dir.c:1369
-       vfs_mkdir_no_perm+0x1a9/0x3b0 fs/namei.c:4266
-       vfs_mkdir+0x29e/0x2e0 fs/namei.c:5534
-       filename_mkdirat+0x288/0x560 fs/namei.c:5563
-       __do_sys_mkdirat fs/namei.c:5584 [inline]
-       __se_sys_mkdirat+0x35/0x150 fs/namei.c:5581
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+Sasha Levin (4):
+      selftests/livepatch: skip the tests on kernels without livepatch
+      selftests/livepatch: clean the test modules without a kernel build directory
+      selftests/livepatch: build the test modules against the kernel in O=
+      selftests/livepatch: run the tests with prebuilt test modules
 
--> #0 (gadget_subsys.su_mutex){+.+.}-{4:4}:
-       check_prev_add kernel/locking/lockdep.c:3209 [inline]
-       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
-       validate_chain kernel/locking/lockdep.c:3952 [inline]
-       __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
-       lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
-       __mutex_lock_common kernel/locking/rtmutex_api.c:561 [inline]
-       mutex_lock_nested+0x55/0x1d0 kernel/locking/rtmutex_api.c:580
-       configfs_rmdir+0x5f0/0x950 fs/configfs/dir.c:1565
-       vfs_rmdir+0x3e9/0x700 fs/namei.c:5635
-       filename_rmdir+0x276/0x510 fs/namei.c:5692
-       __do_sys_rmdir fs/namei.c:5715 [inline]
-       __se_sys_rmdir+0x2e/0x140 fs/namei.c:5712
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+Yafang Shao (10):
+      selftests/livepatch: Clarify test module file names
+      selftests/livepatch: Adapt atomic replace tests to provides/obsoletes
+      livepatch: Make klp_find_func() non static
+      livepatch: Call klp_init_patch_early() earlier
+      livepatch: Implement provides and obsoletes for scoped atomic replace
+      livepatch: Remove stack_order
+      selftests/livepatch: Add provides/obsoletes test scenarios
+      selftests/livepatch: Add state test for provides/obsoletes
+      selftests/livepatch: Add function test for provides/obsoletes
+      livepatch: clear internal flags at init
 
-other info that might help us debug this:
-
-Chain exists of:
-  gadget_subsys.su_mutex --> tpg_instances_lock --> &sb->s_type->i_mutex_key#24
-
- Possible unsafe locking scenario:
-
-       CPU0                    CPU1
-       ----                    ----
-  lock(&sb->s_type->i_mutex_key#24);
-                               lock(tpg_instances_lock);
-                               lock(&sb->s_type->i_mutex_key#24);
-  lock(gadget_subsys.su_mutex);
-
- *** DEADLOCK ***
-
-locks held by syz.2.1296/18336: 3, on CPU#0:
- #0: ffff88801efee528 (sb_writers#17){.+.+}-{0:0}, at: mnt_want_write+0x41/0x90 fs/namespace.c:534
- #1: ffff88803f287868 (&default_group_class[depth - 1]#2/1){++++}-{4:4}, at: inode_lock_nested include/linux/fs.h:1076 [inline]
- #1: ffff88803f287868 (&default_group_class[depth - 1]#2/1){++++}-{4:4}, at: __start_dirop fs/namei.c:2982 [inline]
- #1: ffff88803f287868 (&default_group_class[depth - 1]#2/1){++++}-{4:4}, at: start_dirop fs/namei.c:3006 [inline]
- #1: ffff88803f287868 (&default_group_class[depth - 1]#2/1){++++}-{4:4}, at: filename_rmdir+0x1c4/0x510 fs/namei.c:5685
- #2: ffff88803f226830 (&sb->s_type->i_mutex_key#24){++++}-{4:4}, at: inode_lock include/linux/fs.h:1031 [inline]
- #2: ffff88803f226830 (&sb->s_type->i_mutex_key#24){++++}-{4:4}, at: vfs_rmdir+0xf8/0x700 fs/namei.c:5620
-
-stack backtrace:
-CPU: 0 UID: 0 PID: 18336 Comm: syz.2.1296 Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- print_circular_bug+0x2e2/0x300 kernel/locking/lockdep.c:2087
- check_noncircular+0x12f/0x150 kernel/locking/lockdep.c:2219
- check_prev_add kernel/locking/lockdep.c:3209 [inline]
- check_prevs_add kernel/locking/lockdep.c:3328 [inline]
- validate_chain kernel/locking/lockdep.c:3952 [inline]
- __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
- lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
- __mutex_lock_common kernel/locking/rtmutex_api.c:561 [inline]
- mutex_lock_nested+0x55/0x1d0 kernel/locking/rtmutex_api.c:580
- configfs_rmdir+0x5f0/0x950 fs/configfs/dir.c:1565
- vfs_rmdir+0x3e9/0x700 fs/namei.c:5635
- filename_rmdir+0x276/0x510 fs/namei.c:5692
- __do_sys_rmdir fs/namei.c:5715 [inline]
- __se_sys_rmdir+0x2e/0x140 fs/namei.c:5712
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f7556fc9c99
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007f75551f5028 EFLAGS: 00000246 ORIG_RAX: 0000000000000054
-RAX: ffffffffffffffda RBX: 00007f7557256098 RCX: 00007f7556fc9c99
-RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000200000000ec0
-RBP: 00007f755705d203 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007f7557256130 R14: 00007f7557256098 R15: 00007fffba0dc8a8
- </TASK>
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+ .mailmap                                           |   1 +
+ Documentation/ABI/removed/sysfs-kernel-livepatch   |  16 +
+ Documentation/ABI/testing/sysfs-kernel-livepatch   |  26 +-
+ Documentation/livepatch/cumulative-patches.rst     | 115 +++-
+ Documentation/livepatch/livepatch.rst              |  27 +-
+ Documentation/livepatch/system-state.rst           |  22 +-
+ MAINTAINERS                                        |   3 +-
+ include/linux/livepatch.h                          |   8 +-
+ kernel/livepatch/Kconfig                           |  15 +
+ kernel/livepatch/core.c                            | 128 ++--
+ kernel/livepatch/core.h                            |   2 +
+ kernel/livepatch/state.c                           |  72 ++-
+ kernel/livepatch/transition.c                      |  15 +-
+ scripts/livepatch/init.c                           |  18 +-
+ scripts/livepatch/klp-build                        |  23 +-
+ tools/testing/selftests/livepatch/Makefile         |  29 +-
+ tools/testing/selftests/livepatch/functions.sh     |  55 +-
+ .../testing/selftests/livepatch/test-callbacks.sh  |  43 +-
+ tools/testing/selftests/livepatch/test-ftrace.sh   |   2 +-
+ tools/testing/selftests/livepatch/test-kprobe.sh   |  15 +-
+ .../testing/selftests/livepatch/test-livepatch.sh  | 108 ++--
+ .../selftests/livepatch/test-provides-obsoletes.sh | 656 +++++++++++++++++++++
+ tools/testing/selftests/livepatch/test-syscall.sh  |   2 +-
+ tools/testing/selftests/livepatch/test-sysfs.sh    |   9 +-
+ .../selftests/livepatch/test_modules/Makefile      |  38 +-
+ .../test_modules/test_klp_callbacks_demo2.c        |  12 +
+ .../{test_klp_kprobe.c => test_klp_cmdline_kp.c}   |  10 +-
+ ...{test_klp_livepatch.c => test_klp_cmdline_lp.c} |  21 +-
+ ..._klp_atomic_replace.c => test_klp_meminfo_lp.c} |  32 +-
+ .../livepatch/test_modules/test_klp_meminfo_lp2.c  |   2 +
+ .../livepatch/test_modules/test_klp_state.c        |  38 +-
+ .../livepatch/test_modules/test_klp_state2.c       |  46 +-
+ ...est_klp_syscall.c => test_klp_syscall_getpid.c} |   4 +-
+ 33 files changed, 1344 insertions(+), 269 deletions(-)
+ create mode 100644 Documentation/ABI/removed/sysfs-kernel-livepatch
+ create mode 100755 tools/testing/selftests/livepatch/test-provides-obsoletes.sh
+ rename tools/testing/selftests/livepatch/test_modules/{test_klp_kprobe.c => test_klp_cmdline_kp.c} (78%)
+ rename tools/testing/selftests/livepatch/test_modules/{test_klp_livepatch.c => test_klp_cmdline_lp.c} (66%)
+ rename tools/testing/selftests/livepatch/test_modules/{test_klp_atomic_replace.c => test_klp_meminfo_lp.c} (57%)
+ create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_meminfo_lp2.c
+ rename tools/testing/selftests/livepatch/test_modules/{test_klp_syscall.c => test_klp_syscall_getpid.c} (95%)
