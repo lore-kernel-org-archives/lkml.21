@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798013098;
-	b=ONjCNAkkT2wplxfmn50hjIPnU4O5XP0dwHXoOOArm2CSW73GloF0KfnICxLs4aDHkBmC
-	 NkItLP0QK+1ajYjf83cOnzztcZ8lSNZxzZT34y6OPL7/ju4JopgoII01Fsppgz5d/oGZV
-	 d9OCciZp35FCDRdeBU3qrK0dZB2+kUQWYfT8tmm36qM+rP9hotx3UwnCi2FmK8kJX9aek
-	 44TJEbCjfIMxPKj7Tv1tPGYKavD9QYEf5tBO8R3TqNq02RBb37T+ihvaA3jkQ543n79OK
-	 81/U7MiLv0N/vSV0tR5CSW+YHh7qsnY9UyDmT7hlG98VyQ5sz3PElbx92Paz/MzJiMg==
+	t=1798013252;
+	b=fYTFx552IDD3E+cLBU90UhX4AXy0wpZi1qfC9bKLPYyEBFTZuA2mOzrRhXjeOXJcpqa1
+	 PL8+tfx8WJistKVB1LtueB2sVhfQD2e9PIo4gBvFRhnxlc42x89n/9L6SnLPxH05SyBj8
+	 uFh41dltwYQyR9fHZLHWuNlEi6Z0uq/MhDLT0uPY+bR/4Z5uVNV90FTjQ076eZM22AF8+
+	 mzwPXYrsHlKxCZlJWNaaznHnwFBufp6oFeG5AxKsOr1ZerprI3BYy1XgnV9YXBQmMk9sk
+	 22jBWmNfXbbSWm1OeAxIIPE7rw0uKzozafMhRasoSnpn9sJS4+I8IwsKPh5TWV0Cxzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798013098;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798013252;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=xaAsxgRcSeeOt93WE6UwfqjP3QTGDCjZsNUmWj6Hh3E=;
-	b=xSCEyrioZwHcXcMg9ZFBCDyA4eUVYRCplcSPFLxbGwU870ywuc8zkLAJV1siqbmCkw/s
-	 6PgdqLW10wbE1eKSs7Ci5TCHWN0/VtzC431eQpgICZnCnf7Yh5o+VCrL/TO/9BzDT7YNp
-	 jzpJ33c/dPZ6kmP5HZNZ6rNWsLe8Jl/0mxVkUaxFNaRBmQXVV/mzR+QxrIzwj/xIKPeDC
-	 kucnum/9DhQIG4dKPArn/bFT1lFmExZ+51Fkom2vkj2tgSCs8/0QX5lvyGdDJZuaIiawn
-	 8hnTByTDoMgYCuQgjgHbKe6e5HZkZVZrvAfjCnbVDSYxQv4hqNkAgGkJaQf2cCCFCPQ==
+	bh=atBhMhdNcI/YikkIKZVfYfOF70sJoXxdIcMNtVFpkiw=;
+	b=BzLwAuiTXEyuJIYWhZss+4CYFjvjAUOwrw9JNec9AT+yWT6+mw1qV7yIUNGQD/jLAzv0
+	 oOT5Rl8kLdwE3aUjxoQzyi12rdkUS5kseQWRUXR+Ng1WPkGk/YLV08/VkASb1JXzTpwLR
+	 O8w5TZoShe+4dPtDjtv5x9zwx9Zv3acv3p2eWF0K5OB7pXVyoby4LA9TcURUMhEucbRO0
+	 oFP1/RND+KcB0u12iBv4huyFmETMAYqfaMPBmbQvtZP3TXnMNEl04ceVGQVNP8rfQrXgJ
+	 F5TGtMvc0bRirBerr5b0vY24sQTrsbZJAX8Wk8BiJssvpHHE4VKFCczcyUV2KTV5j4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EWcOaYO4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B/2mnunb";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDAB6606A31A;
-	Wed, 23 Dec 2026 08:04:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E703B606A31A;
+	Wed, 23 Dec 2026 08:07:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EWcOaYO4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2F981F000D9;
-	Wed, 23 Dec 2026 08:04:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B/2mnunb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D1EC1F000D9;
+	Wed, 23 Dec 2026 08:07:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798013098;
-	bh=xaAsxgRcSeeOt93WE6UwfqjP3QTGDCjZsNUmWj6Hh3E=;
+	s=k20260515; t=1798013251;
+	bh=atBhMhdNcI/YikkIKZVfYfOF70sJoXxdIcMNtVFpkiw=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=EWcOaYO4f6LBzxJ1BHvUo9hmpHs/cCyR4SyAlSFQAwn0ADTkVl6ub0NchXqJfv85p
-	 TabjVKdIPsYF+ootLeX3iI/GuXhDe2ucHINSC8jz1ZRRz6tfmqHd7kOwqI7wd5pSKP
-	 plqlHfZX6npbF3woWtksmXkIZgjq8ptktKRzLUiDJAdsGaXfD4q8A0/+cmRWV6N63k
-	 rMeFQ6UmqJ2hDz+YXE9/vuFlhF2GCLIMNDMNT+jU52JZ+qc3X1sr8ypOBJsVb4iIEa
-	 PjatoONNegvo+jaOFzM1DprjwwHDMF5YsOukuSsDecFZMnTRO2qytxOs9O2Qvfd60x
-	 cd46h4VOgtpiA==
-Message-ID: <26533886-8a42-4d7b-8838-24f1fbfc158a@kernel.org>
-Date: Wed, 23 Dec 2026 09:04:52 +0100
+	b=B/2mnunb2qxIu2HBLGkZhaCALYQkLnVfp/sZf8T1oNt9LfhKY0EMDEJtbXjYqw1Cg
+	 yI/4YHZaeZbKZwg9zVg3lL3GcpDN+NSw6z71NNFVKU6hHJuu45we4oQwBGsBDJGV4q
+	 6RaBNJlikUqVk6BW3rozCNg70ym9Ci+J1SrclH7Gq+9ONq8quHcLGGKR+aZ23VT/NB
+	 CJZwo1jJKadzohkwf5cFGPfoZI8mgId2cx49uCGNto+HFKhmte2GVO2lD87AyT3zkW
+	 XDXb0q1yoHPFgGMFkWKBSiMPACAUS5mJ6nt/MlMjInsO++8od56A1f613Y02PA1fsF
+	 dKn7z1C2lo8yw==
+Message-ID: <67db8941-b6a9-4b68-b8d9-8aa9d97f37db@kernel.org>
+Date: Wed, 23 Dec 2026 09:07:24 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,21 +52,23 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 1/3] dt-bindings: i3c: Add support for Qualcomm I3C
- controller
-To: Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>
-Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- mukesh.savaliya@oss.qualcomm.com, linux-i3c@lists.infradead.org,
+Subject: Re: [PATCH v3 02/10] dt-bindings: interconnect: add the Qualcomm
+ SC7280 Titan camera NoC
+To: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
+Cc: djakov@kernel.org, bod@kernel.org, linux-pm@vger.kernel.org,
+ linux-media@vger.kernel.org, mchehab@kernel.org, andersson@kernel.org,
+ konradybcio@kernel.org, abelvesa@kernel.org, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, loic.poulain@oss.qualcomm.com,
  linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261221-i3c-qcom-geni-sdr-mode-support-v8-0-592e26a7bb26@oss.qualcomm.com>
- <20261221-i3c-qcom-geni-sdr-mode-support-v8-1-592e26a7bb26@oss.qualcomm.com>
- <20261222-glittering-chinchilla-from-eldorado-6e5c27@quoll>
- <b36c252d-69a4-42e7-8495-b3bba46ebc58@oss.qualcomm.com>
+ linux-kernel@vger.kernel.org,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Prashant Shrotriya <pshrotri@qti.qualcomm.com>,
+ Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
+ Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
+References: <20261218141704.3506896-1-atanas.filipov@oss.qualcomm.com>
+ <20261218141704.3506896-3-atanas.filipov@oss.qualcomm.com>
+ <20261220-spicy-loyal-deer-236e2f@quoll>
+ <16bd7c8f-31ee-4352-b47c-c93192df0151@oss.qualcomm.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -112,45 +114,33 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <b36c252d-69a4-42e7-8495-b3bba46ebc58@oss.qualcomm.com>
+In-Reply-To: <16bd7c8f-31ee-4352-b47c-c93192df0151@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 22/12/2026 17:35, Viken Dadhaniya wrote:
-> 
-> 
-> On 12/22/2026 1:36 PM, Krzysztof Kozlowski wrote:
->> On Mon, Dec 21, 2026 at 06:49:29PM +0530, Viken Dadhaniya wrote:
->>> +properties:
->>> +  compatible:
->>> +    const: qcom,geni-i3c
->>> +
->>> +  reg:
->>> +    items:
->>> +      - description: SE (Serial Engine) register address space
->>> +      - description: IBI controller (IBI_C) register address space
->>> +
->>> +  clocks:
->>> +    maxItems: 1
->>> +
->>> +  interrupts-extended:
+On 22/12/2026 13:13, Atanas Filipov wrote:
+> On 12/20/2026 8:55 PM, Krzysztof Kozlowski wrote:
+>> On Fri, Dec 18, 2026 at 04:16:56PM +0200, Atanas Filipov wrote:
+>>> Add the Titan camera NoC of SC7280. It is an interconnect provider for
+>>> the camera clients, with one node per camera NoC port and one node for
+>>> the camera AHB path. Compared to SM8250, the camera NoC registers are at
+>>> a different address.
+>>>
+>>> Signed-off-by: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
+>>> ---
+>>>   .../interconnect/qcom,sc7280-camicc.yaml      | 147 ++++++++++++++++++
 >>
->> I don't get why correct binding is being changed that way.
+>> What is exactly the difference against other file in patch #1?
 >>
 >> Best regards,
 >> Krzysztof
->>
 > 
-> IBI_C initialization is required by QUPv3 GENI firmware for the I3C
-> address phase, including standalone SDR transfers. Without it, SDR does
-> not work.
-> 
-> Earlier revisions described these resources but did not initialize IBI_C;
-> v8 fixes that. interrupts-extended is needed because the SE IRQ uses GIC
-> while the IBI_C manager IRQ uses PDC.
+> The schema differs only in the second power domain. SC7280 uses CX
+> for the camera NoC clock rate, SM8250 uses MMCX. The node IDs in the
+> header are also different. SC7280 has IFE_PIXEL_WR and IFE2_PIXEL_WR,
+> and it has no IFE_LINEAR_WR and no IFE_RDI_RD.
 
-So how did you encode GIC or IBI_C in the binding? Sorry, that still
-does not solve my question. Previous code was correct.
+mmcx is the same as cx for this device.
 
 Best regards,
 Krzysztof
