@@ -1,99 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798124616;
-	b=w5n3C6v4gALa31OAp1bTAUNXswR/TUGoC++C0HVOtRjp6BdLcXsMt6ekag+IHVpOEexJ
-	 SuA7jjYV/pziQpEJJOFYG810R7xQdBP++bB2pyXovv+lok4hUC1ytvvxg5ZveeHb+he49
-	 ikoqFIQMNdssfibw8puWg+MqHTcUIOTZLGNu7zsT/KfsPOTMTdAqcMh74kGS0m9tAbG41
-	 Z20eBbh78DHzmo4+au2osv6xehn3Whg9NLQtzjpIJAtAxKNn1OhKPA4KTqoAgh9bJcWki
-	 7693MBciYWz2Q+Vnxcs7sL8B2ufQTg9kozcs1iZ0dK6cKxVzXS+1qjqrqI7OlKSIdXw==
+	t=1798124663;
+	b=1xA9XICXeMwP+gbE1urf60i2PZ6xrC9i2tfCyzlYyEAW9Ye5ChFrMLD5X36TPAQ4fXhj
+	 90jsdQ6dJ52OFi8QbA5KvqBLlNkuNudCiJyqqw3zGQs69Z5Ya7bsRm02VQbj4/DMog9ve
+	 YIBnGTirpShWA2XXvTEQGlFB+dXv/XeEtLx1zLU202MI6a1TSOHfNl5RReTXVBfOBy66F
+	 1OXXPfqqq2kVXTybqjebcOxJl4OpLsXcK+ouV7NDJ/7mNH8XYVs00HCkEgnNqzJyKPhnQ
+	 knCvpuooNo6j94xOsBvEnVm60iATWTf3GojGJCicRc7iYjKm4Cu8SypZfDPrcwNazcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798124616;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=RxuiL2I6tlI5QGOuTeffhhcPM1QSNVJ+sHBAuQnBhXI=;
-	b=mf59Uwdn4zRmiltiW9vJAYu8Nn9mMjIxhwkDyZMq6sSImeIFrzQx8gmiMTsIwAQwPja/
-	 S4G8G1AFk//hyLZjKBrotJ0/92RxCF0vFDskeusjN9/1hqp6WQPtty83xQPgydEVwKBde
-	 p+TcMBzrwkkgEDehh+OZETRsoI3j/Lnrvd13Fq93eAGgb8RvdIZQKCENFgAfM/U1aHnJm
-	 ubZ0M/7M1mcgtsw8PKWesgzdkrS7TLJMIccruL8KYwLlIEsVJ1ERFa2DDYCI8MacL4rnS
-	 ojccp/x4j1A9Y45F8zKpxbq6LfmheVMTiYK5lrGTTWlnNPlefm/WOK9YfVV9gz09zUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798124663;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=7+Lfu0nZMFpKjAwwq+VfgZMWob9v1ymm7EDNWZE2zy0=;
+	b=1rxlxxO4SW6J35DBSZeU0LtbeBSn1+E42M45OhwgNw1un2NXUSctL0aPrGhYy73J9YyT
+	 8NQW7+NQ02C58emLj+gxDAcyoGSavhg3ic9GZp44zpPeHBUZKlnpDal5hCW9M9vfcB+mv
+	 8WOQn9Vgwac35d4TzQODVW5/EGv/0WvhMY/AYLZQKa99B9z3mVhGT5cvsbPEy6WO7j+ib
+	 mjsIHgqjL2kSfGtkFJWxxVUHdA/2udiVBEbpyZbU6Fh/PX/VBgAv1QZN8NouVmT49kG8U
+	 sWfWZx1L+7TJMDLeqJi6YAaeFYcw9+4wr+kbBSwFx+lRBKoinpZxwIVYadpNy4yRLDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eN4+Qtkb;
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i5+i8eAi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C7CF606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 15:03:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C7CF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0DB8606A31F;
+	Thu, 24 Dec 2026 15:04:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eN4+Qtkb
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b931543721so1677328a91.3
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 07:03:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798124616; x=1798729416; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RxuiL2I6tlI5QGOuTeffhhcPM1QSNVJ+sHBAuQnBhXI=;
-        b=eN4+Qtkblq18MlMLGD+KVPWT76zc6rSOm5bfhJNpzx+qgdOz/jIOs0Wvn6puPXQeed
-         E2qFxoGGw7L/P0dAugeaM+q8TlxRueuR5KXrtAmqVlrUCP5STavwluGCaIEeiMCP69kG
-         li7dd3qoPnw9WC3ZshxsjHxFjXtLQzn8yaylwoiiOLbIYGeEcQDWjs7vbMCcrrA7RpXz
-         /SxLEj/nhcI6TpNmHjbQbt5mPvTNEyRAeHn2WofHvDXllr3h5YDDZQgCYqhNWtvG1HkN
-         9Me4pKR/+vbhwaDaZwKLrzB/HcI3DA8ud9JWNGRu5CGis1GBODMzTy1U1sLbuRcTDU8j
-         A07Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798124616; x=1798729416;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RxuiL2I6tlI5QGOuTeffhhcPM1QSNVJ+sHBAuQnBhXI=;
-        b=PWy3ix9/82bnt59e05yWl/OpAkiDPKX9oyglt0IR6jDpKVD5LH3SG/mYXyxvIpiUBw
-         GiILRGsQDXGN00WWt1mFitIqyc9CeEhMDZxdV1U3ADihE36OqzmWjv9l9yOpOkSN32UP
-         Ahdr8YGhUNzOffuYfzXmIE73JLve1lcgxSD6V8SWSk2V9Q8YcbXfZcOIbQLpAXCVswjV
-         EFAfwD0bu5zy5j4Q5Z3E9aOfrd8T2cRnLVANg7xub+fI5RsljtsLQvA6FdLgvW1WEldP
-         1Hdu5kNoLp4FdTcmxnF3hkeet6Nmq+Xvmb+xFmYx7uYefrsoYG9i5CMmFP3UNuKzcQtf
-         889A==
-X-Forwarded-Encrypted: i=1; AL+hErHE2pQIpbuH7pR7q2T+MaDQYnJZz+8aYXnS4g/Dv6xBc65iLFEvyg78d9Pn88+J7HdkiQnns7koPMliVoo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHtJb1ourwk/W9CKqORqkxKcoSdaQKUnOty2gQ5yT0Jpok5hFO5
-	rJSXT0zFmjVBBdedGEhzhVYRJMlZB2+tce8ELkQHIaWKy6C33CdgsaAm
-X-Gm-Gg: AZFdTZfXn9wHuUFGbbAijPB1Fsr/LsAR2Zzy5bbMRuyylYwwYHzE0aX2nPFTd8dpA3n
-	2izkq8Pr3mhKJtRhwSJfvZLQNXd2AefP4PO7J07avyL13pAbPBs5SNzLPzWPGoBxIQaL+sjrZ/1
-	EQawulh69LbwWpvt9onDFr5vekQ+EA53Cu/pdnqQ8S8ngmOuiNjSLYBsy9grRtex6x6e3fPyqnb
-	d4bjZ/00ey56RXKk6glZyGoEnA8MvITDpXRtrbTNXq5bQ5rKGcFARLfJmWCdiqGtxHsnXTNXJea
-	sYRedy3SnuNVN4CVLNbhKLpCatf6lrUbwJLcz6PNvCJJCc3anxAq6lfPn9tCaZhcg1ih2Be57sA
-	LJCAxAe2hskPQq/4HC/AuxsRIVOrnmRWIFXiIAjW3Hq++A+TG2h2Hx4XBfhBBh2AoU92vVcj8k+
-	Y+ieTCH9cO8HOSR86jyLgEM4cJcWn4HEMmcBjiFTeR1a+xQnzpKKbOHvWXJfhCXSYj1Mnm/Ws1v
-	RFeNDFsR3jEcflFKPtjAA/api/fulH8MlVL7/xpy0ZZ1C0Rw5M97566mn6sNvBgF3SHpX0yZ+Tk
-	tCYkG+UiEydrJhAmPQ0tJpF07pmrKtJH3yVs695rNbAHDxtcqrBxtlrjFbRAvrSPblAVl+W3RYW
-	nAA94nOmn91rmyDM/tIsjxC+MhFKUCutORK7JUqeckiBNc9b4fQ==
-X-Received: by 2002:a17:90b:384e:b0:3bb:c2b3:2f7 with SMTP id 98e67ed59e1d1-3bbc2b30314mr8005200a91.3.1798124615653;
-        Thu, 24 Dec 2026 07:03:35 -0800 (PST)
-Received: from localhost.localdomain ([2405:201:301c:f8cd:18ea:31bc:2e02:6ee1])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9afd23eb2sm28245816a91.1.2026.12.24.07.03.31
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 24 Dec 2026 07:03:35 -0800 (PST)
-From: Aryan Sinha <sinha.aryan03@gmail.com>
-To: Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	Jai Luthra <jai.luthra@ideasonboard.com>,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i5+i8eAi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8321E1F000D9;
+	Thu, 24 Dec 2026 15:04:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798124663;
+	bh=7+Lfu0nZMFpKjAwwq+VfgZMWob9v1ymm7EDNWZE2zy0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=i5+i8eAivBA/0Ug73CPZ+7pcsytt+66wog/lsh1RAZ42yYUcewOoQ9psWgLbyhHTm
+	 QmMNt4j8uKVjBqivwPd1xIBOrOfboIzX6SiKJswUUyKjtQKudaDI+kgZm0Pn22XEzU
+	 DBXrJw+3ANHBV871AAgtDsd7+y/xubJMpEmcwfYBJPwdIKMFitUzaa4nkwdAU0ExIu
+	 azDjHL8kSBi0QWepCwMiGxCbDB6sqA8yCig4A0pOEerjfW4ihKbtcCVWC2IGplzoW+
+	 Zs4NdRKmOMv3FSRY7xf2wt12sHQ+lqn167ZkvJalgQcOrF+76BB7XcvQG29S03bJB8
+	 4YRQaeoD1TSPw==
+From: Chuck Lever <cel@kernel.org>
+To: Jeff Layton <jlayton@kernel.org>,
+	NeilBrown <neil@brown.name>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Dai Ngo <Dai.Ngo@oracle.com>,
+	Tom Talpey <tom@talpey.com>,
+	Daejun Park <daejun7.park@samsung.com>
+Cc: Christoph Hellwig <hch@lst.de>,
+	linux-nfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Aryan Sinha <sinha.aryan03@gmail.com>
-Subject: [PATCH 2/3] platform/raspberrypi: vc-sm-cma: Fix kthread_create() error check
-Date: Thu, 24 Dec 2026 20:32:59 +0530
-Message-ID: <15a937ddc0b0b7b6876d2a30af067899bfd4d911.1798124500.git.sinha.aryan03@gmail.com>
-X-Mailer: git-send-email 2.46.0
-In-Reply-To: <cover.1798124500.git.sinha.aryan03@gmail.com>
-References: <cover.1798124500.git.sinha.aryan03@gmail.com>
+	pdaejun@gmail.com
+Subject: Re: [PATCH 0/3] nfsd: two cases where a layout recall is given up too early
+Date: Thu, 24 Dec 2026 10:04:19 -0500
+Message-ID: <179812464404.1482525.17878053441848243445.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261223-nfsd-layout-recall-lost-v1-0-8ba00d1a531e@samsung.com>
+References: <20261223-nfsd-layout-recall-lost-v1-0-8ba00d1a531e@samsung.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,33 +66,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-kthread_create() returns an error pointer on failure, & never NULL. The
-current check misses the failure and the error pointer is then passed to the
-set_user_nice() and wake_up_process().
+On Wed, 23 Dec 2026 18:24:04 +0900, Daejun Park wrote:
+> nfsd gives up a layout recall too early in two cases. Without a
+> backchannel it drops the layout, and the operation that waits frees
+> blocks the client still writes to (patch 2). After a lost reply it
+> fences a client that is alive (patch 3, which needs patch 2).
+> 
+> Conflicting operations now wait for a layout holder that cannot be
+> reached. In my tests a write took 103 seconds instead of 0.2 when the
+> holder was dead, and a LAYOUTGET took 182 seconds instead of going
+> through at once when it was alive without a backchannel.
+> 
+> [...]
 
-Hence, Use IS_ERR() instead.
+Applied to nfsd-testing, thanks!
 
-Fixes: b67867ec7ed5 ("platform/raspberrypi: Add VideoCore shared memory support")
-Signed-off-by: Aryan Sinha <sinha.aryan03@gmail.com>
----
- drivers/platform/raspberrypi/vc-sm-cma/vc_sm_cma_vchi.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+[1/3] nfsd: split two helpers out of the layout recall code
+      commit: 241a6fde23f163edb5917d86d668fa520a29c4b0
+[2/3] nfsd: keep a layout whose recall has no backchannel to go out on
+      commit: ce43bcc29905c8dc07c86c1b535d043d96bf4ee4
+[3/3] nfsd: ask again when a layout recall gets NFS4ERR_RETRY_UNCACHED_REP
+      commit: d39ea3e34f3512a39dd9222027224ed69c2508c0
 
-diff --git a/drivers/platform/raspberrypi/vc-sm-cma/vc_sm_cma_vchi.c b/drivers/platform/raspberrypi/vc-sm-cma/vc_sm_cma_vchi.c
-index 77a9b81de..25564bdd4 100644
---- a/drivers/platform/raspberrypi/vc-sm-cma/vc_sm_cma_vchi.c
-+++ b/drivers/platform/raspberrypi/vc-sm-cma/vc_sm_cma_vchi.c
-@@ -349,7 +349,7 @@ struct sm_instance *vc_sm_cma_vchi_init(struct vchiq_instance *vchiq_instance,
- 	/* Create the thread which takes care of all io to/from videocore. */
- 	instance->io_thread = kthread_create(&vc_sm_cma_vchi_videocore_io,
- 					     (void *)instance, "vc-sm-cma-io");
--	if (!instance->io_thread) {
-+	if (IS_ERR(instance->io_thread)) {
- 		dev_err(vchiq_instance->state->dev,
- 			"%s: failed to create SMIO thread", __func__);
- 
--- 
-2.46.0
-
+--
+Chuck Lever <cel@kernel.org>
