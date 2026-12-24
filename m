@@ -1,65 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=118.184.176.68
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798117676;
-	b=Obxqh6J0/RmgW3zUvPzaEo6c/81/V9CF6g4aOCPU7uRStsDZXMgv70zAFZEY/cFI3daV
-	 ybd21KVmXLAOxD/HWaRL2Frs2BxQZbjILXsj8euHNQH8CxDdpKNsc5Lh5L7yAVr7D+8Xf
-	 afrJV9WzH4ZpLeQZ4mcYC/AGVZZLnI03DiC+GmLxzIuS79V88QJEjOtEGBzdP9jS4Ph9U
-	 xtcOoz0QUt6f40+Wp3er7QxzbI2Xhxs6KAv5IkhlhaK2UTIF+RGb8jwp9p3OizBon8Tnl
-	 i2IcbO7eg8oQFEXlEkgP4z1pk5NGQOX0Hup645MVoWkc1RTsAtJP6NbwxwVv5jex75w==
+	t=1798117698;
+	b=N8dWwPfQoD7e3/KBN+YTivo49AX653jTMZMcNgqvNN7CPWYY9X0C1SlDlJpM6A0Wvp4W
+	 ljrKhvMUnlvxctBqXT+Da5rwrAhiucDwCel819LVfs9d9yCR485lLr1FKnn8ixcISB7w8
+	 KowjsAQIsr5FA2Wy7lhNyZKqB9b6BjX5/TFrsoTP4QGSO7d4P9sBFfTHWf5TORVUaQJVR
+	 12lE8eR9El7Jqe4ggUisR7Q19HjGlnj2/7Y5kh99xZSn8bqYZTQ6XD1v37xAM0raADF3A
+	 XSer+5q+UL2Nr1jXXn88REc44+RSge6ttZP4RisKws2+ebdiPL81IznsZ91hkdvv2EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798117676;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=89cbTc0UqulHj5crGxRxHUqMMRV9II3f+tb5SZ8AcS4=;
-	b=V4hgf42/l0wbni44IaIn7/LrOgjSJyAxkIPxLWyE8XWB6wk3MxvtczdtVbUFxpx3h4V8
-	 ZqVfcWa/iemLbUN46WGk3jfU7lYdhv0SqKfxT2bM1t5eTZw84aJd9miAoMe4heX2rMyNz
-	 uPR7NKQtMrKXVwq9qmI7cv2a6IoOCAbkA4WpjinrbzDR9PjpaiEYhcFwkhmY9tNc0JDqT
-	 4G2d5Q3EYn93d61Mqb7gZL2rkP155PSN6JvzxlGeR/D6R6HgsnQr3cloksMtg3g0R7AiC
-	 vDTxtlRKzHFcbb0qEJfuFtNlHNYXm4Vd+NatyUsZeLMmHhaFaAHVJmTEEBMCEM4At5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798117698;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=nYf/+FNBBf6E80sFDVKxO5Y22ZEkXpQ7KLlhTuK56Gw=;
+	b=oX0hDvdpbBbCDbWH7Yz2K38OfTYaFXhBeaH02nquJ69KZ2baq6gJLZdTDtylcMsRzIjF
+	 SBVp3/ReIty3XQ1QRGc6ieVCHU1EvStDpuomGRG9lIYchjJA9hzq4LGB6uAd/fcr7OUXE
+	 kf4r8cIk5daoHKGiCyNEbDOz5xtTCwsZqDjGczOtAtwAPQMiNT8limBIFQGQH1bpoC25N
+	 Fy/Jc2C0gwa4W3KZuMxvXAg8eRsNL4+1Mj3YXqVpohlTXJfMl9IqK5mPPY/PvezZkWr9M
+	 zJStobbWp16LtbP0rZNvfJ6c9lnT+trOBXuJ05DMiejc02bXL0sClHlJN0p65vq5PwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pubyun.com;
-	spf=pass smtp.mailfrom=pubyun.com;
-	dkim=pass header.d=pubyun.com header.i=@pubyun.com header.a=rsa-sha256 header.s=mta header.b=ffU4L8AX;
-	arc=none smtp.remote-ip=118.184.176.68
-Received: from mta.pubyun.com (mta.pubyun.com [118.184.176.68])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B6FF1606A31A;
-	Thu, 24 Dec 2026 13:07:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6FF1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pubyun.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pubyun.com
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=DwBmJbn8;
+	arc=none smtp.remote-ip=212.227.15.14
+Received: from mout.web.de (mout.web.de [212.227.15.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8FA8606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 13:08:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8FA8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pubyun.com header.i=@pubyun.com header.a=rsa-sha256 header.s=mta header.b=ffU4L8AX
-Received: from mta2.pubyun.com (localhost.localdomain [127.0.0.1])
-	by mta.pubyun.com (Proxmox) with ESMTP id 4AB4B30ADB30;
-	Thu, 24 Dec 2026 21:07:43 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pubyun.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:from:from:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=mta; bh=89cbTc0UqulHj5crGxRxH
-	UqMMRV9II3f+tb5SZ8AcS4=; b=ffU4L8AXK9eG0GVI3I+WtqYZD7CXzjZdlKgNp
-	AT+srCAVI5e9wS4mM0DJjMmk6Rkcw55/nnMQ5xILZiHPF274u62jyzMCl3uuyWOy
-	n5Oyw308JtaqirLPHm687RpV32POkxueys8ute8w7zEGj9R3yNuwb0oT6ozDVclq
-	NNufRekaHaONv/15HT08IK7n6r3DpypFqvCGvTLhLBUgHQVr0Ddustgbf5a4NRtH
-	w9VgQO0bp4WJMyBw93ZXqS44plOnpT+BIQ5ykmCTvUhR+3JqfTpp95TsqknMOGs/
-	kLeWkJ8OmkYh1HT8vLqTOF44bGfOerygSaDYDFGjWC1IrPKJA==
-Received: from pubyun.com (service.pubyun.com [118.184.176.3])
-	by mta.pubyun.com (Proxmox) with ESMTP id 2090730ADB47;
-	Thu, 24 Dec 2026 21:07:43 +0800 (CST)
-From: Peng Yong <ppyy@pubyun.com>
-To: Daolong Zhang <dlzhangak@isoftstone.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
- Xiubo Li <xiubo.li@clyso.com>, Viacheslav Dubeyko <slava@dubeyko.com>,
- ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ceph: refresh stale truncate_seq during writeback after
- concurrent truncate
-Date: Thu, 24 Dec 2026 21:07:43 +0800
-Message-ID:
- <179811766305.876788.16788963310842109530.ceph-m1-review@pubyun.com>
-In-Reply-To: <1798096836.6B2CC7C2.002.4jw0dH1B73z49lS@fangwg01>
-References: <1798096836.6B2CC7C2.002.4jw0dH1B73z49lS@fangwg01>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=DwBmJbn8
+DKIM2-Signature:  i=1; m=1; t=1798117695;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=web.de;
+ s=s29768273:rsa-sha256:ax8v22Lj+5U4YvFUmaCJY++kMnYQ
+   QoBK9gLAE7zPFpGoJI01UjTLU5qRXZkvzr54L2NhWxQ7Xcl93Vrcs7ccuOMa6udfSP8LvLrVsfa
+   rcrnh8npQ7vRXEdMnixkV8RRROCA+ML/RXjfYPivAV1r0cfO+f6W1JMWfsjsUqhR436/9g7yQto
+   xcpvYnun/hCM4uZtkLgqtqTlBs7pIZg83wmljmsOQylgbOdsaYxoYDKcOlcKGqWFNyauao76N9F
+   NZsni45LdsBEELu3DDojPX5X8XrAkiaVlpfa7qhUSpro9UjELchh+T9i2264QsFK4bUuuJyyzQv
+   Uf0SPUU92UtesA==;
+Message-Instance:  m=1;
+ h=sha256:
+   0xKpoT6LnoHo1H6lFATCoDdIZ2lAJCapFLwgkNHTkzE=:
+   oWf8k5NeXjmyipfEDsgd7Enkj6aozGWxd2fmo1NGVII=,
+  sha512:
+   6+/KVfGf5dvj8tXwLUv8EQBVeb+wM9b+PX+x6TBillgW5FPcARTCfWW41DTq9bXRchG4EO3+fdecJAut67QsaA==:
+   sg6IcugIdRHS5iOFPHw2qRhxbMOQFRfy6hyeLnhuWgT16kLzTBrkz+CY3txKwV4D1WsxZgQ9YRIJUfIALq0Biw==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1798117668; x=1798722468; i=markus.elfring@web.de;
+	bh=nYf/+FNBBf6E80sFDVKxO5Y22ZEkXpQ7KLlhTuK56Gw=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=DwBmJbn8v4g3w/JQjC5J6DCe5S7qgtSOKm4grvyCVTui176EriBULNs4j0fsLCa3
+	 Q9oPnaZVI/gTu/NR1siwt+rbCdiAvNmKJibwiAqMmDIsQ9Or2EsM4gxsyOrYYbal4
+	 3RbusOSaiERPvz5H8y+MzQNJDJKhRvZJk06b9sMSEbyKf7mCbTlEpegGstLROonlJ
+	 broU2zl+r0Vjm0b0cwoPu/f2OMibAwDcXPyeZbncVZy4PXppmRuGcqz9hDg99mKI0
+	 mycLkdQ2uqwGfWiowDe7BQSCxkY3Cp0T0R3SwazBLnkNeq8C6MruLmXAO2KPXAk/s
+	 N78XaZOQMWXGPSli+w==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb005
+ [213.165.67.108]) with ESMTPSA (Nemesis) id 1M3Ez3-1xd8Zt1Oe5-0053Ft; Thu, 24
+ Dec 2026 14:07:48 +0100
+Message-ID: <267be293-5bba-429a-9289-38b966c60aec@web.de>
+Date: Thu, 24 Dec 2026 14:07:44 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,92 +81,156 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] nvme: handle sanitize asynchronous events
+To: Guixin Liu <kanie@linux.alibaba.com>, linux-nvme@lists.infradead.org,
+ Christoph Hellwig <hch@lst.de>, Daniel Wagner <dwagner@suse.de>,
+ Hannes Reinecke <hare@suse.de>, Jens Axboe <axboe@kernel.dk>,
+ Keith Busch <kbusch@kernel.org>, Nilay Shroff <nilay@linux.ibm.com>,
+ Sagi Grimberg <sagi@grimberg.me>
+Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org
+References: <20261224094732.2312887-3-kanie@linux.alibaba.com>
+ <b42dfef7-fb55-4c9e-b59c-3037b7ec90de@web.de>
+ <df460acc-0ea3-4a8c-bc4e-63fddb56922a@linux.alibaba.com>
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <df460acc-0ea3-4a8c-bc4e-63fddb56922a@linux.alibaba.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:v/DvcgeVEB71NMYYLx0h6RYGoS9WvYicKrw8mrGqFrBQzzDLyeP
+ hHe0yMzeSP0f+LqI+KZ5vJa93mL/LXMlVSNXpcNpzvOtmHRtPAKEaNuwSNnH/y9Vai3Pj5/
+ f1E69Q84kzDTN6L7SJEhv2etj/5wfVZgVO4ndy0ecHZK1CoTfQkYGpWn6QU+9m64fe5039t
+ qBKW6szspRaQfqytSqYWg==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:mfxiYUWgUwU=;zIJOnRt81Sw/FSnTJIK5/6Fa/eY
+ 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
+ JHvXkXqC6kstiyveXV4quVz258sK5f/5T
 
-Hi Daolong,
+>> =E2=80=A6
+>>> +++ b/drivers/nvme/host/core.c
+>> =E2=80=A6
+>>> +static void nvme_sanitize_work(struct work_struct *work)
+>>> +{
+>> =E2=80=A6
+>>> +	bool live;
+>>> +
+>>> +	spin_lock_irqsave(&ctrl->lock, flags);
+>> =E2=80=A6
+>>> +	live =3D nvme_ctrl_state(ctrl) =3D=3D NVME_CTRL_LIVE;
+>>> +	spin_unlock_irqrestore(&ctrl->lock, flags);
+>> =E2=80=A6
+>>
+>> Under which circumstances would you become interested to apply a macro =
+call
+>> like =E2=80=9Cscoped_guard(spinlock_irqsave, &ctrl->lock)=E2=80=9D?
+>> https://elixir.bootlin.com/linux/v7.4/source/include/linux/spinlock.h#L=
+642-L645
+=E2=80=A6
+> Since hch doesn't like this macro and it makes the code harder to read,
+> I will keep things as the are.
+Can such variations of scope-based resource management become more popular=
+?
+https://elixir.bootlin.com/linux/v7.4/source/include/linux/cleanup.h#L327-=
+L330
 
-Thanks for tracking this down and posting the fix. We independently
-reproduced the same stale-truncate_seq writeback bug on Linux
-7.0.0-56-generic against a single-node Ceph 20.2.0 replicated pool (no
-quota, both 64-page and 2-page unaligned shrinks, with wsize=4096 and
-wsize=65536), and tested a very similar fix (flush already-locked
-pre-truncate folios first when locked_pages > 0, otherwise refresh in
-place).
-
-A few review suggestions on this patch:
-
-1. Avoid taking ci->i_ceph_lock on every folio in the hot path
-
-In ceph_process_folio_batch(), this patch acquires and releases
-ci->i_ceph_lock for every head-snapc folio even when no truncate has
-happened. Because we already hold the folio lock here, a lockless fast
-path works cleanly:
-
-  - Use WRITE_ONCE(ci->i_truncate_seq, truncate_seq) in
-    ceph_fill_file_size() (its only runtime write site).
-  - Check unlikely(READ_ONCE(ci->i_truncate_seq) != ceph_wbc->truncate_seq)
-    under the folio lock, and only acquire ci->i_ceph_lock on a mismatch.
-
-Any party that puts post-truncate data into the folio unlocked it after
-ceph_fill_file_size() updated i_truncate_seq: write_end(),
-ceph_page_mkwrite(), or -- for a partial page at the new EOF that retains
-a writable PTE -- truncate_pagecache() itself. Our folio_lock() pairs with
-that unlock, so the lockless read is guaranteed to observe the new seq.
-
-2. Consider whether the pending_trunc wait / WB_SYNC_NONE early-exit is needed
-
-For local truncates while i_truncate_pending != 0:
-  - For non-encrypted files, inode_lock keeps i_size == T until
-    __ceph_do_pending_vmtruncate() finishes, and get_writepages_data_length()
-    in ceph_submit_write() already clamps the last locked page to
-    i_size_read(inode), so stale tail bytes past T are not sent.
-  - For fscrypt files, fill_fscrypt_truncate() already flushes the last
-    block via filemap_write_and_wait_range() before sending SETATTR.
-
-If the pending_trunc wait_event() and retry_folio loop are dropped, the
-fix becomes much smaller, avoids uninterruptible wait_event() inside
-ceph_process_folio_batch() while holding fbatch folio references, and
-no longer depends on the companion has_writeback_done() fix to avoid
-looping on WB_SYNC_NONE.
-
-(There is a narrow pre-existing theoretical window if a remote client
-issues SETATTR(shrink) immediately followed by SETATTR(extend) while
-another client still holds Fb and has not yet run async
-CEPH_I_WORK_VMTRUNCATE, because LOCK_XLOCK keeps Fb. However, that
-already affects newly started writeback passes via get_oldest_context(),
-and if worth addressing separately it could clamp writeback EOF to
-min(i_size, i_truncate_pagecache_size) while i_truncate_pending != 0.)
-
-3. Move the check into ceph_check_folio_before_write()
-
-Placing the check inside ceph_check_folio_before_write() -- right after
-the !dirty/!mapping and snapc checks and right before the
-folio_pos(folio) >= ceph_wbc->i_size check -- skips the check on non-dirty
-or non-matching folios, immediately uses the refreshed ceph_wbc->i_size
-for the EOF check, and lets the caller reuse the existing -E2BIG
-unlock-and-break path by returning -EAGAIN when locked_pages > 0.
-
-4. Commit message detail on OSD behavior
-
-In addition to the two TRIMTRUNC orderings described in the commit
-message, when the object does not exist yet at truncate time the MDS
-TRIMTRUNC is a no-op ("object dne, truncate is a no-op"). The stale-seq
-write then populates the object while leaving oi.truncate_seq at the old
-value (we confirmed oi.truncate_seq == 0 vs MDS truncate_seq == 2 via
-ceph-objectstore-tool). Readers using the newer seq then get zeros from
-the OSD read path (latent state), and the first subsequent write with
-the newer seq physically truncates the object back to T, turning [T, X)
-into a permanent on-disk hole.
-
-Also, on the companion ceph_fsync() patch
-(<1798096834.6B2CC7BE.002.4jw0dC023Dz3jxb@fangwg01>): note that Xiubo Li
-recently posted a more complete fix on Dec 19 ("[PATCH 1/4] ceph: don't
-lose the writeback error in fsync()", Message-ID:
-<20261219-ceph-writeback-fixes-v1-1-8acecdbadf26@clyso.com>) that also
-preserves the writeback error across -ERESTARTSYS signal restarts and
-ensures the final file_check_and_advance_wb_err() does not override an
-earlier writeback error.
-
-Best regards,
-Peng Yong
-
-
+Regards,
+Markus
