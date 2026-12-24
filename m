@@ -1,54 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798155943;
-	b=DTIWFJvcwvZhEzBti5CuSI7/TvCj30yYp8nL+Z7vJMxxswuJTKZJYqLLmwzBkfqVYBj3
-	 0z4YywYSEup9wsu+xOtk61BJ7MTNMSTc1F0M9yXnuqTsxm/pjdPY2sjYSDV+JLlIByU2F
-	 myeiUxWf5/8NYqBpkFEXGUOcPso5Bz0C3ItOvridT3TvX3XniZvVtbSoe+DPXtxzeWuu7
-	 3fZ2dZ6TxByb2XvA8eOYiKrHP6ulJ8c56BwdKNt+gLzZ+kuuf8LhJqjoXSC+k1jU++NOC
-	 8vrECLrSmJcllrfdVVRU9z6GCjZnkyhvz2XGY+fC+lfAE2naMMgQMsyhQi/EjJumJ9A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798155943;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=WolzfBT/OI0GQsH/a2ZovsRuyw1t6Izt70R78AF9gm8=;
-	b=uUDJe8YfmmlULKFh9JxfqNKojHbMhk9c+gdxWpT5G7xvl7IrklyjBIBJxWpmgevuVleu
-	 eGQYfamZn21pJcBb1O+94t6ltFBqjwvMS7EbZsO+p55LOgplSNd480oR2i29+3N52eo0s
-	 usvsdhcWUgMc0VRXQ+Gm26K22G7x+4PPy4eSpyGhSRwkynlBt/TIApY8Fx2cjkYFF3GVi
-	 tH9hmWgSAaFVgiwI33mKEEqQfHZUbsWU84txUyCYs4+zF/pf5S4Kv+K1vqfnBJkwSPkJZ
-	 rP1cZw0a3mKZoyyfVRMXyOzZGg1zJ3CtIVUgHk29A/RMsHSA2Jn+e125Im9AskTMg1g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UxArNDV+;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798155966;
+	b=QOXz+DXY/IgrhpojmBwBDkuBtHGDA8vlwRTqrxgDBgDWwgxtYgGmtdUVjLGuJTQnv2jS
+	 xVBFkx/5wxuHrnu5Ux+bFnNPx8YNPR0izxkqKM8PzLr8PajsRJ9rFZA3Ngx2AyzSWghti
+	 oWNVO6ptymJtGcayhCxYRnyaIsRBrnIfWHbaU+p6AOnObqtPwe6qNPa9aYoxB/5cCfuLW
+	 fsrCrIRD/VjtvICslHmfhZCRHHrKdT5MPPmFFjfqMltUiospMTr9JDKRW9I4Sc3gVcELl
+	 LoQEpVdRvm4o72R80ZjX14EGAZ5aj3J5pd5nu0bVmoPUrvJb/gk9GRlXXCSd56xbTUQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798155966;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=yV9CMXbjwMsHdvMHXNe8K2stqeYd/4v9JImvAhySXlw=;
+	b=pgzNoGj1tI37D8ARatKZLNXfVnuN08epQFdLwsDM1dQjKAOj3+4Q2PHQkszBEiWhgSVs
+	 EOWT/4mBbHZo1kKZ/GsUj9eyI860zfiSpjaA4bNET1QljYhxXWZoaZvA2uZusG63wvCXc
+	 1iMYkCX1w3MKaZVrK1q22UZ0rG94LYHXFJs/vjaZl6BcrQp/WagtqM78g4JbXHIzRMoBy
+	 oDVazc23d7adkmbfmiYouig1RHucgGIZ+xXgzItjvbiAx5Chgv/AZtwR4OV+OvEM9a4L+
+	 IAVOMxLC+/qFtZYnzN09HUtXrOSpetzZ7NkOLrkYOLPxKQEJtPziOjsyH/RoZYi0Zhg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eG6PQ1TW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 308E4606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 23:46:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eG6PQ1TW
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798155965;
+	b=jZEqvCiGx7hMVP6FN8efI5fzozbBbxYXvQyAuHqPqw7JXQUZFDedjg3dL4+T7BXzl70z
+	 I8vFooXXQ3HT+V8McMjDz5bUsrHtsyhcwSFBVQR18TtiPJJ1qbpFbAvfzhGR8FWFcjKnF
+	 Vn24hZyFvt9W09UJzTwTq7c7hvcAggVMifaENydpx/TVMPz57tBKr+7m3XCfS8g9KxN3Z
+	 KOw2oDOel/qji9uoqrg5UBxW909bQg/e6/VlnNlbvkuNZVsP01EzshCTEZez+91YSACuM
+	 Puq5zXsRocQlvLtV2uDRD5l1DQzPCwZ2A+bKNsleq4ip3NkB1bj8mAHMmybtU7ybr6g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798155965;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=yV9CMXbjwMsHdvMHXNe8K2stqeYd/4v9JImvAhySXlw=;
+	b=hhEBmmwJCwE/kcpGqnO16pmwXqRsXDMjLPIGbNjoGVi0/TZl4yjRVLi9HUuajKuG4vRl
+	 zTKFJzpHPShuIEazZsCZx3fEDbjJJfOfR28wLR55BHEDa0zLWSpG6ButA5c55o3SDjMN1
+	 +jsiEsEiUT7slHqjN4DkQnx27Ucdh0+FhURmfdRtnGuAv2mZJYlwyJSOHWLREQFIDgHVT
+	 OfiTTxnNydraSx3Z8/+BCHL8UmMFFDbegJ/33q+P/0lpRvn/MNxMsHveOPl5Zclokqw9w
+	 jYdGoKxvkIRBYwNPwuXs0CdMJgam1s9gRuldTAshtSExW/IM4iMH8ilMGPIKzPL+VaQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07470606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 23:45:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07470606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UxArNDV+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Wo
-	lzfBT/OI0GQsH/a2ZovsRuyw1t6Izt70R78AF9gm8=; b=UxArNDV+MIz2rSmrKh
-	OK1OTqUCv3txnISrNwYNJt8R+L1A/Kl0xcsIuG4H7K2vjsbrVlF9h85eDEboJfIL
-	yZn8mzl/jZPRnN/i0Ay6cdO1rGzUV771a2duuqO0n8gFjwa4D14FG5Qb3azemkz8
-	3VZtTjt31eowv+FgejU90hwMc=
-Received: from shaos.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3_0ybri1r8730SA--.57622S2;
-	Fri, 25 Dec 2026 07:45:32 +0800 (CST)
-From: Shawn Shao <shawnq1@163.com>
-To: jack@suse.cz
-Cc: linux-kernel@vger.kernel.org
-Subject: [PATCH] udf: bound LVID scanning to the declared extent
-Date: Thu, 24 Dec 2026 23:45:31 +0000
-Message-Id: <20261224234531.2358088-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.34.1
+	by smtp.kernel.org (Postfix) with ESMTPS id 299F01F000D9;
+	Thu, 24 Dec 2026 23:46:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798155965;
+	bh=yV9CMXbjwMsHdvMHXNe8K2stqeYd/4v9JImvAhySXlw=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=eG6PQ1TWML/0NrGpabZa9UDV3sbcLc0yB4XCukwHK/OyfrheWl5sBL+c1J0hc4Hox
+	 z1pOdrq4jEwaBFBbfi655NTd2METJBeaJBgwexaI50wN4EzsEDotN37xYmn7/wqlt6
+	 1uIdotZ+BzoT+WY7mynURMpu+YztO8w1mh2qSOC72ssvlqG5uQhS65ooByyZ+3rfPl
+	 0TVGq2PgC0P9npSbfz2kONS+VWpEFfw/O7KriH9Ao8VtxjAmyym2j5Caw3WIsoM94j
+	 S2zUBCKfQChzqSR3c1g/4kYyIRPMycdMuTG4Emze9/Us62EVJpIdiJxc1OrAtwa0j0
+	 etWXYMCogCVZA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A957557716;
+	Thu, 24 Dec 2026 23:46:04 +0000 (UTC)
+From: Danila Dergachev via B4 Relay <devnull+dderg.protonmail.com@kernel.org>
+Date: Fri, 25 Dec 2026 00:45:41 +0100
+Subject: [PATCH] drm/nouveau/dp: Skip zero-sized AUX transfers on all
+ GSP-RM boards
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,45 +83,116 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3_0ybri1r8730SA--.57622S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ArW7KrykXw4Dtw4UtF1kXwb_yoW8XrW7pF
-	y2kFn2y3srJw10va4ava18WryxWaykCF4UArZrXw1YyFy5ta4Sqan3t3WjqFy8WFs7Gw4Y
-	vrnYgFy3A3y3CaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Ul1v-UUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8hz4B2strpxaGQAA3m
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261225-nouveau-edid-segment-v1-1-9101fb741293@protonmail.com>
+X-B4-Tracking: v=1; b=H4sIAKSuLWsC/yXMQQqDQAxG4atI1g1osC68SulCza+N4Fgmjgji3
+ Tttl9/ivZMc0eDUFidF7Oa2hozqVtDw6sIENs0mKaWpRO4c1rSjSww1Zce0IGwsCkU9okbZU07
+ fEaMdv+3j+benfsawfV90XR+YaqgKeAAAAA==
+X-Change-ID: 20261225-nouveau-edid-segment-2dede4fe4e0b
+To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Danila Dergachev <dderg@protonmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798155964; l=3500;
+ i=dderg@protonmail.com; s=20261224; h=from:subject:message-id;
+ bh=y+pKHLiqm0yVQJgJqjimI+y2WM4YMdQZPbGbbyqeMBk=;
+ b=p5jhSV0JsLNlUZ/+6Bws5JsBZEptL0YSEvg4PzoULIqEN+Zj8BJB0BFDBncO5TaZFBd6XUIM8
+ HUBiaexaeefBAeLoBLJoArz45MewVX3BqP9N4YaAZN7vO6J7uW1cos+
+X-Developer-Key: i=dderg@protonmail.com; a=ed25519;
+ pk=h+8z5TnHTwRNEhiyJa3w1aPSP921hfFLUwUKWlQQlhM=
+X-Endpoint-Received: by B4 Relay for dderg@protonmail.com/20261224 with
+ auth_id=1992
+X-Original-From: Danila Dergachev <dderg@protonmail.com>
+Reply-To: dderg@protonmail.com
+Content-Transfer-Encoding: 7bit
 
-The LVID loop subtracts a block size from loc.extLength after each
-LVID. If the extent length is not block-aligned, the unsigned subtraction
-wraps and the loop keeps scanning beyond the extent declared by the Logical
-Volume Descriptor.
+From: Danila Dergachev <dderg@protonmail.com>
 
-Require a complete block to remain before reading another LVID. This keeps
-the scan within the declared extent and prevents malformed media from making
-mount scan the rest of the device.
+EDID blocks 2 and up cannot be read over DisplayPort when GSP-RM drives
+the AUX channel. They come back as copies of blocks 0 and 1, so every
+mode a monitor describes only in those blocks is missing.
 
-Fixes: a47241cdeee2 ("udf: Prevent stack overflow on corrupted filesystem mount")
-Signed-off-by: Shawn Shao <shawnq1@163.com>
+A Samsung Odyssey G93SC has three EDID blocks. On an RTX 4090 (AD102,
+RM 570.144) its third block, a DisplayID extension, reads back as the
+base block, which edid-decode reports as
+
+  Block 2, Unknown EDID Extension Block 0x00
+
+and none of the monitor's 5120x1440 modes are listed. The kernel log
+also shows GSP rejecting AUX transactions, 16 times during boot on
+this machine:
+
+  gsp: cli:0xc1d00001 obj:0x00730000 ctrl cmd:0x00731341 failed: 0x0000ffff
+  [drm] *ERROR* DP-2: invalid native reply 0x03
+
+drm_dp_i2c_xfer() starts every I2C message with a zero-sized,
+address-only transaction that has MOT set. r535_dp_aux_xfer() sends
+every address-only transaction as a write with MOT cleared, which ends
+the I2C transaction instead of starting one. For blocks 2 and up that
+stop comes between the write to the E-DDC segment pointer and the read
+that follows. A sink resets the segment pointer on a stop, so the read
+returns segment 0 again.
+
+Commit f0ddbb1eed18 ("drm/dp: add option to disable zero sized address
+only transactions.") lets a driver leave those transactions out, and
+nouveau asks for that on GB202 and newer. Ask for it whenever GSP-RM is
+in use instead: r535_dp_aux_xfer() is shared by every GSP-RM board.
+
+With this patch, block 2 reads as a DisplayID extension, the 5120x1440
+modes that fit the link without DSC are listed, and the errors above
+are gone. Tested on the hardware above only: no other GPU generation,
+RM version or sink was tried.
+
+This bug was found and this patch, including its changelog, was written
+with an AI coding assistant (Claude Code). It was built and tested on
+real hardware as described.
+
+Fixes: 9e9944449023 ("drm/nouveau/disp/r535: initial support")
+Signed-off-by: Danila Dergachev <dderg@protonmail.com>
 ---
-Tested: QEMU mount of a hand-built 4 GiB UDF image: the one-byte extent took 83.5 s on the unmodified kernel and 2.4 s with this change; the 2048-byte control took 2.4 s.
-Patch and validation summary: https://gist.github.com/shaos26/210367f31a7c8b7aee345bdd0ab7c4a6
+I have the hardware described in the patch at hand (RTX 4090 with a
+monitor whose EDID has three blocks) and can test other approaches or
+a narrower condition on it.
+---
+ drivers/gpu/drm/nouveau/nouveau_connector.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-fs/udf/super.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/fs/udf/super.c b/fs/udf/super.c
-index 075d76bd6cf32..630d2345851d1 100644
---- a/fs/udf/super.c
-+++ b/fs/udf/super.c
-@@ -1750,8 +1750,8 @@ static void udf_load_logicalvolint(struct super_block *sb, struct kernel_extent_
+diff --git a/drivers/gpu/drm/nouveau/nouveau_connector.c b/drivers/gpu/drm/nouveau/nouveau_connector.c
+index ebaa29fcd..0bf762746 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_connector.c
++++ b/drivers/gpu/drm/nouveau/nouveau_connector.c
+@@ -49,6 +49,8 @@
+ #include <nvif/class.h>
+ #include <nvif/if0011.h>
  
- 	while (++indirections <= UDF_MAX_LVID_NESTING) {
- 		final_bh = NULL;
--		while (loc.extLength > 0 &&
--			(bh = udf_read_tagged(sb, loc.extLocation,
-+		while (loc.extLength >= sb->s_blocksize &&
-+		       (bh = udf_read_tagged(sb, loc.extLocation,
- 					loc.extLocation, &ident))) {
- 			if (ident != TAG_IDENT_LVID) {
- 				brelse(bh);
++#include <subdev/gsp.h>
++
+ struct drm_display_mode *
+ nouveau_conn_native_mode(struct drm_connector *connector)
+ {
+@@ -1534,7 +1536,11 @@ nouveau_connector_create(struct drm_device *dev, int index)
+ 		nv_connector->aux.drm_dev = dev;
+ 		nv_connector->aux.transfer = nouveau_connector_aux_xfer;
+ 		nv_connector->aux.name = connector->name;
+-		if (disp->disp.object.oclass >= GB202_DISP)
++		/* r535_dp_aux_xfer() turns every address-only transaction into
++		 * an I2C stop, which resets the E-DDC segment pointer before
++		 * EDID blocks 2 and up are read.
++		 */
++		if (nvkm_gsp_rm(nvxx_device(drm)->gsp))
+ 			nv_connector->aux.no_zero_sized = true;
+ 		drm_dp_aux_init(&nv_connector->aux);
+ 		break;
+
+---
+base-commit: 5eb3613c6c87bfb44d8c5758d021aee28320622b
+change-id: 20261225-nouveau-edid-segment-2dede4fe4e0b
+
+Best regards,
+--  
+Danila Dergachev <dderg@protonmail.com>
+
 
