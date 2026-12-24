@@ -1,100 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798109158;
-	b=NVXIfDersj6zegWmDcpGlduapAAfqBJscH/0o/v0KF1yYl0YOmq9hhB9OivlwbhDBIbO
-	 Y+sg3u8IvJcd1SMa/nzTzpfWw/AWY/AVB5UlZpbwdzy+g1nIWuddD4/bUbJnU9RnHHiWr
-	 KyYdB5Llt5EujfYRSAAwUfBdpG7VhYDSf46JjL0hxEEelX815Si51B2VyCggiry9p1qfs
-	 Kdfdk7jrKYELGbKFD6OzCmBQ1e4pWYgqJN9qV80V5ookIWalCyg/dShtBq6aSUv4BUc/m
-	 nyXm8GC5QQa2Ek+0jIJvph40yQQDjPYm4L9SJhs++fQsk69vIyVU6KhqYny62we3hVg==
+	t=1798109161;
+	b=5ICDvp+hY7nDw/Yfp55oRvgpE3ra8BVwgh6DuQIF8drkYO6rpu7oWT0NrqwnGHRf5t5Y
+	 GgnWLczkWUVytsPXPxGFFkfYKOZyLdSntUk4WE6brNNVff3au//qUOJdopLsPK1C3RrnZ
+	 HgdKUqbv6yvR7cffVuSVW49IfXMDwM3u2/8PkkocW1WeWH5gDsJgRtPr6/jIc0LeNsKL4
+	 oUDXB7MKuXdFKW0u8CfVV8R9qWvpJwsxGscWrdHeao5Kk+7pN033yTMuSGoZvX9NOKASV
+	 MJwxdBDfS8mWbiVNripMY0QO3t5+14Q3ITK3pfX501Bhbbxj00mWrVqm93tsN1zB9aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798109158;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=aA0qrCy8RXLeBk7jymJmuKdnXavjrrKD6BRC7G/veV8=;
-	b=K6n/yyqZXP28FI1ltbAHtKqd1wY8c9ki+c6Fqc7bNMKBM7iGy6fYmLMXzEtQQAA9lee9
-	 ZmvQDRCc5UzaGvNA72/mK2zWp/VUUCqZCgQcmzC5lCd1FXRxiVjRBv7iAEkeq5slOZBFg
-	 FLQnIIvjQemv9gSP9oEiMBSF2MNDvB4DQUuGqfeOv4rENUD5zvq+PrMvPCSfXQ3JoD0dS
-	 s9kLO7uWQfL+RytytIlC53wRWwTfKs3dVIMeBtoGLJNclFUjkMxueHxmLJD8fsBZw3z+i
-	 gWKpepHN++qAskGUAhSOqUOqcZrFpNoksjkG9gYOHLmUR7rZKEWxv1S0QjJdz5U6DYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798109161;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=A4Nhm1lMimM8ZKuuWJIRTP2qXoOqXRFJZ5vnSW/f3ZI=;
+	b=aIjky4VJQssRrFbMOtXZHPhZcL87YZHUlmsHXayMaIbyOGiQtq82JdqeRYmKHBwUVPH6
+	 ilyCoVHW6zKa8eIN1xKpWj6/kKKMtmiM8S/2X7+H1jx0d5tKZSwStiywULv4NJwmOlVyd
+	 Z2HvoFgf++GGg1KT34dqYgEfsHSMoAtKCIaWM5RRM1r1My46CHzkiyxpSGFWPkAuQl7P+
+	 p2WPC+01fmwibTC3jyIO+J1eqw4O76O4z6AnIRhjEvTLgg3TRdkwGiySw34clDWFGdI6+
+	 No+XvNquLo/TkQdt+6XOEtzuDjmZrDHgPDoXWNtQneQ5gPvuXyqdpcFOKL7+A4Rjq8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rezCQ6vH;
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmvIx0zL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03761606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 10:45:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03761606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA598606A31F;
+	Thu, 24 Dec 2026 10:46:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rezCQ6vH
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso1826620c88.0
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 02:45:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798109157; x=1798713957; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aA0qrCy8RXLeBk7jymJmuKdnXavjrrKD6BRC7G/veV8=;
-        b=rezCQ6vH3oAWoEaR4+wRPqvhwo0vRLCz+MQqblq/t5ARmcoXm8PHgD9JT682vicc1m
-         6bawQ9/HkqJs7v6MazlL+sQFMRIpQztvP12WTN3bcBwwsJOqP3rsJSt4YDPRP+COvabA
-         BLHjjZCQOlYIAsjqREYdC4uKwZjTJdmJ0zFccDALTr6x5bYeHOgGxsYhBZNOR4GCZI8o
-         7Se0VodON8XNgQCwJbBd6J91pKiHYbfhPyfVixl9A6MywO3l2M/7oqaYTOVCVVe4oLz8
-         D588Be1ObiMj1j3od4WrY+CzhubWP7w5mnWpBMtfmjCJFiDgoYBJLTKhHMmjPQq5INo8
-         RT/Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798109157; x=1798713957;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aA0qrCy8RXLeBk7jymJmuKdnXavjrrKD6BRC7G/veV8=;
-        b=BtISWCcbb/wQZKdL1Y4IVK+f8aj7dvnfrZoWW1VhFNmCdCM4iTxvmtSbIrMj5Z5eVK
-         3GmYc5O2HbMm8hB+9/H/LyjRgN8gMIKoGseFRPabtJrObT3LpCSn1ptb0D+Kw8s/RVpL
-         VTN3ShBYq/vK4hI+/+/Yi//xRuVOBfkr6mt6r4Xj5WD1PhEEh2U7QR2HQcJQ8fDWtV5L
-         wV7YndGgPEpcWWub5/g0FJ2WM88OYLcJUwThxw8/qvhH2Kpt/TQW3a7rf4nN1JJyB1/b
-         WhAR1ra8XuleQ+q8Qp1f+Z046YyToFQVO3KeYKIK3pWmb+dIPGHX6AAvmyBXGuw6hYaw
-         LDcg==
-X-Forwarded-Encrypted: i=1; AL+hErGQIxRzvkOArNY4XMy3RZA0sbKqzxN8z5Toa0vu8qHluCj36C1zX0cv7MCziPMKNvMTQgbaX5ZFXQwti0w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMzr7PGp85qCxmmUtRzP49KhHURRL6KTtfgB3/KkbWNY7DhH7+
-	w9PGdCNtn7leYTAGBtlZinPHkVXi79rrZHNyT+EYWr1XkDfW4QyTZGzrTVdfaem5
-X-Gm-Gg: AZFdTZczT/SOcfqX+MtbeO5759gAVqaae7UJ88GPAaiv/CaQ96BWID/8cUAGGk/b+5y
-	Uw0J/CfAhBx5REBVw7Octfkb0WMTmiz/5fRVbcZUxuZH5Zn8+L2QxH1BNw7BP3SzpDTnBNEXFXo
-	jWinZe1g7C0V1kk2+JmFGrzz1Etj/ZWcMT4xY3xiihWRRUtLXLu+/dSSXvPBb2r+e/VolX9ieEE
-	q8/hCRXaVO2Ss/9Hj1tOq83pckNaGaJrjkqf+RC+UZhzVkNg1rboQGntsJAoDa8S5XqG9HPn5Cn
-	3T2rKJHN2mLePNEMu3Pxd6Pn9TWj9ZjYBsviotiqnPJt7tqNH8v39uaxKs3zBIM2Bo48yBNWGrk
-	y+F2GsbxUFsahRcgiW7md3NlhCCBz6Wx4ZqJGbsrijVjAlHKUMRzoHgd7If2FOGw0NSwM+fiT/0
-	6WLrWCOfuwCcjkQpsRUf7401uHZKK8QPrk2ynuV0MBhPAGjeX85A9VUs10JW7AtojAMIeUwrrjm
-	sKAO7TinBrCVPhyEp2ztcaHakdXaiMxD7BbsR36SgFT31eWHjmtdiWPBp4Hsnyeie0IPLJ6K/Su
-	XJG7OrQgQoBVzUO3NloaLl9B/1AcXiksnnCjetaAKewIjvD1HJHaJPsCnxD5fHiyU9XNsfoyokP
-	qfZQc5nkiJwNYsYw97xW3Crosv3M8yMELvqO/Tjj6
-X-Received: by 2002:a05:7300:1150:20b0:38d:1c2:d950 with SMTP id 5a478bee46e88-38d01c2dacamr6956714eec.31.1798109157072;
-        Thu, 24 Dec 2026 02:45:57 -0800 (PST)
-Received: from Soun.skbroadband ([211.176.214.155])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1d542840sm5366578eec.20.2026.12.24.02.45.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 02:45:56 -0800 (PST)
-From: Kyungjae Lee <holyting07@gmail.com>
-To: vkuznets@redhat.com,
-	seanjc@google.com,
-	pbonzini@redhat.com
-Cc: tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	hpa@zytor.com,
-	dwmw2@infradead.org,
-	x86@kernel.org,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] KVM: x86: Don't write SynIC messages into SMRAM
-Date: Thu, 24 Dec 2026 19:45:41 +0900
-Message-ID: <20261224104541.2811846-1-holyting07@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZmvIx0zL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE0B61F000DA;
+	Thu, 24 Dec 2026 10:46:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798109161;
+	bh=A4Nhm1lMimM8ZKuuWJIRTP2qXoOqXRFJZ5vnSW/f3ZI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZmvIx0zLox8b3gZ+00REX2+jpjEVGeeedN3h5P81Zwl6A+r2Aiw7rTxvn5MFHSjUN
+	 K+B0rQ/3J46HNNu7IseUHwu9Vy1OSe24BvBCbN20jf9Z75JZeXEaDjhkWHeHvdM+c5
+	 imQrxOyBKp42SGzKY3isHrLZvc2/zfHDbGiAN1WK0I9AwzfWD0sBl4vlTxZu6umWm1
+	 MNP1C3rMnOG5xyfuTcgnkFeaHW5lBu1nfhekAVmAHhhZ2L4BaSfZDBhlkQysY53Oam
+	 z1fBDthDh/ETzBitp20I1chHYB1sX4B19GhcAgJzFcOzBgN9pwBnCVLOf1v2QwVOuZ
+	 Q56MCwA9rk4ow==
+Date: Thu, 24 Dec 2026 11:45:58 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Yushan Li <yushan.li@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Jonathan Corbet <corbet@lwn.net>, Jie Gan <jie.gan@oss.qualcomm.com>, 
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-doc@vger.kernel.org
+Subject: Re: [PATCH 1/9] dt-bindings: sram: qcom,imem: Add dump-table-sram
+ subnode
+Message-ID: <20261224-majestic-hospitable-turtle-cceafb@quoll>
+References: <20261223-memory_dump-v1-0-d2c00c463ee4@oss.qualcomm.com>
+ <20261223-memory_dump-v1-1-d2c00c463ee4@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,105 +62,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261223-memory_dump-v1-1-d2c00c463ee4@oss.qualcomm.com>
 
-Access the SynIC message page through the default address space instead of
-the vCPU's current address space when delivering a message.
+On Wed, Dec 23, 2026 at 04:57:02PM +0800, Yushan Li wrote:
+> After a crash that ends in a warm reset, the Qualcomm firmware
+> locates the dump table through two words kept in always-on SRAM:
+> the physical address of the table and its total size. Their offsets
+> depend on the SoC's SRAM layout.
+> 
+> Add a qcom,dump-table binding describing these two locations as the
+> "reg" entries (table base address, then total size), and allow it as
+> a dump-table-sram@<offset> subnode of qcom,imem.
+> 
+> The firmware parses dump table entries in one of two layouts, 48 or
+> 56 bytes per entry, depending on the SoC. Express this with a generic
+> fallback compatible, qcom,dump-table-48 or qcom,dump-table-56, behind
+> the SoC-specific one.
+> 
+> Co-developed-by: Jie Gan <jie.gan@oss.qualcomm.com>
+> Signed-off-by: Jie Gan <jie.gan@oss.qualcomm.com>
+> Signed-off-by: Yushan Li <yushan.li@oss.qualcomm.com>
+> ---
+>  .../bindings/soc/qcom/qcom,dump-table.yaml         | 66 ++++++++++++++++++++++
+>  .../devicetree/bindings/sram/qcom,imem.yaml        | 13 +++++
+>  2 files changed, 79 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/soc/qcom/qcom,dump-table.yaml b/Documentation/devicetree/bindings/soc/qcom/qcom,dump-table.yaml
+> new file mode 100644
+> index 000000000000..78d8a4ceffd0
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/soc/qcom/qcom,dump-table.yaml
+> @@ -0,0 +1,66 @@
+> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/soc/qcom/qcom,dump-table.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Qualcomm dump table IMEM region
+> +
+> +maintainers:
+> +  - Jie Gan <jie.gan@oss.qualcomm.com>
+> +  - Yushan Li <yushan.li@oss.qualcomm.com>
+> +
+> +description:
+> +  Region in Qualcomm IMEM used to expose the location of the dump table and
+> +  its total size to firmware after a crash. The fallback compatible tells
+> +  which entry layout the firmware parses, 48 or 56 bytes per entry.
+> +
+> +properties:
+> +  compatible:
+> +    oneOf:
+> +      - items:
+> +          - enum:
+> +              - qcom,eliza-dump-table
+> +              - qcom,hamoa-dump-table
+> +              - qcom,kaanapali-dump-table
+> +              - qcom,kodiak-dump-table
+> +              - qcom,lemans-dump-table
 
-KVM processes synthetic timers before entering the guest, regardless of
-whether the vCPU is in SMM.  If a timer expires while the vCPU is in SMM,
-the message goes through the SMM address space.  The message page belongs
-to the OS and KVM doesn't check its address against SMRAM, so the message
-can end up in SMRAM, which the OS can't access.
+There is no such soc compatible upstream.
 
-Everything else that KVM updates asynchronously on behalf of the OS, e.g.
-steal time, kvmclock and async #PF, already uses the default address space.
+> +              - qcom,monaco-dump-table
+> +              - qcom,shikra-dump-table
+> +              - qcom,sm8750-dump-table
+> +              - qcom,talos-dump-table
+> +          - const: qcom,dump-table-48
+> +      - items:
+> +          - enum:
+> +              - qcom,glymur-dump-table
+> +              - qcom,nord-dump-table
+> +          - const: qcom,dump-table-56
+> +
 
-An AI assistant was used to find the bug and to write the fix.
+Parent device - so IMEM - defines the layout, thus nothing like this is
+needed.
 
-Fixes: 1f4b34f825e8 ("kvm/x86: Hyper-V SynIC timers")
-Cc: stable@vger.kernel.org
-Signed-off-by: Kyungjae Lee <holyting07@gmail.com>
----
-Tested in VMs with kvm_intel, and with kvm_amd under QEMU TCG: a timer that
-expires in SMM no longer changes SMRAM, and the OS gets its message.  KVM
-selftests and the Hyper-V kvm-unit-tests show no new failures.
 
-This touches the same lines as "KVM: x86: hyperv: Deliver higher-plane SynIC
-messages through overlays" [1], which keeps the vCPU accessors for plane 0.
-
-I'll send a reproducer to the maintainers privately.
-
-[1] https://lore.kernel.org/kvm/20261113183448.84094-18-dwmw2@infradead.org
-
- arch/x86/kvm/hyperv.c | 32 ++++++++++++++++++--------------
- 1 file changed, 18 insertions(+), 14 deletions(-)
-
-diff --git a/arch/x86/kvm/hyperv.c b/arch/x86/kvm/hyperv.c
-index eaa44b68dcc5..b4e7d497db32 100644
---- a/arch/x86/kvm/hyperv.c
-+++ b/arch/x86/kvm/hyperv.c
-@@ -774,7 +774,7 @@ static int stimer_get_count(struct kvm_vcpu_hv_stimer *stimer, u64 *pcount)
- static int synic_deliver_msg(struct kvm_vcpu_hv_synic *synic, u32 sint,
- 			     struct hv_message *src_msg, bool no_retry)
- {
--	struct kvm_vcpu *vcpu = hv_synic_to_vcpu(synic);
-+	struct kvm *kvm = hv_synic_to_vcpu(synic)->kvm;
- 	int msg_off = offsetof(struct hv_message_page, sint_message[sint]);
- 	gfn_t msg_page_gfn;
- 	struct hv_message_header hv_hdr;
-@@ -790,11 +790,15 @@ static int synic_deliver_msg(struct kvm_vcpu_hv_synic *synic, u32 sint,
- 	 * .msg_pending before checking .message_type.  However, this function
- 	 * is only called in vcpu context so the entire update is atomic from
- 	 * guest POV and thus the exact order here doesn't matter.
-+	 *
-+	 * The message page belongs to the OS.  Don't use the vCPU's current
-+	 * address space, the timer may expire while the vCPU is in SMM and
-+	 * the message must not end up in SMRAM.
- 	 */
--	r = kvm_vcpu_read_guest_page(vcpu, msg_page_gfn, &hv_hdr.message_type,
--				     msg_off + offsetof(struct hv_message,
--							header.message_type),
--				     sizeof(hv_hdr.message_type));
-+	r = kvm_read_guest_page(kvm, msg_page_gfn, &hv_hdr.message_type,
-+				msg_off + offsetof(struct hv_message,
-+						   header.message_type),
-+				sizeof(hv_hdr.message_type));
- 	if (r < 0)
- 		return r;
- 
-@@ -805,20 +809,20 @@ static int synic_deliver_msg(struct kvm_vcpu_hv_synic *synic, u32 sint,
- 		hv_hdr.message_flags.asu8 = 0;
- 		hv_hdr.message_flags.msg_pending = 1;
- 
--		r = kvm_vcpu_write_guest_page(vcpu, msg_page_gfn,
--					      &hv_hdr.message_flags,
--					      msg_off +
--					      offsetof(struct hv_message,
--						       header.message_flags),
--					      sizeof(hv_hdr.message_flags));
-+		r = kvm_write_guest_page(kvm, msg_page_gfn,
-+					 &hv_hdr.message_flags,
-+					 msg_off +
-+					 offsetof(struct hv_message,
-+						  header.message_flags),
-+					 sizeof(hv_hdr.message_flags));
- 		if (r < 0)
- 			return r;
- 		return -EAGAIN;
- 	}
- 
--	r = kvm_vcpu_write_guest_page(vcpu, msg_page_gfn, src_msg, msg_off,
--				      sizeof(src_msg->header) +
--				      src_msg->header.payload_size);
-+	r = kvm_write_guest_page(kvm, msg_page_gfn, src_msg, msg_off,
-+				 sizeof(src_msg->header) +
-+				 src_msg->header.payload_size);
- 	if (r < 0)
- 		return r;
- 
-
-base-commit: 692aec42b44998269c8c70b6160b127308bc9114
--- 
-2.43.0
+Best regards,
+Krzysztof
 
