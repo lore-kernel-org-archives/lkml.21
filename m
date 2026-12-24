@@ -1,78 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.240
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798081680;
-	b=KlXLuFRJwXW+6QJhRlgTDd8X0wQxZnJvfgGMi4vsaMfjS/2rjFb4DZ2tETjr7HRctVuj
-	 v/PVb2d13fNu+R1eHdkbGkPwuAVHvFvhwLh0CwCt8JFjS3t9EMtYan2SHMdiflpSbAdyF
-	 cqc9PVUfg+Y7kp+T6nse9TJx25GXttIYDdXo1p7nRUXz+BPhq1jvggu5w2ei9weNSNmxF
-	 Jbs7Eyj4Va43W/2AyI7bHOvMKR0SbziDVy5OM3oFphwZSb9BrXljs2CZ5FMTBYlHoqZBK
-	 6Ia33PXpsqZUtXXgiJuU5WR65LVX8ayAEojdzsx9eIr02Zf4I8LIXl6+fuus814+7+w==
+	t=1798081875;
+	b=Dq+erF6EhoSTqE3GNzM0Igm6SNLgvyBf9wbJdIW93c6GL15HcmesxNqO/zTqi21ZXC9h
+	 4BzSG4QRNmE7JpmvVsi2E9Wopjyu57xmCTJh87G+K/5EZ5qbWbDICROhHhxAHYWqtYXyj
+	 NzuwpvI67Q6q2vGdsJc2LUcf11NbXG/Gx2sqT1LRTUYhGHiwQmtR7EAmQFgEUNq1XmtqV
+	 PanWozOseDKGL+uZWvVuSfsaGlUpuyCUGOUHW2x8d94dWiatPi1zgLSAg+aSxOZ22TPur
+	 X/s20Tx9ThiWUu9TcIq5gE6bW0/5/q7GsTwgwq49r806q4bfcOuIdvr/D6Wfkab4OgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798081680;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2ZVMbpW5vtd+cFBMV05OjMU3lOgqVoRopzBTn7agtQ8=;
-	b=BqxzKqeWo2BXIAgivriFmcLPgaKZ+fVntfgUo8TxRIc6OJg9PBqKes0yhQTnzVawTxK4
-	 Xn3KeLLEvBPczBh5EkkZ9/W/cFmzM4+hQMcfjR7bhlmACGJRJI2mthLWVLiqPB0/3VluY
-	 LwW2/L+kAYYXnQvbUnQ3mSp1S9IEMF7v3YQmBUi+dzG2LkA9xbcr1k6RIAxvYcs0uBoAr
-	 4UO1rhEvPcBrftKioHQ3p7lJocIHH8i1bDvwx90B5hiWFTRDVBfi+tcuEW0AqSPSaxSx6
-	 o6x8nQOZ+p8ruAAZnNhY6nR3/QDVrnRCY0l6TQkNHRL3btFwM/OwySIBPxv92H1//rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798081875;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=1MEOtN2DI/8n5xJXySNjR1yMsHucQhPzelZ3MLyxqnA=;
+	b=qmHiusDhrt5ofrWzZ1gU6Armt6DweHgMHikSuVnvvcKsgWUrCvnrEzfCpnd88M7IB1L7
+	 QAuEg1xPmp9XOoOdC6OkfjSma+v2lbbEar++5ISrT7+ThZNYXP+1AIuCHWCpDqO5u9LQV
+	 rHs63PnncRdaFX48df4YWXDacHDVykowGBC1PzSN3f66ccfM2Sq/meGJvCn9rdVg6/qFb
+	 8FN4+1jn2hs4dkDDlK7Fp9wPu2TRgz699eVVtKWo/OLoFvj4jOAHzVs5i06vgUoMAP8W1
+	 8m7utvL1cCD91xO2HUtOYquyLsmiHYVcWARzSbTbvcQC81sDCWf0o9UeLoqecrenl9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=zsgcceNr;
-	arc=none smtp.remote-ip=203.205.221.240
-Received: from out203-205-221-240.mail.qq.com (out203-205-221-240.mail.qq.com [203.205.221.240])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hcpfEUbN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF42E606A31A;
-	Thu, 24 Dec 2026 03:07:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF42E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36A8E606A31A;
+	Thu, 24 Dec 2026 03:11:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=zsgcceNr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798081675; bh=2ZVMbpW5vtd+cFBMV05OjMU3lOgqVoRopzBTn7agtQ8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zsgcceNrc0pUnOuYi7HzI24jG9IophQk7SDfwjHrLUxyQ9sU2Nihb5x+4/oBdB4/o
-	 A9vnI3gaku45gV3I7JNOCeqcUzdxwKd++lMwzLqAnRmcGrFq7IoWSn0JcmtyIC9+yL
-	 DETDjnykn8eD7Pgdwe2AjCeZgLXjP/i3qnrS8BcM=
-Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id 1F4382AC; Thu, 24 Dec 2026 11:07:52 +0800
-X-QQ-mid: xmsmtpt1798081672tlcinwdad
-Message-ID: <tencent_5B9FC54A7EA1A90AB74D2C6DA2D67D503A05@qq.com>
-X-QQ-XMAILINFO: OIJV+wUmQOUAppuvKFS5bUoThPtw7AFpGYzKBAbsDeUHvOMSUSVnyoJ9lQpWsy
-	 Po3AKi76QwM96DXrhDPsrqBOMQKGAdMq93Uzj933D1qtQW7D0TSK+A0ogv9XswRtXBHnvblhRT54
-	 Qq481g1OVS1vmoObKs1bwVsZeobxd2LICFI7utEMXpXQET+yCd6SYz2nkhDzai4tiOVwq/9fK17P
-	 HaUCg+Y/wBUxH5y4nhOmjQSs1OO0OvgPmUHy5dyk2i9O+0+Tjp1iRsMmkDAABSa/en53KE5aZUVR
-	 rtXdltQHUAlphOtXxBnM/8N6K8CGXj4qLI2FViV/BCtVD22UA5Yfl4m1uJ8fO2shqyWXb7XhYBPg
-	 fx+yahiQFWmTIR/JQHHBZpMPPsjPjjaevbc8dEji5gXaNPiBUAtE7SUMnOnsPMPVr4hpelosd4oL
-	 ZAkG6WCmE94PJPwDnU+w/I0wSBu9P0K4pQjIYmWvud/HsoYoNRAOQxuznWjRjhFH12BAU/H11/lT
-	 xUvB8zqNww89i1hqK8rD0EHHuJn9nabaZrfDM5/zdGjSDOlnFEt42UUwFCcjf4YxbfGZ/iBfO+gW
-	 sIjLrxHpZZRqTLRO8YghpQxhYtpzZV54DdB28x6kM38hTUfDmXqcOtcTORijG2dKJwOYz5PnetHc
-	 floCFoXv/H7qx/Qv+fAd/0U18CMC0iOpaUsBj+Mae02LJIjxvCfFmecfco/Hzpqdeqr48aeKs1t7
-	 pxR9N03FhAqYBNkrhYCdK12KGNs495sjGqcUrGEtgIOpBIWAMfNzSv74NqOx+Gv2Bc998VtBVdPP
-	 zvCs51PZ97ysEjXJexYw+8hACJGco4YHYvXY1QvYRILxKS8rWPF2VS8Q8sjS55j9Wz7CSq0npOPG
-	 2ZzMffuv+alt+3V/Tx8xiHab0My79Py/vyHXeiIdSMRkHBXPMKp5irk9byp9fEBprjWLxltdw7WJ
-	 qlzzNhjJCBAMJ+qEklEu/WW3iYaFuAMVf0Bn1aNSgc7P9gXZQhIClSrsQoyPRkJgO+QnRIg9Ugwq
-	 RzevK2wS6s4CvpwKWtp6vOTtqyD5L5T/kCku4uq+WJLsGDOTHazZxwnyeeU1CHAuFC2tZsYg==
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
-From: Shuai Liu <847807867@qq.com>
-To: linux-fsdevel@vger.kernel.org
-Cc: slava@dubeyko.com,
-	glaubitz@physik.fu-berlin.de,
-	frank.li@vivo.com,
-	syzbot+0bd31fddddb14dd36714@syzkaller.appspotmail.com,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] hfsplus: do not extend the allocation file from its own writeback
-Date: Thu, 24 Dec 2026 11:07:52 +0800
-X-OQ-MSGID: <20261224030752.1300246-1-847807867@qq.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <6b2bbe01.17e21be8.380889.04b4.GAE@google.com>
-References: <6b2bbe01.17e21be8.380889.04b4.GAE@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hcpfEUbN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6650B1F000D9;
+	Thu, 24 Dec 2026 03:11:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798081874;
+	bh=1MEOtN2DI/8n5xJXySNjR1yMsHucQhPzelZ3MLyxqnA=;
+	h=Date:From:To:Cc:Subject;
+	b=hcpfEUbNXmgk5v3IOFfx4ALOLqzFBjBWytjLR5a36l1MiD+KtbdbhDFidmSlU+bwD
+	 CcssRum9saCzS9UWObI4mk/PVaJyYeYRWAEwso8TozcLbPCoWZyz4BsPY0iyArd9ML
+	 1XHSO9ZI4wr3VhM/ihZNg8dqEXVgOCjqR2pJmSsI4Ku6YIMSSS/1OezLroIknZ+cgd
+	 lsgekB0HtusQCFIPAVuvcShakNZvdOM+ImrDLTWVoFXMxdcKc5CLjJgNY7znzPET9s
+	 PdoTBH3IWtuZ9LlzkKgKyEoyouHwCWJvjty6+VKMUhnnt4LWWFecYOy6krQR/r11Ue
+	 Maw9YzBsJqzWA==
+Received: by venus (Postfix, from userid 1000)
+	id 33EDFDBA334; Thu, 24 Dec 2026 04:11:12 +0100 (CET)
+Date: Thu, 24 Dec 2026 04:11:12 +0100
+From: Sebastian Reichel <sre@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org
+Subject: [GIT PULL] power-supply changes for 7.5
+Message-ID: <ayyNEdpSopLaKDtl@saturn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,79 +56,405 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="ocmy6vpzxlunueag"
+Content-Disposition: inline
 
-A crafted catalog record can expose the allocation file (cnid 6) to
-userspace: hfsplus_lookup() passes the recorded cnid to hfsplus_iget()
-without checking that it is a user cnid.  The resulting inode gets
-i_mode = S_IFREG with empty_iops, so a truncate() falls back to
-simple_setattr() and grows i_size without touching hip->fs_blocks.
 
-Commit 34ee5f8c2198 ("hfsplus: take the bitmap page lock for
-allocate/free") made hfsplus_block_allocate() lock the bitmap page.
-The allocation file holds the bitmap itself, so when a dirty bitmap
-folio beyond hip->fs_blocks is written back, __block_write_full_folio()
-calls hfsplus_get_block() with create = 1 on the allocation file inode.
-That path calls hfsplus_file_extend() and hfsplus_block_allocate()
-before the i_ino switch rejects HFSPLUS_ALLOC_CNID, and the scan then
-does read_mapping_page() on the very folio the writeback holds locked.
-The folio is uptodate, so read_mapping_page() returns it locked and
-lock_page() deadlocks against the writeback thread itself.  The
-delayed sync work hangs forever and blocks all writeback of the device.
+--ocmy6vpzxlunueag
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: [GIT PULL] power-supply changes for 7.5
+MIME-Version: 1.0
 
-hfsplus_file_extend() never grows the allocation file in practice: the
-bitmap-full check returns -ENOSPC before any real work, so extending
-the allocation file through get_block() is not a supported operation.
-Reject it with -EIO in hfsplus_get_block().
+Hi Linus,
 
-Also reject catalog records pointing at system cnids in
-hfsplus_lookup(), so metadata files are not exposed to userspace in
-the first place.
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-Verified with QEMU: syzbot's C reproducer hangs the kernel on a stock
-build (task stuck in hfsplus_block_allocate() -> lock_page() from
-delayed_sync_fs -> hfsplus_sync_fs -> hfsplus_get_block(), matching the
-reported stack), and runs ~1900 iterations with no warnings and a clean
-poweroff with this patch.
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
-Reported-by: syzbot+0bd31fddddb14dd36714@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=0bd31fddddb14dd36714
-Fixes: 34ee5f8c2198 ("hfsplus: take the bitmap page lock for allocate/free")
-Signed-off-by: Shuai Liu <847807867@qq.com>
----
- fs/hfsplus/dir.c     | 5 +++++
- fs/hfsplus/extents.c | 2 ++
- 2 files changed, 7 insertions(+)
+are available in the Git repository at:
 
-diff --git a/fs/hfsplus/dir.c b/fs/hfsplus/dir.c
-index b3a1193a491f..a760d2bd1bce 100644
---- a/fs/hfsplus/dir.c
-+++ b/fs/hfsplus/dir.c
-@@ -114,6 +114,11 @@ static struct dentry *hfsplus_lookup(struct inode *dir, struct dentry *dentry,
- 		err = -EIO;
- 		goto fail;
- 	}
-+	if (cnid < HFSPLUS_FIRSTUSER_CNID) {
-+		pr_err("invalid catalog entry id %u in lookup\n", cnid);
-+		err = -EIO;
-+		goto fail;
-+	}
- 	hfs_find_exit(&fd);
- 	inode = hfsplus_iget(dir->i_sb, cnid);
- 	if (IS_ERR(inode))
-diff --git a/fs/hfsplus/extents.c b/fs/hfsplus/extents.c
-index eb7c11524d18..da76e5407ead 100644
---- a/fs/hfsplus/extents.c
-+++ b/fs/hfsplus/extents.c
-@@ -245,6 +245,8 @@ int hfsplus_get_block(struct inode *inode, sector_t iblock,
- 			return 0;
- 		if (iblock > hip->fs_blocks)
- 			return -EIO;
-+		if (inode->i_ino == HFSPLUS_ALLOC_CNID)
-+			return -EIO;
- 		if (ablock >= hip->alloc_blocks) {
- 			res = hfsplus_file_extend(inode, false);
- 			if (res)
--- 
-2.43.0
+  https://git.kernel.org/pub/scm/linux/kernel/git/sre/linux-power-supply.gi=
+t tags/for-v7.5
 
+for you to fetch changes up to 0573359ca7a313cfe272982d817e128af914aac5:
+
+  power: supply: cw2217: Add support for Cellwise cw2217 (2026-12-07 20:48:=
+21 +0100)
+
+----------------------------------------------------------------
+power supply and reset changes for the 7.5 series
+
+ * power-supply core
+  - add liquid detection support found in some USB-C chips
+  - misc. fixes
+ * new power-supply drivers
+  - Asus Transformers EC
+  - Silicon Mitus SM5714 fuel gauge
+  - Cellwise CW2217 fuel gauge
+  - LT8491 charger
+  - GL-E750-MCU battery status
+ * power-supply drivers updates
+  - bq25630: Add support for liquid detection
+  - max77759: fix driver for usage with Pixel 6
+  - rk817: fix incorrect state of charge
+  - max17040: improve status handling
+  - qcom_battmgr: add Xiaomi Taoyao support
+  - qcom_battmgr: add USB input current limit support
+  - qcom_battmgr: add USB connector temperature support
+  - qcom_smbx: improve charger state handling
+  - surface-rt-ec: add charge behaviour support
+  - s2mu005-battery: add S2MU106 support
+  - bq27xxx: update status after external power change
+  - gpio-charger: allow multiple instances
+  - max8903: support MAX8922L and RT9524 in device tree
+  - max17042-battery: infer charge status for missing supplier
+  - lots of misc. fixes in many drivers found by LLMs
+ * reset drivers
+  - convert more drivers to device managed sys_off_handler
+    (hisi, ocelot, ep93xx, syscon-reboot)
+  - Toradex EC: allow usage on Qualcomm platforms
+  - misc. fixes
+
+----------------------------------------------------------------
+Abel Vesa (1):
+      power: supply: qcom_battmgr: Fix pmic_glink client use-after-free on =
+unbind
+
+Adil H=C3=BCsrev Tepe (3):
+      dt-bindings: power: supply: samsung,s2mu005-fuel-gauge: add S2MU106
+      power: supply: s2mu005-battery: make the alert interrupt optional
+      power: supply: s2mu005-battery: add S2MU106 support
+
+Alexandru Andrie=C8=99 (2):
+      power: supply: qcom_battmgr: complete ack on callback payload errors
+      power: supply: qcom_battmgr: fix negative temperature values
+
+Alexey Charkov (1):
+      power: supply: bq27xxx: Recheck the status after an external power ch=
+ange
+
+Andr=C3=A9 Draszik (6):
+      power: supply: max77759: fix use-after-free of tcpm_psy
+      power: supply: max77759: report charge voltage in uV
+      power: supply: max77759: disable AUTOIBUS for CHGIN_ILIM
+      power: supply: max77759: notify on mode or input limit change
+      power: supply: max77759: sync supplier state at probe
+      power: supply: max77759: follow the supplier from DT
+
+Andy Shevchenko (1):
+      power: supply: charger-manager: Unify the close of the comment block
+
+Arina Kharlamova (4):
+      power: supply: ab8500_btemp: cancel the periodic work on unbind
+      power: supply: ab8500_chargalg: clear the workqueue pointer on unbind
+      power: reset: ep93xx: Use devm_register_sys_off_handler(RESTART)
+      power: reset: ocelot: Use devm_register_sys_off_handler(RESTART)
+
+Aryan Sinha (1):
+      power: supply: sgm41542: Use secs_to_jiffies()
+
+Chris Morgan (9):
+      power: supply: rk817-charger: correct spelling of coulomb
+      power: supply: rk817-charger: Fix NVRAM SoC value
+      power: supply: rk817-charger: simplify re-initializing coulomb counter
+      power: supply: rk817-charger: Resolve boot state of charge from coulo=
+mb counter
+      power: supply: rk817-charger: Expose boot voltage and OCV values
+      power: supply: rk817-charger: Clear SYS_CAN_SD reg by default
+      power: supply: rk817-charger: Clear full charge cal on resume
+      dt-bindings: power: cw2015: add cw2215, cw2217, and cw2218
+      power: supply: cw2217: Add support for Cellwise cw2217
+
+Colin Ian King (1):
+      power: supply: Kconfig: Fix two spelling mistakes
+
+David Yang (1):
+      power: reset: syscon-reboot: Use devm_register_sys_off_handler(RESTAR=
+T)
+
+Derek Ross (1):
+      power: supply: max17042_battery: infer the status when no supplier is=
+ described
+
+Dmitry Torokhov (1):
+      power: supply: sbs-battery: use 4-argument i2c_smbus_read_block_data()
+
+Eliav Farber (1):
+      power: supply: cros_pchg: use devm_blocking_notifier_chain_register()
+
+Emanuele Ghidoli (3):
+      power: reset: tdx-ec-poweroff: fix return value on command failure
+      dt-bindings: power: reset: Document the Toradex Aquila IQ8 EC
+      power: reset: tdx-ec-poweroff: Allow building on Qualcomm platforms
+
+Fabricio Akio (3):
+      dt-bindings: power: supply: qcom,pmi8998-charger: add chg-state-change
+      power: supply: qcom_smbx: report charger state changes
+      power: supply: qcom_smbx: read the charging status without the power =
+supply
+
+Geert Uytterhoeven (2):
+      power: supply: Enable compile-testing for BATTERY_ASUS_TRANSFORMER_EC
+      power: supply: BATTERY_GL_E750_MCU should depend on ATH79
+
+Henrik Grimler (1):
+      power: supply: bq27xxx: drop dead data memory update code
+
+Hex Lindqvist (1):
+      power: supply: bq27xxx: Don't report missing battery properties as in=
+valid
+
+Hugo Karlsson (3):
+      power: supply: max17040: pass the device fwnode to the power supply c=
+ore
+      power: supply: max17040: derive status from an online supplier
+      power: supply: max17040: clamp the reported capacity to 100 %
+
+Hungyu Lin (1):
+      power: supply: qcom_battmgr: return charge threshold write errors
+
+Hyunjung Ko (3):
+      power: supply: ltc2941: drain poll work before unregistering the supp=
+ly
+      power: supply: axp20x_usb_power: drain vbus_detect work before unregi=
+stering the supply
+      power: supply: mt6360_charger: drain chrdet_work before unregistering=
+ the supply
+
+Jerome Berclaz (1):
+      power: supply: surface-rt-ec: add charge_behaviour and report "Not ch=
+arging"
+
+Jianing Li (2):
+      power: supply: max17040: preserve alert threshold on write failure
+      power: supply: max17040: fail probe when requesting the alert IRQ fai=
+ls
+
+John Erasmus Mari Geronimo (2):
+      dt-bindings: power: supply: add adi,lt8491.yaml
+      power: supply: add LT8491 battery charger driver
+
+Joonhoe Kim (1):
+      power: supply: qcom_battmgr: Allow setting the USB input current limit
+
+Konrad Dybcio (1):
+      power: supply: qcom_battmgr: Expose USB connector temperature
+
+Lee Jones (9):
+      power: supply: bq27xxx: Check for short i2c_transfer() in bq27xxx_bat=
+tery_i2c_read()
+      power: supply: generic-adc-battery: Initialise bat_work before regist=
+ering supply
+      power: supply: bq24190: Manage teardown order with devm to prevent UAF
+      power: supply: gpio-charger: Avoid printing uninitialised chargetype
+      power: supply: ab8500_btemp: Remove unused global device list
+      power: supply: core: Reject empty ocv-capacity-table properties
+      power: supply: cpcap-battery: Release battery info in cpcap_battery_u=
+pdate_battery_data()
+      power: supply: qcom_battmgr: Hold battmgr->lock in qcom_battmgr_enabl=
+e_worker()
+      power: supply: sbs-battery: Always cancel delayed work on suspend
+
+Markus Elfring (1):
+      power: reset: at91: Use devm_clk_get_enabled() in poweroff/reset driv=
+ers
+
+Micha=C5=82 Miros=C5=82aw (6):
+      mfd: Add driver for ASUS Transformer embedded controller
+      input: serio: Add driver for ASUS Transformer dock keyboard and touch=
+pad
+      input: keyboard: Add driver for ASUS Transformer dock multimedia keys
+      leds: Add driver for ASUS Transformer LEDs
+      power: supply: Add driver for ASUS Transformer battery
+      power: supply: Add charger driver for Asus Transformers
+
+Myeonghun Pak (1):
+      power: supply: act8945a: Handle status changes in threaded IRQs
+
+Nizat Mikayilli (2):
+      dt-bindings: power: supply: Add Silicon Mitus SM5714 fuel gauge
+      power: supply: Add Silicon Mitus SM5714 fuel gauge driver
+
+Patrick Fischer (3):
+      dt-bindings: power: supply: summit,smb347: Clarify the USB current li=
+mit
+      power: supply: smb347: Make the APSD and AICL registers readable
+      power: supply: bq24190: Fix NTC status decoding for BQ24193
+
+Pengpeng Hou (2):
+      power: supply: bd99954: select REGMAP_I2C
+      power: supply: chagall: select REGMAP_I2C
+
+Ricky Sorrell (1):
+      power: supply: surface_battery: Defer AC-triggered update across susp=
+end
+
+Rinat Muhamedgaliev (1):
+      power: supply: bq27xxx: detect bq27541 behind bq27411 compatible
+
+Sebastian Reichel (1):
+      Merge tag 'ib-mfd-input-leds-power-v7.5'
+
+Serv Pol (2):
+      dt-bindings: power: supply: Add GL.iNet GL-E750 MCU
+      power: supply: Add GL.iNet GL-E750 MCU battery driver
+
+Stanislav Zaikin (2):
+      dt-bindings: soc: qcom: qcom,pmic-glink: Document Xiaomi taoyao compa=
+tible
+      power: supply: qcom_battmgr: add Xiaomi taoyao support
+
+Svyatoslav Ryhel (2):
+      dt-bindings: embedded-controller: document ASUS Transformer EC
+      dt-bindings: power: supply: maxim,max8903: Document MAX8922L and RT95=
+24
+
+Thorsten Blum (1):
+      power: supply: cw2015: Use ARRAY_SIZE() to set n_yes_ranges
+
+Tian Xuechen (2):
+      power: reset: hisi: Manage restart handler and MMIO mapping
+      power: supply: core: Fix potential work requeue during unregister
+
+Waqar Hameed (5):
+      MAINTAINERS: Add TI BQ25630 battery charger driver
+      power: supply: Add sysfs entry for liquid detection control
+      power: supply: Add liquid detection to health property enum
+      power: supply: bq25630: Add macro define for IRQ cycle time
+      power: supply: bq25630: Add support for liquid detection
+
+Weidong Wang (1):
+      power: supply: hwmon: reject writes that do not fit in an int
+
+Xu Rao (1):
+      power: supply: gpio-charger: Keep properties per device
+
+Zhu Jun (1):
+      power: supply: max77705: Propagate battery health read errors
+
+ Documentation/ABI/testing/sysfs-class-power        |  22 +-
+ .../embedded-controller/asus,tf201-ec-pad.yaml     | 119 +++
+ .../bindings/power/reset/toradex,smarc-ec.yaml     |  11 +-
+ .../bindings/power/supply/adi,lt8491.yaml          |  92 +++
+ .../bindings/power/supply/cw2015_battery.yaml      |  41 +-
+ .../bindings/power/supply/glinet,gl-e750-mcu.yaml  |  37 +
+ .../bindings/power/supply/maxim,max8903.yaml       |  10 +-
+ .../power/supply/qcom,pmi8998-charger.yaml         |   5 +-
+ .../power/supply/samsung,s2mu005-fuel-gauge.yaml   |   1 +
+ .../supply/siliconmitus,sm5714-fuel-gauge.yaml     |  47 ++
+ .../power/supply/summit,smb347-charger.yaml        |   5 +-
+ .../bindings/soc/qcom/qcom,pmic-glink.yaml         |   1 +
+ MAINTAINERS                                        |  29 +
+ drivers/input/keyboard/Kconfig                     |  10 +
+ drivers/input/keyboard/Makefile                    |   1 +
+ drivers/input/keyboard/asus-transformer-ec-keys.c  | 216 ++++++
+ drivers/input/serio/Kconfig                        |  15 +
+ drivers/input/serio/Makefile                       |   1 +
+ drivers/input/serio/asus-transformer-ec-kbc.c      | 258 ++++++
+ drivers/leds/Kconfig                               |  11 +
+ drivers/leds/Makefile                              |   1 +
+ drivers/leds/leds-asus-transformer-ec.c            | 114 +++
+ drivers/mfd/Kconfig                                |  16 +
+ drivers/mfd/Makefile                               |   1 +
+ drivers/mfd/asus-transformer-ec.c                  | 551 +++++++++++++
+ drivers/power/reset/Kconfig                        |   9 +-
+ drivers/power/reset/at91-poweroff.c                |  21 +-
+ drivers/power/reset/at91-reset.c                   |  17 +-
+ drivers/power/reset/at91-sama5d2_shdwc.c           |  25 +-
+ drivers/power/reset/ep93xx-restart.c               |  15 +-
+ drivers/power/reset/hisi-reboot.c                  |  61 +-
+ drivers/power/reset/ocelot-reset.c                 |  15 +-
+ drivers/power/reset/syscon-reboot.c                |  18 +-
+ drivers/power/reset/tdx-ec-poweroff.c              |  24 +-
+ drivers/power/supply/Kconfig                       |  73 +-
+ drivers/power/supply/Makefile                      |   6 +
+ drivers/power/supply/ab8500_btemp.c                |  12 +-
+ drivers/power/supply/ab8500_chargalg.c             |   5 +
+ drivers/power/supply/act8945a_charger.c            |  61 +-
+ drivers/power/supply/asus-transformer-ec-battery.c | 289 +++++++
+ drivers/power/supply/asus-transformer-ec-charger.c | 208 +++++
+ drivers/power/supply/axp20x_usb_power.c            |  10 +-
+ drivers/power/supply/bq24190_charger.c             | 148 ++--
+ drivers/power/supply/bq25630_charger.c             | 163 +++-
+ drivers/power/supply/bq27xxx_battery.c             | 141 +++-
+ drivers/power/supply/bq27xxx_battery_i2c.c         |   2 +
+ drivers/power/supply/charger-manager.c             |   3 +-
+ drivers/power/supply/cpcap-battery.c               |   2 +
+ drivers/power/supply/cros_peripheral_charger.c     |  16 +-
+ drivers/power/supply/cw2015_battery.c              |   6 +-
+ drivers/power/supply/cw2217_battery.c              | 863 +++++++++++++++++=
+++++
+ drivers/power/supply/generic-adc-battery.c         |  40 +-
+ drivers/power/supply/gl-e750-mcu.c                 | 369 +++++++++
+ drivers/power/supply/gpio-charger.c                |  29 +-
+ drivers/power/supply/lt8491_charger.c              | 430 ++++++++++
+ drivers/power/supply/ltc2941-battery-gauge.c       |  10 +-
+ drivers/power/supply/max17040_battery.c            |  39 +-
+ drivers/power/supply/max17042_battery.c            |  21 +-
+ drivers/power/supply/max77705_charger.c            |   5 +-
+ drivers/power/supply/max77759_charger.c            | 244 +++---
+ drivers/power/supply/mt6360_charger.c              |   7 +-
+ drivers/power/supply/power_supply_core.c           |   4 +-
+ drivers/power/supply/power_supply_hwmon.c          |   3 +
+ drivers/power/supply/power_supply_sysfs.c          |   9 +
+ drivers/power/supply/qcom_battmgr.c                | 195 ++++-
+ drivers/power/supply/qcom_smbx.c                   |  32 +-
+ drivers/power/supply/rk817_charger.c               | 350 +++++++--
+ drivers/power/supply/s2mu005-battery.c             |  71 +-
+ drivers/power/supply/sbs-battery.c                 |  11 +-
+ drivers/power/supply/sgm41542_charger.c            |   4 +-
+ drivers/power/supply/sm5714-battery.c              | 221 ++++++
+ drivers/power/supply/smb347-charger.c              |   6 +
+ drivers/power/supply/surface-rt-ec.c               |  96 ++-
+ drivers/power/supply/surface_battery.c             |   7 +-
+ include/linux/mfd/asus-transformer-ec.h            | 100 +++
+ include/linux/mfd/max77759.h                       |   1 +
+ include/linux/mfd/rk808.h                          |   3 +
+ include/linux/power/bq27xxx_battery.h              |   1 +
+ include/linux/power/charger-manager.h              |   3 +-
+ include/linux/power_supply.h                       |   9 +
+ 80 files changed, 5494 insertions(+), 654 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/embedded-controller/a=
+sus,tf201-ec-pad.yaml
+ create mode 100644 Documentation/devicetree/bindings/power/supply/adi,lt84=
+91.yaml
+ create mode 100644 Documentation/devicetree/bindings/power/supply/glinet,g=
+l-e750-mcu.yaml
+ create mode 100644 Documentation/devicetree/bindings/power/supply/siliconm=
+itus,sm5714-fuel-gauge.yaml
+ create mode 100644 drivers/input/keyboard/asus-transformer-ec-keys.c
+ create mode 100644 drivers/input/serio/asus-transformer-ec-kbc.c
+ create mode 100644 drivers/leds/leds-asus-transformer-ec.c
+ create mode 100644 drivers/mfd/asus-transformer-ec.c
+ create mode 100644 drivers/power/supply/asus-transformer-ec-battery.c
+ create mode 100644 drivers/power/supply/asus-transformer-ec-charger.c
+ create mode 100644 drivers/power/supply/cw2217_battery.c
+ create mode 100644 drivers/power/supply/gl-e750-mcu.c
+ create mode 100644 drivers/power/supply/lt8491_charger.c
+ create mode 100644 drivers/power/supply/sm5714-battery.c
+ create mode 100644 include/linux/mfd/asus-transformer-ec.h
+
+--ocmy6vpzxlunueag
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmssjUsACgkQ2O7X88g7
++pro4hAAkjE/9NRGh4g/pPSrdZoyoXYwopDwqWu6w3lD9vbShrYsUZQxIEXwGPBi
+Y8PTkAhHdZ97wFd067PKVE7mIkwFr+A6i+mgikEeh/L+bdQxKM+rzI4a5nRShza6
+5K/QUb4Z1981RodcwFel0nTXVcShqK71Mwau0GZqPaPJpIqZOwCvlqIZwU+g01Vk
+3OnHi7ZXxjs+HY+AVjrFec76FtwAz/z7YiXiD3UWArrGA/jazb4FtLC9t8dd8Em6
+Z3Ey1K7tfyCq9eqBXaRA2TAUwq8pzEC7Ezoda1fHV+rNKAxqVbH54NzLU679yW14
+zjKCip1711H298OaLeQg9Ow/XtUkUh9kReln4Lxd5aZPBy4CCRdxvvhBbzD4D1xb
+PxIQkOIEaXOhRJRYHm8tWP4vj8jC+v2ful+91HKxcjYfyWb9e+npHP0leI6p5+D2
+MW09NQ5bxA/vC85cELHxE74dbj+A7t38kN0+tclOe68bSsvTgE33sXIJuZMzolmh
+0SBzk2I2iUUCZH5Gf5n9OBEuZC4wW4vG4cBkCBHCmU9wj+NvAnI/47sTv8JlU6sE
+8bL9XHMmoyWLS1cpTyQzB+e1VdQKWXTmDZH5a4dy3mJJTiRC0SoDwsnPqByG3dY7
+SPsfvlzNnvUXyIgLnEnRMeWstKibdOJK0j5PUpp43JbBqolEjms=
+=9f7e
+-----END PGP SIGNATURE-----
+
+--ocmy6vpzxlunueag--
