@@ -1,73 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798108197;
-	b=BbUfdAErycp3nXafOp++2+N9aOO2BIXk7Pc4SbNe3IH/qGOdg43+RRmuj1WVrIZlM0AS
-	 /WeqSiAQS6Xyvx5ecQ2/JPsjqq4h337zrTi1CrSnY+IAGPyL3i5DZondEpIr0D0oApcc/
-	 BNM25QxQkci/4HspO8HPDiklB3UJSvspva1NUxZKsUhN0YGLCezj/wSD2cksz5mAcSUBa
-	 8nGW8cZt7l3P/Stp5bXjWRPDt9SiLGkONfiSieeYbbtvbrQZUotIv7vSQi6rJ4wJXfQJh
-	 iOpJ9To7V7qv+YvzcFjU8EWDGPoqkqBA5HAmN8TA+mhYTnyY05Ks7jzcenX+ru7jkzQ==
+	t=1798108256;
+	b=VvKh0p0HBUeLwbVt0I23JoMsleT0V4IH5/YljIfuTTFtIFUyZk/e88aGyftfgG6L2B3h
+	 LlO8RCNFPQ8Ggg/G4IBY4gavdaY3ZknjYlEZCURj4PhKBPmsR/OVbxotTZrfP+S6r6+gl
+	 /y54RreJPlpVRyjq+PTcc4+BrvhCL9TxLywe8adLP1truyNXKk2f+hcMnt7cp7i+yX0QE
+	 YU62wgN22txIktc9fWPrjhOsScffGKLIsi1ijvYHHGljcfbHSUglxAv4pMTu0m3L0WE1A
+	 nMdDt2v0bSwWiXrQNHI8/co+TW69+b8vdSHM7mr4pD6gEjQWTfhmud564eTwLe+KucQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798108197;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798108256;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-B4-Tracking:X-Change-Id:X-Developer-Key:X-Developer-Signature:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=XQwLXSqa1C4cyKiRPxIXTsk7h0Hsa0tNeKomzUteHr4=;
-	b=X1pjX1IK0XN+pDXFdmZ6r5DinB1gv7CwdilV6doo2/u3VuYHuDrNU6onivObZgEftIqM
-	 AWCRrVOEIWRlZ5e0Ou+GPTDo1uxu6d98hkLE2pUKsY47S7ZSSI8abVz3QN9CSOtf8Tt5w
-	 7LViy3JVqFXIapWocGSK6l27stJqUHyXBybrZyWycBKqjVDH+YgWoTjK9VfRWE0MVYuEq
-	 g/J+o8mrDO5FeQM69quaedAiGrVZ0IuhuDWM771ZfyVA5A6xhZcG/4Qufcz45Ms9dqMy0
-	 zN2tXcyh3p1Vm//ye/2nz4WbUK+9VKuz9+9LjBxedXwumIXBcv2tyI+R1A75JKNLVFA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=sx6ZdEjZkE7nZDu2C6f28Or4IxgliPb6xnHY4g4OD+Y=;
+	b=yEDUjHxfhrElSew01oOEpAZnWQEAtX1yMkAFb3ybvuHYuB8/DRmNMFMTpRLM3a0l57r7
+	 AT5NJomrCYcymDiZjCZeu4kVM1CMGvsRMRjYCv2NQE+xdE/jMDxUVYoqbHUGuWy9m40w+
+	 S5gO9bvUj/IZS8fKGD1ddPQklB/3TIRB9UtRtiWouLi3oVlZL6aTdlttoP4h0Hb0ZlAvH
+	 QvIUwxrCdGX+4ZRZdYQPEUBe/i5/J90J1yYUSjv5RkSVinpc+lrQw+Ut+mxQRKCVcTJfX
+	 vyxqP/8DlYS9JSspAPJQCENRyMmvPMI4GP6Kw2ALYOZcaK7z9SZ6za17EZu2yAhAf3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--khtsai.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZCIr2x59;
-	arc=none smtp.remote-ip=209.85.214.197
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HaPR6naZ;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A51E4606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 10:29:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A51E4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--khtsai.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D80AF606A320
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 10:30:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D80AF606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZCIr2x59
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f58b5fe292so29109965ad.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 02:29:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HaPR6naZ
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4efce145bdbso1588443f8f.0
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 02:30:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798108196; x=1798712996; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XQwLXSqa1C4cyKiRPxIXTsk7h0Hsa0tNeKomzUteHr4=;
-        b=ZCIr2x59u6hP+mmD9APCyojD6Oq+JNRv06U0m3hgVqWh45QPgB6JxqFqB0KIeMQlrp
-         08YlSUV48b5Akop+R0qE+eekIz6Dw6aVD3cwyVNdK5auaElx3bL1nfLiCPFViDC+Hsuv
-         qd4M5XPtNVhMzTsfUdXD2keCmbxSNcpeyi71iQCOPLwnDZHIUqk3CSC04wa7dNhRsEcg
-         ylZOU8XoFiOqQVyVpkUGDURsV6BqhIBcn2l8Af5xYmeE3KkxQphwk9eAtn4as1TKnR07
-         md0M8yjxWOLi/uiFg6xLjucTz1A5CMmhl3OP8Jks51M/yIM3hxdkucCQYJkrR4LGbsko
-         iQfQ==
+        d=linaro.org; s=google; t=1798108254; x=1798713054; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sx6ZdEjZkE7nZDu2C6f28Or4IxgliPb6xnHY4g4OD+Y=;
+        b=HaPR6naZJ+0qhdbH4Jun6kRic3EUztHJ3r6Li8l9AZgkLQRhutZa3Dk5ekhgmw4EvT
+         vrgro7UFoUKmtyN+0ZEL0uuaBa3mRF5xIU+VvcZh5fGwr5oNV8/PvhIgZ2NCFplbXKwM
+         y5GBYEDjxcIssGBupmC3GL77Q2RIRI9RzYGZkoqtDioQ0Xnva25xgB7SIYGWjuwcYqWN
+         pF0BQVySMnGBR/MPYg4K83t+lgPe+mlEM6LqCLOw6Kguovzc1PgEEfBPI9FqfUa3ReF/
+         Sa6Y7rc9LH88WWGU9ozK8+TruVZ1+v5pHHibXmslVDt8b1q2v9gEQYOAKKzkTRARz3ND
+         ztvA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798108196; x=1798712996;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XQwLXSqa1C4cyKiRPxIXTsk7h0Hsa0tNeKomzUteHr4=;
-        b=Y8iu7d2hp8YtIs+PWMABL/NA9uP3Zv0bHEJeAkNMFC/bfQxVtYS6gVYTvBlsARvemz
-         yRqw/GmPH6qjsQcQyDqM4gpiUbImA2qngpSV1JpkAzJzmzpGPN4o1c9SYRurvoOrv/wp
-         Ib69wZPdxS0Lleu1htVvWMp5wiWXPsmscDNEOxdNu2a3MK/cAgWJzoHvBWdHioxODus/
-         V+4t9CpuycvxjOCkTEQ8k3Z1OK7lXr1C3cTfng9j6BSeeRqQtUq7eu4TkwLkG/hhfjJR
-         dPjGv88ndjld0raEJ43CnM44kwGjsq7ErNHrb0lJNmqlhiiFxLjyM4Qh/0tXP95/4E+J
-         u12A==
-X-Forwarded-Encrypted: i=1; AL+hErGTMM5BB4O55ktWl3X4nvj2iJxREl6gzdDuyQAqmvDnECxKcF/RBeLrRotZvBItDJVih58WoX8k2NAewXw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEjtPY+O5CTbLWa+OGZbPeFheENEHKunQE5c9ttVl3YVLetc9iW
-	fRGFaE15budpLf5eSzIroJS0mmvhdXoNJxy6bG+0soz1U7iu7lcCneuDDG5Tfb+ILw97CL3fNXO
-	lltlOew==
-X-Received: from plog18.prod.google.com ([2002:a17:902:8692:b0:2f5:1b1:9b20])
- (user=khtsai job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:41c1:b0:2e6:f3ed:a551
- with SMTP id d9443c01a7336-2f77213cc78mr51611425ad.8.1798108195626; Thu, 24
- Dec 2026 02:29:55 -0800 (PST)
-Date: Thu, 24 Dec 2026 18:29:40 +0800
+        d=1e100.net; s=20260707; t=1798108254; x=1798713054;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sx6ZdEjZkE7nZDu2C6f28Or4IxgliPb6xnHY4g4OD+Y=;
+        b=E55X1GLBHM1giQ3gliNB5DZ/2K3spONcOzTGUcO6T/Pw8cLaczNnEdRXtfP4pw26h1
+         BsUXdpmKh6qGFrN/D6J2qTAdvNG8zd8sDFkvqsjz7Ft+XGcDCTHkHDdtQra4FEnM3tOP
+         S2buK+YLVXai80UaCEHIg8BSgDkLW2Qz/QM8DRNmfdAzBhf9lU9Uo8tEi+tTd7EQ6c8k
+         an363v31T2hzG6aa8apGCLMCvZ3yOzb13lcBdcnCuvtblM7XsSR8QPfRiOBVDgVJKljE
+         P09YaD1EI1vesjARWyk6wu4WfMVoSLVjnpdGf3X181hk0bJWmE/xk/08L1BatgxS8vEY
+         Ra/A==
+X-Forwarded-Encrypted: i=1; AL+hErHX83gX8po6FnvSVgXCIQ2AKjawwWS6pZBdy70ldjxHs6vYg62wrbnGlpGc9UWIIRudd5NHE/emuiR/uU8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF2Grhb4luKXyYgQSJUXaHpqXOIKq2GmHYrKcpVCo7V597ivZiS
+	5rPEPH/inj1BjUPAa2N5vqhv6iAT1y203mGAzlqw9VhGtQ9+acMRQj7Fcb+lYUkThTM=
+X-Gm-Gg: AZFdTZeA1PuA/FJjBOWBFxlmgW5DifKKENBoGkeSDND9VbpuvK7OmsFu1JwW8Hpu//0
+	XJ1Joh2sMl4M6xNg83s08zX5JZxBNWdmEeE+LPujjwuybkbYl6uJvlJsPzzyxowjkAOpgm3Z2Vm
+	ivuuuJq/gR2oJlbzTn7mcoyy4yXv8IcHtkFElsovTrqXwr7ySd8LTwpAwOJHp3zYrgI9ALQ0Rsk
+	vIg0wtC6UVCXjnazL+EMkZ1xVBLAW/UPcMinSp6wn2OCqVimbailA4clH1QSsx/g4s1wzzc7i+o
+	SeELktMVWyH3tZmHpzg6nxruc4/GWM556IfRzbUZjNloM+/c0yxY0LRLt+m/7XBLHCQA2Ypwbdj
+	ATZV+KOZFPVXHIWoSkL8lV0HKLi3eUu03HB5vYXliwvRvUVDnd9Mf5tlVRNX0J9ALM0suhipswz
+	PwO+CBGDbuBZoaCuZ9I2U4ROJhXDa8SzTSqkri4QfddnXJnZFf0q/tEHn0KpTM4CCs4+7XphF+R
+	EF7wEiUMCkEwal/CqhY4xRA/4YeRp0htRtBJFSqCHgwwrNopZ+gCdjFlv/6o8bRSfEk5E8D1u6c
+	VRb8HpzzE7fqXA9BIMrlZpnyp9iOrK/V3EWLXpo62Z6DZx5DQ/ZzTbdF5UksScla
+X-Received: by 2002:a05:6000:2381:b0:4ef:21d8:f24a with SMTP id ffacd0b85a97d-4effb7a5c3amr14935556f8f.1.1798108254164;
+        Thu, 24 Dec 2026 02:30:54 -0800 (PST)
+Received: from [192.168.0.163] ([78.152.199.105])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13e47cc58sm11600753f8f.36.2026.12.24.02.30.53
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 24 Dec 2026 02:30:53 -0800 (PST)
+Message-ID: <d0b00c43-b2bc-4d23-800b-9abd32c9e9da@linaro.org>
+Date: Thu, 24 Dec 2026 10:30:52 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,69 +89,38 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIABP0LGsC/yXMQQqDMBBG4avIrDugaRTSq5QujPmNI2glo6Ug3
- r2pLr/FezspkkDpUeyU8BGV95xR3QrqhnaOYAnZZErTVMZY9pYD/BZ75YSoWHmZuIRrnLf34Op AOV0Sevme2+frsm5+RLf+X3QcP2m8ueR4AAAA
-X-Change-Id: 20261224-b4-debugfs-regset-pm-0e969b43d95d
-X-Developer-Key: i=khtsai@google.com; a=ed25519; pk=abA4Pw6dY2ZufSbSXW9mtp7xiv1AVPtgRhCFWJSEqLE=
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798108193; l=1513;
- i=khtsai@google.com; s=20250916; h=from:subject:message-id;
- bh=T5OCp16qrNxInHoD1vSQ1HE+eZUIPdVcBpzJpcqx8To=; b=0e/oQAhNXLjat0Qptm6vnxe2R2TltWHlEzE5FuA5acSiDEGMqYdpStpQdRRrpKhmnqRsgQCm5
- Ff5/zq/X3T7DSTilTak1HtO1A+EP0xy1CNt5VnvInliGHJpzdJSCexo
-X-Mailer: b4 0.15.2
-Message-ID: <20261224-b4-debugfs-regset-pm-v1-1-8b6309a87ddc@google.com>
-Subject: [PATCH] debugfs: check runtime PM resume error in debugfs_regset32_show()
-From: Kuen-Han Tsai <khtsai@google.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>
-Cc: driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	Kuen-Han Tsai <khtsai@google.com>
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/3] dt-bindings: media: qcom,sdm845-camss: Add
+ interconnects
+To: emcp@enser.io, Bryan O'Donoghue <bod@kernel.org>,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, Robert Foss
+ <rfoss@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261224-b4-camss-sdm845-icc-v2-0-eecdfc9d4822@enser.io>
+ <20261224-b4-camss-sdm845-icc-v2-1-eecdfc9d4822@enser.io>
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Content-Language: en-GB
+In-Reply-To: <20261224-b4-camss-sdm845-icc-v2-1-eecdfc9d4822@enser.io>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-debugfs_regset32_show() ignores the return value of pm_runtime_get_sync()
-and proceeds to readl() even if resuming regset->dev fails, which can
-trigger bus errors on suspended hardware.
+On 24/12/2026 03:22, Erik Peterson via B4 Relay wrote:
+> From: Erik Peterson<emcp@enser.io>
+> 
+> CAMSS on SDM845 reaches DDR through two camnoc HF ports and one SF
+> port, and its registers through the config NoC. Describe the four
+> paths, named as in the sm6150 binding, which has the same two HF ports.
+> 
+> The properties are optional, so existing device trees stay valid.
+> 
+> Signed-off-by: Erik Peterson<emcp@enser.io>
+> ---
 
-Use pm_runtime_get_active(regset->dev, RPM_TRANSPARENT) and return on
-error before reading registers. Unlike pm_runtime_get_sync(), it leaves
-the usage counter unchanged on resume failure, and RPM_TRANSPARENT keeps
-callers with runtime PM disabled (disable_depth > 0) working instead of
-returning -EACCES.
-
-Signed-off-by: Kuen-Han Tsai <khtsai@google.com>
----
-Found by code inspection while fixing a suspended debugfs access in
-spi-dw-core.
----
- fs/debugfs/file.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/fs/debugfs/file.c b/fs/debugfs/file.c
-index f5d4c918765c..5a4d7a767e8f 100644
---- a/fs/debugfs/file.c
-+++ b/fs/debugfs/file.c
-@@ -1286,9 +1286,13 @@ EXPORT_SYMBOL_GPL(debugfs_print_regs32);
- static int debugfs_regset32_show(struct seq_file *s, void *data)
- {
- 	struct debugfs_regset32 *regset = s->private;
-+	int ret;
- 
--	if (regset->dev)
--		pm_runtime_get_sync(regset->dev);
-+	if (regset->dev) {
-+		ret = pm_runtime_get_active(regset->dev, RPM_TRANSPARENT);
-+		if (ret < 0)
-+			return ret;
-+	}
- 
- 	debugfs_print_regs32(s, regset->regs, regset->nregs, regset->base, "");
- 
-
----
-base-commit: 35eaa53af173f9a52366eecf53205906e6e7415c
-change-id: 20261224-b4-debugfs-regset-pm-0e969b43d95d
-
-Best regards,
---  
-Kuen-Han Tsai <khtsai@google.com>
-
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
