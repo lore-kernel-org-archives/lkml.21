@@ -1,89 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.157.23.187
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798119955;
-	b=NORNdS6rt5AI82CrDzIiMkJW+F0Z10EpHpbBUdpxHvyT9Z+D68IXQD51mu9l4M5nVoik
-	 fcde+X2d+2d0jNdMIfc13BYQVcVdaIS4jckxj/cWNo3M9dKe6BHMlxvzBBY30cF/yOUI3
-	 PJKOt78eprwdubu5hssQGOi/mukNLLtw0Bt7MMnpy3OzuHW9/BbogkbRGAqKvJhzXT0SR
-	 tssnMs+yUlYkWiukGWI2nXDSTvNVXwSXxvH0LxUlMRZIVkpFCjJrLrLlT/0PFtS5a0+bm
-	 f7DGXUQlZksZDaHtE3XIoM7cTnlbj9meZQ3Fg5AtUQTP7KGyUgvQvusDdq8kl9UK3Kg==
+	t=1798119972;
+	b=mnnaxxN64BL2mlcTs9ALy3Tdri9qdzY/yQLZooED9U5wzi5ISeecllNxcRN55ur184Qa
+	 Efw4g07YGBvk5uwT8sBDVvPlTU0MsWFXLaJbLJJ1/2W2VFmdPvjca1eIvKVlXeqLqKQYa
+	 gTLpX+sCkEUskB9nsZLEzBUsEaNmLbcSH0UYC6nxIAyAO7r7C4B0lYUUXMV1exp0hobbA
+	 csuax7T70EatsRLM8ltdOAb2MiGc1sX32j/B+rZilnk7rUGDZM+3DK2y9OAcJb7p7Wc+3
+	 y3p4t+Z2kwDz86Qaorgnp8Y1SScPzTbumY1oY1WwjkwBNHX+fgg4WM1AGbCpm6OtuOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798119955;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798119972;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=RGkbEToTv5dvQRSXKwnPkceGh43WHP+sdhtgcGa0L+4=;
-	b=PAbLPaMln4laGT6CvlJU5PT7OFA6n7Pk6Rj8nnH5yZoGMRlsMtHU6CIZRn9c6jNuZ6pM
-	 aylE7g7dIvI2ODc9cqRIBB2RU/XAPeHVe1ew2eLLVgYEvXoL3kfRmT3bO0zxLv53asZv4
-	 FMgdYgnDOdedHI95xMz1pE3o+yKLiNwwAYCbzpOMclCtrNrmmiuA7CcSpoRW4rqzbfOJl
-	 +FKNJJ+Aozg8pPP/iCyJhQbcHmu3by3kDMVIKG8fpFxArtTOxhcOnS1U7PyziUzXKJngP
-	 viwYVCFvGjT3mA6IqCZyE7SHiQoyp0X8bOeYi7Yl2KYMsQaN+WgeZUY9NcFqK6raKsA==
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
+	bh=B8a1hdlhCjixLuSPBnz4BCTbuMikXTOjoYI4XGOEf+s=;
+	b=mPtyp8W3cYd5WGakNdPqOTWclIkbJkSTOn+8oVqyMgkTe2eJ2pn1zfQEYCeKGyWcSRVY
+	 uMaClJSleD6cllJx2iQ+Ze93j55s5aoGLjPwFNjNpO4FnY+nMF6K0mfrWU4VmOubo894D
+	 fiFU5QrftmuJ6uI0L6WFa45muVSlcGI8TjVzbUrkTsemhXzEUocwCxYfbSr6dVVwqKUsz
+	 fIlAK7keS4urUF1KqxIdnlENdY0adwW3j+xJZGGx0QNreZOaXDw+t97X29H4/bSk/sebR
+	 ydbDddxtbl7XFUp9xdZYWvgKz4EWWgfHnw+rZVdJyXNio4tisjLndIlh7hMT/QlBf1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rOyHn1FT;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=paragon-software.com;
+	spf=pass smtp.mailfrom=paragon-software.com;
+	dkim=pass header.d=paragon-software.com header.i=@paragon-software.com header.a=rsa-sha256 header.s=mail header.b=LgKqb83x;
+	arc=none smtp.remote-ip=35.157.23.187
+Received: from relayaws-01.paragon-software.com (relayaws-01.paragon-software.com [35.157.23.187])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DC01606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 13:45:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DC01606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32D90606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 13:46:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32D90606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=paragon-software.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paragon-software.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rOyHn1FT
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so17170365e9.3
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 05:45:55 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=paragon-software.com header.i=@paragon-software.com header.a=rsa-sha256 header.s=mail header.b=LgKqb83x
+Received: from relayfre-01.paragon-software.com (relayfre-01.paragon-software.com [176.12.100.13])
+	by relayaws-01.paragon-software.com (Postfix) with ESMTPS id ACB4E1D06;
+	Thu, 24 Dec 2026 13:46:45 +0000 (UTC)
+Authentication-Results: relayaws-01.paragon-software.com;
+	dkim=pass (1024-bit key; unprotected) header.d=paragon-software.com header.i=@paragon-software.com header.b=LgKqb83x;
+	dkim-atps=neutral
+Received: from dlg2.mail.paragon-software.com (vdlg-exch-02.paragon-software.com [172.30.1.105])
+	by relayfre-01.paragon-software.com (Postfix) with ESMTPS id 5B68B2182;
+	Thu, 24 Dec 2026 13:46:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798119954; x=1798724754; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RGkbEToTv5dvQRSXKwnPkceGh43WHP+sdhtgcGa0L+4=;
-        b=rOyHn1FTMqnlvQjzt9QniQte46rjdbl15vVcioBVxGg+R27nCUO5FRVFMlTIrFXX65
-         I/xlJY6G7f5Nd2KYFqzQ2nBDuBbkSDg4xrtIfQbwg3JOAXbdF6O3u6zNTsdXguhOnxZ0
-         lfT+2OodIPSnfqBNKxrvk9C1a1lsGZkD0RA65YcoUIVo3165Ab6VBtmX29ccoV2WlOyv
-         /O+mo8s1DsJc5lCH5RBiy6HCyNU4MZ+cgxiPtGB0q4eb46JTzilu5qv6odj/SeyU4twf
-         aJo8X19haR9HTrf7ATqNLEuJQiHRdhRjXbAAcc2fE6G3ewj/R4hu0irRgWR0pFWEC/m1
-         B+Qw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798119954; x=1798724754;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RGkbEToTv5dvQRSXKwnPkceGh43WHP+sdhtgcGa0L+4=;
-        b=fktyTEb+NTWhysFc/mdPDPRFYftXYAttB3KqzqgD2p3V3N/NRgfC8SNafkvk+n5k1a
-         NvrmrI0QqGnq5G8R1L9PcIrkxXm+pcz1ZxalCpJRltFaHGFzSjRviCFFTI2Mkj+QuG8J
-         Fnt0Yk4rbQilysZZdJNSOsOX0fmLx5dfmFmarpUYL4VqxSGHNApQID/pKYY6ORvx6mpR
-         /P69YQqKai7jqTEYi9wNWUomb43U6tEGtAp+kS6mOLkXWqFlN1EpapPHt/7N7qdr/Ubt
-         7XQh8O/h77Dp/Eai1agM60oqU7sA1DWCYAn0EOmpFVgoESTKM7z/DIoV1Z0tX2zUgS9v
-         NyOg==
-X-Forwarded-Encrypted: i=1; AL+hErGsW2s4HubOE9e4s3esP1aU4JzROfBwfuL3Y1MRxH6Socnq63KcaTS/F3Ov/ahYm4u0sxtdNJRqNRVcfCE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH4LDjX09Jd1ULlg3nf4aDigrllLlYRjxHCfGa4Do5/m/+v2Qf1
-	Mhc/HKQCqNkNlVZjl7Q5WpgbW3P415qHVLlkKxBufrj5bFlADi8jyXWd
-X-Gm-Gg: AZFdTZfwLnM6tWynvmR/ci4DpI5NuMbHuQcNB9CJf8iXLoHVdfuDvpmcVKxZYgE7UDf
-	WisnESbZzEep+K5RdubDVo24cdgFeNHXDaVPjTrTctQBAFNOVSxLDVva/u9kefMUgQKBkL7Ns/4
-	1cZvW71QeuvrKWYD8k79lsVai+/nEw2WUpflewA2H/gQfMc8kiT6IoxTOWZ70wowRoVNd43XOsX
-	Ls14YviHNfmZ+6eARfqc2aXMgQbcwiL/45qD+Ttsjc8XyBqmzd/MdphYGoibuCoT9ieNRNDw4yk
-	HcBvSI1lFK6UwAAXZUsHYXAnCwmKWfvK1Smpwz6Ey22z8gEf7PRPpnhNJcMBhAIlKqT0b1kDj3L
-	1CwJyVJBlidIhLSx7C+dkFA1M8oiQBmc9MgCLJlZuNeOMgX5wfkK1pNZtLBezGUzML0ZzGGPKzR
-	LJYIVnWepEIvrA1ZppNlXUibqGt1nXAedvpLII9HfWLkGApwz8zBHP9tRc9IQOpKwHX53+k9afv
-	+7QtAriQree1G7cJ1hAAP6TlCBmfGg2YuWE4NdtZaS8kMfzM0FZt+8gHsf57V6Sc2A9OYhSYbUL
-	FOBeeKS2VDRrwQBXuBLUnUIhKGEoP3LK0m7xUG0cqU6zi0VsNK67kqh52+F5GHMedd2GKb3I5Vk
-	DggBz1aKs+wUqChKVpl/lkDb28wSHVugYnwesenIO1d3et1Fcuw==
-X-Received: by 2002:a05:600c:4ecc:b0:4bd:b9c9:557 with SMTP id 5b1f17b1804b1-4bdcf8d71damr167290515e9.23.1798119953536;
-        Thu, 24 Dec 2026 05:45:53 -0800 (PST)
-Received: from ?IPV6:2a02:a03f:a75e:9a00:2a5e:b8f5:bf1c:cb27? ([2a02:a03f:a75e:9a00:2a5e:b8f5:bf1c:cb27])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f74adsm429378095e9.14.2026.12.24.05.45.52
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 24 Dec 2026 05:45:53 -0800 (PST)
-Message-ID: <ad13570e-f560-4312-ab80-135707daa7b9@gmail.com>
-Date: Thu, 24 Dec 2026 14:45:52 +0100
+	d=paragon-software.com; s=mail; t=1798119969;
+	bh=B8a1hdlhCjixLuSPBnz4BCTbuMikXTOjoYI4XGOEf+s=;
+	h=Date:Subject:To:CC:References:From:In-Reply-To;
+	b=LgKqb83xXLCmPy4GheBsh7CQRV7GWl8EKpOL0Fha9R++5fl+RrobBYTZymtQNxe3p
+	 AqwsA6v+XFilDcYow8ylgBJLYdLZvQt/5LQe82w3S7kFve2LIbSNQv/aE58zJa0qYu
+	 IY8lGUM6Z8jWw22mXXP28Nyr3OsDruehr41Ktoek=
+Received: from [192.168.80.128] (172.30.20.168) by
+ vdlg-exch-02.paragon-software.com (172.30.1.105) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2375.7; Thu, 24 Dec 2026 16:46:08 +0300
+Message-ID: <0b42ded0-8066-43fd-8e25-6509b9522f30@paragon-software.com>
+Date: Thu, 24 Dec 2026 14:46:06 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,51 +65,71 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 1/2] ipv6: ioam6: fix entries missing from namespace
- and schema dumps
-To: Luciano Nery <luciano@lucianonery.dev>, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
-Cc: andrea.mayer@uniroma2.it, willemb@google.com, horms@kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261224103316.1996102-1-luciano@lucianonery.dev>
- <20261224103316.1996102-2-luciano@lucianonery.dev>
+Subject: Re: [PATCH] fs/ntfs3: drop reachable __builtin_unreachable() in
+ ni_read_frame()
+To: <zzjas98@gmail.com>
+CC: <ntfs3@lists.linux.dev>, <linux-kernel@vger.kernel.org>
+References: <20261208-kbug-l1980-v1-1-b4191c0d8d6f@gmail.com>
 Content-Language: en-US
-From: Justin Iurman <justin.iurman@gmail.com>
-In-Reply-To: <20261224103316.1996102-2-luciano@lucianonery.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+From: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+In-Reply-To: <20261208-kbug-l1980-v1-1-b4191c0d8d6f@gmail.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: vdlg-exch-02.paragon-software.com (172.30.1.105) To
+ vdlg-exch-02.paragon-software.com (172.30.1.105)
 
-On 12/24/26 11:33, Luciano Nery wrote:
-> ioam6_genl_dumpns() and ioam6_genl_dumpsc() take the next entry from the
-> hash table walk before they know that it fits in the skb. When it does
-> not fit, the walk has already moved past it, so the next call continues
-> with the entry after it. One entry is lost at every skb boundary, and the
-> dump still reports success.
-> 
-> Peek at the entry instead, and only advance the walk once the entry is in
-> the skb.
-> 
-> Also return -EMSGSIZE when genlmsg_put() fails, as that only means that
-> the skb is full. The current -ENOMEM ends the whole dump with an error.
-> 
-> The bug was found with the help of an AI coding assistant, which also
-> helped write the fix. More exactly, I used an Opus 5.6 orchestrator with
-> Mythos 5.2 subagents.
-> 
-> It was validated on an unmodified kernel in QEMU, with a script that
-> adds entries over generic netlink in a new network namespace, dumps them
-> and compares the IDs:
-> 
->    entries                 receive buffer   dumped before   after
->    1500 namespaces         32 KB            1499            1500
->    1500 namespaces         4 KB             146, -ENOMEM    1500
->    100 1020-byte schemas   32 KB            97              100
->    100 1020-byte schemas   8 KB             88              100
-> 
-> Fixes: 8c6f6fa67726 ("ipv6: ioam: IOAM Generic Netlink API")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
+On 12/8/26 19:57, Zijie Zhao via B4 Relay wrote:
 
-Reviewed-by: Justin Iurman <justin.iurman@gmail.com>
+> From: Zijie Zhao <zzjas98@gmail.com>
+>
+> Inconsistent compression flags on two unnamed $DATA attributes can make
+> ntfs3 take the compressed read path for an uncompressed attribute.
+> ni_read_frame() then reaches its final else branch, which is marked
+> __builtin_unreachable(): undefined behaviour. With GCC 11 on x86_64 the
+> is_attr_compressed() test is dropped and the attribute is handled as
+> LZNT-compressed. Remove the annotation so the read fails with -EINVAL.
+>
+> Found by a static analysis tool.
+>
+> Fixes: 4342306f0f0d ("fs/ntfs3: Add file operations and implementation")
+> Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+> ---
+> The fix and the changelog were drafted with AI assistance (Claude Code,
+> with a second review by OpenAI Codex), then reviewed by the submitter.
+>
+> Testing:
+> - Compile-tested on x86_64 (allmodconfig, W=1): fs/ntfs3/frecord.o; no
+>    new warnings.
+> - checkpatch.pl --strict: no errors or warnings.
+> ---
+>   fs/ntfs3/frecord.c | 1 -
+>   1 file changed, 1 deletion(-)
+>
+> diff --git a/fs/ntfs3/frecord.c b/fs/ntfs3/frecord.c
+> index 5e744b994e74..5b90b96fd80e 100644
+> --- a/fs/ntfs3/frecord.c
+> +++ b/fs/ntfs3/frecord.c
+> @@ -2455,7 +2455,6 @@ int ni_read_frame(struct ntfs_inode *ni, u64 frame_vbo, struct page **pages,
+>   		}
+>   		vbo_disk = frame_vbo;
+>   	} else {
+> -		__builtin_unreachable();
+>   		err = -EINVAL;
+>   		goto out1;
+>   	}
+>
+> ---
+> base-commit: 6ad211033e3e31dbbc8c6c1b8a0949adc7ddf2e9
+> change-id: 20261208-kbug-l1980-44851f75c81e
+>
+> Best regards,
+> --
+> Zijie Zhao <zzjas98@gmail.com>
 
-You beat me to it, had this one in my queue for a few weeks. Thanks!
+Hello,
+
+Your patch is applied, thanks.
+
+Regards,
+Konstantin
+
