@@ -1,60 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.157.23.187
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798119757;
-	b=Lz2CHqRb7cl7T3rH2BEyoPUhBZQo9IQ4PcCpRywtMLRf14sEFKHYH2VaK5hDAyZTTECO
-	 fuzlGUshVEKoHTyg3Pq2fZgGiREhkXvYvaNUxWeXRBkwIGENB1D+rz4HTh0P00Wd3/xLf
-	 CI9KyEVkBeQjJh8t2XFRzbc3T8YiPvkBDIwDMheORVXUGyZGkJA9w8SVbMe/7NmxkaViq
-	 gRCdq1utpBDapZ1znYYvp0sWb6huedEn7ISoY+P0CXJ6CnX1fUiJZCYj/YaaOUUdwvmKy
-	 RVEIKUGgXIEwFFEeOl7PhAFNJ9tWpZPBXIYgWp8JMkm2sEw2CHBCHzhy0TgBjLqYceg==
+	t=1798119796;
+	b=y+HENR+rqxN0l5sK8GImPNOLx1M9YowxeNzEUbrS7gsLtPx7azqRbl2ns0lPUskQ+5hW
+	 MutHKHqeJ3cO+cV6XYiyPLQK/yFX5GtiVpH/xQSFNqhY3Z4UsMRTuYnDY6jFkk8X3bgTp
+	 hh8j7lGcC1J4nm84q8RSoAFsIOrV1lX3YOQoZSJa5B7g/sW4GOi3MFG+eydiYus+TTS1T
+	 0GrHUZQj7diD/CP1QwtWZDvYZLxBL0STstu6ozA/KxVwA8KRX6zt1IeUK0XGNrAwGQWJO
+	 3mocl2xT4bZBNpACF68ArOJfmDmYSk15oOImzC8V4GUOcXr6Cjh0WtkjgGY+XKJQgvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798119757;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
-	bh=kK2VsTN6Ulh8Jqj2so74LVHNmO9lypf1YOp9+gnmQNw=;
-	b=4bfi+uGdhAXSlUzx4FZVf3GNc8yxULaQeG0p68GQexV/ybo3JkQJ7uDmLaDTTAuQITIF
-	 So8o4lPjtQpu+dxYmFUodubEQ0beKBYvDq6AA3E9YhqpBp9ncDiLAPKXMMXcQ4/9RpM2q
-	 MnjgpqlIruEShVQSX7P7pkqSH7IyZetUeK1w4AeO3PKakCjE7KZR8QgLQ2hlwWXZG5vPL
-	 1FP9iti+DJUgM+m7rnCcA3wzxeZv/SO+WfltYTaA2FaIoFhe7VzGIs0rA1XkjiWS5ngYH
-	 GoZF7LPv6r56hGeLf52p3jZygfZhFfvWtBkcxe5wB3tgJ38sPyMFzIvrWqJrXWzxUzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798119796;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=jEEidZl0G6+PETmMu8PfOpwN9H4YnyqCjRVSM6kUYCA=;
+	b=O0plbs5foUbhwd6EllcvmZ0DEkxAYEBgtLjh1O03PfahqmhqLv8dOAhwHN5ZAiwO/biV
+	 riAwiyPuRk9OEE0x0WEpEyskjwuoQeskS5m+w13u2EioXqeMNdIJoMU1oFE2M1ArvhjWT
+	 1DanMDZCsScXTBQGVkCLciml1cXsJk0+MVYIA1X0i1KyyrDQjZyLLV7Px+WmwruyDtt5c
+	 mWqBDE+otonndogVfr3Vg6IQMGSTX11eh7AQlM2dTSGSGbpzPWwrC1G+XqitwQeR+S4/t
+	 tNhbTs4Z0uvG5wR1BU4wHbjd+GDbye2mmxSk98a/DEGji6ZtmFbw3uJGbdMqz+RlxxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=paragon-software.com;
-	spf=pass smtp.mailfrom=paragon-software.com;
-	dkim=pass header.d=paragon-software.com header.i=@paragon-software.com header.a=rsa-sha256 header.s=mail header.b=MSwYtUTo;
-	arc=none smtp.remote-ip=35.157.23.187
-Received: from relayaws-01.paragon-software.com (relayaws-01.paragon-software.com [35.157.23.187])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=hallyn.com;
+	spf=pass smtp.mailfrom=hallyn.com;
+	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=sjIezhuS;
+	arc=none smtp.remote-ip=178.63.66.53
+Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D633606A31A;
-	Thu, 24 Dec 2026 13:42:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D633606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=paragon-software.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paragon-software.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CA2B606A31A;
+	Thu, 24 Dec 2026 13:43:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CA2B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hallyn.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=paragon-software.com header.i=@paragon-software.com header.a=rsa-sha256 header.s=mail header.b=MSwYtUTo
-Received: from relayfre-01.paragon-software.com (relayfre-01.paragon-software.com [176.12.100.13])
-	by relayaws-01.paragon-software.com (Postfix) with ESMTPS id 089B31D06;
-	Thu, 24 Dec 2026 13:43:12 +0000 (UTC)
-Authentication-Results: relayaws-01.paragon-software.com;
-	dkim=pass (1024-bit key; unprotected) header.d=paragon-software.com header.i=@paragon-software.com header.b=MSwYtUTo;
-	dkim-atps=neutral
-Received: from dlg2.mail.paragon-software.com (vdlg-exch-02.paragon-software.com [172.30.1.105])
-	by relayfre-01.paragon-software.com (Postfix) with ESMTPS id A8E1A1CC;
-	Thu, 24 Dec 2026 13:42:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=paragon-software.com; s=mail; t=1798119755;
-	bh=kK2VsTN6Ulh8Jqj2so74LVHNmO9lypf1YOp9+gnmQNw=;
-	h=Date:Subject:To:CC:References:From:In-Reply-To;
-	b=MSwYtUTon34YOcT6iEkMnX2gypWvcRENq+Q0kLy6Q6DO9m//Fnl6SwIaQCljguAfO
-	 RPvkEfg5wumEi7la30QFc644HvVJzHgFf/6QSts4SAF0lRAqS91HNY1MEsoK0Jk0Tc
-	 eXswLT3aOjSDOWNS62Sg4FS+oKNdYHiIIiivMZ4U=
-Received: from [192.168.80.128] (172.30.20.168) by
- vdlg-exch-02.paragon-software.com (172.30.1.105) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2375.7; Thu, 24 Dec 2026 16:42:34 +0300
-Message-ID: <206831a3-ab5e-4c4e-8182-3fdb6e22d555@paragon-software.com>
-Date: Thu, 24 Dec 2026 14:42:32 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=sjIezhuS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
+	t=1798119786; bh=j9ka2+mpM/L05tqjUqg6VgJEd2maYaVKJUzzUVDQRTw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=sjIezhuSnSmEI/4LpboPO9D2Tc3f/4KtOh2KscKquL197bppphBwLFiEyU0r4xA/n
+	 gRCywUSZK+MBj0HVWb0FfEWaZdI6j2Ahtt49iPT+uHLMIZaANr3388IdeoN1yBqau+
+	 P/zgB8Xw1TTN2qIitqG0j4UqRObiXkBpnJAaZVYsbRjvQ7Vt8fgMCwHHvLOw8XDTsR
+	 uYOIoq7l8EVX+dK6JPR+kGy2Cmqawj6bJdZvRPdiebvSpvx4o4FCuoIg3ewZfkjw+c
+	 N0ZBCPVKIFzR42LvYvbJQgrMq3qkQ3qC1fPdfIlG7jrO7avXw6I0k9J7mrSiNaqP2r
+	 yCloN01ivCWJA==
+Received: by mail.hallyn.com (Postfix, from userid 1001)
+	id 90ECA3FE; Thu, 24 Dec 2026 07:43:06 -0600 (CST)
+Date: Thu, 24 Dec 2026 07:43:06 -0600
+From: "Serge E. Hallyn" <serge@hallyn.com>
+To: Paul Moore <paul@paul-moore.com>
+Cc: Babanpreet Singh <bbnpreetsingh@gmail.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Bradley Morgan <brads@mainlining.org>,
+	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org,
+	syzbot+ee58b040032d8bed63d9@syzkaller.appspotmail.com,
+	syzbot+557fdc985d6ac3831e14@syzkaller.appspotmail.com
+Subject: Re: [PATCH v2] cred: annotate data race on non_rcu when copying a
+ cred
+Message-ID: <ay0hammnP1q+Vlts@hallyn.com>
+References: <20261114052900.7-1-bbnpreetsingh@gmail.com>
+ <awCgjAHgzJi5Wn4+@hallyn.com>
+ <CAHC9VhQkAt0G9nHBeFJnuOkGg1_z9mzpUZRcy3uM+f=jmP10dw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,64 +68,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] fs/ntfs3: fix cluster over-free on allocation failure
-To: Zhan Xusheng <zhanxusheng1024@gmail.com>
-CC: <ntfs3@lists.linux.dev>, <linux-kernel@vger.kernel.org>, Zhan Xusheng
-	<zhanxusheng@xiaomi.com>, <stable@vger.kernel.org>
-References: <20261023023424.4003943-1-zhanxusheng1024@gmail.com>
-Content-Language: en-US
-From: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-In-Reply-To: <20261023023424.4003943-1-zhanxusheng1024@gmail.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: vdlg-exch-02.paragon-software.com (172.30.1.105) To
- vdlg-exch-02.paragon-software.com (172.30.1.105)
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAHC9VhQkAt0G9nHBeFJnuOkGg1_z9mzpUZRcy3uM+f=jmP10dw@mail.gmail.com>
 
-On 10/23/26 04:34, Zhan Xusheng wrote:
+On Fri, Nov 20, 2026 at 05:37:51PM -0500, Paul Moore wrote:
+> On Fri, Nov 20, 2026 at 2:33 PM Serge E. Hallyn <serge@hallyn.com> wrote:
+> > On Sat, Nov 14, 2026 at 05:29:00AM +0000, Babanpreet Singh wrote:
+> > > prepare_creds() copies the current cred while another task can be in
+> > > get_cred() on it, clearing non_rcu. KCSAN reports:
+> > >
+> > >   BUG: KCSAN: data-race in io_prep_async_work / prepare_creds
+> > >
+> > >   write to 0xffff8881046cea68 of 4 bytes by task 3646 on cpu 1:
+> > >    get_cred_many include/linux/cred.h:222 [inline]
+> > >    get_cred include/linux/cred.h:238 [inline]
+> > >    io_prep_async_work+0x9b/0x3c0 io_uring/io_uring.c:367
+> > >
+> > >   read to 0xffff8881046ce9c0 of 184 bytes by task 3645 on cpu 0:
+> > >    prepare_creds+0x71/0x550 kernel/cred.c:192
+> > >
+> > > The race is harmless. non_rcu and usage are the only fields that change
+> > > on a published cred, and both are reset on the new cred right after the
+> > > copy.
+> > >
+> > > Annotate the copy with data_race(). prepare_kernel_cred() makes the
+> > > same copy, so annotate it too and switch it to memcpy() to match.
+> > >
+> > > Reported-by: syzbot+ee58b040032d8bed63d9@syzkaller.appspotmail.com
+> > > Closes: https://syzkaller.appspot.com/bug?extid=ee58b040032d8bed63d9
+> > > Reported-by: syzbot+557fdc985d6ac3831e14@syzkaller.appspotmail.com
+> > > Closes: https://syzkaller.appspot.com/bug?extid=557fdc985d6ac3831e14
+> > > Signed-off-by: Babanpreet Singh <bbnpreetsingh@gmail.com>
+> >
+> > Reviewed-by: Serge Hallyn <serge@hallyn.com>
+> >
+> > At the moment this seems correct.
+> >
+> > I do worry that if struct cred changes/evolves, then this solution
+> > may mask newly introduced regressions.  But I don't have a better
+> > idea.  I mean, I guess we could keep usage at front and nonrcu at
+> > back, and memcpy just the parts in between...  In a clearly
+> > named new helper function that wouldn't be so bad, e.g.
+> >
+> > static inline void cred_memcpy(new, old), and let cred_mempy do
+> > the offset and size calculation.
+> 
+> The __randomize_layout annotation will likely make that tricky.
+> 
+> Alternatively we could have a private dup_creds() function which would
+> copy over the individual non-pointer fields through direct assignment
+> as opposed to a memcpy(), skipping the rcu and usage fields of course.
+> It's in that awkward number of fields where it is somewhat practical,
+> but it would be fairly ugly.  I do wonder what the difference would be
+> from a performance / compiled-code perspective; if it is slower it is
+> probably a non-starter.
 
-> From: Zhan Xusheng <zhanxusheng@xiaomi.com>
->
-> ntfs_look_for_free_space() returns in @flen how many clusters it marked
-> used, which is fewer than the requested @len whenever wnd_find() falls
-> back to the longest free run it could find.  That run is maximal, so the
-> cluster just past it is in use.  The undo path after a failed
-> run_add_entry() frees @len, releasing clusters that are still referenced,
-> and a later allocation can hand them out again.
->
-> run_add_entry() fails only when its kvmalloc() does.
->
-> Commit 0e5b044cbf3a ("fs/ntfs3: Refactoring attr_set_size to restore
-> after errors") replaced wnd_set_free(wnd, lcn, flen) here with
-> mark_as_free_ex(sbi, lcn, len, false).  Use @flen again.
->
-> Fixes: 0e5b044cbf3a ("fs/ntfs3: Refactoring attr_set_size to restore after errors")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
-> ---
->   fs/ntfs3/attrib.c | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/fs/ntfs3/attrib.c b/fs/ntfs3/attrib.c
-> index b1c315206ffa..fefd201809a5 100644
-> --- a/fs/ntfs3/attrib.c
-> +++ b/fs/ntfs3/attrib.c
-> @@ -199,7 +199,7 @@ int attr_allocate_clusters(struct ntfs_sb_info *sbi, struct runs_tree *run,
->   		if (!run_add_entry(run, vcn, lcn, flen, opt & ALLOCATE_MFT)) {
->   undo_alloc:
->   			/* Undo last 'ntfs_look_for_free_space' */
-> -			mark_as_free_ex(sbi, lcn, len, false);
-> +			mark_as_free_ex(sbi, lcn, flen, false);
->   			err = -ENOMEM;
->   			goto out;
->   		}
->
-> base-commit: 3ac032ef6ca8e47bb06d1e189dfcf88fa0a09c75
+Hi Paul,
 
-Hello,
+so do you want to merge this as is into the lsm tree, or would you
+rather wait for a better idea?
 
-Your patch is applied, thanks.
-
-Regards,
-Konstantin
-
+-serge
