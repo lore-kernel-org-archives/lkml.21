@@ -1,101 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798139682;
-	b=lT4s+fdjRvSZzgpJ4twcfvQQTERIqqOexK2NlLhap4OZhs4faJ2faEyrWf9YxZ1Q3o+W
-	 f4i1mYguWdrfrBH/yNCYfVjEM/hNtagPnnlsax321nuNnb3j2vvyUMwFpB2I1q5OIwk5t
-	 xoC5XYN8/0PqS6E5JijavubxFr9smtZdtAAMpIS3I5FT9fh82QRg6aJPhep3RhUnvg/HE
-	 BmGE4Hq68YCBemU9id0U1wMGKs1rPk2AzHZShhIsb9nDafHzk8i66YjfHSuBP4lsD2VIC
-	 9qin8uGD9MpZWsvap+4LCBXvJHM4dm/V3jk4p7c1JwH1JI68evdXQgmDDoZ0pSuu/wg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798139682;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=/ygDJFExYhctReNpYlWCkoK5sq47ip+7NxO4MdqZ/1Y=;
-	b=lAFt7sM5yCDXEvb66H9Hwpi6Wt+8acnGBqNsm6igdDd/3N7fwCa2b4no7tXw1YYz8s+s
-	 TwgjIqIyMsM/ooKEPcgs6XVYwxHBpT6Won0312FUunZGxaVtzTYe5c8Jf0NZb5yo7hhZ4
-	 Eb7HHj/Cw3eccyZab9bVHG4lrUGBxLVRX+4pUUfkU3xpfmvf+hbs2FuNOzEVlPjW9wwPD
-	 CZvnFFU80fnjlJyxer5fNdsKNnKoHMhtRH7f4Qsiy26cU4atFQZOip0oeT6MnAZCFRPdR
-	 6kDifPfQvd2vdAT2EFw10yp4IlQF/ko4UfG0YhlXkS1vvYNXQn8H7M18StVPp4iptSQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xps9hWvZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
-Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798139733;
+	b=1soRXEzfho/bt6UcpYJf8d1gDLQeN9foR/rSMsUYBFGbmnIIZET9mExOH1I91ycdLFA3
+	 Qly7J7eck/tHtfKf8CAICMAxTL/LZeZODG69GIOPwdZ3SYi+6e3xyz1MI1WihCTf2GzB4
+	 UkDhA7EOZjGNVF6ooVa3NLym90cbZl277tLK6HysOs9k5T491Ms/Z9LAB9j0VW8CkDZ2u
+	 qqOV+DUGGwYydWzkYyiZNH4Q1Z7TJafkO2oqTI1RQLVfSSsJp2UiSoCR9WZXvmHmU5lYI
+	 JeA7q3rYVMScsBh2BX+V5D+tdC9tALjwndmAPY3nOBe//iqLRTam4ZA3yLxkrqI6J9g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798139733;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=gzy/Npya2kS5NvXFm/2il+Z78o00+lCCSfhIxwMDE6k=;
+	b=dCBpMBxWm5+5EgCddyIFOUyOgDVI7kHSMgJh4xEYsrQrTVF/Yf3mG2IUsXdBjAPgR2i0
+	 2UVMdLIY3dY5oGoYc6DEIYOkzWBeZH8Jgxgaolm+/nqQI5Pgq4XttlQgObbjtpzOvkTTE
+	 kBccK9jkQ+qU4ze2hRtJoWqARJ3soEekZIT7ANragGLbHBbeQxvpMWLPxsVPgLk4tk+1W
+	 X/mERP0hcyCyRK509mZn8cmB8K+YXAtRP0yOMZkyfItq8uaWqhK+9mKuT9LlpJQw9KhHF
+	 T7iHNGpryrZ+p79uv/OQdtLIcoKRrh8czd11PeBokpQIXtj6G9HKpq7CmPhJj6fOJWg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R9yfxZpn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BD54606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 19:14:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BD54606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD8D6606A33B;
+	Thu, 24 Dec 2026 19:15:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xps9hWvZ
-Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-681efff3512so2466865d50.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:14:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798139681; cv=none;
-        d=google.com; s=arc-20260327;
-        b=PJL2+fqtT+j3HfFOW3Xo0TqkEa2sxhegb13w5TIZAJnuWPN+q0Sn92wexAQJ57xFPo
-         LQiTNEJ4nC0hshgNr/crZsoxeZanY70zovmRs+o0vdZJbqs2a7G6rlDCBhj3UNRJR/hc
-         pIDBJOqEyzO/xiv6Wer21lPnUSy10uBRi+hz1skjFHIQSJsIJNR0H6kQQCfHMsM4t+4s
-         3pTN5H5ljqdMtNTDXRObeauo9bET6txLjcCQE/DxkaU7ZqAiVhdKhDFJL3X97t6Drl0q
-         nfpMINokbR4+huGXQYY2qSjR6W1kz7Ow1iVBgS672+B9iMKDFqP6VTyQhUEUY6gY3R8L
-         Dzlw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=/ygDJFExYhctReNpYlWCkoK5sq47ip+7NxO4MdqZ/1Y=;
-        fh=ZLWcxGQJWyEZajhsfVSEPcjyg6ADnAvzMySp89KtGuo=;
-        b=eT+Wb7eh0C/NGjaOv7peq6+2ccYrbYWcfUW8fG11B5JPmKykA/CK3/GGqM+8ks3k4R
-         D4v9EMYSeYkN8QfJtB1vop282joJ/YDHleh68vxfE361vvzn5bfwLzNhhGThD0feBn00
-         jZp/OZVqDzXhS9wlzzm7u3CdVfRG1cNHQ9Xrh8qdWLU60IJDdGlMMCWuR6GrQ8SLMul5
-         dTmo05mwCsIzNHiiPHw9ywulzqLj/0fk/pc06AoXJnWdGz/13ZY5H9WYqZvHqCjmxo5V
-         kGtBO7q/caYHp++HSOtKO1ZNTaLF63xBViDkLs1/miqs/9LRFmuksDBesgVYd+d916uF
-         ecpQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798139681; x=1798744481; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/ygDJFExYhctReNpYlWCkoK5sq47ip+7NxO4MdqZ/1Y=;
-        b=xps9hWvZ2ITUHCXLiGXKeiZhqvvmEsy69S9FPDYso+kXbhmBqu02Brt4LUvxE2/4I7
-         KiU1vWpBPN0za28FtecBSlidhk5vNvNI1/y2cCKoujFNazrKQ9NUL0rCc5uAvSSroQdy
-         fQpkdGJccACUK5Vec/1LWr7U+hwYOMogCt36SG9EXLb3lzgX6dmFOR/H4we+H2jShW2M
-         z6ixKrf7OBfS2g4gdFoe94ZJJfeWQzNJZtAsTTixFkRDC3Dafwc2nbbmEcnBhZWgltUE
-         qfR6PzCo7gn3hHh5CWW713y7E+7xGwDX4MaZEeqJ1OEc/b7VAtnYSdm3VGj6gggQXVdb
-         K+7g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798139681; x=1798744481;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/ygDJFExYhctReNpYlWCkoK5sq47ip+7NxO4MdqZ/1Y=;
-        b=ZjGcoqQ/MGpej/cuC4kTXCK/NO9sihY5sWjKQ6o9qs0BqZRbTTNoeFFutxcgb4l131
-         O4iZ2aRG5klsuXuhLKQvMfNTLK6caJm7sZpMjwXQaC5hjqstAWF+U9vdYtJZY2tcgApp
-         z4EtVYPfzP+hU+cQXKf0ceoI5c6hDNOlexhCa4PvUsZsvI2CQ6jXwANPJv5imUdW8dzO
-         LtMl7uZoA8bd0Q6moQ1BDrGkYp4l0J7lf0YsC6ET4C9p3q43RL3t4rj37rXMOpM0qvUh
-         Zypq8pMGtdGIpelNDAZvd11pA+XcvKZNlm+R8Iv8nheWWNGzkKJGmEJF91g+owPm84RS
-         b0bA==
-X-Forwarded-Encrypted: i=1; AL+hErEAfe4jiZ9KEEirNGpwyH3yxCJbIGDm85cD1bAAePwrDzcTDzQ5+wJJNTQ1ACFM+N8crf20H8U/5rhGuJE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEaSN+XLOBGUKO8/YQNnO1qXWD1jcgbs5sz5Wwz0eM6l2HmcalJ
-	vhYVEhsfx7n9EYEuALq/QXnc7gxFbOPOu1p2RHsOsGyUIIXa72X/ylMr1+bzClI17YxOvZoxwFz
-	Qu8xTutxLe0Mry20ilC6TJztahd/F6ODUqyeH
-X-Gm-Gg: AZFdTZfx0dmka2xcGXq0tACsavpr6vmV0JFPFcCghKhKIkJ5pZVyykyByUMTwOQXH/2
-	raht/LNWen/btdImIiESE039cIxyT2d8aFi1wI1aS+S/QKl8puLKD6zVoPqXAj9sWrslXDV/RFC
-	7A9iw5N7dkqEN+cIxLgbTUW2dlr//4SQiOeqaDDMYS7ktUy8ju9jbCuVti6zOMtHQZSDVFdlCbG
-	84lIa/hteG6T2+D6X3VEf21MX8VmWS2GDkMLxruLiOKZOs1FtvODOWUvAOrPNfpsKkBF6grMLFw
-	Zan5D85IHHh7yIbvtoVa7LoMesyJP2PADPqK7hSkYF2ohJ1RbOrNa9zHnuO35wqQMve05HipeSR
-	qFoa7vlIv+ODeidl9+9fJQFB6Ra9i+6YPM3pjOnhOK26EZKax3X6k80X+HfaX/oI2eqiNMknm/J
-	+vMJiwFi+ZjSdi6hjDkUdSPA/yqpT4W/WEoyoE
-X-Received: by 2002:a05:690e:4814:b0:67b:fdfb:1827 with SMTP id
- 956f58d0204a3-6820eb86090mr2429582d50.60.1798139681386; Thu, 24 Dec 2026
- 11:14:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R9yfxZpn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F2BC1F000DB;
+	Thu, 24 Dec 2026 19:15:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798139733;
+	bh=gzy/Npya2kS5NvXFm/2il+Z78o00+lCCSfhIxwMDE6k=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=R9yfxZpn0kb+h39See+je6/pRWMWvOAkL5710n+fdZdmh6GJ9CQcFwZF7tB5V+HSi
+	 QpToPtq+T/v4LK2VjYHefYM3lJINhCO1CHYpTKRRCAyoGLGFDerKw8ALQjWhGDAOAv
+	 hF0bN3xIHiuKTvHlk3ZpZUAykS4/AXSRfQavHVYXp8smQFYqsA9Soh3D77SFFc7B+V
+	 wXGyvtFEyRrl1/NfMVaLvxSWx4APukdxzKhNn7Vc64TZ3ODdt2m3g97NGxQUT9zcQt
+	 bnWGQLNLb9O400gmmDjz43giAC6su6wxs2w776w5asjTj3NO5H6ZrGZUZzwlq/PZYU
+	 H/DexbCyVE53Q==
+Message-ID: <sashiko-outbox-287636@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 17/33] MIPS: mm: tlb-r4k: do not allocate memory for
+ TLB uniquification
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?VGjDqW8gTGVicnVu?= <theo.lebrun@bootlin.com>
+Cc: linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, linux-gpio@vger.kernel.org, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261224-rt-mips-preempt-rt-v2-17-be8ce9341ef3@bootlin.com>
+References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
+ <20261224-rt-mips-preempt-rt-v2-17-be8ce9341ef3@bootlin.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,31 +61,107 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260811121831.577848-1-yuntao.wang@linux.dev> <20260827013134.1486880-1-yuntao.wang@linux.dev>
-In-Reply-To: <20260827013134.1486880-1-yuntao.wang@linux.dev>
-From: jim.cromie@gmail.com
-Date: Thu, 24 Dec 2026 12:14:15 -0700
-X-Gm-Features: Aa3M54odp03GorDobTCyliqt8vplRGtr8bnhagl6wf46gcwQ-7OuJL083a-25vg
-Message-ID: <CAJfuBxzbTPM2f5kDLw-MNs+5aJTGA285vyTjxqKU8tduANYEFg@mail.gmail.com>
-Subject: Re: [PATCH 0/2] dyndbg: fix incorrect mod_ct value in dynamic_debug_init()
-To: Yuntao Wang <yuntao.wang@linux.dev>
-Cc: akpm@linux-foundation.org, jbaron@akamai.com, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Thu, 24 Dec 2026 19:15:33 +0000
 
-On Wed, Aug 26, 2026 at 7:32=E2=80=AFPM Yuntao Wang <yuntao.wang@linux.dev>=
- wrote:
->
-> Hi all,
->
-> Just a gentle ping on this patch series. Any chance someone could
-> take a look and review it?
->
-> I'd really appreciate it.
->
-> Thanks,
-> Yuntao
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mips: mm: global lock in r4k_tlb_uniquify() serializes
+  CPU_PM_EXIT wakeups
+--
 
-for the commits, as they appear in akpm/mm-nonmm-unstable,
+commit 7184297831285919e08aa609863bc291592ef5e6
+Author: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
 
-Reviewed-by: Jim Cromie <jim.cromie@gmail.com>
+MIPS: mm: tlb-r4k: do not allocate memory for TLB uniquification
+
+This commit replaces the per-call temporary buffer allocation in
+r4k_tlb_uniquify() with a persistent global buffer allocated once via
+memblock_alloc_raw() and protected by a raw spinlock.
+
+> diff --git a/arch/mips/mm/tlb-r4k.c b/arch/mips/mm/tlb-r4k.c
+> index 78bafa317fa6f..17c6c8790f948 100644
+> --- a/arch/mips/mm/tlb-r4k.c
+> +++ b/arch/mips/mm/tlb-r4k.c
+> @@ -751,6 +751,11 @@ static void __ref r4k_tlb_uniquify_write(struct tlbe=
+nt *tlb_vpns, int tlbsize)
+>  	}
+>  }
+> =20
+> +/* Uniquification buffer, shared by all CPUs and protected by tlb_vpns_l=
+ock. */
+> +static struct tlbent *tlb_vpns_buf;
+> +static int tlb_vpns_buf_entries;
+> +static DEFINE_RAW_SPINLOCK(tlb_vpns_lock);
+> +
+>  /*
+>   * Initialise all TLB entries with unique values that do not clash with
+>   * what we have been handed over and what we'll be using ourselves.
+> @@ -758,17 +763,27 @@ static void __ref r4k_tlb_uniquify_write(struct tlb=
+ent *tlb_vpns, int tlbsize)
+>  static void __ref r4k_tlb_uniquify(void)
+>  {
+>  	int tlbsize =3D current_cpu_data.tlbsize;
+> -	bool use_slab =3D slab_is_available();
+> -	phys_addr_t tlb_vpn_size;
+>  	struct tlbent *tlb_vpns;
+> +	unsigned long flags;
+> =20
+> -	tlb_vpn_size =3D tlbsize * sizeof(*tlb_vpns);
+> -	tlb_vpns =3D (use_slab ?
+> -		    kmalloc(tlb_vpn_size, GFP_ATOMIC) :
+> -		    memblock_alloc_raw(tlb_vpn_size, sizeof(*tlb_vpns)));
+> -	if (WARN_ON(!tlb_vpns))
+> +	/*
+> +	 * The boot CPU gets here before the slab allocator is up, so the
+> +	 * buffer comes from memblock. It is kept for the secondary CPUs and
+> +	 * for CPU PM exit, which get here with interrupts disabled, where
+> +	 * memory cannot be allocated on PREEMPT_RT.
+> +	 */
+> +	if (!tlb_vpns_buf && !slab_is_available()) {
+> +		tlb_vpns_buf =3D memblock_alloc_raw(tlbsize * sizeof(*tlb_vpns),
+> +						  sizeof(*tlb_vpns));
+> +		if (tlb_vpns_buf)
+> +			tlb_vpns_buf_entries =3D tlbsize;
+> +	}
+> +	if (WARN_ON(tlbsize > tlb_vpns_buf_entries))
+>  		return; /* Pray local_flush_tlb_all() is good enough. */
+> =20
+> +	raw_spin_lock_irqsave(&tlb_vpns_lock, flags);
+> +	tlb_vpns =3D tlb_vpns_buf;
+> +
+>  	htw_stop();
+> =20
+>  	r4k_tlb_uniquify_read(tlb_vpns, tlbsize);
+> @@ -782,10 +797,8 @@ static void __ref r4k_tlb_uniquify(void)
+>  	tlbw_use_hazard();
+>  	htw_start();
+>  	flush_micro_tlb();
+> -	if (use_slab)
+> -		kfree(tlb_vpns);
+> -	else
+> -		memblock_free(tlb_vpns, tlb_vpn_size);
+> +
+> +	raw_spin_unlock_irqrestore(&tlb_vpns_lock, flags);
+>  }
+
+[Severity: Medium]
+Can tlb_vpns_lock regress idle wakeup and RT latency on SMP systems without
+EHINV?
+
+On CPU_PM_EXIT from cps_nc_enter() (CPS_PM_POWER_GATED cpuidle),
+cpu_pm_notify() runs notifiers in parallel under RCU.  Holding a global raw
+spinlock with IRQs off across the full TLB read, sort(), and TLB write
+serializes concurrent wakeups and bounces the buffer cachelines across CPUs.
+
+On coupled-VPE CPS systems such as MT7621, sibling VPEs wake together and
+cpuidle_enter_state_coupled() spins until all siblings finish cpu_pm_exit(),
+multiplying wakeup latency.  On PREEMPT_RT, a non-RT CPU exiting idle can
+also block an RT CPU with interrupts disabled.
+
+Since setup_nr_cpu_ids() and setup_per_cpu_areas() run before trap_init(),
+allocating one buffer per possible CPU with memblock_alloc_raw() would avoid
+both the global lock and cacheline bouncing.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-rt-mips-pr=
+eempt-rt-v2-0-be8ce9341ef3@bootlin.com?part=3D17
