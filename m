@@ -1,101 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798075992;
-	b=B3WA74zWboqVXcyVE/xHQJePxg78S+RETMpGhRZheKhEXDWgie8wwHWIvLHlSPagKXqo
-	 +1/RBaCU75Vn0AuXf4pkuFBRwSS6LWcm6Y0+CT4DZXq9hN5SLdYqP4O0shCZptVGd4/Av
-	 m8BaUJbkgDFVR5PIk+LP8J/9jA1xwUs+ekYO65YOEevbl6tsUAtw+i9NceGNS31NZVEDo
-	 LqgY7USxAaQvxgcGZf8q8y0HMcZDJolsshBaasjYDhSlnvkzWAteiVp1DVe78YXaltau9
-	 ZyZ1MTcB6PJaKQn9bIWg753EN5RmZuwBYEIYx8so+2LyjXiQ6MH+AFB3f1NXxK7puxw==
+	t=1798076045;
+	b=b7AwvG+uLSo4DEcXccDrFWsiap2Ue1PkeFICrHSbCX5HO19IvTcx66UONGl5gaQvSN+2
+	 UwK0glutb2Wo56uv9lzkXiJrKLrK+BpZqJlZDHX9sg8Mr7OhVHuiuC++aZsZ8S6jEAMHj
+	 saAkjI1Bl+6GMNyqHLMSE0B9tPxtw9fB4DjW1DPxK1PmqRjkIpfPXEi19wmfuywXi6vu/
+	 36icZj3xzIEIBlJTCOBN+J/CENy7twK0IE5MZwBo03cHOuUPspExyNrwzQlSfoZ9veVxe
+	 w8T3VBaxo3xqqj2TidE549L+EJl/ijlp9Md35EelRZHXwofnnJe4GmgFtbR1xXq/vtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798075992;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798076045;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZoJx5Ea7RzDaKJ5HMWBFUs4umHTkBg8SgDtZJ9u19Uk=;
-	b=00IX+EHISTTFEYaH9JJ74wafsn3WP9STjT1m4jMLQWuMPstM6djHC12UKsGR8GyKQ4BV
-	 GxNdnv0QPgsd5afI70wvuW7bMNeoEIM5MnDJ2TKtVOb1L3YOxQLoowtAbPh6o7D/daCFU
-	 oj3LdnEx92QcSBoxbGEHOP/ntmtvRJFIZW1t5Vv24VElasKmu8vOoU6MLNvHpActdt1gX
-	 Qg6UoC2BrEcWha93gdXhD6G/tqljUaoG5mQ74t9Ei7K/zoKKbsT2HJsawr4RxNCnNp68V
-	 86Ze0w59mvX4hJTZS/t+TilM3LCz6tejbqolwPpGkZ6h++x7LWl9pXAhSjFUjywm9BQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=IDGIAsCBxsU0dhzOvIatgmMOXbxc9q3zW3pvzFx5mAQ=;
+	b=E7CNYOVIol38O51Bhs4zFBOXvbZ6dzQWOzUudjSzYalcD84mJ8BvB6mPVoFb8aBL9QYU
+	 Ne18Ax32poSQikbhR8Ac4i26MjeG7Q4c8c5Eyl2KLmmWaGDriTPMwt6Vz8LWcXwR+dp0o
+	 0kWEe4SxDTq85JVslma+SOh3Jan6ctfk5XGUnYcQdU/YroTB15lvZ6lKR5CKaey6nA6kV
+	 ndhZS3Q8k9Ec5Eh/7JpAYekn7LynM0QwHQJoXLnqWvMClfVwEmpKVSAe7CzSk0TS6zyMH
+	 4SsPw2Jxb2YyR3XBWhEP/okv+qu+sqWeXa3682AptakcUTgdGQlFaWyumU5ICOlLQqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QaZUNJ7e;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VwRyg4PJ;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31BF2606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 01:33:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31BF2606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B9FC606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 01:34:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B9FC606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QaZUNJ7e
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b40f4d4b5dso1026477a91.1
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:33:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VwRyg4PJ
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38af265f23cso4745155eec.1
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:34:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798075992; x=1798680792; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZoJx5Ea7RzDaKJ5HMWBFUs4umHTkBg8SgDtZJ9u19Uk=;
-        b=QaZUNJ7eobjItsZ6ZT5uacpztMWIt3VDA85Agu1WaV+7kjiCef+C5uu86GjXsHJ3bW
-         picqtM8Qs0y5BCOpzW9KtkO8v6TPi0kWEaf5if3Re6KGGehrdcPhjm9OKySFUU+KofxA
-         Pjb+4WVdZTtEdeDJS7dWiwC1DqpKo6QaI0T/fk8hryHnbdqdgfehcJQ4ZYnpKN9fWYEk
-         NhYY4TrCzAnhjUuKgOUGyeWWIHbw6+q0DhieF9Mw+wLn6dTVtcTwDyLfoxEOOP87qkLz
-         2r00b9mpoaLcIU1vd8FPib1yIEmSxJp8SEUeKRz86wfGkORq1tPvkM/wdGhd8xXnSkqa
-         tdyQ==
+        d=gmail.com; s=20260707; t=1798076044; x=1798680844; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IDGIAsCBxsU0dhzOvIatgmMOXbxc9q3zW3pvzFx5mAQ=;
+        b=VwRyg4PJUlsHEAtYHUVoRJ2zQkWuvi55nJ0lVuGixmSWK12eaNOI9DtPu4lQHtc028
+         +MWTiAQFDJ/AXuK4OfxmdWL4rP0dNUj86oooxRitsvnbpirGxeQVAABFBn1cmWy6n8Kp
+         B27GxChFKMicq7iHGSDjRnBQgNiaYY1L7X3eQrPk9BpXaxu6ZTxcbTDgnm8kZUZT5/Dj
+         Wuufgquhs4iSg178pV8mEQW0zwDarTuTXa3Fidxg8NSITs5x/sxW0KeCD5LrAFvF6eq8
+         ptD+QWvx4qtvsYJuL5+xSek0y+MGAhdVdk7/IeamubvozD7VtDvtJ4Vef4ThI+aGbd1n
+         wlUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798075992; x=1798680792;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZoJx5Ea7RzDaKJ5HMWBFUs4umHTkBg8SgDtZJ9u19Uk=;
-        b=RGwkdhQYX0b2hQLD8Uqrw8YF36JDvnSD4rgXQV3o1yCQfJovlxuPGMxeQ41qd4pPR+
-         /Qq0EuIW2knNGkBvrVL5NEVedo8XT6IXiPJk8MK1u+6rJPmCYvjRlsAXOijT/uL4/Qeu
-         z2ARVFDVfAKgcsLnRh3N1KzF1Dx2ccCEvqhocROTaR1HuKzrXOk0frO/NW1Snw/LmzKl
-         YAP8w4GM62KLyxL+k79qS769965js4X9BI5edZpzhjsYjKo8zSBhJgiM1Pex5NkWQUt7
-         NHsgDawZD4dZNleFnjd0xDAQMMjcEbRYm5O8TRG8YWd6e+C9Em4XpN1WPITm61a3t0Cv
-         Zj+Q==
-X-Forwarded-Encrypted: i=1; AL+hErGBSQIQEf/mLC4CeOMSCr8+CbleIzoOOq/O9Yu/moq37tUcLZH/+Mv/ytOp8mLCfCZEFFjklHQlJVnusXo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uELlBC3+GTVXGOFo3FB23R/6bVNaqv6KAA+yHCIo/V0n0ijLPp4
-	YrVZ6ttP9sSGpKlw4p3K8I7V+a/22AMrvzNhVGVTgx0kH57i4wRp2N41
-X-Gm-Gg: AZFdTZfU/n5uajeLcGsfLMD2P5mbyRobYCNsoecUCgvWNrNu+/Jn55S9jorTi1soY4S
-	bTD0ns27NNm+U3dS5OC05P0E8iWeKAn4BfD/6RhX0oAVGLW6CsUCuGNu3XQgWU/fOgg3O03FlJW
-	HIUwWUWQt5y6jbTTO2WW+1JjKbdDDdUag+cRMkGeSjmknMymMlPit+juIhe3pd43Thj3W5dNoWr
-	pCSWC+OpJS51Ie8/59Y2Ew3RlZugMCNqD5zev2FQ+TICXGxEEFGSKRcMZgJyMC9qnE4lpSS5dUg
-	sjDS5WXfhn0oojmZrJb7P+QksnO6jvfQ/PlVks6JpdyeQZlnCuTRrbOYxPKhIYEzahFCdBlGHeq
-	XrRcIrDHxNoQ9Zvebhc1o42zKjUoQRIVAnSg+exqwdbCcQrm50F6C88fF3hM2zaC7rTd3iPN03F
-	lcRNqA/UvC7zMR1SfekpGFo/XLvmC+pviGYSw4CrievuQfM1Hi3vejCmvahUNQaukJSJv3fPcFk
-	YtFUZw8Otjzn2xYlLeFxCHK3wclapQmIAQY3d99l9BcEXIMgVyRsUNWhjRMNF1i9UeQAhPQmgnz
-	8qOb6prc9SaDkJ5gBLH3Q0lHIj3JmFWmo/LhjiAU5hc8a4WVCRRbv7zkHHJ6/nOSCcJ1S6CH2Le
-	OGVCfhM3QgGx9M+3ARF6tOM2QTBMSGrlVI8vD6MhHbs4L595H5q0us8ipDggZeSJUv/MTZhlh56
-	nt5kd0XeE2u8Bb8ZqCAkuw8QM6yLBFw1LLlJZwK0HemcSGAouRLHVM+OfmIGPBDKCtvKw5VxL8/
-	CS7XiEDDq06K95FfI0hhqEAf/F2HXuF2+iPensVGeN4hiOftAhhV/R/p//PZKBgWSHtLHIpTkJy
-X-Received: by 2002:a17:90a:1042:b0:3bb:c3bb:ce15 with SMTP id 98e67ed59e1d1-3bbc3bbd588mr3646459a91.20.1798075991425;
-        Wed, 23 Dec 2026 17:33:11 -0800 (PST)
-Received: from localhost.localdomain (14-201-175-51.tpgi.com.au. [14.201.175.51])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c41db686sm22905370a91.10.2026.12.23.17.33.08
+        d=1e100.net; s=20260707; t=1798076044; x=1798680844;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IDGIAsCBxsU0dhzOvIatgmMOXbxc9q3zW3pvzFx5mAQ=;
+        b=PiGg+jxofHKF9KtbLekHD07cmGQ++q8N+kOxDs6OTnuVeuQVwlWBsHI7fW6dgRg6j9
+         nbGIE/7ZYnL409IkVxbgNNWuCPZbzwPx4apaD/PCG/kXLcg0iyYC9cuZzoEDTHe/gh9T
+         9A3HxVCX3UxQRTp/yZEc7wvUyiQNgVSVLwQCps26zTvq624zkVnxmX7yQ3I+OcDrQMg8
+         zgCnmKNZEDQ9QqfB+ylTjL4bYsxzdO96qMqtkeMEbZ35CdFCU6Xvy6a2uZDwUkhzq5Fs
+         Qsafrt6VrakSqW6h0qeyMVJOKF/48xYDcAy7b1NAlS6VGDfRRBXuWZqmaqAMOKWiibUY
+         eE6w==
+X-Forwarded-Encrypted: i=1; AL+hErFW0tp3B9y/eeN6DJnOljEIH0k5EdyKDhRJBEVEFOqLA6Tj3Og2Rw6WHFvWb6pvTD/UKbe9Uf8YJOk4Th0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFlUSGr7vm81Yo0Inb40zSzC5jHxN9DevLPJrp9eDIHJYMuLwlU
+	+8uvEtWPfse/h3ltZgp90ltIkNJUU2KiGDhP7KtV5jPq0GeCJLPnqOdI
+X-Gm-Gg: AZFdTZeLf4CjcmnxsC1FNocU9wcyEgl6HZo9+WHwOyPq8oeIZPgGnlMoL9dpPCijfcZ
+	oRx5mvIm+MSM6I6dEzds3ROJ9czETOgqJQSvYx6SzwtgcNQVVwc3joBkZiVzcmqo8f0nLcpt2fy
+	QFN1CHfTD3gOYo5MwdODlXSF3v1occOk+yY2p0L+ztbpoIjG7cwTXxOWX/7Odx8/KZH9nAejCgB
+	7XR1s+EMue1sYTkilhOAG9XhWv029GMvRdrq9dYbVe6FLVkOTVp+VhP27OoeoCy+xTRWxfkD+mR
+	G8BnEckJ33L6n/US9RVzGp5XxZ3UKBkwedFIURW5+VzCaEdkasJZRzWTC2mh94E6zZs1fkIiUvL
+	nS8SWhs73/7Kq4T4s0chC/PZbYGMynPMNdBqP+f9AmKMqE4lXyao81FyGy7Bl10/b06ZiQP1/o4
+	fe3LLVI7V7b1zg345syqJWpWJqi9f0qTGbWjBc5yEee7fh/EZUX+aN93v88j5SQ3Q3yVQe9rP+g
+	a1PjLHevRIvKZhBZI/oDNssIW89mu5oyW9fRrioIavRZSiz2soKyWCNrWvoTkJTESDrbZOi1xyg
+	VLjnVtGefzYQ2JLITc1ROHBpt7G+6jUiHvIdb6Sh7EiN4LsUqphLDGL+bvU=
+X-Received: by 2002:a05:7300:7256:b0:38a:44df:5d19 with SMTP id 5a478bee46e88-38b277eaaa9mr8238570eec.19.1798076044248;
+        Wed, 23 Dec 2026 17:34:04 -0800 (PST)
+Received: from archlinux ([2804:3bf0:fe29:9971:21a0:c046:b8ee:b921])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d065532a6sm12228697eec.25.2026.12.23.17.34.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 17:33:11 -0800 (PST)
-From: Daniel Wade <danjwade95@gmail.com>
-To: "Martin K. Petersen" <mkp@kernel.org>
-Cc: Maurizio Lombardi <mlombard@redhat.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Sujal Tuladhar <sujaltuladhar1231@gmail.com>,
-	Rongen Wang <security@nitrohex.com>,
-	linux-scsi@vger.kernel.org,
-	target-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 3/3] scsi: target: iscsi: don't attach a connection to a closing session
-Date: Thu, 24 Dec 2026 12:02:41 +1030
-Message-Id: <4c00176f95a97fba239bb344e2acfbaca0736423.1798073391.git.danjwade95@gmail.com>
-X-Mailer: git-send-email 2.39.0.windows.2
-In-Reply-To: <cover.1798073391.git.danjwade95@gmail.com>
-References: <cover.1798073391.git.danjwade95@gmail.com>
+        Wed, 23 Dec 2026 17:34:04 -0800 (PST)
+From: Munique Feitoza <muniquefeitoz4@gmail.com>
+To: maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
+	airlied@gmail.com,
+	simona@ffwll.ch
+Cc: dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Munique Feitoza <muniquefeitoz4@gmail.com>,
+	syzbot+0f999d26a4fd79c3a23b@syzkaller.appspotmail.com
+Subject: [PATCH] drm/atomic-helper: Cache CRTC active state before signaling hw_done
+Date: Wed, 23 Dec 2026 22:33:33 -0300
+Message-ID: <20261224013333.136410-1-muniquefeitoz4@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,119 +102,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-iscsi_login_non_zero_tsih_s2() checks that the session isn't being torn
-down and takes a usage count, then the login negotiation starts. Nothing
-checks again when the negotiation is done.
+drm_atomic_helper_commit_tail() and drm_atomic_helper_commit_tail_rpm()
+(as well as tegra_atomic_commit_tail()) call
+drm_atomic_helper_wait_for_vblanks() after drm_atomic_helper_commit_hw_done().
 
-If the last connection goes away in between, iscsit_close_connection()
-calls iscsit_close_session(), which waits for that usage count.
-iscsi_post_login_handler() then attaches the new connection and drops
-the count, the session is freed, and the NOP-In timer of the new
-connection uses it:
+Once hw_done (and flip_done) is signaled, a concurrent commit can complete
+drm_crtc_commit_wait(), tear down its old_crtc_state (which is this
+commit's new_crtc_state), and free it while drm_atomic_helper_wait_for_vblanks()
+is still dereferencing new_crtc_state->active.
 
-  BUG: KASAN: slab-use-after-free in iscsit_allocate_cmd+0x6e3/0x790
-   iscsit_handle_nopin_timeout <- call_timer_fn <- run_timer_softirq
-  Freed by task ...: kfree <- iscsit_close_session
-                     <- iscsit_close_connection
-                     <- iscsit_take_action_for_connection_exit
+Cache new_crtc_state->active in state->crtcs[i].active inside
+drm_atomic_helper_commit_hw_done() before signaling hw_done, and read it
+from there in drm_atomic_helper_wait_for_vblanks() using
+for_each_old_crtc_in_state().
 
-MaxConnections doesn't prevent this, nconn is already 0 by then.
+Tested with DRM KUnit (667/667 passed) and the syzbot reproducer under
+KASAN with VKMS and fbdev emulation in QEMU/KVM (zero errors).
 
-Check again under conn_lock, which iscsit_close_connection() holds when
-it decides to close the session, and refuse the login if it is closing.
-ISCSI_TF_EXPIRED doesn't need a check here because the timer no longer
-expires a session with a usage count.
-
-Set TARG_CONN_STATE_LOGGED_IN after the check. The kthreads are already
-running at that point, and they leave the cleanup to the login as long
-as the connection is in TARG_CONN_STATE_IN_LOGIN. Apply the negotiated
-parameters and count the login as successful after the check too.
-
-Fixes: e48354ce078c ("iscsi-target: Add iSCSI fabric support for target v4.1")
-Cc: stable@vger.kernel.org
-Signed-off-by: Daniel Wade <danjwade95@gmail.com>
+Reported-by: syzbot+0f999d26a4fd79c3a23b@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=0f999d26a4fd79c3a23b
+Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
 ---
- drivers/target/iscsi/iscsi_target_login.c | 45 +++++++++++++++++------
- 1 file changed, 34 insertions(+), 11 deletions(-)
+ drivers/gpu/drm/drm_atomic.c        |  1 +
+ drivers/gpu/drm/drm_atomic_helper.c | 13 ++++++++++---
+ include/drm/drm_atomic.h            |  1 +
+ 3 files changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/target/iscsi/iscsi_target_login.c b/drivers/target/iscsi/iscsi_target_login.c
-index 52cb29d..b63feb8 100644
---- a/drivers/target/iscsi/iscsi_target_login.c
-+++ b/drivers/target/iscsi/iscsi_target_login.c
-@@ -674,23 +674,31 @@ void iscsi_post_login_handler(
+diff --git a/drivers/gpu/drm/drm_atomic.c b/drivers/gpu/drm/drm_atomic.c
+index 9bb761eda59f4d..25414f803f11cb 100644
+--- a/drivers/gpu/drm/drm_atomic.c
++++ b/drivers/gpu/drm/drm_atomic.c
+@@ -318,6 +318,7 @@ void drm_atomic_commit_default_clear(struct drm_atomic_commit *state)
+ 		state->crtcs[i].state_to_destroy = NULL;
+ 		state->crtcs[i].old_state = NULL;
+ 		state->crtcs[i].new_state = NULL;
++		state->crtcs[i].active = false;
  
- 	iscsit_inc_conn_usage_count(conn);
+ 		if (state->crtcs[i].commit) {
+ 			drm_crtc_commit_put(state->crtcs[i].commit);
+diff --git a/drivers/gpu/drm/drm_atomic_helper.c b/drivers/gpu/drm/drm_atomic_helper.c
+index ccfe3840d50522..0f5e62144ddac1 100644
+--- a/drivers/gpu/drm/drm_atomic_helper.c
++++ b/drivers/gpu/drm/drm_atomic_helper.c
+@@ -1890,7 +1890,7 @@ drm_atomic_helper_wait_for_vblanks(struct drm_device *dev,
+ 				   struct drm_atomic_commit *state)
+ {
+ 	struct drm_crtc *crtc;
+-	struct drm_crtc_state *old_crtc_state, *new_crtc_state;
++	struct drm_crtc_state *old_crtc_state;
+ 	int i, ret;
+ 	unsigned int crtc_mask = 0;
  
--	iscsit_collect_login_stats(conn, ISCSI_STATUS_CLS_SUCCESS,
--			ISCSI_LOGIN_STATUS_ACCEPT);
--
--	pr_debug("Moving to TARG_CONN_STATE_LOGGED_IN.\n");
--	conn->conn_state = TARG_CONN_STATE_LOGGED_IN;
--
- 	iscsi_set_connection_parameters(conn->conn_ops, conn->param_list);
- 	/*
- 	 * SCSI Initiator -> SCSI Target Port Mapping
- 	 */
- 	if (!zero_tsih) {
--		iscsi_set_session_parameters(sess->sess_ops,
--				conn->param_list, 0);
--		iscsi_release_param_list(conn->param_list);
--		conn->param_list = NULL;
--
- 		spin_lock_bh(&sess->conn_lock);
-+		/*
-+		 * The session may have started closing during the negotiation.
-+		 * iscsit_close_connection() decides that under conn_lock.
-+		 */
-+		if (atomic_read(&sess->session_fall_back_to_erl0) ||
-+		    atomic_read(&sess->session_logout) ||
-+		    atomic_read(&sess->session_close)) {
-+			spin_unlock_bh(&sess->conn_lock);
-+			pr_err("iSCSI session is closing, failing login on CID: %u\n",
-+			       conn->cid);
-+			/*
-+			 * Still in TARG_CONN_STATE_IN_LOGIN, so the kthreads
-+			 * leave the cleanup to us.
-+			 */
-+			iscsit_stop_kthreads(conn);
-+			iscsit_dec_conn_usage_count(conn);
-+			iscsi_target_login_sess_out(conn, zero_tsih, true);
-+			return;
-+		}
- 		atomic_set(&sess->session_continuation, 0);
- 		if (sess->session_state == TARG_SESS_STATE_FAILED) {
- 			pr_debug("Moving to"
-@@ -708,8 +716,17 @@ void iscsi_post_login_handler(
- 		pr_debug("Incremented iSCSI Connection count to %d"
- 			" from node: %s\n", atomic_read(&sess->nconn),
- 			sess->sess_ops->InitiatorName);
-+		pr_debug("Moving to TARG_CONN_STATE_LOGGED_IN.\n");
-+		conn->conn_state = TARG_CONN_STATE_LOGGED_IN;
- 		spin_unlock_bh(&sess->conn_lock);
- 
-+		iscsit_collect_login_stats(conn, ISCSI_STATUS_CLS_SUCCESS,
-+					   ISCSI_LOGIN_STATUS_ACCEPT);
-+		iscsi_set_session_parameters(sess->sess_ops, conn->param_list,
-+					     0);
-+		iscsi_release_param_list(conn->param_list);
-+		conn->param_list = NULL;
-+
- 		/*
- 		 * Stop the old timer before @conn can go away and start a new
- 		 * one.
-@@ -738,6 +755,12 @@ void iscsi_post_login_handler(
+@@ -1901,8 +1901,8 @@ drm_atomic_helper_wait_for_vblanks(struct drm_device *dev,
+ 	if (state->legacy_cursor_update)
  		return;
- 	}
  
-+	iscsit_collect_login_stats(conn, ISCSI_STATUS_CLS_SUCCESS,
-+				   ISCSI_LOGIN_STATUS_ACCEPT);
+-	for_each_oldnew_crtc_in_state(state, crtc, old_crtc_state, new_crtc_state, i) {
+-		if (!new_crtc_state->active)
++	for_each_old_crtc_in_state(state, crtc, old_crtc_state, i) {
++		if (!state->crtcs[i].active)
+ 			continue;
+ 
+ 		ret = drm_crtc_vblank_get(crtc);
+@@ -2740,6 +2740,13 @@ void drm_atomic_helper_commit_hw_done(struct drm_atomic_commit *state)
+ 	int i;
+ 
+ 	for_each_oldnew_crtc_in_state(state, crtc, old_crtc_state, new_crtc_state, i) {
++		/*
++		 * Cache new_crtc_state->active before signaling hw_done, since
++		 * drm_atomic_helper_wait_for_vblanks() runs after hw_done and
++		 * a concurrent commit may already have freed new_crtc_state.
++		 */
++		state->crtcs[i].active = new_crtc_state->active;
 +
-+	pr_debug("Moving to TARG_CONN_STATE_LOGGED_IN.\n");
-+	conn->conn_state = TARG_CONN_STATE_LOGGED_IN;
-+
- 	iscsi_set_session_parameters(sess->sess_ops, conn->param_list, 1);
- 	iscsi_release_param_list(conn->param_list);
- 	conn->param_list = NULL;
+ 		commit = new_crtc_state->commit;
+ 		if (!commit)
+ 			continue;
+diff --git a/include/drm/drm_atomic.h b/include/drm/drm_atomic.h
+index 3ae35b09c0cfb7..7b22892cff25bc 100644
+--- a/include/drm/drm_atomic.h
++++ b/include/drm/drm_atomic.h
+@@ -231,6 +231,7 @@ struct __drm_crtcs_state {
+ 
+ 	s32 __user *out_fence_ptr;
+ 	u64 last_vblank_count;
++	bool active;
+ };
+ 
+ struct __drm_connnectors_state {
 -- 
-2.39.0.windows.2
+2.56.1
 
