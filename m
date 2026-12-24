@@ -1,90 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798101270;
-	b=xDY9/avvkjW9fyjQ1fz6jDrelJJZxICNJ4vdYUyc8q0ExCx5iDc6MCSmWkRBP2L5QAz0
-	 5ay5Eeefn37qIHbZ8z3DlnQgtlZoKY5Sh5K+MVpH2TJmi1ZLImaUzXKoxOyhEMkZ8OfXj
-	 fIerbILFW5AH4Xj5r2OF+LqmVDK0HymfDGbsUm0cx6IznOuhEx0MZL6U5RAAkTDBM0JJq
-	 9JZMYDlFjDOeZC9LOCokVPyHzd0+EimCVieKOyvZlFtP2idGQ8M3uEy0A1/sDr3mpM9XR
-	 o/uQU0xPTMnYOHnbIV296nk6qyUW/YatiDgQhOg8cxmpzT1kH1OoSCFlt24NPcnOwqg==
+	t=1798101314;
+	b=1nQeErlIXUGsCxlW35NztXZU4yatlAICB175/WxYs7Is8ADL/mmWfiUiA8K3LmevJyOb
+	 sYhQnH9TxsX6ReT5MxYMjNauD7QNicnz8CnyhuNhhVhr7UgDLwnykNuvHfJ8O6LOG9EFe
+	 sKp7AjXJ11kxl5wczGMVbbaalr6LAy+KLrw8/w8fgen9VxeYUJmSCXYNI9fKHeZNkdbeH
+	 mX9xs/tT+BYMOsAWZFz0AUn16U//xOWxKJ9y2BdXQR/GwBx8vsHSAGNtc9ZuCj6MfAN9A
+	 0RH+UE0/+X0JaYry1SHLmZjv59l/gUQ6aSW5RvOp0VNmz2TpWIve1aK0vDCjqyYN4/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798101270;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798101314;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Subject:From:To:Cc:Date:Message-ID;
-	bh=k5cQKdZvfGQ+Rd8T/xC7yop1HQY2CYa0ZJVRKEzAYdk=;
-	b=GMrsGGCqoo6AYxU4PHnf3poJxEGNYn0vn3lV48TJzFpzGqVHNw6A69PGzbj0bS4TnLCN
-	 8OJmm4mOwYpPddxt8ooR8F+P5FzbaXZbxuNyToSTxKBx4UCRh7/4HWrMKTdrHx9kgehIx
-	 S/09aaH8XJAqV4tlH79rTbVZbjkNEXk17K3i11C7ymP+erFA8fHLzNOHP6NSBDGzkE8lq
-	 eM9N/AGEfXcnG3tv3+W2IrVegs6z2NINaWMr9e5PoHQy2Zg6Ebjz8FTWv7MtiVUBeN6JP
-	 8Ih7skaONfwfjHoCh9ALAzN4LAcSjNvwoQT5ZzbAQrPsMtcdUNZD34+8OykNz5nubqA==
+	bh=7qfNSGmaa3tcIcp9eAlbv4lcIvaIhv1JmLPcmgZvC8Y=;
+	b=Z3nuIuGInEEca/Vg7bZmy7/evEx64e1XrdpN9iysGEG9Axz1v0abc14UAduqBG3kjWue
+	 1NzWi/E9Uns13iwH/hPOqloAIYa621vxlueZ370qrMIOGKXfLlPwAPcn4ienLqo+JXEB2
+	 3pSqcBPD6K/VYkoJPWuCRsnDKIhKd5Y1nRG+ei8+gaeqoIqSJWtVd5CaDMxc2OPS2g/i4
+	 KMBdrYh5IOEsydENj1XLBgb6k+lEIJLeJ5swd4ASLaGRaJrudnJhxanapydG3bmji6Jtp
+	 uBLli3XnxCaGvNPXZPAIJHmjo92lEYo3Dv3VKxe8r0Xu9ZxqTxtG+AHA+qxrY4GiiYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pcL43+hI;
-	arc=none smtp.remote-ip=209.85.215.178
-Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vSBbMQR4;
+	arc=none smtp.remote-ip=209.85.215.176
+Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5B41606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 08:34:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5B41606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3947C606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 08:35:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3947C606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pcL43+hI
-Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ce1b324c772so1582569a12.2
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 00:34:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vSBbMQR4
+Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso1583894a12.0
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 00:35:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798101269; x=1798706069; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798101312; x=1798706112; darn=vger.kernel.org;
         h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=k5cQKdZvfGQ+Rd8T/xC7yop1HQY2CYa0ZJVRKEzAYdk=;
-        b=pcL43+hIj7qf3TH9GS7W4358FVxIeOIP/oKuMg4zFwwAQWBsvtnKB7qe/1E1h7XhVY
-         AejYDj+/+uY54fhWkZorfQKn+eelf6a8iluq1cIUJgpkA1jLbjSATke5d/lyJVFN2+v3
-         0ofGQgDfatGbUySMybhlsQog2pwT//cDpAk+NP/f2kPoxvJo1cjClLCpUCPTz8EgxrO/
-         RaONi/cY81lQ8wMUteoSV83HPhUrCbjr73oW2bho/e6wPaWMt6vWuC/ZsHVYgW/fc2WA
-         B6krMzByY11HBzw+TIyD7iBOSPIwQxk5YzrUrHa24iY+RLDSVpFs5OhE2Zidj3oWVEMn
-         yFqQ==
+        bh=7qfNSGmaa3tcIcp9eAlbv4lcIvaIhv1JmLPcmgZvC8Y=;
+        b=vSBbMQR4mTq28AAi/J60PDufveJnVGfvi5Yccu2jyqqMqkGUOKXuaf9589fb14e5I0
+         IeO4knarcEIj24FNlaO0cIUv5gXxYoSzF3NhdT/TG0XprGkzTWNWoYG1xYIn5yOihFkS
+         sL8P0e9TC+sybiKdcrc2IyI24j8c2hNx6p1vSa1qd1crLUdfuy57ilhCdoyH4MX12lab
+         uaBV1DGdQZjowxP9GzYmO124cmZN+zE5lMsPl+rjcvja2XconakdSlKu62KsJr/hK2zQ
+         ks3XLZ7E1JxMmi0bQGDilHgu086RoeuGydjKw+EicsMsshCPs+DIhu4S//QZFPsG57Hm
+         Bv/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798101269; x=1798706069;
+        d=1e100.net; s=20260707; t=1798101312; x=1798706112;
         h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=k5cQKdZvfGQ+Rd8T/xC7yop1HQY2CYa0ZJVRKEzAYdk=;
-        b=b8Qyyo/SbeqAPpPmh5sIPUjgosOvNXCsR8ZkqppMBNdYLhJiBPd9LKIy/2GlPGn2lg
-         pw2HQ/7yz7wTIZIHmyeSTgL3oohJ1ZAKI1Hypm7x/qIu+WBNP/z/+9dA7Qggfcd8JiaT
-         w2X8a9dwUwBsvTPKsq8SmJ+l4Spe4+UVuSB6t+HO2MXXOa6w4ZpvpdZsvAIG1q+893M+
-         zoFvVUp4DmMty82P4umPjnhIxcX1etLSlSTFReJ8/9cjrljYu+nS21TW9edauTEenQSS
-         LUlFvcXdxLf1NNFDY12eE2J+1P5H1rYqJ0mpkyO1VICBRsgEaXCTltetIhs0WJR2t06v
-         8zvg==
-X-Forwarded-Encrypted: i=1; AL+hErFNezINw/yYubGj9HvsIwQpMU5C59rxoA5X99Ax3h0xt0cQ9LqRiuQ0IGn0lNnIdLPQFWfFrnGUwxXQahg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF5XmNVhdANFh8kMS0gT/nCATUXxGejFuGPx0JEwIuFtLGMJYMg
-	aYhIcHl9TYNu2q1BE77bHdlNV7k7mJQhx5sWthjuKA2tfDT9z3cqlxooFeNXbSF3
-X-Gm-Gg: AZFdTZfJ+2zf8Aq5n4sj8RcPCChosDIFz5F2wuLib+YDHJEFVRfH+0o7nYWuXY6UDl1
-	wvGD3IfX1hl54V6zktf4HYbseSDTBiW2GEeiRsAdeJWIII9UkK06d8aQc7gFFpWKwxjspb1xqm6
-	19B7A8TtRrSDJTP3xVnfuDfdQIZTgkCq6Fh9j5rsQbjuVFKZiuIm4nLPzCDH7SeR80x1Bq4jR4r
-	9eHIMHs6ZncHm++2kqM+Te/WCnr9j50RKxMU4irUHYJ7pm5USNn4U2FSxaYe/EbM2YvTVsusovR
-	OFVsOfRHQMlu8Z7uL0nRlYsCEweC9OXWvhqijSS5gXQ0laJZZBRCGTmtZ3gRNm0GuN5WG/zpXR4
-	HFX35Pu+yOiFOSQVyj5A79AQR4YRM03RDOO0W8j4likmm3Gkypa0N7eAuL1tGFt1AWV6XCYQswX
-	JkRGemkZo+TgMs//guo1dqiwSxhREw2L3e8umn++CwZgw1BgL5uHzSjdN7KqAZVJy7mHQUPOSoG
-	DVC9klIOAFABrDb5/pcZIbRbRpEsMCmFA1LNHXroQbgP5x69oH8JZlDgiTqhJUx8RqRusi1B/JO
-	439B68vMINwh9C0s0mWrbpVK0srQxsljh+505kxH8qjyShBNM0QYOMICE6DI007HfITAveHN7Ym
-	X/VbXgws=
-X-Received: by 2002:a17:90a:b82:b0:3bb:e710:32f7 with SMTP id 98e67ed59e1d1-3bbe710345emr2876810a91.38.1798101269104;
-        Thu, 24 Dec 2026 00:34:29 -0800 (PST)
+        bh=7qfNSGmaa3tcIcp9eAlbv4lcIvaIhv1JmLPcmgZvC8Y=;
+        b=OweRvtDVe5AkyKvsk4NdcarGqs1RqAoMTguddnfF4KtDDndHG1eSe4XMsioqniKMC5
+         rW6bCG/clkPQc8J6L1CD4FO1npWuiqiXE4HFtmb6fo0RrSiVRKx8kug4iqL5g4gtn1eR
+         YL0CbGaoHa0pqwPH98sblbzPG114+GUupElsUzY5F65l5bv1XPQctjIsvAY2c49LgdcE
+         F9AMdYnI6jr1LcP1ydBX/ESg9nfrt6iNqOJJ/1aAKUpT/5V272MmJfjAk2FidxcyqCca
+         Sn1JkT9DH9IoWCV6ybgxs1PY4Tdg1trs55zRlkO938oW88IwKOMEJgLlijehstETZgOU
+         hF0w==
+X-Forwarded-Encrypted: i=1; AL+hErHXNRJ6c1iBpCA0Cf41OStC14gfWE3tyO+rEjW/bnOXWOaktvN4z5P6tir9w0yOz69Ft+2wzJhkOvCYtCY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGm8kiazoPfd02Shja/OZX1pLfN6xyizFv0eyYsV4vOaxH7nj1J
+	rehmqMWUE1oZiQMDJU2jRQrqO/oGNCw/GdA6S6UxiWGYYgZ6r9Uer3AIXE4G0CBB
+X-Gm-Gg: AZFdTZfAnvGYKgPCLYrJRnH8rZfcYP9BOh+APNVWTnjFcdadaLpY0Rjd5uv9GtvXcuC
+	9zoCqe3KRFqot2hgn5AWD5iN5Bv1orIAwMoSEUDa3ZW9mA+rvXXd6QqByg2J8lKL18MqwyeWGM+
+	3C780H1f0DiS/ZMi2lkNsXV7CZr4pO1zFwaFzpqDK7t0/CKlRqxFbqGb+YCj202GjiuTEQ5vcdg
+	jWzzYe3CjAPXmt/751NQtyvdQdCjLE9EKX5jRSWvVNu3HqHULIDO0lmj9ibZVIEoKkZyOaJVbKD
+	3niit3ND+YBcW1/a8Ta1UFi8wi075kMuxza9NqquhaCI0iqjPNVBkutI1C8UIbSOsIt6UT2HMZe
+	h6Mzv2waNEGpzvAKOAh3UudYTQfgCKFoHejOi8qc9m1PwICzhmVEGf6UtU/HAFp/p43+ixQ+IJ7
+	TRfcPzfi2zTXtKTvC4Q5tolY9+0DAPBR/we5U144GKa0C4VKh4N+SSBAkrU2wgUKZYe2SucTGSY
+	Oee3mHpDHs1xIaht4i+akDv4mSDxoKWTZHDfums+nSjGQCZwu7uAcMeWXJ09lEP4MpuOtHafB3d
+	dW+4yFT+uaCvzAy7YeKHBprbBC+Lv0H1k02fFFTpHVnAkmvFccxYDnaenhqYaA==
+X-Received: by 2002:a17:90b:2d81:b0:3bb:af15:1bcd with SMTP id 98e67ed59e1d1-3bbbb7bffaamr6505570a91.34.1798101312456;
+        Thu, 24 Dec 2026 00:35:12 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7415ffd7sm22709479a91.8.2026.12.24.00.34.27
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9afd23eb2sm26535159a91.1.2026.12.24.00.35.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 00:34:28 -0800 (PST)
-Subject: [PATCH] dm log-writes: Drop the super block reference when logging a
- block fails
+        Thu, 24 Dec 2026 00:35:12 -0800 (PST)
+Subject: [PATCH] i2c: algo: pca: Reset the controller after a transfer timeout
 From: Alex Guo <alexguo1023@gmail.com>
-To: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>,
- Mikulas Patocka <mpatocka@redhat.com>,
- Benjamin Marzinski <bmarzins@redhat.com>
-Cc: dm-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-Date: Thu, 24 Dec 2026 08:34:24 +0000
-Message-ID: <179810126444.3850431.5016793608664247191@gmail.com>
+To: Andi Shyti <andi.shyti@kernel.org>
+Cc: linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Thu, 24 Dec 2026 08:35:07 +0000
+Message-ID: <179810130797.3851008.2987742061596346944@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,38 +90,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 
-log_writes_kthread() takes one io_blocks reference for a pending block
-and a second one for the super block write when the block has
-LOG_FUA_FLAG or LOG_MARK_FLAG. The super reference is consumed by
-log_super(). If log_one_block() fails, log_super() is skipped and nobody
-drops that second reference. Every other io_blocks increment in the file
-is paired with put_io_block() on its failure path.
+pca_xfer() drives the PCA9564/PCA9665 state machine and checks the
+result of pca_wait() after each step. When the wait times out, it just
+does "goto out" and returns an error. By then a START, slave address,
+data byte or ACK command has already been written, and no STOP or reset
+is issued, so the controller is left in the middle of the transfer.
 
-log_one_block() can fail when alloc_page() fails in write_metadata() or
-write_inline_data(), for example under memory pressure. io_blocks then
-stays above zero, and log_writes_dtr() waits for it in wait_event()
-forever, so removing or reloading the device hangs.
+This happens when the SI flag is not set within adap->timeout, e.g. a
+slave stretches SCL for too long, holds the bus, or an interrupt is
+lost. The next pca_xfer() only waits for the idle state 0xf8 and then
+returns -EBUSY, and pca_reset() is otherwise only called at init and for
+bus error states, so the bus stays unusable until the next probe.
 
-Drop the super reference when log_one_block() fails for a block that was
-going to log the super block.
+Call pca_reset() on the timeout path, as the bus error cases of the
+same state machine already do.
 
-Fixes: 0e9cebe72459 ("dm: add log writes target")
+Fixes: 2378bc09b91b ("i2c-algo-pca: Use timeout for checking the state machine")
 Signed-off-by: Alex Guo <alexguo1023@gmail.com>
 ---
 
     Evidence that the bug can trigger:
-      FUA write or "dmsetup message <dev> 0 mark <name>" queues a block with
-      LOG_FUA_FLAG/LOG_MARK_FLAG -> log_writes_kthread (drivers/md/dm-log-writes.c:470-486)
-      increments io_blocks twice -> log_one_block() fails (alloc_page failure in
-      write_metadata :228-232 or write_inline_data :281-284) -> log_super() is skipped.
-      Later log_writes_dtr() waits for io_blocks == 0 (:626-627) and never wakes.
+    - i2c_transfer() -> pca_xfer() (drivers/i2c/algos/i2c-algo-pca.c:182)
+      -> state step, e.g. pca_start()/pca_address()/pca_tx_byte()/pca_rx_ack()
+      (:71-75, :126-129, :143-146, :173-179) -> pca_wait() returns 0
+      -> "if (!completed) goto out" (:344-345) -> return -EIO with no STOP and
+      no reset.
+    - pca_wait() = adap->wait_for_completion_cb: i2c-pca-platform.c:83-98 and
+      i2c-pca-isa.c:65-80 return 0 when SI is not set within adap.timeout
+      (HZ by default).
+    - Next transfer: pca_xfer() polls for 0xf8 (:195) and returns -EBUSY
+      (:201); pca_reset() is only called for bus error states (:329, :334,
+      :338) and from pca_init().
     
     Similar fixes:
-      Same file: write_metadata() :252, write_inline_data() :312 and the error label
-      of log_one_block() :397 all call put_io_block() on failure; the super
-      reference is the only one without a failure-path release.
- 
-    Build: Compile-tested with x86_64 allmodconfig: drivers/md/dm-log-writes.c.
+    - f8160d3b35fc ("i2c: ocores: generate stop condition after timeout in
+      polling mode"): same bug, the timeout path of an I2C master did not end
+      the transfer, so SCL stayed low and the bus was blocked.
+    - In the same driver, the "SCL stuck low" (0x78/0x90) and bus error
+      states call pca_reset(); the timeout is handled the same way here.
+
+    Build: Compile-tested with x86_64 allmodconfig: drivers/i2c/algos/i2c-algo-pca.c.
     
     How it was found: by an LLM-based static analysis tool that starts from
     existing bug fixes and looks for other code with a similar bug pattern,
@@ -133,22 +137,25 @@ Signed-off-by: Alex Guo <alexguo1023@gmail.com>
     runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
     hardware.
 
- drivers/md/dm-log-writes.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/i2c/algos/i2c-algo-pca.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/md/dm-log-writes.c b/drivers/md/dm-log-writes.c
-index c72e07c3f5a0..ddfa0b6d46ba 100644
---- a/drivers/md/dm-log-writes.c
-+++ b/drivers/md/dm-log-writes.c
-@@ -479,6 +479,8 @@ static int log_writes_kthread(void *arg)
- 				ret = log_one_block(lc, block, sector);
- 				if (!ret && super)
- 					ret = log_super(lc);
-+				else if (ret && super)
-+					put_io_block(lc);
- 				if (ret) {
- 					spin_lock_irq(&lc->blocks_lock);
- 					lc->logging_enabled = false;
+diff --git a/drivers/i2c/algos/i2c-algo-pca.c b/drivers/i2c/algos/i2c-algo-pca.c
+index ee86df4cff4b..98133fb50568 100644
+--- a/drivers/i2c/algos/i2c-algo-pca.c
++++ b/drivers/i2c/algos/i2c-algo-pca.c
+@@ -342,8 +342,10 @@ static int pca_xfer(struct i2c_adapter *i2c_adap,
+ 			break;
+ 		}
+ 
+-		if (!completed)
++		if (!completed) {
++			pca_reset(adap);
+ 			goto out;
++		}
+ 	}
+ 
+ 	ret = curmsg;
 -- 
 2.43.0
 
