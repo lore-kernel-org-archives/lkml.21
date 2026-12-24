@@ -1,134 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798138642;
-	b=FvnvEQFr6/ySv0f/XEPLCsvnFE4jKUmm13xX9ChT4YwfICK+GmBgwvsaBqkGulcWJM02
-	 F/sVTPYjGBmb1J71Xd0n6yUim4W7HYkvSWjce1Z+geCLLdYfipL6+L2KluQl2lVGX9gL/
-	 nzX+TX8e0FmCEFzQnYKzl1ZGGZgtxH+tZnTBQzSLOgrLYLNTOnrQ5sj11sqcCwDsz2BM3
-	 a2igOa0Or/OMO+jkS1K3LqJ4rlPMWBYXgmiNlgpJe7Pd4e7D5OP4rFS6BpQeoYJuX4sOn
-	 20d00jf75NQ3pJODayuffvCH5Vz04Yu8KSlvK+zAq8mMX9H+T6CoiNY2Bn53obXsj2g==
+	t=1798138892;
+	b=ErfgTk6dFuseRjUlLeKl8SQnLKeYHQc+4hoemjQk72xFbopR8Sz2Am8dhXz6WTRB4gwE
+	 U3nOYYXjafVaMZV6hOuSKq+feglBfnKw4Nu9yIRbiEWnzIRvdZ8mJzw3TVdYnXVx3Vt4G
+	 a9r4H72bBbHcSgGBRT//E6SFsSMB15KnLJj4uw1AWTqUdjWHhOcth8XFxNx5DgRVQE4Rh
+	 ZkJAUplJdRHAft9bkmGKuJWUVrhkXUaocYmOkQaHFa8agUZtuCcvdD61477niM2oJY6Ep
+	 t/DXsPU+j+3ezsZ0dXnk90vpvqs7bZh9AA3qHWGyUB5dwrDbo3oqHb4ZYjfL37vMusw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798138642;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=JEBpgoyAouXd8gsPx+CYZVzyvOL/BlIes5N1N5J9Ig4=;
-	b=Nt5JcGkrO1q9NXobXXeakgoRjZX8cSMpcU6jDWzl/gkmnNNtWc7L/5Sr7J3GolFfyLB2
-	 F16abDxFb+1o6tHgU5p1T+MHM5HNHajVYTEDNGrOGhWIixf6dMsu942qow++dkz37pe2z
-	 78AMqoh56Tywm0PpJsQnM3dsyYWf7cttHz8GH31Osgg5bqC/h67tTawU7RxlbI5Kq6HUA
-	 EYnSDupK06LOjSZ6oIWGXCktGI4rcyIAjE9/BGVv5WloJqU4vHlQF/TRHewsUnEAlDyE4
-	 xV7cCVYrpQsG7U23WWUjVvCputoEKY6GnexJ1MDherWfsk7zYO7BkqBnxTyzGHfZGgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798138892;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=x9kQ4DqhAKfj6JSBoxun385EtedJjBEE0RBDy7zOMl4=;
+	b=Fl9A0OpO1Vuqj5urLS7hqkeDs5N+Vb3gimeRx3RlhUYAy30C0AKOKnCaO6pnXnOJeTJy
+	 ZphKVnNtu8LXjzExYhbEyHIvLHNylFmOiM/sch6DRr+hNtwZx8OqeIXpdS/f+AdoEi3EU
+	 UzBszEXGSmeTMltQOcUbhlOnPhn5ZkNoTMvbw+2/b9lhEkag8uRCEzef1OktZK2sEY96c
+	 ULlVVz0ipSv4iROHwuYQdLsjemOEbnQCbCe2QE/bWS2nBEJbB/B9h+ZozOPmQ/C3RsLvr
+	 Q0iD3K5LSmb3TxBjNk9Kj7v/RX9yAMmplaBQz2+pXnWpsXbKhdX/Yv0wQ7owP57c3+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dubeyko.com;
-	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="Q/+upaAB";
-	arc=none smtp.remote-ip=209.85.128.173
-Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dncGB9bC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB783606A32A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 18:57:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB783606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F124606A31A;
+	Thu, 24 Dec 2026 19:01:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Q/+upaAB
-Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b7a47e4595so30128727b3.0
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 10:57:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1798138641; x=1798743441; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JEBpgoyAouXd8gsPx+CYZVzyvOL/BlIes5N1N5J9Ig4=;
-        b=Q/+upaABZRYR4tLjsgXCVnfn4bXks9BED+HB/F61tGkGbHMkD39MOxua1Xcj14Kdcx
-         u7pUuCCjnOHsn4s27xJTjv/iLtnuWBbhg1ZtjwGHkxe5BnVqdD1fTaHoik5ezpVV83sx
-         OgsQ38ExNYaOoRPj28xXDu4Syv14zIUohzU8dqvlmGs/BMemW+hsi7J0DOLdxve7r7tU
-         dZ/Nwzpo2aCRPsbaYSEKD4njeW6vEFTxhKchR+NbuFzp9InskO6GJz5bKRS1kKIfmPcx
-         DjLznvmLDke2zNze5lFfr/GJnS5sOR5FZJ2nyeEszVZdg0lR8iyMA41TCwwDmyeN9mAM
-         LxoQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798138641; x=1798743441;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=JEBpgoyAouXd8gsPx+CYZVzyvOL/BlIes5N1N5J9Ig4=;
-        b=e+cwM4a9HS3wcM6MYnen3WaevIF6KmomfYNS3x6xJodarjy1UWB+Jdlz0E72/w7C0c
-         VJ1actUyD5Du2/yxflabIG5AKCS864RnRAx2kUZADwvUAIB+o7SeD3+iobD61voLM5Bw
-         kHhcHmAIeuEDPhYxiXst5Fu646DkNpzGwNAIBMaLSUWKBnTVISZqL6372uQI7C9FWpHk
-         vtOrBLvyjZ18eMyVSWtdMMpfFbdEre/z2qS5DhSrqk8C6gJ5h1nEjAzxqTuAc1G0IZev
-         XviiIht5+SaEtWG8l5doBoehshINh9dNUx1qexGz1CkCI4gsQugKmwrrcjmPu5HRB2vI
-         OugQ==
-X-Forwarded-Encrypted: i=1; AL+hErF/BlhjtGCRsTTNPg5oV1oUbaBhT4bPx2IH4O/lrj2mF+CTW2FqQvn9LhJgLIgsNRGKFO3z4nYEOsZzHJU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHWAn79LCiMGymzEgjD30hOQC+F+zXd5bEFEy6NlS3BSo8hU2LZ
-	WxEnZg+YQgCUbcKJSMmROQ7bA2x/KTOzA0NnbaJIAq5939PmDBJ9ncELEVXx6/8yKDc=
-X-Gm-Gg: AZFdTZdcnpb2+/VTS4SZz5uEpDaU+h/avMorcyFOPiM+Voiu+0ARonChQlljQPMa52C
-	inrD7aM1P08uL7c74XOJfbzbSDALmzK/QvQtvjCFWa6xzQUdGXT4faXh1Th6/ls8weQi2CK2qS7
-	8kplNecxR/LpOCl6lpUCBjVKsrmV6HaXsZHsGosYzSRiYCQDlkfUMeQjc9ON1EgWNgd9Lg8FcZT
-	ErisBG8U50ilWP9ECL8AozQPtn0P6Ui5Y9YxtB7fYAdYC11N98A5EE0a5wZNxZg0VpxDlLGSbcX
-	ffoBinUWRahJtE6Yk5REYezcOw38kZLZjv3bNFMbYkHZvec65vk1RujmPS8kO/0ZDeYcYBp0jSJ
-	7+dNPMvzvgyWvs/iHq+lWtgvSPy05J0sTPEzPOiQSV/MMWrqu6zeKbVtnVMxpewN1hao0guE9aU
-	ttmBIfI4al6PdgxXs3dSflbrsCPJhKTn2wQviSOgZs0m+jFtcreGUz3dAp4Nbq0ITdESX8w7otW
-	XPlU6X/D+Cajfv4g1Nq3XoH6dbK3m8OOPLF4vx1da61SwI4jTAwQjcPWfSFqPaJN6hrOWctQdMJ
-	BBsAhJcrp0kmvoeCTDLkGy7q/gFzNzeiNyfKgjftAylDMzjDHHb9sfBJ0mDR7rAFVSqygGxFzUe
-	/qvJXZviKaMUnAYu+CNUe64aT3PTvySdT2HIXrjT0mkzEUenGt7VRyb1hkHI/MAIRQwNw9hycsY
-	i5scrbmvJ1LDuF8C5wN/aT3DU04khEIf7Wf4irzLe9
-X-Received: by 2002:a05:690c:39a:b0:895:8474:3c6f with SMTP id 00721157ae682-8b918f754eamr37214377b3.0.1798138640624;
-        Thu, 24 Dec 2026 10:57:20 -0800 (PST)
-Received: from ?IPv6:2600:1700:6476:1430:95d9:7534:f9c0:a9e0? ([2600:1700:6476:1430:95d9:7534:f9c0:a9e0])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b93886295dsm13425367b3.0.2026.12.24.10.57.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 10:57:19 -0800 (PST)
-Message-ID: <3238e82cbd08a2c2020b966419368a9b79044fd1.camel@dubeyko.com>
-Subject: Re: [PATCH] hfsplus: do not extend the allocation file from its own
- writeback
-From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: Shuai Liu <847807867@qq.com>, linux-fsdevel@vger.kernel.org
-Cc: glaubitz@physik.fu-berlin.de, frank.li@vivo.com, 
-	syzbot+0bd31fddddb14dd36714@syzkaller.appspotmail.com, 
-	linux-kernel@vger.kernel.org
-Date: Thu, 24 Dec 2026 10:57:18 -0800
-In-Reply-To: <tencent_5B9FC54A7EA1A90AB74D2C6DA2D67D503A05@qq.com>
-References: <6b2bbe01.17e21be8.380889.04b4.GAE@google.com>
-	 <tencent_5B9FC54A7EA1A90AB74D2C6DA2D67D503A05@qq.com>
-Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
- keydata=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
- NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dncGB9bC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C8E21F000D9;
+	Thu, 24 Dec 2026 19:01:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798138891;
+	bh=x9kQ4DqhAKfj6JSBoxun385EtedJjBEE0RBDy7zOMl4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=dncGB9bC9ZqaPNdHP4uABHJ71/AUCKqGg/ENrrVb0bgSo2vMnIgHC02KKzb1oIgaF
+	 DmCZ8yfrXuLA/BxFibXYgYlnm/6g3vrVdDQiO71HQhmrAXG0cGkWK08qmrNshRNBVd
+	 UL04VbdumRqk/prwID5bfwl/WySTin4ZvK6cUvqx2CAneJd05+Zj22brPv6Jli3ykq
+	 RIg7LzjO5IFk2T2SaYi1KOt1ZQ18mOBMd6ZOTO5R7YUCDPmxiOj+FutAfZh9QNTzKo
+	 hUZXaj/KCbYtPyxPPp0uuHSJ+N4ip1p5qCKo0IxqfSbiNY7la+J3qjHnhZAHbzMpqu
+	 1fpeLJXr1TkLw==
+Message-ID: <166e8f0d86b204b63b290f223c93f83a415b0859.camel@kernel.org>
+Subject: Re: [GIT PULL] Please pull NFS client changes for Linux 7.5
+From: Trond Myklebust <trondmy@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Anna Schumaker <anna@kernel.org>, Chuck Lever <cel@kernel.org>, Tim
+ Menninger <tmenninger@everpuredata.com>, Linux NFS mailing list
+ <linux-nfs@vger.kernel.org>, Linux Kernel Mailing List
+ <linux-kernel@vger.kernel.org>
+Date: Thu, 24 Dec 2026 14:01:30 -0500
+In-Reply-To: <CAHk-=wg1-Wv1crM4dgAKjen8t+a+r51cs7=yzWVS3xnnKSwHkA@mail.gmail.com>
+References: <3899eef826fc3c1717c5ba1c961c8b4db654aa65.camel@kernel.org>
+	 <CAHk-=wi7UjOGpZo25=pBqwdT2bZmHk7j9AJ-eD7ehuCZZ-zbHg@mail.gmail.com>
+	 <gmail-patch-my0q4mnq.r44ax03t45gu@linux-foundation.org>
+	 <67522afd2898fa807fb6145bdc2b39de08e4186b.camel@kernel.org>
+	 <CAHk-=wg1-Wv1crM4dgAKjen8t+a+r51cs7=yzWVS3xnnKSwHkA@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -139,246 +68,34 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Thu, 2026-12-24 at 11:07 +0800, Shuai Liu wrote:
-> A crafted catalog record can expose the allocation file (cnid 6) to
-> userspace: hfsplus_lookup() passes the recorded cnid to
-> hfsplus_iget()
-> without checking that it is a user cnid.=C2=A0 The resulting inode gets
-> i_mode =3D S_IFREG with empty_iops, so a truncate() falls back to
-> simple_setattr() and grows i_size without touching hip->fs_blocks.
-
-Thanks a lot for the patch and for the investigation. But I am afraid
-this is not what the syzbot reproducer does. It doesn't call lookup on
-such a record and it doesn't call truncate(). It only mounts the image
-and calls link() and symlink().
-
-In this image, the catalog record of the hidden directory
-("\0\0\0\0HFS+ Private Data") has the CNID 6 (HFSPLUS_ALLOC_CNID).
-hfsplus_fill_super() passes this CNID to hfsplus_iget() directly, not
-through hfsplus_lookup(). It gets the already instantiated allocation
-file inode and uses it as sbi->hidden_dir. Then hfsplus_link() moves
-the linked file into this "hidden directory" with hfsplus_rename_cat(),
-and dst_dir->i_size++ grows i_size of the allocation file from 1024 to
-1025. The next writeback of the allocation file calls
-hfsplus_get_block() beyond hip->fs_blocks, and we have the self-
-deadlock that you described.
-
+On Thu, 2026-12-24 at 09:43 -0800, Linus Torvalds wrote:
+> On Thu, 24 Dec 2026 at 09:10, Trond Myklebust <trondmy@kernel.org>
+> wrote:
+> >=20
+> > So... That bug looks like it could indeed happen, and the fix looks
+> > correct. However my own little helper points out that there is a
+> > second
+> > possible loop that would require an extra change to
+> > pnfs_clear_layoutreturn_info().
 >=20
-> Commit 34ee5f8c2198 ("hfsplus: take the bitmap page lock for
-> allocate/free") made hfsplus_block_allocate() lock the bitmap page.
-> The allocation file holds the bitmap itself, so when a dirty bitmap
-> folio beyond hip->fs_blocks is written back,
-> __block_write_full_folio()
-> calls hfsplus_get_block() with create =3D 1 on the allocation file
-> inode.
-> That path calls hfsplus_file_extend() and hfsplus_block_allocate()
-> before the i_ino switch rejects HFSPLUS_ALLOC_CNID, and the scan then
-> does read_mapping_page() on the very folio the writeback holds
-> locked.
-> The folio is uptodate, so read_mapping_page() returns it locked and
-> lock_page() deadlocks against the writeback thread itself.=C2=A0 The
-> delayed sync work hangs forever and blocks all writeback of the
-> device.
-
-There is no i_ino switch that rejects HFSPLUS_ALLOC_CNID in
-hfsplus_get_block(). In v7.4-rc1, it only checks HFSPLUS_EXT_CNID. In
-the HFS/HFS+ for-next tree, the switch has a case for
-HFSPLUS_ALLOC_CNID, but it maps the block, it doesn't reject it.
-
+> See, this is why I sent that patch out instead of committing it. I
+> just don't know the code.
 >=20
-> hfsplus_file_extend() never grows the allocation file in practice:
-> the
-> bitmap-full check returns -ENOSPC before any real work, so extending
-> the allocation file through get_block() is not a supported operation.
-> Reject it with -EIO in hfsplus_get_block().
+> I'm assuming you'll take care of it. It doesn't seem horribly urgent.
 >=20
-> Also reject catalog records pointing at system cnids in
-> hfsplus_lookup(), so metadata files are not exposed to userspace in
-> the first place.
+> If you want me to just do it after all - with your suggested
+> addition,
+> I can do it, but I'm just about to shut down for the holidays.
 >=20
-> Verified with QEMU: syzbot's C reproducer hangs the kernel on a stock
-> build (task stuck in hfsplus_block_allocate() -> lock_page() from
-> delayed_sync_fs -> hfsplus_sync_fs -> hfsplus_get_block(), matching
-> the
-> reported stack), and runs ~1900 iterations with no warnings and a
-> clean
-> poweroff with this patch.
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0 Linus
 
-I tested your patch with the syzbot reproducer in a KASAN/lockdep VM,
-on top of the HFS/HFS+ for-next tree:
+I can take care of it, and send the result as part of a bugfix pull in
+the new year. Happy holidays to you and the family!
 
-- With the hfsplus_lookup() hunk only, the reproducer still hangs. Two
-  kworkers stay in D state, one of them in hfsplus_block_allocate() ->
-  __folio_lock() from hfsplus_get_block(). So, the lookup check doesn't
-  change anything for this issue.
-- With the whole patch, there is no hang, but the delayed sync fails
-  with "hfsplus: delayed sync fs err -5". The volume is still mounted
-  read-write with the allocation file as the hidden directory.
-  I mounted the image, ran "ln file1 file1.lnk", sync and umount:
-  the link succeeds, the logical size of the allocation file in
-  the volume header becomes 1025, and fsck.hfsplus reports more
-  damage than before. So, the hfsplus_get_block() hunk only hides
-  the symptom, and the root cause is still there.
 
-The real fix is to reject the reserved CNID of the hidden directory at
-mount time. I already have a patch for this issue, and I would like you
-to adopt it in your rework:
-
-diff --git a/fs/hfsplus/super.c b/fs/hfsplus/super.c
---- a/fs/hfsplus/super.c
-+++ b/fs/hfsplus/super.c
-@@ -834,6 +834,12 @@ static int hfsplus_fill_super(struct super_block
-*sb, struct fs_context *fc)
-                        err =3D -EIO;
-                        goto out_put_root;
-                }
-+               if (be32_to_cpu(entry.folder.id) <
-HFSPLUS_FIRSTUSER_CNID) {
-+                       pr_err("invalid hidden directory CNID %u\n",
-+                              be32_to_cpu(entry.folder.id));
-+                       err =3D -EIO;
-+                       goto out_put_root;
-+               }
-                inode =3D hfsplus_iget(sb, be32_to_cpu(entry.folder.id));
-                if (IS_ERR(inode)) {
-                        err =3D PTR_ERR(inode);
-
-With this check, the mount of the syzbot image fails with "hfsplus:
-invalid hidden directory CNID 6", there is no hang, and the image stays
-unchanged.
-
-Your check in hfsplus_lookup() is also good to have, since a crafted
-record can expose a special file inode in a directory. I check both
-folder and file records right after reading the CNID:
-
-diff --git a/fs/hfsplus/dir.c b/fs/hfsplus/dir.c
---- a/fs/hfsplus/dir.c
-+++ b/fs/hfsplus/dir.c
-@@ -104,6 +104,8 @@ static struct dentry *hfsplus_lookup(struct inode
-*dir, struct dentry *dentry,
-                        goto fail;
-                }
-                cnid =3D be32_to_cpu(entry.folder.id);
-+               if (cnid < HFSPLUS_FIRSTUSER_CNID)
-
-We use likewise check (HFSPLUS_FIRSTUSER_CNID) in multiple places.
-Maybe, we need to consider to introduce a special helper(s) for
-likewise checks.
-
-+                       goto bad_cnid;
-                dentry->d_fsdata =3D (void *)(unsigned long)cnid;
-        } else if (type =3D=3D HFSPLUS_FILE) {
-                if (fd.entrylength < sizeof(struct hfsplus_cat_file)) {
-@@ -111,6 +113,8 @@ static struct dentry *hfsplus_lookup(struct inode
-*dir, struct dentry *dentry,
-                        goto fail;
-                }
-                cnid =3D be32_to_cpu(entry.file.id);
-+               if (cnid < HFSPLUS_FIRSTUSER_CNID)
-
-Ditto.
-
-+                       goto bad_cnid;
-                if (entry.file.user_info.fdType =3D=3D
-                                cpu_to_be32(HFSP_HARDLINK_TYPE) &&
-                                entry.file.user_info.fdCreator =3D=3D
-@@ -160,6 +164,10 @@ static struct dentry *hfsplus_lookup(struct inode
-*dir, struct dentry *dentry,
-                HFSPLUS_I(inode)->linkid =3D linkid;
- out:
-        return d_splice_alias(inode, dentry);
-+bad_cnid:
-+       /* reserved CNIDs belong to the root and the special files */
-+       pr_err("invalid CNID %u in catalog record\n", cnid);
-+       err =3D -EIO;
- fail:
-        hfs_find_exit(&fd);
-        return ERR_PTR(err);
-
->=20
-> Reported-by: syzbot+0bd31fddddb14dd36714@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=3D0bd31fddddb14dd36714
-> Fixes: 34ee5f8c2198 ("hfsplus: take the bitmap page lock for
-> allocate/free")
-
-Commit 34ee5f8c2198 only made the issue visible as a hang. Before it,
-hfsplus_block_allocate() didn't lock the page, and the same case
-modified the bitmap page under writeback. The CNID checks are missing
-since the beginning, so I think that it should be:
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-
-> Signed-off-by: Shuai Liu <847807867@qq.com>
-> ---
-> =C2=A0fs/hfsplus/dir.c=C2=A0=C2=A0=C2=A0=C2=A0 | 5 +++++
-> =C2=A0fs/hfsplus/extents.c | 2 ++
-> =C2=A02 files changed, 7 insertions(+)
->=20
-> diff --git a/fs/hfsplus/dir.c b/fs/hfsplus/dir.c
-> index b3a1193a491f..a760d2bd1bce 100644
-> --- a/fs/hfsplus/dir.c
-> +++ b/fs/hfsplus/dir.c
-> @@ -114,6 +114,11 @@ static struct dentry *hfsplus_lookup(struct
-> inode *dir, struct dentry *dentry,
-> =C2=A0		err =3D -EIO;
-> =C2=A0		goto fail;
-> =C2=A0	}
-> +	if (cnid < HFSPLUS_FIRSTUSER_CNID) {
-> +		pr_err("invalid catalog entry id %u in lookup\n",
-> cnid);
-> +		err =3D -EIO;
-> +		goto fail;
-> +	}
-> =C2=A0	hfs_find_exit(&fd);
-> =C2=A0	inode =3D hfsplus_iget(dir->i_sb, cnid);
-> =C2=A0	if (IS_ERR(inode))
-
-Please, see my version above.
-
-> diff --git a/fs/hfsplus/extents.c b/fs/hfsplus/extents.c
-> index eb7c11524d18..da76e5407ead 100644
-> --- a/fs/hfsplus/extents.c
-> +++ b/fs/hfsplus/extents.c
-> @@ -245,6 +245,8 @@ int hfsplus_get_block(struct inode *inode,
-> sector_t iblock,
-> =C2=A0			return 0;
-> =C2=A0		if (iblock > hip->fs_blocks)
-> =C2=A0			return -EIO;
-> +		if (inode->i_ino =3D=3D HFSPLUS_ALLOC_CNID)
-> +			return -EIO;
-> =C2=A0		if (ablock >=3D hip->alloc_blocks) {
-> =C2=A0			res =3D hfsplus_file_extend(inode, false);
-> =C2=A0			if (res)
-
-This hunk was written against v7.4-rc1. hfsplus_get_block() is
-different in the HFS/HFS+ for-next tree: the allocation file is mapped
-by means of its extents loaded at mount time, without the extents B-
-tree, and it is not resized while the volume is mounted. I ran xfstests
--g quick on HFS+ with your patch on top of for-next, and I don't see
-any new failures. So, the check doesn't break anything, but it doesn't
-fix the issue either. It only converts the hang into -EIO and lets the
-corruption go on. With the hidden directory check, the allocation file
-cannot reach this path anymore. I don't want to mix this hardening
-with the fix. If you would like to keep it, please, send it as a
-separate patch on top of for-next, with the description that matches
-the current code.
-
-Could you please rework the patch? I would like to see in v2:
-
-(1) The patch based on the HFS/HFS+ for-next tree [1], not on v7.4-rc1.
-(2) The hidden directory check in hfsplus_fill_super() and the CNID
-    checks in hfsplus_lookup(), as above.
-(3) The commit message describing the real path: the hidden directory
-    with CNID 6 at mount time, then link() growing i_size of the
-    allocation file. Please, don't use the AI analysis from the syzbot
-    report as is, because it doesn't match what the reproducer does.
-(4) Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2").
-(5) Please, drop the hfsplus_get_block() check from this patch. If you
-    would like to keep it as hardening, please, send it as a separate
-    patch based on for-next.
-
-Thanks,
-Slava.
-
-[1] git://git.kernel.org/pub/scm/linux/kernel/git/vdubeyko/hfs.git for-
-next
+Trond
+--=20
+Trond Myklebust
+Linux NFS client maintainer, Hammerspace
+trondmy@kernel.org, trond.myklebust@hammerspace.com
