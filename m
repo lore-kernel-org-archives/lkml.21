@@ -1,87 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=167.104.49.244
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798156084;
-	b=w+uUa50CZb0uA1oHkJ5QtLPzQld5tk5L/rTRpSxKPtJOqnm6J7hpeqjwsejXinGJmMnV
-	 /mvfBsFECta+Ew85VKspHcThvbg2a2/sgEIEqujIympNz0y39CaFDeriK7pMZTvBnJarG
-	 GhA3cqFHuYLE8bB8IwL+tQU7kOXzF1mjEAgMhTbebkTDyxYwt34FhSXIdUigZ4Fnqja8I
-	 GA+qEhtmjxCo3X7XosSf7msX5mXQAiw7L7RpX9UG9qXSZSFq1QdAny0D0ZaXEEHuN1XBJ
-	 NsLFR3EJIg0ir9GKekFTWigOeYMXDKYElVEamgb5IBsGEwRWo0hm9jbGgd1fOOUPP5A==
+	t=1798156265;
+	b=usV3PuyQmKoumb+OhP3QXzFbLv00zjwQ8v2eDdb8WYFOA0GGEtp/lc1XqHFqd9kxu/Ql
+	 sXeyHZK94j+BW50m5z7em/E7h8ghVQovVqXSZdpLfQy3XMPnRq/l9yNT6CQg0ATrxK+wG
+	 PIVt/KY1MMoVlAb2bfOhuU8rzgv+h/TsN3C1d6Rdgh/TLNFmwMdu/I+IfoWYtZKU3qUY7
+	 Aiy7HLae5bwvefEZ4Ier4fZpTHKvPUllTapMisJs0FEgKQOma+ORpmrzVLKBJ88E4r7cu
+	 /0eAYopxcg9FXhS1U1xmuD+k+yak+SE2Q/2ToRrpJNymdKDbcIyCNnkqqSzNkXpFCRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798156084;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=EEjjWNxno+3TTgsK2pp6HM6P22L4D19f9i8QyBYhjnA=;
-	b=P3x7uuogafama0Xi7LVlL6oH0XjGb3bYjAYEXRNhmmglA4CZDz1KSm6G0SlAvck7qrgI
-	 sG7uFyiw/br9H/9c3OEEaHBr1zXgEePZ0v1EObSWzfjqZtmEO6jKiUEzssqjOs9DI28fJ
-	 oeHqIO5MzTa1EOQoGRR18Z4o/HsYU2PG4s3uvlm89AEEAOMpJe3VpNSZOUwZpuiTUV2OJ
-	 ookAZsQIqOPO2DYhWrjzc+UEFuEGe5HS1hpEZQwnBXdIM7d0cAeTcfgN/iX2uy7XJAs1K
-	 mIg91MtBS7gMHK2AwnQXQqmv3o5pXw2SwZcOdcv9JI/s1h7ft8Kd/CgWQDPpUpQeNZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798156265;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-MIME-Autoconverted:Content-Type;
+	bh=oui13mMGdllmj6hbO3Ow97P8yvf3NuKn7tlLY6lYl2s=;
+	b=26hlpK4OtD+PXKiUVyUcdxh9RDsonFU+ItoICu13LjOMYann6lCNy2f7c+iY+/Gxc4SR
+	 15vcEw+i7HCOeDctBADrcPol9Xkk5AXufdunoYIe27AA/ArIFaUWIq3OheB/oCZeSMvUp
+	 hAfKOo0cWA6s7dNg+qigKLZKmdY1ixwVjbEcunRJmbjt3u/99/FWkZLyy4Cw9JWsg/1rJ
+	 di4Ss9j6eayigxn8x0z6H3TZ/Udpj4xmfLcKnpCNWPjobVg8E/mJI7kzmXwMUxBq0dIt8
+	 FZN9s/QOsBmXg7W96lRqR3qhlf1brHZfOAnkqnkP7deOIM05T9wCGb5iEG6FEaVW4AA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fpRKXPa8;
-	arc=none smtp.remote-ip=209.85.222.169
-Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=kmn.io;
+	spf=pass smtp.mailfrom=kmn.io;
+	dkim=pass header.d=kmn.io header.i=@kmn.io header.a=rsa-sha256 header.s=purelymail1 header.b=KOoKPh+M;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=v0XMxHS1;
+	arc=none smtp.remote-ip=167.104.49.244
+Received: from sendmail-10.purelymail.com (sendmail-10.purelymail.com [167.104.49.244])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58EC1606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 23:48:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58EC1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50BD5606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 23:51:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50BD5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kmn.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kmn.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fpRKXPa8
-Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-952a565e2b2so218067685a.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 15:48:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798156083; x=1798760883; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=EEjjWNxno+3TTgsK2pp6HM6P22L4D19f9i8QyBYhjnA=;
-        b=fpRKXPa8HR3rAjvIeARhVSiMyb/1be/U3TmJ20hBTT+8rJCiXoLOG7yQ8H67dGbdWN
-         er9082EdjQZ7Rz5QDHi+c4LlBOJ6iYXXzCSbe8bcd6ALTtf1TWzaVfP3ZFcZKGpV87SH
-         G9J+mCRXkONp6e8H5cvzq0CCp87Tm3LrFVYat7BXKvuGx80pZEO8EniwEmL4hRnqWVww
-         AnhyENgR/TP7VcAOqyqYmb0sTuDMHwld+6lfR8lJh5M+5A7+0r1Q43EMzx3Md3BO4tix
-         pb7cbNYCZJ4TwhWO3oO2Jjz/mKJQFRPB9XMmAfbcbAr5Dy6pyNi+BGQAPXXV7ejpSVKf
-         Fqrg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798156083; x=1798760883;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=EEjjWNxno+3TTgsK2pp6HM6P22L4D19f9i8QyBYhjnA=;
-        b=zO9P/nyXO3d6On/nTkR8YQkBxJW29ySqxROLW780UKF1jN25yxdAWNvPWGvMKVN6T7
-         VaLnj7ak9p1bLworDWgIT2YwPy8G0Q1FBp9jDSe9zGyDNol/5wgX7wPVsCJSxjpGoKRJ
-         5Pr7QriXFpLKeEL35TRSnGqYH4bZWHgUa2LBt9DKJELYLCbVJHDzSGOj9yRigjcodi+P
-         f7BzJ7s7sCX+CWeUI8MzR4hev7XbyZ/Rg+H9Mqsjf5emSsdHKscewTTZlS7xfAqYNItd
-         eD2feORfzn2eYVVi5tzzww07NZ2M0HktmSlThFjbOHeKKe8Wpbw3p2UCW/VHfXtI7eZ2
-         gfaA==
-X-Gm-Message-State: AB4q+uFG1W0e87v1BwOB5ZmJtehFds4TRmDE9smIKzMxQVG9NR06lcCL
-	6Big3oV4yEeUdMle9Jss8LEf8htxlaZUH9eStfpsu956gnPXHItWuzLsad8yHs31kH4=
-X-Gm-Gg: AZFdTZc6NtrO0dakdONrAkSxlKrzjz9O8+AJFmLr2Mkjd3/wpOaF5yBF7kHMNIihica
-	HaQF/6x4zPc+57DIo1042EDZTqCpIwtoYu7r2oAMlFYh4Ap2lYvVnTjc+vR/aBcezXWx7vK+X2v
-	bfBjm8s7nc8wUwoEXuWrzdBWtKziIpZUiKWzNSn0YCE3QzAoRBjw4ksC4zuXE/9u0Gc9Cngw0Pe
-	sg3ntLIZOl3goZW4esxFtzCEpCBmfKklwU0wOMOUjtQCee42WKHTobrpt02BAdM0hoQsq7uvXdc
-	2XR9pABNtAtd2pTPS4Zv/QTl+lLF7C3LkKFqrL/mlGDRaegxa4YKZ4FllZHc3FxVgQNbwfKcFeE
-	JCidTCLrIZ4RVZ48xExnc1j9TUzGDd1OeGt5duDw15GHspOgIV1seYU6mbhJrAjtVBQmi2lTzCb
-	1js3/LTOao/7QB6SWycwUR481HN+kM5YZKETmyqeT59ikOIjXQyQBdmPY18DbBwafCS5aYPvSr5
-	NOwNHpeyT9Z2+tbQD39l5rHdEKVRDitOm3MYTY5v5oU9mNQcMQXayRMYk27WT2XcZ6VOVOqTQx+
-	171ktVrXvtyylSHIUPD+PUi0nIeEleXGuARpQrCM2Hxtg8d0bA24xQJuHPlR7SGuDgpSEP8tg2a
-	nGSDX
-X-Received: by 2002:a05:620a:440c:b0:94c:96be:5ae7 with SMTP id af79cd13be357-9562d278eaemr1845659685a.15.1798156083217;
-        Thu, 24 Dec 2026 15:48:03 -0800 (PST)
-Received: from localhost ([72.53.202.194])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-9545394e5dfsm1062548785a.4.2026.12.24.15.48.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 15:48:01 -0800 (PST)
-From: Felix Huang <akafelixab@gmail.com>
-Date: Thu, 24 Dec 2026 18:50:34 -0500
-Subject: [PATCH v2] nvmem: m24lr: fix big-endian register value reading
+	dkim=pass (2048-bit key, unprotected) header.d=kmn.io header.i=@kmn.io header.a=rsa-sha256 header.s=purelymail1 header.b=KOoKPh+M;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=v0XMxHS1
+DKIM-Signature: a=rsa-sha256; b=KOoKPh+MoYLKcDPeopx+VzaMiSADNorlLJcXEoLz42qWHN3hncGHBKS3HltI6lmAUgTqcIVHMWniwp6/I3laLUTRn9RqT3R2lDb+v54UOxI8M1npGYnOcO7SkmY3TN11jLtD8gGMtEWQo497tz/O88oeDZydMpRpOwjH579H84pVf/AsRTHb0G5irANc9pBBlZB5sUgbASrFkgy2Mjl5cgHqSxCerxz8SuDTG4MQlz/pG8vvSqxVrf4Q+vJbQ5Q6KwTrLZR/xAVQ85PgVBrluDo+1GvjGTQ6Y8ieDkEqzWmBNt4aQWqYM/a80TagrFhhBJvLY1Z1gHsE6sCcQtWzXg==; s=purelymail1; d=kmn.io; v=1; bh=MA/7x8QEjedtxWzjEF+jrFjoNPxdJ2P7NItbc1ZrEqY=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=v0XMxHS11oQEkNB4bGnU5z9JEm4OFoYjgFtk2rThb9ttw91rMz8GR/Fmnauh9XJeP8L2BnlLy1PMnUJx+W1hcpGmEdfxVNGaBPynHFB+h53hxEnYmfXk4K04z+YlSTdTlpjW99c55mXKyFWDES59ytxGMMnxH+1d6IzYjnYyiifqhr4Kh9mpqJcSFjEViIphdEmd38jy1HLoWx/p1KYXBfkkL2lCncR3pjKQReWUlcxR3fjQE66IWJ02IudUWJeLUKb5vhDchyxcRC3MMoVPW0YeZYgEbhWkEUVU9qxPcKhJFNwauM8mRSlXmblQfAEiS4y1iqS4+u3W7J3sqcxeHw==; s=purelymail1; d=purelymail.com; v=1; bh=MA/7x8QEjedtxWzjEF+jrFjoNPxdJ2P7NItbc1ZrEqY=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+Feedback-ID: 79623:10953:null:purelymail
+X-Pm-Original-To: linux-kernel@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1289957992;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Thu, 24 Dec 2026 23:50:50 +0000 (UTC)
+From: Alexander Kamanin <alex@kmn.io>
+To: mika.kahola@intel.com
+Cc: jani.nikula@linux.intel.com,
+	ville.syrjala@linux.intel.com,
+	intel-gfx@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] drm/i915/dsi: Allow 5 ms for link readiness
+Date: Fri, 25 Dec 2026 08:50:44 +0900
+Message-ID: <20261224235044.3630941-1-alex@kmn.io>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261218121943.3767135-1-mika.kahola@intel.com>
+References: <20261218121943.3767135-1-mika.kahola@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,108 +66,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-m24lr-endian-fix-v2-1-8b9af00306b8@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ6CMBBFr0Jm7RhnrCa68h6GBW1HGAOFtEg0h
- LtbcO9mkvfz/5sZkkSVBNdihiiTJu1DBt4V4Joq1ILqMwMf+EzMBjs2bUQJXquAD30jE3vHzhp
- LBvJsiJLjTXkvf5xe9iluXD1ro9E09vGz/Zxo7f3RT4SEbE7kvT/mc7nVXaXt3vUdlMuyfAE5D
- dvGwgAAAA==
-X-Change-ID: 20261224-m24lr-endian-fix-212dc2cb4b14
-To: Srinivas Kandagatla <srini@kernel.org>, 
- Abd-Alrhman Masalkhi <abd.masalkhi@gmail.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-kernel@vger.kernel.org, kernel test robot <lkp@intel.com>, 
- Felix Huang <akafelixab@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798156236; l=2603;
- i=akafelixab@gmail.com; s=20261128; h=from:subject:message-id;
- bh=ZB+K8Ruqy96c5S9wSDLwfVHbukrTHO1b6qvBGvt9UnI=;
- b=2N/OqvuQ1zlbmbOSIornN7ihSB7Q7Z/bqYHqMmr68fj7wjJQCCZSC9l38wPexmnGlXqkG30Xp
- C981uHVXlfVDJZ3Qx0D6ZaFS9lb9d70iF+i8ZyMDaoeu6zBjXgJuxJQ
-X-Developer-Key: i=akafelixab@gmail.com; a=ed25519;
- pk=Axl3BM1UWa+m0/AWcEhRIdIk/WY9FnY4wZkyQn64uVY=
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
+Content-Type: text/plain; charset=UTF-8
 
-m24lr_read_reg_le() extracts 2- and 4-byte register values by
-casting the __le64 input buffer to __le16/__le32. This truncates
-the integer value rather than reading the leading bytes from memory,
-which works by accident on little-endian systems but yields zero
-padding on big-endian ones.
+On Fri, 18 Dec 2026, Mika Kahola <mika.kahola@intel.com> wrote:
+> Some DSI panels take longer than 2.5 ms to assert LINK_READY.
+> Increase the wait timeout to 5 ms to accommodate them.
 
-Since input is zero-initialized before the read, a single
-le64_to_cpu() conversion produces the correct value for all sizes:
-the valid bytes land in the low bits and the zero padding stays in
-the high bits regardless of CPU endianness. Drop the switch and
-use it for all register sizes.
+Hi Mika, Jani, Ville,
 
-Also validate reg_size before calling m24lr_read(): it must be a
-power of two and no larger than 8.
+I have the same laptop model as in work items 17407 and 17750 (CHUWI
+MiniBook X, Intel U300, BIOS ZW.RP11D.26060101.009). On this machine
+2500 us is too short for the panel's own 50 Hz mode. I also have some
+numbers that may help with the escape clock question Ville raised on v1.
 
-Fixes: cd5c5e0231c5 ("eeprom: add driver for ST M24LR series RFID/NFC EEPROM chips")
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/r/20261202123040.QucVF99z-lkp@intel.com/
-Signed-off-by: Felix Huang <akafelixab@gmail.com>
----
-Changes in v2:
-- Drop the switch and use le64_to_cpu() for all sizes (Abd-Alrhman)
-- Validate reg_size before m24lr_read() (Abd-Alrhman)
-- Link to v1: https://patch.msgid.link/20261224-m24lr-endian-fix-v1-1-2451ddd31dd9@gmail.com
----
- drivers/nvmem/m24lr.c | 21 +++++----------------
- 1 file changed, 5 insertions(+), 16 deletions(-)
+With the stock driver at 50 Hz, the picture is corrupted after a cold boot
+or a reboot. Closing and opening the lid (suspend and resume) brings a
+clean picture back.
 
-diff --git a/drivers/nvmem/m24lr.c b/drivers/nvmem/m24lr.c
-index 04bec3a5b138..a892a0ecb95b 100644
---- a/drivers/nvmem/m24lr.c
-+++ b/drivers/nvmem/m24lr.c
-@@ -13,6 +13,7 @@
- 
- #include <linux/device.h>
- #include <linux/i2c.h>
-+#include <linux/log2.h>
- #include <linux/module.h>
- #include <linux/nvmem-provider.h>
- #include <linux/of.h>
-@@ -328,6 +329,9 @@ static ssize_t m24lr_read_reg_le(struct m24lr *m24lr, u64 *val,
- 	ssize_t ret;
- 	__le64 input = 0;
- 
-+	if (!is_power_of_2(reg_size) || reg_size > 8)
-+		return -EINVAL;
-+
- 	ret = m24lr_read(m24lr, (u8 *)&input, reg_size, reg_addr, false);
- 	if (IS_ERR_VALUE(ret))
- 		return ret;
-@@ -335,22 +339,7 @@ static ssize_t m24lr_read_reg_le(struct m24lr *m24lr, u64 *val,
- 	if (ret != reg_size)
- 		return -EINVAL;
- 
--	switch (reg_size) {
--	case 1:
--		*val = *(u8 *)&input;
--		break;
--	case 2:
--		*val = le16_to_cpu((__le16)input);
--		break;
--	case 4:
--		*val = le32_to_cpu((__le32)input);
--		break;
--	case 8:
--		*val = le64_to_cpu((__le64)input);
--		break;
--	default:
--		return -EINVAL;
--	}
-+	*val = le64_to_cpu(input);
- 
- 	return 0;
- }
+I timed the LINK_READY wait with kprobes on a stock CachyOS 7.3.6 kernel.
+Each interval is the last read with the bit clear and the first read with
+it set, combined over all runs:
 
----
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-change-id: 20261224-m24lr-endian-fix-212dc2cb4b14
+  mode (pixel clock)       path            enables  timeouts  ready after
+  50 Hz VBT (138267 kHz)   screen off/on   16       6         2646-2840 us
+  60 Hz VBT (165920 kHz)   screen off/on   15       0         2232-2260 us
+  60 Hz VBT (165920 kHz)   S3 resume       5        0         78-151 us
 
-Best regards,
---  
-Felix Huang <akafelixab@gmail.com>
+50 Hz is the mode in the machine's own VBT. The 60 Hz VBT is my local
+override with only the pixel clock changed. An earlier instrumented build
+gave 2702-2708 us over 30 panel enables. The 50 Hz enables that passed did
+so only because the last poll happened to land late enough.
 
+The link is 24 bpp over 4 lanes. As I read gen11_dsi_program_esc_clk_div(),
+the ADL-P path picks M =3D 56 for both modes, so the escape clock is
+14.81 MHz at 50 Hz and 17.78 MHz at 60 Hz. 40000 escape clocks are then
+2700 us and 2250 us, which matches both measurements.
+
+So the escape clock seems to run at the programmed rate, and the link
+seems to need a fixed 40000 escape clocks. That would be 2 * T_INIT_MASTER
+if the VBT asks for 20000 (1 ms at 20 MHz). This part is a guess: I have
+not read that value from the VBT yet, and I do not have access to Bspec.
+If the rule is 2 * T_INIT + 500 us, it gives 2500 us at 20 MHz, but about
+3200 us on this machine. 5 ms covers that.
+
+The probes load too late to time the first enable at boot. The link is
+ready much sooner after S3 resume, which fits the lid workaround, but I do
+not know why.
+
+I have not tested this exact patch. Earlier I ran a downstream CachyOS
+i915 module with this wait raised to 5000 us, at the stock 50 Hz: one
+reboot and one S3 cycle, both with a clean picture.
+
+I used Claude Code (Anthropic) to go through the driver code and do the
+arithmetic. The laptop and the measurements are mine.
+
+Thanks,
+Alexander
