@@ -1,61 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798087314;
-	b=FYPHFkSvGMDWRmhRwG83bJ6MLENdT2Mk82RFlVMimQVXjq7Eyccm0nf1HJf9JQFib+pQ
-	 zwsJcQT42cbSrjUnitHGaXhLDUzmypDtFnvjoKUgzjHCXIpxLUs+oqehDDEiLqttNdt3f
-	 GFbshuEFNWNIE2yyrBwjKHnqnGfQLpFDkuPaxA1JSlpRP0p6vBwOzHPp1f68Ec7bt0b8Y
-	 PpIR/DglrT/YDYOQazVhD2u4ApTEpnYaPnuo9DnyVcfhFohbDpVLRgSaqTj4cA/hIyMQ1
-	 MMiVZP1L4rDl5zEjPPMG0v2bwPkk8W4phhno3i924Z7IRR2rJ4O3Q87o8QgnbTXvLyg==
+	t=1798087440;
+	b=CYRvnWzun/fEplXZoXoZF4bXjU0SiJAP82rXxWsxAEv3He1lnKA5QovE6jl6JlSRrJ3Y
+	 6V5Ul52RD7ES4fLUJd3XmPoqlDAwhabj71J4knMraFcajTZIAjmil6oobrJGNT4a5BzMP
+	 pbY+INji5ydcUbyJIlg8zFAaZu3ronjvvjaxjClFhtpFoYrf4bQEEe0cHjdwS+jl50fGi
+	 oFVn8ynJy3zvOmoxCQOKjS+ZPpYLJEkCT9FlECQ6VPxH7DcjqgSAo+JZDWV5KnlqVyNCL
+	 9cLJ1fuhN2M3ffQA3sz8BQ8pKeTmIR5bmq6hQN2YZETaqdG1BBX4g9jl4jasGPUvwDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798087314;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=a8pKWlE8JCYQ3U/+gXm6acYEAsTxBaI9CJwB2EvLDy8=;
-	b=1A6Kv6pS/HNl/IKkA4ujWa4+V3phCbtWS+NqXQ5bZgPT9kicAjIUcRVuMnTRgGBvACLa
-	 9DrnaPbxSG9cP9etx94biGGYAtE+QOc33rmO+oDq7v76JGZteo7WOnPVlYzIwGxX4X8i5
-	 5nGKXHt6+jYScH98lLVgw31Sjtd0WWX83F3c28W4M51z0c6act5b6h3yp3C9+d5ih0kX/
-	 uLXPY+nL8XNhEc6LF03ldsIdnljry/wNeQA2LlBap/ZKbDVhRCvyZWLTaS9LGMl+g+0LJ
-	 egmupJvhxDF9TKF0tp9vdTc1G0j7CItFOCYxYHWje6InAwPD6yRGhDyjejhxFsWBpDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798087440;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=1Dc122ldn8SxgjbnGi+KO9yaqKV1GkpmVRqTWFS1488=;
+	b=r7smnugyEuBuuG3vp6nSUyv+E3PpF3PU/ppgPPh0t8Lfcbe/BljRePTYIDaPTZtCYH2M
+	 7V51LKYr5zvs9euGIfaZjveOl41iWhVSWvlEdXd411m0raE45cXQ6LyMZm0hqIxQBccKo
+	 ouO+0S4gA45OtzNADWMyL7jn3AFQPuRGiI6FhJ+gG/XciJDNMUMKbguulL0C//sxEDZ3E
+	 Dp9K0truZA59JfmbnvSyI591JRKbLAEApvgpqDJlWz6lcRzNCwoS1kfZ7/aLdvrzSp5jb
+	 yEEYyNBQ/i9L5dpNKfdTWa8wWuD78wFxA66R6R1yMC4/1t79qErPwxzqANXL4oyrSfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=r10nf8bA;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1FECD606A31A;
-	Thu, 24 Dec 2026 04:41:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FECD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iEs5hibw;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DB4F606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 04:44:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DB4F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=r10nf8bA
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iEs5hibw
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38abd922fc3so3938652eec.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 20:44:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=a8pKWlE8JC
-	YQ3U/+gXm6acYEAsTxBaI9CJwB2EvLDy8=; b=r10nf8bAoPR0OyOqTP6Ep3MWMA
-	xhGlxfCaGsw+UCpsicNR7cwxDecmWobYkV8Hjle0DGBochOIkk8VsB3ORf2KcIPQ
-	hhL7m7+7uIy2aFK6rrk8aB0KQ9ovRHGxZYgKOm8cSBSewaVJyT7hoWiiBPRS4Vy4
-	Iwm9LpZbOv4mJ3uM4=
-Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.189.190])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgDHU0h5oixrIOmUAQ--.2356S2;
-	Thu, 24 Dec 2026 12:41:30 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: broonie@kernel.org
-Cc: marco_giunta@outlook.it,
-	lgirdwood@gmail.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	perex@perex.cz,
-	tiwai@suse.com,
-	linux-sound@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ASoC: codecs: aw88461: power down when recovery replay fails
-Date: Thu, 24 Dec 2026 12:41:29 +0800
-Message-ID: <20261224044129.2437022-1-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
+        d=gmail.com; s=20260707; t=1798087439; x=1798692239; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1Dc122ldn8SxgjbnGi+KO9yaqKV1GkpmVRqTWFS1488=;
+        b=iEs5hibwBoemz8/3/GgYNLxiCq7mhWcY0aKLMplYzmuWlkFAB3VD/jUE58TOW2FxJY
+         ouKXngo2351+n0wCVvae4UsdLPeBMtS9MLbDqc2z5JnvyNOlgfDCSYdfL4ehp46VVFPr
+         GMoDq7C+hRDcKN25STbiWzzDltYPzIfATUieXDuhkSYyT3mZMGilhh7u7bMwH9IBADEC
+         awuGnWdOs+E3xy/u7U4xgmhngHLFBGSRxJD2Z2SxeX2kVFsnapMmQqwMYsDB++wiXK9Y
+         pgToPQVYvy9g7PpaifzgXOzIaCi2LCPoNI84zfhWnsjx2IWKobQ3K8fGXFLB0EeOgcZ+
+         wdHg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798087439; x=1798692239;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1Dc122ldn8SxgjbnGi+KO9yaqKV1GkpmVRqTWFS1488=;
+        b=XqJvYaIMZ6eLk1AMVjCs0meTDPdCBeruf+wd94uImffB2j9BmhzVNmWjmDNysfWtjU
+         gGqtN3XSdjNdcodEfBaLv7poHF6Cax0evMzESeej9WRPEoJGBo1L+8vjdCzoEBwjHn5x
+         NvnL0RqHDmaq9EJrqt14XwZRDtdVAd6XY5XQiXJIkGeArmkGXnUs99COkBsBBwkzcbX8
+         didI75FXLIroSKNp79u19YvKLLOnRpQI0iMzEOf0f33q5nS/mw0barz9GCcIIdJBb/ee
+         5Cz9BIgqB71UpBSpEq/3K9hA38MdBAw/K0VKJVWePWRITbPIOs9C3UfPa47b4Pw9f4iC
+         5X4A==
+X-Forwarded-Encrypted: i=1; AL+hErEvWE+e1JGE4FKBsOh+P4c5+GmkYSmLh5qgeWiDCAVUDLVUtNXPMLOX0pk/emPm6T0AKYaRYuJb0jNdp3U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+mcVb1iqtCE4mg1cNsVO7zsPjXSU+iU0FnXq8Tr0PRN2wuJbF
+	auAv7PSS3yEL3HBk89+lh7cOhTjqv1IJ0FxMdFB9rYIPTlgkhYknsrAu
+X-Gm-Gg: AZFdTZdImSWywu6b15Blnyux/bA+kksKEzshZopVSx6pRtVebKff3u7UVznuoSAvbTW
+	ExQ6ZDPxdnXn4jD9ieeaKdNHfmr2nUxbh656mZlkrLcdryPnW5fGDocCsrLZSDqsF91QIYijRDe
+	QlhgDj86BsHe/jGr3PRNIII2e1dBgGciNhMKqIBR2bd9gTTJVJon5UbWzyhnHZDh4H4xzMs8v/k
+	pQALGg+4hlzrG6G4ws8I9uEctZLFFS8ptujGwqJdvmABWetbZnDoAwgfJFaNbdHOhGt1MgTdWxf
+	Szv+KBK3cUruQQkoo3nOH8OBGZJ++gE16coIxMyw/T2zl1dNu/ThAvzoHFyeJpMs9o8VcuGd714
+	TxYalv/O9P9jHV5ocJcPBEjBW0dK/7CITHF/EHuJGqVW0T1krw1fel49IzcscMiNe/M2o6J9saI
+	kK26WsYbsOqxVgvsho5vj8rV69aJc+HUSm9DleVhHRDw59PME3UACjORKnwI77siP8LvW8TiTu9
+	I85uTTsed8+3q8lI/oXV/EiBveB08lH4ULxXRNtvjaMu6YujDDykmwFZgLkGq3B4BJcXbHD0xNk
+	KFTTUes5Xs8NJ9fQYRsAG4+hu3/AV4KLRJgXTIgqBdn/h0eAnZ3dMo/6w5jd7RboC64WOZK3RKQ
+	x
+X-Received: by 2002:a05:7300:114c:10b0:386:c6dd:261e with SMTP id 5a478bee46e88-38b278b94e6mr6838292eec.19.1798087439504;
+        Wed, 23 Dec 2026 20:43:59 -0800 (PST)
+Received: from localhost ([27.122.242.71])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm43070493eec.4.2026.12.23.20.43.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 20:43:58 -0800 (PST)
+Date: Thu, 24 Dec 2026 13:43:56 +0900
+From: Hyunchul Lee <hyc.lee@gmail.com>
+To: Victor Probio Lopes <victor.probio@gmail.com>
+Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [BUG] ntfs: RW mount stalls for minutes in ntfs_empty_logfile()
+ after Windows use (7.3.x)
+Message-ID: <ayyjDEJJhjoPO9ki@hyunchul-PC02>
+References: <CAJMVJtSLXcMaejzfGxAgm3FftJxwMXi7sN1-QY3mm-ux9RJ5EQ@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,63 +97,17 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgDHU0h5oixrIOmUAQ--.2356S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7CFyUAr4rGF4UuF4kCry8Xwb_yoW8Wryfpr
-	s5KFWqga4DKFyjyry5tr18Jay09ay7GFZag3WDJw1UAw18Xr109FZrGa17Way3CFZrKr1a
-	vrW7JrWrAF45CFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I
-	8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI
-	64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8Jw
-	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkI
-	wI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r45MxAIw28IcxkI7VAKI48JMxC20s
-	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
-	JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
-	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xva
-	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
-	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8ED73UUUUU==
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREKB2srCCZrEwBfsU
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <CAJMVJtSLXcMaejzfGxAgm3FftJxwMXi7sN1-QY3mm-ux9RJ5EQ@mail.gmail.com>
 
-When the profile replay in aw88461_recover() fails, the function returns
--EIO right after clearing amp->powered.  The amplifier can be left
-un-muted and powered, and a later stop returns early because the driver
-already marked it off.
+Hi Victor,
 
-Call aw88461_down(amp, -EIO) on that path so the amplifier is muted, the
-transmitter is disabled, the volume is returned to mute, and the amplifier
-is powered down before the error is reported.
+I have sent the patch to eliminate read request while resetting $LogFile.
+Could you check it?
 
-Fixes: c3638c80c06f ("ASoC: codecs: aw88461: support boards without an RSTN line")
-Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
----
+https://lore.kernel.org/ntfs/20261224023438.2840822-1-hyc.lee@gmail.com/
 
-Applies on top of the aw88461 series merged into broonie/sound.git
-for-7.5; the affected code is in commit c3638c80c06f.
-
-*** AI-assistance disclosure ***
-This patch was prepared with the help of an LLM coding assistant.  The
-author reviewed every line and verified every quoted claim against the
-tree; the design decisions and any errors are the author's.
-
- sound/soc/codecs/aw88461.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/sound/soc/codecs/aw88461.c b/sound/soc/codecs/aw88461.c
-index c695ac221e25..4aef2cb455c1 100644
---- a/sound/soc/codecs/aw88461.c
-+++ b/sound/soc/codecs/aw88461.c
-@@ -204,7 +204,7 @@ static int aw88461_recover(struct aw88461 *amp, unsigned int status)
- 	aw88461_hw_reset(amp);
- 	amp->powered = false;
- 	if (aw88461_apply_seq(amp))
--		return -EIO;
-+		return aw88461_down(amp, -EIO);
- 	if (amp->i2sctrl1)
- 		regmap_update_bits(amp->aw_dev.regmap, AW88461_I2SCTRL1_REG,
- 				   AW88461_I2SCTRL1_MASK, amp->i2sctrl1);
 -- 
-2.53.0
-
+Thanks,
+Hyunchul
