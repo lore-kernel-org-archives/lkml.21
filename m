@@ -1,98 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798127120;
-	b=Ku8M3B0e0E7m87EtbwUcg5sqnLvsO1SchOPupaYkLTitBMV/j+HvH/sz/jRvq1oo/78i
-	 TJauIQtyCVKmpDIByFxDvkMlCORVQc8zwo/DWnU53DESlJKi6KdclSmRVz792G0sy1LZ4
-	 YPa/wSa9mF/iuPQpyrPFWOoW3OULZpnXWu1TCi9mM/Gm55kJS3eiXfOKyqKH+sjUyQ4kI
-	 yVagIIldFFz6xZYk9Ekaotc77SysTpG19viJq6XqHGsm41PH8KhZEch4cfXyN1fJ3/CL6
-	 oWrAxJGbQ2vuJMexYCecg4c3vLJ1HjDWzRckutj2FrrTzCp1JO71nRJlHQVetvxmdqg==
+	t=1798127341;
+	b=UdUZdlu+l+dqymLz3il7hP0J8H7u0m1QwSr0518rwcgT9VY0B83SmIZH9nLMPaMINoFo
+	 9SNvVUQHEH0BfIoU69NxyWa84BWc0qoCJe+I7kdvPNm9HnU7v809wkOhIULbRt88X4M9C
+	 RfYhNYEfBEVpTg4FDoZPzblrzBHzXMQrlVLO0eCU6h4wpAP4Wmho9cnaR0YVfvC6qDknY
+	 v7QuQxBtqTTxmGpuXm9NEuiSiY5MJKEbBGoOUy+/g3fGijsMU/p/YSbgpntJ/khqpT+ff
+	 gilDVsJzduyaEscde4D/DrUsa7AAiispqnOp8BJMTiHvd1w1I2Y6JcZqt9MyP17tZPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798127120;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=X+CpW+58MPbBqOli1JPuattiGHLGGROXeAPTJhhIDNM=;
-	b=oDS8K1a17FJdWA9OwdZRpjm19FLsNkybd85mFTdrMPhy1PE+InpUlsRjmdN0WEBpZehf
-	 tlYWsFYt3N0wV39fpnq/AK5dTnDP7eyDc4BuSWker+qvsgCv7CjoFxSEH4umjMwaca87Z
-	 O78AG4uq0ukWi6VU5o1IRCPhu1Ly56zi3FCOHQ1kZomoyTplaoBthzxFysMEZ9VxqPoUb
-	 nzVn+Lmf/HcMH0yLvGXSWGkRB0icZTG+p5ZKQLCz/7qpANjEqJ+cYVoXQefjfY7xU/NKZ
-	 4btoN/092Ozi3eZE3IaZB3H+ARjS8tIazcGg8DA2nj5RPG66CajaSzA014XW4RHV8sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798127341;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	b=3EmxNcOA21vkSYQTxAssy3XIr2My9u0MlufQzOVCMtohSvPmB1URwOrtebocXQGJI+9Z
+	 AhWZmbfPlXcrYdELhll96yq/Ws50hmR4wxlwQZN2+4uiejaLdeis2NeCbKUs1nnQPxWGd
+	 /M3qBGSvQbu/i/fOe+VveR/SFhSJGJEh/DJph82l87ywc5ft6ouiZMnC9OXKc8TMAnx/A
+	 mfxn1YZ/pE1VJ9B0VuxTmA10ejNqKl4gfyiV48rDsLwuGkka+Ug9iA4qYIcNaXiz2owLx
+	 9CUNtI6finC20t/ntQsnFEepcl6NXZP0ry4fm4gLy467G+HDe/IiQ1EaqjXJCfozd9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=Z8W4ndZW;
-	arc=none smtp.remote-ip=209.85.219.45
-Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com [209.85.219.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkG4KPtg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10E54606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 15:45:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10E54606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07D5C606A31F;
+	Thu, 24 Dec 2026 15:49:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=Z8W4ndZW
-Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-924a08243a5so18468486d6.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 07:45:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1798127119; x=1798731919; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=X+CpW+58MPbBqOli1JPuattiGHLGGROXeAPTJhhIDNM=;
-        b=Z8W4ndZWsgfHLXare3KD25EmTmIICxIbDhQfsmPJwT3OqWstKaVMLLi6uaKIRBd8xm
-         JO60ziDNvRwv9hGngSWGWiPzJxBlyRv9l/jijTXsAvsSlREv8fPmqWCw2tpuFiHHWpP9
-         kEKIxmhzPSkTs4LNMzFh/r1roIL0Fv38O31HcAIeJ8ChN1Q+YrOeOA/r3zdQAC76oHiI
-         nQjfFmJxgcVz8zMgOp3MY34AhPnhNLm6uYFl8UFj0Y/BlzQyuTmLhMwN+v9eLLkbJCkJ
-         2comQvhojBe4Y8LKlwZ6Iujc496I6g77QXZvupRw2XiU4A93Q8XPvvzd3MfGvIYH9LfP
-         RhJw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798127119; x=1798731919;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=X+CpW+58MPbBqOli1JPuattiGHLGGROXeAPTJhhIDNM=;
-        b=E1VmVyOHe5XC6YhHCdVS/GL59FeteCFucEeUqjEokhXQkOjMo57yQihblT3TQ58MU0
-         EKQ3bDvjiqNqjgI4Mv1/q4ejtCsXF9Xh6HlI19LAfgDmKTWeGnjUDY/rPTzvWTtejhAR
-         VqbhJO5qpg6cbfrKXfabG72UY5yQGiIRTF8kHuqn9edDci6YV9vTlnyKTwsAAmArLO65
-         b666Lz3pfaKyGziy+rQE01IgfQQKy/fi9RppXdxFkKmqZ4rpqgLpld8fu16j0gCi8Hda
-         muz8J99j+0kk2ZZo9C5XHJIO+S0XByf0Xg3o8wfnKmPCBd2R4zOeifwNsO7gsSQCZUq0
-         J+1Q==
-X-Forwarded-Encrypted: i=1; AL+hErHuLzXslk+ZxNTrz2G54oIec0mRLWh6278oz9Fg2E0JX2pbLnZSoeC10fgfvrzt5zVJYzJrUBep1mhhfPc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEyGeIrEXPlkfuQ1fUvMdLieDFxFqC9SYA/KTSJ78uTdzuv3GXS
-	8iJ+42feVQ0gPlH4StRfzbHrRSoTljC5Pv94RllQ0+/3ieccRZcSxf25WCcWcwa1DA==
-X-Gm-Gg: AZFdTZf8HIfdGCcLH/+gRlWTblL23vfXQDW2gP55zknRfhjxPxVJ9u0KpVj5AX1I2uh
-	CgcdISZQ56KY8OX8Bk8MrKEbq0uNHsM+11KXSwheMaJtG5y+5/x2t2Ug8lNWBaPYHglHu/laNRE
-	3e8gMyzcjuCm2NgfoD3ybZoUt3EgTXSnE9tSoFbH40TqIQaIivl2yJoNhtScH+/fRLpKVj7uC4G
-	wQrFgxkNJZ37Lak12m+7TsT8yF/LIHv3GCE1KFwZS4w/LPob4iZoWShWi5EAS1JyVFKmCFuE/Op
-	NA2UQQx368AcjwuVyL6kFNfFoMqsmQsNQcEVdIb0GxRcXCLLeKFiIfeLOPX9tkHTihy/1PffBPD
-	kEpWbYf1yBlXUjJf6SckfDiHlZBaApRcckewuv/aBfxYZrEt494c0+m4kaZQEjdSwIxe126DtUL
-	RIyi1WYZwWhBc7eBn6YAc2Trq7p1TWtPQlbH4LZjeLJX+7IDHNQzi+YSbUn1GtkXM3vl9DgqKxL
-	wUEiMphKmFwb2WqI+DXX2TrzF2RlDoPj03IBUgiO3RlqP0+TWgmbZLwzcvqE7h+9oxyqYXxAD5x
-	OQC37bbtu0py0aBVOKShCr7YjHyg3OsaZ/eRKywhcE6meAJ2ItgJKx/VScs+yBKOFSsVIRCn
-X-Received: by 2002:a05:6214:240f:b0:924:8f7f:ea9a with SMTP id 6a1803df08f44-9249fe45a08mr181282216d6.21.1798127115792;
-        Thu, 24 Dec 2026 07:45:15 -0800 (PST)
-Received: from rowland.harvard.edu ([2601:19b:d00:161a::83b6])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9249e3907aesm77943776d6.45.2026.12.24.07.45.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 07:45:15 -0800 (PST)
-Date: Thu, 24 Dec 2026 10:45:13 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: kayano050408@gmail.com
-Cc: Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v11 6/6] usb: gadget: gadgetfs: avoid writing through the
- const setup pointer
-Message-ID: <e39a471b-ddcb-4d52-b780-a535ac085717@rowland.harvard.edu>
-References: <20261212-gadgetfs-ep0-v11-0-a3b194680dd5@gmail.com>
- <20261212-gadgetfs-ep0-v11-6-a3b194680dd5@gmail.com>
- <a542aae9-1cd1-4333-a9ad-76f1dc4bcedf@rowland.harvard.edu>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkG4KPtg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 149AD1F000D9;
+	Thu, 24 Dec 2026 15:49:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798127340;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=IkG4KPtgN6hRdnEd9CpeqOvTwDy+6TOvNJhmetnHmbnLPoWDVh5lbpOwoU8tGYqA1
+	 91HQh7BEcajE64dsk4OlyVPM0r0VEyawajSgjfsZqUDou3DWliUpeG57YiYPbr2jT8
+	 VxX5Ymc+6V5EsdFHBAgd1soP99Omk9b0viHwok1a1llgJn5hhRFEE2SWvAu7jJMdeV
+	 ZDYDD4eEVX/Hl3wqEzNBnHseLPxRBimV37yN+T0KnK9yLdnXPmuNrmTe1aRW0dHEmM
+	 nPj/OAE4pyQ4B66N6O6+bIvzfYH2RJh9gs9ppxV1oa9Iv9c/waN8lRyBTvMiqlCBOF
+	 KFA2rPZxal9Tg==
+From: netdev-bot+sinfo@kernel.org
+To: Mingshu Liu <17868388227@163.com>
+Cc: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
+ netdev@vger.kernel.org, virtualization@lists.linux.dev,
+ xuanzhuo@linux.alibaba.com, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, byu@xidian.edu.cn,
+ Mingshu Liu <26031212613@stu.xidian.edu.cn>
+Subject: 
+ Re: [PATCH] virtio-net: ignore announce requests without GUEST_ANNOUNCE
+Date: Thu, 24 Dec 2026 15:48:59 +0000
+Message-ID: <179812733961.3287.4598153950591738642@kernel.org>
+In-Reply-To: <20261224154417.75606-1-17868388227@163.com>
+References: <20261224154417.75606-1-17868388227@163.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,17 +65,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <a542aae9-1cd1-4333-a9ad-76f1dc4bcedf@rowland.harvard.edu>
 
-On Thu, Dec 24, 2026 at 10:43:45AM -0500, Alan Stern wrote:
-> Now that I've gone through the entire series, one thing sticks out: 
-> Patch 2/6 (always allocate a separate buffer for control-IN data) is (or 
-> maybe I should say, could be) rendered unnecessary by the later patch 
-> 5/6.  Consider dropping it.
---^
+Hi!
 
-Oops, I meant 4/6.  Sorry.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Alan Stern
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
+
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
