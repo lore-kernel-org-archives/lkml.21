@@ -1,92 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798154009;
-	b=ZsgWwQwoxf/CwB5NcWO/67ag9y1KlX51xtL3oq/58VoBbjy6iXneCnBy2lYisWjl68Ce
-	 ZBKOr7rnT0ieklL2d2FNSRvT6KX+CqFhSnLzcpvecUQt9quZgqKlRMtXZhKmQUJwgEl54
-	 sKsMFdEhvEI6LaHIKktEfgGWAhcBCAbTJ8oorqp90rWqdOK/EDZJtLUG0NUNeJJG9UpqG
-	 BPmRin3XtLKFXpYH2YUn02RC4/jOvbS+/VlS7lj2F5A3/m40SjflvF9tdsMzTI/CvklC2
-	 1jnawlWE87yXEe48n+P581wokYuUT9Ordurxn3rI0zeK5YTZXLk7QReqbJOgtItg3kw==
+	t=1798154946;
+	b=GaXBCpuLjG0UwwVIfkSl5rwmt3JkEZ+lgmhN3oO64/XM02vkB22bsnk3x9QEt5qZzxNW
+	 8T1U06Z0o7zQfj5ArD0tVUXC1J9+3491F5IZycEh8La4Ek7CeyNQKPb6gWREdwVOYV+lh
+	 igueSUR1RsWOzEcWlJ2cQ0phahs7P2vN6hgellW+j6VZqb2opQKyQUrVGVy/9g0wDVaq+
+	 b48F72fnaTUxTdum85u8FwoqmY63BAb8PLag+a+vDpdpgfmy6ViYWCEZy0KtsACyJqKt8
+	 HWXOCPaMZpIgdjuqErqguoL56IXMN4jvsGJDIyKeMr5664w0hnFuhKCA/hUMUoogJUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798154009;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798154946;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Ie8Zwywr7f+FedFmPRdwkh4PvX1OHPbJn9yIzWICXfU=;
-	b=l8fb3ZirqGSKCQGN73Vqeyq0PcHZHSN2wYDKGXbt3RcZvEDcK5orvRoFtOVtGexgtObl
-	 cCJHr4gm0/2HyReC4RX4uP5UiG2w145pcqwdwXlddRqn466tWaDJMT9jc9KeGZWOW19Aa
-	 ZcdfkKU/1K1BO/XIk1f0VmxLgNIb+AXHHIEgDpjB4vRySrkVAsm6ynbQ08ZG5b1lyt1up
-	 1mSOyu5PhAiQH/JRlbrHOA/RarwkOXBjJQSrXPntjxbjaQYAQXgmV3lgvg6YlfKzviRJ2
-	 jz920TFQAQQqNzaYzqcSq2gnbevKvaCcxRrzyLTjekYsnrBkSxvTp7kYUt63DTdcd9A==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=8Nu2zw222nlsJRHrgI+EZ94+fFzFmjERV7ObLbICEbc=;
+	b=GMn0uY5qeRRNYFO4nBSlnqeXWZ1UrOzk5cYdlCAqjWFob1qekpeyTlDLRZBtdRDy+iCy
+	 FRGJJglQaJGwF9yGkLf4pfZQlfCFxo0RopvH8hSsJzVBPVT+Db79UN1qnyKe/RlBvJ18y
+	 hhU1GMRzxxNXj3yXteamlXoNH3C2F/jw10pS6S7+sN3uWfYcJf3BJJ/BvVS4QVljQyW/j
+	 x/pQXw+WXXTDnfKHoV/gpuR0Fair55r2+pJfu7VN6VPDwfAZA4NYrCMqOtW4baRu7sYUt
+	 IWSE1gGoWV6Q+yIT/c2kDqdnIPIILhwYsA3OPauycpgD6+y97kbMSmdJ5dXB5qgpOBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WMA3rlBS;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dmarc=none header.from=thinkoid.org;
+	spf=none smtp.mailfrom=thinkoid.org;
+	dkim=pass header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=poKhGwza;
+	arc=none smtp.remote-ip=209.85.222.169
+Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EAFD606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 23:13:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EAFD606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6CBC606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 23:29:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6CBC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thinkoid.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=thinkoid.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WMA3rlBS
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4ef5f92842eso2310001f8f.3
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 15:13:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=poKhGwza
+Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-94c649bfee7so234508485a.0
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 15:29:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798154007; x=1798758807; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ie8Zwywr7f+FedFmPRdwkh4PvX1OHPbJn9yIzWICXfU=;
-        b=WMA3rlBS4FYVRvspdeV5JAlKK7U1NVVFVTrdUqVpuaf31EiDlQtKWLxIP/md6BUMWp
-         PrzPN/S7ISJ6VG+/6gCFaqxSvQWGGWB+yLLF7eC6nVsbaKRaTAw++NhdeS5KMSpMxEF+
-         Tts5YXwZ+PHawmZ7WW8OPDVA5sER7XXI1QjjiMbzTgrcoFavTiPywV4z5XZw2tM3uR8C
-         m0EgyHQZD8zdzsT2SbZ6PKc1sLtUUb2j3BVwcn+jWhZ3HQ6yDWms5mpgQJ6ImnCFVlmK
-         LjwGaLjTgkVE5/kTP54qZ+CiKVLTdhzz7DbvmLPLqpb68LesNZf6FxGifVjwaSeSmM/4
-         /BLw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798154007; x=1798758807;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=thinkoid-org.20260707.gappssmtp.com; s=20260707; t=1798154944; x=1798759744; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Ie8Zwywr7f+FedFmPRdwkh4PvX1OHPbJn9yIzWICXfU=;
-        b=vM4EXsAgnuK9F/JgysqY7tcOI/vDEQtGPe03rebqHQl4VbwFRko8UYDpqRmALixuv2
-         aqcp65fk0/QqD4gq1nwMRz/hPM9FTuRmv/MuasiMVnK6S56EWcY5XrU0TQi5clD0v3++
-         a0cSFEXBdiz6g5Dw2GlbboN0rnobUZF/eulsoWEztuGeZuLx1JRnXMehAUSVNP1O7Qbc
-         2AdSoMCXN/Hfiqu48f/w3bH1nBCFXSDgTmY7TgvGbj/dqp4ctXdyhwzyBS9mrZbHTzP7
-         EqBO+wiUpJuDC5gsPDoCoPOqQa3BqDD4yO/Hv6SWamHHTyrhHfTaXRHX81lXdOUXqB7N
-         cgPQ==
-X-Forwarded-Encrypted: i=1; AL+hErFf028GGXAzW27Pg7VYlILEd/I2yPFzQo5aB8bHwlCquIfSH/d0rHvNELzaOntvlSnSGcg4aOHT8ogUmDA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGcTU/aAFfhb3FBk8bCojGSjrvRIMvcad/IwtLBGYjan3TwgimV
-	gR+sUeQquvaANntbQeGwnjDhqyHvaAdj788TTOx7mQ0c+0Fx5BevWJel
-X-Gm-Gg: AZFdTZcaecdSCBWUvz8KGffPKtutbI7IPB+ov23PeIXCZ03dGaWMHQMf1wPUriqk3tx
-	4vbgBcw4s/ljRJuWHfK837eT9njdV4iPIY1ggTqfW6mMO5FJzZ9t/Lu5W5P/tAzrsvIwmdrXNIk
-	Au8tZx1KJdNs7cAooVrElfnpwV3naqenSoOSR8LRDebTAU2rRHNnmQoocaiqAiFH6t6IMX0W09w
-	jACpwRJAm6JXWzrispJai2rlm06OIcEQndw7/n6Sn8oahlZXL4NZjxPwM513zEENZHzf98Bu4OQ
-	9EBXPvXu223XpIy+DxbKXVQMNyd3iFUU2FZHWOnN8TROEryMkCHyF6yft8VybYuJ1qpS+lf4mze
-	xNJuSgPAmGLwT2bEnyLTMxtvykFpBTkaZY+1cE63qKlLDM6b5MsrL8+iXJhybwHm6emVqXJ+tUI
-	wzb9geRCecZHCWusCidU3X3fTguHxAOOY07R0sR11TkqJhoEm2zyir/VXgo15glKbvD7fzdgFLF
-	kJKrULm8KUQi0rWD1TuDTtwu2NNkS6k/7N2ooxErolht+0invDBI5aSKb0b2pf1RHX1iuxqmW7C
-	d3s8QrrPpL8QiiWgOUyW8NpbKmOrn1ZOnquzUat17GU+jdaupZUEbpkL+oa/OD/eKItcYID0q5+
-	UEOFJyxg=
-X-Received: by 2002:a05:6000:240b:b0:4a6:b87:d799 with SMTP id ffacd0b85a97d-4f005e12b04mr18715291f8f.17.1798154007427;
-        Thu, 24 Dec 2026 15:13:27 -0800 (PST)
-Received: from localhost.localdomain ([2a02:587:d809:df00:be24:11ff:feb8:d61])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13ea99db3sm15117859f8f.45.2026.12.24.15.13.25
+        bh=8Nu2zw222nlsJRHrgI+EZ94+fFzFmjERV7ObLbICEbc=;
+        b=poKhGwza5heoqCYAR52DcYRXYdmlqjCXU4fhzrSFU4W11KFprIKmhsPGsWHdMAJ3x1
+         KIb8HZCKasj45YJ775P6EZpHVNro6M+NnMbtIuNj8KYgOxDM2ow9Kla8v6rZP1Eu9PY3
+         +X8hi2V0GgeXO7b0nDrWhzS8GKUpn4//GjfXXQzGzoV32DlPk7xT4SmxnqCr/6uu/8c9
+         RjO/fEYJm0ZbBwK1CQ62uxN7/eRjLYfI8Fzo3Z/AmCj027CtotWKvrPK5nDF5ShA2wRM
+         jv67t0efx4TNPPDyC8TjnCyR0erpUpoS3z/GEQoeHE7qBK4p2jusylp3vn+Ge0fqeZ5x
+         N55g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798154944; x=1798759744;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8Nu2zw222nlsJRHrgI+EZ94+fFzFmjERV7ObLbICEbc=;
+        b=ipnwg3olwvTVfQgfBC3REzhReXvTr8mK3N/PkJ1U7EhvUjHoLnrknxItR6ntXr0wZF
+         /FB6UwF+/fDQMSuL9sKfooLLJGHXTYiCV7Uv63soIY2cULtZi/5LZUrWcVS0LOtypxqA
+         2X2be2fq9GY9QGPACUwWhjnlT+dufyyyEIfmXi+ZzkOu44p+6zvsCh14Q6tx+J9owICT
+         fqq58DsJs3asKp9bXshbG+zLdlN118Li5TiwOTsvNx2q6obJwpVdrYKtcU5kDy17mI5n
+         MlF98j32HN0/4VaK1wmYggcgleS/fqtfuc1MPih5xlU+kUEX6Fw8swHSXQljGg/MEeYG
+         2b5w==
+X-Forwarded-Encrypted: i=1; AL+hErGJP5e5ncOObGsxbq231sJo592kB8tkiFg9UoVOAs61/uQ9mjKURpDIJT5BlF2DUzF/k4nbTEqUo2/vxmQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFCbuwDjjzbgeJlVQxFsD6udppjKUE4pIqfmgU2WQuBMVMp+od9
+	8prDPqK+ic9tGilIev5ST9p2Okr0E2xeh7Dq6Rf1ZNAsBSW3xfr6bMbQbDRYiOHpco8=
+X-Gm-Gg: AZFdTZeL5Rd6Derk7nAgcWz2rRiKDsAhwbyRbP3a77rYh1w0Pj7Dk0+4ZGaJFYo8JoT
+	ualBPFYCTImXHKM2iintH6sQM0Jo3k6h4T6RS9Zf7tYwnBD9/Xt0iA/Fesl8tuDyuw2QiNRIxVf
+	0Ka8cUGbGPu6UilIkPzKEm8e1q8N9URpxu+Wf7RYpFUAg+LXonC5/PGkzZ5G5MLjsDPwnm4+nLz
+	GwUpVV1aB/c1xrP0vZiyEzZ33j003Cq28rj0OZt413G4ALkfppdSnoXOA3drvva0dGzQFnj/cX0
+	Xlwci+RXkS/gb3n9JvV+aVyz/Ofm2Ml7sBLe393sK5D9oDanFakpE/6TUBO7O71uSAVhQcVe5PQ
+	d9jmNlw1k3j1dKiEYRXWzPBs/wx4tD+pNH/T7RG4ivTKLeKS10z/tXCR6ZB2yzW9ViOJUEBmF08
+	aK50p/d1jsdcPoWHQ+CC+Mbri2kskI+QXXX8PO/Xl/Ktq3HYZ1lQ8Q5BdeXwXZjBYOi8PYWBVEu
+	SMxlOSWb031n26yPTqvGmXwi+g3z/GFZ4o/35qnYJza6Nik0qSE2ND3OV0JXOEFu0x/Z8duoiFL
+	O6yzNNxJXQm36iuemxOny0d3/0c=
+X-Received: by 2002:a05:620a:44cd:b0:94e:c429:1f15 with SMTP id af79cd13be357-95629a30f96mr1834215485a.2.1798154944550;
+        Thu, 24 Dec 2026 15:29:04 -0800 (PST)
+Received: from armok ([2605:a601:9b7d:cc00::9])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dfafaadbsm1417784585a.30.2026.12.24.15.29.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 15:13:27 -0800 (PST)
-From: Miltiadis Xynopoulos <miltos211@gmail.com>
-To: linux-media@vger.kernel.org
-Cc: mchehab@kernel.org,
+        Thu, 24 Dec 2026 15:29:04 -0800 (PST)
+From: Liviu Nicoara <lnicoara@thinkoid.org>
+To: Burke Cates <burke.cates@gmail.com>,
+	Thorsten Leemhuis <regressions@leemhuis.info>,
+	Simona Vetter <simona@ffwll.ch>,
+	David Airlie <airlied@gmail.com>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	robin.clark@oss.qualcomm.com,
+	Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Xilin Wu <sophon@radxa.com>,
+	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
-	Miltiadis Xynopoulos <miltos211@gmail.com>
-Subject: [PATCH] media: cx231xx: make the card= module option work
-Date: Fri, 25 Dec 2026 01:13:16 +0200
-Message-ID: <20261224231316.90868-1-miltos211@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	regressions@lists.linux.dev
+Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
+Date: Thu, 24 Dec 2026 18:28:57 -0500
+Message-ID: <20261224232857.5670-1-lnicoara@thinkoid.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <564c699b-394e-4111-b603-004be2e415e9@gmail.com>
+References: <564c699b-394e-4111-b603-004be2e415e9@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,90 +115,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The driver has a card= option to choose the board by hand, but never
-reads it. The value shows up in /sys/module/cx231xx/parameters/card and
-nothing else happens. The option is most useful for a device that is not
-in the list yet.
+On Fri, 4 Dec 2026 00:58:15 -0800, Burke Cates wrote:
+> A Tested-by would help if you find the time.
 
-Use it in the probe, the same way em28xx does. Numbers that are not in the
-board list are ignored, and nothing changes without the option. Move it to
-cx231xx-cards.c, where it is used.
+Following up on my earlier status note: the organic
+disp_cc_mdss_dptx1_link_clk -16 failure has now hit repeatedly on this
+patched v7.4-rc5 kernel on Dell XPS 13 9345 (X1E80100) during external
+DisplayPort hotplug stress testing (12+ occurrences across two builds:
+7 times on 2026-12-24 during one hot-replug storm, and 5+ more times on
+a later build). Every instance logged:
 
-Someone who has a card= setting that did nothing so far will get that
-board now.
+  disp_cc_mdss_dptx1_link_clk status stuck at 'off'
+  Failed to enable clk 'ctrl_link': -16
+  Unable to start link clocks. ret=-16
+  Failed link training (rc=-16)
+  DP display prepare failed, rc=-16
 
-Tested on 6.12.122 with an AVerMedia H830 (07ca:0830) and a minimal board
-entry, because the H830 is not supported yet. With card=22 the driver
-said "AVerMedia H830" before and says "Terratec Grabby" now. Without the
-option and with card=99 it still finds the H830. Only build tested on the
-media tree.
+and survived post_disable cleanly with zero EL1 synchronous external
+abort and zero reset.
 
-I found and fixed this together with Claude while working on H830 support.
+Tested-by: Liviu Nicoara <lnicoara@thinkoid.org>
 
-Fixes: e0d3bafd0258 ("V4L/DVB (10954): Add cx231xx USB driver")
-Signed-off-by: Miltiadis Xynopoulos <miltos211@gmail.com>
----
-The minimal board entry:
-https://github.com/miltos211/avermedia-h830-linux/blob/9dc702b7f972/tests/kernel-bugs/h830-entry.patch
-
-It is part of my out-of-tree driver for the H830, with DVB-T and FM radio:
-https://github.com/miltos211/avermedia-h830-linux
-
-This is independent of my patch "media: cx231xx: send the register address
-with long I2C reads". They apply in any order.
-
- drivers/media/usb/cx231xx/cx231xx-cards.c | 6 ++++++
- drivers/media/usb/cx231xx/cx231xx-video.c | 3 ---
- 2 files changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/media/usb/cx231xx/cx231xx-cards.c b/drivers/media/usb/cx231xx/cx231xx-cards.c
-index e24c29996..3520ad901 100644
---- a/drivers/media/usb/cx231xx/cx231xx-cards.c
-+++ b/drivers/media/usb/cx231xx/cx231xx-cards.c
-@@ -24,6 +24,10 @@
- #include "tda18271.h"
- 
- 
-+static unsigned int card[] = {[0 ... (CX231XX_MAXBOARDS - 1)] = -1U };
-+module_param_array(card, int, NULL, 0444);
-+MODULE_PARM_DESC(card, "card type");
-+
- static int tuner = -1;
- module_param(tuner, int, 0444);
- MODULE_PARM_DESC(tuner, "tuner type");
-@@ -1739,6 +1743,8 @@ static int cx231xx_usb_probe(struct usb_interface *interface,
- 	snprintf(dev->name, 29, "cx231xx #%d", nr);
- 	dev->devno = nr;
- 	dev->model = id->driver_info;
-+	if (card[nr] < ARRAY_SIZE(cx231xx_boards))
-+		dev->model = card[nr];
- 	dev->video_mode.alt = -1;
- 	dev->dev = d;
- 
-diff --git a/drivers/media/usb/cx231xx/cx231xx-video.c b/drivers/media/usb/cx231xx/cx231xx-video.c
-index 83809528d..939eaef0d 100644
---- a/drivers/media/usb/cx231xx/cx231xx-video.c
-+++ b/drivers/media/usb/cx231xx/cx231xx-video.c
-@@ -58,17 +58,14 @@ MODULE_DESCRIPTION(DRIVER_DESC);
- MODULE_LICENSE("GPL");
- MODULE_VERSION(CX231XX_VERSION);
- 
--static unsigned int card[]     = {[0 ... (CX231XX_MAXBOARDS - 1)] = -1U };
- static unsigned int video_nr[] = {[0 ... (CX231XX_MAXBOARDS - 1)] = -1U };
- static unsigned int vbi_nr[]   = {[0 ... (CX231XX_MAXBOARDS - 1)] = -1U };
- static unsigned int radio_nr[] = {[0 ... (CX231XX_MAXBOARDS - 1)] = -1U };
- 
--module_param_array(card, int, NULL, 0444);
- module_param_array(video_nr, int, NULL, 0444);
- module_param_array(vbi_nr, int, NULL, 0444);
- module_param_array(radio_nr, int, NULL, 0444);
- 
--MODULE_PARM_DESC(card, "card type");
- MODULE_PARM_DESC(video_nr, "video device numbers");
- MODULE_PARM_DESC(vbi_nr, "vbi device numbers");
- MODULE_PARM_DESC(radio_nr, "radio device numbers");
-
-base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
--- 
-2.47.3
-
+Best,
+Liviu
