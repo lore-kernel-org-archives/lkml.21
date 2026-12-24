@@ -1,74 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.195.37.255
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798105462;
-	b=Fh+9vVV2nlZgAR2P+GosJzCktvZhsdR2iQmDS/ieq3PvMLk53PWqlbv69K7hmPGwbE7c
-	 7FCFEs/9bp5VxskR12krvbrGBUwxNCrZ7PAjmwp4hB0dsUCGzwS4+CXCUTGdQasF6BuvP
-	 qDlNu48UFWQ+9Z81tVhpxdmEti8Nuj2aeZOz+U8s5SGVS6YD7LWatmFJDz3Be/ffgtC33
-	 HkOnfvuyNjGB1P3lFT6Ht/MzcqZv/OvHBvP49pENkPJy59+1MXHm3EXg9iHMb+pETrI4g
-	 IXwgPaXDLUbyDX4/Jlj0eCKX6YndoTg1DAHYyMf17mACQJ6mpcFWceevDe2lNTsd0PA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798105462;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=/ocmT7apyQxVbZSQEmwsKQUp2dmkmOAhxcKkUi8U3GQ=;
-	b=WagdZkb81Cl+ThXcCeRJd1s5fA09E27jgzIPeKiIalpooWFTKyrq4l8KlSAMSyafbui+
-	 OItFzc2SfGpdeNYBMowv2ojyzhRj3yV63n+JMUPpsOMlo1NIdsO75EKFIyiErlLytLJyJ
-	 FklsS/uaNhiZoJpEzieW2HzpkNRSsAIu9Yhd9ybtb89Z/oufUyhASVHrDXRddm8mgNPlo
-	 ps9MwfN93sQWv/UmbX+s/MSgd2cF4ZU/PgMyvS4PlRkJ6gHWj2kDfHBob2jBnx+UmnsRR
-	 ZENDVaM7qABGSOUB3P9tuKTE2UTIIugyhsLjUSG2bAL8lfYU9XXBVaSVICL9phys/Gg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dreschner.net;
-	spf=pass smtp.mailfrom=dreschner.net;
-	dkim=pass header.d=dreschner.net header.i=@dreschner.net header.a=rsa-sha256 header.s=202602 header.b=PrnVAcIG;
-	arc=none smtp.remote-ip=159.195.37.255
-Received: from server-g12.dreschner.net (server-g12.dreschner.net [159.195.37.255])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.128.176
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1798105562;
+	b=16nAAUFLNYJFGwQgSW5f7TPi9V25smCvSBe3d4I6141zPExRyxpaL78+SDH9TUXASwBO
+	 mYRqpZw5WtMH45XJUNFhq/DdwKClwg/43MhOEorKbhghbBXjuGspMiXnOrCq73j8CsFX2
+	 z/79MMCpKmWv40ARdxzw+I9+tqdHHkdJf9BaUEt1bkNR/QTTwSf1Sd16vUn4WHGOIIJo0
+	 BRDBmVjkB7dsMZqIY0jPKKVHgOQJqHY75Y7ShDMHInEUN2DiYilYGahjxXK5YLbLVX8gJ
+	 GOoROhA3HYr0IOb3NVrIknJoRfYXiEqbTaG0pF/vdCQ4oJmi4pmG3zpleF1kP16voxA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798105562;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Zgaf+uhSnLKKGI6V37Q7B6soPTrki1DPbr5RTYGTAB8=;
+	b=cHfrmQQsPr3ikxTimYSGN+I7dlxGDsusAJnTlvnH1XLnH3LJL0P4S2F3j0VeRwBp3Nqa
+	 /u65bCro8Yjqhk3wyJFK4sF4sICbKQV4CnsP/lAs9vz2/2mFQXD55J5a0E+2EDrGs7UNN
+	 molQgflx97uL/G0JplhcvnBn6IlQCyNGCfLl3NOSjY4NTSVfkrGP80aFcfNymGlJ0zuQ5
+	 IvEzetKMdDR273F0ZlcTT8Zo4PToOBNcWgzRhqtPutnvPRfDFQFZDoYTTHY9mtCtEpXEB
+	 lFMTuAfPx7YkKkeA+33juYdMKS4mCQkPPYvOwTSX2DymKM/FrppxE022X3l9C+5ILgg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dBzbWbDq;
+	arc=fail smtp.remote-ip=209.85.128.176
+Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45E47606A327;
-	Thu, 24 Dec 2026 09:44:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45E47606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=dreschner.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dreschner.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB460606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 09:46:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB460606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=dreschner.net header.i=@dreschner.net header.a=rsa-sha256 header.s=202602 header.b=PrnVAcIG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=dreschner.net;
-	s=202602; t=1798105460;
-	bh=1quX2konvdc+RIQ7zd4VYM3uh9X/8iUsnTqfxaKMO10=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=PrnVAcIG14mDV5oJGbk7NwOmubhwx9Qq9XWFj8LkAdlz5fzmYupX0nifz6AVtIVkO
-	 KXy0gFdaScEC5sGiMs8foya56U9AYEemLg/iyZPgkl+AKPNBxINyV65xzTtuRSyIm2
-	 fP1doU3YU+lDy31tiExsWXeXCmdc/FrVrA+wWgQmblIc2AerHOap5CC7h97Ypzeiej
-	 0Sstfr2S5zFqFmymoy2iO4p9XEa2CNk/RHQ4j5W99rqxj0xoHKIOAiIH+Zz5bfT6kB
-	 om5nEqnxShD6vyPq9/b/Nq+C9BxdCled8GqatkAo4JudyGeOYM8G6Ld281BZRpG8I6
-	 uhLaUQtufZ0vsOHOTkESHGmn5cE293hFDZWNfa6cB8SCHbR552WchkPxFINYuu7E/S
-	 14B1rjB0cX0E0J+QKPhbvI1JEg56GuoMAYjAg8wr9A5ewGI6CeeWL12lNXM8Ey5ewN
-	 2Bp11Vf3Vt2dCkmfhcorB+3hD1R5UaXfz8LTc8+UuYeT0KyVMHwSdRA69fO/JLMyfo
-	 SO6UGZB3BrQaZQeBm7lTNSenDTVf88cZkoRPRNWb4HgJwE7KZH0yrueSGg5J38sGEG
-	 x2Bhoc6tung33Qp6AiudLhRe8EP4XHU/5DMDPzEdjWiBlWXgxjEAgnzgMRQSU47aaJ
-	 Podm+L5lRWqcPUKMH0+zw4dU=
-Received: from tuxedo.lan.heidelberg.dreschner.net (p5dc2d0f4.dip0.t-ipconnect.de [93.194.208.244])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by server-g12.dreschner.net (Postfix) with ESMTPSA id 3F87E5F912;
-	Thu, 24 Dec 2026 10:44:20 +0100 (CET)
-From: David Dreschner <kernel-2026@dreschner.net>
-To: dlemoal@kernel.org,
-	cassel@kernel.org
-Cc: James.Bottomley@HansenPartnership.com,
-	mkp@kernel.org,
-	linux-ide@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	David Dreschner <kernel-2026@dreschner.net>
-Subject: [PATCH v2 2/2] ata: libata-scsi: avoid stalls when switching between PMP links
-Date: Thu, 24 Dec 2026 10:44:06 +0100
-Message-ID: <20261224094406.3659364-3-kernel-2026@dreschner.net>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261224094406.3659364-1-kernel-2026@dreschner.net>
-References: <20261224094406.3659364-1-kernel-2026@dreschner.net>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dBzbWbDq
+Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b8f515db4bso23293917b3.3
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 01:46:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798105561; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Gzf5IorwfICBbHWHeoNVOhPj5IOFhXZai8fNCOuhvaG86rJDJfKqjgVnzcKO6d40Ni
+         h9U7Du6WAftBgdG4X/VhqRgRuoAl7UicnLVMOwAZKi18Sb23yU4+0zN9RkXNNkOj70WN
+         rwotTnQV53xYGpzOGXXL3bJ/kPIEPc8TtjUKNAvz3RRUPeJtAsegjbvvUPPHyN4Zlk6A
+         hLegP1dP+vmZTAAjADr779WE4UmGR4OWTiKPgmEJgKHnuxZyoKGFju0fAjdRKRO39eA6
+         aTkqLSLd+yc3//bcD5c1HlEej6txFjAIcEvg0UOsmqkNyYMXtkTpSG4L+1+MVPIq95IC
+         eCHQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Zgaf+uhSnLKKGI6V37Q7B6soPTrki1DPbr5RTYGTAB8=;
+        fh=5Om8nmnfZd7HHnR3XBsek/gkMA0Ozdd2bb5f6u/frrM=;
+        b=izOtEJBxTfxQm5ncP+Cho3YfILDK9zzb9Um5CfLwOdMM9uG5aNvs9QOE3pgwKyTYVj
+         NGmJ0GpU82Ykjh/awSegD8SQYJ7hObBzLcsgnB+AwYVzI4h5/VfT8tw4JbGBj25PS40G
+         RN4MPtWi4gNVv3jeAE4zXDarIrZ/r1JBbz+uMLjiWQqsfjjDsWCwud4C08voo7yb7BdN
+         x4C0FwoExGSkxytqFLaGZNqIPT4o528PAs6+KbpkSTV5Y+5thVKD/RJ4vxa8mmLgAihS
+         WzTbCpWN7n5FphJdBsyPpfz4IcS9jjy+lLrou6A2kCz0hsKYXYvOVBrqTmcBXKddqDx/
+         1Odg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798105561; x=1798710361; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Zgaf+uhSnLKKGI6V37Q7B6soPTrki1DPbr5RTYGTAB8=;
+        b=dBzbWbDqPZPQtnnG2tBsm/y1FBUcc73hsOzyi66rvY5VF/BpOCOuaLvZVrdcm07Mik
+         AuyvbIqeJeitdU+9Czn+Z6eJUFGFCetLm3IRMdDvjCU3tB2hCcskdsoezjvc6hDLRYX3
+         TEEln3Qq4f4Gjetf3/z5o84dYnHTHP9jNqDmsC8SdwG+OddQ+GUBNijA8QdNjt2a/sat
+         F7S9YqPgAPhv9yI+yDBZqIGFNPzOwd4XpcZDsphD80Jh6vn2x4FU6Voj/U1NA4FkBLLj
+         Ynb1ZOvckcr2YT6Z07s3gnYcVOM41xCbR1CucieBxFaYT3p4BYjWxe49SxC7KvMSrSGv
+         YwQQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798105561; x=1798710361;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Zgaf+uhSnLKKGI6V37Q7B6soPTrki1DPbr5RTYGTAB8=;
+        b=EK8EMHvwXj/6WFecOt8omTfI6lrlcFSNPIh1XIQD1mnnelJfTtb3nryx2YQIiDrvuC
+         ue+ARxPexkmxS/vAAQS3MH1BzZtTSCpSGTHppTcgaL9t1OIqKUACmhR2eboJRXZQCFyE
+         3e/g1bOmvtglR8rtDy2OfWiFSLmtM3HYT1RcqgJO24AgLkQ44N2Jmar0izbAN3HZCwXk
+         xPNl+vRdMm1LGC+I74JYc1HD8GilJHEq491+cGANG7l3Rhvj5dwp7Kz2ulHYlkdDsvTo
+         6lJYoyQE0TUM5AsEMUxx0QfCbz9MFNMZsllkYMpxeI4+wYbmG4lrWOXknA+nNZL83+iY
+         YwEw==
+X-Forwarded-Encrypted: i=1; AL+hErGwoxUVhz+7ukMCXzq9E1VLu3aqSNRBIe4muxNDNamA+TzUcFl93k1yMk+pP9seSZaUpMrPvMFSAf2lfQI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEPQxu/MXRWJjGiwRpJHZ6UmrGInniyja/uoIigVE1UvbBJY0vN
+	MFsA7tBi8dMBGw/ZEd3+K6rUMwjuUm07LFlv8SomBLyKIrTNJa3A9dBYF8XCb5f6ROq2p/o4CS0
+	KbJ9LDKLuMu/DOsl8lFu3XfStpU5TmFg=
+X-Gm-Gg: AZFdTZdHXjVrCMhRZBobo+wrqnCfac4cpYl/Lt96JdhtLdoP1gIMHGrR9qyNqrggRes
+	/vNQXdqdUOPIspjSKHAIy0rFS9G9KjuhRCkRYI7plc4xeV8NiYl+j7o+5gDVyKQZUk/7igoD+dq
+	/XuJ0c4gY+9P15ZdjrU+wE9Qush7HA65BfUDR+0w2iqc0NIrH0RkbGpOOCp+S10385vMQWQZxy1
+	k1NxMvr+QaxwX4C2kDzt3f06Bo6c1SBbNW1//FjtFpNMx/wpqpgk2Qy2XCO4WTLcrHwFSIPXqLW
+	IuySUmOb2lZjWbgnU4ExkaYGdz+h643xz5PjMV5y1rr/w8eOlYIZ3NJ/J6IIBvwo0h2slbokCG8
+	yGSf7yVqaR6bBGk1BzNlqYuU8BaNWq+BWF+zIkU9z0vCHEhsCW5xV3tTHPdSFcOmtDkRUd6JsEp
+	M/wMRD49taBHt+LNA=
+X-Received: by 2002:a05:690c:fd0:b0:8b4:c989:d936 with SMTP id
+ 00721157ae682-8b91936b817mr25643397b3.63.1798105560806; Thu, 24 Dec 2026
+ 01:46:00 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,131 +105,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261223191903.2113888-3-bestswngs@gmail.com> <179805383129.3287.10813347224467306489@kernel.org>
+In-Reply-To: <179805383129.3287.10813347224467306489@kernel.org>
+From: Weiming Shi <bestswngs@gmail.com>
+Date: Thu, 24 Dec 2026 17:45:25 +0800
+X-Gm-Features: Aa3M54qI2Tmu-mT6WUpismV6sMiYNQ7ob9nRtxXTc4elCnqtSmV3I9aRElR_cjk
+Message-ID: <CANgPUi1+WEn4HhM+52=zXCjOaE4u0hcXe=gWXW9vpajA4f6Ndg@mail.gmail.com>
+Subject: Re: [PATCH net v2] net: mpls: keep transport offsets valid across
+ label changes
+To: netdev-bot+sinfo@kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	co+b3e1928dd33a1bd6@bugs.sh, Xiang Mei <xmei5@asu.edu>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Behind a port multiplier with command-based switching, only one device can
-have active commands. libata refuses commands for the others with
-SCSI_MLQUEUE_HOST_BUSY. When the port becomes idle, often nothing reruns
-their queues, so they wait 4 to 8 ms for the blk-mq retry (HZ=250).
-host_blocked also stops the device that is using the port.
+On Thu, Dec 24, 2026 at 3:23=E2=80=AFAM <netdev-bot+sinfo@kernel.org> wrote=
+:
+>
+> Hi!
+>
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+>
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
+>
+>  - Whether the issue was actually triggered, or is only theoretical
+>    (e.g. found by LLM and not proven at runtime). If it was triggered
+>    please include the symptoms, like the stack trace or kernel messages.
+>
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
+>
+> *IMPORTANT*: If you do repost (for other reasons) - please include
+> the relevant info in the cover letter or commit messages.
+> --
+> The evaluation is done by an LLM so it may be wrong, if you think
+> that is the case please reply and explain.
 
-Rerun the queues of the other links when the port becomes idle, and return
-SCSI_MLQUEUE_DEVICE_BUSY to block only the refused device. Each change
-alone made some workloads slower.
 
-4 KiB random reads per second on two SATA SSDs behind an ASM1092R:
+Hi,
 
-                     before           after
-  both, QD1     7383 + 7364     7437 + 7440
-  both, QD8     8861 + 8836   20675 + 21126
+The issue was actually triggered and resulted in a crash, rather than
+being only theoretical. The crash log was included in the v1 patch:
 
-The downside: a device with one small command at a time now gets only one
-turn per batch of the other device. 4 KiB reads (QD1) on one device and
-256 KiB writes (QD16) on the other, in a VM with a simulated port
-multiplier:
+https://lore.kernel.org/netdev/20261011041436.1424222-2-bestswngs@gmail.com=
+/
 
-                      before       after
-  reads per second      1994          83
-  longest read         48 ms       20 ms
-  writes            144 MB/s    293 MB/s
+It was omitted from v2. If the maintainers or reviewers would like to
+reproduce the issue, I can also provide the reproduction script.
 
-Claude Code (claude-opus-5-5 and claude-opus-5-6) found the cause, wrote
-the patch and this changelog, and tested it in a VM.
-
-Signed-off-by: David Dreschner <kernel-2026@dreschner.net>
----
- drivers/ata/libata-scsi.c | 44 ++++++++++++++++++++++++++++++++++++---
- include/linux/libata.h    |  1 +
- 2 files changed, 42 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/ata/libata-scsi.c b/drivers/ata/libata-scsi.c
-index cd3d9731d..6322bb6c1 100644
---- a/drivers/ata/libata-scsi.c
-+++ b/drivers/ata/libata-scsi.c
-@@ -1831,6 +1831,40 @@ enum scsi_timeout_action ata_scsi_requeue_deferred_qc(struct ata_port *ap,
- 	return action;
- }
- 
-+static void ata_scsi_run_link_queue(struct ata_link *link)
-+{
-+	/* Cleared under ap->lock before the sdev is freed. */
-+	struct scsi_device *sdev = link->device[0].sdev;
-+
-+	if (sdev)
-+		scsi_device_run_queue(sdev);
-+}
-+
-+/*
-+ * If the port is idle and a command was refused with ATA_DEFER_PORT, run the
-+ * queues of all links other than @link, which just completed a command. Start
-+ * with the links after it: a fixed order could starve the last links.
-+ */
-+static void ata_scsi_run_deferred_links(struct ata_link *link)
-+{
-+	struct ata_port *ap = link->ap;
-+	struct ata_link *other;
-+
-+	if (!(ap->pflags & ATA_PFLAG_PORT_DEFERRED) || ap->nr_active_links)
-+		return;
-+
-+	ap->pflags &= ~ATA_PFLAG_PORT_DEFERRED;
-+
-+	ata_for_each_link(other, ap, EDGE) {
-+		if (other->pmp > link->pmp)
-+			ata_scsi_run_link_queue(other);
-+	}
-+	ata_for_each_link(other, ap, EDGE) {
-+		if (other->pmp < link->pmp)
-+			ata_scsi_run_link_queue(other);
-+	}
-+}
-+
- static void ata_scsi_schedule_deferred_qc(struct ata_link *link)
- {
- 	struct ata_queued_cmd *qc = link->deferred_qc;
-@@ -1838,6 +1872,8 @@ static void ata_scsi_schedule_deferred_qc(struct ata_link *link)
- 
- 	lockdep_assert_held(ap->lock);
- 
-+	ata_scsi_run_deferred_links(link);
-+
- 	/*
- 	 * If we have a deferred qc, then qc_defer() is defined and we can use
- 	 * this callback to determine if this qc is good to go, unless EH has
-@@ -1958,7 +1994,9 @@ static int ata_scsi_qc_issue(struct ata_port *ap, struct ata_queued_cmd *qc)
- 		ret = SCSI_MLQUEUE_DEVICE_BUSY;
- 		goto free_qc;
- 	case ATA_DEFER_PORT:
--		ret = SCSI_MLQUEUE_HOST_BUSY;
-+		/* Block only this device, not the one using the port. */
-+		ap->pflags |= ATA_PFLAG_PORT_DEFERRED;
-+		ret = SCSI_MLQUEUE_DEVICE_BUSY;
- 		goto free_qc;
- 	default:
- 		WARN_ON_ONCE(1);
-@@ -2014,8 +2052,8 @@ static int ata_scsi_qc_issue(struct ata_port *ap, struct ata_queued_cmd *qc)
-  *	spin_lock_irqsave(host lock)
-  *
-  *	RETURNS:
-- *	0 on success, SCSI_ML_QUEUE_DEVICE_BUSY or SCSI_MLQUEUE_HOST_BUSY if the
-- *	command needs to be deferred.
-+ *	0 on success, SCSI_MLQUEUE_DEVICE_BUSY if the command needs to be
-+ *	deferred.
-  */
- static int ata_scsi_translate(struct ata_device *dev, struct scsi_cmnd *cmd,
- 			      ata_xlat_func_t xlat_func, struct ata_port *ap)
-diff --git a/include/linux/libata.h b/include/linux/libata.h
-index f2fd0899c..78ff0aff3 100644
---- a/include/linux/libata.h
-+++ b/include/linux/libata.h
-@@ -276,6 +276,7 @@ enum {
- 	ATA_PFLAG_PIO32		= (1 << 20),  /* 32bit PIO */
- 	ATA_PFLAG_PIO32CHANGE	= (1 << 21),  /* 32bit PIO can be turned on/off */
- 	ATA_PFLAG_EXTERNAL	= (1 << 22),  /* eSATA/external port */
-+	ATA_PFLAG_PORT_DEFERRED	= (1 << 23),  /* cmd refused, port was busy */
- 
- 	/* struct ata_queued_cmd flags */
- 	ATA_QCFLAG_ACTIVE	= (1 << 0), /* cmd not yet ack'd to scsi lyer */
--- 
-2.56.1
-
+Thanks,
+Weiming
