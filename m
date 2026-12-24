@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798136905;
-	b=VtOuw5+zKuwFqm/Ga2+bv8p5DYrXSD+it/T/+DBTpYNpeZEHLzzfamU6xxsWSWpyFYv2
-	 d9cVTNvddfp8aDvfi3Bjb1GH3mrSCVDI0dNo3r1J9aMcNpJZ2cfiepnTaD/k7EEfPCZx5
-	 hvwZaNZcBuWp50U4YwMsjvdaLkGrjlkAWlkUaMrLuySkLNZ3zXfKyMi/qyGxP7k1FGn8A
-	 YC3Vi4pXCfyQXtADn2dSHPaWb44ODoyTR8qaKRrGSetkpBmXUfOPwRIgwr1Wg94HLhJIh
-	 BYiAYiaWZCpJ7UAn+jgVh3jQ7bhPuXWNdO7U4rGIZuoIGRCYHUwXQGchx1N5oeDPKFw==
+	b=npMPUpmzan+Gv4PTbrNlsSnjDFPPHPbblv0BtRWaWPJmgynntL2x9L5pLU4331jEivtb
+	 GiyHzByiK1aiL+WHHuoVYvM8xo1EnUh64Krlz565hEL5O9vfmFCm0TzkU5AeHT6ab8+cB
+	 Tq4uEb2mccLl8yzJONpiTi87HFW5AchEuv4n7PRmgTmy4huD0fFOo1Kwfv7MUzIGL0Gee
+	 QNDuJn767kx1aa8QT8X/lq8i6SRe7o7HQzEnecACnHTV0WAn0ivpHH6eWRTi5VDB8T3Jn
+	 gJfAFfwHGQsjPoVz2rucoXQhC43f71ZbyUlpRtaY/zyS7zkI1A8V3kyUJ2+yTRYhWMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798136905;
 	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=mGmj/MOUMg3lwBmjTRjNbFNs5fbW1U1E/u2kCHyvFEk=;
-	b=3M7vhCTB5Z40kOZUThmybFi20b/+aOMjR1XCtZ+DLMWHVYJbp7Uqy7R/9ARSRNcTJTTR
-	 S6ArL9UdSoVnFHIA6VEoB5LTG73mdyep9SPd1xA7gupBDeXuihezT8MoohbLWom98o6s+
-	 yj2gr8Qc/fj4xchaM8+B7gi3LhLzCdigFzyJ2EiK8YtkEQ5OpV1AoXnJ5rqIL1FSfZ+ZM
-	 HaayZTkCQ3X/YmPHnV/3oXyzpka/X014HjDgOOS+I7p7n1mFgTB0lT1e6wPGUbAkD+iAp
-	 hK4dKGFevKWxcqYovQsPN/SXvnwznOEyN1Au7yDZdwm9SwocO3mNy+I7mbPbmr+GSFQ==
+	bh=EfKTbCTUKhP2+0Vmic7bhGLYmcBi7LXw34/PbuLJtj8=;
+	b=GWnXQlaDXjdiuzpOR8SGHMA8o1PKIZzbrQMVfY3ZS3aBIiJyDRIj1DW1IMgfRIK1seVl
+	 k8nHyChSXwDJ8tJi/YjCvFNJ75ZozMRCepEI+5m36xbLVwCVA9AtXpaX6ynsiy5kPoAnV
+	 01zKqe0meyYvAJaOPEnZkrvlM6N8uZGqHlXVfRACvSV4Z6HvfnYin3eAQWCbmZbkiRUxA
+	 I3mzXjOlFnqg9DAb82+zm7UeJcASSnqSoPmg/ki4QyAkru6xwYfMFh2iMSw+B4L/7hZx1
+	 dmxlIb4uZirONMvFGGYGvwtXL+c9WqTlAgTcJwIBjG8y2M03lHXtSiC11ivfchr2Wgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=softbase.tech;
 	spf=pass smtp.mailfrom=softbase.tech;
-	dkim=pass header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=aqOH84JS;
-	arc=none smtp.remote-ip=79.135.106.112
-Received: from mail-106112.protonmail.ch (mail-106112.protonmail.ch [79.135.106.112])
+	dkim=pass header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=h7gX5qGx;
+	arc=none smtp.remote-ip=185.70.43.171
+Received: from mail-43171.protonmail.ch (mail-43171.protonmail.ch [185.70.43.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42435606A33B;
-	Thu, 24 Dec 2026 18:28:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42435606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E74B5606A338;
+	Thu, 24 Dec 2026 18:28:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E74B5606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=softbase.tech
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=softbase.tech
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=aqOH84JS
+	dkim=pass (2048-bit key, unprotected) header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=h7gX5qGx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=softbase.tech;
-	s=protonmail; t=1798136903; x=1798396103;
-	bh=mGmj/MOUMg3lwBmjTRjNbFNs5fbW1U1E/u2kCHyvFEk=;
+	s=protonmail; t=1798136901; x=1798396101;
+	bh=EfKTbCTUKhP2+0Vmic7bhGLYmcBi7LXw34/PbuLJtj8=;
 	h=From:Date:Subject:Message-Id:References:In-Reply-To:To:Cc:From:To:
 	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=aqOH84JSTcsHV0Wm19kblp7a47GYkvF1U7Z6qTYypP7wNnE+agfQcamLSN/IvmQdj
-	 ScAogonfdGHzPtjY1u6lbwFwpqnjQzLLQnXG7UBmvYYd1gtUWD9++ovP7wLUjdsYK+
-	 0OrSprIueZGXy0CadVg6zOtrBrV0iD5vUkC95jLaGnCm8jsKBbjN+f6UdS6q0Td8NF
-	 l7ZZ9cC8xBZ0LBvr7G9En14enhfqFlqacdlLFYauo1QKuJPjUsyXjqxr4k0Vi8bSu7
-	 37Gt+Wj0emgwk3T41sd34UNjl1Aeq4FOcjCy6sIG1KKy9bjKmA8WlQTa441YmO4nI4
-	 4mDrSEsNDNGqA==
-X-Pm-Submission-Id: 4jwHRm2Wnrz1DDL5
+	b=h7gX5qGxJ726kOOjLSXpHXa6XAfhBXzw2Rj176ZXoUA4mcONh8JYQHC7iaHbs3S7v
+	 PydZUmSG9cHeBClj7jTZa/PtgxppOp3zc4vCOOz+WDYrcSAqKZG+lVmlIS8gIdcvUN
+	 oGk8K/FTSxdC4sxDfZypToiB9biJCi8JPwpHGhxHgXsENuonHJ8DbOe+w6Liy4evcD
+	 3SG5/GWXdoOH9+yxt37LeWPRz2Y0ei7pJYl63zVos5eAgYFORQC4oNZX9TG4+9NAyg
+	 pue85QqtlrIC3AAElGd1mHFLv+2G9uGuadmwFJiXFpIfsfVnFwv9GK0vVZ11qLPYjI
+	 kGYarT/M+HtpQ==
+X-Pm-Submission-Id: 4jwHRl0YZ0z1DF7v
 From: "Beat M. Liechti" <beat@softbase.tech>
-Date: Thu, 24 Dec 2026 19:28:15 +0100
-Subject: [PATCH v5 2/4] drm/msm/dpu: clear stale mixer state when
- reassigning CRTC resources
+Date: Thu, 24 Dec 2026 19:28:14 +0100
+Subject: [PATCH v5 1/4] drm/msm/dpu: always reserve the DSPPs wired to the
+ mixers of a CRTC
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,7 +60,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-dpu-no-resource-swap-v3-v5-2-986dfb46f037@softbase.tech>
+Message-Id: <20261224-dpu-no-resource-swap-v3-v5-1-986dfb46f037@softbase.tech>
 References: <20261224-dpu-no-resource-swap-v3-v5-0-986dfb46f037@softbase.tech>
 In-Reply-To: <20261224-dpu-no-resource-swap-v3-v5-0-986dfb46f037@softbase.tech>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, 
@@ -78,42 +78,89 @@ Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
  stable@vger.kernel.org
 X-Mailer: b4 0.16.0
 
-dpu_crtc_assign_resources() fills cstate->mixers[] with the blocks
-reserved for the CRTC, but it never clears entries it does not fill.
-As the CRTC state is duplicated with kmemdup(), a modeset that moves a
-CRTC to mixers without DSPPs leaves mixers[i].hw_dspp pointing to the
-released DSPPs, and a modeset that reduces the number of mixers leaves
-stale entries behind num_mixers. Before the previous patch, dropping
-both CTM and GAMMA_LUT in a modeset was enough to release the DSPPs.
+Every DSPP is hardwired to the output of one layer mixer. The DSPPs are
+only reserved when CTM or GAMMA_LUT is set, and
+_dpu_crtc_setup_cp_blocks() only programs reserved DSPPs. Nothing turns
+off PCC and GC when a DSPP is released, so a CRTC without CTM and
+GAMMA_LUT that gets a mixer whose DSPP was used before keeps applying
+the old color correction, until the MDSS loses power or the DSPP is
+programmed again.
 
-_dpu_crtc_setup_cp_blocks() then keeps programming and flushing these
-DSPPs on later modesets and color management changes, although they
-may be reserved by another CRTC by then.
+This happens when a CRTC is disabled with color correction enabled and
+its mixers are then used without it, while another CRTC keeps the MDSS
+powered. If a CRTC drops CTM and GAMMA_LUT in a modeset, this is hidden
+by mixers[].hw_dspp still pointing to the released DSPP, which the next
+patch fixes.
 
-The code this was moved from cleared the array first and set hw_dspp
-to NULL for mixers without a DSPP. Restore that by clearing the mixers
-before filling them with the newly reserved blocks.
+Reserve the DSPP together with its mixer whenever the mixer has one, so
+that every modeset programs it and disables PCC and GC if they are not
+used. Mixers without a DSPP are still rejected if CTM or GAMMA_LUT is
+set.
 
-Fixes: 17666e764f38 ("drm/msm/dpu: fill CRTC resources in dpu_crtc.c")
+This also stops _dpu_rm_reserve_lms() from clearing the reservation of
+DSPP_0, which may belong to another CRTC, when no DSPPs are requested.
+
+Fixes: e47616df008b ("drm/msm/dpu: add support for color processing blocks in dpu driver")
 Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/r/179812256487.2039800.15463528572196046351@oss.qualcomm.com
 Assisted-by: LLM
+Co-developed-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
+Signed-off-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
 Signed-off-by: Beat M. Liechti <beat@softbase.tech>
 ---
- drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpu/drm/msm/disp/dpu1/dpu_rm.c | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-index 42d0a529b..0860f7bd8 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-@@ -1461,6 +1461,7 @@ static int dpu_crtc_assign_resources(struct drm_crtc *crtc,
- 		return ret;
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_rm.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_rm.c
+index 7e77d88f8..d905af876 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_rm.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_rm.c
+@@ -301,7 +301,7 @@ static int _dpu_rm_reserve_cwb_mux_and_pingpongs(struct dpu_rm *rm,
+  * @pp_idx: output parameter, index of pingpong block attached to the layer
+  *      mixer in rm->pingpong_blks[].
+  * @dspp_idx: output parameter, index of dspp block attached to the layer
+- *      mixer in rm->dspp_blks[].
++ *      mixer in rm->dspp_blks[], or -1 if the mixer has none.
+  * @topology:  selected topology for the display
+  * Return: true if lm matches all requirements, false otherwise
+  */
+@@ -332,13 +332,11 @@ static bool _dpu_rm_check_lm_and_get_connected_blks(struct dpu_rm *rm,
+ 	}
+ 	*pp_idx = idx;
  
- 	cstate = to_dpu_crtc_state(crtc_state);
-+	memset(cstate->mixers, 0, sizeof(cstate->mixers));
+-	if (!topology->num_dspp)
+-		return true;
+-
++	/* The DSPP is wired to the mixer, so it always goes along with it */
+ 	idx = lm_cfg->dspp - DSPP_0;
+ 	if (idx < 0 || idx >= ARRAY_SIZE(rm->dspp_blks) || !rm->dspp_blks[idx]) {
+-		DPU_ERROR("LM_%d, invalid DSPP_%d\n", lm_idx, idx);
+-		return false;
++		*dspp_idx = -1;
++		return !topology->num_dspp;
+ 	}
  
- 	num_ctl = dpu_rm_get_assigned_resources(&dpu_kms->rm, global_state,
- 						crtc_state->crtc,
+ 	if (reserved_by_other(global_state->dspp_to_crtc_id, idx, crtc_id)) {
+@@ -358,7 +356,7 @@ static int _dpu_rm_reserve_lms(struct dpu_rm *rm,
+ {
+ 	int lm_idx[MAX_BLOCKS];
+ 	int pp_idx[MAX_BLOCKS];
+-	int dspp_idx[MAX_BLOCKS] = {0};
++	int dspp_idx[MAX_BLOCKS];
+ 	int i, lm_count = 0;
+ 
+ 	if (!topology->num_lm) {
+@@ -418,8 +416,8 @@ static int _dpu_rm_reserve_lms(struct dpu_rm *rm,
+ 	for (i = 0; i < lm_count; i++) {
+ 		global_state->mixer_to_crtc_id[lm_idx[i]] = crtc_id;
+ 		global_state->pingpong_to_crtc_id[pp_idx[i]] = crtc_id;
+-		global_state->dspp_to_crtc_id[dspp_idx[i]] =
+-			topology->num_dspp ? crtc_id : 0;
++		if (dspp_idx[i] >= 0)
++			global_state->dspp_to_crtc_id[dspp_idx[i]] = crtc_id;
+ 
+ 		trace_dpu_rm_reserve_lms(lm_idx[i] + LM_0, crtc_id,
+ 					 pp_idx[i] + PINGPONG_0);
 
 -- 
 2.53.0
