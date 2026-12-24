@@ -1,98 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798114437;
-	b=vhkJHEe++5hPeoSw3oU71gWsGqavrJ3HeqoTljp0mxf5Aadsv+z5q3ow8ozprrutNIbn
-	 ZU/FyBhyfocuIVzv/Je4GLrw70nZQVUUUsl6E6geT3FrzruF/WpeZNSJOHRJ8kz52h/9T
-	 MaipEALY0u+4UB2RP8yQnArWUUUs3pjAlEhZE6YfudG8uhMWg7S9Bxj3Tj8DZW3g30ITM
-	 z6nOoEr74BaBEuQln8r3zr95BMgxNS0Aa1lkhp3UO85xZp/fdPjYNh9jDfaI3laef1jM7
-	 T1fX5r7faaeaXJqjL+KyeHUqeGDwe9UA+91x0uG5wFHvP7g7FmozjZg3e93Lv8BTabg==
+	t=1798114459;
+	b=Q0QJ0rySS9anIj/XA0ovToBBYW47bmb4xJftNTWWRavBH/49iVRRS3JVSo1Loa1Rtl+Z
+	 IQ10K8BT0bh1eV2Eyc78fYv9rV12IpyVONsTUGe/clf6UkE9uP6zLrxnDDBcWfav8GBo6
+	 UO7ShaLXPAnsyh6X5ZFrTKTcPE+cxX7B4IJyWg6TZRhwuJIo5qW0UH7jfFRxTj3ANpRqo
+	 o+1TnNdRhLSgDm/hjna8A4xwq9QNw3BaX7Go3YRwbP90S3Mr3PbxRDriOLM03KiqfxnIr
+	 1ZARknRw7XAVoWTTtWmmRUWVbnTOmZ7KFdWi+8V/vp7VwDHIqIpY19X4aDUFUW+abEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798114437;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=85AAxqRtGcbpI3hay5TWrqOTfrRKODOiuurU6xMi5z8=;
-	b=e/mLgLQFN8Cn7h5daellEO/QE1cf7Rbv4rmvaNnQxIPB7caAp220C3aQmII58koAnj8a
-	 pn8zA1M7UUyI6QT/lmJDpDTaGA1Q8EMg9tyt6vo3VSpljXO7y7Uk1uPSe2/BU24sBqSuQ
-	 IU9qhfHzJuyhDwJabL6t2QWVfAlSi1sA2HvFVRVKoHVSWoJiQc0uySDL5yfgydL8dlzQW
-	 VGVoBlNjrqXf3ebYVU1XABWSSEsu8n2MvRZn9XKON1TTHzQIie54wS9MX+AZA8r1w2LgQ
-	 15RpVKbTq0mBJGyAUq5fXK2TFrTtAt0i8XPY5oPnj0jSVlzopJcLXDbIoKfTmkiq7zw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798114459;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
+	 Date:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=22NM/oIJoL867yqcjYlykCdfTQ5nSeqr5D5hYiEJdJE=;
+	b=Xmqt7jqfz4afcwMBkboKiYrHp3cFDb5UJhLMl70pKu4cNDIzBqx1+sqsJfxeAfc5sekW
+	 rZfsEC8JFV1Pc1j9WICM22fOpglNLspjsF5BqnVnEGp5AeIzaNbBPl8TTFIVrFmDGhSpa
+	 gMJrns5SZpkfrrovDiT+jG3ZkSvDxNqvVq+/iWL177eA+ndOVzEwnbCuDbSKSlg+ot/17
+	 sPpVqcXsKOHKanxHgAMDfrG3Q4XRoYpudiqfsQaeJav2iLMvivEZZOoF5C3e/5bV7fLa9
+	 WnzdjFX0hc5VmtYGVWFBfpCcKWQYFjGdk4F5AXssVE3sDJyhtGUeso9jWl8pliEs8tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IliSngwD;
-	arc=none smtp.remote-ip=209.85.215.180
-Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ACA1606A339
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 12:13:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3ACA1606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b="Y1la/C5B";
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B70D8606A31A;
+	Thu, 24 Dec 2026 12:14:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B70D8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IliSngwD
-Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce1a8387e58so2471328a12.0
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 04:13:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798114436; x=1798719236; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=85AAxqRtGcbpI3hay5TWrqOTfrRKODOiuurU6xMi5z8=;
-        b=IliSngwDyo1qkh53hr5MrLRNrch+ANdln293jEST54jWGcWvYxb2xhnAQ0iVxzTSGV
-         zTQUG/AhUM1OXjn2Hnp5ehkSg/7GnIZsW5fD6ehG4AbMSkyLoDTukjnnU9ZZu7qw+6HQ
-         g2Dfq7YIAy5cSZGQaOq5oWIIpCqDzU5eJ6DeS/eV14J5oiJNTnO6ZB+CNuWa6NbNef6v
-         Al0ZBURMToS2DY6+QTOW1hPRhMN8rc5P8JoVo6GU0zPwxp5+YbwJYWf9p6b/aa9Me+NF
-         MrfjoVIkT1FW4eqsu4F5s8LGe2qCVYNwl52FKLIUEknxR7AzcUE2379uSAJRA6Diusll
-         +3tA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798114436; x=1798719236;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=85AAxqRtGcbpI3hay5TWrqOTfrRKODOiuurU6xMi5z8=;
-        b=2RqOONnRuH1nYWH/dtJ7+JaOoEJpRJ+a+O970T5dsTz3M1rMvwSWlyuv+hEck9E2ym
-         8J48wHzAwfdATyp36KSNZ8PNOViMWCj0EyqYt73fxlpcgA17fh2etV6sZRU9h+LaZN30
-         PvaTKj2F+9+v/VownhC52aCoyyHMOEFAOfdx8if22y1dTAHDBgp8giHqiNJRg4vDbZdp
-         0BCNyNMMGn8ic+RRM0HvzsVYcqfXJb74XDyXOTsFmYidPB7/HtjgUT05lKHG/gOEZJJF
-         lgGsT39vKDvK9ZNBgc5TFHyeli6wmoMHhwhMcpkFCuBjWdAEye3qlMDgze4F0I0n9m2l
-         ou5Q==
-X-Forwarded-Encrypted: i=1; AL+hErELX5QbJVnByKjUGwvJHlDAbqAphxgX85wSMK3kBdh+HM0ckIzLs2sjaNj143VjXGp5+GfDCc73eEDolxw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFB4Kzm1Rifjor61dRPMIdIFGDKJKuBaLVerdSQJD9YKX4Dw+XV
-	NbY4aWqY55Pohgm5zbjGSPZzCb1z9xTD/Zjjp0WmtYP6ViGV3QCPuqDp
-X-Gm-Gg: AZFdTZfOx28rKjwtINzhyqe6ejuyJ6JcmB2rGRJjBneTzjW3ntaxRQlMTf10EeAql6e
-	F+A5bzL9xag7rqWQzQOZX4WQTM7PYkM9MW4LRNfkWLwwWToAM9PW4K+UdKlBpy8Owsez1/2WCdj
-	god/fDbvoEHKZ55GT1OfIhekLzJ7paeTY6z+RobT/jZydlWJgnPGerw83r6kWaefkMuhVzCGWrp
-	4EECS3iUwW+IFCoYaLbtxLL42PBs4uPDHjx+ztgRfde5rjrTy04xW0UBBHGlGE9OXYovYaTwOyy
-	6ul7vGNMGzQqbcFApZ7ztu5gj4QyKJHvwWJLXVWkUpQVLwy2oTBAS42Jj7CUkXeEB1VRCQB8Iu+
-	AAPi7Vz01kPPz2Q/zPNvfZ/K2D9tkBzFwjrdkxVtaTStp5vUjjBpYeLbTvdjqqdXPevkESbQjii
-	Njzj0RZ6QiAAHF5dP2YQiC8OLoMKXGCe0KgJK1elq2p/O2rFPz7EdOlnlLdojpt3lZsenM7PU3Q
-	3KsBqwpcf5iwK8E+AG4e17bWH1aQ0RySEaFpQTn0K67FJSs5pJqERk5JUnL0/onTVU3ZocdAl0p
-	cGYMJ/NhLoED2JTPPM5fA6jntLWUkFH88cqoqWwFCbf5XkFO7yIisGeHWZNJM/MqTLpVFkRtOIh
-	W7AKvwYlg6uFS
-X-Received: by 2002:a17:90b:48ce:b0:3bb:c239:70fb with SMTP id 98e67ed59e1d1-3bbc23972b7mr7622069a91.11.1798114436577;
-        Thu, 24 Dec 2026 04:13:56 -0800 (PST)
-Received: from archlinux ([2402:e280:3d52:6ed:433e:591b:123:597e])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbe7c50692sm8869559a91.7.2026.12.24.04.13.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 04:13:56 -0800 (PST)
-From: Danish Khateeb <danishkhateeb03@gmail.com>
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Willy Tarreau <w@1wt.eu>,
-	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] tools/nolibc: fix strtol() endptr when there are no digits
-Date: Thu, 24 Dec 2026 17:43:51 +0530
-Message-ID: <20261224121351.2748-1-danishkhateeb03@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261224110815.3d13a9fa@pumpkin>
-References: <20261224072826.255416-1-danishkhateeb03@gmail.com> <20261224110815.3d13a9fa@pumpkin>
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=Y1la/C5B
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id B49C8C9313; Thu, 24 Dec 2026 21:14:17 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
+	s=bambi; t=1798114457;
+	bh=DsBQi6N1E2iMPuX4sfALW+ssP1jigF6E4gosKFon2X0=;
+	h=From:To:Cc:Subject:Date:From;
+	b=Y1la/C5BxJD13fx/tOEquMAl2Vm08tS/oH7tDIx0Vo93oOPlQOSSCFlJFjeo/zRtq
+	 3YkCd6t3FWgFBZ15dnZV9+9Grlx3zXwFQ+2ktIdPVRM9c2KCbc+GwZOKJwfy/3mXHE
+	 AHMfViIvE0PwiEPICNel57gocfcyz4LezzQlEzoPZn+wsaGgZgGAcIJCfNrhY7GA10
+	 QoJ/kS/R8E7ayJUYAnTMaYfOvLfO9gK2uRkU6c4CNRYPX0+eJmFinij+91SouVpYGv
+	 VT3sWNIXxksW+InqZup5tPTFUW/UKzK9tF0jdj40gU81H96VdiXoGEskmQTg6whqVz
+	 bOqs7LxwQ6f+A==
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>
+Cc: Li Nan <magiclinan@didiglobal.com>, Ni Xiao <nixiao@fygo.io>,
+	Alex Lyakas <alex.lyakas@zadara.com>,
+	linux-raid@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: [PATCH] md: don't take a member as in sync when its own superblock says spare
+Message-ID: <20261224-md-spare-in-sync-1@snowrabbit.org>
+Date: Thu, 24 Dec 2026 21:14:16 +0900
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,17 +59,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-On Thu, 24 Dec 2026 11:08:15 +0000, David Laight wrote:
-> Not this patch, but do all these strncmp() get inlined and reduced to
-> simple comparisons?
-> Otherwise the code might be better something like:
-> 	if (nptr[0] == '0') {
+When a spare or a re-added device is given a slot, md_update_sb() writes
+the new superblock to all members at once. If power is lost when the
+other members have it and the new device does not, the device is behind
+and its own superblock still says spare.
 
-With gcc -Os, which nolibc-test uses, they don't get inlined and three
-strncmp() calls stay. gcc -O2 and clang do inline them. So your version
-would be a bit smaller.
+On the next assembly super_1_validate() takes the role from the freshest
+superblock, but looks for MD_FEATURE_RECOVERY_OFFSET in the superblock of
+the device itself. It is not there yet, so the device is set In_sync
+although nothing was ever recovered to it. Reads then return whatever was
+on it, and a resync after that makes the good parity match it.
 
-Danish
+Before the freshest superblock was consulted, the device kept its own
+role and was recovered from the start. Do that again when its own
+superblock has no slot. Slots that a reshape adds hold no data when the
+reshape starts, so they are left alone.
+
+Fixes: dc1cc22ed58f ("md: Whenassemble the array, consult the superblock of the freshest device")
+Cc: stable@vger.kernel.org
+Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+---
+I took copies of the members around the superblock update, put the old
+copy of the new device beside the new copies of the others, and
+assembled them. RAID1, 5, 6 and 10 all came up complete without a
+recovery, after --add and after --re-add. On RAID1 every block of the
+new device was wrong after --add. This was on v7.4-rc7, md-7.5,
+next-20261221 and the current 6.18, 6.12, 6.6 and 6.1 stable kernels.
+
+I assembled with --run. On md-7.5, 6.18, 6.12 and 6.1 I also tried
+--assemble --scan, and "mdadm -I" on each device followed by
+"mdadm --run"; with a clean array both give the same. A plain --assemble
+with the devices listed is declined by mdadm.
+
+With the patch the device is recovered from the start and no block
+differs. I ran that on md-7.5, 6.18.71, 6.12.123 and 6.1.196, where 6.1
+needs the hunk adjusted.
+
+I also did it without copies. A guest runs --add or --re-add and qemu is
+killed at a random time, with the writes to the new device delayed by
+300 ms. On md-7.5 without the patch, 410 of 1560 kills left this state,
+and all 410 came up complete with wrong data. With the patch it was 405
+of 1560, and all were recovered. Without the delay, 4 of 6400 kills left
+it, again all with wrong data, and with the patch 4 of 6400, all
+recovered.
+
+The AlmaLinux 10.3 kernel, 6.12.0-264.29.1.el10_3, does the same with its
+own mdadm 4.4. With the delay, 81 of 267 kills left this state. In 80 of
+them the new device was taken as in sync without a recovery; the other
+was a dirty RAID5 that did not start. When the guest booted normally,
+systemd assembled the array that way by itself. The same source with the
+patch, built with a smaller config, had 72 of 256, and none was taken as
+in sync. Without the delay I did not hit it in 658 kills of the
+unpatched kernel.
+
+These were all virtual machines. I have not cut the power of a real one.
+
+Growing a RAID1 from two to three devices has the same problem, and the
+patch fixes it too.
+
+One thing changes: if a RAID5 or RAID6 was dirty when it stopped at this
+point, --run no longer starts it, and it needs --force. Before, --run
+started it, and the resync made the parity match the wrong data. It is
+already refused in the same way when the new superblock did reach the
+device.
+
+I can send the test script to the maintainers off-list.
+
+ drivers/md/md.c | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/drivers/md/md.c b/drivers/md/md.c
+index 05d0890..5bc9b11 100644
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -2222,6 +2222,21 @@ static int super_1_validate(struct mddev *mddev, struct md_rdev *freshest, struc
+ 		role = le16_to_cpu(freshest_sb->dev_roles[rdev->desc_nr]);
+ 		pr_debug("md: %s: rdev[%pg]: role=%d(0x%x) according to freshest %pg\n",
+ 			 mdname(mddev), rdev->bdev, role, role, freshest->bdev);
++
++		/*
++		 * The other way around, the freshest superblock can give a slot
++		 * to a device whose own superblock has none yet, because the
++		 * update that gave it the slot did not reach it. Then nothing on
++		 * this device says that it was never recovered, and we must not
++		 * set In_sync. Leave it as a spare, so that it is recovered from
++		 * the start. Slots that a reshape adds are fine, they hold no
++		 * data when the reshape starts.
++		 */
++		if (role < MD_DISK_ROLE_MAX &&
++		    le16_to_cpu(sb->dev_roles[rdev->desc_nr]) >= MD_DISK_ROLE_MAX &&
++		    (mddev->reshape_position == MaxSector ||
++		     role < mddev->raid_disks - mddev->delta_disks))
++			role = MD_DISK_ROLE_SPARE;
+ 	} else {
+ 		role = le16_to_cpu(sb->dev_roles[rdev->desc_nr]);
+ 	}
+-- 
+2.54.0 (Apple Git-157)
+
