@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798082334;
-	b=Yf8UQVeLpMQCfAB9276ahokImJVmb40vMr9Fm6Dn6LODxA5yRqwMNdfuYbG4sKhFY8Kh
-	 CdLUFtwU0hlmjDCZHqAqknwwbVKS+3VtYQqti/5ZMYAKUVvdRahLYOnoMCuAWYbJb+zt4
-	 cRvCoMbRMTNLKoA5FQEvUaXJgYc6WxRLyaYsHPNnP4BjcvQUKc6dcS8K4GLkKcYIuEcqs
-	 B/mB0uqOeyxlDImbRHf2g6KqKt4uhs54gG3zy5aeNaBRKWwYLMK4tVPc3rt9+/dGbhbf6
-	 kr+1Uz/q4BiIce/slOGU4I4XPh3V4wPx0dxKXkA0hEtsSgc53+Pi+yZe5KRFb6SU4FA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798082334;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=cXiFQoc5ULYDYBtWBo9mqCxrYcFFpjx7T8wGB3dL4JI=;
-	b=x5NnSKpnZr08zDyUhKSNomlTZGfbCmxWWYw88skhB/5SqDec8CzG1E6wWOawAMHE5lc5
-	 9IVuZkopHLtjR09Im9H2Vdu5YVmhzPUbnnPh3YyjALzWyq+2W8tuv/p8dCLz/CoR07K77
-	 pV9Sxy+cZeHOl6Ry5l0BF7h09x3rWBiEbLccMt2pl8Uv8IkRpu8JTZh/fi0aldrbil91A
-	 OqAJI6Xs0qvdVNhWI1II2drBY5qUbkyWTfQkqyfR5FbdUUtTFFagkQnkqrhKlfU4O5f3G
-	 lhGHWas1oRMDz1dMPAQ/7IHJk8tW2FsmxQHLBYbtJYqkNA56kKUGeCBK3pWwYOkyGYw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DCWkHZ9J;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798082502;
+	b=yFGEiPP5V8iXYVqeFdRQPtR1YaA46k+HGgIHg1YBFqIy6S9RNHz4h0JMgyp8hfjkPsW3
+	 oQno/YK2fRByJkVry8GerLsEks216Vtx6u1B3G7SkqQf2Vb1o6CE+rKMZbMv8CW7Jamn/
+	 xD3fORwfsaUm/IBQNxU1qllWANnOsYn1ibtUEKjQMxUNsgHpywH+t9PzrzVrMdxQnsger
+	 je/T+ztLPEyMpLOpijxUQMqGUtG8zTdLU73u9kznNeQf4oco+jKjrPFzrkujT1IaJp0Kk
+	 6nYDR2Oo1340rsZlrbC08daKw9naJzf/Wyto81QOMf7mhvjoBUeC6rAvzkl7xRaURLw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798082502;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=yvgkPvweoyHeUBT0e+T6D91N1Y0YdTjLPzIwCqLTZdU=;
+	b=BWVByC44SyFkQ1CBW82gkrQqZlHu/42+RuZ4+hxV8bUAF3PF0ndG9C7Xj/ZA7B6Ck13l
+	 sgxc8qsFSVYqicFtYtkTLzAwoA0bXV8lcmBjAf+E2tBPvGGQY3OwDDxHqz7u+5ny1VkHy
+	 JyrVCV97BHwx3Ef+BIWp/muR1rBj8/Zw+vo4xyCkZzxnu24zqgNOt2tACMKNt9gslcz/S
+	 RKNHpHE36qv4kakhGIy29Dyk5plI9nfK0DCK97hcVFcHBrkMYFeWNMF2aANCZ7lr5/bZJ
+	 QWsPSwdcU4j/PcvTBMmsCBLPaBpi8yuRm9T3KrbKwcznbApvlgsEuLrJe7amte8ps5g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ub5woFvA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A30DB606A31F;
-	Thu, 24 Dec 2026 03:18:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A30DB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9181D606A31A;
+	Thu, 24 Dec 2026 03:21:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DCWkHZ9J
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798082334; x=1829618334;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=uGCi2QqTOGmP1tDLXKQMBtvdSvuHQ/wGEXv7MoGTy10=;
-  b=DCWkHZ9JQgOBhS3hni7fQQpxhbCszOZnGAjCChyCI26EeAJ2TJeJvOIc
-   Ihlfm0Kiqid9KwPF5syrll9Tk+vha0+UusZVoodFsCDdfeKVmkDpuFi7Q
-   IKu38VijrFRALpNBfqOnQpM0/cW7AaasRcizBRSHQHdcLkHuV/IXDNBJf
-   on0BF4IasWe23ZSOTFE3D6gD/x1HDSWR/zu8QINtb5wDztFpFfbUYXrjV
-   TACc9jRHER5RFyY74+zLzaUjEsZl1WnC3qJvcyaQqIz076D7CqPwBZKkW
-   sC1lOEtK64RwtgKzZ4D+8/tMpfEIf1AhQvjaoon3V3HQbWZBNY89pTDQu
-   g==;
-X-CSE-ConnectionGUID: UyunxbbhSg2CLOIM9tCteQ==
-X-CSE-MsgGUID: ua/agxwjQEuXR9g/gtlbJA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="1097916"
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="1097916"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 19:18:53 -0800
-X-CSE-ConnectionGUID: DbuMLYvxTtiAdOouZPCp2g==
-X-CSE-MsgGUID: YfNYdB4FS5GuKVBYW43eRg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="19588211"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa007.jf.intel.com with ESMTP; 23 Dec 2026 19:18:52 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xgZLt-000000001f1-0H4N;
-	Thu, 24 Dec 2026 03:18:49 +0000
-Date: Thu, 24 Dec 2026 04:18:43 +0100
-From: kernel test robot <lkp@intel.com>
-To: Ruofan Zhu <zhuzhuzhuzai@gmail.com>, Carlos Maiolino <cem@kernel.org>,
-	linux-xfs@vger.kernel.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] xfs: dispatch zoned write completions from the ioend
-Message-ID: <20261224041201.Sgwnh38K-lkp@intel.com>
-References: <20261223170207.76274-1-zhuruofan.zrf@alibaba-inc.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ub5woFvA
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798082502;
+	b=f0fSz/yOuJk/pnAqd6/F8ZUaBDzvJEoOMm9GmRDHvrh9Q8aEq17OQ4NN62cW4IT8ZdzM
+	 5whePN7Vb2+zKOIaAWW2hr8qwqIMwbfQ8oyrZxjlLplhI0xvKH0jNJ9vXbGRIZESOIhTR
+	 +z26VDXF46pXkq3bHNXALMYSv3kVHVtX7UxIJxQpZ/xL4PtnIVtc+R5JcngU4xmI9nbrI
+	 O4YV3Ekw9C+8ZJn93N4/Uc4rPzu/WBa8vMzwEzMspid3Em4H4ZLB2dHQT+jmoV25B8+F4
+	 miEHjuuhMSvr0yIbvrSYBETXkkF7eQsdxH2mS21+ipwtr2ZG1pjTL6DPLKZebTf6wiQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798082502;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=yvgkPvweoyHeUBT0e+T6D91N1Y0YdTjLPzIwCqLTZdU=;
+	b=T4sLW3ihAG7V8qbbfDyRV0oLWFOd7JB+4UO4SubJVMO3bEzkqsUQM8UGSaScf+JcQJ3Y
+	 X46V+ky7SWkjpx6pkwc7bule2LV53t+CQMHGXKe5K5WBlS6HcwAy6V/Ovh3CSMGatMTJX
+	 FLj+ntFjQqVd6t3gsvpfZOSeATI9RzjwxttWinn7vhN6zQzxe+wy59Crs7zGmoC76czre
+	 yR2FQfIS38KWDFE0VfTzw4MIIF0DtSa7CDzGzqeFpj0ofJoUUAzXBVWG9DjFicnOMTatq
+	 SkCszIARSGcH1KvMMyd7skR3m42ah+ftaRPUdhvjdtNt7PKgkcCLZrnCzxIpBllJI6g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 71F2D1F000D9;
+	Thu, 24 Dec 2026 03:21:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798082502;
+	bh=yvgkPvweoyHeUBT0e+T6D91N1Y0YdTjLPzIwCqLTZdU=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Ub5woFvADe1wfp6Ls8MZUoETcUP5M4mwJxwCeTeoMFI0LTfJ8u+HsPJsnUQLw756o
+	 J76m8bB99lWHILcoo/OXSgWd/ne9BCqryowdz0FgJJntnm3OTF4Oqmp0b569UdlXQg
+	 fNU38OE6d+Ii4fvpK40ViagSHaEPrjTcjZ6c9hI6KXYtyVeirJW/PUlQkkoZdSPUwd
+	 Q43TEhOjeRPGzUAy15gwS4heeSB5nT35geo8JdAl+jfnpl289Mkn7o58f/4HUqhnCH
+	 mhFG6SZ6WENN3/06ggYVxbBxEo62Ij+aftS+kESTMr+iIrrPh0t3SySNBRLPWEdUbz
+	 qVCO3ogAwLnKA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C841E572DB;
+	Thu, 24 Dec 2026 03:21:40 +0000 (UTC)
+From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
+Date: Thu, 24 Dec 2026 03:21:37 +0000
+Subject: [PATCH v2] drm/msm/mdp5: Assign new pipes to planes restored on
+ resume
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,45 +83,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261223170207.76274-1-zhuruofan.zrf@alibaba-inc.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261224-b4-drm-msm-mdp5-resume-pipes-v2-1-90b1f682e7ca@enser.io>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32PQQ6CMBBFr2K6drQtFoIr72FY0HaQmlBIBwiGc
+ HdbDFsXs3iTnzd/VkYYHBK7n1YWcHbkeh9Bnk/MtLV/ITgbmUkucyGlAH0DGzroKI4dFASkqUM
+ Y3IAEJdZK5UrajHMWFUPAxi27/ln9mCb9RjMmZ0romhB0qL1p0yrh1eMywnEwhVpHYx8+e8lZJ
+ NnRR/7vMwsQYJqyKHiGQhT6gT4+fHE9q7Zt+wLhYTbY/gAAAA==
+X-Change-ID: 20261221-b4-drm-msm-mdp5-resume-pipes-9ea55652d300
+To: Rob Clark <robin.clark@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Daniel Mack <daniel@zonque.org>, linux-arm-msm@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Erik Peterson <emcp@enser.io>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082500; l=3303;
+ i=emcp@enser.io; s=ultron; h=from:subject:message-id;
+ bh=CKBeRdhDAAAudv29VNdQoN8uzaNhtI0hIghtxVSzc/o=;
+ b=Y7Nfbo7bJArFiSosg9ZooRQVuU23uPZQjEYm06l3UOZBRXz4iVVWNQbxrQxlEeVDxwFe4rIoJ
+ HffrSnEXOZ9Ccd1AgGhGObGMomvHIxc8redWERIyGgyEFskHtVVhgyO
+X-Developer-Key: i=emcp@enser.io; a=ed25519;
+ pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
+X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
+X-Original-From: Erik Peterson <emcp@enser.io>
+Reply-To: emcp@enser.io
+Content-Transfer-Encoding: 7bit
 
-Hi Ruofan,
+From: Erik Peterson <emcp@enser.io>
 
-kernel test robot noticed the following build errors:
+drm_atomic_helper_suspend() commits a state with all planes disabled,
+which releases their hardware pipes in the MDP5 global state.
+drm_atomic_helper_resume() then commits the plane states saved before
+that, and these still point at the released pipes. The plane check
+keeps a pipe the plane state already has, so after resume the planes
+scan out from pipes that the global state records as free. Another
+plane can then be given the same pipe, and the next suspend releases
+a pipe that no plane owns:
 
-[auto build test ERROR on xfs-linux/for-next]
-[also build test ERROR on linus/master v7.4 next-20261221]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+  WARNING: drivers/gpu/drm/msm/disp/mdp5/mdp5_pipe.c:138 at mdp5_pipe_release+0xf8/0x104
+  msm_mdp fd900100.display-controller: PM: device_prepare(): msm_kms_pm_prepare returns -22
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Ruofan-Zhu/xfs-dispatch-zoned-write-completions-from-the-ioend/20261224-010207
-base:   https://git.kernel.org/pub/scm/fs/xfs/xfs-linux.git for-next
-patch link:    https://lore.kernel.org/r/20261223170207.76274-1-zhuruofan.zrf%40alibaba-inc.com
-patch subject: [PATCH] xfs: dispatch zoned write completions from the ioend
-config: mips-maltaup_defconfig (https://download.01.org/0day-ci/archive/20261224/20261224041201.Sgwnh38K-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224041201.Sgwnh38K-lkp@intel.com/reproduce)
+On an LG Nexus 5 (MDP5 v1.2) every system suspend after the first one
+fails this way.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261224041201.Sgwnh38K-lkp@intel.com/
+When checking a duplicated state, take the pipes from the current plane
+state instead of the saved one. After a suspend it has none, so the
+check assigns new pipes.
 
-All errors (new ones prefixed by >>):
+Fixes: ec446d09366c ("drm/msm: call drm_atomic_helper_suspend() and drm_atomic_helper_resume()")
+Signed-off-by: Erik Peterson <emcp@enser.io>
+---
+Tested on an LG Nexus 5 (MDP5 v1.2, video-mode DSI panel) with
+next-20261221 plus the pending MSM8974 IOMMU series v3 [1], which the
+display needs, and other Nexus 5 fixes. 10 of 10 s2idle cycles with the
+screen on and 3 of 3 with it off succeeded without the warning, and the
+plane had a pipe again each time the screen was on. Without a fix, tested
+with v2 of that series, the first of three cycles succeeded and the other
+two failed as above.
 
->> ld.lld: error: undefined symbol: xfs_zoned_end_io
-   >>> referenced by xfs_ioend.c
-   >>>               fs/xfs/xfs_ioend.o:(xfs_end_io) in archive vmlinux.a
---
->> ld.lld: error: undefined symbol: xfs_open_zone_put
-   >>> referenced by xfs_ioend.c
-   >>>               fs/xfs/xfs_ioend.o:(xfs_end_io) in archive vmlinux.a
-   >>> referenced by xfs_ioend.c
-   >>>               fs/xfs/xfs_ioend.o:(xfs_end_io) in archive vmlinux.a
+[1] https://lore.kernel.org/r/20261223-msm8974-iommu-upstream-v3-0-4a3c5e71e61f@oss.qualcomm.com
+---
+Changes in v2:
+- When checking a duplicated state, take the pipes from the current plane
+  state instead of looking them up in the global state. That lookup did
+  not hold the global state's lock and could use it after free (Sashiko)
+- Both pipes now always come from the same state, so neither can be
+  leaked (Sashiko)
+- Link to v1: https://lore.kernel.org/r/20261222-b4-drm-msm-mdp5-resume-pipes-v1-1-cf97703e117b@enser.io
+---
+ drivers/gpu/drm/msm/disp/mdp5/mdp5_plane.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+diff --git a/drivers/gpu/drm/msm/disp/mdp5/mdp5_plane.c b/drivers/gpu/drm/msm/disp/mdp5/mdp5_plane.c
+index 7e878c698247..3ee19561e0cc 100644
+--- a/drivers/gpu/drm/msm/disp/mdp5/mdp5_plane.c
++++ b/drivers/gpu/drm/msm/disp/mdp5/mdp5_plane.c
+@@ -336,6 +336,20 @@ static int mdp5_plane_atomic_check(struct drm_plane *plane,
+ 	if (WARN_ON(!crtc_state))
+ 		return -EINVAL;
+ 
++	/*
++	 * A duplicated state holds the pipes the plane had when it was saved.
++	 * Suspend has released those since, so go by the current plane state.
++	 */
++	if (state->duplicated) {
++		struct mdp5_plane_state *old_state =
++					to_mdp5_plane_state(old_plane_state);
++		struct mdp5_plane_state *new_state =
++					to_mdp5_plane_state(new_plane_state);
++
++		new_state->hwpipe = old_state->hwpipe;
++		new_state->r_hwpipe = old_state->r_hwpipe;
++	}
++
+ 	return mdp5_plane_atomic_check_with_state(crtc_state, new_plane_state);
+ }
+ 
+
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261221-b4-drm-msm-mdp5-resume-pipes-9ea55652d300
+
+Best regards,
+--  
+Erik Peterson <emcp@enser.io>
+
+
