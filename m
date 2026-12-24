@@ -1,129 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798153775;
-	b=XOrfSXgVXe3QAo3jL3zQfRHXPBTpLMF1KoNhK9lu4eq/pTqo/c2jr7Q29O/wmq1OqwhQ
-	 lsRL4rfrROY3PU24v9Uw6wyEmCKfvpndR6DSfVGM0srBGf4CS94gU+LZRijygCMjygxXt
-	 doWC1taed819Cg0SipGvFPXWAP7tr8zv68oV2zyLGXyB+6RRw2yyBHSaHtwnsszGYh3w/
-	 FdvCC6gsUmkAU4wmh+gzkwf8zN06L9PagehTMMp9fGJDxNRgZpSZsLdHswVy8lARPZOcX
-	 HzBPRE94H3iOMwNLtizC1fq4LYqQSat/v/fDauwnFqSHRuN5RG3NG5i3Cu4GQZlqhsg==
+	t=1798154009;
+	b=ZsgWwQwoxf/CwB5NcWO/67ag9y1KlX51xtL3oq/58VoBbjy6iXneCnBy2lYisWjl68Ce
+	 ZBKOr7rnT0ieklL2d2FNSRvT6KX+CqFhSnLzcpvecUQt9quZgqKlRMtXZhKmQUJwgEl54
+	 sKsMFdEhvEI6LaHIKktEfgGWAhcBCAbTJ8oorqp90rWqdOK/EDZJtLUG0NUNeJJG9UpqG
+	 BPmRin3XtLKFXpYH2YUn02RC4/jOvbS+/VlS7lj2F5A3/m40SjflvF9tdsMzTI/CvklC2
+	 1jnawlWE87yXEe48n+P581wokYuUT9Ordurxn3rI0zeK5YTZXLk7QReqbJOgtItg3kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798153775;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dwJJFPVm7BpkXhLwIqCaXZywNZMG4DY3K99JTyjNFYg=;
-	b=d0Qb6C7v4rqb7XTw/lSdotiJm6joyM2IpGf6YeX0iWpGlGgBV5q/TyeSwMjHmDl6OmUV
-	 +tkp4UFYtJ2EbYAPwCIPqm8fn8Ob0wE0e9baJxMlsTB6+zuOYVEEiV9qlpxYdS4VYg79Y
-	 W8s3IQ7DTtaQ/X2jC64e+TFIbIUPxiGUVO3lmK/JM2gv969dL/qOb/JK9VkvlNZmJt1e8
-	 xjeyDJmdVVRGNzEW6cINaCM3ZhoTpAHdijDtJBpb6E2ab6KaUol4J7Tq7Xd/sgYUfr/9U
-	 rbd4vh2/N4qj5f9aKNjrilwpA244LRnMQjkQ1LcmJRCeVHSbVjqWn079aIW/e2yd6Fw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798154009;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Ie8Zwywr7f+FedFmPRdwkh4PvX1OHPbJn9yIzWICXfU=;
+	b=l8fb3ZirqGSKCQGN73Vqeyq0PcHZHSN2wYDKGXbt3RcZvEDcK5orvRoFtOVtGexgtObl
+	 cCJHr4gm0/2HyReC4RX4uP5UiG2w145pcqwdwXlddRqn466tWaDJMT9jc9KeGZWOW19Aa
+	 ZcdfkKU/1K1BO/XIk1f0VmxLgNIb+AXHHIEgDpjB4vRySrkVAsm6ynbQ08ZG5b1lyt1up
+	 1mSOyu5PhAiQH/JRlbrHOA/RarwkOXBjJQSrXPntjxbjaQYAQXgmV3lgvg6YlfKzviRJ2
+	 jz920TFQAQQqNzaYzqcSq2gnbevKvaCcxRrzyLTjekYsnrBkSxvTp7kYUt63DTdcd9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=U7yV5pxn;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=g9IQ59bK;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WMA3rlBS;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3C7F606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 23:09:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3C7F606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EAFD606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 23:13:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EAFD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=U7yV5pxn;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=g9IQ59bK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798153773;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dwJJFPVm7BpkXhLwIqCaXZywNZMG4DY3K99JTyjNFYg=;
-	b=U7yV5pxn+RFIMUFC0YVOgCTQVp4DcgC0Yp5FoLNXiyv6Bul8I0BpDDkEgkhgsXu4kdEK7u
-	SL9pLjeo00Fz75zYECQiOA5ZAN6yAxf6KjxiGnQOgJcIBP4Rix8DDSBGdi+VtP74+/MleU
-	3t4Xj+vXf6HNVTxjo4pg3fRHTaew5hM=
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-297-35dWFiJ0Ph6J6QSYOQNNGg-1; Thu, 24 Dec 2026 23:09:31 +0000
-X-MC-Unique: 35dWFiJ0Ph6J6QSYOQNNGg-1
-X-Mimecast-MFC-AGG-ID: 35dWFiJ0Ph6J6QSYOQNNGg_1798153770
-Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4f1378d7ad7so1938283f8f.2
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 15:09:31 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WMA3rlBS
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4ef5f92842eso2310001f8f.3
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 15:13:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1798153770; x=1798758570; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dwJJFPVm7BpkXhLwIqCaXZywNZMG4DY3K99JTyjNFYg=;
-        b=g9IQ59bKjP1EluUOzoB3tNYnQ/5sHskJDVJV1uvXDcKfWt7W5mMwCUQn6vIpaplL7M
-         pozCGar5MpzcLb/E8WqEymscmqnCvxUrDVvVoyxaMvrIjfW+2k+qzlg0bXH4ZcmQ5mIB
-         LCHz/sv1m2c3dg5uN0cT/f8Fbdy65DD7tXdked1rF0Q8QvahUZvIydb8rWetrpgbornj
-         7F/PMlV992tRxbsbvY3ggc/c0DTxiH4NZbCYHV9R8ltc9tAObib89g1B7DxFnTheQmhC
-         D9tzSM3smzVTXMsg0gahwBis2Opj2Swc8e5ZqjLPHyHxKvX7+VHfpoVOJgHKbs9iWNJP
-         NU3Q==
+        d=gmail.com; s=20260707; t=1798154007; x=1798758807; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ie8Zwywr7f+FedFmPRdwkh4PvX1OHPbJn9yIzWICXfU=;
+        b=WMA3rlBS4FYVRvspdeV5JAlKK7U1NVVFVTrdUqVpuaf31EiDlQtKWLxIP/md6BUMWp
+         PrzPN/S7ISJ6VG+/6gCFaqxSvQWGGWB+yLLF7eC6nVsbaKRaTAw++NhdeS5KMSpMxEF+
+         Tts5YXwZ+PHawmZ7WW8OPDVA5sER7XXI1QjjiMbzTgrcoFavTiPywV4z5XZw2tM3uR8C
+         m0EgyHQZD8zdzsT2SbZ6PKc1sLtUUb2j3BVwcn+jWhZ3HQ6yDWms5mpgQJ6ImnCFVlmK
+         LjwGaLjTgkVE5/kTP54qZ+CiKVLTdhzz7DbvmLPLqpb68LesNZf6FxGifVjwaSeSmM/4
+         /BLw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798153770; x=1798758570;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dwJJFPVm7BpkXhLwIqCaXZywNZMG4DY3K99JTyjNFYg=;
-        b=ZJwcTceeFI0CKU+cOVu1c3ZsRlfN2hln2LkvQrN+6BMZgD7TAtNr2VH8jMvQlTP4Yl
-         S5dAi7yeMhnHp4ftwQMjnNMBhCuQcccj/1euH3V3iuZizOZV4enMRcoaWwiUXEcdQr+p
-         xLMjw3r6Bgg1ISx99R3rxY/IKZLi8BgWDCAgkz48hJH5OMSNYSOAW047A3rW26X/U6Yt
-         zkSU4rbftoKna6+fwCPao2zcK76UGbY9Qxf8v9wtG1YzLivK6W/PDUqK7+MotmTFUy4c
-         t4uGZVMw3ZSRWAQMKpPhMqNJziL7Pa+nyUVfLcvU5XKW3WkQrxLrsSmRtb37Xdx9I/16
-         /QTg==
-X-Forwarded-Encrypted: i=1; AL+hErGWCzzpbEzYKlqM5PWMXw/UrPIjTLOyrOmFLDZImBR8meUTySIfT2vERKHJ6cNWs3vOzATIbAzmtzWuj6Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHeR04RnFDq2l2m4cl9Sf9NqJ7aSrNmgW4EE4Eef4t/0Of67RUk
-	9rj0ObKVbSs0ZcFL90de4/TF4Qil+GILg7LXlkqnsOk7dtbRouutyc7TGem+p9273skBpE8cllh
-	M7YgQXhxrzibVK0ezD2IndRILzpKYgsw+8C+QWzbqnYqkNVCuhpH9OnhGUjjNzjBzmw==
-X-Gm-Gg: AZFdTZeAGzJ6Ia1LpoiJ8TXxR0KtWYM6zywCporuLo1ZWSPNtQp2ztWhrFIY1xtZ57Y
-	P6FyI/9nVFqvvNo16PmZCl+BhMAcisksu0+BhU76CuomDg1vQIGBZ2UBMSAc/sExerGqzszk9gq
-	4PoWvD5GZsce1jjzi5AL+TqALjzbP1QR3seJIJlbcP4SmJAXbPcYGoUNn5MZcm6s2DTwukAnirx
-	jLO9ejOPt8CFFX73WfwsSNfBzLgVscJfm9lPDa29DLGhuQhtQ4luevPBTlrCh+6MzpvwdC7YTuv
-	d8JWeZ40YD7alcxO+OtJS/Gs6DdWxRnyQcwIzyMzBJIfXKL6xKQd2UZ4z9KTE8prqhS9EUoYL17
-	ttFUhqU7e31p5LepphkYQCWxKbe3B+epbRCmzMPy+coYZDLdWdwNy7g==
-X-Received: by 2002:a05:6000:220e:b0:4ef:f933:e492 with SMTP id ffacd0b85a97d-4f00e1d5c7cmr18365769f8f.48.1798153770387;
-        Thu, 24 Dec 2026 15:09:30 -0800 (PST)
-X-Received: by 2002:a05:6000:220e:b0:4ef:f933:e492 with SMTP id ffacd0b85a97d-4f00e1d5c7cmr18365742f8f.48.1798153769954;
-        Thu, 24 Dec 2026 15:09:29 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:1503:5600:8d78:c0aa:572c:214a])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13c5eb94asm14229574f8f.43.2026.12.24.15.09.25
+        d=1e100.net; s=20260707; t=1798154007; x=1798758807;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ie8Zwywr7f+FedFmPRdwkh4PvX1OHPbJn9yIzWICXfU=;
+        b=vM4EXsAgnuK9F/JgysqY7tcOI/vDEQtGPe03rebqHQl4VbwFRko8UYDpqRmALixuv2
+         aqcp65fk0/QqD4gq1nwMRz/hPM9FTuRmv/MuasiMVnK6S56EWcY5XrU0TQi5clD0v3++
+         a0cSFEXBdiz6g5Dw2GlbboN0rnobUZF/eulsoWEztuGeZuLx1JRnXMehAUSVNP1O7Qbc
+         2AdSoMCXN/Hfiqu48f/w3bH1nBCFXSDgTmY7TgvGbj/dqp4ctXdyhwzyBS9mrZbHTzP7
+         EqBO+wiUpJuDC5gsPDoCoPOqQa3BqDD4yO/Hv6SWamHHTyrhHfTaXRHX81lXdOUXqB7N
+         cgPQ==
+X-Forwarded-Encrypted: i=1; AL+hErFf028GGXAzW27Pg7VYlILEd/I2yPFzQo5aB8bHwlCquIfSH/d0rHvNELzaOntvlSnSGcg4aOHT8ogUmDA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGcTU/aAFfhb3FBk8bCojGSjrvRIMvcad/IwtLBGYjan3TwgimV
+	gR+sUeQquvaANntbQeGwnjDhqyHvaAdj788TTOx7mQ0c+0Fx5BevWJel
+X-Gm-Gg: AZFdTZcaecdSCBWUvz8KGffPKtutbI7IPB+ov23PeIXCZ03dGaWMHQMf1wPUriqk3tx
+	4vbgBcw4s/ljRJuWHfK837eT9njdV4iPIY1ggTqfW6mMO5FJzZ9t/Lu5W5P/tAzrsvIwmdrXNIk
+	Au8tZx1KJdNs7cAooVrElfnpwV3naqenSoOSR8LRDebTAU2rRHNnmQoocaiqAiFH6t6IMX0W09w
+	jACpwRJAm6JXWzrispJai2rlm06OIcEQndw7/n6Sn8oahlZXL4NZjxPwM513zEENZHzf98Bu4OQ
+	9EBXPvXu223XpIy+DxbKXVQMNyd3iFUU2FZHWOnN8TROEryMkCHyF6yft8VybYuJ1qpS+lf4mze
+	xNJuSgPAmGLwT2bEnyLTMxtvykFpBTkaZY+1cE63qKlLDM6b5MsrL8+iXJhybwHm6emVqXJ+tUI
+	wzb9geRCecZHCWusCidU3X3fTguHxAOOY07R0sR11TkqJhoEm2zyir/VXgo15glKbvD7fzdgFLF
+	kJKrULm8KUQi0rWD1TuDTtwu2NNkS6k/7N2ooxErolht+0invDBI5aSKb0b2pf1RHX1iuxqmW7C
+	d3s8QrrPpL8QiiWgOUyW8NpbKmOrn1ZOnquzUat17GU+jdaupZUEbpkL+oa/OD/eKItcYID0q5+
+	UEOFJyxg=
+X-Received: by 2002:a05:6000:240b:b0:4a6:b87:d799 with SMTP id ffacd0b85a97d-4f005e12b04mr18715291f8f.17.1798154007427;
+        Thu, 24 Dec 2026 15:13:27 -0800 (PST)
+Received: from localhost.localdomain ([2a02:587:d809:df00:be24:11ff:feb8:d61])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13ea99db3sm15117859f8f.45.2026.12.24.15.13.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 15:09:28 -0800 (PST)
-Date: Thu, 24 Dec 2026 18:09:23 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Steffen Trumtrar <s.trumtrar@pengutronix.de>
-Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Eric Dumazet <edumazet@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
-	Simon Horman <horms@kernel.org>,
-	Kory Maincent <kory.maincent@bootlin.com>,
-	Liang Chen <liangchen.linux@gmail.com>,
-	Heng Qi <hengqi@linux.alibaba.com>, virtualization@lists.linux.dev,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org, kvm@vger.kernel.org, kernel@pengutronix.de
-Subject: Re: [PATCH net-next v5 2/9] virtio-net: zero the whole tx header
-Message-ID: <20261224180632-mutt-send-email-mst@kernel.org>
-References: <20261112-v6-7-topic-virtio-net-ptp-v5-0-7ab67b572f4f@pengutronix.de>
- <20261112-v6-7-topic-virtio-net-ptp-v5-2-7ab67b572f4f@pengutronix.de>
+        Thu, 24 Dec 2026 15:13:27 -0800 (PST)
+From: Miltiadis Xynopoulos <miltos211@gmail.com>
+To: linux-media@vger.kernel.org
+Cc: mchehab@kernel.org,
+	linux-kernel@vger.kernel.org,
+	Miltiadis Xynopoulos <miltos211@gmail.com>
+Subject: [PATCH] media: cx231xx: make the card= module option work
+Date: Fri, 25 Dec 2026 01:13:16 +0200
+Message-ID: <20261224231316.90868-1-miltos211@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -133,67 +96,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261112-v6-7-topic-virtio-net-ptp-v5-2-7ab67b572f4f@pengutronix.de>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Nov 12, 2026 at 12:19:34PM +0100, Steffen Trumtrar wrote:
-> xmit_skb() builds the virtio-net header either in skb->cb or in the
-> headroom in front of the packet. virtio_net_hdr_tnl_from_skb() only
-> clears struct virtio_net_hdr (10 bytes) and, for tunnel GSO, the hash
-> fields; num_buffers is cleared only with mergeable rx buffers. With a
-> larger negotiated header the remaining bytes go to the device as they
-> were in skb->cb or the headroom:
-> 
->   - num_buffers with VIRTIO_F_VERSION_1 but without
->     VIRTIO_NET_F_MRG_RXBUF (header size 12),
->   - hash_value, hash_report and padding with
->     VIRTIO_NET_F_HASH_REPORT (header size 20),
->   - additionally outer_th_offset and inner_nh_offset for packets
->     without tunnel GSO if a UDP tunnel GSO feature was negotiated
->     (header size 24).
-> 
-> Clear the whole header before filling it in. This also covers
-> num_buffers, so drop the separate assignment.
-> 
-> The helpers still clear struct virtio_net_hdr and, for tunnel GSO, the
-> hash fields themselves; that is now redundant here, but they are
-> shared with tun, tap, af_packet and the UML vector driver and stay as
-> they are.
-> 
-> Signed-off-by: Steffen Trumtrar <s.trumtrar@pengutronix.de>
+The driver has a card= option to choose the board by hand, but never
+reads it. The value shows up in /sys/module/cx231xx/parameters/card and
+nothing else happens. The option is most useful for a device that is not
+in the list yet.
 
+Use it in the probe, the same way em28xx does. Numbers that are not in the
+board list are ignored, and nothing changes without the option. Move it to
+cx231xx-cards.c, where it is used.
 
-so why are other users of virtio_net_hdr_tnl_from_skb not affected?
+Someone who has a card= setting that did nothing so far will get that
+board now.
 
-> ---
->  drivers/net/virtio_net.c | 8 +++++---
->  1 file changed, 5 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-> index dd2c41ef6fbe7..4c740b403ad1e 100644
-> --- a/drivers/net/virtio_net.c
-> +++ b/drivers/net/virtio_net.c
-> @@ -3326,14 +3326,16 @@ static int xmit_skb(struct send_queue *sq, struct sk_buff *skb, bool orphan)
->  	else
->  		hdr = &skb_vnet_common_hdr(skb)->tnl_hdr;
->  
-> +	/* Fields the helper below does not fill in must not carry stale
-> +	 * skb->cb or headroom bytes to the device.
-> +	 */
-> +	memset(hdr, 0, hdr_len);
-> +
->  	if (virtio_net_hdr_tnl_from_skb(skb, hdr, vi->tx_tnl,
->  					virtio_is_little_endian(vi->vdev), 0,
->  					false, feature_hdrlen))
->  		return -EPROTO;
->  
-> -	if (vi->mergeable_rx_bufs)
-> -		hdr->hash_hdr.hdr.num_buffers = 0;
-> -
->  	sg_init_table(sq->sg, skb_shinfo(skb)->nr_frags + (can_push ? 1 : 2));
->  	if (can_push) {
->  		__skb_push(skb, hdr_len);
-> 
-> -- 
-> 2.56.0
+Tested on 6.12.122 with an AVerMedia H830 (07ca:0830) and a minimal board
+entry, because the H830 is not supported yet. With card=22 the driver
+said "AVerMedia H830" before and says "Terratec Grabby" now. Without the
+option and with card=99 it still finds the H830. Only build tested on the
+media tree.
+
+I found and fixed this together with Claude while working on H830 support.
+
+Fixes: e0d3bafd0258 ("V4L/DVB (10954): Add cx231xx USB driver")
+Signed-off-by: Miltiadis Xynopoulos <miltos211@gmail.com>
+---
+The minimal board entry:
+https://github.com/miltos211/avermedia-h830-linux/blob/9dc702b7f972/tests/kernel-bugs/h830-entry.patch
+
+It is part of my out-of-tree driver for the H830, with DVB-T and FM radio:
+https://github.com/miltos211/avermedia-h830-linux
+
+This is independent of my patch "media: cx231xx: send the register address
+with long I2C reads". They apply in any order.
+
+ drivers/media/usb/cx231xx/cx231xx-cards.c | 6 ++++++
+ drivers/media/usb/cx231xx/cx231xx-video.c | 3 ---
+ 2 files changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/media/usb/cx231xx/cx231xx-cards.c b/drivers/media/usb/cx231xx/cx231xx-cards.c
+index e24c29996..3520ad901 100644
+--- a/drivers/media/usb/cx231xx/cx231xx-cards.c
++++ b/drivers/media/usb/cx231xx/cx231xx-cards.c
+@@ -24,6 +24,10 @@
+ #include "tda18271.h"
+ 
+ 
++static unsigned int card[] = {[0 ... (CX231XX_MAXBOARDS - 1)] = -1U };
++module_param_array(card, int, NULL, 0444);
++MODULE_PARM_DESC(card, "card type");
++
+ static int tuner = -1;
+ module_param(tuner, int, 0444);
+ MODULE_PARM_DESC(tuner, "tuner type");
+@@ -1739,6 +1743,8 @@ static int cx231xx_usb_probe(struct usb_interface *interface,
+ 	snprintf(dev->name, 29, "cx231xx #%d", nr);
+ 	dev->devno = nr;
+ 	dev->model = id->driver_info;
++	if (card[nr] < ARRAY_SIZE(cx231xx_boards))
++		dev->model = card[nr];
+ 	dev->video_mode.alt = -1;
+ 	dev->dev = d;
+ 
+diff --git a/drivers/media/usb/cx231xx/cx231xx-video.c b/drivers/media/usb/cx231xx/cx231xx-video.c
+index 83809528d..939eaef0d 100644
+--- a/drivers/media/usb/cx231xx/cx231xx-video.c
++++ b/drivers/media/usb/cx231xx/cx231xx-video.c
+@@ -58,17 +58,14 @@ MODULE_DESCRIPTION(DRIVER_DESC);
+ MODULE_LICENSE("GPL");
+ MODULE_VERSION(CX231XX_VERSION);
+ 
+-static unsigned int card[]     = {[0 ... (CX231XX_MAXBOARDS - 1)] = -1U };
+ static unsigned int video_nr[] = {[0 ... (CX231XX_MAXBOARDS - 1)] = -1U };
+ static unsigned int vbi_nr[]   = {[0 ... (CX231XX_MAXBOARDS - 1)] = -1U };
+ static unsigned int radio_nr[] = {[0 ... (CX231XX_MAXBOARDS - 1)] = -1U };
+ 
+-module_param_array(card, int, NULL, 0444);
+ module_param_array(video_nr, int, NULL, 0444);
+ module_param_array(vbi_nr, int, NULL, 0444);
+ module_param_array(radio_nr, int, NULL, 0444);
+ 
+-MODULE_PARM_DESC(card, "card type");
+ MODULE_PARM_DESC(video_nr, "video device numbers");
+ MODULE_PARM_DESC(vbi_nr, "vbi device numbers");
+ MODULE_PARM_DESC(radio_nr, "radio device numbers");
+
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+-- 
+2.47.3
+
