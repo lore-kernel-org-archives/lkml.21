@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798124579;
-	b=eUcTwLbq1Ar+jxh+KRFSDrcycePI/HMYnvqif/zsN6rPjdW4KKA32aaEIY5fVpHCjmwD
-	 FbXH8HgUcvlwKCdtZau/BIn+wskP5LlBMUIWzT2m+5DSv52m0cWp1YZBWSTxHyfgmYyes
-	 k0RpAZR71mkgGdrOBdfMqlDyiqjglBg2DHiitHpb9E0LJ4brilgFDZo+9DL/39Sx+gyrP
-	 gO7rZmd3aoX9N2UJpZQ8Rn1ouwhMMn+YuduORVqMNim948z9N/7iiAo3P0OdU5rZ82Bma
-	 4UBhYSySfxGybBDOc+7zrObw2/AeqOhBadDK4gvhJ8KvFfrKUUiacokZv1U94OdNHMg==
+	t=1798124616;
+	b=w5n3C6v4gALa31OAp1bTAUNXswR/TUGoC++C0HVOtRjp6BdLcXsMt6ekag+IHVpOEexJ
+	 SuA7jjYV/pziQpEJJOFYG810R7xQdBP++bB2pyXovv+lok4hUC1ytvvxg5ZveeHb+he49
+	 ikoqFIQMNdssfibw8puWg+MqHTcUIOTZLGNu7zsT/KfsPOTMTdAqcMh74kGS0m9tAbG41
+	 Z20eBbh78DHzmo4+au2osv6xehn3Whg9NLQtzjpIJAtAxKNn1OhKPA4KTqoAgh9bJcWki
+	 7693MBciYWz2Q+Vnxcs7sL8B2ufQTg9kozcs1iZ0dK6cKxVzXS+1qjqrqI7OlKSIdXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798124579;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798124616;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Gsq7Wk/LElvrXDShWclkHihW/Go7zoRj9yNxNbFBqts=;
-	b=MKEKQtA9kW915zuKJUcNR09AKJ7e7qtF26479ibRS1lJki8THu7MCvdtif9njhtqpxDk
-	 hFRyhUl6zDoRAY1nrIQfzrd6lKf3LYw7vef3xAqKKPYZrqG3TZr1U2ObXctf2YlAvkXHs
-	 V+6hiADsZM7kD+wuJGNoRd8aLvze4vlMi4s6Vf+5e8l5DSQ1ZhEJOLLvvWVm2xsrZZ+0C
-	 R9WTjfx+yXpb6oDANW2avib0hCsUqZ5ysibvrkZU8v9AgLmBs73LhN7LVI/1QcWq9miFb
-	 Z0GGhH+MM2ZbILtY0rlP0qjyCm32iAEm04dPBMdmuNXoaJcKCab+12UgM6/sqgAwMEQ==
+	bh=RxuiL2I6tlI5QGOuTeffhhcPM1QSNVJ+sHBAuQnBhXI=;
+	b=mf59Uwdn4zRmiltiW9vJAYu8Nn9mMjIxhwkDyZMq6sSImeIFrzQx8gmiMTsIwAQwPja/
+	 S4G8G1AFk//hyLZjKBrotJ0/92RxCF0vFDskeusjN9/1hqp6WQPtty83xQPgydEVwKBde
+	 p+TcMBzrwkkgEDehh+OZETRsoI3j/Lnrvd13Fq93eAGgb8RvdIZQKCENFgAfM/U1aHnJm
+	 ubZ0M/7M1mcgtsw8PKWesgzdkrS7TLJMIccruL8KYwLlIEsVJ1ERFa2DDYCI8MacL4rnS
+	 ojccp/x4j1A9Y45F8zKpxbq6LfmheVMTiYK5lrGTTWlnNPlefm/WOK9YfVV9gz09zUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h1njqQk0;
-	arc=none smtp.remote-ip=209.85.215.177
-Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eN4+Qtkb;
+	arc=none smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4478D606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 15:02:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4478D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C7CF606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 15:03:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C7CF606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h1njqQk0
-Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-ce1b6a65227so1317601a12.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 07:02:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eN4+Qtkb
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b931543721so1677328a91.3
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 07:03:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798124579; x=1798729379; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798124616; x=1798729416; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Gsq7Wk/LElvrXDShWclkHihW/Go7zoRj9yNxNbFBqts=;
-        b=h1njqQk07sghNGiDoY0ZZMGCIQErwYlkl28y7ylUhFyeagiKJW1u1YJoDCA/wCTVMN
-         1/S0hAYtUebGQz5QuLnb5T7TPIl8204OmtVXWErbOFxaRZR93Bp+CYZjMJ6LTJJf/2Qt
-         tsWR259FdxqwqDL7uH8h7WM8R9tVRAneiByykAtm++OA8pdg5JvVfw9gbOc9ewNUk1x7
-         R3TTj0Tl1yLbdrsfqr8bY4NAZbw2YypTngyQrp/s3WmP2xsf7HV+SEQErBmhTNyjMeoT
-         zr8jStCNv+zz4Mm1ZH8XADJAmKzAi4ut3/v30zIWnkmOSKg4AbELkD7MjPN+4DG/4atB
-         JQ5Q==
+        bh=RxuiL2I6tlI5QGOuTeffhhcPM1QSNVJ+sHBAuQnBhXI=;
+        b=eN4+Qtkblq18MlMLGD+KVPWT76zc6rSOm5bfhJNpzx+qgdOz/jIOs0Wvn6puPXQeed
+         E2qFxoGGw7L/P0dAugeaM+q8TlxRueuR5KXrtAmqVlrUCP5STavwluGCaIEeiMCP69kG
+         li7dd3qoPnw9WC3ZshxsjHxFjXtLQzn8yaylwoiiOLbIYGeEcQDWjs7vbMCcrrA7RpXz
+         /SxLEj/nhcI6TpNmHjbQbt5mPvTNEyRAeHn2WofHvDXllr3h5YDDZQgCYqhNWtvG1HkN
+         9Me4pKR/+vbhwaDaZwKLrzB/HcI3DA8ud9JWNGRu5CGis1GBODMzTy1U1sLbuRcTDU8j
+         A07Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798124579; x=1798729379;
+        d=1e100.net; s=20260707; t=1798124616; x=1798729416;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Gsq7Wk/LElvrXDShWclkHihW/Go7zoRj9yNxNbFBqts=;
-        b=onkzl8xL6RC63jOKdvZYyn7sEp0WuJSAeFehsTYmBk5tJLln+2nXJpxPZXHdp5dtkV
-         W+t0n2oqHew+8G8abrfiDSW7DJ+jiX5L4T+I4nffOmfOg+0nWeWNZrmg8tdLpTrnr8XH
-         r+c0Nt179/TdKximltLMwjXeZSMCLc4OQqTf2vJx7ut3BS7fluVoi0SyBZEdfK3wTs9c
-         WJZSRT0oMbwkkAS84ZDjHNFMJFJFZxeZ2t2+mCA8Yf1vikHrQMY1mZXIDe67KOyfzjg7
-         9BS4NUzcfRFh7Ch1ljFUj0znMXonsdwUohQN7nOJ7O0IyHxq2P2Q8Fs1HJ5teT+UVfVG
-         6fyg==
-X-Forwarded-Encrypted: i=1; AL+hErGDNFVobK6oBdEznMio4NS4XEwUrHP+9EtxX9S9Bvol76jg2TK6MnGSAsYjNLIWq6QYnPJceLhwAvFDXwQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG6cx0fQhdvx5HLjPreyl0tUtJc7DtLJfD1uqfVE7gT6h2cecxT
-	XZRiXW2cXKY/b//oqnXlB2IdWIYBE69yDL3hpyaU/dnSBAqETV2NizHs
-X-Gm-Gg: AZFdTZeujBZhNKOs5Vz1qLwjyBhfHnGwCg10C3Te4kwL6VEjSFT1UIfSiDV0S/DqN7X
-	CZszCT4cmCFbb+nP8rs6qal0h1/szpXs/YSzvl5ua7D+9fwFBWVBELkeUHsHpx0sUYzhsPQrGwx
-	bES4otwkwJY3KK9xp/YTZRLYPlXl3xa3U39sV46fBjoNrFNVaOdFm0sakd6b5g2qeCgg2N/YuMx
-	gi2AlRk4CtOaDNZxSOzoJm7oHPkq27tD0jX0IEJN4mmXkD39uqqz+EPyGUYXX28uI2r6k0Bkoh1
-	RBe75gga1v8BB0pSiqM7pWUNuviAGoR8hidVMExxJe2rCOuJdhn1sjsEvrmmCN7Y3e0ZBMtH4oh
-	B7edpzllI67l/r+Fyy8XrLsYKNb4p7Jk6NmvUn4CkKweNQ5jiXHCzocaItogF7RbL0TE28CrqW2
-	3lgKR3sqSRkGuUXYlSKlLKYZSnOyzZuJXlza5z2+vM6NPEaXDVIL1w2wFwBOM88ZuvkVfydBcTL
-	F9GaTGblIZxmnc8p99WabBsYapuEmgThmHrAPrpyXjkKj5FXyIktU9J9Clc9GupHDkAYJOO/zFb
-	0l5cKj8pjTX5X6yleDSDelmpnzJVPqewZOaqwHz9v/NTJp9xmOj8chWTv1qXwTBtM0HWPahQr6/
-	7QRqe+aYvjkAzwfOxQ9EiSHzVyRcGlvCYDog08ujr5uBQAW67K9jKAA1lpFP+Rz96ERnacKE=
-X-Received: by 2002:a05:6a21:32a8:b0:42e:7dd0:12c8 with SMTP id adf61e73a8af0-430dace74cemr9553004637.3.1798124578474;
-        Thu, 24 Dec 2026 07:02:58 -0800 (PST)
+        bh=RxuiL2I6tlI5QGOuTeffhhcPM1QSNVJ+sHBAuQnBhXI=;
+        b=PWy3ix9/82bnt59e05yWl/OpAkiDPKX9oyglt0IR6jDpKVD5LH3SG/mYXyxvIpiUBw
+         GiILRGsQDXGN00WWt1mFitIqyc9CeEhMDZxdV1U3ADihE36OqzmWjv9l9yOpOkSN32UP
+         Ahdr8YGhUNzOffuYfzXmIE73JLve1lcgxSD6V8SWSk2V9Q8YcbXfZcOIbQLpAXCVswjV
+         EFAfwD0bu5zy5j4Q5Z3E9aOfrd8T2cRnLVANg7xub+fI5RsljtsLQvA6FdLgvW1WEldP
+         1Hdu5kNoLp4FdTcmxnF3hkeet6Nmq+Xvmb+xFmYx7uYefrsoYG9i5CMmFP3UNuKzcQtf
+         889A==
+X-Forwarded-Encrypted: i=1; AL+hErHE2pQIpbuH7pR7q2T+MaDQYnJZz+8aYXnS4g/Dv6xBc65iLFEvyg78d9Pn88+J7HdkiQnns7koPMliVoo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHtJb1ourwk/W9CKqORqkxKcoSdaQKUnOty2gQ5yT0Jpok5hFO5
+	rJSXT0zFmjVBBdedGEhzhVYRJMlZB2+tce8ELkQHIaWKy6C33CdgsaAm
+X-Gm-Gg: AZFdTZfXn9wHuUFGbbAijPB1Fsr/LsAR2Zzy5bbMRuyylYwwYHzE0aX2nPFTd8dpA3n
+	2izkq8Pr3mhKJtRhwSJfvZLQNXd2AefP4PO7J07avyL13pAbPBs5SNzLPzWPGoBxIQaL+sjrZ/1
+	EQawulh69LbwWpvt9onDFr5vekQ+EA53Cu/pdnqQ8S8ngmOuiNjSLYBsy9grRtex6x6e3fPyqnb
+	d4bjZ/00ey56RXKk6glZyGoEnA8MvITDpXRtrbTNXq5bQ5rKGcFARLfJmWCdiqGtxHsnXTNXJea
+	sYRedy3SnuNVN4CVLNbhKLpCatf6lrUbwJLcz6PNvCJJCc3anxAq6lfPn9tCaZhcg1ih2Be57sA
+	LJCAxAe2hskPQq/4HC/AuxsRIVOrnmRWIFXiIAjW3Hq++A+TG2h2Hx4XBfhBBh2AoU92vVcj8k+
+	Y+ieTCH9cO8HOSR86jyLgEM4cJcWn4HEMmcBjiFTeR1a+xQnzpKKbOHvWXJfhCXSYj1Mnm/Ws1v
+	RFeNDFsR3jEcflFKPtjAA/api/fulH8MlVL7/xpy0ZZ1C0Rw5M97566mn6sNvBgF3SHpX0yZ+Tk
+	tCYkG+UiEydrJhAmPQ0tJpF07pmrKtJH3yVs695rNbAHDxtcqrBxtlrjFbRAvrSPblAVl+W3RYW
+	nAA94nOmn91rmyDM/tIsjxC+MhFKUCutORK7JUqeckiBNc9b4fQ==
+X-Received: by 2002:a17:90b:384e:b0:3bb:c2b3:2f7 with SMTP id 98e67ed59e1d1-3bbc2b30314mr8005200a91.3.1798124615653;
+        Thu, 24 Dec 2026 07:03:35 -0800 (PST)
 Received: from localhost.localdomain ([2405:201:301c:f8cd:18ea:31bc:2e02:6ee1])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d12a258sm14073950a12.8.2026.12.24.07.02.54
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9afd23eb2sm28245816a91.1.2026.12.24.07.03.31
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 24 Dec 2026 07:02:58 -0800 (PST)
+        Thu, 24 Dec 2026 07:03:35 -0800 (PST)
 From: Aryan Sinha <sinha.aryan03@gmail.com>
 To: Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
 	Florian Fainelli <florian.fainelli@broadcom.com>
@@ -88,9 +88,9 @@ Cc: Dave Stevenson <dave.stevenson@raspberrypi.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Aryan Sinha <sinha.aryan03@gmail.com>
-Subject: [PATCH 1/3] platform/raspberrypi: vc-sm-cma: Fix cleanup of failed dmabuf imports
-Date: Thu, 24 Dec 2026 20:32:21 +0530
-Message-ID: <a5f7db7fc257d88fee7f1f596bf5ea3dd02c4ceb.1798124500.git.sinha.aryan03@gmail.com>
+Subject: [PATCH 2/3] platform/raspberrypi: vc-sm-cma: Fix kthread_create() error check
+Date: Thu, 24 Dec 2026 20:32:59 +0530
+Message-ID: <15a937ddc0b0b7b6876d2a30af067899bfd4d911.1798124500.git.sinha.aryan03@gmail.com>
 X-Mailer: git-send-email 2.46.0
 In-Reply-To: <cover.1798124500.git.sinha.aryan03@gmail.com>
 References: <cover.1798124500.git.sinha.aryan03@gmail.com>
@@ -105,36 +105,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When dma_buf_attach() or dma_buf_map_sgt_unlocked() fails, attach or sgt
-is left, holding the error pointer. The error path only checks them for the
-NULL, so it goes on to detach or unmap the error pointer & crashes.
+kthread_create() returns an error pointer on failure, & never NULL. The
+current check misses the failure and the error pointer is then passed to the
+set_user_nice() and wake_up_process().
 
-Hence, We Set them back to NULL before jumping to the error path.
+Hence, Use IS_ERR() instead.
 
 Fixes: b67867ec7ed5 ("platform/raspberrypi: Add VideoCore shared memory support")
 Signed-off-by: Aryan Sinha <sinha.aryan03@gmail.com>
 ---
- drivers/platform/raspberrypi/vc-sm-cma/vc_sm.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/platform/raspberrypi/vc-sm-cma/vc_sm_cma_vchi.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/platform/raspberrypi/vc-sm-cma/vc_sm.c b/drivers/platform/raspberrypi/vc-sm-cma/vc_sm.c
-index 7ba6e1f2a..d9535b88f 100644
---- a/drivers/platform/raspberrypi/vc-sm-cma/vc_sm.c
-+++ b/drivers/platform/raspberrypi/vc-sm-cma/vc_sm.c
-@@ -431,12 +431,14 @@ vc_sm_cma_import_dmabuf_internal(struct dma_buf *dma_buf,
- 	attach = dma_buf_attach(dma_buf, &sm_state->device->dev);
- 	if (IS_ERR(attach)) {
- 		ret = PTR_ERR(attach);
-+		attach = NULL;
- 		goto error;
- 	}
- 
- 	sgt = dma_buf_map_sgt_unlocked(attach, DMA_BIDIRECTIONAL);
- 	if (IS_ERR(sgt)) {
- 		ret = PTR_ERR(sgt);
-+		sgt = NULL;
- 		goto error;
- 	}
+diff --git a/drivers/platform/raspberrypi/vc-sm-cma/vc_sm_cma_vchi.c b/drivers/platform/raspberrypi/vc-sm-cma/vc_sm_cma_vchi.c
+index 77a9b81de..25564bdd4 100644
+--- a/drivers/platform/raspberrypi/vc-sm-cma/vc_sm_cma_vchi.c
++++ b/drivers/platform/raspberrypi/vc-sm-cma/vc_sm_cma_vchi.c
+@@ -349,7 +349,7 @@ struct sm_instance *vc_sm_cma_vchi_init(struct vchiq_instance *vchiq_instance,
+ 	/* Create the thread which takes care of all io to/from videocore. */
+ 	instance->io_thread = kthread_create(&vc_sm_cma_vchi_videocore_io,
+ 					     (void *)instance, "vc-sm-cma-io");
+-	if (!instance->io_thread) {
++	if (IS_ERR(instance->io_thread)) {
+ 		dev_err(vchiq_instance->state->dev,
+ 			"%s: failed to create SMIO thread", __func__);
  
 -- 
 2.46.0
