@@ -1,94 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.36
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798105245;
-	b=EDjxNK2Y/K1siJZQBrUhDsMjsA0TUsOi+n9zQtXHXh6fbRcRZp22fN0D7Aaut39YS2Er
-	 u52Dup0wEiUSbwbmF/tZpG9fIbt/XjkwkwXuOWdy+6bE3dNim1Nm+4k+SBpSmYD64V3rP
-	 4gPzQ53BMq7xKWFbAqupy++8wl39+NZoHbajFCEjcyQDyfE6np88HBn6nTT7zDzZsZXtX
-	 13CwaIUOSh8xuun3kc7xb72ESgVbQCSuES+oY8/Ge9OZtypqf7Ij783s+ZPM/TooBjFao
-	 HdGwsd/JRTsYAfP6byDWvjQVbao5rYmsKh5sjVce9s7PpmaIVnQZf4jsvRbxM594glQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798105245;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=KutcAAFHDiHdESVC/lbSinGH83h7iWLatTzV7r5TDEM=;
-	b=cncLCIuo3ziTa0uNnZx4SvQBwQTqx4DtjAW8GGAwa+b7Qu53mZMxX1C8MxxpxITuCEHj
-	 hQZOfRWOy4NFQK7lMH/2IeLv83w450VAssPqpO59k4CdATQNSVEQwrBVClgJIVh51xjKd
-	 uaMCfyCbGS51Xt29/S7Cm0ZbmsDM3nWI1N1f4d10nU82UCFVI9/Nlyi+FHlYpRTjVV+6x
-	 klH+cSx7b2PKcca13CgOVVSRDbeuHpPdnFw+m2tLHUYp3LQjeFB9pUpqnNBuTrtkVEx04
-	 KPhNCpXPjDk10vSo1KX3CK467WdfFNvC1vt3Ss5gb8JJTPtbV6EAMVWj/SrO2XcDIRQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=C9ncquYf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.36
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013036.outbound.protection.outlook.com [40.93.201.36])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.195.37.255
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798105311;
+	b=wzIdIgpR/SL5tx9JLXs6vJEor90p5Y90lTWSubD1Eg6MBKZdvDFjF13buTph4L7WPC50
+	 rUYxjqlMyUgf+JhRuhN0z21HUdg12lTOxlROAp27NfjK54v5+YIJnHdwMBJU1U18qTtTJ
+	 MAK8UNJultMp12gElLlU6lz/98S1U771thCz7VM+hoe9qw9c19es6TXfsqqoQ5lo8TvEj
+	 VNyzJ6KFZoZ0cfXhcBH63eqVNEA42aoFY+bMZC6gEUzbcYXPOiWIsxcWsabtWrBT7qTn+
+	 8xNtdpLII8cMyHJn81Y5IhPX/K7Wb0QvkD2BIthtRsWQezkNVvFL/tYs+080NzDAPJQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798105311;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=B/2Re8i2YoUQgvAfJe43jnweKf8eFQSZ8w8QpEdAQf0=;
+	b=Jdye/j43Ue99hXGWsGuqfU7Rcmyv4n4Cm5dpIr3gkgKoBnP9cDCgdJ0ima0VCzmw+rVf
+	 B/A9BmjE0Sgs/fh04nlJC71oW9n97Xkdn+QaM9GS9olTROmTNMs4RVr1X/flyJ6qaLAs+
+	 2QTvhIxepUo+ctpWdO98+izmBVO0v/7yW0cBJ4V/b4Xo64I0AXeFprmtHT2njJbgjjjz+
+	 uMzHJW+ROW+eUC+UyX7y4goUH4g9JJTAUUyYEhxlzytEQR1aAloF+Kupn9ktpVcshewPf
+	 CPKU9H/Kk1qBJndxqMpTeuSSgulBncqXvht4zpZtOn0YA8mKvdkkWCgSX3GO+XQa0Tw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=dreschner.net;
+	spf=pass smtp.mailfrom=dreschner.net;
+	dkim=pass header.d=dreschner.net header.i=@dreschner.net header.a=rsa-sha256 header.s=202602 header.b=ltH3EQCw;
+	arc=none smtp.remote-ip=159.195.37.255
+Received: from server-g12.dreschner.net (server-g12.dreschner.net [159.195.37.255])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B480606A31A;
-	Thu, 24 Dec 2026 09:40:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B480606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1CA3606A31A;
+	Thu, 24 Dec 2026 09:41:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1CA3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=dreschner.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dreschner.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=C9ncquYf
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vXDBdaXTE5HvnE/ey2dNDkOzEmSN6xDEyfNoB83V+K1WBebItUnDNnSvC5iBljeoslHW9Vd9a8tb8QkzOg3FVnUXDgncrmIeEY1Hm505F5pOFsaDPv7Gr589EnWoC+3UHWiUD4e/q4gb9cYF8FT+6ru68jjwKVT8LpSUcjkiQ2YIr4/1SHmKuaWL3Gjly7VmHXzK+ZxcD4j5pm1QXtglB/oIOcHtAwLJYbWwcCDmdXPUHgYehO9WUUaG95yNwYOE/t/jC7f91JglgseEVScyk/fTBzuxY/pNuyf6GPwbAAnXBjwUtU8/BRitgVkU77QvwkqgH17hZtdF8EkbA9W6fA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=KutcAAFHDiHdESVC/lbSinGH83h7iWLatTzV7r5TDEM=;
- b=IHRe6P+QG0zgqhn828BfPMcaB2a/xKGc/hjEQF8iiEObZveQzIYkWoVNIKc88LFA3f3M+6O+T8S8Dz14/unWBbs3KfxgwDf+vC2SZOchzl+a7+Jc/Zld/PSrz9fY+dFB4BrWa0H0HU7OzNJoxyISermDg/iyf+4lDrar006UZ3bEFiKLU9fo2Uzkk6PaTwHMwK6jKm8TZG6Y3lhQuLHvIRVV+7SlFMu6uvOQbZyhGbr7dmS7kzB2aW1Aha7gjgex0QmJNIEkCKQilnKUaXy6N9Y5OPxsUoNhmS868Gcf0jpu8yELYguTqCeaekr0LIv9w6ofThMmmJL0mstkF+JuuQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=linux.alibaba.com smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=KutcAAFHDiHdESVC/lbSinGH83h7iWLatTzV7r5TDEM=;
- b=C9ncquYfFb9aJsFppnUVaePDve7Z5vu8SSMgTgwac6sinExRkv+NCCa50KNqW09FFF3SZgNS+xESc8HaauOtGEILYMyLu2y1qikj10j/SU96hy7WVMBd+XzhdO0ky6WJbk+yHd58QydJZLxkGSTlF/VEHrntCFVJheeWp3U4nA0=
-Received: from PH7P221CA0066.NAMP221.PROD.OUTLOOK.COM (2603:10b6:510:328::29)
- by SJ2PR12MB7920.namprd12.prod.outlook.com (2603:10b6:a03:4c6::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Thu, 24 Dec
- 2026 09:40:39 +0000
-Received: from PH4PEPF0000B60E.namprd21.prod.outlook.com
- (2603:10b6:510:328:cafe::48) by PH7P221CA0066.outlook.office365.com
- (2603:10b6:510:328::29) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12 via Frontend
- Transport; Thu, 24 Dec 2026 09:40:38 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- PH4PEPF0000B60E.mail.protection.outlook.com (10.167.243.89) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.0 via Frontend Transport; Thu, 24 Dec 2026 09:40:38 +0000
-Received: from [192.168.0.108] (10.180.168.240) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 24 Dec
- 2026 03:40:33 -0600
-Message-ID: <226894f0-4872-4037-9a2c-8ffb96368e7a@amd.com>
-Date: Thu, 24 Dec 2026 15:10:13 +0530
+	dkim=pass (4096-bit key) header.d=dreschner.net header.i=@dreschner.net header.a=rsa-sha256 header.s=202602 header.b=ltH3EQCw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=dreschner.net;
+	s=202602; t=1798105308;
+	bh=x+g+QtYBEWvQrqKKFB9nEjtH65lS0v5Ps/Z50KhzLXs=;
+	h=From:To:Cc:Subject:Date:From;
+	b=ltH3EQCwPOsG3P2U1wEFuyPxrjgUg2DiPGsrTQztUKqvJsp4G81hdn5MQGFQwj5UU
+	 y6BepX9mtlhz3K+iasuytIXIX9mtN+8SvZz3ByjbV9nNFbD2RfdpK90hHv1SrdCyi2
+	 +8fUV7bfufZC8s+Q7tFFaOdiAuCi2VmyTVIM/qe27kKNA7b0Kcv2eZTfPvk9tF1E9o
+	 JXV5/VMqghhY2wkC4wvikrrdYqrpWBmRYq2SQIuYSiaYFdT5P/VMIo9rHLDmimHFId
+	 OrmJid9sJu7zzvIvYWdByHvfYa9L0Dhy/zvR5CJbGz/EYvh8Mll9whjpFA/9m2tjFe
+	 mQGxPYjhuu0XqGkLRVc4h1Y55pmvyrke31YjzqUxeLIXYFlBWrH3nZWfsGBocTAMlr
+	 n+HKFFFukImXrLGqAZAXASs5q0S84gCmp78mGetxj184gQfYwjSpHBcH0Y7TxybxzI
+	 H2ShbYdcYfxsX08R8OF4Q1tq1kjX7FaXfyM44Gfnc3ag4cBQx5UMLBHnKn2dGVGdld
+	 j0OHFFKZQ2r0hjhgvOqUgt30dKhyvNedNcRS6OigF5FzjOlZOAmRhL6N8uRHlCvHxP
+	 n2gX1SvN8P6CQVBcW4qCnBiz6kKusJKnGZc5gLwskxkWNQnMRXPvYYCZEgF4abbIlY
+	 U0LJUR4nQOy0ilGIn+b7/0aQ=
+Received: from tuxedo.lan.heidelberg.dreschner.net (p5dc2d0f4.dip0.t-ipconnect.de [93.194.208.244])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by server-g12.dreschner.net (Postfix) with ESMTPSA id 7501B5F7C9;
+	Thu, 24 Dec 2026 10:41:48 +0100 (CET)
+From: David Dreschner <kernel-2026@dreschner.net>
+To: axboe@kernel.dk
+Cc: jack@suse.cz,
+	dlemoal@kernel.org,
+	cassel@kernel.org,
+	linux-block@vger.kernel.org,
+	linux-ide@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	David Dreschner <kernel-2026@dreschner.net>
+Subject: [PATCH] blk-mq: release driver tags of requests that were not dispatched
+Date: Thu, 24 Dec 2026 10:41:35 +0100
+Message-ID: <20261224094135.3646592-1-kernel-2026@dreschner.net>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,262 +75,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] KVM: SVM: Wake vCPUs with pending IRQs when the GA
- log overflows
-To: Guanghui Feng <guanghuifeng@linux.alibaba.com>
-CC: <bp@alien8.de>, <dave.hansen@linux.intel.com>, <hpa@zytor.com>,
-	<iommu@lists.linux.dev>, <joro@8bytes.org>, <kvm@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <mingo@redhat.com>, <pbonzini@redhat.com>,
-	<robin.murphy@arm.com>, <seanjc@google.com>, <suravee.suthikulpanit@amd.com>,
-	<tglx@kernel.org>, <vasant.hegde@amd.com>, <will@kernel.org>,
-	<x86@kernel.org>
-References: <20261217144344.508071-3-guanghuifeng@linux.alibaba.com>
- <20261224080719.180959-1-guanghuifeng@linux.alibaba.com>
- <20261224080719.180959-3-guanghuifeng@linux.alibaba.com>
-From: Sairaj Kodilkar <sarunkod@amd.com>
-Content-Language: en-US
-In-Reply-To: <20261224080719.180959-3-guanghuifeng@linux.alibaba.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
- (10.181.42.219)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH4PEPF0000B60E:EE_|SJ2PR12MB7920:EE_
-X-MS-Office365-Filtering-Correlation-Id: 682f69b9-3a79-4b50-ee7f-08df61a1f80e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|261223233116899003|82310400026|1800799024|23010399003|376014|36860700016|7416014|11063799006|4143699003|56012099006|261009220027099003|6133799003|261009223027099003|261009221727099003|261009223327099003|261009221227099003|18002099003|22082099003|261026121527099003|261102130727099003|261022075727099003|261028144727099003|261021123027099003|261022105027099003|261021135927099003|261022113327099003|261021121427099003|261026140227099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	Sl/lcgI43w1F5EZPn5hwMG3QwGSkeIX6cBWNoAoFAy58dqBb78GKl2PTinlRLL/RRDFLQH+wNdv/cG4yOXzVfKx0nv+NCr38LKMLQQtjfQS1tL5cQv5QDIwvnygGboWBzDczlvL0tWaKmmtHREWM1MHos5aGMI5aPd/VGJxLPyit0oX5isjWVnWfk9JVSVT5KAX9nN3iyLEKmrpRcv2Dk9JPxp+zJIUqD8/TS+ZSrFUsMi59IqBuG46T0H3HU7N++94h2r1NquibH/4wkpyIPYzHVJ6319+IXruhicvZGS58hk5XjfqeZfkIZb8LbTC9KXBti8mVFrXT6Gzt+zsFrvCcdjLy84r0g8CcJwV1WZwdbWc48VRyFqICyq8n3lTX2Ap46FVx+/XrNudZrIhyjx+fcktHg0MDrC9wVzD7aLSJ3FByfZ8BpkV6nGd24O+N5SG636jDPVqbBaDoYeBBr3mnyGYTSnGQ9fQdGquCXn+z+ckiIXDTW+MkCtzW/ehqF6pPfMNRDW9zPY13uuOjdQf4zBvQQyjvmE/RqhQSDAmJOZTFasPpJVWTCiqDJpqgeKDR5eFwZo5azTrgG5pGPijJoQoaw4jbRrKXZKHm43w0Fa4L9bUSV+1b3sD9Q52ElrY05BI/kS4gyyVCsVPdxl873GVRNkTNr3TymuhxiMn6dSyjDf2wSFR5McSpUyI1VP6GtMXlQK7X27RBG9L2gA==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(261223233116899003)(82310400026)(1800799024)(23010399003)(376014)(36860700016)(7416014)(11063799006)(4143699003)(56012099006)(261009220027099003)(6133799003)(261009223027099003)(261009221727099003)(261009223327099003)(261009221227099003)(18002099003)(22082099003)(261026121527099003)(261102130727099003)(261022075727099003)(261028144727099003)(261021123027099003)(261022105027099003)(261021135927099003)(261022113327099003)(261021121427099003)(261026140227099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	TEmfPkg0+AeRozr5A2ciPCtlUadgzxGycSYzTC+AEhEOPvwWSbJFSp1sczIJwao0ryjZNAZAPb4TZl/D7O5iJkmeXj3xhluNMyNBFbEWDDfIyDPytVAsdqIleBDLWdyehIBYlcvi6Ir6dPKQeib/uNdSImJ/m533qmrSU39IHQtJp3IJ2Kpq241DWorCTwf3flQmT1OJlgC1yJtPMCkaMCtzqBfffG7BbmemhGL9sO8z9V3NFOX3h9VpZAAg+yLmULfb4i8seebxn2IIyQ64m5qAp8YjdSXC5AoPJjNZH5ag96BqsBPVj0CFMAZR3ZmYjf+UEGbaaXKZZsbvqnfJ0pP3JtrFig3l8sjGqjCVNOvMuB9JnoiuKbs4r5WKvpgkWqWibttIPn2n8tx4VnWE3Bbbq4+6QVhOBE4kqJBv42WsQewk+hagFf6Haa1nJ/+p
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 09:40:38.8448
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 682f69b9-3a79-4b50-ee7f-08df61a1f80e
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	PH4PEPF0000B60E.namprd21.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB7920
+Content-Transfer-Encoding: 8bit
 
-On 12/24/2026 1:37 PM, Guanghui Feng wrote:
-> Register the GA log overflow notifier exported by the AMD IOMMU driver
-> to compensate for wakeup notifications discarded on overflow, a gap
-> left by commit af47b0a24058 ("iommu/amd: Handle GALog overflows").  A
-> single delayed work item on system_dfl_long_wq coalesces overflow
-> bursts, and scans are rate-limited to a minimum interval of 100ms
-> between admissions under kvm_lock.  That interval separates the starts
-> of two granted scans, not an end-to-end bound on wakeup latency.
-> 
-> The scan walks vm_list under kvm_lock for its whole duration, with no
-> allocation and no VM references, and reads the IRR backing page
-> directly to wake vCPUs with pending interrupts.  It does not filter on
-> blocking state or APICv activation: both checks are racy and a hard
-> filter could skip the wakeup this scan exists to recover.  GA log
-> overflows are rare, so the long lock hold is acceptable; cond_resched()
-> between VMs yields the CPU but not kvm_lock.
-> 
-> On teardown, unregister the notifier and wait for synchronize_rcu()
-> before cancel_delayed_work_sync() so no new work can be queued.
-> 
-> Fixes: af47b0a24058 ("iommu/amd: Handle GALog overflows")
-> Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
-> ---
-> v2:
-> - Rate-limit scan admissions under kvm_lock with a worker-owned absolute
->   monotonic deadline (100 ms minimum interval); an early arrival retries
->   against the same deadline instead of being pushed back by each
->   notification.
-> - Document why blocking state and APICv activation are not hard filters.
-> - Simplify commit message.
-> 
->  arch/x86/kvm/lapic.c    | 61 +++++++++++++++++++++++++++++++++++++++++
->  arch/x86/kvm/lapic.h    |  2 ++
->  arch/x86/kvm/svm/avic.c | 48 ++++++++++++++++++++++++++++++--
->  3 files changed, 109 insertions(+), 2 deletions(-)
-> 
-> diff --git a/arch/x86/kvm/lapic.c b/arch/x86/kvm/lapic.c
-> index 884568923044..d89d2fcdc578 100644
-> --- a/arch/x86/kvm/lapic.c
-> +++ b/arch/x86/kvm/lapic.c
-> @@ -840,6 +840,67 @@ int kvm_lapic_find_highest_irr(struct kvm_vcpu *vcpu)
->  }
->  EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_lapic_find_highest_irr);
->  
-> +static bool lapic_has_pending_irr(struct kvm_lapic *apic)
-> +{
-> +	int vec;
-> +
-> +	for (vec = 0; vec < MAX_APIC_VECTOR; vec += APIC_VECTORS_PER_REG) {
-> +		u32 *reg = apic->regs + APIC_IRR + APIC_VECTOR_TO_REG_OFFSET(vec);
-> +
-> +		if (READ_ONCE(*reg))
-> +			return true;
-> +	}
-> +
-> +	return false;
-> +}
-> +
-> +static void kvm_wake_vcpus_with_pending_irr(struct kvm *kvm)
-> +{
-> +	struct kvm_vcpu *vcpu;
-> +	unsigned long i;
-> +
-> +	/*
-> +	 * Read the backing page directly: irr_pending is only a software hint
-> +	 * that hardware posting does not update.
-> +	 *
-> +	 * Do not filter on blocking state or APICv activation: both checks
-> +	 * are racy.  A vCPU can block right after the check and hardware can
-> +	 * set IRR right after the read; the atomic IRR update and the
-> +	 * IsRunning decision that discards the GA log entry have no
-> +	 * software-visible ordering barrier, so a hard filter could skip
-> +	 * exactly the wakeup this scan exists to recover.  Waking a
-> +	 * non-blocking vCPU is a harmless no-op, so scan broadly.
-> +	 */
-> +	kvm_for_each_vcpu(i, vcpu, kvm) {
-> +		if (lapic_in_kernel(vcpu) &&
-> +		    lapic_has_pending_irr(vcpu->arch.apic))
+Since commit 613471549f36 ("block: Do not pull requests from the scheduler
+when we cannot dispatch them"), __blk_mq_do_dispatch_sched() allocates the
+driver tags for a whole batch. If the driver refuses the first request,
+blk_mq_dispatch_rq_list() releases only its tag. The others go to
+hctx->dispatch with their tags.
 
-Hi Guanghui,
+If another queue that shares the tags becomes active now, hctx_may_queue()
+allows fewer tags. If the other requests already hold that many, the
+refused request gets none, and they wait behind it. The queue stalls until
+another queue is marked as idle.
 
-Instead of defining new function to get the pending irr, you can use the
-existing kvm_lapic_find_highest_irr() to determine if the vCPU has any
-IRR bit set.
+Release the tags of all requests that were not dispatched, like their
+budgets. blk_mq_prep_dispatch_rq() allocates new ones.
 
-Thanks
-Sairaj
+This happens behind SATA port multipliers with command-based switching,
+because libata refuses commands while another device is active. In a VM
+with a simulated one and three devices, a test that forces this order
+stalled 32 writes for 6 s in 8 of 9 attempts, and in 0 of 9 with this
+patch.
 
-> +			kvm_vcpu_wake_up(vcpu);
-> +	}
-> +}
-> +
-> +bool kvm_lapic_wake_vcpus_with_pending_irr(ktime_t *next_scan,
-> +					   unsigned int min_interval_ms)
-> +{
-> +	struct kvm *kvm;
-> +	ktime_t now;
-> +
-> +	guard(mutex)(&kvm_lock);
-> +
-> +	/* Time scan admissions under the lock, not the worker starts. */
-> +	now = ktime_get();
-> +	if (ktime_before(now, *next_scan))
-> +		return false;
-> +
-> +	*next_scan = ktime_add_ms(now, min_interval_ms);
-> +	list_for_each_entry(kvm, &vm_list, vm_list) {
-> +		kvm_wake_vcpus_with_pending_irr(kvm);
-> +		cond_resched();	/* yields the CPU, not kvm_lock */
-> +	}
-> +
-> +	return true;
-> +}
-> +EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_lapic_wake_vcpus_with_pending_irr);
-> +
->  static int __apic_accept_irq(struct kvm_lapic *apic, int delivery_mode,
->  			     int vector, int level, int trig_mode,
->  			     struct rtc_status *rtc_status);
-> diff --git a/arch/x86/kvm/lapic.h b/arch/x86/kvm/lapic.h
-> index c44764aa207f..a7026e273b32 100644
-> --- a/arch/x86/kvm/lapic.h
-> +++ b/arch/x86/kvm/lapic.h
-> @@ -171,6 +171,8 @@ int kvm_apic_set_base(struct kvm_vcpu *vcpu, u64 value, bool host_initiated);
->  int kvm_apic_get_state(struct kvm_vcpu *vcpu, struct kvm_lapic_state *s);
->  int kvm_apic_set_state(struct kvm_vcpu *vcpu, struct kvm_lapic_state *s);
->  int kvm_lapic_find_highest_irr(struct kvm_vcpu *vcpu);
-> +bool kvm_lapic_wake_vcpus_with_pending_irr(ktime_t *next_scan,
-> +					   unsigned int min_interval_ms);
->  
->  u64 kvm_get_lapic_tscdeadline_msr(struct kvm_vcpu *vcpu);
->  void kvm_set_lapic_tscdeadline_msr(struct kvm_vcpu *vcpu, u64 data);
-> diff --git a/arch/x86/kvm/svm/avic.c b/arch/x86/kvm/svm/avic.c
-> index 96ca39c0045f..4358c9c2c276 100644
-> --- a/arch/x86/kvm/svm/avic.c
-> +++ b/arch/x86/kvm/svm/avic.c
-> @@ -17,9 +17,12 @@
->  #include <linux/kvm_types.h>
->  #include <linux/hashtable.h>
->  #include <linux/amd-iommu.h>
-> +#include <linux/jiffies.h>
-> +#include <linux/ktime.h>
->  #include <linux/kvm_host.h>
->  #include <linux/kvm_irqfd.h>
->  #include <linux/sysfs.h>
-> +#include <linux/workqueue.h>
->  
->  #include <asm/irq_remapping.h>
->  #include <asm/msr.h>
-> @@ -279,6 +282,41 @@ static int avic_ga_log_notifier(u32 ga_tag)
->  	return 0;
->  }
->  
-> +/*
-> + * Minimum interval between scan admissions under kvm_lock. GA log overflows
-> + * can burst, and each scan walks every VM while holding the lock.
-> + */
-> +#define AVIC_GA_LOG_SCAN_INTERVAL_MS 100
-> +
-> +static void avic_ga_log_overflow_scan(struct work_struct *work)
-> +{
-> +	/* Only this non-reentrant work item accesses the deadline. */
-> +	static ktime_t next_scan;
-> +	unsigned long delay = 0;
-> +	s64 remaining_ns;
-> +
-> +	if (kvm_lapic_wake_vcpus_with_pending_irr(&next_scan,
-> +						  AVIC_GA_LOG_SCAN_INTERVAL_MS))
-> +		return;
-> +
-> +	/*
-> +	 * Retry at the existing deadline, even if the notifier already
-> +	 * queued another run while this one was in progress.
-> +	 */
-> +	remaining_ns = ktime_to_ns(ktime_sub(next_scan, ktime_get()));
-> +	if (remaining_ns > 0)
-> +		delay = max(1UL, nsecs_to_jiffies(remaining_ns));
-> +	mod_delayed_work(system_dfl_long_wq, to_delayed_work(work), delay);
-> +}
-> +
-> +static DECLARE_DELAYED_WORK(avic_ga_log_overflow_work,
-> +			    avic_ga_log_overflow_scan);
-> +
-> +static void avic_ga_log_overflow_notifier(void)
-> +{
-> +	queue_delayed_work(system_dfl_long_wq, &avic_ga_log_overflow_work, 0);
-> +}
-> +
->  static int avic_get_physical_id_table_order(struct kvm *kvm)
->  {
->  	/* Provision for the maximum physical ID supported in x2avic mode */
-> @@ -1342,12 +1380,18 @@ bool __init avic_hardware_setup(void)
->  		enable_ipiv = false;
->  
->  	amd_iommu_register_ga_log_notifier(&avic_ga_log_notifier);
-> +	amd_iommu_register_ga_log_overflow_notifier(avic_ga_log_overflow_notifier);
->  
->  	return true;
->  }
->  
->  void avic_hardware_unsetup(void)
->  {
-> -	if (avic)
-> -		amd_iommu_register_ga_log_notifier(NULL);
-> +	if (!avic)
-> +		return;
-> +
-> +	/* Stop the IRQ thread from queuing any more work before cancelling it. */
-> +	amd_iommu_register_ga_log_overflow_notifier(NULL);
-> +	cancel_delayed_work_sync(&avic_ga_log_overflow_work);
-> +	amd_iommu_register_ga_log_notifier(NULL);
->  }
+If libata reserves the port for the stalled device, the other one has to
+wait as well. When forced, two devices stalled for 6 s to more than 60 s in
+3 of 10 attempts, and in 0 of 20 with this patch. On 6.12.122, they stalled
+for more than 200 s.
+
+Claude Code (claude-opus-5-6) found the cause, wrote the patch and this
+changelog, and tested it in a VM.
+
+Fixes: 613471549f36 ("block: Do not pull requests from the scheduler when we cannot dispatch them")
+Signed-off-by: David Dreschner <kernel-2026@dreschner.net>
+---
+
+Notes:
+    The stall happened on 7.4-rc2 and on Debian's 6.12.122, with mq-deadline,
+    bfq and kyber, but not without an I/O scheduler.
+    
+    Tested only in a VM, with KASAN and lockdep. The speed did not change.
+    Under load with three devices, I saw the stall only with a libata patch
+    that I was testing.
+
+ block/blk-mq.c | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/block/blk-mq.c b/block/blk-mq.c
+index 5ae22d556..e5b488267 100644
+--- a/block/blk-mq.c
++++ b/block/blk-mq.c
+@@ -2072,9 +2072,9 @@ static enum prep_dispatch blk_mq_prep_dispatch_rq(struct request *rq,
+ 	return PREP_DISPATCH_OK;
+ }
+ 
+-/* release all allocated budgets before calling to blk_mq_dispatch_rq_list */
+-static void blk_mq_release_budgets(struct request_queue *q,
+-		struct list_head *list)
++/* release the budgets and driver tags of requests that were not dispatched */
++static void blk_mq_release_budgets_and_tags(struct request_queue *q,
++					    struct list_head *list)
+ {
+ 	struct request *rq;
+ 
+@@ -2083,6 +2083,7 @@ static void blk_mq_release_budgets(struct request_queue *q,
+ 
+ 		if (budget_token >= 0)
+ 			blk_mq_put_dispatch_budget(q, budget_token);
++		blk_mq_put_driver_tag(rq);
+ 	}
+ }
+ 
+@@ -2172,11 +2173,12 @@ bool blk_mq_dispatch_rq_list(struct blk_mq_hw_ctx *hctx, struct list_head *list,
+ 			blk_mq_is_shared_tags(hctx->flags));
+ 
+ 		/*
+-		 * If the caller allocated budgets, free the budgets of the
+-		 * requests that have not yet been passed to the block driver.
++		 * If the caller allocated budgets and driver tags, free those
++		 * of the requests that have not yet been passed to the block
++		 * driver. The refused request may need one of these tags.
+ 		 */
+ 		if (!get_budget)
+-			blk_mq_release_budgets(q, list);
++			blk_mq_release_budgets_and_tags(q, list);
+ 
+ 		spin_lock(&hctx->lock);
+ 		list_splice_tail_init(list, &hctx->dispatch);
+
+base-commit: 83264369f1ff6e6ae52d2fe3e9dda6d34a003b5d
+-- 
+2.56.1
 
