@@ -1,86 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798127660;
-	b=ox9WdRPAisUfwP2t5nmPdglM4v0HpT80G7k0wVY0mQAHf2tw449PmErayJyO79Iepe4U
-	 LNLtl2Lhc2S72eITzeV8KNQ6kbxhRz9FO9vnxlQKVvxJ2GdBoTTMLQuwSTVEmtG2LQWIS
-	 FhSoFnLzZTXj6LF4YuaJinZCGFgNni9wZynq14krEIRg5sBuRC+dSmFAq489aboh+7dBD
-	 cLYSE/hwd95CnhADoO40+blz9q2ZvI3FLPA8sSxB51Cu4WhlLVuGmolnzeg4+ggGWYBhi
-	 q1zfqp9kx0TiNMgj/HRzZD79OybaYoYd8bSYJTIyGsaAENEvMMrmHUT6P4CHQCYhWug==
+	t=1798127744;
+	b=upLyVGxbS+/nri+4kHkMBxkKjGw4IkRlv9ISZTHMtWyZnvtx2ZLazglRbeL3ryX4glqw
+	 +Ntd6ZmKV0+iHlx6/iuw1XTE+Fo0d/fh6LYohIr46tcGS3hCD6HakdeiQqWNJOYLG4ryh
+	 XIdsSV8UKv7be8LycLPzcBMETnmXQgSgm+GPFwTsqEqNuY1AzSmoWDrbBRD34/eKIrIjt
+	 Uw5OKISacVApsNn/f0+hNVZ/S7IfGaH1CdaF31Zt8vTWQi8h+ek6BGkp4LLQUJxrwP7Rf
+	 jZBoYrKcybBwvRt4gDmOXO7zFgWkVQagxZuMVg2b9s100m8J9Y/vgBs5VIVGtljscuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798127660;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
-	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
-	bh=KGZLXPH9egl+Yy4JXChcPgdWr2Jm9CYIHP9kcTJiuYM=;
-	b=H7ZhUFoQMPiLoi9skzVya4jtPR44a9/+09xRIEOFR8q1j1Ab83FnOo6+ayKrZ2WBk8yg
-	 HLDAYxEUDxJhYtGUHFpeMW1ojABjvFz65ajdqNes56KtoYhp9tYXSWZbw1kw07v+v07qF
-	 i/Hrc6y3vYFeo9kulZgXuxVTHSZQa25WBPZUT8rrQ+idunrncihpPqfydK4Pt+qaWx/Iy
-	 TPkmbHANTO9jdjvBjvbvY97px41RajlVzqfPW227Xel43hGKFvHTPeqfOtAc2iyPa+nq/
-	 yhDSOiuPNUkunMEcGt9vKhcpdGBhDrUPem62MEEq1rJO4HtODbiEGzoe0z46ibXXgdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798127744;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=f8T6ZNYmh4TLUANUEB6NyaDH8vXTVstfd4VFTDZyfVI=;
+	b=3ropS737SGEI7jo+K8VP2F13//ivJnIPt1AjyIVkMEuTh8bBKddGc0bcJMrcB1HaFavb
+	 sSDCwkDTcoIYiUms9egmRqx4UwG8Xa+i8ebBThXC3Nivmor+PnHQsY2Y+yetyy+L4flCR
+	 Fmxw7QQlzi9wysnNFa8O8L77txA4a1nlfgMlFIF0767XU3b6luTRsC70qy5yesPe3HxPq
+	 yQlD0BjOTqDZyYU1I1Q10EVdjFSM/UbR2H50YmhSOVZO0435Vws2xZgbCNvixNuo0FcyM
+	 l/PQBIcXVrM9KchG2ajVnor4ed6ThYcer/cCE9gCrF+xkcm4OPxD+oS8APRMW+vdFtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vGJsumZM;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=o9aNfoIt;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5464606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 15:54:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5464606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1CF0606A320;
+	Thu, 24 Dec 2026 15:55:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1CF0606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vGJsumZM
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so20375615e9.3
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 07:54:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798127658; x=1798732458; darn=vger.kernel.org;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=KGZLXPH9egl+Yy4JXChcPgdWr2Jm9CYIHP9kcTJiuYM=;
-        b=vGJsumZMWUEAP06qx0AWGV6PE6XBbjVOoNphnemQYG/jVykmkpGMRNea/0IDMB2mOr
-         mHQa32/8F4MfeeKrEOzd9VQYapRy9UhGb2QQqXYTRNvrYnzZxaKV3pDfIFC+uvMltofj
-         Pop9e4iu60nz/HMXqQuA3QwWI8XoRIfb2d0aHW2hGm9bygaYwbgVRD0NQXk33LM8TmNN
-         WsHel4DUA7fbjlWtBZbH+h32fa0sIA9wxyYJMMaf8a+iYGJTnAucUnyIdvYIS7C6fWER
-         rEPSG9E6FQpyFp0EvHKa9rsKzLelB+y0OMQo4nj5e0yiu0ao6uTI4M7zL2jIx/+AhIzs
-         n0uQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798127658; x=1798732458;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KGZLXPH9egl+Yy4JXChcPgdWr2Jm9CYIHP9kcTJiuYM=;
-        b=iFworuOUsEgza0Mp7wsN1Ad3hPwHXSLSUa74pDcwdINJJ0/zxqIxNGlXs1Hp56Huf0
-         7ChxQUAuhMeYJLKqtHjRUst8LINVo10agHxZi3Q4ahcJGPnsuJxNeiT7VDrSrlDmR5D/
-         eiFLJBUtgqxvjVGvInKrrkKtkv93sJ/agCo/gcsre0FWroC5NW+/JooKTJJYQ0Byhhk0
-         BtOSR0Nf8qWpjyn64AiR6LZVBEAHQ694FJp1RW12bvHQFzS2Io7QRJUxm4qboze9TU4q
-         vn4UIm/9WPMmgmlN1L/CxiPCh6dvftlGEIp6zSiuHSp+c0gux7mAtkukF5j0Pcb015kx
-         Zrvw==
-X-Forwarded-Encrypted: i=1; AL+hErE+M2qCqmdzVmZOnX9FXqGJ9KmkXUz8jEEj1mSPv9BeG0Ct/OLPssSWSz9y8Lc0cCAaUrrD9fT8JRCfoXM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHHm5T8CyDh8joev4XzdfgCbeMDIb767rvLDf9myj7fHWpTP5vQ
-	NNPIV2iBDcZfNjmYLN3EPfIjjlkoDs+b98yNq2aUnXECFkzKideGZKeS
-X-Gm-Gg: AZFdTZf8/GZ1PuLWINoxagpH5V56ewGAaPAavAPB81uIgZw57Ij0ory9EGgYG0eRj+F
-	Q2917lgesBTEepPyAWXEwraG9Tt4sTTPZJsyee1FZEr9W6OQja8yY7O51fNL+5gdspB/i6T9e9c
-	dI95ef9kJDn+JloGS1Fyc4M/NbmKFd/W/wSYHPIaGi3YFRIDdltBsqq0EqRZLVkBCCtHuYSjvuX
-	UEw43Fzk+nNJi2A2qzh9kYVlZL2GdlUueNpHkRYRnxvgCeAoNwzdNAAYeF6X3fer4iJtwTi446H
-	h8dJ8XK5oZP/QwgHK7vMC0D2tc8e2ZLP59vyanqBkYS7UQSNc2kS9D9WajQdMrpKoc9GBQqJ37a
-	5EEkHk9rfv48eCa7PYA6EZgVYI8RTpyIEAzZEblO4UX5l6PJgDFk0iwLNOhasujbjTrQenOt5Eq
-	dPX0PMnovlxydtWOumrBU5sgf3Og1IkTX6RQY3eqqE+hhvyx056TLtoJZvTWMfx2Ljos0+zcONe
-	xYDb6Mj/xJRn3/Eg48Kcdo5XCli6O23Wp3QOSjZ2XR/WmICDezlG+Ih+wZTD7M2kkyH51OCJ8Q5
-	SmfVc7WMSr7eGKbz6aapNZBq2d3irhsEuvx4wKpSWd705AJorgSpsIY68Q==
-X-Received: by 2002:a05:600c:3e19:b0:4bd:b783:56d8 with SMTP id 5b1f17b1804b1-4bdcf8b913bmr153413925e9.26.1798127657856;
-        Thu, 24 Dec 2026 07:54:17 -0800 (PST)
-Received: from smtpclient.apple ([45.128.223.51])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e93f2sm449341665e9.5.2026.12.24.07.54.13
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Thu, 24 Dec 2026 07:54:17 -0800 (PST)
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=o9aNfoIt
+Received: from [11.0.0.10] (unknown [11.0.0.10])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id E3A9F53403A4;
+	Thu, 24 Dec 2026 16:55:34 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1798127735;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=f8T6ZNYmh4TLUANUEB6NyaDH8vXTVstfd4VFTDZyfVI=;
+	b=o9aNfoIto4g6L3UamFXWx9iwZOTW+91unFzRBZwyO1gdvqMxbFbH74T4qU/gq1gTnN72jc
+	Du+IAThb1RP2yjhlPo+xSSs6T2ATCKEKtGh3eNWqkX9L3ppSPqIylJCLyGQSRWmcdmOHcp
+	r4pWERdl19KbQQR1nsep8ad3rRxZJGY=
+Message-ID: <b399b731-54d7-4401-a4dc-d67f3d49c41c@ixit.cz>
+Date: Thu, 24 Dec 2026 16:55:34 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,39 +59,100 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.600.51.1.1\))
-Subject: Re: [PATCH net v6 0/2] net/sched: cbs: fix 32-bit rate conversions
- and slope tearing
-From: Jack Wang <163wangjack@gmail.com>
-In-Reply-To: <20261222215348.740ffaed@pumpkin>
-Date: Thu, 24 Dec 2026 23:54:00 +0800
-Cc: Jakub Kicinski <kuba@kernel.org>,
- netdev@vger.kernel.org,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@google.com>,
- Elena Salomatkina <esalomatkina@ispras.ru>,
- Simon Horman <horms@kernel.org>,
- Jesus Sanchez-Palencia <jesus.sanchez-palencia@intel.com>,
- Jamal Hadi Salim <jhs@mojatatu.com>,
- Jiri Pirko <jiri@resnulli.us>,
- linux-kernel@vger.kernel.org,
- Paolo Abeni <pabeni@redhat.com>,
- Victor Nogueira <victor@mojatatu.com>,
- Vinicius Costa Gomes <vinicius.gomes@intel.com>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/3] Touchscreen wakeup for the OnePlus 6 and 6T
+To: emcp@enser.io, Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>,
+ Matthias Schiffer <matthias.schiffer@ew.tq-group.com>,
+ Vincent Huang <vincent.huang@tw.synaptics.com>,
+ Abel Vesa <abelvesa@kernel.org>, Casey Connolly <casey.connolly@linaro.org>,
+ Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Roman Vivchar <rva333@protonmail.com>, linux-input@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261224-b4-rmi4-wakeup-v2-0-a8e05f66d2ff@enser.io>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ xsFNBF5v1x4BEADS3EddwsNsvVAI1XF8uQKbdYPY/GhjaSLziwVnbwv5BGwqB1tfXoHnccoA
+ 9kTgKAbiXG/CiZFhD6l4WCIskQDKzyQN3JhCUIxh16Xyw0lECI7iqoW9LmMoN1dNKcUmCO9g
+ lZxQaOl+1bY/7ttd7DapLh9rmBXJ2lKiMEaIpUwb/Nw0d7Enp4Jy2TpkhPywIpUn8CoJCv3/
+ 61qbvI9y5utB/UhfMAUXsaAgwEJyGPAqHlC0YZjaTwOu+YQUE3AFzhCbksq95CwDz4U4gdls
+ dmv9tkATfu2OmzERZQ6vJTehK0Pu4l5KmCAzYg42I9Dy4E6b17x6NncKbcByQFOXMtG0qVUk
+ F1yeeOQUHwu+8t3ZDMBUhCkRL/juuoqLmyDWKMc0hKNNeZ9BNXgB8fXkRLWEUfgDXsFyEkKp
+ NxUy5bDRlivf6XfExnikk5kj9l2gGlNQwqROti/46bfbmlmc/a2GM4k8ZyalHNEAdwtXYSpP
+ 8JJmlbQ7hNTLkc3HQLRsIocN5th/ur7pPMz1Beyp0gbE9GcOceqmdZQB80vJ01XDyCAihf6l
+ AMnzwpXZsjqIqH9r7T7tM6tVEVbPSwPt4eZYXSoJijEBC/43TBbmxDX+5+3txRaSCRQrG9dY
+ k3mMGM3xJLCps2KnaqMcgUnvb1KdTgEFUZQaItw7HyRd6RppewARAQABzSBEYXZpZCBIZWlk
+ ZWxiZXJnIDxkYXZpZEBpeGl0LmN6PsLBlAQTAQgAPgIbAwULCQgHAgYVCgkICwIEFgIDAQIe
+ AQIXgBYhBNd6Cc/u3Cu9U6cEdGACP8TTSSByBQJl+KksBQkPDaAOAAoJEGACP8TTSSBy6IAQ
+ AMqFqVi9LLxCEcUWBn82ssQGiVSDniKpFE/tp7lMXflwhjD5xoftoWOmMYkiWE86t5x5Fsp7
+ afALx7SEDz599F1K1bLnaga+budu55JEAYGudD2WwpLJ0kPzRhqBwGFIx8k6F+goZJzxPDsf
+ loAtXQE62UvEKa4KRRcZmF0GGoRsgA7vE7OnV8LMeocdD3eb2CuXLzauHAfdvqF50IfPH/sE
+ jbzROiAZU+WgrwU946aOzrN8jVU+Cy8XAccGAZxsmPBfhTY5f2VN1IqvfaRdkKKlmWVJWGw+
+ ycFpAEJKFRdfcc5PSjUJcALn5C+hxzL2hBpIZJdfdfStn+DWHXNgBeRDiZj1x6vvyaC43RAb
+ VXvRzOQfG4EaMVMIOvBjBA/FtIpb1gtXA42ewhvPnd5RVCqD9YYUxsVpJ9d+XsAy7uib3BsV
+ W2idAEsPtoqhVhq8bCUs/G4sC2DdyGZK8MRFDJqciJSUbqA+5z1ZCuE8UOPDpZKiW6H/OuOM
+ zDcjh0lOzr4p+/1TSg1PbUh7fQ+nbMuiT044sC1lLtJK0+Zyn0GwhR82oNM4fldNsaHRW42w
+ QGD35+eNo5Pvb3We5XRMlBdhFnj7Siggp4J8/PJ6MJvRyC+RIJPGtbdMB2/RxWunFLn87e5w
+ UgwR9jPMHAstuTR1yR23c4SIYoQ2fzkrRzuazsFNBF5v1x4BEADnlrbta2WL87BlEOotZUh0
+ zXANMrNV15WxexsirLetfqbs0AGCaTRNj+uWlTUDJRXOVIwzmF76Us3I2796+Od2ocNpLheZ
+ 7EIkq8budtLVd1c06qJ+GMraz51zfgSIazVInNMPk9T6fz0lembji5yEcNPNNBA4sHiFmXfo
+ IhepHFOBApjS0CiOPqowYxSTPe/DLcJ/LDwWpTi37doKPhBwlHev1BwVCbrLEIFjY0MLM0aT
+ jiBBlyLJaTqvE48gblonu2SGaNmGtkC3VoQUQFcVYDXtlL9CVbNo7BAt5gwPcNqEqkUL60Jh
+ FtvVSKyQh6gn7HHsyMtgltjZ3NKjv8S3yQd7zxvCn79tCKwoeNevsvoMq/bzlKxc9QiKaRPO
+ aDj3FtW7R/3XoKJBY8Hckyug6uc2qYWRpnuXc0as6S0wfek6gauExUttBKrtSbPPHiuTeNHt
+ NsT4+dyvaJtQKPBTbPHkXpTO8e1+YAg7kPj3aKFToE/dakIh8iqUHLNxywDAamRVn8Ha67WO
+ AEAA3iklJ49QQk2ZyS1RJ2Ul28ePFDZ3QSr9LoJiOBZv9XkbhXS164iRB7rBZk6ZRVgCz3V6
+ hhhjkipYvpJ/fpjXNsVL8jvel1mYNf0a46T4QQDQx4KQj0zXJbC2fFikAtu1AULktF4iEXEI
+ rSjFoqhd4euZ+QARAQABwsF8BBgBCAAmAhsMFiEE13oJz+7cK71TpwR0YAI/xNNJIHIFAmX4
+ qVAFCQ8NoDIACgkQYAI/xNNJIHKN4A/+Ine2Ii7JiuGITjJkcV6pgKlfwYdEs4eFD1pTRb/K
+ 5dprUz3QSLP41u9OJQ23HnESMvn31UENk9ffebNoW7WxZ/8cTQY0JY/cgTTrlNXtyAlGbR3/
+ 3Q/VBJptf04Er7I6TaKAmqWzdVeKTw33LljpkHp02vrbOdylb4JQG/SginLV9purGAFptYRO
+ 8JNa2J4FAQtQTrfOUjulOWMxy7XRkqK3QqLcPW79/CFn7q1yxamPkpoXUJq9/fVjlhk7P+da
+ NYQpe4WQQnktBY29SkFnvfIAwqIVU8ix5Oz8rghuCcAdR7lEJ7hCX9bR0EE05FOXdZy5FWL9
+ GHvFa/Opkq3DPmFl/0nt4HJqq1Nwrr+WR6d0414oo1n2hPEllge/6iD3ZYwptTvOFKEw/v0A
+ yqOoYSiKX9F7Ko7QO+VnYeVDsDDevKic2T/4GDpcSVd9ipiKxCQvUAzKUH7RUpqDTa+rYurm
+ zRKcgRumz2Tc1ouHj6qINlzEe3a5ldctIn/dvR1l2Ko7GBTG+VGp9U5NOAEkGpxHG9yg6eeY
+ fFYnMme51H/HKiyUlFiE3yd5LSmv8Dhbf+vsI4x6BOOOq4Iyop/Exavj1owGxW0hpdUGcCl1
+ ovlwVPO/6l/XLAmSGwdnGqok5eGZQzSst0tj9RC9O0dXO1TZocOsf0tJ8dR2egX4kxM=
+In-Reply-To: <20261224-b4-rmi4-wakeup-v2-0-a8e05f66d2ff@enser.io>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <6F3464E3-3804-4F75-BD12-E94A020B81AF@gmail.com>
-References: <20261209121301.66308-1-163wangjack@gmail.com>
- <20261222125056.04d147c0@kernel.org> <20261222215348.740ffaed@pumpkin>
-To: david.laight.linux@gmail.com
-X-Mailer: Apple Mail (2.3864.600.51.1.1)
 
-On Tue, 22 Dec 2026 21:53:48 +0000, David Laight wrote:
-> I do wonder whether there is just an excess of precision
-> and there is no real requirement for 64bit values at all.
+[...]
 
-Fair point. Either way, it's not worth doing that for this 
-edge case, I'll drop patch 2.
+> Tested on a OnePlus 6T on v7.4-rc3 with all three patches. With nobody
+> touching the phone, "rtcwake -m freeze -s 30" slept the full 30 seconds
+> with no attention interrupt (8 of 8), and "-s 600" the full 10 minutes
+> (11 of 11); without patch 2 it came back after 3 to 4 seconds, one
+> attention interrupt each time (3 of 3). Tapping the dark phone woke it
+> 18, 100 and 413 seconds into a 10 minute sleep (3 of 3). With wakeup
+> disabled the supplies are cut as before and it slept the full 30 seconds
+> (8 of 8). Not tested on the OnePlus 6. On next-20261221,
+> dt_binding_check, dtbs_check and a W=1 build of rmi_i2c.c add no
+> warnings.
+> 
 
-Thanks,
-Jack
+Hello Erik,
+
+Do I understand right that any tap now wakes the phone? If yes, that's mostly 
+undesired outcome.
+
+I sent RFC [1] which address the gestures (e.g. double tap, or swipe, etc.)
+as a separated input for system and compositor to listen to and wake up the 
+system from suspend, while accidental or normal interaction with touchscreen 
+keeps it off. This pattern was seen in at least three touchscreens used on 
+sdm845 phones, so I would assume Synaptics isn't an exception.
+
+Thank for working on this
+David
+
+[1] 
+https://lore.kernel.org/all/20261104-ft5x06-double-tap-v1-0-5a1bd80449cc@ixit.cz/
+
+[...]
