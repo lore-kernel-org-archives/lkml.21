@@ -1,62 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798124663;
-	b=1xA9XICXeMwP+gbE1urf60i2PZ6xrC9i2tfCyzlYyEAW9Ye5ChFrMLD5X36TPAQ4fXhj
-	 90jsdQ6dJ52OFi8QbA5KvqBLlNkuNudCiJyqqw3zGQs69Z5Ya7bsRm02VQbj4/DMog9ve
-	 YIBnGTirpShWA2XXvTEQGlFB+dXv/XeEtLx1zLU202MI6a1TSOHfNl5RReTXVBfOBy66F
-	 1OXXPfqqq2kVXTybqjebcOxJl4OpLsXcK+ouV7NDJ/7mNH8XYVs00HCkEgnNqzJyKPhnQ
-	 knCvpuooNo6j94xOsBvEnVm60iATWTf3GojGJCicRc7iYjKm4Cu8SypZfDPrcwNazcw==
+	t=1798124664;
+	b=RIIKHWAVWEdAvFricrXZr2Urgu8GYg+i/vSYuMgUjjuQp6KyyfNRPjsU81fbGzKkZ5iW
+	 OJuf085LCMDJefal81YZLXFLPIQc1KTNejAzRGwW57g7UpFkZWmH+S7HVlg+qU2HhtH8a
+	 MGp+xo7GCfb2159C3ThiUO3ScO8Ma6Pll0Zn7qSqD8YF8CYFdyPtWDFo+JYpLr/JU57qi
+	 dZIv+7icwl6O31pSYe8x5BNKS973gvBxPlXEJeHoxc9fTgko6gNJ+qmlkYx9ke9QOW9eA
+	 3S5OimDb6zMkKes+QJWC3IVJhUUb1GoPyLwd4hsBwHBTA+rt0bjFaQy1IwudA7jbbDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798124663;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=7+Lfu0nZMFpKjAwwq+VfgZMWob9v1ymm7EDNWZE2zy0=;
-	b=1rxlxxO4SW6J35DBSZeU0LtbeBSn1+E42M45OhwgNw1un2NXUSctL0aPrGhYy73J9YyT
-	 8NQW7+NQ02C58emLj+gxDAcyoGSavhg3ic9GZp44zpPeHBUZKlnpDal5hCW9M9vfcB+mv
-	 8WOQn9Vgwac35d4TzQODVW5/EGv/0WvhMY/AYLZQKa99B9z3mVhGT5cvsbPEy6WO7j+ib
-	 mjsIHgqjL2kSfGtkFJWxxVUHdA/2udiVBEbpyZbU6Fh/PX/VBgAv1QZN8NouVmT49kG8U
-	 sWfWZx1L+7TJMDLeqJi6YAaeFYcw9+4wr+kbBSwFx+lRBKoinpZxwIVYadpNy4yRLDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798124664;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=zTeaCySuh0Uhe5OKE7alLlm5Oxb+HItYJfVLJ6VFKtg=;
+	b=Vi0C3xW1dp2BbVunhPvxY10n97GpJXaO8e5pQdhNupBqfq+MGXFCP+D2sERCRukpFRKL
+	 xiA1mna5zZ34sPCTEjlA+J0pmiZCRp2sCGWH9azZUG41uDNc8kKAkov7hlUaf62S6GFIw
+	 3ET3F5ypXDmhmpTuOrKWUAm1s9R9YruQWtRXbngJl2AakJLmCgEj3ih8R+TH1btZVthGM
+	 pUcs0he2NjuExP829OwdNwBhIU8tjnKOEuFZkWKDjQz8xEax46M56oa0Uh6mn483z91Rq
+	 IQPuGlFT1cqYgVedMK0CZG4rujNh9mgG4o288vwO7rKSFAH3xbGZag/8g3pe2J02f/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i5+i8eAi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U39UfYDS;
+	arc=none smtp.remote-ip=209.85.215.180
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0DB8606A31F;
-	Thu, 24 Dec 2026 15:04:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD5FE606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 15:04:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD5FE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i5+i8eAi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8321E1F000D9;
-	Thu, 24 Dec 2026 15:04:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798124663;
-	bh=7+Lfu0nZMFpKjAwwq+VfgZMWob9v1ymm7EDNWZE2zy0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i5+i8eAivBA/0Ug73CPZ+7pcsytt+66wog/lsh1RAZ42yYUcewOoQ9psWgLbyhHTm
-	 QmMNt4j8uKVjBqivwPd1xIBOrOfboIzX6SiKJswUUyKjtQKudaDI+kgZm0Pn22XEzU
-	 DBXrJw+3ANHBV871AAgtDsd7+y/xubJMpEmcwfYBJPwdIKMFitUzaa4nkwdAU0ExIu
-	 azDjHL8kSBi0QWepCwMiGxCbDB6sqA8yCig4A0pOEerjfW4ihKbtcCVWC2IGplzoW+
-	 Zs4NdRKmOMv3FSRY7xf2wt12sHQ+lqn167ZkvJalgQcOrF+76BB7XcvQG29S03bJB8
-	 4YRQaeoD1TSPw==
-From: Chuck Lever <cel@kernel.org>
-To: Jeff Layton <jlayton@kernel.org>,
-	NeilBrown <neil@brown.name>,
-	Olga Kornievskaia <okorniev@redhat.com>,
-	Dai Ngo <Dai.Ngo@oracle.com>,
-	Tom Talpey <tom@talpey.com>,
-	Daejun Park <daejun7.park@samsung.com>
-Cc: Christoph Hellwig <hch@lst.de>,
-	linux-nfs@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U39UfYDS
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce1b6a65227so1318037a12.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 07:04:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798124663; x=1798729463; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zTeaCySuh0Uhe5OKE7alLlm5Oxb+HItYJfVLJ6VFKtg=;
+        b=U39UfYDS5sY6MWZ2iTF4vYtwhKBFCEOuDyu0bNi/dcZnubJa0Ln92nqN/SiYoO+iQC
+         Rerj4487sO9XaslENGigJMFQZP8K/2oJyAI7mLVtuaOu90cXLevhT7isJ7hzzFucRlmp
+         VM72vBeqmFH7vUvr+SQ0hsdalbvr7tEvPVLEXbFBhBgsGa7TgDRyjy5rRALtZICQXBii
+         DZ1685KSBPP+ju+QsoexxnltWA0PSaMdQIALDTQcSEncXTlfrNaOYID3BMe9b/eOiUQ0
+         OWo7wqbtX7Nls7ilS+c66Lojcv6abjp1dD4KFOh5n76bVLuRSHHQDBIBxCTlPk5qcrco
+         +OgA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798124663; x=1798729463;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zTeaCySuh0Uhe5OKE7alLlm5Oxb+HItYJfVLJ6VFKtg=;
+        b=YKH0zQw4mqjSU/P5AkXXFuZ+pn983Lz1Jmtfii5juFIfLBPmj9uBsqbEJ1P/QKshLW
+         LSkdg8mAjHRD1ymsWcQ/YqHqZVawR5PPu6qsxvLKo8UDQZamSa7rDVi8eRZ1JZvXQ4Li
+         4pBtOA+ql3h7Ms9fsFVu5xmuJMShjCs1hZIiG4pP+tN+nNAh1EEtVsm1Yqv9AtCgtb1x
+         ANoMT8M/jK+aGk6JTZ2XN2xC7fHHFN7mNXbw8wUstoMiwDXoRKrYPUVqIp9hmtjUUlnQ
+         WRoqQN2OWv03hoTkQ8L/w8iMwLls4EjyOn86N1TapKwKi1GpRYeK5obiawUXhlqy+D7p
+         BbYA==
+X-Forwarded-Encrypted: i=1; AL+hErGJNbmVABf8xV71cNEbKEsTZ7ZRVPQ5tFm3LYi0iQ5tXPuljetdpeBhw9f9oUj/wOb4CzGWu25BIIsBqKM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGyFF6uJtcO7Md6tZ7LHKTsNkPUvoLbA5Er8fWXQlrG5uj6N22N
+	1lm6cBd2BmUPXxVwwX8E89I798zr0ExSHz7+Z2fmw5RrN4Snx/jNKobV
+X-Gm-Gg: AZFdTZc4B6GJu0RntBjd/bkJgIiO3B1vpJ29jBLZxhW3rer/Z4ABAtxO6Ex6G8d2Vfh
+	EPqvaVbBgwLRu9GL+8NQZqwVq61sBHg60iJuo7cbUz6r1Wkz6O9MYDBxY2kBol72/Ww2wsYA9aK
+	j7XybmSjnLvXGqLJMTXn2UXGml5CHS2zmVCez9XAjCbplcHDBUIxQqqLd0wSqc/2lR9xEZvnU7G
+	egFwI+mDiNX69ZxOjisLLpKX86eLB+HUX+BEWpR2Np0uy9ibJczAGuSnZYT9frPTnOTkkedxMIN
+	2M6DIjJrarhmrBNW4gdXY5sioY5V7FY524KE7J9MdRm/LQs2uyj2eMidgfhvV5PZrpmoMdDhLlG
+	WVpgRi4f1iXCDBe8QrcwKftAlJcP9V8O8l7Bb+GdsaNfO/2Jk4ax0x7N+67+O32cvNHzaae4c7X
+	HCEdVqMeAxJT2Vt67ES6rUMhRG3VABBm8kiYn3csIZeKwQgfDe3J3Y9HwjwE75xA1E1rjsIYlAk
+	TdK4CC9bZaoN0+uQccORSKGKzKdt1eP46TIkKf5DV+KbE5For1PKl++4r6/OqoOInPf+0Cu/HrB
+	Vn1lcAaKYLlLjx74KKsX9/jxHJnOW6rG7eu7+rhYW0RjCkrOnOIqbLZhjfGNgt5sr/IG4KuzGWi
+	8r0QU1Fo0wY9MWm9BqoU3qRTT+jMyAI4BsPD5xSF/NpG762/6oQ==
+X-Received: by 2002:a17:90a:e7c7:b0:3bb:8691:cc99 with SMTP id 98e67ed59e1d1-3bbbbbc87f3mr7913721a91.59.1798124662769;
+        Thu, 24 Dec 2026 07:04:22 -0800 (PST)
+Received: from localhost.localdomain ([2405:201:301c:f8cd:18ea:31bc:2e02:6ee1])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd1ef9af6sm6797720a91.1.2026.12.24.07.04.19
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 24 Dec 2026 07:04:22 -0800 (PST)
+From: Aryan Sinha <sinha.aryan03@gmail.com>
+To: Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: Dave Stevenson <dave.stevenson@raspberrypi.com>,
+	Jai Luthra <jai.luthra@ideasonboard.com>,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	pdaejun@gmail.com
-Subject: Re: [PATCH 0/3] nfsd: two cases where a layout recall is given up too early
-Date: Thu, 24 Dec 2026 10:04:19 -0500
-Message-ID: <179812464404.1482525.17878053441848243445.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261223-nfsd-layout-recall-lost-v1-0-8ba00d1a531e@samsung.com>
-References: <20261223-nfsd-layout-recall-lost-v1-0-8ba00d1a531e@samsung.com>
+	Aryan Sinha <sinha.aryan03@gmail.com>
+Subject: [PATCH 3/3] platform/raspberrypi: vc-sm-cma: Drop unused fd import path
+Date: Thu, 24 Dec 2026 20:33:36 +0530
+Message-ID: <0b3d77c48ede41bc669f95f4a0d18ed964c74c16.1798124500.git.sinha.aryan03@gmail.com>
+X-Mailer: git-send-email 2.46.0
+In-Reply-To: <cover.1798124500.git.sinha.aryan03@gmail.com>
+References: <cover.1798124500.git.sinha.aryan03@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,30 +103,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Wed, 23 Dec 2026 18:24:04 +0900, Daejun Park wrote:
-> nfsd gives up a layout recall too early in two cases. Without a
-> backchannel it drops the layout, and the operation that waits frees
-> blocks the client still writes to (patch 2). After a lost reply it
-> fences a client that is alive (patch 3, which needs patch 2).
-> 
-> Conflicting operations now wait for a layout holder that cannot be
-> reached. In my tests a write took 103 seconds instead of 0.2 when the
-> holder was dead, and a LAYOUTGET took 182 seconds instead of going
-> through at once when it was alive without a backchannel.
-> 
-> [...]
+The only caller of vc_sm_cma_import_dmabuf_internal() passes -1 as the
+fd and has already checked that the dma_buf, is not NULL. The
+dma_buf_get() branch is never used, and it also checks for NULL where
+dma_buf_get() returns an error pointer.
 
-Applied to nfsd-testing, thanks!
+Hence, Remove the fd argument and the dead code from here.
 
-[1/3] nfsd: split two helpers out of the layout recall code
-      commit: 241a6fde23f163edb5917d86d668fa520a29c4b0
-[2/3] nfsd: keep a layout whose recall has no backchannel to go out on
-      commit: ce43bcc29905c8dc07c86c1b535d043d96bf4ee4
-[3/3] nfsd: ask again when a layout recall gets NFS4ERR_RETRY_UNCACHED_REP
-      commit: d39ea3e34f3512a39dd9222027224ed69c2508c0
+Signed-off-by: Aryan Sinha <sinha.aryan03@gmail.com>
+---
+ drivers/platform/raspberrypi/vc-sm-cma/vc_sm.c | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
---
-Chuck Lever <cel@kernel.org>
+diff --git a/drivers/platform/raspberrypi/vc-sm-cma/vc_sm.c b/drivers/platform/raspberrypi/vc-sm-cma/vc_sm.c
+index d9535b88f..e40c801f0 100644
+--- a/drivers/platform/raspberrypi/vc-sm-cma/vc_sm.c
++++ b/drivers/platform/raspberrypi/vc-sm-cma/vc_sm.c
+@@ -404,7 +404,6 @@ static const struct dma_buf_ops dma_buf_import_ops = {
+ /* Import a dma_buf to be shared with VC. */
+ static int
+ vc_sm_cma_import_dmabuf_internal(struct dma_buf *dma_buf,
+-				 int fd,
+ 				 struct dma_buf **imported_buf)
+ {
+ 	DEFINE_DMA_BUF_EXPORT_INFO(exp_info);
+@@ -420,13 +419,7 @@ vc_sm_cma_import_dmabuf_internal(struct dma_buf *dma_buf,
+ 	int status;
+ 
+ 	/* Setup our allocation parameters */
+-	if (fd < 0)
+-		get_dma_buf(dma_buf);
+-	else
+-		dma_buf = dma_buf_get(fd);
+-
+-	if (!dma_buf)
+-		return -EINVAL;
++	get_dma_buf(dma_buf);
+ 
+ 	attach = dma_buf_attach(dma_buf, &sm_state->device->dev);
+ 	if (IS_ERR(attach)) {
+@@ -770,7 +763,7 @@ int vc_sm_cma_import_dmabuf(struct dma_buf *src_dmabuf, void **handle)
+ 		return -EPERM;
+ 	}
+ 
+-	ret = vc_sm_cma_import_dmabuf_internal(src_dmabuf, -1, &new_dma_buf);
++	ret = vc_sm_cma_import_dmabuf_internal(src_dmabuf, &new_dma_buf);
+ 
+ 	if (!ret) {
+ 		/* Assign valid handle at this time.*/
+-- 
+2.46.0
+
