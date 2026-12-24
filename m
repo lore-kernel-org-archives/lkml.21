@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798134657;
-	b=N09hMshc/rDULI850n6LE9+Hc+yqVhMHp9S2juG4OjPqTyHo6F4m9K51/TPjok26lLZZ
-	 V+FciwfRYEABcWHIxctwOULiadMikMkqMu+oco9+MvkARztVha/H6WOGOSL7fb9jc0At0
-	 MYzSRG7ftT0Mj9ZkprFjs+Ss4EZDrZd2FeosEIW5DTdJqkD9vHFPBTYVQBiD+AeZn4jf+
-	 X3YIM4nSk0Qg/UfMSvsjLdqWxMKUyygdKypO1rdGTqZ5FQjwbs8F65dzHYBrieKIes5Nx
-	 zJzQZ/Q0/NK6rIS04vVOXXrDZVHWCL7G2mxYesrgrBiXWd4775h5ZEObFm2cxVF4eWA==
+	b=CO3LMYh+ZlxHDsWRaKcE1/0yfl3T6jVon/rNWTGaaQEYtM9xayCJTOqMjl/fc6zLKec4
+	 KIhU8Np+IxIcXzwNgIkeS58w05JMulVF2TgHR81NGItZ0JJxHmwRkr4gKf/tsGbmGmGvZ
+	 NG4mlhyaZIPRLCQGZxd+IUGdT0MSziFiUS2Ms0qdpQ/C3gPy7k7a07iMgV5kq/UUXDdLq
+	 SOTLyovK9yLTJq5zKO4PC1naeTXD34XOI+uIaeWZGNXahbS6Kufm+u1fAUImF0E8nOiv+
+	 q6+v9L3+YhMYZI2h/r339safU1lNwcstV13XzRBRlPdTDFVm+SuuoG6EQYFQqlUhIiQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798134657;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gZqr7s/42KpWSP1EMljbA0EW+kjytag8StZmSldeGlA=;
-	b=SFfyn2+++MBS5ftj1XlN1fwNLvGbZo4+/kCLeV1iFEKqE7NEL+YGVSerofrlsCKtSktq
-	 Wo+FedicAJ1ItyGtHLF8eFXkBzd6ccl3oYHM///9ZhUTP/OxuaV+LV7DWv0KXK1dQtodt
-	 SjvAamNSkCbzobgpnvEYQm+v3lWYpKTa5o/wo5DSwd4901O5gGcnoVlO8dNLla+X4CvSG
-	 8dG5jspffEM2hBaIMedHrzpJbht2ihaFszLhem8jWrpDqQiph1cdMwkFA3L1QYGsPVhOD
-	 qc7emAkOSq2ho5gIj75iLFsg4roDtj3NTPN9IozT1KyxUV1YmgMeiNalNv8junZzYuw==
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=d4en3wD/0cO6KnRkOTENnQhxOcLtDZIuT0J0AbMHY3c=;
+	b=Nm2c4CHnF+bwzXPBmvgVpV7vyrQkneR8uPPz7CiuJHIHRm8yh35vo59bIUJaWf3O2FAw
+	 wtHrc+XugQGA14UwT+3bFUkvL8JFzPSLgSaFIyPf7HUwmNMoqbXlQOV6CZtEWxufd4tY7
+	 ajkxkL7COvjFjRaxH0lQW5wA0e7ZyKVZ4tz/nCjcqyL2yA/s9LORnSyeU88AEwEPP4o6B
+	 OylRAa1xSVsRua6e3Tk/Vcs9O7jOuztwMOIE4OwdaT3F4QXQJ70QJuwAi1qv7Q2/fCBPR
+	 Ts/RfgMkxG3Zc++BmQBLCXTacsGXHw312Ynoc6JXdKLQVgfmgosZMgxpRv+6hNHD8+A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hFq8twVb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngX1zlGc;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37CCB606A324;
-	Thu, 24 Dec 2026 17:50:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3389606A31A;
+	Thu, 24 Dec 2026 17:50:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hFq8twVb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngX1zlGc
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798134657;
-	b=1EaP5I1Wx1xactVYbrmMF8VOyO2aujVbioFauQBa6yWtgm8I04tSphhVgJvqAYXnNCuR
-	 qJYGq+7Lem+0/DGjGmdyJWKjrsVxOFMx6qmznVef3E1Gr4DFLqkFoe3vWP8azAZp5svhn
-	 pCAnRIrnVxOWn1o2YOGlBg+CajViAOxp8kLE1AUlYzrpHp5vbb9CJSoqlBGZ9chKbh3Ka
-	 4YAhXM+lx2JnrKDwf3BJhaMR5rYIbvqTBrg8krHZF4rer5xhK4kqar+6dm7K0QwQCvqBz
-	 1v7LveLPgksjn9JUjcliXF0vFAMIrqdKlpgdU4UDGNt7k9dhS2BnPamUy1S2JLbH3Kw==
+	t=1798134656;
+	b=bvjgE8b7wDI7/Twl7QoA8PUPLS9EXlrp9E2lR2/0bVeCK0jIVcE/deaIiS1WLlGfpyWH
+	 CkQFszmXfNoXzRETaDPL5Qp0mPtT8o/s2swNxNntLp9Cu030BQgbfJ2cnVMbW5hYYbcjx
+	 psR0fie65/FSPe7GAoiXgtZ2JUtzF1sxFnQjJjktRcIPHTLe8f2a10dOEXh81USnKLsvD
+	 8jtlqsRYUMP4w74X654AvrEEGQvFNYQtJ0P4jcTEcFWTpdV1p72HyJfX6yQAnDlsMO0Xu
+	 QCX7sOjgFwBR+hwl7dZuzxgbxVQOAMyX8LClDCloNSAXkAtlDY7dPb7U1zWkMiKk40Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798134657;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gZqr7s/42KpWSP1EMljbA0EW+kjytag8StZmSldeGlA=;
-	b=vQ+1L4c8OhSzdIcbJhwPbAIyFu+1pWRBbRu/Lq9z6SEm4+G8rYXmgK1kVxTvEt9tcDLn
-	 4siKtV/9D8WQHE4VM6N3v1g49w2uxXNw5dHoappYCOXCKfpXLI0/Lt0J7kajEvTbpQT9c
-	 3qUeksrxhE62NYREEPGHHr8hrMyUNI1OxAkUpCjKtPZzxNrdUSEWxhCTlqt4GdhiQUZuu
-	 9wpl/kCaORfSZRg4xsShUBj7LecRJNFyE+kC54Z+f425RDVwQ8m6Losja9eeZ94lnogIe
-	 ARYdvYawc/F1lyaJH/Gd3YbRZb0o1FHAs072d6QNzlC3fIXvEBQBsINtXBoyPYXuXhA==
+	c=relaxed/relaxed; t=1798134656;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=d4en3wD/0cO6KnRkOTENnQhxOcLtDZIuT0J0AbMHY3c=;
+	b=E4Y/RuwgxDoV8M+xFOGxhEP0Kvg5cJnoSNBpaPLvx/qtPeQF+BASvSihXOUlD//or4kF
+	 JWa5TEBRW295fxkJyHeWpM6IK/qUrJ1YLBsZQPiQg36oNS+S1JiUe7OKmb9V43awUs0cW
+	 TbwMxLnblR0fu4hlNe9vwkp5aV11xWvYts5BAMTrRQtAcv93bkKt2NmnVlnyXodr8gaip
+	 Eb7OHBFKyMJBTQUV/GxgeY3iSOfS3JlJ816z84R3+OMqpCkeV35gtd5xD5tVPRGab409v
+	 +bGKbrOiZVOS1uoTSCtM7HKv28jAhuySghxCIIGQnySc4Se0ZNkU7FVoRa4plqyTR4A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 93DF61F000DA;
+	by smtp.kernel.org (Postfix) with ESMTPS id 4BF461F000D9;
 	Thu, 24 Dec 2026 17:50:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798134657;
-	bh=gZqr7s/42KpWSP1EMljbA0EW+kjytag8StZmSldeGlA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hFq8twVbxkivJnhZCNafFPHh3asCI25p4hR190eca53pgSnndh/NbZb9Ibmh90aTk
-	 95kmrsqM6p93shRIMH5Q3UniPg7V+7VKVPDZWG8a6wdAsrA31WF/1fzRc71xwsmW7T
-	 jNZrHvXpcoEFyKBXt1y9lhiSb3iec21thKzTDJeBBFBu4Y+X07tRJ0wjX/bOFyZKYg
-	 FA6zCqxw8gA7xuVHP16Ao/OC73v7qCHfnuScBOdtIA8807aILJuSvSkz0y5tYo3DUx
-	 pLrqa0mPH6DnKR5G34V+4/At/3BaUSV/BtiM5HRVFP0nMZqLLRVC6aA0oPZEqqI2pG
-	 494ISYuHoxvKA==
+	s=k20260515; t=1798134656;
+	bh=d4en3wD/0cO6KnRkOTENnQhxOcLtDZIuT0J0AbMHY3c=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=ngX1zlGckjyJb8OGD6v9o1xT9TCnai9LMjCgNNdz3hUAHX4yx30+lv3tgtdZCJ8so
+	 bdvGeT2S2uHwWU5jcE/qwp2oh4wTzUE9s9TRc0lr4/IGf1e9skjbplqU0pq0Val5Rb
+	 EmsRTkXVhYpAH69gHjbfb65y4u/PtjlxgVJrx7MmlqjJ7orpYCimsYtM4901hLqa90
+	 NwBP2iqYfwaNjnzMVS3cUjoyAUgioQ8i/RQe/xvt+ixrmPN5Z1sOwUajcX97jTMvGy
+	 jN7kEDXkWWlbZyGobc+ofVmMgYp8l7yZjetuhwpSue1qdyzmUKPZ8Rywh17U6jjYCQ
+	 GsVlN/xiXBROQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2489157642;
-	Thu, 24 Dec 2026 17:50:56 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id D0E115764F;
+	Thu, 24 Dec 2026 17:50:55 +0000 (UTC)
 From: Ahmed Abdelfattah via B4 Relay <devnull+me.ahmedabdelfattah.dev@kernel.org>
-Date: Thu, 24 Dec 2026 19:50:53 +0200
-Subject: [PATCH 1/3] KVM: nVMX: Restore VMX operation in SMM when no vmcs12
- is loaded
+Subject: [PATCH 0/3] KVM: nVMX: Fix KVM_SET_NESTED_STATE in SMM without a
+ current VMCS
+Date: Thu, 24 Dec 2026 19:50:52 +0200
+Message-Id: <20261224-kvm-nvmx-smm-vmxon-v1-0-4be7f5c5a435@ahmedabdelfattah.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,102 +85,80 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-kvm-nvmx-smm-vmxon-v1-1-4be7f5c5a435@ahmedabdelfattah.dev>
-References: <20261224-kvm-nvmx-smm-vmxon-v1-0-4be7f5c5a435@ahmedabdelfattah.dev>
-In-Reply-To: <20261224-kvm-nvmx-smm-vmxon-v1-0-4be7f5c5a435@ahmedabdelfattah.dev>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBCF4avIrDtggkTrVaQLjVMdS6JkNAji3
+ Y129fgW7z9AKDAJ1NkBgSILzz5BvTKwY+sHQu6TQefaKK0M/qJDH92O4hymnT12FbVFX5p3VVp
+ IxyXQl/cn2nz+lq2byK53Cc7zAu1AfTx2AAAA
+X-Change-ID: 20261216-kvm-nvmx-smm-vmxon-b8ea4d76987c
 To: Sean Christopherson <seanjc@google.com>, 
  Paolo Bonzini <pbonzini@redhat.com>
 Cc: Vitaly Kuznetsov <vkuznets@redhat.com>, 
  Jim Mattson <jmattson@google.com>, kvm@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798134655; l=3094;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798134655; l=2725;
  i=me@ahmedabdelfattah.dev; s=20261106; h=from:subject:message-id;
- bh=xQSbrgMHJFmdMoz8CXq39tXv0o/oVzcN+8lbF2LAUcw=;
- b=Yw5qmjjw9l2kxiZTuqvnfyq1iIcye1uYzRq/9LwHOJFF3LOZp2p29pNuN4Xp36sdRcX7bzzpR
- ooRdu99Op4KBq7/FKEm/G5wenEST+3ltG4GRWRrVSkcbfjsL3CzY4f3
+ bh=lHGqQA/Qotxp68DD8RFXP58UvRBJCtNtUqB8uv7+OFk=;
+ b=slFGj835ntdrpbL7f5hzMnhsXVSFzG2CE6ZEvxh/fcYywvzMgP2MU0mztqgdqov/PBVRekf6B
+ WdgCGHYXDsmD4WUoWLFQ0llKGn1Qfd6md84846XxO7/ZUppu6cvubMN
 X-Developer-Key: i=me@ahmedabdelfattah.dev; a=ed25519;
  pk=DHEHKU4PddrkJ/iYMZpwyyXsFyIQ6ySjTttKLrt9YqI=
 X-Endpoint-Received: by B4 Relay for me@ahmedabdelfattah.dev/20261106 with
  auth_id=1438
 X-Original-From: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
 Reply-To: me@ahmedabdelfattah.dev
-Content-Transfer-Encoding: 7bit
 
-From: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
+KVM_SET_NESTED_STATE returns before it processes the SMM flags when the
+state has no vmcs12, i.e. when the vCPU executed VMXON but has no
+current VMCS.  A vCPU saved in SMM in that state comes back in VMX
+operation while still in SMM, so the SMI handler's intercepted CR4
+writes get #GP.  Patch 1 fixes that.  Patch 2 adds a nested state round
+trip to nested_set_state_test, and patch 3 adds an smm_test stage that
+saves and restores the vCPU in SMM before a VMCS is loaded, then writes
+CR4 from the SMI handler.
 
-Apply KVM_STATE_NESTED_SMM_VMXON in vmx_set_nested_state() before the
-early return for a nested state without a vmcs12, and reject
-KVM_STATE_NESTED_SMM_GUEST_MODE in such a state, as L2 can't be active
-without a vmcs12.
+Only userspace that restores the vCPU events before the nested state can
+hit this, e.g. the selftests' vcpu_load_state().  QEMU restores the
+nested state first, so for any vCPU saved in SMM in VMX operation,
+KVM_SET_NESTED_STATE fails with -EINVAL, as the vCPU isn't in SMM yet.
+That's a separate problem, which this series doesn't change.
 
-A vCPU that executed VMXON but has no current VMCS, e.g. a hypervisor
-that is idle or between VMCLEAR and VMPTRLD, saves a nested state without
-a vmcs12.  If the vCPU is in SMM at that point, the state carries
-KVM_STATE_NESTED_SMM_VMXON, but restoring it returns before the SMM flags
-are processed.  The vCPU is left in VMX operation while in SMM, instead of
-having VMX operation pending until RSM.  As a result, CR4 writes by the
-SMI handler that KVM intercepts get #GP, as CR4.VMXE must be clear in SMM
-but set in VMX operation, and so do CR0 writes that leave PE, PG or NE
-clear, e.g. the handler can't set CR4.PAE or switch to protected mode
-without paging.  KVM_GET_NESTED_STATE also stops reporting
-KVM_STATE_NESTED_SMM_VMXON.
+KVM still accepts a state in SMM that has a VMXON region but not
+KVM_STATE_NESTED_SMM_VMXON, with or without a vmcs12, and leaves the
+vCPU in VMX operation in SMM.  KVM never saves such a state, and
+rejecting it would change the ABI for both cases, so I left it alone.
 
-Only userspace that restores the vCPU events, i.e. SMM, before the nested
-state can hit this, as KVM_SET_NESTED_STATE rejects SMM flags outside SMM.
-The KVM selftests do; QEMU restores the nested state first.  Found by
-inspection.
+Tested on an Intel Core i7-7700HQ (Kaby Lake, no APICv), with the
+patched kernel running in a KVM guest and the selftests running inside
+it, i.e. with KVM on nested VMX.  Without patch 1, nested_set_state_test
+fails, as KVM_GET_NESTED_STATE no longer reports
+KVM_STATE_NESTED_SMM_VMXON, and smm_test gets KVM_EXIT_SHUTDOWN at the
+new stage (the #GP is delivered through the IDT KVM sets up on SMM
+entry, which has a limit of 0).  Both pass with it.
 
-Rejecting KVM_STATE_NESTED_SMM_GUEST_MODE without a vmcs12 doesn't affect
-states saved by KVM, as KVM sets it only if the SMI arrived while L2 was
-active, which requires a vmcs12.
+The x86 KVM selftests, built from kvm-x86/next, and kvm-unit-tests (with
+kvm.force_emulation_prefix=1) give the same results with and without the
+series.  On this setup, vmx_preemption_timer_test and kvm-unit-tests'
+vmx fail intermittently and vmx_vmcs_shadow_test times out, with and
+without the series.  Also built with KVM_INTEL=m, KVM_AMD=m and
+KVM_WERROR=y, plus KVM_SMM, KVM_XEN and KVM_HYPERV.
 
-Fixes: a1b0c1c64dfe ("x86/kvm/nVMX: allow bare VMXON state migration")
-Signed-off-by: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
 ---
- arch/x86/kvm/vmx/nested.c | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+Ahmed Abdelfattah (3):
+      KVM: nVMX: Restore VMX operation in SMM when no vmcs12 is loaded
+      KVM: selftests: Test restoring nested VMX state in SMM without a vmcs12
+      KVM: selftests: Test SMM in VMX operation without a current VMCS
 
-diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
-index d0e09d59c416..d618891212c5 100644
---- a/arch/x86/kvm/vmx/nested.c
-+++ b/arch/x86/kvm/vmx/nested.c
-@@ -6945,11 +6945,17 @@ static int vmx_set_nested_state(struct kvm_vcpu *vcpu,
- 	if (ret)
- 		return ret;
- 
-+	if (kvm_state->hdr.vmx.smm.flags & KVM_STATE_NESTED_SMM_VMXON) {
-+		vmx->nested.smm.vmxon = true;
-+		vmx->nested.vmxon = false;
-+	}
-+
- 	/* Empty 'VMXON' state is permitted if no VMCS loaded */
- 	if (kvm_state->size < sizeof(*kvm_state) + sizeof(*vmcs12)) {
- 		/* See vmx_has_valid_vmcs12.  */
- 		if ((kvm_state->flags & KVM_STATE_NESTED_GUEST_MODE) ||
- 		    (kvm_state->flags & KVM_STATE_NESTED_EVMCS) ||
-+		    (kvm_state->hdr.vmx.smm.flags & KVM_STATE_NESTED_SMM_GUEST_MODE) ||
- 		    (kvm_state->hdr.vmx.vmcs12_pa != INVALID_GPA))
- 			return -EINVAL;
- 		else
-@@ -6977,13 +6983,8 @@ static int vmx_set_nested_state(struct kvm_vcpu *vcpu,
- 		return -EINVAL;
- 	}
- 
--	if (kvm_state->hdr.vmx.smm.flags & KVM_STATE_NESTED_SMM_VMXON) {
--		vmx->nested.smm.vmxon = true;
--		vmx->nested.vmxon = false;
--
--		if (kvm_state->hdr.vmx.smm.flags & KVM_STATE_NESTED_SMM_GUEST_MODE)
--			vmx->nested.smm.guest_mode = true;
--	}
-+	if (kvm_state->hdr.vmx.smm.flags & KVM_STATE_NESTED_SMM_GUEST_MODE)
-+		vmx->nested.smm.guest_mode = true;
- 
- 	vmcs12 = get_vmcs12(vcpu);
- 	if (copy_from_user(vmcs12, user_vmx_nested_state->vmcs12, sizeof(*vmcs12)))
+ arch/x86/kvm/vmx/nested.c                          | 15 ++++----
+ .../selftests/kvm/x86/nested_set_state_test.c      | 44 ++++++++++++++++++++++
+ tools/testing/selftests/kvm/x86/smm_test.c         | 36 ++++++++++++------
+ 3 files changed, 77 insertions(+), 18 deletions(-)
+---
+base-commit: f03e9a4f0579f53cb258933107a4788bc67c98b5
+change-id: 20261216-kvm-nvmx-smm-vmxon-b8ea4d76987c
 
--- 
-2.55.0
+Best regards,
+--  
+Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
 
 
