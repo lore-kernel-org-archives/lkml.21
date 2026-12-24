@@ -1,104 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.120
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798128566;
-	b=flvZiXhW9cw8INHECJ1dahd3BU6Ft9nV6Iwd6jt073Efbr1uyuvHXNHaZDoiBAzLS2Nz
-	 Wcyfq2JSPChfVtLO5Qq+fQ8o/UJ22JQPqhVXn+IOHivskPDHm6d+PLpDKRmkyzGhs6EQu
-	 tbLBVLHVfhQ/gJXkhi/X7r61HCWt1HXjTyf4ATvGqzyeim8jZsNee/XMNitw7u1wHjCJw
-	 GmrdaaC6lnEc2FP44/F71tuFJ2M5fazPww/I7vIciMMreLEIwxfPJo/mjhaJ1/cH5Gd15
-	 UB3/e2dPelBDENKEHoyklhuSljSTxZSOToHyyO2s9ufPtHY86nU2AASuwUHKwlzDsag==
+	t=1798128693;
+	b=ctvkx3EEZQpl0MyoXvhYBCXuSTMREV8KXTrTnbKO8lWzUugiJg2bl0EBqSJNv9eFkAum
+	 QvqgcKhucxTDZJ/jY6Aadk5NG7I/fZCwD4A3K7/uZc58aE1X4nT6Bi5sb3zKzWiFT99tX
+	 POs0cAyrb4MVq9rFxCjaxhOA5pQSxRVMzWxW1yc2C31l0qC08WsUbIbCSTi4Gzlus+D+x
+	 uzB+gNYAZs8QcwewLDZxbmlHvgf019I/cAB6YpTPlS7r8m5GdhLy0x4PSLZrybCPKAusV
+	 55fhLmqkMFIE2X8d5sF72tRWsUvkoX4zksgVQJm4DpeiuTrppVIHoEfi9w6OERACiCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798128566;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=fQrUX/9EAS9TiTjPGrPmXLsWvpqnndIsg0LYFfTT9Y0=;
-	b=NzSfaoPfm8gUNGT2YXg5frxSEh2UPCrgSkq/r34KoYxg+ipwDhO/3n6c+JbtDy1vCYxW
-	 7eE5S7E3NcWAnb9ywy/kJsefxD4nO+VUeAZqQndDPiSdeLmEAzkfv6o2QmDY3mUwe2XUL
-	 A2Oh7yYbAPv/f41EEG4UWP9hDAi4ttklGKFlz2SCurY84rf3vnmhwmVsoy9QwLyXegM4Q
-	 erpKcDiC6/Pa4iQ0a/Zr/fZBc1MvHEB3AZcIlZvGVD1R75X/8K/cGD326bIhDYNYdtbxJ
-	 UUZ2454nYvJU5F/V/RGoZZ4UfW7P6tkXfqbXuJAzay5sz8goiLpVmTRTfcSTG3EBjeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798128693;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=vl0PVDoIYo3sKewraqNjNtogsSPBM/3BlcEkqNk9zdM=;
+	b=xLoxX8ivZxLU0BquU2Z71EnGeUS+svTunliUy2+v0qOIHK8OuEIleyl+GH3ReTONicVv
+	 ZCd+D1QLs8Y1pJuRUKylJ+J3QmstJyu8o/YYr7YpveyzoMfvkSBLSkxt13qdS+s2Jlrw3
+	 OE/6SDi45ceeDzEEMcnG9L0/VfwO46NCkp1yPdRSX9XHfJu0u0Z80BxORUpUBMgSv6Had
+	 JKP8DolLJaNUBnMxiHvYdiIptztYs3fefR55hX5/+lYeldO5TwBY6bQrYSbkxliPFsM4K
+	 zFGdf/vY2ye3JxUopHaExP0pSdvuWOrhIgcrgY0iWeA78ucyfKU+Ze/nD+H+9C6jPRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rKZqqu4K;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=oSTucrMp;
+	arc=none smtp.remote-ip=79.135.106.120
+Received: from mail-106120.protonmail.ch (mail-106120.protonmail.ch [79.135.106.120])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A0B7606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 16:09:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A0B7606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85D14606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 16:11:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85D14606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rKZqqu4K
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38adbe81e8dso3738590eec.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 08:09:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798128565; x=1798733365; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=fQrUX/9EAS9TiTjPGrPmXLsWvpqnndIsg0LYFfTT9Y0=;
-        b=rKZqqu4KKU+ZjBI+PXWJ0Q67Soo0gGR648Sb2MWOBMYx1qChesv7elSyLaJY8roiNi
-         4dlvvRWIKSESa8JvEwl+51zNCQFeIsQjGojz3y1O6xW4AlDj8jvEM/xVlt/U8mrlGLMB
-         xA2GBzKyCb2Lr35lUJoVINODpF2GzmrCxR91lYN4h8JzxLNqTxqit7ZqsK9Mtr/LVRaP
-         qGlQ3j7nDRlUBHB1izhGknOzGZmlo4NJ4wAag7EsAYwpQs54HwCxBFXfRzoJltUveGgM
-         Jfmu08rz6eKKm8+LXt8iuAUHa/q5iRFULgob4QZqWi69Kf3fvC7Jus5GbCBCqHFV/1EM
-         Do5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798128565; x=1798733365;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fQrUX/9EAS9TiTjPGrPmXLsWvpqnndIsg0LYFfTT9Y0=;
-        b=Hiv1qAYJ0thYv02isBThMnEbZ0s90LOLKL2UFQp1WpfZ/Vjd3QWiVS+Az8u5+DfQU0
-         pHJ1W0LMHNHNq3nNHa0i0b1zsrkmk4GHCJqY4v7J+jB8lUf28W3E3k/oM9PWe3pFEbW6
-         lRGOpoCINeoDZEOae6P1bDHdbOXOWV+cvDguWJ2/7GgUPbu9dvixQhN0W+17jAiuzN3j
-         HGTx10FrmeJEZCgjJyw7J5VlAvN7X3tZkzQsSmI+xRXmLA+9pVwOlW6XMuJ0tHzktzbC
-         mDSTCRg8+f+YytKLhAACV/5F0x/qtX8y1WttoEfWPC2qNew/KKlc7/BmFV2/QDLJ1tIN
-         qlnQ==
-X-Forwarded-Encrypted: i=1; AL+hErEFQ0XJlp7qn3dxfklKHYLWNON+xd6VRw2flluMgvzKBXoVkbE36/3O+N3OoEi5zAXIlB/ESv5d087I+24=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHdBIk/spY1IDIvPDWlgYan/yO4FEDWJUqNmqEgBxIbLQn1/zDm
-	av6wug7Okf8b3Z1uDdkAcG2bpE1V6KP6L2QmG3TuYKKs7nQnYHcjCZrT
-X-Gm-Gg: AZFdTZfbr2eSqsWZg9TDpGKAh/XCulG6cIgAbdr6tjICptCmxpT5wuhF8G7FGhAsm5q
-	uAoKRYTnEnadRZZF/DSAPWqu6MiWOYIhlaKAt9ufli9v06Y0l7DTiOQz6+TANIXAUwdg6inRjTm
-	PLy1fchPjlJhag6DTEAXaxthW0siK2VrqLN13gvJRiVdlPN4w43seMcgsgfaQ8wWXOw+1yCVsmX
-	DIwnr/UMRbQYEChS8HoVK6kGUdgZkldARVGdKBJeQz2qXlIprPBoaNkF5NkOjJ+w9G3exXlBecZ
-	OwgeUpjbH0Qm0sgmO5ALZzyMJiqtkPpkBnlSNmXZs3wt45l32eTYaKFdp9FHDlYompMGMKECvXG
-	M1zYDiExpXuJzSz1tu+0TXFLHoAtIHOgMc4AYAjkUgHf7ZsBMUE0p/PYVRLE/87K9LmmUQpYN1Z
-	HGnc5P4bogvu6mHIwP/7cHPyh9JMrJv3KMWE3PgKk8zRkhznIhULm8FL4uG4hxKNzhVeG7/s0OX
-	eymexfN/cBoPQT8zrwAk7WZC8OMcJUrhFZeBaNmsqjTDTsx5rZ/kNdRhTUHlPlRMFK+ytb+NpOn
-	4XUDCA8y5SUDXP3yOb92OPvgo+JDYF54iggpgwq93rJ5ZsCqNIuN5ZxZwxpWLLgpBPPhL7PxCvb
-	OcurJMsD1r9BIEB0Iplmpx/S/MWNwVWN4zwe/j5z+lDqNwOuKed+WkS+Xs0736lqO4tZxeZHhUw
-	==
-X-Received: by 2002:a05:7300:6c84:b0:38d:5c0:9b0c with SMTP id 5a478bee46e88-38d05c09ba3mr10324239eec.16.1798128565359;
-        Thu, 24 Dec 2026 08:09:25 -0800 (PST)
-Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([128.14.31.132])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d032063cdsm20159110eec.29.2026.12.24.08.09.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 08:09:25 -0800 (PST)
-From: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: "D. Wythe" <alibuda@linux.alibaba.com>,
- Dust Li <dust.li@linux.alibaba.com>, Sidraya Jayagond <sidraya@linux.ibm.com>,
- Mahanta Jambigi <mjambigi@linux.ibm.com>, Tony Lu <tonylu@linux.alibaba.com>,
- Wen Gu <guwen@linux.alibaba.com>, netdev@vger.kernel.org,
- linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] net/smc: update link references in smc_cdc_msg_validate()
-Date: Fri, 25 Dec 2026 00:09:21 +0800
-Message-ID: <179812856196.1911.14692375808151689857@gmail.com>
-In-Reply-To: <40aba824-b56a-44a8-a7ae-fe230e3853b3@lunn.ch>
-References: <20261223170145.74857-1-zhuruofan.zrf@alibaba-inc.com>
- <179804542085.3287.8006338285816503365@kernel.org>
- <179804598243.14107.13184745656134319779@mail.gmail.com>
- <40aba824-b56a-44a8-a7ae-fe230e3853b3@lunn.ch>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=oSTucrMp
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1798128690; x=1798387890;
+	bh=vl0PVDoIYo3sKewraqNjNtogsSPBM/3BlcEkqNk9zdM=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=oSTucrMp1bPacXQlnh+MDDG2hTsbd4+UxOH9+pUEkrFFNRm7K71iWPB4sYV0qCf/Z
+	 nwN7/a9+4yn7qqU89Do9VsYiz2Sbpum2hrM1pMTCBEKueoSOg+bt/MyOSg2OuDJAzD
+	 ctCJj+4UfcibXMjSdqA8LrMaadCeNGvI4HZj62RRTpgSQ1B3fM0EIi5UUQyRXpGo9z
+	 ZhssVseHW3JvSAtbxKZn43gYaiOGhyI+tmaXZnge2mVq/tDcYJ/dThJLFKmwGCk9Mp
+	 8x14VKnmCD4U/UtZnp0tw/q74q+oV+IEkUXQjMy4c4SFpoJbxq+mMx7Cu9bFPr2sgv
+	 dV7n3oKmrLF6g==
+Date: Thu, 24 Dec 2026 16:11:24 +0000
+To: David Howells <dhowells@redhat.com>, Lukas Wunner <lukas@wunner.de>, Ignat Korchagin <ignat@linux.win>
+From: Ryan Prinz <rc4d5a@protonmail.com>
+Cc: Ryan Prinz <rc4d5a@protonmail.com>, Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller" <davem@davemloft.net>, keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH v2 1/2] pkcs7: Fix digest export for ML-DSA signatures
+Message-ID: <20261224161103.3154473-1-rc4d5a@protonmail.com>
+Feedback-ID: 190731814:user:proton
+X-Pm-Message-ID: 27adb5be14bc983868510a7c06dbec69e5faaea4
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,13 +61,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Andrew,
+pkcs7_get_digest() hands callers the digest of a message's content.
+Its only in-tree caller, ima_collect_modsig(), checks module hashes
+against the binary blacklist with it.
 
-Fair point -- it is unlikely to be triggered in normal everyday usage.
-In our test we injected the failover_validation CDC artificially to
-reproduce it deterministically, so outside of a narrow multi-link
-failover race or a misbehaving peer it shouldn't happen easily.
+Since f3eccecd782d ("pkcs7: Allow the signing algo to do whatever
+digestion it wants itself"), ->m holds the data to be verified for
+signature algorithms that digest the data themselves, such as ML-DSA,
+rather than a content digest: the raw content when the message has no
+authenticatedAttrs, or the re-tagged signedAttrs blob when it does.
+pkcs7_get_digest() consequently returns -EINVAL in the former case
+("No digest available") and the signedAttrs blob in the latter, which
+is not a digest of the content.
 
-Best regards,
-Ruofan
+With authenticatedAttrs, pkcs7_digest() has already verified the
+messageDigest attribute against the digest it computed over the
+content, so return the attribute value in that case: it is the content
+digest under the signer's digest algorithm.  Without authenticatedAttrs
+there is no content digest, and -EINVAL is still returned as before.
+
+For algorithms that don't take the data directly, the exported digest
+is unchanged.
+
+Fixes: f3eccecd782d ("pkcs7: Allow the signing algo to do whatever digestio=
+n it wants itself")
+Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+---
+v2:
+ - Resending unchanged together with a reworked patch 2/2.
+
+Verified dynamically in QEMU against the current tree with a
+detached ML-DSA-65 message signed by OpenSSL 3.6.5 with signedAttrs:
+pkcs7_get_digest() returned the 107-byte re-tagged signedAttrs blob
+under the signer's sha256 instead of the content's sha256.  With this
+change applied, it returns the 32-byte sha256 content digest instead.
+The certificate in the message verifies.
+
+AI Disclosure: An AI assistant was used to assist with the analysis
+and testing. I have verified the issue, the fix, and the test results
+myself and take responsibility for this contribution, per
+Documentation/process/coding-assistants.rst.
+
+ crypto/asymmetric_keys/pkcs7_verify.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git i/crypto/asymmetric_keys/pkcs7_verify.c w/crypto/asymmetric_keys=
+/pkcs7_verify.c
+index dc9b69478a52..1a44b70ed9d3 100644
+--- i/crypto/asymmetric_keys/pkcs7_verify.c
++++ w/crypto/asymmetric_keys/pkcs7_verify.c
+@@ -156,8 +156,20 @@ int pkcs7_get_digest(struct pkcs7_message *pkcs7, cons=
+t u8 **buf, u32 *len,
+ =09=09=09=09 * intermediate digest. */
+ =09}
+=20
+-=09*buf =3D sinfo->sig->m;
+-=09*len =3D sinfo->sig->m_size;
++=09/*
++=09 * For a signature algorithm that digests the data itself (e.g.
++=09 * ML-DSA), ->m holds the signed data rather than a digest of the
++=09 * content.  With authenticatedAttrs, the content digest has already
++=09 * been checked against the messageDigest attribute, so return that
++=09 * instead of the signed data.
++=09 */
++=09if (sinfo->sig->algo_takes_data && sinfo->msgdigest) {
++=09=09*buf =3D sinfo->msgdigest;
++=09=09*len =3D sinfo->msgdigest_len;
++=09} else {
++=09=09*buf =3D sinfo->sig->m;
++=09=09*len =3D sinfo->sig->m_size;
++=09}
+=20
+ =09i =3D match_string(hash_algo_name, HASH_ALGO__LAST,
+ =09=09=09 sinfo->sig->hash_algo);
+--=20
+2.51.2
+
