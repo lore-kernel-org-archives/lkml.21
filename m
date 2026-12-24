@@ -1,87 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798112017;
-	b=X/i1hWl4godPw6vBup+PQylPvWuYneyQ8VRoJDLcRgBw4lxRlNr/wuUexqUTEofvIgAa
-	 gaaKUIAJxsS4nzEU8UCczMPmpmvAwLpJlrpQnjIhXc05XklvCHyWS8G+mD/Iu++OxYwnk
-	 uc50FmGi4/LVvhrL6D+dDiJsW4cWxTq0v5kMKAJeeZJPJFLEPhP4jNeZVzqU3WmL7l7M6
-	 JxD64UWSdk/3xn1LrmoBc4aZO84qx7lzAPysjdBf2XtUSdgGv53jY9/xiUick0FH4f84d
-	 2IHD0BD1MxXXYjcg/8ZRSPudNkWLzYVVzFhorTk3nBpcCPeQcTFEd3ZlA6IC1SwoiTg==
+	t=1798112081;
+	b=RRBZMkSwkGE78BLaeo8K5KFkV1K8ezfVMkYwMg5zaBVrc7I35Z65TcRrL6aaKRPrOCY7
+	 8P36w0/ncBfP+A3btkPhLFynJ44A8hL2yFU1ldiq22Lv3T2iTePFIiIiV5z1hr7YDUN2T
+	 VWrvf8BZJiNWxSU9CjSwpezdB+s64m4sCC7G9UvTOzs/voHTT2Odv9kgNxO6DPgF4frZQ
+	 QlZ3CFK+p9l80bEp68YjgPIDB9Mbswe6BT5Jij1euDjthQmTTrZN+1SANTnv6/IKiFAxH
+	 a4gtNnROxd4Tn8MPQN8FCHyeLDLieYt2xlyo6+fU9HdYa4qZcsIURBaj9bW9FMH7UOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798112017;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798112081;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Subject:From:To:Cc:Date:Message-ID;
-	bh=5oDAzGaCnk308ivzRzCeztZ/8n8RtBX0pxLGzRbphi0=;
-	b=AyerhMWVyUD6JrK1lLGmvwt+bdzK2Et71KG4WG/7TXzgsNr9bmFFWSXjyCT5YggUcFY0
-	 MZ+ANRlt+JhhHclM1tnxVfO3UhdXFrj0IAlXXOVM+a7XSzQ4gG4wrLzWPVcWGi50xWQ9R
-	 9w/hSWAsP6QEqVJ89CC6iaWoLS/z7KXFf+MOQYIa6v6ayN3Ui9iX3z/d0y2yp0Eqz/iIf
-	 txTMVgm9J5v6jr9GoWrlkCVaDXZ6ohPLuLDQAp11dIRlVYcDoWe7iEFnRhPIBR3rEAu1M
-	 hLtB+/2ehad/OQ7LyEJxTThxicpuzq4zox0OgvxlvV0p4HIUuQcFyPPBwLJMrZ556aw==
+	bh=2LC6TTooKlHi3nKT43E03mCPSyP8OE5OkCaivvfmv1U=;
+	b=lAVNIZKAhdhaQKnfgGolXyii0WGWJXkXCQ/iOmltdJqIkOSpIFOcfmE/2b69tBoCevXX
+	 4kZxD9apkPocpiIB71U7652TZkzCtK6ieXwieu6JYWEggaQhO7DxW3d3g5nAE1q8aKcK0
+	 wyeUzS3gwnDpWmSXoW3ebv1Z3vNKH6FaroI1TXJzSqi2j7Q6bJHeizjF0PLDW+2k2qBUE
+	 DxIzm+w/AXXkYiIHDNta78SWLc9uOAWD56NuqLXU8kt0m/ORXmhs0J7PxHULqKGp8pcTi
+	 T6/S7Ux2UjCqQzKEOOgwvecs4WAMa46UWV2+WqeVLz8nH7fXMOMLcgsN0bmpqMXHTGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M2OejW7r;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lqy8EjU9;
+	arc=none smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A15CD606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:33:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A15CD606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6412A606A320
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:34:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6412A606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M2OejW7r
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f7309e15a4so24750995ad.3
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 03:33:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lqy8EjU9
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3bb812cb6deso1250877a91.2
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 03:34:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798112016; x=1798716816; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798112081; x=1798716881; darn=vger.kernel.org;
         h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5oDAzGaCnk308ivzRzCeztZ/8n8RtBX0pxLGzRbphi0=;
-        b=M2OejW7r8DrSdhkBmt+O8toqOwF0lSaw4sLTcZYrwtPEeka+5YIJhgQ9p2cyaYKUiY
-         4W9qYPgb+7aydC00gH3tWcd7wyfMMVjunMphsmsaUBs1D6s9bIAllOD30+4v1cLkVZWC
-         DAsNHuUHbvF9vmSzZlKnk7OaqUqoxemKS8ZVIdgzd+dQEu+qTItYG+FTuQQCDWofZfO7
-         wCDeb6Ta9kNIDfd1VlP4XiKrSpmx+Oyo/gYoCoORDL+2Jg/ndGX/tYFwD1EM0uRh6Fui
-         8lLF3waANnU29Qe4KDxWqRh36P3JHxrjcX+lbGI4Tz21Z6mWP44bCx2C/GdDnRFzSJ48
-         mSKg==
+        bh=2LC6TTooKlHi3nKT43E03mCPSyP8OE5OkCaivvfmv1U=;
+        b=Lqy8EjU97F7EMe4KCQPoo9kflmwKz4r2GYnwEbtu3jdZvD4JlGIy9Rfm05kXzLExW/
+         BQVHWr2HUDc4LV5B+4O9aAill2ldTgCGLSV2NX7GV/hfESJsbIm4W+vV+cAAb97quMZU
+         BKMelYWy8X8Dtt/XAWTzsKa0zi8LDmpTVL3BrL5v4kSvCLVyTDsGb12lNZDDgfxecoQU
+         24oVzF4ykL1W5W69+NC9MN/iLMnfV9PT6WhDlrMLh5im4ITO22TR7Fx8kSt8uFHxpfiO
+         3WCBPFPZtFvQFHpM28Bsg1kh82irY3GxLOVom7lXglwu1OEjv51JeGpe9gFANEEofBlY
+         y1dg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798112016; x=1798716816;
+        d=1e100.net; s=20260707; t=1798112081; x=1798716881;
         h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5oDAzGaCnk308ivzRzCeztZ/8n8RtBX0pxLGzRbphi0=;
-        b=w8mzeCMZ3AgIZoAcXNVHWPyVsynWsTPVMsFmUu3LPSffX3aiuuo1Ut3puwD9bYhWGG
-         2nLkuCF6U0JOoIntxYAlM3uaMaw6z2mbKFCOirHwL+06O57b0C/7uSBHQJfKIH9KhuB5
-         WaSLPNATmhd/FJn0fheRH99TFZdhmBarqiBLb0hoj/hQL86OVU1yPEocmRcHnUGUgsas
-         Y6uy6bx51A47JQSBsgckcwco2gs4fGZ4uQrQ/E73X9LfeEYQwjBmV0hI8vw/QWOb/505
-         vZfVYqzWdy9n3m5z0tdqYg7lupieOnjhto0sA1wRkCxa39/4n6gpUrVjvntfJieybYi/
-         lVqw==
-X-Forwarded-Encrypted: i=1; AL+hErEZIr0ZlZ1oGk3EJkwuVkivKHjdQnF5ZjEf6rWS6ogd3+LZP12OIKZ9GZHCEp8RvUJxUy1TJhI7wQOcZao=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFNiv7U6HxoYzUY/Q0nC6nXHXHpNCgvXKwQ85W+EvwR15h2xtXq
-	ZiNpvEd2BHAPnf6+kxpmDBnfW4ugzs2MG1K81ofWwKmRpOxY+GflRJ71
-X-Gm-Gg: AZFdTZdmjgZd/MPi3kFMl0u4Wx/BQuhyMPuchmdqtWF00Cqkz/+l40E5OXqV8XIg7Bl
-	nU6X3C3izq2/IxAOGDyYNmHpQVCvlISwLL7eB2kvIiBSxt6wU96hjYjmh68jKK2IfEjWgf9ssRh
-	emvqAI2zj+ANC/H60rdKE564yLZvE35sphOwTD65sOEO08JzZpUvHlXxCxKUwtX62/Yitwr2vDS
-	3rRBTPtPatn7sh76FGdBi/ymUS2PBGKMWkGFeHScSzO6sXFoX4lVyJxXq4CVlHWa6ed7s6NfoJv
-	wyiPXFBUdbXNlt9wMEi7+xKZJWxxuZb1IHLLcxV5quxF8kVQSdwXEux2MDEFJOQnIoDtf0aRXnL
-	BH00cazF/0fXlEdd2lx2lpCeouNuSB83kpqY6cdSH6e39iRNwUYGEZY3a3PfUPa4nFsPfT+xGyB
-	ntcJHni8bkW94O6mPVGk6sfIo1sBET8YTcr0EOTTi27c2CF5U4BN/vWEKudMk3cDtFMjZOe4L3H
-	uRHuP4NY5pajArr96XqzNMtGgKhX4fvZ6bfJ03kmQuBK2XnRXTkFiX+WLx394AKYH+Gy783yIvZ
-	vFKVjzUPvA8T77Z6JxivtNs9C2uNSzH89D/sTNhCtc3VDZzrHFVHaAm/T4L6BQ==
-X-Received: by 2002:a17:902:cec9:b0:2f7:649d:2aa7 with SMTP id d9443c01a7336-2f77238f317mr87022365ad.53.1798112015876;
-        Thu, 24 Dec 2026 03:33:35 -0800 (PST)
+        bh=2LC6TTooKlHi3nKT43E03mCPSyP8OE5OkCaivvfmv1U=;
+        b=JSsUSETMdZHAhWAe1Tg7egfz3V1ezX4TEBlXBCueqXP5napl20eOlzGL3ZNfBSIKbs
+         IoJcNP1IZH+Pz0bA1XUCEZkCx+4OvvQdTFHOgAuKB3VfPlNgNoA/EuV/GE05MMznmsBa
+         aatu0I4t947RrU9LS7M8jHm6pHngQ4USK4vYjjpK7EpitL71BO+fNqw+hISGcfkKueZi
+         v8+ZGAugKSRXvKasI1AGckI6ghoGpfpLlszU/mteNNK0rBssdXO6TLc+DKUztrUXfh/U
+         ZMscKzrA3DbHgAZVYPpOzbVsmrvDb+ey+uiSDqSpbew1FKEs6+lmBVnQl4qtWgmg+5RR
+         2yLg==
+X-Forwarded-Encrypted: i=1; AL+hErEP5c5bQw/jvyWzNO7I7J1k9n0C1lnKNjtIkcvdVDYOF4R0/lx6/oBmYJuoSlSig6YxA3YWo+CpTIee/VY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEmB9rXiVVcXwJOGMrJTS6KcMm+iekJidQYwTeUdRFZghgfsoYu
+	K6Bze5dbkihOiUcS9Bgd5X/3kG1ygM28DFPgKWTjwXuxuKOLoKQdXAFW
+X-Gm-Gg: AZFdTZfpPbFQdM0ZpZnGDFW8C7M0A+nl3Q+2Z5T77Ew8DlLP7z6gneoaSdhEGQX+p3H
+	pTj/hFQtt6TiGEj4DSguHbTTfkiwA3Mv3UnEbDUnhc/OZiPe5FvkR/JIqc/ehtTaAKV9ovYYVdh
+	3iWcfDrrePEHQFsTinLkETbiTfSlMcCzg5LG+2i7hpmvVQF3rt82tVpBpnPXJtahv6hv3qc/S1U
+	9wh7A+P2B7u4DLQeIjyLbU/PFHyaDzrVI0IefNRH3OztdzVzO2/QVv+GBHParJOxdbJxha06b8S
+	T+yz9hbqO/Cfjv0d3TfBfQPVHYNJVdVb+I8kcCFFA5RWIxaA3LxsTnrWEGlkxMvEj2dPn3SbcgZ
+	qsKUogHvzenEWwJPxtBWrKrSPbaB+fI+9+ufgqjjnnXiHqTQCedVSDsziypRlWOSFH4NtpQInre
+	Rg2hhw1BqT3uPMUR72S47VhStZ1fxYbig8sweofkF5XKNFhIqAlDc4/4kr+KpXIP+bZS9QQrjJP
+	pjW1KjPfVMZkvzseQdGjCPoTyRKjt3IXPeILqCH2wdWFO0ZZOJIOiKiyF37F1WOIlLJoj6trhkw
+	sfgwBAKcG+sA0tsRWWefKWULjCI92B1Qtd3crEXthocl7SpdOcg42h77j1uYg04=
+X-Received: by 2002:a17:90b:48:b0:3bb:ac6f:48bc with SMTP id 98e67ed59e1d1-3bbbae070c2mr6320855a91.0.1798112080617;
+        Thu, 24 Dec 2026 03:34:40 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21297asm60808325ad.18.2026.12.24.03.33.34
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3ba0f1dd4a6sm26092905a91.10.2026.12.24.03.34.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 03:33:35 -0800 (PST)
-Subject: [PATCH] i2c: ls2x-v2: Generate STOP and disable interrupts after a
+        Thu, 24 Dec 2026 03:34:39 -0800 (PST)
+Subject: [PATCH] i2c: microchip-corei2c: reset the controller after a transfer
  timeout
 From: Alex Guo <alexguo1023@gmail.com>
-To: Binbin Zhou <zhoubinbin@loongson.cn>, Andi Shyti <andi.shyti@kernel.org>
-Cc: linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 24 Dec 2026 11:33:31 +0000
-Message-ID: <179811201139.3891902.17128781965439826554@gmail.com>
+To: Conor Dooley <conor.dooley@microchip.com>,
+ Valentina Fernandez <valentina.fernandezalanis@microchip.com>,
+ Daire McNamara <daire.mcnamara@microchip.com>,
+ Andi Shyti <andi.shyti@kernel.org>
+Cc: linux-riscv@lists.infradead.org, linux-i2c@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Thu, 24 Dec 2026 11:34:33 +0000
+Message-ID: <179811207303.3892554.12145876467182055640@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,33 +95,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 
-loongson2_i2c_xfer() sets CR1.START and then calls
-loongson2_i2c_xfer_msg() for each message, which enables the event and
-error interrupts and waits for the completion. When the wait times out,
-loongson2_i2c_xfer_msg() just returns -ETIMEDOUT. It neither generates
-a STOP condition nor disables the interrupts, unlike the error path in
-loongson2_i2c_isr_error(), which writes STOP on an acknowledge failure
-and always disables the interrupts.
+mchp_corei2c_xfer() sets CTRL_STA to start a transfer and then waits
+for the ISR to complete it. If the wait times out, the function just
+returns -ETIMEDOUT. No STOP is generated and the controller is not
+reset, so it stays in the state of the aborted transfer.
 
-A timeout happens when no event arrives in time, for example when a
-slave stretches SCL longer than the adapter timeout. The controller is
-then left in the middle of the transfer with interrupts enabled: the
-bus stays busy, so the next transfer can fail in the SR2.BUSY poll, and
-a late event interrupt can run the state machine on the old message.
+The ISR ignores STATUS_BUS_ERROR (0x00) and STATUS_S_SCL_LOW_TIMEOUT
+(0xD8) in its default case, so a bus error caused by noise or a slave
+holding SCL low leads exactly to this timeout. The next transfer only
+sets ENS1 and STA again on a controller that is still stuck, so it can
+fail as well, and SCL/SDA may stay held low.
 
-Disable the interrupts and generate a STOP condition on timeout.
+Reset the controller (clear and set ENS1) on timeout, which aborts the
+transfer and releases the bus, as the driver already does at probe time.
 
-Fixes: 6d1b0785f6d5 ("i2c: ls2x-v2: Add driver for Loongson-2K0300 I2C controller")
+Fixes: 64a6f1c4987e ("i2c: add support for microchip fpga i2c controllers")
 Signed-off-by: Alex Guo <alexguo1023@gmail.com>
 ---
-    
+
     Similar fixes:
+    - fee465150b45 ("i2c: aspeed: Reset the i2c controller when timeout
+      occurs"): reset the controller on the transfer timeout path.
     - f8160d3b35fc ("i2c: ocores: generate stop condition after timeout in
-      polling mode"): timeout path did not generate STOP, leaving SCL low.
+      polling mode"): timeout path left SCL low and blocked the bus.
     - 98f2e9e6d6f9 ("i2c: iproc: reset bus after timeout if START_BUSY is
-      stuck"): controller left busy after a transfer timeout.
+      stuck"): subsequent transfers failed after one timeout until reset.
     
-    Build: Compile-tested with x86_64 allmodconfig: drivers/i2c/busses/i2c-ls2x-v2.c.
+    Build: Compile-tested with x86_64 allmodconfig: drivers/i2c/busses/i2c-microchip-corei2c.c.
     
     How it was found: by an LLM-based static analysis tool that starts from
     existing bug fixes and looks for other code with a similar bug pattern,
@@ -125,28 +129,30 @@ Signed-off-by: Alex Guo <alexguo1023@gmail.com>
     runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
     hardware.
 
- drivers/i2c/busses/i2c-ls2x-v2.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/i2c/busses/i2c-microchip-corei2c.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/i2c/busses/i2c-ls2x-v2.c b/drivers/i2c/busses/i2c-ls2x-v2.c
-index f99af3fb8a96..7e4e34b2d3f8 100644
---- a/drivers/i2c/busses/i2c-ls2x-v2.c
-+++ b/drivers/i2c/busses/i2c-ls2x-v2.c
-@@ -381,8 +381,13 @@ static int loongson2_i2c_xfer_msg(struct loongson2_i2c_priv *priv, struct i2c_ms
- 			   LOONGSON2_I2C_CR2_ITEVTEN | LOONGSON2_I2C_CR2_ITERREN);
+diff --git a/drivers/i2c/busses/i2c-microchip-corei2c.c b/drivers/i2c/busses/i2c-microchip-corei2c.c
+index e5fa28f20228..110b95a6aa2a 100644
+--- a/drivers/i2c/busses/i2c-microchip-corei2c.c
++++ b/drivers/i2c/busses/i2c-microchip-corei2c.c
+@@ -412,8 +412,15 @@ static int mchp_corei2c_xfer(struct i2c_adapter *adap, struct i2c_msg *msgs,
  
- 	timeout = wait_for_completion_timeout(&priv->complete, priv->adapter.timeout);
--	if (!timeout)
-+	if (!timeout) {
-+		/* Stop the transfer so that the controller releases the bus */
-+		loongson2_i2c_disable_irq(priv);
-+		regmap_update_bits(priv->regmap, LOONGSON2_I2C_CR1, LOONGSON2_I2C_CR1_STOP,
-+				   LOONGSON2_I2C_CR1_STOP);
+ 	time_left = wait_for_completion_timeout(&idev->msg_complete,
+ 						idev->adapter.timeout);
+-	if (!time_left)
++	if (!time_left) {
++		/*
++		 * The transfer is stuck, e.g. after a bus error or an SCL low
++		 * timeout. Reset the controller so that it releases the bus
++		 * and the next transfer starts from a clean state.
++		 */
++		mchp_corei2c_reset(idev);
  		return -ETIMEDOUT;
 +	}
  
- 	return l_msg->result;
- }
+ 	if (idev->msg_err)
+ 		return idev->msg_err;
 -- 
 2.43.0
 
