@@ -1,53 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798118026;
-	b=zhWZ4q5vWVdEmJ4YAxNjjLnrDxnQnxjAXNF9E2bDWoQJ6Hy8rj3MSB6ALmkbEXMxJzTV
-	 NrQfof2s0iOkeTAQyccGFW0eq/dYBqNlVHVRBQvL51Ikj8Br5/wvEGyp0HE0ezAqGqJc9
-	 +FKEiatD8igeMLgrDoVpHpgJzHvZPvLj8OwS9Ak6Umi/dZTT99g2zCUo+t/DgFETXH+eU
-	 qhulYWTwR2hegBzrR9z9VHSkMNUT/4oedz47Ao7cGP4dAb8NfCHatVDVCQFUc0yqzwVbD
-	 UUfzZ/ky9AffLORUsEe8XBTEnRxa1BqEL4RWCZ7tNmmTiiZUHKVgJnwfByLbKF5tdCA==
+	t=1798118033;
+	b=C/9l3fAjTH5/SBWQouAhHfmH1cKGfgkEwM7epQWbYHhOv/th1UbvYs4hdOr9cuJVyiJV
+	 Z7ZxA3YqlPNKooCQTUKki/ZY/BC5c1ytbuGeGig1TqZL7W5QGV8umVLcWtOtdHXhSBY6C
+	 5M6d1bnLdiXUDCa2FF6E7g5DL0rqP8b84WEIPtZ5V4f7MmL8abFAl01XUnPgoYKwltV1m
+	 SXbX3zSVSKF5Dv3r4SgHNUR+o2DsQ6O73esAuPGSFmt0U1H3u7RknocrscCDXwULUdVOf
+	 xY+RooNSpbSjwAAgtWROZtLysPTl/Y3CdFvgGt3dAEw82peEM2yhA9qoMfk9JTlDayQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798118026;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798118033;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=eColjrnywb/iN7a9lww2lLOJfhiOlReAAGRUrwa1pLE=;
-	b=xfLO28yQUjFI5FR8qyWu1GHW3JYf/nSlVxux9CvIBCsylvqsTpACX7FMdy3QLyudZdei
-	 aTofwKKhG9mgFAzshxvnw+JfyI/Z98h7B7UtLmXJSz+erBCQJSP2dVa4IE87S+5HoBlj+
-	 qJ241CuJJHwRjlTMrEDYK2C8b8OJXEUWpxcCAoTN6pq9tPFMRUGH/VFzRpKy3sIToLMQX
-	 G0AFigTsb0WaE8i2eFP2hkKAYRdQ2WbAuk21l7E0peialr1kt32ii0LrUUOKRsfjR66zj
-	 NDjx8LrLdsxXGWWlT5W9BVcWx0t95/6fqMypsItpUzz4QVNKzZDhI1FW/9hz43rs6cw==
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=zQQzdERUvrEhwDznaoPHeuNyFWBPR9gQMF2Xu1dxbLg=;
+	b=wCrmBEcPLLledmP63VvYhvliIaJ+SKdjPxKTLP1zjbMur23baiX8ppJ7Xmo8qcW53xhz
+	 BAuU8o1Sh1uxLuxbG6b3hRQ2FcZ5ezC3R3i2YYxAnk0P/pqdOkKy1lQVqEiu5PplbUiUx
+	 +D9bzhX4ZYHoOecZw0mPiLiXO7MvmNBYph5MBF1DW2VHFuQPALND1b9T7n1qDfHHV8pUW
+	 j46uLQjuq1J4xJ6Uyj3AZ7XBz+jdKQkyIn0nBReVoYBPFp4ue+kBLhi3sT+GqxfWVO8F8
+	 wNOkrb9hWcCHpdUzakbPEfEu9ueJZ14WJZK9fC6xqvKogpvbWVMyul2Qc0hy3T7J73g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eSrhm0WX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LlJQ6woL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55340606A31A;
-	Thu, 24 Dec 2026 13:13:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E91D0606A31A;
+	Thu, 24 Dec 2026 13:13:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eSrhm0WX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 995501F000D9;
-	Thu, 24 Dec 2026 13:13:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LlJQ6woL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CF961F000DA;
+	Thu, 24 Dec 2026 13:13:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798118026;
-	bh=eColjrnywb/iN7a9lww2lLOJfhiOlReAAGRUrwa1pLE=;
+	s=k20260515; t=1798118032;
+	bh=zQQzdERUvrEhwDznaoPHeuNyFWBPR9gQMF2Xu1dxbLg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eSrhm0WXNCa+RchrYbHKYHLb1z+LYJv/eGXMsoPdAC304dnXjcBjt/5n6r7qU3L5m
-	 4aNvlJOuEP5A0/bHyBLdzmZ48JZ/vXgYX01I4myWSlaI8i9p2l7FmpoPbSh8G9B6Cz
-	 e1sJxRUJZX3ViumNWOyuHJOn1838u0A2JGm7MNu1V/b4vHnv5viWdglsGerVMq8UhG
-	 xJoafia8ViTqgV9nJSGw9RxPnhvuzMY2gMJ8g7vi+0dvPOw3PCN41oKtdcAgUzpo07
-	 dK5EvIwJJNv6ReM90Y8jqtRxEsZT10cBpbeX8tY/o3rF0o9UaF7bQ/8r1+tAEejiGP
-	 mCORInaLb8hag==
-Date: Thu, 24 Dec 2026 14:13:42 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Matthias Goergens <matthias.goergens@gmail.com>
-Cc: Peter Korsgaard <peter@korsgaard.com>, Andrew Lunn <andrew@lunn.ch>, 
-	linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] i2c: ocores: delete adapter before disabling
- controller
-Message-ID: <ay0aYITf7Rn2ltqQ@zenone.zhora.eu>
-References: <20261102080327.1466598-1-matthias.goergens@gmail.com>
+	b=LlJQ6woLfVDkEMXqYqqNb4i4qVtfr5oWZ5qxgN4A4w9gzdX1RDwTHwdGucqVFA2l6
+	 wO1NhI2dKA57zAPS/+M0xp2gldeHWykwVWScGtIt2hD9W5scK4y4AfwZLr0MenkUlK
+	 Cv7S/xGgtTU696xHfP4CfQlKFN6k3TKQrDZK7JUFF9YlyRX4rbFWwD0Kzc1KQYD8rH
+	 6E4M4iJKs2fexyjkhLn9M3WhLyMpBkSTUREg8l7V9/GbHZaqq+nE2OO4pS+cAKWyVZ
+	 oj2IRJNN1cwiauxHRhWPA3swK9Szg5p4Bf0phFpKtXhZCm6RY7wfGjIeqMVEmzt3Hw
+	 K/VnQhFiKfHfA==
+Date: Thu, 24 Dec 2026 18:43:44 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Rob Herring <robh@kernel.org>
+Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-pci@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: PCI: Add generic PCI Endpoint Controller
+Message-ID: <ay0aLIUUnTD_2q7e@debian>
+References: <20261204-pci-ep-generic-v1-0-30c0e44e170f@oss.qualcomm.com>
+ <20261204-pci-ep-generic-v1-1-30c0e44e170f@oss.qualcomm.com>
+ <20261215204253.GA1340944-robh@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,32 +61,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261102080327.1466598-1-matthias.goergens@gmail.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261215204253.GA1340944-robh@kernel.org>
 
-Hi Matthias,
-
-On Mon, Nov 02, 2026 at 04:03:27PM +0800, Matthias Goergens wrote:
-> ocores_i2c_remove() clears the core's enable bits before it calls
-> i2c_del_adapter().  Deleting the adapter removes its client devices,
-> and some client drivers talk to their device while being removed:
-> lm75_remove(), for example, tries to write the sensor's original
-> configuration back.  With the core disabled, such a transfer cannot
-> work; in interrupt mode it times out after a second and the write is
-> lost.
+On Tue, Dec 15, 2026 at 02:42:53PM -0600, Rob Herring wrote:
+> On Fri, Dec 04, 2026 at 07:30:47PM +0530, Manivannan Sadhasivam wrote:
+> > Add a devicetree binding for PCI Endpoint Controllers that are initialised
+> > by firmware or provided by an emulation such as QEMU. These controllers
+> > need no clock, regulator or PHY as all resources are supposed to be
+> > initialised by the firmware. So the binding only describes the
+> > memory-mapped 'ctrl' region used to configure the Functions and the
+> > 'outbound' region used to communicate with the Root Complex.
 > 
-> Delete the adapter first, then disable the core.
+> I agree with Sashiko here.
 > 
-> Sashiko, the AI review bot, pointed this out while reviewing an
-> unrelated ocores patch.
+> If a device for QEMU is what you are after, then just make a QEMU 
+> endpoint device.
 > 
-> Link: https://lore.kernel.org/all/20260813153155.3953577-1-ruoyuw560@gmail.com/
-> Link: https://sashiko.dev/#/patchset/20260813153155.3953577-1-ruoyuw560@gmail.com
-> Fixes: 18f98b1e3147 ("[PATCH] i2c: New bus driver for the OpenCores I2C controller")
-> Signed-off-by: Matthias Goergens <matthias.goergens@gmail.com>
 
-pushed to i2c/i2c.
+QEMU is one of the users of this driver. Qcom is also planning for a firmware
+initialized Endpoint controller which will make use of this driver in the
+coming days.
 
-Thanks,
-Andi
+This driver is very similar to the Firmware initialized Root Complex driver we
+have for both QEMU and firmware initialized RCs.
+
+- Mani
+
+-- 
+மணிவண்ணன் சதாசிவம்
