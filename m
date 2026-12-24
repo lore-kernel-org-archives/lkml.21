@@ -1,68 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798072945;
-	b=obEYStAVMSuH9HXBXx7p7HnLnKWtWllIolOqQdMdNfPdzrtEV85gOvBhMTmsgXaaTSdd
-	 fkZ+O2Ws3WHTU0d63rITuScEQ119JtiYjOlmV5OjYJzE53hGnU9Og/YrT6MPht8GeHzYN
-	 vsIpQLSph/mnNP0eUDC513Bnn0b1Jw25IYZx49DPwMNHW6KOvgFUTWg/jtkKucmnU8xCH
-	 JT55txeLERxh/vg9BvWvEEANhGMRFHsr6R902wrz9dRCSolZe5kK7VCyosyYUUi3yWAQh
-	 Kk4Abxp5OuwG4TcnOKsacVfz2+/DMxEsNBlj7PLaW4bRXE7fbVPlMZqdNvmlITRoOQQ==
+	t=1798073031;
+	b=HqYCuOvPBB4yV0qQSaAwkq5FbMxus/k19epAYlfLnE8T5lY6X16ivNiWglOj7+3vnHpw
+	 ztnazKQ228xtYlr2Tg42KchCdJW0wTwO+ktH3mtxpQBCE/wkVET0pkMm0eqGt9EodRF8D
+	 pVXAtnX75GNV7qMPzeCIC6CM1MBLRJixXR+pRGqWyNdYFmYaBnnIwpVIlTwHs4vgK/jIJ
+	 mIhHObi50+66AyGY+JRv3KAbw9m9spRbhOxHgJFoaK7qhkjGzTWU06oWWkSnx9atye99Z
+	 WZ9RKpoa3553B+CPhEGGrcH3JX6Iuc1tIGZsQ/4rfCKdZEg+i8cO3FZSP+5E5meAyLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798072945;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=SglnUm1ZT8ZN8Ffti0WWOxD7MKFSFNKExzmyDEoBurs=;
-	b=PALi6SMafEyy4s1GgYPeG0wIeRBqH63zyb+u2f6M8Hrlyxr3C8G2jdsfr1a8K/sM78J8
-	 tD9bqXCo3DtM5XbwUrwGxfHuHVc8m+XnWcCyK5AoDulKW2eqnoUitIWsmoYCqU5nFr6It
-	 KTlfrRfyhf6q4aqtnEQxgeblD9b/5mNrCNHa6pwQZjE5cHZen25+8fNvKrhuMvbrKPAxg
-	 pcdTgpHJfPuj16srx9A10RLtTZSClZ0xGHEY5ZEti9S5ZmGATMU8k+o5YcYQsgcJMRKF6
-	 6fmcQ24uwTlwhz7o9K9JStBVUJCIJFFGrcP+joquSkakcCdH8GJqyo/FhMyp51iuW6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798073031;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=u5Ur9K8YaZuGRbSoG9Dfv1d99tWx8sGsU4FbIrzmwg0=;
+	b=Dn60Qus6kcOAGs0Is/OIhJhOVx60G6J29da9vsGiHETOB2Rigf8+dUcJVS8e5SmyT8tM
+	 dkr0ZSSH4uLJYAU+IXKDMrQinY1Mh090opIBnHm2vj1yqi14liHihHndQ5WIgVNYG/UzB
+	 fosJh1zSSz//0cyChNVmvaEvTBb+qb696yTqjZzKaGdR3Y4Pn5ULkBi/EB0ASw+HyPYJI
+	 L9KfZIB+1s7Osy7tDM+LomwKfl6UaBXJh7tcoSTLq2ddBEj67tZB8twVusHnOrKEmXFCG
+	 SSW+1K5r2Ft9xlEZsPClKgJbDAEoN+Qy3Os2UvQa+oomZ0HdNAeVaEFojuHlIorEBLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HgRMN6HZ;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+KFcol7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65B05606A31A;
-	Thu, 24 Dec 2026 00:42:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65B05606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72695606A31A;
+	Thu, 24 Dec 2026 00:43:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HgRMN6HZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798072945; x=1829608945;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=SglnUm1ZT8ZN8Ffti0WWOxD7MKFSFNKExzmyDEoBurs=;
-  b=HgRMN6HZFtHufkQcHwlNH/vrX5T+fZs9qWoNa2zcWoZDENrUofqdqGN8
-   4wpOZ9DGYIB8GwzZXWW6tJRsms9kIV9ptYvHcB+Tqj5XnGOzNz/Fl1qn3
-   Y+MmYUGlrradWXpluZ+8sthtcNsdaqtw1zYNICMo6d/7tg+j+dEdXOdo7
-   rPNG1wyrPfNBQg+kfF9D6n6NAV+ZUtgtSIxzeyDZpovRJQC2nY/eXUL/a
-   TWAgkHH1jXLTfVL93zKQxMMcKbox9kVi/d9DxJAJpc5kGHCVBjfvP22uJ
-   By7OvVjDmKx0FgACy3VBPbn9ARzQ/I1sPzOseal7iVRb+jNLHePOPE1Hd
-   w==;
-X-CSE-ConnectionGUID: yX16H4BWS3C9iYNMSTBQpA==
-X-CSE-MsgGUID: BzojDdYRSWy8MpP7c6+Fwg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7192014"
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="7192014"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 16:42:24 -0800
-X-CSE-ConnectionGUID: 3v+gBghKSUa2JxeUHbeQGg==
-X-CSE-MsgGUID: kOYKu8YNQ7uGspW7q4aj8Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="21338508"
-Received: from unknown (HELO [10.238.2.182]) ([10.238.2.182])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 16:42:22 -0800
-Message-ID: <7389cc22-ef73-4e14-bcd2-1414f3349b1f@linux.intel.com>
-Date: Thu, 24 Dec 2026 08:42:18 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+KFcol7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8976A1F000D9;
+	Thu, 24 Dec 2026 00:43:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798073031;
+	bh=u5Ur9K8YaZuGRbSoG9Dfv1d99tWx8sGsU4FbIrzmwg0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=F+KFcol7nOaLsT0rrtkuARJv7eRlhNTLvLI1YMjVMbgiymyNCAuTamovvYNpe42kH
+	 k1v5XOMn4sosViEy9rdPujRtCmscJtNps9Ur8bMmxR2H5iVfBh8VrgllYdIuG2A0rj
+	 XLYNWaTkkwGX05oUMcM7HaEMP0P4A1NAuUHk42jGgLJEs/+boCgc4uw40gjkue541c
+	 30mRywpCUHZCiO+fnqYw5RuHytVk6TElZIPUM1cM9D+m5PtHTW/KZbY3d3jSWlk++0
+	 HHQTqdJG6oTuqLvwpORKsNbZm6ayqhlUnv9Pchvzcc/JHuBRIeAG3l+lMVPssL9d0F
+	 xr32NG5I3aaUw==
+Subject:
+ Re: [PATCH net] ch_ipsec: Fix uld_ctx_list locking and teardown ordering
+From: netdev-bot+sashiko@kernel.org
+To: runyu.xiao@seu.edu.cn
+Cc: ayush.sawal@chelsio.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, jianhao.xu@seu.edu.cn,
+ stable@vger.kernel.org
+Date: Thu, 24 Dec 2026 00:43:50 +0000
+Message-ID: <179807303009.179043.11659364057491985737@kernel.org>
+In-Reply-To: <20261220134301.4173829-1-runyu.xiao@seu.edu.cn>
+References: <20261220134301.4173829-1-runyu.xiao@seu.edu.cn>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,224 +64,204 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 04/23] perf/x86/intel/uncore: Fix SKX CHA TID filter
- domain index
-To: "Chen, Zide" <zide.chen@intel.com>, Peter Zijlstra
- <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
-Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org
-References: <20261218025839.6536-1-zide.chen@intel.com>
- <20261218025839.6536-5-zide.chen@intel.com>
- <dca815ed-e03c-45d9-9ccb-fdd86ff2afcc@linux.intel.com>
- <ab23beb9-9839-40e5-ae80-de4e1eb89c41@intel.com>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <ab23beb9-9839-40e5-ae80-de4e1eb89c41@intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-On 12/24/2026 7:01 AM, Chen, Zide wrote:
->
-> On 12/22/2026 6:48 PM, Mi, Dapeng wrote:
->> On 12/18/2026 10:58 AM, Zide Chen wrote:
->>> In skx_cha_hw_config(), the TID filter domain index was set to
->>> SKX_CHA_MSR_PMON_BOX_FILTER_TID (0x1ff). However, the constraint
->>> allocator __snbep_cbox_get_constraint() treats reg1->idx as a bitmask
->>> of logical filter domains (bit 0 for TID, bit 1 for LINK, bit 2 for
->>> STATE, etc.).
->>>
->>> Setting 0x1ff claims ownership of all filter domains, preventing
->>> concurrent events on the same CHA box from using other filters and
->>> forcing unnecessary event multiplexing. For example:
->>>
->>>   $ perf stat -a \
->>>     -e uncore_cha_0/event=0x35,umask=0x31,tid_en=1,filter_tid=0/ \
->>>     -e uncore_cha_0/event=0x34,umask=0x31,filter_state=1/ \
->>>     -- sleep 1
->>>
->>> Without this fix, the two events time-multiplex (~50% time each)
->>> instead of counting concurrently at 100% time.
->>>
->>> Set bit 0 (idx = 0x1) for the TID filter domain so that a TID filter
->>> event on SKX claims only the TID filter domain instead of all of them.
->>>
->>> Fixes: e324234e0aa8 ("perf/x86/intel/uncore: Fix filter_tid mask for CHA events on Skylake Server")
->>> Signed-off-by: Zide Chen <zide.chen@intel.com>
->>> ---
->>>  arch/x86/events/intel/uncore_snbep.c | 8 ++++++--
->>>  1 file changed, 6 insertions(+), 2 deletions(-)
->>>
->>> diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
->>> index cd2676bb76ed..626cc4ed063d 100644
->>> --- a/arch/x86/events/intel/uncore_snbep.c
->>> +++ b/arch/x86/events/intel/uncore_snbep.c
->>> @@ -3573,9 +3573,13 @@ static int skx_cha_hw_config(struct intel_uncore_box *box, struct perf_event *ev
->>>  	struct hw_perf_event_extra *reg1 = &event->hw.extra_reg;
->>>  	struct extra_reg *er;
->>>  	int idx = 0;
->>> -	/* Any of the CHA events may be filtered by Thread/Core-ID.*/
->>> +
->>> +	/*
->>> +	 * Any of the CHA events may be filtered by Thread/Core-ID,
->>> +	 * which corresponds to filter domain bit 0.
->>> +	 */
->>>  	if (event->hw.config & SNBEP_CBO_PMON_CTL_TID_EN)
->>> -		idx = SKX_CHA_MSR_PMON_BOX_FILTER_TID;
->>> +		idx = BIT(0);
->> Are there macros for these logic filters? It's not such intuitive to
->> directly use BIT(0) here. Readers don't directly know what BIT(0) is.
-> Currently, the uncore driver hardcodes numbers for these bits. If we
-> want to get rid of these magic numbers, the following is simply one
-> third of the changes.
->
-> Arguably this makes the code more readable, but the added indentation
-> issues from xxx_EVENT_EXTRA_REG() offset some of the benefits.
->
-> At least we could leave this for the code cleanup series.
+Critical: 0 · High: 1 (1) · Medium: 0 · Low: 1
 
-The indentation would not be a big issue. Changing it in this series or a
-later series are both fine for me.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Thanks.
+- [High] The patch moves cxgb4_unregister_uld(CXGB4_ULD_IPSEC) ahead of
+  the uld_ctx_list drain in ch_ipsec_exit().
+- [Low] ch_ipsec: Fixes trailer cites wrong commit 76f919ebffe2
 
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the sibling
+  ULD ch_ktls…
 
->
-> @@ -985,13 +1025,13 @@ static u64 snbep_cbox_filter_mask(int fields)
->  {
->         u64 mask = 0;
->
-> -       if (fields & 0x1)
-> +       if (fields & SNBEP_CBO_FILTER_TID)
->                 mask |= SNBEP_CB0_MSR_PMON_BOX_FILTER_TID;
-> -       if (fields & 0x2)
-> +       if (fields & SNBEP_CBO_FILTER_NID)
->                 mask |= SNBEP_CB0_MSR_PMON_BOX_FILTER_NID;
-> -       if (fields & 0x4)
-> +       if (fields & SNBEP_CBO_FILTER_STATE)
->                 mask |= SNBEP_CB0_MSR_PMON_BOX_FILTER_STATE;
-> -       if (fields & 0x8)
-> +       if (fields & SNBEP_CBO_FILTER_OPC)
->                 mask |= SNBEP_CB0_MSR_PMON_BOX_FILTER_OPC;
->
->         return mask;
->
-> @@ -1730,15 +1780,15 @@ static u64 ivbep_cbox_filter_mask(int fields)
->  {
->         u64 mask = 0;
->
-> -       if (fields & 0x1)
-> +       if (fields & IVBEP_CBO_FILTER_TID)
->                 mask |= IVBEP_CB0_MSR_PMON_BOX_FILTER_TID;
-> -       if (fields & 0x2)
-> +       if (fields & IVBEP_CBO_FILTER_LINK)
->                 mask |= IVBEP_CB0_MSR_PMON_BOX_FILTER_LINK;
-> -       if (fields & 0x4)
-> +       if (fields & IVBEP_CBO_FILTER_STATE)
->                 mask |= IVBEP_CB0_MSR_PMON_BOX_FILTER_STATE;
-> -       if (fields & 0x8)
-> +       if (fields & IVBEP_CBO_FILTER_NID)
->                 mask |= IVBEP_CB0_MSR_PMON_BOX_FILTER_NID;
-> -       if (fields & 0x10) {
-> +       if (fields & IVBEP_CBO_FILTER_OPC) {
->                 mask |= IVBEP_CB0_MSR_PMON_BOX_FILTER_OPC;
->                 mask |= IVBEP_CB0_MSR_PMON_BOX_FILTER_NC;
->                 mask |= IVBEP_CB0_MSR_PMON_BOX_FILTER_C6;
-> @@ -2671,58 +2722,65 @@ static struct event_constraint
-> hswep_uncore_cbox_constraints[] = {
->
->  static struct extra_reg hswep_uncore_cbox_extra_regs[] = {
->         SNBEP_CBO_EVENT_EXTRA_REG(SNBEP_CBO_PMON_CTL_TID_EN,
-> -                                 SNBEP_CBO_PMON_CTL_TID_EN, 0x1),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x0334, 0xffff, 0x4),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x0534, 0xffff, 0x4),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x0934, 0xffff, 0x4),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x1134, 0xffff, 0x4),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x2134, 0xffff, 0x4),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x4134, 0xffff, 0x4),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x4037, 0x40ff, 0x8),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x4028, 0x40ff, 0x8),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x4032, 0x40ff, 0x8),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x4029, 0x40ff, 0x8),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x4033, 0x40ff, 0x8),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x402A, 0x40ff, 0x8),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x0135, 0xffff, 0x12),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x0335, 0xffff, 0x10),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x4135, 0xffff, 0x18),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x4435, 0xffff, 0x8),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x4835, 0xffff, 0x8),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x5035, 0xffff, 0x8),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x4335, 0xffff, 0x18),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x4a35, 0xffff, 0x8),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x2335, 0xffff, 0x10),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x8335, 0xffff, 0x10),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x2135, 0xffff, 0x10),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x8135, 0xffff, 0x10),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x0136, 0xffff, 0x10),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x0336, 0xffff, 0x10),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x4136, 0xffff, 0x18),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x4436, 0xffff, 0x8),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x4836, 0xffff, 0x8),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x4336, 0xffff, 0x18),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x4a36, 0xffff, 0x8),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x2336, 0xffff, 0x10),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x8336, 0xffff, 0x10),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x2136, 0xffff, 0x10),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x8136, 0xffff, 0x10),
-> -       SNBEP_CBO_EVENT_EXTRA_REG(0x5036, 0xffff, 0x8),
-> +                                 SNBEP_CBO_PMON_CTL_TID_EN,
-> +                                 HSWEP_CBO_FILTER_TID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x0334, 0xffff, HSWEP_CBO_FILTER_STATE),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x0534, 0xffff, HSWEP_CBO_FILTER_STATE),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x0934, 0xffff, HSWEP_CBO_FILTER_STATE),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x1134, 0xffff, HSWEP_CBO_FILTER_STATE),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x2134, 0xffff, HSWEP_CBO_FILTER_STATE),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x4134, 0xffff, HSWEP_CBO_FILTER_STATE),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x4037, 0x40ff, HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x4028, 0x40ff, HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x4032, 0x40ff, HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x4029, 0x40ff, HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x4033, 0x40ff, HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x402A, 0x40ff, HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x0135, 0xffff,
-> +                                 HSWEP_CBO_FILTER_OPC |
-> HSWEP_CBO_FILTER_LINK),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x0335, 0xffff, HSWEP_CBO_FILTER_OPC),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x4135, 0xffff,
-> +                                 HSWEP_CBO_FILTER_OPC |
-> HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x4435, 0xffff, HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x4835, 0xffff, HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x5035, 0xffff, HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x4335, 0xffff,
-> +                                 HSWEP_CBO_FILTER_OPC |
-> HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x4a35, 0xffff, HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x2335, 0xffff, HSWEP_CBO_FILTER_OPC),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x8335, 0xffff, HSWEP_CBO_FILTER_OPC),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x2135, 0xffff, HSWEP_CBO_FILTER_OPC),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x8135, 0xffff, HSWEP_CBO_FILTER_OPC),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x0136, 0xffff, HSWEP_CBO_FILTER_OPC),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x0336, 0xffff, HSWEP_CBO_FILTER_OPC),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x4136, 0xffff,
-> +                                 HSWEP_CBO_FILTER_OPC |
-> HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x4436, 0xffff, HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x4836, 0xffff, HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x4336, 0xffff,
-> +                                 HSWEP_CBO_FILTER_OPC |
-> HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x4a36, 0xffff, HSWEP_CBO_FILTER_NID),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x2336, 0xffff, HSWEP_CBO_FILTER_OPC),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x8336, 0xffff, HSWEP_CBO_FILTER_OPC),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x2136, 0xffff, HSWEP_CBO_FILTER_OPC),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x8136, 0xffff, HSWEP_CBO_FILTER_OPC),
-> +       SNBEP_CBO_EVENT_EXTRA_REG(0x5036, 0xffff, HSWEP_CBO_FILTER_NID),
->         EVENT_EXTRA_END
->  };
+--
+
+ch_ipsec: Fix uld_ctx_list locking and teardown ordering
+
+This patch takes dev_mutex around the list removal in
+ch_ipsec_uld_state_change() and switches it to list_del_init(). It also
+initializes u_ctx->entry in ch_ipsec_uld_add() and guards list_add_tail()
+with list_empty(). Finally, it moves cxgb4_unregister_uld(CXGB4_ULD_IPSEC)
+ahead of the uld_ctx_list drain in ch_ipsec_exit().
+
+> diff --git a/drivers/net/ethernet/chelsio/inline_crypto/ch_ipsec/chcr_ipsec.c b/drivers/net/ethernet/chelsio/inline_crypto/ch_ipsec/chcr_ipsec.c
+> index efbe07a3ba07d..c7998d3052cc1 100644
+> --- a/drivers/net/ethernet/chelsio/inline_crypto/ch_ipsec/chcr_ipsec.c
+> +++ b/drivers/net/ethernet/chelsio/inline_crypto/ch_ipsec/chcr_ipsec.c
+
+[ ... ]
+
+> @@ -801,6 +805,8 @@ static void __exit ch_ipsec_exit(void)
+>  	struct ipsec_uld_ctx *u_ctx, *tmp;
+>  	struct adapter *adap;
+>  
+> +	cxgb4_unregister_uld(CXGB4_ULD_IPSEC);
+> +
+>  	mutex_lock(&dev_mutex);
+>  	list_for_each_entry_safe(u_ctx, tmp, &uld_ctx_list, entry) {
+>  		adap = pci_get_drvdata(u_ctx->lldi.pdev);
+
+[Severity: High]
+
+With cxgb4_unregister_uld() moved ahead of the drain, can the drain end up
+dereferencing a freed or NULL adapter?
+
+cxgb4_unregister_uld() calls cxgb4_shutdown_uld_adapter(), which clears the
+handle and never calls state_change():
+
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.c:cxgb4_shutdown_uld_adapter() {
+	if (adap->uld[type].handle) {
+		adap->uld[type].handle = NULL;
+		adap->uld[type].add = NULL;
+    ...
+}
+
+So every u_ctx is still on uld_ctx_list after unregister drops uld_mutex.
+
+If a cxgb4 remove_one() runs in that window (sysfs unbind or PCI
+hot-remove), detach_ulds() skips the IPSEC slot because the handle is now
+NULL:
+
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c:detach_ulds() {
+    ...
+	for (i = 0; i < CXGB4_ULD_MAX; i++)
+		if (adap->uld && adap->uld[i].handle)
+			adap->uld[i].state_change(adap->uld[i].handle,
+					     CXGB4_STATE_DETACH);
+    ...
+}
+
+t4_uld_clean_up() skips it too. remove_one() then calls kfree(adapter), and
+device_unbind_cleanup() clears drvdata.
+
+The drain holds only dev_mutex, and remove_one() never takes that lock:
+
+CPU0                                  CPU1
+ch_ipsec_exit()
+  cxgb4_unregister_uld()
+    handle = NULL
+                                      remove_one()
+                                        detach_ulds()  /* skips IPSEC */
+                                        kfree(adapter)
+                                      device_unbind_cleanup()
+                                        dev_set_drvdata(dev, NULL)
+  mutex_lock(&dev_mutex)
+  adap = pci_get_drvdata(u_ctx->lldi.pdev)
+  atomic_set(&adap->ch_ipsec_stats.ipsec_cnt, 0)
+
+Depending on timing, this could be a NULL pointer write. It could also be a
+use-after-free write into the freed adapter if the free happens between
+pci_get_drvdata() and atomic_set(). After a hot-remove it could be a
+use-after-free read of a freed pci_dev, since ch_ipsec holds no reference
+on lldi.pdev.
+
+Before this patch, if remove_one() finished before exit, it delivered
+DETACH and took the u_ctx off the list. The drain then never touched that
+adapter.
+
+The commit message says the new ordering matches chcr_crypto_exit(), but
+chcr_crypto_exit() seems to dereference the adapter after unregister in
+the same way.
+
+Would it work to drop the adapter access from the post-unregister drain
+and only kfree() the u_ctx there? ipsec_cnt could then be reset from the
+DOWN/DETACH callback instead.
+
+> @@ -809,7 +815,6 @@ static void __exit ch_ipsec_exit(void)
+>  		kfree(u_ctx);
+>  	}
+>  	mutex_unlock(&dev_mutex);
+> -	cxgb4_unregister_uld(CXGB4_ULD_IPSEC);
+>  }
+
+[Severity: High]
+
+This isn't a bug introduced by this patch, but the sibling ULD ch_ktls in
+drivers/net/ethernet/chelsio/inline_crypto/ch_ktls/chcr_ktls.c appears to
+have both of the issues this patch fixes in ch_ipsec.
+
+chcr_ktls_exit() still frees each u_ctx before it unregisters:
+
+drivers/net/ethernet/chelsio/inline_crypto/ch_ktls/chcr_ktls.c:chcr_ktls_exit() {
+    ...
+	mutex_lock(&dev_mutex);
+	list_for_each_entry_safe(u_ctx, tmp, &uld_ctx_list, entry) {
+		...
+		list_del(&u_ctx->entry);
+		xa_destroy(&u_ctx->tid_list);
+		kfree(u_ctx);
+	}
+	mutex_unlock(&dev_mutex);
+	cxgb4_unregister_uld(CXGB4_ULD_KTLS);
+}
+
+Until unregister runs, adap->uld[CXGB4_ULD_KTLS].handle still points at
+the freed u_ctx. A concurrent remove_one()->detach_ulds() would then call
+chcr_ktls_uld_state_change() with that stale handle. So would an
+EEH-triggered notify_ulds() with DOWN or START_RECOVERY:
+
+	case CXGB4_STATE_DETACH:
+		pr_info("%s: Down\n", pci_name(u_ctx->lldi.pdev));
+		mutex_lock(&dev_mutex);
+		u_ctx->detach = true;
+		list_del(&u_ctx->entry);
+		ch_ktls_reset_all_conn(u_ctx);
+		xa_destroy(&u_ctx->tid_list);
+
+Would this write u_ctx->detach, call list_del() on an already poisoned
+entry, and walk the xarray, all on freed memory?
+
+The CXGB4_STATE_UP case in chcr_ktls_uld_state_change() also still calls
+list_add_tail() without any check. cxgb_up() sets CXGB4_FULL_INIT_DONE and
+drops uld_mutex before notify_ulds() takes it again:
+
+drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c:cxgb_up() {
+    ...
+	adap->flags |= CXGB4_FULL_INIT_DONE;
+	mutex_unlock(&uld_mutex);
+
+	notify_ulds(adap, CXGB4_STATE_UP);
+    ...
+}
+
+If cxgb4_register_uld(CXGB4_ULD_KTLS) runs in that gap, uld_attach() sends
+UP because FULL_INIT_DONE is already set. notify_ulds() then sends a second
+UP. Could the same entry be added to uld_ctx_list twice?
+
+Should the same changes go into ch_ktls as well? If ch_ktls is not
+affected, could the commit message explain why?
+
+[Severity: Low]
+Is this the right commit for the Fixes tag?
+
+As far as I can tell, 76f919ebffe2 only dropped chcr_add_xfrmops() and
+update_netdev_features() and set .xfrmdev_ops in ch_ipsec_uld_info. It
+doesn't touch ch_ipsec_uld_add(), ch_ipsec_uld_state_change() or the
+module exit path.
+
+The code this patch changes looks like it came in when the driver was
+created in 1b77be463929. That includes the uninitialized u_ctx->entry,
+the list_del(&u_ctx->entry) without dev_mutex in the
+START_RECOVERY/DOWN/DETACH case, and the free-before-unregister
+ordering on exit.
+
+With Cc: stable on this patch, the Fixes tag is what the stable tooling
+uses to decide which trees get the backport. Pointing at an unrelated
+commit could give it the wrong range.
+
+Should the tag be the following instead?
+
+Fixes: 1b77be463929 ("crypto/chcr: Moving chelsio's inline ipsec functionality to /drivers/net")
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220134301.4173829-1-runyu.xiao%40seu.edu.cn
