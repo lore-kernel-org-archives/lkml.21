@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798110171;
-	b=rnU1akG+m6rfNqVkwwc0IE0cAEx0o9QB5M3c7aWAp7k8ZSv3s6Bg/0E0Li1EaERXakjU
-	 2MBni8akRLIKcr9d4DIOD8f6ePx+x8wMBrU1I4wt62PVBk+bp0/OnasjAoPbAqXneNtG1
-	 qj5GeDlexVMjMlz5z78gx3aSi1CqXCt3C4fVqKlruEapBho0wD2AsflPB42RiZBc84/g9
-	 UPbdmx190co/Rg2DN5VK7SFIJL87KsX65WhAPFYI34vxp7Z3cO6VOGCvWceA69Y4iOCJX
-	 fTAYauQNZepqmqd18aysrjrkgrGUAYDBQFJIbAP1hNlzvPj4seagc41mbOZJ/NmyGKw==
+	b=P7L9ybjFzPPtuespSHyxr43Z4JrpP2fsPUjQ750brh5OrCH1KLmwVaMkUTilhS90E6Ea
+	 qMY23SgX021Iv+3r2EdGcmpk9N9ctH4FTEoJIKGoB2I2Prji1H5PtXtAjNX+pnGrDx31H
+	 XXTa8SZgV9R0zyNzn3EZmaUw36vrAr0KwTQAmtu2H95cxKj4oLgt8L0hgDzABySEmxAtj
+	 UYolrFBwoThMasfBu7dOeV6Dc57edgxcdorQNL1gJUvE62UozXqxFvLmdfG8A2xajdu5e
+	 H06QuED4sLgIn9lHy1U0tKLelTiF8KBpzeMqeISsZtwEepitld/LrU0iD+Nsp3IjA9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798110171;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZV9yRXuFJfarDPtS2fwYiyqYP47fb2dRaaKkBGndatY=;
-	b=w6NEef9wQG5L42uPnPSvifcC9L8jbZYLY8Z13+E7azfnjfqXq9Asp3+6r1RInT6h/Gr9
-	 pfyUF3ss2Nf2uqivios/g8v/kliPPUwTk8ViuLMcnX9KCl45JjevnLvRa7PKCm7aVQSx5
-	 RsstA4jdInjlcftROs7j6Xv1zV6DLUQ6VRCzgLVB5tlcETRo48CqOTPX8ZipY/BRDpN+Q
-	 WxHwtLiUQsBHHPrZ+mPSIMD7+yON9F8t/Zu0+rKksnip+0U3SPZW0IMVNg8+FnAXA3Mhd
-	 /vQ7dFD14beoHR+yvYsmHLw7+g8tfqqj2UG0JV+pDWpaPVYbgvwZXiVSvOEDs/oD8ow==
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=qrwysmliE7hNMjIPiF4cz+xMC82M6OZLbGaVfkTHWuQ=;
+	b=HwZf20X7vLpAtyH6luDRZEerrfWGaxigMq8EtMzhbIMpEF451tsKX+Ws307dxNpSzREk
+	 JEpNkqimXwKvGD1FbN+HWOTotCSp6mVojGn7E1V7TFeOp46kRPFy5gDsOaxF1fNo7RlwY
+	 3U/ewkdxjQ/ZqendmRRslBYPRIWUx+mImRzrLG+ApSmr+F4iMqchVGcqwvGorJmoIT0es
+	 wLPRAfq1308dEhGn4KHsJU4XnLlsqTq3MDSb1wsIZlSrYMTZ+CdGON5zdbIKWTykx51FG
+	 TZqME70c1u3GXS0+Hq2Y++TUdFH7FteV4uUiuwpG9laRTfSbySjfSQfESvC6ULDpe3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AH6aALL8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GO/Qw4Ib";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58BC1606A31F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54E5F606A31A;
 	Thu, 24 Dec 2026 11:02:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AH6aALL8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F0971F000DA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GO/Qw4Ib
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A67C1F000D9;
 	Thu, 24 Dec 2026 11:02:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798110171;
-	bh=ZV9yRXuFJfarDPtS2fwYiyqYP47fb2dRaaKkBGndatY=;
+	bh=qrwysmliE7hNMjIPiF4cz+xMC82M6OZLbGaVfkTHWuQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AH6aALL83c4BfLYtC+f3DxUZ7rPilF+HODYU7ZV2zT03PFEOFPYvBqPrIH32AI0jY
-	 Sipi7K12Nx2whp1WN4DjbujIijiDpzyfVZXaSknx9xzznyjcfJlVcVnZ7LBJbwY4Wh
-	 C7bD+eADXcomefp0Hf/rYuFbG3suExILKj3pjszhOTUMV9agXRllIgnTaQHXcDC6tq
-	 Rg0wO1dLZAkkAFLH9QRBwYqkY+0lZNLBwQI9msDfaKmXlq53RCoPcHM0CulUeLhfxe
-	 HuIIHujwJPp33exOhZMlKmpYqBJZylfLhAFLG/mhyN10TkyYMteS4Nzre3Z5CJ+3Vq
-	 twPaw46zcP/KA==
+	b=GO/Qw4IbdUdzP+XmdDkWiyftY0VoNAoygOGpvIPhViJY+PgOO8jZB0j8LEcxOocX4
+	 0US7C4QlwEL93/IDxzxv4smEOILYuFx1ioU5L08rNIRtDbmQbto62iZf5saNHriMQu
+	 h2O84nWzgqdudYwiwmBx3bLB/vTKPV9Y0NCsK1Zl8y0JmdYBXRB0aq2Mi+wbE9TN+u
+	 QqN3mTFv7AqzKu7pZZZvgz7ICOn+X1mNQnPuKAMc+VBwYdRoZhGGN2YGYwW5KcCq9w
+	 obP8oNTXdErZ2OORAlZ2xKUJVLFb/RwHT9r9f9CyAGDOBrkNiCdaCxOu6efulJDT5F
+	 lR7ZaueEiO3QQ==
 Date: Thu, 24 Dec 2026 12:02:48 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Francesco Dolcini <francesco@dolcini.it>
-Cc: linux-kernel@vger.kernel.org, Fabio Estevam <festevam@gmail.com>, 
-	linux-bsp@toradex.com, imx@lists.linux.dev, Conor Dooley <conor+dt@kernel.org>, 
-	linux-arm-kernel@lists.infradead.org, Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org, 
-	Francesco Dolcini <francesco.dolcini@toradex.com>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Frank Li <Frank.Li@nxp.com>, linux-gpio@vger.kernel.org, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Linus Walleij <linusw@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>
-Subject: Re: [PATCH v1 1/3] dt-bindings: pinctrl: imx8qxp: add ENET and
- GPIORHB COMP_CTL pad macros
-Message-ID: <20261224-spectral-wakeful-guan-fcaa1f@quoll>
-References: <20261223104142.130916-1-francesco@dolcini.it>
- <20261223104142.130916-2-francesco@dolcini.it>
+To: =?utf-8?B?QmFybmFiw6FzIEN6w6ltw6Fu?= <barnabas.czeman@mainlining.org>
+Cc: linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
+	linux-arm-msm@vger.kernel.org, Rob Herring <robh@kernel.org>
+Subject: Re: [PATCH 1/2] dt-bindings: arm: qcom: Add Samsung Galaxy A20s
+Message-ID: <20261224-pastoral-hypersonic-skunk-cadd01@quoll>
+References: <20261223-a20s-v1-0-95a8f829d0ca@mainlining.org>
+ <20261223-a20s-v1-1-95a8f829d0ca@mainlining.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,21 +62,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261223104142.130916-2-francesco@dolcini.it>
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261223-a20s-v1-1-95a8f829d0ca@mainlining.org>
 
 
-On Wed, 23 Dec 2026 11:41:37 +0100, Francesco Dolcini wrote:
-> From: Francesco Dolcini <francesco.dolcini@toradex.com>
-> 
-> Add _PAD macros for the ENETB0, ENETB1 and GPIORHB compensation control
-> pads, as pads-imx8qm.h does for its ENET ones, so that a devicetree can
-> configure them by name in fsl,pins.
-> 
-> Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
+On Wed, 23 Dec 2026 11:18:32 +0100, Barnab=C3=A1s Cz=C3=A9m=C3=A1n wrote:
+> Add SDM450 based Samsung Galaxy A20s.
+>=20
+> Signed-off-by: Barnab=C3=A1s Cz=C3=A9m=C3=A1n <barnabas.czeman@mainlining=
+=2Eorg>
 > ---
->  include/dt-bindings/pinctrl/pads-imx8qxp.h | 3 +++
->  1 file changed, 3 insertions(+)
-> 
+>  Documentation/devicetree/bindings/arm/qcom.yaml | 1 +
+>  1 file changed, 1 insertion(+)
+>=20
 
 Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
