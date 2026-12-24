@@ -1,61 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.165
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798148551;
-	b=05vkzWkOw8GSjn98E6ki5JVTbMCgDFRnqylGT7pCwQtG98flTCmi/MQbRh93GWo0L9uR
-	 prBP9ZPLcgjCW/YKTmDPT7Bi3DQ04Jd6N1ju9pSI0arKVgJ0ryCZnQG5g51s1OK5sMXo/
-	 3e+3Z6K+dPPI8L0hJ6AJWXaF6M/qFN6PDJtV3SpzgJWohRTRGT+MGSXMK60LcKCj4JH2Z
-	 nlTZIl99hsMHvaLoQkm0c+4bfiwI4cy/M78JrX9VJBUrISpL3ciFoMnoJHiz6hL7hF0Kq
-	 M2tGV34XOXScSCa/fh4YaceBgZ2RyzE7pC2H7ruI6XJL8xqLydp3O2eFtjy8FSvrRkg==
+	t=1798149074;
+	b=B0Ic6IF5mj0YO+7PJW0bg1vdIydQrt+guCsssuzQXuBylvZ4hMs+mn+PBM/LEVY4CUgA
+	 KBBsDyB0rG9lBtvJIdvrNqCAOj4rj5UEaB3eo2c1Q0/cjthvErroxfCWTN+xhl7mu0QrU
+	 BXspu4+02dPkwyN79HP+dIoljNbsZdp5BfojW0zY1dAu8tyoIca1Uik6CWEnxTpIgydXg
+	 DhHjL1Efmj1KQcb/SoBrdlBvpi15a5h2ISl3jgcqOBAqD36rRNVa0NPALtCV4Y3uf+jZp
+	 SSjxCALVnghum3ywJOg3+tEjfMe4Vb/dALVB3Ua+VLKrhXuLeotlFCKzaPEB1KIu6Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798148551;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=0a38kuBrHrAvMZLmCu9xy7gOq1kjyIQdww/FMDZwxPs=;
-	b=kNEGDRybDyqZ7G+5JlIuVImhCdeikEZRjsMA0CBryU3tJXDcmjGOAMGLd918etDAZSoM
-	 LSmm/ril6toUvmI24kxHoYz8oghsh7CowmoM5JknKp8zoHz2oOxPdei4CVhG4LMneTYlX
-	 70MBIUaLrF+9p7qcwnavqocUKvjihMWFhzDA44g/BprRCfbm7sc5kQeEk0naL2SzPlWj7
-	 nfEh6WTFMs1uZY0rxc7ivexV6qlvjSv3F6EFtnxtwzirzXwv4WnB0X5oASjHEIDY9EtWr
-	 igWji6YSzYtbHpFEzuWUGBG8OdTkj9Wc8uxakqSDhVpxfLB4iVvg1vqde929CBDG6zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798149074;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=NyRXY3A0vbuLuqIinyD9LAogbEq70e5dlj9SbsJJ5pA=;
+	b=LLwNbUjFFaCINGTDHruRL3enuQc2r4ASy9nD7E8ckUSJPusmnfZZt/QscUN7peoJHiwV
+	 aQxrH5zDgDf2e2zp9otLTTrd7il1xcniAYvPjQkT9HKGuoLsWfay5CjNTUiFUZCm/K5iz
+	 76TA5doc0b3+LaMDFrK83qXr4bFxaDcqX3eyafCeq0XxNJvizHDXdvnLSJ69ukzsWbG9W
+	 PSwS6qhZZ2BxD3evyD1VkX7Pl2NI+T1eKcZEeBRtaExGeKVaOQFPW63or2vPW0QHxOvtY
+	 NASNbbMqpaJKbQ3HAjleFk3/ldORUtKBHh/LgNIQc7lCQ6qZaT9OraPBvJqTJM9eVPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ClGWyM39;
-	arc=none smtp.remote-ip=95.215.58.165
-Received: from out-165.mta1.migadu.com (out-165.mta1.migadu.com [95.215.58.165])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lGiU0E5B;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EABC606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 21:42:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EABC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07AB3606A320;
+	Thu, 24 Dec 2026 21:51:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ClGWyM39
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=kzhVVmZNNWVXRhPCtnkLauLyeoQY0EoZDOZsDhc5TQk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798148548; v=1; x=1798753348;
- b=ClGWyM39z4HUvc0HnMYnz9xzwhA++fcF/ToPNNcM2wx8AklzBTcRIqJg/O7tGJrE+djUJXh8
- 1D0upZ7sQf3K/E4fVFSuh0csSjIKxON7hoc+lfVov//fl7GQor+nzRBjDOf7HIw5AEZb6mY+gU8
- T/rTuXoUDRErow5AdlnSsFhQ=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id c72bd90badfd6c27;
-	Thu, 24 Dec 2026 21:42:28 +0000
-X-Mizu-Trace-ID: c72bd90badfd6c27
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 24 Dec 2026 21:42:24 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: sinha.aryan03@gmail.com
-CC: akpm@linux-foundation.org, arnd@arndb.de, baoquan.he@linux.dev,
- kexec@lists.infradead.org, linux-kernel@vger.kernel.org, pratyush@kernel.org,
- rppt@kernel.org, tatashin@kernel.org
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH=5D_kexec=3A_Return_-EFAULT_when_c?=
- =?US-ASCII?Q?ompat_kexec=5Fload=28=29_fails_to_copy_segments?=
-In-Reply-To: <20261224151636.33871-1-sinha.aryan03@gmail.com>
-Message-ID: <5D64D2DA-6AF7-4F4B-B306-F96BDAD90057@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lGiU0E5B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 949B91F000D9;
+	Thu, 24 Dec 2026 21:51:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798149073;
+	bh=NyRXY3A0vbuLuqIinyD9LAogbEq70e5dlj9SbsJJ5pA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=lGiU0E5Bfr3eIQFOXhWyOyODlUuEzELibY4s3lPUj4kIZMPBpeaY3Nx2R4PrWzQZm
+	 KNpK6Q6O2YPruCherDBqeeoFmyZnAHSVdZfn83HNaPhbHtPAdWY6MOx+dHRyqDOmoE
+	 REcT/BKHoZCE9hANOCdcQEETt+XI+CvDNGeTCZ6NLzL9YxXg01javrg9vZXLzZs1cj
+	 vFZu7ieF5xyR1g/yd/Z68TwTWTqfBvEyNc5B5oJwBXlFUTgidQ/j2Gp39P780brQVu
+	 yst+lDH0EUFSzUYEKJ7qWrXWMHtlwg6r9xpO7u8QGOV1ZgjEIZuTd/CNyKkPehsQlB
+	 WOXHHKb/eCAuQ==
+From: Sasha Levin <sashal@kernel.org>
+To: =?UTF-8?q?=D0=90=D0=BB=D0=B5=D0=BA=D1=81=D0=B5=D0=B9=20=D0=92=D0=BE=D1=80=D0=BE=D0=BD=D0=BE=D0=B2?= <alex0plays007@gmail.com>
+Cc: Sasha Levin <sashal@kernel.org>,
+	patches@lists.linux.dev,
+	stable@vger.kernel.org,
+	Zhang Heng <zhangheng@kylinos.cn>,
+	Takashi Iwai <tiwai@suse.de>,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH AUTOSEL 7.3-6.1] ALSA: hda/realtek: Fix quiet speakers on HP 250 G6
+Date: Thu, 24 Dec 2026 16:51:03 -0500
+Message-ID: <2026-12-24-1-daily-reply-0007@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <CADv=UDdSxi0YCUSkA0dnF_xQeE3K21GQ_HKPM39t+HygqS6SEg@mail.gmail.com>
+References: <CADv=UDdSxi0YCUSkA0dnF_xQeE3K21GQ_HKPM39t+HygqS6SEg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,52 +66,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 24 December 2026 15:15:42 GMT, Aryan Sinha <sinha.aryan03@gmail.com>
-wrote:
->copy_from_user() function returns the number of bytes it cannot copy.
-> The compat syscall passes that value back to the userspace, so a bad
-> segments
->pointer gives a positive return value and it looks like success.
+On Wed, Dec 23, 2026 at 10:15:20PM +0200, Алексей Воронов wrote:
+> 2) With .chained = true, .chain_id = ALC269_FIXUP_HP_MUTE_LED_MIC1:
+>    - speakers: fixed, same coefficients;
+>    - mute LED: works again, follows Master mute and zero volume.
 >
->To fix this, we return -EFAULT like the code did before it was reworked,
->and like the
->native syscall does.
->
->Fixes: 5d700a0fd71d ("kexec: avoid compat_alloc_user_space")
+> So please take the chained version for stable:
 
-Looks sane,
+Thanks for testing this.
 
-Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
+We can't carry something in stable that isn't upstream, so I'll drop
+this one for now. Please send the chained fix to Takashi with a Fixes:
+tag and Cc: stable, and we'll pick up both once it lands.
 
-
->Signed-off-by: Aryan Sinha <sinha.aryan03@gmail.com>
->---
-> kernel/kexec.c | 5 +++--
-> 1 file changed, 3 insertions(+), 2 deletions(-)
->
->diff --git a/kernel/kexec.c b/kernel/kexec.c
->index 90756dc63..614af1ec9 100644
->--- a/kernel/kexec.c
->+++ b/kernel/kexec.c
->@@ -289,9 +289,10 @@ COMPAT_SYSCALL_DEFINE4(kexec_load, compat_ulong_t, entry,
-> 		return -ENOMEM;
-> 
-> 	for (i = 0; i < nr_segments; i++) {
->-		result = copy_from_user(&in, &segments[i], sizeof(in));
->-		if (result)
->+		if (copy_from_user(&in, &segments[i], sizeof(in))) {
->+			result = -EFAULT;
-> 			goto fail;
->+		}
-> 
-> 		ksegments[i].buf   = compat_ptr(in.buf);
-> 		ksegments[i].bufsz = in.bufsz;
->
->base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
->
-
---- Thanks!
+-- 
+Thanks,
+Sasha
