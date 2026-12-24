@@ -1,56 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.143.121.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798080028;
-	b=Zt0FnldDrb4VtMgNnfQzTB34Mo5ZqTqNmpMfIV85qln0uvreLgmLwrBfQsEpqtTwswxq
-	 +nncLJRt2TtPpJbkJKWLN7qmxsqximNMxBgEpqffsoiYyz9pJVTFr0Z4xr9HYp5Gq3E4i
-	 6vQsnPSP0k+zdQW1pozcqxDSDqGDqPWXWOA4+nj0j0bR4kKTFTRBcYCUvDLV2m9VKSbjX
-	 m6WCQBf3hhtbA+x9OFJwLDD8xL+Mwy+wCuIrqnAN1pGnnonfFaYRcAnatMJsD5MKl7fq2
-	 5nN263W6THH1ySkFD850hXWWHIu8dGPvzcsJvnLw4uDQUHUZIhs1cD1jrN5OKyy3Wzg==
+	t=1798080222;
+	b=rmpSZQEL0WTsehqoJ9SDHym8SQkpfm7NCDc2WM717/MaGxX7FxG4EVAeFlljvlGMXbuJ
+	 2sD5gOsjzYED6x3dQVGFaBRZqyzc2iHvOYLiKktb/QoDDMFB9tlOD61dnN8pMe/MyOjv0
+	 et+rCw9SWc7yhbMWxrEdvcJtqxOTrWQxAcY4UMiWVussW0S0gIqZxa0oS7CVrptPJCEvi
+	 /whXi1jr7+pQkXlWeYw/JFluRXuEsc+7IeC6U0Ah9uOhJtZMHonwYdqDXa7QQ+eHSxxUp
+	 xUlz5Cqweadl6hmmRf4n2got003Z1UYvU/hsfQmQG5rN68AV1GGPpGigA31rETkrfgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798080028;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
-	 X-FangMail-Miltered:X-FangMail-Envelope:X-FangMail-Bounce-Flag:
-	 X-FangMail-Outinfo:X-CLEAN:Message-Id:X-Fangmail-Anti-Spam-Filtered:
-	 X-Fangmail-MID-QID;
-	bh=hJNSS9aNfR6tCUL/em6uRk2GBJHNQzgfI/06nI/fqS0=;
-	b=DzibfZwDFpPPaviyw2e5DO6AQJ/FtRJni/EFZi8yd7Pqzf7omR3ItPD9jXKci/Mft6xp
-	 c99TtzM6Pd3E489yx7HBjrt2BZhDn3Aih+mkhq3wck4Md36gkQD/L0L2UqZc0QW/j182S
-	 SAn43iSoJRrL9dFRE9zGPG8JKXVqiq2Tc+sKUMn6gmwGMl0Iwd8OOJj1NvnqZc+SkTV2G
-	 V8m/36Biww4ZrHtpVWifZ47oLeciv67kay2w4bIJPGZoGY/IgUuR8WQ0r9ahLd6w9agYK
-	 9UXCfP+G6rMwSN3fZ5R5QTzQAklN7u1Sq6yZh4g10PSsTWbtWSYmq0nwbFrI8EW4odw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798080222;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=3WtKSk45We9wbovX5f2LqrO9o0nEnOgLfN9CEwxQQEI=;
+	b=o4RZXks+GJDT4b/q6LAmu9DGE/3iWAb111zJecZ0MYELuQfiWVIPtgR+1TOOYyOq2Vyf
+	 bEgbf/fJ5660+n1zcuo8z1fWRZvq8Qk9VifA8SjRNQtFM9MuFzanNB/V4aHvx3Ck1NIjJ
+	 0lVmUEGuh5rrTd1wqpOVRuQqqlAxXm4zDgeITV7UVyfIqBuETVCfdD1uQNRYnenwy2RNO
+	 cPj1dxgM0zynwakazap5sgWuS6QusgPVNGDW/35fjDzHuW/ul3AQ8TedLu+/nXR4C6oTP
+	 etAaHkahcYpHHfmFqfjCrLDnCPDufZrrV3BENwwnpeHfZC6wiu0A+Kw3hVee4iXaCnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=isoftstone.com;
-	spf=pass smtp.mailfrom=isoftstone.com;
-	arc=none smtp.remote-ip=219.143.121.9
-Received: from spam.isoftstone.com (smg.isoftstone.com [219.143.121.9])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YRmV3san;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 842A8606A31A;
-	Thu, 24 Dec 2026 02:40:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 842A8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=isoftstone.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=isoftstone.com
-Received: from ldzh.. (unknown [221.226.109.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: dlzhangak@isoftstone.com)
-	by spam.isoftstone.com (FangMail) with ESMTPSA id 4jvtPy5Ymnz3jSw;
-	Thu, 24 Dec 2026 10:40:22 +0800 (CST)
-From: Daolong Zhang <dlzhangak@isoftstone.com>
-To: Ilya Dryomov <idryomov@gmail.com>,
-	Alex Markuze <amarkuze@redhat.com>,
-	Xiubo Li <xiubo.li@clyso.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Daolong Zhang <dlzhangak@isoftstone.com>
-Subject: [PATCH] ceph: fix inverted condition in has_writeback_done()
-Date: Thu, 24 Dec 2026 10:40:22 +0800
-X-Mailer: git-send-email 2.48.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C72E606A334
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 02:43:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YRmV3san
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBB8C1F000DB;
+	Thu, 24 Dec 2026 02:43:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798080222;
+	bh=3WtKSk45We9wbovX5f2LqrO9o0nEnOgLfN9CEwxQQEI=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=YRmV3sanzJG2C4rB9Lfao8M0ZNZa3p9O8914BOk+Yg9Hgs457f9+nJam/VzCwrd+9
+	 2FKRyhSnJ2cswKsvxJymZ0CJJjQD6bb+0hED/WA0X4FhaTNetaHxg6QuAuOFgZ1tvt
+	 JjGJGWFnh/NYgvITkPqjM6RublvWzgud/vaZvukXWACOvy5T9+kKVZvODK15lipTRn
+	 /fwBEqMs2DR/JBN1NGKdf8FzRb1O63j6mdhFUBBOM2yX3Oq4gU9UmRxfocKUhQqBML
+	 6qFzqlJ4xf74WT2UPENzi3ZHM6xQ/7lSXro2XiO8m1aajQzw/59wYbk54se2iNghYi
+	 yuONoVBuwl92w==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id DB0E8380823D;
+	Thu, 24 Dec 2026 02:43:41 +0000 (UTC)
+Subject: Re: [GIT pull] core/rseq for v7.5-rc1
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <179806758089.2122741.8623621352650262847.tglx@fw13>
+References: <179806758089.2122741.8623621352650262847.tglx@fw13>
+X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
+X-PR-Tracked-Message-Id: <179806758089.2122741.8623621352650262847.tglx@fw13>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git core-rseq-2026-12-23
+X-PR-Tracked-Commit-Id: ea26f18f2b1aba9091eb18592d1c1fdcc1a9929e
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: a83dd10c688bcabf438318cffa1c766e46d98fcc
+Message-Id: <179808022053.2115321.17100358186442474144.pr-tracker-bot@kernel.org>
+Date: Thu, 24 Dec 2026 02:43:40 +0000
+To: Thomas Gleixner <tglx@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-kernel@vger.kernel.org, x86@kernel.org
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,62 +67,16 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TLS: YES
-X-ENVELOPE-SENDER: dlzhangak@isoftstone.com
-X-SOURCE-IP: 221.226.109.28 unknown Thu, 24 Dec 2026 10:40:23 +0800
-X-FangMail-Miltered: at fangwg01 with ID 6B2C8616.001 by FangMail milter!
-X-FangMail-Envelope: 1798080023/4jvtPy5Ymnz3jSw/6B2C8616.001/221.226.109.28/[221.226.109.28]/ldzh../<dlzhangak@isoftstone.com>
-X-FangMail-Bounce-Flag: 1798080023.6B2C8616.001
-X-FangMail-Outinfo: 1798080023/6B2C8616.001/4jvtPy5Ymnz3jSw/dlzhangak@isoftstone.com/1
-X-CLEAN: YES
-Message-Id: <1798080023.6B2C8616.001.4jvtPy5Ymnz3jSw@fangwg01>
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B2C8616.001/4jvtPy5Ymnz3jSw
 
-Commit ce80b76dd327 ("ceph: introduce ceph_process_folio_batch() method")
-replaced:
+The pull request you sent on Thu, 24 Dec 2026 00:13:34 +0100:
 
-  while (!ceph_wbc.done && ceph_wbc.index <= ceph_wbc.end)
+> git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git core-rseq-2026-12-23
 
-with:
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/a83dd10c688bcabf438318cffa1c766e46d98fcc
 
-  while (!has_writeback_done(&ceph_wbc))
+Thank you!
 
-However, has_writeback_done() checks:
-
-  ceph_wbc->done && ceph_wbc->index > ceph_wbc->end
-
-instead of using logical OR. As a result, setting ceph_wbc.done = true
-when wbc->nr_to_write <= 0 under WB_SYNC_NONE never terminates the
-writeback loop (in particular, for range_cyclic writeback ceph_wbc.end
-is (pgoff_t)-1 so index > end can never be true), causing background
-writeback to ignore wbc->nr_to_write and keep scanning the entire file.
-
-Fix has_writeback_done() to use '||' so it properly negates the original
-loop condition.
-
-Fixes: ce80b76dd327 ("ceph: introduce ceph_process_folio_batch() method")
-Cc: stable@vger.kernel.org
-Signed-off-by: Daolong Zhang <dlzhangak@isoftstone.com>
----
- fs/ceph/addr.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
-index 66aeb41d0a73..4f9cc784a88d 100644
---- a/fs/ceph/addr.c
-+++ b/fs/ceph/addr.c
-@@ -1508,7 +1508,7 @@ int ceph_define_writeback_range(struct address_space *mapping,
- static inline
- bool has_writeback_done(struct ceph_writeback_ctl *ceph_wbc)
- {
--	return ceph_wbc->done && ceph_wbc->index > ceph_wbc->end;
-+	return ceph_wbc->done || ceph_wbc->index > ceph_wbc->end;
- }
- 
- static inline
 -- 
-2.48.1
-
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
