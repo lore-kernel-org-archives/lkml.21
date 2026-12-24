@@ -1,91 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798099513;
-	b=UQPZpFfDhPt0GHjIPt49BlkSivJIDmMkfdBvhOYhxJJnvqvjLWD25tQNH4mj/JeiyTJV
-	 1Ccd/Qrj8A8+LJs+TiYCrq8vCJzXhbuyAu5vcP2Bz0doov76RWxR44E1iFEesmKMX/0zE
-	 JMO8IIi5w53TM8hZf9nR9e7nvA5btuo4wtrPI1DGmIPFHsuPm4JNUVIgDnO1A3RY7/7Dr
-	 ZxtJv3xaFaBH3PKK5uogULLO4w0HX4pSxuenbEAG0IE5h7zrTZiEp+de5dH5Zs2497WM+
-	 p9KHSVbYONSaKfLD5tVx4wXEzZr6jnl0yAUwEH9MlW7j/bOLIpuKS4MUvkTpyAKsS8A==
+	t=1798099591;
+	b=bLfUvx5zNklnKd3eoue8dU8ojS+DsSL95QnPMf9aKwhBJ3amMhmTiC4G9x0LA6OUHLP7
+	 HQGui8m6joKQFWFA0EMW6nE18DbeP9DS1WpGxd9WoTDaS9wTtC2DEdZfnup1uZIWORQv8
+	 8rg+xfgix3ksDdE0z3OGJwSNsjUij6RHfaiQZ6CmZBj9Z3Z8g8SHITOw57yFnqwGO1qJV
+	 siUJP2gz4MA7pMW7Ad+dZG+g5s6Aimjrth6Gtr44z704962aNM8f7KRRMkLsht+kKCBsI
+	 OMt/vVAYj6UNZ75bkFUO+bN/75G5viI2excrbf2+QoGPO4wJ8/Wjpp1lXM/eSK53i7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798099513;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=zbrsSQrDQOtnLKxU4ZV0zA6lKbnTcZKiiuNMDEI9kpE=;
-	b=GFWwOdCwqd1MteJf5x1w2zBJONwZwD6XFgWLZ3d7DceKiTvjgFrPFanHsgEBVWytoFuT
-	 6sBjzlnXELpArIP+Zn6v72Rb6cb70Cwwal9H0wWolOGT1ysm9r9bWmAqQSJ47axM0zwOE
-	 kWuqSCnuCDmbP+a+Um8T2A1uoF+t8xVhF96YRx/ZSpC4qAvIf9o41CyRDj2jkokN3Aol7
-	 lratcAEa3v0LO0bvldllYGfRBURKFBsNA4FMESOH900eT2r2JBsN0KZt4nMZKYjNjEXl+
-	 eIXnOsJtoLFtPHZIYT9lK1deHGlXI2OvSzcYNm6eloPxNuINHbv78kjo2bpryaEe2aA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798099591;
+	h=Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Y6dsedVK+vSltuYNuzdaS7dVyE8+2iqR+sRiRaOyg9I=;
+	b=GvWMpG9J1tH75CjxjEYUSH7hcA/gboIGDb3qxTYlm0Z9dEmWCfXpQelVJSJcP/qcrNhY
+	 SEdHlGOP/CmkXJmxWPlRVAht/yeiiobz6dqd/7nHdtCxRbCHgh0OOY9+C6Qb+3XLbRYrM
+	 CZM3wwW+QrBIb7babP1BeeNDtz1rt/c+GmTYo/bda2Ik9mm7ByGaz5TlO3Qcn+zCnQ121
+	 eSgMYCSbmCbkKqIwes8IkV2PwZZey3fc1vCCcCC+I09DUS7YP4iF3g7W3prXrls/nKcgJ
+	 SqecaU0b1j4tTIhnDJ16D090wccFEaXpQ3cNN3p1WmlwLU7oe0Yjlf9cSWRnAhtEkKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sZ5on3T3;
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EA0A606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 08:05:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EA0A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sZ5on3T3
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce1525052a1so1016267a12.2
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 00:05:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798099513; x=1798704313; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zbrsSQrDQOtnLKxU4ZV0zA6lKbnTcZKiiuNMDEI9kpE=;
-        b=sZ5on3T3CE97KOrhrPfELObdtvdYk+JeFrEjTa5np5P803wVTAFb7CxoqCqBwq5j0Q
-         VrRcHTq3JfMPRpHqsJk3me6W38EkCfonzjnX+kEKXgTxjNFaqrJjsfykILUaF18uSWFV
-         FUKnWtdecfGQOVhhRBEHXYhgM286HDVV9aukUKj5n99TcHMfrrGk134GLsCUC6P1/gqi
-         qFCxqfhZKl3IiRdUYkHIpDc17ZxcQQzN9+FhPBPBHpoR/tY+7uRblMj7Fmvqgkw7Pel7
-         T/FeLObTz5PzVN1+3ENN0VgYtXTROjiEhGoNRR5YJMlxS9BSfSpprRZUWUquUvxussrC
-         TD3w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798099513; x=1798704313;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zbrsSQrDQOtnLKxU4ZV0zA6lKbnTcZKiiuNMDEI9kpE=;
-        b=FgMxdNFTdV7N9n906USE7FdIia3GjIzIMdBpJ5hvmjYYm4YTocRqkPE33ds42tm9Pm
-         aQN2r3k841MI4j0ULtdnU4l/ArXWHTW+j1BijYh/HcL69HXukPmTY1Q9FPo7Wc+wduBk
-         Reo2WaP2TFLBwzfgoUNGr3x1rF5wZwrFNp/dqpHu8990nPpL/zL6oyKgOiQfrmynTJxg
-         gUwRzrRhHrzqJyb0VUGnn0iUAptfI/q8ceqHf3XLYDPF5pdaAMQNUq+YpbvlTrk0jTnQ
-         XkTm/IlhwqjCYvPDMefduQ2XCASXduImurM4AZJrwU3BUFt1J+gKEP2eSkAe769YwdGZ
-         RFtw==
-X-Gm-Message-State: AB4q+uFawCOMQAQEzeoyq5JBW4s/tY1j/x0hBbEidpIqbvARRz4rolMV
-	pJQSwvu7H25C2WFdeZSGhtGsq2/U6cjt28mK5VKLyzq+6/WzE/P9X9Vc
-X-Gm-Gg: AZFdTZeUPSdZCzxEgzim4mGtbqud7Z0ouU4n9vv4xLLMM+RP0XVUjhDB2awpd00/xqh
-	B6M8Nneb+DB+sZGkFT7P+NWkUCvCyvWnYq9qSp+kW95NPLiCDSHQfIEA0GaUumblCWy1Okd49L6
-	/O54Kzr/2ynGbn9QMa7eTBV+T2OHl0Dbq8eg7mkblbvIG4Qfi6/DOlflNNxfXTbd/lQDecXJGMt
-	tQxe5gCOPkCEXdfnYWcM4eQccQv/sRqzAwhavaEBiik+XFIQoqBuI+/LQP7ps00wxpksnqg7Qdu
-	AIBH9fr9k8kQHdSRupDrsGjq082pXS2rEGvmyHpEpKCxqR7FsoDmFByRIE4fogdJld0wWc1p2HM
-	CCEnnryMwm844vpZjHvRWb2VoMNA7WGayApYAM1uOf8uZjMVi3Vm6qbVwMOx5QiPwaZiYzU0tEG
-	fufQKocxr4TyEMBJM9PauLbe+NH3DTygvUH19nDGL1FnmyoNzWtJ/7qosuXyJguQrW9X8/QTqp/
-	MYJBXk0qC83qTR7ivoL7RTUZol5Icoq47YOGewCRTQ4tCETOKvl93+rhH9BidLA2UAYHBPVf7Kk
-	uPiWhz/JAkm9KHRGMK190QdNTx7hsNr17bsja1QQ79wOz6TtDA==
-X-Received: by 2002:a17:90a:e16:b0:3b9:b6cc:380f with SMTP id 98e67ed59e1d1-3bbbb7d3e3dmr4898038a91.41.1798099512603;
-        Thu, 24 Dec 2026 00:05:12 -0800 (PST)
-Received: from xa-004773.. ([187.54.48.131])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d361551sm13565361a12.30.2026.12.24.00.05.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 00:05:12 -0800 (PST)
-From: Xingbang Liu <liu.airalert@gmail.com>
-To: cw00.choi@samsung.com,
-	krzk@kernel.org,
-	alexandre.belloni@bootlin.com
-Cc: linux-kernel@vger.kernel.org,
-	linux-rtc@vger.kernel.org,
-	Xingbang Liu <liu.airalert@gmail.com>
-Subject: [PATCH] rtc: max77686: Remove redundant zero error check
-Date: Thu, 24 Dec 2026 16:05:04 +0800
-Message-Id: <20261224080504.3533283-1-liu.airalert@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52605606A31A;
+	Thu, 24 Dec 2026 08:06:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D00C21F000D9;
+	Thu, 24 Dec 2026 08:06:26 +0000 (UTC)
+From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+To: Bjorn Helgaas <bhelgaas@google.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Jingoo Han <jingoohan1@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>
+Cc: linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Enze Xie <enzexie86@gmail.com>,
+	Pratyush Anand <pratyush.anand@gmail.com>,
+	Joao Pinto <Joao.Pinto@synopsys.com>
+Subject: [PATCH] PCI: dwc-plat: Drop the unused platform_get_irq() code
+Date: Thu, 24 Dec 2026 13:36:23 +0530
+Message-ID: <20261224080623.21783-1-manivannan.sadhasivam@oss.qualcomm.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,30 +53,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When IS_ERR(info->rtc_dev) is true, PTR_ERR(info->rtc_dev)
-returns a negative error code. Therefore, the subsequent
-check for ret == 0 is unreachable.
+From the initial commit onwards, this driver never used the IRQ index 1
+obtained via 'platform_get_irq(pdev, 1)'. It earlier used IRQ index 0, the
+'msi' SPI interrupt, but that code got moved to the DWC core with commit
+5bcb1757e637 ("PCI: dwc: Move MSI interrupt setup into DWC common code").
+Also, the DT binding for this platform mandates a minimum of only one IRQ
+('msi'). So this code breaks the platforms that supply only one 'msi' IRQ
+like the ARM64 FPGA platform mentioned in the bug report, with the error
+below:
 
-Remove the redundant check.
+  dw-pcie: error -ENXIO: IRQ index 1 not found
 
-Signed-off-by: Xingbang Liu <liu.airalert@gmail.com>
+Drop this unused code so the driver conforms to the binding.
+
+Fixes: 5a3aa2a8fae4 ("PCI: designware: Add driver for prototyping kits based on ARC SDP")
+Reported-by: Enze Xie <enzexie86@gmail.com>
+Closes: https://lore.kernel.org/linux-pci/d1676e34-1c4a-4b10-92af-a98f2d9c6279@gmail.com
+Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Cc: stable@vger.kernel.org
 ---
- drivers/rtc/rtc-max77686.c | 2 --
- 1 file changed, 2 deletions(-)
+ drivers/pci/controller/dwc/pcie-designware-plat.c | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/drivers/rtc/rtc-max77686.c b/drivers/rtc/rtc-max77686.c
-index fc7756c80240..178f74100277 100644
---- a/drivers/rtc/rtc-max77686.c
-+++ b/drivers/rtc/rtc-max77686.c
-@@ -782,8 +782,6 @@ static int max77686_rtc_probe(struct platform_device *pdev)
- 	if (IS_ERR(info->rtc_dev)) {
- 		ret = PTR_ERR(info->rtc_dev);
- 		dev_err(&pdev->dev, "Failed to register RTC device: %d\n", ret);
--		if (ret == 0)
--			ret = -EINVAL;
- 		goto err_rtc;
- 	}
+diff --git a/drivers/pci/controller/dwc/pcie-designware-plat.c b/drivers/pci/controller/dwc/pcie-designware-plat.c
+index 14d94e761229..64fc554b0ddc 100644
+--- a/drivers/pci/controller/dwc/pcie-designware-plat.c
++++ b/drivers/pci/controller/dwc/pcie-designware-plat.c
+@@ -74,10 +74,6 @@ static int dw_plat_add_pcie_port(struct dw_plat_pcie *dw_plat_pcie,
+ 	struct device *dev = &pdev->dev;
+ 	int ret;
+ 
+-	pp->irq = platform_get_irq(pdev, 1);
+-	if (pp->irq < 0)
+-		return pp->irq;
+-
+ 	pp->num_vectors = MAX_MSI_IRQS;
+ 	pp->ops = &dw_plat_pcie_host_ops;
  
 -- 
-2.34.1
+2.53.0
 
