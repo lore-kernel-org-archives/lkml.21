@@ -1,78 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798135750;
-	b=uLKqffLjicUlvm1Ee5ANOIbuNr0jnnrAhvAPtuCNk4i8fMpR+c2XGddGFgjMmmu+m/Cj
-	 Py0y7qfMbtv3xPXHujVha6hBZkTldJkP/IiLvOYfXdx0MyVnc5hyb+9V+j4riZQmBS7sE
-	 1bIN8kN0AEoBe8LJVQSHpyFUfAZr08VKgFhUJx6mto7RArZAplm0geOjBG3adhNvfncAz
-	 /W4zHOP0Q5VVFUoQnL+9VLP/hj8TSx+jQXorHnlcfubtQPp/afcJkufjSaSh2BEoS8tX4
-	 hqbucXbab+ODeu2ogyjbNKDAulJxROQIywE0UnC3myG409bMe2ggjpYqw1McwJEBWUg==
+	t=1798135783;
+	b=YH+co9cLH3mll9tqyX2/EC1z5tKGOwMmNQWYqXqFedBtTuk0mcYzjoRqtlOoOulGc4GO
+	 ZlS+2sT25tkGNDvyiqCEUFVYHfjYQKzX9a8G26TfM9yE1yn2Ajo1cxvLDPcr4YTqG+5Pd
+	 5mSojZHp7GGg84/6PPVjqYqksGS1WoTl7mmlXcj8xCLKuy6b/WtSoNYoCndK6NuuojlLz
+	 gw8B+yKovGa4nuvrZhMf5mlRnn3znXy3vrPcspm2M8rJWXbyansoy9htB1PinssqZJF5B
+	 8HHfjWz0JAx3gJZfwiAIgnR80Ip6xQl/nCw8pceN5Y85+PhbMK1nU31yQ+NhqXwZorw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798135750;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=6nLvx8iMDsHo6AFwQi9YYOan8n8m03xCZy6e1soR34U=;
-	b=AWXw13sCz8W5zc0hS5iATsu80qcd3xlwL+SwFMH98RpWdqvODtH6e1ASiUDDWNEDAK5I
-	 t7rqe2VT4kISOkSCpk9LmimyZFS0MTTwFcyTL9IFXXKWWBs00909s6PsV6w0SPdQOFSF2
-	 wSRrCGusdyaWH03Y09hJXsJTGM0a+7zeydmZtn6nrODgvIOsE5bHOKMBWPXhCMcg5/9Lk
-	 3ORvP/SgF6FaV/W/11EUQc9T2ekx6rjHXte4SkrOkHmlJPc6k3UEN5HRmwKEz/IO8s36j
-	 xpfg6VTBeWoih1CSBDCAEpKGv3ti2A0XJUYA2k5ZPfAHGa0w/isclaLrSfooBz0piKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798135783;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=MZgHMorfbC22AUI2fnLcsbkH7iQLnFyhiFVaMF4xzT0=;
+	b=AU5C9oE6s2618j+hlEkOYyoQPwzPrBG6KtOLEvRfhxZfyxUVYsngRUAtf+oTA7E7pzOa
+	 g4sNSra8/sZOw8lCcoWo4AaZYIE41IPLh59p76aQH/A0Ed3ts+8n0LHfONS60dM8KsCQA
+	 i6ke2iy4WvD0sGGQl2ExCPQfqyCLTbgp8p/2ClBbPIcRFszdo+qEXxjgWYtKcYR2xOj2p
+	 KpOC7bnnXBr96xaO9OJKBmNGxOqmCe/sbtKdHs/JFb0Dtonqh2KnyZJ4RitBfnTZ6XMPm
+	 OoNyXZO35Ig1nLb5KQbN8H15TRO5tBoCJfGoLcdkrhASeMSqkX50YtbgMUtuEAuf5+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UehTI7uG;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZMBGOfn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86437606A322
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 18:09:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86437606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75F19606A322;
+	Thu, 24 Dec 2026 18:09:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UehTI7uG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798135749; x=1829671749;
-  h=date:from:to:cc:subject:message-id;
-  bh=6nLvx8iMDsHo6AFwQi9YYOan8n8m03xCZy6e1soR34U=;
-  b=UehTI7uGEJ3Wsu/pHzBuWCcPL42NNkT3t+b8zzRrQdUi12PDQZZRQR5g
-   HEouiw6Iwj8gH/N7VTJJbum9SngTB5gXK9xO8PX3/jCGzQDAPbHtFdK17
-   l8lfum0eSOPvtT9GgzARwmTPNwRM2GOKffFngsDqxRFBpiZR3sDUuKZb2
-   b0RtjFQRMMB3E4XYH7O02U8/G3nTQifWeXQYUhhTyeMc4UtRyqnz4xGsJ
-   4PaB5kAiFPx+WwnrpJBybHFf92oV7hr69PkojllxjY12avfSEPWIgzbdZ
-   YWq7a/lQ+PeFLXKM6emvuAi38AoXdVPF8MZG9BEHItTMd/ctmlMObo/ox
-   g==;
-X-CSE-ConnectionGUID: L0mRdjEyS3W5iWbKyYV6eA==
-X-CSE-MsgGUID: DuTTEMwvRtqR2XhTen3P2A==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7106906"
-X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
-   d="scan'208";a="7106906"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 10:09:08 -0800
-X-CSE-ConnectionGUID: YjcNeM2/RvyNhaDesvAkXQ==
-X-CSE-MsgGUID: 9CgozvWgRvGKJPok2Lh88A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
-   d="scan'208";a="19747741"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa007.jf.intel.com with ESMTP; 24 Dec 2026 10:09:06 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xgnFQ-000000001vL-0wr7;
-	Thu, 24 Dec 2026 18:09:04 +0000
-Date: Thu, 24 Dec 2026 19:08:55 +0100
-From: kernel test robot <lkp@intel.com>
-To: Sasha Levin <sashal@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Andrew Morton <akpm@linux-foundation.org>,
- Linux Memory Management List <linux-mm@kvack.org>
-Subject: gen_lineinfo: error: no known absolute relocation type for
- ELF machine 94; refusing to emit line info from unrelocated DWARF
-Message-ID: <20261224190129.pw4If1QJ-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZMBGOfn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B2571F000DA;
+	Thu, 24 Dec 2026 18:09:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798135783;
+	bh=MZgHMorfbC22AUI2fnLcsbkH7iQLnFyhiFVaMF4xzT0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=PZMBGOfnhkahN/Eu4etJnFaPoWSPoWD8dvUoJ7NMG+BPdlOyJAsSTMZYAdJwux49V
+	 GnzUrGqI+dZYFFAtxQmG3Q8av8hh3WWrQHzrjf0S9iEBHtNebmbhPTCqHN0BRqfICR
+	 L+ft3OCZhCjA2Tq3yQVlCo9qJRWCE9hmW3saH4CrRLLwa4PHtnDjHGC4fnM3nQsvu5
+	 4NNYtzukVZ5jwT5TC3AfmRdFkli0kFnFMcJMuhEfn0SfvP/LUUr3g3UWz1APfF8Zyf
+	 7eP8RxTcjVvBUH2zQ6PyyJlfIz4oYEPXfrvRTGsHYpV/iU52lPynmnXX0JMXAlC5Sk
+	 +WAKzU0uzOTCw==
+Date: Thu, 24 Dec 2026 19:09:39 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: siddarth@nexthop.ai
+Cc: Michal Simek <michal.simek@amd.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH] i2c: xiic: don't fail a read whose data is already in
+ the RX FIFO
+Message-ID: <ay1fzk3dZKRPTqN7@zenone.zhora.eu>
+References: <20261005-i2c-xiic-rx-fifo-v1-1-0177ac5f72d7@nexthop.ai>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,26 +57,44 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261005-i2c-xiic-rx-fifo-v1-1-0177ac5f72d7@nexthop.ai>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   19ccdec18fd37b0d8444f1eccf231f2e344450a2
-commit: 407872437c31fa810fabc1257f0863383ccb41dc kallsyms: extend lineinfo to loadable modules
-date:   2 weeks ago
-config: xtensa-randconfig-r2305-20261222 (https://download.01.org/0day-ci/archive/20261224/20261224190129.pw4If1QJ-lkp@intel.com/config)
-compiler: xtensa-linux-gcc (GCC) 8.5.0
-sparse: v0.6.5-rc1-360-g56b9aef7
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224190129.pw4If1QJ-lkp@intel.com/reproduce)
+Hi Siddarth,
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 407872437c31 ("kallsyms: extend lineinfo to loadable modules")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261224190129.pw4If1QJ-lkp@intel.com/
+On Mon, Oct 05, 2026 at 06:50:57PM +0000, Siddarth Chilukuri via B4 Relay wrote:
+> From: Siddarth Chilukuri <siddarth@nexthop.ai>
+> 
+> When the controller is the master receiver, TX_ERROR is set once the
+> core has NACKed the last byte ("transmit complete" in PG090). We have
+> seen xiic_process() run with TX_ERROR set but RX_FULL not yet set,
+> while the RX FIFO already holds all of the remaining bytes of the
+> message.
+> 
+> xiic_process() treats TX_ERROR without RX_FULL as an error, so in this
+> case it reinitializes the core, the data in the FIFO is lost, and the
+> read returns -EIO even though it finished on the bus. The next read on
+> the same adapter can also return stale data without reporting an error.
+> 
+> Fix this by checking the RX FIFO in the error path. If the message is
+> a read, there was no arbitration loss, and the FIFO has all of the
+> remaining bytes, handle it the same way as RX_FULL and complete the
+> message. Since IISR is toggle-on-write, only clear RX_FULL if it was
+> actually set.
+> 
+> We found this on a system with several AXI IIC controllers in one PCIe
+> FPGA that share an interrupt. It only happens when at least two
+> controllers are busy at the same time. With 12 QSFP-DD modules being
+> read in parallel for 480 seconds, the failures went from 2083 -EIO and
+> 1158 reads with wrong data (out of 11.2M reads) to none.
+> 
+> Fixes: e1d5b6598cdc ("i2c: Add support for Xilinx XPS IIC Bus Interface")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Siddarth Chilukuri <siddarth@nexthop.ai>
 
-All errors (new ones prefixed by >>):
+pushed to i2c/i2c.
 
->> gen_lineinfo: error: no known absolute relocation type for ELF machine 94; refusing to emit line info from unrelocated DWARF
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Thanks,
+Andi
