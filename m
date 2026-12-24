@@ -1,55 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.117
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798114459;
-	b=Q0QJ0rySS9anIj/XA0ovToBBYW47bmb4xJftNTWWRavBH/49iVRRS3JVSo1Loa1Rtl+Z
-	 IQ10K8BT0bh1eV2Eyc78fYv9rV12IpyVONsTUGe/clf6UkE9uP6zLrxnDDBcWfav8GBo6
-	 UO7ShaLXPAnsyh6X5ZFrTKTcPE+cxX7B4IJyWg6TZRhwuJIo5qW0UH7jfFRxTj3ANpRqo
-	 o+1TnNdRhLSgDm/hjna8A4xwq9QNw3BaX7Go3YRwbP90S3Mr3PbxRDriOLM03KiqfxnIr
-	 1ZARknRw7XAVoWTTtWmmRUWVbnTOmZ7KFdWi+8V/vp7VwDHIqIpY19X4aDUFUW+abEQ==
+	t=1798114479;
+	b=zfm5pbGgtoR5QS5Y0s6HYvL7mEvm65FBUGtERwVw0Dj9TqgXSl74r3L813XtW04TwJ34
+	 Z3Yf9Y3Tx7whuuEWhr7Q7hSJoj6zneRwdMQ9RHnuIbH2MI2igqmdkbKsnnHFvJHZzElTo
+	 Pp6BLu+ZpQZo+jd+/auU4BJpuxEI0m0I2ie0HMTeF3+HZ0lSjnr3lyvSVVjATMfjEHTZd
+	 botonVoWFgtS3neMSFTmc7ykfU7cfq5Boyi8/2W4n2JpurDleSeoAK/1Fx5lrZPTcnfCm
+	 PqpzTn7gMIqqRMUV4TdUwYxSFGYST+0IKac52GuIthJv/YrKdRTe3xmO8gDs+8Iqi9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798114459;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
-	 Date:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=22NM/oIJoL867yqcjYlykCdfTQ5nSeqr5D5hYiEJdJE=;
-	b=Xmqt7jqfz4afcwMBkboKiYrHp3cFDb5UJhLMl70pKu4cNDIzBqx1+sqsJfxeAfc5sekW
-	 rZfsEC8JFV1Pc1j9WICM22fOpglNLspjsF5BqnVnEGp5AeIzaNbBPl8TTFIVrFmDGhSpa
-	 gMJrns5SZpkfrrovDiT+jG3ZkSvDxNqvVq+/iWL177eA+ndOVzEwnbCuDbSKSlg+ot/17
-	 sPpVqcXsKOHKanxHgAMDfrG3Q4XRoYpudiqfsQaeJav2iLMvivEZZOoF5C3e/5bV7fLa9
-	 WnzdjFX0hc5VmtYGVWFBfpCcKWQYFjGdk4F5AXssVE3sDJyhtGUeso9jWl8pliEs8tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798114479;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=WiKh5njWj+dM44vRU6ukiI2OhqZcvgeu+zwPG6+bFLE=;
+	b=EcqEgcV/Q7cbfG3xnUeN7c8FmTvZO4ri8t7uw67SiuT7RuMKaQ6OF2OZLqTYrSlX4f+b
+	 0d9SApZMqtck+Q/Q1wKu5f2DmJF8RqKghAIb+zAis0efptAsIIUf0ivYyRZz7FDdik1Oo
+	 oHN1DuXTpiz+B8ir2ohnidwpVK10Y+JYBTCWKEciJ6B7+sSz8yw2345JGPt8fS68eDNeX
+	 kTXNRk5PNVlFjMxwdO3f5FvRzxl7g1BmmW21sx+oDkjxEfGYOUSXkIVn+HBjxabZvukle
+	 sPTrenfMvhUBuWaxGuNDlGZsTFFUPamgWtWHo8LYCXwwUousKFSpLu6J9MXAhd+PxGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b="Y1la/C5B";
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B70D8606A31A;
-	Thu, 24 Dec 2026 12:14:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B70D8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+	dmarc=pass header.from=raidlab.org;
+	spf=pass smtp.mailfrom=raidlab.org;
+	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=vRnavkxD;
+	arc=none smtp.remote-ip=79.135.106.117
+Received: from mail-106117.protonmail.ch (mail-106117.protonmail.ch [79.135.106.117])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84167606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 12:14:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84167606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=Y1la/C5B
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id B49C8C9313; Thu, 24 Dec 2026 21:14:17 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798114457;
-	bh=DsBQi6N1E2iMPuX4sfALW+ssP1jigF6E4gosKFon2X0=;
-	h=From:To:Cc:Subject:Date:From;
-	b=Y1la/C5BxJD13fx/tOEquMAl2Vm08tS/oH7tDIx0Vo93oOPlQOSSCFlJFjeo/zRtq
-	 3YkCd6t3FWgFBZ15dnZV9+9Grlx3zXwFQ+2ktIdPVRM9c2KCbc+GwZOKJwfy/3mXHE
-	 AHMfViIvE0PwiEPICNel57gocfcyz4LezzQlEzoPZn+wsaGgZgGAcIJCfNrhY7GA10
-	 QoJ/kS/R8E7ayJUYAnTMaYfOvLfO9gK2uRkU6c4CNRYPX0+eJmFinij+91SouVpYGv
-	 VT3sWNIXxksW+InqZup5tPTFUW/UKzK9tF0jdj40gU81H96VdiXoGEskmQTg6whqVz
-	 bOqs7LxwQ6f+A==
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>
-Cc: Li Nan <magiclinan@didiglobal.com>, Ni Xiao <nixiao@fygo.io>,
-	Alex Lyakas <alex.lyakas@zadara.com>,
-	linux-raid@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH] md: don't take a member as in sync when its own superblock says spare
-Message-ID: <20261224-md-spare-in-sync-1@snowrabbit.org>
-Date: Thu, 24 Dec 2026 21:14:16 +0900
+	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=vRnavkxD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
+	s=protonmail; t=1798114475; x=1798373675;
+	bh=WiKh5njWj+dM44vRU6ukiI2OhqZcvgeu+zwPG6+bFLE=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=vRnavkxDdX3odYJdweG3vJMQ3S8fc4qs3rFVwALVqBfu61xsKCZoURpMMLSHLRkfp
+	 RsePGghXuOAyfUqBQnOrAGUdXQ7LzfbnNULgmDpmWoz3uuiif1hI6hJC1SUxLtSWAH
+	 qDtQf5TJmphwfyLbsnZg9ObZWt8b594pyi1qcQDjMUIcWO5MICWP99C8J33HrWYK96
+	 wp5dGXCXxn7sY2ccSZyaHbJDESPfIpBcgHc82yjwNFOBCXujNLNftdHi6lQtPz+oi3
+	 13CLLpMNrILKGU3QY9aiKALFqHF4vksyyERU1UvPkc73P7uO8HIVfL8lStmywb6N2z
+	 UP4iHySkXm6Fg==
+Date: Thu, 24 Dec 2026 12:14:28 +0000
+To: Damien Le Moal <dlemoal@kernel.org>
+From: Miroslav Cimerman <mc@raidlab.org>
+Cc: Jens Axboe <axboe@kernel.dk>, "Martin K. Petersen" <mkp@kernel.org>, Hannes Reinecke <hare@suse.de>, Bart Van Assche <bvanassche@acm.org>, Christoph Hellwig <hch@lst.de>, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 1/2] block: reject writes past the zone capacity before plugging the zone
+Message-ID: <o8pRywLAJZVqD4Irs1Z_vZhcG9FIDMRVw3J3bggnnebVX1UZr7OJ6vXSIE5GqJ6H2DXDmyPvz_HyYk62bX-3RI-1BqVEEuN0ZwOVQbKyx68=@raidlab.org>
+In-Reply-To: <f0d79ab0-0a6e-4652-8fcd-0c6e75afa387@kernel.org>
+References: <20261223211516.2422186-1-mc@raidlab.org> <20261223211516.2422186-2-mc@raidlab.org> <f0d79ab0-0a6e-4652-8fcd-0c6e75afa387@kernel.org>
+Feedback-ID: 232820807:user:proton
+X-Pm-Message-ID: 84ad6ee59c12a5b0dfaab1037b573e514487c84a
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,104 +64,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-When a spare or a re-added device is given a slot, md_update_sb() writes
-the new superblock to all members at once. If power is lost when the
-other members have it and the new device does not, the device is behind
-and its own superblock still says spare.
+Hi Damien,
 
-On the next assembly super_1_validate() takes the role from the freshest
-superblock, but looks for MD_FEATURE_RECOVERY_OFFSET in the superblock of
-the device itself. It is not there yet, so the device is set In_sync
-although nothing was ever recovered to it. Reads then return whatever was
-on it, and a resync after that makes the good parity match it.
+Damien Le Moal <dlemoal@kernel.org> wrote:
 
-Before the freshest superblock was consulted, the device kept its own
-role and was recovered from the start. Do that again when its own
-superblock has no slot. Slots that a reshape adds hold no data when the
-reshape starts, so they are left alone.
+> On 12/24/26 06:15, Miroslav Cimerman wrote:
+[...]
+> > +=09/*
+> > +=09 * A new zone write plug takes its write pointer offset from the fi=
+rst
+> > +=09 * BIO. So fail a BIO that starts past the zone capacity before get=
+ting
+> > +=09 * a plug.
+> > +=09 */
+> > +=09if (offset >=3D disk_zone_capacity(disk, sector - offset)) {
+>=20
+> The "- offset" is not needed here.
+>=20
+> With that removed, looks good to me.
 
-Fixes: dc1cc22ed58f ("md: Whenassemble the array, consult the superblock of the freshest device")
-Cc: stable@vger.kernel.org
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
----
-I took copies of the members around the superblock update, put the old
-copy of the new device beside the new copies of the others, and
-assembled them. RAID1, 5, 6 and 10 all came up complete without a
-recovery, after --add and after --re-add. On RAID1 every block of the
-new device was wrong after --add. This was on v7.4-rc7, md-7.5,
-next-20261221 and the current 6.18, 6.12, 6.6 and 6.1 stable kernels.
+The helper doesn't do what it says it does in case the last zone is
+smaller than the rest:
 
-I assembled with --run. On md-7.5, 6.18, 6.12 and 6.1 I also tried
---assemble --scan, and "mdadm -I" on each device followed by
-"mdadm --run"; with a clean array both give the same. A plain --assemble
-with the devices listed is declined by mdadm.
+disk_zone_capacity(disk, sector) {
+=09if (sector + zone_sectors >=3D get_capacity(disk))
+=09=09return disk->last_zone_capacity;
+=09return disk->zone_capacity;
+}
 
-With the patch the device is recovered from the start and no block
-differs. I ran that on md-7.5, 6.18.71, 6.12.123 and 6.1.196, where 6.1
-needs the hunk adjusted.
+A         B (last)
+|-16 MiB-||-8 MiB-|
 
-I also did it without copies. A guest runs --add or --re-add and qemu is
-killed at a random time, with the writes to the new device delayed by
-300 ms. On md-7.5 without the patch, 410 of 1560 kills left this state,
-and all 410 came up complete with wrong data. With the patch it was 405
-of 1560, and all were recovered. Without the delay, 4 of 6400 kills left
-it, again all with wrong data, and with the patch 4 of 6400, all
-recovered.
+With an offset of 15 MiB into A, it returns B's capacity:
+15 + 16 >=3D 24, so we get 8.
 
-The AlmaLinux 10.3 kernel, 6.12.0-264.29.1.el10_3, does the same with its
-own mdadm 4.4. With the delay, 81 of 267 kills left this state. In 80 of
-them the new device was taken as in sync without a recovery; the other
-was a dirty RAID5 that did not start. When the guest booted normally,
-systemd assembled the array that way by itself. The same source with the
-patch, built with a smaller config, had 72 of 256, and none was taken as
-in sync. Without the delay I did not hit it in 658 kills of the
-unpatched kernel.
+So if we removed the "- offset" it would EIO correct I/O.
 
-These were all virtual machines. I have not cut the power of a real one.
+I'll fix the helper in v6 and drop "- offset".
 
-Growing a RAID1 from two to three devices has the same problem, and the
-patch fixes it too.
-
-One thing changes: if a RAID5 or RAID6 was dirty when it stopped at this
-point, --run no longer starts it, and it needs --force. Before, --run
-started it, and the resync made the parity match the wrong data. It is
-already refused in the same way when the new superblock did reach the
-device.
-
-I can send the test script to the maintainers off-list.
-
- drivers/md/md.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
-
-diff --git a/drivers/md/md.c b/drivers/md/md.c
-index 05d0890..5bc9b11 100644
---- a/drivers/md/md.c
-+++ b/drivers/md/md.c
-@@ -2222,6 +2222,21 @@ static int super_1_validate(struct mddev *mddev, struct md_rdev *freshest, struc
- 		role = le16_to_cpu(freshest_sb->dev_roles[rdev->desc_nr]);
- 		pr_debug("md: %s: rdev[%pg]: role=%d(0x%x) according to freshest %pg\n",
- 			 mdname(mddev), rdev->bdev, role, role, freshest->bdev);
-+
-+		/*
-+		 * The other way around, the freshest superblock can give a slot
-+		 * to a device whose own superblock has none yet, because the
-+		 * update that gave it the slot did not reach it. Then nothing on
-+		 * this device says that it was never recovered, and we must not
-+		 * set In_sync. Leave it as a spare, so that it is recovered from
-+		 * the start. Slots that a reshape adds are fine, they hold no
-+		 * data when the reshape starts.
-+		 */
-+		if (role < MD_DISK_ROLE_MAX &&
-+		    le16_to_cpu(sb->dev_roles[rdev->desc_nr]) >= MD_DISK_ROLE_MAX &&
-+		    (mddev->reshape_position == MaxSector ||
-+		     role < mddev->raid_disks - mddev->delta_disks))
-+			role = MD_DISK_ROLE_SPARE;
- 	} else {
- 		role = le16_to_cpu(sb->dev_roles[rdev->desc_nr]);
- 	}
--- 
-2.54.0 (Apple Git-157)
-
+Miroslav
