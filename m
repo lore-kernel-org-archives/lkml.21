@@ -1,55 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798099730;
-	b=IG7jsCv75Ju0KFgS2GkKXms84JC+bgX6CMCXucu3CQlRZIFJktUGbsQ++khW0AsUhd0P
-	 5KnVXBFaOG0PtYgviSWD0u2ala0FObB8r9u4Jmo3oNt+TIm687BMIoS0jN+V/XMnKBR9h
-	 gocFsGwlw9/9P/ov4fHE8IUD+2syvJGKCZNkbnAIuUgxSbYqPuU4ywcAj2GTGmgAppwbO
-	 scuM1Gf4mXzZdAbJ9Z8vSA8+D7VlD1SjpDuweSMTy3quKyZ/bp8rdz8UFKFiBsAXMiq5p
-	 /9aa3T6aO0RoCF0h8xubfDqfBja3dJBJ6sLih9PzkhmIHocWkg2neajy7QkJI+poKWQ==
+	t=1798099735;
+	b=wnLtN6DkQSpIeI/x08WMTZO2VbtT198KFCnVpO6A0ncIX1+86vbXx9AVyktQpfBKNj7L
+	 +/d10f5izImzf9zo4TsnVrkFOxSnRaW8tRwQdyMXp6WhtM8wvOcB+WxXsM7RAoSvYLFGb
+	 eDc+mPvtNiSKGm7n/ohRqMNAdkk75VusrY/QFu1SmcytpFNMVTgvWKDRSJC6n5jGabQ6J
+	 jbi7wK5U506rlyKT2GcEjbePQjb4S3AqUDHTYRBxeJw4lLUhOfbNKVKLnYWwvS3FDkXL4
+	 Fjjzc7rXB5hBmNPKrX16PDilW1F5XtUPsRUtiKiQGY38WAkt0cMnB+uj9ug2D+7zNYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798099730;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=ulEXSVdV1B2f6JGG/efrzufrTAD26X0NskFuPXtHmZA=;
-	b=HAnGOasLHqqkrbI7I/b6VxB7YU4iM17LGh/xrl2j/6FSWwjt1ENHTvlEkOWGZ5OrhuFu
-	 O12C5XvO9Niu46XibzXq+7NRBmzyKyrhdqQRHEwqfxkTThuW21mXwpyXu1R1bhbpTEzDC
-	 FkjIf15OBWmHPwTa3MwBP1h1FE8HEoySzCghz1BcKv/NoJwsmpkgLcgXnxqpbNeDqHtGj
-	 bYrzer+T/D0jpeDoPdrr3oEitozsDrFVhEsYUhXQMLANsAReygcDKgMvgZdLcVu/oG+NC
-	 rA6lfLm4mphTtSc7MswcdLLzyPGBf1diAnS9O0pQ8G3El6+R4lWUeCdFwfM4cUeOTKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798099735;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VJJP+j3B/CyzbLCuxwjF0SZJItTP27+/4D5k+FtsjZY=;
+	b=P9qnAHoUrj9+9ibgoS6iUsIdFx+Oc77+L4nLIAW4J2lvM30WJQ1kBWfKRIoAGsQn8Tbv
+	 fFbwbXZpxQ6MkEz4uq15ulTjPYLFpzzps8+M7JheqGmwvw2FT4ouJiU+u1S6lJgworz8p
+	 2fbNsIpmrVwU2IFYrHV4Y5RWpjHi2VhF7mIdwsjCWfPUfuNF/JFbfUyEBen0lU1tokWUl
+	 GP6mpogrgrEIWUZW9R8jUazgbFAZaUBtL8vvCQDuFU3bifs9yATZBxwybHOrG8oYYrLmq
+	 PZ2ikOxxBWCB4RWoY3a+Od7YOJoZNpRzm3WtVMnKOSogEdeHOUkoK4tp1NwTu2rESYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=otcaix.iscas.ac.cn;
-	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.81
-Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DAF7606A320;
-	Thu, 24 Dec 2026 08:08:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DAF7606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
-Received: from [127.0.1.1] (unknown [124.16.137.194])
-	by APP-03 (Coremail) with SMTP id rQCowACnMV0O0yxrEPXGAA--.18067S2;
-	Thu, 24 Dec 2026 16:08:46 +0800 (CST)
-From: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
-To: Francois Romieu <romieu@fr.zoreil.com>
-Cc: Jedrzej Jagielski <jedrzej.jagielski@intel.com>,
- Hillf Danton <hdanton@sina.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject:
- Re: [PATCH net v2] net: sis190: replace smp_rmb() with smp_mb__after_atomic()
-Date: Thu, 24 Dec 2026 16:08:46 +0800
-Message-ID: <179809972642.2481829.11075687678287481033@otcaix.iscas.ac.cn>
-In-Reply-To: <20261222220132.GA762178@electric-eye.fr.zoreil.com>
-References: <179782946958.3834726.1650924786462437855@otcaix.iscas.ac.cn> 
- =?utf-8?q?=3CPH0PR11MB59027BCD57E54E92FE0BBDD1F0592=40PH0PR11MB5902=2Enampr?=
- =?utf-8?q?d11=2Eprod=2Eoutlook=2Ecom=3E?=
- <179790806013.1290947.7903106532099804083@otcaix.iscas.ac.cn>
- <20261222220132.GA762178@electric-eye.fr.zoreil.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WKIgzEL0;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 699D6606A321;
+	Thu, 24 Dec 2026 08:08:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 699D6606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WKIgzEL0
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 256361476;
+	Thu, 24 Dec 2026 00:08:52 -0800 (PST)
+Received: from entos-yitian-01.Arm.com (unknown [10.168.197.87])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id D88283F85F;
+	Thu, 24 Dec 2026 00:08:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1798099734; bh=9N+/i+BHNt5Qpi8moArzuQ4PLrsFyu9DGToX4HFLu6A=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=WKIgzEL0KP0mR1Cozz05FDroD1TqMB2oQR1rgtc7z9G4eZYRjsbajx+ITYuX+3lf9
+	 IyrDY9MKfBikcrp58tvwW4gFn8uyKSprdWL8iCv8ZnszGC9vUQR1IIE2L//rrhS7Uj
+	 gYQQxTWJhZYds1jGxVsi2ngz/+UNaWQ3dDwV5yw0=
+From: Jia He <justin.he@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Cc: nd@arm.com,
+	Jia He <justin.he@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/2] KVM: arm64: nv: Exclude LRs with a pending EOI from ICH_ELRSR_EL2
+Date: Thu, 24 Dec 2026 08:08:31 +0000
+Message-Id: <20261224080832.2582690-2-justin.he@arm.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261224080832.2582690-1-justin.he@arm.com>
+References: <20261224080832.2582690-1-justin.he@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,35 +79,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:rQCowACnMV0O0yxrEPXGAA--.18067S2
-X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYQ7k0a2IF6F4UM7kC6x804xWl14x267AK
-	xVWUJVW8JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
-	A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r1j
-	6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Cr
-	0_Gr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8JVW8Jr1lnxkEFVAIw20F6cxK64vIFxWl
-	e2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI
-	8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJVW8JwAC
-	jcxG0xvEwIxGrwCY02Avz4vE14v_GFyl42xK82IYc2Ij64vIr41l4c8EcI0Ec7CjxVAaw2
-	AFwI0_JF0_Jw1l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC2
-	0s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMI
-	IF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF
-	0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87
-	Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUxeHqUUUUU
-X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
+Content-Transfer-Encoding: 8bit
 
-Hi Francois,
+An L1 hypervisor can use ICH_ELRSR_EL2 to find a free list register.
+KVM reports all invalid LRs as empty, including LRs that have the EOI
+bit set. If L1 reuses such an LR before reading ICH_EISR_EL2, it loses
+the EOI indication for the previous interrupt.
 
-You are right to question this patch. On re-checking sis190_tx_interrupt(),
-the reclaim path computes queue_stopped before updating dirty_tx, so
-changing only the stop-side barrier in sis190_start_xmit() does not close
-the race.
+Arm IHI 0069H.c, section 12.5.6, sets the ICH_ELRSR_EL2 bit when
+State == 00 and either HW == 1 or EOI == 0. Section 12.5.13 asserts
+ICH_MISR_EL2.U when ICH_HCR_EL2.UIE is set and at most one LR has a
+valid state (State != 00).
 
-I am withdrawing v2 while reviewing the full stop/wake protocol on both
-sides.
+Check the empty condition explicitly for ICH_ELRSR_EL2, and track
+invalid LRs separately in struct mi_state so underflow detection does
+not depend on ICH_ELRSR_EL2.
 
-pw-bot: cr
+Fixes: 96c2f03311de ("KVM: arm64: nv: Plumb handling of GICv3 EL2 accesses")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jia He <justin.he@arm.com>
+---
+ arch/arm64/kvm/vgic/vgic-v3-nested.c | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-Regards,
-Yang Wang
+diff --git a/arch/arm64/kvm/vgic/vgic-v3-nested.c b/arch/arm64/kvm/vgic/vgic-v3-nested.c
+index 82bfc4d4f122..b6f3d0f19b94 100644
+--- a/arch/arm64/kvm/vgic/vgic-v3-nested.c
++++ b/arch/arm64/kvm/vgic/vgic-v3-nested.c
+@@ -22,6 +22,7 @@
+ struct mi_state {
+ 	u16	eisr;
+ 	u16	elrsr;
++	u16	invlr;
+ 	bool	pend;
+ };
+ 
+@@ -140,9 +141,14 @@ static bool lr_triggers_eoi(u64 lr)
+ 	return !(lr & (ICH_LR_STATE | ICH_LR_HW)) && (lr & ICH_LR_EOI);
+ }
+ 
++static bool lr_is_empty(u64 lr)
++{
++	return !(lr & ICH_LR_STATE) && ((lr & ICH_LR_HW) || !(lr & ICH_LR_EOI));
++}
++
+ static void vgic_compute_mi_state(struct kvm_vcpu *vcpu, struct mi_state *mi_state)
+ {
+-	u16 eisr = 0, elrsr = 0;
++	u16 eisr = 0, elrsr = 0, invlr = 0;
+ 	bool pend = false;
+ 
+ 	for (int i = 0; i < kvm_vgic_global_state.nr_lr; i++) {
+@@ -150,13 +156,16 @@ static void vgic_compute_mi_state(struct kvm_vcpu *vcpu, struct mi_state *mi_sta
+ 
+ 		if (lr_triggers_eoi(lr))
+ 			eisr |= BIT(i);
+-		if (!(lr & ICH_LR_STATE))
++		else if (lr_is_empty(lr))
+ 			elrsr |= BIT(i);
++		if (!(lr & ICH_LR_STATE))
++			invlr |= BIT(i);
+ 		pend |= (lr & ICH_LR_STATE) == ICH_LR_PENDING_BIT;
+ 	}
+ 
+ 	mi_state->eisr	= eisr;
+ 	mi_state->elrsr	= elrsr;
++	mi_state->invlr	= invlr;
+ 	mi_state->pend	= pend;
+ }
+ 
+@@ -192,7 +201,7 @@ u64 vgic_v3_get_misr(struct kvm_vcpu *vcpu)
+ 	if (__vcpu_sys_reg(vcpu, ICH_HCR_EL2) & ICH_HCR_EL2_UIE) {
+ 		int used_lrs = kvm_vgic_global_state.nr_lr;
+ 
+-		used_lrs -= hweight16(mi_state.elrsr);
++		used_lrs -= hweight16(mi_state.invlr);
+ 		reg |= (used_lrs <= 1) ? ICH_MISR_EL2_U : 0;
+ 	}
+ 
+-- 
+2.34.1
 
