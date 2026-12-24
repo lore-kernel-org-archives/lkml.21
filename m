@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798104352;
-	b=cVTuqQGNP1QmpT2g6W9o6E6gFflgkltKMlKzaNjXClNLCrpTmJwMaZiRulaSFULgKhcL
-	 MUp7m5YLpQw8YPDu6CtDew0jwSnhhqIi8Z0PKnK/kzmNB0QZrtbPnOjk7lFF04BFtakbG
-	 XBKkxrUixeMtq5zOiXv6aFCJ3ukSrYhU4qz6fTf+EoJ03naViYQSkmj9WVm9Tg1J5YZ4f
-	 6f3dpWA0clPHwGv5ekwL7k4TRUHunDlVa3/rMiYG0gLffdFCBAH/GZ+blFuWaD5WGZ9PF
-	 qR2AuLXdcKRWD0YmImIbmBIMcKCU6lMI+7cj4LSSXwRAc6SaFuLwllZbgSWtZDrCoTQ==
+	t=1798104355;
+	b=AQSPapkO6cPgr81MxldAEeboGNyjzBUZbCrCPgaYa30k0N0wk412UdmAaryazAMx6SOl
+	 osAIBg2EQpxy8XLx/i07Zbj21S+aN3K9JGDdsy0HWJWCA/YiNxUMYHVM/T9CvJ4Qy/+HY
+	 dW4iy9y3iWsGdfAb+n9CKivZ5fdF6Q7pJ+WulI2O53OcOOsjsuFQSCOVXxBA29Rs6vyDr
+	 xdv6Kd60DR0cN5fbo+OXR6yb4Em2s8RDFNxmEqFjpQyMH7/NHpZl4f55l1n3dxgzMzH+2
+	 iGxAa3QbZnqKRFetanFKrS2EL7e0f9lub0v4bXdaktqxzWzJT/y6KjNx0nd5QSKZcJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798104352;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798104355;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=8HH6Px94wzJ4nzqefvUzBEcjoXQS9HRyXZSDwLfzyzA=;
-	b=Z2a7RTqtdEuczrAjTadjPJoD6A/Qn59JwKmDZaS3zPHLbRvxKs26LZLDlav3F94SRxuE
-	 UQc5ldf7rvwoSF35Xecy5npTu68QsfZeQI7pHZqc/jjBAQG4kwLtoUNUrVPkB8ziL/t++
-	 P39nRn+cOxXaVrv8N1WQnV4uSrHbgudXpiLp6S+VuBEh3kum31Dpx/bjigDMjb2aAMtfR
-	 ookzN119gxYgCcm54dDg4fAI5EKyfUNewXAmnFPAx4Ajnpo4VYBKcbldflRixHzb4xFBv
-	 RDj+TA4mXqdiVWxRmOkWQjBaqwxwgbZJrw78Jbfj1dHsp/Gp9yoX6/ze7ECXFx1LNUw==
+	bh=wglKX7iRcKspTTbupDZiL3VY7i1F2C/R4NWqrZAyQtY=;
+	b=h9h1wzJ1nI5/cQJ0ehz/wUHmi4aGJoI1xSezNFlwQiWMoRcC+BqkJGnAQlG8YQNnmmZ+
+	 BnsMp094CDAQYOuXTJAymTYlXJqPJBH9I9jI7A86xJIuAvK34CZMgbbexkjjtJKHb9gkK
+	 1hiWf9YCeSPZu9wbAu5rCklJoYeTiIBPP6ZSh50kNuaPrbhefcCgYWnwWvTOmN9z6808/
+	 7Ed0Lboh4RyLBlFk9+0KsFHj6RODLP+cxeGQTRaNU35Aj9ec+H77g1/KmCNpNTNaYbiCN
+	 rmJqQz+jBoj2STrJy17hUqe4iu0qxVVZMmsVgVwgfImSNScVXzJE1XCsAaHOvVKEW2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m77WxpjO;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="f9/R8r0V";
+	arc=none smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4308A606A33E
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 09:25:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4308A606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C283B606A32A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 09:25:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C283B606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m77WxpjO
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3bc1dff4e12so14515a91.0
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 01:25:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f9/R8r0V
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b9c7878cc4so355866a91.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 01:25:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798104351; x=1798709151; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798104354; x=1798709154; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8HH6Px94wzJ4nzqefvUzBEcjoXQS9HRyXZSDwLfzyzA=;
-        b=m77WxpjOWXzCDmav3X7oFa3V9/MVQx8Fdmh+mtdJLnGwHpSYjeBRyAWcZ7I/OnYNp0
-         QcGDW60XD4STkVfMFQk+6qqix17r6M2kqYqAYwIzEJEbU68wA0DXx3lDft45TVFm4xT2
-         0tNT8ikCdR8/2SEtrC/GuRZqZMIZM9FfxIt4JO9kJoDP0TUZmTmWqFKQ8wfyU2fKNpno
-         aeDNLt1Yzmz0GD16isBl7ADE8M4YmixES77s2/f/OPiGmiwTQp475phRmO+TYReq4SV0
-         HpRkw7goCdFtIjKJ0k0a/A3pjTji85KLx2zFLqtxrTB9XowSpqNPrFMLYl6a8/wzxXOA
-         VSJw==
+        bh=wglKX7iRcKspTTbupDZiL3VY7i1F2C/R4NWqrZAyQtY=;
+        b=f9/R8r0VjHSVYD+LdVgYBlmqWtpElOJpVMh/C0nRH8VvZJtEh+lksUXAFyis/MZMuG
+         Z8m9H644USXyLYltAe+XZnV4QzEZF5h8HEox3NKI9lLpHu9HYm3opfMg/n4qHUmj+6u0
+         fpckq32Z9q0r2PF8iCqe9U3kXbo9XrzLsynIdMbZJTtBnbWkEzEb2a9s4its7sWo69gK
+         QEUjTCuOsmuxGRMk1qn04cnKiwebxjOzTEUdJQZGaafBOIRLIO4ONVIOpZ0ceTfSEnlt
+         eWgXrcrAtkGCvoQXavKuiZC5558gY42RT+FRpAaKVlzkD7Nzyo9AzAoFDqPnIF1uNvQb
+         4Beg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798104351; x=1798709151;
+        d=1e100.net; s=20260707; t=1798104354; x=1798709154;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8HH6Px94wzJ4nzqefvUzBEcjoXQS9HRyXZSDwLfzyzA=;
-        b=uycajT/fI26emCf0nXhOU4RSsG6ZiRbLGpR+yKVKCKDQB92HsdaYMo37rF0oG/S9Yw
-         Fj3EP7TzJiWrLHJp2/JY/sfJSTXf1joqnBNLQMsg6n7P88w+EhEbaXKkOeentfpP4D/e
-         iBecI4gOBftpTJ9/h9Qzl21Kl7PwtWgJ6URX03Vm3+djw5z0D6drKkhYZYv6t49Jye27
-         6l3PV6ydv16d/QAWEUoyOLMfpokEcS5bP/wbFMT0vi6DP1WvP+oImqcdY4oY6yT/Ia5c
-         YNL39YbjNTVB5mzAfzrqdOxfCi7wIKqBMbh8e10Qc/Ug4503Q1CslonnJdiv6xe/yWER
-         Yb4Q==
-X-Forwarded-Encrypted: i=1; AL+hErF6cJWFx5JhfI4cdkDuV2/zQ6b6JFfGuJv0QzJdFZuD0NMX8ufPfMPxxha2UY1r0T8/PjcEgyvf+tsMVdQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHRMVUDWmfQKUCcPP/4JgtKtu5pIXEsHJzvjdxLEkuoBTqhb6Ii
-	1IgO3u4T2jURMupru5CC1ZkjEvLrsDABHfOubbXwros5fEiimCFOD4Wi
-X-Gm-Gg: AZFdTZd2dUfsR37+hVYuI2I+mdPOsBB4+R9BtqKvAklZY5XcBhSIF7Y+3AsKb3pPj4G
-	GUD67qUSRA2W8CLSaoWlNQjdjf3Mipep4RP5knVKZxFk8vNy+sC3U5xYVBLEum44OGNkYUBcmST
-	uhPAkQzeEJKSQCRoYj2mLbSDxtTLI0vP3QnGutDpCcOnG0/nK/W+yvaZddSgOTJbjA54FbPe/vh
-	ifgugtCKd2Cnx4i0hHl+BZXO/W2nOJ2tBVd1kBp6WrLSfcMQ5XxLZW7R7mLo+Zm0XTwcWjay8Ty
-	gPbNC0jnhwGNo2xCdEsPrdGJEa/OkWx6+yNPL0UN0qSUn+IVFH7KxC1nAp5kI/MUrWoAtMdsFnt
-	fBUUvAadWs3LWc4Lya8fJY350uaSugoByZQYiIPsI+w89io/irMkphElV19jPY4DPPCfyDLJ8tC
-	+tYr0XeScjkoENUv1SiM4iwLmN28vKAyiBPmxVvs5nMQG5Dl0kjVj7siwwbCSv7IeVocC6015V8
-	yVdaCbpwFrkAJBEspHyKaMLi4vn04jbGNTAaK1gQrJ+QWD0ZFp7VeSMMuFCJ9B39U6K6YZnjzOn
-	jqRS9r4XhU9sHoF1py4uCmTRgCU3DhrgPA69Lfe9FKGgIjMJ1S1tdZ0Fy31zowmm3UeIn1KwHmC
-	u9v0rukmjCBOr5PF+aReYnOGtoLNCOYJLMAh04ym/SQBGVd7BO6ffMxS3XcT/IMY=
-X-Received: by 2002:a17:90b:5844:b0:3bc:33f:648a with SMTP id 98e67ed59e1d1-3bc033f6891mr3733392a91.1.1798104350180;
-        Thu, 24 Dec 2026 01:25:50 -0800 (PST)
+        bh=wglKX7iRcKspTTbupDZiL3VY7i1F2C/R4NWqrZAyQtY=;
+        b=OIzTGMvTILhC159stdNSySmkE4cyNnRyIVE0Er1Oq+Bjunr1xAI0ymgKmvsjBWQCZ/
+         7hO2wAJDJiVY5I6z0udhuTJ4vZmaVNpJR7bQGLl44Efe/GfZHwM/hmv8hhbk5LuIdbUO
+         J7j7+paKYlGQH3x7LmAf48IKmvXgKn8yGOonSulIrV3Wu2zSEOlsHkbNpnf0EXtqWOlo
+         p+3atompKDCWYgM8fHluVwh2mbgaQcSpQWgbthLqPTLwSwM/dGKRYccuWrxqm6aEADip
+         GB92DvIP7eEoSE52DrOM9mVfP5Qa6146Hmzhd6dn2aJbtt9iBEc7vzRORzsBLV7EjK8W
+         TKBA==
+X-Forwarded-Encrypted: i=1; AL+hErEi6zX9DY5Pi1NClQ08CU8GDorHxDuBilh860PcIPJksL7ls46/9UzTDnw33O2KcNnPt23KIB9Q+1ABdvk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG06P6RE0RgzQ10j9nrh1/4P7IYWTDGgvCTMJ4TLjDvi7j4Rr0a
+	zh96pDOMax+wZPiAbnsL6q2Pqjb+zQtSsIpxQsu8K31/pFJFJb8Qu+I0
+X-Gm-Gg: AZFdTZcZnX7vwep49pVblHHE+pMnJNGKtj1Jwx3ojdwZ+DTpVVDnoleyEDokizFWIGX
+	ZCeA6BYJYKmDz3bWVJ6VZGNhPDOiiXXEX3FIqmnR79m0vWh2G+bY8tQO/Yw/tpWDNytNNz88uib
+	7AQrvGy+BnIerhgG6EbAPqxq8CwtpH5HDYSvLG12l9o0YGims66PF3R9UviCiw6e/V/uzNzBJ6E
+	JvjpVsw2wcfe6+6+cJ+h/Ye+bY22T/gGKskNb3t/kwSQ1m78GzBKkvveSZhp7S5plNUBW/xGxw9
+	wWRbs+D7n0P6m3T63r9wMfsK9ujdlb7aDCxvahyTg5hjxZUkLWDoEwYgMJ3z0VCgqj5xcadhqX6
+	tWkJmPTSYQRoDftEK9VGTxA3eolbrT/N/kgiKCzW7D4irkaITdRyNHOp9F/MWwWyh2uPSo7yYv3
+	nDTIociH49Qjqx17469BBoZMKCcWan/PUBGyNbLCd8J/6yxO7/AJ5GbmLsTwfKHnMHys8M655SL
+	oWFxi91gse97nRyRfzHNxRVazQaZyfp7H/Hy++6G3IIJNNXbmcP32AVNsNY7k95Y42j9Fy4I4ip
+	OAo+obaBg9SLbXK49smYsk6QNMqj0EQ82Y3OLGRQWfREP4lsayQYo8v2yiyvnyeO4Uc+pI0yxWX
+	ablNV08wgTYPeY2VAkpVOh7AiTBBjVxByaLRbQ8aJ2sUP3Uk0vX+x6C9nh9N97Mk=
+X-Received: by 2002:a17:90b:3b8e:b0:3b0:9a3e:bf8b with SMTP id 98e67ed59e1d1-3bbbc0e1267mr11133666a91.6.1798104353638;
+        Thu, 24 Dec 2026 01:25:53 -0800 (PST)
 Received: from [127.0.1.1] (211-23-39-77.hinet-ip.hinet.net. [211.23.39.77])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3ba0f1dd4a6sm25381716a91.10.2026.12.24.01.25.46
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3ba0f1dd4a6sm25381716a91.10.2026.12.24.01.25.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 01:25:49 -0800 (PST)
+        Thu, 24 Dec 2026 01:25:53 -0800 (PST)
 From: Jason Yang <jason98166@gmail.com>
-Date: Thu, 24 Dec 2026 17:25:06 +0800
-Subject: [PATCH v10 01/10] dt-bindings: phy: Add PHY_DIRECTION_TX/RX
- definitions
+Date: Thu, 24 Dec 2026 17:25:07 +0800
+Subject: [PATCH v10 02/10] dt-bindings: phy: rockchip,rk3588-mipi-dcphy:
+ Select TX or RX, add phy-type
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-dcphy-rx-v1-v10-1-cbec238464e8@gmail.com>
+Message-Id: <20261224-dcphy-rx-v1-v10-2-cbec238464e8@gmail.com>
 References: <20261224-dcphy-rx-v1-v10-0-cbec238464e8@gmail.com>
 In-Reply-To: <20261224-dcphy-rx-v1-v10-0-cbec238464e8@gmail.com>
 To: Vinod Koul <vkoul@kernel.org>, 
@@ -112,50 +112,90 @@ Cc: Michael Riesch <michael.riesch@collabora.com>,
  Quentin Schulz <quentin.schulz@cherry.de>, linux-phy@lists.infradead.org, 
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Jason Yang <jason98166@gmail.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+ Jason Yang <jason98166@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798104342; l=1350;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798104342; l=3039;
  i=jason98166@gmail.com; s=20260721; h=from:subject:message-id;
- bh=V9Jl4j/8wH/cPL16mM4lDIZcf3D7roBRf/wZlCPTwMk=;
- b=0JIS1q9VYh0jtCxRpzeMREU4pY6s1pA1OdpUWSA95D9ogmVlgfMTXOKg4FgESMCrb9Fg9o4PA
- kgDyDx8SU3tDHpYb7RTaKbOkpZ+pllfQ+on0kaMcYCka3bISAaYozhY
+ bh=8Mi4P9JJXLUJAEgR7ZTdWEcAR6kbykg8D2v58g98cbo=;
+ b=8eJIqyq8LCBxdukxyxFovwmLSjBdmkbfxkv3cmYxpNwz+XAmkPm2Mh3Se/KQbT2oAI5r7TvHR
+ 9/Yx1CfElLzAdj4fW7tvDoQxpCXeqaudmN1epQA3Fl+2P9VHpbxfyzc
 X-Developer-Key: i=jason98166@gmail.com; a=ed25519;
  pk=xQmD001Q/ooHl39PxyQtusbUQmgbOsSfpFryRVWZ/k4=
 
-A MIPI D-PHY or C-PHY can be a transmitter or a receiver. Some PHY
-blocks have one of each and can use them at the same time, so one PHY
-node offers two PHYs. The existing cell, PHY_TYPE_DPHY or
-PHY_TYPE_CPHY, selects the mode of the whole block, not one of the two
-PHYs.
+The Samsung MIPI D-/C-PHY block on RK3588 and RK3576 has a transmitter
+for DSI and a receiver for CSI-2, and the DSI host and the CSI-2 host
+can use the transmitter and the receiver at the same time. The single
+cell of this binding selects the mode and refers to the transmitter, so
+the receiver cannot be described.
 
-Add PHY_DIRECTION_TX and PHY_DIRECTION_RX for a cell that selects the
-transmitter or the receiver. The first user is the Rockchip RK3588 MIPI
-DC-PHY, where the transmitter serves a DSI host and the receiver a CSI-2
-host.
+Change the cell to select the transmitter or the receiver. The
+transmitter and the receiver cannot operate in different modes [1], so
+the optional phy-type property of the PHY node sets the mode for the
+whole block, D-PHY by default:
+
+	/* the MIPI DSI host, driving the transmitter */
+	phys = <&mipidcphy0 PHY_DIRECTION_TX>;
+
+	/* the MIPI CSI-2 host, driving the receiver */
+	phys = <&mipidcphy0 PHY_DIRECTION_RX>;
+
+For C-PHY the consumers stay the same and the PHY node gets:
+
+	phy-type = <PHY_TYPE_CPHY>;
+
+Existing DTs on a newer kernel: PHY_TYPE_DPHY and PHY_TYPE_CPHY remain
+valid as deprecated values. They select the transmitter and imply
+phy-type = <PHY_TYPE_DPHY> or <PHY_TYPE_CPHY> respectively, so nothing
+changes for them.
+
+New DTs on an older kernel: an ABI break. The older kernel ignores
+phy-type and takes any cell value as the mode of the block. A DSI node
+with PHY_DIRECTION_TX therefore gets no display, and a CSI-2 node with
+PHY_DIRECTION_RX gets no camera.
+
+[1] RK3588 TRM: section 22.1 (overview): "The TX and RX only support
+    operate in the same PHY mode."
 
 Suggested-by: Michael Riesch <michael.riesch@collabora.com>
-Link: https://lore.kernel.org/r/7425ac83-f6d8-4443-a26e-a47f9306aa24@collabora.com
+Link: https://lore.kernel.org/r/94d47cab-10c6-4ec3-84a0-3bddc9d67f5f@collabora.com
 Signed-off-by: Jason Yang <jason98166@gmail.com>
-Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 Reviewed-by: Michael Riesch <michael.riesch@collabora.com>
 ---
- include/dt-bindings/phy/phy.h | 3 +++
- 1 file changed, 3 insertions(+)
+ .../bindings/phy/rockchip,rk3588-mipi-dcphy.yaml       | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/include/dt-bindings/phy/phy.h b/include/dt-bindings/phy/phy.h
-index 979b5dfd8353..9ead74d9a172 100644
---- a/include/dt-bindings/phy/phy.h
-+++ b/include/dt-bindings/phy/phy.h
-@@ -29,4 +29,7 @@
- #define PHY_POL_INVERT		1
- #define PHY_POL_AUTO		2
- 
-+#define PHY_DIRECTION_TX	0
-+#define PHY_DIRECTION_RX	1
+diff --git a/Documentation/devicetree/bindings/phy/rockchip,rk3588-mipi-dcphy.yaml b/Documentation/devicetree/bindings/phy/rockchip,rk3588-mipi-dcphy.yaml
+index c8ff5ba22a86..1ea21ab203ba 100644
+--- a/Documentation/devicetree/bindings/phy/rockchip,rk3588-mipi-dcphy.yaml
++++ b/Documentation/devicetree/bindings/phy/rockchip,rk3588-mipi-dcphy.yaml
+@@ -22,11 +22,23 @@ properties:
+   "#phy-cells":
+     const: 1
+     description: |
+-      Argument is mode to operate in. Supported modes are:
+-        - PHY_TYPE_DPHY
+-        - PHY_TYPE_CPHY
++      Argument defines whether receiver or transmitter PHY is used.
++        - PHY_DIRECTION_TX
++        - PHY_DIRECTION_RX
 +
- #endif /* _DT_BINDINGS_PHY */
++      PHY_TYPE_DPHY and PHY_TYPE_CPHY are deprecated. They select the
++      transmitter and imply phy-type = <PHY_TYPE_DPHY> or <PHY_TYPE_CPHY>
++      respectively. Use PHY_DIRECTION_TX and phy-type instead.
++
+       See include/dt-bindings/phy/phy.h for constants.
+ 
++  phy-type:
++    description: D-PHY (default) or C-PHY mode
++    enum:
++      - 10 # PHY_TYPE_DPHY
++      - 11 # PHY_TYPE_CPHY
++    default: 10
++
+   clocks:
+     maxItems: 2
+ 
 
 -- 
 2.56.1
