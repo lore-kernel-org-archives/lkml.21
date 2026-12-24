@@ -1,78 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798146144;
-	b=L6dxtJzL75RWz+/3qxzlovYPYgZokUDC44gKCD2ITF92SybLXL/WKPE4POTvAFcdfxSN
-	 upkTWZRpfL7fk7NDtirWnr5Od+iTuwiM3zbZjmp18Vc/8S+vZUz4zIKOZsUgeZhtiSi+8
-	 rqSAIN/iHozQzxLdPvg8qDvaTlsiUhIF9dsk9835zZtoRBHM8Scfml0EDy1cLCKM7qHOr
-	 UUc20fVg6iapNPgd/uGrVJHDnanjN4qolkmhI6KG0jc9R+VuoWwRut4WbM3dVt2UYuZ6y
-	 iqN03yIP39IHCI4I/rC5jlTjJxQfBxsqdKYezeETgZK3UotqaiIEvGZYX9tKw5nWPpA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798146144;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=enYTgqRMBubwOajayfwb/T4oYPS0bZZGJH61mepK82E=;
-	b=O2duAeBduyUxTWfWIPXf/DpB32SWlqdg1hQImsTf4C5IS5tKxEn7ysx/MjY62CVbB2QU
-	 1CUouCdkCGqT4+cZyQJcJmCyuIbyd36SJUTCFLzO7WEv9TZECnwhncfwI4VH1LX4zzOb9
-	 YoFKbZPss72gZ8LNo+MKcOotlXf+V4pKHWSagMfRADEpbTqF52uHAc4QA/gDaesxGpS7K
-	 vPvAaFjOos+rRY0ZfB5fCt6iQRPVhtyqOKDO+PPhXFwQxYvvUHrWKl6lVBmFuJFCV/p94
-	 yV8QkiFuJzGkjPeInQae1jOUkrpcaRcEMTe5D6eGW+ruv5afIrGVo2nNo3oOtXpIlzA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aItyf1/z";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6E49606A31A;
-	Thu, 24 Dec 2026 21:02:24 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aItyf1/z
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798146144;
-	b=wp1Uegp9D45hX0i3roAj+06AWLe3z/gENlao7VQvn7ltqSETQVE5ipM9n7XB9UpVaRmJ
-	 a0TUON8SYORdDJXK62YO56/1roNmtuodKq2CvsyQO87yXOSSv1gwaj7b/6IlKq4Hd1CAQ
-	 xL1c5fKHA3fMWLB/kakqZqflIQBZJzPokft5ZaksfhjblQSipvwemX421dCQnS5ZhPpWQ
-	 tTqvS/WdquuoGg+82SP1cUDzZL4mVUpTuxWTSX83/jQp32MSx1A8JXZRymuqIOwJ4qxrM
-	 uf3bY2jOFq5+JOe6lTOF8E6Ax7dAXdo89vTK4MV6t66L9ZrJUmOgZiygFAMFTJZqOBA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798146144;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=enYTgqRMBubwOajayfwb/T4oYPS0bZZGJH61mepK82E=;
-	b=D4JlczIMQOPanuaeMMYv+ZL3IFxvWgEYoWIyzLYqqy6mgJa6s7+CxVccKbjR+7SsvB+C
-	 ievOmsKhI5vF7MAunE9HCAviqu4DR8ImuLUCWx/cuigaJmc0KDu6T0YiO17hgru1je4WX
-	 O9vdvN2GuBvVL1AImvn9aX2pFQLbKIkt4LDS9aYZpunszl+hmchJNnuQtNgaNHaMP/Vzb
-	 aBLGEaoNqNSQZ/6U4Cj2XsIG0YFjDU12GQSsv8y27W7N2BEy2e5lx+mwBBSfm9hR8obqk
-	 UNeE50b+330zbABmeQdv6y8vJrsSLC9rp1vHIBAu7IHAKc4JXaEPLIbxpdVykGPxKvw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798146764;
+	b=1+lbn9jaKTYtfkktx7mAA1+CX6vEwf94nwhi85NxwW21xp/1MzAWkBJH5iGIXVDXRTS6
+	 7kH3CogrsNC9S520Plz/8JNwypZz1kyzND6uqWlCXRupQcUzopnyfE/qbgCXjCYBNWIJd
+	 k5m+K6mG4YcFoZXz9qWmB5+0OArRDpio4g51ED3zm2b5zZ4XTyya0rLLI9cJAjj0lnZom
+	 gUgY2c76PgxnIUI0l2iiJj+YVtxvrWRyESoubrSEEg5F5NPSeCB1o6A3kHTzVB5cDteqU
+	 C42jkfLoKeCgzVMSJ4iyQ5KQguDksnwdMreV1dqcSq4rsOd3ypKVZtdFE5iQty+f9yA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798146764;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=FoIjCOh1Pi/qAGLkHItA+4iW8BGV4t2D3CS2SG2yksg=;
+	b=CDmUhMIcR6poSAcrTbX3hsrTxHbSR0v+SsnS0h5hlDDpPapqnzN7f2Q7JNzMEOEZhUe+
+	 Ry/Vhxw9rzDe5TPCWDIYu1J5XySV5nI43CLbtjmQLvS9FdWB/gRZV0thuLOF2L3ZAnpbx
+	 EXMOIYyoDN3zfM5f12zEzOXL51ksgLeaf1FatADUISW1sbLX0WFliu0ZwvLxXNfB1ssCI
+	 pBRHo6Qz8/1eQrWNyCxPiBSUDNrsQvLaLgUBNBaVqa9LATJ/Yv4VO1OFiy4WIj9eb/Klg
+	 DOL20i6ruipwddwhgHOXY1uharuEMvlAZygHCwj6iink/n/6uKQJsNmWTRwa9Y7jnbg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="DNIdYo/2";
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A2A201F000DC;
-	Thu, 24 Dec 2026 21:02:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798146144;
-	bh=enYTgqRMBubwOajayfwb/T4oYPS0bZZGJH61mepK82E=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=aItyf1/z5CcdZ+Bmo2626iEuOGvHxjhSNFF8L3mah9XKLvT4yricUs/AazUk14G+z
-	 gVz0w+eVtS8irOXC2HfEuEjWAgMTJYCTVMMaaba86mYUr3Ja/gPrcaFUD/R4UlNHrm
-	 +M07cSA0/XxMETzS/rvwGYvlj8Q1AaMYDYIOHyZGy5UQudlA0Tqee+TtlzbnoUU17V
-	 Q85RtmcroeGyTmsHwjKJXE7dC3dNlQXZfygn/JTMrLy3ecYizarDoGepgA/PLrPqgG
-	 /DLS6OEAxi+0jL71KZHoknvnH6WFmq08sRb/mmF/kJDQui5OmZd9svAKWCODNHkaNV
-	 pOPqAS+EB4dIg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 32837576A7;
-	Thu, 24 Dec 2026 21:02:23 +0000 (UTC)
-From: Ruiqi Liu via B4 Relay <devnull+Pnut.vip.qq.com@kernel.org>
-Date: Fri, 25 Dec 2026 05:02:22 +0800
-Subject: [PATCH] regulator: core: Fix suspend_*_state sysfs output
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64FCF606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 21:12:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64FCF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DNIdYo/2
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-33fb4680717so3411882eec.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 13:12:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798146763; x=1798751563; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FoIjCOh1Pi/qAGLkHItA+4iW8BGV4t2D3CS2SG2yksg=;
+        b=DNIdYo/2akzZu0mMYu8BKY/3O/V/HOzG2o9kkkNg875rxiutoC5hzRuz9V4HMnOTU3
+         KHN0xsZzccygkKibWHFStX5esHQstPPPiER6UZrGYzW1dfmq6MKpLaSxfy6qhqP4YqmG
+         240toOJRLd8HlR05djQy6amEoELBw6Q/OSJWPZG2tB+C150j2997SQ9GsumDEgiNJMUh
+         Fjl5jnJC1SxfxjwZOYkPUswVnUEEw5Ko3dESruo6UrlZiRWhhIHrc+cid5pYKwXnRNwD
+         WC0KEC/OQj+Oi8gVv/KtVtvzr6xM5hG6WV8DwYCZXuVYadbPtItOZeC18N9kB+tN6wK2
+         iIEQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798146763; x=1798751563;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FoIjCOh1Pi/qAGLkHItA+4iW8BGV4t2D3CS2SG2yksg=;
+        b=tJk6W+cRdNvgTefrD7nTgU4TWsV3cuRAs0xO4YGcj/2X8nc3IaRRW3NF7tO0DA6zdK
+         AKJcVpxrc0rYNNaA0IT61HHwIVKuU8CvhuEuJ98IIFAPAiuNG/jOI3/LGR19NurjHRxh
+         NLFnC1gRlXQbn2Hv7mdI8RfNv1AiGa0BchkhGJE/2bn+c7DoiwUBHmbgNBLPQzvPb/Ai
+         kopS4aHeHear/7SY05OMp7NNwKqiDsGDAJ3m/gf1OHwL3EGdtuA6z4MLLix+hU3xEBhb
+         C+G4vQ+4f0eSmpbXxTrNFvyS9TFFETfxmu6wjzAYPPxM4KuoV25Sgv3p90m8vblDC6d4
+         0mhA==
+X-Forwarded-Encrypted: i=1; AL+hErGj/Ea46jIOlaoboDDGHMo/qxpjCxxefOpfbeID8MnALYa5AXBAqS+hZbHLN9B8KOBmFH36BruXof9A4BU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE/W/FDmKS3VuWvtMkGE8sMDFEOCEj5BLIZJzHvePem6sdn4bAP
+	kSVSvf+eMKIBw2vVy16S7t9AN5uUWkvu5v7EByl4ZjIwMuEqrk6DjLUo
+X-Gm-Gg: AZFdTZetYChne8AEDxZWF9v4+bSSmQrT52ElCyxGVA+FDar3blZUtNWNhILgd2BeO7g
+	RJ3oWR34cvQPu0dHIJXST7KgxGiYAUKCqfCAsMwN+bbwoO9k2/rNpCNIGiR3nUcIu9fJPnbGiGk
+	T6zMz+597Ci9z5y0vSfYOTG7bnM6vOe7WUtuSBVpT5g4wkAgZWJADnGGbiZTfOQ+aMxC/Hg3LTT
+	Enjq3gXI6yeqwMDsZFhrgjmNTF1KFO8Ysfir3jyNYs9G+rAfEVylTsrJJFbR8xCQGy9vD59KsV0
+	64Wp4K9a4mIKxfZcOvP0ZTBfYbIqM2DY0/Kh6/cMkaUPq6z6DyluZjONIQFzgmI20nxwmarFhg4
+	Jz51uTDPO2voZFokDwAcW6ljx2XlcZ7Z04oJd9iwnH1RiSBbE+FixVhKV+nsjDGDOYZifS8xqg3
+	5eNCS1hhuReLY14FvVsNDL9dzXWxOta25T8AZGgCDUX4KEonEx/FNYS7ERH1YAiKyqhRd8yTpJY
+	BeY7KcKOTTBlxpGPi7u2+tPhY74QOZvIGxDbNduRN3/X1KjarzE09ZzOzXOnFOeKRcpWkhmSAtt
+	5UANItdMyD7uWuylAtupksxi68gFFmzn58p+8lxCCWGJmIiMlulA2undbB9Ip9BTqKYJhstuSEj
+	nQbcchZ8XtsGo+Mptl/4jD/thrQfPVJpOMwNlU3IhGwpmHw==
+X-Received: by 2002:a05:7300:f691:b0:38a:b193:6151 with SMTP id 5a478bee46e88-38b278cf5bemr15180583eec.9.1798146763298;
+        Thu, 24 Dec 2026 13:12:43 -0800 (PST)
+Received: from [192.168.10.126] (ip70-187-214-22.oc.oc.cox.net. [70.187.214.22])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d217346eesm8774941eec.2.2026.12.24.13.12.42
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 24 Dec 2026 13:12:42 -0800 (PST)
+Message-ID: <fe1a8e46-19f0-4bca-90f3-e9075d9dc42a@gmail.com>
+Date: Thu, 24 Dec 2026 13:12:42 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,158 +93,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-b4-regulator-suspend-state-show-v1-1-36791028a08f@vip.qq.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWNQQ7CMAwEv1L5jCUSoAS+gjjEjWmDIKnsBJCq/
- p0WjjNazU6gLJEVzs0Ewq+oMacFzKaBbvCpZ4xhYbBb2xprD0h7FO7rw5csqFVHTgG1+MKoQ36
- jc+bodqElohMslVH4Fj+/h8v1z1rpzl1Zs+uCvDKS+NQNq3p6LSwwz18RxqFGnAAAAA==
-X-Change-ID: 20261225-b4-regulator-suspend-state-show-881783d6bbb9
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Ruiqi Liu <Pnut@vip.qq.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798146142; l=5251;
- i=Pnut@vip.qq.com; s=20261224; h=from:subject:message-id;
- bh=zKcBsYcybHsJv03ha8hrA6ucfScN87merqeBGHcHXVw=;
- b=UzbB3TIcIjlKjzkomBiuAvo3zstFvjWwoVPRE+8xl/dvZ3gk/SKPhgUSNCc5rGu/CSmyZWWQ0
- ffFyVXluWDnAQaCD1nTmVjCSS0OCfJbKHHdRxbNSvC+3mYWa7ZXLbRE
-X-Developer-Key: i=Pnut@vip.qq.com; a=ed25519;
- pk=CdIoF9l3A1vHgPJXQ58zcWntxB44bGqWSczMOfSm8Xk=
-X-Endpoint-Received: by B4 Relay for Pnut@vip.qq.com/20261224 with
- auth_id=1990
-X-Original-From: Ruiqi Liu <Pnut@vip.qq.com>
-Reply-To: Pnut@vip.qq.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] MIPS: rb532: fix RAM base/size detection
+To: Gabor Juhos <j4g8y7@gmail.com>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Phil Sutter <n0-1@freewrt.org>
+Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261224-rb532-fix-mem-detect-v1-1-78cc15b01cde@gmail.com>
+Content-Language: en-US
+From: Florian Fainelli <f.fainelli@gmail.com>
+In-Reply-To: <20261224-rb532-fix-mem-detect-v1-1-78cc15b01cde@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-From: Ruiqi Liu <Pnut@vip.qq.com>
 
-Commit 72069f9957a1 ("regulator: leave one item to record whether
-regulator is enabled") encoded struct regulator_state.enabled as
-DO_NOTHING_IN_SUSPEND (-1), DISABLE_IN_SUSPEND (0), and
-ENABLE_IN_SUSPEND (1), matching regulator_print_state() (>0 for
-"enabled", 0 for "disabled", <0 for "unknown").
 
-Commit 3edd79cf5a44 ("regulator: Fix 'do-nothing' value for regulators
-without suspend state") shifted these values to
-DO_NOTHING_IN_SUSPEND (0), DISABLE_IN_SUSPEND (1), and
-ENABLE_IN_SUSPEND (2) so zero-initialized constraints default to doing
-nothing, but missed updating suspend_mem_state_show(),
-suspend_disk_state_show(), and suspend_standby_state_show(). As a
-result, all three sysfs attributes report "enabled" for
-DISABLE_IN_SUSPEND and "disabled" for DO_NOTHING_IN_SUSPEND instead of
-the "enabled", "disabled", and "unknown" strings documented in
-Documentation/ABI/testing/sysfs-class-regulator.
+On 12/24/2026 7:37 AM, Gabor Juhos wrote:
+> The RB532 specific prom_init() function tries to determine the base
+> address and the size of the available RAM based on the actual value
+> of DDR controller registers configured by the bootloader. However
+> instead of using IO accessors for reading the DDR 'base' and the
+> 'mask' registers, it simply casts the remapped IO address of those
+> registers to a 'phys_addr_t ' type and uses that for calculating the
+> RAM base and size.
+> 
+> As the result, it always registers a memory block starting at address
+> 0xb8018400 with size of 0x47fe7ffc (1207861244) bytes which is simply
+> wrong.
+> 
+> Change the function to use the readl() IO accessor for reading the
+> actual register values, so it detects the configured base address and
+> memory size correctly.
+> 
+> Fixes: 73b4390fb234 ("[MIPS] Routerboard 532: Support for base system")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Gabor Juhos <j4g8y7@gmail.com>
 
-Add a dedicated regulator_print_suspend_state() helper that decodes
-ENABLE_IN_SUSPEND, DISABLE_IN_SUSPEND, and DO_NOTHING_IN_SUSPEND
-explicitly, leaving regulator_print_state() unchanged for state_show().
-
-Fixes: 3edd79cf5a44 ("regulator: Fix 'do-nothing' value for regulators without suspend state")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ruiqi Liu <Pnut@vip.qq.com>
----
-Testing (Cool Pi CM5 GenBook RK3588, 7.3.10-edge-reg23 carrying this
-patch and the orthogonal RK806 LDO is_enabled fix, 2 boots:
-initial boot + warm reboot):
-- Static / compile:
-  * make ARCH=arm64 W=1 drivers/regulator/core.o: 0 warnings; verified
-    arm64 disassembly of suspend_{mem,disk,standby}_state_show() and
-    unchanged state_show().
-  * scripts/checkpatch.pl --strict: 0 errors, 0 warnings, 0 checks.
-- RED (unpatched 7.3.10-edge, stock DTB, 36 regulators):
-  * 18/18 regulator-off-in-suspend rails report
-    suspend_mem_state=enabled (inverted).
-  * 6/6 regulator-on-in-suspend rails report suspend_mem_state=enabled.
-  * 12/12 rails without regulator-state-mem report
-    suspend_mem_state=disabled (wrong).
-  * 36/36 rails without regulator-state-{disk,standby} report
-    suspend_disk_state=disabled and suspend_standby_state=disabled.
-- GREEN (patched 7.3.10-edge-reg23, Boot 1 + Warm Reboot 2, 36/36):
-  * 18/18 regulator-off-in-suspend rails flip
-    suspend_mem_state: enabled -> disabled.
-  * 6/6 regulator-on-in-suspend rails remain suspend_mem_state=enabled.
-  * 12/12 rails without regulator-state-mem flip
-    suspend_mem_state: disabled -> unknown.
-  * 36/36 rails without regulator-state-{disk,standby} flip both
-    suspend_disk_state and suspend_standby_state: disabled -> unknown.
-  * 100% 1-to-1 match against rk3588-coolpi-cm5.dtsi +
-    rk3588-coolpi-cm5-genbook.dts; state_show() unaffected; 0 failed
-    units, 0 Oops/BUG/SError across both boots.
-
-Tool-assisted development disclosure (per
-Documentation/process/generated-content.rst):
-- Root-cause audit, patch authoring, static/compile validation, and
-  live RK3588 hardware-in-the-loop verification: Antigravity CLI
-  (Gemini Neon).
-- Independent adversarial ABI, code, and raw HIL log audit:
-  Antigravity CLI (Gemini Carbon, High).
----
- drivers/regulator/core.c | 25 +++++++++++++++++++------
- 1 file changed, 19 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/regulator/core.c b/drivers/regulator/core.c
-index 14422cfe8..0d998cad2 100644
---- a/drivers/regulator/core.c
-+++ b/drivers/regulator/core.c
-@@ -885,13 +885,26 @@ static ssize_t suspend_standby_mode_show(struct device *dev,
- }
- static DEVICE_ATTR_RO(suspend_standby_mode);
- 
-+static ssize_t regulator_print_suspend_state(char *buf, int state)
-+{
-+	switch (state) {
-+	case ENABLE_IN_SUSPEND:
-+		return sysfs_emit(buf, "enabled\n");
-+	case DISABLE_IN_SUSPEND:
-+		return sysfs_emit(buf, "disabled\n");
-+	case DO_NOTHING_IN_SUSPEND:
-+	default:
-+		return sysfs_emit(buf, "unknown\n");
-+	}
-+}
-+
- static ssize_t suspend_mem_state_show(struct device *dev,
- 				      struct device_attribute *attr, char *buf)
- {
- 	struct regulator_dev *rdev = dev_get_drvdata(dev);
- 
--	return regulator_print_state(buf,
--			rdev->constraints->state_mem.enabled);
-+	return regulator_print_suspend_state(buf,
-+					     rdev->constraints->state_mem.enabled);
- }
- static DEVICE_ATTR_RO(suspend_mem_state);
- 
-@@ -900,8 +913,8 @@ static ssize_t suspend_disk_state_show(struct device *dev,
- {
- 	struct regulator_dev *rdev = dev_get_drvdata(dev);
- 
--	return regulator_print_state(buf,
--			rdev->constraints->state_disk.enabled);
-+	return regulator_print_suspend_state(buf,
-+					     rdev->constraints->state_disk.enabled);
- }
- static DEVICE_ATTR_RO(suspend_disk_state);
- 
-@@ -910,8 +923,8 @@ static ssize_t suspend_standby_state_show(struct device *dev,
- {
- 	struct regulator_dev *rdev = dev_get_drvdata(dev);
- 
--	return regulator_print_state(buf,
--			rdev->constraints->state_standby.enabled);
-+	return regulator_print_suspend_state(buf,
-+					     rdev->constraints->state_standby.enabled);
- }
- static DEVICE_ATTR_RO(suspend_standby_state);
- 
-
----
-base-commit: f0457033b41dc8e59db6532666f1f9024c1b4418
-change-id: 20261225-b4-regulator-suspend-state-show-881783d6bbb9
-
-Best regards,
---  
-Ruiqi Liu <Pnut@vip.qq.com>
-
+Reviewed-by: Florian Fainelli <f.fainelli@gmail.com>
+-- 
+Florian
 
