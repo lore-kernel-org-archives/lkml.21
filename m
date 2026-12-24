@@ -1,115 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798102155;
-	b=RoBtIDQWo6z1I+9AKO8HXiV7VfN/l2rnNF3J+3UH0SF8ZD0niBSrPbhn5veXDFGQoFre
-	 SgxzBOr+oG6lfsPW0Y0eF+uB9eISdKFKrqSh1A7v/VkSM2k9CpQcti6jA6DuhBCRLkMXV
-	 fBJV492u3oHXpxV8njqCQKPX55c4opf7yLLBuYCU4aaUFRbbnaPcUmxsdzlPkOJOec8SB
-	 43JZOei9zGlmtLEitXqUeMJum9hQB/e77inJm1/NVVhTAJpUrQJc10lZKuABnooN6BBnX
-	 nq2u4IeReAHkpOIHGTiEe3YmtXjzOzE/33Q8P0kCOTYOybxiGxxD0PvbjQ08j6M0e4g==
+	t=1798102182;
+	b=ZJuUtm5lsZdh7/LYRturc0qKFJ7rZtYSKimIcAWu3Ks3Quhgl48s9sfRS06ripAKluoF
+	 DNflWDc74Lrn2NBxkyJJnZ4F2qCvHMX3RORYc4YxevscpfnWwcACmqjXKOS7J2OKvBZj3
+	 DF6DxlV1WLNsw0yyDaUxKRbxrs0XePLFbtNATHmpkpACiN/siMCwe4ufKuf4TirFAYndN
+	 3X4R/rW+X71l97QBFakaVlKBmXsYkCrwu9OQKOBR3ZXC2rWF6RIQLXnB2YpsGoN4i6x8f
+	 wfukqv8+8ZIznhbIhov6VXR31i07DjPxUYG/s5F49QaFsWV1bgIhHLiG95SFasn78MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798102155;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=HNdKkmvtD5dlWOyMYK+56t0bVvJB50y1fwH0ETFSwKs=;
-	b=vnjpgcluO4Db97oZpaeOR1Vjequ7zCqnL/XXY7iOK+6a2JpF5kK/e6HM0a50NnsYhjBg
-	 Rur7NNxfERsSybrqWsz+3HvTU2JLfoBtEWBR6IQEVcqUMA5TRBcWkjUMFJd7UDGMTMWa7
-	 BN8msL1wAoHAh4afa/IVb7EIG4zmzC3I+ACHb5S3JnBltQGk/zvZEpmVuSQ5UoGyHsNcp
-	 Y6ysCs6we873kwnAEFY4wQaf5kXGQftuhoNxOJ968SZEqHv2fmFOd73p9tE1oNzGNyvyJ
-	 rvkGR4zh2o0hNdP7f4Bi89Sc41bxhEyk5uJVnA6moDgJdaeDHoobCAzVHXRd1+0MiJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798102182;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Ju7rYXvIR0E35Pwg/ZMOsSDkOsBEgDT5jPpv8I+xM+4=;
+	b=srNRX5mz35r6m2GgLYOR40RmMDIwrWUdJNS1M2AwVmVeXmh0yHNjLv6BN/7hwHoFeUtk
+	 eMof8ftNW37V11vKJZ67YRg4wwcqNZ4sLsjvU0klHCLIHbd36Tp3nOCaaEgut5dwDXZCT
+	 QPYujXcXSOk4Skl0KVwP7RUob6PTk8lDQTPQjliIQtDg+i5n/ijpsua3WiS+fkn7Bc65q
+	 bh+R3Wf+JDUG4HKvVvOoAXe0KkwHOZXaesoqbFDNvdauvfX7v/CAwFgAI4ShZ/Y9yFvKf
+	 7XP7tmwri8Yuf9Q45OmhHfQVG1Z1rvcmvYEbP7vhJSwblKBKVGdvmEtfZZ/5Tczck9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ezzUkkWa;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=XkNJoGvF;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vvEr0dr1;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83626606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 08:49:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83626606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 288E9606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 08:49:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 288E9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ezzUkkWa;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=XkNJoGvF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798102153;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=HNdKkmvtD5dlWOyMYK+56t0bVvJB50y1fwH0ETFSwKs=;
-	b=ezzUkkWajwOwcV8cLsJZxL3SISuyVpJQ5VS0GhziQaZNO6BYgK+1eMYC09iD6pZOATQKd3
-	ybCu7t895yLPj1FqidyZNe5ix5IHf8PV24xWQkJyW376qNPWUwH7wtMp+VDwV8TfPmmELM
-	6A9OX87WbmD1uOCRz6wegD/PcahUm6Y=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-77-hJjQeLxJPLCx_WFMdpracg-1; Thu, 24 Dec 2026 08:49:11 +0000
-X-MC-Unique: hJjQeLxJPLCx_WFMdpracg-1
-X-Mimecast-MFC-AGG-ID: hJjQeLxJPLCx_WFMdpracg_1798102150
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4f13c7a5a3bso1404680f8f.3
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 00:49:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vvEr0dr1
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1a2761c69fbso4772368c88.0
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 00:49:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1798102150; x=1798706950; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HNdKkmvtD5dlWOyMYK+56t0bVvJB50y1fwH0ETFSwKs=;
-        b=XkNJoGvFjeh5o/2PbiGKFPy/GQ2kz+QLX8tDAwtcU6KkkTvGsdgbF3tkILJ+UK3Hpg
-         q6G8/9U9G1UPSlyUpKNHEBzwdvd1miqwC7WTmQppxe+YjSo4dP1ahTNuHXXVVQBrUDUc
-         19O2n6k0BCoX+/w24SGSHUZCTqr2SmnUVPjJKQQSMf7TET2TKXnB9BeHRSG01CXYd8C8
-         AgAiV9LpD8woZYe5y+6eixGiAjl4gbkrkVlGq7er32medDM7MKPGrE86ftfOkmDENinV
-         kyd6um6aIYAAq/F5NhpUEov+Z2gNZyGS0uevTdyW//Yio3BawDp4wQnbIz15z4LqCGXu
-         Jz4Q==
+        d=gmail.com; s=20260707; t=1798102181; x=1798706981; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ju7rYXvIR0E35Pwg/ZMOsSDkOsBEgDT5jPpv8I+xM+4=;
+        b=vvEr0dr1bXahSMh5pXlQcoVzSiaBXAaPo7IL3jjOLIYJKjR6N9HX78BwTTVFXrPzud
+         7BaXH0JHai1AFhaovXTJI8qrNTU2pU4hDxDSCQsxqEd/EXDC3bPEG45SuE8q1L278LIh
+         4bfWNIdOuI9rnWnLkShXLWh2TtiWT6Vtgyku+ogR/KX9mzsbMzx4jS3C+Q85wszp4uZt
+         W1RCrotpz9h1Uf3UVOOQ9DkdfZwyb7IAKI/fWNitVvoIlZERdss4NGAyMYHOKGCSmF1/
+         B06ytWjgEBlvTT6D61deM8d/Qh9+hHUwmfMgU9MiquoFnHyUvLOqLynXegZHmHOMT5Km
+         DlaA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798102150; x=1798706950;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HNdKkmvtD5dlWOyMYK+56t0bVvJB50y1fwH0ETFSwKs=;
-        b=1lqgec5roTBxjjJX+asXsO9MalUDg8RvQwYtD0z00/31Q7+Ly7PMwXhI15NvZf8ox1
-         Q24s3L3g8+uOOju2SFFfE6/AfxFTSOFTUOiukwotxltyLsro0mddESwxYSHemPxGuVUO
-         AvHnnxcFrZKpJRV0VW2yiIkguNeyXipPjISeG3ZU48lLjl7FXMQQ3Qbx0IUsd16GQmwI
-         YCYqTeYEif4/n4U3A8tGbpxX7WfG7OqUe61MvSVZdJVR9pHuao/P9qHG0pZ9GvRToB0I
-         L1TmrZkJI0+LDN9EBuLFR2ilexlIDRFdfjr+lvKYkuUqIal2zbMngUJ84m+MTySwYfHV
-         N67A==
-X-Forwarded-Encrypted: i=1; AL+hErEdCtsyxLdOH8se+oywTIOMi5gdGhKfRlc06oBS0R5d71G4ifdEfsWHqIsPhXU5chr9XggOA2c5RdNjwSU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF7xAKnyhUn1WXHVF+jQcYzvTZah6VjYfNrMYEhnmMryscPTyjy
-	f/waCfKCuLe/KBJjcU8IWgNWuCG3H203r9pBgXz4N6SIfPUMj1niM7hnj1VSjU6bKFy07YJex9V
-	jE1pLZFX/UDypkyyny/QTsDrjqiOPdRRrRbfLGoAxcQarklAlNASPCk/FYHcL5L/w2dqoqT0ORg
-	==
-X-Gm-Gg: AZFdTZd6kXbTFjnma05BIlY8jHqfOZW2m0YWM+T67zXZ0RbV/Ewg0c1AgYEcydCBoBH
-	SfZ1AceEIzlsYw5V7OFXg4BiFw9UXem+VowP7WTwmvD3F3hcKIOkBSkl9Npc+n2Hpsjk10+yuf8
-	Aw8ruVTw+5WXkj28YpGgsDU5rMj1DNBa92OuodgkAD8jqIbdHEJ8hHfe9OSzbK6cK1r5db4MiZ1
-	YgNEIgm/Hq3lEvRPtFs3A8Qy54Jpoa9Y7MxVZkRX7yQzM+/Xvzscra/QMoEpoz0l4xOCjDQ6lLn
-	M9EAUVsuaarI02Igsjd79mL32liacBXSY6sWdOhrV1K6mtKnyI/QlWoc48/td5FCmjyZ5JGp59K
-	aUkfuAkdR1MMkSsZm3rCzzAXxjrq1WZDHa15yjAIzqP0DDlHXElCN1Q==
-X-Received: by 2002:adf:e012:0:10b0:4ef:7165:3d52 with SMTP id ffacd0b85a97d-4effb7a703emr10152789f8f.2.1798102150175;
-        Thu, 24 Dec 2026 00:49:10 -0800 (PST)
-X-Received: by 2002:adf:e012:0:10b0:4ef:7165:3d52 with SMTP id ffacd0b85a97d-4effb7a703emr10152760f8f.2.1798102149623;
-        Thu, 24 Dec 2026 00:49:09 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:1503:5600:8d78:c0aa:572c:214a])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1426d1134sm9937266f8f.35.2026.12.24.00.49.07
+        d=1e100.net; s=20260707; t=1798102181; x=1798706981;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ju7rYXvIR0E35Pwg/ZMOsSDkOsBEgDT5jPpv8I+xM+4=;
+        b=0s3A9OPpZYE45zSL+52onoXf3GwincXSJEuuYWpYQNyM43dRqGS2+fgNUYeD/tQEeJ
+         Vx7+MNx12bh9KlRqQ2Ct3FTp/Xzg+BcdkhtBvaBrHkBUknOrlz6Ieoxvj6zUIKueeLuO
+         SBNkNIi+TaGEIIf5EnkUk2FPqhDfPqc41gkah+H9KlR3ybjMC91W5La7TOZBt/htlSFN
+         Y5mt3NvApq8jD4jga5uftFJSI+3WB13Uq4caO4sfX6PsGheyrtqGm44NUr7vUSYsWMpG
+         TQi1NbAWHmyafPTcMbdxQU14MF4pg02QW/NLJD/Xt3GLyKSfQtxaNb45uGJwRiODwkxJ
+         E3Zg==
+X-Gm-Message-State: AB4q+uFIKYPHQbk48qspzdA7T8Bw2ySAgXiQUcadh11wUBp8c2020e/x
+	Ij3wvaMakCoNTnHeQKJbMafoFdFVEzab1XfHRP7/dJNdL8NW3RxOyuKu
+X-Gm-Gg: AZFdTZesJ0wb9hHEdyWlWh/jGZlhPd/ZlWVxEsUNj9H9SPXs292BNstcokTfKwX+xcG
+	0FVa+wscc4fzoPVYfa1PK1JA/wYcq7scbE42089IlSyCXeQsXC5AddW9AnpuNlDQzlQjobPpkxA
+	W4PH8RtkjINomNoaIB5GS5e3XTKTpygmAHwvnv96zsg9Rv8meseWgJ1q2hbu+YFQsk8PprVjoa/
+	2jlwhaSsMDElxZhiA++kZZk7pnhEMxrrtjVJ/9mmGpQ8lWE1ON2BZSeVPp+JY5uKUXhpDYthHhI
+	r7N7n0T/kWS9RPOT4b6+Rwi/+wTHfEFlker/z3RLGTVFNgkO3uf0/Ppt60G+7kB9icWHaDbrpqy
+	cxA0nkEo/befvvRTsnBNJbT3Hl1FOv2KHLfjtC2Pf2D8PdxgxaOnqOWlpjVx2VqYroSzaoxc6ii
+	TCNbjdLkHaa/lTQIpftqxl/q77Iw/w7qUxnot+M+orMjy9kWSwwxCr2XQicDDv8kk54UlA2SUPF
+	nxIuGgtqCt7TAHNH+9M0w1Fm+Jz5MxAdUdeju/Z9mrETRGmhCA335SNBOarW71wU7ycO7MT2m6o
+	05IsmWYfyT+HBwCn2H0XfaZB7qbLFjj6BUD3W0pFHk28IM5FwvGkvBWhruFAOndE+R73PwG6VmP
+	7WQ2R
+X-Received: by 2002:a05:7022:b15b:10b0:1ba:87f8:1975 with SMTP id a92af1059eb24-1c9b893e25emr7692839c88.30.1798102181053;
+        Thu, 24 Dec 2026 00:49:41 -0800 (PST)
+Received: from LAPTOP-LJ15R92N.localdomain ([152.58.58.183])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c153320c87sm50285030c88.0.2026.12.24.00.49.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 00:49:09 -0800 (PST)
-Date: Thu, 24 Dec 2026 03:49:06 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Jiaming Fan <fan.jiaming@hotmail.com>
-Cc: xmei5@asu.edu, jasowangio@gmail.com, eperezma@redhat.com,
-	xuanzhuo@linux.alibaba.com, netdev@vger.kernel.org,
-	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org,
-	co%2Bf9eeccae9ffdde11@bugs.sh, stable@vger.kernel.org
-Subject: Re: [PATCH net] net: virtio: fix out-of-bounds read in
- virtio_net_hdr_tnl_to_skb()
-Message-ID: <20261224034811-mutt-send-email-mst@kernel.org>
-References: <20261223190548.3010183-1-xmei5@asu.edu>
- <OS3PR01MB1025154CE6F384FC861BF6C30E726A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+        Thu, 24 Dec 2026 00:49:40 -0800 (PST)
+From: Akshat Rawat <akshatrawat095@gmail.com>
+To: Jan Kara <jack@suse.cz>
+Cc: linux-kernel@vger.kernel.org,
+	syzbot+ef4f93af2ebe8e099af3@syzkaller.appspotmail.com,
+	Akshat Rawat <akshatrawat095@gmail.com>
+Subject: [PATCH] udf: validate allocation descriptor length alignment
+Date: Thu, 24 Dec 2026 08:49:40 +0000
+Message-ID: <20261224084940.412-1-akshatrawat095@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <6b2c3ba4.eb87b31e.378437.0014.GAE@google.com>
+References: <6b2c3ba4.eb87b31e.378437.0014.GAE@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,79 +98,213 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <OS3PR01MB1025154CE6F384FC861BF6C30E726A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 24, 2026 at 07:05:49AM +0000, Jiaming Fan wrote:
-> dup MST's patch:
-> 
-> https://lore.kernel.org/all/dfcede18b8d54519bf586b8e5099e89ec63bf014%2E1792668082%2Egit%2Emst%40redhat%2Ecom/
+udf_current_aext() checks that lengthAllocDescs in an Allocation Extent
+Descriptor does not overflow or exceed the block size, and
+udf_read_inode() checks that i_lenAlloc fits inside the inode buffer.
+Neither checks that lengthAllocDescs / i_lenAlloc is a multiple of the
+descriptor size (struct short_ad or struct long_ad), nor whether
+udf_get_fileshortad() or udf_get_filelongad() stopped early on a
+zero-length descriptor before reaching the end of lengthAllocDescs.
 
+On a corrupted image this leaves epos->offset short of the end of the
+descriptor region when EOF is reported, causing subsequent extent
+updates in __udf_add_aext() to hit WARN_ON() and corrupt metadata:
 
-Hmm good point. Patches 4 / 5 in that series got stuck but I think I should
-just repost this one separately.
+  WARNING: fs/udf/inode.c:2150 at __udf_add_aext+0x504/0x790
 
+Check i_lenAlloc alignment against the descriptor size in
+udf_read_inode() (including TAG_IDENT_USE inodes), validate alignment,
+offset bounds, and exact EOF termination in udf_current_aext(), and
+bail out with -EFSCORRUPTED in __udf_add_aext() (propagating errors in
+udf_setup_indirect_aext()) if these checks still fail.
 
+Reported-by: syzbot+ef4f93af2ebe8e099af3@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=ef4f93af2ebe8e099af3
+Signed-off-by: Akshat Rawat <akshatrawat095@gmail.com>
+---
+ fs/udf/inode.c | 91 ++++++++++++++++++++++++++++++++++++--------------
+ 1 file changed, 66 insertions(+), 25 deletions(-)
 
-> > inner_nh is never bounded against the frame directly.  It is bounded
-> > through inner_th, which it must not exceed, and inner_th is csum_start,
-> > which __virtio_net_hdr_to_skb() -> skb_partial_csum_set() checks against
-> > skb_headlen().
-> >
-> > That chain breaks because the two ends read csum_start in different byte
-> > orders: here with the caller's @little_endian, but the parsing below is
-> > called with a hard-coded little_endian = true.  On a big-endian tun
-> > device the two differ, nothing constrains inner_nh, and
-> >
-> > 	iphdr = (struct iphdr *)(skb->data + inner_nh);
-> >
-> > reads up to ~64K past skb->data.
-> >
-> > The tunnel offsets beside csum_start in the same header are __le16, and
-> > the UDP tunnel GSO features are above bit 63, so a legacy mixed-endian
-> > virtio device cannot negotiate them in the first place.  Little endian is
-> > the only consistent reading here.
-> >
-> >   BUG: KASAN: slab-out-of-bounds in virtio_net_hdr_tnl_to_skb (include/linux/virtio_net.h:518)
-> >   Read of size 1 at addr ffff8880218a3ec0 by task exploit/198
-> >   CPU: 1 UID: 1000 PID: 198 Comm: exploit Not tainted 7.4.0-rc5 #32
-> >   Call Trace:
-> >    dump_stack_lvl (lib/dump_stack.c:94)
-> >    print_report (mm/kasan/report.c:378)
-> >    kasan_report (mm/kasan/report.c:595)
-> >    virtio_net_hdr_tnl_to_skb (include/linux/virtio_net.h:518)
-> >    tun_get_user (drivers/net/tun_vnet.h:203 drivers/net/tun.c:1972)
-> >    tun_chr_write_iter (drivers/net/tun.c:2143)
-> >    vfs_write (fs/read_write.c:667)
-> >    ksys_write (fs/read_write.c:719)
-> >    do_syscall_64 (arch/x86/entry/syscall_64.c:89)
-> >    entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-> >   The buggy address is located 7872 bytes to the right of
-> >    allocated 8192-byte region [ffff8880218a0000, ffff8880218a2000)
-> >
-> > Cc: stable@vger.kernel.org
-> > Fixes: a2fb4bc4e2a6 ("net: implement virtio helpers to handle UDP GSO tunneling.")
-> > Reported-by: co+f9eeccae9ffdde11@bugs.sh
-> > Signed-off-by: Xiang Mei <xmei5@asu.edu>
-> > ---
-> >  include/linux/virtio_net.h | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
-> >
-> > diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
-> > index fc9667176f23..3135dae031a4 100644
-> > --- a/include/linux/virtio_net.h
-> > +++ b/include/linux/virtio_net.h
-> > @@ -490,7 +490,7 @@ virtio_net_hdr_tnl_to_skb(struct sk_buff *skb,
-> >  	inner_l3min = virtio_l3min(inner_isv6);
-> >  	outer_l3min = ETH_HLEN + virtio_l3min(outer_isv6);
-> > 
-> > -	inner_th = __virtio16_to_cpu(little_endian, hdr->csum_start);
-> > +	inner_th = __virtio16_to_cpu(true, hdr->csum_start);
-> >  	inner_nh = le16_to_cpu(vhdr->inner_nh_offset);
-> >  	outer_th = le16_to_cpu(vhdr->outer_th_offset);
-> >  	if (outer_th < outer_l3min ||
-> > --
-> > 2.43.0
-> >
-> >
+diff --git a/fs/udf/inode.c b/fs/udf/inode.c
+index e9de5560d..4a013d72c 100644
+--- a/fs/udf/inode.c
++++ b/fs/udf/inode.c
+@@ -65,6 +65,15 @@ static int udf_update_extents(struct inode *, struct kernel_long_ad *, int,
+ static int udf_get_block_wb(struct inode *inode, sector_t block,
+ 			    struct buffer_head *bh_result, int create);
+ 
++static unsigned int udf_ad_size(const struct udf_inode_info *iinfo)
++{
++	if (iinfo->i_alloc_type == ICBTAG_FLAG_AD_SHORT)
++		return sizeof(struct short_ad);
++	if (iinfo->i_alloc_type == ICBTAG_FLAG_AD_LONG)
++		return sizeof(struct long_ad);
++	return 0;
++}
++
+ static void __udf_clear_extent_cache(struct inode *inode)
+ {
+ 	struct udf_inode_info *iinfo = UDF_I(inode);
+@@ -1498,12 +1507,15 @@ static int udf_read_inode(struct inode *inode, bool hidden_inode)
+ 		       bh->b_data + sizeof(struct fileEntry),
+ 		       bs - sizeof(struct fileEntry));
+ 	} else if (fe->descTag.tagIdent == cpu_to_le16(TAG_IDENT_USE)) {
++		unsigned int adsize = udf_ad_size(iinfo);
++
+ 		iinfo->i_efe = 0;
+ 		iinfo->i_use = 1;
+ 		iinfo->i_lenAlloc = le32_to_cpu(
+ 				((struct unallocSpaceEntry *)bh->b_data)->
+ 				 lengthAllocDescs);
+-		if (iinfo->i_lenAlloc > bs - sizeof(struct unallocSpaceEntry)) {
++		if (!adsize || iinfo->i_lenAlloc % adsize ||
++		    iinfo->i_lenAlloc > bs - sizeof(struct unallocSpaceEntry)) {
+ 			ret = -EFSCORRUPTED;
+ 			goto out;
+ 		}
+@@ -1631,6 +1643,13 @@ static int udf_read_inode(struct inode *inode, bool hidden_inode)
+ 		/* File in ICB has to fit in there... */
+ 		if (inode->i_size > bs - udf_file_entry_alloc_offset(inode))
+ 			goto out;
++	} else {
++		unsigned int adsize = udf_ad_size(iinfo);
++
++		if (!adsize || iinfo->i_lenAlloc % adsize) {
++			ret = -EFSCORRUPTED;
++			goto out;
++		}
+ 	}
+ 
+ 	switch (fe->icbTag.fileType) {
+@@ -2106,12 +2125,17 @@ int udf_setup_indirect_aext(struct inode *inode, udf_pblk_t block,
+ 			goto err_out;
+ 		cp_len |= ((uint32_t)cp_type) << 30;
+ 
+-		__udf_add_aext(inode, &nepos, &cp_loc, cp_len, 1);
++		err = __udf_add_aext(inode, &nepos, &cp_loc, cp_len, 1);
++		if (err)
++			goto err_out;
+ 		udf_write_aext(inode, epos, &nepos.block,
+ 			       sb->s_blocksize | EXT_NEXT_EXTENT_ALLOCDESCS, 0);
+ 	} else {
+-		__udf_add_aext(inode, epos, &nepos.block,
+-			       sb->s_blocksize | EXT_NEXT_EXTENT_ALLOCDESCS, 0);
++		err = __udf_add_aext(inode, epos, &nepos.block,
++				     sb->s_blocksize | EXT_NEXT_EXTENT_ALLOCDESCS,
++				     0);
++		if (err)
++			goto err_out;
+ 	}
+ 
+ 	brelse(epos->bh);
+@@ -2133,23 +2157,25 @@ int __udf_add_aext(struct inode *inode, struct extent_position *epos,
+ {
+ 	struct udf_inode_info *iinfo = UDF_I(inode);
+ 	struct allocExtDesc *aed;
+-	int adsize;
++	unsigned int adsize = udf_ad_size(iinfo);
+ 
+-	if (iinfo->i_alloc_type == ICBTAG_FLAG_AD_SHORT)
+-		adsize = sizeof(struct short_ad);
+-	else if (iinfo->i_alloc_type == ICBTAG_FLAG_AD_LONG)
+-		adsize = sizeof(struct long_ad);
+-	else
++	if (!adsize)
+ 		return -EIO;
+ 
+ 	if (!epos->bh) {
+-		WARN_ON(iinfo->i_lenAlloc !=
+-			epos->offset - udf_file_entry_alloc_offset(inode));
++		size_t base = udf_file_entry_alloc_offset(inode);
++
++		if (WARN_ON_ONCE(epos->offset < base) ||
++		    WARN_ON_ONCE(iinfo->i_lenAlloc != epos->offset - base) ||
++		    WARN_ON_ONCE(epos->offset + adsize > inode->i_sb->s_blocksize))
++			return -EFSCORRUPTED;
+ 	} else {
+ 		aed = (struct allocExtDesc *)epos->bh->b_data;
+-		WARN_ON(le32_to_cpu(aed->lengthAllocDescs) !=
+-			epos->offset - sizeof(struct allocExtDesc));
+-		WARN_ON(epos->offset + adsize > inode->i_sb->s_blocksize);
++		if (WARN_ON_ONCE(epos->offset < sizeof(struct allocExtDesc)) ||
++		    WARN_ON_ONCE(le32_to_cpu(aed->lengthAllocDescs) !=
++				 epos->offset - sizeof(struct allocExtDesc)) ||
++		    WARN_ON_ONCE(epos->offset + adsize > inode->i_sb->s_blocksize))
++			return -EFSCORRUPTED;
+ 	}
+ 
+ 	udf_write_aext(inode, epos, eloc, elen, inc);
+@@ -2316,35 +2342,50 @@ int udf_current_aext(struct inode *inode, struct extent_position *epos,
+ 	struct short_ad *sad;
+ 	struct long_ad *lad;
+ 	struct udf_inode_info *iinfo = UDF_I(inode);
++	unsigned int adsize = udf_ad_size(iinfo);
++
++	if (!adsize) {
++		udf_debug("alloc_type = %u unsupported\n", iinfo->i_alloc_type);
++		return -EINVAL;
++	}
+ 
+ 	if (!epos->bh) {
++		size_t base = udf_file_entry_alloc_offset(inode);
++
+ 		if (!epos->offset)
+-			epos->offset = udf_file_entry_alloc_offset(inode);
+-		ptr = iinfo->i_data + epos->offset -
+-			udf_file_entry_alloc_offset(inode) +
+-			iinfo->i_lenEAttr;
+-		alen = udf_file_entry_alloc_offset(inode) +
+-							iinfo->i_lenAlloc;
++			epos->offset = base;
++		if (iinfo->i_lenAlloc % adsize)
++			return -EFSCORRUPTED;
++		alen = base + iinfo->i_lenAlloc;
++		if (epos->offset < base || epos->offset > alen)
++			return -EFSCORRUPTED;
++		ptr = iinfo->i_data + epos->offset - base + iinfo->i_lenEAttr;
+ 	} else {
+ 		struct allocExtDesc *header =
+ 			(struct allocExtDesc *)epos->bh->b_data;
++		u32 len_alloc = le32_to_cpu(header->lengthAllocDescs);
+ 
+ 		if (!epos->offset)
+ 			epos->offset = sizeof(struct allocExtDesc);
+-		ptr = epos->bh->b_data + epos->offset;
++		if (len_alloc % adsize)
++			return -EFSCORRUPTED;
+ 		if (check_add_overflow(sizeof(struct allocExtDesc),
+-				le32_to_cpu(header->lengthAllocDescs), &alen))
++				       len_alloc, &alen))
+ 			return -EFSCORRUPTED;
+ 
+ 		if (alen > epos->bh->b_size)
+ 			return -EFSCORRUPTED;
++		if (epos->offset < sizeof(struct allocExtDesc) ||
++		    epos->offset > alen)
++			return -EFSCORRUPTED;
++		ptr = epos->bh->b_data + epos->offset;
+ 	}
+ 
+ 	switch (iinfo->i_alloc_type) {
+ 	case ICBTAG_FLAG_AD_SHORT:
+ 		sad = udf_get_fileshortad(ptr, alen, &epos->offset, inc);
+ 		if (!sad)
+-			return 0;
++			return epos->offset == alen ? 0 : -EFSCORRUPTED;
+ 		*etype = le32_to_cpu(sad->extLength) >> 30;
+ 		eloc->logicalBlockNum = le32_to_cpu(sad->extPosition);
+ 		eloc->partitionReferenceNum =
+@@ -2354,7 +2395,7 @@ int udf_current_aext(struct inode *inode, struct extent_position *epos,
+ 	case ICBTAG_FLAG_AD_LONG:
+ 		lad = udf_get_filelongad(ptr, alen, &epos->offset, inc);
+ 		if (!lad)
+-			return 0;
++			return epos->offset == alen ? 0 : -EFSCORRUPTED;
+ 		*etype = le32_to_cpu(lad->extLength) >> 30;
+ 		*eloc = lelb_to_cpu(lad->extLocation);
+ 		*elen = le32_to_cpu(lad->extLength) & UDF_EXTENT_LENGTH_MASK;
+-- 
+2.53.0
+
