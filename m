@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798085666;
-	b=nkLZd6Ktb0s+DfLUkgCx7uaNqacWz240XXqgSuWtDled91D+qJ2Ap4VacrWcFhbUmGWs
-	 0U481fhSYR3m3z+Hw1g7b2xG8IMkvTsaXR6InuLHA4jh8bPcxzgQhAS1hAQIfy8wAoCbG
-	 ksHRYsXXBV0ECNVSCFmnSJQlpMW9vSFMNI7RMMyTqUI6GWJqRRJ6SGUR7WBT+f9eX/c+j
-	 boC1LHezP5HbmKfgOJssTk8fMY0ZHtV6dYqlYrG4rvuvSr9kzGaNoRGcYm0r+TL8azmfE
-	 gqGaE6p/qI5aMBNVH/lFfD/Yr3ybzRc6b422cvquqBKbstNrO5Js/bE3fE8uCPQnUxQ==
+	t=1798085671;
+	b=a4zejX02pBw8v5xnsxwZQ/91EzzzwrmMJ0oeSqfr/tP8PRqHyzf6J1r+sm8DTJw1Can7
+	 hHVRmAypxsjoLdGFRg5NFMFnXaIdSbxTPssLAO0PJR66TW89vNEeTKXECpBd6YeZcSlXb
+	 1g0UgaS950EO72PsX10Yy0tuxu9ZJuEamOuRidG6fltL97okTiE1ge//DUMBDpgu28xDf
+	 MDQTpC4W1e271f3PBpXPhYeQF9podbNzx9EN6c/GIsPSYHQKXc/SJgiRlGJbw1OaCYgt2
+	 qn/pi1KUbqv0qO80brO2Ns7tXLO2Y5jCzsTftrysmdgu5bTvOxM5ximi0yj9rXW4PNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798085666;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798085671;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XkMcIyrjIoHrcRVECcO1bcDir+70ye25aSdt30xEJ0o=;
-	b=Fa7O0pGdj+bgJ+A39s9wnuMtfzknVrjpToEutbDqLM04efE0mj7o+pUWgLpOlspfqfG8
-	 9HylRchSpVSm1/A5nLJrBmHA0t5ZqJzpO5qUSpy9bODmJAFdnq4MDJPmH36bf8TH4P1tl
-	 JLl5Oi/9OJglsRtKztwG/3jfPC1fVDGp4yWTpnlmOPP3eXs+izzyil6rxacvztuIoYSrC
-	 sEQQXx3lOK+yAE35DflneX3LiZLRYFZeCyua1a2PKYWbR3ZrmcQEQgbLxOY677eGxF3zk
-	 vurtBx5K+26C8vk2Xr/fTi6se1sTNzp3ryJ52yOeSRD2Z304xANCXjBwKGw4Rhw/vlQ==
+	bh=7/4So2vgEb6gR1a7T03txytwby/RCnDjKofvKK7v4mA=;
+	b=qMT6L/DWLiiwcZhwwKl+yG4x4l+LfrrSUo2qnYNZt6LNYnt0VfeFHgHApZpvDaXBo/1a
+	 HRGAp0fvyZ74+li169a3MubpEzsDKH2hKjEEgDZ9HI/MLrPqT4pL0WtV0NfuGosOgIJzi
+	 +lBBjS718UHY5KSjTRrx3DaEHHCMj4XQNyhErXjo2ahi6J+ocMRUe0MCbwDFdMiw5hvyZ
+	 4zTOjIZ73FIIESlm4kI0Czxlfi/pVwYdXCb83Jn2lobuoXOni1lPPz1kex0MDzwYBis0G
+	 oMJQ0DDieHaQ/AOE10fJnoZnDfqPBnNa+/EhWGcRXv7HSdiJv94TIpyJzGMSqUtW1Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=purestorage.com;
 	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=GNDxatMT;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=ACXpQnon;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98F3F606A6A7
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 04:14:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98F3F606A6A7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDE6B606A69D
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 04:14:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDE6B606A69D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=GNDxatMT
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38ab8092b33so3979084eec.1
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 20:14:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=ACXpQnon
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38adbe81e8dso3158121eec.1
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 20:14:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=purestorage.com; s=google2022; t=1798085665; x=1798690465; darn=vger.kernel.org;
+        d=purestorage.com; s=google2022; t=1798085670; x=1798690470; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XkMcIyrjIoHrcRVECcO1bcDir+70ye25aSdt30xEJ0o=;
-        b=GNDxatMT8tT84sYa8P9nxuQkDN59ggftp5ZGFXS8urb/r2llo4Y2wyWi/xcqPixnQ4
-         eHjIfmqDLUwkK7h6PHG5AnV3xog8nwYgUmQBVa5XHcmZOLPMNvYI7Ku8zimSS2Nfh9NO
-         P5l0Q+SCHrM4ufHmE+mB6sIbGatpRzJ/k/cmkZsWTfTauoFFg19NGRL8oZ3OCsQjO6pg
-         e8YsTSRglNYclNgcWYFd51HLSb6bsh0BZOkpBeI+G+xjiN01WZaVHhqkNuBNQ5JsRz33
-         7skH3dpqkhfZ4o3Y/iZtL2JizxrWNhGjHvCWka1f5zwrBqugGMrJobbNVQbKWiLBgrXP
-         m9Ig==
+        bh=7/4So2vgEb6gR1a7T03txytwby/RCnDjKofvKK7v4mA=;
+        b=ACXpQnonVkPZ6yhMQGXGPYClVgRppevcD84PBqeLnrf5al7aIj6GkAduvQNU0GDrJc
+         48I5EAbe7yniZ3IB7fjlvOYByhcClt/8pgG9hA+R8OGGuumvdosFuj49FiwVgKJU9crJ
+         rvIvtuvXwoUsiw4bnasQf6Y6Vgf+x0f9EVpY+ogwzVHfetU/eWemB6w+ZYrK62j8Gvpa
+         gWGO5WR8eUnppF/nSJHrHdzv9aB4qx9Omufr2swLO+50n01XrP2QMOxj/NjXloafLZij
+         idDfSHk74j4RN91UotC68Y00yV/rkODCoz/TNBR/NzFV5edRCQUcfD1xxAAKnT7c26bk
+         N+jA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798085665; x=1798690465;
+        d=1e100.net; s=20260707; t=1798085670; x=1798690470;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XkMcIyrjIoHrcRVECcO1bcDir+70ye25aSdt30xEJ0o=;
-        b=mzSWMhYUgv0SrGcG34d5ZDGr3nMR0RQOw5IU/112dP+lSkT2uaHKhE0CChpkhYt5tZ
-         VeuFqDV67j7gQ5+KFcmlfiBlRRSjFTUGPjNVBu1SkN0dFI3/wywDOy6RTcb8TNBYRSOL
-         Gaj/he4HRumFOsgaidy1ffGBPUcX7/Un3y+VleqnPm9AyYZbYs5X1HdnHODqWukeFkvK
-         X4SPlWt/85ixHsZZe7NP7rZNgbsrY5UuRJD/393v5u+dmzPgfXWuTC78Dppbd6wzIMms
-         CqULgUCqNqE/jIGgpoNw9HPuKCzpw3z+vzxJH0syEp5V3s9QetUmNxXSBAaDH3bhqySI
-         dpKg==
-X-Forwarded-Encrypted: i=1; AL+hErGfIYEZOIxg+r9ay9DvS119P8ze43vXOTfyJ7Uf1lZxY/U2RbGmZwnEyLmHjKXh/xRMCY8iw5L+9hTffco=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3DyfABYRpfpEwvke/v8/oroRYLqST1vEWRlNVhQpCHhjEHvs8
-	qxFEep3+i9e7Z90zJfxeRwfWCtC62CIZIRktjEAkrelehpOnYqtiCAcOKZoTS/t/ciE=
-X-Gm-Gg: AZFdTZeWZQ4LQgJl+oPnjFAmyyTo+DJbyhmndkWi7AMmuoQkYP/oomWdDbaQnEcU+vD
-	K1cDl20wGrsuMf4ApLAxG921WhdwnFIdpnNwOa9c4XNzDlqk6tkGkATDSg0gGOmXSohJYRJJd2V
-	GsAjBiAEo7DTGv2Fve/slnvoCxi1Jl5AyytP4uaFapVP4azbsApmqHja4Z0jgQbbmlIQ6hlqJH3
-	pwEWdLjEzAf5UJWLXl9taLUuY1/Eld/tGSotefwKYHLC9ksMBfErDjrdg/Xd7yR4++lCEc8s4EO
-	usSbA8nPWXZb6ztLgVDB7nO+zeR/fKVmnf7T/61EGXiN4eBZZ+YUHuFLg8AY2fJ67UZldX9w0RU
-	odsXrYxyfrXh2ubBl5nXat2V0NxUg39oRNjxtJ5JrkU+Pyf4ycxd7CGg8YWDxnoTGkMNqgHy2rT
-	zUwmWGa95SCmop4SfQjC3hPB0qxl2SvGC3kG/CckfhmNYFJUMI7wHReE5Nrsi0FmQjgj8i665mv
-	JnaULQOKj0YmVD8l4Ste81S3npq3tdA1krpS0+0bljlJ2J4SME28etpthwP0DRvYqVYZ3Fo9QiW
-	94z7JFvMTeWzJHV/ltjiR2qhJAy3GRI3p1qRF43qhD6MeYZWEI2WJtwr9INoH3JooVIL9JUFmTf
-	//KY=
-X-Received: by 2002:a05:7301:1691:b0:38a:a854:b6fb with SMTP id 5a478bee46e88-38b2787ec1bmr10255135eec.10.1798085664353;
-        Wed, 23 Dec 2026 20:14:24 -0800 (PST)
+        bh=7/4So2vgEb6gR1a7T03txytwby/RCnDjKofvKK7v4mA=;
+        b=kAnaJYLKJhRVtVKCLwwDn+nQDrcYJdk9qK/uqhWDbkgpkAHrlxkUk17v+J4dMSoo/I
+         492BKYIRT+TvD2ed0CPK7OfoJu3N15uStlsXx/+26Ow70EHn2woiub784v3JFVpoSN7c
+         TYuhIpkIdncRl6s5n5eOoOvAnVLeUqEJZnxEqkBcKB4/n0QC4AqyDrgIclaNY1feXSJd
+         sIkU+6irC5dxPuqitGVI3wAz7VCB+7tGmrZj2Zg7EmiSqWkd14m5koJG6E+uIv2QdG9z
+         d/m7eKjU2Mf/AASu2lLytUfnBrwv3X7cpBCyuFm92/GBMUyhAd2JH0DvKKPfFTeW4crc
+         IwiQ==
+X-Forwarded-Encrypted: i=1; AL+hErFYK72dZJ8FEYC0+2XJ3bfox1MDcLoMdqumUA31gAWcy5QtsWiOWMU3wkPMjyXOdiFSWaKX2XJCLNUh/mY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHhWOk5aGOYExrIRYGyZgYoidAPnQYBekwOhvKQ9nXZsy0dbmsJ
+	IsgerqaER397+CaZq5GVQZuPYcy3XLmo/MTShPGziJk2h1BOgiUlE9UzMjpvglNjbmg=
+X-Gm-Gg: AZFdTZfHsgQzjRL0rPnoQMQDbd+0n5i0CE6A04Ib6aPiGaKLSGcGNOP+oz6C0NT5vV+
+	76SrRbMAB7CgpYlXooOscpr0XXPgzvwO2j4nsiJtMHoUbdh4zAX01G10aoVBtzo+EqShLlhKJ5n
+	t5ncyodBtS9c7f72d+7gHQCmrWojBgttTf4BunGtcbXP6yMAlN8v3qfmz0SOMsiCWdjZ9mqO8Xb
+	/V7h+exo519aKpu0v6oWYcgs2qAE/lweJnXBzwJJCPvU5O5Z5GppYSAUQsiPMHxsau6o6HSzsBG
+	YELmJwdlzlqG1vGpuxQKEfa0EaFRTr8w4JMeNyQxo4CKy9QiUJ4VzWm4qHp2aHivuJuKJGR/twI
+	F9gDuacfD6wxf7H1G+0Vwk/hnw25GSDzbnu2edYeyxG/rly4nBVSIvWI3lzjWCIdV02xqiavffB
+	imG/Vx+u+YuBZqJQi10Rov/DaVE69DAKrGhVcyuGk67J9/6aIruRYIzHQezxn1Dz5eIBjeqR6FI
+	Uto0VKTElS8aeLYCg7vA8+wBCym8kq35t3kk6c+e05ZIenFYWv4ovSY9P7W1WDcH6g3D7posehp
+	Q0rWRQIh0jkPyepfYOghMURU2Q+fgTe4ulADGk0rmly/N/rllns7HeTu27pb6WlO0yzqoe5xUS9
+	o9iM=
+X-Received: by 2002:a05:693c:69c1:b0:38d:233d:423b with SMTP id 5a478bee46e88-38d233d474amr10073eec.7.1798085669788;
+        Wed, 23 Dec 2026 20:14:29 -0800 (PST)
 Received: from dev-mkhalfella.dev.purestorage.com ([2620:125:9007:640:ffff::b3f5])
-        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38d153e04ddsm9549819eec.1.2026.12.23.20.14.23
+        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38d153e04ddsm9549819eec.1.2026.12.23.20.14.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 20:14:24 -0800 (PST)
+        Wed, 23 Dec 2026 20:14:29 -0800 (PST)
 From: Mohamed Khalfella <mkhalfella@purestorage.com>
 To: Keith Busch <kbusch@kernel.org>,
 	Jens Axboe <axboe@kernel.dk>,
@@ -97,9 +97,9 @@ Cc: Justin Tee <justin.tee@broadcom.com>,
 	Daniel Wagner <dwagner@suse.de>,
 	linux-nvme@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v8 10/17] nvme-tcp: Use CCR to recover controller that hits an error
-Date: Wed, 23 Dec 2026 21:12:57 -0700
-Message-ID: <20261224041350.4091690-11-mkhalfella@purestorage.com>
+Subject: [PATCH v8 16/17] nvmet: Add support for CQT to nvme target
+Date: Wed, 23 Dec 2026 21:13:03 -0700
+Message-ID: <20261224041350.4091690-17-mkhalfella@purestorage.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261224041350.4091690-1-mkhalfella@purestorage.com>
 References: <20261224041350.4091690-1-mkhalfella@purestorage.com>
@@ -114,136 +114,173 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A LIVE controller that hits an error now moves to FENCING instead of
-RESETTING. ctrl->fencing_work attempts CCR to terminate inflight IOs.
-Regardless of the success or failure of the CCR operation, the
-controller then moves to RESETTING to continue error recovery.
-
-A request that times out while the controller is FENCING is not
-completed. Its timer is rearmed, since inflight requests must not be
-retried before the fence is over. nvme_tcp_stop_ctrl() flushes
-fencing_work, so deleting a controller that is fencing waits for the
-fence to finish.
+TP4129 KATO Corrections and Clarifications defined CQT (Command Quiesce
+Time) which is used along with KATO (Keep Alive Timeout) to set an upper
+time limit for attempting Cross-Controller Recovery. CQT is added as a
+subsystem attribute that defaults to 0 to maintain the current behavior.
+Changing attr_cqt disconnects the existing controllers of the subsystem
+so that hosts reconnect and read the new value.
 
 Signed-off-by: Mohamed Khalfella <mkhalfella@purestorage.com>
 Reviewed-by: Hannes Reinecke <hare@kernel.org>
+Reviewed-by: Sagi Grimberg <sagi@grimberg.me>
+Reviewed-by: Daniel Wagner <dwagner@suse.de>
 ---
- drivers/nvme/host/tcp.c | 44 +++++++++++++++++++++++++++++++++--------
- 1 file changed, 36 insertions(+), 8 deletions(-)
+ drivers/nvme/target/admin-cmd.c |  1 +
+ drivers/nvme/target/configfs.c  | 36 +++++++++++++++++++++++++++++++++
+ drivers/nvme/target/core.c      |  3 +++
+ drivers/nvme/target/nvmet.h     |  2 ++
+ drivers/nvme/target/passthru.c  |  2 +-
+ include/linux/nvme.h            |  5 ++++-
+ 6 files changed, 47 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/nvme/host/tcp.c b/drivers/nvme/host/tcp.c
-index 66adac880817..3ae6bad7b49e 100644
---- a/drivers/nvme/host/tcp.c
-+++ b/drivers/nvme/host/tcp.c
-@@ -199,6 +199,7 @@ struct nvme_tcp_ctrl {
- 	struct sockaddr_storage src_addr;
- 	struct nvme_ctrl	ctrl;
+diff --git a/drivers/nvme/target/admin-cmd.c b/drivers/nvme/target/admin-cmd.c
+index 1917e93d1726..6554b9886987 100644
+--- a/drivers/nvme/target/admin-cmd.c
++++ b/drivers/nvme/target/admin-cmd.c
+@@ -753,6 +753,7 @@ static void nvmet_execute_identify_ctrl(struct nvmet_req *req)
+ 	id->cntlid = cpu_to_le16(ctrl->cntlid);
+ 	id->ver = cpu_to_le32(ctrl->subsys->ver);
+ 	if (!nvmet_is_disc_subsys(ctrl->subsys)) {
++		id->cqt = cpu_to_le16(ctrl->cqt);
+ 		id->ciu = ctrl->ciu;
+ 		id->cirn = cpu_to_le64(ctrl->cirn);
+ 		id->ccrl = NVMF_CCR_LIMIT;
+diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
+index c60d6c8949d2..8a601858b3ab 100644
+--- a/drivers/nvme/target/configfs.c
++++ b/drivers/nvme/target/configfs.c
+@@ -1817,6 +1817,41 @@ static ssize_t nvmet_subsys_attr_pi_enable_store(struct config_item *item,
+ CONFIGFS_ATTR(nvmet_subsys_, attr_pi_enable);
+ #endif
  
-+	struct work_struct	fencing_work;
- 	struct work_struct	err_work;
- 	struct delayed_work	connect_work;
- 	struct nvme_tcp_request async_req;
-@@ -672,11 +673,11 @@ static void nvme_tcp_init_recv_ctx(struct nvme_tcp_queue *queue)
- 
- static void nvme_tcp_error_recovery(struct nvme_ctrl *ctrl)
- {
--	if (!nvme_change_ctrl_state(ctrl, NVME_CTRL_RESETTING))
-+	if (!nvme_change_ctrl_state(ctrl, NVME_CTRL_FENCING))
- 		return;
- 
--	dev_warn(ctrl->device, "starting error recovery\n");
--	queue_work(nvme_reset_wq, &to_tcp_ctrl(ctrl)->err_work);
-+	dev_warn(ctrl->device, "starting controller fencing\n");
-+	queue_work(nvme_wq, &to_tcp_ctrl(ctrl)->fencing_work);
- }
- 
- /*
-@@ -3005,6 +3006,26 @@ static void nvme_tcp_reconnect_ctrl_work(struct work_struct *work)
- 	nvme_tcp_reconnect_or_remove(ctrl, ret);
- }
- 
-+static void nvme_tcp_fencing_work(struct work_struct *work)
++static ssize_t nvmet_subsys_attr_cqt_show(struct config_item *item,
++					  char *page)
 +{
-+	struct nvme_tcp_ctrl *tcp_ctrl = container_of(work,
-+			struct nvme_tcp_ctrl, fencing_work);
-+	struct nvme_ctrl *ctrl = &tcp_ctrl->ctrl;
-+	unsigned long rem;
-+
-+	/* Skip fencing if the controller has been deleted */
-+	if (nvme_ctrl_state(ctrl) != NVME_CTRL_FENCING)
-+		return;
-+
-+	rem = nvme_fence_ctrl(ctrl);
-+	if (rem)
-+		dev_info(ctrl->device, "CCR failed, starting error recovery\n");
-+
-+	nvme_change_ctrl_state(ctrl, NVME_CTRL_FENCED);
-+	if (nvme_change_ctrl_state(ctrl, NVME_CTRL_RESETTING))
-+		queue_work(nvme_reset_wq, &tcp_ctrl->err_work);
++	return snprintf(page, PAGE_SIZE, "%u\n", to_subsys(item)->cqt);
 +}
 +
- static void nvme_tcp_error_recovery_work(struct work_struct *work)
++static ssize_t nvmet_subsys_attr_cqt_store(struct config_item *item,
++					   const char *page, size_t cnt)
++{
++	struct nvmet_subsys *subsys = to_subsys(item);
++	struct nvmet_ctrl *ctrl;
++	u16 cqt;
++
++	if (nvmet_is_disc_subsys(subsys))
++		return -EINVAL;
++
++	if (sscanf(page, "%hu\n", &cqt) != 1)
++		return -EINVAL;
++
++	down_write(&nvmet_config_sem);
++	mutex_lock(&subsys->lock);
++	if (subsys->cqt == cqt)
++		goto out;
++
++	subsys->cqt = cqt;
++	/* Force reconnect */
++	list_for_each_entry(ctrl, &subsys->ctrls, subsys_entry)
++		ctrl->ops->delete_ctrl(ctrl);
++out:
++	mutex_unlock(&subsys->lock);
++	up_write(&nvmet_config_sem);
++	return cnt;
++}
++CONFIGFS_ATTR(nvmet_subsys_, attr_cqt);
++
+ static ssize_t nvmet_subsys_attr_qid_max_show(struct config_item *item,
+ 					      char *page)
  {
- 	struct nvme_tcp_ctrl *tcp_ctrl = container_of(work,
-@@ -3045,6 +3066,7 @@ static void nvme_tcp_teardown_ctrl(struct nvme_ctrl *ctrl, bool shutdown)
- static void nvme_tcp_delete_ctrl(struct nvme_ctrl *ctrl)
- {
- 	nvme_tcp_teardown_ctrl(ctrl, true);
-+	cancel_work_sync(&to_tcp_ctrl(ctrl)->fencing_work);
- }
+@@ -1859,6 +1894,7 @@ static struct configfs_attribute *nvmet_subsys_attrs[] = {
+ 	&nvmet_subsys_attr_attr_vendor_id,
+ 	&nvmet_subsys_attr_attr_subsys_vendor_id,
+ 	&nvmet_subsys_attr_attr_model,
++	&nvmet_subsys_attr_attr_cqt,
+ 	&nvmet_subsys_attr_attr_qid_max,
+ 	&nvmet_subsys_attr_attr_ieee_oui,
+ 	&nvmet_subsys_attr_attr_firmware,
+diff --git a/drivers/nvme/target/core.c b/drivers/nvme/target/core.c
+index b313009182bb..ec65acb4aec8 100644
+--- a/drivers/nvme/target/core.c
++++ b/drivers/nvme/target/core.c
+@@ -1985,6 +1985,7 @@ struct nvmet_ctrl *nvmet_alloc_ctrl(struct nvmet_alloc_ctrl_args *args)
+ 	ctrl->cntlid = ret;
  
- static void nvme_reset_ctrl_work(struct work_struct *work)
-@@ -3080,6 +3102,7 @@ static void nvme_reset_ctrl_work(struct work_struct *work)
+ 	if (!nvmet_is_disc_subsys(ctrl->subsys)) {
++		ctrl->cqt = subsys->cqt;
+ 		ctrl->ciu = get_random_u8() ? : 1;
+ 		ctrl->cirn = get_random_u64() ? : 1;
+ 	}
+@@ -2215,10 +2216,12 @@ struct nvmet_subsys *nvmet_subsys_alloc(const char *subsysnqn,
  
- static void nvme_tcp_stop_ctrl(struct nvme_ctrl *ctrl)
- {
-+	flush_work(&to_tcp_ctrl(ctrl)->fencing_work);
- 	flush_work(&to_tcp_ctrl(ctrl)->err_work);
- 	cancel_delayed_work_sync(&to_tcp_ctrl(ctrl)->connect_work);
- }
-@@ -3182,17 +3205,19 @@ static enum blk_eh_timer_return nvme_tcp_timeout(struct request *rq)
- 	struct nvme_tcp_cmd_pdu *pdu = nvme_tcp_req_cmd_pdu(req);
- 	struct nvme_command *cmd = &pdu->cmd;
- 	int qid = nvme_tcp_queue_id(req->queue);
-+	enum nvme_ctrl_state state;
+ 	switch (type) {
+ 	case NVME_NQN_NVME:
++		subsys->cqt = NVMF_CQT_MS;
+ 		subsys->max_qid = NVMET_NR_QUEUES;
+ 		break;
+ 	case NVME_NQN_DISC:
+ 	case NVME_NQN_CURR:
++		subsys->cqt = 0;
+ 		subsys->max_qid = 0;
+ 		break;
+ 	default:
+diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
+index 108bf65860c8..e25d44c8f07a 100644
+--- a/drivers/nvme/target/nvmet.h
++++ b/drivers/nvme/target/nvmet.h
+@@ -291,6 +291,7 @@ struct nvmet_ctrl {
+ 	uuid_t			hostid;
+ 	u16			cntlid;
+ 	u16			max_qid;
++	u16			cqt;
+ 	u8			ciu;
+ 	u32			kato;
+ 	u64			cirn;
+@@ -382,6 +383,7 @@ struct nvmet_subsys {
+ #ifdef CONFIG_NVME_TARGET_DEBUGFS
+ 	struct dentry		*debugfs_dir;
+ #endif
++	u16			cqt;
+ 	u16			max_qid;
  
- 	dev_warn(ctrl->device,
- 		 "I/O tag %d (%04x) type %d opcode %#x (%s) QID %d timeout\n",
- 		 rq->tag, nvme_cid(rq), pdu->hdr.type, cmd->common.opcode,
- 		 nvme_fabrics_opcode_str(qid, cmd), qid);
+ 	u64			ver;
+diff --git a/drivers/nvme/target/passthru.c b/drivers/nvme/target/passthru.c
+index 9f5d0e728412..cfc5a4fc6ac6 100644
+--- a/drivers/nvme/target/passthru.c
++++ b/drivers/nvme/target/passthru.c
+@@ -106,7 +106,7 @@ static u16 nvmet_passthru_override_id_ctrl(struct nvmet_req *req)
+ 		goto out_free;
  
--	if (nvme_ctrl_state(ctrl) != NVME_CTRL_LIVE) {
-+	state = nvme_ctrl_state(ctrl);
-+	if (state != NVME_CTRL_LIVE && state != NVME_CTRL_FENCING) {
- 		/*
--		 * If we are resetting, connecting or deleting we should
--		 * complete immediately because we may block controller
--		 * teardown or setup sequence
-+		 * If fencing has finished or we are resetting, connecting,
-+		 * or deleting we should complete immediately because we may
-+		 * block controller teardown or setup sequence
- 		 * - ctrl disable/shutdown fabrics requests
- 		 * - connect requests
- 		 * - initialization admin requests
-@@ -3208,7 +3233,9 @@ static enum blk_eh_timer_return nvme_tcp_timeout(struct request *rq)
+ 	id->cntlid = cpu_to_le16(ctrl->cntlid);
+-	id->cirn = id->ciu = id->ccrl = 0;
++	id->cirn = id->ciu = id->ccrl = id->cqt = 0;
+ 	id->ver = cpu_to_le32(ctrl->subsys->ver);
  
  	/*
- 	 * LIVE state should trigger the normal error recovery which will
--	 * handle completing this request.
-+	 * handle completing this request. In FENCING state the request must
-+	 * not be completed before fencing has finished, so just rearm the
-+	 * timer and let the error recovery pick it up.
- 	 */
- 	nvme_tcp_error_recovery(ctrl);
- 	return BLK_EH_RESET_TIMER;
-@@ -3459,6 +3486,7 @@ static struct nvme_tcp_ctrl *nvme_tcp_alloc_ctrl(struct device *dev,
+diff --git a/include/linux/nvme.h b/include/linux/nvme.h
+index d1736668c5f4..87e8a4205ac5 100644
+--- a/include/linux/nvme.h
++++ b/include/linux/nvme.h
+@@ -21,6 +21,7 @@
+ #define NVMF_TRADDR_SIZE	256
+ #define NVMF_TSAS_SIZE		256
  
- 	INIT_DELAYED_WORK(&ctrl->connect_work,
- 			nvme_tcp_reconnect_ctrl_work);
-+	INIT_WORK(&ctrl->fencing_work, nvme_tcp_fencing_work);
- 	INIT_WORK(&ctrl->err_work, nvme_tcp_error_recovery_work);
- 	INIT_WORK(&ctrl->ctrl.reset_work, nvme_reset_ctrl_work);
++#define NVMF_CQT_MS		0
+ #define NVMF_CCR_LIMIT		4
+ #define NVMF_CCR_PER_PAGE	511
  
+@@ -368,7 +369,9 @@ struct nvme_id_ctrl {
+ 	__u8			anacap;
+ 	__le32			anagrpmax;
+ 	__le32			nanagrpid;
+-	__u8			rsvd352[160];
++	__u8			rsvd352[34];
++	__le16			cqt;
++	__u8			rsvd388[124];
+ 	__u8			sqes;
+ 	__u8			cqes;
+ 	__le16			maxcmd;
 -- 
 2.56.1
 
