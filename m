@@ -1,41 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798074851;
-	b=xD+d8bu7JnCqAN2wVYoulEy7I48djUbyDHR/qZNnr6s1Vn5+zaMY/vYYheKMYqplCM6p
-	 /gW5hd9oluYEHRnoD3EpKZjIegMcuqpmTQmaCvV8JTS3wXiEhc+HpTpEqheWAfSemVXDX
-	 1QP4VwLbkoMoNR3NoI3EVCMwkiaSAqDBBFMeuCN32slPoAXHSWHCH+xwiT/Y7NaElny/0
-	 SBXsMmdMqyuv7lEoR4vl9A0KdCr4cb5VVioNP0tDY9ulhZ+X0EHdgS6uVz7dgjWrg5tEJ
-	 pyarwGKatd1zKavfy6MBvF9XCRp0WVJQq+X8rhSvU1w5j1p7/cFxG2E3qyb0qyT0WGg==
+	t=1798074894;
+	b=aeoLt/ePn5/Kjlb0JUu3VJijHXmD6pEhI2nK3L3dE/YnoTCZsNj/laaEifcSRPbLGGJo
+	 ujffKgroNsGDbdGvxKLnp+sm6qByasG6JlQQQWLgpGIkNgRyGxYIy1E66Zs2p4YbDiHzn
+	 lhZFRse9y42BfI7m6OHnER6jpS3sJrKvY9znP7P8xXPQHmL4Ol9J2AA4Zew0mUbWv2URs
+	 kk9SqcUEHP9ZJZ7q4FmUITVFQl7Gu9D+fDpGM4KpZ/HSsJ7tCO7T6auizT42uuy1fB2LZ
+	 Wc6OnZ/jFgTtfQAj73xl0+51OyuNmF0pwd0GRCNUGQJvH2mFxGs+qmmeGdtdDh80x8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798074851;
-	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-Coremail-Antispam;
-	bh=LSy/YMgI0c5XRHl0h6bIH2C495N3p65dh3pZf+ZNt7M=;
-	b=aCm1bJthA0FrIIwZMSZ1v3/UH8pkau8Rf/6ASdT4Tv6yTr81cS+cf4ptWgGwTwzYizy0
-	 fNwY2tfTAhdf65BhIDi6tKMDxwKn644mXz/ivp8yy7+NSkLFOZzoscgdVUrJTOZ9/EIUC
-	 YX3/rkWPjG2DdaXyoy/HlGt42pZzQDxQuX3+sTHpBByg+q5CCzMnZsnpgbybIQh7wcTkJ
-	 iiJWenwaAezB7r67h4Kf8f8n2Kj0ZHp9lu18ECgnsv2yRTEwLY8K1UvB/P4EwYiKJcnhD
-	 58Kc8I8nB8NG+PAg+YP/bSajP5Vt612KBZJ6kGUMZ98U/T2rIp5KOc9y6fxg8m6b4mA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798074894;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=RBU2NeS2a624WyaodfZqfVbJn+YM2yFtUHG9Mg6ulkc=;
+	b=09hWTZgEN5JoGuWAOz/O1x7H6B9nzFfOVzz6z280F2a1yXKV+9Mera+dOsIapOvNibnJ
+	 ZzTsm6eU0UfA2IvBtqxI2vO/qE19WaoB10Ewpmzu4UQZnM0MNohP9IPNT8sgavaEbuik3
+	 jHKx1rfEr1I8XfH70v05H6XDB6lNTN57YUvd1ZrkkE2sQJN2aD2vKuMJHjlE2EdQbR0bi
+	 QSQ53sbgIl+aWllub8qumvbnedCPP481+ZI5Tl95RaukJwEO3y87ctHOyK1AEWnC+sn5z
+	 ldbpR5/HPEARJ49nUDA+m3uVCyBbBdmvrr+OmXVPmJQy6X50Re6UjxKWblZPpHU4fGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E2017606A31F;
-	Thu, 24 Dec 2026 01:14:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2017606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [10.40.46.54])
-	by gateway (Coremail) with SMTP id _____8CxPNDacSxrMLYrAA--.12493S3;
-	Thu, 24 Dec 2026 09:14:02 +0800 (CST)
-Received: from [127.0.0.1] (unknown [127.0.0.1])
-	by front1 (Coremail) with SMTP id qMiowJCxf8_XcSxrwvJAAA--.64860S2;
-	Thu, 24 Dec 2026 09:14:00 +0800 (CST)
-Message-ID: <ceacfb3d-c456-430a-a9c0-c952cea1717a@loongson.cn>
-Date: Thu, 24 Dec 2026 09:15:41 +0800
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Usd/Foao";
+	arc=none smtp.remote-ip=209.85.161.49
+Received: from mail-oo1-f49.google.com (mail-oo1-f49.google.com [209.85.161.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D48C9606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 01:14:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D48C9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Usd/Foao
+Received: by mail-oo1-f49.google.com with SMTP id 006d021491bc7-71dfc4c7511so2261254eaf.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:14:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798074893; x=1798679693; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RBU2NeS2a624WyaodfZqfVbJn+YM2yFtUHG9Mg6ulkc=;
+        b=Usd/FoaokudSmbkBArFNoA/buL7TpwJ9ECSvyAxVne9Dtej7qMXvyPBls+1+inwUSa
+         YFmIqEsq4Ujz/peo4EoSL+8lIIuS2bi6O8QwollRxv6GXaXb5QQPLjAswyBopPL9O0WZ
+         r2miWVp4eKgokS0hHX31H03DsJmgJgtzAhzG6kXw8rhzmDY3n0nHzSkLep+phNaRGQet
+         ERIB5avueHxZ37G5Iha3FB3kFWsVg+HPcSAOG7d7dZYyC0Bi4VueH1oCUKJR768ViLCO
+         UW3JR1Mw20NXclbmeJDMes1Q3WbK1hsSeZu2kq9Sx8UgJuVIsZxDzIl/2/Zuy+oZstBv
+         L2xg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798074893; x=1798679693;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RBU2NeS2a624WyaodfZqfVbJn+YM2yFtUHG9Mg6ulkc=;
+        b=NGLdBrwXDsdeQ7YN9n8aD8rp2a6IjK0SSmdYZHw7a/Aq8V3VViURfZvucA2AsopcYL
+         5hCKdBxZNVMxq3ebM88v73HszNfrDqu5TAoQaVjQKxJItLSOrtCki+7hF/5lFW1v5jQF
+         9VL3Sae8mYJuDIa7afURLMrmnlvqD8/ExZfpMA0Fo7xRSN5R9wvNt7bRDUiWh9DparAV
+         B9IQxdSThop3JR9O6aR2BUlkJO6XXDlFq7GM4CVpXXqF3ZmoT2H+hZ8O8A+iWpWFavia
+         aLSMTOyCno7+PQXYqYBEK9VGZ0iQUlMcoMkbcE15vWgPyEGdpinZFsWJKNuDafGSbqiz
+         guhQ==
+X-Forwarded-Encrypted: i=1; AL+hErHe6uhggVxJ3z9TpPwauZ9X6jh23cJsjM2Z8UXLKYWCJgU5HPqa3WA7iFWJBzYBw77/uAo9PljJQAqs+FY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHRCDgGmeakNjU75R1I1UQ0EsJxSw5jntX2G6N8m9A3E/QbjT9E
+	Rn7GpEwxaWQTAmmosmreCKEeDR08NSJDOUyRPt8bSCAFRU6I//faQcQS
+X-Gm-Gg: AZFdTZf141vIWXEaod07qQuKo4usjJ+Sv2vwY6LF0hKAOxEbJO8/ZXbOm3OqL9Vmmrp
+	jninuuOcsqgzeF75iDXWNh7fgNbDwfpDNR5CQqbGx7+qsWAX1/mbczSOUei8tZmQRU7fjaUijOf
+	Eh+oDtvce+VPs3y5ZeevnG1l2E6bbPpBysrYXynLJyOTmEhej3F+SRzSyxjuADl6bH/wuUPIknx
+	peHTYoUT44/YrybqQ9RWXZ3+aa+8oo5muzPn2rXWxmhMhdThZSqrCWi2g3fgzqooOFZNCbYhb/E
+	8pE3BJniGbZUBdwlfQ7ACImqGegHY70FKTSWhNq0/JEfAKkkeQ2oDsdR0wHIhKkdCSWwevWBmNF
+	NIkqSy1j2fc/dQPxtOwt0SgJ7Cna7HwPNRuTINSUADYlE3MONuHrSwBkl9j2KybDCJe0IntT4iM
+	pU/QmRzi4RcbPCj8TAN2tGVUkGbEYy+X2TlxjhXn0CX048U2EGoyaLaeANcF5yxhBxgofKL6/5t
+	BkNv0BSHAKil87vStmMfQh6U4qaubEo6LhEstA5mL0PKm3+F8DHk67Gz7WiNFZTF/VTnPxtV7I9
+	qNoR3WruzOuYiN6MRPLBlJ6XShmCc+wcCKrIHbuYs7MAGGh48hb2Tj1/IfC5tFYfrRvzBGXSwow
+	VqpfG1iMWxQ==
+X-Received: by 2002:a05:6820:4d02:b0:71b:8112:ff69 with SMTP id 006d021491bc7-73ac63990ccmr3607525eaf.37.1798074892655;
+        Wed, 23 Dec 2026 17:14:52 -0800 (PST)
+Received: from rain.luddy.indiana.edu (rain.luddy.indiana.edu. [129.79.247.43])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e6735cd73sm11893947eaf.5.2026.12.23.17.14.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 17:14:52 -0800 (PST)
+From: Gengda She <sgd1818520@gmail.com>
+To: Marc Kleine-Budde <mkl@pengutronix.de>,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Marek Vasut <marex@denx.de>
+Cc: Luyao Bai <bailuyao1997@gmail.com>,
+	linux-can@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH can] can: ifi_canfd: report the transition back to Error Active
+Date: Wed, 23 Dec 2026 20:14:27 -0500
+Message-Id: <20261224011427.3594365-1-sgd1818520@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -45,72 +98,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] LoongArch: KVM: Remove lock parameter from
- kvm_flush_range()
-To: Tao Cui <cui.tao@linux.dev>, Huacai Chen <chenhuacai@kernel.org>
-Cc: WANG Xuerui <kernel@xen0n.name>, kvm@vger.kernel.org,
- loongarch@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261222114329.2019762-1-maobibo@loongson.cn>
- <78ed457a-ae2c-4e07-b409-3294d5b8e748@linux.dev>
-Content-Language: en-US
-From: Bibo Mao <maobibo@loongson.cn>
-In-Reply-To: <78ed457a-ae2c-4e07-b409-3294d5b8e748@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJCxf8_XcSxrwvJAAA--.64860S2
-X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
-X-Coremail-Antispam: 1Uk129KBj93XoW7KF48Zw43XryDJry3XFy7Jwc_yoW8GF4kpF
-	Z8XFn8Ar4kC3s29w1jkw4xJFyxWw4DWF18A3WrGa97ArW5XF1kWFW7Gr4SkrnFqrn3Wa12
-	va43tr95urWFvFXCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUyCb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
-	Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I
-	8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17McIj6I8E87Iv67AK
-	xVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41l42xK82IYc2Ij64vIr4
-	1l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK
-	67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI
-	8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAv
-	wI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14
-	v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07j1WlkUUUUU=
 
+When the controller is back in Error Active,
+ifi_canfd_handle_state_errors() calls ifi_canfd_handle_state_change()
+with CAN_STATE_ERROR_ACTIVE. The switch that fills the error frame has
+no case for this state, so the frame goes up with CAN_ERR_FLAG and no
+error class. No error filter of a CAN socket matches such a frame.
+CAN_RAW sockets receive no error frame for the recovery. The new
+state remains visible through netlink.
+ifi_canfd_handle_state_change() also counts every return to Error
+Active in can_stats.error_warning.
 
+Fill the frame as for the other states, with CAN_ERR_CRTL | CAN_ERR_CNT,
+CAN_ERR_CRTL_ACTIVE and the error counters, and do not count the return
+to Error Active as an error warning. m_can handles this state in the
+same way since commit 3d9db29b45f9 ("can: m_can:
+m_can_handle_state_errors(): fix CAN state transition to Error Active").
 
-在 2026/12/23 17:32, Tao Cui 写道:
-> Hello, Bibo,
-> 
-> 在 2026/12/22 19:43, Bibo Mao 写道:
->> kvm_flush_range() currently takes a parameter indicating whether it
->> should acquire mmu_lock. This was needed because some callers already
->> hold mmu_lock. However, with the kvm_arch_flush_shadow_all() API,
->> the shadow-flush path is invoked when the VM is destroyed, so any
->> savings from skipping mmu_lock are negligible.
->>
->> Drop the lock parameter and always take mmu_lock inside
->> kvm_flush_range() for simplicity.
-> 
-> As documented in struct mmu_notifier_ops, ->release() can run
-> concurrently with other MMU notifier callbacks.
-> 
-> kvm_unmap_gfn_range() walks the GPA page tables under mmu_lock,
-> while kvm_arch_flush_shadow_all() currently walks and frees
-> the same page tables without holding mmu_lock.
-> 
-> If I understand correctly, this change also fixes a potential
-> race, which would be worth mentioning in the commit message.
-There is similar review comments from Sashiko, and it is replied at 
-https://lore.kernel.org/kvm/78ed457a-ae2c-4e07-b409-3294d5b8e748@linux.dev/T/#m392e9dda6b0b16758ee7f5bc37fa021dd906188c.
+A static analysis script flagged this issue. An AI assistant helped
+review the finding and draft the fix, test module and commit message.
 
-By my understanding, the race condition comes from VM fd release and MM 
-release from different tasks, such as duplicated fd by forked process or 
-mm release by work queue.
+In QEMU, a test module simulated the controller with RAM-backed
+registers and a simulated interrupt. On returning from Error Warning
+to Error Active, a CAN_RAW socket received no recovery frame before
+the fix and a frame with CAN_ERR_CRTL_ACTIVE after it. The warning
+count for the two transitions dropped from two to one. No physical
+IFI CANFD hardware was tested.
 
-Regards
-Bibo Mao
-> 
-> Thanks,
-> Tao
+Fixes: 880dd464b430 ("can: ifi: Repair the error handling")
+Signed-off-by: Gengda She <sgd1818520@gmail.com>
+---
+ drivers/net/can/ifi_canfd/ifi_canfd.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+The test assumed that the controller reports one state at a time.
+It did not cover Error Passive or Bus Off.
+
+diff --git a/drivers/net/can/ifi_canfd/ifi_canfd.c b/drivers/net/can/ifi_canfd/ifi_canfd.c
+index 9eecfe5a87bd..5eee06c78286 100644
+--- a/drivers/net/can/ifi_canfd/ifi_canfd.c
++++ b/drivers/net/can/ifi_canfd/ifi_canfd.c
+@@ -480,7 +480,6 @@ static int ifi_canfd_handle_state_change(struct net_device *ndev,
+ 	switch (new_state) {
+ 	case CAN_STATE_ERROR_ACTIVE:
+ 		/* error active state */
+-		priv->can.can_stats.error_warning++;
+ 		priv->can.state = CAN_STATE_ERROR_ACTIVE;
+ 		break;
+ 	case CAN_STATE_ERROR_WARNING:
+@@ -512,6 +511,13 @@ static int ifi_canfd_handle_state_change(struct net_device *ndev,
+ 	ifi_canfd_get_berr_counter(ndev, &bec);
+ 
+ 	switch (new_state) {
++	case CAN_STATE_ERROR_ACTIVE:
++		/* error active state */
++		cf->can_id |= CAN_ERR_CRTL | CAN_ERR_CNT;
++		cf->data[1] = CAN_ERR_CRTL_ACTIVE;
++		cf->data[6] = bec.txerr;
++		cf->data[7] = bec.rxerr;
++		break;
+ 	case CAN_STATE_ERROR_WARNING:
+ 		/* error warning state */
+ 		cf->can_id |= CAN_ERR_CRTL | CAN_ERR_CNT;
+
+base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
+-- 
+2.43.0
 
