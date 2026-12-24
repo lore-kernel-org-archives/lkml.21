@@ -1,71 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.195.37.255
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798105311;
-	b=wzIdIgpR/SL5tx9JLXs6vJEor90p5Y90lTWSubD1Eg6MBKZdvDFjF13buTph4L7WPC50
-	 rUYxjqlMyUgf+JhRuhN0z21HUdg12lTOxlROAp27NfjK54v5+YIJnHdwMBJU1U18qTtTJ
-	 MAK8UNJultMp12gElLlU6lz/98S1U771thCz7VM+hoe9qw9c19es6TXfsqqoQ5lo8TvEj
-	 VNyzJ6KFZoZ0cfXhcBH63eqVNEA42aoFY+bMZC6gEUzbcYXPOiWIsxcWsabtWrBT7qTn+
-	 8xNtdpLII8cMyHJn81Y5IhPX/K7Wb0QvkD2BIthtRsWQezkNVvFL/tYs+080NzDAPJQ==
+	t=1798105403;
+	b=EGxxQqQo5SUEIjcunYNaAvhX/Er6yInCCmbtTosYPKcumpg/q0oGMC0+fqnEXH6JCKRR
+	 TsgqtijDAnIkvxtxCQvxwm6yWoXtmhlo+xjNgvFbF9Q8jExnaS9BJrBSYzcy7r/fOCUxk
+	 9NC9W/pWYzw4jf0O3PfQKsDtLQWn2oif7PZkFJUgp29BMMryiLHb3SrWFHDvlut/SpA5j
+	 sWFEKz7tHiFmY/2O/y2hKG8h4nPkE9hffPP5OEzOWy5ZDLghx+4w31amZPlT7GmqihHLy
+	 9mzWM3Bp41EWs/OtgzbeyM9Kb9hoRy/Ikm5HYTrhtf0wXR3vjI/B38JeyAcOnnXymZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798105311;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=B/2Re8i2YoUQgvAfJe43jnweKf8eFQSZ8w8QpEdAQf0=;
-	b=Jdye/j43Ue99hXGWsGuqfU7Rcmyv4n4Cm5dpIr3gkgKoBnP9cDCgdJ0ima0VCzmw+rVf
-	 B/A9BmjE0Sgs/fh04nlJC71oW9n97Xkdn+QaM9GS9olTROmTNMs4RVr1X/flyJ6qaLAs+
-	 2QTvhIxepUo+ctpWdO98+izmBVO0v/7yW0cBJ4V/b4Xo64I0AXeFprmtHT2njJbgjjjz+
-	 uMzHJW+ROW+eUC+UyX7y4goUH4g9JJTAUUyYEhxlzytEQR1aAloF+Kupn9ktpVcshewPf
-	 CPKU9H/Kk1qBJndxqMpTeuSSgulBncqXvht4zpZtOn0YA8mKvdkkWCgSX3GO+XQa0Tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798105403;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/70RQZMe7MbLFmDYwKb0NTGR37oHSSdJX8xGnSxcVws=;
+	b=VT0RLFUhYt5WUI4m149AkTluRUGAJSdAnw1af10jg6xizgLR5NC4uXdKQeqB/pUEc6s5
+	 xTdaR9NGA0Pl3WVWVFxVFUYQd59iWnr0oBBDvH1e54JUQEMKlxxhP7K+4jz3Bp9vPuohW
+	 1ZNgP4PuQhgoFKOUtvjYiYzJAK/mX0IhCtILr/33DQtNJ/DV3EcPtWxStjeoQYsVwULQr
+	 GRXu/8ZwqUWMoKO7cWI1wJDc22Hde0tVFsbmtzFtcZF3P2T5cwGpzKmv7btdt0s/Wly73
+	 XzhBsyqN42QXd6MHmjcdwONE1qn6otLIuP0Xh5NMrVX7SIdndmooKWBGZ2d8vSozhTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dreschner.net;
-	spf=pass smtp.mailfrom=dreschner.net;
-	dkim=pass header.d=dreschner.net header.i=@dreschner.net header.a=rsa-sha256 header.s=202602 header.b=ltH3EQCw;
-	arc=none smtp.remote-ip=159.195.37.255
-Received: from server-g12.dreschner.net (server-g12.dreschner.net [159.195.37.255])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s0HpquiB;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1CA3606A31A;
-	Thu, 24 Dec 2026 09:41:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1CA3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=dreschner.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dreschner.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3475606A322
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 09:43:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3475606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=dreschner.net header.i=@dreschner.net header.a=rsa-sha256 header.s=202602 header.b=ltH3EQCw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=dreschner.net;
-	s=202602; t=1798105308;
-	bh=x+g+QtYBEWvQrqKKFB9nEjtH65lS0v5Ps/Z50KhzLXs=;
-	h=From:To:Cc:Subject:Date:From;
-	b=ltH3EQCwPOsG3P2U1wEFuyPxrjgUg2DiPGsrTQztUKqvJsp4G81hdn5MQGFQwj5UU
-	 y6BepX9mtlhz3K+iasuytIXIX9mtN+8SvZz3ByjbV9nNFbD2RfdpK90hHv1SrdCyi2
-	 +8fUV7bfufZC8s+Q7tFFaOdiAuCi2VmyTVIM/qe27kKNA7b0Kcv2eZTfPvk9tF1E9o
-	 JXV5/VMqghhY2wkC4wvikrrdYqrpWBmRYq2SQIuYSiaYFdT5P/VMIo9rHLDmimHFId
-	 OrmJid9sJu7zzvIvYWdByHvfYa9L0Dhy/zvR5CJbGz/EYvh8Mll9whjpFA/9m2tjFe
-	 mQGxPYjhuu0XqGkLRVc4h1Y55pmvyrke31YjzqUxeLIXYFlBWrH3nZWfsGBocTAMlr
-	 n+HKFFFukImXrLGqAZAXASs5q0S84gCmp78mGetxj184gQfYwjSpHBcH0Y7TxybxzI
-	 H2ShbYdcYfxsX08R8OF4Q1tq1kjX7FaXfyM44Gfnc3ag4cBQx5UMLBHnKn2dGVGdld
-	 j0OHFFKZQ2r0hjhgvOqUgt30dKhyvNedNcRS6OigF5FzjOlZOAmRhL6N8uRHlCvHxP
-	 n2gX1SvN8P6CQVBcW4qCnBiz6kKusJKnGZc5gLwskxkWNQnMRXPvYYCZEgF4abbIlY
-	 U0LJUR4nQOy0ilGIn+b7/0aQ=
-Received: from tuxedo.lan.heidelberg.dreschner.net (p5dc2d0f4.dip0.t-ipconnect.de [93.194.208.244])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by server-g12.dreschner.net (Postfix) with ESMTPSA id 7501B5F7C9;
-	Thu, 24 Dec 2026 10:41:48 +0100 (CET)
-From: David Dreschner <kernel-2026@dreschner.net>
-To: axboe@kernel.dk
-Cc: jack@suse.cz,
-	dlemoal@kernel.org,
-	cassel@kernel.org,
-	linux-block@vger.kernel.org,
-	linux-ide@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s0HpquiB
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f59f770a06so15826185ad.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 01:43:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798105402; x=1798710202; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/70RQZMe7MbLFmDYwKb0NTGR37oHSSdJX8xGnSxcVws=;
+        b=s0HpquiBD/2d8R3BD+mHMiV57RCF6hqeP9EnBGgvG5gpj5qnSaRSmrgOrJrkNqNYVc
+         DzfkwboAr/qFQogkzpdzCItNqnk2DkrwqI3q2Ys7OwPj8DMJbHGzdJKUYsYkTrEFKFME
+         hf/FGOBJ0tAmgYjSnv99SaqqLrBQX4vRkaCog/G9J5c18vJG4Pf8WFQm8V952r+6I49L
+         SHa2TM65kRVHuNwrJyKdv+TrgG5XK95MWqkrA3HI73qH8nXvGbtMLfG/0zfTGVbqec6e
+         qM36lBKkkRbCQIb3PiRX35tf2jFhGUKLUF5EiI5XnazJTfHV+sgqfBfa6R2JmPZrGIzB
+         bYgQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798105402; x=1798710202;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/70RQZMe7MbLFmDYwKb0NTGR37oHSSdJX8xGnSxcVws=;
+        b=cTRPP0vpmSsUmsTpJRaypTeHH36eDCW9dBgEOnK/OTYogTF6fHHcSwByXQqytK1ys9
+         YR5SWQuHoNIHdaqv2i8dF/84NNb38X5hjpJFNUMsaZYUUceAobH56cJFqDNWzdLsr1Mv
+         uJBQE/V4KAC9yztMrTDlc8YjgKwrS/efJ+i/orUJhCNbd/l8ahkr9V1WOSPOwKRFRuTx
+         zNGnxPDQ7OppPhC1cCvTPBxXGM363Hix8/R3UcV3oU29TM/W/xSnzJcEE9a3oqvKX4Bk
+         LpdpVlnI7RbGiFELwaJjfFf3IosETChoD67q2oDfNBfCzjxqTQFasNcYRgkdDUQqpEry
+         1gNA==
+X-Forwarded-Encrypted: i=1; AL+hErFccowgfyrjwenXNthBSTaSgkRoxEOp+3rkHXPrnhw1BpSbLopfbwlvRZ0w9VOBB68LraXRvGwxmAPMWe8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH5jsroiQ/2OkKeer15FRb7ROMijbCDvbHd2n4LQ6zdFXK+DYLG
+	ZtNOinxTRYWAc/e/QxMmtXqHL6cE910/jW2zmFuLxUajOybzubl7za1q
+X-Gm-Gg: AZFdTZd0nof2HMLxPJDJbyd/ZNDboyJAUxnesgBmlZwKqgHta2wO5hCUw5gdZXB+qFz
+	7sZS9qWyRISPncE4MYqunNfU7+lJUFifotajbSq10TWVtzW7AqLeiHoe6d9k85c6o84/zEqEXO6
+	30YrrYnTBpcq+9cx91DeGy39OZDPYtZDf4U4eKMXLcyqzxXVo+rM38/XruD2x7G9b41YM/9yUWr
+	Bb7ttJsqzDKoF0wcVtXoVFwicBaGGd4r5w3jF9rbwKksec7jlHR5u/xAZ+/AU6/mlPxcQoY+7Nr
+	jNBCTW4cKe1UC8RlkBVocbjeawbzLr8s2d6ECly/3XDhM9oT0Y3YYoAwB7MrUV6fncSmGHzykDG
+	FfvQi8bBvMcnFUUXK19z1CRQ5lBitmZmIE+CccirYd8DwNRHn4fDc1way/2yEWTYNCt4/panC0W
+	+8NzqIJP+TUe9cnFU5vwVEnZfnMp96N6QH3PafL34+mxCmHMF3QLi+k+ZY46Pkx16pIK/68XFPX
+	XXd+rP96V/+paRbMpiB+yPMCbLvXaZhnVdIFTgxk8Xf2VH4B2QHdDb3jC1yVnkPlXWQOIg+wF3h
+	F8VZZyScLqDMbwyts2Y7Tz0QPqngnhZYQ0VA/zGjKYb274mbUR5pi8UgN24/Qn/ZG4MKPUJoT8l
+	U8qVRa9XLI4RSylCw2JXqmBWy+jFfmg==
+X-Received: by 2002:a17:902:e5cd:b0:2f7:13f7:52b5 with SMTP id d9443c01a7336-2f771d443e7mr70402005ad.5.1798105401966;
+        Thu, 24 Dec 2026 01:43:21 -0800 (PST)
+Received: from a-virtual-machine.localdomain ([218.194.32.161])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f75509fb9bsm78859135ad.34.2026.12.24.01.43.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 01:43:21 -0800 (PST)
+From: "Yuhang.chen" <yhchen312@gmail.com>
+To: anup@brainfault.org
+Cc: atish.patra@linux.dev,
+	palmer@dabbelt.com,
+	pjw@kernel.org,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	pbonzini@redhat.com,
+	shuah@kernel.org,
+	kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org,
+	linux-riscv@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	David Dreschner <kernel-2026@dreschner.net>
-Subject: [PATCH] blk-mq: release driver tags of requests that were not dispatched
-Date: Thu, 24 Dec 2026 10:41:35 +0100
-Message-ID: <20261224094135.3646592-1-kernel-2026@dreschner.net>
-X-Mailer: git-send-email 2.56.1
+	linux-kselftest@vger.kernel.org,
+	zhouquan@iscas.ac.cn,
+	"Yuhang.chen" <yhchen312@gmail.com>
+Subject: [PATCH v3 0/2] RISC-V: KVM: Add PMU event filter support
+Date: Thu, 24 Dec 2026 17:43:09 +0800
+Message-Id: <20261224094311.1032167-1-yhchen312@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,92 +109,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since commit 613471549f36 ("block: Do not pull requests from the scheduler
-when we cannot dispatch them"), __blk_mq_do_dispatch_sched() allocates the
-driver tags for a whole batch. If the driver refuses the first request,
-blk_mq_dispatch_rq_list() releases only its tag. The others go to
-hctx->dispatch with their tags.
+This series adds VM-scoped SBI PMU event filtering to RISC-V KVM.  The
+filter lets a userspace VMM restrict the SBI PMU events a guest may
+configure.
 
-If another queue that shares the tags becomes active now, hctx_may_queue()
-allows fewer tags. If the other requests already hold that many, the
-refused request gets none, and they wait behind it. The queue stalls until
-another queue is marked as idle.
+The v3 UAPI stores event_idx and event_data together in each filter entry,
+following Anup Patel's review that the v2 event-index-only representation
+could not distinguish SBI RAW and RAWv2 events.  RAW and RAWv2 entries
+require an event code of zero and compare their valid event_data bits.
+Hardware, cache, firmware, and reserved event encodings are validated on
+both the ioctl and Guest SBI request paths.
 
-Release the tags of all requests that were not dispatched, like their
-budgets. blk_mq_prep_dispatch_rq() allocates new ones.
+Firmware event handling follows the SBI PMU event table.  Codes 0-21 are
+standard events, 22-255 are reserved, and 256-65534 are
+implementation-specific.  Code 65535 is the platform event.  Non-platform
+firmware event_data must be zero.  Legal implementation-specific and
+platform encodings may be stored in the filter.  The current KVM
+firmware-counter implementation returns SBI_ERR_NOT_SUPPORTED for Guest
+requests it cannot execute, before filter matching.
 
-This happens behind SATA port multipliers with command-based switching,
-because libata refuses commands while another device is active. In a VM
-with a simulated one and three devices, a test that forces this order
-stalled 32 writes for 6 s in 8 of 9 attempts, and in 0 of 9 with this
-patch.
+Changes since v2:
+- Store event_idx and event_data together in each filter entry.
+- Validate complete SBI event encodings, including RAW/RAWv2 and firmware
+  ranges, on both host and Guest paths.
+- Add SRCU-protected VM filter replacement and preserve ALLOW/DENY
+  semantics.
+- Extend the selftest for Instructions, RAW/RAWv2 identity, firmware
+  ranges, invalid inputs, and failed filter replacement state preservation.
 
-If libata reserves the port for the stalled device, the other one has to
-wait as well. When forced, two devices stalled for 6 s to more than 60 s in
-3 of 10 attempts, and in 0 of 20 with this patch. On 6.12.122, they stalled
-for more than 200 s.
+Testing:
+- W=1 CONFIG_KVM=y Image build passed.
+- W=1 CONFIG_KVM=m Image/modules, modpost, Module.symvers, and kvm.ko
+  passed.
+- RISC-V KVM selftest built with the cross compiler and ran statically in
+  QEMU 10.1.5 TCG with both built-in and module KVM.
+- Instructions, RAW, RAWv2, and Standard Firmware Event ALLOW/DENY tests
+  passed.  Firmware boundary and invalid Guest request tests passed.
+- RV32 and RV64 UAPI layout static assertions passed.
 
-Claude Code (claude-opus-5-6) found the cause, wrote the patch and this
-changelog, and tested it in a VM.
+Tool-use disclosure:
 
-Fixes: 613471549f36 ("block: Do not pull requests from the scheduler when we cannot dispatch them")
-Signed-off-by: David Dreschner <kernel-2026@dreschner.net>
----
+The original v2 implementation included assistance from
+YuanSheng:deepseek-v4-pro.
 
-Notes:
-    The stall happened on 7.4-rc2 and on Debian's 6.12.122, with mq-deadline,
-    bfq and kyber, but not without an I/O scheduler.
-    
-    Tested only in a VM, with KASAN and lockdep. The speed did not change.
-    Under load with three devices, I saw the stall only with a libata patch
-    that I was testing.
+For this v3 revision, Codex was used to assist with kernel implementation
+changes and KVM selftest development.  ChatGPT was used for design
+discussions, technical review, and test planning.
 
- block/blk-mq.c | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+The submitter is responsible for reviewing the resulting changes, ensuring
+their correctness, and taking full responsibility for the submitted patch
+series.
 
-diff --git a/block/blk-mq.c b/block/blk-mq.c
-index 5ae22d556..e5b488267 100644
---- a/block/blk-mq.c
-+++ b/block/blk-mq.c
-@@ -2072,9 +2072,9 @@ static enum prep_dispatch blk_mq_prep_dispatch_rq(struct request *rq,
- 	return PREP_DISPATCH_OK;
- }
- 
--/* release all allocated budgets before calling to blk_mq_dispatch_rq_list */
--static void blk_mq_release_budgets(struct request_queue *q,
--		struct list_head *list)
-+/* release the budgets and driver tags of requests that were not dispatched */
-+static void blk_mq_release_budgets_and_tags(struct request_queue *q,
-+					    struct list_head *list)
- {
- 	struct request *rq;
- 
-@@ -2083,6 +2083,7 @@ static void blk_mq_release_budgets(struct request_queue *q,
- 
- 		if (budget_token >= 0)
- 			blk_mq_put_dispatch_budget(q, budget_token);
-+		blk_mq_put_driver_tag(rq);
- 	}
- }
- 
-@@ -2172,11 +2173,12 @@ bool blk_mq_dispatch_rq_list(struct blk_mq_hw_ctx *hctx, struct list_head *list,
- 			blk_mq_is_shared_tags(hctx->flags));
- 
- 		/*
--		 * If the caller allocated budgets, free the budgets of the
--		 * requests that have not yet been passed to the block driver.
-+		 * If the caller allocated budgets and driver tags, free those
-+		 * of the requests that have not yet been passed to the block
-+		 * driver. The refused request may need one of these tags.
- 		 */
- 		if (!get_budget)
--			blk_mq_release_budgets(q, list);
-+			blk_mq_release_budgets_and_tags(q, list);
- 
- 		spin_lock(&hctx->lock);
- 		list_splice_tail_init(list, &hctx->dispatch);
+Based on 4f069ab1ec243e6b60dc438772905855c60774e8.
 
-base-commit: 83264369f1ff6e6ae52d2fe3e9dda6d34a003b5d
--- 
-2.56.1
-
+Co-developed-by: Quan Zhou <zhouquan@iscas.ac.cn>
+Signed-off-by: Quan Zhou <zhouquan@iscas.ac.cn>
+Signed-off-by: Yuhang.chen <yhchen312@gmail.com>
