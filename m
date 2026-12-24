@@ -1,56 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798109869;
-	b=gPCV4qaGIYFF/+y/e4bTHrtiRMp9M1bLcadt4Ua/fj0+jK627kEdbq+er5lt2JD2awK9
-	 1MijcqjwsZ2X7gO1rsusbC0Z0gxdIDdQPbUHbaORhautXdijshAyTAQjdCEuWS+mbZWmY
-	 KEy3CBpYIHQM6su6RU1pzLnWqCNh6lWX4P+trsy/T9encxE6uTv+EdZA8WRUQXEdWlciO
-	 XITVjlVCcyWNvJZxvD2kvyIdnZMONX/f3SeNhCjVBB3I+yCMX2cm9h56yGR7qeUG7We+j
-	 uX0q8jEZzW2ZlJbp8uRJeQ2D5WZFSHNNOy04E34G7ZXuzvuSAq+oKGmJeblPjcUGM1w==
+	t=1798109991;
+	b=W36PcvgG9GZXPURwLAcVe6nebb7ybGUslPwVjQYZIULvvRo6aVnq3hdCuiGFURs4rz8Q
+	 1liXBn+8k036XoSaOFrBHC943aGmyHjxNmcDJI3i8lZYFnKwxrWmaPFzTYxvQggc0Ags6
+	 /uySUIUkmsqyBgQiqi534J2XZDQHp69AB3oaEyVIVWrsQiPMdjmMqSXiEhqZAh4zCeNAP
+	 U/H0J9j9JiBH49XDzsx2SIIIZttEnOBg4kiGjN0lHfUwkrAQ8Cg0Br4schfNKBHu0B+E8
+	 2VDd7uIMLnYmpC/o3VvbOWDwc/YMp/Bfv3KvvDu3JnrhF9VRC7OHwOWz4+8lRmGwVRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798109869;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=O+e3Y0HeOBl+gCBrrkVs8KrLVOTZCpOQy9sYPh5zVp8=;
-	b=jmtDB6o8XYVvXXXHNzteklkcUC/I1Ox2tZjAhUdpfnlsk4GWaLFps/cjhlN27JKUSUlJ
-	 WOkQrKST0EH2z1W6SmlX+o0eavtkfkOfhPYNQBdm2b9snoLvLp9CMORfYW89sqHKkNDzI
-	 i7lDhC7ssD1ctQ1HD0l5gNu1InXtasBKMD3rVEBAAQcrNrw3F/1eCpi0hTli2Nn1DlaEu
-	 zbYRJ0wmQZHbbjwDDJSPbW5cNca8icnA4SHPTk7hXGoQdF8mVdAfmdeaK+S0opGu0SwnV
-	 xUWS67F6B0YmOGNGwEatvV0QdiFl//8xSdJvCpGOWog7/dvwNH0GTqwnTKWqgOD0/Fw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798109991;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=GVUxDOsiR4Jsen4m8X/6AdHM+34n9as8wvfPBlGYt7k=;
+	b=j9uPMv5wa/fxjkEn2YESddRMJTMqigO8eNErf45Je4hwB7qyUMoFSLxZb0LpgrFF+efH
+	 AdYNSi38gLZv/EgL1vhs92TxEOVtU2b4hdp3xq6aimw4EZmeyYtMXEmiUNnTcFdI/0lUi
+	 HcUgAdKm+LnEtr4SPJKTCFd3d6gtPpsnh7sBtgBxFb374w4G2A4+PuYarLcYPLkq9WWFn
+	 Q94TPzLB1hh0upDikMr3Jjb0vkwgWEsbLUqHwUQo7elNoE7bEns4Ws1rL12O2ebOytFnl
+	 VPx+iSJCs4MfUmsJB3IW07JzmEyR18MP4nK3FMMCgmY8lV8Wrnw9+l2s+xLJ8dHbmNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uk46H1Rd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TYzE1gr7;
+	arc=none smtp.remote-ip=74.125.227.138
+Received: from mail-pj2-f10.google.com (mail-pj2-f10.google.com [74.125.227.138])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2C29606A31A;
-	Thu, 24 Dec 2026 10:57:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E69D606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 10:59:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E69D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uk46H1Rd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CFE61F000D9;
-	Thu, 24 Dec 2026 10:57:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798109869;
-	bh=O+e3Y0HeOBl+gCBrrkVs8KrLVOTZCpOQy9sYPh5zVp8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Uk46H1RdPbRLTuhvRsMvpUOvYepW+xJI/uR9fG7IEWLY1GXXf+ecTkUubk27P0q3K
-	 e84D+3gVMULfo1QSUwOFKvYHc4O+suWs0a6Ib4HEizTtcFdLKfmy7cz+vwXOHdCmOm
-	 HygjA3GWJobB5xqGSm8Rr+O28Paw9x8LnjrErBrD2FeOXsXqbDx1EnLe+Y+/3KG+jZ
-	 if00+bzz2D/3sPwg1GHrNcaYrbSX+6zbgyKhSxhQmavJnU4G/rOuEVLdiYGhGB3sOE
-	 Dp6YuqQZYPm+Hhl3pKgyGmY+lLARQqyGnpQ3RedP2n3Tr/U7CbudrlXBrceXz5zffh
-	 RgS5lTl/HURkg==
-Date: Thu, 24 Dec 2026 11:57:45 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Franco Biasin <franconbiasin@gmail.com>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-media@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Franco Biasin <franconbiasin+kernel@gmail.com>
-Subject: Re: [PATCH 1/2] dt-bindings: media: i2c: Add OmniVision OV12A10
-Message-ID: <20261224-free-pronghorn-of-sorcery-529513@quoll>
-References: <20261223173139.3673586-1-franconbiasin+kernel@gmail.com>
- <20261223173139.3673586-2-franconbiasin+kernel@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TYzE1gr7
+Received: by mail-pj2-f10.google.com with SMTP id 98e67ed59e1d1-3bbac72143bso909891a91.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 02:59:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798109991; x=1798714791; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GVUxDOsiR4Jsen4m8X/6AdHM+34n9as8wvfPBlGYt7k=;
+        b=TYzE1gr7MFQZBfDbIOEgmFbShcL8akeC0nPj0SkwMKkaY/UEn/+XZ+PoKDgsP7OrFq
+         0bAkP9i6PnB8xmYzICYnU8bI/gYaYh4wEp3aG08ZQMcwusItQIZLl7f2k6+FGTeY2Nex
+         4kmKQZ/uP5m+aemHEqWulpQvcaGXjrl5d1mEYYG8vT/+YH0k9x58hbg1sGbiEattEkyX
+         n29JC2DcUcN6vA1xNtfzAAXZGpU8643d2kwEU+ex38D2MgvY5DyUM7swRelzX1HtqeIf
+         4ChyUmf1e4hBbIo3kiu/DmOoWgm4GGqqlKTrXHONtnA9ZdbG67+qUofoyzZ+jzul722x
+         jYqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798109991; x=1798714791;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GVUxDOsiR4Jsen4m8X/6AdHM+34n9as8wvfPBlGYt7k=;
+        b=mTIvGiB7x67pS1qHvMyRLwLKzqAYpGCm2m6BHlvfpfZ+r4AcR6gee0Xs/qG90sy+ev
+         CuB5+bs0CRuTQ+HH4inRff8Q4ZLko2KKY9DM1+Atqopv8FGE7NoVu5V/gyDWmz0vDUAC
+         TZ+s9vhB3TYHuoWdJfSiFlqizQ2LM3itQVxCnigph1TrP20KPUhuBzJHkmBTZhpcMtGZ
+         oEQ7+Z3oGjQ5SsBKdYCQsfotIBkf93rYfFYim0ofh040DhMaJIdfaeoK/CU4p6aSKVy3
+         KYrGlwEnREAVGSVJW4cvMcBdf1UOK+BeyICKewm+0GnIY2ATE/LvJk8FcdwXreDc8G5L
+         qTzQ==
+X-Forwarded-Encrypted: i=1; AL+hErFtxfrUZyC0uQMyZJjDvT6QDg99dCtgP4/2BEihg0af+g6XCOiB4wJQ6/XBaucWJ1wtR5ofxe6asWda5oM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEsKbgo6US4SSP920wWTJ1q+jy7WByoKZjcxMIJfbutyY4XJ0ma
+	6mNsDP3Zdv9XuzRJAIjirmi17C5FMNlDpMxGCMfMBPBl8HxWjAqeE3+t
+X-Gm-Gg: AZFdTZf+98roHz6I6EhNJc4jIjDKRKI+UUioTbUwdL0pLuFrL5HgR61sIaDseeEYasL
+	7YXxXMNdtdsYwTaxzBUxWdwyfe5GPv+xG8O/8KxIadyUdlTksonrjuSfAZbpb7KewP3hiqDqZy4
+	YVdXimbD/1wXB2Mabq6FSdzmx2siVmhW9ycqYZJgQfUh8X7POiQXOFyXZndjgNepxGi1osUp/r+
+	DZr4b9tjChCPp9se/8lv1mQNxkTfk8LTKQZ0lpriMQ/jbUZ8j/6NKRYLNFwABOJ38K9NfDVsf0e
+	Ege5p4XJir+FGyiqked6ndIkOlygaeNPRNLg3zxQAaKiwuLQO6aSuD5q0r1heKQAF6HT73N8fc5
+	WPLxq7oJ/eCsFcwAxdvmI7S0+wjgPP16RojKeV+H6zBnJ3D2bbjC8aIAY5xX4xMHwT0L4tra1XB
+	EaJhUa/HDNnT4zuA4KpucLvnuRHjbALN/W6TzeTosj/gjquYb8d7+7sSNPxrYcveAfaihxUBqaf
+	mYyNqQIWshctorC6o45/Krki9F5+ORF3LKoK4HfO/L+FYIw/ktzzVOTdiIJboh0urE2xyXn6zuD
+	BL4t3PUN0QgwdSQJ9oTQyFBOx3JYzqDXpN54Cy/x9ztNloQ0xDBP9CWCOrw=
+X-Received: by 2002:a17:90b:3841:b0:3b9:498f:a4c6 with SMTP id 98e67ed59e1d1-3bbbaed234fmr7669761a91.1.1798109990520;
+        Thu, 24 Dec 2026 02:59:50 -0800 (PST)
+Received: from amax.cluster.local ([115.233.223.43])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbe7c50692sm8527529a91.7.2026.12.24.02.59.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 02:59:50 -0800 (PST)
+From: l1za0.sec@gmail.com
+To: srinivas.pandruvada@linux.intel.com,
+	hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com
+Cc: platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	l1zao@zju.edu.cn,
+	stable@vger.kernel.org,
+	Haocheng Yu <l1za0.sec@gmail.com>
+Subject: Re: [PATCH] platform/x86: ISST: validate CLOS only when setting association
+Date: Thu, 24 Dec 2026 18:59:08 +0800
+Message-Id: <20261224105908.1067144-1-l1za0.sec@gmail.com>
+X-Mailer: git-send-email 2.30.2
+In-Reply-To: <CAAwbnpcXvj6ejsw7-VuUktHVwvLovQaY3Sbyb7boR7UStrBOyg@mail.gmail.com>
+References: <CAAwbnpcXvj6ejsw7-VuUktHVwvLovQaY3Sbyb7boR7UStrBOyg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,91 +102,514 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261223173139.3673586-2-franconbiasin+kernel@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 23, 2026 at 02:31:38PM -0300, Franco Biasin wrote:
-> Add a devicetree binding for the OmniVision OV12A10, a 12 megapixel
-> 1/2.8" colour CMOS image sensor with a 4096x3072 active array. It is
-> controlled over SCCB and outputs 10-bit RAW Bayer data over a 4-lane
-> MIPI CSI-2 D-PHY interface. It is used as the rear camera of the Xiaomi
-> Mi A2 Lite (daisy).
-> 
-> The sensor needs an external clock, a reset (XSHUTDOWN) GPIO and three
-> supplies: analogue (AVDD), digital I/O (DOVDD) and digital core (DVDD).
-> 
-> Signed-off-by: Franco Biasin <franconbiasin+kernel@gmail.com>
+From: Haocheng Yu <l1za0.sec@gmail.com>
 
-Please use consistent identity. Git does not even create such mixups by
-default, unless you do some unusual steps or changes mid-flight, but
-then you are responsible to fix them.
+On Sun, Dec 20, 2026 at 3:24 PM Li Zao <l1za0.sec@gmail.com> wrote:
+>
+> On Sat, Dec 19, 2026 at 4:21 PM <l1za0.sec@gmail.com> wrote:
+> >
+> > From: Haocheng Yu <l1za0.sec@gmail.com>
+> >
+> > The CLOS field is output for get-association requests. Checking its
+> > incoming value rejects callers that leave the output field uninitialized.
+> > Restrict this validation to set requests.
+> >
+> > Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+> > Fixes: 124e2dbabe46 ("platform/x86: ISST: Validate logical CPU id and clos id")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
+> > ---
+> > diff --git a/drivers/platform/x86/intel/speed_select_if/isst_tpmi_core.c b/drivers/platform/x86/intel/speed_select_if/isst_tpmi_core.c
+> > --- a/drivers/platform/x86/intel/speed_select_if/isst_tpmi_core.c
+> > +++ b/drivers/platform/x86/intel/speed_select_if/isst_tpmi_core.c
+> > @@ -762,7 +762,7 @@
+> >                 if (copy_from_user(&clos_assoc, ptr, sizeof(clos_assoc)))
+> >                         return -EFAULT;
+> >
+> > -               if (clos_assoc.clos > SST_MAX_CLOS)
+> > +               if (assoc_cmds.get_set && clos_assoc.clos > SST_MAX_CLOS)
+> >                         return -EINVAL;
+> >
+> >                 if (clos_assoc.socket_id >= topology_max_packages())
+> >
+> > base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+> > --
+> > 2.43.0
+>
+> Please hold off on applying this patch for now. I need to properly reproduce
+> and verify the issue before resending it.
+>
+> Sorry for the inconvenience.
 
-> ---
->  .../bindings/media/i2c/ovti,ov12a10.yaml      | 109 ++++++++++++++++++
->  MAINTAINERS                                   |   7 ++
->  2 files changed, 116 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/media/i2c/ovti,ov12a10.yaml
-> 
+I tested this patch with a runtime reproducer and confirmed that it fixes the issue
+while preserving validation for set requests.
 
-...
+Validated on Linux 7.4.0-rc7 at commit 9e74372f2d5d53703018ea93805f0f3315399193
+in a QEMU TCG x86_64 guest (q35, 1 GiB RAM, 2 vCPUs, SapphireRapids CPU model).
 
-> +
-> +unevaluatedProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/gpio/gpio.h>
-> +
-> +    i2c {
-> +        #address-cells = <1>;
-> +        #size-cells = <0>;
-> +
-> +        camera@10 {
-> +            compatible = "ovti,ov12a10";
-> +            reg = <0x10>;
-> +            clocks = <&camera_clk 0>;
-> +            assigned-clocks = <&camera_clk 0>;
-> +            assigned-clock-rates = <24000000>;
-> +            reset-gpios = <&gpio1 33 GPIO_ACTIVE_LOW>;
-> +            avdd-supply = <&vreg_2p8>;
-> +            dovdd-supply = <&vreg_1p8>;
-> +            dvdd-supply = <&vreg_1p1>;
-> +            orientation = <1>;
-> +            rotation = <270>;
-> +            lens-focus = <&vcm>;
-> +
-> +            port {
-> +                endpoint {
-> +                    data-lanes = <1 2 3 4>;
-> +                    link-frequencies = /bits/ 64 <560000000>;
-> +                    remote-endpoint = <&csiphy0_ep>;
-> +                };
-> +            };
-> +        };
-> +    };
-> +...
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index ba4249428e52..1279dcbad463 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -20689,6 +20689,13 @@ S:	Maintained
->  F:	drivers/media/i2c/ov08x40.c
->  F:	Documentation/devicetree/bindings/media/i2c/ovti,ov08x40.yaml
->  
-> +OMNIVISION OV12A10 SENSOR DRIVER
-> +M:	Franco Biasin <franconbiasin+kernel@gmail.com>
-> +L:	linux-media@vger.kernel.org
-> +S:	Maintained
-> +T:	git git://linuxtv.org/media.git
+Since no physical TPMI hardware was available, I used a restricted synthetic hardware
+model that provides one package, one power domain, and a software page representing
+the SST MMIO register. The test uses the real ISST TPMI ioctl handler and
+/dev/isst_interface; neither the driver source nor the ioctl dispatch path is modified or
+replaced.
 
-Drop, unless you have commit rights there.
+The reproducer issues a get-association request (get_set=0) with the output clos fields
+pre-filled with 0xffff and 0xeeee, both exceeding the maximum supported CLOS value of 3.
+Without the patch, the ioctl fails with ENOTTY (25), leaving the output fields unchanged.
+With the patch, the ioctl succeeds and returns the expected CLOS values 2 and 3. A
+zero-initialized get request succeeds on both kernels, while an invalid set request (clos=4)
+is rejected on both, confirming that validation for set requests is preserved.
 
-> +F:	Documentation/devicetree/bindings/media/i2c/ovti,ov12a10.yaml
-> +
->  OMNIVISION OV13858 SENSOR DRIVER
->  M:	Sakari Ailus <sakari.ailus@linux.intel.com>
->  L:	linux-media@vger.kernel.org
-> -- 
-> 2.56.1
-> 
+I repeated the test across five fresh baseline boots and ten fresh boots with the patch. All
+five baseline runs reproduced the failure, while all ten patched runs succeeded. All 15 QEMU
+runs exited with status 0, with no guest kernel BUG, WARNING, Oops, panic, or call trace.
+
+Reproducer:
+
+===== isst_clos_get_probe.c =====
+#define _GNU_SOURCE
+#include <errno.h>
+#include <fcntl.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdarg.h>
+#include <stdlib.h>
+#include <string.h>
+#include <linux/isst_if.h>
+#include <sys/ioctl.h>
+#include <sys/mount.h>
+#include <sys/reboot.h>
+#include <sys/stat.h>
+#include <sys/syscall.h>
+#include <sys/types.h>
+#include <sys/utsname.h>
+#include <unistd.h>
+
+struct two_cmds {
+	uint16_t cmd_count;
+	uint16_t get_set;
+	uint16_t punit_cpu_map;
+	struct isst_if_clos_assoc assoc_info[2];
+};
+
+static void say(const char *fmt, ...)
+{
+	char buf[4096];
+	va_list ap;
+	int n;
+
+	va_start(ap, fmt);
+	n = vsnprintf(buf, sizeof(buf), fmt, ap);
+	va_end(ap);
+	if (n > 0) {
+		if (n >= (int)sizeof(buf))
+			n = sizeof(buf) - 1;
+		(void)write(STDOUT_FILENO, buf, (size_t)n);
+	}
+}
+
+static void power_off(void)
+{
+	fflush(NULL);
+	sync();
+	(void)reboot(RB_POWER_OFF);
+	for (;;)
+		pause();
+}
+
+static unsigned long long find_symbol(const char *wanted)
+{
+	FILE *fp = fopen("/proc/kallsyms", "r");
+	char line[1024];
+	char name[512];
+	char type;
+	unsigned long long addr;
+
+	if (!fp)
+		return 0;
+	while (fgets(line, sizeof(line), fp)) {
+		if (sscanf(line, "%llx %c %511s", &addr, &type, name) == 3 &&
+		    strcmp(name, wanted) == 0) {
+			fclose(fp);
+			return addr;
+		}
+	}
+	fclose(fp);
+	return 0;
+}
+
+static int poison_get_errno;
+
+static int load_module(const char *path, const char *params)
+{
+	int fd = open(path, O_RDONLY | O_CLOEXEC);
+	long rc;
+
+	if (fd < 0)
+		return -1;
+	rc = syscall(SYS_finit_module, fd, params, 0);
+	close(fd);
+	return rc < 0 ? -1 : 0;
+}
+
+static int issue_get(int fd, unsigned long long *out0,
+		     unsigned long long *out1)
+{
+	struct two_cmds c;
+	int rc;
+
+	memset(&c, 0, sizeof(c));
+	c.cmd_count = 2;
+	c.get_set = 0;
+	c.punit_cpu_map = 1;
+	c.assoc_info[0].socket_id = 0;
+	c.assoc_info[0].power_domain_id = 0;
+	c.assoc_info[0].logical_cpu = 0;
+	c.assoc_info[0].clos = 0xffff;
+	c.assoc_info[1].socket_id = 0;
+	c.assoc_info[1].power_domain_id = 0;
+	c.assoc_info[1].logical_cpu = 1;
+	c.assoc_info[1].clos = 0xeeee;
+	errno = 0;
+	rc = ioctl(fd, ISST_IF_CLOS_ASSOC, &c);
+	poison_get_errno = rc < 0 ? errno : 0;
+	*out0 = c.assoc_info[0].clos;
+	*out1 = c.assoc_info[1].clos;
+	say("IP_POISON_GET_RC=%d\n", rc);
+	say("IP_POISON_GET_ERRNO=%d\n", poison_get_errno);
+	say("IP_POISON_GET_OUT0_CLOS=%llu\n", *out0);
+	say("IP_POISON_GET_OUT1_CLOS=%llu\n", *out1);
+	return rc < 0 ? -1 : 0;
+}
+
+static int issue_zero_get(int fd, unsigned long long *out0,
+			  unsigned long long *out1)
+{
+	struct two_cmds c;
+	int rc;
+
+	memset(&c, 0, sizeof(c));
+	c.cmd_count = 2;
+	c.get_set = 0;
+	c.punit_cpu_map = 1;
+	c.assoc_info[0].socket_id = 0;
+	c.assoc_info[0].power_domain_id = 0;
+	c.assoc_info[0].logical_cpu = 0;
+	c.assoc_info[1].socket_id = 0;
+	c.assoc_info[1].power_domain_id = 0;
+	c.assoc_info[1].logical_cpu = 1;
+	errno = 0;
+	rc = ioctl(fd, ISST_IF_CLOS_ASSOC, &c);
+	*out0 = c.assoc_info[0].clos;
+	*out1 = c.assoc_info[1].clos;
+	say("IP_ZERO_GET_RC=%d\n", rc);
+	say("IP_ZERO_GET_ERRNO=%d\n", rc < 0 ? errno : 0);
+	say("IP_ZERO_GET_OUT0_CLOS=%llu\n", *out0);
+	say("IP_ZERO_GET_OUT1_CLOS=%llu\n", *out1);
+	return rc < 0 ? -1 : 0;
+}
+
+static int issue_invalid_set(int fd)
+{
+	struct isst_if_clos_assoc_cmds c;
+	int rc;
+
+	memset(&c, 0, sizeof(c));
+	c.cmd_count = 1;
+	c.get_set = 1;
+	c.punit_cpu_map = 1;
+	c.assoc_info[0].socket_id = 0;
+	c.assoc_info[0].power_domain_id = 0;
+	c.assoc_info[0].logical_cpu = 0;
+	c.assoc_info[0].clos = 4;
+	errno = 0;
+	rc = ioctl(fd, ISST_IF_CLOS_ASSOC, &c);
+	say("IP_INVALID_SET_RC=%d\n", rc);
+	say("IP_INVALID_SET_ERRNO=%d\n", rc < 0 ? errno : 0);
+	return rc < 0 ? -1 : 0;
+}
+
+int main(void)
+{
+	struct utsname uts;
+	unsigned long long addr;
+	char params[128];
+	unsigned long long p0, p1, z0, z1;
+	int fd;
+	int mrc;
+	int prc, zrc, src;
+	int errors = 0;
+
+	setvbuf(stdout, NULL, _IONBF, 0);
+	say("IP_PROBE_BEGIN\n");
+	if (uname(&uts) == 0)
+		say("IP_KERNEL=%s %s %s %s\n", uts.sysname, uts.release,
+		    uts.version, uts.machine);
+
+	(void)mkdir("/proc", 0755);
+	(void)mkdir("/sys", 0755);
+	(void)mkdir("/dev", 0755);
+	if (mount("proc", "/proc", "proc", 0, NULL) < 0 && errno != EBUSY)
+		say("IP_MOUNT_PROC_ERRNO=%d\n", errno);
+	if (mount("sysfs", "/sys", "sysfs", 0, NULL) < 0 && errno != EBUSY)
+		say("IP_MOUNT_SYSFS_ERRNO=%d\n", errno);
+	if (mount("devtmpfs", "/dev", "devtmpfs", 0, NULL) < 0 && errno != EBUSY)
+		say("IP_MOUNT_DEVTMPFS_ERRNO=%d\n", errno);
+
+	addr = find_symbol("isst_common");
+	say("IP_ISST_COMMON_ADDR=0x%llx\n", addr);
+	if (!addr) {
+		say("IP_RESULT=NO_ISST_COMMON_SYMBOL\n");
+		goto done;
+	}
+	snprintf(params, sizeof(params), "isst_common_addr=0x%llx", addr);
+	errno = 0;
+	mrc = load_module("/isst_clos_probe.ko", params);
+	say("IP_MODULE_LOAD_RC=%d\n", mrc);
+	say("IP_MODULE_LOAD_ERRNO=%d\n", mrc < 0 ? errno : 0);
+	if (mrc < 0) {
+		say("IP_RESULT=MODULE_LOAD_FAILED\n");
+		goto done;
+	}
+
+	for (int i = 0; i < 200; i++) {
+		if (access("/dev/isst_interface", F_OK) == 0)
+			break;
+		usleep(5000);
+	}
+	errno = 0;
+	fd = open("/dev/isst_interface", O_RDWR | O_CLOEXEC);
+	say("IP_DEVICE_OPEN_RC=%d\n", fd);
+	say("IP_DEVICE_OPEN_ERRNO=%d\n", fd < 0 ? errno : 0);
+	say("IP_IOCTL_CMD=0x%lx\n", (unsigned long)ISST_IF_CLOS_ASSOC);
+	if (fd < 0) {
+		say("IP_RESULT=DEVICE_OPEN_FAILED\n");
+		goto done;
+	}
+
+	prc = issue_get(fd, &p0, &p1);
+	zrc = issue_zero_get(fd, &z0, &z1);
+	src = issue_invalid_set(fd);
+	close(fd);
+
+	if (prc == 0 && p0 == 2 && p1 == 3 &&
+	    zrc == 0 && z0 == 2 && z1 == 3 &&
+	    src < 0)
+		say("IP_RESULT=POISONED_GET_FILLED_FROM_MMIO\n");
+	else if (prc < 0 && zrc == 0 && z0 == 2 && z1 == 3 &&
+		 src < 0)
+		say("IP_RESULT=POISONED_GET_REJECTED\n");
+	else
+		say("IP_RESULT=OTHER\n");
+
+done:
+	say("IP_ERRORS=%d\n", errors);
+	say("IP_PROBE_END\n");
+	power_off();
+	return 0;
+}
+
+===== isst_clos_probe/isst_clos_probe.c =====
+#include <linux/auxiliary_bus.h>
+#include <linux/io.h>
+#include <linux/kernel.h>
+#include <linux/mm.h>
+#include <linux/module.h>
+#include <linux/slab.h>
+
+extern int tpmi_sst_init(void);
+extern void tpmi_sst_exit(void);
+MODULE_IMPORT_NS("INTEL_TPMI_SST");
+
+/*
+ * Private layouts copied from isst_tpmi_core.c at the pinned revision.
+ * These are layouts, not a replacement of any driver function.
+ */
+struct sst_header {
+	u8 interface_version;
+	u8 cap_mask;
+	u8 cp_offset;
+	u8 pp_offset;
+	u32 reserved;
+} __packed;
+
+struct cp_header {
+	u64 feature_id :4;
+	u64 feature_rev :8;
+	u64 ratio_unit :2;
+	u64 reserved :50;
+} __packed;
+
+struct pp_header {
+	u64 feature_id :4;
+	u64 feature_rev :8;
+	u64 level_en_mask :8;
+	u64 allowed_level_mask :8;
+	u64 reserved0 :4;
+	u64 ratio_unit :2;
+	u64 block_size :8;
+	u64 dynamic_switch :1;
+	u64 memory_ratio_unit :2;
+	u64 reserved1 :19;
+} __packed;
+
+struct feature_offset {
+	u64 pp_offset :8;
+	u64 bf_offset :8;
+	u64 tf_offset :8;
+	u64 reserved :40;
+} __packed;
+
+struct pp_control_offset {
+	u64 perf_level :3;
+	u64 perf_level_lock :1;
+	u64 resvd0 :4;
+	u64 current_state :8;
+	u64 reserved :48;
+} __packed;
+
+struct pp_status_offset {
+	u64 sst_pp_level :3;
+	u64 sst_pp_lock :1;
+	u64 error_type :4;
+	u64 feature_state :8;
+	u64 reserved0 :16;
+	u64 feature_error_type :24;
+	u64 reserved1 :8;
+} __packed;
+
+struct perf_level {
+	int mmio_offset;
+	int level;
+};
+
+struct tpmi_per_power_domain_info {
+	int package_id;
+	int power_domain_id;
+	int max_level;
+	int ratio_unit;
+	int avx_levels;
+	int pp_block_size;
+	struct sst_header sst_header;
+	struct cp_header cp_header;
+	struct pp_header pp_header;
+	struct perf_level *perf_levels;
+	struct feature_offset feature_offsets;
+	struct pp_control_offset control_offset;
+	struct pp_status_offset status_offset;
+	void __iomem *sst_base;
+	struct auxiliary_device *auxdev;
+	u64 saved_sst_cp_control;
+	u64 saved_clos_configs[4];
+	u64 saved_clos_assocs[4];
+	u64 saved_pp_control;
+	bool write_blocked;
+};
+
+struct tpmi_sst_struct {
+	int package_id;
+	struct tpmi_per_power_domain_info *power_domain_info[2];
+	u16 cdie_mask[2];
+	u8 number_of_power_domains[2];
+	u8 io_dies[2];
+	u8 partition_mask;
+	u8 partition_mask_current;
+};
+
+struct tpmi_sst_common_struct {
+	int max_index;
+	struct tpmi_sst_struct **sst_inst;
+};
+
+static unsigned long isst_common_addr;
+module_param(isst_common_addr, ulong, 0);
+MODULE_PARM_DESC(isst_common_addr, "address of static isst_common from kallsyms");
+
+static unsigned long fake_page;
+static struct tpmi_per_power_domain_info *fake_pd;
+static struct tpmi_sst_struct *fake_sst;
+static struct tpmi_sst_common_struct *common;
+static bool registered;
+
+static int __init isst_clos_probe_init(void)
+{
+	int ret;
+
+	if (!isst_common_addr)
+		return -EINVAL;
+
+	fake_page = __get_free_page(GFP_KERNEL);
+	if (!fake_page)
+		return -ENOMEM;
+
+	/* SST-CP reg + CLOS_ASSOC_0(56) + cp_offset(8) = page + 64. */
+	writeq(0x32, (void __iomem *)(fake_page + 64));
+
+	fake_pd = kzalloc(sizeof(*fake_pd), GFP_KERNEL);
+	fake_sst = kzalloc(sizeof(*fake_sst), GFP_KERNEL);
+	if (!fake_pd || !fake_sst) {
+		ret = -ENOMEM;
+		goto err_free;
+	}
+
+	common = (struct tpmi_sst_common_struct *)isst_common_addr;
+	fake_pd->package_id = 0;
+	fake_pd->power_domain_id = 0;
+	fake_pd->sst_header.cp_offset = 8;
+	fake_pd->sst_base = (void __iomem *)fake_page;
+	fake_pd->write_blocked = false;
+
+	fake_sst->package_id = 0;
+	fake_sst->power_domain_info[0] = fake_pd;
+	fake_sst->number_of_power_domains[0] = 1;
+	fake_sst->cdie_mask[0] = 0x1;
+	fake_sst->io_dies[0] = 0;
+	fake_sst->partition_mask = 0x1;
+	fake_sst->partition_mask_current = 0x1;
+
+	ret = tpmi_sst_init();
+	if (ret)
+		goto err_free;
+	registered = true;
+
+	if (!common->sst_inst) {
+		ret = -ENODEV;
+		goto err_unregister;
+	}
+	common->max_index = 0;
+	common->sst_inst[0] = fake_sst;
+
+	pr_info("isst_clos_probe: common=%px sst_inst=%px page=%px reg=0x%llx pd_size=%zu sst_size=%zu\n",
+		common, common->sst_inst, (void *)fake_page,
+		(unsigned long long)readq((void __iomem *)(fake_page + 64)),
+		sizeof(*fake_pd), sizeof(*fake_sst));
+	return 0;
+
+err_unregister:
+	tpmi_sst_exit();
+err_free:
+	kfree(fake_sst);
+	kfree(fake_pd);
+	if (fake_page)
+		free_page(fake_page);
+	return ret;
+}
+
+static void __exit isst_clos_probe_exit(void)
+{
+	if (registered) {
+		common->sst_inst[0] = NULL;
+		tpmi_sst_exit();
+	}
+	kfree(fake_sst);
+	kfree(fake_pd);
+	if (fake_page)
+		free_page(fake_page);
+}
+
+module_init(isst_clos_probe_init);
+module_exit(isst_clos_probe_exit);
+MODULE_LICENSE("GPL");
+MODULE_DESCRIPTION("Restricted ISST TPMI CLOS association get probe");
