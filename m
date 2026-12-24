@@ -1,63 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798109665;
-	b=fqYTUNdvwrT5RmKiJJuF5+Ts6KzcimOkDaVqAy17S5g1q+lw4i3TnGQCjQC/Ou8mNBMc
-	 gyQnUnv4TbDpGXWdAnhP9FD74r+s2VxbUi2gtm7kY9KImDj1bfeHijLz7d6LkT3wwA9/R
-	 bCfCZEyojZ7W/Qhnj+gI43fu/E17JyDIPotrseUQcjbP+SsBaQTJ2N6ib+PF/IvwB/hNr
-	 VMVZfGr0hQPsecM1KaghGWTX8DDnFOY2oKHO7YI9LIxUDMFEBs8BL08mPziqpdbdeMI8k
-	 jxtA50c9gE4yS0XEaD+eakiQWtoUXjtfUbxde7GLNi5I/3MOPYYL2A31pKeh3q/OeGA==
+	t=1798109672;
+	b=egwF4rZp4fAnG8wtWQ4BRm7VhnBjjLTkCA5xs7f6f9j4qQPBq8Weokak14fVEMYKWizC
+	 M2A2bc2l33pwkh0LPHvWIlFHGz2fQod5Y1dQ6eF6YRKA9tTQKABvOuSW97AvYqOFN8GsM
+	 6B+kkOGZ48oMZfqj/5tL3q9Jn4RsTvFCjgZOuHeqx8KD6d/YYHz7leNNg1ViQ/uPArLlD
+	 3BkR4yhRUUYrpqv6uDhmtNSDMBxCcqW1A9Zw3v3H5mQvPQiVNG6FuAI3+DyyI7XV4Q+Ew
+	 YWvGp70LB9yM1gAafORs5u9zn72sQXP01/ZJ/MPu2dWMFZeRBddMAIisb7GyTFS6IKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798109665;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798109672;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=jiXuY3ay8XIw8kl5cZGdJuc/VpL5nnOvqvTDYYuDYoU=;
-	b=wTne3Xs+enErN5rr4PiP5kD2zC5AO4oZvDvzOG5eH2db2sjsoq2WFk9NX014XMPo/soN
-	 gTPTA7gQTMDINR1yV3ZneZFau/4sHC8yfs+gUPA76rTorZNVR1ramtdzu0WoczfZJ4ixN
-	 qY+RX5zrPeLuutK3hjRaDnRRy1iuIYzaoLutne63vBQCXwDYY8OclcY0kNIddYkObhg6H
-	 4F3Flpc0vUG2AMsA5XJYgrRDOz99A21atEt+W2YbpZ1HDX1iMrl9MgtcGgDvvKi7QIwoL
-	 V3kOYRQh+b8WGubAllmEVGWIL3pOfhBMo8QipUx6OjI/W7xdFKucw46lARhQ03lhNLw==
+	bh=kldUuKnRlp2j8JmdfwjqliJS/0pRdCTwMnrgT8IquIw=;
+	b=2DWI1sxnJZwSn5t1KopXNyiI96TOojb+2tZScwBrp7n+vuxmqxJRUKmS5mAp3T+NDBP9
+	 /6CU5xy90J+tXg7/CSgmwhqqG/+OhUle3GJCMFH8gKCVMEhz2tdtLEfgsgf+reKAHNCjZ
+	 T3Okc2qgHu4OWKC5tQDMvc0ZYYjlY3SCPNXwNBogG+Mn9SmobIhwMOlA8HuNE4eND7eCG
+	 T0DFZ3XCKlmnY8b61DoORm0wStG4DVCctK3mAdD9pPJWUsc0yiHXZ6TYHzoOKsjOzwwHp
+	 /8a+WWwbW1UpBwCEwtIStE5sY4inDl9zPPU7ZM40EMgiwsB0ovt0wprn1JNejNLr4ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gzh8VUI0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i7CW6e/8";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DE34606A31A;
-	Thu, 24 Dec 2026 10:54:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33CB7606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 10:54:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gzh8VUI0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2760F1F000D9;
-	Thu, 24 Dec 2026 10:54:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i7CW6e/8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D6F11F000D9;
+	Thu, 24 Dec 2026 10:54:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798109665;
-	bh=jiXuY3ay8XIw8kl5cZGdJuc/VpL5nnOvqvTDYYuDYoU=;
+	s=k20260515; t=1798109671;
+	bh=kldUuKnRlp2j8JmdfwjqliJS/0pRdCTwMnrgT8IquIw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Gzh8VUI0nOQK16lPe2f+XOFP7r8oqyag7Ito0wMcxnz69/HlHri8fNy9u/Jp3RiUf
-	 QvSLONzuncKGfB/kg4CMlN0DHF+KxrVDoiuG2y4eWnTdLwAVcwZAJVpOu2XP+MkAcU
-	 omdFktV/oYQlNvu6Qvj5xxzDc/IQTzpvHAiOEum8KDnBGvEaEex2oSjYZ8jrwRyy+H
-	 syGDPjgLPthdneKzmu0WEHAp99N7+n5gemcwHxJegeIbvpuxIORC/JAkjQfhmVxebF
-	 oHvx6nlBda76+oFGU+0A5VMzhPW6kJaGxwFrwDVHec9WkXzrvaX0wANCuC5QL5n2jC
-	 Xq+wPhol30Z/A==
-Date: Thu, 24 Dec 2026 11:54:21 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Akari Tsuyukusa <akkun11.open@gmail.com>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, 
-	Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Ryder Lee <ryder.lee@mediatek.com>, 
-	Chuanhong Guo <gch981213@gmail.com>, 
-	"open list:WATCHDOG DEVICE DRIVERS" <linux-watchdog@vger.kernel.org>, 
-	"open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS" <devicetree@vger.kernel.org>, 
-	"open list:ARM/Mediatek SoC support" <linux-kernel@vger.kernel.org>, 
-	"moderated list:ARM/Mediatek SoC support" <linux-arm-kernel@lists.infradead.org>, 
-	"moderated list:ARM/Mediatek SoC support" <linux-mediatek@lists.infradead.org>
-Subject: Re: [PATCH 1/2] dt-bindings: watchdog: mediatek,mtk-wdt: Fix MT7629
- compatible
-Message-ID: <20261224-striped-futuristic-ocelot-cfb620@quoll>
-References: <20261223095529.953352-1-akkun11.open@gmail.com>
- <20261223095529.953352-2-akkun11.open@gmail.com>
+	b=i7CW6e/8M1P0/heQrxCHmGPvs0HePsqxf9v9OHqY4wao+qrXptN9nfXEVw4OI4SrA
+	 XV6LH+qOfCwk81kv3sl6ULkZQ3mYTXw4SShMQkBXifARItJRoNpv6zK6si/9KdNzd4
+	 Yfmxb6IXyeJzHUP/bOlSFvvmLSnyblqUkAz6oXo3MpbCYE1NzH6u3nRu6roq5Vq33p
+	 OSXA5pqR7mSGq63YuQzJVu9M1OyDVzx0rKa+ebdRzIqFtbOq+yVMAbczFIbbWd5bLX
+	 xQ8h+QU6CRZC9+I4ASJFSCbxlyBEzSF2txg6+rsVe+ARVFTHxsYqaUJ33Hc7INkeF1
+	 BewWBfCrXRx1A==
+Date: Thu, 24 Dec 2026 12:54:26 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Pasha Tatashin <tatashin@kernel.org>
+Cc: akpm@linux-foundation.org, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
+	pratyush@kernel.org, baoquan.he@linux.dev
+Subject: Re: [PATCH] MAINTAINERS: remove Andrew Morton from KDUMP and KEXEC
+Message-ID: <ayz54jSAgghuJmc7@kernel.org>
+References: <20261222195745.1699770-1-tatashin@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,20 +57,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261223095529.953352-2-akkun11.open@gmail.com>
+In-Reply-To: <20261222195745.1699770-1-tatashin@kernel.org>
 
-On Wed, Dec 23, 2026 at 06:55:28PM +0900, Akari Tsuyukusa wrote:
-> Since MT7629's TOPRGU reset layout is not compatible with that of
-> MT6589, so commit f20038554558 ("watchdog: mediatek: add MT7629 reset
-> controller support") added dedicated reset support for MT7629.
-> As a result, `mediatek,mt7629-wdt` is no longer compatible with
-> `mediatek,mt6589-wdt`.
+On Tue, Dec 22, 2026 at 02:57:45PM -0500, Pasha Tatashin wrote:
+> Kexec and kdump changes have been going through the dedicated liveupdate
+> tree (git://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git)
+> for several cycles now.
+> 
+> Remove Andrew Morton from the KDUMP and KEXEC MAINTAINERS entries to
+> conclude the handover. Thanks to Andrew for maintaining kexec and kdump
+> and helping with the transition.
+> 
+> Acked-by: Andrew Morton <akpm@linux-foundation.org>
+> Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
 
-This is so not true... at least according to above commit, which clearly
-states they are compatible.
+I'm picking it up for the next cycle, the plan is to send it to Linus in
+the first -fixes pull request :)
 
-Best regards,
-Krzysztof
+> ---
+>  MAINTAINERS | 2 --
+>  1 file changed, 2 deletions(-)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index bbd8d7748bd7..bec10df2bb02 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -14423,7 +14423,6 @@ F:	lib/Kconfig.kcsan
+>  F:	scripts/Makefile.kcsan
+>  
+>  KDUMP
+> -M:	Andrew Morton <akpm@linux-foundation.org>
+>  M:	Baoquan He <baoquan.he@linux.dev>
+>  M:	Mike Rapoport <rppt@kernel.org>
+>  M:	Pasha Tatashin <tatashin@kernel.org>
+> @@ -14772,7 +14771,6 @@ F:	include/linux/kernfs.h
+>  F:	tools/testing/selftests/filesystems/kernfs_test.c
+>  
+>  KEXEC
+> -M:	Andrew Morton <akpm@linux-foundation.org>
+>  M:	Baoquan He <baoquan.he@linux.dev>
+>  M:	Mike Rapoport <rppt@kernel.org>
+>  M:	Pasha Tatashin <tatashin@kernel.org>
+> -- 
+> 2.98.0.rc2.307.g244b56dba8-goog
+> 
 
+-- 
+Sincerely yours,
+Mike.
