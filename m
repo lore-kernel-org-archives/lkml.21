@@ -1,66 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798120486;
-	b=XqE54A1TeFDEcC3d78yE+AqJIRBooVmHtBeL9R+QznhnvQ4fTx+PQyLm3KbjThGgB1bv
-	 0SBChnybjfNMCioAeuSjQkr5ZEJ16zLAY6J0AFw/YKzZx68RtFXJBvlByL2+ShEx22Fix
-	 O+9jryJmmbN0FtV/MxB6O+13xRx3EFgINNNcM9ZhKkIB1wG5XEVCti3PZ4mPlchV3ORTd
-	 3wY5D4vbssb2w2Oy7/VNVi2S9JYSqpiFUKgevXO+18zPjns71uhdDSNgVmP1vO2A4ZmX8
-	 2Z6KbTEEiizKzG4hH1rck74+EdcTUvJXStbX2UC0yse4nniLZIt7Mg5okTml8dlG1lQ==
+	t=1798120746;
+	b=cpRt165GE3WvllVDn/8ysDwTPl+s7xDZcdb0ZjVoqjy5DbAhbDgmt4zRq3vB3SZc2ITh
+	 fclkdx4Ir0wax7ZhVj+OGcG0I7P/h411WHSNYFF6QmoscoKKfKc4wI3iJrIez3Nvdr7XP
+	 o8uZQ6XI6IlN+LoNzzhqDQAC4B9DFoYPh7iQRg1BSJ6D5U3QGybB88nFPRln++pQ761fS
+	 l4k1o2lUXlb1N97aLNg6S1gTsB0urMGxzwsZTYt6ZuLUDxwKV/xUskjl7y+bHBUrAX3Eu
+	 02/MmZwQ3w9f3OIhjUj6kz5an58WaBLieFq8rJN3CWfa41BfOsR6oSYjUqFoGpvaVjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798120486;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
-	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
-	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
-	bh=0G557Npxb2lT+z0qLT7wvdEtSma3S/sTdON/EQW2O8g=;
-	b=ER2O1bEJo/dSUwOawqPF3FzDs7jliRSgyWbGhx0Q/otv/IXdMJHylFeJuRCcEW2Wi0am
-	 kGkrqGVfvx7SQXtpMQCGWEYb3unklhns3GMCWwG4m2RBDHiecKg3F4YmDlOtPyFWdib0I
-	 TeP7D4FewGT9YsuQjoNZKPWDJ2D0t0VUKlVyL4KNw2JW3xNJK0BNS8/ZFjIA9iaOys2MU
-	 /hfBWwr55fNgRm/lESALA86qzV+AS5wZUH3593yfJUzYAeRbdDqmCfwrtA8cMLkUGvteg
-	 0ybemDZpUW+Fh4k1sgOmjAoY0ThjwcRvRuFrMVcX9a8XQWP+TM2DcxhEZdFNIOzhUYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798120746;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
+	bh=eDERO0+plM97Ru/EvscMrfFpJVq/8J7zPbbty4xXhKA=;
+	b=GSuJgRpiNUlNFv7YRpNH5xTPQzEYE4EvTTZ6Gn0lEM3r6BAP2c6/JlD/tmouw7nv+2yw
+	 yKdKQT7ATcaKjXp+ZucrTxtaKrrkC5UPE9zlwM8/UqeKLcnqbVdvrdrnqvKFA9SpyM59U
+	 hX+MkO/KTBol6pOUEoAz+GZ4stqisDqg7NNlfBdifzcUQNxKHVIA3CmDvZpHSTq2x0Ewo
+	 dSnr7BYoscwYEYEMPAae9pucvF+N6FZhu1VZjl/S4nwSgYktROTUlRwTyR/gYeqGpZ06m
+	 CPSqqGSF5sAR3CKcQ+k9BBVtq9YE4eUTIb8kWw8qnSLbfJb5nGKB5H1eM0paQb44T+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=OFXB3YvS;
-	arc=none smtp.remote-ip=160.30.148.34
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zpohAON6;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D35F606A31A;
-	Thu, 24 Dec 2026 13:54:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D35F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 095D0606A31A;
+	Thu, 24 Dec 2026 13:59:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 095D0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=OFXB3YvS
-Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jw9N36vLgz5BNRx;
-	Thu, 24 Dec 2026 21:54:43 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1798120484;
-	bh=NZplT1mx4hRszQkl3YV7Y+HTfHOb0H7BTnW65lc3ClA=;
-	h=Date:From:To:Cc:Subject;
-	b=OFXB3YvShC5rtxsd4SgOpC1o0zRQTc7aBiMo/6LCYwrPR7kOyqUJg06aWykXdD1z4
-	 CKsqK7xY4uhWnv51cMPVopLR4v09tISYHPYu5LD2VoaZuP05X/xB9gYSh2BIS3fILf
-	 8G3PQxjkD+92ouiMk4Pb+7z7HXE/DYz/jEIJH4HcAYWvkThhhZaqumW5drxcDb/yfc
-	 Jg6PUBtCZEsFFy/bs21wXhfLgxpsWsJE5CudFy9xiS+g5NnJy/BAnbvJqv2fHcbE+u
-	 Y4IRf1779o/RYEfikMkjPep2xjoahFVxU5ey6hB7GXoYijqIzfRIMVNITMaDvcoOYp
-	 6SX9venOFBRYg==
-Received: from xaxapp02.zte.com.cn ([10.88.97.241])
-	by mse-fl1.zte.com.cn with SMTP id 6BODsc1P032895;
-	Thu, 24 Dec 2026 21:54:38 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp01[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Thu, 24 Dec 2026 21:54:40 +0800 (CST)
-X-Zmail-TransId: 2af96b2d2420916-9cefb
-X-Mailer: Zmail v1.0
-Message-ID: <20261224215440323UBkiMM4_j79ZNq-ZtpVxN@zte.com.cn>
-Date: Thu, 24 Dec 2026 21:54:40 +0800 (CST)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zpohAON6
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 084B04E41A33;
+	Thu, 24 Dec 2026 13:59:04 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id B626D604ED;
+	Thu, 24 Dec 2026 13:59:03 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3204B103C12BD;
+	Thu, 24 Dec 2026 14:58:54 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1798120741; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=eDERO0+plM97Ru/EvscMrfFpJVq/8J7zPbbty4xXhKA=;
+	b=zpohAON6vTm1C1yBxA3OgueTy9eV6iXlZ5O1s2YaTuV+uxYrnc+n1Rdx7YvCklazqqIVXB
+	VEvN6nQEFOyuAFUe0I8/4T2YklGHEO+o9/u94QxjBv6Iuxujb1yfXWM2zb2PMeccFWsK6O
+	n5/SyBu8MBKa57Fju7tS9/eKqimP7Ncpp2VQyrboMMp9+vATo/qaKK7T8zsGmwBnVHScq8
+	PVhZb9pTwRPgZo3yUA0gHBQgTLJpxuo4NfgcecaVpgQi9/CQUzLxjzY/PXWPfafEZgTbC1
+	deihlZuqOLlnBmh6J/nsuZdD6meRd6t82P3lLGMrcSMzjyTdn5KuohuWaAHuAA==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Jerome Brunet <jbrunet@baylibre.com>
+Cc: Stephen Boyd <sboyd@kernel.org>,  Brian Masney <bmasney+clk@redhat.com>,
+  Jerome Brunet <jbrunet+clk@baylibre.com>,  James Hogan
+ <jhogan@kernel.org>,  Mike Turquette <mturquette@linaro.org>,  Michael
+ Turquette <mturquette@baylibre.com>,  Krzysztof Kozlowski
+ <krzk@kernel.org>,  Marek Szyprowski <m.szyprowski@samsung.com>,  Ulf
+ Hansson <ulfh@kernel.org>,  Sergio Paracuellos
+ <sergio.paracuellos@gmail.com>,  Heiko Stuebner <heiko@sntech.de>,  Neil
+ Armstrong <neil.armstrong@linaro.org>,  Kevin Hilman
+ <khilman@baylibre.com>,  Martin Blumenstingl
+ <martin.blumenstingl@googlemail.com>,  Jonathan Corbet <corbet@lwn.net>,
+  Shuah Khan <skhan@linuxfoundation.org>,  Randy Dunlap
+ <rdunlap@infradead.org>,  Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+  linux-clk@vger.kernel.org,  linux-kernel@vger.kernel.org,  Stephen Boyd
+ <sboyd@codeaurora.org>,  linux-arm-kernel@lists.infradead.org,
+  linux-rockchip@lists.infradead.org,  linux-amlogic@lists.infradead.org,
+  linux-doc@vger.kernel.org
+Subject: Re: [PATCH 4/9] clk: report a refused parent switch from
+ clk_set_rate()
+In-Reply-To: <20261218-clk-ccf-range-fixups-v1-4-3c515a04a7f4@baylibre.com>
+	(Jerome Brunet's message of "Fri, 18 Dec 2026 20:05:10 +0100")
+References: <20261218-clk-ccf-range-fixups-v1-0-3c515a04a7f4@baylibre.com>
+	<20261218-clk-ccf-range-fixups-v1-4-3c515a04a7f4@baylibre.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Thu, 24 Dec 2026 14:58:53 +0100
+Message-ID: <87mrpu4w6a.fsf@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,100 +84,28 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <kbusch@kernel.org>, <axboe@kernel.dk>, <hch@lst.de>, <sagi@grimberg.me>,
-        <linux-nvme@lists.infradead.org>
-Cc: <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: =?UTF-8?B?W1BBVENIIHYyXSBudm1lOiByZWplY3QgYW4gaW52YWxpZCBOU0lEIGluIHRoZSBhY3RpdmUgbmFtZXNwYWNlIGxpc3Q=?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl1.zte.com.cn 6BODsc1P032895
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.132 unknown Thu, 24 Dec 2026 21:54:44 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B2D2423.000/4jw9N36vLgz5BNRx
+MIME-Version: 1.0
+Content-Type: text/plain
+X-Last-TLS-Session-Version: TLSv1.3
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+On 18/12/2026 at 20:05:10 +01, Jerome Brunet <jbrunet@baylibre.com> wrote:
 
-nvme_scan_ns_list() trusts the NSID list returned by the target.  The
-list must be ascending and zero-terminated, with no broadcast NSID, and
-the driver assumes the entries are valid while using each entry as the
-cursor for the next Identify:
+> The hardware can refuse a parent switch during a rate change. In this
+> case, clk_change_rate() continues as if the clock has the new parent,
+> and clk_set_rate() returns 0. A failure of clk_pm_runtime_get() is also
+> silent. In the two cases, the notifiers that got PRE_RATE_CHANGE get
+> POST_RATE_CHANGE for a change that did not occur, or get no other event.
+>
+> Return the first error from clk_change_rate(). The clock that cannot
+> change and the clocks below it get ABORT_RATE_CHANGE. The remaining part
+> of the plan is still applied, and the rates are then recalculated.
+>
+> The parent that CLK_OPS_PARENT_ENABLE enables is now released before the
+> clock is gated again. This has no effect on the hardware, because an
+> enabled clock keeps its parent enabled.
+>
+> Fixes: 71472c0c06cf ("clk: add support for clock reparent on set_rate")
+> Fixes: 9a34b45397e5 ("clk: Add support for runtime PM")
+> Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
 
-	if (prev + 1 < nsid)
-		nvme_remove_nsid_range(ctrl, prev, nsid);
-	prev = max(prev + 1, nsid);
-
-If the target reports 0xffffffff and the 1024-entry page has no zero
-terminator, prev stays at 0xffffffff: prev + 1 wraps to 0 and max()
-leaves prev at 0xffffffff again, so the next Identify is issued with the
-same NSID.  A target that keeps returning such a full list therefore
-makes the loop never end.  If 0xffffffff is the first entry, the range
-removal also deletes every namespace.  The scan holds ctrl->scan_lock
-for as long as the loop runs, which blocks commands that need the lock
-and makes controller teardown hang in flush_work(&ctrl->scan_work).
-
-Reject the list as soon as an entry is not strictly greater than the
-previous one, and never accept the broadcast NSID.  A conforming target
-returns an ascending list of real NSIDs, so nothing changes for it.
-Stop the scan at the free label instead of out, the same way the
-Identify failure path does, because an invalid list cannot be trusted
-to describe which namespaces are stale.  This skips the trailing
-stale-namespace removal based on the invalid list; entries before the
-invalid one have already been processed.
-
-Fixes: 4005f28d25cb ("nvme: avoid an Identify Controller command for each namespace scan")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
----
-Changes in v2:
-- Stop the scan at the free label instead of out, so the trailing
-  stale-namespace removal is skipped for an invalid NSID list.
-- Fix the Fixes tag and clarify the wraparound and full-page conditions
-  in the commit message.
-
-v1: https://lore.kernel.org/all/20261223170409914RGKb6BdVwpLfnSn8Ld5P4@zte.com.cn/
-
-Tested on 7.4.0-rc6-next-20261221 (QEMU/TCG guest) with an nvmet-tcp
-target whose Identify Namespace List handler returns NVME_NSID_ALL for
-every entry (test-only hook).
-
-The guest connects and counts the Identify commands and invalid NSIDs
-reported within 3 seconds:
-
-                            unpatched              patched
-  identify_calls            12                     1
-  invalid_nsid              0                      1
-
-The unpatched host never rejects the list and keeps issuing Identify
-with min_nsid=0xffffffff; the patched host stops at the first entry.
-The invalid list is injected by a test-only hook; a controller returning
-it is not expected in practice, but the list is not validated today.
-
- drivers/nvme/host/core.c | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index cb2773773398..fc0be9c03af5 100644
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -4684,6 +4684,12 @@ static int nvme_scan_ns_list(struct nvme_ctrl *ctrl)
- 
- 			if (!nsid)	/* end of the list? */
- 				goto out;
-+			if (nsid == NVME_NSID_ALL || nsid <= prev) {
-+				dev_err(ctrl->device,
-+					"invalid NSID %#x in NS list\n", nsid);
-+				ret = -EINVAL;
-+				goto free;
-+			}
- 			async_schedule_domain(nvme_scan_ns_async, &scan_info,
- 						&domain);
- 			if (prev + 1 < nsid)
-
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
--- 
-2.27.0
+Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
