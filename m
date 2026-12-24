@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798140138;
-	b=ddT1I+fCCOhodO5+euTIauRHa179sP3NhDqWNKQ85AoL7jbGQj685SEu0NYeC0o0LX7m
-	 wFZdshSlKKKtluhPzXFUBsB+e4z3EFm50ZBel/KB3W00jDwzNHYWrjr2XlI+qG3vV3e1k
-	 qpNDKX6XdcyXtgyOF4rI6LTlTYi0ntbUe/pnu4sopfHK+cRRGym+uuIPFpmt0vBjAGNxb
-	 A2bjU12hJxXtNeMiOU0XaXIsCnLKdtGGn0Y8LBx2zy3erjbvEDP8S2oFDG3WWCqWfg4Ur
-	 unSy13vZo4llPw8nuSBpO1MIlLpkHX0grkUlQAR4d6JQWpRExn2E2zBwRimgV2noJKw==
+	t=1798140170;
+	b=nZnxLACSAOVo+PGKtSU38Tq0C/qR6/u1hqvx2/CqfSSYjbRb4QJczjpXpjZXFn2APCbd
+	 qF53aN5BYJBjH5PeSHoZ7Y9Po7+QLo1XhSCyJmb2EwIUzglnFuVcJyhH3ZmBt1Ax0ZwPd
+	 GJ+ysV2R6CjyMNQeUB2/l7HTkiW4nvyBHGTBb/0BTPRfWC9TKpqbYabYOdqtbDnK4qhnB
+	 9CRtjNSDXXuDoXDTeWwF1PyKociU+TXGEvi7t2syvPZKyNxHXT+5REiZEYK836bY2IuZv
+	 0QbkGMA8ONMqz/m8g/7skgcfYoG599oFvgFmMydDugJyIPm++tqcL5F2GfE8UAnOQGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798140138;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=3J7UqvjhlWwcM/kkIUneI6QcbY0iKUv+h1Hio5K9P7o=;
-	b=eZHjnzh3IwRl5d7w2CaAXy50+tFIFHZR0ZpsMUlN3IRJw3t71Tm9aTjsKBlhOX0pfTei
-	 /1DTUvm8vLjxoEHBvZXvsPsAQPEbm3N09sv6v/kUtBHUnI8FebNWdh1fXP/94vqYRo25+
-	 jBRp9AHB0Rqq085O3MSeJ0d8k5YqMFKBl1NlDRnloNL/oqPxZL4uYYKje/WOzzc6Uhcgl
-	 hGhpViR7pYQDQzQH948R5IyR56tEOONF3AQUoDOec4Q55DyuxG1JwG6yoaDPCwl3zkoey
-	 E+eFxXFwXMWhzgSj99qzcPPdoI5sWXqRU3V85XjES6tQdT5+33xLfQ7iONZM7tNB2nw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798140170;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=OVVdZt/ypakPtDpU4/5Fxz0qUkxF5Yh8hHQgFGTyUVA=;
+	b=U2zDi1b1yAiIje37j720edTmob0OwUugCnGbJr8dOcmjtThX2JEPDGAWTZOS4SJNDDGO
+	 lfZACHOsbamcZP2VnqfzqneVgV6N3LoGe9AxqL+sRXKsOqLx0B7M76Mz5I1jU5Qc6duOZ
+	 eyZPRkI0lK4HaM/N6+mB8e+15QlZGLKXvzSmZfNIVYzDGBf/MmnsChGNcCI4uQGSKk0qa
+	 cduCVx4lrQyYYzCFU+hu0uqYu6AfxMbMi1M7zc6B8bTD9I3hToN5yHBJ7A8jQg4gUw4L5
+	 6QHx9J0N6+md/K5WzVjEnLXPIuwT+h8+qSoLX01jRkj+nzMTivFfDP20aboPbaou1og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G2pm1dWE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gH7byGjb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9589D606A324;
-	Thu, 24 Dec 2026 19:22:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5E87606A31A;
+	Thu, 24 Dec 2026 19:22:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G2pm1dWE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3630F1F000D9;
-	Thu, 24 Dec 2026 19:22:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gH7byGjb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A0281F000D9;
+	Thu, 24 Dec 2026 19:22:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798140138;
-	bh=3J7UqvjhlWwcM/kkIUneI6QcbY0iKUv+h1Hio5K9P7o=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=G2pm1dWEM1K9VDGYUgCNWmbxv1uM9S8Qa+QaiNW8P97Al5lIKrxbXtwZgtw1KfKb7
-	 7HxW/6tyHVC9K8v6Ohd8Rr5bQL1hU5jIQlb2Y1xpUG7RqOoMBC5/fb+jxvo5UivuC6
-	 CVoNze5wxXxI3KC8umcR+jvMxWFzBhnCdZMbUK1EJiYk0zJS0Z/eLknMpGEjtpQoqa
-	 UnHwEhNVI4sU83c+2RJnKMHBboxk0vmX2VPn8ulHEsuqClZEbuSJ6kpeAIu00aOE2s
-	 +8CDf6ad8fupkP4JA3cFKMYHYPALKxOh0yRUKp2tSAvvojdo1fR/lYzNJquhTbURsv
-	 SoB5EXQ0I7PUQ==
-Message-ID: <sashiko-outbox-287651@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 31/33] MIPS: KVM: allocate the wired guest TLB array
- at vCPU creation
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?VGjDqW8gTGVicnVu?= <theo.lebrun@bootlin.com>
-Cc: linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, linux-gpio@vger.kernel.org, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261224-rt-mips-preempt-rt-v2-31-be8ce9341ef3@bootlin.com>
-References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
- <20261224-rt-mips-preempt-rt-v2-31-be8ce9341ef3@bootlin.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798140169;
+	bh=OVVdZt/ypakPtDpU4/5Fxz0qUkxF5Yh8hHQgFGTyUVA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gH7byGjbBURmk58uvuXSFjsoVKU2mYK+iAaKWI8fHxtFx12HVBlGynHd8fKR7cUoF
+	 3EPtnvPsVPUHDTY7lDA8I2WCdsuWGqQ4f+zrChA0whHL/dH+PjbvbX+JrJK+I0a8kZ
+	 2i6ia2a4MXnRd75EMhiTnXBfocQ3gRgCwx6GKWfmPdzqLhBtm2aN/rFPXP4w7V/nW3
+	 KzJU1PLZVHC24X4YlFtCScZsAxh3rW/0qlERKR8vKLW8I3BUBOq5Z1IqgU1wrtcq6W
+	 e5VpbH1ucM85Bf/Yfy1Vd9I9Z7Ph5nXAIu6abMWMVVNG1ZQ4tByoU2GCT/4GggqSu5
+	 dHethuqer3/6w==
+Date: Fri, 25 Dec 2026 00:52:40 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Bjorn Helgaas <helgaas@kernel.org>, linux-pci@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>, 
+	Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>, Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
+	David Matlack <dmatlack@google.com>, Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, 
+	Arnd Bergmann <arnd@arndb.de>, Niklas Cassel <cassel@kernel.org>, 
+	Sebastian Reichel <sebastian.reichel@collabora.com>
+Subject: Re: [GIT PULL] PCI changes for v7.5
+Message-ID: <ay1laqjLLcimnjYA@debian>
+References: <20261223210358.GA4064065@bhelgaas>
+ <CAHk-=wiFuSMO_+JfW6ZwNLambKxfLjfcA6cwkKDG+YRdey-TZg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,106 +63,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 19:22:17 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAHk-=wiFuSMO_+JfW6ZwNLambKxfLjfcA6cwkKDG+YRdey-TZg@mail.gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] MIPS: KVM: Octeon III root TLB state not rolled back on VTLB
-  size mismatch
-- [Low] MIPS: KVM: kvm_vz_guest_vtlb_size lacks __read_mostly causing
-  false sharing
---
+Hi Linus,
 
-commit 91a8cb88a94f77dfe999c344e648bae0ff1505da
-Author: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+On Thu, Dec 24, 2026 at 09:08:08AM -0800, Linus Torvalds wrote:
+> On Wed, 23 Dec 2026 at 13:04, Bjorn Helgaas <helgaas@kernel.org> wrote:
+> >
+> > Xianhu Tan (1):
+> >       PCI/PME: Reject invalid PMCSR when checking PME status
+> 
+> So I did an emergency revert of this commit, because it *seems* to be
+> the cause of problems on my workstation.
+> 
+> Normally I'd do a full bisect and verify and do more testing, but it's
+> the morning of Christmas Eve, and I really need this machine to work
+> and do some last small things before shutting things down, and that
+> means that I did this revert on a strong suspicion rather than any
+> truly solid proof.
+> 
+> The revert commit gives a bit more details, but the gist of it is this:
+> 
+>     What seems to happen is that the PME comes from a device behind a
+>     suspended bridge, so reading PMCSR returns all ones.  That used to look
+>     like PME_STATUS and PME_ENABLE both being set, so by pure luck
+>     pci_check_pme_status() returned true and the caller resumed the device,
+>     which then clears the PME.
+> 
+>     Now it returns false, nothing resumes the device, and it just keeps
+>     resending the PME.
+> 
 
-MIPS: KVM: allocate the wired guest TLB array at vCPU creation
+The log in your revert has:
 
-This patch pre-allocates vcpu->arch.wired_tlb in kvm_vz_vcpu_init() sized
-to kvm_vz_guest_vtlb_size, frees it in kvm_vz_vcpu_uninit(), and moves the
-kvm_vz_guest_vtlb_size initialization outside the switch statement so
-Octeon III sets it too.
+    pcieport 0000:40:03.1: PME: Spurious native interrupt!
 
-> diff --git a/arch/mips/kvm/vz.c b/arch/mips/kvm/vz.c
-> index ccab4d76b1265..ba660bd8d7876 100644
-> --- a/arch/mips/kvm/vz.c
-> +++ b/arch/mips/kvm/vz.c
-> @@ -2461,22 +2461,10 @@ static int kvm_vz_check_requests(struct kvm_vcpu =
-*vcpu, int cpu)
->  static void kvm_vz_vcpu_save_wired(struct kvm_vcpu *vcpu)
->  {
->  	unsigned int wired =3D read_gc0_wired();
-> -	struct kvm_mips_tlb *tlbs;
->  	int i;
-> =20
-> -	/* Expand the wired TLB array if necessary */
->  	wired &=3D MIPSR6_WIRED_WIRED;
-> -	if (wired > vcpu->arch.wired_tlb_limit) {
-> -		tlbs =3D krealloc(vcpu->arch.wired_tlb, wired *
-> -				sizeof(*vcpu->arch.wired_tlb), GFP_ATOMIC);
-> -		if (WARN_ON(!tlbs)) {
-> -			/* Save whatever we can */
-> -			wired =3D vcpu->arch.wired_tlb_limit;
-> -		} else {
-> -			vcpu->arch.wired_tlb =3D tlbs;
-> -			vcpu->arch.wired_tlb_limit =3D wired;
-> -		}
-> -	}
-> +	wired =3D min(wired, kvm_vz_guest_vtlb_size);
+I don't know the bus topology of your machine, so I'm going by your description
+of a device behind a suspended bridge. That also matches the 100ms repeat you
+observed. A Function that has sent a PM_PME, keeps resending it every ~100ms
+until software clears its PME_Status bit (PCIe r7.0 sec 5.3.3.3.1).
 
-[Severity: Low]
-Should kvm_vz_guest_vtlb_size be marked __read_mostly now that
-kvm_vz_vcpu_save_wired() reads it on every vCPU exit?
+The PMCSR read comes back as ~0 because a Switch or Root Port in a non-D0 state
+terminates all Type 1 Configuration Requests as Unsupported Requests (PCIe r7.0
+sec 5.3.1). After 85658db5ce93, pci_check_pme_status() returns false for ~0, so
+neither the device nor the bridges above it get resumed. Thus, PME_Status is
+never cleared and the device keeps resending the PME every ~100ms. I don't know
+yet why the GPU falls off the bus later.
 
-It is currently placed in .bss immediately after last_vcpu[] and
-last_exec_vcpu[], which are written on every vCPU load and run in
-kvm_vz_vcpu_load() and kvm_vz_vcpu_load_tlb().  Sharing a cacheline with
-those arrays can cause cross-CPU false sharing on SMP systems.
+Below is a quick fix to test this. It resumes the device's upstream bridge
+before reading PMCSR. 85658db5ce93 is included for convenience. If it works,
+the "Spurious native interrupt!" message should no longer repeat after locking
+the screen (maybe the occasional log will also go away). Could you also share
+'lspci -tv'?
 
-[ ... ]
+The same problem exists in other PMCSR readers as well. If this fix works, then
+those should also be fixed in a proper patch.
 
-> @@ -2926,20 +2914,20 @@ static int kvm_vz_enable_virtualization_cpu(void)
->  		guest_mmu_size =3D mmu_size - num_wired_entries() - 2;
->  		guest_mmu_size =3D kvm_vz_resize_guest_vtlb(guest_mmu_size);
->  		current_cpu_data.guest.tlbsize =3D guest_mmu_size + ftlb_size;
-> -
-> -		/*
-> -		 * Write the VTLB size, but if another CPU has already written,
-> -		 * check it matches or we won't provide a consistent view to the
-> -		 * guest. If this ever happens it suggests an asymmetric number
-> -		 * of wired entries.
-> -		 */
-> -		if (cmpxchg(&kvm_vz_guest_vtlb_size, 0, guest_mmu_size) &&
-> -		    WARN(guest_mmu_size !=3D kvm_vz_guest_vtlb_size,
-> -			 "Available guest VTLB size mismatch"))
-> -			return -EINVAL;
->  		break;
->  	}
-> =20
-> +	/*
-> +	 * Write the VTLB size, but if another CPU has already written,
-> +	 * check it matches or we won't provide a consistent view to the
-> +	 * guest. If this ever happens it suggests an asymmetric number
-> +	 * of wired entries.
-> +	 */
-> +	if (cmpxchg(&kvm_vz_guest_vtlb_size, 0, guest_mmu_size) &&
-> +	    WARN(guest_mmu_size !=3D kvm_vz_guest_vtlb_size,
-> +		 "Available guest VTLB size mismatch"))
-> +		return -EINVAL;
+```
+diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+index 691dd3013c92..ab4d40500bf9 100644
+--- a/drivers/pci/pci.c
++++ b/drivers/pci/pci.c
+@@ -2471,6 +2471,9 @@ bool pci_check_pme_status(struct pci_dev *dev)
 
-[Severity: Low]
-If this check fails on CPU_CAVIUM_OCTEON3, does returning -EINVAL here
-leave that CPU's root TLB halved?
+        pmcsr_pos = dev->pm_cap + PCI_PM_CTRL;
+        pci_read_config_word(dev, pmcsr_pos, &pmcsr);
++       if (PCI_POSSIBLE_ERROR(pmcsr))
++               return false;
++
+        if (!(pmcsr & PCI_PM_CTRL_PME_STATUS))
+                return false;
 
-The CPU_CAVIUM_OCTEON3 branch above already writes c0_cvmvmconfig and
-updates current_cpu_data TLB sizes.  Because kvm_enable_virtualization_cpu()
-leaves virtualization_enabled false on error,
-kvm_vz_disable_virtualization_cpu() never runs to restore them.
+diff --git a/drivers/pci/pcie/pme.c b/drivers/pci/pcie/pme.c
+index 56c22e416788..f2141b874d42 100644
+--- a/drivers/pci/pcie/pme.c
++++ b/drivers/pci/pcie/pme.c
+@@ -181,6 +181,18 @@ static void pcie_pme_handle_request(struct pci_dev *port, u16 req_id)
+        up_read(&pci_bus_sem);
 
-Checking kvm_vz_guest_vtlb_size before mutating c0_cvmvmconfig, or calling
-kvm_vz_disable_virtualization_cpu() before returning, would avoid leaving
-the host CPU with a halved root TLB.
+        if (found) {
++               struct pci_dev *bridge = pci_upstream_bridge(dev);
++
++               /*
++                * A Switch or Root Port in a non-D0 state terminates Type 1
++                * Configuration Requests as Unsupported Requests (PCIe r7.0,
++                * sec 5.3.1), so PMCSR reads ~0 unless the bridges above the
++                * device are in D0. So resume the upstream bridge of the device
++                * before reading PMCSR.
++                */
++               if (bridge)
++                       pm_runtime_get_sync(&bridge->dev);
++
+                /* The device is there, but we have to check its PME status. */
+                found = pci_check_pme_status(dev);
+                if (found) {
+@@ -190,6 +202,10 @@ static void pcie_pme_handle_request(struct pci_dev *port, u16 req_id)
+                        pci_wakeup_event(dev);
+                        pm_request_resume(&dev->dev);
+                }
++
++               if (bridge)
++                       pm_runtime_put(&bridge->dev);
++
+                pci_dev_put(dev);
+        } else if (devfn) {
+                /*
+```
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-rt-mips-pr=
-eempt-rt-v2-0-be8ce9341ef3@bootlin.com?part=3D31
+- Mani
+
+-- 
+மணிவண்ணன் சதாசிவம்
