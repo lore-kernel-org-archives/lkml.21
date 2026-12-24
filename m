@@ -1,54 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798111124;
-	b=17Fhl+F/7fE8diWiLRiQwNCki/k/7o7A9xr/+xFRseLGHS/W8jkDj2IMfwE2fhIcJcTP
-	 nnu11IXPPvDBUN7u0Rc6jj5107L5HVY82cj4DaRcRZf1Bm5PzoRiTCvPIiMu5U31csjvv
-	 tIJT6AyjUnexLP9YUnrDbh2i7190fnuLyH4eifevJhUUPTY2n1pXti3TUINf2SgR15hs9
-	 7GP4ltJ4BtrV/HfiMZSDsnMp3oX3VM5/PMIn0gUeV3UcGEvfX/m7p5XioGv5k66yBY1Mc
-	 z/qcMzVAyYlSG4VCaOF42sMCmg5fl/J1VtQdbJHN2cmK52KzSqaaVdcUGloK5jWwQpQ==
+	t=1798111146;
+	b=PIE6HhHzTrhjkCiYpwUo8eTWtLNggVWNRQYw+QWlm+IMBaIHdUFUv/Np5LhsTyGBt4qW
+	 XglR3WXq5l2BOMXgjnc1gfeD863rHgOjpP8q2XbYM7dD32I0JxHLU+W+Hr5imDVEVKSld
+	 Z4cEVUSAEHsAYopCvyh6VnrVXsiquTsudaegmtFkEYvbMi9+LKHFgiZkeU3oBMeflZn/6
+	 zG9moPYy3xNxA2ot+/eUxfnBW9Va3P8MpRVZUZxF/cUNTn2aOT6XrBjWKH834+6qpKyx0
+	 JnpBS9TWjIz5ZthSHTPcP02vHXvqaCShRRAlCl5clGIYJVzzcr2YwylvW7qNSSVyQSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798111124;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=FXi1pts/SNIfCnk5Nh6V13lFi4wk/C5D2zDrUHEghXs=;
-	b=bf4/hY9KkwybsrFLlRXCYD+DOdw5aa0mA9qobDqGFYq1bz5Dog2uKPqLAnGCzv3cEA1E
-	 WSZmSvH1TSC96tK87GeexQHrNS2ZfdeC2LTRRf7BqDAnBMwz3do4ljALXpKm3xIT4I7cK
-	 Yc7uOPpcLwDVXTp/SPctbAqqgXHTUmS+LMYs1f1kHrbviP1A1SfuRX4wspOUS33aovtUi
-	 Sa9u52lsKkRwp8wSAVoeCNljDRy9JkblvlBZ7s22VONATg4+0su/ZAGwx7YJ+HGeg/Qqk
-	 pTPPEY+mC/WFS3019+/tsRvT0Xcxj+eOfaXbPY7lyGQo9ZH1Im5P+mAWDlLQxU0mf8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798111146;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=HmoRZhqKPWQoYcre7pB5+lL+CiupViq9+JYck5WrKto=;
+	b=TeVTiqQPIi0diP0mQzRx77rUor8+AzEL4gGSlOBBlCm3ztYRwmoLrYYOUHNrMylr7LJK
+	 6Uy3JnsUrVquTY+MixOKZ4b9QAyaHUtrasUljfZpO4b5tkPxdUp0XuvoULil/Qdav/jy6
+	 ozY2cNO3bh+sJxuQKVp6UXH7LIIUtVv4UpT8KDe8fLTPkiqUOy3w8JiFuNPqE6qAf1/3H
+	 Gm5NyXhtz7SdQodtoGl4XoQf/I7/ReiCHEM7RnF48YHCTMb03WnhgvtZretbjLLC+2J2V
+	 8VwUcfwK5D8p15OPWOsoklfKjo5hfNkaup6P49M9N21xqtmcVBmYmapZCuohBKcMaEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ml1ShVem;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6A22606A322
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:18:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6A22606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-585ff0857bcso2535566b6e.2
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 03:18:43 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798111123; x=1798715923;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FXi1pts/SNIfCnk5Nh6V13lFi4wk/C5D2zDrUHEghXs=;
-        b=BcRMAC7+0F628Bp/VDAevaaXrFBytWnHMxu+XIQ7pQAiLEio/E/3GeQbTSM6J9a3Jk
-         3HfLYiAqvtlurj0nGUUdFsOS7YLIpczXH0LITPBkbQmA0YEMcb6uWdJkqFHZdkI4SaMT
-         uqjgUGxbsD9b91TMq4JSZj4HURGxIJFZzU4/kj7pYdRfl4QXiyh7u7esUIyzkDNpy8WR
-         c8wUwnndlEnsSF52gXp9MSTfOxBSXN64ZpqcbERLJBacbnJH8L9hysJXHk0ValOaglTR
-         XcEHtlx7wab3BTNuKEBBBx5Fylc1EICpyBNQKWb3oBf3URpxNMXsQ3+2T/TifCaG1g2m
-         Uy4g==
-X-Forwarded-Encrypted: i=1; AL+hErGNj0r2rq6tua5U7obL1wITSIimLbTChU72PgJw/KzaFRxLNTZP9y3mkNJ2UeAzc4G2Xpt16q9swqMfTyA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH4+Jey6NJpM3J/Ei+IA/kon+tqMxWvo+KYvkekn33JvqAgpqpS
-	DTVjASIraVPX/EjqeRgCMB2Wk03cPlf+i00N5tzy4O1PuxX6VQk6hs+GG+eoE4WT8146K3nUtOI
-	icJQT3Ba9zuwlMkNrxmK1KhDltdoItgN3HrGpctqu90HVa++PVJ9jg7/piOo=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD8EC606A691
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:19:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD8EC606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ml1ShVem
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO9UID32059118;
+	Thu, 24 Dec 2026 11:18:48 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=HmoRZh
+	qKPWQoYcre7pB5+lL+CiupViq9+JYck5WrKto=; b=Ml1ShVemzA0DGedn5fDiNx
+	gxf/b/rTvT6V/J/17acg1SrJlaUtjPtJlYdzrR9GqGVj2PB0z5og/GbhRkqkQGNc
+	94QzOoRefNRp8fbIffULbA2dVyD94QHNGzrDeRMGLffBZSyvt5td0FK2WC7ULbM7
+	7TLJ4sv/24mZ4PIl+JVErIy8Y3YfC0REq0LNPnaw1LTSOR7Q+h18XlPlF8zCoub6
+	5hUrzoVL6OY4XlKcBScjwv+l6Y8KA8iXvmBULY+4NCUXnN4GxSk2WmSQ5Z84JYZy
+	FKGUt0oRRF0XiCs5Kr/uIzU21ZOuBIYFZXrZ1G0VRCSZZ/44RiuQcrs9C5i2MBxQ
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2uf32xb-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 24 Dec 2026 11:18:47 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO94JKY3486533;
+	Thu, 24 Dec 2026 11:18:46 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jqswtq2ws-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 24 Dec 2026 11:18:46 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BOBHnsJ14221968
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 24 Dec 2026 11:17:50 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9D0465805E;
+	Thu, 24 Dec 2026 11:18:44 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9C8BD5805A;
+	Thu, 24 Dec 2026 11:18:40 +0000 (GMT)
+Received: from [9.43.125.75] (unknown [9.43.125.75])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Thu, 24 Dec 2026 11:18:40 +0000 (GMT)
+Message-ID: <fc7672c6-ceb2-4f42-8536-3a65b13d85a9@linux.ibm.com>
+Date: Thu, 24 Dec 2026 16:48:39 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,361 +86,349 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:3084:b0:582:dcbc:e702 with SMTP id
- 5614622812f47-5899cdbc388mr7621504b6e.37.1798111122887; Thu, 24 Dec 2026
- 03:18:42 -0800 (PST)
-Date: Thu, 24 Dec 2026 03:18:42 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2cff92.53970c4d.2a0f3.0018.GAE@google.com>
-Subject: [syzbot] [rdma?] KASAN: slab-use-after-free Read in ib_mad_post_receive_mads
-From: syzbot <syzbot+dc85416c4f95590b306a@syzkaller.appspotmail.com>
-To: dledford@redhat.com, hal@mellanox.com, hch@infradead.org, hch@lst.de, 
-	ira.weiny@intel.com, jgg@ziepe.ca, leon@kernel.org, 
-	linux-kernel@vger.kernel.org, linux-rdma@vger.kernel.org, 
-	lirongqing@baidu.com, michael.bommarito@gmail.com, sagig@mellanox.com, 
-	syzkaller-bugs@googlegroups.com, yaojiale02@163.com
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] pseries/hotplug: Improve CPU lookup during DLPAR
+ operations
+To: Srikar Dronamraju <srikar@linux.ibm.com>,
+        linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        Michael Ellerman <mpe@ellerman.id.au>,
+        Nicholas Piggin <npiggin@gmail.com>,
+        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: Ritesh Harjani <ritesh.list@gmail.com>,
+        Shrikanth Hegde <sshegde@linux.ibm.com>,
+        Nysal Jan <nysal@linux.ibm.com>, linux-kernel@vger.kernel.org
+References: <20261219023909.859278-2-srikar@linux.ibm.com>
+Content-Language: en-US
+From: samir <samir@linux.ibm.com>
+In-Reply-To: <20261219023909.859278-2-srikar@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA0MyBTYWx0ZWRfX9AwkQdjL+67S
+ vV7pnGu613pskN0Ha37SgwH8c1JyMQjIi0BQLKnvpbEzAl8C60VlqPdQmAkaK8QL+o5i4jlUsCP
+ adR1KaV9zftyFlN8lbBGc1cxbFdj4VPjfMk2NWKr15ML4ISgZicj6BihQcO/vktzCBTdOlrlCHV
+ tp6O0B8CBu1JYl5PpS8gLpkIRld35od54bqcoWOewnM3hSd2ZzSsJ0laL/tPf+P3lTs+mKnXoWS
+ s0NwA0DqdHHUu/vUZReQ2qqYYXDszxw6cSPGDMh0e0kb5AqERTMqCW6LBKR5xPg/rQ1Zb8jeJhl
+ qWvl2LMJ3i1CZh+6qMgDFzIxEkX1IYBYS/Kgo/dKPmcyF1IT1J6ORoNFq904COq74Kir0xr5w0q
+ P5paDR9sH4wgHyNksDpnP6OTvMh6rUJGD/ad3cTF1f5jBOtrPuoFTm2fiKc+qOcI5ddKXnjuIs7
+ lk/uoBhwNyzL+zcOkhA==
+X-Proofpoint-ORIG-GUID: 9kJzLBm3qvR-43ID0qXpyNUS2pTW5YXR
+X-Authority-Analysis: v=2.4 cv=e6qT2qp/ c=1 sm=1 tr=0 ts=6b2cff97 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=ytvYgXzC3OUGd_3Ey1AA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA0MyBTYWx0ZWRfXyIi0nc+u+HmY
+ p9Grf/Cq9DnzbkvhvIOjCPqdyVkbeD93dZskjN//riFVSxLCCNOKINfb/NzxDv4/8H/XcB/wTWx
+ KIT8DzSHRWhGKqzepAPgUfzXxUNz7yk=
+X-Proofpoint-GUID: yARFaN02toyiPm3wpLFy9LvxkojZocXs
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-24_03,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 malwarescore=0 clxscore=1015 priorityscore=1501 adultscore=0
+ suspectscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240043
 
-Hello,
+Hi Srikar,
 
-syzbot found the following issue on:
+On 19/12/26 8:09 am, Srikar Dronamraju wrote:
+> In pseries DLPAR CPU add and remove paths, finds the logical CPU
+> corresponding to each interrupt server by walking cpu_present_mask.
+> Currently, the lookup starts from the beginning of the mask for every
+> thread.
+>
+> Avoid repeatedly searching from the beginning of cpu_present_mask.
+> Remember the previously matched CPU and use it as the starting point
+> for the next lookup. Use for_each_cpu_wrap() so that the entire
+> cpu_present_mask is still searched if necessary.
+>
+> This reduces repeated traversal of cpu_present_mask while preserving
+> the existing lookup semantics.
+>
+> Also add few changes to maintain consistency like pr_warn instead of
+> printk, check for nr_cpu_ids instead of num_possible_cpus(), return
+> -EINVAL, if property not available.
+>
+> Signed-off-by: Srikar Dronamraju <srikar@linux.ibm.com>
+> ---
+> Changes since v1:
+> v1: http://lore.kernel.org/all/20261218054322.698886-2-srikar@linux.ibm.com
+> - pseries_add_processor() now returns -EINVAL if property is not
+>    available or or not enough length. (Shrikanth)
+> - Use pr_warn instead of printk for consistency (Shrikanth)
+> - Checks with nr_cpu_ids instead of num_possible_cpus() (Shrikanth)
+>
+>   arch/powerpc/platforms/pseries/hotplug-cpu.c | 25 +++++++++++++-------
+>   1 file changed, 17 insertions(+), 8 deletions(-)
+>
+> diff --git a/arch/powerpc/platforms/pseries/hotplug-cpu.c b/arch/powerpc/platforms/pseries/hotplug-cpu.c
+> index 640f52b799ab..7dd44acf9a26 100644
+> --- a/arch/powerpc/platforms/pseries/hotplug-cpu.c
+> +++ b/arch/powerpc/platforms/pseries/hotplug-cpu.c
+> @@ -220,9 +220,11 @@ static int pseries_add_processor(struct device_node *np)
+>   
+>   	intserv = of_get_property(np, "ibm,ppc-interrupt-server#s", &len);
+>   	if (!intserv)
+> -		return 0;
+> +		return -EINVAL;
+>   
+>   	nthreads = len / sizeof(u32);
+> +	if (!nthreads)
+> +		return -EINVAL;
+>   
+>   	if (!alloc_cpumask_var(&cpu_mask, GFP_KERNEL))
+>   		return -ENOMEM;
+> @@ -300,6 +302,7 @@ static void pseries_remove_processor(struct device_node *np)
+>   	int len, nthreads, i;
+>   	const __be32 *intserv;
+>   	u32 thread;
+> +	int start_cpu = 0;
+>   
+>   	intserv = of_get_property(np, "ibm,ppc-interrupt-server#s", &len);
+>   	if (!intserv)
+> @@ -310,9 +313,11 @@ static void pseries_remove_processor(struct device_node *np)
+>   	cpu_maps_update_begin();
+>   	for (i = 0; i < nthreads; i++) {
+>   		thread = be32_to_cpu(intserv[i]);
+> -		for_each_present_cpu(cpu) {
+> +		for_each_cpu_wrap(cpu, cpu_present_mask, start_cpu) {
+>   			if (get_hard_smp_processor_id(cpu) != thread)
+>   				continue;
+> +
+> +			start_cpu = cpu + 1;
+>   			BUG_ON(cpu_online(cpu));
+>   			set_cpu_present(cpu, false);
+>   			set_hard_smp_processor_id(cpu, -1);
+> @@ -321,7 +326,7 @@ static void pseries_remove_processor(struct device_node *np)
+>   			break;
+>   		}
+>   		if (cpu >= nr_cpu_ids)
+> -			printk(KERN_WARNING "Could not find cpu to remove "
+> +			pr_warn("Could not find cpu to remove "
+>   			       "with physical id 0x%x\n", thread);
+>   	}
+>   	cpu_maps_update_done();
+> @@ -334,6 +339,7 @@ static int dlpar_offline_cpu(struct device_node *dn)
+>   	int len, nthreads, i;
+>   	const __be32 *intserv;
+>   	u32 thread;
+> +	int start_cpu = 0;
+>   
+>   	intserv = of_get_property(dn, "ibm,ppc-interrupt-server#s", &len);
+>   	if (!intserv)
+> @@ -344,10 +350,11 @@ static int dlpar_offline_cpu(struct device_node *dn)
+>   	cpu_maps_update_begin();
+>   	for (i = 0; i < nthreads; i++) {
+>   		thread = be32_to_cpu(intserv[i]);
+> -		for_each_present_cpu(cpu) {
+> +		for_each_cpu_wrap(cpu, cpu_present_mask, start_cpu) {
+>   			if (get_hard_smp_processor_id(cpu) != thread)
+>   				continue;
+>   
+> +			start_cpu = cpu + 1;
+>   			if (!cpu_online(cpu))
+>   				break;
+>   
+> @@ -371,7 +378,7 @@ static int dlpar_offline_cpu(struct device_node *dn)
+>   			cpu_maps_update_begin();
+>   			break;
+>   		}
+> -		if (cpu == num_possible_cpus()) {
+> +		if (cpu >= nr_cpu_ids) {
+>   			pr_warn("Could not find cpu to offline with physical id 0x%x\n",
+>   				thread);
+>   		}
+> @@ -390,6 +397,7 @@ static int dlpar_online_cpu(struct device_node *dn)
+>   	int len, nthreads, i;
+>   	const __be32 *intserv;
+>   	u32 thread;
+> +	int start_cpu = 0;
+>   
+>   	intserv = of_get_property(dn, "ibm,ppc-interrupt-server#s", &len);
+>   	if (!intserv)
+> @@ -400,10 +408,11 @@ static int dlpar_online_cpu(struct device_node *dn)
+>   	cpu_maps_update_begin();
+>   	for (i = 0; i < nthreads; i++) {
+>   		thread = be32_to_cpu(intserv[i]);
+> -		for_each_present_cpu(cpu) {
+> +		for_each_cpu_wrap(cpu, cpu_present_mask, start_cpu) {
+>   			if (get_hard_smp_processor_id(cpu) != thread)
+>   				continue;
+>   
+> +			start_cpu = cpu + 1;
+>   			if (!topology_is_primary_thread(cpu)) {
+>   				if (cpu_smt_control != CPU_SMT_ENABLED)
+>   					break;
+> @@ -421,8 +430,8 @@ static int dlpar_online_cpu(struct device_node *dn)
+>   
+>   			break;
+>   		}
+> -		if (cpu == num_possible_cpus())
+> -			printk(KERN_WARNING "Could not find cpu to online "
+> +		if (cpu >= nr_cpu_ids)
+> +			pr_warn("Could not find cpu to online "
+>   			       "with physical id 0x%x\n", thread);
+>   	}
+>   	cpu_maps_update_done();
+>
+> base-commit: 18aa406c518c80e1665c73b7295b7c7a4e296a17
 
-HEAD commit:    204d9a62039b Merge tag 'liveupdate-v7.5-rc1' of git://git...
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=10a79687580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=b16324d7008ca785
-dashboard link: https://syzkaller.appspot.com/bug?extid=dc85416c4f95590b306a
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=15a8a687580000
+I tried this patch on the latest upstream kernel and performed basic 
+DLPAR CPU add/remove operations. While testing DLPAR core add 
+operations, I encountered a kernel panic (“corrupted stack end detected 
+inside scheduler”).
 
-The issue was bisected by AI to:
+System Configuration:
+#####################
 
-commit d53e11fdf0538a972ad4f1e5ec315d3e35c1aae9
-Author: Christoph Hellwig <hch@infradead.org>
-Date:   Wed Jan 6 06:46:12 2016 +0000
+Hardware: IBM, POWER8 (architected) pSeries.
+Processor mode: Dedicated mode
+Number of cores: 100
+Memory: 1000 GB
+Kernel: Latest upstream kernel
 
-    IB/mad: use CQ abstraction
+I tested the patch using three different methods to confirm 
+reproducibility. In all three cases, a kernel panic occurred during the 
+DLPAR add operation, though the call traces varied slightly:
+======================================================================
+Case 1: Applied using b4 apply (applied directly via mbox)
+======================================================================
+Applied cleanly on the latest upstream kernel. Upon booting and 
+performing a DLPAR add core operation, the following kernel panic was 
+observed:
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=2c2d66a3-504a-4add-96a6-a7d628ddf0d9
+[ 1119.205676][ T8207] Kernel panic - not syncing: corrupted stack end 
+detected inside scheduler
+[ 1119.205682][ T8207] CPU: 20 UID: 0 PID: 8207 Comm: drmgr Kdump: 
+loaded Tainted: G        W   E 7.4.0-150700.51-default+ #2 PREEMPT(lazy) 
+c1f0f53e08dbbfad13d66e003ebb26ddcb5a0920
+[ 1119.205689][ T8207] Tainted: [W]=WARN, [E]=UNSIGNED_MODULE
+[ 1119.205691][ T8207] Hardware name: IBM,9119-MHE POWER8 (architected) 
+0x4d0200 0xf000004 of:IBM,FW860.A2 (SC860_236) hv:phyp pSeries
+[ 1119.205694][ T8207] Call Trace:
+[ 1119.205696][ T8207] [c00000008d9b13c0] [c0000000012d9320] 
+dump_stack_lvl+0x84/0xc0 (unreliable)
+[ 1119.205733][ T8207] [c00000008d9b13f0] [c000000000231c98] 
+vpanic+0x1b4/0x480
+[ 1119.205746][ T8207] [c00000008d9b1490] [c000000000231fa0] 
+do_panic_on_target_cpu+0x0/0x30
+[ 1119.205757][ T8207] [c00000008d9b14b0] [c00000000134b874] 
+__schedule+0x1d94/0x1da0
+[ 1119.205768][ T8207] [c00000008d9b15e0] [c00000000134bbd8] 
+preempt_schedule+0x48/0x80
+[ 1119.205778][ T8207] [c00000008d9b1610] [c000000000303f0c] 
+vprintk_emit+0x1fc/0x410
+[ 1119.205787][ T8207] [c00000008d9b1680] [c000000000305b10] 
+vprintk+0x30/0x80
+[ 1119.205796][ T8207] [c00000008d9b16a0] [c0000000003056bc] 
+_printk+0x3c/0x50
+[ 1119.205804][ T8207] [c00000008d9b16c0] [c000000000686734] 
+__dump_page+0x124/0x310
+[ 1119.205815][ T8207] [c00000008d9b18a0] [c000000000686958] 
+dump_page+0x38/0xc0
+[ 1119.205825][ T8207] [c00000008d9b1910] [c0000000006f88f4] 
+free_large_kmalloc+0x104/0x140
+[ 1119.205836][ T8207] [c00000008d9b1980] [c0000000001c82c0] 
+dlpar_free_cc_nodes+0x60/0xc0
+[ 1119.205848][ T8207] [c00000008d9b19b0] [c0000000001c82a4] 
+dlpar_free_cc_nodes+0x44/0xc0
 
-AI-generated root cause summary:
-In `drivers/infiniband/core/mad.c`, `ib_mad_port_close()` deletes
-`port_priv->port_list` and immediately destroys and frees the MAD queue pairs
-via `destroy_mad_qp()` (`ib_destroy_qp()`) before calling
-`ib_free_cq(port_priv->cq)`, which is where `cancel_work_sync(&cq->work)`
-cancels the CQ polling workqueue (`ib_cq_poll_work`). Meanwhile,
-`ib_mad_recv_done()` (running in `ib_cq_poll_work` via `__ib_process_cq`) only
-checks `list_empty_careful(&port_priv->port_list)` without synchronization at
-function entry. If `ib_mad_recv_done()` passes that check before
-`ib_mad_port_close()` deletes `port_list`, it can continue executing
-concurrently and call `ib_mad_post_receive_mads()` -> `ib_post_recv(qp_info->qp,
-...)` after `qp_info->qp` has already been freed by `destroy_mad_qp()`, causing
-a slab use-after-free when dereferencing `qp->device->ops.post_recv`.
+======================================================================
+Case 2: Applied using b4 apply (fresh branch / v4 tag)
+======================================================================
+Created a fresh branch using b4 apply <msgid> and built/booted the 
+kernel. When triggering the DLPAR add core operation, the following 
+changeset notifier errors and panic were observed:
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=dc85416c4f95590b306a
+OF: changeset notifier error @/cpus/l2-cache@2041
+[  109.241932][T10179] OF: changeset notifier error @/cpus/l3-cache@3141
+[  109.892022][T10179] dlpar: Could not handle DLPAR request “cpu add 
+index 0x10000460"
+[  109.928801][T10179] Kernel panic - not syncing: corrupted stack end 
+detected inside scheduler
+[  109.928818][T10179] CPU: 5 UID: 0 PID: 10179 Comm: drmgr Kdump: 
+loaded Tainted: G        W   E 7.4.0-rc4-150700.51-default+ #1 
+PREEMPT(lazy) b91b03a03174e06fb1bc7fd74defb56710f33de8
+[  109.928831][T10179] Tainted: [W]=WARN, [E]=UNSIGNED_MODULE
+[  109.928835][T10179] Hardware name: IBM,9119-MHE POWER8 (architected) 
+0x4d0200 0xf000004 of:IBM,FW860.A2 (SC860_236) hv:phyp pSeries
+[  109.928842][T10179] Call Trace:
+[  109.928846][T10179] [c0000000ef5e7270] [c0000000012c6a20] 
+dump_stack_lvl+0x84/0xc0 (unreliable)
+[  109.928858][T10179] [c0000000ef5e72a0] [c0000000002321e8] 
+vpanic+0x1b4/0x480
+[  109.928868][T10179] [c0000000ef5e7340] [c0000000002324f0] 
+do_panic_on_target_cpu+0x0/0x30
+[  109.928876][T10179] [c0000000ef5e7360] [c00000000133849c] 
+__schedule+0x1d6c/0x1d70
+[  109.928884][T10179] [c0000000ef5e74a0] [c0000000013387f8] 
+preempt_schedule+0x48/0x80
+[  109.928892][T10179] [c0000000ef5e74d0] [c000000001346958] 
+_raw_spin_unlock_irqrestore+0x78/0xa0
+[  109.928901][T10179] [c0000000ef5e74f0] [c000000000044be4] 
+rtas_call+0x454/0x4c0
+[  109.928910][T10179] [c0000000ef5e7550] [c0000000001c8af0] 
+dlpar_configure_connector+0xb0/0x340
+[  109.928918][T10179] [c0000000ef5e75f0] [c0000000001d1c30] 
+dlpar_cpu_add+0x160/0x610
+[  109.928927][T10179] [c0000000ef5e76d0] [c0000000001d3510] 
+dlpar_cpu+0x60/0x1e0
+[  109.928935][T10179] [c0000000ef5e7760] [c0000000001c9324] 
+handle_dlpar_errorlog+0x1e4/0x740
+[  109.928943][T10179] [c0000000ef5e7850] [c0000000001c9a5c] 
+dlpar_store+0x17c/0x430
+[  109.928951][T10179] [c0000000ef5e7910] [c0000000012cf23c] 
+kobj_attr_store+0x2c/0x50
+[  109.928959][T10179] [c0000000ef5e7930] [c0000000008d5c30] 
+sysfs_kf_write+0xb0/0xe0
+[  109.928967][T10179] [c0000000ef5e7980] [c0000000008d29e8] 
+kernfs_fop_write_iter+0x1a8/0x2d0
+[  109.928974][T10179] [c0000000ef5e79d0] [c0000000007ad454] 
+vfs_write+0x3a4/0x5e0
+[  109.928982][T10179] [c0000000ef5e7a80] [c0000000007ad880] 
+ksys_write+0x80/0x150
+[  109.928989][T10179] [c0000000ef5e7ae0] [c0000000000333cc] 
+system_call_exception+0x1fc/0x420
+[  109.928997][T10179] [c0000000ef5e7e50] [c00000000000d6a0] 
+system_call_common+0x160/0x2c4
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+dc85416c4f95590b306a@syzkaller.appspotmail.com
+======================================================================
+Case 3: Applied manually on latest upstream kernel
+======================================================================
+Manually applied the patch directly on the latest upstream kernel tree 
+and reproduced the panic:
 
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: d53e11fdf053 ("IB/mad: use CQ abstraction")
+[  147.139719] flags: 
+0xf3ffffe00002000(reserved|node=15|zone=0|lastcpupid=0x1fffff)
+[  147.139724] raw: 0f3ffffe00002000 c00c00003e7ffe08 c00c00003e7ffe08 
+0000000000000000
+[  147.139729] raw: 0000000000000000 0000000000000000 00000001ffffffff 
+0000000000000000
+[  147.139734] Kernel panic - not syncing: corrupted stack end detected 
+inside scheduler
+[  147.139740] CPU: 46 UID: 0 PID: 10295 Comm: drmgr Kdump: loaded 
+Tainted: G        W   E 7.4.0with_latest-upstream-150700.51-default+ #1 
+PREEMPT(lazy) fc6c3f48e1aa9f0c1418266bb3eb779ecf098473
+[  147.139751] Tainted: [W]=WARN, [E]=UNSIGNED_MODULE
+[  147.139754] Hardware name: IBM,9119-MHE POWER8 (architected) 0x4d0200 
+0xf000004 of:IBM,FW860.A2 (SC860_236) hv:phyp pSeries
+[  147.139759] Call Trace:
+[  147.139767] Sending IPI to other CPUs
 
-infiniband rxe_5685_0: ib_create_ah_from_wc error -ETIMEDOUT
-==================================================================
-BUG: KASAN: slab-use-after-free in ib_post_recv include/rdma/ib_verbs.h:4216 [inline]
-BUG: KASAN: slab-use-after-free in ib_mad_post_receive_mads+0x671/0xdb0 drivers/infiniband/core/mad.c:3013
-Read of size 8 at addr ffff888042584000 by task kworker/u5:1/4671
+======================================================================
+Additional Note:
+======================================================================
+I also tested the v1 version of this patch series in the same 
+environment, and DLPAR add/remove core operations worked without 
+encountering any kernel panic or errors.
 
-CPU: 0 UID: 0 PID: 4671 Comm: kworker/u5:1 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-Workqueue: ib-comp-unb-wq ib_cq_poll_work
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- print_address_description+0x55/0x1e0 mm/kasan/report.c:378
- print_report+0x58/0x70 mm/kasan/report.c:482
- kasan_report+0x117/0x150 mm/kasan/report.c:595
- ib_post_recv include/rdma/ib_verbs.h:4216 [inline]
- ib_mad_post_receive_mads+0x671/0xdb0 drivers/infiniband/core/mad.c:3013
- ib_mad_recv_done+0x2c90/0x3e60 drivers/infiniband/core/mad.c:2433
- __ib_process_cq+0x21d/0x5a0 drivers/infiniband/core/cq.c:110
- ib_cq_poll_work+0x51/0x150 drivers/infiniband/core/cq.c:183
- process_one_work kernel/workqueue.c:3522 [inline]
- process_scheduled_works+0xc54/0x16c0 kernel/workqueue.c:3606
- worker_thread+0xa47/0xfb0 kernel/workqueue.c:3687
- kthread+0x38c/0x480 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
- </TASK>
-
-Allocated by task 5685:
- kasan_save_stack mm/kasan/common.c:57 [inline]
- kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
- poison_kmalloc_redzone mm/kasan/common.c:412 [inline]
- __kasan_kmalloc+0x93/0xb0 mm/kasan/common.c:429
- kasan_kmalloc include/linux/kasan.h:267 [inline]
- __do_kmalloc_node mm/slub.c:5601 [inline]
- __kmalloc_noprof+0x366/0x720 mm/slub.c:5626
- _kmalloc_noprof include/linux/slab.h:988 [inline]
- _kzalloc_noprof include/linux/slab.h:1305 [inline]
- rdma_zalloc_obj include/rdma/ib_verbs.h:3123 [inline]
- create_qp+0xf5/0x7c0 drivers/infiniband/core/verbs.c:1286
- ib_create_qp_kernel+0xa1/0x300 drivers/infiniband/core/verbs.c:1428
- ib_create_qp include/rdma/ib_verbs.h:4095 [inline]
- create_mad_qp+0x1a8/0x390 drivers/infiniband/core/mad.c:3198
- ib_mad_port_open drivers/infiniband/core/mad.c:3280 [inline]
- ib_mad_init_device+0x957/0x2150 drivers/infiniband/core/mad.c:3372
- add_client_context+0x37c/0x7b0 drivers/infiniband/core/device.c:763
- enable_device_and_get+0x19c/0x3e0 drivers/infiniband/core/device.c:1384
- ib_register_device+0xe18/0x1110 drivers/infiniband/core/device.c:1512
- rxe_register_device+0x1e3/0x350 drivers/infiniband/sw/rxe/rxe_verbs.c:1559
- rxe_net_add+0x81/0x110 drivers/infiniband/sw/rxe/rxe_net.c:659
- rxe_newlink+0xf4/0x1c0 drivers/infiniband/sw/rxe/rxe.c:243
- nldev_newlink+0x5be/0x650 drivers/infiniband/core/nldev.c:1864
- rdma_nl_rcv_msg drivers/infiniband/core/netlink.c:-1 [inline]
- rdma_nl_rcv_skb drivers/infiniband/core/netlink.c:239 [inline]
- rdma_nl_rcv+0x6ef/0xa40 drivers/infiniband/core/netlink.c:259
- netlink_unicast_kernel net/netlink/af_netlink.c:1342 [inline]
- netlink_unicast+0x8ef/0xa80 net/netlink/af_netlink.c:1368
- netlink_sendmsg+0x7f0/0xb20 net/netlink/af_netlink.c:1927
- sock_sendmsg_nosec+0x14e/0x190 net/socket.c:798
- __sock_sendmsg net/socket.c:816 [inline]
- __sys_sendto+0x435/0x5c0 net/socket.c:2281
- __do_sys_sendto net/socket.c:2288 [inline]
- __se_sys_sendto net/socket.c:2284 [inline]
- __x64_sys_sendto+0xde/0x100 net/socket.c:2284
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Freed by task 5685:
- kasan_save_stack mm/kasan/common.c:57 [inline]
- kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
- kasan_save_free_info+0x40/0x50 mm/kasan/generic.c:599
- poison_slab_object mm/kasan/common.c:267 [inline]
- __kasan_slab_free+0x70/0x90 mm/kasan/common.c:299
- kasan_slab_free include/linux/kasan.h:239 [inline]
- slab_free_hook mm/slub.c:2807 [inline]
- slab_free mm/slub.c:6704 [inline]
- kfree+0x1c7/0x650 mm/slub.c:7014
- ib_destroy_qp_user+0x4b7/0x5a0 drivers/infiniband/core/verbs.c:2204
- ib_destroy_qp include/rdma/ib_verbs.h:4158 [inline]
- destroy_mad_qp drivers/infiniband/core/mad.c:3220 [inline]
- ib_mad_port_close+0x225/0xaa0 drivers/infiniband/core/mad.c:3347
- ib_mad_remove_device+0x153/0x250 drivers/infiniband/core/mad.c:3419
- remove_client_context+0xb9/0x1e0 drivers/infiniband/core/device.c:818
- disable_device+0x12e/0x2e0 drivers/infiniband/core/device.c:1334
- __ib_unregister_device+0x2c9/0x400 drivers/infiniband/core/device.c:1580
- ib_unregister_device_and_put+0xb8/0xf0 drivers/infiniband/core/device.c:1645
- nldev_dellink+0x3a4/0x440 drivers/infiniband/core/nldev.c:1910
- rdma_nl_rcv_msg drivers/infiniband/core/netlink.c:-1 [inline]
- rdma_nl_rcv_skb drivers/infiniband/core/netlink.c:239 [inline]
- rdma_nl_rcv+0x6ef/0xa40 drivers/infiniband/core/netlink.c:259
- netlink_unicast_kernel net/netlink/af_netlink.c:1342 [inline]
- netlink_unicast+0x8ef/0xa80 net/netlink/af_netlink.c:1368
- netlink_sendmsg+0x7f0/0xb20 net/netlink/af_netlink.c:1927
- sock_sendmsg_nosec+0x14e/0x190 net/socket.c:798
- __sock_sendmsg net/socket.c:816 [inline]
- __sys_sendto+0x435/0x5c0 net/socket.c:2281
- __do_sys_sendto net/socket.c:2288 [inline]
- __se_sys_sendto net/socket.c:2284 [inline]
- __x64_sys_sendto+0xde/0x100 net/socket.c:2284
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Last potentially related work creation:
- kasan_save_stack+0x3e/0x60 mm/kasan/common.c:57
- __kasan_record_aux_stack+0xc5/0xe0 mm/kasan/generic.c:561
- insert_work+0x3d/0x330 kernel/workqueue.c:2374
- __queue_work+0xec9/0x1440 kernel/workqueue.c:2568
- queue_work_on+0x106/0x1d0 kernel/workqueue.c:2621
- queue_work include/linux/workqueue.h:698 [inline]
- rxe_sched_task+0x1b9/0x290 drivers/infiniband/sw/rxe/rxe_task.c:253
- rxe_rcv_pkt drivers/infiniband/sw/rxe/rxe_recv.c:185 [inline]
- rxe_rcv+0xf03/0x16a0 drivers/infiniband/sw/rxe/rxe_recv.c:370
- rxe_udp_encap_recv+0x217/0x350 drivers/infiniband/sw/rxe/rxe_net.c:250
- udp_queue_rcv_one_skb+0xfc5/0x10e0 net/ipv4/udp.c:2461
- udp_unicast_rcv_skb+0x21a/0x3a0 net/ipv4/udp.c:2650
- udp_rcv+0xf2d/0x1e60 net/ipv4/udp.c:2727
- ip_protocol_deliver_rcu+0x30e/0x510 net/ipv4/ip_input.c:207
- ip_local_deliver_finish+0x3bb/0x6f0 net/ipv4/ip_input.c:247
- NF_HOOK+0x336/0x3c0 include/linux/netfilter.h:325
- NF_HOOK+0x336/0x3c0 include/linux/netfilter.h:325
- deliver_ptype_list_skb net/core/dev.c:2582 [inline]
- __netif_receive_skb_core+0x28ca/0x3120 net/core/dev.c:6457
- __netif_receive_skb_one_core net/core/dev.c:6502 [inline]
- __netif_receive_skb net/core/dev.c:6617 [inline]
- process_backlog+0x727/0x18b0 net/core/dev.c:6968
- __napi_poll+0xaa/0x330 net/core/dev.c:8069
- napi_poll net/core/dev.c:8132 [inline]
- net_rx_action+0x61d/0xf50 net/core/dev.c:8289
- handle_softirqs+0x265/0x8d0 kernel/softirq.c:669
- do_softirq+0x77/0xd0 kernel/softirq.c:569
- __local_bh_enable_ip+0x100/0x140 kernel/softirq.c:473
- local_bh_enable include/linux/bottom_half.h:33 [inline]
- rcu_read_unlock_bh include/linux/rcupdate.h:923 [inline]
- __dev_queue_xmit+0x1efb/0x3930 net/core/dev.c:5149
- packet_snd net/packet/af_packet.c:3176 [inline]
- packet_sendmsg+0x40bd/0x5350 net/packet/af_packet.c:3208
- sock_sendmsg_nosec+0x14e/0x190 net/socket.c:798
- __sock_sendmsg net/socket.c:816 [inline]
- __sys_sendto+0x435/0x5c0 net/socket.c:2281
- __do_sys_sendto net/socket.c:2288 [inline]
- __se_sys_sendto net/socket.c:2284 [inline]
- __x64_sys_sendto+0xde/0x100 net/socket.c:2284
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Second to last potentially related work creation:
- kasan_save_stack+0x3e/0x60 mm/kasan/common.c:57
- __kasan_record_aux_stack+0xc5/0xe0 mm/kasan/generic.c:561
- insert_work+0x3d/0x330 kernel/workqueue.c:2374
- __queue_work+0xec9/0x1440 kernel/workqueue.c:2568
- queue_work_on+0x106/0x1d0 kernel/workqueue.c:2621
- queue_work include/linux/workqueue.h:698 [inline]
- rxe_sched_task+0x1b9/0x290 drivers/infiniband/sw/rxe/rxe_task.c:253
- rxe_rcv_pkt drivers/infiniband/sw/rxe/rxe_recv.c:185 [inline]
- rxe_rcv+0xf03/0x16a0 drivers/infiniband/sw/rxe/rxe_recv.c:370
- rxe_udp_encap_recv+0x217/0x350 drivers/infiniband/sw/rxe/rxe_net.c:250
- udp_queue_rcv_one_skb+0xfc5/0x10e0 net/ipv4/udp.c:2461
- udp_unicast_rcv_skb+0x21a/0x3a0 net/ipv4/udp.c:2650
- udp_rcv+0xf2d/0x1e60 net/ipv4/udp.c:2727
- ip_protocol_deliver_rcu+0x30e/0x510 net/ipv4/ip_input.c:207
- ip_local_deliver_finish+0x3bb/0x6f0 net/ipv4/ip_input.c:247
- NF_HOOK+0x336/0x3c0 include/linux/netfilter.h:325
- NF_HOOK+0x336/0x3c0 include/linux/netfilter.h:325
- deliver_ptype_list_skb net/core/dev.c:2582 [inline]
- __netif_receive_skb_core+0x28ca/0x3120 net/core/dev.c:6457
- __netif_receive_skb_one_core net/core/dev.c:6502 [inline]
- __netif_receive_skb net/core/dev.c:6617 [inline]
- process_backlog+0x727/0x18b0 net/core/dev.c:6968
- __napi_poll+0xaa/0x330 net/core/dev.c:8069
- napi_poll net/core/dev.c:8132 [inline]
- net_rx_action+0x61d/0xf50 net/core/dev.c:8289
- handle_softirqs+0x265/0x8d0 kernel/softirq.c:669
- do_softirq+0x77/0xd0 kernel/softirq.c:569
- __local_bh_enable_ip+0x100/0x140 kernel/softirq.c:473
- local_bh_enable include/linux/bottom_half.h:33 [inline]
- rcu_read_unlock_bh include/linux/rcupdate.h:923 [inline]
- __dev_queue_xmit+0x1efb/0x3930 net/core/dev.c:5149
- packet_snd net/packet/af_packet.c:3176 [inline]
- packet_sendmsg+0x40bd/0x5350 net/packet/af_packet.c:3208
- sock_sendmsg_nosec+0x14e/0x190 net/socket.c:798
- __sock_sendmsg net/socket.c:816 [inline]
- __sys_sendto+0x435/0x5c0 net/socket.c:2281
- __do_sys_sendto net/socket.c:2288 [inline]
- __se_sys_sendto net/socket.c:2284 [inline]
- __x64_sys_sendto+0xde/0x100 net/socket.c:2284
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-The buggy address belongs to the object at ffff888042584000
- which belongs to the cache kmalloc-8k of size 8192
-The buggy address is located 0 bytes inside of
- freed 8192-byte region [ffff888042584000, ffff888042586000)
-
-The buggy address belongs to the physical page:
-page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x42580
-head: order:3 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
-flags: 0x4fff00000000040(head|node=1|zone=1|lastcpupid=0x7ff)
-page_type: f5(slab)
-raw: 04fff00000000040 ffff88801c842280 dead000000000122 0000000000000000
-raw: 0000000000000000 0000000000020002 00000000f5000000 0000000000000000
-head: 04fff00000000040 ffff88801c842280 dead000000000122 0000000000000000
-head: 0000000000000000 0000000000020002 00000000f5000000 0000000000000000
-head: 04fff00000000003 fffffffffffffe01 00000000ffffffff 00000000ffffffff
-head: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000008
-page dumped because: kasan: bad access detected
-page_owner tracks the page as allocated
-page last allocated via order 3, migratetype Unmovable, gfp_mask 0xd20c0(__GFP_IO|__GFP_FS|__GFP_NOWARN|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 5685, tgid 5685 (syz-executor309), ts 183584748801
- set_page_owner include/linux/page_owner.h:33 [inline]
- post_alloc_hook+0x1f9/0x250 mm/page_alloc.c:1893
- prep_new_page+0x22/0xb0 mm/page_alloc.c:1901
- get_page_from_freelist+0x2529/0x2570 mm/page_alloc.c:4030
- __alloc_frozen_pages_noprof+0x211/0x450 mm/page_alloc.c:5577
- alloc_slab_page mm/slub.c:3432 [inline]
- allocate_slab+0x7d/0x5e0 mm/slub.c:3547
- new_slab mm/slub.c:3598 [inline]
- refill_objects+0x339/0x3e0 mm/slub.c:7632
- refill_sheaf mm/slub.c:2962 [inline]
- __pcs_replace_empty_main+0x2d2/0x6c0 mm/slub.c:4871
- alloc_from_pcs mm/slub.c:4947 [inline]
- slab_alloc_node mm/slub.c:5081 [inline]
- __do_kmalloc_node mm/slub.c:5600 [inline]
- __kmalloc_noprof+0x47e/0x720 mm/slub.c:5626
- _kmalloc_noprof include/linux/slab.h:988 [inline]
- _kzalloc_noprof include/linux/slab.h:1305 [inline]
- rdma_zalloc_obj include/rdma/ib_verbs.h:3123 [inline]
- create_qp+0xf5/0x7c0 drivers/infiniband/core/verbs.c:1286
- ib_create_qp_kernel+0xa1/0x300 drivers/infiniband/core/verbs.c:1428
- ib_create_qp include/rdma/ib_verbs.h:4095 [inline]
- create_mad_qp+0x1a8/0x390 drivers/infiniband/core/mad.c:3198
- ib_mad_port_open drivers/infiniband/core/mad.c:3280 [inline]
- ib_mad_init_device+0x957/0x2150 drivers/infiniband/core/mad.c:3372
- add_client_context+0x37c/0x7b0 drivers/infiniband/core/device.c:763
- enable_device_and_get+0x19c/0x3e0 drivers/infiniband/core/device.c:1384
- ib_register_device+0xe18/0x1110 drivers/infiniband/core/device.c:1512
- rxe_register_device+0x1e3/0x350 drivers/infiniband/sw/rxe/rxe_verbs.c:1559
-page last free pid 5015 tgid 5015 ts 183489322646 stack trace:
- reset_page_owner include/linux/page_owner.h:26 [inline]
- __free_pages_prepare mm/page_alloc.c:1435 [inline]
- __free_frozen_pages+0xd1a/0xe10 mm/page_alloc.c:2991
- __slab_free+0x269/0x2c0 mm/slub.c:5996
- qlink_free mm/kasan/quarantine.c:163 [inline]
- qlist_free_all+0x99/0x100 mm/kasan/quarantine.c:179
- kasan_quarantine_reduce+0x148/0x160 mm/kasan/quarantine.c:286
- __kasan_slab_alloc+0x22/0x80 mm/kasan/common.c:364
- kasan_slab_alloc include/linux/kasan.h:257 [inline]
- slab_post_alloc_hook mm/slub.c:4769 [inline]
- slab_alloc_node mm/slub.c:5093 [inline]
- kmem_cache_alloc_node_noprof+0x353/0x620 mm/slub.c:5165
- __alloc_skb+0x1d4/0x680 net/core/skbuff.c:726
- alloc_skb include/linux/skbuff.h:1398 [inline]
- alloc_skb_with_frags+0xcd/0x8e0 net/core/skbuff.c:7292
- sock_alloc_send_pskb+0xc69/0xd90 net/core/sock.c:3089
- unix_dgram_sendmsg+0x523/0x1890 net/unix/af_unix.c:2152
- sock_sendmsg_nosec+0x14e/0x190 net/socket.c:798
- __sock_sendmsg net/socket.c:816 [inline]
- sock_write_iter+0x2de/0x3e0 net/socket.c:1267
- do_iter_readv_writev+0x612/0x8c0 fs/read_write.c:-1
- vfs_writev+0x33d/0x9a0 fs/read_write.c:1093
- do_writev+0x154/0x2e0 fs/read_write.c:1139
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-
-Memory state around the buggy address:
- ffff888042583f00: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
- ffff888042583f80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
->ffff888042584000: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-                   ^
- ffff888042584080: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
- ffff888042584100: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-==================================================================
+Please let me know if you need any additional logs or test details to 
+help debug this issue.
 
 
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+Thanks,
+Samir
