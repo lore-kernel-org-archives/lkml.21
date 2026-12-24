@@ -1,57 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798098161;
-	b=NmEly+KBgFGgqaK5PEiwfXK0uDKKnn3SQY7o7ZksxAiXYqbfEkbK1aaXNaE6EPAOjBSi
-	 ZFEY7Si7oPwqnVZbSVzYTD2lMnESqbxvo5pzkuvNpBfRjIZASYDBrbGWFVfauYUsZAh7R
-	 8qxoWyJu4CcyEkaqtNtBh1AE3poKWN+g/18YcZAcVJ5eygoSN283n72Uo7+95pfxFnJG1
-	 FnhwKkTTWKRGHvamYiVG1y0q8twJJrV1T8qEOloWXYE1y5JVhWi+4BVyORwdOJkWqdcKx
-	 z8l8jkz307JDbijMznI1Vr1vpeeBwbimJ1WreZ60Y10WlBBQbbaRVhNSxu5ZECiPoag==
+	t=1798098301;
+	b=lmBK5FWtganuoyonRIOocfScTgEJ8PKNqVbBUGYR44lN+COiNGEDkc1zQElPGCx+c3pm
+	 WJx/BbxiokwTdZNDc0stSJxeNJ0pvazq7f9zTrmfCAt00btYppOp+Nmf0VXW77SIy7V+7
+	 6h6WC7UCvP3c6rWAZnUERv4jYF1jXPnBgQjEqewuImWslLj9N3YLom7Vkzi4cXhPA+26Q
+	 r+sMmNgLHejulPZ7mwX/+GbE935Jobtl0kZIvZMRwKZzCp+sGgupyytqjOG9eCBAxdnSv
+	 YYiy6rn/cuh4Zo/hrilK/tdy30aFrSr+1ja8I5jnNtaPZbQBHMytIpBHL1z9V69K0pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798098161;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798098301;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=VMXfPmb8ntKIYSolREQDKcWexf2jXlpHuT0GJZNx5kY=;
-	b=RKHx1jgQCzX5E++NMxRAGT2qGNdrsyYT7DnjlzKPX//8vxG36ZCKW4YkUgypeDq/b/Mh
-	 hjxEdc96gnGPK2cdG9TcBub/n1SrbN6JN8k3coUG116n+H9MxfMlasdyuchYmZHqO1Edu
-	 EOgjn2Va61GC2oZkXQLSo/tMZYsEe/QjBfnWkkdF3qw0YHXIAEz6G3JgorqbKHS7hrZ8J
-	 BGS1ty0x2JkdpqY7Cll4nhxSByxz9ArWEAtN04r/fHh/X4cepDBkzsqgGLPXJjQ/fBimZ
-	 pUo00BrG02DAZ2jigBe0YIRhJLxj9oXGv71akcwR5T5WOEEN/S+AWIZO7UEPRk3BZEw==
+	bh=CWblMsd/KQ1ZFSHgv4+B99ZUpmCV2ElxjJImdPTyIkw=;
+	b=tRa1Oh1qmMpnPeiE1Gi+55Nsn5tUA970L8ClmwKKVGz7InXNbZMk9Hn8cq0aCH+zG+Dc
+	 EZfOQFGw/Bxw3PcXtNxaN/+RrY+Doash+7PMrqz1tUosIAWi1hM60tlNa8J1mj3QpQ2H7
+	 Ytkt/XXASL+UsmH/mA14USdTvKpnbTJPNBmXIHh7RLyPGdxUBhn1mibRVwy1MLSsM4eTp
+	 rBzyXFC4KMBVL7Fy/2qH1Y/Ok7KBNuJ3PK23JfLFGaoa2k5sEHUiTz+hVZx2++GS55yTq
+	 i8vw57ooJ+foZr9vqLcSD9lOJJAiIpbwSUAHVFKck2U3U9GTWs3GdcUoE84L7cHgUkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=izRuYng9;
-	arc=none smtp.remote-ip=185.70.43.22
-Received: from mail-4322.protonmail.ch (mail-4322.protonmail.ch [185.70.43.22])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fveUKtPQ;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 039E0606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 07:42:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 039E0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7128B606A320
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 07:45:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7128B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=izRuYng9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798098157; x=1798357357;
-	bh=VMXfPmb8ntKIYSolREQDKcWexf2jXlpHuT0GJZNx5kY=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=izRuYng98YVHmxYDuAYkcKnlF5liskkWWM0vqTduHn3QvKVYvUnHu4+6tWheuPgx2
-	 cr7N24nwIQExe4dQQjl+Y+EAoAsDCnSRm6aRkUxQiHjT0Anz/rPzCm4Sxfw7P3NPBJ
-	 OjXvcHLpnthxMi9B/6nmQbz+OBefXOmBtGosGt3f/mYgbOlJ1ZPzWFcYPV1wa9mFWJ
-	 zegnW898Tk6EVceAuG0DsXHaLgfa8ruh2BgUINiCkhTR+IG9AQiEfqHzHdB6E/fZtN
-	 JlpyUXaTdONBpYQxK/+DFzs6WQ8zJj2yYrXpynAppffB7J3Iogt/jhFrpicW1zv9+Z
-	 x4OIRoRMrWJ/A==
-Date: Thu, 24 Dec 2026 07:42:32 +0000
-To: David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>
-From: Ryan Prinz <rc4d5a@protonmail.com>
-Cc: Ryan Prinz <rc4d5a@protonmail.com>, Christian Brauner <brauner@kernel.org>, linux-afs@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH] afs: fix OOB kernel memory disclosure from a misaligned directory size
-Message-ID: <20261224074216.2937889-1-rc4d5a@protonmail.com>
-Feedback-ID: 190731814:user:proton
-X-Pm-Message-ID: 088a9f672750afaf25ff84e65f766f2b8e85056e
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fveUKtPQ
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f7a7d28898so7106405ad.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 23:45:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798098300; x=1798703100; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CWblMsd/KQ1ZFSHgv4+B99ZUpmCV2ElxjJImdPTyIkw=;
+        b=fveUKtPQGcIlFK6RSwoLJ4GHcokztjPczmlpeedADCh1jLXnnrY/FV3YydBjEUqjlG
+         aF+VWHrqLO/HYHQaR3T7Gxo+2tiKqZHYmCLZm694TJqAV/5c6E566dmmXmBeLYaVu0qo
+         5PCfxY/2hgGrWoJRTx88Pvk+bJFKwguC3GNHxMsY4c9uUuJQYagtl2xjUwWZCsTXVF8t
+         8QhH8AFk6Qbj+MsI+sltgQdWvADkUn8pUMlH+LFZdUleCyqE8fXM14LIRhPmDLCZhU1F
+         Zqz1j1tv+n4xaJmB+FIlsvSXlzvDxrXyDsaYjBz3+AvIVbl36m9DIdx/O01eCTMzj8M+
+         S/sA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798098300; x=1798703100;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CWblMsd/KQ1ZFSHgv4+B99ZUpmCV2ElxjJImdPTyIkw=;
+        b=dNeS9ZBdSMsFpXNsJyF1iqdlnPlWsncFmwXaHoWINq0u8gLXvcNYEgWxb1A3f3iy1X
+         YgY/XnxVJudMVsqbv879SWvUCKCJ99asCHZ7d0uZ+Ba786zGoagYleOQkiqiG8ggd7IR
+         J+7U1lfdq/p2SlEYS2O7ZJBlRU5OBblhB8K3ti5xiYTKMzT3Bzsx67RTlm1gKNmNn4x/
+         xIfgUaYaDqDuAkaPWFbvuU6PGBRaf+wAKENQyWotb0uoDbtg93s+IWL/12reM2c9fJN0
+         BolBrwqhrrIeqSxrm8LJ481OiZAZGaKGreV0cF5CFFRe59Sk897Nrpn6QIo1AcgKXHLJ
+         tXzA==
+X-Forwarded-Encrypted: i=1; AL+hErFJ+fS5QM6m/STJ9WTqzTyCLQ3HpdwUYbtEGOrP7SD42c7g019io5XPH7+dX17fFrsk9i8i/Dxg9gEk7Aw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHtDw4DL3l6/NkKrHFjCLWqG2CDGSOv8UtoDbirPdNPFM9UijR1
+	96prkFjjV9n/G3Jyd2rItDlTpKWz/iv5SNS8fJjIKi+jY5NAbjWPwVNH
+X-Gm-Gg: AZFdTZeUFvTJdyAF6WC19EwU5BQGdqx9fjEdb6GWdAjHtbnE9tgmKyTthslLPdzJ2XC
+	7n6iKNRf7KIB1cbrFVt8e+DD79QXHLPURMcIluhKU/9TwN1vhOCLr1eZ7jCfAc038qMypiRIzPu
+	EnKUJCtiPqCuB0T0+e9cnQzL/aS6b/zoddfupP82WHW7nyzVThD7gNdS6EHiE/V77YPbPBmjroE
+	BnVp2QOqlo5ccdsQ/RbEPuo6ipoLYerUivPROH5f7tcpS3Uripuq4cmygdD382NenTiYue3rujG
+	PCsykyHDR4EhOK8Mn3KOCOmUfMNL2p6CN+NF6Bk9vWK7J3LJpyeXbS/nvaK3PmgMMU5P5ep6c5E
+	MojwZP+LGU4C6wWkBJM090jPgf24kco1Um9zP76j0L4evNcc0CrGovaBgWHbzrTlKy2VADgIqCI
+	20FjoOM9AyzYGMBCPNeUxDsX7481pe0uPGWIypKGJS8V4ErC4xhAHOxxlGhGEkHHzNwMdxuSbzQ
+	Ta/EGAlUx3FkieDs5+/iw6EYFbL2kZSCKQBZbnB0uT9iMYOn7vD0Mag6pwVTUXlCfT1MoHBMRNx
+	SiITJXHwoBFaP24przpBJUDmM8x/wdTSarXukQyhfhMHyBHZuJdpiU8QirtiKwMWzOljbnOR+6g
+	1HCrPzu7VeAbD
+X-Received: by 2002:a17:902:d585:b0:2f7:427c:97dd with SMTP id d9443c01a7336-2f772270ac3mr64902035ad.59.1798098299772;
+        Wed, 23 Dec 2026 23:44:59 -0800 (PST)
+Received: from archlinux ([2402:e280:3d52:6ed:433e:591b:123:597e])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f74abc8134sm79632135ad.35.2026.12.23.23.44.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 23:44:59 -0800 (PST)
+From: Danish Khateeb <danishkhateeb03@gmail.com>
+To: Viresh Kumar <vireshk@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Alex Elder <elder@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: greybus-dev@lists.linaro.org,
+	linux-staging@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Danish Khateeb <danishkhateeb03@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] staging: greybus: authentication: fix use-after-free on cdev close
+Date: Thu, 24 Dec 2026 13:14:52 +0530
+Message-ID: <20261224074453.263279-1-danishkhateeb03@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,64 +101,245 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-afs_dir_dump_step() subtracts AFS_DIR_BLOCK_SIZE in a do/while
-loop and so assumes the length is a multiple of the block size.
-afs_do_read_single() only rejects sizes below one block or above
-2 MiB, and the size comes from the server's status for the
-directory, so a malicious server can publish a misaligned one.
+If the interface is removed while its char device is open, cap_release()
+frees struct gb_cap on the last close. The cdev is embedded in it, and
+__fput() still uses the cdev after that:
 
-afs_dir_check() then warns in afs_dir_check_step() and calls
-afs_dir_dump(): on a partial block, len wraps around and the loop
-walks past the directory buffer, dumping 32 bytes of adjacent
-kernel memory per 2 KiB step to the kernel log indefinitely.
+  BUG: KASAN: slab-use-after-free in cdev_put+0x17/0x30
+   cdev_put+0x17/0x30
+   __fput+0x278/0x390
+  Freed by task 75:
+   cap_release+0x1a/0x20
+   __fput+0x23e/0x390
 
-Bound the loop with `while (len >=3D AFS_DIR_BLOCK_SIZE)`.  Full
-blocks are dumped as before; the partial tail is skipped (dumping
-it could itself read past the buffer when fewer than 32 bytes
-remain).
+Embed the struct device as well and use cdev_device_add(), so that the
+cdev keeps the structure alive. Commit 983cc2c7efbc ("greybus: raw: fix
+use-after-free on cdev close") did the same for the raw driver. The kref
+and the lookup list are no longer needed.
 
-Fixes: 6dd80936618c ("afs: Use netfslib for directories")
-Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+An open() that races with the removal can now succeed, but its ioctls
+still fail with -ENODEV.
+
+Fixes: e3eda54d0b5f ("greybus: Add Component Authentication Protocol support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
 ---
-Verified on a KASAN kernel (QEMU) with a test module that calls
-afs_dir_check() (static; driven via a temporary export wrapper in
-the test kernel) on a directory vnode with a misaligned size of
-2148: unpatched, the dump walks at least 0x97800 bytes (over
-600 KiB read from a 4 KiB buffer, still running when the VM was
-killed at timeout); patched, a single in-bounds block is dumped
-and afs_dir_check() returns -EIO.
 
-AI Disclosure: An AI assistant was used to assist with the
-analysis and testing. I have verified the issue, the fix, and the
-test results myself and take responsibility for this contribution,
-per Documentation/process/coding-assistants.rst.
+Notes:
+    I don't have the hardware, so I tested this in a VM with KASAN, using a
+    test-only module that runs the driver code on a fake connection. Closing
+    the device after the removal hits the report above without this patch.
+    With it there are no reports, also when open(), ioctl() and close() race
+    with the removal.
+    
+    An LLM was used to help with this patch.
 
-diff --git a/fs/afs/dir.c b/fs/afs/dir.c
-index 2010e176a83d..70943a1f336f 100644
---- a/fs/afs/dir.c
-+++ b/fs/afs/dir.c
-@@ -117,14 +117,14 @@ static void afs_dir_unuse_cookie(struct afs_vnode *dv=
-node, int ret)
- static size_t afs_dir_dump_step(void *iter_base, size_t progress, size_t l=
-en,
- =09=09=09=09void *priv, void *priv2)
+ drivers/staging/greybus/authentication.c | 114 ++++-------------------
+ 1 file changed, 20 insertions(+), 94 deletions(-)
+
+diff --git a/drivers/staging/greybus/authentication.c b/drivers/staging/greybus/authentication.c
+index d8f2cd43201f..55683919f6aa 100644
+--- a/drivers/staging/greybus/authentication.c
++++ b/drivers/staging/greybus/authentication.c
+@@ -24,14 +24,11 @@
+ struct gb_cap {
+ 	struct device		*parent;
+ 	struct gb_connection	*connection;
+-	struct kref		kref;
+-	struct list_head	node;
+ 	bool			disabled; /* connection getting disabled */
+ 
+ 	struct mutex		mutex;
+ 	struct cdev		cdev;
+-	struct device		*class_device;
+-	dev_t			dev_num;
++	struct device		dev;
+ };
+ 
+ static const struct class cap_class = {
+@@ -40,48 +37,14 @@ static const struct class cap_class = {
+ 
+ static dev_t cap_dev_num;
+ static DEFINE_IDA(cap_minors_map);
+-static LIST_HEAD(cap_list);
+-static DEFINE_MUTEX(list_mutex);
+ 
+-static void cap_kref_release(struct kref *kref)
++static void cap_dev_release(struct device *dev)
  {
--=09do {
-+=09while (len >=3D AFS_DIR_BLOCK_SIZE) {
- =09=09union afs_xdr_dir_block *block =3D iter_base;
-=20
- =09=09pr_warn("[%05zx] %32phN\n", progress, block);
- =09=09iter_base +=3D AFS_DIR_BLOCK_SIZE;
- =09=09progress +=3D AFS_DIR_BLOCK_SIZE;
- =09=09len -=3D AFS_DIR_BLOCK_SIZE;
--=09} while (len > 0);
-+=09}
-=20
- =09return len;
+-	struct gb_cap *cap = container_of(kref, struct gb_cap, kref);
++	struct gb_cap *cap = container_of(dev, struct gb_cap, dev);
+ 
+ 	kfree(cap);
  }
---=20
-2.51.2
+ 
+-/*
+- * All users of cap take a reference (from within list_mutex lock), before
+- * they get a pointer to play with. And the structure will be freed only after
+- * the last user has put the reference to it.
+- */
+-static void put_cap(struct gb_cap *cap)
+-{
+-	kref_put(&cap->kref, cap_kref_release);
+-}
+-
+-/* Caller must call put_cap() after using struct gb_cap */
+-static struct gb_cap *get_cap(struct cdev *cdev)
+-{
+-	struct gb_cap *cap;
+-
+-	mutex_lock(&list_mutex);
+-
+-	list_for_each_entry(cap, &cap_list, node) {
+-		if (&cap->cdev == cdev) {
+-			kref_get(&cap->kref);
+-			goto unlock;
+-		}
+-	}
+-
+-	cap = NULL;
+-
+-unlock:
+-	mutex_unlock(&list_mutex);
+-
+-	return cap;
+-}
+-
+ static int cap_get_endpoint_uid(struct gb_cap *cap, u8 *euid)
+ {
+ 	struct gb_connection *connection = cap->connection;
+@@ -182,22 +145,8 @@ static int cap_authenticate(struct gb_cap *cap, u32 auth_type, u8 *uid,
+ 
+ static int cap_open(struct inode *inode, struct file *file)
+ {
+-	struct gb_cap *cap = get_cap(inode->i_cdev);
+-
+-	/* cap structure can't get freed until file descriptor is closed */
+-	if (cap) {
+-		file->private_data = cap;
+-		return 0;
+-	}
+-
+-	return -ENODEV;
+-}
+-
+-static int cap_release(struct inode *inode, struct file *file)
+-{
+-	struct gb_cap *cap = file->private_data;
++	file->private_data = container_of(inode->i_cdev, struct gb_cap, cdev);
+ 
+-	put_cap(cap);
+ 	return 0;
+ }
+ 
+@@ -292,7 +241,6 @@ static long cap_ioctl_unlocked(struct file *file, unsigned int cmd,
+ static const struct file_operations cap_fops = {
+ 	.owner		= THIS_MODULE,
+ 	.open		= cap_open,
+-	.release	= cap_release,
+ 	.unlocked_ioctl	= cap_ioctl_unlocked,
+ };
+ 
+@@ -312,15 +260,15 @@ int gb_cap_connection_init(struct gb_connection *connection)
+ 	cap->connection = connection;
+ 	mutex_init(&cap->mutex);
+ 	gb_connection_set_data(connection, cap);
+-	kref_init(&cap->kref);
+ 
+-	mutex_lock(&list_mutex);
+-	list_add(&cap->node, &cap_list);
+-	mutex_unlock(&list_mutex);
++	device_initialize(&cap->dev);
++	cap->dev.parent = cap->parent;
++	cap->dev.class = &cap_class;
++	cap->dev.release = cap_dev_release;
+ 
+ 	ret = gb_connection_enable(connection);
+ 	if (ret)
+-		goto err_list_del;
++		goto err_put_device;
+ 
+ 	minor = ida_alloc_max(&cap_minors_map, NUM_MINORS - 1, GFP_KERNEL);
+ 	if (minor < 0) {
+@@ -329,35 +277,24 @@ int gb_cap_connection_init(struct gb_connection *connection)
+ 	}
+ 
+ 	/* Add a char device to allow userspace to interact with cap */
+-	cap->dev_num = MKDEV(MAJOR(cap_dev_num), minor);
+-	cdev_init(&cap->cdev, &cap_fops);
+-
+-	ret = cdev_add(&cap->cdev, cap->dev_num, 1);
++	cap->dev.devt = MKDEV(MAJOR(cap_dev_num), minor);
++	ret = dev_set_name(&cap->dev, "gb-authenticate-%d", minor);
+ 	if (ret)
+ 		goto err_remove_ida;
+ 
+-	/* Add a soft link to the previously added char-dev within the bundle */
+-	cap->class_device = device_create(&cap_class, cap->parent, cap->dev_num,
+-					  NULL, "gb-authenticate-%d", minor);
+-	if (IS_ERR(cap->class_device)) {
+-		ret = PTR_ERR(cap->class_device);
+-		goto err_del_cdev;
+-	}
++	cdev_init(&cap->cdev, &cap_fops);
++	ret = cdev_device_add(&cap->cdev, &cap->dev);
++	if (ret)
++		goto err_remove_ida;
+ 
+ 	return 0;
+ 
+-err_del_cdev:
+-	cdev_del(&cap->cdev);
+ err_remove_ida:
+ 	ida_free(&cap_minors_map, minor);
+ err_connection_disable:
+ 	gb_connection_disable(connection);
+-err_list_del:
+-	mutex_lock(&list_mutex);
+-	list_del(&cap->node);
+-	mutex_unlock(&list_mutex);
+-
+-	put_cap(cap);
++err_put_device:
++	put_device(&cap->dev);
+ 
+ 	return ret;
+ }
+@@ -371,9 +308,8 @@ void gb_cap_connection_exit(struct gb_connection *connection)
+ 
+ 	cap = gb_connection_get_data(connection);
+ 
+-	device_destroy(&cap_class, cap->dev_num);
+-	cdev_del(&cap->cdev);
+-	ida_free(&cap_minors_map, MINOR(cap->dev_num));
++	cdev_device_del(&cap->cdev, &cap->dev);
++	ida_free(&cap_minors_map, MINOR(cap->dev.devt));
+ 
+ 	/*
+ 	 * Disallow any new ioctl operations on the char device and wait for
+@@ -386,17 +322,7 @@ void gb_cap_connection_exit(struct gb_connection *connection)
+ 	/* All pending greybus operations should have finished by now */
+ 	gb_connection_disable(cap->connection);
+ 
+-	/* Disallow new users to get access to the cap structure */
+-	mutex_lock(&list_mutex);
+-	list_del(&cap->node);
+-	mutex_unlock(&list_mutex);
+-
+-	/*
+-	 * All current users of cap would have taken a reference to it by
+-	 * now, we can drop our reference and wait the last user will get
+-	 * cap freed.
+-	 */
+-	put_cap(cap);
++	put_device(&cap->dev);
+ }
+ 
+ int cap_init(void)
+
+base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
+-- 
+2.98.0
 
