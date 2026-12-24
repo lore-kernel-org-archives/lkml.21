@@ -1,60 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798088288;
-	b=pcygDdfflDq+c3mE4qI03V8vmWWT524Ed43ghWDokCZk5fYC5axhfUkDeL3Op/05gyR2
-	 ZI9lCtU4pk/xHSHfpwtOsEeV/hZ0JOjm5md9StLrUwxj7eIYf9zHrLzUMVfLu6GJLlRuT
-	 RLv6txmywQCFwyiKJZe2VNSUCbpjt1X2qMt3OysvqfKw7nmxfxcQgvUK9qbDu0kQ+VZTy
-	 MTfH/7nAU+KKVJKziR5IaN8/xTsM8/pRqfdy7iSArzznFq+K6pezF06BJ8lZWTU85HzFq
-	 wGaDSKueT4qfYHHTFc/THNU9SSZzlSVEckfzL1G0R1CqOuSixFRaOp4LDqoDP7gWGCA==
+	t=1798088473;
+	b=KBpYLCRq8cvHwUA/VHosaxYhYbj6i3WLJbAYaEEySbKWj574XgvH2Wvlp3RgJLZ02BI2
+	 K92fDJD1ZTpunxKmOYHEJ857sbJ1TgHXn5hwIeWs2+Zr7h+qafmOklzXT5AZGnDAYNFt1
+	 OmKN63pqj2V70QgpvJzCAEB2vEXQ7vGQ5xvWKmt5DEDbuWTBx5T782U7OaiC1hHW3lMi7
+	 9Jlzr8WcjTf9LduXfVlxNbWFdHgXwfG3Kpl0WxrDbnkPnHxCsikWVNYEXOZnbsJGZQC86
+	 o7zcXKEwSev1vXO/Eup4eV1QnwnJ9WPiHaJyr3yKRWoPghYXSVC5PzhHLYc8w92y8bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798088288;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=dD0yqZkucb45UQWvcv48sSea+KEFRHmMQpIYdhtj04U=;
-	b=UNVewdZBI2Ad5fGCSmiy4rDSQ18FYnXvymms8lzk4c+lU2qZ9xFRab+dX9wNhqXLGKC6
-	 YsmgB4WWrDO0kmZo0Yvn0KrOgQIJYvXI3M8RLhUexeSPZp2f8Nxjc4SC6q1Q6DxE0uwdg
-	 qKFXCxmDq15h3//LLQ5rye/WAOyjIePjtMW2boMfvEai7mFBTphCij92674k67lUNz4JR
-	 a4oOgIOQGRjFFSQZXXnAWcsLr6sRRJ3yP2PmuJcZSM6nPlZlH68gufz4Ki9uqj5qsmybo
-	 dL4rS9hh13I8+MziR1kBS9eeYSFjGqlJFUuDuDx4nyRdg7yAo+npqkg4Y24iUHCtm4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798088473;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=CeqxGYi6TOGXIu0R/eplosKRFRLsNgsVq98Z43MkAfE=;
+	b=Zpgj45XFxa6L8D/SuK+unN68mvJuuEAL4WxxgB35mG9DEWTOdGQsZCpVKi9722ficZWU
+	 CpmVNaOeSA6CqwtSsJmGBIyQONlFwPw4od7fS3Rr/vWVRoO/kmse+gOXqdcdNbySx8I1S
+	 RlERvTFc9cursViWU694GiIChDj+d4VI4J0mEL2wM3Cggny+PexAuey4gta4RWHS7m5Cg
+	 eXFtrADr+ZogM9/Wqbk9934MXPRpQZTdohfbpKxFbkR9aN1/HyEnwtFJJ90JXXh1I1U7q
+	 9j57YBFz15+CLH7bsVlacvoyyv21L55y+9fbS0OF6uZbVM7gY150LTHQ2PmepVfLoFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mlXVVjCW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=Ti30avik;
+	arc=none smtp.remote-ip=192.134.164.83
+Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B8C5606A31A;
-	Thu, 24 Dec 2026 04:58:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AF32606A31A;
+	Thu, 24 Dec 2026 05:01:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AF32606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mlXVVjCW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B09D91F000D9;
-	Thu, 24 Dec 2026 04:58:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798088288;
-	bh=dD0yqZkucb45UQWvcv48sSea+KEFRHmMQpIYdhtj04U=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=mlXVVjCW3wWYqFwqN2GsdTIE+EP1eaA6mvhW1akwUs12NkngGDYdiWU6HGjY1uRwL
-	 jaQp376yiuC2S71812U0HcaLiGfFH7+E0wPFEXh+hi/oxx2bA03+sVNV0uM21z4IVp
-	 pcYjeD3ALZX/sJViRoGvsq2wFGkeCcKtWP7/t6tkI0/WH9xoPMMHMKj0V1IZxQ8Fkn
-	 gfgcg9czpeGkDSHxRPJYJxop85qFuKS3L3m4ZBGgCyb+6cixwH96c6Fr2GO9lJ8SZQ
-	 /R7vZW+baSbDe0qH4c2xcQF5IIHM6OCnGDl8VgDxPcXCzlZD1nH7JXntj59HNqFqhS
-	 YfpC5GCtbII3Q==
-Subject:
- Re: [PATCH net v5 1/3] net: fec: ptp: replace ptp_clk_mutex with tmreg_lock
-From: netdev-bot+sashiko@kernel.org
-To: shunsheng1218@gmail.com
-Cc: wei.fang@nxp.com, frank.li@nxp.com, shenwei.wang@nxp.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, richardcochran@gmail.com,
- imx@lists.linux.dev, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 24 Dec 2026 04:58:07 +0000
-Message-ID: <179808828725.179043.13653388280271497029@kernel.org>
-In-Reply-To: <20261222015624.1526804-2-shunsheng1218@gmail.com>
-References: <20261222015624.1526804-2-shunsheng1218@gmail.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=Ti30avik
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=inria.fr; s=dc;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=CeqxGYi6TOGXIu0R/eplosKRFRLsNgsVq98Z43MkAfE=;
+  b=Ti30avik8hnjUhfmYQuo/W3gEBYspsv9IBahyu8IBkx3GJgsYJfK/cO2
+   Yg8q2uIgC3CZlRyzULI0qShaVCMrfKfy2HEa+/Uqts3Zkg62tpuW0XAX/
+   GpHoKwRGAlG8OLQ/k/D0RGrecNujCdDiHVRm4W7qWHBZQEs4i2/1eXSAl
+   s=;
+X-CSE-ConnectionGUID: tPzG1h73RSGMLIHvbG/Pig==
+X-CSE-MsgGUID: Zu8zta3lSNOllwpgLGBBEQ==
+Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=keisuke.nishimura@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,123,1794870000"; 
+   d="scan'208";a="311812315"
+Received: from nr-lil-536.grid5000.fr (HELO gros-107.nancy.grid5000.fr) ([194.254.60.35])
+  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 06:01:08 +0100
+From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+To: juri.lelli@redhat.com,
+	longman@redhat.com
+Cc: linux-kernel@vger.kernel.org,
+	Keisuke Nishimura <keisuke.nishimura@inria.fr>,
+	Tejun Heo <tj@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	cgroups@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: [PATCH v2] docs: Clarify RT/DL behavior with isolated cpuset partitions
+Date: Thu, 24 Dec 2026 05:59:48 +0100
+Message-Id: <20261224045948.33720-1-keisuke.nishimura@inria.fr>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,63 +74,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+The cgroup-v2 document says that the CPUs in an isolated partition are
+without any load balancing from the scheduler. However, this is only
+true for fair tasks; RT and DL tasks are still moved among the CPUs of
+the partition.
 
-Low priority / nit picks for your consideration:
+The deadline document suggests using a restricted root domain to pin a
+deadline task, but does not mention the restriction on isolated
+partitions. All the isolated CPUs belong to def_root_domain, so the
+affinity of a deadline task needs to include all of them when admission
+control is enabled. With two isolated partitions, no deadline task can
+be created in them.
 
-- [Low] net: fec: ptp: dev_err() called under tmreg_lock in
-  fec_ptp_enable()
+Update both documents.
 
---
+Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+---
+v1: https://lore.kernel.org/all/20261207144347.294504-1-keisuke.nishimura@inria.fr/
 
-> diff --git a/drivers/net/ethernet/freescale/fec_ptp.c b/drivers/net/ethernet/freescale/fec_ptp.c
-> --- a/drivers/net/ethernet/freescale/fec_ptp.c
-> +++ b/drivers/net/ethernet/freescale/fec_ptp.c
-> @@ -566,13 +561,12 @@ static int fec_ptp_enable(struct ptp_clock_info *ptp,
->  			start_time.tv_nsec = rq->perout.start.nsec;
->  			perout_stime = timespec64_to_ns(&start_time);
->  
-> -			mutex_lock(&fep->ptp_clk_mutex);
-> +			spin_lock_irqsave(&fep->tmreg_lock, flags);
->  			if (!fep->ptp_clk_on) {
->  				dev_err(&fep->pdev->dev, "Error: PTP clock is closed!\n");
-> -				mutex_unlock(&fep->ptp_clk_mutex);
-> -				return -EOPNOTSUPP;
-> +				ret = -EOPNOTSUPP;
-> +				goto unlock;
->  			}
-> -			spin_lock_irqsave(&fep->tmreg_lock, flags);
->  
->  			if (fep->pps_enable) {
->  				dev_err(&fep->pdev->dev, "PPS is running");
+Changes in v2:
+- Mention deadline tasks in cgroup-v2.rst (Juri, Sashiko)
+- Clarify when the affinity restriction applies (Juri, Sashiko)
+- Keep the RT description, as confirmed by Juri (Waiman)
+---
+ Documentation/admin-guide/cgroup-v2.rst    | 12 +++++++-----
+ Documentation/scheduler/sched-deadline.rst |  8 ++++++++
+ 2 files changed, 15 insertions(+), 5 deletions(-)
 
-[Severity: Low]
-This isn't a correctness bug, but does the !fep->ptp_clk_on error path
-in fec_ptp_enable() need to call dev_err() with fep->tmreg_lock held?
-
-Before this change the "PTP clock is closed!" message was printed under
-fep->ptp_clk_mutex only, with local interrupts enabled. Now it is
-printed inside the spin_lock_irqsave(&fep->tmreg_lock, flags) section.
-On a system with a slow synchronous serial console, that can keep
-interrupts off on the local CPU for several milliseconds. Anyone else
-wanting tmreg_lock, such as fec_ptp_gettime(), fec_ptp_settime(),
-fec_time_keep() or fec_enet_clk_enable(), has to wait for it as well.
-
-The message is not ratelimited, and it is emitted each time a perout
-request is made while the PTP clock is off. That needs write access to
-the PTP device or its sysfs period file, so the impact is limited to a
-privileged error path.
-
-Could this branch drop tmreg_lock first, then call dev_err() and return
--EOPNOTSUPP directly instead of using goto unlock? fec_ptp_enable_pps()
-already does it that way for its "PEROUT is running" case.
-
-The "PPS is running", "PEROUT has been enabled" and start time checks
-further down already printed under tmreg_lock before this patch, so
-those could be left for a separate cleanup.
-
+diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
+index 99f19dd26f1d..407fef0f1963 100644
+--- a/Documentation/admin-guide/cgroup-v2.rst
++++ b/Documentation/admin-guide/cgroup-v2.rst
+@@ -2786,11 +2786,13 @@ Cpuset Interface Files
+ 	determined by the value of its "cpuset.cpus.exclusive.effective".
+ 
+ 	When set to "isolated", the CPUs in that partition will be in
+-	an isolated state without any load balancing from the scheduler
+-	and excluded from the unbound workqueues.  Tasks placed in such
+-	a partition with multiple CPUs should be carefully distributed
+-	and bound to each of the individual CPUs for optimal performance.
+-	The boot CPU (CPU 0) cannot be used in an isolated partition.
++	an isolated state without load balancing of fair tasks from the
++	scheduler and excluded from the unbound workqueues. Fair tasks placed in
++	such a partition with multiple CPUs should be carefully distributed and
++	bound to each of the individual CPUs for optimal performance.  Realtime
++	and deadline tasks can still migrate among the CPUs of the partition if
++	their affinity allows it. The boot CPU (CPU 0) cannot be used in an
++	isolated partition.
+ 
+ 	A partition root ("root" or "isolated") can be in one of the
+ 	two possible states - valid or invalid.  An invalid partition
+diff --git a/Documentation/scheduler/sched-deadline.rst b/Documentation/scheduler/sched-deadline.rst
+index 9019b66f6a5b..990bf456792a 100644
+--- a/Documentation/scheduler/sched-deadline.rst
++++ b/Documentation/scheduler/sched-deadline.rst
+@@ -722,6 +722,14 @@ Deadline Task Scheduling
+    echo $$ > deadline_group/cgroup.procs
+    chrt --sched-runtime 100000 --sched-period 200000 --deadline 0 yes > /dev/null
+ 
++ To pin a deadline task to a CPU, use a "root" partition as shown above. Since
++ all the CPUs in "isolated" partitions, CPUs isolated with ``isolcpus=``, and
++ offline CPUs belong to the same default root domain (def_root_domain), the
++ affinity of a deadline task in an "isolated" partition needs to include all of
++ them when admission control is enabled. For example, if two isolated partitions
++ are created, no deadline task can be created in them, because the affinity of a
++ task in a partition cannot include the CPUs of the other partition.
++
+ 6. Future plans
+ ===============
+ 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222015624.1526804-1-shunsheng1218%40gmail.com
+2.34.1
+
