@@ -1,93 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798156059;
-	b=We+24x+dZjnKn1fMaVPuFUlAnoOy32R8Y1BrNHFv34jnA7O17sz5fmujHQVjTrjt4nnX
-	 DZzEioCfd+HzFuNZ/z1SZBeHWu0pjrMZO19xyIqFrzlr2dmv/qQ9fR5GyzbqX9xNdxEiP
-	 gKlY4ppLFEzIhyhI/DVHdhKTKTQvOixfE6NqF5e9YL6GdNozyAqVFcNM4McqApLxD7RGt
-	 v6nV9QNAAi4IVwKTObVsu9XpEuS3xSR64Om2R+V6Omr2/NkPMofJzo5sO6RopvyDwHZ+n
-	 Z/Z4h10SNqXxvbCT10Ujg9s5q7O0auzs4xA9FsTJ9PSg4pmMQ+d+Zf/PM+iEsY8i4aQ==
+	t=1798156084;
+	b=w+uUa50CZb0uA1oHkJ5QtLPzQld5tk5L/rTRpSxKPtJOqnm6J7hpeqjwsejXinGJmMnV
+	 /mvfBsFECta+Ew85VKspHcThvbg2a2/sgEIEqujIympNz0y39CaFDeriK7pMZTvBnJarG
+	 GhA3cqFHuYLE8bB8IwL+tQU7kOXzF1mjEAgMhTbebkTDyxYwt34FhSXIdUigZ4Fnqja8I
+	 GA+qEhtmjxCo3X7XosSf7msX5mXQAiw7L7RpX9UG9qXSZSFq1QdAny0D0ZaXEEHuN1XBJ
+	 NsLFR3EJIg0ir9GKekFTWigOeYMXDKYElVEamgb5IBsGEwRWo0hm9jbGgd1fOOUPP5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798156059;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798156084;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=iW7qi6CrDRKzaKzxEb+T8CHWWAyDxDuPt4kKaxSW+4A=;
-	b=IRKYlpB/hzaPmci0d8wbkHixS48vVWyvmWXImQrg8r7sF6MFupJkNmPXl5SLyg+9NQU7
-	 EfSLwegbigpZI9gF80ntXAdfzOoMOErQDxVG3mZlgrBdAe8nq4uI38PBlDiQ7ZtTQwp35
-	 O4kmtNZaXSHHnoMDS1kHk69TdQGKxZ0MfStifbRf7OyOmr3MpbiyphtfyjdsoknHkS0A9
-	 agHxpAnD+XkMEU3YQ1m0DXiljPJgcCICVaoM62LpBcApmwye2N7Eyxy93OxOqKa1ZKOPi
-	 00Vxe12DOPhl2dfc6mW1jV3gFxMClXOZNgZbC4pByH3hM6zcBX8AnmZ2wBPKYibM2Kw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=EEjjWNxno+3TTgsK2pp6HM6P22L4D19f9i8QyBYhjnA=;
+	b=P3x7uuogafama0Xi7LVlL6oH0XjGb3bYjAYEXRNhmmglA4CZDz1KSm6G0SlAvck7qrgI
+	 sG7uFyiw/br9H/9c3OEEaHBr1zXgEePZ0v1EObSWzfjqZtmEO6jKiUEzssqjOs9DI28fJ
+	 oeHqIO5MzTa1EOQoGRR18Z4o/HsYU2PG4s3uvlm89AEEAOMpJe3VpNSZOUwZpuiTUV2OJ
+	 ookAZsQIqOPO2DYhWrjzc+UEFuEGe5HS1hpEZQwnBXdIM7d0cAeTcfgN/iX2uy7XJAs1K
+	 mIg91MtBS7gMHK2AwnQXQqmv3o5pXw2SwZcOdcv9JI/s1h7ft8Kd/CgWQDPpUpQeNZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=thinkoid.org;
-	spf=none smtp.mailfrom=thinkoid.org;
-	dkim=pass header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qCL9Su4z;
-	arc=none smtp.remote-ip=209.85.219.50
-Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fpRKXPa8;
+	arc=none smtp.remote-ip=209.85.222.169
+Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D591606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 23:47:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D591606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thinkoid.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=thinkoid.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58EC1606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 23:48:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58EC1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qCL9Su4z
-Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-926505c05cbso21402126d6.3
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 15:47:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fpRKXPa8
+Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-952a565e2b2so218067685a.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 15:48:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=thinkoid-org.20260707.gappssmtp.com; s=20260707; t=1798156057; x=1798760857; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iW7qi6CrDRKzaKzxEb+T8CHWWAyDxDuPt4kKaxSW+4A=;
-        b=qCL9Su4zblrm7V1jrTIz0cvx1fZBx2xxN/8nvJcaWeXxLn946bNLft2IIjTjMAPKkY
-         o+p77OEnRBPn2UuUeOd6BaP3EMZjA4xstsHHlotox4wCDBq8OWaXA8WNagNvJlyiTe5n
-         NtL8wKkbS7v0et3yT+uAPG025ICehU1HT6TNpQGhvMfFZWMMpnYrmhruvmRD9rAspxct
-         qUsraIIsqBgReQX9SvFEa3z9ef8YDw9p8x5FO0a8P2Nle6K8rg8w8L5fDkgBX7YPmU3o
-         jvVyFhQGWpkbRJa7x7kgDRgnMkAo4ds2iBGyrWiiPuCdevwp4j2oRX+RIB/0iJtZXbMe
-         P4Zg==
+        d=gmail.com; s=20260707; t=1798156083; x=1798760883; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=EEjjWNxno+3TTgsK2pp6HM6P22L4D19f9i8QyBYhjnA=;
+        b=fpRKXPa8HR3rAjvIeARhVSiMyb/1be/U3TmJ20hBTT+8rJCiXoLOG7yQ8H67dGbdWN
+         er9082EdjQZ7Rz5QDHi+c4LlBOJ6iYXXzCSbe8bcd6ALTtf1TWzaVfP3ZFcZKGpV87SH
+         G9J+mCRXkONp6e8H5cvzq0CCp87Tm3LrFVYat7BXKvuGx80pZEO8EniwEmL4hRnqWVww
+         AnhyENgR/TP7VcAOqyqYmb0sTuDMHwld+6lfR8lJh5M+5A7+0r1Q43EMzx3Md3BO4tix
+         pb7cbNYCZJ4TwhWO3oO2Jjz/mKJQFRPB9XMmAfbcbAr5Dy6pyNi+BGQAPXXV7ejpSVKf
+         Fqrg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798156057; x=1798760857;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iW7qi6CrDRKzaKzxEb+T8CHWWAyDxDuPt4kKaxSW+4A=;
-        b=CnnTP9rF0DiemX8fmHqerzqq2dgFyeZz6MljKegZjhtTRs77nxedfFzM/JKNFU7p+A
-         j3jMeLJTGvuEavF2yfPGOV8V/WCCBPvOl1sJlvyMXZQdvk4s/sDZwv0nK5q+5PWX8Vgf
-         qW1m9A70t8Hg1nEeWMPEQJQyoDmGOg7SUJ7HXkrTh6FvScdPzHLvAwhxtzxJ8y9c5oRz
-         R/lfp/djbjoqiwLfz88IlKC/TDn2SOWikoo/wwPukSierWfDbrk1r2vuBZNu4IPIWbcJ
-         J3sekFB2CTXYlYXXtEYtOPOS1fNBKSyhbyJatUlfHX97uOhWwfocK/Ur0jvE53yp6eex
-         CSgw==
-X-Forwarded-Encrypted: i=1; AL+hErEfgoQFegJiuuLD4Q+V8Zkhsh8BNrRKgcOI04yeIeTgRH3W083eSLDodHTYKoCCVPCHRWMYgWiUNhJlm1M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEHQjvd0sg1MUK65osqLLhWgFgZNoakcMNlkU5FJCxeuVK7uOkC
-	dK+9r6tfIJciMUD86D4MN0nrp5f00y9c2XtpqlGCHnhrJNhhfSmSQnTW4FqoQLzV+1U=
-X-Gm-Gg: AZFdTZeyP7dudbW8GhmxPQKZ1wc5DWVRtHUpBMU0n+7DoT3FfijEX61eTrR7DwXiqJG
-	fCZA0pqnxy597nlq5qKO79pI/3e6YCTqvn8ACdea0TqhXQG+Xc1n2F44gaE7QwklYGv3/+zsUFD
-	CbEfWyBqrdqaEGykQUB+Lj9+EtXwtmzAtg0L7vILxYeYQWyz26BCoE+Bvnrkc035RcbNlsaJHyr
-	CBj/GNYVbS+1l8UYjYd9JqV1/Z+DjnhU4V3s0MzKw+GQvvzmoD6ktf4S69NaQhf4bLTdFFgyGG/
-	/D4J4D54y+7JWMkTDClFRDesm2r3XWhnTrsMlJ/Lt9pc17ULvVDB6y5wor1mETzK6dzHdFh9/oh
-	aRG5/M/trgJvywg6IB79z6y+kzRZymPQAP/dO1qoNMNORIwHt+qd7hpvCJcyvI52Z7AWGSNPXeF
-	KLJSqa20ADNUyCiAb/xooKEuBvkB0BNg3RbTj9ZCwRY+mJehaSjTQVauCQOe8mDfvcXIiFA543g
-	v5kj+x0JQqWzgxSfhbcka8KdqVhZKLflxyVCGLakhoZ+jpomJCr6Bn7kJofEqaYOtWjyxbfFNWu
-	9o3z/qqjyHztVMOUo32bo+jIOjavQRXYh/Il3FTwPHIAMIce
-X-Received: by 2002:a05:6214:dce:b0:923:c549:788c with SMTP id 6a1803df08f44-9249fdada53mr184377426d6.37.1798156057427;
-        Thu, 24 Dec 2026 15:47:37 -0800 (PST)
-Received: from armok ([2605:a601:9b7d:cc00::9])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9249eee1920sm86210086d6.1.2026.12.24.15.47.36
+        d=1e100.net; s=20260707; t=1798156083; x=1798760883;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=EEjjWNxno+3TTgsK2pp6HM6P22L4D19f9i8QyBYhjnA=;
+        b=zO9P/nyXO3d6On/nTkR8YQkBxJW29ySqxROLW780UKF1jN25yxdAWNvPWGvMKVN6T7
+         VaLnj7ak9p1bLworDWgIT2YwPy8G0Q1FBp9jDSe9zGyDNol/5wgX7wPVsCJSxjpGoKRJ
+         5Pr7QriXFpLKeEL35TRSnGqYH4bZWHgUa2LBt9DKJELYLCbVJHDzSGOj9yRigjcodi+P
+         f7BzJ7s7sCX+CWeUI8MzR4hev7XbyZ/Rg+H9Mqsjf5emSsdHKscewTTZlS7xfAqYNItd
+         eD2feORfzn2eYVVi5tzzww07NZ2M0HktmSlThFjbOHeKKe8Wpbw3p2UCW/VHfXtI7eZ2
+         gfaA==
+X-Gm-Message-State: AB4q+uFG1W0e87v1BwOB5ZmJtehFds4TRmDE9smIKzMxQVG9NR06lcCL
+	6Big3oV4yEeUdMle9Jss8LEf8htxlaZUH9eStfpsu956gnPXHItWuzLsad8yHs31kH4=
+X-Gm-Gg: AZFdTZc6NtrO0dakdONrAkSxlKrzjz9O8+AJFmLr2Mkjd3/wpOaF5yBF7kHMNIihica
+	HaQF/6x4zPc+57DIo1042EDZTqCpIwtoYu7r2oAMlFYh4Ap2lYvVnTjc+vR/aBcezXWx7vK+X2v
+	bfBjm8s7nc8wUwoEXuWrzdBWtKziIpZUiKWzNSn0YCE3QzAoRBjw4ksC4zuXE/9u0Gc9Cngw0Pe
+	sg3ntLIZOl3goZW4esxFtzCEpCBmfKklwU0wOMOUjtQCee42WKHTobrpt02BAdM0hoQsq7uvXdc
+	2XR9pABNtAtd2pTPS4Zv/QTl+lLF7C3LkKFqrL/mlGDRaegxa4YKZ4FllZHc3FxVgQNbwfKcFeE
+	JCidTCLrIZ4RVZ48xExnc1j9TUzGDd1OeGt5duDw15GHspOgIV1seYU6mbhJrAjtVBQmi2lTzCb
+	1js3/LTOao/7QB6SWycwUR481HN+kM5YZKETmyqeT59ikOIjXQyQBdmPY18DbBwafCS5aYPvSr5
+	NOwNHpeyT9Z2+tbQD39l5rHdEKVRDitOm3MYTY5v5oU9mNQcMQXayRMYk27WT2XcZ6VOVOqTQx+
+	171ktVrXvtyylSHIUPD+PUi0nIeEleXGuARpQrCM2Hxtg8d0bA24xQJuHPlR7SGuDgpSEP8tg2a
+	nGSDX
+X-Received: by 2002:a05:620a:440c:b0:94c:96be:5ae7 with SMTP id af79cd13be357-9562d278eaemr1845659685a.15.1798156083217;
+        Thu, 24 Dec 2026 15:48:03 -0800 (PST)
+Received: from localhost ([72.53.202.194])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-9545394e5dfsm1062548785a.4.2026.12.24.15.48.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 15:47:37 -0800 (PST)
-From: Liviu Nicoara <lnicoara@thinkoid.org>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] soc: qcom: pmic_glink_altmode: synchronize port state between notify and worker
-Date: Thu, 24 Dec 2026 18:47:20 -0500
-Message-ID: <20261224234720.26254-1-lnicoara@thinkoid.org>
-X-Mailer: git-send-email 2.56.1
+        Thu, 24 Dec 2026 15:48:01 -0800 (PST)
+From: Felix Huang <akafelixab@gmail.com>
+Date: Thu, 24 Dec 2026 18:50:34 -0500
+Subject: [PATCH v2] nvmem: m24lr: fix big-endian register value reading
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,240 +91,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261224-m24lr-endian-fix-v2-1-8b9af00306b8@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ6CMBBFr0Jm7RhnrCa68h6GBW1HGAOFtEg0h
+ LtbcO9mkvfz/5sZkkSVBNdihiiTJu1DBt4V4Joq1ILqMwMf+EzMBjs2bUQJXquAD30jE3vHzhp
+ LBvJsiJLjTXkvf5xe9iluXD1ro9E09vGz/Zxo7f3RT4SEbE7kvT/mc7nVXaXt3vUdlMuyfAE5D
+ dvGwgAAAA==
+X-Change-ID: 20261224-m24lr-endian-fix-212dc2cb4b14
+To: Srinivas Kandagatla <srini@kernel.org>, 
+ Abd-Alrhman Masalkhi <abd.masalkhi@gmail.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-kernel@vger.kernel.org, kernel test robot <lkp@intel.com>, 
+ Felix Huang <akafelixab@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798156236; l=2603;
+ i=akafelixab@gmail.com; s=20261128; h=from:subject:message-id;
+ bh=ZB+K8Ruqy96c5S9wSDLwfVHbukrTHO1b6qvBGvt9UnI=;
+ b=2N/OqvuQ1zlbmbOSIornN7ihSB7Q7Z/bqYHqMmr68fj7wjJQCCZSC9l38wPexmnGlXqkG30Xp
+ C981uHVXlfVDJZ3Qx0D6ZaFS9lb9d70iF+i8ZyMDaoeu6zBjXgJuxJQ
+X-Developer-Key: i=akafelixab@gmail.com; a=ed25519;
+ pk=Axl3BM1UWa+m0/AWcEhRIdIk/WY9FnY4wZkyQn64uVY=
 
-pmic_glink_altmode_sc8180xp_notify() and
-pmic_glink_altmode_sc8280xp_notify() update the per-port notification
-fields (orientation, svid, mux_ctrl, mode, hpd_state, hpd_irq, tbt_data)
-from the GLink RX callback without locking, while
-pmic_glink_altmode_worker() concurrently reads those fields across
-typec_switch_set(), mux/retimer updates, and HPD notifications.
+m24lr_read_reg_le() extracts 2- and 4-byte register values by
+casting the __le64 input buffer to __le16/__le32. This truncates
+the integer value rather than reading the leading bytes from memory,
+which works by accident on little-endian systems but yields zero
+padding on big-endian ones.
 
-During rapid back-to-back Type-C attach, disconnect, or HPD events, the
-worker can observe a torn combination of fields from two different
-notifications.
+Since input is zero-initialized before the read, a single
+le64_to_cpu() conversion produces the correct value for all sizes:
+the valid bytes land in the low bits and the zero padding stays in
+the high bits regardless of CPU endianness. Drop the switch and
+use it for all register sizes.
 
-Protect the per-port notification fields with a per-port spinlock and
-snapshot them into local variables at the start of
-pmic_glink_altmode_worker().
+Also validate reg_size before calling m24lr_read(): it must be a
+power of two and no larger than 8.
 
-Fixes: 080b4e24852b ("soc: qcom: pmic_glink: Introduce altmode support")
-Assisted-by: LLM
-Signed-off-by: Liviu Nicoara <lnicoara@thinkoid.org>
+Fixes: cd5c5e0231c5 ("eeprom: add driver for ST M24LR series RFID/NFC EEPROM chips")
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/r/20261202123040.QucVF99z-lkp@intel.com/
+Signed-off-by: Felix Huang <akafelixab@gmail.com>
 ---
+Changes in v2:
+- Drop the switch and use le64_to_cpu() for all sizes (Abd-Alrhman)
+- Validate reg_size before m24lr_read() (Abd-Alrhman)
+- Link to v1: https://patch.msgid.link/20261224-m24lr-endian-fix-v1-1-2451ddd31dd9@gmail.com
+---
+ drivers/nvmem/m24lr.c | 21 +++++----------------
+ 1 file changed, 5 insertions(+), 16 deletions(-)
 
-Notes:
-    Tested on v7.4-rc5 on Dell XPS 13 9345 (X1E80100) across repeated Type-C DisplayPort Alt Mode hot-unplug/replug and orientation-flip cycles; build-tested on qcom/for-next.
+diff --git a/drivers/nvmem/m24lr.c b/drivers/nvmem/m24lr.c
+index 04bec3a5b138..a892a0ecb95b 100644
+--- a/drivers/nvmem/m24lr.c
++++ b/drivers/nvmem/m24lr.c
+@@ -13,6 +13,7 @@
+ 
+ #include <linux/device.h>
+ #include <linux/i2c.h>
++#include <linux/log2.h>
+ #include <linux/module.h>
+ #include <linux/nvmem-provider.h>
+ #include <linux/of.h>
+@@ -328,6 +329,9 @@ static ssize_t m24lr_read_reg_le(struct m24lr *m24lr, u64 *val,
+ 	ssize_t ret;
+ 	__le64 input = 0;
+ 
++	if (!is_power_of_2(reg_size) || reg_size > 8)
++		return -EINVAL;
++
+ 	ret = m24lr_read(m24lr, (u8 *)&input, reg_size, reg_addr, false);
+ 	if (IS_ERR_VALUE(ret))
+ 		return ret;
+@@ -335,22 +339,7 @@ static ssize_t m24lr_read_reg_le(struct m24lr *m24lr, u64 *val,
+ 	if (ret != reg_size)
+ 		return -EINVAL;
+ 
+-	switch (reg_size) {
+-	case 1:
+-		*val = *(u8 *)&input;
+-		break;
+-	case 2:
+-		*val = le16_to_cpu((__le16)input);
+-		break;
+-	case 4:
+-		*val = le32_to_cpu((__le32)input);
+-		break;
+-	case 8:
+-		*val = le64_to_cpu((__le64)input);
+-		break;
+-	default:
+-		return -EINVAL;
+-	}
++	*val = le64_to_cpu(input);
+ 
+ 	return 0;
+ }
 
- drivers/soc/qcom/pmic_glink_altmode.c | 108 ++++++++++++++++----------
- 1 file changed, 67 insertions(+), 41 deletions(-)
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261224-m24lr-endian-fix-212dc2cb4b14
 
-diff --git a/drivers/soc/qcom/pmic_glink_altmode.c b/drivers/soc/qcom/pmic_glink_altmode.c
-index 1fc96d878ad6..d4f5edc0d809 100644
---- a/drivers/soc/qcom/pmic_glink_altmode.c
-+++ b/drivers/soc/qcom/pmic_glink_altmode.c
-@@ -11,6 +11,7 @@
- #include <linux/of_device.h>
- #include <linux/mutex.h>
- #include <linux/property.h>
-+#include <linux/spinlock.h>
- #include <linux/soc/qcom/pdr.h>
- #include <drm/bridge/aux-bridge.h>
- 
-@@ -116,6 +117,8 @@ struct pmic_glink_altmode_port {
- 	struct typec_altmode tbt_alt;
- 
- 	struct work_struct work;
-+	/* Protects notification fields shared between notify and worker */
-+	spinlock_t lock;
- 
- 	struct auxiliary_device *bridge;
- 
-@@ -213,9 +216,10 @@ static void pmic_glink_altmode_enable_dp(struct pmic_glink_altmode *altmode,
- }
- 
- static void pmic_glink_altmode_enable_tbt(struct pmic_glink_altmode *altmode,
--					  struct pmic_glink_altmode_port *port)
-+					  struct pmic_glink_altmode_port *port,
-+					  const struct usbc_sc8280x_tbt_data *tbt,
-+					  u8 mode)
- {
--	struct usbc_sc8280x_tbt_data *tbt = &port->tbt_data;
- 	struct typec_thunderbolt_data tbt_data = {};
- 	u32 cable_speed;
- 	int ret;
-@@ -255,7 +259,7 @@ static void pmic_glink_altmode_enable_tbt(struct pmic_glink_altmode *altmode,
- 
- 	port->state.alt = &port->tbt_alt;
- 	port->state.data = &tbt_data;
--	port->state.mode = TYPEC_MODAL_STATE(port->mode);
-+	port->state.mode = TYPEC_MODAL_STATE(mode);
- 
- 	ret = typec_mux_set(port->typec_mux, &port->state);
- 	if (ret)
-@@ -263,7 +267,7 @@ static void pmic_glink_altmode_enable_tbt(struct pmic_glink_altmode *altmode,
- 
- 	port->retimer_state.alt = &port->tbt_alt;
- 	port->retimer_state.data = &tbt_data;
--	port->retimer_state.mode = TYPEC_MODAL_STATE(port->mode);
-+	port->retimer_state.mode = TYPEC_MODAL_STATE(mode);
- 
- 	ret = typec_retimer_set(port->typec_retimer, &port->retimer_state);
- 	if (ret)
-@@ -271,9 +275,9 @@ static void pmic_glink_altmode_enable_tbt(struct pmic_glink_altmode *altmode,
- }
- 
- static void pmic_glink_altmode_enable_usb4(struct pmic_glink_altmode *altmode,
--					   struct pmic_glink_altmode_port *port)
-+					   struct pmic_glink_altmode_port *port,
-+					   const struct usbc_sc8280x_tbt_data *tbt)
- {
--	struct usbc_sc8280x_tbt_data *tbt = &port->tbt_data;
- 	struct enter_usb_data data = {};
- 	int ret;
- 
-@@ -356,43 +360,60 @@ static void pmic_glink_altmode_worker(struct work_struct *work)
- {
- 	struct pmic_glink_altmode_port *alt_port = work_to_altmode_port(work);
- 	struct pmic_glink_altmode *altmode = alt_port->altmode;
-+	struct usbc_sc8280x_tbt_data tbt_data;
- 	enum drm_connector_status conn_status;
-+	enum typec_orientation orientation;
-+	u16 svid;
-+	u8 mux_ctrl;
-+	u8 mode;
-+	u8 hpd_state;
-+	u8 hpd_irq;
- 
--	typec_switch_set(alt_port->typec_switch, alt_port->orientation);
-+	scoped_guard(spinlock_irqsave, &alt_port->lock) {
-+		orientation = alt_port->orientation;
-+		svid = alt_port->svid;
-+		mux_ctrl = alt_port->mux_ctrl;
-+		mode = alt_port->mode;
-+		hpd_state = alt_port->hpd_state;
-+		hpd_irq = alt_port->hpd_irq;
-+		tbt_data = alt_port->tbt_data;
-+	}
-+
-+	typec_switch_set(alt_port->typec_switch, orientation);
- 
- 	/*
- 	 * MUX_CTRL_STATE_DP4LN/USB3_DP may only be set if SVID=DP, but we need
- 	 * to special-case the SVID=DP && mux_ctrl=NO_CONN case to deliver a
- 	 * HPD notification
- 	 */
--	if (alt_port->svid == USB_TYPEC_DP_SID) {
--		if (alt_port->mux_ctrl == MUX_CTRL_STATE_NO_CONN) {
-+	if (svid == USB_TYPEC_DP_SID) {
-+		if (mux_ctrl == MUX_CTRL_STATE_NO_CONN) {
- 			pmic_glink_altmode_safe(altmode, alt_port);
- 		} else {
--			pmic_glink_altmode_enable_dp(altmode, alt_port,
--						     alt_port->mode,
--						     alt_port->hpd_state,
--						     alt_port->hpd_irq);
-+			pmic_glink_altmode_enable_dp(altmode, alt_port, mode,
-+						     hpd_state, hpd_irq);
- 		}
- 
--		if (alt_port->hpd_state)
-+		if (hpd_state)
- 			conn_status = connector_status_connected;
- 		else
- 			conn_status = connector_status_disconnected;
- 
- 		drm_aux_hpd_bridge_notify(&alt_port->bridge->dev, conn_status);
--	} else if (alt_port->mux_ctrl == MUX_CTRL_STATE_TUNNELING) {
--		if (alt_port->svid == USB_TYPEC_TBT_SID)
--			pmic_glink_altmode_enable_tbt(altmode, alt_port);
-+	} else if (mux_ctrl == MUX_CTRL_STATE_TUNNELING) {
-+		if (svid == USB_TYPEC_TBT_SID)
-+			pmic_glink_altmode_enable_tbt(altmode, alt_port,
-+						      &tbt_data, mode);
- 		else
--			pmic_glink_altmode_enable_usb4(altmode, alt_port);
--	} else if (alt_port->mux_ctrl == MUX_CTRL_STATE_USB3_ONLY) {
-+			pmic_glink_altmode_enable_usb4(altmode, alt_port,
-+						       &tbt_data);
-+	} else if (mux_ctrl == MUX_CTRL_STATE_USB3_ONLY) {
- 		pmic_glink_altmode_enable_usb(altmode, alt_port);
--	} else if (alt_port->mux_ctrl == MUX_CTRL_STATE_NO_CONN) {
-+	} else if (mux_ctrl == MUX_CTRL_STATE_NO_CONN) {
- 		pmic_glink_altmode_safe(altmode, alt_port);
- 	} else {
- 		dev_err(altmode->dev, "Got unknown mux_ctrl: %u on port %u, forcing safe mode\n",
--			alt_port->mux_ctrl, alt_port->index);
-+			mux_ctrl, alt_port->index);
- 		pmic_glink_altmode_safe(altmode, alt_port);
- 	}
- 
-@@ -452,11 +473,13 @@ static void pmic_glink_altmode_sc8180xp_notify(struct pmic_glink_altmode *altmod
- 	}
- 
- 	alt_port = &altmode->ports[port];
--	alt_port->orientation = pmic_glink_altmode_orientation(orientation);
--	alt_port->svid = svid;
--	alt_port->mode = mode;
--	alt_port->hpd_state = hpd_state;
--	alt_port->hpd_irq = hpd_irq;
-+	scoped_guard(spinlock_irqsave, &alt_port->lock) {
-+		alt_port->orientation = pmic_glink_altmode_orientation(orientation);
-+		alt_port->svid = svid;
-+		alt_port->mode = mode;
-+		alt_port->hpd_state = hpd_state;
-+		alt_port->hpd_irq = hpd_irq;
-+	}
- 	queue_work(system_freezable_wq, &alt_port->work);
- }
- 
-@@ -491,21 +514,23 @@ static void pmic_glink_altmode_sc8280xp_notify(struct pmic_glink_altmode *altmod
- 	}
- 
- 	alt_port = &altmode->ports[port];
--	alt_port->orientation = pmic_glink_altmode_orientation(orientation);
--	alt_port->svid = svid;
--	alt_port->mux_ctrl = notify->mux_ctrl;
--
--	if (svid == USB_TYPEC_DP_SID) {
--		dp = &notify->extended_data.dp;
--
--		alt_port->mode = dp->pin_assignment - DPAM_HPD_A;
--		alt_port->hpd_state = dp->hpd_state;
--		alt_port->hpd_irq = dp->hpd_irq;
--	} else if (alt_port->mux_ctrl == MUX_CTRL_STATE_TUNNELING) {
--		/* Valid for both USB4 and TBT3 */
--		tbt = &notify->extended_data.tbt;
--
--		alt_port->tbt_data = *tbt;
-+	scoped_guard(spinlock_irqsave, &alt_port->lock) {
-+		alt_port->orientation = pmic_glink_altmode_orientation(orientation);
-+		alt_port->svid = svid;
-+		alt_port->mux_ctrl = notify->mux_ctrl;
-+
-+		if (svid == USB_TYPEC_DP_SID) {
-+			dp = &notify->extended_data.dp;
-+
-+			alt_port->mode = dp->pin_assignment - DPAM_HPD_A;
-+			alt_port->hpd_state = dp->hpd_state;
-+			alt_port->hpd_irq = dp->hpd_irq;
-+		} else if (alt_port->mux_ctrl == MUX_CTRL_STATE_TUNNELING) {
-+			/* Valid for both USB4 and TBT3 */
-+			tbt = &notify->extended_data.tbt;
-+
-+			alt_port->tbt_data = *tbt;
-+		}
- 	}
- 
- 	queue_work(system_freezable_wq, &alt_port->work);
-@@ -646,6 +671,7 @@ static int pmic_glink_altmode_probe(struct auxiliary_device *adev,
- 		alt_port->altmode = altmode;
- 		alt_port->index = port;
- 		INIT_WORK(&alt_port->work, pmic_glink_altmode_worker);
-+		spin_lock_init(&alt_port->lock);
- 
- 		alt_port->bridge = devm_drm_dp_hpd_bridge_alloc(dev, to_of_node(fwnode));
- 		if (IS_ERR(alt_port->bridge)) {
--- 
-2.56.1
+Best regards,
+--  
+Felix Huang <akafelixab@gmail.com>
 
