@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798138121;
-	b=pnvfTRRf4t29Uz80Dq/q/CTLXmx0ZPBiiZCGRtiB9xGUdJ/hYu3yK4ICqNImMw3pxWZl
-	 SsEl3Dqzh8HKzNdJIK6Mf+F4TmxeG/pKcxtAjJS+++6HbESClH5I+MY/1hAFCLpnXxHqI
-	 SqqQZyzYjPtC4bdq/Eyj21pQKK1Ftw1FdTsNHDyCBCGJqUJYDnaNf70JjPCl020aPDE9Q
-	 6f90g5XljZLSC3W4w2hHaYrBbhJf1Q7Qk2tysX2NPMHhye9C+pRzLf3CR7XWiLCpDPXdU
-	 8An5R7dPUeVbpwYxAHzzqCLnTDALRaJHStJKAJ3G7CHw5xmS/Hs1BtJ+lpHWL4kNDgg==
+	b=Ugs8Gk9cDnrUoMw2wCWyEKxxG8EjqurrGvjijfN6FvGXueRxau/oMUrIWUgCUV1hKSr7
+	 Z7hl2Ws3g80f0p84J7TUQYbcQuhe5DgnOpo52MjPwRMR51FItMlrFCNnCvIGJarLdSRb5
+	 tbIYu5JVEAlQDh21OxOZhreE0yPmvFbdbI3O5TXc+tl5x1LA0WubbAgyt9x7GDTo5tg0x
+	 o590LZqSJpQY2M6pbrAff/f2ezJXIIQJI/cFZkqJZrFcWitDNS7dVFUgYwIU4LStxHXE+
+	 X3Ta1FR8irY105y34N++BOBGQYLymxV25bXnhZpKPhh+vMqYWaeZ/ails8Yy+26bNgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798138121;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=LIdEWb9odtAytzXALLRJo5CyuO/h0E4G2J6BASzJTDY=;
-	b=D0J6SJAxGadw6toMGGSEjaKvYo1i74G2Ndkthfm54nu01q+H4AV3/+XjLVFpxAUgF034
-	 BnT/pCwHMZAQGon/98JrHn5AvA9qvEntvkLw6zUtYClX2AkXYhZh/a1g9UXjCZWWytCDv
-	 pYvIEmEg8hWxCMKIgRuN6/TzmP4aIM+DO49I9dXHAmR9dD3FvRYZCzCBySYkosiGLDJHA
-	 jeasEK9ZW7RBONOxJgnDmms7HoWXDs7ht0dHWishkyzZAVKbWtYWN8kejbtCiAMkBvMWM
-	 LlaNqwhz0uzI9RWamfm01N1tR21nH0CDjLXYGeVHAGAi2qhvwjhFkDu0Pjx4k0EYw6Q==
+	bh=5BsFRt/naZpe+HEF2XhQCLoQgBJDc1dvzENXCJ5L+qM=;
+	b=oDYVGRh5Zstd7rx43v40E9EHgG4D+ZVGiiXsD68dRGugAMSAoXKbXUXBQI95yP71W/c6
+	 Zock0/pKTGHGJb2aUpX4A0piE08NrJeScSo9YdJC02PKsSrtq4f3rEJNXQ5uN7EE2JJXr
+	 Lys+GDwkuh3hpTn3AukbRKpB2Mv5xjb029zvakFotuj9firN4B5IPieg13t0l7wqrj9Um
+	 nHWgAF8FzOkTc9Q3YALpe+5qI2pskPlR5omCDfhrHGsEuA/WFG48HW5of3Eeal8C/Dc0v
+	 L5OgHI9i0jZ7z+/H1JMFsadSMzr5+boFvv7R/v9Pl5AXxJry38JfH1hhhpOGRgkdytQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=WoCfD81i;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ijaGXQjA;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26AEF606A322;
-	Thu, 24 Dec 2026 18:48:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26AEF606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7EA9606A338
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 18:48:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7EA9606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=WoCfD81i
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ijaGXQjA
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id D21564E41A97;
-	Thu, 24 Dec 2026 18:48:39 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id B020CC0D61E;
+	Thu, 24 Dec 2026 18:48:29 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id A559B608A0;
-	Thu, 24 Dec 2026 18:48:39 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6081A1155016D;
-	Thu, 24 Dec 2026 19:48:33 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 7C5CD608A0;
+	Thu, 24 Dec 2026 18:48:30 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2906811550168;
+	Thu, 24 Dec 2026 19:48:24 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798138117; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1798138108; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=LIdEWb9odtAytzXALLRJo5CyuO/h0E4G2J6BASzJTDY=;
-	b=WoCfD81ih2QunPKxnbzOYNjgfqoxmroUorlkDrrTot7Xz5X1sDes1uUhgi/Lo8ybiYlWua
-	O1+vsZxARnCBv1KgM28vkk5DUmdfJen+j2FMnAGWRug2PsAc1FST9M4dGd3H1Of8SsCll7
-	aXudKLElrFtewoHILwXFcUPRu3QZJJBUq9ePY+xpbJX2flZC9A/9sYSNeC/IyqTOzTGDVD
-	TAu5orjXl9t5z0Hj2vrno9N0238NFqVrJqLowrnOWFhFCfp9Ik2pIxYliBbtFWTggjgIZr
-	dOgprIuG4PnqNwoFe5AoOdKIQMOzuJFXitj0e0gzXxoMe7XKtGRdfaqZNaL1kA==
+	bh=5BsFRt/naZpe+HEF2XhQCLoQgBJDc1dvzENXCJ5L+qM=;
+	b=ijaGXQjAEgUTnnMg9DtaOfKdIjPRQOchoPhqyUtrsbcLenHGHx/0Vs6VbLhS0n7E638Soi
+	5zunj7h/t731S3NYr56neQKYrPeeiByeAmEbMsHRGWqpCnlpNBYc/PanQFoxtvwcApLSlc
+	9o+XfotTjBkfqsc25zxw6kd1sth3id0NqJePStC3yMcW4voMP190PfYAAVkaTjfL7LUebm
+	6rhaaV1O45cv0RnbcmGmB5PJSfN1GMSj5KWMUMNM9V0fdMuPwZqFIzD+OF/OfoT+fV8Y7J
+	TlmhKaZZ4ofsumwCYoJUGD1PSEJ99GGE/XgT8+t4usxpV4vriL4/eNBhAKa53A==
 From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Date: Thu, 24 Dec 2026 19:45:56 +0100
-Subject: [PATCH v2 26/33] MIPS: ath25: mark the AHB error interrupts
+Date: Thu, 24 Dec 2026 19:45:54 +0100
+Subject: [PATCH v2 24/33] MIPS: SGI-IP32: mark the CRIME error interrupts
  IRQF_NO_THREAD
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261224-rt-mips-preempt-rt-v2-26-be8ce9341ef3@bootlin.com>
+Message-Id: <20261224-rt-mips-preempt-rt-v2-24-be8ce9341ef3@bootlin.com>
 References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 In-Reply-To: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
@@ -94,59 +94,43 @@ Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
  Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
  Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
  =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
- stable+noautosel@kernel.org, Sergey Ryazanov <ryazanov.s.a@gmail.com>, 
- Sashiko <sashiko-bot@kernel.org>
+ stable+noautosel@kernel.org, Sashiko <sashiko-bot@kernel.org>
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-The AR2315 and AR5312 AHB error interrupts are requested from
+The CRIME memory and CPU error interrupts are requested from
 arch_init_irq(), before kthreadd exists. With forced irq threading,
 creating their irq threads dereferences a NULL kthreadd_task.
 
 Request them with IRQF_NO_THREAD. Handlers only access registers, print
-and restart the machine.
+and panic.
 
-Fixes: 1753e74ed8fa ("MIPS: ath25: add interrupts handling routines")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: <stable+noautosel@kernel.org> # MIPS doesn't support PREEMPT_RT yet
-Cc: Sergey Ryazanov <ryazanov.s.a@gmail.com>
 Reported-by: Sashiko <sashiko-bot@kernel.org>
 Closes: https://lore.kernel.org/all/sashiko-outbox-281700@kernel.org/
 Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
 ---
- arch/mips/ath25/ar2315.c | 4 ++--
- arch/mips/ath25/ar5312.c | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ arch/mips/sgi-ip32/ip32-irq.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/arch/mips/ath25/ar2315.c b/arch/mips/ath25/ar2315.c
-index e8c38aaf46a2..d3c35f375533 100644
---- a/arch/mips/ath25/ar2315.c
-+++ b/arch/mips/ath25/ar2315.c
-@@ -155,8 +155,8 @@ void __init ar2315_arch_init_irq(void)
- 		panic("Failed to add IRQ domain");
+diff --git a/arch/mips/sgi-ip32/ip32-irq.c b/arch/mips/sgi-ip32/ip32-irq.c
+index b9c72af481ed..6789b4434bc9 100644
+--- a/arch/mips/sgi-ip32/ip32-irq.c
++++ b/arch/mips/sgi-ip32/ip32-irq.c
+@@ -446,10 +446,10 @@ void __init arch_init_irq(void)
+ 			break;
+ 		}
+ 	}
+-	if (request_irq(CRIME_MEMERR_IRQ, crime_memerr_intr, 0,
++	if (request_irq(CRIME_MEMERR_IRQ, crime_memerr_intr, IRQF_NO_THREAD,
+ 			"CRIME memory error", NULL))
+ 		pr_err("Failed to register CRIME memory error interrupt\n");
+-	if (request_irq(CRIME_CPUERR_IRQ, crime_cpuerr_intr, 0,
++	if (request_irq(CRIME_CPUERR_IRQ, crime_cpuerr_intr, IRQF_NO_THREAD,
+ 			"CRIME CPU error", NULL))
+ 		pr_err("Failed to register CRIME CPU error interrupt\n");
  
- 	irq = irq_create_mapping(domain, AR2315_MISC_IRQ_AHB);
--	if (request_irq(irq, ar2315_ahb_err_handler, 0, "ar2315-ahb-error",
--			NULL))
-+	if (request_irq(irq, ar2315_ahb_err_handler, IRQF_NO_THREAD,
-+			"ar2315-ahb-error", NULL))
- 		pr_err("Failed to register ar2315-ahb-error interrupt\n");
- 
- 	irq_set_chained_handler_and_data(AR2315_IRQ_MISC,
-diff --git a/arch/mips/ath25/ar5312.c b/arch/mips/ath25/ar5312.c
-index 4a1d874be766..0bb286df9d99 100644
---- a/arch/mips/ath25/ar5312.c
-+++ b/arch/mips/ath25/ar5312.c
-@@ -149,8 +149,8 @@ void __init ar5312_arch_init_irq(void)
- 		panic("Failed to add IRQ domain");
- 
- 	irq = irq_create_mapping(domain, AR5312_MISC_IRQ_AHB_PROC);
--	if (request_irq(irq, ar5312_ahb_err_handler, 0, "ar5312-ahb-error",
--			NULL))
-+	if (request_irq(irq, ar5312_ahb_err_handler, IRQF_NO_THREAD,
-+			"ar5312-ahb-error", NULL))
- 		pr_err("Failed to register ar5312-ahb-error interrupt\n");
- 
- 	irq_set_chained_handler_and_data(AR5312_IRQ_MISC,
 
 -- 
 2.56.1
