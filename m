@@ -1,55 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.157.23.187
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798119924;
-	b=TfrglHLuFXoH63Z9anPvMeURKehtYn/8wTLhuGkjo/q9TanVtmtsyqRAbIDSjbVlx7SO
-	 bgk3U7CZ7yQGYzjgZ0IUP7X4eiO3hjggEvG83fC41Z097VQGW4n6xTksCUcjp6k3idAkS
-	 /xQ8SKRG608Q8bGZMe1jCnfbXLIKLFsZsw5TgjiS8wtQYBHVbzR+oiR7PvMLFe4a7GpQA
-	 sZWdKtLfaI4YwxcWD3adYapkno7zjq532AAH1F6fNbYg+MFz6cKkH2M4Qu69KUCO6LNze
-	 0wvwZJOnXIzzTnwPQkAe7tOYloiYtw5Ieb9rthQFtXEYKSJ80opfxeJCTBc/g5PY9Sw==
+	t=1798119936;
+	b=gWTC0iif0afGzfgaRQVSQTtbgetHH+d1nHyh4MUmX49ZAlIQOFhTeVpxOXKJ1bTz9DjS
+	 D2RmcUYVMQOGOCKCUx/x69A7H1kVcvOTvH+IBv/Ff2nDdZ9ADW+HjHUHbMFKVbHUgbexs
+	 21YgHILHDHViO/tbzYICLEWOOT8yY58xTNHWwvpDfU+o4tTq8r45cJFEWSL6/q5pgHMcl
+	 BSNGQDWAw5Jus4EMvSp/AIMt+gxqr2gddMoJbhZ4i5f5jifR2pIu6uMl9oLwblNSsQ/YO
+	 Mi5f/imYHm+HDQmIqwvQHZ/htn7ZRwB1EviSsPCX1owLC3AFOeQRtC+Iq6UaKr1TNXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798119924;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=iqBtKZbonHZD5Rza9izAE39qV50Jfi/cn/Dui7/1mHY=;
-	b=4HAHS6p9ph2OWZGVJHdsusyREfbKd3X5aZGX6/DPSUzBd24J6GYL3KPs0fLUkCHnFc7S
-	 EjB86bnj5nGoyQXjB2+XKtIPwqX2O5CWX3ju++OiV0O/FWF/lATbAYToaw/nSD1u1olPY
-	 1jwV+4Tda3MPEV7td66+2oVy1Jf7eLTvcsvnF6+rEKjPyz/OGSrEBRXYbEWbJ7dq3fV0Z
-	 9Fx3TDmvJdbQy+qQUZRl2xoNfKL5DjneO6eQPJSjMkGBF18Y7R3Msk/lX7rJteUs/7PbV
-	 uzAmM5bwSu4INbEwCBpIZNxK613bn83+Ee+/JTHjI5OYZ1mTr2RWPaimTcMAE21iHkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798119936;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
+	bh=mjStzx21S5IPJ4ceIc4NV2t28/xjinV/IIJ+i4jOdhg=;
+	b=1pL2RoIKvqDd8zXKo9j+KDvz0PW0nJY24u6OephpwXLnkF3nY9n7aa/hggLqHes8P0SK
+	 X+fT6PRjQToCa1YnBMrbCnw7ZVzfqSxmVkDTVF17hDVc/+M8fcFsoST0+Kg5ibKJ8afHz
+	 8dSBxLsMQgfr/NJHtJPiaMM0GUkZl29Xkqzfeaol95NNwG7QODEu+OSHZjo/Siji/uVzm
+	 S6R+C+mwztLAfboITvocwuoiylvfHOkCzTVGDnzfbMyALLU98za4BvEXjDSs6zkWMElq0
+	 Rm7SkACSw1btvESSPXD3Xa3bacrqqTSAnIBHZhFc5EdXfb6cj50u8d4vaEXVlO7bieQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTJlO2Ki;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=paragon-software.com;
+	spf=pass smtp.mailfrom=paragon-software.com;
+	dkim=pass header.d=paragon-software.com header.i=@paragon-software.com header.a=rsa-sha256 header.s=mail header.b=h2LU5NlY;
+	arc=none smtp.remote-ip=35.157.23.187
+Received: from relayaws-01.paragon-software.com (relayaws-01.paragon-software.com [35.157.23.187])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 961BD606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 13:45:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E1CB606A320
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 13:45:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E1CB606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=paragon-software.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paragon-software.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTJlO2Ki
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 246371F000DC
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 13:45:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798119924;
-	bh=iqBtKZbonHZD5Rza9izAE39qV50Jfi/cn/Dui7/1mHY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=QTJlO2KiOgieMc3J0q6XJFdCQPCSklWtTkWtD9K76WCuMEPag35RFywOS6ALbMHuv
-	 t6v9LWMo5gGWywqUd1ImFwAyg0UfB8mq7go2kH2GzH1gLV6WdZsKm3kFKJwV08TdYo
-	 jrD74QfYe/Sk71nk6uDurfGSCBA4R4sIyXYvwTAP1w9c2LRQeGZDJ0bDEhaytQ1VXO
-	 4lvsH0eitMVf5K+ytmWQy/KqGtgLlObOCcteCXVpwmcVpu7UeR2e7iqngfSuQ+G+WX
-	 yMC/9IGRAtKRpJgYsvjdFBBaD7lC756FACZYL0QeWjwHYVGCCAlPMlw2vSitVm3eGr
-	 wtrdGVixhCjsQ==
-Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3bec6810a57so26264771fa.0
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 05:45:24 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGY7jCuA9i1eQftOP30aXtXTlIjTI/dD1Jf7/x7Nib598k46Ti4PAdWJ5L2VBi3X48nyVWnEmvdux/kc7U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHXQ0wMR+dj8yPUYdVsWE/RMGjHhqmG5bAqkXMznlIfKEfe3T8N
-	m60/wxQr83mwDXz+M5BX+YpQrUT1a9tcaLCTcXHOUCvwC7LR7LN5OD8h4jr7/MvsEx0S688xJpY
-	oj4BCoHkaFZMqMB+XPInXqlshRzZmsYU=
-X-Received: by 2002:a05:6512:461c:b0:5c5:cb07:c977 with SMTP id
- 2adb3069b0e04-5c5cb07cbf3mr977699e87.59.1798119922395; Thu, 24 Dec 2026
- 05:45:22 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=paragon-software.com header.i=@paragon-software.com header.a=rsa-sha256 header.s=mail header.b=h2LU5NlY
+Received: from relayfre-01.paragon-software.com (relayfre-01.paragon-software.com [176.12.100.13])
+	by relayaws-01.paragon-software.com (Postfix) with ESMTPS id A24F41D06;
+	Thu, 24 Dec 2026 13:46:09 +0000 (UTC)
+Authentication-Results: relayaws-01.paragon-software.com;
+	dkim=pass (1024-bit key; unprotected) header.d=paragon-software.com header.i=@paragon-software.com header.b=h2LU5NlY;
+	dkim-atps=neutral
+Received: from dlg2.mail.paragon-software.com (vdlg-exch-02.paragon-software.com [172.30.1.105])
+	by relayfre-01.paragon-software.com (Postfix) with ESMTPS id 4D3F62182;
+	Thu, 24 Dec 2026 13:45:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=paragon-software.com; s=mail; t=1798119933;
+	bh=mjStzx21S5IPJ4ceIc4NV2t28/xjinV/IIJ+i4jOdhg=;
+	h=Date:Subject:To:CC:References:From:In-Reply-To;
+	b=h2LU5NlYrjZxmnVQg5Taqd81z5ecFwP0RV/ZJnUL104lPOvbHRpZ5/O/pXipzbeHV
+	 Rv8/qTihpksImY0eGKEMO0vx/A0ZZmwOQpPvLkrXSg0XNb5HLdhUuOPkFuIJ8q3LaI
+	 r9bCQ56ETffx7ZQq+MXc7XTe1sU0UYrh3IXuuAFI=
+Received: from [192.168.80.128] (172.30.20.168) by
+ vdlg-exch-02.paragon-software.com (172.30.1.105) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2375.7; Thu, 24 Dec 2026 16:45:32 +0300
+Message-ID: <8758f2d1-8d16-4e08-bc1d-e3df80ec6b83@paragon-software.com>
+Date: Thu, 24 Dec 2026 14:45:30 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,323 +64,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261222043729.116482-1-26031212468@stu.xidian.edu.cn> <20261224051348.169473-1-26031212468@stu.xidian.edu.cn>
-In-Reply-To: <20261224051348.169473-1-26031212468@stu.xidian.edu.cn>
-From: Filipe Manana <fdmanana@kernel.org>
-Date: Thu, 24 Dec 2026 13:44:46 +0000
-X-Gmail-Original-Message-ID: <CAL3q7H5cpes_fDD6-Y+NKhFvV-4EbOhabW04a3XWFKDJj9QdwA@mail.gmail.com>
-X-Gm-Features: Aa3M54o7BsSL-ZKMysqprb_0Y9BdjOUJ1rXYfketPm55cY-PC3L5e1QSgwKd98Y
-Message-ID: <CAL3q7H5cpes_fDD6-Y+NKhFvV-4EbOhabW04a3XWFKDJj9QdwA@mail.gmail.com>
-Subject: Re: [PATCH v2] btrfs: keep relocation data inode alive with reloc control
-To: Haoli Zhang <26031212468@stu.xidian.edu.cn>
-Cc: dsterba@suse.com, mason@kernel.org, linux-btrfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, 
-	syzbot+c435d32981ccbda358da@syzkaller.appspotmail.com, 
-	25031212117@stu.xidian.edu.cn, byu@xidian.edu.cn
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] fs/ntfs3: clear an open attribute's name_len when it has
+ no name
+To: Piyus Kedia <piyus@iiitd.ac.in>, <ntfs3@lists.linux.dev>
+CC: <linux-kernel@vger.kernel.org>, Kapil Vaswani <kapil@presceralabs.ai>
+References: <20261208084525.3879597-1-piyus@iiitd.ac.in>
+Content-Language: en-US
+From: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+In-Reply-To: <20261208084525.3879597-1-piyus@iiitd.ac.in>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: vdlg-exch-02.paragon-software.com (172.30.1.105) To
+ vdlg-exch-02.paragon-software.com (172.30.1.105)
 
-On Thu, Dec 24, 2026 at 5:14=E2=80=AFAM Haoli Zhang
-<26031212468@stu.xidian.edu.cn> wrote:
+On 12/8/26 09:45, Piyus Kedia wrote:
+
+> log_replay() keeps the name of an open attribute in oe->ptr and its
+> length in oe->name_len.  For a version 1 log it takes the entries as
+> they are in the log, name_len included, and sets ptr to NULL: for the
+> open attribute table and for an OpenNonresidentAttribute record without
+> undo data.  Only the version 0 conversion clears name_len as well.
+> Unless the attribute names dump gives the entry a name, the loop that
+> reopens the attributes then passes the NULL name and the name_len from
+> the log to ni_find_attr() and attr_create_nonres_log().  Mounting a
+> crafted image whose OpenNonresidentAttribute record has name_len 4 and
+> no undo data:
 >
-> The relocation data inode is used by concurrent COW paths through the
-> reloc_control. On an error path, btrfs_relocate_block_group() can reach
-> cleanup while a COW path still holds a reference to the reloc_control,
-> allowing the inode to be freed while it is still in use.
+>    BUG: KASAN: null-ptr-deref in log_replay+0x779e/0x8c30
+>    Read of size 8 at addr 0000000000000000 by task hunt/9470
+>     __asan_memcpy (mm/kasan/shadow.c:105)
+>     attr_create_nonres_log (fs/ntfs3/fslog.c:3091)
+>     log_replay (fs/ntfs3/fslog.c:4926)
+>     ntfs_loadlog_and_replay (fs/ntfs3/fsntfs.c:330)
+>     ntfs_fill_super (fs/ntfs3/super.c:1470)
 >
-> Wait for existing reloc_control users to finish before dropping the data
-> inode. Serialize reference drops and completion notification so the last
-> user does not access the reloc_control after waking the owner. Keep
-> relocation active until the synchronous inode cleanup is complete.
+> If the file has an attribute of that type and name length,
+> mi_find_attr() calls memcmp() on the NULL name first and the mount
+> oopses.
 >
-> Also protect relocation-root lookups and snapshot preparation with
-> reloc_control references. Grab a relocation root while holding the mappin=
-g
-> lock, and pass the held reloc_control reference to the root-update helper=
-.
-> The transaction-side check only samples whether relocation is active, so
-> mark that lockless pointer read explicitly.
+> Clear name_len together with ptr.
 >
-> Fixes: ae2eb64bfd97 ("btrfs: fix use-after-free after relocation failure =
-with concurrent COW")
-> Reported-by: syzbot+c435d32981ccbda358da@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=3Dc435d32981ccbda358da
-> Co-developed-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
-> Signed-off-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
-> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-> Signed-off-by: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+> This was found with syzkaller driven by an AI agent; the fix and this
+> changelog were drafted with Claude Code and reviewed and tested by us.
+>
+> Fixes: b46acd6a6a62 ("fs/ntfs3: Add NTFS journal")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+> Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
 > ---
->  fs/btrfs/relocation.c  | 103 +++++++++++++++++++++++++++++++++++++------=
------
->  fs/btrfs/transaction.c |   3 +
->  2 files changed, 81 insertions(+), 25 deletions(-)
+> Needs a crafted image.  Tested with KASAN on d70570cf8003 (fs/ntfs3 as in
+> mainline c3500c5ef648) and with next-20261204's fslog.c on it.  Before,
+> on each: this report from the image above (3 of 3, 2 of 2) and from one
+> with name_len 4 in the open attribute table (1 of 1), and the memcmp()
+> oops from one that opens the root directory's $INDEX_ALLOCATION (1 of 1).
+> After: 0 of 14 and 0 of 7, all mounts succeed.  With name_len 0 the image
+> mounts on every kernel.  Reproducer available on request.
+>
+>   fs/ntfs3/fslog.c | 2 ++
+>   1 file changed, 2 insertions(+)
+>
+> diff --git a/fs/ntfs3/fslog.c b/fs/ntfs3/fslog.c
+> index bb8d40bb5869..0136f3d5a05b 100644
+> --- a/fs/ntfs3/fslog.c
+> +++ b/fs/ntfs3/fslog.c
+> @@ -4492,6 +4492,7 @@ int log_replay(struct ntfs_inode *ni, bool *initialized)
+>                  }
+>
+>                  oe->is_attr_name = 0;
+> +               oe->name_len = 0;
+>                  oe->ptr = NULL;
+>          }
+>
+> @@ -4809,6 +4810,7 @@ int log_replay(struct ntfs_inode *ni, bool *initialized)
+>                  } else {
+>                          oe->ptr = NULL;
+>                          oe->is_attr_name = 0;
+> +                       oe->name_len = 0;
+>                  }
+>
+>                  goto next_log_record_analyze;
+> --
+> 2.34.1
 
-This is way too complex for a rather simple problem.
+Hello,
 
-AI can be an amazing tool to speed up development, code understanding
-and review, but please, don't just send out the first thing the AI
-gives you.
-Sometimes the output is insanely complex and long, and sometimes it's
-even buggy.
+Your patch is applied, thanks.
 
-Here is a much simpler approach that does the job:
+Regards,
+Konstantin
 
-https://lore.kernel.org/linux-btrfs/5b6203ae928b15112a0ed761bfd94e0e7756678=
-0.1798118977.git.fdmanana@suse.com/
-
-In the future, also please base the patch on the for-next branch in
-github, as Sashiko was not able to figure out what branch it applies
-to:
-
-https://sashiko.dev/#/patchset/20261224051348.169473-1-26031212468%40stu.xi=
-dian.edu.cn
-
-Thanks.
-
->
-> Changes in v2:
-> - Replace the refcount wait with a lock and completion handshake.
-> - Protect remaining relocation-control lookups and acquire relocation-roo=
-t
->   references while holding the mapping lock.
-> - Mark the transaction-side lockless relocation-state sample explicitly.
->
-> diff --git a/fs/btrfs/relocation.c b/fs/btrfs/relocation.c
-> index 630a7ad..bd6a40b 100644
-> --- a/fs/btrfs/relocation.c
-> +++ b/fs/btrfs/relocation.c
-> @@ -7,9 +7,11 @@
->  #include <linux/pagemap.h>
->  #include <linux/writeback.h>
->  #include <linux/blkdev.h>
-> +#include <linux/completion.h>
->  #include <linux/rbtree.h>
->  #include <linux/slab.h>
->  #include <linux/error-injection.h>
-> +#include <linux/spinlock.h>
->  #include "ctree.h"
->  #include "disk-io.h"
->  #include "transaction.h"
-> @@ -180,6 +182,10 @@ struct reloc_control {
->         bool found_file_extent;
->
->         refcount_t refs;
-> +       /* Serializes ref drops with the users_done notification. */
-> +       spinlock_t refs_lock;
-> +       struct completion users_done;
-> +       bool wait_for_users;
->  };
->
->  static struct reloc_control *get_reloc_control(struct btrfs_fs_info *fs_=
-info)
-> @@ -211,23 +217,53 @@ static noinline_for_stack void free_reloc_roots(str=
-uct list_head *list)
->
->  static void put_reloc_control(struct reloc_control *rc)
->  {
-> -       if (refcount_dec_and_test(&rc->refs)) {
-> -               struct mapping_node *node, *tmp;
-> +       struct mapping_node *node, *tmp;
-> +       unsigned long flags;
-> +       bool free_rc;
-> +
-> +       spin_lock_irqsave(&rc->refs_lock, flags);
-> +       free_rc =3D refcount_dec_and_test(&rc->refs);
-> +       if (!free_rc && rc->wait_for_users &&
-> +           refcount_read(&rc->refs) =3D=3D 1)
-> +               complete(&rc->users_done);
-> +       spin_unlock_irqrestore(&rc->refs_lock, flags);
-> +
-> +       if (!free_rc)
-> +               return;
->
-> -               if (rc->extent_root)
-> -                       ASSERT(rc->extent_root->fs_info->reloc_ctl !=3D r=
-c);
-> +       if (rc->extent_root)
-> +               ASSERT(rc->extent_root->fs_info->reloc_ctl !=3D rc);
->
-> -               free_reloc_roots(&rc->reloc_roots);
-> -               rbtree_postorder_for_each_entry_safe(node, tmp,
-> -                                                    &rc->reloc_root_tree=
-.rb_root,
-> -                                                    rb_node)
-> -                       kfree(node);
-> +       free_reloc_roots(&rc->reloc_roots);
-> +       rbtree_postorder_for_each_entry_safe(node, tmp,
-> +                                            &rc->reloc_root_tree.rb_root=
-,
-> +                                            rb_node)
-> +               kfree(node);
->
-> -               if (rc->block_group)
-> -                       btrfs_put_block_group(rc->block_group);
-> +       if (rc->block_group)
-> +               btrfs_put_block_group(rc->block_group);
->
-> -               kfree(rc);
-> -       }
-> +       kfree(rc);
-> +}
-> +
-> +static void wait_reloc_control_users(struct reloc_control *rc)
-> +{
-> +       unsigned long flags;
-> +
-> +       spin_lock_irqsave(&rc->refs_lock, flags);
-> +       rc->wait_for_users =3D true;
-> +       if (refcount_read(&rc->refs) =3D=3D 1)
-> +               complete(&rc->users_done);
-> +       spin_unlock_irqrestore(&rc->refs_lock, flags);
-> +
-> +       wait_for_completion(&rc->users_done);
-> +
-> +       /*
-> +        * The final user completes users_done while holding refs_lock. R=
-eacquire
-> +        * it to ensure that user has finished accessing @rc.
-> +        */
-> +       spin_lock_irqsave(&rc->refs_lock, flags);
-> +       spin_unlock_irqrestore(&rc->refs_lock, flags);
->  }
->
->  /* Helper to delete the 'address of tree root -> reloc tree' mapping. */
-> @@ -399,20 +435,24 @@ bool btrfs_should_ignore_reloc_root(const struct bt=
-rfs_root *root)
->   */
->  struct btrfs_root *find_reloc_root(struct btrfs_fs_info *fs_info, u64 by=
-tenr)
->  {
-> -       struct reloc_control *rc =3D fs_info->reloc_ctl;
-> +       struct reloc_control *rc =3D get_reloc_control(fs_info);
->         struct rb_node *rb_node;
->         struct mapping_node *node;
->         struct btrfs_root *root =3D NULL;
->
-> -       ASSERT(rc);
-> +       if (!rc)
-> +               return NULL;
-> +
->         spin_lock(&rc->reloc_root_tree.lock);
->         rb_node =3D rb_simple_search(&rc->reloc_root_tree.rb_root, bytenr=
-);
->         if (rb_node) {
->                 node =3D rb_entry(rb_node, struct mapping_node, rb_node);
-> -               root =3D node->data;
-> +               root =3D btrfs_grab_root(node->data);
->         }
->         spin_unlock(&rc->reloc_root_tree.lock);
-> -       return btrfs_grab_root(root);
-> +       put_reloc_control(rc);
-> +
-> +       return root;
->  }
->
->  /*
-> @@ -601,12 +641,12 @@ static int __add_reloc_root(struct btrfs_root *root=
-, struct reloc_control *rc)
->   * helper to update the 'address of tree root -> reloc tree'
->   * mapping
->   */
-> -static int __update_reloc_root(struct btrfs_root *root)
-> +static int __update_reloc_root(struct reloc_control *rc,
-> +                              struct btrfs_root *root)
->  {
->         struct btrfs_fs_info *fs_info =3D root->fs_info;
->         struct rb_node *rb_node;
->         struct mapping_node *node =3D NULL;
-> -       struct reloc_control *rc =3D fs_info->reloc_ctl;
->
->         spin_lock(&rc->reloc_root_tree.lock);
->         rb_node =3D rb_simple_search(&rc->reloc_root_tree.rb_root,
-> @@ -849,7 +889,8 @@ int btrfs_update_reloc_root(struct btrfs_trans_handle=
- *trans,
->         }
->
->         if (reloc_root->commit_root !=3D reloc_root->node) {
-> -               __update_reloc_root(reloc_root);
-> +               if (rc)
-> +                       __update_reloc_root(rc, reloc_root);
->                 btrfs_set_root_node(root_item, reloc_root->node);
->                 free_extent_buffer(reloc_root->commit_root);
->                 reloc_root->commit_root =3D btrfs_root_node(reloc_root);
-> @@ -3947,6 +3988,8 @@ static struct reloc_control *alloc_reloc_control(st=
-ruct btrfs_fs_info *fs_info)
->         btrfs_backref_init_cache(fs_info, &rc->backref_cache, true);
->         rc->reloc_root_tree.rb_root =3D RB_ROOT;
->         spin_lock_init(&rc->reloc_root_tree.lock);
-> +       spin_lock_init(&rc->refs_lock);
-> +       init_completion(&rc->users_done);
->         btrfs_extent_io_tree_init(fs_info, &rc->processed_blocks, IO_TREE=
-_RELOC_BLOCKS);
->         refcount_set(&rc->refs, 1);
->
-> @@ -5561,8 +5604,15 @@ int btrfs_relocate_block_group(struct btrfs_fs_inf=
-o *fs_info, u64 group_start,
->  out:
->         if (ret && bg_is_ro)
->                 btrfs_dec_block_group_ro(rc->block_group);
-> -       if (!btrfs_fs_incompat(fs_info, REMAP_TREE))
-> +       if (rc->data_inode) {
-> +               /*
-> +                * The reloc_control is no longer published. Wait for exi=
-sting
-> +                * users to finish before dropping the inode used by COW =
-paths.
-> +                */
-> +               wait_reloc_control_users(rc);
->                 iput(rc->data_inode);
-> +               rc->data_inode =3D NULL;
-> +       }
->         btrfs_free_path(path);
->         reloc_chunk_end(fs_info);
->  out_put_rc:
-> @@ -5927,13 +5977,16 @@ void btrfs_reloc_pre_snapshot(struct btrfs_pendin=
-g_snapshot *pending,
->                               u64 *bytes_to_reserve)
->  {
->         struct btrfs_root *root =3D pending->root;
-> -       struct reloc_control *rc =3D root->fs_info->reloc_ctl;
-> +       struct reloc_control *rc =3D get_reloc_control(root->fs_info);
->
-> -       if (!rc || !have_reloc_root(root))
-> +       if (!rc)
->                 return;
->
-> +       if (!have_reloc_root(root))
-> +               goto out;
-> +
->         if (!rc->merge_reloc_tree)
-> -               return;
-> +               goto out;
->
->         root =3D root->reloc_root;
->         BUG_ON(btrfs_root_refs(&root->root_item) =3D=3D 0);
-> @@ -5948,6 +6001,8 @@ void btrfs_reloc_pre_snapshot(struct btrfs_pending_=
-snapshot *pending,
->          * reserve extra space.
->          */
->         *bytes_to_reserve +=3D rc->nodes_relocated;
-> +out:
-> +       put_reloc_control(rc);
->  }
->
->  /*
-> diff --git a/fs/btrfs/transaction.c b/fs/btrfs/transaction.c
-> --- a/fs/btrfs/transaction.c
-> +++ b/fs/btrfs/transaction.c
-> @@ -605,7 +605,8 @@ static inline bool need_reserve_reloc_root(struct btr=
-fs_root *root)
->         struct btrfs_fs_info *fs_info =3D root->fs_info;
->
-> -       if (!fs_info->reloc_ctl ||
-> +       /* This only tests whether relocation is active; it does not dere=
-ference it. */
-> +       if (!data_race(READ_ONCE(fs_info->reloc_ctl)) ||
->             !test_bit(BTRFS_ROOT_SHAREABLE, &root->state) ||
->             btrfs_root_id(root) =3D=3D BTRFS_TREE_RELOC_OBJECTID ||
->             root->reloc_root)
->                 return false;
->
->
