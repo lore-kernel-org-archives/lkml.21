@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798097086;
-	b=T12anbbB18o+us/qUTuqsmCASH3kjtaw1D024W6dt8k+wlWyn5FcIQciltXP222FqoGU
-	 hEBx41aqPit3ERxp020BPmrmn1guoEqB/jfdR/cW2uFIf96xsVqpr4bsa8lGAVlSkNkO7
-	 7amT0+hiZwiFsN+ZfBGlApfk5IoVVHfJiYS6LFgd5XMgJrHY5MeCJAsidKJUS9et+fB69
-	 BeoyLQEyHSeLfqCuAhiNAUu/p2xoN1yihhCrvHJ0Nx6jjJV2Z8refYHaCxT+O0SGLrklJ
-	 te3LdIFEzQRkDp/u/kGWUIAFXUU756NdTRTbAw6jqHRaCOd7zwyMDOPvAtV8BIWqmHg==
+	t=1798097087;
+	b=pv1T3TnFbCo/MTM/+UbIhRj1UE7DRYGhjPdzMg1hMWV2F3zU7HviSWVNx8GB+X7NxdfT
+	 vEB3zUPQik/x5Gw+Y4PHBBYCF9FfVgMUjXTOKCBXVFvkO5dkDjCfzwnAtRNSxnOFDAUJp
+	 Hh9SiS9rslHgLQOKkx4Jv5hV2IVHe6M0FNoPVUQz6w/yyN4dmT6YV7shMiVGPyqdCwCFM
+	 7b6Nh5IDkBkNX9jDWDCjgUw3ImsBcpWpgO1/qhzP+/bQyuYjYbQwZ3s6+urlHyMe6salo
+	 Dc1veN3ys6vDDHL1SSPvNfBx7Ikpe7+xrbF+im8S1gULPZtHJschWznKMzUrc3M4xhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798097086;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798097087;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NGnwwhuODMNlQOuIPaZZNRZ8Td32s37Ht513H6xRD9c=;
-	b=D8J181qR+KScEAME5/wUeyYHmcSPkBIGqWcbMxarhlu0clIa4eANhqlQdCKkSQ5MiLvF
-	 c5aoyZ7YeCQzZN6bliZrCXmltZ0qJndwPxIE9y8uc3QnOXaHaHK18VreKTyEjKMexyYGw
-	 gzANJeF+mSh1gtNN73lTawgZnb56MtcVQ4JOaZ7BAUzFOCDiqOZmIJaAzeEzCQ77Uc7tz
-	 F5JvnfB7dLzpDLoqts+9aotBJufAMGTrOz2v9V3IJJrRwLCIf2PRZBF6iJ0qWt6il45Zq
-	 BTdrgllLwNyZrKAWOitxir/Itxb2HrPS4eJl9vmF3DLGre8uKhqMJlCA9D+NLeF6WuQ==
+	bh=pbG7XnfDPRtDNKe85Pfz2OPSpqaRsFdnSLIIM+4N0aY=;
+	b=vFvmxgvfAYHoqkyCKe4cR5ZJ6cE2Javz0UEAhqJsCnsGpOJUWuIT0wMILoqJCWX3Ljs3
+	 NX2grpo4RJKI8fI7it6pD7Py3vaX+3ZYY94jXClOqw/QZLjEMcs6rryhuq11h4USB/Qij
+	 AJmfu1CAQVwAvDrL1d9MSWBpOaOowMkrhVOY3PDqPF9GzTc7nMfixVG59wqmk1HmER2m0
+	 BCP0Sq4g/dB7jeKvvxaR4OIYPJussYShFy9tZ/rvGFzy20egcvRQhP6eMkV1iOfQkj4pS
+	 ka6Nl/0zcMRbKwsbJD60b7dQ9B6msVNxgmJMKVPNl4flkqOu1fnFT1RT+B54GU8WCNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zc299UYR;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m2AbHxa8;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF24C606A685
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 07:24:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF24C606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BB5F606A324
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 07:24:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BB5F606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zc299UYR
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso18381785e9.0
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 23:24:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m2AbHxa8
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-49d05d51553so19007335e9.2
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 23:24:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798097084; x=1798701884; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798097086; x=1798701886; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NGnwwhuODMNlQOuIPaZZNRZ8Td32s37Ht513H6xRD9c=;
-        b=Zc299UYRqoBzYarF4rXjs2BHHmxQcoe89fm2AaWe5JH0kaHsqn5Ed8HkELlIN7Itiq
-         +K42KiuDfDy3Jm+1UzinyhfJCfJWboXqAAxGL6F1s1IN4Ul5+x4uo3a9oOJBrb8c0gKw
-         gTLNuGQ8c4j1AlJ2jbgx5s91AyVuzFx19ijrmXc/uCH+7097kwdEzdkY0BJgBxxd/bti
-         nb5kqtPQfjonEk0/4uQtae4rMJsvEte2G+uccpFQHc2F+DTJ0aE15aWzb56X9MbuL2e4
-         IL1rAr/Lxzi1Cg9MHaTbaaGkGuF9Dk5nn8AdKQnoJTUETiwqP+Pj3zQ2HxiM6aE05CFS
-         7Klg==
+        bh=pbG7XnfDPRtDNKe85Pfz2OPSpqaRsFdnSLIIM+4N0aY=;
+        b=m2AbHxa8SWOkrg7xwCInzTfk1lHnIK68/zp4GnhR0xkodanO0OSyjyBMFGGigCM0cW
+         bfOv53oB4G6oj9wif7XuUb7WORDfTvGJrELNe44tKNZvnerCN2pWgAzY+fXh/lY3/Kfj
+         Sw7u2JrQ85qlmlvJJV6J5r4gl1J1vau7FU9S/p60kl7S2rClRdxyMekZpwKgcIiPB4Cw
+         PfobH8f/tImF/Fu8RhU05RoApd56jTa7TJHz9PpWTYAXDVeQ78wcFQm3Lw/S3i3NdafO
+         R8AZmYlr2ehxXcDZOGp7pFgvrnhofnJgv9Zlbe0vtJHzsFMJFeVuP0OLhbZZGfsBdy0o
+         7hlw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798097084; x=1798701884;
+        d=1e100.net; s=20260707; t=1798097086; x=1798701886;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NGnwwhuODMNlQOuIPaZZNRZ8Td32s37Ht513H6xRD9c=;
-        b=Zannl906TfdF2Vsb5hlOzw8Zl2jbG3YmZl2/BotKwoC7NMSfEQ3nf2IgqM30gRgnQ0
-         RXGlsN4uap8+spktHZ4qnmnfxHv6NKpbXI3/IATOWD23Ho9GHNFWPAEDQSjo0ttvow4g
-         viVqTuhuUkFqTGzyDpFuAs88SCrkym8Xji0BN7S9TLhP8MbCDs40tm2uJy8uwjc1fr31
-         hi7/URxMe10g13qkrZIePprqF35rszayjsNduLXEXBUX9zKxY+Rk4NWEtjRTFCJ8uVmz
-         cRegHz+TY3OQnWCPv48TzZH6XTzkrxf7qj0eRRDESnXdtXYCNanBpArGB+PYBs1e14eW
-         pTbw==
-X-Forwarded-Encrypted: i=1; AL+hErHcwKgkxc0i/IzmqGs9huErQlS4/8FBCvTZ12CX6QKVLVXqDFzziB7LoBVK4+ritb6SorVs6NapHnLsVSY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE8ELQqoFXIvBBAbC6dz7cdNMzfVW51560VkqwV/PM3IbngvxL8
-	2H5W8LRsIjchwErW56Gi0pVZVTSS3y1GGLueJHmL11aBTS0/oX7kIhm5
-X-Gm-Gg: AZFdTZermxI5EENXzO1/AJSnGcMn4zIYJAkQ4NsQkOlTai10f1NOa+xTfVLPDqEa4vJ
-	ffdAd59PkMgn24QfbKyON0U5FACBuGJi7xvKJH3rvqI9yFARur6T+Y24g0A17K2M3NGp65EBL0H
-	if3wjssqT091iTladIdjXWui22QO7CQ23xYNBcpVnlIQWfySGc88QS7wDkfcN+/+YQHmmplzvui
-	k8sExHqf7Z5W5YHK9FD+rnd0MVPOdQq0TUs5TEs5Eku7Z8tqsoKnk0n7CWoAxYbZLF4uvmCHEK0
-	d/7MIyMndUT5k/ZQNsU3gjle1F1hpqwiv5O4T7V8HhvQfyCBX0u01NIcDuN1ac4qV5p5tkyJs2p
-	TRCvfDnf6TPn/7dycP8IEIpwv/Vwz0Pmm44EyLUaCoj2RMzIK6+PEtEoLLirPNx9NQ7zY/AK2zC
-	FGqFVdwqIz9INcOUBjcOU+Tld0pY8+JyWr/3oxYRHKLrsoSZAmTOb2NUlQFV/ai63n1I60e/DnK
-	obexpkBD7b35DbGKuKdBeUDolWvJu8ztscFuAg1UjzsKSOhvuEgRUZrtpo66W9HKnf4pmnERGre
-	k0KIdThKu0MhtTVAZ2GLqwXEIHt/HBWg2jIxmAuTtM7wsCcaKymbULVZ
-X-Received: by 2002:a05:600c:3e0b:b0:4bd:b730:83b7 with SMTP id 5b1f17b1804b1-4bdcf891a75mr140368915e9.5.1798097083937;
-        Wed, 23 Dec 2026 23:24:43 -0800 (PST)
+        bh=pbG7XnfDPRtDNKe85Pfz2OPSpqaRsFdnSLIIM+4N0aY=;
+        b=bUmp+wIfHxr/Ev6Pzsi+FMue1ZlU7/w5yd1ZcOux8GBdvUntQzZrl0PGcaD6L1yeXo
+         2LjXGckh9FS6haSQUiNzqKYk0Zi8pSg6dGyrOJ4XsqwdGWDWAyMITftnUP/ebmPXm24x
+         vyZvQaXMv8KtGOwnfPR6eeJmx3w0ZtwSs3NigaG9V6bDCq/DvmCCPf8B+3jO/ksp2s3r
+         ANLinOE3rgCpaKpNMQ2vcss7h4l1aU1L9AU3jYuFSU8nAgAO+0t4+ZCDe8o3SFnwvjZ4
+         LZx+0roppr4REB0ff5xV07VTM3f7aepUoz9vcnQN+GIdXUanm90kuL2MVt8aZYoal+Hj
+         wb1A==
+X-Forwarded-Encrypted: i=1; AL+hErH+Pb2plOJIG+3pWgKcRbS0kMo6lDtC3/FpxgtfVFuPKeE4EJsY3DNDEIOzwB40NQyvRBaDhNTV/E0l990=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE+L84lm2hK5/WVVE6EPQ/pbqaZbo3ux3qri7ngcMSDZln7WneH
+	kql+22UteLnxaU7R4x2ce5QyFtY/xt5v/3Nc6TbV9Deggx2hU/T+KnCrdqwa2JsQ
+X-Gm-Gg: AZFdTZd6yjnse7XlZX0oCeG2FpSUQwdvhr2TtWUC/LGg4wV4ExKVpMquRI3tRSFASeX
+	3xy3pGZzX5JJnEqRIpoMxu8B/ZsVtCRbutTx3JyJRTRW+qZLF5jXksqCvjpn9pdX7GZooYbVI4F
+	/G8ItilHMoM8FHIhQvKwJVX36q+nM162VjZF2+P2qOfXsVGAoaMs3Fx52HW+usprmPCKN+UAO1c
+	gTFWaSesrK1X4Jn4oqZ+FHLWgS/71mxHQzpBb8xOLEhBynFLNaixiNDE4xGlkT7mMAsHVN2B8iK
+	yZB51WUotclIzKhpzW3Q/iFFbuNuOW3utfvWG/gPh8pueKJrQ7jUOaZ/UXgPgcxXMBSVIdFgTrT
+	qmyCdQtYbExCmW0YYeKHzLixqTARm87fif+qswsn+p16eMLu+ddR7XL85AXcVYU1ohKmo5i5RJ9
+	tAdNLexb5KdLUmIE+ghMMNEMybU/erYbZrS8QhQh7476chpwVNOr1soQj6QpN3hBULsJMJobdq1
+	J66NiCKJbUqamhZTBFh0iKQoTRRN3fi4KWNjbKxHYZ/omyfvFrObTZyt6EfpNHrR3fiLWffjx63
+	aRHtNzZPUUduVdo1wsbkXmsnhPTep/bowEB62PJZzEbu+ZP6n0/LI6Ud
+X-Received: by 2002:a05:600c:4e0c:b0:4bd:d38b:41fb with SMTP id 5b1f17b1804b1-4bdd38b448cmr132874535e9.30.1798097085626;
+        Wed, 23 Dec 2026 23:24:45 -0800 (PST)
 Received: from ubuntu-thinkpad-x1-carbon-6th.. ([105.235.133.173])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f74adsm410747495e9.14.2026.12.23.23.24.41
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f74adsm410747495e9.14.2026.12.23.23.24.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 23:24:42 -0800 (PST)
+        Wed, 23 Dec 2026 23:24:44 -0800 (PST)
 From: Mohamed Lamine Karaoui <moharaka@gmail.com>
 To: jack@suse.cz,
 	brauner@kernel.org
@@ -87,9 +87,9 @@ Cc: andriy.shevchenko@linux.intel.com,
 	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Mohamed Lamine Karaoui <moharaka@gmail.com>
-Subject: [PATCH v2 2/3] fs/nls: annotate endianness conversions in the UTF-16 helpers
-Date: Thu, 24 Dec 2026 08:24:34 +0100
-Message-Id: <20261224072435.2834522-3-moharaka@gmail.com>
+Subject: [PATCH v2 3/3] fs/nls: make the get_utf16() types mirror put_utf16()
+Date: Thu, 24 Dec 2026 08:24:35 +0100
+Message-Id: <20261224072435.2834522-4-moharaka@gmail.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261224072435.2834522-1-moharaka@gmail.com>
 References: <20261224072435.2834522-1-moharaka@gmail.com>
@@ -104,53 +104,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-put_utf16() and get_utf16() convert between CPU-endian values and
-wchar_t units holding little- or big-endian UTF-16 data. wchar_t and
-the unsigned argument are plain integer types, so sparse reports:
+put_utf16() takes a CPU-endian unsigned value and stores the
+converted result through a wchar_t pointer. get_utf16() is its
+counterpart, but takes an unsigned value and returns unsigned long,
+although its input is always a wchar_t element and the result is a
+single UTF-16 code unit.
 
-  fs/nls/nls_base.c:127:20: warning: incorrect type in assignment (different base types)
-  fs/nls/nls_base.c:130:20: warning: incorrect type in assignment (different base types)
-  fs/nls/nls_base.c:183:24: warning: cast to restricted __le16
-  fs/nls/nls_base.c:185:24: warning: cast to restricted __be16
-
-Add __force casts to document that the wire-endian value is
-intentionally stored in, or read from, a wchar_t. No functional
-change.
+Make get_utf16() take a wchar_t. For now, keep the unsigned long to
+avoid being intrusive to the calling function, which uses an unsigned
+long. A proper fix would be to make the underlying function use a uint32_t.
 
 Signed-off-by: Mohamed Lamine Karaoui <moharaka@gmail.com>
 ---
- fs/nls/nls_base.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ fs/nls/nls_base.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/fs/nls/nls_base.c b/fs/nls/nls_base.c
-index 2fb3f37a8a89..e1b013df6ab6 100644
+index e1b013df6ab6..3fc40ad0ded4 100644
 --- a/fs/nls/nls_base.c
 +++ b/fs/nls/nls_base.c
-@@ -124,10 +124,10 @@ static inline void put_utf16(wchar_t *s, unsigned c, enum utf16_endian endian)
- 		*s = (wchar_t) c;
- 		break;
- 	case UTF16_LITTLE_ENDIAN:
--		*s = cpu_to_le16(c);
-+		*s = (__force wchar_t)cpu_to_le16(c);
- 		break;
- 	case UTF16_BIG_ENDIAN:
--		*s = cpu_to_be16(c);
-+		*s = (__force wchar_t)cpu_to_be16(c);
- 		break;
- 	}
+@@ -174,7 +174,7 @@ int utf8s_to_utf16s(const u8 *s, int inlen, enum utf16_endian endian,
  }
-@@ -180,9 +180,9 @@ static inline unsigned long get_utf16(unsigned c, enum utf16_endian endian)
- 	default:
- 		return c;
- 	case UTF16_LITTLE_ENDIAN:
--		return le16_to_cpu(c);
-+		return le16_to_cpu((__force __le16)c);
- 	case UTF16_BIG_ENDIAN:
--		return be16_to_cpu(c);
-+		return be16_to_cpu((__force __be16)c);
- 	}
- }
+ EXPORT_SYMBOL(utf8s_to_utf16s);
  
+-static inline unsigned long get_utf16(unsigned c, enum utf16_endian endian)
++static inline unsigned long get_utf16(wchar_t c, enum utf16_endian endian)
+ {
+ 	switch (endian) {
+ 	default:
 -- 
 2.34.1
 
