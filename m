@@ -1,113 +1,114 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798103021;
-	b=N90bldFAVUVVqerSTn+SnoF2sAus2FWzWTJA8LhZwt3G52pl5+utkjjDHDp9PPEwu1C7
-	 PCIVIOweEIPAbbgs1o0adrl47rRLrNo2II73erua4I7SMMtULZTowcBMNmOqAmd8tBMjb
-	 DBa74bNvSQBfkKDuYVHFyArBQOTmCqJENMZu2C3Y97A1V6vj3J1q5sm4FOBE6tLpTlVqe
-	 sybUe7MJ574LKVpVdJoslLEtZlfLA/rr12lb2sf5T8DGvNsTRp/UfITCWe0dAvVWa9lxs
-	 mGDYyzVqa8OH9eloSMRSAqJRSfTr5C1bABHBb1pMqtGWpYPMHAuRZcvIwFJmbuqaYaQ==
+	t=1798103031;
+	b=5DsTrV/bcSLBkPCvT/uhCouDsj6YVKoj7iVgwQyQyL9IYPqrByECPQ/HHiMYvbdAbytS
+	 qgPodk4JMWSKs7GZqBKjJcKdGCTZhmyNxYT8pM8K09AuwqLT3IHOC2RF+iKIX1vEgGgm9
+	 ad66g+rtfuMbe25RZrg7lXAyaWpFFarGz9a52jKfOVn+tgk076b/vC+Av/dwTK0+oBgZl
+	 CZoZ6evdCQZvUQH3914EL7mq+nfdQWXekjI+2DcArL9T3oQclKCNT6UlJUh2iuZSuAn0/
+	 ak31vMplHeoY7nKhKbq8h5sm+bQeiTaZYPbxy+PHnQkK9t6BC9oAKnMlFV2/h5hz48g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798103021;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798103031;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
-	 Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=CGgK7wmO+/iu5XGwO3/F03DJu/i0hKDSbVecV33Qxk8=;
-	b=wwdnR+PxhqqHMjh9r9jkjqFue90kjnUbFcTXD1HNBLKKupg9hAEdDkFuBZbiZMLl/s2z
-	 mi5m91NNytoFjYx/TIW1gDA1wc0QYbPPrOVq/ifdXFGxPakX0x0D9LrmkfkswOGAYBCd8
-	 j0eqNe29nhcLQ+8PPm5tAHHla8nTLtFseM5btrch7ElrxLIH6gDx8azQwaYF6lr3FY9VT
-	 w16lvl7qm8BzI3O4UY6noEGq3T7kVxvRkYqxgg5J0YVikC3ccHndyR2btTybl8xeI00sB
-	 +8mI+SdKH+TvND4J984O74KdWnaYBwCd94dFli2sGDjp/h82R7kHgzqp9gqj7Zk9SKw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=HIt8OyqzV4U28YyZ6H85xnAGxwMrtY3JAnpx5M5aQwc=;
+	b=fnREOua7DXaKfXtCgrwbL4egvpKxuxmgqnnHkzErSBNuyLmHOlOP8QoLSDlDPohHyHEY
+	 43rcyl8L31q+Uwz1P1oboWobjELM4CNMlaI2O1BzOYfcqYWxsihqf2wc5V9LIY6eNRTZj
+	 Wjfybn5AbfynD4RLhFiVN/xodh5UvpHL/zVmYi58fKZq20Q13Ahwg9OuHSVnJ0saqV+h5
+	 Y6IiPOIhbmqws7jw/kOpKBHu0qSBvbF/FBhwUgmvsn3LtMJ00Yn0smMCv6RKSVXHE6kH9
+	 uVTif6TsjHgy+oz0c3BGc4TdkBmcWFVFxZi0Qfaius596haHuMmN2T5vrmjJF0e9KJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=p2hlF30v;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RsNX18Uz;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VlcjdsiQ;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Tu1rqMxu;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21384606A33A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 09:03:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21384606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA45F606A320
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 09:03:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA45F606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=p2hlF30v;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RsNX18Uz
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5SBc01695729
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 09:03:40 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VlcjdsiQ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Tu1rqMxu
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO93TlM1950887
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 09:03:50 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=CGgK7wmO+/iu5XGwO3/F03
-	DJu/i0hKDSbVecV33Qxk8=; b=p2hlF30vJh3UNrjnodO0cWql6wlh33SVyCwrOB
-	MH7dgtgKiF7d9FdpFnb+Uq1Eyyf80PEYessYRO5d0f+mAVnCbDlinJeBlzS9AN3y
-	iHlfyT+5YSZuZ/1gOynOhCxbK6XrDZkiYCT5jiHYoxWgPxZRl08TIgDx8gYSF3DF
-	2UxDteUfE7sKHbAPIYR1viiWQXgm3q2fxQzdccoVSZCQe8C0MV+NqrpZkYBiBUbP
-	bltgbQrWhJy7tsd/g42LugyZUCk84YME0TnDt6cbCCz+GYyv7qFn+pigss7wZJHC
-	r7hy0gjh3D8211ZSFrl7S0VrjErHJAjiljEjyjeVk84yWn9g==
-Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrb3yv2a0-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	HIt8OyqzV4U28YyZ6H85xnAGxwMrtY3JAnpx5M5aQwc=; b=VlcjdsiQvYZi65am
+	YnU3Jge+xfbSSuxvdlWATOaGL0DGX0p6WX7Y00YJgW4WJups01xX6/dm94afnKPc
+	KpCkCS1arMSDGpxWdLP0vUn8WQ5ZZIdGbtpJihNPUfCHVp5N354bxj6QMvnQ92fU
+	cb0o6sHH7FFmambKYQxtWX+OZDE1qUryzhxDRow4h1164FkpAzw9b088lKK4HS2t
+	u8iDzqo00SLI433HueufTj9uK78B3T4RsWJrahLSP7x58X+9ZbKl1375y27QZX/p
+	j7GJP5RUGxVaDXwD2eZZNo7HTzlHc0TzLawmYmsGpbGcQSt015XpYRU21vv8qj8R
+	Nv6pOg==
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrrpd9ew1-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 09:03:40 +0000 (GMT)
-Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1cd844d86daso1253728c88.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 01:03:39 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 09:03:49 +0000 (GMT)
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1d1abd4ed63so7234c88.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 01:03:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798103010; x=1798707810; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=CGgK7wmO+/iu5XGwO3/F03DJu/i0hKDSbVecV33Qxk8=;
-        b=RsNX18UzGm14M1P9zG8EaEw77hV8GV48G68mX2K0bXcSL0Nigrgf4Blp8gKz4LFAOH
-         lMVvX+/JIzD+rYtFTCIfQo0LcZaPQRE62NW/69a9zYJ4Wzcc35ZIaW72XmAgItH1ne9k
-         MV+Lpd/LvS0eXnKx1gnxnKt6vZl8xGaOIhWMcLYikUvuztJ+IGnT/NtvHpCOxloJYO3x
-         pcI5I/a5BBievzcEdc0my3A0c9LuY015WZQZXoNDyUX7Tce9Zt08RUeBN+ICvRgN8G4L
-         DukqbmkETYyFEhsX239RF1jLV/3WKscu886qH5lRO54kLrAo04PetzCqnoF+gJi5lNoz
-         gv4w==
+        d=oss.qualcomm.com; s=google; t=1798103029; x=1798707829; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HIt8OyqzV4U28YyZ6H85xnAGxwMrtY3JAnpx5M5aQwc=;
+        b=Tu1rqMxuRDzQ5JDvVWjd2eEvTs0i/btkiflGJlW/sGeCBNldgHTNfxsp8iGA4EbGvP
+         1wXiUORlRg+/CgDvMEJs+xcid/1HOOQrsU/lnTOI5ffKNscJ5heQwG/CfaucEJAMkiOj
+         Q8rhW1t5i0eXkXdieqrN6PIVykSxWDv4PvpjrSp4PVed1lJJsHd/GmFwF6SyCCEM4TM0
+         5/yQVdT5E04jhsUW8Vr0tNfz1dFqbdKBxCrBj/pXXjDF/w4vFEO0ly/GT8jWFnfxVUQn
+         Q5X+PMAOONsWUFUnhoJHCNZjJJkoGeQlHFmxl9gfr7PFv+ExqQ4QIuk8qJ64ScjhRmMP
+         Ll+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798103010; x=1798707810;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=CGgK7wmO+/iu5XGwO3/F03DJu/i0hKDSbVecV33Qxk8=;
-        b=hxAWun8Q3B31LNbq8q8kTEC6fk48Pm+kzmvKRbbVQRmKBw7/kjawfiWnIoDZfVoHwP
-         WkTKLCuyVmcx/nsKeiMmPGpY2smbQqz1plgEYw0ylT4NbXX4TLaeaa21a9azEWvm4lf3
-         yNakBJ0i1N2oqoxp2FLgOYsEagt8ABLQiIU1lIAme8IfqMskVG8ixlBip4Wf44M+HdxZ
-         Yel3CCxPXF9rAg+1uVN7lMxkl+I06OR9mZ4EGLowA2f3dptwpKzOG8bS6BIRauwb++di
-         Yv4NPJVdXtkylqSVYxhw2suwY/KzDpedAwG5QlIdcSOG0KNttiz3sUS2u6hWQarCMHbM
-         y9zg==
-X-Forwarded-Encrypted: i=1; AL+hErGaztKyFrWedBX3DfrE1a0x+s7hy0+M/T3BPo4fCe1d9tS4iKKcAUVG6bChSeHSxGBO7ZGF2HVkKxc2AXc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGyrJREDWyACju2q5SBfhm6O3U6uuDXU3iUGkZ1rxPHfy/430fd
-	kLOb8TZb0YymudVXI1iM5V2mygeXdJfQUdxfM70IZ2EDxZ7wdUerTMVHRokRVX7IuR5bGbklzQ1
-	7WeTxjqatbrjnQ0bvJUWMGlrnY8Md77zAJnVOu4IaJ+dIdUuOQL8Lv2zDkHkadY65Fyw=
-X-Gm-Gg: AZFdTZfdUfm3BfNPqIU6uGgjIqOIZ6lTN8QaKmeTH0y3riEDX8OHHkKkc8Wgr9GmyLF
-	iIbiVnUA3ki0zg/c7otA3B3/ZUM60Hd/zM/ACXld+6FqVxnN+uHdUieFLgD8RbsmiVkOBGEz9qz
-	KThNafbWoeVKAQgjIh87dROvpYGmIPBEiaR7D8wqf9/qx9W3ZlIzyKhbBPMbsU3jw30Xhk5/929
-	CtRwZ9+hqQ+TrKQroPVjBpO+wuGGJz0ojbKu+5N7K2KCPMJr+vIoAVC1KTG8IPWzEJxxE67mFDQ
-	/Pg0IyDrHEm4NoGuS0j0oYEF5LqU44MjeLWfXeMky06RfGZX+dfe7AIBCV4WgG2ZoMlUM51tWc0
-	zJXQWxx9D3ggFaUeHiIiKe9ASJTsLfRaFINZeXtpxNKvDYeGZJMDwCPBmcpLsjFp044eIZNJwuO
-	xqYm4t8BP45qf3WP0gK3pfMkuN3ZsNkd+FAvFiF4JyooQHU7tO6kUELR1bxWYCMVN2nKANdGSiu
-	Bk=
-X-Received: by 2002:a05:701a:8162:20b0:1b7:743c:39bc with SMTP id a92af1059eb24-1c9b8f0cd0bmr7267165c88.14.1798103010193;
-        Thu, 24 Dec 2026 01:03:30 -0800 (PST)
-X-Received: by 2002:a05:701a:8162:20b0:1b7:743c:39bc with SMTP id a92af1059eb24-1c9b8f0cd0bmr7267112c88.14.1798103009554;
-        Thu, 24 Dec 2026 01:03:29 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798103029; x=1798707829;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HIt8OyqzV4U28YyZ6H85xnAGxwMrtY3JAnpx5M5aQwc=;
+        b=oufnEwCDiu6huL0PFaEHjfoun5HdYG+Y5PkM3kKg4YJfpC1hJu3yRq++PYqhF5aSwz
+         2ByY9/iwtNeLy/5S/5y1ZHBFq5lwJHrA1DGZ7wCARF1ew+uIMKSW+uItNmT8sHyg4GM5
+         hjW2Rg+lAkhYRdT2LGH+MFuNLgAOLUXm3+nSEFov8fBP55Xn/AMbjNO0BfrWeKdP34u6
+         6tTbCGU+v8GY5MauTp08uL28uht2JVv2iB5hqJQogrb2as18w4jfE1FGh5m3s4C6jp6v
+         FpWQ2Ko08ETB1UX9TiyPIRRGN+sSAmNCKSwvmdXuHkP5hFjh62b+cyc7/8RYbpmjz/sM
+         vYjQ==
+X-Forwarded-Encrypted: i=1; AL+hErEb+7eVAMZbeVRUDnvU6Ak+SO+MM+ZqPuami3LoHpB+xgzX9VV6MAkGpxjV6FM4Du/W+y6xcPTyKDJ2Elg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGWDn4M7n5ThZChD/HTU1j5H04wzo7s2xMjuEI4yBVMSnprGP+3
+	wgLNc1f9AeawHVHMEH1H989Rz89BVjr/ShkHz+yra28hqE+RzwSZG+rmJFgptfPvaTU2Ib3ViCE
+	s7cdJOYuBfxbvZFOmKfWj9aXoFbXRJDSbHluwmTMnxDewM5Vk7ZizWqmXPeBqDjT4qFM=
+X-Gm-Gg: AZFdTZca6CzLDjG7nA4WgdbzPHWuAIdvYlUl0fK62OMQxGgzrxZRBmicmw7bans6ojI
+	KENzN0ShphID6D7QdJ9b0lrDKF8T3EYc4qiiSNKdSJUurj1q1Zu+rs0UncB3xap/0sTvIUs0yf3
+	xvAnzdwvFL//FE0dwal1BC1+jVMjU+aURuFiJQGCwNFt0j/aSAjEK8MdIH/PQKfwNA0CiYhFqFa
+	Zy8llFiGl1zUKVyfQFJ6Ig7bTv/TQeLChfSXoZ1JZLUHTkdkJHCNwtwRFYHddHeQR4oanVdo50K
+	EnANw+UzZFqQXLQcnBoWAYGi9LlRu0XYZEbr/Dvfy8nmaS/q9ZDkvQmIHmgkYFOR9b3uLkOjfM2
+	k36Bu6xH0OpoKgxlxLAG3n4s40Og3qYg3c6cfxVrlEO832Bc6fb7W4EID+z9xdLJFqZBGDKOuUo
+	Dyq9GJtciu+mjdZhBYafE/WPna5b7XX39iQBxASt7w6VX1rufwBQ21Ytf/syXUt4KSHURf2WFje
+	m0=
+X-Received: by 2002:a05:701a:cc5c:10b0:1b5:8f22:9803 with SMTP id a92af1059eb24-1c9b3734a21mr7025191c88.1.1798103029094;
+        Thu, 24 Dec 2026 01:03:49 -0800 (PST)
+X-Received: by 2002:a05:701a:cc5c:10b0:1b5:8f22:9803 with SMTP id a92af1059eb24-1c9b3734a21mr7025164c88.1.1798103028544;
+        Thu, 24 Dec 2026 01:03:48 -0800 (PST)
 Received: from hu-anancv-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm46607037c88.9.2026.12.24.01.03.23
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm46607037c88.9.2026.12.24.01.03.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 01:03:28 -0800 (PST)
+        Thu, 24 Dec 2026 01:03:48 -0800 (PST)
 From: Ananthu C V <ananthu.cv@oss.qualcomm.com>
-Subject: [PATCH v6 0/3] sched/cpufreq: fix schedutil's boost frequency
- handling
-Date: Thu, 24 Dec 2026 14:33:05 +0530
-Message-Id: <20261224-schedutil-boost-frequency-handling-v6-0-25e79e59ffb1@oss.qualcomm.com>
+Date: Thu, 24 Dec 2026 14:33:08 +0530
+Subject: [PATCH v6 3/3] cpufreq: Refresh pressure after CPU capacity
+ normalization
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,11 +120,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAMnfLGsC/43QwYrDIBQF0F8prseiL2q0q/mPYRZGn41DGqcxC
- S0l/17TwtDFFLIRLlzOfXgjGYeImRx2NzLgHHNMfQnqY0dca/sj0uhLJsBAMc0Eza5FP42xo01
- KeaRhwPOEvbvSUvdd7I9Uo2oCVLq2wpIC/Q4Y4uUx8vX9zHlqftCNq7w22pjHNFwfV8yw9p6Dh
- uktgzNQRkFWHGzNK2XMZ8p5f55s59LptC8PWXfn6kUGs0muiqy0R66MMNrVb2TxJ3PgcpMsiqy
- 59EI1iIKFN7J8lbf9hiyyqUEENAZc7f+Rl2W5AwIQRJT7AQAA
+Message-Id: <20261224-schedutil-boost-frequency-handling-v6-3-25e79e59ffb1@oss.qualcomm.com>
+References: <20261224-schedutil-boost-frequency-handling-v6-0-25e79e59ffb1@oss.qualcomm.com>
+In-Reply-To: <20261224-schedutil-boost-frequency-handling-v6-0-25e79e59ffb1@oss.qualcomm.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>,
         Viresh Kumar <viresh.kumar@linaro.org>,
         Vincent Guittot <vincent.guittot@linaro.org>,
@@ -141,186 +140,131 @@ Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, linux-pm@vger.kernel.org,
         Christian Loehle <christian.loehle@arm.com>,
         Ananthu C V <ananthu.cv@oss.qualcomm.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798103002; l=5753;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798103002; l=3428;
  i=ananthu.cv@oss.qualcomm.com; s=20260903; h=from:subject:message-id;
- bh=prcTFEMOvuZz1OAXBVo5eTaG0ZYyJg36+v+xkt5dCcY=;
- b=x8WR/TxH/hNN3jLR7x6FQ9O5lG1ybzDqCVfmvc5WHbqSafaSJkapdyi0db9OSB2ZwFjmFCFnI
- 7WVMYNacX1EAGVPsPe/BitoBfVZ746I0e4YHibGAKR/Y7AsGxjZ6A0h
+ bh=0zCz3E2Q1WXoZNNUGjUt5loUyJ9TwKPCZlT4c3Nzo8Q=;
+ b=FaExqI1SFM62x0r2CJyIL6t/YRhVl59tdnmrRxR+v9Ml7ddGoK55G82Tsa7SSd7ilUrgsXdRO
+ /fykLZmntuGD/ytTQdsbiqnTBCXvrdSwk62gZ3B8NkTBUG1Oof8m+/1
 X-Developer-Key: i=ananthu.cv@oss.qualcomm.com; a=ed25519;
  pk=gutNfLSMVTRkB+MxVviMFq9I07C5qPe9xHY2J5XCMpo=
-X-Proofpoint-GUID: IbiG1zh46eealULULUpF9yedm5DB8gTE
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAzNSBTYWx0ZWRfX2lFmZp/FqAuo
- IWaKejKUhE5Mp/vRVsnvmurfVrODSV8CWfrempXIbBGiichEBJfj++eB5VSYwmZI6MsJAkxUv0s
- IHB0lPBVEAjB01ToWeC7pNgvLQRx5Qw6N84Tnv08w8mWByaBetjDw1NckVaj8fDaLjARoiw5WCm
- VFCDqFeAbBh17oJKAT6Ly/Tia3RTOUOnAF5Wrx/DuayaMxFxpT+mpXe51QGNbQZWFUF9y15+kTi
- c0cZTNlyjFF/1d8MLMRwrMNDE6Incw8Za6vEB0AWJSXc9RuLj02gLOn1v9LsNmmF3Xv4PKRcqAp
- ZfiVGenTjuVWQ8jscXmpQWJU9vMZx7AUm+5LmL9AgACtjdtXKYdyvOGTmK9+hgYoVVsh+5T2VP+
- u+4LhGn5Wbi1Bmi60YQ/ATBCi/U/untapSLB167kmRG+dtm3nEX+Shwog1bAOAcgODYeEV30MD2
- DjhEFP6JQHD3sEWwUhg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAzNSBTYWx0ZWRfXyt84DYoUogRi
- 6WfULhd9dJEhVB3ZtflEvRLWpZKkcsiDXhM0Nj4hZktzlZJp6Fo3dnM2n+Hbu+G9cIwCq3DWu7C
- oH2aSC/xSe4e75BmD3dc+rmyJSEEDUk=
-X-Proofpoint-ORIG-GUID: IbiG1zh46eealULULUpF9yedm5DB8gTE
-X-Authority-Analysis: v=2.4 cv=c78+0h9l c=1 sm=1 tr=0 ts=6b2cdfec cx=c_pps
- a=bS7HVuBVfinNPG3f6cIo3Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+X-Proofpoint-ORIG-GUID: NSu0QhOEVrNHNxvV4-XcBpEg2IhAjZ1d
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAzNSBTYWx0ZWRfX2F1YsbNR5W6m
+ Zz7Cc85Ieg/XEwxLDFXaP15yZ5il53URBs3UpEEFJAJRjHR9cmqD0nUZ1oIHJ8Dh3TqOZdebLjx
+ w1vDGcLZctWQ8uR+kfqjEk9ARYzPShowW2ZAPjvbGh1ZcqWNTNMNg9anMcq2EImJo6sDjRajKsb
+ rJH1qqiT31jZMjbh/Dw5DCPE9uivsZ0oMbqb4OpN7EYj71LthafIgbygisZzsVtkwH1JTh49K6Y
+ wGyIU+b5dGxUleI3EbTfc438xuCRiOlJnb6gJA90URDyXA9oOP3WxpmQ/tTozqd0OIPU/E9sX5P
+ 8drrgcwqQStco2ZuNp5+/N2PFk+CFFGcbdrUZnK/FRz2H3oHRNRV3jeqBwWmPQw9RCbkJvwzyKR
+ WDszGMzwb6ess4+akoK/OnP27ubn/9PJv3+LrAPBvp5Ftb/ECMIThXge7biaRtbidUIyJIih1bG
+ e3oR73De60dWDZ444tg==
+X-Authority-Analysis: v=2.4 cv=ALtcAUhV c=1 sm=1 tr=0 ts=6b2cdff5 cx=c_pps
+ a=SvEPeNj+VMjHSW//kvnxuw==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=QhoCeQnZDXGtS9NigNMA:9 a=QEXdDO2ut3YA:10
- a=vBUdepa8ALXHeOFLBtFW:22
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=EUspDBNiAAAA:8 a=qFLU298fBmxsBV3Lb-0A:9 a=QEXdDO2ut3YA:10
+ a=Kq8ClHjjuc5pcCNDwlU0:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAzNSBTYWx0ZWRfX6bd8lKIrVwTI
+ xqmqGl75YpWi896YH8BVfvbpP6qYmKvLoMQfeP+/MwOkPXTVPDzPSMu07K9X16GqBlWHxP9OP+d
+ sphoqjxUJwhCTEmwYq+s0kBHdlGdJa0=
+X-Proofpoint-GUID: NSu0QhOEVrNHNxvV4-XcBpEg2IhAjZ1d
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-24_02,2026-12-23_01,2025-10-01_01
+ definitions=2026-12-24_03,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 impostorscore=0 priorityscore=1501 malwarescore=0
- adultscore=0 clxscore=1015 suspectscore=0 lowpriorityscore=0 phishscore=0
+ spamscore=0 bulkscore=0 priorityscore=1501 suspectscore=0 phishscore=0
+ malwarescore=0 clxscore=1015 impostorscore=0 lowpriorityscore=0 adultscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240035
 
-Schedutil's ability to reach boost frequencies depends on the policy
-maximum, which caps the target frequency, and the per-CPU capacity
-frequency reference, which anchors the utilization-to-frequency mapping.
-CPU capacity normalization must also be reflected in cpufreq pressure.
+On DT systems, CPU capacities are normalized again once all cpufreq
+policies have supplied their frequency references. Policies initialized
+before this final normalization have already computed their cpufreq
+pressure using the previous CPU capacities. Normalizing the capacities
+does not refresh that pressure, so the scheduler can continue to see a
+capacity reduction calculated with stale values until policy limits are
+updated.
 
-This series addresses three related issues:
+This matters when a policy's maximum frequency is below its frequency
+reference, for example when the reference includes boost frequencies but
+boost is disabled. The resulting nonzero pressure depends on the CPU
+capacity and must be recomputed after normalization.
 
-1. Disabling boost can leave the policy maximum at the boost ceiling.
-   Allow the maximum to return to the non-boost limit when boost is
-   disabled. This issue affects cpufreq generally, not just schedutil.
+Update cpufreq pressure for all active CPUs after CPU capacity
+normalization so that it reflects the final normalized capacities.
 
-2. When boost is disabled at policy creation, the capacity frequency
-   reference can reflect only the non-boost maximum. Base the reference
-   on the highest available frequency regardless of boost state so that
-   schedutil can reach boost frequencies when boost is enabled later.
-
-3. On DT systems, policies initialized before final CPU capacity
-   normalization can retain pressure calculated with the old capacities.
-   Refresh cpufreq pressure after normalization to reflect the final
-   CPU capacities.
-
-Oleg Keri tested v2 and v3 on Lenovo Yoga Slim 7x Gen 11.
-Felipe Infante de Castro tested v3 on Surface Laptop 7 15" (X1E-80-100).
-Thanks to both for the Tested-by, these have not been picked up because
-of the implementation changes.
-
-Logs for the frequency fixes:
-
-Before fix
-----------
-\# cd /sys/devices/system/cpu/cpufreq/
-\# ls
-boost  policy0  policy12  policy6
-\# cat boost
-0
-\# cat policy6/scaling_max_freq
-4454400
-\# echo 1 > boost
-\# cat policy6/scaling_max_freq
-4723200
-\# echo 0 > boost
-\# cat policy6/scaling_max_freq
-4723200
-\# cat policy6/cpuinfo_max_freq
-4723200
-
-\# echo 1 > boost
-\# cat policy6/stats/time_in_state
-355200 36958
-4454400 650
-4588800 0
-4723200 0
-
-After fix
----------
-\# cd /sys/devices/system/cpu/cpufreq/
-\# ls
-boost  policy0  policy12  policy6
-\# cat boost
-0
-\# cat policy6/scaling_max_freq
-4454400
-\# echo 1 > boost
-\# cat policy6/scaling_max_freq
-4723200
-\# echo 0 > policy6/boost
-\# cat policy6/scaling_max_freq
-4454400
-\# cat policy6/cpuinfo_max_freq
-4454400
-
-\# cat policy6/boost
-0
-\# cat policy6/stats/time_in_state
-355200 40147
-4454400 79
-4588800 0
-4723200 0
-\# echo 1 > policy6/boost
-\# cat policy6/stats/time_in_state
-355200 44834
-4454400 93
-4588800 25
-4723200 569
-
+Suggested-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
 Signed-off-by: Ananthu C V <ananthu.cv@oss.qualcomm.com>
-
-Changes in v6:
-  - updated fixes tag and commit message for patch 1/3 (thanks Zhongqiu and Christian)
-  - picked up Viresh's Acked-By for patch 1/3
-  - Link to v5: https://lore.kernel.org/r/20261218-schedutil-boost-frequency-handling-v5-0-9724fe992c7d@oss.qualcomm.com
-
-Changes in v5:
-  - drop the frequency limit tracking entirely and instead add a 'forced' arg to
-    cpufreq_frequency_table_cpuinfo to fix the issue of boost disable not bringing
-    down the freq
-  - patch 2/3 now uses a function to find the table max again, but with simpler
-    implementation (thanks Zhongqiu).
-  - Link to v4: https://lore.kernel.org/r/20261215-schedutil-boost-frequency-handling-v4-0-815d46bee40f@oss.qualcomm.com
-
-Changes in v4:
-  - patch ordering is now changed - fix for freq not returning to non-boost is now
-    patch 1 and self sustaining, and fix for boost freq not actually being used is
-    patch 2, dependent on patch 1. There is a new patch 3 fixing pressure reflecting
-    stale values. The broader idea is back to using v2 logic.
-  - Track max_base_freq and max_boost_freq in cpufreq_frequency_table_init_limits()
-    after each successful table validation, including reinitialization of an existing
-    policy, and before QoS initialization for new policies.
-  - Use new limits in policy_set_boost() and seed capacity_freq_ref
-  - Add cpufreq_refresh_pressure_all() to refresh pressure for all active policies
-    after final CPU capacity normalization on DT systems.
-  - Link to v3: https://lore.kernel.org/r/20260929-schedutil-boost-frequency-handling-v3-0-68de169498c7@oss.qualcomm.com
-
-Changes in v3:
-  - dropped max_table_freq field and added cpuinfo_frequency_table_max function to retrieve max
-    available freq instead
-  - changed the condition in policy_set_boost for not relying in cpuinfo max_freq to be whether
-    boost frequencies are available, instead of whether a freq table is present.
-  - changed fixes tag for second patch to Fixes: db80ad776cd2 ("cpufreq: Remove driver default
-    policy->min/max init") - thanks to Zhongqiu Han for the checks and suggestions
-  - Link to v2: https://lore.kernel.org/r/20260908-schedutil-boost-frequency-handling-v2-0-25312a713699@oss.qualcomm.com
-
-Changes in v2:
-  - introduced max_table_freq/max_base_freq fields in cpufreq policy struct to use for seeding
-    capacity freq ref and handle frequency switching during boost cycling.
-  - does not try to update get_next_freq or drop the one way guard in cpufreq_frequency_table_cpuinfo
-    anymore
-  - Link to v1: https://lore.kernel.org/all/20260806044230.909961-1-sibi.sankar@oss.qualcomm.com/
-
 ---
-Ananthu C V (3):
-      cpufreq: fix policy max not returning to non-boost freq on boost disable
-      arch_topology: seed capacity_freq_ref with highest available frequency
-      cpufreq: Refresh pressure after CPU capacity normalization
+ drivers/base/arch_topology.c |  7 +++++++
+ drivers/cpufreq/cpufreq.c    | 24 ++++++++++++++++++++++++
+ include/linux/cpufreq.h      |  1 +
+ 3 files changed, 32 insertions(+)
 
- drivers/base/arch_topology.c | 10 +++++++++-
- drivers/cpufreq/cpufreq.c    | 26 +++++++++++++++++++++++++-
- drivers/cpufreq/freq_table.c |  6 +++---
- include/linux/cpufreq.h      | 17 ++++++++++++++++-
- 4 files changed, 53 insertions(+), 6 deletions(-)
----
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-change-id: 20260804-schedutil-boost-frequency-handling-8e6bf2387a4a
+diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
+index dd5bd1b73c43..d88f00943ebd 100644
+--- a/drivers/base/arch_topology.c
++++ b/drivers/base/arch_topology.c
+@@ -456,6 +456,13 @@ static void parsing_done_workfn(struct work_struct *work)
+ 	cpufreq_unregister_notifier(&init_cpu_capacity_notifier,
+ 					 CPUFREQ_POLICY_NOTIFIER);
+ 	free_cpumask_var(cpus_to_visit);
++
++	/*
++	 * The cpufreq pressure of all policies but the last one has been
++	 * computed before topology_normalize_cpu_scale(), so update it now
++	 * that cpu_scale is final.
++	 */
++	cpufreq_refresh_pressure_all();
+ }
+ 
+ #else
+diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
+index 994888e16708..fd565b7b8fef 100644
+--- a/drivers/cpufreq/cpufreq.c
++++ b/drivers/cpufreq/cpufreq.c
+@@ -2673,6 +2673,30 @@ static void cpufreq_update_pressure(struct cpufreq_policy *policy)
+ 		WRITE_ONCE(per_cpu(cpufreq_pressure, cpu), pressure);
+ }
+ 
++/**
++ * cpufreq_refresh_pressure_all() - Recompute cpufreq pressure for all active policies.
++ *
++ * To be called when arch_scale_cpu_capacity() has changed while the limits of
++ * the policies have not.
++ */
++void cpufreq_refresh_pressure_all(void)
++{
++	unsigned int cpu;
++
++	for_each_possible_cpu(cpu) {
++		struct cpufreq_policy *policy __free(put_cpufreq_policy) =
++			cpufreq_cpu_get(cpu);
++
++		if (!policy)
++			continue;
++
++		guard(cpufreq_policy_write)(policy);
++
++		if (!policy_is_inactive(policy))
++			cpufreq_update_pressure(policy);
++	}
++}
++
+ /**
+  * cpufreq_set_policy - Modify cpufreq policy parameters.
+  * @policy: Policy object to modify.
+diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
+index 67629bcab646..62b446daaa3d 100644
+--- a/include/linux/cpufreq.h
++++ b/include/linux/cpufreq.h
+@@ -254,6 +254,7 @@ u64 get_cpu_idle_time(unsigned int cpu, u64 *wall, int io_busy);
+ void refresh_frequency_limits(struct cpufreq_policy *policy);
+ void cpufreq_update_policy(unsigned int cpu);
+ void cpufreq_update_limits(unsigned int cpu);
++void cpufreq_refresh_pressure_all(void);
+ bool have_governor_per_policy(void);
+ bool cpufreq_supports_freq_invariance(void);
+ struct kobject *get_governor_parent_kobj(struct cpufreq_policy *policy);
 
-Best regards,
 -- 
-Ananthu C V <ananthu.cv@oss.qualcomm.com>
+2.43.0
 
