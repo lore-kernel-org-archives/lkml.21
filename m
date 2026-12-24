@@ -1,114 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798103031;
-	b=5DsTrV/bcSLBkPCvT/uhCouDsj6YVKoj7iVgwQyQyL9IYPqrByECPQ/HHiMYvbdAbytS
-	 qgPodk4JMWSKs7GZqBKjJcKdGCTZhmyNxYT8pM8K09AuwqLT3IHOC2RF+iKIX1vEgGgm9
-	 ad66g+rtfuMbe25RZrg7lXAyaWpFFarGz9a52jKfOVn+tgk076b/vC+Av/dwTK0+oBgZl
-	 CZoZ6evdCQZvUQH3914EL7mq+nfdQWXekjI+2DcArL9T3oQclKCNT6UlJUh2iuZSuAn0/
-	 ak31vMplHeoY7nKhKbq8h5sm+bQeiTaZYPbxy+PHnQkK9t6BC9oAKnMlFV2/h5hz48g==
+	t=1798103191;
+	b=HFj7qqyXgZq5HEBxBlKNpzYrliUlH89+0Z3+AvFKDudmdZko/RDbqvbu+31xOdXc2Esl
+	 wOsj8rUFQWN2iCy7J7w3ScyFF2cN/92IDst6FFqKBH88I88pRhU4vu6lWOu1y1JNw3nQO
+	 GuqwqnrOi0e0NJmY2GTnscK2hZGyLDBOp0hfs3p62FQPD6+2mduKq4xdKMbowBm1Y5DMI
+	 gbTwEEXVxHEA1aw6dQqpxSuG1h/Yd1fo2uRxuZ3CSCoaXU8aSXA7HNHM7uzF87REycj47
+	 qjwEVjHYtLXFMDyHlaxWyv2RtYV0l60CzCLi7hDTfh+1p6yMtELwJgaTgOmV79fZ0yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798103031;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=HIt8OyqzV4U28YyZ6H85xnAGxwMrtY3JAnpx5M5aQwc=;
-	b=fnREOua7DXaKfXtCgrwbL4egvpKxuxmgqnnHkzErSBNuyLmHOlOP8QoLSDlDPohHyHEY
-	 43rcyl8L31q+Uwz1P1oboWobjELM4CNMlaI2O1BzOYfcqYWxsihqf2wc5V9LIY6eNRTZj
-	 Wjfybn5AbfynD4RLhFiVN/xodh5UvpHL/zVmYi58fKZq20Q13Ahwg9OuHSVnJ0saqV+h5
-	 Y6IiPOIhbmqws7jw/kOpKBHu0qSBvbF/FBhwUgmvsn3LtMJ00Yn0smMCv6RKSVXHE6kH9
-	 uVTif6TsjHgy+oz0c3BGc4TdkBmcWFVFxZi0Qfaius596haHuMmN2T5vrmjJF0e9KJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798103191;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=HQHJxECXAL4TBvF04QhtUbj6AIGRoJbiz/zScu9Pxsg=;
+	b=l/73wBjJ5fMZJdwodXZgLcbEvUEWWrQ6t3qOU9x5CclXSspUjCEoKwoTRjSwaCmeBaCB
+	 r4Nr91VIuh3NLS8v3fTS/jhoOntQ3Pxc5rG+nzmdBAIvVXUHtpbYVOEGX8ko6WyexmBMb
+	 Y/Ajfpl3lCIqD/MPl90BHEcGfMQ21GYiIzoU7NdnKENjgMynq8P+d2rQNr6jnqRHK6B1J
+	 6m32PKC2pgzQhpq2STP2X64wIHaiWE0nDHtFKP8Z12Z048hR2g6fX7SnkRLi0cksY8Fw7
+	 kGzUgAa6+iE+zm02yeKHCzo3WsIrfY6BGqP0YkZLyDoBmwg/a6s/czElbFpEwRyFAhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VlcjdsiQ;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Tu1rqMxu;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="mEv2uf/z";
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA45F606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 09:03:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA45F606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A24DA606A31A;
+	Thu, 24 Dec 2026 09:06:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A24DA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VlcjdsiQ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Tu1rqMxu
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO93TlM1950887
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 09:03:50 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	HIt8OyqzV4U28YyZ6H85xnAGxwMrtY3JAnpx5M5aQwc=; b=VlcjdsiQvYZi65am
-	YnU3Jge+xfbSSuxvdlWATOaGL0DGX0p6WX7Y00YJgW4WJups01xX6/dm94afnKPc
-	KpCkCS1arMSDGpxWdLP0vUn8WQ5ZZIdGbtpJihNPUfCHVp5N354bxj6QMvnQ92fU
-	cb0o6sHH7FFmambKYQxtWX+OZDE1qUryzhxDRow4h1164FkpAzw9b088lKK4HS2t
-	u8iDzqo00SLI433HueufTj9uK78B3T4RsWJrahLSP7x58X+9ZbKl1375y27QZX/p
-	j7GJP5RUGxVaDXwD2eZZNo7HTzlHc0TzLawmYmsGpbGcQSt015XpYRU21vv8qj8R
-	Nv6pOg==
-Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrrpd9ew1-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 09:03:49 +0000 (GMT)
-Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1d1abd4ed63so7234c88.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 01:03:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798103029; x=1798707829; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HIt8OyqzV4U28YyZ6H85xnAGxwMrtY3JAnpx5M5aQwc=;
-        b=Tu1rqMxuRDzQ5JDvVWjd2eEvTs0i/btkiflGJlW/sGeCBNldgHTNfxsp8iGA4EbGvP
-         1wXiUORlRg+/CgDvMEJs+xcid/1HOOQrsU/lnTOI5ffKNscJ5heQwG/CfaucEJAMkiOj
-         Q8rhW1t5i0eXkXdieqrN6PIVykSxWDv4PvpjrSp4PVed1lJJsHd/GmFwF6SyCCEM4TM0
-         5/yQVdT5E04jhsUW8Vr0tNfz1dFqbdKBxCrBj/pXXjDF/w4vFEO0ly/GT8jWFnfxVUQn
-         Q5X+PMAOONsWUFUnhoJHCNZjJJkoGeQlHFmxl9gfr7PFv+ExqQ4QIuk8qJ64ScjhRmMP
-         Ll+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798103029; x=1798707829;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HIt8OyqzV4U28YyZ6H85xnAGxwMrtY3JAnpx5M5aQwc=;
-        b=oufnEwCDiu6huL0PFaEHjfoun5HdYG+Y5PkM3kKg4YJfpC1hJu3yRq++PYqhF5aSwz
-         2ByY9/iwtNeLy/5S/5y1ZHBFq5lwJHrA1DGZ7wCARF1ew+uIMKSW+uItNmT8sHyg4GM5
-         hjW2Rg+lAkhYRdT2LGH+MFuNLgAOLUXm3+nSEFov8fBP55Xn/AMbjNO0BfrWeKdP34u6
-         6tTbCGU+v8GY5MauTp08uL28uht2JVv2iB5hqJQogrb2as18w4jfE1FGh5m3s4C6jp6v
-         FpWQ2Ko08ETB1UX9TiyPIRRGN+sSAmNCKSwvmdXuHkP5hFjh62b+cyc7/8RYbpmjz/sM
-         vYjQ==
-X-Forwarded-Encrypted: i=1; AL+hErEb+7eVAMZbeVRUDnvU6Ak+SO+MM+ZqPuami3LoHpB+xgzX9VV6MAkGpxjV6FM4Du/W+y6xcPTyKDJ2Elg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGWDn4M7n5ThZChD/HTU1j5H04wzo7s2xMjuEI4yBVMSnprGP+3
-	wgLNc1f9AeawHVHMEH1H989Rz89BVjr/ShkHz+yra28hqE+RzwSZG+rmJFgptfPvaTU2Ib3ViCE
-	s7cdJOYuBfxbvZFOmKfWj9aXoFbXRJDSbHluwmTMnxDewM5Vk7ZizWqmXPeBqDjT4qFM=
-X-Gm-Gg: AZFdTZca6CzLDjG7nA4WgdbzPHWuAIdvYlUl0fK62OMQxGgzrxZRBmicmw7bans6ojI
-	KENzN0ShphID6D7QdJ9b0lrDKF8T3EYc4qiiSNKdSJUurj1q1Zu+rs0UncB3xap/0sTvIUs0yf3
-	xvAnzdwvFL//FE0dwal1BC1+jVMjU+aURuFiJQGCwNFt0j/aSAjEK8MdIH/PQKfwNA0CiYhFqFa
-	Zy8llFiGl1zUKVyfQFJ6Ig7bTv/TQeLChfSXoZ1JZLUHTkdkJHCNwtwRFYHddHeQR4oanVdo50K
-	EnANw+UzZFqQXLQcnBoWAYGi9LlRu0XYZEbr/Dvfy8nmaS/q9ZDkvQmIHmgkYFOR9b3uLkOjfM2
-	k36Bu6xH0OpoKgxlxLAG3n4s40Og3qYg3c6cfxVrlEO832Bc6fb7W4EID+z9xdLJFqZBGDKOuUo
-	Dyq9GJtciu+mjdZhBYafE/WPna5b7XX39iQBxASt7w6VX1rufwBQ21Ytf/syXUt4KSHURf2WFje
-	m0=
-X-Received: by 2002:a05:701a:cc5c:10b0:1b5:8f22:9803 with SMTP id a92af1059eb24-1c9b3734a21mr7025191c88.1.1798103029094;
-        Thu, 24 Dec 2026 01:03:49 -0800 (PST)
-X-Received: by 2002:a05:701a:cc5c:10b0:1b5:8f22:9803 with SMTP id a92af1059eb24-1c9b3734a21mr7025164c88.1.1798103028544;
-        Thu, 24 Dec 2026 01:03:48 -0800 (PST)
-Received: from hu-anancv-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm46607037c88.9.2026.12.24.01.03.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 01:03:48 -0800 (PST)
-From: Ananthu C V <ananthu.cv@oss.qualcomm.com>
-Date: Thu, 24 Dec 2026 14:33:08 +0530
-Subject: [PATCH v6 3/3] cpufreq: Refresh pressure after CPU capacity
- normalization
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mEv2uf/z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=HQ
+	HJxECXAL4TBvF04QhtUbj6AIGRoJbiz/zScu9Pxsg=; b=mEv2uf/zT61vpb/032
+	xgqxlxU1iDioZHBizvqzEgMHvX4vlgY5/AOSqBWzQVkCBvuAI0wcnDMhzHcmPc9D
+	Gm6FfAj5AE1ctVy+UQAX9I9rotKX+j4kMobdowTdcZDdbunp24zPEbybro3YIs3y
+	xg8CSPjNkkLWl6MnqNq9t5TfQ=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD338Np4CxrE8FBQA--.2511S2;
+	Thu, 24 Dec 2026 17:05:46 +0800 (CST)
+From: Junlin Li <junlin_0118@163.com>
+To: Aleksander Lobakin <aleksander.lobakin@intel.com>,
+	"Anthony L. Nguyen" <anthony.l.nguyen@intel.com>,
+	Przemyslaw Kitszel <przemyslaw.kitszel@intel.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	intel-wired-lan@lists.osuosl.org,
+	netdev@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v2] libie: clear FW log state on init failure and deinit
+Date: Thu, 24 Dec 2026 17:05:43 +0800
+Message-ID: <20261224090543.230473-1-junlin_0118@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,153 +68,134 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-schedutil-boost-frequency-handling-v6-3-25e79e59ffb1@oss.qualcomm.com>
-References: <20261224-schedutil-boost-frequency-handling-v6-0-25e79e59ffb1@oss.qualcomm.com>
-In-Reply-To: <20261224-schedutil-boost-frequency-handling-v6-0-25e79e59ffb1@oss.qualcomm.com>
-To: "Rafael J. Wysocki" <rafael@kernel.org>,
-        Viresh Kumar <viresh.kumar@linaro.org>,
-        Vincent Guittot <vincent.guittot@linaro.org>,
-        Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
-        Pierre Gondois <pierre.gondois@arm.com>,
-        Jie Zhan <zhanjie9@hisilicon.com>,
-        Sudeep Holla <sudeep.holla@kernel.org>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-        Lifeng Zheng <zhenglifeng1@huawei.com>
-Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, linux-pm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-        Oleg Keri <okerixx@gmail.com>,
-        Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>,
-        Christian Loehle <christian.loehle@arm.com>,
-        Ananthu C V <ananthu.cv@oss.qualcomm.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798103002; l=3428;
- i=ananthu.cv@oss.qualcomm.com; s=20260903; h=from:subject:message-id;
- bh=0zCz3E2Q1WXoZNNUGjUt5loUyJ9TwKPCZlT4c3Nzo8Q=;
- b=FaExqI1SFM62x0r2CJyIL6t/YRhVl59tdnmrRxR+v9Ml7ddGoK55G82Tsa7SSd7ilUrgsXdRO
- /fykLZmntuGD/ytTQdsbiqnTBCXvrdSwk62gZ3B8NkTBUG1Oof8m+/1
-X-Developer-Key: i=ananthu.cv@oss.qualcomm.com; a=ed25519;
- pk=gutNfLSMVTRkB+MxVviMFq9I07C5qPe9xHY2J5XCMpo=
-X-Proofpoint-ORIG-GUID: NSu0QhOEVrNHNxvV4-XcBpEg2IhAjZ1d
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAzNSBTYWx0ZWRfX2F1YsbNR5W6m
- Zz7Cc85Ieg/XEwxLDFXaP15yZ5il53URBs3UpEEFJAJRjHR9cmqD0nUZ1oIHJ8Dh3TqOZdebLjx
- w1vDGcLZctWQ8uR+kfqjEk9ARYzPShowW2ZAPjvbGh1ZcqWNTNMNg9anMcq2EImJo6sDjRajKsb
- rJH1qqiT31jZMjbh/Dw5DCPE9uivsZ0oMbqb4OpN7EYj71LthafIgbygisZzsVtkwH1JTh49K6Y
- wGyIU+b5dGxUleI3EbTfc438xuCRiOlJnb6gJA90URDyXA9oOP3WxpmQ/tTozqd0OIPU/E9sX5P
- 8drrgcwqQStco2ZuNp5+/N2PFk+CFFGcbdrUZnK/FRz2H3oHRNRV3jeqBwWmPQw9RCbkJvwzyKR
- WDszGMzwb6ess4+akoK/OnP27ubn/9PJv3+LrAPBvp5Ftb/ECMIThXge7biaRtbidUIyJIih1bG
- e3oR73De60dWDZ444tg==
-X-Authority-Analysis: v=2.4 cv=ALtcAUhV c=1 sm=1 tr=0 ts=6b2cdff5 cx=c_pps
- a=SvEPeNj+VMjHSW//kvnxuw==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=EUspDBNiAAAA:8 a=qFLU298fBmxsBV3Lb-0A:9 a=QEXdDO2ut3YA:10
- a=Kq8ClHjjuc5pcCNDwlU0:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAzNSBTYWx0ZWRfX6bd8lKIrVwTI
- xqmqGl75YpWi896YH8BVfvbpP6qYmKvLoMQfeP+/MwOkPXTVPDzPSMu07K9X16GqBlWHxP9OP+d
- sphoqjxUJwhCTEmwYq+s0kBHdlGdJa0=
-X-Proofpoint-GUID: NSu0QhOEVrNHNxvV4-XcBpEg2IhAjZ1d
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-24_03,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 priorityscore=1501 suspectscore=0 phishscore=0
- malwarescore=0 clxscore=1015 impostorscore=0 lowpriorityscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240035
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD338Np4CxrE8FBQA--.2511S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxKF4kXw13GFyftw4UKF18AFb_yoW7Cr45pa
+	yrKrWUGr98Zr4xKF1DJF45AFyYyas8Wr4jgF4fA3y5Cr12kayUZa15t3W3CFykZFsxKFya
+	vF1kuryUurn5Ar7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jX9N3UUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC9ws4y2ss4GvhTgAA3s
 
-On DT systems, CPU capacities are normalized again once all cpufreq
-policies have supplied their frequency references. Policies initialized
-before this final normalization have already computed their cpufreq
-pressure using the previous CPU capacities. Normalizing the capacities
-does not refresh that pressure, so the scheduler can continue to see a
-capacity reduction calculated with stale values until policy limits are
-updated.
+In libie_fwlog_init(), if libie_aq_fwlog_get() fails, fwlog->supported
+remains true while fwlog->cfg has been zeroed. If
+libie_fwlog_alloc_ring_buffs() fails, the error path frees
+fwlog->ring.rings without clearing the pointer or fwlog->ring.size.
 
-This matters when a policy's maximum frequency is below its frequency
-reference, for example when the reference includes boost frequencies but
-boost is disabled. The resulting nonzero pressure depends on the CPU
-capacity and must be recomputed after normalization.
+Both ice_init_hw() and ixgbe_probe() continue after a
+libie_fwlog_init() failure and later call libie_fwlog_deinit(). On a
+buffer-allocation failure, deinit sees the dangling rings pointer and
+frees it again; on a libie_aq_fwlog_get() failure, leaving
+fwlog->supported true allows deinit to send FW teardown commands for
+an uninitialized cfg. In addition, libie_fwlog_deinit() frees
+fwlog->ring.rings without clearing rings, size, head, tail, or
+supported, so a deinit -> failed re-init -> deinit sequence (via
+ice_cfg_tx_topo() or devlink reload) can still double-free rings and
+issue FW commands on destroyed control queues. libie_get_fwlog_data()
+also indexes fwlog->ring.rings and computes (item + 1) & (size - 1)
+without checking that the ring is initialized.
 
-Update cpufreq pressure for all active CPUs after CPU capacity
-normalization so that it reflects the final normalized capacities.
+Clear fwlog->supported when libie_aq_fwlog_get() fails, leaving it set
+when ring allocation fails after libie_aq_fwlog_get() succeeded so
+deinit still disables ARQ_ENA and unregisters FW logging. Clear
+fwlog->ring.rings and fwlog->ring.size on the buffer-allocation
+failure path. In libie_fwlog_deinit(), clear rings, size, head, and
+tail after freeing the rings and clear fwlog->supported unconditionally
+at the end. Finally, return early in libie_get_fwlog_data() when rings
+is NULL or size is zero.
 
-Suggested-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-Signed-off-by: Ananthu C V <ananthu.cv@oss.qualcomm.com>
+Found by LLM-assisted static analysis. Compile-tested on x86_64 (W=1);
+runtime-tested in QEMU (x86_64, KASAN + lockdep) with a mock send_cmd()
+selftest; not tested on real Intel hardware.
+
+Fixes: 96a9a9341cda ("ice: configure FW logging")
+Fixes: 9d3535e71985 ("ice: add ability to read and configure FW log data")
+Cc: stable@vger.kernel.org
+Signed-off-by: Junlin Li <junlin_0118@163.com>
 ---
- drivers/base/arch_topology.c |  7 +++++++
- drivers/cpufreq/cpufreq.c    | 24 ++++++++++++++++++++++++
- include/linux/cpufreq.h      |  1 +
- 3 files changed, 32 insertions(+)
+Changes in v2:
+- Clear fwlog->ring.rings, size, head, tail, and fwlog->supported in
+  libie_fwlog_deinit() so deinit -> failed re-init -> deinit sequences
+  cannot double-free rings or send FW commands to destroyed queues
+  (reported by netdev-bot+sashiko [High]).
+- Keep fwlog->supported true on the two post-libie_aq_fwlog_get()
+  allocation-failure paths in libie_fwlog_init() so deinit still
+  disables ARQ_ENA and unregisters FW logging, and tighten the commit
+  message accordingly (reported by netdev-bot+sashiko [Low]).
+- Drop Reviewed-by: Sergey Temerkhanov from v1 because
+  libie_fwlog_deinit() changed substantially.
+- Add Fixes: 96a9a9341cda ("ice: configure FW logging") alongside
+  9d3535e71985 to cover the second libie_aq_fwlog_get() failure path.
+- v1: https://lore.kernel.org/r/20261220093448.183432-1-junlin_0118@163.com
 
-diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
-index dd5bd1b73c43..d88f00943ebd 100644
---- a/drivers/base/arch_topology.c
-+++ b/drivers/base/arch_topology.c
-@@ -456,6 +456,13 @@ static void parsing_done_workfn(struct work_struct *work)
- 	cpufreq_unregister_notifier(&init_cpu_capacity_notifier,
- 					 CPUFREQ_POLICY_NOTIFIER);
- 	free_cpumask_var(cpus_to_visit);
-+
-+	/*
-+	 * The cpufreq pressure of all policies but the last one has been
-+	 * computed before topology_normalize_cpu_scale(), so update it now
-+	 * that cpu_scale is final.
-+	 */
-+	cpufreq_refresh_pressure_all();
- }
- 
- #else
-diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-index 994888e16708..fd565b7b8fef 100644
---- a/drivers/cpufreq/cpufreq.c
-+++ b/drivers/cpufreq/cpufreq.c
-@@ -2673,6 +2673,30 @@ static void cpufreq_update_pressure(struct cpufreq_policy *policy)
- 		WRITE_ONCE(per_cpu(cpufreq_pressure, cpu), pressure);
- }
- 
-+/**
-+ * cpufreq_refresh_pressure_all() - Recompute cpufreq pressure for all active policies.
-+ *
-+ * To be called when arch_scale_cpu_capacity() has changed while the limits of
-+ * the policies have not.
-+ */
-+void cpufreq_refresh_pressure_all(void)
-+{
-+	unsigned int cpu;
-+
-+	for_each_possible_cpu(cpu) {
-+		struct cpufreq_policy *policy __free(put_cpufreq_policy) =
-+			cpufreq_cpu_get(cpu);
-+
-+		if (!policy)
-+			continue;
-+
-+		guard(cpufreq_policy_write)(policy);
-+
-+		if (!policy_is_inactive(policy))
-+			cpufreq_update_pressure(policy);
-+	}
-+}
-+
- /**
-  * cpufreq_set_policy - Modify cpufreq policy parameters.
-  * @policy: Policy object to modify.
-diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
-index 67629bcab646..62b446daaa3d 100644
---- a/include/linux/cpufreq.h
-+++ b/include/linux/cpufreq.h
-@@ -254,6 +254,7 @@ u64 get_cpu_idle_time(unsigned int cpu, u64 *wall, int io_busy);
- void refresh_frequency_limits(struct cpufreq_policy *policy);
- void cpufreq_update_policy(unsigned int cpu);
- void cpufreq_update_limits(unsigned int cpu);
-+void cpufreq_refresh_pressure_all(void);
- bool have_governor_per_policy(void);
- bool cpufreq_supports_freq_invariance(void);
- struct kobject *get_governor_parent_kobj(struct cpufreq_policy *policy);
+QEMU (x86_64, KASAN + lockdep) runtime selftest details (temporary
+in-module selftest calling libie_fwlog_init(), libie_get_fwlog_data(),
+and libie_fwlog_deinit() against a mock send_cmd()). All 5 cases
+passed with zero KASAN or lockdep reports:
+- libie_aq_fwlog_get() failure (ret=-5, sup=0, rings_null=1,
+  deinit_cmds=0)
+- libie_fwlog_alloc_ring_buffs() -ENOMEM (ret=-12, sup=1,
+  rings_null=1, size=0; deinit disabled ARQ_ENA, unregistered, sup=0,
+  cmds=2)
+- Normal init -> 2 events -> deinit (ret=0, sup=0, rings_null=1,
+  size=0, head=0, tail=0)
+- Second deinit + event after deinit (sup=0, cmds=0, no double-free)
+- Non-zero head/tail -> deinit -> re-init (ret=0, head=0, tail=0,
+  size=256)
 
+ drivers/net/ethernet/intel/libie/fwlog.c | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/ethernet/intel/libie/fwlog.c b/drivers/net/ethernet/intel/libie/fwlog.c
+index 96bba57c8a5b..66c3a74a1ea2 100644
+--- a/drivers/net/ethernet/intel/libie/fwlog.c
++++ b/drivers/net/ethernet/intel/libie/fwlog.c
+@@ -1032,8 +1032,10 @@ int libie_fwlog_init(struct libie_fwlog *fwlog, struct libie_fwlog_api *api)
+ 
+ 		/* read the current config from the FW and store it */
+ 		status = libie_aq_fwlog_get(fwlog, &fwlog->cfg);
+-		if (status)
++		if (status) {
++			fwlog->supported = false;
+ 			return status;
++		}
+ 
+ 		fwlog->ring.rings = kzalloc_objs(*fwlog->ring.rings,
+ 						 LIBIE_FWLOG_RING_SIZE_DFLT);
+@@ -1050,6 +1052,8 @@ int libie_fwlog_init(struct libie_fwlog *fwlog, struct libie_fwlog_api *api)
+ 			dev_warn(&fwlog->pdev->dev, "Unable to allocate memory for FW log ring data buffers\n");
+ 			libie_fwlog_free_ring_buffs(&fwlog->ring);
+ 			kfree(fwlog->ring.rings);
++			fwlog->ring.rings = NULL;
++			fwlog->ring.size = 0;
+ 			return status;
+ 		}
+ 
+@@ -1097,7 +1101,13 @@ void libie_fwlog_deinit(struct libie_fwlog *fwlog)
+ 	if (fwlog->ring.rings) {
+ 		libie_fwlog_free_ring_buffs(&fwlog->ring);
+ 		kfree(fwlog->ring.rings);
++		fwlog->ring.rings = NULL;
++		fwlog->ring.size = 0;
++		fwlog->ring.head = 0;
++		fwlog->ring.tail = 0;
+ 	}
++
++	fwlog->supported = false;
+ }
+ EXPORT_SYMBOL_GPL(libie_fwlog_deinit);
+ 
+@@ -1111,6 +1121,9 @@ void libie_get_fwlog_data(struct libie_fwlog *fwlog, u8 *buf, u16 len)
+ {
+ 	struct libie_fwlog_data *log;
+ 
++	if (!fwlog->ring.rings || !fwlog->ring.size)
++		return;
++
+ 	log = &fwlog->ring.rings[fwlog->ring.tail];
+ 
+ 	memset(log->data, 0, PAGE_SIZE);
 -- 
 2.43.0
+
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 
