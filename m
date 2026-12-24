@@ -1,58 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798079453;
-	b=IGEPB1ySGXOPrTPtC+mL7rVNukgJKvoc1+lRSqxzlRb+KR+yU7RwKLmQnf/tJLqc3EPs
-	 DG+vMCUnZ5tis05u2yI/LVQWmrd1AKyvWjpZwL3VJsCskEiYe3E3wA6fWexobs/e0Bpss
-	 kIXAwjoJQpbicbwCpNzoNBcteMG2VyDeOrL97cB6IANF8ZMWqS/FUrNwR1PVPaOeuijq/
-	 bjoD0PFNQLPXSo3euW0W7ekVsgBmyq07XJQWN6cM0EsSrQGReuTdQtsnaRH6OEo/gXgsa
-	 PItlATT2Cayy82T1S7ebJHyOdtLv05EM73AVx1jgKbTv5JdGVV6zNBjKHi8vZoSBprg==
+	t=1798079495;
+	b=QmvsWLdO4WsQWPc01pZAOXe+ZshkUPaxg7HsI/0mHciLLF+tdKz269tyu+S+MrxEJOlW
+	 7PEkN6l6puscyv6THAiOAhHXb4i9f+cJEoAD41UJ/0T67AtwFOdDz85DsVAeESP4odWIj
+	 Yx2Pniw+ZYpJWq+L5K5rXaOZdQA0LcUddtFLdDX35FEuMND9ed0VtBQuFI5WzPrYXhT+Q
+	 0rcUSv1aMayYLXwUuX7U2SceOr6Jn1zKOcEtvthJWZ93CH3qaW2mbdj4UpVMJSuYQFgme
+	 sgT2sNwZ2bCpKFzHPcIBiImXU52UTa5Yo0Qga3yAMCMnx157Mjm3f+3EJPO/I+Y0Lgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798079453;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=X1VhND56Ze7f8zvtXtQfdD4PHMNvlsjbXrRmjj0ZJe8=;
-	b=ct3YuseFvsTtPVFSw+SM46I7eHUb2DBwOB7wvqzsALh+9gyDRg5F2ORDiYHVcnoBxo6t
-	 oOweNHbJQD9NPYEtznbgVmqmg7dQFlDj7D3/0r2dKaaC+h0JgNL1yYLVtC1TzfOmqN1fO
-	 DLnbeg+fCX5wR4Gc2TNzxgcB2Q7TObpOaq54WxJb+RHrWOcO7iwyfe+xdKgVDjAqTEsmL
-	 S4h9YSGO1AjYHJOxS5m6FPA9ecTEHX7f8hVA9C2FZCof4mYyl/v/lGm9QbT1goP6Yxb83
-	 vRD1rITHLBiqwGNJo8q7NgLH2wtYzMWGS/xuNbmnzg3OJrkBdsf1hxCYeXA+Vp2VCtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798079495;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=nYyG5tYjJOQM7bjfMg0a3B7ropSmuXW+mN+iqcAWSUk=;
+	b=zBvyI2CgGIkKe+K+mI2nnSEW72px2x2SvXKA2aZIMarx2XFNyYyP1vYV8LEXIkHsj4fu
+	 X3TxKoR6lggRW6hS7mPMZZmyTHm08+1Ge1eSJwfHLgdjQE43mc2/J1i/yIkmrOwD8UP6z
+	 qLIvgJkcBDamsuezQoAXkhoas8z7b6IjlPTO4fAiN7N5BkFD4nXEgIWaoedecVbUT24/F
+	 oyU99vLQhuAP3BkS9PmYOZ3/RdicekFpgmNOwMCzD8u8o/U3SIpkuELwE08pkVasvIQ+n
+	 qWFN9r//rGDRd+VRw5bgpDgg8F9WLQRn80/Ewubc9egeO49BEFwVd/z6mT4wQtAQnXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Lx6xfkSC;
-	arc=none smtp.remote-ip=113.46.200.225
-Received: from canpmsgout10.his.huawei.com (canpmsgout10.his.huawei.com [113.46.200.225])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z+4CBAJI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AED8606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 02:30:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AED8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12488606A31A;
+	Thu, 24 Dec 2026 02:31:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Lx6xfkSC
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=X1VhND56Ze7f8zvtXtQfdD4PHMNvlsjbXrRmjj0ZJe8=;
-	b=Lx6xfkSCNLrr7Jfd6YqhG68iRl7EAULcfkGBjtjfOIoFGQ9zVPF/GRX+RyXiH4cpS6emDdEpE
-	5TRWh2qgtznu+lRp16ck1711cyjjYOK7FV76/hp4b2IJ9DvRiXFGK7pGv751LSfsTW2Cm+QKTwC
-	m3Z+1649a5Ab1ZdC2ZoGno0=
-Received: from mail.maildlp.com (unknown [172.19.163.15])
-	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jvt904Dyvz1K97w;
-	Thu, 24 Dec 2026 10:29:08 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id AB71240586;
-	Thu, 24 Dec 2026 10:30:45 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 24 Dec
- 2026 10:30:45 +0800
-Message-ID: <8ade52e7-b045-492d-8653-c9d162a71013@huawei.com>
-Date: Thu, 24 Dec 2026 10:30:44 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z+4CBAJI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C07371F000D9;
+	Thu, 24 Dec 2026 02:31:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798079494;
+	bh=nYyG5tYjJOQM7bjfMg0a3B7ropSmuXW+mN+iqcAWSUk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Z+4CBAJIhUE6ucrv/wENSdIRwBhoaWKaQr7v6b53oDm6epIINfL8QVsF5fgj1Kp3V
+	 zSL7KgPerR20lMCpUfEWkZ0tC9piLlAqFXc5hPHWcFujourIQXBItDQik1tOsyooZU
+	 72JvBszO+LUfkMxGGNXKfgodUsCVZXGI1sX8vPsGL1vSeftMraIDg8S6jqr4hZ/6r9
+	 ha2FOvvlS9NutaFKjU/C7ybIs45i7Yaib4LOcya+sf2sxp8Pmf6gJID/gGG1D2AIuZ
+	 DBQ+zIzSIgWy5cpyjdb+fb35526CGr6yxTjuGrzEp9Pzn4pPStMbiIb1YrrxylwqjL
+	 InRmGGs6+CzTA==
+Date: Thu, 24 Dec 2026 10:31:30 +0800
+From: Tzung-Bi Shih <tzungbi@kernel.org>
+To: Andrei Kuchynski <akuchynski@chromium.org>
+Cc: Myeonghun Pak <mhun512@gmail.com>, Benson Leung <bleung@chromium.org>,
+	Abhishek Pandit-Subedi <abhishekpandit@chromium.org>,
+	Jameson Thies <jthies@google.com>,
+	Guenter Roeck <groeck@chromium.org>,
+	chrome-platform@lists.linux.dev, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org, Ijae Kim <ae878000@gmail.com>
+Subject: Re: [PATCH v3] platform/chrome: cros_ec_typec: Stop altmode work
+ during partner removal
+Message-ID: <ayyEAvAOlQayxibw@tzungbi-laptop>
+References: <20261018023438.3902617-1-mhun512@gmail.com>
+ <CAMMMRMcBT1TgmOYyYO8dJsLsdzqBiyUU4=S7XzE2zhYh_hpP_A@mail.gmail.com>
+ <CAMMMRMeA76TfQnCJN66K6+VtNGE5YG1cNi-TcVhrEJpdT9EdnA@mail.gmail.com>
+ <CAMMMRMfHBcXfgaZUsJTtjgqwiLch7C=W8RqV0QgA6MpvtoKUAg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,115 +65,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH -next 2/2] mm: move multi-gen LRU implementation to
- mm/lru_gen.c
-To: Barry Song <baohua@kernel.org>
-CC: <akpm@linux-foundation.org>, <hannes@cmpxchg.org>, <mhocko@kernel.org>,
-	<qi.zheng@linux.dev>, <shakeel.butt@linux.dev>, <kasong@tencent.com>,
-	<axelrasmussen@google.com>, <baoquan.he@linux.dev>,
-	<baolin.wang@linux.alibaba.com>, <linux-kernel@vger.kernel.org>,
-	<linux-mm@kvack.org>
-References: <20261223085442.2106710-1-ruanjinjie@huawei.com>
- <20261223085442.2106710-3-ruanjinjie@huawei.com>
- <CAGsJ_4yHTNC0RYsHid1sUq7DL=RE=+CsducApHj7qq5Ms00OHw@mail.gmail.com>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <CAGsJ_4yHTNC0RYsHid1sUq7DL=RE=+CsducApHj7qq5Ms00OHw@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
- kwepemk200008.china.huawei.com (7.202.194.74)
+In-Reply-To: <CAMMMRMfHBcXfgaZUsJTtjgqwiLch7C=W8RqV0QgA6MpvtoKUAg@mail.gmail.com>
 
-Hi Barry Song,
-
-在 2026/12/23 17:43, Barry Song 写道:
-> On Wed, Dec 23, 2026 at 4:54 PM Jinjie Ruan <ruanjinjie@huawei.com> wrote:
+On Wed, Dec 23, 2026 at 03:25:43PM +0100, Andrei Kuchynski wrote:
+> On Mon, Nov 23, 2026 at 10:33 AM Andrei Kuchynski
+> <akuchynski@chromium.org> wrote:
+> >
+> > On Tue, Oct 20, 2026 at 10:21 AM Andrei Kuchynski
+> > <akuchynski@chromium.org> wrote:
+> > >
+> > > On Sun, Oct 18, 2026 at 4:34 AM Myeonghun Pak <mhun512@gmail.com> wrote:
+> > > >
+> > > > DisplayPort and Thunderbolt port altmodes queue work to deliver VDM
+> > > > responses to partner drivers. Partner altmode unregistration does not
+> > > > drain this work, so it can run while the partner driver is being removed
+> > > > and access released driver data.
+> > > >
+> > > > Look up the corresponding port altmode with typec_altmode_get_partner()
+> > > > and disable its work before unregistering the partner altmode. Keep the
+> > > > work disabled while the partner driver is removed, then clear pending
+> > > > response and DP status state before re-enabling it for a new connection.
+> > > > Use the same cleanup when list-node allocation fails after registering
+> > > > an altmode.
+> > > >
+> > > > This issue was identified as part of our ongoing research while
+> > > > reviewing kernel code.
+> > > >
+> > > > Fixes: dbb3fc0ffa95 ("platform/chrome: cros_ec_typec: Displayport support")
+> > > > Cc: stable@vger.kernel.org
+> > > > Assisted-by: LLM
+> > > > Co-developed-by: Ijae Kim <ae878000@gmail.com>
+> > > > Signed-off-by: Ijae Kim <ae878000@gmail.com>
+> > > > Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
+> > >
+> > > Tested-by: Andrei Kuchynski <akuchynski@chromium.org>
+> > > ---
+> > > > +void cros_typec_enable_altmode(const struct typec_altmode *alt, bool enable)
+> > > > +{
+> > > > +       struct cros_typec_altmode_data *adata = dev_get_drvdata(&alt->dev);
+> > > > +       struct cros_typec_dp_data *dp_data;
+> > > > +
+> > > > +       /* An altmode without its optional implementation has no work. */
+> > > > +       if (!adata)
+> > > > +               return;
+> > > > +
+> > > > +       if (!enable) {
+> > > > +               disable_work_sync(&adata->work);
+> > > > +               return;
+> > > > +       }
+> > > > +
+> > > > +       mutex_lock(&adata->lock);
+> > >
+> > > That won't be necessary, as there is no activity at the moment.
+> >
+> > Hi Myeonghun,
+> >
+> > Could you please send V4 without `mutex_lock`?
 > 
-> [...]
->> --- /dev/null
->> +++ b/mm/lru_gen.c
->> @@ -0,0 +1,3818 @@
->> +// SPDX-License-Identifier: GPL-2.0
->> +/*
->> + * Multi-gen LRU (MGLRU) implementation.
->> + */
->> +
->> +#include <linux/mm.h>
->> +#include <linux/sched/mm.h>
->> +#include <linux/module.h>
->> +#include <linux/gfp.h>
->> +#include <linux/kernel_stat.h>
->> +#include <linux/swap.h>
->> +#include <linux/pagemap.h>
->> +#include <linux/init.h>
->> +#include <linux/highmem.h>
->> +#include <linux/vmpressure.h>
->> +#include <linux/vmstat.h>
->> +#include <linux/file.h>
->> +#include <linux/writeback.h>
->> +#include <linux/blk_plug.h>
->> +#include <linux/buffer_head.h>
->> +#include <linux/mm_inline.h>
->> +#include <linux/backing-dev.h>
->> +#include <linux/rmap.h>
->> +#include <linux/topology.h>
->> +#include <linux/cpu.h>
->> +#include <linux/cpuset.h>
->> +#include <linux/compaction.h>
->> +#include <linux/notifier.h>
->> +#include <linux/delay.h>
->> +#include <linux/kthread.h>
->> +#include <linux/freezer.h>
->> +#include <linux/memcontrol.h>
->> +#include <linux/migrate.h>
->> +#include <linux/delayacct.h>
->> +#include <linux/sysctl.h>
->> +#include <linux/memory-tiers.h>
->> +#include <linux/oom.h>
->> +#include <linux/folio_batch.h>
->> +#include <linux/prefetch.h>
->> +#include <linux/printk.h>
->> +#include <linux/dax.h>
->> +#include <linux/psi.h>
->> +#include <linux/pagewalk.h>
->> +#include <linux/shmem_fs.h>
->> +#include <linux/ctype.h>
->> +#include <linux/debugfs.h>
->> +#include <linux/khugepaged.h>
->> +#include <linux/rculist_nulls.h>
->> +#include <linux/random.h>
->> +#include <linux/mmu_notifier.h>
->> +#include <linux/parser.h>
->> +#include <linux/swap_ops.h>
->> +
->> +#include <asm/tlbflush.h>
->> +#include <asm/div64.h>
->> +
->> +#include <linux/swapops.h>
->> +#include <linux/sched/sysctl.h>
->> +
->> +#include "internal.h"
->> +#include "memory-failure.h"
->> +#include "page_alloc.h"
->> +#include "swap.h"
->> +#include "vmscan.h"
->> +#include "trace_vmscan.h"
+> Hi Tzung-Bi,
 > 
-> It looks like the entire list of includes has simply been copied from
-> vmscan.c. Do we really need all of them in lru_gen.c?
+> What if we apply this patch and remove `mutex_lock` as part of
+> a subsequent fix?
 
-I don't think so.
+That works, though it's suboptimal and I'd prefer not to split it into
+two steps.  I'd suggest taking over the patch and sending either your
+own version or v4.
 
-> 
-> Could you please clean up the unnecessary includes in both
-> lru_gen.c and vmscan.c as part of the split?
+Or even simpler: if the patch looks good to you, please provide your
+Reviewed-by tag as well, and I can apply v3 while dropping the lock
+acquisition in cros_typec_enable_altmode().
 
-I'm fine to do the header clean up.
-
-Thanks,
-Jinjie
-
-> 
-> Thanks,
-> Barry
-
+Note: since the v7.5 merge window is currently open, we aren't applying
+new patches until v7.5-rc1 is out.
