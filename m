@@ -1,79 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798119134;
-	b=o65wBhHS7vodf2OYnkspXoq4++mJVNbYBm+KjGgpsUSSBrDAUzGfT+tIMDkQT9P+0Lkx
-	 V4Efp+Y7Uf7pBBDzPa4WLV8IoFYOLUPyiCYnUwpR46ry0BflwyP8Sf17K9Fh7vsbMQ8YP
-	 UkFo1JNjX5hGSzNqOx4fWW8cUIPmKwvZHAdY/DNX3ly+EwChIeVm3Pm2AKzPX/Iu0wY3M
-	 FURo+aORNnHdXJbQucdRVqA3joBk5WMkCvhqLSdd98EH5aI3Cqp5zCUZN5ea4ShKPEbqU
-	 Js7EF8aiHnOosl310hEW5vHL/Q2g6JIPHPpmiiHStbi3LTpAVWkVTtyeKRFStRrfdUQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798119134;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+Yh6hFxAsoTgxxfUr2+h4F2AEiah1QT3xUyer6oJruI=;
-	b=gasx/NOcvuumwE5A2kY/iFoz9UgFFGBT50WleagNYk1Z/8C0/PSHQ4cu1VvzbBWoevnh
-	 4fGXr8jxllrsyeDCrxROjuPhWstXT1UQoevd+lnP9vSgEDXtqNSlhyKVgtFDWb8aq6Aa8
-	 1mO6dCVMdRCz5FK+ckulGc41DYbftJM2GZz8wIXO8aNCvNcAF0mo/D8NK8Sh+zC5LAMXQ
-	 3iffJKEk+u16BRFEbKmYPZU9v8rb9edNSr/RNPXx5Kj+Y0WJ779gFS7VmhckiB9uhl1kK
-	 9lSFksIjg3WUP/Q/8Xnfg7pxsczU7eadqrXpihlcyYfmlAeeGMF3TxfiEnrJdMgno5w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8gGcZAq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.249
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798119191;
+	b=WPmsNkgSnqa6Inu7zqHt7jhZeSq88c0cjuf+8uMoUCl/jvIPAq+/dPy/F4K5tSkPU8CH
+	 2BGuX4w0hY0lcMoUS2d4TOtg2a2V22KXtpZrrljGqIoLoIXBHr9clYPRkXno6wtkSE6kN
+	 HAmULL1JoygKhE48zZfv8UUAzdBDQ0WzVqmOWZaxUU+X5rh0iEp3TERayCuq2m8Rq3HGM
+	 8pELdvY71KFv39fGf1dZXkkDjnFrGy+uDkOpGV43yttMlSOTxtY+GrpGS/5P4fPSbV0Uq
+	 UTxxFaAR0fU+KeKVzfAscVnPOZpTDWdf1ze4s2Xl73ZnxiG6Dn39LojEAzvNHQjsN/Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798119191;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-USESPAMBG:From:To:Cc:Subject:Date:
+	 X-OQ-MSGID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=lowSYUPmmUhSexvGEASpEZC+xMcywPO4Fr1LzXYcOoo=;
+	b=yNr3yR2S2qkr++kSDbpMgwa3uES0h1bO551kIaXQQ95GFW2/GogWJM3CO+40J8MsmhYu
+	 bjGMTG1Gfqk0QfTcVaulS2uOAbhL3Ea+XV//mKb7VJn6i4PT3otekZguPbIxsf80OeCzs
+	 yvtQrsaWCjPFXjm1WinBCBY64ndQ//AISAwjMej/N/3R9vxVS10Nhmry/x16I+jlia2GR
+	 QEn+TnaIT+muQssicvAxJsRh8pFN6zDNqdgyIVI7OISMJzQxCWb9Fql/UbyxCWz7jKRIw
+	 Q3CxUZcHEBzMQUvMb0UMt9bqXCJu/yNMDA8xRarQ8/3Yx5KQgYrGDE+/SKImN7YSG/A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=R6QxMDoY;
+	arc=none smtp.remote-ip=203.205.221.249
+Received: from out203-205-221-249.mail.qq.com (out203-205-221-249.mail.qq.com [203.205.221.249])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D2E606A334;
-	Thu, 24 Dec 2026 13:32:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2619D606A31A;
+	Thu, 24 Dec 2026 13:33:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2619D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8gGcZAq
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798119134;
-	b=lMK9LVmQjlMJ4R883sgTcW83jdiCJj2dozYFeZ2eekdnM/kn+ZxyFZA4C6xh3OYO2RRe
-	 M5UeuJWgQCyW0rdNIDk3zd6ZwJolLeLCOWaVujLAJwgR6VfzyR+PWtmrR9XV4XVUPfnuo
-	 /Qz9GXdKThzSpWjCTukzqNQfonAKEKl1aryj9YB5D2ekgO6erKW7xpoqkMjsitMVtNc6w
-	 l8MKfon/QiFHvAHsY78MA5oIiKPSbqxUMg009MmbpjP7zQvmH6lu6GjyB1c/xts7TGlbs
-	 H3y1NhgQY3dx9dPt/yN5cJ8SntzXxCJSEJqqyHGDZbaDpbudiXsCIoHxgO9D5Ip9ggg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798119134;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+Yh6hFxAsoTgxxfUr2+h4F2AEiah1QT3xUyer6oJruI=;
-	b=Bs/qA5vU6WCLa9n2HT9djvGqWK7Ab8J7ROsOfS+9ckq+8LVxCX+0UfcdQ3JgEqi6sUAT
-	 hGJKZ0KTwx/P0x63AVZN1uYFk+kPMOJH+VQ8aIq5BugGH5/ZBXW+8DhSHEiQpWIy3mErN
-	 S557XwHyU8l0O3WMSCQOVpFFJHFkujovGTYbdtSzwCGSYkeUDkdgyeU78HdJqYonSYFVe
-	 sa0I4yPaEhYpbrSv5v5UVqeLT7dP6VKFrhe2CU98j2tB8tm4LOFkVw81jcywuM27Lr1Ao
-	 5QBa+qIhLx6Puc8eYowT+MxDbsSe2w/4VZUHpKTR7XnDwrvv6je2//AQX7+4JoKimOA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 109501F000DC;
-	Thu, 24 Dec 2026 13:32:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798119134;
-	bh=+Yh6hFxAsoTgxxfUr2+h4F2AEiah1QT3xUyer6oJruI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=a8gGcZAqKZFntBQmBINkexTo9s7e2rNwNiw1dIoTTfoiMfp788uT2jD9bsHN2/TuI
-	 6w7Fbw4sMp3FALAZRbxHITZG5Z1BU8Acwpkn0x5QG6PUOD5Zkg5vg78isBDCzckmL3
-	 J9ojhzcwayiqCPGraMWVqfcPG1Wfmq2mgMmcsmDb0vwFCrgdtCDMvi0I57QwW+tTJx
-	 bdPuEcikm/rF8gmgs7LggKR9bTXUlbjDj7RYlKTooSwRtWEqjJDrUxIwaOo5U8N3RG
-	 iuAfjKJocmJZ3j3SYiPkVIXXqrRo3NXhP3SOwoLYU3tD5aO0tfuyeOkdbJp+nnjPGv
-	 izDO4TZ3vzc1g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 90F145757D;
-	Thu, 24 Dec 2026 13:32:13 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Thu, 24 Dec 2026 13:32:11 +0000
-Subject: [PATCH rdma-next 2/2] RDMA/siw: Flush outstanding work when
- closing the connection
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=R6QxMDoY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1798119181;
+	bh=lowSYUPmmUhSexvGEASpEZC+xMcywPO4Fr1LzXYcOoo=;
+	h=From:To:Cc:Subject:Date;
+	b=R6QxMDoYDfn8VnjhYeAr7SOPKrBp3QXJ3n1T8MiHBJW71LFDPtUMsCCqNojqeoCBA
+	 BnF6btQ+WDKwHFGmB5O+XN5NAQydZpDJQZy3seBU/2a2hHoWxvVNo8IsKJOO3QAuvv
+	 dQ+L1pICc31l7FQWsSOX+rfA9EQ+1g3reetFVl0s=
+Received: from [192.168.3.119] ([2406:280:1003:cdea::a7f])
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id 838A48E5; Thu, 24 Dec 2026 21:32:56 +0800
+X-QQ-mid: xmsmtpt1798119176t8o5ohpsb
+Message-ID: <tencent_DFF54D075A84892BDDBEEF67AA16AD4E680A@qq.com>
+X-QQ-XMAILINFO: OENQTaaEDcdML6UTWDdhioi5p9Ci1dHGz1HN3kC7Rl2fEdniEsFtaqf4aDqSJ/
+	 qDZ3j0sTzCqsWInhyrORTO/mErCrZ93a7lWM+c+bZI5dHXhDQa/Kc5UzY02iIyAq8V7v8A5cCVXi
+	 5e2kxzM617whWZszrxHnyowmyVzNinDfvqr+q6xYua57oaIVJv8s4lZgDdo3Rwky6X/4IsXQ7VQT
+	 CFkkHHu/H+921QdopOCH3PjnCGg2g3DRcq9BR5C7EeisGdIccANthVCRAVzZtsS00u3QuuiWIPPc
+	 kn1T6sVO3EltFn+DLnN/5HEQYyVfWXpZ/8e1p92K/sM5JTJ3RByMXteiGecHqqF1s5W3/qgVVW+d
+	 nkpDz3u5S0hCwQYK6yxrg3mwJ8UrnIeSeNHS2NhM1hCraOH/gCxdokqknThgPyHnMMInl+lyf7ZG
+	 yEF3xKm3oKOfQ+OII+peWHl1wIy6ld78cCvY7/mxzwR7HBWdHeUne5mwyoK/PEgb4tBBkla+dNQR
+	 odw8MQGA3/u6UL89/uAbuH38RgQGKs6DqTqufuPvemWSbhNSnsgDPdnyC5fvH3SPPaRhcHTxgL5H
+	 JUKpwZQlQmCw1BMichRZ4wxOO7PTcnpITvwekREtAJ4RB4ay0cJgolVtI7DU4Tr/RC7arQrTrEQU
+	 7vI/ZYCi4yV5SpNUwpHEW4n56AVrjA8UxlwVevFBH36FLQTN34TRqsDmbbrP74aflMi/icW42Vs6
+	 L1CnBBdB9FiTrz0TUVw7MnN065qJTL3JhBLxYSQkAler9hDOgxRXbw70UqNGj4/73auzF2OGLPYN
+	 clVOdI3TYJ0+dHWfOZ0ymcmx3lLF8nunbgisiLT2hTWwjuUv8J9Gz5+ZE/VH+BsVY6M6gH66WXZ8
+	 X4CSy4gWFPXFJnYwz40F7XnPfc9daHiQgWRz/oLEhhwXG3QugUmkGeeC2ig6cjd4hyiC+TSfHl1b
+	 HCDxWOUbh5kWguFkGkx/YTi4ut2CsKXks//ICPb3Bue+w1+X+NQheVIIZkDZMjGUtxnQbwBksZNH
+	 zCWFaxpR5xXvrYsBRBNMg7rx2AiOWDMM25Q9tFdbT2Hd4swMaqIXIq823CfxFYiWDomkPCXbzWdJ
+	 LAWOkzU5fVBcco0i+3qcCvdFUwQ1i6BhuqNF068L17DX7cixGgIV1bA+3Zs+O2x/aDhudhifQKPc
+	 ttTf0Hyp3AXIMdpIDDAuJfl8te3/ZUnidRaz5FxznT3mT9pQnUqRQnEPOo
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+X-QQ-USESPAMBG: true
+From: pikaball <pikaball@foxmail.com>
+To: Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>,
+	Victor Nogueira <victor@mojatatu.com>,
+	Shuah Khan <shuah@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jeremy Jean <Jeremy.Jean@oss.cyber.gouv.fr>,
+	pikaball <pikaball@foxmail.com>
+Subject: [PATCH net v2 0/2] net/sched: sch_qfq: handle reentrant qlen_notify in qfq_dequeue()
+Date: Thu, 24 Dec 2026 21:32:56 +0800
+X-OQ-MSGID: <20261224133256.77b1a61d-0-pikaball@foxmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,72 +91,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-siw-flush-reads-v1-2-b850c41c4194@jamessawyer.co.uk>
-References: <20261224-siw-flush-reads-v1-0-b850c41c4194@jamessawyer.co.uk>
-In-Reply-To: <20261224-siw-flush-reads-v1-0-b850c41c4194@jamessawyer.co.uk>
-To: Bernard Metzler <bernard.metzler@linux.dev>, 
- Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
-Cc: linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, James Sawyer <james@jamessawyer.co.uk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798119132; l=1702;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=lvRw0m2U5wGyde/yK3KFQb21Yp7NvpRf2R52U5ntR6U=;
- b=1FO7XeBlA6HX3yHEKfGv6EsA5wZ8JUvWurNn1EAuQ/k5lm3oUNpm52iigt9hpzjXeh8KsyLE5
- 9vZQQ92eGQ8DRIYj3BqnGsqfY+8TbBg4MATH9Dvgj5+bLmXUi+ptjgZ
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 
-From: James Sawyer <james@jamessawyer.co.uk>
+This series fixes a state-desynchronization bug in sch_qfq's
+qfq_dequeue() caused by synchronous reentrant qfq_qlen_notify() during
+qfq_peek_skb(), and adds tdc regression tests covering both crash paths
+(NULL pointer dereference and LIST_POISON2 general protection fault).
 
-On the move from RTS to CLOSING, siw_qp_nextstate_from_rts() should go
-to ERROR and flush if the SQ or the ORQ is not empty, as its comment
-says. It only checks the current TX WQE. That is idle again once a READ
-Request is sent, so READs waiting for a response are not completed until
-the consumer moves the QP to ERROR.
+Changes in v2:
+- Add DEBUG_NET_WARN_ON_ONCE(sch->q.qlen) before returning NULL when
+  qfq_choose_next_agg() returns NULL (Victor Nogueira).
+- Add tdc regression tests (7e31 and 7e32) in qfq.json and verify them
+  with tdc.py in QEMU with KASAN and CONFIG_DEBUG_NET enabled (Victor
+  Nogueira).
 
-nvmet-rdma waits for its READs in nvmet_sq_destroy() before it calls
-ib_drain_qp(), so its release worker waits forever if it disconnects
-with a READ outstanding.
+Link: https://lore.kernel.org/r/tencent_2E5E2B621ACC42565CE3B660BF47D5777505@qq.com [v1]
 
-Check the SQ and the ORQ too.
+pikaball (2):
+  net/sched: sch_qfq: handle reentrant qlen_notify in qfq_dequeue()
+  selftests: tc-testing: add qfq reentrant qlen_notify tests
 
-With a peer that fails one READ while a second one is outstanding, 8 of
-20 connections left a stuck worker with only the previous patch, and
-none of 20 with both.
-
-This issue was found and the fix written with AI assistance (Claude).
-
-Fixes: f29dd55b0236 ("rdma/siw: queue pair methods")
-Cc: stable@vger.kernel.org
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
----
- drivers/infiniband/sw/siw/siw_qp.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/infiniband/sw/siw/siw_qp.c b/drivers/infiniband/sw/siw/siw_qp.c
-index 31e7a6b4dd03..65815f8d2942 100644
---- a/drivers/infiniband/sw/siw/siw_qp.c
-+++ b/drivers/infiniband/sw/siw/siw_qp.c
-@@ -686,7 +686,9 @@ static int siw_qp_nextstate_from_rts(struct siw_qp *qp,
- 		 * and wait for the socket state change upcall to
- 		 * come back closed.
- 		 */
--		if (tx_wqe(qp)->wr_status == SIW_WR_IDLE) {
-+		if (tx_wqe(qp)->wr_status == SIW_WR_IDLE &&
-+		    (!qp->attrs.sq_size || siw_sq_empty(qp)) &&
-+		    (!qp->attrs.orq_size || siw_orq_empty(qp))) {
- 			qp->attrs.state = SIW_QP_STATE_CLOSING;
- 		} else {
- 			qp->attrs.state = SIW_QP_STATE_ERROR;
+ net/sched/sch_qfq.c                           | 21 ++++--
+ .../tc-testing/tc-tests/qdiscs/qfq.json       | 72 +++++++++++++++++++
+ 2 files changed, 89 insertions(+), 4 deletions(-)
 
 -- 
-2.98.0
-
+2.56.1
 
