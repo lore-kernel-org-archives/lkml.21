@@ -1,57 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798107860;
-	b=JFFdVndsuwpyLN7XvlOWT3hEVmQjjuvqLPb5pTvF7QwOlpoHuSdtC40308dOzhCABFzz
-	 K2IWwK2AzxvlHJtMJtdVPKNYEwdYlP/NmVdFmAg0gMzsC9JZn3lvuRd2zGULcy8rS3opz
-	 KB/Hi8jaGjgVbP1cUUlkmcJ5ExRSwLyPcB8z0YZiejg555s9+W15oBbH4K9lj7Gcd2igj
-	 rZueLU4cnBmQ3C3/aGgcLEv4ir9VxC5UhL/GUT5438X1cniWRV0Yto8/kLTJJDhZY8hSe
-	 AvnAkeDdxEtN2gy4ouv7mmAL1qkG2kJr7SLrtU8/lQkdztEfq+INds39wX+BSu7p2rA==
+	t=1798107876;
+	b=L5Sx7cJUNOLHjy4MGSfAsdq9V46p4uJG3M3Ka9BZVwRxxwhbc+wyJvgw8d1Fz3yV/XJb
+	 Fx47332hoNZvuHpFh0VnXnUBq6HVS3NZsFOx4ptAcENv5eXNud9lVREbWbIHwbgthEJnd
+	 00EiJGSnolSaG1acCPzIDXNjeLjqciXJQvTvtTdPj2Z0y0zbabBDcY1HCHyoEYZy1YgqS
+	 ojYqZjvg3F/MnDs+UgMQ1dbmPTJO7rQjiPBl5UorYfYQ90/oMcZ59zBDSppAIVvdEWHml
+	 umCftejbS2KkU1JQLnOfPNeRwKJK5yHKM9mcnhAARB9MaCDfGUMZ+aIkGvK6sF3qFLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798107860;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=6qYb/SAL437wN2kFwLYNIXTHRV6P5z56PjIVl2a5m68=;
-	b=k7tibbwvwRj+nk66ECMMXUZpKl7R2WodrdIvYO7ZQRW9HcJM7BbvovAohZoBXWnrA7oj
-	 spiLLs6afn86k+/dz4PCu+EVgghJ7AaC3dvR1ls4WBqK2YQ7qIyYNFA85e637DVMfAH4f
-	 uoDse3OuVaBp0lKWOksVqcMo/NqDCQ4+Q8SyGd4CkAulGAuM1FRD5XAsb5S3hbCu/O6RP
-	 fmE19snC+HP0zVNHtqtyTwWcFnkipFOel27C2zbNUI82RteTVUZgy0p5xIKZa7HRxZoiw
-	 gRwctnlK+9SSvmdxIY9qYKp6gsswF8Ua8QKja3BuXymnPVy2gbNw6QzXVSaeUicTxlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798107876;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
+	bh=uL73P5K2Y4Fa6DiklIwMM7onPQ2BPIWI27gJVJIZ9/I=;
+	b=m4r1rlWGTM26TrOsCxtD28ayeCw7WHSvfVERNm1P327+qg/je7XBixVUTuCJvcbBYco0
+	 MVw+ees1pSpseBlMboT9f2a0YOH5M5vqiHYBzDr8lqCFyc4EjKU/OLPi2jo0ddGHAJZ02
+	 uG7sh/oHILKXGw2s1m9wnB0JDMbVY025IiewSPv+pPySHuEe7jljLGmFKS8FvA+mf19Rz
+	 3ycBCctE1ax9OjEeGmMCOtTS1QMt/KMmwJCebPxSI5d9wZQnx4AnztGGQ0Pt7xT1ixmhR
+	 Ouolg9Dy6Vy6Xfb2tSRlcuk237UY07VAX/HggmfzuEV4aCBhY0EJjOGgyU65oLwQ05w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VUxdHoZk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jNaUqakU;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0518B606A31A;
-	Thu, 24 Dec 2026 10:24:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3AE5606A321
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 10:24:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3AE5606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VUxdHoZk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB0CD1F000D9;
-	Thu, 24 Dec 2026 10:24:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798107859;
-	bh=6qYb/SAL437wN2kFwLYNIXTHRV6P5z56PjIVl2a5m68=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VUxdHoZkI5bBq/wGRtRxZs1SbZRy23iaor1QRG9VKj5QsTq4P2LK44kHdBWvFYiyO
-	 9UpFqjK+UknWkUpzDlBkW4DLyzDhA7j6QVMQyEG9cXHRQIaOenudO1A9nAfSPUOsKp
-	 JtbPORtDQbh8yt3fkOcVQdfqLRPIYpTonnUy8vdCdeG9AE/QrDQ0hTsWSXzYj7XE3a
-	 tXRFnpFrJHdGKbvyOY2X5HAH52fToO/W4XxBrgG4skIEaKzy6ySURWmyQsDyUrlMov
-	 sxF6SiKwqw/vaulorQrEmPY371gYekRZewOovxWDGpscQApZNqu0A0MerWl3v9zF6z
-	 Uj86pvM8z/xLQ==
-Message-ID: <sashiko-outbox-287188@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 2/3] firmware: arm: scmi: optee: Use a semaphore for
- the channel lock
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Xin Liu" <xin.liu@oss.qualcomm.com>
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261224101510.787235-3-xin.liu@oss.qualcomm.com>
-References: <20261224101510.787235-1-xin.liu@oss.qualcomm.com>
- <20261224101510.787235-3-xin.liu@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jNaUqakU
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 5C083C0D603;
+	Thu, 24 Dec 2026 10:24:25 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 0C8B8604ED;
+	Thu, 24 Dec 2026 10:24:26 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 23807103C0F75;
+	Thu, 24 Dec 2026 11:24:04 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1798107863; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=uL73P5K2Y4Fa6DiklIwMM7onPQ2BPIWI27gJVJIZ9/I=;
+	b=jNaUqakUhovHgyI/szOzNrFSDdWKrBMQI0pG8IR7+BbYLaZSlQyCSN82OYAZXHWFJkuJJ8
+	5Qt7GNpHbTertmKeoviH3smz9MceVkz9r+ipEzcO0dRv3zfKqRYbj3h7uVBG4HqYztxcTM
+	YB/a8CMlTlijcOH8w38HmVQ8rucWmPr+9NWC0OFd2jI2NiCsjE8JBK1yIT3J3BMkHU7QRu
+	sPr3fVxEGUPFnZOGUsLYSKGp4dVWVO9/fbdj2r/P9UEjy6Er6xOSCvV6Hpq7OjO5XGgKjO
+	mWw4xUQkdpl97cTF3P3Wx3gZ9N7RJSSuQp1lTn+z/UMwmNVVM9NEzFQCfsRCMw==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: <Takahiro.Kuwano@infineon.com>
+Cc: <mwalle@kernel.org>,  <broonie@kernel.org>,  <liang.yang@amlogic.com>,
+  <feng.chen@amlogic.com>,  <xianwei.zhao@amlogic.com>,  <han.xu@nxp.com>,
+  <conor.dooley@microchip.com>,  <valentina.fernandezalanis@microchip.com>,
+  <daire.mcnamara@microchip.com>,  <haibo.chen@nxp.com>,
+  <jyanchou@realtek.com>,  <eleanor.lin@realtek.com>,
+  <mcoquelin.stm32@gmail.com>,  <alexandre.torgue@foss.st.com>,
+  <pratyush@kernel.org>,  <richard@nod.at>,  <vigneshr@ti.com>,
+  <tudor.ambarus@linaro.org>,  <rostedt@goodmis.org>,
+  <mhiramat@kernel.org>,  <mathieu.desnoyers@efficios.com>,
+  <nicolas.ferre@microchip.com>,  <alexandre.belloni@bootlin.com>,
+  <claudiu.beznea@tuxon.dev>,  <matthias.bgg@gmail.com>,
+  <angelogioacchino.delregno@collabora.com>,  <yogeshgaur.83@gmail.com>,
+  <chris.packham@alliedtelesis.co.nz>,  <j.neuschaefer@gmx.net>,
+  <michal.simek@amd.com>,  <thomas.petazzoni@bootlin.com>,
+  <alvinzhou@mxic.com.tw>,  <chengminglin@mxic.com.tw>,
+  <linux-spi@vger.kernel.org>,  <linux-kernel@vger.kernel.org>,
+  <linux-amlogic@lists.infradead.org>,  <imx@lists.linux.dev>,
+  <linux-riscv@lists.infradead.org>,
+  <linux-stm32@st-md-mailman.stormreply.com>,
+  <linux-arm-kernel@lists.infradead.org>,  <linux-mtd@lists.infradead.org>,
+  <linux-trace-kernel@vger.kernel.org>,
+  <linux-mediatek@lists.infradead.org>,  <openbmc@lists.ozlabs.org>
+Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
+ using cycles when relevant
+In-Reply-To: <MA9PR03MB6724383B85555A20BB0A3B54A19326A@MA9PR03MB672438.eurprd03.prod.outlook.com>
+	(Takahiro Kuwano's message of "Thu, 24 Dec 2026 09:17:37 +0000")
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
+	<DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com>
+	<DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org> <87ld5mc329.fsf@bootlin.com>
+	<DNNY8STV3M9W.7BO68LKN6R56@kernel.org> <87a4m2bl37.fsf@bootlin.com>
+	<MA9PR03MB6724383B85555A20BB0A3B54A19326A@MA9PR03MB672438.eurprd03.prod.outlook.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Thu, 24 Dec 2026 11:24:03 +0100
+Message-ID: <874ic3564c.fsf@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,64 +94,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 10:24:19 +0000
+Content-Type: text/plain
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] firmware: arm: scmi: optee: semaphore drops PREEMPT_RT
-  priority inheritance
---
 
-commit 17e5cd653743dba03ca2dde880cd0fbe14855960
-Author: Xin Liu <xin.liu@oss.qualcomm.com>
+>> >>>>> That being said, there is another angle to this: mode bits. At the
+>> >>>>> moment, spi-nor just conflate both phases into the dummy phase,
+>> >>>>> assuming they are only used for xip, which we don't support or ever
+>> >>>>> intent to support. *But* the jedec standard says the controller
+>> >>>>> shall tristate their output during dummy cycles, so they are not
+>> >>>>> just wait states but also a turnaround time for bidirectional signal
+>> >>>>> lines (so you don't have two drivers on one signal line). So if a
+>> >>>>> controller will tristate it's output the (conflated) mode bits might
+>> >>>>> sample as random values. Thus I think we must not conflate the mode
+>> >>>>> cycles and the dummy cycles. During mode cycles the controller has
+>> >>>>> to drive a known value on the bus; that is also what the standard
+>
+> Yes, this is a known issue. During 1-4-4 read, if the last 4 address
+> bits match with the pattern, the device enters continuous mode [1].
 
-firmware: arm: scmi: optee: Use a semaphore for the channel lock
+Aouch.
 
-This commit replaces the struct mutex protecting each OP-TEE SCMI channel
-with a binary struct semaphore so that SCMI Raw mode can release it from
-its deferred worker in scmi_optee_mark_txdone().
+This would require a lot more than just identifying the mode bits. It
+requires a buffer attached to the dummy operation or, as hinted on the
+wepage, 16 byte aligned reads (which is mostly fine in Linux I guess).
 
-> diff --git a/drivers/firmware/arm/scmi/transports/optee.c b/drivers/firmw=
-are/arm/scmi/transports/optee.c
-> index c4e9f4a8242a6..c3854f4fe8809 100644
-> --- a/drivers/firmware/arm/scmi/transports/optee.c
-> +++ b/drivers/firmware/arm/scmi/transports/optee.c
-
-[ ... ]
-
-> @@ -121,7 +125,7 @@ struct scmi_optee_channel {
->  	u32 tee_session;
->  	u32 caps;
->  	u32 rx_len;
-> -	struct mutex mu;
-> +	struct semaphore mu;
->  	struct scmi_chan_info *cinfo;
->  	union {
->  		struct scmi_shared_mem __iomem *shmem;
-
-[Severity: Medium]
-Does replacing channel->mu with a semaphore cause a priority inheritance
-regression on CONFIG_PREEMPT_RT?
-
-On CONFIG_PREEMPT_RT, struct mutex maps to an rt_mutex with priority
-inheritance, whereas struct semaphore uses a FIFO wait queue without owner
-tracking or priority boosting.
-
-Regular OP-TEE SCMI transfers previously preserved priority inheritance
-end-to-end: scmi_optee_chan_setup() requests a dedicated system session
-thread, optee_invoke_func() uses mutexes, and sync_cmds_completed_on_ret
-completes the transfer synchronously in the caller task.
-
-On platforms sharing one OP-TEE channel across protocols (such as
-stm32mp251 sharing channel 0 for clock, reset, and regulator), a
-high-priority real-time task blocking in down(&channel->mu) can suffer
-unbounded priority inversion if the holder is preempted.
-
-This affects production CONFIG_PREEMPT_RT kernels even when
-CONFIG_ARM_SCMI_RAW_MODE_SUPPORT is disabled.  Keeping .send_message() and
-.mark_txdone() in the same task context in raw_mode.c, or confining the
-semaphore workaround to raw mode, would avoid losing priority inheritance.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224101510.7872=
-35-1-xin.liu@oss.qualcomm.com?part=3D2
+I will have a look this afternoon, I saw the Cadence xspi also seems to
+support mode bits. We will see if I can do something useful with it.
