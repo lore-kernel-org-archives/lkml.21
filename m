@@ -1,111 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798094692;
-	b=uzoEF3VJlhC7pQvgjW9RqUWSEmXJvQ3GLoev4d2ZHtdNCsOFipjaEdnieEABh1/iFLGV
-	 6XerXJ3/bbyyFp8lbxzOrKb2dz15eA6UGsAPDNfB3BnW/OujLmxYKvwPOK10ucFadlMxL
-	 WUN4ZbEPn6lD2WclPpGA5ThxsCN7WU3Nomr52+6Xz1Tg7wzTTPGddjmSLzkot8mELvqha
-	 vHr+NKhiaw4dIR0oLsQjY0xBe1Vxm76WbaHn7jrB/SgdA1xPRNhJVqq/DTJIzFfrwFD/B
-	 JM8YF2k/ZMfR2vGMkylBMvRfY2mtOWXpDf0IrTDP33mH3jfd4E9DNaGWC1sueQgrTHg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798094692;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=rO1xgImxAE8hwlLn6maCXkEMTFhmOAlIq3jNCs2vmzU=;
-	b=XeqPEpcOwH8nubCrmpnzUM7YcrWxtBf6jHjEmaN02tjuNVjvQwWTiWGq96yhFIClG1lS
-	 TeuaoQi3Hf0fD6wUMr9CE5KzKTdVdPKV4VDroq9PloGMIBbb8ajd2nzl6kMOVQL8yYv0I
-	 Mu0yC+2iRIgJYz9U+jIQiqMAisEIvmOHgWeuGO/rY6Capm8oxHtlkGrBfTvknQfn1QJjU
-	 1n4+XYRtUSeJrwlTzpeDHvJebtPfRTu+eKbRNUSMI8JNs2QZGa5z2sSSsjIOfXsxQAEOm
-	 7o49zHJuXE8aci3IZY/XsRJW3wtwQ1z3qwZBY+Tr5A8hdT1QDwiM0LDOfPhqzQ/BviQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NnNZfWyv;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=M2jMrAGI;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798095116;
+	b=hR+v2HiP/aQjtW56XVv9wTznZs8EyqicsLzV5PmmHhe0sAsVUiwqUj4IAuzpqo+MxtxY
+	 ZWRLbEooU5CRvKGykZo/rvWH18BtXYT1FVxyExzl/q5l4XeVVCg4auB8K6Z7hR34pp8HG
+	 ltojFEvl9mL5ZKBjxvIqY52xZEjwOZ4P9OsHa5GMjEV/2JNcEF9JfMIAedKr/YxyJI4xu
+	 x7uv+UrBMBhCEjU9NMHP6k/WoZfrj/y9NwY9nGxwwrD6CXdgKFv5LNv26k4/uWUaxpSC6
+	 GR/OeyYIKToU2u1gsplJAkmunOscJWAVigvrIy9QFJP+bRqT8c1pzMXZL+wzANab6WA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798095116;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=cilxEuOoKbuKmjrp0JOF7yjdCLuF4RCTjJjce/SRM9g=;
+	b=BcsYhsVovOhARkiLNtHNgNmFNvLO2KAHqKsy1XlOMBAIlgqhGc96Xi80Axv8HmuNyRDk
+	 xVxz/AjjTUmQ4/1INeiYVMeRnZ20ZZSxT+WIWycrhAD+57BrKC5RC1rHu6sstqyWZ2no+
+	 P3YQxlDsZwnnMkWD+QOasyCdQW8cbfF3Afs3O6vzkerfaPj/s++/xUG1QuBxKWzZNQ1Ib
+	 zNZjkk1aUP2mScxCIbuVBYarzlO9K5m68sUGtfrwhRdHmFmdNHv9kS4hFVri9qXhJOaLT
+	 q1xZlkBAG7In9f3Hgam9MXIyLDDKYi1CtqY9wjoGyg9Y3ZHqJs55fpbLyT2kXI/qNBw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="c/Q+ajDO";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90F54606A33A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 06:44:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90F54606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3413E606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 06:51:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3413E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NnNZfWyv;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=M2jMrAGI
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5SFwj518246
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 06:44:50 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=rO1xgImxAE8hwlLn6maCXk
-	EMTFhmOAlIq3jNCs2vmzU=; b=NnNZfWyv4bgNP8qXnh7AAo8NZEy/8+u+cLFbpX
-	h3jx7QtomZZuKbUVhHxhOhQPwOmHHabxHGgVfYtuIFwAPcYBVW+/1GjJgfxMq/Gr
-	qFNLuCiV9Ojsf4OjfAlEua55TgWUqXJrrk4Jd1UwO9H/CL9IvWbtKFrBFIGW6epZ
-	XcE6RLAvJDY6gZHDYglSgmoWSX0AhDkSjf7bxPiVI/49u09frkgT7WXtvZvAXLX/
-	ViJEG4E5IQ+J44cXWl4t3aycuzR/0gfCi0C5JPOEkio7jkvrSsqNMZ0bnN6jaFAB
-	aAt4pZzNHWaW7eGzrr87IDxnKLKGLGqmvkSXgIIGaVjgirAw==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrmamsndt-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 06:44:50 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38a9cf1534eso2470384eec.1
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 22:44:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c/Q+ajDO
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798094689; x=1798699489; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=rO1xgImxAE8hwlLn6maCXkEMTFhmOAlIq3jNCs2vmzU=;
-        b=M2jMrAGImfliuEU8P+xKszgyl2+M7qo3Q7g7lZgPHlexkEaV8Rq5hwOH90KOEwBGp6
-         kZkrRafAW7kPqkPDvWd0XvrqYVAI2EfJ8CREFkZZOpq+7LXDF6zgpJEsF2uUp4S2m3DO
-         ziHCOgiWliCG7pjOYFFaUu3f1W/pRMckCqfs4JVMeGFt8nnPsKnjWVDm9lQI57ZBjBhU
-         FFdKjd2EKonhBmvXzCtRHC9DihwJFEFQQsHVEfglpcOKu518hbWxdQPZ/0ucvPwgw2i8
-         EEuq4QT6yEKDssouCaLUA8Les+fX84FExTLM8wvkm5w2wgPnVEqjka4W7zGTXUWBfRMg
-         r1bA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798094689; x=1798699489;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=rO1xgImxAE8hwlLn6maCXkEMTFhmOAlIq3jNCs2vmzU=;
-        b=xBW+P3DMvoV311gvl/o1Se/HYkVqchnKwq3kRkhpuzdT5b88vb8a8rus+u8heLnOh/
-         MizwCHXYIJ5tbJQdEFP9cDNebYXrqm1Nbkhg0em4xM9d22fUv6nZ3aYJDtNybjgQWmG+
-         4dp3fM8HRw7GgO/InoPq6o00aKdFmQElluni7SxyfRpnfZMObIvOu3K8kydJHeisdrFN
-         g7PL/N/1lgxPLDZS95eedmP/RbEpPi1VOV7/Bpz2B82QdDx0A6EiWBmGwqBif8RxEe5X
-         W8jobZWAtS0aZBBKKkpBb6Jp17IhjtVJY9+qRISDtKZX9eqfGEdOb4KwSpenB6pY5DsX
-         JkeA==
-X-Forwarded-Encrypted: i=1; AL+hErFisZoJjvuYlCQ6XFFGLCpX7f7KE93kBzPNCOIppWG6F0lbTWPiI0XOrnBMc9/H3I10r4AIFPkLmeTwq0M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEnwYCnwGJF/sz3o6C118m5ul7AOJZuVY8/TFa/uIZWunGHXRjW
-	C40vvnE5U3Mfc7waTxxWX6cCULs5JX0uIkcee9td+9QO2z+qSnCs7FEVmilsdPayum4lc0HD4N4
-	k935OAcxujuZNn/lCqhfRpgUQa8tMFbiiw1fZhtnHKA6cFjq93Ef7ZjS2teF/jfyXcG2HRKwuRI
-	w=
-X-Gm-Gg: AZFdTZfuaIIJZwhXZNHxjebRjMGqEf1POiFNttoHPlQEbdBpZsg5Qr9HyutVOOUiTdF
-	q/mnZGFmGaAq9+P5m8wtinIG/CPT1vyeOrCZ6CDwjWfxLwpG3e92lXgquQ18zFCCquZHGhvnqS+
-	V+zMNiwKDP8pbOgzi19ZQOAG++YufN7Fqllj5aKi2rJ9jpk2qqI6h8UqVDn1XKIJBfbNNIHa4wG
-	oZytGN38uzjXf2T5P+XYey4679mt6vt8yXwDGExNT6NJara+WbnI1XJSv4trtLhqU6t+Uafd5km
-	whLAUufnkSpnJebeOTDQJWLWQ/IOfMSy/7V8aq2aFoyQtjf4QT8Eq3xaxYo6ux+MVAGWsoygmKj
-	qpj+fQKkIBnVP5L+sd01U0tFVZz0coNHeTGDUlFDXagSOZzevo/0nYAtmbeNY7wOt9z/27yaq2U
-	xVBqdl+hzxdF1h1Bs=
-X-Received: by 2002:a05:7022:b149:20b0:1c2:a14d:7ea6 with SMTP id a92af1059eb24-1c8b5f01f37mr8853685c88.6.1798094689448;
-        Wed, 23 Dec 2026 22:44:49 -0800 (PST)
-X-Received: by 2002:a05:7022:b149:20b0:1c2:a14d:7ea6 with SMTP id a92af1059eb24-1c8b5f01f37mr8853664c88.6.1798094688868;
-        Wed, 23 Dec 2026 22:44:48 -0800 (PST)
-Received: from hu-junlzhan-sha.qualcomm.com ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm52205088c88.8.2026.12.23.22.44.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 22:44:48 -0800 (PST)
-From: Junlin Zhang <junlin.zhang@oss.qualcomm.com>
-Date: Thu, 24 Dec 2026 14:44:43 +0800
-Subject: [PATCH] pwrseq: pcie-m2: add QCA6595 support
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798095117; x=1829631117;
+  h=date:from:to:cc:subject:message-id:references:
+   in-reply-to:mime-version;
+  bh=cilxEuOoKbuKmjrp0JOF7yjdCLuF4RCTjJjce/SRM9g=;
+  b=c/Q+ajDOa3iiTa2Cp7C6udKCIDRTpitQy+IMa3FktfNjqEv9onO80EOt
+   ocSMh7PHF34a09t6Ea2NAFKDZr/XoIpY8hqOqWE3oTKhD9lUUj5Hi05+Q
+   G4AhzJbftgdxuf0ghCcJ2R4QIWSDq/lpZ9ZJ5Q6nkCDUzkg51p36ZES8I
+   QmLOF0pih/FHUCGl9jvG0StKXj88RAJuQhTGoYpURLEtt09o0sQf+/SOZ
+   gtYByW+uMXNrzxrQmnrAELp9hGQcFMw8RpdJLgR2K/sfzVZTiSUptc/ND
+   aEh7Rrmj/PyHPR1PGvI/sT80wp7ba5dxHpdfOIMXd8fEbaQ+Fu/+NUo66
+   w==;
+X-CSE-ConnectionGUID: FWhwV5OcRK+0l+JqBk0Mmw==
+X-CSE-MsgGUID: ebkCsHV4QL6TJ62fknHTig==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7180662"
+X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
+   d="scan'208";a="7180662"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 22:51:56 -0800
+X-CSE-ConnectionGUID: CW+9PoiDSwuLGmtlURlCeA==
+X-CSE-MsgGUID: FZK7wsFUTeqY6D/gbz5NVg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
+   d="scan'208";a="19419178"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+  by fmviesa008.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 22:51:55 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 23 Dec 2026 22:51:55 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Wed, 23 Dec 2026 22:51:55 -0800
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.24)
+ by edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 23 Dec 2026 22:51:54 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=FEvyMB341rSrKiZa0XFiRjVVwn6mm6PgEqsjFpzrh5LYkVHrjI1vYaPk1ue3ouZ2+cTb9uTnl7b3BHKYU75zatsvrLC/f5MOg2mBqwFMNU9evYC7qAyAjq4WQD2Anc5SDd9cidg3fvOL7QDRc9y1q6CzadCcd2lAD14MS9YTPy0fgUb+NZfc36TTrPTgyLTu4avqUgVcDF0KhWtZgjyg5YRHboEIQEAG82xuFqCT6YV2LFE2ugc3XZMunsoh1+RB/8rwrSCVJ+r7WBwZpWGY43O+elSr5Djwr8aUuwdfgD9QMzvJ5NqpfLR8npVIEurhDbEOtPe7yXAN0d/Dc/Cy4g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=cilxEuOoKbuKmjrp0JOF7yjdCLuF4RCTjJjce/SRM9g=;
+ b=f9YJB8X7lXd4xE3GoZEJPXVjJiM47eXHkdxALA3n+PH3TGn425ZMJtEe8iNY+F4N+FPcCblnC9HNMGVRb0n9dqBNnpNtpqaG6DlzsfNU11RcnLfj9qfL1p5BioNyyGUv/fwvXLU+rLGvFHA854jgMlkRCs3o9RFb/AuWQ4U6sqEZM/Q6BVDKCJaOeS14kyTwens0wrkb9aIjTTRu9kgFhi7QMY5fmKHrxoW2LKoR6b2+wxOCnZNGlEsRfjsMCqgkzh7VGVVTWtofOFvjhd7yAQes7zWUiW9DxICz/WdTAnXuv/A230bAXuM6zWYa5Ht2SExjQC0ETIl5MTXeqlLKBQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
+ by PH0PR11MB7710.namprd11.prod.outlook.com (2603:10b6:510:298::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Thu, 24 Dec
+ 2026 06:51:46 +0000
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
+ 06:51:46 +0000
+Date: Wed, 23 Dec 2026 22:51:43 -0800
+From: Matthew Brost <matthew.brost@intel.com>
+To: <learn.rahul.rai@gmail.com>
+CC: Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>, David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>, Maciej Patelczyk
+	<maciej.patelczyk@intel.com>, <intel-xe@lists.freedesktop.org>,
+	<dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>,
+	<matthew.auld@intel.com>
+Subject: Re: [PATCH] drm/xe/pagefault: Wake a worker which is asleep for a
+ new page fault
+Message-ID: <ayzA/y6orgYB7DRS@gsse-cloud1.jf.intel.com>
+References: <20261223-pagefault-wake-v1-1-c4412fc147e5@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261223-pagefault-wake-v1-1-c4412fc147e5@gmail.com>
+X-ClientProxiedBy: BY1P220CA0013.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:a03:59d::17) To CO1PR11MB4787.namprd11.prod.outlook.com
+ (2603:10b6:303:95::23)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,90 +136,282 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-qca6595-pwrseq-v1-1-b22d16c4fe78@oss.qualcomm.com>
-X-B4-Tracking: v=1; b=H4sIAFq/LGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIyMT3cLkRDNTS1PdgvKi4tRC3SRLA5MkCwtjI3OTFCWgpoKi1LTMCrC
- B0bEQfnFpUlZqcgnIFKXaWgDBuh4KcgAAAA==
-X-Change-ID: 20261224-qca6595-pwrseq-b904b883274d
-To: Manivannan Sadhasivam <mani@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>
-Cc: linux-pci@vger.kernel.org, linux-pm@vger.kernel.org,
-        linux-kernel@vger.kernel.org,
-        Junlin Zhang <junlin.zhang@oss.qualcomm.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798094686; l=1651;
- i=junlin.zhang@oss.qualcomm.com; h=from:subject:message-id;
- bh=R70nWKMEhHy9GjynYXpOgSxURhDTDPLlQYSY5+woTvk=;
- b=+chiCI5U7XaiFGMUYfGC2dWQLCxQBM9u5a0/Hksj8W/LvD4Cz5TVYPad8/BzC8dPQvXzkRQGY
- 1MZYkEqr1qXDsICY5ovJPsiedGOhhyV3b8CjtPanw4S6R17DKaYOL8H
-X-Developer-Key: i=junlin.zhang@oss.qualcomm.com; a=ed25519;
- pk=ZA4/lUSk8PQ4+0CiVBCGwtV36u4sz9Xbuz/4rpeoVw8=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAyNiBTYWx0ZWRfX8/75VUzS33EF
- uPJP5trgn/TGAxioTBmtzYyFQ7T23DOkSr/T9lke9uPDZDbUmjTM9Wu43fs/TrPvfW0E/yz33e3
- tY6L1SL2RTePWN/2rS4B16GOHeH4F1A=
-X-Authority-Analysis: v=2.4 cv=ULBIjyfy c=1 sm=1 tr=0 ts=6b2cbf62 cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=ohc_vuBGHJ6k7NFuzkMA:9 a=QEXdDO2ut3YA:10
- a=scEy_gLbYbu1JhEsrz4S:22
-X-Proofpoint-GUID: tcoTwsthQKW7lomxEHJ8huokauqkuoEb
-X-Proofpoint-ORIG-GUID: tcoTwsthQKW7lomxEHJ8huokauqkuoEb
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAyNiBTYWx0ZWRfX4HUDPUDZT80e
- 1S4k0AIqftthcyK2a2fHmfVjug1QzbpqvWJCTVfWWWnF0qYW4wqvzqrSXJWBXa8chaCHUY7pAdO
- G6CP5izfpVu0+LzUGttsDNkz0C/uunSIIYh00lm3KAbFvlH5/DkAMR1WMK4rcJY4TQ5pyeKLD1x
- DjJmEF/f8iZyLKwc+ZlCcR7FalYLasgV3Zl2W/HDG0By+s6SAjRUMWLBUB3DHgzU7np+QxBgF+m
- /POMjfe3nSJ589WkcbUV9lCO8ZAkqyQfzKmEjyjP+KQu6s4ofI0+QBrv4OL6Nn3AqKxUzEXT6aK
- D1cFCwoA7j8mrYB1XVQwrOV1nzbpU3vzLxp/gQ4HiYEU85FNpwpk8Fhvzu5j5WxNd5qr9Mi2eXR
- pIdIItnOTfWHrawgF1pYE3QskPCudei4FPOKLrCERo3No14s4K4h/YeYuYCn+8gOgcRiZ0yrVSn
- yLAVb1pJeQnm1vtdTEQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-24_02,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 phishscore=0 clxscore=1015 adultscore=0 lowpriorityscore=0
- bulkscore=0 priorityscore=1501 suspectscore=0 malwarescore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240026
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|PH0PR11MB7710:EE_
+X-MS-Office365-Filtering-Correlation-Id: 16e558cf-f446-4215-17fa-08df618a6026
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|261223233116899003|366016|23010399003|1800799024|376014|18002099003|22082099003|261022105027099003|261026140227099003|10067099003|261009223027099003|260925022911599003|260925021311599003|260925021911599003|261021123027099003|261102123227099003|261028144727099003|261021121427099003|261026121527099003|261022075727099003|6133799003|11063799006|56012099006|5023799004;
+X-Microsoft-Antispam-Message-Info: LBEoX234iGWWnrKd/X69RPXG8iV8qewNZfR8FzAKIvgmF/Oo3BMbCdO6s3WzBKsRnFzCOeZg6sQPOgzWbxatycio6XWuVv0kuKBgB8D3hWK6ZlXL82gXG5hBQeiJSYXgUKyjvg4cgixrAZqzLl5px3PFH+d8yAceaz49ES1O0VOm/F/R4ljjIxSbJjLkQc1HHoVQSdCQWkbFC90QOoCIwocpcqnFXCAQ66sHMF2FyCekHhQPiqfvHK03kG3hC58gHycDXHjEE2TuBEBCUJ8kvkL6sEuelcg0LfQcWYin/aJPciGR4DUId8cRgVNv6kNM2DtI18vAAiayDrCKZn4N8XSnzkZFuLWRKJjk7mtxJr4aZ598haNIbZ4GHlNiDNv4dzqzYYGfk/vhSsLNzdMcg2wbLIFdr1T6nTMyQHC8tdHFdGZ8KJhooY/GJ3HMmdEq1vBvGbZWuMGHsGqeAHf8qu2dwbXrC2l7fdzb7jYqaYuYSxEDQoCFlvxW4bF2rekFEXLuUXV+S4dv7n9I1V2d8zYeuMeqLmmQu3Ymr3QIyJD9HwCewVb2/yDJnvw6apOYfplRrhMKHKWQDoJ1Rvyiix96WjIExPmyaHIJhMHBRlPm6sHMukSCrKpuRylSpnP9kGzC1CZVBDQFnduPPGJa2kdDBDWUX05X8melb+rCaXI=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4787.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(366016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(261022105027099003)(261026140227099003)(10067099003)(261009223027099003)(260925022911599003)(260925021311599003)(260925021911599003)(261021123027099003)(261102123227099003)(261028144727099003)(261021121427099003)(261026121527099003)(261022075727099003)(6133799003)(11063799006)(56012099006)(5023799004);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?+7M0nswuNXrowS0oJW7jMGR6JcS+ORjlxloFaqotiLY0QNif4+N4XrI2jjFR?=
+ =?us-ascii?Q?jfT8dhIXbbka0apzes6eU7lFl0EVM/zxMdsUfbrbKHFrUmnGPmnqDOu+vs9m?=
+ =?us-ascii?Q?r/UilBr0NtxnMX83Ovz2nL2j3b8JOTEYAHjEF1UD32pGa7aUButFS1S8IbGU?=
+ =?us-ascii?Q?6h2AZ0F3S+4QKIvy0nEFaali2C+MizaOCRGYibprx+aWLcdcSBqYUAxhTpyK?=
+ =?us-ascii?Q?LKtLNN0s1uqLnZaWiB8XERI7bQXFeHdu4/vqQvOeLL55kfMyvcneXuv3M3RR?=
+ =?us-ascii?Q?Z92h+XIs7rL08mwvkXGgSHKfkA35BgJ6haGwEB7o9QMJk05pZBmpAmsW4bdm?=
+ =?us-ascii?Q?BxRZytjerRlNqKDEhgm2b+2tUwRh8MnjVVZeigRR667pEYfd4mGFsRUO3Wxq?=
+ =?us-ascii?Q?e0zLAMQZWOcvl+71jLCGSq1VRHZlgAVC4YJSW5xni8S6C+ny/E8Wi6VrKXBh?=
+ =?us-ascii?Q?43p5X4eEgaw/yQPZDBDYHmBlM+z9YZzEo8XMWPbBvFkceYWRP8VlKeovSHuw?=
+ =?us-ascii?Q?7FvrjXTq0pm8vmNsdqmdWKbtBfq3uQ9EDmerAXb75OujOsMWkIaWuZ2cTUBJ?=
+ =?us-ascii?Q?a1Nh057DQDxFYJk6akEJI9cMZcqjFwcU3nHc3UyWWnPPfc+gYD8ZPrcadvs7?=
+ =?us-ascii?Q?Sl0wFBgnasn1dKWTtaGBIkN0Rue5RlMUUj+hEk+JhSDVzyGTA+cmCcHlP/VR?=
+ =?us-ascii?Q?PrWwbXINIC5PpXyW/oIs+LuWCr7xd8twu2VkO1erYdPFivgXa2qTvh05hDK5?=
+ =?us-ascii?Q?417w9cbtIA5TWFZB9y0b/YgtfJDzFG+EtNtRa6CaivOqtH2jIh2ib16mK8Hg?=
+ =?us-ascii?Q?D3J9giZxZCKJ+XoKeH/GSeZQqOwGhcYfRm8wQ1cxjFBf5gGQm8hTV2XlWNAC?=
+ =?us-ascii?Q?sAnVNmmaDvTmzn1AR/razmCIyzzy3OapSlNSHdJ4Zc9A8E7YM66CepsOaMd8?=
+ =?us-ascii?Q?syRKFmLrhOLHZDfqfdzQmFHcvc11Tni2QJumdt0lijUQbfn/afn6J/Rou5hK?=
+ =?us-ascii?Q?/4UNtS7DZ0z27CjTZgazimZZ2522503/Qs9YipdC7gURoqT7awTbuUSMcZ5y?=
+ =?us-ascii?Q?hKOdN7sfWI38zHddi+XH+JVPHfcW6Rqwy32tse1c9d2TrHIwm24CjNPwpFWD?=
+ =?us-ascii?Q?pinaWaVYi8qkzhlh3kknrsyhbPrBB8MwwawhpGh+NvO+gskktUzP85NDhusQ?=
+ =?us-ascii?Q?d98HY3/8r4k+MY+BIfrYUGYIQpp5gcVaOQuo/Jv0QjvaZreimR9C6Q81gGET?=
+ =?us-ascii?Q?IvAgGT/+pJj0SQE9fg0Ufx7HB6zrngs9C9A+QJmrgNEPQgloTRg0eLh5+X0G?=
+ =?us-ascii?Q?BNqBL2hHR5OUa9oYClrP+h3ft6TDTLI0jG0TXJkBIBRlJTm88BqaANJmbOIn?=
+ =?us-ascii?Q?3kPuny/fOJWqX7hb92AobVAaIG65pz+v1aTIOGx87mmrP3V5+KCcHdvP0bmI?=
+ =?us-ascii?Q?xBRVDW878i+qlZJHB9tDmmaBNFqNQr+9+ijz9FXqaqDfk2tuKssVIpWsTRwy?=
+ =?us-ascii?Q?fbZGkIutJIBp1pLS16GoGqi142+AHVen0AzcKcBAKGj7ohHgzLPIY0z4ThmG?=
+ =?us-ascii?Q?DNdtFRFHXRnpudnm0gRERObgFtK1MI26mz5eo/2wNWA9wAk8KamDLFhwL083?=
+ =?us-ascii?Q?Q71DTVTL0ZKLimP9QoWdTl3oIphuYKve6STIHkg08+MTGl1BR7kVLOSRSSi4?=
+ =?us-ascii?Q?9wyu1OZaW5NGKPog+7DH8fMc+5P0Vav28Gx0SsPw86uJIVC1DCl+ddLln7vi?=
+ =?us-ascii?Q?pYjU5XU/fQ=3D=3D?=
+X-Exchange-RoutingPolicyChecked: Qv9zZ/338+Valb7xfIRYQyCpmZ4QxLBFSSklF3meCDRxOHmJ6bihoZTL1mqHfPo5nGuFZOI7w3HY8XHEFpHnj/NwIlICVwJR1pypi6vgmHQaZvmYTsSbGCjCxuOba03cRdvGBs+5dbuQjRnA4jeIbjyjv2S4Hp8lwUfVqTGUe/Ad59NX+rEGkWfU6xSzJeoSrXfEbcBXo39/0Y386vxFM14qN7RE9P2EV+HNPfnlmtAc+oe4NXXSW0EERjdvMo8a17FiQYEsEBTYUMhbl5CFfeKNENyX0zxSejmkJiM5rutt2isLfMqqJOe2u6jlp2iGZjxb4UrJYhcRlxtoNs+Gbg==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 16e558cf-f446-4215-17fa-08df618a6026
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 06:51:46.1080
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 2pJfCONQWUK2dCe8dnSx1WcNgTwuDoGNCMF8Uuyoo2kbojbLN/akYWLKxCfEXINnF+Tzd34OXO17cL/tE/tsLg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR11MB7710
+X-OriginatorOrg: intel.com
 
-Add the PCI device ID (0x17CB:0x1102) for the Qualcomm QCA6595 (Genoa)
-combo chip to the pwrseq_m2_pci_ids table. When PCIe enumerates this
-device, the driver will dynamically create a serdev node with
-compatible="qcom,qca6595-bt", allowing the hci_qca driver to probe
-the Bluetooth function over UART.
+On Wed, Dec 23, 2026 at 04:22:56PM +0530, Rahul Kumar Rai via B4 Relay wrote:
+> From: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+> 
+> All page fault workers pull from a single queue, so that a fault does
+> not have to wait for an unrelated one. The wakeup, however, is addressed
+> to a single worker: xe_pagefault_handler() queues the work item of worker
+> current_pf_work++ % num_pf_work, whatever that worker is doing.
+> 
+> A work item never runs on two threads at once. If the chosen worker is
+> servicing a fault, queue_work() only marks its work item as pending, and
+> it runs again once that fault is done. If the other workers have found
+> the queue empty and returned, nobody else looks at the queue, and the new
+> fault waits for the unrelated one although there is a worker which could
+> service it:
+> 
+>   IRQ                    worker 0           worker 1
+>   fault A, wake 0
+>                          service A
+>   fault B, wake 1
+>                          .                  service B
+>                          .                  queue empty, return
+>   fault C, wake 0
+>                          .                  (asleep)
+>                          A done
+>                          service C
+> 
+> With the default of two workers this happens to every other fault which
+> arrives while one worker is busy and the other one is asleep. Servicing a
+> fault can take long, when a large BO is migrated or a userptr is repinned
+> for example, and the queue is shared by all VMs of the device, so C may
+> well belong to another process than A.
+> 
+> Faults which were chained but do not match the range which has been
+> serviced are affected as well. They are put back into the queue without
+> waking anybody, so the worker which puts them back services all of them,
+> one after the other.
+> 
+> Keep track of which workers are going to look at the queue again. Wake
+> one which is not for a new fault, and let a worker which takes a fault
+> and leaves others behind wake another one. If every worker is awake, no
+> wakeup is needed, since each of them looks at the queue before it
+> returns.
+> 
+> The state can be seen in debugfs: for as long as A takes, pagefault_info
+> shows a queued fault and a worker whose cache is invalid. In the second
+> case parallel_pagefault_count does not go up, no matter how many workers
+> there are.
+> 
+> The problem was found by checking a TLA+ model of the wakeup logic with
+> the TLC model checker. It was reproduced without a GPU by running
+> xe_pagefault.c on the workqueues of a User Mode Linux kernel, with the
+> functions which service a fault replaced by a sleep. With fault A held
+> for three seconds, C is not serviced during that time while worker 1 is
+> asleep. With this change C is serviced right away. It has not been tested
+> on hardware.
+> 
+> The model, the test, this change and this message were written with the
+> help of an AI coding assistant (Claude Code, Anthropic).
+> 
+> Fixes: 6c1004142270 ("drm/xe: Use a single page-fault queue with multiple workers")
+> Signed-off-by: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+> ---
+>  drivers/gpu/drm/xe/xe_device_types.h    |  2 --
+>  drivers/gpu/drm/xe/xe_pagefault.c       | 53 +++++++++++++++++++++------------
+>  drivers/gpu/drm/xe/xe_pagefault_types.h |  7 +++++
+>  3 files changed, 41 insertions(+), 21 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe_device_types.h
+> index 8c82dfc893a3..79a03f968a1f 100644
+> --- a/drivers/gpu/drm/xe/xe_device_types.h
+> +++ b/drivers/gpu/drm/xe/xe_device_types.h
+> @@ -336,8 +336,6 @@ struct xe_device {
+>  		struct xarray asid_to_vm;
+>  		/** @usm.next_asid: next ASID, used to cyclical alloc asids */
+>  		u32 next_asid;
+> -		/** @usm.current_pf_work: current page fault work item */
+> -		u32 current_pf_work;
+>  		/** @usm.lock: protects UM state */
+>  		struct rw_semaphore lock;
+>  		/** @usm.pagefault_wq: page fault work queue, unbound, high priority */
+> diff --git a/drivers/gpu/drm/xe/xe_pagefault.c b/drivers/gpu/drm/xe/xe_pagefault.c
+> index 162903db99cd..cb82fbc1633d 100644
+> --- a/drivers/gpu/drm/xe/xe_pagefault.c
+> +++ b/drivers/gpu/drm/xe/xe_pagefault.c
+> @@ -505,6 +505,29 @@ static bool xe_pagefault_queue_empty(struct xe_pagefault_queue *pf_queue)
+>  	return pf_queue->head == pf_queue->tail;
+>  }
+>  
+> +/*
+> + * Workers share the queue, but a wakeup is addressed to a single worker, and
+> + * queueing the work of a worker which is servicing a fault does not run it
+> + * until that fault is done. So wake a worker which is asleep. If there is none,
+> + * every worker is going to look at the queue again and no wakeup is needed.
+> + */
+> +static void xe_pagefault_wake_worker(struct xe_device *xe)
 
-The entry is placed before the 0x1103 entries to maintain numerical
-device ID order.
+I've actually thought about something similar, even coded something
+locally.
 
-Signed-off-by: Junlin Zhang <junlin.zhang@oss.qualcomm.com>
----
-Add PCI device ID (0x17CB:0x1102) for the Qualcomm QCA6595 (Genoa)
-Bluetooth controller to the pwrseq-pcie-m2 driver.
----
- drivers/power/sequencing/pwrseq-pcie-m2.c | 2 ++
- 1 file changed, 2 insertions(+)
+I don't think you need pf_work->awake though...
 
-diff --git a/drivers/power/sequencing/pwrseq-pcie-m2.c b/drivers/power/sequencing/pwrseq-pcie-m2.c
-index 56c5d51293c1..48f437c86795 100644
---- a/drivers/power/sequencing/pwrseq-pcie-m2.c
-+++ b/drivers/power/sequencing/pwrseq-pcie-m2.c
-@@ -215,6 +215,8 @@ static const struct pci_device_id pwrseq_m2_pci_ids[] = {
- 	  .driver_data = (kernel_ulong_t)"nxp,88w8987-bt" },
- 	{ PCI_DEVICE(PCI_VENDOR_ID_PHILIPS, 0x3003),
- 	  .driver_data = (kernel_ulong_t)"nxp,88w8987-bt" },
-+	{ PCI_DEVICE(PCI_VENDOR_ID_QCOM, 0x1102),
-+	  .driver_data = (kernel_ulong_t)"qcom,qca6595-bt" },
- 	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x1103, PCI_VENDOR_ID_QCOM, 0x0108),
- 	  .driver_data = (kernel_ulong_t)"qcom,qca2066-bt" },
- 	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x1103, PCI_VENDOR_ID_FOXCONN, 0xe105),
+Keep xe->usm.current_pf_work to pick next index, and move onto the next
+index if 'pf_work->cache.start' != XE_PAGEFAULT_CACHE_START_INVALID. The
+latter comparison is the signal if a worker in active.
 
----
-base-commit: fd2d5e9417a86d015a4c7b9759d2d3d6182fcd7b
-change-id: 20261224-qca6595-pwrseq-b904b883274d
+Matt
 
-Best regards,
---  
-Junlin Zhang <junlin.zhang@oss.qualcomm.com>
-
+> +{
+> +	struct xe_pagefault_work *pf_work = xe->usm.pf_workers;
+> +	int i;
+> +
+> +	lockdep_assert_held(&xe->usm.pf_queue.lock);
+> +
+> +	for (i = 0; i < xe->info.num_pf_work; ++i, ++pf_work) {
+> +		if (pf_work->awake)
+> +			continue;
+> +
+> +		pf_work->awake = true;
+> +		queue_work(xe->usm.pagefault_wq, &pf_work->work);
+> +		break;
+> +	}
+> +}
+> +
+>  static bool xe_pagefault_queue_pop(struct xe_pagefault_queue *pf_queue,
+>  				   struct xe_pagefault **pf, int id)
+>  {
+> @@ -517,9 +540,13 @@ static bool xe_pagefault_queue_pop(struct xe_pagefault_queue *pf_queue,
+>  
+>  	guard(spinlock_irq)(&pf_queue->lock);
+>  
+> +	pf_work = xe->usm.pf_workers + id;
+> +
+>  	for (*pf = NULL; !*pf;) {
+> -		if (xe_pagefault_queue_empty(pf_queue))
+> +		if (xe_pagefault_queue_empty(pf_queue)) {
+> +			pf_work->awake = false;
+>  			return false;
+> +		}
+>  
+>  		lpf = xe_pagefault_queue_tail_fault(pf_queue);
+>  		xe_pagefault_queue_advance(pf_queue);
+> @@ -540,7 +567,6 @@ static bool xe_pagefault_queue_pop(struct xe_pagefault_queue *pf_queue,
+>  	 * false, the mismatched fault is requeued after the initial fault is
+>  	 * acknowledged.
+>  	 */
+> -	pf_work = xe->usm.pf_workers + id;
+>  	if (FIELD_GET(XE_PAGEFAULT_REQUEUE_MASK,
+>  		      lpf->consumer.fault_type_level))
+>  		align = SZ_4K;
+> @@ -578,8 +604,11 @@ static bool xe_pagefault_queue_pop(struct xe_pagefault_queue *pf_queue,
+>  			continue;
+>  		}
+>  
+> -		if (!xe_pagefault_try_chain(pf_queue, lpf))
+> +		if (!xe_pagefault_try_chain(pf_queue, lpf)) {
+> +			/* More to do than this worker can service at once */
+> +			xe_pagefault_wake_worker(xe);
+>  			break;
+> +		}
+>  
+>  		xe_pagefault_queue_advance(pf_queue);
+>  	}
+> @@ -926,23 +955,12 @@ void xe_pagefault_reset(struct xe_device *xe, struct xe_gt *gt)
+>  	xe_pagefault_queue_reset(xe, gt, &xe->usm.pf_queue);
+>  }
+>  
+> -/*
+> - * This function can race with multiple page fault producers, but worst case we
+> - * stick a page fault on the same queue for consumption.
+> - */
+> -static int xe_pagefault_work_index(struct xe_device *xe)
+> -{
+> -	lockdep_assert_held(&xe->usm.pf_queue.lock);
+> -
+> -	return xe->usm.current_pf_work++ % xe->info.num_pf_work;
+> -}
+> -
+>  /**
+>   * xe_pagefault_handler() - Page fault handler
+>   * @xe: xe device instance
+>   * @pf: Page fault
+>   *
+> - * Sink the page fault to a queue (i.e., a memory buffer) and queue a worker to
+> + * Sink the page fault to a queue (i.e., a memory buffer) and wake a worker to
+>   * service it. Safe to be called from IRQ or process context. Reclaim safe.
+>   *
+>   * Return: 0 on success, errno on failure
+> @@ -969,10 +987,7 @@ int xe_pagefault_handler(struct xe_device *xe, struct xe_pagefault *pf)
+>  			xe_pagefault_queue_advance(pf_queue);
+>  		}
+>  	} else {
+> -		int work_index = xe_pagefault_work_index(xe);
+> -
+> -		queue_work(xe->usm.pagefault_wq,
+> -			   &xe->usm.pf_workers[work_index].work);
+> +		xe_pagefault_wake_worker(xe);
+>  	}
+>  
+>  	return 0;
+> diff --git a/drivers/gpu/drm/xe/xe_pagefault_types.h b/drivers/gpu/drm/xe/xe_pagefault_types.h
+> index cebc9d8f6c13..c34df7f09c7e 100644
+> --- a/drivers/gpu/drm/xe/xe_pagefault_types.h
+> +++ b/drivers/gpu/drm/xe/xe_pagefault_types.h
+> @@ -289,6 +289,13 @@ struct xe_pagefault_work {
+>  	struct xe_device *xe;
+>  	/** @id: Identifier for this work item */
+>  	int id;
+> +	/**
+> +	 * @awake: Worker has been woken and has not found the queue empty since,
+> +	 * so it is going to look at the queue again.
+> +	 *
+> +	 * Protected by the page fault queue lock.
+> +	 */
+> +	bool awake;
+>  	/**
+>  	 * @cache: Page fault cache for the currently processed fault
+>  	 *
+> 
+> ---
+> base-commit: 98209c0af1b6728dbf0f9092b0c970016ad9faaf
+> change-id: 20261223-pagefault-wake-ca5215505e2b
+> 
+> Best regards,
+> --  
+> Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+> 
+> 
