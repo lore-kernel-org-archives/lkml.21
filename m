@@ -1,99 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798078700;
-	b=qDx4DbANDAQBKukdADo+dQ7R4yS4hhByQHmcGjNdYoxCnt99ihErEyLr2uV89KyUD8l+
-	 tqucvPBxRHswe6/wOwehHWiO/FBur7kI0G6IEWmzCJC0zGeZWuRwTB+49DGxoTeiLu6Op
-	 HNH1zwUIobBU3tiC2fZQ9tMuV8TESsiubQfbKB/p9KlSgeClSUEb9ck0aKyVgwqwVApsW
-	 +kF1aU9Igt6NqAgLFt2wYPlFsF8tIUy6lHHwyvQcZ5E8Rv90mPwDhZSsqwx9F79FZOhIL
-	 XCeVBzG+4pszSbxVp82f40KfCpsdMAlaH+JOsw7IWRfxMyty2Zo6mMJsMrtO9Rp2hUA==
+	t=1798078804;
+	b=BCkxKwd9uZEIjReBg0w/RjaLsOlvn4D528kiKyqx53r9xRsAOT3RjVyF1Jn3eyQ1q8KR
+	 AtKwf9UsZd3euQhOhi9sIRrc0ENm94uqu3OXY2KPZvzYDB6J4eQjvFtEshpo88QwE69/s
+	 UxNhadlnDiliGcBFZqyiy0+c1g4p5kSeR8w82bVfqSXs7+rHdNG9D/LqiAwW9VIxTUa4S
+	 zRAl0VWZp5MaTNdts1B1yiOL+yOgN6XHAMvnmGOWFVdtpje080unRRjkgJgmAlUIWN9Vf
+	 WUhkxl8bMM0Ycqs8UCzUzGT1wFpnJ9I3Tg/Ts+wPY8PIRTKazg12QDCISunpK9fhSAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798078700;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3iF71GEE974oDuz3VTdzz1RyWjzET6jxeFk8zB6z8u8=;
-	b=TcrzRZhGFMeH8Jv4UYrigOgfFaXdJJ5FzlIwaKW92Wvmgg2Z4CNiqiCGoZACR7Lj5esS
-	 auRxsThbw6WRvANWJAI9VD1QKgs3oVAu7fwBU5k6JombcNqqJoHAU5bh3pAO+bhbkR1rM
-	 oCOd2eSX6+EN1m8IELVz7vPHPaRf85ioOZr1jHtGVd2z4uaDBFVXFC7CvWXh/WKScPRLw
-	 BEYwgmGdzEzGvWolb/SLF0KQmKruONEI2XoogkAIRmWQNtkLblLkheIPxg/TGQCFiCJpv
-	 5HY6wa4fNAhRUFIrc1RDheDQ5N1g3R82EGTH31akZ3DzgkNy2/OlXi36+OQ9jDfVV7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798078804;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=HnAm9gHWnAuBxTOY5mIRpxdZvNoscOBYTth5ThMvUec=;
+	b=ERkLNMku0HDjv4Cg47pk5tafZcJrQ5Pq5NyYp9N8T3vlV6I0LIfsLIlTmwbDp3pYnWq+
+	 lFoYQRiXzz4L1Z9Tp4J/Rp6/l90uXcGg7PrMXx3EtQyw16NqXp+q3wGcex+VZ+SlsqJIn
+	 JGnP6MFiIP/sty2SzLwcCSk6b9vq2JByYiATD329QK5Vwm0dTSD7NTBjio1TauSJUlzn7
+	 CnYNWeXFCRrMLDi2rZVYeVM0VAtJ7xRbNwvb/VQAFEmcj13+PejDw5q3ajYGGSiCzZwI6
+	 FNKarhS/I2puC5/FvbIZckq1h7gxeST6kKaWnHj+Tla6emRnW0XBtrC1flBowcY+AkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=raiau+ib;
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eFF66oGV;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70723606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 02:18:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70723606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3DB5606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 02:20:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3DB5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=raiau+ib
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce1b324c772so1439436a12.2
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 18:18:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798078700; x=1798683500; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3iF71GEE974oDuz3VTdzz1RyWjzET6jxeFk8zB6z8u8=;
-        b=raiau+ibiEc0O6Tu2TPBUPpW08CRCao8BeZaWqrZ7gJEz0b+p08KIlj4FMxK/QDDq2
-         zPPYrC+Se999LjLRU4vaq4VvWxNIp5OYXU36KbvKjx/PebnxTT6wvOgSw5ada0M3DLp+
-         7ogkqbsbE/+sxQyyLbFcEaCv05P8eh6yxyyW+mtCPcLsiv1xQ4QyaaHbKdi1sMoCoIpm
-         fnvxD/O06RX7yv7WfeHUY1A/Has/oo6CTjB69WTRgl9vCgfqUMCt65f80yxSEnPAoPHz
-         rIGhYs9r/wGzYnXfmZq9UZLluupspcA+9pz/BwkyoCjf6YLOWQGMeWovBNADmiy9M/vT
-         /5sw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798078700; x=1798683500;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3iF71GEE974oDuz3VTdzz1RyWjzET6jxeFk8zB6z8u8=;
-        b=sy//V2b684oWl20xEfAzo3ZSSVLxWexitLTUnL6a5UCC1Pldg2NkBcGmgBQuP6XWAb
-         S4uI6YsLZJ07ghKAeeGaA+QFKrIOvGULKEi/deL3rL88D+YvMGvX7NE60lG47LaLISkB
-         IVA3he8hXDz+vRNN9HiJqvfbyx3q926XL/PnBQRGU6VRF440Zdsh405+MhHQV29YF8C1
-         JJECkrxW8ghHnK7/cjKA6345k2r92FlNQfuzEADrugsNbaogc2JblU2QbITjxb9W6kqz
-         y0xYNPo7T8pB8gHpoVQIJpaOwyljUXoJ6cEu6quRYadbUqdQfR/b1yvgFj2vVMEe/dD/
-         pmnQ==
-X-Forwarded-Encrypted: i=1; AL+hErHDyNeTmVy+DyqzNP9zheQYILE6X+pcY95UX229aCwyuCUxAdHRtYWjdlVmI9UgbEYL8cGcV/0Qf69gmvQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGWjSlBZM0fy+V0RALGrGBKTxuSbYhNMBuoqsMgNem4OL8dHNgn
-	oCaoHJ/doehJtqPyEDqDAX43O1NCPBcH/YOA6HVWm/GuGFlQN3AKtEjX
-X-Gm-Gg: AZFdTZeyx9L/XNPnlPmWfo4/6zBABlvOkofJhIoif6sT17UVsrRbhsbvf/xwuXmgY9S
-	TeNGmeBph8tYzwob87VrZ4E2rzmFwc5eGO/8Ar1xQWVLTrQJDYsCzUkai1LMrXovraZmmyIdHmT
-	TbcURqw2+fp0OgXbNeWmtvIevqv93CMnO7ymWfNqArxorHwl1MxH7Lpp6jGwc+ZEN4AX4Lp1jkK
-	QTdAynpOp+3ROXm1KgjHBZaMLq/g4ats4qbQVMXfZ244fwyjdD+Ip3c+wgLoAXHqSbR65p6qYkZ
-	lHAfsEvy56Hcrv61sSVgcUDjh4KI5PgSbVQMCnGGRtLQZL34K+AFQ6mSq8lwr/3kCI90bAHDIiq
-	71KoOuHQdflFqcX/ZkccQ8pXmC/BckD9r9J6uBZqYFet6sJRjcI3ilEvvBojdL2PVjmAvAfPErp
-	ePIboVwxShc5XoKlnHO/j74XOHP14+VWWZLcoDwzeTkcJpRbmfIVfRXQjKxmba7LhONaOhUkjpi
-	qEbkIFhvufTSLYEl3fs0w4+cbfLv/S7O59NIyzbOqYPhvQudW13XipYRNBkNItx+dETRkCGMnnF
-	lYsqQj5Dt65epsUV+eLWYULhBJX0Hdtk9VBHgbviw+8hym6szESGtSWqz/PU2N0IJasvNUiTzu+
-	WdZwkYXtZg98vilyGgJBmUIgKrASdshJS
-X-Received: by 2002:a05:6a20:c915:b0:42f:b585:c6da with SMTP id adf61e73a8af0-430dd51ddd1mr6908426637.27.1798078699685;
-        Wed, 23 Dec 2026 18:18:19 -0800 (PST)
-Received: from yafangs-Air ([240e:46e:1b00:3f6e:41d9:d74d:bef7:e815])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d143adcsm12286895a12.14.2026.12.23.18.18.16
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 23 Dec 2026 18:18:19 -0800 (PST)
-From: Yafang Shao <laoar.shao@gmail.com>
-To: jpoimboe@kernel.org,
-	mbenes@suse.cz,
-	pmladek@suse.com,
-	joe.lawrence@redhat.com,
-	song@kernel.org
-Cc: live-patching@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eFF66oGV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Hn
+	Am9gHWnAuBxTOY5mIRpxdZvNoscOBYTth5ThMvUec=; b=eFF66oGVHvCZarZKTI
+	UZTwxBf5SEwVL5LAj8uJp96z0KOrEe6fk2IMLY4E6q/WwBDixGKOvYVzfDm8lvBa
+	1l8RHrPzwsYQ8e8wBFgDoOmihsDb6Uao5v+0eruxB7layp+FDXzaS8ezVG5SckTI
+	d8ZH3gueq2BJDsw1LSadyIGmc=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wDnjy85gSxrevh2Qg--.6861S2;
+	Thu, 24 Dec 2026 10:19:37 +0800 (CST)
+From: oushixiong1025@163.com
+To: Alex Deucher <alexander.deucher@amd.com>
+Cc: =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Mukul Joshi <mukul.joshi@amd.com>,
+	Peter Colberg <pcolberg@redhat.com>,
+	Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
-	Yafang Shao <laoar.shao@gmail.com>
-Subject: [PATCH v5 2/2] livepatch: Avoid blocking tasklist_lock too long during transition
-Date: Thu, 24 Dec 2026 10:17:59 +0800
-Message-ID: <20261224021759.37443-3-laoar.shao@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261224021759.37443-1-laoar.shao@gmail.com>
-References: <20261224021759.37443-1-laoar.shao@gmail.com>
+	Shixiong Ou <oushixiong@kylinos.cn>
+Subject: [PATCH] drm/amdgpu: Respect P2P when pinning buffers for vmap
+Date: Thu, 24 Dec 2026 10:19:36 +0800
+Message-Id: <20261224021936.111869-1-oushixiong1025@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,158 +68,80 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDnjy85gSxrevh2Qg--.6861S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWF4kCr1fJFWxZFyftr13urg_yoW5Ar1kpF
+	WSqw13Gryjqry2qry3Ca4vq390ya1fXFy8GF47Jw1S9F15Xrn8XFy5JF1a9F9I9F429w40
+	qF9rK3y3AF1qvaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jYfO7UUUUU=
+X-CM-SenderInfo: xrxvxxx0lr0wirqskqqrwthudrp/xtbC4hlUY2ssgTlXlQAA3x
 
-Problem:
+From: Shixiong Ou <oushixiong@kylinos.cn>
 
-Recently, a latency spike occurred on our production servers because
-klp_try_complete_transition() held tasklist_lock(read) for an extended
-period during a livepatch transition:
+amdgpu_dma_buf_vmap() pins the exported buffer with
+AMDGPU_GEM_DOMAIN_GTT | AMDGPU_GEM_DOMAIN_VRAM, leaving the choice to
+amdgpu_bo_pin(), which narrows the domain to bo->allowed_domains.
 
-=== [2026-11-15 15:18:08] klp scan held tasklist_lock(read) ~ 3504145 us (comm=kworker/8:2)
+That ignores attach->peer2peer, which amdgpu_dma_buf_pin() already
+honours: a buffer exported to an importer that cannot do P2P ends up
+in VRAM. Such an importer only ever reads the buffer through the CPU,
+and a VRAM-resident buffer is reachable through the PCIe BAR alone.
+That is slow, and reading it back does not reliably return the current
+contents: on an AST2500, ast sees zeroes for roughly a 2 MiB span of
+the Xorg scanout buffer and scans out black bands where the desktop
+should be.
 
-        klp_transition_work_fn+36
-        process_one_work+492
-        worker_thread+83
-        kthread+235
-        ret_from_fork+31
+Select the domain the same way amdgpu_dma_buf_pin() does instead.
+Attachments that support P2P keep VRAM, everything else falls back to
+system memory.
 
-Holding tasklist_lock for ~3.5 seconds severely blocks concurrent task
-creation (e.g., fork/clone) across the system.
+Tested with an AST2500 attached to a Radeon R7 340: ast imports and
+vmap's the Xorg scanout buffer, which now lives in GTT and no longer
+shows black bands.
 
-Reproducer environment:
-  - Hardware: 256-CPU AMD EPYC server
-  - Workload: 1000~2000 tasks
-  - Livepatch: ~80 patched functions
-
-Solution:
-
-Completely replacing tasklist_lock with RCU was previously discussed [0],
-but Petr pointed out that initializing newly forked tasks to
-KLP_TRANSITION_IDLE breaks the livepatch consistency model due to
-several race conditions [1]:
-
-1. If a transition is reversed (klp_reverse_transition()) while a task
-   with KLP_TRANSITION_IDLE is running, consecutive calls in the same
-   task may observe different klp_target_state values, resulting in
-   calling both patched and unpatched functions simultaneously.
-
-2. Initializing child->patch_state from klp_target_state during fork
-   is still racy without tasklist_lock. A task can read KLP_TRANSITION_IDLE
-   just before klp_enable_patch() initializes the task list, and get
-   added to the list afterward with a stale IDLE state.
-
-Fixing these races requires invasive synchronization barriers, so that
-approach was abandoned.
-
-Instead, we can use a lightweight two-pass approach in
-klp_try_complete_transition() as suggested by Josh [2]:
-
-  : Maybe klp_try_complete_transition() could iterate the tasks in two
-  : passes?  The first pass would use rcu_read_lock().  Then if all tasks
-  : appear to be patched, try again with tasklist_lock.
-
-This avoids holding tasklist_lock during the expensive stack-checking
-phase when tasks are still busy or hard to transition.
-
-Verification:
-
-Tested on a 64-CPU AMD VM with ~2000 processes (~8000 threads, ~30
-running) and 200 patched functions:
-
-- Before this patch
-  the maximum clone() latency during the livepatch transition exceeded
-  500 ms.
-
-- After this patch
-  the maximum clone() latency during the livepatch transition is below
-  20 ms, which is acceptable for latency-sensitive workloads.
-
-Link: https://lore.kernel.org/all/20250227024733.16989-1-laoar.shao@gmail.com/ [0]
-Link: https://lore.kernel.org/all/Z8CRXxfI24E9_IHC@pathway.suse.cz/ [1]
-Link: https://lore.kernel.org/all/20250213013603.i6uxtjvc3qxlsqwc@jpoimboe/ [2]
-Suggested-by: Josh Poimboeuf <jpoimboe@kernel.org>
-Signed-off-by: Yafang Shao <laoar.shao@gmail.com>
+Fixes: 08fb45446ebf ("drm/amdgpu: Pin buffers while vmap'ing exported dma-buf objects")
+Signed-off-by: Shixiong Ou <oushixiong@kylinos.cn>
 ---
- kernel/livepatch/transition.c | 49 ++++++++++++++++++++++++++++++-----
- 1 file changed, 42 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_dma_buf.c | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-diff --git a/kernel/livepatch/transition.c b/kernel/livepatch/transition.c
-index ed3310f3507c..68ca44eb706a 100644
---- a/kernel/livepatch/transition.c
-+++ b/kernel/livepatch/transition.c
-@@ -455,12 +455,34 @@ void klp_try_complete_transition(void)
- 	 *
- 	 * Usually this will transition most (or all) of the tasks on a system
- 	 * unless the patch includes changes to a very common function.
-+	 *
-+	 * To avoid holding the tasklist_lock for too long, we iterate over the
-+	 * tasks in two passes. In the first pass, we use the lightweight RCU
-+	 * read lock to iterate through most tasks. This pass will cover the
-+	 * majority of tasks, except for some newly forked tasks which may be
-+	 * added into the tasklist concurrently. In the second pass, we acquire
-+	 * the tasklist_lock to handle the tasks missed in the first pass.
- 	 */
--	read_lock(&tasklist_lock);
--	for_each_process_thread(g, task)
-+
-+	/* First pass: Iterate over tasks using the lightweight RCU read lock. */
-+	rcu_read_lock();
-+	for_each_process_thread(g, task) {
- 		if (!klp_try_switch_task(task))
- 			complete = false;
--	read_unlock(&tasklist_lock);
-+	}
-+	rcu_read_unlock();
-+
-+	/*
-+	 * If the first pass succeeded, grab the more heavyweight tasklist lock
-+	 * to check any newly forked tasks.
-+	 */
-+	if (complete) {
-+		read_lock(&tasklist_lock);
-+		for_each_process_thread(g, task)
-+			if (!klp_try_switch_task(task))
-+				complete = false;
-+		read_unlock(&tasklist_lock);
-+	}
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dma_buf.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_dma_buf.c
+index bbe518757907..42c51a7ef83b 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dma_buf.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dma_buf.c
+@@ -362,14 +362,26 @@ static int amdgpu_dma_buf_vmap(struct dma_buf *dma_buf, struct iosys_map *map)
+ {
+ 	struct drm_gem_object *obj = dma_buf->priv;
+ 	struct amdgpu_bo *bo = gem_to_amdgpu_bo(obj);
++	struct dma_buf_attachment *attach;
++	u32 domains = bo->allowed_domains;
+ 	int ret;
  
  	/*
- 	 * Ditto for the idle "swapper" tasks.
-@@ -692,17 +714,30 @@ void klp_copy_process(struct task_struct *child)
- 	 * the thread flag was copied in setup_thread_stack earlier. Bring
- 	 * the task flag up to date with the parent here.
- 	 *
--	 * The operation is serialized against all klp_*_transition()
--	 * operations by the tasklist_lock. The only exceptions are
--	 * klp_update_patch_state(current) and __klp_sched_try_switch(), but we
--	 * cannot race with them because we are current.
-+	 * Note that a _running_ task can get migrated only by itself.
-+	 * It can be migrated by another context only under "rq" lock.
-+	 * So that the disabled preemption is enough to see consistent
-+	 * values here. And no extra memory barriers are needed.
-+	 *
-+	 * Disabling preemption explicitly is only needed on CONFIG_PREEMPT_RT:
-+	 * there tasklist_lock is a sleeping lock, so write_lock_irq() doesn't
-+	 * disable preemption. Without it we could be preempted between the two
-+	 * reads below and the RCU pass could switch us, tearing the
-+	 * flag/patch_state pair. On !CONFIG_PREEMPT_RT the spinning
-+	 * tasklist_lock already disables preemption, so this is a no-op.
-+	 *
-+	 * The only other updaters are klp_update_patch_state(current) and
-+	 * __klp_sched_try_switch(), but we cannot race with them because we
-+	 * are current.
+-	 * Pin to keep buffer in place while it's vmap'ed. The actual
+-	 * domain is not that important as long as it's mapable. Using
+-	 * GTT and VRAM should be compatible with most use cases.
++	 * The buffer has to stay in place until vunmap() completes, so pin
++	 * it. Pick the domain the same way amdgpu_dma_buf_pin() does: an
++	 * attachment that cannot do P2P only ever reads the buffer through
++	 * the CPU, and a VRAM-resident buffer is reachable through the PCIe
++	 * BAR alone. That is slow and, on some bridges, does not even
++	 * return the current contents of the buffer.
  	 */
-+	preempt_disable_nested();
- 	if (test_tsk_thread_flag(current, TIF_PATCH_PENDING))
- 		set_tsk_thread_flag(child, TIF_PATCH_PENDING);
- 	else
- 		clear_tsk_thread_flag(child, TIF_PATCH_PENDING);
- 
- 	child->patch_state = current->patch_state;
-+	preempt_enable_nested();
- }
- 
- /*
+-	ret = amdgpu_bo_pin(bo, AMDGPU_GEM_DOMAIN_GTT | AMDGPU_GEM_DOMAIN_VRAM);
++	list_for_each_entry(attach, &dma_buf->attachments, node)
++		if (!attach->peer2peer)
++			domains &= ~AMDGPU_GEM_DOMAIN_VRAM;
++
++	if (!domains)
++		domains = AMDGPU_GEM_DOMAIN_GTT;
++
++	ret = amdgpu_bo_pin(bo, domains);
+ 	if (ret)
+ 		return ret;
+ 	ret = drm_gem_dmabuf_vmap(dma_buf, map);
 -- 
-2.52.0
+2.25.1
+
+No virus found
+		Checked by Hillstone Network AntiVirus
 
