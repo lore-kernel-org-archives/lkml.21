@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798151832;
-	b=Q1eddH1EfSdakPVocAEVJYlz5h5hGDvDuT7DkVKn4w0a5GGYEGXj1hxHzxV0XipdsB21
-	 EH6Uw0uDZBhbMYjD2rI3OqiRdeIvmUnF2Kn9OS5mPTBRWxTGSZ1rQlsz/lQb3yI+uzmUk
-	 EdUzsZuEG2shxlI3YytgTYAGsbB491wD67L4cUhh23QT8fgv5v4pH3ZjvhxlOOxDTzs7e
-	 xoAGWXenGG4y2a9FDIapK6i2q11vqlitA8ftgwsOaQVd5vpnN7bA11faIX/j95ZXYSRtk
-	 q1QOB0wS7Uo+lYmDEd0+KGlVQcc5655xLk9Xj9NpPkPR+j5GYohC+QR8IE9rVvTYupA==
+	t=1798151831;
+	b=SQEFQDLrum/scZjoL6DMkQNFE0ixniDgp1AkH3gbwQwPJ35fKggvJybuwmvE7tVcw3FS
+	 E+QLIM7QxnrQkAHc05M/YZpa58+l4YWtq9E8N8SnRTFQMMKKwe9tPRSU0Ny5O6Qwbka87
+	 B+WR7N2JZsGEE1F2o/dFRxWvVL5cvlhQ0/LojGLLbegHouyOpibUmIlgdtqKldTvFMi9M
+	 1E1UJuEJ2qj19mH8VpcoNjOWez3nc2iO/s0pbMjM5lU5nd/dR+5jsS4QFjMdadn0qZ+n+
+	 1uuj60cmM4dy3a8eoMwSjCNwHdyvUhf2NojRSQ5IppYu3MPw/L6DnIT6sHkjfzCp19Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798151832;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798151831;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=VmirUul3Cici5Usz/d5tndA1RpWdJxxWk5diGrlnly4=;
-	b=Zz9wYmoZIsQHBfKZaib3mDHIkG6Z1IN9PwCyqKxi9NoY9tufQ6yW4QnuJ+Voodm2F4B1
-	 pAcNlit+13qnoCJf1dIBElM+ckKc+0FuVDShoIvJwyYD9G6eAqZjK9h4oaRF5/MfGtKp7
-	 hsI4JdCJQnN2HUH+hYLcnHSk+cErLXWCxjJvEt3P+A5fnN2D5gUPsLbAHyPgvI31Ts+Cc
-	 rsak2mtC8v4zkclNiACTnTLqQHOdjBc2zRNoAkWdAaSg4MDMBZVVK3/U14F/eiZ8KjDF6
-	 z+eUhc5e/aWygDBrh/LKU3aNpLaKBFKp6FUY5YgjtcfMYOO1fv2QswGSnszuPMcKzCQ==
+	bh=NRmV6n3t8mklRzdIajh+byymwAPJSthUUY2tLlC5JUM=;
+	b=Y7vfF87lYekXWTeKxUrBqvkkIkQn3tTdwdVxgnWXGeQHGidLelct14w/pSOlNfTOoVFY
+	 6yGNhutup8FhwrVVBimI2ksx/ZPLDSwYUdfSk8dHXCP68ra45T8PLBHorx1ap8bvfQoX2
+	 mukh8XvjyG2pzoR6YZ33vPJCQd5baQ66okIekXZLIaD7GfxQb2ZEtHvNz6UN6R6DbflSo
+	 LMquGgcRcO05Mi9ke+1BOeq6r+sprs/nhbaV05VwVm+94OLtwnDiI/Iyg2SjMf+DQ1QjB
+	 wZhAMa0nz7U/jaFCXPCjEaXq5e42qcOZKyYA4NK9LyoOraee9yRa8kBPnCkM7e3DOFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONgYj6ao;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fuUwBCY6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 969E9606A337
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 22:37:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96BB1606A33C
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 22:37:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ONgYj6ao
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E99C1F000DD;
-	Thu, 24 Dec 2026 22:37:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fuUwBCY6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B54411F000DB;
+	Thu, 24 Dec 2026 22:37:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798151832;
-	bh=VmirUul3Cici5Usz/d5tndA1RpWdJxxWk5diGrlnly4=;
+	s=k20260515; t=1798151831;
+	bh=NRmV6n3t8mklRzdIajh+byymwAPJSthUUY2tLlC5JUM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ONgYj6aozvwKRkY77asHLCoWAtgRZWN8v2GPnoopiXqzSr5cBJbTkLC/xWN0rmCm2
-	 ajACr9dbRdivnymKjGLbRjh5Wq2FbHJ2AFufe5/797q6aWR4hUHq3ZmwKXtLEOWbaM
-	 yQSvTE3WZz4DTRb7+MWesUs4GZf1jFzdR2rBAUptE5KyHIDt7YBzh1hNje4zas1LeI
-	 fSVsN2ghGYRugd/fQzZV2ODH1LmjRUkWYbmlS9ymxvhpn6NXomu6sL+0IYisoefRpl
-	 KNE0CqM6LQgE8bE2pCzCeUB8cNLKbHdptqfg8wq8n+aKFiKgDwjKaXMvSsn+mNQW/1
-	 zbioKmt8Q2XeQ==
+	b=fuUwBCY6CLRLuamhiZPdPajK02w8nhWfkztWj906R+6/TE3zLaKMpZUK95Ql21rRx
+	 HlLnVa2E3H09JMf8l26nhp73CCw2JXoXNVss+Ee5XTmLru3itiDvxibWoJWZhj0wut
+	 ej4i5n9207IU9pXcdTTxAMXVxiiT1MMkU8w4egc7sSkonqzu/TUDZ6ou7UNiOhdX7z
+	 TgUEg5IeUsTKF+1m9QMRIcmeA1oMmd6KBt0D3djH2jgXfF6x4lpN+VXBFTx3bJ8lTT
+	 sY9YIg/mpNkUF4FmQNAgd5yUiKgtRbYSxbSoyKhDDxRe5jQYiBnBG939wzSkFDBpN9
+	 GOQOxQX3Qm/Zg==
 From: Pasha Tatashin <tatashin@kernel.org>
 To: bp@alien8.de,
 	dave.hansen@linux.intel.com,
@@ -50,9 +50,9 @@ Cc: baoquan.he@linux.dev,
 	hpa@zytor.com,
 	jschoenh@amazon.de,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v1 3/4] x86/boot: Honor memmap exclusions starting at address zero
-Date: Thu, 24 Dec 2026 17:37:05 -0500
-Message-ID: <20261224223706.861134-4-tatashin@kernel.org>
+Subject: [PATCH v1 2/4] x86/boot: Keep parsing memmap after a malformed entry
+Date: Thu, 24 Dec 2026 17:37:04 -0500
+Message-ID: <20261224223706.861134-3-tatashin@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261224223706.861134-1-tatashin@kernel.org>
 References: <20261224223706.861134-1-tatashin@kernel.org>
@@ -67,63 +67,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-memmap=1G$0 reserves the first GiB. The decompressor uses a zero start
-address to identify a size limit, so it treats this as memmap=1G and
-searches for a kernel destination only in the very range it should
-avoid.
+The E820 parser handles each comma-separated item independently, but
+the decompressor stops at the first item it cannot parse. For example,
+with memmap=invalid,2G$1G the kernel reserves the range from 1 GiB to
+3 GiB while physical KASLR can still choose a slot in that range.
 
-Distinguish exclusions from size limits while parsing the operator.
-Honor even a zero limit: memmap=0 clears RAM before later entries can
-add it back. Use zero size for entries that need no exclusion slot.
+Advance to the next item even when parse_memmap() returns an error.
 
-Fixes: 4cdba14f84c9 ("x86/KASLR: Handle the memory limit specified by the 'memmap=' and 'mem=' boot options")
+Fixes: f28442497b5c ("x86/boot: Fix KASLR and memmap= collision")
 Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
 ---
- arch/x86/boot/compressed/kaslr.c | 24 ++++++------------------
- 1 file changed, 6 insertions(+), 18 deletions(-)
+ arch/x86/boot/compressed/kaslr.c | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/arch/x86/boot/compressed/kaslr.c b/arch/x86/boot/compressed/kaslr.c
-index ed89b8421732..c12d57143f5b 100644
+index 6f5b645b22c8..ed89b8421732 100644
 --- a/arch/x86/boot/compressed/kaslr.c
 +++ b/arch/x86/boot/compressed/kaslr.c
-@@ -145,19 +145,15 @@ parse_memmap(char *p, u64 *start, u64 *size)
- 		 * memmap=nn@ss specifies usable region, should
- 		 * be skipped
- 		 */
--		*size = 0;
--		fallthrough;
-+		break;
- 	default:
--		/*
--		 * If w/o offset, only size specified, memmap=nn[KMG] has the
--		 * same behaviour as mem=nn[KMG]. It limits the max address
--		 * system can use. Region above the limit should be avoided.
--		 */
--		*start = 0;
--		return 0;
-+		/* Unlike mem=0, memmap=0 removes all RAM. */
-+		mem_limit = min(mem_limit, *size);
-+		break;
- 	}
+@@ -173,10 +173,8 @@ static void mem_avoid_memmap(char *str)
+ 			*k++ = 0;
  
--	return -EINVAL;
-+	*size = 0;
-+	return 0;
- }
- 
- static void mem_avoid_memmap(char *str)
-@@ -177,14 +173,6 @@ static void mem_avoid_memmap(char *str)
- 		if (rc < 0 || !size)
+ 		rc = parse_memmap(str, &start, &size);
+-		if (rc < 0)
+-			break;
+ 		str = k;
+-		if (!size)
++		if (rc < 0 || !size)
  			continue;
  
--		if (start == 0) {
--			/* Store the specified memory limit if size > 0 */
--			if (size < mem_limit)
--				mem_limit = size;
--
--			continue;
--		}
--
- 		if (i >= MAX_MEMMAP_REGIONS) {
- 			memmap_too_large = true;
- 			return;
+ 		if (start == 0) {
