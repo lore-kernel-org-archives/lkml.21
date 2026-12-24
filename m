@@ -1,54 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798116106;
-	b=tWw0o/SZ9LOHGbJZK73ARyNP/v+bq5Dut+x1wWckPlKum4OVyWvNLVqMvvMINB33cBfO
-	 oqe0yLmUzcDVXoTqafAlJg1RHAcmlI6cv5NzY18omylw85XHIoz9/MWs+SBb4AT5to1Ke
-	 OkdWczE/GPQVCBd+zgSFXYHpmepSGzle4dlm6uV+GN8vibSOlLjL+8f1fUQcmHh1cLB8u
-	 l54K7Z76vYHKCX6qp40GA+z5lQG9vBpVlEFHeF3GJiDgQ++4jiDwiimr+cbQCrf+2XXhO
-	 YuI/xzQhFFfULJHHwutqtawJ0FY8iDXuIrLAysWh9YnbdrS2T8uovNtUNYIJ9Jje1uQ==
+	t=1798116111;
+	b=xxEoKoc6/27cjLpPUSRP6BPTIMtxOD04AM3ivqyFvla1daCJMCVGxzkEu47sss+TUvXe
+	 oj02qxS+VgBdPJMUF3lteAlkSnLshnXqHEFaV7IIps1ob0qvsP5dCtoEt3gkqyRtTju97
+	 8+B6rB/hlEilEGoSRXYHxXjvwcD5X1Rxrn2rt/ZfgCWP1ts9Tc62nIvOZ6zV9+navLpDc
+	 96siJXLZY6kK9fLynwcRnjwp8O4qYi9WTVRW+S+Zg+s93xe553da6rL4YIgq8lkjdWVmi
+	 7DPLGTJX6I1xP4QGEG17fQVcK+2xgawzmVLIGGz/cjF475fSDJL4O8Wa7vomdS+8BPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798116106;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Q9WPd0/9ASJMzB6WJI5stAx2MgAdQYm4K6lY/Pnuwo0=;
-	b=QpTDuQ74yeGwibG6f0WjM/0eH9FdKhNncp/blbwxUsHha6qQOIX8/HapRn+uzbzv/YPO
-	 pEmy9fKa3aGQpK47j32LX/2D9gcxLhJITDN1Yh8/zAcEP1he+wGJQ04P+kXFZS9MlxvY1
-	 DAJl/RvujAWXqioFCVq/JsBkugNICXDvOCaC6aHSnnP6//HGdYM+n1HKulGf9Pz8Ds/Vq
-	 lhYWC7kV93/OE7yAkndhAG81PVyfuO4JRcpSgYxC0RyD60MQhQn1hiXfkUq/g1gE1RVDw
-	 LNSwA+4Z6fEW7IaqwhWDJ2zgM9aj4EnXgy0DlA0wltjfjnjTh+W1NtITNkWfAcLLpPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798116111;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=TNALMV6ZfRg8B66zHV8dXvZtFD0NGAt4EajN+7IJORk=;
+	b=Vmt6ZQNUSJ+Y/u7/hyW6sMuqAeNQZInyHaVFQ7CIt0TrtLMJLqdxcBob7l3oubWALlgt
+	 RehI1WishuwKNoD+bst0Vb4aBWq644M/qc5P6GEr770rFOUdcs/kLr6bPWgP7VTzOz74O
+	 GomJPYpVhd2oZfOIqJpR7mVh/jBVOsl/gIwGK+kvSHWGKY1DYGfjtO6ZtZRU5RJuk4Ep8
+	 5PjftB1HO1k1UiybwtEEd4bcGVVomMA38Niw5j7eDVjmyHrhL0KM3TGml9AYapnyDCzaZ
+	 C3PWEohQiqtQyDdV2XMeqwvcTsoZyGQ01SsUvrSdLd3lFu0PzhQh4NwyLtL/TaMp8gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYoAChwv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=t1zwOOuz;
+	arc=none smtp.remote-ip=113.46.200.222
+Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAE91606A31A;
-	Thu, 24 Dec 2026 12:41:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3441B606A326;
+	Thu, 24 Dec 2026 12:41:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3441B606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYoAChwv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D56511F000D9;
-	Thu, 24 Dec 2026 12:41:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798116106;
-	bh=Q9WPd0/9ASJMzB6WJI5stAx2MgAdQYm4K6lY/Pnuwo0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XYoAChwvQpW8Bbh8ryhMEiyGhPEiM81eOrxrnEwVaH+OZgtAkST8HqKoQWFvpvJhf
-	 SuvisIgqGN6h9OidJbs2mZMmvmpFA24XW8/j9DdRCTJmc4DHJ33OpJGGfvyfQr3lLS
-	 e3ffvdt5b6+jyhqCcJjRrlorZiyJGRKXBvWq/GdrLAlHn7EkAiJaUGSP43AFRlzDk7
-	 9IL+EYhDPDQpgVGU4NuD7cvqyk3qiRv0TODCt35tH3E3GKW9+fXZYLWFgUEHCkSxj6
-	 rr/ZNvA8kcqXjxUIHNlgvvN7a25ImduQL1ljiRTidC0ZovNobpUJOEFNkGc67hkDrX
-	 OdQQphfExF6WA==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
-Cc: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] tracing: fix non-RMW atomic barrier usage on nr_records
-Date: Thu, 24 Dec 2026 21:41:44 +0900
-Message-ID: <undine-1798116104020213786-5755de28f054dd30@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <179790806012.1290947.2771561486721334254@otcaix.iscas.ac.cn>
-References: <179782992659.3852368.12015866900263678465@otcaix.iscas.ac.cn> <179790806012.1290947.2771561486721334254@otcaix.iscas.ac.cn>
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=t1zwOOuz
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=TNALMV6ZfRg8B66zHV8dXvZtFD0NGAt4EajN+7IJORk=;
+	b=t1zwOOuz5jsgd/hR+XaMA77EQwf9X/wT/0vsqGKTroKUNP0eeFnEJWgXl3lYCmtME1uDoDUot
+	eKPlOt2t3sHw9cqTSJ/+sVqG9tqV92Q/3hdHPZhuyZgRVBxmRAkO+Y0w7rmnBPhdFJlVG2PQlls
+	t2NeEE2Yys3C8EPYdhbzfgQ=
+Received: from mail.maildlp.com (unknown [172.19.163.163])
+	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jw7jt2ZSwzLlTS;
+	Thu, 24 Dec 2026 20:40:02 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 3E42C40563;
+	Thu, 24 Dec 2026 20:41:46 +0800 (CST)
+Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 24 Dec
+ 2026 20:41:45 +0800
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+To: <james.morse@arm.com>, <ben.horgan@arm.com>, <reinette.chatre@intel.com>,
+	<fenghuay@nvidia.com>, <catalin.marinas@arm.com>, <will@kernel.org>,
+	<mark.rutland@arm.com>, <corbet@lwn.net>, <skhan@linuxfoundation.org>,
+	<rdunlap@infradead.org>, <tony.luck@intel.com>, <Dave.Martin@arm.com>,
+	<babu.moger@amd.com>, <fustini@kernel.org>, <tglx@kernel.org>,
+	<mingo@redhat.com>, <bp@alien8.de>, <dave.hansen@linux.intel.com>,
+	<hpa@zytor.com>, <gshan@redhat.com>, <x86@kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-doc@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>
+CC: <ruanjinjie@huawei.com>
+Subject: [RFC PATCH 2/4] arm_mpam: Save and restore the MBWU read/write filter
+Date: Thu, 24 Dec 2026 20:42:00 +0800
+Message-ID: <20261224124202.2712922-3-ruanjinjie@huawei.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261224124202.2712922-1-ruanjinjie@huawei.com>
+References: <20261224124202.2712922-1-ruanjinjie@huawei.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,81 +77,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 
-On Tue, 22 Dec 2026 02:54:20 +0000, Yang Wang <wangyang25@otcaix.iscas.ac.cn> wrote:
-> trace_recursion_record.c pairs smp_mb__after_atomic() with non-RMW
-> atomic_read() and atomic_set() on nr_records. Those barriers do not
-> order non-RMW operations on weakly ordered architectures.
-> 
-> Use atomic_read_acquire() on entry to ftrace_record_recursion(), add
-> smp_mb() before re-reading nr_records after updating parent_ip, use
-> smp_mb() after setting nr_records to -1 when clearing, and use
-> atomic_set_release() when re-enabling recording after memset().
-> 
-> Found by static analysis and manual code review. Not triggered at
-> runtime and not tested on weakly ordered hardware.
-> 
-> Fixes: 773c16705058 ("ftrace: Add recording of functions that caused recursion")
-> Signed-off-by: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+MSMON_CFG_MBWU_FLT.RWBW selects whether a monitor counts all traffic, only
+reads, or only writes. mpam_save_mbwu_state() records the filter fields of
+each enabled monitor, but omits RWBW, so mpam_restore_mbwu_state()
+reprograms every monitor with RWBW set to 0 (count both) after a power
+management reset.
 
-Looks good to me.
+Save RWBW in mon_cfg.opts when the MSC supports the filter.
 
-Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Fixes: 41e8a14950e1 ("arm_mpam: Track bandwidth counter state for power management")
+Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+---
+ drivers/resctrl/mpam_devices.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Thanks,
-
-> ---
-> Changes in v2:
-> - Cover both ftrace_record_recursion() and recursed_function_open().
-> - Add Fixes tag and thread under v1.
-> 
-> diff --git a/kernel/trace/trace_recursion_record.c b/kernel/trace/trace_recursion_record.c
-> index 0452c9c4c..dbf2a3253 100644
-> --- a/kernel/trace/trace_recursion_record.c
-> +++ b/kernel/trace/trace_recursion_record.c
-> @@ -33,9 +33,8 @@ void ftrace_record_recursion(unsigned long ip, unsigned long parent_ip)
->  	if (ip == cached_function)
->  		return;
->  
-> -	i = atomic_read(&nr_records);
-> -	/* nr_records is -1 when clearing records */
-> -	smp_mb__after_atomic();
-> +	/* Pair with the release that re-enables recording after a clear. */
-> +	i = atomic_read_acquire(&nr_records);
->  	if (i < 0)
->  		return;
->  
-> @@ -107,8 +106,9 @@ void ftrace_record_recursion(unsigned long ip, unsigned long parent_ip)
->  	 * the recursed_functions array, and it's likely that "func" will
->  	 * be recorded again.
->  	 */
-> +	/* Order the parent_ip store before checking for a concurrent clear. */
-> +	smp_mb();
->  	i = atomic_read(&nr_records);
-> -	smp_mb__after_atomic();
->  	if (i < 0)
->  		cmpxchg(&recursed_functions[index].ip, ip, 0);
->  	else if (i <= index)
-> @@ -187,11 +187,11 @@ static int recursed_function_open(struct inode *inode, struct file *file)
->  	if ((file->f_mode & FMODE_WRITE) && (file->f_flags & O_TRUNC)) {
->  		/* disable updating records */
->  		atomic_set(&nr_records, -1);
-> -		smp_mb__after_atomic();
-> +		/* Publish the disabled state before clearing the slots. */
-> +		smp_mb();
->  		memset(recursed_functions, 0, sizeof(recursed_functions));
-> -		smp_wmb();
-> -		/* enable them again */
-> -		atomic_set(&nr_records, 0);
-> +		/* Publish the cleared slots before re-enabling recording. */
-> +		atomic_set_release(&nr_records, 0);
->  	}
->  	if (file->f_mode & FMODE_READ)
->  		return seq_open(file, &recursed_function_seq_ops);
-> 
->
-
+diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
+index 02ae535be692..6b63424152fb 100644
+--- a/drivers/resctrl/mpam_devices.c
++++ b/drivers/resctrl/mpam_devices.c
+@@ -2069,6 +2069,8 @@ static int mpam_save_mbwu_state(void *arg)
+ 		cfg->pmg = FIELD_GET(MSMON_CFG_x_FLT_PMG, cur_flt);
+ 		cfg->match_pmg = FIELD_GET(MSMON_CFG_x_CTL_MATCH_PMG, cur_ctl);
+ 		cfg->partid = FIELD_GET(MSMON_CFG_x_FLT_PARTID, cur_flt);
++		if (mpam_has_feature(mpam_feat_msmon_mbwu_rwbw, &ris->props))
++			cfg->opts = FIELD_GET(MSMON_CFG_MBWU_FLT_RWBW, cur_flt);
+ 		mbwu_state->enabled = FIELD_GET(MSMON_CFG_x_CTL_EN, cur_ctl);
+ 
+ 		if (!mbwu_state->enabled)
 -- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+2.34.1
+
