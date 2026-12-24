@@ -1,68 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798115145;
-	b=nsSCcZZde89WCt+bTXoUB4QkSBsj1vFXjTL+0tdDaVCQ/ZndWodLHSPftphEUzIxdn8D
-	 AyAwh0kNayG8VKRAOqmkxCUeAKOtZV9sgO/IxNuJ+QVKmjAwwGSVvlwnWEwpKwHO55fnY
-	 Ys9TYXlbiiStcQQ2IYfltSoqksnIep9utIobeL3ZGSKMY/3uvSvnUgoCzE6WLlan4mDGH
-	 ZobN7wSjpS1dWdjxkZX/9JxeEo/+XOsOLIY1gEZOg386XZ8ddxoNzSFzNDYVIb9WbY528
-	 HzZaxgvIpChs0FwaEFQnPQ3A7yxvo4QsWGUFTr4Hz8fk8xSlEsDMvB3didRJb+7QltQ==
+	t=1798115220;
+	b=v0SJn5WITCKd21Bk/omnm3rkYvHA2umuJUtKAmm2FplLvQKgNrn9SxmM146F+IRPlHgR
+	 8++DGC+TJUOJvFZ4/m4lbM0YQp/xl4wkBT8HvCM/5XErx0T7+H6mNKo4+QH8jjbLNfLCy
+	 xKCxA3ndtQkybOAFDKm1DXohzhFhPlk1dJ10616CCcUvkSFR3fvep1JswqIUtRyw9/H7R
+	 osAOB7QwFOyFU5XsfyITIhrm3QBUhdlmQtJzO3qkmh5j6YUmqAo/xcv8iim224DJ1/M3C
+	 TV2CBJcawdxoU2XvvU8AhVbeJ39PeQ+HLhv7ontfWYCBJHXsZ6RbtLe/UrP1a12thPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798115145;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=unIBVR/xwmyemwiGgSBFEtEfO6e0qx6Z3DtNxfPtGGk=;
-	b=o13ctDKyQUduU0KTTMB8QniojxVxrZLBlkcIVsta/9uxAM0+EBXjN0yPPaovN1dUjcTp
-	 DVl2MEgYfsPpb9OdR+GsyOLEXkfDlsODQk9lL7NDJgR8+wRjC0mnL+v9PiN1pteohMFDj
-	 kinofA3FG2eaBbr72CaTiLCXpa4StMKCvWkJhlxNYbWcchbxfCwywPC+/w7TSXt/uzVMX
-	 Rx66YwbsVD/9oQ0hDYytBITPjhjT+k2lm9wuGHfdOj3dE+dLQcAeUUH1QvJh7qW3Yvwv+
-	 UbI6q3hD1/AkDhUrAau0tySuKQHE+BVTMNpvhFLpxVub8yf/IWDkcJIebRJimDC2Dbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798115220;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=2Jscye6WV/jiPdXXnp6sfZtDQ+abaONXN6HqoY93SUE=;
+	b=cB8z1dbtwi2tDBk64l9c1LhMHurSnKFJLIsNVjudjzd2tvo3apP262AQJdwkR2CMupV3
+	 I3jVd4NbSd/eLW39g+PPk4IfF96/OR0E2BVeW6xE3Qsod+vXjwWvQPRilytbV+zNtbFPu
+	 DC+5i4Cr/UkIIEtM7YPoLo+G4tkS4+2saJPsfNkUHyPwuUZ3lObTsSB2pFH28/dIT4H7/
+	 dQ9TQNMK51pNz4nyvYb8sqwDPM68zJzB7UEGTsY9sSRlgnRJ1Z/t/o9erxuFZQq1nNEpP
+	 xdI+PBu2mWwW4GbJLsMNrrk1Zsf1a0UsQEdD61054I2/QA7aVuuI66Cu1Uei3y+Argg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DP+Wvtn7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ULMZ8n0w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 173E1606A337;
-	Thu, 24 Dec 2026 12:25:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AC16606A31A;
+	Thu, 24 Dec 2026 12:27:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DP+Wvtn7
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 631731F000DD;
-	Thu, 24 Dec 2026 12:25:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ULMZ8n0w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2E101F000D9;
+	Thu, 24 Dec 2026 12:26:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798115144;
-	bh=unIBVR/xwmyemwiGgSBFEtEfO6e0qx6Z3DtNxfPtGGk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DP+Wvtn7H13rD5Cz75KJYixortrVn3zXPBDS8rH6AMLx5MWpOv/7/dhqVyWSelf4V
-	 0WH/FR/qgtj8IlYlDe7KGmQv7Vi7yWy6VL/yCCLcr1Fv6VXVTuaLVlSWT0XPiH+3ve
-	 AYgECfN9TcVykbowmMo4Ss0rKuxmerrDNXK72WfA6gmT9VWgYZ2F+wNXiopwC5PqyH
-	 3O49kr7MOIBz05WuqGsUI58orVh7mbcschXS3nF25/wUZlNY/rqqNKGkrXhhX0ZbYC
-	 SI8LcyzE05DITWAn4RprBprvjvWCse6xR7TN9/dHgkiyQBqe2sxkCxSbosPTQ5ZRsc
-	 su5tbKfzsCLrw==
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: linux-integrity@vger.kernel.org
-Cc: Jarkko Sakkinen <jarkko@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	James Bottomley <James.Bottomley@HansenPartnership.com>,
-	James Morris <jmorris@namei.org>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Paul Moore <paul@paul-moore.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Stefan Berger <stefanb@linux.ibm.com>,
-	linux-doc@vger.kernel.org,
-	linux-efi@vger.kernel.org,
-	linux-hardening@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	x86@kernel.org
-Subject: [PATCH RFC v4 10/10] tpm: vtpm_proxy: Register tpm0 synchronously in vtpm_module_init()
-Date: Thu, 24 Dec 2026 14:25:00 +0200
-Message-ID: <20261224122500.2024904-11-jarkko@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261224122500.2024904-1-jarkko@kernel.org>
-References: <20261224122500.2024904-1-jarkko@kernel.org>
+	s=k20260515; t=1798115219;
+	bh=2Jscye6WV/jiPdXXnp6sfZtDQ+abaONXN6HqoY93SUE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ULMZ8n0wuALaTPgLlojtBjnq4arzFFHIVwdoqXgW8iLjjOhmZCKXHTGy4+QSELDN3
+	 +Lrg7HA+eb17SJFJJ8RWGnbXsV4M3mA/e8ChcSxFAkZHqKY1gSvBI18V3N4Bu0dhbn
+	 Ne7UlDXm1NNfe0AUplYX2lbre8Os94+LEYX5giqmC4IXed015wSccc5CzZlf3Xelf3
+	 LFIfcmI3BgFIz2Kv6a+EA3mGE+0eCfJDND8oPbK/MNlP41JJY189XhbFudxuPDphbc
+	 HEL2be2lv+kXdq4gUbrSGXChv9mNii3iWvQUhwjL1guDTCC2Gdn99YF8MWyFgFpzog
+	 z75YzpO2vNorQ==
+Subject:
+ Re: [PATCH net v6] net: mana: Avoid waiting on dead HWC after device reset
+From: netdev-bot+sashiko@kernel.org
+To: sahilchandna@linux.microsoft.com
+Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, kotaranov@microsoft.com, horms@kernel.org,
+ ernis@linux.microsoft.com, gargaditya@linux.microsoft.com,
+ mawasthi@linux.microsoft.com, kees+treewide@kernel.org,
+ schakrabarti@linux.microsoft.com, leitao@debian.org,
+ linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-rdma@vger.kernel.org,
+ stable@vger.kernel.org
+Date: Thu, 24 Dec 2026 12:26:58 +0000
+Message-ID: <179811521840.179043.1554590915872103767@kernel.org>
+In-Reply-To: <20261221092651.1743799-1-sahilchandna@linux.microsoft.com>
+References: <20261221092651.1743799-1-sahilchandna@linux.microsoft.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,281 +69,131 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Queuing proxy_dev->work from vtpm_module_init() would allow ima_init()
-to call tpm_default_chip() before tpm_chip_register() finishes.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Copy the statically linked 64-bit ELF executable from table->data to
-/vtpm on ramfs. Start the TPM 2.0 emulator with the file descriptor
-from vtpm_proxy_create_device() as fd 0. Call tpm_chip_register()
-synchronously.
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
----
- Documentation/admin-guide/efi-stub.rst |  29 ++++-
- drivers/char/tpm/Kconfig               |  14 +++
- drivers/char/tpm/tpm_vtpm_proxy.c      | 154 ++++++++++++++++++++++++-
- 3 files changed, 193 insertions(+), 4 deletions(-)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-diff --git a/Documentation/admin-guide/efi-stub.rst b/Documentation/admin-guide/efi-stub.rst
-index f8e7407698bd..5208bf3c088c 100644
---- a/Documentation/admin-guide/efi-stub.rst
-+++ b/Documentation/admin-guide/efi-stub.rst
-@@ -51,9 +51,7 @@ The "initrd=" option
- --------------------
- 
- Like most boot loaders, the EFI stub allows the user to specify
--multiple initrd files using the "initrd=" option. This is the only EFI
--stub-specific command line parameter, everything else is passed to the
--kernel when it boots.
-+multiple initrd files using the "initrd=" option.
- 
- The path to the initrd file must be an absolute path from the
- beginning of the ESP, relative path names do not work. Also, the path
-@@ -83,6 +81,31 @@ is passed to bzImage.efi.
-    It is also possible to provide an initrd using a Linux-specific UEFI
-    protocol at boot time. See :ref:`pe-coff-entry-point` for details.
- 
-+The "vtpm_proxy_elf=" option
-+----------------------------
-+
-+On x86-64, a test kernel built with ``CONFIG_TCG_VTPM_PROXY_EFI=y`` can
-+start a TPM 2.0 emulator before IMA looks up the default TPM. Boot the
-+kernel through its EFI PE entry point with Secure Boot disabled and no
-+other TPM. For example::
-+
-+    fs0:\> bzImage.efi vtpm_proxy_elf=\EFI\Linux\vtpm
-+
-+Supply one absolute ASCII path on the same volume as the kernel. The
-+emulator must be a statically linked 64-bit ELF executable for x86-64
-+no larger than 16 MiB. It runs with a private ramfs root and receives
-+the read/write vTPM proxy server file descriptor as fd 0. It must handle
-+SetLocality and TPM 2.0 commands without opening ``/dev/vtpmx``. No
-+initramfs is required.
-+
-+Use a trusted emulator and boot volume. IMA cannot measure the emulator
-+before it starts. Its PCRs do not reflect firmware measurements. Check
-+that the emulator registered as ``tpm0`` before using the IMA results.
-+
-+The EFI stub stops the boot if it cannot load the file. If the kernel
-+cannot execute the emulator or register the TPM within ten seconds,
-+boot continues without the emulator.
-+
- The "dtb=" option
- -----------------
- 
-diff --git a/drivers/char/tpm/Kconfig b/drivers/char/tpm/Kconfig
-index 35aff3003a32..cdbd4ab8f1ae 100644
---- a/drivers/char/tpm/Kconfig
-+++ b/drivers/char/tpm/Kconfig
-@@ -237,6 +237,20 @@ config TCG_VTPM_PROXY
- 	  /dev/vtpmX and a server-side file descriptor on which the vTPM
- 	  can receive commands.
- 
-+config TCG_VTPM_PROXY_EFI
-+	bool "Start a vTPM emulator from the EFI System Partition for testing"
-+	depends on TCG_VTPM_PROXY=y && X86_64 && EFI_STUB && DEBUG_KERNEL
-+	depends on BINFMT_ELF && !STATIC_USERMODEHELPER
-+	help
-+	  Use vtpm_proxy_elf= to specify the path to a TPM 2.0 emulator on
-+	  the kernel's EFI volume. Supply a statically linked 64-bit ELF
-+	  executable for x86-64. The emulator inherits the server file
-+	  descriptor as fd 0 and starts before IMA initializes.
-+
-+	  Use only on test systems with a trusted boot volume and Secure
-+	  Boot disabled. The emulator controls the TPM responses and is
-+	  not measured by IMA. If unsure, say N.
-+
- config TCG_FTPM_TEE
- 	tristate "TEE based fTPM Interface"
- 	depends on TEE && OPTEE
-diff --git a/drivers/char/tpm/tpm_vtpm_proxy.c b/drivers/char/tpm/tpm_vtpm_proxy.c
-index fddc79e917fb..b4515d11f217 100644
---- a/drivers/char/tpm/tpm_vtpm_proxy.c
-+++ b/drivers/char/tpm/tpm_vtpm_proxy.c
-@@ -21,6 +21,12 @@
- #include <linux/anon_inodes.h>
- #include <linux/poll.h>
- #include <linux/compat.h>
-+#include <linux/efi.h>
-+#include <linux/fs_struct.h>
-+#include <linux/init_syscalls.h>
-+#include <linux/major.h>
-+#include <linux/mount.h>
-+#include <linux/umh.h>
- 
- #include "tpm.h"
- 
-@@ -612,6 +618,132 @@ static struct miscdevice vtpmx_miscdev = {
- 	.fops = &vtpmx_fops,
- };
- 
-+#ifdef CONFIG_TCG_VTPM_PROXY_EFI
-+struct vtpm_proxy_helper {
-+	struct file *server;
-+	struct pid *pid;
-+	struct delayed_work timeout;
-+};
-+
-+static int __init vtpm_proxy_prepare_root(const char *path)
-+{
-+	const struct linux_efi_vtpm *table = __va(efi_vtpm.base);
-+	struct file_system_type *type;
-+	struct path root;
-+	struct file *file;
-+	loff_t pos = 0;
-+	ssize_t len;
-+	int rc;
-+
-+	type = get_fs_type("ramfs");
-+	if (!type)
-+		return -ENODEV;
-+	root.mnt = vfs_kern_mount(type, SB_KERNMOUNT, "ramfs", NULL);
-+	put_filesystem(type);
-+	if (IS_ERR(root.mnt))
-+		return PTR_ERR(root.mnt);
-+	root.dentry = root.mnt->mnt_root;
-+	set_fs_root(current->fs, &root);
-+	set_fs_pwd(current->fs, &root);
-+	mntput(root.mnt);
-+
-+	rc = init_mkdir("/dev", 0755);
-+	if (rc)
-+		return rc;
-+	rc = init_mknod("/dev/null", S_IFCHR | 0666,
-+			new_encode_dev(MKDEV(MEM_MAJOR, 3)));
-+	if (rc)
-+		return rc;
-+
-+	file = filp_open(path, O_WRONLY | O_CREAT | O_EXCL, 0500);
-+	if (IS_ERR(file))
-+		return PTR_ERR(file);
-+	len = kernel_write(file, table->data, efi_vtpm.size, &pos);
-+	/* Drop write access before kernel_execve() opens the executable. */
-+	__fput_sync(file);
-+	if (len < 0)
-+		return len;
-+	return len == efi_vtpm.size ? 0 : -EIO;
-+}
-+
-+static int __init vtpm_proxy_init_helper(struct subprocess_info *info,
-+					 struct cred *cred)
-+{
-+	struct vtpm_proxy_new_dev dev = { .flags = VTPM_PROXY_FLAG_TPM2 };
-+	struct vtpm_proxy_helper *helper = info->data;
-+	struct file *file;
-+	int rc;
-+
-+	rc = vtpm_proxy_prepare_root(info->path);
-+	if (rc)
-+		return rc;
-+
-+	file = vtpm_proxy_create_device(&dev);
-+	if (IS_ERR(file))
-+		return PTR_ERR(file);
-+	if (dev.fd || dev.tpm_num) {
-+		put_unused_fd(dev.fd);
-+		fput(file);
-+		return -EBUSY;
-+	}
-+
-+	/* Pin the proxy until registration finishes even if the helper exits. */
-+	helper->server = get_file(file);
-+	fd_install(dev.fd, file);
-+	cred->cap_bset = CAP_EMPTY_SET;
-+	cred->cap_inheritable = CAP_EMPTY_SET;
-+	helper->pid = get_task_pid(current, PIDTYPE_PID);
-+	return 0;
-+}
-+
-+static void __init vtpm_proxy_timeout(struct work_struct *work)
-+{
-+	struct vtpm_proxy_helper *helper = container_of(to_delayed_work(work),
-+						       struct vtpm_proxy_helper, timeout);
-+
-+	vtpm_proxy_fops_undo_open(helper->server->private_data);
-+}
-+
-+static int __init vtpm_proxy_register_efi_chip(struct vtpm_proxy_helper *helper)
-+{
-+	struct proxy_dev *proxy_dev = helper->server->private_data;
-+	struct tpm_chip *chip = proxy_dev->chip;
-+	bool timed_out;
-+	int rc;
-+
-+	INIT_DELAYED_WORK_ONSTACK(&helper->timeout, vtpm_proxy_timeout);
-+	schedule_delayed_work(&helper->timeout, 10 * HZ);
-+	rc = tpm_chip_register(chip);
-+	timed_out = !cancel_delayed_work_sync(&helper->timeout);
-+	destroy_delayed_work_on_stack(&helper->timeout);
-+	if (!rc && !timed_out && chip->nr_allocated_banks) {
-+		set_bit(STATE_REGISTERED_FLAG, &proxy_dev->state);
-+		dev_info(&chip->dev, "Registered EFI vTPM emulator\n");
-+		return 0;
-+	}
-+
-+	vtpm_proxy_fops_undo_open(proxy_dev);
-+	if (!rc)
-+		tpm_chip_unregister(chip);
-+	kill_pid(helper->pid, SIGKILL, 1);
-+	if (timed_out)
-+		return -ETIMEDOUT;
-+	return rc ?: -ENODEV;
-+}
-+
-+static int __init vtpm_proxy_start_helper(struct vtpm_proxy_helper *helper)
-+{
-+	static char *argv[] __initdata = { "/vtpm", NULL };
-+	struct subprocess_info *info;
-+
-+	info = call_usermodehelper_setup(argv[0], argv, NULL, GFP_KERNEL,
-+					 vtpm_proxy_init_helper, NULL, helper);
-+	if (!info)
-+		return -ENOMEM;
-+	return call_usermodehelper_exec(info, UMH_WAIT_EXEC);
-+}
-+#endif
-+
- static int __init vtpm_module_init(void)
- {
- 	int rc;
-@@ -619,7 +751,8 @@ static int __init vtpm_module_init(void)
- 	workqueue = create_workqueue("tpm-vtpm");
- 	if (!workqueue) {
- 		pr_err("couldn't create workqueue\n");
--		return -ENOMEM;
-+		rc = -ENOMEM;
-+		goto out;
- 	}
- 
- 	rc = misc_register(&vtpmx_miscdev);
-@@ -627,6 +760,25 @@ static int __init vtpm_module_init(void)
- 		pr_err("couldn't create vtpmx device\n");
- 		destroy_workqueue(workqueue);
- 	}
-+out:
-+#ifdef CONFIG_TCG_VTPM_PROXY_EFI
-+	if (efi_vtpm.size) {
-+		struct linux_efi_vtpm *table = __va(efi_vtpm.base);
-+		size_t len = PAGE_ALIGN(struct_size(table, data, efi_vtpm.size));
-+		struct vtpm_proxy_helper helper = {};
-+		int err = rc ?: vtpm_proxy_start_helper(&helper);
-+
-+		/* UMH_WAIT_EXEC has finished copying the executable to ramfs. */
-+		free_reserved_area(table, (void *)table + len, -1, "vTPM");
-+		if (!err)
-+			err = vtpm_proxy_register_efi_chip(&helper);
-+		if (err)
-+			pr_err("Cannot start EFI vTPM emulator: %d\n", err);
-+		if (helper.server)
-+			fput(helper.server);
-+		put_pid(helper.pid);
-+	}
-+#endif
- 
- 	return rc;
- }
+- [Medium] mana_drain_tx_cqs()
+  (drivers/net/ethernet/microsoft/mana/mana_en.c) computes `timeout =…
+- [Medium] The patch cuts the TX drain deadline from 120 s to a single 5
+  s window shared by all queues (MANA_TX_DRAIN_TIMEOUT).
+
+--
+
+net: mana: Avoid waiting on dead HWC after device reset
+
+This patch replaces the sleep-based TX drain in mana_dealloc_queues() with
+synchronous TX CQ polling under one shared 5 second deadline. If sends are
+still outstanding after that, the device is reset. A successful reset marks
+the HWC dead, so mana_hwc_send_request() fails fast and mana_fence_rqs()
+and the SHM teardown handshake are skipped.
+
+> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
+> index 735c771a2fb15..9ab441b653089 100644
+> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
+> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+
+[ ... ]
+
+> @@ -3806,19 +3812,60 @@ int mana_attach(struct net_device *ndev)
+>  	return 0;
+>  }
+>  
+> +#define MANA_TX_DRAIN_TIMEOUT	(5 * HZ)
+
+[Severity: Medium]
+Is 5 seconds long enough for a healthy but throttled device to complete
+the sends it already has queued?
+
+The commit message says:
+
+  The 5 seconds is not based on a hardware limit: in testing under
+  load, the outstanding completions had all arrived within about
+  100 ms.
+
+When this deadline expires, mana_dealloc_queues() calls
+mana_gd_dev_reset(). That does a function level reset via pcie_flr(),
+and on success hwc_dead is set.
+
+The driver supports a bandwidth clamp down to 100 Mbps through
+mana_shaper_set()->mana_set_bw_clamp(). Also, mana_start_xmit() leaves
+XDP frames out of BQL (cb->xdp). So an SQ can fill up to tx_queue_size,
+which can be as large as MAX_TX_BUFFERS_PER_QUEUE (16384).
+
+As an example, 16384 frames of 1500 bytes is about 24 MB per queue. At
+12.5 MB/s, a few such queues need well over 5 seconds to drain.
+
+In that case, could a normal ifdown, ethtool -L/-G or MTU change on a
+throttled port reset the whole PCI function? Every vPort and mana_ib
+user on that function would lose its hardware state. Later HWC commands
+would also fail fast until the HWC is recreated.
+
+This depends on the device delaying TX completions to match the clamp,
+which can't be confirmed from the driver source. The previous 120 second
+deadline made this case much less likely.
+
+> +#define MANA_TX_DRAIN_POLL_MS	300U
+> +
+> +static int mana_drain_tx_cqs(struct mana_port_context *apc,
+> +			     struct hw_channel_context *hwc)
+> +{
+> +	unsigned long timeout = jiffies + MANA_TX_DRAIN_TIMEOUT;
+> +	unsigned int delay_ms = 1;
+> +	struct mana_cq *tx_cq;
+> +	struct mana_txq *txq;
+> +	int i, pending = 0;
+> +
+> +	while (!READ_ONCE(hwc->hwc_dead) && time_before_eq(jiffies, timeout)) {
+
+[Severity: Medium]
+Can this loop return 0 without polling the CQs even once?
+
+pending starts at 0, and the deadline is checked before the first pass.
+The task could be preempted, or the guest vCPU stalled (for example
+during host servicing), for more than 5 seconds between computing
+timeout and the first time_before_eq() check. In that case the loop
+body never runs and mana_drain_tx_cqs() returns 0.
+
+mana_dealloc_queues() then treats this as "all sends completed":
+
+    pending = mana_drain_tx_cqs(apc, hwc);
+
+    if (pending && !READ_ONCE(hwc->hwc_dead)) {
+
+As a result, mana_gd_dev_reset() is skipped and hwc_dead is not set.
+The loop that follows still unmaps and frees every SKB on
+txq->pending_skbs and forces pending_sends to 0.
+
+If the device really is stuck here, its TX buffers get unmapped without
+a reset and without any check that the device is idle. The later
+teardown commands, starting with mana_disable_vport_rx(), then wait the
+full hwc_timeout with RTNL held.
+
+The old code checked atomic_read(&txq->pending_sends) again after its
+wait loop, whether or not the timeout had expired. Would a do/while, or
+computing the return value from pending_sends after the loop, close
+this gap?
+
+> +		if (pending) {
+
+[ ... ]
+
+> +		if (!pending)
+> +			break;
+> +	}
+> +
+> +	return pending;
+> +}
+
+[ ... ]
+
 -- 
-2.47.3
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221092651.1743799-1-sahilchandna%40linux.microsoft.com
