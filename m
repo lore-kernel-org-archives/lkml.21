@@ -1,65 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.30.2.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798107036;
-	b=UOUQrKXm6oagVm2KAT/1LqsIrYVDy8KXxCZ8hX9fHZSD8+kxs+2txFjA1rzMdZXH2Syg
-	 sFf4c2LZFfrJcoj01BVDZ7Yct5lR3jR8sMerJ8YCKePBEucXofXUCP0Y1Cf5YsYzRGiOC
-	 zNzrKNDq58VmDDqD5QGO4j0PodF/tlfBmTh5Fs+XV88WL1kPGmJ6btcpjJRoqiqt76Kq5
-	 crR1losOujpp0svJeoR2R2gyTUtthZ/xonr/9G0pvJXmLxC3/i9nNvvUgFCnQpRahCqF0
-	 CnHT0ijJqB8My5Lw4I7Gk+T6c0fC2jXW85wARZKcqPyy6cbmeFTU8/UnOnqP2YAVGNw==
+	t=1798107061;
+	b=mcWrLF10/KsMTN29rdDyBh5FLsewpqMfzxLvUASnaZ5O3cYsE7f0SFRahU3roHvLBVPT
+	 ybNtHp340lDlNUTxf/qKq1CZ4QxDgSaS0ijuIyMRIC0qzIAOsTAeOPEsy+CyoQQ7dT988
+	 Ny6/8Wryxt6oRHluwt/YpNU8xPRqAGHqaUmaZXcJdfYkdN8dKPDbYI/i5Gju8XEXIeF4k
+	 ahQlSxHKQqTS0dKQ+R0FHVndaaxapa8qUFQvFWMEdPGqSFWqNorL6EDc3kHcN7NV6vMF1
+	 Q5ZYERj3VP7krlpr3e/urRjCB4sDtrzvjt8fBON/X2psyfkDSGG9oWYNyq06L7VeJMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798107036;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ALUJPSU58HzYhcmJJq866ZFb6rmZ3we+02h3WOxPBcg=;
-	b=LpociZ8qZGxSENrdH3WSER89b+FMcuNdG4nlmHPPC4h/xzeqv5ubqCCoJp6gnT+tF60F
-	 EOuERGSi1OHmhFSOwwfaPUAGxabya1spVa6HJlgQD2KpzN8q/9PzLmQuJkZQm+jyen3Gl
-	 lELk8mVnziUWqehiqN7gVPQ/gUYXgRU4KlUrdhc8z9Xql/yIkrLE6vaDdeSUGVrAJ6SfG
-	 RCbwV3pCOQkUsf/WI644FJYzRNWmxsI0153CG10WfhfoZFbC09JOvqmO9TD3DQ/Ettq6D
-	 xIbGnVVwDZIhVsYlkNH1TVQt9Bn9K8ZOZXWc0wqJM7ti7BwgoSsqEAVLSRRKNteiPgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798107061;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=t07OT4FecLncZAVDY/08Lzo2/x91iyqJivKH+dahr5o=;
+	b=s/o+1yTR/jIgfLxlJ+dX843CobzQ80iUK493Z+lcjPbWtaL5mmnHbYfdRboWpLlT1Hqx
+	 NOKKACTuxYdz9bRX+QAT26oBf3LWrXKmB+Y3cG5Eoixm9FzFDYfxiv9OS4b3bcy9llsS+
+	 4x/cFdwW9j5fwJLnwhWCEQef65cLWdZXaYVMgdmufbRETUfpz3lJ/uDgG5Ybld6RflY+w
+	 /diHz/OUYL8RaqgzJu/YawY7scNln9KuH4L23FwvdUFyNfNm++G9JDTEzPCNDicMC/Ivj
+	 698zBj8pbzFPmh8Q0TW2+XbbzwbeqqTXMQiyh2xcHgIQfnovajgU76dZYAonCs/+mTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3Hd21qI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=csail.mit.edu;
+	spf=pass smtp.mailfrom=csail.mit.edu;
+	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b="l58/SHkL";
+	arc=none smtp.remote-ip=128.30.2.78
+Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B52C2606A327;
-	Thu, 24 Dec 2026 10:10:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9F9C606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 10:11:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9F9C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csail.mit.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csail.mit.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3Hd21qI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AF9F1F000DA;
-	Thu, 24 Dec 2026 10:10:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798107036;
-	bh=ALUJPSU58HzYhcmJJq866ZFb6rmZ3we+02h3WOxPBcg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=f3Hd21qIXTo+RZzHkGym/WVEVUCdyUBibqMNpyxcnvipUj92SkOFw3Vc9aSa0ZKDU
-	 X8AOCCG1GOB1hur2ae3Pmrg+Z7deX8D5BjiCWCabMc2UuOhjPjIjV/DeVrU7mVQY8h
-	 TK0hKCX1jRMup8PK0iQ121rFIH6YPnZLdm9LMkIw2EawF5BPKqxkRTLzjwvEtDPk2p
-	 PJa7Ev7aiL96ATf2ruaTqtLGGQGfikAGQvXj3mAh9eMxBdg0mBE7+ce7q3ku4aXfeb
-	 UKh891+HIV7KK6kkfcD9UnuvUeB5Xs5NxzOhchEtN7iB/Ef5eFEzcCGXxB6nCv8TTx
-	 oy7CcxZvfokHA==
-Date: Thu, 24 Dec 2026 11:10:33 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Han Gao <gaohan@iscas.ac.cn>
-Cc: Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>, 
-	Chao Wei <chao.wei@sophgo.com>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
-	Thomas Gleixner <tglx@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
-	Manivannan Sadhasivam <mani@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
-	Richard Cochran <richardcochran@gmail.com>, Chen Wang <unicorn_wang@outlook.com>, devicetree@vger.kernel.org, 
-	sophgo@lists.linux.dev, linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, 
-	linux-pci@vger.kernel.org, linux-riscv@lists.infradead.org, Icenowy Zheng <uwu@icenowy.me>, 
-	Yao Zi <me@ziyao.cc>, Han Gao <rabenda.cn@gmail.com>, netdev@vger.kernel.org
-Subject: Re: [PATCH 09/12] dt-bindings: PCI: sophgo,sg2042: Allow numa-node-id
-Message-ID: <20261224-sloppy-stoat-of-joy-8d669b@quoll>
-References: <20261216-sg2042-pisces-v1-0-f0466c2bda53@iscas.ac.cn>
- <20261216-sg2042-pisces-v1-9-f0466c2bda53@iscas.ac.cn>
+	dkim=pass (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=l58/SHkL
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=outgoing.csail.mit.edu; s=test20231205; h=In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
+	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=t07OT4FecLncZAVDY/08Lzo2/x91iyqJivKH+dahr5o=; t=1798107060; x=1798971060; 
+	b=l58/SHkLo8Do6QzfAc4gNlLP0m5aa+8cKwhS9QpOxKvQzsNDDbMLu9aauXPR9uvWGUy/AXkYmW1
+	S4hrbKQO+5vI4fidfEpOPaqOucfPQCSm+3JVmV/SeUcttcNCNeeIk0kaY0KCWVnhZWY2oFHG0VBbh
+	THKjeMl79IyXEjk4Gfl8GHDVx7hZfc7TPwxC4z47a4cFriwZJeVlIce6Uqrjwrf2oXO45wuKwD65Z
+	ozi41ixfk0/PYQ6oDd4tZtNmOXr1zNp36QHRw+zU2giRql5Ayw3V2op0pCGB08yz74DiNGnvkVh3E
+	Um8RkcivduQ1ke+1PiodTVguY85ZdITV2F+w==;
+Received: from [167.220.238.211] (helo=csail.mit.edu)
+	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.95)
+	(envelope-from <srivatsa@csail.mit.edu>)
+	id 1xgfml-0029pl-Km;
+	Thu, 24 Dec 2026 05:11:00 -0500
+Date: Thu, 24 Dec 2026 15:40:54 +0530
+From: "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>
+To: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+Cc: linux-kernel@vger.kernel.org, cocci@inria.fr, nicolas.palix@imag.fr,
+	Julia.Lawall@inria.fr, tglx@kernel.org, peterz@infraded.org
+Subject: Re: [PATCH v2] scripts/coccinelle: add check for cpuhp state name
+ suffixes
+Message-ID: <ayzvrmNSQx1UvjUZ@csail.mit.edu>
+References: <20261215071648.2139421-1-ptsm@linux.microsoft.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,32 +69,131 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216-sg2042-pisces-v1-9-f0466c2bda53@iscas.ac.cn>
+In-Reply-To: <20261215071648.2139421-1-ptsm@linux.microsoft.com>
 
-On Wed, Dec 16, 2026 at 08:45:42PM +0800, Han Gao wrote:
-> Allow each SG2042 PCIe host controller to specify its local NUMA node.
+On Mon, Dec 14, 2026 at 11:16:48PM -0800, Prasanna Kumar T S M wrote:
+> CPU hotplug state names passed to cpuhp_setup_state*() are exposed via
+> /sys/devices/system/cpu/hotplug/states. Several callers pass phase
+> suffixes that do not match the cpuhp_state phase they register under.
 > 
-> Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+> Add a Coccinelle report-mode script to flag mismatches between the
+> registered enum cpuhp_state and the state name suffix.
+> 
+> There are several cpuhp_setup_state*() callers intentionally use
+
+nit: callers who intentionally (missing 'who')
+
+> descriptive names (such as scs:scs_cache or x86/splitlock) without a
+> :<phase> suffix. Flagging every name that lacks a phase suffix produces
+> false-positive noise in make coccicheck. So restrict the check to names
+> that end with a known phase suffix that conflicts with the registered
+> cpuhp_state.
+> 
+> Signed-off-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+
+Tested-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
+
+Regards,
+Srivatsa
+
 > ---
->  Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml | 4 ++++
->  1 file changed, 4 insertions(+)
+> Changes in v2:
+> 1. Expanded the function names instead of using regexp. With this
+> change, the script completes in ~14 seconds while v1 took ~13 minutes in
+> my setup.
+> 2. Suffix ":offline" is also accepted when teardown callback is
+> available and startup is not available.
 > 
-> diff --git a/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml b/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
-> index ab482488b0475368cd85b86698d6f82d94eea8c0..8259d46e836ebb30227ed02e98b38d08200c9655 100644
-> --- a/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
-> +++ b/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
-> @@ -34,6 +34,10 @@ properties:
->  
->    msi-parent: true
->  
-> +  numa-node-id:
-
-: true
-
-You do not need to redefine standard properties.
-
-Best regards,
-Krzysztof
-
+>  scripts/coccinelle/api/cpuhp_state_name.cocci | 78 +++++++++++++++++++
+>  1 file changed, 78 insertions(+)
+>  create mode 100644 scripts/coccinelle/api/cpuhp_state_name.cocci
+> 
+> diff --git a/scripts/coccinelle/api/cpuhp_state_name.cocci b/scripts/coccinelle/api/cpuhp_state_name.cocci
+> new file mode 100644
+> index 000000000000..82d6d4c614d7
+> --- /dev/null
+> +++ b/scripts/coccinelle/api/cpuhp_state_name.cocci
+> @@ -0,0 +1,78 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/// Check that CPU hotplug state names match their cpuhp_state phase.
+> +//
+> +// Confidence: Medium
+> +// Options: --no-includes
+> +
+> +virtual report
+> +
+> +@r@
+> +expression state, label, invoke, startup, teardown, multi;
+> +position p;
+> +@@
+> +(
+> +  cpuhp_setup_state@p(state, label, startup, teardown)
+> +|
+> +  cpuhp_setup_state_cpuslocked@p(state, label, startup, teardown)
+> +|
+> +  cpuhp_setup_state_nocalls@p(state, label, startup, teardown)
+> +|
+> +  cpuhp_setup_state_nocalls_cpuslocked@p(state, label, startup, teardown)
+> +|
+> +  cpuhp_setup_state_multi@p(state, label, startup, teardown)
+> +|
+> +  __cpuhp_setup_state@p(state, label, invoke, startup, teardown, multi)
+> +|
+> +  __cpuhp_setup_state_cpuslocked@p(state, label, invoke, startup, teardown, multi)
+> +)
+> +
+> +@script:python depends on report@
+> +state << r.state;
+> +label << r.label;
+> +startup << r.startup;
+> +teardown << r.teardown;
+> +p << r.p;
+> +@@
+> +PHASE_SUFFIXES = (
+> +    ":prepare",
+> +    ":dead",
+> +    ":starting",
+> +    ":dying",
+> +    ":online",
+> +    ":offline",
+> +    ":predown",
+> +)
+> +
+> +s = state.strip()
+> +n = label.strip()
+> +if n.startswith('"') and n.endswith('"'):
+> +    n = n[1:-1]
+> +    expected = None
+> +    if s.endswith(("_PREPARE", "_PREP")):
+> +        expected = (":prepare",)
+> +    elif s == "CPUHP_BP_PREPARE_DYN":
+> +        su = startup.strip()
+> +        td = teardown.strip()
+> +        if su == "NULL" and td != "NULL":
+> +            expected = (":dead",)
+> +        elif su != "NULL":
+> +            expected = (":prepare",)
+> +        else:
+> +            expected = (":prepare", ":dead")
+> +    elif s.endswith("_DEAD"):
+> +        expected = (":dead",)
+> +    elif s.endswith("_STARTING"):
+> +        expected = (":starting",)
+> +    elif s.endswith("_DYING"):
+> +        expected = (":dying",)
+> +    elif s.endswith("_ONLINE") or s == "CPUHP_AP_ONLINE_DYN":
+> +        su = startup.strip()
+> +        td = teardown.strip()
+> +        if su == "NULL" and td != "NULL":
+> +            expected = (":offline", ":online")
+> +        else:
+> +            expected = (":online",)
+> +
+> +    if expected and n.endswith(PHASE_SUFFIXES) and not n.endswith(expected):
+> +        coccilib.report.print_report(p[0],
+> +            f"WARNING: cpuhp state {s} uses name \"{n}\" (expected suffix {expected})")
+> -- 
+> 2.49.0
+> 
