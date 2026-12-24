@@ -1,80 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798112124;
-	b=3vAb7bvTD7lvh8jw5lgBFkdytHrnqZGTuDW/O1JkGgkwMe+LrvgzNc409FGeJDw1j8Pb
-	 Ic/WChbipN7oM8BMS80uM27JjUvRCrWSMJ+W9CjsYKr923ggpUckHsvQGmxUcqlFgqtXr
-	 Hps4l4R+t1qobxUXoE5FfWh5dn9lbz1cbFIqUxLY/hS6FtYJK6es1ME0XU0IAEuP+oq6y
-	 rkpCwaGARaZBRdxZFgXoI7IfbYTQmwTO10pU9RcY7N6ACR+7IP5pH0au1auc2WwhUeVAI
-	 sIpwY9hlJdBbDHh4xw0477yQiKsLUV3LAMAonDv1kF+/YS3egH+CIbFtbfPR2YbN/qQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798112124;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=cdHqNPqavAWb2pnBoQjoSGaf+Qx9H8+TVnZ7fg14mok=;
-	b=kMPAaTkbMmWMlOWUelsgFCDxjlETAOHgyiyk/Lkn9VgDvSAemFpu+aHtIsspJ8Es8Gem
-	 AwsoCcaL9o5aJwL0P8x4GbT8n4MIQ7GUZstWRKaTtFOiyYaGIThxK/dM1EbxgDd6w+iwl
-	 //YKl9g+ZP5hdPozVGjsmo9BqaE4bYZt4nC8O2xQYVUTBSkRyklL/LF88WrX3oPAwf49c
-	 O6M0/HPxk4d95b4fx9vujvXg1pLRySMXkZlTLq19HyH8hZH0FuY+S5d4Zof+IEJJEFH4U
-	 IFwfXFQutjhjOYSG/kYFiMwB6KJ9VZ9ItDCCFqrXV1iWN3eFmk1oW73JAFClzCLmVlQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d7AcWCL+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88358606A31A;
-	Thu, 24 Dec 2026 11:35:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.76.5.236
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798112152;
+	b=YoZjGEUQ0oWFN1/q4Kimoi81FbCbLaKS2vmAQOB5PcwfJAsJbHVVHhg9xt8i679WoCWp
+	 PmpJm7RNnB14vK/cLUHGh50ulTFkyLWD+Vknn4g+WAI+DEpjFbCZJhn1fjQqR4jChVbHs
+	 oOnSstXT+Ok0TVz/OctdM7a6t56nIdv6Do3j8Q+k+Lccv+rMhMQuQ/iveRHZVbwZLPSw9
+	 XmrCC0ayxmUYCtdHW3w0aTW1vc6aUBZJBL+z5HeTVBfdN2zQ5xHfHz5JJkYz74FloPPxi
+	 pf5AweXa2n3+H7vVEll+7E7B/3h7DFLOgwzntWFFsKn2kD1NiLhiKMk5++TJ68KtfEQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798112152;
+	h=DMARC-Filter:X-MD-Sfrom:X-MD-SrcIP:From:To:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 DKIM-Signature;
+	bh=w83ksVZ/aXnv1w4/kBsKjTO7yHGAty/f9ze6+PbUQRA=;
+	b=sRgi7qbiG7J0vQDmybmN+JNYo3gXchUBNHUj0/Kelrrk6qCYGx0pPr/WosHMq4gEpqTb
+	 Wv1oaU4a0HRSQOeayekwKYUHCfzwk2wDTEBLfOMODgaaG8j/f7kbBaZK9vHmgvOVUu6z7
+	 zshOUkWHikyfgHAmNwoRWF//6hoDPdmyfJat5/4/6/Uv4u4QJFjQeLEV9DAtBQjuTNt73
+	 i0GKckDeQsMPImMNA/zp61x1FSR8apuCsCd2aFW45w61qCtdZaDdCxO+cPka81dhhc0ge
+	 4dG3U1fgT+aPPBQtTz1KgXxsPHvhFInG76axdQ3cuAfp/3PwGk1S4v8aOv6ZqimiCQw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=baidu.com;
+	spf=pass smtp.mailfrom=baidu.com;
+	dkim=pass header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=CQ+l9q94;
+	arc=none smtp.remote-ip=180.76.5.236
+Received: from outbound.baidu.com (outbound.baidu.com [180.76.5.236])
+	by smtp.subspace.kernel.org (Postfix) with SMTP id 8748C606A31F;
+	Thu, 24 Dec 2026 11:35:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8748C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=baidu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baidu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d7AcWCL+
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798112124;
-	b=CHPe+3IRKvq3UzevPQtcetVAEwOSRDqhdAJdLAlIHPBt/kDjtGEkIJlkhSYcI8a3yEVW
-	 DZRIFTlPYw44Ow90Jcdb6WtE9E6gKE3UhfwXujEi1plsZD4fB1ySaE4xS1fJ/NCE2rhIU
-	 lAKIWP+/NB6eonIV3u8Agv6y4uUcoKOMpHyAeUAsL9IPADHR2n+/6+hEjVd/u+oAU1tf1
-	 d7MvBpAkITfsA+NEYDlZdCVBZo7UyC3p5kHLm4cLInlXgbQRAyGRWmT/QFU/Pv6quggSa
-	 tohEQwFSM6iscLUKFwikEynYkPf/fGO7JuarmtI3mQm5yjbqidGdsoKvgkTBJ6PQlcA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798112124;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=cdHqNPqavAWb2pnBoQjoSGaf+Qx9H8+TVnZ7fg14mok=;
-	b=LF8vWgbRkOKH7XLsA3AbyCUWj8tv0s2sra2PCmCmeeM8B4QkWlNuLVUMLT3CFTL4+Ih/
-	 fFUGK8Stb5dOHDNZYCPPPBgUFvAg+b0XbdY2/Vu0CfasA7yW23WcTjTjbws5Is/g8to7j
-	 QTsC7CALYgWunnc8fzHtv0a+Ig452CqZhPNvvqta6cLu+BfUudhU6Yj3df5RXiQX9XFjE
-	 Tbkr34cieaQ/t1cFUbUN1Xl7BbeMRm54upqyQSqz4i5/W+B7Ll+fDFE5WxeQffVj7y+et
-	 3UXOj7AaO+Ey7H6J0Vbjo1KRCRafYP7w+lCxgoU4mzJw6Jty4VfFPj5H3MSIVhi4OHQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C18771F000D9;
-	Thu, 24 Dec 2026 11:35:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798112124;
-	bh=cdHqNPqavAWb2pnBoQjoSGaf+Qx9H8+TVnZ7fg14mok=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=d7AcWCL+/fNq7+q0ZeycwG1MD/qFDZjP5PFasDB4x6rUAUmNHLLB8cdUbZcX9AGaO
-	 4tKteNswqwbsXCSMvdOx14Ia0FsYON9juNeo0gxkM1FsjyyR0kSYW/NYbDRePKQDGx
-	 2sCZ26RMmdSpcBu+j4VjBU02Y6KWI+25i5lPGTx4Fiw3RWJBCrAelhmhGnH6ebHENa
-	 UnoMixwz51xL6WNCA5y3VilkWGzBA55mg331w2COmL61SGXlAwEGv204HnoBXjtebF
-	 rEYaTQhmjv5ASQ99oUruX1OAc3ayTo99x6eG1WmT54Gri7t6lZ6pfxKBLMjAJMWEvv
-	 LIm+kg4xZIWUQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4DDFB574FD;
-	Thu, 24 Dec 2026 11:35:23 +0000 (UTC)
-From: Bobek Brzeczyszczykiewicz via B4 Relay <devnull+admin.roadbobek.com@kernel.org>
-Subject: [PATCH v4 0/3] usb/phy: sunxi: Assert reset before deasserting on
- init
-Date: Thu, 24 Dec 2026 22:36:31 +1100
-Message-Id: <20261224-usb-sunxi-reset-fix-v4-0-efb9ae349374@roadbobek.com>
+	dkim=pass (2048-bit key, unprotected) header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=CQ+l9q94
+X-MD-Sfrom: lirongqing@baidu.com
+X-MD-SrcIP: 172.31.3.11
+From: "Li,Rongqing" <lirongqing@baidu.com>
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	"linux-rtc@vger.kernel.org" <linux-rtc@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: =?gb2312?B?tPC4tDogW1BBVENIXSBydGM6IGludGVyZmFjZTogc2tpcCB0aGUgUlRDIHJl?=
+ =?gb2312?B?YWQgaW4gcnRjX3RpbWVyX2RvX3dvcmsoKSBvbiBhbiBlbXB0eSBxdWV1ZQ==?=
+Thread-Topic: [PATCH] rtc: interface: skip the RTC read in rtc_timer_do_work()
+ on an empty queue
+Thread-Index: AQHdbPiRphbXY2TorUaS2iV2QR4S6LdsW8lA
+Date: Thu, 24 Dec 2026 11:35:44 +0000
+Message-ID: <81502268571843f8826448618396fd20@baidu.com>
+References: <20261105073742.2193-1-lirongqing@baidu.com>
+In-Reply-To: <20261105073742.2193-1-lirongqing@baidu.com>
+Accept-Language: zh-CN, en-US
+Content-Language: zh-CN
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+Content-Type: text/plain; charset="gb2312"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,129 +62,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33NQQ7CIBAF0KsY1mIYmNLWlfcwLoCOisZioG1qT
- O8u1Y0xjcs/+fP+kyWKnhLbrp4s0uCTD20OuF4xdzbtibhvcmZSSA0AJe+T5alvR88jJer40Y+
- 8ASOEAERhapY/75Hy+a3uD5+censh183U3Dj71IX4eM8OMPf+LwzABXfSlpoEVUiwi8E0Nli6b
- ly4sXllkF+OVMuOzA5SAY0yGmuNS476doplR2WnKgqHStd4LKtfZ5qmF7IhSnRcAQAA
-X-Change-ID: 20261117-usb-sunxi-reset-fix-d1a0001440a9
-To: Bin Liu <b-liu@ti.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, 
- Philipp Zabel <p.zabel@pengutronix.de>, Felipe Balbi <balbi@ti.com>, 
- Hans de Goede <hansg@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Maxime Ripard <mripard@kernel.org>, 
- Kishon Vijay Abraham I <kishon@kernel.org>, 
- Andre Przywara <andre.przywara@arm.com>
-Cc: linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
- linux-phy@lists.infradead.org, 
- Bobek Brzeczyszczykiewicz <admin@roadbobek.com>, 
- Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798112191; l=3927;
- i=admin@roadbobek.com; s=20261117; h=from:subject:message-id;
- bh=DEaXNBHYv58igBq4PaxIFszGz2SqrWYcBto57CKSJbE=;
- b=jiUOQ0qERqtvgO9df4GsSCIqOC9cabpDoWtQ+vLwqQu+OdLnpneVBbVOFggwzC1roWK2KXLdg
- icZa6R7Owf+CjOkKOFbLwgOnnrrk57kyCtrvs3Ul/fm2uUPxEiKz9ZG
-X-Developer-Key: i=admin@roadbobek.com; a=ed25519;
- pk=TcWSTwITMylwCZLYbw80sv2LQx1zButqiT90TFVvhas=
-X-Endpoint-Received: by B4 Relay for admin@roadbobek.com/20261117 with
- auth_id=1548
-X-Original-From: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
-Reply-To: admin@roadbobek.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=baidu.com;
+	s=selector1; t=1798112147;
+	bh=w83ksVZ/aXnv1w4/kBsKjTO7yHGAty/f9ze6+PbUQRA=;
+	h=From:To:Subject:Date:Message-ID:Content-Type;
+	b=CQ+l9q94uA4jxp/Jc6GKtfFx+jdJLE6DbB/UmNPzKhi03AueYHJwljQTCPRFpC1v1
+	 1NcC/CfcipwMo/jlm8kLyZ/W+AGI2zYew4rXpZBZcPGjaUe0xiqBMJvyCs52w8yAn4
+	 Z+qJrtdnei+UbDvn06DwMqOoAtrJo/omkvS+bfNcZfDB72gHjXn30zm8CycsC0wnUj
+	 ZdUD8eYy2HZFZHdBcALY+Ee+2D/2I1e1gGlcWzOFOfrWWwte9X+mVwyzHB+89S6/DL
+	 MYe7AIJwfVwrU7E5UhOQllXK06vnEnRz69pHJ8wT2BmVExwCJ4031hVwQRH7LxX1x2
+	 q29bsc79kH6rA==
 
-When a bootloader such as U-Boot (for example with
-CONFIG_USB_MUSB_HOST=y) initializes USB host mode and boots Linux
-without stopping USB first, both the MUSB controller and USB PHY
-reset lines are already deasserted when Linux probes them.
-
-Because reset_control_deassert() alone is a no-op on an already
-deasserted reset line, stale hardware register state persists across
-boot. On Allwinner A33, MUSB stays wedged in a_wait_bcon with
-DevCtl=0x99, Power=0xf0, and a frozen Frame counter even across
-hot-unplug and replug.
-
-This series ensures both the MUSB controller and USB PHYs are reset
-cleanly regardless of prior bootloader state, and fixes a related
-PHY2 clock reference imbalance spotted during review:
-
-- Patch 1 briefly asserts glue->rst before deasserting it in
-  sunxi_musb_init().
-- Patch 2 asserts all PHY resets in sun4i_usb_phy_probe() before
-  registering the PHY provider, avoiding disrupting shared PHY2 on SoCs
-  with needs_phy2_siddq.
-- Patch 3 fixes a pre-existing phy2->clk2 reference imbalance in
-  sun4i_usb_phy_init() on SoCs with needs_phy2_siddq.
-
-Tested on an Allwinner A33 Q8 tablet (Laser MID-786).
-
-Signed-off-by: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
----
-Changes in v4:
-- Drop the unrelated devm_reset_control_get_exclusive() renames from
-  Patches 1 and 2 to keep the Fixes commits minimal (Manivannan
-  Sadhasivam).
-- Drop the unnecessary usleep_range(10, 20) from sun4i_usb_phy_probe()
-  and update the error log string to "Error asserting PHY reset"
-  (Manivannan Sadhasivam).
-- Collect Reviewed-by tag from Manivannan Sadhasivam on Patch 3.
-- Link to v3: https://patch.msgid.link/20261125-usb-sunxi-reset-fix-v3-0-855c43694f78@roadbobek.com
-
-Changes in v3:
-- Check the return value of reset_control_assert(glue->rst) in
-  sunxi_musb_init() and jump to error_clk_disable on failure
-  (Philipp Zabel).
-- Link to v2: https://patch.msgid.link/20261123-usb-sunxi-reset-fix-v2-0-4e51d3a64964@roadbobek.com
-
-Changes in v2:
-- Use devm_reset_control_get_exclusive() in both sunxi_musb_probe() and
-  sun4i_usb_phy_probe() (Philipp Zabel).
-- Move the USB PHY reset assertion from sun4i_usb_phy_init() to
-  sun4i_usb_phy_probe() so initializing PHY2 on SoCs with
-  needs_phy2_siddq does not reset an already active shared PHY2.
-- Add Fixes tags to both reset patches.
-- Add Patch 3 fixing the pre-existing phy2->clk2 clock reference
-  imbalance in sun4i_usb_phy_init().
-- Link to v1: https://patch.msgid.link/20261117-usb-sunxi-reset-fix-v1-0-c2b76e0e84e1@roadbobek.com
-
-To: Bin Liu <b-liu@ti.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Chen-Yu Tsai <wens@kernel.org>
-To: Jernej Skrabec <jernej.skrabec@gmail.com>
-To: Samuel Holland <samuel@sholland.org>
-To: Philipp Zabel <p.zabel@pengutronix.de>
-To: Felipe Balbi <balbi@ti.com>
-To: Hans de Goede <hansg@kernel.org>
-To: Vinod Koul <vkoul@kernel.org>
-To: Neil Armstrong <neil.armstrong@linaro.org>
-To: Manivannan Sadhasivam <mani@kernel.org>
-To: Maxime Ripard <mripard@kernel.org>
-To: Kishon Vijay Abraham I <kishon@kernel.org>
-To: Andre Przywara <andre.przywara@arm.com>
-Cc: linux-usb@vger.kernel.org
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-sunxi@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-phy@lists.infradead.org
-
----
-Bobek Brzeczyszczykiewicz (3):
-      usb: musb: sunxi: Assert reset before deasserting on init
-      phy: sun4i-usb: Assert PHY resets in sun4i_usb_phy_probe()
-      phy: sun4i-usb: Fix phy2->clk2 reference imbalance in sun4i_usb_phy_init()
-
- drivers/phy/allwinner/phy-sun4i-usb.c | 19 ++++++++++++++++++-
- drivers/usb/musb/sunxi.c              |  5 +++++
- 2 files changed, 23 insertions(+), 1 deletion(-)
----
-base-commit: 666539eecdf4db623f5e3c3e55cf9f2dfad24aa4
-change-id: 20261117-usb-sunxi-reset-fix-d1a0001440a9
-
-Best regards,
---  
-Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
-
-
+DQo+IA0KPiBGcm9tOiBMaSBSb25nUWluZyA8bGlyb25ncWluZ0BiYWlkdS5jb20+DQo+IA0KPiBB
+ZnRlciBydGNfc2V0X3RpbWUoKSwgdGhlIFJUQyBjb3JlIHNjaGVkdWxlcyBydGMtPmlycXdvcmsg
+dG8gcmUtcmVhZCB0aGUgY2xvY2sNCj4gYW5kIHJlcHJvY2VzcyB0aGUgdGltZXIgcXVldWUuDQo+
+IA0KPiBXaGVuIHRoZSB0aW1lciBxdWV1ZSBpcyBlbXB0eSwgdGhlcmUgaXMgbm8gdGltZXIgdG8g
+ZXhwaXJlIGFuZCBubyBuZXh0IGFsYXJtDQo+IHRvIHByb2dyYW0sIHNvIHJlYWRpbmcgdGhlIFJU
+QyBpcyB1bm5lY2Vzc2FyeS4gSG93ZXZlciwgYW4gUlRDIHJlYWQgY2FuIHRha2UNCj4gdXAgdG8g
+M21zIG9uIHNvbWUgc3lzdGVtcywgYmxvY2tpbmcgdGhlIENQVSBmb3IgYSBzaWduaWZpY2FudCBh
+bW91bnQgb2YNCj4gdGltZS4gRXZlbiBvbiBmYXN0ZXIgc3lzdGVtcywgaXQgY2FuIHN0aWxsIHRh
+a2UgYXJvdW5kIDUwdXMuDQo+IA0KPiBDaGVjayB3aGV0aGVyIHRoZSB0aW1lciBxdWV1ZSBpcyBl
+bXB0eSB1bmRlciBvcHNfbG9jayBiZWZvcmUgcmVhZGluZyB0aGUNCj4gUlRDLiBJZiBpdCBpcyBl
+bXB0eSwgcmVsZWFzZSB0aGUgbG9jayBhbmQgcmV0dXJuIGltbWVkaWF0ZWx5Lg0KPiANCg0KUGlu
+ZywgdGhhbmtzDQoNCltMaSxSb25ncWluZ10gDQoNCg0KPiBTaWduZWQtb2ZmLWJ5OiBMaSBSb25n
+UWluZyA8bGlyb25ncWluZ0BiYWlkdS5jb20+DQo+IC0tLQ0KPiAgZHJpdmVycy9ydGMvaW50ZXJm
+YWNlLmMgfCA1ICsrKysrDQo+ICAxIGZpbGUgY2hhbmdlZCwgNSBpbnNlcnRpb25zKCspDQo+IA0K
+PiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9ydGMvaW50ZXJmYWNlLmMgYi9kcml2ZXJzL3J0Yy9pbnRl
+cmZhY2UuYyBpbmRleA0KPiA5NjYyNmY4Li5hNjViNTk0IDEwMDY0NA0KPiAtLS0gYS9kcml2ZXJz
+L3J0Yy9pbnRlcmZhY2UuYw0KPiArKysgYi9kcml2ZXJzL3J0Yy9pbnRlcmZhY2UuYw0KPiBAQCAt
+OTc3LDYgKzk3NywxMSBAQCB2b2lkIHJ0Y190aW1lcl9kb193b3JrKHN0cnVjdCB3b3JrX3N0cnVj
+dCAqd29yaykNCj4gIAkJY29udGFpbmVyX29mKHdvcmssIHN0cnVjdCBydGNfZGV2aWNlLCBpcnF3
+b3JrKTsNCj4gDQo+ICAJbXV0ZXhfbG9jaygmcnRjLT5vcHNfbG9jayk7DQo+ICsJaWYgKCF0aW1l
+cnF1ZXVlX2dldG5leHQoJnJ0Yy0+dGltZXJxdWV1ZSkpIHsNCj4gKwkJcG1fcmVsYXgocnRjLT5k
+ZXYucGFyZW50KTsNCj4gKwkJbXV0ZXhfdW5sb2NrKCZydGMtPm9wc19sb2NrKTsNCj4gKwkJcmV0
+dXJuOw0KPiArCX0NCj4gIGFnYWluOg0KPiAgCWVyciA9IF9fcnRjX3JlYWRfdGltZShydGMsICZ0
+bSk7DQo+ICAJaWYgKGVycikgew0KPiAtLQ0KPiAyLjkuNA0KDQo=
