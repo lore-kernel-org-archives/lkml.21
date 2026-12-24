@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798139822;
-	b=monc7/PAex/oHueRZf637vVIds+NOcayfbQaQvybwlGX2DpOIUQYUGt/zknlme523AzT
-	 f7qs96vtVlOFMBvi6r7CYlo97T7FNmqRbyDmeRtvG+1FwVXoGZqb9a2FLBWlMynaVmvBB
-	 RlhXA69//20JDmcAb/Rt7q4BG3rl71mQmf1fiG5deZxapX8143GsaoefsoHmUXuW43ByL
-	 1kkVHF6qY1Fa+HDIh+AknYmm8ErDJ/b+uLaWyLQFYFdIB+DrNNPVjDBRVRnCJIfWETXGz
-	 Kn9XV3mxlMHsop5oH9wvAGl3UkgqBoROLwXHgMkUOLXfHUn74qt83L9nMuzNdcJFAKQ==
+	t=1798139934;
+	b=ju46B5pLcO9tB2ie1ONugbcaYXz/oc5KE39HW1gNoiPUVrt1idkuy5CPchcN/IM+DXVm
+	 O3lYmqdEYek56TL6GAedFVbvT2vSab5QAyrAdHUBuQQBRo+Xj2yc/vEo1ozC6LMfRnYbX
+	 jEdJ1Fwvw3JxFWTaT3KLKIC9//Q8p5sFmnDjTEj4TY+d8YgRr9qQWWPbvUvmv4gufY9RJ
+	 wt9vkHSjvNXWMzSp7tXNpWXa8cL9QYby2Fsdu44+SLMZjMbq5G8rerQ6utIkEKMB+Jr8r
+	 kq7JyMjuvMauK+g/5zW6WkY4MO7hkHQ4bqyBf+D8RG5R4rV8QgZiIByXOoc8sCQaNzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798139822;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Eo0WeffQ9KDCE4byiXONgdC7SE3OU96X9mVFs1ynRPU=;
-	b=cw/PvintTZSI8CpJAVBzG/h2hjsky6z5Cypm45LjFYMfhYU5iPP6DlnSEuZd09oq2KSl
-	 KdmsQkuocabpk5tjdThVievhoq3kPMxkSDNi+UpQq2vWefF0UdCDab/PZq5xm+0/wepSs
-	 Ol/NrmcGbd2Fg1b92wVSGDUoSl/Kb6rbT7BUqGfxezoONAEJhSfA8zf7PxaikNjZDC/KR
-	 R+R9SYkfo/6zT0SHn9C4L1Nhw1FOKJIpokkxHAOtcEuJTuBNxJKxXaxJ0jSKxMYbr77KF
-	 aLzC5JYDrGKn7wyE1dIVeoTc8v6WofBMtrvbRCgRZFjKsE6UW/rm0/fQHfH+dH/+f+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798139934;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=0aUQvbOOSM7isKzUc/Z29JVxlswEqY25BOHFd2wiTqY=;
+	b=zQZCewN/le02YAoQ5LTgaV6sLhD31WDdjhu/w7nzKfio9Vl/rDZt/X7gwdC9Elf1Rz4N
+	 8xP+UfxupMYu41FQ/j5gHi7Qka8mWY6l4IkZ3ridNiwwoXCBXW/1CoNasrLiMTHxsrxjk
+	 sxgw+aLOkgkvczG2wQyZNidzvdmG4eIEFbBeW+hA7gwsdrRJRADmruu0m3gUnR2tec0WC
+	 T3ssIlP1L/0YFVJ/lQORrt5m8mfOb1KDYWTgAYzFfPR6RodnreRlIS+egfFXinV9nepb7
+	 Vxy1t9hRE0KHmVeQ6IRawuUcQZm3AJtI9klzNXhIa7m1u6N/GuLficuCV5MPHrI7t3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cyq7tZCz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cqW+FvtT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 848EC606A31A;
-	Thu, 24 Dec 2026 19:17:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D6A1606A31A;
+	Thu, 24 Dec 2026 19:18:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cyq7tZCz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC0E21F000D9;
-	Thu, 24 Dec 2026 19:17:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cqW+FvtT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A93471F000D9;
+	Thu, 24 Dec 2026 19:18:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798139822;
-	bh=Eo0WeffQ9KDCE4byiXONgdC7SE3OU96X9mVFs1ynRPU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cyq7tZCzGos6X+PqEt/Yad2cUEXatmJFw37TvT+SBtgNWaepUBr/aHbzm076EFe0q
-	 H6SLcWuAi75j76yt7i9QmoHk1QqIQEsMu/ZnN1j0TEWXOkqbM3h6JeF4SFouwyScfZ
-	 NsmhPuPIYqFFToBOlOJChHhFlkstCMyvEoe/lRLVGMl4WbBoDx4UR9h76h0Pf3Ewb8
-	 0C2C2ZCRxR0DZaBgGtI7wj208di/1VFwCQdApKXrmvVY/LiphcWOFKCREb6LBX66Al
-	 Rof87ZX03KrsDlCoysSUWj+K5BBtRsH+6kkPMq1MOiuQ7CRkz6zuvXH0RO0FbYz9yS
-	 EXnmqwBRmu1Pw==
-Message-ID: <sashiko-outbox-287642@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 25/33] MIPS: Loongson2EF: mark the bonito dma_timeout
- interrupt IRQF_NO_THREAD
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?VGjDqW8gTGVicnVu?= <theo.lebrun@bootlin.com>
-Cc: linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, linux-gpio@vger.kernel.org, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261224-rt-mips-preempt-rt-v2-25-be8ce9341ef3@bootlin.com>
-References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
- <20261224-rt-mips-preempt-rt-v2-25-be8ce9341ef3@bootlin.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798139933;
+	bh=0aUQvbOOSM7isKzUc/Z29JVxlswEqY25BOHFd2wiTqY=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=cqW+FvtTyC3/KzI06pkMCroE8SiabBxSCRCZW5cK0lpYpzDuJmUZsu2j5WX1syUJW
+	 xaafEYbJHWcBaZJ9JFnU3KSeFeMXH+Cr5+wdTSqyhKQ2Kc6AZE1yiVEjGHi4/FkLy8
+	 zg5muCEg97D970OZfTa3TkExYuGpzm5OalDvGZWjGZdrBLEZBKmxm9tYuy+PAzMSej
+	 utFjtuLZTkQwoORIKQ/WVFcfNluPe5ULN720ZyYFlADqWzPwhsa/zNQ8JUs0DxYpDv
+	 vu+uZBhL/1teH82q4+E5569ICtq2xajvuBMJcyyBkGnEDKrR3qrryN4gQnQ7E62bHA
+	 YMz0/oPoZCvmQ==
+Date: Thu, 24 Dec 2026 13:18:52 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Rob Herring <robh@kernel.org>,
+	Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	David Matlack <dmatlack@google.com>,
+	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
+	Arnd Bergmann <arnd@arndb.de>, Niklas Cassel <cassel@kernel.org>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Xianhu Tan <xianhutan@asrmicro.com>
+Subject: Re: [GIT PULL] PCI changes for v7.5
+Message-ID: <20261224191852.GA4140361@bhelgaas>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,50 +65,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 19:17:01 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAHk-=wiFuSMO_+JfW6ZwNLambKxfLjfcA6cwkKDG+YRdey-TZg@mail.gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] MIPS: Fixes trailer cites 42d226c7248a instead of 0f462e3c1281
-- [Low] MIPS: stable+noautosel wrongly assumes PREEMPT_RT is needed for
-  threadirqs
---
+[+cc Xianhu]
 
-commit 83d2ea70217c74e45ed8d418b87632696cd6fd1c
-Author: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+On Thu, Dec 24, 2026 at 09:08:08AM -0800, Linus Torvalds wrote:
+> On Wed, 23 Dec 2026 at 13:04, Bjorn Helgaas <helgaas@kernel.org> wrote:
+> >
+> > Xianhu Tan (1):
+> >       PCI/PME: Reject invalid PMCSR when checking PME status
+> 
+> So I did an emergency revert of this commit, because it *seems* to be
+> the cause of problems on my workstation.
+> 
+> Normally I'd do a full bisect and verify and do more testing, but it's
+> the morning of Christmas Eve, and I really need this machine to work
+> and do some last small things before shutting things down, and that
+> means that I did this revert on a strong suspicion rather than any
+> truly solid proof.
+> 
+> The revert commit gives a bit more details, but the gist of it is this:
+> 
+>     What seems to happen is that the PME comes from a device behind a
+>     suspended bridge, so reading PMCSR returns all ones.  That used to look
+>     like PME_STATUS and PME_ENABLE both being set, so by pure luck
+>     pci_check_pme_status() returned true and the caller resumed the device,
+>     which then clears the PME.
+> 
+>     Now it returns false, nothing resumes the device, and it just keeps
+>     resending the PME.
+> 
+> apologies if I jumped the gun here. Not great timing.
 
-> MIPS: Loongson2EF: mark the bonito dma_timeout interrupt IRQF_NO_THREAD
->
-> On Loongson 2E, the bonito dma_timeout interrupt is requested from
-> arch_init_irq(), before kthreadd exists. With forced irq threading,
-> creating its irq thread dereferences a NULL kthreadd_task.
->
-> Request it with IRQF_NO_THREAD. No need to worry about this handler
-> adding latency: it is no_action().
->
-> Fixes: 42d226c7248a ("[MIPS] New files for lemote fulong mini-PC support")
-
-[Severity: Low]
-Should this cite 0f462e3c1281 ("MIPS: Allow forced irq threading") instead?
-
-Commit 42d226c7248a ("[MIPS] New files for lemote fulong mini-PC support")
-predates both IRQF_NO_THREAD and MIPS forced IRQ threading.  The boot crash
-was introduced when that commit selected IRQ_FORCED_THREADING for MIPS
-without marking dma_timeout IRQF_NO_THREAD.
-
-> Cc: <stable+noautosel@kernel.org> # MIPS doesn't support PREEMPT_RT yet
-
-[Severity: Low]
-Is stable+noautosel appropriate here?
-
-MIPS unconditionally selects IRQ_FORCED_THREADING, and on non-RT kernels
-booting with threadirqs enables force_irqthreads_key in parse_early_param()
-before init_IRQ() runs.  Existing stable Loongson 2E kernels booted with
-threadirqs already hit this NULL pointer dereference.
-
-Dropping stable+noautosel (or replacing it with stable@vger.kernel.org)
-would allow stable kernels to pick up the fix.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-rt-mips-pr=
-eempt-rt-v2-0-be8ce9341ef3@bootlin.com?part=3D25
+Sorry for the breakage and thanks for the analysis and the revert.
+We'll sort it out.
