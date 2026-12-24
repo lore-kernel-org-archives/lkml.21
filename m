@@ -1,91 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798117347;
-	b=YmwE0L+Eb5aE5UbjnEG7q8vTFCjoZKjq0Lyrth9m2BDIllidDRPom/eCdSrD2NIpYQQS
-	 R203d4YbCFKi/qCKMJmojBu2j4j5D2NsbbBDa+MlBLEv5t6I8qoaBG5BFDOoIFlfcWzlT
-	 WbR1bO2veWjhU3o8ZFNmEtbOwksN62pqYcdQXyhhXDpHPaIoaJ+Cf2y2UQ9RSiVch2qNo
-	 fa/fzxLMjHMm+bQnSpowYxrthAEc2WHhl1OBZ6aJwr8rMbFtWVspnumMTbhRo4kn+YVEu
-	 3YQKUXgdz5iEx2rE3j4WPiHmTJXhRlCGElE1WJXJmeKAoE1l25k/SyF+ExGdfMo1IDg==
+	t=1798117398;
+	b=UeMBjssmlPUsLSFQI9+lxW8WDxthswQdUwdJKIW4aiLvODw4TxUnW9X7GfXR6HTobfbm
+	 cqbU1O07xGGotevrN1+w7vrpMVB6JmqxbVzXuHADDRirJSajTbNdQPQy7pDc2J0Pl1d7H
+	 KSF53VANJju8Iy6T7+mbxQocXUmDNnJbQ41Erp00ChFTkSvVn0prBKBGXWXNOejQFArb5
+	 haYHwmEFlHkIv+ucdo8dGqW0Envuxoc09jzBXNN9wNKQrJeZvsVf0xHTTz2SLLfcWH40M
+	 YGNvRTsGt8ZNbO5LBgFQROHDrH/DOtPP+2SXGgKTlNg8gY7QGvavjDdvTxOExXZ6Zlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798117347;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798117398;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=f/ieAG+lnCU7IhArTOgiToeRZkoB/Tl6guusMpLaSfo=;
-	b=P4Yo8W3wFtbSEIEljzANoJhQlalAEtTaxVqSxiOcF6O825puIZd2F5KarpIaZy64Enta
-	 0vSygTBSYit1oBxfZ15wTShOLGU0TxVP1ax+nEJZmSon5YQ0zW///I5JnoOn3QTO+rBsb
-	 uaeWrEgl0soWTOYdMkucVbF0XJTxP8cLHXOthv+QrBfvSgxCuwprTpfH2cHshymzHSHK7
-	 6eYjVHldEL91OStrlSyi5+p10PLCGoXV5Dup1HUMUDUrK6HlSqAG3UpICx385YbFNJnzw
-	 rF4cLoDGMjgoN/Thkm2KMhp2QpuZJgljqrJ7G2+LZae2s2ITeHCxlqEbTSV1PJZgBVw==
+	bh=bUXCI023nLsyi7C+4lAbyY3KTF8hdowb6/ZlfmCt+MU=;
+	b=ZlMbAYCLrsLRNC0jtP7asdZcC5cGAStnS5dzc+LEaUD6XWVjEz4vN/5Kiuiu/SJFStE9
+	 C4U1KdVozWx/UN/F5TEoJSQUYDcPRq+yLxkOhcxGqtiPZJgbrRgBGQ5TyYGak9hEozY6W
+	 IebX616eBb8gCZ3buEKPdqdY463jivGjZa35lfbdH46dEYl/chl0lTi/HkX4OOdwz5DIp
+	 VFzCpi5D3SajH6fBslT1M0AJAiGmw0Y9MIh76gXK3xyrCSr0xhZyAtpb8SJcqhFGhLHbL
+	 uB1wmPwUFPXO5D9PZHsTcbfCP3S3C2RVeY7e4lDPl5g/U8B1Vpe1zKROHcbbF5FxBgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b="lkL1d3g/";
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GlffDsTq;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 878D5606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 13:02:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 878D5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0E30606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 13:03:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0E30606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=lkL1d3g/
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bdd71a0288so13195145e9.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 05:02:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GlffDsTq
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f59c999af7so21779325ad.2
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 05:03:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798117346; x=1798722146; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=f/ieAG+lnCU7IhArTOgiToeRZkoB/Tl6guusMpLaSfo=;
-        b=lkL1d3g/hs22qYTDD0HFrStRz1e/fMKcHfx7kdPeAdbnPmigFYaH8+w6rlTGiJ7rEH
-         G3X3geOLZn+cj+tgJSeEgkbNAoEv4l/7K86DfnkC87J5BR+TeewyAGBYdnZZtUV4TzST
-         QE3LO2NLCQoAQU3dlD4YU4L5dG4oho+KY6Qi82u46xcck8LyfXZ0yix5u3MyjyqxcGQh
-         HHH6W/VA8zX+pbAh2+evVYpLNaOZ6/4jPE8KNSPoodKVm2Y1tK45kno6be4Nq+M9IaHI
-         +WWYUnA685+lruig8cVGj21G/9U+HW9LmKDaDxwTD8Kc77X6VGwvnsJufB2U7olOEnsr
-         VbNA==
+        d=gmail.com; s=20260707; t=1798117397; x=1798722197; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bUXCI023nLsyi7C+4lAbyY3KTF8hdowb6/ZlfmCt+MU=;
+        b=GlffDsTqjVVrHYZ59IHrcSco3wGB5YZaLPrUJC46UjSslwq3TftnEI1PvzXto1/9Oi
+         riZaPZF00T0xFZ8vPtyK+2Wk+ldh85STvLcV2trruUbddfiQa/erGSq3ek4Z2qUB1gMl
+         Cy83wYiX2lUR/Wgq6soxJD/bMRCgolM2o0w5fSsgNKxQc56nRWAUrYVejiYCn3q8ecC8
+         kxcmafHW5J0tlYfCDq/s6BIrrxYjVVYpbiGeIRexe5ryKuamAnsmGjXXp13i6/KrGzBe
+         +kKIE97D3RDytmtvj5kSTKPAp+GZ/G3sMwmP8XYdUewJVwlXq32XwcRzw/iolxvFASOJ
+         n7PQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798117346; x=1798722146;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798117397; x=1798722197;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=f/ieAG+lnCU7IhArTOgiToeRZkoB/Tl6guusMpLaSfo=;
-        b=otSL5PRUzbIOFp8GqI44o7mRquXP76Y/KmH5LesPK5e3At7KBD4rr1WmjxQLvvmpgI
-         0bp8Ct+o9hm8HSRKMFGfbS/iQhzzJjd6BW1Q1i/tMp+WbNh3/VEM0ShPfGMANpKkkqnI
-         mDT5dy2PB9cte6tvykNzgrF7kd4lgp687qgWadu4vDagOaAAZarS9lGUwg5+tUYTJhpj
-         U4LN7SEZa3zEBlb/OCXSX4ATWX4wGawiJ9v+V2n9sB60HEop7jiKWnUvTTZ8IPlc+e2j
-         NSZQnDxL/QQWbxD9gwiNWV0Qw2N8vBLDQNNoQr2xjOemWjPF8OAWl0HQdwkzcrrmCuEu
-         YHuQ==
-X-Forwarded-Encrypted: i=1; AL+hErEn0usjYNch0LwJDEzGjr/32SGV5DIN4s1/3NA1LG88/s9/04CJI+yHiuxqmCU01Vtou7u3eIcFWuvUm/Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG/vf4bK5NNa6saOBd0lIx+QIQQrLeLF6IeWGOmHLqYyJnCVMjp
-	avkj9CX4Mz3uw+2l8wxELBWXRb5ioqCb4K0knzNSDV3WkvVq+jju/2hCZLM+FhSuxAwV3it8svl
-	ujWay27E=
-X-Gm-Gg: AZFdTZe/IDY/3IjXvzOO+mr3UzD/HIWycQe+ljzkd+zlckrwtF6kHq4iskb4zKeiWHd
-	Q5tVeo/PGusm9mpweOZuhowb8c2Pk+IUO6kebjp0DRolCuUTUNlWtlDiKh0Dog0TaUE94iMiOh3
-	HRW/6at65HvPuVZum87cmerr8Dym2SNMXVQVcH5Wi46OH69Ov8eRbN0KF265/1hi9wG7+QIWSQw
-	XRfixGr9mEOITeljSMY7/hMOR8Mybe611KsVm+9OFIjGpi69cvtaGdxCGX5ZSrzWdL65HGO05pV
-	zhMxzn0N6kkS1ip7itclOCRpW+kWF3FnPTf5E2p4wmOtqNgUbTluI05wgsaqy5zOBtXYtUN/223
-	HPzefW/g+d2osavje+suQpqMCD1dHHv6Xi12n796PD3L6jk64I5tyzEoqLUopGZAwEw1A2qRcT4
-	ySoajqq4j35kkY+QND1K1OjhvbSQhd9IEsiSXsaNleOGEXRFsL+ic7NAaxjyKktjivtzoqDL+y6
-	UeAQmzPUxAoeDF/jfUwFbA6+YZacLLQBoeFpD7QwZIXOqPcQKQne2VpuhCHtyUb0B2wRMZG2Dvh
-	DBAWq8zoRxX7z8a5nItBTic7hQu9NIuMY35MPdqqM65e5WibsZcEE6Ubu8Mqo0/gti3KTNqWaji
-	UgxS9b3KdfjsCX1ztq9p7iHYpkYBjrkEv3DR5vXx5EZIXOpy5OIgMe2iy8ok968AMlg6h9MJkV0
-	NQx2goHGI=
-X-Received: by 2002:a05:600c:a114:b0:4bd:97b4:bf3c with SMTP id 5b1f17b1804b1-4bdcce21d0dmr157577545e9.1.1798117345938;
-        Thu, 24 Dec 2026 05:02:25 -0800 (PST)
-Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd5be0efcsm11596545a91.11.2026.12.24.05.02.22
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 24 Dec 2026 05:02:23 -0800 (PST)
-Message-ID: <b0f6a49c-9de9-4dda-98a0-f5cd5758768d@clyso.com>
-Date: Thu, 24 Dec 2026 14:02:20 +0100
+        bh=bUXCI023nLsyi7C+4lAbyY3KTF8hdowb6/ZlfmCt+MU=;
+        b=DWuHSkaMPbCnFeGZ40tSlOkQsffLuQvV6p28XPnI5yrhkdULSdwNijqh/J+aSf31C4
+         x9gHCkqnG3Nj0t9BHUcQHhPRmapJ0lIFstaAoc/Dls7Rzl+uHDyjwE47vdGpO1vdRKEr
+         EeWcirRis7EON/feS682KSe0ZYOcCIqYTZ/ccO+dihr9lmmY9ffHbs818Qm8EQYvpo9A
+         iGnzwSxtT0yDqMX3ZU8Tw5Ke4z4xPytNrce9Ua5zdCmn5g1n0yTk2D9hseGDOetpVPlv
+         9Ora/8NKrQo3zVGGINNqHUmLtuiqJSERJ1iN98txgbAwxWIbHyUAhbWZFW0W2pSk+2Sr
+         USHQ==
+X-Forwarded-Encrypted: i=1; AL+hErE1LC+I50dRmZMP/L02BBYjeejVneqJnWptPkbRebAKY9BaN3y8gNRDADzh9BkCOeR1qEROrsODzr1MbJE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFxHR1KiL9nF+2DPbCj500sPTmFYouMtxvAVrFd8dXEuQbV1bG4
+	grlN1wmmVtaCAKhuz44i2Vi3kv2PsW8gNEeHHF5ns9CyyEah0QeksLYf
+X-Gm-Gg: AZFdTZeQLdU4Za+rTOunAlKs443rcuUogZPKItlWvPjTh7BedmH7mmxvyvbOaNak/yk
+	ZkiCyVRnrgjR3Cmt0GZ87qb4xVhQnVvFHNeM7Qwd3N+WLXBDuwGoehcpCTG5Y2a+LKpcOeO2oXq
+	He0lACCTNjKZvidwc+cO8cnc+ZddUhiR/SDgQ4e3Nfl8X4I4dLFQhVf0If0+NbsYpbbgw4G4NDd
+	ilNEmlHAOaTrmpP8Z0zRLmeD5DG+Nk2XcjMDU2R/9sQ6w0CFffRb3rog1J6Tcvm3Yhr1S5ucGKW
+	GuMvPEcuzenqthQJVQg9ega6js/Xzu6d0NxSBckKPYSKwP+RR+H6LT6c1y7pWjjC6gXTOdmUznE
+	ZDD+2E57sTRjy96UBd6FRqQ34b+KLq90PwCsv6q34lgxGvohpoj+Cd4OSGWMkN1YwKrj8ylD9lZ
+	DjShWca4esbHlBg4dp8lG8aBLEFfkg4CZgSXi6hnB4Ap+fr3M18zMqVEwWw0fHEXr1omebiPgsc
+	vpM92xhkeSgnhK7UX7RLJdbKB4ZeTUOv9Kh78oKK5gtKZuJznSshTFW3P8ZURXtjfiJR7Wg4jyL
+	8V6N4oCSGPq9biGi5BW6Rco0/RcVE8pu1KJL6h+VaTEppOdBJwMM
+X-Received: by 2002:a17:902:ce01:b0:2f5:3364:727a with SMTP id d9443c01a7336-2f7722e76camr70488615ad.17.1798117397143;
+        Thu, 24 Dec 2026 05:03:17 -0800 (PST)
+Received: from bima-laptop ([182.253.251.165])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58d8ad179sm115926545ad.67.2026.12.24.05.03.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 05:03:16 -0800 (PST)
+From: bimskttt <bimatokyo@gmail.com>
+To: Takashi Iwai <tiwai@suse.com>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Kaden Berger <kadenb816@gmail.com>
+Subject: [PATCH] ALSA: hda/realtek: Fix bass speakers on HP Spectre x360 14-ea (103c:89da)
+Date: Thu, 24 Dec 2026 20:02:54 +0700
+Message-ID: <20261224130254.101225-1-bimatokyo@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,52 +96,122 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] ceph: clamp the MDS reply result in the async
- callbacks
-To: Max Kellermann <max.kellermann@ionos.com>,
- David Laight <david.laight.linux@gmail.com>
-Cc: idryomov@gmail.com, amarkuze@redhat.com, ceph-devel@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261221134958.810317-1-max.kellermann@ionos.com>
- <20261222183434.26197968@pumpkin>
- <CAKPOu+_1YsTfGH+nFFc2bw2oCMjUZ91ZLoAXEWvZD0Gm_cMY8w@mail.gmail.com>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <CAKPOu+_1YsTfGH+nFFc2bw2oCMjUZ91ZLoAXEWvZD0Gm_cMY8w@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
+The HP Spectre x360 14-ea (PCI SSID 103c:89da, codec SSID 103c:89db)
+is currently mapped to ALC245_FIXUP_HP_SPECTRE_X360_EU0XXX. That
+fixup sets up the treble (0x14) and bass (0x17) speaker pins
+correctly, but it assumes CS35L41 amplifiers. This machine has no
+CS35L41: its bass speaker amp is enabled by toggling GPIO0, as on
+the other Spectre x360 14 models using ALC245_FIXUP_HP_X360_AMP.
+As a result, only the treble speakers above the keyboard play, and
+the bottom (bass) speakers stay silent.
 
+Forcing model=alc245-hp-x360-amp makes the bass speakers work, but
+then pin 0x14 keeps its BIOS default (unconnected), so the treble
+speakers go silent.
 
-On 12/22/26 9:29 PM, Max Kellermann wrote:
-> On Tue, Dec 22, 2026 at 7:34 PM David Laight
-> <david.laight.linux@gmail.com> wrote:
->> If the value is likely to be bogus isn't it also likely to be something
->> other than a linux errno value?
->> IIRC they aren't even the same across all architectures.
-> 
-> True. The most common errno values are the same on all archs (those in
-> errno-base.h), but some are different, e.g. ESTALE=116 on x86 and ARM,
-> but is 70 on Sparc/Alpha, 151 on MIPS. Same problem with EDQUOT,
-> ECANCELED, ENOTEMPTY and ENAMETOOLONG and probably countless others.
-> If you try to port Ceph to completely different operating systems,
-> you'll notice that the Ceph protocol embeds the layout of Linux's
-> sockaddr_storage (which is not supposed to be portable).
-> At least for errno, the Ceph server has src/common/freebsd_errno.cc
-> and others, but some of these are incomplete, and of course they
-> hardcode Linux's x86 errno numbers.
-> 
-> The Ceph protocol is a mess that falls apart when you leave x86 and
-> ARM. (But that's a general weakness, orthogonal to my patch set.)
-> 
+Add a fixup that applies the EU0XXX pin configuration and DAC
+routing, then chains to ALC245_FIXUP_HP_X360_AMP, and use it for
+103c:89da. Both speaker pairs now work, including after runtime
+suspend/resume of the codec.
 
-I have test and confirmed on a 32-bit MIPS kernel against an x86 
-cluster: rmdir() of a non-empty directory fails with errno 39 (EL3HLT 
-there), and a read after an OSD blocklist with 108, which also never 
-matches -EBLOCKLISTED in fs/ceph.  Agreed that it is orthogonal to this 
-series.
+The code and this changelog were largely written with Claude, an AI
+assistant from Anthropic; the result was tested on real hardware as
+described below the cut line.
 
-Thanks,
-- Xiubo
+Fixes: 50a098e3e9b1 ("ALSA: hda/realtek: Add quirk for HP Spectre 14t-ea100")
+Signed-off-by: bimskttt <bimatokyo@gmail.com>
+---
+Testing, on an HP Spectre x360 14-ea1xxx:
+- Runtime tested on 7.3.x only, with the fixup forced through
+  hda_model=alc245-hp-spectre-x360-ea: both speaker pairs play, and the
+  bass speakers keep working after the codec runtime suspends.
+- NOT tested: automatic selection through the 103c:89da quirk entry.
+- This version is rebased on sound.git for-next. alc269.c builds
+  without W=1 warnings against 7.3.9 headers, but this version has not
+  been booted.
 
+Kaden: 103c:89da was mapped to EU0XXX based on your 14t-ea100 report,
+so this changes the behaviour on your machine too. Could you test it?
+If some units with this SSID do have CS35L41 amps, a different match
+is needed (e.g. on the codec SSID, 103c:89db here). I found no CS35L41
+on I2C/SPI on my unit.
+
+ sound/hda/codecs/realtek/alc269.c | 33 ++++++++++++++++++++++++++++++++-
+ 1 file changed, 32 insertions(+), 1 deletion(-)
+
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 4914343ea..cfea979bc 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -4146,6 +4146,29 @@ static void alc245_fixup_hp_spectre_x360_eu0xxx(struct hda_codec *codec,
+ 	alc245_fixup_hp_gpio_led(codec, fix, action);
+ }
+ 
++/*
++ * HP Spectre x360 14-ea (PCI SSID 103c:89da): same speaker pins as the
++ * 14-eu0xxx, but no CS35L41 amps; the bass speaker amp is enabled by
++ * toggling GPIO0 (ALC245_FIXUP_HP_X360_AMP, chained below).
++ */
++static void alc245_fixup_hp_spectre_x360_ea(struct hda_codec *codec,
++					    const struct hda_fixup *fix, int action)
++{
++	static const struct hda_pintbl pincfgs[] = {
++		{ 0x14, 0x90170110 }, // top/treble
++		{ 0x17, 0x90170111 }, // bottom/bass
++		{ }
++	};
++	static const hda_nid_t conn[] = { 0x02 };
++
++	if (action == HDA_FIXUP_ACT_PRE_PROBE) {
++		snd_hda_apply_pincfgs(codec, pincfgs);
++		snd_hda_override_conn_list(codec, 0x17, ARRAY_SIZE(conn), conn);
++	}
++
++	alc245_fixup_hp_mute_led_coefbit(codec, fix, action);
++}
++
+ /* some changes for Spectre x360 16, 2024 model */
+ static void alc245_fixup_hp_spectre_x360_16_aa0xxx(struct hda_codec *codec,
+ 					  const struct hda_fixup *fix, int action)
+@@ -4738,6 +4761,7 @@ enum {
+ 	ALC256_FIXUP_ACER_HEADSET_MICMUTE_LED,
+ 	ALC256_FIXUP_HEADPHONE_AMP_VOL,
+ 	ALC245_FIXUP_HP_SPECTRE_X360_EU0XXX,
++	ALC245_FIXUP_HP_SPECTRE_X360_EA,
+ 	ALC245_FIXUP_HP_SPECTRE_X360_16_AA0XXX,
+ 	ALC245_FIXUP_HP_ZBOOK_FIREFLY_G12A,
+ 	ALC285_FIXUP_ASUS_GA403U,
+@@ -7461,6 +7485,12 @@ static const struct hda_fixup alc269_fixups[] = {
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = alc245_fixup_hp_spectre_x360_eu0xxx,
+ 	},
++	[ALC245_FIXUP_HP_SPECTRE_X360_EA] = {
++		.type = HDA_FIXUP_FUNC,
++		.v.func = alc245_fixup_hp_spectre_x360_ea,
++		.chained = true,
++		.chain_id = ALC245_FIXUP_HP_X360_AMP
++	},
+ 	[ALC245_FIXUP_HP_SPECTRE_X360_16_AA0XXX] = {
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = alc245_fixup_hp_spectre_x360_16_aa0xxx,
+@@ -8166,7 +8196,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x89c6, "Zbook Fury 17 G9", ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x89ca, "HP", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF),
+ 	SND_PCI_QUIRK(0x103c, 0x89d3, "HP EliteBook 645 G9 (MB 89D2)", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF),
+-	SND_PCI_QUIRK(0x103c, 0x89da, "HP Spectre x360 14t-ea100", ALC245_FIXUP_HP_SPECTRE_X360_EU0XXX),
++	SND_PCI_QUIRK(0x103c, 0x89da, "HP Spectre x360 14t-ea100", ALC245_FIXUP_HP_SPECTRE_X360_EA),
+ 	SND_PCI_QUIRK(0x103c, 0x89e7, "HP Elite x2 G9", ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x89f6, "HP Pavilion 15-eg2xxx", ALC287_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x89fa, "HP Pavilion Aero Laptop 13-be1xxx", ALC287_FIXUP_HP_GPIO_LED),
+@@ -9319,6 +9349,7 @@ static const struct hda_model_fixup alc269_fixup_models[] = {
+ 	{.id = ALC255_FIXUP_XIAOMI_HEADSET_MIC, .name = "alc255-xiaomi-headset"},
+ 	{.id = ALC274_FIXUP_HP_MIC, .name = "alc274-hp-mic-detect"},
+ 	{.id = ALC245_FIXUP_HP_X360_AMP, .name = "alc245-hp-x360-amp"},
++	{.id = ALC245_FIXUP_HP_SPECTRE_X360_EA, .name = "alc245-hp-spectre-x360-ea"},
+ 	{.id = ALC295_FIXUP_HP_OMEN, .name = "alc295-hp-omen"},
+ 	{.id = ALC285_FIXUP_HP_SPECTRE_X360, .name = "alc285-hp-spectre-x360"},
+ 	{.id = ALC285_FIXUP_HP_SPECTRE_X360_EB1, .name = "alc285-hp-spectre-x360-eb1"},
+-- 
+2.56.1
