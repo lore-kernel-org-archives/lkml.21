@@ -1,65 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798100263;
-	b=W47Rno0Sdn0pKuGgocJzJ5QNV6KXVUAiY76hBof8Ep3w6gLtHkwZehnSa7uPPETUrMLJ
-	 qLYA50dm1o6BuvqkjSPJa3NRPCU9eMBQeh0xBRKKOzBZf+U3ANIIOI42IOZXE7LwwyTFc
-	 yxX1iVvuM60yjHIvj1KTTMOaOYap2G+dg1fy2qv8o4Ax4uNXcEk2w6YnuIwTRC8XjGABu
-	 KanqPlvTsBMkoQCMYFR57Sfujx6LDqIlmy1Udb9ZVUdDqk1y9sj6Uug+01bUPCLMi/+n3
-	 fzD91RSn26Zy/T5scOZ2W/j991Sa5rxdC5z/3YTLRG5sJaRVhA5B+sgaesnU6evh5Ag==
+	t=1798100368;
+	b=wrdJD5RzH1Gka2NtJMrllVE254nhVUBcH75BtrrRqVA4k9IVQXJgj32Km5hGCDN1568b
+	 ZBqg2hQtVe0y9gwNelLoN1xLdS21xVW2oPdiRwqs5zwmT/fqnFVMV4nj5AnGjlSkik02R
+	 A4yJR2yOop9dzFudX1mZxkv5YPBOXooDtu+5kG+6TrFG9qUIMIp3qEyQ/uVJZPkykouEz
+	 izm+cd0qKKjdBr0IpQ4QbFD2IedWBTv8dhoW13PSe5aMCwpN1Kd9+MeVyfFj5UdVu89Gb
+	 BYTox9C1bHoqWAE0YdpKDt8cFNqc6f9m0sDuYpt7NvqmFO+exyPZKiQ/KlPX3GOuoOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798100263;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=scIZvp+IhoV9Al6cfhCikGP7Z7t6UoIelpfEhFEXBd8=;
-	b=zk7kKAqb+nSIJnzBbT+zyOLMl33OMcUef0pwtnir6U9SSNI6Pt2hL/+zU7nyrzWqLoCY
-	 CiyAOljKgCtEjabblJZsuXrqD33DdThhYk2N1GLY0D7gegrF71J0eA+cyi0x1D05ndLp5
-	 xvyVsM3gbqWn4/K2KzphaeEwwagBsoO51Axwbi/5uU6aATMKzFgJX13QaSaosWuC9JJWc
-	 m4A4sbZ2qtFHu5LWA4BJdV18o4l073ajobWNiAX56T/knxQHruPxXsQP8BJe5uKpiimqB
-	 65QddWATHg/Euh92J+lV0EXnZuizBiaG9pz/uVyAoFaZgOtZ4gjo26pQo9OKHDOXf6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798100368;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=nGl52TeKyQwP+scTmG8eYAgMPF9+V7ty0RM2hJRsdE4=;
+	b=V1HQT+gyj8jIScuJpev/tBXbYqaIYa7GqhKLCKLBDwH8K4bbhMzk/S8QPMzGD2Kb8Yyi
+	 JJ1frvRD7nMH7u+R/woCfIUQxMZp91f5NmgBkLKjUwj78z6xzPumilV9+h24k6YKs3Pz4
+	 HOfvKX1FnnBfAQnEp7r9OkaICIYH6CMTVTlRjj8R8Q9Z/ry5uIxk7eL6UXpzDgOyFZD5A
+	 Skxc8ww5ch92meaz1UyTbpfI3aF5+CS2YaedGOyS6dGk/pu8kUSJkuDetTHhvlLoKZg0x
+	 iqTH0OnbFzX3N3LG37tQ1ApuwRxyrOqH+pW47yOPc0DH3UMNrOq4gdGkyDe5EjdZZvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=bOE678ll;
-	arc=none smtp.remote-ip=113.46.200.218
-Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sdw2tnUK;
+	arc=none smtp.remote-ip=209.85.215.182
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5EF0606A31A;
-	Thu, 24 Dec 2026 08:17:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5EF0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 105A9606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 08:19:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 105A9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=bOE678ll
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=scIZvp+IhoV9Al6cfhCikGP7Z7t6UoIelpfEhFEXBd8=;
-	b=bOE678llceMJDwLrvGn+jL6in1gAL8dcXs9urVi27HfVZLTUksB9qXtetNfHrjeLAqHR1uzsI
-	htMNtOvApb+hLQkLyB3R5Qg8ZAriDBq/F/seZTEWRzd/BKpCxlO7tdaRJWZCMxKnOWylr196KIJ
-	jz0kceQDmmrKNj8drsXeHhw=
-Received: from mail.maildlp.com (unknown [172.19.162.223])
-	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jw1rh4tgbzpSvr;
-	Thu, 24 Dec 2026 16:15:32 +0800 (CST)
-Received: from dggpemr100002.china.huawei.com (unknown [7.185.36.245])
-	by mail.maildlp.com (Postfix) with ESMTPS id 99C7840561;
-	Thu, 24 Dec 2026 16:17:26 +0800 (CST)
-Received: from localhost.localdomain (10.50.85.180) by
- dggpemr100002.china.huawei.com (7.185.36.245) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 24 Dec 2026 16:17:26 +0800
-From: Fanhao Meng <mengfanhao3@huawei.com>
-To: <richardcochran@gmail.com>
-CC: <vdronov@redhat.com>, <davem@davemloft.net>, <netdev@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <liuyongqiang13@huawei.com>,
-	<mengfanhao3@huawei.com>
-Subject: [PATCH] posix-clock: initialize clk->dev and cdev.owner before publishing
-Date: Thu, 24 Dec 2026 16:33:42 +0800
-Message-ID: <20261224083342.579711-1-mengfanhao3@huawei.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sdw2tnUK
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-ce1ded16011so1513894a12.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 00:19:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798100367; x=1798705167; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nGl52TeKyQwP+scTmG8eYAgMPF9+V7ty0RM2hJRsdE4=;
+        b=sdw2tnUK1feX4E+jdJ9WYOLHjUIfd4JKBF14Y2Jp4UK2bB6ByuSQsdgUNZrhhZOFhI
+         9Gn/6bpb2u0uKLQo5I7ZzsY4k7ZmhZ0SDrAscFwV9qGXVEB4Yc0TsaV1K+D6J2xCEhRW
+         il40ourbzt86UaoLFSRerDLyXw3ZZLG5t380IQQiqPKcZAZCqpSwNaidNMcQqRq7hRbN
+         twOhjwZqhytHx2HF8jrcnCRgbq+CPsOD13LSaU3MpTYV9du3P1gYyGAfB7jJTQTQX8NG
+         nePeCh8CBvo9oDkZu/GtyMIlLK0n3+hzyYgkyvpQFuroFHjUmRiLs/ehECsR5FT5MyOJ
+         3XSQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798100367; x=1798705167;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nGl52TeKyQwP+scTmG8eYAgMPF9+V7ty0RM2hJRsdE4=;
+        b=JKMSyhEr/TXuYRrJWRQx39xI6KVrq+bVHaaNRNn6YCRC9rFCHsKqigUmJls80pPGcZ
+         EolRWeGCAUUS3Z7ojj2maFNmjah/P8TaJu+S/m8HUHubJ1mAVwAJh16RUl5tiJnJOP5G
+         6+6D4dp3qdj0yrSJhQRJn6AvaVyTWitghdKHlpj32f9fWVaTr+sdiHPjRFGsQQjS7eJd
+         T2zeqkzHsv+UQdU8qHhUOkQAVw5Vj1H8FwUjzkUXpH8VTYT1ROQlW5QBaaAFLFMoRUvW
+         I78U6R8RT9Y1WzKm0N7SRCf2Q387/CH6nMUXtKg7ZqeKaXAdHoecgjLJ3ONIGr/0wvZi
+         XiAQ==
+X-Forwarded-Encrypted: i=1; AL+hErHzn1q1VBj+wyl7DW1Wcdoo893WtKpktVPPgvOu21I6ZhROx7fzJJZUN7pANLVQD1yAQ2hiFaEs+0Qhmn4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGEVPppiSOUAOJldul8pB695FtSmf/dfRKgjb9QglzlkY+3ca03
+	VrYH1f8Uq1KNf7q73g5kNHdpKc8wF4VoDa5Gg/wVKmHV7a8PszbmPGmK
+X-Gm-Gg: AZFdTZcY92CSCYvtx21goWt/itQ4OXOrvIDjzKP+sT9934B6L4Lmb+rfDD/Kw7ovkgX
+	93Ye8BO0UwcPIqDLmZqXoDRtzswl8UL9u/4vScPrt/aDTV6x5nGy/2D4pVkbrGbnEI5qLy9Ymz/
+	lUR7RC9Digy6qqi6guA6/JgyV9kv29QJz2Lfa5BhNAwfZ8ol+xJBlEs3R3+geAgvOtriYzANNg8
+	i6No1MSpnodv9pTTSkyLT69Q2L1Hr/6CcFmWRiAzcKw50ldrCgwI+wbkmzccj4BXwGEEChO4hgn
+	zgGf+sxNc6saXVEXc5xqMWmiIpo7vFaBiOU/QERn9X1HqXuskre7bUtoWZN5ttgvpaVnv0gzFbg
+	YCTrNoBEXbS5rDH+T95jaUk8gSjocKjcvsIp2CY3snQaBSc8D9+tDrFIT02a2b5nWXVDasmWCIe
+	SO8ZmuUilx31CP9nvGSIV/xrgCBb0dcXkw484YXBV9r13wW/Hz5x27BgOkfJ6v0T6/kH3JOhubu
+	KcPET/X+PX9oBKkvmLGprwJ34eg3w/91zQUH9w02h4LEddmAZtG7dL79uByw7PW9RrCOrMnu3hu
+	UOVhFZX0VHjohjNKkPo9EewVwzfKk+4QElvNLaujisGBBb/8AESBKlt26buAkDjaq3SvgS6/6h3
+	q1rtXYcYkGwx+
+X-Received: by 2002:a05:6a21:32a0:b0:42f:cdd0:a000 with SMTP id adf61e73a8af0-430dc83fc61mr8476977637.19.1798100367389;
+        Thu, 24 Dec 2026 00:19:27 -0800 (PST)
+Received: from archlinux ([2402:e280:3d52:6ed:433e:591b:123:597e])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d153851sm13538139a12.19.2026.12.24.00.19.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 00:19:26 -0800 (PST)
+From: Danish Khateeb <danishkhateeb03@gmail.com>
+To: Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>
+Cc: Guido Torresani <guidotorresani@gmail.com>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org,
+	linux-kernel@vger.kernel.org,
+	Danish Khateeb <danishkhateeb03@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] smb: client: fix ESTALE for open files that are reparse points
+Date: Thu, 24 Dec 2026 13:49:19 +0530
+Message-ID: <20261224081919.360041-1-danishkhateeb03@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,60 +105,68 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- dggpemr100002.china.huawei.com (7.185.36.245)
 
-posix_clock_register() calls cdev_device_add() before filling in
-clk->cdev.owner and clk->dev.  As soon as the cdev is visible, another
-task can open the device through chrdev_open() and enter
-posix_clock_open().  That path tests clk->zombie and then calls
-get_device(clk->dev), which is still NULL at that point.  get_device(NULL)
-is a no-op, but the open succeeds and later posix_clock_release() runs
-put_device(clk->dev) after registration has completed, dropping a device
-reference that this open never acquired.
+Many applications can't open files from a Dropbox folder on a Windows
+share, because seeking to the end fails:
 
-When the device is a dynamically removed PTP virtual clock, the bogus
-put_device() can release the ptp_clock containing the embedded cdev
-inside posix_clock_release(), before __fput() calls cdev_put() on the
-same cdev.  This produces the KASAN slab-use-after-free in cdev_put
-(or, depending on timing, chrdev_open).
+  $ python3 -c 'import os; print(os.lseek(os.open("file.pdf", 0), 0, 2))'
+  OSError: [Errno 116] Stale file handle
 
-The cdev.owner assignment has the same publish-before-initialize
-problem: cdev_get() may observe owner == NULL and skip try_module_get(),
-while cdev_put() later sees the owner and calls module_put().
+lseek() revalidates the open file with cifs_get_file_info(), which
+doesn't query the reparse tag and leaves it 0. That stands for an SMB1
+symlink, so the file type no longer matches the inode. mmap() fails the
+same way with cache=loose or cache=none.
 
-Initialize both fields before cdev_device_add() publishes the clock.
+Use IO_REPARSE_TAG_INTERNAL instead, so that a regular file stays one.
+Also keep the tag that is stored in the inode, otherwise the next
+readdir drops the dentry of the open file.
 
-Link: https://syzkaller.appspot.com/bug?id=dd35e38993f9b65c42db9314a5072ea01f21d47f
-Fixes: a33121e5487b ("ptp: fix the race between the release of ptp_clock and cdev")
-Signed-off-by: Fanhao Meng <mengfanhao3@huawei.com>
+Fixes: 5f71ebc41294 ("smb: client: parse reparse point flag in create response")
+Reported-by: Guido Torresani <guidotorresani@gmail.com>
+Closes: https://lore.kernel.org/all/CAMGM_r5qOOpcLemZwNqeeGaHAsSdDeTx+mr7EM69ACifnRaDJQ@mail.gmail.com/
+Cc: stable@vger.kernel.org
+Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
 ---
- kernel/time/posix-clock.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/kernel/time/posix-clock.c b/kernel/time/posix-clock.c
-index dab37295c8c26..27da013dbb799 100644
---- a/kernel/time/posix-clock.c
-+++ b/kernel/time/posix-clock.c
-@@ -164,14 +164,15 @@ int posix_clock_register(struct posix_clock *clk, struct device *dev)
- 	init_rwsem(&clk->rwsem);
- 
- 	cdev_init(&clk->cdev, &posix_clock_file_operations);
-+	clk->cdev.owner = clk->ops.owner;
-+	clk->dev = dev;
-+
- 	err = cdev_device_add(&clk->cdev, dev);
- 	if (err) {
- 		pr_err("%s unable to add device %d:%d\n",
- 			dev_name(dev), MAJOR(dev->devt), MINOR(dev->devt));
- 		return err;
- 	}
--	clk->cdev.owner = clk->ops.owner;
--	clk->dev = dev;
- 
- 	return 0;
- }
+Notes:
+    I don't have a Windows server, so I tested in a VM against ksmbd,
+    changed to report some files as reparse points with a cloud tag. The
+    calls above fail without the patch and work with it, on SMB 2.1, 3.0
+    and 3.1.1 with cache=strict, loose and none. They also work on the
+    parent of 5f71ebc41294 and fail on that commit. Files, symlinks and
+    special files on a Samba share behave as before.
+    
+    Guido, could you check that this fixes your Dropbox folder?
+    
+    An LLM was used to help with this patch.
+
+ fs/smb/client/inode.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/fs/smb/client/inode.c b/fs/smb/client/inode.c
+index 2027f951d025..bca968f3de65 100644
+--- a/fs/smb/client/inode.c
++++ b/fs/smb/client/inode.c
+@@ -1020,6 +1020,9 @@ cifs_get_file_info(struct file *filp)
+ 		if (data.symlink_target) {
+ 			data.reparse_point = true;
+ 			data.reparse.tag = IO_REPARSE_TAG_SYMLINK;
++		} else {
++			/* Unknown tag, 0 would mean SMB1 symlink */
++			data.reparse.tag = IO_REPARSE_TAG_INTERNAL;
+ 		}
+ 		path = build_path_from_dentry(dentry, page);
+ 		if (IS_ERR(path)) {
+@@ -1052,6 +1055,7 @@ cifs_get_file_info(struct file *filp)
+ 	 * revalidation.
+ 	 */
+ 	fattr.cf_uniqueid = CIFS_I(inode)->uniqueid;
++	fattr.cf_cifstag = CIFS_I(inode)->reparse_tag;
+ 	fattr.cf_flags |= CIFS_FATTR_NEED_REVAL;
+ 	/* if filetype is different, return error */
+ 	rc = cifs_fattr_to_inode(inode, &fattr, false);
+
+base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
 -- 
-2.43.0
+2.98.0
 
