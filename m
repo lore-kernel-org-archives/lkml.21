@@ -1,54 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798102538;
-	b=No5EvLpuEF+PAxayfYc0SOn4vpUytAzttH2CTwZgDUPM99E/gzdpJ5AkzfyYoEPp4e0p
-	 t06+RgrBPdOL3j2WBBrDngorc7MOeVQ3cQsDyTFBxh/ElEg0jjwb+9Eg9GHZXlWpCWUde
-	 y0PiR9FWcd9p0kApE6XLKEaE9MdUmyc53HL1zzC6bWiPmYm3++g/Q+bznVoCY7iU82nti
-	 w7LW8ICgN2GwSc+rAMW1fZgxihLoOiCDBVDcOnLbWz11D/KfWYhsIsTgcaQWhPFJb+8Ne
-	 GA/Z/Mbpbyn453eqTIqBsIvAGbtrx3xZQgDCEAeueq/w1DC3+LdGAIXbB70NOBU6nrg==
+	t=1798102580;
+	b=JFqjaMaCaoHAUaToJN4H0ggLhrTf3AgM7ggjABAPu16EfSwUU0LOm2+qIhK2FrEAlFOW
+	 hpJ20fesijumedJY+UHy4cVQnmtcUu7seNdQVskw37weOtm8tmOYcAGNglsXT2HjkOEVM
+	 a8e4rMMU/Kz1xNDTnPiENL9hYBqJXpdx0lsRzC+S1opk/xDsSYSfIX14r4Zho0Y6vynSQ
+	 TEPjO/BtaNrutWt4GxOgpdLLXvCZrQ/HoA8lyj22Aj3OvYaIzaG9yX7aaVEf/gRyMuQM8
+	 nJv2UsVaYavN/pb7wjvZW7bD900TP3iVKmFO9U7vW9rUIhgMDUlH+nin1HudNMlTVHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798102538;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=QfKH6lKFt8K0UpsawKEYFBJWgSzQUhpLZJXTbWsUlkg=;
-	b=WIqO4mr8v//AQv7qnRiYCz9lZg9/XnB6EbRu1Uy7/chGI+8+Zd5QH1wqziQyyFZ1+zJ3
-	 w19n/LikjuG1yL4M6Uy8pAi5QAnAOhDXIsBDeFRh/jsbgMYZLelWXOkl6Q30hPczWqX2F
-	 TUIH8RqhMFkd5Ls3fa7Aw7tYZPIQF94KlHwTZVIPLOFcbdNPewfVh+O/i82z3sBDNQhFC
-	 zy+SmXPKAhC4IeeDJyvriuPAmHTB69ocaiD2rBlaSLUYT7+F7uMCj1zg+tc/3Zch0fxlx
-	 IYeh0WvEUJaNudVoXVAkITfEwQCNX55yWCsY4hje3BBDuthw7StAsmjEjW4sP3nVaOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798102580;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
+	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=71WYyMDD43kaqCWE0lQoG5Pbl9PeUpAEZfk03JNcRQY=;
+	b=AG8x4T/+Ln9r4ioxfrgQd56k8CAHaLqbzwWB4jA9hrWC9Bfn2TXYcSIo9x5/fYss1ao8
+	 /d3GDg93n2v2cAkPrb5wFwmtiWtzPil3LXja4LZfQtUcTuTZe9T7gfJ4H3IklWrWXCEfU
+	 LeXTpLbTtTMX9LUXI9tLF/8bXGvBzTbVbuRuTf9C1erD2wK9O2161EfIzPoRzifUE+TEm
+	 a9fHLXwhDNdzcdmyyMZmCykVpIUvT6hNXKvLbpZezUrUsMeqcFga8D4ZMqlJtvDcHsjQq
+	 S082cr7jt0zGjnPbLJXydb56krSOOzP10y4Bs1AYmflArBssaAE8uleRURJT6vJ+98A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.72
-Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=NA+r2MIW;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4429606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 08:55:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4429606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-86661faedc9so2550600a34.0
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 00:55:37 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798102537; x=1798707337;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=QfKH6lKFt8K0UpsawKEYFBJWgSzQUhpLZJXTbWsUlkg=;
-        b=m7/5QxpsaE9TZ0tiVKYRWrDXRXk9RCEArLKTKAluwZWzql6KIJ2TP7N8ubZskP8Yrp
-         brHqn2DvMzaUvG1e09dBKAEkbktxk06DSHu7HXkpuleHEHgp2ks3ehtpIzE5Ze221lO0
-         5juciOQC4CUV50dmH5eqi+sTE0L/PuFQ1raem58zk3E3IoVc0jOMhlGdiFA9JkNWKwPf
-         yv0mdUC7xDH8XlR3oiAWjoyFX1y/VQPwxsovx6chnkGzJrXXfhXg+9nolQqaEN9pG9Rs
-         pRkj/g+lAwKUx8a0Mg8hUA9VLAL6/nUoT89IEHoPKFFtPbpBXHMFowloVCwYKLEh/Gcv
-         RThw==
-X-Forwarded-Encrypted: i=1; AL+hErHrJbIYCYmSg1+o2U73BKF5QkNIoyrREI59XSHoRhZr59apkQoQiNeULqTf5WuZHAeGVZrPiZP8P/3M1Pc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGDTyG3v4pFxLeRTX8C1790G7Fkg0HMnmncC04P7yqncdb6Jv4a
-	2zq6lWq3AfCESCDyvbIqjrvR8Gd5aDh3cvFdh5GfY09hkvhpzqXGQ1GOPNHUHuhRDpbVI8ulOoR
-	5tWJzy1UdhqyUdlTyZvQyUdSQGktrKi3COveaURgztCf70Rk3V0JVCt75TKM=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FB2C606A31A;
+	Thu, 24 Dec 2026 08:56:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FB2C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=NA+r2MIW
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BO8u5kS53274411, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1798102565; bh=71WYyMDD43kaqCWE0lQoG5Pbl9PeUpAEZfk03JNcRQY=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=NA+r2MIWGIaAPnKv3oEt66u0ideCxKIcJP3Kz+Wt/i0/j60Pn1d7tkS/KofGi136b
+	 A3UzdqD2nRuHhT9IyF1vdta4NLKbhMt1mh7TC0SZ0iYJLjZagHxyc5YkJh/dqi0MPW
+	 cs74EYuhi7Xray9cZkeYqO58BWWyJN4BsL6inx53NeAKqfC770GuFg9wrhfXqd97A3
+	 6FnLjEKfxHrcWujJlYV6/SgcobarpJtDkYUa+OfO5wdXk29uoX8/YldK/0RxOrwCyA
+	 IVxK2BsKV7RNVZzsXqm1eKhrsRUOwJNbbSl4yXnTIrnimNnBIZA4IyWpsU5IRbcFXc
+	 wwHIhJy8u6ZNw==
+Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BO8u5kS53274411
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Thu, 24 Dec 2026 16:56:05 +0800
+Received: from RTKEXHMBS01.realtek.com.tw (172.21.6.40) by
+ RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 24 Dec 2026 16:56:05 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS01.realtek.com.tw (172.21.6.40) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 24 Dec 2026 16:56:05 +0800
+Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
+ RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
+ 15.02.2562.058; Thu, 24 Dec 2026 16:56:05 +0800
+From: Ping-Ke Shih <pkshih@realtek.com>
+To: Luyao Bai <bailuyao1997@gmail.com>, Kalle Valo <kvalo@kernel.org>, "Bernie
+ Huang" <phhuang@realtek.com>
+CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH rtw-next] wifi: rtw88: fix skb leak when hw_scan probe
+ buffer alloc fails
+Thread-Topic: [PATCH rtw-next] wifi: rtw88: fix skb leak when hw_scan probe
+ buffer alloc fails
+Thread-Index: AQHdkl6qLND9n8Y+EE+38KOdX3/VObdr4zQg
+Date: Thu, 24 Dec 2026 08:56:04 +0000
+Message-ID: <02d6f86f2f3e424d996ff1867838d352@realtek.com>
+References: <20261222215149.2691389-1-bailuyao1997@gmail.com>
+In-Reply-To: <20261222215149.2691389-1-bailuyao1997@gmail.com>
+Accept-Language: en-US, zh-TW
+Content-Language: zh-TW
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,221 +87,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1907:b0:573:d802:fb0 with SMTP id
- 5614622812f47-589a2a2abe3mr6938304b6e.13.1798102536727; Thu, 24 Dec 2026
- 00:55:36 -0800 (PST)
-Date: Thu, 24 Dec 2026 00:55:36 -0800
-In-Reply-To: <6b2cc929.649a30c8.2d8e6e.055b.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2cde08.2b5b5d80.356c7.0a23.GAE@google.com>
-Subject: Re: [syzbot] [nvme?] [lsm?] [integrity?] possible deadlock in
- process_measurement (7)
-From: syzbot <syzbot+b1fbeeb94ad1e9725112@syzkaller.appspotmail.com>
-To: chaitanya.kulkarni@wdc.com, hch@lst.de, kch@nvidia.com, 
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-nvme@lists.infradead.org, linux-security-module@vger.kernel.org, 
-	sagi@grimberg.me, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
 
-syzbot has found a reproducer for the following issue on:
+Luyao Bai <bailuyao1997@gmail.com> wrote:
+> Subject: [PATCH rtw-next] wifi: rtw88: fix skb leak when hw_scan probe bu=
+ffer alloc fails
 
-HEAD commit:    c4a6ad67fcaf Merge tag 'perf-tools-for-v7.5-2026-12-21' of..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=106241ff980000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=b944fa01dfa41a84
-dashboard link: https://syzkaller.appspot.com/bug?extid=b1fbeeb94ad1e9725112
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=146241ff980000
+skb leak -> probe_req_list leak
 
-The issue was bisected by AI to:
+> rtw_hw_scan_update_probe_req() builds the probe requests on a local skb
+> list and hands the list to _rtw_hw_scan_update_probe_req(), which
+> consumes the list: skbs are freed as they are processed, and its out
+> label frees the ones still queued. The kzalloc() of the page buffer at
+> the top is not covered: if it fails, the function returns -ENOMEM before
+> touching the list, and the caller returns the error directly. The list
+> lives on the caller's stack, so the probe request skbs (one per SSID and
+> supported band) are leaked.
+>=20
+> Jump to the existing out label instead, which frees the (NULL) buffer
+> and the skbs still on the list.
+>=20
+> This was found with a static analysis script. The hit was then checked
+> by an AI code review agent, and I confirmed it by reading the code.
 
-commit d5eff33ee6f80864d889d64fd3f6ea7b78dd1b24
-Author: Chaitanya Kulkarni <chaitanya.kulkarni@wdc.com>
-Date:   Wed May 23 04:34:39 2018 +0000
+I know you are using AI. Please point out the key point where you
+are trying to fix.
 
-    nvmet: add simple file backed ns support
+For me, commit message can single one sentence like subject says.
+No need to explain the code flow.
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=96e9dc7a-00f8-4679-a4bc-af90e19979d7
+>=20
+> Tested in QEMU with a test module that builds an RTL8822C device by hand
+> and calls rtw_hw_scan_offload() while fault injection fails the page
+> buffer allocation. Without this patch each such call leaves the four
+> probe request skbs allocated. With it none is left.
 
-AI-generated root cause summary:
-A circular locking dependency exists among &ima_iint_mutex_key[depth]
-(iint->mutex), &p->frag_sem (configfs_fragment->frag_sem), and &subsys->lock
-(nvmet_subsys->lock) when a custom IMA policy measures configfs files.
-nvmet_ns_enable() holds subsys->lock (and is invoked from
-nvmet_ns_enable_store() holding down_read(&frag->frag_sem) and
-down_write(&nvmet_config_sem)) across nvmet_file_ns_enable() ->
-filp_open(ns->device_path, ...), which triggers ima_file_check() ->
-process_measurement() and locks iint->mutex before file_check_backing()
-validates the file type. Meanwhile, when a non-readable configfs file is opened,
-process_measurement() holds iint->mutex while ima_calc_file_hash() calls
-dentry_open(..., O_RDONLY) -> __configfs_open_file() ->
-down_read(&frag->frag_sem), and nvmet_ns_device_path_store() acquires
-subsys->lock under down_read(&frag->frag_sem). With a waiting
-down_write(&frag->frag_sem) from configfs_rmdir() or
-configfs_unregister_group(), the same frag_sem and iint->mutex instances can
-form a real 3-way deadlock.
+It is good to point out you test with real hardware.
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=b1fbeeb94ad1e9725112
+>=20
+> Also build-tested: x86_64 allmodconfig with W=3D1 and sparse (C=3D1), no =
+new
+> warnings.
+>=20
+> Fixes: 10d162b2ed39 ("rtw88: 8822c: add ieee80211_ops::hw_scan")
+> Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+b1fbeeb94ad1e9725112@syzkaller.appspotmail.com
+Take my acked-by to v2:
 
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: d5eff33ee6f8 ("nvmet: add simple file backed ns support")
+Acked-by: Ping-Ke Shih <pkshih@realtek.com>
 
-nvmet: adding nsid 1 to subsystem testsubsys
-======================================================
-WARNING: possible circular locking dependency detected
-syzkaller #0 Not tainted
-------------------------------------------------------
-syz-executor586/6084 is trying to acquire lock:
-ffff888035af09a8 (&ima_iint_mutex_key[depth]){+.+.}-{4:4}, at: process_measurement+0x5ab/0x23c0 security/integrity/ima/ima_main.c:319
-
-but task is already holding lock:
-ffff88803233a868 (&subsys->lock){+.+.}-{4:4}, at: nvmet_ns_enable+0x4f/0x8c0 drivers/nvme/target/core.c:746
-
-which lock already depends on the new lock.
+pw-bot: cr
 
 
-the existing dependency chain (in reverse order) is:
-
--> #2 (&subsys->lock){+.+.}-{4:4}:
-       lock_acquire kernel/locking/lockdep.c:5942 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
-       nvmet_ns_device_path_store+0x53/0x1b0 drivers/nvme/target/configfs.c:547
-       flush_write_buffer fs/configfs/file.c:207 [inline]
-       configfs_write_iter+0x302/0x4e0 fs/configfs/file.c:229
-       new_sync_write fs/read_write.c:580 [inline]
-       vfs_write+0x6af/0x1040 fs/read_write.c:672
-       ksys_write+0x12a/0x250 fs/read_write.c:724
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #1 (&p->frag_sem){.+.+}-{4:4}:
-       lock_acquire kernel/locking/lockdep.c:5942 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
-       down_read+0x94/0x4c0 kernel/locking/rwsem.c:1584
-       __configfs_open_file+0xe8/0x9c0 fs/configfs/file.c:304
-       do_dentry_open+0x674/0x1470 fs/open.c:1010
-       vfs_open+0x8a/0x400 fs/open.c:1117
-       dentry_open+0x71/0xd0 fs/open.c:1159
-       ima_calc_file_hash+0xe1/0x380 security/integrity/ima/ima_crypto.c:269
-       ima_collect_measurement+0xa8b/0xcd0 security/integrity/ima/ima_api.c:309
-       process_measurement+0xea8/0x23c0 security/integrity/ima/ima_main.c:427
-       ima_file_check+0xbf/0x110 security/integrity/ima/ima_main.c:688
-       security_file_post_open+0xc4/0x210 security/security.c:2810
-       do_open fs/namei.c:4975 [inline]
-       path_openat+0x16af/0x2640 fs/namei.c:5138
-       do_file_open+0x20e/0x430 fs/namei.c:5167
-       do_sys_openat2+0x163/0x1d0 fs/open.c:1501
-       do_sys_open fs/open.c:1507 [inline]
-       __do_sys_openat fs/open.c:1523 [inline]
-       __se_sys_openat fs/open.c:1518 [inline]
-       __x64_sys_openat+0x12d/0x210 fs/open.c:1518
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #0 (&ima_iint_mutex_key[depth]){+.+.}-{4:4}:
-       check_prev_add+0xeb/0xe60 kernel/locking/lockdep.c:3209
-       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
-       validate_chain kernel/locking/lockdep.c:3952 [inline]
-       __lock_acquire+0x1528/0x1f40 kernel/locking/lockdep.c:5288
-       lock_acquire kernel/locking/lockdep.c:5942 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
-       process_measurement+0x5ab/0x23c0 security/integrity/ima/ima_main.c:319
-       ima_file_check+0xbf/0x110 security/integrity/ima/ima_main.c:688
-       security_file_post_open+0xc4/0x210 security/security.c:2810
-       do_open fs/namei.c:4975 [inline]
-       path_openat+0x16af/0x2640 fs/namei.c:5138
-       do_file_open+0x20e/0x430 fs/namei.c:5167
-       file_open_name+0x1eb/0x490 fs/open.c:1459
-       filp_open+0x2e/0x50 fs/open.c:1476
-       nvmet_file_ns_enable+0x97/0x460 drivers/nvme/target/io-cmd-file.c:41
-       nvmet_ns_enable+0x5f7/0x8c0 drivers/nvme/target/core.c:764
-       nvmet_ns_enable_store+0x11e/0x160 drivers/nvme/target/configfs.c:792
-       flush_write_buffer fs/configfs/file.c:207 [inline]
-       configfs_write_iter+0x302/0x4e0 fs/configfs/file.c:229
-       new_sync_write fs/read_write.c:580 [inline]
-       vfs_write+0x6af/0x1040 fs/read_write.c:672
-       ksys_write+0x12a/0x250 fs/read_write.c:724
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-other info that might help us debug this:
-
-Chain exists of:
-  &ima_iint_mutex_key[depth] --> &p->frag_sem --> &subsys->lock
-
- Possible unsafe locking scenario:
-
-       CPU0                    CPU1
-       ----                    ----
-  lock(&subsys->lock);
-                               lock(&p->frag_sem);
-                               lock(&subsys->lock);
-  lock(&ima_iint_mutex_key[depth]);
-
- *** DEADLOCK ***
-
-locks held by syz-executor586/6084: 5, on CPU#1:
- #0: ffff888023cd4478 (sb_writers#14){.+.+}-{0:0}, at: ksys_write+0x12a/0x250 fs/read_write.c:724
- #1: ffff888038421880 (&buffer->mutex){+.+.}-{4:4}, at: configfs_write_iter+0x76/0x4e0 fs/configfs/file.c:226
- #2: ffff888025656570 (&p->frag_sem){.+.+}-{4:4}, at: flush_write_buffer fs/configfs/file.c:205 [inline]
- #2: ffff888025656570 (&p->frag_sem){.+.+}-{4:4}, at: configfs_write_iter+0x218/0x4e0 fs/configfs/file.c:229
- #3: ffffffff913b4da8 (nvmet_config_sem){+.+.}-{4:4}, at: nvmet_ns_enable_store+0xa5/0x160 drivers/nvme/target/configfs.c:790
- #4: ffff88803233a868 (&subsys->lock){+.+.}-{4:4}, at: nvmet_ns_enable+0x4f/0x8c0 drivers/nvme/target/core.c:746
-
-stack backtrace:
-CPU: 1 UID: 0 PID: 6084 Comm: syz-executor586 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-Call Trace:
- <TASK>
- __dump_stack lib/dump_stack.c:94 [inline]
- dump_stack_lvl+0x100/0x190 lib/dump_stack.c:120
- print_circular_bug.cold+0x178/0x1be kernel/locking/lockdep.c:2087
- check_noncircular+0x146/0x160 kernel/locking/lockdep.c:2219
- check_prev_add+0xeb/0xe60 kernel/locking/lockdep.c:3209
- check_prevs_add kernel/locking/lockdep.c:3328 [inline]
- validate_chain kernel/locking/lockdep.c:3952 [inline]
- __lock_acquire+0x1528/0x1f40 kernel/locking/lockdep.c:5288
- lock_acquire kernel/locking/lockdep.c:5942 [inline]
- lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
- __mutex_lock_common kernel/locking/mutex.c:646 [inline]
- __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
- process_measurement+0x5ab/0x23c0 security/integrity/ima/ima_main.c:319
- ima_file_check+0xbf/0x110 security/integrity/ima/ima_main.c:688
- security_file_post_open+0xc4/0x210 security/security.c:2810
- do_open fs/namei.c:4975 [inline]
- path_openat+0x16af/0x2640 fs/namei.c:5138
- do_file_open+0x20e/0x430 fs/namei.c:5167
- file_open_name+0x1eb/0x490 fs/open.c:1459
- filp_open+0x2e/0x50 fs/open.c:1476
- nvmet_file_ns_enable+0x97/0x460 drivers/nvme/target/io-cmd-file.c:41
- nvmet_ns_enable+0x5f7/0x8c0 drivers/nvme/target/core.c:764
- nvmet_ns_enable_store+0x11e/0x160 drivers/nvme/target/configfs.c:792
- flush_write_buffer fs/configfs/file.c:207 [inline]
- configfs_write_iter+0x302/0x4e0 fs/configfs/file.c:229
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x6af/0x1040 fs/read_write.c:672
- ksys_write+0x12a/0x250 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7fd90378d077
-Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
-RSP: 002b:00007ffe21417e80 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 0000555572670400 RCX: 00007fd90378d077
-RDX: 0000000000000002 RSI: 00007fd9037c8181 RDI: 0000000000000003
-RBP: 00007fd9037caaf0 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000202 R12: 00007fd9037c8161
-R13: 00007fd9037c8181 R14: 00007fd9037c8171 R15: 0000000000000002
- </TASK>
