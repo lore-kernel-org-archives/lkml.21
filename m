@@ -1,70 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798079694;
-	b=4KCzPj+S/DOhxcT4p45bqsF1yiRb90aUMaJ6MojVXJTVB/DfOE1BL+/7XsQjHUNvGapH
-	 CUwVgjzGqSyLTcXdgmOHFtgHYtotEhzje5bgAF22BsO94CkpSb9almdDICvI3187BxYBU
-	 J1XAZjdiTXnS2ZPotxqsLLPYNR+TfrTAqqIwoxTURJMqmi45d4y0OF3e7CS/JyCgfuW5H
-	 aT2688g3xhXgKBaXUit/79F5m/ty7mIhwb60Qd1+EILWTDevGabCXy7eN41cHVIv+GRCJ
-	 KX/DW47eKtfRoEGn12XYB5Iwp7g76P5ExAT6qjXFRX0fC62te4/sg1uvmc3L4Ik2aZw==
+	t=1798079960;
+	b=N2GrsdAqP5CvDE5IrPvlfTkSNc1hy7E4aOjnY+/9D+g6lf/kLq/3jBHIXSpREWuvn7fF
+	 cUOuCcZnv3ONE7ikx7i5urfSjw65WqvBMfxNaw4wpqr76Rm1RF/ZIh9xB06Qj0BrVBgMy
+	 yVZ4G87c7FkADu6igCoYqntsG4u8jrjsdpC0SAG8xqbukZHoPTMoPeUbydaCIUDNxqJOd
+	 taN4YTZkYIvWPeDnodMADZfvEUz3pU1dRIQWNAoVULkEQH9xY8hojeNhnFefDMG5818iE
+	 r6oB/bNGclzJjKSKs9dI1uC/BZGJYj92wOKNR/BsLNp7/nTa1mRr67/NXwkJGW+ESxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798079694;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 User-Agent:Date:Message-ID:MIME-Version:Content-Type;
-	bh=qbeFs09MBokvFQWoN22NbvK5pED2XaCnloclu6o4xGY=;
-	b=XjbISbqESo4RluM5LrQ2AL7tIPiC2XaZa3pgZJW7pXWqmQWzEWnrw7SqI0qUpg7KwC/e
-	 X5onymv5qikAidZBe7Hd5s5W86wJYtgQklR6+gp3RwnOM7CTUHtfQbZ/QVSthkVW5sOGP
-	 mMG5k7oNoMjxD0BtnY6k0+glZkY8lnRcUDu1sL3nlmPrrZWe6uTO1xgdW5gYWyPPY0CeQ
-	 aofNE/XfJZ3lUrYYE29f7DOnWw/lS4FILB/lgGbcEYI3v5eB1kvZ5DDJzgOPK2EelRyh+
-	 GXq0eRvHHUtyvhVrweAMmgjzndVVZu/X830JQxpP5f7nwCEJVfn7mKtkXJk8TRJXYaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798079960;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=l6rdTP8cutXUOoW2DrQDQbWK+gE3c6rK9Ip7EQmP/m4=;
+	b=lcI7b5dhyvJbu21JmNba7s7IGPLz5pfJfYjizTuzRUkZHs7ZwtmBS0RGc8iSiOQEz/au
+	 rs0F3snM6leFMLHcLxIRpajZEx3VLcnL6D2T3Prv9WDUit6W956WkITz2jp87yNrbZn+b
+	 +Qh8Ebur6XbcFpjVeij56rLIftT28Asd20Vjs7snv055zAc8LF2D0d8vV9KWJRK2g8haK
+	 hz7/gJFO6Vn04pftVg1jRTuxhAHkw4mN+6Vcf6rrwMabb/t5QuV5YKM5PUo+RU7l+zJCy
+	 s7RfrfIl6uDOez/fqRUNANz/LSbxBy5Kk6NDAXOcDs1PR7y3jOTU/OmgJLjGZlwd45Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Epv+JbIQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XwERcHbx;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=V+iOAaeQ;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C055606A31A;
-	Thu, 24 Dec 2026 02:34:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18118606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 02:39:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18118606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Epv+JbIQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76AD91F000D9;
-	Thu, 24 Dec 2026 02:34:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798079694;
-	bh=qbeFs09MBokvFQWoN22NbvK5pED2XaCnloclu6o4xGY=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=Epv+JbIQ6kt0NFDohle4IYFgHzk8weEdg9kwq3LdS1OnfSgAM5NqBnIqVEDNiwtdj
-	 IzcUZSy01LkkWyTtJboH4pY3LbRKaXquzZfQgXe7tn3J8JjVdiQNyfJF7Qdl4HLZzC
-	 rirhchxk80jlBlV10NDlo8EHAa4LlnutVQIGyc7LsVLOeXHSFrjba6wPkdpXIkJSt8
-	 rk3KB+z1ZqdADPqVTT27i6n9PwmOW1MuHZaeZ8kpT0M1Auu22lxNfub+Llf06Lj6GF
-	 qpBBfwOpoNnJWeP50KVECACh/BjE0V9sgBb4mk58TE77+QhTtprBh96uhB8uDU19Mo
-	 IYtttnnULi42w==
-From: Roman Gushchin <roman@kernel.org>
-To: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,  daejun7.park@samsung.com,
-  David Hildenbrand <david@kernel.org>,  Matthew Wilcox
- <willy@infradead.org>,  Zi Yan <ziy@nvidia.com>,  Kiryl Shutsemau
- <kas@kernel.org>,  Johannes Weiner <hannes@cmpxchg.org>,  Michal Hocko
- <mhocko@kernel.org>,  Roman Gushchin <roman.gushchin@linux.dev>,  Shakeel
- Butt <shakeel.butt@linux.dev>,  Muchun Song <muchun.song@linux.dev>,
-  Harry Yoo <harry@kernel.org>,  "Liam R. Howlett" <liam@infradead.org>,
-  Vlastimil Babka <vbabka@kernel.org>,  Mike Rapoport <rppt@kernel.org>,
-  Baolin Wang <baolin.wang@linux.alibaba.com>,  Nico Pache
- <nico.pache@linux.dev>,  Ryan Roberts <ryan.roberts@arm.com>,  Dev Jain
- <dev.jain@arm.com>,  Barry Song <baohua@kernel.org>,  Lance Yang
- <lance.yang@linux.dev>,  Usama Arif <usama.arif@linux.dev>,  Suren
- Baghdasaryan <surenb@google.com>,  Brendan Jackman
- <brendan.jackman@linux.dev>,  cgroups@vger.kernel.org,
-  linux-mm@kvack.org,  linux-kernel@vger.kernel.org,  pdaejun@gmail.com,
-  Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH v4] mm: fix /proc/kpagecgroup oops during large folio
- allocation
-In-Reply-To: <20261218-kpagecgroup-alloc-v4-1-6d892977f826@samsung.com>
-	(Daejun Park via's message of "Fri, 18 Dec 2026 18:47:21 +0900")
-References: <20261218-kpagecgroup-alloc-v4-1-6d892977f826@samsung.com>
-User-Agent: mu4e 1.14.2; emacs 30.2
-Date: Thu, 24 Dec 2026 02:34:53 +0000
-Message-ID: <7ia4cxqrxv76.fsf@castle.c.googlers.com>
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XwERcHbx;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=V+iOAaeQ
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO1aJdG3212619
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 02:39:14 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=l6rdTP8cutX
+	UOoW2DrQDQbWK+gE3c6rK9Ip7EQmP/m4=; b=XwERcHbxSal0ffcUagTh8tmrPyq
+	Z2v6dC6eJ9/bP4tQ5yiMdYDQxPcuVNU7jmIY7vl8GGsv9+8+cjve/RPiqKN5RG9Y
+	MULvSXMc0rVtT/dWt1/LLbEgihSsYqf9zs7DiaNilwn1nDdPozU7UcTuXn7in69H
+	I+ay1FXT7NlWWejsNy4dJxlEQ1aArVa3Ot09aaIFGL+VWP5fbIIIamlwN8vfD6O8
+	HLLqrNhvGyPSGBUVynm7v1bU3f3xCb9obyvkMRnjIgo6epYXnZXwHZN8uslm1kUZ
+	p2LKmuGlzYwH2/S/FnJLk9bL/DKkd/iftGdAZY4Ne//PAIjaOEc+orDCLDg==
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrfbct0bs-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 02:39:13 +0000 (GMT)
+Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8f2560f4971so1297220b3a.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 18:39:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798079953; x=1798684753; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=l6rdTP8cutXUOoW2DrQDQbWK+gE3c6rK9Ip7EQmP/m4=;
+        b=V+iOAaeQi0lHvWCWHjNxXZen6hH7n2SkJtO98K+ubuJ4ikm79GEl82tlrJELzXJ2CN
+         /emSY5oHSJ0Jtj3bQtftd9aEsi5pH0lux8XhK1hIjK6w+RqvF5AtFUJGO5TA7b7qIr3Z
+         kEQ0J+8jU0y9OMjV65UlSOR0633JBpKdIDeWQmH6V6JPCQ0hi6U62k4Vqd9mpNWLbxWR
+         x8gy/nhW+UhMhY536qDKa4fIfVyACTrHNrcXAYV/qMr6ulqKI38bB/XjRj8PvUTj5tc6
+         68plKiHyPLqoYX0klV8CvBdk+oN37j6/Jv+8ZZNI8u4yoZ+gPllJHKMuEfrvxC2HAFP8
+         JZww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798079953; x=1798684753;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=l6rdTP8cutXUOoW2DrQDQbWK+gE3c6rK9Ip7EQmP/m4=;
+        b=UgP6UWLNrF1j93WbrDoYDadm6BABkxGDHhObXE1/5ExNrMPmd/oojWHeFvLXe/AZVE
+         DhcSeD3A7QpqecGyUZW2LhOrgbq2rz0sIMog5FiXsGLe9LYsK5d/Sbsxu7u0gbi3aven
+         lvCkgic0Rg6/o3MzZMfglU6RLy6dgT249flX0nTuxNC8EUWSAuyO0e3idWL1Acni4w0X
+         TrdqmmnLKJLzDrx91DWce9lSoOcNwSZd9ZXLAjFq3mSN+4+B6TO3ArNFuPCo3Ma/j98g
+         1bE/DU6BezLwb0hB6lgekR47/wFOuSBJ6oJnzSu4e1BOx9ovTVfy41tu6iz1Cbb7bg9d
+         E5mg==
+X-Forwarded-Encrypted: i=1; AL+hErFaVi5akzY2YjSwcP1cSdGGIn4koPJJFaARXN18/FC2J3YdW28GOPR6an4B6PRc9tjV0vsY620B1scotDo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHmO7+FWm/ehx2JWB/w597FNvCr9zwa44P6RO+yTHe73UsI9YEr
+	5UcZjrOABxbYNYMmGopTWOASKqTLvNfEZyV/7kcRErXYxIN+J2YNhlEOEpCHokt3CB+2usK0lCa
+	0h5OyFe/l8s0CfKGcDjhKJ8T7K3OLUA1gNDmtzzTeDwc/zrOk2htdchJ4k7CLunOF4Co=
+X-Gm-Gg: AZFdTZcn/PfLBR+ZXcml+BgIAoycNlbGEPAVytESUPGyTdz2b48K0/1wkgrfItv7jl9
+	v7omd/HBaMqPYP1s31voG9CTvWjs6/W1C5E2F+TOLyr6+fMxzQxifW733UXyOzUfB4MYGUFbwOw
+	yEC4qDQB3tb1FSWBkIiF4CvsiP8H/GNJfT1AfScpvMSGz2yMFNXsCMI/o/wFmg++3gSb/xsVOfr
+	q3vDbexGVcvDb7jE15i6LM4JMaMA5JgCWY0Sp/vlhM7q8iyIzn95d1DhqLhcRZZ4wAqEB8CS74x
+	P06P2eeei/2TmRV++fI0archEp9FMM0AW06OO2XQxWry7E+3HR6prG/JadZhmIL14QnlHsyagSo
+	4LJWRV4zZhXP2w1zZXTZdR/m2toiiTPXglAqRFjCsfYrK6eu1QtVheR1HDZm3P/MlSw4vaE+2k+
+	03XxM=
+X-Received: by 2002:a05:6a00:928b:b0:8e1:f0fa:c6a7 with SMTP id d2e1a72fcca58-8f274c10113mr6558742b3a.8.1798079952851;
+        Wed, 23 Dec 2026 18:39:12 -0800 (PST)
+X-Received: by 2002:a05:6a00:928b:b0:8e1:f0fa:c6a7 with SMTP id d2e1a72fcca58-8f274c10113mr6558717b3a.8.1798079952353;
+        Wed, 23 Dec 2026 18:39:12 -0800 (PST)
+Received: from le-cd01-lnx.qualcomm.com ([114.94.8.21])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246253116sm12043165b3a.25.2026.12.23.18.39.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 18:39:11 -0800 (PST)
+From: Xin Liu <xin.liu@oss.qualcomm.com>
+To: Yan Junzhe <yan_kernel@163.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+        Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+        Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+        Jizhou Tong <fqwqf@fqwqf.xyz>, linux-sound@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ASoC: codecs: wcd-common: skip the IRQ status read without a regmap
+Date: Thu, 24 Dec 2026 10:39:01 +0800
+Message-ID: <20261224023902.952642-1-xin.liu@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261212-wcd938x-rx-irq-followup-v1-1-11f5c9ed3365@163.com>
+References: <20261212-wcd938x-rx-irq-followup-v1-1-11f5c9ed3365@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,86 +123,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAxMCBTYWx0ZWRfXwzaCKhedqvMS
+ BVH3Vlq0CNCS1+bo4AaPGg1jY7HM5GpyY2kjK7weDsGi7GSUL5/cPdPM6o/x/qb7i/TX4KQOdZc
+ w75lxLTCIDFLTacX7p/fzoBjPOZpvXA=
+X-Proofpoint-ORIG-GUID: n3Doy6ZXe--GBjJgda9C-9KQN-ORDy65
+X-Proofpoint-GUID: n3Doy6ZXe--GBjJgda9C-9KQN-ORDy65
+X-Authority-Analysis: v=2.4 cv=fp9J914f c=1 sm=1 tr=0 ts=6b2c85d1 cx=c_pps
+ a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=CCeURvB_Bs7XSXIIBzkA:9
+ a=OpyuDcXvxspvyRM73sMx:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAxMCBTYWx0ZWRfX+Y6tvjcZrng8
+ ge3tjRQGIerIBkZTSPh7PuKsbFwC6r0UnxfACba77muBT5mBTNxJpk43DP4YE7PHlOWQEmJPvrB
+ Hpbyiq7W9k2FMaUzyns7+RBVPOawqTV5fbqZd/LSB77Go4KvIuqra4ppZid6BlUP47ARdjRk/OD
+ /+vDWaYOn3hIdfsorb4kVBeKhTgdxzrEFSeM9S63ComhPduauV5MkkuScqTK4O+wh4or08MTrZs
+ k5KWF3X3oY3JKtWenmpv+yfuO3C1/M5wYWszETJih7s4lesbKE4D3hxasu8oFwG6e6X2GdYFOmW
+ iAbb6rbM8FZn2gI2PIe/bWlJ9jhl2kfsn5H4QObQhjkwMIUmzOhgM5C/0e5ORf++KQlVg6A4GJg
+ deWyE3lKWGhv7H7OIgU7+Xu+WuFxEzswcvIGBIa/l/BbdNNz5HQkxRpMcUefjXNnsjVu2N5d/kS
+ xX/j2+tq60rGcgPhMdA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-24_01,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1011 adultscore=0 malwarescore=0 lowpriorityscore=0
+ priorityscore=1501 impostorscore=0 phishscore=0 spamscore=0 bulkscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612240010
 
-Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org> writes:
+On Sat, Dec 12, 2026 at 12:44:59PM +0800, Yan Junzhe wrote:
+> Only the TX instance of the WCD937x, WCD938x, WCD939x and PM4125
+> SoundWire codecs creates a regmap.  The RX instance shares the same
+> slave ops, so an interrupt on RX reaches the first regmap_read() with a
+> NULL map.
 
-> From: Daejun Park <daejun7.park@samsung.com>
->
-> Reading /proc/kpagecgroup can oops when a large folio is allocated at
-> the same time. Reading the page_owner debugfs file can oops in the
-> same way. Both need root.
->
-> page_cgroup_ino() can see a free page as a folio and then load its
-> memcg_data after prep_compound_page() made it a first tail page. There
-> memcg_data holds _nr_pages, which folio_memcg_check() decodes as an
-> objcg pointer.
->
-> A PageTail() recheck after the load misses a page that becomes a tail
-> and stops being one in between. Instead, decode the loaded value in both
-> readers with memcg_data_lockless_objcg(). It returns NULL for every
-> value _nr_pages can take. On 64-bit big endian it also returns NULL for
-> an objcg at a power of two from 2 << 32 to MAX_FOLIO_NR_PAGES << 32.
-> For example, s390 maps memory at address 0 by default, so with more
-> than 8 GiB an objcg can sit there. Non-kmem folios charged to that
-> objcg then read as uncharged, and the hwpoison memcg filter skips them.
->
-> Fixes: 4996fc547f5b ("mm: let _folio_nr_pages overlay memcg_data in first tail page")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://lore.kernel.org/all/f53ea242-be39-4031-b860-f7c4f7b1c11c@kernel.org/
-> Suggested-by: Zi Yan <ziy@nvidia.com>
-> Suggested-by: Lance Yang <lance.yang@linux.dev>
-> Reviewed-by: Zi Yan <ziy@nvidia.com>
-> Signed-off-by: Daejun Park <daejun7.park@samsung.com>
-> ---
-> Tested on x86_64 with KASAN (mm-new): six threads read
-> /proc/kpagecgroup at head + 1 of THPs that are faulted in and
-> unmapped. Base oopsed in 4 of 4 runs of 300 s, this patch in none
-> of 4. With a test-only udelay(200) before the load, base oopsed
-> after 0.23 s and this patch ran 300 s, rejecting _nr_pages at least
-> 120,480 times (0x200 in all 600 logged). Compile-tested on s390 and
-> i386, not run on big endian. The allocation race was run only
-> through /proc/kpagecgroup.
->
-> The decode is from Zi's reply. He wrote it with an LLM and tested
-> it on arm64. A folio reference would miss charged large kmalloc
-> pages: they are frozen, so folio_try_get() fails on them (David and
-> Lance on v3).
->
-> "mm/huge_memory: set memcg_data before a split page leaves the
-> folio" and "mm/page_owner: also check PageTail before reading
-> memcg_data" are still needed so that a split reports the memcg.
-> This patch updates a comment the first one added.
->
-> Before v7.1, memcg_data of an LRU folio holds a mem_cgroup pointer,
-> so a backport to 6.15 through 7.0 needs a different decode. 7.1
-> through 7.3 also need commit 877c1d0059ca ("mm: memcontrol: make
-> obj_cgroup_memcg() handle NULL objcg").
->
-> Changes in v4:
-> - Start the _nr_pages range in memcg_data_lockless_objcg() at 2, as
->   Lance suggested. This changes the result only on 64-bit big
->   endian, where an objcg at a power of two below 2 << 32 no longer
->   reads as uncharged. Update the comments and the commit message to
->   match.
-> - Keep Zi's Reviewed-by from v3. The lower bound is the only
->   functional change since then.
-> - Rebase onto mm-new and test again.
->
-> Changes in v3:
-> - Decode memcg_data in the two readers instead of setting bit 0 of
->   _nr_pages, as Zi suggested.
->
-> Changes in v2:
-> - Subject and opening paragraph as Andrew suggested; drop Cc: stable.
-> ---
->  include/linux/memcontrol.h | 45 +++++++++++++++++++++++++++++++++++++++++++++
->  include/linux/mm_types.h   | 10 ++++++++++
->  mm/huge_memory.c           |  3 ++-
->  mm/memcontrol.c            |  4 +++-
->  mm/page_owner.c            |  2 +-
->  5 files changed, 61 insertions(+), 3 deletions(-)
+Hi Junzhe,
 
-Acked-by: Roman Gushchin <roman@kernel.org>
+We hit this in CI on a Purwa (X1P42100) IoT EVK with v7.4-rc7, during
+audio capture:
 
-Thanks
+  wcd9380-codec sdw:2:0:0217:010d:00:4: Reached MAX_RETRY on port read
+  Unable to handle kernel NULL pointer dereference at virtual address 00000000000001f4
+  pc : regmap_read+0x18/0x80
+  lr : wcd_interrupt_callback+0x90/0x108 [snd_soc_wcd_common]
+  Call trace:
+   regmap_read+0x18/0x80 (P)
+   wcd_interrupt_callback+0x90/0x108 [snd_soc_wcd_common]
+   wcd9380_interrupt_callback+0x2c/0x40 [snd_soc_wcd938x_sdw]
+   sdw_handle_slave_status+0x644/0x1188 [soundwire_bus]
+   qcom_swrm_irq_handler+0x534/0x630 [soundwire_qcom]
+
+The board then stalls and gets reset, so it would be good to get this
+fixed for stable too.
+
+On the Sashiko review: the return value of .interrupt_callback() is
+ignored by sdw_handle_slave_alerts(), so returning IRQ_HANDLED does not
+hide anything. The missed-recheck concern is real though, since the
+RX slave does raise SDW_SCP_INT1_IMPL_DEF (that is the only way to get
+slave_notify for these codecs). Whether it matters depends on whether
+the codec interrupt is also signalled through the TX slave, which I am
+checking with our hardware team.
+
+Are you planning to send a v2? If you don't have the time, I am happy
+to pick this up, either rechecking the status through the TX regmap or
+not enabling IMPL_DEF on the RX slave, depending on what the hardware
+does, and keep you credited.
+
+The NULL map dereference also predates 59aebbbb0b47, the original
+wcd938x-sdw driver passed the RX instance's NULL regmap as well, so the
+Fixes tag should probably point at 16572522aece ("ASoC: codecs:
+wcd938x-sdw: add SoundWire driver").
+
+Thanks,
+Xin
