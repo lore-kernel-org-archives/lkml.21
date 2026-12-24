@@ -1,88 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798076115;
-	b=Y/Ckh2faK48TCTyiiMwivInnxPE6RBQdrTwWbzqLQnfzWob0TezZezXKCTa7Bs9wbea/
-	 L/96rxBwYVtfnIHwFkhm2Gx4Do46egEHlksVMuogiIfL+/1aznFFOibdpFP/90mtpp9z5
-	 /Xh3W7kl0QybnxGsPhUcFtK46eOflLRUE1Ty9Cb6HjyXpWaqCzMkbZ3vMiy44vdKL/Z+K
-	 zLHp36PqskOVfbCQfpXxyx5XzdutLI85u+EKWd1Nh5F3ywC/6kakDNdfrjFyHImlJx0di
-	 iQ1TTQCCCaybRN4XFooYJ7P4zQ1S34thwKFmaDv1NXQCwR+ua9nns4t3vmi51JVREyg==
+	t=1798076160;
+	b=eUVavbOvIe+KcsXA1+ADgBCuX8YUF0cczrJVaNIB5naI8hJkvxQeWYyTV0CO98/pd29X
+	 OT7LWNR7ydxAR5K6UasMa+fxUPg+CTDZYE6JDu44BdoHOloEvH2+q9QcnxHtfTzo90O2O
+	 XciRxz3Xu+9prJfu7OmcjaMfzFVm/QJID/tSkHHjO0T0iwmtsWeuqlLpC1zfndAqlswvQ
+	 qErxoEBj05eL6QTxoqB+oVtUaBlZF99NnzUV/51FS/beH9nGTo95jlFXFeMHPRBEefG1Q
+	 8xExY3K91OD3Z8Ag092LXL+19JjIEX+G9DqeWeEiVH/+ITkaqzVwdP5OzFPhFyz0TSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798076115;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798076160;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=adPdpJ9f3fE6BSRaIqTGgivEyEb47xo1lGDmCJAkIqE=;
-	b=FOVzki6aRrUlI/uqf4ijh9rUPWQut80XvAFQQ21miK0oXSftz0T6vkgxmdiYl5UWQFUB
-	 B5hy1An27QR60+xc5fl+E8gz/SIZoldjfc3wwdKtTsXLBCb1oPZOcr7pKVKu/+OtbkaAa
-	 GgB3JQa7mosAf7Gz78+Dps24JgS7YD7nIN49tFxdNxxNPnVicSnundm1o0MXCFc+bqcvc
-	 YcR46NTfKchOXPPS1hdgIpT/IF4jkkygnmACkiqV8pKX0vLZ7143tcMtkdch/Kqhxintr
-	 skjDCL2KGyO6RMqw5pqKnBAHPKhMCXD7ChGX8s/MmSGnABPX5jnGoi5FMQetgdGGNxg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pIuCSs6wmnAAuBM8jDUJV3C4vtclq7a/9h6A+NejAlI=;
+	b=fwAhtTJQENFoXocIgg8NdrHrkJbzJI3B4h9769qLboC53MGo4hQQEOKp9363kkHAPTlp
+	 e1DNPTIEMCe2vyQEeo8Io3SJNWFugpbC5qAQY2FbxA6t2Ucns+ks/ryk52zPvNJjQpoyg
+	 geEcTS9czgohA+fd/zS91DZn+z1DOmpq2ZdKCZx3y/paHSTlUy13AKvVEJSzg2n1K/VoW
+	 R7EeZUBDXUO8L93g1oWB2pKNng5i2jiwsvJmeYP++u5iYkuN6Zsk1V4ZDgazH7d+EUvz2
+	 fAhZzzK1+ywS4ODsVgTmedWfTDN1ufzHz7no4d2gjUlX16Ik5XjYv4kLd8j7HQugbvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux-foundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=aZA6N3W0;
-	arc=none smtp.remote-ip=209.85.208.44
-Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=haltvY3F;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC4B9606A685
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 01:35:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC4B9606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C4EA606A33F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 01:35:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C4EA606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=aZA6N3W0
-Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6d2903075dbso2154340a12.3
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:35:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=haltvY3F
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38d03109f4cso3988654eec.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:35:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linux-foundation.org; s=google; t=1798076113; x=1798680913; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=adPdpJ9f3fE6BSRaIqTGgivEyEb47xo1lGDmCJAkIqE=;
-        b=aZA6N3W0UpoO3K+gtJBd2bvpGfM5dXB8MCuuA3H/1wDtxBMT2Q+1m8zWa2YpbgIBDJ
-         cxlgzwcvPpR+SQUP/dq+7WGF534enR5OiV7O+bPx/b9xLNi3qZwMJ3yzVaT2RKZmdRiN
-         hsOUNo8kfXGescwHAfaJEv9aTxXbNw8qrSNXg=
+        d=gmail.com; s=20260707; t=1798076158; x=1798680958; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pIuCSs6wmnAAuBM8jDUJV3C4vtclq7a/9h6A+NejAlI=;
+        b=haltvY3F/yX+l2HYGSU/yw8HZOiFQoTgnkeOUZdG0scOL5pfjMo5Lic+73WAeYZK8k
+         HQj0L3B0wr7av4jkGfrFBANtm1pXFTv/oDoXxXQZ+ZbhbtFWZUtM0R0VVFOaXsRBf0JM
+         lJYZ/WCGGAaFAoMdwKJgMFzDPw0Ty0JjwemmSKJjggIxTXMgYa4D2xv4NtbHLp6XG1mT
+         ehKbP/r5zpIyH10PuF/AOK31aWJS4Nbwthov3irPkj4EcByK+mU2FAsTSxyYHbMabgiD
+         Y5Bw3Yj3D7ZpYpsDZWCwUvJT6zkaUA1SKkm8/NIhMldjhmJqnLC3o1W88w6Di8CHGEHE
+         CRGw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798076113; x=1798680913;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=adPdpJ9f3fE6BSRaIqTGgivEyEb47xo1lGDmCJAkIqE=;
-        b=fTKlmwoGcTg5qcS/mnLn07tKDh692kL3IhzTGm6RKlEubUd3L4b+4KvCkPGSVRqhtl
-         d9QU+grsniSDJ7Dqo/SiFfrZddBtVkTxJzDYpGLDRZMdqdrpCzc4DTSLoU61919yS5NO
-         GhIaERQe+MAbwg8P/UhOyQtzNowR5898VuRpFetiBrx1TTh/Z7zg76cIsvUWrcacgqal
-         wd5GAGnVEr4Chq1jAg83vNVEMnKQKOMcobNMJGWEP7L32Z+Q+bzyabEPSh+umh4BFPvd
-         cCxLPBXmGy7f8LnF0b5kNzCs/i9XYszejXBiKmV6g/7id3uoXn7APRBFhlIq1hNkJnjI
-         oW/A==
-X-Gm-Message-State: AB4q+uFVfozcOA58iIuONb5rmDFIhkvSDZsA09tg0/uD3jkDl5wkgVsy
-	vIU75nrcWXvaokWi4fINcG3JVsb7jk+xWR2b9vmo6exHVuBoWdCHqBJyycrpC2nBcdbVB6/Em/8
-	gffFyUy8=
-X-Gm-Gg: AZFdTZflhMYDo2KirhbjJEiwFaZx5dxwY3Xr/x5HaI+NICuZNqyJ5Dx0ruNgIDdbP1q
-	yEmte7Yqhbx+1VR6oDvHxiWzCXRc8gxyDPxCie4owgO5Kv3N9L7QR7OwJQFoeAZkKOT6Aidsw0Y
-	6pXCV6zM18LY82bTLpD6D81kGqCXoxUYzDyCspefs4dqz3FnkZKJNS6iHRi9JO7DnmeQ1NrVw3w
-	jjpzj40j8qSQxhcmrvg4WgrDoiLNQbg4WpEFRtXRk0+Y+C8LdvxYPyiPRGMGG/T1PDc2/DjpDSS
-	uVB3Pasu47jqEnIBApvsIshWE1eB/kzKOq+t5K9h1kKDAH2VYSwlOw9oVLvPG/ZnqVf7U2brsh2
-	Z4LSwyNmDDQXPvJxXzL+pB2X7q45/lKOF3cG6ys8/ZfEU4AYOjb8c16DWzKkXBjwD++AfFps2ur
-	Pmu8fqUWb+0GYmy4py6is8YKAkDfEaUEPTugYbCVMaTLVffzV9DXtVYkzaV0kmqqUqzZyjQl45f
-	j9dzcXSn4nGlHHw6epVWZ9CpxT0fVNo/6vWjV0/Fhs43s6qRRMw3xN7vnyFg5jbIocfgqK3LnsD
-	SnTwfUe6zZ1B82spNSREU+9P2VU3IeATLJ6IaEEmqmQeFjOT5+aEWErcO1hzmQe0Y2P67ibS+q2
-	D9+WM5XTo9VRCwm9JbhHQLFYM
-X-Received: by 2002:a05:6402:1d4d:b0:6d5:117b:d0f5 with SMTP id 4fb4d7f45d1cf-6d5117bd4dfmr1606956a12.39.1798076113009;
-        Wed, 23 Dec 2026 17:35:13 -0800 (PST)
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com. [209.85.208.42])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d15ff4d300sm2983772a12.32.2026.12.23.17.35.12
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 23 Dec 2026 17:35:12 -0800 (PST)
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6d0207e15b8so3279773a12.0
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:35:12 -0800 (PST)
-X-Received: by 2002:a05:6402:13cc:b0:6bc:7784:9499 with SMTP id
- 4fb4d7f45d1cf-6d30083c2c5mr4548645a12.38.1798076112421; Wed, 23 Dec 2026
- 17:35:12 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798076158; x=1798680958;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pIuCSs6wmnAAuBM8jDUJV3C4vtclq7a/9h6A+NejAlI=;
+        b=BNS59u3faCX9tR+MLc2KV+9KfxWliznoVCQ9HzFDDVxJKEUFKlUocUhY1pmWtHUJrj
+         shEJvrLhc+hiI3XukgZOVZ6Nw4ikSCkV+V1jkC3omhZaSh/buUyPjVllxoafIuyP2/c9
+         gEovEwK57p1Pj5RuEND1Wyj52/IujSmCav1naE9NSC/ad/ChUALt3ZiGMJA9kOI3Dn/X
+         Z/pRjHN3qVVbs34YlfxjAx55ilDMcW5F9yaYzZ/Z5c9SlRPhpPz9ql0QgcA0zLXd5cvE
+         Sth7ZLUV59H/Oxx2Sc/3mYfKhAd2MlaGfgesC97+AWd8RK7xCog6A6PE+Ivregjcsi3Y
+         jgJA==
+X-Forwarded-Encrypted: i=1; AL+hErHXrHR1+qYktTFPi+Br02PUlW3y+6K9/Vw+cAERA7xm9sLKznLXbFH1Nx5oPxsHFg7/rwHR+KFOYWoNO9I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHoGTunsqrmCY2rEMow3jkW2l0P4mmTLpq/Oza0XXVnqCoo8a8O
+	cSJyOpmp48osLuveWnSRBR3gwjqVXOjj2QJJGIzErNNmBjpkmWUkEzvC
+X-Gm-Gg: AZFdTZe7aU644oK7sDGzSFVpEM/zW9oUPNDcyPRBy3uxHUO05OdZSR63nqv+V4aOwwr
+	J9ErGflHeHiF1QSnk3B3ypk65dVUrGvMdZuhVkgibXUfefIqLzkp7wJ05k1uxHEeK7h5rF1Em1E
+	pIKT7fFRAv/X0rJvDiybalW59Cs3l1Obka8GzWy3GuaM+hGKVmLmOvHLZlmbZI07c3/LGpRsOfi
+	HEdIdL1gdW/xNQlvYpHWJCcyHeRo+Y/wzvi/ncz0nhJQF6MU32I7HEU6CIZW7ls625bs3RrF7S0
+	Yyya4Nl8+Xc1wnTtBHAv+fpSZCFMJTpPbu1KglNZt3oc97c8oUd7d5uRhAELgiQbxqKxgF0u52i
+	0Xs2ZbZ6OtBwPsQ/2PTjH0Q0r0nrapy8keEpU9fV53rfUSs7hZfD782Bg4lRCMaOwKpVIJgQgnO
+	1Rox8krnnwnLp75SWSKQ1ovfEMRfXIP9fkziAjrVnvIVnINZPi2agTEHx6Ny2Zilmo1IPmPgt/x
+	PfjMvURTAg3+pnvT12chDLdF0ZPF9nfElbcgW4d6dI3at4BOLrdMqARXTJfnfoHOhXt0Ou1ss8i
+	wp7A62EFvTsIEUn0rhAw6xFIiBaSkcXzezA3lugnlgktNOQQkuIlN8q5YL4=
+X-Received: by 2002:a05:7301:4195:b0:375:50d9:474e with SMTP id 5a478bee46e88-38b148088dbmr11459448eec.4.1798076158432;
+        Wed, 23 Dec 2026 17:35:58 -0800 (PST)
+Received: from archlinux ([2804:3bf0:fe29:9971:21a0:c046:b8ee:b921])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a363e7csm46071250eec.17.2026.12.23.17.35.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 17:35:58 -0800 (PST)
+From: Munique Feitoza <muniquefeitoz4@gmail.com>
+To: sumit.semwal@linaro.org,
+	christian.koenig@amd.com,
+	phasta@kernel.org
+Cc: dri-devel@lists.freedesktop.org,
+	linux-media@vger.kernel.org,
+	linaro-mm-sig@lists.linaro.org,
+	linux-kernel@vger.kernel.org,
+	Munique Feitoza <muniquefeitoz4@gmail.com>,
+	syzbot+cba1a1f459230395a076@syzkaller.appspotmail.com
+Subject: [PATCH] dma-buf/sw_sync: Use dma_fence_get_rcu() when signaling timeline
+Date: Wed, 23 Dec 2026 22:35:52 -0300
+Message-ID: <20261224013552.137142-1-muniquefeitoz4@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,39 +100,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <179806758089.2122741.8623621352650262847.tglx@fw13> <179806758818.2122741.15175534029716636639.tglx@fw13>
-In-Reply-To: <179806758818.2122741.15175534029716636639.tglx@fw13>
-From: Linus Torvalds <torvalds@linux-foundation.org>
-Date: Wed, 23 Dec 2026 17:34:54 -0800
-X-Gmail-Original-Message-ID: <CAHk-=wiuTsCTpZwApdok+Br47ugLmrzkJfDeNgijNpZ2xMdToQ@mail.gmail.com>
-X-Gm-Features: Aa3M54pCQOH8tdxm0Tvfam9M5IHYlsju0L5RniuZt2Q4UqT9u-L3dqlQMwnaE2M
-Message-ID: <CAHk-=wiuTsCTpZwApdok+Br47ugLmrzkJfDeNgijNpZ2xMdToQ@mail.gmail.com>
-Subject: Re: [GIT pull] timers/core for v7.5-rc1
-To: Thomas Gleixner <tglx@kernel.org>
-Cc: linux-kernel@vger.kernel.org, x86@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Wed, 23 Dec 2026 at 15:14, Thomas Gleixner <tglx@kernel.org> wrote:
->
->    - Add support for multiple RTC wakeup sources in alarm timers
+A thread dropping the last reference to a sync_pt decrements
+pt->base.refcount to zero and enters timeline_fence_release(), where it
+waits to acquire obj->lock before removing the point from obj->pt_list.
 
-Hmm. So this merge window I am trying to get the bulk of my merges
-done early before xmas - like I sometimes do for travel, and to make
-sure I don't miss anything I decided to try double-checking everything
-with AI as the merges get done. It's actually working so well that I
-think I'll continue to do that even when *not* hurrying.
+If sync_timeline_signal() (or sw_sync_debugfs_release()) acquires
+obj->lock first, it still sees the dead sync_pt on obj->pt_list.
+Calling dma_fence_get() unconditionally triggers a refcount_t
+addition-on-zero / use-after-free warning and crash.
 
-Anyway, that double-check noticed that this part of the merge message
-doesn't seem to actually be true, and after looking through the
-commits, I agree. There seems to be some preparatory cleanup work for
-it, but alarmtimer_rtc_add_device() still has
+Use dma_fence_get_rcu() in sync_timeline_signal() and
+sw_sync_debugfs_release() to skip points whose refcount has already
+reached zero, and release the acquired references outside obj->lock.
 
-        if (wakeup_ctl.rtc)
-                return -EBUSY;
+Verified with the syzbot reproducer under KASAN in QEMU/KVM (crashed in
+0.006s unpatched; completed 100/100 epochs / 100,000 rounds with zero
+errors after the fix).
 
-and there seems to be still one single RTC wakeup source.
+Reported-by: syzbot+cba1a1f459230395a076@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=cba1a1f459230395a076
+Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
+---
+ drivers/dma-buf/sw_sync.c | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-I'm doing the pull but editing the message a bit. It's quite possible
-that I'm mis-reading something or just mis-understood what you meant.
+diff --git a/drivers/dma-buf/sw_sync.c b/drivers/dma-buf/sw_sync.c
+index 8df20b0218a9ee..dc93494a7eaa8f 100644
+--- a/drivers/dma-buf/sw_sync.c
++++ b/drivers/dma-buf/sw_sync.c
+@@ -221,7 +221,8 @@ static void sync_timeline_signal(struct sync_timeline *obj, unsigned int inc)
+ 		if (!timeline_fence_signaled(&pt->base))
+ 			break;
+ 
+-		dma_fence_get(&pt->base);
++		if (!dma_fence_get_rcu(&pt->base))
++			continue;
+ 
+ 		list_move_tail(&pt->link, &signalled);
+ 		rb_erase(&pt->node, &obj->pt_tree);
+@@ -326,17 +327,29 @@ static int sw_sync_debugfs_open(struct inode *inode, struct file *file)
+ static int sw_sync_debugfs_release(struct inode *inode, struct file *file)
+ {
+ 	struct sync_timeline *obj = file->private_data;
++	LIST_HEAD(signalled);
+ 	struct sync_pt *pt, *next;
+ 
+ 	spin_lock_irq(&obj->lock);
+ 
+ 	list_for_each_entry_safe(pt, next, &obj->pt_list, link) {
++		if (!dma_fence_get_rcu(&pt->base))
++			continue;
++
++		list_move_tail(&pt->link, &signalled);
++		rb_erase(&pt->node, &obj->pt_tree);
++
+ 		dma_fence_set_error(&pt->base, -ENOENT);
+ 		dma_fence_signal_locked(&pt->base);
+ 	}
+ 
+ 	spin_unlock_irq(&obj->lock);
+ 
++	list_for_each_entry_safe(pt, next, &signalled, link) {
++		list_del_init(&pt->link);
++		dma_fence_put(&pt->base);
++	}
++
+ 	sync_timeline_put(obj);
+ 	return 0;
+ }
+-- 
+2.56.1
 
-              Linus
