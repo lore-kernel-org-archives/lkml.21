@@ -1,90 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798117863;
-	b=Xztu/m3Cnh8K0HF7RrxD9OCv+caBV99WHsVtZr4pP3j1O5I3YvtrqPO3Ny+N9lrRFNtr
-	 rpPNMwTXY+Q9Jw2RRb3Qs0ufgbqvr+0uq5gkznV7MkKiXxZbY/uMSePo/pnwoWKpFTMSZ
-	 arMtxeRcKB+0DjyOPwzce9xNcHRGGUETlgFr2ujnMQb2DoruviMqMXkP0KwweRkFCa8zY
-	 X2yszJN59GhWqSqc3WWPvw1Jw4CUDi+VVj77WfPL4B87hlcszggR4hqLYNy6HT9f6mjOS
-	 zDVPZoO3UIFDDlBIPZEgvFw0/NuoAxlexvIk24j1E89I9DWkhhqRykeXCAQsJgKb2Eg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798117863;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=/rnq7ipvc31owtJAaaGuMgYfUU/49D1mtDZ/ge+FjSk=;
-	b=i9uLr+Th7GMFl7NlcGg+oxxV4YU+rf1TOfF9lsIGIQPUYUgWtgbma+Q3iL52eF8ItI/Z
-	 EnJbqvD09c9VsyXFIVtXrWMbTUeuSbMxsddWtVXEYHztojsNJZ6Byz88QNhesec2pCA45
-	 5CFcQJ+6uy13M4U0eoD6WP9CLoTPn5QA+9cOnjmCj8p5y0O5dCZQBFewEz0B/7N8pKGov
-	 ww2v7YeoqRneEBkm1PTLoplWsdzs4fdxd7PvTwB2S6/+k5Wm1sXntCjUrryh4gBJmGlmz
-	 hyefkfTtyvVxYljJXUWCaVRW/2D/G6XnX9IG94scDbtUYZj8HXbXiW/88CJPbqTh+rA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Wr+dwuh4;
-	arc=none smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798117886;
+	b=lhCm2Yuhpf6GctPsVvTgK9pvI25n+kwcKe0lJ06lUg5j5dgKtqca7+sXqv33LTnHPkLl
+	 gcapkE4zZX+7aitahkD5nTee9kbFbpJFSm066jxDsYfVpO5gM9Pli+xsNYqBJzYXsxBTW
+	 /QXeszbUxxiXIwvsTeSMDsCqc1aD1flB5jnsE7qniCnHTDs0nYQUsHhpRdsqZPPYkDkyF
+	 HEsiL30ZjuUkC4b29GR+GxkafC/ZNlMqep2Oyr3KmSt6hqGtM0Uz2O4uy0tJgxV0U6LZ0
+	 Z4Bu3dY8sBro8R3PB4QW+46rKZEPgesztGNxRsjbiLEVBRhiAbqLSaRtB2RGfmhtgxw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798117886;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ZUj0iDPibFUyOmy1xLRmjyv3CCOkh4exo7wP0cMd3Y0=;
+	b=aehk5Kk6tIKeAuxesDznwKDFraoTCePj/kK7WVnoF06oQUdcyt8qEGLI4LB63HQ0uymC
+	 s08FjOEllJKpCrQMEDDDvgTgs597B5snC+r2NJZ4viXU7qdkFtzPP5ixCzmaCabgJ+ANv
+	 ql/rfV0sQ+8yjnsAeeUD+o7KtlJSWd1dL9XxhZc9N+yO1ls1sj2gfk0qdAJwSbt+MGEyj
+	 XXA5LetB6CcefHJEFaGY9MG8HjQAE5YF364hm5XNMyBgtpMPXg1TYHkAGwAUeuaGGC63n
+	 xZt/asejEHxrUddLInJmWyc7v9Ow9xnxIgvJp6HCWVlo9/IB5YDIAPi7jrd1nd0PhqQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KKAnFO+A;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96EB4606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 13:11:26 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KKAnFO+A
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798117886;
+	b=zYARGgD/y/Hz30OP7Fhp/rz4b4SLDpxyvhi/H6JQ1N5vZuCOwEuiuZHg812fSDvrgdu0
+	 to24OFbVMNTCvnNz3ukQbX3gyFqjBQTxva7IVfMBmyPFH/d+Wh5f/Ike+bnVAp51FLygx
+	 T1Cg8xo3L35/UbWSA+0ULW3+f4o8X9SFfV5UAFbEo91ep2Vdpq6+kE6fxOjzpr4IG/GxP
+	 iZG9D2dU9lW9FUWy02rM2TH5vbqGMORjdNPvB2Uba/AWRf3dVm2Q5otcmgFT+shBSzFC7
+	 DPgjkAWddF4L8+YZ1zrj2UtnYmHxlsI1bqVv0FoEMBbFd2cPwrSxJrKGPSqZeFkJs6w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798117886;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ZUj0iDPibFUyOmy1xLRmjyv3CCOkh4exo7wP0cMd3Y0=;
+	b=n2D12wDYtO+/wXOw8J4IMTpwz6s1PUMljuV8aZg0CRVpCl7o/BDsVgae/JCtH5orA66f
+	 fxQlMd1KPvgc10nsO3Zkbb/C1IETZb3v1piHKqG3kbjsHSkl54ZMrPc7PnawxucwFtEsP
+	 Pt35sMzenG+38mhA5P0ashHe41HM9X/j4WexkUI5LoDC+NEvDz6ikUcz+bQgS/FuH5sM4
+	 JTPIiJ+Pe2g4NqjIH0ASRue1EhLnGqjfhONI1+Dk2hv3BsShWRo+PPdGbA6k20mcP54t8
+	 noFF+AhqPlDUaBg8kGXBERKtrKDRzOM2y2/Yfb1xwlmsMG2Sof8gUti4s25xGE/CGmg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BAE7606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 13:11:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BAE7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Wr+dwuh4
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c59f95a796eso275537566b.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 05:11:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798117862; x=1798722662; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/rnq7ipvc31owtJAaaGuMgYfUU/49D1mtDZ/ge+FjSk=;
-        b=Wr+dwuh44ZXW1iyrbx4nA5jd4pHFY5AiAyyi4pg7mgfYwj31a2Ea9XOapSbtzAMdAP
-         oWU8sAgeNhl+3PzONaOX9UvnkCZGNfZbr5hBc7b8nOdK+GLH05pUEbJOqjHDVQnyJsH/
-         7u5NniRfYoLCVy1Z+HwrerM+au/HpUNz/RthQMvVUv1yF0SQKLygE72g900tLaKRy22h
-         /yt+TZAnLadqzZzjDnmAQz+0W9M9gI3sbHmclgnmk8mdIU8zGZjvqT4cEhLbGCJLW54O
-         7bOdl9QXU7WC4kN9W2t86Vzx9QZj6w+NZ8NQHdUkc4nUHcX23isBL1+90fcIsQp86T2N
-         mlQQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798117862; x=1798722662;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/rnq7ipvc31owtJAaaGuMgYfUU/49D1mtDZ/ge+FjSk=;
-        b=UN/m6xn04PT3TtDd7ryvu58VTD90AalWX+HSR5YsUm0HQft0+P+wL0y32G3guDhLnw
-         vXYJRd65LEBlgTx1I7g/w6oLTOUArKrPXyagIWTu1bEiSrvnZx2puGjGXIpzsTquysyK
-         ufuinFTV5v6a701tMn0jretiBad3lWKWlRGqDH+6/2aqXjjUuJYAqNPuewjVnB7095pz
-         b3Uhje7NQCDwUYuhu9OWj3gIVWFxkfmT9ZaexanMpa/RhrJJIq44KuwuJq1HvQ4fRoj+
-         ADiXSPEWUMniXFvRelWj89vt7KMU9UwPCyMgeKLomfvpmv42jmSoBIgZnVhfSUH84qCf
-         UFOQ==
-X-Forwarded-Encrypted: i=1; AL+hErH02ULj3nTvdmVhkeOA7OTeg6TdSbpDQPqjWIlDO638MLvW15VeaRt+EPMn1ZKYXPKadqRYvbC3Mn8Nj78=@vger.kernel.org
-X-Gm-Message-State: AB4q+uESWWWTjeKImrIVT78LWzmwX6Kf8tpsnSQ+i9HS0y1+wfW7KR38
-	hRUHhO3LhvKasuw36XOvU+GMKqXLNVnjhU3oNNjPhotoox5oat0vQl/4b3uyXE/Viq8=
-X-Gm-Gg: AZFdTZeCSg/+bzlJZJUpv9VsgGAb1geL8PdgV+hJeCCwd7calBInzzmnIO7fPEb3rYG
-	NHohl0Z8uNXxEIumt/nVYSc2T7AphTpae+iWdHm+DtKpsojh0rv07hvsK8q+Klk63xhtFXEnc98
-	WacWTyJgbjAZAEbX6BAamxnqUBy+rCm0jJaUvtcGm4zkHpfWRvjmWbjTILQpFDjntJRuJRy6MLR
-	XKSju8p7xnWoYZx6DXpwxXXtabDborN7f10o0OkXekzxUtU8u1afc2IJxMlBfErIfIk8GfilX5b
-	+kRSDMFk8YBAlyvYH47Kt5JpBqq8M6LOco6UWTlQ0mjutogH8Qcu08uM0FXf5RYWZIoCy/an+8s
-	phFRMzQv7R6QA0rrHePUC8l1Xqfrs3vScg6oRgdf998at2K43Tbl761k2gH75OxxGHY0eyNgY00
-	gCGeYKZDFP52d+pkkxFM6agx8DLSPgu0YH5xknPUKmbaMN4G6pF8f2zvbe2yP0iwu35sjFHlE+w
-	M3HKa0SlUaa9hNVZpMHX7t5TuvJzybxv1gK3PGwudfkXMUqBVZU/RRxQKREoIehOhvZDGLkXfiB
-	mQJF72nuUa8Gc0S59aGBZTEeBcQM+pdkRXA7Tx2TvFU2kXo5kB/3COyUHcjpSl7aN0vRsXYDaIv
-	C2Q39vzJ4z8YhV52GLmqskVMQSTVtcgmY2ffeyOMyu/EXAqZ4Oz5JWj75N6sVYKtuh+mGiK00oP
-	Euss1sZzxm5K97qBg+uZYEeAnNPSG4
-X-Received: by 2002:a17:907:3f0a:b0:c56:79cf:1b13 with SMTP id a640c23a62f3a-c59ea801fcfmr585992966b.14.1798117861548;
-        Thu, 24 Dec 2026 05:11:01 -0800 (PST)
-Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f245d9c3a2sm13141531b3a.0.2026.12.24.05.10.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 24 Dec 2026 05:11:00 -0800 (PST)
-Message-ID: <a474ac94-77bc-4b4b-9256-616f1ad7ba58@clyso.com>
-Date: Thu, 24 Dec 2026 14:10:53 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id AF7D21F000D9;
+	Thu, 24 Dec 2026 13:11:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798117886;
+	bh=ZUj0iDPibFUyOmy1xLRmjyv3CCOkh4exo7wP0cMd3Y0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=KKAnFO+A8Qu91wqkV8gvp3j1eD0jY8tiCXVEUv6WXiQ9VU8XcLMdaqJX38pUJGT2p
+	 /fyxFTLXcEFvtAbJgIRFYPUefJ5T+D613sbOMcaFeBqpXmw+YLMESUWBOuD29smwTh
+	 m31thFREkWlZM+k9k/44ZQBL6cwWEZG+dBPpb6CaA0AHxk+GIhSzbc+h5G9NC8RoeP
+	 LtYDVLPSDhF2npGbBkY8PN4rSQz3BPRkPMjS57YRLajanqjhm7oldQmY2Y51sc1W4j
+	 +vM5Z3Agt44e6kRHxTXSSuG3X/xkBmdz+cKPtCQlLSbErkWokWMKYFlD3zG3Dq34Je
+	 8jekjb8OTuSOw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 06D5757546;
+	Thu, 24 Dec 2026 13:11:25 +0000 (UTC)
+From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
+Date: Thu, 24 Dec 2026 13:11:23 +0000
+Subject: [PATCH vulns] CVE-2026-157638: add write-up reference
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,81 +82,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ceph: fix inode refcount leak in queue_realm_cap_snaps()
-To: Junwoong Doh <jdoh.kernel@gmail.com>, Ilya Dryomov <idryomov@gmail.com>,
- Alex Markuze <amarkuze@redhat.com>, Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: Jeff Layton <jlayton@kernel.org>, ceph-devel@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261222062729.1905662-1-jdoh.kernel@gmail.com>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20261222062729.1905662-1-jdoh.kernel@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261224-cve-2026-157638-ref-v1-1-684d7c372dcc@jamessawyer.co.uk>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQrCMBAFf6W8swtNatrgr4iHmKy6IlGyNgil/
+ 26qxxmYWaBchBWHbkHhKirP3MDsOsRbyFcmSY1hezsaa/cUK9MGZNw0Dp4KX8ilkCbf+zAEh1a
+ +mpTP73pEnR9Zcfprnc93ju/tiHX9Ak7Y909+AAAA
+X-Change-ID: 20261224-cve-2026-157638-ref-5dad7808a3a5
+To: cve@kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ linux-kernel@vger.kernel.org, James Sawyer <james@jamessawyer.co.uk>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798117884; l=940;
+ i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
+ bh=c63nvpTpRr7EzWtroyAEg7ga2PDvgpwFaKVfrmRptxQ=;
+ b=JDqRsUV6ta/5Vbz3Q9tPDqZtU0uJMylss+bCYQyRIlRuOUlnOQyvwoE4bQAKkiC9yCi+gW8In
+ om+d7TJ/La+DbnGL2xv4H/8e6ts53EWvSla60b4FzNYhZvutUHmmnnj
+X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
+ pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
+X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
+ auth_id=1733
+X-Original-From: James Sawyer <james@jamessawyer.co.uk>
+Reply-To: james@jamessawyer.co.uk
 Content-Transfer-Encoding: 7bit
 
+From: James Sawyer <james@jamessawyer.co.uk>
 
+Add the technical write-up by the reporter and author of the fix. It
+covers the cause, lab measurements, fixed versions and mitigations.
 
-On 12/22/26 7:27 AM, Junwoong Doh wrote:
-> queue_realm_cap_snaps() walks realm->inodes_with_caps and takes a reference
-> to each inode with igrab(). That reference is kept in lastinode and dropped
-> only on the next iteration or after the loop. However, if the capsnap
-> allocation fails, the function returns from inside the loop without
-> dropping it, so the inode stays pinned and can never be evicted.
-> 
-> Fix this by adding iput(lastinode) to the early return path taken when the
-> capsnap allocation fails.
-> 
-> Cc: stable@vger.kernel.org
-> Fixes: 1ab36c9dfa01 ("ceph: allocate capsnap memory outside of ceph_queue_cap_snap()")
-> Signed-off-by: Junwoong Doh <jdoh.kernel@gmail.com>
-> ---
->   fs/ceph/snap.c | 1 +
->   1 file changed, 1 insertion(+)
-> 
-> diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
-> index 895968ab6a1f..177efb218075 100644
-> --- a/fs/ceph/snap.c
-> +++ b/fs/ceph/snap.c
-> @@ -749,6 +749,7 @@ static void queue_realm_cap_snaps(struct ceph_mds_client *mdsc,
->   				pr_err_client(cl,
->   					"ENOMEM allocating ceph_cap_snap on %p\n",
->   					inode);
-> +				iput(lastinode);
->   				return;
->   			}
->   		}
+Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+---
+I found this issue and wrote the fix. This adds only the .reference file, on
+the assumption that the .json and .mbox are regenerated on your side.
+---
+ cve/published/2026/CVE-2026-157638.reference | 1 +
+ 1 file changed, 1 insertion(+)
 
-Hi Junwoong,
+diff --git a/cve/published/2026/CVE-2026-157638.reference b/cve/published/2026/CVE-2026-157638.reference
+new file mode 100644
+index 000000000..a884cbc2e
+--- /dev/null
++++ b/cve/published/2026/CVE-2026-157638.reference
+@@ -0,0 +1 @@
++https://blog.jamessawyer.co.uk/2026/linux-router-forged-icmp-pmtu-forwarding/
 
-The fix is correct. I tested it with an injected capsnap allocation
-failure on a KASAN + lockdep kernel. Without the patch, umount reports
-"Busy inodes after unmount" and then hits the BUG in
-generic_shutdown_super(). With the patch, umount is clean, including the
-case where this iput() drops the last reference.
+---
+base-commit: 88d445ca5b66e92415990a560b1b460677472503
+change-id: 20261224-cve-2026-157638-ref-5dad7808a3a5
 
-The same return has a second problem from 1ab36c9dfa01. It skips all
-the remaining inodes in the realm, not only the one that failed, so the
-snapshot gets their post-snapshot data. I wrote 'A' to six files and
-left them dirty, took a snapshot, then overwrote the files with 'B'.
-When the first allocation failed, all six files read 'B' in the
-snapshot.
+Best regards,
+--  
+James Sawyer <james@jamessawyer.co.uk>
 
-Continuing the loop fixes both problems and restores the behaviour
-before 1ab36c9dfa01, where only the failed inode is affected (1/6 in
-the same test):
-
-			if (!capsnap) {
-				pr_err_client(cl,
-					"ENOMEM allocating ceph_cap_snap on %p\n",
-					inode);
-				spin_lock(&realm->inodes_with_caps_lock);
-				continue;
-			}
-
-Could you fix this at the same time in this patch.
-
-
-Thanks,
-- Xiubo
 
