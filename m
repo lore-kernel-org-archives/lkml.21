@@ -1,94 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798092484;
-	b=JgQjbBoHQtdn/gqh1U0WFROJIzdKpfp68w7NtLc96VxNYb0gYfB0qIOcW0ZssreYcNbg
-	 2MPYKQnb7d3pKatYNakd+iUatskbLmnI9Lm2XSlMxy5bvE6kEGI5hGG/FL0niYGvrfisp
-	 ppai4IPt4Z0Cx4Ce7SwAFz12d3IZ94XEmJYWhUvgW6mjip6K1xgsfRubidWhOz6wTfSFV
-	 JE1WhU0Ahz9SuW1j6quY/YIspFEgMZS3c7PPvJKlFHpqb/a0Ix+9FinqK12q2bu6Ibw2c
-	 CSXyAS6Jz0i4aw9DgL3rRVlCuSLZHI4UvsmdsaqwYIV1uOozJeqivgTLFbgTQlqvTyw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798092484;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798092515;
+	b=vfxfjKdZXc8ZpLZT6oxQqStHJq6ahyiuJPogzuBci2rfi426boCy2HjseIGgYNp+gDoN
+	 iF6BVaFYAmeYPjp52cGQm6IMxv8Bx3jUCfWvSTKMvMMEFz3+wfOElnWuYw/FMe7Zsu3jv
+	 KPdWMg1F5RgnPNRpZ4Ngs9Knzgfq1+rLOfXzspFLULdrC19RIDiP72g2YYlhEI+/95ysM
+	 vmCBGT89Hklcm4N6PnY1GWBl+QIf5QX35XluVO/An0C+ekb+/Wjajv44HQCRkCXy85zkl
+	 r2QxJe48pETr5N4SF6rxKpS+RZW41OjTRs4fMl05z0Ln5lkKzyNVNz3EjXJkBjqFxtQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798092515;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ebIt0gkVS1rY/MvW0psGkHLz+3InSyfxd6Vd1msR9pw=;
-	b=v5Io/zd00n753jfVz1220/OIxyVYoHqgNTiASHVh0RJvSQIcgx7WA+Dhq/kVDOLT+w7I
-	 oWiK2p7pGuK0mUxJMRSXMCml8nQgVq6MZEEZeN38QZQgK2Xe21xjXWX34IqIBdY9bB8e+
-	 XmxTxGg6E4AwyjKzATFRnwBcqknS1nVzeNfLjBs8vvpDrDUXpGm8sMw+cN9w4UoweetQJ
-	 o3kivwj0tUjTk5F5tvPS2RqhrMbfIYwWoDc5nvYYdsU8jNokpSW8xQbXT4cCkRSqeHlff
-	 EaRrtflFxKbXREfJRXwrpQwYmdV3DzlGVIUlDWwpi4Rf1HsHE2M11RSkMbLIV8O4QFg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=zZHZ/RO+t8GVa9MYFzZkeaNKFCSzdhc4NPtrtC7C9mQ=;
+	b=Emf2yihZgCD2DEntdNwWm8fjx9AK9FlyO6t369lZN7onqWKUPwLIFd1X2NC7SNnzGmfq
+	 hrY2ZhQYZY5TNok4HztD3GwQTU0mDmjjhfgJVT9guh7VTA84E40VshKm/K+Oj9njt+46O
+	 n0zWQH+8Qd00knd+m5uPTPbRg5DwAEnbHIluAowLPgXwn3y7l5AvFM9yrPMAac61nm9yu
+	 XsjAmdqbL8pntP5VEeLczsc+P54wYgEQm2dgTby4NWBktQkFqd9xxsTzALNAfv98UD5v7
+	 o3tN5KQQgm0l/A1euXKAxsWhFTFndANuI3ZCzuHW6OqYYw1R3GMTTK6G4AtfRZ8BEmw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hDz207JB;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ij2BzHbH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.46
+Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEC3C606A333
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 06:08:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEC3C606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A56B606A336
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 06:08:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A56B606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hDz207JB
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38a3a7cb097so4990726eec.0
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 22:08:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ij2BzHbH
+Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-866146dc791so1993835a34.1
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 22:08:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798092514; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hs1GNZESi8Lron3rn0Oeb4mfLh0TKCr4uDuCVXx2xqSqoFm/YM150NVzyxE82E/cSB
+         82SJ6e1Dg55qQoqfG05+W3rGgAy+BFT+lzippx+WRK2cEBYWCaJrnesw3uPTSgNlMlJh
+         fP9VnFjHaSGykHlPSJf7DpKMNJX+a7JUCylVHNU0VYXdG6N1d8Q+HSz1zsgoh9a/QDsa
+         0BnsBeakmkjVj39yYTeh0yyy7J+EntegFbTn/LgUts3heamEcqox9bYQ2XWEb8gUTTpB
+         AH7YwlDsKk24icOa3+JJ5e0Btj1Y4SQG2c6NQQPJiDl0cKdGOLgDIrAeMotEEmWZSGOC
+         eE/w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=zZHZ/RO+t8GVa9MYFzZkeaNKFCSzdhc4NPtrtC7C9mQ=;
+        fh=bqIN0faVQeFqXpwJjLWaydhZOdsVnEI/IIV4o9YwvrI=;
+        b=MpwyHYRA1FGCH5I28Fetr/rJoUO9MMxC0mdUdvLCvVNH41LCxP51SKUBJlc/Bv6p/D
+         QIsQGsAtTUZGf9YyUEleCpYrewxhW8WEU/o7RC5VxvKdOwTMqLi/3dKqiNMFr4YcWx8S
+         KoiDHLh6sqAf6O/jV5TMrC7w7MRvcu5wNiQxElED3f9lTMEhxPNJYUdc5O/Xk244Nd6U
+         Jq0Wx1UkAxGppz907ydHlz7xV5F5Q2rPgMrYmD8MgAgZvVEwgheLIOI5tFLMzR8EmEGV
+         oTA/qdUGPaEk9du9BxkH2EWOktVLQrDemt0rXb9LWIo3fmvZDjkrFCKDuTv5HnJESMeU
+         H3Yw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798092483; x=1798697283; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ebIt0gkVS1rY/MvW0psGkHLz+3InSyfxd6Vd1msR9pw=;
-        b=hDz207JBnqW72L0Rze73DDS5d7SkrvQhJ+QRzifIiCVAXJ+WqHpSiRcKBK3IT+aH2n
-         lCRvT7NqtHxXdBG9gpojtGKrnvIY7oql8dqTFtBzxsIz1M4YfblsojJ0PmecM+s0nKgb
-         ufeY6hGFtXiaEqW83+Wl65ziQHwZ08nNeEEszFX5wQ9IUdFwaZQvfGfUYhh7snKgu/Nh
-         lTGv5OQWFcL9sZpfpasUSJbg11KKPdV+4xHmg5G9F+fZHs8LFplh5XNAbZOG6xFf4P8z
-         J7Zi2JQsouxQK++tS8bUrNHBt9kJeWBZ5TqswgwouiqFMgeTE6wpDIUbG5dQdwFKgRiw
-         A6jQ==
+        d=gmail.com; s=20260707; t=1798092514; x=1798697314; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zZHZ/RO+t8GVa9MYFzZkeaNKFCSzdhc4NPtrtC7C9mQ=;
+        b=Ij2BzHbHQ/39sd2j8nU+lp1IilJMzE7ZhF8hVNctmU6Xn3R1XdB++Ju4JpbPn7RqeP
+         BUoNqQBd8In2vHXWRD6bI0+6Pw8kmZE4Ziiz4Y5qjMkALmdbrFY8lRhRohJii4CnKo/G
+         a1o+a3h+BtO2vETpFENCBpVx/tAebJr3eghA1957ksamRDPgSvfu7LMfmbZVHNXtPNpV
+         coCisGdEfS0OJUEP7Y7ZzMktFT1KddYazYi9saMDBQePWvs1J3stImGNYECl9HUXHCU+
+         SGpXYxRvbf/UUEF+JiPFEyUC9Adnykh4odQciejRE7dqf0Bbx+g+FD0T1hfreY1IGR67
+         IvKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798092483; x=1798697283;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ebIt0gkVS1rY/MvW0psGkHLz+3InSyfxd6Vd1msR9pw=;
-        b=YIyWc2T8H4r06IvKvTwVLHIsZ4+FVUNytVgmip/5erl2fHX+MDiPzBn61ZlMhHh98l
-         Wh36euxdiEhz+WQ78A0yie1XjIU70nuSdYceRzgz0aAE3E2ePfVjBDlLodiJ+SEVcmYs
-         00wYwRp8jUvCuyczDa18FmDevDHujWV4oeVumXYsdWwn2KgySP4Eg48uSY2bu3kN9cKt
-         z5v7mqIItme8nssb+HJBtYDU0OZd6Mx+BKu9Yv/bhSYCWy+79SCX3SWtAx3PTjEzDLXb
-         61GQfChC97EqdAdgKq1WsfRg/xqke3+6getQ5THUKCjxskFldV8BcKWjlTwxuu2VPtdo
-         wmEA==
-X-Forwarded-Encrypted: i=1; AL+hErGCrCxEIcFgaiToLFrJJwJMOQy920YM5ufe54xe/YXbJ9Y9Mkn+hWfJHtA4g+j3iSJcXkvCL3rUoVBR3uw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGtqn5i2IcEkRMAjGCtotqhuB6hU3g22U+oLIrBBxn81D1voIW1
-	MM4pST0PVv874dyby4UcMoWyrU9sKss8lSkQrz+UIKJRru91K2oBhgo2t1ASLDtRQzXnXQOv
-X-Gm-Gg: AZFdTZdWSp5/GX/AgaHxT6oD2gH4qZZ2zZsgaLMP8vXEUaRLV+TKtJFnkakURdr22wB
-	TQGH2c/ah2mESDS4mUgdH1BksV2ttw66KdGWv5VB3U4JzWZ8RAWXvbJd64baDZLWWQPrpP93evc
-	vCutp3Gf/IUXH3o4AQ/k+QR6ZgmYJAYrXzdJB+/8RZg9qHpTaucF1kcMnxEY843c6b/PgR/pbEf
-	fnPdyhhj8xZagip8fTm729UaCkQ6BAicBwWD4jvqvCVuK8Y4J7Ns4EOLi51AxcI2OlItg+TTyeT
-	m0X+lBii3gAJvv735DcOKr5HfDeoYHiTg6d/ABq0CsDUv3Tzu8pFCNZwiXjgFcv6vDmVfA2T4qL
-	67+Tk86zrgyCfTGD9P6M8XlEUFP4RDCXuItwRyEzoqehdxRZMp0VbAgNuoK9W15K3Os2Hsk1v1t
-	AgehcW/Rs20cW4tjSnpKFOkwva2nqbIUDwuAcODrSF3JKeQ+vMcn6pXo+GR1eUgc6AGfsKUp9M5
-	RlVdEg+nMXBpqMojpFSJT/acUUSZh5mWtQV8CBB5C4jmIL/bG1xmjLSFeOQS48fAnuioE8YCXhV
-	vZ5aUbmQXqW+nU62EnLfIl2Ug4ArFgx9qRS0p8ySJguw3xsBgDY2hFZ/lXA4pHRX1l933y4H45o
-	M5XmXyq9bKVcHIPw=
-X-Received: by 2002:a05:7300:6901:b0:38d:5a8:66eb with SMTP id 5a478bee46e88-38d05a86bb0mr8138762eec.27.1798092482462;
-        Wed, 23 Dec 2026 22:08:02 -0800 (PST)
-Received: from localhost.localdomain ([128.14.31.133])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1f6b7ad0sm3140296eec.12.2026.12.23.22.08.00
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 23 Dec 2026 22:08:02 -0800 (PST)
-From: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
-X-Google-Original-From: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
-To: Theodore Ts'o <tytso@mit.edu>,
-	linux-ext4@vger.kernel.org
-Cc: Jan Kara <jack@suse.cz>,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v6] ext4: keep disksize grow blocked on failed zeroed EOF writeback
-Date: Thu, 24 Dec 2026 14:07:57 +0800
-Message-ID: <20261224060757.87826-1-zhuruofan.zrf@alibaba-inc.com>
-X-Mailer: git-send-email 2.50.1
+        d=1e100.net; s=20260707; t=1798092514; x=1798697314;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=zZHZ/RO+t8GVa9MYFzZkeaNKFCSzdhc4NPtrtC7C9mQ=;
+        b=ahJhPxuqlihp+LCn2E9s3e39219OoulaJ1ly+NPv0YE/nCg1TcR7YluhzrnTie0XeU
+         1mtenp7Dx5WgUR5GdAcSWJeuX+fFnUWUw7k+Qx4lmtvpRr/NFqqg+gLJpYfF8+VwRWZR
+         pDHggYmIG4VS9ZxZhkAlYiYfsVcnfnejLvJuXD/VtJHcF/uFpnqOFZ/Cjf8nUPA830uP
+         4P90BoQuQ+PrqbwtYJOd1hkOyRDOo+VXrzgfan48COLHZjKP6hN5oWuUqF6aal1LjfE0
+         gRBKWr7kWNWnvNdS5nwNAW/nM5w5OFPTGYCXJaF+QltvSiVLvupiX2detfGdzJj/Wu1u
+         KBZg==
+X-Forwarded-Encrypted: i=1; AL+hErH/Qmc4/saDpBlv+A6RCVbp3yFCkTJqjFeJhTYcMAC+AjL8c6dYZDEhKc4fpk09uA9XHfDd/EME2rlQONc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGJb04T+ciBoKGbBBttMyraG+p3QPrl+vPPWT5wHfNwtn/5esSe
+	6JeCYVJ1Txr6I4g63vsrSyGdZoBkhxj1jYZwJzAA+0IYdes+pTJOTpHHGRIvmGrwe5NkEuHc1N0
+	cRe+FB6Knc/paqilC4iEjTAVKzxXXFRk=
+X-Gm-Gg: AZFdTZdIrgD2XPxSHojXeJt+qAHzgNKZhho1WlSwVS6h0NwYoJLJNRB/6eTprC/urn3
+	cs7TuTVgf3SYn0DxLWPW3TCZzq+CQ5wA66+xKyjBLkYJUcl6z8pC1vgifErScAZLiRtMewX9xNZ
+	j305AptdfgpINMmWeod4APv9pxoyd/RI8pXpDwrH2hRMQrfzrgaGYB9L4LnvONpYv/UE/B7mXqV
+	91udd+LEVtwbOaDoGLSV/16rdMP2XJWaX2F2SU776rYbrwZ/tCWEArm1MJQ15KTeptJ4C7NMmOs
+	WgLadBfBqGucG+j26AEkDVfxvNyQicT8W5F0HasS8CBU37UdY3SLZEMFuAy3zFdUsGfFlzKtmm3
+	Su8AVCq14pIcSxN4r4taMrHw8Dh8X3/4s+gT2neeZWabPfcgFVnX8VqeBrns5GVybxE0YFWj51b
+	bgUeS9o4EESpD593dfU8QLXNEJCRpwBlzozs1y2K/LgtT6QUYkQDMm
+X-Received: by 2002:a05:6820:f026:b0:71a:ee96:b2e6 with SMTP id
+ 006d021491bc7-7395af6b37emr5819433eaf.0.1798092514405; Wed, 23 Dec 2026
+ 22:08:34 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,1321 +104,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261213113411.2139181-1-wafgo01@gmail.com> <20261213165920.492db17b@fedora>
+ <20261214072724.2754410-1-wafgo01@gmail.com> <20261214091328.22ab859c@DELL-MOBILE03.ad.smart.it>
+ <20261214104148.2958113-1-wafgo01@gmail.com>
+In-Reply-To: <20261214104148.2958113-1-wafgo01@gmail.com>
+From: Jie Feng <hjf3108@gmail.com>
+Date: Thu, 24 Dec 2026 14:07:58 +0800
+X-Gm-Features: Aa3M54qt0-_7QZx3lJsuVKQ8t69c64D5uHBhzQp4H1iX7zE-gnH0eyyrRIrUUMU
+Message-ID: <CABOQOSWQR3zWzkQp6xrx4=jVuVA4zY8rf=KnC37P=B6xxRC=oQ@mail.gmail.com>
+Subject: Re: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622
+ 802.11ax MAC
+To: Wadim Mueller <wafgo01@gmail.com>
+Cc: Alessio Ferri <alessio.ferri@mythread.it>, anand.gore@broadcom.com, 
+	arend.vanspriel@broadcom.com, bcm-kernel-feedback-list@broadcom.com, 
+	brcm80211-dev-list.pdl@broadcom.com, brcm80211@lists.linux.dev, 
+	conor+dt@kernel.org, devicetree@vger.kernel.org, 
+	florian.fainelli@broadcom.com, johannes@sipsolutions.net, krzk+dt@kernel.org, 
+	kursad.oney@broadcom.com, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, 
+	linux-wireless@vger.kernel.org, robh@kernel.org, ulfh@kernel.org, 
+	william.zhang@broadcom.com, zajec5@gmail.com
+Content-Type: text/plain; charset="UTF-8"
 
-ext4_iomap_end_bio() clears EXT4_STATE_DISKSIZE_GROW_PENDING before
-checking the bio status, and ext4_iomap_discard_folio() clears it when
-the zeroed folio is discarded.  If writeback of the zeroed EOF block
-fails, i_disksize can subsequently advance and crash recovery exposes
-stale on-disk contents in the old EOF block tail.
+On Mon, 14 Dec 2026 at 18:41, Wadim Mueller <wafgo01@gmail.com> wrote:
+>
+> Hi Alessio,
+>
+> (Cc Jie, see the b67 question at the end.)
+>
+> On Mon, 14 Dec 2026 09:13:28 +0100, Alessio Ferri wrote:
+> > From insmod wl to wl up with bss out, some rounds of perical, and wl
+> > down.
+>
+> Ok.
+>
+> > https://github.com/aleferri/b43-next-trace-tools/tree/main/device/wl-mmio-trap
+> >
+> > Probably need some adapting for kernel 4.1, because I did it for kernel
+> > 4.4, but I can help you.
+>
+> Thanks, I will try the ARM build. What I see in the vendor 4.1 config
+> for this SoC: no LPAE, KALLSYMS=y but no KALLSYMS_ALL, no MODVERSIONS,
+> no module signing, and STRICT_DEVMEM=y. So I can not read do_DataAbort
+> through /dev/mem, but the module can read it from the kernel itself
+> and find fsr_info and init_mm there. The CPU is a Cortex-A7, so the
+> A32 emulator should fit. The d11 cores are not behind PCI, both slices
+> sit on an embedded backplane, so I will use win_phys= with the two
+> slice windows. I will report back when the self-test passes.
+>
+> > Not enough, I need to recreate a virtual chip that wl can drive.
+>
+> Understood. Your QEMU boards are all PCI(e) today. Here wl drives the
+> cores directly on the SoC (BCM6755, kernel 4.1, wl with core rev 130
+> ucode). Would you model the SoC like your bcm4708 machine, or put the
+> cores behind a fake PCI device? And does the PSM interpreter already
+> handle the rev 130 ucode?
+>
+> > Which kind of secrets your nvram contains? I plant all values on the
+> > fake router board for wl to read them.
+>
+> MAC addresses, the WPS PIN, the admin password and the old SSIDs with
+> passphrases. I will replace these with dummy values and send you the
+> rest as it is, off-list.
+>
+> > Fixed LP, N rev16, HT, added LCN, LCN40, AC rev1. Jie Feng added
+> > initial AX support, using some of the tools I described.
+>
+> I saw b67-next in your b43-next repo, added by Jie on Dec 13. It is for
+> the same chip (BCM63178/BCM6755, d11 rev 130, radio 20704) and has
+> much more than mine (OFDMA, VASIP, radar). Jie, is this the "something
+> similar" you wrote about? On which board did you test it, and how does
+> it work today?
+Yes this is the driver I mentioned. It works quite well, you can use
+the b67-next from the b43-next repo. Throughput is quite good too.
+It is the same chip, but I tested it on a RT-AX55, which looks like a
+stripped down version of RT-AX56U without USB and smaller flash/RAM.
 
-Add EXT4_STATE_DISKSIZE_GROW_FAILED in the same inode state word as
-EXT4_STATE_DISKSIZE_GROW_PENDING to form a four-state atomic state
-machine:
+> Upstream will not take two drivers for the same core, and I do not
+> want to compete with you. I would prefer to work on one driver
+> together. I can test b67 on my RT-AX56U and compare with brcmax, if
+> you tell me where the b67-bcma tree is. Then we can see what to keep
+> from each.
+The b67-bcma stuff should already be merged into the bcma-next in
+b43-next, so you can either take it from there, or use your own set of
+patches, which should work too.
 
-  - IDLE (0, 0): normal inode; i_disksize advances normally.
-  - PENDING (1, 0): healthy async zeroed EOF writeback pending.
-  - FAILED (0, 1): zeroed EOF writeback failed; i_disksize growth and
-    unwritten extent conversion beyond i_disksize are blocked, and
-    arbitrary writeback of the blocked block does not tag
-    EXT4_IOMAP_IOEND_DISKSIZE_GROW_IO or clear FAILED.  Page-cache
-    read/write/zero and direct I/O mapping paths reject ranges
-    overlapping the failed block with -EIO so an evicted failed block
-    cannot be reloaded from disk with stale tail bytes.
-  - RECOVERING (1, 1): entered exclusively by
-    ext4_iomap_recover_zeroed_eof() under exclusive i_rwsem after
-    draining in-flight DIO and prior writeback on the failed block.
-    Because FAILED stays set while PENDING is armed for the recovery
-    writeback, concurrent paths remain blocked and only the recovery
-    writeback can clear both bits on bio success or transition back to
-    FAILED on error.  If metadata completion in ext4_iomap_finish_ioend()
-    fails after a successful bio cleared PENDING/FAILED, i_disksize is
-    rolled back on journal/dirty failure (without clobbering any newer
-    PENDING state) and FAILED is re-armed before iomap_finish_ioends()
-    ends folio writeback.
-
-When recovering, preserve any valid buffered data written above
-i_disksize while PENDING was active by dirtying only the single failed
-block in an already-cached uptodate folio via iomap_file_unshare() with
-a cache-only get_folio hook; only fall back to reloading and zeroing
-[i_disksize, block_end) when the folio was evicted or is not uptodate.
-When the blocked block is a hole or clean evicted unwritten extent with
-no I/O needed, transition RECOVERING (1, 1) back to FAILED (0, 1) first
-so concurrent writeback cannot be tagged DISKSIZE_GROW_IO, then update
-and journal i_disksize across ext4_mark_inode_dirty() and
-ext4_journal_stop(), rolling back i_disksize on error and clearing
-FAILED only after both succeed.
-
-All operations that extend i_disksize, zero EOF, punch or zero the
-failed block, or fsync recover FAILED before modifying mappings or
-zeroing a new EOF block.  ext4_sync_file() guards recovery with
-sb_start_write_trylock(), mnt_get_write_access(), and inode_trylock()
-so fsync never dirties or journals on a frozen or read-only-remounting
-filesystem and never self-deadlocks when invoked via generic_write_sync()
-from ext4_dio_write_iter().  Direct I/O paths check blocked ranges in
-ext4_iomap_begin() after kiocb_write_and_wait(), respect IOCB_NOWAIT,
-drain in-flight DIO before recovery, and sync a pending EOF block before
-extending direct writes.  All range checks read the state word in a
-single atomic load and sample i_disksize coherently under i_data_sem to
-avoid two-load TOCTOU and 32-bit torn reads.
-
-Healthy EXT4_STATE_DISKSIZE_GROW_PENDING retains its async behavior for
-buffered writes, fallocate, truncate, and non-extending direct I/O.
-
-Fixes: 53fe71a6bcad ("ext4: submit and wait for pending disksize-grow I/O on writeback")
-Fixes: 2309d96c93ce ("ext4: clear DISKSIZE_GROW_PENDING on truncate or error")
-
-Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
----
- fs/ext4/ext4.h    |  30 ++-
- fs/ext4/extents.c |   8 +
- fs/ext4/file.c    |  48 +++-
- fs/ext4/fsync.c   |  35 +++
- fs/ext4/inode.c   | 592 +++++++++++++++++++++++++++++++++++++++++++---
- fs/ext4/ioctl.c   |   6 +
- fs/ext4/page-io.c | 130 +++++++---
- 7 files changed, 777 insertions(+), 72 deletions(-)
-
-diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
-index dc2c181..d899bcc 100644
---- a/fs/ext4/ext4.h
-+++ b/fs/ext4/ext4.h
-@@ -2072,6 +2072,8 @@ enum {
- 	EXT4_STATE_DISKSIZE_GROW_PENDING,
- 					/* Has zeroed EOF block straddles
- 					 * i_disksize awaiting writeback */
-+	EXT4_STATE_DISKSIZE_GROW_FAILED,
-+					/* Zeroed EOF block writeback failed */
- };
- 
- #define EXT4_INODE_BIT_FNS(name, field, offset)				\
-@@ -3312,11 +3314,16 @@ extern int ext4_chunk_trans_extent(struct inode *inode, int nrblocks);
- extern int ext4_meta_trans_blocks(struct inode *inode, int lblocks,
- 				  int pextents, int alloc_extents);
- void ext4_iomap_clear_disksize_pending(struct inode *inode);
-+void ext4_iomap_fail_disksize_pending(struct inode *inode);
-+void ext4_iomap_mark_disksize_failed(struct inode *inode);
- void ext4_iomap_wait_disksize_pending(struct inode *inode);
- unsigned int ext4_iomap_get_disksize_pending_range(struct inode *inode,
- 						   loff_t *start);
- extern int ext4_iomap_sync_zeroed_eof(struct inode *inode,
- 				      loff_t offset, loff_t end);
-+int ext4_iomap_recover_zeroed_eof(struct inode *inode);
-+int ext4_iomap_failed_affects_range(struct inode *inode, loff_t offset,
-+				    loff_t len, bool nowait);
- extern int ext4_block_zero_eof(struct inode *inode, loff_t from, loff_t end);
- 
- #define EXT4_PARTIAL_ZERO_START	0x1
-@@ -3831,6 +3838,23 @@ do {								\
- #define EXT4_FREECLUSTERS_WATERMARK 0
- #endif
- 
-+static inline bool ext4_state_disksize_grow_blocked(struct inode *inode)
-+{
-+	unsigned long *word = ext4_inode_state_wait_word(inode);
-+	int pbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_PENDING);
-+	int fbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_FAILED);
-+
-+	return READ_ONCE(*word) & ((1UL << pbit) | (1UL << fbit));
-+}
-+
-+static inline bool ext4_state_disksize_failed(struct inode *inode)
-+{
-+	unsigned long *word = ext4_inode_state_wait_word(inode);
-+	int fbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_FAILED);
-+
-+	return READ_ONCE(*word) & (1UL << fbit);
-+}
-+
- /*
-  * Update i_disksize. Requires i_rwsem to avoid races with truncate.
-  *
-@@ -3846,7 +3870,7 @@ static inline void ext4_update_i_disksize(struct inode *inode, loff_t newsize)
- 		     !inode_is_locked(inode));
- 	down_write(&EXT4_I(inode)->i_data_sem);
- 	if (newsize > EXT4_I(inode)->i_disksize &&
--	    !ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING))
-+	    !ext4_state_disksize_grow_blocked(inode))
- 		WRITE_ONCE(EXT4_I(inode)->i_disksize, newsize);
- 	up_write(&EXT4_I(inode)->i_data_sem);
- }
-@@ -3856,7 +3880,7 @@ static inline void __ext4_set_i_disksize(struct inode *inode, loff_t newsize)
- 	WARN_ON_ONCE(!rwsem_is_locked(&EXT4_I(inode)->i_data_sem));
- 
- 	if (newsize < EXT4_I(inode)->i_disksize ||
--	    !ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING))
-+	    !ext4_state_disksize_grow_blocked(inode))
- 		WRITE_ONCE(EXT4_I(inode)->i_disksize, newsize);
- }
- 
-@@ -3887,7 +3911,7 @@ static inline int ext4_update_inode_size(struct inode *inode, loff_t newsize)
- 		changed = 1;
- 	}
- 	if (newsize > EXT4_I(inode)->i_disksize &&
--	    !ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING)) {
-+	    !ext4_state_disksize_grow_blocked(inode)) {
- 		WRITE_ONCE(EXT4_I(inode)->i_disksize, newsize);
- 		changed |= 2;
- 	}
-diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
-index b65b026..0127170 100644
---- a/fs/ext4/extents.c
-+++ b/fs/ext4/extents.c
-@@ -4671,6 +4671,14 @@ static int ext4_alloc_file_blocks(struct file *file, loff_t offset, loff_t len,
- 	credits = ext4_chunk_trans_blocks(inode, len_lblk);
- 	depth = ext_depth(inode);
- 
-+	if (ext4_state_disksize_failed(inode) &&
-+	    (new_size ||
-+	     ext4_iomap_failed_affects_range(inode, offset, len, false) > 0)) {
-+		ret = ext4_iomap_recover_zeroed_eof(inode);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	/*
- 	 * Zero to the end of the block containing i_size.
- 	 * Loading the eof block back before it is converted to unwritten
-diff --git a/fs/ext4/file.c b/fs/ext4/file.c
-index fbe5572..2b31d4f 100644
---- a/fs/ext4/file.c
-+++ b/fs/ext4/file.c
-@@ -311,6 +311,21 @@ static ssize_t ext4_write_checks(struct kiocb *iocb, struct iov_iter *from)
- 	if (count <= 0)
- 		return count;
- 
-+	if (ext4_state_disksize_failed(inode)) {
-+		ret = ext4_iomap_failed_affects_range(inode, iocb->ki_pos,
-+						      count,
-+						      iocb->ki_flags & IOCB_NOWAIT);
-+		if (ret < 0)
-+			return ret;
-+		if (ret > 0) {
-+			if (iocb->ki_flags & IOCB_NOWAIT)
-+				return -EAGAIN;
-+			ret = ext4_iomap_recover_zeroed_eof(inode);
-+			if (ret)
-+				return ret;
-+		}
-+	}
-+
- 	ret = kiocb_modified(iocb);
- 	if (ret)
- 		return ret;
-@@ -528,6 +543,8 @@ static ssize_t ext4_dio_write_checks(struct kiocb *iocb, struct iov_iter *from,
- 	size_t count;
- 	ssize_t ret;
- 	bool needs_zeroing = false;
-+	bool blocked_eof = false;
-+	bool sync_eof = false;
- 
- restart:
- 	ret = ext4_generic_write_checks(iocb, from);
-@@ -538,6 +555,21 @@ restart:
- 	count = ret;
- 
- 	*extend = ext4_extending_io(inode, offset, count);
-+	if (ext4_state_disksize_failed(inode)) {
-+		if (*extend || iocb_is_dsync(iocb)) {
-+			blocked_eof = true;
-+		} else {
-+			ret = ext4_iomap_failed_affects_range(inode, offset,
-+							      count,
-+							      iocb->ki_flags & IOCB_NOWAIT);
-+			if (ret < 0)
-+				goto out;
-+			blocked_eof = ret > 0;
-+		}
-+	} else {
-+		blocked_eof = false;
-+	}
-+	sync_eof = *extend && ext4_state_disksize_grow_blocked(inode);
- 
- 	/*
- 	 * For unaligned writes, check whether partial block zeroing will be
-@@ -552,7 +584,7 @@ restart:
- 
- 	/* Determine whether we need to upgrade to an exclusive lock. */
- 	if (*ilock_shared &&
--	    (!IS_NOSEC(inode) || *extend || needs_zeroing)) {
-+	    (!IS_NOSEC(inode) || *extend || needs_zeroing || blocked_eof)) {
- 		if (iocb->ki_flags & IOCB_NOWAIT) {
- 			ret = -EAGAIN;
- 			goto out;
-@@ -587,6 +619,20 @@ restart:
- 		*dio_flags = IOMAP_DIO_FORCE_WAIT;
- 	}
- 
-+	if (blocked_eof || sync_eof) {
-+		if (iocb->ki_flags & IOCB_NOWAIT) {
-+			ret = -EAGAIN;
-+			goto out;
-+		}
-+		inode_dio_wait(inode);
-+		if (sync_eof)
-+			ret = ext4_iomap_sync_zeroed_eof(inode, 0, LLONG_MAX);
-+		else
-+			ret = ext4_iomap_recover_zeroed_eof(inode);
-+		if (ret)
-+			goto out;
-+	}
-+
- 	ret = kiocb_modified(iocb);
- 	if (ret < 0)
- 		goto out;
-diff --git a/fs/ext4/fsync.c b/fs/ext4/fsync.c
-index 2999c2c..20f36f6 100644
---- a/fs/ext4/fsync.c
-+++ b/fs/ext4/fsync.c
-@@ -25,6 +25,7 @@
- 
- #include <linux/time.h>
- #include <linux/fs.h>
-+#include <linux/mount.h>
- #include <linux/sched.h>
- #include <linux/writeback.h>
- #include <linux/blkdev.h>
-@@ -145,6 +146,40 @@ int ext4_sync_file(struct file *file, loff_t start, loff_t end, int datasync)
- 	ret = file_write_and_wait_range(file, start, end);
- 	if (ret)
- 		goto out;
-+	if (ext4_inode_buffered_iomap(inode) &&
-+	    ext4_state_disksize_failed(inode)) {
-+		if (!file->f_path.mnt ||
-+		    !sb_start_write_trylock(inode->i_sb)) {
-+			ret = -EIO;
-+			goto out;
-+		}
-+		if (mnt_get_write_access(file->f_path.mnt)) {
-+			sb_end_write(inode->i_sb);
-+			ret = -EIO;
-+			goto out;
-+		}
-+		if (ext4_emergency_state(inode->i_sb) ||
-+		    sb_rdonly(inode->i_sb) || !inode_trylock(inode)) {
-+			mnt_put_write_access(file->f_path.mnt);
-+			sb_end_write(inode->i_sb);
-+			ret = -EIO;
-+			goto out;
-+		}
-+		inode_dio_wait(inode);
-+		ret = ext4_iomap_recover_zeroed_eof(inode);
-+		inode_unlock(inode);
-+		mnt_put_write_access(file->f_path.mnt);
-+		sb_end_write(inode->i_sb);
-+		if (ret)
-+			goto out;
-+		ret = file_write_and_wait_range(file, start, end);
-+		if (ret)
-+			goto out;
-+		if (ext4_state_disksize_failed(inode)) {
-+			ret = -EIO;
-+			goto out;
-+		}
-+	}
- 
- 	if (!EXT4_SB(inode->i_sb)->s_journal) {
- 		ret = ext4_fsync_nojournal(file, start, end, datasync,
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index e15b4b0..f9d2dee 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -128,21 +128,118 @@ void ext4_inode_csum_set(struct inode *inode, struct ext4_inode *raw,
- }
- EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_inode_csum_set);
- 
-+static inline unsigned long ext4_iomap_disksize_state_mask(void)
-+{
-+	int pbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_PENDING);
-+	int fbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_FAILED);
-+
-+	return (1UL << pbit) | (1UL << fbit);
-+}
-+
-+static bool ext4_iomap_set_disksize_pending(struct inode *inode)
-+{
-+	unsigned long *word = ext4_inode_state_wait_word(inode);
-+	int pbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_PENDING);
-+	unsigned long mask = ext4_iomap_disksize_state_mask();
-+	unsigned long old, new;
-+
-+	do {
-+		old = READ_ONCE(*word);
-+		if (old & mask)
-+			return false;
-+		new = old | (1UL << pbit);
-+	} while (cmpxchg(word, old, new) != old);
-+
-+	return true;
-+}
-+
-+static bool ext4_iomap_start_disksize_recovery(struct inode *inode)
-+{
-+	unsigned long *word = ext4_inode_state_wait_word(inode);
-+	int pbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_PENDING);
-+	int fbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_FAILED);
-+	unsigned long old, new;
-+
-+	do {
-+		old = READ_ONCE(*word);
-+		if (!(old & (1UL << fbit)) || (old & (1UL << pbit)))
-+			return false;
-+		new = old | (1UL << pbit);
-+	} while (cmpxchg(word, old, new) != old);
-+
-+	return true;
-+}
-+
- /*
-- * Clear the disksize-grow-pending state and wake up all waiters.
-- * Called when the pending zeroed EOF block which straddles i_disksize
-- * has completed writeback or its folio is discarded.
-+ * Clear the disksize-grow-pending and disksize-grow-failed states and
-+ * wake up waiters.  Called after the pending zeroed EOF block has been
-+ * written back successfully or its pending range was invalidated.
-  */
- void ext4_iomap_clear_disksize_pending(struct inode *inode)
- {
--	if (!test_and_clear_wake_up_bit(
--		ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_PENDING),
--		ext4_inode_state_wait_word(inode)))
--		return;
-+	unsigned long *word = ext4_inode_state_wait_word(inode);
-+	int pbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_PENDING);
-+	unsigned long mask = ext4_iomap_disksize_state_mask();
-+	unsigned long old;
-+
-+	for (;;) {
-+		old = READ_ONCE(*word);
-+		if (!(old & mask))
-+			return;
-+		if (cmpxchg(word, old, old & ~mask) == old)
-+			break;
-+	}
-+
-+	if (old & (1UL << pbit)) {
-+		wake_up_bit(word, pbit);
-+		trace_ext4_iomap_clear_disksize_pending(inode);
-+	}
-+}
-+
-+/*
-+ * Atomically transition the pending (or recovering) state to the failed
-+ * state and wake up waiters.  If the pending state was already cleared,
-+ * for example by a concurrent truncate, do not mark the inode as failed.
-+ */
-+void ext4_iomap_fail_disksize_pending(struct inode *inode)
-+{
-+	unsigned long *word = ext4_inode_state_wait_word(inode);
-+	int pbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_PENDING);
-+	int fbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_FAILED);
-+	unsigned long old, new;
-+
-+	do {
-+		old = READ_ONCE(*word);
-+		if (!(old & (1UL << pbit)))
-+			return;
-+		new = (old & ~(1UL << pbit)) | (1UL << fbit);
-+	} while (cmpxchg(word, old, new) != old);
- 
-+	wake_up_bit(word, pbit);
- 	trace_ext4_iomap_clear_disksize_pending(inode);
- }
- 
-+/*
-+ * Mark the inode as disksize-grow-failed if neither PENDING nor FAILED is
-+ * currently set (never clobbering a newer PENDING state).  Used when a
-+ * DISKSIZE_GROW_IO bio completed successfully (clearing PENDING/FAILED)
-+ * but metadata completion in ext4_iomap_finish_ioend() subsequently failed.
-+ */
-+void ext4_iomap_mark_disksize_failed(struct inode *inode)
-+{
-+	unsigned long *word = ext4_inode_state_wait_word(inode);
-+	int fbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_FAILED);
-+	unsigned long mask = ext4_iomap_disksize_state_mask();
-+	unsigned long old, new;
-+
-+	do {
-+		old = READ_ONCE(*word);
-+		if (old & mask)
-+			return;
-+		new = old | (1UL << fbit);
-+	} while (cmpxchg(word, old, new) != old);
-+}
-+
- /*
-  * Wait for the disksize-grow-pending zeroed EOF block which straddles
-  * i_disksize to be written back or cleared.
-@@ -169,6 +266,8 @@ unsigned int ext4_iomap_get_disksize_pending_range(struct inode *inode,
- 						   loff_t *start)
- {
- 	unsigned int blocksize = i_blocksize(inode);
-+	unsigned long state;
-+	int pbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_PENDING);
- 	loff_t disksize;
- 
- 	if (!ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING))
-@@ -180,8 +279,9 @@ unsigned int ext4_iomap_get_disksize_pending_range(struct inode *inode,
- 	 * and the bit must be cleared when i_disksize is shrunk.
- 	 */
- 	down_read(&EXT4_I(inode)->i_data_sem);
--	disksize = READ_ONCE(EXT4_I(inode)->i_disksize);
--	if (!ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING) ||
-+	state = READ_ONCE(*ext4_inode_state_wait_word(inode));
-+	disksize = EXT4_I(inode)->i_disksize;
-+	if (!(state & (1UL << pbit)) ||
- 	    WARN_ON_ONCE(IS_ALIGNED(disksize, blocksize))) {
- 		up_read(&EXT4_I(inode)->i_data_sem);
- 		return 0;
-@@ -192,6 +292,125 @@ unsigned int ext4_iomap_get_disksize_pending_range(struct inode *inode,
- 	return blocksize - (disksize & (blocksize - 1));
- }
- 
-+static unsigned int ext4_iomap_get_disksize_failed_range(struct inode *inode,
-+							 loff_t *start)
-+{
-+	unsigned int blocksize = i_blocksize(inode);
-+	unsigned long state;
-+	int fbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_FAILED);
-+	loff_t disksize;
-+
-+	if (!ext4_state_disksize_failed(inode))
-+		return 0;
-+
-+	down_read(&EXT4_I(inode)->i_data_sem);
-+	state = READ_ONCE(*ext4_inode_state_wait_word(inode));
-+	disksize = EXT4_I(inode)->i_disksize;
-+	if (!(state & (1UL << fbit)) || IS_ALIGNED(disksize, blocksize)) {
-+		up_read(&EXT4_I(inode)->i_data_sem);
-+		return 0;
-+	}
-+	up_read(&EXT4_I(inode)->i_data_sem);
-+	*start = disksize;
-+	return blocksize - (disksize & (blocksize - 1));
-+}
-+
-+static bool ext4_iomap_failed_range_overlap(struct inode *inode,
-+					    loff_t offset, loff_t len)
-+{
-+	unsigned int blocksize = i_blocksize(inode);
-+	loff_t pstart, start, end;
-+	unsigned int plen;
-+
-+	if (!ext4_state_disksize_failed(inode) || len <= 0)
-+		return false;
-+
-+	plen = ext4_iomap_get_disksize_failed_range(inode, &pstart);
-+	if (!plen)
-+		return false;
-+
-+	start = round_down(pstart, blocksize);
-+	end = pstart + plen;
-+	if (offset >= end)
-+		return false;
-+	if (offset >= start)
-+		return true;
-+	return len > start - offset;
-+}
-+
-+int ext4_iomap_failed_affects_range(struct inode *inode,
-+				    loff_t offset, loff_t len, bool nowait)
-+{
-+	unsigned int blocksize = i_blocksize(inode);
-+	loff_t disksize, start;
-+	bool failed;
-+
-+	if (!ext4_inode_buffered_iomap(inode) || len <= 0 ||
-+	    !ext4_state_disksize_failed(inode))
-+		return 0;
-+
-+	if (nowait) {
-+		if (!down_read_trylock(&EXT4_I(inode)->i_data_sem))
-+			return -EAGAIN;
-+	} else {
-+		down_read(&EXT4_I(inode)->i_data_sem);
-+	}
-+
-+	failed = ext4_state_disksize_failed(inode);
-+	disksize = EXT4_I(inode)->i_disksize;
-+	up_read(&EXT4_I(inode)->i_data_sem);
-+
-+	if (!failed || WARN_ON_ONCE(IS_ALIGNED(disksize, blocksize)))
-+		return 0;
-+
-+	start = round_down(disksize, blocksize);
-+	if (offset >= start || len > start - offset)
-+		return 1;
-+	return 0;
-+}
-+
-+static int ext4_iomap_check_dio_blocked(struct inode *inode, loff_t offset,
-+					loff_t length, unsigned int flags)
-+{
-+	unsigned int blocksize = i_blocksize(inode);
-+	int pbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_PENDING);
-+	int fbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_FAILED);
-+	unsigned long state;
-+	loff_t disksize, start, end;
-+	bool failed, pending;
-+
-+	if (!ext4_inode_buffered_iomap(inode) || length <= 0 ||
-+	    !ext4_state_disksize_grow_blocked(inode))
-+		return 0;
-+
-+	if (flags & IOMAP_NOWAIT) {
-+		if (!down_read_trylock(&EXT4_I(inode)->i_data_sem))
-+			return -EAGAIN;
-+	} else {
-+		down_read(&EXT4_I(inode)->i_data_sem);
-+	}
-+
-+	state = READ_ONCE(*ext4_inode_state_wait_word(inode));
-+	disksize = EXT4_I(inode)->i_disksize;
-+	up_read(&EXT4_I(inode)->i_data_sem);
-+
-+	failed = state & (1UL << fbit);
-+	pending = state & (1UL << pbit);
-+	if (!failed && !pending)
-+		return 0;
-+	if (WARN_ON_ONCE(IS_ALIGNED(disksize, blocksize)))
-+		return 0;
-+
-+	start = round_down(disksize, blocksize);
-+	end = start + blocksize;
-+	if (offset >= end || (offset < start && length <= start - offset))
-+		return 0;
-+
-+	if (failed)
-+		return -EIO;
-+	return (flags & IOMAP_NOWAIT) ? -EAGAIN : -EIO;
-+}
-+
- static inline int ext4_begin_ordered_truncate(struct inode *inode,
- 					      loff_t new_size)
- {
-@@ -4026,6 +4245,13 @@ int ext4_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
- 	if (WARN_ON_ONCE(ext4_has_inline_data(inode)))
- 		return -ERANGE;
- 
-+	if (flags & IOMAP_DIRECT) {
-+		ret = ext4_iomap_check_dio_blocked(inode, offset, length,
-+						   flags);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	/*
- 	 * Calculate the first and last logical blocks respectively.
- 	 */
-@@ -4181,6 +4407,8 @@ static int ext4_iomap_buffered_read_begin(struct inode *inode, loff_t offset,
- 
- 	if (unlikely(ext4_forced_shutdown(inode->i_sb)))
- 		return -EIO;
-+	if (ext4_iomap_failed_range_overlap(inode, offset, length))
-+		return -EIO;
- 
- 	/* Inline data support is not yet available. */
- 	if (WARN_ON_ONCE(ext4_has_inline_data(inode)))
-@@ -4207,6 +4435,8 @@ static int ext4_iomap_buffered_do_write_begin(struct inode *inode,
- 	ret = ext4_emergency_state(inode->i_sb);
- 	if (unlikely(ret))
- 		return ret;
-+	if (ext4_iomap_failed_range_overlap(inode, offset, length))
-+		return -EIO;
- 
- 	/* Inline data and non-extent are not supported. */
- 	if (WARN_ON_ONCE(ext4_has_inline_data(inode)))
-@@ -4294,9 +4524,10 @@ static int ext4_iomap_buffered_da_write_end(struct inode *inode, loff_t offset,
- 	return 0;
- }
- 
--static int ext4_iomap_zero_begin(struct inode *inode,
--		loff_t offset, loff_t length, unsigned int flags,
--		struct iomap *iomap, struct iomap *srcmap)
-+static int __ext4_iomap_zero_begin(struct inode *inode, loff_t offset,
-+				   loff_t length, unsigned int flags,
-+				   struct iomap *iomap, struct iomap *srcmap,
-+				   bool allow_failed)
- {
- 	struct iomap_iter *iter = container_of(iomap, struct iomap_iter, iomap);
- 	struct ext4_map_blocks map;
-@@ -4307,6 +4538,9 @@ static int ext4_iomap_zero_begin(struct inode *inode,
- 	ret = ext4_emergency_state(inode->i_sb);
- 	if (unlikely(ret))
- 		return ret;
-+	if (!allow_failed &&
-+	    ext4_iomap_failed_range_overlap(inode, offset, length))
-+		return -EIO;
- 
- 	if (WARN_ON_ONCE(!(flags & IOMAP_ZERO)))
- 		return -EINVAL;
-@@ -4350,7 +4584,81 @@ again:
- 	return 0;
- }
- 
-+static int ext4_iomap_zero_begin(struct inode *inode, loff_t offset,
-+				 loff_t length, unsigned int flags,
-+				 struct iomap *iomap, struct iomap *srcmap)
-+{
-+	return __ext4_iomap_zero_begin(inode, offset, length, flags, iomap,
-+				       srcmap, false);
-+}
-+
-+static int ext4_iomap_recover_zero_begin(struct inode *inode, loff_t offset,
-+					 loff_t length, unsigned int flags,
-+					 struct iomap *iomap,
-+					 struct iomap *srcmap)
-+{
-+	return __ext4_iomap_zero_begin(inode, offset, length, flags, iomap,
-+				       srcmap, true);
-+}
-+
- static DEFINE_IOMAP_ITER_NEXT(ext4_iomap_zero_next, ext4_iomap_zero_begin);
-+static DEFINE_IOMAP_ITER_NEXT(ext4_iomap_recover_zero_next,
-+			      ext4_iomap_recover_zero_begin);
-+
-+static struct folio *ext4_iomap_recover_get_folio(struct iomap_iter *iter,
-+						  loff_t pos, unsigned int len)
-+{
-+	struct inode *inode = iter->inode;
-+	unsigned int blocksize = i_blocksize(inode);
-+	struct folio *folio;
-+
-+	folio = filemap_lock_folio(inode->i_mapping, pos >> PAGE_SHIFT);
-+	if (IS_ERR(folio))
-+		return folio;
-+
-+	folio_wait_writeback(folio);
-+	if (!folio_test_uptodate(folio) &&
-+	    !iomap_is_partially_uptodate(folio, offset_in_folio(folio, pos),
-+					 blocksize)) {
-+		folio_unlock(folio);
-+		folio_put(folio);
-+		return ERR_PTR(-ENOENT);
-+	}
-+	return folio;
-+}
-+
-+static const struct iomap_write_ops ext4_iomap_recover_write_ops = {
-+	.get_folio = ext4_iomap_recover_get_folio,
-+	.iomap_valid = ext4_iomap_valid,
-+};
-+
-+static int ext4_iomap_recover_unshare_begin(struct inode *inode, loff_t offset,
-+					    loff_t length, unsigned int flags,
-+					    struct iomap *iomap,
-+					    struct iomap *srcmap)
-+{
-+	struct ext4_map_blocks map;
-+	int ret;
-+
-+	ret = ext4_emergency_state(inode->i_sb);
-+	if (unlikely(ret))
-+		return ret;
-+
-+	ret = ext4_iomap_map_blocks(inode, offset, length, &map, 0);
-+	if (ret < 0)
-+		return ret;
-+
-+	ext4_set_iomap(inode, iomap, &map, offset, length, flags);
-+	if (iomap->type == IOMAP_HOLE)
-+		return -ENODATA;
-+	iomap->type = IOMAP_MAPPED;
-+	iomap->flags |= IOMAP_F_SHARED;
-+	*srcmap = *iomap;
-+	return 0;
-+}
-+
-+static DEFINE_IOMAP_ITER_NEXT(ext4_iomap_recover_unshare_next,
-+			      ext4_iomap_recover_unshare_begin);
- 
- /*
-  * Since we always allocate unwritten extents, there is no need for
-@@ -4453,12 +4761,13 @@ static void ext4_iomap_discard_folio(struct folio *folio, loff_t pos)
- 	ext4_iomap_punch_delalloc(inode, pos, length, NULL);
- 
- 	/*
--	 * Clear the disksize-grow-pending state if the zeroed EOF block
--	 * fails to write back and is discarded.
-+	 * The zeroed EOF block failed to write back and was discarded:
-+	 * keep disksize growth blocked until the range is recovered or
-+	 * truncated.
- 	 */
- 	plen = ext4_iomap_get_disksize_pending_range(inode, &pstart);
- 	if (plen && pos <= pstart && folio_next_pos(folio) >= pstart + plen)
--		ext4_iomap_clear_disksize_pending(inode);
-+		ext4_iomap_fail_disksize_pending(inode);
- }
- 
- static ssize_t ext4_iomap_writeback_range(struct iomap_writepage_ctx *wpc,
-@@ -5028,11 +5337,9 @@ static int ext4_iomap_mark_disksize_pending(struct inode *inode, loff_t from)
- 	 * zeroed pending block has been written back or the dirty folio
- 	 * has been discarded.
- 	 */
--	if (likely(folio_test_dirty(folio) &&
--		   !ext4_test_inode_state(inode,
--					  EXT4_STATE_DISKSIZE_GROW_PENDING))) {
--		trace_ext4_iomap_mark_disksize_pending(inode);
--		ext4_set_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING);
-+	if (likely(folio_test_dirty(folio))) {
-+		if (ext4_iomap_set_disksize_pending(inode))
-+			trace_ext4_iomap_mark_disksize_pending(inode);
- 	}
- out:
- 	folio_unlock(folio);
-@@ -5040,6 +5347,160 @@ out:
- 	return 0;
- }
- 
-+static int ext4_iomap_clear_failed_and_update_disksize(struct inode *inode)
-+{
-+	struct ext4_inode_info *ei = EXT4_I(inode);
-+	handle_t *handle;
-+	loff_t old_disksize = 0, new_disksize = 0;
-+	bool updated = false;
-+	int ret = 0, err;
-+
-+	handle = ext4_journal_start(inode, EXT4_HT_MISC, 1);
-+	if (IS_ERR(handle))
-+		return PTR_ERR(handle);
-+
-+	/*
-+	 * Keep FAILED (0, 1) set (with PENDING already cleared by the caller)
-+	 * across ext4_mark_inode_dirty() and ext4_journal_stop() so no
-+	 * concurrent bio can be tagged DISKSIZE_GROW_IO and a journal failure
-+	 * can roll back i_disksize while leaving FAILED armed.
-+	 */
-+	down_write(&ei->i_data_sem);
-+	if (ext4_state_disksize_failed(inode)) {
-+		loff_t isize = i_size_read(inode);
-+
-+		if (isize > ei->i_disksize) {
-+			old_disksize = ei->i_disksize;
-+			new_disksize = isize;
-+			WRITE_ONCE(ei->i_disksize, new_disksize);
-+			updated = true;
-+			ret = ext4_mark_inode_dirty(handle, inode);
-+			if (ret) {
-+				WRITE_ONCE(ei->i_disksize, old_disksize);
-+				updated = false;
-+			}
-+		}
-+	}
-+	up_write(&ei->i_data_sem);
-+
-+	if (ret)
-+		EXT4_ERROR_INODE_ERR(inode, -ret, "Failed to mark inode dirty");
-+	err = ext4_journal_stop(handle);
-+	if (!ret)
-+		ret = err;
-+	if (ret) {
-+		if (updated) {
-+			down_write(&ei->i_data_sem);
-+			if (ei->i_disksize == new_disksize)
-+				WRITE_ONCE(ei->i_disksize, old_disksize);
-+			up_write(&ei->i_data_sem);
-+		}
-+		return ret;
-+	}
-+
-+	down_write(&ei->i_data_sem);
-+	if (ext4_state_disksize_failed(inode))
-+		ext4_iomap_clear_disksize_pending(inode);
-+	up_write(&ei->i_data_sem);
-+	return 0;
-+}
-+
-+/*
-+ * Recover from a failed zeroed EOF block writeback.  Must be called with
-+ * exclusive i_rwsem held, outside an active journal handle, and after
-+ * draining in-flight DIO.
-+ */
-+int ext4_iomap_recover_zeroed_eof(struct inode *inode)
-+{
-+	unsigned int blocksize = i_blocksize(inode);
-+	loff_t pstart, block_start, block_end;
-+	unsigned int plen;
-+	bool did_zero = false, need_writeback = false;
-+	struct ext4_map_blocks map;
-+	int ret;
-+
-+	if (!ext4_inode_buffered_iomap(inode) ||
-+	    !ext4_state_disksize_failed(inode))
-+		return 0;
-+	if (WARN_ON_ONCE(!inode_is_locked(inode)))
-+		return -EINVAL;
-+	if (WARN_ON_ONCE(ext4_handle_valid(journal_current_handle())))
-+		return -EINVAL;
-+
-+	plen = ext4_iomap_get_disksize_failed_range(inode, &pstart);
-+	if (!plen)
-+		return 0;
-+
-+	block_start = round_down(pstart, blocksize);
-+	block_end = pstart + plen;
-+
-+	/*
-+	 * Wait for any prior writeback on the failed block before
-+	 * entering the recovering state so only our writeback can clear
-+	 * the failed state.
-+	 */
-+	filemap_fdatawait_range(inode->i_mapping, block_start, block_end - 1);
-+
-+	if (!ext4_iomap_start_disksize_recovery(inode))
-+		return ext4_state_disksize_failed(inode) ? -EIO : 0;
-+
-+	/*
-+	 * If the failed block is still cached and uptodate, dirty only
-+	 * that block without re-zeroing [i_disksize, block_end), so valid
-+	 * user data written above i_disksize while PENDING was active is
-+	 * preserved.  If the folio was evicted, reload and zero the stale
-+	 * [pstart, block_end) tail.
-+	 */
-+	ret = iomap_file_unshare(inode, block_start, blocksize,
-+				 ext4_iomap_recover_unshare_next,
-+				 &ext4_iomap_recover_write_ops);
-+	if (ret == 0) {
-+		need_writeback = true;
-+	} else if (ret == -ENOENT) {
-+		ret = iomap_zero_range(inode, pstart, plen, &did_zero,
-+				       ext4_iomap_recover_zero_next,
-+				       &ext4_iomap_write_ops, NULL);
-+		need_writeback = did_zero;
-+	} else if (ret == -ENODATA) {
-+		ret = 0;
-+	}
-+	if (ret) {
-+		ext4_iomap_fail_disksize_pending(inode);
-+		return ret;
-+	}
-+
-+	if (need_writeback) {
-+		ret = filemap_write_and_wait_range(inode->i_mapping,
-+						   block_start, block_end - 1);
-+		if (ret) {
-+			ext4_iomap_fail_disksize_pending(inode);
-+			return ret;
-+		}
-+		if (!ext4_state_disksize_failed(inode))
-+			return 0;
-+		ext4_iomap_fail_disksize_pending(inode);
-+		return -EIO;
-+	}
-+
-+	/*
-+	 * No recovery writeback bio will be submitted for a hole or clean
-+	 * evicted unwritten extent.  Clear PENDING back to FAILED (0, 1)
-+	 * first so concurrent writeback of another block cannot be tagged
-+	 * EXT4_IOMAP_IOEND_DISKSIZE_GROW_IO while we update i_disksize.
-+	 */
-+	ext4_iomap_fail_disksize_pending(inode);
-+
-+	map.m_lblk = block_start >> inode->i_blkbits;
-+	map.m_len = 1;
-+	ret = ext4_map_blocks(NULL, inode, &map, 0);
-+	if (ret < 0)
-+		return ret;
-+	if (ret == 0 || (map.m_flags & EXT4_MAP_UNWRITTEN))
-+		return ext4_iomap_clear_failed_and_update_disksize(inode);
-+
-+	return -EIO;
-+}
-+
- /*
-  * Submit and wait for the pending zeroed EOF block range to complete
-  * if the given range [@offset, @end) fully covers it.  Must be called
-@@ -5047,29 +5508,47 @@ out:
-  */
- int ext4_iomap_sync_zeroed_eof(struct inode *inode, loff_t offset, loff_t end)
- {
--	loff_t pstart, plen;
-+	unsigned int blocksize = i_blocksize(inode);
-+	int pbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_PENDING);
-+	int fbit = ext4_inode_state_wait_bit(EXT4_STATE_DISKSIZE_GROW_FAILED);
-+	unsigned long state;
-+	loff_t pstart;
-+	unsigned int plen;
-+	bool failed, pending;
- 	int ret;
- 
--	if (!ext4_inode_buffered_iomap(inode))
-+	if (!ext4_inode_buffered_iomap(inode) ||
-+	    !ext4_state_disksize_grow_blocked(inode))
- 		return 0;
- 
--	plen = ext4_iomap_get_disksize_pending_range(inode, &pstart);
--	if (!plen || offset > pstart || end < pstart + plen)
-+	down_read(&EXT4_I(inode)->i_data_sem);
-+	state = READ_ONCE(*ext4_inode_state_wait_word(inode));
-+	pstart = EXT4_I(inode)->i_disksize;
-+	up_read(&EXT4_I(inode)->i_data_sem);
-+
-+	failed = state & (1UL << fbit);
-+	pending = state & (1UL << pbit);
-+	if (!failed && !pending)
-+		return 0;
-+	if (WARN_ON_ONCE(IS_ALIGNED(pstart, blocksize)))
- 		return 0;
- 
-+	plen = blocksize - (pstart & (blocksize - 1));
-+	if (offset > pstart || end < pstart + plen)
-+		return 0;
-+
-+	if (failed)
-+		return ext4_iomap_recover_zeroed_eof(inode);
-+
- 	ret = filemap_write_and_wait_range(inode->i_mapping, pstart,
- 					   pstart + plen - 1);
- 	if (ret)
- 		return ret;
--
--	/*
--	 * The pending bit should have been cleared by the ioend worker,
--	 * which runs before the folio writeback flag is cleared.  The
--	 * caller holds i_rwsem, so no concurrent ext4_block_zero_eof()
--	 * can re-set it.
--	 */
--	WARN_ON_ONCE(ext4_test_inode_state(inode,
--				EXT4_STATE_DISKSIZE_GROW_PENDING));
-+	state = READ_ONCE(*ext4_inode_state_wait_word(inode));
-+	if (state & (1UL << fbit))
-+		return ext4_iomap_recover_zeroed_eof(inode);
-+	if (state & (1UL << pbit))
-+		return -EIO;
- 	return 0;
- }
- 
-@@ -5244,6 +5723,11 @@ int ext4_update_disksize_before_punch(struct inode *inode, loff_t offset,
- 
- 	if (offset + len < size)
- 		size = offset + len;
-+	if (ext4_iomap_failed_affects_range(inode, offset, len, false) > 0) {
-+		ret = ext4_iomap_recover_zeroed_eof(inode);
-+		if (ret)
-+			return ret;
-+	}
- 	if (EXT4_I(inode)->i_disksize >= size)
- 		return 0;
- 
-@@ -7023,6 +7507,12 @@ static int ext4_truncate_up(struct inode *inode, loff_t oldsize, loff_t newsize)
- 	handle_t *handle;
- 	int ret;
- 
-+	if (ext4_state_disksize_failed(inode)) {
-+		ret = ext4_iomap_recover_zeroed_eof(inode);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	if (!IS_ALIGNED(oldsize | newsize, i_blocksize(inode))) {
- 		ret = ext4_inode_attach_jinode(inode);
- 		if (ret)
-@@ -7066,9 +7556,30 @@ static int ext4_truncate_down(struct inode *inode, loff_t oldsize,
- 	handle_t *handle;
- 	int ret;
- 
-+	if (ext4_state_disksize_failed(inode)) {
-+		loff_t disksize;
-+
-+		down_read(&EXT4_I(inode)->i_data_sem);
-+		disksize = EXT4_I(inode)->i_disksize;
-+		up_read(&EXT4_I(inode)->i_data_sem);
-+		if (newsize > disksize) {
-+			ret = ext4_iomap_recover_zeroed_eof(inode);
-+			if (ret)
-+				return ret;
-+		}
-+	}
-+
- 	/* Do not change i_size. */
--	if (newsize == oldsize)
-+	if (newsize == oldsize) {
-+		if (ext4_state_disksize_failed(inode)) {
-+			down_write(&EXT4_I(inode)->i_data_sem);
-+			if (ext4_state_disksize_failed(inode) &&
-+			    newsize <= EXT4_I(inode)->i_disksize)
-+				ext4_iomap_clear_disksize_pending(inode);
-+			up_write(&EXT4_I(inode)->i_data_sem);
-+		}
- 		goto truncate;
-+	}
- 
- 	/* Shrink. */
- 	handle = ext4_journal_start(inode, EXT4_HT_INODE, 3);
-@@ -7092,7 +7603,7 @@ static int ext4_truncate_down(struct inode *inode, loff_t oldsize,
- 	 * Truncate the zeroed EOF block invalidates the pending disksize
- 	 * update, so clear the disksize-grow-pending state.
- 	 */
--	if (ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING) &&
-+	if (ext4_state_disksize_grow_blocked(inode) &&
- 	    (newsize <= EXT4_I(inode)->i_disksize))
- 		ext4_iomap_clear_disksize_pending(inode);
- 
-@@ -7249,9 +7760,12 @@ int ext4_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
- 				if (error)
- 					goto err_out;
- 			}
-+		}
-+		if (shrink || ext4_state_disksize_grow_blocked(inode)) {
- 			/*
--			 * Blocks are going to be removed from the inode. Wait
--			 * for dio in flight.
-+			 * Blocks are going to be removed from the inode, or
-+			 * a blocked zeroed EOF block may need recovery. Wait
-+			 * for dio in flight before taking invalidate_lock.
- 			 */
- 			inode_dio_wait(inode);
- 		}
-@@ -7847,6 +8361,10 @@ int ext4_change_inode_journal_flag(struct inode *inode, int val)
- 		filemap_invalidate_unlock(inode->i_mapping);
- 		return err;
- 	}
-+	if (ext4_state_disksize_grow_blocked(inode)) {
-+		filemap_invalidate_unlock(inode->i_mapping);
-+		return -EIO;
-+	}
- 	/* Before switch the inode journalling mode evict all the page cache. */
- 	truncate_pagecache(inode, 0);
- 
-diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
-index 83630cd..8d34424 100644
---- a/fs/ext4/ioctl.c
-+++ b/fs/ext4/ioctl.c
-@@ -431,6 +431,12 @@ static long swap_inode_boot_loader(struct super_block *sb,
- 	inode_dio_wait(inode);
- 	inode_dio_wait(inode_bl);
- 
-+	if (ext4_state_disksize_grow_blocked(inode) ||
-+	    ext4_state_disksize_grow_blocked(inode_bl)) {
-+		err = -EIO;
-+		goto err_out;
-+	}
-+
- 	truncate_inode_pages(&inode->i_data, 0);
- 	truncate_inode_pages(&inode_bl->i_data, 0);
- 
-diff --git a/fs/ext4/page-io.c b/fs/ext4/page-io.c
-index 059827b..7474067 100644
---- a/fs/ext4/page-io.c
-+++ b/fs/ext4/page-io.c
-@@ -573,8 +573,8 @@ void ext4_bio_write_folio(struct ext4_io_submit *io, struct folio *folio,
- static void ext4_iomap_wb_disksize_pending_wait(struct inode *inode,
- 						loff_t pos, size_t size)
- {
--	loff_t disksize = READ_ONCE(EXT4_I(inode)->i_disksize);
--	loff_t pstart, plen;
-+	loff_t pstart;
-+	unsigned int plen;
- 
- 	/*
- 	 * Overwrite I/Os and I/Os covering the EOF block do not need to
-@@ -582,9 +582,6 @@ static void ext4_iomap_wb_disksize_pending_wait(struct inode *inode,
- 	 * boundary, and the latter are the pending I/O itself (cleared in
- 	 * the bio completion path).
- 	 */
--	if (pos < round_up(disksize, i_blocksize(inode)))
--		return;
--
- 	plen = ext4_iomap_get_disksize_pending_range(inode, &pstart);
- 	if (!plen || pos < pstart + plen)
- 		return;
-@@ -593,10 +590,24 @@ static void ext4_iomap_wb_disksize_pending_wait(struct inode *inode,
- 	ext4_iomap_wait_disksize_pending(inode);
- }
- 
-+static bool ext4_iomap_ioend_past_disksize(struct inode *inode, loff_t end)
-+{
-+	struct ext4_inode_info *ei = EXT4_I(inode);
-+	bool beyond;
-+
-+	down_read(&ei->i_data_sem);
-+	beyond = ext4_state_disksize_grow_blocked(inode) &&
-+		 end > ei->i_disksize;
-+	up_read(&ei->i_data_sem);
-+	return beyond;
-+}
-+
- static int ext4_iomap_wb_update_disksize(handle_t *handle, struct inode *inode,
--					 loff_t end, bool is_disksize_grow)
-+					 loff_t end, bool is_disksize_grow,
-+					 loff_t *old_disksize,
-+					 loff_t *new_disksize)
- {
--	loff_t new_disksize, i_size;
-+	loff_t target_disksize, i_size;
- 	struct ext4_inode_info *ei = EXT4_I(inode);
- 	int ret;
- 
-@@ -605,19 +616,17 @@ static int ext4_iomap_wb_update_disksize(handle_t *handle, struct inode *inode,
- 	 * i_data_sem.
- 	 */
- 	down_write(&ei->i_data_sem);
--	i_size = i_size_read(inode);
-+	if (ext4_state_disksize_grow_blocked(inode)) {
-+		bool beyond_disksize = end > ei->i_disksize;
- 
--	/*
--	 * EXT4_STATE_DISKSIZE_GROW_PENDING is cleared when the pending
--	 * I/O completes. However, another thread may have re-set the bit
--	 * between that point and here, meaning i_disksize has already
--	 * been advanced and a new EOF zeroing has been initiated. In that
--	 * case, do not advance i_disksize to i_size; leave it to the
--	 * next pending grow ioend.
--	 */
--	if (is_disksize_grow &&
--	    ext4_test_inode_state(inode, EXT4_STATE_DISKSIZE_GROW_PENDING))
--		is_disksize_grow = false;
-+		up_write(&ei->i_data_sem);
-+		/*
-+		 * Do not advance i_disksize or allow unwritten extent
-+		 * conversion past a blocked i_disksize boundary.
-+		 */
-+		return beyond_disksize ? -EIO : 0;
-+	}
-+	i_size = i_size_read(inode);
- 
- 	/*
- 	 * Update i_disksize to i_size when EXT4_IOMAP_IOEND_DISKSIZE_GROW_IO
-@@ -632,14 +641,22 @@ static int ext4_iomap_wb_update_disksize(handle_t *handle, struct inode *inode,
- 	 * This is because the extent is only converted to written state
- 	 * after the data has been persisted.
- 	 */
--	new_disksize = is_disksize_grow ? i_size : min(end, i_size);
--	if (new_disksize > ei->i_disksize) {
-+	*old_disksize = ei->i_disksize;
-+	*new_disksize = ei->i_disksize;
-+	target_disksize = is_disksize_grow ? i_size : min(end, i_size);
-+	if (target_disksize > ei->i_disksize) {
- 		trace_ext4_iomap_wb_update_disksize(inode, end, i_size,
--				ei->i_disksize, new_disksize, is_disksize_grow);
--		WRITE_ONCE(ei->i_disksize, new_disksize);
-+				ei->i_disksize, target_disksize,
-+				is_disksize_grow);
-+		WRITE_ONCE(ei->i_disksize, target_disksize);
-+		*new_disksize = target_disksize;
- 	}
--	up_write(&ei->i_data_sem);
- 	ret = ext4_mark_inode_dirty(handle, inode);
-+	if (ret && *new_disksize > *old_disksize) {
-+		WRITE_ONCE(ei->i_disksize, *old_disksize);
-+		*new_disksize = *old_disksize;
-+	}
-+	up_write(&ei->i_data_sem);
- 	if (ret)
- 		EXT4_ERROR_INODE_ERR(inode, -ret, "Failed to mark inode dirty");
- 
-@@ -653,6 +670,7 @@ static void ext4_iomap_finish_ioend(struct iomap_ioend *ioend)
- 	loff_t pos = ioend->io_offset;
- 	size_t size = ioend->io_size;
- 	loff_t end = pos + size;
-+	loff_t old_disksize = 0, new_disksize = 0;
- 	unsigned long io_mode = (unsigned long)ioend->io_private;
- 	bool is_disksize_grow = (io_mode == EXT4_IOMAP_IOEND_DISKSIZE_GROW_IO);
- 	handle_t *handle;
-@@ -669,13 +687,28 @@ static void ext4_iomap_finish_ioend(struct iomap_ioend *ioend)
- 		goto out;
- 	}
- 
--	if (!(ioend->io_flags & IOMAP_IOEND_UNWRITTEN) &&
--	    end <= READ_ONCE(EXT4_I(inode)->i_disksize) && !is_disksize_grow)
--		goto out;
-+	if (!(ioend->io_flags & IOMAP_IOEND_UNWRITTEN) && !is_disksize_grow) {
-+		bool within_disksize;
-+
-+		if (!ext4_state_disksize_grow_blocked(inode) &&
-+		    end <= READ_ONCE(EXT4_I(inode)->i_disksize))
-+			goto out;
-+		down_read(&EXT4_I(inode)->i_data_sem);
-+		within_disksize = end <= EXT4_I(inode)->i_disksize;
-+		up_read(&EXT4_I(inode)->i_data_sem);
-+		if (within_disksize)
-+			goto out;
-+	}
- 
- 	/* Wait for disksize-pending zeroed data to be written out. */
- 	ext4_iomap_wb_disksize_pending_wait(inode, pos, size);
- 
-+	if (unlikely(ext4_state_disksize_grow_blocked(inode) &&
-+		     ext4_iomap_ioend_past_disksize(inode, end))) {
-+		ret = -EIO;
-+		goto out;
-+	}
-+
- 	/*
- 	 * We may need to convert one extent, update the i_disksize and
- 	 * dirty the inode.
-@@ -689,9 +722,12 @@ static void ext4_iomap_finish_ioend(struct iomap_ioend *ioend)
- 	}
- 
- 	/* Update on-disk size after I/O is completed. */
--	if (end > READ_ONCE(EXT4_I(inode)->i_disksize) || is_disksize_grow) {
-+	if (end > READ_ONCE(EXT4_I(inode)->i_disksize) || is_disksize_grow ||
-+	    ext4_state_disksize_grow_blocked(inode)) {
- 		ret = ext4_iomap_wb_update_disksize(handle, inode, end,
--						    is_disksize_grow);
-+						    is_disksize_grow,
-+						    &old_disksize,
-+						    &new_disksize);
- 		if (ret)
- 			goto out_journal;
- 	}
-@@ -702,6 +738,13 @@ static void ext4_iomap_finish_ioend(struct iomap_ioend *ioend)
- 
- out_journal:
- 	err = ext4_journal_stop(handle);
-+	if (err < 0 && new_disksize > old_disksize) {
-+		down_write(&EXT4_I(inode)->i_data_sem);
-+		if (EXT4_I(inode)->i_disksize == new_disksize &&
-+		    !ext4_state_disksize_grow_blocked(inode))
-+			WRITE_ONCE(EXT4_I(inode)->i_disksize, old_disksize);
-+		up_write(&EXT4_I(inode)->i_data_sem);
-+	}
- 	if (!ret)
- 		ret = err;
- out_err:
-@@ -711,6 +754,27 @@ out_err:
- 			 inode->i_ino, ret);
- 	}
- out:
-+	/*
-+	 * ext4_iomap_end_bio() cleared PENDING/FAILED on a successful data
-+	 * bio to avoid workqueue deadlocks.  If metadata completion then
-+	 * failed while i_disksize remained unaligned inside this ioend's
-+	 * block, re-arm FAILED before ending folio writeback so subsequent
-+	 * operations retry instead of observing a stale on-disk size.
-+	 */
-+	if (unlikely(!ioend->io_bio.bi_status && is_disksize_grow &&
-+		     ret < 0)) {
-+		struct ext4_inode_info *ei = EXT4_I(inode);
-+		unsigned int blocksize = i_blocksize(inode);
-+
-+		down_read(&ei->i_data_sem);
-+		if (!IS_ALIGNED(ei->i_disksize, blocksize) &&
-+		    round_down(pos, blocksize) <= ei->i_disksize &&
-+		    ei->i_disksize < round_up(end, blocksize) &&
-+		    (ei->i_disksize < i_size_read(inode) ||
-+		     (ioend->io_flags & IOMAP_IOEND_UNWRITTEN)))
-+			ext4_iomap_mark_disksize_failed(inode);
-+		up_read(&ei->i_data_sem);
-+	}
- 	iomap_finish_ioends(ioend, ret);
- }
- 
-@@ -751,8 +815,12 @@ void ext4_iomap_end_bio(struct bio *bio)
- 	 * state set in ext4_block_zero_eof() and wake up all waiters
- 	 * that will update the inode i_disksize.
- 	 */
--	if (io_mode == EXT4_IOMAP_IOEND_DISKSIZE_GROW_IO)
--		ext4_iomap_clear_disksize_pending(ioend->io_inode);
-+	if (io_mode == EXT4_IOMAP_IOEND_DISKSIZE_GROW_IO) {
-+		if (ioend->io_bio.bi_status)
-+			ext4_iomap_fail_disksize_pending(ioend->io_inode);
-+		else
-+			ext4_iomap_clear_disksize_pending(ioend->io_inode);
-+	}
- 
- 	spin_lock_irqsave(&ei->i_completed_io_lock, flags);
- 	if (list_empty(&ei->i_rsv_conversion_list))
--- 
-2.50.1 (Apple Git-155)
-
+> Thanks,
+> Wadim
