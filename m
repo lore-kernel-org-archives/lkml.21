@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798104004;
-	b=iazBZ20IrY/yprtEub1pcf3uOvfGH4vTMGFfLDKnIZ7CpwAeSPyRpDt9B8Xy8RNbdWz/
-	 kYHdpQ3wJmPzLW987174TJZ53BWcMDm9c9NiwIYuveYl3+kzPKxHwM+XNf+2/88YkvWds
-	 tpXrlhAvH5T+XBBGXVFIXqtPozRdjESsJltNowRNhfDDXx0UeP4Yo9PmAThOHfj2KXgPi
-	 6mrXtaafcOwNeLQ1XFfzPx2Suh9SDEx4Hhfad9yBBCw6dF3qrvnjiAANaC5KfVSpU1rwM
-	 TmopdrmPQSbJpSDqTMqUV3OuIRUrYH8Ats8MLZ31Ebc2CJYFDqNtHzgBwX9OJr2FF/Q==
+	t=1798103999;
+	b=1fFiQ1wLOUV6xNsTV4m8fDBQn2BN8xbhQ4iNdIzAAHDLPqyKOc2V8HM5IHltdwslEeeW
+	 ytLH9c8FaeynnUTB4Q8WimKkTy4takpdKDjd9qdlSdDlDllJoGZnMsv8r2IgRtAdxqUOL
+	 sGenCBMxXUXQzq1ccAoXqWHkGi6LQ/ZR2soAWo353K/hCyZcun4Wrt/bsiYFMeMxUvNrW
+	 gy9apz5NlVTXMQbUrqnKoABBlNvgwDu8EE5lY6lKG6/J8P8BmVxxEUA/o9bHJ7Q55hqDj
+	 0cBrBJO2pT7zgD3R/Vy9zIdexM7Ds0z1Bf2hna1ExF1I+5o/oGcrj7N2RlnnSlXkdww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798104004;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798103999;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=iwM6yBuzE6nN8nYEf3Yijj0PrWb2QYuh82tJvTnUk4w=;
-	b=muEOahyEEDjZFYXmrrTO3nnr6nnArH4jmeUGRgbgv/IUvWKFukePTvbqWL2sK0z2ksJS
-	 Th1999uNy8VoQpybeXTYN3kr/ABBo/e/r19ZkAElSBRiQJpt+qL9gF6OnkOwpCenEJGb+
-	 XJ4oDpVd9Vi0CyvpNa3n+ME261Lm0F4arxo0LrZQlLYpFZMfiZV1kvIiMPQRGcsyTXhTx
-	 9HZaIkpWmUPXZeIOt26WG+ynPxs0ssr+QOg0zJU8AWci6ZE3Ji6aKK/gyZsFu9ve4VuCT
-	 lJ6vAItnIh9MoGUKcvZ6dwD47STD+cN7vOOuFyCwtrojMaJQma5reZOREjqFIHL4Hfg==
+	bh=omP9i7JaCevaWaMFo7z+omnyAK3YTXSDmiQELOx3IwI=;
+	b=wlM/xPOF5J0ZwCEIUpAVmfKYr0WwYuFhCi/9+iAkIe5ZpyK1NJl/joqCIHreDH4XZA7+
+	 RzD6NIkb8+VIWrrX/dqMXXED/5c3ybJUQqhztpjWvYC62Sl9pYeHW2H8ucSgwimjMmfY/
+	 gXDVLTClEpgYIzOrjOMf6ReI8PZFsVqzTIw/p1jZ+jOqryVw9LS4ObPleiRuomrWVi6Kp
+	 X3StpeGBLQ+YwZlF5Pt63LURtPVhL9qIKbW2Bkqf8mYg8bLOfC6witX+FDfU228k3ISXx
+	 nSp3rk06pjEWCB6JDqCAaKBjZltzGAfBWM6iCU6n+QbelDOcFwv9s6iyzES42bln4IA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H5WTEV2U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OIwIxSHg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13AC5606A33A;
-	Thu, 24 Dec 2026 09:20:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A536C606A31A;
+	Thu, 24 Dec 2026 09:19:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H5WTEV2U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D03E11F000DC;
-	Thu, 24 Dec 2026 09:20:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OIwIxSHg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64F1A1F000DA;
+	Thu, 24 Dec 2026 09:19:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798104003;
-	bh=iwM6yBuzE6nN8nYEf3Yijj0PrWb2QYuh82tJvTnUk4w=;
+	s=k20260515; t=1798103999;
+	bh=omP9i7JaCevaWaMFo7z+omnyAK3YTXSDmiQELOx3IwI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=H5WTEV2UVNeVe6kF4M5QW6em/kErAv7flRdx1zeK+eFPhgDRn2wZKq+vmM0N646Bl
-	 Pza4zdOVn4/Hpuo1L/6DPTtolZpwShIyAKjnmFX63udx/j/gfmnz5E8VvbE5k+SXE6
-	 kx7IxAdZelAikxmC56yoPpiKZv66c06x3lFJZ7iRqYGYf4e8Vk1fYox5IU2Smj6lmf
-	 smNfR7komrEHzGyLe4sS51ET2U5LjKdUhk2kSv/jcajF10EG+I4ns/derlLjX5OFob
-	 Zm249PiXZhaAyu1nqooBQcRvCAEPoXE61hCtYwXP0EDM4rNCsscbz92EhQP5FjN0Nv
-	 bxkV7Pkib/r8A==
-Subject: Re: [PATCH net v3 11/11] net: ftgmac100: Restore MAC address after
- probe clock enable
+	b=OIwIxSHg7WMTVQjdV2WGW6eyg2Az0n8gP5WzGV/N2l/tgnQiYpepgPxhci0HSKYG4
+	 9GkSOMe+NGGGKFze+jFmLugXYizrDXbRRTz6Pz6iHx/7kPKzuMKavcur9IQNnPgFRq
+	 BNYimpE2C4kipSJEGerLWVQjpyumLZ1SushA6C0CDdLTSh4emfCU0ycwwl31GwUmRv
+	 EvNFWdBf+pYw5LSZwywCRceY5QUFl10nnxH8S/D6USSvGnO1iK1OO5HLp7MIxYIn7i
+	 3KpANpVm75VV0dDlrpQi66gYyqVk9Pv+eOZAnSmlWSFeMXbMZkQ6As+tUssdRVf7n5
+	 RxQ4dlNgAeEFw==
+Subject: Re: [PATCH net v3 04/11] net: ftgmac100: Reload nr_frags after TX
+ checksum preparation
 From: netdev-bot+sashiko@kernel.org
 To: william@wkennington.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -50,11 +50,11 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  billy_tsai@aspeedtech.com, jacky_chou@aspeedtech.com,
  benh@kernel.crashing.org, linux-aspeed@lists.ozlabs.org,
  linux-kernel@vger.kernel.org
-Date: Thu, 24 Dec 2026 09:20:02 +0000
-Message-ID: <179810400240.179043.17791497043866355998@kernel.org>
-In-Reply-To: <20261220083800.1-12-william@wkennington.com>
-References: <20261220083800.1-12-william@wkennington.com>
-X-sashiko-severity: Medium
+Date: Thu, 24 Dec 2026 09:19:57 +0000
+Message-ID: <179810399795.179043.8075459546907389070@kernel.org>
+In-Reply-To: <20261220083800.1-5-william@wkennington.com>
+References: <20261220083800.1-5-william@wkennington.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -67,121 +67,87 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The patch puts MAC_MADR/MAC_LADR back after one reset site
-  only: the MACCLK enable in ftgmac100_setup_clk().
+- [Low] The code change is correct, but the commit message gets the
+  trigger wrong.
 
 --
 
-net: ftgmac100: Restore MAC address after probe clock enable
+net: ftgmac100: Reload nr_frags after TX checksum preparation
 
-On Aspeed SoCs, enabling the MAC clock gate releases a coupled SCU reset
-that zeroes MAC_MADR/MAC_LADR. This patch writes the non-random
-dev_addr back to those registers right after MACCLK is enabled in
-ftgmac100_setup_clk(). It also adds a readback in
-ftgmac100_write_mac_addr() to flush the posted writes.
+This commit moves the read of skb_shinfo(skb)->nr_frags in
+ftgmac100_hard_start_xmit() so it happens after ftgmac100_prep_tx_csum().
+If the skb_checksum_help() fallback linearizes the skb, the TX loop no
+longer walks stale frags[] entries.
 
-> diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
-> index b0c74b3392a7f..0163d95de2074 100644
-> --- a/drivers/net/ethernet/faraday/ftgmac100.c
-> +++ b/drivers/net/ethernet/faraday/ftgmac100.c
+> When TX checksum preparation falls
+> back to skb_checksum_help() (which linearizes the skb, for example on
+> IPv6 checksums or non-TCP/UDP IPv4) or pulls header bytes, nr_frags
+> shrinks or becomes 0.
 
-[ ... ]
+[Severity: Low]
+The code change looks right, but is this description of the trigger
+accurate?
 
-> @@ -1827,6 +1829,10 @@ static int ftgmac100_setup_clk(struct ftgmac100 *priv)
->  		return PTR_ERR(clk);
->  	priv->clk = clk;
->  
-> +	/* Restore non-random MAC address cleared by clock-coupled reset */
-> +	if (priv->netdev->addr_assign_type != NET_ADDR_RANDOM)
-> +		ftgmac100_write_mac_addr(priv, priv->netdev->dev_addr);
-> +
+skb_checksum_help() only linearizes when the skb has shared frags:
 
-[Severity: Medium]
-This restores MADR/LADR after the probe-time clock enable. Can the same
-zeroed-register state still be reached through the resets in
-ftgmac100_open()?
-
-ftgmac100_open() calls ftgmac100_reset_and_config_mac(). On Aspeed RMII
-without an embedded MDIO bus, that function pulses the same SCU MAC reset.
-This is the usual AST2600 NC-SI setup:
-
-ftgmac100_reset_and_config_mac() {
+net/core/dev.c:skb_checksum_help() {
     ...
-	if (priv->is_aspeed && priv->rst && !priv->mii_bus &&
-	    priv->netdev->phydev &&
-	    priv->netdev->phydev->interface == PHY_INTERFACE_MODE_RMII) {
-		...
-		err = reset_control_assert(priv->rst);
-		...
-		err = reset_control_deassert(priv->rst);
-		if (err) {
-			...
-			return err;
-		}
+	if (skb_has_shared_frag(skb)) {
+		ret = __skb_linearize(skb);
+		if (ret)
+			goto out;
 	}
     ...
 }
 
-It then always issues the MACCR soft reset through ftgmac100_reset_mac():
+So an IPv6 or non-TCP/UDP IPv4 CHECKSUM_PARTIAL skb with private frags
+keeps its nr_frags.
 
-	/* NOTE: reset clears all registers */
-	iowrite32(maccr, priv->base + FTGMAC100_OFFSET_MACCR);
-	iowrite32(maccr | FTGMAC100_MACCR_SW_RST,
+The only other change it makes to the skb is skb_ensure_writable(). A
+check that the write stays inside the linear area comes right before it:
 
-The address is only written back later, in
-ftgmac100_init_all()->ftgmac100_init_hw()->ftgmac100_write_mac_addr().
-Several failure points sit between the reset and init_hw.
-
-The first is in ftgmac100_open():
-
-	err = request_irq(netdev->irq, ftgmac100_interrupt, 0, netdev->name, netdev);
-	if (err) {
+	if (unlikely(offset + sizeof(__sum16) > skb_headlen(skb))) {
 		...
-		goto err_irq;
+		goto out;
 	}
+	ret = skb_ensure_writable(skb, offset + sizeof(__sum16));
 
-The second is in ftgmac100_init_all(priv, false):
+Because write_len is within skb_headlen(), pskb_may_pull() never pulls
+frag data. The pskb_expand_head(skb, 0, 0, GFP_ATOMIC) done for cloned
+skbs also keeps every frag.
 
-	err = ftgmac100_alloc_rx_buffers(priv);
-	if (err && !ignore_alloc_err)
-		return err;
+Can the "pulls header bytes" case ever reduce nr_frags?
 
-	/* Reinit and restart HW */
-	ftgmac100_init_hw(priv);
+The real trigger looks narrower. It needs an skb that
+ftgmac100_prep_tx_csum() passes to skb_checksum_help() (IPv6 TCP/UDP, or
+IPv4 with another L4 protocol) and that also carries shared frags.
 
-The third is the reset_control_deassert() failure shown above.
+tcp_sendmsg_locked() sets SKBFL_SHARED_FRAG for MSG_SPLICE_PAGES and
+sendfile. ftgmac100 enables NETIF_F_HW_CSUM and NETIF_F_SG by default on
+AST2500, and on AST2600 when NC-SI is not used.
 
-In each of these cases ftgmac100_open() unwinds through err_alloc, err_irq
-or err_hw without reprogramming MADR/LADR. Meanwhile netdev->dev_addr
-still holds the real address.
+> Using the stale nfrags count then iterates past the valid entries in
+> skb_shinfo(skb)->frags[], mapping garbage or freed pages and corrupting
+> TX descriptors or hanging TX DMA.
 
-Nothing on the close or remove path rewrites them either.
-ftgmac100_stop_hw() only clears MACCR, and ftgmac100_remove() does not
-touch them.
+On the impact: in that case __pskb_pull_tail() drops the frag page
+references and sets nr_frags to 0, but the frags[] entries stay in
+place.
 
-If a kexec or unbind/rebind with no DT MAC follows, ftgmac100_initial_mac()
-would read zeros, fail is_valid_ether_addr() and fall back to
-eth_hw_addr_random(). That is the same symptom this patch is fixing.
+The old code would then DMA-map those released pages in the TX loop and
+leave the head descriptor without LTS. The NIC could then send the
+contents of freed or reused pages on the wire.
 
-Would it make sense to restore the address after every reset that clears
-it? For example, this could go at the end of
-ftgmac100_reset_and_config_mac() or on the ftgmac100_open() error paths,
-not only at the probe clock-enable site.
-
->  	/* Aspeed specifies a 100MHz clock is required for up to
->  	 * 1000Mbit link speeds. As NCSI is limited to 100Mbit, 25MHz
->  	 * is sufficient
+Could the commit message name the shared frag trigger (for example, IPv6
+TCP sendfile by an unprivileged user) and the possible leak of kernel
+memory to the network? That would help stable backporters judge and
+reproduce this.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220083800.1-1-william%40wkennington.com
