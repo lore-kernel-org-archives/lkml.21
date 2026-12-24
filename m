@@ -1,52 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.207
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798108917;
-	b=asAgCTcmvRer8fn9WoBdO46JHrx7MepuT9CHZjCYrqveVO5us3vLcjc3tBw5u46WY0Wk
-	 uaMiYlCI96vxmdHFVAJJHBRK5erh8Mj9tRh5eClgT8eu9U6b8/2sChKsrhaySU6ANTgPH
-	 n0vYXA5W81gNQqDgK87o3JgePQlUlBs8UHjz/vigjI87blPGDJD6iYXzW2g8IUAZyFUCU
-	 v0KDfiElFaGSDvjjZcIAP1mohOCF5NAf7yYFXJkMvxtjVhugz5rz05XKPwshOO62DZ2Ka
-	 AQY8D0eHSAnTwHyCvFIs2ugdA77TTjtW51UKngxhrEvP4gnJpdzLMORpwxlACRDm38w==
+	t=1798108960;
+	b=L6TB1B7t8X9v9gAEIiV5p1qQzLI8NQe0RW9ihZsATQzsvuEq2PNIxea/tzkeGqk6C+s+
+	 qhjWUD+JxnkmiwzmWe+bh8Fg1kzJG5lTTrz9oKUThbDj3ugRtWslv1pIrTK5sA644yXQU
+	 dcIpjOqAwY0QxebmnF/GhKhHZ+suLO26VgTacBvJoFAdYpatp1Kq0bNYzLGAu7OwyNQu5
+	 4HXVSm25M38Vz8/3FpllSVAy+nEfBg1kAHXBqg7kH8FnlUQ3VyPymybKlALMF3UIQqM1L
+	 GaK+LGxfuK/aHwNICN0WxRPkdsJXbUHN7sjEuzwRAC5huq+Yk7N/dJr/pL4zJ8rpQfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798108917;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=+aWPo+mAuleTzFd/xRpm0c5pbVeZWOrf00hn3CtFSXA=;
-	b=ZE7FgEQL5h8EghWuelLALzpfTE0cVA1mFhRWu5xud0OAQaoIFU7ETOkRW1L6RijrMbrv
-	 UcyO1Zz0HG+zehGPTpfQ427hRSK/ZwWshfo5tMgg3C6KQf7DXv6RGYMFGv5BqwYf7t5lf
-	 kg6lckXJ5nyb43dfquCfyH14zvbaLKMCl6fpbNAj6BSiNMF1IubMXy116pZnhB8GmJudG
-	 baEpn+pC6RruqxjhdLkqilGJPtDmQQHTDgXjemwKPrqpvswXFQb3QmR/yI9m0roayJOm2
-	 quv4GTdSUzfHWRPEgEHeC+/6i04LI8QffGOI4UYAEg/pRT5CWcvQ4jIvi2f/USDrT4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798108960;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=pzJB5wVoyW+8nXGm0BsF166hs9HkN9BStgbTJKum7w8=;
+	b=XLjjwv/CER2giBL2VNl5nS2V40jx/X3K9pAduZn2CdwWLTErazB/iQsrN2yeVyNjHcyF
+	 8U4WP6G7tjmz2bbZLMhF2/IDz8r8SGCasXT5ktwfGH2ftBcz1HVktxmKsFKf9Rbh8tvhu
+	 5+luUmbXUmr2F1ObzBVfDjflPA4bUx7/z8Kn0xt13AEiK8PANvv0HDoO8BX0vP1MMkPKB
+	 74+X6EUGPrss6T0Q2rOIUEpQKfPBtde1UYleV0PPJom5m6hrU6eN4TM4sJ9DGWl/bLmX7
+	 jIAhnx9KaDF7qVy3NHm9NX0rGPNgSP1SxXgeYWchvtvUDR8Vc40paq+BI6JotB+ovhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jF1tzbkP;
-	arc=none smtp.remote-ip=91.218.175.207
-Received: from out-207.mta0.migadu.com (out-207.mta0.migadu.com [91.218.175.207])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YDwgTgyp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9536606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 10:41:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9536606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31BCA606A31A;
+	Thu, 24 Dec 2026 10:42:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jF1tzbkP
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=tX6WoxELkiFKUvyHHA0R2qu3ZwOXlRzTwYc0tbuJMAY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798108914; v=1; x=1798713714;
- b=jF1tzbkPCcUZuAAggNduVDTa3GphYA0kCk5C6fNjbbzaheLGW5SsgyRHXAFoMzJeIcdRx9vC
- 7rcyZB6Wj7mLPicLNk72Nxhw5OEbvKLueFcDpz5RdcHgx4aXhLORoH8OrTlPOaQtrKlCc6rPFKe
- qim5737E5rQaO0cFdBZjZNTY=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id c54dc25677be66ed;
-	Thu, 24 Dec 2026 10:41:53 +0000
-X-Mizu-Trace-ID: c54dc25677be66ed
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YDwgTgyp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 394CE1F000D9;
+	Thu, 24 Dec 2026 10:42:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798108960;
+	bh=pzJB5wVoyW+8nXGm0BsF166hs9HkN9BStgbTJKum7w8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YDwgTgypXxAxl45RVORDDkU+n1Tm2GJKx/T7Bk02S0M/0ou0Judq0hymHtgAH6v5R
+	 6xKJHLlzOkEU8xXHf9LhMwUZQLTEDyouxeaDzC60yHKtFLFvHvIvRKQ6FgsT9w1UNX
+	 gFG70DAQTb5eMz+1eIlrezgafO9hr7N8on/jV5tFImX8dXc+WHoaOCjMs3ROseDCKm
+	 3fQdUqexnK1l4Lriu+MY/S2WWQr7CYkVo3g/0OSGtCKb5p9szD4PGFMm3gkGwyczyZ
+	 cNG5DhZwa4HzDaU/9eepdePZQIhKw6bV/KuUShoWzH4DsPlwP3g4Opwnbr76r/Nb1g
+	 w5QwZ+B3jNxBA==
+Date: Thu, 24 Dec 2026 11:42:36 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: "William A. Kennington III" <william@wkennington.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Ryan Chen <ryan_chen@aspeedtech.com>, Joel Stanley <joel@jms.id.au>, 
+	Andrew Jeffery <andrew@codeconstruct.com.au>, Billy Tsai <billy_tsai@aspeedtech.com>, 
+	Jacky Chou <jacky_chou@aspeedtech.com>, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] dt-bindings: clock: ast2600: Fix PCIe reset definitions
+Message-ID: <20261224-memorable-numbat-of-drama-f90683@quoll>
+References: <20261222205600.1-1-william@wkennington.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,50 +62,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v4 2/2] iio: imu: Add driver for QST QMI8658C
-From: Siratul Islam <siratul.islam@linux.dev>
-To: Albert Wong <nanami@yosoro.hk>
-Cc: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Siratul Islam <siratul.islam@linux.dev>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261223-qmi8658-v2-v4-2-906a33f141f3@yosoro.hk>
-References: <20261223-qmi8658-v2-v4-0-906a33f141f3@yosoro.hk>
- <20261223-qmi8658-v2-v4-2-906a33f141f3@yosoro.hk>
-Date: Thu, 24 Dec 2026 16:41:42 +0600
-Message-Id: <179810890284.2769.16108000460076446546.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1798108907; l=562;
- i=siratul.islam@linux.dev; h=from:subject:message-id;
- bh=tX6WoxELkiFKUvyHHA0R2qu3ZwOXlRzTwYc0tbuJMAY=;
- b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+/WbDJbmZCHSQKMbMrWYNr61BdGVW
- 3NQdfyhdtvQb5IAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QBBR0GxewTu+/ovFWXWhkHnGV6hhUCd2alE8hnPowc09xMM9OEtm2UMSZGVjVF78kOMNCM2UQQO
- 0ATUctO3/hgI=
-X-Developer-Key: i=siratul.islam@linux.dev; a=openssh;
- fpr=SHA256:4URYBhQs9vb0OrhRK81uLHzlUhHomCc1AVj7iJwN1OE
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261222205600.1-1-william@wkennington.com>
 
-On Wed, 23 Dec 2026 18:28:16 +0800, Albert Wong <nanami@yosoro.hk> wrote:
-> Add an I2C IIO driver for the QST QMI8658C 6-axis IMU, supporting
-> 3-axis accelerometer, 3-axis gyroscope, and die temperature reads along
-> with scale, shared 6DOF ODR configuration, and mount-matrix.
+On Wed, Dec 23, 2026 at 05:02:12AM +0000, William A. Kennington III wrote:
+> According to the AST2600 datasheet (SCU040 Reset Control Set Register #1),
+> the PCIe reset output and output-enable bit assignments are:
+>   - bit 21: PCIe device PERST# output enable (active-high OE)
+>   - bit 20: PCIe device PERST# output control
+>   - bit 19: PCIe RC SSPRST# output enable (active-high OE)
+>   - bit 18: PCIe RC SSPRST# output control
 > 
-> This initial submission covers I2C direct-mode reads and keeps both
-> sensors enabled while bound; hardware FIFO buffering and runtime PM are
-> left for follow-up patches.
+> Commit d3d04f6c330a ("clk: Add support for AST2600 SoC") swapped the
+> output-control (*_O) and output-enable (*_OEN) bit numbers and named the
+> active-high output-enable bits *_OEN.
+> drivers/pinctrl/aspeed/pinctrl-aspeed-g6.c already programs SCU040 bit 19
+> as the PCIERC1 output-enable bit, while
+> Documentation/devicetree/bindings/pci/aspeed,ast2600-pcie.yaml uses
+> ASPEED_RESET_PCIE_RC_O for PERST# reset control. With the swapped values,
+> any DTS referencing ASPEED_RESET_PCIE_RC_O (19) toggles the pinmux
+> output-enable bit instead of the reset output bit (18), breaking PCIe RC
+> reset on hardware.
 > 
-> [...]
+> Fix the bit numbers for ASPEED_RESET_PCIE_DEV_O (20) and
 
-Reviewed-by: Siratul Islam <siratul.islam@linux.dev>
+These are not bit numbers but ABI. You need to fix your drivers.
 
--- 
+> ASPEED_RESET_PCIE_RC_O (18), and replace the misnamed *_OEN macros with
+> active-high ASPEED_RESET_PCIE_DEV_OE (21) and ASPEED_RESET_PCIE_RC_OE
+> (19).
+> 
+> ABI impact rationale:
+> - Pre-compiled binary DTBs are unaffected because
+>   drivers/clk/aspeed/clk-ast2600.c maps numeric reset IDs directly 1:1
+>   to SCU040 bits without referencing these macros.
+> - No in-tree DTS or C driver currently references these four macros.
+> - External or out-of-tree DTS files rebuilding against this header that
+>   referenced *_O for PERST# previously compiled the wrong hardware bit
+>   (OE instead of reset output) and are fixed by the corrected numbering.
+> - The *_OEN names are intentionally removed rather than retained as
+>   aliases for bits 21/19: aliasing *_OEN to flipped numeric values would
+>   silently break any out-of-tree DTS that worked around the swapped 2019
+>   header via *_OEN (20/18), whereas removal forces a loud compile-time
+>   error so affected consumers are audited.
+> 
+> Tested on real Aspeed AST2600 hardware with PCIe root complex enabled:
+> verified live DT reset cells (18/20), PCIe RC link up, and downstream
+> NIC traffic passing with 0 errors.
+> 
+> Fixes: d3d04f6c330a ("clk: Add support for AST2600 SoC")
+> Signed-off-by: William A. Kennington III <william@wkennington.com>
+> ---
+>  include/dt-bindings/clock/ast2600-clock.h | 8 ++++----
+>  1 file changed, 4 insertions(+), 4 deletions(-)
+> 
+> diff --git a/include/dt-bindings/clock/ast2600-clock.h b/include/dt-bindings/clock/ast2600-clock.h
+> index f60fff261130e..262b98a5a869e 100644
+> --- a/include/dt-bindings/clock/ast2600-clock.h
+> +++ b/include/dt-bindings/clock/ast2600-clock.h
+> @@ -118,10 +118,10 @@
+>  #define ASPEED_RESET_DEV_MCTP		24
+>  #define ASPEED_RESET_RC_MCTP		23
+>  #define ASPEED_RESET_JTAG_MASTER	22
+> -#define ASPEED_RESET_PCIE_DEV_O		21
+> -#define ASPEED_RESET_PCIE_DEV_OEN	20
+> -#define ASPEED_RESET_PCIE_RC_O		19
+> -#define ASPEED_RESET_PCIE_RC_OEN	18
+> +#define ASPEED_RESET_PCIE_DEV_OE	21
+
+And where do you update any users of this? If there are no users, that's
+not even a binding.
+
 Best regards,
-Sirat
+Krzysztof
 
