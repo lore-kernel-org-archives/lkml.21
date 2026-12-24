@@ -1,57 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798139413;
-	b=4XnLRChIktkyA0crCbwrdE3Tiu28rCJvmhy61YFtthIvpPph82NKuwJQSoWrlCGWM8Cb
-	 xPH3hZVecWTIueSlJArv9PO1jAFzpkAmoTpgGL4rl+EfLSM7rdl49HrhjdpmxhD5r7FR/
-	 zJ1ujY3h1DJkeHSSR0+wxHNm/OZq2ViSnwoknPAGFEfXjPdOKtdPnDZXDbPigydHTTwtS
-	 deGGmkRlgK5Y6Ni4g0vlZf6fYlUoiQs1ux6ZSlng9gyS7rLabJ6gCZUmpp/2Q+nDCisoa
-	 bYhwBK2nNuDdd1ktSaqTt4RxMzk3Us5ccpRVbGcXumku/0jX5n6VpxeLB1zEG/Szbog==
+	t=1798139434;
+	b=rlVlg5UEx476OI06plbG7mxe0kJfEzSjgc3xX2ct3SWiXZleTIlWE3Iil/jrRcP+7Lzz
+	 YJe5zB8qDmkUeF+5m3XKkILbC4NpUlUHVt2QeBaRUiBUixHEuhrTmVbpHMmxAjuqGlMF3
+	 FnN77KXwpvhSvnEcz3fpHOg6yheQy2fdUPrXfUsKIKmjT1HnFF7kUu+KMaTBKNgexN0/8
+	 9HtmCk5Xza+ysjyY1xxwzjoIoB1TuyovzXmWXljqO1A8mi6IL1mjbD5yY1XlsLLubHox3
+	 +2VSg8e1WZ7Ct52AseaG4xbz9ffDlkRJ+m25hCFeiurkrztx4chfXuUXcIwlXaktYTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798139413;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=B613GPwqsq1jAXOkohWKKmwVaVpc9D4nujPMfd893tw=;
-	b=st1KFp2uLmFlF+WsSv0HppBqIFq8j0XtyVmIqPyJwFKzNlFSIVi3PHVXr7fElJnzmGEC
-	 HLhuS1deCkG6x6oCGkyOUbVfuuMX2f1t/e97M9ImTJNTKNZHdLt+pF/AMlJCt0uSqikYp
-	 lk3BzLfztriMdLBwADVIlKIr1jydJLmWjH2xzo+Xn+CoWKSEjo10g44TClv0O+o9z6LUU
-	 uBbLnri4T0xuR6OCGm6qJrTq/nyMTSXWfQFDs6AT8g9LnmOCuVf4eUYvnnqGsBcDQWuGb
-	 wguSilNwDA83cAR3egb6/Nr9CigmOHejQBjqFoWlNvqA/DmHHUcHku8Y8YDjeZUTxsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798139434;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=KjjM1l3QjJE8WFZ//Hi11TWCGA+kn3BVZhm9IRJAmkU=;
+	b=T/kM0YB/CvacBetB9evXjEJM/k0jKjIBXqmZqyG+GWP0Wk+xClxImot64d7PH3srRvlS
+	 pUwNpnnm6LPlvVzY3GmA1n4+K77K0kzCSyrkA67tWPeAShrD2rIJy2ifuhrg+JSUsEifa
+	 DKYHKSDoEd2lxioSu7RrYStYR/gil8LZEWJtE7CYCignRsEtXzHWCpuftsfnEY6/oVpFJ
+	 vnYHXOVRmIXqzvELaxmo1vMXiaNVCj3mvWzRoMNDdBI/xruz6j9Xl8TMLWhL2f9+8qOvz
+	 fDULFTTXwO+pHcjV6sOfEpV9glhn8dTPqWqDqKoj0t/zyJhUSXp+eWsp7bcgCU1ma2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QoltuT7x;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Ui/bQJrb";
+	arc=none smtp.remote-ip=74.125.231.138
+Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com [74.125.231.138])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F0ED606A31A;
-	Thu, 24 Dec 2026 19:10:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E8CF606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 19:10:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E8CF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QoltuT7x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8F7A1F000DA;
-	Thu, 24 Dec 2026 19:10:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798139413;
-	bh=B613GPwqsq1jAXOkohWKKmwVaVpc9D4nujPMfd893tw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QoltuT7xqaujNfxAUfujfHqG88oEwW71h7GIEVew67ro+kXjTHOhsbfZvC2WrpgNE
-	 UOdHNBs6Gng/R4o6/DKyRfemyoMgyxd5VSAMbKU9vnPe7d9px8AVHEoMNiwFbwUWfS
-	 Ow3cfKMtC0UEyg3RTDi5o9NGoymXiP0GT2ouLWiJ+9ybQz21mBFrPaSuRCFO4rfLpb
-	 bqAV8BpCrseEioiTjXQkYKX/uWhT8c+oolKbm98Pr3fDEGqK3l/7GRm7ArllJph4Mb
-	 KwZnfaK7D8hG1OWHJmd9/poCUKqb/3roVBnRE12N37nqCIrYSX7c3MAPZkxBTVQsRj
-	 bGN4lYY8GQp8w==
-Message-ID: <sashiko-outbox-287617@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 08/33] MIPS: lantiq: irq: make ltq_eiu_lock a raw
- spinlock
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?VGjDqW8gTGVicnVu?= <theo.lebrun@bootlin.com>
-Cc: linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, linux-gpio@vger.kernel.org, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261224-rt-mips-preempt-rt-v2-8-be8ce9341ef3@bootlin.com>
-References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
- <20261224-rt-mips-preempt-rt-v2-8-be8ce9341ef3@bootlin.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ui/bQJrb
+Received: by mail-oo2-f10.google.com with SMTP id 006d021491bc7-716d85c01f6so812743eaf.0
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:10:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798139433; x=1798744233; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KjjM1l3QjJE8WFZ//Hi11TWCGA+kn3BVZhm9IRJAmkU=;
+        b=Ui/bQJrbf6qeguqVB+gyZrewkSSbLzLygvAmd97Vf9WKlEkzcEqe2dMbZHfoLabnK/
+         XGCcoRXRN29X5maLzYPkQr9eI0NzpqdRHZqClW9qOu1PaZtYgk8kQorgrSAl0PLu5KU9
+         g5OrUycsfwYQlqshPIeFcXvqZN6oK62qEZuyU7Pk1c6bSgmIf7fq+2EBugCfTTyk4COq
+         4JQEihwEQwq6csRg1h8xw7StKT0SrKtFrstAHOoWa0NqQYaD4yLA7c70YZwVjJ4dXG1X
+         udOgMX6M/EXBcyUq6JQGzAA1RW7vFbytiQ9dsiXW7Wzf+SFpQ4rNIZLVhkoBjbfiO1ZJ
+         0iIA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798139433; x=1798744233;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KjjM1l3QjJE8WFZ//Hi11TWCGA+kn3BVZhm9IRJAmkU=;
+        b=FYImend3y1u4lmW+ylaf0HUxf8iVEvY1CYioeVXEOuoPqkMhBI1+7qNtMEppDSv7uk
+         Nq3++TD06JepWVxS/dIc7Cc4/YXt6v9yfSAFtCBLvSEVriqQbjxzdUjG14lBdahH2LwN
+         ct32x8ETgEMLzNvMmEwqnJ4ElbZHA31q4tIVpDvLIQecnj3j9UfLyxJ++mSIZ3K6rkMU
+         xJWY7up7BvYdUTx66ex10uUsSJv6YpZ5godypmkEOfr9LzfdY40w4ehj/UYTqfvFiZRR
+         0EYPrPwjZ62URlsPRa3Y1MKqOSrt79oUtnAoeVNASo6IWH21JUAwMA9InGhNNO6Mq6cY
+         1CIQ==
+X-Forwarded-Encrypted: i=1; AL+hErHIghmglG9xU9YwB6P3OGjhepl/V6SAQyJMHuNwsk1/zXdNSvG4oR5KBlxpA7X/VY5PR0EOPuifgmDpnxU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGsCOuD8ynBnakxZR11j8R5QwJQEGe+tirK4ORm6D5U2htnpJdg
+	r1Vz8Y1UjqP00r906Otwp4LwbB0KRmj1j7XV6K08HMZFYim7tR1NfDV/
+X-Gm-Gg: AZFdTZd/9AMNVct5/+WkR5+2XOnmo3qeGPN/PVPvTgSSNpXj6t7ZzaJZzSqUIt97ZGU
+	CeLwkk9fCaYqh8BS2zHurF1ke/6qs1MWvk2peTTozHl+uRzuwzx3yusDRZBxEJ+o5h9UQodAMTU
+	uCVZSV1W/42CYChJNt7tBy0cVDldCDHtp1JovUWEuPLZJ35KhgTRSRnxUuQO9dhU/Rd1ah+GBQo
+	BWfrgADAImbfUta15GCfAh1MdSgd4tUBcyiVUN2zMh+SitEHHlRphEwnUiA5ce2flmg3PfQSPLn
+	KbjLIcE5cV6fEkqrH/F/hcVEPH33VsAunGANY+utTUdvYI1/EcL4rIAYLESkDXSQdm70el1Yzgw
+	dhev5Iv+cqsnEU5fS6iKi+CDuoGCeFXHS4XsbK6/pBZamf3942ifrW3jCw4RQFV3etL4IfNOzie
+	h6DHQljSS1N2WjRZxxmm6c72rXLijv+Zkp+xsNlnJTaQJBrxHNozqvuhykSBIF3hFpPSohpm4UN
+	PxlYcdurq0GN8ju4+p3MjcHWMwVn2W1PIOFIrhgyz1P0rx30NpL/9UpIk5+Y3efsRB+tocs8Hi7
+	y/8N7WjlHJGMcDZ/2KqrLoqLUsQXWqInt1G5ergSbfvBMgRE39XIkwX3SAtAKxVCodJHza3fS/M
+	dU9myJlg/rkzZ8ivDkG3LGK9Y+uM=
+X-Received: by 2002:a05:6820:c85:b0:737:9be3:ddc8 with SMTP id 006d021491bc7-73ac4002d18mr7574103eaf.24.1798139433271;
+        Thu, 24 Dec 2026 11:10:33 -0800 (PST)
+Received: from fedora (c-76-142-242-58.hsd1.tx.comcast.net. [76.142.242.58])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-73788b39dd2sm9362447eaf.11.2026.12.24.11.10.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 11:10:32 -0800 (PST)
+From: Hezekiah Mogere Joseph Mayaka <hmjm081106@gmail.com>
+To: Dongdong Hao <doubled@leap-io-kernel.com>
+Cc: "James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K . Petersen" <mkp@kernel.org>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	Hannes Reinecke <hare@kernel.org>,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hezekiah Mogere Joseph Mayaka <hmjm081106@gmail.com>
+Subject: [PATCH] scsi: leapraid: return -ENOMEM when the PHY array allocation fails
+Date: Thu, 24 Dec 2026 13:09:11 -0600
+Message-ID: <20261224190911.678592-1-hmjm081106@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,37 +100,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 19:10:12 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mips: lantiq: missing Fixes tag for ltq_eiu_lock raw spinlock
-  conversion
---
+leapraid_internal_exp_add() returns -EPERM when allocating the
+expander PHY array fails. Return -ENOMEM instead, which is the error
+for a failed allocation.
 
-commit 61b80dc82962dfa63c0d831c09576c28b058aa5c
-Author: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+Signed-off-by: Hezekiah Mogere Joseph Mayaka <hmjm081106@gmail.com>
+---
+ drivers/scsi/leapraid/leapraid_func.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> MIPS: lantiq: irq: make ltq_eiu_lock a raw spinlock
->
-> ltq_eiu_lock protects a register in ltq_eiu_settype(), the
-> irq_chip::irq_set_type() callback, called with irqs off.
->
-> On PREEMPT_RT kernels, a sleeping spinlock_t is not the right lock:
-> switch to using a raw spinlock. The critical section is a single
-> register read-modify-write.
->
-> Cc: Petr Cvek <petrcvekcz@gmail.com>
-> Reviewed-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
-> Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+diff --git a/drivers/scsi/leapraid/leapraid_func.c b/drivers/scsi/leapraid/leapraid_func.c
+index 573bccf1a4ce..fa82320b2fed 100644
+--- a/drivers/scsi/leapraid/leapraid_func.c
++++ b/drivers/scsi/leapraid/leapraid_func.c
+@@ -3766,7 +3766,7 @@ static int leapraid_internal_exp_add(struct leapraid_adapter *adapter,
+ 		dev_err(&adapter->pdev->dev,
+ 			"%s: Failed to alloc expander phy array, count=%u\n",
+ 			__func__, topo_node_exp->phys_num);
+-		rc = -EPERM;
++		rc = -ENOMEM;
+ 		goto out_fail;
+ 	}
+ 
+-- 
+2.56.1
 
-[Severity: Low]
-This fixes a locking bug in ltq_eiu_settype() introduced when ltq_eiu_lock
-was added as a regular spinlock_t.  Should this include:
-
-  Fixes: 85cf2c37cb40 ("MIPS: lantiq: Add SMP support for lantiq interrupt =
-controller")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-rt-mips-pr=
-eempt-rt-v2-0-be8ce9341ef3@bootlin.com?part=3D8
