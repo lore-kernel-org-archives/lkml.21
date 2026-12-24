@@ -1,104 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798124307;
-	b=N42fx7JPjdO7Lk7elcmBmjaROYfUNQCquuTdfmAGlh18x/zWHd9vKo+FKdpWymXUpSGM
-	 qrEftceEHiIZw6iGLmvSMwGcTJ5Iixig1Mhe2Pnbj7FYfelujyUYvv9XjE3iIBxtt2QSb
-	 H4cbMCa1IZByPX4IOIJy32sMLsy6zy1+8RJTFtERZjX5McTm4hx1tVzCTxCZGIVDR5HbH
-	 8vg7aq3SbKQFYEDYSkepVFuSl0xQUc7TwpaG4fOW8a9O/fr1MYdnuKYwN97N8PTeiP1ti
-	 wN8GtDUWZaiiABI2zMvgEbwXX9aaNQbKS2Su48GPGciC+lXqQFX+aEN/9b+Dg9hocog==
+	t=1798124508;
+	b=JmVvUNQfBl4yhZb8NwHPDF9VWxDQtMoSJlKHISAy3rwQ2j4Z9aSNYMJDwv6Y8QjIgbX3
+	 tGqrQk+L+0szVMYHyI3S6M+wdeX1ustFVWQbA13UP72D1QMqefw0Ta9OIIAf6hy0I8oiW
+	 FUeVAwlXXUhkf/64BCUP1xWkn3FcrAvmJoV9bYw3+zVEK6mLv2l5vf+K57RJoOYqLSmHQ
+	 5z+XWIduBqS+6A/CIoA1MRGGjrL/A/7zW0AEhjMML7zKBXzP/c+umXyA0+6TcPUHdxXrS
+	 K0/hWk2BZLwich2+W9Lnfmt9FIeunjufb22qDOObllMz+mqjJZj5JP3IyDKxDodoq4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798124307;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=a3N7a0VY3XII1WtFvWkCeI/Eyzt0S1ycqiUtQW84gJA=;
-	b=FXJgfkEgoTP4XBdI4RpC9fVgvck+L0zKglyLin1JQmfLJaZ678WOBvU5GljmdwmLlvvO
-	 +UZDcBNW1m49QTny5jZ/lO7NsA5viS9FxriALRV/hq5vJso7xSJsloMLHY3rCefTTtTgX
-	 xjfmZ/w9J7blfhewF2L0DMOdomXAbFw54Ta94IZ6vyFUjnfeaQjtddxdCUbihcr3K8np2
-	 apjnhUxi0pWN3BBn4smVsFTSYZ37WrAArTv5yBYk194V0tIxA6J2KUwMtaS7WYsI1tG48
-	 2Px3kPM1WXp3RPsWbIVTZKrFT4Z27GaenX4i5tqFECwqRetbLwX8eVvV5HvQl6/AJoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798124508;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=I9V0G9iTtaxhg1DGG6Ap/OmoWQYIB5D/qc+u+mWECDs=;
+	b=LH6geUrav57+igr3XKo/TxBsHKd0xHhL9nE0WbYCESN+Xtyp4Lmt4aoISQcQD1eyX4CE
+	 z18JGlj+HkvKVoaLze0WB91fLh78mzgCteZ1ScCl04XTvY3kvTaHgzRvlXsub9a4KJbiO
+	 hKS2GJ4X5Kr9qIpis37lIAp14/XkrdCIEdL/uOWg3+UbpLK1dwww134MdLMNwqaUBOcax
+	 uKz9jv/qhEzE+t/yiraf8W2/Shn612ZmWvKCj5aFHdzbCeoRqDWb4QDCxzyQ/gjWc9un/
+	 YmmyZqI9ntp9hB/4360ZZSs4gKLJ3pLMOhd1zsMkybcIGs9k1VqmrLXGF27uqZial2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Ln3Oi/3g";
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.200
+Received: from mail-oi2-f8.google.com (mail-oi2-f8.google.com [74.125.231.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 593A0606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 14:58:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 593A0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ln3Oi/3g
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8f22638ba4dso1951028b3a.2
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 06:58:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798124306; x=1798729106; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=a3N7a0VY3XII1WtFvWkCeI/Eyzt0S1ycqiUtQW84gJA=;
-        b=Ln3Oi/3gW3SWyhJ1tLHbHhZAfNmm5AqqLpf/YULOCkJ4ASkGbgnzl8QfJWylbnrY6/
-         HD7dfubM4oParVUiJ7E/EFOGQ6CJ9u2ZBbODYFiocMVHMWlxK9SzUrClQG5owATif6k3
-         vqhPu91tCWuJOD4mCYJb+wfgSRvh08yn2JKvSo6GwcCKsoYmYrLZNcxk5e1CTtO0dpbZ
-         L+6KNWNyJt2imfZazQ+QYD+0HqU9+7pqnn+bT+uLfI2NraEZA0K3tu5o3dWPaSd9KJwl
-         mcmjTOEn8/s+iKVh0BlEvZ3uhPGMlNrrvXLN0IoYwulezgiUFDF9nkpSO9DMj4NPpFTd
-         wPLA==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DF62606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 15:01:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DF62606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f8.google.com with SMTP id 5614622812f47-51cddc2451aso888803b6e.0
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 07:01:48 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798124306; x=1798729106;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=a3N7a0VY3XII1WtFvWkCeI/Eyzt0S1ycqiUtQW84gJA=;
-        b=onSshP9pPHxtdCUAJ//dIDKrOTC7Ysy7MnD4mwkDpPmJpjg8aoauH7oN4pmg9csjuj
-         9+j8is7UEPsOqdenAX4779I/QK6L0gRJzDOTYWC3YqC+SgJHxwpx8+CGLqKNMgBuwJQ6
-         1UXnsSMBBFPd7ckzoqHsIt8JEQT3/3vOcwb3HOHNH05nxuJl5naCFdr2zvruWfmSiORs
-         YRfZI/0XpFyJgwj+tDjUbiBo2qWw3lkirFoUss3F9ah65YFyCSzXUl2JnjyaU7JwVYZ+
-         mUqG6Q0Ey1oTosU8PsZPAuskztTYBX5rZSuAmLSzUPhdsRhjaaeq8k3fR19nqDKJ/Hdf
-         oCRA==
-X-Forwarded-Encrypted: i=1; AL+hErFwKP18hDKTS01dcsGy6OIa7o7fnLzy3A8lcyaLet0pX+stTkBHrTKZ2/F9kW6J/r1aE6QwdNtPIqscRHY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uET08mTqCxoYzyiiPPzcDT7PrTB7o0IkxW9AsPqpwh3kse4oStt
-	K+MNqS7LDOHKAw1hGFGF7fKZTBP2vWG0Ow/bkFKJKFKbgPxDw1ccpnl+
-X-Gm-Gg: AZFdTZdUbdMYA42LC4VQxPa5LsZujclH+MjFgomN4iBAqo7Hx63Oeoh6HlfLZVFI8nG
-	JRZDqBeK8GPVQsB9Bmecv4V3DeGlxtVs6UsgxGlUHrhukZIpfc+HXTvgR3ct4KrmGR84OIgdqX8
-	WJ2fu0bJK6S3BsH37u5fASRn0dDjbklGArjQHeCNboi9i4d9Z2KUgfFaIKZ+ZcTAPgB94NVQCbO
-	ntqWP2WgUn4wYshFBqbsduVVz7zSz5s/Zhqo6mvis/PchnrOaZoNcY+oKNmUFLCFfV+9Oel7e/s
-	Dm8jwTo06hb9KKsmHjPR63gAKcOhrbTUfPw5dixCb6YaQMwGcPSChOdttvFJ8eA3/21nK4M/Ayp
-	hKlQh/lqHZRhZqifUtaJ88pZUgC4w5GEdNe6BX2lvVHQqFZUfimvqGo10nzK+2RRyza6VFXlPxe
-	OMfAMLIDz5ncWk6YpBIbnCze1EDfK0MKvpwWeaylcpqwuhcM+onHNQNB0PT4Gzy5tCrJhY228Qg
-	0u9/OMzp81R+r/i6DH9SIBJxCrBysdbs1WS6uMqwbhRYg5teun8sXxuoJtDpMkhnScGBIi+WB3Q
-	QAHZEbTNorr7ixMPnmwH/kOErfGM+BM3DeoKDml7hXZyobQ96D2jm+DT1M+gP8XRqRWTQC9BNya
-	y+PhiMQZJ74d52rV75q2mOwD3byw9iCa3hIJh3AnA1q+9sWKH
-X-Received: by 2002:a17:90b:2dd0:b0:3bb:7ff4:1e17 with SMTP id 98e67ed59e1d1-3bbbb4c8c65mr7856222a91.38.1798124305428;
-        Thu, 24 Dec 2026 06:58:25 -0800 (PST)
-Received: from localhost.localdomain ([2405:201:301c:f8cd:18ea:31bc:2e02:6ee1])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc0099250bsm5783086a91.2.2026.12.24.06.58.20
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 24 Dec 2026 06:58:25 -0800 (PST)
-From: Aryan Sinha <sinha.aryan03@gmail.com>
-To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Sean Wang <sean.wang@mediatek.com>,
-	Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>,
-	Chen-Yu Tsai <wenst@chromium.org>,
-	devicetree@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Aryan Sinha <sinha.aryan03@gmail.com>
-Subject: [PATCH v3 2/2] arm64: dts: mediatek: Add MT8189 Skywalker platform based Tarkin
-Date: Thu, 24 Dec 2026 20:27:59 +0530
-Message-ID: <78a3461b9677a186966c8449955429c66a0d5e93.1798123859.git.sinha.aryan03@gmail.com>
-X-Mailer: git-send-email 2.46.0
-In-Reply-To: <cover.1798123859.git.sinha.aryan03@gmail.com>
-References: <cover.1798123859.git.sinha.aryan03@gmail.com>
+        d=1e100.net; s=20260707; t=1798124507; x=1798729307;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=I9V0G9iTtaxhg1DGG6Ap/OmoWQYIB5D/qc+u+mWECDs=;
+        b=xHosprSYwMp9NgApheZKS5oXx/Q7B8Rkn1S3NrBVQjQockDVSDn1fO1bSlbQKyp5rK
+         OD9tfz9Rq5TwYGYcuXk8DHKiPskMKFlAWjrew/27I4t+IXC+NFZ25FOGYuaFgUWJ6ai8
+         UCIMTHNqFyiSVv/Hof76ZooFBm7x/RR59TlMApQd2tahaxqueyPMOkR1imLSCfvguYga
+         CCK8royS+CV7WHbY4O7DSLDDwFsMHHKnbboC3gd0SzrTHJ+LHO4HfauWVB3P1zbnuj/s
+         TggRCrgTntDHhYXGTkUh0sxs82fIu1LjG5f45VIAbi/yT2l5lxPk8fpdsj5hA8Zrn9sk
+         qKBw==
+X-Forwarded-Encrypted: i=1; AL+hErGcZfOsscxqJMI9wcRdcWEVaQkG0TqxDsTW57JVOSKnoD4E02pmPzmAoZToDqh3BNq704BdjeppOg7ISIQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG02l8DETjiF6ReXJwWcPDaCAAJsvG6mljQR2y6w5jVrphbqUQf
+	0Hy70BJqzcAIA7CM47zTBHXg/iA8WuGm2lQuYpxJ2QJsO3IDjWTlcf4NJNMbrSCXcz1KOVtWCnG
+	gXMSYcvi5tyfATchtx1YtAEGQ/hi88FH7nUKrrdyYzEEXlrY+pFYBUurj5VI=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,554 +58,134 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6809:68c:20b0:58d:bb1:e725 with SMTP id
+ 5614622812f47-58d0bb1eed1mr711418b6e.32.1798124507436; Thu, 24 Dec 2026
+ 07:01:47 -0800 (PST)
+Date: Thu, 24 Dec 2026 07:01:47 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2d33db.c821cf8b.1dec71.0004.GAE@google.com>
+Subject: [syzbot] [udf?] WARNING in udf_truncate_extents (2)
+From: syzbot <syzbot+0969bfaa0d6994c4c43a@syzkaller.appspotmail.com>
+To: jack@suse.com, jack@suse.cz, linux-kernel@vger.kernel.org, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-Tarkin is an ASUS Chromebook based on Google's MT8189 Skywalker platform.
-Add the common Skywalker dtsi and the board file for Tarkin.
+Hello,
 
-This covers the debug UART, eMMC, SD slot, PMIC, EC on SPI0 (keyboard,
-battery and Type-C), the GSC TPM and the trackpad. Tarkin has a HID over
-I2C trackpad at 0x15 or an Elan one at 0x2c, hence both are marked
-fail-needs-probe and left to the ChromeOS hardware prober.
+syzbot found the following issue on:
 
-The EC resets the PMIC on these boards, so the watchdog external reset
-is disabled, like the other MediaTek Chromebooks.
+HEAD commit:    c912c0c963de Merge tag 'for-linus' of git://git.kernel.org..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=107f314b580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=7f5d17eb5b43388b
+dashboard link: https://syzkaller.appspot.com/bug?extid=0969bfaa0d6994c4c43a
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=1453bf6d580000
 
-Display, GPU, audio, USB, UFS and PCIe are left out for now.
+Downloadable assets:
+disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-c912c0c9.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/18fd7afda546/vmlinux-c912c0c9.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/2ea0907a96f3/bzImage-c912c0c9.xz
+mounted in repro: https://storage.googleapis.com/syzbot-assets/07864527f0d4/mount_1.gz
 
-Signed-off-by: Aryan Sinha <sinha.aryan03@gmail.com>
+The issue was bisected by AI to:
+
+commit 7e49b6f2480cb9a9e7322a91592e56a5c85361f5
+Author: Jan Kara <jack@suse.cz>
+Date:   Thu Oct 21 22:30:26 2010 +0000
+
+    udf: Convert UDF to new truncate calling sequence
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=e15d1fb4-a26d-48e7-8720-c608120a08d8
+
+AI-generated root cause summary:
+`udf_read_inode()` in `fs/udf/inode.c` loads `inode->i_size` from
+`fe->informationLength` and initializes `iinfo->i_lenExtents = inode->i_size`
+without validating that the inode's allocation descriptors cover that size. When
+`truncate()` shrinks such an inode to a `newsize` that is still larger than the
+actual total extent length (`lbcount`) but smaller than the prior
+`inode->i_size`, `udf_setsize()` updates `inode->i_size` via
+`truncate_setsize()` and calls `udf_truncate_extents()`. `inode_bmap()` reaches
+EOF (`ret == 0`) with a non-zero `offset` (`lbcount = 0x03ffffe200 <
+0x20fffbfe00`), causing `udf_truncate_extents()` to compute a non-zero
+`byte_offset` (`0x1cfffc1dfc`) and trigger `WARN_ON(byte_offset)` at
+`fs/udf/truncate.c:225`. Furthermore, the early returns at
+`fs/udf/truncate.c:220` and `fs/udf/truncate.c:226` omit `brelse(epos.bh)`,
+leaking a `struct buffer_head` reference if `inode_bmap()` traversed an indirect
+allocation extent block (`EXT_NEXT_EXTENT_ALLOCDESCS`).
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=0969bfaa0d6994c4c43a
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+0969bfaa0d6994c4c43a@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 7e49b6f2480c ("udf: Convert UDF to new truncate calling sequence")
+
+loop0: detected capacity change from 0 to 2048
+UDF-fs: INFO Mounting volume 'LinuxUDF', timestamp 2022/11/22 14:59 (1000)
+------------[ cut here ]------------
+byte_offset
+WARNING: fs/udf/truncate.c:225 at udf_truncate_extents+0xd79/0xef0 fs/udf/truncate.c:225, CPU#0: syz.0.433/7275
+Modules linked in:
+CPU: 0 UID: 0 PID: 7275 Comm: syz.0.433 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+RIP: 0010:udf_truncate_extents+0xd79/0xef0 fs/udf/truncate.c:225
+Code: ac 66 11 48 3b 84 24 80 01 00 00 75 7a 44 89 f0 48 8d 65 d8 5b 41 5c 41 5d 41 5e 41 5f 5d e9 fe 04 99 08 cc e8 68 2e 4a fe 90 <0f> 0b 90 e9 67 ff ff ff 44 89 f9 80 e1 07 38 c1 0f 8c f3 f3 ff ff
+RSP: 0018:ffffc90002c77840 EFLAGS: 00010293
+RAX: ffffffff838043a8 RBX: 00000020fffbfffc RCX: ffff888037c9cb00
+RDX: 0000000000000000 RSI: 0000001cbffc21fc RDI: 0000000000000000
+RBP: ffffc90002c77a10 R08: ffff888037c9cb00 R09: 0000000000000002
+R10: 0000000000000001 R11: 0000000000000000 R12: 0000001cbffc21fc
+R13: 1ffff11008c16008 R14: 0000000000000000 R15: 0000001cbffc2000
+FS:  00007ff43575e6c0(0000) GS:ffff88808a9b1000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f9e8e293ce0 CR3: 00000000510b1000 CR4: 0000000000352ef0
+Call Trace:
+ <TASK>
+ udf_setsize+0x988/0xf50 fs/udf/inode.c:1326
+ udf_setattr+0x412/0x6f0 fs/udf/file.c:238
+ notify_change+0xd76/0x10a0 fs/attr.c:560
+ do_truncate+0x1c2/0x250 fs/open.c:68
+ vfs_truncate+0x4b7/0x540 fs/open.c:118
+ ksys_truncate+0xf3/0x1c0 fs/open.c:142
+ __do_sys_truncate fs/open.c:154 [inline]
+ __se_sys_truncate fs/open.c:152 [inline]
+ __x64_sys_truncate+0x5b/0x70 fs/open.c:152
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7ff4347a9c99
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007ff43575e028 EFLAGS: 00000246 ORIG_RAX: 000000000000004c
+RAX: ffffffffffffffda RBX: 00007ff434a35fa0 RCX: 00007ff4347a9c99
+RDX: 0000000000000000 RSI: 00000020fffbfffc RDI: 0000200000000f00
+RBP: 00007ff43483d203 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007ff434a36038 R14: 00007ff434a35fa0 R15: 00007fff3ec4c258
+ </TASK>
+
+
 ---
- arch/arm64/boot/dts/mediatek/Makefile         |   1 +
- .../dts/mediatek/mt8189-skywalker-tarkin.dts  |  62 +++
- .../boot/dts/mediatek/mt8189-skywalker.dtsi   | 438 ++++++++++++++++++
- 3 files changed, 501 insertions(+)
- create mode 100644 arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin.dts
- create mode 100644 arch/arm64/boot/dts/mediatek/mt8189-skywalker.dtsi
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-diff --git a/arch/arm64/boot/dts/mediatek/Makefile b/arch/arm64/boot/dts/mediatek/Makefile
-index e6a8109ff..cb8c01ea8 100644
---- a/arch/arm64/boot/dts/mediatek/Makefile
-+++ b/arch/arm64/boot/dts/mediatek/Makefile
-@@ -155,6 +155,7 @@ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8188-geralt-ciri-sku4.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt8188-geralt-ciri-sku5.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt8188-geralt-ciri-sku6.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt8188-geralt-ciri-sku7.dtb
-+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8189-skywalker-tarkin.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt8192-asurada-hayato-r1.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt8192-asurada-spherion-r0.dtb
- dtb-$(CONFIG_ARCH_MEDIATEK) += mt8192-evb.dtb
-diff --git a/arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin.dts b/arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin.dts
-new file mode 100644
-index 000000000..5b76d0ca9
---- /dev/null
-+++ b/arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin.dts
-@@ -0,0 +1,62 @@
-+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
-+/*
-+ * Copyright (C) 2025 Google Inc.
-+ */
-+
-+/dts-v1/;
-+#include "mt8189-skywalker.dtsi"
-+
-+/ {
-+	model = "Google Tarkin board";
-+	chassis-type = "laptop";
-+	compatible = "google,tarkin", "mediatek,mt8189";
-+};
-+
-+&i2c7 {
-+	trackpad@2c {
-+		compatible = "elan,ekth3000";
-+		reg = <0x2c>;
-+		interrupts-extended = <&pio 125 IRQ_TYPE_LEVEL_LOW>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&trackpad_pins>;
-+		vcc-supply = <&pp3300_s3>;
-+		wakeup-source;
-+
-+		status = "fail-needs-probe";
-+	};
-+};
-+
-+&i2c_tunnel {
-+	/delete-node/ sbs-battery@b;
-+
-+	battery: sbs-battery@f {
-+		compatible = "sbs,sbs-battery";
-+		reg = <0xf>;
-+		sbs,i2c-retry-count = <2>;
-+		sbs,poll-retry-count = <10>;
-+	};
-+};
-+
-+&mmc0 {
-+	vmmc-supply = <&mt6359_vemc_1_ldo_reg>;
-+	vqmmc-supply = <&mt6359_vufs_ldo_reg>;
-+
-+	status = "okay";
-+};
-+
-+&mmc1 {
-+	status = "disabled";
-+};
-+
-+&mt6359_vpa_buck_reg {
-+	regulator-min-microvolt = <1000000>;
-+	regulator-max-microvolt = <1000000>;
-+};
-+
-+&mt6359_vufs_ldo_reg {
-+	regulator-always-on;
-+};
-+
-+&trackpad {
-+	status = "fail-needs-probe";
-+};
-diff --git a/arch/arm64/boot/dts/mediatek/mt8189-skywalker.dtsi b/arch/arm64/boot/dts/mediatek/mt8189-skywalker.dtsi
-new file mode 100644
-index 000000000..45b97cf23
---- /dev/null
-+++ b/arch/arm64/boot/dts/mediatek/mt8189-skywalker.dtsi
-@@ -0,0 +1,438 @@
-+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
-+/*
-+ * Copyright (C) 2025 Google Inc.
-+ */
-+
-+#include "mt8189.dtsi"
-+#include "mt6359.dtsi"
-+#include "mt8189-pinfunc.h"
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/input/input.h>
-+#include <dt-bindings/interrupt-controller/irq.h>
-+
-+/ {
-+	aliases {
-+		i2c3 = &i2c3;
-+		i2c7 = &i2c7;
-+		mmc0 = &mmc0;
-+		mmc1 = &mmc1;
-+		serial0 = &uart0;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+
-+	ppvar_sys: regulator-ppvar-sys {
-+		compatible = "regulator-fixed";
-+		regulator-name = "ppvar_sys";
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+
-+	/* system wide 3.3V rail, controlled by the EC */
-+	pp3300_z1: regulator-pp3300-z1 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "pp3300_z1";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		vin-supply = <&ppvar_sys>;
-+	};
-+
-+	/* separately switched 3.3V rail, controlled by the PMIC */
-+	pp3300_s3: regulator-pp3300-s3 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "pp3300_s3";
-+		regulator-always-on;
-+		regulator-boot-on;
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		vin-supply = <&pp3300_z1>;
-+	};
-+};
-+
-+&i2c3 {
-+	clock-frequency = <400000>;
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&i2c3_pins>;
-+
-+	status = "okay";
-+
-+	tpm@50 {
-+		compatible = "google,cr50";
-+		reg = <0x50>;
-+		interrupts-extended = <&pio 138 IRQ_TYPE_EDGE_FALLING>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&gsc_int_pin>;
-+	};
-+};
-+
-+&i2c7 {
-+	clock-frequency = <400000>;
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&i2c7_pins>;
-+
-+	status = "okay";
-+
-+	trackpad: trackpad@15 {
-+		compatible = "hid-over-i2c";
-+		reg = <0x15>;
-+		hid-descr-addr = <0x0001>;
-+		interrupts-extended = <&pio 125 IRQ_TYPE_LEVEL_LOW>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&trackpad_pins>;
-+		post-power-on-delay-ms = <10>;
-+		vdd-supply = <&pp3300_s3>;
-+		wakeup-source;
-+	};
-+};
-+
-+&mmc0 {
-+	bus-width = <8>;
-+	cap-mmc-highspeed;
-+	cap-mmc-hw-reset;
-+	hs400-ds-delay = <0x1481b>;
-+	max-frequency = <200000000>;
-+	mmc-hs200-1_8v;
-+	mmc-hs400-1_8v;
-+	mmc-hs400-enhanced-strobe;
-+	no-sd;
-+	no-sdio;
-+	non-removable;
-+	pinctrl-names = "default", "state_uhs";
-+	pinctrl-0 = <&mmc0_pins_default>;
-+	pinctrl-1 = <&mmc0_pins_uhs>;
-+	supports-cqe;
-+};
-+
-+&mmc1 {
-+	bus-width = <4>;
-+	cap-sd-highspeed;
-+	cd-gpios = <&pio 136 GPIO_ACTIVE_LOW>;
-+	max-frequency = <200000000>;
-+	no-mmc;
-+	no-sdio;
-+	pinctrl-names = "default", "state_uhs";
-+	pinctrl-0 = <&mmc1_pins_default>;
-+	pinctrl-1 = <&mmc1_pins_uhs>;
-+	sd-uhs-sdr50;
-+	sd-uhs-sdr104;
-+	vmmc-supply = <&mt6359_vpa_buck_reg>;
-+	vqmmc-supply = <&mt6359_vsim1_ldo_reg>;
-+	mediatek,tuning-step = <64>;
-+
-+	status = "okay";
-+};
-+
-+/* SoC supplies without a consumer in the device tree */
-+&mt6359_va09_ldo_reg {
-+	regulator-always-on;
-+};
-+
-+&mt6359_vbbck_ldo_reg {
-+	regulator-always-on;
-+};
-+
-+&mt6359_vgpu11_buck_reg {
-+	regulator-always-on;
-+};
-+
-+&mt6359_vmodem_buck_reg {
-+	regulator-always-on;
-+};
-+
-+&mt6359_vpa_buck_reg {
-+	regulator-min-microvolt = <3000000>;
-+	regulator-max-microvolt = <3000000>;
-+};
-+
-+&mt6359_vproc2_buck_reg {
-+	regulator-always-on;
-+};
-+
-+&mt6359_vpu_buck_reg {
-+	regulator-always-on;
-+};
-+
-+&mt6359_vrf12_ldo_reg {
-+	regulator-always-on;
-+};
-+
-+&mt6359_vsram_md_ldo_reg {
-+	regulator-always-on;
-+};
-+
-+&pio {
-+	uart0_pins: uart0-pins {
-+		pins-bus {
-+			pinmux = <PINMUX_GPIO31__FUNC_UTXD0>,
-+				 <PINMUX_GPIO32__FUNC_URXD0>;
-+			bias-pull-up;
-+		};
-+	};
-+
-+	i2c3_pins: i2c3-pins {
-+		pins-bus {
-+			pinmux = <PINMUX_GPIO57__FUNC_SCL3>,
-+				 <PINMUX_GPIO58__FUNC_SDA3>;
-+			bias-disable;
-+		};
-+	};
-+
-+	i2c7_pins: i2c7-pins {
-+		pins-bus {
-+			pinmux = <PINMUX_GPIO65__FUNC_SCL7>,
-+				 <PINMUX_GPIO66__FUNC_SDA7>;
-+			bias-disable;
-+			drive-strength = <4>;
-+		};
-+	};
-+
-+	spi0_pins: spi0-pins {
-+		pins-bus {
-+			pinmux = <PINMUX_GPIO69__FUNC_SPIM0_CSB>,
-+				 <PINMUX_GPIO70__FUNC_SPIM0_CLK>,
-+				 <PINMUX_GPIO71__FUNC_SPIM0_MO>,
-+				 <PINMUX_GPIO72__FUNC_SPIM0_MI>;
-+		};
-+	};
-+
-+	ec_int_pins: ec-int-pins {
-+		pins-int {
-+			pinmux = <PINMUX_GPIO132__FUNC_GPIO132>;
-+			bias-disable;
-+			input-enable;
-+		};
-+	};
-+
-+	gsc_int_pin: gsc-int-pins {
-+		pins-int {
-+			pinmux = <PINMUX_GPIO138__FUNC_GPIO138>;
-+			input-enable;
-+		};
-+	};
-+
-+	trackpad_pins: trackpad-pins {
-+		pins-int {
-+			pinmux = <PINMUX_GPIO125__FUNC_GPIO125>;
-+			bias-disable;
-+			input-enable;
-+		};
-+	};
-+
-+	mmc0_pins_default: mmc0-default-pins {
-+		pins-cmd-dat {
-+			pinmux = <PINMUX_GPIO156__FUNC_MSDC0_DAT7>,
-+				 <PINMUX_GPIO157__FUNC_MSDC0_DAT6>,
-+				 <PINMUX_GPIO158__FUNC_MSDC0_DAT5>,
-+				 <PINMUX_GPIO159__FUNC_MSDC0_DAT4>,
-+				 <PINMUX_GPIO161__FUNC_MSDC0_CMD>,
-+				 <PINMUX_GPIO163__FUNC_MSDC0_DAT3>,
-+				 <PINMUX_GPIO164__FUNC_MSDC0_DAT2>,
-+				 <PINMUX_GPIO165__FUNC_MSDC0_DAT1>,
-+				 <PINMUX_GPIO166__FUNC_MSDC0_DAT0>;
-+			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
-+			drive-strength = <6>;
-+			input-enable;
-+		};
-+		pins-clk {
-+			pinmux = <PINMUX_GPIO162__FUNC_MSDC0_CLK>;
-+			bias-pull-down = <MTK_PUPD_SET_R1R0_10>;
-+			drive-strength = <6>;
-+		};
-+		pins-rst {
-+			pinmux = <PINMUX_GPIO160__FUNC_MSDC0_RSTB>;
-+			bias-disable;
-+			drive-strength = <6>;
-+		};
-+	};
-+
-+	mmc0_pins_uhs: mmc0-uhs-pins {
-+		pins-cmd-dat {
-+			pinmux = <PINMUX_GPIO156__FUNC_MSDC0_DAT7>,
-+				 <PINMUX_GPIO157__FUNC_MSDC0_DAT6>,
-+				 <PINMUX_GPIO158__FUNC_MSDC0_DAT5>,
-+				 <PINMUX_GPIO159__FUNC_MSDC0_DAT4>,
-+				 <PINMUX_GPIO161__FUNC_MSDC0_CMD>,
-+				 <PINMUX_GPIO163__FUNC_MSDC0_DAT3>,
-+				 <PINMUX_GPIO164__FUNC_MSDC0_DAT2>,
-+				 <PINMUX_GPIO165__FUNC_MSDC0_DAT1>,
-+				 <PINMUX_GPIO166__FUNC_MSDC0_DAT0>;
-+			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
-+			drive-strength = <8>;
-+			input-enable;
-+		};
-+		pins-clk {
-+			pinmux = <PINMUX_GPIO162__FUNC_MSDC0_CLK>;
-+			bias-pull-down = <MTK_PUPD_SET_R1R0_10>;
-+			drive-strength = <8>;
-+		};
-+		pins-ds {
-+			pinmux = <PINMUX_GPIO167__FUNC_MSDC0_DSL>;
-+			bias-pull-down = <MTK_PUPD_SET_R1R0_10>;
-+			drive-strength = <8>;
-+		};
-+		pins-rst {
-+			pinmux = <PINMUX_GPIO160__FUNC_MSDC0_RSTB>;
-+			bias-disable;
-+		};
-+	};
-+
-+	mmc1_pins_default: mmc1-default-pins {
-+		pins-cmd-dat {
-+			pinmux = <PINMUX_GPIO168__FUNC_MSDC1_CMD>,
-+				 <PINMUX_GPIO170__FUNC_MSDC1_DAT0>,
-+				 <PINMUX_GPIO171__FUNC_MSDC1_DAT1>,
-+				 <PINMUX_GPIO172__FUNC_MSDC1_DAT2>,
-+				 <PINMUX_GPIO173__FUNC_MSDC1_DAT3>;
-+			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
-+			drive-strength = <8>;
-+			input-enable;
-+		};
-+
-+		pins-clk {
-+			pinmux = <PINMUX_GPIO169__FUNC_MSDC1_CLK>;
-+			bias-pull-down = <MTK_PUPD_SET_R1R0_10>;
-+			drive-strength = <8>;
-+		};
-+
-+		pins-insert {
-+			pinmux = <PINMUX_GPIO136__FUNC_GPIO136>;
-+			bias-pull-up;
-+			input-enable;
-+		};
-+	};
-+
-+	mmc1_pins_uhs: mmc1-uhs-pins{
-+		pins-cmd-dat {
-+			pinmux = <PINMUX_GPIO168__FUNC_MSDC1_CMD>,
-+				 <PINMUX_GPIO170__FUNC_MSDC1_DAT0>,
-+				 <PINMUX_GPIO171__FUNC_MSDC1_DAT1>,
-+				 <PINMUX_GPIO172__FUNC_MSDC1_DAT2>,
-+				 <PINMUX_GPIO173__FUNC_MSDC1_DAT3>;
-+			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
-+			drive-strength = <8>;
-+			input-enable;
-+		};
-+
-+		pins-clk {
-+			pinmux = <PINMUX_GPIO169__FUNC_MSDC1_CLK>;
-+			bias-pull-down = <MTK_PUPD_SET_R1R0_10>;
-+			drive-strength = <8>;
-+		};
-+	};
-+
-+};
-+
-+&pmic {
-+	interrupts-extended = <&pio 194 IRQ_TYPE_LEVEL_HIGH>;
-+};
-+
-+&spi0 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&spi0_pins>;
-+	mediatek,pad-select = <0>;
-+
-+	status = "okay";
-+
-+	cros_ec: ec@0 {
-+		compatible = "google,cros-ec-spi";
-+		reg = <0>;
-+		#gpio-cells = <2>;
-+		gpio-controller;
-+		interrupts-extended = <&pio 132 IRQ_TYPE_LEVEL_LOW>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&ec_int_pins>;
-+		spi-max-frequency = <3000000>;
-+
-+		i2c_tunnel: i2c-tunnel {
-+			compatible = "google,cros-ec-i2c-tunnel";
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			google,remote-bus = <4>;
-+		};
-+
-+		typec {
-+			compatible = "google,cros-ec-ucsi";
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			usb_c0: connector@0 {
-+				compatible = "usb-c-connector";
-+				reg = <0>;
-+				data-role = "host";
-+				label = "left";
-+				power-role = "dual";
-+				try-power-role = "source";
-+			};
-+
-+			usb_c1: connector@1 {
-+				compatible = "usb-c-connector";
-+				reg = <1>;
-+				data-role = "host";
-+				label = "right";
-+				power-role = "dual";
-+				try-power-role = "source";
-+			};
-+		};
-+	};
-+};
-+
-+&uart0 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&uart0_pins>;
-+
-+	status = "okay";
-+};
-+
-+&watchdog {
-+	mediatek,disable-extrst;
-+};
-+
-+#include <arm/cros-ec-keyboard.dtsi>
-+#include <arm/cros-ec-sbs.dtsi>
-+
-+&keyboard_controller {
-+	keypad,num-columns = <15>;
-+
-+	function-row-physmap = <
-+		MATRIX_KEY(0x00, 0x02, 0)	/* T1 */
-+		MATRIX_KEY(0x03, 0x02, 0)	/* T2 */
-+		MATRIX_KEY(0x02, 0x02, 0)	/* T3 */
-+		MATRIX_KEY(0x01, 0x02, 0)	/* T4 */
-+		MATRIX_KEY(0x03, 0x04, 0)	/* T5 */
-+		MATRIX_KEY(0x02, 0x04, 0)	/* T6 */
-+		MATRIX_KEY(0x01, 0x04, 0)	/* T7 */
-+		MATRIX_KEY(0x02, 0x09, 0)	/* T8 */
-+		MATRIX_KEY(0x01, 0x09, 0)	/* T9 */
-+		MATRIX_KEY(0x00, 0x04, 0)	/* T10 */
-+		MATRIX_KEY(0x00, 0x01, 0)	/* T11 */
-+		MATRIX_KEY(0x01, 0x05, 0)	/* T12 */
-+	>;
-+
-+	linux,keymap = <
-+		CROS_STD_MAIN_KEYMAP
-+		MATRIX_KEY(0x00, 0x02, KEY_BACK)		/* T1 */
-+		MATRIX_KEY(0x03, 0x02, KEY_REFRESH)		/* T2 */
-+		MATRIX_KEY(0x02, 0x02, KEY_ZOOM)		/* T3 */
-+		MATRIX_KEY(0x01, 0x02, KEY_SCALE)		/* T4 */
-+		MATRIX_KEY(0x03, 0x04, KEY_SYSRQ)		/* T5 */
-+		MATRIX_KEY(0x02, 0x04, KEY_BRIGHTNESSDOWN)	/* T6 */
-+		MATRIX_KEY(0x01, 0x04, KEY_BRIGHTNESSUP)	/* T7 */
-+		MATRIX_KEY(0x02, 0x09, KEY_MUTE)		/* T8 */
-+		MATRIX_KEY(0x01, 0x09, KEY_VOLUMEDOWN)		/* T9 */
-+		MATRIX_KEY(0x00, 0x04, KEY_VOLUMEUP)		/* T10 */
-+		MATRIX_KEY(0x00, 0x01, KEY_MICMUTE)		/* T11 */
-+		MATRIX_KEY(0x01, 0x05, KEY_CONTROLPANEL)	/* T12 */
-+		MATRIX_KEY(0x03, 0x05, KEY_PREVIOUSSONG)	/* T13 */
-+		MATRIX_KEY(0x00, 0x09, KEY_PLAYPAUSE)		/* T14 */
-+		MATRIX_KEY(0x00, 0x0b, KEY_NEXTSONG)		/* T15 */
-+		MATRIX_KEY(0x03, 0x00, KEY_LEFTMETA)		/* Search */
-+		MATRIX_KEY(0x01, 0x0e, KEY_LEFTCTRL)		/* Left Control */
-+		MATRIX_KEY(0x06, 0x0d, KEY_LEFTALT)		/* Left Alt */
-+		MATRIX_KEY(0x03, 0x0e, KEY_RIGHTCTRL)		/* Right Control */
-+		MATRIX_KEY(0x06, 0x0a, KEY_BACKSLASH)		/* Backslash */
-+	>;
-+};
--- 
-2.46.0
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
