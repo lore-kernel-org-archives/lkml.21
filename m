@@ -1,72 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798086803;
-	b=f3oet+9p16iOOecsgsPS/EKvW6c9pCjVV0VSs/eysgY1ujMbQSFIz5wbpXYRHpDikfqC
-	 uecRjJ9ASKzAIHlysD2kz3Zo1VoxCdCDhtrF+/Ke4/aqsCQZzT74DHqJ+LRdl/CKvtKQz
-	 eoJpczLJo+blsrjYI18Z4zdrsY7FYPVQLudB8QCN2IGU1+ycTVo6NxaYar24AwvtrJdPt
-	 /WEPbQL9JEWFjkOBG1wKHZCEPIFLfrP7jEgWTeRzg16kWtyrgqb93Nvgdjpx+MbXo4Tiv
-	 JKxvtCY40ejDfYGTv774Tg43EVngKTxnI3yHUgq/FJUlD7CL7jAL73jQeSsiB7nXoJA==
+	t=1798086847;
+	b=lyIfjQL906ErY5ywA8GrNZwvLyilvFjJa+9kFVDHK9jDyD2Z4B8w22SZDjLlpkQbFOC9
+	 uCY3b5jY/OnTBWLAo36S9vuX/1f9Q+FQDOsqZHRLVrt8TjiQfT4+W21CrSS/eFXZBSPAE
+	 1hmcF2obOmQ2i38pNXdhfun4p9C3THq8w9yd4QX5bkLnUdZKqQKr+Oit2jjCcdgDySOqf
+	 CE+QaLkMkv+Wb9b/81seyiZscC9vKeBuXM9o9luaxlM7TzPWp53TflHBR8VV+/uQtmkLW
+	 VKonByGTt3TBD6E4/SWXMkpQiyzlQldO6dysISvez3u/6CbEps+0W+IPhMLhTN9uVNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798086803;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798086847;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=4HQd0er66byPWM482VabpT3Zm0sjInnqcaD4UELQJHk=;
-	b=ecEhnC6KiJj/WvEKAqVBPnifK5Oj/TgmmlHJ/YIORCcVTAQ72Qhd5ZChtB1v8cVRK5ZL
-	 Pvnk/oFtHnPRmnMaTOrh/5rKv6T/eOuEIWh3TH0dDG0Lk/kyBEsL7do00ldg6snU9j0JK
-	 v9WjdCBQnBYwmE72zYGgq8bKorChOI+Uq0gZHbIw9AGPnw/nGxYe94WzuMmhZq8XZEkPp
-	 z71hGZXvsq662yjTQhY/9m8rJSFg107tanS3uEo102ctsW7YSk+KDFSLyNGngVdw4Z2VF
-	 HAsFnkNtgKsTYn4Z1pBUk8vrYFZKR+rLfP2SoinPN2C+EaNXmYaW0WNIxMCdtlx57dw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=i27iQAr0bhMweMGNHJ2KDonoDj8b1EVb9vN/FDVHyPM=;
+	b=hTV4T9V0BKfTC6G0e9VeIU12wEa2hJhKPWHEkZUmlPuUnzVq4HMFQu1U3jeL4zUiv2AU
+	 sFGn08exXxD2VrK2YWbfESNW1PctWz+O2kXyzdbUUiVESW9Ruj436wrcfENV4Y5TyXLpi
+	 +MVYx7utn0vWPzlcmcaA5aZfSmnnSqKXfA0XKp60bHkDxWXYS1MGNFX+iXqTBU2TDWqq+
+	 mX/NFe4OlLVu8g8G4rpeCcx/ZTHJS8kQygkHUwxaro4wmAKnHFK+8CpeLPJPfTyQQj1ZH
+	 YRL+cBwsgVBCH7/zKW1dgQlIgy7qxBKdFH0s7gQLBKYeA2i7Gq2g5EGl2AW/6ReVw8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--mtbala.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="iIyGlQD/";
-	arc=none smtp.remote-ip=209.85.216.69
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nFqpzabo;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 849D0606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 04:33:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 849D0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--mtbala.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACB4B606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 04:34:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACB4B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iIyGlQD/
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3bb6edcff86so3291138a91.3
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 20:33:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nFqpzabo
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38abd922fc3so3929326eec.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 20:34:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798086802; x=1798691602; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4HQd0er66byPWM482VabpT3Zm0sjInnqcaD4UELQJHk=;
-        b=iIyGlQD/hpm5+mhZL/oY6Wj+QIZXt61VoqZfZW41kE/HVlEroi9/KgYJDANrdC2XTk
-         DwqZU8GlsUZWCW2YS2tZaRpS4oVxvUqy0Pcr3LIYGB7h7DPHTi/q2/1/pZPPUOoQ6AB8
-         r6P7ztvNvRZs2aivp9Gqugl+E7+rK4gK4lHgpKfeJwaRLlX3Won+iTW253/6YQvBESUc
-         yN50BiHoZr1VljujJ6HYwCMcK1dxjKp+wGhtubQB/tpSWAh3VFhyogzh1pA7W9awNEGn
-         qZYk494SjWN7u+3yNYsFlEmeTcsqKzmVRwzUC9qyCM7IULv843hJf6q7vA0Aqi861GYN
-         znWg==
+        d=gmail.com; s=20260707; t=1798086846; x=1798691646; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=i27iQAr0bhMweMGNHJ2KDonoDj8b1EVb9vN/FDVHyPM=;
+        b=nFqpzaboHEw/vvvuQtFoRHFseCHsIw4KSjWmTF/BLbe7A6jEnR6XwenPBaBpl3RD3u
+         dWu7UN38RW0GZhs5mWzQR/0YvL23dcAfABOnvAvq8o3PSpPL8ITw9H+s5a2nZU6tsEBg
+         Ms3McXfE1wbSNV6qHI4LvgvJjBzwYFfsc42o2EBQfCQM+5S0VHnPHaopOl5GWwOiUf9E
+         FqzZdBk4n4T4qjpBjW9rpmP+2PnZ9Naqw92F7+x3t8cLXURIVkebq4PcXJ3G5VWUcxVL
+         lQQ5/D3hIAAEl8KlRVDgr19yvdUiso2jE7qjXegU9E8Be2pkDgYC9ArVWfn6eBN/Py/V
+         QHNg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798086802; x=1798691602;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4HQd0er66byPWM482VabpT3Zm0sjInnqcaD4UELQJHk=;
-        b=g6Vh6NUHKiP2A7KcQwMKmAoh4L8uuW5vGkNnmjNjyI6XFRCbaWqQZlcft4pQCuPrfL
-         tXY3NBjvkJ2AIxsrd0zjAIOrFFcq5p1h6CITN9N/Jp8WVtspSib1cGVxlnIPvjVnomjC
-         Rs6NCzFgjkEYGXbL11xGHEmTDibnZxEcq/XRa6hBjjVSO8ftDG71gtoeJEy2PV/6oBnT
-         IYODDYcnLGC1N4f0uxT/BZhS96Pa5m8PQrEEL8gOAWrnkVdpKD+mlXc+GOT9T8E3pntk
-         S2Uki8x42Kp+V5hTwrGpTC8qxEkOqVzFsNC+Nk47uwjo3qhCoofNJvyTbqqfNMo+ccOL
-         X8DA==
-X-Forwarded-Encrypted: i=1; AL+hErEdTliVmdDJuLCu7md5gTxVWV2knGFZsFicc/UJ+1HqyOuesO/D1z9PKGVCjqYTPj7/iZAi091CCcsCza0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uESR9RMD726kAzb79ESU2f7TA/d3voMQ/3i+MA3DwyBi2wNVrAy
-	ClvGAdZFz3lHsGOfbUhigXJ+E8fqGyPXYHNTOohB4NYIyEL3ARLfcZX9B839sfuOnMVABtLpziC
-	CQ1RElg==
-X-Received: from pjje12.prod.google.com ([2002:a17:90a:630c:b0:3b3:b733:4d9])
- (user=mtbala job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4c90:b0:3b9:c2b0:864f
- with SMTP id 98e67ed59e1d1-3bbbb7c8b8amr7236849a91.51.1798086801362; Wed, 23
- Dec 2026 20:33:21 -0800 (PST)
-Date: Thu, 24 Dec 2026 12:32:51 +0800
+        d=1e100.net; s=20260707; t=1798086846; x=1798691646;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=i27iQAr0bhMweMGNHJ2KDonoDj8b1EVb9vN/FDVHyPM=;
+        b=w0Snm/lalnTyEQU4Np2bs4eCb5Ed0tmRC6z4lpB54x80I7+kkYJhzw3SzqkQSYQ7HI
+         f/bz5Ontdih7Xy5etZOIILVyHh+eOOaXGjW9K60lgh4S+bK5Hj8PPvrag2WH/bj9NOYS
+         p0pHrW25x+Y/j6r1utOXOmiE7Mz2ZYuHFKXwkozsJ1R5vDCjNHq3quz0bCF5KELscX2k
+         tJMiyLPGQ++dtjXVPh/mZwo7qukJQTwyl+szyMcy8UsUHMi+EtLGbxVuRju78x7N00S8
+         XU7t3rUX1ERQaHD0IqeQei6XAYApayMeJZY9m0Vq87DZQ5Jy1sjqRgEhgKYIkq5GzggO
+         v2bg==
+X-Forwarded-Encrypted: i=1; AL+hErF3hfHpmpSt489Qf0PQrWB8xkA77Fw6IF9gXdz3jyhOi2HOhC29Jey3phcIbm1LYXpSkzbg/ZDf3GzNpE0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHQM809ZyDrlijlRD21l2XHwR+Vr8qbvsjaZ1IReBk0voXZt+yC
+	c0PpxCkko4BTiDO3QPtzb8Ha//CrU1n05pMeW70ICiTNgvZMtAZwvV4s
+X-Gm-Gg: AZFdTZdo9iS6upj2Nzn9H+ffCcNXqrIrvbIZyGyDUlTwPK6yhjdyO1DaGaMzy4mjerl
+	G1UmMah522Ym8p4NHBvjN1kcQt3D0Buvg4xQ/4Kbn8vr/+qvA8jt8hjyYSP5uMZQjmGbayvCKP2
+	ocuWl7rH+BTE2yq/ID7sf3xM9Woncr/U2qeUPYkic0sMZQyIMkbYr/LCQ1mKYhbjX/YvcsWemBg
+	tBAn04o/cE5u/dFYYu1G8sXmP1w5ux1MVqfoZy5C54n9o5nEnjpsEc1gVx0dXjimEtmjm0ycJ5s
+	kM6HbfnteAF5ibkdXAkBISTFsYGPr+qZVJTz8jiiICj3Gqc0tSDMBaPgWoxApXM6+yVFTM/Lsq+
+	MTCoWUQHkDSeVxlPGCnzqhSRrgKAOze1+r8THMOlq014g6Fgww6AwVfTEhyAoe1MTxs0redEENn
+	pq0qYuVSt5wbI2LP4SGfdYCmk7K6pG5Lpm06HoFC5K0C7LSwjGMPk6qm7xcRhvNzV14Xl8hWufI
+	Gdp5yI7qEbL2u8uZ5qOmNWpuaafH1+IuAV1Dvw2QtpV2VazofKGS/p9nMq2R087+9DqDTc29haZ
+	P3Xb/WJSUUHVcLQ6O6KaMOOuq2C+lPP8cwEtMm4nOlQ=
+X-Received: by 2002:a05:7300:5b83:b0:38a:43f3:f05a with SMTP id 5a478bee46e88-38b278826acmr10676190eec.13.1798086845796;
+        Wed, 23 Dec 2026 20:34:05 -0800 (PST)
+Received: from jm-X870 ([2001:e60:112c:7e44:b0fd:d9d2:629:7d9e])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d075e9350sm12649890eec.23.2026.12.23.20.34.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 20:34:05 -0800 (PST)
+From: Jaemyung Lee <ldc.jml@gmail.com>
+X-Google-Original-From: Jaemyung Lee <jaemyung.lee@samsung.com>
+To: Eric Chan <ericchancf@google.com>
+Cc: Jaemyung Lee <jaemyung.lee@samsung.com>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Len Brown <len.brown@intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Pin-yen Lin <treapking@chromium.org>,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] PM: sleep: core: Skip inactive links when clearing direct_complete
+Date: Thu, 24 Dec 2026 13:34:00 +0900
+Message-ID: <20261224043400.437432-1-jaemyung.lee@samsung.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261211152825.652122-1-ericchancf@google.com>
+References: <20261211152825.652122-1-ericchancf@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,63 +104,33 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261224043251.1892464-1-mtbala@google.com>
-Subject: [PATCH] checkpatch: skip MISSING_SENTINEL on incomplete ID arrays
-From: Bala M T <mtbala@google.com>
-To: akpm@linux-foundation.org, apw@canonical.com, joe@perches.com
-Cc: briannorris@chromium.org, linux-kernel@vger.kernel.org, 
-	Bala M T <mtbala@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-When a patch modifies the declaration of an existing *_device_id array
-(for example, renaming the table) without touching the end of the array,
-the unified diff hunk can end before the closing "};".  In that case
-ctx_statement_block() returns a truncated fragment, none of the sentinel
-patterns match, and checkpatch reports a false-positive MISSING_SENTINEL
-error even though a sentinel is present further down in the file.
+I reproduced this on a Samsung Galaxy Book4 Edge (X1E80100) with a
+v7.3-based kernel. Three unbound CoreSight devices were affected:
+10048000.tmc, 1004f000.tmc and 10b06000.replicator.
 
-The same false positive also occurs in --file mode when
-ctx_statement_block() stops mid-table at an inner element after #else
-(for example, sound/hda/controllers/intel.c and three sound/isa/ drivers)
-or on macro-split table definitions without a trailing semicolon (such as
-cxgb4, cxgb4vf, and csiostor).
+Before the patch, I traced 10001000.ctcu and dummy-sink clearing
+direct_complete after the suppliers had already disabled runtime PM.
+The links were both dormant and marked SYNC_STATE_ONLY. Even with
+pm_test=devices, disable_depth increased by one per cycle.
 
-All six sentinel checks already require $stripped to end with "};".
-Guard the MISSING_SENTINEL error on $stripped =~ /};$/ so incomplete
-array blocks are skipped, while complete tables missing a sentinel are
-still flagged in both patch and --file modes.
+With this patch, I ran eight consecutive pm_test cycles (devices,
+platform and processors). On all three devices, direct_complete
+stayed set and disable_depth went from 1 to 2 and back to 1 every
+time. The unbalanced pm_runtime_enable warnings are gone.
 
-Fixes: 22c2ed6996ac ("checkpatch: check for missing sentinels in ID arrays")
-Signed-off-by: Bala M T <mtbala@google.com>
----
+With pm_test=platform, I used kprobes to sample disable_depth at
+function entry. All three devices showed the same values:
 
-Notes:
-    Tool assistance (Documentation/process/generated-content.rst):
-    An AI coding assistant helped inspect ctx_statement_block(), test edge
-    cases against upstream *_device_id tables, and draft the commit message.
-    All code, tests, and wording are reviewed and verified by the author.
+                         Before    After
+  device_suspend            1        1
+  device_suspend_late       2        2
+  device_resume_early       3        2
+  device_resume             2        2
+  pm_runtime_unblock        2        1
 
- scripts/checkpatch.pl | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+These were suspend tests, not full suspend-to-RAM cycles.
 
-diff --git a/scripts/checkpatch.pl b/scripts/checkpatch.pl
-index 2e43deadc..2bdeffb95 100755
---- a/scripts/checkpatch.pl
-+++ b/scripts/checkpatch.pl
-@@ -7860,7 +7860,8 @@ sub process {
- 			# Strip field assignments.
- 			$stripped =~ s/\.$Ident=//g;
- 
--			if (!(substr($stripped, -4) eq "{}};" ||
-+			if ($stripped =~ /};$/ &&
-+			    !(substr($stripped, -4) eq "{}};" ||
- 			      substr($stripped, -6) eq "{{}}};" ||
- 			      $stripped =~ /ISAPNP_DEVICE_SINGLE_END}};$/ ||
- 			      $stripped =~ /ISAPNP_CARD_END}};$/ ||
-
-base-commit: 902b6b938e50b59e47d86d701f9ad36f24d57a48
--- 
-2.98.0.rc2.307.g244b56dba8-goog
-
+Tested-by: Jaemyung Lee <jaemyung.lee@samsung.com>
