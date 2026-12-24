@@ -1,52 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.21
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798093373;
-	b=xJXGrvdBxsBjW6gbRsvoiFGXS7YJBHxXs8vDel9APwGN/i64GuUzO+Bm05cjkEPNUsk9
-	 ibizpuplQ7uwr3JktI+M01vJ9qBtVU5RiSq3RTnIVUKcSFGfhmD5zL9k3Hg0tNF19ygQu
-	 LIzxaiaeM3dq9zhwvWkt/WfSb/3foENG7S/EIFcx09jkJxC+O8elMzH/uQOWSU/CBBz2S
-	 7yai9sZuAb3KHeikHQ91iClr88XeBUE8XbikzVdGVW6DGswrLUCrOOk4qrTpHC58D+B84
-	 xABXDkJPGBVYncMutJoz58uyWXeMCoH1a+djxTJjNMAUoAc5kKs8YyN+jWlLsB5UcIA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798093373;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=MMHYEvXKpwaEgWCF8dlpQpHUpP91dCP0FtJj0W4Y9Dc=;
-	b=4xLju+WTwHsYQ4GTRg3+XrgJaPXfTGhgnUEhqmOqvQEWscZ+y6k8azhPVCIEQx9URCyE
-	 JfwK9a0QE0ZWyIrMmUNIv6MwfLXYBNLb32/gMuZg58sHGqOa+3avcNt4QeENXQifML34F
-	 iFCorofns3kApSOtAl7cmPmuJ1RK4kflz1dUlJM9gtCW/YQdOwjzTmkaKRWqydxHaa57h
-	 bH6mt8FItkPbju+3bHNwMPNRqjtt08HSRggzTJgqG6bgpuUuc/nywg1xZcoqOqm0bfbF+
-	 643Al/mO5qV3LCy2/tysbk8Zjw201Tf9FesGrnsTvHvEd9S6fz2i5xfUlne6+d9P5vA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=semi.ac.cn;
-	spf=pass smtp.mailfrom=semi.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.21
-Received: from cstnet.cn (smtp21.cstnet.cn [159.226.251.21])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798093388;
+	b=oxdtYa0dVOetC3G29qhNbZWP41fsDwYv44mvaIZqUkkjI0NkDt/hEGKq99MkEKeld8+/
+	 5CC5aibtGbnUwnCfLsUv3iYBSvsbaLSGPTbAXvrdBllRk4DMBJG5SpukRm5gJhob1jAiJ
+	 XpiiSIVkck6r6cUlOIYQUxr2yPKN+zUAy9m0OSSvvOmpiilEvjzNO6FTmOuGv6D//RLKU
+	 VJrNVKn0xoBbQvdBlW7bnCD+mTnlO2sSQeXRvLe0X18q1VvqRxsKyq7dPmeCXL/Q3FSkj
+	 28qDOXMd7qvuYnincnSIXdv9c4b9V6NBQPSswRsSBtpNN1ECvSHx9Dpgh+RUr5CH8Cg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798093388;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=kh8IP/vza58Fl2SBZ25PxxtFVVEG/x6t1hjgRQ4SCUA=;
+	b=zzB0goBuYaY9UIKsV8PRhgN8v19aHPQobiXXypCQuLRqWw4Ww6OHi//RnRiVGi/bZPuY
+	 HYhcLa2E5B4oeB+B+8MjaziAZj/uPYCqHfNXXQCkTq3JsouI7AHdciLDhRnTBNhKuDGVI
+	 WAyVyNGjHRP2/ZMiEMxfKsyOD+L2kOMoM0PtAkinlnzPTL6S2DyI2yh2s/pp943gpP+qb
+	 nSmsI7W8RbWWiRQrmMIhIS407a+7LRolnweQtOHcDOrn1o1xZQSiOjttKkofMPDvSRWdd
+	 lzdATDxhcukKwkTW94aqk0jTaKwZ+NaRa5/P0iOac+llAe4XHRoc68H1R6eNOx2DzXA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lYht+zHo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD20A606A33C;
-	Thu, 24 Dec 2026 06:22:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD20A606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=semi.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=semi.ac.cn
-Received: from localhost.localdomain (unknown [159.226.228.11])
-	by APP-01 (Coremail) with SMTP id qwCowACXXe0iuixrwBGyAA--.35532S2;
-	Thu, 24 Dec 2026 14:22:33 +0800 (CST)
-From: Gaobin Huang <huanggaobin23@semi.ac.cn>
-To: bhelgaas@google.com,
-	linux-pci@vger.kernel.org
-Cc: ilpo.jarvinen@linux.intel.com,
-	tj@kernel.org,
-	lukas@wunner.de,
-	krishna.chundru@oss.qualcomm.com,
-	rathodpriyank@google.com,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] PCI/sysfs: Hold device reference across device_remove_file_self() in remove_store()
-Date: Thu, 24 Dec 2026 14:22:23 +0800
-Message-Id: <20261224062223.1727139-1-huanggaobin23@semi.ac.cn>
-X-Mailer: git-send-email 2.34.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65287606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 06:23:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65287606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lYht+zHo
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b86fcbd647so3319623a12.1
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 22:23:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798093387; cv=none;
+        d=google.com; s=arc-20260327;
+        b=fe+fkIMJrZKIEfZfDW9e3FNlsAlNN4tpE1Lnl2DNHEG1pCcO1CetkoRt/HCx4pr0yd
+         Y/MC8jEuuZ7YO+F1vJV9t/gaowKIxjz2STwjpNPH6Xr1po/Jic8T4ffUk8xf0B4STcwL
+         CTGpk3vsv6p9bnRx8BIZAnZ4zAa80wkp7KQCmv2zhPzUnD5J5gvJs8bZQnEfHqtPKUuA
+         uneMVhcUZqR94f2KDpsSLkJ6A4sHk55V0naY9af2IPgEL4q+iTcRzEVMRyVyCT5BfcGc
+         2v1O2tK3wKWbcI5Idu4xwq+0m2adtaALSaIrz440/8FekyUuGWa8+bhPfDKEmwNQ6f+y
+         A+0A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=kh8IP/vza58Fl2SBZ25PxxtFVVEG/x6t1hjgRQ4SCUA=;
+        fh=5dXKOmpxovT3M1Fit0HiEmkSCl7edWksrHoEL3zf3vs=;
+        b=Zli/ah/taViGkZwxE4fbgE5+pfwuhOOQjP3+4hSOXygMCHxgW8IHHXM/j7X/7fCkb3
+         x8ES1RdMS0zJeT4B5F+kzTW0vbR4ZVinhfp5061qkiomhyZ1fI5n5eOuOC3/ONkyhdmm
+         y2oCgtzmjgJ+dwdo97pLIC+vGaJx2fLEsiOeU1SMJoqVv6JYIBpsNKG8EJbO9QFkkFGc
+         DE6XYM/BaPeXAEX4BSl5hZHMfPFft+lxoahmsKCKDYHzMvA8Oxx/tVWJJNwpCYbixK5n
+         xDN4m2UBu6zIAlwWc5YmgNb/egEZIwtBPoXdTgAuQOC5nV3iFH5T8F57OKwJ3qsAxsCT
+         tKJQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798093387; x=1798698187; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=kh8IP/vza58Fl2SBZ25PxxtFVVEG/x6t1hjgRQ4SCUA=;
+        b=lYht+zHoQElEl/3LnkllGelCfanwc5+EbBRh0lHdwJeonF5nfIfqo0FHXp/vGSAoUs
+         NqSKh1sJYQGle/Xahjqyzin7V8NfBt8G+N7xHKt6fPclb3mQ69Fu/y9Jz2B776v93hey
+         SClRh1uHhctxszyPJT0ldTgppNftrvpCdJkVNDgZCO/SSfXr2FV9kGWknM1GoSYu71KI
+         9ZyS8wIE9bfKv5iOt0vJA7ElhYwAOxti/bOFAeSo/WEBh5uC7OrCz3ucel8vYWIAJldU
+         TpAu+Jy/WIF+VbaMDZ270CSWpciJuqKi/pb9p4RPG5+zhTdI+qy23XnSHTgUrKEKF6Mf
+         M6LQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798093387; x=1798698187;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kh8IP/vza58Fl2SBZ25PxxtFVVEG/x6t1hjgRQ4SCUA=;
+        b=Ijiy+6zYGKRR5Z5hTIh2kedbyrGsxDThcosbsVKuEW8LGQobWedIzi1MDEOWyXuINS
+         TJ95oVIyl+JU1Ot8zJi2pIWmxuckQsDXwl+XA5YkG2fBGEb9pDdyVubEsrcSC68FUWY3
+         HrbyId3pGDro+5Hd937CoH/6N3RLmjYLyV8+IcT31KkLpxLnRbV324FizzDkxYdQigZv
+         2sfzAxxbuFErXxIKmAJ5wUdJiSGPowTI8wc/pmLeuErKnBtynnEAt8jDAr+kkm7FvRGH
+         253W1i4VXf4OtApbsvxd297tEPrd2+KXVGwriXR2zxwFXiHvWXjxLSCFzNxHb4+SIff5
+         cHFg==
+X-Forwarded-Encrypted: i=1; AL+hErG8tTTb5DaZ6aAWn7giHxcIrgDyW5r3aXNLF72B6WVJnoFJ0eTMIZf7059xtTZUG71i5vjOzePuzkmlpN4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHpJvth+7BXcFofpA2Yury4UTTZPxRV9bfAzTY3bmD3OE9eWLKR
+	BKtBPVapUFqPcM47dUewgkU88BupXou1B92xiwi8IyuRsK0KM8RAO7K45vxO4vTEZMCYbCH+DFP
+	nYRLI4J79vMeCtEJoT/YZk/+LWNL2Yp0=
+X-Gm-Gg: AZFdTZeDQf8G7QRT4Ef+D6tiR+YeRQa7qyZuAY241MmGy0KxuWORhYRb065sSs9iMUx
+	OvBEgbzIQDRVa1NJJ2CMdaED6yFwO4Ogqvvz6XFBf9YSl9ePY5bvTh8Gln8zXi5VExoJ8Vshvz4
+	QDdRbZ+GCJHKiIWiGonNCFytY5z5Qbs9DFiFC1K27roJFkvsykKI34uBP6+yQ44FuBFudgr0D76
+	J0Omtm/vnKVmY/dH8kRKDUCpaF4+HuFO2hgR23r7nHCZWdIlGlQ9SJSppR3zgfch1JBN0F2QMNN
+	asvDB9kkJGM5eouCJwY1hAHUTINLLtKaIFEGg5YG4fUL2oWdjUT+ua5VfBMnVeyaWRdOMkAfGWI
+	NekuVYZ4KZDsKSA9H+mWIXXNaoQq2GAFUojeMDdRtpwezpvz0xhHTsUpFeFOgxmEVylN7Kho4d8
+	edcTiYl45bXLmcijA=
+X-Received: by 2002:a05:6402:444b:b0:6b7:f00e:5e56 with SMTP id
+ 4fb4d7f45d1cf-6d2fce4bbfamr4632684a12.1.1798093386483; Wed, 23 Dec 2026
+ 22:23:06 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,151 +105,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qwCowACXXe0iuixrwBGyAA--.35532S2
-X-Coremail-Antispam: 1UD129KBjvJXoW3Gr15GFy7Gw15KryDJFy8AFb_yoW7XF13pF
-	ZrJFyYgrW8GryxWwsrZF48ZFy5Cws3X34rurWxWwn29anrZFyaqFy5JFWj9ry5XFZ7KF43
-	JF15tw4rXFWUJaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4
-	vEx4A2jsIEc7CjxVAFwI0_Cr1j6rxdM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
-	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r47MxAIw28IcxkI7VAKI48JMxC20s
-	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
-	JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
-	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xva
-	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVWUJV
-	W8JbIYCTnIWIevJa73UjIFyTuYvjxUyFoXDUUUU
-X-CM-SenderInfo: xkxd0wxjdruxrqstq2xhplhtffof0/1tbiCRQLDGssfdg9pAABsg
+References: <20261223083546.248970-1-quynhanhhh75@gmail.com>
+ <861d40964ccb42293ddbb2e2396cd011e311652d.1798075773.git.quynhanhhh75@gmail.com>
+ <179807665242.3287.1563798380342894016@kernel.org>
+In-Reply-To: <179807665242.3287.1563798380342894016@kernel.org>
+From: Anh Quynh <quynhanhhh75@gmail.com>
+Date: Thu, 24 Dec 2026 13:22:54 +0700
+X-Gm-Features: Aa3M54rp0UAen9nSKoM66sAd-bum8u0hEMXTidhcBzUVG3m1qfDWQ39_ocDVasI
+Message-ID: <CAOzJNUQKhFYx-za6ajororvyRUxrF9Q+yUPWb=WB4M18vodOGg@mail.gmail.com>
+Subject: Re: [PATCH net 1/2] virtio_net: validate the device-stats reply
+ before parsing it
+To: netdev-bot+sinfo@kernel.org
+Cc: netdev@vger.kernel.org, virtualization@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, mst@redhat.com, jasowang@redhat.com, 
+	xuanzhuo@linux.alibaba.com, eperezma@redhat.com, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	gregkh@linuxfoundation.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Commit bc6caf02ccce ("pci: use device_remove_file_self() instead of
-device_schedule_callback()") replaced device_schedule_callback() with
-device_remove_file_self() in remove_store().
+Hi,
 
-Unlike device_schedule_callback(), which took an explicit kobject
-reference before running asynchronously, device_remove_file_self()
-breaks the kernfs active protection on the remove attribute without
-holding a reference on @dev.
+Thanks for the feedback. Here is the missing information regarding
+this patch series:
 
-When remove_store() on a child PCI device races with concurrent
-removal of an ancestor PCI bridge (e.g., concurrent writes to a parent
-bridge's and child endpoint's sysfs remove attributes, or hot-unplug):
+1. Discovery: The issues were found via manual code inspection of the
+virtio-net hardware stats parsing logic in drivers/net/virtio_net.c.
 
-  1. The child remove_store() calls device_remove_file_self(),
-     allowing device_del() on the child to proceed without waiting,
-     and then blocks on pci_lock_rescan_remove().
-  2. The ancestor removal holds pci_rescan_remove_lock, recursively
-     runs pci_remove_bus_device() -> pci_destroy_dev() on the child,
-     and drops the last reference via put_device(), freeing the child
-     struct pci_dev synchronously.
-  3. The child remove_store() acquires pci_rescan_remove_lock and
-     passes the freed struct pci_dev to pci_stop_and_remove_bus_device():
+2. Reproduction: Yes, both issues have been verified and triggered
+locally using a standalone userspace reproducer extracted from
+__virtnet_get_hw_stats() / virtnet_fill_stats() compiled with
+AddressSanitizer (-fsanitize=3Daddress).
 
-	BUG: KASAN: slab-use-after-free in pci_stop_bus_device+0x1c/0xd0
-	Read of size 8 at addr ffff88810530e018
-	Call Trace:
-	 pci_stop_bus_device+0x1c/0xd0
-	 pci_stop_and_remove_bus_device+0x35/0x70
-	 pci_stop_and_remove_bus_device_locked+0x1f/0x30
-	 remove_store+0xf9/0x110
-	Freed by task 117:
-	 kfree+0x179/0x530
-	 device_release+0x81/0x140
-	 put_device+0x24/0x30
-	 pci_remove_bus_device+0x1c1/0x1e0
-	 pci_remove_bus_device+0x64/0x1e0
-	 pci_stop_and_remove_bus_device_locked+0x1f/0x30
-	 remove_store+0xf9/0x110
+Specifically, malformed device replies trigger:
+- Case 1 (hdr->size =3D=3D 0): An infinite loop in the parsing loop (`for
+(p =3D reply; p - reply < res_size; p +=3D hdr->size)`) because `p` never
+advances.
+- Case 2 (out-of-range vq_index): Out-of-bounds heap write in
+`virtnet_fill_stats()` when calculating the offset for `data[]`.
 
-Take a pci_dev reference before calling device_remove_file_self() and
-release it after pci_stop_and_remove_bus_device_locked() returns,
-keeping the struct pci_dev (and its pci_bus reference) alive until
-removal finishes.
+Relevant ASan trace from the reproducer (e.g., vq_index =3D 0x0005 with
+curr_queue_pairs =3D 2):
 
-Also return early in pci_stop_and_remove_bus_device() if
-PCI_DEV_REMOVED is already set so a racing caller that loses the
-pci_rescan_remove_lock does not issue spurious config-space accesses
-in pci_stop_dev() -> pci_pme_active() against an already-removed
-device.
+=3D=3D2077=3D=3DERROR: AddressSanitizer: heap-buffer-overflow on address 0x=
+5160000002d8
+WRITE of size 8 at 0x5160000002d8 thread T0
+    #0 in virtnet_fill_stats (poc-virtio-net-stats.c:279)
+    #1 in __virtnet_get_hw_stats (poc-virtio-net-stats.c:298)
 
-Fixes: bc6caf02ccce ("pci: use device_remove_file_self() instead of device_schedule_callback()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Gaobin Huang <huanggaobin23@semi.ac.cn>
-Reviewed-by: Priyank Rathod <rathodpriyank@google.com>
----
-Changes since v1 [1]:
-- Scoped pdev to the if (val) block in remove_store() and switched to
-  __free(pci_dev_put) (Ilpo Järvinen).
-- Trimmed the quoted diff lines and redundant pci_dev_get()/pci_dev_put()
-  mentions from the commit message (Ilpo Järvinen).
-- Added Priyank Rathod's Reviewed-by tag.
+0x5160000002d8 is located 32 bytes after 568-byte region
+[0x516000000080,0x5160000002b8)
+SUMMARY: AddressSanitizer: heap-buffer-overflow in virtnet_fill_stats
 
-[1] https://lore.kernel.org/linux-pci/20261221102306.85428-1-huanggaobin23@semi.ac.cn/
+I will make sure to include these details in the commit messages if a
+v2 is needed.
 
-Tooling note:
-Surfaced during automated QEMU/KVM lifecycle testing.  An AI coding
-assistant helped draft the initial analysis, patch, and changelog;
-I reviewed all code changes and verified the fix under KASAN+LOCKDEP
-in KVM.
+Best regards,
+Quynh Anh
 
- drivers/pci/pci-sysfs.c | 9 +++++++--
- drivers/pci/pci.h       | 5 +++++
- drivers/pci/remove.c    | 2 ++
- 3 files changed, 14 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/pci/pci-sysfs.c b/drivers/pci/pci-sysfs.c
-index 1f21856aa..eecfcd334 100644
---- a/drivers/pci/pci-sysfs.c
-+++ b/drivers/pci/pci-sysfs.c
-@@ -520,8 +520,13 @@ static ssize_t remove_store(struct device *dev, struct device_attribute *attr,
- 	if (kstrtoul(buf, 0, &val) < 0)
- 		return -EINVAL;
- 
--	if (val && device_remove_file_self(dev, attr))
--		pci_stop_and_remove_bus_device_locked(to_pci_dev(dev));
-+	if (val) {
-+		struct pci_dev *pdev __free(pci_dev_put) =
-+			pci_dev_get(to_pci_dev(dev));
-+
-+		if (device_remove_file_self(dev, attr))
-+			pci_stop_and_remove_bus_device_locked(pdev);
-+	}
- 	return count;
- }
- static DEVICE_ATTR_IGNORE_LOCKDEP(remove, 0220, NULL,
-diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-index ba3c3fddd..71f9eaa31 100644
---- a/drivers/pci/pci.h
-+++ b/drivers/pci/pci.h
-@@ -840,6 +840,11 @@ static inline bool pci_dev_test_and_set_removed(struct pci_dev *dev)
- 	return test_and_set_bit(PCI_DEV_REMOVED, &dev->priv_flags);
- }
- 
-+static inline bool pci_dev_is_removed(const struct pci_dev *dev)
-+{
-+	return test_bit(PCI_DEV_REMOVED, &dev->priv_flags);
-+}
-+
- static inline void pci_dev_allow_binding(struct pci_dev *dev)
- {
- 	set_bit(PCI_DEV_ALLOW_BINDING, &dev->priv_flags);
-diff --git a/drivers/pci/remove.c b/drivers/pci/remove.c
-index e711ac1d4..e61dee324 100644
---- a/drivers/pci/remove.c
-+++ b/drivers/pci/remove.c
-@@ -126,6 +126,8 @@ static void pci_remove_bus_device(struct pci_dev *dev)
- void pci_stop_and_remove_bus_device(struct pci_dev *dev)
- {
- 	lockdep_assert_held(&pci_rescan_remove_lock);
-+	if (pci_dev_is_removed(dev))
-+		return;
- 	pci_stop_bus_device(dev);
- 	pci_remove_bus_device(dev);
- }
--- 
-2.34.1
-
+V=C3=A0o Th=E1=BB=A9 5, 24 thg 12, 2026 va=CC=80o lu=CC=81c 08:44
+<netdev-bot+sinfo@kernel.org> =C4=91=C3=A3 vi=E1=BA=BFt:
+>
+> Hi!
+>
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+>
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
+>
+>  - Whether the issue was actually triggered, or is only theoretical
+>    (e.g. found by LLM and not proven at runtime). If it was triggered
+>    please include the symptoms, like the stack trace or kernel messages.
+>
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
+>
+> *IMPORTANT*: If you do repost (for other reasons) - please include
+> the relevant info in the cover letter or commit messages.
+> --
+> The evaluation is done by an LLM so it may be wrong, if you think
+> that is the case please reply and explain.
