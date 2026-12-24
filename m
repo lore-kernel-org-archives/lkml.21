@@ -1,73 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.153
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798071456;
-	b=wDlkiGtIVCfZb7owiyMwylUrlEwWHHc3MrUVJHn2v8SaX/5fS1VWX2A5gojwP7zMebSh
-	 A9kXJZj2MnLctAMuiM08qUtUQsNoD2OIt15M2euSBg6aL7zU/skU8a5lWyTUbYBItBTVN
-	 m3I+wDRurhdx8f7WGPdnml6fSYBSV25KtAcRyt3Uch5AR2Lijxh5c07fsGEHv+wgSckSj
-	 USbFQv5Uaw0Ppn7agjciURuvqXkxUdEJWdhLCr79PbCXfluVpTIExKFVP6uiIMy4R5Xu9
-	 nQNEiXI7ITmi6/xT6nyRzJatRLqOhpCe9JfGhl1giL9o4RjCK+XvsTzNXkSdWwj+U3A==
+	t=1798071798;
+	b=Fhr58e313I3+TeEXQ1g3ka9kUdDYHWRREe0JPJZj+htEWEjx1whWAHzVLBVk+KnLpSco
+	 FUnPi+Pph4Qhkzt60qcTe04/cA9gGB2TqcnFwiQIEmtWkyoBRyzhMgUTLwBK8GbbSH9lB
+	 Y9DPX2wg1yDHUM227xzJHQ6ud6nvEofPKB32RkEAjJT4IGunxE24qLVlFx0ouVjBfGaAP
+	 N3KTdKlox4KpkJ5BYv6xwDGrNWU7Wgl5TfgKl+/uC1irEswKjfpimts9yUa2UtB5Ur/ru
+	 rYKmLTQvhyoPubN+M3H1ot8x0YyeiR8hI+sv4KqkDqPMdvp6weULxz+zL7A6FWWaMXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798071456;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=vkcVi7VjeksJA5qYo98xw9jV4PdBRDOvQBQNfRAbtOw=;
-	b=5dfVs6pYByQ58xVwW/2WXgvnYoWx3RGhqWJvJqMmSpZOjSQ1K7UrJSXRvHLmx4HzSsT5
-	 iUx2bKE6Wksdqy0oFAMWzEyQ+yDx/vDrE8dQ7xWNqeNtVxLiJZPRwhtpS+y1x+1M7t1Ss
-	 hD/qIS4DTf/CwwwYUDLjUUnAPojouREo1C1PMe4uGpG5TtENrbmbcurn/hCkdv+ZxDi2X
-	 3Bt3ZcUWd/XL5klcQMKu4OGD/LHw8va8QJzZy6xQD5svEVKZm11Qhj+IVfNCVQR8Lg7bv
-	 X2sHOJ8/JlmXnIAKIq/B2NGUsK8NcaKhHqebMgMHmIU6CUp4gtf8cF1dvQsjMf3W7iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798071798;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9AtZE7njoqw3EEcbdO/i/HlosGUlgOUOKrSw4mwznAg=;
+	b=ZA9paae6dNBdxpCl4MewetnXpEnosD5iVs5UN11l30Kq+sedu1uo0Y4Vj2yQxOcB05a7
+	 H1ueSZC2bgbjbVkWbbJbBbufT8yD5PnotHCJuqyEbwBcyoNpycZjg00znJ08Aj4M+mAd1
+	 HjnAA/NONFbrIbE0c1MpuxmKbTNwPDV9j5VVIcF+bT7PweDIl1RSpIZU77Qa4ksBxDp3H
+	 nrT6VecCcTPyqfBqCgAgFqsPfvoaQVajYZaebTfwLU6Rh2h8V4n7lNN6FkLyhTB+dDnka
+	 lkDGA+9koYI+IUfGXCwDidKhZOMqGW2qqONY9BcZGJk/JlOvRXqXEA1D9ka1zdtaMhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Fqb2Nb3m;
-	arc=none smtp.remote-ip=203.205.221.153
-Received: from out203-205-221-153.mail.qq.com (out203-205-221-153.mail.qq.com [203.205.221.153])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=asu.edu;
+	spf=pass smtp.mailfrom=asu.edu;
+	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b="b61AmD/Q";
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03761606A31A;
-	Thu, 24 Dec 2026 00:17:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03761606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D6D7606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 00:23:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D6D7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Fqb2Nb3m
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798071451; bh=vkcVi7VjeksJA5qYo98xw9jV4PdBRDOvQBQNfRAbtOw=;
-	h=From:To:Cc:Subject:Date;
-	b=Fqb2Nb3mBnNAm1NIYXWRljJtoo7/1e1ohdX7LLeZZPtspFJPlyBwmYaX+z3ON/dTo
-	 KPtXqlbAzaI1WsFX6F4MRshfg0sqQ9STVzEHd6mjRX4vp0j0GDCtShyR58VCupZytm
-	 p2G9wWyG4RO5fiHdR1XI3LPsrIV4Z1nPc3xq3M3c=
-Received: from martis.localdomain ([101.7.148.253])
-	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
-	id 458B8A9C; Thu, 24 Dec 2026 08:17:24 +0800
-X-QQ-mid: xmsmtpt1798071444tyo999rlc
-Message-ID: <tencent_EAFD2FC856A3D439BE24B96211C643195305@qq.com>
-X-QQ-XMAILINFO: MllZffuBkEb5F5Bz2MWsMS9Z87+I0ocmOXPelRlj2sW8hZCyugL3/vAwXA+yrX
-	 OBVqcFW2Yn5pQ9UlEzYied2/z49w//h2qqEekRu3NEet36hf/zrjaMqzy4faEXtHO3UuBaRkJ8L4
-	 Hn82UeWT+G2ft/iobX2wYKbKA7XkQO2Cm6M4sY1gxi34MptJV2bvGT8v8uB1oZhIA7W3ZTQgGV+2
-	 Scj9MxlSW0dMwzSnZin/ob0/DNke0Ugqgavat5giD2CRRaHqxwkFaxrtL0SSjumCbP2wTXwbw6i2
-	 AtXBacmIGLaGPrIBvSXL3h+xKtHw6I4t0uVXwoEIXGJAoa006vuUFDUw3vhgy2HR6E840r6279j5
-	 1+2cvhQOg2Ak3HeNUcmKLKF+cJejxbSiIltMzKeXFuqpF9SaDIUFBOdJH86qrpbCJs31yMn6d36U
-	 9+tkq4Q70lG4thpSlp1e3cbBHZFIlWHc9DcSD64iAWtSrpp5lZ6YTsY1XBhsXPCP3b/xmKTgAvft
-	 aaIDcQqpuIz6sf9yVTh/Qm4pc4s9Ko2kFyPEoOZEeuNbhcsp5P89O8jO5YXly5vFm5xEXJgzE+6B
-	 x/QiWDMoT0SUQezcssJotXXhO85IbvHdNSIj5CJIaKNoRDhK4FwM+nUTCFUN59gFZhkLxKFIq5M2
-	 zvpGCacH6OlBcsMOIWsFLsyaLdtZeghOJIWNa9Ne8Pesn/rzNQ6fxsxX7Pd594qihs76/pJbqlUY
-	 l7rV8tOI3uxEUusCTfvxZygATKFUsa3zHxVUFPD6rZgW8mlw2XLK0fMJjYNZhlTsJFNKkRzdySG5
-	 PuaVidiD3BS+lUvGJ3pcPZt51iKtC/6eGH8X2QAYQzuc4IcBrIIiwbkBiRXHh/MnbyAcFBQm/x5M
-	 3G96vZXT/u+856WcLaQN6xhHNMWAf1yrvziIbeJHQQI/WSMZAwTtNLZ+4+KgIPtKQb0oRgQ+8hiw
-	 U4yowEF8222qURtH9mOmNpRSOWseJDBUGNUTYDCyllttSSL+YBZwvjeFnpelx6E7RG0+bVDn/RbE
-	 VptyZWQ9o/FU7KsTazW3QBatwljbo1rcku2GhKvpq16W7zqQ5VRE/AOhUaT6M=
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-From: G1en-114 <1328216639@qq.com>
-To: tiwai@suse.com
-Cc: perex@perex.cz,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ALSA: usb-audio: Add sample rate quirk for XIBERIA T10
-Date: Wed, 23 Dec 2026 19:17:22 -0500
-X-OQ-MSGID: <20261224001722.43201-1-1328216639@qq.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=b61AmD/Q
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-33fb4680717so1385157eec.1
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 16:23:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=asu.edu; s=google; t=1798071796; x=1798676596; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9AtZE7njoqw3EEcbdO/i/HlosGUlgOUOKrSw4mwznAg=;
+        b=b61AmD/QnKVK5TX1st5VPt6nzFxu6ZGAqCKGtLMrc+N6hzj79zYgcYDSjXoOW5LZA3
+         tMzgVAcZvgJnNsWoIi5SGmqLrwF5kr/sS9x3Fjppn0TD95Be4NixyOe0d0ai11j3+w2V
+         QjhQ45JVTCTsq1zt5wxhly5ycII7mPYUxjBYw/11CSSRbNpmZxhXLj1ros4HHVqWrx87
+         Q3/Lix3w5WrAimgFCz/U9Tc/+zUD1t1jt6KmS2J8tmg8+V6wfecxWqJU3gATAyv1TB7x
+         kMe/aDdlnKuKY0Z9MaoJ7ZAewaHwWh4ee3WNj3KNXZ2iLiKgTJJX40HGHngGH4UNdl4E
+         neGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798071796; x=1798676596;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9AtZE7njoqw3EEcbdO/i/HlosGUlgOUOKrSw4mwznAg=;
+        b=Fi1ybqG5R7q7be88wrwdB+Lzp4KE5/yvTXJz9kU1T7mNX8Ht/v6wmj0c8c1KyE2hCe
+         92U2dTxkCrkD4y5iZJNkePkgreDXSFTVKUNZD/U3voMHFEN6AF8F+tQT2ptDSlO0dwCf
+         VNd6xybUNglSTbddTBAdO7kx9hWCKzF/7xVxTz6ylWWZKIBdnhA7HS6YfTRlLKj2h3Yc
+         8eXX9I4NbYZ1L9EfcZD55Bhsqg+bj9dRtRhzISr4/VRnWupwsm9LN8h+9kcwR6cZX3R1
+         a5gmJ6tRmjr6UXfkeqZGEsWC3kFWuyUipcHf90oe3KNOlTnrdh597/UqWuAnoM0dgo8R
+         nFOQ==
+X-Forwarded-Encrypted: i=1; AL+hErFwnOKd3qyJaNThY9QTn8X79Dz4l0RB2r/537WnverEGh3AW7LzMSH1qoc96nDK2F3vWmqjHQYIajpTUic=@vger.kernel.org
+X-Gm-Message-State: AB4q+uExB5EKuZ8z91ArE+m4/29n0lN8iEmNXiSeZrGhaHyDQZ6pUK4G
+	0hmHr4eeKva4hDp2yKTqVWzK8ktir2fiNY1t+8e3U0BzK1ksnV/Qgmvady8B0/Aciw==
+X-Gm-Gg: AZFdTZc9Z+S6/264O2yFq/WOWQ+zjJOygFxV+saTDr8Y3f5nodc31pUyBAHOiXhoUZ0
+	IBVDOOVawt3shMOV9IIL9No8FIVmn7P2NxMLDdr7ML9G+M00bgzu7CHZimOPTFwd6DqqCNKkpKt
+	OIO3ON/UnVc72s0tvdRovmJ/yhNq2yP2U66ktmBfzXt1lJkfTFfy2Q4iAbAJ5NmMwSxCz65eykc
+	07ToAx1IAhykMBr4mcPQ9FolJ7QwH/AyavhBBbrNnbnEZknt3WJVNizH3Wmbo/Z9ncBSy2MmKD3
+	Kjh/xc7iOo+jWp/cwOt2qh1uB5aINK0jvfHlWayJtdpYCGNgM0RkGS5MCMeYcuMOmsTZvBAy6ci
+	eXoBTJqybmhQI8HTHysJ/BowBW4pFHRE7GKt7IIVVecp784rU/m9QXWbVdVsMqt/1edW8ECZ3yE
+	bY2XB/FXvtbp9jX69Za4gR674zO3qcXJqu8NJWsjuK+uScfzCBoeSZVxV6fJkwci1eZz2EripPQ
+	OCepEp4HQk4k2Ht5C+086ZabLpC7WAa1jaCvfyluxXL/04363KdSKMJRBWVF+2EY1Q1sg1LRzU7
+	Elm1PJgWMGKGNOgf8BKIWHds+1IRhqNByRPbnSAMASN8M5BWX5eVgvnGMhUBp10NfRlJ40cURPr
+	OG6tDm3Vlth0=
+X-Received: by 2002:a05:7300:50a:b0:385:ce95:2e14 with SMTP id 5a478bee46e88-38b27b0042amr9981639eec.30.1798071796321;
+        Wed, 23 Dec 2026 16:23:16 -0800 (PST)
+Received: from p1.. (129-219-8-28.nat.asu.edu. [129.219.8.28])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18c351sm44100988c88.3.2026.12.23.16.23.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 16:23:16 -0800 (PST)
+From: Xiang Mei <xmei5@asu.edu>
+To: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>
+Cc: Felix Fietkau <nbd@nbd.name>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	co+827bbd373380a2af@bugs.sh,
+	Xiang Mei <xmei5@asu.edu>,
+	stable@vger.kernel.org
+Subject: [PATCH net] net: gso: fall back to skb_segment for a misplaced csum_start
+Date: Wed, 23 Dec 2026 17:23:14 -0700
+Message-ID: <20261224002314.3266624-1-xmei5@asu.edu>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,39 +106,89 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The XIBERIA T10 USB headset (36f9:d003) advertises a sampling frequency
-control on its streaming endpoints, but it does not support reading the
-rate back. Every time the device is probed, the kernel logs:
+For a CHECKSUM_PARTIAL skb, csum_start is whatever the source put
+there: skb_partial_csum_set() accepts any value that fits the linear
+area, so it need not point at the transport header, which is the
+contract the rest of the stack assumes.  skb_segment_list() copies it
+from the head skb onto every frag_list member and rebases it only by
+the headroom delta, so a member shorter than the head is left with a
+csum_start past the end of its own skb head.  lco_csum() then
+dereferences csum_start + csum_offset and walks from the transport
+header to csum_start, out of bounds.
 
-  usb 1-1: 1:1: cannot get freq at ep 0x83
-  usb 1-1: 1:2: cannot get freq at ep 0x83
-  usb 1-1: 2:1: cannot get freq at ep 0x3
+Both GSO entry points test for this, and both skip the test on the
+fraglist path: __udp_gso_segment() exempts SKB_GSO_FRAGLIST from its
+skb_checksum_start() == skb_transport_header() test, while
+tcp4_gso_segment() and tcp6_gso_segment() return
+__tcp*_gso_segment_list() before reaching the equivalent test in
+tcp_gso_segment().  The UDP exemption assumed csum_start is unset on
+the fraglist GRO path, but it is unset only when the skb is not
+CHECKSUM_PARTIAL, where those bytes hold skb->csum.
 
-Add QUIRK_FLAG_GET_SAMPLE_RATE to skip the readback.
+Test it in skb_gso_fraglist_ok() rather than in each segmentation
+function: it is the single gate in front of skb_segment_list(), so one
+test covers the UDP arm and both TCP arms, and it is where
+commit ab5b219a7340 ("net: gso: fall back to skb_segment when fraglist
+cannot satisfy checksum") put the sibling CHECKSUM_PARTIAL test.
+Returning false rather than -EINVAL keeps the packet: every fallback
+path re-derives csum_start before anything reads it - udp_offload.c
+after __skb_linearize(), tcp_offload.c and tcpv6_offload.c through
+__tcp_v{4,6}_send_check().  Gating on CHECKSUM_PARTIAL leaves the case
+commit b128ed5ab273 ("udp: fix receiving fraglist GSO packets") fixed
+working, since a csum_start that already points at the transport header
+compares equal.
 
-The issue was located and the fix prepared with the help of an AI tool.
-I reviewed the change and tested the flag on the device through the
-quirk_flags module parameter: the messages are gone and the headset is
-still detected and can record.
+  BUG: KASAN: slab-out-of-bounds in __gre_xmit (skbuff.h:5415 gre.h:135)
+  Read of size 2 at addr ffff888021c44600 by task napi/tun0-0/207
+  Call Trace:
+   __gre_xmit (skbuff.h:5415 gre.h:135 ...)
+   ipgre_xmit (net/ipv4/ip_gre.c:694)
+   dev_hard_start_xmit (net/core/dev.c:4072 net/core/dev.c:4088)
+   __dev_queue_xmit (net/core/dev.c:5104)
+   ip_finish_output2 (net/ipv4/ip_output.c:236)
+   __ip_finish_output (net/ipv4/ip_output.c:314 net/ipv4/ip_output.c:296)
+   ip_finish_output (net/ipv4/ip_output.c:324)
+   ip_output (net/ipv4/ip_output.c:437)
+   ip_forward_finish (net/ipv4/ip_forward.c:80)
+   ip_forward (net/ipv4/ip_forward.c:162)
+   ip_sublist_rcv_finish (net/ipv4/ip_input.c:629)
+   ip_sublist_rcv (net/ipv4/ip_input.c:681 net/ipv4/ip_input.c:689)
+   tun_napi_poll (drivers/net/tun.c:263 drivers/net/tun.c:274)
+   __napi_poll (net/core/dev.c:8022)
+   napi_threaded_poll_loop (net/core/dev.c:8142)
+   napi_threaded_poll (net/core/dev.c:8197)
+   kthread (kernel/kthread.c:436)
+   ret_from_fork (arch/x86/kernel/process.c:158)
+   ret_from_fork_asm (arch/x86/entry/entry_64.S:245)
+  The buggy address is located 0 bytes to the right of
+   allocated 704-byte region [ffff888021c44340, ffff888021c44600)
 
-Signed-off-by: G1en-114 <1328216639@qq.com>
+Cc: stable@vger.kernel.org
+Fixes: 89add40066f9 ("net: drop bad gso csum_start and offset in virtio_net_hdr")
+Fixes: b128ed5ab273 ("udp: fix receiving fraglist GSO packets")
+Reported-by: co+827bbd373380a2af@bugs.sh
+Signed-off-by: Xiang Mei <xmei5@asu.edu>
 ---
- sound/usb/quirks.c | 2 ++
- 1 file changed, 2 insertions(+)
+A PoC triggers the crash on a stock latest upstream kernel.
 
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index c6dbe54..352d9e9 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2889,6 +2889,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
- 		   QUIRK_FLAG_GET_SAMPLE_RATE | QUIRK_FLAG_IFACE_DELAY),
- 	DEVICE_FLG(0x36f9, 0xc009, /* XIBERIA K03S */
- 		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
-+	DEVICE_FLG(0x36f9, 0xd003, /* XIBERIA T10 */
-+		   QUIRK_FLAG_GET_SAMPLE_RATE),
- 	DEVICE_FLG(0x3703, 0x2000, /* NUX NAI-24 */
- 		   QUIRK_FLAG_SWAP_RATES),
- 	DEVICE_FLG(0x3c20, 0x3d21, /* AB13X USB Audio */
+ include/net/gso.h | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/include/net/gso.h b/include/net/gso.h
+index 6cf6a6dee234..df7f20e0af92 100644
+--- a/include/net/gso.h
++++ b/include/net/gso.h
+@@ -69,6 +69,10 @@ static inline bool skb_gso_fraglist_ok(const struct sk_buff *skb,
+ 	    !can_checksum_protocol(features, proto))
+ 		return false;
+ 
++	if (skb->ip_summed == CHECKSUM_PARTIAL &&
++	    skb_checksum_start(skb) != skb_transport_header(skb))
++		return false;
++
+ 	return true;
+ }
+ 
 -- 
-2.56.1
+2.43.0
 
