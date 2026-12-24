@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.89.151.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798089258;
-	b=wX59hadEobnXyDzS7b5TBgS8iAPmxMpGyI/f2GF4Tzb5+QwlHdY1Y/vHYfBep8X7G2MF
-	 5sep3y8KuYDh2bDxkgVBR+oo+t8Cm6WENp5mZ4St5e6E+YVDXVrEUS+El/36TBm/vGUtX
-	 rqEyF63KIFMiLNHOFIOnjmWWNg7zNf5bKz71vlXqeHYn5UV7+Z1sJWb4uweJraqozfQyG
-	 y7J2Mc21/c2RXKCjX+RFsB8RMiJqiUasWGdU0tzWrZAp9/rXap8PEUlv4oI33uhgf4ZYT
-	 uT+Ov2Ws6QuMVE7GwmokglFNxsl1pVLBvi/fu4DKlOvswwQ7prEuhSPQf7kWpXnd9GQ==
+	t=1798089259;
+	b=L6OnLDjgReVmk75+EeTF1vVq4fct51x2xhWjIAqAXXQ7VrLa9e19dgSZhOMSzAIerUKq
+	 Je9iWaIWGwAeB3v2f6kOWQot+pmGqkDWPJpQJ912Uzz5xE14vyXALhts7+physVpuBZ2M
+	 hVvtEht1Ot+K/DUpliK815GzaiG6NHxGH9DZg99X7IUXglKSPIsmDcdKMdhJjizp9P3hs
+	 gHQ+C8m5wlhrFuqQx1mTZcNbj6rWy/gtcV2/ZSOky4ZcFB99sgfrl+dsSYOWW7EUKcHPd
+	 SyHyCdMWlc4CD4EDjJjbhCTh/NyzGom4q0H5UhOQIpYP0j7vv/kZLKuzdddMP5jfj8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798089258;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798089259;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=vSxeDBWpKvce8hKfR1wxxKUVMwiNOe0GGrgApnOAbd8=;
-	b=wdA34BItEVXWvOpF1T1VSWQ/eQjyB/zv2PyJRY9IfShZ9Aq8YzOOJTCPrCmOwcQSLeki
-	 QpcZl6z/+wrrcKXs9TW4c81CMKP8C+YgmMZerTI3tByvWTDCisv8gL6xeT0wxzj8hapLL
-	 iCSKhhaUW1U07H/H7pWUWruwv6ME8XKuYQr3x2x1JCDkO4h2UcZhCHWudP0mjtz22wqsO
-	 TSuBaeOQ/LGWkgBE7TYmlz7X+8c4dVgxEjRmkD4P+ZjpOTNjmkQCnfjHanvcgDVMu88bg
-	 KyYV/117feA8nBvcD6CvjJJ7EnLxRnpx22DVTP5KpU/gmhgQmoptgwfBTh8Vv+yuq5w==
+	bh=hO4NN1QUWuW+jmXS2NUf+dB7JO5684RsnA8VMPEmT6g=;
+	b=23aQg030zwFuMeNYOCjsk98LQ2Eal1jqzIJeyCvypYdPWpgXsSGKxdmhPr1O0Yl1Bq24
+	 jOrjdGU9krhbRs62e+hEp2vPTxwFhVVq4EMw2FTd2fOmjeled95kumCTo/1n+F+uH3wxn
+	 yzLUv+2OrlU3r1E35iaQLKBreDkePFAnyzt9raPDCAXbj40dExFTd+b7D2gv4i7oWnJK7
+	 rfn9SMsdZOC+qpjOGVpPflRtC4atLNAY1wW9qU0tIgsY4yZPNM1N3ovwyVepb1vgbFdxr
+	 1Sxfj/R/22E0Ypf4SJ32M1K64MgyuK2olGWYmsHj/s1HJ2wzQP2+odZ/9TkoMWW3ZnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.xidian.edu.cn;
 	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
 	arc=none smtp.remote-ip=159.89.151.119
 Received: from zg8tmtu5ljg5lje1ms4xmtka.icoremail.net (zg8tmtu5ljg5lje1ms4xmtka.icoremail.net [159.89.151.119])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 32D0F606A31F;
-	Thu, 24 Dec 2026 05:14:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32D0F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 28403606A339;
+	Thu, 24 Dec 2026 05:14:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28403606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
 	Message-Id:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=vSxeDBWpKvce8hKfR1wxxKUVMwiNOe0GGr
-	gApnOAbd8=; b=z5NGfUJ7dYBUILE2uQln3FWnOoI4IAsd4K3pscHtC+KQgFdh7Z
-	BJGErL4w3eROR2lhwxZp32tUxnqNWnOFiVbbcnUxc5A6grXA6vHMd/A2EVJYjT6B
-	amdTqqI/ZAtXgxOCftaiK5matfr9IcjMLxDN4MJc5+RDZ3DRZdTvjrZrA=
+	Content-Transfer-Encoding; bh=hO4NN1QUWuW+jmXS2NUf+dB7JO5684RsnA
+	8VMPEmT6g=; b=kFlqMK9tNlICeNd6DKb21dKP4uDHGP3z5PB1oECadequEFgFTI
+	4ri6BwIB8iY9e9tIU3vqNtZVaBKNZKzRhF+sZgltznU2wdXc01jDnN58A+Dx+SSd
+	/2+4emurUqGlctGl7PxURjXBWgeDwmsk7rw3TG4Mz26hqeHhd+kxBmCaU=
 Received: from LAPTOP-FRMFRHCN.localdomain (unknown [240e:457:1010:1411:4117:45a6:d812:d112])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkAmbiEOqixrqz8wAA--.29133S2;
-	Thu, 24 Dec 2026 13:13:51 +0800 (CST)
+	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkDmLSEZqixr@z8wAA--.53074S2;
+	Thu, 24 Dec 2026 13:14:02 +0800 (CST)
 From: Haoli Zhang <26031212468@stu.xidian.edu.cn>
-To: dsterba@suse.com
-Cc: mason@kernel.org,
-	linux-btrfs@vger.kernel.org,
+To: song@kernel.org,
+	yukuai@fygo.io
+Cc: linux-raid@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	syzbot+c435d32981ccbda358da@syzkaller.appspotmail.com,
+	magiclinan@didiglobal.com,
+	xiao@kernel.org,
+	syzbot+416311018c932b08e583@syzkaller.appspotmail.com,
 	25031212117@stu.xidian.edu.cn,
 	byu@xidian.edu.cn
-Subject: [PATCH v2] btrfs: keep relocation data inode alive with reloc control
-Date: Thu, 24 Dec 2026 13:13:48 +0800
-Message-Id: <20261224051348.169473-1-26031212468@stu.xidian.edu.cn>
+Subject: [PATCH v2] md/raid1: keep config alive through endio cleanup
+Date: Thu, 24 Dec 2026 13:13:59 +0800
+Message-Id: <20261224051359.169491-1-26031212468@stu.xidian.edu.cn>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261222043729.116482-1-26031212468@stu.xidian.edu.cn>
-References: <20261222043729.116482-1-26031212468@stu.xidian.edu.cn>
+In-Reply-To: <20261224035514.154938-1-26031212468@stu.xidian.edu.cn>
+References: <20261224035514.154938-1-26031212468@stu.xidian.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,274 +64,306 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BLQMCkAmbiEOqixrqz8wAA--.29133S2
-X-Coremail-Antispam: 1UD129KBjvJXoW3Jry8ZF4DJF45tF15tF48tFb_yoWfWw45pF
-	4fu3WYqF48Jw1qgF1kKa109r4Sgw1kWw47J39Iva97Aw1fAw1Yvay8Cr18ArWYyrZ7Kw4U
-	Xr4qv3y8A3WjkaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID:BLQMCkDmLSEZqixr@z8wAA--.53074S2
+X-Coremail-Antispam: 1UD129KBjvJXoW3GrWkArWfXry3Jr1rJFy8uFg_yoWfuFW3pa
+	1UXaySkrWDJFWfXr4DtFZrW3WSyw1rtFZrAFWxGw1DCFnxt390q3WUX34Fgr95AF93CF17
+	Z3s8trW7uFW2gFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
 	9KBjDU0xBIdaVrnRJUUU9K14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
 	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r1j
-	6r4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
+	1l84ACjcxK6xIIjxv20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
+	6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
 	1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40E
-	FcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr
+	FcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Jr
 	0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8v
-	x2IErcIFxwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4vEIxC_GrWl42xK82IYc2Ij64vIr4
+	x2IErcIFxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vEIxC_GrWl42xK82IYc2Ij64vIr4
 	1l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK
-	67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI
-	8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAv
+	67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI
+	8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAv
 	wI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14
-	v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjTRiMa0UUUUU
-X-CM-SenderInfo: yswqjiasrskluy6v33wo0lvxldqovvfxof0/1tbiAQUREWsr3wJOoAACs1
+	v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfU1OzVUUUUU
+X-CM-SenderInfo: yswqjiasrskluy6v33wo0lvxldqovvfxof0/1tbiAQUREWsr3wJOoAADs0
 
-The relocation data inode is used by concurrent COW paths through the
-reloc_control. On an error path, btrfs_relocate_block_group() can reach
-cleanup while a COW path still holds a reference to the reloc_control,
-allowing the inode to be freed while it is still in use.
+The master bio completion can drop the final active_io reference and let
+array suspension tear down the RAID1 configuration while raid_end_bio_io()
+still needs it to free the r1bio and release the barrier.
 
-Wait for existing reloc_control users to finish before dropping the data
-inode. Serialize reference drops and completion notification so the last
-user does not access the reloc_control after waking the owner. Keep
-relocation active until the synchronous inode cleanup is complete.
+Moving the r1bio cleanup and barrier release before completing the master
+bio avoids that use-after-free, but changes the synchronization provided by
+RAID1 quiesce. The master bio completion runs md_end_clone_io(), which must
+finish bitmap write accounting before quiesce callers can continue.
 
-Also protect relocation-root lookups and snapshot preparation with
-reloc_control references. Grab a relocation root while holding the mapping
-lock, and pass the held reloc_control reference to the root-update helper.
-The transaction-side check only samples whether relocation is active, so
-mark that lockless pointer read explicitly.
+Add a reference count to r1conf and hold a reference across master bio
+completion, r1bio cleanup, and barrier release. Make raid1_free() wait for
+in-flight cleanup references before destroying the configuration, and pass
+the protected conf to free_r1bio() so it does not access mddev->private
+after master bio completion. Drop the read device's pending reference
+before completing the master bio.
 
-Fixes: ae2eb64bfd97 ("btrfs: fix use-after-free after relocation failure with concurrent COW")
-Reported-by: syzbot+c435d32981ccbda358da@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=c435d32981ccbda358da
+Write-behind can complete the master bio before all mirror I/Os finish.
+Keep an additional active_io reference until the r1bio is cleaned up, and
+drop it before releasing the RAID1 barrier. Also release a completed mirror
+bio before the final write accounting can free the r1bio.
+
+Fixes: b39f35ebe86d ("md: don't quiesce in mddev_suspend()")
+Reported-by: syzbot+416311018c932b08e583@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=416311018c932b08e583
 Co-developed-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
 Signed-off-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
 Co-developed-by: Bin Yu <byu@xidian.edu.cn>
 Signed-off-by: Bin Yu <byu@xidian.edu.cn>
 Signed-off-by: Haoli Zhang <26031212468@stu.xidian.edu.cn>
 ---
- fs/btrfs/relocation.c  | 103 +++++++++++++++++++++++++++++++++++++-----------
- fs/btrfs/transaction.c |   3 +
- 2 files changed, 81 insertions(+), 25 deletions(-)
+v2:
+- Preserve bitmap completion before releasing the RAID1 barrier.
+- Keep r1conf alive through endio cleanup when array teardown races.
 
-Changes in v2:
-- Replace the refcount wait with a lock and completion handshake.
-- Protect remaining relocation-control lookups and acquire relocation-root
-  references while holding the mapping lock.
-- Mark the transaction-side lockless relocation-state sample explicitly.
+ drivers/md/raid1.c | 78 +++++++++++++++++++++++++++++++++++++-----------------
+ drivers/md/raid1.h |  5 ++++
+ 2 files changed, 58 insertions(+), 25 deletions(-)
 
-diff --git a/fs/btrfs/relocation.c b/fs/btrfs/relocation.c
-index 630a7ad..bd6a40b 100644
---- a/fs/btrfs/relocation.c
-+++ b/fs/btrfs/relocation.c
-@@ -7,9 +7,11 @@
- #include <linux/pagemap.h>
- #include <linux/writeback.h>
- #include <linux/blkdev.h>
-+#include <linux/completion.h>
- #include <linux/rbtree.h>
- #include <linux/slab.h>
- #include <linux/error-injection.h>
-+#include <linux/spinlock.h>
- #include "ctree.h"
- #include "disk-io.h"
- #include "transaction.h"
-@@ -180,6 +182,10 @@ struct reloc_control {
- 	bool found_file_extent;
+diff --git a/drivers/md/raid1.c b/drivers/md/raid1.c
+index f0646fb..7d03d0b 100644
+--- a/drivers/md/raid1.c
++++ b/drivers/md/raid1.c
+@@ -47,6 +47,7 @@
+ static void allow_barrier(struct r1conf *conf, sector_t sector_nr);
+ static void lower_barrier(struct r1conf *conf, sector_t sector_nr);
+ static void raid1_free(struct mddev *mddev, void *priv);
++static void r1conf_put(struct r1conf *conf);
  
- 	refcount_t refs;
-+	/* Serializes ref drops with the users_done notification. */
-+	spinlock_t refs_lock;
-+	struct completion users_done;
-+	bool wait_for_users;
- };
+ #define RAID_1_10_NAME "raid1"
+ #include "raid1-10.c"
+@@ -271,10 +272,8 @@ static void put_all_bios(struct r1conf *conf, struct r1bio *r1_bio)
+ 	}
+ }
  
- static struct reloc_control *get_reloc_control(struct btrfs_fs_info *fs_info)
-@@ -211,23 +217,53 @@ static noinline_for_stack void free_reloc_roots(struct list_head *list)
- 
- static void put_reloc_control(struct reloc_control *rc)
+-static void free_r1bio(struct r1bio *r1_bio)
++static void free_r1bio(struct r1conf *conf, struct r1bio *r1_bio)
  {
--	if (refcount_dec_and_test(&rc->refs)) {
--		struct mapping_node *node, *tmp;
-+	struct mapping_node *node, *tmp;
-+	unsigned long flags;
-+	bool free_rc;
+-	struct r1conf *conf = r1_bio->mddev->private;
+-
+ 	put_all_bios(conf, r1_bio);
+ 	mempool_free(r1_bio, conf->r1bio_pool);
+ }
+@@ -318,38 +317,55 @@ static void reschedule_retry(struct r1bio *r1_bio)
+  * operation and are ready to return a success/failure code to the buffer
+  * cache layer.
+  */
+-static void call_bio_endio(struct r1bio *r1_bio)
++static void call_bio_endio(struct bio *bio, bool uptodate)
+ {
+-	struct bio *bio = r1_bio->master_bio;
+-
+-	if (!test_bit(R1BIO_Uptodate, &r1_bio->state))
++	if (!uptodate)
+ 		bio->bi_status = BLK_STS_IOERR;
+ 
+ 	bio_endio(bio);
+ }
+ 
+-static void raid_end_bio_io(struct r1bio *r1_bio)
++static void raid_end_bio_io(struct r1bio *r1_bio, struct md_rdev *rdev)
+ {
++	struct mddev *mddev = r1_bio->mddev;
+ 	struct bio *bio = r1_bio->master_bio;
+-	struct r1conf *conf = r1_bio->mddev->private;
++	struct r1conf *conf = mddev->private;
+ 	sector_t sector = r1_bio->sector;
++	bool behind = test_bit(R1BIO_BehindIO, &r1_bio->state);
++	bool uptodate = test_bit(R1BIO_Uptodate, &r1_bio->state);
++	bool returned;
 +
-+	spin_lock_irqsave(&rc->refs_lock, flags);
-+	free_rc = refcount_dec_and_test(&rc->refs);
-+	if (!free_rc && rc->wait_for_users &&
-+	    refcount_read(&rc->refs) == 1)
-+		complete(&rc->users_done);
-+	spin_unlock_irqrestore(&rc->refs_lock, flags);
-+
-+	if (!free_rc)
-+		return;
++	/* Keep conf alive if completing the master bio lets the array stop. */
++	refcount_inc(&conf->ref);
  
--		if (rc->extent_root)
--			ASSERT(rc->extent_root->fs_info->reloc_ctl != rc);
-+	if (rc->extent_root)
-+		ASSERT(rc->extent_root->fs_info->reloc_ctl != rc);
+ 	/* if nobody has done the final endio yet, do it now */
+-	if (!test_and_set_bit(R1BIO_Returned, &r1_bio->state)) {
++	returned = test_and_set_bit(R1BIO_Returned, &r1_bio->state);
++	if (!returned)
+ 		pr_debug("raid1: sync end %s on sectors %llu-%llu\n",
+ 			 (bio_data_dir(bio) == WRITE) ? "write" : "read",
+ 			 (unsigned long long) bio->bi_iter.bi_sector,
+ 			 (unsigned long long) bio_end_sector(bio) - 1);
  
--		free_reloc_roots(&rc->reloc_roots);
--		rbtree_postorder_for_each_entry_safe(node, tmp,
--						     &rc->reloc_root_tree.rb_root,
--						     rb_node)
--			kfree(node);
-+	free_reloc_roots(&rc->reloc_roots);
-+	rbtree_postorder_for_each_entry_safe(node, tmp,
-+					     &rc->reloc_root_tree.rb_root,
-+					     rb_node)
-+		kfree(node);
- 
--		if (rc->block_group)
--			btrfs_put_block_group(rc->block_group);
-+	if (rc->block_group)
-+		btrfs_put_block_group(rc->block_group);
- 
--		kfree(rc);
+-		call_bio_endio(r1_bio);
 -	}
-+	kfree(rc);
-+}
-+
-+static void wait_reloc_control_users(struct reloc_control *rc)
-+{
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&rc->refs_lock, flags);
-+	rc->wait_for_users = true;
-+	if (refcount_read(&rc->refs) == 1)
-+		complete(&rc->users_done);
-+	spin_unlock_irqrestore(&rc->refs_lock, flags);
-+
-+	wait_for_completion(&rc->users_done);
++	if (rdev)
++		rdev_dec_pending(rdev, mddev);
 +
 +	/*
-+	 * The final user completes users_done while holding refs_lock. Reacquire
-+	 * it to ensure that user has finished accessing @rc.
++	 * End the bitmap accounting before allow_barrier() wakes quiesce
++	 * callers. The conf reference above protects the cleanup below if
++	 * completing the master bio lets a suspend path free mddev->private.
 +	 */
-+	spin_lock_irqsave(&rc->refs_lock, flags);
-+	spin_unlock_irqrestore(&rc->refs_lock, flags);
- }
++	if (!returned)
++		call_bio_endio(bio, uptodate);
  
- /* Helper to delete the 'address of tree root -> reloc tree' mapping. */
-@@ -399,20 +435,24 @@ bool btrfs_should_ignore_reloc_root(const struct btrfs_root *root)
-  */
- struct btrfs_root *find_reloc_root(struct btrfs_fs_info *fs_info, u64 bytenr)
- {
--	struct reloc_control *rc = fs_info->reloc_ctl;
-+	struct reloc_control *rc = get_reloc_control(fs_info);
- 	struct rb_node *rb_node;
- 	struct mapping_node *node;
- 	struct btrfs_root *root = NULL;
- 
--	ASSERT(rc);
-+	if (!rc)
-+		return NULL;
-+
- 	spin_lock(&rc->reloc_root_tree.lock);
- 	rb_node = rb_simple_search(&rc->reloc_root_tree.rb_root, bytenr);
- 	if (rb_node) {
- 		node = rb_entry(rb_node, struct mapping_node, rb_node);
--		root = node->data;
-+		root = btrfs_grab_root(node->data);
- 	}
- 	spin_unlock(&rc->reloc_root_tree.lock);
--	return btrfs_grab_root(root);
-+	put_reloc_control(rc);
-+
-+	return root;
- }
- 
- /*
-@@ -601,12 +641,12 @@ static int __add_reloc_root(struct btrfs_root *root, struct reloc_control *rc)
-  * helper to update the 'address of tree root -> reloc tree'
-  * mapping
-  */
--static int __update_reloc_root(struct btrfs_root *root)
-+static int __update_reloc_root(struct reloc_control *rc,
-+			       struct btrfs_root *root)
- {
- 	struct btrfs_fs_info *fs_info = root->fs_info;
- 	struct rb_node *rb_node;
- 	struct mapping_node *node = NULL;
--	struct reloc_control *rc = fs_info->reloc_ctl;
- 
- 	spin_lock(&rc->reloc_root_tree.lock);
- 	rb_node = rb_simple_search(&rc->reloc_root_tree.rb_root,
-@@ -849,7 +889,8 @@ int btrfs_update_reloc_root(struct btrfs_trans_handle *trans,
- 	}
- 
- 	if (reloc_root->commit_root != reloc_root->node) {
--		__update_reloc_root(reloc_root);
-+		if (rc)
-+			__update_reloc_root(rc, reloc_root);
- 		btrfs_set_root_node(root_item, reloc_root->node);
- 		free_extent_buffer(reloc_root->commit_root);
- 		reloc_root->commit_root = btrfs_root_node(reloc_root);
-@@ -3947,6 +3988,8 @@ static struct reloc_control *alloc_reloc_control(struct btrfs_fs_info *fs_info)
- 	btrfs_backref_init_cache(fs_info, &rc->backref_cache, true);
- 	rc->reloc_root_tree.rb_root = RB_ROOT;
- 	spin_lock_init(&rc->reloc_root_tree.lock);
-+	spin_lock_init(&rc->refs_lock);
-+	init_completion(&rc->users_done);
- 	btrfs_extent_io_tree_init(fs_info, &rc->processed_blocks, IO_TREE_RELOC_BLOCKS);
- 	refcount_set(&rc->refs, 1);
- 
-@@ -5561,8 +5604,15 @@ int btrfs_relocate_block_group(struct btrfs_fs_info *fs_info, u64 group_start,
- out:
- 	if (ret && bg_is_ro)
- 		btrfs_dec_block_group_ro(rc->block_group);
--	if (!btrfs_fs_incompat(fs_info, REMAP_TREE))
-+	if (rc->data_inode) {
-+		/*
-+		 * The reloc_control is no longer published. Wait for existing
-+		 * users to finish before dropping the inode used by COW paths.
-+		 */
-+		wait_reloc_control_users(rc);
- 		iput(rc->data_inode);
-+		rc->data_inode = NULL;
-+	}
- 	btrfs_free_path(path);
- 	reloc_chunk_end(fs_info);
- out_put_rc:
-@@ -5927,13 +5977,16 @@ void btrfs_reloc_pre_snapshot(struct btrfs_pending_snapshot *pending,
- 			      u64 *bytes_to_reserve)
- {
- 	struct btrfs_root *root = pending->root;
--	struct reloc_control *rc = root->fs_info->reloc_ctl;
-+	struct reloc_control *rc = get_reloc_control(root->fs_info);
- 
--	if (!rc || !have_reloc_root(root))
-+	if (!rc)
- 		return;
- 
-+	if (!have_reloc_root(root))
-+		goto out;
-+
- 	if (!rc->merge_reloc_tree)
--		return;
-+		goto out;
- 
- 	root = root->reloc_root;
- 	BUG_ON(btrfs_root_refs(&root->root_item) == 0);
-@@ -5948,6 +6001,8 @@ void btrfs_reloc_pre_snapshot(struct btrfs_pending_snapshot *pending,
- 	 * reserve extra space.
+-	free_r1bio(r1_bio);
++	free_r1bio(conf, r1_bio);
++	if (behind)
++		percpu_ref_put(&mddev->active_io);
+ 	/*
+ 	 * Wake up any possible resync thread that waits for the device
+ 	 * to go idle.  All I/Os, even write-behind writes, are done.
  	 */
- 	*bytes_to_reserve += rc->nodes_relocated;
-+out:
-+	put_reloc_control(rc);
+ 	allow_barrier(conf, sector);
++	r1conf_put(conf);
  }
  
  /*
-diff --git a/fs/btrfs/transaction.c b/fs/btrfs/transaction.c
---- a/fs/btrfs/transaction.c
-+++ b/fs/btrfs/transaction.c
-@@ -605,7 +605,8 @@ static inline bool need_reserve_reloc_root(struct btrfs_root *root)
- 	struct btrfs_fs_info *fs_info = root->fs_info;
+@@ -418,8 +434,7 @@ static void raid1_end_read_request(struct bio *bio)
+ 	}
  
--	if (!fs_info->reloc_ctl ||
-+	/* This only tests whether relocation is active; it does not dereference it. */
-+	if (!data_race(READ_ONCE(fs_info->reloc_ctl)) ||
- 	    !test_bit(BTRFS_ROOT_SHAREABLE, &root->state) ||
- 	    btrfs_root_id(root) == BTRFS_TREE_RELOC_OBJECTID ||
- 	    root->reloc_root)
- 		return false;
+ 	if (uptodate) {
+-		raid_end_bio_io(r1_bio);
+-		rdev_dec_pending(rdev, conf->mddev);
++		raid_end_bio_io(r1_bio, rdev);
+ 	} else {
+ 		/*
+ 		 * oops, read error:
+@@ -462,7 +477,7 @@ static void r1_bio_write_done(struct r1bio *r1_bio)
+ 		if (test_bit(R1BIO_MadeGood, &r1_bio->state))
+ 			reschedule_retry(r1_bio);
+ 		else
+-			raid_end_bio_io(r1_bio);
++			raid_end_bio_io(r1_bio, NULL);
+ 	}
+ }
+ 
+@@ -561,7 +576,7 @@ static void raid1_end_write_request(struct bio *bio)
+ 					 " %llu-%llu\n",
+ 					 (unsigned long long) mbio->bi_iter.bi_sector,
+ 					 (unsigned long long) bio_end_sector(mbio) - 1);
+-				call_bio_endio(r1_bio);
++				call_bio_endio(r1_bio->master_bio, true);
+ 			}
+ 		}
+ 	} else if (test_bit(MD_SERIALIZE_POLICY, &rdev->mddev->flags))
+@@ -569,14 +584,14 @@ static void raid1_end_write_request(struct bio *bio)
+ 	if (r1_bio->bios[mirror] == NULL)
+ 		rdev_dec_pending(rdev, conf->mddev);
+ 
++	if (to_put)
++		bio_put(to_put);
++
+ 	/*
+ 	 * Let's see if all mirrored write operations have finished
+ 	 * already.
+ 	 */
+ 	r1_bio_write_done(r1_bio);
+-
+-	if (to_put)
+-		bio_put(to_put);
+ }
+ 
+ static sector_t align_to_barrier_unit_end(sector_t start_sector,
+@@ -1261,6 +1276,8 @@ static void alloc_behind_master_bio(struct r1bio *r1_bio,
+ 	bio_copy_data(behind_bio, bio);
+ skip_copy:
+ 	r1_bio->behind_master_bio = behind_bio;
++	/* Keep mddev active until raid_end_bio_io() cleans up the r1bio. */
++	percpu_ref_get(&r1_bio->mddev->active_io);
+ 	set_bit(R1BIO_BehindIO, &r1_bio->state);
+ 
+ 	return;
+@@ -1365,7 +1382,7 @@ static void raid1_read_request(struct mddev *mddev, struct bio *bio,
+ 					    mdname(mddev),
+ 					    conf->mirrors[r1_bio->read_disk].rdev->bdev,
+ 					    r1_bio->sector);
+-		raid_end_bio_io(r1_bio);
++		raid_end_bio_io(r1_bio, NULL);
+ 		return;
+ 	}
+ 	mirror = conf->mirrors + rdisk;
+@@ -1420,7 +1437,7 @@ static void raid1_read_request(struct mddev *mddev, struct bio *bio,
+ 
+ err_handle:
+ 	atomic_dec(&mirror->rdev->nr_pending);
+-	raid_end_bio_io(r1_bio);
++	raid_end_bio_io(r1_bio, NULL);
+ }
+ 
+ static void wait_blocked_rdev(struct mddev *mddev, struct bio *bio)
+@@ -1665,7 +1682,7 @@ static bool raid1_write_request(struct mddev *mddev, struct bio *bio,
+ 		}
+ 	}
+ 
+-	free_r1bio(r1_bio);
++	free_r1bio(conf, r1_bio);
+ 	allow_barrier(conf, sector);
+ 
+ 	return false;
+@@ -2586,7 +2603,7 @@ static void handle_write_finished(struct r1conf *conf, struct r1bio *r1_bio)
+ 	} else {
+ 		if (test_bit(R1BIO_WriteError, &r1_bio->state))
+ 			close_write(r1_bio);
+-		raid_end_bio_io(r1_bio);
++		raid_end_bio_io(r1_bio, NULL);
+ 	}
+ }
+ 
+@@ -2661,7 +2678,7 @@ static void raid1d(struct md_thread *thread)
+ 			atomic_dec(&conf->nr_queued[idx]);
+ 			if (test_bit(R1BIO_WriteError, &r1_bio->state))
+ 				close_write(r1_bio);
+-			raid_end_bio_io(r1_bio);
++			raid_end_bio_io(r1_bio, NULL);
+ 		}
+ 	}
+ 
+@@ -3054,6 +3071,8 @@ static struct r1conf *setup_conf(struct mddev *mddev)
+ 	conf = kzalloc_obj(struct r1conf);
+ 	if (!conf)
+ 		goto abort;
++	refcount_set(&conf->ref, 1);
++	init_completion(&conf->ref_done);
+ 
+ 	conf->nr_pending = kzalloc_objs(atomic_t, BARRIER_BUCKETS_NR);
+ 	if (!conf->nr_pending)
+@@ -3268,6 +3287,9 @@ static void raid1_free(struct mddev *mddev, void *priv)
+ {
+ 	struct r1conf *conf = priv;
+ 
++	if (!refcount_dec_and_test(&conf->ref))
++		wait_for_completion(&conf->ref_done);
++
+ 	mempool_destroy(conf->r1bio_pool);
+ 	kfree(conf->mirrors);
+ 	safe_put_page(conf->tmppage);
+@@ -3279,6 +3301,12 @@ static void raid1_free(struct mddev *mddev, void *priv)
+ 	kfree(conf);
+ }
+ 
++static void r1conf_put(struct r1conf *conf)
++{
++	if (refcount_dec_and_test(&conf->ref))
++		complete(&conf->ref_done);
++}
++
+ static int raid1_resize(struct mddev *mddev, sector_t sectors)
+ {
+ 	/* no resync is happening, and there is enough space
+diff --git a/drivers/md/raid1.h b/drivers/md/raid1.h
+index c98d43a..13f4224 100644
+--- a/drivers/md/raid1.h
++++ b/drivers/md/raid1.h
+@@ -2,6 +2,9 @@
+ #ifndef _RAID1_H
+ #define _RAID1_H
+ 
++#include <linux/completion.h>
++#include <linux/refcount.h>
++
+ /*
+  * each barrier unit size is 64MB fow now
+  * note: it must be larger than RESYNC_DEPTH
+@@ -50,6 +53,8 @@ struct raid1_info {
+ };
+ 
+ struct r1conf {
++	refcount_t		ref;
++	struct completion	ref_done;
+ 	struct mddev		*mddev;
+ 	struct raid1_info	*mirrors;	/* twice 'raid_disks' to
+ 						 * allow for replacements.
 
