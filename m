@@ -1,112 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798092116;
-	b=dot8ketofzGDver6GDj53HKysLbb6ibXjq40ggL8Ro+/wYn2jIhcSrTodIGi5tC6nCAL
-	 OaxrvE4n+YF8dA6kIcvyo9SFR8tl06xv5rS0a2yjbYl7H8IoyrISBijzcM6u9+L8JCuKJ
-	 /rRYOkfO1NuyuTeyzy1ZYpstwb/q2J24gM+zn+SL0RZCmSzk95a5bi3rF6ZhmmSkPu+Nw
-	 NeUZhnrDkoLB2QRsUUstdW3KTBpzTlFmyZwGAx036IaDasFrtNcKWE8VuILoum6rXlEyJ
-	 eFuVsbTkcADf4LXkO63pCq/H8wY1y4Co0TmPAf14H+HDkvJ89cV6ziMjnfrjPOOxUig==
+	t=1798092343;
+	b=QcB2EbbtbJ0RBTe/wMX/QqJBm+wc/VF9oKCX/r4x6woniKb4khwBhkOWP1pt5Xbirq++
+	 DIp+CApLzIGDVsdiISBAQnfNR+4FzXqYkJhk1z/En136CP0ucWjXbN/4FA93dfOUbZSuA
+	 scPrk6Vgo/MyQOSeFP/0tTCOET1ej14n5Q7+s40y5ovuuwGtLCsIaND2NxTZmiMG7fKiN
+	 YMh0OY/Abngf0YmxF4umHsTRyUH4x/s8EEgvxH6duxbUSslz1B31km+ltYF3FpS7DMe8o
+	 /2E+eyPcfi22L/UZm2DtHg2TDwRZV+0Nm2GWxtYR/gBWx4suRM0wH/AMyqL77LewK4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798092116;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=aDvMAGsSM6aLeCll/CpU4XyDf9FIQNhmUslwULGvgKI=;
-	b=mCYpUUCImZmbJt+bqqq16Sc1x6ZSGGaPeUPjapMbe2bB6XF1eF6E7ZTZJx8JcxNppu1w
-	 QCLcP57USH8TOqsxeMdn540Cua8jGxAHpdtu4IPMLgmquCQWHgCGWejaKZNZJ8Djr8Ez+
-	 /T8NFxIo9otD1YVwjhBBy26kQDvzts55vivFOdKWxvLYWjXZXuGHFaygpZI+fqTEg42lX
-	 yGqle3/YxKlW5qqVwcTGVvAdOdcABRtISzpV680inngoyYoYGa7Y6WvNn2Yk7Ji7n/Eo6
-	 O2SxjOiSW70qjfs/xCylMixYe5WjMkPqyaRB8FIhUq7gB+vya7XBDERd+FWu1QYLYog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798092343;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=bj/cdRWLgcXK6QT3HtVPTQuvWqLUDguRFnml1heiXac=;
+	b=EPZcZDSBYk2k+EizXLhGbN4JnUTm8X4uHW4yBx00PpMI5NZ/En4TkyV3WjV1pKOiMh6d
+	 l1hJd1bABZ+xQ3e4u3EeWz1Vuz6PWevzAyRTGiR9dPRQnJuX5+z42ZPONEWcH/SfKZ+e8
+	 NbiOdR/V1kf1QUvpdRE8hYbKRrSVEZMHSQyVFhPuyppnSX7jRLqGe/GGLSPxOIEVD9UhX
+	 0hDncHQSNWekGuA0fSHswpMHMxLumqP0F/fNZP9G++Q3zK3PPrRdY0IrRdoiWWxWn0Bx6
+	 k982PmxfUlqaHXQeYEKKRyosXKf1SnlwYB/o8MCEIyTVNf8ME81iyZOBAyoOJH/nXHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="ip2bp/gx";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AVo4GX7p;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LWsF5jXk;
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D41B606A33D
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 06:01:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D41B606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 852D0606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 06:05:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 852D0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ip2bp/gx;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AVo4GX7p
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5SMTq3721818
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 06:01:55 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	aDvMAGsSM6aLeCll/CpU4XyDf9FIQNhmUslwULGvgKI=; b=ip2bp/gxa2df+iNf
-	06LSlad3TCQbaVRX0ykPCaAnKf05AEBeUctGQMu1Gpn3BycClMC9AthvJ7VaZv1j
-	4qb5FpZZ8LNSkGs2opfiuHNhWTf8xo7uxzF1v3ezpxz2O/PVSID3FvfiXGO4k0fN
-	0TtUS1FhbvKz7AMoUQH0rqzheRSpIuuuvqVHI6YtmGHqEd09N0ZYCiIXTg1CCyey
-	bOXHvjrg8Qc/WmFKOd+Cl46dNBvm0mVm0YtLG7Y3IKPMQGiOUeHrzAP/OzlyVR2+
-	IsjayXF0CcP3FFl+UqYsVFWpM1hdISmOY0iP6REm4ixKSw8TtnRgCengmXEVmxO/
-	+bCs9g==
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrfbcth5k-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 06:01:54 +0000 (GMT)
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8f246e6eeceso2023934b3a.1
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 22:01:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LWsF5jXk
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1cd844d8719so470409c88.1
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 22:05:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798092114; x=1798696914; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aDvMAGsSM6aLeCll/CpU4XyDf9FIQNhmUslwULGvgKI=;
-        b=AVo4GX7pfPSSTOqdbboIq7oVlGZgYa0TWb9IwcB4BVcEYQIcJxg7CPOEMX2wBT9+1h
-         AmVbr1N4w1W+B0dydrAwbhRA3PRtGbeA+YnelBonrNLQqcR4sYQDadT3z4rwhMCzna6H
-         NgCBnE7rEF79KABPdDksD9wwTzRbiGLCNQxb7iNtUmu1lVu3NDUC09zhmDbhk7VQqKq3
-         Q1UMd/qIl1fnvbzO2BqOwAnBL9jZBpc/wAoa0FJX9nsLqz+BMJ5+WgzsbPSATXTO9OMe
-         MD5Vh/MDOZ4SKYJXXFV6E4nWvadqMSrb8fbbj67vzkB3LYL77mKO71MAdsaHSwISLRA7
-         vlBg==
+        d=gmail.com; s=20260707; t=1798092342; x=1798697142; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bj/cdRWLgcXK6QT3HtVPTQuvWqLUDguRFnml1heiXac=;
+        b=LWsF5jXkBIl4RzNxl17M7E97z7jLIFoEt0uyOU+9Kxr6tcnu5NMpTSLnr+6sPEPPaJ
+         mWqAaSciEvEmj45t5mBWp6SKZSug0CQcnYzPq61wuJ3/Nc5Hx5N9ku/UqL62xEo0VSFD
+         l4lLlZRvU+q9pXDclo0jL+5kaOG2yJRCyaApSD5OOzlJ4w42BTx1InaD+YGwdWVCDJNT
+         lhjj9hBN2Kz2ivDcpzYwFuxvKTG5tePRdMKrKGW7VZ2h25JtAiPlrvtrWLJjCn1jADTq
+         M/VXH/zXCRXGcMCe+rLc/40Dq8Im1sQKM1cYt4JdqrwQWFyPX2+dLBN1vSKJt8+xJEf/
+         1Q3A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798092114; x=1798696914;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aDvMAGsSM6aLeCll/CpU4XyDf9FIQNhmUslwULGvgKI=;
-        b=Prwzp8dLAkUC8cNnp0jOHcqpJsyYcPfklEqZdkM3zacTovFRQBn6Y0ivglCXDPuJNt
-         vl9amtmMF45GSp35leZAlWIAGA9Hvqu8KkeBW7Ywooor9qyCEiCUKZZ7KPcOEFW59+GR
-         t1Fz20TdzK7tQaE5ZsiRkNA0L8Ammgdkk9HeA8/Vp/TlghoSN1VAgd8585bJcUqHRyXo
-         owdw9n9xDKgivqdHD3vx0WjYXQef1sd9Hn+SBqpKClpCZUtcemn+vRs223EHhEBqpg87
-         Z6Q0JZGd189zwjZaM4xXA4Opo/zSNXpBi7u68ihzPJhu/PXUy3D5tvPIf522NBhoDm8d
-         YbUA==
-X-Forwarded-Encrypted: i=1; AL+hErE61hPKcyG1+cw6U9LCd/OC5o3iazf+wK1uHoYul9qG7GPTno4FG4eItctATqJoVEOUprlWFpFHdR7een0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uESP18JCvo0B91/3QqJvMSBCgLSVOBklEuV8qyaf8IH26L33fx9
-	gTBEVsJvbQQOpSNboERq89UQ0brmWQb9cdahl0A8yn28Hj2a8F3m2mrtzwvFpmDK/Xzxi00TDzO
-	65MAOZCuxudPipQV+SJnTNVHubLZwdTkvXt61JpltBP3HzGVt584y+UeGwEzN+B0MHVc=
-X-Gm-Gg: AZFdTZfs1iXDjYSc22+tfCzuBP3j/Lvqk25w+YMLtjNvYdAyjG/15KxHQsizLmh/n1c
-	3+Ajhd5E0zZfH+Mif+dMTeCVERzUWDooQD0PYFHycSLFKNDxTRWnbKYuJKzHxf9kK9D8hCiPbb8
-	lJf48wSLRWzPS7iLXYQp/aCCPwcGlaQtfHloJbJxq6I/sCPMNVCgjdla/MWmG8hrLjUbQFiBR2G
-	F7tAcHbQB5JQC6RhzDrK99ErtvYacnfw/yzMWBUVic27/qG5h+MBeVGc9hi7qr7v69uEzmYIVQT
-	La00FufMnBeZFVbm0QVPLlk6UkYJ3HL52Sv2O0olfkLKAUGStpsuI5vRV2gwB4i9nhPbAckSGlr
-	xWO261yk7iAGgsyRrrxvvzmS66nJrTFxtvQV16bRxV6gu5LA8jBPA5f4F8Hpwij7pbL3LoDstrz
-	ljaj7JgrMZrhaDerTPxBQ=
-X-Received: by 2002:a05:6a00:1f0f:b0:8f2:380a:6bec with SMTP id d2e1a72fcca58-8f274d98567mr4123380b3a.10.1798092113532;
-        Wed, 23 Dec 2026 22:01:53 -0800 (PST)
-X-Received: by 2002:a05:6a00:1f0f:b0:8f2:380a:6bec with SMTP id d2e1a72fcca58-8f274d98567mr4123344b3a.10.1798092113010;
-        Wed, 23 Dec 2026 22:01:53 -0800 (PST)
-Received: from hu-jshekhar-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462525e9sm12490778b3a.21.2026.12.23.22.01.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 22:01:52 -0800 (PST)
-From: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
-Date: Thu, 24 Dec 2026 11:27:25 +0530
-Subject: [PATCH v4 25/25] arm64: dts: qcom: hawi: Add DCP support
+        d=1e100.net; s=20260707; t=1798092342; x=1798697142;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bj/cdRWLgcXK6QT3HtVPTQuvWqLUDguRFnml1heiXac=;
+        b=h+55UFyHYf3yR39ksiia306JpC5b3ae8ka7C5F5OIOBzLB7YckortunuG1QPkXw2Gd
+         kBEuI/9h9geEz66hHwtsztu/O7JqP+RdeiKXumkHYVrCXzO40ZG/mrCdsqR3fOF6I+Kq
+         OfSVlEPwxVRWK+emzsqrJpyYQC29bJhB9RBeKhqAzgtQLW8AvVSzjHgMORjGJT91DbmM
+         AmzqgwyByt2YQnMuUY/BNYobiD49vmw6pQJZAXXQCJkpg+TQUlyXnFz1STuprNb0CpAD
+         MfZYoVVTyYH8fllghIOrBQkVD6j1Q9ro8Yy/K7i6R1tez/xCaUpusCxU1pdEITxZtJeq
+         3GOA==
+X-Forwarded-Encrypted: i=1; AL+hErFBJdBmnrLAziuXVpAF7mWgnFk6fKpWmQs/m9Hjm+zZY6sgIySgs0aELrsv79+WFzO9+q60Q7vbXveGU4k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEbxqpeu71GPIj1UCupxXU4da90gP0rsMt+OKVTi/Y3b/rTRxHb
+	wpK9vaiHgLGoYdA9SKW5KLjzY95a0Uh2am/4mn4PwhnoJ+W5MjqzNTO1
+X-Gm-Gg: AZFdTZeD366w/2I/hz0PwtYqJtg+OBgPziGpW4V1+dr8zacKaHNmmjT8HRAgVXykbz4
+	FJFEhrrQRlm4tTu8DO6lSbDaG/LuaD1QFLlIYg5wqGLAFxixRm3NfRnVJU4px5s9nptyomEdCCd
+	G9RkuWyuR3SVKhdIqvKIEmRAu46EPRSttuL5qlHvwFrwrZzZd1wFvANNFxaaJilk5YdXBqydK1X
+	Jdx9GHJkzaHD1lrxTr2XGtY77TKNJlsVWildP+IaVOUrNPyJORdvoMia61hy7q1FUMIE4v4fBdZ
+	BzVmJpV+vvooGiFveMQ22d9ISWJoyXFv9ZaC9gbG/Nx5bCpe9fg5/06CFa/Nr4i2v0TscqN7lwf
+	/ip69zNhEiFdcf90/EtI+wa8iQ2o7wlgw55pVC0YBaa7fNyefvCqU5sLYrZrOtsjONSPCIqkg9Q
+	2MoTwKfocs6HwEzY+tixDrWM31mciVtEnJLDyzwQxd4ogCytn64ZCEZHCvfkmpDA5ReHINTrQXW
+	cIVt8HuGq1zxQWxOtYbrpmyY7BgmY64ecW1Z95Ni3TNlIU8330+CjxfGfmTCyxge5dwPUX+qUzH
+	wg7qfZFB6azOZDF3Xguh/bt6MMwG0dUwBEsFptZpR1HvS5Nrx1HsRg12WeVT/Vy3HkG8oLoX7mV
+	qPiylftpQEvRQQblGBWM0iyunRn1e8PIsiVxPNw==
+X-Received: by 2002:a05:701b:450c:20b0:1c5:d0d1:4e27 with SMTP id a92af1059eb24-1c9b669b768mr6871087c88.12.1798092341411;
+        Wed, 23 Dec 2026 22:05:41 -0800 (PST)
+Received: from localhost.localdomain ([128.14.31.133])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18c351sm45997248c88.3.2026.12.23.22.05.38
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 23 Dec 2026 22:05:41 -0800 (PST)
+From: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
+X-Google-Original-From: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
+To: Miklos Szeredi <miklos@szeredi.hu>,
+	Amir Goldstein <amir73il@gmail.com>,
+	fuse-devel@lists.linux.dev
+Cc: Dan Williams <djbw@kernel.org>,
+	Vishal Verma <vishal.verma@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	John Groves <jgroves@micron.com>,
+	Matthew Wilcox <willy@infradead.org>,
+	Jan Kara <jack@suse.cz>,
+	nvdimm@lists.linux.dev,
+	linux-cxl@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v6] fuse: avoid touching torn-down DAX pages on inode eviction
+Date: Thu, 24 Dec 2026 14:05:36 +0800
+Message-ID: <20261224060536.83920-1-zhuruofan.zrf@alibaba-inc.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,283 +107,688 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-jshekhar-dcp-v4-v4-25-cc623f1deaa0@oss.qualcomm.com>
-References: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
-In-Reply-To: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
-        =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
-        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-        Rob Clark <robin.clark@oss.qualcomm.com>,
-        Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Jean-Philippe Brucker <jpb@kernel.org>,
-        Sumit Semwal <sumits@kernel.org>,
-        =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
-        Philipp Stanner <phasta@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>,
-        "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
-        Robin Murphy <robin.murphy@arm.com>,
-        Saravana Kannan <saravanak@kernel.org>,
-        Marek Szyprowski <m.szyprowski@samsung.com>
-Cc: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>,
-        virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org,
-        dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
-        iommu@lists.linux.dev
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798091829; l=5383;
- i=jayant.shekhar@oss.qualcomm.com; s=20260925; h=from:subject:message-id;
- bh=kpPeEJipB8stotueqFlUJFAVJTNiwO2PhIB7ehuYNYo=;
- b=JPWFOfybB2WXqo3Jz0B7KjtXSGYP7fdttrPa9O+heRCOsrXcTdYMawY9aErCMYSHXzT3AFDlZ
- csoW47gyZ6HAtDtpwQynFrn5aRDTCHdrBv1hEla7Pzjcd9907wNPleM
-X-Developer-Key: i=jayant.shekhar@oss.qualcomm.com; a=ed25519;
- pk=saYTwtCCpug4b0Hz0jHFoATgDtdhFVicwMzDJo2z5ZE=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAyMyBTYWx0ZWRfX5OP0xvzvI2oF
- 0nkVt5OWjzMwEA/tSNnpVlOIDsMJKULThSzJYHPOeCma/mIgkjJQFLJLaR3ej8IwODDVdynhvtG
- cRLkpvJUXgyViw/lHrfeewkuEk1gEW8=
-X-Proofpoint-ORIG-GUID: ArxdWkNHeel1V_J5C61zs8QF7a37oBAX
-X-Proofpoint-GUID: ArxdWkNHeel1V_J5C61zs8QF7a37oBAX
-X-Authority-Analysis: v=2.4 cv=fp9J914f c=1 sm=1 tr=0 ts=6b2cb552 cx=c_pps
- a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=EUspDBNiAAAA:8 a=cp69EZODLtjo7xmYzNYA:9 a=QEXdDO2ut3YA:10
- a=zc0IvFSfCIW2DFIPzwfm:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAyMyBTYWx0ZWRfXxju4uzbdjYmj
- lYb8WcgL2w5wd9Bxb1A1U5OXjlJRcS/vduLU6D0AWw+Cf4WA7GG0MGH3rJDL9lpS00pmVKFRDoE
- cQjcFZNmGGPS6K+nqslyX68qAUHu8OsgyO3Qm/UXywN47z+94SIg2Mmcr3u9J1ghFXILcDYb8ax
- lgfgEbWbsRSBfH2xZX+fusOsuAe9X35xZZWbWDcBSbYEqN3vN9WbfJTxPYLc33p6qCX3qavHXkS
- Otqy8jQREEN3B5EmfCdfT5Ww2wxQ86v7KGfWZFIun4DRnLi9x4z3ofqT2RbdSVlvIYtJkCeEnIv
- JoaOcg42fh82uPmeur+hXfXPhjE/i8L+K+HT6CundBZE/4LG+HK+7lM07nd9DjlR2cizqFqJ8cV
- /oxakaQGkVA1WkZ9qK6P9ATp29fDg+L1CRns7GbRrUU3Yami3uk5dmq7bOZDjBBRSF3y0u70LQp
- T1OQQlGNaJrpwE+2TmA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-24_02,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 adultscore=0 malwarescore=0 lowpriorityscore=0
- priorityscore=1501 impostorscore=0 phishscore=0 spamscore=0 bulkscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612240023
+Content-Transfer-Encoding: 8bit
 
-Hawi display hardware is owned by DCP firmware, so the platform device tree
-must describe the Qualcomm transport wrapper, firmware display subsystem,
-power-notify channel, IOMMU contexts, and display graph used by the MSM DRM
-driver.
+When an fsdev DAX device is unbound, kill_dax() notifies the FUSE holder
+with MF_MEM_PRE_REMOVE, and devres then tears down the dev_pagemap and
+frees the vmemmap pages backing the device.  DAX entries left in an
+extent-map inode's address_space are invalidated later from
+fuse_evict_inode() via dax_break_layout_final(), which walks them with
+dax_to_folio()/pfn_to_page() and faults on the released vmemmap.
 
-Describe the Qualcomm DCP transport and its VirtIO-MMIO child,
-the IPCC power-notify channel, IOMMU assignments, firmware-visible IOVA
-range, and DSI display endpoints on Hawi. Enable the DCP display device on
-the Hawi MTP platform.
+Add a FUSE extent-map specific dax_break_layout_final_fsdev() that takes
+a live dev_pagemap reference before dereferencing each DAX entry's folio.
+All acquired pagemap references are retained in a growable per-eviction
+cache (inline array for common <=4-device inodes, grown with GFP_KERNEL
+outside xas_lock_irq() for larger multi-device extent maps) across busy
+waits until the entire inode scan completes, and every put_dev_pagemap()
+is deferred outside xas_lock_irq().  Tag fsdev_dax pagemaps with
+PGMAP_FSDEV_DAX published via smp_store_release() only after
+devm_memremap_pages() and the probe-time folio cleanup have initialized
+all ranges and struct pages, and register its cleanup before
+devm_memremap_pages() so devres LIFO clears the flag only after
+memunmap_pages() has drained pgmap->ref and unmapped the ranges.
+dax_break_layout_final_fsdev() acquires PGMAP_FSDEV_DAX, verifies
+MEMORY_DEVICE_FS_DAX and pgmap_pfn_valid(), and skips entries whose
+pagemap is dead, still probing, belongs to another driver after rebind,
+or whose folio belongs to another owner.
 
-Signed-off-by: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+Remove the devres unbind registration of fsdev_clear_folio_state() from
+drivers/dax/fsdev.c.  Because devres unwinds in LIFO order, running
+dax_folio_reset_order() on unbind executed before memunmap_pages()
+killed and drained pgmap->ref, racing with eviction and pinned folios
+(clearing compound tail state while eviction waited on a pinned head, or
+clearing folio->mapping before eviction checked ownership).  Leaving
+folio teardown to memunmap_pages() preserves folio metadata until all
+live pgmap references and pinned folios drain, after which
+memunmap_pages() poisons and frees the vmemmap and subsequent drivers
+reinitialize struct pages on probe.  Keep the probe-time sweep before
+publication, skipping already-clean folios, honoring altmap offsets, and
+calling cond_resched() periodically to avoid softlockups on large DAX
+devices.
+
+Serialize fsdev_dax folio state updates between dax_associate_entry(),
+dax_disassociate_entry(), and dax_break_layout_final_fsdev() using
+cacheline-aligned striped spinlocks hashed by pfn >> PMD_ORDER so
+compound PMD heads and tails serialize on the same lock, acquiring the
+lock before resolving dax_to_folio(entry) so head/tail transitions cannot
+tear.  Gate locking in dax_associate_entry() and dax_disassociate_entry()
+on a static_branch_unlikely() key refcounted by fsdev_dax probe/unbind
+so non-fsdev FS-DAX users (XFS, ext4, EROFS, virtiofs) execute a patched
+NOP with zero struct page loads or locking overhead, and use plain
+spin_lock() since all callers already hold xas_lock_irq().  Annotate the
+concurrent FUSE dax_error accesses with READ_ONCE() and WRITE_ONCE().
+
+Fixes: e8bc74b6ed1b ("fuse: add extent map I/O support")
+
+Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
 ---
- arch/arm64/boot/dts/qcom/hawi-mtp.dts | 108 ++++++++++++++++++++++++++++++++++
- arch/arm64/boot/dts/qcom/hawi.dtsi    |  54 +++++++++++++++++
- 2 files changed, 162 insertions(+)
+ drivers/dax/fsdev.c      |  64 ++++++--
+ fs/dax.c                 | 331 ++++++++++++++++++++++++++++++++++++++-
+ fs/fuse/backing.c        |   2 +-
+ fs/fuse/ext_map.c        |   2 +-
+ fs/fuse/inode.c          |   4 +-
+ include/linux/dax.h      |  15 ++
+ include/linux/memremap.h |   2 +
+ 7 files changed, 401 insertions(+), 19 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/hawi-mtp.dts b/arch/arm64/boot/dts/qcom/hawi-mtp.dts
-index c38e5fab7a2c..50484d006db6 100644
---- a/arch/arm64/boot/dts/qcom/hawi-mtp.dts
-+++ b/arch/arm64/boot/dts/qcom/hawi-mtp.dts
-@@ -34,6 +34,18 @@ chosen {
- 		stdout-path = "serial0:115200n8";
- 	};
+diff --git a/drivers/dax/fsdev.c b/drivers/dax/fsdev.c
+index 910665c..fab1407 100644
+--- a/drivers/dax/fsdev.c
++++ b/drivers/dax/fsdev.c
+@@ -10,6 +10,7 @@
+ #include <linux/uio.h>
+ #include <linux/fs.h>
+ #include <linux/mm.h>
++#include <linux/sched.h>
+ #include "dax-private.h"
+ #include "bus.h"
  
-+	display_panel_vdd: regulator-display-panel-vdd {
-+		compatible = "regulator-fixed";
-+		regulator-name = "display-panel-vdd";
-+		regulator-min-microvolt = <1100000>;
-+		regulator-max-microvolt = <1100000>;
-+		gpio = <&pmd8028_e1_gpios 2 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+		regulator-boot-on;
-+		pinctrl-0 = <&sde_disp0_vdd_active>;
-+		pinctrl-names = "default";
-+	};
+@@ -142,6 +143,14 @@ static void fsdev_clear_pgmap_ops(void *data)
+ 	pgmap->owner = NULL;
+ }
+ 
++static void fsdev_release_pgmap(void *data)
++{
++	struct dev_pagemap *pgmap = data;
 +
- 	clocks {
- 		bi_tcxo_ao_div2: bi-tcxo-ao-div2-clk {
- 			compatible = "fixed-factor-clock";
-@@ -995,3 +1007,99 @@ &usb_dp_qmpphy {
- &usb_dp_qmpphy_out {
- 	remote-endpoint = <&pmic_glink_ss_in>;
++	WRITE_ONCE(pgmap->flags, pgmap->flags & ~PGMAP_FSDEV_DAX);
++	dax_fsdev_active_put();
++}
++
+ /*
+  * Page map operations for FS-DAX mode
+  * Similar to fsdax_pagemap_ops in drivers/nvdimm/pmem.c
+@@ -191,27 +200,36 @@ static const struct dev_pagemap_ops fsdev_pagemap_ops = {
+  * At probe time, no filesystem should be mounted yet, so all mappings
+  * are stale and must be cleared along with compound state.
+  */
+-static void fsdev_clear_folio_state(struct dev_dax *dev_dax)
++static void fsdev_clear_folio_state(struct dev_dax *dev_dax,
++				    struct dev_pagemap *pgmap)
+ {
++	struct vmem_altmap *altmap = pgmap_altmap(pgmap);
++	unsigned int scanned = 0;
++
+ 	for (int i = 0; i < dev_dax->nr_range; i++) {
+ 		struct range *range = &dev_dax->ranges[i].range;
+ 		unsigned long pfn = PHYS_PFN(range->start);
+ 		unsigned long end_pfn = PHYS_PFN(range->end) + 1;
+ 
++		if (!i && altmap)
++			pfn = max(pfn, PHYS_PFN(pgmap->range.start) +
++				       vmem_altmap_offset(altmap));
++
+ 		while (pfn < end_pfn) {
+ 			struct folio *folio = pfn_folio(pfn);
+-			int order = dax_folio_reset_order(folio);
++			int order = 0;
++
++			if (folio_order(folio) || folio->mapping ||
++			    folio->share)
++				order = dax_folio_reset_order(folio);
+ 
+ 			pfn += 1UL << order;
++			if (!(++scanned & 255))
++				cond_resched();
+ 		}
+ 	}
+ }
+ 
+-static void fsdev_clear_folio_state_action(void *data)
+-{
+-	fsdev_clear_folio_state(data);
+-}
+-
+ static int fsdev_open(struct inode *inode, struct file *filp)
+ {
+ 	struct dax_device *dax_dev = inode_dax(inode);
+@@ -340,6 +358,17 @@ static int fsdev_dax_probe(struct dev_dax *dev_dax)
+ 	pgmap->ops = &fsdev_pagemap_ops;
+ 	pgmap->owner = dev_dax;
+ 
++	/*
++	 * Enable fsdev folio-state locking and register cleanup before
++	 * devm_memremap_pages() so devres LIFO clears PGMAP_FSDEV_DAX and
++	 * disables the static key only after memunmap_pages() has killed
++	 * and drained pgmap->ref and unmapped the ranges.
++	 */
++	dax_fsdev_active_get();
++	rc = devm_add_action_or_reset(dev, fsdev_release_pgmap, pgmap);
++	if (rc)
++		return rc;
++
+ 	addr = devm_memremap_pages(dev, pgmap);
+ 	if (IS_ERR(addr))
+ 		return PTR_ERR(addr);
+@@ -351,15 +380,20 @@ static int fsdev_dax_probe(struct dev_dax *dev_dax)
+ 
+ 	/*
+ 	 * Clear any stale compound folio state left over from a previous
+-	 * driver (e.g., device_dax with vmemmap_shift). Also register this
+-	 * as a devm action so folio state is cleared on unbind, ensuring
+-	 * clean pages for subsequent drivers (e.g., kmem for system-ram).
++	 * driver (e.g., device_dax with vmemmap_shift).  This runs only at
++	 * probe before publishing PGMAP_FSDEV_DAX or exposing the device;
++	 * running it on unbind before memunmap_pages() would race with
++	 * eviction waiting on pinned folios, whereas memunmap_pages() already
++	 * poisons and unmaps the vmemmap after all pgmap refs drain.
+ 	 */
+-	fsdev_clear_folio_state(dev_dax);
+-	rc = devm_add_action_or_reset(dev, fsdev_clear_folio_state_action,
+-				      dev_dax);
+-	if (rc)
+-		return rc;
++	fsdev_clear_folio_state(dev_dax, pgmap);
++
++	/*
++	 * Publish PGMAP_FSDEV_DAX after memremap_pages() and the probe sweep
++	 * have finished initializing all ranges and struct pages.  Pairs with
++	 * smp_load_acquire() in dax_evict_fsdev_entry().
++	 */
++	smp_store_release(&pgmap->flags, pgmap->flags | PGMAP_FSDEV_DAX);
+ 
+ 	/* Detect whether the data is at a non-zero offset into the memory */
+ 	if (pgmap->range.start != dev_dax->ranges[0].range.start) {
+diff --git a/fs/dax.c b/fs/dax.c
+index 9d161d7..eb2fde6 100644
+--- a/fs/dax.c
++++ b/fs/dax.c
+@@ -7,16 +7,23 @@
+  */
+ 
+ #include <linux/atomic.h>
++#include <linux/bits.h>
+ #include <linux/blkdev.h>
+ #include <linux/buffer_head.h>
++#include <linux/cache.h>
+ #include <linux/dax.h>
+ #include <linux/fs.h>
++#include <linux/hash.h>
+ #include <linux/highmem.h>
++#include <linux/jump_label.h>
+ #include <linux/memcontrol.h>
++#include <linux/memremap.h>
+ #include <linux/mm.h>
+ #include <linux/mutex.h>
++#include <linux/overflow.h>
+ #include <linux/sched.h>
+ #include <linux/sched/signal.h>
++#include <linux/slab.h>
+ #include <linux/uio.h>
+ #include <linux/vmstat.h>
+ #include <linux/sizes.h>
+@@ -377,6 +384,45 @@ static void dax_folio_make_shared(struct folio *folio)
+ 	folio->share = 1;
+ }
+ 
++#define DAX_FOLIO_LOCK_BITS	8
++#define DAX_FOLIO_LOCKS		BIT(DAX_FOLIO_LOCK_BITS)
++
++struct dax_folio_lock {
++	spinlock_t lock;	/* serializes fsdev_dax folio state updates */
++} ____cacheline_aligned_in_smp;
++
++static struct dax_folio_lock dax_folio_state_locks[DAX_FOLIO_LOCKS];
++
++static int __init init_dax_folio_locks(void)
++{
++	int i;
++
++	for (i = 0; i < DAX_FOLIO_LOCKS; i++)
++		spin_lock_init(&dax_folio_state_locks[i].lock);
++	return 0;
++}
++fs_initcall(init_dax_folio_locks);
++
++static DEFINE_STATIC_KEY_FALSE(dax_fsdev_active);
++
++void dax_fsdev_active_get(void)
++{
++	static_branch_inc(&dax_fsdev_active);
++}
++EXPORT_SYMBOL_GPL(dax_fsdev_active_get);
++
++void dax_fsdev_active_put(void)
++{
++	static_branch_dec(&dax_fsdev_active);
++}
++EXPORT_SYMBOL_GPL(dax_fsdev_active_put);
++
++static spinlock_t *dax_folio_lock_for_pfn(unsigned long pfn)
++{
++	return &dax_folio_state_locks[hash_long(pfn >> PMD_ORDER,
++						DAX_FOLIO_LOCK_BITS)].lock;
++}
++
+ /**
+  * dax_folio_reset_order - Reset a compound DAX folio to order-0 pages
+  * @folio: The folio to reset
+@@ -414,8 +460,9 @@ int dax_folio_reset_order(struct folio *folio)
+ 	}
+ 
+ 	folio_reset_order(folio);
++	ClearPageHead(&folio->page);
+ 
+-	for (int i = 0; i < (1UL << order); i++) {
++	for (int i = 1; i < (1UL << order); i++) {
+ 		struct page *page = folio_page(folio, i);
+ 		struct folio *f = (struct folio *)page;
+ 
+@@ -478,11 +525,18 @@ static void dax_associate_entry(void *entry, struct address_space *mapping,
+ 				unsigned long address, bool shared)
+ {
+ 	unsigned long size = dax_entry_size(entry), index;
++	spinlock_t *lock = NULL;
+ 	struct folio *folio;
+ 
+ 	if (dax_is_zero_entry(entry) || dax_is_empty_entry(entry))
+ 		return;
+ 
++	if (static_branch_unlikely(&dax_fsdev_active)) {
++		lockdep_assert_irqs_disabled();
++		lock = dax_folio_lock_for_pfn(dax_to_pfn(entry));
++		spin_lock(lock);
++	}
++
+ 	folio = dax_to_folio(entry);
+ 	index = linear_page_index(vma, address & ~(size - 1));
+ 	if (shared && (folio->mapping || dax_folio_is_shared(folio))) {
+@@ -499,18 +553,31 @@ static void dax_associate_entry(void *entry, struct address_space *mapping,
+ 		folio->mapping = mapping;
+ 		folio->index = index;
+ 	}
++
++	if (lock)
++		spin_unlock(lock);
+ }
+ 
+ static void dax_disassociate_entry(void *entry, struct address_space *mapping,
+ 				bool trunc)
+ {
++	spinlock_t *lock = NULL;
+ 	struct folio *folio;
+ 
+ 	if (dax_is_zero_entry(entry) || dax_is_empty_entry(entry))
+ 		return;
+ 
++	if (static_branch_unlikely(&dax_fsdev_active)) {
++		lockdep_assert_irqs_disabled();
++		lock = dax_folio_lock_for_pfn(dax_to_pfn(entry));
++		spin_lock(lock);
++	}
++
+ 	folio = dax_to_folio(entry);
+ 	dax_folio_put(folio);
++
++	if (lock)
++		spin_unlock(lock);
+ }
+ 
+ static struct page *dax_busy_page(void *entry)
+@@ -1016,6 +1083,268 @@ void dax_break_layout_final(struct inode *inode)
+ }
+ EXPORT_SYMBOL_GPL(dax_break_layout_final);
+ 
++#define DAX_PGMAP_CACHE_INLINE	4
++
++struct dax_pgmap_cache {
++	struct dev_pagemap *inline_entries[DAX_PGMAP_CACHE_INLINE];
++	struct dev_pagemap **entries;
++	struct dev_pagemap *overflow;
++	unsigned int nr;
++	unsigned int cap;
++};
++
++static void dax_pgmap_cache_init(struct dax_pgmap_cache *cache)
++{
++	cache->entries = cache->inline_entries;
++	cache->overflow = NULL;
++	cache->nr = 0;
++	cache->cap = DAX_PGMAP_CACHE_INLINE;
++}
++
++static void dax_pgmap_cache_release(struct dax_pgmap_cache *cache)
++{
++	unsigned int i;
++
++	if (cache->overflow) {
++		put_dev_pagemap(cache->overflow);
++		cache->overflow = NULL;
++	}
++	for (i = 0; i < cache->nr; i++)
++		put_dev_pagemap(cache->entries[i]);
++	if (cache->entries != cache->inline_entries)
++		kfree(cache->entries);
++	cache->entries = cache->inline_entries;
++	cache->nr = 0;
++	cache->cap = DAX_PGMAP_CACHE_INLINE;
++}
++
++static int dax_pgmap_cache_grow(struct dax_pgmap_cache *cache)
++{
++	struct dev_pagemap **entries;
++	unsigned int new_cap;
++
++	if (cache->nr < cache->cap)
++		return 0;
++
++	if (check_mul_overflow(cache->cap, 2U, &new_cap))
++		return -ENOMEM;
++
++	if (cache->entries == cache->inline_entries) {
++		entries = kmalloc_array(new_cap, sizeof(*entries), GFP_KERNEL);
++		if (!entries)
++			return -ENOMEM;
++		memcpy(entries, cache->inline_entries,
++		       cache->nr * sizeof(*entries));
++	} else {
++		entries = krealloc_array(cache->entries, new_cap,
++					 sizeof(*entries), GFP_KERNEL);
++		if (!entries)
++			return -ENOMEM;
++	}
++
++	cache->entries = entries;
++	cache->cap = new_cap;
++	return 0;
++}
++
++static void dax_pgmap_cache_add(struct dax_pgmap_cache *cache,
++				struct dev_pagemap *pgmap)
++{
++	if (cache->overflow && !dax_pgmap_cache_grow(cache)) {
++		cache->entries[cache->nr++] = cache->overflow;
++		cache->overflow = NULL;
++	}
++	if (!dax_pgmap_cache_grow(cache)) {
++		cache->entries[cache->nr++] = pgmap;
++		return;
++	}
++
++	/*
++	 * Under OOM with >DAX_PGMAP_CACHE_INLINE distinct fsdev_dax devices,
++	 * keep @pgmap in the single overflow slot so the current entry (and
++	 * any busy wait on it) still retains its pagemap reference cleanly.
++	 */
++	if (cache->overflow)
++		put_dev_pagemap(cache->overflow);
++	cache->overflow = pgmap;
++}
++
++static struct dev_pagemap *
++dax_pgmap_cache_find(struct dax_pgmap_cache *cache, unsigned long pfn)
++{
++	unsigned int i;
++
++	if (cache->overflow && pgmap_pfn_valid(cache->overflow, pfn))
++		return cache->overflow;
++	for (i = 0; i < cache->nr; i++) {
++		if (pgmap_pfn_valid(cache->entries[i], pfn))
++			return cache->entries[i];
++	}
++	return NULL;
++}
++
++enum dax_fsdev_evict_status {
++	DAX_FSDEV_EVICT_DONE,
++	DAX_FSDEV_EVICT_BUSY,
++	DAX_FSDEV_EVICT_CACHE_FULL,
++};
++
++static enum dax_fsdev_evict_status
++dax_evict_fsdev_entry(struct address_space *mapping,
++		      struct dax_pgmap_cache *cache, void *entry,
++		      struct page **busy_page,
++		      struct dev_pagemap **pending_pgmap,
++		      struct dev_pagemap **put_pgmap)
++{
++	unsigned long pfn = dax_to_pfn(entry);
++	spinlock_t *lock = dax_folio_lock_for_pfn(pfn);
++	struct dev_pagemap *pgmap;
++	struct folio *folio;
++
++	pgmap = dax_pgmap_cache_find(cache, pfn);
++	if (!pgmap) {
++		pgmap = get_dev_pagemap(pfn);
++		if (!pgmap)
++			return DAX_FSDEV_EVICT_DONE;
++		/*
++		 * Acquire PGMAP_FSDEV_DAX published with smp_store_release()
++		 * in fsdev_dax_probe() after memremap_pages() and probe-time
++		 * folio reset have initialized all ranges and struct pages.
++		 * Defer put_dev_pagemap() until after xas_unlock_irq().
++		 */
++		if (!(smp_load_acquire(&pgmap->flags) & PGMAP_FSDEV_DAX) ||
++		    READ_ONCE(pgmap->type) != MEMORY_DEVICE_FS_DAX ||
++		    !pgmap_pfn_valid(pgmap, pfn)) {
++			*put_pgmap = pgmap;
++			return DAX_FSDEV_EVICT_DONE;
++		}
++		if (cache->nr == cache->cap) {
++			*pending_pgmap = pgmap;
++			return DAX_FSDEV_EVICT_CACHE_FULL;
++		}
++		cache->entries[cache->nr++] = pgmap;
++	}
++
++	/*
++	 * Serialize against concurrent fsdev_dax folio state updates on the
++	 * same PMD-aligned PFN bucket (e.g. a new owner after rebind).
++	 * Resolve folio inside the lock so head/tail transitions cannot tear.
++	 */
++	lockdep_assert_irqs_disabled();
++	spin_lock(lock);
++	folio = dax_to_folio(entry);
++	if (page_pgmap(&folio->page) == pgmap && folio->mapping == mapping) {
++		if (folio_ref_count(folio) - folio_mapcount(folio))
++			*busy_page = &folio->page;
++		else
++			dax_folio_put(folio);
++	}
++	spin_unlock(lock);
++
++	return *busy_page ? DAX_FSDEV_EVICT_BUSY : DAX_FSDEV_EVICT_DONE;
++}
++
++/*
++ * Remove all DAX entries from a FUSE extent-map inode, waiting for pinned
++ * pages to become idle.
++ *
++ * An fsdev DAX device may have been torn down before the inode is evicted,
++ * in which case its vmemmap is gone and the pages must not be dereferenced.
++ * Take a live dev_pagemap reference before looking at a folio: that keeps
++ * the vmemmap alive, and entries whose pagemap is dead, dying, still being
++ * initialized, or belongs to another owner after a rebind are removed
++ * without touching the page.
++ */
++void dax_break_layout_final_fsdev(struct inode *inode)
++{
++	struct address_space *mapping = inode->i_mapping;
++	struct dax_pgmap_cache cache;
++	pgoff_t index = 0;
++
++	if (!dax_mapping(mapping))
++		return;
++
++	dax_pgmap_cache_init(&cache);
++	unmap_mapping_pages(mapping, 0, 0, 0);
++
++	for (;;) {
++		XA_STATE(xas, &mapping->i_pages, index);
++		struct dev_pagemap *pending_pgmap = NULL;
++		struct dev_pagemap *put_pgmap = NULL;
++		struct page *busy_page = NULL;
++		pgoff_t retry_index = 0;
++		unsigned int scanned = 0;
++		void *entry;
++
++		xas_lock_irq(&xas);
++		xas_for_each(&xas, entry, ULONG_MAX) {
++			unsigned int order;
++
++			if (WARN_ON_ONCE(!xa_is_value(entry)))
++				continue;
++			entry = wait_entry_unlocked_exclusive(&xas, entry);
++			if (!entry || WARN_ON_ONCE(!xa_is_value(entry)))
++				continue;
++			order = dax_entry_order(entry);
++
++			if (!dax_is_zero_entry(entry) &&
++			    !dax_is_empty_entry(entry)) {
++				enum dax_fsdev_evict_status status;
++
++				status = dax_evict_fsdev_entry(mapping, &cache,
++							       entry,
++							       &busy_page,
++							       &pending_pgmap,
++							       &put_pgmap);
++				if (status != DAX_FSDEV_EVICT_DONE) {
++					retry_index = xas.xa_index;
++					put_unlocked_entry(&xas, entry,
++							   WAKE_NEXT);
++					break;
++				}
++			}
++
++			xas_store(&xas, NULL);
++			mapping->nrpages -= 1UL << order;
++			put_unlocked_entry(&xas, entry, WAKE_ALL);
++
++			scanned++;
++			if (put_pgmap || !(scanned % XA_CHECK_SCHED)) {
++				xas_pause(&xas);
++				xas_unlock_irq(&xas);
++				if (put_pgmap) {
++					put_dev_pagemap(put_pgmap);
++					put_pgmap = NULL;
++				}
++				if (!(scanned % XA_CHECK_SCHED))
++					cond_resched();
++				xas_lock_irq(&xas);
++			}
++		}
++		xas_unlock_irq(&xas);
++
++		if (pending_pgmap) {
++			dax_pgmap_cache_add(&cache, pending_pgmap);
++			index = retry_index;
++			continue;
++		}
++		if (!busy_page)
++			break;
++
++		/*
++		 * Keep all acquired pagemap references in @cache while
++		 * sleeping so memunmap_pages() cannot free vmemmap for any
++		 * page of this inode that is still GUP- or DMA-pinned.  Do not
++		 * hold dax_srcu, so kill_dax() is not blocked on the pin.
++		 */
++		wait_page_idle_uninterruptible(busy_page, inode);
++		index = retry_index;
++	}
++
++	dax_pgmap_cache_release(&cache);
++}
++EXPORT_SYMBOL_GPL(dax_break_layout_final_fsdev);
++
+ /*
+  * Invalidate DAX entry if it is clean.
+  */
+diff --git a/fs/fuse/backing.c b/fs/fuse/backing.c
+index 7d01990..288234e 100644
+--- a/fs/fuse/backing.c
++++ b/fs/fuse/backing.c
+@@ -120,7 +120,7 @@ static int fuse_dax_notify_failure(struct dax_device *daxdev, u64 offset, u64 le
+ 
+ 	fb = dax_holder(daxdev);
+ 	if (fb)
+-		fb->dax_error = true;
++		WRITE_ONCE(fb->dax_error, true);
+ 
+ 	return 0;
+ }
+diff --git a/fs/fuse/ext_map.c b/fs/fuse/ext_map.c
+index 0c55440..25749a1 100644
+--- a/fs/fuse/ext_map.c
++++ b/fs/fuse/ext_map.c
+@@ -186,7 +186,7 @@ static int fuse_ext_map_iomap_begin(struct inode *inode, loff_t offset, loff_t l
+ 	if (WARN_ON(fie->backing->type != FUSE_BACKING_DAXDEV))
+ 		return fuse_EIO("wrong type backing for extent");
+ 
+-	if (fie->backing->dax_error) {
++	if (READ_ONCE(fie->backing->dax_error)) {
+ 		fuse_make_bad(inode);
+ 		return fuse_EIO("dax error");
+ 	}
+diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
+index b93a43a..610da5a 100644
+--- a/fs/fuse/inode.c
++++ b/fs/fuse/inode.c
+@@ -146,7 +146,9 @@ static void fuse_evict_inode(struct inode *inode)
+ 	/* Will write inode on close/munmap and in all other dirtiers */
+ 	WARN_ON(inode_state_read_once(inode) & I_DIRTY_INODE);
+ 
+-	if (IS_DAX(inode))
++	if (FUSE_IS_EXTMAP_DAX(inode))
++		dax_break_layout_final_fsdev(inode);
++	else if (IS_DAX(inode))
+ 		dax_break_layout_final(inode);
+ 
+ 	truncate_inode_pages_final(&inode->i_data);
+diff --git a/include/linux/dax.h b/include/linux/dax.h
+index 2e0797e..880087a 100644
+--- a/include/linux/dax.h
++++ b/include/linux/dax.h
+@@ -151,6 +151,9 @@ int fs_dax_get(struct dax_device *dax_dev, void *holder,
+ int dax_writeback_mapping_range(struct address_space *mapping,
+ 		struct dax_device *dax_dev, struct writeback_control *wbc);
+ int dax_folio_reset_order(struct folio *folio);
++void dax_fsdev_active_get(void);
++void dax_fsdev_active_put(void);
++void dax_break_layout_final_fsdev(struct inode *inode);
+ 
+ dax_entry_t dax_lock_folio(struct folio *folio);
+ void dax_unlock_folio(struct folio *folio, dax_entry_t cookie);
+@@ -174,6 +177,18 @@ static inline int dax_writeback_mapping_range(struct address_space *mapping,
+ 	return -EOPNOTSUPP;
+ }
+ 
++static inline void dax_fsdev_active_get(void)
++{
++}
++
++static inline void dax_fsdev_active_put(void)
++{
++}
++
++static inline void dax_break_layout_final_fsdev(struct inode *inode)
++{
++}
++
+ static inline dax_entry_t dax_lock_folio(struct folio *folio)
+ {
+ 	if (IS_DAX(folio->mapping->host))
+diff --git a/include/linux/memremap.h b/include/linux/memremap.h
+index e3c2ccf..f671ced 100644
+--- a/include/linux/memremap.h
++++ b/include/linux/memremap.h
+@@ -2,6 +2,7 @@
+ #ifndef _LINUX_MEMREMAP_H_
+ #define _LINUX_MEMREMAP_H_
+ 
++#include <linux/bits.h>
+ #include <linux/mmzone.h>
+ #include <linux/range.h>
+ #include <linux/ioport.h>
+@@ -109,6 +110,7 @@ struct dev_pagemap_ops {
  };
-+
-+&dcp_dsi0 {
-+	panel@0 {
-+		compatible = "novatek,nt37801";
-+		reg = <0>;
-+
-+		pinctrl-0 = <&sde_te_active &sde_esync0_suspend
-+			     &sde_mdp_vsync_p_1p2_active &sde_mdp_vsync_p_1p8_active
-+			     &sde_disp0_rst_1p2_active &sde_disp0_rst_1p8_active>;
-+		pinctrl-1 = <&sde_te_active &sde_esync0_suspend
-+			     &sde_mdp_vsync_p_1p2_active &sde_mdp_vsync_p_1p8_active
-+			     &sde_disp0_rst_1p2_active &sde_disp0_rst_1p8_active>;
-+		pinctrl-names = "default", "sleep";
-+
-+		vddio-supply = <&vreg_l12b_1p8>;
-+		vci-supply = <&vreg_l13b_3p0>;
-+		vdd-supply = <&display_panel_vdd>;
-+
-+		reset-gpios = <&tlmm 210 GPIO_ACTIVE_LOW>;
-+
-+		port {
-+			panel_dcp_in: endpoint {
-+				remote-endpoint = <&dcp_intf1_out>;
-+			};
-+		};
-+	};
-+};
-+
-+&dcp_intf1_out {
-+	remote-endpoint = <&panel_dcp_in>;
-+};
-+
-+&pmd8028_e1_gpios {
-+	sde_disp0_vdd_active: sde_disp0_vdd_active {
-+		pins = "gpio2";
-+		function = "normal";
-+		input-disable;
-+		output-enable;
-+		bias-disable;
-+		power-source = <2>;
-+		qcom,drive-strength = <2>;
-+	};
-+};
-+
-+&pmh0110_d_e0_gpios {
-+	sde_mdp_vsync_p_1p2_active: sde-mdp-vsync-p-1p2-active-state {
-+		pins = "gpio9";
-+		function = "paired";
-+		input-disable;
-+		output-enable;
-+		power-source = <2>; /* 1.2v */
-+	};
-+
-+	sde_mdp_vsync_p_1p8_active: sde-mdp-vsync-p-1p8-active-state {
-+		pins = "gpio10";
-+		function = "paired";
-+		input-enable;
-+		output-disable;
-+		power-source = <1>; /* 1.8v */
-+	};
-+};
-+
-+&pmh0110_f_e0_gpios {
-+	sde_disp0_rst_1p2_active: sde-disp0-rst-1p2-active-state {
-+		pins = "gpio9";
-+		function = "paired";
-+		input-enable;
-+		output-disable;
-+		power-source = <2>; /* 1.2v */
-+	};
-+
-+	sde_disp0_rst_1p8_active: sde-disp0-rst-1p8-active-state {
-+		pins = "gpio10";
-+		function = "paired";
-+		input-disable;
-+		output-enable;
-+		power-source = <1>; /* 1.8v */
-+	};
-+};
-+
-+&tlmm {
-+	sde_te_active: sde-te-active-state {
-+		pins = "gpio86";
-+		function = "mdp_vsync";
-+		drive-strength = <2>;
-+		bias-pull-down;
-+	};
-+
-+	sde_esync0_suspend: sde-esync0-suspend-state {
-+		pins = "gpio88";
-+		function = "mdp_esync0";
-+		drive-strength = <2>;
-+		bias-pull-down;
-+	};
-+
-+};
-diff --git a/arch/arm64/boot/dts/qcom/hawi.dtsi b/arch/arm64/boot/dts/qcom/hawi.dtsi
-index 77d704fa6cf7..ca4effff845c 100644
---- a/arch/arm64/boot/dts/qcom/hawi.dtsi
-+++ b/arch/arm64/boot/dts/qcom/hawi.dtsi
-@@ -6854,4 +6854,58 @@ timer {
- 			     <GIC_PPI 11 IRQ_TYPE_LEVEL_LOW>,
- 			     <GIC_PPI 10 IRQ_TYPE_LEVEL_LOW>;
- 	};
-+
-+	dcp: dcp-power {
-+		compatible = "qcom,dcp-power";
-+		#power-domain-cells = <0>;
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+		ranges;
-+
-+		mboxes = <&ipcc 13 5>;
-+		mbox-names = "dcp-power-tx";
-+		interrupts-extended = <&ipcc 13 5 IRQ_TYPE_EDGE_RISING>;
-+		interrupt-names = "dcp-power-rx";
-+
-+		dcp_virtio: virtio@9be8000 {
-+			compatible = "virtio,mmio";
-+			reg = <0x0 0x09be8000 0x0 0x1000>;
-+			interrupts = <GIC_ESPI 956 IRQ_TYPE_LEVEL_HIGH>;
-+			power-domains = <&dcp>;
-+			iommus = <&apps_smmu 0x15a3 0x0>;
-+			iommu-ranges = <0x0 0x84000000 0x0 0x04000000>;
-+			dma-coherent;
-+
-+			display-subsystem {
-+				compatible = "virtio,device34";
-+				iommus = <&apps_smmu 0x400 0x2>;
-+
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				ports {
-+					#address-cells = <1>;
-+					#size-cells = <0>;
-+
-+					port@1 {
-+						reg = <1>;
-+						dcp_intf1_out: endpoint {
-+						};
-+					};
-+				};
-+
-+				interface@1 {
-+					reg = <1>;
-+					#address-cells = <1>;
-+					#size-cells = <0>;
-+
-+					dcp_dsi0: dsi@0 {
-+						reg = <0>;
-+						#address-cells = <1>;
-+						#size-cells = <0>;
-+					};
-+				};
-+			};
-+		};
-+	};
- };
-
+ 
+ #define PGMAP_ALTMAP_VALID	(1 << 0)
++#define PGMAP_FSDEV_DAX		BIT(1)
+ 
+ /**
+  * struct dev_pagemap - metadata for ZONE_DEVICE mappings
 -- 
-2.43.0
+2.50.1 (Apple Git-155)
 
