@@ -1,100 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798132579;
-	b=DOzhoABxRvt/Q4h0lTrPYeDpBt+75MSaAitRf2kn+uzJIP6ZrPbDbnlVsKBDVK99Ndy3
-	 +oe6Lt9/aOt1pJXaEm98ULx3wirsmuPe15RGTXlmf90VIivjg2+wi1hW98zkZCIpR7qIv
-	 1mRnJlMsfuXc6crFeIU++bBRtLSTpQvWSlnt7tlyuZ6XTV/HTx3aWwZb4KSJnF+84g2F7
-	 JJyqF6Uazlqu/1MYWgqngFe+Om9Zs+S1kQv3Y16Ee/aYIholIAu+QD7pLzF03bgAJkJ94
-	 8vdjSwt+SkH8DagZtKidU401My6knA6WzKPccBZhgMJowBGAU6GLykw2gQMR9I7CahQ==
+	t=1798132581;
+	b=Jd25/P7a6iUI16UxZfR63XL79TWxl7xwN/V5MhFOs8sC2HmDYiBk1kgAWQ8t/6lGwznd
+	 vaNSWzyVhyMocrcAL1Vv7s7ouReJvMgoSM50KhZv3sOGIPj581sGEsC4HmB6AmzzQe9Mo
+	 MEGQD9r6hd+0YjU4Hz7Ug2B6E4Lz4IsIEP3/wWf4w6yto91w2TL9ydCDtkerqQ5ai8N3q
+	 uTvPMYBKpDPiDqOjrdKR6gbR0L49M8G2CBnBqROZibCh9LuxSEwIjcX4K07FzZXxMGs8p
+	 PCvlj7blHtV/CCCrldzjXxEPMGp0QzpBhXVOKAA92rs8we7sP52HQkE74Fq05bXt/eg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798132579;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=9OzniWKjFEP8XanONml6tH4vGO/4BJzpGdG4aoIox9E=;
-	b=OUW87mh4VL1XUHD3N1O8meaY5lrYSMQBFTJQd9n5w8SzkB2zG2QXMJ85ZQpBKVJnRPms
-	 AnbTkC45FRtNvdpOy7LVBux3ponIQJE4dQxfg/VnWa8tMimvPMnMqsvIeI4dQga2/Isx/
-	 7Cj/XLVDHzXcYFSt1eTVt10XMgLRNj8LBYA78wC6i21knNodNSerLNevNl5qtchD2hjpw
-	 LkGzd4TcRMylKZpt1bTpDxGEq4Ae3IJp3C+w+UCcLORc28e2eeYBizJvtyecKQy5Dpnrt
-	 bH6oZGoCGv6puuF3afE0j2C89utRaMq7eR4Q9LSYCgSfoU8ZGqGR/sAk/bSJAkemiSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798132581;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Yh5QW4VpfdZ0tjXB2FYD4xPk2PGaLP2Ayv2+zM2KefQ=;
+	b=5jJimp8wAhbf0AaB5OwWmAXtkCYV6Uk82JX8AKpt4Gv9An+6cbyk6hCrvaECdnNjPBRI
+	 1qFPRANMXmZ87r9AOef1h8lsydEaSRT5Zc00T0n39RyprjTsf67SdPDk0yC9iX1TddMm6
+	 605sk4nJq0Bl6RnyI94hGsbKfiXTJ8KYwpDuw45dbbRb/s4ygW22Atn1dJAVLEDM2eygn
+	 liUojx+a45VtiOgs+2soaM2L/WNDuUc1kP1NEsDDCk4j9BXsxvQfhmosdsZjNtF76e537
+	 hLVL4C75OMM3SU7Vcbcvm960wEosvewn2X5kzNDWTZ9y8clAuOaWYdVEyS1lFnaHJnA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PR8mwZRg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NFg/nYIh";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 360D4606A68B;
+	Thu, 24 Dec 2026 17:16:20 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFg/nYIh
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798132580;
+	b=cs/g3AtKwzi2q58FGt1tis9Xs53FQzKgKUpBebwB5Wmfe5dXvMRyYSlxfvpM7db/htk9
+	 c4+7SuHrOZoF+4Oja+VI/iagkn3F05JIzOxRi1Yn9DlHGinNIMG4HcCbzPatAJ6Fe3s+0
+	 5U9ORgoZCtYkuZ74mowBbqSFao+gFeJFWI3958z4RG8XWCijKmyDXJcIgZlmZrL69k2L6
+	 gz2NyzvXLPH1HyEj8QjQogJN+qbb/CgaZmlrEbWrnfEGmBl9uvGFaQuPDQuXc5uaoWUoq
+	 r2+9TnYANvK8qwFh/bT5Bbzyb1ybJy/6JPGzQjauhrmO/B9ILvmkapijg+lKyyR7qRg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798132580;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Yh5QW4VpfdZ0tjXB2FYD4xPk2PGaLP2Ayv2+zM2KefQ=;
+	b=vYEsq6gmcTBG1M5wJJcfTdAb0lqfkpqSQsk02sbfVmuhf144qF51mP7qBsBNzgp47u+w
+	 7eVF6SvqOmLmHaqm6F6f0Fe3Db9GlL1IoGafTSSLFfRoSlFCe46CQU3gmNoL9oqXJHXQx
+	 tmNmzy942+wiwYZXidRR/lKMMyQsB6z9X9+zupBPOrgEWvp1VmrYSKv/qCe20Q4XlJZ29
+	 yr92/yxB8QuJFiuR7v4vIgk4+UnlFgnwrqfK/7Cofenlo9qya2g0+CvRj+DVAKGUNbdKO
+	 pOjeQStDPIcRKE+cliaIJXXqs2y9sBA8q7NhfZxKFYyEBV9cYJ8Niot6pOs1PYoUgsw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69400606A336
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 17:16:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69400606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PR8mwZRg
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b413d04c93so1795212a91.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 09:16:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798132579; cv=none;
-        d=google.com; s=arc-20260327;
-        b=iWTvbjbTBY+UHEly7W1upXRlUpAmhjX6VNeDeq5dG/C06n12Z1ZVb09wrPcNnFtTDv
-         7bbEAmAMo/1AWktfVgU1FNkkJRCk6keQ766e9pdStM3RwqVKGID8xYIFpKWCjKl6ha3s
-         4MhTZFf3a6QQe1tYjg/wUFXtCfEOWl4sJzhaWbFr38nsqBYg68YjEwUwhqUPb6ItOi6P
-         n7ybgFZfY8waJKK6/SghrObAmgBvT1QCv+xbu9aTXmKvj0VoKDdUSNRuo5Synwi6fnhS
-         Guxc6paBseQ/+XQHqeFVxxf+ZQg0cy5JJBewtyFP9JQk+zNyFpOp3PnusNdbN5WMllAK
-         mFvQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=9OzniWKjFEP8XanONml6tH4vGO/4BJzpGdG4aoIox9E=;
-        fh=ztA/WbHpXbTmlozu81vCLuml2cVGBCSN22hvrzZHEdQ=;
-        b=hHUB2My2xCO2XTlXOsAei/CDZiho9zhVi/6/BVAO9viO6IweriXGFKfORYg6J+Kzor
-         s/eMg8jNGH8hb86HD8UWQ/5buWOCboGa191sD3KB+BUKU4hmsnaFSD0wgewTyizoYQ25
-         JaVJnEqoDu8j2NTm2W/vL7ZmlglcG16dEkQGOqjLCXXKuS2yP5a0XLuosRQszBBa+Bii
-         cxuxawGdVNXdygw+q989Yg2T2XZS1AzKIBaN/PGj6noz8OeDRmBZ8cnEqAtNbSL0EuUX
-         ggnfYROZ6wHS+hw7QXGH2z8L5emlmpsob0W/pYKbbEbXBIoBBgEMEZ4/Y5ZE/XfNJ0dl
-         vx1g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798132579; x=1798737379; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9OzniWKjFEP8XanONml6tH4vGO/4BJzpGdG4aoIox9E=;
-        b=PR8mwZRgu5fAkQjCFgBazbzqupKuBru8w2vsTHv5SbMRQNOgAOpSKqj8M/DZuSoCec
-         V5xnTDOsW+HuSVFQzKOAeRi9ADCDB1+vVqWGL/6jdhbc8K63Fcy7KHZrwoiEK4dkhV2f
-         wO1zLQ2m7sqi2k6IhufTCgvxk4JeG+y6iLSFIe8hzrlnxr+GB6LO3lJA13gXYTqD9Hs3
-         L3XF9+xzR8Vwji1UEr4foKik12TLSUh6daOC73SQWkCZL/cD6/dx8kjAajS7V8fRlk0z
-         pG1z7beTFVkMCdxqdxTAVs2p8dZsDBOhaDivvXMqohvd2Hc5ZXvEqGafGLYwSBn5vihZ
-         gkjQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798132579; x=1798737379;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=9OzniWKjFEP8XanONml6tH4vGO/4BJzpGdG4aoIox9E=;
-        b=jH57XdFxBeANbVJpinhUpDSZlbRyLMbyo+dUobnafyhDubD1aaT4y5bwcSrl+y30cq
-         kTDZb7bmwrNazd7khctblmPTcgDf69dFMbTyzZwjzsLF89c4dEVHbqK4u+1txt6u1Gdn
-         0AQYPSqPTOsaBcasVfVP1H09u0/O0ifXROEwPNGzjR7Jvi1jhssC3Eh3qYt2iZomw0as
-         ro/XhMY4nMWoLApCVqdesdyX4A09GbQPMFYqBxQf9YQZhjHnWIVmixDxLcpwFeuz10Jg
-         M0H0xtvbEBqGrGlnPaBV4xcuv3E8M6YXlwqKqwlAWqnWJrYpQCH0tfm2H6WBgKib//c2
-         UhNA==
-X-Forwarded-Encrypted: i=1; AL+hErEvEEflC0FasptOj6x96ZbjwglJezut4vxH65plvzZxU4fckndjAp2E9ecAfZTKRl6MdCtO8PJ80S6ctMI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGhETOd143XKQvDjWKFAjK6L1Z+vj1rF0pWkz/r0w1Y1XFxp3a8
-	3/t/vQZN4+4wmpSLefef/fZguJVY6PllqqSahkBZoELkgmIrjIZDiPOv4+nnzf5wdJeXlEwIfWv
-	AOczEBvJ1ChD+Klgk6dliLEvOhZe/ktY=
-X-Gm-Gg: AZFdTZdRmALX2Jmu822JDQUBFub3rRyGwg2aKqD/uKSNtCmYerGIoaVUiY3WLIbsr9i
-	GRaWhBlMnZBsOXkr1Ggw6j89obAgEtimtibt9g8n0+Il8bEG060I9oeW4OpPy2TfExt4b2VRPDi
-	/PPjOz9d3J+3iFdP+7G24WjhU9k0l3BaFI+yExm7wESwc7pqc5EHiFstt6tpA7mANksycQ//Jpx
-	Yd1gp2SnL1/yo5EZ/L5UwQFScs1v+eil8T9ihTwy4mKSIIYrud/ezaDC9IeoWRoER8JY50JmmPL
-	4D+WNbIwrkZlV7L8AH8W5l3fB9kzLGl3II4vFeisQJ9i6q51ua7Zk2HXBjrv8/pzHxabiX3ExAL
-	qI+Xl9N5xA9xakBpoSvW+XsgABEd5QaWULNEZAznsZXzkA2B1tGrboigrJ0sr10hJSdswm6zUV7
-	x6y5eyJF/HvwzJTl0dekYn+TlxxXkEWjaxzVQ=
-X-Received: by 2002:a17:90b:17c2:b0:3bb:9469:3fa3 with SMTP id
- 98e67ed59e1d1-3bbbb44e530mr9448083a91.11.1798132578682; Thu, 24 Dec 2026
- 09:16:18 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id A6E881F000DA;
+	Thu, 24 Dec 2026 17:16:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798132580;
+	bh=Yh5QW4VpfdZ0tjXB2FYD4xPk2PGaLP2Ayv2+zM2KefQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=NFg/nYIhWad4lscCW5PrG5+HV2ldQr9cIX9OIaiErIBOnmxSQVdhmSIUyNFiIWs3P
+	 AdaSukut80dUO/e8sCTvYhpjZWCUHAkSbDvFR/Mgi+4gcAm3LkUgZEvgujxcdkdiUF
+	 Glmo9teULDBozuay7Aapjq8ueaT48gfmfIbeHoEiTWCSt77llHEkqvlsJBJTeiOKZX
+	 jcwUYVe9nBcfTANGG4oo76aIPqcRnlPhwuyiihWLFQdMfftpUV4wGqDPHuKVqxl0QV
+	 pSYmADvkPLaq5oLAIDdYcV/mqXvocPGc4mSbtLKOX7QIceDAkCa9lQMBckdas+tqGI
+	 ByKLa+RcLhm6w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3B1DA5761B;
+	Thu, 24 Dec 2026 17:16:19 +0000 (UTC)
+From: Nizat Mikayilli via B4 Relay <devnull+nacht.dxdmail.cc@kernel.org>
+Date: Thu, 24 Dec 2026 18:16:15 +0100
+Subject: [PATCH v2 1/5] Input: s6sy761 - apply the touchscreen inversion
+ and swap properties
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,38 +83,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210182619.377618-1-pmazzini@gmail.com> <CAL_Jsq+ZMV6XK6auQ=PjOm+RCycWPqm-_MSiWB7kEz_7S_gMsQ@mail.gmail.com>
-In-Reply-To: <CAL_Jsq+ZMV6XK6auQ=PjOm+RCycWPqm-_MSiWB7kEz_7S_gMsQ@mail.gmail.com>
-From: Pablo Mazzini <pmazzini@gmail.com>
-Date: Thu, 24 Dec 2026 17:15:50 +0000
-X-Gm-Features: Aa3M54rjM0FH9d6pBKpupYO2_r_4sKchJMFpRlUjemk_oymFSNVMVB3YVA3BRfc
-Message-ID: <CAAxh=js=o_fA7PaOoxkW+w9VwRtv34gRL05N1QorKbJbPh8obw@mail.gmail.com>
-Subject: Re: [PATCH RESEND v5 0/3] pinctrl: sunxi: number the IRQ banks from
- the first one that has IRQs
-To: Rob Herring <robh@kernel.org>
-Cc: Linus Walleij <linusw@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	Andre Przywara <andre.przywara@arm.com>, "Alastair D'Silva" <alastair@d-silva.org>, 
-	Norman Herms <dockseed@proton.me>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261224-b4-s6sy761-fts1ba90a-v2-1-f6aa24a08f4d@dxdmail.cc>
+References: <20261224-b4-s6sy761-fts1ba90a-v2-0-f6aa24a08f4d@dxdmail.cc>
+In-Reply-To: <20261224-b4-s6sy761-fts1ba90a-v2-0-f6aa24a08f4d@dxdmail.cc>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Henrik Rydberg <rydberg@bitmath.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
+ Andi Shyti <andi@etezian.org>
+Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, David Heidelberg <david@ixit.cz>, 
+ Paul Menzel <pmenzel@molgen.mpg.de>, 
+ Lukas Timmermann <foss@timmermann.space>, 
+ Nizat Mikayilli <nacht@dxdmail.cc>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798132576; l=1311;
+ i=nacht@dxdmail.cc; s=20261004; h=from:subject:message-id;
+ bh=hVipEfWTAIdDhznGAMsDXU4hf9VxSaNDnPpHNd7++CM=;
+ b=ZdZzPy5BXa0CyhMjVnwVYVhqt6/sWBOzIlAJbnCUat6RR+XWj9twr0O2wTAum1t5Z3P67e99L
+ R0snmbtJchvCNKP1v8oHgXmj/7Frt2zQtWyn69MbKdZ8xvR/WLIU0dm
+X-Developer-Key: i=nacht@dxdmail.cc; a=ed25519;
+ pk=Kay3P3pOJq5klUD+0/I8QX8JGOh0CeQXEwRVv7CMm4k=
+X-Endpoint-Received: by B4 Relay for nacht@dxdmail.cc/20261004 with
+ auth_id=1111
+X-Original-From: Nizat Mikayilli <nacht@dxdmail.cc>
+Reply-To: nacht@dxdmail.cc
+Content-Transfer-Encoding: 7bit
 
-Hi Rob,
+From: Nizat Mikayilli <nacht@dxdmail.cc>
 
-On Thu, Dec 24, 2026 at 1:39 PM Rob Herring <robh@kernel.org> wrote:
-> There's warnings in linux-next related to this or something else that went in:
-> [... quoted warnings ...]
-> Please investigate and fix.
+The driver parses the touchscreen properties, which swaps the axis
+ranges for touchscreen-swapped-x-y, but reports the raw coordinates, so
+inverted and swapped axes do not work. Report them through
+touchscreen_report_pos(). No in-tree device tree sets these properties
+for this driver.
 
-This is a merge problem in the pinctrl tree, not the patches. The
-current for-next merge, 0ddc3f619a63, resolved the conflict between this
-series (fixes) and the V861 binding (devel) with the old file, dropping
-both changes.
+Fixes: 0145a7141e59 ("Input: add support for the Samsung S6SY761 touchscreen")
+Signed-off-by: Nizat Mikayilli <nacht@dxdmail.cc>
+---
+ drivers/input/touchscreen/s6sy761.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-Linus, the file from your earlier for-next, 38ba73aad949, is right; with
-it, dtbs_check is clean.
+diff --git a/drivers/input/touchscreen/s6sy761.c b/drivers/input/touchscreen/s6sy761.c
+index c6cc5cba577a..650c8fd76529 100644
+--- a/drivers/input/touchscreen/s6sy761.c
++++ b/drivers/input/touchscreen/s6sy761.c
+@@ -153,8 +153,7 @@ static void s6sy761_report_coordinates(struct s6sy761_data *sdata,
+ 	input_mt_slot(sdata->input, tid);
+ 
+ 	input_mt_report_slot_state(sdata->input, MT_TOOL_FINGER, true);
+-	input_report_abs(sdata->input, ABS_MT_POSITION_X, x);
+-	input_report_abs(sdata->input, ABS_MT_POSITION_Y, y);
++	touchscreen_report_pos(sdata->input, &sdata->prop, x, y, true);
+ 	input_report_abs(sdata->input, ABS_MT_TOUCH_MAJOR, major);
+ 	input_report_abs(sdata->input, ABS_MT_TOUCH_MINOR, minor);
+ 	input_report_abs(sdata->input, ABS_MT_PRESSURE, z);
 
-Thanks,
-Pablo
+-- 
+2.56.1
+
+
