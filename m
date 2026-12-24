@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798085655;
-	b=nGvUf6s4m8me0RxgkRolIHU02sHOQ9wkooQdWo8GCWfk6OBdGQmEAdvWj/sOs69Gk8MV
-	 LxkM1R8UTGnBxQ5Wwq7FiXYVxaMfRIn76sZTrs94VXQeF0Gb4knJnBBiaWBxA4tQFoFY6
-	 nzd60PT+XUGv22UEU51Ou3UMwz4dQHzHolbWH5YDMSTJGgjdVJAxzaCMh/0cYcWngB5Zb
-	 ijLEkDkRbqh+CYceQ1IzOLX60IF7fzSFwz0h3JjYT2++qswSOYY0u6dITJxbGDqZcPtwq
-	 Y4YSEGixs5zzIol0axDzX9DVGj9wIQG93JIaGYLhJ7mrnZBBx6y3f03d12Q/m6iVdcw==
+	t=1798085660;
+	b=452d13IEaM+rS11qYQI+YLe3uXBTztIce2uUzyVw1d7rW1PmvRJWqHLjR7y4ZnFUCOVc
+	 t7v0/z458gxMdRXfoirjoVQSfo76FZDAon8iWTwIloZ8V1XVYWrAB47aFwwBxkQGvzRs3
+	 xxOPq3ylyG4DvUzKLkSbiVLdJ7dr5byPJ48R7Rz0I6xoIY98k6q7Kd/7E3AXCPmLzRmin
+	 ILyABs5hGQPzr5fxDe2yeTwA3z31OqeV6YvvZiFQt1WbcpXbZw6XGAiupAUvmmZPV12UJ
+	 /xeOhq6bIyYmIU4hDHkk+x2LsJD8UsmO3sr1jsf0cbFRUfm7SI8sll3BO5vPAJ4wKfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798085655;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798085660;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=SvU0EgA88W/FLw0q1sB881E4M71KPVf2O7evzEpeu+Y=;
-	b=Lz9POvlwLMenXrNJwmCl6xd2W+0O/VJEcw8WX5jisGvWCgHBvZmzWjJ94y6Hkzm7XX95
-	 00T2cOLnYrqeHspj5d/Zs5RwoS34DESTlf0LW6TLUHSt0/eKsdQtVk3y5XxInoyUKAR2G
-	 Cuzc0eNfpNfAj+60/kYS2PxOUzpX9+UVJ4M8dTN3BIdRLsVY/Y726a/cwzM1RXHbcNWnk
-	 F81S3+JqbkfBiFjBvkl91e+8T/+hkTiy5xE6rxonW4+9L7xH/6A1aMAabuWe834yrJY1z
-	 qAd8eJ9fmiJThwnqPv9g4zDTfac7915Kp/V8oltTCwejqx97ywdXt3PyD/gB6Di+jug==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=YlZecBU0g/2ZZRc5RjFAteXCmUhAHUph7RLvuorM94s=;
+	b=LXA428P3qqE+E1ZhxXaQn21tW2/CRwbXIb6StI547pncGe9pGSH7E270TQE3deWykKMb
+	 yqS52IkJd85BKmtqaVeR4H7oZaSMhFKULDqjkG1030P3se/Rkq3XDj9l5WT99YoCQHapw
+	 LENQZ4r49zQKXBJeOQpwiysvgcKmq9scZVgQdvKxaRigVvd1FmlTAR3QymupW66/m6xHr
+	 VR5SC9ZJ9CiD0UvEmbrnr2PjFItkT9uGEJGUvtDqgm/x/oV4K6qHr3hw093PiEgJ9JoZY
+	 Qu2kKJjcSzswWgX43OpKl7GczxGWTwtS+CWfmvmLyDN5MS9BmMnyiIVJVnCWrsstUBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=purestorage.com;
 	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=KzAKXmTL;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=OFM+91mO;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E12AF606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 04:14:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E12AF606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A3C1606A692
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 04:14:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A3C1606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=KzAKXmTL
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38adaf3b69aso2662398eec.0
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 20:14:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=OFM+91mO
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38d01d7e090so1772014eec.1
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 20:14:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=purestorage.com; s=google2022; t=1798085654; x=1798690454; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SvU0EgA88W/FLw0q1sB881E4M71KPVf2O7evzEpeu+Y=;
-        b=KzAKXmTLtJprd9yUnHquXbqIX+1cbDE+X2B863HSLGJGnn3JsZ+97KTSs2Vw/T6V3K
-         0PJ4SBeU7Ko5h7XFOYfy+sntPcdC/h7jaWBklIIYC3PpV/fSKtCEt0N13XneNSE+UQoQ
-         vk+702pZYXKe5NgrNkHFKMSFe1ltFuju0nBihAP2iSdQRvpzefb89M2lyJ1STM4iAuXV
-         IKqzF+4gzJRaQc85vnNMA/OiupvdvsIUGTKb8B8wIcw5xUfAk+tdAUeYt1HZQhaijMDD
-         M0cEhECnDl2Fyft52rOh11YsOJnY0ETflBSzqugigJrtTWq8WsInQJ2emoTWs1u++xAO
-         xSPg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798085654; x=1798690454;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=purestorage.com; s=google2022; t=1798085659; x=1798690459; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SvU0EgA88W/FLw0q1sB881E4M71KPVf2O7evzEpeu+Y=;
-        b=jo7QliWfsLvOeDnZxgMgYXYUvp6HBGcOxJ5v7Ka8UYPOm9RwDaC1suEK67nz8yw43p
-         1eVGqkQN8POkCVxgKoCF8u0zxbkrJZ+MdldBFMs7WGJvXhQo3+337MW5UA8yYBIG+Mim
-         s3kcIFFYTTKB0w1N/PvdWgc7rlzPIIxNKPEe49lI9il9bwYFHsY5ETeiFZ/wBhrpS2zK
-         7mxE0qtPdRjZYaYVgZsp4/JnXNAGFjLBMpYgMl3Lp+IcNSZ3/pCtM4n/GaUZAIfRAR0o
-         IiDwfTVp84C5suC8rLSSbLz4qsd7JCPIV40KVLXUHw5e61UtGSnqehWRUE3bbwOxH02o
-         Rqsw==
-X-Forwarded-Encrypted: i=1; AL+hErE/WCAZrPS09kXr8Y5ZfpyhJId2fVwNPMOwTGoe+QBIn8tGzjDGHCCG2a3rDXKSGUZIUGyOCB6+5iRYETg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHNo5fQkmnNYFzfw6ovjFKImD5LXmW86kVrI8ppWBWXRmSNqjls
-	0/ZmLkU1pNWBLEXEcTgWyBh2+fRU7wySjj78F5QjA5hQv7oSj+5pffRF7P7UadeLpgqlafpI55D
-	gFlmY
-X-Gm-Gg: AZFdTZd2ZTlbSL2X9VkLoYTp6/DYnYONjwD/ii+SJeJOgSY2hdiAr2sxx90fibLnLnP
-	Y0zF7ns37wtftaqXoJWut87oq2+lqxygf5WX3QlnBVMkH9Cyow+t9nzaqWRfdMbyXjb2kHxCoPh
-	haRUjcsMihiB+CGGEFppuXRKDNdyztz/YRf/w16jrC1We20SfSczw17OevlhRrG6xDnqy9auj1Y
-	46+Q2uEoecgKnKCO1vkwLACmVX82JR7q7IpJnnUPaLKqswWT3c5f8ZDsYdD6KU7faxvvT2fIWA9
-	/ZQ0dbBGzvOGpsesKRP0OUnm0YYDmO/0hMwFe41fZK5BTmhlJZewJpe7xp2po9m+4f6TxP3rAgA
-	xneXVR4+ie7BiGl/mCKlGm3l69CW32VKqPvj0o8bEcQ2M3ZzkscmZdFACnDjXYnHkwv4HTLv48L
-	Ar34IY4nktNlWUx8VG86mPsje9ZKzUCtbJWNscrHfM4JrWBP5MzQqUo0o97eJInFdoIE3irQ+Ek
-	ItRLQe2T7HDGeTHkARhb+1l8UtPVdIOXE0Y1UOJ57L45OnnDHYqGn1HvXLzAiJNtFxcMXsjpgJw
-	43kBMrBZQ4ppfxgzSZGpYpmi9mwsVlu84FBbH24HaiIofRBIVLW6WZIK7+pTsJUE9WXo6jcQjBS
-	TJfQ=
-X-Received: by 2002:a05:7300:504:b0:379:f7aa:1013 with SMTP id 5a478bee46e88-38b182a901cmr10671613eec.15.1798085653569;
-        Wed, 23 Dec 2026 20:14:13 -0800 (PST)
+        bh=YlZecBU0g/2ZZRc5RjFAteXCmUhAHUph7RLvuorM94s=;
+        b=OFM+91mOCQzpuXGcjiOGPf0/2h89XctetocaA6bT0pGU2K6drPayKACYitbdJITuFH
+         GYppM1tI6swBpgTVXeeeqh/sPV9wWiY7Fm2qnW2BUFvy6kg3NTNbZ7lCMEM0jQFI18lY
+         wUDPd+O75xjHSrtxD1mKVdJtQuCsCbHbfnCPkg9MjJZ02CaEG3e/FWdMq/zeKI7QjjAR
+         UoHBIW+BBjTdyNMxR5/l3hOzKCTnoAhe8A/aS3wRlrU+92MxXIHblGRE3z10MP8t8Qr7
+         08edsLOozfu6tErPSwHRlx21kktadqDntiH/Nvo6smnTYmNmSTUgWHUeu29K4JlZWZe6
+         piEg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798085659; x=1798690459;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YlZecBU0g/2ZZRc5RjFAteXCmUhAHUph7RLvuorM94s=;
+        b=ecXqlae5b/ZJuPRtYT4YT8n8mjDwIIbGW8mIw9bFjcKLfrlug87aCVv+B3nlkiRKBy
+         5xDgx63jLqZFkyCKIYRFFnWQqfJXaJLLhA04TGqPxfNQ/K+nCCRYQ1Fy/Lg+OYI3bCXC
+         xWMd9aJgqWst2DCntKXh/zjLn7v9fn+qw//ENFX8DE28+lVSxmrn3mPpWDo/EkPOyK5B
+         QWpKJjqKzHFQnvY5wAdwakjqpocOW+j67D8N1d23LRLubQeNBWrjhnISBiyk/kio88yK
+         RSlLJyPQD/Txxi6WY+G/RYnvQGszT/0v5D5VLqez0D3YJb0xNuQpMqMj7wUGlifu1vhn
+         g/aQ==
+X-Forwarded-Encrypted: i=1; AL+hErEY3D6iRvDu6ldmzXA0Sy5dc9R/Gdxa6pEqRSHeLfkhEbVdmXVthjMmxPoWlT06T5XDN36ZOJ3pAe14EHA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF3QCzmHE/bIJ+67y52frotpSGIDcLSrOaf5Vhfo9sIz73seTP/
+	5sSigcHKixlrVzHxKxAbRrE6yv6DtZTlWmPAoW7dx/ejYrfrVyHmm+nfhAfKuWTAqfU=
+X-Gm-Gg: AZFdTZegJDjeiAPXd5JJQvLBnMRyVvGRUiiP9G/9607qfxdSgkWdVTU5nXS3ZdWY2VQ
+	t/Gu9QA9o61WP8TNI1tYzxL+4LTippRcYthrz7Eq/9qIxP7dSCv3Lo33jFQS9BrNZbqflRVrwHv
+	7Kf8S3oqgcELmgHiZyu+iv3H/su5mytAyUnbI7LIKhTWlbgwD/LU2ppsjW4P5u4bKe0csfl/qP9
+	dEoFxseJxnfl+9LvgLceHYv9asmhZBE9a8L4LsP6XPg4EZBBQglpobdyHuxZ20x3Tq1iV6PP2Av
+	EXjee8lGMuvd+NMj5M8xAyuSagpxZU3525UQS+NbeDPbin415MIkOD66/oLrMuUHvddt1QVqGFs
+	F101X/19/rjE3tZUD1v8QPdTbeZa5ZP4PuPKSGENWJyx2UZb3M1TvW1czO3tqiObsIkAmMVIrr9
+	rFG9YIKFDkNdlpZPCQF1pffj+NfcXOKAd3iWdEo/RiXCiff84Zd71mgQgUmfHEVv+EI5glRH3F+
+	fBx5zksaCQ2aRX2oGEWSa26Qup/ul11PezmadEF/IVjq2wesyYBKgRiKbnCpl7rpJ+JPrlovgah
+	hKzuYfXJQuZkNlRqPNMxNf8Ubsr2/FJu7Uaji8Xs0/ADEppD6rO2I1mWgoAwgqVCvjSu3GdkLXK
+	BwOs=
+X-Received: by 2002:a05:7300:56a8:b0:38a:a7b2:5ee5 with SMTP id 5a478bee46e88-38ad4a6ed1dmr9862213eec.6.1798085659223;
+        Wed, 23 Dec 2026 20:14:19 -0800 (PST)
 Received: from dev-mkhalfella.dev.purestorage.com ([2620:125:9007:640:ffff::b3f5])
-        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38d153e04ddsm9549819eec.1.2026.12.23.20.14.12
+        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38d153e04ddsm9549819eec.1.2026.12.23.20.14.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 20:14:13 -0800 (PST)
+        Wed, 23 Dec 2026 20:14:18 -0800 (PST)
 From: Mohamed Khalfella <mkhalfella@purestorage.com>
 To: Keith Busch <kbusch@kernel.org>,
 	Jens Axboe <axboe@kernel.dk>,
@@ -96,11 +96,14 @@ Cc: Justin Tee <justin.tee@broadcom.com>,
 	Mohamed Khalfella <mkhalfella@purestorage.com>,
 	Daniel Wagner <dwagner@suse.de>,
 	linux-nvme@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v8 00/17] TP8028 Rapid Path Failure Recovery
-Date: Wed, 23 Dec 2026 21:12:47 -0700
-Message-ID: <20261224041350.4091690-1-mkhalfella@purestorage.com>
+	linux-kernel@vger.kernel.org,
+	Hannes Reinecke <hare@suse.de>
+Subject: [PATCH v8 06/17] nvme: Rapid Path Failure Recovery read controller identify fields
+Date: Wed, 23 Dec 2026 21:12:53 -0700
+Message-ID: <20261224041350.4091690-7-mkhalfella@purestorage.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261224041350.4091690-1-mkhalfella@purestorage.com>
+References: <20261224041350.4091690-1-mkhalfella@purestorage.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,234 +115,126 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This patchset adds support for TP8028 Rapid Path Failure Recovery for
-both the nvme target and initiator. Rapid Path Failure Recovery brings
-Cross-Controller Reset (CCR) functionality to nvme. This allows an nvme
-host to send an nvme command to a source nvme controller to reset the
-impacted nvme controller, provided that both source and impacted
-controllers are in the same nvme subsystem.
+TP8028 Rapid Path Failure Recovery added new fields to controller
+identify response. Read CIU (Controller Instance Uniquifier),
+CIRN (Controller Instance Random Number), and CCRL (Cross-Controller
+Reset Limit) from controller identify response. Expose CIU and CIRN
+as sysfs attributes.
 
-The main use of CCR is when one path to the nvme subsystem fails.
-Inflight IOs on the impacted nvme controller need to be terminated
-first before they can be retried on another path. Otherwise, data
-corruption may happen. CCR provides a quick way to terminate these IOs
-on the unreachable nvme controller, allowing recovery to move quickly
-and avoid unnecessary delays. In case CCR is not possible, inflight
-requests are held for a duration defined by TP4129 KATO Corrections
-and Clarifications before they are allowed to be retried.
+Together with CNTLID, CIU and CIRN identify the current instance of the
+controller. A controller that is reset gets new values. Exporting them
+lets a user tell controller instances apart, correlate an entry in the
+CCR log page (which reports ICID and CIU) with a specific controller,
+and issue a CCR command by hand when debugging. The values are cached
+from the last Identify, so they are also available when the controller
+can no longer process admin commands.
 
-On the target side:
+Signed-off-by: Mohamed Khalfella <mkhalfella@purestorage.com>
+Reviewed-by: Hannes Reinecke <hare@suse.de>
+Reviewed-by: Sagi Grimberg <sagi@grimberg.me>
+---
+ Documentation/ABI/stable/sysfs-nvme | 11 +++++++++++
+ drivers/nvme/host/core.c            |  4 ++++
+ drivers/nvme/host/nvme.h            |  3 +++
+ drivers/nvme/host/sysfs.c           | 22 ++++++++++++++++++++++
+ 4 files changed, 40 insertions(+)
 
-* New struct members have been added to support CCR. struct
-  nvme_id_ctrl has been updated with CIU (Controller Instance
-  Uniquifier), CIRN (Controller Instance Random Number), and CQT
-  (Command Quiesce Time). The combination of CIU, CNTLID, and CIRN is
-  used to identify the impacted controller in the CCR command.
-
-* The CCR nvme command implemented on the target causes the impacted
-  controller to fail and drop its connections to the host. A CCR for
-  an impacted controller ID outside the subsystem's cntlid range is
-  rejected, so that on a distributed subsystem the host tries another
-  controller instead of treating the impacted controller as reset.
-
-* The CCR log page contains the status of pending CCR requests. An
-  entry is added to the log page after a CCR request is validated.
-  Completed CCR requests are removed from the log page when the
-  controller becomes ready or when requested in the Get Log Page
-  command.
-
-* An AEN is sent when a CCR completes to let the host know that it is
-  safe to retry inflight requests.
-
-* CQT is a subsystem attribute in configfs, attr_cqt, and defaults
-  to 0. Changing it disconnects the existing controllers of the
-  subsystem so that hosts read the new value.
-
-On the host side:
-
-* CIU, CIRN, and CQT have been added to struct nvme_ctrl and exposed
-  in sysfs. CIU and CIRN can be used to construct and manually send
-  admin-passthru CCR commands.
-
-* New controller states FENCING and FENCED have been added to make
-  sure that inflight requests do not get canceled if they time out
-  during the fencing process. FENCED exists so that the controller
-  state machine does not have a transition from FENCING to RESETTING.
-  Instead, FENCING -> FENCED -> RESETTING. This prevents a controller
-  being fenced from getting reset. Only after fencing finishes is the
-  impacted controller reset.
-
-* The fast I/O fail timer starts when a controller enters FENCING, so
-  the time spent fencing counts towards fast_io_fail_tmo.
-
-* Controller recovery in nvme_fence_ctrl() is invoked when a LIVE
-  controller hits an error or when a request times out. CCR is
-  attempted first to reset the impacted controller. If it fails,
-  inflight requests are held until it is safe to retry them.
-
-* Updated the nvme fabric transports nvme-tcp, nvme-rdma, and nvme-fc
-  to use CCR recovery.
-
-* A controller can be deleted while it is fencing. The transport's
-  ->stop_ctrl flushes the fencing works, so the delete path waits for
-  the fence without holding any transport lock.
-
-Ideally, all inflight requests should be held during controller
-recovery and only retried after recovery is done. However, there are
-known situations where that is not the case in this implementation.
-These gaps will be addressed in future patches:
-
-* A manual controller reset from sysfs of a LIVE controller will
-  result in the controller going to the RESETTING state and all
-  inflight requests being canceled immediately, and they may be
-  retried on another path. A reset issued during a fencing window is
-  rejected by the state machine.
-
-* A manual controller delete from sysfs of a LIVE controller will also
-  result in all inflight requests being canceled immediately, and they
-  may be retried on another path. A delete issued during a fencing
-  window waits for the CCR attempt to finish, but ends time-based
-  recovery early: inflight requests are released when the delete
-  starts and may be retried on another path before CQT has expired.
-
-* In nvme-fc, the nvme controller will be deleted if the remote port
-  disappears with no timeout specified. For a LIVE controller this
-  still results in immediate cancellation of requests that may be
-  retried on another path. A controller that is already fencing is
-  handled like the manual delete above.
-
-* In nvme-rdma, if the HCA is removed, all nvme controllers will be
-  deleted. Deleting LIVE controllers still cancels inflight IOs, and
-  they may be retried on another path. Controllers in a fencing window
-  are handled like the manual delete above.
-
-* Resets started by the nvme core rather than the transport, on an
-  ANATT timeout, a persistent AER error, or a keep-alive allocation
-  failure, move a LIVE controller to RESETTING without fencing it.
-
-Changes from v7:
-
-- Rebased onto nvme-7.5-2026-12-18
-
-- nvmet: Rapid Path Failure Recovery set controller identify fields
-  - Clear CIU, CIRN and CCRL in the passthru Identify Controller
-    override
-
-- nvmet: Implement CCR nvme command
-  - Reject a CCR whose impacted controller ID is outside
-    [cntlid_min, cntlid_max], so that the host tries another controller
-    on a distributed subsystem
-
-- nvmet: Implement CCR logpage
-  - Reject a Get Log Page whose transfer length does not match the size
-    of the CCR log page
-
-- nvme: Rapid Path Failure Recovery read controller identify fields
-  - checkpatch fixes in sysfs.c
-
-- nvme: Introduce FENCING and FENCED controller states
-  - Start the fast I/O fail timer on entering FENCING and let it expire
-    in FENCING, FENCED and RESETTING, so the fence time counts towards
-    fast_io_fail_tmo
-  - A request issued while FENCING or FENCED is no longer always failed:
-    a multipath request still fails with a host path error and is
-    retried on another path, any other request is requeued
-  - Update the commit message accordingly
-
-- nvme: Implement cross-controller reset completion
-  - Do not read the CCR log page unless the controller is LIVE
-
-- nvme-tcp / nvme-rdma: Use CCR to recover controller that hits an error
-  - Error recovery only claims FENCING; the RESETTING fallback is gone
-  - fencing_work returns early if the controller is no longer FENCING
-  - Cancel fencing_work in ->delete_ctrl
-
-- nvme-fc: start error recovery instead of aborting timed out IOs
-  - Mark every request aborted by __nvme_fc_abort_op() as cancelled, so
-    a synchronous caller sees -EINTR. A timed out Set Features could
-    otherwise let nvme_set_queue_count() bring the controller LIVE
-    without I/O queues
-  - On an association setup failure, abort the outstanding requests and
-    wait for ctrl->iocnt to drop to zero before deleting the hardware
-    queues, as the association teardown does
-  - __nvme_fc_abort_op() uses cmpxchg(ACTIVE -> ABORTED) here, moved
-    from "nvme-fc: Hold inflight requests while in FENCING state", and
-    no longer returns a value
-  - Update the commit message. Hannes's Reviewed-by is kept; the two
-    items above were added after his review
-
-- nvme-fc: perform error recovery directly from ioerr_work
-  - Add ->stop_ctrl, which flushes ioerr_work and cancels connect_work,
-    so that a delete cannot race with error recovery re-arming
-    connect_work. ioerr_work no longer calls nvme_stop_ctrl()
-  - Log a failed transition to CONNECTING
-  - Update the commit message
-
-- nvme-fc: Use CCR to recover controller that hits an error
-  - nvme_fc_start_ioerr_recovery() only claims FENCING, like nvme-tcp
-    and nvme-rdma
-
-- nvme-fc: Hold inflight requests while in FENCING state
-  - Hold a controller reference across the ctrl->iocnt wakeup, since
-    completing the request drops the op's reference
-  - Count an AEN op down only after the op has been reset
-  - Remove FCCTRL_TERMIO and the ctrl->lock around it; nothing needs it
-    once every abort is counted
-  - Update the commit message
-
-- nvmet: Add support for CQT to nvme target
-  - Clear CQT in the passthru Identify Controller override
-
-- nvme: Add support for CQT to nvme host
-  - Move cancelling fenced_work in the nvme-tcp and nvme-rdma
-    ->delete_ctrl here from the earlier patches, where fenced_work did
-    not exist yet
-
-- Collected Hannes's Reviewed-by on patches 7, 9, 11, 12, 14 and 17
-
-v7: https://lore.kernel.org/all/20261114030454.2836543-1-mkhalfella@purestorage.com/
-v6: https://lore.kernel.org/all/20260920182936.2317916-1-mkhalfella@purestorage.com/
-v5: https://lore.kernel.org/all/20260712022437.3743117-1-mkhalfella@purestorage.com/
-
-Mohamed Khalfella (17):
-  nvmet: Rapid Path Failure Recovery set controller identify fields
-  nvmet/debugfs: Export controller CIU and CIRN via debugfs
-  nvmet: Implement CCR nvme command
-  nvmet: Implement CCR logpage
-  nvmet: Send an AEN on CCR completion
-  nvme: Rapid Path Failure Recovery read controller identify fields
-  nvme: Introduce FENCING and FENCED controller states
-  nvme: Implement cross-controller reset recovery
-  nvme: Implement cross-controller reset completion
-  nvme-tcp: Use CCR to recover controller that hits an error
-  nvme-rdma: Use CCR to recover controller that hits an error
-  nvme-fc: start error recovery instead of aborting timed out IOs
-  nvme-fc: perform error recovery directly from ioerr_work
-  nvme-fc: Use CCR to recover controller that hits an error
-  nvme-fc: Hold inflight requests while in FENCING state
-  nvmet: Add support for CQT to nvme target
-  nvme: Add support for CQT to nvme host
-
- Documentation/ABI/stable/sysfs-nvme |  26 +-
- drivers/nvme/host/constants.c       |   1 +
- drivers/nvme/host/core.c            | 252 +++++++++++++++++-
- drivers/nvme/host/fc.c              | 385 +++++++++++++++++++++-------
- drivers/nvme/host/multipath.c       |   2 +
- drivers/nvme/host/nvme.h            |  26 ++
- drivers/nvme/host/rdma.c            |  73 +++++-
- drivers/nvme/host/sysfs.c           |  26 ++
- drivers/nvme/host/tcp.c             |  73 +++++-
- drivers/nvme/target/admin-cmd.c     | 133 ++++++++++
- drivers/nvme/target/configfs.c      |  36 +++
- drivers/nvme/target/core.c          | 122 ++++++++-
- drivers/nvme/target/debugfs.c       |  22 ++
- drivers/nvme/target/nvmet.h         |  20 +-
- drivers/nvme/target/passthru.c      |   1 +
- include/linux/nvme.h                |  70 ++++-
- 16 files changed, 1141 insertions(+), 127 deletions(-)
-
-
-base-commit: aa83af9da4f65d3b75e0c7c1012d1423918c45ce
+diff --git a/Documentation/ABI/stable/sysfs-nvme b/Documentation/ABI/stable/sysfs-nvme
+index 7dec65e306e7..00073fe2f522 100644
+--- a/Documentation/ABI/stable/sysfs-nvme
++++ b/Documentation/ABI/stable/sysfs-nvme
+@@ -9,6 +9,17 @@ Description:
+ 		of the NVMe controller, as reported in the Identify
+ 		Controller data structure.
+ 
++What:		/sys/class/nvme/nvmeX/cirn
++What:		/sys/class/nvme/nvmeX/ciu
++Date:		October 2026
++KernelVersion:	7.5
++Contact:	Mohamed Khalfella <mkhalfella@purestorage.com>
++Description:
++		Shows CIRN (Controller Instance Random Number) and CIU
++		(Controller Instance Uniquifier) of the current instance
++		of the NVMe controller as reported by Identify Controller
++		data structure.
++
+ What:		/sys/class/nvme/nvmeX/cntlid
+ Date:		February 2016
+ KernelVersion:	4.6
+diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
+index 5296f9a118ce..01f11d2ff142 100644
+--- a/drivers/nvme/host/core.c
++++ b/drivers/nvme/host/core.c
+@@ -3738,6 +3738,10 @@ static int nvme_init_identify(struct nvme_ctrl *ctrl)
+ 	ctrl->crdt[1] = le16_to_cpu(id->crdt2);
+ 	ctrl->crdt[2] = le16_to_cpu(id->crdt3);
+ 
++	ctrl->ciu = id->ciu;
++	ctrl->cirn = le64_to_cpu(id->cirn);
++	ctrl->ccrl = id->ccrl;
++
+ 	ctrl->oacs = le16_to_cpu(id->oacs);
+ 	ctrl->oncs = le16_to_cpu(id->oncs);
+ 	ctrl->mtfa = le16_to_cpu(id->mtfa);
+diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
+index 480e1aebd6d7..96d1762af41d 100644
+--- a/drivers/nvme/host/nvme.h
++++ b/drivers/nvme/host/nvme.h
+@@ -431,11 +431,14 @@ struct nvme_ctrl {
+ 	u16 crdt[3];
+ 	u16 oncs;
+ 	u8 dmrl;
++	u8 ciu;
+ 	u32 dmrsl;
++	u64 cirn;
+ 	u16 oacs;
+ 	u16 sqsize;
+ 	u32 max_namespaces;
+ 	atomic_t abort_limit;
++	u8 ccrl;
+ 	u8 vwc;
+ 	u32 vs;
+ 	u32 sgls;
+diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
+index 65850d38337a..bf2ed0b82baf 100644
+--- a/drivers/nvme/host/sysfs.c
++++ b/drivers/nvme/host/sysfs.c
+@@ -491,6 +491,26 @@ nvme_show_int_function(queue_count);
+ nvme_show_int_function(sqsize);
+ nvme_show_int_function(kato);
+ 
++static ssize_t nvme_sysfs_ciu_show(struct device *dev,
++				   struct device_attribute *attr,
++				   char *buf)
++{
++	struct nvme_ctrl *ctrl = dev_get_drvdata(dev);
++
++	return sysfs_emit(buf, "%02x\n", ctrl->ciu);
++}
++static DEVICE_ATTR(ciu, S_IRUSR, nvme_sysfs_ciu_show, NULL);
++
++static ssize_t nvme_sysfs_cirn_show(struct device *dev,
++				    struct device_attribute *attr,
++				    char *buf)
++{
++	struct nvme_ctrl *ctrl = dev_get_drvdata(dev);
++
++	return sysfs_emit(buf, "%016llx\n", ctrl->cirn);
++}
++static DEVICE_ATTR(cirn, S_IRUSR, nvme_sysfs_cirn_show, NULL);
++
+ static ssize_t nvme_sysfs_delete(struct device *dev,
+ 				struct device_attribute *attr, const char *buf,
+ 				size_t count)
+@@ -950,6 +970,8 @@ static struct attribute *nvme_dev_attrs[] = {
+ 	&dev_attr_numa_node.attr,
+ 	&dev_attr_queue_count.attr,
+ 	&dev_attr_sqsize.attr,
++	&dev_attr_ciu.attr,
++	&dev_attr_cirn.attr,
+ 	&dev_attr_hostnqn.attr,
+ 	&dev_attr_hostid.attr,
+ 	&dev_attr_ctrl_loss_tmo.attr,
 -- 
 2.56.1
 
