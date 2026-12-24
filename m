@@ -1,63 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.193
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798101520;
-	b=iVETBWWiCgFgXpmR89dBuh+7cPCfEL7vZfdEfxhHaLZyPa2ZWoJT6NtvqIMw7CkyzbJA
-	 dC7PKihggB+foT91kqpjGxdp4egd8F6erX4V1pRtmbzcAhrWfI/LNbZ//1t4P4h/cuh+F
-	 UmvC+6XZM0hoGeYHOehi3HaG2nJWJQOLv42+nV7QS834DFStKLUrfTbzOhiWmG/tyn7lZ
-	 VoRVTUNIcgnMEdRIuvMbbkRWEqdO1MJsr3ZFihx8U+CKQZQHKnFjSTIbW7d4ncae2dlfO
-	 FW2ZdnjevIdQeo2e89dtmVXL8DA0kbsC5QQ3XcuzTJKi5q+BVvsgw9oyQp19cxyuKlw==
+	t=1798101628;
+	b=dzDAdWTptPGLD0x0mwVQsTm56lvdUAQw1MHT1NMlqpEdA3VKyZcO21gv6KvkyhyS7In+
+	 4pJqtkpD9+s+EvSH7tB8tb6VqLF9aOAXS59+Z+nbrlG6GWjNAhzdh0D7PU+4h42+0s1Ld
+	 xSIWMVisYRf4lN25MTztTQfpKZuRevdkbMlyOGRD/vIouyWUhTJAvOLDXU1UsBkCLjv1C
+	 RTJGC8yFJgW8PgarjT66Rx7ICNMCowYtSl0L9e1spUSg2Iz7O53Pe0LgXgyqAaXmq7gy0
+	 CZli4wkauP2vjTOb3GLM+Vbx16zAGoAS2Ki/jPU7Gge4GtBNaI5Jh9U+t7ajcUKPRYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798101520;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=TuAlOef1mFqpo17S36JUWXMT3nu5piENuBRmR6EyZaU=;
-	b=on6VFp4wF4xsGSrRtS6I+NlLStorB0D9CLES2ZoZ+io3wS1P4eTeU1vYJGan7QFCruxh
-	 Yu/yC9v21hcGTEskLSKhfDlkvzZ3aWoVETo5VKXu3fDFPe0ul7eR2LWoFHcTiZkZfurbj
-	 zCWRR1LKUv7vPZ41a2nVgq6LTSEVmwKO/Pz+tYH8R2mnMdsIvLstH7ijvN+yv82xz0cSe
-	 HNO0bHu5XCORF2nxPlmsUulccax1vHoS6OaiLOZBJnnf6wziBHgjRjl4pZLSOWHNDoMed
-	 dBnYwB43Frp8LFCTKIcQV1pMZwtKmpVBH0nCWwxWexXTeCGMMYuXbl1oapiK7MJYYXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798101628;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=KdD2PVnQMAOvWyS0RTMVwrgktQy30PO6Ryctb2QWXUg=;
+	b=fV95lNDsTX89CYtuW0JV5xa3e1FBnGN5pxBoWZctyouyz21Q7VvarH7xDinicrLr4NLB
+	 LKea2YrdILdyr14SZ5AC0V3pEY4/d/uRqMPwGoztaUKIRel5Rklfrq9wV5hYDvYzPZBnf
+	 m/zQZXSBs8XArA2qLUzggDAs0snutJNLyCgj967fuwHdqDeJRhLg4FRFeGqUI3V6FiGYn
+	 QM+XonesKpwy+Wpq22/PAOMi3dnfnNLjkbieAyX2cVObkn5Os41V5yczKovwu8Ujvclob
+	 INs+F/4Z9gWzn5E70ZcJstsHs1p3tBUjuyT97ZxTeQZaSYJBtv78TqU4Ep+7pxFIa7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=lMOocit4;
-	arc=none smtp.remote-ip=115.124.28.193
-Received: from out28-193.mail.aliyun.com (out28-193.mail.aliyun.com [115.124.28.193])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DeoD7g+4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6C04606A322;
-	Thu, 24 Dec 2026 08:38:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6C04606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20F3F606A31A;
+	Thu, 24 Dec 2026 08:40:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=lMOocit4
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1798101509; h=From:To:Subject:Date:Message-ID:Content-Type:MIME-Version;
-	bh=TuAlOef1mFqpo17S36JUWXMT3nu5piENuBRmR6EyZaU=;
-	b=lMOocit4rPo7HI6HOySnvlL769C6ZMZajsJb+tPLUWh8mLZxmVhWLF5b5evGqJ4OlBv79vXfVptgqCpEkvNAZXTSEQsoQ9nV1LgYOWr5h42OKLq3+52Q4BCFekNQ85LKmodlmVn6de7/oQe2za5VAB20MhJCIHhRZgkuLHw9YX8=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1074543|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_news_journal|0.0089806-0.00438277-0.986637;FP=12660691473659882878|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045023102;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kV7Ibqb_1798101508;
-Received: from 127.0.0.1(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kV7Ibqb_1798101508 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Thu, 24 Dec 2026 16:38:29 +0800
-From: Guo Zihao <guozh23@xiaopeng.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: Lino Sanfilippo <LinoSanfilippo@gmx.de>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] net: slicoss: reject transmit completions that name
- an invalid buffer
-Date: Thu, 24 Dec 2026 16:38:28 +0800
-Message-ID: <179810150823.2952184.3253882718293864652@xiaopeng.com>
-In-Reply-To: <179806447005.179043.16682569631432878713@kernel.org>
-References: <20261221102054.757760-1-guozh23@xiaopeng.com>
- <179806447005.179043.16682569631432878713@kernel.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DeoD7g+4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7ADEB1F000D9;
+	Thu, 24 Dec 2026 08:40:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798101627;
+	bh=KdD2PVnQMAOvWyS0RTMVwrgktQy30PO6Ryctb2QWXUg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=DeoD7g+4+Y6Hp0Seck1SawldjgUXkorO7//FS82000C99DCetdPs4Z/yb+AX49RWO
+	 7rHbXhszArrZkePo/wLiFuJY9EYIe/FKeabSs0y4+94HaCdzEq+di5KLNkF/caIQ2m
+	 AFhijJmEfbNTQPUQGWuPbhcipo/CgWjPX8js/G7THvKEsEbkzQcaGCcP1W1NPgSLRm
+	 GcjegUa+RjKlgcumTg41kcl5xwIrle7yMGGDfxJuFYRTQ70CkVgwPM5IIxDHBVFlMO
+	 Ir4O9s9Q4odwQ6LxNKkTsdISKTCuzHNG31LMlCNBhcO0OvPxPTU2XDt3m87d6ZPdBL
+	 2Ka21jDrA7NiQ==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Eren Sen <contact.sen.eren@gmail.com>
+Cc: rostedt@goodmis.org, mathieu.desnoyers@efficios.com, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] tracefs: make the root inode a tracefs_inode
+Date: Thu, 24 Dec 2026 17:40:24 +0900
+Message-ID: <undine-1798101624632331510-d9ba1302f70ae1b5@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261222095423.5255-1-contact.sen.eren@gmail.com>
+References: <20261222095423.5255-1-contact.sen.eren@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,32 +58,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Hi,
+On Tue, 22 Dec 2026 12:54:23 +0300, Eren Sen <contact.sen.eren@gmail.com> wrote:
+> tracefs_fill_super() calls simple_fill_super(), which allocates the
+> root inode while sb->s_op is still the default, that is from the
+> generic inode_cache, and only then switches s_op to
+> tracefs_super_operations. When the superblock is shut down, the root
+> inode goes through tracefs_drop_inode(), tracefs_destroy_inode() and
+> tracefs_free_inode(). These treat it as a struct tracefs_inode: they
+> access ti->flags and unlink ti->list beyond the end of the object, and
+> free it into tracefs_inode_cachep.
+> 
+> This is normally hidden because tracefs is pinned once the tracing
+> code creates its files at boot. With lockdown=confidentiality on the
+> kernel command line, tracing_init_dentry() is refused, nothing pins
+> tracefs, and mounting and unmounting it as root oopses (arm64, master
+> at c912c0c963de):
+> 
+>   pc : tracefs_destroy_inode+0x3c/0x5c
+>   lr : tracefs_destroy_inode+0x24/0x5c
+>   ...
+>   evict
+>   iput
+>   dentry_unlink_inode
+>   shrink_dcache_for_umount
+>   kill_anon_super
+> 
+> Reproducer: boot with lockdown=confidentiality, then as root:
+> 
+>   mount -t tracefs nodev /mnt && umount /mnt
+> 
+> LTP's fanotify25 reaches the same path.
+> 
+> Allocate the root inode with tracefs_get_inode() after s_op is set, so
+> that it comes from tracefs_alloc_inode() like every other tracefs
+> inode.
+> 
+> Tested on arm64 with v6.18.70 and with master at c912c0c963de: without
+> the patch the umount oopses under lockdown=confidentiality; with it,
+> mount and umount succeed with and without lockdown.
+> 
+> Fixes: ba37ff75e04b ("eventfs: Implement tracefs_inode_cache")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Eren Sen <contact.sen.eren@gmail.com>
 
-Thanks for the review.
+This looks good to me.
 
-On the [Medium] point: yes, a device that keeps posting descriptors
-with a non-zero status and an invalid handle would keep the loop
-going, exactly like the pre-existing !buff->skb path already does.
+Reviewed-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-v3 posts in a moment and closes that: slic_xmit_complete() now gives
-the whole loop a SLIC_MAX_TX_COMPLETIONS budget of iterations instead
-of counting only the frames, so the skip path added here, the no-skb
-path and any other continue path cannot keep it running in softirq
-context.  tx_packets and tx_bytes still only count completions that
-complete.
+Thanks,
 
-The change for a zero handle is deliberate: before, the loop ended
-without clearing the status descriptor and without advancing
-stq->done_idx, so the same entry was read again on the next interrupt
-and the completions behind it stayed out of reach.  Consuming the entry
-and moving on is what v2 fixed there.
+> ---
+>  fs/tracefs/inode.c | 31 +++++++++++++++++++++++++------
+>  1 file changed, 25 insertions(+), 6 deletions(-)
+> 
+> diff --git a/fs/tracefs/inode.c b/fs/tracefs/inode.c
+> index e0832b2..5d6bc23 100644
+> --- a/fs/tracefs/inode.c
+> +++ b/fs/tracefs/inode.c
+> @@ -464,15 +464,34 @@ static const struct dentry_operations tracefs_dentry_operations = {
+>  
+>  static int tracefs_fill_super(struct super_block *sb, struct fs_context *fc)
+>  {
+> -	static const struct tree_descr trace_files[] = {{""}};
+> -	int err;
+> -
+> -	err = simple_fill_super(sb, TRACEFS_MAGIC, trace_files);
+> -	if (err)
+> -		return err;
+> +	struct inode *inode;
+>  
+> +	sb->s_blocksize = PAGE_SIZE;
+> +	sb->s_blocksize_bits = PAGE_SHIFT;
+> +	sb->s_magic = TRACEFS_MAGIC;
+> +	sb->s_time_gran = 1;
+>  	sb->s_op = &tracefs_super_operations;
+>  	sb->s_iflags |= SB_I_NO_ATOMIC_MKDIR;
+> +
+> +	/*
+> +	 * The root inode is dropped, destroyed and freed through
+> +	 * tracefs_super_operations like every other inode of this
+> +	 * filesystem, so it must come from tracefs_alloc_inode() too.
+> +	 * simple_fill_super() would allocate it from the generic inode
+> +	 * cache before s_op is set.
+> +	 */
+> +	inode = tracefs_get_inode(sb);
+> +	if (!inode)
+> +		return -ENOMEM;
+> +	inode->i_ino = 1;
+> +	inode->i_mode = S_IFDIR | 0755;
+> +	inode->i_op = &simple_dir_inode_operations;
+> +	inode->i_fop = &simple_dir_operations;
+> +	set_nlink(inode, 2);
+> +	sb->s_root = d_make_root(inode);
+> +	if (!sb->s_root)
+> +		return -ENOMEM;
+> +
+>  	tracefs_apply_options(sb, false);
+>  	set_default_d_op(sb, &tracefs_dentry_operations);
+>  
+> 
+> base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
+> 
+> -- 
+> 2.54.0 (Apple Git-157)
+> 
+>
 
-The pre-existing RX length check in slic_handle_receive() is outside
-the scope of this patch; I will look at it separately.
-
-Regards,
-Guo Zihao
-
-pw-bot: cr
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
