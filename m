@@ -1,86 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798112264;
-	b=XVtqTrHI/hCJagvhrZhe5ccSOZfv0Ax5zKbpWXr6pXeaXO30wetsIzpe60QHIluZ66PB
-	 AnRu+Q9VusVwGjIn108S7w6PBnKx//O6o9g5ihh+1wuMi2KWZ+P62xcgHS0sLbBRx2vjc
-	 Pxdh6FZdO0oBvRFep8sVLZDquBaoN3d7c3/w0l/V84QaZO86aPZVuLhyBNcsvQurr1pB1
-	 G5wBCgUwMK95e5rBaH5YTva+FLZqg8gjFh/Va/zHeiRUFOjZg9SKq1wz4aFY8C9EQR6ky
-	 AcDD4LtJkOd5H6K0iJP84M32cysAExHF3B+I7zWGGPF3SjN2SIJOW4z877Iu7EdhowQ==
+	t=1798112346;
+	b=FZtFwVJVnmYb+MPdVmI5LrKSaHI86v9z0Ng0J8HyD/g55urMMH7AOLY7tXt9oBypa7Cd
+	 g0XcxMP9FyMUl0hWPhYdk7tFKfZP/EBACBe9vefc+gIPQHo+vCbbMLNy80JBsQpYzAkQh
+	 xsYU3H2MfzwTfuIXhlRanUbl70b40QEzCJM1OvT/vke3GcuO7wk30mtfpEZr0tmPKjB2i
+	 8tH1n7yvLi2tzTLyA1DCwf9rOrM8wmjQvJ62c/LKhq94cczHQufY/CrubgCus/fIyg1W5
+	 QXQthn9qo/p+cLzTBmUhQ4BvPzW8EUAz6c4b/grAfHqf9Sm6ZtydUUdfpP0kVpgA5cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798112264;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798112346;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Subject:From:To:Cc:Date:Message-ID;
-	bh=1Od94xy/I7LXj/OEFabehiEdXUxVfgrAQZeHdA0TN5Q=;
-	b=vcPr38tWkM9Pxlf1xMZTlsBmUfa9ElOk7neBmyeVRZzZlrpXm6nLvX/5ZeP0guIe7SOh
-	 GCTzfL2j+j6GUUuaGQQ8KpDFpD4i1pP7YIQdMk0Lq2X/kvr3dl2riA2ay/A0Fkpy7Pvho
-	 bu3crg9gM80a4qKAMbUi6rSVvWe0p2IlKJtzkyhUWjUqn0Dr4/DhBrrsJ6xy2j2a7l7lb
-	 O/L1TkoJ+GgxIWExpmhrIqW0YJcwGaSCzQHfWk8FIbkeCjMGT5ldRq+IhRATFl/aB1fmc
-	 pmaAaCjP7xjyyuRV+6WO5dRSt6E9NpmO+3o3NXfDVlwZG6T1zEbREG/utb3mcv/BjwA==
+	bh=MFtve3th1bLdMzWhMualJPSTAJatOMlkGFx34iEDwOc=;
+	b=W2692s+od6th42M0WkyiT5VTRfIueX7M8Oh3v3ICHBMiULr3xqBxBLJv+s8wLQLrr0UF
+	 4S2lQYYKmoEYjmiqPHAnWLMRNR9YjUVkHXGhhQeICTq9drVgLnUYO61315e+iLFKuz+Yg
+	 CTDwaDh2lhwZLoCYoJEFA4C6v3RAH+bwCIsESqcn9Ve3r1+bReQVa9EXmmhZKTRpTeO6d
+	 jX8NTu/T3tNy8k2kzi8k1QISolkHRGacD7S3/ljIdJeK5lEVYUaJZxO1xjCCkiMNAR3SM
+	 aqv1yWKWmTUJ3bxY/oeFxQM1X1s8zFzE+Hsrn92ucvQDGRH35ahDKpRBbv7h0q6Y9kQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=viajhp3K;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A3cF1xCX;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A683D606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:37:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A683D606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB60A606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:39:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB60A606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=viajhp3K
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8e18ee32ab6so1345429b3a.2
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 03:37:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A3cF1xCX
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8f29820c39fso123753b3a.0
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 03:39:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798112263; x=1798717063; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798112345; x=1798717145; darn=vger.kernel.org;
         h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1Od94xy/I7LXj/OEFabehiEdXUxVfgrAQZeHdA0TN5Q=;
-        b=viajhp3KKI16wE+rCuEJ7u9AJGQg1TMkfdpUoXl0+dueZo4iXyFkSIm6QKDF/M9Bb4
-         I6pdUp0hBTtb/hU5GrIExwvThxkbQxqEwwk5OQW+YkbrawrkauhmIaoG3+OXbjpqb452
-         Vl3s/sXofLQskCltNYzFmSeo5UDBy3Ccg2x03XbeO9BIfl3Wgzte2F80slLKcJGl1a/7
-         Wh5c4FTCwAoYpRTjQrmQO+uPppIycQv9a+A0z6TSEuImjAWj7707EncbZmezenh/+ML3
-         +xCu4HtpjYo6EM+TQqPY1imfjn4XMdwJqzL9VZrZ9rg2hb3K47dCoJFRY7poH7OF9F3o
-         P0xw==
+        bh=MFtve3th1bLdMzWhMualJPSTAJatOMlkGFx34iEDwOc=;
+        b=A3cF1xCXVVuFDPMzrMJrY8VNAbK7dZZ5N3wXTq5VRsgn1f/eDDpkBlbi8gNweyKe6u
+         zL3T3/9os9GHggMSwbyLIs812uzVSYP/pN3efWqveMn9vdOvhJu+KTYt2UVsKsiSQmqq
+         M8SibM8sfwBrPqGXdlpAVihxovd57015bACYtW6PUXvCogl2kqn2C+Hh+UB07xH9AMkZ
+         M4PCHCG6i9GaxtdVM+1IdCABEF9heWUBxcLXbXEo7h82r9/oysWzuxdmCR1HeYGKhFkD
+         PLkRjPYOCuzhVk9TMG/UJWn3R7a7Y34MMIgKf+1Bt30HiFG9t0BYa4ieaCKjEkrwE/Ri
+         WEjg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798112263; x=1798717063;
+        d=1e100.net; s=20260707; t=1798112345; x=1798717145;
         h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1Od94xy/I7LXj/OEFabehiEdXUxVfgrAQZeHdA0TN5Q=;
-        b=Eq8cwbESZUuvd0A92ym9/OaPKiLVCURLD9R8X3ECc7rY8AwGvWOouxGqikwfsM16T8
-         zKyQAqeGV4XpPxAj691q/t2mbmYMnDHZbfUE0dQJCNxSvazbpHo4rfriAJRFaPSlhBX5
-         Zwin1rtuTevnLEmB9fpc+UMQ5cuRK+Af34o9YsfIZGA7DwS3dEhkpC3zQ3oG9tFR4era
-         C2X8FsvADv/Ltl6tvjBDdtYMLMce3NeEZ5JTT4Ck0l/x/5e+CWiRlsJVqP+ORhFLP0IL
-         +TaRHBbMMpc2RKOr7WX2zx6EKmuTkPHLXMgX/jr+HpjpTGERTex5oSk/bDrjwH8lzG4U
-         nKrw==
-X-Forwarded-Encrypted: i=1; AL+hErGaa8TdfdV3Ho/33YEmK6mhdP1qEWrO4j+jNUs3utsVZNY/Fry2V4jCr1PHxxdXVFU96xUQF3+EuPePI8o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFQpCMizNyq31/rJvIPS0S+2uwAmAS64D2kDHyaq0p4EBCDVyZ0
-	GpgXAWstAa6MyVm8G+ypr/s0vlvwM51ddjcXG0HL0sz5F6RVCIEH/esC6q9sNGjG
-X-Gm-Gg: AZFdTZfPZ6vQo3t1nsiGZSrFHWxsZypqcaQAos3+/mtRc+15GmnRPBuuuzR7bOx/vzP
-	s0AW83zT7kgi19Nr/9yqdJV41/lLqvMdmHTjI/LLoa8QKHJLhnNlzy6aAYS46NYXspP0DuGKnNi
-	dLR43B4Y2cDT1QIImf+HClF8adzmh+DIlgqIa9WXUaOu08oMAOodqJL9zFMU6X1pw72GWWUcFkX
-	oP+O9qsuhpbj1/670yok6rGutJpLWuFmTlZCwzM7zEEFT7mVBRE7PTLNhV9xTbjvJAsGyk+bCB5
-	a+GTwCoWUb2K5+0v33g/cAN1qm/POqkYFulO16mlBQgEXpZkxevgasM+zz9c5GANkfJtwbnBJZh
-	KVxzjcGNRkkoH7c5/T+K0YWGekLExX+NhNAl4s6K35AWrBrnhwYquStMupdCXP/Rp3KesKyM7MM
-	GqY38Hik8YlZ4ZPv7oHFLjVR6eSyBKN0FtPTf9XR4/byL/eWux+rNZl2dywhQ0afoizxSehicxw
-	EGTYXg11I+bJQN3drCk8WL48iz+kVmD33gx5id9zYKJ1OV/oDaQhCyEtZvo8scybI503VkYQFXT
-	+E3Kwuz/M6lpNHWwozKIt66CdH+cTRSeDYQZIKWgvGySMQLkMcvM/mX5zQEquQ==
-X-Received: by 2002:a17:90b:4ecd:b0:3bb:a3ae:9d1f with SMTP id 98e67ed59e1d1-3bbbb451699mr7610868a91.12.1798112262879;
-        Thu, 24 Dec 2026 03:37:42 -0800 (PST)
+        bh=MFtve3th1bLdMzWhMualJPSTAJatOMlkGFx34iEDwOc=;
+        b=UotF0//LaBVkUmgQ4lr/o5+PKHZ42I6jeeD83KlQzlfCdjKZBOVm3+AFCLeqQP7mcb
+         FqkSYc16ER+Gtpz+lbuN2JIF4ru+VvPWkctULPA/lOkb77xU8KC+KFGXOeQrfgah1FOa
+         lx5haP4yQPqiURkFUD/3E9CzwTsXofA+uRojHsgt0od0XWqEYpctytdv0vC68InJy/A0
+         ySP8JWzu9xLPHMeoM0wXUUfhC68ix7zjdf71o/eMhR4iP/m5QHy1hDdlgRXEa4t1XAqE
+         jPvERQvRCYSQDEWjgBZeZbVy470Zhmvw34tG8Bq/WuQkOa1GJgpmJ3BV7onxgeKkGHjA
+         BvTg==
+X-Forwarded-Encrypted: i=1; AL+hErHlgqTbOFxz2CqhYVOqEOqBb0umM+Ke6SnC4teMU9aQCf4nOHkUBjepPXlWRDZq/j4nBe6WffVp5cTb6MA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH292uDYhLeKqmIkJ2/N3mu9qSEBD35FVwx8POJC7oSLkMuWEPn
+	M3PBSfxxbupPEODxptvxCLFvdeN2WKoL+GLwNWot/M1brwnyZsgPd67b
+X-Gm-Gg: AZFdTZccd9DlaF492/V0tE+1hgDFfsRg/ZOp9spyXCOS4i5JcyUdrWzbpNUPPUsb9rx
+	2sf/L0cfjIueXamjktdQLwjQclEF/phB3ZW9n5wyQ2Ff7227ZmjgQaqTTZVGXxebE7Bx3IuvrZ+
+	qtmZb02d4uMY1LpUUe1Q+ji9AuuQZrXv0VXGF4exQFND4FLp+LkzM3ECUghC8m54vDYrQa1klaV
+	kbZZmU++SgTdTchKyhK90IiWL7CyhNWqheHE25H+qec3KbQic/cMM7+xwZcXBoCZGixy3ozAfsI
+	4Zn1NRDb86untmEnPfSPFbFIW+NKVG/sYU8RRQPgVOFAT9CukxPTsinUrePCw7C/eFRUxGxtGt4
+	vvAhzpKwYTmUdmEy7z04YSjYjB4TKAtwZGEf0GjMCxdzab0z008IDryqUei1WZCnEFVOvnJiOpK
+	1V41xaJcxfWF5m0m8r1S7t9BdSl5WpBSvVPJsruE78n5Az0EnJoXy+M655CpaTSFL3bcsM9Y1gw
+	vWj/+EzUtYdDfdIgZDEvg6VcnMNT3iwGVuz7+CQsm2BAViywB2rf7bpPqEFBnzBt8s3DBpijWbh
+	WlesfKGogvh8HJMjKrW0cg7p6pmKrilC63iu+Cj5FkYwzaa2/ZNee2JjYoZ6Kg==
+X-Received: by 2002:a05:6a00:4396:b0:8e0:3da7:811c with SMTP id d2e1a72fcca58-8f274c64e8fmr7366444b3a.11.1798112345127;
+        Thu, 24 Dec 2026 03:39:05 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6f38fab0sm23002919a91.1.2026.12.24.03.37.41
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246264551sm13015994b3a.30.2026.12.24.03.39.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 03:37:42 -0800 (PST)
-Subject: [PATCH] i2c: pxa: recover the bus after a timeout in polling mode
+        Thu, 24 Dec 2026 03:39:04 -0800 (PST)
+Subject: [PATCH] i2c: stm32f4: stop the transfer on timeout
 From: Alex Guo <alexguo1023@gmail.com>
-To: Andi Shyti <andi.shyti@kernel.org>
-Cc: linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 24 Dec 2026 11:37:38 +0000
-Message-ID: <179811225892.3893601.9895985945747741274@gmail.com>
+To: Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>,
+ Alain Volmat <alain.volmat@foss.st.com>, Andi Shyti <andi.shyti@kernel.org>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: linux-i2c@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Date: Thu, 24 Dec 2026 11:39:00 +0000
+Message-ID: <179811234022.3894394.12417291015487664109@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,34 +94,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 
-In interrupt mode, i2c_pxa_do_xfer() calls i2c_recover_bus() when the
-bus does not become free before a transfer and when a transfer times
-out with an active message. The polling-mode twin does neither:
-i2c_pxa_pio_set_master() only gives up with I2C_RETRY when the bus
-stays busy, and i2c_pxa_do_pio_xfer() only clears the ICR command bits
-via i2c_pxa_stop_message() and returns I2C_RETRY after its 5 second
-loop expires.
+When wait_for_completion_timeout() in stm32f4_i2c_xfer_msg() expires,
+the driver only returns -ETIMEDOUT. The event and error interrupts
+enabled for the message stay enabled and no STOP condition is generated,
+so the controller is left in the middle of the transfer.
 
-If a slave holds SDA or SCL low during a polled transfer (used with
-"mrvl,i2c-polling" or platform use_pio), the bus therefore stays
-stuck: every retry and every later transfer fails at the busy wait,
-while the same condition in interrupt mode would be cleared by bus
-recovery.
+This happens when a slave stretches SCL longer than the adapter timeout
+or otherwise stops responding; the I2C v1 block has no hardware timeout
+of its own. The next transfer then fails in stm32f4_i2c_wait_free_bus()
+while the bus stays busy, and a late event interrupt can still act on
+the message of the transfer that already returned, reading into or
+writing from its buffer.
 
-Call i2c_recover_bus() at the same two points as the interrupt path.
-If no recovery information was set up, i2c_recover_bus() returns
--EBUSY and nothing changes.
+On timeout, disable the interrupts and request a STOP, as the interrupt
+handler does when it terminates a transfer
+(stm32f4_i2c_terminate_xfer()).
 
-Fixes: 7c9ec2c52518 ("i2c: pxa: implement generic i2c bus recovery")
+Fixes: 62817fc8d282 ("i2c: stm32f4: add driver")
 Signed-off-by: Alex Guo <alexguo1023@gmail.com>
 ---
     
     Similar fixes:
-    - f8160d3b35fc i2c: ocores: generate stop condition after timeout in
-      polling mode (polling path lacked the timeout cleanup the IRQ path
-      had; same shape).
+    - f8160d3b35fc i2c: ocores: generate stop condition after timeout in polling mode
+      (timeout path returned without generating STOP)
+    - rk3x driver, drivers/i2c/busses/i2c-rk3x.c:1109-1119: on timeout it
+      clears the interrupt enable register and forces a STOP; same handling
+      as this patch.
     
-    Build: Compile-tested with x86_64 allmodconfig: drivers/i2c/busses/i2c-pxa.c.
+    Build: Compile-tested with x86_64 allmodconfig: drivers/i2c/busses/i2c-stm32f4.c.
     
     How it was found: by an LLM-based static analysis tool that starts from
     existing bug fixes and looks for other code with a similar bug pattern,
@@ -125,29 +129,27 @@ Signed-off-by: Alex Guo <alexguo1023@gmail.com>
     runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
     hardware.
 
- drivers/i2c/busses/i2c-pxa.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/i2c/busses/i2c-stm32f4.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/i2c/busses/i2c-pxa.c b/drivers/i2c/busses/i2c-pxa.c
-index bbc5a6141b0b..58a2ff372789 100644
---- a/drivers/i2c/busses/i2c-pxa.c
-+++ b/drivers/i2c/busses/i2c-pxa.c
-@@ -1186,6 +1186,7 @@ static int i2c_pxa_pio_set_master(struct pxa_i2c *i2c)
- 		show_state(i2c);
- 		dev_err(&i2c->adap.dev,
- 			"i2c_pxa: timeout waiting for bus free (set_master)\n");
-+		i2c_recover_bus(&i2c->adap);
- 		return I2C_RETRY;
- 	}
+diff --git a/drivers/i2c/busses/i2c-stm32f4.c b/drivers/i2c/busses/i2c-stm32f4.c
+index 48c95e09e86e..5a9bdecf97b9 100644
+--- a/drivers/i2c/busses/i2c-stm32f4.c
++++ b/drivers/i2c/busses/i2c-stm32f4.c
+@@ -706,8 +706,12 @@ static int stm32f4_i2c_xfer_msg(struct stm32f4_i2c_dev *i2c_dev,
+ 						i2c_dev->adap.timeout);
+ 	ret = f4_msg->result;
  
-@@ -1230,6 +1231,7 @@ static int i2c_pxa_do_pio_xfer(struct pxa_i2c *i2c,
- out:
- 	if (timeout == 0) {
- 		i2c_pxa_scream_blue_murder(i2c, "timeout (do_pio_xfer)");
-+		i2c_recover_bus(&i2c->adap);
- 		ret = I2C_RETRY;
- 	}
+-	if (!time_left)
++	if (!time_left) {
++		/* Stop the interrupt-driven transfer and release the bus */
++		stm32f4_i2c_disable_irq(i2c_dev);
++		stm32f4_i2c_set_bits(reg, STM32F4_I2C_CR1_STOP);
+ 		ret = -ETIMEDOUT;
++	}
  
+ 	return ret;
+ }
 -- 
 2.43.0
 
