@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798082950;
-	b=H1tXRF70FGN0C183w5jNxMcmAbVdsCLGCs2i69rIJbFoplBQsWKxU1zE/f6QGVQQ+Ouv
-	 2/B54jsi2n3qrB+D2q8HZo3js0FlAgv6Grmx0G4hBuJ4JUbgJac2+f0KBv/mN4R0dJLFW
-	 XSzlT9JqHvW/D/kUJ76YhZ23oz6W96nlzCnjDfi7o63O60X2kBUmzdj9liuW44lq4nYq2
-	 3lxGW40kQnRQR59eyw2M8eaxpKOrWQsL+pCKmvSy/zv+QMHgyK7QN8AGTARVR/oCz/OUY
-	 F9bB3g2BGVw4rIWez5sZJB743SeDJ2Q3tavA+CdIGjvPP3EsT9NU+3nfAWlOZ7TFKUw==
+	t=1798082969;
+	b=B6BuSxpR4GdnAp8cvikkIVjpTSZ1VbM5mf2xL1l2nhY7aWnBM0boZ3Zxf22Hf8/o+b6R
+	 m+bO9q7YXrDdloUQYupn8dtIAsstrwgGFsdbbkcT+kFJY/FRZBupbmd6XytajqE4IihzG
+	 VxpjB8CVI2XeuVd/fKkxBNFAQZvy/umNvVrIZZlC9BiitpKyfx9tx7cnZp/bQeaUw/I8w
+	 ISig34HZ4TcLfuosnwaAKxcib8+dEh2swSMzsO4tvpTjvRSl02Ooy7QebMn5CEtSZHu1h
+	 +5yZeCETF8BB1Q8vl+QOBipsSEKjZ+50Uxs+6RpLOUqcPUBT3h3v6X696HYqqWpdYbw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798082950;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798082969;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=oNhRfmV4PMsw53nIVds3GseWufR+b8pCsDsTrqJn5J0=;
-	b=qb7FlXvVfSyzrX34WD0nwdCzkYdIdIXazSzQ237mh8fVwzLHwVl4Abg9eNcRiIj3KkJb
-	 AlB4w7hHO8dCpah1xuSh8bM70H4wiXdlKIEH1Tz7tFBwnImE/StS8V4QRBamaRr5hROAa
-	 2+AnZ76TklCq28ok6uSlJFz3C1YraFcGy24qUY5mPSmOS4bmJbxE3su3HaSON7s+8e8sa
-	 wVW0Aa4JpNfDXOTp1oBx0kkeA/3nHB7LYlvYOslLbV+fUb904YZZk3LsCjphwCXAo3uz8
-	 6kMBf+G6+r27XyfzUeqyVj2mf7dYJK17aML1XreFEWhPC9YHIaPdAZM9sxFoRPTV+dQ==
+	bh=+YBWrnrJzHzu0xxlmgk5Vt7fmCi5oFLBPP6CTgWX9Hc=;
+	b=P/cw5RfkOl0mW0b125e9rwpSFfhYRUd6/eOe0WFuY3M4Tbd0rAhOs45PDxzfUc0gZ2DF
+	 Fj7ghNlt7szUkubx8KvjDo4JyBaVxrJoybn/mK8tjFgnSEnfQGfxG0D0aMq8xbjUT0XJl
+	 KbUVBo1mO7n6OJ+HU7JKKKZe3NfjI1yHJJ4E/yK/MvfVuQ/ljs3mwrFpTug8Jtf7Y7UOj
+	 M2Wzua1hstNQxASuaAsJU9m4xUmwYf1L+2X1aOrzkefc17NlhLbDG12tt767cM8X8pZ8/
+	 Od5uzCPqNH0GOkywQgEAfm/YQUuj/McTA6kvFYRrrMXv72ebQH6F13BP/RWjQmXORoQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tslihvme;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=StZOe9Eb;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 379F0606A68D;
-	Thu, 24 Dec 2026 03:29:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADA4D606A31F;
+	Thu, 24 Dec 2026 03:29:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tslihvme
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=StZOe9Eb
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798082949;
-	b=G+77JBck5KImMGURdGtmJ6g2HjDKlA7U/7Z7IWXdLZj49SCCgTn56YTj3LYIlSh+Sr+p
-	 wR3vjFVHocJGEo6+0T9NJu9mz0hEoenjfAdNqORTduO8Iq9Ra6HPqSJ8L6ecj5fF2WVfX
-	 v0r+ZC7LBusIFGJ7m54e24DcYpB/PiYot8BsJ0J3S4MO3Yg0A5B0PeFlBR9A+gIeZZrBW
-	 OcbjlZTQnsXBIk3k+796rtUJlksG8c8ICBNAnEzrdSsUhL2Kuzcl1XkK9EWG4n//Kpkom
-	 wRE881qbth8uhPHzOxmn/E9iwAYXcsCQC1U1S2e2KfKwJqZZrB729cTEdttss9SDv8Q==
+	t=1798082969;
+	b=cQM8rXghNDuMudnI1kwqGsocPa8cTW1jF1Xl3d8dSvtisAu3e+5hkP2eW1+PmWxymQ9d
+	 u5oVM/bsAXaxIpVBz+TJJ6JiO7A/YfqMHpeLIAbybdG4R1329CY1ZquUGET6nuXthxxMS
+	 OMwJMTclgw6+Zxjl4TEBY+FTCmrL6l5W6pJAQaNQ0tKVJ+hbKq6wGsD/aeYhUJ07UqEBf
+	 5Oc6TVimIoXVnrvuuxUAXlUwgIgp9MMFIqIymbdBAzzGEzp3LFVst/DGERdDGKIJKyJ3x
+	 thy7OLPwlZ/ON2wRQPOX7ynmTzzXubNgbBgdd1QXGElODuM9nPGPDvfn5ryyL7+miRw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798082949;
+	c=relaxed/relaxed; t=1798082969;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=oNhRfmV4PMsw53nIVds3GseWufR+b8pCsDsTrqJn5J0=;
-	b=xqps9C4kl/KzfAdZS9Nav1UtaHdDi0Xf3emB4CNePRiAn1xwJuyNol0+qPGWsqNWPTyJ
-	 rq8AbGaAn8uW/SgQOV7AG8GRV7NimGBc863NYFUYOTEC/cbTyqe/R56hi6dA7y5qYw++I
-	 NMTqSHSUf4hxocuSuV2GHdgs4MJPgTofVfWF4Ud24WIVeFLSdpcSVgrUJ38B/h8GFrkvb
-	 LEjFNpAPy4U1rHdg5IO2tcGyJpuWoG5LDE/sT/Ug5RPGMrBsS/BG5DbiII67byXs2PsY7
-	 RSBPYpK3lp/4vLN4UIzlHoWI2Fbs4QDeUQdUEYqdYmzwZbn8DdbIWrotWM5N77bTGkQ==
+	bh=+YBWrnrJzHzu0xxlmgk5Vt7fmCi5oFLBPP6CTgWX9Hc=;
+	b=Jc1wqr1ffJaGpFVCDdn+xYwiW52BYE+QsrLbMS0V9Itb1ibv1rvPWGwCvY+ctG2hcN1G
+	 l8aTXqUE5at88ptzUFBTHF9UtwPIgKcsy2m+4MjPToO7+Km1kkSLeYeESwv6uUU2Sc92D
+	 JkTEm2pDf3G20GuB8SBVSasMcNR9A54wLq/pgR0NT08HYzOhwRGgbOYkkhBeZyL/xhjTz
+	 qn01B8JhJeO8UycAWAOWNtN59ZHLFPn6wE/bDbtwZxFxCLEJ+2nMmr+PGx/O1RYxhGPj3
+	 RzBjNdr/b8pKcAt8p7IEvt5Gq+x7Oj/xZNosGfo9+oof6SNKGcEwHLmfTjkh8J7RvmA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 34EDC1F000DC;
-	Thu, 24 Dec 2026 03:29:09 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id F29C11F000D9;
+	Thu, 24 Dec 2026 03:29:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798082949;
-	bh=oNhRfmV4PMsw53nIVds3GseWufR+b8pCsDsTrqJn5J0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=TslihvmeIk3QP6B8jAnJctd0iAlyiH9pCDdA5riUmpsI3XctUU+n6PKyV+rAJacSb
-	 hapeq+p3noUjASOhmwPfLJlK1Oe11k5CdwKyqcGSbRA2mpPltxv6i1tridVFB6sXRB
-	 Z+dhDMGxs6Y/MUSbqRGaUrzGS6UvECDJt790c3lfbDk1xK/28YcIJ0WW5sRKhCUNHV
-	 cKocbZz3BG6OVZYwUXVV8GdexcomcsdcBt6CaCZIoq9LWPMuhrkx5kiBmBSbUZLXVx
-	 u9Uxtpfov6aYEosAjiTqOFcsq0MGCTDupKhiHO5pUC2y5Isn1aN39HJcTounlgxjE5
-	 2u7oZBMntzhrg==
+	s=k20260515; t=1798082969;
+	bh=+YBWrnrJzHzu0xxlmgk5Vt7fmCi5oFLBPP6CTgWX9Hc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=StZOe9Eb6XxsT+pg144ONmSzmkyepj8aNCQiMVyZJ1+yD/MNCxb8OIr1LzOz2InLh
+	 Py1CHgnFnmaWcN4bKyvxYMBit6bP6x6sQT9SSUHtKOXEMlLj412HB4aa46OTsmP1r8
+	 g7XxekbKcWwtjoMMEOODGEpmoxr+nWzJux58HFhGLqNKB2YB/WC/ZjXU4qFHT7YYOT
+	 K0F7E2M12johAxsQVOVOzRuKDolNvnxf+x/66+zRu/r618wGYULBKVR+h2n3g7z2de
+	 myVESZ3DCusYxuIZf6fUHy5cvIEqE64WFfDay+t3VjhZoXg8aYg3jiql1BB2YjDIun
+	 tgjkeA2qEOnNQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B7E2E5731C;
-	Thu, 24 Dec 2026 03:29:08 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 82E24572E9;
+	Thu, 24 Dec 2026 03:29:28 +0000 (UTC)
 From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
-Date: Thu, 24 Dec 2026 03:29:07 +0000
-Subject: [PATCH v2 3/4] media: i2c: dw9807-vcm: Add power supplies
+Date: Thu, 24 Dec 2026 03:29:15 +0000
+Subject: [PATCH v2] drm/tegra: dc: Drop the bandwidth of planes detached
+ along with the CRTC
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,22 +84,24 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-b4-dw9808-v2-3-bd526d8a1176@enser.io>
-References: <20261224-b4-dw9808-v2-0-bd526d8a1176@enser.io>
-In-Reply-To: <20261224-b4-dw9808-v2-0-bd526d8a1176@enser.io>
-To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
- Mark Brown <broonie@kernel.org>, linux-media@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Erik Peterson <emcp@enser.io>
+Message-Id: <20261224-b4-tegra-dc-bw-detached-planes-v2-1-5696cf072d10@enser.io>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42PQQ6CMBBFr0K6dpRpUYkr72FYtNMRakwhbUUM4
+ e5SvIDLN/l5/88sIgfHUVyKWQQeXXS9X0HuCkGd9i2DsysLWcoTopRgKkjcBg2WwLzBctLUsYX
+ hqT1HOJ6VrrWqbClJrJIh8N1NW8Gt+XF8mQdTytacMDoymKA9dfmU8eB5SrBVSok51LmY+vDZZ
+ o6YZX8vGhEQuEYmUkilwiv79em960WzLMsXNjg9SwIBAAA=
+X-Change-ID: 20261122-b4-tegra-dc-bw-detached-planes-573a8a34d02c
+To: Thierry Reding <thierry.reding@kernel.org>, 
+ Mikko Perttunen <mperttunen@nvidia.com>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, Dmitry Osipenko <digetx@gmail.com>, 
+ dri-devel@lists.freedesktop.org, linux-tegra@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Erik Peterson <emcp@enser.io>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082947; l=4281;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082968; l=2595;
  i=emcp@enser.io; s=ultron; h=from:subject:message-id;
- bh=Qi8HLK8PjDoo3pRWEC76qxKxhxTM+5RWOn/vOeAQbq0=;
- b=rtUv4hbsjhWUii51sR1lE6ZrBsH6uuRyHSJx9rCnpg/u+PPkND1Px+Fvi+z1ase5tbCf5smw9
- lyRyb1vbD8BCfGp1Rj3RIZRsA5HAhCi1tfLudigUnSxaSPzWhLu+Lsg
+ bh=uhfiSJJkXw9rJ5r4ifX9JkNjafiU7BcijiCKvV+1jVg=;
+ b=oX9QRxiIpAsM+eHVpyC6CJlIvtEoYZVrhZY37c2ZOnTchMW2KphRIKexp+qYEkeab5XgqnRf5
+ MHb2wTqfmRSBd+BIrwJTb24xcLbnFAYzwgiriwHzI5X8b9be/5wutAQ
 X-Developer-Key: i=emcp@enser.io; a=ed25519;
  pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
 X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
@@ -108,136 +111,64 @@ Content-Transfer-Encoding: 7bit
 
 From: Erik Peterson <emcp@enser.io>
 
-On boards where the actuator's supplies are switched, the driver must
-turn them on before it can talk to the part, and today it never does.
-On the Samsung Galaxy Tab S6 and Tab S7+ the supplies are shared with the
-rear camera sensor and stay off while the sensor is powered down, so the
-first write after an open timed out and the runtime resume failed.
+When a CRTC is disabled, tegra_crtc_update_memory_bandwidth() removes
+the bandwidth requests of the planes in the new CRTC state's plane_mask
+and returns early. That covers DPMS off, which leaves the planes
+attached. Userspace may instead disable the CRTC and detach its planes
+in the same commit, as wlroots-based compositors do when they turn an
+output off. The new plane_mask is then empty, nothing is removed, and
+the planes keep their requests while nothing is scanned out.
 
-Get the "vdd" and "vio" supplies. Without them in the firmware these are
-dummy regulators, and nothing changes for existing users except a 5 ms
-wait at power-up. Resume enables vdd, then vio, and waits before the
-first transfer; on a failed transfer it turns them off again. Suspend
-turns them off in reverse order. A failed power-down write in suspend is
-no longer an error, since the supplies are cut anyway, and an error
-there would leave the device marked active for good.
+On a Tegra Note 7 (Tegra114) under sway with the output off, dc0 still
+requests 245760 kB/s average and 1098832 kB/s peak from the memory
+controller, and the EMC does not go below 102 MHz.
 
-On the Galaxy Tab S7+ (SM8250) the lens binds with no bus traffic at
-probe, opening its subdev powers it, and focus_absolute 0 to 768 is
-written and read back before it suspends again.
+Walk the planes in the old CRTC state's plane_mask instead. For DPMS
+off the old and new masks are the same.
 
+Fixes: 04d5d5df9df7 ("drm/tegra: dc: Support memory bandwidth management")
 Signed-off-by: Erik Peterson <emcp@enser.io>
 ---
- drivers/media/i2c/dw9807-vcm.c | 46 +++++++++++++++++++++++++++++++++++++-----
- 1 file changed, 41 insertions(+), 5 deletions(-)
+Tested on a Tegra Note 7 (Tegra114) under sway with next-20261218 plus
+pending Tegra114 patches and other Tegra Note 7 fixes, with and without
+this patch. With it, the request is 0 while the output is off and
+returns when the output is turned on, and the EMC goes down to 12 MHz.
+Other Tegra generations were not tested.
+---
+Changes in v2:
+- Code comment no longer names a compositor
+- Changelog: figures measured on linux-next
+- Tested on linux-next; the test notes are below the --- line
+- Link to v1: https://lore.kernel.org/r/20261122-b4-tegra-dc-bw-detached-planes-v1-1-e81ecc31c031@enser.io
+---
+ drivers/gpu/drm/tegra/dc.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/media/i2c/dw9807-vcm.c b/drivers/media/i2c/dw9807-vcm.c
-index 840f08d698d2..f4448288b210 100644
---- a/drivers/media/i2c/dw9807-vcm.c
-+++ b/drivers/media/i2c/dw9807-vcm.c
-@@ -7,6 +7,7 @@
- #include <linux/iopoll.h>
- #include <linux/module.h>
- #include <linux/pm_runtime.h>
-+#include <linux/regulator/consumer.h>
- #include <media/v4l2-ctrls.h>
- #include <media/v4l2-device.h>
+diff --git a/drivers/gpu/drm/tegra/dc.c b/drivers/gpu/drm/tegra/dc.c
+index c9df14544ced..80e04c51f478 100644
+--- a/drivers/gpu/drm/tegra/dc.c
++++ b/drivers/gpu/drm/tegra/dc.c
+@@ -2127,9 +2127,11 @@ tegra_crtc_update_memory_bandwidth(struct drm_crtc *crtc,
+ 		/*
+ 		 * When CRTC is disabled on DPMS, the state of attached planes
+ 		 * is kept unchanged. Hence we need to enforce removal of the
+-		 * bandwidths from the ICC paths.
++		 * bandwidths from the ICC paths. Planes may also be detached
++		 * in the same commit, so walk the old state's plane mask.
+ 		 */
+-		drm_atomic_crtc_for_each_plane(plane, crtc) {
++		drm_for_each_plane_mask(plane, crtc->dev,
++					old_crtc_state->plane_mask) {
+ 			tegra = to_tegra_plane(plane);
  
-@@ -24,6 +25,8 @@
-  */
- #define DW9807_CTRL_STEPS	16
- #define DW9807_CTRL_DELAY_US	1000
-+/* Supplies on to the first I2C transfer */
-+#define DW9807_POWER_SETTLE_US	5000
- 
- #define DW9807_CTL_ADDR		0x02
- /*
-@@ -42,6 +45,8 @@ struct dw9807_device {
- 	struct v4l2_ctrl_handler ctrls_vcm;
- 	struct v4l2_subdev sd;
- 	u16 current_val;
-+	struct regulator *vdd;
-+	struct regulator *vio;
- };
- 
- static inline struct dw9807_device *sd_to_dw9807_vcm(
-@@ -208,12 +213,16 @@ static int dw9807_vcm_suspend(struct device *dev)
- 		usleep_range(DW9807_CTRL_DELAY_US, DW9807_CTRL_DELAY_US + 10);
- 	}
- 
--	/* Power down */
-+	/*
-+	 * Power down. A failure is not fatal: the supplies are cut below, and
-+	 * an error here would leave the device marked active for good.
-+	 */
- 	ret = i2c_master_send(client, tx_data, sizeof(tx_data));
--	if (ret < 0) {
-+	if (ret < 0)
- 		dev_err(&client->dev, "I2C write CTL fail ret = %d\n", ret);
--		return ret;
--	}
-+
-+	regulator_disable(dw9807_dev->vio);
-+	regulator_disable(dw9807_dev->vdd);
- 
- 	return 0;
- }
-@@ -232,11 +241,21 @@ static int dw9807_vcm_resume(struct device *dev)
- 	const char tx_data[2] = { DW9807_CTL_ADDR, 0x00 };
- 	int ret, val;
- 
-+	ret = regulator_enable(dw9807_dev->vdd);
-+	if (ret)
-+		return ret;
-+
-+	ret = regulator_enable(dw9807_dev->vio);
-+	if (ret)
-+		goto err_vdd_off;
-+
-+	usleep_range(DW9807_POWER_SETTLE_US, DW9807_POWER_SETTLE_US + 1000);
-+
- 	/* Power on */
- 	ret = i2c_master_send(client, tx_data, sizeof(tx_data));
- 	if (ret < 0) {
- 		dev_err(&client->dev, "I2C write CTL fail ret = %d\n", ret);
--		return ret;
-+		goto err_vio_off;
- 	}
- 
- 	for (val = dw9807_dev->current_val % DW9807_CTRL_STEPS;
-@@ -250,6 +269,13 @@ static int dw9807_vcm_resume(struct device *dev)
- 	}
- 
- 	return 0;
-+
-+err_vio_off:
-+	regulator_disable(dw9807_dev->vio);
-+err_vdd_off:
-+	regulator_disable(dw9807_dev->vdd);
-+
-+	return ret;
- }
- 
- /*
-@@ -274,6 +300,16 @@ static int dw9807_probe(struct i2c_client *client)
- 	if (!dw9807_dev)
- 		return -ENOMEM;
- 
-+	dw9807_dev->vdd = devm_regulator_get(&client->dev, "vdd");
-+	if (IS_ERR(dw9807_dev->vdd))
-+		return dev_err_probe(&client->dev, PTR_ERR(dw9807_dev->vdd),
-+				     "failed to get vdd regulator\n");
-+
-+	dw9807_dev->vio = devm_regulator_get(&client->dev, "vio");
-+	if (IS_ERR(dw9807_dev->vio))
-+		return dev_err_probe(&client->dev, PTR_ERR(dw9807_dev->vio),
-+				     "failed to get vio regulator\n");
-+
- 	v4l2_i2c_subdev_init(&dw9807_dev->sd, client, &dw9807_ops);
- 	dw9807_dev->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
- 	dw9807_dev->sd.internal_ops = &dw9807_int_ops;
+ 			icc_set_bw(tegra->icc_mem, 0, 0);
 
--- 
-2.56.1
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261122-b4-tegra-dc-bw-detached-planes-573a8a34d02c
+
+Best regards,
+--  
+Erik Peterson <emcp@enser.io>
 
 
