@@ -1,79 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798122446;
-	b=t6rCTvFsa30HCGwHjUW/cHmxoE6JWDbP3W53oSACdOG/NkOJxISSk5MzozubtIF4gItb
-	 GD77R2Gs7iaE2FTyCw6FVQ8TSWpK/N3VD9LAg4W+Yq0xRKoLKsIUldkiA5y8f/xxG2tmP
-	 JQR2oywo136tetVtM6vFB+Hibg2hEmNy/DzsAy7MX1mTRpRX0Gbo42mT3j7DkIJdyulqn
-	 uejaS21JsXJr1umVunj5plTQe055XMdXdHn3I6cT5l/DlYRBJJG+prAlVq/kWP4YwfZKT
-	 0VtCKfN63S/ab7eYb7bliY98hEcYMvbTv1F+N1p9vHkKMwzPAL8HwcUjuySnHS6Dl6g==
+	t=1798122518;
+	b=eu8mGr4MAFcxZnJESZbmRK/34dt2IMuwemRhLegSGZuqRqElvt9EeIPqWLlfa4E0h4UJ
+	 oMRx8UtzNnHm+ua27L7BtIjWEd7oJ3EiwMg5edNDgc+EnBwtoeyP4zrrweJr/ioygQp8Z
+	 rAx/XSyC3YjueQXVyMZnP1UNP05YrLqO5/QgpdQrK1KpU6x8lqfNtTIAL9THKpctCI27Y
+	 hA6qH7JaFHcCupkZaJCyIhDZw9C6VePWmmqxPaltGNb5GCa4t4R8+P3X5yWJgo1ifP4GU
+	 e/6/7GV/2HoyLBcVvnhq3OVWI/Ovug2gWAawBDHV+xpnGQ9Wb2j94024atnt4O8fmTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798122446;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=/Ekv+xBAka2gPCve13C+xT4k9A1vG7ZSeQFuMES3XsQ=;
-	b=5F+aBFW4oe1kyM5iYto6xjlaDNo0wyc+uhDsRyfkgG4OtWQTJ0bIHSpwdUa8tJ2gvcYg
-	 kJPkdnNKuFs0uTyjUzYVLgp2xHolq7+4cKFOIKVJm25r43pMM+oBlw0egcdJyc7Ny5V42
-	 PjVTeucjCdqksgelF3RuzBGiIPH08PB36SUoOysZ9sAm623xsrx0NUIR/62OMuS/kC5zN
-	 F8Ziu0TMwLpvidrafwERzVOHx1q4jEvEsY6Xd0+JMKE4gZ26mXtTdkToXsFD1glKgoeJK
-	 dxcm8WqoyvNfQfVq/hnq4mywgZES6Qc3kc4BtdypiPh0U7/VBOf7NAdMfWxqtmUxalg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798122518;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ogarR01+KGTKal4+P1e85zYqkrbZ5rm2aOxIUVMHtoI=;
+	b=NtuEXOAX4mFOiQz+yOccnAnGqqpmmvIoEvx2eLONvIYtqT9322YDm3G0MmD4Too0pPf+
+	 kkeeoHSaxnP5ffUdZdZaT78B2n46frLo9hXu1AB/VCOOHEzOTLUqpC8gNLGmzWJTNDvRG
+	 UgvH7qLjDcWNZEva5nZLEEe9Ae6prIsHhuUDOQUo3yvfVUnMtoCUEWUcF/BgO2CiNUlBO
+	 Mvg5orgQ9a1HNAqEDbqR/zX0GPGtjyqxUQ5ritkJbrhtT/7OO97AVo+zk3k6bMEv6PmlQ
+	 l2T0rU9+Qmw7HgK58a950INQot8vDnmAp4g15Zcp8r56A0mU02gnGsYoQdPQpBIohcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=ioMqQQkl;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v1BYS3Cp;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65470606A31A;
-	Thu, 24 Dec 2026 14:27:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65470606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E31F1606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 14:28:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E31F1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=ioMqQQkl
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=/Ekv+xBAka2gPCve13C+xT4k9A1vG7ZSeQFuMES3XsQ=; b=ioMqQQkl3DvA3+OkJqUqPx9Kga
-	xMwpP1wCw8E4rHiqgE1TlNiLAtTPxwV19ssjEKl4B4NQRqzsMVb44J5NJ4iVnhnaoPhZCOi7RBbHF
-	XzQkAn5QtZ5ca/ja/XIqw8aQnR7CmQxajzrSZB/CSo3oqBt8sPJ4qqEDMTmq/5vRvUu8=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xgjmf-006uzJ-V0; Thu, 24 Dec 2026 15:27:09 +0100
-Date: Thu, 24 Dec 2026 15:27:09 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: John Morkel <john@morkel.me>
-Cc: Christian Marangi <ansuelsmth@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	John Crispin <john@phrozen.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-	"linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>
-Subject: Re: [PATCH net-next v27 13/15] dt-bindings: net: pcs: Document
- support for Airoha Ethernet PCS
-Message-ID: <60bc3a0e-715e-4d63-bbb3-1e7cc2c537db@lunn.ch>
-References: <20261222-phylink-generic-pcs-v27-0-b8ad23a7bcc1@gmail.com>
- <20261222-phylink-generic-pcs-v27-13-b8ad23a7bcc1@gmail.com>
- <20261224123049.34460-1-john@morkel.me>
- <010101a2a8092d0e-ca6b6bf7-5ef2-4631-ae37-4140a04f1321-000000@us-west-2.amazonses.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v1BYS3Cp
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdb7bf1054so20309295e9.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 06:28:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798122516; x=1798727316; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ogarR01+KGTKal4+P1e85zYqkrbZ5rm2aOxIUVMHtoI=;
+        b=v1BYS3CpY7s1XM+a0wZ+OYVfK00DdYWXxALJoT4vvSCPjwQStJs0dMAETPRqdbnE64
+         wwCx9ynObjy9Q22sgcCzanRkms5+vq2wzuos8JDBSDc60F5lp+l2akPrEC9P/9kIh80m
+         e6SBoH2Dhzl8SQ4ziSAXlFNCtoGljOWApPNpwUFjf3MlResRQfftyHmuzmTXW9HUJpot
+         6/jQpq6B1vUOddrtjNpOl8UXwhAWcH9WjvAfLzsCqSyuq8dEkFoNNnw2PskokGIEBylj
+         CxJDusBGpea17PVKW7fh7ZDIbyGzzB+TznHuq8wwPr38xClXmxKAWDsdIYeKT7uKx24m
+         zfmA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798122516; x=1798727316;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ogarR01+KGTKal4+P1e85zYqkrbZ5rm2aOxIUVMHtoI=;
+        b=IONyRRtirGKYuMi9Z//gOjwiZNbVFkUXoD4CgdWMaIPDEBZNNIn/zcAx1QS9vLsX5s
+         OXlbpbuCePcGgm3fkvIg8r77O+1uixY6YdHHdBIqynNX9Fm3D4zlsPi1PfW2Ips59Xz4
+         OHN8jP6wrz8t/w3uQUfZYx5U5bK+MeJITxYn15gSYYkhRYA0i/k/fC5jAyKWb5BZkhXk
+         6Si50fMBWWtoK/9smdPk18eEH/AueFsTeBbR/8QRTXE3xu86aY4p6PhdSiQxljFe+4x5
+         Xuu2HvCqbQBmhcfkPVLOfpy9yiOnEgxXxOAeoYyieT8wmvYCtqQPhl0O2UGLeJAa8mBu
+         g5ng==
+X-Forwarded-Encrypted: i=1; AL+hErFu09uUBCrZ28k9HBFN0sDCt2riT7gznsy5c5YszrNpAgNcLUGmhku3ONNaNXwTgskFn1no8LH7FoeTNAw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF5eng3dkr4E+gjuUw+7kovfTCx9JXl5b3uHBaybzbWgWCybA/O
+	W1Qwba1TSdEKMfLXjUbEFVlY7kiFdedlKFPo8eVnKUwkZydu3sRMlPU=
+X-Gm-Gg: AZFdTZfLsDvx+f86z/hSehzypf3Qmvq/iHsDRkOfXolrD7BKNX5e3tSx9dlpZQYj6kr
+	o4IOy5CsCeoMsPRswy1ehaj864L6AH8IodSov5J2HHe1VR8QYEJmnyonGYCs4LTg/M2c+iFmzpr
+	PQsIdiv9FZA4AQX1TwTgIz89b/jLVF4ma6+f5puIy0RhlcEkgJ4ZZCLG3UFFfYEor5luTi0L9Lb
+	M6qWqlx4uX5TED6i/8FAWfnm1YmjlW8tzV80Fg7Bmbr9zyeqhO/62KgSz2E2trSQDRLoVZ2H0EA
+	yIkj7BmCHJCnQVwkus58g/qY2DpaMs2O44O67OrF5cNp/OaKB2hQaTRB/LozI1ZDmNcFuNQ3U3g
+	AX3zVTa7YVy5aGSTi3DlnH8Y3OKgi7+ufRE95XApPnakpR+jTx1ftaaSuGEES4j02kxAgRO6nkr
+	dNYNOcaamRt8/b9Tt/25Z1wI2iV7g8XyylC6LsVYRI3abofaEfYSPnu3b8AXrBzZPqyeGz3MYQ9
+	phVBCJKoEp5pr4f5omkNhCbsvBAyEFaDMjwTFMLLTS243XvyPJWw/raXoYGkuMYTkt5CJdrorcB
+	B/SRrUdI0QA3rboMJ9Wx5WmFAOxRP+Xh3HJ/
+X-Received: by 2002:a05:600c:3b8b:b0:4bd:be32:98b2 with SMTP id 5b1f17b1804b1-4bdcf891323mr137255755e9.9.1798122516188;
+        Thu, 24 Dec 2026 06:28:36 -0800 (PST)
+Received: from localhost.localdomain ([2001:41d0:303:db6b::])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f14e68a620sm6314309f8f.2.2026.12.24.06.28.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 06:28:35 -0800 (PST)
+From: Tristan Madani <tristmd@gmail.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Tristan Madani <tristan@talencesecurity.com>
+Subject: [PATCH 0/2] perf: Fix ctx->task use-after-free in two callers of task_function_call()
+Date: Thu, 24 Dec 2026 14:28:25 +0000
+Message-ID: <20261224142827.762700-1-tristmd@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,34 +106,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <010101a2a8092d0e-ca6b6bf7-5ef2-4631-ae37-4140a04f1321-000000@us-west-2.amazonses.com>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 24, 2026 at 12:31:43PM +0000, John Morkel wrote:
-> Hi Christian
-> 
-> Thanks for your work on this. I'm working on an out-of-tree GPON
-> driver for the AN7581 in my Quantum Fiber Q1000K. It uses the same
-> SerDes as your pcs-pon instance.
-> 
-> > +additionalProperties: false
-> 
-> 1) Could airoha,an7581-pcs-pon leave out the "mac" reset?
-> 
-> 14/15 requests "mac" and "phy" as optional exclusive resets, but
-> the binding doesn't allow them. This also came up during review
-> of v22 [1].
-> 
-> OpenWrt's an7581.dtsi sets "mac" to EN7581_XPON_MAC_RST for pcs-pon.
+From: Tristan Madani <tristan@talencesecurity.com>
 
-You don't need to worry too much about what OpenWRTs .dtsi file
-has. Before such a file gets merged to mainline, it will need to pass
-mainline quality standards, which might result in changes. So we don't
-worry about forward/backward compatibility with out of tree DT files.
+Commit 6f85bca6e8f03 ("perf: Fix use-after-free read of ctx->task in
+event_function_call()") fixed the stale ctx->task dereference in
+event_function_call() but did not touch two other callers of
+task_function_call() that have the same pattern: loading ctx->task
+without a reference and passing it to task_function_call(), which reads
+task_cpu() in a retry loop.
 
-Also, in theory, out of tree drivers do exist, but for mainline we
-don't care about them, or take any account of them. Only once merged
-into mainline does backward/forward compatibility kick in.
+perf_event_context_sched_out() can swap ctx->task to another task
+without taking ctx::mutex when both contexts are clones.  The original
+task can then exit and be freed while the pointer is still in use.
 
-     Andrew
+Patch 1 fixes perf_install_in_context(), which is reachable from
+unprivileged perf_event_open() with PERF_TYPE_SOFTWARE events.
+
+Patch 2 fixes perf_event_addr_filters_apply(), which is reachable
+when a PMU provides address range filters (Intel PT, ARM CoreSight).
+
+Tristan Madani (2):
+  perf: Fix use-after-free of ctx->task in perf_install_in_context()
+  perf: Fix use-after-free of ctx->task in
+    perf_event_addr_filters_apply()
+
+ kernel/events/core.c | 47 ++++++++++++++++++++++++++++++++++----------
+ 1 file changed, 37 insertions(+), 10 deletions(-)
+
+-- 
+2.47.3
+
