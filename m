@@ -1,47 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798092788;
-	b=4wCjl2ZSNc+OfieFBl/H8LNUUbFGfaTVWddwqSs7NugzWXGCwe0+zDSmS633nCYDVOH3
-	 4QgHiGeRU1rmSYCXsGxJbQwp11GyiL+xUaZOJ7WfIOFqu7oa6CZi3afHbqiOfRcJk5i4w
-	 +cM5qjJ9Qug3js9zXqKTzkQufRBmK3NBzO28tHryUJxyVhwXZ+yyag0Qb002/TUx8KMaG
-	 dR0EwANafX8L36BhWLVJQqmskV3ePEWOViQj1gIswCtyISCzM34DYDSGbD2gr55sdpuOk
-	 ce3ql9taEyMx4xe9iZ4rcN0WZd7DXvTPk8JAgw801lmuGGkzm2XOSFcekTlX5+kQTFA==
+	t=1798092791;
+	b=wzpXqbFIutasX4uUPcJ48vIfdPl5WVhM6cyTm0BxF4RPDr6lVRrfbdLjS/C4nzTPpumn
+	 ux1JNDivxaAvWRnOFb20f2hQ1zWcR6OS/U/io6bK3WzQFUFhhujyBsK6UJFIE1RaUAXKz
+	 3Dk6PHax6sbZoWpCV1A+JzgL+8Npw6f+1btQtBG2Upeh9Fr/+wrg0hQCFBNpajWDjQogx
+	 CNpKG425bv3C9CiziKPgaHkkQ+AFFn+OSOABv3YG4vsIaPLOZFmnJ7/+L4rc7TKHEAl52
+	 ft2k5f99g0HuZcJDTcMF5RyEQDg5d1L9t0MhOCmntxONkgJ2M+/qrO8gXMyyb739dRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798092788;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Ldg0BVYJSvRCeFwrrTDGHeCBBOzsUb5vwKPXKZ0cgnQ=;
-	b=sEkPS9W4vme5G/Bem0VqYyntJnu/CN3ABWGeU2v4yt7xdqiSns4eB2pIFYiVx6eTijbQ
-	 KzPy11TF3d6kD7ZrCN3PqdNcG4NMV0kIXUMdh0QTdCNCuYVj849XSeshqMA/UkngwZXiV
-	 WEwLJukoDIQ2R+dakxPs6kFmAtly9e60tQ17shD38yd/7W5QkDn2Pga6LqFLrHf+dqBjF
-	 V7uMyNkwEgZfwCHZM+i2wDvbvRqKOtfCMcXUi+qHPhsJUNVPMJQS3iqXcLRjGrm7KElCz
-	 tfKQh/WghmOfRcSd9B67DAEPBivtUH6l9rLqxklpqBnA5cD8YJ2s7xxN+H4L9oUN7Gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798092791;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=hr+QjphdGil4C9JuD4k2fQ+1ErZHQS0PvfjiUusRL5k=;
+	b=UhIAoL8xAxpgabFzxOlAOt4vpmBvkFvnAQY74PTJnNbxqEpVhVqV2Cs9s47Y4lwZq+V+
+	 RnsggDmboDpEXLMtU3T2PoaIx9PsoGXmh0M2I78CntoFO/I8UyNNO1ANo5YIck1AFItB9
+	 /lqC/miXt23v8Zo4GjEIXbUff83fiEeriWp0MDuKN+oE3nEfVQh9PPEdlk5imRBuzRBdz
+	 uebyhwv0t6IhmurWyHHUb9aKQtfQMwBTWa8K2DHWyL5zdGcQf5wMbcdSBIIVMNuah3LRL
+	 MHltAw6c7/Frr48bhtqbChR3SwzJXNQ/cGO/mf+8RlWP/ckqdzypyuzjxNmlUFEea0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="V4/Y4Mbj";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nOUw9LZV;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A41C4606A31F;
-	Thu, 24 Dec 2026 06:13:08 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V4/Y4Mbj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50EFA1F000D9;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41E2A606A31A;
 	Thu, 24 Dec 2026 06:13:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798092788;
-	bh=Ldg0BVYJSvRCeFwrrTDGHeCBBOzsUb5vwKPXKZ0cgnQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=V4/Y4MbjowsQwqQMKKZcKKAXh5b2CzPzGBPWlQNoqJRBbW9Yb2XUTRsbjmwxaXsN9
-	 GI8x5hTMF9CGat4pcLGxmHt52YZ7ygmNLbJnpm9nrLWBbm7m6H+SwR+K8VVUB+8PVP
-	 PhiR0VhGr86SsW+aYHHNgwq2tTMYIpTD6V/ihqWTMjcbVdOvk1Y1SNL/j5r6HIDKX3
-	 tp3x+jPdd5xq+ltJFZikDmDDXj1QxdXwik2zw9FRQfElEjZutIli44xRX5oHt1qWII
-	 oyzoUwicnnjF4vWfs6UVDV73mueCTZ7O1MUBqoE2sSPBWk+iI5oN0oeVRSvz1TXudz
-	 37NHkGIeYUH4Q==
-Message-ID: <f0d79ab0-0a6e-4652-8fcd-0c6e75afa387@kernel.org>
-Date: Thu, 24 Dec 2026 15:13:05 +0900
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41E2A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nOUw9LZV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=hr+QjphdGil4C9JuD4k2fQ+1ErZHQS0PvfjiUusRL5k=;
+	b=nOUw9LZVUT7uJVm8yfVDJQ5tqybU2AhfeXiAiusuGU37j1g6Uu3TBWKAYiUNQL
+	xGOeVV3vrFjp6c6aeQ9D4sXso/y1MyQH18caVAXtMA3H7vKF7/X3QRBFHYXzxhGr
+	R9lR6IgyVTsQRjA7CRsn00cSfVaSaCFCXzq3eJczaQfXU=
+From: Yi Lu <cod2643377464@163.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: David Howells <dhowells@redhat.com>,
+ Marc Dionne <marc.dionne@auristor.com>, Yi Lu <amatri@whu.edu.cn>,
+ Jing Chen <chenjing@whu.edu.cn>, Cong Wu <cnacwu@whu.edu.cn>,
+ Ruichao Liang <ruichao.liang@ntu.edu.sg>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, linux-afs@lists.infradead.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] rxrpc: Fix lost wakeups when recvmsg() contends on
+ call->user_mutex
+Date: Thu, 24 Dec 2026 14:11:59 +0800
+Message-ID: <179809271968.36344.5606422842341756463@163.com>
+In-Reply-To: <179806148796.179043.2246213981790610070@kernel.org>
+References: <20261220052927.394-1-cod2643377464@163.com>
+ <179806148796.179043.2246213981790610070@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,81 +67,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 1/2] block: reject writes past the zone capacity before
- plugging the zone
-To: Miroslav Cimerman <mc@raidlab.org>, Jens Axboe <axboe@kernel.dk>
-Cc: "Martin K. Petersen" <mkp@kernel.org>, Hannes Reinecke <hare@suse.de>,
- Bart Van Assche <bvanassche@acm.org>, Christoph Hellwig <hch@lst.de>,
- linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261223211516.2422186-1-mc@raidlab.org>
- <20261223211516.2422186-2-mc@raidlab.org>
-Content-Language: en-US
-From: Damien Le Moal <dlemoal@kernel.org>
-Organization: Western Digital Research
-In-Reply-To: <20261223211516.2422186-2-mc@raidlab.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:_____wDnLzqvtyxrZdzWRA--.36242S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWruFWDtw4xtF17WF45CF4xCrg_yoW8JF15pF
+	W5JrZakr18Jr1jyrs5ZFWxXF1fXay3Jay7G3WfKwnYkrWxXryFgFWjgayYkF15Jwn3GFWj
+	qws09ws0yF4rXaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U-a9fUUUUU=
+X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC8xEA7Wsst7EebgAA3+
 
-On 12/24/26 06:15, Miroslav Cimerman wrote:
-> A new zone write plug takes its write pointer offset from the first
-> write to the zone. If this write starts past the zone capacity, the plug
-> gets a wrong offset and the zone looks full. This write and all later
-> writes to the zone fail.
-> 
-> If zoned_qd1_writes is enabled, a report zones does not correct the
-> offset, because the rejected write does not set
-> BLK_ZONE_WPLUG_NEED_WP_UPDATE. The zone then stays unusable until it is
-> reset. The same happens if the zone only gets REQ_NOWAIT writes.
-> 
-> A write past the zone capacity always fails. Reject it before getting a
-> zone write plug.
-> 
-> Fixes: fe0418eb9bd6 ("block: Prevent potential deadlocks in zone write plug error recovery")
-> Suggested-by: Damien Le Moal <dlemoal@kernel.org>
-> Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
-> ---
->  block/blk-zoned.c | 11 +++++++++++
->  1 file changed, 11 insertions(+)
-> 
-> diff --git a/block/blk-zoned.c b/block/blk-zoned.c
-> index 587b07997585..df5eb3ec26d1 100644
-> --- a/block/blk-zoned.c
-> +++ b/block/blk-zoned.c
-> @@ -1609,6 +1609,7 @@ static bool blk_zone_wplug_handle_write(struct bio *bio, unsigned int nr_segs)
->  {
->  	struct gendisk *disk = bio->bi_bdev->bd_disk;
->  	sector_t sector = bio->bi_iter.bi_sector;
-> +	sector_t offset = bio_offset_from_zone_start(bio);
->  	struct blk_zone_wplug *zwplug;
->  	gfp_t gfp_mask = GFP_NOIO;
->  	unsigned long flags;
-> @@ -1636,6 +1637,16 @@ static bool blk_zone_wplug_handle_write(struct bio *bio, unsigned int nr_segs)
->  		return false;
->  	}
->  
-> +	/*
-> +	 * A new zone write plug takes its write pointer offset from the first
-> +	 * BIO. So fail a BIO that starts past the zone capacity before getting
-> +	 * a plug.
-> +	 */
-> +	if (offset >= disk_zone_capacity(disk, sector - offset)) {
+On Wed, 23 Dec 2026 21:31:27 +0000, netdev-bot+sashiko@kernel.org wrote:
+> - [High] In rxrpc_recvmsg() (net/rxrpc/recvmsg.c), the MSG_DONTWAIT case
+>   still loses wakeups when recvmsg() contends on call->user_mutex, which...
+> - [Low] The patch leaves the rxrpc tracepoint enum out of sync with
+>   recvmsg.c.
 
-The "- offset" is not needed here.
+Hi,
 
-With that removed, looks good to me.
+Both points make sense:
 
-Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+1. For EPOLLET and FASYNC consumers, returning -EWOULDBLOCK on a
+   contended MSG_DONTWAIT read without arranging a deferred notification
+   can leave the reader stalled if no further packets or completion
+   events arrive after the single edge was consumed. In v3, a failed
+   MSG_DONTWAIT trylock sets RXRPC_CALL_RECVMSG_CONTENDED (followed by a
+   barrier and re-trylock to close the race with concurrent unlock), and
+   releasing call->user_mutex via rxrpc_unlock_user_mutex() tests and
+   clears that flag to fire sk_data_ready() once unread items remain
+   queued on the socket.
+2. In v3, we also synchronize include/trace/events/rxrpc.h with
+   recvmsg.c: rename rxrpc_call_put_recvmsg_peek_nowait to
+   rxrpc_call_put_recvmsg_nowait, drop the unused requeue trace enum
+   entries, and only emit rxrpc_recvmsg_dequeue on non-MSG_PEEK
+   dequeues.
 
-> +		bio_io_error(bio);
-> +		return true;
-> +	}
-> +
->  	if (bio->bi_opf & REQ_NOWAIT)
->  		gfp_mask = GFP_NOWAIT;
->  
+I will send v3 shortly.
 
+pw-bot: cr
 
--- 
-Damien Le Moal
-Western Digital Research
+Best regards,
+Yi Lu
+
