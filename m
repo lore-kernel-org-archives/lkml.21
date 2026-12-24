@@ -1,75 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798113678;
-	b=mB3+kj/IfzTpkTOjGBuJP31kEQpAPyCYxoYbkJ+jbUkoNucGA/9i3F0oU7yv5ULVr+Le
-	 BbSeql58sIfqnExbob0uQwyeFuH/4or6sTeQK9wWmHAgcNt7iV9hhfxvN08ed24j8Ulp6
-	 eZo05dYpIfZJ6KGXJ61IX95ulo7bKY2PqcIq2s5K31G6OeE+55gB2K6vvPvoWenfMhDBx
-	 IG5rihwt7bdJT7UL4WZA/m+1xirhc15bVR0kG3KPveVLJPUA1PHJRO8fEDS9w3yasrwF4
-	 0BTxGjITCSdsVQyr+DABtok/2ejmQBeIwRcziFf0+Nk8ib+0QUfCZuWaIDCMDsRzHdA==
+	t=1798113792;
+	b=gnaSh04pb+5VTqy6LXvEswnLkPT0C3LJLjEIpqqXTSwzwmSzYBEPkJBOYv47vU9SLG6v
+	 4gLjYPcMx4DwpQLJZPZtFtrMe8du4qGAfhlMSBhpQFGhStT+ObPt6azJS/uyAKjtrPC59
+	 tMqkDL1oPrL8I2gqFrupHB3xxpYhv896g5VghbH0ZtuKLI037UrMpQVk05hBgcVBuSloM
+	 gYwFi9nL79Zwk+smWzkNpIEgvDv8srVQ1lQbR7k5EXTc78HiEf4pdJXDdJmXF2Oa+qrfT
+	 XZjgVMRY6Tg6YF++43tdI+yE8RlKQHCr0wXWw2uoxRcHaZvGWbmahSHfQ+3mCZZDWpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798113678;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
-	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=7p0i7komGzAxB5gUKmoV3mEgfW5YMTEwPDOTtQHVv6g=;
-	b=RZyBi5ZJuDUM+qWp8nEXnGuYImuu4G2niHbpBBkoMcY3GdqkDhpDDkfdk6tX22tQdM/k
-	 2/dmAQFaAEoimGUzSzAGLZo7CqYuRKbgK4hp4yh2AzArr1Nk1jsv425q6uxSbjl1lmwUp
-	 fxfl5/4C+EcOvr7eFKFAsR/SCRBeUallCQunCUom/0vdpVpRufuJmRH0poeCjSQxeg64Y
-	 z+cP2ppQHm+dt5ruBY951yjli4bTu/kHIXf6OIQwn0A5IzaA5uQGK7diCwFh3AlQOBh0L
-	 5yoMqB+zUy8XpOtX1EVl5rTyNJMyzf1QsJ3gM8U0DZAArqLciHkxULHJ9Kr6W9omYeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798113792;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=RIw4iVCGASLBr3VRjf2x5D1vl3ClTzVAKV/rFlM6Eaw=;
+	b=mu8IjH62qKvJBZidM72C6LEL3RRlT76UH52X+kYOelNlmdziAuRKVX2lhraoy+hdp3my
+	 gUFWq2BkIBywxIrAeQ5xjMoA3bsJOivmER9PQU+hlJEoSM+YzNez3p3JeITBLQJlaupAB
+	 J+iq/giT2oVAp1CiG3wKCll9g/i8MZtoRdL11bZEAvMH2cJlHUcGB/5q3G+WR+MfVFzHN
+	 h+OYFTTDJiss52cR2+RFOPouoCRUg5ArfRwhvfjlpDb0iHKlJb254XIJHq36zrySFRkdY
+	 0IIv3X3ezeFdn/xkx9nHIqYbAuwQSIyi1nPG5p8I0lsINoocrT9jdSgxd1Nw/DnVZkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=NmBacFmm;
-	arc=none smtp.remote-ip=212.227.15.14
-Received: from mout.web.de (mout.web.de [212.227.15.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD517606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 12:01:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD517606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=CNh8YYlt;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5DE9C606A31A;
+	Thu, 24 Dec 2026 12:03:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DE9C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=NmBacFmm
-DKIM2-Signature:  i=1; m=1; t=1798113675;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=web.de;
- s=s29768273:rsa-sha256:cLb5yaYb5yBV+NGVQBxGPkwM9Ztw
-   xj1ta0KUXNd34TXM/zYEAO9O4jnCLfYv4g8doEpG9ZYdba1ppGhvDrWynqHjSbkN9KIbjt+H/2D
-   JoDpxTnLFDdm8GgeRgeSSeyZ8FnRbSaoR9d8bMqAWhdD5LCW8DeSzJMpbFyMrq5J2cjKyaslDjE
-   i7vG8WvXCvm8r4DTtv+DKMVPmK/+UKyfULD6RvEwPvjRdCF+xEvIexBHF3HKCxc96x2ugNEDckm
-   vVX3fhR9n/IpddPKpDYHsPeVA9U7Y7lhk35TT6Mb6GwSn4U7jj7LUVpQc31yaf/hu2EccC6BSTr
-   gZ7yjZHfpy55ng==;
-Message-Instance:  m=1;
- h=sha256:
-   IzZtpBRIVcHecyoQaioYcN5+8y+knAX4XxTIE1mdONE=:
-   rAnqDsKDiGdXIMmrxqmzXOSitzFmzxiGQUF5DOTwtlU=,
-  sha512:
-   nISWWhnRbV2GJ389lDfbOv4/y5I1Y1tCiLsVojpn5mTS1VUno0sMVUYovtrFnWJY6XBHLvO1PxeJUGCQFdcj0Q==:
-   3HhXS2yAKj7IVSYpTh5CG4LvjwDAQz2iNH+38Y1cmLcigVWlM5Vmw/iPdLUJYshiGa0xsfLf25QqqYTvLEX6kA==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1798113635; x=1798718435; i=markus.elfring@web.de;
-	bh=7p0i7komGzAxB5gUKmoV3mEgfW5YMTEwPDOTtQHVv6g=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
-	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 cc:content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=NmBacFmmUea7GIE/u58ekgxbRHMTBcUgKWU3frcLZMQIk6pkoQz2tQNMsn5fu0cO
-	 PdfqLX5UMfz1Fn6IZpVoS9eOt7C+lgTr3qObJEZpDQPc0LyMPbX9SUnUwCdN8temL
-	 i/XeyPn5vfRcjvXPooTMK2pEtI1jeqdzQVuT1zysU5sPViXIC0DO4t5/nLjxdAZoD
-	 t3yR7GQpC3KSCcyI8QHNOUCbUIR3CZl6vRQyN4n5Y1XueUwxmXW9Xy7eq+kTrEwFZ
-	 7J02Lkm4SJRl6njmyok1qomQOFeiYMrOrHpVuw5hyxojZVBUz8SPJnPeHoJMBXcAE
-	 bQTeTo2kLuh6OKTWzw==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb006
- [213.165.67.108]) with ESMTPSA (Nemesis) id 1MkVwo-1y4WFg3MtS-00m8Ra; Thu, 24
- Dec 2026 13:00:34 +0100
-Message-ID: <dea7dcd2-7bc6-4529-8c7c-f4f236cca51d@web.de>
-Date: Thu, 24 Dec 2026 13:00:32 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=CNh8YYlt
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1C1881476;
+	Thu, 24 Dec 2026 04:03:01 -0800 (PST)
+Received: from localhost (unknown [10.2.196.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6594F3F85F;
+	Thu, 24 Dec 2026 04:03:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1798113783; bh=/H9iQEE3oaYc61PAKZPgHsimtadWqqn0gIgd90WA/pk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=CNh8YYltzDpdjxak28R2u+eF+uVAYEWY/nehLiXuU4gfTgOrq/zF2Nek8QfCzg++j
+	 ocrxd+gkYL5RdwdURWE5HdKcPeItr3aJ4UmoDHm5fnqiccj9BbYTb3rZwJAXWXozRN
+	 6XPkR380HEKaOIv+XBb7Ma1WpSsoYPFdqpclQc3s=
+Date: Thu, 24 Dec 2026 12:03:01 +0000
+From: Leo Yan <leo.yan@arm.com>
+To: Andrii Nakryiko <andrii@kernel.org>
+Cc: bpf@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
+	linux-perf-users@vger.kernel.org, peterz@infradead.org,
+	jolsa@kernel.orrg, rostedt@goodmis.org, mingo@redhat.com,
+	acme@kernel.org, namhyung@kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH bpf-next v5 2/4] arm64: perf: Don't report the caller
+ twice in caller-regs callchains
+Message-ID: <20261224120301.GW7232@e132581.arm.com>
+References: <20261222204206.847953-1-andrii@kernel.org>
+ <20261222204206.847953-3-andrii@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,154 +64,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Guixin Liu <kanie@linux.alibaba.com>, linux-nvme@lists.infradead.org,
- Christoph Hellwig <hch@lst.de>, Daniel Wagner <dwagner@suse.de>,
- Hannes Reinecke <hare@suse.de>, Jens Axboe <axboe@kernel.dk>,
- Keith Busch <kbusch@kernel.org>, Nilay Shroff <nilay@linux.ibm.com>,
- Sagi Grimberg <sagi@grimberg.me>
-Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org
-References: <20261224094732.2312887-3-kanie@linux.alibaba.com>
-Subject: Re: [PATCH 2/2] nvme: handle sanitize asynchronous events
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <20261224094732.2312887-3-kanie@linux.alibaba.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:Fq4jkgkRVR6jwapWmCPFoFdC3/kpIbFdyzwV8isxn+k86R6kD+W
- 0YrkzQYyGiS2CR43VJ69OR6CUHsiRWSoRQffHdVqcWNiVHEjdFKN2ziATz/R8YtY2ZOZXRy
- LVGNbz3Oi6sw797zT8Hfrm5IuBDNEtj0j/f5Z0I6LOMtl0mYVPwNYPYj6aPw/UdkXBkkKJn
- W8GH/cpEnzkKGPKmAQyvQ==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:YxorxBFCOm4=;ZDmFKISn9NO+If8fSUJsSt7Hr/m
- f2xSIlhakTE+9+JR/Xyahp3CqQVFzHGQ/IcxFZAVRcB3CxLzp5+ng6A1UbDP3mIQJ4Kgz3MeK
- PvhCXO0X25jLLydDj0lpKb6CJMlE8Lg4dYuPt51bW6XVOJ2+1sRN4DEIzQjThqbWQmceF90Kq
- oGkj8gc/i0QsK72OFSyNbPt/omT5nhgsEFu7kg77rIbWeh+RTY/MOlGxi+ybMDqdRXHLANusr
- fYOA5tOm3u0AdT2w1njancKaK32pR+h7Ltt7+E+pKK9Cj0FX1g8eWRKd4yul9/duQXNg+sNBs
- KIF34fWhSlBoUbez1OY/BPWxkqeagWGhU1sHDf+h8ZbD9ZIuEnP+53BHLInk6Qknwx9Lry6oU
- vTZ72B/WS8Jxfc/UbRHZTCq2WhM56dbPblsb7vLsjh5Z1FZ9/pzARqIej4yS0TTo3PfE1ZFBl
- uyiwNp96F5BnmHKlPicu8yvD4JBRuueoAgDSvT8xnt0vrAGcwDg5hZ0z9Q6rWk3TUqZPm9Biq
- k936R3CNn6B8R8lEtryVvzWTcMik3pF7FbgfZpKlXn3X++Zjyb/ubNi+7dhINnUApq+BU4PJT
- iBMOpgI6SNTU4KMZnDDk67KWqRNEAmuWua04nJ7G+bF7r5YzuS/reoGqMZtozWe79/k3DPHN8
- BicpwrpV1tph0QX06iUeS1P6MspubOnJyT6Qphj+VckPF8N49ET8EWIIHJglauU0QcImVJIHo
- KHR3TdmpWJ6F0ePSUrBZ0eT5JT/kbD0blk4n1PefyX5admoH9JnJAN86nr/bzAM8mnzh9at8v
- 8u8DOm7gFFheyRQ7D35PcnStzyTLsVws2ubaq3j7RTEqhQFXDXyx4iNYnYZR2AmmbHhLtIPi3
- i02+bg4wqi/1/ua8CfjcS56nujFCtpmhW6DWpX9o0LGSoSCVp92pXbLVSjkfasGav6TRPeXRG
- RvtmB41zRC/4612nzKXYop6emLQVS31FvzvvtEr6sePmbjuEi8sxX7VrM2vkPb6ePjftpdPwy
- B24m9F1HPodMsm5QPYlEQYNPfCvaH0QushtlkKhU107x3b5dfmlom1dkm+jUzglU8hSiZ4YEA
- uzbsOFE9xVcsrtM1vHjvgFDC5lMuZ6DH7A22CqaKW8hvohlhl711zHHiALblrG/CRLtiEklg9
- +xPL2LqmJ0MeE2FAcbDs4nTDSC4S0Ghfc/OJdt44MnzIyRR3j13svfSEx26t5Qc7O5zz/lzWu
- V2xq8tnND9mabu4ec0WxrzKCoNCB+lEKMQ2GqBUJKZHdHzyL+TGll8Gc1aPLPUAI760a9+Qy3
- 1RTHfIp4f9jXH/5XqCNXFuDJRQZa5Dtpde+Z1kmP896VQmFfExAzpA0koSulqcn+eUAkiLDVC
- sMjwXtvZY4lSKSRvslct5a8nmYMIEFAukr2giXvJmDk1BQ7X7UXpH7zuj6qS7LSpNCaOUPKoQ
- Kx9nURxVfXb9DVuMquIpuUbIIPayr7bB6m16mbJWJ38qpSdcic+yDUkSgHBFVQcDR1rcxqN1O
- ybdzVW3QoZMvzcv/udN+Ef0WzT3bwQwpjKvl7kRYi/DbLRq2vxbO25B9AmYKTptjj9fMmGWVu
- hFrArfjZkycBmRtEciZaBL9oxs7oS8mBVeTBZi7aJ3/clraZXZ3kLC+/DrGYVNtcZfMFqnFGv
- TFD3VzmbLxUiEk5KNx5Ke3t8HOTsKfr0pTDF4sYmavuLwm+4uUZX2qA942TPkIYY2mnJ7zWWm
- LYPabmhaMDc6Zq8bDRIvO0BbX7N7O0uslGdwAUu2bnPPsePz3Je3So0x56Ly85yd3jzXMx58s
- Ww3RqWQfggirrfv6XEPVUT8y3A9hELgBeanDOdsicYjKnRCKC/j18zHt0kx1sR19i1YaAF/pB
- 1UWYpBHCk4Sf5bkYPfUk+xHHpUvfku1dt01GJWAYVLunuka0Qt3Mzw7oosar8C+As2A72byYj
- k3HfPJRLAFzRQMhBuFT4dmoN1stMmb5MPsUnnQSojjRwkguuAYfBYlhZYltzAqlm5bR0QfK6l
- 2kIHHYoqi3FFghf0wuszS/g60omaTPUkL81+4ac4oRTEny1bP4z2doHq384GuX7VozEHmzYSg
- N53Ey52aKtYbkh8pEW1WffKCuAvp533oYKetll2IdV/JTXmnbnz5rBUYxP8gR4EiiLrNu5r4x
- lYGS/hbynaVTxsLtBan0mjdgeMh6U+GSyNXzrBdAmSyXxfxiCPp0pN8yHuLhIn1/O8+xcQyA1
- MZaZZbchze9eaI66ighfD8BA0e6sYpUj7N2wNJeiKrDAYJEBwmhI8GsF/x5asMUS9X2Kqb/xt
- QIaMLb75g+qoehZXGforEUMztwfkpvyTDF/UuCMnK70X3xM6fqNaUcTc7jJI8+FRSvIRlJuqR
- F1llD9t7uo9kOYmaqT2W6EaOEyF984A+aV45QLE3PaRLlWCPWrMpSs2iR9b9pdoqH1gbhuipY
- Hn85+7TbIDNyp27a4p08mI/9kSrlGe+WBiPHbcEuGWG2PPfNHiBr9aup8wBuXBmdK8HbZW81g
- sbg5arzI1wTebgsZOuqFcfo+ZpszSoVHBQnMFLjdatZaFs46hcEMr5nizK50oHRL9UsT+Xilj
- wRUI/lTgKzl5rhmIaYVLrbhFfBYRcLKo9s1UhA/uk40vY4k4Dg5Ezrf5EX8zK0VrRhClL8bZZ
- yUFh9q5qAs7lnUL+tQLzUueMsB3wGUr8Z7e1PuwW9o2sEk6e7TnHrOSN1nqyj8TsA6LK16YsY
- vNmBou199QApMlvBy3HLPyAqiY+3GxLSelcQMU3LGQqi9FFFspNzSgyuSXN5lzggHIG8lRTdf
- 6pqVHW6e99pLq1tKedjFs79NcFwYuie8z9WnEtknQnzuRT5ujHMi9lcZ8VfPuRxFUYoxJUTXX
- L8P+P70rSAXtnDeeZcCm/rzm07dZm9dNCd3Hv5pEVnRZfyd0wyhTLIseeVBYWk0qXQeOCKA6D
- OPVtqvXydIlJ5L5nQDaBGSolp7kz1gNCmKrnIj8ETjM4Z2wb6NUvbnKe4QsQX8sDrZtIp3Y06
- bsR9M/K9WfxRLpcnsemGTzsHcGfieyG0tEEl8PuDqMzu5cn9ftXDgYVxaxCAZ8XGEJs+H0/hT
- Q+j3KVMibTr+e6fyZ1aC5KpA9iq1hcxX95zii32rBOC0uNBN11XwH28C538cD9XeQy/fb1JPs
- 3BnvWAIaUeB5YESpLnqDVkSTOru2JzCes8xeI9DzOnST4TQLjrBow7TLmbBuLpJmL+aHYxAR5
- 44sulWI6tvSTx0244VB1OJLlXxgLMRkJjlGyymk1HWO2bhJMQuUMaKFq+x/SaMKafScmld+HA
- 7JT4F2YkhidtCBO9/j72vNx+n/Y7IL7iIWMQPqbB4oYaA7osrztSTF10yySmVAMjlYV8QQf24
- kIZl+04DJkdUdbybLFvQcgzmBHG1FFBaKsTGvT/JDAxHcygLE7Ty6JHdX6ZlFq+QPuPPevP2i
- VYAk5dyM3ggdhc7HC9GH2j6QoHHkH+1tpW2Q7Tor1SjE991SlTf0DRpfJObzUfHHa7034KRQg
- H/9RcPsDkTJOSg0HrnQ1Ym81IJoe5GftU3KoArPzbKqkAQdS0iTdLAXeAsOCbNWkK+x/MQtZ+
- EJkujzLmBu6QaBXkvYdGWgU/JHcYatNlt4BvsNCFatGIi5o2/aPza+hABSd/3nG0LNeceLHAY
- +eKH41KKEjmzv/HVvIiwbx6+lXMjx1D5gnchWdvNhiujFTqHKOJOaqIv2CCHlVdK3XentWRc1
- vfNvdL4hXRkyAi/fY1/oSRnU++PWAOYtE4zkVXf9ILOAtRKyPQNNVFlYDxQpeMFtLq4an6jua
- 7nxdA+Y//n+SDW2qGPaZ3C7NiqR+GNVwFcnJ1q855xVjS2lGM+SelZW9p+Kw4D/0OXwabIWZm
- ERelkaI2tRDmQ9cxcT3aGvUuSWVL+/pD9pWptestx5qT9vbS6inF1QZCUYhixZ9inF4tNE6ii
- XrVSmY5qPgja0Gw5qfZ3B6tEZIL4wkseddEsM0uyeXPZkPUWurxRHsIFSEv5Tv8X/N9bcq137
- ED9eM6VbXkD/F/an9bZjVcN+NrthMu9E2qx/Eq7pcHvbdNJ8dKDR4Voa7wNvJFyMxVwRF8dGP
- mjxG1EC0oGp6YtPZF4LDvxbb525P5SA+I55tSaa8u4n1xxFzz+wJoDmRBPK7qnRVfmyfQ7C9M
- V1+L2ih99miScyZ9X0VCQfF6dM0VUZ20IWE3bYPraki78yj/SdD4GpSlFnBXyXcrCx8iYRvfC
- eBHo5o4wBV1glNOxBTb1mIMIJgm069s6VLzNUS+ZMHf6HU5UZ2CdPHkv6ZrzqUBl8I1KsqNMG
- gBwW6KhRkhKBw7Xg6r13EFlRE2o3Pn37hKV/xSPW40OJMGgyy8jOx0Mbv+O66RjWpOsMINont
- EQ4KeC9AA7+PEdALVMX1cHokJOgd8e7AfYks4cfTeD2yEIilihy/uNlRjnETMIErqeZAlOBC7
- 2PsQisQfRAxOcoVTlMSFCYh3ROBJT3aOe5ugPKJwJu0XQmr8en+uoyBkHg5dTIoL0VKRuG4/f
- CEScTS3f+qtRkJGXwlDTW36FKqGAsxZFWC3DFqVEOR9eDMtFyXC8Emr+dSDkiMd+d+DwFElp9
- 4QFmtml8C3xSw6i84PI9KsyUqJ2H7ChICYIc57wZeJVqCQH4DbbyU2Mp2mrAi0tLbpfYPCJMg
- 6l6wJ53jyEE8I/jnBgfWowHVI3/Rr46SYe3GIWb5hLULTg4bm97BlXha7M0b+EXXihbr73luF
- WOkRohpOu8SET27Xs1tt6wQmk8u8FKbGInjMYErvr2uHh91fNFG19TnPuB7Pk3/zSef6aDea1
- 6kH/RX39iP6mGcYmPJcniz+KaQugpD95UzZ2HASPTDxr3WxtFskflRIqfxvJcq4XoSjQg9MeV
- 2SZgEdoEq51koraqnnt8ZYavu+hjiwGN5BWQ4FRJ7pYqbNB9lmV9rMqQEG81tbFmE4rhH5nZt
- Ay++pMVzkz02mnZxxmQD2Vv3evtWHWtrLw6duxxgwc4A12FP/nyEokwQQJLhe6c4s4XuvMtiU
- vMJXVnYNm1gRi+05hYl40lB3jTRSP5vmXzrgKeBzROBrEbHyaNr4yzbC9fRbhOQDHokn8t1Cg
- oPLSCK2yLkX9rJUcrZTFmXVEXu/lwIXwNbymgGGW7qJSrrCI9PAHWrsq5dEcfKacemkonq/Ud
- 03QZYapxhK4DqcGhNMTFlX2xh07rjZB6mn54gJigNKjadfCqeAnCS6AMHXJKo9tcKu84xsBmZ
- LWoAL7LrwMIbH+BvdlOo1dRSrKMpHVglm5PbgqcrF4NDMMxDov0eO0qdLWtv13PKPMmAKgOz3
- YKaggWsUBKhIyuiHuWHUEhrLnGpZYRn+0H6hPkQM7EhNPuChOxHnjdhELKlFmdjuq0n1xFhxU
- Q7R5cniAy13Fp3SsD/Qqd5wRNuuYrHOWrDuu3UJmlFO+DvdA7bgWLyt0Db/EjxXe8ehDkHD1y
- FjUzNY66sDl0fCvPn7XpdZJYaEYvdm+JxpR0b7RcekbSG6pZUjHqN0req1RTT6dMRuWFcDk8x
- sD/VZh27L23ORXtAIGN/V6dS020PuyzqinyEcyf5ttOseknJwWijgmEDuAq+jlW5x9BUuB9Xc
- HyFhmdmq/WSrMBKpYg9TuMOketrCjjyjHHU0yQtsLp2Hp71ByXPHCdxYYHNiF44f07KM3PNWm
- E4XwExeoi283aqb/FDvMvQDcArO0RcNTywd0rAUFewlRWkVP0yueIJseSNCRQNDyvK2fDx+Ps
- h65eIJ8OMifcUN6/yRbBqOBIlIuHrCf/H+cGmeEvvaCEx1DDLk8Zjf3HQfyl9JQ7X3LvvDGYl
- 6mvMy76hZvb5Tqby/EaoQLMPG5rhPeQ8OQ8zBfpR0TDqlKO4mZOZ9rrQ7Mmm+4XHUEzaOyLEp
- WbXJQwtQIDoNSDacmVteNL+d/qRUqSE05v6IrYa+UEU+X8uvHHfP5qpmeh9DlVT/alR8VoP4M
- dGFF5wKt4DrFIFUje4dGZTzGk8su2kArHieYwAOa8WZJMuxiGDpsB90ck1hR9Bv9tCJhHTcR/
- dqcZKpIHKpvZ5gglE3yDm0feizxC6jx37UZRzmVSjje9VqndBTVWRVbdE7fs1NVGf3i4uBAWg
- iLAj15RZOAgoQp9TVXJACDEa8IEJmZaOCgF299hfp8KVe2TJh6rjDxlbsxqxJzHpUl2WaRibW
- AdNjVsW9gdcbvhHcRWnaA97mRR9ZOCgc/lsqBhQqeYuz23+KbvOLEjap7AxFtqq5ULy6THUsp
- ZEScmtIrvvT5S3Fda363zEwJQgcdDTxXLt5/EMvGmiub9LFslOmv+ycEUEBz5mNij5GO+JCOw
- 19yfnKBFEkiQ+cZnMTOt80s3cZXYKA4KMpfqDA4v4BYnDypuqntBAXmLQ0uIwDUDbfzxRVv4j
- evu5L6PAkOZxCD1E/kr2H6OlQ4P9e4wr8Jr/axgj8q8dwkzJV4lxq2mt6sJyGBOu9i/6kA1iO
- Zpe6+8P4f/ghio/6+bqdP4cVhDImlStXcX8Yp3+LIASjL3Pjt235o3V6LZ0cGf2RZYOaItSZF
- rLyRbkYlPfeQgjTImS0loL+6qUlIq2lRStOZ6IAHztEiDvaP0ryaWSbmc1BQlLxvvwOotLtPY
- WUZu8uHi7N2OSowJct+XwVV4ZgkA7+vPKR0NH/quxWveyHOonsFlORcDyITPF9gM/Orq8JjUo
- W8kSjIsrM7NmikgRzz68fvplVJd8axqbPfnlwCpoat4cIiFHa7NB23LkTy5Qn5Ei5nHfxK+UO
- m515sjSDlb5JlqvFe53WxJ3b0KwjFlEXcAT+G5yHsOqE9EKi/mvRy+3PgCZaGb5OKCpRwHmPD
- 4mfohhucmD0JrnDLHRk15MwTE/Ct81dkQ6AjxJFVO9Xxwl86vlII4Uwm/q2S81kkUXlFtOmls
- afstwiO287LpFmgp7fM54bU/+8KclUGvTZ4f6bP6FZda9abg0jDyCLqt+5YkaL3wnIeUylzf/
- I6qHzHo/43xNKEhGiQ2IJRqq6wWO01hrOKptXlOH7yhtrb3F1TvH54BHmdg5+weqxTf4pAGso
- hFxKBPY5U9q2jSmY0b2JFxAD9ouW8FE0w5j6UvVBt/AuMwDC3kagjOeEpwruwMibRxF8W9bNw
- OBGbHiFlbCcXPqWsK6nKWEqBXgMb4hhMikFuHSt/ZNxaxxjXb5g8wlqrlT46GzKO9DJbQhdJK
- 7mgnDmHQg0Tq6pUqNAykLWx2j4J8Wvq5Wytep1WiggDsWosO1+Gh4iw==
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222204206.847953-3-andrii@kernel.org>
 
-=E2=80=A6
-> +++ b/drivers/nvme/host/core.c
-> @@ -4865,6 +4865,84 @@ static void nvme_aen_uevent(struct nvme_ctrl *ctr=
-l)
->  	kfree(envp[0]);
->  }
-> =20
-> +static void nvme_get_sanitize_log(struct nvme_ctrl *ctrl, u32 nsid)
-> +{
-> +	struct nvme_sanitize_log_page *log;
-> +	u16 sstat;
-> +	u8 ssi;
-> +
-> +	log =3D kzalloc_obj(*log);
+On Tue, Dec 22, 2026 at 12:42:04PM -0800, Andrii Nakryiko wrote:
 
-Under which circumstances would you become interested to apply the attribu=
-te =E2=80=9C__free(kfree)=E2=80=9D?
-https://elixir.bootlin.com/linux/v7.4/source/include/linux/slab.h#L599
+> Use __builtin_frame_address(1), the frame record of the function that
+> regs->pc points into, so that pc and x29 describe the same frame.
+> kunwind_init_from_caller() does the same, and commit c607ab4f916d
+> ("arm64: stacktrace: don't trace arch_stack_walk()") notes that
+> __builtin_frame_address(1) is safe on arm64.
 
+Tested with both aarch64-linux-gnu-gcc 13.3.0 and Clang 20.1.2.
 
-=E2=80=A6
-> +out_free_log:
-> +	kfree(log);
->  }
-=E2=80=A6
+  perf record -e sched:sched_process_fork -c 1 -g --kernel-callchains \
+       -- sh -c '/bin/true & wait'
 
+  perf script --no-inline
+  sh     806 [004]   121.219563: sched:sched_process_fork: comm=sh pid=806 child_comm=sh child_pid=808
+          ffff80008015ae50 __traceiter_sched_process_fork+0x48 ([kernel.kallsyms])
+          ffff80008010bf60 kernel_clone+0x318 ([kernel.kallsyms])
+          ffff80008010c514 __arm64_sys_clone+0x74 ([kernel.kallsyms])
+          ffff800080055c18 invoke_syscall+0x50 ([kernel.kallsyms])
+          ffff8000800557c0 do_el0_svc+0x68 ([kernel.kallsyms])
+          ffff8000818da3d0 el0_svc+0x58 ([kernel.kallsyms])
+          ffff8000818da2cc el0t_64_sync_handler+0x84 ([kernel.kallsyms])
+          ffff800080011634 el0t_64_sync+0x1a4 ([kernel.kallsyms])
 
-Regards,
-Markus
+Tested-by: Leo Yan <leo.yan@arm.com>
