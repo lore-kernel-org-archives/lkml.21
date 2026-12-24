@@ -1,98 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798145774;
-	b=Zrnqu1W2yESo4jqLYlHY1y6ZAKv68KQcPQzPEtqvbQ/yMlm/jz+EZNCryGE18sov1UrE
-	 KGRHMvXjrGlkAi1svo6sfZEw5kVspHGIHyQz43L5uhYdfkZoMRA3MqmC9b9yLbX8U/BUM
-	 W2UfOMqx5GJLZDC+iSewOYsj6lmIEjenRldsY6HuTJxgsnf3rkq3JT6Z8DAE0CZA8t0Ze
-	 5I19HTvef/S+ffCB/7537CIEBMbQsxFEWfcAuJGHBpXsHy0ojhnhx1yDpFzn9hnoovYlG
-	 EZV49LMVPAllq2yC5eVr5Ami3hyc+NVUzf6QxkmplJ2KHDKLbCDlHj42dlLE35f1sOA==
+	t=1798145843;
+	b=Yf9ILIu46Fa8FrkQckUcZb2hyhT8OUOBxZ3hJf0m+qbR24RFlGIG+6PZSLimwtXKZDNQ
+	 3luXMevdcittWWwt5s9UvRO6ROQW0xcf55w32Psc7fk7E6/h/RsY4xQnRQn7pmqzAcEdt
+	 /OMfOPk/VcelnUpsvUf4Y8iT9ZhQ08+mC8n3y18K+32MKO+pKfcPma+wrPTqUGMzsai8Q
+	 YI99Zg1kZ0Jb9SMocu7edj3FdDcXPAQ1RhxTZmzdh6gHkuf5k8/cBNPCRh6O550VU7QMv
+	 yGp3sIxquHTnRKB7nQ5wKS5KVEIkEkk/jualDUUsB30WBPy7e5cMK2ttIC5p0RzWFZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798145774;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=OQY7HdaKn/8EPxuWuUGq9FLTL74PW2/XJQdbKm+7GXM=;
-	b=b581acClaNgIP6U+JCcFjPxGku6NP9lDbF2gc24uaUGKkxe1gsY1JuyeR2FH1YcYq483
-	 FZoOLi/kDZOuBWADwWrY2CP1gWuAcIXYeFkSWieFyFz0Xm/Lz0BXKLO54dr1du3qobmE6
-	 tA8QinhUx8K40C0unCyIIehPADTd+wFrDnDKA/uqZKullHboCZAml23p0jZpmBKT0P5E6
-	 rImI+D0XDqiL74V0okzhY7OcgotitUMvGuDTcq95sBZwSg6fcsIoNlq+qBul0cBl0sUnS
-	 yd2LMGNVfGJyHLBtrDzl9jDqah58NhDD/nyjMjnNwn7mTdd/p6wLCSU/HeE96lbTkkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798145843;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=zCfRPuw+0HmIYguAlEu6p9j7oen4qcezDb4BRUGVrTU=;
+	b=TV8D3m018DQ1n9cx2h7K2DXXwrNnUjQhobHvnaniWaHuXdUQoofcOvm2RFddopVsvstF
+	 x65Wb7zygt2NL7L9fRcIa2NLB4hOVHLLzY4egjStbikXPqDpgJ3WX8oanzJLPFLD94Pql
+	 3KH3/KxhAEAKA5NsA5QbwD01x4rvYtrTfsaDekMMb3M8002mCvHMvAkUSj7POgr5sS7AB
+	 QHXN/Ob7vYzCoq0M9gshwwlXbX4mFNAFyjq2Av9nnML3Rvr1fSUbLRGCUiBHyzW5JbTnj
+	 4IMV2E+cl0XsRxKPzH55GSqWcHV5+ZEhHywpnuZnChN6NBI+ebKIN4IiUEIPp0MmG5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lx7QH8KB;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EHem9PHi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7FE0606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 20:56:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7FE0606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1F37606A31A;
+	Thu, 24 Dec 2026 20:57:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lx7QH8KB
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so28742295e9.3
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 12:56:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798145772; x=1798750572; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OQY7HdaKn/8EPxuWuUGq9FLTL74PW2/XJQdbKm+7GXM=;
-        b=Lx7QH8KBhquPQS79DgOQkD6OYcng34w/c6OumWs6rvUEw1Y224wdnUjEOk1pNvPdWk
-         MQAoNtbpgKE0vMPl0VAJOZ2oGAeTuiSASJ+rQGdCiRePUGcwNNjg/qcBQnO9yZti4OVg
-         naJZ3zbazmCtgFLinPLrRs9BP7oWi6KrI7jZ5X1p6J1Z2mbisnafQNZOOFWowCdk0MYI
-         VvFPi5liAD+f1LEcm+kTLkj24WYX9etOEML4uDDnFmZVujGi4yqGTGzxR0qno9vweVoQ
-         yQIdU1rSL1PwH2wn3asUt9mG3htA9puBUc7C5jdi12Mic0p0K/uKeFwNLph4W2ggH8/G
-         CDzg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798145772; x=1798750572;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OQY7HdaKn/8EPxuWuUGq9FLTL74PW2/XJQdbKm+7GXM=;
-        b=a02TN807qFWrMO0Jk+b5b2A8iW+YDVHNwkyRPj/T7WEt+RKT2SLKX6wq5lAIODEfR8
-         VJusgl1IUf/56pgzRUQDLbGjQODoycQmOOo9MHd1bvckUSiQcs/wHkYhZHGjBdmkphjN
-         J2kIIjq3nDhgI516pagxqURygsb+R3VQEQe0ODMqPEi2KSkAV0wVIAGYBb+bifiignTR
-         8/hoXbGBsEO7I5ZWaUk77OcYmjyYTrum35qORTPCoA89YSe2dFKo1X5RWhbW90dShH0s
-         2k41jV2FsT+EZV4CSWqSbUAj6vTOv/5muLWCAD8IkdhNoTH0QUr8SeyN9Q19xERDgrQ1
-         y0WA==
-X-Forwarded-Encrypted: i=1; AL+hErFMT1ofgMM5fGlGKorLIgxUFTPUsrT0hQZLS3qOnYTv2mXMqdl+FJUN8QHPlr8DjMyHH2pyT3LYhfS+ZxU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uERKRKo9aFKCzEOiwsq5vpCnx0sRpCfAZj2PsRFqTeW3DNbU7u2
-	KTwL936oU+VcSnNmI86416N6l9LeeXXMegJc23q9FWTGNkw94a/+cqL8
-X-Gm-Gg: AZFdTZdb3zLELFaABOw3jTNkZdcX6LqF86HQD7Z/eG3HHZwBpgxQZ9dozjdyxuhRCA8
-	dQZnJWK4MXtWCJO+yEM3FDZArtN9/iIuZqvKRr34ceD4YO/eaOdAsbOutGt004+zm2aGXlX/u55
-	dwQvhodiE1x2M7p/uYiKJ46AHREdA+/owMMmKSqx/bdYGU06NbKB5gnJ5rQn2Lu6p7xAkESwwDG
-	CcKXx/DvjNjhN0wiwdT9K7FPCjqYmXB9CgXime7qpNIL7wgE2MAAxvantjsEr9BNA3+n5hGRlG9
-	gIikRL5p/NymQZi8LCzgoKqCI2UN6c3U0c2BBmCCNtS5DWZ8gS3Z9pu8YZ9Q3OGtQxw0Drqjt1g
-	gx6N6PhzshCyRSboeHUUknFVkXGa8a68Udn/LaU3/wJrAw0vRarEOnmwBSVpDLfJdpBt3PY9zK0
-	TlliJV/EF1TlzNPu5UbRBY070qhS8FUXXA3ATK7IVh1tumC+I7absetEq2cb5MJMpbBSeBXEevl
-	ffJFEU8IQiatq1JXaUunREQ9CYo/C5qnzhDAtIxHsPIITepU8cK+rWBu/5YNa1yfkbZb4uXWqu2
-	qu3WOpxnPP9s0NNSjOUAE9si4Thn7Fln1Ph+5y6jjIKGrI2EeMLL1qavA+oZfHH0mR5MdsJoOWu
-	RtyMrNbbVI59gK8DJQkj57UojMi34UsAh16WJAPOoREhKSydKSS31LC+WtnZgkVP1lzVkTUyWuN
-	CaQ2IBcYdgpDpN93r0+RKf6CphQZeYCn6wXL7plfydrIeaMF5EQfLtckSBxbtfUPw0n1mF4XBy5
-	U9s/esNOm+Ucy07u6IP12/Q
-X-Received: by 2002:a05:600c:3e87:b0:4bd:945e:e134 with SMTP id 5b1f17b1804b1-4bdcf8cfb56mr162529705e9.25.1798145771931;
-        Thu, 24 Dec 2026 12:56:11 -0800 (PST)
-Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-28cc-b446-46e9-8104.ipv6.o2.cz. [2a00:1028:8388:a84e:28cc:b446:46e9:8104])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a20esm379870235e9.11.2026.12.24.12.56.11
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 24 Dec 2026 12:56:11 -0800 (PST)
-From: Josef Schlehofer <pepe.schlehofer@gmail.com>
-To: Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Christophe Leroy <chleroy@kernel.org>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] powerpc/module_32: Fix the debug message about a relative jump
-Date: Thu, 24 Dec 2026 21:56:09 +0100
-Message-ID: <20261224205609.40642-1-pepe.schlehofer@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EHem9PHi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CD421F000D9;
+	Thu, 24 Dec 2026 20:57:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798145843;
+	bh=zCfRPuw+0HmIYguAlEu6p9j7oen4qcezDb4BRUGVrTU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=EHem9PHim97L2zePMsN3o40Mlo1QHaMuHRaVrRrc4tAt1+ABSjuiDFFvsKbXEamLm
+	 DTeq1hJOHeUJpV+xwULwTgTD+GeYao2EEGCp0vvxa9+LmUz3MGjTeRbV8xTWo2WuSM
+	 wANS+PNuDxfK1G6gYtFF7hsBI8T5/VTCI87aTdtvanIinNuQBOLmN2qzx8R4B2Y9zN
+	 bHciEvZI9LJdn5z/tFlxhkqr/8ZUFKqLQPE1DaOMUBRgfuH9gLRaz9gDmQo91agqry
+	 okjXAjh0TS/p+ztM6JaJpuiXpS7wTurleL4+Kzd+GHK3RgRZa1Hb0RtkDhw2x1WHoe
+	 pgt0Wv570Gyww==
+Subject:
+ Re: [PATCH net v2] net: sis190: replace smp_rmb() with smp_mb__after_atomic()
+From: netdev-bot+sashiko@kernel.org
+To: wangyang25@otcaix.iscas.ac.cn
+Cc: romieu@fr.zoreil.com, jedrzej.jagielski@intel.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, kuba@kernel.org
+Date: Thu, 24 Dec 2026 20:57:22 +0000
+Message-ID: <179814584258.179043.16670216164125088370@kernel.org>
+In-Reply-To: <179790806013.1290947.7903106532099804083@otcaix.iscas.ac.cn>
+References: <179790806013.1290947.7903106532099804083@otcaix.iscas.ac.cn>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,44 +62,156 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-With the debug messages of module_32.c turned on, loading of a module
-ends with an Oops:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-  BUG: Unable to handle kernel data access on read at 0x0104acfc
-  NIP [c0016504] apply_relocate_add+0x27c/0x50c
+Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
 
-The message uses a part of the address of the instruction as a pointer.
-Print only the target and take it from branch_target(), which is right
-for a jump back too. The messages above already show the address and the
-instruction.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Fixes: e0c2ef43210b ("powerpc/modules: Use PPC_LI macros instead of opencoding")
-Cc: stable@vger.kernel.org
-Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
----
- arch/powerpc/kernel/module_32.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+- [High] The patch leaves the lost TX wakeup it claims to fix reachable.
 
-diff --git a/arch/powerpc/kernel/module_32.c b/arch/powerpc/kernel/module_32.c
-index 61152deff..58bb13e4c 100644
---- a/arch/powerpc/kernel/module_32.c
-+++ b/arch/powerpc/kernel/module_32.c
-@@ -266,9 +266,8 @@ int apply_relocate_add(Elf32_Shdr *sechdrs,
- 
- 			pr_debug("Location after: %08X.\n",
- 			       *(uint32_t *)location);
--			pr_debug("ie. jump to %08X+%08X = %08X\n",
--				 *(uint32_t *)PPC_LI((uint32_t)location), (uint32_t)location,
--				 (*(uint32_t *)PPC_LI((uint32_t)location)) + (uint32_t)location);
-+			pr_debug("ie. jump to %08lX\n",
-+				 branch_target(location));
- 			break;
- 
- 		case R_PPC_REL32:
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but it sits in the
+  same barrier code.
 
-base-commit: 18aa406c518c80e1665c73b7295b7c7a4e296a17
+--
+
+net: sis190: replace smp_rmb() with smp_mb__after_atomic()
+
+This commit replaces the smp_rmb() that follows netif_stop_queue() in
+sis190_start_xmit() with smp_mb__after_atomic(). The reasoning is that the
+stop bit is set by an atomic RMW, so the re-read of tp->dirty_tx after it
+needs store-load ordering. The stated goal is to match the standard Dekker
+queue-stop protocol.
+
+> diff --git a/drivers/net/ethernet/sis/sis190.c b/drivers/net/ethernet/sis/sis190.c
+> index ed5276d492b97..2ce7c36ed9dc2 100644
+> --- a/drivers/net/ethernet/sis/sis190.c
+> +++ b/drivers/net/ethernet/sis/sis190.c
+> @@ -1242,7 +1242,7 @@ static netdev_tx_t sis190_start_xmit(struct sk_buff *skb,
+>  	dirty_tx = tp->dirty_tx;
+>  	if ((tp->cur_tx - NUM_TX_DESC) == dirty_tx) {
+>  		netif_stop_queue(dev);
+> -		smp_rmb();
+> +		smp_mb__after_atomic();
+>  		if (dirty_tx != tp->dirty_tx)
+>  			netif_wake_queue(dev);
+>  	}
+
+[Severity: High]
+
+Does this change actually close the lost TX wakeup? A Dekker-style
+stop/wake handshake needs both sides to take part. The completion side in
+sis190_tx_interrupt() never looks at the queue's stopped state:
+
+drivers/net/ethernet/sis/sis190.c:sis190_tx_interrupt() {
+    ...
+	smp_rmb();
+	pending = tp->cur_tx - dirty_tx;
+	queue_stopped = (pending == NUM_TX_DESC);
+    ...
+	if (tp->dirty_tx != dirty_tx) {
+		tp->dirty_tx = dirty_tx;
+		smp_wmb();
+		if (queue_stopped)
+			netif_wake_queue(dev);
+	}
+}
+
+The wake decision comes from a cur_tx snapshot taken before the reap loop.
+After the dirty_tx store there is no full barrier and no
+netif_queue_stopped() re-check.
+
+The completion path never loads the stop bit, so what does the new barrier
+pair with? The ordering of the cur_tx store against the dirty_tx re-read
+already appears to come from netif_tx_stop_queue(), which runs
+smp_mb__before_atomic() before set_bit().
+
+Can the following interleaving stall the queue, even under sequential
+consistency? Neither path takes tp->lock. Start with one free slot
+(cur_tx - dirty_tx == NUM_TX_DESC - 1) and a TX completion pending:
+
+CPU1
+sis190_irq()->sis190_tx_interrupt()
+    pending = NUM_TX_DESC - 1, queue_stopped = false
+    enters the reap loop
+
+CPU0
+sis190_start_xmit()
+    fills the last slot, tp->cur_tx++
+    sees the ring full, netif_stop_queue()
+    smp_mb__after_atomic()
+    re-reads tp->dirty_tx, still the old value, no wake
+
+CPU1
+    tp->dirty_tx = dirty_tx    (now advanced)
+    queue_stopped is false, no wake
+
+After this, every TX interrupt computes pending < NUM_TX_DESC, so
+queue_stopped stays false. The xmit path no longer runs once the queue is
+stopped.
+
+That leaves sis190_tx_timeout() as the only other caller of
+netif_wake_queue(). It runs only after SIS190_TX_TIMEOUT (6*HZ), resets the
+chip through sis190_tx_clear() and sis190_hw_start(), and drops in-flight
+frames.
+
+Does the completion side need to change as well? One option is an smp_mb()
+after the tp->dirty_tx store, followed by a netif_queue_stopped() and
+ring-space check before waking. Another is converting both sides to
+netif_txq_maybe_stop() and netif_txq_completed_wake().
+
+[Severity: High]
+
+This isn't a bug introduced by this patch, but it is in the same barrier
+sequence. Is the descriptor status store ordered before the cur_tx
+increment that publishes the descriptor to the completion path?
+
+drivers/net/ethernet/sis/sis190.c:sis190_start_xmit() {
+    ...
+	wmb();
+
+	desc->status = cpu_to_le32(OWNbit | INTbit | DEFbit | CRCbit | PADbit);
+	...
+	tp->cur_tx++;
+
+	smp_wmb();
+    ...
+}
+
+The wmb() orders Tx_skbuff[entry], PSize, addr and size before the status
+store. Nothing orders the status store before tp->cur_tx++, because the
+smp_wmb() comes after the increment.
+
+On the reader side, sis190_tx_interrupt() loads tp->cur_tx and then reads
+txd->status and tp->Tx_skbuff[entry] with no read barrier between them.
+The existing smp_rmb() sits between the dirty_tx and cur_tx loads.
+
+On weakly ordered SMP systems such as arm64, powerpc and riscv, can the
+IRQ CPU see the new cur_tx together with a stale descriptor?
+sis190_unmap_tx_skb() zeroes reaped descriptors:
+
+	memset(desc, 0x00, sizeof(*desc));
+
+So a stale status reads with OWNbit clear, and the slot is treated as
+completed. If Tx_skbuff[entry] is also seen stale (NULL), this dereferences
+NULL in hardirq context:
+
+	stats->tx_bytes += skb->len;
+
+Otherwise the driver unmaps a stale desc->addr and frees an skb the device
+may still be reading by DMA. It also advances dirty_tx past a descriptor
+the hardware still owns.
+
+Would this be fixed by an smp_wmb() before tp->cur_tx++ (or
+smp_store_release()), paired with an smp_rmb() or an smp_load_acquire() of
+cur_tx in sis190_tx_interrupt() before the descriptor is read?
+
 -- 
-2.54.0 (Apple Git-157)
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179790806013.1290947.7903106532099804083%40otcaix.iscas.ac.cn
