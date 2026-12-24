@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798113532;
-	b=k8qeJ77yg4WcGXORdDkPXnNz71mkPNyI3xg/snVfnbXzRBgZJqYd77IjPrpN5kmlU9Bp
-	 cRFJYmjpmMJLLcu/GDrlI7Pk7TFIvfmARGk2uULdqufXPN1I5KGU8hvsCeYL2CoP1R6nD
-	 w/Pi0bqYxbvqRRLBAnX3/YryXlHdO3bi5tmcwgu447wFfJY49VY+MyAD5z74RQeLsWRYh
-	 PDB/3WlDQ8WtxNy3gQsTRwgg5DPanvNVxAzVR7dIJoHB98GBBir4Zne8Lb82Z7JBHO0qs
-	 peyDbq2mHNp4D1/ccfkmb7H658YfS1JXBCqzfqBixRzpml5EtCYClCKJ6hkxQXHxkXA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798113532;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=V6BzfnY08kT2q7Pxck9Eut4JGnivtsYd8JCZA0XGYRg=;
-	b=nY0C45MJN+0doMS3wQkfsBhIEK/ktekzvKaIr7lpI6s34xlfM6b/hV/3nn/Y8OQWsK8V
-	 Qj8IxScAjc+qtwNn5dv/qfHXbbXvY8HRLwElrPYpDB6FKN+HNQd1o5GMuKYm+5WIxkSO7
-	 IY5Izg3Ip8+XtkU7AGGgCj22pn/SrYG+jWv349mxANVYnLWFbTHZ7rEvkFHeKhAW4tIPN
-	 vwElcGzytNC9JDlMHFaWBg83G/IrkIQiIMzc6llTrz9bwQaSK1omanjcyEM2tzZ5NpKho
-	 puS3v7pKT5PMjhG/0WZM+2sfXoawr/dKlTgCgz7CzyBphpJrZAk2j1auoLyr9vAfG9Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="eO/h2qZM";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4C76606A320;
-	Thu, 24 Dec 2026 11:58:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eO/h2qZM
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798113532;
-	b=240KtwzC2Tm8lwDOnE+PqDmT7sG2WLvEGsNsjN+lHTp6wKW/pkpx0uev08jNF0Jjrw2q
-	 AK45MJ/RZYouVa+c3dwRkz+l56QBHXa/j86bgZU8sjh0GhER7KWLmDfRPAWWndjDlkJx5
-	 mRAlJrhCwP0jll57ltLksCJHtk08yxonyH29qbJOrMRNyjUyEVpAXl8ZInvIZJonheWPL
-	 uM9q5iFJbrNzFFcOxt8hsCa+J+VjidbgRFjlNlRCQgD5YwhL3RKHVXWy33PwrzFQm/dL9
-	 VocCBX5roHpEofikWmE8s0/W27IrLJ/pZwO3HBPswCIlWU9sHAZb5XMsFINMy3a5+9w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798113532;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=V6BzfnY08kT2q7Pxck9Eut4JGnivtsYd8JCZA0XGYRg=;
-	b=zvBhWUVg/p6ty+KfWmhEFcSMvJ3H9UL7svBEHWcYcbJx0WplHN4yJ/kXHO3UUbbr/eID
-	 Da7e//QMuREhFSVRX+zjvUhHRrHdIHRN2B01whwzjFRlUcXLIpGd1wfdAXQv8ynqVgmO8
-	 Mxo+UvIO5RDwr8/dSyzVJdbgb2q2Y+4JvZZh0BpcLm0q1py4912MQtSHsJ0lhnMVaU7EX
-	 BRtrQ+/C4OyjZr+Lfog/WjWHtrJTs92xx/NCxiEdNf2AYxm3hKmsIITvKd15i/bn+1fI5
-	 ytqWJqjHrUQmbpeqRafindHKzPMVY8B9qKNCT8LmRx/o22OXn/ftuuNyQEVF4z+SRiQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798113565;
+	b=dE6SNNiBVtteuRPSkiafNeu7j/ND79MS/4+GNVIQI9MrgJnBxD2v1vRgL/8dWxdhb24h
+	 VleqyGRMm2/xpHtw9RoyMRDAhUdZ4B0vlxHWJBbAPNPfDjHEy3RGr4HGtbllR4IRANMx7
+	 vehhivvuXaKnHxaNTYlOarjo3yK6irN8/EZuVzPSTmyH+cKM+4NzCovIvDkx4mnEgRSvf
+	 AAKtPY9wUeDCjakdIJQRJ+jTTj13RgaLaloLAUaTb9+o6A795LwhE3Op1ybpHE0xovtst
+	 mLnrReqsjVKROPDkiTURzzrREhDV4ZWfvF/rU/0YBdch9Y4ywCG0mjim0kOVDnFLeBA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798113565;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=JaiFzxHHzOviQcIs91g6wX6absiynzl6ADDSa66H69U=;
+	b=ekNnrmjOUXyIMveWImovCcRBiJy9k+dmHuqUdqUc3tJvoipT3SToYyXXn7JTZwPX8vsS
+	 YRfiDJD8MKD8vBDFqaqplr+KfgZmPypOMOMhDfcESfS+PU9tDK2pI/2/X+HkxYl3Qvgim
+	 rMY3wVOhXzrozfA4rQDiMYt6G0+CUBWY63CrWCQgrpIvA87xI/hSOduzgV9RHyZEhQa6J
+	 anyY4Kq7a0DbXPBxpHlmyydw+o+QOIXz+VynCABSa2lyCHJOYYrU5+b3y3iDbZSP1G6wY
+	 KLVGUyO4wg+Nq82ZXmUz3fApurbeLu/c4UKky0pKHlsuwHvdjXcPCzXSqp9Rzi4NIoQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HpwKzeI1;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 191FA1F000D9;
-	Thu, 24 Dec 2026 11:58:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798113532;
-	bh=V6BzfnY08kT2q7Pxck9Eut4JGnivtsYd8JCZA0XGYRg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=eO/h2qZMbVtADACkh7Rg9wsruJxwLjuFSncRM6Aow9qYH5pRlejQd4PIrFWrQ3A+Y
-	 TbFOOWcSZ/icXlCgJX9ExQQ5hQTV0B4WLlt+1H9wMDY4/PQbnh9fGOGviXJrJGj+3M
-	 j2S+ctsg1a9UuTpVBcmV0GUIVQO1k6XZgdwr9rsu47dwLE3md5HqrwtV9ZuVBzGd1H
-	 msmkky9LtLSHy67eAXdVYD1fW93QF3/MmTo1qiMypbBnBp5Z20Tg9SKUk3g2rmjUDy
-	 asjrzcqpF/eCZ3z2zeLYHFtGktbMECpziXvuRrhrl5qlvNP3gMcCDnV96F3XLFEvnb
-	 9DcY0N7Rgb+Uw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9D0AA5750B;
-	Thu, 24 Dec 2026 11:58:51 +0000 (UTC)
-From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
-Date: Thu, 24 Dec 2026 20:58:49 +0900
-Subject: [PATCH 1/3] ext4: don't expose stale data for a group with a
- faulty bitmap
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1217606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:59:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1217606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HpwKzeI1
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-3282db206d3so2179049eec.0
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 03:59:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798113564; x=1798718364; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JaiFzxHHzOviQcIs91g6wX6absiynzl6ADDSa66H69U=;
+        b=HpwKzeI1Lx7DK7F8BGyNOx9dctsaGzh1ZmCNpebipfcgugbSwPNaxQGSOwaAQzMWVW
+         1eqMJC5A4I/JTPz625e9ciQIaJJ3K0RRmZoyhpXco/QykOHtDE7KfuVqcdPQq+ysL3Ar
+         utb0yisTx9XhNF13UkLX09NbZjhH3kv3ZJlU0rsXkM4zjnNnvpKPm5ZYnJXQ5lKWxW/8
+         ZTXPITFDbdudonk0A8qYu6oBCKAQwcJmmUSdJzaxufQ0a2NV8e9c1Rockr1pDnlbUhiX
+         n6O6lU1sPKa6K839ffUli3PQDThIMPCntR8MQhukw1d/hPMrLC8FhDD22/EB7Gt7wx8Y
+         fx6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798113564; x=1798718364;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JaiFzxHHzOviQcIs91g6wX6absiynzl6ADDSa66H69U=;
+        b=xLqyh2e2PY42zdrE2bVciffiZqhc4JGwAS3veIQiqBwpS9Tm5IbAmsmewLuX3KcYv1
+         btkod9cvpVouZfmb4ROTxlxCewzT1GPFVrGIklJW41YDGxGUxxeumnScXBCfMnFFu1WT
+         J7/2ETkwIsGJbm96nfh/j5u4RK0z0Eu3MGBk6RIxG5wjinraTkwk+BB+w4AL2K9eLx1t
+         zr+CV4a2YE2eGs8nk8oZ6sg6zEAWOwZdYSFAVMla0uKFZtRN29WhhO00t2ScIp9xBAxQ
+         e/ofxqOB2RJbDKqCVGzjkhKP40o51DpKNxjTWK37KIpDhp26fHkZHowgmSDWN2v4ueZO
+         iK9g==
+X-Forwarded-Encrypted: i=1; AL+hErFpqn41WrhqPtsFKgbH9OYqWrDlAAH0JLmK/+7iZPDOCCFs0vDDRKAh/S/Kw62YRdIrnPP6vLFrTqky/8M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGd+JbZm4D8SBCuPEgP12TvSa5F+DK105gzg1fwiFEeUr+/qjUK
+	kaIp4fFINXqxkKow7M/keyFGSAtYZcZ3m0ACJXOeFYflQhbXBfKOpLq7
+X-Gm-Gg: AZFdTZde4LnZTWqczGvnDHuyErC7T19UYBXvJzAQ218ke6b7ptv1gaR6Owx9xVZCWBP
+	Ug0Nj46Dfm73rM8EhW/r/R/kNC4Z/uVvunLFP/VEF29ES9rJJui0EJC9YmP9He9um1VMhihRz9/
+	SalFlgukrviZF7H879t4zivVeftaD9ADEOI00VYYWsRcuwz7YfdAicg/PiNjogFL16V8W2A+gk+
+	gGNGqwoTr/n+Z9sF/ShtNRsm5JzIN027m09TQlg+2kNlzDQRf6zSMkIdUjzlWV/exuhU1urficG
+	0hmoJyaU2VpdUlsCUBekAc5nMML9ub0PdVrdznzOV4iw+J/pxAqNmlhIxJIgGqP0ZRT0bNNl8wL
+	2VW4OF9V5f8Q/u9NOxxOmjU3zH+bdFULL/Po1V8PU6sqMXkckbsQv1f2inc02V7kgKcpw1ZLlp4
+	IiD8GK/pk9ge0Z9a7J3Bz3lGVgORLiThyrNwhty3/U735nMeDQB6GREArjdKjDfKXSk1EhexISv
+	3HsY9S9EwAM4LnkfTm72E8yiMiOa+4g9PgWFNv3peTKAQpugYwJX78vi9CYC5K9y/d76tlITaD/
+	YPdQo4EM9aG9qjt5dCRuBxeTtN418BY1X1KzRRx8M6Oh1jqR8kM3Rr35R9GB2aAedQcP3yGkAVj
+	pfe2oePNDKKXGvrCggcDGRbPRT0ym0IiEog==
+X-Received: by 2002:a05:7300:434b:b0:38a:7059:7c67 with SMTP id 5a478bee46e88-38b2790a7efmr11869973eec.12.1798113563592;
+        Thu, 24 Dec 2026 03:59:23 -0800 (PST)
+Received: from localhost (144.34.225.111.16clouds.com. [144.34.225.111])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d267a474csm2066461eec.22.2026.12.24.03.59.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 03:59:23 -0800 (PST)
+From: Lai Jiangshan <jiangshanlai@gmail.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Will Deacon <will@kernel.org>,
+	Boqun Feng <boqun@kernel.org>
+Cc: Waiman Long <longman@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	linux-kernel@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	Lai Jiangshan <jiangshan.ljs@antgroup.com>
+Subject: [PATCH 1/2] locking/rwbase: Wake the writer without taking wait_lock
+Date: Thu, 24 Dec 2026 19:58:58 +0800
+Message-Id: <20261224115859.64364-1-jiangshanlai@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,95 +104,120 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-mb-faulty-bitmap-v1-1-ef15dd836a4d@samsung.com>
-References: <20261224-mb-faulty-bitmap-v1-0-ef15dd836a4d@samsung.com>
-In-Reply-To: <20261224-mb-faulty-bitmap-v1-0-ef15dd836a4d@samsung.com>
-To: Theodore Ts'o <tytso@mit.edu>, 
- Andreas Dilger <adilger.kernel@dilger.ca>
-Cc: Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
- Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
- Zhang Yi <yi.zhang@huawei.com>, Lukas Czerner <lukas@czerner.cz>, 
- linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, pdaejun@gmail.com, 
- stable@vger.kernel.org, Daejun Park <daejun7.park@samsung.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798113528; l=2435;
- i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
- bh=NBVfKBgF8sCbavTXFhE6q2PhEhAV/QLRQrYezH6iY20=;
- b=mn0QAslnct6E18ZOTPSJByYiZzCNMtZtSkwDZ17q1CyLKmv0rEJH1w2O0GeW56navzGrTp8M8
- L3ZSG0NKY1vDUfENp5NOkOQfKYBE1NdRm7JK9mO/z2pf3gy4YAoPbzr
-X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
- pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
-X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
- auth_id=1122
-X-Original-From: Daejun Park <daejun7.park@samsung.com>
-Reply-To: daejun7.park@samsung.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Daejun Park <daejun7.park@samsung.com>
+From: Lai Jiangshan <jiangshan.ljs@antgroup.com>
 
-When a block bitmap cannot be read or verified, ext4_mb_init_cache() can
-skip its group and still mark the buddy cache folio uptodate. The blocks
-of that group then hold stale data.
+When the last reader leaves, __rwbase_read_unlock() takes
+rtm->wait_lock only to look up the rtmutex owner, which is the writer
+waiting for the readers to leave. That contends on wait_lock with the
+writers and the readers in the slow path.
 
-The allocator avoids the group, but FS_IOC_GETFSMAP reports the stale
-bitmap as free space, and it needs no privilege.
+The lock is not required:
 
-Start with all blocks marked as used. Fail the first load of a group
-that was never initialized, as later loads already do.
+ - Visibility: The writer acquires the rtmutex before it removes
+   READER_BIAS, but atomic_sub() provides no ordering, so a reader
+   which observes the subtraction might not observe the owner. Remove
+   READER_BIAS with release semantics, which pairs with the fully
+   ordered atomic_dec_and_test() of the last reader, so the lockless
+   lookup observes the writer.
 
-Keep the folio uptodate even without a valid group. With 4KiB blocks,
-FITRIM needs that to get past an initialized group whose bitmap can no
-longer be read.
+ - Wakeup: The writer sets its task state before it rechecks
+   rwb->readers, and the last reader decrements rwb->readers before it
+   issues the wakeup. set_current_state() provides the full barrier
+   for rwsems. For rwlocks the state is set under pi_lock, which
+   try_to_wake_up() acquires. So the wakeup cannot be lost without
+   wait_lock either.
 
-Fixes: bbdc322f2c60 ("ext4: try to initialize all groups we can in case of failure on ppc64")
-Cc: stable@vger.kernel.org # needs adjustments for <= 6.18
-Signed-off-by: Daejun Park <daejun7.park@samsung.com>
+ - Lifetime: The writer can give up due to a signal, release the
+   rtmutex and exit. The owner can then also be an unrelated task which
+   acquired the rtmutex afterwards. A task_struct is only freed after
+   an RCU grace period, so do the lookup and the wakeup in an RCU read
+   side critical section. The worst case is a spurious wakeup, which
+   was possible before as well.
+
+Commit 9321f8152d9a ("rtmutex: Wake up the waiters lockless while
+dropping the read lock.") added a wake queue to move the wakeup out of
+the wait_lock held section. That is pointless without the lock, so wake
+the owner directly again.
+
+The plain stores to the owner field under wait_lock only store NULL or
+the unchanged task pointer, with or without the waiters bit, which
+rt_mutex_owner() masks out.
+
+rwbase_write_trylock() is left alone. It never sleeps waiting for the
+readers to leave, so the last reader does not have to find it.
+
+Signed-off-by: Lai Jiangshan <jiangshan.ljs@antgroup.com>
 ---
- fs/ext4/mballoc.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ kernel/locking/rwbase_rt.c | 40 +++++++++++++++++++++++++-------------
+ 1 file changed, 26 insertions(+), 14 deletions(-)
 
-diff --git a/fs/ext4/mballoc.c b/fs/ext4/mballoc.c
-index 81a4f45906..b78bf33f95 100644
---- a/fs/ext4/mballoc.c
-+++ b/fs/ext4/mballoc.c
-@@ -1405,6 +1405,13 @@ static int ext4_mb_init_cache(struct folio *folio, char *incore, gfp_t gfp)
- 	} else
- 		bh = &bhs;
+diff --git a/kernel/locking/rwbase_rt.c b/kernel/locking/rwbase_rt.c
+index 2835c9ef9b3f..c2efe1a054b2 100644
+--- a/kernel/locking/rwbase_rt.c
++++ b/kernel/locking/rwbase_rt.c
+@@ -152,23 +152,31 @@ static void __sched __rwbase_read_unlock(struct rwbase_rt *rwb,
+ {
+ 	struct rt_mutex_base *rtm = &rwb->rtmutex;
+ 	struct task_struct *owner;
+-	DEFINE_RT_WAKE_Q(wqh);
  
-+	/*
-+	 * Groups with a faulty bitmap are skipped below, but the folio still
-+	 * becomes uptodate. Start with all blocks used.
-+	 */
-+	if (!folio_test_uptodate(folio))
-+		memset(folio_address(folio), 0xff, folio_size(folio));
-+
- 	/* read all groups the folio covers into the cache */
- 	first_group = EXT4_PG_TO_LBLK(inode, folio->index) / 2;
- 	for (i = 0, group = first_group; i < groups_per_folio; i++, group++) {
-@@ -1416,7 +1423,8 @@ static int ext4_mb_init_cache(struct folio *folio, char *incore, gfp_t gfp)
- 			continue;
- 		/*
- 		 * If folio is uptodate then we came here after online resize
--		 * which added some new uninitialized group info structs, so
-+		 * which added some new uninitialized group info structs, or
-+		 * after a group with a faulty bitmap was skipped, so
- 		 * we must skip all initialized uptodate buddies on the folio,
- 		 * which may be currently in use by an allocating task.
- 		 */
-@@ -1703,6 +1711,9 @@ ext4_mb_load_buddy_gfp(struct super_block *sb, ext4_group_t group,
- 		ret = ext4_mb_init_group(sb, group, gfp);
- 		if (ret)
- 			return ret;
-+		/* The folio is uptodate for others, but not for this group. */
-+		if (EXT4_MB_GRP_NEED_INIT(grp))
-+			return -EFSCORRUPTED;
- 	}
- 
+-	raw_spin_lock_irq(&rtm->wait_lock);
  	/*
+-	 * Wake the writer, i.e. the rtmutex owner. It might release the
+-	 * rtmutex concurrently in the fast path (due to a signal), but to
+-	 * clean up rwb->readers it needs to acquire rtm->wait_lock. The
+-	 * worst case which can happen is a spurious wakeup.
++	 * Wake the writer which waits for the readers to leave, i.e. the
++	 * rtmutex owner. rtm->wait_lock is not required for that:
++	 *
++	 *  - The writer became the rtmutex owner before it removed
++	 *    READER_BIAS with release semantics, which pairs with the fully
++	 *    ordered atomic_dec_and_test() of the last reader. So the owner
++	 *    is visible here.
++	 *
++	 *  - The writer sets its task state before it rechecks rwb->readers,
++	 *    either with a full barrier (rwsem) or under its pi_lock, which
++	 *    the wakeup acquires (rwlock). So the wakeup cannot be lost.
++	 *
++	 * The writer might give up due to a signal and release the rtmutex
++	 * concurrently. The owner can then be NULL or an unrelated task which
++	 * acquired the rtmutex afterwards, and that task might even exit. Its
++	 * task_struct cannot be freed before an RCU grace period, so RCU
++	 * protects it across the lookup and the wakeup. The worst case which
++	 * can happen is a spurious wakeup.
+ 	 */
++	guard(rcu)();
+ 	owner = rt_mutex_owner(rtm);
+ 	if (owner)
+-		rt_mutex_wake_q_add_task(&wqh, owner, state);
+-
+-	/* Pairs with the preempt_enable in rt_mutex_wake_up_q() */
+-	preempt_disable();
+-	raw_spin_unlock_irq(&rtm->wait_lock);
+-	rt_mutex_wake_up_q(&wqh);
++		wake_up_state(owner, state);
+ }
+ 
+ static __always_inline void rwbase_read_unlock(struct rwbase_rt *rwb,
+@@ -251,8 +259,12 @@ static int __sched rwbase_write_lock(struct rwbase_rt *rwb,
+ 	if (rwbase_rtmutex_lock_state(rtm, state))
+ 		return -EINTR;
+ 
+-	/* Force readers into slow path */
+-	atomic_sub(READER_BIAS, &rwb->readers);
++	/*
++	 * Force readers into slow path. _release() orders the store of the
++	 * rtmutex owner before the subtraction, so the last reader can look
++	 * up the owner locklessly in __rwbase_read_unlock().
++	 */
++	(void)atomic_fetch_sub_release(READER_BIAS, &rwb->readers);
+ 
+ 	rwbase_pre_schedule();
+ 
 
+base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
 -- 
-2.43.0
-
+2.56.1
 
