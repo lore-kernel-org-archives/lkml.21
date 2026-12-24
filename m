@@ -1,103 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798115408;
-	b=iQUDP66KxJKXqcRLM7w1iQAB2uyB6VLZjtoyhfD4Q6RNeKdjduI32KCEwDUQFdkt2EVM
-	 pSWi44VcnWefTmdLYRwuevGD1FHrM18dmDYzw+JW+SngBlqHiQpCcfZqT/EdPZDLBUQhH
-	 drzYf+K/s9gWBjC/vy3mxDw+m592o37iXab/qpeqLJJMHKVw+HDXoavXudR5j2yHv1U7C
-	 0D3Fe+fu0bIcJQrg2XlJ6dtRVGHlT4TfQHM/vYk1FjsusiQQvFeg+0OyiQmybNDIYuEye
-	 6dvojCIOMe6ioY4djK2HcV0f46BWl7XA38OJFx2Uqtt26EnDjk7blEWyEBQy1b+db8A==
+	t=1798115477;
+	b=mOXVEBOeFlIU0GAsMpaSLoJe30znZOUsRkCvoKBLTjyi0DqhGXEFEA8lcg/mCqwJSQcl
+	 bFv6hwKvwsBgAuKbi0Np2ZcfhioTRSH4Dkixh9CWD7dAnfuRRNSvNH9FZ+uPbQQpI/t3L
+	 z4ppGOy+W5lffel4S8Jdlwb4YhDXSABEm3LyRe/XUkjuu9AVYHos6VSI0qPEjfH9PSZ/g
+	 tU2bHhT5GOa8bGWmJso45DfkrfEcERLKGNFERmeouctMgK/8nTLEfqNfK/f+me43+n7eh
+	 k93WF5aWl0l5OGfyw6PmemAK5cUE64s25yR49t/kFt18We3r1mO3OZoP6aDR8PVDZUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798115408;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Q7M0w/XWtMAX+I57gz9CCihB8N8a6tiUdeMj00EnDHA=;
-	b=rZbEWc6PR8EW/MMGv5kyoDJEoProePpu8/FF90RJysSesS+ezT3+DDXehLQDaZsRvlfX
-	 LCh7ABdss+b3rQosfj6iMch9pgdFzK2qu7lz18zXOWEJ68BkhzjggNAFwU4UdxOaTtYP8
-	 QsYbchdOemL5RDAelB23v1VvzCXfFmcWyWlskD6fHMswxXk2qJa5a0CsprVPCZZTYrGBd
-	 MCEbvLo5cbe3f9n+w/YmhXyzbn/cmH4fxWclVkLXk8LMSVrNyfpp8uf1eNBGAm0YQ6l4v
-	 d3Co6UF1MhVfTD/nNr+aJnCBPPVP3rH5S1xjeslXlX6HAKWLAiU3ks5aNn16QVZuFig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798115477;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=uxcM5LAx/n27uR81T5Q8LJwqcow9SHvLcbKeyifHkGs=;
+	b=fb8fdqlg8r1Er1fgrLs/FbKqB8wv8fZmoG5I4RTTZqf1YmNSMH4wHkhbJrNSmgWrMYdn
+	 Fs9XEAtkHJsV2t/XBR0syF9S3YRk7VR23xdiUbwXI6ODvxDkIgrKHgMmG1kXTORezIPoh
+	 hIyelMrBaSvCi2sFHW0/t55XFSU3s4ueL+gSR+slPRU3h+yvoM60YCCvhZwoojruQ+U9H
+	 wEtNzpwjcvCGKURtQPWrk5wMxCooR9YAF1ANsj6+Bwd0LwQmZIOH1gYpDDhrP9Xb8oe2D
+	 l+wSqsm71qq0Yf7RwfOtKXn1z+GRtybtX4Bsa8YVpawiHwmsJ0BgDCOeSb8XrYtwuhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EAfBSLv9;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jDMqX2v2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E965606A326
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 12:30:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E965606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F637606A31A;
+	Thu, 24 Dec 2026 12:31:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EAfBSLv9
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4f1540b4945so73906f8f.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 04:30:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798115406; x=1798720206; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Q7M0w/XWtMAX+I57gz9CCihB8N8a6tiUdeMj00EnDHA=;
-        b=EAfBSLv9qoPEgX6PUF014SB/drP3Tc0mLo0ZG9qZ1gIMbmbAqdKtvUWyQLDvMEH6p1
-         Ty1BLRhGol7X2W8gVThqKFcOk+b8ghpQD3jRMRm2+mcukAO/E5ZDxm0cLYpMHA+e1YEE
-         MA5tNBVNNiE3uC0WKpBUu4WQOEIznIpIrAyuH+D+8ED/2EpxgvqddBW5N/wVHImZE988
-         vBySCxDPkKZWs3pgqGDtI4EHuHEmMrN2jgtFQElsxrPue8l9sV40rKgcb06gecuBKec6
-         xb0TTBByGqPKh8kFBn/V3khmZ+dKLce/1NFIQV2UldOTFnAaDj3hqB5BV+tU2mhm7Pam
-         147w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798115406; x=1798720206;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Q7M0w/XWtMAX+I57gz9CCihB8N8a6tiUdeMj00EnDHA=;
-        b=r03gqpO4fKPU1dKrMqO7IrXZSqxhQysIZzjoSm+PFFv2kAiSn0FzSHZ6YlDZegSQoZ
-         a1eeHdAPIiJWtFGgtrcWodAKo88d+3iyBaeh3LOGRwp3oiA7r4n3sqADjbk6IOEIf7wa
-         +dU2GzdWKeTr1B3i0HAeUxsIoPeVTxEVhqc7u8DnEA4qvQyp/TXCAjVlS/p/kvwPBf9L
-         SLQEtsGQbNf9i9Q0CJTgyGTKGmRF8YGgov0DFwZdalU0Ke52DWtSoxaN8h0Ch9oW06dq
-         k+bfGd+5GxaQkH1rg1payTnvRCaUIcOqDDH71Av0ndddi/78g9fo4sVxGsCHjSHj8Oga
-         4yWQ==
-X-Forwarded-Encrypted: i=1; AL+hErGj0yYptx/RGoOVLKONMzZhR119mXPrcV6BP0+IV977FA0xnUY/t4HTyXE+yRmj2URfYvLvDGZIOpwhRpw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3pwpZ0Yam1E68GVL/2O1xemTeKT/2VKZy7c7ZZk2sS/eXxNef
-	FzRqThpjezHSbc7UmZ13Jtw9L3p3SmNObmkoSZ5SMb8P57Jr9ALViJJ1
-X-Gm-Gg: AZFdTZd9uRLTBZu3TDkpv5BZG+V4NI/gpuhkLcnFBnthi7EdmOEJMNPTrlqUF+SIIV2
-	sf3bpDVMja81UPtLJnEbgWXh6hKVqNEXrZ9mhEgwOBDd6skMLv3H9Cv++3Fw0AHJ8Fq1g19DsKH
-	093aqquiwzLQ535u4KpnbSCn87rGuKZitux/eE0yH+n+YjBIoB28acCFNqy6mMkTlVv2h83hweA
-	GK448IbDhRLC+RKxM5gEqk/kOxleH0P1PeS9YBUlell6Ryf12uEgZbj5IoSV3SUnkZtrY2hyQko
-	U58bnvTh/ZkFhTrOdfNS25CBqJxX222b1ETwSUj0dQ+O+1EEhWvIdyHzyuAbo3pvqXS52xulRUm
-	sFBciIzPlXnGpjeJYMK+QivXbX2jV0zj9nuIQ1Xs9eINcfQL03uqyr0Dt4NvXo29HPpOMzjVL9f
-	E0XawTwab9WnS0/FrnkIX/W/irSxmTWsdz8OdbiiGSejIdxK2A4Rih0mU+ABI7Qkr4vcNsVfVPJ
-	FiBMYgkCQFMXnA1FRIpGQel31PNFab4cdmZg6oXFNkdmEDRx0R3VrOtnIFlhbesWkhIEHHEJ3pJ
-	0e4Zi6pCTQT/qXwXJVbri7jz23JWLVCLDwp87Ij6JIY34R6zZrNIJN/h
-X-Received: by 2002:a05:6000:652:b0:4ef:f2ca:97a0 with SMTP id ffacd0b85a97d-4f00e1d50f6mr13788478f8f.41.1798115405823;
-        Thu, 24 Dec 2026 04:30:05 -0800 (PST)
-Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f134464036sm15501991f8f.10.2026.12.24.04.30.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 04:30:04 -0800 (PST)
-From: Mehmet Fide <mehmet.fide@gmail.com>
-To: Andi Shyti <andi.shyti@kernel.org>,
-	Oleksij Rempel <o.rempel@pengutronix.de>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Stefan Eichenberger <stefan.eichenberger@toradex.com>,
-	Stefan Eichenberger <eichest@gmail.com>,
-	linux-i2c@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	mehmet.fide@screeningeagle.com
-Subject: Re: [PATCH] i2c: imx: keep the error of a failed read
-Date: Thu, 24 Dec 2026 13:30:03 +0100
-Message-ID: <20261224123003.221478-1-mehmet.fide@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <ayt8_a0UDoGJroBl@zenone.zhora.eu>
-References: <20261116125940.1368194-1-mehmet.fide@gmail.com> <ayt8_a0UDoGJroBl@zenone.zhora.eu>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jDMqX2v2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 810291F000D9;
+	Thu, 24 Dec 2026 12:31:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798115476;
+	bh=uxcM5LAx/n27uR81T5Q8LJwqcow9SHvLcbKeyifHkGs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=jDMqX2v2IEI7y6UwI/rI6kHxEXIK4ICtxAZX5bb6bahu/t+0umZABkD+b+utemQ8S
+	 tNWmdpX7C0j/cshex3R2d++qpVtE/Vs+lYnRbfEA+/dHyjXsOJfCI9uAgrv/5vLsLC
+	 9hXqOoGCZ98VtWOOAu0st8kDgrZgQcK5ztfcSUXNJ8g4/vmpUlHjanSaADTeXU6PP9
+	 NQv1Ndxx4HlQJhOdic8YzuFa6DrnnMQgAim1Y2Gq4dFzGH1rblbh159C1bPr2si4l1
+	 xb6PFuhFsfdSu9ghmaAuSBYr5FkmXzQN0HWpBNrHMGLF1V/yAKVZ1tlvvF9LF/3NY4
+	 Ro7f3ZHowxOGg==
+Message-ID: <sashiko-outbox-287313@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] locking/rwbase: Wake the writer without taking
+ wait_lock
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lai Jiangshan" <jiangshanlai@gmail.com>
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261224115859.64364-1-jiangshanlai@gmail.com>
+References: <20261224115859.64364-1-jiangshanlai@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,15 +60,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 24 Dec 2026 12:31:16 +0000
 
-Hi Andi,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] locking/rwbase: lockless rt_mutex_owner() dereference races
+  with plain stores
+- [Medium] locking/rwbase: preemption inside guard(rcu)() in
+  __rwbase_read_unlock()
+--
 
-> this issue became visible only after b126097b0327 ("i2c: imx:
-> preserve error state in block data length handler"), as the error
-> state is now preserved and the next interrupt ends up in the
-> default case, hence your patch.
+commit 6b38d3a59cc27f971cdd830cd9d086e775ca9d79
+Author: Lai Jiangshan <jiangshan.ljs@antgroup.com>
 
-Right, before b126097b0327 the state went to READ_CONTINUE. Thanks.
+locking/rwbase: Wake the writer without taking wait_lock
 
-Mehmet
+This commit removes the rtm->wait_lock acquisition from
+__rwbase_read_unlock(), reading the rtmutex owner locklessly inside an RCU
+read-side critical section and waking it directly with wake_up_state().  It
+also switches the READER_BIAS subtraction in rwbase_write_lock() to
+atomic_fetch_sub_release().
+
+> diff --git a/kernel/locking/rwbase_rt.c b/kernel/locking/rwbase_rt.c
+> index 2835c9ef9b3f3..c2efe1a054b25 100644
+> --- a/kernel/locking/rwbase_rt.c
+> +++ b/kernel/locking/rwbase_rt.c
+> @@ -152,23 +152,31 @@ static void __sched __rwbase_read_unlock(struct rwb=
+ase_rt *rwb,
+>  {
+>  	struct rt_mutex_base *rtm =3D &rwb->rtmutex;
+>  	struct task_struct *owner;
+> -	DEFINE_RT_WAKE_Q(wqh);
+> =20
+> -	raw_spin_lock_irq(&rtm->wait_lock);
+
+[ ... ]
+
+> +	guard(rcu)();
+>  	owner =3D rt_mutex_owner(rtm);
+>  	if (owner)
+> -		rt_mutex_wake_q_add_task(&wqh, owner, state);
+> -
+> -	/* Pairs with the preempt_enable in rt_mutex_wake_up_q() */
+> -	preempt_disable();
+> -	raw_spin_unlock_irq(&rtm->wait_lock);
+> -	rt_mutex_wake_up_q(&wqh);
+> +		wake_up_state(owner, state);
+>  }
+
+[Severity: Medium]
+Can the lockless rt_mutex_owner() dereference in wake_up_state() race with
+plain stores to lock->owner?
+
+Four wait_lock-protected writers in kernel/locking/rtmutex.c still assign
+lock->owner without WRITE_ONCE(): clear_rt_mutex_waiters(),
+mark_wakeup_next_waiter(), and under CONFIG_DEBUG_RT_MUTEXES,
+mark_rt_mutex_waiters() and unlock_rt_mutex_safe().
+
+In particular, mark_wakeup_next_waiter() overwrites the full pointer with
+(void *)RT_MUTEX_HAS_WAITERS and unlock_rt_mutex_safe() writes NULL.
+Without WRITE_ONCE(), a concurrent plain store is a data race that allows
+store tearing, causing wake_up_state() to dereference a corrupted owner.
+
+Converting those four stores to WRITE_ONCE(), matching
+rt_mutex_clear_owner() and fixup_rt_mutex_waiters(), would close the race.
+
+[Severity: Medium]
+Will wake_up_state() inside guard(rcu)() cause wakeup preemption inside an
+RCU read-side critical section on rw_semaphore up_read()?
+
+CONFIG_PREEMPT_RT enables CONFIG_PREEMPT_RCU, so guard(rcu)() does not
+disable preemption.  When up_read() wakes a higher-priority writer on the
+same CPU, try_to_wake_up() sets TIF_NEED_RESCHED and its guard(preempt)()
+exit preempts the reader before guard(rcu)() ends:
+
+up_read() -> __rwbase_read_unlock()
+  guard(rcu)()
+  wake_up_state(owner, state)
+    try_to_wake_up()
+      guard(preempt)()
+      ...  /* sets TIF_NEED_RESCHED */
+      preempt_enable() -> __preempt_schedule()
+        rcu_note_context_switch()  <-- preempted in RCU read-side section
+
+Before this patch, preempt_disable() deferred preemption until after the
+wakeup finished outside RCU.  Preempting with rcu_preempt_depth() > 0 now
+forces rcu_note_context_switch() to take the leaf rcu_node raw spinlock and
+queue the reader on rnp->blkd_tasks before switching to the writer.
+
+That holds the RCU read-side critical section open while the reader is
+preempted, stalling grace periods, and takes the rcu_node lock a second
+time in rcu_read_unlock_special() on resume.  Placing guard(preempt)()
+outside guard(rcu)() would defer wakeup preemption until after RCU exits.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224115859.6436=
+4-1-jiangshanlai@gmail.com?part=3D1
