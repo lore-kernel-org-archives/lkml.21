@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798082934;
-	b=ONKSuH/c9xghnx+zwtFjlc19PIcUV+FFmTQTy4NZn+i0BAp6ajllf53wm01PfYgNlxhs
-	 Xh5OjDrgTj0i94kULdvrKNLsuHFCFAcrtWwIHiz9ywsfVG3RykKCm+CYKevCa9GfgcJW2
-	 Cm3NlscKcxj2ookwNaKlkIBBICZaHDm7hSIjw2vddVHxzb/YgTNsEhwNSivFgjAj1sjmn
-	 GLHKTHqNXRSEqm0FaPY9uSzAIslnRqhfvgRBFfKzxi0esfwYsylYD9ByUcyQHTPQdwaYn
-	 bJ8dKgxz38+mNpt2NKY4v3T8N36pIHYZ8bRvWPktnxFGimE92WHDVPzZ8oSjthYfEpg==
+	t=1798082949;
+	b=qgdNr2XoEmbuMakT6AD1ye8E05hQmEs+rTTUOu2F704JfptQvg5nzVd4eOmQjG/NTKer
+	 0Yu6FjWI1yPVzjr7tWZXWmAjdSxmRWOkgRX0yMO718dELdNQZOQf0cvmp2utJ6nzRNjrg
+	 CWyMjY6vXTChZXcdjzNKMhMOz48VE6JxE4JST2dmFBIZ8psQuVd/3pPfaBEQdMbWpdZTd
+	 sfRRgWasPzkP0LGzcm4dBCesXMzWhPE9COe4xCyuarv1pprIjo2/cJQYTmJn6VYh0XDwI
+	 PKxsFzbLR5KdsyOGBqemBPPiOjlF1FGEVRddJHntG/8qi6/OTiZYfAA4d2/YI+asZTw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798082934;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vz39FozB75QeHCb5PUnSaFMLu0HJR1+L9cagxOqjICo=;
-	b=SfLX2k6v85vNm7TGWUh0Y4UfZ+Np1JuDdMsKRgaVLc1BB9gd+2/K/C7btNZZ4c8vSgDz
-	 WUTegAghxBL5kVC+s1jaBCc1VbtiL3bIdyw5y9Qahftp4aJKuUgvKqE88ir/KVSphpugV
-	 U/+CMVcgubQL+3Pa4bG5XhXzPaDslnrymKkAV0YQg/ISIqfrOqerS8MeFv1HJPMpwRpay
-	 ArSaQuQAcDRuzKInXbzrwBsRT0XpSxIQJ5V3XR/rEv52CDaW9Jo/AKIdPWHdUVrnuvymA
-	 d5C9Np8nl2CB6i+yEyS3DjO0J4Egjlmiv0t7FkScEbIl3Ghgq06m+g6NHJU36chQELA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798082949;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=IieiUp8k3WjG4gMDYUQxPJYF4taJmKZt5utYP22jbAU=;
+	b=MQy6YRFk59nRoD1qYzMGyVSsrm++qhJkSWkaib1KiwsdXjQlOTPdq0DAk6jBohdKqYSz
+	 HEjO72MnyOI2hCUESSh7ROA0gsB2WbflO9XCEgTyqgdKqHz4JgZM18TwB6cmsSiDeTZd/
+	 ogxJAtxb14I7Dw4Xfk+bvq9bizwkXcw9KFIjMZnlhSkcwSXmjooVNfP93ZENUl2Z6wHSj
+	 ELrjylQB1hxVPsDr8j+5sEiTTgzXDVC74e4J860f5hE8sNbnYMefrTXvHX6j5E0VQa8Zr
+	 OjGDthfm8L6JhQU9JrRLqn29icTvJJwC5YlW9BiPKNbsAaMpu1ZErIORbZ7inlpJ+nA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X0cVmLoP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WatyV33x;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56D85606A6A8;
-	Thu, 24 Dec 2026 03:28:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D750606A334;
+	Thu, 24 Dec 2026 03:29:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X0cVmLoP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WatyV33x
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798082933;
-	b=WSMni/8HEuLeBEiCKuzHI8aHCs9Zk12jj4FIRe0R7jCv7LbYfQJBZzlMMiKAedmtKgMA
-	 kvxJs3qHayO0aQ19K5lKDzoRI73Bve4si6zOrVaxmqpOOm4+OQ1a7M89tGctzn2ZT0HSD
-	 wMG4FMbuRcfBTiet5qezJLMzNf/NBgSzzt86nWut0qC4KtPI/58aMLdTK6pcOnaguz76Q
-	 ICZ/tsCb5nLSZxO4u+5m6n4MM17d7F7+MiUoeyVX14fXjsrMrCkF72exDu62Jy7juxMrC
-	 USbjmX+VVkd5PMJrNqqkAJlZIjjFRBivUIMVy9Ye9ZVYZn9bnMAsGBLPBvvEtm2z3Xw==
+	t=1798082949;
+	b=BNUMExj0bV/HkvpopbJcn64qdd+mTGmcpb80A7eP9wxObAJ0uXlih2FPuW555P5iaHDv
+	 YgaQO0VJdzIefw2f8tkfAcJVvN+Oud5+OjpA0TEHB5vvjBBFQ8JVv0tbjpfJxhajWOaZD
+	 K+jCTVI9EjYKDJRXfD7fPFbMiQHIhl6dT0DVEmrKS8NKghp/SWdREsl+hBN93VPBztZFh
+	 TiqVcjlrwoOgvkHouxguYxLiZJLQdt0AuQZwN90Utx4Vh4t4pfwDdWFbFH8pRauedBsXU
+	 XVoBwKqufpIUpxgmeH8J7tQRN20TlBjNWmS3+vStX6nkAU882KeE1CIHZKkUZb6UcMA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798082933;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vz39FozB75QeHCb5PUnSaFMLu0HJR1+L9cagxOqjICo=;
-	b=3iE1lSoQ0OSEVA58DNbADnaFl/BSYZDR23k9TYRvYBAT0+PTTHX25fAo1eA+i6gSndOF
-	 +8cC+vVLH39hmEsPLSl7NjlP9gIvg/pcznS+HKw3qN0rMh+vtpqovRaX/WMHntBI1Jcc3
-	 5FueVS1fIGKHAGIFQ/AKFtODNFQKypTiKsTbcElla8mHT2KfnqC/l2OFGqPIyv9ceyg0m
-	 /Xq/LYV6NXewFxpve2OZJk94++FcPKgNYPM79BjGBaXsvRa9Aqy4TgO6T3A6iFQ3KzyDb
-	 4HA6MJ6xY2j8lIkYSg0J9uAHZ6bjnV5MPE25iNZOSN5QsdSOf0Yxv1fnrw9E8m3joIg==
+	c=relaxed/relaxed; t=1798082949;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=IieiUp8k3WjG4gMDYUQxPJYF4taJmKZt5utYP22jbAU=;
+	b=Ak2oCboujL6VNBfm0WbJXe1hBfSf5SNFKqew44jHwaIGpvXJsuDEgK2KHkCQpFmtkiio
+	 mpuzr+brM+dIDlSXySi9aQUXb1f2+h9EPgKphhS1qcHFFw/xlzSqlTXX7k+nfIhpO1e+V
+	 fOCBg6+gKvX2rdFADCpSGyaWBd5YqS7CwmLhDC5Ikfo4xIWPjaHff9uEyJVYRuVljXfLK
+	 XruVLP0NhL1iKSIb5SDEPZZVumi7xjMWwOeubl0396hWXkMnOqUc752o0TR70mug9E1wY
+	 9CEnNCjsAAMH00/GRFz0ChHTckAukC/fC3GKTU8Qq97Icr6Ej2QtwnrGYxueZXFjaTw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2910F1F000DA;
-	Thu, 24 Dec 2026 03:28:53 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 647701F000DA;
+	Thu, 24 Dec 2026 03:29:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798082933;
-	bh=vz39FozB75QeHCb5PUnSaFMLu0HJR1+L9cagxOqjICo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=X0cVmLoPIKkvUjLWQbStan2g6/zGrvZa9BckYOE9U7IXPWWe+G7vdyAWyzMWZCFCK
-	 uFEeRoRel8Hdl7hKCrzppKkR89ryNLqS/o0j0Qm1ElIPCkiwhO92DbpN8qKn/wggb+
-	 y23jiKUamDTvRWlSL5L2HnHCn4O1YM6YdujUe8Wve7QW6ULU6iNpN3HUZ19oQ5zsxN
-	 s9Iv0ARKz1vpERFOFFH4D8JAwnfK+KmEXAO7GI7RWo/SQhSQKoW5Dm4hjF8wl6PXTF
-	 LnoBUvS/Kj7PRdSwcfMd2CqQWdB4KuJBbt+UrUea0jRbI0lmiadCpYEE/m1jOVh0Cb
-	 p1eRfi2lMGgYw==
+	s=k20260515; t=1798082949;
+	bh=IieiUp8k3WjG4gMDYUQxPJYF4taJmKZt5utYP22jbAU=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=WatyV33xLVin5j+YeHVGMdr0RZVUzAWkT04jcsXoVGjlHy0uSccP1D1sCU0sBXGLO
+	 P/ySqIhADdqNuNRqc+gN1+HTPcLUVKTK6r90b14uwa6hsgechZs49wxXOB5avuH8Nn
+	 YOdCZoNoFGuia2jekHCIF5X7cSTPjSf5Zbq6PPaweSDSRd3bJi8AFNTxzQDBxdmulW
+	 HWFRlBjARRlv7Cln5euBtjUwjZ8r0qs7eUZhwB4RaztW7OUIH/L3z+Su13Gq3M/1EO
+	 tOp1NTLR8XESRyIDXhBMj5nn1MnkzdFeNMVDOBsljdmCC/jh5Ao/SnljmcqHiScoN5
+	 vdpUu2gydzw+g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 83F945730F;
-	Thu, 24 Dec 2026 03:28:52 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E9EB1572FC;
+	Thu, 24 Dec 2026 03:29:07 +0000 (UTC)
 From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
-Date: Thu, 24 Dec 2026 03:28:53 +0000
-Subject: [PATCH v2 5/6] power: supply: max17042_battery: Read the
- temperature from an io-channel
+Subject: [PATCH v2 0/4] media: i2c: dw9807-vcm: Add DW9808 support and
+ power supplies
+Date: Thu, 24 Dec 2026 03:29:04 +0000
+Message-Id: <20261224-b4-dw9808-v2-0-bd526d8a1176@enser.io>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,135 +85,98 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-b4-max17042-v2-5-56e1d576995b@enser.io>
-References: <20261224-b4-max17042-v2-0-56e1d576995b@enser.io>
-In-Reply-To: <20261224-b4-max17042-v2-0-56e1d576995b@enser.io>
-To: Sebastian Reichel <sre@kernel.org>
-Cc: Hans de Goede <hansg@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
- Marek Szyprowski <m.szyprowski@samsung.com>, 
- Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>, 
- Purism Kernel Team <kernel@puri.sm>, Rob Herring <robh@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
- linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Erik Peterson <emcp@enser.io>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/02PwQ6CMAyGX4X0bJUuTIYn38NwYKPIPAyzIWII7
+ +4GMfH4tX++9l8gsLcc4JIt4HmywQ4ugjhkYPrG3RltGxlELs4kSKEusH1XKldYKRJl2UqqlIC
+ Yf3ru7Ly5bvXO4aUfbMYkSAndBEbtG2f6NEp4cjyPuNsFpVBvwzj4z/bRREkGv/Xf8YkwR0nS5
+ B3JQhq+sotVjnaAel3XL0s4lf7YAAAA
+X-Change-ID: 20261218-b4-dw9808-981277d51982
+To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+ Mark Brown <broonie@kernel.org>, linux-media@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Erik Peterson <emcp@enser.io>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082930; l=3911;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082947; l=3361;
  i=emcp@enser.io; s=ultron; h=from:subject:message-id;
- bh=I0L9iR/n2A/r6Ckr4YeSVRv1mBE+DiEwSiJT1BCnftg=;
- b=EQrplrICalBmQUdJW0nmoogfHZlqDz/74lSIkYk0HLLgFXbiUUwSvUm8gGJ6yeKAj67omjPmf
- 2edAL0Es5GYAYEexLkBworvdNA2ylyFtMMD7DBXWYesdWDyvXwURxMX
+ bh=WTfJh6sLVnvBIMAHz19NEwo9EtGkSrj9nIeP73tQ2vI=;
+ b=kAzqjlWl248/m7S2oefAlrJx+xGMguw++e1WmW7PAplcYPOQ+diH4VZxPMj/YXyZHcYxKitUR
+ vGM/Y3QCxlhC9jXgXP4CHghtGmfSFCXov/z4n4w9OJnKkkyF3dUjpuc
 X-Developer-Key: i=emcp@enser.io; a=ed25519;
  pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
 X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
 X-Original-From: Erik Peterson <emcp@enser.io>
 Reply-To: emcp@enser.io
-Content-Transfer-Encoding: 7bit
 
-From: Erik Peterson <emcp@enser.io>
+The Dongwoon DW9808 lens actuator in the rear cameras of the Samsung
+Galaxy Tab S6 (SM8150) and Tab S7+ (SM8250) uses the DW9807 register
+interface. It also has a ring (SAC) drive mode, which the DW9807 register
+map already describes (MODE 0x06, RESONANCE 0x07) but the driver never
+set up. On both tablets the actuator's supplies are switched and shared
+with the camera sensor, and the driver never turns them on.
 
-When the gauge's CONFIG.TEX bit is set, the gauge does not measure
-temperature, and its Temp register holds whatever the host last wrote.
-The driver still reports that value as the battery temperature and uses
-it for the maxim,cold-temp and maxim,over-heat-temp health checks.
+Patch 1 adds the DW9808 compatible, with dongwoon,dw9807-vcm as its
+fallback, and the vdd and vio supplies (required for the DW9808).
+Patch 2 makes probe power the device up only when runtime PM will not
+(an ACPI device in D0, or CONFIG_PM=n), as dw9768 does, and fixes remove
+to match. Patch 3 lets the driver manage the supplies. Patch 4 adds the
+DW9808 ring-mode setup.
 
-On a Samsung Galaxy Tab S7+ (MAX77705 gauge, CONFIG 0x0314 with TEX set,
-thermistor on AMUX_THM1 of the PM8150L), the driver reported a constant
-18.2 C through six minutes of CPU load that took the PMIC temperature
-sensors from 25 to 49 C, and through the three minutes of cooling after.
+Tested on a Galaxy Tab S7+ (next-20261218 kernel; this series' driver
+loaded as a module):
 
-With TEX set, the gauge also compares its Temp register against the
-TALRT_Th alert thresholds, which temp_alert_min and temp_alert_max
-program, and uses it for ModelGauge's temperature compensation. This
-patch changes only what the driver reports; the next one writes the
-reading back to the gauge.
+ - The lens binds and stays runtime-suspended with both rails off; it
+   powers up on open, focus_absolute 0 to 768 reads back, and it is
+   suspended with the rails off again after close, 20 times in a row.
+ - A focus sweep on the rear camera gives a single sharpness peak, 5.7
+   times the minimum. Alternating between two focus positions gives the
+   same 2.6x ratio four times in a row.
+ - With the board's compatible reduced to the fallback alone, the driver
+   uses the DW9807 sequence (no ring setup on the bus) and the lens still
+   moves the same way: one peak, 5.5x.
+ - s2idle with the lens suspended: no errors, the lens resumes suspended.
 
-When the device tree names a "temp" io-channel, report the battery
-temperature from it. Without one, devm_iio_channel_get() returns -ENODEV
-and nothing changes. The IIO consumer API has no stubs, so the
-io-channel code is built only with CONFIG_IIO.
+Not tested: a board without the supplies (the ACPI users of the
+DW9807), and the DW9807 itself.
 
-Signed-off-by: Erik Peterson <emcp@enser.io>
 ---
- drivers/power/supply/Kconfig            |  1 +
- drivers/power/supply/max17042_battery.c | 25 +++++++++++++++++++++++++
- 2 files changed, 26 insertions(+)
+Changes in v2:
+- Patch 1: dongwoon,dw9808 now falls back to dongwoon,dw9807-vcm. vdd
+  and vio are required for the DW9808 and stay optional for the DW9807,
+  whose users are ACPI. The ring-mode description is corrected. (Conor,
+  Sashiko)
+- Patch 2 is new: probe and remove follow the dw9768 pattern for
+  CONFIG_PM=n and ACPI, remove unregisters the subdev before powering
+  down, a focus write while suspended is only stored, and the PM ops use
+  DEFINE_RUNTIME_DEV_PM_OPS() and pm_ptr(). (Sashiko)
+- Patch 3: the supplies come from devm_regulator_get(), so there is no
+  optional or vio-only corner, and a failed power-down write no longer
+  fails runtime suspend. (Conor, Sashiko)
+- Patch 4: DW9808 writes go through i2c_smbus_write_byte_data(), so a
+  short write is an error. A failed ring setup powers the chip down
+  before the supplies are cut. Probe runs the setup when it powers the
+  device up. (Sashiko)
+- Dropped the AI-assistance paragraph. (Conor)
+- Link to v1: https://lore.kernel.org/r/20261221-b4-dw9808-v1-0-515c0f1545ce@enser.io
 
-diff --git a/drivers/power/supply/Kconfig b/drivers/power/supply/Kconfig
-index 4e2e862f8a49..c26fe33598a4 100644
---- a/drivers/power/supply/Kconfig
-+++ b/drivers/power/supply/Kconfig
-@@ -481,6 +481,7 @@ config BATTERY_MAX17040
- config BATTERY_MAX17042
- 	tristate "Maxim MAX17042/17047/17050/8997/8966 family Fuel Gauge"
- 	depends on I2C
-+	depends on IIO || !IIO
- 	select REGMAP_I2C
- 	help
- 	  MAX17042 is fuel-gauge systems for lithium-ion (Li+) batteries
-diff --git a/drivers/power/supply/max17042_battery.c b/drivers/power/supply/max17042_battery.c
-index 6c7f53dc31fc..339f2b32f3cf 100644
---- a/drivers/power/supply/max17042_battery.c
-+++ b/drivers/power/supply/max17042_battery.c
-@@ -14,6 +14,7 @@
- #include <linux/module.h>
- #include <linux/slab.h>
- #include <linux/i2c.h>
-+#include <linux/iio/consumer.h>
- #include <linux/delay.h>
- #include <linux/interrupt.h>
- #include <linux/math.h>
-@@ -95,6 +96,7 @@ struct max17042_chip {
- 	int    vmax;	/* in millivolts */
- 	int    temp_min;	/* in tenths of degree Celsius */
- 	int    temp_max;	/* in tenths of degree Celsius */
-+	struct iio_channel *temp_chan;	/* battery thermistor on an external ADC */
- };
- 
- static enum power_supply_property max17042_battery_props[] = {
-@@ -135,6 +137,16 @@ static int max17042_get_temperature(struct max17042_chip *chip, int *temp)
- 	u32 data;
- 	struct regmap *map = chip->regmap;
- 
-+	if (IS_ENABLED(CONFIG_IIO) && chip->temp_chan) {
-+		ret = iio_read_channel_processed(chip->temp_chan, temp);
-+		if (ret < 0)
-+			return ret;
-+
-+		/* millidegree Celsius to tenths of a degree */
-+		*temp /= 100;
-+		return 0;
-+	}
-+
- 	ret = regmap_read(map, MAX17042_TEMP, &data);
- 	if (ret < 0)
- 		return ret;
-@@ -1497,6 +1509,18 @@ static int max17042_probe(struct i2c_client *client, struct device *dev, int irq
- 		use_default_config = true;
- 	}
- 
-+	/* The IIO consumer API has no stubs */
-+	if (IS_ENABLED(CONFIG_IIO)) {
-+		chip->temp_chan = devm_iio_channel_get(dev, "temp");
-+		if (IS_ERR(chip->temp_chan)) {
-+			ret = PTR_ERR(chip->temp_chan);
-+			if (ret != -ENODEV)
-+				return dev_err_probe(dev, ret,
-+						     "failed to get the temp io-channel\n");
-+			chip->temp_chan = NULL;
-+		}
-+	}
-+
- 	dev_set_drvdata(dev, chip);
- 	psy_cfg.drv_data = chip;
- 	psy_cfg.fwnode = dev_fwnode(dev);
-@@ -1770,3 +1794,4 @@ module_exit(max17042_exit);
- MODULE_AUTHOR("MyungJoo Ham <myungjoo.ham@samsung.com>");
- MODULE_DESCRIPTION("MAX17042 Fuel Gauge");
- MODULE_LICENSE("GPL");
-+MODULE_IMPORT_NS("IIO_CONSUMER");
+---
+Erik Peterson (4):
+      media: dt-bindings: dongwoon,dw9807-vcm: Add DW9808 and supplies
+      media: i2c: dw9807-vcm: Power up in probe without runtime PM
+      media: i2c: dw9807-vcm: Add power supplies
+      media: i2c: dw9807-vcm: Add DW9808 support
 
--- 
-2.56.1
+ .../bindings/media/i2c/dongwoon,dw9807-vcm.yaml    |  35 ++-
+ drivers/media/i2c/dw9807-vcm.c                     | 275 ++++++++++++++++-----
+ 2 files changed, 244 insertions(+), 66 deletions(-)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261218-b4-dw9808-981277d51982
+
+Best regards,
+--  
+Erik Peterson <emcp@enser.io>
 
 
