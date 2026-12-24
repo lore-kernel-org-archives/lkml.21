@@ -1,75 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.92.39.34
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798109289;
-	b=K7TvLK/dfcCLbQxWbxozRmKgtC73GyQV+ZYKy42XV08nyYqsDTZe4NPYxhM/xqrM7nps
-	 JZP//ufJbDOhsMP6s6wL7Fse3BWhFhYZEFmegVKb+3m1CEr0UPPOS2QA7PIIxnc2YfwsN
-	 3DR5PoDyByjVu6IzcyzcSlKZD+fdo0pAtOarl0thlZm/+sRHSu8jdHL9sm33xQkEnaulZ
-	 gKklGa/ssPvflg4oBFdtq3Oo+nNJeEzMET2o2D0W2oc/MSbqZK6PnpSs+DXBAGNt+Dxbe
-	 nTI8SmkIQRTZowSEW9eHjJTJPWFgYuHFMu/p/z1/xDSKRwWlqI+Df8w1VCuaXcYE8kA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798109289;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=ns5vpVBTz02IywUSjNAzSba9MPYugVkrLiW2ZCRxLI0=;
-	b=1eLO19nS8zP5G8XfahbrVy82t2kRcGdvd8c8zwR1nM2e1pEJD3VUe/c69fp8C7y51qhN
-	 vUvSPQp/LnVEoWpr86QjI4pJ3gNFNo76C9BXg86Yc11rIZiCwG6a7wEYMR/rDu+WgHp8N
-	 +GZZWxU0AG9lyAU0HT8V7d6jR+cuPhDvUDPSmzy49SeRc6Sc9i1cUKS0v+2wt7NHHkocd
-	 5gAZgArpQNTSJP7OPRFRPFQTzcrIV5zsDf2NjsPFwMTrDowuS9dGX6qWUSD6TNVKucBfE
-	 wSH4gR7O0zK7Rz+gCsBaFmlek+3Oa3giC4o+NY001eqMxGjdsBmUN02XaEEQYTEA8/Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux.spacemit.com;
-	spf=none smtp.mailfrom=linux.spacemit.com;
-	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=Sb3AHmYH;
-	arc=none smtp.remote-ip=54.92.39.34
-Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798109317;
+	b=HxDimOg2gCHJ++2X4p6UUTr522j0lJzVNt5/vKx+2gQIQrQTGbHPrijzMXCHLPFmroOP
+	 SyPeNDCTi4kOqLt9xofwU85TUlE6vsnSGQJesofnvdXAlCAZviXhXEUmy+AEuO0Vv7Oid
+	 lz2x7NS3a0gYdFNID3oYHE1/dqFnMYTSe7gUvC2zSSs9XSoY2nM1qd3oDqa5345q2a6Um
+	 IUoXF1wafm52PPzw8Gh1BI1NLB83mfCtpCNOGBdFC2glYdCMMv2rOFqbKfpiJs0YpS/08
+	 2+EcCKLCX5yaDLd3an3HwaG6dhMkw/kk2FsWGidorxYdEzyjsu20j2WcIERsav4glmA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798109317;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=DCJe9Qq736wry7ukj9hOeIC7I2UcRqKyyXKs+NLgf+8=;
+	b=Svncd5jKmo8vhF77htotjxR0OM5jBHXBVWuJ/7P/0eRaHtwUIJljH0VX6RLH0L1/aKhM
+	 pALG3k1O/blOYtJQ001J9ictMlGyQI8MKV0NExeB7ya0W/VA+ISiL/8fvGR1I/tN9eICg
+	 2mMOimxXU+fp3It7V7M1fdJ9QCQpmP+BdtEbvcYmW7AOvVUMuwuYpchPHbJ3CXzyK4qy3
+	 tjGazki8PaaTbkphZt6QTcNNOyBjHwb0w1/a9i3R4kKPjB97P8m7bQx94T51/V2Ks85rh
+	 3HxDY+26c84JZ3D/UuWMfklwrK6y8X6KR/uGXI4oRlVKVWean66i1lpyaKkmW5r1CtA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FKXDyacH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BD2E606A31A;
-	Thu, 24 Dec 2026 10:48:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BD2E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30431606A31A;
+	Thu, 24 Dec 2026 10:48:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=Sb3AHmYH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1798109276;
-	bh=ns5vpVBTz02IywUSjNAzSba9MPYugVkrLiW2ZCRxLI0=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=Sb3AHmYHIfnZAWUEyxgSNfySMslM8CPWvnGEAz2O09YUk9Y5ronSSWplSy/Zm0alH
-	 6uUTOF9E8NvuXyk0yN0ERAdcKFvBgaIbN+6AzkDbc2+bedhrILoQGHwAU+fVb0RDKZ
-	 4sVY29UTBbLa50TiwKWPxHw9raTgz2PKrH9NovYM=
-X-QQ-mid: zesmtpsz8t1798109272ta4a5fbb9
-X-QQ-Originating-IP: FEaySuHO6uS01h/TDGWs/dtgRrZ3HVP5WgZPK7xRYFI=
-Received: from snode2 ( [120.237.158.181])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Thu, 24 Dec 2026 18:47:49 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 14907187023779536828
-EX-QQ-RecipientCnt: 15
-From: Liwen Wu <liwen.wu@linux.spacemit.com>
-To: sunilvl@oss.qualcomm.com,
-	rafael@kernel.org
-Cc: sunilvl@ventanamicro.com,
-	lenb@kernel.org,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	wang.yechao255@zte.com.cn,
-	zhanjie9@hisilicon.com,
-	linux-acpi@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Liwen Wu <liwen.wu@linux.spacemit.com>
-Subject: [PATCH] ACPI: RISC-V: Remove obsolete IRQ check in cpc_read_ffh()
-Date: Thu, 24 Dec 2026 18:47:48 +0800
-Message-ID: <015480A9144297EB+20261224104748.2349861-1-liwen.wu@linux.spacemit.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FKXDyacH
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798109316;
+	b=hkK4loOfVxfKj59MdIkWShf0niFcCctlKij3rzjlh1dC/Jp6m9JbJZZ/62uKm9DhQd+Q
+	 qawamvHzsSdWeEi7pC5i3B9mVIfVUCvSwHn4+lIA/dxz/jSaUdEH8KwEUCnox2WLI1AcI
+	 w3tJg1WBctRwor8ZfCCzz5eJmzHL39jUZNXblmVlm6ClEWw0zoxj6AOKfjLiJlEphmPJH
+	 tctcK7fjfmC5I1tSKEJN0veuj9B6cvpy50tqA+U5MPiHQxV9z4PBBenK/PikWsFbFnILZ
+	 qhlEnyuReUqmNgiA1TJPqHKt/xHPrvxPONeQCBiB8h8V1JJgt7ISodT1gnMmIDpP2zw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798109316;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=DCJe9Qq736wry7ukj9hOeIC7I2UcRqKyyXKs+NLgf+8=;
+	b=2sGHIclr/6reRiOQhT9m8LPLxf4NaIbivugZXPsBRvstBKkvt48P1N83sMN74BKR3Z3a
+	 IOpNoXoF8uj84w8sK9QIPxvz7aAHt8QhCHACaOG3PZeTzOCOIBtRxvzC2A1mNH7x/zDUa
+	 owxuNT78ZqdBKItCYVRPUz+1abm9sVnBujmEg/TqdFgA9uhYKJYcswy2/V9fZnShrbiPn
+	 41lRLESuCjakC+Bhq+yNvuwh9QaQp/HLJ28WYJ7YGACkvXxpoo45cUHARJqBswNc2UtSD
+	 z4eVaL24vHh+7FYvrJSl5EajeYwoOJXBgVzdh/w8+j0P5A5rEzaTDE+bRs8QUo67RGg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 388351F000D9;
+	Thu, 24 Dec 2026 10:48:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798109316;
+	bh=DCJe9Qq736wry7ukj9hOeIC7I2UcRqKyyXKs+NLgf+8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=FKXDyacHTu+2JkvyWql/FQb/6rn3b8ddT/DoVHn9XAY1+xbO7vzNUPIUENT5H7+nS
+	 wfOMTDb3ejxY6jf3uDC1ZFbJ/ZBAW+eZYt/amz0rgASemcu2q/PQ1nkUZcSh0kO2Fg
+	 OiRFa5Ue5koDzWv2/DxPOj5VLrKgq+1z7q1WgdJ02G3WP55W+4BEKcgwSAsY7ddOX/
+	 k7453TlPcTfrQ5jxmCs42QTGaDNwblQcf/8Usg1GwmlbaP/5uSUs2GiTUF4eZ9UVZ4
+	 jor/k2e28HV8r6be4+fQcmVJHEpsGuRf20l0icHMgr7Mc7U5ljWrz20Wv2iMGkggFs
+	 wqyLBw2qthJHQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8C686574C8;
+	Thu, 24 Dec 2026 10:48:35 +0000 (UTC)
+From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
+Subject: [PATCH 0/3] f2fs: fix lost flushes in atomic commit and strict
+ fsync
+Date: Thu, 24 Dec 2026 19:48:34 +0900
+Message-Id: <20261224-f2fs-flush-devices-v1-0-f3429df74774@samsung.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,63 +84,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpsz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
-X-QQ-XMAILINFO: OEEyPyoJxn7862tsfEfJFfxA3rFxSnMrYQAxBZ46VMe16z1td7oM042z
-	eWYQERlCKPxISeDcocTkrEYMeJzW8k0ZGKscLxPcQRBUn9gyD0kxFtzGOggdRbWo6Y0qfKi
-	xLO63xAvQzrVQ1kU2gGZEZO8V0gAYco314nrnUfW7N7f9Kq0v5QBMpfZmf9iUV0IWeVwRYF
-	Wd1m6zl88oiGu6HhG1kVZmxk+W+0NhHj6R+TsEi4SQxSh1egZeVGn72RgeGOsZ9ehjQFuW/
-	pE0Hx4dvJIXXf/SRyP1VfoGbi1ebXtGULpsz3HU5S3MZX35hIFFbvZCf/5iXtf+Eki/z02R
-	QfWmmhvIxxK15j6vr5mdDpsIwGbhxGatPTJGuPxOssQjwjp/ZTWaTSKGri5aNDt+XKtjI6n
-	efW7t4oYauHuGEwVW37lJ4jI2aJ+H+edZbaxrLvtM2FIrTNkseeATk1Fc5Bfps+dKZE3LIt
-	UUGlxcP5JjI4AJN+pvPFtMJGHGCeImMGdPA3dtyj5fC5b5id3ZKPe5XXrJxW+E4YiSw+j3+
-	aff1repGX/zHbu2AbD7BTLq410aXcqtqYAwbpksaRZCpF6zXap9CRsD6taYqDL0f4YzaQx2
-	aFvzIuM/+8AtO0PsDESCUhzP/H97uV7elH/ZntLcGTsM4BpN6b9cO7SfvsV6/TcLaUmpFzQ
-	cY01CHlRIMp2daQtOdiKgDp5QZ8s2zH76qoQ50h5R6r6e1lQQm04Wmmu+sRvOIuxh5jJZ7K
-	IDvQ+emiV2yEnNd6L7B7ODdXAG/8Joz/aOWPcboA6V+S9cSwJ+7Qdy+LKhKhxLHw7N86RPk
-	6PcWrNiR+PUxlwKEIxDv91UdbbEhtqrRYSACNUEJ93WH4sDogMCpDTNZfnxxC2USNcgWwuJ
-	EWkfXikXna17eDqDEIGEy5VeGq1SlFnUU3aYHOUF1l5i6OXGLtsCjfX9fy6ZFdlxYoghkHr
-	WrTl5iXwIwO4Bs8y6QB8B4jGT+x8+YElqsJxQAwd5C5Bg+yl1zXG9ubSDh0EPuVXi9ga+XL
-	Nu9+UDKs+v4JUkjX594cDa/jCZllFiSC5KPry/cuB3LWL1EZGq
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-X-QQ-RECHKSPAM: 0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAIL4LGsC/x2M0QpAQBAAf0X7bOtsh/gVedDZdVtCt5GSf3d5n
+ JqZB4yTskFfPJD4UtN9y1CVBYQ4bQujzpmBHDUVkUchMZT1tIhz9gMbtp6kE1d3gQLk8Egsev/
+ TYXzfD6Tp93tkAAAA
+To: Jaegeuk Kim <jaegeuk@kernel.org>, Chao Yu <chao@kernel.org>
+Cc: Jingbo Fan <fanjingbo1@gmail.com>, Daeho Jeong <daeho43@gmail.com>, 
+ linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org, 
+ pdaejun@gmail.com, stable@vger.kernel.org, 
+ Daejun Park <daejun7.park@samsung.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798109314; l=1195;
+ i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
+ bh=P/zHpS5/D/HSWjtAbRTLVmJf0J0Xzkcr3ZBH4MlO/rk=;
+ b=fMnG1ECHLnEZKBRga6HYesVWZ9hMkoz19yKoIqZS9hmT7SUnwnR2KoGXWjn5BVorG6/0kwulA
+ yqXQ7DerVcnDmk4zTFwrzOvrv5wTjLk76EwvgRGSGucpmRaaejrSqsp
+X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
+ pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
+X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
+ auth_id=1122
+X-Original-From: Daejun Park <daejun7.park@samsung.com>
+Reply-To: daejun7.park@samsung.com
 
-Commit fcd035659dae ("ACPI: RISC-V: Fix false warning in
-cppc_read_ffh() for same-CPU reads") added support for local FFH
-reads with IRQs disabled. However, the original IRQ check remains
-in place, causing cpc_read_ffh() to return -EPERM before reaching
-the new local read paths.
+An atomic commit, and fsync() of new blocks with fsync_mode=strict, rely
+on the REQ_PREFLUSH | REQ_FUA of their last node block. That flush can
+miss a device or get lost, and a power cut then loses data.
 
-This prevents CPPC FIE from reading FFH feedback counters from the
-scheduler tick. On a SpacemiT V100 server, the resulting warning
-flood during poweroff prevents the system from shutting down.
+Patch 3 has to come last. Without the first two, it makes node blocks
+durable whose data is still in the cache of another device.
 
-Remove the obsolete check as both the SBI and CSR read paths
-already reject cross-CPU accesses with IRQs disabled.
+Tested with power cuts on null_blk with a volatile cache, on one and two
+devices, and on a kernel with KASAN and lockdep.
 
-Fixes: fcd035659dae ("ACPI: RISC-V: Fix false warning in cppc_read_ffh() for same-CPU reads")
-Cc: stable@vger.kernel.org
-Signed-off-by: Liwen Wu <liwen.wu@linux.spacemit.com>
+fstests in the default mode, with mode=lfs and with fsync_mode=strict show
+no new failure. They ran with my other pending f2fs fixes applied.
+
 ---
-Tested on a SpacemiT V100 RISC-V server with 80 CPUs. With this
-patch applied, CPPC FIE works correctly and the system powers off
-normally.
+Daejun Park (3):
+      f2fs: flush all devices before an atomic commit
+      f2fs: flush all devices before a strict fsync of new blocks
+      f2fs: keep PREFLUSH and FUA when merging node writes
 
- drivers/acpi/riscv/cppc.c | 3 ---
- 1 file changed, 3 deletions(-)
+ fs/f2fs/data.c    |  3 +++
+ fs/f2fs/file.c    | 36 ++++++++++++++++++++++++++++++------
+ fs/f2fs/segment.c | 28 +++++++++++++++++++++-------
+ 3 files changed, 54 insertions(+), 13 deletions(-)
+---
+base-commit: 7b9e3243d8c3b553e14c283d111f274308f8975a
+change-id: 20261224-f2fs-flush-devices-742f9f059c2c
 
-diff --git a/drivers/acpi/riscv/cppc.c b/drivers/acpi/riscv/cppc.c
-index 6eff147..774816a 100644
---- a/drivers/acpi/riscv/cppc.c
-+++ b/drivers/acpi/riscv/cppc.c
-@@ -99,9 +99,6 @@ int cpc_read_ffh(int cpu, struct cpc_reg *reg, u64 *val)
- 	struct sbi_cppc_data data;
- 	int ret;
- 
--	if (WARN_ON_ONCE(irqs_disabled()))
--		return -EPERM;
--
- 	if (FFH_CPPC_TYPE(reg->address) == FFH_CPPC_SBI) {
- 		if (!cppc_ext_present)
- 			return -EINVAL;
+Best regards,
+-- 
+Daejun Park <daejun7.park@samsung.com>
+
+
