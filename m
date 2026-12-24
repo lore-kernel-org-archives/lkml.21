@@ -1,89 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798098612;
-	b=doQhyIV1P85jFRZslqY7Sbqgq9ASMxbld0Z/f6jZX8tFCz9YH5AEDi5FNzz5QypYQAFD
-	 PUVh+mf7ZFJ0rx9CJP9rgxv3ujt6WIKhdGGftbu7BRVDEeoVQdBx0TZcZ51v6cupurk5z
-	 1EzQIjnIykOukFYlCiraraWMIuGHlF7SLG1hkUN0hZ4LSBQ5WBs9Td0t/DSjeWeyOeviO
-	 gkR0hMFvM/j+ENCijipHNu1DsOBzhvRJvZn8G0uN5PLwvw/VHMBDzy75J3eavSXMHRW4T
-	 I78BAKKl8CMJfzueLje3wpAB7RJXS7TUlz9aL70+2nwtzS+9HDeweQMJaY8tOCAXLaQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798098612;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Subject:From:To:Cc:Date:Message-ID;
-	bh=RV9Oe4JYxuGz36O1MkH5aLOifcZLFheYoDu3Iz/pgB4=;
-	b=m5Wmdf67M5FAC2ExiDtDkIqbJJjrGQA8DM7F19Y4I5IOfi9HhU2+/z0zva4IqCGLNxYg
-	 NvPi3lvoLxdmXg3cSGEowaTtwfzbtZeaGT4gCt8GX91g0QT4KwiqUmP94XPplz4CwEDsj
-	 ofwx/VUVshntFkVnZWPo+CRKDzUavLVWfcbbMuOR/md0wSK5rnXVv+rCFQeFZW4Npx42K
-	 XhdPrnQ8dy8p6m9IOaNabB9Ky0ToR0ZdvKLBOIqxEz3+A8LIHkOoCJaUQRQ2xY6LHkRAH
-	 e7ez+GVZKLkL7wyFzo9kp1xJL9LyiXnX1IJBOf4DWFKrqe02SIIsxzAJqFsjNSdk2RQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GS9EuRYA;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798098621;
+	b=E/HamO4H+3UWCIs2JyhaJwEtwdUEOOF5NSRz7LUJtdf1Gn9OckhQWMYLgtQ7kwL0B8vE
+	 oGSOv5DNpEK8BpSgpjSCekuYJal82iXICpn1sJgRhrCFUxhLMfyaLEJ9+xafLv/dOFk4h
+	 H1XXCZC9CV0KnEmb8vML/k5868iQNC/lM754xexyH3OdiR+4yMgg/0Lyez5KoTh0fwZMe
+	 +52xyK9uXPv8Kr+QnnlkKGwPUToXHdONosxjcMB57vE2Bo5BoAtGKKFFNwJdVTAPnD84k
+	 XD5rHwleUCldJ4Q24xagDnPIPtCvsCCos1fuOSeDm93eo2wF6yJ/OoQIxtd2jtiLVoQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798098621;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=epeTnAO7pVXJoInEnRfCKU6Fye08BIoT52mmgOKajbY=;
+	b=BTxmFokkf+rhO3T+Q/zromfCQFYtNEpAOBvJOYxGxI3hwSmYXBo6tBUmlKayx660cboM
+	 kFlPEu6O2H6aRDse+Vc3nst2NiFsQp5eQ28kypXudqTGbONcOZkzsf82q0h/avewA3f1+
+	 j9OKQCnXtmGGaWvn4zmbk3CRpjthfxofm/Tsx8OTk4Em208eqTePH59fTlNidRlkKYfGo
+	 GSDdyeoiXYahGe/E0TfwL/xDhomgB1W7+OVoCpaWjqIhD1hXk/wUGSi3juDufdDLRX4ZQ
+	 n2a6aTPulomwfVG4VSmiaLwYYtwJF9Qfr4FfwOAtetD8gIC35bN/ZAEN65Iv17wVW9g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iAq1n7+3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AEFD606A334;
+	Thu, 24 Dec 2026 07:50:21 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iAq1n7+3
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798098621;
+	b=BtfvP+7ezhPaGVoRfaEiEYiPei6C8ynFKAFFOUuWmkDeZ1J7cup0YQHEYEi/hzeNaj+6
+	 85ObE2c9CO09P5ZKnwxPKs5f2EBMlIJziK1yrU01PXbopsaetddJoJ0D5CXXW0zP/+Q8l
+	 H1i20BLZjieH0IOv9iohgeQXCB4DqfDjlsUTI7kyPXy7Ky8S8RDunVgsFFZ5qiCeloMgg
+	 ba0GAWKbK2420jScmRs4Q0Nb2XMaWvuchq+aAfuCZHkRoBsJb02nbxSUjK2oCUpiskl7Y
+	 GnQzWx/OmoMsyFXUmqQpc/2a7TIeHw1hHUMq04UvtBakFq2KPNcaDnEHDtzLiXEryZg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798098621;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=epeTnAO7pVXJoInEnRfCKU6Fye08BIoT52mmgOKajbY=;
+	b=wS/zmhT72z/D0fSqkTNNE+hydQD4THjp+Tg0g3PQT3E1/P970+Qz9mtP7EEtM7RrXMDo
+	 PFDUSQdKdsbazfFH0obzSOA9Ud1qMYh4srAaDDOmdb5vGyWPcejTlVhwjClm+0JVxp75e
+	 zaF2Qb8XLe93EFx9YUbyDDutF9Ba3+/LAyz6bs6ozZoHIoSlmCE/9I+AeWHTbC4ZkPbP2
+	 e4imoW/dbPO++3RRhn+RGT9MFKvLdE3Qqj35tjk6ZG+oJr6CCz3i1GB3gnRKoayfALX7W
+	 VH0vPQMO3oJAM3G4ZTHueko827ZXAnfy3DpI2BTMYvotCMQA8z2zT5NMRSTA+ABiJ7A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0852606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 07:50:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0852606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GS9EuRYA
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3bba3b1ef79so1538373a91.2
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 23:50:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798098611; x=1798703411; darn=vger.kernel.org;
-        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RV9Oe4JYxuGz36O1MkH5aLOifcZLFheYoDu3Iz/pgB4=;
-        b=GS9EuRYAXVuTGxd8uUgM/8RrKd1vASM4b8PDGir/cUIIxZQLGK9hu982JmzFppMtqq
-         8a1vVN45QTgZtzwoWmOMU92JBdUnWtq3wFDa38lXKQT8pLXrVDT7e06UOf0cxveHgzkU
-         YLA3iIKAXfzmlaO3WSDCk2CspJDTk7F0nlpJQu74i8LIBBVVIptRhw/MpPV5umC05a97
-         JneK9h0h/sEnRCiVqFW5iDUfIHslsc22WMI3BVPOG1mC5N8V1fw4YooMQ8pWW+WY9I8j
-         9LHNV8ulUcgj/JDUSWNZZhErFOM6UnkUihIWh4xzk6DhK6jjE5T9MtFAK5OnBFXmPy/x
-         6e7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798098611; x=1798703411;
-        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RV9Oe4JYxuGz36O1MkH5aLOifcZLFheYoDu3Iz/pgB4=;
-        b=uafsUCjsoDqaw+dvM3dt51ubIRsiINVu1H7NvKRhS8l3vSDhFLsYkM+hhtVVop/SsT
-         K4zX85aQdYaY9YNomfurH3qW+Omo12wiA4Mq6Gk5BW9t1pVvGhu3UR6aiuI6efLUtzbx
-         ZnD0kzZAA6u+5iS5uE8f7OoRJr5wFodtiH7pzTrqeqw/Xsq1gqQYGml9+yDjWeatFvTf
-         XSw8363iyXpdkshgyjIeJxYvhM8uSfmukw1KzmcoxzXxN8yNmtH8zLHI0UD00fIV6RxE
-         jNvHfP4PfUYcvh4CZBlVAHAHeAlec58b25VVWb+JsVx4QfoZsrxn7G+vYLc7x/rKyKYa
-         iNcw==
-X-Forwarded-Encrypted: i=1; AL+hErHJhN9EksjfNEk2htk2hFul45br77fbVRdU30Q8eS0Lfv7P5L01wBdOM99TeDEVTL/w0ky7Xc1bDi/pBYc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFFRBBITdHt3fZ32/Za/A8+e78Md3LhmEsZqSmFnZtar+BZ3pJZ
-	+et7vBrdq46S/0WJoI1mY0NOGzHLU9dW8tYmlub9gD43W6dTJYPEYegm
-X-Gm-Gg: AZFdTZcKayst/Bmf6eKtWMCA1SJjHTwCvNC+g59MCeHSowamLgfmBse8guHLfKNDg74
-	9zNw1WHiP6WwX/Bqh5kumP7pEC1Z+59DoczOmILhYry7DXVXMX9EgjUpQoqxScQsupjMa9FkwEh
-	MQuALsa4Gp7JxXIWCb8Tco5TzVt+P6OjZ/hL85HXIEDEeQ6nMWnE5tQG3eJEBEJSn+aKVcsUaXc
-	gRuE+3AkfNi4i1zvWrMF0GPl6/jIb2dVRN4pq51tI2jZYpmoR+qmNWXoDTTGtu4rYWKj/dQkeEm
-	KOSNXJLkq/61AJD5BLdSnlEiwoT8xIw/8aPICmP4cUAxzxaASaMDxIoyqTUOwU9f3KiJB2/TlqT
-	wFtjXFylcE2xbFrXYSaOdGGTMIgExXOw8BiuqRZf8wwUzkTNhg1m23jCOXtCLloFwgeAH8d+EbF
-	2Cycgc/pBqWSLEg8NbQeaPD2Tcs/tNGtv53Gkcm74BdJUcmoPlZBpk8+LWqyWq8tPAWt1ls7oWS
-	B4QpWPCOr6O1a+S09R4dR1Quh3NeCIadpP3sxdp3X44Rq6D661f0+gmFIl55gmXl5NnvTXFYj4b
-	MZ6pqB8SHBStDpO4Y/INIptHvtIRMs1Q1wbH7ph6wh2JbXlqGJ0GZnJJ3RTCtQ==
-X-Received: by 2002:a17:90b:4c10:b0:3b5:cef6:12b5 with SMTP id 98e67ed59e1d1-3bbbb8e2bf4mr6869914a91.66.1798098611129;
-        Wed, 23 Dec 2026 23:50:11 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9afd23eb2sm26307630a91.1.2026.12.23.23.50.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 23:50:10 -0800 (PST)
-Subject: [PATCH v3] usb: cdns3: fix the wrong mult value for HS isoc
-From: Alex Guo <alexguo1023@gmail.com>
-To: Peter Chen <peter.chen@kernel.org>, Pawel Laszczak <pawell@cadence.com>,
- Roger Quadros <rogerq@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Frank Li <Frank.Li@nxp.com>, linux-usb@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Thu, 24 Dec 2026 07:50:04 +0000
-Message-ID: <179809860491.3835015.6063333525004404164@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id B284E1F000DB;
+	Thu, 24 Dec 2026 07:50:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798098621;
+	bh=epeTnAO7pVXJoInEnRfCKU6Fye08BIoT52mmgOKajbY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=iAq1n7+3I2lT+QrVg43tkQmD5qew5nTMvmwO9kCPXA3Yvkn7oasFNtT267tdanb/Y
+	 sc9NeVvyASx2q6pFmDCzQsKB5xpQtVylSqwwM54rZAUZxQs1AXjYeT6SW4reCuUTTQ
+	 hjHRFiCPxzj8b2muceJiLy3vhJ2wGxOBD4lkjxUysoGB5CjMezT9u26b9uTQ35l5Ef
+	 hMCCZFHrsws5EeCAKxuZ6Ki26YfxgKHx5ekqPjccYrNb2zBW0zYP9X8JdLVJzCZR4Z
+	 Y7tTDZiDxFlsR1zyfgDE4SVwvIOxswKPbvtfdHJU5FH1gQVPy/AZerJ9IMOsp+oEP1
+	 Eg3BgI7By6Hcg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3C1A2573F3;
+	Thu, 24 Dec 2026 07:50:20 +0000 (UTC)
+From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
+Date: Thu, 24 Dec 2026 08:50:19 +0100
+Subject: [PATCH v3 2/6] media: venus: pm_helpers: guard v3 vcodec power
+ control when clocks are absent
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,116 +82,76 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261224-b4-msm8937-venus-v3-2-9e01cb0176b4@proton.me>
+References: <20261224-b4-msm8937-venus-v3-0-9e01cb0176b4@proton.me>
+In-Reply-To: <20261224-b4-msm8937-venus-v3-0-9e01cb0176b4@proton.me>
+To: Bryan O'Donoghue <bod@kernel.org>, 
+ Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Barnab=C3=A1s_Cz=C3=A9m=C3=A1n?= <barnabas.czeman@mainlining.org>, 
+ Devon Openheim <devopenm@proton.me>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798098618; l=1411;
+ i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
+ bh=TZNru8KATeEmZtgVzJs6OZ++TQUftkfnF9q9gk6Qsfk=;
+ b=JiBwLDaPvIdmp3g3w1dtygG8WyoEjkaasHI/0y9CS3tyF6GOq6nd9Z8fFvGID7tgF9Wkw+a9A
+ gsTb/UvTrArDNCJdxlgGJanau/HcS0MraID2qdJaaEmVxf+fHfPpPzb
+X-Developer-Key: i=devopenm@proton.me; a=ed25519;
+ pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
+X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
+ auth_id=1792
+X-Original-From: Devon Openheim <devopenm@proton.me>
+Reply-To: devopenm@proton.me
+Content-Transfer-Encoding: 7bit
 
-cdns3_gadget_match_ep() takes the mult of a high-bandwidth endpoint from
-USB_EP_MAXP_MULT(usb_endpoint_maxp(desc)). usb_endpoint_maxp() only
-returns bits 10:0 of wMaxPacketSize, so bits 12:11 are already masked
-off and priv_ep->mult is always 0 unless a SuperSpeed companion
-descriptor is passed.
+From: Devon Openheim <devopenm@proton.me>
 
-This matters when a function autoconfigures an isochronous endpoint with
-a high-speed descriptor, e.g. f_uvc on a controller limited to high-speed
-with the "maximum-speed" property. cdns3_ep_config() then programs
-EP_CFG_MULT(0) and reserves on-chip buffering for one packet only, and
-cdns3_gadget_check_config() underestimates the memory needed.
+Guard vdec_power_v3() and venc_power_v3() to return 0 without pulsing
+WRAPPER_VDEC_VCODEC_POWER_CONTROL or WRAPPER_VENC_VCODEC_POWER_CONTROL
+when vcodec_clks_num is 0 or vcodec0_clks[0] / vcodec1_clks[0] is NULL.
+This prepares for single-core HFI v3 SoCs (such as MSM8937) that
+declare their core clock in vcodec_clks rather than vcodec0_clks or
+vcodec1_clks.
 
-Use usb_endpoint_maxp_mult() for isochronous endpoints, limited to
-EP_CFG_MULT_MAX because the descriptor can hold the reserved value 3.
-Keep mult at 0 for the other endpoint types: cdns3_ep_config() uses a
-fixed packet size of 512 for them at high speed and does not size their
-buffers by mult.
-
-The descriptor is chosen before the bus speed is known. There are no
-high-bandwidth endpoints at full speed, so use mult 0 in
-cdns3_ep_config() when the gadget is connected at that speed.
-
-Fixes: 92f02efa1d86 ("usb: cdns3: fix iso transfer error when mult is not zero")
-Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+Signed-off-by: Devon Openheim <devopenm@proton.me>
 ---
+ drivers/media/platform/qcom/venus/pm_helpers.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-    Changes in v3:
-    - Use mult 0 in cdns3_ep_config() at full speed, so that a high-speed
-      descriptor does not reserve too much on-chip memory there (Sashiko
-      review).
-    Changes in v2:
-    - Only take mult from the descriptor for isochronous endpoints; interrupt
-      endpoints would also need changes in cdns3_ep_config() (Sashiko review).
-    - Limit mult to EP_CFG_MULT_MAX (Sashiko review).
-    - v2: https://lore.kernel.org/r/179802833309.3379348.2153664168952474357@gmail.com
-    - v1: https://lore.kernel.org/r/179801393049.3166790.11491250095247763023@gmail.com
-    
-    Not fixed here:
-    - Functions that autoconfigure with full-speed descriptors and fill in the
-      high-speed ones later still get mult 0, because it is not recomputed in
-      cdns3_gadget_ep_enable().
-    - cdns3_ep_config() keeps a non-zero maxburst for isochronous endpoints
-      below SuperSpeed. It did so before this patch as well.
-    
-    Similar fixes:
-    - e9ab75f26eb9 usb: cdnsp: fix the wrong mult value for HS isoc or intr
-    - eeb0cfb6b2b6 usb: gadget: tegra-xudc: fix the wrong mult value for HS isoc or intr
-    
-    How it was found: by an LLM-based static analysis tool that starts from
-    existing bug fixes and looks for other code with a similar bug pattern,
-    then confirmed by reading the code. It has not been reproduced at
-    runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
-    hardware.
-
- drivers/usb/cdns3/cdns3-gadget.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/usb/cdns3/cdns3-gadget.c b/drivers/usb/cdns3/cdns3-gadget.c
-index 380c4fde8298..cbd70376a40b 100644
---- a/drivers/usb/cdns3/cdns3-gadget.c
-+++ b/drivers/usb/cdns3/cdns3-gadget.c
-@@ -2103,12 +2103,17 @@ int cdns3_ep_config(struct cdns3_endpoint *priv_ep, bool enable)
- 	u32 bEndpointAddress = priv_ep->num | priv_ep->dir;
- 	u32 max_packet_size = priv_ep->wMaxPacketSize;
- 	u8 maxburst = priv_ep->bMaxBurst;
-+	u8 mult = priv_ep->mult;
- 	u32 ep_cfg = 0;
- 	u8 buffering;
- 	int ret;
+diff --git a/drivers/media/platform/qcom/venus/pm_helpers.c b/drivers/media/platform/qcom/venus/pm_helpers.c
+index e88e66be4..6031c3670 100644
+--- a/drivers/media/platform/qcom/venus/pm_helpers.c
++++ b/drivers/media/platform/qcom/venus/pm_helpers.c
+@@ -500,6 +500,9 @@ static int vdec_power_v3(struct device *dev, int on)
+ 	struct venus_core *core = dev_get_drvdata(dev);
+ 	int ret = 0;
  
- 	buffering = priv_dev->ep_buf_size - 1;
- 
-+	/* There are no high-bandwidth endpoints at full speed */
-+	if (priv_dev->gadget.speed == USB_SPEED_FULL)
-+		mult = 0;
++	if (!core->res->vcodec_clks_num || !core->res->vcodec0_clks[0])
++		return 0;
 +
- 	cdns3_configure_dmult(priv_dev, priv_ep);
+ 	vcodec_control_v3(core, VIDC_SESSION_TYPE_DEC, true);
  
- 	switch (priv_ep->type) {
-@@ -2126,7 +2131,7 @@ int cdns3_ep_config(struct cdns3_endpoint *priv_ep, bool enable)
- 		break;
- 	default:
- 		ep_cfg = EP_CFG_EPTYPE(USB_ENDPOINT_XFER_ISOC);
--		buffering = (priv_ep->bMaxBurst + 1) * (priv_ep->mult + 1) - 1;
-+		buffering = (priv_ep->bMaxBurst + 1) * (mult + 1) - 1;
- 	}
+ 	if (on == POWER_ON)
+@@ -525,6 +528,9 @@ static int venc_power_v3(struct device *dev, int on)
+ 	struct venus_core *core = dev_get_drvdata(dev);
+ 	int ret = 0;
  
- 	switch (priv_dev->gadget.speed) {
-@@ -2200,7 +2205,7 @@ int cdns3_ep_config(struct cdns3_endpoint *priv_ep, bool enable)
- 	}
++	if (!core->res->vcodec_clks_num || !core->res->vcodec1_clks[0])
++		return 0;
++
+ 	vcodec_control_v3(core, VIDC_SESSION_TYPE_ENC, true);
  
- 	ep_cfg |= EP_CFG_MAXPKTSIZE(max_packet_size) |
--		  EP_CFG_MULT(priv_ep->mult) |			/* must match EP setting */
-+		  EP_CFG_MULT(mult) |			/* must match EP setting */
- 		  EP_CFG_BUFFERING(buffering) |
- 		  EP_CFG_MAXBURST(maxburst);
- 
-@@ -2291,7 +2296,10 @@ usb_ep *cdns3_gadget_match_ep(struct usb_gadget *gadget,
- 	priv_ep->flags |= EP_CLAIMED;
- 	priv_ep->interval = desc->bInterval ? BIT(desc->bInterval - 1) : 0;
- 	priv_ep->wMaxPacketSize =  usb_endpoint_maxp(desc);
--	priv_ep->mult = USB_EP_MAXP_MULT(priv_ep->wMaxPacketSize);
-+	priv_ep->mult = 0;
-+	if (priv_ep->type == USB_ENDPOINT_XFER_ISOC)
-+		priv_ep->mult = min(usb_endpoint_maxp_mult(desc) - 1,
-+				    EP_CFG_MULT_MAX);
- 	priv_ep->wMaxPacketSize &= USB_ENDPOINT_MAXP_MASK;
- 	if (priv_ep->type == USB_ENDPOINT_XFER_ISOC && comp_desc) {
- 		priv_ep->mult =  USB_SS_MULT(comp_desc->bmAttributes) - 1;
+ 	if (on == POWER_ON)
+
 -- 
-2.43.0
+2.56.1
+
 
