@@ -1,24 +1,24 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.143.121.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798075930;
-	b=JdXJWGi47NXI69O5XEUmfDdg/9OHN8vFAgWcLhtB7+2p7/tdZDyTjutBlpLdF5QwyufZ
-	 sdDONg445sCmUU50Kx9fvWH+tqRNIDjc/x7Un4JpEdLji3iBZw5MawBVQscMobdF2Ejcu
-	 Re75rgERjyeG348BxzJdgiLWzhekL1daRed+5xbG6dPUv/3Zgv7G/2QfWzVGk/W19H2TH
-	 p36XHojMmS3JdPgH7eZdBKeTXTQUGdBSt336DvEHYpfXuJSMTUFsrEk6qE1Z4FfGGZ1gk
-	 PXelgl8yl+DGMo2SiNnVkb1nzLH+AvgdXequbI10A3trG5JQpzjE6+hapvrLdwEWbug==
+	t=1798075929;
+	b=NEJBujyryWwekpXX5W4T/RYsW/95i4cQ2UrCjTHVIS0In6gEqjNhD1i6UgsH93+GEtwX
+	 cXifTSEAvejx0xtksMeqZa8ivpM4zZKSHdd7nJLT8zrDgDNPHNZ9BnpnyXZUOXZkzlE7R
+	 Ftq6bSwEAm8ZJAhTUyNNWgqju6bjZqYPbthRjM/w0sJNc5N7rWRskXmrhBrub3z3uaybc
+	 R0VEAeW4M/PCVAC8Z7BNdrvePlJNLQo5LVewf3cwTREmbrG+OiYUinL8FdOQffvppdykl
+	 MRxh02uYlQMgow94iG79l19ZZzPtXVyjnHqbH/JlyK4bCZ5+DTQxf1R++Up1Kbr9k0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798075930;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
-	 X-FangMail-Miltered:X-FangMail-Envelope:X-FangMail-Bounce-Flag:
-	 X-FangMail-Outinfo:X-CLEAN:Message-Id:X-Fangmail-Anti-Spam-Filtered:
-	 X-Fangmail-MID-QID;
-	bh=zZ/kojn7CEaWz9/6eEYX/Bmwyji+cvo120EvU3Fahho=;
-	b=JkhFfVJmEy4k167sEEMbsJFD2x1ox0Evn4xkA90UcGuPpF+rjRy/ZBtTHEi403fRj0Y4
-	 ht2tQ8cJcGqMUQcXx3RIJzfrx3/ajmv+mi6EtoAQD77mUnpMBoV+MC4Zos9y/UpQDonuM
-	 OR74pl4XoTPDu8YeGmo96YUD9uZu/SB/qoszbdsAHvvBIp8tQUPLMpexbfb48m2FaegCA
-	 1H8AUpdbDyb4dG6ZH0OEAqi+xVrOVoikVvhyDX+OSPRWSCrz+F0ELLxhlUVpksasdlb9E
-	 CFcTLeGfM98t2mn8ZSK0DdDl0gAQkjfqbkG9D0KRUXg/296d9UsUWZC5BizrxIwbI4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798075929;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:X-TLS:
+	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-FangMail-Miltered:X-FangMail-Envelope:
+	 X-FangMail-Bounce-Flag:X-FangMail-Outinfo:X-CLEAN:Message-Id:
+	 X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=pNUNvBLbvCi0p98OZeINI/N4alJbPRXYzhxwf8/prLo=;
+	b=Zuq1v0ejAtJkjlf+krkUjs3jBTcpOpCgYHi7rLS3R/ttFWoJeCnEyoj4q20BjNTbzinr
+	 En1U0w/XAMpi9XdpXFp0HazY9tgSu9BHX73+w8zRajap9sFAViJ13QR229fltQpKVXy1T
+	 Y0Xp0pltB3Wbl7Y1zcKAHY0uzUW+ijKZEuRaLGVfjUJ4AG1l9kHqayQlJFVz+FnU5sgn7
+	 ff0+M0CVtaO+fNI+3xmNFQqAxciWYTpmpuMfm6N4f1ajz6pYw8UKfWnUeyCpE9dqIp2oi
+	 nP0ukBLcxxSqA9e3JfHNBKuFmY7elgn7aT/aHZTxa1QXOFMUe3C7yp7XgOAJg65rL2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=isoftstone.com;
 	spf=pass smtp.mailfrom=isoftstone.com;
@@ -27,9 +27,9 @@ Received: from spam.isoftstone.com (smg.isoftstone.com [219.143.121.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F62B606A337;
-	Thu, 24 Dec 2026 01:32:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F62B606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F435606A333;
+	Thu, 24 Dec 2026 01:32:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F435606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=isoftstone.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=isoftstone.com
 Received: from ldzh.. (unknown [221.226.109.28])
@@ -37,7 +37,7 @@ Received: from ldzh.. (unknown [221.226.109.28])
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: dlzhangak@isoftstone.com)
-	by spam.isoftstone.com (FangMail) with ESMTPSA id 4jvrv31qxFz3sxB;
+	by spam.isoftstone.com (FangMail) with ESMTPSA id 4jvrv34z4xz49l2;
 	Thu, 24 Dec 2026 09:31:59 +0800 (CST)
 From: Daolong Zhang <dlzhangak@isoftstone.com>
 To: Xiubo Li <xiubo.li@clyso.com>,
@@ -50,9 +50,11 @@ Cc: Dongsheng Yang <dongsheng.yang@linux.dev>,
 	linux-block@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Daolong Zhang <dlzhangak@isoftstone.com>
-Subject: [PATCH v4 0/3] rbd: add "full-force" unmap option
-Date: Thu, 24 Dec 2026 09:31:55 +0800
+Subject: [PATCH v4 1/3] libceph: cancel linger on ceph_osdc_unwatch() allocation failure
+Date: Thu, 24 Dec 2026 09:31:56 +0800
 X-Mailer: git-send-email 2.48.1
+In-Reply-To: <20261224013158.3127796-1-dlzhangak@isoftstone.com>
+References: <20261224013158.3127796-1-dlzhangak@isoftstone.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,68 +69,77 @@ X-TLS: YES
 X-ENVELOPE-SENDER: dlzhangak@isoftstone.com
 X-SOURCE-IP: 221.226.109.28 unknown Thu, 24 Dec 2026 09:31:59 +0800
 X-FangMail-Miltered: at fangwg01 with ID 6B2C760F.000 by FangMail milter!
-X-FangMail-Envelope: 1798075919/4jvrv31qxFz3sxB/6B2C760F.000/221.226.109.28/[221.226.109.28]/ldzh../<dlzhangak@isoftstone.com>
+X-FangMail-Envelope: 1798075919/4jvrv34z4xz49l2/6B2C760F.000/221.226.109.28/[221.226.109.28]/ldzh../<dlzhangak@isoftstone.com>
 X-FangMail-Bounce-Flag: 1798075919.6B2C760F.000
-X-FangMail-Outinfo: 1798075919/6B2C760F.000/4jvrv31qxFz3sxB/dlzhangak@isoftstone.com/1
+X-FangMail-Outinfo: 1798075919/6B2C760F.000/4jvrv34z4xz49l2/dlzhangak@isoftstone.com/1
 X-CLEAN: YES
-Message-Id: <1798075919.6B2C760F.000.4jvrv31qxFz3sxB@fangwg01>
+Message-Id: <1798075919.6B2C760F.000.4jvrv34z4xz49l2@fangwg01>
 X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B2C760F.000/4jvrv31qxFz3sxB
+X-Fangmail-MID-QID: 6B2C760F.000/4jvrv34z4xz49l2
 
-This series adds a "full-force" unmap option to
-/sys/bus/rbd/remove{,_single_major} so an rbd mapping can be torn down
-unconditionally even when the Ceph cluster is permanently inaccessible
-with in-flight I/O or active exclusive-lock/watch/MON requests.
+If ceph_osdc_alloc_request() or ceph_osdc_alloc_messages() fails in
+ceph_osdc_unwatch(), the function returns early without calling
+linger_cancel() or linger_put().  The sole caller,
+__rbd_unregister_watch(), clears rbd_dev->watch_handle unconditionally,
+leaving the linger request registered and leaking the caller's
+reference.  If another mapping keeps the ceph_client alive, a queued or
+incoming watch notification can still invoke rbd_watch_cb() after
+rbd_device has been freed.
 
-Changes in v4 (addressing Xiubo Li's v3 review):
-- Patch 3: Clarify in Documentation/ABI/testing/sysfs-bus-rbd and the
-  changelog that:
-  - writes failing with EIO after "full-force" may still reach the image
-    before the client is blocklisted (and without exclusive-lock nothing
-    blocklists the client);
-  - any held watch stays on the OSD until it times out, while any held
-    exclusive lock remains until the next lock owner breaks it and
-    blocklists the client;
-  - this also happens on a healthy cluster, and mapping the same image
-    again on the same host without "noshare" fails with ESHUTDOWN and
-    takes down sibling mappings sharing the same ceph_client.
-- Patch 3: Document in the changelog that moving list_del_init() to
-  after rbd_dev_image_release() causes a concurrent plain or "force"
-  remove during teardown to return -EINPROGRESS instead of -ENOENT.
-- Patch 3: Remove the now-unused ceph_osdc_flush_notifies().
-- Patches 1 and 2 are unchanged from v3.
+Cancel the linger locally and drop the caller's reference on both
+allocation failure paths, while keeping the existing cancellation before
+wait_request_timeout() so a timeout does not drop the reference twice.
 
-Changes in v3:
-- Rebase onto ceph-client/testing (52117d176e39), resolving the
-  __submit_request() conflict with sparse_read_overflows().
-- Split into 3 patches: standalone ceph_osdc_unwatch() fix, libceph
-  abort context helpers, and rbd "full-force" unmap option.
-- Keep blk_mq_freeze_queue()/blk_mq_unfreeze_queue() around
-  blk_mark_disk_dead() in do_rbd_remove().
-- Clarify exclusive-lock / shared-client blocklist behavior.
+Fixes: 922dab613417 ("libceph, rbd: ceph_osd_linger_request, watch/notify v2")
+Signed-off-by: Daolong Zhang <dlzhangak@isoftstone.com>
+---
+ net/ceph/osd_client.c | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-Changes in v2:
-- Cancel the linger locally and drop the caller's reference on both
-  allocation failure paths in ceph_osdc_unwatch() (spotted by Alex
-  Markuze).
-
-Daolong Zhang (3):
-  libceph: cancel linger on ceph_osdc_unwatch() allocation failure
-  libceph: add per-owner abort context and abortable helpers
-  rbd: add "full-force" unmap option
-
- Documentation/ABI/testing/sysfs-bus-rbd |  24 ++-
- drivers/block/rbd.c                     | 217 +++++++++++++++++++-----
- include/linux/ceph/cls_lock_client.h    |  15 +-
- include/linux/ceph/libceph.h            |   3 +
- include/linux/ceph/mon_client.h         |  12 ++
- include/linux/ceph/osd_client.h         |  23 ++-
- include/linux/ceph/types.h              |  16 ++
- net/ceph/ceph_common.c                  |  55 +++++-
- net/ceph/cls_lock_client.c              |  29 ++--
- net/ceph/mon_client.c                   | 135 +++++++++++----
- net/ceph/osd_client.c                   | 197 +++++++++++++++++----
- 11 files changed, 589 insertions(+), 137 deletions(-)
-
+diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
+index 683695e38ffb..51078600459e 100644
+--- a/net/ceph/osd_client.c
++++ b/net/ceph/osd_client.c
+@@ -4987,8 +4987,10 @@ int ceph_osdc_unwatch(struct ceph_osd_client *osdc,
+ 	int ret;
+ 
+ 	req = ceph_osdc_alloc_request(osdc, NULL, 1, false, GFP_NOIO);
+-	if (!req)
+-		return -ENOMEM;
++	if (!req) {
++		ret = -ENOMEM;
++		goto out_cancel;
++	}
+ 
+ 	ceph_oid_copy(&req->r_base_oid, &lreq->t.base_oid);
+ 	ceph_oloc_copy(&req->r_base_oloc, &lreq->t.base_oloc);
+@@ -4998,17 +5000,22 @@ int ceph_osdc_unwatch(struct ceph_osd_client *osdc,
+ 			      lreq->linger_id, 0);
+ 
+ 	ret = ceph_osdc_alloc_messages(req, GFP_NOIO);
+-	if (ret)
+-		goto out_put_req;
++	if (ret) {
++		ceph_osdc_put_request(req);
++		goto out_cancel;
++	}
+ 
+ 	ceph_osdc_start_request(osdc, req);
+ 	linger_cancel(lreq);
+ 	linger_put(lreq);
+ 	ret = wait_request_timeout(req, opts->mount_timeout);
+-
+-out_put_req:
+ 	ceph_osdc_put_request(req);
+ 	return ret;
++
++out_cancel:
++	linger_cancel(lreq);
++	linger_put(lreq);
++	return ret;
+ }
+ EXPORT_SYMBOL(ceph_osdc_unwatch);
+ 
 -- 
 2.48.1
+
