@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798146030;
-	b=pIZHPHF8a044sovIZwfYJUkRKBATCYnLF/X+whCpI1vjdgG1D4jdvhauyO69ZfuzD9hi
-	 L/6DMl292rW2Xa5flZaC3WolSCF67iukTCluYkSKNxKLEIXKsSmbkpOyDcAI9V0D1u9FA
-	 S/acAKr6tX/sewOKMcRlEfR7LehUm1RhzI+V1e1If4Yq+VH6zWzQa3+lFRMTExc0s/yOn
-	 vham1UHoiC2olSEiSDR+/JBkf4xO6XBXcnJQhz/MyKHCA2IGnW+k5RRGcP/8R37LsSfx7
-	 Hu2gxvf20zQiLiIYvLi6ziiMVun2H6rNn5B7hyNg6mjVHVCBZZv9X8ajG8+kVMyTAWA==
+	t=1798146031;
+	b=OYnNrlckILZrI3hgKO1PnwyGL9PJmVcdZDosjpb1r5JCsWezmwtgRH7j0HhEzacK/MI4
+	 q7G4rlqiV8pbfwAwXDET0E1nKI6wTnfkCxDuADSgET3F8mldD0B0Y594ccAfNq3h0BtFh
+	 AtdO6CRPJ5jdCgE2LzyF0IrR/3/fEXjzoT3aqSZ7hj386yt/dmF28fQosMd1OuTGiCpyw
+	 FbsOG0nGk848b3Vgn5RN2UUyOp8az95AhRce5zp8R+N7o//52BC//bjkzKevkGGgjkawq
+	 Yb0s/8nvHKnxyqV79rdQx+Jgmbx0cTmKi8dB+NIi87ikhHUOH05uEguAxSNFOxSU8QQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798146030;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798146031;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=wdrdYlMnUJlrSA2hirugeCnB7ElEE78aWPC61/lMwU4=;
-	b=bo/NMGcqRD/pZiTNRXwDy1YiT14OctZEHu1rU2w3W6/3sX4kLHl5Y0sidLRqWYFU9UD+
-	 gTD5WG9cRY+wbEX4pLaNoABACRPSr+8dYuTJKy7ZqprlMhiDGWytpA+23jCR1F2zfS9Kt
-	 8OlPmIyxDyJRe9QAWVZw48qWkZR9mi053Wv4nosI/4shB2evz116dLb3UFPQy8f5DFjCH
-	 pDhsgEvS0nQsm8aDcJjSMvT4fmbzOL1NKAUzpHiARJ8HlCj0HoePWvOuU9m4pbeR5LuGS
-	 g0k3I/2nF1SBgi3kmZfYnarfkUh5RBshIxrITXI5C+yrDfBtunRi097EnMWVShtVHoA==
+	bh=Tc5HkIV7GEjBfoVGQEJocHrzeKTnWDrqk2cDpSPhpGg=;
+	b=HsEKd+cwPClWMhT4wvWUlNhs8DLdk7VCEJyRmLR9WjR8h0QcelJ0fMnfzVjfKViyxnQT
+	 U8YV64E487YANGEIymPZLZIRPSUaNODyeI2RM4kdxWHcQ9GxJXQPY0pof/lnX2VaZJPaB
+	 9dKse8d/vlkj0ebK6Lo+8h5IN6L3EpZ7ZOdZpwvXgM1gqf/QSeisIwiYnGRsfEa5b5I0X
+	 tNAxDcp2I8U6caKe93KUm6/5MSSUn166YxG2SnM0HoW31SKCbVjCTKxX3+N7ZIoewpV8a
+	 mZC0D7DG6mheJwFvGXnaFBYnIWqwY5pjZ6AMvxS/tlor6GruSFX8eEMVnzUIpgnOh8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M8vef7G3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=la6hZIoE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92058606A31A;
-	Thu, 24 Dec 2026 21:00:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC569606A327;
+	Thu, 24 Dec 2026 21:00:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M8vef7G3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84A2B1F000D9;
-	Thu, 24 Dec 2026 21:00:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=la6hZIoE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF03E1F000D9;
+	Thu, 24 Dec 2026 21:00:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798146030;
-	bh=wdrdYlMnUJlrSA2hirugeCnB7ElEE78aWPC61/lMwU4=;
+	s=k20260515; t=1798146031;
+	bh=Tc5HkIV7GEjBfoVGQEJocHrzeKTnWDrqk2cDpSPhpGg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=M8vef7G3dTHzh6/YfGJa3Wle8US4j6hX1b7C9i776zn7wu7ehHI87yZ39kZ4LiX69
-	 ivBv3SYOcSsJBCvP2cJViirM14G3fUIrcGMZsN0sJquOpiIdoh0NvxsUto5Ka2pkmc
-	 +1VnfB3btakvJMHAs438wn/uxJvj7n6TSFwwn+H8Cd/9eu25uPrumA0DjS/U2U5kDO
-	 veGadYhCaSLtGXEJceNMPo8RFk4dh1ZGvwOI/spNvjRcj3WOtAIgc9av/wU7QM+MCS
-	 Io8pHcvOdy8C7Vm79Jza4+nvhBk9wVWmd6MzP3EponI4X+vu0ngs1JpV5EGrjytS43
-	 8ZAS1i24xiRnw==
-Subject:
- Re: [PATCH net v2 1/3] seg6: reject malformed SRH during decapsulation
+	b=la6hZIoEH/S60zO3zHj49eIe0InsR5IS3/JugJtHzbsXEKHnj2H3YY6uznOfbC3Co
+	 dcFb5sJ6Lf8bvWdNw8EzWZo5r7ikDats20JInT97HRfpGdbVhUrft/8jL/qyYSRLST
+	 EcoV2S1/JzVuRG+nsk3YH/Js7sKDOg2XRNPCy6jok/egkEOTN6WYUQcASnSFSFH/jP
+	 HbweHIN7S1SXW+WYEYt2+v6ftxCx2stBwWZQYV/8zacIPdIpe9IS3RIC95l8T3zdtd
+	 ssmIXLa/SOcwvczYCtF7oX/Eb/aDSQ9Ymf/u1ivKARRv4BKt6DBhmGs/BB8mXAnZlS
+	 BD21dtESGqvJA==
+Subject: Re: [PATCH net v2 2/3] seg6: enforce seg6_require_hmac on
+ decapsulation without SRH
 From: netdev-bot+sashiko@kernel.org
 To: 1578597627@qq.com
 Cc: andrea.mayer@uniroma2.it, davem@davemloft.net, edumazet@kernel.org,
  kuba@kernel.org, pabeni@redhat.com, willemb@google.com, dsahern@kernel.org,
  idosch@nvidia.com, horms@kernel.org, stefano.salsano@uniroma2.it,
  netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 24 Dec 2026 21:00:29 +0000
-Message-ID: <179814602908.179043.2422945258078681940@kernel.org>
-In-Reply-To: <tencent_CFF67F8E46CE3D8137CD8B04637C86464607@qq.com>
-References: <tencent_CFF67F8E46CE3D8137CD8B04637C86464607@qq.com>
-X-sashiko-severity: High
+Date: Thu, 24 Dec 2026 21:00:30 +0000
+Message-ID: <179814603034.179043.18244321554255731444@kernel.org>
+In-Reply-To: <tencent_D10C27874083664C82217E5723007B2B0706@qq.com>
+References: <tencent_D10C27874083664C82217E5723007B2B0706@qq.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -65,10 +65,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 2
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,150 +76,117 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] seg6_get_srh() only looks at the first Routing Header, because
-  it calls ipv6_find_hdr() with flags == 0.
-- [Low] The commit message says that before the patch a malformed SRH
-  lets a packet bypass "both the Segments Left check and the HMAC…
-- [Low] The new comment in seg6_get_srh() (net/ipv6/seg6.c) says "An
-  unrecognized Routing Type with SL == 0 must be ignored (RFC 8200…
+- [Medium] The patch changes what seg6_require_hmac=1 means for existing
+  deployments, and no sysctl value preserves the old behaviour.
+- [Low] docs: seg6-sysctl.rst over-indented bullet continuation breaks
+  rST rendering
 
 --
 
-seg6: reject malformed SRH during decapsulation
+seg6: enforce seg6_require_hmac on decapsulation without SRH
 
-This patch makes seg6_get_srh() return an error pointer when a Routing
-Header is present but can't be parsed or validated. It keeps NULL for the
-no-RH case and for a non-type-4 RH with Segments Left == 0. Callers in
-seg6_local.c, seg6.c and net/core/filter.c are updated to drop or ignore
-the error pointers.
+This patch makes decap_and_validate() call seg6_hmac_validate_skb()
+every time, and changes seg6_hmac_validate_skb() so it accepts a NULL
+srh. With seg6_require_hmac set to 1, SRv6 packets without an SRH are
+now dropped at End.DX2, End.DX4, End.DX6, End.DT4, End.DT6 and End.DT46.
 
-> decap_and_validate() treats NULL as "no SRH" and continues with the
-> decapsulation, so a malformed SRH with Segments Left > Last Entry+1 is
-> decapsulated instead of being dropped, bypassing both the Segments Left
-> check and the HMAC validation required by seg6_require_hmac.
+> diff --git a/Documentation/networking/seg6-sysctl.rst b/Documentation/networking/seg6-sysctl.rst
+> index 1b6af4779be11..7fade1ea5f849 100644
+> --- a/Documentation/networking/seg6-sysctl.rst
+> +++ b/Documentation/networking/seg6-sysctl.rst
+> @@ -21,7 +21,8 @@ seg6_require_hmac - INTEGER
+>  
+>  	* -1 - Ignore HMAC field
+>  	* 0 - Accept SR packets without HMAC, validate SR packets with HMAC
+> -	* 1 - Drop SR packets without HMAC, validate SR packets with HMAC
+> +	* 1 - Drop packets without a valid HMAC TLV (including packets
+> +	      without an SRH) and validate SR packets with HMAC
+>  
+>  	Default is 0.
+>  
 
 [Severity: Low]
-Does the HMAC part of this description overstate the impact? Both before
-and after this patch, decap_and_validate() skips both checks for any
-packet that has no SRH:
+The continuation line of the new value 1 entry is indented four
+columns deeper than the text of the bullet item. The bullet body
+starts at the "1", two columns after the tab. The wrapped line starts
+six columns after the tab.
 
-net/ipv6/seg6_local.c:decap_and_validate() {
-    ...
-	if (srh && srh->segments_left > 0)
-		return false;
+reStructuredText does not read that as one wrapped paragraph. When a
+line is followed directly by a more-indented line, with no blank line
+between them, docutils parses the pair as a definition list item.
+Sphinx will render the first line of the value 1 entry as a definition
+term, and the remainder as an indented definition body nested inside
+the bullet. The -1 and 0 entries next to it render as ordinary
+one-line bullets, so the list will look broken in the HTML and man
+output.
 
-#ifdef CONFIG_IPV6_SEG6_HMAC
-	if (srh && !seg6_hmac_validate_skb(skb, srh))
-		return false;
-#endif
-    ...
-}
+seg6-sysctl.rst is listed in the networking index toctree, so this
+shows up in the published documentation. It has no runtime impact.
 
-A sender who can build the malformed-SRH packet gets the same
-decapsulation by leaving the SRH out. Sending a valid SRH with SL == 0 and
-no HMAC TLV also works.
-
-The next patch in the series, "seg6: enforce seg6_require_hmac on
-decapsulation without SRH", says this directly: "Omitting the SRH
-therefore bypassed the mandatory HMAC policy." Once that patch makes the
-HMAC call unconditional, a malformed SRH folded to NULL would be dropped
-under seg6_require_hmac=1 anyway.
-
-Could the commit message describe this as a robustness and RFC
-conformance fix, since malformed SRHs are accepted instead of dropped?
-Calling it an HMAC policy bypass fix could mislead stable and CVE triage.
-
-> diff --git a/net/ipv6/seg6.c b/net/ipv6/seg6.c
-> index 8c2b156c227a7..dd45a333f6f7f 100644
-> --- a/net/ipv6/seg6.c
-> +++ b/net/ipv6/seg6.c
-> @@ -79,28 +79,37 @@ bool seg6_validate_srh(struct ipv6_sr_hdr *srh, int len, bool reduced)
->  struct ipv6_sr_hdr *seg6_get_srh(struct sk_buff *skb, int flags)
->  {
->  	struct ipv6_sr_hdr *srh;
-> -	int len, srhoff = 0;
-> +	int len, ret, srhoff = 0;
->  
-> -	if (ipv6_find_hdr(skb, &srhoff, IPPROTO_ROUTING, NULL, &flags) < 0)
-> +	ret = ipv6_find_hdr(skb, &srhoff, IPPROTO_ROUTING, NULL, &flags);
-> +	if (ret == -ENOENT)
->  		return NULL;
-> +	if (ret < 0)
-> +		return ERR_PTR(ret);
->  
+Could the continuation line be aligned with the "1" (tab plus two
+spaces) instead?
 
 [ ... ]
 
-> +	/* An unrecognized Routing Type with SL == 0 must be ignored
-> +	 * (RFC 8200 section 4.4); a non-zero SL is an error.
-> +	 */
-> +	if (srh->type != IPV6_SRCRT_TYPE_4)
-> +		return srh->segments_left ? ERR_PTR(-EINVAL) : NULL;
+> diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
+> index b76e98effd74c..1124d34a96bd5 100644
+> --- a/net/ipv6/seg6_local.c
+> +++ b/net/ipv6/seg6_local.c
+> @@ -262,7 +262,7 @@ static bool decap_and_validate(struct sk_buff *skb, int proto)
+>  		return false;
+>  
+>  #ifdef CONFIG_IPV6_SEG6_HMAC
+> -	if (srh && !seg6_hmac_validate_skb(skb, srh))
+> +	if (!seg6_hmac_validate_skb(skb, srh))
+>  		return false;
+>  #endif
+>  
 
-[Severity: High]
-Can this NULL return hide a type-4 SRH that comes after the first Routing
-Header?
+[Severity: Medium]
+Will this break existing setups that run with seg6_require_hmac=1 and
+receive SRV6 traffic without an SRH?
 
-decap_and_validate() and end_flv8986_core() call seg6_get_srh(skb, 0), so
-ipv6_find_hdr() stops at the first Routing Header. If that header is a
-type 0, 2 or 3 RH with SL == 0, this returns NULL and the later SRH is
-never examined.
+Before this patch, value 1 required a valid HMAC TLV on packets that
+carry an SRH. Encapsulated packets without an SRH were still
+decapsulated. Now, when srh == NULL, seg6_hmac_validate_skb() does this:
 
-Consider a packet sent to an End.DX4/DX6/DT4/DT6/DT46/DX2 SID:
-
-  IPv6 | RH type 0, SL = 0 | SRH (SL > 0, or SL > LastEntry+1, or a bad
-  HMAC TLV) | inner packet
-
-In decap_and_validate(), srh is NULL. The IS_ERR() check, the
-segments_left > 0 check and the srh-guarded HMAC check are all skipped.
-Then this code walks past both Routing Headers:
-
-	if (ipv6_find_hdr(skb, &off, proto, NULL, NULL) < 0)
+	tlv = srh ? seg6_get_tlv_hmac(srh) : NULL;
+	...
+	if (require_hmac > 0 && !tlv)
 		return false;
 
-	if (!pskb_pull(skb, off))
+As a result, every packet without an SRH that reaches these behaviors
+is dropped.
 
-The packet is then decapsulated and forwarded. The commit message says
-this outcome is being removed, but isn't it still reachable with a
-one-header prefix?
+Packets without an SRH are a normal format. HMAC cannot protect them,
+because the HMAC TLV only exists inside an SRH. The kernel's own
+H.Encaps.Red creates them for a single-segment list without HMAC, in
+seg6_do_srh_encap_red():
 
-RFC 8200 section 4.4 says that when a Routing Header is ignored, the node
-must "proceed to process the next header in the packet". Here the next
-header is the SRH, so the packet should not be treated as having no SRH.
+		skip_srh = !sr_has_hmac(osrh);
 
-get_and_validate_srh() in the same file uses IP6_FH_F_SKIP_RH, so it finds
-the later SRH on the End/End.X/End.T paths. The decap paths do not find
-it.
+RFC 9800 compressed-SID traffic and reduced encapsulation from other
+ingress routers also create them.
 
-The follow-up patch "seg6: enforce seg6_require_hmac on decapsulation
-without SRH" would make seg6_require_hmac=1 drop the NULL srh case. Even
-then, the SL > 0 drop and the malformed-SRH rejection would still be
-bypassed for every sysctl value. With seg6_require_hmac <= 0, a bad HMAC
-TLV in the hidden SRH would also go unchecked.
+After this patch, none of the values -1, 0 or 1 keeps the old mode of
+"enforce HMAC on SRH packets, accept reduced encapsulation". Setting the
+sysctl to 0 as a workaround means SRH packets no longer have to carry an
+HMAC.
 
-end_flv8986_core() maps the same packet to SEG6_LOCAL_PKTINFO_NOHDR. That
-pktinfo has no flv8986_act_tbl entry, so the packet is dropped there. The
-bypass is only in decap_and_validate().
+The commit message says that reduced encapsulation is now rejected.
+However, the patch is presented as a fix with a Fixes: tag, and the
+message doesn't discuss the effect on existing configurations or on
+stable kernels.
 
-Would it work to move on to the next Routing Header when ignoring a
-non-type-4 one, instead of returning NULL?
+The later patch in the series, "seg6: enforce seg6_require_hmac in
+NEXT-C-SID End/End.X", applies the same drop to NEXT-C-SID End/End.X
+with a non-zero argument. So this behavior is still present at the end
+of the series.
 
-[Severity: Low]
-Is "unrecognized" accurate here? The condition covers every type other
-than 4. That includes IPV6_SRCRT_TYPE_2 (MIPv6) and IPV6_SRCRT_TYPE_3
-(RPL), which ipv6_rthdr_rcv() in net/ipv6/exthdrs.c does recognize.
-
-Before this patch, those headers failed seg6_validate_srh() and returned
-NULL, so decapsulation went ahead. Now a type 2 or 3 RH with SL != 0
-returns ERR_PTR(-EINVAL), and decap_and_validate() and end_flv8986_core()
-drop the packet.
-
-Dropping seems reasonable, because a decap SID cannot do the processing
-that an RH with SL != 0 requires. However, the RFC rule for unrecognized
-types doesn't cover these types. Could the comment and the commit message
-say "non-SRH Routing Header" and give the actual reason?
-
-[ ... ]
+Could the stricter policy be added as a new sysctl value (for example
+2), so that value 1 keeps its current meaning? If not, could the commit
+message state the compatibility impact clearly, and could that impact be
+weighed before the patch goes to stable?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/tencent_0A28E05B355AB17B71C071620BC869EA240A%40qq.com
