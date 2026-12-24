@@ -1,64 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798103191;
-	b=HFj7qqyXgZq5HEBxBlKNpzYrliUlH89+0Z3+AvFKDudmdZko/RDbqvbu+31xOdXc2Esl
-	 wOsj8rUFQWN2iCy7J7w3ScyFF2cN/92IDst6FFqKBH88I88pRhU4vu6lWOu1y1JNw3nQO
-	 GuqwqnrOi0e0NJmY2GTnscK2hZGyLDBOp0hfs3p62FQPD6+2mduKq4xdKMbowBm1Y5DMI
-	 gbTwEEXVxHEA1aw6dQqpxSuG1h/Yd1fo2uRxuZ3CSCoaXU8aSXA7HNHM7uzF87REycj47
-	 qjwEVjHYtLXFMDyHlaxWyv2RtYV0l60CzCLi7hDTfh+1p6yMtELwJgaTgOmV79fZ0yg==
+	t=1798103194;
+	b=zMymzClJPa0bs2t8Z6ARbn11hkRG9WMzC9qb7x3Vjzdd/EZc/ZRfJPthuHRNZyy7jvqc
+	 d85s908VytbhKaMzNPYKXQDln49IXeGNJC/LhCngfWXEysIpmEGP0pYkI8aqeOMLCEMKs
+	 zkcVrlcSi7vW44n8yJgckHH1TKQiCMl3XTUQllOEF6hkwRTa3/QSeOY+7YxPtb1aAz5uT
+	 E3ANm4E6aNPYe396rpxvUmdOnet26nfDLSxGz02vrjUa5ilASrG7TlwDn2WKzut6npUq7
+	 glIyekgcaHk0XjZSpvg1Dytrw0NP69QKsYGVjcd9dcqGfrkyir9T1+FCt1m/YOKuEmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798103191;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=HQHJxECXAL4TBvF04QhtUbj6AIGRoJbiz/zScu9Pxsg=;
-	b=l/73wBjJ5fMZJdwodXZgLcbEvUEWWrQ6t3qOU9x5CclXSspUjCEoKwoTRjSwaCmeBaCB
-	 r4Nr91VIuh3NLS8v3fTS/jhoOntQ3Pxc5rG+nzmdBAIvVXUHtpbYVOEGX8ko6WyexmBMb
-	 Y/Ajfpl3lCIqD/MPl90BHEcGfMQ21GYiIzoU7NdnKENjgMynq8P+d2rQNr6jnqRHK6B1J
-	 6m32PKC2pgzQhpq2STP2X64wIHaiWE0nDHtFKP8Z12Z048hR2g6fX7SnkRLi0cksY8Fw7
-	 kGzUgAa6+iE+zm02yeKHCzo3WsIrfY6BGqP0YkZLyDoBmwg/a6s/czElbFpEwRyFAhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798103194;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=lHsycJuP2o3wqZkYh1Y6foa2wNHI4DJvIgDIZPMlLOc=;
+	b=xvIN1ezbLrGu8yQ/GHzHTtUXUTVI8caAzWO8aWqjfwaNBdnFJDr0KqYhQiz00YsaoC95
+	 uZM9he6bEjO7tQBD8HTdyxis6nhTYbE7b35WQJDMK/VtZVATjbjy6dzuPgIa4bC1ZnoFo
+	 1mPQt55JybZZbjGCUa2fQGLKgmMQUhLqg6pE0O/gA815SZ+nY+XQLgp+M7H7Q8iKKfOpz
+	 sTXtshkLjC8DIyBf3549Y9Vov/A2C0yUnbuQvHYWKKP7GyXQFIY2O/HN2lWUMdHna6plS
+	 0Payi+CJ2OCwDb9Tuizps5sWdd2PBy5Qk541f9lsuxYeGWoQS4QdTXUduQn0jjjyWkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="mEv2uf/z";
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZGGPtZZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A24DA606A31A;
-	Thu, 24 Dec 2026 09:06:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A24DA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26754606A31F;
+	Thu, 24 Dec 2026 09:06:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mEv2uf/z
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=HQ
-	HJxECXAL4TBvF04QhtUbj6AIGRoJbiz/zScu9Pxsg=; b=mEv2uf/zT61vpb/032
-	xgqxlxU1iDioZHBizvqzEgMHvX4vlgY5/AOSqBWzQVkCBvuAI0wcnDMhzHcmPc9D
-	Gm6FfAj5AE1ctVy+UQAX9I9rotKX+j4kMobdowTdcZDdbunp24zPEbybro3YIs3y
-	xg8CSPjNkkLWl6MnqNq9t5TfQ=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD338Np4CxrE8FBQA--.2511S2;
-	Thu, 24 Dec 2026 17:05:46 +0800 (CST)
-From: Junlin Li <junlin_0118@163.com>
-To: Aleksander Lobakin <aleksander.lobakin@intel.com>,
-	"Anthony L. Nguyen" <anthony.l.nguyen@intel.com>,
-	Przemyslaw Kitszel <przemyslaw.kitszel@intel.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	intel-wired-lan@lists.osuosl.org,
-	netdev@vger.kernel.org,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v2] libie: clear FW log state on init failure and deinit
-Date: Thu, 24 Dec 2026 17:05:43 +0800
-Message-ID: <20261224090543.230473-1-junlin_0118@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZGGPtZZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2598B1F000D9;
+	Thu, 24 Dec 2026 09:06:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798103194;
+	bh=lHsycJuP2o3wqZkYh1Y6foa2wNHI4DJvIgDIZPMlLOc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=FZGGPtZZ5cAQ3EofMe16BxxB5JUIXjqY5Pq4OBowfzyVacdNZQCYD8wjuk+M6YIkk
+	 yqZNv4JJDZHj4iujrmD20SN02AWjxu31XNbRGRwinfCuY0qpvLjyIrM2tk9tVTpGto
+	 4Xx72oMOJRdg8FoG/5p9zQxudY4+USg5faVB9ocgx8Q0UG1Z3czf9n1FRTzCKr1KoI
+	 SD/UQDX83EQLH7ZM7DcSdZdccV2V4/OYPkYWQmmzTTqHhxF6/MwjRLh64JduFIOefN
+	 fCJgm+uHGFZAQaAxMZ57wU33DjOy4W6jKP8QhaOslEjwR3FCROxeevHDVo489choFJ
+	 uAM+mgFjghqZw==
+Date: Thu, 24 Dec 2026 10:06:31 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
+	Jason Wang <jasowangio@gmail.com>, Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, 
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Rob Clark <robin.clark@oss.qualcomm.com>, 
+	Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>, 
+	Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
+	Marijn Suijten <marijn.suijten@somainline.org>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Jean-Philippe Brucker <jpb@kernel.org>, Sumit Semwal <sumits@kernel.org>, 
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
+	Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>, 
+	virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	freedreno@lists.freedesktop.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, iommu@lists.linux.dev
+Subject: Re: [PATCH v4 02/25] dt-bindings: virtio: mmio: add optional
+ power-domains and iommu-ranges
+Message-ID: <20261224-secret-barracuda-of-chemistry-1f0843@quoll>
+References: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
+ <20261224-jshekhar-dcp-v4-v4-2-cc623f1deaa0@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,134 +74,19 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD338Np4CxrE8FBQA--.2511S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxKF4kXw13GFyftw4UKF18AFb_yoW7Cr45pa
-	yrKrWUGr98Zr4xKF1DJF45AFyYyas8Wr4jgF4fA3y5Cr12kayUZa15t3W3CFykZFsxKFya
-	vF1kuryUurn5Ar7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jX9N3UUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC9ws4y2ss4GvhTgAA3s
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261224-jshekhar-dcp-v4-v4-2-cc623f1deaa0@oss.qualcomm.com>
 
-In libie_fwlog_init(), if libie_aq_fwlog_get() fails, fwlog->supported
-remains true while fwlog->cfg has been zeroed. If
-libie_fwlog_alloc_ring_buffs() fails, the error path frees
-fwlog->ring.rings without clearing the pointer or fwlog->ring.size.
+On Thu, Dec 24, 2026 at 11:27:02AM +0530, Jayant Shekhar wrote:
+> Document the optional power domain for accessing VirtIO-MMIO
+> registers and the optional IOVA ranges available to devices behind an
+> IOMMU.
 
-Both ice_init_hw() and ixgbe_probe() continue after a
-libie_fwlog_init() failure and later call libie_fwlog_deinit(). On a
-buffer-allocation failure, deinit sees the dangling rings pointer and
-frees it again; on a libie_aq_fwlog_get() failure, leaving
-fwlog->supported true allows deinit to send FW teardown commands for
-an uninitialized cfg. In addition, libie_fwlog_deinit() frees
-fwlog->ring.rings without clearing rings, size, head, tail, or
-supported, so a deinit -> failed re-init -> deinit sequence (via
-ice_cfg_tx_topo() or devlink reload) can still double-free rings and
-issue FW commands on destroyed control queues. libie_get_fwlog_data()
-also indexes fwlog->ring.rings and computes (item + 1) & (size - 1)
-without checking that the ring is initialized.
+Does not follow basic rules of new properties - constraints, types, etc.
 
-Clear fwlog->supported when libie_aq_fwlog_get() fails, leaving it set
-when ring allocation fails after libie_aq_fwlog_get() succeeded so
-deinit still disables ARQ_ENA and unregisters FW logging. Clear
-fwlog->ring.rings and fwlog->ring.size on the buffer-allocation
-failure path. In libie_fwlog_deinit(), clear rings, size, head, and
-tail after freeing the rings and clear fwlog->supported unconditionally
-at the end. Finally, return early in libie_get_fwlog_data() when rings
-is NULL or size is zero.
+Please run this through your LLM slop tool first.
 
-Found by LLM-assisted static analysis. Compile-tested on x86_64 (W=1);
-runtime-tested in QEMU (x86_64, KASAN + lockdep) with a mock send_cmd()
-selftest; not tested on real Intel hardware.
-
-Fixes: 96a9a9341cda ("ice: configure FW logging")
-Fixes: 9d3535e71985 ("ice: add ability to read and configure FW log data")
-Cc: stable@vger.kernel.org
-Signed-off-by: Junlin Li <junlin_0118@163.com>
----
-Changes in v2:
-- Clear fwlog->ring.rings, size, head, tail, and fwlog->supported in
-  libie_fwlog_deinit() so deinit -> failed re-init -> deinit sequences
-  cannot double-free rings or send FW commands to destroyed queues
-  (reported by netdev-bot+sashiko [High]).
-- Keep fwlog->supported true on the two post-libie_aq_fwlog_get()
-  allocation-failure paths in libie_fwlog_init() so deinit still
-  disables ARQ_ENA and unregisters FW logging, and tighten the commit
-  message accordingly (reported by netdev-bot+sashiko [Low]).
-- Drop Reviewed-by: Sergey Temerkhanov from v1 because
-  libie_fwlog_deinit() changed substantially.
-- Add Fixes: 96a9a9341cda ("ice: configure FW logging") alongside
-  9d3535e71985 to cover the second libie_aq_fwlog_get() failure path.
-- v1: https://lore.kernel.org/r/20261220093448.183432-1-junlin_0118@163.com
-
-QEMU (x86_64, KASAN + lockdep) runtime selftest details (temporary
-in-module selftest calling libie_fwlog_init(), libie_get_fwlog_data(),
-and libie_fwlog_deinit() against a mock send_cmd()). All 5 cases
-passed with zero KASAN or lockdep reports:
-- libie_aq_fwlog_get() failure (ret=-5, sup=0, rings_null=1,
-  deinit_cmds=0)
-- libie_fwlog_alloc_ring_buffs() -ENOMEM (ret=-12, sup=1,
-  rings_null=1, size=0; deinit disabled ARQ_ENA, unregistered, sup=0,
-  cmds=2)
-- Normal init -> 2 events -> deinit (ret=0, sup=0, rings_null=1,
-  size=0, head=0, tail=0)
-- Second deinit + event after deinit (sup=0, cmds=0, no double-free)
-- Non-zero head/tail -> deinit -> re-init (ret=0, head=0, tail=0,
-  size=256)
-
- drivers/net/ethernet/intel/libie/fwlog.c | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/ethernet/intel/libie/fwlog.c b/drivers/net/ethernet/intel/libie/fwlog.c
-index 96bba57c8a5b..66c3a74a1ea2 100644
---- a/drivers/net/ethernet/intel/libie/fwlog.c
-+++ b/drivers/net/ethernet/intel/libie/fwlog.c
-@@ -1032,8 +1032,10 @@ int libie_fwlog_init(struct libie_fwlog *fwlog, struct libie_fwlog_api *api)
- 
- 		/* read the current config from the FW and store it */
- 		status = libie_aq_fwlog_get(fwlog, &fwlog->cfg);
--		if (status)
-+		if (status) {
-+			fwlog->supported = false;
- 			return status;
-+		}
- 
- 		fwlog->ring.rings = kzalloc_objs(*fwlog->ring.rings,
- 						 LIBIE_FWLOG_RING_SIZE_DFLT);
-@@ -1050,6 +1052,8 @@ int libie_fwlog_init(struct libie_fwlog *fwlog, struct libie_fwlog_api *api)
- 			dev_warn(&fwlog->pdev->dev, "Unable to allocate memory for FW log ring data buffers\n");
- 			libie_fwlog_free_ring_buffs(&fwlog->ring);
- 			kfree(fwlog->ring.rings);
-+			fwlog->ring.rings = NULL;
-+			fwlog->ring.size = 0;
- 			return status;
- 		}
- 
-@@ -1097,7 +1101,13 @@ void libie_fwlog_deinit(struct libie_fwlog *fwlog)
- 	if (fwlog->ring.rings) {
- 		libie_fwlog_free_ring_buffs(&fwlog->ring);
- 		kfree(fwlog->ring.rings);
-+		fwlog->ring.rings = NULL;
-+		fwlog->ring.size = 0;
-+		fwlog->ring.head = 0;
-+		fwlog->ring.tail = 0;
- 	}
-+
-+	fwlog->supported = false;
- }
- EXPORT_SYMBOL_GPL(libie_fwlog_deinit);
- 
-@@ -1111,6 +1121,9 @@ void libie_get_fwlog_data(struct libie_fwlog *fwlog, u8 *buf, u16 len)
- {
- 	struct libie_fwlog_data *log;
- 
-+	if (!fwlog->ring.rings || !fwlog->ring.size)
-+		return;
-+
- 	log = &fwlog->ring.rings[fwlog->ring.tail];
- 
- 	memset(log->data, 0, PAGE_SIZE);
--- 
-2.43.0
-
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+Best regards,
+Krzysztof
 
