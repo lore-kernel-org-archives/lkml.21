@@ -1,93 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.231
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798087440;
-	b=CYRvnWzun/fEplXZoXoZF4bXjU0SiJAP82rXxWsxAEv3He1lnKA5QovE6jl6JlSRrJ3Y
-	 6V5Ul52RD7ES4fLUJd3XmPoqlDAwhabj71J4knMraFcajTZIAjmil6oobrJGNT4a5BzMP
-	 pbY+INji5ydcUbyJIlg8zFAaZu3ronjvvjaxjClFhtpFoYrf4bQEEe0cHjdwS+jl50fGi
-	 oFVn8ynJy3zvOmoxCQOKjS+ZPpYLJEkCT9FlECQ6VPxH7DcjqgSAo+JZDWV5KnlqVyNCL
-	 9cLJ1fuhN2M3ffQA3sz8BQ8pKeTmIR5bmq6hQN2YZETaqdG1BBX4g9jl4jasGPUvwDg==
+	t=1798087608;
+	b=Kpo0CpN2DaU3vjEtQtkZoNcsvX3QkfcgcJmEw73P5ddYVVyXDeFKwKNa0XwonJbrQJKx
+	 JyOa4OkE02q2E/9aSLKbJMqywjSbznutb5cjPdcdTZ6l8a3OhGyaFUL/Bmm4XM1ckeoWF
+	 S0/eRwP356FJYb48my6iggeYeky5C+p3uFVHwbK5opQEJXPq3/LCO4DUg0vnGWuoH5lsS
+	 HYPzh9FqziNW2M2jMNx+/4IbMOn7Dfxy+S5C5f2DmX8+lsDDo11jFTenzoWxhoCwfQFyy
+	 By5oJ1WmET5/AAPAb4gNrIrsIwalwuwIFjLCEe3daVkS8VqjaugU478+6nxw/Vt8pUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798087440;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=1Dc122ldn8SxgjbnGi+KO9yaqKV1GkpmVRqTWFS1488=;
-	b=r7smnugyEuBuuG3vp6nSUyv+E3PpF3PU/ppgPPh0t8Lfcbe/BljRePTYIDaPTZtCYH2M
-	 7V51LKYr5zvs9euGIfaZjveOl41iWhVSWvlEdXd411m0raE45cXQ6LyMZm0hqIxQBccKo
-	 ouO+0S4gA45OtzNADWMyL7jn3AFQPuRGiI6FhJ+gG/XciJDNMUMKbguulL0C//sxEDZ3E
-	 Dp9K0truZA59JfmbnvSyI591JRKbLAEApvgpqDJlWz6lcRzNCwoS1kfZ7/aLdvrzSp5jb
-	 yEEYyNBQ/i9L5dpNKfdTWa8wWuD78wFxA66R6R1yMC4/1t79qErPwxzqANXL4oyrSfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798087608;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=4lKpTSbz87kCLeGc1J6YTJQBA2z0O3qv3MEvrFnr5lo=;
+	b=NhAJ8yDpsTl8m5XE6oydIwj1R8SQIKiWqtdiTo9a6SYw/uhDa8MoS/6t7AYwYUzPn1ZI
+	 0RfP3SDhRdw0u24oK+PpcCIQi7eJ/WmJ58J1C/33aorYtcmyB+YZLT9okAz0b/ZXEkHEv
+	 TjgCJCn3/4SDN3Sr6zulR52UvYW20AWqzrptV/aLmcVVFexCFxUcPIP28PYI5mx9R/QEA
+	 dJFh/vtKz98s3zAtm4pRqIyxCqqCbnIjJdPzvgBU8avhxaYCetyw28Wtxttls5iJ+8vM6
+	 7upCGrMltdoIHQ9/QdU2NvBX2wH87r+pJD5opqw+bxqCtQf3CGio30quq+O/vDikUcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iEs5hibw;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=wsAHDBqJ;
+	arc=none smtp.remote-ip=203.205.221.231
+Received: from out203-205-221-231.mail.qq.com (out203-205-221-231.mail.qq.com [203.205.221.231])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DB4F606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 04:44:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DB4F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C949606A31A;
+	Thu, 24 Dec 2026 04:46:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C949606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iEs5hibw
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38abd922fc3so3938652eec.0
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 20:44:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798087439; x=1798692239; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1Dc122ldn8SxgjbnGi+KO9yaqKV1GkpmVRqTWFS1488=;
-        b=iEs5hibwBoemz8/3/GgYNLxiCq7mhWcY0aKLMplYzmuWlkFAB3VD/jUE58TOW2FxJY
-         ouKXngo2351+n0wCVvae4UsdLPeBMtS9MLbDqc2z5JnvyNOlgfDCSYdfL4ehp46VVFPr
-         GMoDq7C+hRDcKN25STbiWzzDltYPzIfATUieXDuhkSYyT3mZMGilhh7u7bMwH9IBADEC
-         awuGnWdOs+E3xy/u7U4xgmhngHLFBGSRxJD2Z2SxeX2kVFsnapMmQqwMYsDB++wiXK9Y
-         pgToPQVYvy9g7PpaifzgXOzIaCi2LCPoNI84zfhWnsjx2IWKobQ3K8fGXFLB0EeOgcZ+
-         wdHg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798087439; x=1798692239;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1Dc122ldn8SxgjbnGi+KO9yaqKV1GkpmVRqTWFS1488=;
-        b=XqJvYaIMZ6eLk1AMVjCs0meTDPdCBeruf+wd94uImffB2j9BmhzVNmWjmDNysfWtjU
-         gGqtN3XSdjNdcodEfBaLv7poHF6Cax0evMzESeej9WRPEoJGBo1L+8vjdCzoEBwjHn5x
-         NvnL0RqHDmaq9EJrqt14XwZRDtdVAd6XY5XQiXJIkGeArmkGXnUs99COkBsBBwkzcbX8
-         didI75FXLIroSKNp79u19YvKLLOnRpQI0iMzEOf0f33q5nS/mw0barz9GCcIIdJBb/ee
-         5Cz9BIgqB71UpBSpEq/3K9hA38MdBAw/K0VKJVWePWRITbPIOs9C3UfPa47b4Pw9f4iC
-         5X4A==
-X-Forwarded-Encrypted: i=1; AL+hErEvWE+e1JGE4FKBsOh+P4c5+GmkYSmLh5qgeWiDCAVUDLVUtNXPMLOX0pk/emPm6T0AKYaRYuJb0jNdp3U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF+mcVb1iqtCE4mg1cNsVO7zsPjXSU+iU0FnXq8Tr0PRN2wuJbF
-	auAv7PSS3yEL3HBk89+lh7cOhTjqv1IJ0FxMdFB9rYIPTlgkhYknsrAu
-X-Gm-Gg: AZFdTZdImSWywu6b15Blnyux/bA+kksKEzshZopVSx6pRtVebKff3u7UVznuoSAvbTW
-	ExQ6ZDPxdnXn4jD9ieeaKdNHfmr2nUxbh656mZlkrLcdryPnW5fGDocCsrLZSDqsF91QIYijRDe
-	QlhgDj86BsHe/jGr3PRNIII2e1dBgGciNhMKqIBR2bd9gTTJVJon5UbWzyhnHZDh4H4xzMs8v/k
-	pQALGg+4hlzrG6G4ws8I9uEctZLFFS8ptujGwqJdvmABWetbZnDoAwgfJFaNbdHOhGt1MgTdWxf
-	Szv+KBK3cUruQQkoo3nOH8OBGZJ++gE16coIxMyw/T2zl1dNu/ThAvzoHFyeJpMs9o8VcuGd714
-	TxYalv/O9P9jHV5ocJcPBEjBW0dK/7CITHF/EHuJGqVW0T1krw1fel49IzcscMiNe/M2o6J9saI
-	kK26WsYbsOqxVgvsho5vj8rV69aJc+HUSm9DleVhHRDw59PME3UACjORKnwI77siP8LvW8TiTu9
-	I85uTTsed8+3q8lI/oXV/EiBveB08lH4ULxXRNtvjaMu6YujDDykmwFZgLkGq3B4BJcXbHD0xNk
-	KFTTUes5Xs8NJ9fQYRsAG4+hu3/AV4KLRJgXTIgqBdn/h0eAnZ3dMo/6w5jd7RboC64WOZK3RKQ
-	x
-X-Received: by 2002:a05:7300:114c:10b0:386:c6dd:261e with SMTP id 5a478bee46e88-38b278b94e6mr6838292eec.19.1798087439504;
-        Wed, 23 Dec 2026 20:43:59 -0800 (PST)
-Received: from localhost ([27.122.242.71])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm43070493eec.4.2026.12.23.20.43.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 20:43:58 -0800 (PST)
-Date: Thu, 24 Dec 2026 13:43:56 +0900
-From: Hyunchul Lee <hyc.lee@gmail.com>
-To: Victor Probio Lopes <victor.probio@gmail.com>
-Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [BUG] ntfs: RW mount stalls for minutes in ntfs_empty_logfile()
- after Windows use (7.3.x)
-Message-ID: <ayyjDEJJhjoPO9ki@hyunchul-PC02>
-References: <CAJMVJtSLXcMaejzfGxAgm3FftJxwMXi7sN1-QY3mm-ux9RJ5EQ@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=wsAHDBqJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798087603; bh=4lKpTSbz87kCLeGc1J6YTJQBA2z0O3qv3MEvrFnr5lo=;
+	h=From:To:Cc:Subject:Date;
+	b=wsAHDBqJ13UGId/sCVXi4B7+Q/TQl0jI6WM07l2wqcjzpvA1wesdDCzWxxsFa4ybm
+	 mchNdCAFY7epIDo/abS7J4iVbH06DpMsZbku++909qXzhqsNlD4ySvD+BflXjQ9sgg
+	 4McO4acFJO8oGNr7RKQQ1yqEudVsmKoi9J6zc7dY=
+Received: from localhost.localdomain ([14.116.239.37])
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id BA925EF3; Thu, 24 Dec 2026 12:46:41 +0800
+X-QQ-mid: xmsmtpt1798087601tz81az3qd
+Message-ID: <tencent_22A34DB957BD16B884900ED9ED0369D33207@qq.com>
+X-QQ-XMAILINFO: OATpkVjS499uRaHsZvmz/tR2cYyWSZjdPXiWOpz3DiNQ/xItgMbGn/Rim1CteI
+	 Eo3HHYugI/Jgl+bRn+GAgwXKaEYuIDPua1EeFg3aYFsWBFKSCBkbU4ONNt1jQEtOn8VZeE0955UI
+	 MFCQDJWbMKcCkT9BBpbX/nAjD8OV95xeu4rnY8iTe9ezCO+XorMdCZvuFxfGP83UWtby1+iQ+uV0
+	 uhoiDKeg3HGjCIIwpJNVnrRC/zFUt2AO0i+Blv6AfKqiqHora9W3HrW2LYe3yJkuPlcwU5x+3Gca
+	 OBpb9MWNW/kgIN80bG7ceVJiKxeXu9TL4P3lrddjTLAQFeitOTBgM4T9WjIayPKcUeQiMCdeomDN
+	 cCMdHXYKi3Ig2TMiDrue5IKSaHrhuSBEr1kJ1U4DMfjP5iWMQpVT9l37smyMOeT4GjwCDA1JlNNa
+	 7vhu0ia+YN1pa4LKbD0JzuDswjENqP4EqvjlZT91sE9a1/W0SdE5IF7gVCvkZUdagAXrEXvYpnL1
+	 bcrm3Smh2PzQokANDN+sp2Z+txStmHT3Hcoe7K7UTxMc+R6zz80IH9iVQwRZ5N+61QXEl3g0CwF/
+	 Pdv9tXmWhZrvbcXdp0zCuNvg98T0l3sFI+j9aJy03YAUqBFMBGJe3Nb060fBxLSyC9sIgTZo7cpk
+	 Jc/wkh8ZFidenCPPN/AnfVtlaOUqukjbI/0xcbAqit2eKEft6GCcXSJcOlfXxcVRP7FBCYKv/311
+	 PMUkPhvbwLO73kEYtpCZ+6INkkQhLYZ29kT+GhcEcNu6raKFcs8s70r6cqAGHjM3YEujYkWN6Cjg
+	 F2DFz1/JTxYuI87UapplcVwBWAazxr/yurxtjm5T40VM3RPEI5kedaxbvWDiSiGhExyZizdliaXs
+	 yS02jwtJvdD5MQSV2LPy+pE+XzHIC9zL97PST8JKTTdGROLCIDKOLvgquY5pSkC6rT0xqeYLT+AA
+	 7iwTM5awJAYt7seoZEctdwP6wKkdBKuwgyIJuq+wEedlz23dblTbb/e7teKqalVANTAFxWLHifil
+	 k6ezoUROfbBYnyWFbz3ASFgYKRTymJmuuvZ3LzXw==
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+From: MingTao Huang <1037827920@qq.com>
+To: Carlos Maiolino <cem@kernel.org>,
+	"Darrick J . Wong" <djwong@kernel.org>,
+	Brian Foster <bfoster@redhat.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Dave Chinner <dchinner@redhat.com>
+Cc: linux-xfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	MingTao Huang <mintaohuang@tencent.com>
+Subject: [PATCH] xfs: bound the blockgc scan on buffered write ENOSPC/EDQUOT
+Date: Thu, 24 Dec 2026 12:46:34 +0800
+X-OQ-MSGID: <20261224044634.2753812-1-1037827920@qq.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,17 +81,166 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <CAJMVJtSLXcMaejzfGxAgm3FftJxwMXi7sN1-QY3mm-ux9RJ5EQ@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Victor,
+From: MingTao Huang <mintaohuang@tencent.com>
 
-I have sent the patch to eliminate read request while resetting $LogFile.
-Could you check it?
+When a buffered write fails with ENOSPC or EDQUOT,
+xfs_file_buffered_write() runs a synchronous blockgc scan before retrying
+the write once. The scan runs inside ksys_write(), which holds the file's
+f_pos_lock for the whole call.
 
-https://lore.kernel.org/ntfs/20261224023438.2840822-1-hyc.lee@gmail.com/
+xfs_icwalk_ag() restarts the AG walk whenever an inode could not be
+processed:
+
+	if (skipped) {
+		delay(1);
+		goto restart;
+	}
+
+In sync mode, xfs_inode_free_eofblocks() returns -EAGAIN and keeps the
+BLOCKGC tag whenever xfs_ilock_nowait(XFS_IOLOCK_EXCL) fails. If another
+task keeps the inode's IOLOCK_SHARED held, e.g. a FIEMAP loop, every pass
+skips the same inode and the scan never returns. The writer spins in D
+state forever, and every other writer of the same struct file blocks on
+f_pos_lock in fdget_pos() until khungtaskd fires.
+
+This was hit in a stress run with stress-ng --fiemap on a full root
+filesystem. It reproduces on a 1 GiB loop-mounted XFS:
+
+  1. Create a file with 8192 extents and post-EOF speculative
+     preallocation, so that it carries the BLOCKGC tag, and keep it open.
+  2. Run 4 threads that loop FS_IOC_FIEMAP on that file, which keeps its
+     IOLOCK_SHARED held.
+  3. Run 2 threads that share one fd on another file and write until the
+     filesystem is full.
+
+Once the filesystem is full, one writer loops in xfs_icwalk_ag() and the
+other blocks on f_pos_lock in fdget_pos(). khungtaskd reports the blocked
+writer once hung_task_timeout_secs expires. The looping writer is not
+reported, because delay(1) keeps it context switching. Stopping the
+FIEMAP threads lets both writes fail with ENOSPC immediately.
+
+Add a private icwalk flag, XFS_ICWALK_FLAG_WRITE_BOUNDED, and pass it
+only from the buffered write ENOSPC and EDQUOT branches. When it is set
+and a whole pass processed no inode, xfs_icwalk_ag() returns -EAGAIN
+instead of restarting. The tags stay set for the background blockgc
+worker, and the retried write fails with ENOSPC or EDQUOT instead of
+blocking.
+
+remount-ro and XFS_IOC_FREE_EOFBLOCKS still need to revisit every
+skipped inode (see commit 089558bc7ba7 ("xfs: remove all COW fork
+extents when remounting readonly")), so they do not pass the flag and
+keep the unlimited restart. Non-sync scans never return -EAGAIN and are
+unaffected.
+
+Signed-off-by: MingTao Huang <mintaohuang@tencent.com>
+---
+ fs/xfs/xfs_file.c   |  6 ++++--
+ fs/xfs/xfs_icache.c | 17 ++++++++++++++++-
+ fs/xfs/xfs_icache.h |  9 +++++++++
+ 3 files changed, 29 insertions(+), 3 deletions(-)
+
+diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
+index ae97e261b6295..7c96e40f6f2ea 100644
+--- a/fs/xfs/xfs_file.c
++++ b/fs/xfs/xfs_file.c
+@@ -1072,7 +1072,8 @@ xfs_file_buffered_write(
+ 	 */
+ 	if (ret == -EDQUOT && !cleared_space) {
+ 		xfs_iunlock(ip, iolock);
+-		xfs_blockgc_free_quota(ip, XFS_ICWALK_FLAG_SYNC);
++		xfs_blockgc_free_quota(ip, XFS_ICWALK_FLAG_SYNC |
++				XFS_ICWALK_FLAG_WRITE_BOUNDED);
+ 		cleared_space = true;
+ 		goto write_retry;
+ 	} else if (ret == -ENOSPC && !cleared_space) {
+@@ -1082,7 +1083,8 @@ xfs_file_buffered_write(
+ 		xfs_flush_inodes(ip->i_mount);
+ 
+ 		xfs_iunlock(ip, iolock);
+-		icw.icw_flags = XFS_ICWALK_FLAG_SYNC;
++		icw.icw_flags = XFS_ICWALK_FLAG_SYNC |
++				XFS_ICWALK_FLAG_WRITE_BOUNDED;
+ 		xfs_blockgc_free_space(ip->i_mount, &icw);
+ 		goto write_retry;
+ 	}
+diff --git a/fs/xfs/xfs_icache.c b/fs/xfs/xfs_icache.c
+index de8be344e987d..516dfe9d282c0 100644
+--- a/fs/xfs/xfs_icache.c
++++ b/fs/xfs/xfs_icache.c
+@@ -66,7 +66,8 @@ static int xfs_icwalk_ag(struct xfs_perag *pag,
+ 
+ #define XFS_ICWALK_PRIVATE_FLAGS	(XFS_ICWALK_FLAG_SCAN_LIMIT | \
+ 					 XFS_ICWALK_FLAG_RECLAIM_SICK | \
+-					 XFS_ICWALK_FLAG_UNION)
++					 XFS_ICWALK_FLAG_UNION | \
++					 XFS_ICWALK_FLAG_WRITE_BOUNDED)
+ 
+ /* Marks for the perag xarray */
+ #define XFS_PERAG_RECLAIM_MARK	XA_MARK_0
+@@ -1752,12 +1753,14 @@ xfs_icwalk_ag(
+ 	uint32_t		first_index;
+ 	int			last_error = 0;
+ 	int			skipped;
++	int			processed;
+ 	bool			done;
+ 	int			nr_found;
+ 
+ restart:
+ 	done = false;
+ 	skipped = 0;
++	processed = 0;
+ 	if (goal == XFS_ICWALK_RECLAIM)
+ 		first_index = READ_ONCE(pag->pag_ici_reclaim_cursor);
+ 	else
+@@ -1820,6 +1823,7 @@ xfs_icwalk_ag(
+ 				skipped++;
+ 				continue;
+ 			}
++			processed++;
+ 			if (error && last_error != -EFSCORRUPTED)
+ 				last_error = error;
+ 		}
+@@ -1844,6 +1848,17 @@ xfs_icwalk_ag(
+ 	}
+ 
+ 	if (skipped) {
++		/*
++		 * Bounded callers must never spin here: an inode whose iolock
++		 * is held by a long-lived reader would otherwise keep us in
++		 * this loop forever.  If a whole pass made no progress at all,
++		 * give up and leave the tags in place so that the background
++		 * blockgc worker retries later.  The write(2) then fails with
++		 * ENOSPC or EDQUOT instead of blocking.
++		 */
++		if (icw && (icw->icw_flags & XFS_ICWALK_FLAG_WRITE_BOUNDED) &&
++		    !processed)
++			return -EAGAIN;
+ 		delay(1);
+ 		goto restart;
+ 	}
+diff --git a/fs/xfs/xfs_icache.h b/fs/xfs/xfs_icache.h
+index 905944dafbe53..2e0807871a586 100644
+--- a/fs/xfs/xfs_icache.h
++++ b/fs/xfs/xfs_icache.h
+@@ -31,6 +31,15 @@ struct xfs_icwalk {
+ 					 XFS_ICWALK_FLAG_PRID | \
+ 					 XFS_ICWALK_FLAG_MINFILESIZE)
+ 
++/*
++ * Internal flag for callers that already hold a lock which must not be held
++ * across an unbounded wait (e.g. the file's f_pos_lock in the buffered write
++ * ENOSPC/EDQUOT paths).  When set, xfs_icwalk_ag() stops restarting the scan
++ * as soon as a whole pass failed to process any inode, leaving the tags set
++ * for the background blockgc worker.  Never set from userspace.
++ */
++#define XFS_ICWALK_FLAG_WRITE_BOUNDED	(1U << 25)
++
+ /*
+  * Flags for xfs_iget()
+  */
 
 -- 
-Thanks,
-Hyunchul
+2.43.7
+
