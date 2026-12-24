@@ -1,96 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798150027;
-	b=LnmLDmKuR1j75jAKNx1TvRdrqIZQ1iV2UISO/MJPtzbP2MR3Usl40iUosdbIr3Fcop2J
-	 WpTlwlgBXdzxS4aiTnL11XTILqGrVw5Bajpc5ZSjAK+WocaLdnJp31AmvJxuhZbcNDNXM
-	 aZoQwQSsMHywNw1e6Fw+94QKl6/XO0HA9VVdScjPQANTjyIgO+JfgkBF6CcIoj6OVAi8b
-	 BZ9Mq3VGg+fmHr8O7AKFA+dsOQjZNujpQuW05BaoSv5/FyyIZq7vQw8YY9IMS0BgOXdhn
-	 BXwGy+MiauF6xoIbzb6Q7rzjsLe9bskqe4vSZEusxyn9gZbu0Hb9oreNUtbQ7W+fBqg==
+	t=1798150811;
+	b=Y115FOCqr90/+tJMSHurA50tlA0H+ydLYkmnW6GOUM+U5lG57o5BolCeM3ImZEWxyXUp
+	 q41+ze1nPflIRK5EK/BqWrwQzIg7euy8RF0Qn2DxU8Lq4xGHPJSvw7ZxmsLanlGqb9vhq
+	 HK3lroxBDkEJKUokF2ugruKUrbMY2h8iC4gjAXOo/GS89hUrgYTgevmn4VL91Er9/W9+M
+	 1e0C+vSN0A6YwmzwVP+yCpksv/r4jEN4Na72IGnL8fIb1VT3DvPC3RQO4BJdUOJECeENb
+	 vYuZlTB7+dL6CcenbzhgetIVpw9nQNjKMBBc0sdw8bjZt37g57wZyc9raCAsxEwN71A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798150027;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798150811;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pKTRqosPLQtf/QSbB4uuaXi2BZpoKvA0J+UeUgFAA2s=;
-	b=r+8sR9JUpVLnT/Mn4AB8N5om0MWI6CSV1j5PoxByxF6nZFJBXJuH0FMWyd77Wmnqbxth
-	 Ni5DWNgy34RLWTcwshdPG/2W0cRpfUOhHWjRGJVjwhr81H3uRT00tkiOc2DXD4IMwAzNy
-	 e9pLMm62tE91RHURf408+ulyMj4AS6o0tW2C+Wz9Z517xOfVXWYrZwohbKiq/kEkfdiB1
-	 HDGG+QCPDE67Ebiu9CPiqbDL4llC1s6BNdyMkMBLMpKkP0BCLQLI9UVG59xLzDjqNTF+4
-	 JetjB4hPrdS/HYnuRMD9gwwLTy02BJcTtfRg8Ig2cgh4hZtcMYtSAiuEqKcK2w4eNZQ==
+	 From:To:Subject:Cc:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=HXpwWtXO3dgTynIMvHX62dkLfw/+DZY5rjVLH52qHVo=;
+	b=AKKy2sToTogQNxANE58dUtKHtBTG9Tmg6853Lg2b9wyIgpXZvoYobdS9Byt3Oz6wIuSA
+	 nViouNa/nQqPiJz6SkVEweo42PkGGrKnTvlYucqxgD7mjsBe4593ImhyDEaegKablfyPg
+	 SBWV8YZrhwkxYEKeIJRpnDGtp6szglVlqKAtonVaQNG3GlgO73fsteAZusTpv3KyJJHhh
+	 KnOrJhV8eRdm2/qQ1M6aZPa7yN0U6N/BDO+cqwBiwUTQ2XREEyj7QQ4shsu0ugSW3BUHv
+	 3Le/L4gflhJT/kSmHeC5iUWMmvhrTpmy0VyFWy7zdV7yaoafrnDOYcgZm0uNDdHrH4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ejQpqp9y;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LVV71ONg;
+	arc=none smtp.remote-ip=209.85.208.173
+Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B52EB606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 22:07:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B52EB606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DD9A606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 22:20:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DD9A606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ejQpqp9y
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4f13ac1b5e1so1949965f8f.2
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 14:07:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LVV71ONg
+Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3afe9073bc3so31046071fa.0
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 14:20:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798150025; x=1798754825; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pKTRqosPLQtf/QSbB4uuaXi2BZpoKvA0J+UeUgFAA2s=;
-        b=ejQpqp9yCdp9tcm/w20bWRfhKQ3FIy7OjEx/NCIznvrwHgkO9fNX70vnA8k0dtPTqD
-         SKzl4QFXTjyoJingWLhAd5mlUhZ5Dg9rvZn6TVyajswv5CP628KccjGOA64asQpZFkZH
-         fMM7ogda9Mv4VAsVSWuDBFhstLVJXRjrqF39vlQPAt13g+SbRzzHanS6yDY8M8qaqRO0
-         NeOvVl9nXmJc/qOkitUIuKmE9y4le82fZo/VLj70DEkrfrerwfuS5CPgg9OHEGDbR7qh
-         o5Le/e73jqV6sAJbmmty3kzwWfuPbF4bQjLslif2ImvrWpE2AGIGy0vNo1caoihY8TwV
-         PNHQ==
+        d=gmail.com; s=20260707; t=1798150809; x=1798755609; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:cc:subject:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HXpwWtXO3dgTynIMvHX62dkLfw/+DZY5rjVLH52qHVo=;
+        b=LVV71ONg93KY1W8QT+XfT9feRro7cQzw37EaBnXg0VPs8Okpk4rcPE7YB9q66PkuEh
+         8bNALAbVmievRrt4201WTBBDNBOwwQt8wNAZ8F6rMyqzrQrtP0E1U14Hm0vi7EsiPp4J
+         uzwZQTssXAnRou5LLhV0Mb/dTDtP5soGfY4KvD1BiXtHUgoP6x9GJPAD+2U9/jDDzaYg
+         3xxvPTffVpc5CgMl7MXXXJWKeg9wqcJebajqm//Acv8rQ0/HZ/6lUI4yRl/bK9aQfedM
+         Z2lKPcQg0wYvrvtTkqWCrjiolcFBayMT06XktYPim4D/aVQiqfJ2Qv1FqYIBfe++Epbm
+         2t9A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798150025; x=1798754825;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pKTRqosPLQtf/QSbB4uuaXi2BZpoKvA0J+UeUgFAA2s=;
-        b=DEmT3Ko7osbMkz32LhgToZT+IQBk8EBruNHbXRb0z6ojfyIBX/5DFD7FxPBVI5qiyf
-         oexfLHSIPR8d/FEgq4Xxf6h38cYkvg2nmC23uJ0597zo8N6wwYAYR9ASwGZ7O/ZopjWy
-         k9lQ4lP1+99Pn+Zg8CB0hpd8kpr2gMvJTZRLeUyldiak9Lm1jgvySy9pQE6t43EB8pQO
-         4kO/OMJwZ967udxr+0idNUUC/FXQv9iDnxQ1ZwzYYOPsJ+IJrrw9PjC2Lpnl5SL2BICG
-         YHqkH8ge27lIiOt+Mv5qx7RDU1VyfvZps2Ex0WynYILVrFQWzuPe40TgBqkYK0DiMNiX
-         8rng==
-X-Forwarded-Encrypted: i=1; AL+hErH+R9ZM2F5Ou88xFTXAh2BnLob9rORtj2XdbkV2ImiDeOKeaOFAeSUkWE9FuPy0WcTzkTIeazxyDVn2gGg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE1uogKENQ9iRN7eh3g9yA3Qlfm0H+0IYQkLU6RR1Y/sTpd9k9V
-	vjQKykH67Q2ED5xAJ4/HIlEmWuNTtdGNfyiNIC+1cBDyEljdKNZn5eqY
-X-Gm-Gg: AZFdTZfRw/mke1OQnuQEpo4YCbse0IXmQm3mPaaIzHuc3Agc3KpgnMe54ukTRUmS8LP
-	9IZMy2z6hi10RSRGBr7o8Qs5rfSWUttFPpNacLKBNXhQ9edIcDUyZ0R+Put+57JOq7Mv7Tf+Xlo
-	P6eci93cqSh6Xzp9z8bMMXEnWrPiqjCadp7xtsMFgBypm0nPE0YGbefuP0aKHz8ix4E5rhyicfU
-	QHvOKNfgfP55FufCDUrQDw855SPTHFuXeVFvUm4/RN4+65tbtzQosyCnYZBCmLYMalgm+0ojREZ
-	G8ZjOQSEJ91Uj2j7cxkzECUbF2MbkdVMpxGt22CXmeWIQXqylIIsZuCdn2y+hPLu6NxUExL8u5a
-	8L46D6Yj+OEluccVphXgAEBLXO5UiYmE6yPmfqmgV7ANJ86k9ihG6ilOa+FUGECvMvFev7BY92I
-	aXHoDfqZ4N3tm7rjRhhNUClj/gUxd4IqusSSUZB7H9oWcAz1r7BMC2ruJUNGZQnUtmrDL9bikDJ
-	NsumGoniDnJg4O/qNK9b46lwO4N2L7Oh+THxyDG4oEcMr5wSMygappzNp+dVwwgXYGQtY8rdLD9
-	iult5Q1fbMkXeLKdGbf2GDPukaFegBZ+W/zH3OX5CVgnS7EmfWs28DZcc6f4k+nTNrc3WOVAob6
-	Zg0kX+dI2tUazASndc9tW9SVoUZhDUhUWzrVKrvJXJHtB1quXvusMtfUlwrSRXCjlpEOq
-X-Received: by 2002:a05:6000:2dc7:b0:4a7:35af:c83c with SMTP id ffacd0b85a97d-4f00dc04f6fmr18071279f8f.43.1798150024972;
-        Thu, 24 Dec 2026 14:07:04 -0800 (PST)
-Received: from hermes-agent.lan (136.red-80-29-143.dynamicip.rima-tde.net. [80.29.143.136])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13f133095sm10981280f8f.14.2026.12.24.14.07.04
+        d=1e100.net; s=20260707; t=1798150809; x=1798755609;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:cc:subject:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HXpwWtXO3dgTynIMvHX62dkLfw/+DZY5rjVLH52qHVo=;
+        b=g5453Do8UIdeyC3OgoFJ4aYikpNzCEpinFUHFWyy5i43p5iHjcvoqxtKZZls4ANodu
+         EPFALry8WH4dnr31U1RRzRX593uFbeZrrVBBHheiCBm3OTjSrzRfDDopaDBq/Ua/6uTz
+         4+8DBHHbmHKmqliIy8HEVc7OURNK3SKrve7/Ax4ReXM1+wEDcCzwPxowWyyIGRylqL65
+         /cdUITOOcU4RCCb0nNXQlPppuoOqraNaYPffuca15LlO4PPyxQ3jvUSsIdHelchOZA3U
+         s2/iSzcLwWa4tbGc+4Kj6AUGBdaP1jHxXBru0eCFbIk1zEMuviVZFeywLYra3pYt+Xbd
+         +dhA==
+X-Forwarded-Encrypted: i=1; AL+hErF/LuLFyved2ZU+oQdl0pSNnJ71XD+FQHD7kwAsZd941r2l/fkQt7/piiFMkLGdxC48tOEOE1Z8zmKhsOw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHeK3estUE14twSzKzoZ4P9O1XUEPIowFhRDBR1GgIhV2snpjzl
+	2OVjxODOoJ6NqldZg8VZk9Vp30JkiP0ei/j7cGwAVIfVadkNmWNsoEIL
+X-Gm-Gg: AZFdTZfVI8e9aE3hvRd/w11oEISMms3xIGzkMx5xEgezqVodUK9fpGzLijVMlobC+FK
+	RnWYrTymiMUDIY1JHi653TTQb4a9gBnMKqeefOb3RMtKVBQec2eqw6uBpfhksPtgIYlKAeajLQD
+	A62cJW7h01NNvBoSln0hVN2j3d3opeBl83LXFa4coIX2YmxFQLMr2QJ7amjnduTUpVzBrDgQJB7
+	Y6+l/IYjVO4FUt5cK0sbTT2O0SPac8AAWzjONqXF6QI0DOEkNOFBjajKteG+iNfrKQIZClsTVvV
+	VDK5+OyDgiSqq87Bt+cDKv5ifsHv6tqZbKniVeYX40qZvzBvVzk6+Brm8niMlHyFNXzF11iYQzm
+	a716IlZcmjGCk/TmjLzRnk/CpuVAG4qau1uMJ13rgq7IDiREHcEnEo06QwJ0HsTK0o+D6QDDQmN
+	IBNfxIticH9pD04UEXOTmV0DFi2kX0ar8HXuAYKs4mGEbWIC9TAsgDUXZlbr0xbfEPsGtkOzfJS
+	1vgHNKT+yoTeBYvKPwHVwBVBVwb0nBDW9yFFCWQPw3eLjes7fYGISah7w1p+nJMEOindpQJ9DaJ
+	2LRLWTS9XmAN9iyxHGi4ojRTvzgPW/NS6fLQVJeYOhNHIfACVDEJdc7/owyEa/Gxg09gefHLTCo
+	krwxXNg==
+X-Received: by 2002:a05:651c:984:b0:3b0:4980:a116 with SMTP id 38308e7fff4ca-3c254b1f03dmr23382911fa.22.1798150808866;
+        Thu, 24 Dec 2026 14:20:08 -0800 (PST)
+Received: from [127.0.1.1] (177-35-53-37.pool.ukrtel.net. [37.53.35.177])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3bf722cbe44sm37457311fa.1.2026.12.24.14.20.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 14:07:04 -0800 (PST)
-From: =?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
-Cc: Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
-Subject: [PATCH] misc: fastrpc: do not use the DMA API after the channel is removed
-Date: Thu, 24 Dec 2026 22:06:47 +0000
-Message-ID: <20261224220647.289033-1-ramonjesusmiranda@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        Thu, 24 Dec 2026 14:20:08 -0800 (PST)
+From: Oleksii Voronov <alex0plays007@gmail.com>
+To: Takashi Iwai <tiwai@suse.de>
+Subject: [PATCH] ALSA: hda/realtek: Restore mute LED on HP 250 G6
+Cc: Jaroslav Kysela <perex@perex.cz>, linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, Zhang Heng <zhangheng@kylinos.cn>, Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org
+Date: Fri, 25 Dec 2026 00:19:43 +0200
+Message-ID: <179815078385.17714.12568326150446907586@gmail.com>
+In-Reply-To: <2026-12-24-1-daily-reply-0007@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org> <20261221171316.1184659-200-sashal@kernel.org> <CADv=UDdSxi0YCUSkA0dnF_xQeE3K21GQ_HKPM39t+HygqS6SEg@mail.gmail.com> <2026-12-24-1-daily-reply-0007@kernel.org>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,243 +99,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
+Commit c7096486dc64 ("ALSA: hda/realtek: Fix quiet speakers on HP 250
+G6") added a PCI SSID quirk for 103c:832e. Before that, this machine
+got ALC269_FIXUP_HP_MUTE_LED_MIC1 from the pin quirk table. The SSID
+match now takes precedence, so the mute LED fixup is no longer applied
+and the hda::mute LED device is not created.
 
-A fastrpc_user outlives the channel while its file is open. Its maps and
-buffers are then released through session devices that
-fastrpc_rpmsg_remove() has already removed and that have lost their
-IOMMU: dma_direct_unmap_sg() takes the IOVA for a physical address, and
-dma_free_coherent() would free the wrong pages. On a Surface Pro 11
-(X1E80100) this is an Oops in dcache_inval_poc() when the CDSP is stopped
-while cdsprpcd is blocked in an invoke.
+Chain the speaker fixup to ALC269_FIXUP_HP_MUTE_LED_MIC1.
 
-It was hidden while the pending context of such a daemon was leaked on
-channel removal, which kept the user alive for ever.
+Tested on the HP 250 G6 (103c:832e): with this change the speaker
+coefficients are still applied and the mute LED follows Master mute
+again.
 
-Take a rwsem for reading around the DMA API calls on those devices, and
-mark the channel dead under the write side before they are removed. After
-that maps are only detached, and buffers are leaked: user space may still
-have them mapped.
+The regression was spotted by the LLM-assisted AUTOSEL review of the
+stable backport. This patch was prepared with the help of an AI
+assistant (Claude Code); the testing was done by hand.
 
-Fixes: c68cfb718c8f ("misc: fastrpc: Add support for context Invoke method")
-Written with the help of an AI coding assistant (Claude).
-
-Signed-off-by: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
+Fixes: c7096486dc64 ("ALSA: hda/realtek: Fix quiet speakers on HP 250 G6")
+Reported-by: Sasha Levin <sashal@kernel.org>
+Link: https://lore.kernel.org/r/20261221171316.1184659-200-sashal@kernel.org
+Cc: stable@vger.kernel.org
+Signed-off-by: Oleksii Voronov <alex0plays007@gmail.com>
 ---
+ sound/hda/codecs/realtek/alc269.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Notes:
-    Tested on 7.3.10 with this change backported, except the hunk in the probe
-    error path: 2 test_resume cycles and 3 hibernations, no Oops; without it,
-    the Oops above. On linux-next, and for that hunk, it is only compile tested.
-
- drivers/misc/fastrpc.c | 99 ++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 91 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index 283521a70ecf..dca90e442de9 100644
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -19,6 +19,7 @@
- #include <linux/sort.h>
- #include <linux/of_platform.h>
- #include <linux/rpmsg.h>
-+#include <linux/rwsem.h>
- #include <linux/scatterlist.h>
- #include <linux/slab.h>
- #include <linux/firmware/qcom/qcom_scm.h>
-@@ -336,6 +337,13 @@ struct fastrpc_channel_ctx {
- 	u32 dsp_attributes[FASTRPC_MAX_DSP_ATTRIBUTES];
- 	struct fastrpc_device *secure_fdevice;
- 	struct fastrpc_device *fdevice;
-+	/*
-+	 * Read side: DMA API calls on the session devices and on the rpmsg
-+	 * device. Write side: fastrpc_dma_kill(), which sets dma_dead before
-+	 * those devices go away.
-+	 */
-+	struct rw_semaphore dma_sem;
-+	bool dma_dead;
- 	bool secure;
- 	bool unsigned_support;
- 	bool poll_mode_supported;
-@@ -393,6 +401,47 @@ static inline u64 fastrpc_sid_offset(struct fastrpc_channel_ctx *cctx,
- 	return (u64)sctx->sid << cctx->soc_data->sid_pos;
- }
- 
-+/*
-+ * A fastrpc_user, and with it its maps and buffers, can outlive the channel:
-+ * the file stays open after fastrpc_rpmsg_remove() has removed the session
-+ * devices. The DMA API must not be used on them from then on, so buffers
-+ * that are still around at that point are leaked.
-+ */
-+static bool fastrpc_dma_get(struct fastrpc_channel_ctx *cctx)
-+{
-+	down_read(&cctx->dma_sem);
-+	if (cctx->dma_dead) {
-+		up_read(&cctx->dma_sem);
-+		return false;
-+	}
-+	return true;
-+}
-+
-+/* For callers that may hold a dma-buf reservation lock */
-+static bool fastrpc_dma_tryget(struct fastrpc_channel_ctx *cctx)
-+{
-+	if (!down_read_trylock(&cctx->dma_sem))
-+		return false;
-+	if (cctx->dma_dead) {
-+		up_read(&cctx->dma_sem);
-+		return false;
-+	}
-+	return true;
-+}
-+
-+static void fastrpc_dma_put(struct fastrpc_channel_ctx *cctx)
-+{
-+	up_read(&cctx->dma_sem);
-+}
-+
-+/* Wait for DMA API calls in flight and refuse new ones */
-+static void fastrpc_dma_kill(struct fastrpc_channel_ctx *cctx)
-+{
-+	down_write(&cctx->dma_sem);
-+	cctx->dma_dead = true;
-+	up_write(&cctx->dma_sem);
-+}
-+
- static void fastrpc_free_map(struct kref *ref)
- {
- 	struct fastrpc_map *map;
-@@ -417,8 +466,11 @@ static void fastrpc_free_map(struct kref *ref)
- 				return;
- 			}
- 		}
--		dma_buf_unmap_sgt_unlocked(map->attach, map->table,
--					   DMA_BIDIRECTIONAL);
-+		if (fastrpc_dma_get(map->fl->cctx)) {
-+			dma_buf_unmap_sgt_unlocked(map->attach, map->table,
-+						   DMA_BIDIRECTIONAL);
-+			fastrpc_dma_put(map->fl->cctx);
-+		}
- 		dma_buf_detach(map->buf, map->attach);
- 		dma_buf_put(map->buf);
- 	}
-@@ -486,8 +538,15 @@ static void fastrpc_buf_free(struct fastrpc_buf *buf)
- 	if (!buf)
- 		return;
- 
--	dma_free_coherent(buf->dev, buf->size, buf->virt,
--			  fastrpc_ipa_to_dma_addr(buf->fl->cctx, buf->dma_addr));
-+	if (fastrpc_dma_get(buf->fl->cctx)) {
-+		dma_free_coherent(buf->dev, buf->size, buf->virt,
-+				  fastrpc_ipa_to_dma_addr(buf->fl->cctx,
-+							  buf->dma_addr));
-+		fastrpc_dma_put(buf->fl->cctx);
-+	} else {
-+		pr_warn_ratelimited("fastrpc: channel removed, leaking a %llu byte buffer\n",
-+				    buf->size);
-+	}
- 	kfree(buf);
- }
- 
-@@ -511,8 +570,11 @@ static int __fastrpc_buf_alloc(struct fastrpc_user *fl, struct device *dev,
- 	buf->dev = dev;
- 	buf->raddr = 0;
- 
--	buf->virt = dma_alloc_coherent(dev, buf->size, &buf->dma_addr,
--				       GFP_KERNEL);
-+	if (fastrpc_dma_get(fl->cctx)) {
-+		buf->virt = dma_alloc_coherent(dev, buf->size, &buf->dma_addr,
-+					       GFP_KERNEL);
-+		fastrpc_dma_put(fl->cctx);
-+	}
- 	if (!buf->virt) {
- 		mutex_destroy(&buf->lock);
- 		kfree(buf);
-@@ -889,9 +951,14 @@ static int fastrpc_dma_buf_attach(struct dma_buf *dmabuf,
- 	if (!a)
- 		return -ENOMEM;
- 
-+	if (!fastrpc_dma_tryget(buffer->fl->cctx)) {
-+		kfree(a);
-+		return -ENODEV;
-+	}
- 	ret = dma_get_sgtable(buffer->dev, &a->sgt, buffer->virt,
- 			      fastrpc_ipa_to_dma_addr(buffer->fl->cctx, buffer->dma_addr),
- 			      buffer->size);
-+	fastrpc_dma_put(buffer->fl->cctx);
- 	if (ret < 0) {
- 		dev_err(buffer->dev, "failed to get scatterlist from DMA API\n");
- 		kfree(a);
-@@ -936,11 +1003,17 @@ static int fastrpc_mmap(struct dma_buf *dmabuf,
- {
- 	struct fastrpc_buf *buf = dmabuf->priv;
- 	size_t size = vma->vm_end - vma->vm_start;
-+	int ret;
- 
- 	dma_resv_assert_held(dmabuf->resv);
- 
--	return dma_mmap_coherent(buf->dev, vma, buf->virt,
--				 fastrpc_ipa_to_dma_addr(buf->fl->cctx, buf->dma_addr), size);
-+	if (!fastrpc_dma_tryget(buf->fl->cctx))
-+		return -ENODEV;
-+	ret = dma_mmap_coherent(buf->dev, vma, buf->virt,
-+				fastrpc_ipa_to_dma_addr(buf->fl->cctx, buf->dma_addr), size);
-+	fastrpc_dma_put(buf->fl->cctx);
-+
-+	return ret;
- }
- 
- static const struct dma_buf_ops fastrpc_dma_buf_ops = {
-@@ -983,14 +1056,21 @@ static int fastrpc_map_attach(struct fastrpc_user *fl, int fd,
- 		goto get_err;
- 	}
- 
-+	if (!fastrpc_dma_get(fl->cctx)) {
-+		err = -EPIPE;
-+		goto attach_err;
-+	}
-+
- 	map->attach = dma_buf_attach(map->buf, sess->dev);
- 	if (IS_ERR(map->attach)) {
- 		dev_err(sess->dev, "Failed to attach dmabuf\n");
- 		err = PTR_ERR(map->attach);
-+		fastrpc_dma_put(fl->cctx);
- 		goto attach_err;
- 	}
- 
- 	table = dma_buf_map_sgt_unlocked(map->attach, DMA_BIDIRECTIONAL);
-+	fastrpc_dma_put(fl->cctx);
- 	if (IS_ERR(table)) {
- 		err = PTR_ERR(table);
- 		goto map_err;
-@@ -2909,6 +2989,7 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 	rdev->dma_mask = &data->dma_mask;
- 	dma_set_mask_and_coherent(rdev, DMA_BIT_MASK(32));
- 	INIT_LIST_HEAD(&data->users);
-+	init_rwsem(&data->dma_sem);
- 	spin_lock_init(&data->lock);
- 	idr_init(&data->ctx_idr);
- 	data->domain_id = domain_id;
-@@ -2982,6 +3063,7 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 		fastrpc_notify_users(user);
- 	spin_unlock_irqrestore(&data->lock, flags);
- 
-+	fastrpc_dma_kill(data);
- 	of_platform_depopulate(rdev);
- 	fastrpc_remote_heap_release(data, rpdev);
- 	fastrpc_channel_ctx_put(data);
-@@ -3014,6 +3096,7 @@ static void fastrpc_rpmsg_remove(struct rpmsg_device *rpdev)
- 
- 	fastrpc_remote_heap_release(cctx, rpdev);
- 
-+	fastrpc_dma_kill(cctx);
- 	fastrpc_cb_devices_destroy(rpdev);
- 
- 	fastrpc_channel_ctx_put(cctx);
-
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 2cc76b251..7ee8fa4fb 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -5226,6 +5226,8 @@ static const struct hda_fixup alc269_fixups[] = {
+ 	[ALC282_FIXUP_HP_250G6_EQ] = {
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = alc282_fixup_hp_250g6,
++		.chained = true,
++		.chain_id = ALC269_FIXUP_HP_MUTE_LED_MIC1,
+ 	},
+ 	[ALC282_FIXUP_ASUS_TX300] = {
+ 		.type = HDA_FIXUP_FUNC,
 -- 
-2.43.0
+2.98.0
 
