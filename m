@@ -1,109 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798070880;
-	b=eOEK+FPjhlZot+IG1zTbAXt5JBympuZGWVg6oTs3Xzpzpea/rZjzyjw7TfcI5HPVW0T5
-	 9w/I5lZCMsVxcEjVZw3zuJ1JoXnFNVI36Zv/ptqwUv4KcEoYjHl3vX2k2+ftt8rAKe+Xa
-	 9r3vQHzbYLyMpDhCh3/usKZDaP7t7jSgIUVmqFOS/cWoRugSk5jbRWyBoIYGZHhrSKPYl
-	 pBWZmt3Pr+uo6A7zGK0YUhpbyyWbLNk84S7WcgkIy9+NUZPp5aLEYIPIHbgm1anKtsPlG
-	 gUP4BeqH4/Zn5zHow4x07mwuvxuS60lq0w6BesiWdoo4kTf7PjzNdQquMD3YBfmONZg==
+	t=1798070959;
+	b=QKNEAVFPhNTAwHREEHrnZnk8nRsefVosGAZqlM0H2TDDunzYKOPKRWiYsmgRWjkKN1mv
+	 6AxD4ZZ0s+5NPOST+g1z7w8F58yyUabwkyl3bWEa718bubbUb5YijdNUokURyBG+CyPAH
+	 dMe9e9KOAVF7O44uOtB4p65cnkh/kGSjEw99TUUUsVFqXMmXpxOetFMFdiOJNKtelcqIa
+	 Gitv4ZfSNkszjgapS6RfjezbkDwi7kZvhL7ZvWJeKG4TOeynDX24rnUw4042lpO8cQ5QZ
+	 yniNVNfwhHYjHLgY7i90Axy2AzYfBSyElcGtCOeesS0URiOkLRVW7rSnudZAypHKndw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798070880;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=1iI51vizulLNDkzKrNKl5pCrSUXm0QZ/XY3jMOP5JGU=;
-	b=Ed7Jf+vI/qAc0kl8RsKpholkOJBN14tZ+GKFIPw/71iQSKZFcLbHEmkdXnwBBXlWOTNz
-	 szkNbJeeqwdpz1j88G+4GcYJi9AgedRh1hayFQWijYyebLnFaegEOJDlvFEsL9IwsTPGu
-	 1Q7V8sEwMzJ/izqdD9w2Mq1vDvZDeYbjfU0gngXlv1LRkVph8d3TU9T8Xal1cum+SYxdt
-	 snaTyGcGtR57txutgSE7b7UlmB6acXQ2j8fMWbmx1d0f/gpSlk00YjIUtlkFSIowE5LI+
-	 U7zt8f4yp4iLRyY5EsRmVH8IY/NuUM/4eYqbjBpN038AKNUYx1/6uSDyauYl7ZPzbkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798070959;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=PvHCG0LYd1+i9N1VzoCItGg+1BCUTgpKbG50i1qpmw4=;
+	b=1B8oYpR9gt6ipAYOHtjTzAKCn9sqQcXq+P2Cd8vHEueQXCRIjVPq78JGX8LHl4KgenM0
+	 op4HgVXPRIhltrjj0eaKcjhHlrcr6HLdbAAjFjU4LT/m+RuTBXcJsFxoMHBzwizS/Hg+I
+	 Jb7QtvcxwhQDrItJP1Oic/rLKZEl4JfR9/47SYtsVnECmIz97247EDBG7i5oxsB6VEy1r
+	 px7uKW/7qHFvpCibY3qicvm3PG8gZCtDZfreBauvhWp553dWocx04BEyU7B5iya2hPuWS
+	 zAHnQeCngvUwvjhZpawBp7oEo/b4fGMfXY5BX/WPKGRdAPbmflA4EazHmG1HF44Gzsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="tB7KWI/b";
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MHVtU0hD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A62D606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 00:07:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A62D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE354606A31A;
+	Thu, 24 Dec 2026 00:09:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tB7KWI/b
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f717c964faso20407235ad.2
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 16:07:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798070879; x=1798675679; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1iI51vizulLNDkzKrNKl5pCrSUXm0QZ/XY3jMOP5JGU=;
-        b=tB7KWI/bzbD2Ljp1uVa7lCVkLmop7K4UJNFJXzE/sdHa9Af48MKzWBEgpT0QZr1+7S
-         jw2x4PJ46C3sAnjUMtXAlhSrMKF2Bw3nIJ/Hu1Y4yHEF08engUya8chuJPb+p0Hs7UWQ
-         F9BlSpbVH78T2gTkw4wwZqZXDGQ5dX2D9Pu1oRC8wC0iQ42SdyWDn/r59lp6ohn1d9Wn
-         IP9cItsn9mc4lQLCYZF06O2CgQvBdQmLqdvZASn8aSCD1GtVhHkes3YYQNfAPLgE+/jj
-         9lBKxoI7TTQFRJl3rjw7xe2gaFIL87qX9LMBERP+fFz7H03pNy2xzhSNPsxe3dO5d6Gj
-         FEAw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798070879; x=1798675679;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1iI51vizulLNDkzKrNKl5pCrSUXm0QZ/XY3jMOP5JGU=;
-        b=t/oG9MC9a9cdEqpafNGQMnuQXDIM0c0YpJjRZk4J4APbNRQRrYmi8lmAr9zQ5AjbSK
-         MV+5F1efiPtGF/87HJkWAz+SKEAeX1t8ErKJBZjC4sqCxQOy2/V5z5Rq2OUIXELfYAog
-         pURaBo1gAo4HXiHh2DAZ8BNnzPMxz+ET+Srj4agF/Y6nmYLN9D1MxHO7V0PaebQgrxgT
-         /qWR17bOquufqKhGGfuNEZnRplLe6NZ6OJ02Chz3u1E4t9EB6W62NxVdLG0ivUpvmhnH
-         5IxXbu5Kj+GHKCv2D3/737K/PqwRGMJacER8SwSrkeEeQb2LvkKlIXwfJwgMB7AeE9w9
-         kYHA==
-X-Forwarded-Encrypted: i=1; AL+hErHB+7E7v3z6D4pJNE/kTiv6NEC93t46KZhw9e6KuhRHfTpPmXskdQ3UZdhHmUBR2k0VhyIZjff4VY2ZU7c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGS9z6zHM2a/Rmmbz61RbFPMhv1GEQyekloRpYARMg3e3bHI8Ql
-	a08Bh3k+8MVNU3zQ3Mmyvsc3kBeXI0El0eDnpSCYkeu05eGJtNZEEzSj
-X-Gm-Gg: AZFdTZdlC8Kk/N3NJ+q49nbdlk+3bBQHX50jdUaWOwiiDT74ICS5lqZ6VuXGAjsFW6o
-	uMVDqQWSMbpnR42bOoUk0wEyDwAvN59IB2kXAiEX3mCQ+HJgNZS3mKT8bpcrE4jxJMPLAMGjPa1
-	RmtyoVcgCHcS3wIrUwXEMM2nW1ID6qpLX2LP18cvQZpqTtbF3RE2thXq/p0D0L8bfJ3XznaDnLX
-	VbrVapKW1nr8lzURd4j3FUtjmlUM5W3lIqMpgZ8pZSUeSOjDpXEiXePJWcZASr4KnW7Yd3lstrE
-	zcnfA+w6QlYF/DLsySzWxSF29r+3WFIqD49araGz70ifXkZEgfIdGNW2fmlPqnRlr4JPD16gHha
-	NqRPREJGa05YWBSrGR3RCNzMk+P/u36Ir38iXg9zrW3V9B1cCz9iMNnL+4Z7drlnbg8bzlmA6RG
-	bppouzS10dXCndHN3EgNrl/xHilW4DXM0ZI3ZK1Vo7H3etmWjSvEBJgb9uRbnRa7QHT8moyJSQx
-	JAz0KwRFlgBNB8xoV9nZwejqE585EImO8G0U1v2Imcw234K4ppvhEGMOPRYWgsxdodLNtCoICrE
-	UTDKPgzPDD4r9Z2qBTWuTtQu9b1YlRFJCQs8BaehoLpktaG5ICVnY2b29Wk2OQ0CzdGJ3iyB/m0
-	6X6Qgnn/SEz8dVip9
-X-Received: by 2002:a17:90b:39af:b0:3bb:7669:2256 with SMTP id 98e67ed59e1d1-3bbbb7dc1eemr5301403a91.52.1798070878896;
-        Wed, 23 Dec 2026 16:07:58 -0800 (PST)
-Received: from localhost ([2401:4900:1c2b:c31e:bd72:69c5:c218:6f41])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b43a6fsm25352348a91.12.2026.12.23.16.07.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 16:07:58 -0800 (PST)
-From: Punnay Sharma <punnaysharma805@gmail.com>
-To: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
-Cc: Rong Zhang <i@rong.moe>,
-	Mark Pearson <mpearson-lenovo@squebb.ca>,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	Armin Wolf <W_Armin@gmx.de>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Antheas Kapenekakis <lkml@antheas.dev>,
-	Aditya Dash <mradityadash@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	platform-driver-x86@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] platform/x86: lenovo-wmi-other: Expose fan full speed via pwm1_enable
-Date: Thu, 24 Dec 2026 05:37:39 +0530
-Message-ID: <20261224000739.19686-1-punnaysharma805@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261218-feat-lenovo-wmi-other-fullspeed-v2-1-63d0446ed3f1@gmail.com>
-References: <20261218-feat-lenovo-wmi-other-fullspeed-v2-1-63d0446ed3f1@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MHVtU0hD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 431721F000D9;
+	Thu, 24 Dec 2026 00:09:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798070958;
+	bh=PvHCG0LYd1+i9N1VzoCItGg+1BCUTgpKbG50i1qpmw4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=MHVtU0hDUp59X2JCSbD93V9tzGfr3Kj62jbNAJe48or+LXJRvS22Nx/+xsRqRtNJM
+	 qxVK4jctxXKgzje5vlAOKG7hl7XIAsWgcGP01eXHGOr50B11HJTpDiUGSMFQ/DEzzc
+	 hx4AQQGoSOmf9QPrpkNQf7EQi7KlrcvzyGl+t1fR/aSTSMu8Z+UoUOkX4ctBb13Wjq
+	 JDyGVvda3BGUEQe7x4FSnVtxAuY0jqrQfkjXCIMv0q4Rn8S6W4EcHeNW+Ij+aBgMl/
+	 I1t2hCC8ZeR3G/VFbmQbPQAe2GKxQKUmhoHdxcxZ69HnpdpVMJh77vKo6JmPnqcuZm
+	 yO8IR/EbLmaSg==
+Subject: Re: [PATCH net] net: typhoon: validate the receive descriptors before
+ using them
+From: netdev-bot+sashiko@kernel.org
+To: liuc63@xiaopeng.com
+Cc: dave@thedillows.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, linqj@xiaopeng.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Thu, 24 Dec 2026 00:09:17 +0000
+Message-ID: <179807095784.179043.17624265179855758425@kernel.org>
+In-Reply-To: <20261220060905.1692872-1-liuc63@xiaopeng.com>
+References: <20261220060905.1692872-1-liuc63@xiaopeng.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,84 +63,221 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-Hi Vladyslav,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-On Thu, 2026-12-24 at 00:40 +0100, Vladyslav Karpenko wrote in the RFC
-thread [1]:
-> Keeping reporting limits separate from manual-control
-> constraints (or gating tunability on Fan Test Data / module parameters)
-> avoids that.
+Critical: 0 · High: 1 (2) · Medium: 1 · Low: 1
 
-Ack.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> I have a local
-> v3 of Full Speed with Rong's style fix and small documentation
-> clarifications (smoke-tested on the 82XW); I can send it over if useful
-> for your series. When you fold the patch in, please keep the AI
-> assistance note from below the "---" line.
+- [High] The fix only checks the range of the device-written index.
+- [Medium] The new `idx >= RXENT_ENTRIES` branch in typhoon_rx() skips
+  the descriptor without returning any buffer to the rxBuff free ring.
+- [Low] The commit message says more than the code does and leaves out
+  context stable needs.
 
-Ack, please send it when ready.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the patch
+  makes it worse.
+- [High] This problem wasn't introduced by this patch, but typhoon_rx()
+  has no read barrier between reading the device-written ready index and…
 
-> Happy to test your series on the 82XW whenever it is ready.
+--
 
-Ack, thanks.
+net: typhoon: validate the receive descriptors before using them
 
-For v3 I would change the last sentence of the commit message.
+This commit adds two checks to typhoon_rx(). Descriptors whose buffer
+index is RXENT_ENTRIES or more are dropped. Descriptors whose frame length
+is larger than PKT_BUF_SZ are dropped too. The goal is to stop a
+misbehaving device from making the driver index past tp->rxbuffers[] or
+call skb_put() past the end of the receive buffer.
 
-On Fri, 2026-12-18 at 14:10 +0100, Vladyslav Karpenko wrote:
-> Do not gate writes on the GameZone thermal mode: the
-> HWMON interface does not depend on lenovo-wmi-gamezone, and GameZone
-> still reports custom on battery.
+> Drop descriptors that do not describe a ring entry or a buffer, in the
+> same way as the error descriptors handled above them.
 
-I think both reasons have a problem which you could fix now:
+[Severity: Low]
+Is this accurate for the idx check? The new pkt_len > PKT_BUF_SZ branch
+calls typhoon_recycle_rx_skb(), like the TYPHOON_RX_ERROR path does. The
+new idx >= RXENT_ENTRIES branch only advances rxaddr and continues. It
+does not recycle a buffer, and nothing is logged or counted.
 
-- The fan curve will ask lenovo-wmi-gamezone for the thermal mode, to
-  return -EBUSY outside custom. So the HWMON interface will depend on it.
-- On battery, only GetSmartFanMode still says custom. GetThermalMode
-  (method 55) says balanced on my laptop. So somebody could ask why we
-  don't use that one to gate the writes.
+This patch carries Fixes: and Cc: stable. Could the message also say that
+a working device can't hit either condition? The driver only ever posts
+r->virtAddr = idx with idx < RXENT_ENTRIES. typhoon_start_runtime() also
+caps the firmware frame size:
 
-Your own test is a better reason: you wrote 0 in balanced, and it worked
-after switching to custom, without another write. So something like this
-would work:
+typhoon_start_runtime() {
+    ...
+	INIT_COMMAND_NO_RESPONSE(&xp_cmd, TYPHOON_CMD_SET_MAX_PKT_SIZE);
+	xp_cmd.parm1 = cpu_to_le16(PKT_BUF_SZ);
+    ...
+}
 
-  Do not gate writes on the thermal mode: the EC retains the switch
-  across profile changes, so a value written in another profile takes
-  effect once custom is active on AC power.
+So the change looks like hardening against a broken or malicious device.
 
-I hope it is good?
+> diff --git a/drivers/net/ethernet/3com/typhoon.c b/drivers/net/ethernet/3com/typhoon.c
+> index fadc86907ec2c..4cbedf86f9136 100644
+> --- a/drivers/net/ethernet/3com/typhoon.c
+> +++ b/drivers/net/ethernet/3com/typhoon.c
+> @@ -1666,6 +1666,10 @@ typhoon_rx(struct typhoon *tp, struct basic_ring *rxRing, volatile __le32 * read
+>  	while (rxaddr != local_ready && budget > 0) {
+>  		rx = (struct rx_desc *) (rxRing->ringBase + rxaddr);
+>  		idx = rx->addr;
 
-I tested your v2 with Rong's 2 changes on my LOQ 15IRX10, in custom and
-balanced on AC power. In custom, writing 0 took the fans from 1100/1400
-to 3400/3700 RPM in 25 s and they were still going up. In balanced
-nothing happened, but when I switched to custom after that, the fans
-went up without another write, same as on your laptop.
+[Severity: High]
+This isn't a bug introduced by this patch, but is a read barrier missing
+between the read of the ready index and the reads of the descriptor?
 
-I also have 2 questions about the code:
+The only barrier on this path is the rmb() at the top of typhoon_poll(),
+and it runs before the index is read. typhoon_rx() then does:
 
-1. If a fan is tunable, the switch is hidden without reading it. When it
-   is still on, for example from another tool, pwm1_enable reads 2 and
-   the driver never turns it off. Did you leave this out on purpose? I
-   think a dev_warn() at bind would be enough.
+	local_ready = le32_to_cpu(*ready);
+	rxaddr = le32_to_cpu(*cleared);
+	while (rxaddr != local_ready && budget > 0) {
+		rx = (struct rx_desc *) (rxRing->ringBase + rxaddr);
+		idx = rx->addr;
 
-2. On the Legion Go S (QCCN17WW), writing 2 also sets an EC bit called
-   CMFT, no matter which thermal mode is active. In the DSDT, only 2
-   other places set it: Fan_Set_Table, and _Q27 when it changes the mode
-   to custom. So maybe the EC starts using the custom table in another
-   mode after that. Derek, do you know what this bit does?
+There is no dma_rmb() between the *ready load and the loads of rx->addr,
+rx->flags, rx->frameLen, rx->rxStatus and rx->vlanTag.
 
-Could you also upload the DSDT and SSDT tables of your LZCN45WW? I only
-have LZCN32WW, which is older. There is an "Add a machine" form here:
+On weakly ordered CPUs such as arm64 or powerpc, can the descriptor loads
+complete before the index load? The driver would then see the new ready
+index together with the descriptor left from the previous pass around the
+ring.
 
-  https://github.com/Punnay299/lenovo-fans/issues/new/choose
+A stale descriptor like that has rx->addr < RXENT_ENTRIES and frameLen <=
+PKT_BUF_SZ, so it passes both new checks. Slot k may already have been
+posted again and still belong to the card. The driver would then unmap
+tp->rxbuffers[k] and pass it up the stack, or recycle it again. If the
+earlier refill failed, it would dereference a NULL skb instead. Either
+way, the real completion at that ring position is lost.
 
-Please don't upload the full ACPI dump, the MSDM table can have your
-Windows key in it. You can also send the tables to me off-list.
+> +		if (idx >= RXENT_ENTRIES) {
+> +			typhoon_inc_rx_index(&rxaddr, 1);
+> +			continue;
+> +		}
 
-[1] https://lore.kernel.org/all/20261223234024.1422864-1-karpenkovladyslav227@gmail.com/
+[Severity: Medium]
+Can this skip path leak receive buffers? It returns nothing to the rxBuff
+free ring. Suppose the card used up a posted buffer and then reported it
+with a garbage rx->addr. The driver can't tell which tp->rxbuffers[k] that
+was.
 
-Thanks,
-Punnay
+That slot keeps skb != NULL and its DMA mapping stays live.
+typhoon_fill_free_ring() then skips it:
+
+typhoon_fill_free_ring() {
+    ...
+		if (rxb->skb)
+			continue;
+		if (typhoon_alloc_rx_skb(tp, i) < 0)
+			break;
+    ...
+}
+
+So slot k is never posted again. Whether every bad descriptor matches a
+used-up buffer depends on the firmware. If it does, the card runs out of
+rx buffers after at most RXENT_ENTRIES such descriptors. Receive then
+stalls until the interface is brought down and up. Nothing is logged or
+counted on this path, so the stall would be hard to diagnose.
+
+>  		rxb = &tp->rxbuffers[idx];
+>  		skb = rxb->skb;
+>  		dma_addr = rxb->dma_addr;
+
+[Severity: High]
+Can a descriptor still use a slot that holds no buffer? The new check only
+bounds idx. Any index below RXENT_ENTRIES passes, but rxb->skb can
+legitimately be NULL for an in-range slot.
+
+typhoon_alloc_rx_skb() clears the slot before it can fail:
+
+typhoon_alloc_rx_skb() {
+    ...
+	rxb->skb = NULL;
+
+	if ((ring->lastWrite + sizeof(*r)) % (RXFREE_ENTRIES * sizeof(*r)) ==
+				le32_to_cpu(indexes->rxBuffCleared))
+		return -ENOMEM;
+
+	skb = netdev_alloc_skb(tp->dev, PKT_BUF_SZ);
+	if (!skb)
+		return -ENOMEM;
+    ...
+}
+
+typhoon_recycle_rx_skb() also clears the slot when there is no room in the
+ring. If the refill in typhoon_rx() fails, rxb->dma_addr still holds the
+address that was just unmapped. Empty slots are refilled only when
+typhoon_poll() finds the free ring completely empty.
+
+Suppose the device then completes a descriptor whose rx->addr names one of
+these slots. The copybreak path does:
+
+	skb_copy_to_linear_data(new_skb, skb->data, pkt_len);
+
+and the normal path does:
+
+	new_skb = skb;
+	skb_put(new_skb, pkt_len);
+
+Both dereference a NULL skb in NAPI context.
+
+The descriptor may instead have TYPHOON_RX_ERROR set, or go through the
+new pkt_len > PKT_BUF_SZ branch. In that case typhoon_recycle_rx_skb()
+posts the stale address back to the card:
+
+	r->virtAddr = idx;
+	r->physAddr = cpu_to_le32(rxb->dma_addr);
+
+Does that give the device a DMA address that is already unmapped? That
+memory may now belong to an skb in the stack.
+
+The commit message says the patch drops descriptors that "do not describe
+a ring entry or a buffer". Should it also drop descriptors whose
+rxb->skb is NULL, like the rxb->skb check in typhoon_free_rx_rings()?
+Should rxb->dma_addr also be cleared or invalidated once the buffer is
+unmapped?
+
+> @@ -1678,6 +1682,10 @@ typhoon_rx(struct typhoon *tp, struct basic_ring *rxRing, volatile __le32 * read
+>  		}
+>  
+>  		pkt_len = le16_to_cpu(rx->frameLen);
+> +		if (pkt_len > PKT_BUF_SZ) {
+> +			typhoon_recycle_rx_skb(tp, idx);
+> +			continue;
+> +		}
+
+[Severity: High]
+This is a pre-existing issue, but this patch adds two more paths that hit
+it. Can typhoon_rx() loop forever in NAPI softirq?
+
+The loop ends only when rxaddr == local_ready or when budget reaches 0.
+local_ready comes from *ready, which is indexes->rxHiReady or
+indexes->rxLoReady. Both live in coherent memory that the device writes,
+and neither is validated.
+
+typhoon_inc_rx_index() keeps rxaddr a multiple of sizeof(struct rx_desc),
+modulo RX_ENTRIES * sizeof(struct rx_desc). If local_ready is misaligned
+or outside that range, rxaddr never matches it. The loop then ends only
+through budget--, which runs only after netif_receive_skb().
+
+Three paths continue without using any budget: the existing
+TYPHOON_RX_ERROR path, the new idx >= RXENT_ENTRIES path, and this new
+pkt_len > PKT_BUF_SZ path. Before this patch, out-of-range idx and
+oversize descriptors went on to use budget, or crashed. Now a device that
+writes a bad ready index and fills the ring with such descriptors can keep
+the CPU looping with BH disabled.
+
+rxaddr is also seeded unchecked from *cleared and used directly as an
+offset into rxRing->ringBase.
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220060905.1692872-1-liuc63%40xiaopeng.com
