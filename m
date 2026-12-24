@@ -1,64 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.109
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798073948;
-	b=I9kH5SEv4unIoJIQa8p7sfMRbqCtICjGEp8ZPmrCunOtCfED5EcfRjNYbRA3/kgN57p7
-	 s6MOM0+seC2j/kHT13KYkHldPmcUSten3cD5baqGnyE+v3JQAdRreGY0TrA+cWVMfltxx
-	 KiWPinCMeBpVYiubFf7LF/1byYFbd3Lc3qJfQWHsFSEVPQ+hpLwGB2vAquBX0dsFOMJWY
-	 buFGny3djKCagFCAe86YavprBJoZ3SVPNkj2ku6eQAt1qSCc1mEz5XZgLboqJCVEAlgfz
-	 2qti21K5Bm4MB6FSqXaurDDWvryPycjLHBxUpCxENUs0TBFysDTd1d5JcoX0G/wQp3Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798073948;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-ZohoMailClient;
-	bh=tlsSIxrhMtLyoQROR7rFqf/ElckpLOJrV0EZ/R1ojNI=;
-	b=iyPJmgkSYsc7opF6EaZW9YLVumvJZo7Rrzu6sf1453yokHXbdAZ+ftiGBjiLV0iAexGy
-	 ccwF1OQaWNIjOPC/CylPBTziEmTB0F002sRFNh0gpCLGYTnrjHL8WzhfCFEIy3QCgIKsN
-	 mJb9trwNr3Qy7/IIpC3xuCihXyeRrBlE/UnLmddBN+bkcvDh86TrHcdoyen5T5tvo/rIK
-	 DZeyDOx+BBl+ZQxw/gPNhp1KmdhJPbs+YN1/YvKpzkyPkh3q7Djz/d0PrQCkZHUDnTDrI
-	 GzlB1MUQ5NSXv4FfNsH/lecn7EbcO0AcJplO3g8VQDExeZlp084IirhxxzkyUT4wx2A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bmak.me;
-	spf=pass smtp.mailfrom=bmak.me;
-	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=QKbiwInK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.109
-Received: from sender6-pp-e109.zoho.com (sender6-pp-e109.zoho.com [165.173.180.109])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798073955;
+	b=MlTeaTvYx8rxOy05mqi1OgUr6ek688+lxyATN1Pv+Ij6R8Prdk+jrqki2hBg1a3zgEyX
+	 53d32n39ul/B/cOI8UybKVkslyXaCv0OgGAULw4sQ8ZTCTjb3DVXDuQt7lMQyD/OiJ4QD
+	 qEZQZhp1twOy92LxCtt/nuIWAXDOjvEEVheB6SkihGJWqR5P/pvJ2Gg7UR+kIXJPtwhGZ
+	 sCiP5EjAJU4zcUyDjrWCRpXw5x0Sm3bmlPCs5zETeSnNH9L7Sbih+wdLTKsn0LBmhgSMK
+	 VCLQhFGCCjdpl8ml3GtIJYKiv4USgDVCk7iODEqk7sQ6N4yZZkUWkp2Xp319wbGoT8g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798073955;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=OXETrRKicwE1XQmb0kadC/UpKPzxsAwSxFVbecJIZkE=;
+	b=zLFqRAMWjAT+tfVWgaEPEAt2nyGJNN49Ta0gj7XLL/KuOjwM/EuTEzItU4pKEH4iQoFG
+	 u+tiy5zln3DIORuqBFupUT64Iuhrxpg0wi0x7sai5Ly9wdkPOFicPH/FJOvdmrHf+L1UA
+	 0NlR1Xz4oIWBNfW33k1+0qnNyI4ZMzZP/Ha+kEH6DKUQ1yc1AlNddaaY6qbG8zGEdxhWs
+	 4zTrOs3aJCfSKC31P4TtVnP963XR//klVf8xhhP95uBZbKfwtDAHpUUWgwBiAGSQ2uObB
+	 76RnOPzcbpC2N83wy3o4de/DwZqAJVfFIseFp+RotYdiv+lnzDsRHqYbTxuo27f99RQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y3nOZvk0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79C13606A31A;
-	Thu, 24 Dec 2026 00:59:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79C13606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 236D5606A31A;
+	Thu, 24 Dec 2026 00:59:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=QKbiwInK
-ARC-Seal: i=1; a=rsa-sha256; t=1798073937; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=khPnMxkwMJROszqFtR2CXOpN4CyPx6rJOqT2kemW/DQ3U6aDTM+6xGBgYZ5xuvQeUUyc1mOqY8yOeY9+Z3/kWtuGDb8JdM7FlUNa1ikO3tYOBz2ZBPjFN2OCnezVRK8D9KU/smj0MslbqFkdsiTx25vGueCYeIotl5O2RGZypEk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798073937; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=tlsSIxrhMtLyoQROR7rFqf/ElckpLOJrV0EZ/R1ojNI=; 
-	b=G5IHtXtiLP3HciUfjbSbb7QUsjx+DM9hDFtOFO7f+nBUp5VhRofv5sG2en5m/Z1O69oOtwN61nvV0U1CK99FIFYaT5iC8/LM2mHZBDkaDt6i71xbRh8GmUdwo/GLyk5E9vTWeuH2mtKS//5g4u7yrFw3eElZGUbAA+duEA5B7Y4=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=bmak.me;
-	spf=pass  smtp.mailfrom=brian@bmak.me;
-	dmarc=pass header.from=<brian@bmak.me>
-DKIM-Signature: a=rsa-sha256; b=QKbiwInKeZZ44e9AnoWEncQ9z00bEvO1onaSHVtamKLPzg39HgT+jX1dA6a93Rrs/HD8KI77hcjgM6pbnXXVnSoeK4fRU9rPHc63E9kh+k6SUV6kWCZzEnw+uBCCbmKcRYaQaKCBcNZ3AJpGw0y3Vjtf/q/IAezN7xh42SpAYIM=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=tlsSIxrhMtLyoQROR7rFqf/ElckpLOJrV0EZ/R1ojNI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 179807393601359.29925194390512;
-	Wed, 23 Dec 2026 16:58:56 -0800 (PST)
-From: Brian Mak <brian@bmak.me>
-To: Sofia Schneider <sofia@schn.dev>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
-Cc: Stefan Ghetu <stefanghetu9@gmail.com>,
-	stefan.ghetu@nxp.com,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/4] HID: hp: Add support for HyperX Cloud Alpha Wireless
-Date: Wed, 23 Dec 2026 16:58:21 -0800
-Message-ID: <20261224005825.1716517-1-brian@bmak.me>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y3nOZvk0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8DC81F000DA;
+	Thu, 24 Dec 2026 00:59:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798073955;
+	bh=OXETrRKicwE1XQmb0kadC/UpKPzxsAwSxFVbecJIZkE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Y3nOZvk0cYsZHCWfvO25zT67B5HZrkZnzJCcAcDwkZzEN0NYX30bjPC8g7tDJdcwr
+	 XRofgGf0Ee8QbgR0XV8bAMeU37gp36HDBw2kPIQVODhhAwJHPYhrYF6J1+y1KW41Tq
+	 ODh6h3p2yfLadyyQHgWL0vGeiDTstuXEPS2+/PC2VtPTQpTyby8JH3iXEiJmK0S7Ps
+	 FclwrGlHAdWb/+FLemeF07bsW4lX+iP5LwT3Jd2vfqzM8Gv420UzzA7ObFAjo0e/Jc
+	 uZVlGBfPlCwmTgGwuyCOQchtQ4ZW7qc+l6AWnw9hL3mTxLZN5NrLie9b59lKWDBPw8
+	 D1eOQ06AhPQew==
+From: SJ Park <sj@kernel.org>
+To: Arijit Desai via B4 Relay <devnull+arijit.desai.crusoe.ai@kernel.org>
+Cc: SJ Park <sj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Aveline Noir <jm5905938@gmail.com>,
+	Kairui Song <kasong@tencent.com>,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	Arijit Desai <arijit.desai@crusoe.ai>
+Subject: Re: [PATCH] mm/damon/paddr: keep the workingset classification on pageout
+Date: Wed, 23 Dec 2026 16:59:07 -0800
+Message-ID: <20261224005907.71126-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261223-damon-paddr-ws-v1-1-fd46b02824e1@crusoe.ai>
+References: 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,61 +65,32 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
 
-This series adds support for the HyperX Cloud Alpha Wireless (03f0:098d)
-to hid-hp. It reports the battery level, the charging status, and
-whether the headset is connected.
+Hello Arijit,
 
-The headset reports the same information as the Cloud III Wireless, but
-with a different protocol. Patch 3 moves the protocol of the Cloud III
-Wireless to a struct, with no functional change intended. Patch 4 adds
-the protocol of the Cloud Alpha Wireless.
+On Wed, 23 Dec 2026 19:33:57 +0000 Arijit Desai via B4 Relay <devnull+arijit.desai.crusoe.ai@kernel.org> wrote:
 
-Patch 1 requests the charging status before the battery level, so that a
-headset that is found while charging is not reported as discharging
-first.
+> From: Arijit Desai <arijit.desai@crusoe.ai>
+> 
+> Under MGLRU, damon_pa_pageout() clears the workingset classification of
+> a folio before paging it out, so memory PSI does not count its next
+> swap-in.  Keep it, as MADV_PAGEOUT does: clear the young bit, then cap
+> the refs at LRU_REFS_WORKINGSET.  The classic LRU is unchanged.
+> 
+> Tested with a 256 MiB anon slice made workingset, paged out by DAMOS
+> paddr, then read back.  Before, no swap-in was counted in PSI.  After,
+> every swap-in was counted, as with MADV_PAGEOUT.
 
-Patch 2 registers the battery only once its level is known. With a
-pending fix [2], it is registered without a level first, and UPower then
-ignores it. I've replied on Stefan's thread to ask him to fold that
-change into his. I'll drop mine if that is folded in.
+Thank you for this patch.  I will review this after the holiday season [1],
+since this doesn't look like urgent.  Let me know if this is urgent.
 
-The series applies on top of these pending fixes for hid-hp:
-- [1] HID: hp: Battery naming, validation, and suspend/resume fixes (v3)
-- [2] HID: hp: Do not report a battery level before the headset sends
-  one
+Otherwise, happy holidays.  Looking forward to your continued Linux kernel
+contributions in the next year. :)
 
-Tested on a HyperX Cloud Alpha Wireless:
-- Battery level, model name, and charging status
-- Turning the headset off and on
-- Turning the headset on while it is charging
-- Plugging the charger in and out
-- Unplugging the dongle, and plugging it in with the headset on and off
-- Turning the headset off and on during suspend
-
-Sofia, I would appreciate it if you could help test on a Cloud III
-Wireless, as I do not have one.
-
-[1] https://lore.kernel.org/all/20261217215752.707057-1-sofia@schn.dev/
-[2] https://lore.kernel.org/all/20261223114215.2112485-1-stefan.ghetu@nxp.com/
-
-Brian Mak (4):
-  HID: hp: Request the charging status before the battery level
-  HID: hp: Register the battery once its level is known
-  HID: hp: Describe the Cloud III Wireless protocol in a struct
-  HID: hp: Add support for HyperX Cloud Alpha Wireless
-
- drivers/hid/hid-hp.c  | 186 +++++++++++++++++++++++++++++-------------
- drivers/hid/hid-ids.h |   1 +
- 2 files changed, 131 insertions(+), 56 deletions(-)
+[1] https://lore.kernel.org/20261223072347.65676-1-sj@kernel.org
 
 
-base-commit: 86d355d34e65da9a2d131bbebaa247b6b049823a
-prerequisite-patch-id: 2338956a0d2d7d4747ec724119feed6c77207c2c
-prerequisite-patch-id: 332855adedc0bffa7209b2d14e883c81aad98329
-prerequisite-patch-id: 54602ef82ddfd38ff260b394c2c17f8f092b025c
-prerequisite-patch-id: ab51ef29b3029b0cd9e0d1feae2c84ce81e5f912
--- 
-2.56.1
+Thanks,
+SJ
 
+[...]
