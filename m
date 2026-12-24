@@ -1,120 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798107340;
-	b=0x1XS3nRM9lOAZr4XQamj0TeyOw7+xYi1aeQKEyfmAdy96UQIaBmXJ4g2NtAKsVbCWuW
-	 YvjdB6X28YSdXShJR+1Fvglv0WTh6RarwVHZc3Z/WuA5F0stLg+rVGLP5bWFKaMIic4I4
-	 knyuJEItgfus2E84bjrvKVdJtRw3KrJ6HNwM7E3ABqMzklQrehx+TulItcu4k6txd1O4r
-	 ii48KpkBxZMRjQbyp39l1AbgCTs/mOX+Kjeb2fNI49zRSlxGeGfdupotjKaCexArlgp5M
-	 4uzsG8CLblS/ZiV0PGqXyjs43hCrRmYcdtTokljgxbQcHfudV6kwvYY0fsYs3t8St2w==
+	t=1798107379;
+	b=WBANe1ElImAsG6pIGvk3cmR8uc7dYz+dFHJRYLE0W+9h8jrTg934WyOQ9ot291lqKhCZ
+	 zXhcX6gPXbEOvUBnFoaw4hSmMzc0iSbTSoDF0t+KBqDgQ4hu9hVQ3tBvKxBj8vhJs3KJE
+	 dokjSPgTisujd0hZ0gVBO7QFGIY5UH6Q3/kAQXZVhE+sfUTmYq9dwZyaXx5Wn/y7WoIWw
+	 QRBO5gohsee4LnIJihG9H5H/BEOCMNfMDLuTTCE0aIw3T2PuVXovPivRvQonrfFrhZfHB
+	 pAGHXxrgecgfrJ8+WgFuWlg2LKW5Pn3owg2zllYQ7E5Xx4eFl8iB8yl2/aP+yjvF03Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798107340;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=7b+5DAw35Ke8owTITZST+8g2SwzPIXgkEwq0YT4Jl28=;
-	b=R79890NAK27Hzre4pC3FepzEQltyA2aoiC/7yW3yqaGjseCu2jLqIIt89Ls7n9fNf2Cl
-	 ePQGRaj1CjML+6xmF8F3HvGk7Gmx9tL6myqckpHfDzLRIJHeP7SjFqxfoKfOAYrdA9rps
-	 kR9kNBVkxTOJGihef9Vc1TOBefPfu/4TBX77AjsQq4tuiLUBj+Ng/Tkmty9bMzGug+BgX
-	 oNi4m4f0WcdqZWNyXo2D/a/BrR6gDDnU+slFp1pRB0fVAtQ/joeNe0YgFeznAseW0cE+x
-	 ZOJAnbJDSdUulEAXSrQ1i9/ftRODessKU8BOjT5iDdoCa+9iCizo2qJy3cqwm7d/FUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798107379;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=JNwDnEOFtXe5bROUGXO2Yp+5uadLiDfP+oM8e+ykSF8=;
+	b=vMDg8NRucl67UABz8nThdIEg4b/JRsqcUuciTrRIbD0bkK/5qI/zTJpMnRyj3YO0jkxx
+	 sWEQg5wTDGmS9Kr4n1iSSEsZ+mc5ZKGtE0aWrKzhvDGZXf8O9SfqoIELlWXGX7vDV+KNr
+	 nBJ/Tbb1qvzKb7vDsab5XaAJAZr5XENKdPSQX9IfA05wVrR3m6odpQzFOOX3x88dXPJNi
+	 TT0NtfcOS9uQQLdHIEpJuO03mjlJCFI8c3zqDMjy6zKbWTbKgpWd47SIdExHcDzqreVoK
+	 bvLwwMIz5Qj/H9TTuC8C0udECJ9tuU10YgpqB9iOofucYU1ZOuHonAEWoGHJWXoeXnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="po/Ttlo+";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WqbgFRQE;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=of2GLWcW;
+	arc=none smtp.remote-ip=74.125.227.134
+Received: from mail-pj2-f6.google.com (mail-pj2-f6.google.com [74.125.227.134])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42B94606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 10:15:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42B94606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 208D3606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 10:16:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 208D3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=po/Ttlo+;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WqbgFRQE
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO93Plw1000212
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 10:15:39 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=7b+5DAw35Ke
-	8owTITZST+8g2SwzPIXgkEwq0YT4Jl28=; b=po/Ttlo+dRRO1ijd/rf/PsiO/FU
-	vrVE/sVU5aVcmvOc2915TPFAz1jLF86lnqnUvOkIvl3n+JyUTlj785Bbc912KT9Y
-	nFIV46OmO6owpG2Px8SY5wrvH8H0L5VUvazd0s3CNqIcLNo2XIDrVnZjEdfsAwoS
-	5505a7TSu5F57c9+R7pCm2wMJR/4xWc2MzE8uZB/QzcbUe3Gx0EhZwMvMGH0lFaz
-	6eB1vtiJn1pwvRkzk7z76ORNPoYLdb9VcpKq6SXd1AaJABLAqjLjvrbco6SmkmX8
-	20dKRCy/6G4l9pNCxx+hYtyr1Wzz1daQQJvoOb9vrn1Qls5zvEpou1xpH7Q==
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrmamtd6e-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 10:15:39 +0000 (GMT)
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f71b09ea9eso42547435ad.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 02:15:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=of2GLWcW
+Received: by mail-pj2-f6.google.com with SMTP id 98e67ed59e1d1-3bc201ebc31so4650a91.0
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 02:16:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798107338; x=1798712138; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7b+5DAw35Ke8owTITZST+8g2SwzPIXgkEwq0YT4Jl28=;
-        b=WqbgFRQEs7HGtJ3n/N5hvwOyM9TY6k9/yO+gRQ3QkOD+6MCptM+UsY8b6eRGu0TGMb
-         IOf8/NdXjR/HkYBnEyMedSN5vrKR13bhZa5oltdf4H5vnhNhloEzaZHx+wR+Bd3EuAT6
-         c+BwBuQVfVe8rh6Lk48ns0ppNz+oycTyujXid6nnc+9/YTLzK+CybtANHAzC9C5yEScB
-         b1YeDlI2WprRLtnphirSEMqiCj8DzieCkb/fKLz2QwhjIve/JVTDp3hxR9klbB10//cm
-         sXg8tzxLE1GGZ+vDmFz03e0oWCe4PveLSIQVGHgRQRnaYRS67TmLWqK0GCRYMZKauB7Z
-         qDtg==
+        d=gmail.com; s=20260707; t=1798107378; x=1798712178; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JNwDnEOFtXe5bROUGXO2Yp+5uadLiDfP+oM8e+ykSF8=;
+        b=of2GLWcWjDtEIgvyRJWL3c0NTn5wiHUu0+EZKur8LeBdQ3c3ek9rOwCrZjFB6AhYHy
+         2KUkqDvRo1DcvRxK9uC91F84icjWK+Fq8wgleqq+DmHaz3EFwOyHpmtLKKW1OlFRphxQ
+         /y4NGyON8vna2lQgrygx23XvMKYd3OLrLoOa5y0SlvZRxyyEuEAKNnto5bOYd0FLXZkq
+         hP0iK28pd/J8eizIWcqGxmtpq6JLltkIZmv1YqsiI/ldGTpG6+SjyLQ5+hEzxluC7FRm
+         6Eo7OV+o49liRCxc44/czLu4KGC5k9wwGgA1dAY6KxlJnEupdkwPVQka8lkQAsslXGbI
+         UWVw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798107338; x=1798712138;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7b+5DAw35Ke8owTITZST+8g2SwzPIXgkEwq0YT4Jl28=;
-        b=x0P1MjIxSE38sOqppZOERU4RennyZ/FLHU9b68/OBeUoFLORqOvNBZo3ENpDfCA/Um
-         oTPAYRPQt+3GZd3QXm1z30iJkcsmjbRsZcUGaNM3u2lq2jKeeaQyI4H8YiRmhLa0pOwj
-         rDqhZTtKOWz9pxogogKsBI4sdJhqIUKlG7a9n76pvYjcfIMi2kDOInQnux9gGOaBJcze
-         lFwn2WkKFfObia8FUJs4TBCQi0lN8rNuhlt+37uct9VxscMXTy+keTgSgCQTI9q+305M
-         wuUzdC676KDa+AJUK5jzSII9jXjjOF0ylAhKKqAusTMkJd9zzqphKOPqLjFN2hj4b9BY
-         oRuQ==
-X-Forwarded-Encrypted: i=1; AL+hErE25u61yTLEm+nwVRavwdL4RaraFeHtfHQ8R46tnJDei8nlu2IEDFGYMrtGDL9k8geAMAGOyEaz7nxfc+Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFlkBfskeit7SpiNGpGXWi9Qoc3+Va0WR6IAzeebyKNkmogHmyw
-	y2U0qWaosHTjTKARtkdVbMsVFHIjQItp8MOp7FYHWtcxpQ0wBqpafSbN2Bmp/tZlcLzYm/nmytm
-	nx2A/gkyITGdp+S8WFS2RZ9lHVms9frUU5SDApdMljPc7vZndqgYzHe1xrGPC+I0k0s0=
-X-Gm-Gg: AZFdTZcy0KsAyZKevKk+lkCEYUJl6Nb7bKA6psp1is+457FXovNYe0H/1z+naEa7uUx
-	g3hyTHb4bQoiI3tl1kAKHblT7jjS+uXN+8t976dH6LdLCZU8507diDntYrdTrf9JOer5qX6rNZl
-	iKNVnOTL4HyklfwcY28nNm6cSXBnhLyzx9vXxjfI21tJ1eak2Kc/MWELu/KSFL8YFa/67IOhaUa
-	fuQlPEsvwNB5suam7qH1NzjjQnix2PL6V1606UG7tD+GZ6FWSM0daTCQBX7RrfYk6IhXSCvB8SW
-	4+oMsi2aw5876l6neVaaKAmARBt5vYEnvXm3h4WOGln70SCEek+yMT5XU6nQzQPVYXAdwh70yRT
-	SRW/NYZ+ksDN06UL0IY3P8NkCyZQM10J2FjyZlctfJDi3UIF0/O+vfI2Zv38aaoUUry1cVmxuYl
-	lnirM=
-X-Received: by 2002:a17:903:181:b0:2ee:1fab:158f with SMTP id d9443c01a7336-2f772149c1emr77110405ad.43.1798107338093;
-        Thu, 24 Dec 2026 02:15:38 -0800 (PST)
-X-Received: by 2002:a17:903:181:b0:2ee:1fab:158f with SMTP id d9443c01a7336-2f772149c1emr77110205ad.43.1798107337635;
-        Thu, 24 Dec 2026 02:15:37 -0800 (PST)
-Received: from le-cd01-lnx.qualcomm.com ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5a0f80c0asm105993755ad.49.2026.12.24.02.15.32
+        d=1e100.net; s=20260707; t=1798107378; x=1798712178;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JNwDnEOFtXe5bROUGXO2Yp+5uadLiDfP+oM8e+ykSF8=;
+        b=daTzCGPUFrZ8th997BRMdOVyRNP1v3IpqT+TE4czTFD377lJ75nAeil4VWrOPjkrwT
+         0rBRtQmhldwQkcSz59PZFD5GuW646UP66e6D8nBXJDnue8Tq63k3WTgZFTW/xDrPVoXO
+         8yoSY8II6y5DD8Iq+MJpG5/nGKViLTECS0zbNQjlyjyLFkGOfasCPcYg9qIKGJHokvkF
+         sO91p10hDiCEchU2r+wRycU+E721c07HhzjhMLNp0HEWjvzXzUUo35Z6aCSQ8xXT3or8
+         kpeSer52GNaxamkWL5LbcE4LCtiIlZofyPuurkJBx7JBetcVI8EIHmuTUOeKEC+03OPU
+         PFoA==
+X-Gm-Message-State: AB4q+uFRF3vv8xaM2Tg7X62Vu8KBlBc9ZWVzLkjq8yF9qOkRUMbrWI83
+	5Ukj7o1riMZ8iQREIWyxqp3l7few62whWSpJenXco3OJLaUZaj6iwgtt
+X-Gm-Gg: AZFdTZfQEhmDbP5QRy+si0zStkke0xTJONEIMmfeHGDiw08mrpAdwDYfUXOT5vYSJ85
+	oArP70xAhUrKmoiiOoSvFdioXJUOWcesXhL84JcPjJfcMjIZDBsLOrt6sZ15Ij09GeoHqdCQnOh
+	5/gqJA5UcTlIiWho+QU8UuLSUNM7RSaanaLU5TXS926OHY7xAQ/BlKb99Qd+BNd1Ekbl/1DCSyU
+	+xwgIVbVOkdHqvD6bzEhXzXvvKgHSlcHhS0y6QXrVrkfSlHV8TRQxypM3hRrqGXCF3givfJvvRn
+	R2GzYobaEAFz3F8Rb3KJjpBbeIZYt9b94mrxsYxNYk3fPOqPiFtGwUyspe4i1wzyN+ENY1c9j4g
+	+UsvgA2KGALQTa3mx9xmtc3/Q5egA0b4cWsxF1QW7LslK9QjUpDZepCwDcUWUsjXV+e4r6y0Mi9
+	WpxQz1t2huUimaHXHPNxMVlAHSfPEETaYaBSoUn9Kyw+/7eJRqYywUPht9hpAI+YYKek6RLLKIX
+	8aqiZoxuff6ghWhkAVktL1RcumG+F2luxxFNMJvX/RDkrd1CoIF9x8QC8FfcVvWjem/bCe5WZbL
+	VBYwZGeupyZkeMV+S3C8niDbVyTpEQYf19pIHFe5wcix54HdCMUxn2YJTMmwk1OYcaCA0H5yGxR
+	jtg==
+X-Received: by 2002:a17:90b:2252:b0:3b9:5105:634c with SMTP id 98e67ed59e1d1-3bbbb6bdd30mr4648237a91.28.1798107378212;
+        Thu, 24 Dec 2026 02:16:18 -0800 (PST)
+Received: from lima-ubuntu.hz.ali.com ([47.246.98.221])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbcb53e62asm7002474a91.0.2026.12.24.02.16.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 02:15:37 -0800 (PST)
-From: Xin Liu <xin.liu@oss.qualcomm.com>
-To: sudeep.holla@kernel.org, cristian.marussi@arm.com
-Cc: arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        linux-rt-devel@lists.linux.dev, bigeasy@linutronix.de,
-        rostedt@goodmis.org, clrkwllms@kernel.org, jenswi@kernel.org,
-        sumit.garg@oss.qualcomm.com, justin.chen@broadcom.com,
-        tingwei.zhang@oss.qualcomm.com, jie.gan@oss.qualcomm.com,
-        linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 3/3] firmware: arm: scmi: smc: Use a semaphore for shmem_lock
-Date: Thu, 24 Dec 2026 18:15:08 +0800
-Message-ID: <20261224101510.787235-4-xin.liu@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261224101510.787235-1-xin.liu@oss.qualcomm.com>
-References: <20261224101510.787235-1-xin.liu@oss.qualcomm.com>
+        Thu, 24 Dec 2026 02:16:17 -0800 (PST)
+From: Qing Wang <wangqing7171@gmail.com>
+To: Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>
+Cc: linux-kernel@vger.kernel.org,
+	Qing Wang <wangqing7171@gmail.com>
+Subject: [PATCH] sched/cache: Avoid redundant per-CPU initialization in mm_init_sched()
+Date: Thu, 24 Dec 2026 18:16:08 +0800
+Message-Id: <20261224101608.292973-1-wangqing7171@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -125,126 +103,84 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA0MCBTYWx0ZWRfX4Aq+qcWIxgxp
- J2r28M1hfL77Inh6wnpSdZ15ENp46WGnHI6sJHZs2oW5PvaUIsR8ppatWxnMIwV4WNKhqGcqOtM
- 70xa6wwBgCDz1pSeUIAmSZrHTQuqFmE=
-X-Authority-Analysis: v=2.4 cv=ULBIjyfy c=1 sm=1 tr=0 ts=6b2cf0cb cx=c_pps
- a=JL+w9abYAAE89/QcEU+0QA==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=EUspDBNiAAAA:8
- a=qAnhzKNIWrbGaMYBKhMA:9 a=324X-CrmTo6CU4MGRt3R:22
-X-Proofpoint-GUID: p1dInsHM_jvsIw0Nro6k8Hv0kiv3FKU6
-X-Proofpoint-ORIG-GUID: p1dInsHM_jvsIw0Nro6k8Hv0kiv3FKU6
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA0MCBTYWx0ZWRfX8NpYJsrbMFVF
- tQtpvfkSweP+6PKSHTkEjHljbNpobT3fMnUEkhPVfbE5cUw6GuWiQWFUcpnta5BE4SVp2bco6Xv
- TQbvgB5091iidW9vJ9eDyC4oJEjeTzlq6KBS9baGOxUb4SqLjwAZtNPt1IqGCPWHNRg+8D2IKSF
- c7t4kBfqOoHaaTjzvrhBtncltZi5ZA+y0yZQ1Up3gfnKkPa+EZ2fc/nAz7/NEmbrzY6+oIUm1oW
- YcaT8oUMONRmi0nJf3Clgpoep0TYNSGKklCITevXeBZfmGgeldc0byqmxQKlWVKVjIsIh1lBZM1
- e2VK29UHRIYNsLLpNxKnao8qrkn8poTRH7CuNq7AtI1WZOWjGe/H4toMPbjpjzAf7WmyJ3kH9aC
- t6CvdkZbsZnNOsSnBAniJKrNIe1WRxpSNeepd/fWENjyEfJRTyZzmv2xjo3ZJ8bUXRkQl2U79oG
- jHj57AbpgQhS6GYOAjw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-24_03,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 phishscore=0 clxscore=1015 adultscore=0 lowpriorityscore=0
- bulkscore=0 priorityscore=1501 suspectscore=0 malwarescore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240040
 
-When the SMC transport is not built for atomic mode, shmem_lock is taken
-in smc_send_message() and released in smc_mark_txdone(). SCMI Raw mode
-calls .mark_txdone() from its deferred worker, scmi_xfer_raw_worker(),
-so the mutex is released by a task that does not own it. On PREEMPT_RT
-a second Raw message written by the same task before the worker has
-released the lock then blocks on that rtmutex for good, as shown for the
-mailbox transport in the first patch of this series.
+The per-CPU allocator already clears every sched_cache_time slot.
+mm_init_sched() then walks all possible CPUs again to zero runtime
+and copy each runqueue's epoch, even for a short-lived mm that will
+only run on one CPU.
 
-The lock cannot be dropped earlier: the reply has not been read from
-the shared memory when .send_message() returns. In Raw mode it is read
-by that same worker when completion is signalled by the return of the
-SMC/HVC call, or by the a2p interrupt handler when that optional
-interrupt is used.
+Remove the redundant per-CPU initialization loop. Both
+account_mm_sched() and fraction_mm_sched() call __update_mm_sched()
+under cpu_epoch_lock before adding to or reading runtime. The first
+update advances the slot to the current runqueue epoch, and decaying
+a zero runtime still gives zero.
 
-Fix this by using a binary semaphore for shmem_lock, as done for the
-mailbox transport. The atomic mode, which uses the inflight flag, is not
-affected.
+The benefit grew with the number of possible CPUs. Tests ran in x86-64
+QEMU TCG with four CPUs online and cache-aware scheduling enabled.
+Timings exclude child exit and reaping. Each column shows the median
+of eight paired runs.
 
-Found by code inspection; not tested on SMC hardware.
+Possible CPUs  Operation    Base p50 (us)  Patched p50 (us)   Diff (%)
+            4  fork                247.21            250.68     +1.00%
+            4  exec                443.63            441.36     -0.70%
+            4  fork + exec         818.78            813.11     -0.12%
+           64  fork                308.21            290.27     -4.81%
+           64  exec                505.50            482.98     -4.12%
+           64  fork + exec         955.47            903.55     -5.27%
+          192  fork                396.18            350.01    -11.48%
+          192  exec                619.77            558.05     -9.89%
+          192  fork + exec        1192.64           1069.26     -9.81%
 
-Fixes: 3c3d818a9317 ("firmware: arm_scmi: Add core raw transmission support")
-Signed-off-by: Xin Liu <xin.liu@oss.qualcomm.com>
+Bare-metal measurements are not yet available but would give a better
+estimate of the real-world performance gains.
+
+Signed-off-by: Qing Wang <wangqing7171@gmail.com>
 ---
- drivers/firmware/arm/scmi/transports/smc.c | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ kernel/sched/fair.c | 23 ++++++++++-------------
+ 1 file changed, 10 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/firmware/arm/scmi/transports/smc.c b/drivers/firmware/arm/scmi/transports/smc.c
-index d8cc87e77738..8b9680d28de0 100644
---- a/drivers/firmware/arm/scmi/transports/smc.c
-+++ b/drivers/firmware/arm/scmi/transports/smc.c
-@@ -11,13 +11,13 @@
- #include <linux/device.h>
- #include <linux/err.h>
- #include <linux/interrupt.h>
--#include <linux/mutex.h>
- #include <linux/of.h>
- #include <linux/of_address.h>
- #include <linux/of_irq.h>
- #include <linux/limits.h>
- #include <linux/platform_device.h>
- #include <linux/processor.h>
-+#include <linux/semaphore.h>
- #include <linux/slab.h>
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index da0d9e19c457..40a151f09edf 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -1603,8 +1603,7 @@ int mm_init_sched(struct mm_struct *mm,
+ 		  struct sched_cache_time __percpu *_pcpu_sched)
+ {
+ 	struct sched_cache_group *grp;
+-	unsigned long epoch = 0;
+-	int i;
++	int cpu;
  
- #include "../common.h"
-@@ -47,7 +47,10 @@
-  * @shmem: Transmit/Receive shared memory area
-  * @io_ops: Transport specific I/O operations
-  * @shmem_lock: Lock to protect access to Tx/Rx shared memory area.
-- *		Used when NOT operating in atomic mode.
-+ *		Used when NOT operating in atomic mode. A semaphore rather
-+ *		than a mutex: it is taken in .send_message() and released in
-+ *		.mark_txdone(), which SCMI Raw mode calls from its deferred
-+ *		worker, not from the task that sent the message.
-  * @inflight: Atomic flag to protect access to Tx/Rx shared memory area.
-  *	      Used when operating in atomic mode.
-  * @func_id: smc/hvc call function id
-@@ -63,7 +66,7 @@ struct scmi_smc {
- 	struct scmi_shared_mem __iomem *shmem;
- 	struct scmi_shmem_io_ops *io_ops;
- 	/* Protect access to shmem area */
--	struct mutex shmem_lock;
-+	struct semaphore shmem_lock;
- #define INFLIGHT_NONE	MSG_TOKEN_MAX
- 	atomic_t inflight;
- 	unsigned long func_id;
-@@ -105,7 +108,7 @@ static inline void smc_channel_lock_init(struct scmi_smc *scmi_info)
- 	if (IS_ENABLED(CONFIG_ARM_SCMI_TRANSPORT_SMC_ATOMIC_ENABLE))
- 		atomic_set(&scmi_info->inflight, INFLIGHT_NONE);
- 	else
--		mutex_init(&scmi_info->shmem_lock);
-+		sema_init(&scmi_info->shmem_lock, 1);
- }
+ 	grp = kzalloc_obj(*grp);
+ 	if (!grp) {
+@@ -1613,18 +1612,16 @@ int mm_init_sched(struct mm_struct *mm,
+ 		return -ENOMEM;
+ 	}
  
- static bool smc_xfer_inflight(struct scmi_xfer *xfer, atomic_t *inflight)
-@@ -124,7 +127,7 @@ smc_channel_lock_acquire(struct scmi_smc *scmi_info,
- 	if (IS_ENABLED(CONFIG_ARM_SCMI_TRANSPORT_SMC_ATOMIC_ENABLE))
- 		spin_until_cond(smc_xfer_inflight(xfer, &scmi_info->inflight));
- 	else
--		mutex_lock(&scmi_info->shmem_lock);
-+		down(&scmi_info->shmem_lock);
- }
- 
- static inline void smc_channel_lock_release(struct scmi_smc *scmi_info)
-@@ -132,7 +135,7 @@ static inline void smc_channel_lock_release(struct scmi_smc *scmi_info)
- 	if (IS_ENABLED(CONFIG_ARM_SCMI_TRANSPORT_SMC_ATOMIC_ENABLE))
- 		atomic_set(&scmi_info->inflight, INFLIGHT_NONE);
- 	else
--		mutex_unlock(&scmi_info->shmem_lock);
-+		up(&scmi_info->shmem_lock);
- }
- 
- static int smc_chan_setup(struct scmi_chan_info *cinfo, struct device *dev,
+-	for_each_possible_cpu(i) {
+-		struct sched_cache_time *pcpu_sched = per_cpu_ptr(_pcpu_sched, i);
+-		struct rq *rq = cpu_rq(i);
+-
+-		pcpu_sched->runtime = 0;
+-		/* a slightly stale cpu epoch is acceptible */
+-		pcpu_sched->epoch = rq->cpu_epoch;
+-		epoch = rq->cpu_epoch;
+-	}
+-
++	/*
++	 * No need to initialize _pcpu_sched here. The per-CPU allocator
++	 * zeroes runtime, and __update_mm_sched() synchronizes the epoch
++	 * before use. Decaying a zero runtime still yields zero.
++	 *
++	 * Keep using the last possible CPU's epoch for grp->epoch.
++	 */
++	cpu = cpumask_last(cpu_possible_mask);
+ 	raw_spin_lock_init(&grp->lock);
+-	grp->epoch = epoch;
++	grp->epoch = READ_ONCE(cpu_rq(cpu)->cpu_epoch);
+ 	grp->cpu = -1;
+ 	grp->next_scan = jiffies;
+ 	grp->nr_running_avg = 0;
 -- 
-2.43.0
+2.34.1
 
