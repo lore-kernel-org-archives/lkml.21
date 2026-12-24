@@ -1,74 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798108307;
-	b=skuT7tEasQrK+7v5jhLzTLywVwfwnZcOjqWxlNK4sXoYG0hZ5NklpyPKyPItJ57RQ8HH
-	 cNIRL9NJ+g7TsXPrWcmFV7zeTENAlsKhKBS76yWRX7BbI8JmzNMkuooyTayoD9hJJgqkq
-	 SxdphPmii1ftHJgi6aRU08LDeQjfn97sIGfwkSf3AwMwM4B6P76+dUtLZLPcylU0YXtD7
-	 VyYO+JkGxp8Jsy6k48fDOypz+2+95qgKNrjDC/epwb5JiZFVnPqu2k55hQPE/Vue7ccZ7
-	 Mw/EQEJhu+Yl7eWnlynRKcF1sblr9x7y4D6jJqdaK1biTuz43RgmdolXmNlGxDAHTcQ==
+	t=1798108368;
+	b=hDaeGmjSimZsvBl6T4GItUe1VM6LTCjzPYTLAM94upVWxYlawW32tGVSvHaN6xRyHb4H
+	 rV4disOPosie5tgkIEuntVxztbWKackxHFxpaydOjlWzWtExcvGEg/2vJCEFzG1N+qizr
+	 S7kDS2GiAuU6jy4c3omomd13/5FF8k/jTBs5a/3umD0rAV2TB0rZQnceHZsjtySLLX1JT
+	 jjPzonl+HHRwqkdCz/4MK0+9I1nCujTFYpblpakh29r+iWw0vu5zjpXrM/fbT6sC126QC
+	 m2hqM4NpvmuAHlS1o6kwJMax1CzAG5kCu39WCIg38vGPdokIXLYIZrY20LtpGS3N38g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798108307;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=SQA3gazRJK1YDwXDn3xln0ctFReIrTOvaEbyNUx3Rio=;
-	b=KxxndOcZw+R++VV5b4U8x7TllVVabkwdqdaOUC2SZK68RlsQuWk/Ok2VW4uJU2CF6qlz
-	 F08TZ3oae+FXlKRPFJwazxcstq6L3wY8t7CnwgsI2hhqOL1rEgzgY3Op7l9/2IQFE3byv
-	 cfR33/zyw13qVeAhDOY87BkRYBMNwMfakkSQMk5a0a4Nh/x02G198AHBneFJaPlTCyAp5
-	 2E+4XQNVAAZfbjcY5DkZapgCq42C1XDvFAtjSzZbnQXXHIn8TAhJiCTcRrhXS3wx2OPoA
-	 TMK7504rKnsLQD4/wz9u2jqyXk4eytH+/++ZuH49XTN/WIT6cYprefXrP9Jzumc21wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798108368;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=4YcBYeYpNBLYvm+R/IIeyTItyJswWQLWPTvuBucd1Zw=;
+	b=bPNcGhXCrfPXLQPMWNAKhH0Ns22lrwK3Ta852FC3YGXO1vyIf26rLyiByoLl5CDodvVe
+	 WHeiFH/YuWnyN3yHUTofEU4XWfZszftbK41jON0i6OSsEBbQU54HwTIMCrAzGNbc0vd5U
+	 xtYEOavdEBKezWVSef508sqY+uDfVKDYdjuEg8ZNM4vcvo8DLTihbRGe+G4NVTIVEyZ6Q
+	 JZfHeJqtoVNPjODZZRzxx4/5EUEGpv7yLJ/LMBxC0R8JOZP0VGAEJ67gjq4jCkIJR6W94
+	 2t08BjIEjqOX8LOzq3RMUZzh7P06N+4Iv550AbC/OZLS2b0B+rFWnESl8eIMCiA3aSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=5laABkXG;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H0nMQM86;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D4AB606A31A;
-	Thu, 24 Dec 2026 10:31:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D4AB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7C81606A31A;
+	Thu, 24 Dec 2026 10:32:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=5laABkXG
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=SQA3gazRJK1YDwXDn3xln0ctFReIrTOvaEbyNUx3Rio=; b=5laABkXGZ1hYAsjyEttjKf1lJf
-	Ut7cOczwr7GkYGKByhNmY0EwOtotlH1+tDLLBdGghJ2T6G5UgpELm8+8b5T0kyIx9pN6KDeZJdDsK
-	9Zrqh0uGnuU+n2RJRE7XrTwCaN0KNxL9J+Rnszrty0XKpm2GBt2x2CjA3KsF8z+7a4tY=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xgg6S-006tSr-VD; Thu, 24 Dec 2026 11:31:20 +0100
-Date: Thu, 24 Dec 2026 11:31:20 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: Javen <javen_xu@realsil.com.cn>,
-	"hkallweit1@gmail.com" <hkallweit1@gmail.com>,
-	"linux@armlinux.org.uk" <linux@armlinux.org.uk>,
-	"davem@davemloft.net" <davem@davemloft.net>,
-	"edumazet@google.com" <edumazet@google.com>,
-	"pabeni@redhat.com" <pabeni@redhat.com>,
-	"nb@tipi-net.de" <nb@tipi-net.de>,
-	"maxime.chevallier@bootlin.com" <maxime.chevallier@bootlin.com>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"daniel@makrotopia.org" <daniel@makrotopia.org>,
-	"vladimir.oltean@nxp.com" <vladimir.oltean@nxp.com>
-Subject: Re: [PATCH net-next v8 1/4] net: ethtool: tsconfig: allow selecting
- a provider
-Message-ID: <3291a41b-d425-4548-b85d-c8a152492579@lunn.ch>
-References: <20261214064136.617-1-javen_xu@realsil.com.cn>
- <20261214064136.617-2-javen_xu@realsil.com.cn>
- <20261219131934.7a36dbf3@kernel.org>
- <b72f392c972347e8a60937794e27545c@realsil.com.cn>
- <20261222120511.59be4527@kernel.org>
- <15b6faa82d134906b2ff17dfbd668c26@realsil.com.cn>
- <20261223152843.68c66669@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H0nMQM86
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C23701F000D9;
+	Thu, 24 Dec 2026 10:32:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798108368;
+	bh=4YcBYeYpNBLYvm+R/IIeyTItyJswWQLWPTvuBucd1Zw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=H0nMQM86lzN0blopMR/yt5j/tdx3rVU8a6V3xxFew5bJY/o9MF3xDbdBKxVCqt8DV
+	 t+tglA6rwP5wcZ4q3WtbMiu5o3c16ziC/Or1xHzgBDLuU6TgFGdh+Aqe7ikFt5zuwj
+	 L0NZLXbqW5V1TjHvqCmJMA94uKG9BNLRy0s+Nek/CP0J30DioCnhiWW1wd00DyPpAF
+	 5j5/o+rWZsrgZhPF7RZiHYS1YJ9LouvcGSpkmw2GNZMp5sTJKMchJjBFx353hymv2C
+	 QzRL3/eKp7u9Jha/c6wYW+m43SXYQuYWvc0TEG12RoF7UQFhIFy6CGdv37+PM3Tlvf
+	 7hGISLD2rSHmw==
+Message-ID: <df422695-5432-4b66-831a-daa02077beac@kernel.org>
+Date: Thu, 24 Dec 2026 11:32:37 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,71 +51,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261223152843.68c66669@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 09/12] dt-bindings: PCI: sophgo,sg2042: Allow numa-node-id
+To: Han Gao <rabenda.cn@gmail.com>
+Cc: Han Gao <gaohan@iscas.ac.cn>, Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ netdev@vger.kernel.org, linux-riscv@lists.infradead.org,
+ linux-clk@vger.kernel.org, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?=
+ <kwilczynski@kernel.org>, Rob Herring <robh@kernel.org>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Alexandre Ghiti <alex@ghiti.fr>,
+ Chen Wang <unicorn_wang@outlook.com>, Yao Zi <me@ziyao.cc>,
+ Thomas Gleixner <tglx@kernel.org>, devicetree@vger.kernel.org,
+ Conor Dooley <conor+dt@kernel.org>, Albert Ou <aou@eecs.berkeley.edu>,
+ Manivannan Sadhasivam <mani@kernel.org>,
+ Richard Cochran <richardcochran@gmail.com>, sophgo@lists.linux.dev,
+ Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Bjorn Helgaas <bhelgaas@google.com>, Brian Masney <bmasney+clk@redhat.com>,
+ Paul Walmsley <pjw@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+ Inochi Amaoto <inochiama@gmail.com>, Chao Wei <chao.wei@sophgo.com>,
+ linux-kernel@vger.kernel.org, Palmer Dabbelt <palmer@dabbelt.com>,
+ Chen Wang <chen.wang@linux.dev>, Krzysztof Kozlowski <krzk+dt@kernel.org>
+References: <20261224102531.2999727-1-rabenda.cn@gmail.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261224102531.2999727-1-rabenda.cn@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 23, 2026 at 03:28:43PM -0800, Jakub Kicinski wrote:
-> On Wed, 23 Dec 2026 02:53:27 +0000 Javen wrote:
-> > diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
-> > index b39e945..f8ecb67 100644
-> > --- a/drivers/net/phy/phy_device.c
-> > +++ b/drivers/net/phy/phy_device.c
-> > @@ -1973,6 +1973,8 @@ int phy_attach_direct(struct net_device *dev, struct phy_device *phydev,
-> >  	if (dev) {
-> >  		phydev->attached_dev = dev;
-> >  		dev->phydev = phydev;
-> > +		phydev->mac_no_hwtstamp = dev->netdev_ops &&
-> > +					  !dev->netdev_ops->ndo_hwtstamp_set;
-> >  
-> >  		if (phydev->sfp_bus_attached)
-> >  			dev->sfp_bus = phydev->sfp_bus;
-> > diff --git a/include/linux/phy.h b/include/linux/phy.h
-> > index 21afc20..6ca8a4d 100644
-> > --- a/include/linux/phy.h
-> > +++ b/include/linux/phy.h
-> > @@ -655,6 +655,7 @@ struct phy_oatc14_sqi_capability {
-> >   *             requiring a rerun of the interrupt handler after resume
-> >   * @default_timestamp: Flag indicating whether we are using the phy
-> >   *		       timestamp as the default one
-> > + * @mac_no_hwtstamp: The attached MAC has no hardware time stamping
-> >   * @interface: enum phy_interface_t value
-> >   * @possible_interfaces: bitmap if interface modes that the attached PHY
-> >   *			 will switch between depending on media speed.
-> > @@ -730,6 +731,7 @@ struct phy_device {
-> >  	unsigned irq_rerun:1;
-> >  
-> >  	unsigned default_timestamp:1;
-> > +	unsigned mac_no_hwtstamp:1;
+On 24/12/2026 11:25, Han Gao wrote:
+> Hi,
 > 
-> I'm very far from being a PHY expert but why do we need this state?
-> Can't we evaluate the condition that attach uses every time we need
-> to know?
+> On Thu, 24 Dec 2026 11:10:33 +0100 Krzysztof Kozlowski <krzk@kernel.org> wrote:
 > 
-> But in broad strokes - yes that's what I meant
+>> On Wed, Dec 16, 2026 at 08:45:42PM +0800, Han Gao wrote:
+>>> Allow each SG2042 PCIe host controller to specify its local NUMA node.
+>>>
+>>> Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+>>> ---
+>>>  Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml | 4 ++++
+>>>  1 file changed, 4 insertions(+)
+>>>
+>>> diff --git a/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml b/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
+>>> index ab482488b0475368cd85b86698d6f82d94eea8c0..8259d46e836ebb30227ed02e98b38d08200c9655 100644
+>>> --- a/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
+>>> +++ b/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
+>>> @@ -34,6 +34,10 @@ properties:
+>>>  
+>>>    msi-parent: true
+>>>  
+>>> +  numa-node-id:
+>>
+>> : true
+>>
+>> You do not need to redefine standard properties.
+> 
+> It seems this was previously described in numa.txt,
+> but that file appears to be completely gone now.
+> 
+> However, of_numa.c still uses these attributes.
+> 
+> $ rg numa-node-id | grep -v dts
+> drivers/of/of_numa.c:  r = of_property_read_u32(np, "numa-node-id", &nid);
+> drivers/of/of_numa.c:  r = of_property_read_u32(np, "numa-node-id", &nid);
+> drivers/of/of_numa.c:    * "numa-node-id" property
+> drivers/of/of_numa.c:  r = of_property_read_u32(np, "numa-node-id", &nid);
+> drivers/of/of_numa.c:   *  "numa-node-id".  Any other type of error indicates
+> drivers/of/of_numa.c:  pr_warn("Invalid \"numa-node-id\" property in node %pOFn\n",
+> 
+> $ rg numa-node-id | grep binding
 
-It is history, and to work around issues with semi broken hardware.
 
-If i remember correctly, the Marvell PHY hardware is partially
-broken. The Marvell MAC PTP hardware works better. However, typically
-a PHY PTP is more accurate than a MAC PTP because it knows more about
-frame boundaries, delays etc. So when extending the kernel to support
-multiple PTP engines on one path, the logical default policy would be
-to use PHY PTP over MAC PTP. But that would break existing Marvell
-setups where currently only MAC PTP exists, the PHY driver is missing
-the needed code. That code is however lurking in the wings, ready to
-come on stage.
+Standard properties are in dtschema.
 
-So we have some complexity to avoid regressions for existing
-systems.
-
-It is also made more complex that ethtool/ioctl can know about the MAC
-capabilities as soon as the MAC probe is complete. However, most MAC
-drivers don't connect to the PHY until open, when a second PTP engine
-might pop into existence.
-
-I don't know if we can return ENETDOWN on all PTP ethtool/ioctl paths
-until the interface is open. That might cause regressions in
-configuration?
-
-      Andrew
+Best regards,
+Krzysztof
