@@ -1,47 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798111269;
-	b=4F5tv7bKmvrmeOxiBeiwIdNPrdGVq2wqtvIBDSCpuKQmWTEeUNNQ5M5D7o13l5OCzti3
-	 e3ajmQvpmsWTwdJTfCw2T7Aj6KxaXDPifUTN33eMXls9IeDP/IXZ/p8LrbA7SgshgbIVo
-	 /XJhmjOGKHvOUAnzpURGaAIU7WCctvo+X92OkEVS/xWJkL2mV7uDulkyBSS9RNaObN1ru
-	 M/Vk6O7ctCQ9Ge2qrV2aMWxhnCTTzBDrGM0RvNv3XWk0fAGpI6rw1woDAKp8uoIFK3QYy
-	 tH77Q+BJ3RzDKqK1VNRAF9vrwdxAHtgMlEAIu8xcQplIlllaHt+ByDldaw1nqKaka9w==
+	t=1798111372;
+	b=enTnxoFY/wDzABhBje1Q5D2jVCcgMFuySZfa58vjzzoC9MXAXW5Tp+7xZQMzzHSpO/RM
+	 BDS+ao3KHfhGqtiiKdpt+7mImjZt8RH2WEZh8UWFfp7tMUIJnArgAEkGJITMz3JjblD7f
+	 boxOer16f9nAC8aWXrcYUR9UQePDQoW1yz0UweR/FuANZl7V/asjpZ+rGW905ej0TE/3v
+	 Al4gifO/JMFBcw/S8gD6cgj7r96n6W7/UEhKyZ3CIMgf9wkdIt3SJrpZpbtiYIYRO51b3
+	 2vEsf5vqdgjWxtsawQydjUffT4dK7EYnr+QK/tyDGIe7u/ExQ3byrvgVJNce3F89ccA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798111269;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=avfBidjeKBiiYibOGaxUARwqhOfPvguwyXG1KfNDe7E=;
-	b=j3R1DZCsa/xyiScenSPcnr/wd1wH8Ch+TKm2bkSan73qiEm8J1s5pKlRDJ0KTYv1fb+t
-	 2Coo0fYt9qZPc4bg+IfhxRO+0xw06vBxzds1ATFcrvGms+ZSgQ/hlh48D56OuS2xhNRrF
-	 Axc9zPegOQnRRyFjJd8bz67QfL+bi76YSC4GGisoRAT7ghlnHc+bWFKXe1pdouhGPb53U
-	 Kk8+7pKT08lr682yvBvnxiAl5dD5Aecs+IwQ8QWDMJ6Np5/Vu8BVfEuXZqXTem3qEWYOA
-	 BnPlf2e3tcDh8feh56Z9lYVttYv64PYYLThFkEERVS29q7Vph+pG1BcLk5OpzfbLDyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798111372;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-Coremail-Antispam;
+	bh=Sc1h4z7AivLc/eFjm5xKjrXqB7MzGxkU4NO3nqP6h/U=;
+	b=IB7UdSKHuLp1yf0HAdULIb6atBnQ1L2ghIvFg9wYJprsKL3EphXplI9tmLvePqKy89f+
+	 YEASNh+k6uOln7QDYsA0+IZ8+S4igYlEcVY0UpdRV9XnjQib0Jd4+2lg5oq5jaZzavQ4i
+	 WJgm3Tlwv2vaMu6PTyc4qXMsbyvhUJb+8u7svCCp7iLgaBhJwO/Q13xGu4sskDebq4Bd8
+	 B9nmr7OznEMR13BJayTgFeXJ0tibcZI7BQVwA4hVPxW0cH53/UODJF09fu6E2cGyipjQr
+	 SnTHG8axQn0whh/E93s/FFhpFcXFIKtR85AdqxzOjlgv/i6T+MDZHIGzyBxVc62pt+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jI600cal;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78108606A334;
-	Thu, 24 Dec 2026 11:21:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jI600cal
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60B9B1F000DA;
-	Thu, 24 Dec 2026 11:21:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798111269;
-	bh=avfBidjeKBiiYibOGaxUARwqhOfPvguwyXG1KfNDe7E=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=jI600calUk8D1j9MhL2khprE00PDLVlAFBpphRcaSC10KW8/jW8y6Jp9y1E6FL9KK
-	 2UoJcXj7zzmD8/IVAuhAxFGvinwsOWbPUs9OIx0OfQkPdl3Y+TqgUyxFA7fzo2roMj
-	 cx4o9LB9I+OWSYAhC40uShjBAbg9Oeqzvdalyn4iDqVztc2knQeqP0dWtO0igFcpFG
-	 wTRxgCnblb3+9qgL9jO+y2VD/9blIyzjFN2xcdL3lU8NSiqoHd5Isk6Rgds31HuWXb
-	 Mc8uxlT77X3hCQDGCoIiPrGIh6lC/Bp/lCeXotZKVgDCpyPWQu2BsuVagZmjHjCh0Z
-	 Vezr/k06RSyEA==
-Message-ID: <f0dbd9a3-a0fd-428b-92fa-8620e7ddf536@kernel.org>
-Date: Thu, 24 Dec 2026 13:21:03 +0200
+	dmarc=none header.from=phytium.com.cn;
+	spf=pass smtp.mailfrom=phytium.com.cn;
+	arc=none smtp.remote-ip=52.187.6.220
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8DE13606A31A;
+	Thu, 24 Dec 2026 11:22:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DE13606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phytium.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phytium.com.cn
+Received: from prodtpl.icoremail.net (unknown [10.12.1.20])
+	by hzbj-icmmx-6 (Coremail) with UTF8SMTP id AQAAfwAXH8eEAC1rLCkXAA--.248S2;
+	Thu, 24 Dec 2026 19:22:44 +0800 (CST)
+Received: from WIN-B62RPRBL2BM.localdomain (unknown [218.76.62.144])
+	by mail (Coremail) with SMTP id AQAAf8DwFXWBAC1rObINAQ--.65283S3;
+	Thu, 24 Dec 2026 19:22:41 +0800 (CST)
+From: Zhu Ling <zhuling2709@phytium.com.cn>
+To: maz@kernel.org
+Cc: Zhu Ling <zhuling2709@phytium.com.cn>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Radu Rendec <radu@rendec.net>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/1] irqchip/gic-v3: Preserve SPI state across hibernation
+Date: Thu, 24 Dec 2026 19:22:33 +0800
+Message-ID: <20261224112233.10625-1-zhuling2709@phytium.com.cn>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261024144720.113165-1-zhuling2709@phytium.com.cn>
+References: <20261024144720.113165-1-zhuling2709@phytium.com.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,112 +58,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 02/14] media: microchip-isc: set SAM9X7 maximum
- resolution per SoC
-To: Balakrishnan Sambath <balakrishnan.s@microchip.com>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
- mchehab@kernel.org, conor+dt@kernel.org, krzk+dt@kernel.org, robh@kernel.org
-References: <20261223130545.696994-1-balakrishnan.s@microchip.com>
- <20261223130555.697160-1-balakrishnan.s@microchip.com>
-From: Eugen Hristev <ehristev@kernel.org>
-Content-Language: en-US
-In-Reply-To: <20261223130555.697160-1-balakrishnan.s@microchip.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:AQAAf8DwFXWBAC1rObINAQ--.65283S3
+X-CM-SenderInfo: x2kxzxlqjsliuz6sx5pwlxzhxfrphubq/1tbiAQASAWsqz80D+wABso
+Authentication-Results: hzbj-icmmx-6; spf=neutral smtp.mail=zhuling270
+	9@phytium.com.cn;
+X-Coremail-Antispam: 1Uk129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7
+	ZEXasCq-sGcSsGvfJ3UbIjqfuFe4nvWSU8nxnvy29KBjDU0xBIdaVrnUUvcSsGvfC2Kfnx
+	nUUI43ZEXa7xR_UUUUUUUUU==
 
-On 12/23/26 15:05, Balakrishnan Sambath wrote:
-> SAM9X7 tops out at 2560x1920, SAMA7G5 at 3264x2464. Take the limits from
-> of_device_get_match_data(). of_machine_is_compatible() only checks the
-> root node.
+Hi Marc,
 
-My feeling is that in here you are doing more than that, you are adding
-support for sam9x7 .
-You are only mentioning fixing the maximum resolution, but in fact
-adding a new compatible.
-Do this in increment steps : prepare the match_data for sama7g5, and
-then you can add the new sam9x7 with the new data.
+I wanted to follow up on the v2 hibernation patch. So far I've only
+observed this failure on chained SPI 189 on the Phytium E2000Q.
 
+Could PPIs, SGIs or LPIs run into a similar problem after restoring a
+hibernation image? If they can, would you prefer this series to cover
+them as well, or should any fixes for those go in separately?
 
-By the way, why do you even write about of_machine_is_compatible() ? is
-this function even used in your patch or the driver ?
-
-Eugen
-
-> 
-> Co-developed-by: Balamanikandan Gunasundar <balamanikandan.gunasundar@microchip.com>
-> Signed-off-by: Balamanikandan Gunasundar <balamanikandan.gunasundar@microchip.com>
-> Signed-off-by: Balakrishnan Sambath <balakrishnan.s@microchip.com>
-> ---
->  .../microchip/microchip-sama7g5-isc.c         | 29 +++++++++++++++----
->  1 file changed, 24 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/media/platform/microchip/microchip-sama7g5-isc.c b/drivers/media/platform/microchip/microchip-sama7g5-isc.c
-> index 31a5681fadcf..2f4f69b78b5e 100644
-> --- a/drivers/media/platform/microchip/microchip-sama7g5-isc.c
-> +++ b/drivers/media/platform/microchip/microchip-sama7g5-isc.c
-> @@ -35,6 +35,7 @@
->  #include <linux/module.h>
->  #include <linux/mutex.h>
->  #include <linux/of.h>
-> +#include <linux/of_device.h>
->  #include <linux/of_graph.h>
->  #include <linux/platform_device.h>
->  #include <linux/pm_runtime.h>
-> @@ -53,8 +54,20 @@
->  #include "microchip-isc-regs.h"
->  #include "microchip-isc.h"
->  
-> -#define ISC_SAMA7G5_MAX_SUPPORT_WIDTH   3264
-> -#define ISC_SAMA7G5_MAX_SUPPORT_HEIGHT  2464
-> +struct isc_xisc_data {
-> +	u32 max_width;
-> +	u32 max_height;
-> +};
-> +
-> +static const struct isc_xisc_data isc_sama7g5_data = {
-> +	.max_width = 3264,
-> +	.max_height = 2464,
-> +};
-> +
-> +static const struct isc_xisc_data isc_sam9x7_data = {
-> +	.max_width = 2560,
-> +	.max_height = 1920,
-> +};
->  
->  #define ISC_SAMA7G5_PIPELINE \
->  	(WB_ENABLE | CFA_ENABLE | CC_ENABLE | GAM_ENABLES | CSC_ENABLE | \
-> @@ -402,6 +415,7 @@ static int microchip_xisc_probe(struct platform_device *pdev)
->  	struct isc_device *isc;
->  	void __iomem *io_base;
->  	struct isc_subdev_entity *subdev_entity;
-> +	const struct isc_xisc_data *data;
->  	int irq;
->  	int ret;
->  	u32 ver;
-> @@ -449,8 +463,12 @@ static int microchip_xisc_probe(struct platform_device *pdev)
->  	isc->gamma_table = isc_sama7g5_gamma_table;
->  	isc->gamma_max = 0;
->  
-> -	isc->max_width = ISC_SAMA7G5_MAX_SUPPORT_WIDTH;
-> -	isc->max_height = ISC_SAMA7G5_MAX_SUPPORT_HEIGHT;
-> +	data = of_device_get_match_data(dev);
-> +	if (!data)
-> +		return dev_err_probe(dev, -ENODEV, "no match data\n");
-> +
-> +	isc->max_width = data->max_width;
-> +	isc->max_height = data->max_height;
->  
->  	isc->config_dpc = isc_sama7g5_config_dpc;
->  	isc->config_csc = isc_sama7g5_config_csc;
-> @@ -625,7 +643,8 @@ static const struct dev_pm_ops microchip_xisc_dev_pm_ops = {
->  
->  #if IS_ENABLED(CONFIG_OF)
->  static const struct of_device_id microchip_xisc_of_match[] = {
-> -	{ .compatible = "microchip,sama7g5-isc" },
-> +	{ .compatible = "microchip,sama7g5-isc", .data = &isc_sama7g5_data },
-> +	{ .compatible = "microchip,sam9x7-isc", .data = &isc_sam9x7_data },
->  	{ }
->  };
->  MODULE_DEVICE_TABLE(of, microchip_xisc_of_match);
+Thanks,
+Zhu Ling
 
