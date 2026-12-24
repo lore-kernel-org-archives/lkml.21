@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798146141;
-	b=Oiu5PfsALvpfU7aIAXQLx7IC8AVJD2jgm/NhbfxjTAoeUe4R+Hvy4zopNRvJDu6BfRvk
-	 q2IACobaCQMDU70qa8ckJCi6ev7g3f1h2vKghL+YAR0uceOJIVa5l3DtYjluYa9iMXgxE
-	 tsOuJXWI8O9s7C+JpVM5wbv3UC3N6WKDZRl9ucaOx8xxl7i08yNGeJ2QFuRdXQ06pZJyR
-	 u2oFJ7LXcDPKMjI+e87qF55hVlvfQPnJcFJAnYtYn5VCHhv29QhILWA7X7QWJN3Wrnv+K
-	 5Jv6RfaZDGKwkAVu6H5RpQh75CgP19qU2U57T2uaprHwvrbREJuMiI2gbhGNJMDA2pg==
+	t=1798146144;
+	b=L6dxtJzL75RWz+/3qxzlovYPYgZokUDC44gKCD2ITF92SybLXL/WKPE4POTvAFcdfxSN
+	 upkTWZRpfL7fk7NDtirWnr5Od+iTuwiM3zbZjmp18Vc/8S+vZUz4zIKOZsUgeZhtiSi+8
+	 rqSAIN/iHozQzxLdPvg8qDvaTlsiUhIF9dsk9835zZtoRBHM8Scfml0EDy1cLCKM7qHOr
+	 UUc20fVg6iapNPgd/uGrVJHDnanjN4qolkmhI6KG0jc9R+VuoWwRut4WbM3dVt2UYuZ6y
+	 iqN03yIP39IHCI4I/rC5jlTjJxQfBxsqdKYezeETgZK3UotqaiIEvGZYX9tKw5nWPpA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798146141;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798146144;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Lrm9rDGhIoOuMvZxBkLzf5aDiLGwNHjiPD+Xc5FMGHo=;
-	b=lreWCT9coO2lgHRVlsi7jkTewY8R0NzwrQfo0qDcdvYU1KWj2ha7BcTE4r3i5D2BRYyU
-	 4nCAt12UIPZRosHKy6P94iFJpDnFSj7Rs2PIVomA3cN75oqlo/1Mj03HZTLxlfmTAAecV
-	 mC3JrqabRk0tyn2IWCRaWxj0PfVhS2i3bX/mpPa9Bflafe0l0hyCiIhkYpN00K97XHfu4
-	 5kPvPVL/GzxeD96QtCtp76SQWvl8hci0J9qDG0mJPsBJyKR5PHGLl8ZxcLXRatuORMGrB
-	 F5hu0DhnfJNvornpep9xDfujCh4fN80FgXc/iQRxte2HzIgf1/8jHeGWefDRlx5MTSg==
+	bh=enYTgqRMBubwOajayfwb/T4oYPS0bZZGJH61mepK82E=;
+	b=O2duAeBduyUxTWfWIPXf/DpB32SWlqdg1hQImsTf4C5IS5tKxEn7ysx/MjY62CVbB2QU
+	 1CUouCdkCGqT4+cZyQJcJmCyuIbyd36SJUTCFLzO7WEv9TZECnwhncfwI4VH1LX4zzOb9
+	 YoFKbZPss72gZ8LNo+MKcOotlXf+V4pKHWSagMfRADEpbTqF52uHAc4QA/gDaesxGpS7K
+	 vPvAaFjOos+rRY0ZfB5fCt6iQRPVhtyqOKDO+PPhXFwQxYvvUHrWKl6lVBmFuJFCV/p94
+	 yV8QkiFuJzGkjPeInQae1jOUkrpcaRcEMTe5D6eGW+ruv5afIrGVo2nNo3oOtXpIlzA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vn4sR9eu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aItyf1/z";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64CF6606A326;
-	Thu, 24 Dec 2026 21:02:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6E49606A31A;
+	Thu, 24 Dec 2026 21:02:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vn4sR9eu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aItyf1/z
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798146141;
-	b=SULt7XYUNK5hMiDevHzcA93nAbjyGcztF4xJuImwgcwYhV0hhi2T7DY8N8xHjr8J2cUa
-	 n8h1kiCrXV3eSsRNezxBi+lKLpxLK/3PIC5rhAUN4wWWZ+J6qvxI8WB8hcU1qyAST1Egt
-	 vR42G8cyEXp+AQ3p3+6q2GwkiBcNSwwv+O8JCvVdf1NUOublUWRSCDe2tUMLEG9Tsc6rk
-	 ggMNYSTCDcrp2D2RIkWGOT0dK932s9wmsD++Ysd/gHzDyLOzfHhsxH/S0ZOPY8jmYhgu9
-	 VZbXInCXQodZu/80OGIq160oGLrOtw8QS5EIVf+vDXNENIruV+IHbLUmB6ZdggaQo0w==
+	t=1798146144;
+	b=wp1Uegp9D45hX0i3roAj+06AWLe3z/gENlao7VQvn7ltqSETQVE5ipM9n7XB9UpVaRmJ
+	 a0TUON8SYORdDJXK62YO56/1roNmtuodKq2CvsyQO87yXOSSv1gwaj7b/6IlKq4Hd1CAQ
+	 xL1c5fKHA3fMWLB/kakqZqflIQBZJzPokft5ZaksfhjblQSipvwemX421dCQnS5ZhPpWQ
+	 tTqvS/WdquuoGg+82SP1cUDzZL4mVUpTuxWTSX83/jQp32MSx1A8JXZRymuqIOwJ4qxrM
+	 uf3bY2jOFq5+JOe6lTOF8E6Ax7dAXdo89vTK4MV6t66L9ZrJUmOgZiygFAMFTJZqOBA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798146141;
+	c=relaxed/relaxed; t=1798146144;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Lrm9rDGhIoOuMvZxBkLzf5aDiLGwNHjiPD+Xc5FMGHo=;
-	b=Mtff90If+mIYz4Edc7dtCr98Ox+9ygxMcr3QS4t8lxNV473T7O0swfW1g6fNQEXzikpc
-	 wl5POeYugZjTtOV8MPjcu2B3qEtZClJ++2c6hM18ExnqJ8n1zSGa720iuoskoEvOvMg0g
-	 546YCQ82ARnk5vxvmL8sWcKzoiJ34AQ4DPuTjSm0r/6TqIM9YIB+teJExMjYG+QGgM/k2
-	 wk262XbVtX48bowOlwQBGwac89ofJT1eyySy8W14ggENN91JKWKKuMXjmC4i6Spa9o4+g
-	 XV0DFlIdNBSjRmjRtmqTPYRduU/FmcYteRmW1JMEvp+CWWmexUxAW4S2VRfL/C7/F9g==
+	bh=enYTgqRMBubwOajayfwb/T4oYPS0bZZGJH61mepK82E=;
+	b=D4JlczIMQOPanuaeMMYv+ZL3IFxvWgEYoWIyzLYqqy6mgJa6s7+CxVccKbjR+7SsvB+C
+	 ievOmsKhI5vF7MAunE9HCAviqu4DR8ImuLUCWx/cuigaJmc0KDu6T0YiO17hgru1je4WX
+	 O9vdvN2GuBvVL1AImvn9aX2pFQLbKIkt4LDS9aYZpunszl+hmchJNnuQtNgaNHaMP/Vzb
+	 aBLGEaoNqNSQZ/6U4Cj2XsIG0YFjDU12GQSsv8y27W7N2BEy2e5lx+mwBBSfm9hR8obqk
+	 UNeE50b+330zbABmeQdv6y8vJrsSLC9rp1vHIBAu7IHAKc4JXaEPLIbxpdVykGPxKvw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 906DB1F000DA;
-	Thu, 24 Dec 2026 21:02:20 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A2A201F000DC;
+	Thu, 24 Dec 2026 21:02:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798146141;
-	bh=Lrm9rDGhIoOuMvZxBkLzf5aDiLGwNHjiPD+Xc5FMGHo=;
+	s=k20260515; t=1798146144;
+	bh=enYTgqRMBubwOajayfwb/T4oYPS0bZZGJH61mepK82E=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Vn4sR9eu159oHHFRzckWE7cRqAvkukTEReYtp/QXq63A+RA0M9ileZrW0zFap9nxT
-	 9HGFBRgbvbWxiWE4XWMWfG1hBtHPZEI2ee/esm1CvParTb2gG8N3j6y9mQRGJecSIs
-	 /v3lu+ggc4bB9e9cJT/CV+RDc6nEfXmtdUDFlxXw6GKOyr0zy1aGbD5GxSPFBc5/Ec
-	 6GOTbGmpnrq8Q98owLmGf6hvPoPe37p2lfrMKOwAkY08XxpYDXh7ZZyZcXGiu2rr6l
-	 fhdCYY+tzSRgq91TkYfhI1swW93K9hsvA/UVVIzrNywxDA7r2lRn8Yo656LpCxoJKx
-	 QqKGaUktuczbQ==
+	b=aItyf1/z5CcdZ+Bmo2626iEuOGvHxjhSNFF8L3mah9XKLvT4yricUs/AazUk14G+z
+	 gVz0w+eVtS8irOXC2HfEuEjWAgMTJYCTVMMaaba86mYUr3Ja/gPrcaFUD/R4UlNHrm
+	 +M07cSA0/XxMETzS/rvwGYvlj8Q1AaMYDYIOHyZGy5UQudlA0Tqee+TtlzbnoUU17V
+	 Q85RtmcroeGyTmsHwjKJXE7dC3dNlQXZfygn/JTMrLy3ecYizarDoGepgA/PLrPqgG
+	 /DLS6OEAxi+0jL71KZHoknvnH6WFmq08sRb/mmF/kJDQui5OmZd9svAKWCODNHkaNV
+	 pOPqAS+EB4dIg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 208D6576A7;
-	Thu, 24 Dec 2026 21:02:20 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 32837576A7;
+	Thu, 24 Dec 2026 21:02:23 +0000 (UTC)
 From: Ruiqi Liu via B4 Relay <devnull+Pnut.vip.qq.com@kernel.org>
-Date: Fri, 25 Dec 2026 05:02:19 +0800
-Subject: [PATCH] regulator: rk808: Use write-masked is_enabled for RK806
- LDOs
+Date: Fri, 25 Dec 2026 05:02:22 +0800
+Subject: [PATCH] regulator: core: Fix suspend_*_state sysfs output
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,23 +83,21 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-b4-rk806-ldo-is-enabled-v1-1-87e33e2ce3be@vip.qq.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWM0QrCMAxFf2Xk2UBX1iH+iviQtpmLzk6SKcLYv
- 7vq47ncc1YwVmGDU7OC8ltM5rJDe2ggjVSujJJ3Bu9833ofMHao96PrccoziiEXihNn5C65RC6
- FkAfY7afyIJ9f+Xz5s73ijdNSc/URyRijUkljnR5kCyts2xcDLmQGlAAAAA==
-X-Change-ID: 20261225-b4-rk806-ldo-is-enabled-e4c0ca0c55df
+Message-Id: <20261225-b4-regulator-suspend-state-show-v1-1-36791028a08f@vip.qq.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWNQQ7CMAwEv1L5jCUSoAS+gjjEjWmDIKnsBJCq/
+ p0WjjNazU6gLJEVzs0Ewq+oMacFzKaBbvCpZ4xhYbBb2xprD0h7FO7rw5csqFVHTgG1+MKoQ36
+ jc+bodqElohMslVH4Fj+/h8v1z1rpzl1Zs+uCvDKS+NQNq3p6LSwwz18RxqFGnAAAAA==
+X-Change-ID: 20261225-b4-regulator-suspend-state-show-881783d6bbb9
 To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>
-Cc: Sebastian Reichel <sebastian.reichel@collabora.com>, 
- Shengfei Xu <xsf@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>, 
- linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org, 
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
  Ruiqi Liu <Pnut@vip.qq.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798146139; l=4037;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798146142; l=5251;
  i=Pnut@vip.qq.com; s=20261224; h=from:subject:message-id;
- bh=k942xcHDGKzido7eW6jPyvphRNmGo0LjfWodZZjbk68=;
- b=+ooppXBkeiE+2pkyIoYvtm7fh9zI2v0F/W45K76YN4RcxMPDfhL2BjcQEpzTSWFV1MqEswKS3
- JTop9HQ6tgKBEhJs4v+Gn07ta1GOPgpAUGpDHqwTjAsQDHIBgLeaokF
+ bh=zKcBsYcybHsJv03ha8hrA6ucfScN87merqeBGHcHXVw=;
+ b=UzbB3TIcIjlKjzkomBiuAvo3zstFvjWwoVPRE+8xl/dvZ3gk/SKPhgUSNCc5rGu/CSmyZWWQ0
+ ffFyVXluWDnAQaCD1nTmVjCSS0OCfJbKHHdRxbNSvC+3mYWa7ZXLbRE
 X-Developer-Key: i=Pnut@vip.qq.com; a=ed25519;
  pk=CdIoF9l3A1vHgPJXQ58zcWntxB44bGqWSczMOfSm8Xk=
 X-Endpoint-Received: by B4 Relay for Pnut@vip.qq.com/20261224 with
@@ -111,89 +108,129 @@ Content-Transfer-Encoding: 7bit
 
 From: Ruiqi Liu <Pnut@vip.qq.com>
 
-All RK806 regulators (DCDC1-10, NLDO1-5, and PLDO1-6) use write-masked
-enable registers (RK806_POWER_EN0..5), where bits [7:4] are
-self-clearing write-enable mask bits that always read back as zero and
-bits [3:0] hold the enable state. Because RK806_POWER_EN0..5 are marked
-volatile in the RK806 regmap and RK806_REGULATOR() sets both
-enable_mask and enable_val to BIT(ctrl_bit) | BIT(4 + ctrl_bit),
-regulator_is_enabled_regmap() compares (val & enable_mask) against
-enable_val and unconditionally returns 0.
+Commit 72069f9957a1 ("regulator: leave one item to record whether
+regulator is enabled") encoded struct regulator_state.enabled as
+DO_NOTHING_IN_SUSPEND (-1), DISABLE_IN_SUSPEND (0), and
+ENABLE_IN_SUSPEND (1), matching regulator_print_state() (>0 for
+"enabled", 0 for "disabled", <0 for "unknown").
 
-While rk806_ops_dcdc already uses rk8xx_is_enabled_wmsk_regmap(), both
-rk806_ops_nldo and rk806_ops_pldo were wired to
-regulator_is_enabled_regmap(). As a result, all RK806 NLDO and PLDO
-regulators always report disabled, which also causes the regulator core
-to skip voltage ramp settling delays in _regulator_do_set_voltage(),
-bypass unused-regulator cleanup in regulator_late_cleanup(), and return
-0 from regulator_is_enabled().
+Commit 3edd79cf5a44 ("regulator: Fix 'do-nothing' value for regulators
+without suspend state") shifted these values to
+DO_NOTHING_IN_SUSPEND (0), DISABLE_IN_SUSPEND (1), and
+ENABLE_IN_SUSPEND (2) so zero-initialized constraints default to doing
+nothing, but missed updating suspend_mem_state_show(),
+suspend_disk_state_show(), and suspend_standby_state_show(). As a
+result, all three sysfs attributes report "enabled" for
+DISABLE_IN_SUSPEND and "disabled" for DO_NOTHING_IN_SUSPEND instead of
+the "enabled", "disabled", and "unknown" strings documented in
+Documentation/ABI/testing/sysfs-class-regulator.
 
-Switch rk806_ops_nldo and rk806_ops_pldo to
-rk8xx_is_enabled_wmsk_regmap() to match rk806_ops_dcdc.
+Add a dedicated regulator_print_suspend_state() helper that decodes
+ENABLE_IN_SUSPEND, DISABLE_IN_SUSPEND, and DO_NOTHING_IN_SUSPEND
+explicitly, leaving regulator_print_state() unchanged for state_show().
 
-Fixes: f991a220a447 ("regulator: rk808: add rk806 support")
+Fixes: 3edd79cf5a44 ("regulator: Fix 'do-nothing' value for regulators without suspend state")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ruiqi Liu <Pnut@vip.qq.com>
 ---
 Testing (Cool Pi CM5 GenBook RK3588, 7.3.10-edge-reg23 carrying this
-patch and the orthogonal suspend_*_state sysfs fix, 2 boots:
-initial boot + warm reboot, sampled past 30s regulator_late_cleanup):
+patch and the orthogonal RK806 LDO is_enabled fix, 2 boots:
+initial boot + warm reboot):
 - Static / compile:
-  * make ARCH=arm64 W=1 drivers/regulator/rk808-regulator.o: 0 warnings.
+  * make ARCH=arm64 W=1 drivers/regulator/core.o: 0 warnings; verified
+    arm64 disassembly of suspend_{mem,disk,standby}_state_show() and
+    unchanged state_show().
   * scripts/checkpatch.pl --strict: 0 errors, 0 warnings, 0 checks.
-- RED (unpatched 7.3.10-edge, stock DTB):
-  * All 10/10 RK806 DCDCs (dcdc-reg1..10) report state=enabled.
-  * All 11/11 RK806 LDOs (nldo-reg1..5, pldo-reg1..6) erroneously
-    report state=disabled despite regulator-always-on and active users.
-- GREEN (patched 7.3.10-edge-reg23, Boot 1 + Warm Reboot 2):
-  * All 11/11 RK806 LDOs (nldo-reg1..5: vdd_0v75_s3, vdd_ddr_pll_s0,
-    avdd_0v75_s0, vdd_0v85_s0, vdd_0v75_s0; pldo-reg1..6: avcc_1v8_s0,
-    vcc_1v8_s0, avdd_1v2_s0, vcc_3v3_s0, vccio_sd_s0, pldo6_s3) flip
-    disabled -> enabled on both boots; all 10/10 DCDCs remain enabled.
-  * Zero unexpected regulator_late_cleanup() disables (all 11 RK806
-    LDOs declare regulator-always-on in rk3588-coolpi-cm5.dtsi).
-  * Full subsystem non-regression sweep across both boots (Wi-Fi,
-    Bluetooth, NVMe, eMMC, eDP/backlight PWM, Panthor GPU/panvk,
-    ES8316 audio, i2c-hid touchpad, cw2015 battery, dc-charger, lid
-    GPIO, USB hubs): 0 regressions, 0 failed units, 0 Oops/BUG/SError.
+- RED (unpatched 7.3.10-edge, stock DTB, 36 regulators):
+  * 18/18 regulator-off-in-suspend rails report
+    suspend_mem_state=enabled (inverted).
+  * 6/6 regulator-on-in-suspend rails report suspend_mem_state=enabled.
+  * 12/12 rails without regulator-state-mem report
+    suspend_mem_state=disabled (wrong).
+  * 36/36 rails without regulator-state-{disk,standby} report
+    suspend_disk_state=disabled and suspend_standby_state=disabled.
+- GREEN (patched 7.3.10-edge-reg23, Boot 1 + Warm Reboot 2, 36/36):
+  * 18/18 regulator-off-in-suspend rails flip
+    suspend_mem_state: enabled -> disabled.
+  * 6/6 regulator-on-in-suspend rails remain suspend_mem_state=enabled.
+  * 12/12 rails without regulator-state-mem flip
+    suspend_mem_state: disabled -> unknown.
+  * 36/36 rails without regulator-state-{disk,standby} flip both
+    suspend_disk_state and suspend_standby_state: disabled -> unknown.
+  * 100% 1-to-1 match against rk3588-coolpi-cm5.dtsi +
+    rk3588-coolpi-cm5-genbook.dts; state_show() unaffected; 0 failed
+    units, 0 Oops/BUG/SError across both boots.
 
 Tool-assisted development disclosure (per
 Documentation/process/generated-content.rst):
 - Root-cause audit, patch authoring, static/compile validation, and
   live RK3588 hardware-in-the-loop verification: Antigravity CLI
   (Gemini Neon).
-- Independent adversarial bit-mask, code, and raw HIL log audit:
+- Independent adversarial ABI, code, and raw HIL log audit:
   Antigravity CLI (Gemini Carbon, High).
 ---
- drivers/regulator/rk808-regulator.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/regulator/core.c | 25 +++++++++++++++++++------
+ 1 file changed, 19 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/regulator/rk808-regulator.c b/drivers/regulator/rk808-regulator.c
-index 3e51a758c..f4a7b0415 100644
---- a/drivers/regulator/rk808-regulator.c
-+++ b/drivers/regulator/rk808-regulator.c
-@@ -975,7 +975,7 @@ static const struct regulator_ops rk806_ops_nldo = {
+diff --git a/drivers/regulator/core.c b/drivers/regulator/core.c
+index 14422cfe8..0d998cad2 100644
+--- a/drivers/regulator/core.c
++++ b/drivers/regulator/core.c
+@@ -885,13 +885,26 @@ static ssize_t suspend_standby_mode_show(struct device *dev,
+ }
+ static DEVICE_ATTR_RO(suspend_standby_mode);
  
- 	.enable			= regulator_enable_regmap,
- 	.disable		= regulator_disable_regmap,
--	.is_enabled		= regulator_is_enabled_regmap,
-+	.is_enabled		= rk8xx_is_enabled_wmsk_regmap,
++static ssize_t regulator_print_suspend_state(char *buf, int state)
++{
++	switch (state) {
++	case ENABLE_IN_SUSPEND:
++		return sysfs_emit(buf, "enabled\n");
++	case DISABLE_IN_SUSPEND:
++		return sysfs_emit(buf, "disabled\n");
++	case DO_NOTHING_IN_SUSPEND:
++	default:
++		return sysfs_emit(buf, "unknown\n");
++	}
++}
++
+ static ssize_t suspend_mem_state_show(struct device *dev,
+ 				      struct device_attribute *attr, char *buf)
+ {
+ 	struct regulator_dev *rdev = dev_get_drvdata(dev);
  
- 	.set_ramp_delay		= regulator_set_ramp_delay_regmap,
+-	return regulator_print_state(buf,
+-			rdev->constraints->state_mem.enabled);
++	return regulator_print_suspend_state(buf,
++					     rdev->constraints->state_mem.enabled);
+ }
+ static DEVICE_ATTR_RO(suspend_mem_state);
  
-@@ -994,7 +994,7 @@ static const struct regulator_ops rk806_ops_pldo = {
+@@ -900,8 +913,8 @@ static ssize_t suspend_disk_state_show(struct device *dev,
+ {
+ 	struct regulator_dev *rdev = dev_get_drvdata(dev);
  
- 	.enable			= regulator_enable_regmap,
- 	.disable		= regulator_disable_regmap,
--	.is_enabled		= regulator_is_enabled_regmap,
-+	.is_enabled		= rk8xx_is_enabled_wmsk_regmap,
+-	return regulator_print_state(buf,
+-			rdev->constraints->state_disk.enabled);
++	return regulator_print_suspend_state(buf,
++					     rdev->constraints->state_disk.enabled);
+ }
+ static DEVICE_ATTR_RO(suspend_disk_state);
  
- 	.set_ramp_delay		= regulator_set_ramp_delay_regmap,
+@@ -910,8 +923,8 @@ static ssize_t suspend_standby_state_show(struct device *dev,
+ {
+ 	struct regulator_dev *rdev = dev_get_drvdata(dev);
+ 
+-	return regulator_print_state(buf,
+-			rdev->constraints->state_standby.enabled);
++	return regulator_print_suspend_state(buf,
++					     rdev->constraints->state_standby.enabled);
+ }
+ static DEVICE_ATTR_RO(suspend_standby_state);
  
 
 ---
 base-commit: f0457033b41dc8e59db6532666f1f9024c1b4418
-change-id: 20261225-b4-rk806-ldo-is-enabled-e4c0ca0c55df
+change-id: 20261225-b4-regulator-suspend-state-show-881783d6bbb9
 
 Best regards,
 --  
