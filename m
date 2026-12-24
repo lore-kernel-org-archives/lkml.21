@@ -1,60 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798101380;
-	b=gl09pKtc2CxW+dvrF1W8hkV/KXLAunHNhRid+oLihyujhlz8DH8kcBd0VZxyhdAD7s+e
-	 1Tdh+4TmujV2pb9vEJOJr54WQxtkLTvwlfPESz3MYn6Jvy7b1UrTpW0yGQsraClT6WhoQ
-	 zjQ/+/ZFEJpmhJumJuapn8DWtFKBGNH7eeECFe5vclvNz3yq8BaWeSeprLLEYEZiQROjT
-	 3UVkhfOJ8XlK+zAbf+5QzaZpBp3KRIFVuEoqWeisUve8MulG6xu8pm2C537YTubA5UL27
-	 hBtRCF5oq6cIsZ4xh0yOZcPNd3r8Vh5ru9uFPTYNCYx76sYr7iU4J4Ja75+Lw+Vhwww==
+	t=1798101479;
+	b=zso0Iv2jQmTbwQlwrsZYP2LSbyRQ1pefnnGljsB7nEkD8XOOq14VfX3pZrTQrqvfGT0W
+	 0qiwVwb/58cBBQSlWuxekNqejHdj/87fSC+s5xvW2nFxlunTyqpFfCLPHD7MfwPQ6JSvZ
+	 9nBq8bku3ax6ItwlRbOnwGL1+3B0IwSsz8IjoBtW19OlI3B2MXv2lY4f6BHfsZjkLMtwA
+	 pWj34g7U6SEfurzfHxwm6urKzHVJ0HN5Tk9s9lYUfqAf05g9ZF884TenWgKNyGpKXTY1e
+	 dVxfwsoC6t501BEeCajiauxLHaXOshCTw+x8JNYFu2+fhZPBH5h+rpn4WO/75gH0RJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798101380;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=bRfGmIMoApjqBx0FIOm43WK9c4T+zHVMxRX6PIZIgD8=;
-	b=KYLqC00eIrma/popvr9djBu/O1To1AQdDwRCzRb4zfcdpM/cuWN92NAUMz5Hxzfm2Dzk
-	 bu7cFlc1x8jD3wcrgHIkFNy/S+d+nyv1HLXByiCnWVtPPuGHFK7iDuPtKzpwharMkO7Jd
-	 PZ4v/wGSnQWfwpIKoAsPUgVtSBClusZ6poD68TPnyVQqSAwHLUP/8ZUiM4NW7gKk25wHr
-	 hfyPL7L9hX9ikkXdM/5YcJsPj1V34xoidQnHK+GbyY8ENs5WflYx8ywKnraert2j2nh0K
-	 eullXO4jydT//NnQdwM8SqEWkmaObSHqTiU0gOnEgxuRUGYd6Jb9tv+N9sMaOjk3WsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798101479;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4TV7jJyJVXwduXckhxGhuREq7kv2jH9N26hPBEdn1NE=;
+	b=tv3k9KSQ3KCYtGESke2tXtxapWbBWtl+3SfMzv6WFZohJkjADaFuMeCsuhEQbsKMhQZw
+	 qO/U9E8wu1Nzvb84P0OhQPu2CAWYgI+LO49INFcVoVK6Pf44JzktHs6am9GjxDGEoy45K
+	 U467Hzbs1xFw+O+Fs5uilzSHHzP2B7CLIZud/7Ggq2jsL61vm41uXnNpBmoulU6ssSU5x
+	 FFffRI0NNOb/MDKr8ijIydBcQOeEzcSQzu2N1h1gla6TqUbVaqj7tay4tLA5KMm2mH4uK
+	 ZKyuIrvSGpXEkv7Jdeze9+9iVn1c1HqC6+kO0s7IVkZj8V3AiiyNoYvvsDmACZCzFFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="A5Txi/SS";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nl4rQj04;
+	arc=none smtp.remote-ip=74.125.227.132
+Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FE76606A31A;
-	Thu, 24 Dec 2026 08:36:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5C63606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 08:37:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5C63606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A5Txi/SS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 128B01F000D9;
-	Thu, 24 Dec 2026 08:36:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798101379;
-	bh=bRfGmIMoApjqBx0FIOm43WK9c4T+zHVMxRX6PIZIgD8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=A5Txi/SSOSX+MlePkgAOjQXp6I8D5XVdfCoDzuItrEdv+vwDwVqlo/ScF4ZVNeGjm
-	 NF92EPp4Zihr39oNa2dP4XbJWYuUxSNNBfwya0DJq0XVINHolurWqHxfPocgnJy5Ki
-	 8wSVNIbivf3Sudh30Rbo09huCIKkZgvvBqD2u/89JtYFO0tzci3mD7nQdt81t4VjWG
-	 T/a8uIhhzsVAmECxAp9w3UqIGK81EUuhOwsB6gPjJ/JGppDH2QWM6r5M/nRjIiYAt2
-	 GsP+wHk58BJnUI/I8KFcRcNRkJYHLSvTjiL1vOOLLNVK75tSLgiJ5gNg951hfvz9Wi
-	 HVS8HvnzGfx2w==
-Subject:
- Re: [PATCH net-next v7] mctp i2c: add sysfs control for mux child netdevs
-From: netdev-bot+sashiko@kernel.org
-To: kenny_hsieh@jabil.com
-Cc: netdev@vger.kernel.org, jk@codeconstruct.com.au, matt@codeconstruct.com.au,
- andi.shyti@kernel.org, peda@lysator.liu.se, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 24 Dec 2026 08:36:18 +0000
-Message-ID: <179810137864.179043.5098738201634974812@kernel.org>
-In-Reply-To: <20261221083509.162474-1-kenny_hsieh@jabil.com>
-References: <20261221083509.162474-1-kenny_hsieh@jabil.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nl4rQj04
+Received: by mail-pj2-f4.google.com with SMTP id 98e67ed59e1d1-3bbad9b8468so1029701a91.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 00:37:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798101478; x=1798706278; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4TV7jJyJVXwduXckhxGhuREq7kv2jH9N26hPBEdn1NE=;
+        b=nl4rQj04Io5zqkO8Cg87EXawr14p42jFdtmWcRZBYX1kv3bSvJNYe53HKOeaMyfL/M
+         vme/ZFhEuCT5hE70QPU6dqIj03+cp2KJtNWNH1etJozStta09V625Gz8hvAu9VV2q2WM
+         IA7Ei7XBAuC2HKeAtaSMVNyKmuS4fYylUxplxCXl/f53ZeBahnEde0iR816hKVdsrmcx
+         lv+Un+xvT5Ppy5s2lZSZ9/jfyaA94V8waO4gI552Or7KFS9dqSDYNsQICHQkjejSE0IB
+         gHFfNhyn3ADNwTaKGUb0QQ9iPpVnQpu1ueEFHFfi/Tfb29VaCsYchgdEy8/4Lh1/XpKS
+         uTLA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798101478; x=1798706278;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4TV7jJyJVXwduXckhxGhuREq7kv2jH9N26hPBEdn1NE=;
+        b=rbuzfM8sAPHPxPFI7dP6q5do5lvMQ8BfcfcmzmeTRsrVCO3bMFQ25O9haXLpa+2uvv
+         luMTrBATVp0afMfdJe9z8Uy9GV2QO7PQgvz9usUW+b6fAUOu4cK8s67qexnQcpbRhYMq
+         nkJkBfHfwqyyiQZHSSSIx7MpvyJ4d0N/pTF9a154oeuOcSU6XVxqKqpBBh6lxs1a1hmr
+         GtiLmMOLLCMf8ozbBt0CnD7Alx8Tq2C3mZIv0elGYvCoSIzPWgiOhsH5HKMEkb4GF7y0
+         mYBObIBRbnNUENlXOIwKXnOY023ek5c1yoB/GG2YXJ43juDd0hcBalmiLRRIuPGpeQTH
+         j7UA==
+X-Forwarded-Encrypted: i=1; AL+hErFjp/UgR0uCOtqOtBRQqJhL3OHsUPPdR1ANybLlBbgxy9P9AGupTOSw1r4E8UqQ5J1RjWNHZDLyKOLy+8k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGzBKPYVE7KpNXZrsHK/OWKYvXlf4AtHj3rfWFuWhSui3Rm5icD
+	DK8kOufIOOHj/hiId3V+dkrM4AawzoOuF8A6zVYqY3CiZcFynzfITdJn
+X-Gm-Gg: AZFdTZfGz5dWVxAGlmnX8TWyEYcK2F3foi28XQx++y2EfgjEk+RyU+E2ZXzRa+GuZRN
+	uDl0psDqBqM/DVoOcsWEio1rCl0JuuhOX1Ly8dyJY+KDsWBO19Hdbs9mXD+SKCOoaAF1i8qFv+X
+	TXngS24q+onYgP2093fProtcUOExGX7W+HKx8rCswCWAC2P+aCZvnixeir/r9lumhZfc+LpC0I+
+	owSyIVeZFFhv0caiHVoS02oKDhbuv72nDQrKMQ4RTq78myIuTASFPm6Co7oD8VBHAGxaZNjGqEK
+	+dW/WHL9FA/SpZaVs+MWJP/dp2Yx3vOo0gYhYWLDuo7txuPhKZ7FkIVxpE0cr1hXq3dgVkzXGb3
+	XxtkqtoEexXewFJsoqk63KvqcS22x8HVDpww3bFoBqbOTPq41Od0sjOnY0wPb1ACs8ZqNkokW8B
+	q8SJ8A2hvKBNdILRX+F5Dq7oWNm62eeOE6AAIFmuCgqyzqdHxDTgtcr3P0xGuaC+d6OY/bccGVY
+	GuVK/1GOBsn2vcmDVrRaJZdCeO0uFydpVPpNc0oAnSVW4egDxqGMeOoYGH8twHYZlnCsvOwBmve
+	43SaKbAqKAXAEJXo1dkAjbKzR8+FH3WI18PnYGyjMEZfaIPOwF3v8FmYZCw9B0p3OZ5NiER4lHs
+	0/QD3/KS4+LT3KLOwiRi8REuYEEFJchWc934Vc59tu3Y9YdQoR/1K2LFi0M0EZvYm2Sp9XzahR9
+	Srpm/KuBQRUZAznb1SuSdXXUhwT9A68gHYNHcgFrWR
+X-Received: by 2002:a17:90b:3c02:b0:3b9:736f:d6ed with SMTP id 98e67ed59e1d1-3bbbaed25acmr5672402a91.2.1798101478011;
+        Thu, 24 Dec 2026 00:37:58 -0800 (PST)
+Received: from localhost.localdomain ([76.91.113.9])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba0b0f367sm17623786a91.4.2026.12.24.00.37.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 00:37:57 -0800 (PST)
+From: Hungyu Lin <dennylin0707@gmail.com>
+To: Christian Brauner <brauner@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Jeff Layton <jlayton@kernel.org>,
+	Chuck Lever <cel@kernel.org>
+Cc: Alexander Mikhalitsyn <alex@amutable.com>,
+	Jan Kara <jack@suse.cz>,
+	Alexander Aring <alex.aring@gmail.com>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	linux-fsdevel@vger.kernel.org,
+	linux-serial@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hungyu Lin <dennylin0707@gmail.com>
+Subject: [PATCH v3] fcntl: store the thread group's pid as the file owner
+Date: Thu, 24 Dec 2026 08:37:26 +0000
+Message-ID: <20261224083726.13969-1-dennylin0707@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,231 +116,168 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+F_SETOWN accepts the ID of any thread and stores it as PIDTYPE_TGID,
+and F_NOTIFY and F_SETLEASE store task_pid(current) as PIDTYPE_TGID.
+Signals then go to the whole process, but the owner is still that
+thread:
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 2
+  thread 2 (not the leader)          thread 1 (the leader)
+  fcntl(fd, F_SETLEASE, F_RDLCK)
+                                     fcntl(fd, F_GETOWN)
+                                       returns 0
+  pthread_exit()
+                                     another process opens the file
+                                     for writing: the lease is broken,
+                                     no SIGIO
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Since commit cc4a3f885e8f ("fcntl: make F_GETOWN(EX) return 0 on dead
+owner task"), f_getown() and f_getown_ex() report the owner only if
+pid_task(pid, pid_type) finds a task. For PIDTYPE_TGID this finds a
+task only when the pid is a thread group ID. So F_GETOWN, F_GETOWN_EX
+and SIOCGPGRP return 0 for such an owner, which says that no signal
+will be sent. But send_sigio() and send_sigurg() look a PIDTYPE_TGID
+owner up with PIDTYPE_PID and keep sending signals to the process.
+Once that thread exits, send_sigio() finds no task, and the process
+gets no more signals from the file although the lease or the dnotify
+watch is still in place.
 
-- [Medium] This patch fixes real bugs that predate it, but it ships them
-  inside a net-next feature patch with no Fixes: tag.
-- [Medium] A sysfs write can create an MCTP netdev for an adapter whose
-  device_add() has not finished.
-- [Low] The commit message says "The notifier also checks every
-  controller on an adapter's root, not just the first, since two…
-- [Low] The new ABI doc describes EEXIST and ENODEV as per-controller
-  conditions ("already has a network device on this controller", "has…
+Store the thread group's pid instead. f_setown() replaces the pid of a
+thread with the pid of its thread group, and so does f_setown_ex() for
+F_OWNER_PID. F_NOTIFY, F_SETLEASE, tty and tun use task_tgid(current).
+Commit 019191342fec ("signal: Use PIDTYPE_TGID to clearly store where
+file signals will be sent") already noted that task_tgid would be
+appropriate here.
 
---
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: cc4a3f885e8f ("fcntl: make F_GETOWN(EX) return 0 on dead owner task")
+Cc: stable@vger.kernel.org
+Suggested-by: Alexander Mikhalitsyn <alex@amutable.com>
+Reviewed-by: Pavel Tikhomirov <ptikhomirov@virtuozzo.com>
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+---
+Changes in v3:
+- F_SETOWN_EX(F_OWNER_PID) with the ID of a thread now uses the pid of
+  its thread group, as F_SETOWN does, instead of failing with -EINVAL
+  (Pavel)
+- Link to v2: https://lore.kernel.org/r/20261218103344.46366-1-dennylin0707@gmail.com
 
-mctp i2c: add sysfs control for mux child netdevs
+Changes in v2:
+- Store the thread group's pid when the owner is set, instead of changing
+  the lookup in F_GETOWN(EX) (Alexander)
+- F_SETOWN_EX(F_OWNER_PID) with the ID of a thread that is not a thread
+  group leader now fails with -EINVAL
+- Link to v1: https://lore.kernel.org/r/20261209112917.29044-1-dennylin0707@gmail.com
 
-This patch adds write-only add_mctp_controller and remove_mctp_controller
-sysfs attributes to the mctp-i2c controller device. Userspace can use them
-to create or remove MCTP netdevs for busses in the controller's mux tree
-that have no devicetree node.
+ drivers/net/tun.c           |  2 +-
+ drivers/tty/tty_io.c        |  2 +-
+ fs/fcntl.c                  | 24 ++++++++++++++++++++++--
+ fs/locks.c                  |  2 +-
+ fs/notify/dnotify/dnotify.c |  2 +-
+ 5 files changed, 26 insertions(+), 6 deletions(-)
 
-It also makes mctp_i2c_add_netdev() skip adapters that already have a
-netdev, handles BUS_NOTIFY_REMOVED_DEVICE, and removes netdevs on every
-controller that shares a root. It also reverses the order in which the
-notifier and the driver are registered.
-
-> mctp_i2c_add_netdev() now skips an adapter that already has a netdev.
-> An adapter can be reached twice: by the probe walk and then by its own
-> add notifier, or by a sysfs write that lands before that notifier.
-> The notifier also handles BUS_NOTIFY_REMOVED_DEVICE, since the probe
-> walk or a sysfs write can add a netdev after BUS_NOTIFY_DEL_DEVICE.
-> Both changes also close races between the probe walk and the notifier
-> that predate this patch.
-
-[Severity: Medium]
-Would it be better to send these fixes to net as a separate patch with a
-Fixes: tag?
-
-Three changes fix older bugs: the duplicate-adapter skip in
-mctp_i2c_add_netdev(), the new BUS_NOTIFY_REMOVED_DEVICE case in
-mctp_i2c_notifier_call(), and the removed break in mctp_i2c_notify_del().
-The code they fix all comes from commit f5b8abf9fc3d ("mctp i2c: MCTP I2C
-binding driver").
-
-Two of the older bugs leak a netdev that holds a reference on adap->dev.
-
-In the first, the probe walk in
-mctp_i2c_probe()->i2c_for_each_dev(mctp_i2c_client_try_attach) can reach
-an adapter after device_del() has sent BUS_NOTIFY_DEL_DEVICE. This can
-happen before bus_remove_device() has taken the adapter off the bus
-klist.
-
-In the second, the old mctp_i2c_notify_del() stopped at the first mcli
-on the root. mctp_i2c_probe() uses list_add(), so a controller probed
-later sits at the head of driver_clients. It then hides the netdev of an
-earlier controller.
-
-In both cases i2c_del_adapter() waits forever in
-wait_for_completion(&adap->dev_released).
-
-Without a Fixes: tag, stable kernels won't pick these fixes up. A
-backport would also have to carry the new sysfs ABI.
-
-> The notifier also checks every controller on an adapter's root, not
-> just the first, since two controllers can share a root.
-
-[Severity: Low]
-Is this accurate for the add path? Only mctp_i2c_notify_del() changed.
-mctp_i2c_notify_add() still stops at the first match:
-
-drivers/net/mctp/mctp-i2c.c:mctp_i2c_notify_add() {
-	...
-	list_for_each_entry(m, &driver_clients, list) {
-		if (m->client->adapter == root) {
-			mcli = m;
-			break;
-		}
-	}
-	...
-}
-
-So an adapter added at runtime with the mctp-controller property still
-goes only to the most recently probed controller on that root.
-
-The v6 changelog limited this to "when an adapter goes away", but that
-qualifier is gone from the final commit message. Could the message say
-that this only applies to removal?
-
-> diff --git a/Documentation/ABI/testing/sysfs-bus-i2c-devices-mctp b/Documentation/ABI/testing/sysfs-bus-i2c-devices-mctp
-> new file mode 100644
-> index 0000000000000..eab8ed8681107
-> --- /dev/null
-> +++ b/Documentation/ABI/testing/sysfs-bus-i2c-devices-mctp
-> @@ -0,0 +1,31 @@
-> +What:		/sys/bus/i2c/devices/<bus>-<addr>/add_mctp_controller
-> +What:		/sys/bus/i2c/devices/<bus>-<addr>/remove_mctp_controller
-> +Date:		December 2026
-> +KernelVersion:	7.5
-> +Contact:	Kenny Hsieh <kenny_hsieh@jabil.com>
-> +Description:
-> +		Write-only, on each bound mctp-i2c-controller device.
-> +
-> +		Writing an I2C bus name such as "i2c-30" to add_mctp_controller
-> +		creates an MCTP network device for that bus, and writing it to
-> +		remove_mctp_controller removes it. The bus must be the
-> +		controller's root bus or a mux child below it. Adding a bus
-> +		that already has a network device on this controller fails
-> +		with EEXIST, and removing one that has none on this
-> +		controller fails with ENODEV.
-
-[Severity: Low]
-Do these error semantics still hold when two controllers share a root?
-The netdev name depends only on the adapter:
-
-drivers/net/mctp/mctp-i2c.c:mctp_i2c_add_netdev() {
-	...
-	snprintf(namebuf, sizeof(namebuf), "mctpi2c%d", adap->nr);
-	...
-}
-
-The comment this patch adds to mctp_i2c_notify_del() says several
-controllers can share a root.
-
-Say controller A already owns the netdev for i2c-30, and "i2c-30" is
-then written to add_mctp_controller on controller B in the same netns.
-mctp_i2c_find_dev(mcliB, adap) finds nothing, so mctp_i2c_add_netdev()
-does the following:
-
-- allocates a netdev
-- starts a tx kthread
-- briefly links the midev into mcliB->devs
-- calls mctp_register_netdev()
-
-mctp_register_netdev() fails on the name clash. The function then logs a
-dev_err, unwinds and returns -EEXIST.
-
-Userspace can't tell this EEXIST from the documented "already has a
-network device on this controller" case. A remove on B then returns
-ENODEV.
-
-If the writer is in a different netns, the names don't clash. A second
-netdev is then created for the same physical bus under controller B.
-
-Should the ABI doc cover these cases?
-
-[ ... ]
-
-> diff --git a/drivers/net/mctp/mctp-i2c.c b/drivers/net/mctp/mctp-i2c.c
-> index f9a8c4e829e66..fc3a164b3e6bd 100644
-> --- a/drivers/net/mctp/mctp-i2c.c
-> +++ b/drivers/net/mctp/mctp-i2c.c
-
-[ ... ]
-
-> @@ -1117,6 +1128,79 @@ static void mctp_i2c_remove(struct i2c_client *client)
->  	mutex_unlock(&driver_clients_lock);
->  }
->  
-> +/* Returns the named adapter in mcli's mux tree, with a reference held */
-> +static struct i2c_adapter *mctp_i2c_find_named(struct mctp_i2c_client *mcli,
-> +					       const char *name)
-> +{
-> +	struct i2c_adapter *adap = NULL, *root = NULL;
-> +	struct device *dev;
-> +
-> +	dev = bus_find_device_by_name(&i2c_bus_type, NULL, name);
-
-[Severity: Medium]
-Can this find an adapter whose device_add() hasn't finished yet?
-
-device_add() calls bus_add_device(), which links the device into
-klist_devices. That happens before dpm_sysfs_add() and before
-BUS_NOTIFY_ADD_DEVICE is sent.
-
-At that point dev->type and the parent are already set. So
-mctp_i2c_get_adapter() and the root check both pass, and
-mctp_i2c_midev_init() takes get_device(&adap->dev).
-
-If dpm_sysfs_add() then fails, device_add() unwinds like this:
-
-device_add()
-  bus_add_device()
-  dpm_sysfs_add() fails
-    goto DPMError
-      bus_remove_device()
-
-That path sends neither BUS_NOTIFY_DEL_DEVICE nor
-BUS_NOTIFY_REMOVED_DEVICE. So mctp_i2c_notify_del() never runs, and the
-reference held by the midev is never dropped.
-
-On its error path, i2c_register_adapter() then does:
-
-	init_completion(&adap->dev_released);
-	put_device(&adap->dev);
-	wait_for_completion(&adap->dev_released);
-
-Would that wait forever? The netdev would also stay registered against
-an adapter that is being torn down.
-
-Before this patch only the probe walk could reach this window, and only
-during controller probe. With the new attribute, a CAP_NET_ADMIN writer
-can target any adapter in the tree at any time. One example is while a
-mux is being created through new_device.
-
-> +	if (!dev)
-> +		return ERR_PTR(-ENODEV);
-> +
-> +	adap = mctp_i2c_get_adapter(dev, &root);
-> +	if (!adap || root != mcli->client->adapter) {
-> +		put_device(dev);
-> +		return ERR_PTR(-EINVAL);
-> +	}
-> +	return adap;
-> +}
-
-[ ... ]
-
+diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+index b381e5c194f9..94709e42b400 100644
+--- a/drivers/net/tun.c
++++ b/drivers/net/tun.c
+@@ -3625,7 +3625,7 @@ static int tun_chr_fasync(int fd, struct file *file, int on)
+ 		goto out;
+ 
+ 	if (on) {
+-		__f_setown(file, task_pid(current), PIDTYPE_TGID, 0);
++		__f_setown(file, task_tgid(current), PIDTYPE_TGID, 0);
+ 		tfile->flags |= TUN_FASYNC;
+ 	} else
+ 		tfile->flags &= ~TUN_FASYNC;
+diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
+index 71db0a15b298..3db4f5d8b19e 100644
+--- a/drivers/tty/tty_io.c
++++ b/drivers/tty/tty_io.c
+@@ -2224,7 +2224,7 @@ static int __tty_fasync(int fd, struct file *filp, int on)
+ 			pid = tty->ctrl.pgrp;
+ 			type = PIDTYPE_PGID;
+ 		} else {
+-			pid = task_pid(current);
++			pid = task_tgid(current);
+ 			type = PIDTYPE_TGID;
+ 		}
+ 		get_pid(pid);
+diff --git a/fs/fcntl.c b/fs/fcntl.c
+index d83c3f929bc6..4ee4656a141b 100644
+--- a/fs/fcntl.c
++++ b/fs/fcntl.c
+@@ -150,6 +150,21 @@ void __f_setown(struct file *filp, struct pid *pid, enum pid_type type,
+ }
+ EXPORT_SYMBOL(__f_setown);
+ 
++/*
++ * F_SETOWN and SIOCSPGRP name a process, but have always accepted the ID of
++ * any of its threads. Use the thread group's pid instead, so that the owner
++ * stays valid for as long as the process lives, and F_GETOWN reports the
++ * process ID.
++ *
++ * Must be called under rcu_read_lock().
++ */
++static struct pid *f_owner_tgid(struct pid *pid)
++{
++	struct task_struct *task = pid_task(pid, PIDTYPE_PID);
++
++	return task ? task_tgid(task) : pid;
++}
++
+ int f_setown(struct file *filp, int who, int force)
+ {
+ 	enum pid_type type;
+@@ -177,6 +192,8 @@ int f_setown(struct file *filp, int who, int force)
+ 		pid = find_vpid(who);
+ 		if (!pid)
+ 			ret = -ESRCH;
++		else if (type == PIDTYPE_TGID)
++			pid = f_owner_tgid(pid);
+ 	}
+ 
+ 	if (!ret)
+@@ -250,8 +267,11 @@ static int f_setown_ex(struct file *filp, unsigned long arg)
+ 	pid = find_vpid(owner.pid);
+ 	if (owner.pid && !pid)
+ 		ret = -ESRCH;
+-	else
+-		 __f_setown(filp, pid, type, 1);
++	else if (pid && type == PIDTYPE_TGID)
++		pid = f_owner_tgid(pid);
++
++	if (!ret)
++		__f_setown(filp, pid, type, 1);
+ 	rcu_read_unlock();
+ 
+ 	return ret;
+diff --git a/fs/locks.c b/fs/locks.c
+index 9968ad600756..b00e4d81a5b6 100644
+--- a/fs/locks.c
++++ b/fs/locks.c
+@@ -592,7 +592,7 @@ lease_setup(struct file_lease *fl, void **priv)
+ 	if (!fasync_insert_entry(fa->fa_fd, filp, &fl->fl_fasync, fa))
+ 		*priv = NULL;
+ 
+-	__f_setown(filp, task_pid(current), PIDTYPE_TGID, 0);
++	__f_setown(filp, task_tgid(current), PIDTYPE_TGID, 0);
+ }
+ 
+ /**
+diff --git a/fs/notify/dnotify/dnotify.c b/fs/notify/dnotify/dnotify.c
+index 9fb73bafd41d..862960cd0cec 100644
+--- a/fs/notify/dnotify/dnotify.c
++++ b/fs/notify/dnotify/dnotify.c
+@@ -366,7 +366,7 @@ int fcntl_dirnotify(int fd, struct file *filp, unsigned int arg)
+ 		goto out;
+ 	}
+ 
+-	__f_setown(filp, task_pid(current), PIDTYPE_TGID, 0);
++	__f_setown(filp, task_tgid(current), PIDTYPE_TGID, 0);
+ 
+ 	error = attach_dn(dn, dn_mark, id, fd, filp, mask);
+ 	/* !error means that we attached the dn to the dn_mark, so don't free it */
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221083509.162474-1-kenny_hsieh%40jabil.com
+2.43.0
+
