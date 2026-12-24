@@ -1,54 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.139
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798112085;
-	b=N+q3pMm9gKuCN38M+eFK0UcTvvAB+PuCokUTSb2ywXtoygQ8NRPN3Jzr+GX+sr7/m3Rf
-	 e3Hext4QX2bTwSqqUowFT0wogqOAsxTA/D2QR2pttQ55cfM1xR4a5oPyGjzmkxnt21tWI
-	 oaXsVUSOK6r8+otN8VeSV+rYREMn9ddq3Y5ZJbjvKQHHWr0sDI7cboLNoBpku2g6zaXe+
-	 i17XOFWy338LonQKWn6OOkP5w3o2m8/5OENOr5+BzGSZiGMtfgIoEDEJbGtgECJjMxBkX
-	 v6GPhgvcrlkkZ7sXDPHsTnIOx8h2jphT/ZKPYwjpuMrekQkSSS+0KM5N+ZmFiVdcBzA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798112085;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=M3LNxfiewdD6jdrUfKHcqRlGokoFC3TPlpXK+i9h6jE=;
-	b=ilanC5ROTA4YvJpiV8qRG5HsjtEmhx/qcZoP2Mjhipl+bh0SmjsTGst5L7qz/4JI9bmU
-	 7Az1lGGt3miWOaK2vL8ox04dihI2+7N7qmvahjxSidVyC+Z7ZYDidjwpPcRfhMtOZTp1h
-	 8xESW4mghCmdZQlPdB25BKB0oEk7S6j6KxAWI/ZJyfKOdlhcN/J3/GjX3Hpnh20sZBrk0
-	 uGKppdEDivpzE4WUzl7Pvapcyww4skcbIXFImP6xSkUaJx1W++DCfYJ4Q+/RSboeMevnd
-	 ckW+6wzFbu368YcFSUfuiKtAb/uLzE1EAAKxH+32JyqSlwMFABSbgqfcXPhJjZKvZFg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.139
-Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798112125;
+	b=OFT9YKzhRmTCEwGUihYY0+9SPp2O1IrMCc4AYaB6Pv6qzQXidDhNIwbs34BJDYnb8nWx
+	 5K4qFv8ui3PZrv2MCZ2qjl+Gb5TfleCxOQDTo5kriP7WYFvJO4L2wzpvzLw1NjEDXlZp1
+	 MS+u25dUlgLEHc21lLbCGvBEuDV0/vstpy8BuddQnLFkh/9WGplOtWWNpGmIbi/gt8Ult
+	 YQSQUDWdXpHoovyoqGWzn6MMCLnk2AGpIBJNpR02VFWG/TFhA8ELNZKSyACiKD9Sz4F+w
+	 3855+hK7CtV4KWQgwLYGzD0PI8lSQgXzuccmGgX4ghDugQI3ER3g66unUKkC277Zb8g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798112125;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=euyI0gXdItaKYOk+Wyyi/UA+DTtbGZ6ehlTsTMdzMyQ=;
+	b=A9b2Nfj0Cq2ys0wkuRPWcuyBXj1MOKL4282FyBijx0NUIByrSJxOS0Ln+be2ZZG7Ggtm
+	 fPdYQkb2NFqAZbQczb+089GLBHzjCW2bhNZYW8Q7CJn28GSkzTWYHHsPVWsDMMm8O4bVU
+	 bXIwQsEUWlxHBuzYg5yd2nZjY7sKDBOPpJO2+Z/wsRZeE+UqNOuTmWlZtvma5Lm/u9tIx
+	 PM2jOF7fg0wNFcg9ZUSX4b119zZSxSfnCahVqHq3Sd55CwXtq8LwEK22GIkW6PnAtVKZG
+	 67cz32C1ovqd2+W+BKw9d2DFf+Pq9mrY37XD8bqtNcwnWnGhonTu2eTOUv0X5QwAccg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oz2MD3A4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BA53606A333;
+	Thu, 24 Dec 2026 11:35:25 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oz2MD3A4
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798112125;
+	b=LvJbQjymVVQpMMOtaz6HicOSMBaLji+LTGW+ZR6SbHFpacZbdOCL0yyPwtrZfQGEIzha
+	 FlwvpMv4vo1mtNwKehUhFEyMJQMS2ueGdGIlXhsb7mFPE3k8HbavPpflKzAfNuRTYgEWr
+	 6uXMvhiLn+iKoc3cH+oI+0yySb+0hQ8Xv/r3CINuLGHMrJwCDXAslVwrM9NWShMI3uDYE
+	 FBH0v0au4DjlbWwzFAKJL2xXYNuZUksY5XGaq6BEOiGMxHRoFsgzU8rCTmXJqEMc10Yka
+	 E1JXQz10H+zzQik6akINoZQ2+m/Acnv2ex0kNlveTOaJDbYNCDLrOCJatTdm4OI+8OA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798112125;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=euyI0gXdItaKYOk+Wyyi/UA+DTtbGZ6ehlTsTMdzMyQ=;
+	b=QPW0nbmGLbRMfMCOMgf0/4q4bVcbIrbvBjjtwhG7zTckSPC1Nv6UKT35Ca861DSomR1C
+	 7TcyG3vpjacCiaf980qeygxwsO8bu2VIWtBSiP1GaTOr4klwA2lRoo9nGUCxHbnOFQvGa
+	 0eOC8MRA6wpjT0N6woOk8OUAc1gvxoHfm7efX8HbwN7MfU2TlDOy2TeWebd6MvuDnTHHF
+	 I2V5T2lbdT655aZWhnv+pOIkXXB6iWlMtCd1owTcK9jbUO7Bw8xrgghv88zaNiaaPAlE0
+	 ngSkPy2TryBp7wTOXmnFGTxk6LhxdHtHGw5lspqXwb8uWGDZtyeLypHTuMLd6IlINkw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F693606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:34:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F693606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo2-f11.google.com with SMTP id 46e09a7af769-863208c7496so1041007a34.0
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 03:34:44 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798112084; x=1798716884;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=M3LNxfiewdD6jdrUfKHcqRlGokoFC3TPlpXK+i9h6jE=;
-        b=icUqTmF8CslUPJkx8qDjnYzGrQrKkaz5Px5FoGjdLWZ2+uSsaZ03B4XWVJczozL08Q
-         Jy0qafDeuEHUHAnWFX+AorHCalcYyn5+zgjb4gWDzWCGOWCHQxJ86tatpODhW3GglBto
-         ybEtWZqcc6hjSlmiDS6VeNQl/r3OxN2VzA8+a87RJwbTwzTMxIzgAt4UVD1JA4eSX+Jy
-         apZNF2eJeuVu/nk+AJXOA+bGFv/g3X5Z4wa5X6ZIBQB8zEwodnjXFSkVZDoNPlBmlpEW
-         OSyXMZ4d9YlrMGjJGu7S+XTooipgT0mg1OX72MW7KSG8BKj5nTfgsemfc4XEEiV9bqip
-         kKPg==
-X-Forwarded-Encrypted: i=1; AL+hErGm0/rfwOMXz/UYC3QXhiZ1kr6D/qioyzClyo0xu/J+r523egupkYgc5W+pDv4W1BtI39rqaPcupR4DoZc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGhrP+0ZuMOYkWhwbFj2Kpir6uWKf2uCoPJ52qtv7qnXy8XKcQr
-	Zkjf06BgXsKOsMqTv9JQySUj8KNSAobChxj6AZj2XmS4JlOOyUJ0iw8GDN9mqmGbu5F/mVhUEu1
-	ObEQhPla5kEPEjdxYK80xHpkiWkxF8GhRiWVCaz3Ede6lX09ekq0bcCWkdgg=
+	by smtp.kernel.org (Postfix) with ESMTPS id B441E1F000DA;
+	Thu, 24 Dec 2026 11:35:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798112125;
+	bh=euyI0gXdItaKYOk+Wyyi/UA+DTtbGZ6ehlTsTMdzMyQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Oz2MD3A44iHk3yWcs1mNrVICKDUmh4Xjt1q/fewWRn2sah/fYwUzSQB/F5vx6u20C
+	 hEfTMZZjhHa65k7IKUM4n1pFbRtzz7CP4fhC1yqNiabK65lfOKMtl0E7iTJAP933TF
+	 0auFelmk/ZIZu0Xwrhphhoud/eSeJn8LQ+qBiCYm70D8Df/dah3XgVW8h3DVpN3oBG
+	 ThRzCT11t+zDnHLRPKVzBEyO6LAhyGqCsx4xsNoSk4JvWr0trJfEd4xCpMeB0Nufqv
+	 cm+etOkmcIW33dK85mLOmkbjqwDJNVTzIarek6EBH/7qNX6pO84DNhwDRrSrTnr5vr
+	 UXIUqVoTwF0JA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 44A7C574ED;
+	Thu, 24 Dec 2026 11:35:24 +0000 (UTC)
+From: Bobek Brzeczyszczykiewicz via B4 Relay <devnull+admin.roadbobek.com@kernel.org>
+Date: Thu, 24 Dec 2026 22:36:32 +1100
+Subject: [PATCH v4 1/3] usb: musb: sunxi: Assert reset before deasserting
+ on init
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,136 +83,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:5395:b0:588:840a:e3c8 with SMTP id
- 5614622812f47-5899a49810dmr7730555b6e.4.1798112084065; Thu, 24 Dec 2026
- 03:34:44 -0800 (PST)
-Date: Thu, 24 Dec 2026 03:34:44 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2d0354.814921c8.554b7.0003.GAE@google.com>
-Subject: [syzbot] [nilfs?] WARNING in nilfs_btree_assign (4)
-From: syzbot <syzbot+fe82ed06173461b15f1f@syzkaller.appspotmail.com>
-To: akpm@linux-foundation.org, konishi.ryusuke@gmail.com, 
-	konishi.ryusuke@lab.ntt.co.jp, linux-kernel@vger.kernel.org, 
-	linux-nilfs@vger.kernel.org, sato.koji@lab.ntt.co.jp, slava@dubeyko.com, 
-	syzkaller-bugs@googlegroups.com, torvalds@linux-foundation.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261224-usb-sunxi-reset-fix-v4-1-efb9ae349374@roadbobek.com>
+References: <20261224-usb-sunxi-reset-fix-v4-0-efb9ae349374@roadbobek.com>
+In-Reply-To: <20261224-usb-sunxi-reset-fix-v4-0-efb9ae349374@roadbobek.com>
+To: Bin Liu <b-liu@ti.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, Felipe Balbi <balbi@ti.com>, 
+ Hans de Goede <hansg@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Maxime Ripard <mripard@kernel.org>, 
+ Kishon Vijay Abraham I <kishon@kernel.org>, 
+ Andre Przywara <andre.przywara@arm.com>
+Cc: linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ linux-phy@lists.infradead.org, 
+ Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798112191; l=1569;
+ i=admin@roadbobek.com; s=20261117; h=from:subject:message-id;
+ bh=ilCrEp7emiLSkzCmQW2zDfumaz9IBAqmb66/rXOFdTI=;
+ b=N+SHP+Hcj3ZNl86pVHAm6pBIxlAacIS8vwC+YWvjxW+u2O8yZclYqZexAG7QRgsBrEForZIOt
+ gSQEMulec5MCYS3jmc52diVdsYm2cDumplOLsWNbXA1I1QrJohcLU1j
+X-Developer-Key: i=admin@roadbobek.com; a=ed25519;
+ pk=TcWSTwITMylwCZLYbw80sv2LQx1zButqiT90TFVvhas=
+X-Endpoint-Received: by B4 Relay for admin@roadbobek.com/20261117 with
+ auth_id=1548
+X-Original-From: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
+Reply-To: admin@roadbobek.com
+Content-Transfer-Encoding: 7bit
 
-Hello,
+From: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
 
-syzbot found the following issue on:
+When a bootloader such as U-Boot (for example with
+CONFIG_USB_MUSB_HOST=y) initializes MUSB and boots Linux without
+stopping USB first, the controller reset line is already deasserted at
+probe time.
 
-HEAD commit:    204d9a62039b Merge tag 'liveupdate-v7.5-rc1' of git://git...
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=158c4f73580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=b16324d7008ca785
-dashboard link: https://syzkaller.appspot.com/bug?extid=fe82ed06173461b15f1f
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=167897b5580000
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=10004583580000
+In that case reset_control_deassert() in sunxi_musb_init() is a no-op
+and stale MUSB register state persists across boot. On Allwinner A33,
+MUSB stays wedged in a_wait_bcon with DevCtl=0x99, Power=0xf0, and a
+frozen Frame counter even across hot-unplug and replug.
 
-Downloadable assets:
-disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-204d9a62.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/0b3d27d36c59/vmlinux-204d9a62.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/d36839cd6cdf/bzImage-204d9a62.xz
-mounted in repro: https://storage.googleapis.com/syzbot-assets/9f67cb72e3ae/mount_0.gz
+Assert glue->rst briefly before deasserting it when
+SUNXI_MUSB_FL_HAS_RESET is set so MUSB starts cleanly.
 
-The issue was bisected by AI to:
+Tested on an Allwinner A33 Q8 tablet (Laser MID-786).
 
-commit 17c76b0104e4a6513983777e1a17e0297a12b0c4
-Author: Koji Sato <sato.koji@lab.ntt.co.jp>
-Date:   Tue Apr 7 02:01:24 2009 +0000
-
-    nilfs2: B-tree based block mapping
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=ad26714c-77f6-4013-9050-1f3b29161e0e
-
-AI-generated root cause summary:
-On a corrupted NILFS2 filesystem, a non-root B-tree node P (level >= 1) can pass
-nilfs_btree_node_broken() (which only checks local header fields and intra-node
-key ordering) while its first key P->key[0] does not match the key stored for P
-in its parent node. In nilfs_segctor_scan_file(),
-nilfs_lookup_dirty_node_buffers() runs before collect_data/collect_node invoke
-nilfs_btree_propagate(), so when propagating a dirty child marks a previously
-clean ancestor node P dirty, P bypasses nilfs_btree_propagate() (which converts
--ENOENT to -EINVAL) and is collected directly into sb_payload_buffers by
-nilfs_bmap_lookup_dirty_buffers(). Subsequently, nilfs_btree_assign() looks up P
-using P->key[0] at level + 1, causing nilfs_btree_do_lookup() to return -ENOENT
-and triggering WARN_ON(ret == -ENOENT) at fs/nilfs2/btree.c:2340 instead of
-reporting B-tree corruption (-EINVAL).
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=fe82ed06173461b15f1f
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+fe82ed06173461b15f1f@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 17c76b0104e4 ("nilfs2: B-tree based block mapping")
-
-NILFS (loop0): nilfs_sufile_do_free: segment 9 is already clean
-------------[ cut here ]------------
-ret == -ENOENT
-WARNING: fs/nilfs2/btree.c:2362 at nilfs_btree_assign+0xa97/0xcf0 fs/nilfs2/btree.c:2362, CPU#0: syz.0.20/5837
-Modules linked in:
-CPU: 0 UID: 0 PID: 5837 Comm: syz.0.20 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-RIP: 0010:nilfs_btree_assign+0xa97/0xcf0 fs/nilfs2/btree.c:2362
-Code: 8d 65 d8 5b 41 5c 41 5d 41 5e 41 5f 5d e9 01 69 32 08 cc e8 8b 47 c6 fd 49 bf 00 00 00 00 00 fc ff df eb 9f e8 7a 47 c6 fd 90 <0f> 0b 90 41 be fe ff ff ff 49 bf 00 00 00 00 00 fc ff df eb 84 e8
-RSP: 0018:ffffc9000d497080 EFLAGS: 00010293
-RAX: ffff88803f76cb80 RBX: ffff8880591fd230 RCX: 0000000000000000
-RDX: ffff88803f76cb80 RSI: 00000000fffffffe RDI: 00000000fffffffe
-RBP: ffffc9000d4971b8 R08: ffff88804518fd27 R09: 1ffff11008a31fa4
-R10: dffffc0000000000 R11: ffffed1008a31fa5 R12: 1ffff92001a92e20
-R13: ffffc9000d497560 R14: 00000000fffffffe R15: 0000000000000001
-FS:  00007fbe147dd6c0(0000) GS:ffff88808a733000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 000055c233996138 CR3: 000000004380f000 CR4: 0000000000352ef0
-Call Trace:
- <TASK>
- nilfs_bmap_assign+0x8c/0x160 fs/nilfs2/bmap.c:381
- nilfs_segctor_update_payload_blocknr fs/nilfs2/segment.c:1675 [inline]
- nilfs_segctor_assign fs/nilfs2/segment.c:1709 [inline]
- nilfs_segctor_do_construct+0x4396/0x80e0 fs/nilfs2/segment.c:2210
- nilfs_segctor_construct+0x170/0x690 fs/nilfs2/segment.c:2539
- nilfs_clean_segments+0x6ab/0x1010 fs/nilfs2/segment.c:2651
- nilfs_ioctl_clean_segments fs/nilfs2/ioctl.c:904 [inline]
- nilfs_ioctl+0x2655/0x27b0 fs/nilfs2/ioctl.c:1338
- vfs_ioctl fs/ioctl.c:52 [inline]
- __do_sys_ioctl fs/ioctl.c:604 [inline]
- __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7fbe151a9c99
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007fbe147dd028 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
-RAX: ffffffffffffffda RBX: 00007fbe15436098 RCX: 00007fbe151a9c99
-RDX: 0000200000001a00 RSI: 0000000040786e88 RDI: 0000000000000005
-RBP: 00007fbe1523d203 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007fbe15436130 R14: 00007fbe15436098 R15: 00007ffdb69fa188
- </TASK>
-
-
+Fixes: 132e23775779 ("usb: musb: sunxi: Add support for musb controller in A31 SoC")
+Signed-off-by: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+ drivers/usb/musb/sunxi.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+diff --git a/drivers/usb/musb/sunxi.c b/drivers/usb/musb/sunxi.c
+index a17b1c150626..ea8f3ee9fa50 100644
+--- a/drivers/usb/musb/sunxi.c
++++ b/drivers/usb/musb/sunxi.c
+@@ -9,6 +9,7 @@
+  */
+ 
+ #include <linux/clk.h>
++#include <linux/delay.h>
+ #include <linux/err.h>
+ #include <linux/extcon.h>
+ #include <linux/io.h>
+@@ -239,6 +240,10 @@ static int sunxi_musb_init(struct musb *musb)
+ 		goto error_sram_release;
+ 
+ 	if (test_bit(SUNXI_MUSB_FL_HAS_RESET, &glue->flags)) {
++		ret = reset_control_assert(glue->rst);
++		if (ret)
++			goto error_clk_disable;
++		usleep_range(10, 20);
+ 		ret = reset_control_deassert(glue->rst);
+ 		if (ret)
+ 			goto error_clk_disable;
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+-- 
+2.53.0
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
 
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
