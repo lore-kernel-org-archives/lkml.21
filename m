@@ -1,54 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798101628;
-	b=dzDAdWTptPGLD0x0mwVQsTm56lvdUAQw1MHT1NMlqpEdA3VKyZcO21gv6KvkyhyS7In+
-	 4pJqtkpD9+s+EvSH7tB8tb6VqLF9aOAXS59+Z+nbrlG6GWjNAhzdh0D7PU+4h42+0s1Ld
-	 xSIWMVisYRf4lN25MTztTQfpKZuRevdkbMlyOGRD/vIouyWUhTJAvOLDXU1UsBkCLjv1C
-	 RTJGC8yFJgW8PgarjT66Rx7ICNMCowYtSl0L9e1spUSg2Iz7O53Pe0LgXgyqAaXmq7gy0
-	 CZli4wkauP2vjTOb3GLM+Vbx16zAGoAS2Ki/jPU7Gge4GtBNaI5Jh9U+t7ajcUKPRYg==
+	t=1798101638;
+	b=5ZXXmx2cGaSTzzfe+5e7kQpNUnU/o7VgFzw+v8M3lUvsT12sNlEYMBQlrxGo2UQId8ZG
+	 fCGY5bO/lFoX4E08S2T0OUtWl/LwKeaPQFKW2cmlsaE002MKHBsJQ96wSV/u6sPxZC5ym
+	 t3NgNxYwLfxBxYXCGnFEI87fNQPf2yRPuAK3Hy6DMFZd9pSInhnSQwZo64zozjyQKA/OE
+	 xugOXYTiCM/yZuH5PtcdFV9K07W539Tjlq75/ar4ZXCzi4qYpJR44bQHUOpFaVchH7UpQ
+	 moq0Ech3F1b6mXuPQUsspo2/4UqzQnKmLx1Jzyc5amYC9YuM5pWzKZzPafxkHw1TJjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798101628;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=KdD2PVnQMAOvWyS0RTMVwrgktQy30PO6Ryctb2QWXUg=;
-	b=fV95lNDsTX89CYtuW0JV5xa3e1FBnGN5pxBoWZctyouyz21Q7VvarH7xDinicrLr4NLB
-	 LKea2YrdILdyr14SZ5AC0V3pEY4/d/uRqMPwGoztaUKIRel5Rklfrq9wV5hYDvYzPZBnf
-	 m/zQZXSBs8XArA2qLUzggDAs0snutJNLyCgj967fuwHdqDeJRhLg4FRFeGqUI3V6FiGYn
-	 QM+XonesKpwy+Wpq22/PAOMi3dnfnNLjkbieAyX2cVObkn5Os41V5yczKovwu8Ujvclob
-	 INs+F/4Z9gWzn5E70ZcJstsHs1p3tBUjuyT97ZxTeQZaSYJBtv78TqU4Ep+7pxFIa7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798101638;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=qLpaw0OQbPj622/2xeL4F2KAwoy+s0x1lwjN+qCAA5sPPkPG+lGDTnjqf+zc5sSXTWxI
+	 vyla6634jsJZ9xgsc+iT5Rwf0eFp4nGuaW4VazvVoOF+wVOq88+zQItTb4qOolIzDQEgp
+	 vUQM9NQq5ldLckZMi4T74T88HmyJ9u4NWXDgx2ZLdZXokftgTJrpl1gBxLgA9mZcEwlIc
+	 Dy3q22g69BwKjbz7uEm+5R+C54f+U0a/nIWpypxYMRMWS3gU3nKGm/XV5woMqSfYFrW9m
+	 7uG5E85jKuZoGZEHgpqq6pSSjZx6o2XEPs8+NZ8vhRtwqJcgU7PWf5RYU+qtu7z7dfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DeoD7g+4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lk0fTw32;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20F3F606A31A;
-	Thu, 24 Dec 2026 08:40:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CFB7606A31A;
+	Thu, 24 Dec 2026 08:40:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DeoD7g+4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7ADEB1F000D9;
-	Thu, 24 Dec 2026 08:40:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lk0fTw32
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82C731F000D9;
+	Thu, 24 Dec 2026 08:40:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798101627;
-	bh=KdD2PVnQMAOvWyS0RTMVwrgktQy30PO6Ryctb2QWXUg=;
+	s=k20260515; t=1798101637;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DeoD7g+4+Y6Hp0Seck1SawldjgUXkorO7//FS82000C99DCetdPs4Z/yb+AX49RWO
-	 7rHbXhszArrZkePo/wLiFuJY9EYIe/FKeabSs0y4+94HaCdzEq+di5KLNkF/caIQ2m
-	 AFhijJmEfbNTQPUQGWuPbhcipo/CgWjPX8js/G7THvKEsEbkzQcaGCcP1W1NPgSLRm
-	 GcjegUa+RjKlgcumTg41kcl5xwIrle7yMGGDfxJuFYRTQ70CkVgwPM5IIxDHBVFlMO
-	 Ir4O9s9Q4odwQ6LxNKkTsdISKTCuzHNG31LMlCNBhcO0OvPxPTU2XDt3m87d6ZPdBL
-	 2Ka21jDrA7NiQ==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Eren Sen <contact.sen.eren@gmail.com>
-Cc: rostedt@goodmis.org, mathieu.desnoyers@efficios.com, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] tracefs: make the root inode a tracefs_inode
-Date: Thu, 24 Dec 2026 17:40:24 +0900
-Message-ID: <undine-1798101624632331510-d9ba1302f70ae1b5@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261222095423.5255-1-contact.sen.eren@gmail.com>
-References: <20261222095423.5255-1-contact.sen.eren@gmail.com>
+	b=lk0fTw32EF6kdOcWtbJhjTjm0Gja3xvBHJvsyZQE/F+q2r7nr/NqWZdHq30M8lIE8
+	 XDH/iml1Rhy9HmT9uWUIhqGg7q7dmn6EDKFBxt26k19tPesbayZvKpfMvsfPA/1zyz
+	 aubnYt3jhE/Mrhbq5hX2tIfhE0Vzntxt5iWSzaQhA9PAQKFO0pM8V6kzIDBdSGXebg
+	 YU/uqf2ITXgxfTrxQnpMQpboJ62s8ww4UCCccJBgeNuNvocPtc3u5rcGtF2ikIrhCx
+	 HGd4OvQZNSJOFLM7n9CA3AqLZb/YggX/7IrYBT2x0+dGrDQu96aq9dqOCRsbmr0sRn
+	 ygBVp08SX3hEA==
+From: netdev-bot+sinfo@kernel.org
+To: Hungyu Lin <dennylin0707@gmail.com>
+Cc: Christian Brauner <brauner@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>, Jeff Layton <jlayton@kernel.org>,
+ Chuck Lever <cel@kernel.org>, Alexander Mikhalitsyn <alex@amutable.com>,
+ Jan Kara <jack@suse.cz>, Alexander Aring <alex.aring@gmail.com>,
+ Amir Goldstein <amir73il@gmail.com>,
+ Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>,
+ Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+ Jason Wang <jasowangio@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ linux-fsdevel@vger.kernel.org, linux-serial@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] fcntl: store the thread group's pid as the file owner
+Date: Thu, 24 Dec 2026 08:40:36 +0000
+Message-ID: <179810163603.3287.15242752535683450841@kernel.org>
+In-Reply-To: <20261224083726.13969-1-dennylin0707@gmail.com>
+References: <20261224083726.13969-1-dennylin0707@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,114 +73,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
 
-On Tue, 22 Dec 2026 12:54:23 +0300, Eren Sen <contact.sen.eren@gmail.com> wrote:
-> tracefs_fill_super() calls simple_fill_super(), which allocates the
-> root inode while sb->s_op is still the default, that is from the
-> generic inode_cache, and only then switches s_op to
-> tracefs_super_operations. When the superblock is shut down, the root
-> inode goes through tracefs_drop_inode(), tracefs_destroy_inode() and
-> tracefs_free_inode(). These treat it as a struct tracefs_inode: they
-> access ti->flags and unlink ti->list beyond the end of the object, and
-> free it into tracefs_inode_cachep.
-> 
-> This is normally hidden because tracefs is pinned once the tracing
-> code creates its files at boot. With lockdown=confidentiality on the
-> kernel command line, tracing_init_dentry() is refused, nothing pins
-> tracefs, and mounting and unmounting it as root oopses (arm64, master
-> at c912c0c963de):
-> 
->   pc : tracefs_destroy_inode+0x3c/0x5c
->   lr : tracefs_destroy_inode+0x24/0x5c
->   ...
->   evict
->   iput
->   dentry_unlink_inode
->   shrink_dcache_for_umount
->   kill_anon_super
-> 
-> Reproducer: boot with lockdown=confidentiality, then as root:
-> 
->   mount -t tracefs nodev /mnt && umount /mnt
-> 
-> LTP's fanotify25 reaches the same path.
-> 
-> Allocate the root inode with tracefs_get_inode() after s_op is set, so
-> that it comes from tracefs_alloc_inode() like every other tracefs
-> inode.
-> 
-> Tested on arm64 with v6.18.70 and with master at c912c0c963de: without
-> the patch the umount oopses under lockdown=confidentiality; with it,
-> mount and umount succeed with and without lockdown.
-> 
-> Fixes: ba37ff75e04b ("eventfs: Implement tracefs_inode_cache")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Eren Sen <contact.sen.eren@gmail.com>
+Hi!
 
-This looks good to me.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Reviewed-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Thanks,
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-> ---
->  fs/tracefs/inode.c | 31 +++++++++++++++++++++++++------
->  1 file changed, 25 insertions(+), 6 deletions(-)
-> 
-> diff --git a/fs/tracefs/inode.c b/fs/tracefs/inode.c
-> index e0832b2..5d6bc23 100644
-> --- a/fs/tracefs/inode.c
-> +++ b/fs/tracefs/inode.c
-> @@ -464,15 +464,34 @@ static const struct dentry_operations tracefs_dentry_operations = {
->  
->  static int tracefs_fill_super(struct super_block *sb, struct fs_context *fc)
->  {
-> -	static const struct tree_descr trace_files[] = {{""}};
-> -	int err;
-> -
-> -	err = simple_fill_super(sb, TRACEFS_MAGIC, trace_files);
-> -	if (err)
-> -		return err;
-> +	struct inode *inode;
->  
-> +	sb->s_blocksize = PAGE_SIZE;
-> +	sb->s_blocksize_bits = PAGE_SHIFT;
-> +	sb->s_magic = TRACEFS_MAGIC;
-> +	sb->s_time_gran = 1;
->  	sb->s_op = &tracefs_super_operations;
->  	sb->s_iflags |= SB_I_NO_ATOMIC_MKDIR;
-> +
-> +	/*
-> +	 * The root inode is dropped, destroyed and freed through
-> +	 * tracefs_super_operations like every other inode of this
-> +	 * filesystem, so it must come from tracefs_alloc_inode() too.
-> +	 * simple_fill_super() would allocate it from the generic inode
-> +	 * cache before s_op is set.
-> +	 */
-> +	inode = tracefs_get_inode(sb);
-> +	if (!inode)
-> +		return -ENOMEM;
-> +	inode->i_ino = 1;
-> +	inode->i_mode = S_IFDIR | 0755;
-> +	inode->i_op = &simple_dir_inode_operations;
-> +	inode->i_fop = &simple_dir_operations;
-> +	set_nlink(inode, 2);
-> +	sb->s_root = d_make_root(inode);
-> +	if (!sb->s_root)
-> +		return -ENOMEM;
-> +
->  	tracefs_apply_options(sb, false);
->  	set_default_d_op(sb, &tracefs_dentry_operations);
->  
-> 
-> base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
-> 
-> -- 
-> 2.54.0 (Apple Git-157)
-> 
->
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
