@@ -1,103 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798074199;
-	b=GFmFA0wd00xlPl0eHNMqgj56+kjplVflgAsYF3/7eC/VXTkTs+5GKvFLzvh9sxAhHC+V
-	 9jugfyw/ICGuqaqdEGIBbqTtgLqx3XQpaFVMP8rXgZDKZC19gC6pz3epJ4s/CLN8yZB4y
-	 pT4ncWAzXcaUlipML63ly5a/b6otMbWIFrdLrsAL+cE9plv4xn4emedmaNjjTJZhRYMdi
-	 8o6t8GttFvcFPvuIbLireN4ws0fTHyFJGb4mDxlyhP6lO2bxfIZXpxXIBdPy/NCXU50Fe
-	 mnywmUPG05dF+Ur3lQZSZdfVdHcPcGhqtixH9lU656ESknMgaeAj7vc0EGUlYGkxeEQ==
+	t=1798074221;
+	b=U8+EpH0DPhVxK8xK1usk80ECJMl4XXiNsE2T2EcWvTq2VbYdjS2nfUX7AYnC4huFJEAk
+	 uv2uI1eBZvMYlqgQEL8a84RuEFmI2dm50uHS4Xd1Zl2lebKSbxvmatvMSTUWWs24FGnFo
+	 7uE3inUQFT+e1RTgn5CTbvXluSz2Fsh3jmSuWjq4ryD5ML8bnJ90E3AVv3BhlmYnvcilq
+	 JTGMWFGxcVy2LEnbFxCrZ/g5ApDxbfKqDEY6qt7sAUhvJXzk0UIfiKvCMz2ShxzJgoNvc
+	 sNxBEnGqn6Ks0noD+KBgJx0D+6ucyagsvPS65aZGrSTSvW/0QmqgEvSlFphnkpExYUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798074199;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798074221;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=FVM/jZJ/+oHMVGSczHAW8mexJ4T4qKpbx87yhDCZ1a8=;
-	b=e3TA+jdGlyUtjOv9cwvoJSZ2oQ+Y860uyQxz+krO8yOOuRUOV/b6cc4v9h1sJF6OarJY
-	 HFmd6thoXm9odUtXySyZMts649jz8wnd30FHS13v2ag/WV4c6Rho+A0KpXurH9sVAu+18
-	 n27kOGANj5TQ3JU9n2dTNGt+vZFAxfRN3tzBqn+OSs6Mm0GOr7lKsw8UkMajW2b82bhn3
-	 jTP5xHPWXfDFbYSqIFhNxVAUYb6Ap7V4+cQVt8XGbkSuRtjpANQRgW53SpMg0nS52DKW1
-	 gZ6Ca07prTMkXfAseQPoCif5sduG9o57oUFQqTWUu4u+GWrD5MFaiHtbbOtlgrV0Qjg==
+	bh=Vi3gS9CqEY7tJVnNa0ceZbPUAzVL0gXW0HcjqT/m3Ds=;
+	b=1cqKxExFQDYgthe2chT8DujWqnAH+6n1ntDZd6TT3WC+qE4oU9KXL49f2yQWTFGYhj9z
+	 fZgaETW+3FhzdoUZS0rYPbnX4ZG+theHyoBYINUC39e3QFaDcQUGuq55hvaAk6htSthtl
+	 qi/tseu7NbJbE4nxh7ofdDkZjR89Yf+uCAB/R9cZjV/OP4cyCVyG5qyCJQWE3PkW6Pfy6
+	 3uGfDPlcLcP4IFHEXhsSGwsAilxowxKQD+l5Mo8Z6tsdixZdLIzcnMvwWttKOulRVxoGQ
+	 HDJTabk7jaQCEWVUWzDc7FN/Pi4nxw93O7QRnl7Gtb2kjDESvmN1rVAczMJHQ1tXq9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bpHpFBJt;
-	arc=none smtp.remote-ip=209.85.167.180
-Received: from mail-oi1-f180.google.com (mail-oi1-f180.google.com [209.85.167.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z5keFI5t;
+	arc=none smtp.remote-ip=209.85.161.42
+Received: from mail-oo1-f42.google.com (mail-oo1-f42.google.com [209.85.161.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35161606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 01:03:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35161606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7E3B606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 01:03:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7E3B606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bpHpFBJt
-Received: by mail-oi1-f180.google.com with SMTP id 5614622812f47-5898b2665b2so1016089b6e.1
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:03:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z5keFI5t
+Received: by mail-oo1-f42.google.com with SMTP id 006d021491bc7-71e0105c82aso1205055eaf.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:03:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798074198; x=1798678998; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798074220; x=1798679020; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FVM/jZJ/+oHMVGSczHAW8mexJ4T4qKpbx87yhDCZ1a8=;
-        b=bpHpFBJtFycmpEf6ZTWJsGG8ZUacHjTCS062LjT6zgP+NeIIHcARKfZulKrUbi9ZNs
-         vrjLRMF29l8sSszRhQufOY25aacrkEeqO+proBk8VodnRQRO0/mBmVpG7af5u74P8UJj
-         /O7JMjMH0P3mYHfQSrGMddxX4wxhAIidTSJS4ElAJDGrxdBgpNjtdRNozEfLwYFNp054
-         2tR69Lbh01aVIc4g6HZIIzwKs3nHQSAc8cJWkP65n0LDmdMan7Z7RLLjiPdEMCuzG87+
-         5i774YZ5b2QlNkjQTvFiYVpq36O+3j+HZrvoY7K4syGpxTmB/1827YCoythR1SsFYEZ2
-         cATQ==
+        bh=Vi3gS9CqEY7tJVnNa0ceZbPUAzVL0gXW0HcjqT/m3Ds=;
+        b=Z5keFI5tfIAOvtuiR6Nfo2LF61RTrt3Cp+7R7BZi0HgbQ2BvNifkEqxwwM6J/aety8
+         wuPhjFXfetass7DoTx+GbY3qNKzanGe06pcY0Z9JIyyk2ojD03xjuHuM9/QWxwqxfxof
+         QBA4q9Yc8uB2TI7ZUvNBc6bKgnu5tPNkFeE/u6W2VaDgxVFmTMWU16NcMznZAQw55dIe
+         AKPnLp+8fWOcHeR90bivkEpTAYaOLY/5B3GZuGIQ9UMCiIBqrEjdVABqeA0W0EhdO6Tc
+         4pa3m8gwSt1vA0vv+mbuktPd6E9H/mQ8LQ4FlcX7w41BM7sacmyGKpSAMJ6ElVF6ThQE
+         idkw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798074198; x=1798678998;
+        d=1e100.net; s=20260707; t=1798074220; x=1798679020;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FVM/jZJ/+oHMVGSczHAW8mexJ4T4qKpbx87yhDCZ1a8=;
-        b=0bmRxcqlTkTysUmOty99I6NodB3ykmutIwOFCf2d1+Ib74ZAxcZ2BXD6NG3cn44PcG
-         1nKbvWxojw+tFD2y6rr9zGfcjkrWuz3rBWPSkhkuTScoj7Fs+jflCJziJGDrh6KAu5vS
-         tTpEy9vx0sZ325vPS9Wtn5XQDn/YWQ7wbqza8eNqA79TPcbnXOO6fykFohtX4qJP+JGm
-         doI/zqMfPF65gDNqMsx+v5xyzZIheSE6YbLS1nlooFNMYVlOk3fAI9Rf8xnORlk/2q4L
-         u8lCzLCxfHdezAdPpbM+v1tCpI9gS2CZ+ME+pzjQ0K/xFKLyD4BeiVKZE5qEjz7RnSmG
-         lrJw==
-X-Forwarded-Encrypted: i=1; AL+hErG36gZ4KpNeMCA2vihiR6TSFpY7RPIxjXYJPTgnFH+ttCdcGoHUJ1Lk5xKGWWnaDAv5KKYr+S3X/lUFprU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEedxQTbrH6BtQThC9TfeIOTiZ0m4M3ef1vrr/L6CxoIvCZo01K
-	qHlZ7wXjQ5BdOh5kFOfb++wjCIbpMISTzsmmxy1dw64GASruZ15xmPFt
-X-Gm-Gg: AZFdTZd0MgLakcMklC7Ei2dfeehKEp/r2WKkBhm76tCFrJP/AWa3HFs6AieOC0Ly10g
-	wWAVoesOQ608GCC/8okCgCaE3LiLNI3sAQCElcJ72f5dJWFuT9FlIsCTeProNCBeCG2RSsNx76o
-	klpDlk3qROjHRdnLQNG8pFEEdpq9a31sEXs3RTELJkHCrHZ8z9IXlpkP5grvoYKMh6PcTHXDilE
-	x5LQcRPMn14dPChdszBmKl13HGkRXNH0u5fzFSZ9ZU50nzAMgkOiHKsb/gUKExVs6nAXJgN3KHl
-	Hc7rSmDEnEYkw8Z1F3+/iXrT5uv9zM4l2VJoChkNJbWfKIjGyYTVKpts6JE86qXm1BktcqkJTBX
-	aghuUgqBukUWG3LZD4+1SGFm4nz1uBbIQt+AZWRqhkGhaI5OgUsoWNZTPrGc1IoPMSYj+ChyCnm
-	p+QeT7+Z1E3v/ddhqHMe0HdzaMM3t3dTc3p/y1CorAujf6ucmoDz9YK+ATkdIXnrm79dcVEeyZO
-	WREXqoUyhWsxpIzN1JTvdvPUSgrma3Q5ibjrUiu/HaOXuo0t+JNTCu6wUJAiytU3gzUArW/eBOP
-	i44Txz1zn1q/yS2eJR+MEg/CFFfBkeSQ8UrmVxbxOMt2FJ68GYkVPDf89bOTFNwZFw8SW/Uk2G6
-	qjRHn7N6WA4puALI0SQfz5nMlE7GOMmY=
-X-Received: by 2002:a05:6808:c2cc:b0:588:9171:c765 with SMTP id 5614622812f47-5899eacb070mr6055093b6e.58.1798074197986;
-        Wed, 23 Dec 2026 17:03:17 -0800 (PST)
+        bh=Vi3gS9CqEY7tJVnNa0ceZbPUAzVL0gXW0HcjqT/m3Ds=;
+        b=zQ0sKTzjOUcgM55Pn8Tba53JHMRgz6Q8N8zbfqLkq4R21oaPnxFpb4YF/Hv16nZehv
+         5FIKu3OZA2+aSt+p0VkG0V64oV6naHbGrf5Rh05IvBLGOlM+OWqbhfARzeRnvUlbTB3G
+         wJ7mOZJ5j38BoIVCNdZn7o0Av1q2/v4jw18VAXIamAd/wAu3BUpRIyYSpyaQ6KjVK1Md
+         U+X73gVDi0Pdy5qOP0d2xkArytnBmXN3dPQcPuwhhOdoPX6YO3dW98Ss5rQKsBkoAELy
+         OWqVh+gxEfkXYWtlfR4bs4YbMHmhRZqhBLwRP79WK9XFTWPwLmglMpdXR0CW7vysasHw
+         VHyg==
+X-Forwarded-Encrypted: i=1; AL+hErFcBq4BTJeTyQIeJS65Vma402CwqofEQkTK/Uk/frkocneZ5W2eX/wHkbdr7rxrudWKJLu9N+f1UHwtlPM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHCV86s1b06vulMPmr22lET/H2fBX+0xJOTVoM+EEkPiQtYuRqz
+	2KQAgyLhOLwH7sayA5cE5oCR2iSH6ALBjkQWeKazec39V+C00R/VQeME
+X-Gm-Gg: AZFdTZc+7E6cwZFStGuBJIy6qxMLYsEQNwAvXlRDH9XaFxRE3xPmdB6sa7mVY68rkqJ
+	FppXYXlPYhKJ58JbiH0B6Aba/tb2r4ZEXXbRK0Z4AULzkt/GNVxH9hl4qVH9eMQLtyZEi0I3gs1
+	lOrPXEoAfMdKyk7OrRralKrQOWUmZ9Glg+PgRoorbZIoj+WTlR6j7LRvBQ00BXxhGUbLsT5yC4d
+	HNN6r5hwPF3mtYPltwxjeGZuNuPGZlrK6zYUcnPr3LvzBrZhgsru1jh2BOcTqPx5vUx6dM0zjJA
+	pyhXf6zU9QjS7eSYL72byWEon17gCEbkOoGlAKTsDB0/3QV3DndCJxNIJv83kZgFO4npc+psnn/
+	IZQFErv+11sBgLTP06LA85WDamtLTm0ylFWSGHRDRfalfJmXu3FF8+s+ubaVDM8mj5dAjirpPR3
+	E1rri67ooz3q/7knmrIKWy3fpVsxxtAzgBGTVRW9RAQr2ZBOqB0jWNIBAmMQaBKk7fRqF0i52OW
+	hpJ932RxuUTcYH/8uZBhpIZls7dOn6ZMAWRRc1sAfQVgWKqjS8diN98uICOxFXep7yjeo3UNIe5
+	rbJdj4gACrgstpr0hjT2rQyQXhGOqTFpiUZJkfGjPEA/mUoksfyOzxSbyP5fO0XPWRiKB9V/Sgr
+	zbZysG/QTGa/RfaRpLkUQLWMRK8zmiVc=
+X-Received: by 2002:a05:6820:c2c6:20b0:728:b3fe:18e8 with SMTP id 006d021491bc7-73ac74ec183mr4236638eaf.69.1798074219615;
+        Wed, 23 Dec 2026 17:03:39 -0800 (PST)
 Received: from rain.luddy.indiana.edu (rain.luddy.indiana.edu. [129.79.247.43])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-585664aad72sm10955150b6e.8.2026.12.23.17.03.16
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e6b8164fcsm11275724eaf.13.2026.12.23.17.03.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 17:03:17 -0800 (PST)
+        Wed, 23 Dec 2026 17:03:39 -0800 (PST)
 From: Gengda She <sgd1818520@gmail.com>
-To: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Swapnil Sapkal <swapnil.sapkal@amd.com>,
-	Thomas Falcon <thomas.falcon@intel.com>,
-	Kan Liang <kan.liang@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>
+To: Sebastian Reichel <sre@kernel.org>,
+	Steffen Dirkwinkel <s.dirkwinkel@beckhoff.com>
 Cc: Luyao Bai <bailuyao1997@gmail.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] perf header: Free CPU topology on all write_cpu_topology() errors
-Date: Wed, 23 Dec 2026 20:03:00 -0500
-Message-Id: <20261224010300.3592671-1-sgd1818520@gmail.com>
+Subject: [PATCH] power: supply: core: register LED triggers outside extensions_sem
+Date: Wed, 23 Dec 2026 20:03:27 -0500
+Message-Id: <20261224010327.3592841-1-sgd1818520@gmail.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -110,62 +101,128 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-write_cpu_topology() allocates the CPU topology with cpu_topology__new()
-and frees it at the "done" label. When do_write() fails for a core_id,
-socket_id or die_id, the function returns directly and the topology is
-leaked.
+Since commit 25453aaffac0 ("power: supply: hold extensions_sem when
+creating LED triggers") __power_supply_register() calls
+power_supply_create_triggers() with extensions_sem held, and that
+function calls led_trigger_register(), which takes LED subsystem locks.
+In the other direction, activating a power supply trigger on an LED
+reads a property of the supply with LED locks held, and the property
+read takes extensions_sem. Commit 64dd6edfc421 ("power: supply: core:
+Fix extension related lockdep warning") had removed this lock order. It
+is back, and lockdep reports a possible circular locking dependency
+when a power supply trigger is selected for an LED.
 
-This can happen when perf hits a file size limit or fills the file
-system. The callers skip the feature and go on with the next one.
+Only the two power_supply_has_property() calls need extensions_sem.
+Make them under the lock in power_supply_create_triggers(), register
+the triggers after it is dropped, and call
+power_supply_create_triggers() outside the extensions_sem section of
+__power_supply_register() again.
 
-Jump to "done" for these three errors too.
+A static analysis script flagged the lock ordering. An AI assistant
+helped review the finding and draft the fix, test steps and commit
+message.
 
-A static analysis script flagged the leak. An AI assistant helped
-review the finding and draft the fix, test program and commit message.
+In QEMU with test_power and CONFIG_PROVE_LOCKING=y, writing
+"test_ac-online" to the trigger file of an LED produced a lockdep
+report before the fix. Repeating the test with the fix produced none.
 
-With perf built with AddressSanitizer, limiting the output file size
-forced writes in the CPU_TOPOLOGY section to fail during "perf record".
-LeakSanitizer reported a leak from cpu_topology__new() at 40 of 77
-tested offsets before the fix and at none of them after it.
-
-Fixes: 2bb00d2f9519 ("perf tools: Store the cpu socket and core ids in the perf.data header")
-Fixes: acae8b36cded ("perf header: Add die information in CPU topology")
+Fixes: 25453aaffac0 ("power: supply: hold extensions_sem when creating LED triggers")
 Signed-off-by: Gengda She <sgd1818520@gmail.com>
 ---
- tools/perf/util/header.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/power/supply/power_supply_core.c |  8 +++---
+ drivers/power/supply/power_supply_leds.c | 33 +++++++++++++++---------
+ 2 files changed, 25 insertions(+), 16 deletions(-)
 
-The file size limit test covered regular files only. A separate issue
-remains in the core_cpus_list loop, where perf_env__read_cpu_topology_map()
-overwrites the error after a failed string write.
+The test checked lockdep and did not reproduce an actual deadlock.
+test_power registers its battery extension after the supply itself,
+so the test did not cover a supply that already had an extension
+when the triggers were created.
 
-diff --git a/tools/perf/util/header.c b/tools/perf/util/header.c
-index 9eec6deee190..4574519148a0 100644
---- a/tools/perf/util/header.c
-+++ b/tools/perf/util/header.c
-@@ -732,11 +732,11 @@ static int write_cpu_topology(struct feat_fd *ff,
- 		ret = do_write(ff, &env->cpu[j].core_id,
- 			       sizeof(env->cpu[j].core_id));
- 		if (ret < 0)
--			return ret;
-+			goto done;
- 		ret = do_write(ff, &env->cpu[j].socket_id,
- 			       sizeof(env->cpu[j].socket_id));
- 		if (ret < 0)
--			return ret;
-+			goto done;
- 	}
+An extension that is registered after the two properties were looked up
+still gets no triggers because power_supply_register_extension()
+does not create them.
+
+diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/power_supply_core.c
+index 8196d23af534..c2b64ef650df 100644
+--- a/drivers/power/supply/power_supply_core.c
++++ b/drivers/power/supply/power_supply_core.c
+@@ -1838,11 +1838,11 @@ __power_supply_register(struct device *parent,
+ 	if (rc)
+ 		goto register_thermal_failed;
  
- 	if (!tp->die_cpus_lists)
-@@ -756,7 +756,7 @@ static int write_cpu_topology(struct feat_fd *ff,
- 		ret = do_write(ff, &env->cpu[j].die_id,
- 			       sizeof(env->cpu[j].die_id));
- 		if (ret < 0)
--			return ret;
-+			goto done;
- 	}
+-	scoped_guard(rwsem_read, &psy->extensions_sem) {
+-		rc = power_supply_create_triggers(psy);
+-		if (rc)
+-			goto create_triggers_failed;
++	rc = power_supply_create_triggers(psy);
++	if (rc)
++		goto create_triggers_failed;
  
- done:
++	scoped_guard(rwsem_read, &psy->extensions_sem) {
+ 		rc = power_supply_add_hwmon_sysfs(psy);
+ 		if (rc)
+ 			goto add_hwmon_sysfs_failed;
+diff --git a/drivers/power/supply/power_supply_leds.c b/drivers/power/supply/power_supply_leds.c
+index 538cc0440e53..7a33b1f36dcf 100644
+--- a/drivers/power/supply/power_supply_leds.c
++++ b/drivers/power/supply/power_supply_leds.c
+@@ -137,9 +137,6 @@ static int power_supply_create_status_triggers(struct power_supply *psy)
+ {
+ 	int err = 0;
+ 
+-	if (!power_supply_has_property(psy, POWER_SUPPLY_PROP_STATUS))
+-		return 0;
+-
+ 	power_supply_register_led_trigger(psy, "%s-charging-or-full",
+ 					  &psy->charging_or_full_trig, &err);
+ 	power_supply_register_led_trigger(psy, "%s-charging",
+@@ -170,9 +167,6 @@ static int power_supply_create_online_trigger(struct power_supply *psy)
+ {
+ 	int err = 0;
+ 
+-	if (!power_supply_has_property(psy, POWER_SUPPLY_PROP_ONLINE))
+-		return 0;
+-
+ 	power_supply_register_led_trigger(psy, "%s-online", &psy->online_trig,
+ 					  &err);
+ 
+@@ -187,15 +181,30 @@ void power_supply_update_leds(struct power_supply *psy)
+ 
+ int power_supply_create_triggers(struct power_supply *psy)
+ {
++	bool has_online, has_status;
+ 	int err;
+ 
+-	err = power_supply_create_online_trigger(psy);
+-	if (err)
+-		goto err_remove;
++	/*
++	 * Check the properties under extensions_sem, but register the
++	 * triggers without it: led_trigger_register() takes LED subsystem
++	 * locks, and activating a trigger takes extensions_sem under them.
++	 */
++	scoped_guard(rwsem_read, &psy->extensions_sem) {
++		has_online = power_supply_has_property(psy, POWER_SUPPLY_PROP_ONLINE);
++		has_status = power_supply_has_property(psy, POWER_SUPPLY_PROP_STATUS);
++	}
+ 
+-	err = power_supply_create_status_triggers(psy);
+-	if (err)
+-		goto err_remove;
++	if (has_online) {
++		err = power_supply_create_online_trigger(psy);
++		if (err)
++			goto err_remove;
++	}
++
++	if (has_status) {
++		err = power_supply_create_status_triggers(psy);
++		if (err)
++			goto err_remove;
++	}
+ 
+ 	return 0;
+ 
 
 base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
 -- 
