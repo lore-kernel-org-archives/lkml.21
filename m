@@ -1,77 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798102617;
-	b=B/+c8dAPw9gIukg9xgw4mjjmLpQE63OPegwYlpUYTV3Sr5bwcYo6VyShP5UPWlL/QQdV
-	 8J523Y++guLGGB838YbbSrGfwdm7QZByxWBNTrdeT2WUdQq3obJT6xQycIHWRpEc5tzZA
-	 VsxyIc2ndJV9E8cxGQcfF/tU80r6wfHj3R7yjfKJsyiodPYZE85jWxrycVvKsMX2qGHyl
-	 DKpnyMOoZs6Bd3wnk7xlrU2/KYlBJVEWiDiDJh8O1aAJKHcYo3VubdlfUknFOGxVQNAi1
-	 jkpw0wYmow9MP5KphGCWIVo6ALPldyL/5q5Rv6h5RcE8d9CRcs6WrrSf0Vdrs573jcw==
+	t=1798102616;
+	b=KREmttv5Bw3cTj2aaDOkZ3/YWd9enhil4TbRrz2JHl9y5gJnfXQGEDdZ9NdFDlL9oEbY
+	 z4YYRAIn5JoCFAinX1IRBjH5L7hSdLAqddGR+2ot2ZrlxadBztnNiZbeq3lGlb8zLyOjH
+	 RapuFmtZzMfp45p10R448y3UjI61LLHDZmoZNBo4hjqo49l1k7e73YtFZAfZ3QY+IV84y
+	 3yGBc81ZMjTfGpXqe1wNJw8LpC8OcYQALm09XGKQ/b99Q9WXa6JxCY9MDJDFE653YKTvF
+	 2kDqiJgS9hfeMi12TDpfn+0W4pZsI1Ij8+NAMMcRPBCM2Xf4v+y+cxNIwLvq9d4KRRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798102617;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=0pBULRSadaha5CYMEQpCgL6mGV+N4CUWfXSJobrz1BQ=;
-	b=LWCnWSv/HhjKOaZnKORCODkdTqzaPflkjsOAD3FX0gejnbZ4rL/BDesrsxHRua+yVKAd
-	 NJ2Nfowv0h6i5IVlotAWW+BT2p4KIgLY8I2kstZaBlZHnVan0/YAo+AQPRlPbYZmfpF1p
-	 gTfbkBj+o0ISd3JYa4dqNbELp/6fDFRSLj6xFvO6pjnye/H2lfr13eVwIhyKhYXk91yqJ
-	 81+ReH8yavgiA2+1zoK7zQwOX030ZOLo80Sv6E5dmha65CwQkJXq7arCpKGDBoor8/WXw
-	 JQ6YnjgA3R/z0OPdoNeQyQjgLgkrRDP5vuWQ9NpAnZ40zXl9RaHn2YBHSc75BHXA/Jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798102616;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=I3AjH84q+pQ90g+HA3cMB0DRJ+Tb7qyR7uJibryk8Ew=;
+	b=2f27EmYtOqYk0T1VLopodCUVXgPyaYccr9PIREjnpT5t+cS6lvvi4FTVoxLIMkUugR2v
+	 qmigCBmUytkk08o+Cv6GZBQfpdGwv7s2QqHWHeTrz6LXo7rfJEEC8hXJU0hQ5WfGjigRM
+	 KYJlXPrL82gaFouZFQxjNUbLCEyvoCPh3Xz5yZrPvLCYt0T4Njld1uoePwFc1EmoYLi/B
+	 ntLXJvHGYN9KQcJDRaoX9FGdBlEBux7P3hMLV46pbvvSWTUZ/cDtOBYnWqCiuYKtwfPV6
+	 bkUFFfjqJOk1XuxB9Kx6etn0JMyRMkWdNZcjRpQT9vavgVb/mbk63Kh+yv2BT0BHrtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=TUFri4Bm;
-	arc=none smtp.remote-ip=212.227.15.3
-Received: from mout.web.de (mout.web.de [212.227.15.3])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=U8Fspu0p;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18B09606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 08:56:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18B09606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 835BD606A31A;
+	Thu, 24 Dec 2026 08:56:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 835BD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=TUFri4Bm
-DKIM2-Signature:  i=1; m=1; t=1798102614;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=web.de;
- s=s29768273:rsa-sha256:dC8rgzjJ7oi1lzTXd3kVrRTaWPA/
-   lIOJK0eJ9TN3cH1kWA4dm2B8QJjIWMMwMg/Rg5o7zrKKyFfsjpRkCT63SRgY3Dr6n+/qa0w9/h0
-   TK2SOdlxUek0zL66XjJQsoxLBMyiN6jyxHQ0OSnXYsXI4M3KzSr5Gcb+5mv1+ipyooTTZU1/fWV
-   knKCDo+Pv7C3SF6Gb/FZzZAc+xYP5zgzpGn8nylq1v0UEaOPy67CKeGxtefv4i4ntUh2ZDAVj+q
-   69DZmBxGUCqospGvO3jU5JQwR6/5png214H5t1sPimnvRwnr5HGAPHd7twe2yldgqx/q0z6D+Mv
-   vs9KWRnm9crA+A==;
-Message-Instance:  m=1;
- h=sha256:
-   OyuUl5EYV44qsNbahMghT1TJwqSxXKatCkPgK9udsbw=:
-   H5YmgHmf1v5/PZnNbxMubfpxat32ZMJG+8XrBar+X6U=,
-  sha512:
-   FHpWaymxFsgKdKQR4gY1DvVwyNXF+kuvIJudALfZf40m98taUSiJ3ptjyRt6ZzKvHTmLSOIlS4c16kFLlEtYUg==:
-   64lw6UCr005YkVy5s4VFwm31wWaQGYdXBXSSL91SY2mb6bjo0Qgy97EAMbokJ/FvZuoJBHyrXaFjnzcIy7dvVw==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1798102603; x=1798707403; i=markus.elfring@web.de;
-	bh=0pBULRSadaha5CYMEQpCgL6mGV+N4CUWfXSJobrz1BQ=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=TUFri4Bm9tjX+dZrwMk+G5uabU+MeXJ0KO36ZGormWGlq5IULgGXlhnCm88w59PG
-	 fdtzsMyxRjWSbrYWtNvrWxGW8nUkDqXcz/XYDQDq3Sjh5KgoHeM2vcYFDi0Zlb63B
-	 GRsAibptS02NcAcbLsOqKAhJxaensgdPeOnrOqZE/9gMFyYZAP5oxjsTk6eGI+GL4
-	 AJs0l4OfDr5aGpJExUybWgxb0VKKJ8oTYmZyVVUsZK+ChtXA9v1A/QvOdaNKu+C48
-	 fjw0bLUcIBddl9lGPxZRHL+FPGqUBKBUOgZ0Qi1V2ObjiEIF/+NGTKPXkOT8AnaX9
-	 o1e+H7dV5jkYJyqPHw==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb005
- [213.165.67.108]) with ESMTPSA (Nemesis) id 1MeDQZ-1yFR0v3Gkx-00g1ds; Thu, 24
- Dec 2026 09:56:42 +0100
-Message-ID: <85dde7f2-2aeb-4999-aa4a-ad342949a4ef@web.de>
-Date: Thu, 24 Dec 2026 09:56:28 +0100
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=U8Fspu0p
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=I3AjH84q+pQ90g+HA3cMB0DRJ+Tb7qyR7uJibryk8Ew=;
+	b=U8Fspu0ppaOu3K1lQa6NkS3QfKLxOx8ppM7jqeGjJtG8B4uBR1ooac0FgRhEAU
+	XCLoiKTBSu6UqtVsKB4EGGg6gggWAI7yCtXkpABNmSBdrKchLXHn+m/wyEmRP/My
+	w3RspRZc43SfKmPBgurNrX88cMYq3u8njmnKgCJP+tcNo=
+Received: from [IPV6:2409:8950:7a7:782:c2c6:aa3d:dd8f:a2db] (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wBnRRFF3ixrsx7mQw--.2562S2;
+	Thu, 24 Dec 2026 16:56:37 +0800 (CST)
+Message-ID: <7012c5ee-df6e-462b-a6a4-fec1f03a16cf@163.com>
+Date: Thu, 24 Dec 2026 16:56:37 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,150 +55,71 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 net] net/ncsi: fix use-after-free in generic netlink
- query path
-To: Yang Luohan <ylh440104@gmail.com>, netdev@vger.kernel.org
-Cc: "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Paul Fertser <fercerpav@gmail.com>,
- Samuel Mendoza-Jonas <sam@mendozajonas.com>, Simon Horman
- <horms@kernel.org>, Willem de Bruijn <willemb@google.com>,
- LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org
-References: <20261220020301.6001-1-ylh440104@gmail.com>
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <20261220020301.6001-1-ylh440104@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:RbpfKs91lnoJMdMUnV9H0i1c6SFdT0pnx4l8w3egOIkvEr1/3RI
- pg5sm81i7juLHpmgGarYDESaLBYt+Z5BITid36uy2mPapFuyp2vyCl2AZvPwPGEm3m0KZ51
- r5sPbN3N2/E98yIShCPN+YkIrmYVdPEi9uaTPGBf4UxmDi/Azrmi6GNqij4pWCeSVQ9IK5V
- be+ogtQkAX901mOOs6+fw==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:kGMqxXxqQko=;UvrrGR0HJoOmvQg02ceoUcEUaK4
- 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
- HBEatBh3LnpI=
+Subject: Re: [PATCH v2] ntfs: check attribute header length before reading
+ length
+To: Ruofan Zhu <zhuzhuzhuzai@gmail.com>, Namjae Jeon <linkinjeon@kernel.org>,
+ Hyunchul Lee <hyc.lee@gmail.com>, ntfs@lists.linux.dev
+Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261223175856.93952-1-zhuruofan.zrf@alibaba-inc.com>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261223175856.93952-1-zhuruofan.zrf@alibaba-inc.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wBnRRFF3ixrsx7mQw--.2562S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tryxCF1kZr4fCF15Jw1fZwb_yoW8Cw1kpF
+	9Ika47ta1jyw12krsFkF4UJ340q348CF1jgrZ5ur1rCF95ta4ftry0g340qwnayryrKr1r
+	tr1Uta4xAay7uaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UxpnLUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6QWueWss3kUX8AAA3A
 
-=E2=80=A6
-> +++ b/net/ncsi/ncsi-netlink.c
-=E2=80=A6
-> @@ -175,38 +179,44 @@ static int ncsi_pkg_info_nl(struct sk_bu
-=E2=80=A6
->  	if (!hdr) {
-> -		kfree_skb(skb);
-> -		return -EMSGSIZE;
-> +		rc =3D -EMSGSIZE;
-> +		goto out_free;
->  	}
-=E2=80=A6
->  	if (!attr) {
-> -		kfree_skb(skb);
-> -		return -EMSGSIZE;
-> +		rc =3D -EMSGSIZE;
-> +		goto out_free;
->  	}=E2=80=A6
 
-What did hinder you to connect such an error code assignment to another la=
-bel?
 
-Regards,
-Markus
+在 2026/12/24 01:58, Ruofan Zhu 写道:
+> The do_next_attr_loop label in ntfs_external_attr_find() only verifies
+> that four bytes remain before reading a->type, then unconditionally
+> reads a->length at offset 4.  A malformed attribute record with only
+> four bytes left before bytes_in_use reaches past the end of the
+> resident MFT record and triggers a slab-out-of-bounds read in
+> ntfs_external_attr_find().
+> 
+> Require the full fixed attribute header (type and length) before reading
+> a->length, while keeping the existing early AT_END handling.
+> 
+> Fixes: a198a0c4b898 ("ntfs: add bound checking to ntfs_external_attr_find")
+> 
+> Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
+> ---
+>   fs/ntfs/attrib.c | 3 +++
+>   1 file changed, 3 insertions(+)
+> 
+> diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+> index 6ab27cc..97840cc 100644
+> --- a/fs/ntfs/attrib.c
+> +++ b/fs/ntfs/attrib.c
+> @@ -1469,6 +1469,9 @@ do_next_attr_loop:
+>   		if (mft_free_len >= sizeof(a->type) && a->type == AT_END)
+>   			continue;
+>   
+> +		if (mft_free_len < sizeof(a->type) + sizeof(a->length))
+> +			break;
+> +
+>   		attr_len = le32_to_cpu(a->length);
+>   		if (!attr_len ||
+>   		    attr_len < offsetof(struct attr_record, data.resident.reserved) +
+
+Hi Ruofan,
+    Thanks for the patch.
+    I reproduced this on the current code with a KASAN kernel: an
+attribute-list record whose last attribute declares a few bytes more
+than it has leaves 4 to 7 bytes before bytes_in_use, and stat on the
+file reports a 4-byte slab-out-of-bounds read in ntfs_attr_lookup().
+With the patch the lookup stops before a->length is read and fails with
+the same -EIO as before. A well-formed record with an attribute list, a
+500-file directory and symlinks on an mkfs.ntfs volume behave as before,
+also under KASAN.
+    Looks good to me, thanks.
+
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Tested-by: Baolin Liu <liubaolin@kylinos.cn>
+
