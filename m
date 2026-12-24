@@ -1,57 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798119301;
-	b=goLih8MjxUbce9TMZODSNTH40Xb0U03j29zICgzswNXTDaVzlDJ5m23YjA+SuhGtpSyA
-	 wLm7QUxmcYnr5tLa3uNkEySqbr9UAODc4lLlifhvf0sZrbMNaxjApnRXRcLzcmZRXL7de
-	 4dafJto4KHuTCG914Mbmm72VB+l45OMgD4zMpl/anF/AogNf7SlILoKmMATASXU7mhHeR
-	 p9NnhTOiHUB+xC6MIKy23W9yVPnzLvbAllG+3Co82sLEnVrIEW961ueZXSojdKq04VJfj
-	 Urn1dGN36yydd3szJoVd26km6qQHLRmLM4xA305QXFEyNPp0C4HDiUxiJVBNfBZlxXw==
+	t=1798119305;
+	b=HQkhVQQaY6l1HP1ukbdTeEjD+sSDwauzFXNW9vOVRoA1y6Pd1BeNNPc4MLM5/0lKVJyg
+	 d7ytKxU2oyj/AAlHQ8uErKACyPA/7Cm1HKMKNT9ya9WdNWqtdV+NfBKqL9xjn8CEiEOdY
+	 D/IOukai0bwCWtseZFKTW7Cv6LbYP0QGNowv4qdnhIEI6bWUQeQGSU2iWxDrxMWS7Vzv2
+	 8HweVaxRuW4gQkuLKnwNYmWBxHLwcg0o79Uk4/kijglApePvNTsuZdow7dl64ZbjBt2+H
+	 CNqSDLCNmCQX53s6duiXrFDeCfj3U72wusFMxHT6dtjeIpUs6LCh6jKfbLOhniN58HQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798119301;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=HI5brJ6CAfh79v4Ds9X3PzwsYDq+p4ZYbSuPMf7VSB0=;
-	b=EOGqB+Q9Va5t8Tnm1g3Bk/ZASAT+BQ9b3bAQ7Z3mgvBbdIcACURmltM57tu5iXBBcD6h
-	 dxznaQ2SvGfD9W/ggLmsQuY4eUznEwXxzv+Dvjh0GqM7aOGOo41/A4v7dujm5nB3ZGZpR
-	 buF0ok9eKdnGtFYu8qR6NPEdGugfHp753YsRLgahZZCnhLTCI2ix+6x4I8PUgGjW7Xb/I
-	 qavW4icm9rYcs5T1xWjLbItmDqNZc65DKNYRlKnhR1P0/AZAU6qD2iAkKaQj062BvYKaW
-	 YOAuvdWFWQkjZcKnl1oCtJVvVw470cR5LDVuumqSBL2+WOSTHUpe9GHaIywYzeRjwYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798119305;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
+	bh=4L9KOlANj8ugbmDmypcFDhGNOH2bW0gx8akPTivLczA=;
+	b=Cg3BU0Dtqp/0RGy50FaSgn7k9r5nytz9mVWHZOxDAVZH4SpZQHLCcKvV5xHS1T2L0oey
+	 ACNzry3/SpKIqYcN7p58EiChzdyWOwmlWU9W7cTEO9lKy8tpAa/FH+Ai61exbmz5H3T3M
+	 CwxmhqRs4MJwuMRtyIfeBU3qAwCQQeZJPL+bttaBKiLVjtZjsxOae6/ZIjmTNMXdj0wj1
+	 7uEazS3L3klNYXFwx7Ys5cCIsEGNjuFiL4YifgyCOCt+i7C5diQIWRLoEmq278RHFpfAY
+	 KuaRlisuP7HsL6qoR7kXmloccDuh2QfuXTRz/1KAfHNVpukTcn5DAkmw9sdpJfSg8Bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eckGQ6Bh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=DkDRo2DQ;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 336FD606A31A;
-	Thu, 24 Dec 2026 13:35:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22A3A606A327
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 13:35:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22A3A606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eckGQ6Bh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86F291F000D9;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=DkDRo2DQ
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id C91A8C0D61A;
 	Thu, 24 Dec 2026 13:35:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798119300;
-	bh=HI5brJ6CAfh79v4Ds9X3PzwsYDq+p4ZYbSuPMf7VSB0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eckGQ6BhV3Jd6e//Z84I8/WhWieCzmBVDCFFId0F5/6KGJL4jIDsggRu2aomBPyW3
-	 5vu4Fq5QgFDFdO6nLtqYbNYHQwh4WVlBp5KQWRgmM6knLgGGRklSkkzz/yvlPT4AWo
-	 VoIGQLxGG98y/Ic0v8zIOnlVBe0454tAWrtmQ45SwjQbs1w9N6l2MHx5wpGTlJLuMe
-	 /8h8V5oNv8xEYCXOvdlj22sQUho5ve6/3hIFcN6Mkt/TNOzjzh61X8JPIJk1Mclx3A
-	 I97jbphH1K8jdjnn99ZVy5jgJryoDHbrBkMIYY8uBq/Q3nva84laik+so/2wwqAtFe
-	 D+dkkaPp6DUdA==
-Message-ID: <sashiko-outbox-287377@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 2/4] dt-bindings: mailbox: qcom-cpucp: add channel
- and region encoding macro
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sivansh Gupta" <sivansh.gupta@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-rt-devel@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261224-mbox-v1-2-23822f62502a@oss.qualcomm.com>
-References: <20261224-mbox-v1-0-23822f62502a@oss.qualcomm.com>
- <20261224-mbox-v1-2-23822f62502a@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 8D81B604ED;
+	Thu, 24 Dec 2026 13:35:01 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2EB57103C1A89;
+	Thu, 24 Dec 2026 14:34:48 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1798119299; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=4L9KOlANj8ugbmDmypcFDhGNOH2bW0gx8akPTivLczA=;
+	b=DkDRo2DQHbC2Vztpb7Ol8U82IMGSFAmiYTS7gp1D+M5502bmeecr6rbHnBKeWVubzrC67s
+	oLdsepjqTGaCnZ9wTjUYPHUs+AWpj//3JtVeh8i6pYuI7u6Xay6y/DhsyaTfJLNbQbF7Cx
+	FvYUUQi8QU9Lygq9s+tboUbPofVOtxWo7JMKgSsh6SaB7e05/ixjjLc7tmBTHBzIpAUwhT
+	LAOnUQa9riPgcbIpjmH6YobM1vHV92XrA49DZuqi4Ng/JwlCw40u/mygqlPLM3pZzH7oo/
+	vgqF7Z7Zd3KlAYo7NtJZA/RTg6FRMKQIarqcCM1HjdVDLNwAc/YvNZBD5hWOow==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Jerome Brunet <jbrunet@baylibre.com>
+Cc: Stephen Boyd <sboyd@kernel.org>,  Brian Masney <bmasney+clk@redhat.com>,
+  Jerome Brunet <jbrunet+clk@baylibre.com>,  James Hogan
+ <jhogan@kernel.org>,  Mike Turquette <mturquette@linaro.org>,  Michael
+ Turquette <mturquette@baylibre.com>,  Krzysztof Kozlowski
+ <krzk@kernel.org>,  Marek Szyprowski <m.szyprowski@samsung.com>,  Ulf
+ Hansson <ulfh@kernel.org>,  Sergio Paracuellos
+ <sergio.paracuellos@gmail.com>,  Heiko Stuebner <heiko@sntech.de>,  Neil
+ Armstrong <neil.armstrong@linaro.org>,  Kevin Hilman
+ <khilman@baylibre.com>,  Martin Blumenstingl
+ <martin.blumenstingl@googlemail.com>,  Jonathan Corbet <corbet@lwn.net>,
+  Shuah Khan <skhan@linuxfoundation.org>,  Randy Dunlap
+ <rdunlap@infradead.org>,  Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+  linux-clk@vger.kernel.org,  linux-kernel@vger.kernel.org,  Stephen Boyd
+ <sboyd@codeaurora.org>,  linux-arm-kernel@lists.infradead.org,
+  linux-rockchip@lists.infradead.org,  linux-amlogic@lists.infradead.org,
+  linux-doc@vger.kernel.org
+Subject: Re: [PATCH 2/9] clk: only set req_rate when a consumer asks for a rate
+In-Reply-To: <20261218-clk-ccf-range-fixups-v1-2-3c515a04a7f4@baylibre.com>
+	(Jerome Brunet's message of "Fri, 18 Dec 2026 20:05:08 +0100")
+References: <20261218-clk-ccf-range-fixups-v1-0-3c515a04a7f4@baylibre.com>
+	<20261218-clk-ccf-range-fixups-v1-2-3c515a04a7f4@baylibre.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Thu, 24 Dec 2026 14:34:47 +0100
+Message-ID: <87sdzm4xag.fsf@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,62 +84,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 13:35:00 +0000
+Content-Type: text/plain
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: qcom-cpucp: bit-packed cell ABI instead of
-  multi-cell #mbox-cells
---
+Hello,
 
-commit 70bc7de1c6be78ec94990c2c5faf06c15f003cf2
-Author: Sivansh Gupta <sivansh.gupta@oss.qualcomm.com>
+On 18/12/2026 at 20:05:08 +01, Jerome Brunet <jbrunet@baylibre.com> wrote:
 
-dt-bindings: mailbox: qcom-cpucp: add channel and region encoding macro
+> req_rate is the rate that a range change aims for. It must be the last
+> rate that a consumer requested. Currently, this is not always true:
+>
+> - At registration, req_rate gets the current rate of the clock. A
+>   topology change also writes the current rate to req_rate. Thus a
+>   range change can move a clock back to an old rate that no consumer
+>   requested.
+> - clk_set_rate_range() records the clamped rate as a request. When the
+>   range becomes wider again, the clock does not return to the rate that
+>   the consumer requested.
+> - clk_set_rate() returns early if the clock already runs at the
+>   requested rate. It does not record the request, and an older request
+>   stays in place.
+>
+> Record req_rate only when a consumer requests a rate: clk_set_rate(),
+> clk_set_rate_exclusive() and debugfs. A value of zero means that there
+> is no request. In this case, a range change aims for the current rate.
+>
+> A topology change now drops the request of the clocks that it moves.
+> This replaces the fix-up done at orphan adoption.
 
-This commit adds include/dt-bindings/mailbox/qcom-cpucp.h with shift, mask,
-and encoding macros to pack a CPUCP mailbox channel and TX region into a
-single specifier cell, and adds the header to MAINTAINERS.
+ Nice.
 
-> diff --git a/include/dt-bindings/mailbox/qcom-cpucp.h b/include/dt-bindin=
-gs/mailbox/qcom-cpucp.h
-> new file mode 100644
-> index 0000000000000..8961d9e3ff9e8
-> --- /dev/null
-> +++ b/include/dt-bindings/mailbox/qcom-cpucp.h
-> @@ -0,0 +1,11 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause */
-> +
-> +#ifndef __DT_BINDINGS_MAILBOX_QCOM_CPUCP_H
-> +#define __DT_BINDINGS_MAILBOX_QCOM_CPUCP_H
-> +
-> +#define QCOM_CPUCP_MBOX_CHAN_MASK		0xff
-> +#define QCOM_CPUCP_MBOX_REGION_SHIFT		8
-> +#define QCOM_CPUCP_MBOX_CHAN(region, channel) \
-> +	(((region) << QCOM_CPUCP_MBOX_REGION_SHIFT) | (channel))
-> +
-> +#endif
+> Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
+> ---
+>  drivers/clk/clk.c      | 55 +++++++++++++++---------------
+>  drivers/clk/clk_test.c | 90 ++++++++++++++++++++++++++++++++++++++++++++++++++
+>  2 files changed, 117 insertions(+), 28 deletions(-)
+>
+> diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
+> index 4feffd45244c..c8ab47762194 100644
+> --- a/drivers/clk/clk.c
+> +++ b/drivers/clk/clk.c
+> @@ -79,9 +79,9 @@ struct clk_parent_map {
+>   * @num_parents:       Number of possible parents.
+>   * @new_parent_index:  Index of the new parent during parent change operations.
+>   * @rate:              Current cached clock rate (Hz).
+> - * @req_rate:          The last rate requested by a call to clk_set_rate(). It's
+> - *                     initialized to clk_core->rate. It's also updated to
+> - *                     clk_core->rate every time the clock is reparented, and
+> + * @req_rate:          The last rate requested by a call to clk_set_rate(), or
+> + *                     zero when there is none. The request is dropped every
+> + *                     time the clock or one of its parents is reparented, and
 
-[Severity: Low]
-Should this encoding use a second #mbox-cells cell instead of locking a
-software bit-packing layout into a new dt-bindings header?
+I don't know how precise we want to be here, but while I understand what
+you mean, I believe we do not want to reset req_rate when reparenting is
+taking place during a clk_set_rate(). Maybe we could add something like
+"(except during clk_set_rate())".
 
-QCOM_CPUCP_MBOX_CHAN() packs two independent coordinates (TX region and
-channel) into one cell using arbitrary shift and mask values rather than
-hardware-defined IDs.
+Regardless of this, it's a good step forward.
 
-Allowing #mbox-cells to be 1 or 2 (as in
-Documentation/devicetree/bindings/mailbox/arm,mhu.yaml), with 1 cell
-defaulting to region 0, preserves compatibility with existing DTBs and avoi=
-ds
-adding a permanent ABI header.
-
-Even if the single-cell bit-packed ABI is kept,
-Documentation/devicetree/bindings/mailbox/qcom,cpucp-mbox.yaml is not updat=
-ed
-in this commit or later in the series to reference or include
-dt-bindings/mailbox/qcom-cpucp.h.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-mbox-v1-0-=
-23822f62502a@oss.qualcomm.com?part=3D2
+Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
