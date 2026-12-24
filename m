@@ -1,49 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.203
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798089643;
-	b=wY+nF7Pebuj6J/2JQRC94Wy+P64s72oiWnARLXh0RaA1LRlxOucQUSwUU4oRCFDZ4dok
-	 rn8plldP1oryPDPx4vLSbYKleZU5CpeUlQRObWLDjMJwHupV8Y7FE9lu4YW7YDNCwP60I
-	 Sac4cRX0LDrKcum/iIrnEAeiLozNMmpu9+UxmNxE52GzqEtOZZVvyYuyBFDqsx+XQwICW
-	 LwGVjxUES6++f1nm8unyNFON5FBfFXQVMZGuZHfXlCGy368iPFWWk5xW3fBheV+IW4egw
-	 Z0IVXeoPXdcEC+wsMgpWt6ByupqTOe/FKJSCNGVs3T3wdesrbLVLd2BSXhNcST6snXw==
+	t=1798090010;
+	b=nuYrqxQlT8eWyGAsU4bD6BET+E7BrHuTgUwFMBeiaXMAtL0wuLbwGVAOUPMjXVkPW/dF
+	 R8zViyXn6PCGE11fXg+TLavt/LzX0YxB5cbPwxGsN4oefsvs0lXR1L1BePZ9WdglSAVhJ
+	 rAx2d2UHBgxaDQSmOzGb8vBJ6yOPK7v9McG/6yGLkcxEfzJc+SnD9kBtBFIu3yr8MR4Mv
+	 bLeVzkqBMmEa6qvC6IXBKmnLlKwo/i/1utU+iZBikhCpIuWXcAvHU73M1MlofYhPSlKvK
+	 n9O3INWdEtEAXhZ9UrwWh52o+OmPbivZsmAbAgaPFsiWjj29dpiKMJqfCofMIktrYhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798089643;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer;
-	bh=A1OmsvYQ17R/SV2u/zbo1hog8s2lCpkpAajDEpw2xM8=;
-	b=wRm+LJyGPoASc76OavOBzRSAinWIt21AlODlHMILGwrW5ZMPqBOQoj8vtS3/3AHhz3lo
-	 MjDLuFLvpqYSkD2jZe1PyaXznfo2ZeXM2ZKR6/z14KWdsm5l+QOz+tN2a7n9HgK2EI+pA
-	 J1r7lE/PsSu5RmBspjEN/+BWwmVrA/crp3gAuqGYgfxeqXMga3z9Nu8SqIB3cdc4P3UFH
-	 MwDgZcOhmWa5pcDwooKLKubq7+1pRepkLseuRS/M/DZcK2akRr92EeCKsf64JZt2mPCyp
-	 jGhI1pIj4sLwFaZiZwSykKSUAhPSz/rcX8D9qg0KUy3VSrn7iYkHk+tLiPEsdbyTmIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798090010;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type:Content-Transfer-Encoding;
+	bh=GSwA3KguW/VX+fYCLM2Y6gl2xTZyty1oXBOzOnTKPHQ=;
+	b=ROiNO5j4KR8F2f+yW9/lp9BuXktBZWc3Oph9Ld1f7l1FMms90hK6e1NAnLKvZbHfAQlc
+	 373obivmj7R0H5LuL9NupFQAwAedI/QfBcCa3/OudKmsx3P96c9NWdQLNLHCvVl2CZRau
+	 FeyWZq4CqYEvgwdxcNKOQrlwuiNcDyiWjUNFuOgP6rcJ95ut6HGmllD+9dCYnriN6FdQV
+	 6SiqvvjTtIcSWxlMsmfvk4KfJSnNd+jhUpDTDry8oicJ1VE+SrgxkzIcb1sr69r7LKKXm
+	 fVWuy1ADlX/gBvWp6ctbannYl0iZ2fYVPB81yrRmKUb7yl5ih40AX7Oa38UUly12rAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQ0nHanX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.203
+Received: from mail-oi2-f11.google.com (mail-oi2-f11.google.com [74.125.231.203])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A64BF606A31F;
-	Thu, 24 Dec 2026 05:20:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQ0nHanX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C4811F000D9;
-	Thu, 24 Dec 2026 05:20:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798089642;
-	bh=A1OmsvYQ17R/SV2u/zbo1hog8s2lCpkpAajDEpw2xM8=;
-	h=From:Date:Subject:To:Cc;
-	b=AQ0nHanXoY2RUdwcepRgVLuESoBEbHAzxLO7jQtPtJ/U4YBOcuQlJ6rDc+FqbzCs0
-	 Gv6OEtxwJ+U+jvWQp82T6UJB97O7S0gtLJ/v5REqoOLICIQwl1s7Y6XtzBtAtjWCuh
-	 0nJmNUVrGIgMoNVwzGLjE5kLuiqjuo+b1Z2mtNd0pJ+9oWcUW8Pm3PrbBiTQjVRu3+
-	 HhzX61pcbNUBa/ELR0gDryYLFibKUeu9UJyy3aHH5cHBCJW86JHaIPmmx3nMvRBgDZ
-	 qpJnxP9MRIIrotdUvcEkKLH6LmAgHd5ERkEFw9F682puFpFJeY5/X1bWWa5iD2HqS6
-	 FZ6BdCKCBceww==
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 24 Dec 2026 06:20:37 +0100
-Subject: [PATCH] clocksource/drivers/sh_cmt: Start CMT1 early on R-Mobile
- A1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75760606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 05:26:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75760606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f11.google.com with SMTP id 5614622812f47-580350eb90aso945102b6e.1
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 21:26:50 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798090009; x=1798694809;
+        h=content-transfer-encoding:content-type:to:from:subject:message-id
+         :date:mime-version:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GSwA3KguW/VX+fYCLM2Y6gl2xTZyty1oXBOzOnTKPHQ=;
+        b=Uy+LZRUWhocSH2y5tgSwrFRB41ZyE7/WrHlsyoWZlPiiW/r97Xt8zWx+hfoxP/uIDO
+         66d+lxAUnmmHhipCP87ZxWKU0fmoC2dy8KJvB09gI6hMP3r554Kx+aKO4yRW+688PDL1
+         ovIS1Q8wMN89lB85jeU4WzlWILcO5bwOVq68ityeyxBPzb/FvYrhRyLSlCP5I9vO0bcM
+         7c+8Lknbe6/wOLEbKfjLeM4Zbi7rglosD3PE5/YpQqP2aK3hE6gv1vtOVt+CvSfeJgFg
+         5IQmmLGW0tPcCA78Jq0PNugRQzlSh7WFEYArfL6dSfIFnkybsyT5cVKaIcAvmDrYHn27
+         mH9g==
+X-Forwarded-Encrypted: i=1; AL+hErGKgHJznOSM0WnCtN4XeYNnCZ8yMyWpCeX7TqoDYVZp2cbDosuHVgm7R0lI448HwRVXMlT+cIBXgMCDWxg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFyTScoYF1WigNJX0Cdp3liVvjWjOoNW4kudw7ZUttyHDZKG6tp
+	626ZG70349Ss6GCfNMIkD21JEAUF7AnZxaaRXSNn0+mUTtq1sdNPPx6XiYXS7AhHFooZNDyd2q5
+	sITSUuwqxJk+mWS1o/t2odJ4ywvcDrJnuVZHDFBAyHBqYxJjdvKTbDfEspZs=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,395 +58,151 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-arm-lazy-preempt-v1-1-979aa0a0a7e3@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqDMBAF0KsMf+2AiUFpriJdBB3rQNUwKWIr3
- l3oO8A7UcRUCiKdMNm16LYikqsIw5zWl7COiARf+9Z5HzjZwu/0+3I2kSV/2IWuCd1jGkLToiJ
- kk0mPf9k/r+sGfG2GKGIAAAA=
-X-Change-ID: 20261224-arm-lazy-preempt-1473479fc436
-To: Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Thomas Gleixner <tglx@kernel.org>, 
- Geert Uytterhoeven <geert+renesas@glider.be>, 
- Magnus Damm <magnus.damm@gmail.com>, Linus Walleij <linusw@kernel.org>, 
- Russell King <rmk+kernel@armlinux.org.uk>, soc@lists.linux.dev
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>, 
- linux-renesas-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
+X-Received: by 2002:a05:6808:2203:b0:573:b76a:32c8 with SMTP id
+ 5614622812f47-5899d0ab20fmr7694120b6e.42.1798090009455; Wed, 23 Dec 2026
+ 21:26:49 -0800 (PST)
+Date: Wed, 23 Dec 2026 21:26:49 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2cad19.eb87b31e.378437.0018.GAE@google.com>
+Subject: [syzbot] [cifs?] KMSAN: uninit-value in SMB2_negotiate
+From: syzbot <syzbot+ee68e8ce9c27df02a299@syzkaller.appspotmail.com>
+To: bharathsm@microsoft.com, linkinjeon@kernel.org, linux-cifs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, pc@manguebit.org, pshilov@microsoft.com, 
+	ronniesahlberg@gmail.com, samba-technical@lists.samba.org, 
+	sprasad@microsoft.com, syzkaller-bugs@googlegroups.com, tom@talpey.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On R-Mobile A1 both the CMT and TMU drivers register at subsys_initcall()
-time. With PROVE_LOCKING enabled, boot hangs in the RCU Tasks self-test
-at core_initcall() time. The first grace period can sleep for HZ / 10
-ticks to recheck runnable tasks, but no timer interrupt can wake it up.
+Hello,
 
-Enabling lazy preemption on ARM exposes this with the default preemption
-model. Full preemption already triggered the same hang.
+syzbot found the following issue on:
 
-Set up CMT1 in the always-on C5 domain from timer_probe(). Register
-the clock event at early_initcall() time so that the delays between
-register writes use the calibrated delay loop. Reuse the running timer
-when the platform driver probes and attaches to the power domain.
+HEAD commit:    c912c0c963de Merge tag 'for-linus' of git://git.kernel.org.=
+.
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=3D16b527b5580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=3D44dcc26838d949d=
+8
+dashboard link: https://syzkaller.appspot.com/bug?extid=3Dee68e8ce9c27df02a=
+299
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
 
-Fixes: f5b2b08e7157 ("ARM: 9529/1: enable PREEMPT_LAZY")
-Reported-by: Geert Uytterhoeven <geert@linux-m68k.org>
-Closes: https://lore.kernel.org/CAMuHMdV0dGTFA08beu16LNS28RHYY6yDjjmuC42rP4izMTwddA@mail.gmail.com/
----
-Geert, could you test this on R-Mobile A1 with PROVE_LOCKING
-enabled? CMT1 is in the always-on C5 domain and can provide the
-tick before the TMU platform driver probes.
+Unfortunately, I don't have any reproducer for this issue yet.
 
-Assisted by an LLM.
----
- drivers/clocksource/sh_cmt.c | 157 ++++++++++++++++++++++++++++++++-----------
- 1 file changed, 118 insertions(+), 39 deletions(-)
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/d1bb38f5f2a5/disk-=
+c912c0c9.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/1807e5164e4d/vmlinux-=
+c912c0c9.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/628bc3314b60/bzI=
+mage-c912c0c9.xz
 
-diff --git a/drivers/clocksource/sh_cmt.c b/drivers/clocksource/sh_cmt.c
-index 0bca806f8405..24abbd2bca8e 100644
---- a/drivers/clocksource/sh_cmt.c
-+++ b/drivers/clocksource/sh_cmt.c
-@@ -18,6 +18,8 @@
- #include <linux/irq.h>
- #include <linux/module.h>
- #include <linux/of.h>
-+#include <linux/of_address.h>
-+#include <linux/of_irq.h>
- #include <linux/platform_device.h>
- #include <linux/pm_domain.h>
- #include <linux/pm_runtime.h>
-@@ -109,7 +111,9 @@ struct sh_cmt_channel {
- };
- 
- struct sh_cmt_device {
--	struct platform_device *pdev;
-+	struct platform_device *pdev;	/* NULL until platform probe */
-+	struct device_node *np;
-+	const char *name;
- 
- 	const struct sh_cmt_info *info;
- 
-@@ -353,7 +357,8 @@ static int sh_cmt_enable(struct sh_cmt_channel *ch)
- {
- 	int ret;
- 
--	dev_pm_syscore_device(&ch->cmt->pdev->dev, true);
-+	if (ch->cmt->pdev)
-+		dev_pm_syscore_device(&ch->cmt->pdev->dev, true);
- 
- 	/* make sure channel is disabled */
- 	sh_cmt_start_stop_ch(ch, 0);
-@@ -374,8 +379,7 @@ static int sh_cmt_enable(struct sh_cmt_channel *ch)
- 	ret = sh_cmt_write_cmcnt(ch, 0);
- 
- 	if (ret || sh_cmt_read_cmcnt(ch)) {
--		dev_err(&ch->cmt->pdev->dev, "ch%u: cannot clear CMCNT\n",
--			ch->index);
-+		pr_err("%s ch%u: cannot clear CMCNT\n", ch->cmt->name, ch->index);
- 		return -ETIMEDOUT;
- 	}
- 
-@@ -392,7 +396,8 @@ static void sh_cmt_disable(struct sh_cmt_channel *ch)
- 	/* disable interrupts in CMT block */
- 	sh_cmt_write_cmcsr(ch, 0);
- 
--	dev_pm_syscore_device(&ch->cmt->pdev->dev, false);
-+	if (ch->cmt->pdev)
-+		dev_pm_syscore_device(&ch->cmt->pdev->dev, false);
- }
- 
- /* private flags */
-@@ -482,8 +487,8 @@ static void sh_cmt_clock_event_program_verify(struct sh_cmt_channel *ch,
- 			delay = 1;
- 
- 		if (!delay)
--			dev_warn(&ch->cmt->pdev->dev, "ch%u: too long delay\n",
--				 ch->index);
-+			pr_warn("%s ch%u: too long delay\n",
-+				ch->cmt->name, ch->index);
- 
- 	} while (delay);
- }
-@@ -491,8 +496,8 @@ static void sh_cmt_clock_event_program_verify(struct sh_cmt_channel *ch,
- static void __sh_cmt_set_next(struct sh_cmt_channel *ch, unsigned long delta)
- {
- 	if (delta > ch->max_match_value)
--		dev_warn(&ch->cmt->pdev->dev, "ch%u: delta out of range\n",
--			 ch->index);
-+		pr_warn("%s ch%u: delta out of range\n",
-+			ch->cmt->name, ch->index);
- 
- 	ch->next_match_value = delta;
- 	sh_cmt_clock_event_program_verify(ch, 0);
-@@ -705,7 +710,8 @@ static void sh_cmt_clocksource_suspend(struct clocksource *cs)
- 		return;
- 
- 	sh_cmt_stop_clocksource(ch);
--	dev_pm_genpd_suspend(&ch->cmt->pdev->dev);
-+	if (ch->cmt->pdev)
-+		dev_pm_genpd_suspend(&ch->cmt->pdev->dev);
- }
- 
- static void sh_cmt_clocksource_resume(struct clocksource *cs)
-@@ -715,7 +721,8 @@ static void sh_cmt_clocksource_resume(struct clocksource *cs)
- 	if (!ch->cs_enabled)
- 		return;
- 
--	dev_pm_genpd_resume(&ch->cmt->pdev->dev);
-+	if (ch->cmt->pdev)
-+		dev_pm_genpd_resume(&ch->cmt->pdev->dev);
- 	sh_cmt_start_clocksource(ch);
- }
- 
-@@ -734,8 +741,7 @@ static int sh_cmt_register_clocksource(struct sh_cmt_channel *ch,
- 	cs->mask = CLOCKSOURCE_MASK(ch->cmt->info->width);
- 	cs->flags = CLOCK_SOURCE_IS_CONTINUOUS;
- 
--	dev_info(&ch->cmt->pdev->dev, "ch%u: used as clock source\n",
--		 ch->index);
-+	pr_info("%s ch%u: used as clock source\n", name, ch->index);
- 
- 	clocksource_register_hz(cs, ch->cmt->rate);
- 	return 0;
-@@ -773,8 +779,8 @@ static int sh_cmt_clock_event_set_state(struct clock_event_device *ced,
- 	if (clockevent_state_oneshot(ced) || clockevent_state_periodic(ced))
- 		sh_cmt_stop_clockevent(ch);
- 
--	dev_info(&ch->cmt->pdev->dev, "ch%u: used for %s clock events\n",
--		 ch->index, periodic ? "periodic" : "oneshot");
-+	pr_info("%s ch%u: used for %s clock events\n", ced->name, ch->index,
-+		periodic ? "periodic" : "oneshot");
- 	sh_cmt_clock_event_start(ch, periodic);
- 	return 0;
- }
-@@ -813,7 +819,8 @@ static void sh_cmt_clock_event_suspend(struct clock_event_device *ced)
- {
- 	struct sh_cmt_channel *ch = ced_to_sh_cmt(ced);
- 
--	dev_pm_genpd_suspend(&ch->cmt->pdev->dev);
-+	if (ch->cmt->pdev)
-+		dev_pm_genpd_suspend(&ch->cmt->pdev->dev);
- 	clk_unprepare(ch->cmt->clk);
- }
- 
-@@ -822,7 +829,8 @@ static void sh_cmt_clock_event_resume(struct clock_event_device *ced)
- 	struct sh_cmt_channel *ch = ced_to_sh_cmt(ced);
- 
- 	clk_prepare(ch->cmt->clk);
--	dev_pm_genpd_resume(&ch->cmt->pdev->dev);
-+	if (ch->cmt->pdev)
-+		dev_pm_genpd_resume(&ch->cmt->pdev->dev);
- }
- 
- static int sh_cmt_register_clockevent(struct sh_cmt_channel *ch,
-@@ -832,16 +840,18 @@ static int sh_cmt_register_clockevent(struct sh_cmt_channel *ch,
- 	int irq;
- 	int ret;
- 
--	irq = platform_get_irq(ch->cmt->pdev, ch->index);
--	if (irq < 0)
--		return irq;
-+	if (ch->cmt->pdev)
-+		irq = platform_get_irq(ch->cmt->pdev, ch->index);
-+	else
-+		irq = of_irq_get(ch->cmt->np, ch->index);
-+	if (irq <= 0)
-+		return irq ?: -ENXIO;
- 
- 	ret = request_irq(irq, sh_cmt_interrupt,
- 			  IRQF_TIMER | IRQF_IRQPOLL | IRQF_NOBALANCING,
--			  dev_name(&ch->cmt->pdev->dev), ch);
-+			  name, ch);
- 	if (ret) {
--		dev_err(&ch->cmt->pdev->dev, "ch%u: failed to request irq %d\n",
--			ch->index, irq);
-+		pr_err("%s ch%u: failed to request irq %d\n", name, ch->index, irq);
- 		return ret;
- 	}
- 
-@@ -865,9 +875,10 @@ static int sh_cmt_register_clockevent(struct sh_cmt_channel *ch,
- 	ced->min_delta_ns = clockevent_delta2ns(0x1f, ced);
- 	ced->min_delta_ticks = 0x1f;
- 
--	dev_info(&ch->cmt->pdev->dev, "ch%u: used for clock events\n",
--		 ch->index);
--	clockevents_register_device(ced);
-+	pr_info("%s ch%u: used for clock events\n", name, ch->index);
-+	/* Early CMT1 registration is completed by sh_cmt_early_clockevent(). */
-+	if (ch->cmt->pdev)
-+		clockevents_register_device(ced);
- 
- 	return 0;
- }
-@@ -942,11 +953,9 @@ static int sh_cmt_setup_channel(struct sh_cmt_channel *ch, unsigned int index,
- 	ch->match_value = ch->max_match_value;
- 	raw_spin_lock_init(&ch->lock);
- 
--	ret = sh_cmt_register(ch, dev_name(&cmt->pdev->dev),
--			      clockevent, clocksource);
-+	ret = sh_cmt_register(ch, cmt->name, clockevent, clocksource);
- 	if (ret) {
--		dev_err(&cmt->pdev->dev, "ch%u: registration failed\n",
--			ch->index);
-+		pr_err("%s ch%u: registration failed\n", cmt->name, ch->index);
- 		return ret;
- 	}
- 	ch->cs_enabled = false;
-@@ -958,6 +967,11 @@ static int sh_cmt_map_memory(struct sh_cmt_device *cmt)
- {
- 	struct resource *mem;
- 
-+	if (!cmt->pdev) {
-+		cmt->mapbase = of_iomap(cmt->np, 0);
-+		return cmt->mapbase ? 0 : -ENXIO;
-+	}
-+
- 	mem = platform_get_resource(cmt->pdev, IORESOURCE_MEM, 0);
- 	if (!mem) {
- 		dev_err(&cmt->pdev->dev, "failed to get I/O memory\n");
-@@ -1027,17 +1041,21 @@ static const struct of_device_id sh_cmt_of_table[] __maybe_unused = {
- };
- MODULE_DEVICE_TABLE(of, sh_cmt_of_table);
- 
--static int sh_cmt_setup(struct sh_cmt_device *cmt, struct platform_device *pdev)
-+static int sh_cmt_setup(struct sh_cmt_device *cmt)
- {
-+	struct platform_device *pdev = cmt->pdev;
- 	unsigned int mask, i;
- 	unsigned long rate;
- 	int ret;
- 
--	cmt->pdev = pdev;
- 	raw_spin_lock_init(&cmt->lock);
- 
--	if (IS_ENABLED(CONFIG_OF) && pdev->dev.of_node) {
--		cmt->info = of_device_get_match_data(&pdev->dev);
-+	if (cmt->np) {
-+		const struct of_device_id *match = of_match_node(sh_cmt_of_table, cmt->np);
-+
-+		if (!match)
-+			return -ENODEV;
-+		cmt->info = match->data;
- 		cmt->hw_channels = cmt->info->channels_mask;
- 	} else if (pdev->dev.platform_data) {
- 		struct sh_timer_config *cfg = pdev->dev.platform_data;
-@@ -1051,9 +1069,12 @@ static int sh_cmt_setup(struct sh_cmt_device *cmt, struct platform_device *pdev)
- 	}
- 
- 	/* Get hold of clock. */
--	cmt->clk = clk_get(&cmt->pdev->dev, "fck");
-+	if (pdev)
-+		cmt->clk = clk_get(&pdev->dev, "fck");
-+	else
-+		cmt->clk = of_clk_get_by_name(cmt->np, "fck");
- 	if (IS_ERR(cmt->clk)) {
--		dev_err(&cmt->pdev->dev, "cannot get clock\n");
-+		pr_err("%s: cannot get clock\n", cmt->name);
- 		return PTR_ERR(cmt->clk);
- 	}
- 
-@@ -1107,8 +1128,6 @@ static int sh_cmt_setup(struct sh_cmt_device *cmt, struct platform_device *pdev)
- 		mask &= ~(1 << hwidx);
- 	}
- 
--	platform_set_drvdata(pdev, cmt);
--
- 	return 0;
- 
- err_unmap:
-@@ -1123,6 +1142,51 @@ static int sh_cmt_setup(struct sh_cmt_device *cmt, struct platform_device *pdev)
- 	return ret;
- }
- 
-+static struct sh_cmt_device *early_cmt __ro_after_init;
-+
-+#ifdef CONFIG_ARCH_R8A7740
-+/* CMT1 is in the always-on C5 domain on R-Mobile A1. */
-+static int __init sh_cmt_early_init(struct device_node *np)
-+{
-+	struct sh_cmt_device *cmt;
-+	int ret;
-+
-+	if (early_cmt)
-+		return -EBUSY;
-+
-+	cmt = kzalloc_obj(*cmt);
-+	if (!cmt)
-+		return -ENOMEM;
-+
-+	cmt->np = of_node_get(np);
-+	cmt->name = of_node_full_name(np);
-+	ret = sh_cmt_setup(cmt);
-+	if (ret) {
-+		of_node_put(cmt->np);
-+		kfree(cmt);
-+		return ret;
-+	}
-+
-+	early_cmt = cmt;
-+	return 0;
-+}
-+
-+TIMER_OF_DECLARE(sh_cmt, "renesas,r8a7740-cmt1", sh_cmt_early_init);
-+
-+/*
-+ * Starting the clock event requires calibrated delays between CMT writes.
-+ * Wait until after calibrate_delay(), but before the RCU Tasks self-tests.
-+ */
-+static int __init sh_cmt_early_clockevent(void)
-+{
-+	if (early_cmt)
-+		clockevents_register_device(&early_cmt->channels[0].ced);
-+
-+	return 0;
-+}
-+early_initcall(sh_cmt_early_clockevent);
-+#endif
-+
- static int sh_cmt_probe(struct platform_device *pdev)
- {
- 	struct sh_cmt_device *cmt = platform_get_drvdata(pdev);
-@@ -1133,6 +1197,17 @@ static int sh_cmt_probe(struct platform_device *pdev)
- 		pm_runtime_enable(&pdev->dev);
- 	}
- 
-+	/* Let the platform device take over PM for the running timer. */
-+	if (early_cmt && early_cmt->np == pdev->dev.of_node) {
-+		struct sh_cmt_channel *ch = &early_cmt->channels[0];
-+
-+		cmt = early_cmt;
-+		platform_set_drvdata(pdev, cmt);
-+		guard(raw_spinlock_irqsave)(&ch->lock);
-+		cmt->pdev = pdev;
-+		dev_pm_syscore_device(&pdev->dev, ch->flags & FLAG_CLOCKEVENT);
-+	}
-+
- 	if (cmt) {
- 		dev_info(&pdev->dev, "kept as earlytimer\n");
- 		goto out;
-@@ -1142,12 +1217,16 @@ static int sh_cmt_probe(struct platform_device *pdev)
- 	if (cmt == NULL)
- 		return -ENOMEM;
- 
--	ret = sh_cmt_setup(cmt, pdev);
-+	cmt->pdev = pdev;
-+	cmt->np = pdev->dev.of_node;
-+	cmt->name = dev_name(&pdev->dev);
-+	ret = sh_cmt_setup(cmt);
- 	if (ret) {
- 		kfree(cmt);
- 		pm_runtime_idle(&pdev->dev);
- 		return ret;
- 	}
-+	platform_set_drvdata(pdev, cmt);
- 	if (is_sh_early_platform_device(pdev))
- 		return 0;
- 
+The issue was bisected by AI to:
+
+commit da502f7df03d2d0b416775f92ae022f3f82bedd5
+Author: Pavel Shilovsky <pshilov@microsoft.com>
+Date:   Tue Oct 25 18:38:47 2016 +0000
+
+    CIFS: Make SendReceive2() takes resp iov
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=3D8fad310e-7de8-40f=
+a-8702-871bb754f741
+
+AI-generated root cause summary:
+In SMB2_negotiate() (fs/smb/client/smb2pdu.c), the local variable `rsp_iov`
+(line 1154) is declared without initialization. On error paths where
+`cifs_send_recv()` / `compound_send_recv()` returns non-zero with `num_proc=
+essed
+=3D=3D 0` (leaving `resp_iov[0]` untouched while setting `resp_buf_type[0] =
+=3D
+CIFS_NO_BUFFER`), SMB2_negotiate() still unconditionally reads
+`rsp_iov.iov_base` into `rsp` (line 1235) before checking `rc`, jumps to
+`neg_exit` (lines 1242/1244), and passes the uninitialized `rsp` argument t=
+o the
+non-inlined `free_rsp_buf(resp_buftype, rsp)` (line 1394). With
+`CONFIG_KMSAN_CHECK_PARAM_RETVAL=3Dy`, passing this uninitialized value tri=
+ggers
+the KMSAN uninit-value report.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=3Dee68e8ce9=
+c27df02a299
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit=
+:
+Reported-by: syzbot+ee68e8ce9c27df02a299@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: da502f7df03d ("CIFS: Make SendReceive2() takes resp iov")
+
+CIFS: No dialect specified on mount. Default has changed to a more secure d=
+ialect, SMB2.1 or later (e.g. SMB3.1.1), from CIFS (SMB1). To use the less =
+secure SMB1 dialect to access old servers which do not support SMB3.1.1 (or=
+ even SMB3 or SMB2.1) specify vers=3D1.0 on mount.
+CIFS: Attempting to mount //127.0.0.1/share
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+BUG: KMSAN: uninit-value in SMB2_negotiate+0x3811/0x3d00 fs/smb/client/smb2=
+pdu.c:1394
+ SMB2_negotiate+0x3811/0x3d00 fs/smb/client/smb2pdu.c:1394
+ smb2_negotiate+0x76/0x90 fs/smb/client/smb2ops.c:483
+ cifs_negotiate_protocol+0x33e/0x840 fs/smb/client/connect.c:4129
+ cifs_get_smb_ses+0x1771/0x3800 fs/smb/client/connect.c:2541
+ cifs_mount_get_session+0x187/0x7f0 fs/smb/client/connect.c:3668
+ get_session fs/smb/client/dfs.c:71 [inline]
+ dfs_mount_share+0x339/0xfc0 fs/smb/client/dfs.c:352
+ cifs_mount+0xa0/0x1420 fs/smb/client/connect.c:3950
+ cifs_smb3_do_mount+0x542/0xd90 fs/smb/client/cifsfs.c:1133
+ smb3_get_tree_common fs/smb/client/fs_context.c:897 [inline]
+ smb3_get_tree+0x6dd/0x890 fs/smb/client/fs_context.c:917
+ vfs_get_tree+0xae/0x5d0 fs/super.c:2168
+ fc_mount fs/namespace.c:1306 [inline]
+ do_new_mount_fc fs/namespace.c:4084 [inline]
+ do_new_mount+0x88a/0x1a60 fs/namespace.c:4160
+ path_mount+0x7a2/0x2150 fs/namespace.c:4511
+ do_mount fs/namespace.c:4524 [inline]
+ __do_sys_mount fs/namespace.c:4751 [inline]
+ __se_sys_mount+0x704/0x7f0 fs/namespace.c:4728
+ __x64_sys_mount+0xed/0x180 fs/namespace.c:4728
+ x64_sys_call+0xe65/0x3350 arch/x86/include/generated/asm/syscalls_64.h:166
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Local variable rsp_iov created at:
+ SMB2_negotiate+0x96/0x3d00 fs/smb/client/smb2pdu.c:1154
+ smb2_negotiate+0x76/0x90 fs/smb/client/smb2ops.c:483
+
+CPU: 1 UID: 0 PID: 7259 Comm: syz.0.125 Not tainted syzkaller #0 PREEMPT(la=
+zy)=20
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Goo=
+gle 11/06/2026
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+
 
 ---
-base-commit: cbf447874921ff28393477dcbeeba00ea9dc822e
-change-id: 20261224-arm-lazy-preempt-1473479fc436
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-Best regards,
---  
-Linus Walleij <linusw@kernel.org>
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisec=
+tion
 
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
