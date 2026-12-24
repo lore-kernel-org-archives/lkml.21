@@ -1,59 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798137980;
-	b=K1A/mwTNv6LVZAd2k8pXUCF888hNmH/yev1uKaE1iYDg7Pj+K08nRG2QTB3RVUZlDXlS
-	 LdNJk4fPt55P3Vlo8v1Q9xCA65fQUKqBeVqreE3Gnpu5QFQ8RuW9cNo+mOABtqkbPA6g9
-	 bTZpTTiMDzLSoD8P+4XoX9Q8DV+UEVo+lR0KQcN8qwgwQ1LLJ2X3I0D2PtBKz0TLxDAI7
-	 eJvMSvuI73Y3TGwNpoeYx1hqZv5LcxtiDVxysrulSdmYBoWqgDfqYYNkRj1Ebpnpj0zWa
-	 sa/mkgABM6IEvac4lpgycnAdAPXh4o3vWAQLv3vQx7Et8lRXTCgVgSohorl6YoeRnzQ==
+	t=1798137989;
+	b=h0A1lBx92ZCnLW63yIsSXbpEZ3mfuaFirgqX57+bBA6IvFD21HWoNp+ISGGBCag7ORJa
+	 g/MzW0T74HT8WSk4I26X38urdYvYvsa6RfBGXEP1MGVPpRQ8L7UlbUlup3xypVY4k4foy
+	 T9CsqNjOdEmfWe8ld3pNtRFC9mUj+OlgDWZCQcdon3Qz0T6k4d+4P1EJQWq3A1PDOQjie
+	 0rsaJz5z47YovKFHrhsfvVg/xFhySx2JacyqO3Rb23R33f/RbzclPsSVHggxxxd2Zu37d
+	 y3oFaTJHbpFXDZd6zZ2vABwtHWfj/yNRQ5fqhYulUau/eOy43bBM6Ia1dB1p16oZ03w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798137980;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798137989;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=IgknRn4mUwuirLcHSAIeEm0vAyBmmTBNxbN8jy3lunM=;
-	b=HvyX8EMp7gnQ6lui+UwGod1WUlKWsbbaYX5nrusTu6XTjJxGbULIJrHLfjjkRk9E1lvF
-	 Oj39TnqXGPaaAEt8POHRfeBsB/FEn+loSh8Rtj3fByLbRqk2vG6WcIiFBkEmWTV9ayuhD
-	 I6AKVFERnR9f0dEP+o+Yu0PrOp8lk71gc7vdzZIQFkIlW/jEib4r/0SLK9D/RhvWn2rHN
-	 CXb2tv7M4jTzKCUs+L2g7hGxndHj8kYhy4HN+tkDq2dsa/PtWhcjxCWhlzMWAhM4KIfMm
-	 fKED/CL/GmO+fq1BiarD1thEzTWuimrAj5gz3JsB9kO0ugqS3P8PSf8F5T9Lj4pHtRA==
+	bh=i6SnIs72+iKOZs35P0Gcq40xFz1hk8ZCOuToOyd2SiI=;
+	b=pG0gQWbEn6/bSxG0gFjTgHoHPEehf2/4FP7aEoIuTvsV6uQkkaoWxxcCvYG+xNNiLiy8
+	 Ztyt9CWOV2MFaBE0NV+q4cdD2W71w+DSXWyn0jZ6Rosj9ECIR7LvquVlqVEH1uQJckqp0
+	 o1AHM+PlTaayzSSnhZGrSLw3YPubRQUFXXU1c9xlwC7ijpybKmw1R5/ipQllPDvnUCo/Y
+	 TmQ5jjkfYOMCxJucaJN2AbCsJJytDvLvSbtCc9YRoeek2cz8KgMzXW+SgOWmJstLnvZEo
+	 JasVbUdD5X0spjEntQdqL2B2Hl7PNoX4a5w1Hx8AUkloDov9d0907+aQa6M+Q0jxY4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=TCb5p65J;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HizAB5X9;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 758F1606A321
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 18:46:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 758F1606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EE62606A320
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 18:46:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EE62606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=TCb5p65J
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HizAB5X9
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 2CA1F4E41A97;
-	Thu, 24 Dec 2026 18:46:19 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 57FD7C0D61E;
+	Thu, 24 Dec 2026 18:46:26 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id EBDCD608A0;
-	Thu, 24 Dec 2026 18:46:18 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2C7D31155015C;
-	Thu, 24 Dec 2026 19:46:09 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 3721F608A0;
+	Thu, 24 Dec 2026 18:46:27 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 93E391155016A;
+	Thu, 24 Dec 2026 19:46:17 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798137973; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1798137981; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=IgknRn4mUwuirLcHSAIeEm0vAyBmmTBNxbN8jy3lunM=;
-	b=TCb5p65JdsxuIjqYRyhmeyB4V8m4j1YkMXmALOJ4gEpcPcQj5+SLu9ZeLVW/CJl5vF2QNB
-	C2PdznpWeSbRqmGH6km9ySrWZAsbuXHRIGgz3ZVFLAM3+HnIPA1pQyOJXLGFnZiUMQaTz8
-	HBhIar4wuH8Rzbw9Obf3ER6OGCeiwVQzRa3SPhQqMB1QlHe1XWR9iADo3p8LEM2n7yR8n6
-	DxzweemIcXuzg83jcx0NomVkL4BTW+bHRsis5XNpTav5uxTQywogv+Ykpsj/PY+ZV9vXN3
-	Vwflin/zHBAsLqdRlEHEQIkd+wxRUhtu8WDT5CeZ4Z4e28zLppNIsMM6BUa4GA==
+	bh=i6SnIs72+iKOZs35P0Gcq40xFz1hk8ZCOuToOyd2SiI=;
+	b=HizAB5X92iJGjfFrSiEZQmIgdpVCKkNjO189gZqqhdDtnZsDUGgGKgFvQm3XbfS2UAr35L
+	lpG7oUv+3eN0NhmoBRUOy2Urna6a2d2rkLjgyNn2+hwIpvAAR6gjesWOCw6wJk/miuITPy
+	xXjipIquC6xU+F7vB9LKB1aE0MOjl8xllpHmfzjPP3zpH1MCTsdb22wWY0ywnW7vHdFJLq
+	JXvlS+OGtXLeJfu8SZ+QhNIpCkbYLTd1d+J8Bm8TQ36A+DSaWuOwALF23/PAa9wPx6VoLB
+	9INADrBtoyhpxb0Zi6s2YZmaLfu7D00dhnw4LIXDcvNVLlosG5CIoFv8ql2paw==
 From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Date: Thu, 24 Dec 2026 19:45:33 +0100
-Subject: [PATCH v2 03/33] MIPS: sysrq: make show_lock a raw spinlock
+Date: Thu, 24 Dec 2026 19:45:34 +0100
+Subject: [PATCH v2 04/33] MIPS: perf: convert pmuint_rwlock to a raw
+ spinlock
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261224-rt-mips-preempt-rt-v2-3-be8ce9341ef3@bootlin.com>
+Message-Id: <20261224-rt-mips-preempt-rt-v2-4-be8ce9341ef3@bootlin.com>
 References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 In-Reply-To: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
@@ -96,52 +97,84 @@ Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-show_lock serialises the TLB dumps of sysrq_tlbdump_single(), which
-runs on the other CPUs through smp_call_function(), in hard interrupt
-context.
+pmuint_rwlock is shared between the PMU interrupt handler, a reader in
+hard interrupt context (IRQF_NO_THREAD, or the timer interrupt through
+perf_irq), and the pmu_disable() callback, a writer called by the perf
+core with interrupts disabled.
 
-On PREEMPT_RT kernels, a sleeping spinlock_t is not the right lock:
-switch to using a raw spinlock.
+On PREEMPT_RT kernels, a sleeping rwlock_t is not the right lock and
+there is no raw rwlock: switch to using a raw spinlock, renamed to
+pmuint_lock.
 
-The critical section can be considered long. I don't see any easy
-solution avoiding the raw spinlock. Also note this is a debugging
-feature only used by kernel developers.
+With that change, readers now fight with one another.
 
 Reviewed-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
 Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
 ---
- arch/mips/kernel/sysrq.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ arch/mips/kernel/perf_event_mipsxx.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/arch/mips/kernel/sysrq.c b/arch/mips/kernel/sysrq.c
-index 2e98049fe783..fc6f1534f4f3 100644
---- a/arch/mips/kernel/sysrq.c
-+++ b/arch/mips/kernel/sysrq.c
-@@ -18,13 +18,13 @@
-  * Dump TLB entries on all CPUs.
-  */
+diff --git a/arch/mips/kernel/perf_event_mipsxx.c b/arch/mips/kernel/perf_event_mipsxx.c
+index 196a070349b0..d4d96487cc3e 100644
+--- a/arch/mips/kernel/perf_event_mipsxx.c
++++ b/arch/mips/kernel/perf_event_mipsxx.c
+@@ -122,7 +122,7 @@ static struct mips_pmu mipspmu;
+ #define CNTR_BIT_MASK(n)	(((n) == 64) ? ~0ULL : ((1ULL<<(n))-1))
  
--static DEFINE_SPINLOCK(show_lock);
-+static DEFINE_RAW_SPINLOCK(show_lock);
+ #ifdef CONFIG_MIPS_PERF_SHARED_TC_COUNTERS
+-static DEFINE_RWLOCK(pmuint_rwlock);
++static DEFINE_RAW_SPINLOCK(pmuint_lock);
  
- static void sysrq_tlbdump_single(void *dummy)
+ #if defined(CONFIG_CPU_BMIPS5000)
+ #define vpe_id()	(cpu_has_mipsmt_pertccounters ? \
+@@ -561,7 +561,7 @@ static void mipspmu_read(struct perf_event *event)
+ static void mipspmu_enable(struct pmu *pmu)
  {
- 	unsigned long flags;
- 
--	spin_lock_irqsave(&show_lock, flags);
-+	raw_spin_lock_irqsave(&show_lock, flags);
- 
- 	pr_info("CPU%d:\n", smp_processor_id());
- 	dump_tlb_regs();
-@@ -32,7 +32,7 @@ static void sysrq_tlbdump_single(void *dummy)
- 	dump_tlb_all();
- 	pr_info("\n");
- 
--	spin_unlock_irqrestore(&show_lock, flags);
-+	raw_spin_unlock_irqrestore(&show_lock, flags);
+ #ifdef CONFIG_MIPS_PERF_SHARED_TC_COUNTERS
+-	write_unlock(&pmuint_rwlock);
++	raw_spin_unlock(&pmuint_lock);
+ #endif
+ 	resume_local_counters();
+ }
+@@ -571,9 +571,9 @@ static void mipspmu_enable(struct pmu *pmu)
+  * not be directly accessed across CPUs. Hence if we want to do global
+  * control, we need cross CPU calls. on_each_cpu() can help us, but we
+  * can not make sure this function is called with interrupts enabled. So
+- * here we pause local counters and then grab a rwlock and leave the
++ * here we pause local counters and then grab a lock and leave the
+  * counters on other CPUs alone. If any counter interrupt raises while
+- * we own the write lock, simply pause local counters on that CPU and
++ * we own the lock, simply pause local counters on that CPU and
+  * spin in the handler. Also we know we won't be switched to another
+  * CPU after pausing local counters and before grabbing the lock.
+  */
+@@ -581,7 +581,7 @@ static void mipspmu_disable(struct pmu *pmu)
+ {
+ 	pause_local_counters();
+ #ifdef CONFIG_MIPS_PERF_SHARED_TC_COUNTERS
+-	write_lock(&pmuint_rwlock);
++	raw_spin_lock(&pmuint_lock);
+ #endif
  }
  
- #ifdef CONFIG_SMP
+@@ -1589,7 +1589,7 @@ static int mipsxx_pmu_handle_shared_irq(void)
+ 	 */
+ 	pause_local_counters();
+ #ifdef CONFIG_MIPS_PERF_SHARED_TC_COUNTERS
+-	read_lock(&pmuint_rwlock);
++	raw_spin_lock(&pmuint_lock);
+ #endif
+ 
+ 	regs = get_irq_regs();
+@@ -1609,7 +1609,7 @@ static int mipsxx_pmu_handle_shared_irq(void)
+ 	}
+ 
+ #ifdef CONFIG_MIPS_PERF_SHARED_TC_COUNTERS
+-	read_unlock(&pmuint_rwlock);
++	raw_spin_unlock(&pmuint_lock);
+ #endif
+ 	resume_local_counters();
+ 
 
 -- 
 2.56.1
