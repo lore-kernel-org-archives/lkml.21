@@ -1,113 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798155093;
-	b=M+vrUfKDOSTN88JfBI+ZqqOl0jqYOGYnxQwoq+Y9dEpgH6CPle64qn7Y+ZQXSXb9XNTl
-	 xK+555RrYBMfjaaHnJ996774W8RwB8kQHVK7RPWsk1R9S4PHYJBYF8ZP6XUhPNcnI2xMn
-	 dXrLt9WTo0j0u48B/SgkcUPTdBnFfzIQJLXaJ7JHp6RB5D5bj1xU3byzgekOPkTUqn7x6
-	 ApGlq7nCM//4TFuOMdVOO9XpkBQcGzV3MLxsBj2dEF4IrYcHL56Qok7hp9bowLuMiAG0q
-	 XFXjFYJfc4VxXXOMnpaPjwOVaM+e+nvT55TcafuyY2LNeaUeSrPP3SUXMlEv5rO709A==
+	t=1798155096;
+	b=MvTcCgS8Y/YVuzVPuFFWctsVXc369EohmZytcCso8T65Ff46E3rye36QVQOKH356dR0Q
+	 TflPreLFp/FB2NcM9tEmuTDSsZzoVCYDBxQ8RQlqi498lDFNwj3awyYBif42QhQ+UXsFT
+	 4ji9uwZjYprIIrC4I5MK+3Uc9Un1FW8IOsT21vk+NrQdBoCMKYdGKWq73bHUj2ayl1BVg
+	 4KK4O/Pa9B2MAjKCcRbtWMoKBI/DLMMpzXXqY4wzCka/nVqYIOGkcdL2OmDhThsu6gjq1
+	 OWXA5rthCtdmOjUlNOjIgs0Q8QzvNLTVhWAJSasozqK/gvdAlmjZ5s6gL16BDcFYNUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798155093;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798155096;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=sqsDOclykJ7cAxNeSBXnLY9K30ZCZt7Gk8LdPCZt3iA=;
-	b=Ohl3x2YE5gw//nWpt/OyLocRRiW+nyRrZgiSaxQlxuwtRED6ODRzh7EejCo7/LhLhhg6
-	 gelIkjCc0ZxuAKl1zhHyPopz0aMne+oFPD2NYY5bbLNr5cWryU/32VzmIE6CFXug+Tv0b
-	 SAR1NklU4jgmdYYcmvUaD+585PFxU/msv8DOLZW16SavksaROYQk2qC1gvQX7R1gD+HoQ
-	 5gqeFwKJdxrAioT8JS1szPnnsTFk1NvBlrfFV8q1CjN6yV/eGD/xmCmATypvrZOer/Wk2
-	 GWjm43kbfd2mGE7MtCm4iR6yfHpQs+vQCbursF3NJ1OOp6PoXlqcRLBQ02buKXbt+Qw==
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=UisBZX8u6X7+hMutZqFx+bT3a3NdbZo4UFX4iPsLfXw=;
+	b=wbP6jgkVVg25xtZEnEvGL4NpMfNjcuLcYZyxk6OZp7hRRzww/cNncNGoYZe/D7HopS3r
+	 Q9xfIR1Y4jJmic8xziNbN6+llyoS7+baHoE4yY/FLIn0fiXg2Mdlnr1Yd9rsbAW/Kz/0C
+	 5O/IkArfe91KleE9lVokVIUZsiIL7Ij+f0CIMt/oM+iibEvS8akJNgaHGGygK6XvuwBtd
+	 q+wC7IqC44CwHUkCDozCEwDTODHbcv9SCTTvhPBrk00GcKGG74HdwDfvK0v6T8fRL00If
+	 AhOH3wuyHvPCbEFMLoUG/JiV7JLudSRX2b2Tv4i3eAIq/X6hXcR62bciERc5tAInoTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=B+XLQEYX;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=J9jludJk;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nDzZJaYY;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GuU4WuM5;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0661606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 23:31:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0661606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F38D2606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 23:31:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F38D2606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=B+XLQEYX;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=J9jludJk
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BOKkNp8080041
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 23:31:31 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nDzZJaYY;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GuU4WuM5
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BOKkPZZ2795421
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 23:31:35 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	sqsDOclykJ7cAxNeSBXnLY9K30ZCZt7Gk8LdPCZt3iA=; b=B+XLQEYXb6loRZAq
-	dsfM74lgpKgFK+Y1btmDXXnOdibRsMkGhWgfYb5Uyi5Q01oRx3KMCGs/cdy9/oz0
-	atdXwwf12xGvlkcK+MVymf0R0jWqySBA6vF8pn7wl0FgdEQR6DY6LyiIohKp114V
-	VEdB+W9GuSyU/kE+qx5qMF+W4Fn/JQbXeL5wmA1ubpbYWzgvy7ZkPbvJXA6zqKqQ
-	VVwdKvnG4DWbtSrLSmgQf1WADrAysD1Db0XsysETVSPrvR2NNM5dsiT+5jbD0/a1
-	pSFvxnHdf/KKA96YKsMDaWR2iPZh7dV/asV+fIeka4/YA12DdMh0XFMPIdXKGu0M
-	DFM7uw==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrnw73y61-1
+	UisBZX8u6X7+hMutZqFx+bT3a3NdbZo4UFX4iPsLfXw=; b=nDzZJaYYFCW0b9Nw
+	pDlWnPA6idnLvmKDtj5tj+rGztO98Qyq0vAQdyJ7RLMqwDc1ANvBonYpx15tN30z
+	ey8NKFTO1RwIIiUPJZDLTAHhbG0Upbdy+9E6rIEtNzcf4HxxFMfXcxXW36kl+1b4
+	k+oSggedpAau6nUOZgOrJt17DbQYnEDmgWY/2EHaenpH2eqb2tWV2NH2JexiN4li
+	oD4zQHbEfE1/HHX+e2J7m+bxzVxcSipNsJS2IDOnl2lVGEQCPT1FNzeU9A5Kkyly
+	l5OkL5y8zKi8Gr2xC3mD8EneUdihcOtvqrg1WX0q66KVPF1ORFaR6Bi0CWKm7JQ3
+	BFDIEA==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4js2789shr-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 23:31:31 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93f37c94ceeso545842685a.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 15:31:31 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 23:31:34 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-9523d235933so425333385a.2
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 15:31:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798155091; x=1798759891; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798155094; x=1798759894; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sqsDOclykJ7cAxNeSBXnLY9K30ZCZt7Gk8LdPCZt3iA=;
-        b=J9jludJk+A7XP8X5QuFmsLyxIjVGKKfDmgiKWsiNk1MjhfwYNT2sZyOvSBIaPEdisC
-         J50EYjVWX/S+ssKPHh0LbT9mnObA7viWKGQq2OT1P4+3LBsKckgXCYiSLtx67gJJ8ASb
-         qiVgFm1ewditVXvU1lVqXpzYe5DAsXrZI3RO0F5PDspwzxXERRFf4YbOZzAoAsy+/TTo
-         Sr4MARCRyhi2C4+ArdrIzI/JAB6Z0xhuW9cRbXCqlJuyY8lHYDagcZdPGtgul23vKacp
-         VPzHxe2jM6A0AfA+qFe2ezuCkkcaVW46zYge8ac1pemjXzxUK6TwDtKXJ3LM5OC55zk+
-         7btQ==
+        bh=UisBZX8u6X7+hMutZqFx+bT3a3NdbZo4UFX4iPsLfXw=;
+        b=GuU4WuM50UQ8Z+HKTdiFjA2ysawAsOcBWswLB7OdPEGcBXAJPlB9WD6/Sm6axZ/K6h
+         u95F20m8YZj4rS37I4X1YQtKoFoyO1R8NXfbyVA6DYj7QqQ+YxXAl/jY4yVIc46ydtcP
+         HsWp7Xo6Ne4wuq/fKvgTOrOum+85M+kj/+UuQAbu0rQIuNVw9bLs3FkMrrx65Lsi+Yfz
+         i0qbSUinBjAv72Dg3LCtr1R1LReQYkW/PORx0mRaiy8yF9BNKv1TynlfykjynbqLbt1x
+         F7xzABXXvDALIQKZ0P8IMztyU1kx1I3ABY7n6x9Wrw2MVqhozpe8JE7Kl0UvOxoNdbAR
+         tRNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798155091; x=1798759891;
+        d=1e100.net; s=20260707; t=1798155094; x=1798759894;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=sqsDOclykJ7cAxNeSBXnLY9K30ZCZt7Gk8LdPCZt3iA=;
-        b=y8DFqEjc1Z5UxZft9IYdXmKFRtFI0xNUGSwHjMDP+mBv4Uf479sgp2CaYI6TY+lZTN
-         +2QuB0KrreFO/4wEz/2q7YazBEqtFnjE3ZAYrs4nZtprfQ0hJwohAz5Hbt+Kp16lYxff
-         yXNkRTgvzVtFQeJXZlGdwQeMziZrW38HL8B4H+PT9ALYzCK8tkXU066lC0Iz/CFpgEAo
-         /xaiqsJ6qiiuvYEt/EQbBXcEgnBXixTKeoFXrf6hSUyRNZrOZAINagYw4kzXrhvDysxC
-         t07ywwn6x0j8UYwuWDK4KTfJG99WOxhxgdMlCQmqxxfp8Fz9n3cUBvZ7zIZ6IHyD4LOh
-         vDLw==
-X-Forwarded-Encrypted: i=1; AL+hErGC3SmxfEPuCpJcZ+BK9pvpxF3FtoE8YxDvDk1x6wpjyBXuHWsgjgdbaq5XGhqNxwOpzJuubcW3VpbJsQc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE75R4iYPt5NBHa9ls6onz2/im40HHSjhJlFvGNszUn11sGBmRZ
-	xEfaBXH70hQ+pw5I0Lo13l7S0648Up3wzPhQgO/yv5CJvSCUYUCfoSSYsGgY9vSnFlHiOc5cLQs
-	d1gCS2YXbcQirjMNZXD3VVD3GVjqoGitZU8hsRCz21c3IfGzBdPjEdgjI7FxGx48P6/Y=
-X-Gm-Gg: AZFdTZdZ/oEXn9tSMbq9XZV9KvDEdtD9RnsYVxR5K/LxjuiF6LRBgYDxab5xrSmt4+w
-	GRaNbH83i+w85G6YgQNoMV0OUHbkhv1yRT9YB1A1V4ggNiHeRHVoQGSGP6/1+9mVpUaLzL/JHB9
-	CkDLVqVrwoqG1IWoqO3e5BXn687BDrqaqaOUJb6epIw66+RIU4L/q2h0K5vlalHZ6pE19V7p3Qs
-	T2jS6Tk0wLloHWSRwCEOdNhX/DMbP8fChhtxu2rejBEByAfuUw5HV9+0ZXxLLifDwSbBGMDBrdK
-	2Zv0ndE3nHrWHrWnb0JDpfxYcNXIZc1Yoe+8x27H+CNunpU4DiLFUrn87jmZWqzcgTbkceEYuLg
-	Na9Fdp5FiOqE2W7yc9n5r+CIosuyfJUS4mTpBYbzzLJPsOl9/ns3EDhFBTo4qa9GN5H31s5M7ti
-	RLlDqLMSF1zm/ucZkKhtG+b7YEJcyw19+/6/+s6+rmq+q84bjHaB8DYw7uw/gZ7VTQ5vnm1EvU
-X-Received: by 2002:a05:620a:f11:b0:94a:68ac:6232 with SMTP id af79cd13be357-9559e423cd1mr1998114485a.1.1798155090972;
-        Thu, 24 Dec 2026 15:31:30 -0800 (PST)
-X-Received: by 2002:a05:620a:f11:b0:94a:68ac:6232 with SMTP id af79cd13be357-9559e423cd1mr1998108685a.1.1798155090504;
-        Thu, 24 Dec 2026 15:31:30 -0800 (PST)
+        bh=UisBZX8u6X7+hMutZqFx+bT3a3NdbZo4UFX4iPsLfXw=;
+        b=G8OSIPuTj+ElZNL8j9kucc5fq8qRR6cIX1GLToiTV1QIfVKhiVAcSaqMRqnrLxjv3J
+         nZ4BrkMPesBeuG7jPdlruxa/lJHLj3i/A7eUIopO4UCXBp8bj6P8VHrGKFxZuwE1ClOz
+         DM/9pVyhNsF6ueub3fm6SLguLhAmhwIHXFxYk5aRnmFtc9cyqOLECRwYto4rmORvmANE
+         kMDCneO24mtjAP1spBcap74MDbfqWL72c9NhehaAqrvhpGTAWNpk6pkSh3bQOzbYOoYo
+         /hrww3tXnGMTmWxITELuIlpABL6WHUWwS3+nWGK0ztzdKMEBVFOytkw8buUS7gNCstxe
+         V6VQ==
+X-Forwarded-Encrypted: i=1; AL+hErGbqrpiXE/QgyLSmdYiCRGB33deBXmZEOWc7rVDX/hVs4T1EpBmcawwikzRz+nPk/9jOwQYrfSpSSCt68I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFa3cR+SDanWP/YJyTv9uLzBxksFYUc7m7FcpMbPiLPmK+jpOu3
+	W2V1rOw9Q5JVdxTZK/nAGIT0RNKATKirquJ60kVQFHoWc1kMgkV+nodpcGZhwRmoyTYn3YLJ0bL
+	nQC0awlDXdDG76d/fnwSwy7OcG5CovNiBTVXhGv4e484CqKWt0CRv7D1DrWgXYpNJvdg=
+X-Gm-Gg: AZFdTZcDhW+Pq4v6tzqavDSNUsmKkhPR8n/jy0BNHY+kUDSxk/BOgbD8wOQ0v8D6fe4
+	7CTFHulopNw6fvt3Sxv0NECu5D9FyB3i5wa4ahhsOMre0G8TThE5ToWnH5tee3p9XghCP5MMqg1
+	RUhQho4ryDzzyN5yPb3eZxrGI6WgTEsbUv/odiHMuyfrtyOvDhYquXA0ZLk4es+rsDtKLxLAZDf
+	SNqCECzgF2o2ty9w77eXxMQWV/dmkJy9RtrVO3A16Yt3Z3UT/eeX+dIfkQXqJ6wekA7l1Qkvqny
+	j4ntbzISSillFeoEG/BjkZbHiBmG0cHu1A4hwjfo25VsL3/sBQj1XnPQ4jBf4OOJIgu3dH+iTux
+	kIkpZQKx0nec1TAgaH+2GD7OnG3LVjAXK+2SkyBa6lC+ARJxITgiiUxwhkNI/psPcdzJlIqGdJU
+	1i9UbYdoF7Rr7HTVT0kcNsVvlWZTT+HU7UOZrJfqjBGFs1Rgd2QpQKdF7qmG+XhpQKeCDW2y6u
+X-Received: by 2002:a05:620a:f03:b0:955:e447:d277 with SMTP id af79cd13be357-9562e8b3c3emr1984910185a.71.1798155094163;
+        Thu, 24 Dec 2026 15:31:34 -0800 (PST)
+X-Received: by 2002:a05:620a:f03:b0:955:e447:d277 with SMTP id af79cd13be357-9562e8b3c3emr1984904485a.71.1798155093544;
+        Thu, 24 Dec 2026 15:31:33 -0800 (PST)
 Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57e9b8663sm3256097e87.17.2026.12.24.15.31.21
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57e9b8663sm3256097e87.17.2026.12.24.15.31.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 15:31:21 -0800 (PST)
+        Thu, 24 Dec 2026 15:31:32 -0800 (PST)
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Fri, 25 Dec 2026 01:31:04 +0200
-Subject: [PATCH v3 1/6] iommu/msm: look up the context master that belongs
- to the device
+Date: Fri, 25 Dec 2026 01:31:05 +0200
+Subject: [PATCH v3 2/6] iommu/msm: track a context master per device and
+ IOMMU
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261225-fix-qcom-smmu-v3-1-66f5809aaf3d@oss.qualcomm.com>
+Message-Id: <20261225-fix-qcom-smmu-v3-2-66f5809aaf3d@oss.qualcomm.com>
 References: <20261225-fix-qcom-smmu-v3-0-66f5809aaf3d@oss.qualcomm.com>
 In-Reply-To: <20261225-fix-qcom-smmu-v3-0-66f5809aaf3d@oss.qualcomm.com>
 To: Robin Murphy <robin.murphy@arm.com>,
@@ -138,208 +138,187 @@ Cc: iommu@lists.linux.dev, linux-arm-msm@vger.kernel.org,
         freedreno@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org,
         linux-rockchip@lists.infradead.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5556;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6057;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=CZMwT/fJ1uw7abJRTt4SkBtwcKEnmz32ctKm2eHyeJ4=;
- b=owGbwMvMwMXYbdNlx6SpcZXxtFoSQ7buaodPawXMPW0q8oKn/NDMZ1YvWjOneuKtxTduvIxbO
- ufVvOeOnYzGLAyMXAyyYoosPgUtU2M2JYd92DG1HmYQKxPIFAYuTgGYCPcv9n8mv13Kf9f8d9H8
- nnhV5GHOod7o7isPPazr/ELer+/I8+7ruhjf4rO5tL73t1cIS8yKP5c2XO6bEeI29cfzkOizgaZ
- hRZmbLE6yGS1PrFhTGeqwUazvkbPAg6qQbVFls2deVjhQcuHI9cw77w4X/brMdc/LOJExzrm6fe
- 4m3Z4MptVrz20zOdL2I/DTZhdNwwU5my5fT98XfXPyg+0vVit/3B+b77lJ8+UrB+3r2nrL0thlj
- fikLL+xMT/K45DV/h2w07uo6mxBuaF18Von1VVyUTlWegy/XJdJV5qlckTkLvb9Zx7zulgquGrd
- 2ptBNa8mueiF8vpkrQ5gCZnoVv1nXTqvW9CGDhnfbQG7AQ==
+ bh=Kbn93bRKOPuGrhRPOOj12pIjsMyuMeltjsYs6Zbfmz0=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrLatBCU6d+2wAFAh4YSXu5TSdHrtDi9oSLHIyi
+ lEjgKjG3TSJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCay2rQQAKCRCLPIo+Aiko
+ 1aN/B/49wl5L7nCRTV21YKH0P9Bqj+/KKyxvpoAwxl6RtXfXmoxkIpQ71L6oD/kAN/tnRsckTyt
+ YPK6Xis7EynkKDY1flJ9Y3M59ce+vepY7V0gacwDqe58G2sb6401Jy8WkY89Otbd3wZ/wkNiPLq
+ ulpQTrzscrNr6u8WXYdkMvhHtb7R9fs5Amdkbim2kcJwmwlU4i5Sabso++oOOOXxvdF6YjaoF1z
+ kJYIYo4t2VN8At+OxcKWsbaHHlBdeCUc5gX57hkiYCy7Rka8hPxwT3JUeyaLWLrHAJyIpDtvN/P
+ 0lp6UbXOSpyw/0QAMLH1eVPqEBLlEDycG7MYgJJjeV9VHEoZ
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-GUID: 72nNBOTMNlGShWTh2EfZTh2pOJ-BumbM
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA5MyBTYWx0ZWRfXyliTRmxCgokt
- zlq+FWwT76hbsCCDkXRgEjY2YARYjWbXfNuRkSDDwdy3V1bY+dDv4axsLZQXCtqITInWHUiv9wd
- ChN+5WT54SsR+N2w3whhAJ9KeOKqvh+1Pe2VKeqSrWKiTKw2rTVd1wJHwFtOZJlGqPO4jK9t4a7
- 9AWPI0L/7WWv6LS/a6nj94ts9+vSV8EtTd6Vd75fMJk0WjD6PzXHwzQhMXqZj59gAKTaoHWFRsQ
- lVhIEjQLHq48GIPtnTnEfbfm9JvNxPzNTwbDQXwnTs/UhMrhVxckUEb4MkL3huCQUHf2gMMu6iS
- doBzQll+gZZEwaUhNXVa92Wua0nfE/G6t4uLCfdkiV7mlPQVR9dugcv/QZCxDt8Cd3ZRAeODnhB
- Jn0SNI5dAPj7g97mC3iCBBNr2GV72JdC1YsWmcjpJYru7fvn5tUzVQ0CGDoOY8FGaVW1sFeKPsB
- Mf/7YoziyPosb7uMrzQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA5MyBTYWx0ZWRfX/k0CeBSFR8ko
- MAwpw1WTy8kLY+cQbDDrWy8OF2TK7JoTdigf57Zv/XcNs/ux/6g5Rb0eBnOi7nKgX7MDrZoaaPb
- Z012YRycjUy76Pz73G9hfgVP/jpH2Eg=
-X-Proofpoint-ORIG-GUID: 72nNBOTMNlGShWTh2EfZTh2pOJ-BumbM
-X-Authority-Analysis: v=2.4 cv=dNQzC+Zb c=1 sm=1 tr=0 ts=6b2dab53 cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA5MyBTYWx0ZWRfXzRv/apYnjxCj
+ YeMVDOxJHoNaMdd/HoLbXCpyhjxeXc/ANdGz4My1s1nstfHOmNeezQc//iBgQhhTT86LEPH1lw0
+ Cjhq8Q4/unYjOl/Vrw0Ja9uceCMef1JHl2kda0jUGayqH7Wj6FRvMwImIuWhTN/EwqTtViWCuY9
+ wDQZpJ3yUt9w9LIjMGXmLmxiusp0mOIkzjNceLYUlyQr7G4YxHMVLaa2OEC9PpuIfitfcX7JiB5
+ uxyx7I0HmyuygfqHGcin9gN2sGw6c519BSpLqmJo+PvFXkzOVkaDePIHVCjNhe6cLn46nSdOQjl
+ otNE47cXscn6W+YVXNGDcoXolKqX1bskCOhCednc2VRQegacdPvXflPWORO3fzPYMgerW+oo4Qv
+ YV7nZAJ1DtS/n1ft9qSM/wATra9pPjFMhrMnDMZekVlxL9gn2kaTJtATniQiDm07LDrZLr0q+iZ
+ tjYyfcPDevn6j0HaSjg==
+X-Authority-Analysis: v=2.4 cv=FP6OVOos c=1 sm=1 tr=0 ts=6b2dab56 cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=EUspDBNiAAAA:8
- a=uOawWkO2UrFjr12J_lAA:9 a=QEXdDO2ut3YA:10 a=IoWCM6iH3mJn3m4BftBB:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=EUspDBNiAAAA:8
+ a=NB2GtN1_7RWpjchEhWAA:9 a=QEXdDO2ut3YA:10 a=NFOGd7dJGGMPyQGDc5-O:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA5MyBTYWx0ZWRfX9KNHyST1jEwC
+ 1JsW4iSe5ZEq5O2J7okMne1GBmcvKl0APZ+jNwnAip9KGMdeTO0akoMeKdcufhV4fnTxvBsic5Y
+ 6bHnMRnkVskt85wIxOY9BYmpLNHMISY=
+X-Proofpoint-ORIG-GUID: oUaG3lNn7qM92vaGzhoRMNH3PQVPG2sk
+X-Proofpoint-GUID: oUaG3lNn7qM92vaGzhoRMNH3PQVPG2sk
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-24_06,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 spamscore=0 clxscore=1015 impostorscore=0 adultscore=0
- malwarescore=0 phishscore=0 lowpriorityscore=0 bulkscore=0 suspectscore=0
+ clxscore=1015 priorityscore=1501 lowpriorityscore=0 bulkscore=0 adultscore=0
+ suspectscore=0 impostorscore=0 phishscore=0 malwarescore=0 spamscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240093
 
-find_iommu_for_dev() and msm_iommu_attach_dev() locate the master
-describing a device on an IOMMU by taking the first entry of that
-IOMMU's ctx_list and comparing its of_node:
+insert_iommu_master() decided whether to allocate a struct
+msm_iommu_ctx_dev by testing whether the IOMMU's ctx_list was empty,
+caching the result in dev_iommu_priv, then unconditionally dereferenced
+the master:
 
-	list_for_each_entry(iommu, &qcom_iommu_devices, dev_node) {
-		master = list_first_entry(&iommu->ctx_list,
-					  struct msm_iommu_ctx_dev,
-					  list);
-		if (master->of_node == dev->of_node) {
+	master = dev_iommu_priv_get(dev);
+	if (list_empty(&(*iommu)->ctx_list)) {
+		master = kzalloc_obj(...);
+		...
+	}
+	for (sid = 0; sid < master->num_mids; sid++)
 
-Both loops visit every registered IOMMU, and an IOMMU whose ->of_xlate()
-has not run yet carries an empty ctx_list. list_first_entry() on it
-returns a pointer computed from the list head, so master->of_node is an
-out-of-bounds read of whatever follows struct msm_iommu_dev. apq8064
-describes ten IOMMU instances and only a few of them ever get a client,
-so the very first probe_device() walks past the end of the others.
+Neither key is right. A master describes one device on one IOMMU
+instance: the attach and lookup paths find a device on an IOMMU by
+walking that IOMMU's ctx_list for a master whose of_node matches. The
+ctx_list emptiness test is per-IOMMU, and the dev_iommu_priv cache is
+per-device, so the two disagree as soon as one device spans several
+IOMMUs. On apq8064 the GPU uses &gfx3d and &gfx3d1 and the display
+controller uses &mdp_port0 and &mdp_port1, each instance carrying the
+same stream IDs.
 
-The first entry is also the only one ever considered, so an IOMMU that
-serves more than one device can only match the master that happens to
-sit at the head of its list. The attach path then compounds this: once
-the head matches, it iterates the whole ctx_list and programs every
-master on that IOMMU with the domain of the device being attached, and
-the identity path resets every master's context bank when a single
-device detaches.
+The per-device cache also turns into a NULL dereference. When the first
+of a device's IOMMUs registers, iommu_device_register() walks the bus and
+drives ->of_xlate(), which links a master onto that IOMMU's ctx_list. The
+device cannot finish probing because its second IOMMU is not registered
+yet (-EPROBE_DEFER); that tears down dev->iommu and drops the cached
+master, but the master stays linked on the first IOMMU's ctx_list. Once
+the second IOMMU registers, its bus walk replays of_iommu_configure() for
+all of the device's entries, so ->of_xlate() runs again for the first
+IOMMU: dev_iommu_priv is NULL while ctx_list is not empty, allocation is
+skipped and master->num_mids dereferences NULL:
 
-Add find_master_for_dev(), which walks an IOMMU's ctx_list for the
-master whose of_node matches, and use it in all three places. An IOMMU
-with no master for the device is skipped instead of being probed through
-a bogus pointer, and attach and detach touch only the context bank that
-belongs to the device.
+  qcom_iommu_of_xlate from of_iommu_xlate
+  of_iommu_xlate from of_iommu_configure
+  of_iommu_configure from platform_dma_configure
+  platform_dma_configure from __iommu_probe_device
+  __iommu_probe_device from probe_iommu_group
+  probe_iommu_group from bus_for_each_dev
+  bus_for_each_dev from iommu_device_register
+  iommu_device_register from msm_iommu_probe
 
-Fixes: 109bd48ea2e1 ("iommu/msm: Add DT adaptation")
-Fixes: 42df43b36163 ("iommu/msm: Make use of iommu_device_register interface")
+The faulty guard has been there since the driver gained generic master
+bindings, but it stayed dormant for years because a device's ->of_xlate()
+only ran once all of its IOMMUs were present. It became reachable when
+iommu_fwspec_init() started deferring per instance on the ->ready flag,
+which is what lets a master be stranded on the first IOMMU and then have
+->of_xlate() replayed with dev_iommu_priv already reset. Hence the two
+Fixes below: the first introduced the guard, the second made it fatal.
+
+Look the master up in the target IOMMU's ctx_list instead, allocating one
+only when that IOMMU has none for the device yet. Each instance now keeps
+its own master and gets programmed with the full set of stream IDs.
+
+That replay also means a master outlives the attempt that built it, so
+the stream IDs it already holds have to be dropped before the next
+attempt collects them again, or every ID is seen twice and the whole set
+is reported as repeated. dev_iommu_priv is now free, and it is allocated
+and cleared together with dev->iommu, so use it to recognise the first
+->of_xlate() of an attempt and reset the device's masters there.
+
+Fixes: f78ebca8ff3d ("iommu/msm: Add support for generic master bindings")
+Fixes: da33e87bd2bf ("iommu: Handle yet another race around registration")
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/iommu/msm_iommu.c | 91 +++++++++++++++++++++++++----------------------
- 1 file changed, 48 insertions(+), 43 deletions(-)
+ drivers/iommu/msm_iommu.c | 49 +++++++++++++++++++++++++++++++++++++----------
+ 1 file changed, 39 insertions(+), 10 deletions(-)
 
 diff --git a/drivers/iommu/msm_iommu.c b/drivers/iommu/msm_iommu.c
-index 4e73e5d6c40d..3c5e3e4f738d 100644
+index 3c5e3e4f738d..70355384616d 100644
 --- a/drivers/iommu/msm_iommu.c
 +++ b/drivers/iommu/msm_iommu.c
-@@ -359,22 +359,28 @@ static int msm_iommu_domain_config(struct msm_priv *priv)
+@@ -603,24 +603,51 @@ static void print_ctx_regs(void __iomem *base, int ctx)
+ 	       GET_SCTLR(base, ctx), GET_ACTLR(base, ctx));
  }
  
- /* Must be called under msm_iommu_lock */
--static struct msm_iommu_dev *find_iommu_for_dev(struct device *dev)
-+static struct msm_iommu_ctx_dev *find_master_for_dev(struct msm_iommu_dev *iommu,
-+						     struct device *dev)
- {
--	struct msm_iommu_dev *iommu, *ret = NULL;
- 	struct msm_iommu_ctx_dev *master;
- 
--	list_for_each_entry(iommu, &qcom_iommu_devices, dev_node) {
--		master = list_first_entry(&iommu->ctx_list,
--					  struct msm_iommu_ctx_dev,
--					  list);
--		if (master->of_node == dev->of_node) {
--			ret = iommu;
--			break;
--		}
--	}
-+	list_for_each_entry(master, &iommu->ctx_list, list)
-+		if (master->of_node == dev->of_node)
-+			return master;
- 
--	return ret;
-+	return NULL;
-+}
-+
-+/* Must be called under msm_iommu_lock */
-+static struct msm_iommu_dev *find_iommu_for_dev(struct device *dev)
++/*
++ * ->of_xlate() is replayed from scratch every time the client device's probe
++ * is retried, so the stream IDs gathered by the previous attempt have to be
++ * dropped before the new set is collected. dev_iommu_priv lives in dev->iommu,
++ * which the IOMMU core frees whenever an attempt fails, so a NULL value marks
++ * the first ->of_xlate() call of a pass. The device itself is stored as the
++ * marker, its value is never used.
++ */
++static void start_of_xlate_pass(struct device *dev)
 +{
 +	struct msm_iommu_dev *iommu;
++	struct msm_iommu_ctx_dev *master;
++
++	if (dev_iommu_priv_get(dev))
++		return;
 +
 +	list_for_each_entry(iommu, &qcom_iommu_devices, dev_node)
-+		if (find_master_for_dev(iommu, dev))
-+			return iommu;
++		list_for_each_entry(master, &iommu->ctx_list, list)
++			if (master->of_node == dev->of_node)
++				master->num_mids = 0;
 +
-+	return NULL;
- }
++	dev_iommu_priv_set(dev, dev);
++}
++
+ static int insert_iommu_master(struct device *dev,
+ 				struct msm_iommu_dev **iommu,
+ 				const struct of_phandle_args *spec)
+ {
+-	struct msm_iommu_ctx_dev *master = dev_iommu_priv_get(dev);
++	struct msm_iommu_ctx_dev *master;
+ 	int sid;
  
- static struct iommu_device *msm_iommu_probe_device(struct device *dev)
-@@ -406,34 +412,31 @@ static int msm_iommu_attach_dev(struct iommu_domain *domain, struct device *dev,
- 
- 	spin_lock_irqsave(&msm_iommu_lock, flags);
- 	list_for_each_entry(iommu, &qcom_iommu_devices, dev_node) {
--		master = list_first_entry(&iommu->ctx_list,
--					  struct msm_iommu_ctx_dev,
--					  list);
--		if (master->of_node == dev->of_node) {
--			ret = __enable_clocks(iommu);
--			if (ret)
--				goto fail;
--
--			list_for_each_entry(master, &iommu->ctx_list, list) {
--				if (master->num) {
--					dev_err(dev, "domain already attached");
--					ret = -EEXIST;
--					goto fail;
--				}
--				master->num =
--					msm_iommu_alloc_ctx(iommu->context_map,
--							    0, iommu->ncb);
--				if (IS_ERR_VALUE(master->num)) {
--					ret = -ENODEV;
--					goto fail;
--				}
--				config_mids(iommu, master);
--				__program_context(iommu->base, master->num,
--						  priv);
--			}
--			__disable_clocks(iommu);
--			list_add(&iommu->dom_node, &priv->list_attached);
-+		master = find_master_for_dev(iommu, dev);
-+		if (!master)
-+			continue;
-+
-+		ret = __enable_clocks(iommu);
-+		if (ret)
-+			goto fail;
-+
-+		if (master->num) {
-+			dev_err(dev, "domain already attached");
-+			ret = -EEXIST;
-+			goto fail;
- 		}
-+
-+		master->num = msm_iommu_alloc_ctx(iommu->context_map,
-+						  0, iommu->ncb);
-+		if (IS_ERR_VALUE(master->num)) {
-+			ret = -ENODEV;
-+			goto fail;
-+		}
-+
-+		config_mids(iommu, master);
-+		__program_context(iommu->base, master->num, priv);
-+		__disable_clocks(iommu);
-+		list_add(&iommu->dom_node, &priv->list_attached);
- 	}
- 
- fail:
-@@ -460,14 +463,16 @@ static int msm_iommu_identity_attach(struct iommu_domain *identity_domain,
- 
- 	spin_lock_irqsave(&msm_iommu_lock, flags);
- 	list_for_each_entry(iommu, &priv->list_attached, dom_node) {
-+		master = find_master_for_dev(iommu, dev);
-+		if (!master)
-+			continue;
-+
- 		ret = __enable_clocks(iommu);
- 		if (ret)
- 			goto fail;
- 
--		list_for_each_entry(master, &iommu->ctx_list, list) {
--			msm_iommu_free_ctx(iommu->context_map, master->num);
--			__reset_context(iommu->base, master->num);
+-	if (list_empty(&(*iommu)->ctx_list)) {
+-		master = kzalloc_obj(*master, GFP_ATOMIC);
+-		if (!master) {
+-			dev_err(dev, "Failed to allocate iommu_master\n");
+-			return -ENOMEM;
 -		}
-+		msm_iommu_free_ctx(iommu->context_map, master->num);
-+		__reset_context(iommu->base, master->num);
- 		__disable_clocks(iommu);
+-		master->of_node = dev->of_node;
+-		list_add(&master->list, &(*iommu)->ctx_list);
+-		dev_iommu_priv_set(dev, master);
++	/* A master describes one device on one IOMMU instance. */
++	list_for_each_entry(master, &(*iommu)->ctx_list, list)
++		if (master->of_node == dev->of_node)
++			goto add_sid;
++
++	master = kzalloc_obj(*master, GFP_ATOMIC);
++	if (!master) {
++		dev_err(dev, "Failed to allocate iommu_master\n");
++		return -ENOMEM;
  	}
++	master->of_node = dev->of_node;
++	list_add(&master->list, &(*iommu)->ctx_list);
+ 
++add_sid:
+ 	for (sid = 0; sid < master->num_mids; sid++)
+ 		if (master->mids[sid] == spec->args[0]) {
+ 			dev_warn(dev, "Stream ID 0x%x repeated; ignoring\n",
+@@ -655,6 +682,8 @@ static int qcom_iommu_of_xlate(struct device *dev,
+ 		goto fail;
+ 	}
+ 
++	start_of_xlate_pass(dev);
++
+ 	ret = insert_iommu_master(dev, &iommu, spec);
  fail:
+ 	spin_unlock_irqrestore(&msm_iommu_lock, flags);
 
 -- 
 2.47.3
