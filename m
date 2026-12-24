@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798085664;
-	b=FB+P0lqyvK5PACaDQJ+lldUSPQfoHmDTYVGuXpoWbf6hHa8DyQR26jLsesqDZ8IuXon3
-	 CMZCUcZIzaDFQuaGNWg325sqm7hTjG8ef0NuVKc7q6BWuFKyhG4i/SVRCvgKvjAXwUsBc
-	 L2ZZ98qS7uBkSciUhC9mcP62GKPbjLm9ta3yXCqlNl6DXIpsuu3OMxVQtph3gw+NQlEt2
-	 KNrjOj2jjR5R6rRA+LW72Cb62wRiquyjQPiD0O92T5YLR0ARhankD3qJGcPAmt06it6rh
-	 Vjm5BksK25WZCAX3iGNsAFySO85SXUG9w52sS4im6UodG88w8QJJm0Bknb50l4ZLbYA==
+	t=1798085669;
+	b=UjYuA7WPOQXJzrNHoQJ2alqNIg+zSIHXsA7FTZAz3dpIqtmneaFKqNJZLGBiPkjEkmgT
+	 oSET01R2Nywu3rbOrccZWZtlk0gGqg28kBCWCB58dTR/HWy9MdpfuQTjqRTu2/BgVfH3/
+	 ILlq4fS0DLIqK7SCL6d30+YFg+04vn8Iw7xwb5Mx+5e+75CDcBUHhMtxWX1/OeZf7/ImO
+	 cTfwDJb2j/frKLD89gjKIBtZWy2/WF2WdhGbo6pFKH/GHCdlkRqHecZUcekOSILKwEkEa
+	 DXVyKjKjpmpW/2HXZEJpU4gc4aCudyOh+LASGsXaW9v3xfigxcy8/Doo/idg0ttxFZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798085664;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798085669;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/5vxLkrVsN9dr3+0ZqzOaUIiYTpDLiunrYJzQhtWZ+A=;
-	b=C9EhxcqDcWrb0wKmPBIJVaGmmiVvtoOUBqMDrkIvLrTtHia68vMWgkbdyKzttucTRNZO
-	 79jsldAi8jAIPg0smo5Iwl/D5wHyaA/pXxjR2qBCzpNTeNkCRUhn/rXOjWUsKim+rse3o
-	 vutlZfNiqIx0YtDScmJ2ttlrPj2IhQ3EK08WqY6qdDB14iQOOc1MFJ7qRFshQVCTiV6OE
-	 pcFmEBs2aJu9Z+OqjGTfnbixN5O1h4nXhq3aCNQjXWc/NgFwvUQNkeyFfU0vNdWL8gzD2
-	 FQhx19D6BTn8//mu1bP6BCNfitxfZOZzil20NPh3+/g5NlwnMt7hKR1bZv17IUVMRBA==
+	bh=9oDrtjhlimvwUnK5RmarohwF/PHRVaZCIw77+I8xagw=;
+	b=EpHdjbeiYdSoHA6njSISwIdtRY1W6cr8+zax68iZK+W2esRKALFI/6wjwLOJ/iwd5oqq
+	 iNe7Djjt8F4HXgWeXUS64a8ttFGlB5yoyRO6/KQ059SioE/NShOBozMgI4G+KJziaxkGm
+	 GDAGjH3dINvlo9BuQpiDx5HovB77UvpjUXK55mw6feX4sJnK1A3zC8rgGtSq3DUJSs8ZD
+	 PZZNeQRYc1FrqnpFQiuaklg+OedMpHVtXDpCq8+pdDNUXgVfM7pumny8Ifnw8YMZVyOuS
+	 sVOjzPojU913MCezT/ITHkFg4UuXM/XlfV09eEj3VKHUf7fqRIQDNAHqUnnX24WkC6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=purestorage.com;
 	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b="fDA0OxV/";
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=QKMpH8Xe;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9E80606A692
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 04:14:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9E80606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 797D7606A33A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 04:14:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 797D7606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=fDA0OxV/
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38af265f23cso4930592eec.1
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 20:14:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=QKMpH8Xe
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38abd922fc3so3910670eec.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 20:14:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=purestorage.com; s=google2022; t=1798085663; x=1798690463; darn=vger.kernel.org;
+        d=purestorage.com; s=google2022; t=1798085668; x=1798690468; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/5vxLkrVsN9dr3+0ZqzOaUIiYTpDLiunrYJzQhtWZ+A=;
-        b=fDA0OxV/syiMrEpd9mptssB9dqyieFkl1vXcxuri7krMw9+l4QEsy8UT1aMxdlowSw
-         68a69z2p31M2n7bKUwR8BYgtOYNAaSfIUcz+VxTS0k2raPZzic2nWgKKpWpFnQmO5rOZ
-         auIP/Lep64HgxBorbjSAJYlRdmbJQs0UfOW2B3eY3N03wvLXRzUvlF9ICAICnAXg4CjO
-         Dk5QApkMDue6NVX2Vu4etd5Hh45H/kRiUvIP+sDT7aRSgxDo/8KVk2GCg7w9OHEv1wIK
-         EltykxNytnLzui80KZHGYG9SL+dbgv0FJST20/Oi7xkgi5dbAAfKIHBJxiXvKD8ozmSM
-         rQkw==
+        bh=9oDrtjhlimvwUnK5RmarohwF/PHRVaZCIw77+I8xagw=;
+        b=QKMpH8XeyYaQtj7BzUl5j3hG+Z2MBUjxsIn1oq1UG59Zvz0L6ogNWFyQ/Wt7SSyw/1
+         GTOOqUBcrp77GWJrosrNiYYA9ogRfar3t72SZoWDTCHBRbTR9xh9Yq5ifyscu5Nh79Ai
+         +e2ImwLft+CI+FpbxrNY3ENPuFwMBZFtB4EQ23m8F4wzpM+gsXAzqhfSUi72ysZms1qX
+         OqhGbBJUqLiX9nYAHjgLwmjBHMDrJVWB295jUwYf/YpdHJC/LWJsY+bBWeAf1TjMjiit
+         OfuOpavkU9mKKen4LUefsqu0n0M2IL2LqUYpamaxT4s2Iet/ssermoZFVMXkPlZaLhO+
+         ZDFw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798085663; x=1798690463;
+        d=1e100.net; s=20260707; t=1798085668; x=1798690468;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/5vxLkrVsN9dr3+0ZqzOaUIiYTpDLiunrYJzQhtWZ+A=;
-        b=0uYSyH+xokUrvNFHDVlpW/NZT9cehPVw8kjQpcI8Bgi+CciI9TRN1mTvaSnTKaQ4Gl
-         RH0Ka+Xtieg6O72Oia/7JzrdFDKlxd98HbXssctyj4ycBvUGS4w1tBfbeYF2ME6ua22R
-         mjFFieELryFpDiTuy+QMmBAM9GdL801plByHG7jNQcJ2eSn5uoAfNoQJNFJDmeDOam+U
-         ENSnEonmmuBKLjgOfnfk1680Dc6LeI78czoNsw4xVsBXm1GDpkPA4YpnFpM24qc83bHK
-         EfGaYfaW7PXNe6Ppio5pz5a0vW2fXKqMQ6N/7numYT9AqnIPbshaIkbZXEqWzaagC1MM
-         LgcA==
-X-Forwarded-Encrypted: i=1; AL+hErFwJKAFFVw//QqPHhU7wGHn2CjnQZf1zGV+wvR3UIXHsdqzdEZqlwvY3T6Ay7mGeYqsMtAxiCwparRNUB4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFs5gzVQnNMMKuW4YCFzSU+6H8nQh7COEVwWjtLFv2A7JlXh6Rk
-	EB7iTDTSM6HerAX0R9oRi311pedZ/s5rCjG+647ev61ugFbrbkM3b+9iCa68uVtla08=
-X-Gm-Gg: AZFdTZdB8NmSkZztWEmmq/4CXGs+59OIIcYCCgWoVfkmNDPMIEQ5X/8Rz5trF7rYZ/8
-	EJIpoiPJIB//2d2Q/Gwjhrgr7zUQxfLAD//l1QsYEUCYTfYmX1xNHkyC8JqN7L5tVvNInxSzE9Y
-	ukkECU0o25+Mksgm+to1di739zGpHOvhwntA57RHAOMSvvWVZV4ep/gLWUhdL+Zscz5TPSfznhw
-	otgiGP41R6xRF0uBD/dSAGc+MJmefeM6YW/aCduh1c41qrVGgZAN7B6aKU4JMlxgRA4aR+Op624
-	ziPY4GZc/QRY/hX0HrDjVQ3JBm6PiQi7NB0qKEh7TrM8l7dRlV9sAQgKy6STtnnUYzLNUHPXh4/
-	DeZvIGd2RA4Gebwmx8lE2qgwx/1G/CeZT1Qo3sTNOPnyDiwDuqv9kgPgssPt50bu6Ou/vm6ip+w
-	tmPYPM5DVzwneOd4T3/gLJfkjqOYNFG8UmFRgaP8KSy35QHCqaCTib185ggZr7bLR4ezqgc6H1/
-	K0ni0fVDS502mG/mCpIpCX2cpf3BpRroE3WZied7ZcsbeLZbVtVeI2btzvTQHpOplpwi72N2uCy
-	KEo9szdLrnCWZi/sE5a/tgSfL1micmga4qQAlg5q3Qb9vJdEZo0rExDTTIcwmAMQS2oCTHfl5cH
-	muI3U
-X-Received: by 2002:a05:7300:4315:b0:387:db0:ed7d with SMTP id 5a478bee46e88-38b1835871emr10659749eec.15.1798085662414;
-        Wed, 23 Dec 2026 20:14:22 -0800 (PST)
+        bh=9oDrtjhlimvwUnK5RmarohwF/PHRVaZCIw77+I8xagw=;
+        b=DLgnqhe6vB0AqgdeOensSkFF2Ipeoy3PrdtNTJ3A/Sh4aU62e2s0BZpdnyrABoVL+v
+         /YUGlZ4g8GoNDEBriX7N2VEx1Nxuj6E8svSvNdNjN4lyXPM1By6eVH5vQTNI8mqYXYi8
+         BQm++7BvrITtVU7gAAB20jzN5O67FOgZWjLt2+Te3YsTBs3L/nKpKdzZpvQVBzzW5IL/
+         K0QiKFwP49bfgzpHCGAPtJmBM2xnCrZjyqbqiA5gt/p5YiKPXXFKcNZM0VqondvuQceK
+         FdVqwdqfX1FJ6BI5qXPubIrI8G+e3EkFJK8mNaxboqkrlIuNq/hd5SsuZ7MikVs1u/dg
+         gCuw==
+X-Forwarded-Encrypted: i=1; AL+hErGrdwcTNQSi0qt/x/bKBPS/DeN5UP6nJ1Jt+eNqbQKghgoCNoFo0CsqbNkgJAyAXMFvsAc1nSbPK6CuiW4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFS0UodAbpab0sDNTxul+jaOTdJ2U/LNfIdKHOZxERs8j1+r9kM
+	nyQ4qKXpHEouzGXumjTtObNTRIgomqM5EyvXLlpFwCWDmzJrTJTaMhfcGt1cfL+b7u8=
+X-Gm-Gg: AZFdTZcYlOoMbIK5XtRVbn8pBSQfpNEO0fosvlQSMPzYD5jGOU54kd0c4bE432Klc5c
+	0moUrA7fG7aduxUKCU0KLqNurFDWSWUvdePI+ZUH4coiilgc0dDIsvYuqi2/yf19qAuoa78wwyS
+	NX7e2WcvCqPuJ4kwj8SiTf6qy74/fox3lOiLvKA0ExertDuk10rc1VOTvU3Zb88dTeqNP1fQxfb
+	YRmq2EhbrRL0m35jPNPLjjSitoGya4LbgDe7+m6ZOR4PTb/gLjUIfGBEpN8a6UHzvFcBh7vC+U7
+	1tHR2ku7ZXcMVlnlsAWvIYBW/mI8ZuYfoaEJ7MQfb+1mBQ7UciemkWWgajKOwF1zgYlsXqx52Ku
+	NHMA1OpC5e6Uvjb9BrPwqrlTyZSbQ2DXrGflfrOUkIBR5XCedKVQZqCmHdyXkAb0ena5qSnDjw6
+	tAHgx/dF5k8k46My15sCwJT5rZiBhbQZco4oQtD5Cqtm/Oq/b9VgwWQwrotAidUkxTZP6NEXb+d
+	9KAgy4cpZcgJtGOftIchh68HL5sq88nKls/TWlDSyzizI1fvb1zwcBVocngEcjPIi/XLqs/HxQE
+	WegpOaxGmBzuJx01VusLTO6xtofyohY2RVZ3IRGhUP3kgu/A8MIlOfqDgBjNWLFb8n7EbIZEgsS
+	IM3E=
+X-Received: by 2002:a05:693c:228a:b0:386:a728:6c11 with SMTP id 5a478bee46e88-38b27887b1amr10492354eec.17.1798085668062;
+        Wed, 23 Dec 2026 20:14:28 -0800 (PST)
 Received: from dev-mkhalfella.dev.purestorage.com ([2620:125:9007:640:ffff::b3f5])
-        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38d153e04ddsm9549819eec.1.2026.12.23.20.14.21
+        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38d153e04ddsm9549819eec.1.2026.12.23.20.14.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 20:14:22 -0800 (PST)
+        Wed, 23 Dec 2026 20:14:27 -0800 (PST)
 From: Mohamed Khalfella <mkhalfella@purestorage.com>
 To: Keith Busch <kbusch@kernel.org>,
 	Jens Axboe <axboe@kernel.dk>,
@@ -97,9 +97,9 @@ Cc: Justin Tee <justin.tee@broadcom.com>,
 	Daniel Wagner <dwagner@suse.de>,
 	linux-nvme@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v8 08/17] nvme: Implement cross-controller reset recovery
-Date: Wed, 23 Dec 2026 21:12:55 -0700
-Message-ID: <20261224041350.4091690-9-mkhalfella@purestorage.com>
+Subject: [PATCH v8 14/17] nvme-fc: Use CCR to recover controller that hits an error
+Date: Wed, 23 Dec 2026 21:13:01 -0700
+Message-ID: <20261224041350.4091690-15-mkhalfella@purestorage.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261224041350.4091690-1-mkhalfella@purestorage.com>
 References: <20261224041350.4091690-1-mkhalfella@purestorage.com>
@@ -114,272 +114,155 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A host that has more than one path connecting to an nvme subsystem
-typically has an nvme controller associated with every path. This is
-mostly applicable to nvmeof. If one path goes down, inflight IOs on that
-path should not be retried immediately on another path because this
-could lead to data corruption as described in TP4129. TP8028 defines
-cross-controller reset mechanism that can be used by host to terminate
-IOs on the failed path using one of the remaining healthy paths. Only
-after IOs are terminated, or long enough time passes as defined by
-TP4129, inflight IOs should be retried on another path. Implement core
-cross-controller reset shared logic to be used by the transports.
+A LIVE controller that hits an error now moves to FENCING instead of
+RESETTING. ctrl->fencing_work attempts CCR to terminate inflight IOs.
+Regardless of the success or failure of the CCR operation, the
+controller then moves to RESETTING to continue error recovery.
 
-nvme_fence_ctrl() picks a LIVE controller in the same subsystem that
-has CCR capacity left, sends CCR for the impacted controller and waits
-for the completion AEN. If CCR fails, it tries the next controller
-until the fence timeout expires. It returns 0 on success and the time
-left otherwise, which the caller can spend on time-based recovery.
-
-Add nvme_fence_timeout_ms(), which bounds the time spent fencing a
-controller. It is derived from the keep-alive timeout: 2 * KATO, or
-3 * KATO if traffic based keep-alive is enabled.
+nvme_fc_fencing_work() tears down the association before fencing so
+the LLDD can finish unregistering the remoteport/localport. With this
+patch alone that still completes the inflight requests at the start of
+the fence, which matches the behavior before this series. The next
+patch holds them until fencing has finished.
 
 Signed-off-by: Mohamed Khalfella <mkhalfella@purestorage.com>
-Reviewed-by: Sagi Grimberg <sagi@grimberg.me>
 Reviewed-by: Hannes Reinecke <hare@kernel.org>
 ---
- drivers/nvme/host/constants.c |   1 +
- drivers/nvme/host/core.c      | 152 ++++++++++++++++++++++++++++++++++
- drivers/nvme/host/nvme.h      |  17 ++++
- 3 files changed, 170 insertions(+)
+ drivers/nvme/host/fc.c | 67 ++++++++++++++++++++++++++++++++----------
+ 1 file changed, 52 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/nvme/host/constants.c b/drivers/nvme/host/constants.c
-index dc90df9e13a2..f679efd5110e 100644
---- a/drivers/nvme/host/constants.c
-+++ b/drivers/nvme/host/constants.c
-@@ -46,6 +46,7 @@ static const char * const nvme_admin_ops[] = {
- 	[nvme_admin_virtual_mgmt] = "Virtual Management",
- 	[nvme_admin_nvme_mi_send] = "NVMe Send MI",
- 	[nvme_admin_nvme_mi_recv] = "NVMe Receive MI",
-+	[nvme_admin_cross_ctrl_reset] = "Cross Controller Reset",
- 	[nvme_admin_dbbuf] = "Doorbell Buffer Config",
- 	[nvme_admin_format_nvm] = "Format NVM",
- 	[nvme_admin_security_send] = "Security Send",
-diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index b613a8e1689d..f6fa30c696f1 100644
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -583,6 +583,157 @@ void nvme_cancel_admin_tagset(struct nvme_ctrl *ctrl)
- }
- EXPORT_SYMBOL_GPL(nvme_cancel_admin_tagset);
+diff --git a/drivers/nvme/host/fc.c b/drivers/nvme/host/fc.c
+index 002a0f8d46a6..dba0dbb062c9 100644
+--- a/drivers/nvme/host/fc.c
++++ b/drivers/nvme/host/fc.c
+@@ -166,6 +166,7 @@ struct nvme_fc_ctrl {
+ 	struct blk_mq_tag_set	admin_tag_set;
+ 	struct blk_mq_tag_set	tag_set;
  
-+static struct nvme_ctrl *nvme_find_ctrl_ccr(struct nvme_ctrl *ictrl,
-+					    u32 min_cntlid)
++	struct work_struct	fencing_work;
+ 	struct work_struct	ioerr_work;
+ 	struct delayed_work	connect_work;
+ 
+@@ -1873,6 +1874,33 @@ __nvme_fc_fcpop_chk_teardowns(struct nvme_fc_ctrl *ctrl,
+ 	}
+ }
+ 
++static void nvme_fc_fencing_work(struct work_struct *work)
 +{
-+	struct nvme_subsystem *subsys = ictrl->subsys;
-+	struct nvme_ctrl *ctrl, *sctrl = NULL;
-+	unsigned long flags;
-+	int ccr_used;
++	struct nvme_fc_ctrl *fc_ctrl =
++			container_of(work, struct nvme_fc_ctrl, fencing_work);
++	struct nvme_ctrl *ctrl = &fc_ctrl->ctrl;
++	unsigned long rem;
 +
-+	mutex_lock(&nvme_subsystems_lock);
-+	list_for_each_entry(ctrl, &subsys->ctrls, subsys_entry) {
-+		if (ctrl->cntlid < min_cntlid)
-+			continue;
++	/*
++	 * Tear down the association before fencing starts. Fencing can take
++	 * a long time and the LLDD can't finish unregistering the
++	 * remoteport/localport until all associations on it are gone.
++	 * Inflight requests are held and only completed once fencing has
++	 * finished.
++	 */
++	nvme_stop_keep_alive(ctrl);
++	cancel_work_sync(&ctrl->async_event_work);
++	nvme_fc_delete_association(fc_ctrl);
 +
-+		spin_lock_irqsave(&ctrl->lock, flags);
-+		if (nvme_ctrl_state(ctrl) != NVME_CTRL_LIVE) {
-+			spin_unlock_irqrestore(&ctrl->lock, flags);
-+			continue;
-+		}
++	rem = nvme_fence_ctrl(ctrl);
++	if (rem)
++		dev_info(ctrl->device, "CCR failed, starting error recovery\n");
 +
-+		ccr_used = atomic_inc_return(&ctrl->ccr_used);
-+		if (ccr_used > ctrl->ccrl) {
-+			atomic_dec(&ctrl->ccr_used);
-+			spin_unlock_irqrestore(&ctrl->lock, flags);
-+			continue;
-+		}
-+
-+		/*
-+		 * We got a good candidate source controller that is locked and
-+		 * LIVE. However, no guarantee ctrl will not be deleted after
-+		 * ctrl->lock is released. Get a ref of both ctrl and admin_q
-+		 * so they do not disappear until we are done with them.
-+		 */
-+		WARN_ON_ONCE(!blk_get_queue(ctrl->admin_q));
-+		nvme_get_ctrl(ctrl);
-+		spin_unlock_irqrestore(&ctrl->lock, flags);
-+		sctrl = ctrl;
-+		break;
-+	}
-+	mutex_unlock(&nvme_subsystems_lock);
-+	return sctrl;
++	nvme_change_ctrl_state(ctrl, NVME_CTRL_FENCED);
++	if (nvme_change_ctrl_state(ctrl, NVME_CTRL_RESETTING))
++		queue_work(nvme_reset_wq, &fc_ctrl->ioerr_work);
 +}
 +
-+static void nvme_put_ctrl_ccr(struct nvme_ctrl *sctrl)
-+{
-+	atomic_dec(&sctrl->ccr_used);
-+	blk_put_queue(sctrl->admin_q);
-+	nvme_put_ctrl(sctrl);
-+}
-+
-+static int nvme_issue_wait_ccr(struct nvme_ctrl *sctrl, struct nvme_ctrl *ictrl,
-+			       unsigned long deadline)
-+{
-+	struct nvme_ccr_entry ccr = { };
-+	union nvme_result res = { 0 };
-+	struct nvme_command c = { };
-+	unsigned long flags, now, tmo = 0;
-+	bool completed = false;
-+	int ret = 0;
-+	u32 result;
-+
-+	init_completion(&ccr.complete);
-+	ccr.ictrl = ictrl;
-+
-+	spin_lock_irqsave(&sctrl->lock, flags);
-+	list_add_tail(&ccr.list, &sctrl->ccr_list);
-+	spin_unlock_irqrestore(&sctrl->lock, flags);
-+
-+	c.ccr.opcode = nvme_admin_cross_ctrl_reset;
-+	c.ccr.ciu = ictrl->ciu;
-+	c.ccr.icid = cpu_to_le16(ictrl->cntlid);
-+	c.ccr.cirn = cpu_to_le64(ictrl->cirn);
-+	ret = __nvme_submit_sync_cmd(sctrl->admin_q, &c, &res,
-+				     NULL, 0, NVME_QID_ANY, 0);
-+	if (ret) {
-+		ret = -EIO;
-+		goto out;
-+	}
-+
-+	result = le32_to_cpu(res.u32);
-+	if (result & 0x01) /* Immediate Reset Successful */
-+		goto out;
-+
-+	now = jiffies;
-+	if (time_before(now, deadline))
-+		tmo = min_t(unsigned long,
-+			    secs_to_jiffies(ictrl->kato), deadline - now);
-+
-+	if (!wait_for_completion_timeout(&ccr.complete, tmo)) {
-+		ret = -ETIMEDOUT;
-+		goto out;
-+	}
-+
-+	completed = true;
-+
-+out:
-+	spin_lock_irqsave(&sctrl->lock, flags);
-+	list_del(&ccr.list);
-+	spin_unlock_irqrestore(&sctrl->lock, flags);
-+	if (completed) {
-+		if (ccr.ccrs == NVME_CCR_STATUS_SUCCESS)
-+			return 0;
-+		return -EREMOTEIO;
-+	}
-+	return ret;
-+}
-+
-+unsigned long nvme_fence_ctrl(struct nvme_ctrl *ictrl)
-+{
-+	unsigned long now, deadline, timeout;
-+	struct nvme_ctrl *sctrl;
-+	u32 min_cntlid = 0;
-+	int ret;
-+
-+	timeout = nvme_fence_timeout_ms(ictrl);
-+	dev_info(ictrl->device, "attempting CCR, timeout %lums\n", timeout);
-+
-+	now = jiffies;
-+	deadline = jiffies + msecs_to_jiffies(timeout);
-+	while (time_before(now, deadline)) {
-+		sctrl = nvme_find_ctrl_ccr(ictrl, min_cntlid);
-+		if (!sctrl) {
-+			dev_dbg(ictrl->device,
-+				"failed to find source controller\n");
-+			return deadline - now;
-+		}
-+
-+		ret = nvme_issue_wait_ccr(sctrl, ictrl, deadline);
-+		if (!ret) {
-+			dev_info(ictrl->device, "CCR succeeded using %s\n",
-+				 dev_name(sctrl->device));
-+			nvme_put_ctrl_ccr(sctrl);
-+			return 0;
-+		}
-+
-+		/*
-+		 * CCR command or CCR operation failed on this path.
-+		 * Try another path as long as we have time.
-+		 */
-+		dev_err(ictrl->device, "CCR failed using %s, ret = %d\n",
-+			dev_name(sctrl->device), ret);
-+		min_cntlid = sctrl->cntlid + 1;
-+		nvme_put_ctrl_ccr(sctrl);
-+		now = jiffies;
-+	}
-+
-+	/* Fencing timed out call it done */
-+	dev_info(ictrl->device, "fencing timeout\n");
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(nvme_fence_ctrl);
-+
- bool nvme_change_ctrl_state(struct nvme_ctrl *ctrl,
- 		enum nvme_ctrl_state new_state)
+ static void
+ nvme_fc_ctrl_ioerr_work(struct work_struct *work)
  {
-@@ -5336,6 +5487,7 @@ int nvme_init_ctrl(struct nvme_ctrl *ctrl, struct device *dev,
+@@ -1918,16 +1946,19 @@ char *nvme_fc_io_getuuid(struct nvmefc_fcp_req *req)
+ EXPORT_SYMBOL_GPL(nvme_fc_io_getuuid);
  
- 	mutex_init(&ctrl->scan_lock);
- 	INIT_LIST_HEAD(&ctrl->namespaces);
-+	INIT_LIST_HEAD(&ctrl->ccr_list);
- 	ctrl->dev = dev;
- 	ctrl->ops = ops;
- 	ctrl->quirks = quirks;
-diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
-index e1619d41da28..a517041c88e7 100644
---- a/drivers/nvme/host/nvme.h
-+++ b/drivers/nvme/host/nvme.h
-@@ -377,6 +377,13 @@ struct nvme_queue_info *
- nvme_add_queue_info(struct nvme_ctrl *ctrl, unsigned int qid, void *data);
- void nvme_remove_queue_info(struct nvme_queue_info *qinfo);
- 
-+struct nvme_ccr_entry {
-+	struct list_head list;
-+	struct completion complete;
-+	struct nvme_ctrl *ictrl;
-+	u8 ccrs;
-+};
+ /*
+- * Start recovery only if this caller can claim it with a state change.
++ * Start recovery only if this caller can claim it by moving the controller
++ * from LIVE to FENCING.
+  */
+ static void
+ nvme_fc_start_ioerr_recovery(struct nvme_fc_ctrl *ctrl, char *errmsg)
+ {
+-	if (nvme_change_ctrl_state(&ctrl->ctrl, NVME_CTRL_RESETTING)) {
+-		dev_warn(ctrl->ctrl.device, "NVME-FC{%d}: starting error recovery %s\n",
+-			 ctrl->cnum, errmsg);
+-		queue_work(nvme_reset_wq, &ctrl->ioerr_work);
+-	}
++	if (!nvme_change_ctrl_state(&ctrl->ctrl, NVME_CTRL_FENCING))
++		return;
 +
- struct nvme_ctrl {
- 	bool comp_seen;
- 	bool identified;
-@@ -394,6 +401,7 @@ struct nvme_ctrl {
- 	struct blk_mq_tag_set *tagset;
- 	struct blk_mq_tag_set *admin_tagset;
- 	struct list_head namespaces;
-+	struct list_head ccr_list;
- 	struct mutex namespaces_lock;
- 	struct srcu_struct srcu;
- 	struct device ctrl_device;
-@@ -440,6 +448,7 @@ struct nvme_ctrl {
- 	u16 sqsize;
- 	u32 max_namespaces;
- 	atomic_t abort_limit;
-+	atomic_t ccr_used;
- 	u8 ccrl;
- 	u8 vwc;
- 	u32 vs;
-@@ -946,6 +955,7 @@ blk_status_t nvme_host_path_error(struct request *req);
- bool nvme_cancel_request(struct request *req, void *data);
- void nvme_cancel_tagset(struct nvme_ctrl *ctrl);
- void nvme_cancel_admin_tagset(struct nvme_ctrl *ctrl);
-+unsigned long nvme_fence_ctrl(struct nvme_ctrl *ctrl);
- bool nvme_change_ctrl_state(struct nvme_ctrl *ctrl,
- 		enum nvme_ctrl_state new_state);
- int nvme_disable_ctrl(struct nvme_ctrl *ctrl, bool shutdown);
-@@ -1409,4 +1419,11 @@ static inline bool nvme_multi_css(struct nvme_ctrl *ctrl)
- 	return (ctrl->ctrl_config & NVME_CC_CSS_MASK) == NVME_CC_CSS_CSI;
++	dev_warn(ctrl->ctrl.device,
++		 "NVME-FC{%d}: starting controller fencing %s\n",
++		 ctrl->cnum, errmsg);
++	queue_work(nvme_wq, &ctrl->fencing_work);
  }
  
-+static inline unsigned long nvme_fence_timeout_ms(struct nvme_ctrl *ctrl)
-+{
-+	if (ctrl->ctratt & NVME_CTRL_ATTR_TBKAS)
-+		return 3 * ctrl->kato * 1000;
-+	return 2 * ctrl->kato * 1000;
-+}
-+
- #endif /* _NVME_H */
+ static void
+@@ -2439,6 +2470,7 @@ nvme_fc_ctrl_get(struct nvme_fc_ctrl *ctrl)
+ static void
+ nvme_fc_stop_ctrl(struct nvme_ctrl *nctrl)
+ {
++	flush_work(&to_fc_ctrl(nctrl)->fencing_work);
+ 	flush_work(&to_fc_ctrl(nctrl)->ioerr_work);
+ 	cancel_delayed_work_sync(&to_fc_ctrl(nctrl)->connect_work);
+ }
+@@ -2558,6 +2590,7 @@ static enum blk_eh_timer_return nvme_fc_timeout(struct request *rq)
+ 	u16 qnum = op->queue->qnum;
+ 	struct nvme_fc_cmd_iu *cmdiu = &op->cmd_iu;
+ 	struct nvme_command *sqe = &cmdiu->sqe;
++	enum nvme_ctrl_state state;
+ 
+ 	dev_info(ctrl->ctrl.device,
+ 		"NVME-FC{%d.%d}: io timeout: opcode %d fctype %d (%s) w10/11: "
+@@ -2566,15 +2599,16 @@ static enum blk_eh_timer_return nvme_fc_timeout(struct request *rq)
+ 		nvme_fabrics_opcode_str(qnum, sqe),
+ 		sqe->common.cdw10, sqe->common.cdw11);
+ 
+-	if (nvme_ctrl_state(&ctrl->ctrl) != NVME_CTRL_LIVE) {
++	state = nvme_ctrl_state(&ctrl->ctrl);
++	if (state != NVME_CTRL_LIVE && state != NVME_CTRL_FENCING) {
+ 		/*
+-		 * The association is being set up, being torn down or is
+-		 * already gone, so recovery cannot be started from here.
+-		 * Abort the command so the connect or teardown it would
+-		 * block can make progress. It completes through
+-		 * nvme_fc_fcpio_done() once the LLDD has finished the
+-		 * abort, and the abort is counted so a teardown that
+-		 * follows waits for it.
++		 * The fence is over or the association is being set up,
++		 * being torn down or is already gone, so recovery cannot
++		 * be started from here. Abort the command so the connect
++		 * or teardown it would block can make progress. It
++		 * completes through nvme_fc_fcpio_done() once the LLDD has
++		 * finished the abort, and the abort is counted so a
++		 * teardown that follows waits for it.
+ 		 */
+ 		__nvme_fc_abort_op(ctrl, op);
+ 		return BLK_EH_DONE;
+@@ -2582,7 +2616,9 @@ static enum blk_eh_timer_return nvme_fc_timeout(struct request *rq)
+ 
+ 	/*
+ 	 * A LIVE controller starts error recovery, which tears the
+-	 * association down and completes this request.
++	 * association down and completes this request. While FENCING the
++	 * request must not be completed before the fence is over, so only
++	 * rearm the timer; the fence completes it.
+ 	 */
+ 	nvme_fc_start_ioerr_recovery(ctrl, "io timeout");
+ 	return BLK_EH_RESET_TIMER;
+@@ -3530,6 +3566,7 @@ nvme_fc_alloc_ctrl(struct device *dev, struct nvmf_ctrl_options *opts,
+ 
+ 	INIT_WORK(&ctrl->ctrl.reset_work, nvme_fc_reset_ctrl_work);
+ 	INIT_DELAYED_WORK(&ctrl->connect_work, nvme_fc_connect_ctrl_work);
++	INIT_WORK(&ctrl->fencing_work, nvme_fc_fencing_work);
+ 	INIT_WORK(&ctrl->ioerr_work, nvme_fc_ctrl_ioerr_work);
+ 	spin_lock_init(&ctrl->lock);
+ 
 -- 
 2.56.1
 
