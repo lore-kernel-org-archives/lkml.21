@@ -1,52 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.78.93
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798145015;
-	b=Vx6AaFzbogjeNhDRRr/RruPZ44YjQleHdoo5Jj1xuWoY8LdRWQRKT4sBl19S9a0Jn+lj
-	 IPJSS4lMooOmohXAF3pyvrNsdCV1lH9xn4aT9MPNNM1bjfR/Y6JGeufQ+/uEhHKewhAVS
-	 VRTks4cE/YMRnVeOhGfOxxYDD9EZ5P9a2bdhfFhdFz8XM3nwkjRU/gyrDIIy/+x4py7Gl
-	 djInbnmKe3Anh3TfGSvCZibspFbXVO0pgpunKCAGNB9T9rKK9r2pBmeMHDygRH5j0p3XY
-	 5yeSZAzIVoCO6voJTkqid95aaha+Kcid/Fc5F8WVBhVkAzUh5pVdzqm5xbd+Tzan6KQ==
+	t=1798145102;
+	b=rsiRdFLF9/6qGvGq99l810n0LY+WYP0zt5E2Q2PHNIqBrGeS0+S28MwgD7cC9o+h6MRz
+	 hfk5bMd+kGcEm37OkkUAzjT6745Q0mE1G/c4dGf0AzH8X8VTQh2thjGz4UbZBQ3U2zajf
+	 TLMs2jyyZQfTri9BuGb1c6KfMDVm1I+QxBs2hluCicXak7XeEoSRZwZY/MKvn9Gp9mn+z
+	 eafYUpIzZewGe0r5n3AoJ64KvNU2/HpxedYJE5WTRnRpSguEF8oIrzOtU5WyRklZbvtAt
+	 VzDro9sjGDZXOYuoZCj8H1nMguA/WBgxA3qtIRky5bsSGswF6YBIdWxdsq/EF8/edyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798145015;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:Content-Type:Mime-Version:Subject:
-	 From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
-	 References:To:X-Mailer:X-Authority-Info-Out:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-JNJ;
-	bh=HP8Vt0EB/XRqQvUHH0qE4Wmocu162kEJIbf//zozSYc=;
-	b=YjPcnvB4Wq/JSIpgI7XMYvWOFXDqWySH2nIv2mO+b/RDf6ex1v9YRPF0UUEblUM3oTgI
-	 d+GypWdEDAYx0dybgaTJEKEHPxWVVa+Qs3F8Lg2t2BVZryOrL1ObmwHvwkWp6NMZs3io6
-	 r4WQHZoLTuqfYSGRbZ8QYumCWAb8s1XPjmKrgN44GpFAET6aDVrQfdnfb+LB9s9MB4Co3
-	 QBX0EZn7CHk1Udg6tLKKjd2jtw+7UHQPNC+acyEp2ZqetZ7XbVJIe/4aV6Wuf/9Fo3+U8
-	 LiFoQe00PnF8B4/4k/WKh7R+L6Xv9ewW9E5/ka/OZF5sNnrgxdj6fh93MTLrZg0oLyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798145102;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Content-Transfer-Encoding:From:Mime-Version:Subject:Date:
+	 Message-Id:References:Cc:In-Reply-To:To:X-Mailer;
+	bh=TPNhQ+NpBpZ0G7e8DPDof5kWfGRYFaK4BijLD915rv0=;
+	b=lLbu6Y0BpgoQkDgjPOX9z9QZ/yNp1k5eXn7e5geGqKaiIAQOHeIwMlpLcsYFnjO3oyQN
+	 ENLsC0KYs+LPrDJvIBoqnegQIiAC9qeyF2S2svKtlOqM6F0XS8ZR+OXNfAIZn3iei3KqV
+	 tW/lubrt3hzWkUPUO+MZBYdzKE/0JD3QpUlr7er+r4AEgSQLqo4PsZmylNIAdVcpZReEI
+	 Zo/42gFxvcz9tNhm/OWogUn1iZFxtihimxVTkgSQ0ro9Gdy2+qhlYgNdPkbCm8NpvopXr
+	 QUJhR6jkmbUICNH9rqMmcWLx6yq3+CcfsxfthkfiCFTA9sJrf8EPUwyPw4MsTYV87WA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=verdict.gg;
-	spf=pass smtp.mailfrom=verdict.gg;
-	dkim=pass header.d=verdict.gg header.i=@verdict.gg header.a=rsa-sha256 header.s=sig1 header.b=cOQJiEq9;
-	arc=none smtp.remote-ip=57.103.78.93
-Received: from outbound.st.icloud.com (st-2002k-snip4-11.eps.apple.com [57.103.78.93])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=amacapital.net;
+	spf=pass smtp.mailfrom=amacapital.net;
+	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=J4zj7YqA;
+	arc=none smtp.remote-ip=209.85.160.175
+Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45843606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 20:43:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45843606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=verdict.gg
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=verdict.gg
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBAE1606A320
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 20:45:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBAE1606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=verdict.gg header.i=@verdict.gg header.a=rsa-sha256 header.s=sig1 header.b=cOQJiEq9
-Received: from outbound.st.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-1a-10-percent-1 (Postfix) with ESMTPS id 14BA31800216;
-	Thu, 24 Dec 2026 20:43:30 +0000 (UTC)
-X-ICL-RepId: 01a2a9cb-6cc3-74d2-9613-8b25ced39b4d
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=verdict.gg; s=sig1; t=1798145012; x=1829681012; bh=HP8Vt0EB/XRqQvUHH0qE4Wmocu162kEJIbf//zozSYc=; h=Content-Type:Mime-Version:Subject:From:Date:Message-Id:To:x-icloud-hme; b=cOQJiEq9QQWaQAt1mjXF2YJnqDb8ysgu0GDffwiITAmdbUhpjUBjVmH3R0VFO5iW3hBt4l63aXcSdlHQtkzkvbidubRXp7xHBhxGrCifkQbTJq67aOdeW8CiYMqHAKxvyivkE02mOizeeYUqn/B/3xTLiU6ES2vZUvAZqsOlm5uj30jVb3+D5ntjWOytB5Q1p5binYsmjaoRCQ+Ia1PuFyU5l1vPz9PLbsMuv53aCWkcaIscdmg6jIAfXHugLf0mFaYP27WWkou/rfsm2We4YVsnV/XsceMopuMNNMZHDWAeo9Cg4e+dcK+M4aQYDOYud4mJHU+ha9qtu5zZ2RlkEg==
-mail-alias-created-date: 1621344842221
-Received: from smtpclient.apple (unknown [17.156.216.30])
-	by p00-icloudmta-asmtp-us-east-1a-10-percent-1 (Postfix) with ESMTPSA id E5B6A18001E0;
-	Thu, 24 Dec 2026 20:43:28 +0000 (UTC)
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=J4zj7YqA
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-55eba406428so34935291cf.0
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 12:45:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1798145101; x=1798749901; darn=vger.kernel.org;
+        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
+         :from:content-transfer-encoding:content-type:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TPNhQ+NpBpZ0G7e8DPDof5kWfGRYFaK4BijLD915rv0=;
+        b=J4zj7YqAXhreD9ICUduwE402ViV2eM9QZl7SS3GrUISk2GAqtMSv10GNaV1zAf8y0K
+         Hoe/gNQsZiOMVBI5lIxd2MhCmiG+lEa34mzpMKM/5YEWuIxiEwgfY+gEddvNcOkJejde
+         L0aPbW6m7KLzPNGrWhDDOHfjyToCdC3k867+TXbOyWmIu1hvxP/6WzEacO8C4m9MlWoB
+         lih+T2y1fNwZ5xCZ0hQkYhIZJXn7rbganCkg+wMavQ0SqGqTRmlSTrnGzuHDcl4tCiMi
+         CF24fuu/5h0sAULzvMRreGEv81aXUHPtlIvhhPBDcbPONKxv3nasgIk9UzKyDmEdN5Bi
+         GJrA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798145101; x=1798749901;
+        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
+         :from:content-transfer-encoding:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TPNhQ+NpBpZ0G7e8DPDof5kWfGRYFaK4BijLD915rv0=;
+        b=PDUbUVlXXPhxcG5RsDUNTIjp3kfwUGV3hAg0syHqhKq18jNmdRfvXzn4QYfd+pbcoX
+         T2qbXJ+19jfE/V8F0umRGgncS1G6OqgX6A7emKV3pkFlzdWR794Fz8doB1Xyxe/IhhzN
+         IQRkPlX07HM+b2DF9pLdoiE6UUbHDNEVvV9Lp7XTWf/nZi2MRah7/HebCyYVlBU3ogKs
+         IAFVsG2M+yU7igCVRL/EeKf8hIhknK3gx6/mJ9FqyEB1Ar8ZdSmBRktGfFjV4q7VmG7n
+         MR4/ekVvHFiTPv0//c54rUBlrtII0rre68TF7fjxm8XJHDzC2COSnuTP8leAUdWvSHAB
+         sDCw==
+X-Forwarded-Encrypted: i=1; AL+hErGxlzsXtQFU6c3guM8pk2xoCVREhBU1uoLYhO3PUGFXjukpbn4qYXbOjhj8EHu1Tzu0L/ilIezcvplvOvI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHkVsyx2d7z8oUS5qjmamGDDr2+USEH5KSmWf7q0EvcGZA6a2MS
+	HIfyY+ntgONC9TXGwdfiitTH+tKqrXV0qaQpw5AAqJ+qusSyd8MHNlKq+KQwWu1JOw==
+X-Gm-Gg: AZFdTZcclAfmfhhYFMQyb9IO2wanVkPGdN33hjUzhlx2dfYtXOVI1fEjgbyWmCLSDSh
+	6Wt/x41eAKEIWN82JtfyuhOTzJx/XirxvA3WvTs3s6Hx1lYYt9slGrMhEDuBNbV7yHWtV4DHZzh
+	Xt395aDFWOzDCbXb7QnM5JRnjMjpWwuXPfQe/gXzMEJmm4uW4yBpPeqGca1c92s+LCxo/V2lrvn
+	GOoGl03GGBjJEHPM7giCJbBwgMG6wAgs1T6lvK2jSVKaDtTTwf9KBF8b7g/QE3jzbD2Jdahmjak
+	xb2Wkl0d2mAFx/8VPakPqwnSB8/OFJhcuPYl5z+CbJs3l8hkerPEX9DDimDD8XrW4azBPaYgDp5
+	Q87/1whjHNIwHba3ECROcu4Z/oHs31xy2xl+5YZi1ytx0vmEpK0bq/rWs2ROc7jp2rOb5XHluXe
+	OQtoV/efRAxUR4lKifFxK/jjmRMxdsO25KroHBtbyQ30XdOlUD6uFjfNqvrmMP/rNinSJIi6dO8
+	NVMHYoUspSRY5uwGeA0AReXC43474w8Fo5Fnz8/PgLlrHJU1x85vudx4Q4p3ogphC0lWVjrOzab
+	UgsYltmMFb/8sHLGztL0NU4ewNCAVAvtxAohLdMNRwP20gi8+Cra9zbyObUdX5SzskIET7sKgVG
+	pr9Ld
+X-Received: by 2002:a05:622a:454:b0:55f:b356:3c6e with SMTP id d75a77b69052e-5608f4c3f75mr162572371cf.36.1798145100574;
+        Thu, 24 Dec 2026 12:45:00 -0800 (PST)
+Received: from smtpclient.apple ([172.58.166.196])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9265863599fsm32439746d6.38.2026.12.24.12.44.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 12:44:58 -0800 (PST)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: Andy Lutomirski <luto@amacapital.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,76 +91,224 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH nf-next v1 1/5] netfilter: nf_conncount: bound the gc walk
- by examined entries
-From: Vladimir Vdovin <deliran@verdict.gg>
-In-Reply-To: <MRWP194MB2957686988B003AE6EF500CAA726A@MRWP194MB2957.EURP194.PROD.OUTLOOK.COM>
-Date: Thu, 24 Dec 2026 23:43:16 +0300
-Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
- Florian Westphal <fw@strlen.de>,
- Phil Sutter <phil@nwl.cc>,
- Fernando Fernandez Mancera <fmancera@suse.de>,
- "netfilter-devel@vger.kernel.org" <netfilter-devel@vger.kernel.org>,
- "coreteam@netfilter.org" <coreteam@netfilter.org>,
- "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <83851B13-1631-466C-BFE0-839EA1CE5B3C@verdict.gg>
-References: <20261117115308.95134-1-deliran@verdict.gg>
- <20261117115308.95134-2-deliran@verdict.gg>
- <DU4P194MB2971BF001962DD268C485FB7A726A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
- <AB495A84-B979-4E29-B0A3-35405DFF2BE0@verdict.gg>
- <MRWP194MB2957686988B003AE6EF500CAA726A@MRWP194MB2957.EURP194.PROD.OUTLOOK.COM>
-To: James Sawyer <jamessawyer@outlook.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-Authority-Info-Out: v=2.4 cv=crQOAF4i c=1 sm=1 tr=0 ts=6b2d83f3
- cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
- a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=fajnDIswKVxD1YtQT70F:22 a=x1C4zziCqCbxjpHT2gcQ:22
- a=N0iQqgEeDHrRwXDhT-oA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA4MiBTYWx0ZWRfX9oYrT5Bd7FB2
- P4aD5ndCOlShwowqu4hQFmSKyTRy35olwas7aZu9rvRqbaXbDV99NCQZME8ZCyGvevntf0bRh+G
- 0GmYPZJHun+DNEuJCNv+CzKAlwxD+eo=
-X-Proofpoint-GUID: pKkJVWREYGnX3VVrPy2N7xfhu537aeyk
-X-Proofpoint-ORIG-GUID: pKkJVWREYGnX3VVrPy2N7xfhu537aeyk
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA4MiBTYWx0ZWRfXzdxoynXmLlTB
- lo2Wjybqe3BLjiHdNuXv/5YMLi7HJEReh13AXVDA+sFfF3yLj7dIk+QryhelcbGlvdtws7fqF4v
- tD7dlY+OU2zL1XPpkUNGkGQTxWuHe56yRcTxwelbZ7JtspYzatD5wyMDYh77Vgjp5PqxtdGUamy
- AcRpU1UYAqhAsw0RLowdYme9jnMnwLD7HvAQOB3GrOMX+94B/Ha2Nsl7+8/IoDfS72A9yL3fDhc
- h1L7ix3qVQ8C3Z91Dc5bst8l3zndU1D76P0cDXjkxfkx2+AbzFb1stSw+eFWCOX/RZJ/lj3vLCH
- uCAthIS7FZmXe4oblquf3DHw+v2moxEr7/Jr4bJOrnENh7OeNIsUKYWCKP7Ya4=
-X-JNJ: AAAAAAAB1vpgaKeYyx9QlR3RGQUE1NXb9Ea+idkx2K/AhA8hd222/tHoZmFsqS7F83P/H/
- xwHvkHPW17jCqHR95r/fcJTY6IY1by35JUeA4kX7axbZ4fpNDyBsq+U+3DDUF6vIvNeCph
- cVATq2bsCJCbOFYLxVoTT8NCRwFTJ1dwhTYCvZxk+nIdoiPBdKoDHlgUWPYNwlcGVJ1H3y
- 0gRMDbUfeoqBteEhqHSgullG+y1VapafPPLt4lhCJNYKKBVNcF+j7osZPWTV/ANYGK5ars
- jSA6sS4XgwbFqYJB8DDbupVK7nUN7vKlr/suWIHcTd/XDRaFhbr7BxBdZ1NECaZxjeiKjE
- Mc6WcW9DbjLg9BZ4ce5zWKSJfHtruLSZO7ZNGDt13f/Au8BCKbJYtMTe0f42H6pH5w8ZAo
- +t7jfThqWQ8b7kbitTWncUGpOJ+btlalFWzm6EXsnnTYDWtRZGfCzqXbZJ8YGt9mZuSh77
- Zv80+hzRRSq+t+H56Qvev1GhJHOZoPOtPdSL1I0m1MfRdXGPr4yHVC3xuk2K0tDqhWZJvl
- VbZyPjhbGNNzgorXdj6qVf9x9fxsDFSchHbvkV9IYbLE/nn0o4NQVaDEz2g9D5ASI0lq2d
- v80ydnrq74iYFXiMd0yJyj0uJDgriAFoQKiFAmKbIKGQ2yQkmvergbm1rJ2NIJavCCL06z
- FqriaVi9ymQWU6yOBOga/ritgtWDL3QcFoM7wrRKr9RAgGjuW97n8l8fbnV2WnZEcVsKmO
- N0+Jv/FCSkNE2FwVnh2oxitHvmGrm5xkc0mX+05+049aYhLbROIjXlx4zICt5Ok3Syt6pu
- bdz3/j0KYl5vpbJAYDJ93Aa+s6/r85JyPupfBuqvbZq5SePgCQEEqEG56Gs6MKYWNszb0A
- aEQVNyoiWrZz6V61N8gvdKCJi3Xo/pdddgA6RsYvsa7UioKoCb+oACbNKE0EMYtpbPBsIX
- cQoXgFI3JKEFvcN0dQnAKj9eNVLMy/S9Gj/KhHFcnHR5F+hPZyY2fU+na9R0VfWwVSlJ/R
- QLs+RpARMh1f5i72Nla4lVXrQAVblvYFFcKwVl9u6QpX6fV5cEq0ooiHwQ6PIsQEIgoUDZ
- cUSeGSiKJj7OgqyzNUWgJ6To6/luPAFrVW/U0ek+6y/30V8DwD+PnKMToi+1EtI8em/P8m
- 0IClewXnMbI/m/3u8R39JsSJBdjOmsuPPMxGVIkrp4rTOhx58U+V5fQ4j3xKXTasNMASOQ
- UPjoO073ZLzzOzF4Na0AyxKXU9QB3jJ1ZLcuzt2e47Y+RhqO1NsONhcLM/hmiKrWrMviL+
- iKGkyj+TjtEGKBJK9ls567pAgOFoCbl/dH0lcKTOG+d/yvprItiPgS5nZj1vnG11iKf/LI
- CJVTVDlfmQCRlnbtWkVjSYepgF+QfOCRNjBQ5zBL2NuWDlaZ0A==
+Mime-Version: 1.0 (1.0)
+Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability bounding set for user namespaces)
+Date: Thu, 24 Dec 2026 14:44:36 -0600
+Message-Id: <65693068-2855-426E-A753-792475DBB970@amacapital.net>
+References: <ay0pS3yYavthp5cS@hallyn.com>
+Cc: Kees Cook <kees@kernel.org>, Christian Brauner <brauner@kernel.org>,
+ Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org,
+ apparmor@lists.ubuntu.com, "Hallgrimur H. Gunnarsson" <halg@google.com>,
+ Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>,
+ James Morris <jmorris@namei.org>, David Howells <dhowells@redhat.com>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
+ Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>,
+ =?utf-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
+ Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>,
+ Linux FS Devel <linux-fsdevel@vger.kernel.org>,
+ LSM List <linux-security-module@vger.kernel.org>,
+ Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev,
+ keyrings@vger.kernel.org,
+ "open list:DOCUMENTATION" <linux-doc@vger.kernel.org>,
+ linux-kselftest@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
+In-Reply-To: <ay0pS3yYavthp5cS@hallyn.com>
+To: "Serge E. Hallyn" <serge@hallyn.com>
+X-Mailer: iPhone Mail (24B156)
 
 
-Hi James,
+--Andy
 
-I'd like to check both cases against mainline for v2. I don't plan to =
-change the duplicate lookup in this series, though. A GC pass can stop =
-after 128 entries and resume later. If we did that when looking for a =
-duplicate, we could miss the entry at the tail and count the same flow =
-twice.
+> On Dec 24, 2026, at 8:16=E2=80=AFAM, Serge E. Hallyn <serge@hallyn.com> wr=
+ote:
+>=20
+> =EF=BB=BFOn Mon, Dec 21, 2026 at 09:23:22AM -0800, Andy Lutomirski wrote:
+>>> On Sun, Dec 20, 2026 at 6:07=E2=80=AFPM Serge E. Hallyn <serge@hallyn.co=
+m> wrote:
+>>>=20
+>>> On Sat, Dec 19, 2026 at 10:46:05AM -0800, Andy Lutomirski wrote:
+>>>> On Fri, Dec 18, 2026 at 10:58=E2=80=AFAM Kees Cook <kees@kernel.org> wr=
+ote:
+>>>>>=20
+>>>>> I think you're right about the hooks. NNP needs them because an LSM po=
+licy
+>>>>> may rely on it, but nobody can rely on a new flag that's documented to=
 
-Thanks for offering to rerun it!
+>>>>> go away with the next user namespace.
+>>>>>=20
+>>>>> I'd want two things from it:
+>>>>>=20
+>>>>> - A name and a prctl() of its own, so that nobody takes it for NNP by
+>>>>>  mistake. PR_GET_NO_NEW_PRIVS and "NoNewPrivs:" in /proc/$pid/status
+>>>>>  would keep reporting only NNP.
+>>>>> - It doesn't count where we ask for NNP today, as in seccomp, Landlock=
+,
+>>>>>  and io_uring.
+>>>>=20
+>>>> I think this latter one may almost completely defeat the purpose.
+>>>>=20
+>>>> I thought about all this yesterday and overnight, and here's a sort of
+>>>> philosophical answer in the form of a counterfactual scenario:
+>>>>=20
+>>>> Suppose we we back in time (or had enormous staffing or, um, enormous
+>>>> LLM resources) and we designed a spiritually Linux-like system from
+>>>> scratch.  And we wanted to get the security model right, remembering
+>>>> all the lessons from the last few decades.  I bet we would settle on
+>>>> something where exec (or spawn) just starts a process and does nothing
+>>>> that that a process couldn't do itself.  The evolution of a task's
+>>>=20
+>>> I haven't read this thread in enough detail, but felt I should point out=
 
-Vladimir=
+>>> that this idea flies in the face of "type enforcement" in systems like
+>>> selinux, a well thought out and studied system where the new execution
+>>> domain very much is dependant on what is being executed.  Exec is in
+>>> fact the main place where auto transitions happen.
+>>>=20
+>>> Can you be a bit more precise about what you do propose as the
+>>> credential or privilege switching mechanism?  It sounds like you are
+>>> suggesting that new privilege only comes in a VM or a container?  So
+>>> once init launches something, it can never change privilege again?
+>>=20
+>> No, that's not what I'm trying to say.
+>>=20
+>> In my idealized model, processes/tasks would have a tree (just like in
+>> most OSes including Linux).  But there would be two rules that Linux
+>> does not have:
+>>=20
+>> 1. The ordinary spawn API never grants privilege: if task A directly
+>> spawns task B, then task B cannot do anything that task A could not
+>> have done.
+>>=20
+>> 2. The ordinary spawn API grants complete control over the child: if
+>> task A directly spawns task B, then task A may fully control task B.
+>>=20
+>> and there would be a couple features that Linux makes somewhat
+>> awkward.  First, there would be real capability passing.  Second, the
+>> process tree would be less entangled with terminals and such -- it
+>> should be completely non-awkward for task C to ask task I to spawn D
+>> where D lives in C's terminal.  And third, I'm fine with having tasks
+>> have types, labels, etc, and even a way to attest to their labels (but
+>> labels need to have an appropriately transitive definition here: a
+>> task should not be able to arbitrarily label its children).
+>>=20
+>> In this model, no_new_privs is basically implicit.
+>>=20
+>> But I think that TE works even better than it does in Linux.  It just
+>> feels a little different.  Let's suppose that we want to use TE to
+>> make some rules: let's make it so that /home/user/.ssh can only be
+>> accessed by ssh, sshd and ssh-agent.  We can make up labels for sshd,
+>> ssh and ssh-agent.  sshd gets its label from systemd.  But ssh is
+>> tricky.
+>>=20
+>> In Linux, if I'm in bash and I do:
+>>=20
+>> $ ssh host
+>>=20
+>> then, with SELinux running, a transition rule gets evaluated
+>> implicitly as part of the execve() call and, if no_new_privs is not
+>> set, then ssh gets labeled ssh_t:user. [0]
+>>=20
+>> In my hypothetical system, that doesn't work at all.  If bash is
+>> labeled user:user/bash, then at best ssh can get labeled
+>> user:user/bash/ssh, and user:user/bash/ssh can only do things that
+>> user:user/bash can do, which had better not include accessing
+>> /home/user/.ssh.
+>>=20
+>> So instead bash doesn't directly spawn ssh.  Bash observes that the
+>> user wants to run ssh and calls out to the user's service manager,
+>> which is part of the user's TCB.  So bash says:
+>>=20
+>> "Hey user:user/tcb, I'm user:user/bash.  Please run ssh host in my
+>> terminal.  Here's the capability to launch into my terminal."
+>>=20
+>> the service manager runs its AAA code and decides that this is okay.
+>> It spawns ssh into the terminal with label user:user/tcb/ssh.  And the
+>> MAC policy grants the appopriate access.
+>>=20
+>> sshd, in contrast, can probably get its label directly as
+>> systemd/service:sshd or something.
+>>=20
+>> Notably, bash is free to set seccomp and io_uring task restrictions,
+>> but those restrictions are not inherited by ssh, because ssh is not
+>> actually bash's direct child.
+>>=20
+>>=20
+>> Now we run a Linux container.  Per #2 above, it's completely fine for
+>> a task (whatever unprivileged program decided to run the container) to
+>> start the container tasks under completely different rules, so long as
+>> the container itself can't do anything that the parent can't do.  If
+>> that means that no_new_privs=3D0 inside the container, that's fine --
+>> nothing in the container will ever gain a privilege that the parent
+>> didn't have unless the container convinces an outside service to grant
+>> a privilege.  (And the container can't even *talk to* outside services
+>> without permission from the manager.)
+>>=20
+>>=20
+>>=20
+>> [0] I'm pretending that ssh_t:user is the label for this particular
+>> user's ssh client.  I imagine that selinux can do this, possibly with
+>> extreme awkwardness.  I try to never write selinux policies.
+>>=20
+>>>=20
+>>> There's a strong push right now to use large centralized network
+>>> services to hand out credentials and resources (like user namespace
+>>> ranges) and ban setuid (or filecap) executables entirely.  I've also
+>>> previously submitted p9auth patches, but centralized services have
+>>> their downsides (for instance challenge in providing separation that
+>>> TE provides) and completely lose their advantage when they become
+>>> large, complicated, consolidated, and frequently updated.  So I'm
+>>> curious what you're envisioning.
+>>=20
+>> Did the above answer the question?
+>=20
+> Yes, thank you.
+>=20
+> The "task A asks task C to start task D in A's terminal" is scary
+> given that A may be able to greatly control D through the terminal,
+> but I'm sure that's solvable.
+>=20
+>> (FWIW, I really really dislike selinux, primarily because it does not
+>> work the way
+>>=20
+>>=20
+>> In any case, I'm not actually advocating that Linux fully implement my
+>> dream, although I think it would be nice.  But I am trying to argue
+>> that no_new_privs=3D1 is a bit like my dream, and this sort of
+>> interpretation of no_new_privs=3D1 is fully compatible with running a
+>> container that has no_new_privs=3D0 inside.  And Linux could spell that
+>> CLONE_CLEAR_NNP | CLONE_NEWUSER.
+>=20
+> I'm not a big NNP user, but I'd have two comments,
+>=20
+> 1. If you do CLONE_CLEAR_NNP | CLONE_NEWUSER, then you should not be
+>   allowed to map uid 0 into the container, right?
+
+Do we need a special rule here?  If you=E2=80=99re already uid 0 or CAP_SETU=
+ID, you can map outer 0.  If you=E2=80=99re uid 1000, you can call it 0 insi=
+de, but it=E2=80=99s still uid 1000 to the outside world.
+
+If you have NNP set outside, you can=E2=80=99t run newuidmap directly, but y=
+ou are welcome to ask another service to do it for you, and that service nee=
+d to have its own policy.
+
+> 2. If people use NNP with the expectation that it prevent exercising
+>   less-trusted kernel code, then I guess this would not be ok unless
+>   the new user namespace continues to have no capabilities.  If that's
+>   not the case, then that's no problem.
+
+I don=E2=80=99t think anything changes here. NNP has never prevented anyone f=
+rom acquiring a capability inside a userns they create.  This isn=E2=80=99t e=
+levation-on-exec; it=E2=80=99s just the built-in behavior of CLONE_NEWUSER a=
+nd of ns_capable.  If you know of a juice kernel bug in iptables, you can ex=
+ploit it from an unprivileged context using just clone or unshare and socket=
+ without calling execve at all.
+
+(We should really consider a way to tell the init-ns module loader user code=
+ when a request originates from a cgroup and/or userns so that the loader ca=
+n choose to deny it.)
+
+There=E2=80=99s a whole extra thread with ideas like =E2=80=9Cepriv=E2=80=9D=
+ and =E2=80=9Ccap_userns=E2=80=9D to improve this situation (in respect to A=
+PI, not specifically modules), but I think it=E2=80=99s largely orthogonal.=
