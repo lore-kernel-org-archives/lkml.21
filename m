@@ -1,82 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798111146;
-	b=PIE6HhHzTrhjkCiYpwUo8eTWtLNggVWNRQYw+QWlm+IMBaIHdUFUv/Np5LhsTyGBt4qW
-	 XglR3WXq5l2BOMXgjnc1gfeD863rHgOjpP8q2XbYM7dD32I0JxHLU+W+Hr5imDVEVKSld
-	 Z4cEVUSAEHsAYopCvyh6VnrVXsiquTsudaegmtFkEYvbMi9+LKHFgiZkeU3oBMeflZn/6
-	 zG9moPYy3xNxA2ot+/eUxfnBW9Va3P8MpRVZUZxF/cUNTn2aOT6XrBjWKH834+6qpKyx0
-	 JnpBS9TWjIz5ZthSHTPcP02vHXvqaCShRRAlCl5clGIYJVzzcr2YwylvW7qNSSVyQSg==
+	t=1798111255;
+	b=cNkinNMfcJjVu8eWWfATvEkc/bSPS1uhg53vQk65XHmvUw3b9ZT7drCO+ISeUEjJ7hw6
+	 izSYJDjkM9xgYcMotvgjCvHfzzJVoj6I5VLajwTcYbZMwmIfg8uXeiuFjreWK1AkcEe7F
+	 fWVynUcqFml0pURqfWxjgrp8M2QHFXdAPI2vludqrgrCUZjmjf7SLcOIL9/fr5mNXGMPM
+	 GqoiyQ0nM9Q05ga/BAGJOH4f19vDbwKK+ykQOKn7ew/JyVnPzwoC8kkKy5b3pPtLJmyYQ
+	 WPIfqdc3EIGVhRnjhObU3R4c8BCa5qig/a8F/195ZXXBmXbAMjqKiuzG8VZCXKaw6tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798111146;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=HmoRZhqKPWQoYcre7pB5+lL+CiupViq9+JYck5WrKto=;
-	b=TeVTiqQPIi0diP0mQzRx77rUor8+AzEL4gGSlOBBlCm3ztYRwmoLrYYOUHNrMylr7LJK
-	 6Uy3JnsUrVquTY+MixOKZ4b9QAyaHUtrasUljfZpO4b5tkPxdUp0XuvoULil/Qdav/jy6
-	 ozY2cNO3bh+sJxuQKVp6UXH7LIIUtVv4UpT8KDe8fLTPkiqUOy3w8JiFuNPqE6qAf1/3H
-	 Gm5NyXhtz7SdQodtoGl4XoQf/I7/ReiCHEM7RnF48YHCTMb03WnhgvtZretbjLLC+2J2V
-	 8VwUcfwK5D8p15OPWOsoklfKjo5hfNkaup6P49M9N21xqtmcVBmYmapZCuohBKcMaEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798111255;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=fsZCP2JYLGsZaZySHOqCazcnsLMEv4ksm1/79dmEHFk=;
+	b=oIixjCwUtXC7K0H56PaMgiZy/Sp1O7S7QK4zd2UsDBOX1IA9mVWIi6ydgI6uug+JmLIV
+	 kUgUHidPD87WaPJwU+dryBpfDU8T57Uj+saywxoyuuhAGZgEPMCUzir+lTwYPR6/eoQhp
+	 Y03DTPSjs2rj6M5y00brjWx9JeOpF07iiyDZ4X2T0AsYFr09xaZj0HsvKCP9iDPtSyLj6
+	 Ru9K8gfrWzlFmAjMmWwJWCjgIjtD1begp4PT+rWqL2dwubNZ+VOx8QKz4iivuZ8W+nh+D
+	 pLueU2CmSDUoT/jJpsG4cVlQdC5RCztKWxBIzg9qRMKzriuG4RFr0lKlBjrR2w8vybw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ml1ShVem;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dmarc=pass header.from=gmx.net;
+	spf=pass smtp.mailfrom=gmx.net;
+	dkim=pass header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=ZFs2eqoA;
+	arc=none smtp.remote-ip=212.227.15.18
+Received: from mout.gmx.net (mout.gmx.net [212.227.15.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD8EC606A691
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:19:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD8EC606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2676606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:20:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2676606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ml1ShVem
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO9UID32059118;
-	Thu, 24 Dec 2026 11:18:48 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=HmoRZh
-	qKPWQoYcre7pB5+lL+CiupViq9+JYck5WrKto=; b=Ml1ShVemzA0DGedn5fDiNx
-	gxf/b/rTvT6V/J/17acg1SrJlaUtjPtJlYdzrR9GqGVj2PB0z5og/GbhRkqkQGNc
-	94QzOoRefNRp8fbIffULbA2dVyD94QHNGzrDeRMGLffBZSyvt5td0FK2WC7ULbM7
-	7TLJ4sv/24mZ4PIl+JVErIy8Y3YfC0REq0LNPnaw1LTSOR7Q+h18XlPlF8zCoub6
-	5hUrzoVL6OY4XlKcBScjwv+l6Y8KA8iXvmBULY+4NCUXnN4GxSk2WmSQ5Z84JYZy
-	FKGUt0oRRF0XiCs5Kr/uIzU21ZOuBIYFZXrZ1G0VRCSZZ/44RiuQcrs9C5i2MBxQ
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2uf32xb-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 24 Dec 2026 11:18:47 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO94JKY3486533;
-	Thu, 24 Dec 2026 11:18:46 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jqswtq2ws-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 24 Dec 2026 11:18:46 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BOBHnsJ14221968
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 24 Dec 2026 11:17:50 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 9D0465805E;
-	Thu, 24 Dec 2026 11:18:44 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 9C8BD5805A;
-	Thu, 24 Dec 2026 11:18:40 +0000 (GMT)
-Received: from [9.43.125.75] (unknown [9.43.125.75])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 24 Dec 2026 11:18:40 +0000 (GMT)
-Message-ID: <fc7672c6-ceb2-4f42-8536-3a65b13d85a9@linux.ibm.com>
-Date: Thu, 24 Dec 2026 16:48:39 +0530
+	dkim=pass (2048-bit key) header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=ZFs2eqoA
+DKIM2-Signature:  i=1; m=1; t=1798111252;
+ mf=PHdhaHJlbnN0QGdteC5uZXQ+;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=gmx.net;
+ s=s31663417:rsa-sha256:Ztbb57lc6lDZ4LdgWIA8cl0Ov0K3
+   j9FWEZC0guscVoyfnBmdozYPZaT2oWapWpDhTGOI7Oijjn2g9it/hPI5MTDBPm8Wc+lh5wRcG8E
+   K1xK9Q1BZkBBDAYRqhKBiI6G3Nkw6akLQEChBXFLoya/1As/SmK/9FPAbNCO7m6inqry4gXKy8a
+   y02ZnUXTT84ktST9ErQkARAU2bpWXxjfWFF9X/QRNFjVGS07d2GgiOTpOo4A4ZJGt1muBpMHn3W
+   Mk6oy1F59TAYHO3jY3uLvqG6KK3brt/mqACYi3unaUAMLVhM1JXhRBjasNpeC2AhpReOgCfYbna
+   PTJh8sh1ac8WRA==;
+Message-Instance:  m=1;
+ h=sha256:
+   l6es2u7OBN9ZcyrVnT0aB6qjYaajx9mKSqPpg0iI1EQ=:
+   4/VbjGbdelBIfn3cc3Eu2Q9sWD7gCTKnpCQAGjbzjwY=,
+  sha512:
+   z75Wh1qJgPmGjg8XEY2W+hBbivyO7boiH5/h9mj6ixPcCgdgGJYnz7QrW+5qW7ZCiuC4CC7If5Imx9Voz3LSnw==:
+   85iV+ry5Qn59jEnIPqft/PfBchhO22+qdsQDRwI92Ap0yA1nWOkel5on6DbrrMtItV/EWLfxJpRk1F+cWKPzJQ==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
+	s=s31663417; t=1798111228; x=1798716028; i=wahrenst@gmx.net;
+	bh=fsZCP2JYLGsZaZySHOqCazcnsLMEv4ksm1/79dmEHFk=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=ZFs2eqoAjX18eq3kXUxcRS6jZiDiwg9of5/cRh6dUtj0h4sgQuZaK0RMKaDgglUH
+	 5wOY3PoPpusqEWff3SJVGe1mFwqa49rMg008ojxMWlt9L3AqX3hoktde+EiC+OEug
+	 OvN9sOqQV+bxOkpGp8rZbm3GHPhl2u5Hkfl2FmieBwz2iU0DtoZS16yh0RRmSr2La
+	 JdFIofds17g2Qob96imvDYyGMHJBV/iLuQ6TGnB/I2JCoNXvOXEPvlYrOoe7uRqZG
+	 2bXGpWp1UbbwOmVaSNj4a/4+tc1lNVA6j4ekc6B0GooELg9ZfSWk27vk+lCXdD2Ui
+	 3hEJw14gvJsyhU5MmQ==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1MjS5A-1y5FuD3Jta-00buf8; Thu, 24
+ Dec 2026 12:20:27 +0100
+Message-ID: <e82de86d-8b71-4ac4-ae7a-aebc0b9a6739@gmx.net>
+Date: Thu, 24 Dec 2026 12:20:26 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,348 +82,194 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] pseries/hotplug: Improve CPU lookup during DLPAR
- operations
-To: Srikar Dronamraju <srikar@linux.ibm.com>,
-        linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Cc: Ritesh Harjani <ritesh.list@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>,
-        Nysal Jan <nysal@linux.ibm.com>, linux-kernel@vger.kernel.org
-References: <20261219023909.859278-2-srikar@linux.ibm.com>
+Subject: Re: [PATCH v2 2/2] arm64: dts: broadcom: bcm2712: rpi-5: Make
+ Bluetooth address unique
+To: wmartindale@gmail.com, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Florian Fainelli <florian.fainelli@broadcom.com>,
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
+Cc: devicetree@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, "Ivan T. Ivanov" <iivanov@suse.de>,
+ Andrea della Porta <andrea.porta@suse.com>,
+ Stanimir Varbanov <svarbanov@suse.de>, Peter Robinson
+ <pbrobinson@gmail.com>, Phil Elwell <phil@raspberrypi.com>,
+ Dave Stevenson <dave.stevenson@raspberrypi.com>,
+ linux-kernel@vger.kernel.org, Luciano Nery <luciano@lucianonery.dev>,
+ Simon Mikuda <simon.mikuda@streamunlimited.com>,
+ Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+ linux-bluetooth@vger.kernel.org
+References: <20261223-rpi5-wifi-bt-address-v2-0-59039f70c480@gmail.com>
+ <20261223-rpi5-wifi-bt-address-v2-2-59039f70c480@gmail.com>
 Content-Language: en-US
-From: samir <samir@linux.ibm.com>
-In-Reply-To: <20261219023909.859278-2-srikar@linux.ibm.com>
+From: Stefan Wahren <wahrenst@gmx.net>
+Autocrypt: addr=wahrenst@gmx.net; keydata=
+ xjMEZ1dOJBYJKwYBBAHaRw8BAQdA7H2MMG3q8FV7kAPko5vOAeaa4UA1I0hMgga1j5iYTTvN
+ IFN0ZWZhbiBXYWhyZW4gPHdhaHJlbnN0QGdteC5uZXQ+wo8EExYIADcWIQT3FXg+ApsOhPDN
+ NNFuwvLLwiAwigUCZ1dOJAUJB4TOAAIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEG7C8svCIDCK
+ JQ4BAP4Y9uuHAxbAhHSQf6UZ+hl5BDznsZVBJvH8cZe2dSZ6AQCNgoc1Lxw1tvPscuC1Jd1C
+ TZomrGfQI47OiiJ3vGktBc44BGdXTiQSCisGAQQBl1UBBQEBB0B5M0B2E2XxySUQhU6emMYx
+ f5QR/BrEK0hs3bLT6Hb9WgMBCAfCfgQYFggAJhYhBPcVeD4Cmw6E8M000W7C8svCIDCKBQJn
+ V04kBQkHhM4AAhsMAAoJEG7C8svCIDCKJxoA/i+kqD5bphZEucrJHw77ujnOQbiKY2rLb0pE
+ aHMQoiECAQDVbj827W1Yai/0XEABIr8Ci6a+/qZ8Vz6MZzL5GJosAA==
+In-Reply-To: <20261223-rpi5-wifi-bt-address-v2-2-59039f70c480@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA0MyBTYWx0ZWRfX9AwkQdjL+67S
- vV7pnGu613pskN0Ha37SgwH8c1JyMQjIi0BQLKnvpbEzAl8C60VlqPdQmAkaK8QL+o5i4jlUsCP
- adR1KaV9zftyFlN8lbBGc1cxbFdj4VPjfMk2NWKr15ML4ISgZicj6BihQcO/vktzCBTdOlrlCHV
- tp6O0B8CBu1JYl5PpS8gLpkIRld35od54bqcoWOewnM3hSd2ZzSsJ0laL/tPf+P3lTs+mKnXoWS
- s0NwA0DqdHHUu/vUZReQ2qqYYXDszxw6cSPGDMh0e0kb5AqERTMqCW6LBKR5xPg/rQ1Zb8jeJhl
- qWvl2LMJ3i1CZh+6qMgDFzIxEkX1IYBYS/Kgo/dKPmcyF1IT1J6ORoNFq904COq74Kir0xr5w0q
- P5paDR9sH4wgHyNksDpnP6OTvMh6rUJGD/ad3cTF1f5jBOtrPuoFTm2fiKc+qOcI5ddKXnjuIs7
- lk/uoBhwNyzL+zcOkhA==
-X-Proofpoint-ORIG-GUID: 9kJzLBm3qvR-43ID0qXpyNUS2pTW5YXR
-X-Authority-Analysis: v=2.4 cv=e6qT2qp/ c=1 sm=1 tr=0 ts=6b2cff97 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=ytvYgXzC3OUGd_3Ey1AA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA0MyBTYWx0ZWRfXyIi0nc+u+HmY
- p9Grf/Cq9DnzbkvhvIOjCPqdyVkbeD93dZskjN//riFVSxLCCNOKINfb/NzxDv4/8H/XcB/wTWx
- KIT8DzSHRWhGKqzepAPgUfzXxUNz7yk=
-X-Proofpoint-GUID: yARFaN02toyiPm3wpLFy9LvxkojZocXs
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-24_03,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 malwarescore=0 clxscore=1015 priorityscore=1501 adultscore=0
- suspectscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240043
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:uIaj2KekGbiISQSCvl6fsbgyNuE0kTjGkveVhCOxj7FQnqqGtCC
+ hCe8lW95dll1kFVgf06EPMzAHyn3ldhrM0qvDBXTAMdH7LpGXYw7NXpUFuMXudmVdrzWS4G
+ Y4wOP91rn2Wi/Zl9Wdz2dgbZI1Ie341iSJtiiAZYsC2+nVTI48Ey++jN/tgidVwW1mIMfsD
+ d3kTjJ8jFdO2h9NRSRvuQ==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:oUpfvu6GY2I=;HyBuBOect6yt9Y71pqdMvKVR+6L
+ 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
+ /nV2XTuufkL0zIziLs1UIFBEO4Dw==
 
-Hi Srikar,
-
-On 19/12/26 8:09 am, Srikar Dronamraju wrote:
-> In pseries DLPAR CPU add and remove paths, finds the logical CPU
-> corresponding to each interrupt server by walking cpu_present_mask.
-> Currently, the lookup starts from the beginning of the mask for every
-> thread.
+Am 24.12.26 um 00:49 schrieb Will Martindale via B4 Relay:
+> From: Will Martindale <wmartindale@gmail.com>
 >
-> Avoid repeatedly searching from the beginning of cpu_present_mask.
-> Remember the previously matched CPU and use it as the starting point
-> for the next lookup. Use for_each_cpu_wrap() so that the entire
-> cpu_present_mask is still searched if necessary.
+> Since commit e0658261d1d2 ("Bluetooth: btbcm: Add default address for
+> BCM4345C0") the kernel no longer uses the controller's default address,
+> which is the same on every board, and without an address from the
+> device tree BlueZ lists no controller on the Raspberry Pi 5.
 >
-> This reduces repeated traversal of cpu_present_mask while preserving
-> the existing lookup semantics.
+> The bootloader passes the board's own address in local-bd-address, but
+> only fills in a property that is already there, in the node that the
+> unnumbered bluetooth alias points to (it does not follow bluetooth0).
+> The property was in the first posting of this node [1] and was dropped
+> in review.
 >
-> Also add few changes to maintain consistency like pr_warn instead of
-> printk, check for nr_cpu_ids instead of num_possible_cpus(), return
-> -EINVAL, if property not available.
->
-> Signed-off-by: Srikar Dronamraju <srikar@linux.ibm.com>
+> Link: https://lore.kernel.org/all/20240731062814.215833-8-iivanov@suse.d=
+e/ [1]
+> Fixes: e0658261d1d2 ("Bluetooth: btbcm: Add default address for BCM4345C=
+0")
+> Tested-by: Luciano Nery <luciano@lucianonery.dev>
+> Signed-off-by: Will Martindale <wmartindale@gmail.com>
 > ---
-> Changes since v1:
-> v1: http://lore.kernel.org/all/20261218054322.698886-2-srikar@linux.ibm.com
-> - pseries_add_processor() now returns -EINVAL if property is not
->    available or or not enough length. (Shrikanth)
-> - Use pr_warn instead of printk for consistency (Shrikanth)
-> - Checks with nr_cpu_ids instead of num_possible_cpus() (Shrikanth)
+>   arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi | 3 +++
+>   1 file changed, 3 insertions(+)
 >
->   arch/powerpc/platforms/pseries/hotplug-cpu.c | 25 +++++++++++++-------
->   1 file changed, 17 insertions(+), 8 deletions(-)
+> diff --git a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi b/ar=
+ch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
+> index 6c5bd1016..aab52d53d 100644
+> --- a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
+> +++ b/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
+> @@ -11,6 +11,7 @@ / {
+>   	model =3D "Raspberry Pi 5";
+>  =20
+>   	aliases {
+> +		bluetooth =3D &bluetooth;
+>   		serial10 =3D &uart10;
+>   		wifi0 =3D &wifi;
+>   	};
+> @@ -240,6 +241,8 @@ &uarta {
+>  =20
+>   	bluetooth: bluetooth {
+>   		compatible =3D "brcm,bcm43438-bt";
+> +		/* BD address will be overwritten by the bootloader */
+> +		local-bd-address =3D [00 00 00 00 00 00];
+>   		max-speed =3D <3000000>;
+>   		shutdown-gpios =3D <&gio 29 GPIO_ACTIVE_HIGH>;
+>   	};
 >
-> diff --git a/arch/powerpc/platforms/pseries/hotplug-cpu.c b/arch/powerpc/platforms/pseries/hotplug-cpu.c
-> index 640f52b799ab..7dd44acf9a26 100644
-> --- a/arch/powerpc/platforms/pseries/hotplug-cpu.c
-> +++ b/arch/powerpc/platforms/pseries/hotplug-cpu.c
-> @@ -220,9 +220,11 @@ static int pseries_add_processor(struct device_node *np)
->   
->   	intserv = of_get_property(np, "ibm,ppc-interrupt-server#s", &len);
->   	if (!intserv)
-> -		return 0;
-> +		return -EINVAL;
->   
->   	nthreads = len / sizeof(u32);
-> +	if (!nthreads)
-> +		return -EINVAL;
->   
->   	if (!alloc_cpumask_var(&cpu_mask, GFP_KERNEL))
->   		return -ENOMEM;
-> @@ -300,6 +302,7 @@ static void pseries_remove_processor(struct device_node *np)
->   	int len, nthreads, i;
->   	const __be32 *intserv;
->   	u32 thread;
-> +	int start_cpu = 0;
->   
->   	intserv = of_get_property(np, "ibm,ppc-interrupt-server#s", &len);
->   	if (!intserv)
-> @@ -310,9 +313,11 @@ static void pseries_remove_processor(struct device_node *np)
->   	cpu_maps_update_begin();
->   	for (i = 0; i < nthreads; i++) {
->   		thread = be32_to_cpu(intserv[i]);
-> -		for_each_present_cpu(cpu) {
-> +		for_each_cpu_wrap(cpu, cpu_present_mask, start_cpu) {
->   			if (get_hard_smp_processor_id(cpu) != thread)
->   				continue;
-> +
-> +			start_cpu = cpu + 1;
->   			BUG_ON(cpu_online(cpu));
->   			set_cpu_present(cpu, false);
->   			set_hard_smp_processor_id(cpu, -1);
-> @@ -321,7 +326,7 @@ static void pseries_remove_processor(struct device_node *np)
->   			break;
->   		}
->   		if (cpu >= nr_cpu_ids)
-> -			printk(KERN_WARNING "Could not find cpu to remove "
-> +			pr_warn("Could not find cpu to remove "
->   			       "with physical id 0x%x\n", thread);
->   	}
->   	cpu_maps_update_done();
-> @@ -334,6 +339,7 @@ static int dlpar_offline_cpu(struct device_node *dn)
->   	int len, nthreads, i;
->   	const __be32 *intserv;
->   	u32 thread;
-> +	int start_cpu = 0;
->   
->   	intserv = of_get_property(dn, "ibm,ppc-interrupt-server#s", &len);
->   	if (!intserv)
-> @@ -344,10 +350,11 @@ static int dlpar_offline_cpu(struct device_node *dn)
->   	cpu_maps_update_begin();
->   	for (i = 0; i < nthreads; i++) {
->   		thread = be32_to_cpu(intserv[i]);
-> -		for_each_present_cpu(cpu) {
-> +		for_each_cpu_wrap(cpu, cpu_present_mask, start_cpu) {
->   			if (get_hard_smp_processor_id(cpu) != thread)
->   				continue;
->   
-> +			start_cpu = cpu + 1;
->   			if (!cpu_online(cpu))
->   				break;
->   
-> @@ -371,7 +378,7 @@ static int dlpar_offline_cpu(struct device_node *dn)
->   			cpu_maps_update_begin();
->   			break;
->   		}
-> -		if (cpu == num_possible_cpus()) {
-> +		if (cpu >= nr_cpu_ids) {
->   			pr_warn("Could not find cpu to offline with physical id 0x%x\n",
->   				thread);
->   		}
-> @@ -390,6 +397,7 @@ static int dlpar_online_cpu(struct device_node *dn)
->   	int len, nthreads, i;
->   	const __be32 *intserv;
->   	u32 thread;
-> +	int start_cpu = 0;
->   
->   	intserv = of_get_property(dn, "ibm,ppc-interrupt-server#s", &len);
->   	if (!intserv)
-> @@ -400,10 +408,11 @@ static int dlpar_online_cpu(struct device_node *dn)
->   	cpu_maps_update_begin();
->   	for (i = 0; i < nthreads; i++) {
->   		thread = be32_to_cpu(intserv[i]);
-> -		for_each_present_cpu(cpu) {
-> +		for_each_cpu_wrap(cpu, cpu_present_mask, start_cpu) {
->   			if (get_hard_smp_processor_id(cpu) != thread)
->   				continue;
->   
-> +			start_cpu = cpu + 1;
->   			if (!topology_is_primary_thread(cpu)) {
->   				if (cpu_smt_control != CPU_SMT_ENABLED)
->   					break;
-> @@ -421,8 +430,8 @@ static int dlpar_online_cpu(struct device_node *dn)
->   
->   			break;
->   		}
-> -		if (cpu == num_possible_cpus())
-> -			printk(KERN_WARNING "Could not find cpu to online "
-> +		if (cpu >= nr_cpu_ids)
-> +			pr_warn("Could not find cpu to online "
->   			       "with physical id 0x%x\n", thread);
->   	}
->   	cpu_maps_update_done();
->
-> base-commit: 18aa406c518c80e1665c73b7295b7c7a4e296a17
-
-I tried this patch on the latest upstream kernel and performed basic 
-DLPAR CPU add/remove operations. While testing DLPAR core add 
-operations, I encountered a kernel panic (“corrupted stack end detected 
-inside scheduler”).
-
-System Configuration:
-#####################
-
-Hardware: IBM, POWER8 (architected) pSeries.
-Processor mode: Dedicated mode
-Number of cores: 100
-Memory: 1000 GB
-Kernel: Latest upstream kernel
-
-I tested the patch using three different methods to confirm 
-reproducibility. In all three cases, a kernel panic occurred during the 
-DLPAR add operation, though the call traces varied slightly:
-======================================================================
-Case 1: Applied using b4 apply (applied directly via mbox)
-======================================================================
-Applied cleanly on the latest upstream kernel. Upon booting and 
-performing a DLPAR add core operation, the following kernel panic was 
-observed:
-
-[ 1119.205676][ T8207] Kernel panic - not syncing: corrupted stack end 
-detected inside scheduler
-[ 1119.205682][ T8207] CPU: 20 UID: 0 PID: 8207 Comm: drmgr Kdump: 
-loaded Tainted: G        W   E 7.4.0-150700.51-default+ #2 PREEMPT(lazy) 
-c1f0f53e08dbbfad13d66e003ebb26ddcb5a0920
-[ 1119.205689][ T8207] Tainted: [W]=WARN, [E]=UNSIGNED_MODULE
-[ 1119.205691][ T8207] Hardware name: IBM,9119-MHE POWER8 (architected) 
-0x4d0200 0xf000004 of:IBM,FW860.A2 (SC860_236) hv:phyp pSeries
-[ 1119.205694][ T8207] Call Trace:
-[ 1119.205696][ T8207] [c00000008d9b13c0] [c0000000012d9320] 
-dump_stack_lvl+0x84/0xc0 (unreliable)
-[ 1119.205733][ T8207] [c00000008d9b13f0] [c000000000231c98] 
-vpanic+0x1b4/0x480
-[ 1119.205746][ T8207] [c00000008d9b1490] [c000000000231fa0] 
-do_panic_on_target_cpu+0x0/0x30
-[ 1119.205757][ T8207] [c00000008d9b14b0] [c00000000134b874] 
-__schedule+0x1d94/0x1da0
-[ 1119.205768][ T8207] [c00000008d9b15e0] [c00000000134bbd8] 
-preempt_schedule+0x48/0x80
-[ 1119.205778][ T8207] [c00000008d9b1610] [c000000000303f0c] 
-vprintk_emit+0x1fc/0x410
-[ 1119.205787][ T8207] [c00000008d9b1680] [c000000000305b10] 
-vprintk+0x30/0x80
-[ 1119.205796][ T8207] [c00000008d9b16a0] [c0000000003056bc] 
-_printk+0x3c/0x50
-[ 1119.205804][ T8207] [c00000008d9b16c0] [c000000000686734] 
-__dump_page+0x124/0x310
-[ 1119.205815][ T8207] [c00000008d9b18a0] [c000000000686958] 
-dump_page+0x38/0xc0
-[ 1119.205825][ T8207] [c00000008d9b1910] [c0000000006f88f4] 
-free_large_kmalloc+0x104/0x140
-[ 1119.205836][ T8207] [c00000008d9b1980] [c0000000001c82c0] 
-dlpar_free_cc_nodes+0x60/0xc0
-[ 1119.205848][ T8207] [c00000008d9b19b0] [c0000000001c82a4] 
-dlpar_free_cc_nodes+0x44/0xc0
-
-======================================================================
-Case 2: Applied using b4 apply (fresh branch / v4 tag)
-======================================================================
-Created a fresh branch using b4 apply <msgid> and built/booted the 
-kernel. When triggering the DLPAR add core operation, the following 
-changeset notifier errors and panic were observed:
-
-OF: changeset notifier error @/cpus/l2-cache@2041
-[  109.241932][T10179] OF: changeset notifier error @/cpus/l3-cache@3141
-[  109.892022][T10179] dlpar: Could not handle DLPAR request “cpu add 
-index 0x10000460"
-[  109.928801][T10179] Kernel panic - not syncing: corrupted stack end 
-detected inside scheduler
-[  109.928818][T10179] CPU: 5 UID: 0 PID: 10179 Comm: drmgr Kdump: 
-loaded Tainted: G        W   E 7.4.0-rc4-150700.51-default+ #1 
-PREEMPT(lazy) b91b03a03174e06fb1bc7fd74defb56710f33de8
-[  109.928831][T10179] Tainted: [W]=WARN, [E]=UNSIGNED_MODULE
-[  109.928835][T10179] Hardware name: IBM,9119-MHE POWER8 (architected) 
-0x4d0200 0xf000004 of:IBM,FW860.A2 (SC860_236) hv:phyp pSeries
-[  109.928842][T10179] Call Trace:
-[  109.928846][T10179] [c0000000ef5e7270] [c0000000012c6a20] 
-dump_stack_lvl+0x84/0xc0 (unreliable)
-[  109.928858][T10179] [c0000000ef5e72a0] [c0000000002321e8] 
-vpanic+0x1b4/0x480
-[  109.928868][T10179] [c0000000ef5e7340] [c0000000002324f0] 
-do_panic_on_target_cpu+0x0/0x30
-[  109.928876][T10179] [c0000000ef5e7360] [c00000000133849c] 
-__schedule+0x1d6c/0x1d70
-[  109.928884][T10179] [c0000000ef5e74a0] [c0000000013387f8] 
-preempt_schedule+0x48/0x80
-[  109.928892][T10179] [c0000000ef5e74d0] [c000000001346958] 
-_raw_spin_unlock_irqrestore+0x78/0xa0
-[  109.928901][T10179] [c0000000ef5e74f0] [c000000000044be4] 
-rtas_call+0x454/0x4c0
-[  109.928910][T10179] [c0000000ef5e7550] [c0000000001c8af0] 
-dlpar_configure_connector+0xb0/0x340
-[  109.928918][T10179] [c0000000ef5e75f0] [c0000000001d1c30] 
-dlpar_cpu_add+0x160/0x610
-[  109.928927][T10179] [c0000000ef5e76d0] [c0000000001d3510] 
-dlpar_cpu+0x60/0x1e0
-[  109.928935][T10179] [c0000000ef5e7760] [c0000000001c9324] 
-handle_dlpar_errorlog+0x1e4/0x740
-[  109.928943][T10179] [c0000000ef5e7850] [c0000000001c9a5c] 
-dlpar_store+0x17c/0x430
-[  109.928951][T10179] [c0000000ef5e7910] [c0000000012cf23c] 
-kobj_attr_store+0x2c/0x50
-[  109.928959][T10179] [c0000000ef5e7930] [c0000000008d5c30] 
-sysfs_kf_write+0xb0/0xe0
-[  109.928967][T10179] [c0000000ef5e7980] [c0000000008d29e8] 
-kernfs_fop_write_iter+0x1a8/0x2d0
-[  109.928974][T10179] [c0000000ef5e79d0] [c0000000007ad454] 
-vfs_write+0x3a4/0x5e0
-[  109.928982][T10179] [c0000000ef5e7a80] [c0000000007ad880] 
-ksys_write+0x80/0x150
-[  109.928989][T10179] [c0000000ef5e7ae0] [c0000000000333cc] 
-system_call_exception+0x1fc/0x420
-[  109.928997][T10179] [c0000000ef5e7e50] [c00000000000d6a0] 
-system_call_common+0x160/0x2c4
-
-======================================================================
-Case 3: Applied manually on latest upstream kernel
-======================================================================
-Manually applied the patch directly on the latest upstream kernel tree 
-and reproduced the panic:
-
-[  147.139719] flags: 
-0xf3ffffe00002000(reserved|node=15|zone=0|lastcpupid=0x1fffff)
-[  147.139724] raw: 0f3ffffe00002000 c00c00003e7ffe08 c00c00003e7ffe08 
-0000000000000000
-[  147.139729] raw: 0000000000000000 0000000000000000 00000001ffffffff 
-0000000000000000
-[  147.139734] Kernel panic - not syncing: corrupted stack end detected 
-inside scheduler
-[  147.139740] CPU: 46 UID: 0 PID: 10295 Comm: drmgr Kdump: loaded 
-Tainted: G        W   E 7.4.0with_latest-upstream-150700.51-default+ #1 
-PREEMPT(lazy) fc6c3f48e1aa9f0c1418266bb3eb779ecf098473
-[  147.139751] Tainted: [W]=WARN, [E]=UNSIGNED_MODULE
-[  147.139754] Hardware name: IBM,9119-MHE POWER8 (architected) 0x4d0200 
-0xf000004 of:IBM,FW860.A2 (SC860_236) hv:phyp pSeries
-[  147.139759] Call Trace:
-[  147.139767] Sending IPI to other CPUs
-
-======================================================================
-Additional Note:
-======================================================================
-I also tested the v1 version of this patch series in the same 
-environment, and DLPAR add/remove core operations worked without 
-encountering any kernel panic or errors.
-
-Please let me know if you need any additional logs or test details to 
-help debug this issue.
-
-
-Thanks,
-Samir
+Reviewed-by: Stefan Wahren <wahrenst@gmx.net>
