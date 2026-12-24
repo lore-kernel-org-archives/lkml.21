@@ -1,69 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798099384;
-	b=kOoCKiwzkCJMs/NbKHtNo0fyefHG4It5/SAEhc4dLi1ZqaZonYVMbq2YLnZAjKybaGQU
-	 mRxPuEMrzOTqIOYdYPRcx9LX+5t8iob6HmmpM/gO9HFK5OFRbAIAXWGOTF2eJ69Z+HlJi
-	 g5WQ4EkhgkCGegvS5tPd4Zr0rT0SAm0KOgZWzN83nhK9PDsjjzsHQE2VgYlA1syC+RxCN
-	 OlffOl21G6EmlcwBu9e0C5DhWE5VpQ4EAsjxXg9WFlPNe97H14OEFLsZ4mHODVPAgtVB8
-	 h3QRRMTNgfLcimq3ET0RhGmuczJ3dnPa8jjApAtcwg76VlL23VfnjGqTUDgqOBryEgw==
+	t=1798099513;
+	b=UQPZpFfDhPt0GHjIPt49BlkSivJIDmMkfdBvhOYhxJJnvqvjLWD25tQNH4mj/JeiyTJV
+	 1Ccd/Qrj8A8+LJs+TiYCrq8vCJzXhbuyAu5vcP2Bz0doov76RWxR44E1iFEesmKMX/0zE
+	 JMO8IIi5w53TM8hZf9nR9e7nvA5btuo4wtrPI1DGmIPFHsuPm4JNUVIgDnO1A3RY7/7Dr
+	 ZxtJv3xaFaBH3PKK5uogULLO4w0HX4pSxuenbEAG0IE5h7zrTZiEp+de5dH5Zs2497WM+
+	 p9KHSVbYONSaKfLD5tVx4wXEzZr6jnl0yAUwEH9MlW7j/bOLIpuKS4MUvkTpyAKsS8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798099384;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=vDYwOaYI0N/Sa2tUHNh9wbMLkMgDA8xLrniAkKeY7Qg=;
-	b=a2Owva0EnUZBFoqrxbqAkmLkMxx5jlLQ86Hnde6kRNpP6qDAhaC81lbQFU9AijIqel5u
-	 jjRzVGqvFb6SkChOKrpdpr4FNdNPSLSWeHUH6Pa+Qs2IpCE/OUKq30Fo9OGiamuMOXKC8
-	 g68ku2Ybxydcsq/m4SYPJfT7j5fLs3Cb2p1hCKBqJ2r4UrAAtQoJRb5dO+2VtbovRahnA
-	 utJx8jcf1wIaQAp6d/uEBq0pr9alMT9Ojh0/QwfSAwl3n5taemVjOi4DqGloOO8EEUyS/
-	 bQUqWlBOSTPqxpQ4NQpHz8XDDDPmPFhkGluDnb+MVVXsTkccEaXMXypIAq7BQipL/Eg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798099513;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=zbrsSQrDQOtnLKxU4ZV0zA6lKbnTcZKiiuNMDEI9kpE=;
+	b=GFWwOdCwqd1MteJf5x1w2zBJONwZwD6XFgWLZ3d7DceKiTvjgFrPFanHsgEBVWytoFuT
+	 6sBjzlnXELpArIP+Zn6v72Rb6cb70Cwwal9H0wWolOGT1ysm9r9bWmAqQSJ47axM0zwOE
+	 kWuqSCnuCDmbP+a+Um8T2A1uoF+t8xVhF96YRx/ZSpC4qAvIf9o41CyRDj2jkokN3Aol7
+	 lratcAEa3v0LO0bvldllYGfRBURKFBsNA4FMESOH900eT2r2JBsN0KZt4nMZKYjNjEXl+
+	 eIXnOsJtoLFtPHZIYT9lK1deHGlXI2OvSzcYNm6eloPxNuINHbv78kjo2bpryaEe2aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=pViLbwOn;
-	arc=none smtp.remote-ip=113.46.200.216
-Received: from canpmsgout01.his.huawei.com (canpmsgout01.his.huawei.com [113.46.200.216])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sZ5on3T3;
+	arc=none smtp.remote-ip=209.85.215.170
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E996E606A327
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 08:03:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E996E606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EA0A606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 08:05:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EA0A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=pViLbwOn
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=vDYwOaYI0N/Sa2tUHNh9wbMLkMgDA8xLrniAkKeY7Qg=;
-	b=pViLbwOndV6CY4riFjZE+ouCr9LoicrHOw+Iyh4nJPji10H70rs+YMrdV4B7hf0seZ8lWIAED
-	kY6wP1ZOO8RyU3rE1pkeXCoZNVkWJi398HDqrCE1YB9O79Pil5WMQKLApFsuu7YgK+YyVTI/KCP
-	n7sfa3NdGx5c1krq/bVnJ5A=
-Received: from mail.maildlp.com (unknown [172.19.162.144])
-	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jw1XK3cNVz1T4KV;
-	Thu, 24 Dec 2026 16:01:21 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id B4DA84056D;
-	Thu, 24 Dec 2026 16:02:52 +0800 (CST)
-Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 24 Dec
- 2026 16:02:51 +0800
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-To: <akpm@linux-foundation.org>, <kasong@tencent.com>, <baohua@kernel.org>,
-	<qi.zheng@linux.dev>, <shakeel.butt@linux.dev>, <axelrasmussen@google.com>,
-	<baoquan.he@linux.dev>, <baolin.wang@linux.alibaba.com>,
-	<hannes@cmpxchg.org>, <mhocko@kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linux-mm@kvack.org>
-CC: <ruanjinjie@huawei.com>
-Subject: [PATCH -next v2 3/3] MAINTAINERS: add mm/lru_gen.c to MEMORY MANAGEMENT - MGLRU
-Date: Thu, 24 Dec 2026 16:03:08 +0800
-Message-ID: <20261224080308.2694585-4-ruanjinjie@huawei.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sZ5on3T3
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce1525052a1so1016267a12.2
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 00:05:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798099513; x=1798704313; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zbrsSQrDQOtnLKxU4ZV0zA6lKbnTcZKiiuNMDEI9kpE=;
+        b=sZ5on3T3CE97KOrhrPfELObdtvdYk+JeFrEjTa5np5P803wVTAFb7CxoqCqBwq5j0Q
+         VrRcHTq3JfMPRpHqsJk3me6W38EkCfonzjnX+kEKXgTxjNFaqrJjsfykILUaF18uSWFV
+         FUKnWtdecfGQOVhhRBEHXYhgM286HDVV9aukUKj5n99TcHMfrrGk134GLsCUC6P1/gqi
+         qFCxqfhZKl3IiRdUYkHIpDc17ZxcQQzN9+FhPBPBHpoR/tY+7uRblMj7Fmvqgkw7Pel7
+         T/FeLObTz5PzVN1+3ENN0VgYtXTROjiEhGoNRR5YJMlxS9BSfSpprRZUWUquUvxussrC
+         TD3w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798099513; x=1798704313;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zbrsSQrDQOtnLKxU4ZV0zA6lKbnTcZKiiuNMDEI9kpE=;
+        b=FgMxdNFTdV7N9n906USE7FdIia3GjIzIMdBpJ5hvmjYYm4YTocRqkPE33ds42tm9Pm
+         aQN2r3k841MI4j0ULtdnU4l/ArXWHTW+j1BijYh/HcL69HXukPmTY1Q9FPo7Wc+wduBk
+         Reo2WaP2TFLBwzfgoUNGr3x1rF5wZwrFNp/dqpHu8990nPpL/zL6oyKgOiQfrmynTJxg
+         gUwRzrRhHrzqJyb0VUGnn0iUAptfI/q8ceqHf3XLYDPF5pdaAMQNUq+YpbvlTrk0jTnQ
+         XkTm/IlhwqjCYvPDMefduQ2XCASXduImurM4AZJrwU3BUFt1J+gKEP2eSkAe769YwdGZ
+         RFtw==
+X-Gm-Message-State: AB4q+uFawCOMQAQEzeoyq5JBW4s/tY1j/x0hBbEidpIqbvARRz4rolMV
+	pJQSwvu7H25C2WFdeZSGhtGsq2/U6cjt28mK5VKLyzq+6/WzE/P9X9Vc
+X-Gm-Gg: AZFdTZeUPSdZCzxEgzim4mGtbqud7Z0ouU4n9vv4xLLMM+RP0XVUjhDB2awpd00/xqh
+	B6M8Nneb+DB+sZGkFT7P+NWkUCvCyvWnYq9qSp+kW95NPLiCDSHQfIEA0GaUumblCWy1Okd49L6
+	/O54Kzr/2ynGbn9QMa7eTBV+T2OHl0Dbq8eg7mkblbvIG4Qfi6/DOlflNNxfXTbd/lQDecXJGMt
+	tQxe5gCOPkCEXdfnYWcM4eQccQv/sRqzAwhavaEBiik+XFIQoqBuI+/LQP7ps00wxpksnqg7Qdu
+	AIBH9fr9k8kQHdSRupDrsGjq082pXS2rEGvmyHpEpKCxqR7FsoDmFByRIE4fogdJld0wWc1p2HM
+	CCEnnryMwm844vpZjHvRWb2VoMNA7WGayApYAM1uOf8uZjMVi3Vm6qbVwMOx5QiPwaZiYzU0tEG
+	fufQKocxr4TyEMBJM9PauLbe+NH3DTygvUH19nDGL1FnmyoNzWtJ/7qosuXyJguQrW9X8/QTqp/
+	MYJBXk0qC83qTR7ivoL7RTUZol5Icoq47YOGewCRTQ4tCETOKvl93+rhH9BidLA2UAYHBPVf7Kk
+	uPiWhz/JAkm9KHRGMK190QdNTx7hsNr17bsja1QQ79wOz6TtDA==
+X-Received: by 2002:a17:90a:e16:b0:3b9:b6cc:380f with SMTP id 98e67ed59e1d1-3bbbb7d3e3dmr4898038a91.41.1798099512603;
+        Thu, 24 Dec 2026 00:05:12 -0800 (PST)
+Received: from xa-004773.. ([187.54.48.131])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d361551sm13565361a12.30.2026.12.24.00.05.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 00:05:12 -0800 (PST)
+From: Xingbang Liu <liu.airalert@gmail.com>
+To: cw00.choi@samsung.com,
+	krzk@kernel.org,
+	alexandre.belloni@bootlin.com
+Cc: linux-kernel@vger.kernel.org,
+	linux-rtc@vger.kernel.org,
+	Xingbang Liu <liu.airalert@gmail.com>
+Subject: [PATCH] rtc: max77686: Remove redundant zero error check
+Date: Thu, 24 Dec 2026 16:05:04 +0800
+Message-Id: <20261224080504.3533283-1-liu.airalert@gmail.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261224080308.2694585-1-ruanjinjie@huawei.com>
-References: <20261224080308.2694585-1-ruanjinjie@huawei.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,31 +96,31 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
- kwepemk200008.china.huawei.com (7.202.194.74)
 
-Now that the multi-gen LRU implementation lives in its own file, add
-mm/lru_gen.c to the MEMORY MANAGEMENT - MGLRU (MULTI-GEN LRU) entry so
-that patches touching it reach the MGLRU maintainers and reviewers.
+When IS_ERR(info->rtc_dev) is true, PTR_ERR(info->rtc_dev)
+returns a negative error code. Therefore, the subsequent
+check for ret == 0 is unreachable.
 
-Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+Remove the redundant check.
+
+Signed-off-by: Xingbang Liu <liu.airalert@gmail.com>
 ---
- MAINTAINERS | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/rtc/rtc-max77686.c | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 89e33ec33fda..ebb0db095ada 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -18009,6 +18009,7 @@ F:	Documentation/admin-guide/mm/multigen_lru.rst
- F:	Documentation/mm/multigen_lru.rst
- F:	include/linux/mm_inline.h
- F:	include/linux/mmzone.h
-+F:	mm/lru_gen.c
- F:	mm/trace_vmscan.h
- F:	mm/vmscan.c
- F:	mm/vmscan.h
+diff --git a/drivers/rtc/rtc-max77686.c b/drivers/rtc/rtc-max77686.c
+index fc7756c80240..178f74100277 100644
+--- a/drivers/rtc/rtc-max77686.c
++++ b/drivers/rtc/rtc-max77686.c
+@@ -782,8 +782,6 @@ static int max77686_rtc_probe(struct platform_device *pdev)
+ 	if (IS_ERR(info->rtc_dev)) {
+ 		ret = PTR_ERR(info->rtc_dev);
+ 		dev_err(&pdev->dev, "Failed to register RTC device: %d\n", ret);
+-		if (ret == 0)
+-			ret = -EINVAL;
+ 		goto err_rtc;
+ 	}
+ 
 -- 
 2.34.1
 
