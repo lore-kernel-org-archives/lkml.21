@@ -1,81 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798143538;
-	b=23acNSBlNgb6dNSojb8Y1AXravES0e9JPjGLU/Icmw08sm+4GdV7EOo97c24YDnNXVoC
-	 E7jhybvlxxfWHzVXOohWFkiP+sEdJLzPswBH98tN1jLLcWfZM/CarL0vQrscodYJRN15F
-	 HETfP83LUhF2Y8kxEqp3Xb8aMvmCPQHifHBfG1m/SfZxk8c5HLdehkOZYwKVOfJ03789+
-	 SVYvJr3plbMjtTCpFo0rrBKLN0YxJIdwaYEVFjQsASZbC/9nBwA55dWT5YK6do5UkiRy5
-	 nTZYNZePqtswNflu1IKCNZTl0RZ+Dd57Qi2qkqEPVpLmtVND1YFNBQybM4GoRWe3A7w==
+	t=1798143539;
+	b=bH7C+gm8ACOQdtUebmwM8lGG6Z+cJJe8uEQl+8cHJkZkhEdRM9T5AE9Pb71afTUW/uod
+	 iM0ARY7zg4EAZ/uWCLjEofs8O95bIcxW1+HsYVGgPt6HgHcJf/+YzqVr9vdsgntXfrXLP
+	 w+Mt03tieX5Orow4mZl8K7yGSTh4dPSjURce6tcMq5NrsacdI+sLxH/HrdX4erRgrtve4
+	 AuDiqip5/ibDy0QJDhz8srePxHoZKc6qCDtVXB2AcH+1RudIS6jkOiPf3X8LF2wnA34pt
+	 IlWL2rhDVZoURPDD6txx8pBiZ+d/+D8z+zMWzzMODlN6CWZ4Qt8IEpyCs4Lrc5CZ33A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798143538;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798143539;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5fLpwtYwnqZsWe+Glu7aOtxLy9pZwUHkboacYo2HCjg=;
-	b=ECPZiuIvDT3wSWEOhq9633EDmVNj4G+qXXlmdSozti9mJPMaHa5DKpapWrRZKzV1H0hn
-	 sW1xJsQj2e8Jg/+Q/MvgnEHsMx9Jw7wALcgM3FU5Mv50wtGE+ar08mrsltPxPqqmLEw/P
-	 E7bQZXFbWB7l6K2rwQA8VF150AS1sxQJmGhb5L6ZOYFTBzhVSq3KExAmH9sLav1CqxlH8
-	 98pAfjXUyhRvLb/SlgvINkneJ5pPAod6SrIPhMqkz7tIsVxoJAITf9FVDMgkFSnGv0u48
-	 vhPIxV4278B4hagggC3YqqQx6HPam3K+GWuprGmTqkhue87vz+r7ssvUFpXyq3D0cwg==
+	bh=T4tCCarJbSflkGX+TBbePAim6V6ktpyg8RaWb2mBpUc=;
+	b=M0iXiStD1vPlh4HKh7TBO4KSw3ktbgVOzjrSNspVlldsIR9kmmPiUeDbsqmrhaSuTm7z
+	 3Y/cYXZ/4KoV3p+AU882W9LKVzDuMJ5P1pmx3ipzuQPYSDvu8DX6wUIYDq915jDzItk+S
+	 CN79aWavlan9V1PurX8cAFuy4rAPlYmE8ummBMAuTtWuNfSq/pnsfU4rVC+A1qM0TrTIf
+	 UDggJpXq45GxKBxA0urfhSQlXAAIGOmtj+XiKEDWwWwojTe8Q16rA22wp1Ea4Ha5ePI5+
+	 af4KkbLD0PkGF2q1tgu+/ELsjTGpnlPSxzGOpvJeovp41TOrP5MJxQYkZwmgBJqI6/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BORoGYKO;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="l/xGwx25";
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27CB7606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7011606A33B
 	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 20:18:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27CB7606A32A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7011606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BORoGYKO
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso22028145e9.0
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 12:18:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l/xGwx25
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4efc9afdbe8so2005057f8f.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 12:18:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798143536; x=1798748336; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798143537; x=1798748337; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5fLpwtYwnqZsWe+Glu7aOtxLy9pZwUHkboacYo2HCjg=;
-        b=BORoGYKO9+UaHcAoQEIHscg1L2ey3pBr1fnEL+7qTk7SlB4uScPssH61sGYR6aWHwl
-         l4hJ92w5/DSQbq/XrcnxSegNRfl/OTpxA0iKNVoHBiRnIUmKPg6t4fyYM8etYRuIs6Be
-         gfijDkfT8kTIMRP9nNCCJ1AWipVtI0NRrJkJgXDN3FN3V+vrkQzOpCiSpIJOCqQHnveJ
-         jedrjkWZquCERMHFPzwmQh7CQrgN2PIxgmws4Rsvv9L0X0HxEzT8P1MQH337lBIHLwYT
-         6CjSU0eXHgd5qY/31BfeXwiOJbWO+pd4bdbsPBjzVUEJHPS2jmD7LFAtMnb99wDP//Hx
-         s9Qg==
+        bh=T4tCCarJbSflkGX+TBbePAim6V6ktpyg8RaWb2mBpUc=;
+        b=l/xGwx25J8WAYwwLNwuF9s1JNFRIHt897cITySong+3uA1YoVLfNOD24R4r/rJrPBh
+         nUnma/gpO/41HJZtdpADey5hQCkCgr+SX1ANVET4QMkzLfU18ubUXc7W3zwt9hxN2G0Z
+         JirkWDkJiyzg9bRMYt2UXjep2XU8A6n868Fqin2zcOwIXhOnnFdEY4ES9u+iFEbk5BTF
+         N6oQuv5XimIlXzwN/h25A+QU3yC1NgRzfTmEHn64wSmLpGMk0MWN+OIOMyVZOyHYL2Bd
+         DGigEO7jdKO5bbgy29eDgKhJA4COy8TO9DQtzeVSPITYHiYLuhue7EERXLyOuEGyqbzY
+         vTBg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798143536; x=1798748336;
+        d=1e100.net; s=20260707; t=1798143537; x=1798748337;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5fLpwtYwnqZsWe+Glu7aOtxLy9pZwUHkboacYo2HCjg=;
-        b=gA//XxL0zdhR396jINw2wyNbx2OHgplE/+VpYNXe9BWQKOZaOZ+QvS9oUO3BVzpb82
-         f8mORLaduy78JQZynIGHQdfBm8rOmcEYgPaOfI7voIq8nyhd0oqMcrakFFqB/MGqrPBY
-         jzZlbUsw6UL4IDTY/Xd8oq4zo+iFCoiVHuHrYqb9odVye2NaxGFncJ8cumVEpXIMvVZD
-         prz4P9uXVZUq2cqM4nb92Mjdr/WefJo9+iaVp8m9WPSWJzKr5pxSvJRzCCAj5lnldOP8
-         atbfaBy/9NlljAWGt+MeZVmFwOzL+kNT+aVMflmJFQNApZmGpMOkQD2V9us2WkYC8zQu
-         g2ig==
-X-Forwarded-Encrypted: i=1; AL+hErHxGUdJ5ZVz6VIQRzeb2ASWG8Il0NAbvclTLqVJNyksjTqjvW/ipEOiNquro84ACCCSmQuuLJEhHq/2WWo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEjG4xBrWQKBoQOTpKk/8qQMaMqFS46NeUicf/pNLZ1/2ouSd0n
-	f72vnQh+z5TsRIq7gjU80IudLB6w3J6Gbojy8qJ+0waLZP2fboRqN7A=
-X-Gm-Gg: AZFdTZedbHbt8ayhGPMflP3g/rtmvejC/byuGsrinMmaC3qA1sHg915MV6aeIl+g25M
-	Hxh4tsLozj/MG64Mr6D5pfRwfKdFN7ZX0vooj+oHoncfIbeX1IeDWe6K1btjp/uxNi4uzsFNMIF
-	RQ7vZQcri/1pLTrWY/nlKpp186KDe+KPKTJqQAvdedI3gx880Iu9jvqc3uqc5ZP4OkTyBUkmbCr
-	Em6U5ZSEyEzY2IqaDWhr578dNcCI2LLN4ltXN7U/G91etqNP/umIY87ViHMJYBmOl3/WG2jGbuM
-	GCCh6KJ51Rqh+8Bc9fL3wd5wu6So+rLoutL0njtYoWI+VUWqTtBLFnvmxsoCHdeFaukZVz+utqY
-	lJR59K/UXSRBmilodKc2KCgzjsnKSLnU8g5iZ69rMw/BsAa5yunavJDLWKD/ceFlc5J0Oqwf8cX
-	rdhUJocpsxFDOIdHYSLD59ICMCcl0viPcMlYMli/rUSl0kqGjobA8WBcfvVHxT1t8BxGj4/AVW3
-	WkSfo77yqR3RrSJCQtMfyZNXk4LNho/g52HyyWMXDS4bWVbZ/Cehz/VdkDE516+qvTf0p5WyWoT
-	9c3d7JnwqXVBtFa6NjeAf4KA7TnnMmJfnnVt
-X-Received: by 2002:a05:600c:3b89:b0:4bd:cc48:250c with SMTP id 5b1f17b1804b1-4bdcf8a25f9mr156701015e9.15.1798143536487;
+        bh=T4tCCarJbSflkGX+TBbePAim6V6ktpyg8RaWb2mBpUc=;
+        b=MJE2RUTIoO2+e0AyQSd0cJBIEnJrF8x3juUS5RZ1eQ+diU+LQVzC/Sd6pctAD/C2BF
+         fKx27sxgfcWwFq/V5NrQPHaY2e3OvefeNrxrFIYDV3r1OkulsbgrqIz4JO9i4QJ2ysFO
+         Rvr/2OJfpcK1yDmFV/4509uU296ySHpxCDVCMGwQbxRRUO/Fjmth6YeTFKvmOuovmprA
+         hgzenXG3rBn/+jURk+5Gz46Km3+KGP6bWtW1RItWJXIt3OQ0YdbsJgtwf9M9YbCNPrSh
+         m8MpNwgtalv1/Iv4AuUTI+fyGIgJ+ScuU2mEs6JsyXk4rURNoMBcbpvTGFlt3HfACSTx
+         FWfQ==
+X-Forwarded-Encrypted: i=1; AL+hErGXGka4GAyU1nmOxcIsqmp09njvi8bFvI9DLQajpl1JhzCUrLL2VydqU208sp8SIKaSaCZ/PFudQYgPMvE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFZt1lQr1QKDpfrb4Mds6qCB8OMcvkZYACb4yUY1/oG7B4wSzbr
+	jhYnmMDwWA5cO+lZQAcYqTJaMaiRH1Ko1bWBMYluPfCNntBgrucORk8=
+X-Gm-Gg: AZFdTZfDMiMiHygcbZZIJPVwWUYFjGneTyN9KqjsyVg0Z1Db9uXnAe9Oktz4/Zpl9vR
+	ihIZ78jy5Oxcie8PzH79LntJHzMuy1P/vjxXuskxuXLXVroI7KeA0CE8KkZpV4bhH1l/uYmvRoe
+	VmaIHMsNMOmN+voU12vf3Ab2qzEkokcgzy/rlVDX8Oxc0Ked7g6uo2nIAqX9J5novtclXgra4xp
+	F9qDoP3se8nauK6Zcnt/FQp7ibt4uZgCTXmvDnyJUJcxlh27lVWVpyOpMb0tV91rpDKizQL2JZ1
+	d0Elsczty+cN0xDdBP4XjhuYFQuwBPdBNNrzmECb3AVo3aCMXtBJclYjsUcaZKNW6o6vuNV8Nwd
+	yF5nHUznsS65Dc+o1mVZUtmzv+GMPczcifHrCtDoeGz3HQuGFxVs4nHQMABcSbwhUdWlcc6qOjP
+	uELPV/V0oEy6swJJX26SZp5p5VN2a0kdg8YFckU/k+pGWVvakg3OyX1XYF7jhTLMaI439lyhg4z
+	/sU8kL2NXlOu6uXcMZPL1MtjZGjajXy5Q7GEBiizhkYKOOhk0hG9yDonRLIeiJfAek6y6gTcpdU
+	H2U3Mv20IV0xO1z/gHUDt219QGPYZMUttWBC6DvaNfkEG9HufT53bNz4ug==
+X-Received: by 2002:a05:6000:2383:b0:4ef:d4dd:44a6 with SMTP id ffacd0b85a97d-4effbcc1efemr17537287f8f.30.1798143536975;
         Thu, 24 Dec 2026 12:18:56 -0800 (PST)
 Received: from localhost.localdomain ([2001:41d0:303:db6b::])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef56b43259sm37489017f8f.30.2026.12.24.12.18.55
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef56b43259sm37489017f8f.30.2026.12.24.12.18.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Thu, 24 Dec 2026 12:18:56 -0800 (PST)
 From: Tristan Madani <tristmd@gmail.com>
@@ -94,9 +94,9 @@ Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
 	Tristan Madani <tristan@talencesecurity.com>
-Subject: [PATCH v2 1/2] perf: Fix use-after-free of ctx->task in perf_install_in_context()
-Date: Thu, 24 Dec 2026 20:18:45 +0000
-Message-ID: <20261224201846.3749435-2-tristmd@gmail.com>
+Subject: [PATCH v2 2/2] perf: Fix use-after-free of ctx->task in perf_event_addr_filters_apply()
+Date: Thu, 24 Dec 2026 20:18:46 +0000
+Message-ID: <20261224201846.3749435-3-tristmd@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261224201846.3749435-1-tristmd@gmail.com>
 References: <20261224201846.3749435-1-tristmd@gmail.com>
@@ -113,89 +113,82 @@ Content-Transfer-Encoding: 8bit
 
 From: Tristan Madani <tristan@talencesecurity.com>
 
-perf_install_in_context() reads ctx->task without taking a reference
-and passes the pointer to task_function_call(), which reads task_cpu()
-on every round of its retry loop.
+perf_event_addr_filters_apply() reads event->ctx->task via READ_ONCE()
+without taking a reference, then passes the pointer to get_task_mm()
+which locks task->alloc_lock and reads task->mm.
 
-ctx::mutex, which the callers hold, does not keep that task around.
-perf_event_context_sched_out() hands a context to the next task without
-taking ctx::mutex when the two contexts are clones of each other.  The
-original task can then exit and be freed while perf_install_in_context()
-still passes the stale pointer to task_function_call().  The reload of
-ctx->task under ctx::lock has the same problem once the lock is dropped
-for the "goto again" path.
+The same clone-context-swap race described in commit 6f85bca6e8f03
+("perf: Fix use-after-free read of ctx->task in event_function_call()")
+applies here: perf_event_context_sched_out() can reassign ctx->task
+without ctx::mutex, and the original task can exit and be freed.
 
-Commit 6f85bca6e8f03 ("perf: Fix use-after-free read of ctx->task in
-event_function_call()") fixed the same class of issue in
-event_function_call() but did not touch perf_install_in_context().
+CPU-wide events have ctx->task == NULL (not TASK_TOMBSTONE), so guard
+all task dereferences: skip get_task_struct()/get_task_mm() when task
+is NULL and let the existing !mm path handle the restart.
 
-While the pin_count mechanism may prevent context_equiv() from allowing
-the swap in some cases, the reference on the task is the correct fix
-regardless: pin_count is a performance optimization, not a lifetime
-guarantee.
+Reload ctx->task under ctx::lock, hold a reference when task is
+non-NULL, and release it at the restart label.
 
-Reload ctx->task under ctx::lock and hold a reference on the task
-across each call to task_function_call().
-
-Fixes: 0017960f38a2 ("perf/core: Collapse common IPI pattern")
+Fixes: 375637bc52495 ("perf/core: Introduce address range filtering")
 Cc: stable@vger.kernel.org
 Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
 ---
- kernel/events/core.c | 28 ++++++++++++++++++++++------
- 1 file changed, 22 insertions(+), 6 deletions(-)
+ kernel/events/core.c | 25 ++++++++++++++++++++-----
+ 1 file changed, 20 insertions(+), 5 deletions(-)
 
 diff --git a/kernel/events/core.c b/kernel/events/core.c
-index d9fad65f4c40b..ab9334b2847d0 100644
+index ab9334b2847d0..0224cd1863651 100644
 --- a/kernel/events/core.c
 +++ b/kernel/events/core.c
-@@ -3264,18 +3264,33 @@ perf_install_in_context(struct perf_event_context *ctx,
- 	 * store.
+@@ -12190,21 +12190,34 @@ static void perf_addr_filter_apply(struct perf_addr_filter *filter,
+ static void perf_event_addr_filters_apply(struct perf_event *event)
+ {
+ 	struct perf_addr_filters_head *ifh = perf_event_addr_filters(event);
+-	struct task_struct *task = READ_ONCE(event->ctx->task);
++	struct perf_event_context *ctx = event->ctx;
++	struct task_struct *task;
+ 	struct perf_addr_filter *filter;
+ 	struct mm_struct *mm = NULL;
+ 	unsigned int count = 0;
+ 	unsigned long flags;
+ 
+ 	/*
+-	 * We may observe TASK_TOMBSTONE, which means that the event tear-down
+-	 * will stop on the parent's child_mutex that our caller is also holding
++	 * Reload ctx->task under ctx::lock and take a reference.
++	 * perf_event_context_sched_out() can swap ctx->task without
++	 * ctx::mutex when contexts are clones, and the original task
++	 * can exit and be freed.  get_task_mm() below would then read
++	 * freed memory.
++	 *
++	 * CPU-wide events have ctx->task == NULL; guard accordingly.
  	 */
- 	smp_mb();
-+
-+	/*
-+	 * Reload ctx->task under ctx::lock and take a reference on it.
-+	 * A concurrent perf_event_context_sched_out() can swap ctx->task
-+	 * without ctx::mutex when contexts are clones, and the original
-+	 * task can exit and be freed.  See commit 6f85bca6e8f03 for the
-+	 * same fix in event_function_call().
-+	 */
+-	if (task == TASK_TOMBSTONE)
 +	raw_spin_lock_irq(&ctx->lock);
 +	task = ctx->task;
-+	if (WARN_ON_ONCE(task == TASK_TOMBSTONE)) {
++	if (task == TASK_TOMBSTONE) {
 +		raw_spin_unlock_irq(&ctx->lock);
-+		return;
-+	}
-+	get_task_struct(task);
-+	raw_spin_unlock_irq(&ctx->lock);
-+
- again:
--	if (!task_function_call(task, __perf_install_in_context, event))
-+	if (!task_function_call(task, __perf_install_in_context, event)) {
-+		put_task_struct(task);
  		return;
 +	}
- 
- 	raw_spin_lock_irq(&ctx->lock);
-+	put_task_struct(task);
- 	task = ctx->task;
- 	if (WARN_ON_ONCE(task == TASK_TOMBSTONE)) {
--		/*
--		 * Cannot happen because we already checked above (which also
--		 * cannot happen), and we hold ctx->mutex, which serializes us
--		 * against perf_event_exit_task_context().
--		 */
- 		raw_spin_unlock_irq(&ctx->lock);
- 		return;
- 	}
-@@ -3284,6 +3299,7 @@ perf_install_in_context(struct perf_event_context *ctx,
- 	 * thus we can safely install the event.
- 	 */
- 	if (task_curr(task)) {
++	if (task)
 +		get_task_struct(task);
- 		raw_spin_unlock_irq(&ctx->lock);
- 		goto again;
++	raw_spin_unlock_irq(&ctx->lock);
+ 
+ 	if (ifh->nr_file_filters) {
+-		mm = get_task_mm(task);
++		mm = task ? get_task_mm(task) : NULL;
+ 		if (!mm)
+ 			goto restart;
+ 
+@@ -12240,6 +12253,8 @@ static void perf_event_addr_filters_apply(struct perf_event *event)
  	}
+ 
+ restart:
++	if (task)
++		put_task_struct(task);
+ 	perf_event_stop(event, 1);
+ }
+ 
 -- 
 2.47.3
 
