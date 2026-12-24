@@ -1,56 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798135271;
-	b=aVzRJAVy/V2MrxR8XPkDtR3q+KGF3gt6cPT2Vj81D2JWG+NhhY0ao8n9Wq8kttYcvH3n
-	 qCrvXSqGXuGhlKId/2mxf5pVGj1hZmeekitvIVPl51500tSNOS1lA0OieY1iX4fXXhYsk
-	 6trT9xgEFqy4VE+rm/jM3AwA+gJPic0YQLKcBhHrwW1aKLpCGVNzdGn92tYf5toDmuPvR
-	 t6PYNRZrUIIKwUhErv/SyNYBNVT/jGI9ElbVVfVy/hPmlVcrAl+UWlQYKzqC2XEyTmWuz
-	 r1SSt9NDhUJpEVbQSyHyS72vSQskh8oId6VQUPTqeI+E95trhGb9a/OYpXVP9Ip7mmA==
+	t=1798135456;
+	b=x28xxDjxt4vXCtig9+PFTKGsSmKXmnlXM4BLmsRrFXB3LJ0Kzmt1j6WFqSDCAd5Ov3XD
+	 o+0aEBiElsu6khrQbBffrG/Wh6t+4OhLNqRoMuqthdiKHlJ4c/NfGXl+BtXGTgkSO2IdZ
+	 O9R2Ztkr6EVNabQv0uXVpSMuT2OqOaM2psl+ULAIorARfrVqL5m7pO3qhoHX1RuvjQc41
+	 V1IjRccEM7RZPUbTL4Xat4BMOhlNnrdv7BuV6Kk4MmG/yNZWW6roTs0R5l4hxbJpbEnU+
+	 upeIp8fpQ+TzAvJDw+fxOSV3SDT8jClJ2h/X/UrdkGKsgcAHsLJ4TNZ5lEWHAj7M+Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798135271;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=N4PNPFdHuld9F0TpBFNZm6zvZacxKoDOGtluSHeb6Ck=;
-	b=kmSHUsTVgZBXsGNh6NkbgBivu9WCcAqDG5b6xtRFpfPBsV0NUDoXp6GkXpufXfxy4JVQ
-	 Fj6Co/sBMoXlrUiWwb3q1kn5nToKa8hpeo+eQBRRTIy7ukEtdIkWLZDw5AuImhfLFDOAI
-	 l/HTEnmgaLWA80IG6NRIVaXWFJ9CKPGpU5y+x6r2xYvn+q5DpnEVsvbNTP0PRDCyihMrp
-	 zWU0dSoG9quP7OBztW2R+MjEOXEwCKkKylvaWcDIHjhiIXVwn7MmqS7xf0B7et3eCoylm
-	 s4omrgmprCYu4S+HWcbGz35i+MPRM42eqiIDgb7TnTnBefAsbbkVTaiEaYjNrqj8XrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798135456;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:X-Google-Original-Date:From:To:Cc:Subject:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=uH2YFmfXhbdS7qjQC+7nEVHsZc7ERbc8vcDW7DeM6Go=;
+	b=hApf+HzPHQCuEGb2Rqlz2s0TAokh/A6WeVkGXek+ehCPOtc9FSJvqhpZlEa22it2QGEr
+	 c0sHnXXMZWK6b6SVaF9xoNV1Diz1AWSmtLAFQ/HFKduymYHzeYALUnYlxBqLG9uWi2GCg
+	 UX4zAauY6452VVeTARdnsLo8vdiO3h/skm2Hi0fMTamWprhylViHb0kr+74rYghKE0nRs
+	 T1UzBqgavHMxCKD34q2dqi/LPGzkYxISbFgtQt+IilMonNCOISGR+R0t5YBTalqWWlrFq
+	 2I+SCxvpCpWnaVjVUoCc8IUCyBgLBi2DANvidSp7OSVl68ZY7t6TLcnHX9U3ckF3U9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b="r/pONB3C";
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GgyZ3xz2;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99983606A31A;
-	Thu, 24 Dec 2026 18:01:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99983606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95724606A327
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 18:04:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95724606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=r/pONB3C
-Received: from [11.0.0.10] (unknown [11.0.0.10])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 9A2A2534029E;
-	Thu, 24 Dec 2026 19:01:07 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1798135268;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=N4PNPFdHuld9F0TpBFNZm6zvZacxKoDOGtluSHeb6Ck=;
-	b=r/pONB3CX/GSeOi3m/nxaimqSQpSweAVvzXIhV7amOcmKc++WeqBywFP4hYfVJaRoEdJPE
-	9XM7lyPYriojV6M+NP5zy8XLnTGGZmF4R9fkWOQsBzrQqYstktozkxCM7E+wbotLR/XnhW
-	UwlxW6D1130nSYR5tJYoCnUQXfaOUdc=
-Message-ID: <66162021-5aa7-4b6f-b111-af68784b4613@ixit.cz>
-Date: Thu, 24 Dec 2026 19:01:06 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GgyZ3xz2
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38abd922fc3so4688217eec.0
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 10:04:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798135455; x=1798740255; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:subject:cc:to
+         :from:date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uH2YFmfXhbdS7qjQC+7nEVHsZc7ERbc8vcDW7DeM6Go=;
+        b=GgyZ3xz2fVgBWAaR72Nfc6ffKqa61mRW/I1a3K3gNMmBxIoBL9wqnjABrt8jbPpOZe
+         QVYigIpV7eWzqxyBSqzBusrYlwHaQ3dCq1l/hikIGjavTPX5Hs/yF6XpfIoOuku0yAJH
+         8YgX7vn8vIi/hlfeCBMCcZskFvP6RfV84MhbJ4wH6NalkU1hxXCeuWjZ4/ZXBohtowJn
+         XlKIhrBhpGlvk4RI+zPp9/ySEl4cbLZJLikZhbCs9ESjLou6veC5n+ZxO4BdyTpNpHQf
+         aIzQE2h/hvGMJgs7AYYR0ptIuvKaCKPnlKvECACSlT2mjYB9v11LiinDJ+JKP4U0vYMf
+         SRKQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798135455; x=1798740255;
+        h=content-transfer-encoding:mime-version:message-id:subject:cc:to
+         :from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uH2YFmfXhbdS7qjQC+7nEVHsZc7ERbc8vcDW7DeM6Go=;
+        b=vfPs6TDTRD1pZLWJ/ipyoxfzsxzh964TqRQb8ZOiorKHR5+c8MonNbkgGB9CqnTKVQ
+         K9nka7bypjzB3V8aYrf+17UQzAKfopfzM16oUH8AaqJiHYERb1WEvQo3NNP6z5v2VMAS
+         RQz7J1QBXL+GF8FuqsGsxJ9iMkPmxRS05AVwLese4G8CzVlZpmSbv/M4EsB6AEN0HChb
+         U7pEMv3cACN5rBwdS7pS9GoDpgWMtAT5RJ8ZY7n0xCWNVV+3TUC1RAKYRGJfBVSvHlA6
+         0w+IoR2w+yJA70xu1SbY3xwfY2BOrJJ39GxupDsW/IsMnYGCIuijPr9EmyN1iHtPd0Xv
+         TSww==
+X-Forwarded-Encrypted: i=1; AL+hErFOyw/6LkCnegEdNUQ9htiRgw6xHax5Wb5MEjZMz5YMF88klwhU55ZUR8piEYpFTprgNIqYNTfF/ho9dzk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHd+GTo+5KUvDxak+HAQ91fov+s/x5qCvx/UKC7Mp8vecP6SXQ8
+	ubhf8IsYThXa5bDC3+SmMh1UVhuSNzo9BnzE0taLAaeusk/Ll4uo2mnH
+X-Gm-Gg: AZFdTZeIxLBdWU6PsiAcCGIVsKrjRciScAr6xgTNQjAhNT4LiHk/YWZLkCvgU5f0A+K
+	nXXiP3iV1YImb/YpScoie4SZvQq1A6l2dwf5VviyPoWzMvhSpZWK9DxXNcwe3NCFRjdYIZvzPKt
+	lEh2w+vWAvYwbvWXDbNsfR6GesUhVxXEwfHz3ofgQAs4t/l4lOy8ZnWaYdv1zYvFu0Qjkdfc8LL
+	e9bgG/zPBFf81LJHACCqYgXTv5B6or45NfeQ/gBi8QbnNjeR19Er+JtV7ilQbzJKDNtGvv6rBKG
+	FSHAjs01glaG/CHlWCnpCPgTHiRKWVylpJK6b2TFedDZkR2qp8WqCVg1YV9dBap8rT7TioMGcSk
+	7tnTN1y0dDfj5REXu++Wxwx6vz3frrb0x0mkP9qVs+5pER2+ZM0HQohlbDjzPx7nPvceXmKYli4
+	vojOVN46DmUX7XvHAYxaOXfiQwKG4ldzexxrft17GniKu+H+Aa3tTO8oruatgx0LbqrarDOPkjc
+	i1ftmpsYC57v5pNdqZ/SxI7IleYuEmQTJj46IGkXkla1cZRYoZQbXuFLHoslzZFI6TsTSAFTy1R
+	qN3n8WI28Ed9xvbxM/smMJVd+zPFU/tRJKj9t3wH7xkpkqgBQdUOrpSeTw==
+X-Received: by 2002:a05:7300:2302:b0:38a:3d57:ac0 with SMTP id 5a478bee46e88-38b145b171cmr11823441eec.0.1798135454431;
+        Thu, 24 Dec 2026 10:04:14 -0800 (PST)
+Received: from dev-F15.. ([103.249.233.239])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a366864sm52040840eec.21.2026.12.24.10.04.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 10:04:13 -0800 (PST)
+Date: Thu, 24 Dec 2026 10:04:13 -0800 (PST)
+X-Google-Original-Date: Sun, 24 Jan 2027 23:33:41 +0530
+From: Vasudev Kesharwani <kesharwanivasudev@gmail.com>
+To: Andrea della Porta <andrea.porta@suse.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Vasudev Kesharwani <kesharwanivasudev@gmail.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Phil Elwell <phil@raspberrypi.com>,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] misc: rp1: Add irq_set_affinity support
+Message-Id: <20270124180341.20193-1-kesharwanivasudev@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,92 +101,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 5/5] Input: s6sy761 - add support for ST FTS1BA90A
-To: nacht@dxdmail.cc, Dmitry Torokhov <dmitry.torokhov@gmail.com>,
- Henrik Rydberg <rydberg@bitmath.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
- Andi Shyti <andi@etezian.org>
-Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, Paul Menzel <pmenzel@molgen.mpg.de>,
- Lukas Timmermann <foss@timmermann.space>
-References: <20261224-b4-s6sy761-fts1ba90a-v2-0-f6aa24a08f4d@dxdmail.cc>
- <20261224-b4-s6sy761-fts1ba90a-v2-5-f6aa24a08f4d@dxdmail.cc>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- xsFNBF5v1x4BEADS3EddwsNsvVAI1XF8uQKbdYPY/GhjaSLziwVnbwv5BGwqB1tfXoHnccoA
- 9kTgKAbiXG/CiZFhD6l4WCIskQDKzyQN3JhCUIxh16Xyw0lECI7iqoW9LmMoN1dNKcUmCO9g
- lZxQaOl+1bY/7ttd7DapLh9rmBXJ2lKiMEaIpUwb/Nw0d7Enp4Jy2TpkhPywIpUn8CoJCv3/
- 61qbvI9y5utB/UhfMAUXsaAgwEJyGPAqHlC0YZjaTwOu+YQUE3AFzhCbksq95CwDz4U4gdls
- dmv9tkATfu2OmzERZQ6vJTehK0Pu4l5KmCAzYg42I9Dy4E6b17x6NncKbcByQFOXMtG0qVUk
- F1yeeOQUHwu+8t3ZDMBUhCkRL/juuoqLmyDWKMc0hKNNeZ9BNXgB8fXkRLWEUfgDXsFyEkKp
- NxUy5bDRlivf6XfExnikk5kj9l2gGlNQwqROti/46bfbmlmc/a2GM4k8ZyalHNEAdwtXYSpP
- 8JJmlbQ7hNTLkc3HQLRsIocN5th/ur7pPMz1Beyp0gbE9GcOceqmdZQB80vJ01XDyCAihf6l
- AMnzwpXZsjqIqH9r7T7tM6tVEVbPSwPt4eZYXSoJijEBC/43TBbmxDX+5+3txRaSCRQrG9dY
- k3mMGM3xJLCps2KnaqMcgUnvb1KdTgEFUZQaItw7HyRd6RppewARAQABzSBEYXZpZCBIZWlk
- ZWxiZXJnIDxkYXZpZEBpeGl0LmN6PsLBlAQTAQgAPgIbAwULCQgHAgYVCgkICwIEFgIDAQIe
- AQIXgBYhBNd6Cc/u3Cu9U6cEdGACP8TTSSByBQJl+KksBQkPDaAOAAoJEGACP8TTSSBy6IAQ
- AMqFqVi9LLxCEcUWBn82ssQGiVSDniKpFE/tp7lMXflwhjD5xoftoWOmMYkiWE86t5x5Fsp7
- afALx7SEDz599F1K1bLnaga+budu55JEAYGudD2WwpLJ0kPzRhqBwGFIx8k6F+goZJzxPDsf
- loAtXQE62UvEKa4KRRcZmF0GGoRsgA7vE7OnV8LMeocdD3eb2CuXLzauHAfdvqF50IfPH/sE
- jbzROiAZU+WgrwU946aOzrN8jVU+Cy8XAccGAZxsmPBfhTY5f2VN1IqvfaRdkKKlmWVJWGw+
- ycFpAEJKFRdfcc5PSjUJcALn5C+hxzL2hBpIZJdfdfStn+DWHXNgBeRDiZj1x6vvyaC43RAb
- VXvRzOQfG4EaMVMIOvBjBA/FtIpb1gtXA42ewhvPnd5RVCqD9YYUxsVpJ9d+XsAy7uib3BsV
- W2idAEsPtoqhVhq8bCUs/G4sC2DdyGZK8MRFDJqciJSUbqA+5z1ZCuE8UOPDpZKiW6H/OuOM
- zDcjh0lOzr4p+/1TSg1PbUh7fQ+nbMuiT044sC1lLtJK0+Zyn0GwhR82oNM4fldNsaHRW42w
- QGD35+eNo5Pvb3We5XRMlBdhFnj7Siggp4J8/PJ6MJvRyC+RIJPGtbdMB2/RxWunFLn87e5w
- UgwR9jPMHAstuTR1yR23c4SIYoQ2fzkrRzuazsFNBF5v1x4BEADnlrbta2WL87BlEOotZUh0
- zXANMrNV15WxexsirLetfqbs0AGCaTRNj+uWlTUDJRXOVIwzmF76Us3I2796+Od2ocNpLheZ
- 7EIkq8budtLVd1c06qJ+GMraz51zfgSIazVInNMPk9T6fz0lembji5yEcNPNNBA4sHiFmXfo
- IhepHFOBApjS0CiOPqowYxSTPe/DLcJ/LDwWpTi37doKPhBwlHev1BwVCbrLEIFjY0MLM0aT
- jiBBlyLJaTqvE48gblonu2SGaNmGtkC3VoQUQFcVYDXtlL9CVbNo7BAt5gwPcNqEqkUL60Jh
- FtvVSKyQh6gn7HHsyMtgltjZ3NKjv8S3yQd7zxvCn79tCKwoeNevsvoMq/bzlKxc9QiKaRPO
- aDj3FtW7R/3XoKJBY8Hckyug6uc2qYWRpnuXc0as6S0wfek6gauExUttBKrtSbPPHiuTeNHt
- NsT4+dyvaJtQKPBTbPHkXpTO8e1+YAg7kPj3aKFToE/dakIh8iqUHLNxywDAamRVn8Ha67WO
- AEAA3iklJ49QQk2ZyS1RJ2Ul28ePFDZ3QSr9LoJiOBZv9XkbhXS164iRB7rBZk6ZRVgCz3V6
- hhhjkipYvpJ/fpjXNsVL8jvel1mYNf0a46T4QQDQx4KQj0zXJbC2fFikAtu1AULktF4iEXEI
- rSjFoqhd4euZ+QARAQABwsF8BBgBCAAmAhsMFiEE13oJz+7cK71TpwR0YAI/xNNJIHIFAmX4
- qVAFCQ8NoDIACgkQYAI/xNNJIHKN4A/+Ine2Ii7JiuGITjJkcV6pgKlfwYdEs4eFD1pTRb/K
- 5dprUz3QSLP41u9OJQ23HnESMvn31UENk9ffebNoW7WxZ/8cTQY0JY/cgTTrlNXtyAlGbR3/
- 3Q/VBJptf04Er7I6TaKAmqWzdVeKTw33LljpkHp02vrbOdylb4JQG/SginLV9purGAFptYRO
- 8JNa2J4FAQtQTrfOUjulOWMxy7XRkqK3QqLcPW79/CFn7q1yxamPkpoXUJq9/fVjlhk7P+da
- NYQpe4WQQnktBY29SkFnvfIAwqIVU8ix5Oz8rghuCcAdR7lEJ7hCX9bR0EE05FOXdZy5FWL9
- GHvFa/Opkq3DPmFl/0nt4HJqq1Nwrr+WR6d0414oo1n2hPEllge/6iD3ZYwptTvOFKEw/v0A
- yqOoYSiKX9F7Ko7QO+VnYeVDsDDevKic2T/4GDpcSVd9ipiKxCQvUAzKUH7RUpqDTa+rYurm
- zRKcgRumz2Tc1ouHj6qINlzEe3a5ldctIn/dvR1l2Ko7GBTG+VGp9U5NOAEkGpxHG9yg6eeY
- fFYnMme51H/HKiyUlFiE3yd5LSmv8Dhbf+vsI4x6BOOOq4Iyop/Exavj1owGxW0hpdUGcCl1
- ovlwVPO/6l/XLAmSGwdnGqok5eGZQzSst0tj9RC9O0dXO1TZocOsf0tJ8dR2egX4kxM=
-In-Reply-To: <20261224-b4-s6sy761-fts1ba90a-v2-5-f6aa24a08f4d@dxdmail.cc>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-[...]
+rp1_irq_chip does not implement .irq_set_affinity, so the affinity of
+any RP1 interrupt (Ethernet, USB, GPIO, ...) cannot be changed. Writing
+to /proc/irq/N/smp_affinity fails with -EPERM and irqbalance cannot
+spread the interrupts, leaving them all on the CPU they started on.
 
-> +static int fts1ba90a_boot(struct s6sy761_data *sdata)
-> +{
-> +	static const u8 system_reset[] = { 0xfa, 0x20, 0x00, 0x00, 0x24, 0x81 };
-> +	int ret;
-> +
-> +	/*
-> +	 * Right after a cold power-on the chip does not accept the reset, so
-> +	 * wait for its boot complete event. If VDD stayed on, there may be
-> +	 * none, so ignore a timeout.
-> +	 */
-> +	read_poll_timeout(s6sy761_boot_complete, ret, !ret,
-> +			  5 * USEC_PER_MSEC, 100 * USEC_PER_MSEC, false, sdata);
+Each RP1 interrupt is backed by its own PCIe MSI-X vector, whose parent
+interrupt controller already supports changing affinity. Forward the
+request to that vector, the same way rp1_mask_irq() and
+rp1_unmask_irq() forward mask and unmask, and copy the parent's
+effective affinity so that it reflects the CPU actually chosen rather
+than the requested mask.
 
-Hello Nizat.
+Tested with a mainline v7.4-rc7 kernel on a Raspberry Pi 5 (BCM2712
+D0), using the Ethernet interrupt (RP1 hwirq 6). Without this patch,
+writing to /proc/irq/<eth0>/smp_affinity fails and
+effective_affinity_list is empty. With it, the write succeeds,
+effective_affinity_list reports the CPU actually targeted, and under
+traffic the interrupt count increases only on the selected CPU for
+each of CPU0-CPU3.
 
-Thanks for enhancing the driver with another touchscreen.
+The Raspberry Pi downstream kernel already supports this.
 
-This part sounds like a bad idea even for the original s6sy761.
+Signed-off-by: Vasudev Kesharwani <kesharwanivasudev@gmail.com>
+---
+ drivers/misc/rp1/rp1_pci.c | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-stmfts5 had similar issue on some phones (more or less often). I think this is 
-controller-wide thing, to wait until it gets back, which may take various times 
-in different scenarios from 300 to 500 ms.
+diff --git a/drivers/misc/rp1/rp1_pci.c b/drivers/misc/rp1/rp1_pci.c
+index 196393730038..6a0bfa2e4e47 100644
+--- a/drivers/misc/rp1/rp1_pci.c
++++ b/drivers/misc/rp1/rp1_pci.c
+@@ -90,11 +90,30 @@ static int rp1_irq_set_type(struct irq_data *irqd, unsigned int type)
+ 	return 0;
+ }
+ 
++static int rp1_irq_set_affinity(struct irq_data *irqd,
++				const struct cpumask *dest, bool force)
++{
++	struct rp1_dev *rp1 = irqd->domain->host_data;
++	struct irq_data *pcie_irqd = rp1->pcie_irqds[irqd->hwirq];
++	int ret;
++
++	if (!pcie_irqd || !pcie_irqd->chip->irq_set_affinity)
++		return -EINVAL;
++
++	ret = pcie_irqd->chip->irq_set_affinity(pcie_irqd, dest, force);
++	if (ret < 0)
++		return ret;
++
++	irq_data_update_effective_affinity(irqd, irq_data_get_effective_affinity_mask(pcie_irqd));
++	return IRQ_SET_MASK_OK_DONE;
++}
++
+ static struct irq_chip rp1_irq_chip = {
+ 	.name		= "rp1_irq_chip",
+ 	.irq_mask	= rp1_mask_irq,
+ 	.irq_unmask	= rp1_unmask_irq,
+ 	.irq_set_type	= rp1_irq_set_type,
++	.irq_set_affinity	= rp1_irq_set_affinity,
+ };
+ 
+ static void rp1_chained_handle_irq(struct irq_desc *desc)
+-- 
+2.34.1
 
-David
-
-[...]
