@@ -1,46 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.76.5.236
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798110910;
-	b=5T9UPB6OYiVOBF8jvsoPpL6QQt1e/5hg0yGwFJzIGahW4Kk9hdHIoE/UosdkbQwjSTRV
-	 5JbKGsgCoyowKulpuymBMpXctEWw8Rj+JvE+RZvo6NnGRAn/nWUS3kh/bBZtgD2vRKKxQ
-	 y/CLS7WpPXPb//s5UhzVOd20a3pRXijHlLfxXQyB/QK8uJA3VMw5iuNxyKzPaxXA+UEjP
-	 EsFZXPUiP/+qktN5p955YSLG3Mz0P8DyquYY4W3Lx0HBvP9TubtJ1fli/dOhrSuAWRnu7
-	 bV4jpwH7sT05nr5aj5PYrYKoEVdenFZ0ZSMdIX7Mui0GNNb3KGkLmIZpxLygW3jL0Gg==
+	t=1798110915;
+	b=ETX/9EynXnv6pSDlzNI+t7GHhM8oVIuZz1e1he/agY5gHCoGv5N5zyREnBnIJKnONx4J
+	 f27ujt57TUO5T4KWIK2bKgH6eLzUSfkxESlhqhehjSDW1z2X5k+GfHguVyaeFSMHNRgBQ
+	 jaWYoUj6E+kjgPDDamYuFWFlVCrhAI/PSQs+NlRTDP3LICvtZ17rlpOHd3ZmHUX+1Sdyl
+	 +k+sfxhsTx66UywFr+UajVOSPX8edYGYUTnUL3yT9juqKiRuti4is70nUaIiuSfKV1X4c
+	 ANSe0CTLR5OKhnw1iNWVe8Wm5riCJzpQQG4AGm1OdVbRhftAB8Orq0EcTUaeYTDUx7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798110910;
-	h=DMARC-Filter:X-MD-Sfrom:X-MD-SrcIP:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:DKIM-Signature;
-	bh=2Qe3B2A5NbA/td1nP0LAChpE0RxRfpX3eLaMIdptQy8=;
-	b=vdT8Wl79h343KLS6aQ6fPmfcy2F4ox55NXP02Ix0otydjvrn0jotUobeJvCB8pz5CFCW
-	 7kiZ4SyFUNjeW91fqsmOENPWWvh6RaUWGSf9MEvYDMhubUbqAH/T1s91S4+BamVqsZa57
-	 K/JYPlUqailVVJJlHcMMsEap9VSIdNxZc7MpJ9HVO1GAcOl8KuqqezygX53vs4En2y4sg
-	 +/hg3m6hU9LFD1FHoBJZospEA5nc/WVSCfkukzqAoTBZEVdpzO6Sejo1vEGqFoHLViTR5
-	 jnzkcvmd6br6twCEj+Lyeia/vV72b8j7PB/rDzvfkqhZQgtzlZpyNRcSevmaL8OP/mQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798110915;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Oxf+g2icGSWzWfxuh5leK3yArJGpxbWxq+mQRKTBZDM=;
+	b=gN1+icoUmGtpthQv1k4REZdQX0+2r8/mR7MCawVTSoHRFqQ5C7gQNFNya53Z7p71CTHn
+	 Eh+qYsfLYMgug54MBOPQfq5U75Ob72ZFQu0eWhTRD/QDX3y6FvRJAJ50t8+NZ25fqJWb0
+	 jvLhstXhjL4q2z8KRPjLOTnAFFU7aDUtTOukPzzBVrchVJr0JR9f7JCTrf9RtBmNFF2jW
+	 FYnXFEdmudD7B0dBdGTmookZgVulo7Z+tpk9i/pnwiCEWZS2I1BhZrD1mQOZk3fzQ3/Iq
+	 srah4LYxKM6kjLufuzsB134B53lt1km9zpYJTor8wTIzKoy8wupG6HO1Rd7io4qgsjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baidu.com;
-	spf=pass smtp.mailfrom=baidu.com;
-	dkim=pass header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=U6ImJDEc;
-	arc=none smtp.remote-ip=180.76.5.236
-Received: from outbound.baidu.com (outbound.baidu.com [180.76.5.236])
-	by smtp.subspace.kernel.org (Postfix) with SMTP id 9FB3A606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:15:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FB3A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=baidu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baidu.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZrPZ4xQT;
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 612F3606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:15:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 612F3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=U6ImJDEc
-X-MD-Sfrom: lirongqing@baidu.com
-X-MD-SrcIP: 172.31.50.47
-From: lirongqing <lirongqing@baidu.com>
-To: Marek Szyprowski <m.szyprowski@samsung.com>, Robin Murphy
-	<robin.murphy@arm.com>, <iommu@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>
-CC: Li RongQing <lirongqing@baidu.com>
-Subject: [PATCH] swiotlb: handle an unset high_memory in swiotlb_init_remap()
-Date: Thu, 24 Dec 2026 19:14:55 +0800
-Message-ID: <20261224111455.1715-1-lirongqing@baidu.com>
-X-Mailer: git-send-email 2.17.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZrPZ4xQT
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso2839673c88.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 03:15:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798110913; x=1798715713; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Oxf+g2icGSWzWfxuh5leK3yArJGpxbWxq+mQRKTBZDM=;
+        b=ZrPZ4xQTxfDTRDggvUY3TU2ZgrGA1Vr5ghQItV7KTIT5mXdyk6llOZp8LfrT0H70z3
+         bUhoWYSQ8LMgBP94nJXmv8tUgjkTN+PoQ2hLICStKcoKiQwryLJ075Cdb/BbIwYjithJ
+         9yuD+9oEUJy0xZsZrvBRiGVC9qloGXl/1y0W2zgnuPRR9cVnUM5mYUxyfEBuEykr/1RV
+         pzFLZMqbZEzN33KEjGT+/Fj1dA43qlVFPtD7Tcr4m2bjpEM2LYoaYEp3ZFmSAP2kV/Cn
+         R1LYzuo4fcTs1XIJo0tEFT17KtbjmRKeQyvo9i5kR8UXnZATbQtFj1tEm5/MQXVyhNp+
+         eEKw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798110913; x=1798715713;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Oxf+g2icGSWzWfxuh5leK3yArJGpxbWxq+mQRKTBZDM=;
+        b=ryuooCO52nN7iK4CBGEkds73qdRmJs2sfHKgUxObFl//7AgX49sFxlyVHriwvyvLpJ
+         GI2l90j5+QVZEQnVevb9CyorgBf7vp7tW17z9kCALxzqCMJ5zwCopdadTxvsZWm7YA01
+         oZ5scTmYEgjw4zOvepZPNkJTnFDDrWmpLkQ0lrigcDZnucvQjTxHKAO+u99tF1o5u0qv
+         7fqyPKVLL1PCo1IQ6KG31UxeZ5lLgQfA+65ZDV14RLfwNFhvQ+TjpyJTLZ2T4RBSBJdz
+         Ya03StgRKST4e+T/Exnvu2d4doV7StdVp2kR9W/ebQSBXaWZTMU66azvodUrk75/4Vrm
+         K6FA==
+X-Gm-Message-State: AB4q+uEtGXeLWdWXlsNjs74SnZEUNY+A9MdPW2dArsMO03baLZmXemM3
+	0f10io24Cg0Bs4w8aNU5rwSgyVloDoeuN1YOBX/tjSlJI84fpkYHALlz
+X-Gm-Gg: AZFdTZfqo5gGk5+wOa6JxG0/ebtyY2X82d9T8D/i6JHBP0A69iy2alGz1q5ZWjMZgFL
+	7/UKOq6Fqtd7qaLNTEvTsyjinw9dPaDg0gIPuGLkGGCbhtsqHXSqjFsH/vOoESPFQaH2Vr26pyJ
+	NwDfvT5PC5hYnnQc9/fekqBce6OrSIvPzb93uskjSElhY57tZEB3tHSgfe6kL/UOjWXWdAI4A3s
+	jusAEDL4+Vm284lWTvSWcFccgQ358i/J6gk594w9nS+YlrO4LAZ017otkCIt8GOyGCNfrDctIdd
+	zVmuRPah3LoYoz4EJLbt1rmefQR1GUju3WWpQwWvu13f5iBCDuuTA/8Q4QoI1FtaR9tninSsJdW
+	pxasLPxFUWQZCQsuA9En76xztttjzj7aNCx8EfPof/yJAVn/Rwh6SLb3LcRdVLl2PX3P/nSkNyd
+	XAy6CzlLRmWXm2gNETb9HtOVC/Vb/20gZ4LUwrfXEBONxwDlJjdqvGVCdTuAer2X1WCyrbL2uAD
+	YcKFvz5S13t4JNzkuQSCuCdmrEeDLVcs0KRWTMbzUtyn1aLQbFnb2lvoKFzB3Q6/t9K5B5dBtxe
+	/TcCHzFusn/sOvYhdQyXm9an9R0ZbJIbr6cLhRhiyL1C9XdKR94WI0pirUeqUP0R/Ni/5jnEKqn
+	DWmRwMbSmALs=
+X-Received: by 2002:a05:7022:b043:10b0:1bb:5671:1717 with SMTP id a92af1059eb24-1c9b893cf98mr8585976c88.26.1798110913177;
+        Thu, 24 Dec 2026 03:15:13 -0800 (PST)
+Received: from localhost.localdomain (104.194.92.52.16clouds.com. [104.194.92.52])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c153320c87sm51427557c88.0.2026.12.24.03.15.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 03:15:12 -0800 (PST)
+From: Qijun Xie <xqjun0315@gmail.com>
+To: linux-fsdevel@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Subject: [PATCH] proc: stop emitting /proc/softirqs rows on seq_file overflow
+Date: Thu, 24 Dec 2026 11:15:09 +0000
+Message-ID: <20261224111509.803325-1-xqjun0315@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -50,69 +92,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-ClientProxiedBy: bjkjy-exc12.internal.baidu.com (172.31.51.12) To
- bjkjy-exc3.internal.baidu.com (172.31.50.47)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=baidu.com;
-	s=selector1; t=1798110905;
-	bh=2Qe3B2A5NbA/td1nP0LAChpE0RxRfpX3eLaMIdptQy8=;
-	h=From:To:CC:Subject:Date:Message-ID:Content-Type;
-	b=U6ImJDEcvAq6LMf8IV2HcE7HqilOgU/2nV2fMhcszKuAh4U9unbmX911wUx90dKU8
-	 Hx6ZU2+Jhgk0JEWzQR4dVwMb/axKbae24PvRjZDWVh5TB1bzUJQFGyFSdP3ChGDj8P
-	 jZZMNBg2u0bqQgWf3FQs9q8ZD7TrBsGljsmEHwlrYQpOoKeYbbdZOdBrS0xSEZVmIx
-	 OIo/0eXSICuUJyt6vrfPAy0A0eW/B3qH/HkW3OXFT0j/JIPueFBSQr20BKoE/Pu2sp
-	 m+HI55ON3oEbF1Oq9FzHbFM6BYfq382rr7ds/xuCHmXPUk6zN2JYw7+yDCFFgwVQzY
-	 957WxAwgYnr+w==
+Content-Transfer-Encoding: 8bit
 
-From: Li RongQing <lirongqing@baidu.com>
+/proc/softirqs is a single seq_file record. With 128 possible CPUs
+it takes 15649 bytes, so a first read with 4 KiB pages runs
+show_softirqs() three times. Even after the buffer fills, the loop
+still fetches a counter for every possible CPU in each remaining row.
 
-swiotlb_init_remap() computes phys_limit for the SWIOTLB_ANY case from
-high_memory, but high_memory is a derived value that is only valid after
-free_area_init() has run; set_high_memory() is the generic place that
-initializes it.  The function must not dereference high_memory
-unconditionally.
+Check for overflow before starting each row. The seq_file core will
+retry the whole record with a larger buffer. This adds one check per
+row, rather than one per counter, and keeps all possible CPUs in the
+output.
 
-If swiotlb_init_remap() is reached before high_memory has been set,
-high_memory - 1 underflows and virt_to_phys() stores a bogus phys_limit.
-That limit is used by alloc_dma_pages() to reject memory which cannot be
-addressed and by default_swiotlb_limit(), which Xen uses to implement
-dma_supported(); a corrupted value defeats the first check and makes the
-latter reject otherwise supported DMA masks.
+With 128 possible CPUs the 4 KiB and 8 KiB attempts now stop after
+two and five rows respectively. Including the successful attempt,
+this reduces counter accesses from 3840 to 2176. With 32 possible
+CPUs the record fits in 4 KiB and no accesses are saved.
 
-Fall back to the end of DRAM from memblock when high_memory is not
-available yet.  memblock is populated as soon as memory is registered,
-well before any swiotlb initialization, and on the 64-bit systems that
-request SWIOTLB_ANY the two limits are identical.
+Tested with 1, 32, 33, 64 and 128 possible CPUs under x86-64 QEMU
+TCG with maxcpus=1. Checked the header, all ten rows and the final
+newline with 1, 7 and 8192 byte reads and a seek to the last byte.
 
-Fixes: ad96ce3252db ("swiotlb: determine potential physical address limit")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Signed-off-by: Li RongQing <lirongqing@baidu.com>
+Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
 ---
- kernel/dma/swiotlb.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+I used an AI coding assistant to help write the code.
+ fs/proc/softirqs.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
-index dbf2abd..338816b 100644
---- a/kernel/dma/swiotlb.c
-+++ b/kernel/dma/swiotlb.c
-@@ -560,9 +560,14 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
- #ifdef CONFIG_SWIOTLB_DYNAMIC
- 	if (!remap)
- 		io_tlb_default_mem.can_grow = true;
--	if (flags & SWIOTLB_ANY)
--		io_tlb_default_mem.phys_limit = virt_to_phys(high_memory - 1);
--	else
-+	if (flags & SWIOTLB_ANY) {
-+		if (high_memory)
-+			io_tlb_default_mem.phys_limit =
-+				virt_to_phys(high_memory - 1);
-+		else
-+			io_tlb_default_mem.phys_limit =
-+				memblock_end_of_DRAM() - 1;
-+	} else
- 		io_tlb_default_mem.phys_limit = ARCH_LOW_ADDRESS_LIMIT;
- #endif
+diff --git a/fs/proc/softirqs.c b/fs/proc/softirqs.c
+index 9c545dca0..d7492f807 100644
+--- a/fs/proc/softirqs.c
++++ b/fs/proc/softirqs.c
+@@ -18,6 +18,9 @@ static int show_softirqs(struct seq_file *p, void *v)
+ 	seq_putc(p, '\n');
  
+ 	for (i = 0; i < NR_SOFTIRQS; i++) {
++		if (seq_has_overflowed(p))
++			break;
++
+ 		seq_printf(p, "%12s:", softirq_to_name[i]);
+ 		for_each_possible_cpu(j)
+ 			seq_put_decimal_ull_width(p, " ", kstat_softirqs_cpu(i, j), 10);
 -- 
-2.9.4
+2.47.3
 
