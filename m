@@ -1,62 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798127099;
-	b=q3NAzfObNrecJaPsYOZbeLRWJEORuL+rfHZhK0CgxghZlhU99LKlA9kbunvefUtV0Qan
-	 oAAp5B1ME8LRUHRlbloLwrVpKv5iA9u0nCi6i5bI31hXCypiefMBlbFR6KRldQIUFrdYm
-	 c5HBlj6fk1Jyt7RUO9vinZSneH2/d6lD5wk3OggkLmvy7yLUO9eBBcsjvsi0jNDtG4YnV
-	 DzLobTJi+YmIuvaWkh54kA+0sspNQ86jBFrhCx9XL/URxGyo0WwUpdZhmIkYrbvnYnIgA
-	 B7Rmf4vgpJtkDzUAVaJH1+PZzgqT2yqty06gqvT3Kf53wUV16T+V5m8hwkSvUx0hFIQ==
+	t=1798127110;
+	b=ozDsLw4hcqARcaRLTbYeK9xCqfknSofznhIduFVLZrnDE9+b3QEgicWZeFgxaxNugKat
+	 4TFBgwf4ejx1mZEXjsc1kBeMiN92ImxvkGR6Yhj07pZIy8XAP1MqRvSQ5XO3TOH7VEcv6
+	 4ut1hpUHTg9NZ2wrDAzndGQdaJLGfOBBoAd7c6XeaYEwcYDgF3OBy6qsEsNeIc65WOAWV
+	 7axuDGRuU+yGQmTFHsZp/74RHJ4GVYCDe6ITuh9QAgIGZybaPsor1dZnNsPXmzFvRlInL
+	 JTTDkp4n887Y+rMWjVVH9VeFy5Q2i58RkCgOeqmMn8vAN0ybAo/QiXlNzO5Ih3MXk4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798127099;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=hUOZGwlo3FQM5J5pRn3SqZ8RqizcTtOHiOUzRk4Xhi4=;
-	b=cF0fEQzke97Z/JJyI+DpBVKUEVnlUWaHvVGWejDinge6fWjDxZn9dRXMBmzJJxBAc7mj
-	 RspWF758j7X0NN9aNtREpkk8D4/FfeEHLZqO9J/PRMne9jilwZdnJBPNeb7ruvzjB4P0L
-	 cr18RqH28pyqgc0iuC05Kr0phgOFyU7fKUhy7kwEHRw86kQRq6KxAX/Xz5RajVvl/8LGQ
-	 3xzQaeN/eFTnfxPXGW8L/YHxR/N4PsHCz5iCls3LPu0ldmxhz40/JX6qnFxFy34lgAATz
-	 itg34qq7KHfCDaGcbo1SJv23ifWcEu7adez+c71IfgYTViiGhM0Iw7TeHeKYKAtgomQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798127110;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=ZJnWFRXrYTK2zBmuaxhZxvEvc7ZJu050NHrXnms5iIc=;
+	b=Lxh1sTsYXBANGyK5fq0LRfcUkR+3V/b4+SSd4kHsAxoBzq+qVgTGU7IqROH396zt1ryO
+	 m4ethP1C6gnXcLPsVKRg4KJkMB+PloiHo1KQbfLsiMbeULntNnz+TmMzNsKukBwASVCi5
+	 CNPYq+LujDxVa560j0czMNjGJBq81ZpRvnVXvsUgRWrs9Hpay8nwTeK8J4q6XrLFq21fk
+	 CbnG+P2hDL3jisPqU/IcETca9GC1ANukqx7X/Yz3HqM6laDk+irHUJ27Pm1N7mEBXb1Bl
+	 f7WW7ktPWLi1QOPY1jE7dgdnpKGrF+zHklQjZLzaOVXg+sr9kOG8599pNSjyq90BpvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kn39rpZ8;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cPAu5ls3;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CED4606A31A;
-	Thu, 24 Dec 2026 15:44:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CED4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A17AB606A32A;
+	Thu, 24 Dec 2026 15:45:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A17AB606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kn39rpZ8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=hU
-	OZGwlo3FQM5J5pRn3SqZ8RqizcTtOHiOUzRk4Xhi4=; b=kn39rpZ8LjnM0v8Z22
-	k9mlLxJDwjbvEHafyAmTsEdVrqgI22DPEkNDp+39vd1hgHZ9XUwVtqeYrFNV6gEf
-	JMPZQvnZP3rToHkUyximyur7Yj8EyxA/5JCXZ7ZJVGDomAyEDHlJxbgE/Eh922CS
-	a8O9BoujD5R0OfEs5IU10uLlo=
-Received: from liumingshu.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3vyPfPS1rCNaYRQ--.41669S2;
-	Thu, 24 Dec 2026 23:44:35 +0800 (CST)
-From: Mingshu Liu <17868388227@163.com>
-To: mst@redhat.com,
-	jasowangio@gmail.com,
-	eperezma@redhat.com,
-	netdev@vger.kernel.org,
-	virtualization@lists.linux.dev
-Cc: xuanzhuo@linux.alibaba.com,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	byu@xidian.edu.cn,
-	Mingshu Liu <26031212613@stu.xidian.edu.cn>
-Subject: [PATCH] virtio-net: ignore announce requests without GUEST_ANNOUNCE
-Date: Thu, 24 Dec 2026 23:44:17 +0800
-Message-Id: <20261224154417.75606-1-17868388227@163.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cPAu5ls3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798127108; x=1829663108;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=ZJnWFRXrYTK2zBmuaxhZxvEvc7ZJu050NHrXnms5iIc=;
+  b=cPAu5ls3BjE9p8xYFX2roq2aj+rw7LWmfzrIv83EHzQiicvLolYlDTiM
+   /0S7R4AXRj2mx/7hbVRlPW7bBfLfmgqBycVYADLcCzRARhXiiFBCLwwfu
+   +XgHxtkT460wIxJ2mBTVxfK1Vun1PnyDFbWd050aPvvHKTzQdt9QBAIU1
+   q1mL/RFpJiafTUaxn0ssCBxI6D5j5zw/5zPJCsYhrK0W7l3N2MP/L7tXI
+   1oAd132nHfexTkddYxDcUdhjsEPlzeH/E4xEOGtVMHedNlf1CBLa0MukH
+   XSpYJ3OsCkLMbf/M17w1xuKu1ApaMMHZ/Ggw8ym5Dtq58KEf/un5Ttor0
+   A==;
+X-CSE-ConnectionGUID: J8+KhwryR0C762MFc9gM2w==
+X-CSE-MsgGUID: m/BDtvUvRQuQbawHyaO/rA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7238383"
+X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
+   d="scan'208";a="7238383"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 07:45:07 -0800
+X-CSE-ConnectionGUID: ud2QZ95yR7S41ct1BPjmBA==
+X-CSE-MsgGUID: kucH8RTSSIqunSDMCvDcIQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
+   d="scan'208";a="19726560"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by orviesa007.jf.intel.com with ESMTP; 24 Dec 2026 07:45:05 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xgl02-000000001sd-06o1;
+	Thu, 24 Dec 2026 15:45:02 +0000
+Date: Thu, 24 Dec 2026 16:44:26 +0100
+From: kernel test robot <lkp@intel.com>
+To: "G.Murdzheff" <g.murdzheff@terazid.com>, broonie@kernel.org,
+	Vijendar.Mukunda@amd.com
+Cc: oe-kbuild-all@lists.linux.dev, venkataprasad.potturu@amd.com,
+	lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com,
+	linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ASoC: amd: acp70: add rt721 + 2x tas2783 on link 0 for
+ ASUS UX3480KA
+Message-ID: <20261224163436.MGUVDyYB-lkp@intel.com>
+References: <20261224072049.82958-1-g.murdzheff@terazid.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,72 +85,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3vyPfPS1rCNaYRQ--.41669S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAFyDurW8Ar45KF15KFyUZFb_yoW5Gw13pr
-	Z0yryag34qgr4UGa4DJa4DWFy5ZF1vya9xCrWagwn8uwn8AFnrA345t3y7Way7AFZ7Jr17
-	Ar1Yq3s7XayDu3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jWWlkUUUUU=
-X-CM-SenderInfo: bprxmlaytymjisx6il2tof0z/xtbC6QOtlWstPeMRtgAA3t
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261224072049.82958-1-g.murdzheff@terazid.com>
 
-From: Mingshu Liu <26031212613@stu.xidian.edu.cn>
+Hi G.Murdzheff,
 
-virtnet_config_changed_work() treats VIRTIO_NET_S_ANNOUNCE as a request
-to send gratuitous packets and to acknowledge the request on the
-control virtqueue. The acknowledgment is sent through
-virtnet_ack_link_announce(), which calls virtnet_send_command(). That
-path hits BUG_ON(!VIRTIO_NET_F_CTRL_VQ) when the control virtqueue was
-not negotiated.
+kernel test robot noticed the following build errors:
 
-The driver already rejects a device that offers
-VIRTIO_NET_F_GUEST_ANNOUNCE without VIRTIO_NET_F_CTRL_VQ. It does not
-check the feature before acting on the status bit. A device that
-offers VIRTIO_NET_F_STATUS, does not offer GUEST_ANNOUNCE or CTRL_VQ,
-and sets VIRTIO_NET_S_ANNOUNCE in config space therefore reaches
-virtnet_send_command() and oopses. The same path is present on
-mainline.
+[auto build test ERROR on broonie-sound/for-next]
+[cannot apply to linus/master v7.4 next-20261221]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-One observed configuration is a device with MAC, MRG_RXBUF, STATUS and
-GUEST_CSUM, and with status set to 0xaa. That value has
-VIRTIO_NET_S_ANNOUNCE set. On mainline the failing path is
-virtnet_config_changed_work() -> virtnet_ack_link_announce() ->
-virtnet_send_command() -> virtnet_send_command_reply(), which hits
-BUG_ON(!VIRTIO_NET_F_CTRL_VQ).
+url:    https://github.com/intel-lab-lkp/linux/commits/G-Murdzheff/ASoC-amd-acp70-add-rt721-2x-tas2783-on-link-0-for-ASUS-UX3480KA/20261224-092049
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-next
+patch link:    https://lore.kernel.org/r/20261224072049.82958-1-g.murdzheff%40terazid.com
+patch subject: [PATCH] ASoC: amd: acp70: add rt721 + 2x tas2783 on link 0 for ASUS UX3480KA
+config: x86_64-randconfig-2003-20261224 (https://download.01.org/0day-ci/archive/20261224/20261224163436.MGUVDyYB-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224163436.MGUVDyYB-lkp@intel.com/reproduce)
 
-The BUG_ON executes ud2 and oopses in the events workqueue running
-virtnet_config_changed_work(). This happens while the guest is
-bringing the interface up. A malicious device can therefore oops the
-guest, and panic it if panic_on_oops is set. This is a denial of
-service.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261224163436.MGUVDyYB-lkp@intel.com/
 
-The virtio specification allows the device to request an announcement
-only after the driver has negotiated VIRTIO_NET_F_GUEST_ANNOUNCE, and
-that feature depends on VIRTIO_NET_F_CTRL_VQ. Ignore the status bit
-unless GUEST_ANNOUNCE was negotiated. Link status continues to be
-handled as before.
+All errors (new ones prefixed by >>):
 
-Fixes: 586d17c5a01b ("virtio-net: send gratuitous packets when needed")
-Cc: Bin Yu <byu@xidian.edu.cn>
-Cc: stable@vger.kernel.org
-Signed-off-by: Mingshu Liu <26031212613@stu.xidian.edu.cn>
----
- drivers/net/virtio_net.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+>> sound/soc/amd/acp/amd-acp70-acpi-match.c:799:45: error: redefinition of 'rt721_l0u0_tas2783x2_l0u8b_adr'
+     799 | static const struct snd_soc_acpi_adr_device rt721_l0u0_tas2783x2_l0u8b_adr[] = {
+         |                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   sound/soc/amd/acp/amd-acp70-acpi-match.c:764:45: note: previous definition of 'rt721_l0u0_tas2783x2_l0u8b_adr' with type 'const struct snd_soc_acpi_adr_device[3]'
+     764 | static const struct snd_soc_acpi_adr_device rt721_l0u0_tas2783x2_l0u8b_adr[] = {
+         |                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+>> sound/soc/amd/acp/amd-acp70-acpi-match.c:824:43: error: redefinition of 'acp70_rt721_l0u0_tas2783x2_l0u8b'
+     824 | static const struct snd_soc_acpi_link_adr acp70_rt721_l0u0_tas2783x2_l0u8b[] = {
+         |                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   sound/soc/amd/acp/amd-acp70-acpi-match.c:790:43: note: previous definition of 'acp70_rt721_l0u0_tas2783x2_l0u8b' with type 'const struct snd_soc_acpi_link_adr[2]'
+     790 | static const struct snd_soc_acpi_link_adr acp70_rt721_l0u0_tas2783x2_l0u8b[] = {
+         |                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index 5eef2c3..0e4e9f4 100644
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -6369,7 +6369,8 @@ static void virtnet_config_changed_work(struct work_struct *work)
- 				 struct virtio_net_config, status, &v) < 0)
- 		return;
- 
--	if (v & VIRTIO_NET_S_ANNOUNCE) {
-+	if ((v & VIRTIO_NET_S_ANNOUNCE) &&
-+	    virtio_has_feature(vi->vdev, VIRTIO_NET_F_GUEST_ANNOUNCE)) {
- 		netdev_notify_peers(vi->dev);
- 		virtnet_ack_link_announce(vi);
- 	}
+
+vim +/rt721_l0u0_tas2783x2_l0u8b_adr +799 sound/soc/amd/acp/amd-acp70-acpi-match.c
+
+   798	
+ > 799	static const struct snd_soc_acpi_adr_device rt721_l0u0_tas2783x2_l0u8b_adr[] = {
+   800		{
+   801			.adr = 0x000030025D072101ull,
+   802			/*
+   803			 * On this platform speakers are provided by two TAS2783 amps.
+   804			 * Keep rt721 as UAJ + DMIC only.
+   805			 */
+   806			.num_endpoints = ARRAY_SIZE(jack_dmic_endpoints),
+   807			.endpoints = jack_dmic_endpoints,
+   808			.name_prefix = "rt721",
+   809		},
+   810		{
+   811			.adr = 0x0000380102000001ull,
+   812			.num_endpoints = 1,
+   813			.endpoints = &spk_l_endpoint,
+   814			.name_prefix = "tas2783-1",
+   815		},
+   816		{
+   817			.adr = 0x00003B0102000001ull,
+   818			.num_endpoints = 1,
+   819			.endpoints = &spk_r_endpoint,
+   820			.name_prefix = "tas2783-2",
+   821		},
+   822	};
+   823	
+ > 824	static const struct snd_soc_acpi_link_adr acp70_rt721_l0u0_tas2783x2_l0u8b[] = {
+   825		{
+   826			.mask = BIT(0),
+   827			.num_adr = ARRAY_SIZE(rt721_l0u0_tas2783x2_l0u8b_adr),
+   828			.adr_d = rt721_l0u0_tas2783x2_l0u8b_adr,
+   829		},
+   830		{}
+   831	};
+   832	
+
 -- 
-2.34.1
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
