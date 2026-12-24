@@ -1,98 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.201
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798109991;
-	b=W36PcvgG9GZXPURwLAcVe6nebb7ybGUslPwVjQYZIULvvRo6aVnq3hdCuiGFURs4rz8Q
-	 1liXBn+8k036XoSaOFrBHC943aGmyHjxNmcDJI3i8lZYFnKwxrWmaPFzTYxvQggc0Ags6
-	 /uySUIUkmsqyBgQiqi534J2XZDQHp69AB3oaEyVIVWrsQiPMdjmMqSXiEhqZAh4zCeNAP
-	 U/H0J9j9JiBH49XDzsx2SIIIZttEnOBg4kiGjN0lHfUwkrAQ8Cg0Br4schfNKBHu0B+E8
-	 2VDd7uIMLnYmpC/o3VvbOWDwc/YMp/Bfv3KvvDu3JnrhF9VRC7OHwOWz4+8lRmGwVRw==
+	t=1798110054;
+	b=RMzIQI/kQmzTJ7aQQN/BD1bwrflmliZ6gcrtpR7iimhZ/O7XHwSAGFDhrvCQaZM3BnAf
+	 YfOSzTAT8cHSKd6pq/HzUNuXqg+krM1frvz6+t+ja0Vrj7VV4vYRaud27QbjTSzabfNWH
+	 kNqWChKJi967P8C17mwTMj6wH8ATfmkWCqI8qTapMCAqSW2K1U+bYONEei9c1NOlD6et0
+	 pdvzMXSZkDWuO5IS5hMVHOVXii9D+2807RBDRRZTpimOewPakpp5of2z8aHFHgRFCxUO0
+	 Y57mOUGLwZTpX4Q6s5VSJx6BgkvgaRMd/38DHxq5vfw4P5ShQEk3nC0WDetJlqZ2HkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798109991;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=GVUxDOsiR4Jsen4m8X/6AdHM+34n9as8wvfPBlGYt7k=;
-	b=j9uPMv5wa/fxjkEn2YESddRMJTMqigO8eNErf45Je4hwB7qyUMoFSLxZb0LpgrFF+efH
-	 AdYNSi38gLZv/EgL1vhs92TxEOVtU2b4hdp3xq6aimw4EZmeyYtMXEmiUNnTcFdI/0lUi
-	 HcUgAdKm+LnEtr4SPJKTCFd3d6gtPpsnh7sBtgBxFb374w4G2A4+PuYarLcYPLkq9WWFn
-	 Q94TPzLB1hh0upDikMr3Jjb0vkwgWEsbLUqHwUQo7elNoE7bEns4Ws1rL12O2ebOytFnl
-	 VPx+iSJCs4MfUmsJB3IW07JzmEyR18MP4nK3FMMCgmY8lV8Wrnw9+l2s+xLJ8dHbmNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798110054;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 MIME-Version:X-Received:Date:X-Google-Appengine-App-Id:
+	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:
+	 Content-Type;
+	bh=elIEB4YPJbePKakepEMEgEdsY7pcjEYa8Sda70HR0bQ=;
+	b=nf4ig8Vbc2ysuYumrDlHJQprWPcHErM74f4+P9uQq/FmiK91Tret28Tz4Df8cbssAbX8
+	 2lVjG7uUy9LCOLJdZvirk8NLMk3xws86LKlSedbcJ7DPfUwvXk7ATx2jxnfc3HPcHKT3C
+	 j/AMkzCXGPd5yk1TUf6vqUAaLUwCORg6+aXaR3NC13wh2TIebV53nqlpu7j7ZHYLSKTXP
+	 SmoofYGQ8YsBpS+YUDhseqYTfquYoZjRz+hxn0730uccbv4KREnxFu6NQrMS7fHTpBRiy
+	 RSAcfogjdJBsG33taH4QZy6DSDIdNGF/cu+KxbVKeQNdvvnm5K/ftCOQJnzkUa9rTGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TYzE1gr7;
-	arc=none smtp.remote-ip=74.125.227.138
-Received: from mail-pj2-f10.google.com (mail-pj2-f10.google.com [74.125.227.138])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.201
+Received: from mail-oi2-f9.google.com (mail-oi2-f9.google.com [74.125.231.201])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E69D606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 10:59:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E69D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TYzE1gr7
-Received: by mail-pj2-f10.google.com with SMTP id 98e67ed59e1d1-3bbac72143bso909891a91.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 02:59:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798109991; x=1798714791; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GVUxDOsiR4Jsen4m8X/6AdHM+34n9as8wvfPBlGYt7k=;
-        b=TYzE1gr7MFQZBfDbIOEgmFbShcL8akeC0nPj0SkwMKkaY/UEn/+XZ+PoKDgsP7OrFq
-         0bAkP9i6PnB8xmYzICYnU8bI/gYaYh4wEp3aG08ZQMcwusItQIZLl7f2k6+FGTeY2Nex
-         4kmKQZ/uP5m+aemHEqWulpQvcaGXjrl5d1mEYYG8vT/+YH0k9x58hbg1sGbiEattEkyX
-         n29JC2DcUcN6vA1xNtfzAAXZGpU8643d2kwEU+ex38D2MgvY5DyUM7swRelzX1HtqeIf
-         4ChyUmf1e4hBbIo3kiu/DmOoWgm4GGqqlKTrXHONtnA9ZdbG67+qUofoyzZ+jzul722x
-         jYqg==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A1D7606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:00:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A1D7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f9.google.com with SMTP id 5614622812f47-588370d9f6aso833357b6e.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 03:00:53 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798109991; x=1798714791;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GVUxDOsiR4Jsen4m8X/6AdHM+34n9as8wvfPBlGYt7k=;
-        b=mTIvGiB7x67pS1qHvMyRLwLKzqAYpGCm2m6BHlvfpfZ+r4AcR6gee0Xs/qG90sy+ev
-         CuB5+bs0CRuTQ+HH4inRff8Q4ZLko2KKY9DM1+Atqopv8FGE7NoVu5V/gyDWmz0vDUAC
-         TZ+s9vhB3TYHuoWdJfSiFlqizQ2LM3itQVxCnigph1TrP20KPUhuBzJHkmBTZhpcMtGZ
-         oEQ7+Z3oGjQ5SsBKdYCQsfotIBkf93rYfFYim0ofh040DhMaJIdfaeoK/CU4p6aSKVy3
-         KYrGlwEnREAVGSVJW4cvMcBdf1UOK+BeyICKewm+0GnIY2ATE/LvJk8FcdwXreDc8G5L
-         qTzQ==
-X-Forwarded-Encrypted: i=1; AL+hErFtxfrUZyC0uQMyZJjDvT6QDg99dCtgP4/2BEihg0af+g6XCOiB4wJQ6/XBaucWJ1wtR5ofxe6asWda5oM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEsKbgo6US4SSP920wWTJ1q+jy7WByoKZjcxMIJfbutyY4XJ0ma
-	6mNsDP3Zdv9XuzRJAIjirmi17C5FMNlDpMxGCMfMBPBl8HxWjAqeE3+t
-X-Gm-Gg: AZFdTZf+98roHz6I6EhNJc4jIjDKRKI+UUioTbUwdL0pLuFrL5HgR61sIaDseeEYasL
-	7YXxXMNdtdsYwTaxzBUxWdwyfe5GPv+xG8O/8KxIadyUdlTksonrjuSfAZbpb7KewP3hiqDqZy4
-	YVdXimbD/1wXB2Mabq6FSdzmx2siVmhW9ycqYZJgQfUh8X7POiQXOFyXZndjgNepxGi1osUp/r+
-	DZr4b9tjChCPp9se/8lv1mQNxkTfk8LTKQZ0lpriMQ/jbUZ8j/6NKRYLNFwABOJ38K9NfDVsf0e
-	Ege5p4XJir+FGyiqked6ndIkOlygaeNPRNLg3zxQAaKiwuLQO6aSuD5q0r1heKQAF6HT73N8fc5
-	WPLxq7oJ/eCsFcwAxdvmI7S0+wjgPP16RojKeV+H6zBnJ3D2bbjC8aIAY5xX4xMHwT0L4tra1XB
-	EaJhUa/HDNnT4zuA4KpucLvnuRHjbALN/W6TzeTosj/gjquYb8d7+7sSNPxrYcveAfaihxUBqaf
-	mYyNqQIWshctorC6o45/Krki9F5+ORF3LKoK4HfO/L+FYIw/ktzzVOTdiIJboh0urE2xyXn6zuD
-	BL4t3PUN0QgwdSQJ9oTQyFBOx3JYzqDXpN54Cy/x9ztNloQ0xDBP9CWCOrw=
-X-Received: by 2002:a17:90b:3841:b0:3b9:498f:a4c6 with SMTP id 98e67ed59e1d1-3bbbaed234fmr7669761a91.1.1798109990520;
-        Thu, 24 Dec 2026 02:59:50 -0800 (PST)
-Received: from amax.cluster.local ([115.233.223.43])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbe7c50692sm8527529a91.7.2026.12.24.02.59.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 02:59:50 -0800 (PST)
-From: l1za0.sec@gmail.com
-To: srinivas.pandruvada@linux.intel.com,
-	hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com
-Cc: platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	l1zao@zju.edu.cn,
-	stable@vger.kernel.org,
-	Haocheng Yu <l1za0.sec@gmail.com>
-Subject: Re: [PATCH] platform/x86: ISST: validate CLOS only when setting association
-Date: Thu, 24 Dec 2026 18:59:08 +0800
-Message-Id: <20261224105908.1067144-1-l1za0.sec@gmail.com>
-X-Mailer: git-send-email 2.30.2
-In-Reply-To: <CAAwbnpcXvj6ejsw7-VuUktHVwvLovQaY3Sbyb7boR7UStrBOyg@mail.gmail.com>
-References: <CAAwbnpcXvj6ejsw7-VuUktHVwvLovQaY3Sbyb7boR7UStrBOyg@mail.gmail.com>
+        d=1e100.net; s=20260707; t=1798110052; x=1798714852;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=elIEB4YPJbePKakepEMEgEdsY7pcjEYa8Sda70HR0bQ=;
+        b=SRNBeXW+23inbbL/pJsxT816hEIMu5I2LC2Di9sfZTYt7sdYQPXpbAeDmkbvEDtAYq
+         6D3k9/KgZREc3CUm4QxuF++c1VYc7MWFknxlZWk/+rnIwo15bCpsAf6G80sjsgOVmacu
+         4zd2tbNt5ArdoESHrW/q2QVie1qzlokz3vdN0kVUd76/mklAXYgR99WUtWWZGvBUaj83
+         m8Jm9lpDe+iG0do921DRmsVq9QxbcDxvkGmoTOm3wbeIa/KZJhzYxzC5sCevBNoo51eL
+         OLXVGV7E6XEEW7IuP1G3qOokdjl4XZCvrIrw09XS2LHhgM89jtgLFGLrtQcIN9aTZiZ2
+         L/ZA==
+X-Gm-Message-State: AB4q+uHucizfw6Im9pbEHkJmrmHLg1xtbYcd9+WiEUreEXNbQFRo7Cgw
+	TBiYtjj8HVg60SCHtYyJAvZPYZR5B4rrE3fvgWBqyOtk7aq4JLka0teIY/CAKGCPnqS5iKjgM5C
+	WY7chAB+x1+PLuErtxBrGe6szP8nauztPgO+b3XWUf3uRrZubJDXJUn9UG73BYQ==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,514 +57,152 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:4f5f:b0:583:61d6:cf30 with SMTP id
+ 5614622812f47-589a2d3c4c1mr6384337b6e.33.1798110052504; Thu, 24 Dec 2026
+ 03:00:52 -0800 (PST)
+Date: Thu, 24 Dec 2026 03:00:52 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2cfb64.2b5b5d80.356c7.0a26.GAE@google.com>
+Subject: [syzbot] [trace?] WARNING in ring_buffer_map_get_reader (4)
+From: syzbot <syzbot+96134c41d697333989c7@syzkaller.appspotmail.com>
+To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	mathieu.desnoyers@efficios.com, mhiramat@kernel.org, rostedt@goodmis.org, 
+	syzkaller-bugs@googlegroups.com, vdonnefort@google.com
+Content-Type: text/plain; charset="UTF-8"
 
-From: Haocheng Yu <l1za0.sec@gmail.com>
+Hello,
 
-On Sun, Dec 20, 2026 at 3:24 PM Li Zao <l1za0.sec@gmail.com> wrote:
->
-> On Sat, Dec 19, 2026 at 4:21 PM <l1za0.sec@gmail.com> wrote:
-> >
-> > From: Haocheng Yu <l1za0.sec@gmail.com>
-> >
-> > The CLOS field is output for get-association requests. Checking its
-> > incoming value rejects callers that leave the output field uninitialized.
-> > Restrict this validation to set requests.
-> >
-> > Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-> > Fixes: 124e2dbabe46 ("platform/x86: ISST: Validate logical CPU id and clos id")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
-> > ---
-> > diff --git a/drivers/platform/x86/intel/speed_select_if/isst_tpmi_core.c b/drivers/platform/x86/intel/speed_select_if/isst_tpmi_core.c
-> > --- a/drivers/platform/x86/intel/speed_select_if/isst_tpmi_core.c
-> > +++ b/drivers/platform/x86/intel/speed_select_if/isst_tpmi_core.c
-> > @@ -762,7 +762,7 @@
-> >                 if (copy_from_user(&clos_assoc, ptr, sizeof(clos_assoc)))
-> >                         return -EFAULT;
-> >
-> > -               if (clos_assoc.clos > SST_MAX_CLOS)
-> > +               if (assoc_cmds.get_set && clos_assoc.clos > SST_MAX_CLOS)
-> >                         return -EINVAL;
-> >
-> >                 if (clos_assoc.socket_id >= topology_max_packages())
-> >
-> > base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
-> > --
-> > 2.43.0
->
-> Please hold off on applying this patch for now. I need to properly reproduce
-> and verify the issue before resending it.
->
-> Sorry for the inconvenience.
+syzbot found the following issue on:
 
-I tested this patch with a runtime reproducer and confirmed that it fixes the issue
-while preserving validation for set requests.
+HEAD commit:    c912c0c963de Merge tag 'for-linus' of git://git.kernel.org..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=114248ed580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=bea75b31ac37a3ca
+dashboard link: https://syzkaller.appspot.com/bug?extid=96134c41d697333989c7
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
 
-Validated on Linux 7.4.0-rc7 at commit 9e74372f2d5d53703018ea93805f0f3315399193
-in a QEMU TCG x86_64 guest (q35, 1 GiB RAM, 2 vCPUs, SapphireRapids CPU model).
+Unfortunately, I don't have any reproducer for this issue yet.
 
-Since no physical TPMI hardware was available, I used a restricted synthetic hardware
-model that provides one package, one power domain, and a software page representing
-the SST MMIO register. The test uses the real ISST TPMI ioctl handler and
-/dev/isst_interface; neither the driver source nor the ioctl dispatch path is modified or
-replaced.
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/32a45a7c1e2b/disk-c912c0c9.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/88b87fd5e6d2/vmlinux-c912c0c9.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/9a03b6d8b8db/bzImage-c912c0c9.xz
 
-The reproducer issues a get-association request (get_set=0) with the output clos fields
-pre-filled with 0xffff and 0xeeee, both exceeding the maximum supported CLOS value of 3.
-Without the patch, the ioctl fails with ENOTTY (25), leaving the output fields unchanged.
-With the patch, the ioctl succeeds and returns the expected CLOS values 2 and 3. A
-zero-initialized get request succeeds on both kernels, while an invalid set request (clos=4)
-is rejected on both, confirming that validation for set requests is preserved.
+The issue was bisected by AI to:
 
-I repeated the test across five fresh baseline boots and ten fresh boots with the patch. All
-five baseline runs reproduced the failure, while all ten patched runs succeeded. All 15 QEMU
-runs exited with status 0, with no guest kernel BUG, WARNING, Oops, panic, or call trace.
+commit fe832be05a8eee5f1488cbcc2c562dd82d079fd6
+Author: Steven Rostedt (Google) <rostedt@goodmis.org>
+Date:   Tue Mar 12 21:54:05 2024 +0000
 
-Reproducer:
+    ring-buffer: Have mmapped ring buffer keep track of missed events
 
-===== isst_clos_get_probe.c =====
-#define _GNU_SOURCE
-#include <errno.h>
-#include <fcntl.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdarg.h>
-#include <stdlib.h>
-#include <string.h>
-#include <linux/isst_if.h>
-#include <sys/ioctl.h>
-#include <sys/mount.h>
-#include <sys/reboot.h>
-#include <sys/stat.h>
-#include <sys/syscall.h>
-#include <sys/types.h>
-#include <sys/utsname.h>
-#include <unistd.h>
+reasoning:      https://syzkaller.appspot.com/ai_job?id=7d364992-ddb3-4042-b7c4-891a6b8cb435
 
-struct two_cmds {
-	uint16_t cmd_count;
-	uint16_t get_set;
-	uint16_t punit_cpu_map;
-	struct isst_if_clos_assoc assoc_info[2];
-};
+AI-generated root cause summary:
+In kernel/trace/ring_buffer.c, ring_buffer_map_get_reader() warns via WARN_ONCE
+when cpu_buffer->lost_events is non-zero and cpu_buffer->reader_page equals both
+cpu_buffer->commit_page and cpu_buffer->tail_page, assuming a writer cannot drop
+events while tail_page is on the reader page. In a minimum-size 2-page overwrite
+ring buffer (RING_BUFFER_MIN_NR_PAGES == 2) with pages P0 (tail_page ==
+commit_page) and P1 (head_page), when the writer calls rb_move_tail() ->
+rb_handle_head_page(cpu_buffer, P0, P1), it increments cpu_buffer->overrun for
+the dropped events on P1 and advances RB_PAGE_HEAD to P1->next, which is P0,
+releasing readers via rb_head_page_set_head() before rb_tail_page_update()
+advances cpu_buffer->tail_page to P1. A concurrent reader on another CPU calling
+ring_buffer_map_get_reader() -> __rb_get_reader_page() can then find P0 as
+head_page, observe the incremented overrun count, swap P0 out as reader_page
+with cpu_buffer->lost_events set to the overrun delta, and return P0 while
+commit_page and tail_page are still P0, tripping the WARN_ONCE. (A secondary
+path can also preserve a non-zero cpu_buffer->lost_events across iterations of
+__rb_get_reader_page()'s `again:` loop if an earlier swap lands on an empty page
+with rb_page_size() == 0 before swapping in commit_page == tail_page.)
 
-static void say(const char *fmt, ...)
-{
-	char buf[4096];
-	va_list ap;
-	int n;
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=96134c41d697333989c7
 
-	va_start(ap, fmt);
-	n = vsnprintf(buf, sizeof(buf), fmt, ap);
-	va_end(ap);
-	if (n > 0) {
-		if (n >= (int)sizeof(buf))
-			n = sizeof(buf) - 1;
-		(void)write(STDOUT_FILENO, buf, (size_t)n);
-	}
-}
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+96134c41d697333989c7@syzkaller.appspotmail.com
 
-static void power_off(void)
-{
-	fflush(NULL);
-	sync();
-	(void)reboot(RB_POWER_OFF);
-	for (;;)
-		pause();
-}
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: fe832be05a8e ("ring-buffer: Have mmapped ring buffer keep track of missed events")
 
-static unsigned long long find_symbol(const char *wanted)
-{
-	FILE *fp = fopen("/proc/kallsyms", "r");
-	char line[1024];
-	char name[512];
-	char type;
-	unsigned long long addr;
+------------[ cut here ]------------
+Reader on commit with 6290 missed events
+WARNING: kernel/trace/ring_buffer.c:8094 at ring_buffer_map_get_reader+0x722/0x990 kernel/trace/ring_buffer.c:8092, CPU#1: syz.3.7545/27987
+Modules linked in:
+CPU: 1 UID: 0 PID: 27987 Comm: syz.3.7545 Tainted: G             L      syzkaller #0 PREEMPT_{RT,(full)} 
+Tainted: [L]=SOFTLOCKUP
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+RIP: 0010:ring_buffer_map_get_reader+0x72a/0x990 kernel/trace/ring_buffer.c:8092
+Code: ff 4c 8b 74 24 58 48 8b 5c 24 28 4d 89 e5 4d 89 fc e9 eb fb ff ff e8 d5 26 fc ff 48 8d 3d 4e 14 2d 0f 48 8b b4 24 e0 00 00 00 <67> 48 0f b9 3a e9 1e ff ff ff 89 d9 80 e1 07 80 c1 03 38 c1 0f 8c
+RSP: 0018:ffffc90006637d20 EFLAGS: 00010087
+RAX: ffffffff81cd0fdb RBX: 0000000000001892 RCX: 0000000000080000
+RDX: ffffc9001882b000 RSI: 0000000000001892 RDI: ffffffff90fa2430
+RBP: ffffc90006637e70 R08: 0000000000000000 R09: 0000000000000000
+R10: dffffc0000000000 R11: ffffed100bdb3043 R12: ffff88805ed98200
+R13: dffffc0000000000 R14: ffff88813fe920e8 R15: ffff88805ed98200
+FS:  00007fe243f266c0(0000) GS:ffff8881245c9000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 0000200000001000 CR3: 000000006b2dc000 CR4: 00000000003526f0
+Call Trace:
+ <TASK>
+ tracing_buffers_ioctl+0x330/0x510 kernel/trace/trace.c:7444
+ vfs_ioctl fs/ioctl.c:52 [inline]
+ __do_sys_ioctl fs/ioctl.c:604 [inline]
+ __se_sys_ioctl+0xff/0x170 fs/ioctl.c:590
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7fe245cd9c99
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007fe243f26028 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+RAX: ffffffffffffffda RBX: 00007fe245f65fa0 RCX: 00007fe245cd9c99
+RDX: 0000000000000000 RSI: 0000000000005220 RDI: 0000000000000004
+RBP: 00007fe245d6d203 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fe245f66038 R14: 00007fe245f65fa0 R15: 00007ffc0b86fbd8
+ </TASK>
+----------------
+Code disassembly (best guess):
+   0:	ff 4c 8b 74          	decl   0x74(%rbx,%rcx,4)
+   4:	24 58                	and    $0x58,%al
+   6:	48 8b 5c 24 28       	mov    0x28(%rsp),%rbx
+   b:	4d 89 e5             	mov    %r12,%r13
+   e:	4d 89 fc             	mov    %r15,%r12
+  11:	e9 eb fb ff ff       	jmp    0xfffffc01
+  16:	e8 d5 26 fc ff       	call   0xfffc26f0
+  1b:	48 8d 3d 4e 14 2d 0f 	lea    0xf2d144e(%rip),%rdi        # 0xf2d1470
+  22:	48 8b b4 24 e0 00 00 	mov    0xe0(%rsp),%rsi
+  29:	00
+* 2a:	67 48 0f b9 3a       	ud1    (%edx),%rdi <-- trapping instruction
+  2f:	e9 1e ff ff ff       	jmp    0xffffff52
+  34:	89 d9                	mov    %ebx,%ecx
+  36:	80 e1 07             	and    $0x7,%cl
+  39:	80 c1 03             	add    $0x3,%cl
+  3c:	38 c1                	cmp    %al,%cl
+  3e:	0f                   	.byte 0xf
+  3f:	8c                   	.byte 0x8c
 
-	if (!fp)
-		return 0;
-	while (fgets(line, sizeof(line), fp)) {
-		if (sscanf(line, "%llx %c %511s", &addr, &type, name) == 3 &&
-		    strcmp(name, wanted) == 0) {
-			fclose(fp);
-			return addr;
-		}
-	}
-	fclose(fp);
-	return 0;
-}
 
-static int poison_get_errno;
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-static int load_module(const char *path, const char *params)
-{
-	int fd = open(path, O_RDONLY | O_CLOEXEC);
-	long rc;
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
-	if (fd < 0)
-		return -1;
-	rc = syscall(SYS_finit_module, fd, params, 0);
-	close(fd);
-	return rc < 0 ? -1 : 0;
-}
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
-static int issue_get(int fd, unsigned long long *out0,
-		     unsigned long long *out1)
-{
-	struct two_cmds c;
-	int rc;
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
 
-	memset(&c, 0, sizeof(c));
-	c.cmd_count = 2;
-	c.get_set = 0;
-	c.punit_cpu_map = 1;
-	c.assoc_info[0].socket_id = 0;
-	c.assoc_info[0].power_domain_id = 0;
-	c.assoc_info[0].logical_cpu = 0;
-	c.assoc_info[0].clos = 0xffff;
-	c.assoc_info[1].socket_id = 0;
-	c.assoc_info[1].power_domain_id = 0;
-	c.assoc_info[1].logical_cpu = 1;
-	c.assoc_info[1].clos = 0xeeee;
-	errno = 0;
-	rc = ioctl(fd, ISST_IF_CLOS_ASSOC, &c);
-	poison_get_errno = rc < 0 ? errno : 0;
-	*out0 = c.assoc_info[0].clos;
-	*out1 = c.assoc_info[1].clos;
-	say("IP_POISON_GET_RC=%d\n", rc);
-	say("IP_POISON_GET_ERRNO=%d\n", poison_get_errno);
-	say("IP_POISON_GET_OUT0_CLOS=%llu\n", *out0);
-	say("IP_POISON_GET_OUT1_CLOS=%llu\n", *out1);
-	return rc < 0 ? -1 : 0;
-}
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
 
-static int issue_zero_get(int fd, unsigned long long *out0,
-			  unsigned long long *out1)
-{
-	struct two_cmds c;
-	int rc;
-
-	memset(&c, 0, sizeof(c));
-	c.cmd_count = 2;
-	c.get_set = 0;
-	c.punit_cpu_map = 1;
-	c.assoc_info[0].socket_id = 0;
-	c.assoc_info[0].power_domain_id = 0;
-	c.assoc_info[0].logical_cpu = 0;
-	c.assoc_info[1].socket_id = 0;
-	c.assoc_info[1].power_domain_id = 0;
-	c.assoc_info[1].logical_cpu = 1;
-	errno = 0;
-	rc = ioctl(fd, ISST_IF_CLOS_ASSOC, &c);
-	*out0 = c.assoc_info[0].clos;
-	*out1 = c.assoc_info[1].clos;
-	say("IP_ZERO_GET_RC=%d\n", rc);
-	say("IP_ZERO_GET_ERRNO=%d\n", rc < 0 ? errno : 0);
-	say("IP_ZERO_GET_OUT0_CLOS=%llu\n", *out0);
-	say("IP_ZERO_GET_OUT1_CLOS=%llu\n", *out1);
-	return rc < 0 ? -1 : 0;
-}
-
-static int issue_invalid_set(int fd)
-{
-	struct isst_if_clos_assoc_cmds c;
-	int rc;
-
-	memset(&c, 0, sizeof(c));
-	c.cmd_count = 1;
-	c.get_set = 1;
-	c.punit_cpu_map = 1;
-	c.assoc_info[0].socket_id = 0;
-	c.assoc_info[0].power_domain_id = 0;
-	c.assoc_info[0].logical_cpu = 0;
-	c.assoc_info[0].clos = 4;
-	errno = 0;
-	rc = ioctl(fd, ISST_IF_CLOS_ASSOC, &c);
-	say("IP_INVALID_SET_RC=%d\n", rc);
-	say("IP_INVALID_SET_ERRNO=%d\n", rc < 0 ? errno : 0);
-	return rc < 0 ? -1 : 0;
-}
-
-int main(void)
-{
-	struct utsname uts;
-	unsigned long long addr;
-	char params[128];
-	unsigned long long p0, p1, z0, z1;
-	int fd;
-	int mrc;
-	int prc, zrc, src;
-	int errors = 0;
-
-	setvbuf(stdout, NULL, _IONBF, 0);
-	say("IP_PROBE_BEGIN\n");
-	if (uname(&uts) == 0)
-		say("IP_KERNEL=%s %s %s %s\n", uts.sysname, uts.release,
-		    uts.version, uts.machine);
-
-	(void)mkdir("/proc", 0755);
-	(void)mkdir("/sys", 0755);
-	(void)mkdir("/dev", 0755);
-	if (mount("proc", "/proc", "proc", 0, NULL) < 0 && errno != EBUSY)
-		say("IP_MOUNT_PROC_ERRNO=%d\n", errno);
-	if (mount("sysfs", "/sys", "sysfs", 0, NULL) < 0 && errno != EBUSY)
-		say("IP_MOUNT_SYSFS_ERRNO=%d\n", errno);
-	if (mount("devtmpfs", "/dev", "devtmpfs", 0, NULL) < 0 && errno != EBUSY)
-		say("IP_MOUNT_DEVTMPFS_ERRNO=%d\n", errno);
-
-	addr = find_symbol("isst_common");
-	say("IP_ISST_COMMON_ADDR=0x%llx\n", addr);
-	if (!addr) {
-		say("IP_RESULT=NO_ISST_COMMON_SYMBOL\n");
-		goto done;
-	}
-	snprintf(params, sizeof(params), "isst_common_addr=0x%llx", addr);
-	errno = 0;
-	mrc = load_module("/isst_clos_probe.ko", params);
-	say("IP_MODULE_LOAD_RC=%d\n", mrc);
-	say("IP_MODULE_LOAD_ERRNO=%d\n", mrc < 0 ? errno : 0);
-	if (mrc < 0) {
-		say("IP_RESULT=MODULE_LOAD_FAILED\n");
-		goto done;
-	}
-
-	for (int i = 0; i < 200; i++) {
-		if (access("/dev/isst_interface", F_OK) == 0)
-			break;
-		usleep(5000);
-	}
-	errno = 0;
-	fd = open("/dev/isst_interface", O_RDWR | O_CLOEXEC);
-	say("IP_DEVICE_OPEN_RC=%d\n", fd);
-	say("IP_DEVICE_OPEN_ERRNO=%d\n", fd < 0 ? errno : 0);
-	say("IP_IOCTL_CMD=0x%lx\n", (unsigned long)ISST_IF_CLOS_ASSOC);
-	if (fd < 0) {
-		say("IP_RESULT=DEVICE_OPEN_FAILED\n");
-		goto done;
-	}
-
-	prc = issue_get(fd, &p0, &p1);
-	zrc = issue_zero_get(fd, &z0, &z1);
-	src = issue_invalid_set(fd);
-	close(fd);
-
-	if (prc == 0 && p0 == 2 && p1 == 3 &&
-	    zrc == 0 && z0 == 2 && z1 == 3 &&
-	    src < 0)
-		say("IP_RESULT=POISONED_GET_FILLED_FROM_MMIO\n");
-	else if (prc < 0 && zrc == 0 && z0 == 2 && z1 == 3 &&
-		 src < 0)
-		say("IP_RESULT=POISONED_GET_REJECTED\n");
-	else
-		say("IP_RESULT=OTHER\n");
-
-done:
-	say("IP_ERRORS=%d\n", errors);
-	say("IP_PROBE_END\n");
-	power_off();
-	return 0;
-}
-
-===== isst_clos_probe/isst_clos_probe.c =====
-#include <linux/auxiliary_bus.h>
-#include <linux/io.h>
-#include <linux/kernel.h>
-#include <linux/mm.h>
-#include <linux/module.h>
-#include <linux/slab.h>
-
-extern int tpmi_sst_init(void);
-extern void tpmi_sst_exit(void);
-MODULE_IMPORT_NS("INTEL_TPMI_SST");
-
-/*
- * Private layouts copied from isst_tpmi_core.c at the pinned revision.
- * These are layouts, not a replacement of any driver function.
- */
-struct sst_header {
-	u8 interface_version;
-	u8 cap_mask;
-	u8 cp_offset;
-	u8 pp_offset;
-	u32 reserved;
-} __packed;
-
-struct cp_header {
-	u64 feature_id :4;
-	u64 feature_rev :8;
-	u64 ratio_unit :2;
-	u64 reserved :50;
-} __packed;
-
-struct pp_header {
-	u64 feature_id :4;
-	u64 feature_rev :8;
-	u64 level_en_mask :8;
-	u64 allowed_level_mask :8;
-	u64 reserved0 :4;
-	u64 ratio_unit :2;
-	u64 block_size :8;
-	u64 dynamic_switch :1;
-	u64 memory_ratio_unit :2;
-	u64 reserved1 :19;
-} __packed;
-
-struct feature_offset {
-	u64 pp_offset :8;
-	u64 bf_offset :8;
-	u64 tf_offset :8;
-	u64 reserved :40;
-} __packed;
-
-struct pp_control_offset {
-	u64 perf_level :3;
-	u64 perf_level_lock :1;
-	u64 resvd0 :4;
-	u64 current_state :8;
-	u64 reserved :48;
-} __packed;
-
-struct pp_status_offset {
-	u64 sst_pp_level :3;
-	u64 sst_pp_lock :1;
-	u64 error_type :4;
-	u64 feature_state :8;
-	u64 reserved0 :16;
-	u64 feature_error_type :24;
-	u64 reserved1 :8;
-} __packed;
-
-struct perf_level {
-	int mmio_offset;
-	int level;
-};
-
-struct tpmi_per_power_domain_info {
-	int package_id;
-	int power_domain_id;
-	int max_level;
-	int ratio_unit;
-	int avx_levels;
-	int pp_block_size;
-	struct sst_header sst_header;
-	struct cp_header cp_header;
-	struct pp_header pp_header;
-	struct perf_level *perf_levels;
-	struct feature_offset feature_offsets;
-	struct pp_control_offset control_offset;
-	struct pp_status_offset status_offset;
-	void __iomem *sst_base;
-	struct auxiliary_device *auxdev;
-	u64 saved_sst_cp_control;
-	u64 saved_clos_configs[4];
-	u64 saved_clos_assocs[4];
-	u64 saved_pp_control;
-	bool write_blocked;
-};
-
-struct tpmi_sst_struct {
-	int package_id;
-	struct tpmi_per_power_domain_info *power_domain_info[2];
-	u16 cdie_mask[2];
-	u8 number_of_power_domains[2];
-	u8 io_dies[2];
-	u8 partition_mask;
-	u8 partition_mask_current;
-};
-
-struct tpmi_sst_common_struct {
-	int max_index;
-	struct tpmi_sst_struct **sst_inst;
-};
-
-static unsigned long isst_common_addr;
-module_param(isst_common_addr, ulong, 0);
-MODULE_PARM_DESC(isst_common_addr, "address of static isst_common from kallsyms");
-
-static unsigned long fake_page;
-static struct tpmi_per_power_domain_info *fake_pd;
-static struct tpmi_sst_struct *fake_sst;
-static struct tpmi_sst_common_struct *common;
-static bool registered;
-
-static int __init isst_clos_probe_init(void)
-{
-	int ret;
-
-	if (!isst_common_addr)
-		return -EINVAL;
-
-	fake_page = __get_free_page(GFP_KERNEL);
-	if (!fake_page)
-		return -ENOMEM;
-
-	/* SST-CP reg + CLOS_ASSOC_0(56) + cp_offset(8) = page + 64. */
-	writeq(0x32, (void __iomem *)(fake_page + 64));
-
-	fake_pd = kzalloc(sizeof(*fake_pd), GFP_KERNEL);
-	fake_sst = kzalloc(sizeof(*fake_sst), GFP_KERNEL);
-	if (!fake_pd || !fake_sst) {
-		ret = -ENOMEM;
-		goto err_free;
-	}
-
-	common = (struct tpmi_sst_common_struct *)isst_common_addr;
-	fake_pd->package_id = 0;
-	fake_pd->power_domain_id = 0;
-	fake_pd->sst_header.cp_offset = 8;
-	fake_pd->sst_base = (void __iomem *)fake_page;
-	fake_pd->write_blocked = false;
-
-	fake_sst->package_id = 0;
-	fake_sst->power_domain_info[0] = fake_pd;
-	fake_sst->number_of_power_domains[0] = 1;
-	fake_sst->cdie_mask[0] = 0x1;
-	fake_sst->io_dies[0] = 0;
-	fake_sst->partition_mask = 0x1;
-	fake_sst->partition_mask_current = 0x1;
-
-	ret = tpmi_sst_init();
-	if (ret)
-		goto err_free;
-	registered = true;
-
-	if (!common->sst_inst) {
-		ret = -ENODEV;
-		goto err_unregister;
-	}
-	common->max_index = 0;
-	common->sst_inst[0] = fake_sst;
-
-	pr_info("isst_clos_probe: common=%px sst_inst=%px page=%px reg=0x%llx pd_size=%zu sst_size=%zu\n",
-		common, common->sst_inst, (void *)fake_page,
-		(unsigned long long)readq((void __iomem *)(fake_page + 64)),
-		sizeof(*fake_pd), sizeof(*fake_sst));
-	return 0;
-
-err_unregister:
-	tpmi_sst_exit();
-err_free:
-	kfree(fake_sst);
-	kfree(fake_pd);
-	if (fake_page)
-		free_page(fake_page);
-	return ret;
-}
-
-static void __exit isst_clos_probe_exit(void)
-{
-	if (registered) {
-		common->sst_inst[0] = NULL;
-		tpmi_sst_exit();
-	}
-	kfree(fake_sst);
-	kfree(fake_pd);
-	if (fake_page)
-		free_page(fake_page);
-}
-
-module_init(isst_clos_probe_init);
-module_exit(isst_clos_probe_exit);
-MODULE_LICENSE("GPL");
-MODULE_DESCRIPTION("Restricted ISST TPMI CLOS association get probe");
+If you want to undo deduplication, reply with:
+#syz undup
