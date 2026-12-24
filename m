@@ -1,57 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798106774;
-	b=5XZ25UgNEh6/2qtF4FO2yElct54hOM16PuQ4qn7K/P90R6QKD88OjTQxAmrGBY6QHlsO
-	 GPo479sjHHV8owiPqUUkNY8uxndvcrt24IPSJRm3UMuQO57rpIAMlNs27ubM6KPEnOq7Q
-	 EPXGPktMIE1UVkz7dGDpAVrZZ+Oxh5DK+ANdhOHxhWDPW+KNfi+ykeSA0Gfsbctxr1Pbu
-	 Fbsjv/ZEUn+v+fyaUGoyqxqTHQ/GJaYvW1TLhIHA1TlOvqU4DacrM/L+PFKaSKKDziQbH
-	 T9cEr9dMlA9BsSo9H3EGAInbUmNH9zX5AkSPZ+a3PgUiihImQBHpkPsQ36cJNIakljg==
+	t=1798106784;
+	b=l47MPIykXGAnKAMsnJ3uZetMnCHn7Qn6Ig88ZkFPox8ppBy7fnJPTN92W2xnlRn3nArW
+	 KBLjniSqHeojrZcVsxuvXPaHT2fjVBl2P6HaV2UhFp9d5p6nkAtlPPAdZzIKC0AUAQ1px
+	 VFQ+zCyI3YWMp27LnbYy/PbIwX/sNpZJAfEsJaX4ijpPnW9CmHgS5wzBlnO4R3t6L6b4M
+	 Cnr6j4nAHFQdGpG7+uVfEpyDRkG/txphTSEi6tU612ZwcjB5PKSkC1+kl3ieaK7WKBF9v
+	 cKX2NXdB92UmFnP3BZjMzS0EXGAjUNPMWP18hpFrdDuWz5JkmQsw2kWuD6uv4wZWbCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798106774;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=rV6Lee6NuXG7fZdc088LtiDtoi+2RLvHnvHlgxIMOhQ=;
-	b=Xh5vJ4V9vXtLvNf3TnpO8bjl+6C5/C11zi9g1HHMVhxU3+n/nFeWAYNiikBacR8Pe5lG
-	 bLBIvGqEAclsl1HkMKPxoVewNltp4abr2K1F3o1u+PbDpS6n69U1qfgWDVugJ4I6g5uwL
-	 QXDlHJzO8AKuW3KcDbSk2P+A2CQ11ycvGgrcCRRFFy128O+HVhBkF0JyiG3c/iEqejeOY
-	 XUrSC95YRvpG6QZc+ouhKjCLhfQ69SgMThjYMoT0WsLwz9M/JK2NwHsZByR6K15EZXQjC
-	 Xu4+tPuyIuiNm214xjF8Yu9tbqC013LFpPDHoA9NVkr03xdvG0MwIYYQpdtuSdLY/4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798106784;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=O4p9a8NvYFfC+T7ilyeYmIXbfb96uFTp4+cI6ZS3lgE=;
+	b=CbahHYTJS+hdhtKjNQlCpzoKaTQGorExBuEE4JicjfyoFOX/19hlwopFeNMR41UB2zTx
+	 dA90GrBCsFLIzWYCaNmdu8xMAZXd1KO8ij3FeZCCC8Q1C+tSpWEB9jYZhcXTZOg8X/6hw
+	 tf3tPa/YsR8idzNdrqgKuiN9pC3a+hYTqg6mq5xw6RUZ3X5gXj7H5s6YBwrZkNfpX5eoh
+	 PMcc17wiBSlFLn9Ges5gOba55HFM/GL7dnk5RFa8NNnylQTdiSItRDzSeT0UHsZrBS0n1
+	 Nbh+4NaJUtd0JZJNbMx6ls/JfB2t/1A1Q1LOcl/EoZwPNuYvn6UiGBZqBWLD9KX1Z0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="KorOl/SB";
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gOjFAW02;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9CA4606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 10:06:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9CA4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3DDB606A31F;
+	Thu, 24 Dec 2026 10:06:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=KorOl/SB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=rV
-	6Lee6NuXG7fZdc088LtiDtoi+2RLvHnvHlgxIMOhQ=; b=KorOl/SBhf6zzrnqGP
-	qYzmIJ3ZqKGT+UI/j9SAl+pH/3GgBMsIxFtKps479zzVa26b3qiJJr2vKsft/RYq
-	ZzsmB19KA418IUyfAUUICn6J77hD83hIZ5vo0OrFu1PF0kRWxPfRCdYt0gGMwLez
-	QtIw/mwUoJ/M6bNL+OHWJnGqQ=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3TxJ87ixraZnxQw--.3217S2;
-	Thu, 24 Dec 2026 18:05:48 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>
-Cc: linux-phy@lists.infradead.org,
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gOjFAW02
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2D6B1F000D9;
+	Thu, 24 Dec 2026 10:06:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798106784;
+	bh=O4p9a8NvYFfC+T7ilyeYmIXbfb96uFTp4+cI6ZS3lgE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gOjFAW025s0hwmDoBerpXZgjK26E2aui1vwmX+4YAO4L70woBMY2ff7ySP3lqEoxU
+	 XH9v9Wl8PtmhDW4qGbnwsqnR8YDcK/xY/KDTEsUA8RbltqLXOO8wIWJ3lR88j90iQH
+	 H0oCNLOigWy9khUbIeCod5rCMxJiDm5ldci/QWEP8RIBDA/FKkQIyOfzjlvGXOVpIz
+	 KgbBiMq9aw8wyB+II/rJuxBpV7F6t2kx4PrXQBZpLro402CtmHykRq2kqS4r8hrMSF
+	 2A61oziQu6Ry2OBQMlODFKAFqv+0vtrAETJC9/Csbs8x2P37gkrTh6DKm6bMiSgr7f
+	 gXkgGEpMpMrLA==
+Date: Thu, 24 Dec 2026 11:06:21 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Erik Peterson <emcp@enser.io>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>, 
+	Matthias Schiffer <matthias.schiffer@ew.tq-group.com>, Vincent Huang <vincent.huang@tw.synaptics.com>, 
+	Abel Vesa <abelvesa@kernel.org>, Casey Connolly <casey.connolly@linaro.org>, 
+	Loic Poulain <loic.poulain@oss.qualcomm.com>, Roman Vivchar <rva333@protonmail.com>, 
+	linux-input@vger.kernel.org, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] phy: intel: lgm-combo: check device_node_to_regmap() return values
-Date: Thu, 24 Dec 2026 18:05:46 +0800
-Message-ID: <20261224100546.268770-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+Subject: Re: [PATCH v2 3/3] arm64: dts: qcom: sdm845-oneplus: Mark the
+ touchscreen as a wakeup source
+Message-ID: <20261224-vigorous-busy-crayfish-8e208d@quoll>
+References: <20261224-b4-rmi4-wakeup-v2-0-a8e05f66d2ff@enser.io>
+ <20261224-b4-rmi4-wakeup-v2-3-a8e05f66d2ff@enser.io>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,58 +65,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3TxJ87ixraZnxQw--.3217S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7uF15Kw1fAw4kKF4UGFWktFb_yoW8Zr1xpr
-	4UurWruF1Fqr4I9ryvvF15Ar4jqw17G3yrGFy8Ga4Y93WDtr47Cay3tFyYgrZ8Kry8JFy5
-	ArW7JF4IyFn8Xr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Um-ewUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7h3AEWss7n0u5QAA39
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261224-b4-rmi4-wakeup-v2-3-a8e05f66d2ff@enser.io>
 
-intel_cbphy_fwnode_parse() stores the return values of
-device_node_to_regmap() into cbphy->syscfg and cbphy->hsiocfg without
-checking IS_ERR().  On failure, the ERR_PTR values are later dereferenced
-by regmap_write() and regmap_update_bits() in intel_cbphy_init() and
-intel_cbphy_exit().
+On Thu, Dec 24, 2026 at 03:22:25AM +0000, Erik Peterson wrote:
+> The touchscreen on the OnePlus 6 and 6T is not marked as a wakeup
+> source, so its attention interrupt is not armed for wakeup in system
+> suspend and a touch cannot wake the phone from s2idle. Mark it as one.
+> 
+> This depends on "Input: synaptics-rmi4 - keep supplies on in suspend if
+> wakeup is enabled": without that change rmi_i2c cuts the touchscreen
+> supplies in suspend, which raises an attention interrupt and ends every
+> s2idle within seconds.
 
-Check IS_ERR() on both regmaps and return the error code.
+Drop this paragraph, not relevant here. DTS cannot depend on driver
+change.
 
-Found by LLM-assisted static analysis. Compile-tested on x86_64 (W=1).
 
-Fixes: ac0a95a3ea78 ("phy: intel: Add driver support for ComboPhy")
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
-Changes in v2:
-- Drop Cc: stable@vger.kernel.org as requested by Manivannan Sadhasivam.
-- v1: https://lore.kernel.org/r/20261208144035.2157559-1-zihengw03@163.com
-
- drivers/phy/intel/phy-intel-lgm-combo.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/drivers/phy/intel/phy-intel-lgm-combo.c b/drivers/phy/intel/phy-intel-lgm-combo.c
-index 72f8c32ea..3edab7db3 100644
---- a/drivers/phy/intel/phy-intel-lgm-combo.c
-+++ b/drivers/phy/intel/phy-intel-lgm-combo.c
-@@ -458,6 +458,8 @@ static int intel_cbphy_fwnode_parse(struct intel_combo_phy *cbphy)
- 	cbphy->id = ref.args[0];
- 	cbphy->syscfg = device_node_to_regmap(to_of_node(ref.fwnode));
- 	fwnode_handle_put(ref.fwnode);
-+	if (IS_ERR(cbphy->syscfg))
-+		return PTR_ERR(cbphy->syscfg);
- 
- 	ret = fwnode_property_get_reference_args(fwnode, "intel,hsio", NULL, 1,
- 						 0, &ref);
-@@ -467,6 +469,8 @@ static int intel_cbphy_fwnode_parse(struct intel_combo_phy *cbphy)
- 	cbphy->bid = ref.args[0];
- 	cbphy->hsiocfg = device_node_to_regmap(to_of_node(ref.fwnode));
- 	fwnode_handle_put(ref.fwnode);
-+	if (IS_ERR(cbphy->hsiocfg))
-+		return PTR_ERR(cbphy->hsiocfg);
- 
- 	ret = fwnode_property_read_u32_array(fwnode, "intel,phy-mode", &val, 1);
- 	if (ret)
-
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
--- 
-2.43.0
+Best regards,
+Krzysztof
 
