@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798133776;
-	b=VAYCf1fYb/g6qgFoxAmWNzUpmp19xYZWfJgZb1rx0dvZgadyZJoL28J7sGBShh7+ZsU4
-	 IHvpXNLmcNJyE65CiDiTikbcG/TemRpzPw4uTCRzJAQ/xDAckDfYdmR9f9uIY9/DzhZ5J
-	 LVpYOimRGDJ4fkIOY06rMtgWQyXuykc/fw5LcQAiRsaBgLbxm0MBzStf2vXPlZXxmX52j
-	 iWJWNSoo14dlng5eA+lchD5iEwGdS5qlrsEqFrhXMPe1y1SjnGT8Ks2Z2zdJ+rJyPrwWS
-	 DXd+qAX/mQbgnjW5X9oQEd4NDNgQggmKbGNEPAD45qRTVsHJqXuA/Xm5AcLiiLGK+tQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798133776;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798133824;
+	b=IIKyLlcLuGegQCtXKzqETzZLjTbdu4uFIMy6SHg2EbDQCsX7zhVxnlPD9M3vGT3iwN5x
+	 PDSAUlN7Ye4x8PuqqSXaZBZXTSD3u49YC6GCVEZks9gkl/fTz7N/JKL+TVG573CUZqBAV
+	 pvHsjZ1Al5lmdNth749aqiUYQU7RD8GX7vGuk4kKvIXQz8CxGW0EXU+j9iHeZfQ17VruO
+	 Di/BPctSjNMqQAe68FOWDm2P9770Gb1PrNi/m9yhC8GymWtHPK8rYSXLaSUbaJEwcmEFH
+	 qFY81YpqobZwB0C49PjwjIoZUTNPy6HdCwtOiN/M6P7xZMBtR85gtq5cbAaHBCBtvJw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798133824;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=JaGhmWP0EqLrxqKyO+5nSsLl2UcvnUNAxTujhfIuvOI=;
-	b=jHPxIF2VU65iXRBqupTwO0DIhcwts9oBKNn6AHwbiyzZ1VwsbZ4pxS08MT8K7rm2Clqh
-	 vJi2MbBjnKUlgi2o7sS3RHwn5SsvSc9+2Bzrynhw/mimVLsdAv4YBEMgGEIv87hGZWrdh
-	 bU1jYJibzhekeDD+yu8CqgJF+qd9j1SpdiAM8xy4JtVdL+YPt4ui6ri7SIq3zCjg/ZDrW
-	 dkJh1hXypEvlvmEkRd/h7Un8u5yGXHaouAO1S2YfbDxBaaykTkQ4u9ygT/qKcgNbL9Vyu
-	 7JVC3XlcrEFTu+vy37Ul25Fkpfz2GvvqMGdz23d50WsPqultGqarjExYKVKuEP3humw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=YueAM0wY4+VmvtdXedInkZaVavd/RB3m+NmJeMRAroo=;
+	b=m5VOgK/wKVfg6oVoksHpIe8+83Y+BxBThLvH5ijI+T4OuxQ6I1XXUmZY1xs+Phy7aTi4
+	 BNox773nBSmWDIw3nXMF9CKS/SVqOhqq5u2aGzi3pZ9P7ChFYcatQqvRPZIlUOCVNwa+J
+	 yr3NjGaB/U7VdjH18DNHwWv1hnNGDTOzLXRVsKNcZ7j3cBuN9nE001+XuqNBr58365Kht
+	 LP9+0ErzCwYH8uwpAdTeilvPqD/P4P6kN9cbAxej+z335HzII4L5cgHq6kD4K9vRXgblA
+	 sklWrOI8odUNiXxRU/2A1l+Q1s7OQ35Tz7IjoM3gHtQybEqsvXkYyffcUpCvrYpMfCA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o7qdUvhG;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="AqCl/ToS";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
+Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCD28606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 17:36:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCD28606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98B1A606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 17:37:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98B1A606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o7qdUvhG
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bdd16d737bso25789725e9.3
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 09:36:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AqCl/ToS
+Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-681e81eb8d5so2555191d50.3
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 09:37:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798133823; cv=none;
+        d=google.com; s=arc-20260327;
+        b=DzRFRU6tklTAfD8AZO6g/wWIHpaaABLKw9TEvhVFv3gn4o5oi1KH4dgNhqYfgqYuB3
+         rJ4xKmTk62JD5xmT0ya1YzteDvgZ49TY2GTDG03ESekhpgwSpzRkAF2xsnPcf6WDGwgD
+         ED+syikG1Uv0PLdTS9THZycb7sH0Z9VkqmNOB/iUTRQqDQMdjR19VGKm0q4zi14U7kuI
+         PgKbAluHLZvXxmU4SrtNUH48D100jf2oXLAiUAu6i+IA/ERXo8uLW0Xtqud/4MgVdBqV
+         qimtqb7YAS0nyi5QMukJ4DZ/GBuj5EX9lYgf7ph8ZoZkMrw9OAKGDynw/AgUEFaLmgoL
+         Xqzg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=YueAM0wY4+VmvtdXedInkZaVavd/RB3m+NmJeMRAroo=;
+        fh=1jPVXMhwI+9dJeSCpP4VeiqUrAVshv6NWAlpzk6z1hA=;
+        b=KcprScAIwafOuWymoA7Koj5WfKMkM3khDeNknGgHsczQiWeS+5gEGQnXhHkMGlf5Qj
+         w0hhHrX0X9laaI/p7UK6+8MoJEFuApYC9gTaV7KHNNnkuCt1Wlgt7+oHbvM9/Dk4KE/s
+         BWqWXB1HFF53OzqAey1gLgzWS8DzRoCmlIJZm0pqA5Mx1UFbYXjBWbGYglbTZ/hTPys+
+         ++eMp8veEVrIf/IavskAQwSvn/yKBR+a3cfmr3WYhsQexGRGUHdRuqmDtUBBz1F/h851
+         u5WlC7D7fIg1Q2oquTBSdfstxqUX5BgmXu3vU0M7ap5/Rf1PQR7AMizg9TyUp2c0+mgO
+         +9KA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798133774; x=1798738574; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JaGhmWP0EqLrxqKyO+5nSsLl2UcvnUNAxTujhfIuvOI=;
-        b=o7qdUvhGo8NiFzErNFQTKvs6uDrmrRKZvENii1Bo69gV9e/UEsHhs8FLNBRPmGIPet
-         u+jUmLSKguhoUcuOD+dULtZ6NZrEIPakatzd7UxEZyTzPtjnpHH7hu+FcRWfD+VnZEbo
-         +OVtcFj/NsENkKCebSwIgpIAbHRNQI98V1TpKz1VXI1AdlAnUbU8tQL0SkKwKU5hktqd
-         ny5xjCIMp+XtXQY8hbTkfVFkGQngrRudiynkl0IkzjCLEkYpIU8yNYLQLlIiYEYTNXw0
-         hJRmgxeWbarZkzr+fUhiiENjkHmUX30wx9pFX4d8OJ42zSfQDT3DAtwI364K6gwY47Vv
-         5Ijg==
+        d=gmail.com; s=20260707; t=1798133823; x=1798738623; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YueAM0wY4+VmvtdXedInkZaVavd/RB3m+NmJeMRAroo=;
+        b=AqCl/ToS7RTBzYmUs3OWZaBUC8QSLBsZUMxbpx1MhTzvkzRWMb/RqMHNRSK98r+TUD
+         3sVcStiUhSFw6Mxkd5Gf77PgGYD292YGZvw4ibbB53wEco5ZEW633pRj6LSWeYmSR9Y6
+         Sh+bTNbYNFZC6TEscVNIXvriiG1o68cQ1NvMQyUxebIuj5NLisBh/D2IaK5b+//7grmh
+         nVw4gzms5B/tEB4vd+e/DLDuNJN2KR4HkO1Z7WrAU52YkQlZKQ/PSZT7J+LwOoGV1zbB
+         JznMSDUJnMWutmsCUuKWiRY2tS3CHTIVXcGA43EGNWK4OFmyWwpGyXbmnONWh0toZDol
+         BdGw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798133774; x=1798738574;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JaGhmWP0EqLrxqKyO+5nSsLl2UcvnUNAxTujhfIuvOI=;
-        b=qUe8FMUfuTRxl7hTM0um0pzxi6DpqFDLj/9hzmJKxlqaAoW42JtjXYwm/mggWy6ch6
-         Pdwp/EsGpc7L2RHP6gYJLI/whpdA/Ed099qRMljibA2kDnijmbbAP2tADYCe2329n6Lz
-         QcZeUn5uOjcSS07pl2vU6PeTE/Xi9M7qdA98jFSHxIzpXiH6PnvQeZC8uXLrEM6i/2z2
-         e0fLkmJ7Fp2Xd6zMbrBEyV22j6EiY8G8bJhbe4guc3bwj2cJjAUVJS55y8Z9jsy1808a
-         aYW2sKbR9ckapzfX756VUjrZOnuEimAL+YgHtT1nFWHcVwxyH+B9BNchkvFUDtNlGtaB
-         TnKg==
-X-Forwarded-Encrypted: i=1; AL+hErGbdqkmxvvSUm24TDMZCmxbvQoyfg6HbWV2id/k8ePL8yTtj3Vk7qTIu5WzBkPsiwdAkzFevmh+buzhSr8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGy4J/NYmcjngSBz3kSbFNbs8QByOf3V9O16xI/QRedSXHoBeRB
-	5BZtpitBk5skjOyIVZrmU0l4Uw4sr+mEapmZJVevVUYdzxQviwDEZaE=
-X-Gm-Gg: AZFdTZes9ZyubADcE1vgKM/cul1Q3Dl9f2s9FCubTxKGoqW4lO5eb2EFh73C5eQ7GAo
-	dYy6S+ayHNp+gKf4JkxiywcWLhDHDXpXi5TlDmEhLbxDT4pxn+JRLZpfAIplX8ZiGa26Hcek5Pr
-	KRfY/56gmTINcjG40t2pbFDFlBoNaV0s83Qjdj3kfFncpkEsCeXA4nxPCYViV6aCjArE/HjEIxB
-	MdTzOn1cC0zUKFqfryP7ObTTyFwXE1sivC14YwG3kj9uyOR5BVzsJqLrq1R1ysbJjhdXZWx+Uhb
-	+uOd2NwC7Yjb6kWok5oAWBY2hLmHXxFatKW1RO/exCj+2bdSW3wc/s5HSlrgit7zLe0XMMlOs7A
-	bU++c4Nxk/KEj7iK1XMPUOAKQUW2SC8dg1ai3sHfsKh81tzitjcL7owdP4FzwLx7zOzOFf3vU26
-	sOr8URFlu6XvEgkmqMIlPs0TyyOU1yuSlosdFrKbbNyKt12dkrbTs4W6lS/Fc/XIIHUtUrVJInZ
-	5RL6JmmEwIeJp5hsdyOT6Rd2wsKetYLAkcNbTV6F2rPB7+Q7nGQ7rZFdjgDoZxS/5cNOd879e2a
-	rzQXklWGvGhPP7og5k1p4bxh44XjXi7IqAwc
-X-Received: by 2002:a05:600c:e546:b0:4bd:ad09:abff with SMTP id 5b1f17b1804b1-4bdcf8b0943mr118349655e9.19.1798133773864;
-        Thu, 24 Dec 2026 09:36:13 -0800 (PST)
-Received: from localhost.localdomain ([2001:41d0:303:db6b::])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef09175d53sm39532055f8f.56.2026.12.24.09.36.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 09:36:13 -0800 (PST)
-From: Tristan Madani <tristmd@gmail.com>
-To: robin@protonic.nl,
-	o.rempel@pengutronix.de,
-	kernel@pengutronix.de,
-	socketcan@hartkopp.net,
-	mkl@pengutronix.de
-Cc: bigeasy@linutronix.de,
-	clrkwllms@kernel.org,
-	rostedt@goodmis.org,
-	linux-can@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Tristan Madani <tristan@talencesecurity.com>
-Subject: [PATCH v4] can: j1939: cancel ECU timers in j1939_ecu_unmap_all()
-Date: Thu, 24 Dec 2026 17:36:04 +0000
-Message-ID: <20261224173604.2361657-1-tristmd@gmail.com>
-X-Mailer: git-send-email 2.47.3
+        d=1e100.net; s=20260707; t=1798133823; x=1798738623;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=YueAM0wY4+VmvtdXedInkZaVavd/RB3m+NmJeMRAroo=;
+        b=DhTnZJn8rkFK8TfbT+GtIKfbcgMaFxJSqDa7h8AEe4Bhapjh85zVps3ScYoPo7h6HL
+         nLB+rdLY6qPHLhD5sO1FFI4/AQWq5S4yhUToMzDm7q/LVomc+xAoOJlF1rzEOh06Zs7c
+         C3L9L470DEXtpAZh2Zm2ptA/q6wSt4mRaQ786F4Ddv9zYgZHRyRm74yZlGnLrbB+yPoY
+         CT8XywNuX0bho10OJPm4mjD6P1ifmSLTifGRThTmZpQk94TUzc9M+ILBqp8bto8YSKdb
+         pT4FnPLaw0mYdHlclpRcFsEFSgwW9hUw3p4Uy2q8QoCFRuiSSjLz+LoReY8EnBwcFNJs
+         I16w==
+X-Forwarded-Encrypted: i=1; AL+hErHcMW2khMGDsaBa5bNdRBfTdboV44tDIM0WB7TNpZ26OxErQJsf1PXQFmK5wopKIdfcr7F6Ef1AYCdNUd4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHexjgwNQL/xVLUx08TlgsDGuXbKP8qZZ2pMhd0AgFY+WIu46pn
+	fqSBxS6QqWo36gbxEBwyZgVjGQhdpQ4ppjrzyOR3axwQwN47tSvDGifN8qBjArijrSevUgFovcq
+	kCwNfRWTUw/PQcHnB/9IomkEk1rXWU4I=
+X-Gm-Gg: AZFdTZfu+k3SfB+PQZ7abBZUG6GClHn52zx2FMUPPwyfEAWSpD6fgEqfMdqLbyVTAhH
+	6SfmtDUXusbAnYLYOj9ou7CMxupIbPaPuytsZmEjhtghJqZHQUtN3EJ6eMhpwbk/L6rC8nBu8yD
+	xdzem4a8FyY5qpe6BDPYdK8wTdYcqhSWvDOf/pyqMYpBCIKx7AfBtsLJ8k+AMWeNqLf3uJG7vFv
+	0JIG36NSmexG96kczUyAy9YIMLGTdK4PABlmZb1mTAMBpya0+jTbDBWbNIysgR/6baw+aZh8YdF
+	0vqoUjyQ2JgA6JgcbBHpQJ81v3l2Rd0ph7OIKWhTMJzi4ZF89G/Dm+BLyhOiZmiRV14WBBPCVQk
+	OmKoyzLsYJG+vkZqa54Y/aVGc0XXBCQpPLwBvdBRixIokwQQ1i5PJp36N5231BEtBn8cR1AD/Q7
+	Pulei+pqo+1ULPX/48ac9DRRc+ItA1Nj+XogijBoGUFZlmcFNdpw==
+X-Received: by 2002:a05:690e:4104:b0:67d:b8a9:2574 with SMTP id
+ 956f58d0204a3-6820eb1e9d3mr3276503d50.20.1798133822702; Thu, 24 Dec 2026
+ 09:37:02 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,99 +104,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261218-feat-lenovo-wmi-other-fullspeed-v2-1-63d0446ed3f1@gmail.com>
+ <20261224000739.19686-1-punnaysharma805@gmail.com> <20261224003042.1493155-1-karpenkovladyslav227@gmail.com>
+In-Reply-To: <20261224003042.1493155-1-karpenkovladyslav227@gmail.com>
+From: Punnay Sharma <punnaysharma805@gmail.com>
+Date: Thu, 24 Dec 2026 23:06:51 +0530
+X-Gm-Features: Aa3M54pwIv0ecOypEBa8n6kX1ZOz-XpdJSDFmSdsw30q3Uh70WW12W-E3l-LoAM
+Message-ID: <CANw-i3k2Zor7YM81JYo-XiczKx6unjhM47BU5FiugmCtQJhCrA@mail.gmail.com>
+Subject: Re: [PATCH v2] platform/x86: lenovo-wmi-other: Expose fan full speed
+ via pwm1_enable
+To: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
+Cc: Rong Zhang <i@rong.moe>, Mark Pearson <mpearson-lenovo@squebb.ca>, 
+	"Derek J. Clark" <derekjohn.clark@gmail.com>, Armin Wolf <W_Armin@gmx.de>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Hans de Goede <hansg@kernel.org>, 
+	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	Antheas Kapenekakis <lkml@antheas.dev>, Aditya Dash <mradityadash@gmail.com>, 
+	Guenter Roeck <linux@roeck-us.net>, platform-driver-x86@vger.kernel.org, 
+	linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Tristan Madani <tristan@talencesecurity.com>
+Hi Vladyslav,
 
-j1939_ecu_unmap_all() iterates priv->ents[] to unmap ECUs during
-NETDEV_UNREGISTER, but does not cancel the address-claim timers.
-ECUs that have started an address claim but whose timer has not yet
-fired are only on the priv->ecus list, not in priv->ents[], so they
-are missed by the unmap loop.
+On Thu, 2026-12-24 at 01:30 +0100, Vladyslav Karpenko wrote:
+> May I add your Tested-by to v3, noting that Fan Test Data was ignored
+> for the test?
 
-The pending timer holds a kref on the ECU, keeping the ECU, priv, and
-ndev structures pinned until the timer eventually fires.  While the
-rx_kref guard in j1939_ecu_map_locked() prevents re-mapping after
-teardown, the stale timer still delays resource release.
+Please leave it out for now. I will add the tag myself after I have
+tested v3.
 
-Cancel the address-claim timers for all ECUs on priv->ecus.  To avoid
-an ABBA deadlock with softirq_expiry_lock on PREEMPT_RT, pin each ECU
-under the lock with an extra kref, then cancel the timers locklessly.
-Use list_for_each_entry_safe() when releasing the extra pins because
-j1939_ecu_put() may free and unlink the ECU.  Also reset ecu->addr to
-J1939_IDLE_ADDR so the address can be re-claimed cleanly.
+> I will wait a day or two for feedback on the warning and CMFT, test the
+> warning on the 82XW, and send v3.
 
-Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
-Cc: stable@vger.kernel.org
-Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
----
-Changes in v4:
-  - Cancel timers outside priv->lock to avoid ABBA deadlock with
-    softirq_expiry_lock on PREEMPT_RT [sashiko High]
-  - Reset ecu->addr to J1939_IDLE_ADDR under lock [sashiko Medium]
-  - Fix commit message: rx_kref guard prevents re-mapping, so the
-    issue is delayed resource release, not stale references [sashiko Low]
-  - Fix Fixes tag to 9d71dd0c7009 (original J1939 protocol code),
-    no stable backport dependency on 32ef7b4de77b since timers are
-    now cancelled locklessly [sashiko Low]
+I recommend not rushing v3 as contributors/maintainers are not active due to
+the holidays, so I'd wait until January when everybody is active again.
 
-Changes in v3:
-  - Use list_for_each_entry_safe(): j1939_ecu_timer_cancel() drops
-    the timer kref via j1939_ecu_put(), which may free the ECU and
-    unlink it from priv->ecus mid-iteration [sashiko Critical]
+> Yes, I will send you the LZCN45WW DSDT and SSDT tables off-list,
+> without the MSDM table.
 
-Changes in v2:
-  - Cancel timers for ALL ECUs via priv->ecus list, not just the
-    mapped ents[] entries [sashiko High]
+I got them, thank you ;)
 
- net/can/j1939/bus.c | 31 +++++++++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
-
-diff --git a/net/can/j1939/bus.c b/net/can/j1939/bus.c
-index b045d5c177e37..b21c504abb50b 100644
---- a/net/can/j1939/bus.c
-+++ b/net/can/j1939/bus.c
-@@ -109,9 +109,40 @@ void j1939_ecu_unmap(struct j1939_ecu *ecu)
- 
- void j1939_ecu_unmap_all(struct j1939_priv *priv)
- {
-+	struct j1939_ecu *ecu, *tmp;
- 	int i;
- 
-+	/*
-+	 * Pin each ECU and reset its address under the lock.  The extra
-+	 * kref prevents j1939_ecu_timer_cancel() -> j1939_ecu_put() from
-+	 * freeing or unlinking the ECU while we iterate locklessly below.
-+	 */
- 	write_lock_bh(&priv->lock);
-+	list_for_each_entry(ecu, &priv->ecus, list) {
-+		ecu->addr = J1939_IDLE_ADDR;
-+		j1939_ecu_get(ecu);
-+	}
-+	write_unlock_bh(&priv->lock);
-+
-+	/*
-+	 * Cancel address-claim timers without holding priv->lock.
-+	 * hrtimer_cancel() may wait for a running callback, and on
-+	 * PREEMPT_RT that blocks on softirq_expiry_lock.  If another
-+	 * soft hrtimer callback (e.g. j1939_tp_txtimer) tries to
-+	 * acquire priv->lock from under the same softirq_expiry_lock,
-+	 * holding priv->lock here would cause an ABBA deadlock.
-+	 *
-+	 * The list is stable during this traversal: rx_kref is zero,
-+	 * so no new ECUs can be mapped, and the extra kref above
-+	 * prevents any ECU from being freed and unlinked.
-+	 */
-+	list_for_each_entry(ecu, &priv->ecus, list)
-+		j1939_ecu_timer_cancel(ecu);
-+
-+	write_lock_bh(&priv->lock);
-+	list_for_each_entry_safe(ecu, tmp, &priv->ecus, list)
-+		j1939_ecu_put(ecu);
-+
- 	for (i = 0; i < ARRAY_SIZE(priv->ents); i++)
- 		if (priv->ents[i].ecu)
- 			j1939_ecu_unmap_locked(priv->ents[i].ecu);
--- 
-2.47.3
-
+Thanks,
+Punnay
