@@ -1,89 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.78.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798146764;
-	b=1+lbn9jaKTYtfkktx7mAA1+CX6vEwf94nwhi85NxwW21xp/1MzAWkBJH5iGIXVDXRTS6
-	 7kH3CogrsNC9S520Plz/8JNwypZz1kyzND6uqWlCXRupQcUzopnyfE/qbgCXjCYBNWIJd
-	 k5m+K6mG4YcFoZXz9qWmB5+0OArRDpio4g51ED3zm2b5zZ4XTyya0rLLI9cJAjj0lnZom
-	 gUgY2c76PgxnIUI0l2iiJj+YVtxvrWRyESoubrSEEg5F5NPSeCB1o6A3kHTzVB5cDteqU
-	 C42jkfLoKeCgzVMSJ4iyQ5KQguDksnwdMreV1dqcSq4rsOd3ypKVZtdFE5iQty+f9yA==
+	t=1798147027;
+	b=GVYi2HegGTQ6Vtgk4pVW61Vn1mFVyWYZQTsKWCwvn/qRFhuK94lDS6ynDWlgednoRtDE
+	 6sV4cZu2RP0dAY/a3D+vdkM0rODvRPGUnlcxRxXPkpRJxhVSYQ22zEvMHp1V9ZBNOCgRv
+	 DxqrdRfEEfONs5nRmw8X5zGy1gRul4r3UMpUCpwIv3vJvjqvZGFeEVVyymV6x9eutvn4A
+	 02p/QOR3mrOo3cGpkel8GYTeD/6QsVcf1QMOuzeQ/r+maCB0LlSqH/fc3LvZyxiWPIjeF
+	 dnrfUDqPp5FJ6ES5zVFCFXiMSfbRT9bqWcTE84EIrgQX7OVHxU8n7hV3FQza7As2I/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798146764;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=FoIjCOh1Pi/qAGLkHItA+4iW8BGV4t2D3CS2SG2yksg=;
-	b=CDmUhMIcR6poSAcrTbX3hsrTxHbSR0v+SsnS0h5hlDDpPapqnzN7f2Q7JNzMEOEZhUe+
-	 Ry/Vhxw9rzDe5TPCWDIYu1J5XySV5nI43CLbtjmQLvS9FdWB/gRZV0thuLOF2L3ZAnpbx
-	 EXMOIYyoDN3zfM5f12zEzOXL51ksgLeaf1FatADUISW1sbLX0WFliu0ZwvLxXNfB1ssCI
-	 pBRHo6Qz8/1eQrWNyCxPiBSUDNrsQvLaLgUBNBaVqa9LATJ/Yv4VO1OFiy4WIj9eb/Klg
-	 DOL20i6ruipwddwhgHOXY1uharuEMvlAZygHCwj6iink/n/6uKQJsNmWTRwa9Y7jnbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798147027;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Authority-Info-Out:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:X-JNJ;
+	bh=FGnlAdC6uznceIe2wV5g8tFon87YrHvkfmKLtDiiLrc=;
+	b=AQKIZGJmmPAPy6OSK3Srwq8KND29OYBnUIdfA8aHIlYNSh5RLuRnhGyAxJrcWmVopdJ0
+	 Hae3+jhFpnmQOxaUcuJI7SmvkD+7n+Ch2uvUuoW6L/ZXY4XVoSANSuRNvJeWAgAvWYV6B
+	 tclr/KVQI0PwlzMAjdyWVEMAYwh1SwT5s1Q+TEWIOp4M2+aM4xj6gySK7YlCTi5e7GVgX
+	 jBPIff8tLJZ0u9rHxHUOlq1fSGGYqkTYKnhAY+bojiL+O3Wc7ZbOzeD8NFALbgw0h+0TO
+	 LPbZAz2IiDFU0uqvph7JDdxwqMWhWgvTNrUO+HJ3vHrhPBzm0ucYw43yrv93qiFRmyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="DNIdYo/2";
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=dxdmail.cc;
+	spf=pass smtp.mailfrom=dxdmail.cc;
+	dkim=pass header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b="H6v5Sa/n";
+	arc=none smtp.remote-ip=57.103.78.39
+Received: from outbound.st.icloud.com (st-2002f-snip4-6.eps.apple.com [57.103.78.39])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64FCF606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 21:12:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64FCF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 834D3606A320
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 21:17:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 834D3606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=dxdmail.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dxdmail.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DNIdYo/2
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-33fb4680717so3411882eec.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 13:12:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798146763; x=1798751563; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FoIjCOh1Pi/qAGLkHItA+4iW8BGV4t2D3CS2SG2yksg=;
-        b=DNIdYo/2akzZu0mMYu8BKY/3O/V/HOzG2o9kkkNg875rxiutoC5hzRuz9V4HMnOTU3
-         KHN0xsZzccygkKibWHFStX5esHQstPPPiER6UZrGYzW1dfmq6MKpLaSxfy6qhqP4YqmG
-         240toOJRLd8HlR05djQy6amEoELBw6Q/OSJWPZG2tB+C150j2997SQ9GsumDEgiNJMUh
-         Fjl5jnJC1SxfxjwZOYkPUswVnUEEw5Ko3dESruo6UrlZiRWhhIHrc+cid5pYKwXnRNwD
-         WC0KEC/OQj+Oi8gVv/KtVtvzr6xM5hG6WV8DwYCZXuVYadbPtItOZeC18N9kB+tN6wK2
-         iIEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798146763; x=1798751563;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FoIjCOh1Pi/qAGLkHItA+4iW8BGV4t2D3CS2SG2yksg=;
-        b=tJk6W+cRdNvgTefrD7nTgU4TWsV3cuRAs0xO4YGcj/2X8nc3IaRRW3NF7tO0DA6zdK
-         AKJcVpxrc0rYNNaA0IT61HHwIVKuU8CvhuEuJ98IIFAPAiuNG/jOI3/LGR19NurjHRxh
-         NLFnC1gRlXQbn2Hv7mdI8RfNv1AiGa0BchkhGJE/2bn+c7DoiwUBHmbgNBLPQzvPb/Ai
-         kopS4aHeHear/7SY05OMp7NNwKqiDsGDAJ3m/gf1OHwL3EGdtuA6z4MLLix+hU3xEBhb
-         C+G4vQ+4f0eSmpbXxTrNFvyS9TFFETfxmu6wjzAYPPxM4KuoV25Sgv3p90m8vblDC6d4
-         0mhA==
-X-Forwarded-Encrypted: i=1; AL+hErGj/Ea46jIOlaoboDDGHMo/qxpjCxxefOpfbeID8MnALYa5AXBAqS+hZbHLN9B8KOBmFH36BruXof9A4BU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE/W/FDmKS3VuWvtMkGE8sMDFEOCEj5BLIZJzHvePem6sdn4bAP
-	kSVSvf+eMKIBw2vVy16S7t9AN5uUWkvu5v7EByl4ZjIwMuEqrk6DjLUo
-X-Gm-Gg: AZFdTZetYChne8AEDxZWF9v4+bSSmQrT52ElCyxGVA+FDar3blZUtNWNhILgd2BeO7g
-	RJ3oWR34cvQPu0dHIJXST7KgxGiYAUKCqfCAsMwN+bbwoO9k2/rNpCNIGiR3nUcIu9fJPnbGiGk
-	T6zMz+597Ci9z5y0vSfYOTG7bnM6vOe7WUtuSBVpT5g4wkAgZWJADnGGbiZTfOQ+aMxC/Hg3LTT
-	Enjq3gXI6yeqwMDsZFhrgjmNTF1KFO8Ysfir3jyNYs9G+rAfEVylTsrJJFbR8xCQGy9vD59KsV0
-	64Wp4K9a4mIKxfZcOvP0ZTBfYbIqM2DY0/Kh6/cMkaUPq6z6DyluZjONIQFzgmI20nxwmarFhg4
-	Jz51uTDPO2voZFokDwAcW6ljx2XlcZ7Z04oJd9iwnH1RiSBbE+FixVhKV+nsjDGDOYZifS8xqg3
-	5eNCS1hhuReLY14FvVsNDL9dzXWxOta25T8AZGgCDUX4KEonEx/FNYS7ERH1YAiKyqhRd8yTpJY
-	BeY7KcKOTTBlxpGPi7u2+tPhY74QOZvIGxDbNduRN3/X1KjarzE09ZzOzXOnFOeKRcpWkhmSAtt
-	5UANItdMyD7uWuylAtupksxi68gFFmzn58p+8lxCCWGJmIiMlulA2undbB9Ip9BTqKYJhstuSEj
-	nQbcchZ8XtsGo+Mptl/4jD/thrQfPVJpOMwNlU3IhGwpmHw==
-X-Received: by 2002:a05:7300:f691:b0:38a:b193:6151 with SMTP id 5a478bee46e88-38b278cf5bemr15180583eec.9.1798146763298;
-        Thu, 24 Dec 2026 13:12:43 -0800 (PST)
-Received: from [192.168.10.126] (ip70-187-214-22.oc.oc.cox.net. [70.187.214.22])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d217346eesm8774941eec.2.2026.12.24.13.12.42
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 24 Dec 2026 13:12:42 -0800 (PST)
-Message-ID: <fe1a8e46-19f0-4bca-90f3-e9075d9dc42a@gmail.com>
-Date: Thu, 24 Dec 2026 13:12:42 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b=H6v5Sa/n
+Received: from outbound.st.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-1a-10-percent-0 (Postfix) with ESMTPS id 77B1D180036C;
+	Thu, 24 Dec 2026 21:17:01 +0000 (UTC)
+X-ICL-RepId: 01a2a9ea-1a11-78a0-aa3a-626047865fe5
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dxdmail.cc; s=sig1; t=1798147025; x=1829683025; bh=FGnlAdC6uznceIe2wV5g8tFon87YrHvkfmKLtDiiLrc=; h=Message-ID:Date:MIME-Version:Subject:From:To:Content-Type:x-icloud-hme; b=H6v5Sa/ndguC7ualnIeG+p+e6YSBZzxXD1vZs78gu6uEnm+6wqxElHgzwYJYsTBEiRU0jpUcdwZVDbYjfGtXke5DnHCd00lfZZLKjGYXnAbUpl2y9LxpSUWPJiKq3rmfYE6FyLk92QxfeS3e/UVcreKxzOFAdsxvvBFBaX+5U5Mln3Hdunasb5EvgXQVBV4vbJP5yd+QEqtNkATk8VEskpiK/a6kXHyG6lMfmGDn/MXcebt3vm0RFjRvixLmKYxAkIlu3uQQwTUGCN8rum1o1Ji2BpNIdDlKRmxwJhGwS1BuGSBoeDcZumZ30fA6SaIGAWBP3roJsRBEttwt+IhmQg==
+mail-alias-created-date: 1790174225171
+Received: from [192.168.178.181] (unknown [17.156.216.30])
+	by p00-icloudmta-asmtp-us-east-1a-10-percent-0 (Postfix) with ESMTPSA id C6FC31800234;
+	Thu, 24 Dec 2026 21:16:58 +0000 (UTC)
+Message-ID: <266c5a1b-0c50-4e1d-adff-764f32369a3c@dxdmail.cc>
+Date: Thu, 24 Dec 2026 22:16:57 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,43 +57,74 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] MIPS: rb532: fix RAM base/size detection
-To: Gabor Juhos <j4g8y7@gmail.com>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Phil Sutter <n0-1@freewrt.org>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261224-rb532-fix-mem-detect-v1-1-78cc15b01cde@gmail.com>
+Subject: Re: [PATCH v2 5/5] Input: s6sy761 - add support for ST FTS1BA90A
+From: Nizat Mikayilli <nacht@dxdmail.cc>
+To: David Heidelberg <david@ixit.cz>,
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+ Henrik Rydberg <rydberg@bitmath.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+ Andi Shyti <andi@etezian.org>
+Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, Paul Menzel <pmenzel@molgen.mpg.de>,
+ Lukas Timmermann <foss@timmermann.space>
+References: <20261224-b4-s6sy761-fts1ba90a-v2-0-f6aa24a08f4d@dxdmail.cc>
+ <20261224-b4-s6sy761-fts1ba90a-v2-5-f6aa24a08f4d@dxdmail.cc>
+ <66162021-5aa7-4b6f-b111-af68784b4613@ixit.cz>
+ <32e1eeec-6e3f-47d7-996a-ffa3ee75f101@dxdmail.cc>
 Content-Language: en-US
-From: Florian Fainelli <f.fainelli@gmail.com>
-In-Reply-To: <20261224-rb532-fix-mem-detect-v1-1-78cc15b01cde@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+In-Reply-To: <32e1eeec-6e3f-47d7-996a-ffa3ee75f101@dxdmail.cc>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Authority-Info-Out: v=2.4 cv=Arh7T+9P c=1 sm=1 tr=0 ts=6b2d8bcf
+ cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
+ a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=IkcTkHD0fZMA:10 a=MKtGQD3n3ToA:10
+ a=1oJP67jkp3AA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=fajnDIswKVxD1YtQT70F:22 a=_Rz6fQ0WGzhFMRq6gyht:22 a=ieBkkJByFytZHkWINmIA:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: NIZ5bTro4Stn5H-Xtt7HIK6-fm1BRuUW
+X-Proofpoint-ORIG-GUID: NIZ5bTro4Stn5H-Xtt7HIK6-fm1BRuUW
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA4NCBTYWx0ZWRfX+Nd4uDX8SjNX
+ JPsto33LVf/4Ng0IM9Aj4nzPA+FyDWaEoSs5ErsstEbQe+WpeHWSYBqlrQYMnr0i9U0LyT1Pt72
+ OALcPAuf4IrLjYiXO9m0aNh073YqUVwaKB82AjoCIffNP3vxrrGvNotDChazywTvi1Jd73IBIMb
+ Pn8dz+lTlEFNV1K+zM/BFm3i8kfUFtVgnqq2XgpXR3+ils8IVUkhRCswi6kB6O29GNHORVReuDz
+ +hHRFy9eEdrNG1XZ/WNQB9UlEwCfx0EkyL01PB+9sIp0q4YX9bItHU84ftxSFuKU8j1neduKM5G
+ 6eQA8cccSnK3fqUkx15AMxzWxSsSeYhHoUuAshbmkK7I2bqkGPiK9z2CwzSNEY=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA4NCBTYWx0ZWRfXyoTNByadH0yK
+ xXP+BHKMArxfjMLcwIGWpUIQEjXO0NscDw2f/1u2mICrqxheps46MO056WiyGJcUk0qGAzvYV/M
+ u8SyMUZ5oCkFSjs4bIlfGV4cijDFGyE=
+X-JNJ: AAAAAAAB5mgWGBOnPgK6iHMRo3nJZmIt2GB75er/ctwslXrolEzyR6c0Ya8sUKl9ushtZg
+ AWJOGZ9kvZSxEhru7vk+MaxG2LTkNuLrABIFo21S8uKzFwIlLqA56VL2SF5ZyZaO5cZPKv
+ AdM3HrlMc78TZAMyhfFCH7aB5sTAYozKCwFWWhQ4n2Q1g0vJEPn0cRENybrjZS6RPgDyHH
+ EFJSUPH2ERHMJ9Cjh5AD2WkTWLnoc3jJg0i8h7UHJF8R0r5lJaE0VcpIcQNb3nOuu0uBxB
+ 65xBCqtfMcwKE/fnsJIQGBIoRUl1kosoRw7RUYTH7UuIRT5h6+BDtuuAmQrT+e/S3CyGdw
+ 1KTEkVjP3R8PkBeHyWxaluZ/q8rpflAN6SwAHE/Ov6os+zM9Hi35IlkJTSeRPn74VyqVb5
+ R52eWa11JNid+//XvQ97zc6fORa5JAbs8rqGD+c7pZqB1cfAmC7WQ+rX6GsaqosfQlcQ3J
+ sBB1MTCCQe2s3BOBij+2Dtk7CT7PCPiBfLmseuQ/ewNB1Y8G+FoWnS0ef3w0kaWzvhIA8C
+ 0BdYrjZbuDzM9j/vEdEu99a+5OvFQe/AC0A/KkaUZyGKAsuw/K5n33/QEP/SuwuFNR6C4t
+ 3Yhq5YgzHJrL3RgaMgvO8VuwzrLQ+pob1rcAlmZZsr29SxAT5yYTvlKTdkwNkXxmt1j0Z3
+ ST+iO22jObj7Oo8CQresm90TCwMGk9kyjJb1Xl2zmmdB/Y/ThszzPMzSgnU6vL/sMizBFz
+ oAOzNB5PJvkqlutQhXg4qUzr1xV+N3p7zCs5rqVp4O33WHCegqP9gnjAFn0rF130zKy2JN
+ Awv/2w1bvONKUSNn+lY+quXnOTXTJ0pjTJW9b1HQIgJKYnWa694q8iB0PRC9f5PcdxT/Bh
+ 0rpDNfYQDAPIHtbmD2sFxb2jq1LsZ/5yp15fvOlLCAGOvvnWisYGLoK+PSz2JVMNA7Ahx+
+ nRvtqGRPX8KNcx1k9v6XtsOFzrmgFPFKUrsUHzPbJSO88YTF2qy4BuZlawrOW/xaUz1I8B
+ dNds71wC8zc1FsOghUKkDM3+0pNHcAQysYLkhC/rVFkyIFLouT+hmMtGlyf4nRvbVFpx1r
+ UpWRBDw4qjakSI7TghItLExdc4FUDPV5koCSJvvscInECJ4v8WJoI3sN6UA2/3hhFW15MN
+ aDxfuv0VmODIqUsFBYcGDUXLOwHdI2/QaXGyN7Rnrkz0qPn2j8LXCN9Eg27onTeZHBktu2
+ RNiZNjO+IezAKk3lgP1x8AZG0bzcS8r/dlyek3HE+kRX4hNBkuHj+7XsJZIiNX1ZNju8+R
+ Mi1wc3ODiemzbFhMZaZBcDiV5xBJ1JHtNLSA7aqKkGjzMu64JDQLRxWrC3icq9FzW9kgR+
+ en+PrUVIrI4437KpaYDvr5M6SfyIFQ==
 
+Hi David,
 
+> For v3 I'd wait up to 500 ms for the chip to answer, and then up to 100 ms
+> for the boot event. Would that work for you?
 
-On 12/24/2026 7:37 AM, Gabor Juhos wrote:
-> The RB532 specific prom_init() function tries to determine the base
-> address and the size of the available RAM based on the actual value
-> of DDR controller registers configured by the bootloader. However
-> instead of using IO accessors for reading the DDR 'base' and the
-> 'mask' registers, it simply casts the remapped IO address of those
-> registers to a 'phys_addr_t ' type and uses that for calculating the
-> RAM base and size.
-> 
-> As the result, it always registers a memory block starting at address
-> 0xb8018400 with size of 0x47fe7ffc (1207861244) bytes which is simply
-> wrong.
-> 
-> Change the function to use the readl() IO accessor for reading the
-> actual register values, so it detects the configured base address and
-> memory size correctly.
-> 
-> Fixes: 73b4390fb234 ("[MIPS] Routerboard 532: Support for base system")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Gabor Juhos <j4g8y7@gmail.com>
+One correction. VDD only stayed on because of regulator-always-on in my own
+device tree, and that isn't needed. Without it the boot event comes after 21
+to 29 ms every time, also after a real suspend.
 
-Reviewed-by: Florian Fainelli <f.fainelli@gmail.com>
--- 
-Florian
+So one wait of up to 500 ms is enough for v3.
 
+Best regards,
+Nizat
