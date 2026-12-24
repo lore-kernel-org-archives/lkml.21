@@ -1,69 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.51.188.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798140259;
-	b=oXxov4Yau7yI4+C2umTpCz3+sAmKuRmjA/EyXOVrgUYrmpawOc6FzuLiIakXq+JvS2gH
-	 sW19L7Uw20GCGER7H+xDNQtf8KGmIheHDoVpwwAE8oHUsuFztisYXI9UkE7SGjojMOIfW
-	 Pxskqn6i93YziFI1TF+AtNT2L566kLRPdWN6W52ssjAqC9TT2Nxwmj0eWmQb/LrsgUhw4
-	 cv+IsQLscmr3UNcg4vk2FjJNjAz9IJzhSojmglE3W5VF+gaMF6qF/j2Yqchy/M7crJi6/
-	 6rCw9q1PIu03zOE+fonlr3VHAhpDr5TtaPPc46lD1Gttk9Fo+NsIt++odESoMAHg+Jw==
+	t=1798140661;
+	b=d+PHCb3Ff9WJkcwByZXEuVJxnaBJ7MgbIh1OoYBrAv5wvhv2ZDWuQxj+leQ13KaxK6Aa
+	 cuKvvpxIRzQ74avVXndwHmgsiNztbSZVTIZT6664I9XxJLrz+uZbURJer8Pe0D+He4WLR
+	 29Eg34ufubFTemYJwG2Z0nci0S6/a+0v4ywjM6AqeNaZiS+HieN4nnY2mjtILlHgQ1A3s
+	 o7KBQiwVDc/0yGhq2pI2s5thd6Z0qhMRCRrdrO9Z0ddE2yjjxXItvGrFX6mJaUvVqJFZ/
+	 09PAeLpqXRiIAgZqtS6kZd31x43EPy9Y19QLLX6Rc3H8bTdFABscyJb/HOCnzEQxelA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798140259;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
-	 Date:Message-ID:References:User-Agent:MIME-Version:Content-Type;
-	bh=Jn0K+fudUzjIPf+5yoLgDWOqHPfQRm5RoumGBl07X0c=;
-	b=wM4oJKQnEB+4Ek6FXz6EXQsApl3Gj8l02nt4MOoMV0dQ8I08ghnzprTYObXvTq5ehu06
-	 xZWrGsYu1qaw+kStQDvjE2pedBYfc/V6zSp7yTs60Uv44wGHaHfyBUjbQGGNS6+PcEsTt
-	 HeFQYEFGedeLnLKjpQHKPgSjTOdhewej3EhKATr96xmdbNhOeqhDDfn0saRJge3R1oR5R
-	 i3u3zCf+87PCtHQd5kZQEeQr5BUh1+drpKn+TKYUhyu5HXRjQvQbPQiyp6ZNWJl1G2bzg
-	 Cvp3jRR2mWArXiairZ9qVBITO/E/I+4Pf/wMiBRUauF2bzozTFbwFqv0CrIb8kIwMfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798140661;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=CCpK29BwTu4TSd/TnHhlIxhi0TT1kV2Ed81Iqsk7FDo=;
+	b=1XDRTjeeAOAgr10hNlfRrNMr3/hVwJIvEOsrMcUhJjS9HcJcS5olR4D7DUw0oCYs4JdW
+	 bVTKOm/nKHcpx8skpcwOVSAtcEnATL7xUA319wcTwCajLtDEPGZdltODCifzrb4O5K5Rw
+	 wg8WaI9LWYo0Z0FqarhxT1xXL1kcK6SqJkkawqsOcmNqzzNF6Rq8TVABGRf0FK7zkIFgz
+	 7XPOo7jWqO4coqJINi1tWwbibOM1MaODdWd/q/mDpbnK2EsE2Hq4Ol9hVJnJcqS0BnYV+
+	 or5ZIgqxUyP8GRPymh0mrO3wRGL2FiwaPrkPCHIqouwxagm3cMk5o+HV/gWHwd1whew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gnu.org;
-	spf=pass smtp.mailfrom=gnu.org;
-	dkim=pass header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=d+iCLsJL;
-	arc=none smtp.remote-ip=209.51.188.92
-Received: from eggs.gnu.org (eggs.gnu.org [209.51.188.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KgluKewc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB254606A31F;
-	Thu, 24 Dec 2026 19:24:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB254606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gnu.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gnu.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AE5A606A31A;
+	Thu, 24 Dec 2026 19:31:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=d+iCLsJL
-Received: from fencepost.gnu.org ([2001:470:142:3::e])
-	by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
-	(Exim 4.90_1)
-	(envelope-from <j@gnu.org>)
-	id 1xgoQD-0003d7-GK; Thu, 24 Dec 2026 14:24:17 -0500
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=gnu.org;
-	s=fencepost-gnu-org; h=MIME-Version:References:Date:In-Reply-To:Subject:To:
-	From; bh=Jn0K+fudUzjIPf+5yoLgDWOqHPfQRm5RoumGBl07X0c=; b=d+iCLsJLVS3p/WM6BbMK
-	utFu9FQv5g5qieA3v1UhqTPkesqKw1kEhVqhN/nKYSISDzHSeiJEP/W3NtDCfT2Wa9M6moEwOMDSa
-	Sq2qdSaO9iJC6G+vnnTLKGAgSwgk1JYrJyOG0I4ry3Fnii8UldhZ50qGl3xDxkgh6OYYB4unJqeL2
-	NYVbmPYd8LHbOk9HOJTPr2bdw75Lt3uCUGmeLEL9ZGgHHHNBk6qJAhHaIJrhXqZgCCGe0J+I+0w9q
-	egNEy+/qX/9nG5c31NX23lYUdjbU7VTvfMwKT7NYpTOWNiv4vnHT+q3qtGpyjohSV4AeWmuymkYhS
-	4e1B4FbSHzKkdw==;
-From: Anush Veeranala <j@gnu.org>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-    Maxime Ripard <mripard@kernel.org>,
-    Thomas Zimmermann <tzimmermann@suse.de>,
-    Helge Deller <deller@gmx.de>
-Cc: David Airlie <airlied@gmail.com>,
-    Simona Vetter <simona@ffwll.ch>,
-    Rob Clark <robin.clark@oss.qualcomm.com>,
-    Scott Wells <gscottwells@protonmail.com>,
-    Craig Andrews <candrews@integralblue.com>,
-    John Mehawej <john.mehawej@gmail.com>,
-    dri-devel@lists.freedesktop.org,
-    linux-fbdev@vger.kernel.org,
-    linux-kernel@vger.kernel.org
-Subject: [PATCH v6 3/3] drm/fb-helper: Keep blanked outputs off across pans
-In-Reply-To: <cover.1798137943.git.j@gnu.org>
-Date: Fri, 25 Dec 2026 00:53:27 +0530
-Message-ID: <25758dd64b9ea382357863a8bb40499a023e2334.1798137943.git.j@gnu.org>
-References: <cover.1798137943.git.j@gnu.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KgluKewc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5FF51F000D9;
+	Thu, 24 Dec 2026 19:31:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798140661;
+	bh=CCpK29BwTu4TSd/TnHhlIxhi0TT1kV2Ed81Iqsk7FDo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=KgluKewcuxptsdTV/9jJAJyprj6EbuACC77gA+vCwuw/feBtbMdOaQciCv71KxukM
+	 r0jNcb2Yqs6reZr3NurR/SK8xkOTKB92fp9U7pfhlg97ixZWw3EAORJLoprSsO2w1T
+	 Qgzizj06WM1U7YacJeZ75/zBo7Ah3PGWGnMSJn6gLDP1xYWnKIBUASw707VuqqI3fj
+	 sojtSgVCkjMxo1CMWfYq16F3ycwltawDLVwAmTrVwFYJKW4Pc+/zS2CNFhjOq7ttsn
+	 t1gJVxlXdpey+yq2WxAlDRBCylVW4CkWh+JCU+3rrabua99/Acz6TR77EC0XCfWgEx
+	 ZcVEz0kuoCt3g==
+Message-ID: <sashiko-outbox-287656@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 33/33] MIPS: Allow to enable PREEMPT_RT
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?VGjDqW8gTGVicnVu?= <theo.lebrun@bootlin.com>
+Cc: linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, linux-gpio@vger.kernel.org, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261224-rt-mips-preempt-rt-v2-33-be8ce9341ef3@bootlin.com>
+References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
+ <20261224-rt-mips-preempt-rt-v2-33-be8ce9341ef3@bootlin.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,83 +60,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Date: Thu, 24 Dec 2026 19:31:00 +0000
 
-On atomic drivers, a pan commits the fbdev client's modeset with the
-CRTCs active, which lights a blanked fbdev's outputs without telling
-fbcon. fbcon pans on a switch between text consoles, which doesn't
-unblank the console, and fb_set_var() pans after each mode set, so
-running chvt is enough to light a blanked display until a key is
-pressed.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] mips: preemptible smp_processor_id() in switch_mm() under
+  PREEMPT_RT
+- [Medium] mips: vpe_module_init() calls sleeping alloc_vpe() with IRQs
+  disabled
+- [Medium] mips: NULL get_irq_regs() deref in tx4927_pcierr_interrupt()
+  on RT
+--
 
-While fb_helper->dpms_mode isn't on, check the new offsets with
-drm_client_modeset_check(), so that offsets a CRTC can't show are still
-refused, and skip the commit, leaving the offsets stored in the
-client's modesets. Committing them with the CRTCs inactive would need a
-drm_client_modeset_dpms() for callers that hold the master lock, as
-drm_fb_helper_pan_display() does.
+commit f1e88b6b20f7c89013f17177b0d1ba3263dc7a7d
+Author: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
 
-Claude Code (Claude Opus 5.5) helped me identify the cause and write
-this patch and its description, in a session I started to find out why
-a blanked laptop panel stayed lit.
+MIPS: Allow to enable PREEMPT_RT
 
-Fixes: 1edf0269f02d ("drm/fb-helper: atomic pan_display()..")
-Cc: stable@vger.kernel.org
-Signed-off-by: Anush Veeranala <j@gnu.org>
----
- drivers/gpu/drm/clients/drm_fbdev_helper.c | 14 +++++++++++++-
- include/drm/clients/drm_fbdev_helper.h     |  6 +++---
- 2 files changed, 16 insertions(+), 4 deletions(-)
+This commit selects ARCH_SUPPORTS_RT for MIPS, excluding MACH_DECSTATION,
+PCI_LANTIQ, SGI_IP22, and SGI_IP28.
 
-diff --git a/drivers/gpu/drm/clients/drm_fbdev_helper.c b/drivers/gpu/drm/clients/drm_fbdev_helper.c
-index 003609aa9..8dcabfbd4 100644
---- a/drivers/gpu/drm/clients/drm_fbdev_helper.c
-+++ b/drivers/gpu/drm/clients/drm_fbdev_helper.c
-@@ -1285,7 +1285,16 @@ static int pan_display_atomic(struct fb_var_screeninfo *var,
- 	dy = var->yoffset - info->var.yoffset;
- 	pan_set(fb_helper, dx, dy);
- 
--	ret = drm_client_modeset_commit_locked(&fb_helper->client);
-+	/*
-+	 * Keep blanked outputs off, leaving the new offsets stored in the
-+	 * client's modesets. Check them now, so that offsets a CRTC can't show
-+	 * are refused here, as a commit refuses them, rather than making the
-+	 * unblank's commit fail and leaving the outputs off.
-+	 */
-+	if (READ_ONCE(fb_helper->dpms_mode) == DRM_MODE_DPMS_ON)
-+		ret = drm_client_modeset_commit_locked(&fb_helper->client);
-+	else
-+		ret = drm_client_modeset_check(&fb_helper->client);
- 	if (!ret) {
- 		info->var.xoffset = var->xoffset;
- 		info->var.yoffset = var->yoffset;
-@@ -1327,6 +1336,9 @@ static int pan_display_legacy(struct fb_var_screeninfo *var,
-  * drm_fb_helper_pan_display - implementation for &fb_ops.fb_pan_display
-  * @var: updated screen information
-  * @info: fbdev registered by the helper
-+ *
-+ * On atomic drivers, the outputs of a blanked fbdev stay off, and the new
-+ * offsets are stored without a commit.
-  */
- int drm_fb_helper_pan_display(struct fb_var_screeninfo *var,
- 			      struct fb_info *info)
-diff --git a/include/drm/clients/drm_fbdev_helper.h b/include/drm/clients/drm_fbdev_helper.h
-index 5debf6a4e..6826cbe37 100644
---- a/include/drm/clients/drm_fbdev_helper.h
-+++ b/include/drm/clients/drm_fbdev_helper.h
-@@ -191,9 +191,9 @@ struct drm_fb_helper {
- 	 * @dpms_mode:
- 	 *
- 	 * DPMS mode of the last blank request, or %DRM_MODE_DPMS_ON after a
--	 * forced restore that committed. On atomic drivers, restores that
--	 * aren't forced keep the outputs in this mode, as nothing tells fbcon
--	 * that they turned them on.
-+	 * forced restore that committed. On atomic drivers, pans and restores
-+	 * that aren't forced keep the outputs in this mode, as nothing tells
-+	 * fbcon that they turned them on.
- 	 *
- 	 * Protected by @lock, but written without it during an oops, so read
- 	 * with READ_ONCE() and written with WRITE_ONCE().
--- 
-2.47.3
+> diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
+> index 92d6c4f090c2b..a62b4d4f0e9d2 100644
+> --- a/arch/mips/Kconfig
+> +++ b/arch/mips/Kconfig
+> @@ -26,6 +26,7 @@ config MIPS
+>  	select ARCH_USE_QUEUED_RWLOCKS
+>  	select ARCH_USE_QUEUED_SPINLOCKS
+>  	select ARCH_SUPPORTS_HUGETLBFS if CPU_SUPPORTS_HUGEPAGES
+> +	select ARCH_SUPPORTS_RT if !MACH_DECSTATION && !PCI_LANTIQ && !SGI_IP22=
+ && !SGI_IP28
 
+[Severity: High]
+Can switch_mm() run preemptibly on PREEMPT_RT and corrupt mm_cpumask?
+
+In fs/exec.c:exec_mmap(), task_lock() is a sleeping lock on PREEMPT_RT
+and does not disable preemption.  Because MIPS does not select
+ARCH_WANT_IRQS_OFF_ACTIVATE_MM, exec_mmap() enables IRQs before calling
+activate_mm() -> switch_mm(), which reads smp_processor_id() too early:
+
+arch/mips/include/asm/mmu_context.h:switch_mm() {
+	unsigned int cpu =3D smp_processor_id();
+	unsigned long flags;
+	local_irq_save(flags);
+	...
+	check_switch_mmu_context(next);
+	...
+	cpumask_clear_cpu(cpu, mm_cpumask(prev));
+	cpumask_set_cpu(cpu, mm_cpumask(next));
+}
+
+With DEBUG_PREEMPT this triggers a preemptible smp_processor_id() bug on
+every execve().  On SMP, migrating between smp_processor_id() and
+local_irq_save() programs the new CPU's MMU context while updating
+mm_cpumask for the old CPU, so later TLB shootdown IPIs miss this CPU.
+
+Moving smp_processor_id() after local_irq_save(), as drop_mmu_context()
+already does, or selecting ARCH_WANT_IRQS_OFF_ACTIVATE_MM would close
+this race.
+
+[Severity: Medium]
+Does vpe_module_init() call sleeping locks in alloc_vpe() with IRQs
+disabled when MIPS_VPE_LOADER is enabled on PREEMPT_RT?
+
+In arch/mips/kernel/vpe-mt.c:vpe_module_init(), alloc_vpe() is called
+after local_irq_save(), dmt(), and dvpe().  alloc_vpe() in
+arch/mips/kernel/vpe.c calls kzalloc_obj(struct vpe) (GFP_KERNEL) and
+takes spin_lock(&vpecontrol.vpe_list_lock), which sleeps on PREEMPT_RT.
+
+This triggers sleeping-in-atomic-context warnings at boot/module load
+and can hang the system if allocation or lock acquisition blocks while
+other TCs and VPEs are halted.
+
+[Severity: Medium]
+Can tx4927_pcierr_interrupt() hit a NULL pointer dereference under
+PREEMPT_RT forced IRQ threading?
+
+Both tx4927_setup_pcierr_irq() (arch/mips/pci/pci-tx4927.c) and
+tx4938_setup_pcierr_irq() (arch/mips/pci/pci-tx4938.c) request
+tx4927_pcierr_interrupt without IRQF_NO_THREAD, so PREEMPT_RT forced
+threading runs it in thread context where get_irq_regs() returns NULL.
+
+In arch/mips/pci/ops-tx4927.c:tx4927_pcierr_interrupt(), regs->cp0_epc is
+dereferenced unconditionally under the default TXX9_PCI_ERR_REPORT action,
+crashing the kernel whenever a PCI error interrupt fires on TX4927 or
+TX4938.  Checking regs for NULL or adding IRQF_NO_THREAD would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-rt-mips-pr=
+eempt-rt-v2-0-be8ce9341ef3@bootlin.com?part=3D33
