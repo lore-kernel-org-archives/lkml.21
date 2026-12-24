@@ -1,97 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798090497;
-	b=OrsrN81SrTor5ydgM0Q6ebXBYbDPjrd5uwWoIJnXM3OTJMgtMO91Q8anq3bsb2ChJ3mO
-	 j8f+nabUv43yF6qxPcpyFI6g7XBp6zO4TRsj7RFMhUzW/32VS/wrYZQXSQVuw7P/5+hWV
-	 DLEX/6Y+KorKnf+8XufvY98ZNaPjbqLKCZEyoDmPbWsyszdfMOXTHOWFbKXX0wvUwxeOi
-	 VGt9a/xb6/vcGOkgmChvGckdUAgwyTvOwJPHOd6HK0ZipKsM8yjype6YPs3rkXJDI32u+
-	 8c/N7D/2hUHWgOg6p4eKxdAPR0m3My0/LTuy0P3QSGYINIZSfAyyFEc/ebzESKdCgVg==
+	t=1798090767;
+	b=Vq7B0xpOZ9rQreaDiM3PjIK4kDNgzF3lvJVy4tlkVolcWHPc++B2gHyJlJeFOjfm765q
+	 tSJ+fUd8w7W1nyH2lB1/n7Q2F/rtH8DM6KdMYtjRBhPwP9D8xCUtEkX8wxcLNY7JGz9+Z
+	 GoQ8jFKwXT9p8NnuW8Vu46PKseLuFEWV1Hb89F7H73zlWsrM6eEogkdRzzy7ByKjynknF
+	 5vetVVnvaz06UMeBT791E4/LJYpn3EwZmH6y2LQ42rSK1jHDBu0AiTnvgwUNZnGsc0HzY
+	 1w7PG2yehJbpvqQsYkfKodmxpZrU8o1NoCUre6OVOrvoVIBYZkFvN6VAVlFPExWAoGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798090497;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=vrF0Z5ZJGcHZ5BmyGAgfktXxg0aC5fQRGlS7PeVikUg=;
-	b=AlH7kNqkJ9M0dQBqKMZl5qLSlplZI2LwJ10BLcFVuHFUkNj/9BoMusm3dpMFr0MDcqQN
-	 qWKueEPMvZViib/ZDxogZ9utljl9aVgj25tNt8iW/drbnakDuoWmc7art6AVj+BDLkEUa
-	 frlZ40lnFwRQy5IfS2ZNwlg1X37hxD4ModNEOpcpjcuNZKd/zXGHbS8rI9bP2Ttara0Al
-	 LxLlToibd7crcO0qFPyX+hcAOEHdaAiKql5b6KTHb+10VEos9qMGh+ZWGDOtxKjtKO6MF
-	 G0gdEiTnSAcZYlgqo3KjZ2XxCz+wZdzG2QfGZHTuvqztl9i69DpL0KdZl7IA263HTWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798090767;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=QGbe4anyF73v2R+X0m7MDIqBm7n+BvwIw73OtqvnrHU=;
+	b=UTaJ2Tr0vHYWevUJThR0aFVjnA2DySQ/0Kq6wr7k+LN0yuMl79opTBvEg3gn6aSfVUFI
+	 /UVTbtAAuzjHnm1bkWFs6TiN+ONGXrLbeOee8ZpjdvdIz7glTxxntJrdFtSXmG8i9nbtz
+	 mthroPkjeLEfvEUTPRdbHxvqE2fDuud4fKohtKL+o/mEHSk20ShIWe8hUajIhJT/QzhOH
+	 eKk4wy10h6MWhri0DJm3WMNH5+JDDD7Zdtd5IRCdSov7YY8p+fhmOtRafQUhfXpo14goI
+	 7Uet88gpJhLA0fSzZqjOnft/CEqlWtPzDXJurPe+y6qWXmdA8AA1LW+RbwsKX8eiaoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="ZoD/DUbc";
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xk+K7UeS;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07906606A31A;
-	Thu, 24 Dec 2026 05:34:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07906606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C3EA606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 05:39:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C3EA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ZoD/DUbc
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5ULic1461823;
-	Thu, 24 Dec 2026 05:34:49 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=vrF0Z5ZJGcHZ5BmyG
-	AgfktXxg0aC5fQRGlS7PeVikUg=; b=ZoD/DUbcNfDCs/mZ07ImcnyLR+ee1wK2F
-	GXtrbv1PrdkR3+zmeCXc6lSwqFtViCl61E67HExd6zIauHh/9feVTWh/Mt/gc5XT
-	Qsgl/pkaSAlE4e3FzoB/fXM9QMdga0qXdiStk/TehIs0TGMKLSZm/rqMH6EpI+bh
-	nZopNJ8b4HscW2unyeibU/xze/AKhjQY1W9mx8UIvATXlwe5qzY4Lm1sLTNw+4CW
-	dPAFptdTVMlzQFjrbfJIFuFV2miAKR3tjAJS7yJxc9tjOFcCyhHNNUbNXc7KzNX3
-	thyvPtH8yfuApuP+SrDNPis3MYpe7mkEr482Pa/7Z2kiP2eAj8W1A==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkmkmtqh-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 24 Dec 2026 05:34:48 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5YTcW2635486;
-	Thu, 24 Dec 2026 05:34:48 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jrctgjwk7-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 24 Dec 2026 05:34:48 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BO5YmZl14418524
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 24 Dec 2026 05:34:48 GMT
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id E992058058;
-	Thu, 24 Dec 2026 05:34:47 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8E88C5805D;
-	Thu, 24 Dec 2026 05:34:41 +0000 (GMT)
-Received: from mahanta-jambigi.ibm.com (unknown [9.43.108.104])
-	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 24 Dec 2026 05:34:41 +0000 (GMT)
-From: Mahanta Jambigi <mjambigi@linux.ibm.com>
-To: Weiming Shi <bestswngs@gmail.com>
-Cc: "D. Wythe" <alibuda@linux.alibaba.com>,
-        Dust Li <dust.li@linux.alibaba.com>,
-        Sidraya Jayagond <sidraya@linux.ibm.com>,
-        Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
-        Simon Horman <horms@kernel.org>, linux-rdma@vger.kernel.org,
-        linux-s390@vger.kernel.org, netdev@vger.kernel.org,
-        linux-kernel@vger.kernel.org, Xiang Mei <xmei5@asu.edu>,
-        stable@vger.kernel.org
-Subject: Re: [PATCH net v2] net/smc: reject CDC messages after connection teardown
-Date: Thu, 24 Dec 2026 11:04:39 +0530
-Message-ID: <20261224053439.95347-1-mjambigi@linux.ibm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Xk+K7UeS
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38acbc73b74so2641122eec.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 21:39:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798090766; x=1798695566; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QGbe4anyF73v2R+X0m7MDIqBm7n+BvwIw73OtqvnrHU=;
+        b=Xk+K7UeSOroqjoQlahsZqo224D1P61CBau8GSvDQg2VODxAXcCDh6yqgQWuGspOQeK
+         Qcry8kAC0HLag1K3SJuNS66YYK09ieZtgm9PD5SnIovpJfJFYSszfMn2+k/yb3I77M/H
+         rMLYiCkoQKaUEnpd2jfosdUu5KxSxBs8xFur5FNmj0FEvjB+HTSewkNF3sMg/bLsbqvh
+         2ieNfPQSjVyi7LmxT5ghtzT6ETAMsG26657yxz0Mg3MNPy74x74F8a1P9nyLQ2wX6m9h
+         loH2b9zfu4DkwEW62JCe4eiRLbK8iTn08P/WWJNydChavgx3fy0k2yM+3wRy7ADNfHx4
+         1m3A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798090766; x=1798695566;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QGbe4anyF73v2R+X0m7MDIqBm7n+BvwIw73OtqvnrHU=;
+        b=DH0zk0VaswkajIclfp/63nru471mVKxFgwf6MeadsJSNh0aix7+3zoEP2hf88p7haW
+         jTAbJ77Cbj/hDcUsQ2PNJw59sqQ0fF0QeppGr9vorKLG4PhFWIGPmyAIxdUC3C2Atkns
+         V7AHRj6fYifoaDzla+/w9TFa8/uMExksv+k0RNhBB9+rt6Wd+tUKd53aGXoL3mNxHvoD
+         4r9S1zAsjBG3W+3T+wUoDXAaUgS/KltLwjST252QJ/upwQL6DS8Jerc+odPhD630Ba25
+         YZ9o+vjjPtvGoyXXw8NyvY6b5ZozUj1mPxX275QC5CZHTPEvzG2/ztxbkYXY2F5p1rTi
+         Liyw==
+X-Forwarded-Encrypted: i=1; AL+hErEGQjst6NZlwhyJ5gEOalz5/sJRcfM20G7XF9Xk+2FPh5gTg7jgySPeMo/tzgsce2q0HOYJgEKV7U47j4Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uED6h06FSp5EIsAGnb+KPLv/kH8pIwY+w+P0ywB8oh7NJ2Q5STL
+	G22yPOC0iPy3yOXHTUEtO5TLPlDl8rTTH6LIR+/RXW9K81DN/IxgySAV
+X-Gm-Gg: AZFdTZcg9XO7uDXNWhXu+lzfuC2G0adkaN1dOU5Q6uBSIKGlTFNCKLDqc5mdwvspD54
+	LZ3hhl/L+qn/8gB/O3ZVYfKfkK9DMkd/bj0nJ1ZmhVOvB/J6baU1i2paeJ12I4VVSky7RsZ32xC
+	5T4jhQ+TukjbAivVDdx4MFWq+blxb2mIoiXjt/1oWp2IPGnmS8cDwoqrFvM+Y/CXmDHAP36iCow
+	UwZG2yWZOSxRSUIIkWrxZrTM9+muVAML5jdMtZQSBwww1bDo2y+wNENoo1W/F9ZlvHvXKlMiurP
+	CooBUyy3YuAFxWdyuGg5HWzVwwPQtpUll57xxHR2vklMuPim5rBlljb6Cl2khpnXlXSyCjyGs8K
+	PiWqnHMpKHhcUEzmfk6CVGOnJTM0bHJH+QvoEhmwOPO+311w2pNx2dPZjgIAmtDn2qIqY8SrOq8
+	ecRc9gKMJsB28Jq9QL/GmM+FoJqd2r0t7W/JdWHDtRnTjhbdTAZC7HKadZhU8KrCrR1q3/bEFJu
+	FSVwzeXfS5V+hjJPWSyy8bAeJyfQrXuFOATVhDrkii3fKgxfEKXy0XvVQnjlEF6Xnh/GSrZ1XrG
+	R3rfhdFC9jLB1JHDNy6EDdfgdKwFcPYiGILA18XqNWCqsE0Uzk4F59LGNf3/S3EnwTllLgzJMFi
+	b4Zsh+IsM+CEQBhE=
+X-Received: by 2002:a05:7301:408c:b0:381:5fe2:a079 with SMTP id 5a478bee46e88-38b181e7731mr12270924eec.1.1798090765622;
+        Wed, 23 Dec 2026 21:39:25 -0800 (PST)
+Received: from localhost.localdomain ([128.14.31.132])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d217346eesm1978305eec.2.2026.12.23.21.39.23
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 23 Dec 2026 21:39:25 -0800 (PST)
+From: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
+X-Google-Original-From: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
+To: Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v7] cifs: reject large encrypted READ response for sync mids
+Date: Thu, 24 Dec 2026 13:39:20 +0800
+Message-ID: <20261224053920.47937-1-zhuruofan.zrf@alibaba-inc.com>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261223190050.2063989-2-bestswngs@gmail.com>
-References: <20261223190050.2063989-2-bestswngs@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,63 +100,170 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: -gfkLRdkT8sYwlbgqLVya62ZFT2x_H7G
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAyMSBTYWx0ZWRfXxFe+ySSAOBjM
- uuIHW7SfEDC87nxYYvNnL+qZexCZIvQwc95CX+tlmHSdCmvwFXhcHa1phIGqsLEUjlA3OwFUXKx
- ZnGTBAtEGWJQce0bzIF/sgCV3W3OyNA=
-X-Proofpoint-ORIG-GUID: _GzCgUeZa6C8whsE23BoEShA6AOTC7Yy
-X-Authority-Analysis: v=2.4 cv=W5mtxhWk c=1 sm=1 tr=0 ts=6b2caef9 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=RzCfie-kr_QcCd8fBx8p:22 a=A3MlXXJNmTKIc76MHysA:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAyMSBTYWx0ZWRfX/O+c7MXEPiSv
- aF4HK1ct8C08LU3i0hKTJ7kxKJVH6Q38aLpUQ9Z7gt8q1IzAT0x4qfz1EsM50RlbqPkxbP+goJP
- I35tSq7gC6N+xvm5jRrMQrOMJnNu2Q6UqUWQFWHgRErGNLoh3UjmUkxeHFD9TnWjsOrBXCg3mzk
- lYgGjf0LHC2Z2n7buaguXLLqI+p/8uwZofLFt3kGVONNB6x1/zAV9KkyV3yoZ8YI6jzBUSANRPZ
- twTqmO6PMduvwNRcJTFIv3M4T7rexBwL4sUq80doD+pirP9hPBhgh3HH7iwn5YeDbBN8zHhemfI
- eB5Z4GABVAx1NDMGYT/L17Ch5wlp2maxQyyItSOaxOYs9R+EADm+TU1AdtFGjQIX+m39kYZtGHK
- Sw0qFrhSvkSe2AjolDXOFxAbZJZwqv/D8xmqmO7IGn0wirJZH+7RnZEDxW/fZNnWtm6Ds1TkD1+
- 7g0yUw/FaTTvbAujmkA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-24_02,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 clxscore=1011 impostorscore=0 priorityscore=1501 malwarescore=0
- adultscore=0 lowpriorityscore=0 spamscore=0 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240021
 
-On Wed, Dec 23, 2026 at 11:00:51 -0800, Weiming Shi wrote:
-> diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
-> index 32d6d03df321..499a2473b79b 100644
-> --- a/net/smc/smc_cdc.c
-> +++ b/net/smc/smc_cdc.c
-> @@ -428,7 +428,8 @@ static void smc_cdc_msg_recv(struct smc_sock *smc, struct smc_cdc_msg *cdc)
->  	sock_hold(&smc->sk);
->  	bh_lock_sock(&smc->sk);
-> -	smc_cdc_msg_recv_action(smc, cdc);
-> +	if (!smc->conn.freed)
-> +		smc_cdc_msg_recv_action(smc, cdc);
->  	bh_unlock_sock(&smc->sk);
->  	sock_put(&smc->sk); /* no free sk in softirq-context */
->  }
+receive_encrypted_read() and smb2_decrypt_offload() assume a large
+(> CIFSMaxBufSize) encrypted SMB2_READ response belongs to an async
+netfs read and pass mid->callback_data to handle_read_data() as a
+struct cifs_io_subrequest.  For synchronous READs such as SMB2_read()
+or the related READ in smb2_query_mf_symlink(), callback_data is the
+waiting task_struct, so a malicious server can make handle_read_data()
+write I/O vector fields into task_struct and corrupt scheduler state.
 
-This closes the reported rmb_desc UAF, but the failover_validation path
-still bypasses the new guard. smc_cdc_rx_handler() calls
-smc_cdc_msg_validate() directly for those messages, and that function can
-queue abort_work without checking conn->freed.
+Only route the response to handle_read_data() when the mid has an async
+receive callback.  To serialize smb2_decrypt_offload() on decrypt_wq
+against cifs_demultiplex_thread() lookup paths
+(receive_encrypted_standard(), receive_encrypted_read(), and
+unencrypted find_mid()/handle_mid()) without dequeuing async READ mids
+prematurely, track demux ownership with a standalone bool mid->claimed
+under server->mid_queue_lock.  __smb2_find_mid() skips claimed mids,
+smb2_find_mid() marks the matched mid claimed, and dequeue_mid(),
+smb2_reject_sync_read(), and the negative-return cleanup in
+cifs_demultiplex_thread() clear it.  This keeps async READ mids on
+pending_mid_q for handle_read_data() (avoiding double-dequeue and
+stranding on STATUS_PENDING or STATUS_NETWORK_SESSION_EXPIRED) while
+preventing concurrent demux and decrypt_wq ownership of the same mid.
 
-In the close path, smc_conn_free() holds lock_sock() and calls
-cancel_work_sync(&conn->abort_work). If smc_cdc_msg_validate() queues the
-work before the cancel, the work can be cancelled without running, leaking
-the sock_hold() taken in smc_cdc_msg_validate(). If it is already running,
-smc_conn_abort_work() blocks on lock_sock() and cancel_work_sync() waits
-for it, which deadlocks.
+Extract shared smb2_is_sync_read_mid() and smb2_reject_sync_read()
+helpers for receive_encrypted_read() and smb2_decrypt_offload().  On
+sync READ rejection, log via cifs_server_dbg(), record the response
+credits and receipt time, dequeue the mid if still queued and mark it
+MID_RESPONSE_MALFORMED under mid_queue_lock, invoke the mid callback,
+wake waiters on server->response_q, and release the mid.  Return 0 with
+no pending mid from receive_encrypted_read() so chained-PDU framing and
+deferred reconnects remain intact.  Keep non-READ commands such as echo
+and write on handle_read_data(), which rejects them with -EOPNOTSUPP
+without invoking callbacks on a NULL resp_buf.
 
-Can you cover this path too, or clarify that it is out of scope?
+Fixes: c42a6abe3012 ("CIFS: Add capability to decrypt big read responses")
 
-> Reported-by: Xiang Mei <xmei5@asu.edu>
+Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
+---
+ fs/smb/client/cifsglob.h |  1 +
+ fs/smb/client/connect.c  | 10 +++++++--
+ fs/smb/client/smb2ops.c  | 44 +++++++++++++++++++++++++++++++++++++++-
+ 3 files changed, 52 insertions(+), 3 deletions(-)
 
-Please add a Closes: or Link: tag with the report URL here.
+diff --git a/fs/smb/client/cifsglob.h b/fs/smb/client/cifsglob.h
+index 3bfa9b1..8e18f14 100644
+--- a/fs/smb/client/cifsglob.h
++++ b/fs/smb/client/cifsglob.h
+@@ -1767,6 +1767,7 @@ struct mid_q_entry {
+ 	__le16 command;		/* smb command code */
+ 	unsigned int optype;	/* operation type */
+ 	spinlock_t mid_lock;
++	bool claimed;		/* claimed by demux under mid_queue_lock */
+ 	bool wait_cancelled:1;  /* Cancelled while waiting for response */
+ 	bool deleted_from_q:1;  /* Whether Mid has been dequeued frem pending_mid_q */
+ 	bool large_buf:1;	/* if valid response, is pointer to large buf */
+diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
+index 064b70b..1be6505 100644
+--- a/fs/smb/client/connect.c
++++ b/fs/smb/client/connect.c
+@@ -989,6 +989,7 @@ dequeue_mid(struct TCP_Server_Info *server, struct mid_q_entry *mid, bool malfor
+ 		mid->mid_state = MID_RESPONSE_RECEIVED;
+ 	else
+ 		mid->mid_state = MID_RESPONSE_MALFORMED;
++	mid->claimed = false;
+ 	/*
+ 	 * Trying to handle/dequeue a mid after the send_recv()
+ 	 * function has finished processing it is a bug.
+@@ -1394,9 +1395,14 @@ next_pdu:
+ 		}
+ 
+ 		if (length < 0) {
+-			for (i = 0; i < num_mids; i++)
+-				if (mids[i])
++			for (i = 0; i < num_mids; i++) {
++				if (mids[i]) {
++					spin_lock(&server->mid_queue_lock);
++					mids[i]->claimed = false;
++					spin_unlock(&server->mid_queue_lock);
+ 					release_mid(server, mids[i]);
++				}
++			}
+ 			continue;
+ 		}
+ 
+diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
+index 54f6d54..1104ee5 100644
+--- a/fs/smb/client/smb2ops.c
++++ b/fs/smb/client/smb2ops.c
+@@ -421,11 +421,14 @@ __smb2_find_mid(struct TCP_Server_Info *server, char *buf, bool dequeue)
+ 	list_for_each_entry(mid, &server->pending_mid_q, qhead) {
+ 		if ((mid->mid == wire_mid) &&
+ 		    (mid->mid_state == MID_REQUEST_SUBMITTED) &&
+-		    (mid->command == shdr->Command)) {
++		    (mid->command == shdr->Command) &&
++		    !mid->claimed) {
+ 			smb_get_mid(mid);
+ 			if (dequeue) {
+ 				list_del_init(&mid->qhead);
+ 				mid->deleted_from_q = true;
++			} else {
++				mid->claimed = true;
+ 			}
+ 			spin_unlock(&server->mid_queue_lock);
+ 			return mid;
+@@ -5368,6 +5371,38 @@ struct smb2_decrypt_work {
+ };
+ 
+ 
++static bool
++smb2_is_sync_read_mid(const struct mid_q_entry *mid)
++{
++	return !mid->receive && mid->command == SMB2_READ;
++}
++
++static void
++smb2_reject_sync_read(struct TCP_Server_Info *server,
++		      struct mid_q_entry *mid, const char *buf)
++{
++	const struct smb2_hdr *shdr = (const struct smb2_hdr *)buf;
++
++	cifs_server_dbg(VFS,
++			"Unexpected large encrypted read for sync mid %llu\n",
++			mid->mid);
++	mid->credits_received = le16_to_cpu(shdr->CreditRequest);
++#ifdef CONFIG_CIFS_STATS2
++	mid->when_received = jiffies;
++#endif
++	spin_lock(&server->mid_queue_lock);
++	if (!mid->deleted_from_q) {
++		list_del_init(&mid->qhead);
++		mid->deleted_from_q = true;
++	}
++	mid->claimed = false;
++	mid->mid_state = MID_RESPONSE_MALFORMED;
++	spin_unlock(&server->mid_queue_lock);
++	mid_execute_callback(server, mid);
++	wake_up_all(&server->response_q);
++	release_mid(server, mid);
++}
++
+ static void smb2_decrypt_offload(struct work_struct *work)
+ {
+ 	struct smb2_decrypt_work *dw = container_of(work,
+@@ -5389,6 +5424,8 @@ static void smb2_decrypt_offload(struct work_struct *work)
+ 	if (mid == NULL) {
+ 		cifs_dbg(FYI, "mid not found\n");
+ 		smb2_add_credits_from_hdr(dw->buf, dw->server);
++	} else if (smb2_is_sync_read_mid(mid)) {
++		smb2_reject_sync_read(dw->server, mid, dw->buf);
+ 	} else {
+ 		mid->decrypted = true;
+ 		rc = handle_read_data(dw->server, mid, dw->buf,
+@@ -5522,6 +5559,11 @@ receive_encrypted_read(struct TCP_Server_Info *server, struct mid_q_entry **mid,
+ 		cifs_dbg(FYI, "mid not found\n");
+ 		smb2_add_credits_from_hdr(buf, server);
+ 		rc = -1;
++	} else if (smb2_is_sync_read_mid(*mid)) {
++		smb2_reject_sync_read(server, *mid, buf);
++		*mid = NULL;
++		*num_mids = 0;
++		rc = 0;
+ 	} else {
+ 		cifs_dbg(FYI, "mid found\n");
+ 		(*mid)->decrypted = true;
+-- 
+2.50.1 (Apple Git-155)
+
