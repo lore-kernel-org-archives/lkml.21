@@ -1,114 +1,194 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798103756;
-	b=GK9s/7ohgSKN7q1us/JIIWDoDs2TI8pLQT8s62ASNmSOYIfMP0RPcsBsgMUe2bPmM+qI
-	 kIxk5flLdXSKSuhixsUG5/ot9aDMVnouYV90osHm0SHUA4G36FnpRrXEbYBbjZ6HBtMt1
-	 6lokSS7g2NUG13j1XfYO70R7R86vUIdIfiqa/qIxYZWBndwGTAHAwMPrYy31woqU4G1uY
-	 AMBWSYzZVGZlhb5HlNdThGaOdVtgi6dZgrZkDkms7pTULpFA8H+IZQZ1niCgQYgwwy2Xy
-	 l8i3TvPmJOYwetPTK0MPCmjM6apDVKc03igLluxoPAn6xLzlMMhXCnIL1nQfKjJLKvw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798103756;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wPobQAxmpphkUX42/ggNygYPPJPIDc6g2FfF8U4O9NA=;
-	b=uH5cxfv7rn69ZnSYbOwvn3qycSs+kzvYl5bp14c8qvbst9GhZSJ0lbm/G1iwjEf6tHOs
-	 f8/pzUaRm1+Q/TMWgLitsi7D8A+3c5CfnAdImWMAoyDAzEjS7d6q2dKZa6/Mr0CBPHDfN
-	 EX4KiGyeyOBvwfKJiCJLKpjhPx1W9aRmgDzGQ7zvQnVlqgIea5ORCmJi/l0clfAKE18kj
-	 PQ3/vRvXecpqd2k/KF+IHO0O6a8zjxnxrfptzjX6eL8DjPVd02TsvJ798zSsvN+H35d94
-	 XkSyCR0kaV2UWYZlGoG8OW0j/hmnfTtphvyqLkQNNHabSmG6hbjRiIVtBXpVpKtOSVg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=geYNhuw8;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Mafa7XmK;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=217.10.52.160
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798103874;
+	b=3pz88HaMexxR8Y0nrWqhkXNb+xxNq/P7U6qLRu3mKEcOHMj6MxHmV/hgaZjwI5V//Z5l
+	 gXZYr96MUcJME0uG0ftEOdNEQb6a3rIojZNo6KeN96Gf4rbTZJFHp9d9W8F1uFTYzRPBS
+	 FqG0Ov97z6cb9l0lyBpc3QeXOpMcTluL73SU5TEaJyTYMu4U79vBBbVfhwLOrf4oZjVg/
+	 eASPklBk2FejViCzIhqT7MoREeswVzLORcRYjF+Pc14hCngbuHbI3BVS45poOIEPZKp6X
+	 br3mM7H46lXTQS3FLkB8BUNwLQoh1+nEQklnAyEQcfScc9V9Y7YsbK2/uqZZga4qVkw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798103874;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:X-Amp-Result:Received:Received:Received:
+	 Received:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
+	 request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=QaPOo6aWI4t2JhuqCjhYQefUouVJ0VWNqTyhLKuAZyU=;
+	b=cWSigHuki28luqQVgZfDXaxyLfOnyIo6lq0fAPFbP6SigVntyuN04SjdS/hp5qYDruuM
+	 YWpRH9dK0fryhBioKR5puvupBhvVE/p3z6K+oPOvqciYL9TkSggs8K5kI77LEoNr1m/nv
+	 TR+ru/0yPfjcrwiGHy07WUGe3FNM5YZ8blnA3ETSkHbt1GAFETKfYSZuqbVpWBKFBNsr6
+	 0BbaL5oEz+p31C1L6rnCxs51bH/0TresZa1KkDtF7U0GLLeXzlebXMY9wZx+09z4sP/Pm
+	 FZMoY/2pu0W8KsvlI999nn5GhZgQ3svAu5ehrS7SLsdPEishLc3jj6Yk939sF7khOCA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=infineon.com;
+	spf=pass smtp.mailfrom=infineon.com;
+	dkim=pass header.d=infineon.com header.i=@infineon.com header.a=rsa-sha256 header.s=IFXMAIL header.b=GIyq++yp;
+	dkim=pass header.d=infineon.onmicrosoft.com header.i=@infineon.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-infineon-onmicrosoft-com header.b=VZm3UBrQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=217.10.52.160
+Received: from smtp14.infineon.com (smtp14.infineon.com [217.10.52.160])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3124606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 09:15:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3124606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E6F1606A31A;
+	Thu, 24 Dec 2026 09:17:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E6F1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=infineon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infineon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=geYNhuw8;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Mafa7XmK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798103753;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=wPobQAxmpphkUX42/ggNygYPPJPIDc6g2FfF8U4O9NA=;
-	b=geYNhuw8evkbw+Es5hFmuMXKsi/ogF4UwpEvLZIZkWl2kZ7wh6Vt1eHB6SbGIR3Bq/ODD6
-	9SUE0K7FIaMdCgR0IqgijDqGf+Rkf3wTb+fss6aiwmTYQ/R79NgIo+WR02mtbIiT6W6WuV
-	Wu5nvk4D0GjFPJJ+oD5z/UzDbU3TGBI=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-328-3jDnjZHNNomJVkoRxszvKg-1; Thu, 24 Dec 2026 09:15:52 +0000
-X-MC-Unique: 3jDnjZHNNomJVkoRxszvKg-1
-X-Mimecast-MFC-AGG-ID: 3jDnjZHNNomJVkoRxszvKg_1798103751
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4efb08a84ffso1881926f8f.2
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 01:15:51 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=infineon.com header.i=@infineon.com header.a=rsa-sha256 header.s=IFXMAIL header.b=GIyq++yp;
+	dkim=pass (1024-bit key) header.d=infineon.onmicrosoft.com header.i=@infineon.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-infineon-onmicrosoft-com header.b=VZm3UBrQ
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=infineon.com; i=@infineon.com; q=dns/txt; s=IFXMAIL;
+  t=1798103874; x=1829639874;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=QaPOo6aWI4t2JhuqCjhYQefUouVJ0VWNqTyhLKuAZyU=;
+  b=GIyq++ypHVO/l1RoMIxitNyzrxfpNH3VpX6NuXuYFbnaFcEblq64BlfM
+   n4G0C98vFMasahvvIt7zhHB+GpeC7Fpp0iwnOZRMqEVoLMNbo8myzNo/y
+   B9NCLu7odjefKcdZ61KSqcCI93JTCr9dbr8dltk3wgJ3h4m0VLj4PyKCy
+   4=;
+X-CSE-ConnectionGUID: I8Tpy8PXRiabeyokO5bCdA==
+X-CSE-MsgGUID: vibvjbEOS0adgtsqV3Oj/g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="161951854"
+X-IronPort-AV: E=Sophos;i="6.29,124,1794870000"; 
+   d="scan'208";a="161951854"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO MUCSE814.infineon.com) ([172.23.29.40])
+  by smtp14.infineon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 10:17:45 +0100
+Received: from MUCSE817.infineon.com (172.23.29.43) by MUCSE814.infineon.com
+ (172.23.29.40) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 24 Dec
+ 2026 10:17:45 +0100
+Received: from DMUCS0011.ifxdmz.net (10.32.24.69) by MUCSE817.infineon.com
+ (172.23.29.43) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58 via Frontend
+ Transport; Thu, 24 Dec 2026 10:17:45 +0100
+Received: from AM0PR07CU002.outbound.protection.outlook.com (40.93.65.66) by
+ ifxsmtp-edge.infineon.com (10.32.8.117) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 24 Dec 2026 10:17:45 +0100
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=explbLaPp0tUXdko/q+PuWacZApOeAbMqpFfDd/VBowKQVRq+R5X+JudhIf4R3jw6CO8mCNhy4FZHvpD6oT8iql6hkb21pnZ/0Gu1LfMKDsNH/zOq50DcvkJh6oE2hqsnW7NPw4Luy0PoUQWW2G5+bUs73kfuC5PzlePqx/5rZlqv9sTLz/boL+JlUsW4014ww4/HyP1/tsVmxI1qYzmarx3ngY0YopAuKo4aQo3jjPkLUQ2IJsODypltvYRJbnLddmROgvqUr+1iBt4JzrrWPLYtaBp2a5ixSCCwJScsmpMR1VDGQV7TmPMrnBUHQGRVqQnBYMJpv1kWeq2P2RqaQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=QaPOo6aWI4t2JhuqCjhYQefUouVJ0VWNqTyhLKuAZyU=;
+ b=qZydqZNb4Kb9A68+MgxLpGBCfkFh53L5pofbmTXfPoSDL+oxCXlA98jDZzbsTalkogAptD86i1DmEBVugRLc3ZdVWeiZWxKpa/k04Xt4Dn+sonrf3byvT2UUE2XMfUNSkVJ//Sx1NatgTGupSkbHwhkHeyYL3w2fdhxusyfM6It0HRZ2qY1QFf8Jt/JwrL1dpyVQ/PTLhWfzzggr7d/klykw7NCoZvu8t3I5oX5B1BmCh5oSWVQBQLevWDYkHLjgno/3/bkmPg5912EkaPc9/oUPWZ20E0oHxAjNn4N+UAd3U6f40AA+0Bu0+lnq2NkzkqgTMBuuRFBD6OGOS9JmAQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=infineon.com; dmarc=pass action=none header.from=infineon.com;
+ dkim=pass header.d=infineon.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1798103751; x=1798708551; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=wPobQAxmpphkUX42/ggNygYPPJPIDc6g2FfF8U4O9NA=;
-        b=Mafa7XmKZH/ao/4Fi9jr+cbom5eyxE+CBkmiPFyZSTPm4AJVKJESWILs9RZD6oUJeu
-         qhAPMOpzTx5zQiEVeaipneMqn3gn02RORD4Ov68GaQwCx+zjkiLGCk8wXb2TJylcXWGq
-         Vz946NNtr3z/KaybpKzuSVnCI6CcNcvV2ZNv9Q/mzP+twB8QMZy7na0I/GGjlFYbC7F3
-         upeMeID6caYSn83fZ9ZAlAYMPFYCGy7/t6hd/TizvY9LqfhENWJQ4gU/w12FjZzwn+lv
-         iAyXE0+WKoyIg1DNtRw1Fh8HwrwmRndoSxZjlDilbYScEV97BAqsULQplQgQ6GMyO45X
-         cB8g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798103751; x=1798708551;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wPobQAxmpphkUX42/ggNygYPPJPIDc6g2FfF8U4O9NA=;
-        b=oBxi4iwHAH4lx3KsWOH429aWXxsEbdZKaQ8I8q29PALHa2cwTA8V9K6VO5z5tVaee3
-         v2xSxUT3TeCY5Rbl/ibc0slhy4XjtWATtfQES6A1LmZsPx6u3Hl00p1qyG7QhXd/cNwa
-         sPgDKbSMZjVhLjcmzWyGlGgDWevcDZYkrIINTbnD5uxWxyJiv/Z0Di+qtYCs5JnSHNNi
-         M1e1SO58Cgo2AKME7znPnZW3lAG7FUnmlYg/ECgxHwmy1m1Qd8WP+3fyVqm3/w7TUpx9
-         8noKojr9+OlOD3jP5P7He5ZweqARu+gtUuHfK/ifeJsO40xfMXp0wZq3DrvG1KuVVWC3
-         M9gg==
-X-Forwarded-Encrypted: i=1; AL+hErE2mUjsuRsDJDefoTw0j+7u85LCQ7nMu7vpIg4VXTzGX65Za9rDLw3bS+FQwyD2Z7dSurdQA0UUoUfKbM0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEYNGGf7ZtJNy7v82y6JvLN2vqTcWkoibQQoMTXDo3vmxWRZeMh
-	AS3bCKeaP12+R3ooF75dbNjjVAzBFX4oDXclWra2J8GBRtAWRIyCyHrnao/rzSyZioD+P8h24tI
-	98ripM0/1+zNs0P4cIWEshgQVvnU7BoTFTFsXtCffJQ1DozAOJGzcKarLkCjsrJLyHw==
-X-Gm-Gg: AZFdTZcIiB5MeQ78XYcoXZP2wPttabRvko8Y9rpBZDuw3uvYQRF9BXyjRP5xs5/zDUI
-	y8Q11cxtY3DrE5T2nN8JKE5V0CNTXiL5xzMZoNnV1utp0ipUI1hQYeRc/cEpq1N0tyw5EumJ9LC
-	fPNHWkhnXRbmCfX/GYh1tOp6xWm8gGmalImXt3ONW7FdAZXzmG8vW4uxAzyhGQ7HrgS/dqWiAu9
-	m2JJSQ9XZg/VRD/1hws2YRk+IO70UiMUWKh+fDhIoFK74mu2PmXNIseMiti7rdjFUOm+0Bvl4cQ
-	FY6K/oXoicLBe9IwSdlow2YxEVxPrTpna4czGaL5IREJvIVU0CVkymudsmrIaiLSEUZ8BxbUnOf
-	uIUk9mKF2yr1h8bK5Snw/HxT7m0BdtDff9CJnBpH3ljlHS/jRMDsPVQ==
-X-Received: by 2002:a05:6000:18a7:b0:4f1:51f8:c48e with SMTP id ffacd0b85a97d-4f151f8c75cmr1360029f8f.14.1798103750630;
-        Thu, 24 Dec 2026 01:15:50 -0800 (PST)
-X-Received: by 2002:a05:6000:18a7:b0:4f1:51f8:c48e with SMTP id ffacd0b85a97d-4f151f8c75cmr1359975f8f.14.1798103750050;
-        Thu, 24 Dec 2026 01:15:50 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:1503:5600:8d78:c0aa:572c:214a])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff6109d84sm19402038f8f.48.2026.12.24.01.15.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 01:15:49 -0800 (PST)
-Date: Thu, 24 Dec 2026 04:15:46 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Xiang Mei <xmei5@asu.edu>
-Cc: Jason Wang <jasowangio@gmail.com>,
-	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, netdev@vger.kernel.org,
-	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org,
-	co+f9eeccae9ffdde11@bugs.sh, stable@vger.kernel.org
-Subject: Re: [PATCH net] net: virtio: fix out-of-bounds read in
- virtio_net_hdr_tnl_to_skb()
-Message-ID: <20261224041346-mutt-send-email-mst@kernel.org>
-References: <20261223190548.3010183-1-xmei5@asu.edu>
+ d=infineon.onmicrosoft.com; s=selector2-infineon-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=QaPOo6aWI4t2JhuqCjhYQefUouVJ0VWNqTyhLKuAZyU=;
+ b=VZm3UBrQLvhUNHzr906XGq7muxeb6LUsqsn8lLy58LMDcmNVaDLFQRdk55yVnybTXONKVjqHLADc5lmWeYGC2si2px2GVwIlzGOA4/Q35Hp6degiW0AIXDxXJFdL65Qjae/MjdRoIcW/4t6MDOJU0NMJa3pSeEfEwI+EZ44sHsk=
+Received: from MA9PR03MB672438.eurprd03.prod.outlook.com
+ (2603:10a6:250:101::14) by GV2PR03MB8850.eurprd03.prod.outlook.com with HTTP
+ via P2P; Thu, 24 Dec 2026 09:17:41 +0000
+Received: from MA9PR03MB672438.eurprd03.prod.outlook.com
+ ([fe80::bc79:b6b8:9e94:bb18]) by MA9PR03MB672438.eurprd03.prod.outlook.com
+ ([fe80::bc79:b6b8:9e94:bb18%3]) with mapi id 15.21.0731.011; Thu, 24 Dec 2026
+ 09:17:37 +0000
+From: <Takahiro.Kuwano@infineon.com>
+To: <miquel.raynal@bootlin.com>, <mwalle@kernel.org>
+CC: <broonie@kernel.org>, <liang.yang@amlogic.com>, <feng.chen@amlogic.com>,
+	<xianwei.zhao@amlogic.com>, <han.xu@nxp.com>, <conor.dooley@microchip.com>,
+	<valentina.fernandezalanis@microchip.com>, <daire.mcnamara@microchip.com>,
+	<haibo.chen@nxp.com>, <jyanchou@realtek.com>, <eleanor.lin@realtek.com>,
+	<mcoquelin.stm32@gmail.com>, <alexandre.torgue@foss.st.com>,
+	<pratyush@kernel.org>, <richard@nod.at>, <vigneshr@ti.com>,
+	<tudor.ambarus@linaro.org>, <rostedt@goodmis.org>, <mhiramat@kernel.org>,
+	<mathieu.desnoyers@efficios.com>, <nicolas.ferre@microchip.com>,
+	<alexandre.belloni@bootlin.com>, <claudiu.beznea@tuxon.dev>,
+	<matthias.bgg@gmail.com>, <angelogioacchino.delregno@collabora.com>,
+	<yogeshgaur.83@gmail.com>, <chris.packham@alliedtelesis.co.nz>,
+	<j.neuschaefer@gmx.net>, <michal.simek@amd.com>,
+	<thomas.petazzoni@bootlin.com>, <alvinzhou@mxic.com.tw>,
+	<chengminglin@mxic.com.tw>, <linux-spi@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-amlogic@lists.infradead.org>,
+	<imx@lists.linux.dev>, <linux-riscv@lists.infradead.org>,
+	<linux-stm32@st-md-mailman.stormreply.com>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-mtd@lists.infradead.org>,
+	<linux-trace-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
+	<openbmc@lists.ozlabs.org>
+Subject: RE: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase using
+ cycles when relevant
+Thread-Topic: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase using
+ cycles when relevant
+Thread-Index: AQHdfnrlM0uKM20Ahku/G1LADhE8A7dipAAAgAAC+lCAAAhHgIAAA/NFgABSDACAABpgo4AI7YEw
+Date: Thu, 24 Dec 2026 09:17:37 +0000
+Message-ID: <MA9PR03MB6724383B85555A20BB0A3B54A19326A@MA9PR03MB672438.eurprd03.prod.outlook.com>
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
+	<DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com>
+	<DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org> <87ld5mc329.fsf@bootlin.com>
+	<DNNY8STV3M9W.7BO68LKN6R56@kernel.org> <87a4m2bl37.fsf@bootlin.com>
+In-Reply-To: <87a4m2bl37.fsf@bootlin.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=infineon.com;
+x-ms-traffictypediagnostic: MA9PR03MB672438:EE_|GV2PR03MB8850:EE_
+x-ms-publictraffictype: Email
+client-request-id: 3b8515dd-cfe4-4cb4-9ece-597bee022234
+request-id: 0bb522fd-451a-4755-734f-08df619ec0e0
+x-ms-office365-filtering-correlation-id: 0bb522fd-451a-4755-734f-08df619ec0e0
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|261223233116899003|7416014|1800799024|376014|23010399003|366016|22082099003|18002099003|261028144727099003|261021121427099003|10067099003|261026140227099003|38070700021|261022105027099003|261022075727099003|261026121527099003|261022115727099003|261102123227099003|261009223027099003|5023799004|56012099006|11063799006|4143699003|3023799007;
+x-microsoft-antispam-message-info: lUA73sWsFGkTl3Vsfobl8wNUO9lhamlO9NMcH3YA67JCr1nVBuvznsRzd6FjaCvWyLMiw94yB+lhg4gOO4akuNVVQ2NTswlstikECTw1/zUsiZyYV5EcXezjG89XkbnM6XuSfoq/LFyYOpJzw2+RplDTxlMSD4XZXmeshd4wiNg2PIKWjw0maqKVN2AQQiSUpRU4mbjTqGd4VulDf4W6sMJfz+6+jxFhctagkaNcIE25KvZ5kOoemE1u3ap2NmFh5Mvohkf+JmV98U4ZXeztr1lmC2hrp8A+KgXEFdDOB7Q6NxoYtCdM25OrruZlgYH1LDuUXiChOz3CIMhaOZSl2UZmwJarFR+BFIHq1ma5grZisgPzAYAWph+w/NyhENjmSINuIO9lMoCSsu/b+/aH4AWeURMly/mWa+Dpw/CbcxER9fImX88fjyPGyKZNCrEgxjOv1FxVFByc3Ea73OJcsbctDA4y1XXBODRVgQx/4ZfQRk2e46UaNkXDzpttNeihWjFWcaIVSc6aRfJduWhTi5DpxC2Vrr0l9LfudF+UmS37KeHYw+134uUQATr9v9BJG0ySi6LgYh2D41FloPd+I8Wau1+xmcJYnRaDoYfrWrgYlfKRvKVZYwbFdOaMgQc9659ww5Jws2BD29ZPyZL+7vMCSSO7Zj8NDYZf/cJ1VjM=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(7416014)(1800799024)(376014)(23010399003)(366016)(22082099003)(18002099003)(261028144727099003)(261021121427099003)(10067099003)(261026140227099003)(38070700021)(261022105027099003)(261022075727099003)(261026121527099003)(261022115727099003)(261102123227099003)(261009223027099003)(5023799004)(56012099006)(11063799006)(4143699003)(3023799007);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?I/+lKh6nbMRPqkYsq8AOxOfBbV4ak6B10pPnGSUUrwaPcmcvKpVq8y2zsc?=
+ =?iso-8859-1?Q?mxmt/XZlkoq+ujbBSM0aReolwTTxcPaNxZJi/rEg57dx587Fa11i3nbvZW?=
+ =?iso-8859-1?Q?X4W3L7duOmr/9YMn/3y7ZgQokY3rNT5paaXA0s3If9H+3x3t7MUT87dsuj?=
+ =?iso-8859-1?Q?NzECefW5K47kOSukXGQEKsTqGNgV/xzFKIMRG8H57lgVznIUEy0OhT7RU3?=
+ =?iso-8859-1?Q?K3NxyZ6UjTKo14nZnj2wNiGlhr/PDIpoYgYwSNnFu6aRmZbn1KkgboXtbh?=
+ =?iso-8859-1?Q?WsoQRBUW6XdMeLUqtG+JvGSRHXGNGOLOxQpp2rMdrLfbkjjQ6JvQRwVwhL?=
+ =?iso-8859-1?Q?da0KcMZzoRkGo1yVTWTb5H5yaLssToQnMmK6anJkk8u7X/HvToR7dV6RK2?=
+ =?iso-8859-1?Q?RW2LT2cC4ARkVicIyMaTOAgpaLLPVpGoAdMjFh5LBC1y64c/U8szNdMJMj?=
+ =?iso-8859-1?Q?0lM9TkZuRJQ/44L2xp/OmNqhOwTToUcPZeVyqPC5eAIFovYedBmQt+Az38?=
+ =?iso-8859-1?Q?zqh+j56bMw8fe6nNaK1YPifHNRA9+wU0suq5bkA2sgU0oQx5P3eub31WeD?=
+ =?iso-8859-1?Q?nr1hTmPVwL+mHWtmEAvqtfTEGngpWda4SkqUHuXxAJlW2RfBqfklVhGKd0?=
+ =?iso-8859-1?Q?mdGVQu8cX2PckHEzd+LE/GmIlLelNynsVXGY8YEBiaLGT+xql1xoL4boQv?=
+ =?iso-8859-1?Q?ys2ScQiZ99EeKIElH1m9ybxYlFW3sfHhhpWpdbffbX8kN0pib1Z8/0H8z5?=
+ =?iso-8859-1?Q?kKRffowbszNuPc/L0pspG/yPjdEKexNDr6dO8IugooIhDe7I6TQfWyRhW2?=
+ =?iso-8859-1?Q?fDrSyQAu/XDNxFjhhxQbAwyfbeLJ48MkvoeriO+z/OAIbvwMGWKBjx+G9z?=
+ =?iso-8859-1?Q?Eg5qMP2c2ywm9RkWhRYy0IroQ1v/Qn7ghOiSWeb/sIoAY5/Yp6RpZ9W14t?=
+ =?iso-8859-1?Q?Fjy9Y8H56hGueIIov3GL6IajlKKwjuVojz+fgGxe1ci5HM0Cx5yNC/4md3?=
+ =?iso-8859-1?Q?ZCfhMCVo0YcqQ1T28vl0OOxx3DdnPvruK9qtoCQa7vsajK1QPqVAsAJoOx?=
+ =?iso-8859-1?Q?cEJzKtQSVT4z/HvaiA5S/ODxDSFlE3e/4S0lWRqGsEbHXB2DDhcfX1q2hj?=
+ =?iso-8859-1?Q?nCjeS4DAVkt2CTeOrjH2NZJEzCGVjgRlHCkitVDTGkaFz7LW4tSGtopkCi?=
+ =?iso-8859-1?Q?iW8xKfvkgyMlbHy8PoEoeqVRGVfHZ+n1S5sWlTYWXMXANv6JWDyw7ZkZf7?=
+ =?iso-8859-1?Q?DvenSu/ab3X2JT0xGHJkx2ygr8fxSNVMJKE7iL7m22mdwV7uPNZW0SPKGk?=
+ =?iso-8859-1?Q?sFJ+arwC6AAsXgGbq/9izH+LxfgCDVGm/lmGtqdDzlgQGPBB/Ivg6nSkr9?=
+ =?iso-8859-1?Q?dd8pqe8wXRu5bOBd0dOTfv/0quk5o0qV+fTlHbySfRQm1HVR4xLfYumrBU?=
+ =?iso-8859-1?Q?sHnJlKXpCZHVSAOWVjr2NMQWCIZQsxoSr5MQJP+c5wunVaHfUjc9HGKSmH?=
+ =?iso-8859-1?Q?N/3vmbBecp7UqSaxBwomZHBA1C8/g5Tzc/JtQYZR+4qcg5JjdYk9BhulWj?=
+ =?iso-8859-1?Q?n1AKZq5WOwmip/0FKNq0QoyE93PspNvS/ELkNzxPkPzTkkI1sbwAkOwHjd?=
+ =?iso-8859-1?Q?FeTRPN9NBgX7TuUns2rBbuCf/e2huiOhpGhstfBUkyeidAf3WXp1A7CyWe?=
+ =?iso-8859-1?Q?3tzcMTRM3C/ZWbFrFQAf9tAIAAM8fszGgdQNF4xg/aBPB1pBqEijrWVarP?=
+ =?iso-8859-1?Q?3++8tAD4vw52oADD09emT/K4GDxU7sCkT0/MDvd6+n1+2HofI47BEsZKMC?=
+ =?iso-8859-1?Q?q/boifRyEmHwjh8YaO0CZb+xapee3kU=3D?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,78 +198,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261223190548.3010183-1-xmei5@asu.edu>
+X-Exchange-RoutingPolicyChecked: gVfjWArdjFdteAqf+cIpKq6Al661/RCE/H+iN5aycqQralAn0e7+5KU1O/3Oz3GvZthA3DFXcUMfqBzoYZFINoJonUPvz003ZBsmTBdiS6PzPGKcLOv/bDxAKXtmJTArPOWgsMoqzx3+Qrn01HWG9XN4vIoUGxQzXAIuDPnPOBH7L8juEZCtGAWj72eKD8SWImdZ2k7g7i7NUHQD8kLn4OW8GwRxN5gHIAPIzcZN9K4Xfm12XI2CaYiU5CKo/kYa0wgjHETIITZ3pPXYwOmJmH8BRPkhJoANPDN/AK4L1st/Yjm2mGbEzjVV3fOIrMUN7Wv5MvWXGv67smEI4Ko/8g==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: MA9PR03MB672438.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0bb522fd-451a-4755-734f-08df619ec0e0
+X-MS-Exchange-CrossTenant-originalarrivaltime: 24 Dec 2026 09:17:37.7587
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: eeb8d0e8-3544-41d3-aac6-934c309faf5a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: jECIQKRdIhL8rVlkVi4kqWQhglYr9Ewiq2zpa/kDXVWBzlpZmD6wUKDApoiXuGu4GwudIHmPOUSbuy9K49aMVPyF2YI9RHRxhsDtf6A141E=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR03MB8850
+X-OriginatorOrg: infineon.com
 
-On Wed, Dec 23, 2026 at 12:05:48PM -0700, Xiang Mei wrote:
-> inner_nh is never bounded against the frame directly.  It is bounded
-> through inner_th, which it must not exceed, and inner_th is csum_start,
-> which __virtio_net_hdr_to_skb() -> skb_partial_csum_set() checks against
-> skb_headlen().
-> 
-> That chain breaks because the two ends read csum_start in different byte
-> orders: here with the caller's @little_endian, but the parsing below is
-> called with a hard-coded little_endian = true.  On a big-endian tun
-> device the two differ, nothing constrains inner_nh, and
-> 
-> 	iphdr = (struct iphdr *)(skb->data + inner_nh);
-> 
-> reads up to ~64K past skb->data.
-> 
-> The tunnel offsets beside csum_start in the same header are __le16, and
-> the UDP tunnel GSO features are above bit 63, so a legacy mixed-endian
-> virtio device cannot negotiate them in the first place.  Little endian is
-> the only consistent reading here.
-> 
->   BUG: KASAN: slab-out-of-bounds in virtio_net_hdr_tnl_to_skb (include/linux/virtio_net.h:518)
->   Read of size 1 at addr ffff8880218a3ec0 by task exploit/198
->   CPU: 1 UID: 1000 PID: 198 Comm: exploit Not tainted 7.4.0-rc5 #32
->   Call Trace:
->    dump_stack_lvl (lib/dump_stack.c:94)
->    print_report (mm/kasan/report.c:378)
->    kasan_report (mm/kasan/report.c:595)
->    virtio_net_hdr_tnl_to_skb (include/linux/virtio_net.h:518)
->    tun_get_user (drivers/net/tun_vnet.h:203 drivers/net/tun.c:1972)
->    tun_chr_write_iter (drivers/net/tun.c:2143)
->    vfs_write (fs/read_write.c:667)
->    ksys_write (fs/read_write.c:719)
->    do_syscall_64 (arch/x86/entry/syscall_64.c:89)
->    entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
->   The buggy address is located 7872 bytes to the right of
->    allocated 8192-byte region [ffff8880218a0000, ffff8880218a2000)
-> 
-> Cc: stable@vger.kernel.org
-> Fixes: a2fb4bc4e2a6 ("net: implement virtio helpers to handle UDP GSO tunneling.")
-> Reported-by: co+f9eeccae9ffdde11@bugs.sh
-> Signed-off-by: Xiang Mei <xmei5@asu.edu>
+> On 18/12/2026 at 16:04:40 +01, "Michael Walle" <mwalle@kernel.org> wrote:
+>=20
+> > On Fri Dec 18, 2026 at 11:10 AM CET, Miquel Raynal wrote:
+> >> On 18/12/2026 at 10:56:53 +01, "Michael Walle" <mwalle@kernel.org> wro=
+te:
+> >>
+> >>> On Fri Dec 18, 2026 at 10:26 AM CET, Miquel Raynal wrote:
+> >>>>> That being said, there is another angle to this: mode bits. At the
+> >>>>> moment, spi-nor just conflate both phases into the dummy phase,
+> >>>>> assuming they are only used for xip, which we don't support or ever
+> >>>>> intent to support. *But* the jedec standard says the controller
+> >>>>> shall tristate their output during dummy cycles, so they are not
+> >>>>> just wait states but also a turnaround time for bidirectional signa=
+l
+> >>>>> lines (so you don't have two drivers on one signal line). So if a
+> >>>>> controller will tristate it's output the (conflated) mode bits migh=
+t
+> >>>>> sample as random values. Thus I think we must not conflate the mode
+> >>>>> cycles and the dummy cycles. During mode cycles the controller has
+> >>>>> to drive a known value on the bus; that is also what the standard
 
-Right, this was in my patchset too but then I lost it.
+Yes, this is a known issue. During 1-4-4 read, if the last 4 address
+bits match with the pattern, the device enters continuous mode [1].
 
-I feel my commit log is more readable without claudisms
-such as "that chain breaks", feel free to reuse
-if you need to repost, but it's no biggie.
+> >>>>> says. If you prepare such a large series, I think it makes sense to
+> >>>>> then have both a ncycles for dummy and ncycles for the mode. For
+> >>>>> both, buswidth and dtr should be ignored. If I read the standard
+> >>>>> correct, it assumes the mode bit width follows the bit width of the
+> >>>>> address phase.
+> >>>>
+> >>>> There are no users of those mode bits, so I didn't plan to describe =
+use
+> >>>> them. But if we ever have such a need, the conversion will be much
+> >>>> easier than today. I am also not aware of any mode bits in SPI NAND =
+at
+> >>>> this stage.
+> >>>
+> >>> Even if there are no users of the mode bits, they actively has to be
+> >>> driven as either 0 or 1. While during the dummy cycles the IO lines
+> >>> has to be tristate. Yes, we probably don't do this today either -
+> >>> maybe some controllers do some magic - but that doesn't mean it is
+> >>> correct. Thus we need do distinguish between the dummy cycles and
+> >>> the mode cycles.
+> >>
+> >> Yes, but maybe not now? I honestly don't think controllers today make
+> >> any use of it, because it is too easy to just turn the lines tristate
+> >> sometimes during the dummy phase. If we ever need this, we can add a
+> >> spi-mem capability 'mode-bits' and add a second field 'nmodes' next to
+> >> 'ncycles' in the dummy structure and fill those fields based on SPI NO=
+R
+> >> SFDP data.
+> >>
+> >> But at this stage I would like to spare myself the need to think about
+> >> those other possible use cases. It's already quite complex to stop usi=
+ng
+> >> bytes, bus width and DTR information everywhere without breaking all
+> >> those controller drivers. Let's not extend this 70-patch series with a
+> >> feature nobody uses today?
+> >
+> > If I look at the NXP fspi driver (just because I know that driver),
+> > I see that it's actually wrong and it uses the dummy bits for
+> > everything. Honestly, not surprising as there are no mode cycles
+> > available. I don't expect you to fix all the drivers, but at least
+> > lay the ground work so that drivers can be fixed. I.e. split the
+> > dummy cycles into dummy cycles and mode cycles. The spi-nor already
+> > reads that from SFDP.
+>=20
+> Can you show me how to use those mode bits in the fspi driver? If you
+> can give me a diff that can be applied and writes nmodes and ndummy cycle=
+s
+> to the correct fields, I'll have a look. Don't bother about the external
+> details, just assume you get those two u8 variables as part of the
+> op->dummy structure, show me how you would use them.
 
+[1] https://community.infineon.com/t5/Knowledge-Base-Articles/QSPI-NOR-Flas=
+h-Special-Considerations-for-Mode-Bits-Usage/ta-p/349775
 
-Acked-by: Michael S. Tsirkin <mst@redhat.com>
-
-> ---
->  include/linux/virtio_net.h | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
-> index fc9667176f23..3135dae031a4 100644
-> --- a/include/linux/virtio_net.h
-> +++ b/include/linux/virtio_net.h
-> @@ -490,7 +490,7 @@ virtio_net_hdr_tnl_to_skb(struct sk_buff *skb,
->  	inner_l3min = virtio_l3min(inner_isv6);
->  	outer_l3min = ETH_HLEN + virtio_l3min(outer_isv6);
->  
-> -	inner_th = __virtio16_to_cpu(little_endian, hdr->csum_start);
-> +	inner_th = __virtio16_to_cpu(true, hdr->csum_start);
->  	inner_nh = le16_to_cpu(vhdr->inner_nh_offset);
->  	outer_th = le16_to_cpu(vhdr->outer_th_offset);
->  	if (outer_th < outer_l3min ||
-> -- 
-> 2.43.0
-> 
