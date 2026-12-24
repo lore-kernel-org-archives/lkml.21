@@ -1,75 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798140968;
-	b=JWvJ0rLNcBjIsVPIYiSZFHXmfUjDLuE9iwwPz6m5a2RJ6dESrYdlxrRrLV5DaDkNRxwF
-	 LVjpjVukSYBp+r6HVpj2RTqe1yl4oXYnVGoDUKMB5GgsJS6/U6IBTnenRBoNOF1GEa+DA
-	 kE0uT2kcXs7K2dxfAJKFmRddMvrgUgznVfKEERw3MmmosrwkrY1Vvgc299MzJOczGAX0/
-	 20xSrrgyMZPmPhtbTFc5Sn349Ht4W9ewVcPhto8eepdS/TdmV6o8M5M2SVl09OYG7tH7f
-	 p6dti2gvaf8vJRA9IDJawLdPP5+JtBSayizS3Bo5kwnPDN9DCU1L/04s3BhhZxSAENQ==
+	t=1798141382;
+	b=RbnOrPXP8Ef+m2oErgvfEjCxtztQrhnFYSzgxKZRIgj/zMnmdPeuuTqKuMQKaBWrZYSU
+	 cUURDoU2ikBWmgOWu+PL3RDQ40KachEbOENGipth8Vru+WmgmeT6H5mFuNcJOKQRaCTNT
+	 0YIeGzMbKT4LxbLPLt+ooK19GJoBpz7Wd/osjoGuj7wDUOnKKakwkpmCegCsK5jIkgRK8
+	 SGYH1nx6jDz5UXiSAYn4crCYw/X1ODu+WcS+5YZjeJLJXsmkpcykRe3QtJw3zMNkiJfp0
+	 8w6XvJq7M/4a43FVZNf926PxVjYtfl9KjlJe6n8aphKbfoVz36EfhU04AUzFG6/x4aA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798140968;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
-	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=bng1AU2buFmBRQtQY2HFPo9Kxik7gK90FXqRGk7lsXI=;
-	b=XxMmw06Drt6K1l1XxVJcYgf7GPlvby0rrh/yS30DPLjuO17Q115vDNiTax2SPBOcqFSR
-	 jq99wH4NLF5pNVDpZEndiFVOQIQphdKPHZ3NZHKTtbWCYnlRPGaHz/j4ndMQLygnw5Nfn
-	 R3Ib0utJzxuTYmu+ywUNAZJmNIc/5526E4Y9kcIarBPdDN9QUvXwo7/p6gKPP7+Z888C0
-	 hxwyvBfc25HAh/VqLVhZELjDO59JRjJO9KyOUtZaonHZNvFY3JkASogJARHXjSKH6Zss8
-	 XzUTsgHwDDZ523TREQxFHSTuwR0YYyoH8qOo4RXDjQ6wbzVrpKBdYXK4LJ6yreNuH2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798141382;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=N449WyJh7qs1OO/voRi/iJO5ft4+0MYmJ8z2rI9gFgQ=;
+	b=by9zUR+OxZGx1vqdSWlrErPWSnUqR5utuAsTB3sXnA1O8MJH0Dww6f/HilJ+iIvLTEN0
+	 JyDxhsNqliPlbV26YI8EWo9XpO5SqDVR9qktSqzKvloHAyFh/46WWrOpEnWbFKMDaCurR
+	 w7PXfjguu+6IuWYBP+CLRvZqnPd2i4vHyBYTDm5Hi5T3RnsDhB7/1wL55d8+/DZhhEjhZ
+	 xHcoOQIZixex2ilqWWhJPk6LGlKozjjzY+Jgp5Qc7u6rPKCU4pVM7PfUXF0Fds64B0PFs
+	 bdHz7f4Cn3NuXv28upR8kGT856WTR6ifYRepfN+SS3z5WIgrhjOpRBhF9I2+qdxp4wQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=mIhrhiNm;
-	arc=none smtp.remote-ip=212.227.15.14
-Received: from mout.web.de (mout.web.de [212.227.15.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=asu.edu;
+	spf=pass smtp.mailfrom=asu.edu;
+	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=nRErkFkd;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBBED606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 19:36:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBBED606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4622E606A321
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 19:43:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4622E606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=mIhrhiNm
-DKIM2-Signature:  i=1; m=1; t=1798140965;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=web.de;
- s=s29768273:rsa-sha256:jqwW8IDcw4XZTyfw6eV3wkyinOpV
-   yT1OE7bvqeXf36FbYZUgpZJBrMZHepwReZvZarMwK2lHh1dfrHtea2rHQ32BdmUo9O60v6s08Sf
-   9Z4jyeAX50puh+mbgFsBcOQOXYn6KL46jPP2W7YW6bXOVznSJr0qRgtaj3Y4JCAg8EKaHTgHuWu
-   YPaC9KNEBucm1Vd3UGgrrFGbcvQxP7ldWoUOgsqZLuuQUNy0EnCEh8I0kTuQIM6f8S+d4Qhf9Zo
-   hYhNyrOh/USzf2JjpEEyrFJu0xIgm/xCSwGzpV7/FySAWjnc0fCPQlHGSR0gnPx3SOzeXdggXLT
-   oDcrPAUUDEVgQg==;
-Message-Instance:  m=1;
- h=sha256:
-   AyLtG+Iue3/tx+tOwaE4p5aeNPuJUW8OtypIFr0x8+0=:
-   3Zaia1rXjbbp/uBIUnucm99R3dc7puBcS9GT8dF+ImM=,
-  sha512:
-   mMX2XieDIgFiVDx+zx/wNMitiXMIc+7ttUakSSI7wiVMqZVuFCYpYGFQxHRq00Ida5vrzBwa5ltbGiJzZ0rjxw==:
-   Rj+jT5IU5wz3socxIoEYhgbVgirQb4ieJQRCkAVOQI4iKk+3dMyC/rMAiLHT0qpkgdxhTIE3V8d6G0Q3SpcBJw==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1798140946; x=1798745746; i=markus.elfring@web.de;
-	bh=bng1AU2buFmBRQtQY2HFPo9Kxik7gK90FXqRGk7lsXI=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
-	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 cc:content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=mIhrhiNmutUPJtzJL6BHKC+KfVumtgJ4b0u3hmpf8PZ2p9p4sYE0a153MrxrcLkO
-	 Ez9aZcbPewSy36GxlESDJWv9JacSC01Ct9OyldSSJ2/pRUSVqjDJ+YdXc7VmffGKK
-	 uVnXeGaBO8EFpuwiVpQhNA8y+t1LjT30vgyCCH5C05TIsXWaBq5k0htl2wfcK+bCu
-	 +1709T9K07Vj6vb11zTAXrDeuNN2RglIVn64Cm9tzp9k13Gb7k9fUXJssZKN8jeOg
-	 DgdLg0tBzZ/FzfiNn6XmjfDCogWU8hahkXTqqh9jZx4XAoJgF1dClgcP6Sof0+y4C
-	 Lz/Tt5cCSbLnDlim2Q==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb005
- [213.165.67.108]) with ESMTPSA (Nemesis) id 1MqIFD-1yBygz1kvr-00lXnX; Thu, 24
- Dec 2026 20:35:46 +0100
-Message-ID: <6b3d16b0-103b-4f06-81c2-f5bfcae1a1cb@web.de>
-Date: Thu, 24 Dec 2026 20:35:44 +0100
+	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=nRErkFkd
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38a456f1491so1359817eec.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:43:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=asu.edu; s=google; t=1798141381; x=1798746181; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=N449WyJh7qs1OO/voRi/iJO5ft4+0MYmJ8z2rI9gFgQ=;
+        b=nRErkFkdeft6iV5P9E+kNAU7FrKSZ6hu22hSwEL53FnMv730YXfumuGkl0o4nEkn0N
+         ev60rg+8wBYtmbCh8fivw3sKZkbE+foYpTluiZZHBFhfW1BJNa+toovH9HTboT3/mKSS
+         sugSu7HJM0OjZ5AUyqBUqtYmfNIkWNzHZRdddFV0Sie/d1k8Ylq6tn+9joI9tJy+67Jx
+         aOCMyhqIGMv/JAlnxLEDA7RJyN1Zj3WLjvq32Evw/VujptpEcA4Jng5BWHFuUpJUIkDQ
+         4dkSRux9xXrWoh1vMxOCNsTS0wFaFMJbjpoSncMMp19gsHyejRW2tK8zofu3qzHwDEzV
+         /0mw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798141381; x=1798746181;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=N449WyJh7qs1OO/voRi/iJO5ft4+0MYmJ8z2rI9gFgQ=;
+        b=e0vuGM4SUafIYc6PK9wCnG317riAsLY3T9hIipQuTbdD9aes0ypZrOmCUQTzVKWGLG
+         3anGk50CgNj0UBEzXGUhVYy2HwSUH1rCXhi5DXZ8Bl6l79y1yGADZwjwtO7Ojox0b1AF
+         bQnluS7QjYzMdTOJrXR3N6aj0uPog1WubA6Jpv+MR8Y5WM3s4nmEDmcQj7RUfDkdH30d
+         QlFSzSURbRV0FqFUpR7XNcEbhMZ6tevFm8oWO6zwd1mAUpzZYwtsb8Gi3zlyQ/YQEcxM
+         OLyJF65D+dK/r9lbdJZRQlCoVidpxrhddhSDfy27jBz2OIxYLOcfhjCWmzKj3Wej5gWL
+         yFsw==
+X-Forwarded-Encrypted: i=1; AL+hErGlW6fbVwJCo4LSKBKGK47d9zTrwxEhpdjwX+IOp4quDpBhdkCKdaqbY6xVStCkbUeVg4TMQIzCOhq08Cs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFuDTR3smH5Y96pFTI26vXJAsaINILOobc7SpWT0u0bWd54y35M
+	QuYcj1gcji9sY/fzZvdUFr/rWaFI1Rf1EhnK/TDWEmhKxow68d88FiDeuz1Z5dJgRw==
+X-Gm-Gg: AZFdTZfYxy4VOXNT2XC2EpSds/lJdTehZPMrV54sjR28UR86Sd0/QidvYMKJ8K+mlmK
+	8ktJw901TYT8NXQPah6gddzgxWcoiTTncbPBRqBkFZwN5P4tIstKhMKKo0EbIq8HrqtqGJQ9Sxv
+	jIZGtUbN9Hy9Rfgnd5LXsb+bSaqW1klij3HQDqUFx6JNolDsKOgw7g33T5FS8wCyM5E7MSpT5bg
+	nWT3cmZ/jQP67J7GaTP4DYZdxg6weP+3VeQ8BNVU2XoJrw8ruLpQVB8UT4bVvqVmlgdn6jieNnX
+	e4WV15h4sPNyuK86NmjPQ+F9FdZlvTfQJ2/kcU0t9CYyFjXQI0rK0ncM+QFfyWcsPKlPN/RJBCc
+	r+ONz1B6njcdlAOIZj4yTJTjJ7HSZykQQ/T/4f6m2ksPLBjR2om6nlJcr3wzW9uAwOVa1Aj5UvM
+	9AwGmirLImwwpfQpQuJi6O6wLdt8Z8u9UN12UxOYaR/jK/2MnQhxmrPxCm+xwubJuj8oE81hHCg
+	t2ZmhVeF4ZghcOwSG7fEROl0cWwVvkNCzMgUQy/Vo3Lr49UlDzJA0bBdnzesaxIOEUUzym1lzqB
+	YyFknQXK73X/4+AdkU4LoRXgWHQrrhP+KzqZgBZCtuhcZhPm7QrMXM9xvBoeZtz227HJtnooSd0
+	6Awy1sjGIH58=
+X-Received: by 2002:a05:7300:5383:b0:38a:cbdb:36a2 with SMTP id 5a478bee46e88-38b277cf0c5mr14000502eec.24.1798141381286;
+        Thu, 24 Dec 2026 11:43:01 -0800 (PST)
+Received: from p1.. (129-219-8-28.nat.asu.edu. [129.219.8.28])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d15cbd6dcsm13115931eec.5.2026.12.24.11.43.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 11:43:01 -0800 (PST)
+From: Xiang Mei <xmei5@asu.edu>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>
+Cc: netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	co+300a988eece0cda0@bugs.sh,
+	Xiang Mei <xmei5@asu.edu>,
+	stable@vger.kernel.org
+Subject: [PATCH net] xfrm: do not let xfrm4_transport_finish() return -EINVAL
+Date: Thu, 24 Dec 2026 12:42:59 -0700
+Message-ID: <20261224194259.3815118-1-xmei5@asu.edu>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,149 +106,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>, devicetree@vger.kernel.org,
- Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>
-Cc: Vyacheslav Yurkov <uvv.mail@gmail.com>,
- LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org
-References: <20261224-feature-timeout-ip-v4-2-aa195b1a6542@bruker.com>
-Subject: Re: [PATCH v4 2/2] bus: Add Altera AXI Timeout Bridge driver
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <20261224-feature-timeout-ip-v4-2-aa195b1a6542@bruker.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:vzbmh4T1gxryofOyTg5Wlw3c4eG7RR/VdXT2Yd5c+rScgSF0ySh
- yZpfmv5bqZt+iUSHS5GOfKwvnN18ReIah/dBGfoe+d4Uu1GK50hLWbJ7Y+1BJB66fDg+QJg
- LcdNtS0NAk49o2Vnbuavc8hv3vH0meXsOLNWdQBPjBMOVApCv+ELhp4MCfcVbUwGAjF4Rle
- 8dyazj95Eb/tFEu4YfMWg==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:+6T2CNVsb44=;YfGQb0T42FC+q+zIOoFCO6le2sB
- TKXazsT+RgogeewVyikXAR0/hLRHo7ptQAnwCuqP+d89zcFAnaKw3ZRCECJE0TR0hFFNq9HzF
- MAcDxR80BnWzEWHNhYibVBDj/+mesFcPd/UKwxShZrhecMQXEFTC5ZyB2RT8AaTiu/03uEPJl
- COpVV29drL8b9XJK5WfAKybInR2ZTUv5IRZLWIzEIFgbC272exnLnWoGoaHf+R2w7u9+iqjS4
- jwqoov9ARlMTbpY6BMFLPLw9wAM9rbz83PV3JLW0QUa6PJI9Wi5eG+ymrMy1keJFVJIQ2Q3pk
- o9Qt3LcGtM3NQuasqLxSBO1WaF2Ak7DPbq1J8RrHvOhLSL5eJ3BS5PnwkNTgidrC1wnjugJYW
- MXqf+/+UK4QcbxtwOAvxyrX/UTLximqZD55FwEjz5ncbCBOY9EUNVlKXeeQ8eyyRCXqa/VAkA
- rWrtQqPZN5AvKMQsLVvl8pvdVJgmFEVMBwIPPf/1J6OBYuTvKMiUsquC1ZXcTGEW5giYtRsA/
- Pw1uFuGKcmhGzSmETxC/Q20wumVMbqJCs67KrIRuTB3sqv2+4UEg7eXgBCsTxZ9bZtouJoVdj
- jVOho0ZmVFjs5cjsQNv72axBDrsO+7VHccfoIXWSSLl255fQ3ldAuYL92Mi4wVwLhdQqnCdyC
- 6BuzsphNQlvgV+R1qmVnytC3V0JNbqR3l9EhmKL7oh8jv/xkNzgBkQwObiVJM2h/8rRhIs4Xy
- tTHcBX0xpQXLd6od6mYuN1hu0/HnUhaP4e84lHJAiwliUJ8noG7Xb6tdgxm/FT7Zb0YR6gpAK
- STp9FBBHe/Nq73d9y950I5KpyP3/Ks7Od3Kt2uR/nwQL47lPEYF0X4qZcdHWMf0OoISAmTIYl
- 5kuTibR/c8FI6MyyzwKs+qLuly1ErepD6dnqjUhAvsV3rXYI0p8HBtgXfw86bekQ/Nd1oMmHF
- Pec32C0VhAItf0bGiIU8OLcUVMdNEiQqe43C+IVL4ZljatTfTnE2yr9yMvEvo4dcmUuxRbBun
- pw5MeNhfgSEvM1Mp7b9PPXiSDkgpip6r/wyQpQhHyx6q9uieJw7cGkvLWM4NoN+g2k+GaChm/
- A3ehcFwav78MqHJf4P8w/T0gQ5l1qp0uc0PQ/ifKZKVWxDUfdflgIafR1mYu/nSoDnAso9mn9
- 5iYLBTmZgLcc6A2r7D+2nvxibkOQXwiNZUQB4dA3CuwSI84ljPA2WHpBwDy8xy21qcuuuNbFQ
- ezKdRAVWDAXcYq4aLBhU/VwZQMOU8xFA4Eezu4ecgLBge6X+1WsEnQrq4pIo2BF4G55IvnTsB
- Xx+GDRXpTqqmCfbhizDvXyMSULOshh4cVWNugGT+ofRDSzPff72rbGJhJCAg9g3R+Mi+uwBL5
- ER/+QZaDo/nFXCStrJP5i0elty8l2wzUC/nKzC7zWlYsJjnk2fQc3PdhOTU1oQL6+OQwQ85pm
- RRO0xgrsnA5isaE07VigNH5Jz5+FA6qf8ZzHb9dO/A2bs89bBNnUa33KcYf8aW/bK6oS0zHWS
- SNpgzZmqdJp3yfSPwAuKbL9I28a04DK5+hSFoB2YwzQyhdl8n7XUyEYoZWdA/i6YOw+5ytFup
- RWPoxyfJvN8cTCSqjPCdOds1G96qyrY38MUsv5ySgRCM7kPXf53m5puqMRIz45GKi6oM5WWJD
- Ecn673Uev2wuXCR8jjUJ/Yl00vcHh8FcLpa4FCy0kr2g7RGZ2sG2vofdclMQJf7uF3adM96SY
- o3uH9KTZOYMxFAxTH4DyRVveuW2vgLfbeaR2DqOJW0cPkrF8IoQJjUZPz/cOPpvBeWO5p8jSJ
- vzK3Jhm50F84BAmwQr+nGqL3gMON9pmP/D9qD4CNKj2bhNV5TV2QgD7tkrGb3UXaLGdxGDVlR
- xRKLTMJiYccGBV9nQ/IpFR4YP/Uw6loFwPJAu72+GN214qARWb/i7qrdvQuZ/jFUibsjmx6+l
- fjGFeI4gPVZH8jTfwWx7BGo8IBOVQqD7zcOAQyeYgX7eRON5A/4m9xAWbEkE1tLTqH2SVl9td
- xJH5SP5/Csv7FwY+WkrjNBTivtqelxchQTwCtriKudvbGoSvGzAETCxPRRyXBm0onrScKzlum
- OuVOu6kdKbgN3SDbTJjbrp+DH821m6K7gDETG+Frr6bK9aw3xW0VqxI0EZOWXumx10lHdMwTA
- KFXSQpkBu/l0W5uW9ANx7dR/vFEdZs8xl3imKumpY7VdxfXUz8LrIBK74RG0fJ5N7QavvbupC
- 08jgUByKT/ck3Mhl4lz065gj6Za061xVuz90JlWo2NIaydgdLZuu+LK8S8UsgMn2Hw5Yln4Ii
- 8ZiH8SOhVwf41DtwESdtaBjesrtasljt2EPHflfyMrVzwZFdrWBic5n5MIogYpZTCmYtN1eHA
- kiZEFjhAUaHNJL8Vmdy8X8B4X/YMumzRzmlx/OnzTjsuv5yQh3rp5Y3DdlZUUnHiK+dRTD7gd
- zFz52DLf2nhjLMIaEJLUzJeeDeJylB3hAtwKAOkzO0ryy59krJDW3fYBmpTwy160xhmwp7a+k
- JcsH1yZ8Cp9iGCrAWjYKv5kiKKiab7+P9hEhrG7GvJIusMI7PQ96d/E0etFiOjT0kvTrhwouy
- Rc0nn5UiqEm6Hpe+wFnGq9xRoPsWNDvvkgJ40txfQAE1wgPkc+QRuh3JO6vr373EdWeJwOUdx
- vcsOFMPdt6Ntv10iLHMn8O9gfkpyiuQZEKsEXYRs+Ar6UI37p0bLzjbnZBMIyMSaf6b302GrY
- v6NssjrfIyFMpifMdJeC8IBBcuUJRqa6yaVkqjD3GFBC/kOvTPyZkUDynLJzzJ+7thLjWHz6E
- QXiTycgde8/huLYcHe2mZgE0mnvnCvaiLQzMSIXCA3B80ROjofGBk3YBCK+KQ+Dnhc9E+7Wgh
- uJoVHeTJpQzs11ShWlncOnoQBaJNnmwvhgt470fBNYxCMe/QTDPtnCIIzKU0B2Kv9HEEuz7A8
- ztqLk2wqlVek/qgfFhCNmb9ir3OiidAFazOqPJ34HCwUIOyGYF4SY7R9A/j9NczRS9uzglBfg
- Z2F9WqX8XQU5ZQkSBSIE2kOBo5I2/UK7JVbQcZj/s2claPc4lvPhrZH2C2mAtHClm/ZOi27IX
- Ny1xzOzB5n6mu6LTCPKHXrEUUAn5LzrDOGGjD6iVB/hLZU+vL1d0RLfZKgJTSwgMu9m2Aiu/q
- SFjdJAFOPO7Pe6Lbi3NseEtFgpzOLMCBRjhS1b7CfIsGxToUSscOw+9uERDorT60RDnIwwhya
- 9L2pLcyqWLw2yYFDdrWfeXe/UUSsw0I5Qsv7Bxwj+HWdLnDWNljWIR2WHs92fiRVRTeOy8jYA
- yGMhseP0hSfxIRI8FBgEL6kzZIJcDTgomf8KWPZwufpNXIb5hjZEDoq1k0+NPkwAUw3ymtv11
- 0c9V2R4gIn41+zz2KKrvG9RV0q3CuAVtc1Iivl4G16RS/cK0xqpR9OFE9PCfD4LNivrumkGwI
- 2olS8LIqWgBxn1/MWq9ZToM0tX67E0gSF0HXp3TSCoDq7vRUVJf87MSG3c+UDkgvoIxUdv+l6
- lfjfABFPqyzsUkzJJwtCxNXJcWBziygxmSMK5buzfaXlANUBAA3XBRtm7cCKk8xvQidpbgaYI
- 74hBs8Of6Ev2DXpBcOnuIVNF3LwFH750pIfg2dfzxPYj6xLUeRxKs43B6mDK58oHooS+OU3uq
- POGyWvNqzCh13nyJycWg5Tb1CaVIf36zqNi8BzCtS/Z+n/uaR7SiuYH8FMgT/CmnHMz3ERqdO
- rVcr8USlkFjQtz6nxYIGkSI/0UoKSdnm5jUs017iVmiBBigpnCYgYtm2s+9GrIVQg7cRfmmV3
- zRUQCjQ8uSsV0H1x1QLpjATz2rJ/Za0tRq/g+HNH/zNb1wsjstvHB5i/OarNY4fOoE0KK3KN6
- aapSyU4umAKYTAtAFnSrCA67S275Q3QoO/4CWINdjwm8c2JO9WWf1CyroV6/zJJ97skQBI/FF
- XTiVfx3NsldX+vL96yy6jvBvU6JAi9Q63HCz+jEgsY9zSrHLV46tuQzWvLas3ll3WP+PSxZS1
- 4f2ev9yQNy6FIH8UORLWf/tGRciwpYMmcP1Vl5o5ZAhYdgYJKtmvcjhKr5C6AHqJ7ncxuvnX9
- dSGrDPcfG0tDbJ0LbkEJJtizJK8BAi9Fs5KePjDvCOykjmGpLrVb8p3sIJ7ZN6ftXTAqYyW0L
- 0PLoIH4HSUqPI1Yte+wxP+nHDMc0y0Gv3rl0NS2sNk368qa5f6t8Qtn8gl2V/lPdInaUT1TM5
- UqQkhJqQMQp7O2qeLaaFZOEzljQ4q2W/dVMrOOCX494K62GXDencTGpZSFri1+Yb+KmS9DBcQ
- Ht+3dAAzdNrngWESYUUjqLX+uKJvCALyiKxRAQexcRE+BJVs8peO6cKTexnkkjZnhKfxx9vMv
- IUc6RPG82act1YO9MELSyVYYhqF0spaFC44jf5lG5BcxhD8ZwHLVln95jzRQsq3/LKLxnTMuM
- WOvLUSk58oqxBYT3kceglWCFwRq1/kqPyqlo8uW3k9DIMuw5PC9cFFq1Qmjw2ZjnwkQNX+LWH
- 9s3s5BwbdWW3RibavBc5AvrpwyQ3wgyFXZY5a+3rT9WWjfoZl8F+1fOD5daUE4rl52dYf3Ks3
- RJZ0AJxli/Vr6rUAyyxYmMOYjohCv5/MTZovkKht59OOcEkGGuZIEmTqjD0LE/jfLcOoLaKi/
- 9eDF341NBs8acF52BzblWMvSi15stZpAsor0+g5TIil7B6xQxIRHBc0gpVdUwTieinpcjpgjr
- KZJHSn46mQ1+m5AivCcWQvZTCBkufGpbkvywm/11/T8NrqmwqE7iZknaAnJEQZFAsuC0vknDB
- HIcSqXRV4lcDNiFQxDxnpEo9VTaXUkC1DJdfIrg5SMKVfEL8PurvClmRpDkQJlrIrXjlIyC61
- Nh2anHGupMt1OQP5lyw/jI+VVT9x2xdAGW/GXu4md3FTR74P2vGMstaElz623qcsElJLGtwce
- i98Q2v7XossAYHcKT8CpxBsc8h8+TqoNsaIQo5bwkoDk0RjAiD/ctWhDCxLxQoH6I81kPrLVK
- uXorNYAPm5ySD5ATgq2t7uz0/r1ZY+BE6fGe5CLrw5zZMvnVSVgeVeiGBSuYthJtXOXmOBYUb
- w/Coh5U/1Sa/cH5liL3sIQFrHlQjJPQOi5gTY608aOcRLI/W3L0ZTh/M+nlwOxyFOsW12I68e
- SJWkvDMhA7EmTC+n9E1M8IMLiwiDP0A9mJfd8X4Oi+gAOn9d3SkZWHns0CG5v+toHeRxEBieQ
- ZC1jjSmfkNUpfYcDnKFQQHwZPfn179fQqlAtgQCE+LqZWSQuUgpBe6VDb8JBu++y7MKNBqpG3
- 64hKPrwHcqzJHlUKZH1VpepBufChQBioDLVtvrgS9Ijt1zOQ3IRV4zJY/+j4cmWNjF1/+Vfw1
- 5XgqIXrb3MPduExxUIsLGaFEP7ntkaybjbhSfQyhIaMFM3BxPEjaAsa922oyFSMVmIY1S+Olu
- R5a9F6tTp0/8E70/p3/ObAQjVV5Q/4g+CUbX+uEtGEaUILfZBm8OKoXxLjx+oXBa2+H2+C9IS
- pcTMXo1e6yF5XmLG/9BFzVa8dIoO3K5K+ytcU/TgWY2Tu6eBa1N40ju68kXWGehHmewHIMYYe
- 0aswSQ2rY02ZcKHtbkFO50J71SEpMokMPRUDgP33JDPn5de6e+dTbcO4GsRmQQRb8DRNMP6is
- XNn4JQCLPXux5uUnnPflowlzBB3NZDnkzXbIaVYxdSfFGmDYGK4NbqqtE7V7rUzcUGCOXg7zo
- S7YT9jUlvsex066Ipb4jOzI6uy2iHkyix58VKFzywAk3hYIaLjYC+VXHyrUaG18atXph6N3xJ
- FvdiTDG2qKwC1q1YUo2IfXD8Pv+/YJLCyuqnzleRTMEIw21gUw23DfFqGZYx666E8a1Fyzftb
- wbZGITL45uATvteav9LPk9pn2eExyyl0L4WzsxOeqP3+pryzGoNgxzXOQnTgFI9om3a7hrdLt
- vPYJhdCjBPAIZvmITKrfS8/6xVtPN6nByleuJlxGCqq6vxcTOzgsd6WjI2T8o+HEpYNwotQHK
- 5iQT5tRxH35XaQuex39VtTKbD+ri/OB9kjUIAe1/OYlFTnXRxErgpdDZvf2qleHXYe8Ie8rpX
- xGwne/H/hSLBRetN5zZSyKHv/XbYM6LzKinYlS+BX2FgPouA/gI1JnDAN9L7dZbv2TuVG/rr3
- RG/aC4V/HAQ33Hjx3vFo4Ax5Ze86A5neDpGP4xHpB8IhOFZ46ROp+ytwcCPKMvijnxAGmmK2t
- wDxqL0hDNuzyBsHfZe4q2hN4UfjedtdSJGN1MhcNy9wxHUOElTNlGDwPHrlrxAw0c+bdEUZW/
- LFgx2f7riLuIHCe4MD2Yll1mcDEUOozKT6JZQRsg816CuU+EeY6yNNKuJEx6pwoQ43MuVkQDy
- +IeKEocag4Nsq8IwVpBHu34WYCBnM2vRkl2XjMVKxI8KgNE2hWoyrPLB2CzPiieDg7u1MklLq
- lo/EikMk7cklxzz8RY2baC+Mq8MNgCWYBgTaR/6fdXl7SV59wm8M3S7exIlo3fDo1Hse26hsx
- 2YODe75VTjDhRiJ3XaO+Ag7qkbtYpZGlxwj1AcdPu5qA6vv1Rj0x6yYDUOvE3d6VxaGsn72hm
- Ol5Vm+qEx9qJtvtLxdCp5Kr5rdLyQbwaoSMNTllc0Od9nm3draq7rm7cYsLWQH2fCs2+MYsP9
- Bh1H+aR1jnYLAfSl4XWx3M32L2PAEVSRYzrXC1TcoYmrqB7zRmFnwkX2qJACXpEvv3zVjfva8
- oFuLJVvM9EQj81QCAxtL5Hp0/V4puTVWhdjZkIbpuGhxfxycsuFv+8vwENSC7pZx4BDjuiSUi
- I6V8BLsDFGI1bdflKkJsrKQFN9NhPyb//E7nPVN5in4I3d8OZylvrpthdV4sBmEKP65y8diiG
- AIc3YrOPyfYlsHFmqgSWYIxMYwXy9WdTuqRNN5OdGE/PdNXyzuIGN+o4WnP8DIotJgiKJskbe
- pb4LCJhu8tUqPikyREFGyGWlIu/jTZyUKJkZtq4TgkZuwYCcLChs/ZZu0DXZiT2RxHEv/fUaB
- iuXp2t8A8li/nziMpzVj/a+PuC6wA/uO7WbgYsTYOBDbQ81XvLbax8vqPe38HESBiceYKmV8Y
- 5OGqrxVzNvN8jNw9WKXKWG87HSFTgcoEJlx9wAxuJGjll7aU5ytBwaiU4flLpetAJm7VRSKQ2
- AyLLJkmxsGWUO5W4C4RhBpuqpuxa4GDhKnynMyudAyax6gkC3S6HEPM/JxM9Ew6uExztRA82d
- Mt0=
+Content-Transfer-Encoding: 8bit
 
-=E2=80=A6
-> +++ b/drivers/bus/altera-timeout-bridge.c
-> @@ -0,0 +1,184 @@
-=E2=80=A6
-> +static ssize_t last_timeout_address_show(struct device *dev,
-> +					 struct device_attribute *attr,
-> +					 char *buf)
-> +{
-=E2=80=A6
-> +	spin_lock_irqsave(&driver_data->lock, flags);
-> +	addr =3D driver_data->last_timeout_address;
-> +	spin_unlock_irqrestore(&driver_data->lock, flags);
-> +
-> +	return sysfs_emit(buf, "0x%016llx\n", addr);
-> +}
-=E2=80=A6
+On !CONFIG_NETFILTER builds xfrm4_transport_finish() returns
+-iph->protocol to ask its caller to resubmit the decapsulated skb as that
+protocol.  The IPsec protocol multiplexers in net/ipv4/xfrm4_protocol.c
+read a handler return of -EINVAL as "this handler did not take the
+packet", and EINVAL is 22, so an inner protocol of 22 makes the resubmit
+directive indistinguishable from a decline.  The loop then passes an skb
+that xfrm_input() has already consumed to the next handler, which reads a
+stale XFRM_SPI_SKB_CB() and dereferences an attacker-controlled offset in
+xfrm_input_state_lookup().
 
-Would you become interested to apply a macro call like =E2=80=9Cscoped_gua=
-rd(spinlock_irqsave, &driver_data->lock)=E2=80=9D?
-https://elixir.bootlin.com/linux/v7.4/source/include/linux/spinlock.h#L642=
--L645
+xfrm_input() always consumes the skb, so it must never return a value that
+means "declined".  Skip the shortcut for that one protocol number; the
+packet is still delivered, via the xfrm4_rcv_encap_finish() path below.
 
-Regards,
-Markus
+  BUG: unable to handle page fault for address: ffffed102419c754
+  #PF: supervisor read access in kernel mode
+  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+  CPU: 1 UID: 1000 PID: 199 Comm: exploit Not tainted 7.4.0+ #32
+  RIP: 0010:xfrm_input_state_lookup (./include/net/xfrm.h:2008 net/xfrm/xfrm_state.c:1258)
+  Call Trace:
+   <IRQ>
+   xfrm_input (net/xfrm/xfrm_input.c:595)
+   xfrm4_rcv_encap (net/ipv4/xfrm4_protocol.c:84)
+   xfrm4_udp_encap_rcv (net/ipv4/xfrm4_input.c:168)
+   udp_queue_rcv_one_skb (net/ipv4/udp.c:2461)
+   udp_queue_rcv_skb (net/ipv4/udp.c:2501)
+   udp_unicast_rcv_skb (net/ipv4/udp.c:2650)
+   udp_rcv (net/ipv4/udp.c:2727)
+   ip_protocol_deliver_rcu (net/ipv4/ip_input.c:207)
+   ip_local_deliver (net/ipv4/ip_input.c:268)
+   ip_rcv (net/ipv4/ip_input.c:623)
+   __netif_receive_skb_one_core (net/core/dev.c:6504)
+   ...
+   process_backlog
+   __napi_poll
+   net_rx_action
+   handle_softirqs
+   </IRQ>
+  Kernel panic - not syncing: Fatal exception in interrupt
+
+Cc: stable@vger.kernel.org
+Fixes: 3328715e6c1f ("xfrm4: Add IPsec protocol multiplexer")
+Reported-by: co+300a988eece0cda0@bugs.sh
+Signed-off-by: Xiang Mei <xmei5@asu.edu>
+---
+A PoC triggers the crash on a stock latest upstream kernel.
+
+ net/ipv4/xfrm4_input.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/net/ipv4/xfrm4_input.c b/net/ipv4/xfrm4_input.c
+index f6f2a8ef3f88..eea188b74e18 100644
+--- a/net/ipv4/xfrm4_input.c
++++ b/net/ipv4/xfrm4_input.c
+@@ -55,7 +55,7 @@ int xfrm4_transport_finish(struct sk_buff *skb, int async)
+ 	iph->protocol = XFRM_MODE_SKB_CB(skb)->protocol;
+ 
+ #ifndef CONFIG_NETFILTER
+-	if (!async)
++	if (!async && -iph->protocol != -EINVAL)
+ 		return -iph->protocol;
+ #endif
+ 
+-- 
+2.43.0
+
