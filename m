@@ -1,62 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=167.104.49.244
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798156265;
-	b=usV3PuyQmKoumb+OhP3QXzFbLv00zjwQ8v2eDdb8WYFOA0GGEtp/lc1XqHFqd9kxu/Ql
-	 sXeyHZK94j+BW50m5z7em/E7h8ghVQovVqXSZdpLfQy3XMPnRq/l9yNT6CQg0ATrxK+wG
-	 PIVt/KY1MMoVlAb2bfOhuU8rzgv+h/TsN3C1d6Rdgh/TLNFmwMdu/I+IfoWYtZKU3qUY7
-	 Aiy7HLae5bwvefEZ4Ier4fZpTHKvPUllTapMisJs0FEgKQOma+ORpmrzVLKBJ88E4r7cu
-	 /0eAYopxcg9FXhS1U1xmuD+k+yak+SE2Q/2ToRrpJNymdKDbcIyCNnkqqSzNkXpFCRw==
+	t=1798156338;
+	b=KY55HINk4sBWJuxudW5ZrSv683ZCPX98PAR4tFnXz/6hvF439F1/TyWAaaRJW+T1aNhz
+	 BM0khDYKvrH55FKdMNhMjOoPc40qflmeP8oYNhztK7WAaTkQkEDP4Whgyj4Dsc2x9A6ZX
+	 HGeYKd4NyMSzqBGVpjah5LLwvOUULDAp89IKZbfHkZcpz+F+rhqa6QX32kkUhLq/Eq5Yd
+	 dYdRw/ZC4gVgHzhzVku65eM1dJRJpExRxv36j+UiuVlS4o3bXu2789iWfx8xbOs4J/x1H
+	 W9zBTg2TqsmkDBvj7utdiyaYk1RcuG1SwbswXzHni2U8vW/M9RuDqYhPeUAToIhA2Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798156265;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-MIME-Autoconverted:Content-Type;
-	bh=oui13mMGdllmj6hbO3Ow97P8yvf3NuKn7tlLY6lYl2s=;
-	b=26hlpK4OtD+PXKiUVyUcdxh9RDsonFU+ItoICu13LjOMYann6lCNy2f7c+iY+/Gxc4SR
-	 15vcEw+i7HCOeDctBADrcPol9Xkk5AXufdunoYIe27AA/ArIFaUWIq3OheB/oCZeSMvUp
-	 hAfKOo0cWA6s7dNg+qigKLZKmdY1ixwVjbEcunRJmbjt3u/99/FWkZLyy4Cw9JWsg/1rJ
-	 di4Ss9j6eayigxn8x0z6H3TZ/Udpj4xmfLcKnpCNWPjobVg8E/mJI7kzmXwMUxBq0dIt8
-	 FZN9s/QOsBmXg7W96lRqR3qhlf1brHZfOAnkqnkP7deOIM05T9wCGb5iEG6FEaVW4AA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798156338;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2FMRhbZcsTkEO5O5L+BzvYdQmdJ26BZ6MDsq4Jw5Kf0=;
+	b=SGxaRHo+Dg5cvhU4ZEtIOigXPlnG+GfmXxvnzA2Ol4GLFI7pke1CrwTvXcq4ZvHWeV2j
+	 3+TVdugNcxbH5H2j9J62q3ASsoRNEJeQGBjSLjf7vurdJAQckUBr15rGrwYOqwTjra7AY
+	 rnpFSjHoU3SuVLOpjwMPWmnvAgI61GXUdg2DFSDSYvPqhWnFmlVLtqoUYET6EYMoHpVgf
+	 35yYn/TlCIqBI+uWMrzyjGDjwVyXCBKZRTsSna81+5/fbxOeh+DTb3w7vFpUygvDmUmVL
+	 2oEmJRXIuyZsgQEvAedic7qG74qyYQgdeP9I7S7SKrmWLkJ91TDmbRpiTeVbghDkveQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kmn.io;
-	spf=pass smtp.mailfrom=kmn.io;
-	dkim=pass header.d=kmn.io header.i=@kmn.io header.a=rsa-sha256 header.s=purelymail1 header.b=KOoKPh+M;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=v0XMxHS1;
-	arc=none smtp.remote-ip=167.104.49.244
-Received: from sendmail-10.purelymail.com (sendmail-10.purelymail.com [167.104.49.244])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=thinkoid.org;
+	spf=none smtp.mailfrom=thinkoid.org;
+	dkim=pass header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="ov/sSzDq";
+	arc=none smtp.remote-ip=209.85.219.46
+Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50BD5606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 23:51:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50BD5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kmn.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kmn.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A11FD606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 23:52:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A11FD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thinkoid.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=thinkoid.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kmn.io header.i=@kmn.io header.a=rsa-sha256 header.s=purelymail1 header.b=KOoKPh+M;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=v0XMxHS1
-DKIM-Signature: a=rsa-sha256; b=KOoKPh+MoYLKcDPeopx+VzaMiSADNorlLJcXEoLz42qWHN3hncGHBKS3HltI6lmAUgTqcIVHMWniwp6/I3laLUTRn9RqT3R2lDb+v54UOxI8M1npGYnOcO7SkmY3TN11jLtD8gGMtEWQo497tz/O88oeDZydMpRpOwjH579H84pVf/AsRTHb0G5irANc9pBBlZB5sUgbASrFkgy2Mjl5cgHqSxCerxz8SuDTG4MQlz/pG8vvSqxVrf4Q+vJbQ5Q6KwTrLZR/xAVQ85PgVBrluDo+1GvjGTQ6Y8ieDkEqzWmBNt4aQWqYM/a80TagrFhhBJvLY1Z1gHsE6sCcQtWzXg==; s=purelymail1; d=kmn.io; v=1; bh=MA/7x8QEjedtxWzjEF+jrFjoNPxdJ2P7NItbc1ZrEqY=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=v0XMxHS11oQEkNB4bGnU5z9JEm4OFoYjgFtk2rThb9ttw91rMz8GR/Fmnauh9XJeP8L2BnlLy1PMnUJx+W1hcpGmEdfxVNGaBPynHFB+h53hxEnYmfXk4K04z+YlSTdTlpjW99c55mXKyFWDES59ytxGMMnxH+1d6IzYjnYyiifqhr4Kh9mpqJcSFjEViIphdEmd38jy1HLoWx/p1KYXBfkkL2lCncR3pjKQReWUlcxR3fjQE66IWJ02IudUWJeLUKb5vhDchyxcRC3MMoVPW0YeZYgEbhWkEUVU9qxPcKhJFNwauM8mRSlXmblQfAEiS4y1iqS4+u3W7J3sqcxeHw==; s=purelymail1; d=purelymail.com; v=1; bh=MA/7x8QEjedtxWzjEF+jrFjoNPxdJ2P7NItbc1ZrEqY=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 79623:10953:null:purelymail
-X-Pm-Original-To: linux-kernel@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1289957992;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Thu, 24 Dec 2026 23:50:50 +0000 (UTC)
-From: Alexander Kamanin <alex@kmn.io>
-To: mika.kahola@intel.com
-Cc: jani.nikula@linux.intel.com,
-	ville.syrjala@linux.intel.com,
-	intel-gfx@lists.freedesktop.org,
-	intel-xe@lists.freedesktop.org,
+	dkim=pass (2048-bit key) header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ov/sSzDq
+Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-91f0274f88cso38021596d6.0
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 15:52:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=thinkoid-org.20260707.gappssmtp.com; s=20260707; t=1798156337; x=1798761137; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2FMRhbZcsTkEO5O5L+BzvYdQmdJ26BZ6MDsq4Jw5Kf0=;
+        b=ov/sSzDqJuXc2xGCs824/8g+RQWDQAYzmHYy8HWsRmkmJhrJkF/fcZj8+Azqemhfju
+         nSD/cKrjWznk4+RSsNrSU2IiNfDKoe2P5Plp8s+2/pPsnpSCct683hdX8FMHo5mm8gn7
+         zQcytvY+hwDN5ZnGAsm+aacDbMezX3aOVN0am6VIWNTPC0M/W9YUVO99BnlYPvTw12JV
+         LTAqDQWA8vlF8hYnWS+gFImapatyJSK76khHaxlzWj0UGcqVscPIexHHB5Q2AgCn7GmF
+         /4m6JIX0DGuMu9sryGK7s5kYehu9rF9vdq64AorAIFtJ08fHm1nYzBqk4uWNZSfswaxu
+         USEw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798156337; x=1798761137;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2FMRhbZcsTkEO5O5L+BzvYdQmdJ26BZ6MDsq4Jw5Kf0=;
+        b=vc5EfdXgWj7wIaFOU0s/g0iErqNsB8/W5uY6ezrSon6KCmWg23SuZeQ6IkV/beaxvk
+         f+Si39uxbFClnglY2fkT8Vf9NzuH/jdDqgcDSWBudDnnJ0N9KysEdFuJzsjdnEnoxFLC
+         jTBhuOV7Z5H1M0DzncXLAzBKy9RnbTEp4Dph5qPNQOh1DgSJtit2HGHkt4hbBFNaf2Le
+         lmTPwoehUWAEw9xf5RORyNl/p4KMGLuEDBSkxOZTM5mnjjHSzoEJYMjz+OxCBvmYQcaI
+         eGyH+hpKofZ8g77EifMR+y5bsBYJD0sj+UDL4Q6Csu56Ui7d0+zNwJh2jvcvpF38J0QA
+         7UMA==
+X-Forwarded-Encrypted: i=1; AL+hErGqybzCOx+zq/gdK3DxkwQ94F2fY2xmlmJP3w0DlhMlnsaibei+3ljIFj2fPqDIKDMvqqh3wHya2+lLG88=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGo8O/hD/6SsQ5mQP7C7P2A4c9bqkEeLGLkezzfzZlhVewP0edT
+	ZkhffZcWyQmtlz6hhckMh18pMQ7f9DYbcSyujx9Zv8hcMve6gvYswarMISVI/4zSXbO3BYXsa/J
+	uXVDTofyF6w==
+X-Gm-Gg: AZFdTZd8N7mbMQYEbug16MZFVFmpfmT7xUz8jw7VBVUYGtEFqGg8VaL4i4IxuLN0AGB
+	XkBx0w11GHdJnXF16v+XLMc4l1JJHlIa6di43OiIaodCx5q9SZF8jFWESldMBcxHRrXYMI2ZCSb
+	IZrd/irvdafnJKrFBlnpNm/8vf5OyFHDC7acCtXHQxpse5xi9j9owic0IC9qe58IwhQfsaXriwm
+	BJARO1RnzB7NEHcWdK7zn8WeLAla8v2xmOKnRe+f7GaylyZ9YXpnmTr0EBuKkKPCYI0lU7LOi8Y
+	8/U26Q5HV7kUSCTP0T6yiMvqz0/n5teY6RRqig1Qv6swGOLQjWl7M9SPbkt6AAcgY3cn5dX2CYP
+	60K8J6rqKlKYtQz95dGZ2TyjSzEHAVZDYoIzyoXUZTdKVfOaw3Ty6SwhxLJKs1rzNp6mfqZ64d3
+	LeZdp4v5IMiWtc13OHYsAbIDZyw1VGuo4Acoqv0qLPWX1cHPMAdOpdp4CLXaLNIiIfyTuDFrcjE
+	ijJ62SVFXncEWd4zU4IN3f8pT0qeb8/eNQPJzf+E/4YBN8gFkUei1PVWFZEc7REIem02zKSxQNw
+	0nE8/tFL00R0c0xaaIXugQEhkA8=
+X-Received: by 2002:a05:6214:4b0c:b0:924:975d:52d0 with SMTP id 6a1803df08f44-9249fcca468mr196603066d6.11.1798156336707;
+        Thu, 24 Dec 2026 15:52:16 -0800 (PST)
+Received: from armok ([2605:a601:9b7d:cc00::9])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9247821802fsm139890546d6.9.2026.12.24.15.52.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 15:52:16 -0800 (PST)
+From: Liviu Nicoara <lnicoara@thinkoid.org>
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
+	Stephan Gerhold <stephan.gerhold@linaro.org>,
+	Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>,
+	linux-usb@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] drm/i915/dsi: Allow 5 ms for link readiness
-Date: Fri, 25 Dec 2026 08:50:44 +0900
-Message-ID: <20261224235044.3630941-1-alex@kmn.io>
+Subject: [RFC PATCH] usb: typec: mux: ps883x: omit CONN_STATUS_1_DP_SINK_REQUESTED on DP Pin C/D/F
+Date: Thu, 24 Dec 2026 18:52:10 -0500
+Message-ID: <20261224235210.29073-1-lnicoara@thinkoid.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261218121943.3767135-1-mika.kahola@intel.com>
-References: <20261218121943.3767135-1-mika.kahola@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,61 +102,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
-Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Fri, 18 Dec 2026, Mika Kahola <mika.kahola@intel.com> wrote:
-> Some DSI panels take longer than 2.5 ms to assert LINK_READY.
-> Increase the wait timeout to 5 ms to accommodate them.
+ps883x_set() currently sets CONN_STATUS_1_DP_SINK_REQUESTED (BIT(1)) in
+REG_USB_PORT_CONN_STATUS_1 (writing 0x87 instead of 0x85) for DisplayPort
+Pin Assignments C, D, and F.
 
-Hi Mika, Jani, Ville,
+On a Dell XPS 13 9345 (Snapdragon X1E80100) connected over Type-C to a
+Dell U2720QM 4K60 monitor in 4-lane DisplayPort Alt Mode, live hot-replug
+consistently fails when 0x87 is written: DP AUX EDID reads fail, LTTPR
+link training fails (-6/-104), disp_cc_mdss_dptx1_link_clk gets stuck
+off (-16), and the monitor's internal USB hub disconnects in a loop
+until the monitor is power-cycled.
 
-I have the same laptop model as in work items 17407 and 17750 (CHUWI
-MiniBook X, Intel U300, BIOS ZW.RP11D.26060101.009). On this machine
-2500 us is too short for the panel's own 50 Hz mode. I also have some
-numbers that may help with the escape clock question Ville raised on v1.
+Omitting CONN_STATUS_1_DP_SINK_REQUESTED (writing 0x85) resolves the
+failure completely: cold boot and repeated live hot-replugs across both
+cable orientations attach cleanly at 3840x2160 with zero DP AUX, LTTPR,
+clock, or vblank errors.
 
-With the stock driver at 50 Hz, the picture is corrupted after a cold boot
-or a reboot. Closing and opening the lid (suspend and resume) brings a
-clean picture back.
+Sending as an RFC because I do not have access to the Parade PS8830
+datasheet to verify whether BIT(1) is a UFP_D/sink-direction flag that
+should never be set for DFP_D hosts, or whether other PS8830 boards or
+docks depend on it.
 
-I timed the LINK_READY wait with kprobes on a stock CachyOS 7.3.6 kernel.
-Each interval is the last read with the bit clear and the first read with
-it set, combined over all runs:
+Fixes: 257a087c8b52 ("usb: typec: Add support for Parade PS8830 Type-C Retimer")
+Assisted-by: LLM
+Signed-off-by: Liviu Nicoara <lnicoara@thinkoid.org>
+---
 
-  mode (pixel clock)       path            enables  timeouts  ready after
-  50 Hz VBT (138267 kHz)   screen off/on   16       6         2646-2840 us
-  60 Hz VBT (165920 kHz)   screen off/on   15       0         2232-2260 us
-  60 Hz VBT (165920 kHz)   S3 resume       5        0         78-151 us
+Notes:
+    Tested on v7.4-rc5 on Dell XPS 13 9345 (X1E80100) with Dell U2720QM (4/4 clean 3840x2160 attaches across cold boot, same-orientation hot-replug, and 180-degree cable flips without monitor power-cycling; regmap 7-0008 verified at 0x03/0x85/0x00 and 0x01/0x85/0x00); build-tested on linux-next.
 
-50 Hz is the mode in the machine's own VBT. The 60 Hz VBT is my local
-override with only the pixel clock changed. An earlier instrumented build
-gave 2702-2708 us over 30 panel enables. The 50 Hz enables that passed did
-so only because the last poll happened to land late enough.
+ drivers/usb/typec/mux/ps883x.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-The link is 24 bpp over 4 lanes. As I read gen11_dsi_program_esc_clk_div(),
-the ADL-P path picks M =3D 56 for both modes, so the escape clock is
-14.81 MHz at 50 Hz and 17.78 MHz at 60 Hz. 40000 escape clocks are then
-2700 us and 2250 us, which matches both measurements.
+diff --git a/drivers/usb/typec/mux/ps883x.c b/drivers/usb/typec/mux/ps883x.c
+index 988c7a6b259e..e93be3ebd246 100644
+--- a/drivers/usb/typec/mux/ps883x.c
++++ b/drivers/usb/typec/mux/ps883x.c
+@@ -277,8 +277,7 @@ static int ps883x_set(struct ps883x_retimer *retimer, struct typec_retimer_state
+ 				cfg0 |= CONN_STATUS_0_USB_3_1_CONNECTED;
+ 				fallthrough;
+ 			case TYPEC_DP_STATE_C:
+-				cfg1 |= CONN_STATUS_1_DP_SINK_REQUESTED |
+-					CONN_STATUS_1_DP_PIN_ASSIGNMENT_C_D;
++				cfg1 |= CONN_STATUS_1_DP_PIN_ASSIGNMENT_C_D;
+ 				break;
+ 			default: /* MODE_E */
+ 				break;
+-- 
+2.56.1
 
-So the escape clock seems to run at the programmed rate, and the link
-seems to need a fixed 40000 escape clocks. That would be 2 * T_INIT_MASTER
-if the VBT asks for 20000 (1 ms at 20 MHz). This part is a guess: I have
-not read that value from the VBT yet, and I do not have access to Bspec.
-If the rule is 2 * T_INIT + 500 us, it gives 2500 us at 20 MHz, but about
-3200 us on this machine. 5 ms covers that.
-
-The probes load too late to time the first enable at boot. The link is
-ready much sooner after S3 resume, which fits the lid workaround, but I do
-not know why.
-
-I have not tested this exact patch. Earlier I ran a downstream CachyOS
-i915 module with this wait raised to 5000 us, at the stock 50 Hz: one
-reboot and one S3 cycle, both with a clean picture.
-
-I used Claude Code (Anthropic) to go through the driver code and do the
-arithmetic. The laptop and the measurements are mine.
-
-Thanks,
-Alexander
