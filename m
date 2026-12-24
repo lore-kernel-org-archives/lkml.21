@@ -1,73 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798126476;
-	b=zIWDwqoDptVoH9DHp+WZQfj6p7YGaICLuFXDqmI2wZkfPgYQjUEY3I45ftw6JyKyXis/
-	 oD/K0Gn9oHdITYFihksmBIkFCNxx+gP92YgGPi3EVdk/LkigCo6rS/Oy2MlquTST41/OK
-	 sZ3Ql4MFbiEB8z60nZibqoB5ux1rWRly1KTGjrKDRwTcf9+I+8IwcWlwScDMcFSoXHUoE
-	 D3JTTq02kfPDhIppyNfvU7tjQCLu+2etY24i3957CsSyR+qm7adtICgPbs+sXvn3Ap6ZA
-	 v29AeAwK70jcO5hwo2bs3RI75bVXAAnajevCfRU/3OdwYQddGgkZ1s0dSIVMerficQA==
+	t=1798126483;
+	b=W1AOjUUrggURWELcAce0rvF//HT7lFxRSdFgAB84Mquj3zmvkKQLrxMnBap7d0S4JvH8
+	 hRAOABJc/AicpIC/V7EjEm3y0Xz3s1MBX8S7x/dx/PEhzZgBjzTqA4OKko2UGqZweUPNV
+	 HgD3VjQo5PdZRcI90UYdAAooq2ETpHQo742AgfFykQ9JVpaAcVHD3dpjwRmWmcFPOBl8L
+	 CThlN6BcdEydBtUR5wylul5MvpSBSnzy01idvV0haxY/BHAGJrASZ+9B+mU8ep9efeBG8
+	 /8eNwzlFOt0mb/eerUinscYotPIRcr124t+zo0pXoNjUzwEAdfOnFXhb9GcrBeElTwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798126476;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=UGxVd+riiUpQc188P2cKQgz9fmSiiVBSHPknHHhen/s=;
-	b=UVbZH/fO6UNAtJFJtCDfW0RU8liFkAqjbfVCZ7jd94rUOuANNbr9/izoYcIYjGETuaef
-	 7XmnRvNqKmKZCj8Em/xzfSkMB770N5dQnmzvN3hCsvVOXjAcALWlYEQrxNLnx0FGjmR2K
-	 4bUQrOSAVwhUMBXVElii5AM0y751X89o55OMwhhjXMV75DSWYB3g/HqpA/e57UDqVBedD
-	 3MPL3ZMJDos9Vr/QEIbxLUJ8ljxFLpMPmGkl8nw0hMI/vXX1IJ6NEfQINWMp7PPuG50xJ
-	 IsFxmzAb+KBt1WjtQMaOXj7MWoeuW2KGVtcuc+CuY04JJqYOVaH8NQFEZ6MUy4TUFOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798126483;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=VskIClnsDv8HYJ9cURqLUYUdmcypBpWfZoxEJnpVIkc=;
+	b=O50XThx1b7WAPli8DgZbsbYBoJ5fg2i/UTpa6d9+EJNEliz2tuKIrnC2lVyf4DgM+g6M
+	 x8No45nrxYTduEn/1L/Ujo1wsjrepGeeottqs30N532iB84wTYxUutS/ZiAZw5QAktL1x
+	 S4lNy+RE8zPW+kJB14KpKMiWAIUn6b9ATG0dHHxkZQBssGtTrLrJ2p4G657I2Ru/X1T8T
+	 ur33TqRzgmi/Uukq6fCTImjGiwWt8r5b0tLKjtzLQW5a3qwtUqu0kCYjJwz7pWZP0yMIB
+	 zJaTahrk/tLG0w/nr5uM1sScfSOrSV8PXOnGAe95OcRn+GXXaYMhzOogxmvyi0CfSLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FObLnYEu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jp07pAq6;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 535E4606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 15:34:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B2FD606A338
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 15:34:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B2FD606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FObLnYEu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A138C1F000DA;
-	Thu, 24 Dec 2026 15:34:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798126476;
-	bh=UGxVd+riiUpQc188P2cKQgz9fmSiiVBSHPknHHhen/s=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=FObLnYEupAtBqvcPJ043a3lIJorxrqeDppwHPhqmVNqdIzAWgcahSTtTOje5flH5W
-	 h/Wq18iFCv5rFS4KY5dXADU4lLFRhrRDQDVPjb4aOb3SRn8rq8hwoHOGhyS4c7zTvC
-	 OU/B18C8DQOhbaAImDUI4JZ2x5qRdheU6uSPAUkXQI6kSN7o443rjcnM7pVNRZYz/d
-	 m2HVp36H7ssOqSv8CIra6UCiCfN5wiLwHTUk7ShtMgqLgrtnQOeYqDSQd3PqsKqegc
-	 ugr4f6QsVb3m2SW6/vuOfJSQG9ojEDtKDlNMqAXaf9LkkGDKDVHDSy0p2ifYfAU4CN
-	 4ABvymh2Pvnfg==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id DBC1BF40068;
-	Thu, 24 Dec 2026 10:34:34 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Thu, 24 Dec 2026 10:34:34 -0500
-X-ME-Sender: <xms:ijsta9LgRYsBnK3tUt42eBi9l0mQyjbNe94JU7mV31bzJL8Iqo-wWA>
-    <xme:ijstaz855E1Oo3KPDHZSEVoc9ihlUAqDaDdBlADubP-vXl4sAq3o2IB2pDaw8onMV
-    4ydCqGO6wKAXqAY9qeL5-GjYmQ-EPxOSWO98bP5zolnN96OTd_G4tQ>
-X-ME-Proxy-Cause: dmFkZTG1RFtEO/69ioECyAWfnh6iTX1ZSyLD8xY38rAiawTSkTHinLaq3sUvGsEjS1gmRb
-    aqK7lwc0bMzkaEQblhnE0Cj80vpAWFC+91iwuEoLvsN89Xtos6iVxXR28v8e4Y3JrkAfEA
-    RjsQ37UATdi/qA95+BnXKZZvxoV0EVpHNw6MTTgF7Ni+WKqD5LyUVKBUx+/9gC+cDkmEo/
-    pzcay06RUCC06xLAE1AuO0TD0tBGOst4A0Rk+zdDidfO14SHqWzy1FyHTUgWhnEKmzN4UL
-    ae9+lYgexRYDs45O2qNGO7ZyE5ZcxwQmGiBy2TJrFOfxkmA3YB2RYtgDnldy6T4nib2rCi
-    lMONWXhCxHte5k3iyEYYw7Jci8fKXFVk0jDuh1gS6FACaSU1Hgvi8SQNiUvq4IQs7KHaDt
-    ggm/hcNIj2NS4e6xkMteCkE54EyZpwY/hBJz2hqi1/y6TQPxp/9T2HSJlU4HHkI1Si43ym
-    dWmfuNoSWe5iVUQh+iR7Gm3uFaAEyMYwpOQ0nrf+ReIpTWjK9SrsGbNPyvQtySe4kA93c4
-    XNmZLG6L7NDVmt6B+ITtDEf4vFrmVGWO0kDQRJ23XfKCXB1rZ8xl+Jrui1Xl67nisio47t
-    UcUPD1crDtIAt2Ghq33h1kMfUggAj4cil4wcbhNocz6OZXtZOao5r0n+LlMA
-X-ME-Proxy: <xmx:ijsta5WJw_DbUonL3glSAPMMB0Ri_np1bQ8on1sP7gRDvNM3NOjplQ>
-    <xmx:ijsta1gxfoU1owlcdtjtl0848yxA1BdlMqTOeXMvb10E1Sg5s89jlA>
-    <xmx:ijsta7iuEcdINeUN3Zml_oFYiVMUvN75HSrAfOjuTXHEjnu9v8x1Xg>
-    <xmx:ijstayuNxmnV1fmKPaZJGTDLc4t6yig2eAUAgruTJoiwrRAqC6pxKw>
-    <xmx:ijstaxtwwuamPfQWQFEfNEQVdJJ8-HqbRu7xg52pUMq6_ZJAMy97o18Y>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id AEA50780070; Thu, 24 Dec 2026 10:34:34 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jp07pAq6
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4f13c94e364so1305017f8f.0
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 07:34:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798126481; x=1798731281; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VskIClnsDv8HYJ9cURqLUYUdmcypBpWfZoxEJnpVIkc=;
+        b=Jp07pAq64O7uzrb/7SIHu1AwE8IDEZL2XJ7WGtS9pufJKO87SgTGnZ1M154jyEoK5U
+         UU9av9MwhtWuKhWmuf9Uk31vFgs6RLMSoJFtI2zDOGqKMUHEK3w8c/D3caSBBoFYuRnh
+         WwKV3IU8/IVyA0Q/4fTjqkg69DndO9LugPd9Ld7mPfFwFn4oZJx7IpKBJQECrGQ1MSVp
+         rncFLyt3RgFvVnonU239g6UT+brKxY0YWdvA3MToE7z6PavExRI8+uBR3z5VjxLia2uv
+         yRElmwbuMFLAfXgta+EYm7Jtl9PQAM/vkemU0m49mWa7coYjhlO+Z+cjb8hEvmOhDLVY
+         pTpw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798126481; x=1798731281;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VskIClnsDv8HYJ9cURqLUYUdmcypBpWfZoxEJnpVIkc=;
+        b=o5XXAQdVnXIteGcMFUJy0hwBAMTUaxL1/yDbaBGsDp4AgyZUrKE1WNqWoULs4obQPY
+         PVKQdQtpo815DchKTktc2/4Imry32Xu/Gl1TK8qigasxhaWq0kgSRSH/iIla08g+GFdX
+         ohbj8A8PVKqXGk7z+DNNWAd3O+xCWVJYuUsGUtqzJitzKYdo6OWZ3XaAl7z6IVPsamwr
+         qyMw3qqfBDQC4FsKwYlLEn7DTi0X1d+43C6oTa63QmEUOo+CCPzZf43khxkeOWqDv7Fp
+         iHBFPHPtBr8iDnGv6Lu4WmNFcATtXuY+F9jK0hvVKSa2TD2WXaWUnqN/40To/anz8fWI
+         WByA==
+X-Forwarded-Encrypted: i=1; AL+hErHzRGY46QjYn823vh35qGdMxJZOUIfEMplw9mJD3Q+IdtfyN6fpJhszspKhu+/3CgTtndaxUQj2/47MtMs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEFu8lf3zXZ0wBdnlyU5bq96a7GDBS2VZ2hhVYYE6Pd+0ktbk6F
+	qxjj1zAApL/B28Ty5Q0CTMiFLBy7AqN05XOAuHARFD93e/R9l9ikZ2t9
+X-Gm-Gg: AZFdTZeIVs8FD1uUAvQe3loSY2l2U77KUMl4/TwhVdik955H0RI1WYYk2vczaf65igW
+	82tdWOPJ0gbBGd2ps+Xg1XZH57/ttGCFNQOUBm8BeVV3bfgJcm4Cc2mssXPliyn5hctIlOHk9fW
+	6mRJGQ+QsJeOmnVXOE98LootjwBqlJCun7fsi0RtRupRyeE+GUQFZ+SgcQG9S8MiMbT7f2oEH9L
+	RxxOEbFQM7Vpdm/d5OVaLdTp93ik5SIBThqWtd6x9aTebLTeh/fb5GDOhEyHuK4iBrBXhmvkKpy
+	Ph7msNvWE7kzgELoO1ymxJmHLp2VGGx3S366q5xbjLBRRCZIhxh3HCVNEpcym2/Aw2akPTRSS5r
+	82UjGdViGSjdLPWptg8GuRJ+ygYD1nmDXqHYf0+IdWpNHhNixP+07N2JvrjcXyM6zQIQOStrNFf
+	aeqals+eCvIYzZ/8f2Ag/23riLTQwWKyEmKLSUOhOoqgfOGM9TbR5IQ/ZlESL7AIXCLiPRW7zyW
+	ss7vl4oCGrDiLJZob7P4OmoCHxMkIjzp1BGhvuB76TMh5yR1qMwC2zdEKWGequswd2Ix2/df6pq
+	eDtzlYQeS0JOGEC+VCYx6UYFYk43GPLJAT8zjnS2TSI2y0yDeG6sPRey
+X-Received: by 2002:a5d:5f4d:0:b0:4ec:1f58:3286 with SMTP id ffacd0b85a97d-4effbcc109bmr17604128f8f.24.1798126481338;
+        Thu, 24 Dec 2026 07:34:41 -0800 (PST)
+Received: from deb05.proceq.com ([213.160.61.66])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efc12e8f12sm29877944f8f.37.2026.12.24.07.34.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 07:34:39 -0800 (PST)
+From: Mehmet Fide <mehmet.fide@gmail.com>
+To: Andi Shyti <andi.shyti@kernel.org>,
+	Oleksij Rempel <o.rempel@pengutronix.de>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Stefan Eichenberger <eichest@gmail.com>,
+	Wolfram Sang <wsa@kernel.org>,
+	linux-i2c@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	mehmet.fide@screeningeagle.com
+Subject: Re: [PATCH v5 1/2] i2c: imx: wait for the interrupt handler when a transfer stops
+Date: Thu, 24 Dec 2026 16:34:36 +0100
+Message-ID: <20261224153438.320788-1-mehmet.fide@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <sashiko-outbox-271251@kernel.org>
+References: <20261215182952.2883404-1-mehmet.fide@gmail.com> <20261215182952.2883404-2-mehmet.fide@gmail.com> <sashiko-outbox-271251@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,131 +108,17 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AsOjqsYtOsWZ
-Date: Thu, 24 Dec 2026 10:34:14 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: james@jamessawyer.co.uk, "Trond Myklebust" <trondmy@kernel.org>,
- "Anna Schumaker" <anna@kernel.org>, "Jeff Layton" <jlayton@kernel.org>,
- NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
- "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
- "David S. Miller" <davem@davemloft.net>,
- "Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>,
- "Paolo Abeni" <pabeni@redhat.com>, "Simon Horman" <horms@kernel.org>
-Cc: linux-nfs@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, "Eric Biggers" <ebiggers@kernel.org>
-Message-Id: <181c1b37-bacd-45aa-9c91-6edb515e7b5d@app.fastmail.com>
-In-Reply-To: 
- <20261224-sunrpc-ipmap-siphash-v2-1-90ff74b5e154@jamessawyer.co.uk>
-References: 
- <20261224-sunrpc-ipmap-siphash-v2-1-90ff74b5e154@jamessawyer.co.uk>
-Subject: Re: [PATCH v2] SUNRPC: hash auth.unix.ip entries with a keyed hash of the
- whole address
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+> Can calling synchronize_irq() unconditionally in i2c_imx_stop() stall
+> sibling controllers that share the same IRQ line?
 
+Yes. v6 drops synchronize_irq(): the handler runs under slave_lock and
+i2c_imx_stop() ends the transfer under that lock.
 
-On Thu, Dec 24, 2026, at 9:11 AM, James Sawyer via B4 Relay wrote:
-> From: James Sawyer <james@jamessawyer.co.uk>
->
-> hash_ip6() is hash_32(ipv6_addr_hash(ip), IP_HASHBITS). ipv6_addr_hash()
-> XOR-folds the four words of the address and hash_32() has no key, so a
-> client that owns a /64 can pick source addresses with the same fold and
-> put every one of them in the same one of the 256 buckets.
->
-> Entries are created for any client address that sends an RPC with a
-> non-zero procedure, before export permission is known: rpc.mountd
-> answers "no domain" and the negative entry stays for its ttl, 30
-> minutes by default. Every lookup of a new address walks the bucket,
-> and insertion walks it again under the cache-wide hash_lock.
->
-> On a 2 vCPU VM running Ubuntu's 7.0 kernel with nfs-kernel-server, after
-> 20,000 NFSv3 GETATTR calls from different addresses of one /64, a lookup
-> for a new address took on average 14 us when the addresses were random
-> and 689 us when they shared a fold.
->
-> Hash the whole address with siphash and a random key.
->
-> The problem was found with an AI coding assistant (Claude, Anthropic)
-> while auditing unkeyed hash tables in the kernel. The assistant also
-> wrote the patch and this changelog and ran the measurements above. I
-> have reviewed all of it.
->
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Does synchronize_irq() need an MMIO readback of IMX_I2C_I2CR first to
+> flush the posted write?
 
-  Fixes: f15364bd4cf8 ("IPv6 support for NFS server export caches")
+Gone with the call.
 
-might be a better fit.
-
-
-> Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
-> ---
-> Found by reading the source with LLM assistance. The timings above are
-> from a stock Ubuntu 7.0 kernel; the patched kernel was built from
-> v7.4-rc1 and booted in a VM serving NFSv3, but I have no in-kernel
-> timing comparison between patched and unpatched kernels.
-> ---
-> Changes in v2:
-> - Disclose AI assistance in the changelog.
-> - Reword the comment to describe the current behaviour (Eric Biggers).
-> - Hash with siphash_4u32() over the four address words (Eric Biggers).
-> - Link to v1: 
-> https://patch.msgid.link/20261223-sunrpc-ipmap-siphash-v1-1-fe6b2c73daff@jamessawyer.co.uk
-> ---
->  net/sunrpc/svcauth_unix.c | 15 ++++++++++++++-
->  1 file changed, 14 insertions(+), 1 deletion(-)
->
-> diff --git a/net/sunrpc/svcauth_unix.c b/net/sunrpc/svcauth_unix.c
-> index a68fe44d1f62..dd259da7dcdf 100644
-> --- a/net/sunrpc/svcauth_unix.c
-> +++ b/net/sunrpc/svcauth_unix.c
-> @@ -11,6 +11,8 @@
->  #include <linux/err.h>
->  #include <linux/seq_file.h>
->  #include <linux/hash.h>
-> +#include <linux/net.h>
-> +#include <linux/siphash.h>
->  #include <linux/string.h>
->  #include <linux/slab.h>
->  #include <net/sock.h>
-> @@ -117,9 +119,20 @@ static void ip_map_put(struct kref *kref)
->  	kfree_rcu(im, m_rcu);
->  }
-> 
-> +static siphash_key_t ip_map_hash_key __read_mostly;
-
-Two agentic reviewers have noticed an information leak:
-
-Each netns has its own auth.unix.ip cache, and its channel and content
-files are owned by the netns owner. An unprivileged user in a user+net
-namespace can write millions of addresses into channel (cache.c has no
-capable() check) and read content, which lists entries bucket by bucket.
-That reveals which addresses collide, and the same groups collide in
-the host's table.
-
-The suggested fix is a per-net key in struct sunrpc_net, filled in
-ip_map_cache_create() using get_random_bytes(), and passed to
-hash_ip6().
-
-
-> +
-> +/*
-> + * Hash the full address with a secret key so that a client controlling
-> + * a /64 cannot choose addresses that all land in the same bucket.
-> + */
->  static inline int hash_ip6(const struct in6_addr *ip)
->  {
-> -	return hash_32(ipv6_addr_hash(ip), IP_HASHBITS);
-> +	net_get_random_once(&ip_map_hash_key, sizeof(ip_map_hash_key));
-> +	return siphash_4u32((__force u32)ip->s6_addr32[0],
-> +			    (__force u32)ip->s6_addr32[1],
-> +			    (__force u32)ip->s6_addr32[2],
-> +			    (__force u32)ip->s6_addr32[3],
-> +			    &ip_map_hash_key) & (IP_HASHMAX - 1);
->  }
->  static int ip_map_match(struct cache_head *corig, struct cache_head *cnew)
->  {
-
-
--- 
-Chuck Lever
+Mehmet
