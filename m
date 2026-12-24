@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798116115;
-	b=OR2f/M7RRytUAQBYE3PE3ASrVwECs/z9XBjeZC4RzRzBem9P1z17AYq6v9bXFK64AIGn
-	 fiHVo4a82+MeI2rAISTt+ofuXh7x2utncFpyQcN83h/2xBK4bIjWc5iNLbq0Mn3W8g4qd
-	 wfhY1B1LWqYHwlEW01sasfRE5e7F9kxIvrZsuoirJKVPNMKhbMHgGt+gsoCtKrjQ1+hg7
-	 rLuzG32m0w6vrCkIdxMLV1QITWNTu6nHN3HA8f0/WvJXderY+qepMoSzbhV8R1htMpYco
-	 V1hNBPJb/XgLuUwoXnOAQycgWfvrv/UT2dHQf3pgj4OdqRPvySk2OlIJnIl+jsCPYMw==
+	t=1798116111;
+	b=4ZbpDBqeyWNQrU0xoxhrMG6jggpv6Gc0I186M7SwH/AVL2g/4+KdGUN4XN3z1yRgtH+d
+	 YgbjarGXiWn/5S3TM6EZMISrFaHju7RPZ9B5knzrrbtjt/MVYqnQwyjK59/TzDxVc6PBY
+	 9DC5+7Oze1PBLi2vO4xzpDvGgm5eEZj9vugu9Slj+XDi1NcYe2it+WkBOlnG6gUfle+CX
+	 Amf5GMm+/Ms9Aw40vH5L19tIQYJXhsCy7+R5gn4Ra3qPFzuZ567SuPDvlGdZgKqDgUUnZ
+	 /1RltEpfpTeqPduVqVVLT1BqWGN2aGPsSbwGPocYBpoJmT9W3qsQrcUmX4v7emwiWrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798116115;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798116111;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=FAWaYqUnRzoTtGWl9+JKqb5r5qqxmgb4E88dkHyUb0E=;
-	b=lhg/OvZZxPcQR6zZL07F4glUc1osP+71FW60UoG/Ei4fOnDhu7E7dqpnHS4YH0OcFrbS
-	 kzyYsImp+uo55TMv8itOR6lhP7U1vjtAkFZWzQcUkLkcNCw2C6MBKmhAh/vDeBwW5bt8h
-	 KLZ9TWaVNlGOkVmGYOIFrRJxUSTeAcAf3WJ8hinyEPY4NfNhGezHxuPhzXG+19mQ9nhyG
-	 9lb89zhbFc90yGhfTgeSFzucVoe133jZAlDK7/O4oqnEB2nIH7Iz5eGqkAKlc40+Yip7r
-	 23WNFErqfXUwa3gRkuBUQ5IsIhzDVfnn6nlkBd0VhyvbdHWNqU13lzeB9i9idL5k/Pg==
+	bh=/t5/1q4KLfH4WqaA4Y3GUuVGUk6cLyX7czk4q39gDBU=;
+	b=KeP1l5mvKg1c//doINhRB+QrOdDeisoTsRLlc/hWDPJKC80U3LxSK0BEHxP/Kj1NdzmV
+	 n1fvrYOM0CdWm6eMwpT0Npf3GScN5ikaTqRHQeKt37LfXYwKL3QSrgovr/TT7WPBBUNtl
+	 OPMHAsANxE+aayUEUDkv1HvJ8jSXKhDN2EOy+RXj/aBV2Tctg5z6GBTti74W5lYY2ziJV
+	 OVa0FiFoW/6mK79MWDqWFyNG57XXxtqyj0UjRifhGiaRk1t4u1NFPK+9Xa8dtLurD7h5q
+	 ALt2BOVJ+X8PdHtL4OyTr86TLc0F3n7Nov2Vo3+ouIQnK9py25Sbb9zKh2YAIel+hmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="gNt/5U7q";
-	arc=none smtp.remote-ip=113.46.200.221
-Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=4kHCZTGj;
+	arc=none smtp.remote-ip=113.46.200.217
+Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16EC0606A33A;
-	Thu, 24 Dec 2026 12:41:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16EC0606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9587606A31A;
+	Thu, 24 Dec 2026 12:41:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9587606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=gNt/5U7q
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=4kHCZTGj
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=FAWaYqUnRzoTtGWl9+JKqb5r5qqxmgb4E88dkHyUb0E=;
-	b=gNt/5U7qzGxUmHNr961SzgMSD60OFm9lYRX2/wMre0+9Gef4DOIB6jrJwuZTKWEA73E1hQDGc
-	ycglcj0Y/h246Taa93daZoH5PUzVGOiXZCmfaDOWBsxjj7cIxx6WHhj95PUZd9nQminLO7EyTZY
-	H3rVC7uObFbS+UtJTxE+Atk=
+	bh=/t5/1q4KLfH4WqaA4Y3GUuVGUk6cLyX7czk4q39gDBU=;
+	b=4kHCZTGjnNpwTxF1CfFp8aMLORdaYJbg8H+SV/WFzDpl5TVhHGDpYhSGzhWPeeMcd8QyIPJ6c
+	GZyBQwJwOT4RXcfgGQJM/HBtHN+aZbgmVXBg6g54/OFF5lEeAJZHesrwFgR3P+EWuRPYtM348j9
+	7zYO+RbwE8VKi831jgXOdo4=
 Received: from mail.maildlp.com (unknown [172.19.162.197])
-	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jw7jy6V04zRhQV;
-	Thu, 24 Dec 2026 20:40:06 +0800 (CST)
+	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jw7jb4pZtzcb1n;
+	Thu, 24 Dec 2026 20:39:47 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id C88B04057D;
-	Thu, 24 Dec 2026 20:41:44 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id EE3724057D;
+	Thu, 24 Dec 2026 20:41:46 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 24 Dec
- 2026 20:41:43 +0800
+ 2026 20:41:46 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <james.morse@arm.com>, <ben.horgan@arm.com>, <reinette.chatre@intel.com>,
 	<fenghuay@nvidia.com>, <catalin.marinas@arm.com>, <will@kernel.org>,
@@ -62,10 +62,12 @@ To: <james.morse@arm.com>, <ben.horgan@arm.com>, <reinette.chatre@intel.com>,
 	<linux-arm-kernel@lists.infradead.org>, <linux-doc@vger.kernel.org>,
 	<linux-kernel@vger.kernel.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [RFC PATCH 0/4] arm_mpam: Expose the MBWU read/write bandwidth filter
-Date: Thu, 24 Dec 2026 20:41:58 +0800
-Message-ID: <20261224124202.2712922-1-ruanjinjie@huawei.com>
+Subject: [RFC PATCH 3/4] arm,x86,fs/resctrl: Make MBM event transactions architecture specific
+Date: Thu, 24 Dec 2026 20:42:01 +0800
+Message-ID: <20261224124202.2712922-4-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261224124202.2712922-1-ruanjinjie@huawei.com>
+References: <20261224124202.2712922-1-ruanjinjie@huawei.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,57 +82,190 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
  kwepemk200008.china.huawei.com (7.202.194.74)
 
-MPAM MBWU monitors support an optional read/write bandwidth filter
-(MSMON_CFG_MBWU_FLT.RWBW) that selects reads only, writes only, or both.
-The driver probes MPAMF_MBWUMON_IDR.HAS_RWBW but always programs RWBW as
-0b00 and does not expose the filter to resctrl.
+The event_filter file shows and accepts the memory transactions that an
+MBM event can track.
 
-The patch organization is as follows:
+The table of transaction names and bits is defined in fs/resctrl and
+describes x86 transactions. On MPAM, event_filter exposes these x86
+names even though the filter implemented by MSMON_CFG_MBWU_FLT.RWBW
+selects reads, writes, or both, and an architecture with a different
+filter cannot expose its own options.
 
-- Patch 1 rejects an empty event_filter configuration, which has no
-  defined meaning and conflicts with MPAM RWBW 0b00 (count both).
+Move the table behind resctrl_arch_mbm_transactions(), keep the existing
+transactions on x86, and provide an empty implementation on arm64.
 
-- Patch 2 saves RWBW with the MBWU monitor state, so a power management
-  reset preserves the selected filter.
+Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+---
+ arch/x86/kernel/cpu/resctrl/monitor.c | 18 +++++++++++++++
+ drivers/resctrl/mpam_resctrl.c        |  7 ++++++
+ fs/resctrl/monitor.c                  | 33 ++++++++-------------------
+ include/linux/resctrl.h               | 21 +++++++++++++++++
+ include/linux/resctrl_types.h         |  3 ---
+ 5 files changed, 55 insertions(+), 27 deletions(-)
 
-- Patch 3 moves the MBM transaction table behind
-  resctrl_arch_mbm_transactions(). x86 keeps its existing names and
-  behaviour; arm64 provides an empty stub.
-
-- Patch 4 adds MPAM's reads/writes options, makes mbm_total_bytes
-  configurable when HAS_RWBW is set, and programs the selected filter when
-  reading counters.
-
-Tested on QEMU [1] which advertise HAS_RWBW and split modeled traffic
-evenly between reads and writes.
-- MBWU delta over 2 seconds: both ~20.1 GB, reads ~10.0 GB, writes
-  ~10.0 GB.
-- event_filter: default reads,writes; unsupported name and empty write
-  return -EINVAL; filter changes apply to subsequent reads.
-- Without HAS_RWBW: event_filter remains read-only and counters stay
-  at full rate.
-
-[1]: https://github.com/ruanjinjie-eng/qemu/commits/mpam_rwbw/
-
-Any feedback and suggestions are highly welcome. Subsequent testing
-will be conducted on real hardware.
-
-Jinjie Ruan (4):
-  fs/resctrl: Reject an empty event_filter configuration
-  arm_mpam: Save and restore the MBWU read/write filter
-  arm,x86,fs/resctrl: Make MBM event transactions architecture specific
-  arm_mpam: resctrl: Expose the MBWU read/write bandwidth filter
-
- Documentation/arch/arm64/mpam.rst     |  4 ++
- Documentation/filesystems/resctrl.rst | 16 +++++-
- arch/x86/kernel/cpu/resctrl/monitor.c | 18 +++++++
- drivers/resctrl/mpam_devices.c        |  2 +
- drivers/resctrl/mpam_resctrl.c        | 71 ++++++++++++++++++++++-----
- fs/resctrl/monitor.c                  | 37 +++++---------
- include/linux/resctrl.h               | 21 ++++++++
- include/linux/resctrl_types.h         |  3 --
- 8 files changed, 132 insertions(+), 40 deletions(-)
-
+diff --git a/arch/x86/kernel/cpu/resctrl/monitor.c b/arch/x86/kernel/cpu/resctrl/monitor.c
+index 62f2abf3c1c4..48fe2a25f3dd 100644
+--- a/arch/x86/kernel/cpu/resctrl/monitor.c
++++ b/arch/x86/kernel/cpu/resctrl/monitor.c
+@@ -617,3 +617,21 @@ void resctrl_arch_mbm_cntr_assign_set_one(struct rdt_resource *r)
+ 
+ 	resctrl_abmc_set_one_amd(&hw_res->mbm_cntr_assign_enabled);
+ }
++
++/* Decoded values for each type of memory transaction. */
++static const struct resctrl_mbm_transaction mbm_transactions[] = {
++	{"local_reads", READS_TO_LOCAL_MEM},
++	{"remote_reads", READS_TO_REMOTE_MEM},
++	{"local_non_temporal_writes", NON_TEMP_WRITE_TO_LOCAL_MEM},
++	{"remote_non_temporal_writes", NON_TEMP_WRITE_TO_REMOTE_MEM},
++	{"local_reads_slow_memory", READS_TO_LOCAL_S_MEM},
++	{"remote_reads_slow_memory", READS_TO_REMOTE_S_MEM},
++	{"dirty_victim_writes_all", DIRTY_VICTIMS_TO_ALL_MEM},
++};
++
++const struct resctrl_mbm_transaction *
++resctrl_arch_mbm_transactions(unsigned int *num)
++{
++	*num = ARRAY_SIZE(mbm_transactions);
++	return mbm_transactions;
++}
+diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
+index a2ccd25c6727..6c00ebd86abb 100644
+--- a/drivers/resctrl/mpam_resctrl.c
++++ b/drivers/resctrl/mpam_resctrl.c
+@@ -48,6 +48,13 @@ static struct mpam_resctrl_res mpam_resctrl_controls[RDT_NUM_RESOURCES];
+ #define MPAM_MAX_EVENT QOS_L3_MBM_TOTAL_EVENT_ID
+ static struct mpam_resctrl_mon mpam_resctrl_counters[MPAM_MAX_EVENT + 1];
+ 
++const struct resctrl_mbm_transaction *
++resctrl_arch_mbm_transactions(unsigned int *num)
++{
++	*num = 0;
++	return NULL;
++}
++
+ #define for_each_mpam_resctrl_mon(mon, eventid)					\
+ 	for (eventid = QOS_FIRST_EVENT, mon = &mpam_resctrl_counters[eventid];	\
+ 	     eventid <= MPAM_MAX_EVENT;						\
+diff --git a/fs/resctrl/monitor.c b/fs/resctrl/monitor.c
+index 2b5615bf488a..4cffcaf8384a 100644
+--- a/fs/resctrl/monitor.c
++++ b/fs/resctrl/monitor.c
+@@ -1079,31 +1079,11 @@ u32 resctrl_get_mon_evt_cfg(enum resctrl_event_id evtid)
+ 	return mon_event_all[evtid].evt_cfg;
+ }
+ 
+-/**
+- * struct mbm_transaction - Memory transaction an MBM event can be configured with.
+- * @name:	Name of memory transaction (read, write ...).
+- * @val:	The bit (eg. READS_TO_LOCAL_MEM or READS_TO_REMOTE_MEM) used to
+- *		represent the memory transaction within an event's configuration.
+- */
+-struct mbm_transaction {
+-	char	name[32];
+-	u32	val;
+-};
+-
+-/* Decoded values for each type of memory transaction. */
+-static struct mbm_transaction mbm_transactions[NUM_MBM_TRANSACTIONS] = {
+-	{"local_reads", READS_TO_LOCAL_MEM},
+-	{"remote_reads", READS_TO_REMOTE_MEM},
+-	{"local_non_temporal_writes", NON_TEMP_WRITE_TO_LOCAL_MEM},
+-	{"remote_non_temporal_writes", NON_TEMP_WRITE_TO_REMOTE_MEM},
+-	{"local_reads_slow_memory", READS_TO_LOCAL_S_MEM},
+-	{"remote_reads_slow_memory", READS_TO_REMOTE_S_MEM},
+-	{"dirty_victim_writes_all", DIRTY_VICTIMS_TO_ALL_MEM},
+-};
+-
+ int event_filter_show(struct kernfs_open_file *of, struct seq_file *seq, void *v)
+ {
++	const struct resctrl_mbm_transaction *mbm_transactions;
+ 	struct mon_evt *mevt = rdt_kn_parent_priv(of->kn);
++	unsigned int num_mbm_transactions;
+ 	struct rdt_resource *r;
+ 	bool sep = false;
+ 	int ret = 0, i;
+@@ -1119,7 +1099,8 @@ int event_filter_show(struct kernfs_open_file *of, struct seq_file *seq, void *v
+ 		goto out_unlock;
+ 	}
+ 
+-	for (i = 0; i < NUM_MBM_TRANSACTIONS; i++) {
++	mbm_transactions = resctrl_arch_mbm_transactions(&num_mbm_transactions);
++	for (i = 0; i < num_mbm_transactions; i++) {
+ 		if (mevt->evt_cfg & mbm_transactions[i].val) {
+ 			if (sep)
+ 				seq_putc(seq, ',');
+@@ -1388,11 +1369,15 @@ void rdtgroup_unassign_cntrs(struct rdtgroup *rdtgrp)
+ 
+ static int resctrl_parse_mem_transactions(char *tok, u32 *val)
+ {
++	const struct resctrl_mbm_transaction *mbm_transactions;
++	unsigned int num_mbm_transactions;
+ 	u32 temp_val = 0;
+ 	char *evt_str;
+ 	bool found;
+ 	int i;
+ 
++	mbm_transactions = resctrl_arch_mbm_transactions(&num_mbm_transactions);
++
+ next_config:
+ 	if (!tok || tok[0] == '\0') {
+ 		if (!temp_val) {
+@@ -1406,7 +1391,7 @@ static int resctrl_parse_mem_transactions(char *tok, u32 *val)
+ 	/* Start processing the strings for each memory transaction type */
+ 	evt_str = strim(strsep(&tok, ","));
+ 	found = false;
+-	for (i = 0; i < NUM_MBM_TRANSACTIONS; i++) {
++	for (i = 0; i < num_mbm_transactions; i++) {
+ 		if (!strcmp(mbm_transactions[i].name, evt_str)) {
+ 			temp_val |= mbm_transactions[i].val;
+ 			found = true;
+diff --git a/include/linux/resctrl.h b/include/linux/resctrl.h
+index b6b4519a5190..eb911b2629c6 100644
+--- a/include/linux/resctrl.h
++++ b/include/linux/resctrl.h
+@@ -419,6 +419,27 @@ bool resctrl_is_mon_event_enabled(enum resctrl_event_id eventid);
+ 
+ bool resctrl_arch_is_evt_configurable(enum resctrl_event_id evt);
+ 
++/**
++ * struct resctrl_mbm_transaction - Memory transaction an MBM event can be
++ *				    configured with.
++ * @name:	Name of the memory transaction.
++ * @val:	Bit representing the memory transaction in an event's
++ *		configuration.
++ */
++struct resctrl_mbm_transaction {
++	const char *name;
++	u32 val;
++};
++
++/**
++ * resctrl_arch_mbm_transactions() - Get the supported MBM transactions.
++ * @num:	Set to the number of supported MBM transactions.
++ *
++ * Return: Array of the memory transactions supported by the architecture.
++ */
++const struct resctrl_mbm_transaction *
++resctrl_arch_mbm_transactions(unsigned int *num);
++
+ static inline bool resctrl_is_mbm_event(enum resctrl_event_id eventid)
+ {
+ 	return (eventid >= QOS_L3_MBM_TOTAL_EVENT_ID &&
+diff --git a/include/linux/resctrl_types.h b/include/linux/resctrl_types.h
+index e2e2cf3d9ff6..7af37aa00d0c 100644
+--- a/include/linux/resctrl_types.h
++++ b/include/linux/resctrl_types.h
+@@ -34,9 +34,6 @@
+ /* Max event bits supported */
+ #define MAX_EVT_CONFIG_BITS		GENMASK(6, 0)
+ 
+-/* Number of memory transactions that an MBM event can be configured with */
+-#define NUM_MBM_TRANSACTIONS		7
+-
+ /* Event IDs */
+ enum resctrl_event_id {
+ 	/* Must match value of first event below */
 -- 
 2.34.1
 
