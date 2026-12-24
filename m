@@ -1,53 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798132004;
-	b=LABkkcFI011qUEnZDJuBIG1xgKeZtv5mikyELoGDn3jawP2ns9Yabnhb91h0Rbgml/54
-	 pv8HS3i401vDi1bUsEEuLhAnP3jleysRxAlZ3ChKi6KZ7sr7a3IOqCyr2KKE3y5jCrQN+
-	 xkbWgYxHrCaA7Zc4dMc57wG56eEzKvpP9J1UdafYtgwSqbfK0bowqTko3hz5gaMtcSKuN
-	 P8q7HYZKVeDiOWz0u9ymZXKtIHiTfUtUxVCODaReCSoFZZKYSy/sV6Aa9gB46VzknvYo+
-	 sBlt8WRByg9UeWe3kNLdi5ks4FJj3ssKc0Ect7g/IKtuC3rNm3Q5hRYBUPSDQTOaCBw==
+	t=1798132040;
+	b=jwCivZphG9AprY17s239t/zw3fn339590Q27awjnFj7Dffo/AL55Ch4CwRqoqncBMb4j
+	 pMogLaJGQmOWsSCs7PkWTTzorpEfs01AlkCxqGN26WjLR/JYW4O194Vl6J7iPMKnFVGZ+
+	 uTUqHCHjVRqYBX14WKH/EMxeg5X7eFTp6CEwI/3aET5c1OS9hy3AdqhgAkTzl3MfzFYTa
+	 Fkvx5vQxZP5RwV3wk2dyjKb6UckYaMhPSaPiNMCB+L/kx9HeoLalttFDlOC4akTTFRfTx
+	 5GTLUQpyC+DYOJpsYSe7z/aWSFJ0kIQF4VFIt+/lNXwAsZtootMPvp3DiyQ313klEtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798132004;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 MIME-Version:X-Received:Date:In-Reply-To:X-Google-Appengine-App-Id:
-	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:
-	 Content-Type;
-	bh=psCsU8MrH8bziOYSUMEn04QsojcCNQhtux8murjdVLA=;
-	b=2PErGu2q2IRgGmUIeHy9LgXaJ1xDGrQw/kRglrR7eMMgZE8VBa1NL901PznvlczLDvFn
-	 NXuUozhhsu6ismo4y83EyyPMogUljOfOnbVxeOBYCarVhmMHxylTNCS/3WdKwpKmtS+VN
-	 djijBjBYB//hExyAaqa8EtF9uTthCOv3ZBURaLKaLoR8dA+kA/rnjrEsqLkvfGlvtVqTv
-	 HgkmsGeFXhOfUeT/ZGVtk1uGLzJf8ht0LgWJi38okzvtDvuEoilupQD/5dqtnWrBNSzol
-	 48XhVpltlxh9qpSxNpll1TWllsT1canCp04UnxjRv9CPsAwG19I4bl+GMZ/aFpB7U6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798132040;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Lzj31zt+wR8e1TRzvmv80i1dPkUK4rceSNbOXLsyRu0=;
+	b=TWJyjq+VRftxUHdqOhl9H89qCT7jV/Wfqd1v0UhTGs4IP3rrjU8JPWuy1zeEjWlgmEOV
+	 tA0NsdGifY9H+abNBiuV54fomSmttgwFqzOocM36DCtvcehttJVJ6cV1BVtl1WD3E5H9h
+	 jQpUfBqWZCR3KpN97gss0wmXlixh2uFnq2s3N7GBkbAq7Yl8xJteDLG/jtv+6LKvJvrnF
+	 9ZsKHHJEoTslRECFXzv4++r06kD5FHmo9PPbaf659Qi0kbvprsw/K6Ta4QBDQN+rHU+3g
+	 1H6gl50V6/TDyXKZEs3DrrRn5QP6LYbdIJTcvPv0dVhgch984eiiddlF8sXtttl104A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.199
-Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G2VeztYo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AB05606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 17:06:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AB05606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4db3db8687fso3236105b6e.0
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 09:06:43 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798132003; x=1798736803;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=psCsU8MrH8bziOYSUMEn04QsojcCNQhtux8murjdVLA=;
-        b=pOYm2BFAuaV9FHUgVaqf7FqC8k1OhxhdYr61Wu630f6C4HU4d62fapIaWsPXBrtn8h
-         iwRnAAW6rWe6buteQcPVyquep2m2UtFTVr3mNt/a8Q4w/3O2GunuSYCOURF8waexyXmo
-         IxUk7b799r13fCxtRPKNRV7EpviGE6yQ6oLRTPkIVkv++mddx9x9qACr+owPVNkxXrVn
-         Bc+Hf/9173Dnn0sV+Ona4W8nw9YL0vD3V5qfs3qCipjMi7sslqy2m1OiBD8+DBzAFT4b
-         15UMNctfMaGm/nfCU71WLxlFO7WshaQi9xLFC5gNhz2TDMq68nAIDR85cIPCbZVDkSZU
-         hCGQ==
-X-Gm-Message-State: AB4q+uFE77vkyp3xeouRi/T73NRUpNla6dUNJ5X+0XN9zyAC3Eu9VFOI
-	SMx6+wwpC6C3cCPc2FtCf3m7S2AVvXGYAjF33fsAEAg4wD6RjQng5nZI90GZDATh2WUNq79KOU1
-	Nm0LI764jdjDofjmq75Y/Pt7fzEOuNQU3VWe95M/6vcpEKDLJfpj6OK1abDE=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8788606A31A;
+	Thu, 24 Dec 2026 17:07:20 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G2VeztYo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A22FA1F000DA;
+	Thu, 24 Dec 2026 17:07:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798132040;
+	bh=Lzj31zt+wR8e1TRzvmv80i1dPkUK4rceSNbOXLsyRu0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=G2VeztYoBQvU29hYk9T8wzO/+w4XuJfP5ZHfomyn6NQAsRNNrLDQLCl7oLyPlqjHn
+	 qYekzPJPsDJnay3L/JjUh5HvoA5xn57PBVDvHmeyAABVC+WNXH/1AYqXm2YRIY7jy+
+	 LbeIc2498X8KxJAfqTeNByCmvLPn7I/KKypP8O7KprNPDG2R2sIxuXxj+HPo1ekP3G
+	 S+Em0pRcZVk9L8QSZQe3Hx+CSdfvHs8XosFyzzh/GluLGngfja8DbAXLf4CfTA5QRx
+	 glyGTWIc6mgXkV+dVuod+lLK/q3B4ioRShJBl2WnIkL0v0Z9vAZYk4fZiaB9qeibGF
+	 8FdWDvA0b/BdQ==
+Date: Thu, 24 Dec 2026 17:07:12 +0000
+From: Lorenzo Stoakes <ljs@kernel.org>
+To: David Hildenbrand <david@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Jason Gunthorpe <jgg@ziepe.ca>, 
+	Suren Baghdasaryan <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	James Houghton <jthoughton@google.com>, Peter Xu <peterx@redhat.com>, 
+	=?utf-8?B?TWljaGHFgiBNaXJvc8WCYXc=?= <mirq-linux@rere.qmqm.pl>, Muhammad Usama Anjum <usama.anjum@arm.com>, 
+	Arnd Bergmann <arnd@arndb.de>, Andrei Vagin <avagin@gmail.com>, 
+	Stephen Rothwell <sfr@canb.auug.org.au>, Kiryl Shutsemau <kas@kernel.org>, Zi Yan <ziy@nvidia.com>, 
+	Ying Huang <huang.ying.caritas@gmail.com>, "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org, 
+	"Gregory Price (Meta)" <gourry@gourry.net>
+Subject: Re: [PATCH v2 0/4] mm: various sashiko bug report fixes
+Message-ID: <179813187716.759256.13558561189207008831.b4-ty@kernel.org>
+References: <20261217-sashiko-bug-fixups-v2-0-87011d1a841f@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,25 +67,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:6415:b0:589:2288:60ca with SMTP id
- 5614622812f47-589a2d3d3b4mr7647549b6e.29.1798132003210; Thu, 24 Dec 2026
- 09:06:43 -0800 (PST)
-Date: Thu, 24 Dec 2026 09:06:43 -0800
-In-Reply-To: <6b10b1a9.8744ccba.1c9cf9.0098.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2d5123.7f7ffe79.20474.0001.GAE@google.com>
-Subject: Forwarded: Re: [syzbot] memory leak in nfcmrvl_usb_nci_send
-From: syzbot <syzbot+6ff33f5523299c56d363@syzkaller.appspotmail.com>
-To: linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217-sashiko-bug-fixups-v2-0-87011d1a841f@kernel.org>
 
-For archival purposes, forwarding an incoming command email to
-linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com.
+On Thu, 17 Dec 2026 18:14:13 +0000, Lorenzo Stoakes (ARM) wrote:
+> A miscellaneous set of sashiko bug report fixes, various edge case stuff,
+> probably the most interesting one is that I seem to have accidentally
+> broken nommu with the mmap_prepare work and seemingly nobody noticed
+> again :)
+>
+> But that is fixed here.
+>
+> [...]
 
-***
+Applied to mm/vma.git (for-next-fixes), thanks!
 
-Subject: Re: [syzbot] memory leak in nfcmrvl_usb_nci_send
-Author: ahmetbilalyazicioglu@gmail.com
+[1/4] mm: support PFN remap mmap actions on nommu
+      https://git.kernel.org/mm/vma/c/147bd5b8d575
+[2/4] mm/mprotect: do not add error to page count on page table alloc failure
+      https://git.kernel.org/mm/vma/c/c9a03adb8216
+[3/4] fs/proc/task_mmu: stop PAGEMAP_SCAN walk on partial hugetlb page
+      https://git.kernel.org/mm/vma/c/18b6d86bbacb
+[4/4] [ dropped, as fix already upstream ]
 
-#syz fix: nfc: nfcmrvl: free skb on nfcmrvl_usb_nci_send() errors
+Cheers,
+--
+Lorenzo Stoakes (ARM) <ljs@kernel.org>
+
+--
+Cheers, Lorenzo
