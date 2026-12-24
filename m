@@ -1,60 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.117
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798126250;
-	b=hZdVbYmPeAv0PFxV/PdtlpB5XNey7MQQIcgY6K5HgZhiTb1ny+xrEbFuCNdKcuQonl1s
-	 0+3GH/NHXpWZYjZQJl/Ed1NOd+/uFKDBvxJdNEVRfpIMYo11pJTXGPH3D8KQ/ZUMilqqO
-	 j2or+CoSR1cexjfcaec14gRDz1HuQIhTLr0xanvQ6xZApXBQu0AoHTVN1g4XFeSFIOA7G
-	 n2vY0xXPPs0/1gCdgsJ+Konywp1YHkzk4qkhfTvv1hhzRmegHEg0RuiwQFDrJRXriwi2L
-	 nli87iq469zWE4WaOdDQT+lwmJdi2LHvH7FFEXM4jMt8AskKYbRGjlCt89Df5oddBxw==
+	t=1798126476;
+	b=zIWDwqoDptVoH9DHp+WZQfj6p7YGaICLuFXDqmI2wZkfPgYQjUEY3I45ftw6JyKyXis/
+	 oD/K0Gn9oHdITYFihksmBIkFCNxx+gP92YgGPi3EVdk/LkigCo6rS/Oy2MlquTST41/OK
+	 sZ3Ql4MFbiEB8z60nZibqoB5ux1rWRly1KTGjrKDRwTcf9+I+8IwcWlwScDMcFSoXHUoE
+	 D3JTTq02kfPDhIppyNfvU7tjQCLu+2etY24i3957CsSyR+qm7adtICgPbs+sXvn3Ap6ZA
+	 v29AeAwK70jcO5hwo2bs3RI75bVXAAnajevCfRU/3OdwYQddGgkZ1s0dSIVMerficQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798126250;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=kKgaL2pP2oD/cDtYR1CgVhf3P7BmDFthN79LNtncTg4=;
-	b=Gcb5R/VV2Fv5W/6mWl302WsMsC77+aJlpmU+aa7dCFGsf6UQUgorZ/3FCook1D5ZnlTr
-	 knPI+kfyyM6G0ZJVwAA5t16BmB7zpa2Uq9kbDDoDHiyEzlseNWApxa+KGqv5aVoW9PgOY
-	 Dl3dsy8yPa5/lW0sdbJWf0MXbM/k0Al3DQCvTjOPv4IKOp0OFarI7fn9A/zBI2WEaKa91
-	 24ewwsr9gaYp+gauZ1/o5nk+CPPdJlBH9T/+TRtkeq8oCa2DhEe/vXFo1JmfOzEGzly84
-	 9zeiT1ApbRzw7Ava69dNVZvwOPiDB8ub1dKjKyKdAKNBaPBmsrbKPpcRNNXxkwVRBcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798126476;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=UGxVd+riiUpQc188P2cKQgz9fmSiiVBSHPknHHhen/s=;
+	b=UVbZH/fO6UNAtJFJtCDfW0RU8liFkAqjbfVCZ7jd94rUOuANNbr9/izoYcIYjGETuaef
+	 7XmnRvNqKmKZCj8Em/xzfSkMB770N5dQnmzvN3hCsvVOXjAcALWlYEQrxNLnx0FGjmR2K
+	 4bUQrOSAVwhUMBXVElii5AM0y751X89o55OMwhhjXMV75DSWYB3g/HqpA/e57UDqVBedD
+	 3MPL3ZMJDos9Vr/QEIbxLUJ8ljxFLpMPmGkl8nw0hMI/vXX1IJ6NEfQINWMp7PPuG50xJ
+	 IsFxmzAb+KBt1WjtQMaOXj7MWoeuW2KGVtcuc+CuY04JJqYOVaH8NQFEZ6MUy4TUFOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=a7snv.com;
-	spf=pass smtp.mailfrom=a7snv.com;
-	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=TX1OAH2m;
-	arc=none smtp.remote-ip=109.224.244.117
-Received: from mail-244117.protonmail.ch (mail-244117.protonmail.ch [109.224.244.117])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FObLnYEu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27253606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 15:30:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27253606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 535E4606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 15:34:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=TX1OAH2m
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1798126246; x=1798385446;
-	bh=kKgaL2pP2oD/cDtYR1CgVhf3P7BmDFthN79LNtncTg4=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=TX1OAH2m6/kvFpxK8NdcMtvKbY7YLBW1wHAsI07WkReftkE2PKHP8sWaSTNXBRqmK
-	 TygZFB7kLnCvSHDhlfEuXXevXYtQPHsk4C1H2gr8Wl+U+tSb4a6ZF1OmnvqIV0Dfp9
-	 JJIUasMO4Sx7bgFif4AShGBPzEqQmLsQKTva1wJxWn2NBHLcTkyg0E/TfTfz3BFwZD
-	 oo+AOFo/0EBWhvXhuc8UcHSZsa83webZzxxYfQlDntxXNj9GHyGyav2CkInb4zPIa4
-	 hRV7NQgmPPt4laxG+eZkr0GfquGSoKVUxDa1ZQVcvLQIv6RjK34IRcwsqUuVw13GSs
-	 OViLT3I/lYwmQ==
-Date: Thu, 24 Dec 2026 15:30:42 +0000
-To: Michael McAllister <me@michaelmcallister.org>
-From: Yun Wang <arsenova@a7snv.com>
-Cc: marcel@holtmann.org, luiz.dentz@gmail.com, brgl@kernel.org, enderaoelyther@gmail.com, linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, lumag@kernel.org, markus.probst@posteo.de, mka@chromium.org, phone-devel@vger.kernel.org, quic_bgodavar@quicinc.com, shuai.zhang@oss.qualcomm.com, zhaojinming@uniontech.com, "mo@mowerk.net" <mo@mowerk.net>
-Subject: Re: [PATCH v4 0/4] Bluetooth: qca: Power off WCN3950 safely
-Message-ID: <TOyiIXrp7tS21FY-fQV1o_iERd3q3TF6nfYndkruoS6jqfys2MO9Crt3qMbgP_hiNc8BYZ1LJXhZrwGx79V6eMIRFpYEI3umdPr7_EicxDU=@a7snv.com>
-In-Reply-To: <179571958163.81221.3368253997777320112.wcn3950-poweroff-v4-0@michaelmcallister.org>
-References: <179484638195.54009.1916641645532262287.wcn3950-poweroff-v3-0@michaelmcallister.org> <hvwqozj3r7n7igxw5qogu7xxya4fkhqanb334sroj37ufzdizu@qarvtlkkulmj> <179571958163.81221.3368253997777320112.wcn3950-poweroff-v4-0@michaelmcallister.org>
-Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: 534c03bae493c0526cca044fcb33e41cb8e44721
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FObLnYEu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A138C1F000DA;
+	Thu, 24 Dec 2026 15:34:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798126476;
+	bh=UGxVd+riiUpQc188P2cKQgz9fmSiiVBSHPknHHhen/s=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=FObLnYEupAtBqvcPJ043a3lIJorxrqeDppwHPhqmVNqdIzAWgcahSTtTOje5flH5W
+	 h/Wq18iFCv5rFS4KY5dXADU4lLFRhrRDQDVPjb4aOb3SRn8rq8hwoHOGhyS4c7zTvC
+	 OU/B18C8DQOhbaAImDUI4JZ2x5qRdheU6uSPAUkXQI6kSN7o443rjcnM7pVNRZYz/d
+	 m2HVp36H7ssOqSv8CIra6UCiCfN5wiLwHTUk7ShtMgqLgrtnQOeYqDSQd3PqsKqegc
+	 ugr4f6QsVb3m2SW6/vuOfJSQG9ojEDtKDlNMqAXaf9LkkGDKDVHDSy0p2ifYfAU4CN
+	 4ABvymh2Pvnfg==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id DBC1BF40068;
+	Thu, 24 Dec 2026 10:34:34 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Thu, 24 Dec 2026 10:34:34 -0500
+X-ME-Sender: <xms:ijsta9LgRYsBnK3tUt42eBi9l0mQyjbNe94JU7mV31bzJL8Iqo-wWA>
+    <xme:ijstaz855E1Oo3KPDHZSEVoc9ihlUAqDaDdBlADubP-vXl4sAq3o2IB2pDaw8onMV
+    4ydCqGO6wKAXqAY9qeL5-GjYmQ-EPxOSWO98bP5zolnN96OTd_G4tQ>
+X-ME-Proxy-Cause: dmFkZTG1RFtEO/69ioECyAWfnh6iTX1ZSyLD8xY38rAiawTSkTHinLaq3sUvGsEjS1gmRb
+    aqK7lwc0bMzkaEQblhnE0Cj80vpAWFC+91iwuEoLvsN89Xtos6iVxXR28v8e4Y3JrkAfEA
+    RjsQ37UATdi/qA95+BnXKZZvxoV0EVpHNw6MTTgF7Ni+WKqD5LyUVKBUx+/9gC+cDkmEo/
+    pzcay06RUCC06xLAE1AuO0TD0tBGOst4A0Rk+zdDidfO14SHqWzy1FyHTUgWhnEKmzN4UL
+    ae9+lYgexRYDs45O2qNGO7ZyE5ZcxwQmGiBy2TJrFOfxkmA3YB2RYtgDnldy6T4nib2rCi
+    lMONWXhCxHte5k3iyEYYw7Jci8fKXFVk0jDuh1gS6FACaSU1Hgvi8SQNiUvq4IQs7KHaDt
+    ggm/hcNIj2NS4e6xkMteCkE54EyZpwY/hBJz2hqi1/y6TQPxp/9T2HSJlU4HHkI1Si43ym
+    dWmfuNoSWe5iVUQh+iR7Gm3uFaAEyMYwpOQ0nrf+ReIpTWjK9SrsGbNPyvQtySe4kA93c4
+    XNmZLG6L7NDVmt6B+ITtDEf4vFrmVGWO0kDQRJ23XfKCXB1rZ8xl+Jrui1Xl67nisio47t
+    UcUPD1crDtIAt2Ghq33h1kMfUggAj4cil4wcbhNocz6OZXtZOao5r0n+LlMA
+X-ME-Proxy: <xmx:ijsta5WJw_DbUonL3glSAPMMB0Ri_np1bQ8on1sP7gRDvNM3NOjplQ>
+    <xmx:ijsta1gxfoU1owlcdtjtl0848yxA1BdlMqTOeXMvb10E1Sg5s89jlA>
+    <xmx:ijsta7iuEcdINeUN3Zml_oFYiVMUvN75HSrAfOjuTXHEjnu9v8x1Xg>
+    <xmx:ijstayuNxmnV1fmKPaZJGTDLc4t6yig2eAUAgruTJoiwrRAqC6pxKw>
+    <xmx:ijstaxtwwuamPfQWQFEfNEQVdJJ8-HqbRu7xg52pUMq6_ZJAMy97o18Y>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id AEA50780070; Thu, 24 Dec 2026 10:34:34 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,66 +77,131 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+X-ThreadId: AsOjqsYtOsWZ
+Date: Thu, 24 Dec 2026 10:34:14 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: james@jamessawyer.co.uk, "Trond Myklebust" <trondmy@kernel.org>,
+ "Anna Schumaker" <anna@kernel.org>, "Jeff Layton" <jlayton@kernel.org>,
+ NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
+ "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
+ "David S. Miller" <davem@davemloft.net>,
+ "Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>,
+ "Paolo Abeni" <pabeni@redhat.com>, "Simon Horman" <horms@kernel.org>
+Cc: linux-nfs@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, "Eric Biggers" <ebiggers@kernel.org>
+Message-Id: <181c1b37-bacd-45aa-9c91-6edb515e7b5d@app.fastmail.com>
+In-Reply-To: 
+ <20261224-sunrpc-ipmap-siphash-v2-1-90ff74b5e154@jamessawyer.co.uk>
+References: 
+ <20261224-sunrpc-ipmap-siphash-v2-1-90ff74b5e154@jamessawyer.co.uk>
+Subject: Re: [PATCH v2] SUNRPC: hash auth.unix.ip entries with a keyed hash of the
+ whole address
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Friday, November 27th, 2026 at 2:59 AM, Michael McAllister <me@michaelmc=
-allister.org> wrote:
-> On my Moto G10, turning Bluetooth off leaves its four regulator votes
-> enabled. This series adds the missing WCN3950 power-off handling and fixe=
-s
-> the UART teardown ordering needed to send the pulse safely.
 
-I am backporting hci_serdev and hci_qca fixes to 6.12.y, 6.6.y and
-6.1.y. While testing them, I ran into a use-after-free when hci_uart_qca
-is unbound while its setup is still running. Patch 2 fixes it.
 
-Without patch 2, qca_serdev_remove() powers the chip off while the
-running setup can close and reopen the same port. On mainline, if the
-port is closed at that moment, the kernel oopses:
+On Thu, Dec 24, 2026, at 9:11 AM, James Sawyer via B4 Relay wrote:
+> From: James Sawyer <james@jamessawyer.co.uk>
+>
+> hash_ip6() is hash_32(ipv6_addr_hash(ip), IP_HASHBITS). ipv6_addr_hash()
+> XOR-folds the four words of the address and hash_32() has no key, so a
+> client that owns a /64 can pick source addresses with the same fold and
+> put every one of them in the same one of the 256 buckets.
+>
+> Entries are created for any client address that sends an RPC with a
+> non-zero procedure, before export permission is known: rpc.mountd
+> answers "no domain" and the negative entry stays for its ttl, 30
+> minutes by default. Every lookup of a new address walks the bucket,
+> and insertion walks it again under the cache-wide hash_lock.
+>
+> On a 2 vCPU VM running Ubuntu's 7.0 kernel with nfs-kernel-server, after
+> 20,000 NFSv3 GETATTR calls from different addresses of one /64, a lookup
+> for a new address took on average 14 us when the addresses were random
+> and 689 us when they shared a fold.
+>
+> Hash the whole address with siphash and a random key.
+>
+> The problem was found with an AI coding assistant (Claude, Anthropic)
+> while auditing unkeyed hash tables in the kernel. The assistant also
+> wrote the patch and this changelog and ran the measurements above. I
+> have reviewed all of it.
+>
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 
-  tty_set_termios
-  ttyport_set_baudrate
-  serdev_device_set_baudrate
-  qca_power_off
-  qca_serdev_remove
+  Fixes: f15364bd4cf8 ("IPv6 support for NFS server export caches")
 
-The window is small: 128 unbinds during setup did not hit it on
-mainline. With two msleep() calls added to widen it, mainline crashes in
-4 of 4 boots. With this series on top, all 32 unbinds in 4 boots finish.
+might be a better fit.
 
-Tested on mainline (19ccdec18fd3) in arm64 QEMU with KASAN and lockdep,
-hci_uart_qca bound to an emulated controller on a serdev UART:
 
-- WCN3950, Bluetooth off and on six times, then unbind. Without the
-  series, all four supplies stay on after every power-off, and unbinding
-  prints regulator_put() warnings. With it, they are off every time.
-- WCN3990, unbind with the adapter up, with it down, and with an HCI
-  socket and a debugfs file held open, plus 130 unbinds while setup was
-  still running. No crash, hang or warning.
-- Patch 3, with every fourth power pulse made to fail (0 bytes written
-  or -EIO). Every failure is reported and Bluetooth still comes up.
-  Without the patch, the 0-byte writes go unnoticed.
+> Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+> ---
+> Found by reading the source with LLM assistance. The timings above are
+> from a stock Ubuntu 7.0 kernel; the patched kernel was built from
+> v7.4-rc1 and booted in a VM serving NFSv3, but I have no in-kernel
+> timing comparison between patched and unpatched kernels.
+> ---
+> Changes in v2:
+> - Disclose AI assistance in the changelog.
+> - Reword the comment to describe the current behaviour (Eric Biggers).
+> - Hash with siphash_4u32() over the four address words (Eric Biggers).
+> - Link to v1: 
+> https://patch.msgid.link/20261223-sunrpc-ipmap-siphash-v1-1-fe6b2c73daff@jamessawyer.co.uk
+> ---
+>  net/sunrpc/svcauth_unix.c | 15 ++++++++++++++-
+>  1 file changed, 14 insertions(+), 1 deletion(-)
+>
+> diff --git a/net/sunrpc/svcauth_unix.c b/net/sunrpc/svcauth_unix.c
+> index a68fe44d1f62..dd259da7dcdf 100644
+> --- a/net/sunrpc/svcauth_unix.c
+> +++ b/net/sunrpc/svcauth_unix.c
+> @@ -11,6 +11,8 @@
+>  #include <linux/err.h>
+>  #include <linux/seq_file.h>
+>  #include <linux/hash.h>
+> +#include <linux/net.h>
+> +#include <linux/siphash.h>
+>  #include <linux/string.h>
+>  #include <linux/slab.h>
+>  #include <net/sock.h>
+> @@ -117,9 +119,20 @@ static void ip_map_put(struct kref *kref)
+>  	kfree_rcu(im, m_rcu);
+>  }
+> 
+> +static siphash_key_t ip_map_hash_key __read_mostly;
 
-Patch 1 no longer applies to mainline, because 480c38b8e2c8 ("Bluetooth:
-hci_serdev: initialize HCI state before publishing protocol readiness")
-moved the serdev_device_open() call in hci_uart_register_device_priv().
-I only adjusted the context, the changed lines are the same as yours.
+Two agentic reviewers have noticed an information leak:
 
-Would you consider a Fixes: tag and Cc: stable for patch 2? The order in
-qca_serdev_remove() goes back to fa9ad876b8e0 ("Bluetooth: hci_qca: Add
-support for Qualcomm Bluetooth chip wcn3990"). On the three stable
-trees, KASAN reports the use-after-free without any msleep(). Patches 1
-to 3, adapted to them on top of 0b70f26a31f3 and 9ff5ff0b9175
-("Bluetooth: hci_qca: Fix BT not getting powered-off on rmmod"), fix it
-there as well.
+Each netns has its own auth.unix.ip cache, and its channel and content
+files are owned by the netns owner. An unprivileged user in a user+net
+namespace can write millions of addresses into channel (cache.c has no
+capable() check) and read content, which lists entries bucket by bucket.
+That reveals which addresses collide, and the same groups collide in
+the host's table.
 
-An AI assistant (Claude) helped with the analysis, the tests and this
-mail.
+The suggested fix is a per-net key in struct sunrpc_net, filled in
+ip_map_cache_create() using get_random_bytes(), and passed to
+hash_ip6().
 
-Tested-by: Yun Wang <arsenova@a7snv.com> # QEMU, emulated WCN3950/WCN3990
 
---=20
-Thanks,
-Yun Wang
+> +
+> +/*
+> + * Hash the full address with a secret key so that a client controlling
+> + * a /64 cannot choose addresses that all land in the same bucket.
+> + */
+>  static inline int hash_ip6(const struct in6_addr *ip)
+>  {
+> -	return hash_32(ipv6_addr_hash(ip), IP_HASHBITS);
+> +	net_get_random_once(&ip_map_hash_key, sizeof(ip_map_hash_key));
+> +	return siphash_4u32((__force u32)ip->s6_addr32[0],
+> +			    (__force u32)ip->s6_addr32[1],
+> +			    (__force u32)ip->s6_addr32[2],
+> +			    (__force u32)ip->s6_addr32[3],
+> +			    &ip_map_hash_key) & (IP_HASHMAX - 1);
+>  }
+>  static int ip_map_match(struct cache_head *corig, struct cache_head *cnew)
+>  {
 
+
+-- 
+Chuck Lever
