@@ -1,90 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.68
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798134961;
-	b=QQxALX4hh5Oy/RnfSkmFmbaOoBibw4mfL18qJDTcQqRDdcJinkP+0qQ01AX1FAELUG0k
-	 1GhdYjPHTAHggPHtcJWPB6iAJHA/XTKbRCldVWNTr543mzE/oP4W3JdTU41p4nwFFwPvC
-	 JbgybWgi2T2CTZthvwn+TrbeaI90VaVb0bSbBAJl0V3PEMVuiLw33pg18fXpNuNokKhfj
-	 4PZV8CWMr2c7C93ov69Z7YJmz6rQDZUGsxsYoq8gLj6/Y39x/NIY+7rN9DgIMYmMX0k7c
-	 fZDvX30SHUzHb6Lzob1ZPcR1DplJWrgXDPUobOJfwWPAt5Yy+8BQLyXKgIWYL8pGZlA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798134961;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=0NP3Gp5jacnk87iniBOzvv3MK+Bsh6Gnxx+zezLtAEg=;
-	b=oqGmysnd2YRFk+TtsCYQBUX23339l214PfcZ/VQE/Qc+PoVPyhOkeFHXUeV6I/u9KofZ
-	 AnGFOphTfLBQM0KFuEGU3oIcmA5aV5PujeLuvV3J4d2hv7YLfi8T/pJ6b1/ataXKKeTo7
-	 j7LYq7iZHGk+Q4AtImFYLhwt39qeffYJ/r4IwYcCweYBjrkwOoTwzfD4f4kgf+pYA4iKh
-	 lhbXIYrkduEHpyuRp2KEv9Wd5NQlUgTDrd6GqzEWm/5UaxevC+ZG4JR+EDo/pz8XAU8kC
-	 FJOPXSnJQoh9HDAfp9HTHN2UruT/IR7laCe5vOhl0u6reG5ci5VQK/OAKlgvAQeXuuw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=PykqaLDo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.68
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011068.outbound.protection.outlook.com [40.107.130.68])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798135030;
+	b=eI5UvGnBSftWLXj7BiI0iFLmgY7t0LfmbZADUUNKdACieZka5+XyPI5DPktxCeW48wRS
+	 tUPxj3baHAyP1hjFYPRUlfWlW0IzBh/zhQJIs97gljewJ2P0W6dY0wFaQUb2Jau6Jls6G
+	 gAABNwb8T0MLHX4Y1b1cSnJcPfax1GwBDtzll7WOvaPS/KM34Oy2dQeE3hgkwbw3k4u1T
+	 i4DYS/eyZwp7o++cWgK8DhFZd1qrnADZfwtAKlW9KnoEo+2PStl6RBArOaoDUS44w8idt
+	 WB31JEiWFrDn0cSuTfCWJekmsCSO29RXQ8lqQkjVqhh3YiSg44fp+YL0nFEXRDMuywA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798135030;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=GDl1wEFILWqPWgHK+YNjzVBR/MfV44QmG/i9ZtTOFOY=;
+	b=VKBu2h1bGIX0W6ZGTRG7HOG3yOIKMJlRr/NIY8kLZRwdkw71ex58BT/UDN4vIm9Qf8Fa
+	 +pkihnrS+/7eZEdwpLEeRWpgW3mUtk4mwZvb5in92lUf/fp0wgh47+2v6iLdThXjoU/sY
+	 snwVoPOahW1WB08f12n65n35Ur/1jwWIOFIF42lYiJk9SGfKfTPpPkNZCCtPvQfEpc4k4
+	 o+6hVardHH8bAvE7Oduk1Cu0aNtI8rOeCFx8m6T4uEMSoHudWdcaGL5B5oJ3cAXILv/OM
+	 lmHJYRQJZTZebn1BDphKz469FFafcKPzlNBDQzXerlfd6YnbG0+Lhgf+rcmyuOypnOg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGiNNjwP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A594606A321;
-	Thu, 24 Dec 2026 17:56:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A594606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6AD0606A31A;
+	Thu, 24 Dec 2026 17:57:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=PykqaLDo
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=UOai5nJChLxUPe/vDVvpUItzJVt2ZkZOevAxVieQPVzUOkHpXpXelPOQ3Gn1EbJ6+xnvrbINtEnW2iqBa7Iz0+Ki0rokILTe7NUoCLSO+vRUqgxQJ4S2gE57BNpfE62hvu+gR+Z0O+hEC7VZ9Rkpf6XqT+QgjAew4uFXs7jHP4i2FArr1YWtRv8CEElUi03mKcgH6fai84I2p0uMkLtz3gVBojN+ORwrTyF0hsMDJY/MIr64F8iXSjdsvSMJZ1OIYCx9aH3qKVSTPW3SHbWaiHsHwoavqt6Sd9u21mObRM7aVgpYCH+wmXUqbuKWhoIQebaDa+rWVEmRQ0OCImP4GA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0NP3Gp5jacnk87iniBOzvv3MK+Bsh6Gnxx+zezLtAEg=;
- b=EKOqx2Lvx+KlCr3DDLoWXKjzrOXZmbOck39Yxxo4JyF2KaGurvJ3AaDVvXmTks/ZUzkfbDDYoNEBgl4OZzY6ElV39p33YwSHbBOksfT8bGLV5kH38/BYhEOZ9PqfMkRmJjje/MPUSVSRtjuAJVd+XUAGWMaGpRe+/tAxXqfvE/IY+ZVLSWkeVZ7vpsCD0k5juqR2c3J39VwIRHebLdGu5cgtMyLmStLBN+vw/GV/utC/42LtFrsqyY5fjBBOIn1X39f/3DzWnHf4x1nU1JxpQAqONKnK9D3ktFNnJHJ5Vf2xWGm4/FsIkMQPpNv1ADrJM0CO2m4FnWLbioiG40lIPQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0NP3Gp5jacnk87iniBOzvv3MK+Bsh6Gnxx+zezLtAEg=;
- b=PykqaLDosv1MLD7RT2kzejYRn3NJi4oG2RBPlwpku6nMBWVdGTq7LiKQWv24gSn+az5uXaZAoUAlNeBbYfYS60ZDLworeHGQJsqZSdcCNHlrfwMnWd4dWPD/eDlLsIxVxzgH6/2r37le8uJkKMYwT1/S26U+yfCnLyzUkoJ0ERFLG0+1tf1c0W29srh0UuPYAYHPDYxbk43+yLnKfJcQGvZiq/gsFjpAJvlolxiDJx/ukt3WDJKu0u0R7T6n6WXk669dUDE0C313YphDwDRC+5FQHq2yZPrWhAEcHYVwnuscrFyb5H/IB+q1uVU3N46/mz/yhfT8VwTPVQ2MjrohHg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-Received: from AM6PR04MB4472.eurprd04.prod.outlook.com (2603:10a6:20b:23::20)
- by PR3PR04MB7306.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 24 Dec
- 2026 17:55:56 +0000
-Received: from AM6PR04MB4472.eurprd04.prod.outlook.com
- ([fe80::aed9:e8b9:c352:9ba0]) by AM6PR04MB4472.eurprd04.prod.outlook.com
- ([fe80::aed9:e8b9:c352:9ba0%4]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
- 17:55:56 +0000
-Date: Thu, 24 Dec 2026 19:55:47 +0200
-From: Stefan Ghetu <stefan.ghetu@nxp.com>
-To: Brian Mak <brian@bmak.me>
-Cc: Sofia Schneider <sofia@schn.dev>, Jiri Kosina <jikos@kernel.org>, 
-	Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 3/4] HID: hp: Describe the Cloud III Wireless protocol
- in a struct
-Message-ID: <ay1co1vmwXe_gG1T@pc>
-References: <20261224033418.3235929-1-brian@bmak.me>
- <20261224033418.3235929-4-brian@bmak.me>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261224033418.3235929-4-brian@bmak.me>
-X-ClientProxiedBy: FR4P281CA0267.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:e8::15) To AM6PR04MB4472.eurprd04.prod.outlook.com
- (2603:10a6:20b:23::20)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGiNNjwP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 190AD1F000D9;
+	Thu, 24 Dec 2026 17:57:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798135030;
+	bh=GDl1wEFILWqPWgHK+YNjzVBR/MfV44QmG/i9ZtTOFOY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=VGiNNjwPYSSK1pFptRrXAxfISwDXHhh8ndsgq7r5DMpaeO94eyoGxho4F0eUk+ZiQ
+	 GaeP7GV2GFL4rFNUoBE7Lw1DbeDWSd/knQmnukiw7QYcyED0MnDZ7H7uskyPxjc+2N
+	 EIkjepxd6nI3OKIrUTrWpCj1RHjVyXySu5etmiY7yy1xg6iTYTw0kVy5POFAipG+oQ
+	 iLLTwO7TFanXWKiJMp20RLV4rVmFeJYUgPp+ShqYV4PK+j58vPjbBEx0HVw3/y/Knh
+	 MsOIBSN2pI4H6cpzS67TWEiN+y9+NVSIOsd4GrshAT+bNcPcEB+agNWcBtmrK3F7M7
+	 GPDgF2M4g+IVw==
+Subject:
+ Re: [PATCH net v2] net/mlx5e: use test_bit_acquire() in __flow_flag_test()
+From: netdev-bot+sashiko@kernel.org
+To: wangyang25@otcaix.iscas.ac.cn
+Cc: jianbol@nvidia.com, saeedm@nvidia.com, tariqt@nvidia.com,
+ mbloch@nvidia.com, leonro@nvidia.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, kuba@kernel.org
+Date: Thu, 24 Dec 2026 17:57:09 +0000
+Message-ID: <179813502964.179043.7982509928557838108@kernel.org>
+In-Reply-To: <179790806010.1290947.12869728784890870934@otcaix.iscas.ac.cn>
+References: <179790806010.1290947.12869728784890870934@otcaix.iscas.ac.cn>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,61 +63,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM6PR04MB4472:EE_|PR3PR04MB7306:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 128a91cb-59e9-4217-85a3-818c3d2f666e
-request-id: a2c2a115-4f85-48b6-cc13-08df61e7292f
-X-MS-Office365-Filtering-Correlation-Id: a2c2a115-4f85-48b6-cc13-08df61e7292f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|19092799006|261223233116899003|376014|366016|1800799024|10067099003|56012099006|261022105027099003|261028144727099003|11063799006|4143699003|261026140227099003|22082099003|18002099003;
-X-Microsoft-Antispam-Message-Info:
-	m+GnDsKCl0Iv7R+DJ9wRhtojVJKfirvgRI5LhumD8VKs08wyGSFKZ0RlEX3Ie/xlyKTKVRNC43bvBHK60gKx6FIbuQ+9rU8aqMaamBdjE6acGzEDpK6gzDyKPuJV7XOhcGHBpjUsuAH6DbB2e2MTrLYKOg5R17zCxiTZUnJyVeMf0OqDrxrXvHQO6WhAseHmpbkGwqoHg40TAdS1L8ALZm4zScm2LQi0zYdmfk2/DIW/7tN7tpLeF6kpWJk6LnVBJW7FAeFtk7LW35cQgXMIoe4bJyqafunVdAHDiS0cFqJA/DTbrg4Vc+I22CHGmTCgLakNh6MSz2HDPDOM1NTvMzN4qL3wcLMcODD/FTxbN8YTZ5ew44zKRvhaK9FEmPkkp40Y0uA4Ca95/Q2nTnUzPx/UwXTK5kZFUR0TyH8G5Dn/TTyMPMj7thXmBe48OXTq6d17jABuZPKzBbzZ7y06zCr/cDzI9cOnxSVM4bGNGnXzM40F+oI7323JLK+1fj3M7knOdwoPQET4BiYRYghctKHvuDENpO7XegbceyVhnVmUtvsYtZ+o3zdXoJ844iYCniTLlXRqc09Db97pDOEiWbwpZ6zl7G4FwwWgqx7k2/oMuqnLj1muzhTtr/A1tkUc7h9M43dLWzHEdjLlzYN8geaYYiMtr77oKeY1kOUABeU=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(19092799006)(261223233116899003)(376014)(366016)(1800799024)(10067099003)(56012099006)(261022105027099003)(261028144727099003)(11063799006)(4143699003)(261026140227099003)(22082099003)(18002099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?LnuUsNFWirIxTqsG5gUDys4YMk5a73khVXTQuk/Y3Hr5PRCfKShDAboQzCMV?=
- =?us-ascii?Q?0G0/0nPiCzemGW52gmuytNFHhsYGBPYj+CObyq9j4Lr3PrccTVMj+Gs5+Fvx?=
- =?us-ascii?Q?DTc6kUjKnowZNfg+x96jJ5viT1LwHfjVUqpVMK5U/y5WqI7smWVoJXeCQRJv?=
- =?us-ascii?Q?aUSyoC8JyDT2ajeYhNq2mkZ/nnY/XpTRBNP/urtmXDDAjhM0fLg+f+arp8rm?=
- =?us-ascii?Q?F1vpiPFs42pULBsKjvDrtbT5WcF+s4ZfFdTzD0fIO9TSYaczbDLHX5Bmo2uD?=
- =?us-ascii?Q?WxkEJa5mFGPVMMtzz5VqtvbroDGMWieh/nDg4IVKmxDwdtRd8BnkrofdbRBB?=
- =?us-ascii?Q?t7DU/Ifv5JTF+3gu5OK5nyaxTnH669l2CnXGtdbAw324DHwo3EDmAt+se4Ov?=
- =?us-ascii?Q?+LgMfTGeG2QtPWCQHIjDvMUF78uckwjtcFd+56XoinGsrmpVfNiLi/2qvK7N?=
- =?us-ascii?Q?8/JFdmLTOqJC54rvOl/otd8KaGNCH9AivXnxYbxzcY5vZ4Q3PzXJcLY2SR9S?=
- =?us-ascii?Q?XoIqpBSXrO2jCbl4q5NvN/j5OOUvspFe03POkph/ZuoJONIroRQCLBv7FVgH?=
- =?us-ascii?Q?54ZmuAAZJgDa/cFd+rqx7n9yOS4inDhrTbh05CkPNowS1nnGwVPQb+fmJ50e?=
- =?us-ascii?Q?CcNvE3xAa/C+pO6z0X6j8COLhKnh6S1COE3c8T6E6DK4ZDNk1gsgXQz203sy?=
- =?us-ascii?Q?MAdlE7BGoVW4TxIiooednY6LgGQgLaP9qJmqCAFuX0ICz4a9EixIeo61jIUt?=
- =?us-ascii?Q?l0sbGg7RKyXS/UGLaeydeF4HpHgAIOF0n8q23N4+q92p0t7sDsGF2Odni1R6?=
- =?us-ascii?Q?3uPkv/5gMEuDVxI7o4X3Vp3EaRMxPzmQzGB9mKZm+VK61I2cmynJnezYeQvo?=
- =?us-ascii?Q?8cYl0KgA9SBlrIOmchpbgQJa84AzXOpDTI9x85kU4azbR3Hrht+JshQ/wVYg?=
- =?us-ascii?Q?S5FAAvUfpjnA/YdAHre0XY5fgixhRct8GKsID9LsZovIS2RdUWy91J7gsKAr?=
- =?us-ascii?Q?kadgmkuurR4VeA98gYuD293tbO8hPY6ivRlY6F7u4bW4u8Pzf8FJWzE4TNR0?=
- =?us-ascii?Q?XG6eQHWqjmivw7rN6Cnt7wkpdjL4PZEn8qM60y9uIcBilc9q6hTaVehksFp/?=
- =?us-ascii?Q?7JWkHoYKh8cH5y18fiVlF0s5fS0XVVJqt91TBbZg4ZA1kBXrrvG8ZdmM5XId?=
- =?us-ascii?Q?01VoUrcl1sZPZZYUnqtzbFKAqE5468JOJ7MQ5zsTzxPfoGiAwIsRQo2b8z/K?=
- =?us-ascii?Q?U0nrzerxy0ajm4EI/kHRowugmqwV8zmzhhYNFii7il4bk4A2MKsIZxB/LPQm?=
- =?us-ascii?Q?2U+S8pKh7QS4If5VqMKKmrV+zbImIT/S198PTxW/udI5l5xTRRmMFeQOe2Jr?=
- =?us-ascii?Q?1MJPyHLtdKhzAwvi2pltCsPAXwAFEf6AzXqK1eHPJRHiu/ylnavFFpEPiiFq?=
- =?us-ascii?Q?ReeW+UxGdLIReZKW2WtcLF1+NFNEtpTLKGLFl5E1FcEdMAcuHhDPVN70Qy7g?=
- =?us-ascii?Q?0pXKazOKqLQpMpyPKJRxdwCd57CFI+2K+zriAM7BmYlyR38ZKh5rCcL5Rc/B?=
- =?us-ascii?Q?FLnpoQPKLK4O3i2Gw7KFhQAcoqcH8VqT49p7nniXo7JVOASek6sQBYKL11Rt?=
- =?us-ascii?Q?Gwxw0/WDVsvhmWwKbjw6CL6MuvgBDlloUXgx10ojrpJu7cN/JGyUv2XAkbE9?=
- =?us-ascii?Q?ckNhSD4+JygvJyNTqn0ckbR9t3gSZ/RRnKjBaTPIyRQI5ggrsqx2j9jBkCdh?=
- =?us-ascii?Q?O11NEFNyXA=3D=3D?=
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a2c2a115-4f85-48b6-cc13-08df61e7292f
-X-MS-Exchange-CrossTenant-AuthSource: AM6PR04MB4472.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 17:55:56.7262
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: pqMbH49SKYSWZIrDvhtNFu0nTbL0wcwzFvDAbGf1Ola4Awidkn+W6mKWC06vhwFbDPiTKyDEWNf/7O2kyypHMA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PR3PR04MB7306
 
-Tested-by: Stefan Ghetu <stefanghetu9@gmail.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The commit message gives the wrong reason for the change.
+
+--
+
+net/mlx5e: use test_bit_acquire() in __flow_flag_test()
+
+This patch replaces the test_bit() plus smp_mb__after_atomic() sequence in
+__flow_flag_test() with test_bit_acquire(). The commit message says the
+old sequence gave no ordering on arm64, riscv and powerpc. That would let
+a reader see OFFLOADED while still holding a stale flow counter pointer.
+
+> __flow_flag_test() pairs test_bit() with smp_mb__after_atomic(). Because
+> test_bit() is not an atomic RMW operation, smp_mb__after_atomic() does
+> not provide hardware ordering on weakly ordered architectures such as
+> arm64, riscv, and powerpc (see Documentation/atomic_t.txt).
+>
+> For example, the writer initializes the flow counter before setting
+> OFFLOADED, and mlx5e_tc_update_neigh_used_value() checks OFFLOADED
+> before accessing the counter. Without acquire ordering on the reader, a
+> CPU could observe OFFLOADED while still seeing a stale counter pointer.
+
+[Severity: Medium]
+
+Is this description accurate for the architectures it names? The code
+change looks correct. However, the stated reason doesn't seem to match
+what the old code compiled to on arm64, riscv and powerpc.
+
+None of arm64, riscv or powerpc override __smp_mb__after_atomic(). They
+all use the generic fallback:
+
+include/asm-generic/barrier.h:
+#ifndef __smp_mb__after_atomic
+#define __smp_mb__after_atomic()	__smp_mb()
+#endif
+
+__smp_mb() is dmb(ish) on arm64, RISCV_FENCE(rw, rw) on riscv and __mb()
+(sync) on powerpc. So on those architectures the old reader was in
+practice:
+
+	ret = test_bit(flag, &flow->flags);
+	smp_mb();
+
+That already orders the OFFLOADED load before later loads of the flow
+counter. Can the race described above actually happen there?
+
+On these three architectures, the patch also relaxes a full barrier to
+acquire. The commit message doesn't mention this.
+
+The configurations where the old code really had no read-to-read ordering
+seem to be weakly ordered MIPS. In arch/mips/include/asm/barrier.h:
+
+#define __smp_mb__after_atomic()	smp_llsc_mb()
+
+smp_llsc_mb() is do { } while (0) unless CONFIG_WEAK_REORDERING_BEYOND_LLSC
+is set. CPU_SB1, CPU_CAVIUM_OCTEON, CPU_BMIPS and MIPS_CPS select
+WEAK_ORDERING but not WEAK_REORDERING_BEYOND_LLSC. MLX5_CORE only depends
+on PCI, so it can be built for them.
+
+Could the commit message describe this as aligning __flow_flag_test() with
+Documentation/atomic_t.txt, since smp_mb__after_atomic() is only defined
+for atomic RMW operations? It could also name those MIPS configurations as
+the concrete affected case, and note the barrier relaxation on arm64,
+riscv and powerpc.
+
+The message also says "Cross-compiled the two affected arm64 objects".
+However, flow_flag_test() is used from five .c files: en_tc.c,
+en/tc_tun_encap.c, en/tc/act/mirred.c, en/tc/act/vlan.c and
+en/tc/act_stats.c. Could that sentence be updated?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179790806010.1290947.12869728784890870934%40otcaix.iscas.ac.cn
