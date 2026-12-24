@@ -1,69 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798119069;
-	b=vOqbMAmEJBJb/rpAdFZBtuFFXEWWWPeh8j/C5Jm7WqRFPwspku04XzxORZH3XPxj7x6w
-	 yQtzfd2kMQJ1BEja74VfmiJS1IJcwPZSdjAXJq/LPe/sSS2dpTDHQixdReMuqy3duOjt0
-	 Eeu7U/qqwk3+D/1JhhEiCvW3Ipt+LbpA5MLagif/UOD2s3BxZ1uHObAPLGOJL7D7be8k+
-	 DEwGm9fuwhKqRsr+pxWyaNCnPNhtXF3E/TNbjYyGE8t/G8eelRwlLehwT8I/f2+vY3sFY
-	 QP7AeDJ3ZH6U3JWLrFew71pXq77h3dtYE4uY6X377qVFwTjaIkK83Kqv13woQ0VEbcg==
+	t=1798119107;
+	b=cSrEvn/lZcNhTg6u+PRIC3U0JR4os08YQ/2bhGiY6tQWo7ZumdZnU4DAMcyEDwUgDp/H
+	 5Bcyt567X1eJcraX4ngnj3AEOOxAnC7z1ZZIsvQ3AA3eJ8I1nHxSiDtUKGdJvahheLNPN
+	 fcvhIu3kL9DIqs/F1sKiqaSeHVI7cBo2X9YVRwlgSf64PlZvAnS/PWnD+GmFV4K8g/9HP
+	 IFo7uLDspRHCacdDWgSofhqQm7Splh37tFcIDNYpq4LonPHG9BRcfRVjxx/O2uMaXczTE
+	 W8Lu4W4pLdoat3yp998fCQNCkJfgduDYsW25AK60Wwlbm6EDYBaIUpEUcCVwYqhz/Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798119069;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=R/hmkKMFm0VvhPOabQECdokDI2soXMPV8R5PV4amng0=;
-	b=sWudx/cVdgrfFi753a4e8OS8wJhHRgEdRzJ8HMa3jptfRyNQl8iuOuDvNNjYB7MEsrNb
-	 EBkdskIb/7C7kbiIlWtSiz51cywQnz3yc6GBDq9Zl9yGC/9wsGDxf0YBg9R+jN5LeGQvy
-	 bRSX9ZSextw+u6Cn0TIkippvXcQUZed7klGfD9D8nnhMxg/jRsIbe0kV5fnRtyv/9tf8Q
-	 AMLtgQ+3w/X6af0k6aAG5vvPuwuupumU+yPDMVfQ/sQTTmETu8/95GQH2g39czWtgTHYj
-	 togHFNLCwUnzPrU+FcDlO576vV6GTVVDiYagDqmWnZGdmvxbSVwLHRA9u3Rq+cbcuKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798119107;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=C6sYbE/tcXcEENn+3JcGdXEWck3VYs9XbvyoXdL1mNc=;
+	b=kCZKb8BoIgoKYWu5clHfb7mfluT7wpYzQVCwXvOYXrJDixExu4TCUPMkfAypBVaoPUeD
+	 kOMK0gaVDFeBavNIlMazqXr2PU/gBZdbRP4tumi3fAMpZyRKPje1QDwEO6J7ZG3Xv3DfI
+	 bDB1VIMdgjZ4sBHZHY45M4pJXpjBiLsE9vC0b9DxXyI4jJBSqrP80slb370vNI7uK0ao7
+	 Tv2m9+T3s0yaQPutOdxvJfRjXiA1rBHQEQhNGKVa9wkqv/htc2OkgMbf78qAG/hhgQLVj
+	 WjRzNBMzi2seUYTiVQ44Yeev8xaZ5yvmNFs7cDjAPLF7Tzy1YtGzZIliNlgIdyAN+YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZahTwxZi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CoH0kJzx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF480606A31A;
-	Thu, 24 Dec 2026 13:31:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35068606A31A;
+	Thu, 24 Dec 2026 13:31:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZahTwxZi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5449D1F000D9;
-	Thu, 24 Dec 2026 13:31:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CoH0kJzx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C556E1F000DA;
+	Thu, 24 Dec 2026 13:31:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798119069;
-	bh=R/hmkKMFm0VvhPOabQECdokDI2soXMPV8R5PV4amng0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ZahTwxZiOL766bboyijjPdX+7LhV/Mokd9K4sMoDgP16BZcr9XCM6DcZ3d3scGRyf
-	 wsynmUBrTHqhx17ZJdRVRtYuONPfjDjmRF3/d0yPrwPffNaimKZo67DWdHKZ5E5wt2
-	 yFQtaZIADboMBW4E9SPZCpKiiSn/OFrDzU9mH82277T4lQcn851Vh/Ik7ivjH3XM+f
-	 wXvzweyhqO53wmmRl3Y3JrHUeboEntdPpfiG5epdpHSamL+R3kx6kbVJEYh34FHY/C
-	 hdephK7CYuFDDAaaK50dBXXhbAk+2QEbPlPbilxCuupbzS57AVMdWUmXG3ARAy641t
-	 1x3bfT/bE8JaA==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xgiuR-0000000FCVW-1y0f;
-	Thu, 24 Dec 2026 13:31:07 +0000
-Date: Thu, 24 Dec 2026 13:33:02 +0000
-Message-ID: <87qzf6n6r5.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Zhu Ling <zhuling2709@phytium.com.cn>
-Cc: Thomas Gleixner <tglx@kernel.org>,
-	Radu Rendec <radu@rendec.net>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/1] irqchip/gic-v3: Preserve SPI state across hibernation
-In-Reply-To: <20261224112233.10625-1-zhuling2709@phytium.com.cn>
-References: <20261024144720.113165-1-zhuling2709@phytium.com.cn>
-	<20261224112233.10625-1-zhuling2709@phytium.com.cn>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	s=k20260515; t=1798119107;
+	bh=C6sYbE/tcXcEENn+3JcGdXEWck3VYs9XbvyoXdL1mNc=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=CoH0kJzxJJLOnSp0bWO+sSqvXJFu1CKPTqjECAr0+rmF/3+g0+O3Ld3C5RKFRNWbz
+	 7ZcFUvPVu0QNlDfYhMplvW5YTWIguh8BWa7aoKqUDZiDkDmonBjh/DCcHLGrkE5aE1
+	 7kHnK8uiI0Xvp0CDuNRSaZZ1OHPHFGu6Rr0qKRJky82TG6pJ0lvZz6Ye6pSBebHxKm
+	 mPO9eAKJxluHS7ijcLh0MLCt4S8SOhEFk+T6OFmNj1e3g5U+4uo2PMDYfi9e+zTEgI
+	 kPx9a3ihGlcmXa6k4EQvmtdYB3k4yfzzSaOSbAhai2JBUvx0nqcTzZC5+JY3ErMzPf
+	 cffV8c2xXD6CQ==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id D71EB3CD041C;
+	Thu, 24 Dec 2026 13:31:43 +0000 (GMT)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,55 +51,52 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: zhuling2709@phytium.com.cn, tglx@kernel.org, radu@rendec.net, rafael@kernel.org, linux-arm-kernel@lists.infradead.org, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 2/2] regulator: core: Defer supply cleanup on
+ set_machine_constraints() error
+From: Mark Brown <broonie@kernel.org>
+To: Lee Jones <lee@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Douglas Anderson <dianders@chromium.org>, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261213173303.3561761-3-lee@kernel.org>
+References: <20261213173303.3561761-1-lee@kernel.org>
+ <20261213173303.3561761-3-lee@kernel.org>
+Date: Thu, 24 Dec 2026 13:31:42 +0000
+Message-Id: <179811910252.962067.11319595173097326684.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=906; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=0LBMkSC0eUzl+88Ad83Ter0FwBVHID4T8zUIOapsqVU=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ15fZv8Hth2szKcGS9RseqwufzpRbdar7jUS7xiH+X+
+ PTZ7xwjO0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCR7wkM/4zL7wRN5Lh76Nqy
+ W1dSWH2qHs1ZP6VyzqT1O+r5KrtXvupmZGjJ5BJU8q1yVnjtpvOsqkfqirGLRsCsGRdmMX68kp/
+ rzgoA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Thu, 24 Dec 2026 11:22:33 +0000,
-Zhu Ling <zhuling2709@phytium.com.cn> wrote:
-> 
-> Hi Marc,
-> 
-> I wanted to follow up on the v2 hibernation patch. So far I've only
-> observed this failure on chained SPI 189 on the Phytium E2000Q.
-> 
-> Could PPIs, SGIs or LPIs run into a similar problem after restoring a
-> hibernation image? If they can, would you prefer this series to cover
-> them as well, or should any fixes for those go in separately?
+> Leave rdev->supply intact on failure so the callers tear down event
+> forwarding and release the supply under the proper locking, and remove
+> the now-unused forward declaration of _regulator_put().
 
-In general, hibernation doesn't work for GICv3.
+> @@ -1667,11 +1666,8 @@ static int set_machine_constraints(struct regulator_dev *rdev,
+>  			ret = (is_locked
+>  			       ? _regulator_enable(rdev->supply, NULL)
+>  			       : regulator_enable(rdev->supply));
+> -			if (ret < 0) {
+> -				_regulator_put(rdev->supply);
+> -				rdev->supply = NULL;
+> +			if (ret < 0)
+>  				return ret;
+> -			}
+>  			supply_enabled = true;
 
-You can sort of pretend that it is workable as long as you don't have
-LPIs, but once you do, you're effectively dead (there is no way to
-synchronise reliably synchronise the state when going down, so even if
-you play a lot of save/restore tricks, you never know whether you've
-captured the full state). Yes, it is that broken.
-
-As for this patch, I completely disagree with it. I've glanced over
-the LLM-generated commit message (which mostly contains irrelevant
-platitudes), but looking at the code, this makes no sense either.
-
-The core code is already correctly dealing with all the direct
-interrupts. Why isn't the job of whatever code that is doing the
-chained interrupt demultiplexing to maintain the state of that
-interrupt? Why should the GIC driver duplicate the work that is
-already be done, wasting memory, time, not to mention changing the
-configuration under the kernel's feet while ignoring the possible
-hierarchy that needs to observe state changes? Not happening.
-
-By using a chained interrupt, the irqchip gets to manage its state,
-together with whatever state it needs to save/restore. There are
-in-kernel APIs for that. If you don't want to do that, you can turn
-the chained interrupt into a normal requested interrupt, and benefit
-from the core kernel save/restore. But stuffing this blind state copy
-in the GIC driver is not happening.
-
-Thanks,
-
-	M.
+I think this needs more attention in the error handling paths, if a
+consumer is probing in the window after something failed our local idea
+of what constraints_pending was might not be accurate.  We probably need
+to lock and recheck everything before we do any cleanup.
 
 -- 
-Jazz isn't dead. It just smells funny.
+Mark Brown <broonie@kernel.org>
