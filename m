@@ -1,97 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798104229;
-	b=Xwl/b7uSh41Fm8wLQEpEaJ+cfltXTubs6M9LzU+9Sm6xEsfvayKtWyAiZYXNamVP8TlP
-	 YnUftV4kjwh/kXM43xszUHRMSX7mDq79TQbk2t3gFFdCF5pPajzqPJuAUsJLP96kA2evC
-	 UGSHbqHGz0+8RaAbkVTT7fTkOFj9bylwt8hs+frpQj38G90YowNywhI2Mt/U9SleuGHwo
-	 BsZ1tJbtwxKiLiWiTsdsJsQhl2bpSz243bj7wReBfDwFv8gOLcL5R65vElvpR+MoVd4ad
-	 3G4hFK1haHMbRjxQPcz6h1LFsCmwFjcPF0fMcPkDT2cKtspfo1M8jqf+oeiHD+DMg0Q==
+	t=1798104348;
+	b=WOWhiZ0ad0zQjdbtSqb579OtbGk6Z/43XCWBkBv5Uw+Bb1t/aYN2ni23XHZjulQYJY5S
+	 /J5LzmXsPjqJVW6oBSazAAw5Y37GIgqq+v9mGkKBJXoKHZ/ZZeB9deN5pi/XbgGU4/WrJ
+	 RKBAxdojMFW22pyfbYP26VJM+q5FD4SkSR1wCx9KaInrYP8dRA2SZ4FT+NTl0UIpiOIy/
+	 WYzd4MppoVzLFGxxeNAzYmV5Y9KdjtyXpJMSo8gUP+4k5a2ZAsPU69GSmfFFBuQLlhzJt
+	 gc7hsII7TNPO8ajUdFnsv90gW8cT0xTx0Ufu5yGSaB1M3gCXOxA2kk0Le4KynlW3buQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798104229;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798104348;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=c4E0oJKIom7NTYOnUTmIY3rMYIHMlKdmQMhlYBY0d4k=;
-	b=RKjOGAy9s9GXDD5ianK54T8FfTMoXSkuMyJ49jSN04TmcKjN42vrMr4rB0zHp8BKuL9m
-	 yoEAmnZ6kKpYhXSK1Q/wancGcc7pMtNMMgW35+8LzCspIvdx60MO6ZcTu+7sdGvL4UB76
-	 Szp3bwCV9aDpOboKWkkWHje0IifOrWT/5hP654t2HDu18YCH2NlMuGW897PedLirrpEUR
-	 28LWUkEkuWegVucw38Pxqb8eLK7s3Fxd2sY9SmNURLqWyYL4mzm29Uo6KFt6EmRajNSVS
-	 bsxEed0yP47FvD/zXSH1QMGW3h06MHK+1x4RPJCG8JGtgs9KTz7EwVPvtwk7gdoipGQ==
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=9K1rFJktikOMyYFkrIQALxbV81ZNwUTH1ay3i/2hxOI=;
+	b=CZ9dSu58u+wbAUTiv/dCR/oN5B6qNFMsPgVRcEOI2QhCZeS352Tu3M7sGQy6EQ8nm6GS
+	 1EBIK43LmZFnSlUk8N/3zYIfzyQ1uHpOiaomqy2ccyiL0nqWMRz0Eg1OC2u+jVS5TGaF3
+	 QbRuif/1Kmg6Ai9XASnDuwjEbBQ4iXYWih6QEOEJnP1o36Cq8uifNgKO4VUxUIry4sHK0
+	 aklUJkFRgltjqiykcCK7L6lhcZ4ry6gJWa4pnfphJbZRU2axz3VN8lTOvmDPBiIBrERKA
+	 UxnECA0MjAcg8nYLMTy0JkYPK0bMspVQ6G38SdoYJEnI3dauJjnCT+AsA/92y/tkRfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fqbsz99o;
-	arc=none smtp.remote-ip=209.85.210.174
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LrgWPyVI;
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB24606A32A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 09:23:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBB24606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EAEC606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 09:25:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EAEC606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fqbsz99o
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so2376594b3a.0
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 01:23:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LrgWPyVI
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b53c453402so390952a91.3
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 01:25:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798104228; x=1798709028; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=c4E0oJKIom7NTYOnUTmIY3rMYIHMlKdmQMhlYBY0d4k=;
-        b=Fqbsz99o9SqsdJpeZTmEJ8jW+SQs9qwFx87SG5btwasupetwrsgx1JjsVNJE/87t+/
-         XQXk1qXj1lDKQJw4rDzC5X4DHav0aztn8EzQvOQbLEmYHebEPzNiBsy1sL9R0zM/XTrV
-         NFxGpYMADEMcAARVi65nzb8Qej1yIb0QgrZieaCV04Q1NYdjxBrtehaK6LyCEjEadPwU
-         Uk27wY7i1gT20T5cTWfCtO8XrNl/C/V9f8lZPTlqngBxXEUS74fZc7UsGGzYFSHk0/Y7
-         OTxxayitAd9n6XSRHbtSU2UQ35khpaHAgbGXQ4GvMEjUZUSkuIApywYK0wKu57yTwwqc
-         MIAQ==
+        d=gmail.com; s=20260707; t=1798104347; x=1798709147; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=9K1rFJktikOMyYFkrIQALxbV81ZNwUTH1ay3i/2hxOI=;
+        b=LrgWPyVI893T44E3oa0zchLMVipYXmLDSSizbneMQF44QMoG6p/jkTMcS7ZXVxpp0V
+         Nz7hQqceDMdxhlCwtcHcg3vgHRvmGuEIHpwPIeBCbUN1/eEdHxPo+2GB4B6MdNpdHBz6
+         p+wDR1exu6Tc5X7PRyDtQuCnvIOaEBBlRFMAvUWdOFPuk6TWTdKyv4tMwTOoMqwFnR45
+         9wgTZjzGU/RGyxgskCzD540bsgzxGRzlRnCWxXL9EBXXTURool1GfZnoF62ElTiQQ6nr
+         DL/OctFq/G9K5EeLCb0dh3r9E7rtHUvHs7Al38hCVtGzc5x+7v5M9RQz1DxwdtT9ncW2
+         qBSQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798104228; x=1798709028;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=c4E0oJKIom7NTYOnUTmIY3rMYIHMlKdmQMhlYBY0d4k=;
-        b=wXc5vm3xdNvLbnvhaYQLC4ej3QbrXPZ3aKr1MQEYzX8EORuN3PowGb4p/KnW1B0R/p
-         kWNkA4Rx+1rRBlyksH55jYq28qktcf3Hd7DHrAimgI0f0AnZTuhNqmEwg23yfjSbzYJL
-         OHEev9kjVYvHHkqHjpzF6yE2w2iaEvlCGOeovzd3L5eoDTsYddmk1Xu1flB1X5GTpeMm
-         k0w7dK0wTyPSGjWq/wcUXIDmkV4j6wtbSgwtGdJG/WxcZ4K6toxYgUiK5buFqtcctVzO
-         EWEe//crnVyxv/h1ZqKGrB44PUMgApuQw5r0yh86TICxanFQre1eJvs2WudzZiaULVM2
-         s7Pw==
-X-Forwarded-Encrypted: i=1; AL+hErG2Rwy6kwy+zm85PuKWoLjIQZWqHw4FqyoGOzg7E6O4n2W1I0W6OyENYDeBeQ6XvMMslqwUbACL5N/seg0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEgIJEqY2b5QGWoda7ScKuXBJ7NfxN9k32FAwuWBXx4iZfcO1c6
-	A7cOcbOrmPrOR+zgVs+FNVrVrdhLAbwLdXD09UJgCkOBPhFk9pvWdOvE
-X-Gm-Gg: AZFdTZduS2Nx4kel6WN03HNCGfL/y91H1g0eg4Q8M0ncVx/uU3QN61R2hn7trzQwBFq
-	gLJJl4PtkZzs1vAxJozvcxAc2+z9vcV55OvDlzhOQRoSuOaGLuusCdr/dRAPK/S7rn6I17H+YAJ
-	z4NrDOJdoR+a1ezaS4RUmkwxWKbPyURBQYJF7+MAt99gq31fILN29h7/qQa3C/rxzqpi4I2MXVG
-	vGM0mpiN5zqg9FeNcM2qbEPSnN4uWRGMvrZUhB2WkJnF3IAWt2viLMh7uaMSXmrDiPAT/cnBaoF
-	CZZB8vmID91qvxi/i/qKwBaxeClaHPodVIejXaKkZkDpZyCKlVEUc93wS1cOw43sMsiTRSm4DoQ
-	H2/FTFYJu2xxbpDB21uMUgEzV3rtcsgy7G12QC/dR6F5ytYllnCIJ605/vvQSCTgZ/r1C7Pkq7d
-	OnwUQVOdg9gRvpYe4y/NRgTtuFxMR3QjwJC9LmRZahyhaDP4BIi7pCUShYyvidsmFXJSY0iFVx2
-	DLmw1CF6Ox/xcz3ClZGNhuuVsYsdkP4LOPZSLmeDeCK4XOcCHnArEpMOtjIKOvVHIZ+Z6+6amxz
-	el+30QwwDO9kLJU4wg2EkDtexycq++30YMq5mjdjZaj+d5hzC8dzqoo=
-X-Received: by 2002:a05:6a00:28c5:b0:8e1:4e60:edb3 with SMTP id d2e1a72fcca58-8f274e238b8mr6608066b3a.47.1798104228130;
-        Thu, 24 Dec 2026 01:23:48 -0800 (PST)
-Received: from server225.. ([39.170.101.209])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097ed7sm12701815b3a.7.2026.12.24.01.23.45
+        d=1e100.net; s=20260707; t=1798104347; x=1798709147;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=9K1rFJktikOMyYFkrIQALxbV81ZNwUTH1ay3i/2hxOI=;
+        b=00PshNySpK9ZfZ5XIdjEeK7kMfQIY0wW3x0GowK4+62AJOF1eItnYNPBzFSDHO6a2J
+         eRJBn3mR6dfRldKdqB7aqO+uz+rwND7cl6PExjueaTx2XSR2RGFCoakYBzc9dJTOR6Qz
+         TGoNwSQKnF3X+FYgcg7PY4IZE3gpEIsTiV+YLF54paDoTuocr1isu1PiQuZ+8b/7N2+z
+         rCFmHnZrjFAePfyLgHUVmFFMBA+32rY/rPjDU4VUngWnXAltpm+Jpt2THGLwprR05JNs
+         caRX8dgSzUBLjiE3N0/zjGxmqqavwy3NiPCIlFS8R1hQKcTboc1O+YYgqrZnce8ctTjc
+         YH9w==
+X-Forwarded-Encrypted: i=1; AL+hErHxMFBlmBQI57iAg41vhmrIMGmR7RRRD4pOplOqOm3rp0jAF9zUISIYdBaTc70SLndFkoDOufqL+SOXLNc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGTwglo0YUw9fM8fQc12kP1W2DE+0710LdHLnv9JsIAzZoNoksL
+	WUaGKyxAPPiAfJc5n9eLm+RXdTU1b5CJXRKUou1yXFW4cyeXjCvFUHxU
+X-Gm-Gg: AZFdTZebrMWcIaJfr+AeQsdeBtFtXRKs9xUdZyPsa4cHR+G1hlBqFhsNfBf8H8m/W4H
+	X/1bS8IEkKcz+KdAdpdMjzR1US+i6MD3+EBf5eyp5HYm3Rzwrzp++CWZJOMcTe6DIbHz/KBig+0
+	rVdOtzmeRezkiPIOL+2zoK2R3jsD5hoTZikVxqrVyip57mQH8SC9cvxIo/ANbYKGvBqg5owG9ad
+	PKi3IulHeLikme7cyENJoQ0z94sYKIq+cnHBwyWUeF+Au3EPTM4MMWdUd/s/rSGOvRkd+w/STma
+	C1lYrqFpw4DFLSNMj887qVz7nLe3TwnDPyqn/k0GN1wYCOAxksK3XZNm3DzyfxyZMBTq8R9g+qQ
+	jQufTLUYtvbGNLLn9Mq74mHelLWeRGBDpqZJ5Mf3fbtFdKzsgwZ8KywcVsFPXWXPJ8K25m8+6AK
+	0+IvOGpdiP3tgU1VA6itjCaKBVL84wZQPiVFUeMWcOTOErgVypeUVskX3i+0POfvCU6MehxPO45
+	K4zrGFKuTFkosk+vbqBpY4j1goC6y2s1MGF9i2h9L8NqFyEydn/etc+amh+s/M40bSwQXKT4aYq
+	2rFyRhg7B3SmlZXO3gX63I3rVBwI1Eipi4kXx6m68HBocMBS4pkSL1yF15d0nOsN9QwuCtWXZT5
+	9gS0brYp5RB5L0d0wQajHklkywbdMoGKhl8wuFBzj7w==
+X-Received: by 2002:a17:90b:4a01:b0:3b9:7f98:ba06 with SMTP id 98e67ed59e1d1-3bbbb47ccccmr12783469a91.3.1798104346626;
+        Thu, 24 Dec 2026 01:25:46 -0800 (PST)
+Received: from [127.0.1.1] (211-23-39-77.hinet-ip.hinet.net. [211.23.39.77])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3ba0f1dd4a6sm25381716a91.10.2026.12.24.01.25.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 01:23:47 -0800 (PST)
-From: Ping Li <leeonion.muyu@gmail.com>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ping Li <leeonion.muyu@gmail.com>
-Subject: [PATCH v3 1/1] arm64: errata: Add Cortex-A720AE 4679312 workaround
-Date: Thu, 24 Dec 2026 17:23:40 +0800
-Message-Id: <7c37993a4a46c087c86c2c041f8c078d1d6e583d.1798094271.git.leeonion.muyu@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <cover.1798094270.git.leeonion.muyu@gmail.com>
-References: <20261223021822.934843-1-leeonion.muyu@gmail.com> <cover.1798094270.git.leeonion.muyu@gmail.com>
+        Thu, 24 Dec 2026 01:25:46 -0800 (PST)
+From: Jason Yang <jason98166@gmail.com>
+Subject: [PATCH v10 00/10] phy: rockchip-samsung-dcphy: Add the MIPI D-PHY
+ receiver
+Date: Thu, 24 Dec 2026 17:25:05 +0800
+Message-Id: <20261224-dcphy-rx-v1-v10-0-cbec238464e8@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,236 +94,254 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAPHkLGsC/23Qy2oDMQwF0F8pXneKJXv86Kr/UbrQSHZiaB7Ml
+ CEh5N/rZNHMOAVvJDiXa13UlMaSJvX+clFjmstUDvs6gH59Ubyl/SZ1RepCoUanPUInfNyeu/H
+ UzdBFyr3PJkmWqKo4jimX0z3u86vO2zL9HMbzPX2G2/b/nPp0ZzMHw5qZOH5sdlS+3/iwU7ecG
+ ZfWrS1WyzkyG0sWkFprHjaAXltTLaFgzxhJMrfWLmzb2VabwUfvjEVjpLX9nwUNTee+2uTMYGO
+ iIeGTdQ8LbWdXrbgAA6EejHv6r1/asLa+2iAJSIgNedvasLDo1zZUG0VyyjEiwlPn+LCo7drG2
+ 61IgHPyuTduaa/X6y/E4YB7hwIAAA==
+X-Change-ID: 20260721-dcphy-rx-v1-9af57f3edfd9
+To: Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
+ Guochun Huang <hero.huang@rock-chips.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: Michael Riesch <michael.riesch@collabora.com>, 
+ Sebastian Reichel <sebastian.reichel@collabora.com>, 
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+ Quentin Schulz <quentin.schulz@cherry.de>, linux-phy@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Jason Yang <jason98166@gmail.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Sashiko <sashiko-bot@kernel.org>, 
+ Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798104342; l=10762;
+ i=jason98166@gmail.com; s=20260721; h=from:subject:message-id;
+ bh=J2qT+Jc96++ANDFhjJAhDRwklYLts9FtAs7OEF59B0U=;
+ b=0ZAlB7AngdUy9rk8WDya9XNMYACOGMs+Wu4r4XJjHPzw3Ltdo0RC6MQNHdosk/DhQC9avYijX
+ COnmIMJzewpCqKfwI+oRKPvMsfhMbBZMWpsKGEGAh7VIMGyaViItJZe
+X-Developer-Key: i=jason98166@gmail.com; a=ed25519;
+ pk=xQmD001Q/ooHl39PxyQtusbUQmgbOsSfpFryRVWZ/k4=
 
-On A720AE r0p0/r0p1, PMSEVFR_EL1[15:13] and
-PMSNEVFR_EL1[15:13] are writable although they should be RAZ/WI.
-Setting the PMSEVFR_EL1 bits can discard SPE records when event
-filtering is enabled. The SPE PMU probe also advertises these bits as
-supported after writing all ones to PMSEVFR_EL1.
+The Samsung MIPI D-/C-PHY block on RK3588 and RK3576 has a transmitter
+for DSI and a receiver for CSI-2. Both can be used at the same time.
 
-Add a weak-local CPU capability for A720AE r0p0-r0p1 so that a late
-affected CPU is accepted when earlier CPUs are unaffected. Exclude
-these bits from the probe write and the PMU capability mask.
+Mainline only supports the transmitter and models the block as a single
+struct phy. The PHY core refcounts power_on() per struct phy, so the
+receiver cannot be powered independently of it, and the single
+devicetree cell selects the mode, so the provider cannot tell which of
+the two a consumer refers to.
 
-The SPE driver shares its probed RES0 mask across all supported CPUs.
-Fold the reserved bits into the mask from each affected CPU's startup
-callback before enabling its SPE IRQ, covering a PMU initially probed
-on an unaffected CPU. Use atomic updates and consistent snapshots for
-readers as the mask may change after registration.
+This series registers a struct phy for the PHY transmitter and one for
+the PHY receiver, and implements the D-PHY receiver. As suggested in
+the v5 review, the single cell of the binding now selects the PHY
+transmitter or the PHY receiver. The cell values are the new generic
+PHY_DIRECTION_TX and PHY_DIRECTION_RX constants. The PHY transmitter
+and the PHY receiver cannot run in different modes. A phy-type property
+of the PHY node therefore sets the mode of the whole block, D-PHY by
+default.
 
-Mask the probed RES0 bits from final filter writes so events created
-before a late mask update cannot program these bits on either register.
-Include the current CPU's reserved bits in this final check because
-perf comes online before the dynamic SPE hotplug callback. The original
-values remain subject to existing event filter validation, which
-rejects them with -EOPNOTSUPP.
+  1/10  adds PHY_DIRECTION_TX and PHY_DIRECTION_RX to the generic header
+  2/10  changes the single cell of the rockchip,rk3588-mipi-dcphy binding
+        to select PHY_DIRECTION_TX or PHY_DIRECTION_RX, adds phy-type for
+        the mode of the whole block, and keeps PHY_TYPE_DPHY and
+        PHY_TYPE_CPHY as deprecated values
+  3/10  unwinds the PHY transmitter power-on when the PLL fails to lock
+  4/10  always writes the rate-dependent registers of the PHY transmitter
+  5/10  moves the block-level setup (APB reset, BIAS) to runtime resume
+  6/10  explicitly requests exclusive reset controls (no functional change)
+  7/10  names the transmitter helpers and ops (no functional change)
+  8/10  takes the PHY mode from phy-type and the PHY from the cell, and
+        keeps the deprecated cell values on the PHY transmitter
+  9/10  registers the receiver's struct phy, takes PHY_DIRECTION_RX in
+        of_xlate() and implements the D-PHY receiver bring-up
+  10/10 adds the MIPI CSI-2 receiver nodes on RK3588 and connects them
+        to VICAP
 
-If masking leaves the event or inverted event filter empty, clear its
-PMSFCR_EL1 enable to avoid the architecture-defined CONSTRAINED
-UNPREDICTABLE behavior. Skip the local capability check when the shared
-mask already contains the reserved bits; otherwise retain the check for
-the window before the dynamic SPE hotplug callback.
+10/10 has to wait for 1/10 to 9/10. It uses PHY_DIRECTION_RX from 1/10,
+and the csi nodes need a PHY driver with receiver support.
 
-Tested with the v1 backport on Cortex-A720AE r0p1 with Linux 6.18.34+:
-  - bits [15:13] are cleared in the advertised event_filter caps;
-  - perf rejects all six positive and inverted filters using any
-    reserved bit with -EOPNOTSUPP;
-  - perf record succeeds without a filter and with event_filter=0x2.
+Compatibility
+=============
 
-Signed-off-by: Ping Li <leeonion.muyu@gmail.com>
+In 2/10 and 8/10, the old cell values PHY_TYPE_DPHY and PHY_TYPE_CPHY
+remain valid as deprecated values. They select the PHY transmitter, so
+existing DTs keep working on a newer kernel.
+
+New DTs following 1/10 and 2/10 are an ABI break on an older kernel. The
+older kernel ignores phy-type and takes any cell value as the mode of
+the block. A DSI node with PHY_DIRECTION_TX therefore gets no display,
+and a CSI-2 node with PHY_DIRECTION_RX gets no camera.
+
+In 10/10, the dsi nodes keep PHY_TYPE_DPHY, which older and newer kernels
+both accept. With the csi nodes disabled, the display therefore keeps
+working on either kernel.
+
+The csi nodes in 10/10 have no older value to keep and have to use
+PHY_DIRECTION_RX. Enabling csi0 or csi1 therefore needs a PHY driver
+with receiver support. Since v7.0, a CSI-2 host driver probes the csi
+nodes. An older PHY driver then gives the CSI-2 host the PHY transmitter
+that drives the display. The camera gets no frames, and the display can
+stop working as well.
+
+Testing
+=======
+
+Tested on an RK3588 board, with a DSI panel and an IMX219 camera on
+DCPHY0, and an LVDS panel behind a DSI-to-LVDS bridge on DCPHY1.
+
+  - The PHY transmitter and the PHY receiver run at the same time: with
+    9/10 and 10/10, both panels light from boot, and the camera stream is
+    shown live on the DCPHY0 panel.
+  - The two can be powered independently: the DCPHY0 panel is turned
+    off and back on during a 1200-frame capture, and the capture
+    completes.
+  - The PHY receiver does not need the PHY transmitter: with dsi0
+    disabled, the camera alone brings the block up and streams, which
+    relies on 5/10 moving the block-level setup to runtime resume.
+  - Existing device trees keep working: with a single PHY_TYPE_DPHY
+    cell in dsi0 as before this series, the DCPHY0 panel lights.
+  - The DT of 10/10 keeps the display working on an older kernel: with
+    the csi nodes disabled and without this series, both panels light.
+  - The new cell works for the PHY transmitter: with PHY_DIRECTION_TX
+    in dsi0, with and without phy-type = <PHY_TYPE_DPHY>, the DCPHY0
+    panel lights.
+
+No WARNING, underflow, "Internal error" or Oops in dmesg in any of
+these.
+
+Not covered: the receiver of DCPHY1 (tested by Quentin Schulz on v6),
+the 4-lane receiver path (tested by Sebastian Reichel on v9), the 3-lane
+receiver path, and RK3576. 3/10 and 4/10 fix states found by reading the
+code. Those states were not reproduced on hardware.
+
+This series was prepared with Claude through Claude Code:
+
+  - It checked the driver against the vendor driver and the TRM.
+  - It drafted the code. I reviewed and reworked it before committing it
+    to my tree.
+  - It checked the wording and spelling of the commit messages and this
+    cover letter.
+  - After I ran the basic pipeline tests, it generated more test cases
+    and ran them on my board.
+
 ---
- Documentation/arch/arm64/silicon-errata.rst |  2 +
- arch/arm64/Kconfig                          | 16 +++++++
- arch/arm64/kernel/cpu_errata.c              |  9 ++++
- arch/arm64/tools/cpucaps                    |  1 +
- drivers/perf/arm_spe_pmu.c                  | 46 +++++++++++++++++----
- 5 files changed, 66 insertions(+), 8 deletions(-)
+Changes in v10:
+- 8/10: rename legacy_mismatch to legacy_dt_phys_mismatch. (Mani)
+- Collect the Reviewed-by and Tested-by tags. Keep them on 8/10, as the
+  change there only renames a field.
+- Thanks to Sebastian Reichel for testing v9.
+- Link to v9: https://patch.msgid.link/20261204-dcphy-rx-v1-v9-0-fad1cfe7f536@gmail.com
 
-diff --git a/Documentation/arch/arm64/silicon-errata.rst b/Documentation/arch/arm64/silicon-errata.rst
-index bffaa46c664b..073f60774b1a 100644
---- a/Documentation/arch/arm64/silicon-errata.rst
-+++ b/Documentation/arch/arm64/silicon-errata.rst
-@@ -181,6 +181,8 @@ stable kernels.
- +----------------+-----------------+-----------------+-----------------------------+
- | ARM            | Cortex-A720     | #4689339        | ARM64_ERRATUM_3821522       |
- +----------------+-----------------+-----------------+-----------------------------+
-+| ARM            | Cortex-A720AE   | #4679312        | ARM64_ERRATUM_4679312       |
-++----------------+-----------------+-----------------+-----------------------------+
- | ARM            | Cortex-A720AE   | #4689340        | ARM64_ERRATUM_3821522       |
- +----------------+-----------------+-----------------+-----------------------------+
- | ARM            | Cortex-A725     | #3456106        | ARM64_ERRATUM_3194386       |
-diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
-index 9b08b2457a55..8b131d02dee1 100644
---- a/arch/arm64/Kconfig
-+++ b/arch/arm64/Kconfig
-@@ -1248,6 +1248,22 @@ config ARM64_ERRATUM_4193714
- 
- 	  If unsure, say Y.
- 
-+config ARM64_ERRATUM_4679312
-+	bool "Cortex-A720AE: 4679312: Reserved SPE event filter bits are writable"
-+	depends on ARM_SPE_PMU
-+	default y
-+	help
-+	  This option adds the workaround for ARM Cortex-A720AE erratum 4679312.
-+
-+	  On affected Cortex-A720AE r0p0 and r0p1 cores, PMSEVFR_EL1 and
-+	  PMSNEVFR_EL1 bits 15:13 are writable instead of RAZ/WI. Setting
-+	  PMSEVFR_EL1 bits 15:13 may incorrectly discard SPE records.
-+
-+	  Work around this problem by treating these bits as reserved and
-+	  clearing them before writing either event filter register.
-+
-+	  If unsure, say Y.
-+
- config ARM64_ERRATUM_4118414
- 	bool "Various: Completion of affected memory accesses might not be guaranteed by completion of a TLBI"
- 	default y
-diff --git a/arch/arm64/kernel/cpu_errata.c b/arch/arm64/kernel/cpu_errata.c
-index 0ded97d7cbec..9a57b0d1219b 100644
---- a/arch/arm64/kernel/cpu_errata.c
-+++ b/arch/arm64/kernel/cpu_errata.c
-@@ -1071,6 +1071,15 @@ const struct arm64_cpu_capabilities arm64_errata[] = {
- 		MIDR_FIXED(MIDR_CPU_VAR_REV(1, 2), BIT(0)),
- 	},
- #endif
-+#ifdef CONFIG_ARM64_ERRATUM_4679312
-+	{
-+		.desc = "ARM erratum 4679312",
-+		.capability = ARM64_WORKAROUND_4679312,
-+		.type = ARM64_CPUCAP_WEAK_LOCAL_CPU_FEATURE,
-+		/* Cortex-A720AE r0p0 - r0p1 */
-+		CAP_MIDR_RANGE(MIDR_CORTEX_A720AE, 0, 0, 0, 1),
-+	},
-+#endif
- #ifdef CONFIG_ARM64_WORKAROUND_SPECULATIVE_UNPRIV_LOAD
- 	{
- 		.desc = "ARM errata 2966298, 3117295",
-diff --git a/arch/arm64/tools/cpucaps b/arch/arm64/tools/cpucaps
-index a0a0ee33fd09..2933457d270a 100644
---- a/arch/arm64/tools/cpucaps
-+++ b/arch/arm64/tools/cpucaps
-@@ -110,6 +110,7 @@ WORKAROUND_2645198
- WORKAROUND_2658417
- WORKAROUND_4193714
- WORKAROUND_4311569
-+WORKAROUND_4679312
- WORKAROUND_AMPERE_AC03_CPU_38
- WORKAROUND_AMPERE_AC04_CPU_23
- WORKAROUND_TRBE_OVERWRITE_FILL_MODE
-diff --git a/drivers/perf/arm_spe_pmu.c b/drivers/perf/arm_spe_pmu.c
-index 707778c67dab..f698f6c20875 100644
---- a/drivers/perf/arm_spe_pmu.c
-+++ b/drivers/perf/arm_spe_pmu.c
-@@ -91,6 +91,8 @@ struct arm_spe_pmu {
- #define SPE_PMU_FEAT_DEV_PROBED			(1UL << 63)
- 	u64					features;
- 
-+#define SPE_PMU_PMSEVFR_RESERVED		GENMASK(15, 13)
-+
- 	u64					pmsevfr_res0;
- 	u16					max_record_sz;
- 	u16					align;
-@@ -140,7 +142,7 @@ static u64 arm_spe_pmu_cap_get(struct arm_spe_pmu *spe_pmu, int cap)
- 	case SPE_PMU_CAP_MIN_IVAL:
- 		return spe_pmu->min_period;
- 	case SPE_PMU_CAP_EVENT_FILTER:
--		return ~spe_pmu->pmsevfr_res0;
-+		return ~READ_ONCE(spe_pmu->pmsevfr_res0);
- 	default:
- 		WARN(1, "unknown cap %d\n", cap);
- 	}
-@@ -815,10 +817,11 @@ static int arm_spe_pmu_event_init(struct perf_event *event)
- 	    !cpumask_test_cpu(event->cpu, &spe_pmu->supported_cpus))
- 		return -ENOENT;
- 
--	if (arm_spe_event_to_pmsevfr(event) & spe_pmu->pmsevfr_res0)
-+	reg = READ_ONCE(spe_pmu->pmsevfr_res0);
-+	if (arm_spe_event_to_pmsevfr(event) & reg)
- 		return -EOPNOTSUPP;
- 
--	if (arm_spe_event_to_pmsnevfr(event) & spe_pmu->pmsevfr_res0)
-+	if (arm_spe_event_to_pmsnevfr(event) & reg)
- 		return -EOPNOTSUPP;
- 
- 	if (arm_spe_event_to_pmsdsfr(event) != U64_MAX &&
-@@ -879,7 +882,7 @@ static int arm_spe_pmu_event_init(struct perf_event *event)
- 
- static void arm_spe_pmu_start(struct perf_event *event, int flags)
- {
--	u64 reg;
-+	u64 reg, pmsevfr, pmsevfr_res0;
- 	struct arm_spe_pmu *spe_pmu = to_spe_pmu(event->pmu);
- 	struct hw_perf_event *hwc = &event->hw;
- 	struct perf_output_handle *handle = this_cpu_ptr(spe_pmu->handle);
-@@ -893,13 +896,27 @@ static void arm_spe_pmu_start(struct perf_event *event, int flags)
- 	perf_event_itrace_started(event);
- 
- 	reg = arm_spe_event_to_pmsfcr(event);
--	write_sysreg_s(reg, SYS_PMSFCR_EL1);
- 
--	reg = arm_spe_event_to_pmsevfr(event);
--	write_sysreg_s(reg, SYS_PMSEVFR_EL1);
-+	/* Perf comes online before the dynamic SPE hotplug callback. */
-+	pmsevfr_res0 = READ_ONCE(spe_pmu->pmsevfr_res0);
-+	if (IS_ENABLED(CONFIG_ARM64_ERRATUM_4679312) &&
-+	    (pmsevfr_res0 & SPE_PMU_PMSEVFR_RESERVED) !=
-+	    SPE_PMU_PMSEVFR_RESERVED &&
-+	    this_cpu_has_cap(ARM64_WORKAROUND_4679312))
-+		pmsevfr_res0 |= SPE_PMU_PMSEVFR_RESERVED;
-+	pmsevfr = arm_spe_event_to_pmsevfr(event) & ~pmsevfr_res0;
-+
-+	/* Empty filter registers require their enables to be clear. */
-+	if (!pmsevfr)
-+		reg &= ~PMSFCR_EL1_FE;
-+	if (!(arm_spe_event_to_pmsnevfr(event) & ~pmsevfr_res0))
-+		reg &= ~PMSFCR_EL1_FnE;
-+	write_sysreg_s(reg, SYS_PMSFCR_EL1);
-+	write_sysreg_s(pmsevfr, SYS_PMSEVFR_EL1);
- 
- 	if (spe_pmu->features & SPE_PMU_FEAT_INV_FILT_EVT) {
- 		reg = arm_spe_event_to_pmsnevfr(event);
-+		reg &= ~pmsevfr_res0;
- 		write_sysreg_s(reg, SYS_PMSNEVFR_EL1);
- 	}
- 
-@@ -1108,6 +1125,7 @@ static void __arm_spe_pmu_dev_probe(void *info)
- {
- 	int fld;
- 	u64 reg;
-+	u64 pmsevfr_res0 = 0;
- 	struct arm_spe_pmu *spe_pmu = info;
- 	struct device *dev = &spe_pmu->pdev->dev;
- 
-@@ -1225,7 +1243,10 @@ static void __arm_spe_pmu_dev_probe(void *info)
- 	}
- 
- 	/* Write all 1s and then read back. Unsupported filter bits are RAZ/WI. */
--	write_sysreg_s(U64_MAX, SYS_PMSEVFR_EL1);
-+	if (IS_ENABLED(CONFIG_ARM64_ERRATUM_4679312) &&
-+	    this_cpu_has_cap(ARM64_WORKAROUND_4679312))
-+		pmsevfr_res0 = SPE_PMU_PMSEVFR_RESERVED;
-+	write_sysreg_s(U64_MAX & ~pmsevfr_res0, SYS_PMSEVFR_EL1);
- 	spe_pmu->pmsevfr_res0 = ~read_sysreg_s(SYS_PMSEVFR_EL1);
- 
- 	dev_info(dev,
-@@ -1277,6 +1298,15 @@ static int arm_spe_pmu_cpu_startup(unsigned int cpu, struct hlist_node *node)
- 	if (!cpumask_test_cpu(cpu, &spe_pmu->supported_cpus))
- 		return 0;
- 
-+	if (IS_ENABLED(CONFIG_ARM64_ERRATUM_4679312)) {
-+		preempt_disable();
-+		if (this_cpu_has_cap(ARM64_WORKAROUND_4679312))
-+			set_mask_bits(&spe_pmu->pmsevfr_res0,
-+				      SPE_PMU_PMSEVFR_RESERVED,
-+				      SPE_PMU_PMSEVFR_RESERVED);
-+		preempt_enable();
-+	}
-+
- 	__arm_spe_pmu_setup_one(spe_pmu);
- 	return 0;
- }
--- 
-2.34.1
+Changes in v9:
+- New 6/10: use devm_reset_control_get_exclusive() for all four reset
+  controls instead of devm_reset_control_get(). (Philipp)
+- Keep the Reviewed-by tags on 7/10 and 9/10, as the changes there only
+  follow the getter change of 6/10.
+- Link to v8: https://patch.msgid.link/20261127-dcphy-rx-v1-v8-0-9ddfef99221d@gmail.com
+
+Changes in v8:
+- 1/9 and 2/9: drop the Tested-by tag. (Krzysztof)
+- Link to v7: https://patch.msgid.link/20261118-dcphy-rx-v1-v7-0-8de1adac3a74@gmail.com
+
+Changes in v7:
+- Collect the Reviewed-by and Tested-by tags. Keep them on 6/9 and 8/9,
+  as the changes there only rename and move fields as Michael suggested.
+- 6/9: also give the PLL helpers the tx_ prefix, and move the master
+  reset and the PLL state, which only the transmitter uses, into
+  struct samsung_mipi_phy. (Michael)
+- 8/9: put the receiver-only and the transmitter-only fields of struct
+  samsung_mipi_phy in a union, and move the slave reset there as well.
+  (Michael)
+- 8/9: use a single space before = in the receiver's phy_ops. (Michael)
+- 9/9: restrict the commit message to what the patch does and how it
+  affects an older kernel. (Michael)
+- Thanks to Quentin Schulz for testing v6 and for pointing out that the
+  U-Boot SPLL fix is merged.
+- Test with mainline U-Boot v2027.01-rc2 and drop the note about the
+  SPLL fix.
+- Link to v6: https://patch.msgid.link/20261110-dcphy-rx-v1-v6-0-d681ba20b36a@gmail.com
+
+Changes in v6:
+- Rebase onto phy/next (v7.4-rc1).
+- Collect the Reviewed-by tags on 1/9 and 6/9.
+- 2/9: move the mode from the first cell to a phy-type property.
+  (Michael, Heiko, Rob)
+- New 3/9: power_on relied on the APB reset, which 5/9 moves to
+  runtime resume, to clean up after a PLL lock failure. (Sashiko)
+- New 4/9: power_on also relied on that reset to clear the
+  rate-dependent registers, found while checking power_on for 3/9.
+- 5/9: keep BIAS_CON4 with the other BIAS writes. (Michael)
+- New 7/9: support the new phy-type and direction binding of 2/9.
+- 8/9: merge v5's 5/8 and 6/8. (Michael)
+- 8/9: trim the comments and name the magic numbers.
+- Drop v5's 7/8: the dsi nodes keep PHY_TYPE_DPHY. (Michael, Krzysztof)
+- 9/9: use a single PHY_DIRECTION_RX cell in the csi nodes.
+- Describe the ABI break of new DTs in 2/9, 9/9 and the cover letter.
+  (Rob, Krzysztof)
+- Drop the Assisted-by tags.
+- Link to v5: https://patch.msgid.link/20261016-dcphy-rx-v1-v5-0-e63b49eabe2d@gmail.com
+
+Changes in v5:
+- Rebase onto phy/next. The runtime PM fix this series applied on top
+  of is now commit 261e84f9278f ("phy: rockchip-samsung-dcphy: Enable
+  runtime PM at PHY core level"), so it is no longer carried here.
+- 1/8: use PHY_DIRECTION_TX and PHY_DIRECTION_RX instead of
+  PHY_TYPE_DSI and PHY_TYPE_CSI. (Michael)
+- 2/8: use PHY_DIRECTION_* for the second cell and rewrite the
+  description.
+- Drop v4's 5/7: it has no benefit over the switch, and it moved a
+  DC-PHY shared function into a D-PHY helper. (Michael)
+- 5/8: rename protocol to direction in of_xlate() to follow 1/8.
+- 6/8: use a switch in the receiver's power_on() and power_off(), as
+  the transmitter does.
+- New patches 7/8 and 8/8: switch the RK3588 DC-PHYs to two cells and
+  add the MIPI CSI-2 receiver nodes.
+- Link to v4: https://lore.kernel.org/r/20260821-dcphy-rx-v1-v4-0-f1797634233d@gmail.com
+
+Changes in v4:
+- Put the second cell back: the first cell selects the mode, the
+  second the transmitter or the receiver.
+- Drop the private use count and mutex; the runtime PM usage count
+  does the same job.
+- New patch 3/7: move the block-level setup to runtime resume.
+- Split v3's 3/5 into 4/7 and 5/7.
+- of_xlate() rejects a mix of D-PHY and C-PHY consumers.
+- The runtime PM probe-order fix is now a separate patch [1] that this
+  series applies on top of.
+- Bryan O'Donoghue's Reviewed-by from v2 is not carried over; that
+  patch was rewritten.
+- Link to v3: https://lore.kernel.org/r/20260810-dcphy-rx-v1-v3-0-a2d25c29adfc@gmail.com
+
+---
+Jason Yang (10):
+      dt-bindings: phy: Add PHY_DIRECTION_TX/RX definitions
+      dt-bindings: phy: rockchip,rk3588-mipi-dcphy: Select TX or RX, add phy-type
+      phy: rockchip-samsung-dcphy: Unwind power-on on PLL lock failure
+      phy: rockchip-samsung-dcphy: Always write the rate-dependent registers
+      phy: rockchip-samsung-dcphy: Move block-level setup to runtime resume
+      phy: rockchip-samsung-dcphy: Explicitly request exclusive reset controls
+      phy: rockchip-samsung-dcphy: Name the transmitter helpers and ops
+      phy: rockchip-samsung-dcphy: Support the new phy-type and direction binding
+      phy: rockchip-samsung-dcphy: Add MIPI D-PHY receiver support
+      arm64: dts: rockchip: add the dcphy mipi csi-2 receiver nodes to rk3588
+
+ .../bindings/phy/rockchip,rk3588-mipi-dcphy.yaml   |  18 +-
+ arch/arm64/boot/dts/rockchip/rk3588-base.dtsi      |  68 +++
+ drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c  | 663 +++++++++++++++++----
+ include/dt-bindings/phy/phy.h                      |   3 +
+ 4 files changed, 636 insertions(+), 116 deletions(-)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20260721-dcphy-rx-v1-9af57f3edfd9
+
+Best regards,
+--  
+Jason Yang <jason98166@gmail.com>
 
