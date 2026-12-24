@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798111961;
-	b=r9X07I5A3nkgR5VFqANMItSlIYGylshjfLUSi/rCTM6PFRwbRXG/D0e6YOW4Bubeuhdy
-	 ACBdKSFo8LSzO9HYSmM6i8h+SkZZjrNRqj3HTI3Ysr79caLOPIppdQHvLH6dYaX46DLmU
-	 DR4dkGuB6tQJL/xGAZN+eUOQAJ9vbjYvD1zDqXv6rOrTxOvGyZVbExT/vs4dnKEBvA4hT
-	 5H0hL8WE+I09D7w9aT0ALJ3OCwZyn8KNXK4nnfhhPRCT3ImnkfU1lbe4/vuB7Ckm2UvT3
-	 fs/ybfUiWCwQ+FY7s8mCVKktNxkDkdqWvjNWUsky6Amr2lX5H5hvUoBFbh5xShdbdxQ==
+	t=1798111979;
+	b=XdhoabOI/fIOKBjvSkUh+xF4jEWmYiufdM2T6xRaMLNMEHSBHSIblo9QvQjFIsC2sZUR
+	 fFt9W2Ei3f1YHCDi0Geb4bb5Xo6ayvKYcLT/6mYyy0lYmVAA4CPD9LzB65oA1K/gJDxlA
+	 eC38hh1Xus4lYRF8AmkxbD+xe/+nCZy1Mc8HBGjVeczRbMPcOVOLrKWJanPVY+daBLwsO
+	 mEdoi+ivfJC96mYXdgJ/pxFL3cAZe9xjUWmMIwFnGrrBUlcZIXzswdR+B7P+skeG5ezSr
+	 3207WcfYB1uwaeWlxVeUclzE7PGof9i0W+Lwm5ZvvlNBlqK9nkI9X5+XhwEqYGJW2Xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798111961;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798111979;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Subject:From:To:Cc:Date:Message-ID;
-	bh=AmG420w9ji/jKuUc0SEqQ0dci50XzOo2Uk+UF+qPCIo=;
-	b=0+hcZHZxZxESrxKgZFVU9aeNo/nyyEUh5eU+KyvYCPqnSRO7phqR6yzRGt5yjLsE2ULo
-	 e7UPKTsfsYUuO7814I5mBycmR5CSYzd2qhv4JNoK2FQ/K/2jurAiEtlj0sLqvJa84rsxq
-	 2dpXchSn6fN2lxHwhh/WNz/cmHMBeXcoCBp0R9dEdmwEjnOWn46E+WID7266vbHS4rkdW
-	 +hIXVE7a+z49+VS/rjU+y3tgb0lQy7GK1W+Ti75M3RRUPtnUODxgYhqudeccvng0lULjs
-	 uVHoA2eZsVCBnFXAXAbQWgCeJXR+UmZkWDrBbZgEBjDQLA7DQ4mVVKXEQFXtl+pGiaA==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=IFDDIyiwauItd8QyAoDsWwwhx84PhlKHu9Hb7/Mr1Kw=;
+	b=Omlvp+t6La1NUjnQZxnMoiA+qqPMxJ6bqxhqU+fQk6T7Kr3YL1QCt1GdI0RHlDmrSxJE
+	 yqFpEdPJqjZ/l0QlM9xXH9/Qtv9FTuUksuLyRuU5xDnJv/2mYqfgIrup782bOvNjrfsP5
+	 RQ/lD/41ieTPTeqMdUnxHY8NidvgZTtcBlu2wuAg94HUFgSUxyg4oU7T+OfOQYoTjUgqr
+	 9Eto+NYBNdN9YaZMdsvVroQXNEMVctqOvbbBGfP+Rzy1kcJ45ONUXPsoUxYP/Yi2JP+XV
+	 tf/mYHp+vau9x4q4yKzJtim9yxCXqSOFfe3qyRj+Uzdua1v8O3emleaHqmmqnoI49qA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nyfdeQb9;
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YQtJaIVq;
+	arc=none smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5204606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:32:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5204606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7827606A320
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:32:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7827606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nyfdeQb9
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce1b324c772so1669800a12.2
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 03:32:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YQtJaIVq
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6d30bdc64cdso3066105a12.2
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 03:32:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798111960; x=1798716760; darn=vger.kernel.org;
-        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AmG420w9ji/jKuUc0SEqQ0dci50XzOo2Uk+UF+qPCIo=;
-        b=nyfdeQb9Za7JJlU2MfmPB8kBr6x06xia/HxE8/GhL9M2XZbGkYW2RVxeMD5Bgn6TPo
-         nSgUMiRu1melvt64kcgM1tHpAAxbKcCxKeGsOV8Zf0j6GvITLyZW0+jPXLPcnyruPW62
-         TOrlrEr+Kxm1yXLpzNY4xd7yx0/R1YZCWk8pGpCdXoF6RxeumhMx6nWFapmwD7sIjCQg
-         H3XY3J10lqGZIEJt8N9sRvG8Txsmd73aJ/RMofe5fhvcz6jyN1A32LvZN1ORgzu2+bMI
-         /C5+0M2aLj5XC5LIIe005f9kJinkROgROdIG3xJCpPF9XfwXyMRCiGFjXYMOssf0fS+h
-         zVwg==
+        d=gmail.com; s=20260707; t=1798111977; x=1798716777; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IFDDIyiwauItd8QyAoDsWwwhx84PhlKHu9Hb7/Mr1Kw=;
+        b=YQtJaIVq1lt+ajdV/F9fZwNlpBrasOqhFEtUKrXJ5woPyrGk7idBtNrVxJBMJVQd6z
+         rT6p/PyCgNclSjtOBxm4mmeQIsMV8q7NWdyOvfICAo4kvEzjC4+9wEl2baD+K/EuvsDA
+         80flyIYHutX8WASfOjiOhZdscfj+k32mLGpOm9hyCz5XFAzklkyGS9ZEVk8nF2HIJKim
+         TogJxDKOPR496Krs4WVSweMccF0QQPTo3XmavotShNY8OyL/k6IQ8d7YxZz6jSa3mPxX
+         lVirTOqqXTmXGE0sqOYcVp3ieYCvhNGvCTOmQ1rnFgQUwox8D0AqD35FQyf4bZQooAtk
+         Ia2w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798111960; x=1798716760;
-        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AmG420w9ji/jKuUc0SEqQ0dci50XzOo2Uk+UF+qPCIo=;
-        b=b2CtdRRy1qD3N/TIUMsV/HhWGjTCWQXDS78lP/+ULkFSSA+TLseTqAOehWIvR1SJC8
-         I1178fhPiLOsIWTNyXAx4K6NKqParI28fb4YLZIopaswpY+Ek2jZxw1XdinFCEed7CL8
-         diFfGFJ3sbn26cxPdyqrg96U7s/tEsANTjlEoWqfJh8NXjfyPuIPaF9vFxjJs96IBHM5
-         DMp/t4crRpcnYluGn4vz/2e8mQ3omLQs8BWIbPtjKTDtd3GiKzhnTMrPuUR/oeMezPCx
-         9MakNPymo0uy0Z2qaKQ7TJemcZekuG1TipkwHlxhnYSalKGV/CctBB/0ysrRFyoyzjZ8
-         aB2g==
-X-Forwarded-Encrypted: i=1; AL+hErEGvLUVp6Gqx0oxkQIIlZgH1BOKb7qcKjkTYFGxZQp+8tiTftHw92BwuQmxPq3IqLZzGFtP6rU49920K7A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEhzm3YMoz5tyj/Qd5BCuJI1dDwe11jniOWiL6MzyuRB8Ik4bvT
-	YbZtS5t54ra/ct9ie9IhYZag9j71yNoaIEwqfRKVpE0D1NyxccU537N+
-X-Gm-Gg: AZFdTZcVOIIca7QXNgWZmwlfQemdRAwYwkQcI9ImMUy+tcs9qs8iBkO1DUOQsVX5dPV
-	arGbCxipQ1ermT8VIyZccTdVUcKI2bE3A6cUIiXE86rDdhYZdPVSrUSqszBoPHz76JKoRC0g3IH
-	/9d0EdCnPzNiAw75uTM9bo1SShrFiVva2VL13VNSTG0ZSp7AhS2aNR6XH4e9vNonw2FKPzsVhpX
-	yaTHcvM0cuD4cdq9gzfx2kfESuBVu7w0ZxCVjpc3xiuCAHGLfJYsFmWJexislTyS/HxWJ6P3XVi
-	FBPB3SoDqoF65Ij2fX81gvxFHiME9chVA9/Ee7VYXU629osOB/P+vWqUhk+Uz5FpSQvMvBUZnUR
-	a1dK+HWrVVXsfEaOhz0olUA/AmoKMwupDju0+MADdVneEv/fVFoGsZKJ0en/55Fd1fmRdHkwSXP
-	GqVLvCTZZdudbNq1DkMHf14IMr4UF+KdKmN3d18znTsf/fnYGM8w29/xFg+18qfW1Db+cxVrZ+M
-	TgPla7LgzNSemtaSJ0fmEoyMS56SPMuB+nhE0npZuEhfGjAhujwvJ86jBOE8RnRbbII8ZZxxLpc
-	+KMTUUiF4WNgmNvI3lHds72Rn7oMiFxZZ1/eiz1xX5Qr26Dxdgx5oTC+EvBqCg==
-X-Received: by 2002:a17:90b:2d87:b0:3bb:c80a:b76f with SMTP id 98e67ed59e1d1-3bbc80ab94fmr6944346a91.45.1798111960014;
-        Thu, 24 Dec 2026 03:32:40 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb8c08bab0sm11614722a91.3.2026.12.24.03.32.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 03:32:39 -0800 (PST)
-Subject: [PATCH] i2c: ali1563: kill the transfer when a block byte times out
-From: Alex Guo <alexguo1023@gmail.com>
-To: Jean Delvare <jdelvare@suse.com>, Rudolf Marek <r.marek@assembler.cz>,
- Andi Shyti <andi.shyti@kernel.org>
-Cc: linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 24 Dec 2026 11:32:34 +0000
-Message-ID: <179811195452.3891292.1606099565497742331@gmail.com>
+        d=1e100.net; s=20260707; t=1798111977; x=1798716777;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IFDDIyiwauItd8QyAoDsWwwhx84PhlKHu9Hb7/Mr1Kw=;
+        b=QFYr99UxbfPs6mpHQeLlVSBQn+VgXZM3xpVU2ZjgcZnTdwZ5Gh6yd6U5P4RXZ1TxVG
+         D7eMk0swfaa5gjpBmojmCB0pCPNCWu20XXU3RQs2AmWTT6irqQZ/FdBkLSXTQpNPftgo
+         ZiGGnknF/RdAKglENPiohajTYIKzcn9E2v94GDmoKx4KRCbXZllOIrt0oQtQFocftFIX
+         v5u8roW5etKFPX3l6j5uF9VxZ+zDGf6WREJeaC5VWhfK7WBf6aayP2qDIy6q9fbExX2o
+         gkRowrgFLh06plE4+kPIEeI9NX9PYeqH05YPAmPe/oHsC+n47RxuN6q5XH7/DhiBPiUa
+         XiPA==
+X-Forwarded-Encrypted: i=1; AL+hErEoRt+GNu5dL1KH5tzQQRQp/iw+UlxHGqkupjOSfGEzofi+c9VYWwygmiqrsUG5cNKlJjHZTFfeduKAlcA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHUxf6wWb7tqBEkfo6WH9rTRkuvqJxvG0FqWPtfn73c6XKaKzCB
+	3mx62xhTuri5WYiDAZQ31MHYUsG7F7rxiZAi3e+leQb5URh+Fhe/HXcS
+X-Gm-Gg: AZFdTZfqxlNo0g+5QciZWK86YZ+YmurFPqc6cHe2Ccbo95sh8363JNFMSkXEaICMieK
+	44hHWWc2U2zcAl/ssSM95gcU9wna4KSkxjJivhHQT1b5wt92cdWv5dFxaAFSF10sf/x+gKMsvM4
+	lxN/dMthsMrOoxLSDHo2pO9mowvqOxEsEoXxFDfslIr2/hsImx++1g5e84gNVjiGC4sLzvPRGtC
+	1pbCZ5MkqnVf1Sm3j8fUXMlk9wkOCnZMqGtVRkhsQ9ecL4WbX0biOu/sB8JWHFXeK0M7SSTrbkj
+	L2UQ5SQm0ueIbkvxtY4rtt8Fbdzm17dOciP5lX3dZW4fDKLlJxPsojCYFwI96wzsB0XLAR4fUzf
+	f10y6pkN8RfXwapzHsGqt6maVV3fnt/whVAAeQ19/FXG1MTg6rkMSQN/R1aAhJxREgAyBFEPzSl
+	ZXqueoPIxVoVK+1WBrqFIggio6TaBjgtr4OsocvCE/5RQZ4f4ush/YWsAXRzk0dsMFviKREpHEJ
+	FOul92uc66ue3nvG6KFsDBJ5sxYjR/cf6go5NvSTC0OqBvvNqPaE0krVxYzDnhHMsCKog9TSr2l
+	NXXNXpD/HQIM74HrHhvvUDpkD4gQqouvX59ru7jOTQhK5nbFa/owwJuk7zz+XA==
+X-Received: by 2002:a05:6402:2809:b0:6c8:4b60:c848 with SMTP id 4fb4d7f45d1cf-6d2ff30023bmr4785422a12.9.1798111977014;
+        Thu, 24 Dec 2026 03:32:57 -0800 (PST)
+Received: from [192.168.0.193] ([194.183.54.57])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d2c935e686sm2580624a12.9.2026.12.24.03.32.55
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 24 Dec 2026 03:32:55 -0800 (PST)
+Message-ID: <d7552450-b92f-4cc1-b16e-bc91a879d7da@gmail.com>
+Date: Thu, 24 Dec 2026 12:32:54 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,57 +91,67 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] media: s5p-jpeg: Do not read past the source buffer when
+ parsing tables
+To: Hyeonjun Hong <hyeonjunhong330@gmail.com>,
+ Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>,
+ Sylwester Nawrocki <s.nawrocki@samsung.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ stable@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261221054945.67284-1-hyeonjunhong330@gmail.com>
+Content-Language: en-US
+From: Jacek Anaszewski <jacek.anaszewski@gmail.com>
+In-Reply-To: <20261221054945.67284-1-hyeonjunhong330@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-ali1563_transaction() issues HST_CNTL2_KILL to the host controller when it
-times out, but ali1563_block_start(), which handles each byte of an SMBus
-block transfer, only returns -ETIMEDOUT. ali1563_block() then breaks out
-of its loop and returns the error with the controller still inside the
-block transfer, so a slave that stretches the clock or stops answering can
-leave the host busy. The next transfer starts on a non-idle bus, and
-ali1563_access() only warns about that and clears the status bits.
+Hi Hyeonjun,
 
-Write HST_CNTL2_KILL when the wait for the byte-ready bit times out, as
-ali1563_transaction() does.
+On 12/21/26 6:49 AM, Hyeonjun Hong wrote:
+> On Exynos5433 the decoder reads the Huffman and quantisation tables and
+> the SOF0 and SOS headers from the source buffer again in device_run(),
+> at the positions that s5p_jpeg_parse_hdr() stored when the buffer was
+> queued. Nothing limits these reads to the buffer:
+> 
+> - s5p_jpeg_parse_hdr() stops as soon as it has seen the SOS marker. If
+>    the marker is in the last two bytes of the buffer,
+>    exynos4_jpeg_parse_decode_h_tbl() reads the SOS header length, and
+>    then up to that many bytes, from behind the buffer.
+> - The SOF0 length is stored without checking that the segment fits in
+>    the buffer, and exynos4_jpeg_parse_decode_q_tbl() takes the number of
+>    components from the buffer again. The buffer is shared with
+>    userspace, so that number can differ from the one that was checked
+>    in s5p_jpeg_parse_hdr().
+> 
+> Add a helper that sets up the reader for a part of the source buffer
+> and limits it to the payload, and use it in the four functions.
+> 
+> Fixes: 6c96dbbc2aa9 ("[media] s5p-jpeg: add support for 5433")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+> ---
+> I do not have an Exynos5433 board, so this is not tested on a device.
+> 
+> What I did check:
+> - A userspace model built from the unchanged function bodies with ASan.
+>    With the SOS marker in the last two bytes of a 4096 byte buffer, and
+>    with an SOF0 segment at the end of the buffer whose component count
+>    is changed after s5p_jpeg_parse_hdr(), it reports a read behind the
+>    buffer before this patch and none with it. A well-formed header gives
+>    the same register writes before and after.
+> - Compile-tested on arm64 with COMPILE_TEST and W=1.
+> 
+> Found and fixed with the help of an LLM (Claude) while reading how media
+> drivers use the OUTPUT buffers they get from userspace. I went through
+> the code and the results myself before sending.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Alex Guo <alexguo1023@gmail.com>
----
+I assume that this change wasn't tested on the target device.
+I'd rather not merge this change until it is tested.
+I will be able to test it no sooner than in a few weeks, though.
 
-    Evidence that the bug can trigger:
-    ali1563_access() -> ali1563_block() -> ali1563_block_start() (i2c-ali1563.c:153-181): the poll for HST_STS_DONE times out (slave stretching the clock, removed or not answering mid-block), status = -ETIMEDOUT is returned without any KILL; ali1563_transaction() (line 103) does issue KILL for the same condition.
-    
-    Similar fixes:
-    - f8160d3b35fc i2c: ocores: generate stop condition after timeout in polling mode (same shape: a timeout path returns without aborting the transfer on the bus)
-    - In-driver precedent: ali1563_transaction() writes HST_CNTL2_KILL on timeout.
-    
-    Build: Compile-tested with x86_64 allmodconfig: drivers/i2c/busses/i2c-ali1563.c.
-    
-    How it was found: by an LLM-based static analysis tool that starts from
-    existing bug fixes and looks for other code with a similar bug pattern,
-    then confirmed by reading the code. It has not been reproduced at
-    runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
-    hardware.
-
- drivers/i2c/busses/i2c-ali1563.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/i2c/busses/i2c-ali1563.c b/drivers/i2c/busses/i2c-ali1563.c
-index ee4fd66dedb0..4e12ac519c9c 100644
---- a/drivers/i2c/busses/i2c-ali1563.c
-+++ b/drivers/i2c/busses/i2c-ali1563.c
-@@ -167,8 +167,11 @@ static int ali1563_block_start(struct i2c_adapter *a)
- 	if (timeout && !(data & HST_STS_BAD))
- 		return 0;
- 
--	if (timeout == 0)
-+	if (timeout == 0) {
-+		/* Issue 'kill' to host controller, as ali1563_transaction() */
-+		outb_p(HST_CNTL2_KILL, SMB_HST_CNTL2);
- 		status = -ETIMEDOUT;
-+	}
- 
- 	if (data & HST_STS_DEVERR)
- 		status = -ENXIO;
 -- 
-2.43.0
-
+Best regards,
+Jacek Anaszewski
