@@ -1,125 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798121339;
-	b=sKZIUdcEL/b7HJmbFmjyrlWFkMtxGE7M3lCbRk6pnCAZxBTZcjCk0lna0K45EAVf5Tre
-	 qVj8FpZf83Gn59ez7kPWByv8cAs8JcIB2H8GsDHKTAG3hDl3cyrqbeWHTmTyhXVaea/m7
-	 MW4hK0szVbV0NxS9BilxPWaiYJjdDX5WV33iRPYirY5cVlSKEP+Hk2uCzbFSUn2ROopaD
-	 Ru4K5RUW/5l/GkV6OJRIZQ8imaYQJ3ogd6mWOhhV4mUPyHVE4EMJHEK/7WRk304ciAI2k
-	 udZmNJ5h11+z1iC47H+osWh6Q8PNswjQcuoCGXcTOv3SHvZG8VNNIc0wmi+1TqXqt6A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798121339;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=X4Ld0eZkfGA4Mz4XcTQjqgKd9fPWsX5wk8ve1VkNVjI=;
-	b=1vmFHVxfSy8r7Bph7y2e8gPK/kJCy/i7wsdMJSbCeldh7vVyohUuXnMAarja3k5uBmB1
-	 bgaoqQEZyH8UJRLoSVnFw53nmVL8YhiqSwh9Q6X20b81A1jPDE14ojpwU/wqc/EP3l2Y/
-	 LD+Oys2ja59R1He2ZbCPuVI+cMYJ6rMOHOjY0PR9NA7F00rzjDu0k5Rj/lLYUDxXC+gdA
-	 wItqIul5WyB8K3dIgF+SlSnnyLOuuO/AR7KD0unQKajVMpyrrerlws6anh9Zzyw0fQaC0
-	 NGHoPQSOIZtMBS8/neDPs5RegWRJ1V8I/zx/WMvk/20dwqUpmXI3xByXSlR20xqJmHQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hMt6GmGQ;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QXEsO2Lm;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798121386;
+	b=QvGZpTZ9FHBfoLmbwQCgWlzL4TkR8efgYAqScMROJ7PxxyjEU76FfVe8zNn1T5mTJA1q
+	 1J8hgajHkzowbMoOB5IfyUqaA2j1Z5WJd+dL5dMpKXvhjPg3UlB0yuuCg5RqSlwb8wSkb
+	 tCvi6U16Uc1U/RMnyUHc01qYj5ajNra7e5o5OrUjBy9/33SCiQ+SEOvPv7khTO/oNOhrK
+	 vpFuIkOzCy9RK/M9/AfXxijJ4IJwTCvp7BOpecbqZEYhi8P4g11JhEzEBNRYw666dY3aS
+	 XrrH/ffkmfKBUEDUmY+HiWgck+hb7rUZb6VyG1XX7IoYfYE+YpEtcmSeWTwVD7RznaQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798121386;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=12VPHUQD7i5erkPunfOcqMYwLG6RPvMVmWl1fQwwDuQ=;
+	b=AuWFval2z3XTIq6WlzYBSlI3Tq+lTI4FK35S74GF0jX231z9IXF2IQf56DbP/nwrjK7B
+	 8yaWvZ1NzcQBGl5XBmqGaol405Pi+6wt+pOL13m1v1LBdNlHcWxxpC9mNlBFx1BWLHo8B
+	 JU0rEXvzwut7wuKnjrD8S3ICjy+qeMsa2U3Rhx5xEApojRPxKXymvQXBZdPuQF4e23oX/
+	 wPam3a2HIkzlovc3SxmaOpb6I6bDbRjil/x5mnIdMM6Yrph23BistV9aG0T+2ez0a2CMj
+	 I5BOvWUDDxbr5Y4TVzXpTq6CyhfQLRKfHdq2Mk/OFI/BPmnueQAesLfFUSci2bm+Nmw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=iiitd.ac.in;
+	spf=pass smtp.mailfrom=iiitd.ac.in;
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=V90u+NjM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6AAD606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 14:08:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6AAD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54E42606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 14:09:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54E42606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hMt6GmGQ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QXEsO2Lm
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BOD3Jsl474317
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 14:08:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=X4Ld0eZkfGA4Mz4XcTQjqgKd
-	9fPWsX5wk8ve1VkNVjI=; b=hMt6GmGQItjPGHf4zHG+kzPjjwIdj8nF7x9pb47x
-	dGfHQgl7cDKli+ab05E4igXtbe5vyouVLcelGvzYkDHTWbuw+RLZ9Uof3hC/DVbE
-	H5BjrpQUzWEGBEWWgipBw2rZCrm6jysVyWB7X2ALohTgFQnRR6KrQot7LC4f6Lu0
-	U5yRWPoBjIJz0wbOB1QcZXw5pQw/FYlEYAIQ3lCas0lKd3BKCg7hFrTEwUGf8fDK
-	mhlTIKp9tADSgq4vEwlSd4JqWlwjVsrOrEYTQ1EN77VViUr/5F49goSln1ayQv3X
-	+07oTvf7+QfpGKyku5RMy3rHyAaCgkFPcYO4m+G+q6FywQ==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4js1rnghnt-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 14:08:57 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94b075c37d7so615113085a.2
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 06:08:57 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=V90u+NjM
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fffso3324188a12.3
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 06:09:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798121383; cv=none;
+        d=google.com; s=arc-20260327;
+        b=kKAYf3Xso1CskdFboMK1rhlrVYibIf46DFda30h9sxdQdEc1BPC6u+s6jfjRBD4hLD
+         zjfAtO1spvGWNAIe/MtVr6aXnd43/X3PXYFQ7LDJ41VRr2Dj8M1tozHOvri1P1djyWOD
+         ZTixhii39QSdfw8D9oCI/nIweDhCr801vxh0iKngLZQAAlbjXK5J+9FjpEL6jiVE1Exy
+         iyfuFYfRECxbQiMvNM1gl2btAAiSLJekO8mH20GQ8V5JM7Orp9o6XdPhcJkrAUvQX/ix
+         3r//BBtSi86sX1LX3WnW7x8BJNHymWJaemEMNfXP+yEpObuvgVD2IGUwI9tKn+cIF5Ux
+         yWSg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=12VPHUQD7i5erkPunfOcqMYwLG6RPvMVmWl1fQwwDuQ=;
+        fh=MZhVCqTXJL+R6i2Jigl1qhgbLOKO9TZDIHK6U1cTqaU=;
+        b=n84pwdEfxt932hmDE24qCWDCnbxpffYQQQIYEXTAtCDS/Nbt0K9jlDaE7f/sKuhEMl
+         FUnPt9cC1Y6sT+xevxs7E8cMGsqh0WaHg8gNUqEkg0BTiorEJ1AyVafjDJn2IH6XOZon
+         hUyqQfERtpRG/WGJYQxs0ipDKij9+is7aPjUgbMFYPyVXC7paF5adgo0zyAQR7SppI4A
+         +i+3tY5SUi1ENEmJaG6BTUa5ibVus5niv3sGMVxPvH8F0sKmAi7CQpsHVtr2X8xE5PV5
+         XksY/tyJuO7xIXRdMPRRT5wyBPSkqRDJF1Gl/nBEIfO7g2ccP2ryCQA/mR7BtrY6qloE
+         6FWA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798121337; x=1798726137; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=iiitd.ac.in; s=google; t=1798121383; x=1798726183; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=X4Ld0eZkfGA4Mz4XcTQjqgKd9fPWsX5wk8ve1VkNVjI=;
-        b=QXEsO2Lms7OAdB/I+yL/kOYGZXVT1fjJzdHmIsOuxIWp1PHYr6hmlqARC7w41SuAd7
-         HiRRUwV3Cw7WqLS2bsMCmU2KftSRcPasOQ93asMAu1i+y2MVDsNahyNrzKUfrOJHMyOk
-         eN+Ou6372LcU0T1TxqNVME7e3CviEp1NShmYk7jVhbTqdN9rj9ZoepQeYu6ELCE6UJAL
-         yy3JhNlAmhbMnZdueQwQtW5f6Df2tk+riQvrOOm4xhNufpa1akvE/yUc1003XD27e3i6
-         G5hvnlfRsAY5PeVFYPOnxS0PHuhF5mwSCAYCcH3gBcJ+vkXZweU73Qevdpb6tzv4JNbH
-         dAFA==
+        bh=12VPHUQD7i5erkPunfOcqMYwLG6RPvMVmWl1fQwwDuQ=;
+        b=V90u+NjMYGLbXok8GYXAslKd+gVLD4E83H5xvq/12WXrCwFJ19cLSKrQEuTM7d98sl
+         NzM1uoqH5gfr1rAgeyycaSQVnDeZc95GxVfG9rAXgsHgNWCyfEoT5ZRoxQQhtLrXVarK
+         Y1jKeMu9mGMf2V8hkJyyg9V5b4X+j2oSSGLfc=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798121337; x=1798726137;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1798121383; x=1798726183;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=X4Ld0eZkfGA4Mz4XcTQjqgKd9fPWsX5wk8ve1VkNVjI=;
-        b=wZM6CzAYaXjb1H1112vj/POF2rvpEJGyCZ+rx7KS9VyPDYibnY1VB7C77jJYuoGA0V
-         ZckPOgrnWqtS8wPmIotlqB6SS9NZMLWsMnlF+IERTp7zC7Qby3fbsd2c17qyaohlvBRS
-         TU+QD0wlRr3iFc8bc2mVnz45OVT/6TtRtyH62lcgkU1gzVKaiY/K1yp3qvI/MqalWl2C
-         stCLDEb954sEkCNzLBExBJsbzaYONIFGcR+EP6Ke/WohubgYcq1Ji72ycJ5AdmVd7BbP
-         06wj/zNxFLlGMtXsnsYhjmu1QZ7cWHlXj2YfeIFbMuRovMSEyKwY8DeG1tpreCmWHeP1
-         4Hkw==
-X-Forwarded-Encrypted: i=1; AL+hErEhBp7B4CVR4/wvV6XzJvoBEHoiTt+B92zzxgQYWgz0lXwuki0wyoWqRU+a/qXOo0SxHfC7k3nLKUVpLfE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGLm8X/f8XpNyz0S8Xt6UUBOB1zZoJBwre/eDfWqGyrpf1aUdef
-	TDvhE9fNbHhrsAzIiLsNKj20rfaBircKM8h0qKsTUT+tocFTf6on9eB48dnt+v3AXsYifSseQAa
-	1rUHiFsvp+x2pZvc0tzTX/7nzc5/vhpPRs2+gfteBxY+C3VWfEOpabZNMC5lzJhP0jPc=
-X-Gm-Gg: AZFdTZedvW7JxdlVkIEtdP9BqSAFd8iS9GyNoWLhZW4YRgVKJa58uKut8ukyFRbgoPo
-	8FqWP9CwZGyfAwFw9OOr8sdyOygUiWz+5tDgczt6XMu/endMt9M/9L7Teh09IviDPPwRqzX03KO
-	J96JzDHNlK/nYm2rALhyHSdtB7fxlv8fxRetIDjdf2Z31I/qER+ZMVD8Kvu5WYEHKR5WmvPcoQB
-	dnvDyBQXvfJRq9C5WxDJ7XldBJLc9wzJ2SHIH6uXkZoUJMr6xQagyuW+6Jxoy6baX5kpGC01NJj
-	NFIh4c6mxNtODoBu5ZFx6FuQuMz7cxrDOrf8KM4kjOPyr5Hua7yDQntRvh4CD2vri1fDBxyKC0A
-	1y2XKl6N1s/GNqZtK4VciuDkd4cCYvVxRuwmXmVI5j7O7CyAarYLKU1yyhHkjv4mrvu8QEiiefD
-	/X
-X-Received: by 2002:a05:620a:31a9:b0:953:72f6:2be0 with SMTP id af79cd13be357-9562c004425mr1592159285a.15.1798121336798;
-        Thu, 24 Dec 2026 06:08:56 -0800 (PST)
-X-Received: by 2002:a05:620a:31a9:b0:953:72f6:2be0 with SMTP id af79cd13be357-9562c004425mr1592149685a.15.1798121336218;
-        Thu, 24 Dec 2026 06:08:56 -0800 (PST)
-Received: from oss.qualcomm.com ([86.121.162.247])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1cceeb6sm35636948f8f.49.2026.12.24.06.08.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 06:08:55 -0800 (PST)
-Date: Thu, 24 Dec 2026 16:08:54 +0200
-From: Abel Vesa <abel.vesa@oss.qualcomm.com>
-To: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
-Cc: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-        "Joerg Roedel (AMD)" <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Rob Clark <robin.clark@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, linux-arm-kernel@lists.infradead.org,
-        iommu@lists.linux.dev, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH v5 21/21] arm64: dts: qcom: eliza: Add GEM_NOC
- interconnect for adreno SMMU
-Message-ID: <sqbeys24ikuyrpziukaag6yyhdybexdg6lravmm4i7kaewz2et@n5tgmmgdy3ta>
-References: <20261201-smmu_interconnect_addition-v5-0-4d22c4b85e30@oss.qualcomm.com>
- <20261201-smmu_interconnect_addition-v5-21-4d22c4b85e30@oss.qualcomm.com>
+        bh=12VPHUQD7i5erkPunfOcqMYwLG6RPvMVmWl1fQwwDuQ=;
+        b=UAYFTeCK20DQCMpRb25udqSMFEhIIuqzdRcYmxCvEKbMxabDJjRpysyvrRVi4FYbEr
+         0nLodmE7CaK/i7ySu9zmzLHVv/CeYDgsO892xB030MPjOhWj/P2Sbq9+iYy5jW+6lYrO
+         FODJin1aYpAJyMcfDXVlEVl/wQE99+JJrPsar/ObhQgZB9VdGpEFObozKTQc6fon08EC
+         POr0BL2perN9ySTgsjrvIIMFvqJXPZWZzjT+nalGJfSgvmLo3u4IoBQe8XALRENX2Q4M
+         S7ooJx7pQprc3lgnoOHihmvrHejOujJ7SpKfREmfItKE5aq75XrmqNhoAQ5KS5iS2256
+         hD8A==
+X-Forwarded-Encrypted: i=1; AL+hErHjzt5DYQ2dMAVqIyOnx6XlNH8ePLelQDXBG1fRmD9o73+e7pqk90bHUwt/GK3i2qQc2u0G73YBdDt/xoE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGeYHXQoOs97L/SOR+ZuaOM9+rKFKdYfybFYoWExtB8Te3JNtFi
+	Ptsksp3HhEE2ZXqb4HZvTucxcZ51UZRiMm6Ov1ZsJmvrKgjs0CBdGRvRXvKgjCA8yuBd/97xzFD
+	0Tz9PywYxyjO9nQDxHvEG7xVgCE1Q/Ay1qAW+LsAM6A==
+X-Gm-Gg: AZFdTZfry+Y9rfhfNATX5TzeNafyZBhPBFPUrGREZmgah8AG8H1loMf3CV0yBpHhhhf
+	EvA/B597pF/HhnFIgVLadtnJhJSjQVvOKHZCxg1sxZ/3uFFRyqQYbskk/ebXrv9mvi7TzhFdhKK
+	sFv5lxEzPFcHqIH1w1sZ6hv9Vx5/iRim9yUVH8UY5qwImDPhH0ZOEOkrKPyDsFW6ktJtHbBL8vC
+	5nJvL0rY8vdrIBYt8mQy9InEd9phpqxx/GLB36+kK06b9FdJYHsgCDQ61vdjAZ/L4nS/TegQep1
+	+wahRbB7LgbXcw0yyI2MtNy23WzpQl1odb+lMxrRB9jpuAZHx1hvmUPRCOH7Hl2QdORyryb4JkV
+	XlK3rGeJeeoq14CztwLPwEeC9LOrfdA65Qi2mYPionO1iTV65k5gGX6ObqNtITC1C2IPyf1UPmU
+	Oa1YTUhfeXFBxA1xnxWYZs7DEPM9e1SMavaHKgu18VmGdexGSjNlCe5Zqf4BZoLWBa8sK1GK7nI
+	occr4C7J1mcqMYxt0SvKtMv
+X-Received: by 2002:a05:6402:3554:b0:6c5:54d3:abee with SMTP id
+ 4fb4d7f45d1cf-6d2ff01b7a5mr4525053a12.10.1798121382493; Thu, 24 Dec 2026
+ 06:09:42 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -129,47 +103,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201-smmu_interconnect_addition-v5-21-4d22c4b85e30@oss.qualcomm.com>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA1NiBTYWx0ZWRfX7IryHVz0gYOs
- OkVOpxeIfj2HvCn1pora6S9hbDeBngAx8uuC3uXA1j8hLb89x5XFpgdYjjNz/9pGG1Y5vbMzT8R
- I0ZJGOiLK5z4Jc3raztsNrXQk6CjtBqQpVBnqbIIUukMKfyPxpI6nO1snBs/u+64VHFpU8nC66Q
- R8fg0tFkohnmPYC+WVEMgd3FXP9qKavnmJ+pPGhcRSbyfVnbknVca3+9/sbxSQA1vsPiUET4JCY
- McZeBGdOMXuc7nn3SVoV0JWZ0aozYj6Sb7AIilVzTCKb9Vk9kGISMnmXoIwoV4GLRw3SZrEtnDa
- jtFXlDPktDLbFisyRhuT58EW9vJKTkMqI6kr3h0DvGGnF65LycAAQkeg6ZhhL0fX9a4rBbovvuD
- 1KzW+tRh1Pk1k/Pz0vv8CTqUDOq+MswZlqPD5STZkdoS3R/AVako3IyvXUu+SUkixuu7qruut7r
- UsSalTuFKLvLxwb1Lkw==
-X-Proofpoint-GUID: DAaK1f3YnyRIzuW1mm9A1Sblkfg1ufHT
-X-Proofpoint-ORIG-GUID: DAaK1f3YnyRIzuW1mm9A1Sblkfg1ufHT
-X-Authority-Analysis: v=2.4 cv=FPiOVOos c=1 sm=1 tr=0 ts=6b2d2779 cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=ZFNCnz8jk7iTrHZo+Seg/g==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=jAy75CqWmSRsgNc4pWAA:9 a=CjuIK1q_8ugA:10 a=zZCYzV9kfG8A:10
- a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA1NiBTYWx0ZWRfX43JLZmlFbvnc
- U5Mw46niLCDT4keIw9G9go6XmUmpmjatG/Qb22sxkRfx3JcfHwD54NmOsQhmqHrM9Kv8gAsjlDR
- fVmSD8mJ6Br/1G9dOvRowkl7q9n/16g=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-24_04,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 clxscore=1015 priorityscore=1501 adultscore=0
- lowpriorityscore=0 phishscore=0 suspectscore=0 impostorscore=0 spamscore=0
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612240056
+References: <20261208084525.3879597-1-piyus@iiitd.ac.in> <8758f2d1-8d16-4e08-bc1d-e3df80ec6b83@paragon-software.com>
+In-Reply-To: <8758f2d1-8d16-4e08-bc1d-e3df80ec6b83@paragon-software.com>
+From: Piyus Kedia <piyus@iiitd.ac.in>
+Date: Thu, 24 Dec 2026 19:39:31 +0530
+X-Gm-Features: Aa3M54pUFrTCPnQAdKKs2-IXONCvZk6rUWsyJNwYc4dPJvCpIHmvBqh4rf6g1z0
+Message-ID: <CADq=QSwPfVB4Ni4f-qNnht48febEu+9u6=tyzPgyLOdkCRz9aw@mail.gmail.com>
+Subject: Re: [PATCH] fs/ntfs3: clear an open attribute's name_len when it has
+ no name
+To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Cc: ntfs3@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	Kapil Vaswani <kapil@presceralabs.ai>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 26-12-01 21:01:51, Bibek Kumar Patro wrote:
-> On Eliza the Adreno SMMU GPU TCU is a separate hardware block with a
-> dedicated alm_gpu_tcu master port on GEM_NOC. Without an explicit
-> interconnect bandwidth vote, the GEM_NOC path to DDR can be left
-> unvoted during sleep/wakeup transitions, causing intermittent SMMU
-> register access failures.
-> 
-> Add the required interconnect to ensure reliable register access.
-> 
-> Signed-off-by: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
+Thank you!
 
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Best,
+Piyus
+
+On Thu, Dec 24, 2026 at 7:15=E2=80=AFPM Konstantin Komarov
+<almaz.alexandrovich@paragon-software.com> wrote:
+>
+> On 12/8/26 09:45, Piyus Kedia wrote:
+>
+> > log_replay() keeps the name of an open attribute in oe->ptr and its
+> > length in oe->name_len.  For a version 1 log it takes the entries as
+> > they are in the log, name_len included, and sets ptr to NULL: for the
+> > open attribute table and for an OpenNonresidentAttribute record without
+> > undo data.  Only the version 0 conversion clears name_len as well.
+> > Unless the attribute names dump gives the entry a name, the loop that
+> > reopens the attributes then passes the NULL name and the name_len from
+> > the log to ni_find_attr() and attr_create_nonres_log().  Mounting a
+> > crafted image whose OpenNonresidentAttribute record has name_len 4 and
+> > no undo data:
+> >
+> >    BUG: KASAN: null-ptr-deref in log_replay+0x779e/0x8c30
+> >    Read of size 8 at addr 0000000000000000 by task hunt/9470
+> >     __asan_memcpy (mm/kasan/shadow.c:105)
+> >     attr_create_nonres_log (fs/ntfs3/fslog.c:3091)
+> >     log_replay (fs/ntfs3/fslog.c:4926)
+> >     ntfs_loadlog_and_replay (fs/ntfs3/fsntfs.c:330)
+> >     ntfs_fill_super (fs/ntfs3/super.c:1470)
+> >
+> > If the file has an attribute of that type and name length,
+> > mi_find_attr() calls memcmp() on the NULL name first and the mount
+> > oopses.
+> >
+> > Clear name_len together with ptr.
+> >
+> > This was found with syzkaller driven by an AI agent; the fix and this
+> > changelog were drafted with Claude Code and reviewed and tested by us.
+> >
+> > Fixes: b46acd6a6a62 ("fs/ntfs3: Add NTFS journal")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+> > Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+> > ---
+> > Needs a crafted image.  Tested with KASAN on d70570cf8003 (fs/ntfs3 as =
+in
+> > mainline c3500c5ef648) and with next-20261204's fslog.c on it.  Before,
+> > on each: this report from the image above (3 of 3, 2 of 2) and from one
+> > with name_len 4 in the open attribute table (1 of 1), and the memcmp()
+> > oops from one that opens the root directory's $INDEX_ALLOCATION (1 of 1=
+).
+> > After: 0 of 14 and 0 of 7, all mounts succeed.  With name_len 0 the ima=
+ge
+> > mounts on every kernel.  Reproducer available on request.
+> >
+> >   fs/ntfs3/fslog.c | 2 ++
+> >   1 file changed, 2 insertions(+)
+> >
+> > diff --git a/fs/ntfs3/fslog.c b/fs/ntfs3/fslog.c
+> > index bb8d40bb5869..0136f3d5a05b 100644
+> > --- a/fs/ntfs3/fslog.c
+> > +++ b/fs/ntfs3/fslog.c
+> > @@ -4492,6 +4492,7 @@ int log_replay(struct ntfs_inode *ni, bool *initi=
+alized)
+> >                  }
+> >
+> >                  oe->is_attr_name =3D 0;
+> > +               oe->name_len =3D 0;
+> >                  oe->ptr =3D NULL;
+> >          }
+> >
+> > @@ -4809,6 +4810,7 @@ int log_replay(struct ntfs_inode *ni, bool *initi=
+alized)
+> >                  } else {
+> >                          oe->ptr =3D NULL;
+> >                          oe->is_attr_name =3D 0;
+> > +                       oe->name_len =3D 0;
+> >                  }
+> >
+> >                  goto next_log_record_analyze;
+> > --
+> > 2.34.1
+>
+> Hello,
+>
+> Your patch is applied, thanks.
+>
+> Regards,
+> Konstantin
+>
