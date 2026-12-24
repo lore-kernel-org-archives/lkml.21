@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798097082;
-	b=UOnKz0/s9VcViAKGmHMFhaHi9YwQa2hyoTw9QckjQyjeFqZEbcm/NkuaJoMvajAT6lQn
-	 3xCsrs20PCwEmPN9WynEQ4qzx0niYjIL+pOfK+SEvKx0zuGMbVCKxuBIBFYFbLzGi0VYi
-	 oNoXjqw4o8JoC6+ZzmBVj8MfpWvpARmMMLpInqTFWFiY9rqHwhyPY9kDz9j6879rByLsh
-	 NQDuOcdUGR14WCyQOeR1BEZFPajJKUWUMkCqucA3Hopms0GTDYb9fReOD8g2y+iDeina2
-	 S2jTPv1ODazNsU4euxZ9RxqYbm9ajL7/axFK72d+OnhfbICEGfFXHSc+t1mhudPU6cg==
+	t=1798097083;
+	b=QgdVFZwxg/9bBsgL0hG+Ec0Q5xbCGaVQQT6ZqvAyHt3zr0uoJ+/nm0el7028/6qBmFam
+	 VhjBUn32UtfvcfY+Ebc0iOhGVDOvndqz+yAU1FSYipW6TU2Ey0YOMeOswQtRbLxXOdxdM
+	 1JAiL8IceEOpLx/84P1M441QMLp8lNULuAM5N46KSwmaKl/LRqlb5BlLgCpFPKJzdjsYc
+	 rorpQe3IKoAjC/uSuXlwIZvcxWN24skcc8wFTqluIlIUinxxEMy3cMx+tMFybSq4iLaQr
+	 cGN3MoaO1P5Hoq3k5EDhbaZRsRxr76GU9EVUdHdBQL9nQj4RAfY2uoYg4VUBhvEyXLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798097082;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798097083;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=z1U7gZcnQvCzDuGus3bPmxTvVAl5E6FZ0FK2Is+Ekpg=;
-	b=mUm1XWV8AZO93PPVd9lg2ZlzbmgF6fp5HXB9XL7T6IW0fArmYoeBaR4kNMrpeOzhY9ML
-	 k/cRe07BnkVIJeoiTzKaMMXLeFC0L07EYqcxDAuZaxSkcKOt3VFqhQyJ2EX/zZqwkut7h
-	 /Bblj+qXSwH5AkKi6fsU5Aan0COOdsurvX0oooN7LYkBbwjgS/vbETTqJVgxQexfwbcgf
-	 Y8nbXyqFP8A3hPSoqkxF3nMHZGt+FSJ+D3KaEB4RKdYs2DEm7fYMhOU0ZJ0uy5Hlx26BD
-	 tZs8CKrCpkrvD0rVDFjHJE7FNzykS/1DVkesI8Q971eSSzT0wnT0HRqgn+5tkWJyZaw==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=oX0tRm+OO2nxM5wxIrjaL4WNxreV+obz/mGj1tglrfo=;
+	b=HJc7NRo8IijOJslLds+ijDetQAxGKQ8+ERnICVF1xRu9RL0wEwWuy13DHJdSSX5oI9CR
+	 fSEY1NqlGTCHvX+CrF/LswcxKN3gnpapZ6dcK7dcanOlA+Tmu8L7fMRtA4piiw3Q8kGQ/
+	 zlU0KOk11ISNwkYYLr7xHnJjRA6QduzrUW84XZj/yonxJYmyJUdm/qufbRRHjBXknGxdr
+	 1PTM40OXwUQrHVpQVvjGD1mNpEIWHRyFNedq8qWiBi3UyUqKDHGY9HL84YWqgHLoBgD4z
+	 pP+5eip/dQ25Ovjlt8xjTYeWxNtusevORSdL3vQG0kpjDGc4sBqn7pZn9wBl4+DOE1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RxgVPXUO;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mg3C+gBE;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B91B606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 07:24:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B91B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 836AD606A337
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 07:24:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 836AD606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RxgVPXUO
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so19013545e9.2
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 23:24:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mg3C+gBE
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bdbc3dd062so18805845e9.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 23:24:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798097080; x=1798701880; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=z1U7gZcnQvCzDuGus3bPmxTvVAl5E6FZ0FK2Is+Ekpg=;
-        b=RxgVPXUOqaZzusROOOfd0jLYdM2PbUo3SZToXMiKLErtRrsW8FRjMle6h1GK7ER2E2
-         XyCZd3lbD5/OgY5CA91lzLGPMIYvtz+MEOqiR/OxDbPjlUJN4LJlT7n4dyd6QSrG8gE/
-         4ivKhGKIOow79EvFMqkbZx/2k0R7gghgtt5ba8Ko/QkDUoXjV1HQiyWsk1byENRMW5uI
-         TpE/L1ms9+DfofG9odK2z2FZufmnugVbiRoNXmzwNQrPPgHeJz2xZEvoO4JMGl84uoMF
-         MoHt2xU1GE3Uj9tjVIBejgxY/bNC9l1ep9+XKGmmB4g0HU3vnFYx3DmulxM5Lwpy0F1C
-         0KRg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798097080; x=1798701880;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798097082; x=1798701882; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=z1U7gZcnQvCzDuGus3bPmxTvVAl5E6FZ0FK2Is+Ekpg=;
-        b=stleLOZx3kS41zv6KqmL0L2MWjlTHR83WAHF6esaFpCOxFpblq1OCGMy0jt6KPiTv4
-         V9sTdzqnvp9ljcL4M2QNAXVSg2NUr/taFACw2UUrxUIYG3qxl5QLNnWPHtBXhVZOD7wK
-         XxI0SgcR/D2yvKLz5fGO0yXPizctnEm4Hz6lQXgwGM+PoGtm/H7Y41+DzUpq9XxSPLYZ
-         /j/17I2a1FBEa/lzFz2qquczjhCh2ZlTWqBJe6u7mRAe9inrqWAyuJcarrZTsKeJ3QoY
-         2sVVtxwed3gzs9zTJR0jjreb5FEcfwixYk/8NJl6wogUQ3qdAiIHHp3nc0F76fRFMS8Q
-         GgrA==
-X-Forwarded-Encrypted: i=1; AL+hErGRiOMfrzUMdXAQeWyMZ3P2GbnEbxYUu9wCiTo6X2kjLZfHvBdChweVHeIFz6ueqiZaxp45mkckt1BxMK8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG+lAOUXlT3tJOSNaaLWWPcBpzjn3kCvmomtTaUAR8jG+z6CVKV
-	e2qcuiv77ylcvuo1s+DuWj7qf0IurknC3/qaQOUPA9uz+qhzvCGW/mL9
-X-Gm-Gg: AZFdTZeiBVp1SjC4CxYWt2pgDBO90z6CEo+sH1N/DbvOH6cvvUVdcjzfkrrTXJmUN8F
-	qFQ6GZrmsjb1TN1y5p3CIdXUWv/zcvDYqXBkU/ROwXOK/Jtm+SPdFPm4I35kInuM/uHQ5eNP/Lv
-	s74VxGLQgpfGsE70/ILPwFCbQUfb19aoHoMk7oeLFVrhwapNP046X+PFMNmy65VyRuq8ZVgUAYx
-	N1ZXAMa2Qlg002j3T9heYArJdkTApvkYSrl8Zjj79dh4B+L7QDyPSKnndylUUwirmxYIP5fCfMo
-	gKbAD47WKpiwjInKrI043TqhS3/AipFAc+H5BlESoXZRzMMppNE4aoCDSwUAiIEcEZa7oFF7vNr
-	S7Q5vqO8vjqsjNaogiS6lqwN4V3kZec8aSKecbhxEjO8vV0ZMUgTfveHBoXeadVw8qkq3e07Lxf
-	FsToGQKDAIMroOdUaPx1gtkiJgq0Y6ErkNLWYzsiDz0/qfF6ntheiEINNwWAoH+N6TqqA/WBm0V
-	Aotpw8+gLrdVaByrdOOIAAljAOQJFAN8x9pSAoublfPn1Rjn3ZOyQLj8QOELI2rI7IKST1nKg54
-	j1te8SkvYR7xGlgjmlk93hon+OXR8QuNhJoV9xAVD/m7KwJLvu1LFXzY
-X-Received: by 2002:a05:600c:4e87:b0:4ba:7e6:53d6 with SMTP id 5b1f17b1804b1-4bdcf8bffccmr141336995e9.33.1798097079673;
-        Wed, 23 Dec 2026 23:24:39 -0800 (PST)
+        bh=oX0tRm+OO2nxM5wxIrjaL4WNxreV+obz/mGj1tglrfo=;
+        b=Mg3C+gBE4ow9fi0NMJ1yDc+phkNfkqfTXxw83b30Zldq4XcU0F0yye8oOzA3XUVGA0
+         hr+y6NWlPvdoqCqLO9laSnRwNhUAEhXKAmdedgpkZ9H01k2WuPysh7YYP7/gv3lIKTB9
+         Pep/WA7GNzdqK9OPcmYqEHMDYeoFcATrVIazv0QmyEERS4jIhXLMvl8paT79X0I4MsvA
+         SR2h4+Paq8K9ao4m91GoKZDSkMbfBABIpKh77x2JoCXDalbJiSxS5XvncTVvwWyveydu
+         AMyI8+UHGX6v41+Igru7j3VZfEQm8B0x5OFwUYGGdsJvsKrxZ+VkvBejy0JFB1zz+HDd
+         ndiw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798097082; x=1798701882;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oX0tRm+OO2nxM5wxIrjaL4WNxreV+obz/mGj1tglrfo=;
+        b=yhZB8WckVJ22sY9RwZQcjUjDO9J4COJUcDfGprxSBWDoSP4uPAKyvnkOwP6rKoNDp7
+         FpFiEqOcXpk7v978NF1V5W/2taASK8SxhTcZwU81nYy4jaAvxWWdM1+W6RLjXaajAV4b
+         qAKyZRbWAdn4wDQUyOrNZRbyHUrKdnCslQEsrbsNTSsyT+x+kAnakcDa5iR8e9OJkmrw
+         NFFuYfIOHCgfHBn8pfHCrq4UBgqcyYFYkMcbuxCT1/ajhVp//8ycmUZfUncibKeHUFTY
+         i12nVa34SFgFwwbkDqujJ/Eh+vD/lpPNViszvLDoHwBzA1OboHVEJjUSzIcZJV4nHCCD
+         YmIw==
+X-Forwarded-Encrypted: i=1; AL+hErHASjt/pmcatf+8yEyRo09RlGg9R2uLS8Zt9hyiB+THqE3gxejJouLceL+l8q1KY83O7fdoyhCEirsDv1k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE1CLRkPtWsjJM9EsCdwfx+44MB91wPHAINlKkLOUxOfhSSnLD9
+	pzUR3235SCrXPHEO7nFFiuQuJuUKoEc91oT+AdAn/yU8+ymgeIZ160teINsWvFrs
+X-Gm-Gg: AZFdTZevKlSND5Dz+h7tCy0pDmoAmES4e/DzBocDg8Adg6+BQCXpweVOOl2whUTcCfW
+	T118gfyVLKGukrF0mm1o74Gk/eyEgaW4dIKc11gTS3pCqiy04ybqqT93b+5MnhDzGlUHYqGPaDi
+	6mmYaQrv1GSlU0Jm1EEg2+LeiFWal3mb87so1i+YrWOth+0WYtbd3axtHcKH9u5KfENh2env6Kv
+	52m6f/7oqwERqDRp8+npqFbZbODEACpmOZ791TaDV+RBnS+8pQhS2LsYlgFVbVLNoFMT07NyLyY
+	cmiG1hUmP+xeY5mblWu4Ihpuxjw2vqdQm/sY0tP3kQGykpN6s9GHIVr7YXddEEsGVynHWQT3G65
+	GHkZhQD288xrOcAE0bSr0HdJf+8gODihOpk0LZOQ9uQMKozkUA0e6NMmAsjIdPGS3fmirVPwOZG
+	huNQwTm0p99Ikh7AanuOgjxFKR7I7rNoV+qEZPPNDO/q86WLZ3shUpWE/S80hFnOf6h/DHyLCkA
+	6wq4vWi1136euKsFETiBdvLceZR+Trjo6yoh6ZBVW9hzHvgDWAW9rIqQ7rMr9w6AphToeSoDENk
+	ouLKohWOOKga1++IokZtYIuuS6oLFRXVUiyQgbkMQxg/aXymLE4m9qxi
+X-Received: by 2002:a05:600c:4e45:b0:4bd:c09f:8d76 with SMTP id 5b1f17b1804b1-4bdcf8d6febmr145494015e9.24.1798097081823;
+        Wed, 23 Dec 2026 23:24:41 -0800 (PST)
 Received: from ubuntu-thinkpad-x1-carbon-6th.. ([105.235.133.173])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f74adsm410747495e9.14.2026.12.23.23.24.38
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f74adsm410747495e9.14.2026.12.23.23.24.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 23:24:39 -0800 (PST)
+        Wed, 23 Dec 2026 23:24:41 -0800 (PST)
 From: Mohamed Lamine Karaoui <moharaka@gmail.com>
 To: jack@suse.cz,
 	brauner@kernel.org
@@ -86,10 +87,12 @@ Cc: andriy.shevchenko@linux.intel.com,
 	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Mohamed Lamine Karaoui <moharaka@gmail.com>
-Subject: [PATCH v2 0/3] fs/nls: clean up and annotate the UTF-16 helpers
-Date: Thu, 24 Dec 2026 08:24:32 +0100
-Message-Id: <20261224072435.2834522-1-moharaka@gmail.com>
+Subject: [PATCH v2 1/3] fs/nls: use the unprefixed byteorder helpers in the UTF-16 helpers
+Date: Thu, 24 Dec 2026 08:24:33 +0100
+Message-Id: <20261224072435.2834522-2-moharaka@gmail.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261224072435.2834522-1-moharaka@gmail.com>
+References: <20261224072435.2834522-1-moharaka@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,49 +104,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series cleans up put_utf16() and get_utf16() in fs/nls/nls_base.c.
-It started as a single sparse annotation patch and was split up after
-review of v1:
+put_utf16() and get_utf16() use the double-underscore variants
+__cpu_to_le16(), __cpu_to_be16(), __le16_to_cpu() and __be16_to_cpu().
+Those are the low-level names; in-kernel code normally uses
+cpu_to_le16(), cpu_to_be16(), le16_to_cpu() and be16_to_cpu().
 
-  https://lore.kernel.org/all/20261222134959.2148853-1-moharaka@gmail.com/
+Switch to the unprefixed forms. No functional change.
 
-The review raised two points. First, why the double-underscore byteorder
-macros are used; they date from when put_utf16() was introduced
-(0720a06a7518) and the unprefixed forms are the usual in-kernel names.
-Second, that get_utf16() takes an unsigned and returns unsigned long
-while put_utf16() stores a wchar_t, so the two helpers are not
-symmetric.
+Signed-off-by: Mohamed Lamine Karaoui <moharaka@gmail.com>
+---
+ fs/nls/nls_base.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-  1/3 switches to the unprefixed byteorder helpers
-  2/3 adds the __force annotations that silence the remaining sparse
-      warnings in both helpers
-  3/3 makes the get_utf16() argument types mirror put_utf16()
-
-Changes since v1:
-  - split the change into three patches, as discussed in the v1 thread
-  - use the unprefixed byteorder helpers (new)
-  - annotate get_utf16() as well as put_utf16() (new)
-  - make the get_utf16() types consistent (new)
-
-Note that patch 2/3 overlaps with the get_utf16() annotation Hsueh Bo
-posted earlier:
-
-  https://lore.kernel.org/r/20251112083324.60209-1-HsuehBo@126.com
-
-If that patch is applied first, I will drop the overlapping hunk and
-rebase.
-
-Tested with "make C=2 fs/nls/nls_base.o" after each patch; all patches 
-produce identical object code.
-
-Mohamed Lamine Karaoui (3):
-  fs/nls: use the unprefixed byteorder helpers in the UTF-16 helpers
-  fs/nls: annotate endianness conversions in the UTF-16 helpers
-  fs/nls: make the get_utf16() types mirror put_utf16()
-
- fs/nls/nls_base.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
+diff --git a/fs/nls/nls_base.c b/fs/nls/nls_base.c
+index a5c3a9f1b8dc..2fb3f37a8a89 100644
+--- a/fs/nls/nls_base.c
++++ b/fs/nls/nls_base.c
+@@ -124,10 +124,10 @@ static inline void put_utf16(wchar_t *s, unsigned c, enum utf16_endian endian)
+ 		*s = (wchar_t) c;
+ 		break;
+ 	case UTF16_LITTLE_ENDIAN:
+-		*s = __cpu_to_le16(c);
++		*s = cpu_to_le16(c);
+ 		break;
+ 	case UTF16_BIG_ENDIAN:
+-		*s = __cpu_to_be16(c);
++		*s = cpu_to_be16(c);
+ 		break;
+ 	}
+ }
+@@ -180,9 +180,9 @@ static inline unsigned long get_utf16(unsigned c, enum utf16_endian endian)
+ 	default:
+ 		return c;
+ 	case UTF16_LITTLE_ENDIAN:
+-		return __le16_to_cpu(c);
++		return le16_to_cpu(c);
+ 	case UTF16_BIG_ENDIAN:
+-		return __be16_to_cpu(c);
++		return be16_to_cpu(c);
+ 	}
+ }
+ 
 -- 
 2.34.1
 
