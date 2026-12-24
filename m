@@ -1,77 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798111123;
-	b=f/LQiS72TNSKRPL14SgbO0mK2qH7dZuJ1l7XyrDgDb9CelDFiM4obBgNka+jp4T9mpgu
-	 PFSsEMXtSCwHjLrDGhvGvhjDViIMQjrqSHC5Vm749+XwrtLVyqqukdSJQlzsXzMc78NEL
-	 qKbarBriceeDMjragwJOb781l9sOdYWZEHbFJCFYA+NZdUz2O5NqloCUyygMROtwAuKnM
-	 anv2E68/Teku7s+gcERH4LpuEh313tzP5oV9BX/wqGTJWktZ7qCldxpXijQvzzEWU4UT3
-	 z4q3wrBvi8dknz9avguQCj9kK9pyZonhTE0AD2wynD8J78JxqI96Hj+bf2TwZ+mKZSg==
+	t=1798111124;
+	b=17Fhl+F/7fE8diWiLRiQwNCki/k/7o7A9xr/+xFRseLGHS/W8jkDj2IMfwE2fhIcJcTP
+	 nnu11IXPPvDBUN7u0Rc6jj5107L5HVY82cj4DaRcRZf1Bm5PzoRiTCvPIiMu5U31csjvv
+	 tIJT6AyjUnexLP9YUnrDbh2i7190fnuLyH4eifevJhUUPTY2n1pXti3TUINf2SgR15hs9
+	 7GP4ltJ4BtrV/HfiMZSDsnMp3oX3VM5/PMIn0gUeV3UcGEvfX/m7p5XioGv5k66yBY1Mc
+	 z/qcMzVAyYlSG4VCaOF42sMCmg5fl/J1VtQdbJHN2cmK52KzSqaaVdcUGloK5jWwQpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798111123;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=uEpyzecYlAvnh/RZxf3X+rRNZWcyV6O2jQgniLh71Qg=;
-	b=tDknt/TuG26ce0RRJuomHsQWCeDsbbt2UX6g9PvuC8R1UdxdlnzNI9JOYVNX9kCIvndh
-	 co0QD2MC7rsm1B+j7QNiCAf+u0qvKeeWXp+6h1LYoZZJgIcONKfq7rF/CmrCSoDm6D/59
-	 wb66U8kWk4RU3qnmUOLezK0up2MfL1mGFRQA1/xSE3AGTva6Ht8JUZEvgwG5JpjMkyZv5
-	 NfBw1zABskMCOi+bHgAlBB8GIY0cH/CgWK/YGCR7UFM17EUmSxP67C0jWK1fppuTmiHuB
-	 hs9YgRZpqaoMLYBR39HpOADZCgboXdR8slKZB+ZbVfmZtUjA02/jkdTHaY1n1lssTPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798111124;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=FXi1pts/SNIfCnk5Nh6V13lFi4wk/C5D2zDrUHEghXs=;
+	b=bf4/hY9KkwybsrFLlRXCYD+DOdw5aa0mA9qobDqGFYq1bz5Dog2uKPqLAnGCzv3cEA1E
+	 WSZmSvH1TSC96tK87GeexQHrNS2ZfdeC2LTRRf7BqDAnBMwz3do4ljALXpKm3xIT4I7cK
+	 Yc7uOPpcLwDVXTp/SPctbAqqgXHTUmS+LMYs1f1kHrbviP1A1SfuRX4wspOUS33aovtUi
+	 Sa9u52lsKkRwp8wSAVoeCNljDRy9JkblvlBZ7s22VONATg4+0su/ZAGwx7YJ+HGeg/Qqk
+	 pTPPEY+mC/WFS3019+/tsRvT0Xcxj+eOfaXbPY7lyGQo9ZH1Im5P+mAWDlLQxU0mf8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.net;
-	spf=pass smtp.mailfrom=gmx.net;
-	dkim=pass header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=pDuiR4SA;
-	arc=none smtp.remote-ip=212.227.15.15
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 914E7606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:18:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 914E7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.net
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=pDuiR4SA
-DKIM2-Signature:  i=1; m=1; t=1798111120;
- mf=PHdhaHJlbnN0QGdteC5uZXQ+;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=gmx.net;
- s=s31663417:rsa-sha256:G1eFKurtSCZQoeLLhD5hjyWKsR9u
-   v4tkljKZoAnxZcQpwrWy2udj00SAbTT8lts8721CNkxWF9a1p4cdojqBnJ+MqNKLl0Mzb6gb9yO
-   W7emZTNM9R63zM7uu3vVkfNic82TOW198FtIfXWt5OmnvkEuldP/tWS6ILA9yiufEMDQpKQ0GFw
-   sKhtlKMWTXRHfDrTdEMWXkzcQSA5Y8DTpFqpgsQTQrd+dXWgwhStl6m0e7Ko2zJ0mrvnGzjTqVk
-   QZE6hulEVU6VnEOlRUhI+jiP67b+2vOrl35QD1bXCSeRdW251iwiS7m2wiz+P7rQd7Tz0qnhqMM
-   aVMJcgMwaJBV6Q==;
-Message-Instance:  m=1;
- h=sha256:
-   bhDWwM5NjZZCOG1vt9OQsxFlaGnBxgzDQR/WkCiORdM=:
-   uEpyzecYlAvnh/RZxf3X+rRNZWcyV6O2jQgniLh71Qg=,
-  sha512:
-   0i1SFmhcq4U21QIxdd5CRS2iFyL9UuoUe6ERJQjY06fw4bEppX0qhSwjXNSBlCVi/Ebdffq4Sm7U5Q7bea4Rqg==:
-   wdUdYiPyut8Qt9F+DtzmeGjJmgF601vujUWtq+DRb1shlLwF7r+GHlyXR1KgTKUOnPdyFMMDck8RPjLZ0vPouw==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
-	s=s31663417; t=1798111098; x=1798715898; i=wahrenst@gmx.net;
-	bh=uEpyzecYlAvnh/RZxf3X+rRNZWcyV6O2jQgniLh71Qg=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=pDuiR4SAxPw+D7c7nK/EN1X1t5qjBbO18FB2oAVQQ4fpfFo0nXJNzUPipGbDcHjB
-	 gGkcePS4B2kkxhPzTs3/RM59NXQRZSTvrhznRxKlb4aJhogN4iCm11uKz0fX/+A/T
-	 pxoG10yf4SCAxYOMucFjQ0EAsy4XpGzEXVMrh6ucLZ8IXRPucsDxQYuD4oiIrQp2C
-	 mMW9EiqFn4Uv5U10vgjUJEKEmpHRxkfmYctXCOCQBkk/HbZjYGs+uf8AGMpWFD6Bu
-	 yN8AAYpfNjXT3UzTK5pJKZm/+WCzTknZ/gQQF0x+Du3j8qXyBw48tE/wWj6JI9Z4a
-	 /DU1NbkAAbebPQqTOg==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1MgNcz-1yHdsU3171-00emEj; Thu, 24
- Dec 2026 12:18:17 +0100
-Message-ID: <bf163a88-3c5a-415f-b854-41619d0e4f73@gmx.net>
-Date: Thu, 24 Dec 2026 12:18:16 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6A22606A322
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:18:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6A22606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-585ff0857bcso2535566b6e.2
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 03:18:43 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798111123; x=1798715923;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FXi1pts/SNIfCnk5Nh6V13lFi4wk/C5D2zDrUHEghXs=;
+        b=BcRMAC7+0F628Bp/VDAevaaXrFBytWnHMxu+XIQ7pQAiLEio/E/3GeQbTSM6J9a3Jk
+         3HfLYiAqvtlurj0nGUUdFsOS7YLIpczXH0LITPBkbQmA0YEMcb6uWdJkqFHZdkI4SaMT
+         uqjgUGxbsD9b91TMq4JSZj4HURGxIJFZzU4/kj7pYdRfl4QXiyh7u7esUIyzkDNpy8WR
+         c8wUwnndlEnsSF52gXp9MSTfOxBSXN64ZpqcbERLJBacbnJH8L9hysJXHk0ValOaglTR
+         XcEHtlx7wab3BTNuKEBBBx5Fylc1EICpyBNQKWb3oBf3URpxNMXsQ3+2T/TifCaG1g2m
+         Uy4g==
+X-Forwarded-Encrypted: i=1; AL+hErGNj0r2rq6tua5U7obL1wITSIimLbTChU72PgJw/KzaFRxLNTZP9y3mkNJ2UeAzc4G2Xpt16q9swqMfTyA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH4+Jey6NJpM3J/Ei+IA/kon+tqMxWvo+KYvkekn33JvqAgpqpS
+	DTVjASIraVPX/EjqeRgCMB2Wk03cPlf+i00N5tzy4O1PuxX6VQk6hs+GG+eoE4WT8146K3nUtOI
+	icJQT3Ba9zuwlMkNrxmK1KhDltdoItgN3HrGpctqu90HVa++PVJ9jg7/piOo=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,164 +58,361 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] arm64: dts: broadcom: bcm2712: rpi-5: Make Wifi
- MAC address unique
-To: wmartindale@gmail.com, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Florian Fainelli <florian.fainelli@broadcom.com>,
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
-Cc: devicetree@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, "Ivan T. Ivanov" <iivanov@suse.de>,
- Andrea della Porta <andrea.porta@suse.com>,
- Stanimir Varbanov <svarbanov@suse.de>, Peter Robinson
- <pbrobinson@gmail.com>, Phil Elwell <phil@raspberrypi.com>,
- Dave Stevenson <dave.stevenson@raspberrypi.com>,
- linux-kernel@vger.kernel.org, Luciano Nery <luciano@lucianonery.dev>,
- Simon Mikuda <simon.mikuda@streamunlimited.com>,
- Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
- linux-bluetooth@vger.kernel.org
-References: <20261223-rpi5-wifi-bt-address-v2-0-59039f70c480@gmail.com>
- <20261223-rpi5-wifi-bt-address-v2-1-59039f70c480@gmail.com>
-Content-Language: en-US
-From: Stefan Wahren <wahrenst@gmx.net>
-Autocrypt: addr=wahrenst@gmx.net; keydata=
- xjMEZ1dOJBYJKwYBBAHaRw8BAQdA7H2MMG3q8FV7kAPko5vOAeaa4UA1I0hMgga1j5iYTTvN
- IFN0ZWZhbiBXYWhyZW4gPHdhaHJlbnN0QGdteC5uZXQ+wo8EExYIADcWIQT3FXg+ApsOhPDN
- NNFuwvLLwiAwigUCZ1dOJAUJB4TOAAIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEG7C8svCIDCK
- JQ4BAP4Y9uuHAxbAhHSQf6UZ+hl5BDznsZVBJvH8cZe2dSZ6AQCNgoc1Lxw1tvPscuC1Jd1C
- TZomrGfQI47OiiJ3vGktBc44BGdXTiQSCisGAQQBl1UBBQEBB0B5M0B2E2XxySUQhU6emMYx
- f5QR/BrEK0hs3bLT6Hb9WgMBCAfCfgQYFggAJhYhBPcVeD4Cmw6E8M000W7C8svCIDCKBQJn
- V04kBQkHhM4AAhsMAAoJEG7C8svCIDCKJxoA/i+kqD5bphZEucrJHw77ujnOQbiKY2rLb0pE
- aHMQoiECAQDVbj827W1Yai/0XEABIr8Ci6a+/qZ8Vz6MZzL5GJosAA==
-In-Reply-To: <20261223-rpi5-wifi-bt-address-v2-1-59039f70c480@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V03:K1:yYEqo7FoQQ+n13odHyyRnqea+1wUSioh2SgW3Qim/d/FRY6zN1p
- zcSP+HxdxAEZmZZekHfYNKCETuGfO3YfxwIVYgsQW8thUYjFhSX+mpY7OK9sXIJP2X0ZM+D
- 7DjonWMg//TyfZ6dXxaAhR1bvGdOW6mLHxb9B8WHlQd3IcPUnlPQWDhrXE78gL+Km71FRwv
- EtC8+1wIw+nTTkO9bWYxQ==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:HKl2z3/lgAI=;3AoVLK/rT/Rf9x18HXNWhxcT7Qm
- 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
+X-Received: by 2002:a05:6808:3084:b0:582:dcbc:e702 with SMTP id
+ 5614622812f47-5899cdbc388mr7621504b6e.37.1798111122887; Thu, 24 Dec 2026
+ 03:18:42 -0800 (PST)
+Date: Thu, 24 Dec 2026 03:18:42 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2cff92.53970c4d.2a0f3.0018.GAE@google.com>
+Subject: [syzbot] [rdma?] KASAN: slab-use-after-free Read in ib_mad_post_receive_mads
+From: syzbot <syzbot+dc85416c4f95590b306a@syzkaller.appspotmail.com>
+To: dledford@redhat.com, hal@mellanox.com, hch@infradead.org, hch@lst.de, 
+	ira.weiny@intel.com, jgg@ziepe.ca, leon@kernel.org, 
+	linux-kernel@vger.kernel.org, linux-rdma@vger.kernel.org, 
+	lirongqing@baidu.com, michael.bommarito@gmail.com, sagig@mellanox.com, 
+	syzkaller-bugs@googlegroups.com, yaojiale02@163.com
+Content-Type: text/plain; charset="UTF-8"
 
-Am 24.12.26 um 00:49 schrieb Will Martindale via B4 Relay:
-> From: Will Martindale <wmartindale@gmail.com>
->
-> Every Raspberry Pi 5 comes up with the same Wi-Fi MAC address,
-> b8:27:eb:74:f2:6c, from the NVRAM file in linux-firmware.
->
-> The bootloader passes the board's own address in local-mac-address,
-> but only fills in a property that is already there, in the node that
-> the wifi0 alias points to. The property was in the first posting of
-> this node [1] and was dropped in review.
->
-> Link: https://lore.kernel.org/all/20240731062814.215833-7-iivanov@suse.de/ [1]
-> Fixes: 55ec7b1b9726 ("arm64: dts: broadcom: bcm2712: Add second SDHCI controller node")
-> Tested-by: Luciano Nery <luciano@lucianonery.dev>
-> Signed-off-by: Will Martindale <wmartindale@gmail.com>
-Reviewed-by: Stefan Wahren <wahrenst@gmx.net>
+Hello,
 
-Thanks
+syzbot found the following issue on:
+
+HEAD commit:    204d9a62039b Merge tag 'liveupdate-v7.5-rc1' of git://git...
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=10a79687580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=b16324d7008ca785
+dashboard link: https://syzkaller.appspot.com/bug?extid=dc85416c4f95590b306a
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=15a8a687580000
+
+The issue was bisected by AI to:
+
+commit d53e11fdf0538a972ad4f1e5ec315d3e35c1aae9
+Author: Christoph Hellwig <hch@infradead.org>
+Date:   Wed Jan 6 06:46:12 2016 +0000
+
+    IB/mad: use CQ abstraction
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=2c2d66a3-504a-4add-96a6-a7d628ddf0d9
+
+AI-generated root cause summary:
+In `drivers/infiniband/core/mad.c`, `ib_mad_port_close()` deletes
+`port_priv->port_list` and immediately destroys and frees the MAD queue pairs
+via `destroy_mad_qp()` (`ib_destroy_qp()`) before calling
+`ib_free_cq(port_priv->cq)`, which is where `cancel_work_sync(&cq->work)`
+cancels the CQ polling workqueue (`ib_cq_poll_work`). Meanwhile,
+`ib_mad_recv_done()` (running in `ib_cq_poll_work` via `__ib_process_cq`) only
+checks `list_empty_careful(&port_priv->port_list)` without synchronization at
+function entry. If `ib_mad_recv_done()` passes that check before
+`ib_mad_port_close()` deletes `port_list`, it can continue executing
+concurrently and call `ib_mad_post_receive_mads()` -> `ib_post_recv(qp_info->qp,
+...)` after `qp_info->qp` has already been freed by `destroy_mad_qp()`, causing
+a slab use-after-free when dereferencing `qp->device->ops.post_recv`.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=dc85416c4f95590b306a
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+dc85416c4f95590b306a@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: d53e11fdf053 ("IB/mad: use CQ abstraction")
+
+infiniband rxe_5685_0: ib_create_ah_from_wc error -ETIMEDOUT
+==================================================================
+BUG: KASAN: slab-use-after-free in ib_post_recv include/rdma/ib_verbs.h:4216 [inline]
+BUG: KASAN: slab-use-after-free in ib_mad_post_receive_mads+0x671/0xdb0 drivers/infiniband/core/mad.c:3013
+Read of size 8 at addr ffff888042584000 by task kworker/u5:1/4671
+
+CPU: 0 UID: 0 PID: 4671 Comm: kworker/u5:1 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+Workqueue: ib-comp-unb-wq ib_cq_poll_work
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ print_address_description+0x55/0x1e0 mm/kasan/report.c:378
+ print_report+0x58/0x70 mm/kasan/report.c:482
+ kasan_report+0x117/0x150 mm/kasan/report.c:595
+ ib_post_recv include/rdma/ib_verbs.h:4216 [inline]
+ ib_mad_post_receive_mads+0x671/0xdb0 drivers/infiniband/core/mad.c:3013
+ ib_mad_recv_done+0x2c90/0x3e60 drivers/infiniband/core/mad.c:2433
+ __ib_process_cq+0x21d/0x5a0 drivers/infiniband/core/cq.c:110
+ ib_cq_poll_work+0x51/0x150 drivers/infiniband/core/cq.c:183
+ process_one_work kernel/workqueue.c:3522 [inline]
+ process_scheduled_works+0xc54/0x16c0 kernel/workqueue.c:3606
+ worker_thread+0xa47/0xfb0 kernel/workqueue.c:3687
+ kthread+0x38c/0x480 kernel/kthread.c:436
+ ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+ </TASK>
+
+Allocated by task 5685:
+ kasan_save_stack mm/kasan/common.c:57 [inline]
+ kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
+ poison_kmalloc_redzone mm/kasan/common.c:412 [inline]
+ __kasan_kmalloc+0x93/0xb0 mm/kasan/common.c:429
+ kasan_kmalloc include/linux/kasan.h:267 [inline]
+ __do_kmalloc_node mm/slub.c:5601 [inline]
+ __kmalloc_noprof+0x366/0x720 mm/slub.c:5626
+ _kmalloc_noprof include/linux/slab.h:988 [inline]
+ _kzalloc_noprof include/linux/slab.h:1305 [inline]
+ rdma_zalloc_obj include/rdma/ib_verbs.h:3123 [inline]
+ create_qp+0xf5/0x7c0 drivers/infiniband/core/verbs.c:1286
+ ib_create_qp_kernel+0xa1/0x300 drivers/infiniband/core/verbs.c:1428
+ ib_create_qp include/rdma/ib_verbs.h:4095 [inline]
+ create_mad_qp+0x1a8/0x390 drivers/infiniband/core/mad.c:3198
+ ib_mad_port_open drivers/infiniband/core/mad.c:3280 [inline]
+ ib_mad_init_device+0x957/0x2150 drivers/infiniband/core/mad.c:3372
+ add_client_context+0x37c/0x7b0 drivers/infiniband/core/device.c:763
+ enable_device_and_get+0x19c/0x3e0 drivers/infiniband/core/device.c:1384
+ ib_register_device+0xe18/0x1110 drivers/infiniband/core/device.c:1512
+ rxe_register_device+0x1e3/0x350 drivers/infiniband/sw/rxe/rxe_verbs.c:1559
+ rxe_net_add+0x81/0x110 drivers/infiniband/sw/rxe/rxe_net.c:659
+ rxe_newlink+0xf4/0x1c0 drivers/infiniband/sw/rxe/rxe.c:243
+ nldev_newlink+0x5be/0x650 drivers/infiniband/core/nldev.c:1864
+ rdma_nl_rcv_msg drivers/infiniband/core/netlink.c:-1 [inline]
+ rdma_nl_rcv_skb drivers/infiniband/core/netlink.c:239 [inline]
+ rdma_nl_rcv+0x6ef/0xa40 drivers/infiniband/core/netlink.c:259
+ netlink_unicast_kernel net/netlink/af_netlink.c:1342 [inline]
+ netlink_unicast+0x8ef/0xa80 net/netlink/af_netlink.c:1368
+ netlink_sendmsg+0x7f0/0xb20 net/netlink/af_netlink.c:1927
+ sock_sendmsg_nosec+0x14e/0x190 net/socket.c:798
+ __sock_sendmsg net/socket.c:816 [inline]
+ __sys_sendto+0x435/0x5c0 net/socket.c:2281
+ __do_sys_sendto net/socket.c:2288 [inline]
+ __se_sys_sendto net/socket.c:2284 [inline]
+ __x64_sys_sendto+0xde/0x100 net/socket.c:2284
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Freed by task 5685:
+ kasan_save_stack mm/kasan/common.c:57 [inline]
+ kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
+ kasan_save_free_info+0x40/0x50 mm/kasan/generic.c:599
+ poison_slab_object mm/kasan/common.c:267 [inline]
+ __kasan_slab_free+0x70/0x90 mm/kasan/common.c:299
+ kasan_slab_free include/linux/kasan.h:239 [inline]
+ slab_free_hook mm/slub.c:2807 [inline]
+ slab_free mm/slub.c:6704 [inline]
+ kfree+0x1c7/0x650 mm/slub.c:7014
+ ib_destroy_qp_user+0x4b7/0x5a0 drivers/infiniband/core/verbs.c:2204
+ ib_destroy_qp include/rdma/ib_verbs.h:4158 [inline]
+ destroy_mad_qp drivers/infiniband/core/mad.c:3220 [inline]
+ ib_mad_port_close+0x225/0xaa0 drivers/infiniband/core/mad.c:3347
+ ib_mad_remove_device+0x153/0x250 drivers/infiniband/core/mad.c:3419
+ remove_client_context+0xb9/0x1e0 drivers/infiniband/core/device.c:818
+ disable_device+0x12e/0x2e0 drivers/infiniband/core/device.c:1334
+ __ib_unregister_device+0x2c9/0x400 drivers/infiniband/core/device.c:1580
+ ib_unregister_device_and_put+0xb8/0xf0 drivers/infiniband/core/device.c:1645
+ nldev_dellink+0x3a4/0x440 drivers/infiniband/core/nldev.c:1910
+ rdma_nl_rcv_msg drivers/infiniband/core/netlink.c:-1 [inline]
+ rdma_nl_rcv_skb drivers/infiniband/core/netlink.c:239 [inline]
+ rdma_nl_rcv+0x6ef/0xa40 drivers/infiniband/core/netlink.c:259
+ netlink_unicast_kernel net/netlink/af_netlink.c:1342 [inline]
+ netlink_unicast+0x8ef/0xa80 net/netlink/af_netlink.c:1368
+ netlink_sendmsg+0x7f0/0xb20 net/netlink/af_netlink.c:1927
+ sock_sendmsg_nosec+0x14e/0x190 net/socket.c:798
+ __sock_sendmsg net/socket.c:816 [inline]
+ __sys_sendto+0x435/0x5c0 net/socket.c:2281
+ __do_sys_sendto net/socket.c:2288 [inline]
+ __se_sys_sendto net/socket.c:2284 [inline]
+ __x64_sys_sendto+0xde/0x100 net/socket.c:2284
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Last potentially related work creation:
+ kasan_save_stack+0x3e/0x60 mm/kasan/common.c:57
+ __kasan_record_aux_stack+0xc5/0xe0 mm/kasan/generic.c:561
+ insert_work+0x3d/0x330 kernel/workqueue.c:2374
+ __queue_work+0xec9/0x1440 kernel/workqueue.c:2568
+ queue_work_on+0x106/0x1d0 kernel/workqueue.c:2621
+ queue_work include/linux/workqueue.h:698 [inline]
+ rxe_sched_task+0x1b9/0x290 drivers/infiniband/sw/rxe/rxe_task.c:253
+ rxe_rcv_pkt drivers/infiniband/sw/rxe/rxe_recv.c:185 [inline]
+ rxe_rcv+0xf03/0x16a0 drivers/infiniband/sw/rxe/rxe_recv.c:370
+ rxe_udp_encap_recv+0x217/0x350 drivers/infiniband/sw/rxe/rxe_net.c:250
+ udp_queue_rcv_one_skb+0xfc5/0x10e0 net/ipv4/udp.c:2461
+ udp_unicast_rcv_skb+0x21a/0x3a0 net/ipv4/udp.c:2650
+ udp_rcv+0xf2d/0x1e60 net/ipv4/udp.c:2727
+ ip_protocol_deliver_rcu+0x30e/0x510 net/ipv4/ip_input.c:207
+ ip_local_deliver_finish+0x3bb/0x6f0 net/ipv4/ip_input.c:247
+ NF_HOOK+0x336/0x3c0 include/linux/netfilter.h:325
+ NF_HOOK+0x336/0x3c0 include/linux/netfilter.h:325
+ deliver_ptype_list_skb net/core/dev.c:2582 [inline]
+ __netif_receive_skb_core+0x28ca/0x3120 net/core/dev.c:6457
+ __netif_receive_skb_one_core net/core/dev.c:6502 [inline]
+ __netif_receive_skb net/core/dev.c:6617 [inline]
+ process_backlog+0x727/0x18b0 net/core/dev.c:6968
+ __napi_poll+0xaa/0x330 net/core/dev.c:8069
+ napi_poll net/core/dev.c:8132 [inline]
+ net_rx_action+0x61d/0xf50 net/core/dev.c:8289
+ handle_softirqs+0x265/0x8d0 kernel/softirq.c:669
+ do_softirq+0x77/0xd0 kernel/softirq.c:569
+ __local_bh_enable_ip+0x100/0x140 kernel/softirq.c:473
+ local_bh_enable include/linux/bottom_half.h:33 [inline]
+ rcu_read_unlock_bh include/linux/rcupdate.h:923 [inline]
+ __dev_queue_xmit+0x1efb/0x3930 net/core/dev.c:5149
+ packet_snd net/packet/af_packet.c:3176 [inline]
+ packet_sendmsg+0x40bd/0x5350 net/packet/af_packet.c:3208
+ sock_sendmsg_nosec+0x14e/0x190 net/socket.c:798
+ __sock_sendmsg net/socket.c:816 [inline]
+ __sys_sendto+0x435/0x5c0 net/socket.c:2281
+ __do_sys_sendto net/socket.c:2288 [inline]
+ __se_sys_sendto net/socket.c:2284 [inline]
+ __x64_sys_sendto+0xde/0x100 net/socket.c:2284
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Second to last potentially related work creation:
+ kasan_save_stack+0x3e/0x60 mm/kasan/common.c:57
+ __kasan_record_aux_stack+0xc5/0xe0 mm/kasan/generic.c:561
+ insert_work+0x3d/0x330 kernel/workqueue.c:2374
+ __queue_work+0xec9/0x1440 kernel/workqueue.c:2568
+ queue_work_on+0x106/0x1d0 kernel/workqueue.c:2621
+ queue_work include/linux/workqueue.h:698 [inline]
+ rxe_sched_task+0x1b9/0x290 drivers/infiniband/sw/rxe/rxe_task.c:253
+ rxe_rcv_pkt drivers/infiniband/sw/rxe/rxe_recv.c:185 [inline]
+ rxe_rcv+0xf03/0x16a0 drivers/infiniband/sw/rxe/rxe_recv.c:370
+ rxe_udp_encap_recv+0x217/0x350 drivers/infiniband/sw/rxe/rxe_net.c:250
+ udp_queue_rcv_one_skb+0xfc5/0x10e0 net/ipv4/udp.c:2461
+ udp_unicast_rcv_skb+0x21a/0x3a0 net/ipv4/udp.c:2650
+ udp_rcv+0xf2d/0x1e60 net/ipv4/udp.c:2727
+ ip_protocol_deliver_rcu+0x30e/0x510 net/ipv4/ip_input.c:207
+ ip_local_deliver_finish+0x3bb/0x6f0 net/ipv4/ip_input.c:247
+ NF_HOOK+0x336/0x3c0 include/linux/netfilter.h:325
+ NF_HOOK+0x336/0x3c0 include/linux/netfilter.h:325
+ deliver_ptype_list_skb net/core/dev.c:2582 [inline]
+ __netif_receive_skb_core+0x28ca/0x3120 net/core/dev.c:6457
+ __netif_receive_skb_one_core net/core/dev.c:6502 [inline]
+ __netif_receive_skb net/core/dev.c:6617 [inline]
+ process_backlog+0x727/0x18b0 net/core/dev.c:6968
+ __napi_poll+0xaa/0x330 net/core/dev.c:8069
+ napi_poll net/core/dev.c:8132 [inline]
+ net_rx_action+0x61d/0xf50 net/core/dev.c:8289
+ handle_softirqs+0x265/0x8d0 kernel/softirq.c:669
+ do_softirq+0x77/0xd0 kernel/softirq.c:569
+ __local_bh_enable_ip+0x100/0x140 kernel/softirq.c:473
+ local_bh_enable include/linux/bottom_half.h:33 [inline]
+ rcu_read_unlock_bh include/linux/rcupdate.h:923 [inline]
+ __dev_queue_xmit+0x1efb/0x3930 net/core/dev.c:5149
+ packet_snd net/packet/af_packet.c:3176 [inline]
+ packet_sendmsg+0x40bd/0x5350 net/packet/af_packet.c:3208
+ sock_sendmsg_nosec+0x14e/0x190 net/socket.c:798
+ __sock_sendmsg net/socket.c:816 [inline]
+ __sys_sendto+0x435/0x5c0 net/socket.c:2281
+ __do_sys_sendto net/socket.c:2288 [inline]
+ __se_sys_sendto net/socket.c:2284 [inline]
+ __x64_sys_sendto+0xde/0x100 net/socket.c:2284
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+The buggy address belongs to the object at ffff888042584000
+ which belongs to the cache kmalloc-8k of size 8192
+The buggy address is located 0 bytes inside of
+ freed 8192-byte region [ffff888042584000, ffff888042586000)
+
+The buggy address belongs to the physical page:
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x42580
+head: order:3 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
+flags: 0x4fff00000000040(head|node=1|zone=1|lastcpupid=0x7ff)
+page_type: f5(slab)
+raw: 04fff00000000040 ffff88801c842280 dead000000000122 0000000000000000
+raw: 0000000000000000 0000000000020002 00000000f5000000 0000000000000000
+head: 04fff00000000040 ffff88801c842280 dead000000000122 0000000000000000
+head: 0000000000000000 0000000000020002 00000000f5000000 0000000000000000
+head: 04fff00000000003 fffffffffffffe01 00000000ffffffff 00000000ffffffff
+head: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000008
+page dumped because: kasan: bad access detected
+page_owner tracks the page as allocated
+page last allocated via order 3, migratetype Unmovable, gfp_mask 0xd20c0(__GFP_IO|__GFP_FS|__GFP_NOWARN|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 5685, tgid 5685 (syz-executor309), ts 183584748801
+ set_page_owner include/linux/page_owner.h:33 [inline]
+ post_alloc_hook+0x1f9/0x250 mm/page_alloc.c:1893
+ prep_new_page+0x22/0xb0 mm/page_alloc.c:1901
+ get_page_from_freelist+0x2529/0x2570 mm/page_alloc.c:4030
+ __alloc_frozen_pages_noprof+0x211/0x450 mm/page_alloc.c:5577
+ alloc_slab_page mm/slub.c:3432 [inline]
+ allocate_slab+0x7d/0x5e0 mm/slub.c:3547
+ new_slab mm/slub.c:3598 [inline]
+ refill_objects+0x339/0x3e0 mm/slub.c:7632
+ refill_sheaf mm/slub.c:2962 [inline]
+ __pcs_replace_empty_main+0x2d2/0x6c0 mm/slub.c:4871
+ alloc_from_pcs mm/slub.c:4947 [inline]
+ slab_alloc_node mm/slub.c:5081 [inline]
+ __do_kmalloc_node mm/slub.c:5600 [inline]
+ __kmalloc_noprof+0x47e/0x720 mm/slub.c:5626
+ _kmalloc_noprof include/linux/slab.h:988 [inline]
+ _kzalloc_noprof include/linux/slab.h:1305 [inline]
+ rdma_zalloc_obj include/rdma/ib_verbs.h:3123 [inline]
+ create_qp+0xf5/0x7c0 drivers/infiniband/core/verbs.c:1286
+ ib_create_qp_kernel+0xa1/0x300 drivers/infiniband/core/verbs.c:1428
+ ib_create_qp include/rdma/ib_verbs.h:4095 [inline]
+ create_mad_qp+0x1a8/0x390 drivers/infiniband/core/mad.c:3198
+ ib_mad_port_open drivers/infiniband/core/mad.c:3280 [inline]
+ ib_mad_init_device+0x957/0x2150 drivers/infiniband/core/mad.c:3372
+ add_client_context+0x37c/0x7b0 drivers/infiniband/core/device.c:763
+ enable_device_and_get+0x19c/0x3e0 drivers/infiniband/core/device.c:1384
+ ib_register_device+0xe18/0x1110 drivers/infiniband/core/device.c:1512
+ rxe_register_device+0x1e3/0x350 drivers/infiniband/sw/rxe/rxe_verbs.c:1559
+page last free pid 5015 tgid 5015 ts 183489322646 stack trace:
+ reset_page_owner include/linux/page_owner.h:26 [inline]
+ __free_pages_prepare mm/page_alloc.c:1435 [inline]
+ __free_frozen_pages+0xd1a/0xe10 mm/page_alloc.c:2991
+ __slab_free+0x269/0x2c0 mm/slub.c:5996
+ qlink_free mm/kasan/quarantine.c:163 [inline]
+ qlist_free_all+0x99/0x100 mm/kasan/quarantine.c:179
+ kasan_quarantine_reduce+0x148/0x160 mm/kasan/quarantine.c:286
+ __kasan_slab_alloc+0x22/0x80 mm/kasan/common.c:364
+ kasan_slab_alloc include/linux/kasan.h:257 [inline]
+ slab_post_alloc_hook mm/slub.c:4769 [inline]
+ slab_alloc_node mm/slub.c:5093 [inline]
+ kmem_cache_alloc_node_noprof+0x353/0x620 mm/slub.c:5165
+ __alloc_skb+0x1d4/0x680 net/core/skbuff.c:726
+ alloc_skb include/linux/skbuff.h:1398 [inline]
+ alloc_skb_with_frags+0xcd/0x8e0 net/core/skbuff.c:7292
+ sock_alloc_send_pskb+0xc69/0xd90 net/core/sock.c:3089
+ unix_dgram_sendmsg+0x523/0x1890 net/unix/af_unix.c:2152
+ sock_sendmsg_nosec+0x14e/0x190 net/socket.c:798
+ __sock_sendmsg net/socket.c:816 [inline]
+ sock_write_iter+0x2de/0x3e0 net/socket.c:1267
+ do_iter_readv_writev+0x612/0x8c0 fs/read_write.c:-1
+ vfs_writev+0x33d/0x9a0 fs/read_write.c:1093
+ do_writev+0x154/0x2e0 fs/read_write.c:1139
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+
+Memory state around the buggy address:
+ ffff888042583f00: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+ ffff888042583f80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+>ffff888042584000: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+                   ^
+ ffff888042584080: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+ ffff888042584100: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+==================================================================
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
