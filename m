@@ -1,90 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798082245;
-	b=dvlRFh3D6Hlfm+J3lmvYi29d96gxTBu/zweUW3JhCv2rfZ60B8fFYTOeVRVzi9GlDfkB
-	 I+S0voOenNpLvLZTOYES1NSsXgPvLUpQf6WD8Sp8GwzHB4t2vcACWmM8BtTVUyaHAl3E6
-	 JDloZT87/154XnCt/uWM2PE2kaQPT/zBPaNIX7uWvUVoifCflqvQ8Tk26yZhALGeAjNDk
-	 /0DhI4vI/0izLAa+KUfINX8y7ytSEtTn3ROg+fsRnulapwAVRacsTX8HByMlGAQ9zJlA+
-	 XLwtPI+VrDaa+M+5w1asg7UUkG17zz3ywAVvxw5to5PYel7ofBJqUNS1tiSsA2znQtQ==
+	t=1798082334;
+	b=Yf8UQVeLpMQCfAB9276ahokImJVmb40vMr9Fm6Dn6LODxA5yRqwMNdfuYbG4sKhFY8Kh
+	 CdLUFtwU0hlmjDCZHqAqknwwbVKS+3VtYQqti/5ZMYAKUVvdRahLYOnoMCuAWYbJb+zt4
+	 cRvCoMbRMTNLKoA5FQEvUaXJgYc6WxRLyaYsHPNnP4BjcvQUKc6dcS8K4GLkKcYIuEcqs
+	 B/mB0uqOeyxlDImbRHf2g6KqKt4uhs54gG3zy5aeNaBRKWwYLMK4tVPc3rt9+/dGbhbf6
+	 kr+1Uz/q4BiIce/slOGU4I4XPh3V4wPx0dxKXkA0hEtsSgc53+Pi+yZe5KRFb6SU4FA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798082245;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=RTQyLMzeMYfXLfZIdq/Tczb45T8H8bZa55oeyq6mV4g=;
-	b=hDLIdl7LKKCdBypBql4xZlVAoTxIOrIc0WX6Vbj/IBNNvU5pPL7s7WlpwG306C7FuHfL
-	 IEWl0lwxJAaKqKqfOFL7Z0GaACEOJ8Arv2gy+JOT+J2enKTx3SMsHUztPtO5Nl5eWe0U2
-	 Riyp1KwGU+ZXYqxI1cf8vengH4jgiGxoYJdBF7jYXReZ8Fj0SjyojY3PY6END/GDTeDAL
-	 1m9wz79dEPGxXVxxyvVJFAQ6pDkGVkwdD5XqMIfgfpv1i4+dItuhdZOm8X7YoYndVq2Jk
-	 3WUz7BoSm42EWp8uigDoYxL3o1QNupX0VH75p+wicKI2h3N/W8rAbpYMMtaOSQ8dFeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798082334;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=cXiFQoc5ULYDYBtWBo9mqCxrYcFFpjx7T8wGB3dL4JI=;
+	b=x5NnSKpnZr08zDyUhKSNomlTZGfbCmxWWYw88skhB/5SqDec8CzG1E6wWOawAMHE5lc5
+	 9IVuZkopHLtjR09Im9H2Vdu5YVmhzPUbnnPh3YyjALzWyq+2W8tuv/p8dCLz/CoR07K77
+	 pV9Sxy+cZeHOl6Ry5l0BF7h09x3rWBiEbLccMt2pl8Uv8IkRpu8JTZh/fi0aldrbil91A
+	 OqAJI6Xs0qvdVNhWI1II2drBY5qUbkyWTfQkqyfR5FbdUUtTFFagkQnkqrhKlfU4O5f3G
+	 lhGHWas1oRMDz1dMPAQ/7IHJk8tW2FsmxQHLBYbtJYqkNA56kKUGeCBK3pWwYOkyGYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hV9Rtv+T;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DCWkHZ9J;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DD03606A333
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 03:17:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DD03606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A30DB606A31F;
+	Thu, 24 Dec 2026 03:18:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A30DB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hV9Rtv+T
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-386bd881d39so2160501eec.1
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 19:17:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798082244; x=1798687044; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RTQyLMzeMYfXLfZIdq/Tczb45T8H8bZa55oeyq6mV4g=;
-        b=hV9Rtv+T0c3VpivnkwxdLtHuvou35lbu8FOAeS012yNa7bbQMlKmTu8shV/cZTHP7i
-         EAmnv69X6F4nVKCZB738sF3yyQVrUSs465LdRxA9fKmKIF3PQrQxS4CE4s2nfgQKCLI8
-         XlI8en3bjBcc7xi1cOQPvqcFsjfQ+AXvgI9jvm193RmVBSUNK/M7lJVCwG38cs/UeC76
-         xCf3JgKUXaa673dlVkOkVx/HQA/3tXGkwsnZ23OL8d5b0cp3O+xWR/b7I885cR629Clv
-         Ay+ulfvDTshGWw5cwPkyMLbEvx+ylC9VQJbtjks/e0eSx0zzDd9ZFI3VT2HPLQIVyO14
-         G/sw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798082244; x=1798687044;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RTQyLMzeMYfXLfZIdq/Tczb45T8H8bZa55oeyq6mV4g=;
-        b=Fmiby4L1q0MBa22LtMIAvs8yZx+9zeIpOdjkDh1wjfCfptsJaLhtd5IPI2sCXATI8k
-         rPqxNrwSpL239rJdK8qnixZpf8bZfot60HBRdCtFm1iQ8J6PjMme3SRhPT17RyF+nna3
-         lK75u+5ZC3jRuPcq+/brB4dpEDEpizdARN1W0nr4kLoIVbvG+KIORwxC9S80JW2KFsQ0
-         jMc3MNGnxUMvXKt1lzHVVhxpaDEfBdxGVlwPJ6X9POBrQg6NOO33mda6u+50ZXcLvaXH
-         aKh+ZGvB62Te6VKOgz2xcHwlngwQTRmZ5eUDA+Mq0h/+DyGLIzLQBeqKHEFsD/EmTu0t
-         kxKg==
-X-Forwarded-Encrypted: i=1; AL+hErFwMLQ5haoQ1/g+2nQG67/pfk+s/tLifUyV0Qel56EiMjlzg63lH403lx66mMJHB4TRL1kp/REThcNtXIM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEimlpY4DT0TxvoJw7WjmWTsBc1Wg3BUgc4fw9sV+LR+BncZVLV
-	t5koNBaEifWMmuQAoMhmp4+m3FmuTchtQ4qvFQDJ8DbN9Jn6pEP1ZAI0
-X-Gm-Gg: AZFdTZeap6CJTTDkj0fyElB2toZHRETrQovDWj4QmSiZJoxekPWGdMwNSVfMv6zLLxE
-	3nnQX+3YaCPLzwTLaJkMbGR3y/v4E9T5GBvCbgPcC3QZej2CDy0dR0/Fw6qo6qBejgeW3xeLKec
-	ODYO4Epfe0VM+zizY8d8uD1qJOGaPIFRohPybwn2k+rIluHV16qe0Doe/b972fm+nFdOqfYEuKA
-	cusJVztvza9sOHahzRlw1KlKLQlclIDsev8/XO0gxlRmlkvz1dflE7/rpI2eFb+jO3jU4LJsXlp
-	0ce6mdZfvjVnUbuDV0zANhlGWnH35izL9/1GoveL7jVJIBe4dGJI0xowCH8mgLZiyV8fxuaF/fM
-	spdO8nwFJmIdFDNJrlvLiEzCec7Rn0ni2CVfZown/Twj0uXwQc3DjXi056MRf5Xi4eGq+y6f6lC
-	VYZ+kCZ+uxvKLZoJKIU9lxFq4Fh4pYs3itVcf3X/RrALyujrg8vcf0Q7E0U8oUqDy1iQpheefdR
-	ol+HcgWDkbhrDtYY/YgievVk8z+pVzdbRFCA1lMllD8ewi/nSlJPt5N28zYaGltEgBGu6btINV1
-	6UV3DSSTFMiWgc4IJx6KB+S+h+to4Th6uTvQOu4BJtEpm09AgXvdgUNrpZv8fDHmauehZ/t9JLS
-	txbWfSNdprCXGuYWpMyBhSIE=
-X-Received: by 2002:a05:7300:50a:b0:38a:65f0:2bc with SMTP id 5a478bee46e88-38b27918350mr10438665eec.30.1798082243522;
-        Wed, 23 Dec 2026 19:17:23 -0800 (PST)
-Received: from [169.254.88.66] (172-235-44-97.ip.linodeusercontent.com. [172.235.44.97])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d032063cdsm14846383eec.29.2026.12.23.19.17.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 19:17:23 -0800 (PST)
-From: Taiqi Ding <yinshibai114@gmail.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>, Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, syzbot+ef889e7199356cfa917c@syzkaller.appspotmail.com, linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2] perf/core: Cancel swevent hrtimer on PERF_EF_UPDATE stops
-Date: Thu, 24 Dec 2026 11:17:00 +0800
-Message-ID: <179808222081.19732.17745762154649520677@gmail.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DCWkHZ9J
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798082334; x=1829618334;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=uGCi2QqTOGmP1tDLXKQMBtvdSvuHQ/wGEXv7MoGTy10=;
+  b=DCWkHZ9JQgOBhS3hni7fQQpxhbCszOZnGAjCChyCI26EeAJ2TJeJvOIc
+   Ihlfm0Kiqid9KwPF5syrll9Tk+vha0+UusZVoodFsCDdfeKVmkDpuFi7Q
+   IKu38VijrFRALpNBfqOnQpM0/cW7AaasRcizBRSHQHdcLkHuV/IXDNBJf
+   on0BF4IasWe23ZSOTFE3D6gD/x1HDSWR/zu8QINtb5wDztFpFfbUYXrjV
+   TACc9jRHER5RFyY74+zLzaUjEsZl1WnC3qJvcyaQqIz076D7CqPwBZKkW
+   sC1lOEtK64RwtgKzZ4D+8/tMpfEIf1AhQvjaoon3V3HQbWZBNY89pTDQu
+   g==;
+X-CSE-ConnectionGUID: UyunxbbhSg2CLOIM9tCteQ==
+X-CSE-MsgGUID: ua/agxwjQEuXR9g/gtlbJA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="1097916"
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="1097916"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 19:18:53 -0800
+X-CSE-ConnectionGUID: DbuMLYvxTtiAdOouZPCp2g==
+X-CSE-MsgGUID: YfNYdB4FS5GuKVBYW43eRg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="19588211"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by orviesa007.jf.intel.com with ESMTP; 23 Dec 2026 19:18:52 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xgZLt-000000001f1-0H4N;
+	Thu, 24 Dec 2026 03:18:49 +0000
+Date: Thu, 24 Dec 2026 04:18:43 +0100
+From: kernel test robot <lkp@intel.com>
+To: Ruofan Zhu <zhuzhuzhuzai@gmail.com>, Carlos Maiolino <cem@kernel.org>,
+	linux-xfs@vger.kernel.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] xfs: dispatch zoned write completions from the ioend
+Message-ID: <20261224041201.Sgwnh38K-lkp@intel.com>
+References: <20261223170207.76274-1-zhuruofan.zrf@alibaba-inc.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,128 +83,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261223170207.76274-1-zhuruofan.zrf@alibaba-inc.com>
 
-Commit bc4394e5e79c ("perf: Fix the throttle error of some clock events")
-skipped hrtimer cancellation in perf_swevent_cancel_hrtimer() whenever
-hwc->interrupts == MAX_INTERRUPTS to avoid deadlocking on hrtimer_cancel()
-from the hrtimer handler.
+Hi Ruofan,
 
-However, perf_event_throttle_group() sets hwc->interrupts = MAX_INTERRUPTS
-on every event in the group, including siblings whose hrtimers are still
-queued, and hwc->interrupts remains MAX_INTERRUPTS through
-event_sched_out(). Those sibling timers are never cancelled before the
-task migrates to another CPU. On the new CPU, event_sched_in() unthrottles
-the event, clears PERF_HES_STOPPED, and calls perf_swevent_start_hrtimer()
-while the stale hrtimer fires perf_swevent_hrtimer() on the old CPU.
-hrtimer_start() then re-enqueues the timer before perf_swevent_hrtimer()
-calls hrtimer_forward_now(), triggering WARN_ON(timer->is_queued) in
-hrtimer_forward().
+kernel test robot noticed the following build errors:
 
-At the same time, overflow-driven stops (perf_event_throttle() and the
-event_limit path in __perf_event_overflow(), both passing flags == 0)
-cannot safely acquire hrtimer_cpu_base::lock: they can execute inside the
-hrtimer handler itself, in NMI context when a hardware sibling throttles a
-mixed group, or inside timer:hrtimer_* tracepoints while
-hrtimer_cpu_base::lock is already held.
+[auto build test ERROR on xfs-linux/for-next]
+[also build test ERROR on linus/master v7.4 next-20261221]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-Move perf_swevent_cancel_hrtimer() under PERF_EF_UPDATE in
-cpu_clock_event_stop() and task_clock_event_stop() and drop the
-hwc->interrupts != MAX_INTERRUPTS check. Overflow stops set
-PERF_HES_STOPPED so perf_swevent_hrtimer() stops on its own if it fires on
-the same CPU, while PERF_EF_UPDATE callers (event_sched_out() -> del() and
-_perf_event_period()) always run outside overflow, NMI, and hrtimer-lock
-contexts and cancel any remaining armed timer before CPU migration.
+url:    https://github.com/intel-lab-lkp/linux/commits/Ruofan-Zhu/xfs-dispatch-zoned-write-completions-from-the-ioend/20261224-010207
+base:   https://git.kernel.org/pub/scm/fs/xfs/xfs-linux.git for-next
+patch link:    https://lore.kernel.org/r/20261223170207.76274-1-zhuruofan.zrf%40alibaba-inc.com
+patch subject: [PATCH] xfs: dispatch zoned write completions from the ioend
+config: mips-maltaup_defconfig (https://download.01.org/0day-ci/archive/20261224/20261224041201.Sgwnh38K-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224041201.Sgwnh38K-lkp@intel.com/reproduce)
 
-Also check hrtimer_try_to_cancel() before calling hrtimer_get_remaining()
-so already-inactive timers take the lockless !hrtimer_active() fast path
-without taking hrtimer_cpu_base::lock, reading ktime_get(), or overwriting
-hwc->period_left.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261224041201.Sgwnh38K-lkp@intel.com/
 
-Fixes: bc4394e5e79c ("perf: Fix the throttle error of some clock events")
-Reported-by: syzbot+ef889e7199356cfa917c@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/all/6b287650.17e21be8.380889.01f6.GAE@google.com/
-Signed-off-by: Taiqi Ding <yinshibai114@gmail.com>
----
-Changes in v2:
-- Move perf_swevent_cancel_hrtimer() under PERF_EF_UPDATE in
-  cpu_clock_event_stop() and task_clock_event_stop() instead of gating
-  on !in_nmi(), avoiding self-deadlock on hrtimer_cpu_base::lock if a
-  timer:hrtimer_* tracepoint throttles a grouped clock sibling.
-- Call hrtimer_try_to_cancel() before hrtimer_get_remaining() so
-  already-inactive timers take the lockless fast path.
+All errors (new ones prefixed by >>):
 
-Note: Antigravity/Gemini assisted with root-cause analysis, addressing
-the Sashiko review findings, reproducing the warning in QEMU x86_64 SMP,
-writing the fix and changelog, and running the verification tests.
+>> ld.lld: error: undefined symbol: xfs_zoned_end_io
+   >>> referenced by xfs_ioend.c
+   >>>               fs/xfs/xfs_ioend.o:(xfs_end_io) in archive vmlinux.a
+--
+>> ld.lld: error: undefined symbol: xfs_open_zone_put
+   >>> referenced by xfs_ioend.c
+   >>>               fs/xfs/xfs_ioend.o:(xfs_end_io) in archive vmlinux.a
+   >>> referenced by xfs_ioend.c
+   >>>               fs/xfs/xfs_ioend.o:(xfs_end_io) in archive vmlinux.a
 
- kernel/events/core.c | 32 ++++++++++++++++----------------
- 1 file changed, 16 insertions(+), 16 deletions(-)
-
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 466f76ba5..ce390759b 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -12537,20 +12537,18 @@ static void perf_swevent_cancel_hrtimer(struct perf_event *event)
- 	struct hw_perf_event *hwc = &event->hw;
- 
- 	/*
--	 * Careful: this function can be triggered in the hrtimer handler,
--	 * for cpu-clock events, so hrtimer_cancel() would cause a
--	 * deadlock.
--	 *
--	 * So use hrtimer_try_to_cancel() to try to stop the hrtimer,
--	 * and the cpu-clock handler also sets the PERF_HES_STOPPED flag,
--	 * which guarantees that perf_swevent_hrtimer() will stop the
--	 * hrtimer once it sees the PERF_HES_STOPPED flag.
--	 */
--	if (is_sampling_event(event) && (hwc->interrupts != MAX_INTERRUPTS)) {
-+	 * Use hrtimer_try_to_cancel() and only read the remaining time when
-+	 * a queued timer was actually removed. Callers only invoke this on
-+	 * PERF_EF_UPDATE paths (outside overflow/NMI/hrtimer-lock contexts),
-+	 * while overflow stops rely on PERF_HES_STOPPED so the callback
-+	 * stops on its own until event_sched_out() cancels any armed timer
-+	 * before CPU migration.
-+	 */
-+	if (is_sampling_event(event) &&
-+	    hrtimer_try_to_cancel(&hwc->hrtimer) > 0) {
- 		ktime_t remaining = hrtimer_get_remaining(&hwc->hrtimer);
--		local64_set(&hwc->period_left, ktime_to_ns(remaining));
- 
--		hrtimer_try_to_cancel(&hwc->hrtimer);
-+		local64_set(&hwc->period_left, ktime_to_ns(remaining));
- 	}
- }
- 
-@@ -12608,9 +12606,10 @@ static void cpu_clock_event_start(struct perf_event *event, int flags)
- static void cpu_clock_event_stop(struct perf_event *event, int flags)
- {
- 	event->hw.state = PERF_HES_STOPPED;
--	perf_swevent_cancel_hrtimer(event);
--	if (flags & PERF_EF_UPDATE)
-+	if (flags & PERF_EF_UPDATE) {
-+		perf_swevent_cancel_hrtimer(event);
- 		cpu_clock_event_update(event);
-+	}
- }
- 
- static int cpu_clock_event_add(struct perf_event *event, int flags)
-@@ -12689,9 +12688,10 @@ static void task_clock_event_start(struct perf_event *event, int flags)
- static void task_clock_event_stop(struct perf_event *event, int flags)
- {
- 	event->hw.state = PERF_HES_STOPPED;
--	perf_swevent_cancel_hrtimer(event);
--	if (flags & PERF_EF_UPDATE)
-+	if (flags & PERF_EF_UPDATE) {
-+		perf_swevent_cancel_hrtimer(event);
- 		task_clock_event_update(event, event->ctx->time.time);
-+	}
- }
- 
- static int task_clock_event_add(struct perf_event *event, int flags)
-
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
 -- 
-2.47.3
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
