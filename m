@@ -1,136 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.232.182.235
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798145272;
-	b=jeLs34Qv9yD/Fu8/2DJ4q/wnmrHFQjXSi9x/8wcfqETwt9RBUoq9gR+/zjMfJrJljWcM
-	 U84fyuVsCeVkgUFDJ8mkl8J6AkIFszfdOhAmcUGVRQa0zJaILeMcaPRnWyH7oKui4ny1X
-	 t+hY61ngUtkgDzXNemjLzsYuO+8il9jhDDbWZQjDLq6ih0zDaY1OCgtViUrShXJjrVA94
-	 wK+3owvfpy2BIkzhPbOIT9deiSIjYhCGgowZfE6LMe61RsOa7BxBYVgJ9xUA5PCuLH4ke
-	 qyUssGSt2mYb/fsculJpTaAvDcjPKBplVsSVHMtkHMi8oyRQew3JWjDHvmVeqqrHREA==
+	t=1798145470;
+	b=M2eFSBayWdlFBUcXc5htBKmRX1aVzBl+F5q+61+YAMMabLra2jiaQgTAfKEBt+BlCzSR
+	 nzJP783cBLm1hLwdhGJEgWau2l1DKTurWA4BLEirNfJSbgFvMKCrflNJUs5j7RfIccVUK
+	 4+ju4lEpiGDJwd024u9o+kYx1hP12vN4cQmF7arVpt7dO5M+/ASIWLWhDaYBZpibRwyy6
+	 ywlfJzel7AlKwTWV9M5AXxTaWfXfBT7WfNh2CoFMDAo8A7FlTUFEBnro6tElWz7YJoWjg
+	 u6dF7e1ZjqjivGmaeqeR0bMtsAoGnK2X6qczRYYm6Bkq8ldrrRntzX25vzpxgTrZU4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798145272;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=ZvovoAt1aFo0f5Nnu3FmKjWbgWW7GSr4QDG7RFicMvU=;
-	b=ouoRucWpqvU/166kZHwJmfkYAHlOxaiYmjKVPXfbSuGy1L20gQpSF355gx+Ip6lDBvBJ
-	 wNY9gomWdZFtKEuk7NUp8Vl88xsXb5zL4EQ1ECkacL8X2mtfWef75SyzN/3CUGLtG7otI
-	 9w+XV+gQAAsVIyXxuRbgNQ12wGYuk0cX5gAQgsKqK+Xypl+QUp20V9o23Psovz36LzWUL
-	 qZTlTb3oj14LccZQ+pihUOKCZL4AnLCwibE16/k4p1shjKxvsr0mE5veMBbE0Ihu39LV2
-	 lxZ3So3+KNVIrNndm/9S6ErwPaFjkUUogWBbEX98BN3fQSo1N/isb/gGphAzR9N0p9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798145470;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Get-Message-Sender-Via:
+	 X-Authenticated-Sender:X-Originating-IP:X-Spampanel-Domain:
+	 X-Spampanel-Username:X-Spampanel-Outgoing-Class:
+	 X-Spampanel-Outgoing-Evidence:X-Recommended-Action:X-Filter-ID:
+	 X-Report-Abuse-To:X-Complaints-To;
+	bh=HdLBTngW/MJ4ya1EIWXdDiLVzHYbKsFT0aIbCN7nStw=;
+	b=3nIEqZ84DCzzM6UzqKDcTN+orM95mCA9pn0oz+NSElvz5010+UcyBTz/yMCHwZvSpQ+Y
+	 z24lrsDrlKhTs+HKv7tsq0dIYbRO7Lri9ypjifIgTQPxqhEGeFhJa3vxbs11k4dv82Y4X
+	 QcHncULyzCn/cOoiv+kMBW9xLFGmiFpt3A9MqZIq5xNjvzdfFWNt2/TUSKSQWKj4SALYp
+	 /27BUKn1NLgi2Q5bACyIJ1/zfhyD2tI7fSDYneSt8d6v8e3hiGThp/qx3CdTG2uGYR/E8
+	 sO62JILWRvLpRO3sNmXC3W/gYMaWSM5E16ikQ85E5bjrExPrryD3rPEq4p2VmNHsj4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dubeyko.com;
-	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=iUz8C1NK;
-	arc=none smtp.remote-ip=209.85.128.179
-Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=kognetwork.ch;
+	spf=pass smtp.mailfrom=kognetwork.ch;
+	dkim=pass header.d=kognetwork.ch header.i=@kognetwork.ch header.a=rsa-sha256 header.s=default header.b=CDReNEZM;
+	arc=none smtp.remote-ip=46.232.182.235
+Received: from out26.tophost.ch (out26.tophost.ch [46.232.182.235])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FC9B606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 20:47:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FC9B606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB6BD606A31A;
+	Thu, 24 Dec 2026 20:51:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB6BD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kognetwork.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kognetwork.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=iUz8C1NK
-Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b8fd3018cbso28066837b3.3
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 12:47:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1798145270; x=1798750070; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZvovoAt1aFo0f5Nnu3FmKjWbgWW7GSr4QDG7RFicMvU=;
-        b=iUz8C1NKZ6mSZMDcAQce4bUneTmPjDEgxBr4lx8OmpPW0Xv/yuxdJQ+LL/4OmXwpZx
-         S6v1GGX3jO4QK7Nhn/o+4FHTHeZxczMnH6kRgV7UeVJYRBFcKnNqEtjJLmnL5gJPcURN
-         RX7dRKFwIQFK3j7aFoAcCpj0ovEgr57pG4dBISNp4UREFU9fWla9g9QHSJhN3coSa48j
-         Tzpq5bQ7/Xw4DN9i2p89HHmeF8usN8409Eiwo69scK0tZ+b9A997yThKhrZ+S89zLj2d
-         fw/G//27nnyNdwr62zJAeYdWOp2CnYFzIqAzvPEzLChvIZbjW7WNe93DGGHdxy+BXyxi
-         uQtg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798145270; x=1798750070;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=ZvovoAt1aFo0f5Nnu3FmKjWbgWW7GSr4QDG7RFicMvU=;
-        b=tkBzWdS7rH6rIcywk4mB+A5q6nOkzyCZna8zFWips5l47j8LX4+jdVEcSUdWr/zx1B
-         Hes2qMn4PLI9vYUrAF1OvtW9nuTE9cErB54MGwkKsBUW3jq4NOQqRuhF6rfRASa0pI6U
-         mXN4MYtFSWlIPkStkslYC/Lfu/AKNwzuCICrfHGg54lna+t3YQLsxqSSuueu6N1p7P6x
-         iMBj1LYxxmvTuDjaJ0HjtBhQmPhgq8jeimomi29r7nFdb2NGv0Hi20c3CJnmFKom5mGj
-         byJqlFxNkAt9X2lRs0Vwr+uwxdyKkRKmNk6+qN1AyB9k2xZnc0Y7yJSwCIj7q7ua2MH9
-         hWiA==
-X-Forwarded-Encrypted: i=1; AL+hErHuduigFZs99FoxR1sZjybclNKUWqJEsdur1lK258j7sImB1vMNOqHZS+JZdDB1JlxCg7ZjbO75X9O4yd8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHFPlPleCLTj6kwqo7sT/ZzsVBR2lpMGzqbOmLwWKX19aLYM8xO
-	ip+G1oY18q4/g7b5HdNIuNi8LcoYQPhodbqN5BcHPPelTCOdJWH/Gt+D+F7lc3COtlI=
-X-Gm-Gg: AZFdTZemTsUHGjx0ECYon6OwnAYZl2IcDeX+oZgOwEcr/QQkqqcbtVeLTKCYJPM2ea/
-	ZFEgt+33X3PybO81/8YcOJYMUDNpZmlFgdMnfFgpPlyzQ2/+Blmbwn/AdyORB+qPic1vWT7q9DV
-	dGk0lnjQAp59Us8XQ6bjRvxD5ItN47QJ/TjJNV86/oSUVaOAfI6W2F/mIaxd/HnT6PYSnCw6QLv
-	7y9lMhbTUjn/PAud03xIqNJV6o058MTFbTn7Br/qstXxDKbq4neNScwApijF4vfkUSQHJLVRaNe
-	uq5j+7vFNhJgZb87Lgqf+ZoMMQi2z9uZBcfnYsq0ObrELBdfVu99xL+2MGY2yD8MhDEz9804W0x
-	w1/uwjnM8Hg+2uT7X7o6FH1Mg303bfusCWUR0mOWS7cvfdFjyVpqI+MyCGMY23cKVXBfjg/wYt6
-	XFCP8aWAjyG/wNCKivrOG5U0aoGdDPce7DLwfuJ7B8U0IvEy7x/YsDA3tZnexkfQrseiOOApB+x
-	nTh6R5d+PwX9VuMiLSAAUa4RA6P4nSdvfwufhBK0ZZawpJviDQzhNQsqjeDi/mD6zIklyFIV44E
-	7yTr1iJXoW6OpayAgOJ5tOW7McfK40a1y8tm7sr/wicgWCu2bqLfoE7niuN4nrZgrAIehXr6v4S
-	ZODoJQ+L1bwBBWSj1Z6NMfTIkd9KcLvlCOYgHqKSou9dER/Ejf+obRDpuxeUvriiCVwl2INIcfe
-	QLHY5SRRAVxZcLTc9vUurgmlyeZO+BKNlKk3eOizs1
-X-Received: by 2002:a05:690c:3588:b0:8b9:3d80:5505 with SMTP id 00721157ae682-8b93d805d4emr9603647b3.57.1798145270343;
-        Thu, 24 Dec 2026 12:47:50 -0800 (PST)
-Received: from ?IPv6:2600:1700:6476:1430:95d9:7534:f9c0:a9e0? ([2600:1700:6476:1430:95d9:7534:f9c0:a9e0])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b903e13000sm58310087b3.43.2026.12.24.12.47.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 12:47:49 -0800 (PST)
-Message-ID: <defdab3b829681cdcaea5db51f69e70f3b648f2e.camel@dubeyko.com>
-Subject: Re: [PATCH v2 04/10] nilfs2: reject directory growth beyond max
- file size
-From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: Nikolai Dokutovich <ndokutovich@gmail.com>, jack@suse.cz, 
-	konishi.ryusuke@gmail.com, brauner@kernel.org, viro@zeniv.linux.org.uk, 
-	willy@infradead.org
-Cc: linux-nilfs@vger.kernel.org, linux-ext4@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org
-Date: Thu, 24 Dec 2026 12:47:48 -0800
-In-Reply-To: <20261223225121.304-5-ndokutovich@gmail.com>
-References: <20261223225121.304-1-ndokutovich@gmail.com>
-	 <20261223225121.304-5-ndokutovich@gmail.com>
-Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
- keydata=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
- NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+	dkim=pass (2048-bit key, unprotected) header.d=kognetwork.ch header.i=@kognetwork.ch header.a=rsa-sha256 header.s=default header.b=CDReNEZM
+Received: from srv21.tophost.ch ([193.33.128.221])
+	by filter4.tophost.ch with esmtps  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.94.2)
+	(envelope-from <benjamin.aregger@kognetwork.ch>)
+	id 1xgpm3-00HXAi-7M; Thu, 24 Dec 2026 21:50:56 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kognetwork.ch; s=default; h=Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
+	Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=HdLBTngW/MJ4ya1EIWXdDiLVzHYbKsFT0aIbCN7nStw=; b=CDReNEZMagWF
+	5wDGSWdvSxiPEsWDTeLiSP/RCclIuRm2WYcohatPGboVpJVvSgZsuexqHQLXcGmtw1wdykhsKE3lX
+	VsZO4nDgWpy5dmm+sBwPew0z00PqLNKs/dsJDd9FdUIaiI/ewUPZ1gx+UJi2xGXOmkPmcFWIzDqAZ
+	kf1D6eXaB0GZ5EdfFdGBsHp9MYwf5fdLqvvxtoNLPAYKKS/NVzhH+RqA09jcSpXxI8RhrTgxbxGoC
+	WG2K/Yy0pTsWCWYX7x1mPUHu06knHz8dgB5N6ITww6mY2ZptoHBSFC1XUSYDq6Wz2RMknzU96Lv0Q
+	F88Mm/GLd9bAsQm/VLPBYA==;
+Received: from 31-45-239-77.dyn.cable.qlnet.ch ([77.239.45.31]:35826 helo=kognetwork.ch)
+	by srv21.tophost.ch with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <benjamin.aregger@kognetwork.ch>)
+	id 1xgpm3-0000000CgMx-2cwu;
+	Thu, 24 Dec 2026 21:50:54 +0100
+From: "Benjamin Aregger (HESS AG)" <benjamin.aregger@kognetwork.ch>
+To: Oliver Hartkopp <socketcan@hartkopp.net>
+Cc: "Benjamin Aregger (HESS AG)" <benjamin.aregger@kognetwork.ch>,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Luca Niederhauser <luca.niederhauser@joluna.ch>,
+	linux-kernel@vger.kernel.org,
+	linux-can@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH can 0/2] can: vxcan: fix can-gw routing across network namespaces
+Date: Thu, 24 Dec 2026 21:50:43 +0100
+Message-ID: <20261224205044.1049870-1-benjamin.aregger@kognetwork.ch>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <c589afaf-7ace-4055-b2c8-2dac4bc6bae7@hartkopp.net>
+References: <20261223182614.3041744-1-benjamin.aregger@kognetwork.ch> <c589afaf-7ace-4055-b2c8-2dac4bc6bae7@hartkopp.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -140,60 +85,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Get-Message-Sender-Via: srv21.tophost.ch: authenticated_id: benjamin.aregger@kognetwork.ch
+X-Authenticated-Sender: srv21.tophost.ch: benjamin.aregger@kognetwork.ch
+X-Spampanel-Domain: smtpout.tophost.ch
+X-Spampanel-Username: 193.33.128.221
+Authentication-Results: tophost.ch; auth=pass smtp.auth=193.33.128.221@smtpout.tophost.ch
+X-Spampanel-Outgoing-Class: ham
+X-Spampanel-Outgoing-Evidence: Combined (0.03)
+X-Recommended-Action: accept
+X-Filter-ID: 9kzQTOBWQUFZTohSKvQbgI7ZDo5ubYELi59AwcWUnuWUoPxtBqwHzGbiFV/2ZNcJQvj6X3iSsRHK
+ RPPWkCMCRyu2SmbhJN1U9FKs8X3+Nt2aQQDG4BVFQIZ+h3dYT7MVweOcyCSJZDKiCsPrV9jkop2/
+ +AJSVqYhC5zCcEuiAMUi3pRsomZ8tQ9H3ltTDcs/BMmyNbDn7R5kilAhwr3KtFb3AgNUGvQRnUF+
+ Lycvfx+SVUSshQka8VpEeqGYZUq9IuPUuyX6wbufSMbHCR2n0YhSnw9YyoGHx/ukuag1WKDMhj1H
+ nM8x8t5/j4Ow4ZuDx+HXNdUmkiGmW/r5/KmoLL0ZFs7AIGlqJcSMQo9hh7ZMxlWmNvECMW5x4ZlZ
+ lIP/fSXnG9UVGwwG3TVan7mvtuGUA53b3S89drsuiZrSO2Hj0TvULrjrcF24gWPBh5YK22jtumxu
+ Wd2gDNwtl2L2CrXqm+xza7GH9uhVXdPzQBlOxk0kSvbQRBrw+NMG0eiM0tg9OMo7ofRjQlRaV/Qk
+ x32QgmpamQdvoSGtf4pAUPIjvWgaTiQNwdq+J6ZoZjK3beQq1sla1DX+IAwhb/ZBgzdgXRkNeFX+
+ g84bmAMKPUAdppT9lvbvmoHXGpx+nFAzZppIg2vYc2CN6NUiczeswTuYxgT/sBDqzMEgHxyGJzSL
+ p+XRDDsDmUAtr8Vr+5isu5DIV961Kv1hpp39Vrf9krS9n7EUvqcNESbchDRq8HTRYv+LNKEag313
+ NHswJIvavCrJPmnnTHzVkpybMK7ZTQEHilQeNTxq8tm5gGJVdbgapOn76xJ5aH7Sqzhw3D7sZeNT
+ jsBsAVsSDBdIyV30cjiTn8yRL2/Uf5HMw6Jqki0amUdylUIKhf3z2GAHxH7IM/t1WfN2exV9+AQL
+ YH4wBHrCPUK0o95GeSSFockJEJPSI1VpR6byWhIRuDXo7tbR3Mx5f9DbSzNtE7ZOYtAFFUokCV70
+ f8tN39lUlCt/NpQRhEV6PK+8oGuWmsDrfhhyiwQzKw+6v3CaIMG6s7LqJPTI+qdArPTiTohCmEME
+ wFNChZEyVgTwUp5znrL2Bp3n3Jfq+RawcQGACGWREeypOM13z1C5GBsC/pqtKl/We/Dqq+yW9MbM
+ MCtQshI8ALFVrj2rWut/yyQ7acs1+fcLT36m+UeFXprlCOm3BAEbJtA99D6cTD+qJhGLcExMb//V
+ 4rJFTc1QvTUKV/W72iE8eiqxvmtPRyYwzPLk2qowhmEjjwzv0D9vj/FZtElAvGTOXMNwWUxBD3wl
+ V4OEmwalKR0kcVrBcyOHw2grGudebK4/uxmVscHLqhBTxiHjGhfm
+X-Report-Abuse-To: spam@filter1.tophost.ch
+X-Complaints-To: abuse@filter1.tophost.ch
 
-On Thu, 2026-12-24 at 01:51 +0300, Nikolai Dokutovich wrote:
-> nilfs_add_link() appends a new chunk at dir_end without checking
-> s_maxbytes.=C2=A0 With the fixed dir_pages(), at MAX_LFS_FILESIZE on 32-
-> bit
-> kernels dir_pages() returns ULONG_MAX, so the "for (n =3D 0; n <=3D
-> npages;
-> n++)" loop can reach the page at EOF (n =3D=3D npages) and append a chunk
-> there.=C2=A0 That extends i_size past the limit; on the next call
-> dir_pages()
-> wraps to 0, so the grown directory is treated as empty.
->=20
-> Refuse to append a chunk when it would make the directory exceed
-> s_maxbytes and return -ENOSPC.
+Hi Oliver,
 
-It would be good to mention that this check also ends the
-"for (n =3D 0; n <=3D npages; n++)" loop when npages is ULONG_MAX.
-Otherwise, n would wrap to zero and the loop would never end.
--ENOSPC is consistent with ext4, which returns it when a directory
-reaches its size limit.
+On 24.12.26 13:16, Oliver Hartkopp wrote:
+> thanks for tracking this down and for the detailed analysis and selftest!
+> The can_iif fix makes sense to me. Some comments for v2:
 
->=20
-> Fixes: 2ba466d74ed7 ("nilfs2: directory entry operations")
-> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
-> ---
-> =C2=A0fs/nilfs2/dir.c | 4 ++++
-> =C2=A01 file changed, 4 insertions(+)
->=20
-> diff --git a/fs/nilfs2/dir.c b/fs/nilfs2/dir.c
-> index 30e2ffc13a33..cfb51aeed3e4 100644
-> --- a/fs/nilfs2/dir.c
-> +++ b/fs/nilfs2/dir.c
-> @@ -509,6 +509,10 @@ int nilfs_add_link(struct dentry *dentry, struct
-> inode *inode)
-> =C2=A0		kaddr +=3D folio_size(folio) - reclen;
-> =C2=A0		while ((char *)de <=3D kaddr) {
-> =C2=A0			if ((char *)de =3D=3D dir_end) {
-> +				if (dir->i_size > dir->i_sb-
-> >s_maxbytes - chunk_size) {
-> +					err =3D -ENOSPC;
-> +					goto out_unlock;
-> +				}
-> =C2=A0				/* We hit i_size */
-> =C2=A0				name_len =3D 0;
-> =C2=A0				rec_len =3D chunk_size;
+thank you for the quick review, for the patch and for the test script.
+They made v2 easy.
 
-This looks good to me. It is reachable only with a directory of about
-16 TiB on a 32-bit kernel, so it is hardening, and it is fine without a
-stable tag.
+> Please move the hop counter reset into your new if statement. The
+> can_skb_uid reset can stay unconditional, as it is not related to the
+> loop protection.
+>
+> This patch (against mainline, replacing your patch 1) works for me and also
+> addresses the Sashiko review regarding the lockless accesses to the peer's
+> network namespace and ifindex, by using dev_net_rcu() and READ_ONCE():
 
-I tested it together with the whole series, see my reply to patch 3.
+v2 takes your patch as it is, with a Suggested-by and a Link to your
+mail. Tell me if you prefer another tag.
 
-Reviewed-by: Viacheslav Dubeyko <slava@dubeyko.com>
-Tested-by: Viacheslav Dubeyko <slava@dubeyko.com>
+I ran your script on kernels built from the net tree and see what you
+saw: three failures without the fix, the frame still looping with my v1,
+and all checks passing with your version, where the hop limit check
+gives 1.
 
-Thanks,
-Slava.
+As a consequence, jobs on both sides of a pair in one namespace now
+share one hop limit. I tried bus0 -> enda, endb -> bus1 with the default
+max_hops=1: before, the second job handled 10 of 10 frames, now it
+deletes all 10, and with max_hops=2 all 10 are forwarded. A private hop
+limit of the second job (cangw -l) no longer applies either, as can-gw
+only looks at it on the first hop of a frame. This follows from counting
+the hops across the pair, so I take it as intended. The commit message
+says so.
+
+One more thing turned up in the tests. It is the same with your version
+and with my v1, as it comes from setting can_iif. A frame that leaves a
+namespace over one pair and comes back over a second pair is a new frame
+when it returns, because can_iif is then the peer of the second pair.
+With p1 and p2 in one namespace, their peers c1 and c2 in another and
+max_hops=1:
+
+ - bus0 -> p1, c1 -> c2, p2 -> bus0: before, no frame was sent to bus0
+   again; now 10 of 10 are.
+ - a socket on p1, c1 -> c2, p2 -> p1: before, the frame stopped when it
+   came back to p1; now it circulates.
+ - bus0 -> p1, c1 -> c2, p2 -> p1: the frame circulates before and after,
+   as the hop counter starts afresh in each namespace.
+
+So a circle through two namespaces is unbounded today, except where the
+stale index happens to stop it, and with the fix that exception is gone.
+I take this as the consequence of a clean start in each namespace and
+say so in the commit message. Tell me if you want it handled differently.
+
+> Please mention that hops are now counted across a vxcan pair when both ends
+> are in the same namespace. The sentence about every crossing resetting the
+> hop counter needs an update, too.
+>
+> Please also move the QEMU details and the list of tested versions below the
+> '---' line.
+
+Done. One short paragraph stays in the message that says how the problem
+was found and how the fix was tested, because the netdev rules ask for
+that there. The setup and the versions are below the '---' line.
+
+> The remaining race reported for patch 1 looks harmless to me from reading
+> the code: the peer is closed before its namespace and ifindex are changed,
+> and netif_rx() drops frames for a device that is not running.
+
+I read __dev_change_net_namespace() and enqueue_to_backlog() and come to
+the same result, so v2 has no IFF_UP check. I also moved the peer between
+two namespaces 300 times while frames were sent on the other end the
+whole time, on a kernel with lockdep, PROVE_RCU and KASAN: the kernel log
+stayed clean.
+
+> For patch 2 please have a look at the remarks, especially the late
+> 'trap cleanup EXIT'.
+
+All six are addressed in v2. I answer them one by one in a reply to
+that mail.
+
+> If you like, you can also add a test for the hop limit with both vxcan ends
+> in the same namespace.
+
+Added, modelled on your test_same_ns_loop(). It also checks that the
+second job deleted the frame once, so that it cannot pass at max_hops=1
+without the frame having arrived. I added your check of the fresh hop
+counter in the other namespace as well, as that reset stays.
+
+v2 follows as a new thread. The selftest, the texts and my answers in
+this thread were written with the help of the AI coding assistant Claude
+Code, as in v1; the details are in the cover letter.
+
+Best regards,
+Benjamin
