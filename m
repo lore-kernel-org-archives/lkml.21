@@ -1,79 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798134657;
-	b=EBaWxmTnCQ99AIm5lJt9yNZ3flSbQxfjDb0YZ2lUxHEyJ6SZ1ihb5tuFLP+iZtnb1upu
-	 CbwsRe+zD9YVx9gaj9n0DtwU+VccE3XDghRbz3QiixK1dMvAsOBURkxlvu/GJFdInDq1q
-	 ADUDsjPJqEdfmYnP22o25QONetNY2rVS+grQSzai3MKfpfqwTIbjGHgLoT5iuIDOmRtxj
-	 PzrTIN7gnUS1bnIw0JehVQ5XR7dUFw9aVzr0AcxWrFQXd4mvm01ABMq7PeegjgN7v7A+4
-	 csbVCFL+f9EB4uiw9DKFe6bSDbBFh9Z3VN2YKDSTzWumFimPKKDxh2WIjB5t6tziGVA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798134657;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bVB6hgG0YlBb26a0wa8slhbIjHg2COea3tkGvKdqm7w=;
-	b=fO1phOvMl4gHc1686JRpAB11okFeKJRlrvq/2SuReqB8z+36SdgjdirqSWWxnm0HH0++
-	 X/D9Vv1jommw/7mU8lrMBzrQo6kyEQw0p47T/vT7/e8qh/nS9MCvS6rWmU5pAcUTYGQRu
-	 bRQXesKcz89dOSC1ChWplse0R/TRKZvOM6FKW2yq/uhndCHLHG8nZSsw6VyMQS0QhZlmg
-	 0i9KoAMnx4yJO4Rzljg5hviW8NpDVa4x0F3bG53XKrgWjVLTLyxXcyqveVTc3SqmMmHzI
-	 Gv8tibk3Q7yOAiap64GEZbpmEalvM4u8hO681ncnN/I9zB6IlciRuzoB+ms6UdAf5MQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T92PsoDe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6A80606A338;
-	Thu, 24 Dec 2026 17:50:57 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T92PsoDe
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798134657;
-	b=ezWoPdRLicwiIsDg5V2jY51oB2jxFMy4altWbBd7GupG4MBEqUj1w/FRcyzOX/2l95OY
-	 ig6V1q1MBOU7SwVc3hlp2CLbXJs9AwJu8U/8mwRPWXd3+OOmM5wIndkIssHfoKdAEBCXw
-	 Sket4UIs74ujP78+RT6J09wucKeSAisFjFYIu/uBajGFrrdD839yscu56jyQVBgmx1+vS
-	 oUHaenOKM0rOm/DWctA46/UcFWYdcyGwviLCpHNt0RiaaZp8D1J03+Umi8FNW0gTzgvLg
-	 ds1V4StFL2PKM/TiJgvWBmWQA5srllf5gIbvwhcpyzOo563GoaTJl7OU9DPnfGgUhMg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798134657;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bVB6hgG0YlBb26a0wa8slhbIjHg2COea3tkGvKdqm7w=;
-	b=CJwBJJP1OPYHTXkJXdHU4NPRwAL0KOzjy/C8JQLXuVPLFoPWv44558GFhuttQXUAi+n6
-	 1hdxVBNkiKawTNgjK97Usb1dsCg3XR5DGQ5dPnoYTdRsEuJWP703CU14mjl/PiPaEm5x8
-	 xeWOlyVJKf7oC5IryXUX2f44gGe/h1k/QMSO4Xbt+W0jYIyGHf0juysvztrXT3F5mtUZa
-	 uI2iHQ0DXfo1YVdHvEWhUX+GilPCv/5XIOckrfQ8zqimK7s+yIig8Z21qUKKmxspvrVbl
-	 X2ynwk7v4khvD8yVYYkpYeouGyEI5VjFV/d6Eppgrgg2JgQPu3fg0VLcJcn9EVnLoZg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798134920;
+	b=oNOgt/ssjSkKq2B9NEJWjwY9vN4RZCqpym9Uuz59yasG4MP2y5oUXNJhSMJ6N9CqbZFp
+	 1IBba/DJyOIX2f7CzM88ZYqVR5KPHZLK2EP18nqY2cSy/AeVo59IYZ5PI/vuJTFVsLlhF
+	 EXzqFOsKcxj3tJpRN+yvEZ2Ciwvgdizmlro7ssiuGKHqZLeXm3zO4bcarg6EMO1Rr2vWr
+	 jMXOIQOIbCWvJg0uMtP3rnzClt2/jFsblA3YsEfuEopRgZHMyHKmq9ZM9MSXoR2rXgTF3
+	 Vnjf9RTjJEjDXDFinTVblL6DhG275+ND2k4OERk4Ca+ai5WsniXHDZFu4GCoLTfiU5g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798134920;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=u1ulydvb5BewPepE0xwVqLOKL/IWZx+QRj+Cm/ds66s=;
+	b=Jz0MjiMSkHsx0auIVeLOVCq7B2HjyN4jYa7WxqkV59PjlSynuVQQltErNCkoHoH9FdeZ
+	 gI0H5O91vnS1K1xdBSPJE/IstWohrYEdZrqsYuy0r71+OiHfA8eLFpH1AUdmX0pkVkCRN
+	 L2+qOBd0rvlZURT4q4DwFlHE3VOY6UAqXxPNBxxjsgfvx13v97oHxI+8kqEgF4OjY4OYd
+	 uxk0aprIy443jR4qpBts60QwDs89QtXHFIyxBZIhv/gN6Gfyu7VizCXdemw+MhDRoMHhg
+	 7JOulvttxbKg6tRqmbMvSQAtSpZI0ZwMtCeY1n2DkrCy9r8mkyrGl0NgCyNwZMobKVg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CeCDSraM;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D23361F000DB;
-	Thu, 24 Dec 2026 17:50:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798134657;
-	bh=bVB6hgG0YlBb26a0wa8slhbIjHg2COea3tkGvKdqm7w=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=T92PsoDe17n5Q0sEOAgX1+QVN7jhLw79tQymsyqR2oIhgDltEtiSvnXA6ILpBKn5p
-	 3RObInNqH8FIR8hB3I2OuCHOjXwFG3H98Vml4n8KvRDySiWcE5mQjNzZ2rSj8dqOiD
-	 fR2GPQyWxs3TbVhRTXks+tBcWe8UnNnSRKXIwQucPuYbeYiy9XP7GE1WM/e1ZS2Gn4
-	 MroTxzaH6PPJQJKPwiZHxeQc4E6g7Y0eWxAG9AZGzziMSzqUuIvPngDIDSZg+FHjwV
-	 jnTd2C3S25TG2fRjTYE3jAnHJVZdCIGCCnmtbRJBtFIwGJPhKBLrtyKC19i2INasA6
-	 5sYoUmckiWu6g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 62FC757653;
-	Thu, 24 Dec 2026 17:50:56 +0000 (UTC)
-From: Ahmed Abdelfattah via B4 Relay <devnull+me.ahmedabdelfattah.dev@kernel.org>
-Date: Thu, 24 Dec 2026 19:50:54 +0200
-Subject: [PATCH 2/3] KVM: selftests: Test restoring nested VMX state in SMM
- without a vmcs12
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F32B606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 17:55:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F32B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CeCDSraM
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8e9cec84da4so2082581b3a.3
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 09:55:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798134919; x=1798739719; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=u1ulydvb5BewPepE0xwVqLOKL/IWZx+QRj+Cm/ds66s=;
+        b=CeCDSraMz0+FaasSrX8DftLpu/Q8xVhyxJvHeufKPfU9A2Fs5HOk7WP2FFWxi+sdSY
+         ndlvmWFBN9o5ngNO0xr6QY66hJJVyi2/0VYQwxTeUR3z1PExUNd0jZSfwzjWzpARnkQO
+         A2SgblR7I4XBIasIc6mXEfQ3BtT0JdwXCpwphBzYUxHEbOUn83T/HLhvq/R+05vsm/Vm
+         C8wWulN17ylEYEtsm5FhnLbsUWXPvQ+wv/usNiCV7c+qe25SFwz53TInDsMo9icrnIBL
+         CO9uWA2JZlwE/ea2J4WGGC6pfVrypdESmip+AUz5T22YfmT/FGmT6LCZUKkfkw/OPcoW
+         dPCg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798134919; x=1798739719;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=u1ulydvb5BewPepE0xwVqLOKL/IWZx+QRj+Cm/ds66s=;
+        b=BJtbGNkq1hC4VKstjG4gSUp7UZbWi3Ycyxw4ym6DsLMWfLR+g9o0Wq47taz5gm4qsM
+         EheiDEglmXcF+Xw9xTUq4oTKJxtSnDnYgUL6CWT/wZSSYSx7XsHacb7kcB+dTIiWYLUk
+         u/sdveuotyB352kCS6nop2CJL5r7B7AI+ApiCpKlMslX8R25Z4c/fuIFLlif1Rjcippl
+         H7Rhzi8Ea87vRaxV4N8iWyn252qBvs6U8pkGXGpIk3PCrwyCU0CanEJFGomTbHHFVxfo
+         Z340EAf6KzGyGJ9Mhmcad7+bMC1INAqf9jru9VISijUGIc+qpwQSBCEy9hc6sTDZf4lz
+         qLzw==
+X-Forwarded-Encrypted: i=1; AL+hErE0Gv5F2KN+WFR7O8oNLXDeSPQxMwrA4m1BHcaIFRe6b6+POA4eP/eaVuL+690vM1MOThMSd3ssI0m8yps=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGuEDg9r9qYNbEoRslfdsU4nGd5TtQg42neV6U6YQQiKN6AUqEo
+	4kC/lgWtC4+9iYp6xTJu/EJds1lTjEUcnWI6iASRIDkwlxJ5Bl7S9NvKMbBKFQ==
+X-Gm-Gg: AZFdTZczs1g2NbC8l81kdkLR7ADV/220Tag7VESS/4dxPtsn2NQLvx/c4LMSQ/zCbns
+	u3stAXICCTE9uZlqNQR08fXuz0csmQdS8zN+APWE9AOw3qA8zycDBiEkdCiuEofLXk9tfxlvbAd
+	FaJRpOz+kDSXku6vg+o/87zNHNYcrYAKSpc1l5vwc2KLpwVyqN4dCrPZoCw/jJnd59yAgXwXjmy
+	SX3GHlnRa/kztZOuP6FOKb/EmSs5ExzCUazcJ+0v23+2/naoJFHMZEhl1iM3chQpNtEXw9Gk2kU
+	IM0AHvCXWin4ZTvLs23RRWdAoDB58vDixkdxdAeli223keC0BNuZGjwIOXjtA5rczItvEBbk6DA
+	VbP8iI+LBke66kZPDSh7ILzf9ku3Ic0CZCh/3Encw0q7+FZjqw1Yo1EPvy+ias5ifJUceYkFA+G
+	J4LXowZLqICDDuEpnz0cNsO159bN70gw62hpZQN5gs8U2Q2JBJcCY7uVKV9NEyo8V8/wlgbW/xt
+	dGRkF5hzCGreh0aY+Gv09NLDFSwFJRBn6GFDO1e7U8Z5TK4FGCXBbp8z9sN6BzNXDCSGMM2LPGo
+	yC6S2oICSWK4wx25900rdhCl1DxMjdTkwhIwqlG4ZeXaeqYocvsvFKTPpnIlc3aC5vGi9A/7en9
+	AJC4vAXbzXg==
+X-Received: by 2002:a05:6a00:800a:b0:8e9:7071:9cba with SMTP id d2e1a72fcca58-8f274dfff80mr8157535b3a.33.1798134919446;
+        Thu, 24 Dec 2026 09:55:19 -0800 (PST)
+Received: from google.com (61-230-32-152.dynamic-ip.hinet.net. [61.230.32.152])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626cf3csm13634098b3a.39.2026.12.24.09.55.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 09:55:19 -0800 (PST)
+Date: Fri, 25 Dec 2026 01:55:16 +0800
+From: Kuan-Wei Chiu <visitorckw@gmail.com>
+To: Bishnu Neupane <bishnuneup4ne@gmail.com>
+Cc: akpm@linux-foundation.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] lib/math: fix slow_is_prime_number() for input 1
+Message-ID: <ay1chGoFF1fGqbCt@google.com>
+References: <CAPMkEqaSsOsr4i7ArmHp79fPo7dv1-YJm5gLjSsLP-zeAB+pQA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,105 +96,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-kvm-nvmx-smm-vmxon-v1-2-4be7f5c5a435@ahmedabdelfattah.dev>
-References: <20261224-kvm-nvmx-smm-vmxon-v1-0-4be7f5c5a435@ahmedabdelfattah.dev>
-In-Reply-To: <20261224-kvm-nvmx-smm-vmxon-v1-0-4be7f5c5a435@ahmedabdelfattah.dev>
-To: Sean Christopherson <seanjc@google.com>, 
- Paolo Bonzini <pbonzini@redhat.com>
-Cc: Vitaly Kuznetsov <vkuznets@redhat.com>, 
- Jim Mattson <jmattson@google.com>, kvm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798134655; l=2676;
- i=me@ahmedabdelfattah.dev; s=20261106; h=from:subject:message-id;
- bh=bKxj5NMqf1SuTOj3swK52dWgpCD5zFVATeWgJrVUMRE=;
- b=QTRE+IEiAP5VF21h1MBuNpMs1t9GxKvuNEBqgw1APqwxNoF3K9B+WFfLEnMwY2/4/hq1OjNL5
- b7bCI2b22lyDBi9du7lGCVFyuT/qKdvTreBx6owGlrdvV4oH7Hpn5Aq
-X-Developer-Key: i=me@ahmedabdelfattah.dev; a=ed25519;
- pk=DHEHKU4PddrkJ/iYMZpwyyXsFyIQ6ySjTttKLrt9YqI=
-X-Endpoint-Received: by B4 Relay for me@ahmedabdelfattah.dev/20261106 with
- auth_id=1438
-X-Original-From: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
-Reply-To: me@ahmedabdelfattah.dev
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAPMkEqaSsOsr4i7ArmHp79fPo7dv1-YJm5gLjSsLP-zeAB+pQA@mail.gmail.com>
 
-From: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
+Hi Bishnu,
 
-Put the vCPU in SMM, restore a nested VMX state with
-KVM_STATE_NESTED_SMM_VMXON but without a vmcs12, and verify that
-KVM_GET_NESTED_STATE reports the same SMM flags.  Also verify that
-KVM_STATE_NESTED_SMM_GUEST_MODE is rejected in such a state.
+On Sat, Dec 19, 2026 at 11:26:13PM +0545, Bishnu Neupane wrote:
+> Hi Andrew,
+> 
+> slow_is_prime_number(1) currently returns true. This patch fixes the
+> issue and also makes slow_next_prime_number(0) return 2 instead of 1.
+> 
+> I used an AI coding assistant to help write this patch. I reviewed the
+> change and tested the logic in userspace with a small C program. I did
+> not run a full kernel build.
 
-Signed-off-by: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
----
- .../selftests/kvm/x86/nested_set_state_test.c      | 44 ++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
+I think the preferred way is that if you have something you want the
+maintainer to know that isn't suitable for the permanent commit log,
+you can put it below the "---" line.
 
-diff --git a/tools/testing/selftests/kvm/x86/nested_set_state_test.c b/tools/testing/selftests/kvm/x86/nested_set_state_test.c
-index 831380732671..269e6072b7cf 100644
---- a/tools/testing/selftests/kvm/x86/nested_set_state_test.c
-+++ b/tools/testing/selftests/kvm/x86/nested_set_state_test.c
-@@ -84,6 +84,45 @@ void set_default_vmx_state(struct kvm_nested_state *state, int size)
- 	set_revision_id_for_vmcs12(state, VMCS12_REVISION);
- }
- 
-+/*
-+ * Verify that KVM restores VMX operation in SMM, i.e. the SMM flags, when the
-+ * state has no vmcs12 because no VMCS is loaded.
-+ */
-+static void test_vmx_nested_state_smm(struct kvm_vcpu *vcpu,
-+				      struct kvm_nested_state *state,
-+				      int state_sz)
-+{
-+	struct kvm_vcpu_events events;
-+
-+	vcpu_events_get(vcpu, &events);
-+	events.flags |= KVM_VCPUEVENT_VALID_SMM;
-+	events.smi.smm = 1;
-+	vcpu_events_set(vcpu, &events);
-+
-+	set_default_vmx_state(state, state_sz);
-+	state->size = sizeof(*state);
-+	state->flags = 0;
-+	state->hdr.vmx.vmcs12_pa = -1ull;
-+	state->hdr.vmx.smm.flags = KVM_STATE_NESTED_SMM_VMXON;
-+	test_nested_state(vcpu, state);
-+
-+	vcpu_nested_state_get(vcpu, state);
-+	TEST_ASSERT_EQ(state->size, sizeof(*state));
-+	TEST_ASSERT_EQ(state->flags, 0);
-+	TEST_ASSERT_EQ(state->hdr.vmx.vmxon_pa, 0x1000);
-+	TEST_ASSERT_EQ(state->hdr.vmx.vmcs12_pa, -1ull);
-+	TEST_ASSERT_EQ(state->hdr.vmx.smm.flags, KVM_STATE_NESTED_SMM_VMXON);
-+
-+	/* SMM guest mode is invalid without a vmcs12. */
-+	set_default_vmx_state(state, state_sz);
-+	state->size = sizeof(*state);
-+	state->flags = 0;
-+	state->hdr.vmx.vmcs12_pa = -1ull;
-+	state->hdr.vmx.smm.flags = KVM_STATE_NESTED_SMM_VMXON |
-+				   KVM_STATE_NESTED_SMM_GUEST_MODE;
-+	test_nested_state_expect_einval(vcpu, state);
-+}
-+
- void test_vmx_nested_state(struct kvm_vcpu *vcpu)
- {
- 	/* Add a page for VMCS12. */
-@@ -245,6 +284,11 @@ void test_vmx_nested_state(struct kvm_vcpu *vcpu)
- 	TEST_ASSERT_EQ(state->hdr.vmx.vmcs12_pa, -1ull);
- 	TEST_ASSERT_EQ(state->flags, 0);
- 
-+	if (kvm_has_cap(KVM_CAP_X86_SMM))
-+		test_vmx_nested_state_smm(vcpu, state, state_sz);
-+	else
-+		pr_info("SMM not supported, skipping SMM nested state tests\n");
-+
- 	free(state);
- }
- 
+Also, I think maintainers expect patches they receive to be tested, or
+at least build tested.
 
--- 
-2.55.0
+> 
+> Thanks, Bishnu Neupane
 
+> From 9af3f4edc71927b0e499c1932a2777653023c86a Mon Sep 17 00:00:00 2001
+> From: bishnuneup4ne <bishnuneup4ne@gmail.com>
+> Date: Wed, 16 Dec 2026 10:45:49 +0545
+> Subject: [PATCH] lib/math: fix slow_is_prime_number() for input 1
+> 
+> slow_is_prime_number(1) returns true: int_sqrt(1) is 1, the
+> trial-division loop does not run, and the final check sees y == 1.
+> A prime number is an integer greater than 1.
+> 
+> Return false for inputs smaller than 2 before computing the square
+> root.  This also makes slow_next_prime_number(0) return 2 instead of 1.
+> 
+> Fixes: cf4a7207b1cb ("lib: Add a simple prime number generator")
+> Signed-off-by: Bishnu Neupane <bishnuneup4ne@gmail.com>
+> ---
+>  lib/math/prime_numbers.c | 6 +++++-
+>  1 file changed, 5 insertions(+), 1 deletion(-)
+
+I don't think this fixes a real bug. is_prime_number() and
+next_prime_number() always serve small values up to at least 31 from
+the cached bitmap and only fall back to the slow paths when x >= p->sz
+or x >= p->last, so neither slow_is_prime_number() nor
+slow_next_prime_number() can be called with x < 2 through them.
+
+In addition, it looks like you didn't run checkpatch.pl on your patch.
+Otherwise you would have noticed that the name in your From: line
+doesn't match your Signed-off-by: tag.
+
+Regards,
+Kuan-Wei
+
+> 
+> diff --git a/lib/math/prime_numbers.c b/lib/math/prime_numbers.c
+> index 95a6f79..204edce 100644
+> --- a/lib/math/prime_numbers.c
+> +++ b/lib/math/prime_numbers.c
+> @@ -77,8 +77,12 @@ static
+>  #endif
+>  bool slow_is_prime_number(unsigned long x)
+>  {
+> -	unsigned long y = int_sqrt(x);
+> +	unsigned long y;
+>  
+> +	if (x < 2)
+> +		return false;
+> +
+> +	y = int_sqrt(x);
+>  	while (y > 1) {
+>  		if ((x % y) == 0)
+>  			break;
+> -- 
+> 2.53.0
+> 
 
