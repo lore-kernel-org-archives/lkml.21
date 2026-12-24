@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798097471;
-	b=w4rsZoEk+ZGRgwhHm1xGZxT2no5El3poblBCV0l8mvEMASqg3A2q0sGzLZf//mVuhrRw
-	 3nby4LxP83PmWkTJqqg7RMQzUBmcZRbniFhNu/8xi9xpmhbCdoJsN2BSQnNsbHQYyptko
-	 bT2T/Xlt3qKk6J/uRS7N9t1FqFDI7PH3NYbcdzhJ8qIyEJJEedeFFVo/VlSzTpWJHY9km
-	 WsAMqAgx4bym4+jNXtsybRE2lwxjXgbt4o/mmDKbOIgmEjiUlagaT7DQd3PEHiGh/3DzB
-	 X92jucevYX2r4AEx1qobORW7N2lz3qui8uRSAqV8y5eSA8isrBBCyg17jPIE404d0kQ==
+	t=1798097474;
+	b=VJQnxGEERAi653qrYPc+YYFc5qCnav78K4WmVO2GL7ot7Xxe070D7xtXnQRMs1iP2glm
+	 q4d4+EZzyJOEa/hiqqYo8vuRAq0x33/wMK+8XH943nNJo71msIw6OQU/GJpdd4yi3DJbQ
+	 p52twBB6iCnWtZfjSKcj2o822mCxyxtix8nT7HKV1wG6IUVj8/8Wx+Q9Gxt51EVJFHweB
+	 p5nmrLtu77CW/Wb5FVEcCv/Rhir4hqOgc9BWgqKWQyMRK7Oy96Qs5ne2JnFrvlFKbSBEp
+	 ENXFRVlYxEFTxgUI2N2J4qsJQogKbXuH7CuVfKlQX8mBqmQvcwimRduaIIcMEIzgeTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798097471;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798097474;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=ztbtA1QL0xCYgxPpWE0dZeFWEKwvV/EC6Le/LM9LkM4=;
-	b=21jGyJcaganCIa2alZ0EY9BrQeq4yQRgUzxd1D6MBU1VoF+wplWRNAEUmVquTXSwkd92
-	 dXyul0q6DXo56/he7lYfir0fYPSD6kdR3bk5wTzcAPh3uIX/PpXWXUSCmAqtRSx3Zm3ks
-	 8NQl1ulBQ0bwPBRSgACBoZJQ/3ImTSzxOPb4jUC6rnIJT4Don8I8pD1UVUuKciC0XIOkt
-	 vJ5/xG/7sixsfnUFfvtwzQVbxpxPmJdPQO8iKD79/XZbElVPp80gFkVKAqSWmAVHvR5K1
-	 ahvYrH0oefl+qocs/7AacDgqwsguCC5na3DOYdFEVg5g9SKhFm7RS9L2SI1UhNgrbvQ==
+	bh=oxnW3YedzpoUehnMuR5fk1ezu4VSOPP3cH+466+nyjU=;
+	b=ev0uhkmZ3YJivH1u/qgH17YehFG0mqdvQ3jMK7GrY5DxVVbcnzFXAlO5zeAp7MQ6j2mG
+	 5loigs/HDTn21GXmBJL78lw8ftmhDRQae8kEE7PYmNhLzhaWuTBC1sNW43JVoF/SE+1VA
+	 WG7jKFlWqogKcnDTOBs4Q822/Sfdeia995Uh2q0FSSGl+dLZco0iaE4w5ztZalEFa40PL
+	 I9yE7QX9E0rXB2HjDqZY8yfZCpIX3H3IvEioipUgdc8nIsVEGouk9QxLr8u2NcnIUyzm8
+	 LmWhjupIL5CXHxQLx1fjYPtzCI1xpYRheBpixqoPKqyhnD+CL//wKG5cfZNVhjI2L6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--cchihchien.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="MRM/Lrbt";
-	arc=none smtp.remote-ip=209.85.214.198
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="KTz/IH39";
+	arc=none smtp.remote-ip=209.85.210.197
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1990E606A324
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 07:31:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1990E606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D76E3606A327
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 07:31:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D76E3606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--cchihchien.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MRM/Lrbt
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f53a47041bso23500445ad.2
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 23:31:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KTz/IH39
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e3b16ae735so1994623b3a.3
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 23:31:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798097470; x=1798702270; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1798097473; x=1798702273; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ztbtA1QL0xCYgxPpWE0dZeFWEKwvV/EC6Le/LM9LkM4=;
-        b=MRM/LrbtHNPpmm3wzoecVC80ldSD9NM5UrhgH7LvRHfGC5wc1aXm9AhIYxED4Ct5he
-         FLeqWt1sOccASkb2Iy/4Zjd4hBZ83hPKDwTB8yaPIAH9lX661Zhrs8nbVrvIBuJVsD3M
-         W7stks3px+PS9+QiVd4/VS3BgeywQnFIXyAsJ259nZ1ZJLRZaxPvxX1OgQ4uDulT1R7v
-         7ZN5F1SVhUk3A8YG6YHsnJmHNKpY0itQOEkuWtu9RQJ5nvNMXWkniJymL3j/q1c3kcyp
-         QMuV1MysoqqYP3CJeH3oCHB7sFZKRuvAu3gLqvAuQnXNg3jFtPx9nt5iffFvHzFCbP2D
-         d3eA==
+        bh=oxnW3YedzpoUehnMuR5fk1ezu4VSOPP3cH+466+nyjU=;
+        b=KTz/IH3956ZORVQCNGbrFWai3uLwx4mZmcUDqrjMB0FKHfa76782DrqNjyIy26a1ge
+         OWz+p7yooe50xHh0YULfBFt+0OJdsa/yoSVNE7LN4NNC6DzjNqlHKDNqTXhWKHfOqzUU
+         Dh+oUL7ZiC2sWv5UIMHaJ3Z1pX/yo0lUs5MpAHEBPguj01GVtfnlN5hx2BpxAzOKolrc
+         LyUjRVRMOxWiJYMbvViw7LrYJla0Bq0Rn6ASyXTRT9Ta5KWSPgRN218BZKqj7oNzouzv
+         U7zvV5Ce0MAy3WPiQUWszOezyQNjfZPem4WvmaRx2R3DHffOOotWnk/vPtlzLJBMFn4C
+         EmTA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798097470; x=1798702270;
+        d=1e100.net; s=20260707; t=1798097473; x=1798702273;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ztbtA1QL0xCYgxPpWE0dZeFWEKwvV/EC6Le/LM9LkM4=;
-        b=dwKr5YZaPb0UTEy4XzNRCdnu5Kg7sg2teQuxD3Q++gEEIZIy9ODxbdPJfsmztJkFNJ
-         aihyBUkQlAggcYgeHolJ8DySaTK5uvZ0hiBUtaCvr+6l3qIhiJCaxinfuOnyQX50jwTT
-         AB6GCSptdJmd+bhiav3B0nw3fXjNptEKIzqtwHJ1zck9pJUW/lFJhWxIMP/ApNJepwXr
-         DooPeRelGlW2bsjepmsmqg24AM1jXD9JKSfcJcjosaO15cKJP1fdic/oqqe47cp0477g
-         Nodb2g9Fi97FBT9JOASNwi79xQL2wPJNtjVUekRnJTc5+IWJrrhUZgSuk1iaQ2nWH82O
-         zFZQ==
-X-Forwarded-Encrypted: i=1; AL+hErHSgAyjgN5LoGiensNnvXdhdpDiRcVxJcGDk7Drz/No/YarXiLhUjotmy0L1gzo8DJl6ubqhXBc6gx+AI8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHsCY7ZvTWwEylv6t+x2U2PVJGr8ZY4yaylFsP2Oe+V4n6TcHX3
-	NkpueyXMsCFJxrDd7lNNYHlTpYowx6C0/rw8+d43lFKZh9vSMOCaXCTqB8d1opd0zbsglEmNXFb
-	VIjOIaHV6es28iAdMG4lB6g==
-X-Received: from pfux13.prod.google.com ([2002:a05:6a00:bcd:b0:8dc:c8f6:c5b4])
+        bh=oxnW3YedzpoUehnMuR5fk1ezu4VSOPP3cH+466+nyjU=;
+        b=moq5YBAYsGHxPUoG8ZfqBg4jGRNyDTawc/iiZroMgGfwotGVlXvacoipkBOlwAfDLs
+         nuC3ME/c9NuT/MBT/JG+A6U8UdLv79lGpQvcWclb7ZQB32pFJZMYL8XFas+qsqBF8eWD
+         eELpCuCQL+XB8eApjE60ihRR4vxrp/DbwWBO1GFSEl6HZLck4KY3+WT8DRSpKeC8bcl4
+         Vtw4+sbVrZ7FSiOBy+k1Nq2ROC5vFXKSPBTSQZJZP9j/TB+d3NAygVlLOMdIR/5ejh12
+         ZxmdGwAvK7wH7RLrTAVO/hBaFzA6E2G7ypdygDDijDJ66qxYJr+kOsbO4YE2JqRUCB4D
+         W3oA==
+X-Forwarded-Encrypted: i=1; AL+hErH8zkapJokhbF7t1VEx97d88RGu4HCmTUZNOm1p3WhCAQZFouOMTMCXwi4MpeX2RFb8MMV6wLDSzlAOzy4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEeoEYYADeT+O0CTeRoASjO0A1n6w0o9T6Xyie7sG4yfULmTuWk
+	Bu+OkVnEf164Z/rgKUW6qjupDAOhv6hYF7gtqDrETLFf2PX1rY0hf1GBtVZSo5p6F4UR25/42/a
+	l9E3jxtL6ZcMSkXRJpE/c1g==
+X-Received: from pfeu14-n1.prod.google.com ([2002:a05:6a00:c0ce:10b0:8ef:412c:37ca])
  (user=cchihchien job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:902:da87:b0:2f7:5d3d:43af with SMTP id d9443c01a7336-2f77237aeb4mr74001725ad.12.1798097470236;
- Wed, 23 Dec 2026 23:31:10 -0800 (PST)
-Date: Thu, 24 Dec 2026 07:30:49 +0000
+ 2002:a05:6a00:3d0a:b0:8f2:2b71:6db5 with SMTP id d2e1a72fcca58-8f274e1fae6mr6619314b3a.52.1798097472997;
+ Wed, 23 Dec 2026 23:31:12 -0800 (PST)
+Date: Thu, 24 Dec 2026 07:30:50 +0000
 In-Reply-To: <20261224073101.757570-1-cchihchien@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,231 +81,68 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261224073101.757570-1-cchihchien@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261224073101.757570-3-cchihchien@google.com>
-Subject: [PATCH v2 2/9] PCI: Cache Device Capabilities 2 Register
+Message-ID: <20261224073101.757570-4-cchihchien@google.com>
+Subject: [PATCH v2 3/9] PCI: Add 10-Bit Tag register definitions
 From: "Chih-Chien(CC) Chien" <cchihchien@google.com>
 To: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org
 Cc: Lukas Wunner <lukas@wunner.de>, Logan Gunthorpe <logang@deltatee.com>, 
 	Dongdong Liu <liudongdong3@huawei.com>, Vidya Sagar <vidyas@nvidia.com>, 
 	Smita Koralahalli <Smita.KoralahalliChannabasappa@amd.com>, Jacob Moroni <jmoroni@google.com>, 
 	Logan Odell <loganodell@google.com>, linux-kernel@vger.kernel.org, 
-	"Chih-Chien(CC) Chien" <cchihchien@google.com>, Potnuri Bharat Teja <bharat@chelsio.com>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	netdev@vger.kernel.org
+	Christoph Hellwig <hch@lst.de>, "Chih-Chien(CC) Chien" <cchihchien@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
 From: Dongdong Liu <liudongdong3@huawei.com>
 
-Add a new member called devcap2 in struct pci_dev for caching the PCIe
-Device Capabilities 2 register to avoid reading PCI_EXP_DEVCAP2 multiple
-times.
-
-Use pcie_capability_read_dword() when populating devcap2 (clearing it to
-0 on PCI_POSSIBLE_ERROR) so pre-v2 PCIe devices and error completions
-cleanly cache 0, and also populate pdev->devcap2 in
-quirk_intel_qat_vf_cap() for Intel 8086:0443 QAT VFs. Convert existing
-PCI_EXP_DEVCAP2 readers in drivers/pci/ (including pci_configure_ltr(),
-pci_enable_atomic_ops_to_root(), pci_configure_eetlp_prefix(),
-pci_configure_ari(), and get_rp_completer_type()) and cxgb4 to use the
-cached value.
+Add 10-Bit Tag register definitions for use in subsequent patches.
+See PCIe r7.0, sec 7.5.3.15, 7.5.3.16, 9.3.3.2, and 9.3.3.3.
 
 Signed-off-by: Dongdong Liu <liudongdong3@huawei.com>
-[cchihchien: rebased onto pci/next, used pcie_capability_read_dword()
- for v1 safety, populated devcap2 in quirk_intel_qat_vf_cap(), converted
- additional callers (eetlp_prefix, ari, tph), dropped v11 Reviewed-by]
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+[cchihchien: resolved context conflict next to
+ PCI_EXP_DEVCAP2_TPH_COMP_MASK and updated spec citation to PCIe r7.0]
 Signed-off-by: Chih-Chien(CC) Chien <cchihchien@google.com>
 ---
- drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c |  4 +---
- drivers/pci/pci.c                               | 13 ++++---------
- drivers/pci/pcie/aspm.c                         |  5 ++---
- drivers/pci/probe.c                             |  9 +++++----
- drivers/pci/quirks.c                            |  3 +++
- drivers/pci/tph.c                               |  8 +-------
- include/linux/pci.h                             |  1 +
- 7 files changed, 17 insertions(+), 26 deletions(-)
+ include/uapi/linux/pci_regs.h | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-index 1ced6df6eac8..a267e83393fc 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-+++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-@@ -6287,7 +6287,6 @@ static int cxgb4_iov_configure(struct pci_dev *pdev, int num_vfs)
- 		struct pci_dev *pbridge;
- 		struct port_info *pi;
- 		char name[IFNAMSIZ];
--		u32 devcap2;
- 		u16 flags;
- 
- 		/* If we want to instantiate Virtual Functions, then our
-@@ -6297,10 +6296,9 @@ static int cxgb4_iov_configure(struct pci_dev *pdev, int num_vfs)
- 		 */
- 		pbridge = pdev->bus->self;
- 		pcie_capability_read_word(pbridge, PCI_EXP_FLAGS, &flags);
--		pcie_capability_read_dword(pbridge, PCI_EXP_DEVCAP2, &devcap2);
- 
- 		if ((flags & PCI_EXP_FLAGS_VERS) < 2 ||
--		    !(devcap2 & PCI_EXP_DEVCAP2_ARI)) {
-+		    !(pbridge->devcap2 & PCI_EXP_DEVCAP2_ARI)) {
- 			/* Our parent bridge does not support ARI so issue a
- 			 * warning and skip instantiating the VFs.  They
- 			 * won't be reachable.
-diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index d12a793ea856..14bd26a2827a 100644
---- a/drivers/pci/pci.c
-+++ b/drivers/pci/pci.c
-@@ -3567,7 +3567,6 @@ void pci_free_cap_save_buffers(struct pci_dev *dev)
-  */
- void pci_configure_ari(struct pci_dev *dev)
- {
--	u32 cap;
- 	struct pci_dev *bridge;
- 
- 	if (pcie_ari_disabled || !pci_is_pcie(dev) || dev->devfn)
-@@ -3577,8 +3576,7 @@ void pci_configure_ari(struct pci_dev *dev)
- 	if (!bridge)
- 		return;
- 
--	pcie_capability_read_dword(bridge, PCI_EXP_DEVCAP2, &cap);
--	if (!(cap & PCI_EXP_DEVCAP2_ARI))
-+	if (!(bridge->devcap2 & PCI_EXP_DEVCAP2_ARI))
- 		return;
- 
- 	if (pci_find_ext_capability(dev, PCI_EXT_CAP_ID_ARI)) {
-@@ -3758,7 +3756,7 @@ void pci_acs_init(struct pci_dev *dev)
- int pci_enable_atomic_ops_to_root(struct pci_dev *dev, u32 cap_mask)
- {
- 	struct pci_dev *root, *bridge;
--	u32 cap, ctl2;
-+	u32 ctl2;
- 
- 	/*
- 	 * Per PCIe r7.0, sec 7.5.3.16, the AtomicOp Requester Enable bit
-@@ -3803,8 +3801,7 @@ int pci_enable_atomic_ops_to_root(struct pci_dev *dev, u32 cap_mask)
- 		return -EINVAL;
- 	}
- 
--	pcie_capability_read_dword(root, PCI_EXP_DEVCAP2, &cap);
--	if ((cap & cap_mask) != cap_mask)
-+	if ((root->devcap2 & cap_mask) != cap_mask)
- 		return -EINVAL;
- 
- 	bridge = pci_upstream_bridge(dev);
-@@ -3820,9 +3817,7 @@ int pci_enable_atomic_ops_to_root(struct pci_dev *dev, u32 cap_mask)
- 
- 		/* All switch ports need to route AtomicOps */
- 		case PCI_EXP_TYPE_DOWNSTREAM:
--			pcie_capability_read_dword(bridge, PCI_EXP_DEVCAP2,
--						   &cap);
--			if (!(cap & PCI_EXP_DEVCAP2_ATOMIC_ROUTE))
-+			if (!(bridge->devcap2 & PCI_EXP_DEVCAP2_ATOMIC_ROUTE))
- 				return -EINVAL;
- 			break;
- 		}
-diff --git a/drivers/pci/pcie/aspm.c b/drivers/pci/pcie/aspm.c
-index 0f7fb1f22771..f9896c0d4ec2 100644
---- a/drivers/pci/pcie/aspm.c
-+++ b/drivers/pci/pcie/aspm.c
-@@ -1297,13 +1297,12 @@ void pci_configure_ltr(struct pci_dev *pdev)
- {
- 	struct pci_host_bridge *host = pci_find_host_bridge(pdev->bus);
- 	struct pci_dev *bridge;
--	u32 cap, ctl;
-+	u32 ctl;
- 
- 	if (!pci_is_pcie(pdev))
- 		return;
- 
--	pcie_capability_read_dword(pdev, PCI_EXP_DEVCAP2, &cap);
--	if (!(cap & PCI_EXP_DEVCAP2_LTR))
-+	if (!(pdev->devcap2 & PCI_EXP_DEVCAP2_LTR))
- 		return;
- 
- 	pcie_capability_read_dword(pdev, PCI_EXP_DEVCTL2, &ctl);
-diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
-index f1c4621ee969..7b13d8599b76 100644
---- a/drivers/pci/probe.c
-+++ b/drivers/pci/probe.c
-@@ -1641,6 +1641,9 @@ void set_pcie_port_type(struct pci_dev *pdev)
- 	if (PCI_POSSIBLE_ERROR(pdev->devcap))
- 		pdev->devcap = 0;
- 	pdev->pcie_mpss = FIELD_GET(PCI_EXP_DEVCAP_PAYLOAD, pdev->devcap);
-+	pcie_capability_read_dword(pdev, PCI_EXP_DEVCAP2, &pdev->devcap2);
-+	if (PCI_POSSIBLE_ERROR(pdev->devcap2))
-+		pdev->devcap2 = 0;
- 
- 	pcie_capability_read_dword(pdev, PCI_EXP_LNKCAP, &reg32);
- 	if (reg32 & PCI_EXP_LNKCAP_DLLLARC)
-@@ -2482,18 +2485,16 @@ static void pci_configure_eetlp_prefix(struct pci_dev *dev)
- 	struct pci_dev *bridge;
- 	unsigned int eetlp_max;
- 	int pcie_type;
--	u32 cap;
- 
- 	if (!pci_is_pcie(dev))
- 		return;
- 
--	pcie_capability_read_dword(dev, PCI_EXP_DEVCAP2, &cap);
--	if (!(cap & PCI_EXP_DEVCAP2_EE_PREFIX))
-+	if (!(dev->devcap2 & PCI_EXP_DEVCAP2_EE_PREFIX))
- 		return;
- 
- 	pcie_type = pci_pcie_type(dev);
- 
--	eetlp_max = FIELD_GET(PCI_EXP_DEVCAP2_EE_PREFIX_MAX, cap);
-+	eetlp_max = FIELD_GET(PCI_EXP_DEVCAP2_EE_PREFIX_MAX, dev->devcap2);
- 	/* 00b means 4 */
- 	eetlp_max = eetlp_max ?: 4;
- 
-diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index c5b2d775aac2..bd9dcd89301e 100644
---- a/drivers/pci/quirks.c
-+++ b/drivers/pci/quirks.c
-@@ -5748,6 +5748,9 @@ static void quirk_intel_qat_vf_cap(struct pci_dev *pdev)
- 		if (PCI_POSSIBLE_ERROR(pdev->devcap))
- 			pdev->devcap = 0;
- 		pdev->pcie_mpss = pdev->devcap & PCI_EXP_DEVCAP_PAYLOAD;
-+		pcie_capability_read_dword(pdev, PCI_EXP_DEVCAP2, &pdev->devcap2);
-+		if (PCI_POSSIBLE_ERROR(pdev->devcap2))
-+			pdev->devcap2 = 0;
- 
- 		pdev->cfg_size = PCI_CFG_SPACE_EXP_SIZE;
- 		ret = pci_read_config_dword(pdev, PCI_CFG_SPACE_SIZE, &status);
-diff --git a/drivers/pci/tph.c b/drivers/pci/tph.c
-index 4d064b86befc..8c5dec99f856 100644
---- a/drivers/pci/tph.c
-+++ b/drivers/pci/tph.c
-@@ -202,18 +202,12 @@ EXPORT_SYMBOL(pcie_tph_get_st_table_size);
- static u8 get_rp_completer_type(struct pci_dev *pdev)
- {
- 	struct pci_dev *rp;
--	u32 reg;
--	int ret;
- 
- 	rp = pcie_find_root_port(pdev);
- 	if (!rp)
- 		return 0;
- 
--	ret = pcie_capability_read_dword(rp, PCI_EXP_DEVCAP2, &reg);
--	if (ret)
--		return 0;
--
--	return FIELD_GET(PCI_EXP_DEVCAP2_TPH_COMP_MASK, reg);
-+	return FIELD_GET(PCI_EXP_DEVCAP2_TPH_COMP_MASK, rp->devcap2);
- }
- 
- /* Write tag to ST table - Return 0 if OK, otherwise -errno */
-diff --git a/include/linux/pci.h b/include/linux/pci.h
-index 84056ae02885..c6a5fa85b40a 100644
---- a/include/linux/pci.h
-+++ b/include/linux/pci.h
-@@ -382,6 +382,7 @@ struct pci_dev {
- 	struct pci_dev  *rcec;          /* Associated RCEC device */
- #endif
- 	u32		devcap;		/* PCIe Device Capabilities */
-+	u32		devcap2;	/* PCIe Device Capabilities 2 */
- 	u16		rebar_cap;	/* Resizable BAR capability offset */
- 	u8		pcie_cap;	/* PCIe capability offset */
- 	u8		msi_cap;	/* MSI capability offset */
+diff --git a/include/uapi/linux/pci_regs.h b/include/uapi/linux/pci_regs.h
+index facaa324bd86..3c86213d3f50 100644
+--- a/include/uapi/linux/pci_regs.h
++++ b/include/uapi/linux/pci_regs.h
+@@ -671,6 +671,8 @@
+ #define  PCI_EXP_DEVCAP2_ATOMIC_COMP128	0x00000200 /* 128b AtomicOp completion */
+ #define  PCI_EXP_DEVCAP2_LTR		0x00000800 /* Latency tolerance reporting */
+ #define  PCI_EXP_DEVCAP2_TPH_COMP_MASK	0x00003000 /* TPH completer support */
++#define  PCI_EXP_DEVCAP2_10BIT_TAG_COMP 0x00010000 /* 10-Bit Tag Completer Supported */
++#define  PCI_EXP_DEVCAP2_10BIT_TAG_REQ  0x00020000 /* 10-Bit Tag Requester Supported */
+ #define  PCI_EXP_DEVCAP2_OBFF_MASK	0x000c0000 /* OBFF support mechanism */
+ #define  PCI_EXP_DEVCAP2_OBFF_MSG	0x00040000 /* New message signaling */
+ #define  PCI_EXP_DEVCAP2_OBFF_WAKE	0x00080000 /* Re-use WAKE# for OBFF */
+@@ -685,6 +687,7 @@
+ #define  PCI_EXP_DEVCTL2_IDO_REQ_EN	0x0100	/* Allow IDO for requests */
+ #define  PCI_EXP_DEVCTL2_IDO_CMP_EN	0x0200	/* Allow IDO for completions */
+ #define  PCI_EXP_DEVCTL2_LTR_EN		0x0400	/* Enable LTR mechanism */
++#define  PCI_EXP_DEVCTL2_10BIT_TAG_REQ_EN 0x1000 /* 10-Bit Tag Requester Enable */
+ #define  PCI_EXP_DEVCTL2_OBFF_MSGA_EN	0x2000	/* Enable OBFF Message type A */
+ #define  PCI_EXP_DEVCTL2_OBFF_MSGB_EN	0x4000	/* Enable OBFF Message type B */
+ #define  PCI_EXP_DEVCTL2_OBFF_WAKE_EN	0x6000	/* OBFF using WAKE# signaling */
+@@ -976,6 +979,7 @@
+ /* Single Root I/O Virtualization */
+ #define PCI_SRIOV_CAP		0x04	/* SR-IOV Capabilities */
+ #define  PCI_SRIOV_CAP_VFM	0x00000001  /* VF Migration Capable */
++#define  PCI_SRIOV_CAP_VF_10BIT_TAG_REQ	0x00000004 /* VF 10-Bit Tag Requester Supported */
+ #define  PCI_SRIOV_CAP_INTR(x)	((x) >> 21) /* Interrupt Message Number */
+ #define PCI_SRIOV_CTRL		0x08	/* SR-IOV Control */
+ #define  PCI_SRIOV_CTRL_VFE	0x0001	/* VF Enable */
+@@ -983,6 +987,7 @@
+ #define  PCI_SRIOV_CTRL_INTR	0x0004	/* VF Migration Interrupt Enable */
+ #define  PCI_SRIOV_CTRL_MSE	0x0008	/* VF Memory Space Enable */
+ #define  PCI_SRIOV_CTRL_ARI	0x0010	/* ARI Capable Hierarchy */
++#define  PCI_SRIOV_CTRL_VF_10BIT_TAG_REQ_EN 0x0020 /* VF 10-Bit Tag Requester Enable */
+ #define PCI_SRIOV_STATUS	0x0a	/* SR-IOV Status */
+ #define  PCI_SRIOV_STATUS_VFM	0x0001	/* VF Migration Status */
+ #define PCI_SRIOV_INITIAL_VF	0x0c	/* Initial VFs */
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
