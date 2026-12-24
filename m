@@ -1,94 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798155632;
-	b=TiAZGmL+oQx9kxaK1/yHWFu6+8EIdP3jIBmGL9iQII21KMN9t75LGI78GLipGWYkr5fA
-	 FXag0QF6Kwmc4a3p9948/m0jwSYLLngFJakSTff9qTjiw5jczlS9YjAjKWBcsbwz20DTQ
-	 KmzyyD1JCofO5OZdgdr7GLPwfwgWfVwm+CvgV59XEwqzePi1QltYlDdBOyLcT40jTFNTH
-	 hN6acvWfJRPrC6Rr+If7i2DgnU6xkvxWr3+8l4q+G0w6omhGuLEUUlr3wgWAMTeQAGSnS
-	 62UiTM8h7BrQ6gu3ekiaLJLkzIgZdxJphVCyvUuVTYsvu9LCnljYC4rb6igvugUgLow==
+	t=1798155943;
+	b=DTIWFJvcwvZhEzBti5CuSI7/TvCj30yYp8nL+Z7vJMxxswuJTKZJYqLLmwzBkfqVYBj3
+	 0z4YywYSEup9wsu+xOtk61BJ7MTNMSTc1F0M9yXnuqTsxm/pjdPY2sjYSDV+JLlIByU2F
+	 myeiUxWf5/8NYqBpkFEXGUOcPso5Bz0C3ItOvridT3TvX3XniZvVtbSoe+DPXtxzeWuu7
+	 3fZ2dZ6TxByb2XvA8eOYiKrHP6ulJ8c56BwdKNt+gLzZ+kuuf8LhJqjoXSC+k1jU++NOC
+	 8vrECLrSmJcllrfdVVRU9z6GCjZnkyhvz2XGY+fC+lfAE2naMMgQMsyhQi/EjJumJ9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798155632;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=fKEkbyGRCch+84ubp/G5ZXaAL+/FashvBPTLRIwYnvo=;
-	b=guGeEBCCS//DMVMGOPzv94vNlXQiqOuJB0it1pPaOurd6jDsNJXWb2DJtC2oNuiDPaJw
-	 hbbpAkPj8otKhPuKggJgy92sYGCckgLzngd2fJYYMiFMsyK9qLm2l4OxfpnVaWQ1JU2GW
-	 1vk1whg98L8DofpfWLNNfQ3pd+ZhxHQ3bcaQCsekKQvzu0qQ+Q9VxaJQUKcINIomQ2ypn
-	 p5Na0qeb1d/Ap/Mvh7DrKyKpEaF5WpgHbrImW7/ZuVODi8FE0x5/cDFNlIL4keGClofjW
-	 qzGxNPW8U5NpNsvnvQvNMWAE0SXW90ZatgGTwM2zQg8ZpO2RD8nuHcFclQ37MCmwq1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798155943;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=WolzfBT/OI0GQsH/a2ZovsRuyw1t6Izt70R78AF9gm8=;
+	b=uUDJe8YfmmlULKFh9JxfqNKojHbMhk9c+gdxWpT5G7xvl7IrklyjBIBJxWpmgevuVleu
+	 eGQYfamZn21pJcBb1O+94t6ltFBqjwvMS7EbZsO+p55LOgplSNd480oR2i29+3N52eo0s
+	 usvsdhcWUgMc0VRXQ+Gm26K22G7x+4PPy4eSpyGhSRwkynlBt/TIApY8Fx2cjkYFF3GVi
+	 tH9hmWgSAaFVgiwI33mKEEqQfHZUbsWU84txUyCYs4+zF/pf5S4Kv+K1vqfnBJkwSPkJZ
+	 rP1cZw0a3mKZoyyfVRMXyOzZGg1zJ3CtIVUgHk29A/RMsHSA2Jn+e125Im9AskTMg1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hgm6Z5mI;
-	arc=none smtp.remote-ip=209.85.160.182
-Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UxArNDV+;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BAEB606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 23:40:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BAEB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07470606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 23:45:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07470606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hgm6Z5mI
-Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-5602618c178so30911011cf.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 15:40:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798155631; x=1798760431; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=fKEkbyGRCch+84ubp/G5ZXaAL+/FashvBPTLRIwYnvo=;
-        b=Hgm6Z5mIvhf5YrHrWy0LrS2yeNGB9DydFDK+jUJ7YYE4UtBkJ1HlzjyyhfxMRlS5Sm
-         H+uDreJlb5Jo3r2swXsL8/lcNF8inOG5KZ4cf0Nw+UKmw42QfQhsf6R+/DXdrhgWq7W6
-         StIMMR5bV2y3GzDCz3XqPhsl+vSSzxpp93vLB1EW9CwxZiWt4t4bDCInZ4iTWodUuZcL
-         VHW0XoNo9jKtHNBl4QvMUwTsXUEKkEtW5IDmvnDkNS/35KZFf67GR3f57FXRQAE8ZlHZ
-         mitz+w+jXvb9fUTiTTXxaGq8MDZst/lLw6MXjVfOoHaZMsRY7SBDWP9gZJO2ZzmeJIRw
-         pugQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798155631; x=1798760431;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fKEkbyGRCch+84ubp/G5ZXaAL+/FashvBPTLRIwYnvo=;
-        b=DHjZzNi1Vs1HTBiw0qAt7Xwm2akJDW2/HCwhecwwrqf7dc6Xr09LNG913gz2MJG29q
-         aUPfWx6RkLWXfukHRHcwe7dhq2oqaskwV0Gk4OkCqVu2Pe6d7+qg91+qwjiCjUSpnLDb
-         gd+QF1zRVWE7YsgniFoz/f+ex5USbSmiPiASZmCybZqqEJWmMswsp2sv1n7i7K+6Zmcs
-         dPaUTvF5eplmKZTnVk8hH6j4WVVsQQ/YWdFbseVCdsn0ucIrWfPiteVZ48nPA7afrkJi
-         oZVEbB4I/Hzpq8C5DITwWzU9sL6fN7TrWpwEwuqgXw0c92Whw6ZlbeJecRUkdxUiAvgs
-         c8Gg==
-X-Forwarded-Encrypted: i=1; AL+hErGBlQ58rbKvxeAqqFiav16tHcinMBBfYMO0kW1KBd9O45XP06yXvsAojiWqJ1VSgW53XNZCmoOFSiiTX74=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHHrWNEY6IVToKsrXOCfErU6F3iyH3omwHt6itLhwxJgFaRXxPA
-	Pe3MeOZCjvCMwVhSjKRkU3flZhGAdAWU9Be+L8qvE12HTsJN6TQYXJdj
-X-Gm-Gg: AZFdTZcR9NDD/AwMf8EfSulVJuKzH0tCBbF44cmh0zfNYUDO3gUvuELe8Pb3/h87JWX
-	NeLhqYeJKZOEDfI80a4g47K5Yj5q17vMYfnWbS6wfVY9cCki8L8dvTRi1Jh37muCM+TNZ1TUoiB
-	oWZoMS21I7vsyS78B+8Ppq0jZfRDjlcTaTl+LHTiyZpXWZZe03PWBw09zkfl/f63sWyLgSyRGz5
-	irzCNeKhaSIQdV31/Txdb7fu95d86dqzqgI42ZTMQYVLCDOewvGMEsDgwzqgIYFyI1SSQb4h+oW
-	I1osnoiY8MOJUAiURvFugx+8/bmwYu9oo7dr6eE4HfZq8DVzRkZ71OedccU3YXKe9J3SEP89tXz
-	vF8ZMy7uWfVuOadQfbQF37Vl4Tia/0otZjtV4rKsh+47i0e2gyYup1M4nVFPWZQGYk32cwyhlN6
-	fR090rM/TTHRb7Hpl5DpyU9/aDQf88Hc0g/k9l/9ExQGnA5BE4DrIRvREQnJHIs3TED+vRB4sM2
-	8wChwB9qzCJ/l8mbbbElL7rpYS7dW0nURgg9+ZkhZFuXve6rog+InQPdxhKFJ+HOTI/PpdlbHwM
-	NEGVMrrRPtpAu34KXcoD8Q3xX9ndh+O8GiRScjKNPzIBxlifpspvdU+7TmPlQwW/l/sYAw2O46e
-	QlnY=
-X-Received: by 2002:a05:622a:8d0e:b0:560:70f5:c458 with SMTP id d75a77b69052e-5608f544875mr141663231cf.73.1798155631333;
-        Thu, 24 Dec 2026 15:40:31 -0800 (PST)
-Received: from localhost ([72.53.202.194])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a42bb6csm151184141cf.0.2026.12.24.15.40.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 15:40:30 -0800 (PST)
-Date: Thu, 24 Dec 2026 18:43:04 -0500
-From: Felix Huang <akafelixab@gmail.com>
-To: Abd-Alrhman Masalkhi <abd.masalkhi@gmail.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-kernel@vger.kernel.org, kernel test robot <lkp@intel.com>
-Subject: Re: [PATCH] nvmem: m24lr: fix big-endian register value reading
-Message-ID: <ay2s-sV3gmlusqsx@fe-arch-pc.localdomain>
-References: <20261224-m24lr-endian-fix-v1-1-2451ddd31dd9@gmail.com>
- <m2mrpuxsnr.fsf@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UxArNDV+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Wo
+	lzfBT/OI0GQsH/a2ZovsRuyw1t6Izt70R78AF9gm8=; b=UxArNDV+MIz2rSmrKh
+	OK1OTqUCv3txnISrNwYNJt8R+L1A/Kl0xcsIuG4H7K2vjsbrVlF9h85eDEboJfIL
+	yZn8mzl/jZPRnN/i0Ay6cdO1rGzUV771a2duuqO0n8gFjwa4D14FG5Qb3azemkz8
+	3VZtTjt31eowv+FgejU90hwMc=
+Received: from shaos.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3_0ybri1r8730SA--.57622S2;
+	Fri, 25 Dec 2026 07:45:32 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: jack@suse.cz
+Cc: linux-kernel@vger.kernel.org
+Subject: [PATCH] udf: bound LVID scanning to the declared extent
+Date: Thu, 24 Dec 2026 23:45:31 +0000
+Message-Id: <20261224234531.2358088-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,18 +58,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <m2mrpuxsnr.fsf@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3_0ybri1r8730SA--.57622S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ArW7KrykXw4Dtw4UtF1kXwb_yoW8XrW7pF
+	y2kFn2y3srJw10va4ava18WryxWaykCF4UArZrXw1YyFy5ta4Sqan3t3WjqFy8WFs7Gw4Y
+	vrnYgFy3A3y3CaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Ul1v-UUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8hz4B2strpxaGQAA3m
 
-On Thu, Dec 24, 2026 at 10:42:00PM +0100, Abd-Alrhman Masalkhi wrote:
+The LVID loop subtracts a block size from loc.extLength after each
+LVID. If the extent length is not block-aligned, the unsigned subtraction
+wraps and the loop keeps scanning beyond the extent declared by the Logical
+Volume Descriptor.
 
-> I think it would be simpler to remove the switch and use
-> le64_to_cpu(input) for all the sizes. And regarding size validation,
-> please check reg_size before calling m24lr_read(). It must be a power
-> of 2 and not greater than 8.
+Require a complete block to remain before reading another LVID. This keeps
+the scan within the declared extent and prevents malformed media from making
+mount scan the rest of the device.
 
-Sounds good, I'll update this in v2.
+Fixes: a47241cdeee2 ("udf: Prevent stack overflow on corrupted filesystem mount")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
+---
+Tested: QEMU mount of a hand-built 4 GiB UDF image: the one-byte extent took 83.5 s on the unmodified kernel and 2.4 s with this change; the 2048-byte control took 2.4 s.
+Patch and validation summary: https://gist.github.com/shaos26/210367f31a7c8b7aee345bdd0ab7c4a6
 
-Thanks,
-Felix
+fs/udf/super.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/fs/udf/super.c b/fs/udf/super.c
+index 075d76bd6cf32..630d2345851d1 100644
+--- a/fs/udf/super.c
++++ b/fs/udf/super.c
+@@ -1750,8 +1750,8 @@ static void udf_load_logicalvolint(struct super_block *sb, struct kernel_extent_
+ 
+ 	while (++indirections <= UDF_MAX_LVID_NESTING) {
+ 		final_bh = NULL;
+-		while (loc.extLength > 0 &&
+-			(bh = udf_read_tagged(sb, loc.extLocation,
++		while (loc.extLength >= sb->s_blocksize &&
++		       (bh = udf_read_tagged(sb, loc.extLocation,
+ 					loc.extLocation, &ident))) {
+ 			if (ident != TAG_IDENT_LVID) {
+ 				brelse(bh);
+
