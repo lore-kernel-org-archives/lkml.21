@@ -1,54 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798107187;
-	b=nmY9LTB+Hz1RqjQ2W0pKOThtLInmf1QUG3Y4guUgKrvy4wRncuMmNTwszYqyQRPHRKIB
-	 iy/3N17/3kbKlOQ7MtMJt3+12pGwylrovIxlmqjRtRIqp/l191t6IoGzCdW2cXVty3zDe
-	 XGILXeSJbFjP7oz1Gyd7kStPOiFmpdIBxF+EBwkwVchXzSWYRvKsAphfN2guIwZNTWz/r
-	 /he0jx8xjCf3HlzoU27aHKN+KRZw8hwFuIZ6ovsTagKvh1yHMb2JQuIk5c5KLgh4IhbEd
-	 2qbxAsarY4MT6CPo659u/s7oyysuUle325ZF2ChFbbSwMefsET8aJvsw2ZFRMKPDBWA==
+	t=1798107189;
+	b=2YBnpJCW5y1gffkbcbPqGynkUOHA+jlX3yk2fxb3gzre8yeyX6M9YNMvfjS3GNvDXyid
+	 HErpmvtIusanStWiWPt1OjUTV2zBUDl9tyTwpHxW53N9SK5wPmL76Ktd7DMzxwyJXW7ST
+	 POEegKHB9QrbWgp0vcn8Ibllkf0IKYKtSc/lCnPtOARF2/rMGX2B6eLVxK02+QhhQ2ETG
+	 v3O2S9OumI+UO6IYEqADGOcjcJB1g2AIxmv/m34VglJgyO74oKQHc++WScXcayjvqqtlf
+	 RwUh61WF6jRSSOqgr/XW7FS+xqTwKuP9wb9ON/hcBoHXX2Wb+pFceNTkH/A8JQeTufw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798107187;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=yJzplgAg/ehxzs2Epqf8kGwUM8gnMCNKG4UpguqVe7o=;
-	b=M+8QQJHMe6Sp11JAz6usrmSjZfzKG2QgJ6/Kncwqc93iPSho+WAT7nsVpXBMyrFK/Gxt
-	 9RhFlRTwOvrBUlZB5flZvxA1JyXNmUUhsYHcDkbFzAM0BDhxT7Vsd5irOs11CtB4DXI1i
-	 o0p34tMECRMTfk/tlrBceUtM/X0NExn2OmRLimjet4HUvaPg6UuPN/SJIecWyRmbjaKa9
-	 5k85dI3ClyjwIGC1V1GM7D6vwij4dNu/pIaNsvSUIN8aIYfehw+LfH6avZ+wSI9s4ZwSq
-	 SeWOhigB/+/5Hqj0qv/8HHxLWKgRGgUrvtanOmg+5OcYazBlY85l3JILXB0eyp38Z4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798107189;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=bQMXWsB3DWzn4I61ZsVoCCil7T84VsHtu5R6UIR7T/0=;
+	b=4KnMrK17UtPCr/SMqQuE208sbuxY9qiPKyAfvlEnvtBVpVYgv5UFXhyn9XASdMh2GZ8Y
+	 P5Qxl9l2qq3DAhBpSL81A78PS+v1BHs7UzAfuELhRFRsWigBfxqvk/u9sGTrh25SUGAiJ
+	 /nhTXXrwQuSfdiHYbdH4FNY86mTpJzg/9aNV6TOCzc/2Izkp0vOCUynwgt4/Fwy73B4F5
+	 fvDbcYJYiKdbjrExN/r4oaVPr1Aikm7IVXOyZWMuhv3GzqGQ0LreJUeFvevDC1W3h0Eiy
+	 2z+Uz2Lgi1fZAUurXHGMcp1LkAPwSLX09HdDPczElOkhE0HjpvQ3ksQ8G/97h8VvVKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NB8tntkn;
-	arc=none smtp.remote-ip=95.215.58.154
-Received: from out-154.mta1.migadu.com (out-154.mta1.migadu.com [95.215.58.154])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="r5w8Okx/";
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D81EF606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 10:13:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D81EF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B304A606A333
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 10:13:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B304A606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NB8tntkn
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=RFD4+QFlckADoFiDgQQVkiFM2EuPP6iMMaUVnwIalu8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798107183; v=1; x=1798711983;
- b=NB8tntknk1AQLIRnNXnUFzwUK0Z/zkPoskMo+XUrQdvPvNDGxd5NN+mBG7uvZDURSRDLA7Kx
- 2wSdLheDljzCSzp5syF7/McQ2fCCXhgvcPoqx7EXDGT0mtqfpopaP5hUHPDAUTrFn2CBqOYeGE1
- UibwVFux32aac9RKCC2dmSxo=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d4653bc633046fe3;
-	Thu, 24 Dec 2026 10:13:02 +0000
-X-Mizu-Trace-ID: d4653bc633046fe3
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <e75a93b6-9c83-4473-8aff-d2d8794443a6@linux.dev>
-Date: Thu, 24 Dec 2026 18:12:58 +0800
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=r5w8Okx/
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bdbc3dd062so19720335e9.0
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 02:13:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1798107187; x=1798711987; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bQMXWsB3DWzn4I61ZsVoCCil7T84VsHtu5R6UIR7T/0=;
+        b=r5w8Okx/tSmUl9rh1O/fAAJlkbqQPSKFIhnTpDBC5FeEiJfsfCNq3mNzouSHO2R7wo
+         1lgVcU+o3l6Geg9kMWV1YL/UsVYWd25THhv6b6CjBvKdYPCKyEiEnKvAUtOnoqZGOOrM
+         zF7pvhxmDgaoL2tFL4FqofwS86LKsjyKGcWSCNOW43VR2tXFJd2d0Hq6bdFzzV4Z6rQc
+         Yznd+Qzy3qyMzJq1Bz7/rdqIz/mc/qR+K/s/Dz2vbAiU6ZVjrfCrmE9lHvXQ3SxFMfz9
+         X64ka5zNGSdAzuVpVPdtlkjNt/y0PBEDiPE+5i3zEMCP1sbp+MXm2WkBp66Gwd/yjKrT
+         bpUg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798107187; x=1798711987;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bQMXWsB3DWzn4I61ZsVoCCil7T84VsHtu5R6UIR7T/0=;
+        b=jdp/HN/IJOwYUMUH8izqmGlgY8jqL0mbi0D5HYFzuQOFnqHWaBacPhnASHl3ueEcTE
+         CfH6alFPCZrZVYYXk81yqcKsI+I7JxhOMdBwZbHJSctd4EjI0kki5jTshBYoYUUmvrUB
+         QivH5WNg//XyrpUy8EMJ8aCaVguzr7E7N9XN1ZZBSxIPGeSZmjcdVBT6PgCUxxkXxuoy
+         g4HDMF9eEB/e5RrTm692WzKQk9dFnKYQoCYH4Gs5YadC/66/sCAPoO3BE4yCCKQhglkX
+         u4s760CE4ieWydcCXANQN7umAKOawNBwrZ33+D0KlV9jBmavs8jH59KdkrEXwqiFbX/A
+         C31g==
+X-Forwarded-Encrypted: i=1; AL+hErEkgZcU8x1NPJn8i7bF0I9sjv/J4kMNO8b4cKgn8fCUuC71H1Np+GsPfwl9kiCj277ND7MPXtISVHIoQLg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uESNCzdbTfHoVMjuXTseP4Ajj+WCefu+/yp3dUDtYdP74nWm6nB
+	M3MprH0UDFA0SvUvZwWUvH45XKE47+nwb+zHceUE30+4EH+EVDTbKlhYWHEvZ4ZTShM=
+X-Gm-Gg: AZFdTZfw43h/mK/NtMo12ZCL/aFlvM9ceP4ZEfcUYvQeBJyBbrZrk+sweKAmZi542YH
+	plDh69Pb2LamLG3xa657hjEee53w8MyQg8YuQzgcZTWW8YtBQsK+clBnc2//Gv7WkrbINGXAdGT
+	IsLYsHr44aQrD3L6SJV2qwPJAGmAmVW9mVbcK0i7MHzA19IJGeU30Au0vyhRHabAVWKy+MU3Ruy
+	CzJBEffOJ6cF1104hNPYGf2pb9NO6x+qdBWBmuDaY8wMHtUdCNEPVFsT5T8GxAn4nRMZcBylrUv
+	TcefNfoVBEP/PfHslisSa5JvrJnLMIsGVxH1TA265s2/3g2cnYVlvTPKNdAu2bL7rzNgbrv9mcV
+	ero5DcmsD3f2z0AGkAqAXEXdC59IlDPjyn1x+DAUu1hy74oRCRbAc1Ivbx+zh+V8GchjqsRq1Dt
+	oBkq3hnVLRCygIfJbhuvhH6cyt3qjMNSnzA1T7eF1gqZKcRYWdVWF3lYu2TaD6mr8rOoBWHB50r
+	S/qfiZq4lUERhAJMgtxSPzUHh7iUcmA/165odX11sLL2Pp9+O50PYFechVwqEv233T6ALZth2LE
+	UloN3chvtQ4SjYR/hBjsDICs7abmX+M7UIdWHhKsOiYfCdul3ouMrik=
+X-Received: by 2002:a05:600c:1d22:b0:4bd:ccd3:7281 with SMTP id 5b1f17b1804b1-4bdcf8d9ddfmr147998855e9.28.1798107186805;
+        Thu, 24 Dec 2026 02:13:06 -0800 (PST)
+Received: from [192.168.1.3] ([37.18.141.193])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4fe89esm393190005e9.15.2026.12.24.02.13.05
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 24 Dec 2026 02:13:06 -0800 (PST)
+Message-ID: <f58d85a2-07a5-4ec6-b4c3-662c2e78fb60@linaro.org>
+Date: Thu, 24 Dec 2026 10:13:04 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,166 +93,69 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 11/14] cpuset: track subpartitions_cpus clearing in
- hotplug
-To: Ridong Chen <ridong.chen@linux.dev>, Waiman Long <longman@redhat.com>,
- Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
- =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
-Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
- Guopeng Zhang <zhangguopeng@kylinos.cn>, Ridong Chen <chenridong@xiaomi.com>
-References: <20261212102341.44275-1-ridong.chen@linux.dev>
- <20261212102341.44275-12-ridong.chen@linux.dev>
+Subject: Re: [PATCH] perf build: Allow NO_LIBZSTD=1 with shared libelf
+To: Dmitrii Chervov <fary.ru@gmail.com>
+Cc: peterz@infradead.org, mingo@redhat.com, mark.rutland@arm.com,
+ alexander.shishkin@linux.intel.com, jolsa@kernel.org, irogers@google.com,
+ adrian.hunter@intel.com, leo.yan@arm.com, linux-perf-users@vger.kernel.org,
+ linux-kernel@vger.kernel.org, acme@kernel.org, namhyung@kernel.org
+References: <20261222150821.2074925-1-fary.ru@gmail.com>
 Content-Language: en-US
-From: Guopeng Zhang <guopeng.zhang@linux.dev>
-In-Reply-To: <20261212102341.44275-12-ridong.chen@linux.dev>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+From: James Clark <james.clark@linaro.org>
+In-Reply-To: <20261222150821.2074925-1-fary.ru@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
 
 
-在 2026/12/12 18:23, Ridong Chen 写道:
-> From: Ridong Chen <chenridong@xiaomi.com>
+On 22/12/2026 15:08, Dmitrii Chervov wrote:
+> When libelf.so depends on libzstd, disabling trace
+> compression in perf record causes the build to fail:
+
+"perf.data compression" is probably clearer. "trace" implies CPU trace 
+or ftrace which isn't compressed apart from just being in the file.
+
 > 
-> When top_cpuset runs out of CPUs on hotplug, cpuset_handle_hotplug()
-> clears subpartitions_cpus, and the partitions under top_cpuset are
-> invalidated as cpuset_hotplug_update_tasks() finds subpartitions_cpus
-> empty. partition_disable() also skips its warning for a remote
-> partition in this case.
+>    $ make -C tools/perf NO_LIBZSTD=1
+>    Error: libzstd is required by libelf, please do not set NO_LIBZSTD
 > 
-> subpartitions_cpus may not stay empty during the walk, as a partition
-> revived in the walk puts its CPUs back. Add a subpartitions_cleared
-> flag, set when subpartitions_cpus is cleared and reset after all the
-> descendants are updated, and check it instead of an empty
-> subpartitions_cpus. While it is set, an invalid partition is not
-> revived.
+> With shared libelf, the dynamic linker loads
+> libzstd as a dependency, so NO_LIBZSTD=1 is not
+> an obstacle for the perf build
 > 
-> The warning in partition_disable() is also only skipped while the flag
-> is set, instead of whenever subpartitions_cpus is empty.
+
+What's your use case for this? Isn't this only an issue on a system that 
+has a working libzstd, but then why not just build with it? It would 
+help to put it in the commit message, even if it's just to fix a 
+technicality.
+
+> Keep the check for static build, where the linker
+> needs libzstd to resolve references
 > 
-> Suggested-by: Waiman Long <longman@redhat.com>
-> Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+> Fixes: 44b44ffd5dce ("perf build: Minor improvement for linking libzstd")
+> Signed-off-by: Dmitrii Chervov <fary.ru@gmail.com>
 > ---
->  kernel/cgroup/cpuset.c | 29 ++++++++++++++++++++++-------
->  1 file changed, 22 insertions(+), 7 deletions(-)
+> My greeting to you upstream maintainers! This is my third kernel patch,
+> and i am grateful for the reviews!
 > 
-> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-> index a31997700236..6b7adf4e7364 100644
-> --- a/kernel/cgroup/cpuset.c
-> +++ b/kernel/cgroup/cpuset.c
-> @@ -150,6 +150,12 @@ static cpumask_var_t cpuset_scratch_mask;
->   */
->  static cpumask_var_t	subpartitions_cpus;	/* RWCS */
->  
-> +/*
-> + * Set if subpartitions_cpus is cleared in cpuset_handle_hotplug() as
-> + * top_cpuset runs out of CPUs, until all the descendants are updated.
-> + */
-> +static bool		subpartitions_cleared;	/* RWCS */
-> +
->  /*
->   * Exclusive CPUs in isolated partitions (shown in cpuset.cpus.isolated)
->   */
-> @@ -1810,8 +1816,8 @@ static void partition_disable(struct cpuset *cs, int new_prs,
->  	 * may already be cleared when disabling a remote partition.
->  	 */
->  	if (!parent)
-> -		WARN_ON_ONCE(!cpumask_subset(cs->effective_xcpus, subpartitions_cpus) &&
-> -			     !cpumask_empty(subpartitions_cpus));
-> +		WARN_ON_ONCE(!subpartitions_cleared &&
-> +			     !cpumask_subset(cs->effective_xcpus, subpartitions_cpus));
->  
->  	spin_lock_irq(&callback_lock);
->  	cs->remote_partition = false;
-> @@ -4156,9 +4162,9 @@ static void cpuset_hotplug_update_tasks(struct cpuset *cs, struct tmpmasks *tmp)
->  	if (!tmp || !cs->partition_root_state)
->  		goto update_tasks;
->  
-> -	if (is_remote_partition(cs) && (cpumask_empty(subpartitions_cpus) ||
-> -				       (cpumask_empty(&new_cpus) &&
-> -					partition_is_populated(cs, NULL)))) {
-> +	if (is_remote_partition(cs) && (subpartitions_cleared ||
-> +					(cpumask_empty(&new_cpus) &&
-> +					 partition_is_populated(cs, NULL)))) {
->  		partition_disable(cs, -cs->partition_root_state, PERR_HOTPLUG,
->  				  tmp);
->  		compute_effective_cpumask(&new_cpus, cs, parent);
-> @@ -4170,18 +4176,21 @@ static void cpuset_hotplug_update_tasks(struct cpuset *cs, struct tmpmasks *tmp)
->  	 * 1) empty effective cpus but not valid empty partition.
->  	 * 2) parent is invalid or doesn't grant any cpus to child
->  	 *    partitions.
-> -	 * 3) subpartitions_cpus is empty.
-> +	 * 3) subpartitions_cpus has been cleared.
->  	 */
->  	if (is_local_partition(cs) &&
->  	    (!is_partition_valid(parent) ||
->  	     tasks_nocpu_error(parent, cs, &new_cpus) ||
-> -	     cpumask_empty(subpartitions_cpus)))
-> +	     subpartitions_cleared))
->  		partcmd = partcmd_invalidate;
->  	/*
->  	 * On the other hand, an invalid partition root may be transitioned
->  	 * back to a regular one if its effective xcpus has an active CPU.
-> +	 * No partition is revived after subpartitions_cpus is cleared, or
-> +	 * the partitions visited later would not be invalidated.
->  	 */
->  	else if (is_partition_valid(parent) && is_partition_invalid(cs) &&
-> +		 !subpartitions_cleared &&
->  		 cpumask_intersects(cs->effective_xcpus, cpu_active_mask))
->  		partcmd = partcmd_update;
->  
-> @@ -4275,6 +4284,7 @@ static void cpuset_handle_hotplug(void)
->  		if (!cpumask_empty(subpartitions_cpus)) {
->  			if (cpumask_subset(&new_cpus, subpartitions_cpus)) {
->  				cpumask_clear(subpartitions_cpus);
-> +				subpartitions_cleared = true;
->  			} else {
->  				cpumask_andnot(&new_cpus, &new_cpus,
->  					       subpartitions_cpus);
-> @@ -4315,6 +4325,11 @@ static void cpuset_handle_hotplug(void)
->  		}
->  		rcu_read_unlock();
->  	}
-> +	if (subpartitions_cleared) {
-> +		mutex_lock(&cpuset_mutex);
-> +		subpartitions_cleared = false;
-> +		mutex_unlock(&cpuset_mutex);
-> +	}
->  
-
-Hi Ridong,
-
-I saw your discussion with Longman in [1] about preallocating the
-scratch masks.
-
-There is a regression here if alloc_tmpmasks() fails. When tmp is
-NULL, we skip partition invalidation but still clear
-subpartitions_cleared. On the next hotplug event, subpartitions_cpus
-is already empty, so the guard around cpumask_clear() in
-cpuset_handle_hotplug() prevents the flag from being set again.
-
-I simulated this in a 6-vCPU QEMU guest with cgroup v2. A was a
-member and A/B a remote root. Both had cpuset.cpus and
-cpuset.cpus.exclusive set to 0,2-5 and no tasks. CPU 1 was the last
-CPU left in the top cpuset.
-
-I forced ptmp to be NULL when offlining CPU 1 and let the allocation
-succeed when bringing it back. After offlining CPU 1, both the top
-cpuset and B had effective CPUs 0,2-5 on both kernels. After bringing
-CPU 1 back:
-
-    Kernel             top effective  B effective  B state
-    base kernel        0-5            0,2-5        root invalid
-    with v10           0-5            0,2-5        root
-
-The old empty-mask check invalidates B on the second hotplug event.
-With this series, B remains a valid partition even though its
-effective CPUs overlap with those of the top cpuset.
-
-[1] https://lore.kernel.org/all/0b05e3e2-475a-46d1-84c9-75cbe4938d54@redhat.com/
-
-Thanks,
-Guopeng
-
->  	/*
->  	 * rebuild_sched_domains() will always be called directly if needed
+>   tools/perf/Makefile.config | 4 +++-
+>   1 file changed, 3 insertions(+), 1 deletion(-)
+> 
+> diff --git a/tools/perf/Makefile.config b/tools/perf/Makefile.config
+> index 78423b0dcc73..7eaee02f0f9c 100644
+> --- a/tools/perf/Makefile.config
+> +++ b/tools/perf/Makefile.config
+> @@ -563,7 +563,9 @@ ifndef NO_LIBELF
+>   
+>     ifeq ($(feature-libelf-zstd), 1)
+>       ifdef NO_LIBZSTD
+> -      $(error Error: libzstd is required by libelf, please do not set NO_LIBZSTD)
+> +      ifneq ($(filter -static -static-pie --static --static-pie,$(LDFLAGS)),)
+> +        $(error Error: libzstd is required by libelf, please do not set NO_LIBZSTD)
+> +      endif
+>       endif
+>     endif
+>   
+> 
+> base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
 
