@@ -1,78 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798117886;
-	b=lhCm2Yuhpf6GctPsVvTgK9pvI25n+kwcKe0lJ06lUg5j5dgKtqca7+sXqv33LTnHPkLl
-	 gcapkE4zZX+7aitahkD5nTee9kbFbpJFSm066jxDsYfVpO5gM9Pli+xsNYqBJzYXsxBTW
-	 /QXeszbUxxiXIwvsTeSMDsCqc1aD1flB5jnsE7qniCnHTDs0nYQUsHhpRdsqZPPYkDkyF
-	 HEsiL30ZjuUkC4b29GR+GxkafC/ZNlMqep2Oyr3KmSt6hqGtM0Uz2O4uy0tJgxV0U6LZ0
-	 Z4Bu3dY8sBro8R3PB4QW+46rKZEPgesztGNxRsjbiLEVBRhiAbqLSaRtB2RGfmhtgxw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798117886;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ZUj0iDPibFUyOmy1xLRmjyv3CCOkh4exo7wP0cMd3Y0=;
-	b=aehk5Kk6tIKeAuxesDznwKDFraoTCePj/kK7WVnoF06oQUdcyt8qEGLI4LB63HQ0uymC
-	 s08FjOEllJKpCrQMEDDDvgTgs597B5snC+r2NJZ4viXU7qdkFtzPP5ixCzmaCabgJ+ANv
-	 ql/rfV0sQ+8yjnsAeeUD+o7KtlJSWd1dL9XxhZc9N+yO1ls1sj2gfk0qdAJwSbt+MGEyj
-	 XXA5LetB6CcefHJEFaGY9MG8HjQAE5YF364hm5XNMyBgtpMPXg1TYHkAGwAUeuaGGC63n
-	 xZt/asejEHxrUddLInJmWyc7v9Ow9xnxIgvJp6HCWVlo9/IB5YDIAPi7jrd1nd0PhqQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KKAnFO+A;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96EB4606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 13:11:26 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KKAnFO+A
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798117886;
-	b=zYARGgD/y/Hz30OP7Fhp/rz4b4SLDpxyvhi/H6JQ1N5vZuCOwEuiuZHg812fSDvrgdu0
-	 to24OFbVMNTCvnNz3ukQbX3gyFqjBQTxva7IVfMBmyPFH/d+Wh5f/Ike+bnVAp51FLygx
-	 T1Cg8xo3L35/UbWSA+0ULW3+f4o8X9SFfV5UAFbEo91ep2Vdpq6+kE6fxOjzpr4IG/GxP
-	 iZG9D2dU9lW9FUWy02rM2TH5vbqGMORjdNPvB2Uba/AWRf3dVm2Q5otcmgFT+shBSzFC7
-	 DPgjkAWddF4L8+YZ1zrj2UtnYmHxlsI1bqVv0FoEMBbFd2cPwrSxJrKGPSqZeFkJs6w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798117886;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ZUj0iDPibFUyOmy1xLRmjyv3CCOkh4exo7wP0cMd3Y0=;
-	b=n2D12wDYtO+/wXOw8J4IMTpwz6s1PUMljuV8aZg0CRVpCl7o/BDsVgae/JCtH5orA66f
-	 fxQlMd1KPvgc10nsO3Zkbb/C1IETZb3v1piHKqG3kbjsHSkl54ZMrPc7PnawxucwFtEsP
-	 Pt35sMzenG+38mhA5P0ashHe41HM9X/j4WexkUI5LoDC+NEvDz6ikUcz+bQgS/FuH5sM4
-	 JTPIiJ+Pe2g4NqjIH0ASRue1EhLnGqjfhONI1+Dk2hv3BsShWRo+PPdGbA6k20mcP54t8
-	 noFF+AhqPlDUaBg8kGXBERKtrKDRzOM2y2/Yfb1xwlmsMG2Sof8gUti4s25xGE/CGmg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798117926;
+	b=4AD7gqkLfHql4ZA4zazOyOo+B+AJzer6Dp65ZT2BqY/k2lIblj/N05prP2FxXeQypk5b
+	 X2fhdqXoK4at13YvtwoD78oMpzNhSLNjE+apPC9+8wxxLpqki/K+BUncHfAX/JLW0FgDB
+	 JhwICXte82UF2IvfeQdHymNSpMQ7SBPKF00MxM5neWMKvgIL2wahNcoizFCHDRrhj1nqh
+	 Gtr0BJaJ1s9pf91AO4C9RWJQepp913m5LBNxJqlAdJZvR/ZB7QbqckOw9RGQejpMwYO+W
+	 vfqigWvjEW5T/4b6RqbjD6JjeqX5YtcSdlTat+avvhS1dwQtnvwwI9OpjjaQjFyAD4Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798117926;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=+xKZd0EkbK4Y9V+5jO63aqnxIYl1HMdjgW11pjBGk4Y=;
+	b=fB3GSRDUsO/OYtd8NuoeACjqpk79Z2QHGLucZZzLaoCdcr+PpuwYSG4d4ErN7FgmZaVw
+	 gTmXGc+yKa4fyUSSAQ7KeCQ6/WXRLl1x4yjs7rCZGloVehbpkUm3ebDoGSA2/kj6Uffru
+	 ppNjn0fsqdxba16akieEueRvKB3T6wFih+2EP7NO8kW/PYeFIXp1SA+T3hT0TOvj7Ulrm
+	 3uywZ3jMRbH6VYiwvk4sHAGn2w/R0fTGiU6oqB1AEf9T1lsXxdCgRi9ORpPyH+MerwOv6
+	 y81a8ZKblSZK5f8DtknzBSDSeF2SNGRNn3Je3dkSopG6Ue232JP2lK7BCFwlZ98n72A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=VYUBGP5O;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AF7D21F000D9;
-	Thu, 24 Dec 2026 13:11:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798117886;
-	bh=ZUj0iDPibFUyOmy1xLRmjyv3CCOkh4exo7wP0cMd3Y0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=KKAnFO+A8Qu91wqkV8gvp3j1eD0jY8tiCXVEUv6WXiQ9VU8XcLMdaqJX38pUJGT2p
-	 /fyxFTLXcEFvtAbJgIRFYPUefJ5T+D613sbOMcaFeBqpXmw+YLMESUWBOuD29smwTh
-	 m31thFREkWlZM+k9k/44ZQBL6cwWEZG+dBPpb6CaA0AHxk+GIhSzbc+h5G9NC8RoeP
-	 LtYDVLPSDhF2npGbBkY8PN4rSQz3BPRkPMjS57YRLajanqjhm7oldQmY2Y51sc1W4j
-	 +vM5Z3Agt44e6kRHxTXSSuG3X/xkBmdz+cKPtCQlLSbErkWokWMKYFlD3zG3Dq34Je
-	 8jekjb8OTuSOw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 06D5757546;
-	Thu, 24 Dec 2026 13:11:25 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Thu, 24 Dec 2026 13:11:23 +0000
-Subject: [PATCH vulns] CVE-2026-157638: add write-up reference
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67201606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 13:12:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67201606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=VYUBGP5O
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO9UNq02147416;
+	Thu, 24 Dec 2026 13:11:49 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=+xKZd0
+	EkbK4Y9V+5jO63aqnxIYl1HMdjgW11pjBGk4Y=; b=VYUBGP5O+ABx1zWP5kbFm9
+	1CkHXRq1r9WajHvB9Gv9NHWncTmZrZDn8oQYcNPwAjbi4gfcM5X4xu5LD7nWET+t
+	ZQy7OpJagVVlBfZFiMa/wLHtLEQU1iUtAn1/GWTiGT9yG3x6fQh7yzm+0bRjNzWW
+	xhhzorEwjcvvCFLg+4q1bWUzzjRy3JUxqcxN/h+26SOjFELahlvbfyvO6xU9tWIH
+	ctadyoX7WFkRMWy73P8TMGWdd0B6YHDZfABqZtBRf2l3nIn4uUDw4/jQSV9jTd+Y
+	HPV0ZY0UypkNLspi4g17ZGygQGCzuACjKKildkvvIAk3pb1DZUeKo3Pd3hJXBKQw
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkp5eh81-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 24 Dec 2026 13:11:48 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BOD4Gmx3738106;
+	Thu, 24 Dec 2026 13:11:47 GMT
+Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jqswtqbqb-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 24 Dec 2026 13:11:47 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BODBhoI30933704
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 24 Dec 2026 13:11:43 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id CA3E120043;
+	Thu, 24 Dec 2026 13:11:43 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 59FDB20040;
+	Thu, 24 Dec 2026 13:11:41 +0000 (GMT)
+Received: from [9.39.24.205] (unknown [9.39.24.205])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Thu, 24 Dec 2026 13:11:41 +0000 (GMT)
+Message-ID: <5efc2a3e-4a47-46b8-9d97-556fcb1f44af@linux.ibm.com>
+Date: Thu, 24 Dec 2026 18:41:39 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,56 +86,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-cve-2026-157638-ref-v1-1-684d7c372dcc@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQrCMBAFf6W8swtNatrgr4iHmKy6IlGyNgil/
- 26qxxmYWaBchBWHbkHhKirP3MDsOsRbyFcmSY1hezsaa/cUK9MGZNw0Dp4KX8ilkCbf+zAEh1a
- +mpTP73pEnR9Zcfprnc93ju/tiHX9Ak7Y909+AAAA
-X-Change-ID: 20261224-cve-2026-157638-ref-5dad7808a3a5
-To: cve@kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- linux-kernel@vger.kernel.org, James Sawyer <james@jamessawyer.co.uk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798117884; l=940;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=c63nvpTpRr7EzWtroyAEg7ga2PDvgpwFaKVfrmRptxQ=;
- b=JDqRsUV6ta/5Vbz3Q9tPDqZtU0uJMylss+bCYQyRIlRuOUlnOQyvwoE4bQAKkiC9yCi+gW8In
- om+d7TJ/La+DbnGL2xv4H/8e6ts53EWvSla60b4FzNYhZvutUHmmnnj
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] pseries/hotplug: Improve CPU lookup during DLPAR
+ operations
+To: samir <samir@linux.ibm.com>, Srikar Dronamraju <srikar@linux.ibm.com>,
+        linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        Michael Ellerman <mpe@ellerman.id.au>,
+        Nicholas Piggin <npiggin@gmail.com>,
+        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: Ritesh Harjani <ritesh.list@gmail.com>, Nysal Jan <nysal@linux.ibm.com>,
+        linux-kernel@vger.kernel.org
+References: <20261219023909.859278-2-srikar@linux.ibm.com>
+ <fc7672c6-ceb2-4f42-8536-3a65b13d85a9@linux.ibm.com>
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
+Content-Language: en-US
+In-Reply-To: <fc7672c6-ceb2-4f42-8536-3a65b13d85a9@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA1MSBTYWx0ZWRfX5n+50y2LpLx/
+ TRZSbD0K4mbKCQoUiIbXgUmiB5lhp/XLAYLEt4NXrZexTKXECnmi+TebiR/cbg+Ohkx2yCXTeDj
+ Av95ffbOHpBUoZs1f9YeA24XW7H9Au8=
+X-Proofpoint-GUID: 1GUga3vrCtaIf8SiUqClxpBP1loGyh2u
+X-Proofpoint-ORIG-GUID: Ag7skkm2jm3d_3GucuhrEy1YZ0BlqMWG
+X-Authority-Analysis: v=2.4 cv=ccZHPXDM c=1 sm=1 tr=0 ts=6b2d1a14 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=c92rfblmAAAA:8 a=pPUeJ8okWmt3am5DzfsA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA1MSBTYWx0ZWRfX22z9EOIjnbum
+ mPMs56zxXTtqh4XEvyW+nRm9SWUclhMBg+01KVqIEUTx78tmdQwaYScGuVrs8c1ZzW6wk9LbUsi
+ SwLZ6RQ9BJ+dbMauX6wKpqO8t+p8+CFyeQZVzmAPwx31Ti9GnUxtuvpgEGy6U721hRPV4demANU
+ MpY2agr4aNrLkXfxZU5zhUa+Ij9CO7fKvYAH/fl7nQt6tc9tP0O5OHcqTU6R+P/TLKMVBPyJERd
+ AvLe2GijrhDFK8RyOqLex1PWDQHj6ir5q8dj+j57ipBIRwqkcMgrA9iiin4uCpOzW3j55gxkj6V
+ 0hi0oaavdgiqWKMiKsIfhdXtpc9Xj0bMO8SYsguaBbHxn51bV5MXXTMKc+HQjFkUxssFbx5A9BV
+ ygdjmr+HBFf7/72XKdfuj1qN01p7PVPFR/CL+disflTAT9cKumGnnRMK+Nd/s6dgc39BZhjzRxP
+ oggWYnHFU2UMr037+YQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-24_03,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 bulkscore=0 adultscore=0 impostorscore=0 priorityscore=1501
+ phishscore=0 clxscore=1015 malwarescore=0 spamscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240051
 
-From: James Sawyer <james@jamessawyer.co.uk>
+Hi Samir. Thanks for the report.
+me and srikar had a discussion on this.
 
-Add the technical write-up by the reporter and author of the fix. It
-covers the cause, lab measurements, fixed versions and mitigations.
+On 12/24/26 4:48 PM, samir wrote:
+> Hi Srikar,
+> 
+> On 19/12/26 8:09 am, Srikar Dronamraju wrote:
+>> In pseries DLPAR CPU add and remove paths, finds the logical CPU
+>> corresponding to each interrupt server by walking cpu_present_mask.
+>> Currently, the lookup starts from the beginning of the mask for every
+>> thread.
+>>
+>> Avoid repeatedly searching from the beginning of cpu_present_mask.
+>> Remember the previously matched CPU and use it as the starting point
+>> for the next lookup. Use for_each_cpu_wrap() so that the entire
+>> cpu_present_mask is still searched if necessary.
+>>
+>> This reduces repeated traversal of cpu_present_mask while preserving
+>> the existing lookup semantics.
+>>
+>> Also add few changes to maintain consistency like pr_warn instead of
+>> printk, check for nr_cpu_ids instead of num_possible_cpus(), return
+>> -EINVAL, if property not available.
+>>
+>> Signed-off-by: Srikar Dronamraju <srikar@linux.ibm.com>
+>> ---
+>> Changes since v1:
+>> v1: http://lore.kernel.org/all/20261218054322.698886-2-srikar@linux.ibm.com
+>> - pseries_add_processor() now returns -EINVAL if property is not
+>>    available or or not enough length. (Shrikanth)
+>> - Use pr_warn instead of printk for consistency (Shrikanth)
+>> - Checks with nr_cpu_ids instead of num_possible_cpus() (Shrikanth)
+>>
+>>   arch/powerpc/platforms/pseries/hotplug-cpu.c | 25 +++++++++++++-------
+>>   1 file changed, 17 insertions(+), 8 deletions(-)
+>>
+>> diff --git a/arch/powerpc/platforms/pseries/hotplug-cpu.c b/arch/powerpc/platforms/pseries/hotplug-cpu.c
+>> index 640f52b799ab..7dd44acf9a26 100644
+>> --- a/arch/powerpc/platforms/pseries/hotplug-cpu.c
+>> +++ b/arch/powerpc/platforms/pseries/hotplug-cpu.c
+>> @@ -220,9 +220,11 @@ static int pseries_add_processor(struct device_node *np)
+>>       intserv = of_get_property(np, "ibm,ppc-interrupt-server#s", &len);
+>>       if (!intserv)
+>> -        return 0;
+>> +        return -EINVAL;
 
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
----
-I found this issue and wrote the fix. This adds only the .reference file, on
-the assumption that the .json and .mbox are regenerated on your side.
----
- cve/published/2026/CVE-2026-157638.reference | 1 +
- 1 file changed, 1 insertion(+)
+As sashiko pointed out here, this is likely the culprit.
+Once srikar is back from vacation, he will take a call on the
+fix i guess.
 
-diff --git a/cve/published/2026/CVE-2026-157638.reference b/cve/published/2026/CVE-2026-157638.reference
-new file mode 100644
-index 000000000..a884cbc2e
---- /dev/null
-+++ b/cve/published/2026/CVE-2026-157638.reference
-@@ -0,0 +1 @@
-+https://blog.jamessawyer.co.uk/2026/linux-router-forged-icmp-pmtu-forwarding/
-
----
-base-commit: 88d445ca5b66e92415990a560b1b460677472503
-change-id: 20261224-cve-2026-157638-ref-5dad7808a3a5
-
-Best regards,
---  
-James Sawyer <james@jamessawyer.co.uk>
+https://sashiko.dev/#/patchset/20261219023909.859278-2-srikar%40linux.ibm.com
 
 
+Does returning -EINVAL when ibm,ppc-interrupt-server#s is absent break
+non-CPU device-tree node attachment?
+
+pseries_smp_notifier() calls pseries_add_processor() on every
+OF_RECONFIG_ATTACH_NODE event on of_reconfig_chain without checking
+device_type.  Returning -EINVAL makes notifier_from_errno() set
+NOTIFY_STOP_MASK, aborting downstream notifiers and failing the attach.
+In dlpar_cpu_add(), pseries_cpuhp_attach_nodes() attaches sibling cache
+nodes in the same changeset as the CPU node.  __of_changeset_apply()
+links all of them into /cpus before notifying, so when a cache node
+triggers -EINVAL, the nodes are already live in the device tree.
+dlpar_cpu_add() then calls dlpar_free_cc_nodes() on those live nodes,
+recursively freeing them and walking dn->sibling into pre-existing
+/cpus nodes, causing a use-after-free and device-tree corruption while
+leaving the added CPUs marked present in cpu_present_mask.
+Returning 0 when !of_node_is_type(np, "cpu") before validating
+ibm,ppc-interrupt-server#s (or keeping return 0 when !intserv) would
+avoid breaking non-CPU node attachments.
+
+
+A proper fix maybe not to call pseries_add_processor for non-cpu type of nodes.
+or bail out early for non-cpu types. But that needs more investigation
+and out of the scope for this series.
