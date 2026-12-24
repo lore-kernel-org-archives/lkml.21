@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798119338;
-	b=ChYJnQCQCC6qnOkCLOArHPBXe7JN1P5lLIDmQDTianYaMMX3/JNRBjoFHUjp+50/V2i0
-	 nqN1tHv4p8cP1/5Cd2YrNnBVxBz4O5hFy9qkc5YIvjYvzaXmqFXxHCpbghj6V4K106XdU
-	 cfrt0t+/HYgu6bVItR32bYHsi2KhzPsJZws4d2K6/OJySuWI+GilcDOpHEWXy4KCuhU+Z
-	 9BogJ6ciSr5/UOU/sX8fJ8jpBQ+uVGAQVnCW2LDP3FH2Tcm4q/UxR47wvlKXxukZ4gdSa
-	 6jLEX6k7OZA5AkD6J3+p9z4iefUXOsxq+5zRxeyLQjNhdpM+1wG6AcMtJuH0kMUeBCg==
+	t=1798119341;
+	b=0t+8gtTXStpo10cnqLNdQFEgRl9H3a/6fGgj3uZKU7GZazYdVqQ7XDmSqhvbJYBxPUYx
+	 fByedsC1kP5Vb20dGRUT10VEP+2ljvXQTC77RwxxeQO5u6RrESIUOqS/Ema3i0q7IPa/b
+	 xIAKYK5wAvwQn4WU4lcXS748vUT5sRmhMnTCsrEfrBKHxqcXcdHWBfKZAfBgcUMuzpfiW
+	 /q0isZyHGDIe05pSmgPD2usUicRVbI6Vt9ed/+bgMIhIoqzOl8tHtv2jx6nXMGLUrGpJ6
+	 buF0eCd7exEIYoo1Jkcz1ZIJE03wRLOvnyq4mPIn7OIGpXgKH2QSK1HiVvieye2iQHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798119338;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798119341;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=CzUoR0DU3oOuIWVldJ3dC4xKiXZOfd/ggUBlw9Pojms=;
-	b=tdSWUAR3GKcKVfZdgAPCskZr3UWHC3CJUD4sbF7tlUwEdsIcMEoBngP522o90oTzD6Fa
-	 ijhDSRb1IA4oL/tp6Gv3hQuJgZD4xMjZAxjuJtJhWU4PpQlYnqz9TEIeT7DKztmNgyc43
-	 XBuoeV0YeBjxY4uYxYHB0/6gQCUyy5Iq/n6CdNBEw4Wao+sY+la6i7bYG9dGFSn1VSba6
-	 brUGCN/VKp9Zzf5U+WSG6V0w9y+DlzoPOfwxFESs6oM7eZ/TTNsm6OntRRWAvtD8Q5QBA
-	 g5Fc87LWSsSeU01ReRnRtrvejeD2M1mkuhQw97dOFVeSDsTzH7VYj3TMfW7cOSDnuuw==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=91FCSldoMWW9XB5c/F7UxHi2/9NzDOImLAfapE6gOYs=;
+	b=Fhq+2Vkidoq6/1teA44CG/0H5jZu3+/5Nyo92k6jVkJvkluhRNCtjAW09/rHQwL6yVvy
+	 O1wIM8WCJjy2H9qOjqWYeUdXroasvxSOFUDZCdVqq5IlIyNa1k/fXVVbZd4eiCbKsM61G
+	 GgLQnE6pWeS8WGEeNIwy3w+eZWf6eV7uxHu58q8i57n7h9iLCzoYCaxQP8Pz/Epo6DQkV
+	 6MpmHEBJEN6PwO16XaGwpAkk4aglq62B9G786Er8Q2EuRSD0d1g7Qn3UOR3A/Mb7NXlNU
+	 iaAXaWQAs1TydMBksAzoA+m/7iphCf48a5YE/GtzX2mTzqOo0KyIr2Wr9RzzzsZZ4MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ojpdZ8EN;
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="00/SCY++";
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6826D606A337
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 13:35:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6826D606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA3AE606A693
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 13:35:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA3AE606A693
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ojpdZ8EN
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1a3c08d6928so3207531c88.0
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 05:35:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=00/SCY++
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5d60183f9so2673279c88.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 05:35:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798119337; x=1798724137; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CzUoR0DU3oOuIWVldJ3dC4xKiXZOfd/ggUBlw9Pojms=;
-        b=ojpdZ8ENcCeGhLK+T734WDtobeMoK/0eeiyHE7o3lRKeR5XJGst3q+HJlWpOf/v/db
-         h26CLvxZcmQw9bPxTmYPXl4B/RQojH1Q7YLJzZRrfqtSYeQ2n18toMGbSwBjZYAxNEaj
-         tgN1EUrvf9KyMVygTAm1md5VzXTqcrKdx8oV64/OmVMX3dFShEEnb4hCLyDfhXojVdEU
-         JayvBUoBdPLvwSab6lqHsJW1y1IAu2f8d6RSRBwJp1ykoryqKnDxvzpXytFuxYFkvg9o
-         8CQxz8ZDctMXqkCiFZOFiVq4QqAxLJx9Et2Ry9wcPJs49sO3ipZIYVApdBbLWw5YHAt+
-         G9ag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798119337; x=1798724137;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798119340; x=1798724140; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=CzUoR0DU3oOuIWVldJ3dC4xKiXZOfd/ggUBlw9Pojms=;
-        b=vC5zZ84pzlyRUjALO2N0szTbGHhuR4ufn5TXOjx4iDKeDFmULtXkwjMo6iJoWsvXs/
-         1p1TtHL3WmUbuN67uqdnafH3mj8841sJ6ZJRDzaO28PO7gulnBv94IEeZ/QsDtGwcZUI
-         7LiP+fY+8juQR5RqgbA9flLjAzZt+RWceGed64nDG/dAaVFGR+fAoYY+ohZ8188RbgBS
-         GoEDzyDjsJmi1/xb+Zjq0segFgi2yqvY8+IW6GbRan+Zpp+ohXTJV6mLbcRVBK25B4bP
-         yDvRAsbAVSTWgCmAggTMzXmJe4QfyjwQizpBlis1cMFGr2KFN4PomvAeXLGLsZPHFeNv
-         cs8w==
-X-Forwarded-Encrypted: i=1; AL+hErEnFQZH2mMPvIijKHnQaDvQU2BBUU2bWgHjauy0E7Ub/G7LhLosiBxKZmLSdg4m+pIXfPvg8uELg7fAgoY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFMoPLKfrYgcWCE9hTkP+JJ3BauxWwyE4t7eBeE1RhAfF6YClne
-	sXx/1OWHHkFzM2sHfN/5XylpN2P/gE3wcvmKgd0dfGoRDT7e1ngswHKz
-X-Gm-Gg: AZFdTZfaoGye592j/7Mhf0U0gTbrtUALj31e2B9T5P9pt7vqShtTwADUNCkh8cq4BUi
-	+j6wCO+UtcKNccUkXeqbm+/XHlYIdPxuPvGd9IozlQ5uXMdLBAfgRXOyO0BXtYeAfN9oPjf52IV
-	SlSbJY04itmFGngZrDk3H1tGZF7oZKjC/OISmw75RJdKwbUAicKf2uGXaPeD61DKFFsPOFHGoH9
-	pN2gThAL3vFYco9fcFr7y/kfKqES6KTS7HJBiygzxBsvYcD1BpXXFrGpz5IwMD4y+StYYK3/Tg/
-	WboquQBD40bfXwVTLPHebWsTOlhMsrIUNjw9NM+2TvePwzRrZgvcxmwKSYTgGami9tBqeoVvRgy
-	HOzcYbQkTicOuwlY2Xqg86TDWoZN/nNNrmcXrpiKgEdwt61w7viIBfWNLQG5eAEqQFVwIYFa8D8
-	KiL0EEYXE0rZdmmxjWvoIwWnx6/vVcXIh2yNrljwypxyOns9cwVDjgx+Ltss2p6ysV2VjKy59ve
-	xiz4pYXi/6ZOzpuBV7V5jupPUm5pO2/l9XsPlNj6wGtggRp3Da6jFEqD0Lw+cTK01SSHREhzTdn
-	wvvJidEpx8y9pAIXFiueh7WlFGLYKF0p6FpZu9QFqdJXnSODDqmwupAEmMx/TmoKCdc=
-X-Received: by 2002:a05:701a:cc94:20b0:1b7:8093:dd0b with SMTP id a92af1059eb24-1c9b2109cbamr7318971c88.1.1798119337267;
-        Thu, 24 Dec 2026 05:35:37 -0800 (PST)
+        bh=91FCSldoMWW9XB5c/F7UxHi2/9NzDOImLAfapE6gOYs=;
+        b=00/SCY++PtGk3pbhwDSBHrFEVpINJFQFKnatVDgonJf9zwjpkwuG8uCQxoGP9yWn39
+         Tq/gafmdHr0bxxxUj1DXgGqaho6qUCRohURPhw+BaKvZqudBVRajMWC+r2HsImFa2cqC
+         +/XRw5ffx03CLMDSiP6fvElzmi59RxlcUyHY9oHvdJRtV99nqlUQJfNs9m+LQ+ZdKnl1
+         nO5B7tqbz3OUdPWnwzs+1Fe3D8pEXFQdYxYOfVqpKcUVRxSpHJD8TDfucY4s5RRsOUm6
+         knDu9fLzxpkkjdlhr2nOaIZupgqZ9aSjcp17Y+i8eIaQJ28fhUVu2OvmAWFX8CXrbD9V
+         mTyg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798119340; x=1798724140;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=91FCSldoMWW9XB5c/F7UxHi2/9NzDOImLAfapE6gOYs=;
+        b=aaQuJ1VuzPVSKUDJaWD3lHUTUtRTPPUZiOasWjlH8ezxM+38v7LjhHHdJyhrLE+7eI
+         TkvJ4eQFPWiTteXh5pkqdyMmh3Hx7mT0NyQikimiwnCHdBJvEjSV29tDjEc0B4wJPTK5
+         KUErvjargsrUZ9V8PaTFTKUcuKjaCdeZkrirI6KpjxRkQRt37U383nnh+wecMs2admVF
+         SmntnoOs8n15MoyFBiF9ayBvNpTABuQyh7B9kyo5PhBF9pBGTx89L9NLvjo/TmO8UWOm
+         k7cq9w8zE5FxYOu5nQiKBp//KnQHWzTei1o5gaCQM8r7U4uMFRLohg4eM5+/sdMX48bA
+         GuVA==
+X-Forwarded-Encrypted: i=1; AL+hErFbT0X2fZcp9y2mJoQZpKshn+5cyb0WLV/GhzvvQyhQcxHnmy0ZJT0+/gBldu2q+D3HF+ve/tJNH4H+Oc8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG9uiAFJfxMtqiYP9POJm/KVQKjUgPc+A/ucCLUkQ7qHESswp8u
+	76XE95aYU0Tgcezoev8l7Uv9YhFJHn+/JSuPZjnULA4RrPAIYcbCiko9
+X-Gm-Gg: AZFdTZddRuTBM4wuIDWIGLD+kwb0ucHhvRGKy7XjrjYoUvk5wSdwYCDj9GFlxPg6vKH
+	cFMclTL61FSh5mBuIbRHMsBg2GRxYAOCQhUMlPbTQi0euiIBunyy4TJ9lSqAOnt6ZLoa7PrVext
+	FOPGzMxUjbXTF+tTrjM5/VIjzMQfWfumFEcJkzBYFPs7zIBTpSJ5jbNRwqfrkw8JeQsMdlfgXoi
+	UmfgzuYS/YSsDrzsnrgeyidnsKAQv6O7B4y/oRK74JT/2M9Fp1R/V0loVfrMvpuOEFhY7lYejKI
+	5nfn6kYbq0GKlrrkX8c7gefdWK9mW2ALFC7/aYFM9pylDENZtTfd48oxl3KkAks2XFo84LBqhQn
+	Dhz5VWCH87JYhsaeAfkj0fEj9/J6a7d4injDRT/0LGJtaSl7p6O0hp6o1TlB+GCJUysIwVjzdeo
+	KXBN10+zlcBKgcq+nAH8JeoxGXVXbmBhpO0IbITyjro8xlFzwPisNuN3W+kB3+PAbs+FEi/tZs5
+	bzPgt8/AWb8Q6+utKfO5TEuu4Qz76IBKpr+0bGZWZlCeOsK93ZpvO6vnpWi4DxHbwHFmIRs46tu
+	9SzHVp0oLir1R95hT+2WdUuQE6JG0kz6KXNPUGNf8q27nQ==
+X-Received: by 2002:a05:701a:cb94:20b0:1b6:2c3a:ad13 with SMTP id a92af1059eb24-1c9b7f9cef6mr8404271c88.12.1798119339877;
+        Thu, 24 Dec 2026 05:35:39 -0800 (PST)
 Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm48603738c88.12.2026.12.24.05.35.34
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm48603738c88.12.2026.12.24.05.35.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 05:35:36 -0800 (PST)
+        Thu, 24 Dec 2026 05:35:39 -0800 (PST)
 From: Cong Nguyen <congnt264@gmail.com>
 To: Steven Rostedt <rostedt@goodmis.org>,
 	Masami Hiramatsu <mhiramat@kernel.org>
@@ -85,10 +86,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-trace-kernel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] selftests/ftrace: Add test for kprobe event on module init function
-Date: Thu, 24 Dec 2026 20:35:29 +0700
-Message-Id: <20261224133530.1386156-1-congnt264@gmail.com>
+Subject: [PATCH 2/2] tracing/kprobe: Remove stale TODO about module init functions
+Date: Thu, 24 Dec 2026 20:35:30 +0700
+Message-Id: <20261224133530.1386156-2-congnt264@gmail.com>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261224133530.1386156-1-congnt264@gmail.com>
+References: <20261224133530.1386156-1-congnt264@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,58 +103,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a test that defines a kprobe event on an __init function of a
-module while the module is not loaded, then loads the module and checks
-that the event is recorded. It uses trace_event_init() of the
-trace-events-sample module, like the other module tests.
+A kprobe event on a module __init function already works. The module
+notifier registers the probe at MODULE_STATE_COMING, when
+check_kprobe_address_safe() still accepts the init text. The previous
+patch adds a selftest for it. Remove the TODO.
 
 Signed-off-by: Cong Nguyen <congnt264@gmail.com>
 ---
- .../test.d/kprobe/kprobe_module_init.tc       | 35 +++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 tools/testing/selftests/ftrace/test.d/kprobe/kprobe_module_init.tc
+ kernel/trace/trace_kprobe.c | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_module_init.tc b/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_module_init.tc
-new file mode 100644
-index 000000000000..f0513227cce0
---- /dev/null
-+++ b/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_module_init.tc
-@@ -0,0 +1,35 @@
-+#!/bin/sh
-+# SPDX-License-Identifier: GPL-2.0
-+# description: Kprobe dynamic event - probing module init function
-+# requires: kprobe_events
-+
-+rmmod trace-events-sample ||:
-+if ! modprobe trace-events-sample ; then
-+  echo "No trace-events sample module - please make CONFIG_SAMPLE_TRACE_EVENTS=m"
-+  exit_unresolved;
-+fi
-+if ! rmmod trace-events-sample ; then
-+  echo "Failed to unload module - please enable CONFIG_MODULE_UNLOAD"
-+  exit_unresolved;
-+fi
-+
-+MOD=trace_events_sample
-+FUNC=trace_event_init
-+
-+:;: "Add an event on a module init function while the module is not loaded" ;:
-+
-+echo "p:event0 $MOD:$FUNC" > kprobe_events
-+test -d events/kprobes/event0 || exit_failure
-+echo 1 > events/kprobes/event0/enable
-+clear_trace
-+
-+:;: "Load the module, which means the init function should be recorded" ;:
-+
-+modprobe trace-events-sample
-+grep "event0:" trace || exit_failure
-+
-+:;: "Remove the module and check the event is not locked" ;:
-+
-+rmmod trace-events-sample
-+echo 0 > events/kprobes/event0/enable
-+echo "-:kprobes/event0" >> kprobe_events
+diff --git a/kernel/trace/trace_kprobe.c b/kernel/trace/trace_kprobe.c
+index da80ccd0182a..708082050b15 100644
+--- a/kernel/trace/trace_kprobe.c
++++ b/kernel/trace/trace_kprobe.c
+@@ -972,7 +972,6 @@ static int trace_kprobe_create_internal(int argc, const char *argv[],
+ 			}
+ 		}
+ 
+-		/* TODO: support .init module functions */
+ 		ret = traceprobe_split_symbol_offset(symbol, &offset);
+ 		if (ret || offset < 0 || offset > UINT_MAX) {
+ 			trace_probe_log_err(0, BAD_PROBE_ADDR);
 -- 
 2.25.1
 
