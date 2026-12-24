@@ -1,86 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798145759;
-	b=QSj3SohuO0SvXnNSxxzWtXzHGBQBRkp4VIeUMGct3tuFQfxvTUKaRY//NvrSTG69vGrq
-	 xtt0GG1cX0Vmc8mbl1IYX30Ra9OQgBronMM08qltOeJxggXQY4R5NHmBCo1G9PA1POism
-	 KKxGGQPyM/0kf+m8UbZ0Dv5rg8FKxDrJBcoO/xq8VAAu35ABNMoVG/NhBAzaScL6d896g
-	 f4qEptv+IAei24psOS2+KHhG5m3jgUTu6g1vjJFN6e80OaUpkWqsIU97yJIqMDpEHjC67
-	 wiKYdzI6DhV+o2ld96Mw+UPtZ1ZbVM7aIEkM/AvYghZk+zqH+XRAVtWzxcF5e/mCS3w==
+	t=1798145774;
+	b=Zrnqu1W2yESo4jqLYlHY1y6ZAKv68KQcPQzPEtqvbQ/yMlm/jz+EZNCryGE18sov1UrE
+	 KGRHMvXjrGlkAi1svo6sfZEw5kVspHGIHyQz43L5uhYdfkZoMRA3MqmC9b9yLbX8U/BUM
+	 W2UfOMqx5GJLZDC+iSewOYsj6lmIEjenRldsY6HuTJxgsnf3rkq3JT6Z8DAE0CZA8t0Ze
+	 5I19HTvef/S+ffCB/7537CIEBMbQsxFEWfcAuJGHBpXsHy0ojhnhx1yDpFzn9hnoovYlG
+	 EZV49LMVPAllq2yC5eVr5Ami3hyc+NVUzf6QxkmplJ2KHDKLbCDlHj42dlLE35f1sOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798145759;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798145774;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=XJGvGOh1BM3IVflvvNJ8uokldNsvO66clg5ui8wj35M=;
-	b=M8baDCYLCYqZTdOWB6PxfGIj8sNBYvhgEZEjmahn1MSacPQfFbXWp60C2923NCe6nfsM
-	 kPOhCjMps5YqZXgObD4DnKaRgtoU8VY1avtAjIzNa4sDzMriQsZlP6++6iPBrHdp3YZpi
-	 8PoOYdwaQMbsYNdTMgHeJ6XPiAI//aema4PXCX5Cee/bxrHd85QiSkA1qCQ8kIHtD1ed5
-	 rJRUdAUsIUMifACzr8LEOr1bJFxKzk7ufnZj39vNKNUCncgMfL0Dd4LVl+ZdLlnMXW02d
-	 Jo9EoZGflw7XFW+hKu2a1EsnDkf1fLZ0a2QJa4XsxnHVJSM/JDFf+i8wzNg2UPCb80w==
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=OQY7HdaKn/8EPxuWuUGq9FLTL74PW2/XJQdbKm+7GXM=;
+	b=b581acClaNgIP6U+JCcFjPxGku6NP9lDbF2gc24uaUGKkxe1gsY1JuyeR2FH1YcYq483
+	 FZoOLi/kDZOuBWADwWrY2CP1gWuAcIXYeFkSWieFyFz0Xm/Lz0BXKLO54dr1du3qobmE6
+	 tA8QinhUx8K40C0unCyIIehPADTd+wFrDnDKA/uqZKullHboCZAml23p0jZpmBKT0P5E6
+	 rImI+D0XDqiL74V0okzhY7OcgotitUMvGuDTcq95sBZwSg6fcsIoNlq+qBul0cBl0sUnS
+	 yd2LMGNVfGJyHLBtrDzl9jDqah58NhDD/nyjMjnNwn7mTdd/p6wLCSU/HeE96lbTkkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s4gtvruz;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lx7QH8KB;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A723606A686
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 20:55:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A723606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7FE0606A320
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 20:56:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7FE0606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s4gtvruz
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4f151f8c807so661045f8f.3
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 12:55:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lx7QH8KB
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so28742295e9.3
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 12:56:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798145757; x=1798750557; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XJGvGOh1BM3IVflvvNJ8uokldNsvO66clg5ui8wj35M=;
-        b=s4gtvruzujC/33ZBzwvaiu41sZUicFqIm72dWV9cQXGg3sBLkvVkNdJtWoDfXABFDZ
-         97tonMB7zWMDJVLsBQ1/fmlL7fiWdKGrDVcAtdvRemXOi4Ed3KE4DnxMWBt8gVHLonvA
-         0WqnZA9HinUyPNsfXTttaulCIc8V+3PGPFRrjBTgjB3ki1oODBvNY4Jz3E7X0XPMTD9Q
-         ugOoL1w2+fQwqJ3GiYfSpWV9BJDbWYuMkSehF3iLk9IbRn0y1nM8YDjuWksP7OVXE2nu
-         0K121u+86wLsJevR1uj6brpXb6y2gWAUyWVvnb2xBkiw7m8XBKNiZ7CZOtdlZFVe2kCM
-         Tuqg==
+        d=gmail.com; s=20260707; t=1798145772; x=1798750572; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OQY7HdaKn/8EPxuWuUGq9FLTL74PW2/XJQdbKm+7GXM=;
+        b=Lx7QH8KBhquPQS79DgOQkD6OYcng34w/c6OumWs6rvUEw1Y224wdnUjEOk1pNvPdWk
+         MQAoNtbpgKE0vMPl0VAJOZ2oGAeTuiSASJ+rQGdCiRePUGcwNNjg/qcBQnO9yZti4OVg
+         naJZ3zbazmCtgFLinPLrRs9BP7oWi6KrI7jZ5X1p6J1Z2mbisnafQNZOOFWowCdk0MYI
+         VvFPi5liAD+f1LEcm+kTLkj24WYX9etOEML4uDDnFmZVujGi4yqGTGzxR0qno9vweVoQ
+         yQIdU1rSL1PwH2wn3asUt9mG3htA9puBUc7C5jdi12Mic0p0K/uKeFwNLph4W2ggH8/G
+         CDzg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798145757; x=1798750557;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XJGvGOh1BM3IVflvvNJ8uokldNsvO66clg5ui8wj35M=;
-        b=axbHfz89v3N+zNhsQc+b0218xtp0WaHKR3I89kRLOJGYPs9t/yz85u2QSAF+vxHPxs
-         0l/IjfEGC9s9KgRMDEKNVfvFmjYNJlbOy9frlVgFcJApYAVjEj1OZZlx67vyWWwqwYXF
-         KKSIfBxDlu5Qe3Yvw+Nr58KVT1iJQOqOHPqymbvvLtVHlsJFqPNYBmZ0kCeHxXzbAhyl
-         EDluk1e9AVaeiN44QlSRsdc/UM39GoKMYPQhIyE1Wawc8VVE7ZLfOqmRTPJ34sUTw8Gt
-         qO0ixLUN1gkJMM4NE4DC0Rwq2EHs8oKVVS4LVTnJDFwmxLn3G8XyjrRNYIk4RHIXDdIh
-         PdqA==
-X-Forwarded-Encrypted: i=1; AL+hErGXedTLwdikRSul3iSaB7s6LnA2WStf0uZMScf5Ks9ZBQrINDUYt+n+PJu2l0vYChOvgmC1qM7I8pYT1ek=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF1ZYwtEjp7fYP5LsUbHzS0qL79eWxmVgMbw1hoC1EqFvX9m+e6
-	OzBfxW/Ez85Y/9PR1DOCKMxdmiB3nKhKFzN8kr48N2A+dA8/WStiyC7Z
-X-Gm-Gg: AZFdTZfbOxMrsuctkD9RGLjBycVxK8LkmOj76Y4EdVqCHRzoyomJlW399kgYLlIO5uq
-	LXly1RVbyVxv+mksM0ulTAqyXrxc5ec94MhlMRAwFjCa6emPfnI4kVZkBcXTaYeSUp7WyBM5lCR
-	vU/CejgCCGJcAZbWyAeO7x/lIDKLCID2EEG4zzBxo7pRB1lp/zqavvojqlKnuYE3Ulu7i0wuxPb
-	c4SWYc+dyHS5p/eNmtfHOV0cihuzzjeIPG6uFKpIxeLNady6APU7SGJpxHY0Qh9soY9i2z4Xek+
-	PnAC2F3c4WtCH+QnLXiKT/YaFFORsFzoyQ61hPbDa+HCduXToo5p/XZnvo9zzVt0AxlAETbYYip
-	J9tJRq1/b1ouxDv0SchSi4Biz700h2/+K1fL3sQT3+bw5ABwAJeLQy/hEfewbKbrOoIDOme98UQ
-	os4KKerZt4gGBRjmWRBeKQ5Wugu8tbW79kmooYT5heyYqFQK2+phgzzNpZhaH9X+LovSDHG1Adk
-	asBGDwqZaEJoTeOgOOhuHhrvY1Wjdy+hNd0gg6uc/9hXW+dZh+El/V3kPznKitS8hZTCdoWwTzp
-	g18F7Q9dowu/DeSqAkI8M0sEqTlqJf1PQTaZlmTEK5ZpecdzorAWGyBTiLTwkmSkb8cMmN2Nrcn
-	h/G7WJRVYO1s8P0axuYySgQtgEJeJ59pefbJLRlF5ZOGKoJZK4VI+L2arcN2QqQu8piAb5Fp/Fh
-	344hGGoous/0fOI+Fr2qGQ+V9kal51QawT91d57IGLUfDx35ecRq9iJbQlLOoN9DskFHHJktCXZ
-	Jg=
-X-Received: by 2002:adf:f384:0:b0:4ef:8dee:8ae5 with SMTP id ffacd0b85a97d-4f00deeded2mr13796762f8f.40.1798145756828;
-        Thu, 24 Dec 2026 12:55:56 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798145772; x=1798750572;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OQY7HdaKn/8EPxuWuUGq9FLTL74PW2/XJQdbKm+7GXM=;
+        b=a02TN807qFWrMO0Jk+b5b2A8iW+YDVHNwkyRPj/T7WEt+RKT2SLKX6wq5lAIODEfR8
+         VJusgl1IUf/56pgzRUQDLbGjQODoycQmOOo9MHd1bvckUSiQcs/wHkYhZHGjBdmkphjN
+         J2kIIjq3nDhgI516pagxqURygsb+R3VQEQe0ODMqPEi2KSkAV0wVIAGYBb+bifiignTR
+         8/hoXbGBsEO7I5ZWaUk77OcYmjyYTrum35qORTPCoA89YSe2dFKo1X5RWhbW90dShH0s
+         2k41jV2FsT+EZV4CSWqSbUAj6vTOv/5muLWCAD8IkdhNoTH0QUr8SeyN9Q19xERDgrQ1
+         y0WA==
+X-Forwarded-Encrypted: i=1; AL+hErFMT1ofgMM5fGlGKorLIgxUFTPUsrT0hQZLS3qOnYTv2mXMqdl+FJUN8QHPlr8DjMyHH2pyT3LYhfS+ZxU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uERKRKo9aFKCzEOiwsq5vpCnx0sRpCfAZj2PsRFqTeW3DNbU7u2
+	KTwL936oU+VcSnNmI86416N6l9LeeXXMegJc23q9FWTGNkw94a/+cqL8
+X-Gm-Gg: AZFdTZdb3zLELFaABOw3jTNkZdcX6LqF86HQD7Z/eG3HHZwBpgxQZ9dozjdyxuhRCA8
+	dQZnJWK4MXtWCJO+yEM3FDZArtN9/iIuZqvKRr34ceD4YO/eaOdAsbOutGt004+zm2aGXlX/u55
+	dwQvhodiE1x2M7p/uYiKJ46AHREdA+/owMMmKSqx/bdYGU06NbKB5gnJ5rQn2Lu6p7xAkESwwDG
+	CcKXx/DvjNjhN0wiwdT9K7FPCjqYmXB9CgXime7qpNIL7wgE2MAAxvantjsEr9BNA3+n5hGRlG9
+	gIikRL5p/NymQZi8LCzgoKqCI2UN6c3U0c2BBmCCNtS5DWZ8gS3Z9pu8YZ9Q3OGtQxw0Drqjt1g
+	gx6N6PhzshCyRSboeHUUknFVkXGa8a68Udn/LaU3/wJrAw0vRarEOnmwBSVpDLfJdpBt3PY9zK0
+	TlliJV/EF1TlzNPu5UbRBY070qhS8FUXXA3ATK7IVh1tumC+I7absetEq2cb5MJMpbBSeBXEevl
+	ffJFEU8IQiatq1JXaUunREQ9CYo/C5qnzhDAtIxHsPIITepU8cK+rWBu/5YNa1yfkbZb4uXWqu2
+	qu3WOpxnPP9s0NNSjOUAE9si4Thn7Fln1Ph+5y6jjIKGrI2EeMLL1qavA+oZfHH0mR5MdsJoOWu
+	RtyMrNbbVI59gK8DJQkj57UojMi34UsAh16WJAPOoREhKSydKSS31LC+WtnZgkVP1lzVkTUyWuN
+	CaQ2IBcYdgpDpN93r0+RKf6CphQZeYCn6wXL7plfydrIeaMF5EQfLtckSBxbtfUPw0n1mF4XBy5
+	U9s/esNOm+Ucy07u6IP12/Q
+X-Received: by 2002:a05:600c:3e87:b0:4bd:945e:e134 with SMTP id 5b1f17b1804b1-4bdcf8cfb56mr162529705e9.25.1798145771931;
+        Thu, 24 Dec 2026 12:56:11 -0800 (PST)
 Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-28cc-b446-46e9-8104.ipv6.o2.cz. [2a00:1028:8388:a84e:28cc:b446:46e9:8104])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4effa7a9f11sm19283151f8f.15.2026.12.24.12.55.56
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a20esm379870235e9.11.2026.12.24.12.56.11
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 24 Dec 2026 12:55:56 -0800 (PST)
+        Thu, 24 Dec 2026 12:56:11 -0800 (PST)
 From: Josef Schlehofer <pepe.schlehofer@gmail.com>
 To: Madhavan Srinivasan <maddy@linux.ibm.com>
 Cc: Michael Ellerman <mpe@ellerman.id.au>,
@@ -88,23 +87,12 @@ Cc: Michael Ellerman <mpe@ellerman.id.au>,
 	Christophe Leroy <chleroy@kernel.org>,
 	Ritesh Harjani <ritesh.list@gmail.com>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Anatolij Gustschin <agust@denx.de>,
-	David Howells <dhowells@redhat.com>,
-	Scott Wood <oss@buserror.net>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
 	linuxppc-dev@lists.ozlabs.org,
-	kvm@vger.kernel.org,
-	llvm@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 2/4] powerpc: Use cmpwi, cmplwi and cmpw instead of 3-argument forms
-Date: Thu, 24 Dec 2026 21:55:50 +0100
-Message-ID: <20261224205552.40369-3-pepe.schlehofer@gmail.com>
-In-Reply-To: <20261224205552.40369-1-pepe.schlehofer@gmail.com>
-References: <20261224205552.40369-1-pepe.schlehofer@gmail.com>
+Subject: [PATCH] powerpc/module_32: Fix the debug message about a relative jump
+Date: Thu, 24 Dec 2026 21:56:09 +0100
+Message-ID: <20261224205609.40642-1-pepe.schlehofer@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,101 +104,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The LLVM assembler does not accept cmpi, cmpli and cmp with three
-arguments:
+With the debug messages of module_32.c turned on, loading of a module
+ends with an Oops:
 
-  arch/powerpc/kernel/head_85xx.S:909:9: error: invalid operand for instruction
-   cmpi 0,%r5,0
-          ^
+  BUG: Unable to handle kernel data access on read at 0x0104acfc
+  NIP [c0016504] apply_relocate_add+0x27c/0x50c
 
-Use cmpwi, cmplwi and cmpw in the six places that are left, like commit
-fef071be57dc ("powerpc/dcr: Use cmplwi instead of 3-argument cmpli") did.
-With GNU as, the object files do not change.
+The message uses a part of the address of the instruction as a pointer.
+Print only the target and take it from branch_target(), which is right
+for a jump back too. The messages above already show the address and the
+instruction.
 
-Cc: stable@vger.kernel.org # 6.1.x
+Fixes: e0c2ef43210b ("powerpc/modules: Use PPC_LI macros instead of opencoding")
+Cc: stable@vger.kernel.org
 Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
 ---
- arch/powerpc/kernel/head_85xx.S              | 2 +-
- arch/powerpc/kernel/head_8xx.S               | 2 +-
- arch/powerpc/kvm/booke_interrupts.S          | 4 ++--
- arch/powerpc/platforms/52xx/lite5200_sleep.S | 2 +-
- arch/powerpc/platforms/52xx/mpc52xx_sleep.S  | 2 +-
- 5 files changed, 6 insertions(+), 6 deletions(-)
+ arch/powerpc/kernel/module_32.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/arch/powerpc/kernel/head_85xx.S b/arch/powerpc/kernel/head_85xx.S
-index 8e17c8642..029f1d868 100644
---- a/arch/powerpc/kernel/head_85xx.S
-+++ b/arch/powerpc/kernel/head_85xx.S
-@@ -906,7 +906,7 @@ _GLOBAL(__setup_ehv_ivors)
- _GLOBAL(__giveup_spe)
- 	addi	r3,r3,THREAD		/* want THREAD of task */
- 	lwz	r5,PT_REGS(r3)
--	cmpi	0,r5,0
-+	cmpwi	r5,0
- 	SAVE_32EVRS(0, r4, r3, THREAD_EVR0)
- 	evxor	evr6, evr6, evr6	/* clear out evr6 */
- 	evmwumiaa evr6, evr6, evr6	/* evr6 <- ACC = 0 * 0 + ACC */
-diff --git a/arch/powerpc/kernel/head_8xx.S b/arch/powerpc/kernel/head_8xx.S
-index 393e19ee1..93b065be2 100644
---- a/arch/powerpc/kernel/head_8xx.S
-+++ b/arch/powerpc/kernel/head_8xx.S
-@@ -397,7 +397,7 @@ FixupDAR:/* Entry point for dcbx workaround. */
- 	mfspr	r10, SPRN_SRR0
- 	mtspr	SPRN_MD_EPN, r10
- 	rlwinm	r11, r10, 16, 0xfff8
--	cmpli	cr1, r11, TASK_SIZE@h
-+	cmplwi	cr1, r11, TASK_SIZE@h
- 	mfspr	r11, SPRN_M_TWB	/* Get level 1 table */
- 	blt+	cr1, 3f
+diff --git a/arch/powerpc/kernel/module_32.c b/arch/powerpc/kernel/module_32.c
+index 61152deff..58bb13e4c 100644
+--- a/arch/powerpc/kernel/module_32.c
++++ b/arch/powerpc/kernel/module_32.c
+@@ -266,9 +266,8 @@ int apply_relocate_add(Elf32_Shdr *sechdrs,
  
-diff --git a/arch/powerpc/kvm/booke_interrupts.S b/arch/powerpc/kvm/booke_interrupts.S
-index 205545d82..ec468ff05 100644
---- a/arch/powerpc/kvm/booke_interrupts.S
-+++ b/arch/powerpc/kvm/booke_interrupts.S
-@@ -515,7 +515,7 @@ KVM_HANDLER_END /*Always keep this in end*/
+ 			pr_debug("Location after: %08X.\n",
+ 			       *(uint32_t *)location);
+-			pr_debug("ie. jump to %08X+%08X = %08X\n",
+-				 *(uint32_t *)PPC_LI((uint32_t)location), (uint32_t)location,
+-				 (*(uint32_t *)PPC_LI((uint32_t)location)) + (uint32_t)location);
++			pr_debug("ie. jump to %08lX\n",
++				 branch_target(location));
+ 			break;
  
- #ifdef CONFIG_SPE
- _GLOBAL(kvmppc_save_guest_spe)
--	cmpi	0,r3,0
-+	cmpwi	r3,0
- 	beqlr-
- 	SAVE_32EVRS(0, r4, r3, VCPU_EVR)
- 	evxor   evr6, evr6, evr6
-@@ -525,7 +525,7 @@ _GLOBAL(kvmppc_save_guest_spe)
- 	blr
- 
- _GLOBAL(kvmppc_load_guest_spe)
--	cmpi	0,r3,0
-+	cmpwi	r3,0
- 	beqlr-
- 	li      r4,VCPU_ACC
- 	evlddx  evr6,r4,r3
-diff --git a/arch/powerpc/platforms/52xx/lite5200_sleep.S b/arch/powerpc/platforms/52xx/lite5200_sleep.S
-index 0ec2522ee..d6d3e871e 100644
---- a/arch/powerpc/platforms/52xx/lite5200_sleep.S
-+++ b/arch/powerpc/platforms/52xx/lite5200_sleep.S
-@@ -187,7 +187,7 @@ SYM_FUNC_START_LOCAL(udelay)
- 	add	r12, r13, r12 /* end */
-     1:
- 	mftb	r13	/* current */
--	cmp	cr0, r13, r12
-+	cmpw	cr0, r13, r12
- 	blt	1b
- 	blr
- SYM_FUNC_END(udelay)
-diff --git a/arch/powerpc/platforms/52xx/mpc52xx_sleep.S b/arch/powerpc/platforms/52xx/mpc52xx_sleep.S
-index a66eb311b..c87f0ec51 100644
---- a/arch/powerpc/platforms/52xx/mpc52xx_sleep.S
-+++ b/arch/powerpc/platforms/52xx/mpc52xx_sleep.S
-@@ -31,7 +31,7 @@ mpc52xx_deep_sleep: /* args r3-r6: SRAM, SDRAM regs, CDM regs, INTR regs */
- 
- 	/* wait for it to happen */
- 1:
--	cmpi	cr0, r10, 1
-+	cmpwi	cr0, r10, 1
- 	bne	cr0, 1b
- 
- 	/* lock icache */
+ 		case R_PPC_REL32:
+
+base-commit: 18aa406c518c80e1665c73b7295b7c7a4e296a17
 -- 
 2.54.0 (Apple Git-157)
 
