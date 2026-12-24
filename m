@@ -1,100 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798132143;
-	b=Rt8A4A/6yp2Sh9MHEJFsq/uUWxMFyJlUE3djLK62TeWSOQd8xB+/IuLLi9XVTKY08t0h
-	 BuNPfusj8K3g9r+w/IPnzK5jBf92i4RcbUUAliBvkeU+9GeH3/Yr52Jmj0aCTON+eXfIl
-	 0+ubwm+KLD6LKwbNmTkrloVP1MozRuaOQKdilITy22tFRFE0wL3iYKHdszZ00QkDQm5K4
-	 Asy0q6jl5SBODYBjV6ndWNvPq4xrXTOrHPQvcNhz+uwOhqb1CoUG6jCu3u7VztBVQpD0s
-	 XrHvbJpat4takwq7ePxH0Dk2Fai3NR5B5tux4dqF11sZICq69S1Xw1DJ4Sx6ZVQd7Tw==
+	t=1798132182;
+	b=EnVCq8B8sftqlgJ7h9c5ob/aFgxxvbABz9zWa4olCTyBOSt4mxXyxp0gU0KhtWhFcKns
+	 Y5dRvo8zq0kztguIUYdSXPpQf+jE3UEpz5Q8RZZoqrFdAMm05HA0QIOXcvlft+xahm3s7
+	 SHeBg+NJl1dZnV2so5zGTCN+q+LZ5SfKgJIl5PdoN9r7780+09Be4umd19dKVjm8735dE
+	 DqGWEvqQ5Tq079qtqhlBFsD3aYjjcc89BP+8qybtak6cpZafVYPRW2Dwz1xpPV41U9gGU
+	 Rlni91kuWjj5UtIA88xKaSNEuT2QA4KyUGy3P/7uGPciSESkOT4/biZySahDfJ+KGCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798132143;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798132182;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=LyCtljEuWAKrm4NDoiH8Te8AlQJdqpUO6C1mOKtnhGM=;
-	b=LUBUjjTeOWQQaG4nzW27epBGK9loXBai2uvqxEltv3QQN7/bJr8ogdGeok9OkLgReRX7
-	 Paf+NawMbm7x3ar16hiWqzDmvyFhQiAD8RapR8nJj/FperjrtQ7QVqZjnOSZt4yEhysMJ
-	 2LXciAAPbzKby+zRdHGgYhaGOSDEKGArrGfXV9h8xQwVxLow59FKKJNHHXGVj62/sm9Pm
-	 YEnL5pOU4jhsCdOyb68gR9TPXtLrSKr8xR+cimnyNgEcINBo7uvjHVp0h1j4csw1qcbkq
-	 FpV6T0zjgNSAeS0qm7urSCgFPlS0nsXsyvoVb7OLCJB3widLfv1kb5bHzUAG7XuTywg==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+R7PoU8DxS94KMMEKH9mhAw4k0o1dPzXYWu7ZiAnjBg=;
+	b=SvrSpz7iMBpsOqGQrZ00XEK0sH1yoie5hvYxTd3NZtRX81b1R7RayQbjIwlWsBOgARiK
+	 g2BJxRfRza0dkNRS1JW/Xf+fx3j6WkK6oFeKmgjmXB91j+9WrzAcoBYyDcAerLcNXp5Zb
+	 OV8Pp2QGHhxWEKeAOW6uJmaDJQd6oNoAMkK2D/2l71ktvpIKy6w/zRnWhMzEwVaeCc7F4
+	 ZNFggISPO/MIYxkyHSnoWmpVJXJCp3Vyxogml4EIo5+lxq32Ni/rcbPbtsJUTeGxMHph7
+	 X851dxQELWB53G0oh5R+zBdQ+QnxOXfjflswgDSkE93+ShjJ83xlKDOBti+aUI6VlVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=faSdxT2X;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L93EyAr6;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63CF8606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 17:09:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63CF8606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57589606A320
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 17:09:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57589606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=faSdxT2X
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4f154008758so272422f8f.0
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 09:09:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L93EyAr6
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38af265f23cso5983921eec.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 09:09:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798132142; x=1798736942; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LyCtljEuWAKrm4NDoiH8Te8AlQJdqpUO6C1mOKtnhGM=;
-        b=faSdxT2XRUrr8IKflNMGuOWo5lSuc2/4Q61SF7WDw9ZDlxc+zuxplV1RppBfe7KvbE
-         n7re0rlqOL8hSL3nqSl3TOOkQ9vhoNQ/DIEb3hxfmY9RQ7mB5f9+T3H5kV2hD4AfS4b/
-         9hxfp6a2JofKUKmZguVCKT7url40/3y4H2dUC8XnyhAHMOotV5Q4GhrYUaMvgKFhAHff
-         A3mHS3JL+KdNPVn+trdvmNTj8c+k3LsjGW+lIQmKAKZFnerymydVSz57Z3SWD6nio7ft
-         O1ZhhmAK/hDjSDoVRnu/kcmHzhNSK4DcAYb8yG6mJGvHpNRTuI9hYcsllkDfS9aYte9y
-         GK+g==
+        d=gmail.com; s=20260707; t=1798132181; x=1798736981; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+R7PoU8DxS94KMMEKH9mhAw4k0o1dPzXYWu7ZiAnjBg=;
+        b=L93EyAr6hkswb2cm7rdCE4gRCt5qEsWLz0ioN2t0TxAx9ySgngwlN+elem338T+zMJ
+         zCIF37aXKVoTDIsNYn4RYWAiLPH8MYKVGwEPA/FIdbZAE52AF/+YaxS0p5IfgJmZs8A1
+         xFd+8biwWRsigwAcjckcddZq1y5kI79D0DRl0DCdfnYKxQt5u2EcL02ndB5UEigJWaTS
+         cIaeqIWSmL73+nyNozvmCOZCy10QFjx/LlwW/e9/2O4WIIRtEMYEc3NvEHiRdTPYQpdZ
+         9etEk5QIluTpU9oQI+CrNK88QT9S3zrvqRTJ1IysOQLgFUujW5E08DGd85Bzqsl6dHe4
+         l29Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798132142; x=1798736942;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LyCtljEuWAKrm4NDoiH8Te8AlQJdqpUO6C1mOKtnhGM=;
-        b=2oIotQvph6fO25qiB034rEL23P7bW0kMcMV3quV9nkqXnvWKuKl1Pm+f8Ut6xVEFGY
-         LIlTEYxyXMWWa4+FN0iYIrgLbawbSorsqr+arr5D9xUMIX5qq8cd1XvRRWT8ON1CFrU0
-         L7atcyGcjJxhYMkgFi/rE/G7BP3RXFe8Q8J/a3NcsGQ7Dx+BhKVyveM9V08s4KBjMTAm
-         lA3eSepmYu4Nekz6SzeiUJ+6GIkF8+c4yxKiJJeSnN5oxFgOvE1mW2aK3wu8MN1rdHcJ
-         oGWfavYTscj9bZE8fnqJVdrXJVtU7HcfwuXH8ihMMAWc2808p7D2CZ++6h9pOyWGM69Z
-         nFJw==
-X-Forwarded-Encrypted: i=1; AL+hErGDT1j+FwkouHeEpChlHeVtrttloJiouYGR5yA7l6L87KA8NVSqh+7THmIlFXv1ssHa3kHBNNG5m8EbUdc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHUpfIyiaa5mgPE49yyHzNJqPfrLPKvUeKjQVkIaoY5gJ++wzaw
-	DEkrhLNcEHxtEXwnjsIjRjV7UL7/rqnRiQSCwkAzX10xYwL07d64OVvD
-X-Gm-Gg: AZFdTZei5rmBShMLNlsrFTqGGfFVfi5xE+XcQqsoOKfHLF8qkAvvzlfmpN3cAJ0mSS/
-	O4uXNA9/dVwmfEc8u1thUl1TWcvAnAH5Z9Otucw26TcP8FjoaJpoKAvo6Cg2G6oSH92McKBgVJK
-	GbqkekyTNUlUG2iSMpbBmsTq/Dn2yAUpSmAzL6HJ4PRVIWAo7divSH1LNa6/Dp1zUbhmlVzEk7l
-	NRB8C8hUtJh+ZMojwqZc/5ukk9QnCiRYRMKTexLnRgGvs6HTyImpEuBBexvm8dUhMfLSNyZgV8X
-	W/ohFzdh1iMBi6w6zPDlxwwj85S5uKdjgSxXz78ufEc0vgOiibb/zaYVrO+N4xGF9jiTrmNgjrh
-	puykOUK2k3SubDyFp2b/snyh3Q7mZUM1tARt3rsUTKaIaYPr38VZImhv5gbjRMW2kk2BKWWZPHT
-	L4+L30twUzu7b0m3Fxntj4vmF9g16F3pjQFUYzhW4J7k/esMHlrA3bnK3GReai3ChjMRJ4tOLFo
-	IAreg/f6fLpcF9a7qSseuEiyEVKVSRhs6c5kb/hDTj913BfqyWQAXfQe1LBf8lUWoCFxSAdayJB
-	wVFLg9r1YffsOZ9X6e3Tp19tOXY4sEtXUKh1J+n314V5Kp3jC84023SxwsuylDz8graTtf4w1IE
-	tL3z8j66bs2JAo4dHZHY4RYuzWwMc/TDUK7y/5JxsHzqWB4MVW6Hl7Jfe+qL1z5AozJBasioWlJ
-	aVRG6C9XA1wvSjBJZZam9kSKbxA0f/CvhxhDhMXTfcdCwX+JSipmPHtG4=
-X-Received: by 2002:a5d:5d10:0:b0:4f1:5659:e75f with SMTP id ffacd0b85a97d-4f15659e93amr962190f8f.15.1798132141767;
-        Thu, 24 Dec 2026 09:09:01 -0800 (PST)
-Received: from localhost.localdomain ([31.223.72.176])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1392ffdd5sm16633118f8f.51.2026.12.24.09.09.00
+        d=1e100.net; s=20260707; t=1798132181; x=1798736981;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+R7PoU8DxS94KMMEKH9mhAw4k0o1dPzXYWu7ZiAnjBg=;
+        b=zoXBWpDr/oiAsa3L5yL30aUZImZdZZXvxjQx6T1vjNyM9QDMFqhbYsuAWE3T6eZmRB
+         SGlLeqsHYywrJmgdc4OKTQ/xuJen9UAWCcFOuSe759m3qHmpOEooZWbW1WN4k74rhsiC
+         7PTrabJNSAw+D4amsBSV1RD70zsjGg1H4UfKdCF/vxUoW7go8Gqb+jpZtYU6jV7Av4K1
+         G1LT0Ww9N0wtaS8jzJvAgkVol1o9Gm3zyzFGARh4+3GW7z9auSskJu6+aHM+9kkWGxde
+         q7F/ZQ4a22Q30VtIPFfGTz7WtIYaybVfn6rEZwGoMxveUsOky2Nu5RBsogCDfWWKBCML
+         XaUQ==
+X-Forwarded-Encrypted: i=1; AL+hErG5ED/Qiby1zzQpC9qOMBHMhruEnq7gormHkUWIj+NqwLeHdMLs81f0ZOxoQkR7RPOHuOPuwb5jOugJxj8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHiOZn77TXrrf8l0ptpgpFYVNENXqRTGmGYYqKoq/6HbbgusYDR
+	JTeSObQGA63aH7hyN/LuvcBl2CNtu/+3/ZUkOHRoN8lRjHw1OsCmAZiw
+X-Gm-Gg: AZFdTZdITJNyWSrg1IP6E3ROcuNOUzAM5aKxM2gbpZtgDzUJJgbghWqUxnO1B/H63f8
+	j4RgatquXb8GIYWWs+ah5MLY5VTWM/FfFqnseeEaOAAT0odrCBWQ7XErs3uFN56UG07s/JoQ5Jd
+	uJWCU+jJnE8/bXuYJD6cKbFbaOG8n6DfIBNByDf2qxcxPWvaPy/dCX7VgvaiIZNZoiFWcMZHORA
+	CSn5hMv7NrZtJyJPakALbcNi/x2tmg8Y9cUyp1IH0dXpGMsnwS28tj2jjo6+POpByaWcV7q0HyV
+	406fg7IL/LrdBNPFP8TqmCkBfx2v2L3HO4unUqk3F+n+C9210dFLIHP2D8H+JygNYBqGfwc1jIK
+	LH8Loe/DHDWZKg9Enqle4IDGIWqV4ihJeHFZ2zt6Kb1I445rlbCwhuQZDYGtDdWqzmZJdeVCxa9
+	Mh5RMP8xi0lY1w8J3aDyi8pJdCF2p2PJ01tbkXooh5ck1AumtYtRbpHa+TnOMpPs0JB89BSnJT5
+	ZRqNMdRKQ6/qEUNtF8HM2gCp0Tgc8uQMwNf9LJU7IqwZLcPvYivhIXM5htn/DG5kiGHcCmN9svJ
+	lXrztdS7u2WwOv4PVASKVfDji5pHOqItnG362dpQwQufZw==
+X-Received: by 2002:a05:7301:e81:b0:38a:7078:1c21 with SMTP id 5a478bee46e88-38b277ea270mr13984812eec.20.1798132181262;
+        Thu, 24 Dec 2026 09:09:41 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a337c55sm52872410eec.10.2026.12.24.09.09.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 09:09:01 -0800 (PST)
-From: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
-To: Koichiro Den <den@valinux.co.jp>
-Cc: Dave Jiang <dave.jiang@intel.com>,
-	Jon Mason <jdmason@kudzu.us>,
-	Allen Hubbe <allenbh@gmail.com>,
-	Logan Gunthorpe <logang@deltatee.com>,
-	Frank Li <Frank.Li@kernel.org>,
-	ntb@lists.linux.dev,
+        Thu, 24 Dec 2026 09:09:40 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: "Rafael J . Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>
+Cc: Zhang Rui <rui.zhang@intel.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Peng Fan <peng.fan@nxp.com>,
+	linux-pm@vger.kernel.org,
+	imx@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH 0/3] NTB: ntb_transport: Lost link-up after a late link cleanup
-Date: Thu, 24 Dec 2026 20:08:45 +0300
-Message-Id: <20261224170845.37113-1-kaynak.oguzhan0@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <axolpjkthP4dLwJH@z790sl>
-References: <20261206070959.8519-1-kaynak.oguzhan0@gmail.com> <axa_BkalxhmrR1nb@z790sl> <41bfe971-aed9-4147-be1d-22c33b8c9f82@intel.com> <aximxIOHIYGYMAWw@z790sl> <568ddfeb-b22d-45ae-a9df-85ffd68ac44c@intel.com> <20261209175253.12896-1-kaynak.oguzhan0@gmail.com> <axolpjkthP4dLwJH@z790sl>
+Subject: [PATCH] thermal/drivers/imx91: resume device before devm clock teardown
+Date: Fri, 25 Dec 2026 00:09:34 +0700
+Message-Id: <20261224170934.1874273-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,34 +102,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 02:16:35PM +0900, Koichiro Den wrote:
-> If you have the bandwidth, another option would be for you to pick up
-> the v4 series and post a v5 with the read-back changes and your fix
-> folded in.
-> What do you think? I'd be happy to help review v5 in that case.
+imx91_tmu_probe() enables tmu->clk with devm_clk_get_enabled(), while
+imx91_tmu_runtime_suspend() disables and unprepares it. On unbind, the
+device is runtime suspended before imx91_tmu_action_remove() and the
+devm clock cleanup run, writing TMU registers with the clock off and
+disabling an already-disabled clock.
 
-Hi Koichiro,
+Add a devm action right after devm_pm_runtime_enable() to resume the
+device before runtime PM is disabled and the clock is cleaned up.
 
-Thanks for the offer. I wanted to see if v2 of the read-back series [1]
-would get any review comments before answering.
+Fixes: c411d8bf0699 ("thermal/drivers/imx91: Add support for i.MX91 thermal monitoring unit")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+---
+ drivers/thermal/imx91_thermal.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-All v4 patches already have Reviewed-by tags, so I'd prefer to keep the
-series as it is. That way it can be picked up without waiting for my
-changes. The read-back series and the remote_rx_info fix can go on top
-of it separately.
+diff --git a/drivers/thermal/imx91_thermal.c b/drivers/thermal/imx91_thermal.c
+index 081e9f812886..4f14c1b9685d 100644
+--- a/drivers/thermal/imx91_thermal.c
++++ b/drivers/thermal/imx91_thermal.c
+@@ -172,6 +172,18 @@ static void imx91_tmu_action_remove(void *data)
+ 	imx91_tmu_enable(tmu, false);
+ }
+ 
++static void imx91_tmu_pm_runtime_resume(void *data)
++{
++	struct device *dev = data;
++	int ret;
++
++	ret = pm_runtime_get_sync(dev);
++	if (ret < 0)
++		dev_err(dev, "Failed to resume device (%pe)\n", ERR_PTR(ret));
++
++	pm_runtime_put_noidle(dev);
++}
++
+ static irqreturn_t imx91_tmu_alarm_irq(int irq, void *data)
+ {
+ 	struct imx91_tmu *tmu = data;
+@@ -315,6 +327,10 @@ static int imx91_tmu_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		return ret;
+ 
++	ret = devm_add_action_or_reset(dev, imx91_tmu_pm_runtime_resume, dev);
++	if (ret)
++		return ret;
++
+ 	tmu->tzd = devm_thermal_of_zone_register(dev, 0, tmu, &tmu_tz_ops);
+ 	if (IS_ERR(tmu->tzd))
+ 		return dev_err_probe(dev, PTR_ERR(tmu->tzd),
+-- 
+2.25.1
 
-I've just posted the remote_rx_info fix as a separate patch on top of
-v4 [2]. In v3 of the read-back series I'll also address the sashiko-bot
-comments that apply.
-
-Jon, Dave, Allen: if you would rather have everything in one series, I
-can prepare a v5, keeping Koichiro's authorship and the existing tags.
-
-Koichiro, thanks also for offering to review. That would help a lot
-either way.
-
-Best regards,
-Oguzhan
-
-[1] https://lore.kernel.org/r/20261210031104.2544-1-kaynak.oguzhan0@gmail.com/
-[2] https://lore.kernel.org/r/20261224170614.35695-1-kaynak.oguzhan0@gmail.com/
