@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798107106;
-	b=li6RtUPeHkco2+cQ/8rJzUxU/q6XL1u0ZJJDmWY3YydFHeupckRqN1UF8krURgedqumT
-	 WEicIguG1jcGz+5+RQAM18C10UQFbDSsu4AMeMSBMWW5K9A0eb8eJz6AgjJVRAn/JgwB1
-	 04IDfx3qsv5bkuZwMFDvYbh++6FUzLKs0S1qy3bz6W49BHH82n43IBdJrGlWT1wPR8QWr
-	 zMu2i4nXWedSwsDuaRRhcCM45HBfWElD0J6TH4nmFEyevfyuTvqVY68rVUx2sNkIi5T4O
-	 UCmZ7KMhEg0koeVlZexYNihwYtfCZnUJIklhHVNjEvEsz34Ya+P7suvM1uBbbpUEerA==
+	t=1798107187;
+	b=nmY9LTB+Hz1RqjQ2W0pKOThtLInmf1QUG3Y4guUgKrvy4wRncuMmNTwszYqyQRPHRKIB
+	 iy/3N17/3kbKlOQ7MtMJt3+12pGwylrovIxlmqjRtRIqp/l191t6IoGzCdW2cXVty3zDe
+	 XGILXeSJbFjP7oz1Gyd7kStPOiFmpdIBxF+EBwkwVchXzSWYRvKsAphfN2guIwZNTWz/r
+	 /he0jx8xjCf3HlzoU27aHKN+KRZw8hwFuIZ6ovsTagKvh1yHMb2JQuIk5c5KLgh4IhbEd
+	 2qbxAsarY4MT6CPo659u/s7oyysuUle325ZF2ChFbbSwMefsET8aJvsw2ZFRMKPDBWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798107106;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=BKOU8DkggawbawKBIG7GfYwzC2YEI5ZtSJqPbLk02M0=;
-	b=nl/jfDVWhPaPafSgjoZFJNjnSzrb5/b7+bOOTPHCQLw/KyxcsD9JN6dU4J3V+VPiwNyq
-	 4cVRPA9LjFf0rUrq2yQd0xZiJLMtR1suzCcFjkeR/3AdyPySkUDP6dK1OMV9Wjd5CC5bS
-	 /liSg/lJ3jZXq+ToH3/RfsHvLikGHSKwE35rE8Eov3LllOQ683x5lhqKrNyHOgYRehUBP
-	 4leNmk6NtGOuWoBNuV+tqafsm4OdG/DlIq0RB2vV/BqMP6EplwKaPfACGSDi5flhMf2S2
-	 BbloMv7p7m2xpSmndu1quf8RlPlYPcHghwwTRCMhexWAy4izwr2II9CwWRCzQ0q973A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798107187;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=yJzplgAg/ehxzs2Epqf8kGwUM8gnMCNKG4UpguqVe7o=;
+	b=M+8QQJHMe6Sp11JAz6usrmSjZfzKG2QgJ6/Kncwqc93iPSho+WAT7nsVpXBMyrFK/Gxt
+	 9RhFlRTwOvrBUlZB5flZvxA1JyXNmUUhsYHcDkbFzAM0BDhxT7Vsd5irOs11CtB4DXI1i
+	 o0p34tMECRMTfk/tlrBceUtM/X0NExn2OmRLimjet4HUvaPg6UuPN/SJIecWyRmbjaKa9
+	 5k85dI3ClyjwIGC1V1GM7D6vwij4dNu/pIaNsvSUIN8aIYfehw+LfH6avZ+wSI9s4ZwSq
+	 SeWOhigB/+/5Hqj0qv/8HHxLWKgRGgUrvtanOmg+5OcYazBlY85l3JILXB0eyp38Z4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lf9pXBSd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NB8tntkn;
+	arc=none smtp.remote-ip=95.215.58.154
+Received: from out-154.mta1.migadu.com (out-154.mta1.migadu.com [95.215.58.154])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C827D606A31A;
-	Thu, 24 Dec 2026 10:11:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D81EF606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 10:13:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D81EF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lf9pXBSd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B72E1F000D9;
-	Thu, 24 Dec 2026 10:11:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798107106;
-	bh=BKOU8DkggawbawKBIG7GfYwzC2YEI5ZtSJqPbLk02M0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Lf9pXBSdmLAwhPd2lvKk58dCLRMzORvYPgiXziTXBugJIWhxBwD3uELdfaIXw21Sa
-	 Sdmjv4RL78A2/htmg8Ju1RPCVskeb3G4R7NFpVVe6Nb2N1fDwW4meIBA8kbFi1G6z4
-	 h8oZN6jzqX5N/ZxmImLT1/rsRnjhBkXHqQK6Vu5nbLhsphewawDWbIcGRbEpfXA0rM
-	 FeRSzHB+lVQ/H62NHm/izSXTHBdhDT3OqqNXr/Z1tZNzqR4v9/oscV9/50JKKc4SWs
-	 sS8E6cNoLtkUeng/g+Z0G04VjQqaTDXlS83/eRfXSNoVqAq2uUV/Pw4gukfdc4rJAs
-	 a5DWW2Vsvu6nQ==
-Date: Thu, 24 Dec 2026 11:11:43 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Lorena Tanase <tanaselorena3@gmail.com>
-Cc: rafael@kernel.org, daniel.lezcano@kernel.org, rui.zhang@intel.com, 
-	lukasz.luba@arm.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	daniel.baluta@nxp.com
-Subject: Re: [PATCH] dt-bindings: thermal: marvell,kirkwood-thermal: Convert
- to DT schema
-Message-ID: <20261224-dexterous-romantic-baboon-25e9bb@quoll>
-References: <20261221163640.15639-1-tanaselorena3@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NB8tntkn
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=RFD4+QFlckADoFiDgQQVkiFM2EuPP6iMMaUVnwIalu8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798107183; v=1; x=1798711983;
+ b=NB8tntknk1AQLIRnNXnUFzwUK0Z/zkPoskMo+XUrQdvPvNDGxd5NN+mBG7uvZDURSRDLA7Kx
+ 2wSdLheDljzCSzp5syF7/McQ2fCCXhgvcPoqx7EXDGT0mtqfpopaP5hUHPDAUTrFn2CBqOYeGE1
+ UibwVFux32aac9RKCC2dmSxo=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id d4653bc633046fe3;
+	Thu, 24 Dec 2026 10:13:02 +0000
+X-Mizu-Trace-ID: d4653bc633046fe3
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <e75a93b6-9c83-4473-8aff-d2d8794443a6@linux.dev>
+Date: Thu, 24 Dec 2026 18:12:58 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,21 +58,167 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261221163640.15639-1-tanaselorena3@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 11/14] cpuset: track subpartitions_cpus clearing in
+ hotplug
+To: Ridong Chen <ridong.chen@linux.dev>, Waiman Long <longman@redhat.com>,
+ Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+ =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Guopeng Zhang <zhangguopeng@kylinos.cn>, Ridong Chen <chenridong@xiaomi.com>
+References: <20261212102341.44275-1-ridong.chen@linux.dev>
+ <20261212102341.44275-12-ridong.chen@linux.dev>
+Content-Language: en-US
+From: Guopeng Zhang <guopeng.zhang@linux.dev>
+In-Reply-To: <20261212102341.44275-12-ridong.chen@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 21, 2026 at 06:36:40PM +0200, Lorena Tanase wrote:
-> Convert the Marvell Kirkwood thermal sensor binding from txt to
-> DT schema. Also fix the SoC's name typo (88F8262 -> 88F6282).
+
+
+在 2026/12/12 18:23, Ridong Chen 写道:
+> From: Ridong Chen <chenridong@xiaomi.com>
 > 
-> Signed-off-by: Lorena Tanase <tanaselorena3@gmail.com>
+> When top_cpuset runs out of CPUs on hotplug, cpuset_handle_hotplug()
+> clears subpartitions_cpus, and the partitions under top_cpuset are
+> invalidated as cpuset_hotplug_update_tasks() finds subpartitions_cpus
+> empty. partition_disable() also skips its warning for a remote
+> partition in this case.
+> 
+> subpartitions_cpus may not stay empty during the walk, as a partition
+> revived in the walk puts its CPUs back. Add a subpartitions_cleared
+> flag, set when subpartitions_cpus is cleared and reset after all the
+> descendants are updated, and check it instead of an empty
+> subpartitions_cpus. While it is set, an invalid partition is not
+> revived.
+> 
+> The warning in partition_disable() is also only skipped while the flag
+> is set, instead of whenever subpartitions_cpus is empty.
+> 
+> Suggested-by: Waiman Long <longman@redhat.com>
+> Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
 > ---
->  .../bindings/thermal/kirkwood-thermal.txt     | 15 ---------
->  .../thermal/marvell,kirkwood-thermal.yaml     | 33 +++++++++++++++++++
+>  kernel/cgroup/cpuset.c | 29 ++++++++++++++++++++++-------
+>  1 file changed, 22 insertions(+), 7 deletions(-)
+> 
+> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+> index a31997700236..6b7adf4e7364 100644
+> --- a/kernel/cgroup/cpuset.c
+> +++ b/kernel/cgroup/cpuset.c
+> @@ -150,6 +150,12 @@ static cpumask_var_t cpuset_scratch_mask;
+>   */
+>  static cpumask_var_t	subpartitions_cpus;	/* RWCS */
+>  
+> +/*
+> + * Set if subpartitions_cpus is cleared in cpuset_handle_hotplug() as
+> + * top_cpuset runs out of CPUs, until all the descendants are updated.
+> + */
+> +static bool		subpartitions_cleared;	/* RWCS */
+> +
+>  /*
+>   * Exclusive CPUs in isolated partitions (shown in cpuset.cpus.isolated)
+>   */
+> @@ -1810,8 +1816,8 @@ static void partition_disable(struct cpuset *cs, int new_prs,
+>  	 * may already be cleared when disabling a remote partition.
+>  	 */
+>  	if (!parent)
+> -		WARN_ON_ONCE(!cpumask_subset(cs->effective_xcpus, subpartitions_cpus) &&
+> -			     !cpumask_empty(subpartitions_cpus));
+> +		WARN_ON_ONCE(!subpartitions_cleared &&
+> +			     !cpumask_subset(cs->effective_xcpus, subpartitions_cpus));
+>  
+>  	spin_lock_irq(&callback_lock);
+>  	cs->remote_partition = false;
+> @@ -4156,9 +4162,9 @@ static void cpuset_hotplug_update_tasks(struct cpuset *cs, struct tmpmasks *tmp)
+>  	if (!tmp || !cs->partition_root_state)
+>  		goto update_tasks;
+>  
+> -	if (is_remote_partition(cs) && (cpumask_empty(subpartitions_cpus) ||
+> -				       (cpumask_empty(&new_cpus) &&
+> -					partition_is_populated(cs, NULL)))) {
+> +	if (is_remote_partition(cs) && (subpartitions_cleared ||
+> +					(cpumask_empty(&new_cpus) &&
+> +					 partition_is_populated(cs, NULL)))) {
+>  		partition_disable(cs, -cs->partition_root_state, PERR_HOTPLUG,
+>  				  tmp);
+>  		compute_effective_cpumask(&new_cpus, cs, parent);
+> @@ -4170,18 +4176,21 @@ static void cpuset_hotplug_update_tasks(struct cpuset *cs, struct tmpmasks *tmp)
+>  	 * 1) empty effective cpus but not valid empty partition.
+>  	 * 2) parent is invalid or doesn't grant any cpus to child
+>  	 *    partitions.
+> -	 * 3) subpartitions_cpus is empty.
+> +	 * 3) subpartitions_cpus has been cleared.
+>  	 */
+>  	if (is_local_partition(cs) &&
+>  	    (!is_partition_valid(parent) ||
+>  	     tasks_nocpu_error(parent, cs, &new_cpus) ||
+> -	     cpumask_empty(subpartitions_cpus)))
+> +	     subpartitions_cleared))
+>  		partcmd = partcmd_invalidate;
+>  	/*
+>  	 * On the other hand, an invalid partition root may be transitioned
+>  	 * back to a regular one if its effective xcpus has an active CPU.
+> +	 * No partition is revived after subpartitions_cpus is cleared, or
+> +	 * the partitions visited later would not be invalidated.
+>  	 */
+>  	else if (is_partition_valid(parent) && is_partition_invalid(cs) &&
+> +		 !subpartitions_cleared &&
+>  		 cpumask_intersects(cs->effective_xcpus, cpu_active_mask))
+>  		partcmd = partcmd_update;
+>  
+> @@ -4275,6 +4284,7 @@ static void cpuset_handle_hotplug(void)
+>  		if (!cpumask_empty(subpartitions_cpus)) {
+>  			if (cpumask_subset(&new_cpus, subpartitions_cpus)) {
+>  				cpumask_clear(subpartitions_cpus);
+> +				subpartitions_cleared = true;
+>  			} else {
+>  				cpumask_andnot(&new_cpus, &new_cpus,
+>  					       subpartitions_cpus);
+> @@ -4315,6 +4325,11 @@ static void cpuset_handle_hotplug(void)
+>  		}
+>  		rcu_read_unlock();
+>  	}
+> +	if (subpartitions_cleared) {
+> +		mutex_lock(&cpuset_mutex);
+> +		subpartitions_cleared = false;
+> +		mutex_unlock(&cpuset_mutex);
+> +	}
+>  
 
-This duplicates existing work.
+Hi Ridong,
 
-Best regards,
-Krzysztof
+I saw your discussion with Longman in [1] about preallocating the
+scratch masks.
+
+There is a regression here if alloc_tmpmasks() fails. When tmp is
+NULL, we skip partition invalidation but still clear
+subpartitions_cleared. On the next hotplug event, subpartitions_cpus
+is already empty, so the guard around cpumask_clear() in
+cpuset_handle_hotplug() prevents the flag from being set again.
+
+I simulated this in a 6-vCPU QEMU guest with cgroup v2. A was a
+member and A/B a remote root. Both had cpuset.cpus and
+cpuset.cpus.exclusive set to 0,2-5 and no tasks. CPU 1 was the last
+CPU left in the top cpuset.
+
+I forced ptmp to be NULL when offlining CPU 1 and let the allocation
+succeed when bringing it back. After offlining CPU 1, both the top
+cpuset and B had effective CPUs 0,2-5 on both kernels. After bringing
+CPU 1 back:
+
+    Kernel             top effective  B effective  B state
+    base kernel        0-5            0,2-5        root invalid
+    with v10           0-5            0,2-5        root
+
+The old empty-mask check invalidates B on the second hotplug event.
+With this series, B remains a valid partition even though its
+effective CPUs overlap with those of the top cpuset.
+
+[1] https://lore.kernel.org/all/0b05e3e2-475a-46d1-84c9-75cbe4938d54@redhat.com/
+
+Thanks,
+Guopeng
+
+>  	/*
+>  	 * rebuild_sched_domains() will always be called directly if needed
 
