@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798139047;
-	b=ashMiu2tCBiOjkwFMGTeePY6p46lfkOXZDovPpAzTuKvPhd+orKIc4r4HHpZYE+m4hXd
-	 y/cjc6cAjldF3KMxLaEJj9zS/AE4HX+Eoe8U+Ec1JrwKWEkbPNJ68VFpcgxqVSSAq9ty1
-	 Si4VDuyNZXYFE3OFgBCpXbu9VoMM58xAwhJFxDDolDyiTjIsvXMaaRQ+evy4pi4gmP/SQ
-	 wnY1qMrvvuoU4gbSSzTdozEuxKw8I4tSAsDSOXv074sulwmG9yZruikXRHUvy7neRfN02
-	 mFNav5kpVQ3iU0vBvj9dXimwfGoDG1O2+AzgUWPbEFoG9rfItazTOIJFEzDOdtr289g==
+	t=1798139052;
+	b=M+MtYsEnUqNGTetqWOyAlHK6Q+2VCCcmji8cfMl63gf6f6Npu1AdY3w34CDgiRKYRIG+
+	 YOgrkxux99HaKUjcDeriWwetc2Ry7YQG8XJZjn/JQqQ7igz7svuVyF/YIkiAfzBz9GaVp
+	 eClNMauvc5P77fWYvTSD2JFD58aJ6syCsUKtYkKkwUHsGiKfv1RwdT+Djz95IWPonQuDl
+	 Zpv1QHrFVs/0DtkJseqtpyAdHvGS7lndXwJLLUlRpo4n02V/JNvcicae6VAFiBM580FjA
+	 r3sJorf5UNEMAi7NYC2yZ70rrQUh5khapOU3rEtjqyaZ/yYOcUseziyyX5f1D5/xyaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798139047;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798139052;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=LAzmH8eBSnRUcKTwEcCpf+/jCn89kgw1iK4+g3HTklU=;
-	b=CJhYl8SHo1EQsg5PQPhXVa6s5E1rqnkxHRfV1FAUhouOJxrAMlPkJWAa3hf7snIyQ6Te
-	 KajcdtDoQaUylpz4jgW61pXHsuoXibJbKrT6UQ3cCqagFUSx/ndPhaUYFvmP0Eze9lrLM
-	 ZLCoetwlpDOl5yP2hv9ORmtiy9Lpgp2YrOCTjvrttE6u67O6/IJn5wPP5W1XHaDU2DLS3
-	 EcpMeESIZffmb5ecZ1YGeFhAWzQcRq3UP+FHkO1m87j8t04j1ficNmYOVb74Oso8B4B8h
-	 DSZvZrbHw7ckohD7oDOJcYdcdPT9v5tAWow1+Dh0awwqegx7bLCzGw0KFQsYlylTz0g==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=RCCp1wZh9qYE3yeJyxNchNlt3nuuIekR7ipUEDVq6bc=;
+	b=JnCmkKOf4TR9Xr1jtXsM//UjtOJD232vOgocfSRN+Gp03RRaaSsOTnN0blL4PzHY6IZW
+	 OSOHtu8OQMO/3P1t3WuSx7AIVJ5siLWrLsRoRBsio2ogfSB7GkF9DZc12GYMgC0xjzjWz
+	 5l7CcVMUJnSXbZXyGwwfu14ClNzEFMQIG6bits29C+UsGTdOP0bof2TuPWnLW/XSN9oVC
+	 m/gHy3Pd8e+X+o6hU2ir+NQLFaMz3IWUIxEZ67+jCB16UV0rgybdRdw2t26pt5uf/g1Zp
+	 u/5fEXqIM2IOBQ73BgF/F30F0sKJMFndm6Vy5hv/0ef8iZQr0YYDwCJlsjjsThmrU2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=suab0PpM;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cg5JOk7t;
+	arc=none smtp.remote-ip=74.125.229.5
+Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CF94606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 19:04:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CF94606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE0D1606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 19:04:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE0D1606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=suab0PpM
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso4024976eec.0
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:04:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cg5JOk7t
+Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-38ab487eddaso393286eec.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:04:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798139046; x=1798743846; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LAzmH8eBSnRUcKTwEcCpf+/jCn89kgw1iK4+g3HTklU=;
-        b=suab0PpMF0yhnfLUelnTjWqdokV++nb3yRvLz1HFU1JbGtlJ0IeBh8rtd34AwzgebB
-         rgdy2DzC+D2bS31NdrEc7vn9PKnmDS4kBTu0Jw0KKzZs0dMz7KDCgRE377BV77oFaqIh
-         A/RsgSWCHP9F1veSzWBLZUidVe1AxEr34atR8ZI9VI3FI8Sb8l/YZcYV0fIkfVNxjvRv
-         XOfuSD+5aoLR7RQq/VGP+0QAybk1FbBwtxK5Qr+mcYGx0a0d5Q4qOwFmzMSC1iPohPNN
-         wqsit1iMavC/wjqOL36GJfeI6qAaWLPrM4pk765D3qaGKiWUajQSHPF7e+Ktw+nt2A4V
-         tZSA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798139046; x=1798743846;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798139051; x=1798743851; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LAzmH8eBSnRUcKTwEcCpf+/jCn89kgw1iK4+g3HTklU=;
-        b=Ef8LW8e2mMcyUh7cZCvPtksHHAvYbUOyAUdSEzTWEtA0zx8soN8kM2umtENe0cnO/m
-         SlOgokmHPZPCAI3ZbymGddKSSHKvGuAv09q5VUV8kUttDBPTZupnOOzGkmq367RHVpuN
-         22/rBCyynCByp49Is1wjTrZGcOttrdNKEWacq6o6t5FEWyltjz3ou+0DFF/p5BnIPBvx
-         KlUSyf3Ptu65KQQ1HQJOyTWbZVpYJ+sBHObAf1ubxya/KItw6OAnGsFr6K5hssFhiQp3
-         5wd0vBzOM9RNunQ8IFlLLO/1+TAS+j/cJFDDpyYTXDB2nf+Th44+zHPJVmT+2VfPNB4u
-         wwkA==
-X-Forwarded-Encrypted: i=1; AL+hErEdoehuGOMqy+TwG1W+MiNeJBIk0UrQw6zM5ng8Nxn+BcjN3h7a6vnQ9zICsLaAGHse8tOcQAKFmc+XtMA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uErTRdI/UJAMZQHMQdZa2Yjo1ulG3wHq2bhkxHnO9TUOLroj5dK
-	j7dF1q5i7SJ7+Ztaq8hypWvp6jwk0JOTkqsIMoWGnLnC2E3R8T0s4Iih
-X-Gm-Gg: AZFdTZfXEhWDKqzJMhQbugc0XEnirFtiQb0GghhMF9KFmdvFTYQ37VIdPCFx/bYt15G
-	hJo9+aWtV91VDj5t0Ij033KcAKdhd6ZFj5xugGZgz9FXQIYKJzThWMD0E1pN73sMwgagLM3rlgR
-	cBHvWPV/Xk1KaRiS4gVZgmLprtDkm9DgsVqJEwda6U1M0g+Bg8hpmrJI5QUvWdd/AnksVhYn70L
-	nEBHXpM0XnzkBY48BQRmn8nSw5dfolhXt6flkFog1i0zgVi9elwmJbpKDElyAfJb1EOzKN/JnDV
-	LQJab9QDbWJpJ46ubReX7jymrlKTSaFyZJW5g8vaDFbnIeLTrqzShnMsLDJaTfP/fJpb6zh/HSP
-	1zQ6cFNdCTYrtL56WbaMtuz0oNunbYnGC/oiXZPmb94/R1qVZzQawZhv6LC95JtDiFXRgngyJGM
-	4zl5Is5wgKs2G4ohWlTTrSqilRqttdn0KcMesWk2cv8RcU8BIoJta4NAANV9GcSj3XwsbDt4JS0
-	zZaTSZtiRikHvM2t868q5kxc9E0tBozmwMFav7N8Fr5Kr+xE6uGGaS9LbK8Y+RK1isIl15XWG3t
-	rqTFFvp9fCJ5oLoo4YbWc2+c3Pj4WmHnPp1WTUKfcO7vfa90vFcyxyI8DE2ekgagWEV08vYb
-X-Received: by 2002:a05:7301:e81:b0:38a:b47a:1a2c with SMTP id 5a478bee46e88-38b2789b702mr14367390eec.17.1798139046114;
-        Thu, 24 Dec 2026 11:04:06 -0800 (PST)
+        bh=RCCp1wZh9qYE3yeJyxNchNlt3nuuIekR7ipUEDVq6bc=;
+        b=Cg5JOk7tqLZXhhDSaVSkmbGyO+yxXFD1d6wy8BE5TSfgxK0B4cXYmbSsBIS6xWdbMH
+         G2yhUn9AEbwodkOXKAjZQft7Rc5SoJ5AdL3gYVvBYmXMbDpRn28T2tSLpmOMO7RMHtkk
+         Qc57IwFNJt3EZrsz8p7yS/ICHstykBIWzVdXydMmPNMlYmn3L2pK8YJ0UNoMLudaWw+6
+         7ckKvc0oPwrq5lv0dqQZTqAcioUay03MJzNeVDnHd3XzD4hJSfeaYfq4cllVgcAXloro
+         7r9kzJY4fTLxR1Vkg47FcOEGtiIrhAGtHQv6JMJ33kfM4ZCWFLzPezjrRAdgVzsgXfAK
+         0sXQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798139051; x=1798743851;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RCCp1wZh9qYE3yeJyxNchNlt3nuuIekR7ipUEDVq6bc=;
+        b=LZF1TAnzFV0hRHiLTgn47jLHYf7smPHVMa/u5qrdVQDxoQG+wzoPn9axPSfMirr4LW
+         hu9o2wZg/SI6ppM02GPokJGb72r7N9znJukMnlRW/ytC0Jc6qA72G4LnPk2RhSARoVyd
+         ndI8uw0/8Mlc/uwg6tW59MHlRvRLQ+0wgQRax4OGAyrIe9jQTG6MSZoyosIJsiJAbVJ+
+         U/39EukzER7pJloSbX2d5b/ZfAaqQ3NtljzbbcH16ZGJKJJneFDOmzgANOGs7pdRNofZ
+         DdScRY/1nvdbl9Cz4KERq+slOEgxtSDUNiIW7Aux0zqAHNKoqVbn9Yo4TRLjkR2kd18U
+         oTRw==
+X-Forwarded-Encrypted: i=1; AL+hErF/WBfBN7+Dr5m56AaRWi35Sb1Xlb393dxkRnxVrhPUpI/8tjz79442M5ZS1Ifo+g1SjEvxJV9sE5WIAwI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHDjL9Y5h/uYFA/jKe1e94Y9xUe/NNLeksok62TJAytouF9OXlA
+	DYV8D7crYXUiyXXcWIYeiMbh2WaF5FDjyRv5f0C6Lq4oc7qL+stKTI86ME6ZCvLs
+X-Gm-Gg: AZFdTZcgl85kUtfUElGP0V9NTFZkUQdkOUUrmzbGHaHi8qAoyXJNOTGAkBkb1aCtFZD
+	+A4JRGh7ax1ANTXlwhuPCaedVKCB1aPb/7GQeo84Z+qVoFQ55K5SqI0UaWkPACVFrUU61f7I/LU
+	utfhrHFGWqTQ12xye9GcGGUpXK9oOhAOlqL5UxZvY3uf3t0XKL2SV8w5qkkOx6eHUeK8yHXMyJ5
+	lRmOaBbzKJ9VZ7+BZYnJXlGAnH++1yPrivk3mhhWDVz/jI/dOnzYWk0RXP5APk/Kkoy76Sdvkdv
+	8v2UaW6bYdEa4tbj7KjI3qzFVLVdKrUl/sjI5+eR3afupEeOQwWIhTD2Owe19kOB7rblVr1DRIB
+	IRaBF1u95U+tkIwP+f9aNeeQ2rwvFwPyBokKmYtCbSLtSdCr8z2ffhjUlI3AS0/7Z6/HZEhlyeD
+	Zel04PZ3l5Tf20uJY/totvXPXQ/3d42fuZB3ARBn/zDPyPrJFRFGsyr90FX+Nofn7ZiYJn6W3Kz
+	N6u9EcUadt80zTaw2eUvecFvSSUyxcmzU8CQcGXYLG2lF55qI7X6syTjkrzTNYHGIdWjm3UVdwY
+	Mr8objAhpAadcqzfo1pVAGK0XDbcbN6fElkXJjcAWRJXhScOnebmpISrls+4ibiMWmto0L5O
+X-Received: by 2002:a05:7300:7256:b0:38a:44df:5d19 with SMTP id 5a478bee46e88-38b277eaaa9mr11540716eec.19.1798139050924;
+        Thu, 24 Dec 2026 11:04:10 -0800 (PST)
 Received: from kablaze-pc.localdomain ([223.233.81.18])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3652besm55369228eec.19.2026.12.24.11.04.02
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3652besm55369228eec.19.2026.12.24.11.04.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 11:04:05 -0800 (PST)
+        Thu, 24 Dec 2026 11:04:10 -0800 (PST)
 From: Bhushan B <sinofsovereignty@gmail.com>
 To: Bjorn Andersson <andersson@kernel.org>,
 	Konrad Dybcio <konradybcio@kernel.org>,
@@ -88,10 +89,12 @@ Cc: Abel Vesa <abelvesa@kernel.org>,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Bhushan B <sinofsovereignty@gmail.com>
-Subject: [PATCH 0/2] arm64: dts: qcom: Add OnePlus Nord CE 5G (ebba)
-Date: Thu, 24 Dec 2026 19:03:34 +0000
-Message-ID: <20261224190336.1439-1-sinofsovereignty@gmail.com>
+Subject: [PATCH 1/2] dt-bindings: arm: qcom: Document OnePlus Nord CE 5G (ebba)
+Date: Thu, 24 Dec 2026 19:03:35 +0000
+Message-ID: <20261224190336.1439-2-sinofsovereignty@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261224190336.1439-1-sinofsovereignty@gmail.com>
+References: <20261224190336.1439-1-sinofsovereignty@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,41 +106,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series adds minimal Device Tree support for the OnePlus Nord CE 5G
-(ebba / EB2101), based on the Qualcomm Snapdragon 750G (SM7225) SoC.
-
-Working in this initial submission:
-- RPMH regulators (PM6350 and PM6150L)
-- UFS storage controller and PHY
-- USB Type-C / DWC3 controller and PHYs (PM7250B)
-- PMK8350 RTC and PM6350 volume-down key
-- WCN3990 Wi-Fi (ath10k_snoc) and modem remoteproc (rmtfs 0x280000)
-
-Intentionally omitted for future patches:
-- Display panel (s6e3fc3 AMOLED command-mode driver not yet upstream)
-- Battery charger and fuel gauge nodes (not yet in pm7250b.dtsi)
-
-Testing note:
-Hardware-tested on a OnePlus Nord CE 5G EB2101 (OxygenOS 13 F.64 firmware)
-booting Linux 7.4.0 (569b416e5). For local boot-testing only, ABL
-match IDs (qcom,msm-id, qcom,board-id, oplus,dtsi_no) and a
-simple-framebuffer node were appended outside this patch series.
+Add compatible entry for the OnePlus Nord CE 5G (ebba), based on the
+Qualcomm Snapdragon 750G (SM7225) SoC.
 
 Tool-assisted-content disclosure (per generated-content.rst):
-Drafted, audited, and validated with assistance from an AI coding
-assistant across an interactive bring-up session. I have reviewed the
-final patches and tested them on real hardware.
+- Drafted with assistance from an AI coding assistant during an
+  interactive bring-up session on the device.
+- Validated locally with dt_binding_check and checkpatch.pl --strict.
 
-Bhushan B (2):
-  dt-bindings: arm: qcom: Document OnePlus Nord CE 5G (ebba)
-  arm64: dts: qcom: Add OnePlus Nord CE 5G (ebba)
+Signed-off-by: Bhushan B <sinofsovereignty@gmail.com>
 
- .../devicetree/bindings/arm/qcom.yaml         |   1 +
- arch/arm64/boot/dts/qcom/Makefile             |   1 +
- .../boot/dts/qcom/sm7225-oneplus-ebba.dts     | 312 ++++++++++++++++++
- 3 files changed, 314 insertions(+)
- create mode 100644 arch/arm64/boot/dts/qcom/sm7225-oneplus-ebba.dts
+---
+ Documentation/devicetree/bindings/arm/qcom.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
+diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
+index d659fb000..44242f6e1 100644
+--- a/Documentation/devicetree/bindings/arm/qcom.yaml
++++ b/Documentation/devicetree/bindings/arm/qcom.yaml
+@@ -1160,6 +1160,7 @@ properties:
+       - items:
+           - enum:
+               - fairphone,fp4
++              - oneplus,ebba
+               - samsung,gts7xllite
+           - const: qcom,sm7225
+ 
 -- 
 2.53.0
 
