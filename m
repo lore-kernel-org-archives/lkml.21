@@ -1,79 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798094421;
-	b=JmmDRORRIX6LDDvPYkNCMa9JXOdp/VIR1rRlvmgCKITMpclH7RCUbMfyZKjz8PUbwvQI
-	 36JDiix37/SBNLrmVECWLC7IvF/MkQ0LzQVKGsiGkZbTVfC788b5p6ueu7LA+vAWDzZT6
-	 Sdvjqxc74IbgEDVVDorZYN46heEmC0fOlHYMmcitp48vnQMOvWnnjs3DyCu+DP8wjVIMK
-	 LoUVqDR4Ahjzm2KDaAolV85NQ4cCfFp0fXVF5UvAE28rIpBcECtvVMU9K9h49G9TEj2aR
-	 jwh57XXbCp+yaSfg7fqs9qqSkzLMkJsBOczHnUqYD7xmJkcwdTIZ9fAxsl+Z44TAQPQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798094421;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1lZFvUPe6h4pc/LPa0lFM4vmVNcGLCX38K1/1vcF6us=;
-	b=veB5s3ZQjcuo7Qcw7bvMQ3lQes0fQNudVRp9DJDPeQIuM+J3BrZXw7FzLGweRVeUJss3
-	 Q6IinXREWGiOex5p1Wff7H96Dcx/NJ302JiSu0mUbhsPSmd9TtIk/HKaJ0ZupX1p7HTaG
-	 2jlIdp1ErhFUyKPaHoKrZhGgW+Lx560k95oj73nQ2Re4b4qBLLlrSM/y65CX+mm/42xyL
-	 lxWGrV9iT4n4Ukthjkv4qqRk3Kl92t/gx31JJhQ/3bU3vKzgj/xJdyyDmAjnTJ9g3e22E
-	 C0iYSRZtgHAhkibv+hGxrGNSroPylKO3ykqMjHabTjQyN2pXGIW4YohHqKa2troDcgQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gZKpRIIB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.106
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798094646;
+	b=gSyln4JazLvZxiKu1bkg+BMyy2HbJ9RFIezdnHWfxhQx9XutKzq43F4IxzYfTGIn94vQ
+	 VPeEOnfksKVyFH80NTwdykNAN4vL79V/rlqk0ntSD25GE1UJ0GPFRFfMGhHWpC5D1NwfX
+	 ZNbMaIP6iiTWViFPOwEUveUTxiYpPmkd365ZVqyF2HUV90rO84HCYOBM68Qx49WlD+P/v
+	 i8G6w0rrBMDJad2IRcKC1kIJ2zZuLc722hTBleftZ2bK7kFWA7PThqN6jUMtPupwb9yNX
+	 c9p7T1X0pZ5Tz9qVTJFSQ7M+2Wzp+rPEM0wew6+5TK18+hEdrhqQb6fnCrz0i1xoBaw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798094646;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=8T51NY3NKiLJzOQQ9gSL2zzJQrhVq6sTKYcwqY7jAxA=;
+	b=ZHWu/zNzh8zORD3M6wtc46J6+zG5zDkHydIQMiplQXFUkkYtfH79JPW9ZhLRcYBYABLq
+	 TAqviGx6gkozwqAyZGswryqf/2pWQqFyjcZgWCEQZQ7mCKKAFjPW1WoVk4sATPj6klFRJ
+	 8Kvj3PVSRUVOW7hyFfpz5M9jppB1UAK4vhamFM8Q7nLXJ4e7AUZji2GikugkAUiZ6U84y
+	 RNWlMUIBCituXEFq7qBpuwKgyfrvhxdAdzrVz7Tx3V54glAfIxFXgaDjC4DuwNGO/FSSh
+	 RU2MOLmDgmiTJYQCkSw7pdSQe1POqQHKxep70gqj5oUzS+/VUQa/oMgf1wJUYlrOMbg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MJizJV9k;
+	arc=none smtp.remote-ip=91.218.175.106
+Received: from out-106.mta0.migadu.com (out-106.mta0.migadu.com [91.218.175.106])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76A91606A683;
-	Thu, 24 Dec 2026 06:40:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C1E3606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 06:44:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C1E3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gZKpRIIB
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798094421;
-	b=3LgP1u7K0m5fIXGblOdbmDUsuSuNlTbAGxObibtUKLVbal9BV8jrvNU3ZmF37eAp5oh7
-	 Y4MR1Zdr0w09zuTsHn+qqa/bPyKZJLr1YmhcvkNtLhVUesO391+pJmgdbNw4i5Jxz4o3H
-	 mxfuXJZuVCsyRKjYY6fWJaQvR9rywE5speFlRE65lJO5qu2F1bwufnCdvscgS+/rIZmhF
-	 yTuWhfT7YDq1+qmMFIf7E+jYyIdpTgnjPSVPXuvDOux/41QegKS9A5tOshp62dqMzTQqY
-	 1f9WJpNUuo8qadqG6dgRFl23x9S1CoiYy2m3okTiIrVsie+7jkk/+I9IhORVti34Jig==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798094421;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1lZFvUPe6h4pc/LPa0lFM4vmVNcGLCX38K1/1vcF6us=;
-	b=s16de0ninanY9cxz04X4Uf3KcHAR6E7bDnFTEHw2TEXyzRAmMQXHsrKkEqMAqR8p22sR
-	 ybeXHzokawlOAT4D038ttMYnPaASFhHV7+zomZ96Vsf0wGJ9cZTNXqzFzFVHSFREFEoYi
-	 ZkNPkelwnk3RlJqbJ3P7FQzBWA7iUDg+8zOM5UDIkWQ0EnTZV53/GdZ7ik1yxXTglM2CX
-	 GIlQxMWlpmlMYsaV0fmtF3EBxA6oeP53FxrmmhrTrDKHT6Ev2zGRiT4z79tPToP91kWT8
-	 CvkLc2l5tnJSLOFGuxvPL0YzqUjoY8itFmtqDRYuVxsO6bbRn+izkY3MmMfshx7M1iw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 710631F000DB;
-	Thu, 24 Dec 2026 06:40:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798094421;
-	bh=1lZFvUPe6h4pc/LPa0lFM4vmVNcGLCX38K1/1vcF6us=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=gZKpRIIBSC9UvCfSelYAf/YshJh4/prFRWkcfhp/zLM+reaWwKp9n8TUooXoNurSD
-	 YajS8k6uOSvav5UPirYOYFSXdXcAOa1GmQzpdmKdXTAiiMge5TjTvcn0JYYha92JVP
-	 ti5GY0V89iuStK3P97Aj4kp16Iq0CEcX4qVtLLxv50RDhCIvfrMYrus0+AOcjXoQf0
-	 MVWJHKq/8X302r04Mbi5RWf/LLKdwfbVNH0k4p3A9tQuMuHj83+WXtOML2Ih2d3Cs2
-	 BAb1vTIt3Ca8Qbo/i541jBc+w1CoqYnWNY3YrD9RbgM2esCc1gbGRmUY2mZjpugCb5
-	 8FzYrYa1AIJ1A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 01313573B9;
-	Thu, 24 Dec 2026 06:40:20 +0000 (UTC)
-From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
-Date: Thu, 24 Dec 2026 06:40:06 +0000
-Subject: [PATCH v8 2/2] thermal: amlogic: Add support for A9 thermal
- controller
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MJizJV9k
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=i9FucOzCRTbACTDu4awSZzNV0UzXjY5YLJDr0u/xTiM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798094642; v=1; x=1798699442;
+ b=MJizJV9krfDLtZDTc0I5PhRS5CU1aPkauk4OlSD2bdu4Ote3V70UMNtaldHq4MwQc7aE+c6n
+ YIykYDP+7ARW9O0lmn4yesNTqvqI6GXNDiVYpX+uopVJRkbdubD6eWWUtNTvg28xtwHamw3wEAq
+ 8nDrBGzc6OeavnOdUcHSonlc=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e5ea0a178b73d2ed;
+	Thu, 24 Dec 2026 06:44:02 +0000
+X-Mizu-Trace-ID: e5ea0a178b73d2ed
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <ab1aa783-b72c-4367-9eea-cfbcd9366657@linux.dev>
+Date: Thu, 24 Dec 2026 14:43:51 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,223 +58,122 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-a9-thermal-v8-2-a29f54d8c6b9@amlogic.com>
-References: <20261224-a9-thermal-v8-0-a29f54d8c6b9@amlogic.com>
-In-Reply-To: <20261224-a9-thermal-v8-0-a29f54d8c6b9@amlogic.com>
-To: Guillaume La Roque <glaroque@baylibre.com>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-pm@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Xianwei Zhao <xianwei.zhao@amlogic.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798094415; l=6525;
- i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
- bh=44MX01c5BFnq0OyRQehzLUyLoBSKvHnPYIzdRx9M2Es=;
- b=4G12PZvjx0ahVz+S7yXjTZrtfmn+yY5tcLBFnEBQ77+iFs0w3ZrUFhNcmHMO0UL18kZaBB+Dt
- LiNyWTcQPBKCkzuCzXfjAZaJzblrAyBROihLEtxp+kz5j/sI0j5o8ZK
-X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
- pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
-X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
- auth_id=578
-X-Original-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
-Reply-To: xianwei.zhao@amlogic.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/2] mm/mglru: skip lru_gen_age_node() during boosted
+ reclaim
+To: Xiang Liu <liuxiang.277@bytedance.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Kairui Song <kasong@tencent.com>,
+ Barry Song <baohua@kernel.org>, Bo Zhang <zhangbo56@xiaomi.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Yu Zhao <yuzhao@google.com>,
+ wang lian <lianux.mm@gmail.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
+References: <20261216084713.3037720-1-liuxiang.277@bytedance.com>
+ <20261216084713.3037720-2-liuxiang.277@bytedance.com>
+From: Qi Zheng <qi.zheng@linux.dev>
+In-Reply-To: <20261216084713.3037720-2-liuxiang.277@bytedance.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
 
-Add support for the Amlogic A9 thermal controller.
 
-The A9 thermal controller uses different calibration parameters, requires
-separate core and bus clocks, and supports a hardware over-temperature
-reset mechanism, and restore the hardware reset configuration after resume.
+On 12/16/26 4:47 PM, Xiang Liu wrote:
+> Before commit 30d77b7eef01 ("mm/mglru: fix ineffective protection
+> calculation"), lru_gen_age_node() returned early when
+> sc->priority == DEF_PRIORITY.  Because boosted reclaim exits after the
+> first pass (at DEF_PRIORITY) when no pages are reclaimed,
+> lru_gen_age_node() never ran its min_ttl OOM check during boosted
+> reclaim.  That commit removed the early return so that protection is
+> always calculated on the first pass, inadvertently exposing boosted
+> reclaim to the min_ttl OOM check.
+> 
+> In balance_pgdat(), boosted reclaim (nr_boost_reclaim > 0) stays active
+> only when pgdat_balanced() is already true (if the node is actually
+> imbalanced, balance_pgdat() clears nr_boost_reclaim and restarts normal
+> reclaim).  For boosted reclaim, balance_pgdat() clears both
+> sc->may_writepage and sc->may_swap before calling kswapd_age_node().
+> Immediately afterward, lru_gen_shrink_node() bails out via:
+> 
+> 	if (!sc->may_writepage || !sc->may_unmap)
+> 		goto done;
+> 
+> without scanning any memcg, and balance_pgdat() breaks out of the loop
+> because no pages were reclaimed for the boost.
+> 
+> However, because lru_gen_age_node() still runs with sc->may_swap == 0,
+> get_swappiness() returns 0 and all anonymous folios are ignored.  As
+> also described in the Sashiko bug report:
+> 
+>    "Furthermore, during watermark-boosted reclaim (nr_boost_reclaim > 0)
+>    on an already-balanced node, balance_pgdat() clears sc.may_writepage
+>    and sc.may_swap.  Unlike lru_gen_shrink_node(), which skips reclaim
+>    when !sc->may_writepage || !sc->may_unmap, lru_gen_age_node() still
+>    runs with sc->may_swap == 0 (forcing swappiness to 0 and ignoring
+>    anonymous pages) and sc->priority == DEF_PRIORITY."
+> 
+> When min_ttl_ms is enabled on an anon-heavy workload with very few
+> evictable file folios, kswapd can trigger a false OOM even though the
+> node is already above WMARK_HIGH, swap space is available, and no
+> shrinking will take place.  Note that capping priority at
+> DEF_PRIORITY / 2 (64 pages per memcg) alone does not prevent this when
+> evictable file folios are below 64 pages.
+> 
+> In a 512 MiB QEMU VM with 512 MiB swap, ~270 MiB of expired anon pages,
+> < 64 file pages, ~172 MiB free (well above the ~10 MiB high watermark),
+> and a ~6 MiB watermark boost, kswapd invoked the OOM killer during
+> boosted reclaim even with patch 2 applied.  With this patch, 11 boosted
+> rounds returned early without walking memcgs or invoking OOM.
+> 
+> Mirror lru_gen_shrink_node() by returning early from lru_gen_age_node()
+> when !sc->may_writepage || !sc->may_unmap.  This prevents the false OOM
+> and avoids a wasted cgroup traversal.  Skipping
+> mem_cgroup_calculate_protection() here is safe because
+> lru_gen_age_node() is kswapd-only, lru_gen_shrink_node() will not call
+> shrink_one() under these flags, and non-kswapd reclaimers calculate
+> protection themselves in shrink_one().
+> 
+> Fixes: 30d77b7eef01 ("mm/mglru: fix ineffective protection calculation")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/#/bug/linux-bb7f3c07-5870-4b5b-b75a-4316b8d441a0
+> Cc: <stable@vger.kernel.org>
+> Reviewed-by: Barry Song <baohua@kernel.org>
+> Signed-off-by: Xiang Liu <liuxiang.277@bytedance.com>
+> ---
+>   mm/vmscan.c | 7 +++++++
+>   1 file changed, 7 insertions(+)
 
-Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
----
- drivers/thermal/amlogic_thermal.c | 94 +++++++++++++++++++++++++++++++++++++++
- 1 file changed, 94 insertions(+)
+Reviewed-by: Qi Zheng <qi.zheng@linux.dev>
 
-diff --git a/drivers/thermal/amlogic_thermal.c b/drivers/thermal/amlogic_thermal.c
-index 8971c5304e5d..c47082506c81 100644
---- a/drivers/thermal/amlogic_thermal.c
-+++ b/drivers/thermal/amlogic_thermal.c
-@@ -45,6 +45,17 @@
- 		 TSENSOR_CFG_REG1_DEM_EN |	\
- 		 TSENSOR_CFG_REG1_CH_SEL)
- 
-+#define TSENSOR_CFG_REG2			0x8
-+	#define TSENSOR_CFG_REG2_HITEMP_EN	BIT(31)
-+	#define TSENSOR_CFG_REG2_REBOOT_EN	BIT(30)
-+	#define TSENSOR_CFG_REG2_REBOOT_CODE	GENMASK(15, 4)
-+	#define TSENSOR_CFG_REG2_REBOOT_TIME	GENMASK(23, 16)
-+	#define TSENSOR_CFG_REG2_ENABLE		\
-+		(TSENSOR_CFG_REG2_HITEMP_EN |	\
-+		 TSENSOR_CFG_REG2_REBOOT_EN)
-+
-+#define TSENSOR_REBOOT_TIME_MAX		FIELD_PREP(TSENSOR_CFG_REG2_REBOOT_TIME, 0xff)
-+
- #define TSENSOR_STAT0			0x40
- 
- #define TSENSOR_STAT9			0x64
-@@ -85,6 +96,7 @@ struct amlogic_thermal_soc_calib_data {
-  * @u_efuse_off: register offset to read fused calibration value
-  * @calibration_parameters: calibration parameters structure pointer
-  * @regmap_config: regmap config for the device
-+ * @reset_temp: the hardware-controlled reset temperature value
-  * @use_sm: read data from secure monitor instead of efuse
-  * This structure is required for configuration of amlogic thermal driver.
-  */
-@@ -92,6 +104,7 @@ struct amlogic_thermal_data {
- 	int u_efuse_off;
- 	const struct amlogic_thermal_soc_calib_data *calibration_parameters;
- 	const struct regmap_config *regmap_config;
-+	u32 reset_temp;
- 	bool use_sm;
- };
- 
-@@ -104,6 +117,7 @@ struct amlogic_thermal {
- 	int num_clks;
- 	struct thermal_zone_device *tzd;
- 	u32 trim_info;
-+	u32 reset_temp_code;
- 	struct meson_sm_firmware *sm_fw;
- 	u32 tsensor_id;
- };
-@@ -139,6 +153,60 @@ static int amlogic_thermal_code_to_millicelsius(struct amlogic_thermal *pdata,
- 	return temp;
- }
- 
-+/*
-+ * Calculate a temperature code from a temperature value .
-+ * The unit of the temperature is degree milliCelsius.
-+ */
-+static u32 amlogic_thermal_millicelsius_to_code(struct amlogic_thermal *pdata)
-+{
-+	const struct amlogic_thermal_soc_calib_data *param =
-+					pdata->data->calibration_parameters;
-+	int millicelsius = pdata->data->reset_temp;
-+
-+	s64 factor, uptat, uefuse, temp_code;
-+
-+	uefuse = pdata->trim_info & TSENSOR_TRIM_SIGN_MASK ?
-+			~(pdata->trim_info & TSENSOR_TRIM_TEMP_MASK) + 1 :
-+			(pdata->trim_info & TSENSOR_TRIM_TEMP_MASK);
-+
-+	factor = param->B + div_s64(millicelsius, 100);
-+	factor = BIT(16) * factor;
-+	factor = div_s64(factor, param->A);
-+	factor = factor - uefuse;
-+
-+	uptat = param->n * factor;
-+	uptat = div_s64(uptat, BIT(16));
-+	uptat = param->m - uptat;
-+
-+	factor = factor * 100;
-+	if (uptat <= 0)
-+		return TSENSOR_TEMP_MASK;
-+
-+	factor = div_s64(factor, uptat);
-+
-+	/* Clamp negative values before extracting the temperature code. */
-+	factor = max_t(s64, factor, 0);
-+
-+	temp_code = (factor >> TSENSOR_CALIB_SHIFT) + TSENSOR_CALIB_OFFSET;
-+
-+	if (temp_code > TSENSOR_TEMP_MASK)
-+		return TSENSOR_TEMP_MASK;
-+
-+	return temp_code;
-+}
-+
-+static void amlogic_tsensor_setup_hw_reset(struct amlogic_thermal *data)
-+{
-+	regmap_update_bits(data->regmap, TSENSOR_CFG_REG2,
-+			   TSENSOR_CFG_REG2_ENABLE, 0);
-+	regmap_update_bits(data->regmap, TSENSOR_CFG_REG2, TSENSOR_CFG_REG2_REBOOT_CODE,
-+			   data->reset_temp_code << TSENSOR_CALIB_SHIFT);
-+	regmap_update_bits(data->regmap, TSENSOR_CFG_REG2, TSENSOR_CFG_REG2_REBOOT_TIME,
-+			   TSENSOR_REBOOT_TIME_MAX);
-+	regmap_update_bits(data->regmap, TSENSOR_CFG_REG2,
-+			   TSENSOR_CFG_REG2_ENABLE, TSENSOR_CFG_REG2_ENABLE);
-+}
-+
- static int amlogic_thermal_enable(struct amlogic_thermal *data)
- {
- 	int ret;
-@@ -146,6 +214,8 @@ static int amlogic_thermal_enable(struct amlogic_thermal *data)
- 	ret = clk_bulk_prepare_enable(data->num_clks, data->clks);
- 	if (ret)
- 		return ret;
-+	if (!data->data->reset_temp)
-+		amlogic_tsensor_setup_hw_reset(data);
- 
- 	regmap_update_bits(data->regmap, TSENSOR_CFG_REG1,
- 			   TSENSOR_CFG_REG1_ENABLE, TSENSOR_CFG_REG1_ENABLE);
-@@ -155,6 +225,9 @@ static int amlogic_thermal_enable(struct amlogic_thermal *data)
- 
- static void amlogic_thermal_disable(struct amlogic_thermal *data)
- {
-+	if (!data->data->reset_temp)
-+		regmap_update_bits(data->regmap, TSENSOR_CFG_REG2,
-+				   TSENSOR_CFG_REG2_ENABLE, 0);
- 	regmap_update_bits(data->regmap, TSENSOR_CFG_REG1,
- 			   TSENSOR_CFG_REG1_ENABLE, 0);
- 	clk_bulk_disable_unprepare(data->num_clks, data->clks);
-@@ -260,6 +333,13 @@ static const struct amlogic_thermal_soc_calib_data amlogic_thermal_g12a = {
- 	.n = 324,
- };
- 
-+static const struct amlogic_thermal_soc_calib_data amlogic_thermal_a9 = {
-+	.A = 9164,
-+	.B = 2747,
-+	.m = 370,
-+	.n = 270,
-+};
-+
- static const struct amlogic_thermal_data amlogic_thermal_g12a_cpu_param = {
- 	.u_efuse_off = 0x128,
- 	.calibration_parameters = &amlogic_thermal_g12a,
-@@ -278,6 +358,13 @@ static const struct amlogic_thermal_data amlogic_thermal_a1_cpu_param = {
- 	.regmap_config = &amlogic_thermal_regmap_config_g12a,
- };
- 
-+static const struct amlogic_thermal_data amlogic_thermal_a9_param = {
-+	.use_sm			= true,
-+	.calibration_parameters	= &amlogic_thermal_a9,
-+	.regmap_config		= &amlogic_thermal_regmap_config_g12a,
-+	.reset_temp		= 110000,
-+};
-+
- static const struct amlogic_thermal_data amlogic_thermal_t7_param = {
- 	.use_sm			= true,
- 	.calibration_parameters	= &amlogic_thermal_g12a,
-@@ -297,6 +384,10 @@ static const struct of_device_id of_amlogic_thermal_match[] = {
- 		.compatible = "amlogic,a1-cpu-thermal",
- 		.data = &amlogic_thermal_a1_cpu_param,
- 	},
-+	{
-+		.compatible = "amlogic,a9-thermal",
-+		.data = &amlogic_thermal_a9_param,
-+	},
- 	{
- 		.compatible = "amlogic,t7-thermal",
- 		.data = &amlogic_thermal_t7_param,
-@@ -341,6 +432,9 @@ static int amlogic_thermal_probe(struct platform_device *pdev)
- 	if (ret)
- 		return ret;
- 
-+	if (pdata->data->reset_temp)
-+		pdata->reset_temp_code = amlogic_thermal_millicelsius_to_code(pdata);
-+
- 	ret = amlogic_thermal_enable(pdata);
- 	if (ret)
- 		return ret;
+One nit below.
 
--- 
-2.52.0
+> 
+> diff --git a/mm/vmscan.c b/mm/vmscan.c
+> index 3db55735b862..fc8153cadeec 100644
+> --- a/mm/vmscan.c
+> +++ b/mm/vmscan.c
+> @@ -4557,6 +4557,13 @@ static void lru_gen_age_node(struct pglist_data *pgdat, struct scan_control *sc)
+>   
+>   	VM_WARN_ON_ONCE(!current_is_kswapd());
+>   
+> +	/*
+> +	 * lru_gen_shrink_node() bails out immediately in this case, so skip
+> +	 * both the cgroup walk and the min_ttl OOM check.
 
+Better to explain the actual reason here, or just say:
+
+/* See comment in lru_gen_shrink_node() */
+
+Thanks,
+Qi
+
+> +	 */
+> +	if (!sc->may_writepage || !sc->may_unmap)
+> +		return;
+> +
+>   	set_initial_priority(pgdat, sc);
+>   
+>   	memcg = mem_cgroup_iter(NULL, NULL, NULL);
 
