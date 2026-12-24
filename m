@@ -1,82 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798111269;
-	b=lHBZ/vJTPfZ0r2wL2uZkd7u05qZxDq83vVStupX8bsjrN/Xhc9u0ZufaCAmB7YVJ80ZL
-	 vZT1I6MDsc7H+NXy+cHktSVvwpFDbDhggK11L1MGKdHKlSNTeGL1eGADVm+iliL6pYyTL
-	 CMyAIt46GT5E1aepIfetqH+iwV0AkGDTWp3EYSw0UGBN7KT5ZQcUu93ROMK+UDVFj0P0Q
-	 A/pm4r8Gd9q+hnTBsulL093296iPTtLx0Grjjo/9lKhg/HZs0CVqJsvmqID4WsJSHejnm
-	 XIV0ikFEsih0JnS1yZGMZl9jDBfJp7CnMXI4WhS+S5vSR73sEIVQblp6+8txlGe7t8Q==
+	b=4F5tv7bKmvrmeOxiBeiwIdNPrdGVq2wqtvIBDSCpuKQmWTEeUNNQ5M5D7o13l5OCzti3
+	 e3ajmQvpmsWTwdJTfCw2T7Aj6KxaXDPifUTN33eMXls9IeDP/IXZ/p8LrbA7SgshgbIVo
+	 /XJhmjOGKHvOUAnzpURGaAIU7WCctvo+X92OkEVS/xWJkL2mV7uDulkyBSS9RNaObN1ru
+	 M/Vk6O7ctCQ9Ge2qrV2aMWxhnCTTzBDrGM0RvNv3XWk0fAGpI6rw1woDAKp8uoIFK3QYy
+	 tH77Q+BJ3RzDKqK1VNRAF9vrwdxAHtgMlEAIu8xcQplIlllaHt+ByDldaw1nqKaka9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798111269;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=1bPvX21jAu4nZ9/JmIUNEcQkrHCSCAjSiwo8RqHWzdk=;
-	b=NW72BEu+ib0NCzNMJofyMDCTjI4leVElUkRvNwK6y8aexRI/I6orFjVKBbkVBLX4tomc
-	 FpAjN9yZvpl7Id2HLckb4FdSs/6esoc8tsPv6ScAZP5IMNoIjy9HNl08a24snM6BbEz5q
-	 DEVtpAbmUMZH5erbE49ITnjLNXT2R6jFSq6hJiNho6y7Lh2KOWARr+qu/rrC6QSikVxoV
-	 2eD4pN2Vw9ZAsFv6wDJipO2OLUWJW0oPvpJmGW3HBYf1K6yRsCgF7Kcavac0zlIvf/GOh
-	 RUurlCgZugSxGn4xIVT3/SGyJIEkMut5SDcxLxPRrNxOwTEBYDY0lfZNDT90lFOqySw==
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=avfBidjeKBiiYibOGaxUARwqhOfPvguwyXG1KfNDe7E=;
+	b=j3R1DZCsa/xyiScenSPcnr/wd1wH8Ch+TKm2bkSan73qiEm8J1s5pKlRDJ0KTYv1fb+t
+	 2Coo0fYt9qZPc4bg+IfhxRO+0xw06vBxzds1ATFcrvGms+ZSgQ/hlh48D56OuS2xhNRrF
+	 Axc9zPegOQnRRyFjJd8bz67QfL+bi76YSC4GGisoRAT7ghlnHc+bWFKXe1pdouhGPb53U
+	 Kk8+7pKT08lr682yvBvnxiAl5dD5Aecs+IwQ8QWDMJ6Np5/Vu8BVfEuXZqXTem3qEWYOA
+	 BnPlf2e3tcDh8feh56Z9lYVttYv64PYYLThFkEERVS29q7Vph+pG1BcLk5OpzfbLDyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e808F8r8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jI600cal;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E206C606A31A;
-	Thu, 24 Dec 2026 11:21:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78108606A334;
+	Thu, 24 Dec 2026 11:21:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e808F8r8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70A1F1F000D9;
-	Thu, 24 Dec 2026 11:21:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jI600cal
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60B9B1F000DA;
+	Thu, 24 Dec 2026 11:21:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798111268;
-	bh=1bPvX21jAu4nZ9/JmIUNEcQkrHCSCAjSiwo8RqHWzdk=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=e808F8r8J41fxHxYmD41VL8rl5YQmsPjQ25uVuoDdrTYDkgL5gZohfFmcvqGlFtkw
-	 3gX6PjeCVjbaG1G22cJtiJ8NS1UtXxdo5YZ1+MctwNzTOzEzTOppEfYd+jSbiK7bX4
-	 PiwECjQDyrz1mrx9zO4rXSH/JWBQf58J5HWfBkdSKGpYjC4Ws9WYSwqeV6iDAwOp1R
-	 o8BMB2wWgPi22o2nPZOAqZQa6sjmuqFfJmFNwEHJ6Cp2w2P6ccyt3UFk88MLVZ2v06
-	 ambGt9YqhOp1TeL43ylOTEO5yHNPaJh8HhacV5BJ8/pkDvnBCsFGDQssfz4gdC71gx
-	 5eD87JcSw7tQA==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xggsc-0000000FAco-0ZyX;
-	Thu, 24 Dec 2026 11:21:06 +0000
-Date: Thu, 24 Dec 2026 11:21:05 +0000
-Message-ID: <86tsk23owu.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Jia He <justin.he@arm.com>
-Cc: Oliver Upton <oupton@kernel.org>,
-	nd@arm.com,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] KVM: arm64: nv: Exclude LRs with a pending EOI from ICH_ELRSR_EL2
-In-Reply-To: <20261224080832.2582690-2-justin.he@arm.com>
-References: <20261224080832.2582690-1-justin.he@arm.com>
-	<20261224080832.2582690-2-justin.he@arm.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	s=k20260515; t=1798111269;
+	bh=avfBidjeKBiiYibOGaxUARwqhOfPvguwyXG1KfNDe7E=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=jI600calUk8D1j9MhL2khprE00PDLVlAFBpphRcaSC10KW8/jW8y6Jp9y1E6FL9KK
+	 2UoJcXj7zzmD8/IVAuhAxFGvinwsOWbPUs9OIx0OfQkPdl3Y+TqgUyxFA7fzo2roMj
+	 cx4o9LB9I+OWSYAhC40uShjBAbg9Oeqzvdalyn4iDqVztc2knQeqP0dWtO0igFcpFG
+	 wTRxgCnblb3+9qgL9jO+y2VD/9blIyzjFN2xcdL3lU8NSiqoHd5Isk6Rgds31HuWXb
+	 Mc8uxlT77X3hCQDGCoIiPrGIh6lC/Bp/lCeXotZKVgDCpyPWQu2BsuVagZmjHjCh0Z
+	 Vezr/k06RSyEA==
+Message-ID: <f0dbd9a3-a0fd-428b-92fa-8620e7ddf536@kernel.org>
+Date: Thu, 24 Dec 2026 13:21:03 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,37 +50,113 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: justin.he@arm.com, oupton@kernel.org, nd@arm.com, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 02/14] media: microchip-isc: set SAM9X7 maximum
+ resolution per SoC
+To: Balakrishnan Sambath <balakrishnan.s@microchip.com>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+ mchehab@kernel.org, conor+dt@kernel.org, krzk+dt@kernel.org, robh@kernel.org
+References: <20261223130545.696994-1-balakrishnan.s@microchip.com>
+ <20261223130555.697160-1-balakrishnan.s@microchip.com>
+From: Eugen Hristev <ehristev@kernel.org>
+Content-Language: en-US
+In-Reply-To: <20261223130555.697160-1-balakrishnan.s@microchip.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, 24 Dec 2026 08:08:31 +0000,
-Jia He <justin.he@arm.com> wrote:
-> 
-> An L1 hypervisor can use ICH_ELRSR_EL2 to find a free list register.
-> KVM reports all invalid LRs as empty, including LRs that have the EOI
-> bit set. If L1 reuses such an LR before reading ICH_EISR_EL2, it loses
-> the EOI indication for the previous interrupt.
-> 
-> Arm IHI 0069H.c, section 12.5.6, sets the ICH_ELRSR_EL2 bit when
-> State == 00 and either HW == 1 or EOI == 0. Section 12.5.13 asserts
-> ICH_MISR_EL2.U when ICH_HCR_EL2.UIE is set and at most one LR has a
-> valid state (State != 00).
-> 
-> Check the empty condition explicitly for ICH_ELRSR_EL2, and track
-> invalid LRs separately in struct mi_state so underflow detection does
-> not depend on ICH_ELRSR_EL2.
-> 
-> Fixes: 96c2f03311de ("KVM: arm64: nv: Plumb handling of GICv3 EL2 accesses")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jia He <justin.he@arm.com>
+On 12/23/26 15:05, Balakrishnan Sambath wrote:
+> SAM9X7 tops out at 2560x1920, SAMA7G5 at 3264x2464. Take the limits from
+> of_device_get_match_data(). of_machine_is_compatible() only checks the
+> root node.
 
-Reviewed-by: Marc Zyngier <maz@kernel.org>
+My feeling is that in here you are doing more than that, you are adding
+support for sam9x7 .
+You are only mentioning fixing the maximum resolution, but in fact
+adding a new compatible.
+Do this in increment steps : prepare the match_data for sama7g5, and
+then you can add the new sam9x7 with the new data.
 
-	M.
 
--- 
-Without deviation from the norm, progress is not possible.
+By the way, why do you even write about of_machine_is_compatible() ? is
+this function even used in your patch or the driver ?
+
+Eugen
+
+> 
+> Co-developed-by: Balamanikandan Gunasundar <balamanikandan.gunasundar@microchip.com>
+> Signed-off-by: Balamanikandan Gunasundar <balamanikandan.gunasundar@microchip.com>
+> Signed-off-by: Balakrishnan Sambath <balakrishnan.s@microchip.com>
+> ---
+>  .../microchip/microchip-sama7g5-isc.c         | 29 +++++++++++++++----
+>  1 file changed, 24 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/media/platform/microchip/microchip-sama7g5-isc.c b/drivers/media/platform/microchip/microchip-sama7g5-isc.c
+> index 31a5681fadcf..2f4f69b78b5e 100644
+> --- a/drivers/media/platform/microchip/microchip-sama7g5-isc.c
+> +++ b/drivers/media/platform/microchip/microchip-sama7g5-isc.c
+> @@ -35,6 +35,7 @@
+>  #include <linux/module.h>
+>  #include <linux/mutex.h>
+>  #include <linux/of.h>
+> +#include <linux/of_device.h>
+>  #include <linux/of_graph.h>
+>  #include <linux/platform_device.h>
+>  #include <linux/pm_runtime.h>
+> @@ -53,8 +54,20 @@
+>  #include "microchip-isc-regs.h"
+>  #include "microchip-isc.h"
+>  
+> -#define ISC_SAMA7G5_MAX_SUPPORT_WIDTH   3264
+> -#define ISC_SAMA7G5_MAX_SUPPORT_HEIGHT  2464
+> +struct isc_xisc_data {
+> +	u32 max_width;
+> +	u32 max_height;
+> +};
+> +
+> +static const struct isc_xisc_data isc_sama7g5_data = {
+> +	.max_width = 3264,
+> +	.max_height = 2464,
+> +};
+> +
+> +static const struct isc_xisc_data isc_sam9x7_data = {
+> +	.max_width = 2560,
+> +	.max_height = 1920,
+> +};
+>  
+>  #define ISC_SAMA7G5_PIPELINE \
+>  	(WB_ENABLE | CFA_ENABLE | CC_ENABLE | GAM_ENABLES | CSC_ENABLE | \
+> @@ -402,6 +415,7 @@ static int microchip_xisc_probe(struct platform_device *pdev)
+>  	struct isc_device *isc;
+>  	void __iomem *io_base;
+>  	struct isc_subdev_entity *subdev_entity;
+> +	const struct isc_xisc_data *data;
+>  	int irq;
+>  	int ret;
+>  	u32 ver;
+> @@ -449,8 +463,12 @@ static int microchip_xisc_probe(struct platform_device *pdev)
+>  	isc->gamma_table = isc_sama7g5_gamma_table;
+>  	isc->gamma_max = 0;
+>  
+> -	isc->max_width = ISC_SAMA7G5_MAX_SUPPORT_WIDTH;
+> -	isc->max_height = ISC_SAMA7G5_MAX_SUPPORT_HEIGHT;
+> +	data = of_device_get_match_data(dev);
+> +	if (!data)
+> +		return dev_err_probe(dev, -ENODEV, "no match data\n");
+> +
+> +	isc->max_width = data->max_width;
+> +	isc->max_height = data->max_height;
+>  
+>  	isc->config_dpc = isc_sama7g5_config_dpc;
+>  	isc->config_csc = isc_sama7g5_config_csc;
+> @@ -625,7 +643,8 @@ static const struct dev_pm_ops microchip_xisc_dev_pm_ops = {
+>  
+>  #if IS_ENABLED(CONFIG_OF)
+>  static const struct of_device_id microchip_xisc_of_match[] = {
+> -	{ .compatible = "microchip,sama7g5-isc" },
+> +	{ .compatible = "microchip,sama7g5-isc", .data = &isc_sama7g5_data },
+> +	{ .compatible = "microchip,sam9x7-isc", .data = &isc_sam9x7_data },
+>  	{ }
+>  };
+>  MODULE_DEVICE_TABLE(of, microchip_xisc_of_match);
+
