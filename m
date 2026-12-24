@@ -1,54 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798145993;
-	b=0bxICnd3T6yfFkIRHI+P6QfP3DLgv29iTDmbAs5c/7J8f7AGnx2X5kwKgnws1cUBsTDt
-	 t2Sd5bwGnRi3AizZoozzpdY6roXNSEQtQ9yWGUZUb2xQLTbqzb5lrCEcX96y7hUaQDTKH
-	 9HzamvjpCX39qZtFrJ146ZmxMjzmQBuAgfq1OUBg4RRkBfFZW2BqzCfZ+rTFCIoZA9A8h
-	 KfTvUeJWmjh9wrQtIJLNh5dEJvfSSuUCVyQEDixorNkciXTqo9tiOB2aFYw5OXbOF1/8J
-	 JB0CR6x3lRjiKBXoTITtW7m4NUS0ebamzaPuNp8R9BoukKVvcFQY1AYkxdXHYFZxh1Q==
+	t=1798146030;
+	b=pIZHPHF8a044sovIZwfYJUkRKBATCYnLF/X+whCpI1vjdgG1D4jdvhauyO69ZfuzD9hi
+	 L/6DMl292rW2Xa5flZaC3WolSCF67iukTCluYkSKNxKLEIXKsSmbkpOyDcAI9V0D1u9FA
+	 S/acAKr6tX/sewOKMcRlEfR7LehUm1RhzI+V1e1If4Yq+VH6zWzQa3+lFRMTExc0s/yOn
+	 vham1UHoiC2olSEiSDR+/JBkf4xO6XBXcnJQhz/MyKHCA2IGnW+k5RRGcP/8R37LsSfx7
+	 Hu2gxvf20zQiLiIYvLi6ziiMVun2H6rNn5B7hyNg6mjVHVCBZZv9X8ajG8+kVMyTAWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798145993;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=KrnXAf7EL6gFXssfeKoAtTspS+dpmbM8XZnuBhARlS0=;
-	b=mJjjYbQogrDHZVh4Wa2+gJWJG1YBCPutqKne9Sf7N8IGNbd6qhT2EB6hadiUQKKkevSB
-	 GJqtLM/vRVZiydlk57QQtPBeF724veC3qRF2GVhnk60CF9Jz4unUn7moKM7T7QyjXXzlN
-	 hNKnXZF3oBgLqUY4DgdNQ/nWGGSApVA78KzhK0lCt2E/6A4Iz9EDz7RLSjb+KjiU8dktI
-	 yU8lUuz2wA7fkjSjOq8q2bjummq45DQ50rXtg+hWhROlf6ueRE+001hNGLAt/Tp1JUnry
-	 OO7KIU+QaQbihiQnk3UpooEqasb9cCYGyr95ydIn5CDx/cAhNsOjmWHdebRATxgqflA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798146030;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=wdrdYlMnUJlrSA2hirugeCnB7ElEE78aWPC61/lMwU4=;
+	b=bo/NMGcqRD/pZiTNRXwDy1YiT14OctZEHu1rU2w3W6/3sX4kLHl5Y0sidLRqWYFU9UD+
+	 gTD5WG9cRY+wbEX4pLaNoABACRPSr+8dYuTJKy7ZqprlMhiDGWytpA+23jCR1F2zfS9Kt
+	 8OlPmIyxDyJRe9QAWVZw48qWkZR9mi053Wv4nosI/4shB2evz116dLb3UFPQy8f5DFjCH
+	 pDhsgEvS0nQsm8aDcJjSMvT4fmbzOL1NKAUzpHiARJ8HlCj0HoePWvOuU9m4pbeR5LuGS
+	 g0k3I/2nF1SBgi3kmZfYnarfkUh5RBshIxrITXI5C+yrDfBtunRi097EnMWVShtVHoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.199
-Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M8vef7G3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF026606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 20:59:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF026606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-57eb946e261so2919828b6e.0
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 12:59:52 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798145991; x=1798750791;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=KrnXAf7EL6gFXssfeKoAtTspS+dpmbM8XZnuBhARlS0=;
-        b=z/IDCqC7LYWx8vH8Ry54g8/YYWRqXFqBvVkuqzawyiNS8qRxz7VE0QKLjtkG0ewjX+
-         uz5Yp9kNQMIuRWYB7bWjBHJd8QlXjoExoXgIbPCGjkmZCWV3Ems3fcU8x9ubMMtoqRRp
-         vkH6R/DmrGhH4k8mJhio58BDOfPk0kRkovRDe51ITEZxd41ycGqMDHv1sM6Seru9PU3Q
-         QJRkZUd6fVnMvL8XIDpo1FKJLgnHcNL2qw/aY+VBTDKxVDB7c9IdIuKNecloLi1hEWYs
-         ewCE1QDGnKxdcQRhBICa3aTbUXfxuHn0gpRGT//voFEstSRgZ0VzpQolBg+FuZEPHdO8
-         K+MQ==
-X-Forwarded-Encrypted: i=1; AL+hErGrRO8VHxnm2+tF5OaSzizBqfWF12Zh5mFLxWQB2q4LOQVmi52CjBhvzbnIveot09Cpji2FHdpS9AAXy90=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG62LNgfvzzpmNDm00JcW/fKm4XZOUGv4hQa//3AgtpmyHc4Eg9
-	DwLA8Q2M8vV0VZeTvXcbvnGGZqyofHzbGb6++9MKrjro1lUphxVltEQGfdB0TubXwxlAPcuctW8
-	wU9ZVxD+nOD6JIWzNZH/iqD1OFgcGN0Nx8cHqtkrwef0lqnE43dXkqqEC0fU=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92058606A31A;
+	Thu, 24 Dec 2026 21:00:30 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M8vef7G3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84A2B1F000D9;
+	Thu, 24 Dec 2026 21:00:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798146030;
+	bh=wdrdYlMnUJlrSA2hirugeCnB7ElEE78aWPC61/lMwU4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=M8vef7G3dTHzh6/YfGJa3Wle8US4j6hX1b7C9i776zn7wu7ehHI87yZ39kZ4LiX69
+	 ivBv3SYOcSsJBCvP2cJViirM14G3fUIrcGMZsN0sJquOpiIdoh0NvxsUto5Ka2pkmc
+	 +1VnfB3btakvJMHAs438wn/uxJvj7n6TSFwwn+H8Cd/9eu25uPrumA0DjS/U2U5kDO
+	 veGadYhCaSLtGXEJceNMPo8RFk4dh1ZGvwOI/spNvjRcj3WOtAIgc9av/wU7QM+MCS
+	 Io8pHcvOdy8C7Vm79Jza4+nvhBk9wVWmd6MzP3EponI4X+vu0ngs1JpV5EGrjytS43
+	 8ZAS1i24xiRnw==
+Subject:
+ Re: [PATCH net v2 1/3] seg6: reject malformed SRH during decapsulation
+From: netdev-bot+sashiko@kernel.org
+To: 1578597627@qq.com
+Cc: andrea.mayer@uniroma2.it, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, dsahern@kernel.org,
+ idosch@nvidia.com, horms@kernel.org, stefano.salsano@uniroma2.it,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Thu, 24 Dec 2026 21:00:29 +0000
+Message-ID: <179814602908.179043.2422945258078681940@kernel.org>
+In-Reply-To: <tencent_CFF67F8E46CE3D8137CD8B04637C86464607@qq.com>
+References: <tencent_CFF67F8E46CE3D8137CD8B04637C86464607@qq.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,394 +64,162 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:15a4:b0:571:846e:6f06 with SMTP id
- 5614622812f47-5899c4bfaa4mr9133242b6e.21.1798145991757; Thu, 24 Dec 2026
- 12:59:51 -0800 (PST)
-Date: Thu, 24 Dec 2026 12:59:51 -0800
-In-Reply-To: <6a5ca0b7.f1649fcc.2a4208.03f3.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2d87c7.c821cf8b.1dec71.0007.GAE@google.com>
-Subject: Re: [syzbot] [kernfs?] possible deadlock in kernfs_remove_by_name_ns (2)
-From: syzbot <syzbot+b50eba6bf6cd3f8ba7d0@syzkaller.appspotmail.com>
-To: axboe@kernel.dk, driver-core@lists.linux.dev, edumazet@google.com, 
-	gregkh@linuxfoundation.org, kartikey406@gmail.com, 
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
-	syzkaller-bugs@googlegroups.com, tj@kernel.org
-Content-Type: text/plain; charset="UTF-8"
 
-syzbot has found a reproducer for the following issue on:
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-HEAD commit:    4fce10a18a46 sctp: clear stale outbound stream state on sh..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/davem/net.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=169b9983580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=3f83448d85e38917
-dashboard link: https://syzkaller.appspot.com/bug?extid=b50eba6bf6cd3f8ba7d0
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=13569773580000
+Critical: 0 · High: 1 · Medium: 0 · Low: 2
 
-The issue was bisected by AI to:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-commit 9280e6edf65662b6aafc8b704ad065b54c08b519
-Author: Deepanshu Kartikey <kartikey406@gmail.com>
-Date:   Sun Jun 21 23:52:55 2026 +0000
+- [High] seg6_get_srh() only looks at the first Routing Header, because
+  it calls ipv6_find_hdr() with flags == 0.
+- [Low] The commit message says that before the patch a malformed SRH
+  lets a packet bypass "both the Segments Left check and the HMAC…
+- [Low] The new comment in seg6_get_srh() (net/ipv6/seg6.c) says "An
+  unrecognized Routing Type with SL == 0 must be ignored (RFC 8200…
 
-    nbd: don't warn when reclassifying a busy socket lock
+--
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=5f769fbd-3d8d-4a07-b7ac-a6c7dc248712
+seg6: reject malformed SRH during decapsulation
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+b50eba6bf6cd3f8ba7d0@syzkaller.appspotmail.com
+This patch makes seg6_get_srh() return an error pointer when a Routing
+Header is present but can't be parsed or validated. It keeps NULL for the
+no-RH case and for a non-type-4 RH with Segments Left == 0. Callers in
+seg6_local.c, seg6.c and net/core/filter.c are updated to drop or ignore
+the error pointers.
 
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 9280e6edf656 ("nbd: don't warn when reclassifying a busy socket lock")
+> decap_and_validate() treats NULL as "no SRH" and continues with the
+> decapsulation, so a malformed SRH with Segments Left > Last Entry+1 is
+> decapsulated instead of being dropped, bypassing both the Segments Left
+> check and the HMAC validation required by seg6_require_hmac.
 
-block nbd0: reconnected socket
-syz-executor373 (6067): drop_caches: 3
-block nbd0: NBD_DISCONNECT
-block nbd0: Disconnected due to user request.
-block nbd0: shutting down sockets
-======================================================
-WARNING: possible circular locking dependency detected
-syzkaller #0 Not tainted
-------------------------------------------------------
-syz-executor373/6067 is trying to acquire lock:
-ffff88801d6e4980 (&root->kernfs_rwsem){++++}-{4:4}, at: kernfs_remove_by_name_ns+0x4e/0x140 fs/kernfs/dir.c:1844
+[Severity: Low]
+Does the HMAC part of this description overstate the impact? Both before
+and after this patch, decap_and_validate() skips both checks for any
+packet that has no SRH:
 
-but task is already holding lock:
-ffff88801d6e4aa0 (&root->kernfs_supers_rwsem){++++}-{4:4}, at: kernfs_remove_by_name_ns+0x3f/0x140 fs/kernfs/dir.c:1843
+net/ipv6/seg6_local.c:decap_and_validate() {
+    ...
+	if (srh && srh->segments_left > 0)
+		return false;
 
-which lock already depends on the new lock.
+#ifdef CONFIG_IPV6_SEG6_HMAC
+	if (srh && !seg6_hmac_validate_skb(skb, srh))
+		return false;
+#endif
+    ...
+}
 
+A sender who can build the malformed-SRH packet gets the same
+decapsulation by leaving the SRH out. Sending a valid SRH with SL == 0 and
+no HMAC TLV also works.
 
-the existing dependency chain (in reverse order) is:
+The next patch in the series, "seg6: enforce seg6_require_hmac on
+decapsulation without SRH", says this directly: "Omitting the SRH
+therefore bypassed the mandatory HMAC policy." Once that patch makes the
+HMAC call unconditional, a malformed SRH folded to NULL would be dropped
+under seg6_require_hmac=1 anyway.
 
--> #10 (&root->kernfs_supers_rwsem){++++}-{4:4}:
-       down_read+0x45/0x320 kernel/locking/rwsem.c:1584
-       kernfs_remove_by_name_ns+0x3f/0x140 fs/kernfs/dir.c:1843
-       sysfs_slab_add+0x51/0x260 mm/slub.c:9858
-       slab_late_init+0x7f/0x120 mm/slub.c:9987
-       do_one_initcall+0x250/0x870 init/main.c:1432
-       do_initcall_level+0x10a/0x1a0 init/main.c:1494
-       do_initcalls+0x59/0xa0 init/main.c:1510
-       kernel_init_freeable+0x29d/0x3e0 init/main.c:1745
-       kernel_init+0x22/0x1d0 init/main.c:1635
-       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+Could the commit message describe this as a robustness and RFC
+conformance fix, since malformed SRHs are accepted instead of dropped?
+Calling it an HMAC policy bypass fix could mislead stable and CVE triage.
 
--> #9 (slab_mutex){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-       kmem_cache_destroy+0x73/0x180 mm/slab_common.c:565
-       wg_ratelimiter_uninit+0x94/0xb0 drivers/net/wireguard/ratelimiter.c:218
-       wg_destruct+0x223/0x310 drivers/net/wireguard/device.c:262
-       netdev_run_todo+0xf1f/0x1140 net/core/dev.c:12188
-       default_device_exit_batch+0x691/0x920 net/core/dev.c:13696
-       ops_exit_list net/core/net_namespace.c:206 [inline]
-       ops_undo_list+0x4d7/0x8f0 net/core/net_namespace.c:253
-       cleanup_net+0x578/0x810 net/core/net_namespace.c:713
-       process_one_work kernel/workqueue.c:3522 [inline]
-       process_scheduled_works+0xc54/0x16c0 kernel/workqueue.c:3606
-       worker_thread+0xa47/0xfb0 kernel/workqueue.c:3687
-       kthread+0x38c/0x480 kernel/kthread.c:436
-       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+> diff --git a/net/ipv6/seg6.c b/net/ipv6/seg6.c
+> index 8c2b156c227a7..dd45a333f6f7f 100644
+> --- a/net/ipv6/seg6.c
+> +++ b/net/ipv6/seg6.c
+> @@ -79,28 +79,37 @@ bool seg6_validate_srh(struct ipv6_sr_hdr *srh, int len, bool reduced)
+>  struct ipv6_sr_hdr *seg6_get_srh(struct sk_buff *skb, int flags)
+>  {
+>  	struct ipv6_sr_hdr *srh;
+> -	int len, srhoff = 0;
+> +	int len, ret, srhoff = 0;
+>  
+> -	if (ipv6_find_hdr(skb, &srhoff, IPPROTO_ROUTING, NULL, &flags) < 0)
+> +	ret = ipv6_find_hdr(skb, &srhoff, IPPROTO_ROUTING, NULL, &flags);
+> +	if (ret == -ENOENT)
+>  		return NULL;
+> +	if (ret < 0)
+> +		return ERR_PTR(ret);
+>  
 
--> #8 (cpu_hotplug_lock){++++}-{0:0}:
-       percpu_down_read_internal include/linux/percpu-rwsem.h:53 [inline]
-       percpu_down_read include/linux/percpu-rwsem.h:77 [inline]
-       cpus_read_lock+0x3d/0x160 kernel/cpu.c:490
-       cpus_read_batch_lock kernel/jump_label.c:190 [inline]
-       class_cpus_read_batch_lock_constructor kernel/jump_label.c:203 [inline]
-       static_key_slow_inc+0x2d/0x70 kernel/jump_label.c:276
-       nbd_genl_reconnect_sock_cb+0x6a2/0xbc0 drivers/block/nbd.c:1378
-       nbd_genl_foreach_sock+0x265/0x450 drivers/block/nbd.c:2153
-       nbd_genl_reconfigure+0xbbb/0x1040 drivers/block/nbd.c:2478
-       genl_family_rcv_msg_doit+0x233/0x340 net/netlink/genetlink.c:1116
-       genl_family_rcv_msg net/netlink/genetlink.c:1196 [inline]
-       genl_rcv_msg+0x614/0x7a0 net/netlink/genetlink.c:1211
-       netlink_rcv_skb+0x226/0x4a0 net/netlink/af_netlink.c:2591
-       genl_rcv+0x28/0x40 net/netlink/genetlink.c:1220
-       netlink_unicast_kernel net/netlink/af_netlink.c:1342 [inline]
-       netlink_unicast+0x8ef/0xa80 net/netlink/af_netlink.c:1368
-       netlink_sendmsg+0x7f0/0xb20 net/netlink/af_netlink.c:1927
-       sock_sendmsg_nosec+0x14e/0x190 net/socket.c:798
-       __sock_sendmsg net/socket.c:816 [inline]
-       __sys_sendto+0x435/0x5c0 net/socket.c:2281
-       __do_sys_sendto net/socket.c:2288 [inline]
-       __se_sys_sendto net/socket.c:2284 [inline]
-       __x64_sys_sendto+0xde/0x100 net/socket.c:2284
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[ ... ]
 
--> #7 (&nsock->tx_lock){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-       nbd_handle_cmd drivers/block/nbd.c:1143 [inline]
-       nbd_queue_rq+0x373/0xff0 drivers/block/nbd.c:1207
-       __blk_mq_issue_directly block/blk-mq.c:2718 [inline]
-       blk_mq_try_issue_directly+0x3f4/0x880 block/blk-mq.c:2778
-       blk_mq_submit_bio+0x2122/0x2eb0 block/blk-mq.c:3242
-       __submit_bio_noacct_mq block/blk-core.c:755 [inline]
-       submit_bio_noacct_nocheck+0x2fe/0xb80 block/blk-core.c:789
-       bh_submit fs/buffer.c:1162 [inline]
-       block_read_full_folio+0x83a/0x8c0 fs/buffer.c:2386
-       filemap_read_folio+0x12c/0x3a0 mm/filemap.c:2550
-       do_read_cache_folio+0x354/0x590 mm/filemap.c:4191
-       read_mapping_folio include/linux/pagemap.h:1012 [inline]
-       read_part_sector+0xb6/0x2b0 block/partitions/core.c:724
-       adfspart_check_ICS+0xb1/0x960 block/partitions/acorn.c:357
-       check_partition block/partitions/core.c:143 [inline]
-       blk_add_partitions block/partitions/core.c:591 [inline]
-       bdev_disk_changed+0x83a/0x1b40 block/partitions/core.c:695
-       blkdev_get_whole+0x355/0x600 block/bdev.c:780
-       bdev_open+0x33a/0xe10 block/bdev.c:989
-       blkdev_open+0x3a9/0x510 block/fops.c:680
-       do_dentry_open+0x80e/0x1360 fs/open.c:1010
-       vfs_open_consume+0x4a/0x350 fs/open.c:1141
-       do_open fs/namei.c:4973 [inline]
-       path_openat+0x1755/0x20e0 fs/namei.c:5138
-       do_file_open+0x23e/0x4a0 fs/namei.c:5167
-       do_sys_openat2+0x115/0x200 fs/open.c:1501
-       do_sys_open fs/open.c:1507 [inline]
-       __do_sys_openat fs/open.c:1523 [inline]
-       __se_sys_openat fs/open.c:1518 [inline]
-       __x64_sys_openat+0x138/0x170 fs/open.c:1518
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> +	/* An unrecognized Routing Type with SL == 0 must be ignored
+> +	 * (RFC 8200 section 4.4); a non-zero SL is an error.
+> +	 */
+> +	if (srh->type != IPV6_SRCRT_TYPE_4)
+> +		return srh->segments_left ? ERR_PTR(-EINVAL) : NULL;
 
--> #6 (&cmd->lock){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-       nbd_queue_rq+0xc1/0xff0 drivers/block/nbd.c:1199
-       __blk_mq_issue_directly block/blk-mq.c:2718 [inline]
-       blk_mq_try_issue_directly+0x3f4/0x880 block/blk-mq.c:2778
-       blk_mq_submit_bio+0x2122/0x2eb0 block/blk-mq.c:3242
-       __submit_bio_noacct_mq block/blk-core.c:755 [inline]
-       submit_bio_noacct_nocheck+0x2fe/0xb80 block/blk-core.c:789
-       bh_submit fs/buffer.c:1162 [inline]
-       block_read_full_folio+0x83a/0x8c0 fs/buffer.c:2386
-       filemap_read_folio+0x12c/0x3a0 mm/filemap.c:2550
-       do_read_cache_folio+0x354/0x590 mm/filemap.c:4191
-       read_mapping_folio include/linux/pagemap.h:1012 [inline]
-       read_part_sector+0xb6/0x2b0 block/partitions/core.c:724
-       adfspart_check_ICS+0xb1/0x960 block/partitions/acorn.c:357
-       check_partition block/partitions/core.c:143 [inline]
-       blk_add_partitions block/partitions/core.c:591 [inline]
-       bdev_disk_changed+0x83a/0x1b40 block/partitions/core.c:695
-       blkdev_get_whole+0x355/0x600 block/bdev.c:780
-       bdev_open+0x33a/0xe10 block/bdev.c:989
-       blkdev_open+0x3a9/0x510 block/fops.c:680
-       do_dentry_open+0x80e/0x1360 fs/open.c:1010
-       vfs_open_consume+0x4a/0x350 fs/open.c:1141
-       do_open fs/namei.c:4973 [inline]
-       path_openat+0x1755/0x20e0 fs/namei.c:5138
-       do_file_open+0x23e/0x4a0 fs/namei.c:5167
-       do_sys_openat2+0x115/0x200 fs/open.c:1501
-       do_sys_open fs/open.c:1507 [inline]
-       __do_sys_openat fs/open.c:1523 [inline]
-       __se_sys_openat fs/open.c:1518 [inline]
-       __x64_sys_openat+0x138/0x170 fs/open.c:1518
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[Severity: High]
+Can this NULL return hide a type-4 SRH that comes after the first Routing
+Header?
 
--> #5 (set->srcu){.+.+}-{0:0}:
-       srcu_lock_sync include/linux/srcu.h:261 [inline]
-       __synchronize_srcu+0xca/0x2f0 kernel/rcu/srcutree.c:1686
-       elevator_switch+0x1e8/0x7b0 block/elevator.c:576
-       elevator_change+0x2fa/0x480 block/elevator.c:681
-       elevator_set_default+0x375/0x440 block/elevator.c:754
-       blk_register_queue+0x404/0x4f0 block/blk-sysfs.c:992
-       __add_disk+0x6b8/0xdb0 block/genhd.c:531
-       add_disk_fwnode+0x100/0x3a0 block/genhd.c:600
-       add_disk include/linux/blkdev.h:799 [inline]
-       nbd_dev_add+0x733/0xb60 drivers/block/nbd.c:2027
-       nbd_init+0x168/0x1f0 drivers/block/nbd.c:2744
-       do_one_initcall+0x250/0x870 init/main.c:1432
-       do_initcall_level+0x10a/0x1a0 init/main.c:1494
-       do_initcalls+0x59/0xa0 init/main.c:1510
-       kernel_init_freeable+0x29d/0x3e0 init/main.c:1745
-       kernel_init+0x22/0x1d0 init/main.c:1635
-       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+decap_and_validate() and end_flv8986_core() call seg6_get_srh(skb, 0), so
+ipv6_find_hdr() stops at the first Routing Header. If that header is a
+type 0, 2 or 3 RH with SL == 0, this returns NULL and the later SRH is
+never examined.
 
--> #4 (&q->elevator_lock){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-       elevator_change+0x1af/0x480 block/elevator.c:679
-       elv_iosched_store+0x50e/0x630 block/elevator.c:831
-       queue_attr_store+0x207/0x2b0 block/blk-sysfs.c:906
-       kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:352
-       new_sync_write fs/read_write.c:580 [inline]
-       vfs_write+0x612/0xba0 fs/read_write.c:672
-       ksys_write+0x150/0x270 fs/read_write.c:724
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+Consider a packet sent to an End.DX4/DX6/DT4/DT6/DT46/DX2 SID:
 
--> #3 (&q->q_usage_counter(io)#49){++++}-{0:0}:
-       blk_alloc_queue+0x544/0x690 block/blk-core.c:503
-       blk_mq_alloc_queue block/blk-mq.c:4471 [inline]
-       __blk_mq_alloc_disk+0x194/0x390 block/blk-mq.c:4518
-       nbd_dev_add+0x494/0xb60 drivers/block/nbd.c:1997
-       nbd_init+0x168/0x1f0 drivers/block/nbd.c:2744
-       do_one_initcall+0x250/0x870 init/main.c:1432
-       do_initcall_level+0x10a/0x1a0 init/main.c:1494
-       do_initcalls+0x59/0xa0 init/main.c:1510
-       kernel_init_freeable+0x29d/0x3e0 init/main.c:1745
-       kernel_init+0x22/0x1d0 init/main.c:1635
-       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+  IPv6 | RH type 0, SL = 0 | SRH (SL > 0, or SL > LastEntry+1, or a bad
+  HMAC TLV) | inner packet
 
--> #2 (fs_reclaim){+.+.}-{0:0}:
-       __fs_reclaim_acquire mm/page_alloc.c:4388 [inline]
-       fs_reclaim_acquire+0x71/0x100 mm/page_alloc.c:4402
-       might_alloc include/linux/sched/mm.h:289 [inline]
-       slab_pre_alloc_hook mm/slub.c:4673 [inline]
-       slab_alloc_node mm/slub.c:5011 [inline]
-       kmem_cache_alloc_noprof+0x5f/0x600 mm/slub.c:5047
-       __kernfs_iattrs+0xe1/0x520 fs/kernfs/inode.c:52
-       kernfs_iattrs fs/kernfs/inode.c:88 [inline]
-       __kernfs_setattr+0x4a/0x400 fs/kernfs/inode.c:101
-       kernfs_iop_setattr+0x3c9/0x5e0 fs/kernfs/inode.c:201
-       notify_change+0xd76/0x10a0 fs/attr.c:560
-       do_truncate+0x1c2/0x250 fs/open.c:68
-       handle_truncate fs/namei.c:4410 [inline]
-       do_open fs/namei.c:4977 [inline]
-       path_openat+0x18f3/0x20e0 fs/namei.c:5138
-       do_file_open+0x23e/0x4a0 fs/namei.c:5167
-       do_sys_openat2+0x115/0x200 fs/open.c:1501
-       do_sys_open fs/open.c:1507 [inline]
-       __do_sys_openat fs/open.c:1523 [inline]
-       __se_sys_openat fs/open.c:1518 [inline]
-       __x64_sys_openat+0x138/0x170 fs/open.c:1518
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+In decap_and_validate(), srh is NULL. The IS_ERR() check, the
+segments_left > 0 check and the srh-guarded HMAC check are all skipped.
+Then this code walks past both Routing Headers:
 
--> #1 (&root->kernfs_iattr_rwsem){++++}-{4:4}:
-       down_read+0x45/0x320 kernel/locking/rwsem.c:1584
-       class_rwsem_read_constructor include/linux/rwsem.h:259 [inline]
-       kernfs_init_inode+0x125/0x620 fs/kernfs/inode.c:329
-       kernfs_get_inode_locked+0x1c9/0x210 fs/kernfs/inode.c:426
-       kernfs_fill_super fs/kernfs/mount.c:328 [inline]
-       kernfs_get_tree+0x5ff/0xa00 fs/kernfs/mount.c:413
-       vfs_get_tree+0x92/0x2a0 fs/super.c:2168
-       fc_mount fs/namespace.c:1306 [inline]
-       do_new_mount_fc fs/namespace.c:4084 [inline]
-       do_new_mount+0x319/0xc10 fs/namespace.c:4160
-       do_mount fs/namespace.c:4524 [inline]
-       __do_sys_mount fs/namespace.c:4751 [inline]
-       __se_sys_mount+0x31d/0x420 fs/namespace.c:4728
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+	if (ipv6_find_hdr(skb, &off, proto, NULL, NULL) < 0)
+		return false;
 
--> #0 (&root->kernfs_rwsem){++++}-{4:4}:
-       check_prev_add kernel/locking/lockdep.c:3209 [inline]
-       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
-       validate_chain kernel/locking/lockdep.c:3952 [inline]
-       __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
-       lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
-       down_write+0x91/0x200 kernel/locking/rwsem.c:1641
-       kernfs_remove_by_name_ns+0x4e/0x140 fs/kernfs/dir.c:1844
-       nbd_config_put+0x35b/0x7e0 drivers/block/nbd.c:1485
-       nbd_genl_disconnect+0x4b7/0x590 drivers/block/nbd.c:2376
-       genl_family_rcv_msg_doit+0x233/0x340 net/netlink/genetlink.c:1116
-       genl_family_rcv_msg net/netlink/genetlink.c:1196 [inline]
-       genl_rcv_msg+0x614/0x7a0 net/netlink/genetlink.c:1211
-       netlink_rcv_skb+0x226/0x4a0 net/netlink/af_netlink.c:2591
-       genl_rcv+0x28/0x40 net/netlink/genetlink.c:1220
-       netlink_unicast_kernel net/netlink/af_netlink.c:1342 [inline]
-       netlink_unicast+0x8ef/0xa80 net/netlink/af_netlink.c:1368
-       netlink_sendmsg+0x7f0/0xb20 net/netlink/af_netlink.c:1927
-       sock_sendmsg_nosec+0x14e/0x190 net/socket.c:798
-       __sock_sendmsg net/socket.c:816 [inline]
-       __sys_sendto+0x435/0x5c0 net/socket.c:2281
-       __do_sys_sendto net/socket.c:2288 [inline]
-       __se_sys_sendto net/socket.c:2284 [inline]
-       __x64_sys_sendto+0xde/0x100 net/socket.c:2284
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+	if (!pskb_pull(skb, off))
 
-other info that might help us debug this:
+The packet is then decapsulated and forwarded. The commit message says
+this outcome is being removed, but isn't it still reachable with a
+one-header prefix?
 
-Chain exists of:
-  &root->kernfs_rwsem --> slab_mutex --> &root->kernfs_supers_rwsem
+RFC 8200 section 4.4 says that when a Routing Header is ignored, the node
+must "proceed to process the next header in the packet". Here the next
+header is the SRH, so the packet should not be treated as having no SRH.
 
- Possible unsafe locking scenario:
+get_and_validate_srh() in the same file uses IP6_FH_F_SKIP_RH, so it finds
+the later SRH on the End/End.X/End.T paths. The decap paths do not find
+it.
 
-       CPU0                    CPU1
-       ----                    ----
-  rlock(&root->kernfs_supers_rwsem);
-                               lock(slab_mutex);
-                               lock(&root->kernfs_supers_rwsem);
-  lock(&root->kernfs_rwsem);
+The follow-up patch "seg6: enforce seg6_require_hmac on decapsulation
+without SRH" would make seg6_require_hmac=1 drop the NULL srh case. Even
+then, the SL > 0 drop and the malformed-SRH rejection would still be
+bypassed for every sysctl value. With seg6_require_hmac <= 0, a bad HMAC
+TLV in the hidden SRH would also go unchecked.
 
- *** DEADLOCK ***
+end_flv8986_core() maps the same packet to SEG6_LOCAL_PKTINFO_NOHDR. That
+pktinfo has no flv8986_act_tbl entry, so the packet is dropped there. The
+bypass is only in decap_and_validate().
 
-locks held by syz-executor373/6067: 4, on CPU#0:
- #0: ffffffff91909728 (cb_lock){++++}-{4:4}, at: genl_rcv+0x19/0x40 net/netlink/genetlink.c:1219
- #1: ffffffff91909560 (genl_mutex){+.+.}-{4:4}, at: genl_lock net/netlink/genetlink.c:35 [inline]
- #1: ffffffff91909560 (genl_mutex){+.+.}-{4:4}, at: genl_op_lock net/netlink/genetlink.c:60 [inline]
- #1: ffffffff91909560 (genl_mutex){+.+.}-{4:4}, at: genl_rcv_msg+0x10b/0x7a0 net/netlink/genetlink.c:1210
- #2: ffff888028542a60 (&nbd->config_lock){+.+.}-{4:4}, at: refcount_dec_and_mutex_lock+0x30/0xa0 lib/refcount.c:127
- #3: ffff88801d6e4aa0 (&root->kernfs_supers_rwsem){++++}-{4:4}, at: kernfs_remove_by_name_ns+0x3f/0x140 fs/kernfs/dir.c:1843
+Would it work to move on to the next Routing Header when ignoring a
+non-type-4 one, instead of returning NULL?
 
-stack backtrace:
-CPU: 0 UID: 0 PID: 6067 Comm: syz-executor373 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- print_circular_bug+0x2e2/0x300 kernel/locking/lockdep.c:2087
- check_noncircular+0x12f/0x150 kernel/locking/lockdep.c:2219
- check_prev_add kernel/locking/lockdep.c:3209 [inline]
- check_prevs_add kernel/locking/lockdep.c:3328 [inline]
- validate_chain kernel/locking/lockdep.c:3952 [inline]
- __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
- lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
- down_write+0x91/0x200 kernel/locking/rwsem.c:1641
- kernfs_remove_by_name_ns+0x4e/0x140 fs/kernfs/dir.c:1844
- nbd_config_put+0x35b/0x7e0 drivers/block/nbd.c:1485
- nbd_genl_disconnect+0x4b7/0x590 drivers/block/nbd.c:2376
- genl_family_rcv_msg_doit+0x233/0x340 net/netlink/genetlink.c:1116
- genl_family_rcv_msg net/netlink/genetlink.c:1196 [inline]
- genl_rcv_msg+0x614/0x7a0 net/netlink/genetlink.c:1211
- netlink_rcv_skb+0x226/0x4a0 net/netlink/af_netlink.c:2591
- genl_rcv+0x28/0x40 net/netlink/genetlink.c:1220
- netlink_unicast_kernel net/netlink/af_netlink.c:1342 [inline]
- netlink_unicast+0x8ef/0xa80 net/netlink/af_netlink.c:1368
- netlink_sendmsg+0x7f0/0xb20 net/netlink/af_netlink.c:1927
- sock_sendmsg_nosec+0x14e/0x190 net/socket.c:798
- __sock_sendmsg net/socket.c:816 [inline]
- __sys_sendto+0x435/0x5c0 net/socket.c:2281
- __do_sys_sendto net/socket.c:2288 [inline]
- __se_sys_sendto net/socket.c:2284 [inline]
- __x64_sys_sendto+0xde/0x100 net/socket.c:2284
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7ff36fd8e45e
-Code: 08 0f 85 f5 e2 ff ff 49 89 fb 48 89 f0 48 89 d7 48 89 ce 4c 89 c2 4d 89 ca 4c 8b 44 24 08 4c 8b 4c 24 10 4c 89 5c 24 08 0f 05 <c3> 90 41 57 41 56 4d 89 c6 41 55 4d 89 cd 41 54 55 53 48 83 ec 08
-RSP: 002b:00007ffd521082e8 EFLAGS: 00000246 ORIG_RAX: 000000000000002c
-RAX: ffffffffffffffda RBX: 0000555590e8d400 RCX: 00007ff36fd8e45e
-RDX: 000000000000001c RSI: 00007ffd52108420 RDI: 0000000000000003
-RBP: 0000000000000005 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000004
-R13: 0000000000000006 R14: 00007ff36fdde056 R15: 00007ffd52108418
- </TASK>
-nbd0: detected capacity change from 0 to 2048
-ldm_validate_partition_table(): Disk read failed.
-Dev nbd0: unable to read RDB block 0
- nbd0: unable to read partition table
-block nbd0: reconnected socket
-syz-executor373 (6067): drop_caches: 3
-block nbd0: NBD_DISCONNECT
-block nbd0: Disconnected due to user request.
-block nbd0: shutting down sockets
+[Severity: Low]
+Is "unrecognized" accurate here? The condition covers every type other
+than 4. That includes IPV6_SRCRT_TYPE_2 (MIPv6) and IPV6_SRCRT_TYPE_3
+(RPL), which ipv6_rthdr_rcv() in net/ipv6/exthdrs.c does recognize.
+
+Before this patch, those headers failed seg6_validate_srh() and returned
+NULL, so decapsulation went ahead. Now a type 2 or 3 RH with SL != 0
+returns ERR_PTR(-EINVAL), and decap_and_validate() and end_flv8986_core()
+drop the packet.
+
+Dropping seems reasonable, because a decap SID cannot do the processing
+that an RH with SL != 0 requires. However, the RFC rule for unrecognized
+types doesn't cover these types. Could the comment and the commit message
+say "non-SRH Routing Header" and give the actual reason?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/tencent_0A28E05B355AB17B71C071620BC869EA240A%40qq.com
