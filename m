@@ -1,53 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.201
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798110054;
-	b=RMzIQI/kQmzTJ7aQQN/BD1bwrflmliZ6gcrtpR7iimhZ/O7XHwSAGFDhrvCQaZM3BnAf
-	 YfOSzTAT8cHSKd6pq/HzUNuXqg+krM1frvz6+t+ja0Vrj7VV4vYRaud27QbjTSzabfNWH
-	 kNqWChKJi967P8C17mwTMj6wH8ATfmkWCqI8qTapMCAqSW2K1U+bYONEei9c1NOlD6et0
-	 pdvzMXSZkDWuO5IS5hMVHOVXii9D+2807RBDRRZTpimOewPakpp5of2z8aHFHgRFCxUO0
-	 Y57mOUGLwZTpX4Q6s5VSJx6BgkvgaRMd/38DHxq5vfw4P5ShQEk3nC0WDetJlqZ2HkA==
+	t=1798110069;
+	b=tGrBXTOAKy7SR5fCxlPdIkTMVnh7/DjSOz+ycDO7KC+QuLHCOaR9wrRUBo8xNscUzq9U
+	 lfd8oQMADnbnoLZUu/wTp4UEwYWt8cs7dtXIwT2HP691fAGL135qA2QsBP9QKADZXPBtu
+	 +28D1BfSOJIxzxDPStJO2I5UZKB262hC9u0avsLXEWwV/gpVuxn0F67nVDRORW6AF2T7y
+	 YG918RkDCVvGm3pvnkMTdvQrk0pXSB1KPcmasq3jaKgbzYtu54BEkzdlsjq/7DoyyN/pA
+	 J0AzoBXi9Gz+c6ekUSq5uTjNq7013IPcXpFonnWgEd4O8M+hrW+EBcisDQRarY/xdGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798110054;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 MIME-Version:X-Received:Date:X-Google-Appengine-App-Id:
-	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:
-	 Content-Type;
-	bh=elIEB4YPJbePKakepEMEgEdsY7pcjEYa8Sda70HR0bQ=;
-	b=nf4ig8Vbc2ysuYumrDlHJQprWPcHErM74f4+P9uQq/FmiK91Tret28Tz4Df8cbssAbX8
-	 2lVjG7uUy9LCOLJdZvirk8NLMk3xws86LKlSedbcJ7DPfUwvXk7ATx2jxnfc3HPcHKT3C
-	 j/AMkzCXGPd5yk1TUf6vqUAaLUwCORg6+aXaR3NC13wh2TIebV53nqlpu7j7ZHYLSKTXP
-	 SmoofYGQ8YsBpS+YUDhseqYTfquYoZjRz+hxn0730uccbv4KREnxFu6NQrMS7fHTpBRiy
-	 RSAcfogjdJBsG33taH4QZy6DSDIdNGF/cu+KxbVKeQNdvvnm5K/ftCOQJnzkUa9rTGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798110069;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=c9ed3SnLIZtCy6OYtNzbhCKRAYnYa5nSey8Hrx2PzTo=;
+	b=XuQbPPbx0+hjpdZkxxQcRZq2f5CI657nBdq1vrviIlkfmdSMyzDGfuKdxupaSSMFuhWq
+	 JkSQ+Lbw/T2dtee41/Gq2iyvEOEHtYzzHY0mLvETVjqtFtjvuezZR3W1FJPqu2pz/W/ZK
+	 l0lXtp6bghKjhwHhdUkcYdXCzDPUBaQT5+KG8UJiKWfYUvYD1RqzFDTvyCfcLcZ+1IkWO
+	 GUnVdHElWy8JVgq7ggjEIsrOkaMX7IYpjq7xcFkkp/o7IMWNKNqtzY4jAfrkXj580ppCV
+	 q7NdqPIT0ZS8vQvuA4BaNUIKipAEQ0e7B1M1LiE2OQz4g07z2VCotb0RHB4Ii7HlF/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.201
-Received: from mail-oi2-f9.google.com (mail-oi2-f9.google.com [74.125.231.201])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BwRAWVyf;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GAmctM+J;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A1D7606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:00:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A1D7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f9.google.com with SMTP id 5614622812f47-588370d9f6aso833357b6e.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 03:00:53 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1436E606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:01:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1436E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BwRAWVyf;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GAmctM+J
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO93qOL008966
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:01:08 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=c9ed3SnLIZt
+	Cy6OYtNzbhCKRAYnYa5nSey8Hrx2PzTo=; b=BwRAWVyfp/u7tpoAWobscWOtDcv
+	R40uTaIk1rEy460H8BCBSh3yIKTHgcGQijUnpcr9z6o3mIqvjC/las9vQtgxAXdi
+	fp1zRZxgv6fmIt1skfoQRtQKFCz74ET68r8xJTTgawd2dcUBio+XW3TTmYSGbUBq
+	veAjQg8u/6tFXXgWcTaqCI+hUWbrL4yKDD/uAf7TG5HRvw2Cs7iHpfrpq3xPg77P
+	T34XXpNuOeXb4Cdjkd+e116OZgyljkJ/9d71SAFnz7JU9XyIFCIPyKs0yOXjJWVq
+	DKP0/KYBiLSsRbNh7M2MdNmqRhEBsE4XS3EcIwCdB7uC714L4dSruu8iluA==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrfbcuhh0-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:01:07 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f7b17fa68bso9931575ad.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 03:01:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798110067; x=1798714867; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=c9ed3SnLIZtCy6OYtNzbhCKRAYnYa5nSey8Hrx2PzTo=;
+        b=GAmctM+JfoGWjktbKAdiYv52YvrzHLKi3EIohtfMDySCtXDapoRFwXgslq7W1/jQqC
+         Dixz2cdGsGzLvWFB0yi8vfDcY1mkamP1MpgJFN+ItHG3ygyeEelxCVcJkpnGOfubREt7
+         omU8jAQnJNo8D+fRoL5SiFoNlzJ8S2Hoj1S45+MFjd80DBuWpY8rksd4CzacpywMqF3p
+         xEIl+QCkE+Ko+TRS2+OwdgDqTdPwGO5+0J3kOkVQmrbNE5HcDt9KNglj5JhdzT3GE9qC
+         qo3Wv8FYlWR81v9vqNTzlkA0uHqFkkxQic2IpY2nSBDKNXd5xW9a8aZ23QhuJgODwKh6
+         D50A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798110052; x=1798714852;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=elIEB4YPJbePKakepEMEgEdsY7pcjEYa8Sda70HR0bQ=;
-        b=SRNBeXW+23inbbL/pJsxT816hEIMu5I2LC2Di9sfZTYt7sdYQPXpbAeDmkbvEDtAYq
-         6D3k9/KgZREc3CUm4QxuF++c1VYc7MWFknxlZWk/+rnIwo15bCpsAf6G80sjsgOVmacu
-         4zd2tbNt5ArdoESHrW/q2QVie1qzlokz3vdN0kVUd76/mklAXYgR99WUtWWZGvBUaj83
-         m8Jm9lpDe+iG0do921DRmsVq9QxbcDxvkGmoTOm3wbeIa/KZJhzYxzC5sCevBNoo51eL
-         OLXVGV7E6XEEW7IuP1G3qOokdjl4XZCvrIrw09XS2LHhgM89jtgLFGLrtQcIN9aTZiZ2
-         L/ZA==
-X-Gm-Message-State: AB4q+uHucizfw6Im9pbEHkJmrmHLg1xtbYcd9+WiEUreEXNbQFRo7Cgw
-	TBiYtjj8HVg60SCHtYyJAvZPYZR5B4rrE3fvgWBqyOtk7aq4JLka0teIY/CAKGCPnqS5iKjgM5C
-	WY7chAB+x1+PLuErtxBrGe6szP8nauztPgO+b3XWUf3uRrZubJDXJUn9UG73BYQ==
+        d=1e100.net; s=20260707; t=1798110067; x=1798714867;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=c9ed3SnLIZtCy6OYtNzbhCKRAYnYa5nSey8Hrx2PzTo=;
+        b=cqCSHFpKx6LPu9q+W8RQ4gRKBba3OEwYsyGygll1zK/zyZUJbNb2ecLXROE2rnt9sq
+         KvcjcPG9h3lrBVYYAVMnILdVB/vZw6OmwS56JCz64nCQnIgiC5ht1T2HEYktSVTUZd3o
+         C+KLcyb5u+muWzVkWEsh2TEKzolxOJHMM5fp7Jw256zhDIrGlKyDj3tlNQy7zEWEC+Ug
+         zdCiggSukSCEMF35oCAGJoGqTRA1qNZ3ihL8s9yFSz3esUS4AsU4e8xTn7TZr3HoRQfp
+         ic2rvt/Ggj4OSdCGUyqisnbghTmwxax2PRIuk+L4Ehc1/0WrLjj2SS3nfRjuW6uYabHw
+         HPyg==
+X-Forwarded-Encrypted: i=1; AL+hErG5CuVqldP74HdQygy0uCmvPQwzID1t0jDrJ8x0K/+vxVhKJs+JJof2X9G31MnwF1G8Udz8mXEj5TG/KmA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGDY94pU1bhLu/A2lOHTIpdmU+7PsIdsIZepaFeh6vk1fpabAAL
+	lGOdG+lVtNvXmTVf24K34wioQkSjYxv9iQvjLjr04Yqf/3GVwAX5vIWJY/dK+kEwPF2ej4ebpqW
+	vgcdyncOsCxD/quFK4hihQN1B68YdoMM6Q977VnH6gIKj2N1krUcI1/KaF3vWcJHByio=
+X-Gm-Gg: AZFdTZduo6OyaDkEJGCIizLF8XnogH4KTMeMpS2lxAwgpV+Q2nrsSbzHen5Y3bGqGIy
+	GY9L8Iu0cDdXE7MJKu0MJBqfj9/YHI5qeBYdyntL/ZRE+dD90sRJx0lUQMLEuRJBSvPa0HmKL3o
+	HRrK5YJ7DvtCLpHxQxnqpDhYTKVX8h0cDgg0NLYAgfi7oziowTEiHDbCQrSULvvpMqrmWKbfTSm
+	Gstv4cEWG19Eflh02AY4GKn1MRVqlQw4Bqtcu4gG1SUYFx60bxMunID4WRTXJYMv0AqIKzT4UfG
+	901ulVdLA0E+DNjfBqx3p749AiuSt0tSl9Wjyicgw/x2NsoAtR4IOBtOk5Mhk/eCHLoZq4Eg06L
+	E7k0AgNi/H9Neb105EV94zTel8w9iMRqj+P344lwsZhh1hhtY3VS3yggHy44OtAhAcXeP4dRsnU
+	g+hl0=
+X-Received: by 2002:a17:902:f651:b0:2ee:1f51:32ea with SMTP id d9443c01a7336-2f77232060fmr70239195ad.25.1798110066711;
+        Thu, 24 Dec 2026 03:01:06 -0800 (PST)
+X-Received: by 2002:a17:902:f651:b0:2ee:1f51:32ea with SMTP id d9443c01a7336-2f77232060fmr70238815ad.25.1798110066171;
+        Thu, 24 Dec 2026 03:01:06 -0800 (PST)
+Received: from le-cd01-lnx.qualcomm.com ([114.94.8.21])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5a0644bf3sm106783915ad.70.2026.12.24.03.01.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 03:01:05 -0800 (PST)
+From: Xin Liu <xin.liu@oss.qualcomm.com>
+To: sudeep.holla@kernel.org, cristian.marussi@arm.com
+Cc: arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
+        bigeasy@linutronix.de, rostedt@goodmis.org, clrkwllms@kernel.org,
+        jenswi@kernel.org, sumit.garg@oss.qualcomm.com,
+        justin.chen@broadcom.com, tingwei.zhang@oss.qualcomm.com,
+        jie.gan@oss.qualcomm.com
+Subject: Re: [RFC PATCH 1/3] firmware: arm: scmi: mailbox: Use a semaphore for chan_lock
+Date: Thu, 24 Dec 2026 19:00:55 +0800
+Message-ID: <20261224110055.2974815-1-xin.liu@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <sashiko-outbox-287187@kernel.org>
+References: <sashiko-outbox-287187@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,152 +124,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:4f5f:b0:583:61d6:cf30 with SMTP id
- 5614622812f47-589a2d3c4c1mr6384337b6e.33.1798110052504; Thu, 24 Dec 2026
- 03:00:52 -0800 (PST)
-Date: Thu, 24 Dec 2026 03:00:52 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2cfb64.2b5b5d80.356c7.0a26.GAE@google.com>
-Subject: [syzbot] [trace?] WARNING in ring_buffer_map_get_reader (4)
-From: syzbot <syzbot+96134c41d697333989c7@syzkaller.appspotmail.com>
-To: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	mathieu.desnoyers@efficios.com, mhiramat@kernel.org, rostedt@goodmis.org, 
-	syzkaller-bugs@googlegroups.com, vdonnefort@google.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA0MyBTYWx0ZWRfX/9slImqA0Bdm
+ SWHfLEOSdNVu7Hika4Yyn0vjrPH/24ml52/jD+DeRmF+eUkYdFia+F1Fkst9djrnhdOe3Y9i9P7
+ HuE1GIIV2EpmXM+Axt9mogjHVvFal2Y=
+X-Proofpoint-ORIG-GUID: YTT9we5aXCnNxKASz0I_C9OmucQ3eowZ
+X-Proofpoint-GUID: YTT9we5aXCnNxKASz0I_C9OmucQ3eowZ
+X-Authority-Analysis: v=2.4 cv=fp9J914f c=1 sm=1 tr=0 ts=6b2cfb73 cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=VwQbUJbxAAAA:8
+ a=7gAuxjhtCFJPv6JdQp4A:9 a=324X-CrmTo6CU4MGRt3R:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA0MyBTYWx0ZWRfXwZ7OtpFDTf5B
+ oqO4f4IVmb9CRji2RSZw9aVsdOnGaPaNd3IXC4wVz+Zcl/6CZk8JPryn17692PFea5OpB0U6hYH
+ Ck8u3d1fXcBC7jurWQEODVdjR73vxklk66ntkyzKu1E8Nz8Cf9cgZoxucWT2TB8+aH7ofWQ/Eju
+ sNwKuKqOMpsQKheXLAMx1iD9uxItZDOIHCafteT9TijTIfSN0eCy6yZwvnL/4C/lwKFwImZxWZj
+ BKrXYHWHnXaj6D5Hpjvyjjv4qGp+ogdSLxLCwej4L9beJiu9/9dr4w/YMudlnZCyl7Iu0H5G24U
+ R4zlehd+zQktGYrf3ShiBVA8zgGNBm5SeXw+5hlHepcLLeJ4OmHjsS6qiB3/spQpTUpZBFt1JbC
+ mlkqx+MFRSsDBaqhf8MRJwVD6B4wDpQAQNMMWsZ9jdnFeIRFr1Q4Gogerkx/flhmC/IWwM4JGfT
+ CZH3k04j32hN8Ozby2w==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-24_03,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 adultscore=0 malwarescore=0 lowpriorityscore=0
+ priorityscore=1501 impostorscore=0 phishscore=0 spamscore=0 bulkscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612240043
 
-Hello,
+On Thu, 24 Dec 2026 10:23:37 +0000, sashiko-bot@kernel.org wrote:
+> Does replacing chan_lock with a semaphore regress PREEMPT_RT scheduling
+> and locking latency for normal SCMI mailbox users?
+>
+> Without priority inheritance, a normal-priority holder preempted before
+> mailbox_mark_txdone() causes unbounded priority inversion on PREEMPT_RT
+> for higher-priority callers on a shared channel, such as the
+> SCHED_DEADLINE schedutil worker (scmi_cpufreq_set_target() -> do_xfer()).
+[...]
+> All SCMI mailbox users pay these regressions even when
+> CONFIG_ARM_SCMI_RAW_MODE_SUPPORT is disabled.  Fixing Raw mode to acquire
+> and release chan_lock in the same context, or keeping struct mutex for
+> normal transfers, would avoid this.
 
-syzbot found the following issue on:
+Agreed. The semaphore takes priority inheritance and priority-ordered
+wakeup away from every regular transfer, also on kernels without
+CONFIG_ARM_SCMI_RAW_MODE_SUPPORT, only to accommodate Raw mode. The same
+applies to the OP-TEE and SMC patches, so I will drop the per-transport
+approach.
 
-HEAD commit:    c912c0c963de Merge tag 'for-linus' of git://git.kernel.org..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=114248ed580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=bea75b31ac37a3ca
-dashboard link: https://syzkaller.appspot.com/bug?extid=96134c41d697333989c7
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+(Adding Sudeep, Cristian and arm-scmi, who were not on this reply.)
 
-Unfortunately, I don't have any reproducer for this issue yet.
+For v2 I am looking at fixing it in Raw mode instead: let
+scmi_xfer_raw_worker() also do the .send_message(), so that send, wait
+and .mark_txdone() of a Raw transfer all run in the worker and the
+transports keep their mutex. write() would then only queue the transfer,
+which matches the intent described in raw_mode.c of not leaving the
+write syscall pending; today it already blocks on chan_lock (and
+deadlocks on PREEMPT_RT) for mailbox, OP-TEE and SMC while a previous
+Raw transfer is in flight.
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/32a45a7c1e2b/disk-c912c0c9.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/88b87fd5e6d2/vmlinux-c912c0c9.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/9a03b6d8b8db/bzImage-c912c0c9.xz
+The side effects I can see:
+- a send failure can no longer be returned by write(); it would have
+  to be reported through the errors entry or the kernel log;
+- today Raw transfers are already serialized per channel on mailbox,
+  OP-TEE and SMC; with a single worker they would be serialized per
+  instance, and on virtio and PCC they would lose concurrent transfers;
+- a pending delayed response would delay the next send, unless the
+  delayed-response wait is split out of the worker.
 
-The issue was bisected by AI to:
+Cristian, Sudeep: would that direction be acceptable, or would you
+prefer another way to keep the lock acquire and release in one task?
 
-commit fe832be05a8eee5f1488cbcc2c562dd82d079fd6
-Author: Steven Rostedt (Google) <rostedt@goodmis.org>
-Date:   Tue Mar 12 21:54:05 2024 +0000
-
-    ring-buffer: Have mmapped ring buffer keep track of missed events
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=7d364992-ddb3-4042-b7c4-891a6b8cb435
-
-AI-generated root cause summary:
-In kernel/trace/ring_buffer.c, ring_buffer_map_get_reader() warns via WARN_ONCE
-when cpu_buffer->lost_events is non-zero and cpu_buffer->reader_page equals both
-cpu_buffer->commit_page and cpu_buffer->tail_page, assuming a writer cannot drop
-events while tail_page is on the reader page. In a minimum-size 2-page overwrite
-ring buffer (RING_BUFFER_MIN_NR_PAGES == 2) with pages P0 (tail_page ==
-commit_page) and P1 (head_page), when the writer calls rb_move_tail() ->
-rb_handle_head_page(cpu_buffer, P0, P1), it increments cpu_buffer->overrun for
-the dropped events on P1 and advances RB_PAGE_HEAD to P1->next, which is P0,
-releasing readers via rb_head_page_set_head() before rb_tail_page_update()
-advances cpu_buffer->tail_page to P1. A concurrent reader on another CPU calling
-ring_buffer_map_get_reader() -> __rb_get_reader_page() can then find P0 as
-head_page, observe the incremented overrun count, swap P0 out as reader_page
-with cpu_buffer->lost_events set to the overrun delta, and return P0 while
-commit_page and tail_page are still P0, tripping the WARN_ONCE. (A secondary
-path can also preserve a non-zero cpu_buffer->lost_events across iterations of
-__rb_get_reader_page()'s `again:` loop if an earlier swap lands on an empty page
-with rb_page_size() == 0 before swapping in commit_page == tail_page.)
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=96134c41d697333989c7
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+96134c41d697333989c7@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: fe832be05a8e ("ring-buffer: Have mmapped ring buffer keep track of missed events")
-
-------------[ cut here ]------------
-Reader on commit with 6290 missed events
-WARNING: kernel/trace/ring_buffer.c:8094 at ring_buffer_map_get_reader+0x722/0x990 kernel/trace/ring_buffer.c:8092, CPU#1: syz.3.7545/27987
-Modules linked in:
-CPU: 1 UID: 0 PID: 27987 Comm: syz.3.7545 Tainted: G             L      syzkaller #0 PREEMPT_{RT,(full)} 
-Tainted: [L]=SOFTLOCKUP
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-RIP: 0010:ring_buffer_map_get_reader+0x72a/0x990 kernel/trace/ring_buffer.c:8092
-Code: ff 4c 8b 74 24 58 48 8b 5c 24 28 4d 89 e5 4d 89 fc e9 eb fb ff ff e8 d5 26 fc ff 48 8d 3d 4e 14 2d 0f 48 8b b4 24 e0 00 00 00 <67> 48 0f b9 3a e9 1e ff ff ff 89 d9 80 e1 07 80 c1 03 38 c1 0f 8c
-RSP: 0018:ffffc90006637d20 EFLAGS: 00010087
-RAX: ffffffff81cd0fdb RBX: 0000000000001892 RCX: 0000000000080000
-RDX: ffffc9001882b000 RSI: 0000000000001892 RDI: ffffffff90fa2430
-RBP: ffffc90006637e70 R08: 0000000000000000 R09: 0000000000000000
-R10: dffffc0000000000 R11: ffffed100bdb3043 R12: ffff88805ed98200
-R13: dffffc0000000000 R14: ffff88813fe920e8 R15: ffff88805ed98200
-FS:  00007fe243f266c0(0000) GS:ffff8881245c9000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 0000200000001000 CR3: 000000006b2dc000 CR4: 00000000003526f0
-Call Trace:
- <TASK>
- tracing_buffers_ioctl+0x330/0x510 kernel/trace/trace.c:7444
- vfs_ioctl fs/ioctl.c:52 [inline]
- __do_sys_ioctl fs/ioctl.c:604 [inline]
- __se_sys_ioctl+0xff/0x170 fs/ioctl.c:590
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7fe245cd9c99
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007fe243f26028 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
-RAX: ffffffffffffffda RBX: 00007fe245f65fa0 RCX: 00007fe245cd9c99
-RDX: 0000000000000000 RSI: 0000000000005220 RDI: 0000000000000004
-RBP: 00007fe245d6d203 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007fe245f66038 R14: 00007fe245f65fa0 R15: 00007ffc0b86fbd8
- </TASK>
-----------------
-Code disassembly (best guess):
-   0:	ff 4c 8b 74          	decl   0x74(%rbx,%rcx,4)
-   4:	24 58                	and    $0x58,%al
-   6:	48 8b 5c 24 28       	mov    0x28(%rsp),%rbx
-   b:	4d 89 e5             	mov    %r12,%r13
-   e:	4d 89 fc             	mov    %r15,%r12
-  11:	e9 eb fb ff ff       	jmp    0xfffffc01
-  16:	e8 d5 26 fc ff       	call   0xfffc26f0
-  1b:	48 8d 3d 4e 14 2d 0f 	lea    0xf2d144e(%rip),%rdi        # 0xf2d1470
-  22:	48 8b b4 24 e0 00 00 	mov    0xe0(%rsp),%rsi
-  29:	00
-* 2a:	67 48 0f b9 3a       	ud1    (%edx),%rdi <-- trapping instruction
-  2f:	e9 1e ff ff ff       	jmp    0xffffff52
-  34:	89 d9                	mov    %ebx,%ecx
-  36:	80 e1 07             	and    $0x7,%cl
-  39:	80 c1 03             	add    $0x3,%cl
-  3c:	38 c1                	cmp    %al,%cl
-  3e:	0f                   	.byte 0xf
-  3f:	8c                   	.byte 0x8c
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+Thanks,
+Xin
