@@ -1,98 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798110273;
-	b=P0lB4OzD0oCv+pcznEWypqqqY1OL/OyjV2Blrxgg9U8w4Elh5oO0GTZslrDPydnSjipq
-	 XgvrXdpFywpo7y2PnRtRrp/yk3NR/82djfUI0S5DY9oIbJh/cBhbnWM4Pvtl2EAvuYfTE
-	 aPxUVDa3QnPk0Ng1yUV3n/MxA6gz5pFJVLcOVNuIwnQQvvEAezGlDLvsOhRoSOPbYFwSU
-	 ew9fXRAPkvkWEPacq2wFmyfw2r/YfImvndMjNEAIF8b3+x5EfHlq5ao9n8EEsPvPMptEG
-	 EXb3TiGsgsM+4L2Wz43G29kyqowyKW18bZv8NQ4uX8LezbS7im5Seh1Hd00uxn4kcXQ==
+	t=1798110499;
+	b=cqkj+eBQBkrMAbGXvP6fkrNJSR6eLPfCM4dqL2VnI/vl2ukc4PAwFV2z05z0owBWurdw
+	 WMOzlBVtz5sgwgW8Ia688EgkZFC7pXLkfsn5NqxdAYoTfaQzCAQI6vcIGoyif8zzs9id2
+	 CQAA8nurWr6UlLMnrwADiWKk68gbdDjSrokrqkVwkYArQAqgxWRn4zatA74CI++xr1EEB
+	 DsDupgEssX4PTpQ++OWZXmBU065q3T5biWXShg5f6HEsDsZ9mU91u5J8SA2apNE7+CvQY
+	 tEKwu5bNtVXDdhdxBntnyEk/PUMab3ye7+nhpWYsTAWx5U3wenaZIP15GQLT2uelw2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798110273;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798110499;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=NsSuKpDaXv9Jo18WISzyGS9YP8bnpnk8iY6s9s7QeJc=;
-	b=IP5KEpPUP78VzHJ2xjzPOnxdvnzH5f/narO5s7nfcsvZIqQPaV7IhMBGCDSXzdP34c8x
-	 tNaECSIZdl9/Gb9XHkVK2nn4FGUn1sMgX8VK6Ku4/kG86mDn8P2gk2PuDbyfwgDhCHYiR
-	 UDz09aJZ0fIaoqhpdX64VRL7d1Z9LQODVorLL8feodAkzEJR5Jc3SMJD7zz3O/yvsGIl9
-	 /uc0Ks8sDFSqG64qxQWuQPbHNN5i1gojqjR6zJ+AdxpDe2y9Qg57YAgX7yDBNfAvBfNE1
-	 ocN51rdFASVnSrPqpkw2kMx8AnJ8Rm/jwDfKttV2ZNq50a6LKhf+MPxr0MXEdlkPzpQ==
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=UBHC1YKvGAZ3GgGe6cvse0X7L3UAehPdtbMjj+iAzGQ=;
+	b=grarHHPhqhRmn4T3KTh2rimvgb1LY05Cw7HrUaRIPsyllEqsfrw3594pRZLoOwGU5nEn
+	 7QQsZaANceuDghnfPIFwFwIimXMHtAAFE12zlrIdiIqn5Qr3xnz8O+ShFGetQ9QsF52oi
+	 g+y+cL0a/hWATyY84TlFUb3DirpmNjyECVpvQHUcY03ufQT7z5sQlXlG6Gf/bVXBJvPFp
+	 Y2klkc3rnKwS3lhikw5M/KEThyorpvtOfzBT8R916TsqQB6nIfL+HbRRaLwcFy7H+Bzph
+	 8KxpuTThZ2CwjyWzDwLKM+a4oEoo6WZ8J/gMuKy/1KK/f1iYp3BJvfMicjN3VVSsOOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J1ZBHiSt;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x01+PIxy;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 040EB606A322
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:04:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 040EB606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E339606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:08:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E339606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J1ZBHiSt
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8f242854902so1802324b3a.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 03:04:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x01+PIxy
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ef905a69b2so1709341f8f.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 03:08:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798110272; x=1798715072; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NsSuKpDaXv9Jo18WISzyGS9YP8bnpnk8iY6s9s7QeJc=;
-        b=J1ZBHiStf0mWCuaik3wXp+wS7cbQyuZdhKeHWzvGrYbUgJyUP/O7inKl/qVceJAeYu
-         D3RCZlxYVgDOzGAeeG35hz6m6bv0BcB9c6ynSsmCdxcNqGXhkKTsruSWYP++/h33bsai
-         RA2E6fZsh7gs+XkXsbfIiZp7OdThZLF6uG/agAomAXveWsjcx64Z+kxQmuxyyfUKugD6
-         tAwVEPRaZVOYvbip7Ui1WWTPCjsN3Z7BZpXZ6WLXf9qWCfHTNS1tELHCftbY9ntxZjG6
-         /YYT4axpZoeMaEXpPnOTBOQOP+xlz2E4r8Dtmjh0cXpHCeih3Nesd2sk60HfyUGgiIYw
-         wuLA==
+        d=gmail.com; s=20260707; t=1798110497; x=1798715297; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=UBHC1YKvGAZ3GgGe6cvse0X7L3UAehPdtbMjj+iAzGQ=;
+        b=x01+PIxyRhMs329AJYmRhbsXazIm7U565BD2A46IcGybo/DTfjOu65waEaDAQvbSfk
+         ce5MF0ymhqmqBzozbr2M2+aOhoAwqF9nXrNbWdzrq3OKsendTIJDHhCEyF4QzbZWRjKA
+         7bZngPlbDI1fpRMCYeR77RdvyYavJCYIUHYT9lez3Px8TQUn/ScgBWhqfYIEjPbgq8Nv
+         x5U22Wu3DIQiZ3bIdl8WkNuEIOlLf5Q+5EHUVVORdmzWnO0MzU0vZnXWMjRVrmfXzPKj
+         XN5pHtVqLwkvV3fC9UZbkY4JRIxwMH9WlLdNWUpqkBbZDHkumFCchOvBKZM1FBzWCDUv
+         sysg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798110272; x=1798715072;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NsSuKpDaXv9Jo18WISzyGS9YP8bnpnk8iY6s9s7QeJc=;
-        b=UypNMRCXc//EsJiKtTE/pX13kDVMNVfqTbETz0NJb0z77ecDWXndjnZKJ9zUfdgSG7
-         0oJOoioAhsGhEZynIUR0CfMCtM2HkeLUVloFzcxgumo6hW0nmt9zv74WV/R2FCdR00/D
-         ABNEISgWzNR8yDkpLv3w0odyQJJnr+MM9NxpruR2dAHllA5QDF2DSehhpMG1ii/4Pm4S
-         A0nq1n6JqNo1/04NAOHV3k3fFmA6FV4qiO3/gnQQnycgve6mpzJOFEf98l2cME0f+v1U
-         hmZcCLTEzj3p+rfJUtOqoTscJjGU5wCNvwHcH6IKcjzC1Ax5QrrpR74SFyAD/d8V0C1R
-         +IbQ==
-X-Forwarded-Encrypted: i=1; AL+hErG/KaLXTXjM9Eu/ufM5i1aGQ4YdZOWlCQVCzoubsEQdD/hZBuR4t+RLRUMEsyQJL/5azhXmSRspL18oeG8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGKsK6ABeOFUJeHT1VdAT2VadM0sgKfBwFl813FGRD+N/9zOiyI
-	3edERBPbTISagAKc4fOP4HgDndRk6S26Uq4a5wY389c521mNA85chWvU
-X-Gm-Gg: AZFdTZeCBepX6HqJSqSPWa8xDeGRtrLj6ngzJeLlvxlvDQq/ypv/ejFmK8RHu1a8tQR
-	7T9byPk8Wxnj513U2LQ+I7x+pz5WMoOSSCNqlcfVuGEPB6SfzCBJg0jagLLe+pdi4E6gS1Yl9R4
-	GfEpKqbm+wWD78NicvocVBqwzfJmQLePW5vuQZB4I+kWAFmKq8fZZPbhqsr5tYJFMwGsX7IV1mE
-	GfYnHZYre+QNCfdNrVwunXbl2e4krIkI9ROAAQSs81GVvPVGg2FsT9F/VkpBMxptpPBzruo84wj
-	erYpoX2yDseGAO7Fh0ViOTo4mDYcpcFjOoNeEU4ziSAvDkP7IApZFnY8vxNO1A4C9MJbAX3JX20
-	aq7xQu9dj6BdS9eSJ2m1dMKgM4Qj/x/FSVcThOLqUraz3lYzcLRWcwx/JUOBrYhNNTlmws0BSSx
-	KGmvFmieC3TRRqYn6trQ/zrc169wOOgRwYVjYgoCFwpjrslrmrYdXdox6cvL//r3fXdjJYsxU8W
-	siTlUNnRcwebai2ijllMd3TSbzJnJun4p3KY3uq0pfj4UeWKWpj2+uPoXflmqS0k5vmnjyhf3xo
-	UCa7JLVcGsa5oFg9UqnwOhC9tU+mC86cEnSqQ3TEpOtZBQJpospUQ+I3VliMsvbxTlA3jEXTC9Z
-	CCkzMVHGT1g==
-X-Received: by 2002:a05:6a00:4386:b0:8f2:42b5:6a40 with SMTP id d2e1a72fcca58-8f274d78cd8mr7222766b3a.22.1798110272102;
-        Thu, 24 Dec 2026 03:04:32 -0800 (PST)
-Received: from localhost.localdomain ([14.116.239.34])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628ee1esm12874560b3a.47.2026.12.24.03.04.28
+        d=1e100.net; s=20260707; t=1798110497; x=1798715297;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UBHC1YKvGAZ3GgGe6cvse0X7L3UAehPdtbMjj+iAzGQ=;
+        b=OtI4XeN/9e4B7AOmk9SGQIrJRcvOGFvQZDU25JZvyWQiR2J7CnIrwlqqiPjaq36Tb2
+         c8NkXbKHbVhX5yCc5RLuhX/gWgCMe0OjPuUrOePM6SzAnxP97GfgobGSzaEGqfUSl7tx
+         VsHbE6B3tePWphC48CLdmB+Zx/o4iRlWcADDg/BYVAa40slZi5HVDeNxhuADLAn43+cP
+         1WB5tm+PP74tWPJmfRl9okw2r3RdXmHGzG1FCStz1hpx/ncwMEYe5KYgV++yy9lIh1zi
+         uDSWiBM956WOJDo3OCFj7Nvx9pPl+008YniqX2Vql8eTgCaIlWQy9YI9ucistwhCpQOS
+         NSUA==
+X-Forwarded-Encrypted: i=1; AL+hErHslyJIVvKmHQN1zimOofe2FRhvDns6c+as2o4051t9aDqVBnJelE5JIhWrSxppiN1HOJ+2DtBnV0Q/S0Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHpe4ZCe4HhieZtOyxBkx4lyLWGNEtIGA8FBZA3MdGM1GYz8EHf
+	dyvV3Cue8kTFAo3GTIY7IsgAskD1Gd+9luAW121MG6jwBnICTFY79LSE
+X-Gm-Gg: AZFdTZc3/J9ykofg8Hu+HAHnXlHkLjmzkKHSUpPKK61IngG3bYWqLCnfbAJ4NgLAv1Q
+	1Q6rTETDbURwm2V0VfyqbgoQM2+sHD4gKQEBGZTm/DRnb6iY4iDznbMHG6zfAh7N2VF6VAGBj10
+	m9aXWeq0MzOCue5qShuOx8V/9fznwQpWZGKtUMld9TP9O1nQOA+yofZ0Mm8j6kI4MiWvIbyo0Lm
+	/WPVz5hQ3jqNhX9xMEyja8IU01FB48AlIKJT4wRsL3roohPFlA6Ik26frVzDeKceMwM3lJdSA1V
+	C53Z/V1uyIav7Ao6LZeCwJWdgNclD64iqzA0EuRmjsoybliDbMmpvqBhzAODDXmwj3sOdhsX3zG
+	8SudXuRFVm7zokXGhm1vskcLnMTFPiI4qg5mSYn7iSFoMvSQOB5RBxHmjnmX5AVQ/kPfceDBwQ3
+	gKCHbXkQ7QAYTbWEIUv1SKqcKSvj69Wg4tlGr+qkwQhSsewSwUrg1UUcGBdrsJBNOS3FIwlPsLa
+	zatE8VEWDzwnJ2MJmEueuZwJwjwjUBC/XFAwuag1QV2nq/dEkFvE9r/EgTlPGSqV6pgx3Tji8gb
+	/Zu/rgzF4vCwwjWTXRjre07T7glXWXOV/+Z0woA7bBFcJgJPHlWgXzBHeoXSUKcWMl6l6AzbCIt
+	tZ7go5w==
+X-Received: by 2002:a05:6000:4387:b0:4ef:f93c:85e8 with SMTP id ffacd0b85a97d-4effbcc81abmr13885109f8f.26.1798110497465;
+        Thu, 24 Dec 2026 03:08:17 -0800 (PST)
+Received: from pumpkin (host-92-21-235-9.as13285.net. [92.21.235.9])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1cceeb6sm34817189f8f.49.2026.12.24.03.08.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 03:04:31 -0800 (PST)
-From: Ziheng Zhang <zyhengzhang@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Oscar Salvador <osalvador@suse.de>
-Cc: Zi Yan <ziy@nvidia.com>,
-	Jinjiang Tu <tujinjiang@huawei.com>,
-	Miaohe Lin <linmiaohe@huawei.com>,
-	linux-mm@kvack.org,
-	linux-cxl@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ziheng Zhang <zyhengzhang@tencent.com>
-Subject: [PATCH] mm/memory_hotplug: handle hwpoisoned large folios in do_migrate_range()
-Date: Thu, 24 Dec 2026 19:04:20 +0800
-Message-ID: <20261224110420.1256975-1-zyhengzhang@gmail.com>
-X-Mailer: git-send-email 2.43.7
+        Thu, 24 Dec 2026 03:08:17 -0800 (PST)
+Date: Thu, 24 Dec 2026 11:08:15 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Danish Khateeb <danishkhateeb03@gmail.com>
+Cc: Willy Tarreau <w@1wt.eu>, Thomas =?UTF-8?B?V2Vpw59zY2h1aA==?=
+ <linux@weissschuh.net>, Shuah Khan <shuah@kernel.org>,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] tools/nolibc: fix strtol() endptr when there are no
+ digits
+Message-ID: <20261224110815.3d13a9fa@pumpkin>
+In-Reply-To: <20261224072826.255416-1-danishkhateeb03@gmail.com>
+References: <20261224072826.255416-1-danishkhateeb03@gmail.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,201 +101,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-From: Ziheng Zhang <zyhengzhang@tencent.com>
+On Thu, 24 Dec 2026 12:58:25 +0530
+Danish Khateeb <danishkhateeb03@gmail.com> wrote:
 
-Commit 397f6d14f9c3 ("mm/memory_hotplug: fix hwpoisoned large folio
-handling in do_migrate_range()") avoided passing large non-hugetlb
-folios to unmap_poisoned_folio() by skipping them. When memory_failure()
-cannot split a large folio to order-0, it exits at MF_MSG_UNSPLIT_THP
-with PG_has_hwpoisoned and PG_lru still set. A later offline_pages()
-then loops forever on the same PFN because scan_movable_pages() keeps
-picking it up via PageLRU() and do_migrate_range() skips it. This is
-easy to hit with a THP that was transiently pinned (e.g., via vmsplice)
-during memory_failure(), or with a large block size filesystem like XFS
-where mapping_min_folio_order() > 0 prevents splitting to order-0 even
-without pins.
+> If there is nothing to convert, strtol() has to set endptr to the start
+> of the string, but nolibc leaves it after any whitespace and sign. A
+> caller that compares the two to detect this gets it wrong.
+> 
+> A "0x" without a hex digit after it is also skipped completely, although
+> only the "0" is part of the number.
+> 
+> Fixes: 0cf24d36bb27 ("tools/nolibc: implement strtol() and friends")
+> Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
+> ---
+> 
+> Notes:
+>     Tested with nolibc-test under qemu-user on x86_64, i386, arm64, arm,
+>     ppc64, s390x, riscv32 and m68k with GCC, and on x86_64 and arm64 with
+>     clang. The new tests also pass with glibc.
+>     
+>     This applies cleanly together with Thomas' pending overflow fix:
+>     https://lore.kernel.org/all/20261219-nolibc-strtox-overflow-v1-1-14f1460799bd@weissschuh.net/
+>     
+>     An LLM was used to help with this patch.
+> 
+>  tools/include/nolibc/stdlib.h                | 8 ++++++--
+>  tools/testing/selftests/nolibc/nolibc-test.c | 3 +++
+>  2 files changed, 9 insertions(+), 2 deletions(-)
+> 
+> diff --git a/tools/include/nolibc/stdlib.h b/tools/include/nolibc/stdlib.h
+> index cccb8922bde7..c9785ad9fe84 100644
+> --- a/tools/include/nolibc/stdlib.h
+> +++ b/tools/include/nolibc/stdlib.h
+> @@ -441,6 +441,7 @@ char *u64toa(uint64_t in)
+>  static __attribute__((unused))
+>  uintmax_t __strtox(const char *nptr, char **endptr, int base, intmax_t lower_limit, uintmax_t upper_limit)
+>  {
+> +	const char *start = nptr, *digits = nptr;
+>  	const char signed_ = lower_limit != 0;
+>  	unsigned char neg = 0, overflow = 0;
+>  	uintmax_t val = 0, limit, old_val;
+> @@ -467,16 +468,17 @@ uintmax_t __strtox(const char *nptr, char **endptr, int base, intmax_t lower_lim
+>  		limit = upper_limit;
+>  
+>  	if ((base == 0 || base == 16) &&
+> -	    (strncmp(nptr, "0x", 2) == 0 || strncmp(nptr, "0X", 2) == 0)) {
+> +	    (strncmp(nptr, "0x", 2) == 0 || strncmp(nptr, "0X", 2) == 0) &&
+> +	    isxdigit(nptr[2])) {
+>  		base = 16;
+>  		nptr += 2;
+>  	} else if (base == 0 && strncmp(nptr, "0", 1) == 0) {
 
-For pure anonymous large folios, try-lock and split to order-0 with
-split_folio() as suggested in [1]. On the next pass, healthy subpages
-migrate and the poisoned subpage goes through the existing order-0
-hwpoison path, leaving no page-table mappings or cache references. Check
-folio_expected_ref_count() + 1 first so a transient pin retries without
-repeatedly unmapping and remapping the folio in
-__folio_freeze_split_anon().
+Not this patch, but do all these strncmp() get inlined and reduced to
+simple comparisons?
+Otherwise the code might be better something like:
+	if (nptr[0] == '0') {
+		if ((base == 0 || base == 16) && nptr[1] == 'x' && isxdigit(nptr[2])) {
+			base = 16;
+			nptr += 2;
+		} else if (base == 0) {
+			base = 8;
+			nptr++;
+		}
+	}
+	if (base == 0)
+		base = 10;
 
-For file-backed or swapcache large folios, log the folio and return
--EBUSY instead of spinning. Folios with min_order_for_split() > 0 cannot
-be split to order-0, and even when min_order_for_split() == 0,
-memory_failure() returned before removing the folio from the page or
-swap cache (shmem and dirty swapcache keep poisoned folios cached via
-MF_DELAYED anyway). Splitting them here would leave a poisoned order-0
-folio in the cache while offline skips it, allowing
-remove_pfn_range_from_zone() or memory removal to poison or free a live
-struct page. Pre-existing order-0 MF_DELAYED folios (such as order-0
-shmem) have the same cache-lifetime issue, which is out of scope here.
+(Untested because I'm on holiday with only email access)
 
-That earlier commit avoided aborting offlining so a concurrent
-memory_failure() would not fail an offline. Because memory_failure()
-sets PG_has_hwpoisoned before taking folio_lock(), do_migrate_range()
-can still win folio_trylock() on a file-backed or swapcache folio in
-that window and return -EBUSY once; retrying the offline succeeds. Once
-a folio has actually exited at MF_MSG_UNSPLIT_THP, failing with -EBUSY
-avoids hanging sysfs offline, ACPI hot-remove, or virtio-mem unplug, and
-offlining works again after the file is truncated or unlinked.
+David
 
-Fixes: 397f6d14f9c3 ("mm/memory_hotplug: fix hwpoisoned large folio handling in do_migrate_range()")
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/linux-mm/8c9719f0-c072-40bb-b7f6-6f2cc41a31dc@redhat.com/ [1]
-Signed-off-by: Ziheng Zhang <zyhengzhang@tencent.com>
----
-Tested on next-20261221 (LOCKDEP + DEBUG_VM) in QEMU: unpinned anon THP
-splits and offlines; transiently pinned anon THP retries without split
-churn and offlines once unpinned; XFS 16K LBS and tmpfs huge=always both
-return -EBUSY while cached (tmpfs pread returns -EIO) and tmpfs offlines
-after unlink.
-
-Disclosure: An LLM coding assistant helped analyze the code paths and
-draft the patch/changelog. All code changes and patch details were
-reviewed and verified by the author.
-
- mm/memory_hotplug.c | 69 ++++++++++++++++++++++++++++++++++++---------
- 1 file changed, 55 insertions(+), 14 deletions(-)
-
-diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
-index eee55e6ef52e..a670275d8a7d 100644
---- a/mm/memory_hotplug.c
-+++ b/mm/memory_hotplug.c
-@@ -1861,13 +1861,14 @@ static int scan_movable_pages(unsigned long start, unsigned long end,
- 	return 0;
- }
- 
--static void do_migrate_range(unsigned long start_pfn, unsigned long end_pfn)
-+static int do_migrate_range(unsigned long start_pfn, unsigned long end_pfn)
- {
- 	struct folio *folio;
- 	unsigned long pfn;
- 	LIST_HEAD(source);
- 	static DEFINE_RATELIMIT_STATE(migrate_rs, DEFAULT_RATELIMIT_INTERVAL,
- 				      DEFAULT_RATELIMIT_BURST);
-+	int ret = 0;
- 
- 	for (pfn = start_pfn; pfn < end_pfn; pfn++) {
- 		struct page *page;
-@@ -1885,12 +1886,46 @@ static void do_migrate_range(unsigned long start_pfn, unsigned long end_pfn)
- 			pfn = folio_pfn(folio) + folio_nr_pages(folio) - 1;
- 
- 		if (folio_contain_hwpoisoned_page(folio)) {
--			/*
--			 * unmap_poisoned_folio() cannot handle large folios
--			 * in all cases yet.
--			 */
--			if (folio_test_large(folio) && !folio_test_hugetlb(folio))
-+			if (folio_test_large(folio) && !folio_test_hugetlb(folio)) {
-+				int split_ret = 0;
-+
-+				/*
-+				 * unmap_poisoned_folio() cannot handle large
-+				 * non-hugetlb folios. Split pure anonymous LRU
-+				 * folios to order-0 so the next pass can
-+				 * migrate healthy subpages and unmap the
-+				 * poisoned one; abort with -EBUSY for
-+				 * file-backed or swapcache folios to avoid
-+				 * leaving poisoned pages cached across offline.
-+				 */
-+				if (!folio_test_lru(folio) ||
-+				    !folio_trylock(folio))
-+					goto put_folio;
-+
-+				if (folio_test_large(folio) &&
-+				    folio_test_lru(folio)) {
-+					if (!folio_test_anon(folio) ||
-+					    folio_test_swapcache(folio))
-+						ret = -EBUSY;
-+					else if (folio_ref_count(folio) ==
-+						 folio_expected_ref_count(folio) + 1)
-+						split_ret = split_folio(folio);
-+				}
-+				folio_unlock(folio);
-+
-+				if (ret && __ratelimit(&migrate_rs)) {
-+					pr_warn("cannot offline hwpoisoned large folio pfn %lx\n",
-+						folio_pfn(folio));
-+					dump_page(&folio->page,
-+						  "hwpoison large folio");
-+				} else if (split_ret && __ratelimit(&migrate_rs)) {
-+					pr_warn("failed to split hwpoisoned pfn %lx ret:%d\n",
-+						folio_pfn(folio), split_ret);
-+					dump_page(&folio->page,
-+						  "hwpoison split failed");
-+				}
- 				goto put_folio;
-+			}
- 			if (folio_test_lru(folio) && !folio_isolate_lru(folio))
- 				goto put_folio;
- 			if (folio_mapped(folio)) {
-@@ -1911,6 +1946,10 @@ static void do_migrate_range(unsigned long start_pfn, unsigned long end_pfn)
- 		}
- put_folio:
- 		folio_put(folio);
-+		if (unlikely(ret)) {
-+			putback_movable_pages(&source);
-+			return ret;
-+		}
- 	}
- 	if (!list_empty(&source)) {
- 		nodemask_t nmask = node_states[N_MEMORY];
-@@ -1919,7 +1958,7 @@ static void do_migrate_range(unsigned long start_pfn, unsigned long end_pfn)
- 			.gfp_mask = GFP_KERNEL | __GFP_MOVABLE | __GFP_RETRY_MAYFAIL,
- 			.reason = MR_MEMORY_HOTPLUG,
- 		};
--		int ret;
-+		int mig_ret;
- 
- 		/*
- 		 * We have checked that migration range is on a single zone so
-@@ -1935,13 +1974,14 @@ static void do_migrate_range(unsigned long start_pfn, unsigned long end_pfn)
- 		node_clear(mtc.nid, nmask);
- 		if (nodes_empty(nmask))
- 			node_set(mtc.nid, nmask);
--		ret = migrate_pages(&source, alloc_migration_target, NULL,
--			(unsigned long)&mtc, MIGRATE_SYNC, MR_MEMORY_HOTPLUG, NULL);
--		if (ret) {
-+		mig_ret = migrate_pages(&source, alloc_migration_target, NULL,
-+					(unsigned long)&mtc, MIGRATE_SYNC,
-+					MR_MEMORY_HOTPLUG, NULL);
-+		if (mig_ret) {
- 			list_for_each_entry(folio, &source, lru) {
- 				if (__ratelimit(&migrate_rs)) {
- 					pr_warn("migrating pfn %lx failed ret:%d\n",
--						folio_pfn(folio), ret);
-+						folio_pfn(folio), mig_ret);
- 					dump_page(&folio->page,
- 						  "migration failure");
- 				}
-@@ -1949,6 +1989,7 @@ static void do_migrate_range(unsigned long start_pfn, unsigned long end_pfn)
- 			putback_movable_pages(&source);
- 		}
- 	}
-+	return 0;
- }
- 
- static int __init cmdline_parse_movable_node(char *p)
-@@ -2085,10 +2126,10 @@ int offline_pages(unsigned long start_pfn, unsigned long nr_pages,
- 			ret = scan_movable_pages(pfn, end_pfn, &pfn);
- 			if (!ret) {
- 				/*
--				 * TODO: fatal migration failures should bail
--				 * out
-+				 * TODO: other fatal migration failures should
-+				 * bail out as well
- 				 */
--				do_migrate_range(pfn, end_pfn);
-+				ret = do_migrate_range(pfn, end_pfn);
- 			}
- 		} while (!ret);
- 
--- 
-2.43.7
+>  		base = 8;
+> -		nptr += 1;
+>  	} else if (base == 0) {
+>  		base = 10;
+>  	}
+>  
+> +	digits = nptr;
+>  	while (*nptr) {
+>  		c = *nptr;
+>  
+> @@ -506,6 +508,8 @@ uintmax_t __strtox(const char *nptr, char **endptr, int base, intmax_t lower_lim
+>  		SET_ERRNO(ERANGE);
+>  		val = limit;
+>  	}
+> +	if (nptr == digits)
+> +		nptr = start;
+>  	if (endptr)
+>  		*endptr = (char *)nptr;
+>  	return neg ? -val : val;
+> diff --git a/tools/testing/selftests/nolibc/nolibc-test.c b/tools/testing/selftests/nolibc/nolibc-test.c
+> index a924d53260fd..da008684de3d 100644
+> --- a/tools/testing/selftests/nolibc/nolibc-test.c
+> +++ b/tools/testing/selftests/nolibc/nolibc-test.c
+> @@ -2115,6 +2115,9 @@ int run_stdlib(int min, int max)
+>  		CASE_TEST(strtol_hex_ff);           EXPECT_STRTOX(1, strtol, "ff", 16, 255, -1, 0); break;
+>  		CASE_TEST(strtol_hex_prefix);       EXPECT_STRTOX(1, strtol, "0xFF", 16, 255, -1, 0); break;
+>  		CASE_TEST(strtol_trailer);          EXPECT_STRTOX(1, strtol, "35foo", 10, 35, 2, 0); break;
+> +		CASE_TEST(strtol_no_digits);        EXPECT_STRTOX(1, strtol, " -foo", 10, 0, 0, 0); break;
+> +		CASE_TEST(strtol_hex_no_digits);    EXPECT_STRTOX(1, strtol, "0xg", 16, 0, 1, 0); break;
+> +		CASE_TEST(strtol_zero_auto);        EXPECT_STRTOX(1, strtol, "0", 0, 0, -1, 0); break;
+>  		CASE_TEST(strtol_overflow);         EXPECT_STRTOX(1, strtol, "0x8000000000000000", 16, LONG_MAX, -1, ERANGE); break;
+>  		CASE_TEST(strtol_underflow);        EXPECT_STRTOX(1, strtol, "-0x8000000000000001", 16, LONG_MIN, -1, ERANGE); break;
+>  		CASE_TEST(strtoul_negative);        EXPECT_STRTOX(1, strtoul, "-0x1", 16, ULONG_MAX, 4, 0); break;
+> 
+> base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
 
