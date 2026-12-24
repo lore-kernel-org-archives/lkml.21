@@ -1,100 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798100368;
-	b=wrdJD5RzH1Gka2NtJMrllVE254nhVUBcH75BtrrRqVA4k9IVQXJgj32Km5hGCDN1568b
-	 ZBqg2hQtVe0y9gwNelLoN1xLdS21xVW2oPdiRwqs5zwmT/fqnFVMV4nj5AnGjlSkik02R
-	 A4yJR2yOop9dzFudX1mZxkv5YPBOXooDtu+5kG+6TrFG9qUIMIp3qEyQ/uVJZPkykouEz
-	 izm+cd0qKKjdBr0IpQ4QbFD2IedWBTv8dhoW13PSe5aMCwpN1Kd9+MeVyfFj5UdVu89Gb
-	 BYTox9C1bHoqWAE0YdpKDt8cFNqc6f9m0sDuYpt7NvqmFO+exyPZKiQ/KlPX3GOuoOg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798100368;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798100387;
+	b=rI7Y4RskzZjOB+mzfBHEnuVuNnryFcCTHnsRyDyyNVJJRkryEaP5qXBQc5KwhYi/x8h8
+	 L92UQHX+BP0oUtmFoZZ/uC8KojUeAhNMilWO0xr7v3cVAHCm3Gp1vhon2Ct0LMCYVRcJw
+	 YWx/zTPOJea7SoG+Ujn3RScuAq0xf+fEs5gQAmtCnElb6zNloAs19vhfni2WtViJhIzde
+	 HDMYsphOEKIVV9WwyCFgmnrWm19O1qqdMi0Lc8+ygCM0xB7yP/6do/5UIaZWyq4evrG1v
+	 Gun175MMUyMFMoyirOcH42Edsecel1riUB1+ZD2pgMuAxRu7buz2+eN+YglVdw6sqVw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798100387;
+	h=Received:DKIM-Signature:Received:Subject:From:To:Cc:Date:Message-Id:
+	 X-Mailer:MIME-Version:Content-Type:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
 	 Content-Transfer-Encoding;
-	bh=nGl52TeKyQwP+scTmG8eYAgMPF9+V7ty0RM2hJRsdE4=;
-	b=V1HQT+gyj8jIScuJpev/tBXbYqaIYa7GqhKLCKLBDwH8K4bbhMzk/S8QPMzGD2Kb8Yyi
-	 JJ1frvRD7nMH7u+R/woCfIUQxMZp91f5NmgBkLKjUwj78z6xzPumilV9+h24k6YKs3Pz4
-	 HOfvKX1FnnBfAQnEp7r9OkaICIYH6CMTVTlRjj8R8Q9Z/ry5uIxk7eL6UXpzDgOyFZD5A
-	 Skxc8ww5ch92meaz1UyTbpfI3aF5+CS2YaedGOyS6dGk/pu8kUSJkuDetTHhvlLoKZg0x
-	 iqTH0OnbFzX3N3LG37tQ1ApuwRxyrOqH+pW47yOPc0DH3UMNrOq4gdGkyDe5EjdZZvQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sdw2tnUK;
-	arc=none smtp.remote-ip=209.85.215.182
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	bh=5vuO+x/LyUNPTz0t5v2hvXz0V5094BYnJYxIT8otrHU=;
+	b=DEPCZOVomcL6Zb6VDmQuKMZ8696kWrJJd6AQlZGZ+1BQVHAoQcG2sgHLGzJ70P/KaFUW
+	 S3ifma5QI/d7OVX4BEggvMp0BpwEAyZ66j/OOxYdOb3NQr02PHZQlREK/BzGD8+vyMwR/
+	 /0kUa3ulSc8IHyDlhJqS7pIG+UEwb9kEhb9cSNSatbwGWv78V6r81Pzhmb4ixBmZcZPD/
+	 KsTnT5qaeN5PxgnSdVmCGOz4TBO3UBOIeqNeuhJZPk6GUjnVWUlAM2SRXrDDk7d5rMkN5
+	 RFPNyMflC1xGuXwl66Xab9uzEVy4fKXCbnEYB5EvvWhY3S/xZrCfrO6svUlxLoinDNQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YzGGXORf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 883E9606A31A;
+	Thu, 24 Dec 2026 08:19:47 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YzGGXORf
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798100387;
+	b=y9pkk0Q08O2XIUqiHbnLMdSspYly3WdH44egTTmAXCV8smuVYbnHKPQ8KAJdnlyOUGI6
+	 Aq8OeydBTwcpI6ySEM/s7UuP8g6aYuliGp6vLYr3UFgmMbz9HFcZTS1gCQNct/wvBDrI7
+	 jD+y3V8/z0P8IndKPZ1fRGb4U6eC3cv09YCC0nzVj4BCHxfusCWwObM4C7b6M8zVjXThP
+	 6QjQqlFkeiqVhjvaffapzmz36hZuUyGHEyCdZblE1hqkopsqhb9vmffRGfecM4YxXOagd
+	 5q2ONYJaDZ69PusMJO+l+428E4uJLSjgsz983nDFQ5XFM91jZ0NJQufiIdGIqr9lfDA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798100387;
+	h=DKIM-Signature:Received:Subject:From:To:Cc:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=5vuO+x/LyUNPTz0t5v2hvXz0V5094BYnJYxIT8otrHU=;
+	b=dyDQlnCwcmB7a/ppzlOcAd+ngCxFDtYWHF2uHZYJWh+ouCbin71BUfbTtzFsCSLajKFY
+	 A9wh2lodl4G6mqM0w7iHYr8td4TRRJOwGx3uI8SZpiNiUsxu6HEGsBOf4KEVUZ3blm+iV
+	 spXfwpEzV0vVgowfUqMfDargWg0+CUx0Ev4LP2DU4yxGVo98RWtGDBptZaKCriXRmrV6r
+	 AZswQld01CRmIP++O9WSeGMhC1CblvKTmsxEDlFZNcpMErRUVqYaC/mOXxif7WwLoomMy
+	 b5sY2RuZSy01UlryF2XbQ8+c6uLDRQE9YYEOiuMckuLR29MdGWH0W9DmJohJloSL0SA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 105A9606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 08:19:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 105A9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sdw2tnUK
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-ce1ded16011so1513894a12.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 00:19:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798100367; x=1798705167; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nGl52TeKyQwP+scTmG8eYAgMPF9+V7ty0RM2hJRsdE4=;
-        b=sdw2tnUK1feX4E+jdJ9WYOLHjUIfd4JKBF14Y2Jp4UK2bB6ByuSQsdgUNZrhhZOFhI
-         9Gn/6bpb2u0uKLQo5I7ZzsY4k7ZmhZ0SDrAscFwV9qGXVEB4Yc0TsaV1K+D6J2xCEhRW
-         il40ourbzt86UaoLFSRerDLyXw3ZZLG5t380IQQiqPKcZAZCqpSwNaidNMcQqRq7hRbN
-         twOhjwZqhytHx2HF8jrcnCRgbq+CPsOD13LSaU3MpTYV9du3P1gYyGAfB7jJTQTQX8NG
-         nePeCh8CBvo9oDkZu/GtyMIlLK0n3+hzyYgkyvpQFuroFHjUmRiLs/ehECsR5FT5MyOJ
-         3XSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798100367; x=1798705167;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nGl52TeKyQwP+scTmG8eYAgMPF9+V7ty0RM2hJRsdE4=;
-        b=JKMSyhEr/TXuYRrJWRQx39xI6KVrq+bVHaaNRNn6YCRC9rFCHsKqigUmJls80pPGcZ
-         EolRWeGCAUUS3Z7ojj2maFNmjah/P8TaJu+S/m8HUHubJ1mAVwAJh16RUl5tiJnJOP5G
-         6+6D4dp3qdj0yrSJhQRJn6AvaVyTWitghdKHlpj32f9fWVaTr+sdiHPjRFGsQQjS7eJd
-         T2zeqkzHsv+UQdU8qHhUOkQAVw5Vj1H8FwUjzkUXpH8VTYT1ROQlW5QBaaAFLFMoRUvW
-         I78U6R8RT9Y1WzKm0N7SRCf2Q387/CH6nMUXtKg7ZqeKaXAdHoecgjLJ3ONIGr/0wvZi
-         XiAQ==
-X-Forwarded-Encrypted: i=1; AL+hErHzn1q1VBj+wyl7DW1Wcdoo893WtKpktVPPgvOu21I6ZhROx7fzJJZUN7pANLVQD1yAQ2hiFaEs+0Qhmn4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGEVPppiSOUAOJldul8pB695FtSmf/dfRKgjb9QglzlkY+3ca03
-	VrYH1f8Uq1KNf7q73g5kNHdpKc8wF4VoDa5Gg/wVKmHV7a8PszbmPGmK
-X-Gm-Gg: AZFdTZcY92CSCYvtx21goWt/itQ4OXOrvIDjzKP+sT9934B6L4Lmb+rfDD/Kw7ovkgX
-	93Ye8BO0UwcPIqDLmZqXoDRtzswl8UL9u/4vScPrt/aDTV6x5nGy/2D4pVkbrGbnEI5qLy9Ymz/
-	lUR7RC9Digy6qqi6guA6/JgyV9kv29QJz2Lfa5BhNAwfZ8ol+xJBlEs3R3+geAgvOtriYzANNg8
-	i6No1MSpnodv9pTTSkyLT69Q2L1Hr/6CcFmWRiAzcKw50ldrCgwI+wbkmzccj4BXwGEEChO4hgn
-	zgGf+sxNc6saXVEXc5xqMWmiIpo7vFaBiOU/QERn9X1HqXuskre7bUtoWZN5ttgvpaVnv0gzFbg
-	YCTrNoBEXbS5rDH+T95jaUk8gSjocKjcvsIp2CY3snQaBSc8D9+tDrFIT02a2b5nWXVDasmWCIe
-	SO8ZmuUilx31CP9nvGSIV/xrgCBb0dcXkw484YXBV9r13wW/Hz5x27BgOkfJ6v0T6/kH3JOhubu
-	KcPET/X+PX9oBKkvmLGprwJ34eg3w/91zQUH9w02h4LEddmAZtG7dL79uByw7PW9RrCOrMnu3hu
-	UOVhFZX0VHjohjNKkPo9EewVwzfKk+4QElvNLaujisGBBb/8AESBKlt26buAkDjaq3SvgS6/6h3
-	q1rtXYcYkGwx+
-X-Received: by 2002:a05:6a21:32a0:b0:42f:cdd0:a000 with SMTP id adf61e73a8af0-430dc83fc61mr8476977637.19.1798100367389;
-        Thu, 24 Dec 2026 00:19:27 -0800 (PST)
-Received: from archlinux ([2402:e280:3d52:6ed:433e:591b:123:597e])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d153851sm13538139a12.19.2026.12.24.00.19.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 00:19:26 -0800 (PST)
-From: Danish Khateeb <danishkhateeb03@gmail.com>
-To: Paulo Alcantara <pc@manguebit.org>,
-	Namjae Jeon <linkinjeon@kernel.org>
-Cc: Guido Torresani <guidotorresani@gmail.com>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org,
-	linux-kernel@vger.kernel.org,
-	Danish Khateeb <danishkhateeb03@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] smb: client: fix ESTALE for open files that are reparse points
-Date: Thu, 24 Dec 2026 13:49:19 +0530
-Message-ID: <20261224081919.360041-1-danishkhateeb03@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 900111F000D9;
+	Thu, 24 Dec 2026 08:19:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798100387;
+	bh=5vuO+x/LyUNPTz0t5v2hvXz0V5094BYnJYxIT8otrHU=;
+	h=Subject:From:To:Cc:Date:Reply-To;
+	b=YzGGXORfTsfnT9q5CfUvbZFIRtBqFy8VvIE3Q8jp2nHDfcTpFxwGmh7aeaAOGGnOi
+	 aYb4+g+QJmlnaR39bEPMeKRXB0o97sMXQxOTfZUBB7Jks5TK58XqKg1y1y1IS97izK
+	 druqnPXQJGbiZXxvSzTZvUNFfqCM16MjDdcZY4Y3hX7SQekCuy8F5A5i/OYpe/myAH
+	 g3htVr4P2TAgO4AwRCGy4GO5KGHDh/6iFNFcu5mMPBwgHjnbbncctptwpMSy09LUyI
+	 CVQ6ZBEq9wWKjTakc+7hhJ9cNbLHd9BhN+pude70v0oOzOad/kAFsUzg/mcPxrvk5e
+	 Vv+S7+xw6Cg2g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E05C157419;
+	Thu, 24 Dec 2026 08:19:45 +0000 (UTC)
+Subject: [PATCH] vdpa_sim: serialize vdpasim_set_vq_cb() with dataplane
+ worker
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: "Michael S. Tsirkin" <mst@redhat.com>, 
+ Jason Wang <jasowangio@gmail.com>, 
+ =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>
+Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
+ Stefano Garzarella <sgarzare@redhat.com>, virtualization@lists.linux.dev, 
+ linux-kernel@vger.kernel.org
+Date: Thu, 24 Dec 2026 08:19:41 +0000
+Message-Id: <20261224081941.162708-1-luob87709@gmail.com>
+X-Mailer: b4 0.16.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,69 +91,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798100381; l=1723;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=AZ4ezoEE8xTeUihhasQz1RbgYiZMcx5j6YNpg8Xocqc=;
+ b=MhOxjC/+7RksBwukl7rZ4cFihVP2pfDZHrA7Tm05aHtJqS7uFGJr23mS5eSMOfKQNVqI4+bMu
+ dUgFkYZwO/9CCulrWjUrEcw9tr3Q80JDfp/ChBiIZwI9YOyld79OJ/y
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Many applications can't open files from a Dropbox folder on a Windows
-share, because seeking to the end fails:
+From: Bin Luo <luob87709@gmail.com>
 
-  $ python3 -c 'import os; print(os.lseek(os.open("file.pdf", 0), 0, 2))'
-  OSError: [Errno 116] Stale file handle
+vdpasim_set_vq_cb() updates vq->cb and vq->private without holding
+vdpasim->mutex, while the dataplane workers (vdpasim_blk_work(),
+vdpasim_net_work(), and vdpasim_handle_cvq()) read and invoke them
+under vdpasim->mutex.
 
-lseek() revalidates the open file with cifs_get_file_info(), which
-doesn't query the reparse tag and leaves it 0. That stands for an SMB1
-symlink, so the file type no longer matches the inode. mmap() fails the
-same way with cache=loose or cache=none.
+When vhost-vdpa handles VHOST_SET_VRING_CALL while traffic is running,
+it clears the callback via ops->set_vq_cb() before dropping the old
+eventfd_ctx in vhost_vring_ioctl(), and later installs the new callback.
+Without taking vdpasim->mutex in vdpasim_set_vq_cb(), the worker can
+observe a non-NULL vq->cb paired with a NULL vq->private (causing a NULL
+pointer dereference in vhost_vdpa_virtqueue_cb()) or continue executing
+an in-flight callback after vhost_vring_ioctl() frees the old
+eventfd_ctx.
 
-Use IO_REPARSE_TAG_INTERNAL instead, so that a regular file stays one.
-Also keep the tag that is stored in the inode, otherwise the next
-readdir drops the dentry of the open file.
+Protect vq->cb and vq->private updates in vdpasim_set_vq_cb() with
+vdpasim->mutex so callback teardown waits for any in-progress worker
+callback and updates are atomic with respect to the dataplane.
 
-Fixes: 5f71ebc41294 ("smb: client: parse reparse point flag in create response")
-Reported-by: Guido Torresani <guidotorresani@gmail.com>
-Closes: https://lore.kernel.org/all/CAMGM_r5qOOpcLemZwNqeeGaHAsSdDeTx+mr7EM69ACifnRaDJQ@mail.gmail.com/
-Cc: stable@vger.kernel.org
-Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
+Fixes: 2c53d0f64c06 ("vdpasim: vDPA device simulator")
+Signed-off-by: Bin Luo <luob87709@gmail.com>
 ---
+ drivers/vdpa/vdpa_sim/vdpa_sim.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Notes:
-    I don't have a Windows server, so I tested in a VM against ksmbd,
-    changed to report some files as reparse points with a cloud tag. The
-    calls above fail without the patch and work with it, on SMB 2.1, 3.0
-    and 3.1.1 with cache=strict, loose and none. They also work on the
-    parent of 5f71ebc41294 and fail on that commit. Files, symlinks and
-    special files on a Samba share behave as before.
-    
-    Guido, could you check that this fixes your Dropbox folder?
-    
-    An LLM was used to help with this patch.
+diff --git a/drivers/vdpa/vdpa_sim/vdpa_sim.c b/drivers/vdpa/vdpa_sim/vdpa_sim.c
+index 97d437d..06359e7 100644
+--- a/drivers/vdpa/vdpa_sim/vdpa_sim.c
++++ b/drivers/vdpa/vdpa_sim/vdpa_sim.c
+@@ -349,8 +349,10 @@ static void vdpasim_set_vq_cb(struct vdpa_device *vdpa, u16 idx,
+ 	struct vdpasim *vdpasim = vdpa_to_sim(vdpa);
+ 	struct vdpasim_virtqueue *vq = &vdpasim->vqs[idx];
+ 
++	mutex_lock(&vdpasim->mutex);
+ 	vq->cb = cb->callback;
+ 	vq->private = cb->private;
++	mutex_unlock(&vdpasim->mutex);
+ }
+ 
+ static void vdpasim_set_vq_ready(struct vdpa_device *vdpa, u16 idx, bool ready)
 
- fs/smb/client/inode.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/fs/smb/client/inode.c b/fs/smb/client/inode.c
-index 2027f951d025..bca968f3de65 100644
---- a/fs/smb/client/inode.c
-+++ b/fs/smb/client/inode.c
-@@ -1020,6 +1020,9 @@ cifs_get_file_info(struct file *filp)
- 		if (data.symlink_target) {
- 			data.reparse_point = true;
- 			data.reparse.tag = IO_REPARSE_TAG_SYMLINK;
-+		} else {
-+			/* Unknown tag, 0 would mean SMB1 symlink */
-+			data.reparse.tag = IO_REPARSE_TAG_INTERNAL;
- 		}
- 		path = build_path_from_dentry(dentry, page);
- 		if (IS_ERR(path)) {
-@@ -1052,6 +1055,7 @@ cifs_get_file_info(struct file *filp)
- 	 * revalidation.
- 	 */
- 	fattr.cf_uniqueid = CIFS_I(inode)->uniqueid;
-+	fattr.cf_cifstag = CIFS_I(inode)->reparse_tag;
- 	fattr.cf_flags |= CIFS_FATTR_NEED_REVAL;
- 	/* if filetype is different, return error */
- 	rc = cifs_fattr_to_inode(inode, &fattr, false);
-
-base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
--- 
-2.98.0
 
