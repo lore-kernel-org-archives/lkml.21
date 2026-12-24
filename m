@@ -1,85 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.68
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798151509;
-	b=uy/EopcsdsJglWY7m2zsVuz8XITh3zcV6wxXfqgjI0D/33coFkDjwoDowMx4d7vpt76l
-	 pHqZgygDEJqanhX7XJSj5e+ZtxUvt4NtW1NBXXXimPzXaLxnBAUi6yTZmqoAbfX9675Sa
-	 7y62PagBEyuVF60+AYMpGC5yNNdeIcxWgt+IiPFWD8eamA//L1xF7/lyQTwXtgxwY5IlV
-	 BhsThqW+YYyoOt58nsk4arM/WU0MYyUhpUC9gNU5d19MeyqFJ3IymU57FuKXE6aTTeVNM
-	 hR3z1vXK+iGvMzonxz6FCoXnduT2DZFO7rIu40tWlK5BT9nTM43OUuV3d1G+fVWDZrg==
+	t=1798151830;
+	b=JBXVn9K15G2LduFGX+X8KjEcK6VKKY90TmWc+09lG4C9q8Ml5ciVXzrtGk/Dd7eZl4lA
+	 Wq6/PFT3rXxaeBbr8sxT3YOTvqkiawo/eZ8fVxKDmQJKMyGjJsQyjLC9uGJ0cCLmeOZI0
+	 28CKqCjcLIBK4GUuITd4uOT7G0Io42nQqg2QhOmgeITJQgXGiaUgE7NCkiT70cdLR6oJO
+	 ffAZFdT6MVWMBskyVs/a6K/Bl10HpT7jVUKEyxce+dvvOs6oXTaFT3TTh6VVjS2dfjUhE
+	 uZmwX+DbMMRxZKGUx4UoBPLQYMoekdaQyd5J9d4q3Jotwk7rZDDehmfd6SMj9WZ82Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798151509;
-	h=DMARC-Filter:Received:X-Zone-Loop:X-Originating-IP:Received:
-	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-Authenticated-Id;
-	bh=AQ9QNkCxDUIfqr6JkxxrmwKpNR0RSmzCSI0x0SnG6tY=;
-	b=iBiVopHLCc7vmoKMCiW28FY7xkOPesP580+lUCTTiV7NZaHukjofbW02J/nfsovTMTbf
-	 +jsIO+/ay/7jVHmVsONxKNE828VW9s+G1J6lSVYVAnXTw2zT5Ou9Z+b/QzK/l8glgctO3
-	 9uQNNsBPmAOMxnlllzdDgJEeinGGK02dg3GkFF/jx8ATfIDOiw4LA8nDAlVuTirJ3onlX
-	 qgtAlI4A2G15/hJHlTD2XT8w4P4rzUYsghdQNcWprS0U5uIu5Gl2QbrBFnUhQt+FNwVUR
-	 qrG5FPeAUR2M+v2Q5VrSUcTvtiuxXssUBElTaRS9nWl0oORYxh5KJkN7tBjNfviXcIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798151830;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=iq0XaLK9rIYYqwSRG0CI3hvrkl5jEIEW6ad97gzc1R0=;
+	b=UKCdQhBm2F4tafG6TiNK7ni5FJbkbPYASLpcQAV/E4AqrKDsOJH/A++pY4s3vE379IYy
+	 KRRqO+rJtaiObs6Vrz174/ANrt+9zIj3QSyDqXNmNVi2o086kKSphjbXLpMR9+At2RCmi
+	 3YeYBaiyIi+9cTOCmAxrs562Ao+OG1CVgF+jB4mJdUQw0TLGO0PevYaVqedYVp3nGmDL+
+	 3im9ccRtbGGpwQVQT47qobL1nJgNuHibeoKeGSm01cqJWAEumZz8RfyiCi/LNnYbLMvem
+	 vgvBcd10rDRuqZgVSfxurPKTleGAJns5ege/azszQZxjoNW07lMWOgln96ckCJ635dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bydra.dev;
-	spf=pass smtp.mailfrom=bydra.dev;
-	dkim=pass header.d=bydra.dev header.i=@bydra.dev header.a=rsa-sha256 header.s=x header.b=QTLjF0fr;
-	arc=none smtp.remote-ip=136.175.108.68
-Received: from mail-108-mta68.mxroute.com (mail-108-mta68.mxroute.com [136.175.108.68])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kq3CzWkL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2BF9606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 22:31:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2BF9606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bydra.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bydra.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A609606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 22:37:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bydra.dev header.i=@bydra.dev header.a=rsa-sha256 header.s=x header.b=QTLjF0fr
-Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
- (Authenticated sender: mN4UYu2MZsgR)
- by mail-108-mta68.mxroute.com (ZoneMTA) with ESMTPSA id 1a2aa2e7632000b42b.00e
- for <linux-kernel@vger.kernel.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Thu, 24 Dec 2026 22:31:41 +0000
-X-Zone-Loop: 9973dbf847b32c0074830cac3e4b1c161e4335a5a7d1
-Received: by filter007.mxroute.com (Postfix) id 4jwNrR3XMwzWZYy;
-	Thu, 24 Dec 2026 22:31:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=bydra.dev;
-	s=x; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Date:
-	Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=AQ9QNkCxDUIfqr6JkxxrmwKpNR0RSmzCSI0x0SnG6tY=; b=QTLjF0
-	frOI2sE0bLjaInwp5dcnfJfzorn5GX8C55Q4kvzc4ICrAl3P9ihL0KhqI3rWnEXUdQWKWUsG31jW3
-	ld0jktyIJKJDVN7jGMmsatkj1VTh6VXiKizSD89RRSsERtqtnOudjAcDK0JDqpyv1C3YdVL0/44i+
-	I6Bi82Z44v0k0DSYzhNzUa35H4zcaFQv6PhnmJfFfZ1ha1i1u3xQSEjb3dLZ9TH/Sl2R2LJt3k+Vf
-	z12oX516FtTk0cRdTOacBWQQZXBVP9B5kolrfyTHx6IMKQpekx4iIYTaa9PUDNUrri9xMXROx0N5r
-	vKpgKXddCP970GKgNH8bGlFpqf+A==;
-Received: from submission.mxroute.com
-	by sunfire.mxrouting.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <oss@bydra.dev>)
-	id 1xgrLP-00000009ukz-36Zo;
-	Thu, 24 Dec 2026 23:31:32 +0100
-From: Dra <oss@bydra.dev>
-To: prcups@krgm.moe
-Cc: andersson@kernel.org,
-	abelvesa@kernel.org,
-	sboyd@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	taniya.das@oss.qualcomm.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kq3CzWkL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C7221F000D9;
+	Thu, 24 Dec 2026 22:37:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798151829;
+	bh=iq0XaLK9rIYYqwSRG0CI3hvrkl5jEIEW6ad97gzc1R0=;
+	h=From:To:Cc:Subject:Date;
+	b=kq3CzWkLur+IGCURgKOPrYLdB+oG28DfcqsYcSYP7tD1G22TD21eOmq23hUgsD7+N
+	 IPSPmg/cUOi4N+WbgBYI4QDo/IlhGOJJOUyyozpWvXc4gTCxdW9FmcSyKmsIuDM0SA
+	 A2ZSjp5H1oM9bYcuWPGtWsWAKTh8jci55QsO2prbJvDCGZ0asptSsuH2Z1QvQuWSK3
+	 z7Iaao/Bb589AErxmn8jwUhNdP0v20ud96IQ9PL/fHIapLO+ISxkYqy+KDtmKKf5Wd
+	 nRQQrj++FM7hgDyNgN42g+XIUYJIBkFQcH4bsEHwJFwKzpqw+RcqIVkJVRlUiWp6WX
+	 B0YudE7BZo6QQ==
+From: Pasha Tatashin <tatashin@kernel.org>
+To: bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	mingo@redhat.com,
+	tglx@kernel.org,
+	x86@kernel.org
+Cc: baoquan.he@linux.dev,
+	dave.jiang@intel.com,
+	hpa@zytor.com,
+	jschoenh@amazon.de,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/4] clk: qcom: Add the Netrani global clock controller
-Date: Fri, 25 Dec 2026 09:31:21 +1100
-Message-ID: <20261224223121.97870-1-oss@bydra.dev>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261125-netrani-clock-v3-v3-2-9b19d320f422@krgm.moe>
-References: <20261125-netrani-clock-v3-v3-2-9b19d320f422@krgm.moe>
+Subject: [PATCH v1 0/4] x86/boot: Fix memmap parsing for physical KASLR
+Date: Thu, 24 Dec 2026 17:37:02 -0500
+Message-ID: <20261224223706.861134-1-tatashin@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,32 +64,33 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Authenticated-Id: oss@bydra.dev
 
-On 25 Nov 2026, SignKirigami wrote:
-> +static const struct freq_tbl ftbl_gcc_ufs_phy_ice_core_clk_src[] = {
-> +	F(100000000, P_GCC_GPLL0_OUT_MAIN, 6, 0, 0),
-> +	F(200000000, P_GCC_GPLL0_OUT_MAIN, 3, 0, 0),
-> +	F(403000000, P_GCC_GPLL4_OUT_MAIN, 2, 0, 0),
-> +	{ }
-> +};
+The x86 decompressor chooses where to put the kernel image before
+the kernel applies memmap= options to the E820 table. If the two
+parsers disagree, physical KASLR can select memory the user reserved.
 
-Is the 403 MHz UFS ICE rate specific to SM7435?
+For example, memmap=2G%1G-1+2 converts RAM between 1 GiB and 3 GiB
+to reserved memory. The decompressor treats it as a 2 GiB upper limit
+instead, leaving part of the reserved range available for placement.
+It also mistakes an exclusion starting at address zero for a limit.
 
-I'm investigating mainline support for the Motorola Moto G57 (SM6435).
-Motorola's related parrot driver lists 75, 150 and 300 MHz for the
-clock at the same register offset (0x87074) [1]. Its device tree
-specifies 300 MHz as the maximum for core_clk_ice [2].
+This series fixes those cases and makes the parser handle repeated
+memmap= arguments and comma-separated lists consistently. A malformed
+item no longer hides later exclusions. Once all four slots are full,
+a further exclusion disables physical KASLR, but a usable range or a
+memory limit does not consume a slot.
 
-With the ceiling lookup, a 300 MHz request would select the 403 MHz
-entry in this patch. Do you know whether the two SoCs need different
-rate tables here?
+Host tests covered the parser, and x86-64 QEMU boots checked physical
+KASLR with both forms of the command line at the four-slot limit.
 
-I compared the sources with AI assistance and haven't tested this
-driver on hardware.
+Pasha Tatashin (4):
+  x86/boot: Detect excess memmap exclusions across arguments
+  x86/boot: Keep parsing memmap after a malformed entry
+  x86/boot: Honor memmap exclusions starting at address zero
+  x86/boot: Exclude memmap type conversions from physical KASLR
 
-Thanks,
-Dra
+ arch/x86/boot/compressed/kaslr.c | 42 ++++++++++++--------------------
+ 1 file changed, 16 insertions(+), 26 deletions(-)
 
-[1] https://github.com/MotorolaMobilityLLC/kernel-msm/blob/b51ed36a9427c98d59eec120854b9c68611fdefe/drivers/clk/qcom/gcc-parrot.c#L1076-L1103
-[2] https://github.com/MotorolaMobilityLLC/kernel-devicetree/blob/64a11ce2c479de36e0fb0a4bc036cfd2780cd182/qcom/parrot.dtsi#L1918-L1947
+
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
