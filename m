@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.46
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798132582;
-	b=Dc1t1eRq5s3FSwfHCXdsrYhP/HNeE4rQsxGBE0wNQ7+9m3FW9fOguAJSX4RV2g5jSmyl
-	 RVWYFxy5USOg9iJscsORtjIeCIt8wyaPmJgwLfADgul/m0a3tzbdvE11Y/dK18jAwJUE0
-	 hJ13fFxewyHxKNFmhD217jaLLLXPPpb2oK8klVuvP/z/15qqnWQh6Q+1VS8S7hOyqbzRM
-	 fg1IQK+NLVrN4wbuvnNWyS/vNGvkTF/DB6JKePNA93wSHvOiYg/w6F6ExaBlULmTHVvod
-	 saQAkBUpVwgxJIrq9s0C9l3WULTXIzwsPvsnI4Kg0yCYWSsj97nacJ/9Rz6L7DBVM0g==
+	t=1798132579;
+	b=DOzhoABxRvt/Q4h0lTrPYeDpBt+75MSaAitRf2kn+uzJIP6ZrPbDbnlVsKBDVK99Ndy3
+	 +oe6Lt9/aOt1pJXaEm98ULx3wirsmuPe15RGTXlmf90VIivjg2+wi1hW98zkZCIpR7qIv
+	 1mRnJlMsfuXc6crFeIU++bBRtLSTpQvWSlnt7tlyuZ6XTV/HTx3aWwZb4KSJnF+84g2F7
+	 JJyqF6Uazlqu/1MYWgqngFe+Om9Zs+S1kQv3Y16Ee/aYIholIAu+QD7pLzF03bgAJkJ94
+	 8vdjSwt+SkH8DagZtKidU401My6knA6WzKPccBZhgMJowBGAU6GLykw2gQMR9I7CahQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798132582;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XB4698yuhdpr79YO0ajb1ug7+kMPpdjERxaybozyiYU=;
-	b=MPT9Z4kcJjXZCZI8ISa2nSCfiVjoSRXDfOvHBz+xxMm9nmth+OqGN2hH69XANh5SWjGl
-	 H/WfQKMJEDN2AeBie/LWFKoVNJ8krk89U4NMZ6DJTpdC8rHezeppPwlbcpfqypGMC/joN
-	 /FkSbtbLh7I+ccV2I1qSiHnc6xmvONi/sYFMFWoWmURMskIpYc1HL/huDtgAXp6KRn+H8
-	 XNn76AMpgMKttmfeVNhJfLM4vqPgOo0JaL5S/GD2ofbhoJ7feQznlDVrJlswmC0AcBz+L
-	 Bt+iRfsCALssjpsxSKmcjRa+Rem20yn0QmEd+4tvsKkeCCLiP1Ndn2BYKYOQUeVCGAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798132579;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=9OzniWKjFEP8XanONml6tH4vGO/4BJzpGdG4aoIox9E=;
+	b=OUW87mh4VL1XUHD3N1O8meaY5lrYSMQBFTJQd9n5w8SzkB2zG2QXMJ85ZQpBKVJnRPms
+	 AnbTkC45FRtNvdpOy7LVBux3ponIQJE4dQxfg/VnWa8tMimvPMnMqsvIeI4dQga2/Isx/
+	 7Cj/XLVDHzXcYFSt1eTVt10XMgLRNj8LBYA78wC6i21knNodNSerLNevNl5qtchD2hjpw
+	 LkGzd4TcRMylKZpt1bTpDxGEq4Ae3IJp3C+w+UCcLORc28e2eeYBizJvtyecKQy5Dpnrt
+	 bH6oZGoCGv6puuF3afE0j2C89utRaMq7eR4Q9LSYCgSfoU8ZGqGR/sAk/bSJAkemiSw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wrm+n9qE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52F07606A6A1;
-	Thu, 24 Dec 2026 17:16:22 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wrm+n9qE
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798132582;
-	b=rUhDbXLAGa6nA2iAwHBE+sdj9EbXLojqW4fCsaf8FKtkTiek4ZiYVnO/JR4UvEGOy0xO
-	 0cJm2NjNyMXUZkaSxYp+6QHuqGnCrtyKnSkxdC/DRCbUW3PJHLTKgAhHCrs+ICd0C5WGc
-	 qao0UWGOIFZIBPh3O44YMxmLWtCdrTrFcNa59KklNEqpeztm/SgoJNnJE7PdRvZYP+VSh
-	 kSmrmDNHtqANqwe8zxbBFHhG11P2IxJQ0f9Xb8H1xXYwrtQLdtgQv4DMqpmGwvZgqjJUd
-	 ex1kPqTulFs3ALGRlxgutfMUnxYAmm84yL+qMSVgA/40X5A3cwDAqrP/nkI2xw2w+pQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798132582;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XB4698yuhdpr79YO0ajb1ug7+kMPpdjERxaybozyiYU=;
-	b=0wEFMw2jEKIDb/IxKFAfAejQoxBgn081iB6INovDTAFyj1rc0XCXzKtSwGQ+yzILcW6S
-	 Vio+DfkfwDsIrps9vJFlVmxiS+C50n/bKTa8aSrF5peFsEfbi+lA6GcHIQQmhKgDwfzWc
-	 f9Vp2x6Ieskymerr7MV6ZuJa1MGXw/Xe2QPAXB0BlULpegxXz2OGmEWlAnlZHaqGScbHU
-	 GSsPLStCMqSXsfLfIqAJZD48xTaVtgG2rp2iYdyObZ44rThR3BJDH7W0Tl3GOnOR4iZSu
-	 n1PX0a75zHaESvbQQfY4mnOHtwplZ6/+jCPdqPUc0ZMBthbHSN2X5hA8UMC4vnn3PnQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PR8mwZRg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6E7C91F000E7;
-	Thu, 24 Dec 2026 17:16:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798132582;
-	bh=XB4698yuhdpr79YO0ajb1ug7+kMPpdjERxaybozyiYU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Wrm+n9qEXGnV5kPOGIXSdAGxmOL/guNl2gHjxYAZJGeFXgZp8YTF5o+gio5WRjQMW
-	 FuQTjZJKKd8ydo5lB0pjEhgPEzJxJHXgfLzVmBlgQb+dP+MfaL+U2SFAlhtX4TmRaG
-	 lRcTjfdSi0WnvVN027RfidRKUmQOwroG46MPkkeO4w87VOqf2J20yNpjBsYOo1IQpJ
-	 IvqG5IWCRIASR5dE/p4V4FGhCkUgGeoJm+p9RfozDj1fSySMiZpPHxqMjskPt8GdcF
-	 GRJxK/7V/npb28zVdwtzjC4l/9kXcwAAOn6Zg8UniPqYBJV8vaupbT8754qLQYMVZR
-	 Mgl4s/6gmfwSg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id F15D057636;
-	Thu, 24 Dec 2026 17:16:19 +0000 (UTC)
-From: Nizat Mikayilli via B4 Relay <devnull+nacht.dxdmail.cc@kernel.org>
-Date: Thu, 24 Dec 2026 18:16:18 +0100
-Subject: [PATCH v2 4/5] Input: s6sy761 - move chip differences into
- per-chip data
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69400606A336
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 17:16:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69400606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PR8mwZRg
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b413d04c93so1795212a91.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 09:16:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798132579; cv=none;
+        d=google.com; s=arc-20260327;
+        b=iWTvbjbTBY+UHEly7W1upXRlUpAmhjX6VNeDeq5dG/C06n12Z1ZVb09wrPcNnFtTDv
+         7bbEAmAMo/1AWktfVgU1FNkkJRCk6keQ766e9pdStM3RwqVKGID8xYIFpKWCjKl6ha3s
+         4MhTZFf3a6QQe1tYjg/wUFXtCfEOWl4sJzhaWbFr38nsqBYg68YjEwUwhqUPb6ItOi6P
+         n7ybgFZfY8waJKK6/SghrObAmgBvT1QCv+xbu9aTXmKvj0VoKDdUSNRuo5Synwi6fnhS
+         Guxc6paBseQ/+XQHqeFVxxf+ZQg0cy5JJBewtyFP9JQk+zNyFpOp3PnusNdbN5WMllAK
+         mFvQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=9OzniWKjFEP8XanONml6tH4vGO/4BJzpGdG4aoIox9E=;
+        fh=ztA/WbHpXbTmlozu81vCLuml2cVGBCSN22hvrzZHEdQ=;
+        b=hHUB2My2xCO2XTlXOsAei/CDZiho9zhVi/6/BVAO9viO6IweriXGFKfORYg6J+Kzor
+         s/eMg8jNGH8hb86HD8UWQ/5buWOCboGa191sD3KB+BUKU4hmsnaFSD0wgewTyizoYQ25
+         JaVJnEqoDu8j2NTm2W/vL7ZmlglcG16dEkQGOqjLCXXKuS2yP5a0XLuosRQszBBa+Bii
+         cxuxawGdVNXdygw+q989Yg2T2XZS1AzKIBaN/PGj6noz8OeDRmBZ8cnEqAtNbSL0EuUX
+         ggnfYROZ6wHS+hw7QXGH2z8L5emlmpsob0W/pYKbbEbXBIoBBgEMEZ4/Y5ZE/XfNJ0dl
+         vx1g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798132579; x=1798737379; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9OzniWKjFEP8XanONml6tH4vGO/4BJzpGdG4aoIox9E=;
+        b=PR8mwZRgu5fAkQjCFgBazbzqupKuBru8w2vsTHv5SbMRQNOgAOpSKqj8M/DZuSoCec
+         V5xnTDOsW+HuSVFQzKOAeRi9ADCDB1+vVqWGL/6jdhbc8K63Fcy7KHZrwoiEK4dkhV2f
+         wO1zLQ2m7sqi2k6IhufTCgvxk4JeG+y6iLSFIe8hzrlnxr+GB6LO3lJA13gXYTqD9Hs3
+         L3XF9+xzR8Vwji1UEr4foKik12TLSUh6daOC73SQWkCZL/cD6/dx8kjAajS7V8fRlk0z
+         pG1z7beTFVkMCdxqdxTAVs2p8dZsDBOhaDivvXMqohvd2Hc5ZXvEqGafGLYwSBn5vihZ
+         gkjQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798132579; x=1798737379;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=9OzniWKjFEP8XanONml6tH4vGO/4BJzpGdG4aoIox9E=;
+        b=jH57XdFxBeANbVJpinhUpDSZlbRyLMbyo+dUobnafyhDubD1aaT4y5bwcSrl+y30cq
+         kTDZb7bmwrNazd7khctblmPTcgDf69dFMbTyzZwjzsLF89c4dEVHbqK4u+1txt6u1Gdn
+         0AQYPSqPTOsaBcasVfVP1H09u0/O0ifXROEwPNGzjR7Jvi1jhssC3Eh3qYt2iZomw0as
+         ro/XhMY4nMWoLApCVqdesdyX4A09GbQPMFYqBxQf9YQZhjHnWIVmixDxLcpwFeuz10Jg
+         M0H0xtvbEBqGrGlnPaBV4xcuv3E8M6YXlwqKqwlAWqnWJrYpQCH0tfm2H6WBgKib//c2
+         UhNA==
+X-Forwarded-Encrypted: i=1; AL+hErEvEEflC0FasptOj6x96ZbjwglJezut4vxH65plvzZxU4fckndjAp2E9ecAfZTKRl6MdCtO8PJ80S6ctMI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGhETOd143XKQvDjWKFAjK6L1Z+vj1rF0pWkz/r0w1Y1XFxp3a8
+	3/t/vQZN4+4wmpSLefef/fZguJVY6PllqqSahkBZoELkgmIrjIZDiPOv4+nnzf5wdJeXlEwIfWv
+	AOczEBvJ1ChD+Klgk6dliLEvOhZe/ktY=
+X-Gm-Gg: AZFdTZdRmALX2Jmu822JDQUBFub3rRyGwg2aKqD/uKSNtCmYerGIoaVUiY3WLIbsr9i
+	GRaWhBlMnZBsOXkr1Ggw6j89obAgEtimtibt9g8n0+Il8bEG060I9oeW4OpPy2TfExt4b2VRPDi
+	/PPjOz9d3J+3iFdP+7G24WjhU9k0l3BaFI+yExm7wESwc7pqc5EHiFstt6tpA7mANksycQ//Jpx
+	Yd1gp2SnL1/yo5EZ/L5UwQFScs1v+eil8T9ihTwy4mKSIIYrud/ezaDC9IeoWRoER8JY50JmmPL
+	4D+WNbIwrkZlV7L8AH8W5l3fB9kzLGl3II4vFeisQJ9i6q51ua7Zk2HXBjrv8/pzHxabiX3ExAL
+	qI+Xl9N5xA9xakBpoSvW+XsgABEd5QaWULNEZAznsZXzkA2B1tGrboigrJ0sr10hJSdswm6zUV7
+	x6y5eyJF/HvwzJTl0dekYn+TlxxXkEWjaxzVQ=
+X-Received: by 2002:a17:90b:17c2:b0:3bb:9469:3fa3 with SMTP id
+ 98e67ed59e1d1-3bbbb44e530mr9448083a91.11.1798132578682; Thu, 24 Dec 2026
+ 09:16:18 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,339 +104,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-b4-s6sy761-fts1ba90a-v2-4-f6aa24a08f4d@dxdmail.cc>
-References: <20261224-b4-s6sy761-fts1ba90a-v2-0-f6aa24a08f4d@dxdmail.cc>
-In-Reply-To: <20261224-b4-s6sy761-fts1ba90a-v2-0-f6aa24a08f4d@dxdmail.cc>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
- Henrik Rydberg <rydberg@bitmath.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
- Andi Shyti <andi@etezian.org>
-Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org, David Heidelberg <david@ixit.cz>, 
- Paul Menzel <pmenzel@molgen.mpg.de>, 
- Lukas Timmermann <foss@timmermann.space>, 
- Nizat Mikayilli <nacht@dxdmail.cc>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798132576; l=9015;
- i=nacht@dxdmail.cc; s=20261004; h=from:subject:message-id;
- bh=0e046gGGDL5aQEm0O3rB1e2MMlGZgXcGj15kfH7FV0k=;
- b=6iSF16TSPJ4NYff/ILRH5numKRh3hmwN0kFn0Z6tE+CpS+64EbxTdt9Mb/o1AWR4wTybOb8jd
- 6C0fS82E0GUD8xbicBP4C0Wv+CQ+8AgX20pBIXPunxhEGXVYnkT790Y
-X-Developer-Key: i=nacht@dxdmail.cc; a=ed25519;
- pk=Kay3P3pOJq5klUD+0/I8QX8JGOh0CeQXEwRVv7CMm4k=
-X-Endpoint-Received: by B4 Relay for nacht@dxdmail.cc/20261004 with
- auth_id=1111
-X-Original-From: Nizat Mikayilli <nacht@dxdmail.cc>
-Reply-To: nacht@dxdmail.cc
-Content-Transfer-Encoding: 7bit
+References: <20261210182619.377618-1-pmazzini@gmail.com> <CAL_Jsq+ZMV6XK6auQ=PjOm+RCycWPqm-_MSiWB7kEz_7S_gMsQ@mail.gmail.com>
+In-Reply-To: <CAL_Jsq+ZMV6XK6auQ=PjOm+RCycWPqm-_MSiWB7kEz_7S_gMsQ@mail.gmail.com>
+From: Pablo Mazzini <pmazzini@gmail.com>
+Date: Thu, 24 Dec 2026 17:15:50 +0000
+X-Gm-Features: Aa3M54rjM0FH9d6pBKpupYO2_r_4sKchJMFpRlUjemk_oymFSNVMVB3YVA3BRfc
+Message-ID: <CAAxh=js=o_fA7PaOoxkW+w9VwRtv34gRL05N1QorKbJbPh8obw@mail.gmail.com>
+Subject: Re: [PATCH RESEND v5 0/3] pinctrl: sunxi: number the IRQ banks from
+ the first one that has IRQs
+To: Rob Herring <robh@kernel.org>
+Cc: Linus Walleij <linusw@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	Andre Przywara <andre.przywara@arm.com>, "Alastair D'Silva" <alastair@d-silva.org>, 
+	Norman Herms <dockseed@proton.me>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-From: Nizat Mikayilli <nacht@dxdmail.cc>
+Hi Rob,
 
-Put what differs between controllers speaking this protocol into
-per-chip data, to prepare for adding the ST FTS1BA90A.
+On Thu, Dec 24, 2026 at 1:39 PM Rob Herring <robh@kernel.org> wrote:
+> There's warnings in linux-next related to this or something else that went in:
+> [... quoted warnings ...]
+> Please investigate and fix.
 
-No functional change intended.
+This is a merge problem in the pinctrl tree, not the patches. The
+current for-next merge, 0ddc3f619a63, resolved the conflict between this
+series (fixes) and the V861 binding (devel) with the old file, dropping
+both changes.
 
-Signed-off-by: Nizat Mikayilli <nacht@dxdmail.cc>
----
- drivers/input/touchscreen/s6sy761.c | 133 +++++++++++++++++++++++++++---------
- 1 file changed, 99 insertions(+), 34 deletions(-)
+Linus, the file from your earlier for-next, 38ba73aad949, is right; with
+it, dtbs_check is clean.
 
-diff --git a/drivers/input/touchscreen/s6sy761.c b/drivers/input/touchscreen/s6sy761.c
-index 3c9f877d94ff..57573560103f 100644
---- a/drivers/input/touchscreen/s6sy761.c
-+++ b/drivers/input/touchscreen/s6sy761.c
-@@ -99,6 +99,7 @@ enum s6sy761_regulators {
- };
- 
- struct s6sy761_data {
-+	const struct s6sy761_chip_data *chip;
- 	struct i2c_client *client;
- 	struct regulator_bulk_data regulators[2];
- 	struct input_dev *input;
-@@ -112,6 +113,19 @@ struct s6sy761_data {
- 	bool powered_up;
- };
- 
-+struct s6sy761_chip_data {
-+	int (*boot)(struct s6sy761_data *sdata);
-+	int (*set_sense)(struct s6sy761_data *sdata, bool enable);
-+	u16 touch_function;
-+	u8 event_size;
-+	u8 first_tid;
-+	u8 devid_cmd;
-+	u8 devid_size;
-+	u8 devid_offset;
-+	bool has_fw_integrity;
-+	bool has_app_mode;
-+};
-+
- /*
-  * We can't simply use i2c_smbus_read_i2c_block_data because we
-  * need to read more than 255 bytes
-@@ -128,8 +142,8 @@ static int s6sy761_read_events(struct s6sy761_data *sdata, u16 n_events)
- 		{
- 			.addr	= sdata->client->addr,
- 			.flags	= I2C_M_RD,
--			.len	= (n_events * S6SY761_EVENT_SIZE),
--			.buf	= sdata->data + S6SY761_EVENT_SIZE,
-+			.len	= (n_events * sdata->chip->event_size),
-+			.buf	= sdata->data + sdata->chip->event_size,
- 		},
- 	};
- 	int ret;
-@@ -175,10 +189,11 @@ static void s6sy761_handle_coordinates(struct s6sy761_data *sdata, u8 *event)
- 	u8 tid;
- 	u8 touch_state;
- 
--	if (unlikely(!(event[0] & S6SY761_MASK_TID)))
-+	tid = (event[0] & S6SY761_MASK_TID) >> 2;
-+	if (unlikely(tid < sdata->chip->first_tid))
- 		return;
- 
--	tid = ((event[0] & S6SY761_MASK_TID) >> 2) - 1;
-+	tid -= sdata->chip->first_tid;
- 	touch_state = (event[0] & S6SY761_MASK_TOUCH_STATE) >> 6;
- 
- 	switch (touch_state) {
-@@ -200,7 +215,7 @@ static void s6sy761_handle_events(struct s6sy761_data *sdata, u8 n_events)
- 	int i;
- 
- 	for (i = 0; i < n_events; i++) {
--		u8 *event = &sdata->data[i * S6SY761_EVENT_SIZE];
-+		u8 *event = &sdata->data[i * sdata->chip->event_size];
- 		u8 event_id = event[0] & S6SY761_MASK_EID;
- 
- 		if (!event[0])
-@@ -229,7 +244,7 @@ static irqreturn_t s6sy761_irq_handler(int irq, void *dev)
- 
- 	ret = i2c_smbus_read_i2c_block_data(sdata->client,
- 					    S6SY761_READ_ONE_EVENT,
--					    S6SY761_EVENT_SIZE,
-+					    sdata->chip->event_size,
- 					    sdata->data);
- 	if (ret < 0) {
- 		dev_err(&sdata->client->dev, "failed to read events\n");
-@@ -256,11 +271,18 @@ static irqreturn_t s6sy761_irq_handler(int irq, void *dev)
- 	return IRQ_HANDLED;
- }
- 
-+static int s6sy761_set_sense(struct s6sy761_data *sdata, bool enable)
-+{
-+	u8 cmd = enable ? S6SY761_SENSE_ON : S6SY761_SENSE_OFF;
-+
-+	return i2c_smbus_write_byte(sdata->client, cmd);
-+}
-+
- static int s6sy761_input_open(struct input_dev *dev)
- {
- 	struct s6sy761_data *sdata = input_get_drvdata(dev);
- 
--	return i2c_smbus_write_byte(sdata->client, S6SY761_SENSE_ON);
-+	return sdata->chip->set_sense(sdata, true);
- }
- 
- static void s6sy761_input_close(struct input_dev *dev)
-@@ -268,7 +290,7 @@ static void s6sy761_input_close(struct input_dev *dev)
- 	struct s6sy761_data *sdata = input_get_drvdata(dev);
- 	int ret;
- 
--	ret = i2c_smbus_write_byte(sdata->client, S6SY761_SENSE_OFF);
-+	ret = sdata->chip->set_sense(sdata, false);
- 	if (ret)
- 		dev_err(&sdata->client->dev, "failed to turn off sensing\n");
- }
-@@ -289,50 +311,68 @@ static struct attribute *s6sy761_sysfs_attrs[] = {
- };
- ATTRIBUTE_GROUPS(s6sy761_sysfs);
- 
--static int s6sy761_power_on(struct s6sy761_data *sdata)
-+static int s6sy761_boot_complete(struct s6sy761_data *sdata)
- {
- 	u8 buffer[S6SY761_EVENT_SIZE];
- 	u8 event;
- 	int ret;
- 
--	ret = regulator_bulk_enable(ARRAY_SIZE(sdata->regulators),
--				    sdata->regulators);
--	if (ret)
--		return ret;
--
--	msleep(140);
--
--	/* double check whether the touch is functional */
- 	ret = i2c_smbus_read_i2c_block_data(sdata->client,
- 					    S6SY761_READ_ONE_EVENT,
--					    S6SY761_EVENT_SIZE,
-+					    sdata->chip->event_size,
- 					    buffer);
- 	if (ret < 0)
--		goto err_disable_regulators;
-+		return ret;
- 
- 	event = (buffer[0] >> 2) & 0xf;
- 
- 	if ((event != S6SY761_EVENT_INFO &&
- 	     event != S6SY761_EVENT_VENDOR_INFO) ||
--	    buffer[1] != S6SY761_INFO_BOOT_COMPLETE) {
--		ret = -ENODEV;
--		goto err_disable_regulators;
--	}
-+	    buffer[1] != S6SY761_INFO_BOOT_COMPLETE)
-+		return -ENODEV;
-+
-+	return 0;
-+}
-+
-+static int s6sy761_boot(struct s6sy761_data *sdata)
-+{
-+	int ret;
-+
-+	msleep(140);
-+
-+	/* double check whether the touch is functional */
-+	ret = s6sy761_boot_complete(sdata);
-+	if (ret)
-+		return ret;
- 
- 	ret = i2c_smbus_read_byte_data(sdata->client, S6SY761_BOOT_STATUS);
- 	if (ret < 0)
--		goto err_disable_regulators;
-+		return ret;
- 
- 	/* for some reasons the device might be stuck in the bootloader */
--	if (ret != S6SY761_BS_APPLICATION) {
--		ret = -ENODEV;
-+	if (ret != S6SY761_BS_APPLICATION)
-+		return -ENODEV;
-+
-+	return 0;
-+}
-+
-+static int s6sy761_power_on(struct s6sy761_data *sdata)
-+{
-+	int ret;
-+
-+	ret = regulator_bulk_enable(ARRAY_SIZE(sdata->regulators),
-+				    sdata->regulators);
-+	if (ret)
-+		return ret;
-+
-+	ret = sdata->chip->boot(sdata);
-+	if (ret)
- 		goto err_disable_regulators;
--	}
- 
- 	/* enable touch functionality */
- 	ret = i2c_smbus_write_word_data(sdata->client,
- 					S6SY761_TOUCH_FUNCTION,
--					S6SY761_MASK_TOUCH);
-+					sdata->chip->touch_function);
- 	if (ret)
- 		goto err_disable_regulators;
- 
-@@ -356,13 +396,13 @@ static int s6sy761_hw_init(struct s6sy761_data *sdata,
- 		return ret;
- 
- 	ret = i2c_smbus_read_i2c_block_data(sdata->client,
--					    S6SY761_DEVICE_ID,
--					    S6SY761_DEVID_SIZE,
-+					    sdata->chip->devid_cmd,
-+					    sdata->chip->devid_size,
- 					    buffer);
- 	if (ret < 0)
- 		return ret;
- 
--	sdata->devid = get_unaligned_be16(buffer + 1);
-+	sdata->devid = get_unaligned_be16(buffer + sdata->chip->devid_offset);
- 
- 	ret = i2c_smbus_read_i2c_block_data(sdata->client,
- 					    S6SY761_PANEL_INFO,
-@@ -377,6 +417,9 @@ static int s6sy761_hw_init(struct s6sy761_data *sdata,
- 	/* if no tx channels defined, at least keep one */
- 	sdata->tx_channel = max_t(u8, buffer[8], 1);
- 
-+	if (!sdata->chip->has_fw_integrity)
-+		return 0;
-+
- 	ret = i2c_smbus_read_byte_data(sdata->client,
- 				       S6SY761_FIRMWARE_INTEGRITY);
- 	if (ret < 0)
-@@ -415,6 +458,9 @@ static int s6sy761_probe(struct i2c_client *client)
- 
- 	i2c_set_clientdata(client, sdata);
- 	sdata->client = client;
-+	sdata->chip = i2c_get_match_data(client);
-+	if (!sdata->chip)
-+		return -EINVAL;
- 
- 	sdata->regulators[S6SY761_REGULATOR_VDD].supply = "vdd";
- 	sdata->regulators[S6SY761_REGULATOR_AVDD].supply = "avdd";
-@@ -486,6 +532,9 @@ static int s6sy761_runtime_suspend(struct device *dev)
- {
- 	struct s6sy761_data *sdata = dev_get_drvdata(dev);
- 
-+	if (!sdata->chip->has_app_mode)
-+		return 0;
-+
- 	return i2c_smbus_write_byte_data(sdata->client,
- 				S6SY761_APPLICATION_MODE, S6SY761_APP_SLEEP);
- }
-@@ -494,6 +543,9 @@ static int s6sy761_runtime_resume(struct device *dev)
- {
- 	struct s6sy761_data *sdata = dev_get_drvdata(dev);
- 
-+	if (!sdata->chip->has_app_mode)
-+		return 0;
-+
- 	return i2c_smbus_write_byte_data(sdata->client,
- 				S6SY761_APPLICATION_MODE, S6SY761_APP_NORMAL);
- }
-@@ -517,7 +569,7 @@ static int s6sy761_restore_sense(struct s6sy761_data *sdata)
- 	if (!input_device_enabled(sdata->input))
- 		return 0;
- 
--	return i2c_smbus_write_byte(sdata->client, S6SY761_SENSE_ON);
-+	return sdata->chip->set_sense(sdata, true);
- }
- 
- static int s6sy761_resume(struct device *dev)
-@@ -547,16 +599,29 @@ static const struct dev_pm_ops s6sy761_pm_ops = {
- 	RUNTIME_PM_OPS(s6sy761_runtime_suspend, s6sy761_runtime_resume, NULL)
- };
- 
-+static const struct s6sy761_chip_data s6sy761_chip = {
-+	.boot		= s6sy761_boot,
-+	.set_sense	= s6sy761_set_sense,
-+	.touch_function	= S6SY761_MASK_TOUCH,
-+	.event_size	= S6SY761_EVENT_SIZE,
-+	.first_tid	= 1,
-+	.devid_cmd	= S6SY761_DEVICE_ID,
-+	.devid_size	= S6SY761_DEVID_SIZE,
-+	.devid_offset	= 1,
-+	.has_fw_integrity = true,
-+	.has_app_mode	= true,
-+};
-+
- #ifdef CONFIG_OF
- static const struct of_device_id s6sy761_of_match[] = {
--	{ .compatible = "samsung,s6sy761", },
-+	{ .compatible = "samsung,s6sy761", .data = &s6sy761_chip },
- 	{ },
- };
- MODULE_DEVICE_TABLE(of, s6sy761_of_match);
- #endif
- 
- static const struct i2c_device_id s6sy761_id[] = {
--	{ .name = "s6sy761" },
-+	{ .name = "s6sy761", .driver_data = (kernel_ulong_t)&s6sy761_chip },
- 	{ }
- };
- MODULE_DEVICE_TABLE(i2c, s6sy761_id);
-
--- 
-2.56.1
-
-
+Thanks,
+Pablo
