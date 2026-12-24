@@ -1,52 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798094379;
-	b=dDGVrKmt6lHwumJZ911h3Ch2yWPfLjqRHFwnGVBY3nxo2haFsCdC4Zv21djP/KTy6OA9
-	 ViCTIng7XI/z77s0eFrQR58WDQa5GRzAzcaWmUUUwyLXaGcDwxZFI7iiVw4wYtrETapZ4
-	 M2WQhTaSKPI0jhFPYpjrBAo97QLh1ZPb9y9pd4tU0VdmAgwbb/YYR3uM24g6qU4CdwFhJ
-	 27PMmgQ57fZc6ga8FShJtPMNz2W7jZrWeg2VdR+QssKehxNRgHgkVQk4PVAqzCFsW9UMk
-	 PZqiFyAjpXxuJ0C8OGLiEfnRUwT4Ro64nnEne/WzkUvBrVdldszZRJ7y4yx7ZE560+Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798094379;
-	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
-	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
-	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=0VBldsbn31vxpQEQFZPiBUDREqb/6diTv1bWYYxLNNo=;
-	b=c7vhkZcqRYpw/tBapoF6DOjgGjGHwOCDUergY+WdPkC7Sq5JAb6c9AMZHnjggtTwmd2I
-	 yQJ/4LSXTJOKMy0Hia2iLH4jUzAG8OcRvkAbbg1xJfwXKLRL8c/3pgyLzOR8sofsHablJ
-	 RhgUi7UxWiswWd+LO5MnAsQrXbTBtFC1IfGM8zDzP1GCMrb9dLot694pSvP99UZXfcqQM
-	 VufWInXMAGe4LNaW6nDhytjOaZbr9RTy+i5CeEBSTaNdxW9RSHx4TuLj6mb5w4hGRGVAb
-	 IFpeRhfPmRxAW71bXBDPnd0SA7VTw++v5Z9FrNND+Yamk1St0+TH67cAJ5+L5aXBjKQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E0D28606A31F;
-	Thu, 24 Dec 2026 06:39:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0D28606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [10.20.42.62])
-	by gateway (Coremail) with SMTP id _____8BxrtAovixrYcYrAA--.25680S3;
-	Thu, 24 Dec 2026 14:39:36 +0800 (CST)
-Received: from [127.0.0.1] (unknown [127.0.0.1])
-	by front1 (Coremail) with SMTP id qMiowJDxg8wlvixrtQ9BAA--.35064S2;
-	Thu, 24 Dec 2026 14:39:35 +0800 (CST)
-Subject: Re: [PATCH v2 4/4] LoongArch: KVM: Move page table walker out of lock
- in kvm_arch_flush_shadow_all()
-To: Tao Cui <cui.tao@linux.dev>, Huacai Chen <chenhuacai@kernel.org>
-Cc: WANG Xuerui <kernel@xen0n.name>, kvm@vger.kernel.org,
- loongarch@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261224011801.2691478-1-maobibo@loongson.cn>
- <20261224011801.2691478-5-maobibo@loongson.cn>
- <dd9f1ec8-f221-4094-8852-fe1ffc15aa0c@linux.dev>
-From: Bibo Mao <maobibo@loongson.cn>
-Message-ID: <1be0c174-1d66-55ce-3d0f-1d110c2e7b4a@loongson.cn>
-Date: Thu, 24 Dec 2026 14:40:42 +0800
-User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
- Thunderbird/68.7.0
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798094421;
+	b=iJWtmQJtmgOR55DrthX9mK54jOR6FlWQ1kX2AFRdMijsRUMFmY+30fwYAKnpzDgZ9qOF
+	 FoOxcKEvnSZOBBkJKomWWJd7v3T4JFwZvQhfsUIPjC1+j434kSkzkQdaccK56N5FJgByp
+	 +nfVdL1fIKeTC6E37UkRCWwBcN0yHrqrvzFruZrSqOnT++ldG0A2te4GcLNPZBwzyKwtV
+	 wx9YBjWMBFUDd47lqtuOu4iNTqbiHJtthEzm1bsZzGx2Eh3e5t5hkFmUIpNVDeaFx7MmP
+	 xLb5aw+Nt9qfHn+3bqao1Ceramc9JT+BmtPSF1e0QbvCq7AUfZ9tLfG4oV3ByJpBsYQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798094421;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=0iFhnZBESgbW8sslJzTlw3oEKqwvB3ogSwR1oElR0CM=;
+	b=JL0pkpiP5j5EEXwAZ5mD811syv+rmkvxldJlTB28VNpqobkq46IBgjjnLYac9ZvYjT+c
+	 zyuWjG8XH0FC0QLH2EtpizhyDyNHlOwjkyTzqteblgpn5bgjjlGfTVKB2dLhsn2SHfGtU
+	 C9jkvW30185yw+2+HMzTeMu1K52lLVUQ/uBtHey3WMXd6EHNE6+BZAclmlKmGoAb7lDW8
+	 y446aVmc8KR+v1NmRNDx6Kocepxrl8rRnbP+QsUatU39irz2IGSZzRamaf3g5xTZ3Ykng
+	 2iBcHShi/wn+pyEz8PEXw16Hbknx3IpZbl07ZmTfg18exnerNng86jeSt0URVHzRfgg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=byxiUh8y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07704606A31F;
+	Thu, 24 Dec 2026 06:40:20 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=byxiUh8y
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798094420;
+	b=NVot//uNs6+AISjyWplnjXfIKcPmBkv8A8vDXUVMRh6exSaWUQ//uohBB66Arr2aXlAY
+	 z+Gt6pR+Df5HMOffd7J1wkEslKzzgeyNLL9ldOiWXUEOSuLYZX3lEi79ATrQv7XWirY0S
+	 9slKqo8ZMFaG5TlX1xeAHNPmYt6Ilf7USYW0RJMr7EvrvU4VMittfXt4bZJAPFdfdW4b8
+	 kkY832cYxyYTMeZ45oJILL/6kmfuSswne2YC60H/vlRVCKjbpOPd2nr4Dz8215RZ9hF1Y
+	 kzFosvAKPa/wzo9ELh+UNb2El5QMemcxoIfB1iQFE4eNQnY3atGHDE2mRj90pgJ8W4g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798094420;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=0iFhnZBESgbW8sslJzTlw3oEKqwvB3ogSwR1oElR0CM=;
+	b=r551RHqNfKOlZQojsP9ulN93lYvQSO02R0vKUsQJivz4n2iQY5jHVOW2jxVpvi5cJn2p
+	 ve5I/20pGI8HhSjfBc3dFDxRgxCYJzo52Y6tvc6ifs9lSu1c6YoSbnBqbnxKTl48wKM9/
+	 mscpKRlKXFXeuyhrs6JT+JR2THN93RhTHFqx8E+Erx323cbXMULBaK1bLR0zwOHEGyFsz
+	 s6wGLmt33oaK0VmQ7dxX/6GN8Y68dqyii9VcLML5wGSN2XnuISb6d+/W8C/ShZ27I4J+o
+	 IRR202IQzuecvRckJwM8SPFvs32I8DavnOtpEIbqWXWCsGSGxNZDFuGq1JYxGOIUp4w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 14D881F000D9;
+	Thu, 24 Dec 2026 06:40:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798094420;
+	bh=0iFhnZBESgbW8sslJzTlw3oEKqwvB3ogSwR1oElR0CM=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=byxiUh8yLEifklUgG1cuhphbE1gohXGRHNUzXv7mWlvnyWcn5DWHdL3gvb/k02M3e
+	 tZlRnoiAt0FAhJ2XebhNlhIXUJqypZ0PeL5lp4kvaeEKU/R7vj5MV9LI25yHfDnZC9
+	 tLRz4KEjlUxM0BR+9cRaNQOlMM7AWO4Nf8nU+jxqmbAU2/eZO8R2ilMO1jDjPce9fO
+	 cGb6SSUUhoZCkP6y2zf7RPp6uVqtm8sa5/7JDOUQkhI2Lp+juvnZ41KJYjsvcCnzUT
+	 pX/2BeGvUoelp+XJb9FJkP9y92RY3vJJaBYH6BsACZ2UElhgrjLzjTpC1skoJd3Kju
+	 JHPGUKiyVA81w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6D60A573B5;
+	Thu, 24 Dec 2026 06:40:19 +0000 (UTC)
+From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
+Subject: [PATCH v8 0/2] thermal: Add support A9
+Date: Thu, 24 Dec 2026 06:40:04 +0000
+Message-Id: <20261224-a9-thermal-v8-0-a29f54d8c6b9@amlogic.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,63 +83,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <dd9f1ec8-f221-4094-8852-fe1ffc15aa0c@linux.dev>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJDxg8wlvixrtQ9BAA--.35064S2
-X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
-X-Coremail-Antispam: 1Uk129KBj9xXoWrKr47Cw4fCFy8uw13AFW8AFc_yoWDXrX_Z3
-	9YvrWkWw4Utw4IyF4aywn7AFW7Kw4UuF9rXFWxZr1IvFy3Ja9rJF4IgrZ5C3WxGFWfCrn3
-	Cry5W34jkwnFvosvyTuYvTs0mTUanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUj1kv1TuYvT
-	s0mT0YCTnIWjqI5I8CrVACY4xI64kE6c02F40Ex7xfYxn0WfASr-VFAUDa7-sFnT9fnUUI
-	cSsGvfJTRUUUbaAYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E6xAIw20EY4v20x
-	vaj40_Wr0E3s1l1IIY67AEw4v_Jrv_JF1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
-	w2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
-	WUJVW8JwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
-	6r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27w
-	Aqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jrv_JF1lYx0Ex4A2jsIE
-	14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCYjI0SjxkI62AI1c
-	AE67vIY487MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMxCIbckI1I0E
-	14v26r126r1DMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4
-	CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1x
-	MIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF
-	4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsG
-	vfC2KfnxnUUI43ZEXa7IU8zwZ7UUUUU==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAEW+LGsC/2XRTWrDMBAF4KsEreuiGVl/XfUepQt5NIoFcVzsY
+ FqC7145lMbCyzfwPTSju5h5yjyLt9NdTLzkOY/XEtzLSVAfrmducixZoEQjrVRN8M2t52kIlyY
+ ZJE6Gg4ckCviaOOXvR9nHZ8l9nm/j9PPoXmCb/tUoua9ZoJFNtM5EZakL2r2H4TKeM73SOIita
+ MEndgAVxoJtjKRUB9D5cMRqh7HGqmDJNnRJ+RZYHXG7x7rC7fZsl8g77SkhHrF+Yg/1zrpg5zF
+ a7ywqhiM2/xgQXIXNtjNb5w2nZMgesd1hrD5tsQWTpEDl0kqTr/G6rr8GsSyvFAIAAA==
+X-Change-ID: 20260703-a9-thermal-f62cef6ea91f
+To: Guillaume La Roque <glaroque@baylibre.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-pm@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xianwei Zhao <xianwei.zhao@amlogic.com>, 
+ Conor Dooley <conor.dooley@microchip.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798094415; l=2641;
+ i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
+ bh=VovljA2FZd3/eokOi5awY1/XiVJzKVS65Ug4qebqkDg=;
+ b=JihN0DuPtxreHL3cIPRFnJnPde3OmMRP2F5693oXzqG3IbVIv2PrHbDFphDHAxT8n1CRhfvo0
+ a1OJscvV9VlDtGn0+VPhuod/0VBTaVCI/nxviIunIH9zpZSHRehsr4R
+X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
+ pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
+X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
+ auth_id=578
+X-Original-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
+Reply-To: xianwei.zhao@amlogic.com
 
+Document the thermal controller compatibles for the Amlogic A9 SoC
+And add driver support for the Amlogic A9 thermal controller.
 
+Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
+---
+Changes in v8:
+- Clamp negative and out-of-range temperature codes before applying bit masking, and use reset_temp to check reset configuration.
+- Link to v7: https://lore.kernel.org/r/20261223-a9-thermal-v7-0-c0caca5835c9@amlogic.com
 
-On 2026/12/24 下午1:48, Tao Cui wrote:
-> Hi, Bibo,
-> 
-> 在 2026/12/24 09:18, Bibo Mao 写道:
->> +	if (pgd) {
->> +		ctx.ops = kvm_flush_pte;
->> +		ctx.flag = _KVM_FLUSH_PGTABLE;
->> +		kvm_ptw_prepare(kvm, &ctx);
->> +		INIT_LIST_HEAD(&ctx.list);
->> +		kvm_ptw_top(pgd, 0, kvm->arch.gpa_size, &ctx);
->> +
->> +		free_page((unsigned long)pgd);
->> +	}
-> 
-> Since the PGD has already been detached, could we free the page
-> table pages directly instead of collecting them on ctx.list?
-> 
-> If we handle the mapping statistics separately, perhaps we could
-> also skip walking the individual leaf PTEs.
-yes, that is a good idea.
-Will add a new flag bit with ctx.flag to free the page immediately.
-> 
-> For large VMs, we could also consider calling cond_resched()
-> periodically, as arm64 does in stage2_destroy_range().
-will try to do this in next version, only that I am not sure whether 
-there is lock protection before calling kvm_arch_flush_shadow_all().
+Changes in v7:
+- Remove redundant descriptions "bindings".
+- Reuse existing register definitions and FIELD_PREP() for reboot time configuration.
+- Improve temperature code calculation and ensure hardware reset is disabled safely during thermal sensor setup and teardown.
+- Link to v6: https://lore.kernel.org/r/20261218-a9-thermal-v6-0-7e7896eff6c7@amlogic.com
 
-Regards
-Bibo Mao
-> 
-> Thanks,
-> Tao
-> 
+Changes in v6:
+- Bindings: rebase code, only add compatibles for A9.
+- Driver: rebase code, adapt the exit code, and modify reset_temp only support A9.
+- Link to v5: https://lore.kernel.org/r/20260910-a9-thermal-v5-0-892d798723e1@amlogic.com
+
+Changes in v5:
+- Check enable clock func returns and set the restart time of register separately.
+- Link to v4: https://lore.kernel.org/r/20260825-a9-thermal-v4-0-d8fc9859cf22@amlogic.com
+
+Changes in v4:
+- Fix type error in comit mesage, and set factor valid value. 
+- Link to v3: https://lore.kernel.org/r/20260821-a9-thermal-v3-0-0e7abf3941e3@amlogic.com
+
+Changes in v3:
+- Binding: add restrictive conditions for clock, and remove remove "amlogic,hw-reset-temp" property.
+- Driver: add private data reset_temp instead of get value from DTS.
+- Link to v2: https://lore.kernel.org/r/20260811-a9-thermal-v2-0-7ddc33b11b9a@amlogic.com
+
+Changes in v2:
+- Fix the spelling mistakes (clock-names) and reset-temp properties is visible to old chips.
+- Adjust the clock enable sequence in resume func and remove the clock disable in remove func.
+- Add the judgment on the divisor zero.
+- Add description of support for over-temperature reset for old chips in commit message.
+- Link to v1: https://lore.kernel.org/r/20260730-a9-thermal-v1-0-d786d37cba58@amlogic.com
+
+---
+Xianwei Zhao (2):
+      dt-bindings: thermal: amlogic: Add A9 thermal controller
+      thermal: amlogic: Add support for A9 thermal controller
+
+ .../bindings/thermal/amlogic,thermal.yaml          |  5 +-
+ drivers/thermal/amlogic_thermal.c                  | 94 ++++++++++++++++++++++
+ 2 files changed, 98 insertions(+), 1 deletion(-)
+---
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+change-id: 20260703-a9-thermal-f62cef6ea91f
+
+Best regards,
+-- 
+Xianwei Zhao <xianwei.zhao@amlogic.com>
+
 
