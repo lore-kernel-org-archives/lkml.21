@@ -1,46 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.76.5.236
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.143.121.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798096793;
-	b=TAJycfXXfBoQBIg5x839UH9Aj6/hyz4y8uZ8D8f61RRu1/vawfvT0W29KWlO46u+/cvB
-	 3mPFhBYXpmBQApvOk9JSEMh4TW2pC1fEWbSMEHyt6ViUSr0smBZa5GQPhu3Fy9U7N8Y4g
-	 fNXOKkMBQEVSELgXNmkgz7HjgEAmecttW0XkkP43k1AGC00ed5vU001SeRodriBRao7M9
-	 Xc6tb4GCaH0Q2PgGCP0e5fxtPN6qjziPc22NEBn3zBOUtNkntJU1+8wgLvnRmAknbWMoC
-	 WalvjzEgvyjbb4ME5oE3nAObnv001s/0sSAmHJ0X0tFEPGD65jOOOwTx0kikdlp7FNw==
+	t=1798096843;
+	b=Mf9c91BFwJpw1EmpwLcd6JiP2j9Iaf/bF3DIZzyX2HJyWOfJuZcQPCEcDfVbfyv/nzc4
+	 Wk8BVV1ACoyQV9ybcPyLa80wl/ohF/d+hsRh0thwoVvPLLzr1Wok3pgfTIfpjX09KRntS
+	 WCf2Sy2aUj5cWS5vhgx41TlkfqE2I4SngA4en4W+Sn7GTgvqJ6WS6mvtt7xd2YypGGnB3
+	 GW84B5sxUQyqpa+qI9uihk6d4tZd1sU3NUM9cp50S070ewbrAP/e+6YqrkUh2vkCFi6wn
+	 nLStzrx0wllwMAkAq6YQG2VB8FOZAhqwlQE8j4x670KCREqUMhwBoeXlED4eTBIByzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798096793;
-	h=DMARC-Filter:X-MD-Sfrom:X-MD-SrcIP:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:DKIM-Signature;
-	bh=9/W0W7E61ngklfX8wQLbfH8k13HM+5hXiX9ReiODcQg=;
-	b=Hl6ZJaZwhpOUktIqyq7GrRCLvGoH0hMA4VVnN+UOuOVDuZKohjY7qcTlkJpd1TvG/yfw
-	 +VobIJiKCogqPnN7Pi6Eb9ovEwQ3qnMl73PcQqgAAeIlYjr3b+ghv/ietoKpfXVz4mb72
-	 Uyc3AdeAdj/OMSRwC183PdiY9w/p5O5ylZ106Gs5wxz6UG7/1KCvXY7dS4WLQgk0YxacM
-	 UXUZo4c07nIBNkbvaEu/0dCnICNvb/eMdT4lbGpEbx+M6glE4Sikuot2uBdwtF/XCpKQb
-	 gORDaUsF0hLV8QK4ONdFuYbRvJACAGVTis69Um9YyTeSC6jqw1VpkSfMXsdLMMGAVYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798096843;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
+	 X-FangMail-Miltered:X-FangMail-Envelope:X-FangMail-Bounce-Flag:
+	 X-FangMail-Outinfo:X-CLEAN:Message-Id:X-Fangmail-Anti-Spam-Filtered:
+	 X-Fangmail-MID-QID;
+	bh=Niite2lRSwWsTaG3j7trvcbpx7zYSnEO1uk/9Gsdj4A=;
+	b=u48IRuWQkQMUqUa1Y9t/5vAmc/XqpXQh96epd0ZglMhYnp0b9U9pUD6vTUUY+DEvlsWu
+	 eKP60noLoeGVuZRkYHXcMB73L3JBp01q3wBty7lFy4Mrg+pNeweelEL8GEqWoAeRDlgT5
+	 TbdQD++DoPztqKPbtc3Bu4oLKEv3dLDMYXG851FAqLZKK4SvRnUWTUPyCxmZRi6QlHioH
+	 W3vBsCsvWG9m300cA7N1gv8pRqiDUTyQK+RYzLXbMRd1COK10YYYYWIn7K2Fz9vidavtc
+	 VtA+WhXAid+DzYPes10DIajK6/ZrazEYnAJbOMSREKkasWzfSSvlL3YRMzPHKlYKR4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baidu.com;
-	spf=pass smtp.mailfrom=baidu.com;
-	dkim=pass header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=VthmSEzc;
-	arc=none smtp.remote-ip=180.76.5.236
-Received: from outbound.baidu.com (outbound.baidu.com [180.76.5.236])
-	by smtp.subspace.kernel.org (Postfix) with SMTP id 322CC606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 07:19:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 322CC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=baidu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baidu.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=VthmSEzc
-X-MD-Sfrom: lirongqing@baidu.com
-X-MD-SrcIP: 172.31.50.47
-From: lirongqing <lirongqing@baidu.com>
-To: Marek Szyprowski <m.szyprowski@samsung.com>, Robin Murphy
-	<robin.murphy@arm.com>, <iommu@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>
-CC: Li RongQing <lirongqing@baidu.com>
-Subject: [PATCH] swiotlb: cache the CC platform flags for the map-time checks
-Date: Thu, 24 Dec 2026 15:19:41 +0800
-Message-ID: <20261224071941.1719-1-lirongqing@baidu.com>
-X-Mailer: git-send-email 2.17.1
+	dmarc=pass header.from=isoftstone.com;
+	spf=pass smtp.mailfrom=isoftstone.com;
+	arc=none smtp.remote-ip=219.143.121.9
+Received: from spam.isoftstone.com (smg.isoftstone.com [219.143.121.9])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9D3C606A320;
+	Thu, 24 Dec 2026 07:20:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9D3C606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=isoftstone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=isoftstone.com
+Received: from ldzh.. (unknown [221.226.109.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: dlzhangak@isoftstone.com)
+	by spam.isoftstone.com (FangMail) with ESMTPSA id 4jw0dC023Dz3jxb;
+	Thu, 24 Dec 2026 15:20:30 +0800 (CST)
+From: Daolong Zhang <dlzhangak@isoftstone.com>
+To: Ilya Dryomov <idryomov@gmail.com>,
+	Alex Markuze <amarkuze@redhat.com>,
+	Xiubo Li <xiubo.li@clyso.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Daolong Zhang <dlzhangak@isoftstone.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] ceph: do not clobber writeback error in ceph_fsync()
+Date: Thu, 24 Dec 2026 15:20:30 +0800
+X-Mailer: git-send-email 2.48.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -50,97 +60,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-ClientProxiedBy: bjhj-exc7.internal.baidu.com (172.31.3.17) To
- bjkjy-exc3.internal.baidu.com (172.31.50.47)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=baidu.com;
-	s=selector1; t=1798096789;
-	bh=9/W0W7E61ngklfX8wQLbfH8k13HM+5hXiX9ReiODcQg=;
-	h=From:To:CC:Subject:Date:Message-ID:Content-Type;
-	b=VthmSEzcjUF5UkVRPlep0Xm1l6m2GelYlmPAxuCQDwatOsHbeQdzu4f2eVsw0zPGo
-	 0kJmAvQmQe422fRFu5uuliK9U1FheEs4I7rsqFtTuEI245siOMLm2mxXRDdMU3Y6Tf
-	 CWUrQey1nsj74A7d+EyipkMqtgPBDYw5hPd/BZx2kNVzN98JtwlME5PaJTGoSIi8DS
-	 5y8+H7lJcxOZF8iX+o6CnMJrFu6KuSa3TviD/+NpOViKsVxbnYNT55bmKfeSjsKDXg
-	 Qh+iC8Y2hzqFIL5LKtzCm76+T+FQ9OUSjnVkgfIAm6hxJ8ESA//MJXoWi+mDa6qe+W
-	 0ur5losmz/sTg==
+Content-Transfer-Encoding: 8bit
+X-TLS: YES
+X-ENVELOPE-SENDER: dlzhangak@isoftstone.com
+X-SOURCE-IP: 221.226.109.28 unknown Thu, 24 Dec 2026 15:20:31 +0800
+X-FangMail-Miltered: at fangwg01 with ID 6B2CC7BE.002 by FangMail milter!
+X-FangMail-Envelope: 1798096831/4jw0dC023Dz3jxb/6B2CC7BE.002/221.226.109.28/[221.226.109.28]/ldzh../<dlzhangak@isoftstone.com>
+X-FangMail-Bounce-Flag: 1798096831.6B2CC7BE.002
+X-FangMail-Outinfo: 1798096831/6B2CC7BE.002/4jw0dC023Dz3jxb/dlzhangak@isoftstone.com/1
+X-CLEAN: YES
+Message-Id: <1798096834.6B2CC7BE.002.4jw0dC023Dz3jxb@fangwg01>
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B2CC7BE.002/4jw0dC023Dz3jxb
 
-From: Li RongQing <lirongqing@baidu.com>
+In ceph_fsync(), file_write_and_wait_range() writes back dirty pages,
+records its return value in 'ret', and advances file->f_wb_err (consuming
+any writeback error such as -ENOSPC or -EIO).
 
-swiotlb_tbl_map_single() calls cc_platform_has() two or three times on
-every mapping, but the checked attributes are boot-constant: the
-architecture confidential-computing detection code sets them once
-during boot and nothing toggles them afterwards. Cache them in
-__ro_after_init variables computed by swiotlb_init_cc_flags(), which
-swiotlb_init_remap() calls before any early return, so that every
-SWIOTLB platform computes them during boot before any device maps.
-The cached values are then used on the mapping hot path.
+However, for non-datasync fsync(), ceph_fsync() immediately overwrites
+'ret' with the return value of ceph_wait_on_async_create(inode). When
+ceph_wait_on_async_create() returns 0 (the common case), the writeback
+error returned by file_write_and_wait_range() is lost, and the final
+file_check_and_advance_wb_err() call also returns 0 because the error
+was already consumed, causing fsync() to silently return 0 (success)
+despite data writeback failure.
 
-The flags are deliberately not initialized from swiotlb_init_late():
-it can be invoked after the read-only sections have been marked, and
-writing __ro_after_init variables from there would fault.
+Store the return value of ceph_wait_on_async_create() in 'err' and only
+assign it to 'ret' if 'ret' is not already an error.
 
-Signed-off-by: Li RongQing <lirongqing@baidu.com>
+Fixes: 891f3f5a6a06 ("ceph: add infrastructure for waiting for async create to complete")
+Cc: stable@vger.kernel.org
+Link: https://tracker.ceph.com/issues/80704
+Signed-off-by: Daolong Zhang <dlzhangak@isoftstone.com>
 ---
- kernel/dma/swiotlb.c | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ fs/ceph/caps.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
-index 2eac4bf..dbf2abd 100644
---- a/kernel/dma/swiotlb.c
-+++ b/kernel/dma/swiotlb.c
-@@ -102,6 +102,9 @@ static struct io_tlb_mem io_tlb_default_mem;
+diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
+index 83d98c6d27d5..9eebc8bc0162 100644
+--- a/fs/ceph/caps.c
++++ b/fs/ceph/caps.c
+@@ -2705,9 +2705,12 @@ int ceph_fsync(struct file *file, loff_t start, loff_t end, int datasync)
+ 	if (datasync)
+ 		goto out;
  
- static unsigned long default_nslabs = IO_TLB_DEFAULT_SIZE >> IO_TLB_SHIFT;
- static unsigned long default_nareas;
-+static bool cc_mem_encrypt __ro_after_init;
-+static bool cc_guest_mem_encrypt __ro_after_init;
-+static bool cc_host_mem_encrypt __ro_after_init;
- static bool swiotlb_cmdline_size_set __initdata;
+-	ret = ceph_wait_on_async_create(inode);
+-	if (ret)
++	err = ceph_wait_on_async_create(inode);
++	if (err) {
++		if (!ret)
++			ret = err;
+ 		goto out;
++	}
  
- /**
-@@ -525,6 +528,13 @@ static void __init *swiotlb_memblock_alloc(unsigned long nslabs,
- 	return tlb;
- }
- 
-+static void __init swiotlb_init_cc_flags(void)
-+{
-+	cc_mem_encrypt = cc_platform_has(CC_ATTR_MEM_ENCRYPT);
-+	cc_guest_mem_encrypt = cc_platform_has(CC_ATTR_GUEST_MEM_ENCRYPT);
-+	cc_host_mem_encrypt = cc_platform_has(CC_ATTR_HOST_MEM_ENCRYPT);
-+}
-+
- /*
-  * Statically reserve bounce buffer space and initialize bounce buffer data
-  * structures for the software IO TLB used to implement the DMA API.
-@@ -538,6 +548,8 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
- 	size_t alloc_size;
- 	void *tlb;
- 
-+	swiotlb_init_cc_flags();
-+
- 	if (!addressing_limit && !swiotlb_force_bounce)
- 		return;
- 	if (swiotlb_force_disable)
-@@ -1631,16 +1643,16 @@ phys_addr_t swiotlb_tbl_map_single(struct device *dev, phys_addr_t orig_addr,
- 		return (phys_addr_t)DMA_MAPPING_ERROR;
- 	}
- 
--	if (cc_platform_has(CC_ATTR_MEM_ENCRYPT))
-+	if (cc_mem_encrypt)
- 		pr_warn_once("Memory encryption is active and system is using DMA bounce buffers\n");
- 
--	if (cc_platform_has(CC_ATTR_GUEST_MEM_ENCRYPT)) {
-+	if (cc_guest_mem_encrypt) {
- 
- 		/* swiotlb pool is incorrect for this device */
- 		if (unlikely(mem->cc_shared != force_dma_unencrypted(dev)))
- 			return (phys_addr_t)DMA_MAPPING_ERROR;
- 
--	} else if (cc_platform_has(CC_ATTR_HOST_MEM_ENCRYPT)) {
-+	} else if (cc_host_mem_encrypt) {
- 		/*
- 		 * On hosts with memory encryption, SWIOTLB-backed memory is
- 		 * unencrypted. DMA addresses returned for bounce buffers must
+ 	dirty = try_flush_caps(inode, &flush_tid);
+ 	doutc(cl, "dirty caps are %s\n", ceph_cap_string(dirty));
 -- 
-2.9.4
+2.48.1
 
