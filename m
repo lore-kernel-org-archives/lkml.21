@@ -1,103 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798084019;
-	b=aPnjaTQhTKNlxppyp9V3VGvXmVPXOcxp7yLUNQ170aASweFYeccW/Br/1bi3kZlcmSnE
-	 a1Gul2IP4CbSkK5KR8T9p7MH8NzSpGnnCNWOKsNUXGl44H+DoLb3Fau37vEmyGKXBAGeJ
-	 EIFpjJv5hyzsxpvYWQBC04C33PYL3jPcO+pckarQGHaSNlXBEy01vrPgwL9DvZ712KrGb
-	 5TCStCEjCLh5rYrOVB49nrUUS1y1MPe1wXQrPTTNXu0+2XxQRhgsOfjiw2mZyEjoFwi8R
-	 r+MXbTMtaY9botc6cdG36wdR+PZAWXMIYwywZhepH0RXNcfdOe5bqrWCRpLUzuuE6fg==
+	t=1798084254;
+	b=xJvzr0h53OvZWgjc6DNfxyWG3T2Q2pPmEXAFMeXuG8gjY/NBWPj2lF/lIV+Qd4uUQIA8
+	 H5u4XC2+WHIOpEggAFelrUJJUssRNGpZzi4G0vyj5BzjLHJSqO5/M4ahWWZCUyDQzEfJU
+	 LJEpxY2khJ8eQon1y9b47xTfageFH6XC2zoULeQUZgrcd5az11/gkDxlrJS1t1575Oztb
+	 23vK00F3hqFZDlcpOC42th8JJHUhRFzVh/Q+5NN3GwqdR5RWHHZw9plNGub/BcICylTNA
+	 /8QjAzwNk2HfjfiDT5zEu+t1p7aMwUV8xeUY0ACz6Pe+PORiRvt7+/Aq+HS94egWX8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798084019;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7kKj+XwnQKuCiu0tLxsdU60zb4f3XG9bPJGFtUeRH/o=;
-	b=FbR3RBXcJIykV8VscsY+oulUj3tNZ62WrPDoeUf5RhpbcavxdrcHaBweEhV9xa4gySvh
-	 vFvYmVsZy1umTrJ4/VNSzWjKE4quXKh17AKyKrXCdOXRVSEUCJoPXV3mxt8f+PJ1j2K7i
-	 /dYuYneLFX+7ZcJKjUWhNajMKt7ATis+9CUP9Wer1uspYgVH2Llnis0CzMOxJi3c7uyTd
-	 uH8cqQnCfAtPlCLRNkSASUm0kSnONUHY8m0DLE3TDpaTIVsa1ozqlBLSBovMxhoDbOfer
-	 cPS6jNku3Zo2MMulTX5+e3d9Sepy3vdILfmpZRbdeegZlr6Vio6R79DQobIypB1AQgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798084254;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=WlnthzE6eL2pWdm0K5NymRSurUSz4iXTs3bKOiSfuZA=;
+	b=VugcfAbKpqu+kmlo0yEA0Fo5TFEK1eY/DWhO/8HzeLqy9Zty9qq3YrFW2voyny9hBEe0
+	 iDydvScNZLROzRt5xslf8Cu9/HoP88EFrt0zatTVEUqapEkxlesPMsuKQfSgugMPLF0sX
+	 UyT7XnzzBYNWiw/35icNbSmej4h/YsAs7Zdxgdqg4N0BTHAcRb6rz37EKQeo25oDYE/35
+	 srsbL1+zL0izGE/NTchqvqYDWuRALGzDmoX7b3vsmVBgJ5kousjOTzjsWmjjDqkJvuz7E
+	 aw2BXEN/4XfnYbLriaC8yVskETNqSwHKOTh6+z5xGdGv+wzmWrwwW1lhrhaVVOHxxaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QlhrOyY6;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HFfZapeK;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84B2E606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 03:46:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84B2E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A908C606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 03:50:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A908C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QlhrOyY6
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so3482238c88.1
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 19:46:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HFfZapeK
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798084017; x=1798688817; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7kKj+XwnQKuCiu0tLxsdU60zb4f3XG9bPJGFtUeRH/o=;
-        b=QlhrOyY6TWvsq2mtQfN4V2Hfkk6tF3O0t5kHXBKA9pOSUA1mGaDKj07o09WsVS9dUw
-         9vdKFyXFPVsONVypySz6ALzRZ47sIUWkSsoVSHUzEa08mO0lOmcz6c0Y0Y3tEpp8cnYf
-         OhIOiqu4BcGGYdPh8P+SBiQRoiS5uqKS44o1XNwLCX0gDOVmowdrjqjzKq4xu+YfEC8/
-         u0fLYBVEO2U7tGs9ZU+PHlUEt20BbVmaA/nfTDjWVvAzrFK38pwwc3OjQHZKoVOcmR77
-         xJZd9zklfI/e1NU2RwcVFnyDbq2VELNvKnK+IKuUphmj4VSIyI05dumyxrLA5tbChpM1
-         dM9g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798084017; x=1798688817;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7kKj+XwnQKuCiu0tLxsdU60zb4f3XG9bPJGFtUeRH/o=;
-        b=U7o3gLmd8V7EdCN3l1fIEwPBRLK75Inx0PqaQOm5+DXjB05j+i8x21bRlNcTt+LEL0
-         dwmM4qCu0KyrNAKitzeRmtID/Yxb0MNtr0Gm6LwxJQEiauq0rJFsnk6S2kW0++ayrs18
-         C57ZrBaH7ePza7Gp89RXXgDqzQF2bA7uQd3oypNo+CyKwaEIpixabBB1ComG6WiNBAPL
-         QvBkIjb6TxQ2PMuw2Fk3kF6l2fkkc/Fvkot+P0n18RRsU27dg0PZPFVp+E8EKyzxXkIU
-         go+dYoiRgmmgOrJnoICmuvBwyCu5N0CL9kZeUSaOG6NP/87M1S+jAWei/yCg9dCbStfT
-         eaKA==
-X-Forwarded-Encrypted: i=1; AL+hErFTUA+FhjbvpUXl78BZxjXEd3Ns7M+TVVQmmwP/K6gWM68ttKrbmiCQGf2KK7qvWT+B73PWUQbIDjoEr0A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFOubIFWCWxOkGPuTfROqih6gpple6gxoj4yTEcDni5BH8/9iCR
-	XaIUZCwkMjbyJmfEJiNNROUsIdP0NP7RHxwRU2ApRmcXwcgC50JBhYkL
-X-Gm-Gg: AZFdTZfYCvkquq6IZSbHyg7BVg1rKU3Cq28t/f6NpqhoD+fLt5UQin/fWPdGYlgMa8Q
-	c5lx53F804brmSYW7LPFMe0dq35TF4+2a30hdsVsDgKZ0gtSweoG9Ig8N+7uA7++ZUwhSlHHVGZ
-	PvRFXYOa0vDXsF6QgT8OV1+uvJLfaX+ut8xj45gicYm5wzQCPCtDg0/IjYHdPWIGkKHkaxtCNwJ
-	gKfAu2KaNfGHXzGIpRMPa5lkZfprY0lncpuG1MSfmD87RnIZU/nncO1LVAfrPcQbQnA3IlcV/oM
-	xu2Y2u9acFkiaRIkAJd8J256En7v7kq4CpURHXmLIuLeJUR1kkVOGLYOooKmF5/DBsG9dzsHnst
-	9R9+I6KoRw690H9Vu9II7QO8ZYDHrVkETqzfzyFPzIL105l12aWzg6TTbzZWL7+VaIo0nGuoSIX
-	M89jlZ//xMJ1vdVeuEEoWu+eBX6IgssX/T/oFYPHCsBgFZ3kBwux+ScEEhCDIpYnSu7QSsL8KOQ
-	wAsJHpCfDwPCHNncBdFouPuVSM8c0/Omd6iWdM+kVWk61TRjdsHoIEOb9z7uJw4491dt/SJRo/D
-	j84A5iu/0ytVorklJWGWzSt9R77PUi/0KsGDxhCLXjKS6NndM26KQuB6N8LeqqclSacL8RQySVp
-	LgfQgIOHPHgO7MQw=
-X-Received: by 2002:a05:7023:c9e2:20b0:1a7:7160:ffc8 with SMTP id a92af1059eb24-1c9b6883eedmr6778433c88.10.1798084017243;
-        Wed, 23 Dec 2026 19:46:57 -0800 (PST)
-Received: from localhost.localdomain ([128.14.31.133])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm44673531c88.12.2026.12.23.19.46.54
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 23 Dec 2026 19:46:56 -0800 (PST)
-From: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
-X-Google-Original-From: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
-To: Miklos Szeredi <miklos@szeredi.hu>,
-	Amir Goldstein <amir73il@gmail.com>,
-	fuse-devel@lists.linux.dev
-Cc: Dan Williams <djbw@kernel.org>,
-	Vishal Verma <vishal.verma@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Alison Schofield <alison.schofield@intel.com>,
-	John Groves <jgroves@micron.com>,
-	Matthew Wilcox <willy@infradead.org>,
-	Jan Kara <jack@suse.cz>,
-	nvdimm@lists.linux.dev,
-	linux-cxl@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v5] fuse: avoid touching torn-down DAX pages on inode eviction
-Date: Thu, 24 Dec 2026 11:46:52 +0800
-Message-ID: <20261224034652.99074-1-zhuruofan.zrf@alibaba-inc.com>
-X-Mailer: git-send-email 2.50.1
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798084254; x=1829620254;
+  h=date:from:to:cc:subject:message-id;
+  bh=WlnthzE6eL2pWdm0K5NymRSurUSz4iXTs3bKOiSfuZA=;
+  b=HFfZapeKLToLCt3nAHIk9t/smvyVH6YRHoZF+kABa6AehO+x0sgGPaY/
+   h74RrxPuZGzlQbnkMRHDNOxQ3R37naB0t0CK65sDNPZ3xDVnlviRvq0vj
+   vfy27xHNNEqCOa9PgzPoWIMS7fk/BmefB++r4kUHjjbxTNoHiwcqpGj0Y
+   iYaX3OAUSOrQrnTgAYLQp2BvRMyw4HeUcDhN4lcVX1qaxQxJAuDG0Pyvu
+   yTg7RBnTxAi5mwJZt0EgQIJYeE/j7mug+6zy0ndY9kiDFBs3oYJK/qeuS
+   I43pvwwOJTSxDHGQdTm2/ryLvcXr30jb94USTfufEbjGqcvv+OiKG+dwp
+   A==;
+X-CSE-ConnectionGUID: tSRO9nPOTxK97mgn3HDE2A==
+X-CSE-MsgGUID: 7/Q5lezwQg2HViEusd1+5A==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7201717"
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="7201717"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 19:50:54 -0800
+X-CSE-ConnectionGUID: rsdR7J76QzGczmKKyDD2Tw==
+X-CSE-MsgGUID: 7Ti65Yp2T7GoPpZivOGsyA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="19537730"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by orviesa002.jf.intel.com with ESMTP; 23 Dec 2026 19:50:52 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xgZqr-000000001fl-3M2f;
+	Thu, 24 Dec 2026 03:50:49 +0000
+Date: Thu, 24 Dec 2026 04:50:08 +0100
+From: kernel test robot <lkp@intel.com>
+To: "Theodore Ts'o" <tytso@mit.edu>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: arch/mips/include/asm/bitops.h:104:2: warning: used $at
+ (currently $1) without ".set noat"
+Message-ID: <20261224044537.k2iKXkfj-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,530 +79,131 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-When a fsdev DAX device is unbound, kill_dax() notifies the FUSE holder
-with MF_MEM_PRE_REMOVE, while the vmemmap pages backing the device are
-freed.  DAX entries left in an extent-map inode's address_space are
-invalidated later from fuse_evict_inode() via dax_break_layout_final(),
-which walks them with dax_to_folio()/pfn_to_page() and faults on the
-released vmemmap.
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   902b6b938e50b59e47d86d701f9ad36f24d57a48
+commit: 3ca8192f7950445d4319dab9dffc33f171bdb987 ext4: expand KUnit tests for fs/ext4/inode.c
+date:   4 weeks ago
+config: mips-randconfig-r2307-20261224 (https://download.01.org/0day-ci/archive/20261224/20261224044537.k2iKXkfj-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+sparse: v0.6.5-rc1-360-g56b9aef7
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224044537.k2iKXkfj-lkp@intel.com/reproduce)
 
-Add a FUSE extent-map specific dax_break_layout_final_fsdev() that takes
-a live dev_pagemap reference before dereferencing each DAX entry's folio.
-The reference keeps the vmemmap alive while the page is inspected or
-waited for, and a small pagemap cache is reused across consecutive
-entries in the same pagemap range.  Verify that a pagemap has initialized
-the entry's range including the vmem_altmap prefix, is an FS-DAX pagemap,
-and owns the folio before touching it; pair the nr_range publication with
-release/acquire ordering.  Each entry is classified from its own page's
-pagemap, so cyclic extent maps with live and dead devices only drop
-entries whose device is gone, and live devices still disassociate
-normally.  FUSE extent maps never create shared DAX folios, so stale
-entries that collide with another owner's folio after a rebind are
-dropped without modifying that folio.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 3ca8192f7950 ("ext4: expand KUnit tests for fs/ext4/inode.c")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261224044537.k2iKXkfj-lkp@intel.com/
 
-Serialize DAX folio state updates with per-PFN striped locks shared by
-dax_folio_reset_order(), dax_folio_put(), dax_associate_entry() and the
-eviction path so dax_disassociate_entry() cannot race with
-fsdev_clear_folio_state() or observe torn compound state.  Waiting for
-pinned pages keeps the pagemap reference until the page becomes idle,
-so memunmap_pages() cannot free the vmemmap under a live pin, and does
-not hold dax_srcu or poll with a timeout.  Release the cache before
-sleeping on a locked entry.  On fsdev unbind, fsdev_clear_folio_state()
-resets every folio before memunmap_pages() kills pgmap->ref, so entries
-skipped after the pagemap is gone no longer have folio->mapping pointing
-at the evicted inode.  Annotate the concurrent FUSE dax_error accesses
-with READ_ONCE() and WRITE_ONCE().
+All warnings (new ones prefixed by >>):
 
-Fixes: e8bc74b6ed1b ("fuse: add extent map I/O support")
+   In file included from fs/ext4/inode-test.c:6:
+   In file included from include/kunit/test.h:22:
+   In file included from include/linux/kref.h:16:
+   In file included from include/linux/spinlock.h:56:
+   In file included from include/linux/preempt.h:107:
+   In file included from ./arch/mips/include/generated/asm/preempt.h:1:
+   In file included from include/asm-generic/preempt.h:5:
+   In file included from include/linux/thread_info.h:14:
+   In file included from include/linux/restart_block.h:9:
+   In file included from include/linux/time64.h:5:
+   In file included from include/linux/math64.h:6:
+   In file included from include/linux/math.h:6:
+   In file included from arch/mips/include/asm/div64.h:89:
+   In file included from include/asm-generic/div64.h:55:
+   In file included from include/linux/log2.h:12:
+   In file included from include/linux/bitops.h:67:
+>> arch/mips/include/asm/bitops.h:104:2: warning: used $at (currently $1) without ".set noat" [-Winline-asm]
+     104 |         __bit_op(*m, "or\t%0, %2", "ir"(BIT(bit)));
+         |         ^
+   arch/mips/include/asm/bitops.h:33:3: note: expanded from macro '__bit_op'
+      33 |         "1:     " __stringify(LONG_LL)  "       %0, %1  \n"     \
+         |          ^
+   <inline asm>:4:13: note: instantiated into assembly here
+       4 | 1:      ll      $2, 0($1)       
+         |                       ^
+   In file included from fs/ext4/inode-test.c:6:
+   In file included from include/kunit/test.h:22:
+   In file included from include/linux/kref.h:16:
+   In file included from include/linux/spinlock.h:56:
+   In file included from include/linux/preempt.h:107:
+   In file included from ./arch/mips/include/generated/asm/preempt.h:1:
+   In file included from include/asm-generic/preempt.h:5:
+   In file included from include/linux/thread_info.h:14:
+   In file included from include/linux/restart_block.h:9:
+   In file included from include/linux/time64.h:5:
+   In file included from include/linux/math64.h:6:
+   In file included from include/linux/math.h:6:
+   In file included from arch/mips/include/asm/div64.h:89:
+   In file included from include/asm-generic/div64.h:55:
+   In file included from include/linux/log2.h:12:
+   In file included from include/linux/bitops.h:67:
+>> arch/mips/include/asm/bitops.h:104:2: warning: used $at (currently $1) without ".set noat" [-Winline-asm]
+     104 |         __bit_op(*m, "or\t%0, %2", "ir"(BIT(bit)));
+         |         ^
+   arch/mips/include/asm/bitops.h:35:3: note: expanded from macro '__bit_op'
+      35 |         "       " __stringify(LONG_SC)  "       %0, %1  \n"     \
+         |          ^
+   <inline asm>:6:11: note: instantiated into assembly here
+       6 |         sc      $2, 0($1)       
+         |                       ^
+   2 warnings generated.
 
-Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
----
- fs/dax.c            | 299 +++++++++++++++++++++++++++++++++++++++++---
- fs/fuse/backing.c   |   2 +-
- fs/fuse/ext_map.c   |   2 +-
- fs/fuse/inode.c     |   8 +-
- include/linux/dax.h |   5 +
- mm/memremap.c       |   7 +-
- 6 files changed, 299 insertions(+), 24 deletions(-)
 
-diff --git a/fs/dax.c b/fs/dax.c
-index 9d161d7..7720e2e 100644
---- a/fs/dax.c
-+++ b/fs/dax.c
-@@ -12,6 +12,7 @@
- #include <linux/dax.h>
- #include <linux/fs.h>
- #include <linux/highmem.h>
-+#include <linux/hash.h>
- #include <linux/memcontrol.h>
- #include <linux/mm.h>
- #include <linux/mutex.h>
-@@ -21,6 +22,7 @@
- #include <linux/vmstat.h>
- #include <linux/sizes.h>
- #include <linux/mmu_notifier.h>
-+#include <linux/memremap.h>
- #include <linux/iomap.h>
- #include <linux/rmap.h>
- #include <linux/pgalloc.h>
-@@ -377,16 +379,26 @@ static void dax_folio_make_shared(struct folio *folio)
- 	folio->share = 1;
- }
- 
--/**
-- * dax_folio_reset_order - Reset a compound DAX folio to order-0 pages
-- * @folio: The folio to reset
-- *
-- * Splits a compound folio back into individual order-0 pages,
-- * clearing compound state and restoring pgmap pointers.
-- *
-- * Returns: the original folio order (0 if already order-0)
-- */
--int dax_folio_reset_order(struct folio *folio)
-+#define DAX_FOLIO_LOCK_BITS	10
-+#define DAX_FOLIO_LOCKS		(1UL << DAX_FOLIO_LOCK_BITS)
-+static spinlock_t dax_folio_state_locks[DAX_FOLIO_LOCKS];
-+
-+static int __init init_dax_folio_locks(void)
-+{
-+	int i;
-+
-+	for (i = 0; i < DAX_FOLIO_LOCKS; i++)
-+		spin_lock_init(&dax_folio_state_locks[i]);
-+	return 0;
-+}
-+fs_initcall(init_dax_folio_locks);
-+
-+static spinlock_t *dax_folio_lock_for_pfn(unsigned long pfn)
-+{
-+	return &dax_folio_state_locks[hash_long(pfn, DAX_FOLIO_LOCK_BITS)];
-+}
-+
-+static int __dax_folio_reset_order(struct folio *folio)
- {
- 	struct dev_pagemap *pgmap = page_pgmap(&folio->page);
- 	int order = folio_order(folio);
-@@ -428,9 +440,31 @@ int dax_folio_reset_order(struct folio *folio)
- 
- 	return order;
- }
-+
-+/**
-+ * dax_folio_reset_order - Reset a compound DAX folio to order-0 pages
-+ * @folio: The folio to reset
-+ *
-+ * Splits a compound folio back into individual order-0 pages,
-+ * clearing compound state and restoring pgmap pointers.
-+ *
-+ * Returns: the original folio order (0 if already order-0)
-+ */
-+int dax_folio_reset_order(struct folio *folio)
-+{
-+	unsigned long flags;
-+	spinlock_t *lock;
-+	int order;
-+
-+	lock = dax_folio_lock_for_pfn(folio_pfn(folio));
-+	spin_lock_irqsave(lock, flags);
-+	order = __dax_folio_reset_order(folio);
-+	spin_unlock_irqrestore(lock, flags);
-+	return order;
-+}
- EXPORT_SYMBOL_GPL(dax_folio_reset_order);
- 
--static inline unsigned long dax_folio_put(struct folio *folio)
-+static unsigned long __dax_folio_put(struct folio *folio)
- {
- 	unsigned long ref;
- 	int order, i;
-@@ -443,7 +477,7 @@ static inline unsigned long dax_folio_put(struct folio *folio)
- 	if (ref)
- 		return ref;
- 
--	order = dax_folio_reset_order(folio);
-+	order = __dax_folio_reset_order(folio);
- 
- 	/* Debug check: verify refcounts are zero for all sub-folios */
- 	for (i = 0; i < (1UL << order); i++) {
-@@ -455,6 +489,18 @@ static inline unsigned long dax_folio_put(struct folio *folio)
- 	return ref;
- }
- 
-+static inline unsigned long dax_folio_put(struct folio *folio)
-+{
-+	unsigned long flags, ref;
-+	spinlock_t *lock;
-+
-+	lock = dax_folio_lock_for_pfn(folio_pfn(folio));
-+	spin_lock_irqsave(lock, flags);
-+	ref = __dax_folio_put(folio);
-+	spin_unlock_irqrestore(lock, flags);
-+	return ref;
-+}
-+
- static void dax_folio_init(void *entry)
- {
- 	struct folio *folio = dax_to_folio(entry);
-@@ -477,14 +523,17 @@ static void dax_associate_entry(void *entry, struct address_space *mapping,
- 				struct vm_area_struct *vma,
- 				unsigned long address, bool shared)
- {
--	unsigned long size = dax_entry_size(entry), index;
-+	unsigned long size = dax_entry_size(entry), index, flags;
- 	struct folio *folio;
-+	spinlock_t *lock;
- 
- 	if (dax_is_zero_entry(entry) || dax_is_empty_entry(entry))
- 		return;
- 
- 	folio = dax_to_folio(entry);
- 	index = linear_page_index(vma, address & ~(size - 1));
-+	lock = dax_folio_lock_for_pfn(dax_to_pfn(entry));
-+	spin_lock_irqsave(lock, flags);
- 	if (shared && (folio->mapping || dax_folio_is_shared(folio))) {
- 		if (folio->mapping)
- 			dax_folio_make_shared(folio);
-@@ -499,6 +548,7 @@ static void dax_associate_entry(void *entry, struct address_space *mapping,
- 		folio->mapping = mapping;
- 		folio->index = index;
- 	}
-+	spin_unlock_irqrestore(lock, flags);
- }
- 
- static void dax_disassociate_entry(void *entry, struct address_space *mapping,
-@@ -953,12 +1003,6 @@ static int wait_page_idle(struct page *page,
- 				TASK_INTERRUPTIBLE, 0, 0, cb(inode));
- }
- 
--static void wait_page_idle_uninterruptible(struct page *page,
--					struct inode *inode)
--{
--	___wait_var_event(page, dax_page_is_idle(page),
--			TASK_UNINTERRUPTIBLE, 0, 0, schedule());
--}
- 
- /*
-  * Unmaps the inode and waits for any DMA to complete prior to deleting the
-@@ -995,6 +1039,14 @@ int dax_break_layout(struct inode *inode, loff_t start, loff_t end,
- }
- EXPORT_SYMBOL_GPL(dax_break_layout);
- 
-+static void wait_page_idle_uninterruptible(struct page *page,
-+					struct inode *inode)
-+{
-+	___wait_var_event(page, dax_page_is_idle(page),
-+			TASK_UNINTERRUPTIBLE, 0, 0, schedule());
-+}
-+
-+
- void dax_break_layout_final(struct inode *inode)
- {
- 	struct page *page;
-@@ -1016,6 +1068,215 @@ void dax_break_layout_final(struct inode *inode)
- }
- EXPORT_SYMBOL_GPL(dax_break_layout_final);
- 
-+#define DAX_PGMAP_CACHE_SIZE	4
-+
-+static bool dax_pgmap_contains_pfn(struct dev_pagemap *pgmap,
-+				   unsigned long pfn)
-+{
-+	struct vmem_altmap *altmap = pgmap_altmap(pgmap);
-+	int i, nr_range;
-+
-+	/*
-+	 * Pairs with smp_store_release() in memremap_pages() so struct page
-+	 * initialization is visible before the range is published.
-+	 */
-+	nr_range = smp_load_acquire(&pgmap->nr_range);
-+
-+	for (i = 0; i < nr_range; i++) {
-+		unsigned long start = PHYS_PFN(pgmap->ranges[i].start);
-+		unsigned long end = PHYS_PFN(pgmap->ranges[i].end);
-+
-+		if (pfn < start || pfn > end)
-+			continue;
-+		if (!i && altmap &&
-+		    pfn < start + vmem_altmap_offset(altmap))
-+			return false;
-+		return true;
-+	}
-+	return false;
-+}
-+
-+struct dax_pgmap_cache {
-+	struct dev_pagemap *entries[DAX_PGMAP_CACHE_SIZE];
-+};
-+
-+static void dax_pgmap_cache_release(struct dax_pgmap_cache *cache)
-+{
-+	int i;
-+
-+	for (i = 0; i < DAX_PGMAP_CACHE_SIZE; i++) {
-+		if (cache->entries[i]) {
-+			put_dev_pagemap(cache->entries[i]);
-+			cache->entries[i] = NULL;
-+		}
-+	}
-+}
-+
-+static struct dev_pagemap *dax_pgmap_cache_take(struct dax_pgmap_cache *cache,
-+						struct dev_pagemap *pgmap)
-+{
-+	int i;
-+
-+	for (i = 0; i < DAX_PGMAP_CACHE_SIZE; i++) {
-+		if (cache->entries[i] == pgmap) {
-+			cache->entries[i] = NULL;
-+			return pgmap;
-+		}
-+	}
-+	return NULL;
-+}
-+
-+static struct dev_pagemap *dax_pgmap_cache_get(struct dax_pgmap_cache *cache,
-+					       unsigned long pfn)
-+{
-+	struct dev_pagemap *pgmap;
-+	int i, slot;
-+
-+	for (i = 0; i < DAX_PGMAP_CACHE_SIZE; i++) {
-+		pgmap = cache->entries[i];
-+		if (pgmap && dax_pgmap_contains_pfn(pgmap, pfn))
-+			return pgmap;
-+	}
-+
-+	pgmap = get_dev_pagemap(pfn);
-+	if (!pgmap)
-+		return NULL;
-+	if (READ_ONCE(pgmap->type) != MEMORY_DEVICE_FS_DAX ||
-+	    !dax_pgmap_contains_pfn(pgmap, pfn)) {
-+		put_dev_pagemap(pgmap);
-+		return NULL;
-+	}
-+
-+	for (i = 0; i < DAX_PGMAP_CACHE_SIZE; i++) {
-+		if (!cache->entries[i]) {
-+			cache->entries[i] = pgmap;
-+			return pgmap;
-+		}
-+	}
-+	slot = hash_long(pfn, 2) & (DAX_PGMAP_CACHE_SIZE - 1);
-+	put_dev_pagemap(cache->entries[slot]);
-+	cache->entries[slot] = pgmap;
-+	return pgmap;
-+}
-+
-+/*
-+ * Remove all DAX entries from a FUSE extent-map inode, waiting for pinned
-+ * pages to become idle.
-+ *
-+ * An fsdev DAX device may have been torn down before the inode is evicted,
-+ * in which case its vmemmap is gone and the pages must not be dereferenced.
-+ * Take a live dev_pagemap reference before looking at a folio: that keeps
-+ * the vmemmap alive, and entries whose pagemap is dead, dying, still being
-+ * initialized, or belongs to another owner after a rebind are removed
-+ * without touching the page.
-+ */
-+void dax_break_layout_final_fsdev(struct inode *inode)
-+{
-+	struct address_space *mapping = inode->i_mapping;
-+	pgoff_t index = 0;
-+
-+	if (!dax_mapping(mapping))
-+		return;
-+
-+	unmap_mapping_pages(mapping, 0, 0, 0);
-+
-+	for (;;) {
-+		XA_STATE(xas, &mapping->i_pages, index);
-+		struct dax_pgmap_cache cache = {};
-+		struct page *busy_page = NULL;
-+		struct dev_pagemap *busy_pgmap = NULL;
-+		pgoff_t busy_index = 0;
-+		unsigned int scanned = 0;
-+		void *entry;
-+
-+		xas_lock_irq(&xas);
-+		xas_for_each(&xas, entry, ULONG_MAX) {
-+			struct dev_pagemap *pgmap;
-+			unsigned int order;
-+			unsigned long pfn, flags;
-+			spinlock_t *lock;
-+
-+			if (WARN_ON_ONCE(!xa_is_value(entry)))
-+				continue;
-+			if (dax_is_locked(entry))
-+				dax_pgmap_cache_release(&cache);
-+			entry = wait_entry_unlocked_exclusive(&xas, entry);
-+			if (!entry)
-+				continue;
-+			order = dax_entry_order(entry);
-+
-+			if (!dax_is_zero_entry(entry) &&
-+			    !dax_is_empty_entry(entry)) {
-+				pfn = dax_to_pfn(entry);
-+				pgmap = dax_pgmap_cache_get(&cache, pfn);
-+				if (pgmap) {
-+					struct folio *folio;
-+
-+					lock = dax_folio_lock_for_pfn(pfn);
-+					spin_lock_irqsave(lock, flags);
-+					folio = dax_to_folio(entry);
-+					if (page_pgmap(&folio->page) == pgmap &&
-+					    folio->mapping == mapping) {
-+						if (folio_ref_count(folio) -
-+						    folio_mapcount(folio)) {
-+							busy_page = &folio->page;
-+							busy_pgmap =
-+							    dax_pgmap_cache_take(
-+								    &cache, pgmap);
-+							busy_index = xas.xa_index;
-+						} else {
-+							__dax_folio_put(folio);
-+						}
-+					}
-+					spin_unlock_irqrestore(lock, flags);
-+					if (busy_page) {
-+						put_unlocked_entry(&xas, entry,
-+								   WAKE_NEXT);
-+						break;
-+					}
-+				}
-+				/*
-+				 * If the pagemap is gone or dying, not an
-+				 * FS-DAX pagemap, has not finished
-+				 * initializing its range, or does not own
-+				 * this folio, drop the stale entry without
-+				 * touching the page.  FUSE extent maps are
-+				 * not shared, so a folio whose mapping is
-+				 * not ours belongs to another owner.
-+				 */
-+			}
-+
-+			xas_store(&xas, NULL);
-+			mapping->nrpages -= 1UL << order;
-+			put_unlocked_entry(&xas, entry, WAKE_ALL);
-+
-+			if (++scanned % XA_CHECK_SCHED)
-+				continue;
-+			dax_pgmap_cache_release(&cache);
-+			xas_pause(&xas);
-+			xas_unlock_irq(&xas);
-+			cond_resched();
-+			xas_lock_irq(&xas);
-+		}
-+		dax_pgmap_cache_release(&cache);
-+		xas_unlock_irq(&xas);
-+
-+		if (!busy_page)
-+			break;
-+
-+		/*
-+		 * Keep the pagemap reference while sleeping so memunmap_pages()
-+		 * cannot free the vmemmap while a GUP or DMA pin still holds
-+		 * the page.  Do not hold dax_srcu, so kill_dax() is not blocked
-+		 * on the pin.  Releasing the page wakes the variable wait.
-+		 */
-+		wait_var_event(busy_page, dax_page_is_idle(busy_page));
-+		put_dev_pagemap(busy_pgmap);
-+		index = busy_index;
-+	}
-+}
-+EXPORT_SYMBOL_GPL(dax_break_layout_final_fsdev);
-+
- /*
-  * Invalidate DAX entry if it is clean.
-  */
-diff --git a/fs/fuse/backing.c b/fs/fuse/backing.c
-index 7d01990..288234e 100644
---- a/fs/fuse/backing.c
-+++ b/fs/fuse/backing.c
-@@ -120,7 +120,7 @@ static int fuse_dax_notify_failure(struct dax_device *daxdev, u64 offset, u64 le
- 
- 	fb = dax_holder(daxdev);
- 	if (fb)
--		fb->dax_error = true;
-+		WRITE_ONCE(fb->dax_error, true);
- 
- 	return 0;
- }
-diff --git a/fs/fuse/ext_map.c b/fs/fuse/ext_map.c
-index 0c55440..25749a1 100644
---- a/fs/fuse/ext_map.c
-+++ b/fs/fuse/ext_map.c
-@@ -186,7 +186,7 @@ static int fuse_ext_map_iomap_begin(struct inode *inode, loff_t offset, loff_t l
- 	if (WARN_ON(fie->backing->type != FUSE_BACKING_DAXDEV))
- 		return fuse_EIO("wrong type backing for extent");
- 
--	if (fie->backing->dax_error) {
-+	if (READ_ONCE(fie->backing->dax_error)) {
- 		fuse_make_bad(inode);
- 		return fuse_EIO("dax error");
- 	}
-diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
-index b93a43a..63c5a08 100644
---- a/fs/fuse/inode.c
-+++ b/fs/fuse/inode.c
-@@ -146,8 +146,12 @@ static void fuse_evict_inode(struct inode *inode)
- 	/* Will write inode on close/munmap and in all other dirtiers */
- 	WARN_ON(inode_state_read_once(inode) & I_DIRTY_INODE);
- 
--	if (IS_DAX(inode))
--		dax_break_layout_final(inode);
-+	if (IS_DAX(inode)) {
-+		if (FUSE_IS_EXTMAP_DAX(inode))
-+			dax_break_layout_final_fsdev(inode);
-+		else
-+			dax_break_layout_final(inode);
-+	}
- 
- 	truncate_inode_pages_final(&inode->i_data);
- 	clear_inode(inode);
-diff --git a/include/linux/dax.h b/include/linux/dax.h
-index 2e0797e..6f31ad0 100644
---- a/include/linux/dax.h
-+++ b/include/linux/dax.h
-@@ -233,6 +233,10 @@ static inline int __must_check dax_break_layout(struct inode *inode,
- static inline void dax_break_layout_final(struct inode *inode)
- {
- }
-+
-+static inline void dax_break_layout_final_fsdev(struct inode *inode)
-+{
-+}
- #endif
- 
- bool dax_alive(struct dax_device *dax_dev);
-@@ -270,6 +274,7 @@ static inline int __must_check dax_break_layout_inode(struct inode *inode,
- 	return dax_break_layout(inode, 0, LLONG_MAX, cb);
- }
- void dax_break_layout_final(struct inode *inode);
-+void dax_break_layout_final_fsdev(struct inode *inode);
- int dax_dedupe_file_range_compare(struct inode *src, loff_t srcoff,
- 				  struct inode *dest, loff_t destoff,
- 				  loff_t len, bool *is_same,
-diff --git a/mm/memremap.c b/mm/memremap.c
-index accba23..00261b5 100644
---- a/mm/memremap.c
-+++ b/mm/memremap.c
-@@ -338,7 +338,12 @@ void *memremap_pages(struct dev_pagemap *pgmap, int nid)
- 		error = pagemap_range(pgmap, &params, i, nid);
- 		if (error)
- 			break;
--		pgmap->nr_range++;
-+		/*
-+		 * Publish the initialized range after its struct pages so
-+		 * dax_break_layout_final_fsdev() can acquire nr_range and
-+		 * safely inspect them.
-+		 */
-+		smp_store_release(&pgmap->nr_range, pgmap->nr_range + 1);
- 	}
- 
- 	if (i < nr_range) {
+vim +104 arch/mips/include/asm/bitops.h
+
+cc99987c375e499 arch/mips/include/asm/bitops.h Paul Burton             2019-10-01   62  
+92d11594f688c8b arch/mips/include/asm/bitops.h Jim Quinlan             2012-09-06   63  /*
+92d11594f688c8b arch/mips/include/asm/bitops.h Jim Quinlan             2012-09-06   64   * These are the "slower" versions of the functions and are in bitops.c.
+92d11594f688c8b arch/mips/include/asm/bitops.h Jim Quinlan             2012-09-06   65   * These functions call raw_local_irq_{save,restore}().
+92d11594f688c8b arch/mips/include/asm/bitops.h Jim Quinlan             2012-09-06   66   */
+92d11594f688c8b arch/mips/include/asm/bitops.h Jim Quinlan             2012-09-06   67  void __mips_set_bit(unsigned long nr, volatile unsigned long *addr);
+92d11594f688c8b arch/mips/include/asm/bitops.h Jim Quinlan             2012-09-06   68  void __mips_clear_bit(unsigned long nr, volatile unsigned long *addr);
+92d11594f688c8b arch/mips/include/asm/bitops.h Jim Quinlan             2012-09-06   69  void __mips_change_bit(unsigned long nr, volatile unsigned long *addr);
+92d11594f688c8b arch/mips/include/asm/bitops.h Jim Quinlan             2012-09-06   70  int __mips_test_and_set_bit_lock(unsigned long nr,
+92d11594f688c8b arch/mips/include/asm/bitops.h Jim Quinlan             2012-09-06   71  				 volatile unsigned long *addr);
+92d11594f688c8b arch/mips/include/asm/bitops.h Jim Quinlan             2012-09-06   72  int __mips_test_and_clear_bit(unsigned long nr,
+92d11594f688c8b arch/mips/include/asm/bitops.h Jim Quinlan             2012-09-06   73  			      volatile unsigned long *addr);
+92d11594f688c8b arch/mips/include/asm/bitops.h Jim Quinlan             2012-09-06   74  int __mips_test_and_change_bit(unsigned long nr,
+92d11594f688c8b arch/mips/include/asm/bitops.h Jim Quinlan             2012-09-06   75  			       volatile unsigned long *addr);
+8da36b26e3d8640 arch/mips/include/asm/bitops.h Matthew Wilcox (Oracle  2023-10-04   76) bool __mips_xor_is_negative_byte(unsigned long mask,
+8da36b26e3d8640 arch/mips/include/asm/bitops.h Matthew Wilcox (Oracle  2023-10-04   77) 		volatile unsigned long *addr);
+92d11594f688c8b arch/mips/include/asm/bitops.h Jim Quinlan             2012-09-06   78  
+^1da177e4c3f415 include/asm-mips/bitops.h      Linus Torvalds          2005-04-16   79  /*
+^1da177e4c3f415 include/asm-mips/bitops.h      Linus Torvalds          2005-04-16   80   * set_bit - Atomically set a bit in memory
+^1da177e4c3f415 include/asm-mips/bitops.h      Linus Torvalds          2005-04-16   81   * @nr: the bit to set
+^1da177e4c3f415 include/asm-mips/bitops.h      Linus Torvalds          2005-04-16   82   * @addr: the address to start counting from
+^1da177e4c3f415 include/asm-mips/bitops.h      Linus Torvalds          2005-04-16   83   *
+^1da177e4c3f415 include/asm-mips/bitops.h      Linus Torvalds          2005-04-16   84   * This function is atomic and may not be reordered.  See __set_bit()
+^1da177e4c3f415 include/asm-mips/bitops.h      Linus Torvalds          2005-04-16   85   * if you do not require the atomic guarantees.
+^1da177e4c3f415 include/asm-mips/bitops.h      Linus Torvalds          2005-04-16   86   * Note that @nr may be almost arbitrarily large; this function is not
+^1da177e4c3f415 include/asm-mips/bitops.h      Linus Torvalds          2005-04-16   87   * restricted to acting on a single-word quantity.
+^1da177e4c3f415 include/asm-mips/bitops.h      Linus Torvalds          2005-04-16   88   */
+^1da177e4c3f415 include/asm-mips/bitops.h      Linus Torvalds          2005-04-16   89  static inline void set_bit(unsigned long nr, volatile unsigned long *addr)
+^1da177e4c3f415 include/asm-mips/bitops.h      Linus Torvalds          2005-04-16   90  {
+c042be02d730534 arch/mips/include/asm/bitops.h Paul Burton             2019-10-01   91  	volatile unsigned long *m = &addr[BIT_WORD(nr)];
+c042be02d730534 arch/mips/include/asm/bitops.h Paul Burton             2019-10-01   92  	int bit = nr % BITS_PER_LONG;
+^1da177e4c3f415 include/asm-mips/bitops.h      Linus Torvalds          2005-04-16   93  
+fe7cd97e68fac18 arch/mips/include/asm/bitops.h Paul Burton             2019-10-01   94  	if (!kernel_uses_llsc) {
+fe7cd97e68fac18 arch/mips/include/asm/bitops.h Paul Burton             2019-10-01   95  		__mips_set_bit(nr, addr);
+fe7cd97e68fac18 arch/mips/include/asm/bitops.h Paul Burton             2019-10-01   96  		return;
+fe7cd97e68fac18 arch/mips/include/asm/bitops.h Paul Burton             2019-10-01   97  	}
+fe7cd97e68fac18 arch/mips/include/asm/bitops.h Paul Burton             2019-10-01   98  
+59361e9975fd567 arch/mips/include/asm/bitops.h Paul Burton             2019-10-01   99  	if ((MIPS_ISA_REV >= 2) && __builtin_constant_p(bit) && (bit >= 16)) {
+f0b7ddbd794bdff arch/mips/include/asm/bitops.h Huang Pei               2021-12-15  100  		__bit_op(*m, __stringify(LONG_INS) " %0, %3, %2, 1", "i"(bit), "r"(~0));
+fe7cd97e68fac18 arch/mips/include/asm/bitops.h Paul Burton             2019-10-01  101  		return;
+fe7cd97e68fac18 arch/mips/include/asm/bitops.h Paul Burton             2019-10-01  102  	}
+fe7cd97e68fac18 arch/mips/include/asm/bitops.h Paul Burton             2019-10-01  103  
+cc99987c375e499 arch/mips/include/asm/bitops.h Paul Burton             2019-10-01 @104  	__bit_op(*m, "or\t%0, %2", "ir"(BIT(bit)));
+^1da177e4c3f415 include/asm-mips/bitops.h      Linus Torvalds          2005-04-16  105  }
+^1da177e4c3f415 include/asm-mips/bitops.h      Linus Torvalds          2005-04-16  106  
+
+:::::: The code at line 104 was first introduced by commit
+:::::: cc99987c375e499a95572504d69c215591222072 MIPS: bitops: Abstract LL/SC loops
+
+:::::: TO: Paul Burton <paul.burton@mips.com>
+:::::: CC: Paul Burton <paul.burton@mips.com>
+
 -- 
-2.50.1 (Apple Git-155)
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
