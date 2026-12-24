@@ -1,66 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798103250;
-	b=ngMl6X8W17lsONTF6KcotGfec/rTeUGz/9nIUY44hlrYehQ6UGmVGmtnVEHeQMwkyMLP
-	 dC4UZlw70w6EjQaIH+oUBt5pCUEqPJC6f9NdbIXOZLK5QJDcpW9KCpTkLrp5FdtK0T1ZK
-	 2k8cwgkNeqlTSHRg2BGWhJ/KcD54Xo6wuxUD35Io3xln4sHGxOWWAN5wC31nplhd65gM2
-	 09Eff/ZKquCI4mIFyqDrhjOIUKoRltSk02vuIURsHJPJ0hCsZmSFn1EvSqhIAhQehVOV2
-	 a49x670+OGgNYXjDK4PjHPBIF8/E9771mgCTqCJYJ1H2hDDcfG46ONqqqXk3WE45fkA==
+	t=1798103353;
+	b=beQorewC7C+z7Z7mPWerZMN29Z0qlHiClYr45nFE1sdJ5Ey8AQWEDNu+zz2F25vZhJwL
+	 QqgAMbxu0s4/zW1onXRlqXysNJVugWd+riIa14Z6T0UKctUQpAXWNXfRTAvtjSTZUfOwa
+	 sJg0IZ2rEVhbLF/p5Cu5zh5fTpV+h2PTf/+8jHw+goU0JVkPTBYY3yHGKXYvkBx1vJ9hQ
+	 hDW4IChX+LA3MESRFwqP2TU8THPdM8IKUURKZS+1MMu4bmPhjSUj8DPl7CqpvuGyMf9zg
+	 4pRtDsnI+XrOxwWX5QAq5NMN4gopJe097D6mSmM6HHngZH3d0hSO95mv2fQxr6dDriQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798103250;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=Ye8AlvKeqEQMGvLlNprh00cNqOdG2OP+AQd4Fj50/wg=;
-	b=xrcPBovigxIHevxnLjBOh0/O3ZulM0lPmiudbaUETPIdCVkwIB64/N4Tg9nTfsjKzx+L
-	 bKrQua7Q1r7qHTumlRomjnmHnzv0FRsdI3TZ5Omw3VVRHD7pv9IgvF/SrUBrXcDP4gYMa
-	 tq1HlkETT8n785O46GX2Vb3VHFFra0h2BkGBH8pgggatFExuQ1oNO89M/sXIcll5Hm8w9
-	 PEUnR2h+44pW9G2eny7Ad6aW4HYMpCgpeOYVA0UcWb3gAIjr06EW+U/9zoZ+7mFtlRalW
-	 jhA1JgWy4YlsloL6+27Sta1mdBKc1dv6BvieBEPutseZ07PU5qCb1QOrhF1jCwc2jxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798103353;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=puYkeghfpgWp61YDXqCDNy07lvuM1q1Y1RqfZK08eeg=;
+	b=1bc65ZwQBhpSq8NhpoN73DRwVdL5/2T/ibXgVHFIO9eqTkBH9XBqGYjjmbRwXIvcUXeC
+	 hOIf63hVLus6xrbm4AYBzylPEBTPHZ5sFPZ7NWWg+B+fjWvAo3GN6jz6jPKq3eSIKr7mg
+	 LPV0kkUsRodyJ3ylkoZB5zkp2y8pzkC1ouLpxEiMh5FVrY0AGzkoib2ACEjWOTy0uEY4m
+	 LFaedzUKZDwVsmpvwAHbwzHiBoxEYnY2KFHLA80YI+zzgvZBITuFZXN3b0HM6wf1PElJi
+	 dWhZ2STQ41CcD4KiKY8p/FiYV08pjDIVYIIRLVngzPzDDlBqcN5TQSsK0N0XpG2VfiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kUOKb8eF;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WzoDjceY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FCF3606A31A;
-	Thu, 24 Dec 2026 09:07:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FCF3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B19E606A31F;
+	Thu, 24 Dec 2026 09:09:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kUOKb8eF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
-	Content-Type; bh=Ye8AlvKeqEQMGvLlNprh00cNqOdG2OP+AQd4Fj50/wg=;
-	b=kUOKb8eF/frP3QEopTcg0BAiSDQn9e4T7iToWq/eM9zTP2E8HD5Ib617OfDDSf
-	VRN1DxDqWUKIkqIPTeacE6PpOblt/EZO+5BNZLAtH/Ufp9ND6q3iMK9ORPofm/de
-	PfuAg54FcYKrzkFpFXFXGbOp1K1cag3QWomhO1n2mzaHA=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3Rx6q4CxrrvdZRQ--.29132S2;
-	Thu, 24 Dec 2026 17:06:51 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: anthony.l.nguyen@intel.com,
-	przemyslaw.kitszel@intel.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	intel-wired-lan@lists.osuosl.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v2] e1000e: close interface if reopen fails after offline self-test
-Date: Thu, 24 Dec 2026 17:06:50 +0800
-Message-ID: <20261224090650.230714-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179804091342.179043.97271594620538072@kernel.org>
-References: <20261220084649.83189-1-zihengw03@163.com> <179804091342.179043.97271594620538072@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WzoDjceY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 120221F000DB;
+	Thu, 24 Dec 2026 09:09:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798103353;
+	bh=puYkeghfpgWp61YDXqCDNy07lvuM1q1Y1RqfZK08eeg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=WzoDjceYQalrx+q1f+kmDBYyYHnNz9W7bLRQYpU07UtbAP16jZKk2moc4HEctvXoF
+	 UkX/EGZ9hBfOt/zjfgC9+om7ug0t1aEZ31zNM+ZiPWNC+xA1BV3YqMTf+1+Azz8wpo
+	 ne3UMXaZtQLdp9w4VeT/ehQ6ef47JwNkPYAOhhPxaZxGHky7/q8+piVg9Tl86ypd61
+	 Mez9An+RIQ20slFBTUoc6xabhWVjYv2R1az0m243WFdLDsc4U6OuYdtN9OCmUw6iad
+	 LEecU9LqP7DSPwNecJIj/1+7C3zjm/ecwqh7yjJTbnZQtLC3Kd5X99V79Nt9qqNQp5
+	 c1eZtNIAvcm4w==
+Date: Thu, 24 Dec 2026 10:09:09 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
+	Jason Wang <jasowangio@gmail.com>, Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, 
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Rob Clark <robin.clark@oss.qualcomm.com>, 
+	Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>, 
+	Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
+	Marijn Suijten <marijn.suijten@somainline.org>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Jean-Philippe Brucker <jpb@kernel.org>, Sumit Semwal <sumits@kernel.org>, 
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
+	Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>, 
+	virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	freedreno@lists.freedesktop.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, iommu@lists.linux.dev
+Subject: Re: [PATCH v4 03/25] dt-bindings: display: msm: Add Qualcomm DCP
+Message-ID: <20261224-tidy-meteoric-perch-7bfecd@quoll>
+References: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
+ <20261224-jshekhar-dcp-v4-v4-3-cc623f1deaa0@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,26 +73,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3Rx6q4CxrrvdZRQ--.29132S2
-X-Coremail-Antispam: 1Uf129KBjvdXoW7JF1xWrW3tFWrGFWrur4rKrg_yoWxuFbE93
-	WkCFsrJ3yUXrWYya1Skry8ZFZxtFWUuryjqr1vvw10qrW5ZFZ5WF4S9as3Zw1vva93CrZ0
-	kFWrZrZ8Gw4F9jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IUUPfHUUUUUU==
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gtImGss4KvGcQAA3O
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261224-jshekhar-dcp-v4-v4-3-cc623f1deaa0@oss.qualcomm.com>
 
-On Wed, 23 Dec 2026 15:48:33 +0000, netdev-bot+sashiko@kernel.org wrote:
-> - [Medium] When e1000e_open() fails after an offline self-test, the new
->   recovery path leaves the PHY powered and the link possibly up, even…
-> - [Low] The patch has `Cc: stable@vger.kernel.org` and `Fixes:
->   d5ea45da1f04`, a 2016 commit, so every maintained stable tree is a…
+On Thu, Dec 24, 2026 at 11:27:03AM +0530, Jayant Shekhar wrote:
+> +maintainers:
+> +  - Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+> +
+> +description: |
+> +  The Qualcomm Display Co-Processor (DCP) is a firmware-controlled display
+> +  subsystem. Its host interface consists of a VirtIO-MMIO device and an IPCC
+> +  channel used for power notifications. The VirtIO-MMIO device is described
+> +  as a child in the DCP address space and references the DCP power domain.
+> +
+> +properties:
+> +  compatible:
+> +    const: qcom,dcp-power
+> +
+> +  '#power-domain-cells':
+> +    const: 0
 
-Thanks for the review. I have sent v3 as a new thread removing the
-premature e1000e_release_hw_control() call and setting if_running = false
-after netif_close() so the existing !if_running block resets and powers
-down the PHY and releases AMT control, with a backport note about
-dev_close() for older stable trees.
+Drop, not a power domain provider.
 
-pw-bot: cr
+> +
+> +  '#address-cells':
+> +    const: 2
+> +
+> +  '#size-cells':
+> +    const: 2
+> +
+> +  ranges: true
+> +
+> +  mboxes:
+> +    maxItems: 1
+> +
+> +  mbox-names:
+> +    const: dcp-power-tx
+
+Drop
+
+> +
+> +  interrupts-extended:
+
+From where did you take such code?
+
+> +    maxItems: 1
+> +    description: IPCC interrupt used for power-notification acknowledgements.
+> +
+> +  interrupt-names:
+> +    const: dcp-power-rx
+
+Drop
+
+> +
+> +patternProperties:
+> +  '^virtio@[0-9a-f]+$':
+
+Best regards,
+Krzysztof
 
