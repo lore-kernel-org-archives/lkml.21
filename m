@@ -1,66 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.204.27.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798097728;
-	b=EKth4FGIhRadVEkZBoylYSZlB4TS5v+0Yu7CKOnDHQddmIA9cTfCrnkLvOr/eJuevX5v
-	 MCIbI2B26UqOlZVYn2c7J3bhEK60DZzq++2CfLvg/ssalZn1OcncORffu5mYjUEkKhlC+
-	 qx3P/3pTl4w9palklNo2liKubDfrjdf2t9YHub8FGLrMAMen2bLczPhAi5KQvAH7zSE2X
-	 WNIFlNn1iA4eU18RVU5ls77xDg10IRJzE6GKm0N+Su4hnhuAiGTPQdyoK9jVOCiOZ2YOG
-	 U5LAX84y7HzHOZIIBZP2I/B39mFsqE/ikKn+fmm3etKbap/CYr0/PXQHTSUPMNOXyKQ==
+	t=1798097732;
+	b=04iHq+O4OBNG3/6doTAayFhmczhzS/+ztBqytw4WpJUDPxMzMmsNB+usJcqnWoDezJwJ
+	 od94eFArTP4Az5ZMGQZBZUHi0vaRcQXK4EfO9bDCBvEi9GzoEqwQdo4HtfFiRC0zL9UbX
+	 +jd0egNATQXuyYQeb1iKqy9qZb7196/o5pbhb709KFf8Cme+p82kP+YCZekDVPHj2PzGq
+	 jm6/eDSgTmfRmn2IPQ4UkOT9Hm0bI52SPcJqjpqfGD4QyH4e5ANMJdsja3fxbA5Lb+hqm
+	 xG6wTOPrPQFiyATETCWUds3M5g1Km+Kg29QGMKAatIk6ny+bSMkZbieV4hHczRRJaug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798097728;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=dGgWz782RG6fsyNPCsaGZ9bdsrEsb2qnZqg23NfcVNA=;
-	b=cqL8vTVnEBG51y2dGL+MbyiGT9iZ8M5sb381ZgO6gIqvBwfIN1i+sffEiHRc2z9UaKrz
-	 40+mjG7Z2EzQ7DXyOtUvR1R0Cha+ocRo+v/SrOSIxm1HCIEyMivZSMg8Vj4CahLmKgZAA
-	 CKRPRgc4Y4crfsE8z0HpgtQNgvgW6WxgS0/BZmslKzuy1nG3Uo//zaeWzohJld28z33pJ
-	 2nFdr8nYXPNZW4DsSHWil5Tv61csoRBCpMsjBnPZEBmNdmwKircfic265PPeEuycuddEn
-	 h4XkglQM1Mnm37/tIVRmd8vdg5abTZUsfsWbkbuBYIgIqFcPToGlXP0gUzmZoCHVAYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798097732;
+	h=DMARC-Filter:Received:Received:Received:Received:Received:From:To:CC:
+	 Subject:Thread-Topic:Thread-Index:Date:Message-ID:References:
+	 In-Reply-To:Accept-Language:Content-Language:X-MS-Has-Attach:
+	 X-MS-TNEF-Correlator:x-originating-ip:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=9hTI9NYRo/obvFDIa7Qb9QqV/Gp+4nAZu31MyIRZqaM=;
+	b=3ySne8D/0lX04YzYkt77Lt7uz/PrUpFdcPUoRkvlRe8j/mdpdzFfOllC29mZYVm5Ym64
+	 cxKUvcpnSGQxFuzOQwnTJOlFUY+167dUt2rbteJ2aytAwKVDZRkzNu/RGpsjl5W9dJCJR
+	 96R30jXybgoH6A/kz2LtvXjAAa8pdekIBYzGbGGe9IAmQE312iD97NvtYcsQJidKSZ3nj
+	 g24dYHkoSNd+fXmSsPMmQBMPG/MpwsSHb+oBPRHWxW07C8Mgc2Kvd516+aIcMm8bXoOQH
+	 QofHf/1ChZqfAWwoDy4esw/O2IjY0BJBuXY9CNOJ/AT1Kmp+7pe9GkDZBNhQE35uD3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=MI08M4GT;
-	arc=none smtp.remote-ip=115.124.30.131
-Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B806606A31F;
-	Thu, 24 Dec 2026 07:35:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B806606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=MI08M4GT
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1798097723; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=dGgWz782RG6fsyNPCsaGZ9bdsrEsb2qnZqg23NfcVNA=;
-	b=MI08M4GTGLsh+CHXJsuj5cvyKJp+ApSo3BgX/Chr2yxiDg+K/wJPo+NOWHgxk3PKRWCS3OOp7V/i1UDdp++EAqrnXOVSKe98jEITqbl1JbzXJH0UwUOvZeDxoWD+O+8m3CR+BQuUOs7V0AO/J43m+I2mJ93Tla8r2af+DolHlfI=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R121e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068157011;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=12;SR=0;TI=SMTPD_---0XIPoW1Y_1798097706;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIPoW1Y_1798097706 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 24 Dec 2026 15:35:22 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: Will Deacon <will@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>,
-	Besar Wicaksono <bwicaksono@nvidia.com>,
-	Ilkka Koskinen <ilkka@os.amperecomputing.com>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Saurav Sachidanand <sauravsc@amazon.com>,
-	aghayev@amazon.com,
-	juew@amazon.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH v2 0/2] perf: nvidia: fix Tegra410 cpuhp init error cleanup
-Date: Thu, 24 Dec 2026 15:35:04 +0800
-Message-ID: <20261224073506.2881836-1-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <ah2gKxlr8mBSSg9f@willie-the-truck>
-References: <ah2gKxlr8mBSSg9f@willie-the-truck>
+	dmarc=pass header.from=hygon.cn;
+	spf=pass smtp.mailfrom=hygon.cn;
+	arc=none smtp.remote-ip=101.204.27.37
+Received: from spam01.hygon.cn (unknown [101.204.27.37])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 76043606A337
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 07:35:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76043606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hygon.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hygon.cn
+Received: from maildlp2.hygon.cn (unknown [127.0.0.1])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jw0yG6ngMzTGnK;
+	Thu, 24 Dec 2026 15:35:18 +0800 (CST)
+Received: from maildlp2.hygon.cn (unknown [172.23.18.61])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jw0yG3b20zTGnK;
+	Thu, 24 Dec 2026 15:35:18 +0800 (CST)
+Received: from cncheex04.Hygon.cn (unknown [172.23.18.114])
+	by maildlp2.hygon.cn (Postfix) with ESMTPS id 83EB6327FBC6;
+	Thu, 24 Dec 2026 15:33:15 +0800 (CST)
+Received: from cncheex04.Hygon.cn (172.23.18.114) by cncheex04.Hygon.cn
+ (172.23.18.114) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1544.36; Thu, 24 Dec
+ 2026 15:35:19 +0800
+Received: from cncheex04.Hygon.cn ([fe80::1b6f:6c58:58a4:430d]) by
+ cncheex04.Hygon.cn ([fe80::1b6f:6c58:58a4:430d%10]) with mapi id
+ 15.02.1544.036; Thu, 24 Dec 2026 15:35:19 +0800
+From: Wen Pu <puwen@hygon.cn>
+To: Fu Hao <fuhao@open-hieco.net>, "tglx@kernel.org" <tglx@kernel.org>,
+	"mingo@redhat.com" <mingo@redhat.com>, "bp@alien8.de" <bp@alien8.de>,
+	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>, "x86@kernel.org"
+	<x86@kernel.org>, "hpa@zytor.com" <hpa@zytor.com>
+CC: "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"tingyin.duan@gmail.com" <tingyin.duan@gmail.com>
+Subject: Re: [PATCH v6 1/3] x86/cpu/hygon: Adjust the die_id and
+ logical_die_id for Hygon models 0x4 through 0x8
+Thread-Topic: [PATCH v6 1/3] x86/cpu/hygon: Adjust the die_id and
+ logical_die_id for Hygon models 0x4 through 0x8
+Thread-Index: AQHdkS3XJ2Xbmh+Gxky/IHp9rHFueLdrShoA
+Date: Thu, 24 Dec 2026 07:35:19 +0000
+Message-ID: <f465ccb0-d730-9712-c42b-f4b9c9cb6698@hygon.cn>
+References: <cover.1797842595.git.fuhao@open-hieco.net>
+ <1b96bc98f33f3e017cf4c880627599f2916844f4.1797842595.git.fuhao@open-hieco.net>
+In-Reply-To: <1b96bc98f33f3e017cf4c880627599f2916844f4.1797842595.git.fuhao@open-hieco.net>
+Accept-Language: zh-CN, en-US
+Content-Language: zh-CN
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <DFC29B4DC509C6499DFA96F7AA76988A@Hygon.cn>
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,39 +78,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Will asked on the original thread for a respin taking Besar's and
-Sashiko's comments into account, including a cover letter.
-
-This reduced v2 series keeps only the cpuhp multi-state cleanup on
-platform_driver_register() failure (originally patches 1/4 and 3/4, with
-unchanged code) and drops the old patches 2/4 and 4/4. Besar noted that
-the extra counter update in stop is redundant with the pmu_disable
-callback, and Sashiko also flagged counter/lifecycle problems with the
-stop changes.
-
-Saurav's authorship, original Signed-off-by tags and Besar's Reviewed-by
-tags from the v1 replies are preserved. Qoder, an AI coding assistant,
-helped prepare the reduced series and run validation.
-
-Validation: W=1 builds of both driver objects and full ARM64 Image/modules
-build pass on current mainline. Direct production init/exit KUnit in QEMU
-with injected platform_driver_register() failure passes 3/3 for each
-driver here; on pre-fix code it fails register_failure_unwinds_cpuhp_state
-in both suites and passes the other two. Real hardware NOT_RUN.
-
-v2:
-- Keep only old 1/4 and 3/4 (CMEM and C2C cpuhp init cleanup),
-  unchanged code.
-- Drop old 2/4 and 4/4 (PERF_EF_UPDATE in stop) per Besar's review.
-- Add cover letter, carry Besar's Reviewed-by tags and link v1 threads.
-
-Link: https://lore.kernel.org/all/20260514010629.76558-1-sauravsc@amazon.com/
-Link: https://lore.kernel.org/all/ah2gKxlr8mBSSg9f@willie-the-truck/
-
----
- drivers/perf/nvidia_t410_cmem_latency_pmu.c |    6 +++++-
- drivers/perf/nvidia_t410_c2c_pmu.c          |    7 ++++++-
- 2 files changed, 11 insertions(+), 2 deletions(-)
+T24gMjAyNi8xMi8yMSAxNzoyOSwgRnUgSGFvIHdyb3RlOg0KPiBGb3IgSHlnb24gcHJvY2Vzc29y
+IG1vZGVscyAweDTigJMweDgsIHRoZSBkaWUgSUQgc2hvdWxkIGJlIG9idGFpbmVkDQo+IGZyb20g
+dGhlIE5vZGVJZCBmaWVsZCBpbiBFQ1ggb2YgQ1BVSUQgbGVhZiAweDgwMDAwMDFlLg0KPiANCj4g
+U3RhcnRpbmcgd2l0aCB0aGVzZSBtb2RlbHMsIEh5Z29uIENQVXMgc3VwcG9ydCBDUFVJRCBsZWFm
+IDB4YiBidXQNCj4gZG8gbm90IHN1cHBvcnQgbGVhZiAweDgwMDAwMDI2LiBDb25zZXF1ZW50bHks
+IHRoZSBkaWUgSUQgYW5kDQo+IGxvZ2ljYWwgZGllIElEIGNhbm5vdCBiZSBkZXJpdmVkIGZyb20g
+dGhlIEFQSUMgSUQgc3BhY2UuDQo+IENQVUlEIGxlYWYgMHhiIG9ubHkgc3VwcG9ydHMgY29yZSBh
+bmQgcGFja2FnZSBsZXZlbHMsIGl0IGNhbm5vdA0KPiBlbnVtZXJhdGUgZGllIElEcyB3aXRoaW4g
+YSBzb2NrZXQuDQo+IA0KPiBIb3dldmVyLCB3ZSBmb3VuZCB0aGF0IENQVUlEIGxlYWYgMHg4MDAw
+MDAxZSAoRUNYKSBwcm92aWRlcyB0aGUNCj4gbmVjZXNzYXJ5IGluZm9ybWF0aW9uLiBJbiBIeWdv
+biBDUFUgZGVzaWduLCB0aGUgTm9kZUlkIGZpZWxkIFs3OjBdDQo+IGVuY29kZXMgYm90aCBTb2Nr
+ZXQgYW5kIERpZSBJRHMgaW4gdGhlIGZvcm1hdDoNCj4gICAgIEJpdHMgWzc6NF06IFNvY2tldCBJ
+RA0KPiAgICAgQml0cyBbMzowXTogRGllIElEDQo+IA0KPiBXZSBjYW4gY2FsY3VsYXRlIHRoZSBj
+b3JyZWN0IElEcyhkaWVfaWQgYW5kIGxvZ2ljYWxfZGllX2lkKSBieSBwYXJzaW5nDQo+IHRoaXMg
+ZmllbGQuDQo+IA0KPiBTaWduZWQtb2ZmLWJ5OiBGdSBIYW8gPGZ1aGFvQG9wZW4taGllY28ubmV0
+Pg0KPiAtLS0NCj4gICBhcmNoL3g4Ni9rZXJuZWwvY3B1L2h5Z29uLmMgfCAxNCArKysrKysrKysr
+KysrKw0KPiAgIDEgZmlsZSBjaGFuZ2VkLCAxNCBpbnNlcnRpb25zKCspDQo+IA0KPiBkaWZmIC0t
+Z2l0IGEvYXJjaC94ODYva2VybmVsL2NwdS9oeWdvbi5jIGIvYXJjaC94ODYva2VybmVsL2NwdS9o
+eWdvbi5jDQo+IGluZGV4IGVjNTFjMmI5YS4uYWEzYzgzNWVkIDEwMDY0NA0KPiAtLS0gYS9hcmNo
+L3g4Ni9rZXJuZWwvY3B1L2h5Z29uLmMNCj4gKysrIGIvYXJjaC94ODYva2VybmVsL2NwdS9oeWdv
+bi5jDQo+IEBAIC0xOTMsNiArMTkzLDIwIEBAIHN0YXRpYyB2b2lkIGluaXRfaHlnb24oc3RydWN0
+IGNwdWluZm9feDg2ICpjKQ0KPiAgIA0KPiAgIAlpbml0X2h5Z29uX2NhY2hlaW5mbyhjKTsNCj4g
+ICANCj4gKwkvKg0KPiArCSAqIEFkanVzdCB0aGUgZGllX2lkIGFuZCBsb2dpY2FsX2RpZV9pZCBm
+b3IgSHlnb24gbW9kZWxzIDB4NC0weDguDQo+ICsJICogSW4gSHlnb24gQ1BVIGRlc2lnbiwgdGhl
+IE5vZGVJZCBmaWVsZCBvZiBDUFVJRCBsZWFmIDB4ODAwMDAwMWUgKEVDWCkNCj4gKwkgKiBpcyBu
+b3cgZml4ZWQgdG8gcmVwcmVzZW50IHRoZSBzb2NrZXQgSUQgYW5kIGRpZSBJRCwgYWxsb2NhdGVk
+IGFzDQo+ICsJICogNCBiaXRzIGVhY2g6IHNvY2tldCBJRCA9IE5vZGVJZFs3OjRdLCBkaWUgSUQg
+PSBOb2RlSWRbMzowXS4NCj4gKwkgKi8NCj4gKwlpZiAoIWJvb3RfY3B1X2hhcyhYODZfRkVBVFVS
+RV9IWVBFUlZJU09SKSAmJg0KPiArCSAgICBjLT54ODZfbW9kZWwgPj0gMHg0ICYmIGMtPng4Nl9t
+b2RlbCA8PSAweDgpIHsNCj4gKwkJYy0+dG9wby5kaWVfaWQgPSBjcHVpZF9lY3goMHg4MDAwMDAx
+ZSkgJiAweGZmOw0KPiArCQljLT50b3BvLmxvZ2ljYWxfZGllX2lkID0gKGMtPnRvcG8uZGllX2lk
+ID4+IDQpICoNCj4gKwkJCQkJIHRvcG9sb2d5X2FtZF9ub2Rlc19wZXJfcGtnKCkgKw0KPiArCQkJ
+CQkgKGMtPnRvcG8uZGllX2lkICYgMHhmKTsNCj4gKwl9DQo+ICsNCj4gICAJaWYgKGNwdV9oYXMo
+YywgWDg2X0ZFQVRVUkVfU1ZNKSkgew0KPiAgIAkJcmRtc3JxKE1TUl9WTV9DUiwgdm1fY3IpOw0K
+PiAgIAkJaWYgKHZtX2NyICYgU1ZNX1ZNX0NSX1NWTV9ESVNfTUFTSykgew0KPiANCg0KTEdUTS4N
+Cg0KUmV2aWV3ZWQtYnk6IFB1IFdlbiA8cHV3ZW5AaHlnb24uY24+DQoNCi0tIA0KUmVnYXJkcywN
+ClB1IFdlbg==
 
