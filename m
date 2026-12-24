@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798082535;
-	b=1XMYA6E4Pj7FzHQbQAWeKQYD8aib5vQoMDz0HxyAttGE7cpWDQc4S6qjaLPkiSG13qKX
-	 1dE1ElBctHopUvIVe05f8KNj7Q55AV24pbF1D013M1gAu0vx+BAIvJf73a3/0I+mqOc68
-	 VZQHP1zeVqSJrdNO9yzujJqHTc8CKyels8iJWW9x83RIkMnn/iMoIkcf3TksqEAvHk9z1
-	 iXGzIm/TdVYGyWkXocGcVCz9gO0Hic5ERdbDephzeNKpxIj9Qgw6ZypjI2h6sjoZ6+LU1
-	 2PbZ6J1FB/mIO07Hxr2jGaexHqS148W5iJ5K2BJP5frbU10pBTbozYS08IvzRoTentQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798082535;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ME8drLkn5PbEPaO5eezI7X1jvD1cPgHy1h742Jh/0uA=;
-	b=VuWNYAImhR2tW4f8JUWb695j+xMk/en/bA52QgU7ol1cK7BBjjAs/pCx4zM8n7dXfc1O
-	 yyL4Es+Y+YyshynzONaKnHLuDtj82wHpka25jLpx2g1fbIx5X5nE1qldun0UICkwA/mzG
-	 beOKKO7VUHGClCmhGjVfo6OMi9jEp++pdSAP6gzggWYcXLft10NU+FomtNhLv5iIdgyQB
-	 UzGcbcO3grDDSYG9GVIjtDSj4p391ybTzzKjoLUns4CN8bQ6sX1aTF9wlLtK78qcSjYOd
-	 RAts10aDfU5PiM73nEO7kEEocaDE43fRLutGaay50pd/Te0n4yL8bdaZ45F5SOhPvhA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YnGSstNu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A19DB606A31A;
-	Thu, 24 Dec 2026 03:22:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YnGSstNu
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798082535;
-	b=jYRl7AcNbvGsGQNWd5AuFCOFAxi4ZsemawtVFQjtRTLGjTdIbQHd2wmB69TKEiswv8qj
-	 mAa+eCFK5prr4QQ72zrxluVrqw/1OlSSufnt5Yb50FZ3UXJsrU+xGecTVhVaalJdbYrgp
-	 oksmNImj6joevh0p+pYqPeWLCbtFGB2KfTuDtLfJj7hzjxj4EdKC6xs/36aj2Wy+AGsdZ
-	 /nFgz8dCu1E+KCRQi3JsaZ1UDSsBGHoroRrCIn9Uk1jRwzyyJNR6cOJ03LGM/yd4XHq0y
-	 ZB5FqS2aZey3tNRHnYCAuMFHYQQyK051YVaMi5erTO5yBzPvMoq16/FmaoVbGeoB8qw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798082535;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ME8drLkn5PbEPaO5eezI7X1jvD1cPgHy1h742Jh/0uA=;
-	b=ERG/AyCJfLX44chR0S1Xz0LAjF2wEI3WsL4+JwqoKs4Zw6GrxnqiEJMRwVm6cfOgxs6v
-	 e3vXlNdnbdRUVA952Adc4Ajutc8utmbNn+wuzIusioDPwm/w2EhFoHouBTwFIkm721jes
-	 KGXbjE7eC5pGromYF5H7u8cOC2HsErkk0faH1bgqKaeaGFqlC8NB2a+XnPVyWAo6J2kch
-	 pjMEBI3LDeo+k8fG/F+IrauohBf1OE2b0ardGuipJ64T/UZMm9OGQnO/ofYssgms3KX6k
-	 sMuERWJSIa2wj5VxaIq5EoLV+z3LmvsGp19DpT/iAD+FdfS80fGT4+gtjgN6Pj26l2w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798082536;
+	b=JN2f01sSirbQ4YqateNctJEeZ1kmHtcBn0PVxM1LHcWzdZASkun8OYa6BMXs62uryT6L
+	 zClWdl/Ly/2um9d+3dqcfm/QOuTbmO7klZGHFX6s9haXYYvL6jATqBb3NgY4LgI4lWZ+f
+	 nrWFDaWpWbrE7/R5iaR8RetkffnnCukwoblDOJ6FUFKntTCr/W9nlq4dLNjkKqD0BINKb
+	 OT5ubXxRhNww7NRMF3MkaY+dr9wUFnr0y8geGGROq8ojRY7zCMg0n8poRo3h7M0Tdhitc
+	 LnYbmHmwB55hM9W43QZ1ZWay7Bne77aRBy1AqWMCjxjtbdKMbiY5IvBRfWndYxqHryw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798082536;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:From:To:Cc:Subject:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=lx6ucw21f09v6m+2BbDuPLfhGzZ+Y/eAsKSolJDVeTI=;
+	b=tgUf0Ny/N+8DfDx6fLkhndC7yYqZPu+eqvUJRAgyHOc6o2mPA/Sh5u3TQ0epv7MgruN0
+	 eOa1+YqbbDo8mTtYKXr8fffPqvI7BpAO26Ol2Gi8O8qgGS0d62eWGbnUPBtOJLWHZF3F5
+	 kg3jCPZvlXKAF04q1X3pBRJf68rOeDBGgpm1jsU0AVar1yBj2SsizNfq/tsMO1sJmutfi
+	 CFb/jWxVb0X8eRl/Lr6xaaGjEeozkbSvNYCe+QHwXj6JHX5NrwCYM6MZx58AyI4HP4Y3P
+	 IdBdoup+HhmBPyiW6YFSckNPkBv8lPo8t9kXqhp2KceOXKaOJ9KXmVCzUEPB7BNmmLQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GMBXjzKb;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 877E61F000DB;
-	Thu, 24 Dec 2026 03:22:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798082535;
-	bh=ME8drLkn5PbEPaO5eezI7X1jvD1cPgHy1h742Jh/0uA=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=YnGSstNu1GNvnythnATqHDaZTOf1LssQZvxd/L3MteUsqMo4fSARoy4eNrgq6YLzT
-	 CXxyKyaVxMSu0kuPNTkJyiNhmaekzPbckNO4cwZHLwF7oalZgssTxJa7QLXWosqArK
-	 AQ/MfypFXm5vaxpE7SZ2nlcdgfCTMVlbT35J18RpSXZNjyZvg+PlF+QWK92W89EDuZ
-	 NY74cziCGE8NtU20fLV1GB62KvJ0x21+yzray2SWWeihZS0yu845BQ4bSvD67sov7i
-	 oIw/YwdFELpk5diNA25qT87RIJUyksVteODMW3DjR1t9MJFGlBXfD8Me3Xi5hPxW/W
-	 VSDKyJqlN427Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 18373572D8;
-	Thu, 24 Dec 2026 03:22:14 +0000 (UTC)
-From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
-Date: Thu, 24 Dec 2026 03:22:14 +0000
-Subject: [PATCH v2] power: supply: qcom_smbx: Make the float voltage
- adjustable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86AFE606A682
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 03:22:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86AFE606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GMBXjzKb
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38acbc73b74so2574124eec.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 19:22:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798082536; x=1798687336; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:date:message-id:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=lx6ucw21f09v6m+2BbDuPLfhGzZ+Y/eAsKSolJDVeTI=;
+        b=GMBXjzKbdgTBpep6ZjCA4oyyRj9t9ngGznatnM3/3qbPRZU8EdXFefQIMaXFnpFG+H
+         kIAyKl8x/ZaGzMmZcegroQ4A1miG7DAo0UfmqjAmCYNgkSz8z6uHLX03iyDaC3Ug7vNT
+         vEnp+HdohQvnYiVduq3gpdIROabhKGPTKOCDrO8Sy2VfeiswZiPkFxlAad+9di63WVr1
+         epRQViA+M9xWH+WGw3TSNvyhh7WXQR98EUs226WHiKVddWLPrJGnC08RHqeWdvhU7QzX
+         kIwerDUqGdeg80lFP0m7Rg7eliO8kyJNPbgrS4di68WzlrySNBwhEYEto8qHP3OjcraC
+         7t0A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798082536; x=1798687336;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lx6ucw21f09v6m+2BbDuPLfhGzZ+Y/eAsKSolJDVeTI=;
+        b=xF8btRvictSOE97PKJhNc2s9UEunKAsBXWNbHRL2C+3isXRoyV/IsF/eVSp0eVSl7Z
+         3US1jTyCIUX7T5Y+LmZfXnJXlIEwxyF81EtYNTQoW8BH9ji99US9694Hp9dA9rEJXsQl
+         QTP2Dw5xqwTdCqKeaxmfEknV2aZ8nXrBvAczqX4BRXEtWXak8N6ZZ5aIhAjTAAte6xXr
+         6QESM1q9D0N5M2+ps9q5mg9HrosZC+ueSgRhCk8D9FnPpkFGHzsyH1KIONYs/6p1UsnD
+         3/bp0j3UOWO1qLTRr5qM2xGy0eLzVuGJ0sQlgC5/qqJWfCO/XaR1nsz9ys/joUbEbUl8
+         ZiCg==
+X-Forwarded-Encrypted: i=1; AL+hErGjyLweIASWYhouk59SShLzewMq4Mpiwq6yrEaxed8Jen+Wuv89Yox2+yIcNT8GZUa7+Wpc24XQpuTGxcE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEwoNQjO64YMZJuFQ3/1+L2bjmmSF9rLqy2xnfGpa0Qvbd+O6TH
+	x6b03GdvnJah0Z3HKpnusxUkB5R4rW0TpTtzXUd3G93YExmMeGsIwvah
+X-Gm-Gg: AZFdTZcA2Zw9iE9QiPxmS9obGNpeM+wLguygUB4ZhId0wDrwSQsl+oK5Txm5TxQWYrl
+	Q+k4BJieatYKu650jPO9dWPNBBiHVrNV2MsZG4Xob0qFYPldKEGOEtBZyvNIufqjw6dM+/yscg5
+	d2Sm/dF/0lPUrSzhuKipbkUnJsiW8rhrf5plMVNVFZVyA4TSFQ4U1OVDIsmKUawj8vJRrG81uda
+	44sa0ILGZHbtn4925q3db1FT0Khm/DXzZMTJvWjIW92m5Hutr7fGEZpDKjDQT03XGEqLmlXvLd4
+	jGXER6jtrCYfFEuN33Mb8h3F6pYvrD5dD2ZG3i2LBGMrYioHrqfcZ/b3iQNgjqhht+OQakLIfwG
+	4vHAx3ens5FiKEBQ8Tnrith7DwMEsTOGcLH/ECLYCQUJaS2+O9CA3XNIWwh4J641NKEGZaWW2eA
+	lz7keR7bHcud9tQUIQDXVi4Bc3/sB19Vy46+QOXBfr1N9vsRpunrfJ17fam8LXBzSXtWMlT8Bb/
+	x9zLOw2AtS5ufj9rjsojweHtADcnqJZZT4ZJ8qtvZKW/zG2jBKvg4xk59EzjKAy3j5/DOhqCLVu
+	5OyrXojPaLj8wLaqD6M4b3jKBR84BfLN+OKURkXnsFFcDzprtw4glVjFtR2vzJVej6w5J9OHaiW
+	A8jL6/Sbty0pi51b4ZSuYG3D34qs1+R98mpQpZ6yuYu22KQ==
+X-Received: by 2002:a05:7301:2f85:b0:38a:9ce4:6c9 with SMTP id 5a478bee46e88-38b27905209mr12135254eec.8.1798082535537;
+        Wed, 23 Dec 2026 19:22:15 -0800 (PST)
+Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([128.14.31.132])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d217346eesm816087eec.2.2026.12.23.19.22.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 19:22:15 -0800 (PST)
+Message-ID: <6b2c8fe7.c3901ecc.1e4c40.5025@mx.google.com>
+Date: Wed, 23 Dec 2026 19:22:15 -0800 (PST)
+From: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>,
+ "David S . Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org,
+ "Jason A . Donenfeld" <Jason@zx2c4.com>, Ard Biesheuvel <ardb@kernel.org>,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] crypto: af_alg: reject partial skcipher requests without
+ export state
+In-Reply-To: <20261223215654.GA2007@quark>
+References: <20261223170155.75778-1-zhuruofan.zrf@alibaba-inc.com>
+ <sashiko-outbox-286459@kernel.org> <20261223215654.GA2007@quark>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,212 +104,12 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-b4-smbx-ccv-v2-1-a0b0dff50bd2@enser.io>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22PwQ6CMAyGX4XsbNU16MCT72E4sFKkJg6z4YIhv
- LsbXj1+zf9/bRcV2AsHdSkW5TlKkNElwF2haGjdnUG6xAqPeNYaEWwJ4WlnIIrQG2O6vqw6W9c
- qNV6ee5k32635cXjbB9OUFTlh28BgfetoyKOMB8fzBJsfUefQIGEa/We7Keos+78+atBwZKISt
- bGniq7s0jt7GVWzrusXwuY8XNwAAAA=
-X-Change-ID: 20261122-b4-smbx-ccv-f777df48db99
-To: Sebastian Reichel <sre@kernel.org>
-Cc: Casey Connolly <casey.connolly@linaro.org>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- Robin Snyders <robin@snyders.xyz>, Raj Aryan <raj.aryan@oss.qualcomm.com>, 
- linux-pm@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Erik Peterson <emcp@enser.io>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082533; l=7347;
- i=emcp@enser.io; s=ultron; h=from:subject:message-id;
- bh=prk2CFYsF54sCdLHhwlhDZ+097oeSWv1lG8tbJJi0cU=;
- b=x6ogMPZpxkpvP/ba7f7HrgvR/cgqrDHRbFHkxIE7UDIQ2SoxH9o8GiO47T0xMzD/8mEww6ZLz
- 5Bml2hr3mV2BD15eHZIm+RnyYHTQW8cGvCIQlhzw2aLqS5suicdD1BX
-X-Developer-Key: i=emcp@enser.io; a=ed25519;
- pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
-X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
-X-Original-From: Erik Peterson <emcp@enser.io>
-Reply-To: emcp@enser.io
-Content-Transfer-Encoding: 7bit
 
-From: Erik Peterson <emcp@enser.io>
+Hi Eric,
 
-The driver programs the float voltage once at probe, from the battery's
-constant-charge-voltage-max-microvolt or voltage-max-design-microvolt,
-and userspace cannot change it afterwards. Charging to a lower voltage
-is the usual way to slow the ageing of a battery that stays plugged in,
-and other chargers allow it through a writable constant_charge_voltage,
-for example bq25890 and bq256xx.
+Thanks for the explanation. I'll drop the af_alg partial-state patch and wait=
+ for your lskcipher and statesize/export/import cleanup; the incremental-oper=
+ation check can then be limited to cbc, ctr, and ecb as you described.
 
-Expose the float voltage as a writable CONSTANT_CHARGE_VOLTAGE, and the
-value programmed at probe as CONSTANT_CHARGE_VOLTAGE_MAX. Writes are
-clamped between the lowest setting (3487500 uV) and that maximum and
-rounded down to a 7.5 mV step, so userspace can charge to less than the
-battery data allows but never to more, as bq25890 does. The encoding is
-the one commit 2a26d260e72a ("power: supply: qcom_smbx: fix float voltage
-selector") corrected. Without battery data the maximum is the setting
-the boot firmware left, which probe keeps since commit a2d7dc538da2
-("power: supply: qcom_smbx: validate battery float voltage"). It is read
-before the power supply is registered, so a write that arrives as soon
-as the supply appears is clamped too.
-
-A float voltage below the battery's present voltage stops charging, as
-intended, but the charger also raises BAT_OV, and that bit can stay set
-after the float voltage is raised again. The driver derives status and
-health from it, so they keep reading "Not charging" and "Over voltage".
-This patch does not change that.
-
-Signed-off-by: Erik Peterson <emcp@enser.io>
----
-Tested on a OnePlus 6T (PMI8998) on v7.4-rc3. constant_charge_voltage_max
-reads 4395000, and writes read back as follows, with the register checked
-through regmap debugfs:
-
-  4100000 -> 4095000 (selector 0x51)
-  4500000 -> 4395000 (selector 0x79, the maximum)
-  3000000 -> 3487500 (selector 0x00, the lowest setting)
-
-After the float voltage was raised again the battery charged within
-seconds, but BAT_OV was still set ten minutes later and cleared at the
-next boot. Commit 2548e4fa576a ("power: supply: qcom_smbx: notify battery
-overvoltage recovery") reports the fall of that bit; here it did not fall.
-
-PM660 was not tested.
-
-Robin Snyders' SMB5 series and Raj Aryan's PM4125 series, both pending,
-touch the same driver. Neither makes the float voltage writable; whichever
-goes second needs a small rebase.
----
-Changes in v2:
-- Read the maximum before registering the power supply; a write that arrived in between
-  was clamped to 0 and programmed 3.84 V
-- Set the maximum from the programmed selector instead of reading it back
-- Test results below the --- line, not in the commit message
-- Changelog names the merged commits this builds on (Robin Snyders' selector fix,
-  float-voltage validation and BAT_OV recovery notify)
-- Sent under my real name; v1 went out as EMCP333
-- Link to v1: https://lore.kernel.org/r/20261122-b4-smbx-ccv-v1-1-0ecc4217b58c@enser.io
----
- drivers/power/supply/qcom_smbx.c | 45 ++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
-
-diff --git a/drivers/power/supply/qcom_smbx.c b/drivers/power/supply/qcom_smbx.c
-index a4f5ffd3cd6e..cf661d3be909 100644
---- a/drivers/power/supply/qcom_smbx.c
-+++ b/drivers/power/supply/qcom_smbx.c
-@@ -369,6 +369,7 @@ struct smb_init_register {
-  * @base:		Base address for smb registers
-  * @regmap:		Register map
-  * @batt_info:		Battery data from DT
-+ * @float_voltage_max_uv: Highest float voltage userspace may set, in uV
-  * @initial_charge_enable: Charging enable state before hardware setup
-  * @status_change_work: Worker to handle plug/unplug events
-  * @cable_irq:		USB plugin IRQ
-@@ -383,6 +384,7 @@ struct smb_chip {
- 	unsigned int base;
- 	struct regmap *regmap;
- 	struct power_supply_battery_info *batt_info;
-+	int float_voltage_max_uv;
- 	u8 initial_charge_enable;
- 
- 	struct delayed_work status_change_work;
-@@ -405,6 +407,8 @@ static enum power_supply_property smb_properties[] = {
- 	POWER_SUPPLY_PROP_HEALTH,
- 	POWER_SUPPLY_PROP_ONLINE,
- 	POWER_SUPPLY_PROP_USB_TYPE,
-+	POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE,
-+	POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE_MAX,
- };
- 
- static int smb_get_prop_usb_online(struct smb_chip *chip, int *val)
-@@ -639,6 +643,32 @@ static int smb_get_prop_health(struct smb_chip *chip, int *val)
- 	return 0;
- }
- 
-+static int smb_get_float_voltage(struct smb_chip *chip, int *val)
-+{
-+	unsigned int sel;
-+	int rc;
-+
-+	rc = regmap_read(chip->regmap, chip->base + FLOAT_VOLTAGE_CFG, &sel);
-+	if (rc < 0)
-+		return rc;
-+
-+	*val = SMB2_FLOAT_VOLTAGE_MIN_UV +
-+	       (sel & FLOAT_VOLTAGE_SETTING_MASK) * SMB2_FLOAT_VOLTAGE_STEP_UV;
-+
-+	return 0;
-+}
-+
-+static int smb_set_float_voltage(struct smb_chip *chip, int val)
-+{
-+	unsigned int sel;
-+
-+	val = clamp(val, SMB2_FLOAT_VOLTAGE_MIN_UV, chip->float_voltage_max_uv);
-+	sel = (val - SMB2_FLOAT_VOLTAGE_MIN_UV) / SMB2_FLOAT_VOLTAGE_STEP_UV;
-+
-+	return regmap_update_bits(chip->regmap, chip->base + FLOAT_VOLTAGE_CFG,
-+				  FLOAT_VOLTAGE_SETTING_MASK, sel);
-+}
-+
- static int smb_get_property(struct power_supply *psy,
- 			     enum power_supply_property psp,
- 			     union power_supply_propval *val)
-@@ -668,6 +698,11 @@ static int smb_get_property(struct power_supply *psy,
- 		return smb_get_prop_health(chip, &val->intval);
- 	case POWER_SUPPLY_PROP_USB_TYPE:
- 		return smb_apsd_get_charger_type(chip, &val->intval);
-+	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE:
-+		return smb_get_float_voltage(chip, &val->intval);
-+	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE_MAX:
-+		val->intval = chip->float_voltage_max_uv;
-+		return 0;
- 	default:
- 		dev_err(chip->dev, "invalid property: %d\n", psp);
- 		return -EINVAL;
-@@ -686,6 +721,8 @@ static int smb_set_property(struct power_supply *psy,
- 					  USBIN_SUSPEND_BIT, !val->intval);
- 	case POWER_SUPPLY_PROP_CURRENT_MAX:
- 		return smb_set_current_limit(chip, val->intval);
-+	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE:
-+		return smb_set_float_voltage(chip, val->intval);
- 	default:
- 		dev_err(chip->dev, "No setter for property: %d\n", psp);
- 		return -EINVAL;
-@@ -698,6 +735,7 @@ static int smb_property_is_writable(struct power_supply *psy,
- 	switch (psp) {
- 	case POWER_SUPPLY_PROP_STATUS:
- 	case POWER_SUPPLY_PROP_CURRENT_MAX:
-+	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE:
- 		return 1;
- 	default:
- 		return 0;
-@@ -1011,6 +1049,10 @@ static int smb_probe(struct platform_device *pdev)
- 	if (!desc->name)
- 		return -ENOMEM;
- 
-+	rc = smb_get_float_voltage(chip, &chip->float_voltage_max_uv);
-+	if (rc < 0)
-+		return dev_err_probe(chip->dev, rc, "Couldn't read vbat max\n");
-+
- 	chip->chg_psy =
- 		devm_power_supply_register(chip->dev, desc, &supply_config);
- 	if (IS_ERR(chip->chg_psy))
-@@ -1056,6 +1098,9 @@ static int smb_probe(struct platform_device *pdev)
- 	if (rc < 0)
- 		return dev_err_probe(chip->dev, rc, "Couldn't set vbat max\n");
- 
-+	chip->float_voltage_max_uv = SMB2_FLOAT_VOLTAGE_MIN_UV +
-+				     float_voltage_sel * SMB2_FLOAT_VOLTAGE_STEP_UV;
-+
- skip_float_voltage:
- 	rc = smb_init_irq(chip, &irq, "bat-ov", smb_handle_batt_overvoltage);
- 	if (rc < 0)
-
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261122-b4-smbx-ccv-f777df48db99
-
-Best regards,
---  
-Erik Peterson <emcp@enser.io>
-
-
+Thanks,
+Ruofan
