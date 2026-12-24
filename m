@@ -1,123 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798102432;
-	b=YYTP7sXHHGtw0X7Dw/IRD2ZFOoG4PEas0RO6p/2u5A9ZNlFPUpzt5Un2z8NAvzR4VwgM
-	 E1znd9G0bEorhZqwRnvjiwOWWS1fGNo+w3pJJIAv2N0xDCimVsbRNz2b0QNcpi2T8WHax
-	 GJBXvflN1ZwKdbk9kc85VLKbctYiqR0BNykN3nLa5YHqQShOdsVJaLZtDLSrnC0mjqbgz
-	 J8rbL/PtHjr+K6orMqqiXvp3e/oPLaifbttPUMB8AdtlK4c+jbp5URLU/z4SSk5/GIg0b
-	 mCsQJueAKLftvKz6xn789Jt1Y6alZcBGIXnmifW1sTJZOdmZaYWrxWOz8A41qgEpIXA==
+	t=1798102538;
+	b=No5EvLpuEF+PAxayfYc0SOn4vpUytAzttH2CTwZgDUPM99E/gzdpJ5AkzfyYoEPp4e0p
+	 t06+RgrBPdOL3j2WBBrDngorc7MOeVQ3cQsDyTFBxh/ElEg0jjwb+9Eg9GHZXlWpCWUde
+	 y0PiR9FWcd9p0kApE6XLKEaE9MdUmyc53HL1zzC6bWiPmYm3++g/Q+bznVoCY7iU82nti
+	 w7LW8ICgN2GwSc+rAMW1fZgxihLoOiCDBVDcOnLbWz11D/KfWYhsIsTgcaQWhPFJb+8Ne
+	 GA/Z/Mbpbyn453eqTIqBsIvAGbtrx3xZQgDCEAeueq/w1DC3+LdGAIXbB70NOBU6nrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798102432;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=dFl2zEA9rvb9STUpiFtGQdL/FuGlZMQZSJ+/APtEdg8=;
-	b=TxoCuW5Otei96b+Vvz3lw8HiQCjC8hlL0JEog6nOyhGCopYIGxh/NMbzEzlDIIg0mjYn
-	 ydVZFJ2w+rnZdsApeiuqBjEqaiPWqMoGPJSrgfOn1vpYPHyoW2myRJdN9uOhn3FrIj7md
-	 3UgI2ZqPlJcIotBeIi9lczU39FoxxiuJN1GFAfiI3NHp2tRDIbIcuQT5uy5xeqqCz+ojK
-	 CUk/dHbsOQADT0BbhGMQOWExtF+5JphnVO6XMH/1L0E5bqRswvdvViaBQW8beNeDSRB8z
-	 fdaJkXLNVcsdN3Iz3ftypIw5oMF7phYG9iwSudBidxx/GUocXO4GMavsPHWoOx1D1Sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798102538;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=QfKH6lKFt8K0UpsawKEYFBJWgSzQUhpLZJXTbWsUlkg=;
+	b=WIqO4mr8v//AQv7qnRiYCz9lZg9/XnB6EbRu1Uy7/chGI+8+Zd5QH1wqziQyyFZ1+zJ3
+	 w19n/LikjuG1yL4M6Uy8pAi5QAnAOhDXIsBDeFRh/jsbgMYZLelWXOkl6Q30hPczWqX2F
+	 TUIH8RqhMFkd5Ls3fa7Aw7tYZPIQF94KlHwTZVIPLOFcbdNPewfVh+O/i82z3sBDNQhFC
+	 zy+SmXPKAhC4IeeDJyvriuPAmHTB69ocaiD2rBlaSLUYT7+F7uMCj1zg+tc/3Zch0fxlx
+	 IYeh0WvEUJaNudVoXVAkITfEwQCNX55yWCsY4hje3BBDuthw7StAsmjEjW4sP3nVaOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fE+Ogquz;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XItLTcJC;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.72
+Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96D92606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 08:53:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96D92606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fE+Ogquz;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XItLTcJC
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5SJGQ518950
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 08:53:50 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	dFl2zEA9rvb9STUpiFtGQdL/FuGlZMQZSJ+/APtEdg8=; b=fE+OgquzxMvGBnC9
-	qMfMtmHYJEkmdzPE9OYyaTenmOYHr5QGdU9GK4kegYNeM4395AwwVuSR0jcj0gw6
-	XC1QoF0+ZpOqZrVVs0/CuZKuiCgfKCdF0p/3KxVwAehlluqAZxZRJ79SOvgTvjvu
-	m5KyWhWSHwu1ojWUuCec2+WTAVDNRb4Kas0O3gziRb2SgrISk2C6tSv2gfUHDlMk
-	SdvGsPMQg+lUdK4ZmaalFp8mYLluFYbrc7vSzcBcoPmtIo3yNjjWSMuzzUVJ2hk6
-	23NyvmzMRWbdE0rFwaRa1bv7SemYD/6Gm3doCIbazb74nbBQT0nYLuGSzOl5CY3f
-	3KVUjw==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrmamt33c-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 08:53:49 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3bba05c1250so3602611a91.2
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 00:53:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798102429; x=1798707229; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dFl2zEA9rvb9STUpiFtGQdL/FuGlZMQZSJ+/APtEdg8=;
-        b=XItLTcJCYCAngrDbZeC0bYsojgWZTSyTRQIcGCV9jxlwxtcG65NYyaOmSZtMZuw5Qo
-         rdN7unqlZZD6eloSU8qhGt3LSpFVM/QYmkoGsQxqe96GqfNBh63WV9TAC0n2cdBXje1D
-         Zh2nkERA1c5n/Mw9WBpFv44ko1//NPhVmgRFcHvQWdYiEqJxwBVa9X5bGjWZut3LpYVD
-         HnFlMdJsv2y7uSmksvuFac/F3OqCpG1W/I3vH6qJ+gIHnfCTclaeZuOnmpRdyQtPyNpb
-         jc/I9d+DJDgaT9nr6pTr4MFmZwKhCV5Pcd0O0n8MZPs04bA1j+17zKGQ+kDcVpUI7gsi
-         6JbQ==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4429606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 08:55:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4429606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-86661faedc9so2550600a34.0
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 00:55:37 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798102429; x=1798707229;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=1e100.net; s=20260707; t=1798102537; x=1798707337;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=dFl2zEA9rvb9STUpiFtGQdL/FuGlZMQZSJ+/APtEdg8=;
-        b=aZxpPWU/J/ZeYL9u0r0JGLyZhOuwBI4LpndDaRqyzXTJUhIx1YIrVUVT5sME81crXy
-         fHJJDVAtj1L1PSu2OI6pNTsaWhEJW8mgEvbtX6sDm8UXYE3RbUbiNdJK8P3k1fZ5ugyK
-         npO2t2kHaGNHnYZm8NWvW/V5ZEuQOg56rRpUr7CBJva/1nmQjrsKe14poFc44tjPNVA5
-         qQEh3/LxaFa4+mP+tUSZw2X3kcbubmZ16nerdA8HSYPmLF3KjlPCD1whX/bocpHB+x0q
-         0Knb6DvISRFy8nrH+Q0sFqAL60lLvnshPhDSg84X6sTSulyeDPUDQZnSJz6Efeai2Ayx
-         37Eg==
-X-Forwarded-Encrypted: i=1; AL+hErEkX5tNSN3+9aVscsTC3z7vohny49koAHlse1Gh0w/lgovkt3RLAxjdjvf8fVboSEKvOflWa02VQn/YPus=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEnPuA6uNCTSIXO5pRX+kOK6XdUQt3w3kjgr6LO2juNA+CSK250
-	NZF10O94GRqaXTiwwc1sr7b9uTMN+LQrU27zdo+v2yxoiI4bFS80vsCfK7rqVuwQBvDga6vmLSs
-	MSuxjvOyacSeXMGxQZbWW8z5fwmwHf4fu22EpGTyO4H+kmZSHojK74VRa3+wLoOAh5qk=
-X-Gm-Gg: AZFdTZdo0WwrN8KMpGY1LqUb/IqR8FAV5b6v6QGaXUN+J8JG0g8jywFnOiHJiLGfWL2
-	ezlxomnubJKbP0d7wV5cTyXR3cnbuTNXZ1U8pwq+6727EEFp0f/xkBO7HQX22S3IvP3zy4gdCpr
-	GrWGDYoigdAaRmKsuACOwIFSMsYgCEWR6TP0YmDHIZqQPKtfaVPAsAp1AvUsarfPZsob4P6H87f
-	f2YDZmW+Ae9OHqo7z3Lp0tYfddMkVKBVBbFaGexVv4g/rGoT5FEtqB8CfVvKUczK3jrL/cLPywd
-	JVQxZr4UuGVCUGPLRrVWR1RkTJMchFFUChUlhYvj7Sn6unfYz4MaC07+eVotl1fysy2ozWuHF5e
-	61KclzauPtAs0/IqiNoH2BjdCkfxSdrlkfimDDyoEH44eaO5LTac3kKZXG15uE5CpYS9XMxoiIA
-	CkTbyUvC7r45xq7N+kdcdqewemCA==
-X-Received: by 2002:a17:90b:1c86:b0:3ac:ffb8:183b with SMTP id 98e67ed59e1d1-3bbbb7e08cdmr6947948a91.51.1798102428965;
-        Thu, 24 Dec 2026 00:53:48 -0800 (PST)
-X-Received: by 2002:a17:90b:1c86:b0:3ac:ffb8:183b with SMTP id 98e67ed59e1d1-3bbbb7e08cdmr6947930a91.51.1798102428427;
-        Thu, 24 Dec 2026 00:53:48 -0800 (PST)
-Received: from QCOM-aGQu4IUr3Y (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6a30cf5sm28358777a91.2.2026.12.24.00.53.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 00:53:48 -0800 (PST)
-Date: Thu, 24 Dec 2026 16:53:41 +0800
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-Cc: Jakub Kicinski <kuba@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
-        Heiner Kallweit <hkallweit1@gmail.com>,
-        Russell King <linux@armlinux.org.uk>,
-        "David S . Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-        netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] net: phy: aquantia: read AQR113C abilities from the
- PMA
-Message-ID: <ayzdlbga0knRXqH-@QCOM-aGQu4IUr3Y>
-References: <20261224051715.1129100-1-shengchao.guo@oss.qualcomm.com>
- <CAPTcHHR0ui0sPZ36uiuCZSi4kGDPsP2tjM1kAqwMByMGLXO3hg@mail.gmail.com>
+        bh=QfKH6lKFt8K0UpsawKEYFBJWgSzQUhpLZJXTbWsUlkg=;
+        b=m7/5QxpsaE9TZ0tiVKYRWrDXRXk9RCEArLKTKAluwZWzql6KIJ2TP7N8ubZskP8Yrp
+         brHqn2DvMzaUvG1e09dBKAEkbktxk06DSHu7HXkpuleHEHgp2ks3ehtpIzE5Ze221lO0
+         5juciOQC4CUV50dmH5eqi+sTE0L/PuFQ1raem58zk3E3IoVc0jOMhlGdiFA9JkNWKwPf
+         yv0mdUC7xDH8XlR3oiAWjoyFX1y/VQPwxsovx6chnkGzJrXXfhXg+9nolQqaEN9pG9Rs
+         pRkj/g+lAwKUx8a0Mg8hUA9VLAL6/nUoT89IEHoPKFFtPbpBXHMFowloVCwYKLEh/Gcv
+         RThw==
+X-Forwarded-Encrypted: i=1; AL+hErHrJbIYCYmSg1+o2U73BKF5QkNIoyrREI59XSHoRhZr59apkQoQiNeULqTf5WuZHAeGVZrPiZP8P/3M1Pc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGDTyG3v4pFxLeRTX8C1790G7Fkg0HMnmncC04P7yqncdb6Jv4a
+	2zq6lWq3AfCESCDyvbIqjrvR8Gd5aDh3cvFdh5GfY09hkvhpzqXGQ1GOPNHUHuhRDpbVI8ulOoR
+	5tWJzy1UdhqyUdlTyZvQyUdSQGktrKi3COveaURgztCf70Rk3V0JVCt75TKM=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,137 +58,221 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAPTcHHR0ui0sPZ36uiuCZSi4kGDPsP2tjM1kAqwMByMGLXO3hg@mail.gmail.com>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAzNSBTYWx0ZWRfX8590V/7QrIhC
- xYyVuwLMfTqgPoZq1WuUc/l4OO0xdqqX2q4S+cIf5W6AEgSvslQJYsxGunNrFExwiZUyYmWV0Z8
- Id9OEsvZFVdw4fGG1LZwhfWdISrdhnk=
-X-Authority-Analysis: v=2.4 cv=ULBIjyfy c=1 sm=1 tr=0 ts=6b2cdd9e cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=73wBTDEL0XAg__kAccIA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=uKXjsCUrEbL0IQVhDsJ9:22
-X-Proofpoint-GUID: M-UUajK7pjcrN0rVu1LJRe4ja9Js0uNg
-X-Proofpoint-ORIG-GUID: M-UUajK7pjcrN0rVu1LJRe4ja9Js0uNg
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAzNSBTYWx0ZWRfX4kUmKOiIIFb+
- eJJvN3HdEMlV8D7JM/gjX/p1o4q7/XTBlnd8SOCczpSrO2WRVMlJaUk6rhkn6Eq1zrrO7eOPuz5
- o+ZDzTcdcxn6jBeIKWyvrhaFgaaN2J67hnil9ZmyQaYbBDKtmuS9O2wMr0ETjm9NGvBTT6buVp9
- CKd5BRngYwi1tT4UR+gssdwsZ582vS2FlOR7OKKqezf7qT37xp2MWFkjXvEV6ebvhHrql16gHSN
- zNxOcKHpZ3E9pZvX9MUbDdlSMLwdxIIcKW+HR1ifcBHIlbz9uUOhhPqI2yhAjuMg7xKNSJ2bffP
- OZ79WeSn2BCfASfEWGaopa4DHXU7kMzTP+S0nFsPahYvh+6I/uLFNZtYOVV1YkNeizzGDFb6ted
- lJ29c4sHbxJQNRA0vqoGw/b7SngEfmBkDzVlkVglFdyMosQfn/8xmoNTIdQS+mx07ULsurLvpa7
- 6R8Zp1UBmqz0P3mw62Q==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-24_02,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 phishscore=0 clxscore=1015 adultscore=0 lowpriorityscore=0
- bulkscore=0 priorityscore=1501 suspectscore=0 malwarescore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240035
+X-Received: by 2002:a05:6808:1907:b0:573:d802:fb0 with SMTP id
+ 5614622812f47-589a2a2abe3mr6938304b6e.13.1798102536727; Thu, 24 Dec 2026
+ 00:55:36 -0800 (PST)
+Date: Thu, 24 Dec 2026 00:55:36 -0800
+In-Reply-To: <6b2cc929.649a30c8.2d8e6e.055b.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2cde08.2b5b5d80.356c7.0a23.GAE@google.com>
+Subject: Re: [syzbot] [nvme?] [lsm?] [integrity?] possible deadlock in
+ process_measurement (7)
+From: syzbot <syzbot+b1fbeeb94ad1e9725112@syzkaller.appspotmail.com>
+To: chaitanya.kulkarni@wdc.com, hch@lst.de, kch@nvidia.com, 
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-nvme@lists.infradead.org, linux-security-module@vger.kernel.org, 
+	sagi@grimberg.me, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, Dec 24, 2026 at 03:50:55PM +0800, Hongmei Xu wrote:
-> On Thu, Dec 24, 2026 at 1:17 PM Shawn Guo
-> <shengchao.guo@oss.qualcomm.com> wrote:
-> >
-> > Commit 184ee52965c3 ("net: phy: aquantia: add get_features() for
-> > AQR113C") gave AQR113C a fixed list of link modes, saying that the PHY
-> > misreports its speeds in the PMA extended abilities registers. It
-> > doesn't. The PHY in question was described in DT without
-> > "ethernet-phy-ieee802.3-c45", so it was created as a Clause 22 PHY and
-> > phy_probe() read its abilities from BMSR/ESTATUS, which only show 100M.
-> > Read through the PMA, the AQR113C on Qualcomm Nord RRD reports
-> > 1.11 = 0x40fc and 1.21 = 0x0003, i.e. 100M, 1G, 2.5G, 5G and 10G.
-> >
-> > The fixed list also includes modes the PHY doesn't report, such as
-> > 1000baseT_Half.
-> >
-> > Read the abilities with genphy_c45_pma_read_abilities() instead, which
-> > also reads the EEE abilities. Set the PMA/PMD and AN MMDs in
-> > mmds_present so that this works when the PHY was found via Clause 22,
-> > where MDIO_DEVS1/2 aren't read; otherwise Autoneg isn't reported and
-> > phy_probe() disables autonegotiation. Keep TP, which the fixed list
-> > provided and the PMA read doesn't set.
-> >
-> > Fixes: 184ee52965c3 ("net: phy: aquantia: add get_features() for AQR113C")
-> > Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-> > ---
-> >  drivers/net/phy/aquantia/aquantia_main.c | 16 +++++-----------
-> >  1 file changed, 5 insertions(+), 11 deletions(-)
-> >
-> > diff --git a/drivers/net/phy/aquantia/aquantia_main.c b/drivers/net/phy/aquantia/aquantia_main.c
-> > index 312bae4927a8..a3c57350d0d7 100644
-> > --- a/drivers/net/phy/aquantia/aquantia_main.c
-> > +++ b/drivers/net/phy/aquantia/aquantia_main.c
-> > @@ -1136,20 +1136,14 @@ static int aqr111_get_features(struct phy_device *phydev)
-> >
-> >  static int aqr113c_get_features(struct phy_device *phydev)
-> >  {
-> > -       /* AQR113C does not correctly report 10G in PMA extended abilities.
-> > -        * Build on aqr111_get_features() for 5G/2.5G and add 10G explicitly.
-> > +       /* The PHY can be found via Clause 22, in which case MDIO_DEVS1/2
-> > +        * haven't been read. Set the MMDs needed to read the abilities.
-> >          */
-> > -       int ret;
-> > +       phydev->c45_ids.mmds_present |= MDIO_DEVS_PMAPMD | MDIO_DEVS_AN;
-> >
-> > -       ret = aqr111_get_features(phydev);
-> > -       if (ret)
-> > -               return ret;
-> > +       linkmode_set_bit(ETHTOOL_LINK_MODE_TP_BIT, phydev->supported);
-> >
-> > -       linkmode_set_bit(ETHTOOL_LINK_MODE_10000baseT_Full_BIT,
-> > -                        phydev->supported);
-> > -
-> > -       genphy_c45_read_eee_abilities(phydev);
-> > -       return 0;
-> > +       return genphy_c45_pma_read_abilities(phydev);
-> >  }
-> 
-> Original patch manually set the 2.5G/5G/10G abilites for CL22 mode,
-> now it totally relies on the PMA registers reporting 2.5G/5G/10G
-> correctly in case of C22 access for a C45 PHY.
+syzbot has found a reproducer for the following issue on:
 
-Being found via Clause 22 doesn't change what the PMA registers
-contain; it only changes how they're reached. These are the same
-registers phylib reads for any AQR113C described as Clause 45, and for
-any Clause 45 PHY without a get_features() callback. If they couldn't
-be trusted, that wouldn't be specific to Clause 22.
+HEAD commit:    c4a6ad67fcaf Merge tag 'perf-tools-for-v7.5-2026-12-21' of..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=106241ff980000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=b944fa01dfa41a84
+dashboard link: https://syzkaller.appspot.com/bug?extid=b1fbeeb94ad1e9725112
+compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=146241ff980000
 
-On Nord RRD with the PHY described by "ethernet-phy-id31c3.1c12" only,
-i.e. found via Clause 22, the PMA reports the same as with the Clause 45
-description, and with this patch ethtool shows:
+The issue was bisected by AI to:
 
-  Supported link modes:   10baseT/Full
-                          100baseT/Full
-                          1000baseT/Full
-                          10000baseT/Full
-                          1000baseKX/Full
-                          10000baseKX4/Full
-                          10000baseKR/Full
-                          2500baseT/Full
-                          5000baseT/Full
-  Supports auto-negotiation: Yes
+commit d5eff33ee6f80864d889d64fd3f6ea7b78dd1b24
+Author: Chaitanya Kulkarni <chaitanya.kulkarni@wdc.com>
+Date:   Wed May 23 04:34:39 2018 +0000
 
-with the link up at 1000Mb/s against a 1G partner.
+    nvmet: add simple file backed ns support
 
-> It does not bring any benefit instead it raises risk if PMA registers
-> can't report correctly in some corner cases possibly.
+reasoning:      https://syzkaller.appspot.com/ai_job?id=96e9dc7a-00f8-4679-a4bc-af90e19979d7
 
-The benefit is that the link modes come from what the PHY reports,
-rather than from a list in the driver. The fixed list advertises
-1000baseT_Half, which the PHY doesn't report. Reading the PMA in
-get_features() is also what Andrew suggested, and what other drivers
-do, including aqr105_get_features() in this file.
+AI-generated root cause summary:
+A circular locking dependency exists among &ima_iint_mutex_key[depth]
+(iint->mutex), &p->frag_sem (configfs_fragment->frag_sem), and &subsys->lock
+(nvmet_subsys->lock) when a custom IMA policy measures configfs files.
+nvmet_ns_enable() holds subsys->lock (and is invoked from
+nvmet_ns_enable_store() holding down_read(&frag->frag_sem) and
+down_write(&nvmet_config_sem)) across nvmet_file_ns_enable() ->
+filp_open(ns->device_path, ...), which triggers ima_file_check() ->
+process_measurement() and locks iint->mutex before file_check_backing()
+validates the file type. Meanwhile, when a non-readable configfs file is opened,
+process_measurement() holds iint->mutex while ima_calc_file_hash() calls
+dentry_open(..., O_RDONLY) -> __configfs_open_file() ->
+down_read(&frag->frag_sem), and nvmet_ns_device_path_store() acquires
+subsys->lock under down_read(&frag->frag_sem). With a waiting
+down_write(&frag->frag_sem) from configfs_rmdir() or
+configfs_unregister_group(), the same frag_sem and iint->mutex instances can
+form a real 3-way deadlock.
 
-As for corner cases, there is no evidence of one. The misreport that
-the original patch was based on turned out not to exist. The other
-fix-ups in this driver each correct a misreport that was observed. If
-an AQR113C that misreports turns up, it can be handled the same way,
-e.g. by adding the missing modes after the PMA read as for the AQR105,
-with the register values to back it.
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=b1fbeeb94ad1e9725112
 
-Shawn
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+b1fbeeb94ad1e9725112@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: d5eff33ee6f8 ("nvmet: add simple file backed ns support")
+
+nvmet: adding nsid 1 to subsystem testsubsys
+======================================================
+WARNING: possible circular locking dependency detected
+syzkaller #0 Not tainted
+------------------------------------------------------
+syz-executor586/6084 is trying to acquire lock:
+ffff888035af09a8 (&ima_iint_mutex_key[depth]){+.+.}-{4:4}, at: process_measurement+0x5ab/0x23c0 security/integrity/ima/ima_main.c:319
+
+but task is already holding lock:
+ffff88803233a868 (&subsys->lock){+.+.}-{4:4}, at: nvmet_ns_enable+0x4f/0x8c0 drivers/nvme/target/core.c:746
+
+which lock already depends on the new lock.
+
+
+the existing dependency chain (in reverse order) is:
+
+-> #2 (&subsys->lock){+.+.}-{4:4}:
+       lock_acquire kernel/locking/lockdep.c:5942 [inline]
+       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
+       nvmet_ns_device_path_store+0x53/0x1b0 drivers/nvme/target/configfs.c:547
+       flush_write_buffer fs/configfs/file.c:207 [inline]
+       configfs_write_iter+0x302/0x4e0 fs/configfs/file.c:229
+       new_sync_write fs/read_write.c:580 [inline]
+       vfs_write+0x6af/0x1040 fs/read_write.c:672
+       ksys_write+0x12a/0x250 fs/read_write.c:724
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #1 (&p->frag_sem){.+.+}-{4:4}:
+       lock_acquire kernel/locking/lockdep.c:5942 [inline]
+       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
+       down_read+0x94/0x4c0 kernel/locking/rwsem.c:1584
+       __configfs_open_file+0xe8/0x9c0 fs/configfs/file.c:304
+       do_dentry_open+0x674/0x1470 fs/open.c:1010
+       vfs_open+0x8a/0x400 fs/open.c:1117
+       dentry_open+0x71/0xd0 fs/open.c:1159
+       ima_calc_file_hash+0xe1/0x380 security/integrity/ima/ima_crypto.c:269
+       ima_collect_measurement+0xa8b/0xcd0 security/integrity/ima/ima_api.c:309
+       process_measurement+0xea8/0x23c0 security/integrity/ima/ima_main.c:427
+       ima_file_check+0xbf/0x110 security/integrity/ima/ima_main.c:688
+       security_file_post_open+0xc4/0x210 security/security.c:2810
+       do_open fs/namei.c:4975 [inline]
+       path_openat+0x16af/0x2640 fs/namei.c:5138
+       do_file_open+0x20e/0x430 fs/namei.c:5167
+       do_sys_openat2+0x163/0x1d0 fs/open.c:1501
+       do_sys_open fs/open.c:1507 [inline]
+       __do_sys_openat fs/open.c:1523 [inline]
+       __se_sys_openat fs/open.c:1518 [inline]
+       __x64_sys_openat+0x12d/0x210 fs/open.c:1518
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #0 (&ima_iint_mutex_key[depth]){+.+.}-{4:4}:
+       check_prev_add+0xeb/0xe60 kernel/locking/lockdep.c:3209
+       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+       validate_chain kernel/locking/lockdep.c:3952 [inline]
+       __lock_acquire+0x1528/0x1f40 kernel/locking/lockdep.c:5288
+       lock_acquire kernel/locking/lockdep.c:5942 [inline]
+       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
+       process_measurement+0x5ab/0x23c0 security/integrity/ima/ima_main.c:319
+       ima_file_check+0xbf/0x110 security/integrity/ima/ima_main.c:688
+       security_file_post_open+0xc4/0x210 security/security.c:2810
+       do_open fs/namei.c:4975 [inline]
+       path_openat+0x16af/0x2640 fs/namei.c:5138
+       do_file_open+0x20e/0x430 fs/namei.c:5167
+       file_open_name+0x1eb/0x490 fs/open.c:1459
+       filp_open+0x2e/0x50 fs/open.c:1476
+       nvmet_file_ns_enable+0x97/0x460 drivers/nvme/target/io-cmd-file.c:41
+       nvmet_ns_enable+0x5f7/0x8c0 drivers/nvme/target/core.c:764
+       nvmet_ns_enable_store+0x11e/0x160 drivers/nvme/target/configfs.c:792
+       flush_write_buffer fs/configfs/file.c:207 [inline]
+       configfs_write_iter+0x302/0x4e0 fs/configfs/file.c:229
+       new_sync_write fs/read_write.c:580 [inline]
+       vfs_write+0x6af/0x1040 fs/read_write.c:672
+       ksys_write+0x12a/0x250 fs/read_write.c:724
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+other info that might help us debug this:
+
+Chain exists of:
+  &ima_iint_mutex_key[depth] --> &p->frag_sem --> &subsys->lock
+
+ Possible unsafe locking scenario:
+
+       CPU0                    CPU1
+       ----                    ----
+  lock(&subsys->lock);
+                               lock(&p->frag_sem);
+                               lock(&subsys->lock);
+  lock(&ima_iint_mutex_key[depth]);
+
+ *** DEADLOCK ***
+
+locks held by syz-executor586/6084: 5, on CPU#1:
+ #0: ffff888023cd4478 (sb_writers#14){.+.+}-{0:0}, at: ksys_write+0x12a/0x250 fs/read_write.c:724
+ #1: ffff888038421880 (&buffer->mutex){+.+.}-{4:4}, at: configfs_write_iter+0x76/0x4e0 fs/configfs/file.c:226
+ #2: ffff888025656570 (&p->frag_sem){.+.+}-{4:4}, at: flush_write_buffer fs/configfs/file.c:205 [inline]
+ #2: ffff888025656570 (&p->frag_sem){.+.+}-{4:4}, at: configfs_write_iter+0x218/0x4e0 fs/configfs/file.c:229
+ #3: ffffffff913b4da8 (nvmet_config_sem){+.+.}-{4:4}, at: nvmet_ns_enable_store+0xa5/0x160 drivers/nvme/target/configfs.c:790
+ #4: ffff88803233a868 (&subsys->lock){+.+.}-{4:4}, at: nvmet_ns_enable+0x4f/0x8c0 drivers/nvme/target/core.c:746
+
+stack backtrace:
+CPU: 1 UID: 0 PID: 6084 Comm: syz-executor586 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+Call Trace:
+ <TASK>
+ __dump_stack lib/dump_stack.c:94 [inline]
+ dump_stack_lvl+0x100/0x190 lib/dump_stack.c:120
+ print_circular_bug.cold+0x178/0x1be kernel/locking/lockdep.c:2087
+ check_noncircular+0x146/0x160 kernel/locking/lockdep.c:2219
+ check_prev_add+0xeb/0xe60 kernel/locking/lockdep.c:3209
+ check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+ validate_chain kernel/locking/lockdep.c:3952 [inline]
+ __lock_acquire+0x1528/0x1f40 kernel/locking/lockdep.c:5288
+ lock_acquire kernel/locking/lockdep.c:5942 [inline]
+ lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
+ __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+ __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
+ process_measurement+0x5ab/0x23c0 security/integrity/ima/ima_main.c:319
+ ima_file_check+0xbf/0x110 security/integrity/ima/ima_main.c:688
+ security_file_post_open+0xc4/0x210 security/security.c:2810
+ do_open fs/namei.c:4975 [inline]
+ path_openat+0x16af/0x2640 fs/namei.c:5138
+ do_file_open+0x20e/0x430 fs/namei.c:5167
+ file_open_name+0x1eb/0x490 fs/open.c:1459
+ filp_open+0x2e/0x50 fs/open.c:1476
+ nvmet_file_ns_enable+0x97/0x460 drivers/nvme/target/io-cmd-file.c:41
+ nvmet_ns_enable+0x5f7/0x8c0 drivers/nvme/target/core.c:764
+ nvmet_ns_enable_store+0x11e/0x160 drivers/nvme/target/configfs.c:792
+ flush_write_buffer fs/configfs/file.c:207 [inline]
+ configfs_write_iter+0x302/0x4e0 fs/configfs/file.c:229
+ new_sync_write fs/read_write.c:580 [inline]
+ vfs_write+0x6af/0x1040 fs/read_write.c:672
+ ksys_write+0x12a/0x250 fs/read_write.c:724
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7fd90378d077
+Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
+RSP: 002b:00007ffe21417e80 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+RAX: ffffffffffffffda RBX: 0000555572670400 RCX: 00007fd90378d077
+RDX: 0000000000000002 RSI: 00007fd9037c8181 RDI: 0000000000000003
+RBP: 00007fd9037caaf0 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000202 R12: 00007fd9037c8161
+R13: 00007fd9037c8181 R14: 00007fd9037c8171 R15: 0000000000000002
+ </TASK>
