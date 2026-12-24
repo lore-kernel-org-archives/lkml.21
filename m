@@ -1,54 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798123718;
-	b=jkeDpKnY6gX41V3Na/HOZov3FiCxIOa+VgolWwO1T3VHb+Xwx02Yf4xkZmRWqfc6uKOE
-	 Rgnbvq0+nTZfp/EwPD27/akn8aOEApeaztddntqLQtnUQZVJyf/OU8Twuu3SHIVOfP70h
-	 sVGItGiLTptpt6JYOiJsOQxx9K0v+2cTSpT6vtnswt/1Y38gnJBGesAPycl5oWy5iHgRI
-	 doJ9OJIpdIRZ+zqeMlTZB0GdK74wRjyme2hI6T4n1nOKzG1DD91tpIJX1RqzsN22LujCV
-	 55YL0VN8COm0oaflsHi04To22QBCP5ROpr2I1r+SqY00ew0WZZeG1EBqSILDv8MqHPQ==
+	t=1798124265;
+	b=by0F6hCAiXBtXGGgasiy5dSlXXJRqeKI2rs8xF058vAncLoHZ7lTTuUwpYuLibddvDVW
+	 Ther4OV/yktV4kgQt9w4bmzpu/JyfJ9LJjyN4WUl20hiRP+zJTNYEhJwhElbryyhOLgYi
+	 RXAiUf3yvm1hH/fDEKBsl+Shl7VorqoJxVnEmXcoWTLAzr92EBLWJGhj1dC9TJEJSpO4t
+	 D1Mj0C5u6CRra7f2QxaSxAAP3xvrEtDdcZI8XW8KgW/f+0NVph0jz4Bb7LM221fOlvBn/
+	 0BNld8LBDIgde6rV2Vtg5Xq90WS5oI9t7gI366PV5shxDE2rAxqYbWNZblvB+ApRBvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798123718;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=F2s+qCT7SK4tWaHYvP729ypipaOTf2cPYip7hOUdK4I=;
-	b=FWXPNwckBfgbw83bAivL6jYlhT/VNxG/PN0kNs1AOlDBnx8xSajqV75iqEMWcEsMsKGR
-	 4jwyyKrDjEaznZrCbRXV90HQO/P14zIWYsdPJ0O7MIHv5c8/oVsz1p8JdQ+pJtIRrLo9Z
-	 q0q+T0O5kjj5YlZ/b33aQCFw9snRf1mWw8LG+iGAO78lkP6yBqTS+KA2b434JxREGX4XG
-	 DpwLg4IsZHmDLjs//4nnqJ6Be6IDaVAW/EvUCy8UQLRRH+42HZTgfM0lIOhlLyZ4DDbhU
-	 v8GdJ6Yva5BGtrSSO0Bw2JwweCJD7gNjU7htUw/ph2mwd6w4pVJ5hNZwS/59cBop3MQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798124265;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=0Q+nfZtEbP0T8r84iGLrqcGJQm46eMcD3Acn1JoaHv0=;
+	b=w0Qa4sScEQRRp46iCcazqe3XY0x3VuVIY+lfolnZG2oOrMBBHvuY9f6fLKDEdiu600L3
+	 fGEp7sgBJpWOguY0oFE4L+UuldqoWpyieJiGO1MBF+tPiep8IU9pdc2fm6VXEzLYg/SYw
+	 1cSMpqrwB1uA5LxqZMbpZxuR3Ut2ml2CfdclCQkhZmOyq+3i36X+DoHNraF5FPCmNEw3h
+	 grDSycFmpvy33JeIzGJ8fRWRfbJDk09e1Lah53Gn6uOf92yelPueFqnXqY+sQY18oDQdQ
+	 b1zYyOc+PcTpsOpW162uadcYURYTolZhJW3hGXx9U+64kwHHPHUJ2RFXHlbx+bHMd4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ba2qLJ22;
+	arc=none smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BB17606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 14:48:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BB17606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-58688320465so3350919b6e.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 06:48:38 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A240606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 14:57:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A240606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ba2qLJ22
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3bbf590f4fdso678804a91.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 06:57:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798124264; x=1798729064; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0Q+nfZtEbP0T8r84iGLrqcGJQm46eMcD3Acn1JoaHv0=;
+        b=ba2qLJ22O+8Sz27evXuPAnQAv+06c1jv65zT7/hcZk1r9VWgreOhkdrI6xkOASXZTi
+         9D3n1d4zjqWpQeN41fVBICA3pPpbY/I6ZYXr8Zb1hyiPQYUhAMwNQ5q21pM5ph0GL1Rz
+         p3AxuKfs+g/SNYc4PBuYsZQQBd5q0IY1k+VxiaWgYsYQuhsv1JXLbHD7hbVN6gWnuQoW
+         QCXDFrXu9WdIa0RF1d4xHX7PrnA74DG6mIJiTECvt480wjx2fHFZapDXGI/N1ojTZMXc
+         FKF0yz3U9pFdO4EgyBNE2m48CFEVWNYB10T5tWl2lCR8QvRsPoQ8cW9Z5saVMw/UZsJf
+         Kjog==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798123717; x=1798728517;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=F2s+qCT7SK4tWaHYvP729ypipaOTf2cPYip7hOUdK4I=;
-        b=yoyn0bILXaZn6gIXsMO89t03CvQYLpThybj86RNmTMEZal0oBpXHevQ+m9v3p7QE5+
-         5obXW0Iy3y/zgvVdmAg2gA18cS31xQEozfI9Y8gOmo2e6ZiQv5uuKRov6Sps74wJYzvE
-         JUypWfo6Ub7BxmVTZYKeHzN4NdES/H4S3NsL73TiqaTXKcN9ERwZEGeMhHhQvE7Fcah+
-         RX1jN4ZCWAd3nwyhFQNhv4kAuCLz9PCwOUXRLmBvuziY5kzxmJQXBi7VrbJVu3qAIIdO
-         Wm9zUKwmQciprQ1B9L1OfXUc4F7h1q6ka4hdCGvATEFtLOd46eTaBOjlhlCm5tpUBRRd
-         EwAw==
-X-Forwarded-Encrypted: i=1; AL+hErGmmbOl4LEYaA+GB/MjlB1RFZqNIVzioC9QFNNmW79GLZCeyyw3m6EW+O3qz1FmDVI5BuNSZ2d0PigmZFk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGCAlh8S8GuctJasTZWeApLY5LEYkd86GPRZ7JmgAIU+Nk0c9qS
-	RKV4zYEvnslWs+1pWu88Yt/6tN4eUJM8bZw+qYhwewC17U+PGx5r/4KF/T2qtnMdoQLbLGzUjMw
-	q6YKT2/OLwtT9BzghbHW/WdHJiTCU7advyjlFS+/aj9scXYiDv0PSGy+7SeM=
+        d=1e100.net; s=20260707; t=1798124264; x=1798729064;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0Q+nfZtEbP0T8r84iGLrqcGJQm46eMcD3Acn1JoaHv0=;
+        b=Lr8juQcZqAeis/g6FIbq7HvX7ETcg6CpZvV9kLuJi7+NvMwuFYAm7Cf29TD6U6Dnsw
+         MP9Rnv5cMjPkBlilBQyJN7V4BE7tqghiJc3sBrZQEWhz20WM5lbNIwLnmYwEIMmFVKH5
+         /6cHyuBlnL4FdMRArjuB9ShNWmEK7IvBEsr0drHse5tekQDlxwQPmen1prhubIVtcNAa
+         kPEtSwf+n2ygGtTSm5hroV37SE3zDLtLIwSBxx4ySA7eB/S4T/BIxkEBxZWyjkGz82ls
+         Gs+8SOPeVeEUBrFSpc4NfaF+h3mLIC0NjYpNIA4uTRXTzUIuXMXIpoZJt377OwAoJjzz
+         z3UA==
+X-Forwarded-Encrypted: i=1; AL+hErEAqL9bLcaviRTSBZRaE3U3oOrnFJfJO8fHTgpuXrJfN95VhhneASc5NuHzn2xTLRoXuJkFzkyrOJ+I3Sc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFSdxDhxr/FgciGh5YS9dZY8RAy/YqwxE0tb4iFqcmSnmqf2Eo6
+	KJfWgkCvaImQRwQ8MGcmhIp0hZWZdzKt3LXtty0APs8zohumEjMKQiBC
+X-Gm-Gg: AZFdTZfBvRtCuEG4wr4RNS2KtTZ8OzANgKkADm6pz5aIlgf2yUl3VZQ1xXPrc5oK3Lo
+	VyjuIv5ddgjkmKflwPVz4XWFo0jb915u0mjGxfveHp0gcrLyOw0ChHd+zYRTVb+2LJlq2svWUEl
+	xDADmQuWsFr9rE12MtJiNPb39q9jopjXhScZSvNbOt674eOqhmG+KPGVdgaOON7OXgqSytpIl/D
+	bLknThaMcUt7eA/qKgykhG00RibeL5asBSyraqA9+vMjR+Q92Af0RT3RdyogLWpxwCaMq2oCxbw
+	/iZNzrrGtwQEv/VRvT1lg1tbCAhYo4KvMAfgqHQdY9VJhEJCQLKgqo1y1fVMM4NAqk6rnp8PJg1
+	Il+fxNNCykGmQkx86HZKwINVjRo7KzCGFRtL3jRgPmq7qNTwPMAjvPd5QedscAEBAq3FcXr5DNl
+	zJNtu8eTXcJZnGY4asxjdyYeIjvj8ezO7CYGiG8DYwiXYkupZjtbIajhUobpGqO8ukleAwAsR7D
+	NF4aVt9YRq5qSF+xoLKk9RLz5VUmPTkUh0rQkfUOjXPgB4v8eK+ZcQQqXJK4F0zCI5VWIStPmTB
+	7n7THrHLv6p93evYuZKn4+LkjiM0WzZbbUX8MFJIY4GcPTNUASz93rUUZpHxyIDYeXVES4Ol0NH
+	s94RN+M+XIQGHYQXwsdSeJBJO+5YoSfn7gmRpgk3iN8e+hz8f8Lo=
+X-Received: by 2002:a17:90b:3f4c:b0:3bb:aa61:3bf7 with SMTP id 98e67ed59e1d1-3bbbb486d31mr6884291a91.19.1798124264271;
+        Thu, 24 Dec 2026 06:57:44 -0800 (PST)
+Received: from localhost.localdomain ([2405:201:301c:f8cd:18ea:31bc:2e02:6ee1])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6f38fab0sm23778185a91.1.2026.12.24.06.57.39
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 24 Dec 2026 06:57:43 -0800 (PST)
+From: Aryan Sinha <sinha.aryan03@gmail.com>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Sean Wang <sean.wang@mediatek.com>,
+	Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>,
+	Chen-Yu Tsai <wenst@chromium.org>,
+	devicetree@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Aryan Sinha <sinha.aryan03@gmail.com>
+Subject: [PATCH v3 0/2] arm64: dts: mediatek: Add MT8189 Skywalker based Tarkin Chromebook
+Date: Thu, 24 Dec 2026 20:27:13 +0530
+Message-ID: <cover.1798123859.git.sinha.aryan03@gmail.com>
+X-Mailer: git-send-email 2.46.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,99 +105,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1308:b0:586:59a8:f46e with SMTP id
- 5614622812f47-5899dccf05amr7943774b6e.32.1798123717464; Thu, 24 Dec 2026
- 06:48:37 -0800 (PST)
-Date: Thu, 24 Dec 2026 06:48:37 -0800
-In-Reply-To: <6b2c13c3.ae0c2b3a.1ce7c2.000f.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2d30c5.7f7ffe79.20474.0000.GAE@google.com>
-Subject: Re: [syzbot] [ntfs3?] KMSAN: uninit-value in ntfs_iomap_begin (3)
-From: syzbot <syzbot+6e9a4e07b1542f705b62@syzkaller.appspotmail.com>
-To: almaz.alexandrovich@paragon-software.com, linux-kernel@vger.kernel.org, 
-	ntfs3@lists.linux.dev, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-syzbot has found a reproducer for the following issue on:
+This series adds support for Google Tarkin, an ASUS Chromebook (CM1405,
+CM1406) based on Google's MT8189 (Kompanio 540) Skywalker platform.
 
-HEAD commit:    902b6b938e50 Merge tag 'for-7.5/io_uring-20261221' of git:..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=127da039580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=91dc2afa3484dd
-dashboard link: https://syzkaller.appspot.com/bug?extid=6e9a4e07b1542f705b62
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=10574fb5580000
+Tested on an ASUS Chromebook CM1405
 
-The issue was bisected by AI to:
+It depends on the Genio 520/720-EVK series v4 [1], which adds
+mt8189.dtsi, and on the MT8189 pinmux header [2].
 
-commit 8100b9f6561f61529795bd271dd743bdeb06a073
-Author: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Date:   Wed Oct 7 21:59:11 2026 +0000
+Changes in v3:
+- Dropped the hw prober patch, it is applied (Tzung-Bi)
+- Use IRQ_TYPE_EDGE_FALLING for the GSC TPM interrupt (Sashiko)
+- Use bias-disable for the eMMC reset pin, the pull was already off
+  (Sashiko)
+- Dropped the vaux18 and vsram_proc2 always-on overrides, mt6359.dtsi
+  already has them, and the vrfck one, it does nothing on the MT6359P
+  (Sashiko)
+- Fixed the comment on the always-on supplies
+- Link to v2: https://lore.kernel.org/r/20261211133756.18950-1-sinha.aryan03@gmail.com
 
-    fs/ntfs3: allow a zero cluster count for resident attributes
+Changes in v2:
+- Rebased on the Genio 520/720-EVK v4 series, which now has the SPI
+  nodes and the watchdog label, so those two patches are dropped
+  (Louis-Alexis)
+- The SPI binding was sent on its own and is now applied (Mark)
+- Picked up Rob's Acked-by on the Tarkin binding
+- Link to v1: https://lore.kernel.org/r/20261128141443.13065-1-sinha.aryan03@gmail.com
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=f727c472-69e5-4e18-9e96-ce620647394f
+[1] https://lore.kernel.org/r/20261211-add-mediatek-genio-520-720-evk-v4-0-4f5a980f5f61@collabora.com
+[2] https://lore.kernel.org/r/20251205064357.13591-1-ot_cathy.xu@mediatek.com
 
-AI-generated root cause summary:
-When mounting a corrupted NTFS volume whose non-resident $DATA attribute reports
-alloc_size covering a VCN that is not mapped by its unpacked runlist,
-attr_data_get_block_locked() in fs/ntfs3/attrib.c returns 0 (success) with *len
-= 0 and leaves *lcn uninitialized when new == NULL. In ntfs_iomap_begin()
-(fs/ntfs3/inode.c), local variable lcn is declared uninitialized and compared
-against EOF_LCN (line 992) and RESIDENT_LCN (line 1008) before checking `if
-(!clen)` (line 1026), triggering the KMSAN uninit-value report. Additionally,
-the same contract violation affects ntfs_compress_write() (fs/ntfs3/file.c),
-which compares uninitialized lcn against SPARSE_LCN without checking !clen,
-potentially looping infinitely if lcn happens to equal SPARSE_LCN.
+Aryan Sinha (2):
+  dt-bindings: arm: mediatek: Add Google Tarkin
+  arm64: dts: mediatek: Add MT8189 Skywalker platform based Tarkin
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=6e9a4e07b1542f705b62
+ .../devicetree/bindings/arm/mediatek.yaml     |   4 +
+ arch/arm64/boot/dts/mediatek/Makefile         |   1 +
+ .../dts/mediatek/mt8189-skywalker-tarkin.dts  |  62 +++
+ .../boot/dts/mediatek/mt8189-skywalker.dtsi   | 438 ++++++++++++++++++
+ 4 files changed, 505 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/mediatek/mt8189-skywalker-tarkin.dts
+ create mode 100644 arch/arm64/boot/dts/mediatek/mt8189-skywalker.dtsi
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+6e9a4e07b1542f705b62@syzkaller.appspotmail.com
 
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 8100b9f6561f ("fs/ntfs3: allow a zero cluster count for resident attributes")
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+prerequisite-patch-id: 7aeee7d452186b3bc1c11722b7ddb7dfbae7d396
+prerequisite-patch-id: 7f2d960cde2f0e0a307721150e83b7b05b9a60d7
+prerequisite-patch-id: 056bc0dad2858fc30824fcaf2bc55c71ecf4a22b
+prerequisite-patch-id: cbb095d95655a5f03ec66e163313544cb6f684ef
+prerequisite-patch-id: 2f24de41c48d02650f513b1f32d8a6538b70993c
+prerequisite-patch-id: 3496dfffde507d9e03bf5fb33722e6151db089f9
+-- 
+2.46.0
 
-loop0: detected capacity change from 0 to 2048
-=====================================================
-BUG: KMSAN: uninit-value in ntfs_iomap_begin+0x8bf/0x1610 fs/ntfs3/inode.c:992
- ntfs_iomap_begin+0x8bf/0x1610 fs/ntfs3/inode.c:992
- iomap_iter_next include/linux/iomap.h:389 [inline]
- ntfs_iomap_next+0xdff/0x1340 fs/ntfs3/inode.c:2339
- iomap_iter+0x67/0xbc0 fs/iomap/iter.c:122
- iomap_read_folio+0x6ad/0xe20 fs/iomap/buffered-io.c:688
- ntfs_read_folio+0x79b/0x7f0 fs/ntfs3/inode.c:863
- filemap_read_folio+0xcd/0x360 mm/filemap.c:2570
- do_read_cache_folio+0x8f6/0x10a0 mm/filemap.c:4221
- do_read_cache_page mm/filemap.c:4287 [inline]
- read_cache_page+0x63/0x1d0 mm/filemap.c:4296
- read_mapping_page include/linux/pagemap.h:957 [inline]
- inode_read_data+0xb3/0x4f0 fs/ntfs3/inode.c:1282
- ntfs_fill_super+0x8140/0x90c0 fs/ntfs3/super.c:1680
- get_tree_bdev_flags+0x6f2/0x930 fs/super.c:2111
- get_tree_bdev+0x38/0x50 fs/super.c:2134
- ntfs_fs_get_tree+0x35/0x40 fs/ntfs3/super.c:1870
- vfs_get_tree+0xae/0x5d0 fs/super.c:2171
- fc_mount fs/namespace.c:1306 [inline]
- do_new_mount_fc fs/namespace.c:4094 [inline]
- do_new_mount+0x88a/0x1a60 fs/namespace.c:4170
- path_mount+0x7a2/0x2150 fs/namespace.c:4521
- do_mount fs/namespace.c:4534 [inline]
- __do_sys_mount fs/namespace.c:4761 [inline]
- __se_sys_mount+0x704/0x7f0 fs/namespace.c:4738
- __x64_sys_mount+0xed/0x180 fs/namespace.c:4738
- x64_sys_call+0xe65/0x3350 arch/x86/include/generated/asm/syscalls_64.h:166
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Local variable lcn created at:
- ntfs_iomap_begin+0x175/0x1610 fs/ntfs3/inode.c:953
- iomap_iter_next include/linux/iomap.h:389 [inline]
- ntfs_iomap_next+0xdff/0x1340 fs/ntfs3/inode.c:2339
-
-CPU: 0 UID: 0 PID: 6131 Comm: syz-executor130 Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-=====================================================
