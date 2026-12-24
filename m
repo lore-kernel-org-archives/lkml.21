@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798075892;
-	b=nhTl8iH+Rl/2PQFxx6RZJCuz+pBzxpmXgogIdEHLDAW4gNV5bG3drXqJCLggLiZdAOmH
-	 lHEgRGp8ITugQGwzAVXnrs3qhG+EPczq6He7qMzwFL2gUKO5/JzVsNAqPRl8zUYGVx5PU
-	 hcHXpmczw+P625MKr/1+nI+WRH/3SILapwMk5peY0v/wlzhKqv1xSc3NCmP/QrP53sLzY
-	 uYxXstNAlMvtk/C4fRg19eODG9eSdsD0G0eJJqIY3S7jtlUQN1ctezgrEgO2yIXqVYe/R
-	 nUBVvlq9iVCZWPmhrTM7vkL0g0CmXVc3ocFxOrqVmnr2FYg6hLWFxdjPZiT1GS2cnvQ==
+	t=1798075894;
+	b=iPCtxJT0nW4Pugq6wJsCOVstakCvTxwh2nfnSOkzFMMt9oE3ZozN0lqzpZPcZsgzEV0q
+	 RrflkOjpVdYdLVjL2nSw8K+F3WD81q/XPAYPXN/+Uy/fOE94TDT6BxlHy2fzd/OLr+cAA
+	 JYu+bGroaaqNxv6Y3WZILxDuxge64zazQrwePKQBulfohBS4DCrnbeDY9js+eMefmARD6
+	 UK49lxDOyge8aaXUuMyzg+jgUklCSafY8S6eYmbO5zHHcy7me5gEAtrorNxk6XXF8zrjl
+	 iiPaWm4Q00pq/kLTT/8RtOajdDnHwkt15mEeJATYU04lF8NaruRmjX76RauwCVKqU6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798075892;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798075894;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=eBnmqSy1g/jh8ddp5Y67k1bNzXi2Q/uRAZSSK2r0duQ=;
-	b=kMRdo2pEumranlmbgwo8KSBfgG7p4BxkNi5SWcWB+mnj3k7/LrZZVk0L0C1pOF7FQ8vZ
-	 e64vF8vTT3ijZ5eKSCCRfTH/d7UFEH/MyFTjxchrYLaHBGfeFGG9wQV0dl8JAQeJcp+wc
-	 MoQQP5nykJW2nzCCN+L99STV1WADTjIpPpmeI2JEFzXbK94xiRmbGa3T+Pfai41CMiCfB
-	 +pftt/Me33sImCzci7BrLO1DyHpncKi82NohQtKXV8koW8sVwz2BYVQJJWPcQB561C5zd
-	 4paGQXGcqwZNo/j0B9Ndpo9ZTG/35bOMTEmy82+675L62C0j6oUZZ9EqGkBKm8QEmrg==
+	bh=9g9HrdPo3+dgMx7O3Dyuv+a4ujcoxAOYfH5L/0rlULo=;
+	b=RsOJagX5p+gF78i3DnRrJBjqhlSfk6Rto7H9lH4IKbzpepZpxT8AoCQSG6F0yfNYxszO
+	 JADqMki/SbJm7046hP0TB6o1DxmUKXS/PuoABD8jKQVuz527J/rz/Obv3bx4UPtHMMt0t
+	 JQzLAdOYOZ2kgnLGbOLsUBmLZ8M/h3EINISma/B/J1U9Bk7El3IBCVcynR55X018h3teT
+	 pd70fe/ogJ7wjp8CpMKQTfXrbDpFoIztJUuoFO10QD9Du+/oLQVxaaJdSTcTeyoshL4fQ
+	 Vr3OS0pex8ROGco7dXNkWnUies/FWwzV4gNT1oV7JiUtOJcXHmIRulNtxXvSHZLfCow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hGn6cgO6;
-	arc=none smtp.remote-ip=209.85.210.43
-Received: from mail-ot1-f43.google.com (mail-ot1-f43.google.com [209.85.210.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=chUEx1nc;
+	arc=none smtp.remote-ip=209.85.161.50
+Received: from mail-oo1-f50.google.com (mail-oo1-f50.google.com [209.85.161.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96BCC606A69D
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 01:31:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96BCC606A69D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A2C1606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 01:31:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A2C1606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hGn6cgO6
-Received: by mail-ot1-f43.google.com with SMTP id 46e09a7af769-86652a70a63so1527045a34.1
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:31:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=chUEx1nc
+Received: by mail-oo1-f50.google.com with SMTP id 006d021491bc7-70bf1671c21so1503958eaf.1
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 17:31:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798075891; x=1798680691; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798075893; x=1798680693; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=eBnmqSy1g/jh8ddp5Y67k1bNzXi2Q/uRAZSSK2r0duQ=;
-        b=hGn6cgO6BO3Vib5Hsr/3vJMXtaMl/ZJQxUfu/Wc4eQ0nN2jV7Rqcv/Vt70NQjaRm0w
-         W+VSmNJ1iLTkpF4MFk3DqXo1J10bv2jOXLvXxeFTIIodXqTrmVbjuX97ipBAK1w9ZnCE
-         gd4pAdRMlgvGqi7V4k3NXlAHX4iJncuuX8lZRn8k5UIWSh/AlYRWs1TXSP/rM/S462X+
-         BMKGoEw1zfgQiSCpG9a2a2zIo50j+bC6miJNzq0SAe/2RcP1RriDMCrv0/dP82e/kJO6
-         RgvntV9JBwYZsbLb+8ncv3AKE+MIBFBO1p9M2pSLbSuLYdkFcnV76LWktmwTVqtkGUj7
-         KCDA==
+        bh=9g9HrdPo3+dgMx7O3Dyuv+a4ujcoxAOYfH5L/0rlULo=;
+        b=chUEx1ncZYdhJ1vVhgu1fUe/SDmKpIje3dU6Zcp71C5HNeRyaVhJl7YJWpIfXfqzlx
+         AU8lc32NgfTkevBqIRdqkU2og44GgGiGKOOkubCSIBdAFS2QMEmz1J94ma1/uD6CFUad
+         4KKr67u4oM3hUEyQx35SwLALTFgxXaSoWBj871zyifSzxF5cKlb95XJLXxJWHCP7h4uq
+         UqE+ISjtmMD6UYu8jRnVCrhJ7oO76xKFzbGTbWp1AwwolVMA/fxGRDEolK1Wo9YaF3F/
+         Kkzpn6PSP1Dd0F3nz3/kQR68PiKi9fcw6COlCE+pQxCYxiPA6YsYRqq2SmXaOG+kadsq
+         maCg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798075891; x=1798680691;
+        d=1e100.net; s=20260707; t=1798075893; x=1798680693;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eBnmqSy1g/jh8ddp5Y67k1bNzXi2Q/uRAZSSK2r0duQ=;
-        b=oBK6xYMdcmpGB+ysyTQhJHbt/f5j85MwQjuIoeZK9sAmU7VZygxYcVVoaIf8ih91pB
-         Onw+nlzGwi3juGq3WOwj4yzzbeTEgM/0vsbghU6JKJImYtDPhXdlZG7xDZnfU6yOrRFM
-         WYBZmglVSbCy2LlXszwDTmREm3cN+XUaXiZEIFNTtZQKnKYyDm/bCr/KYymiMpFTqA0b
-         5r6eAonbrTVHT8WKKlvfLBoZGW2sRzYq3pbYL70hTe16OaWYsq5PWl1rwNeob9Anac6t
-         I9Q2PhrTDcMEcW2qws9Mn1kaO9/I0Cbll2JDoB2mX0BUQVBsQE2GyW6Ipybxl6U1tqHR
-         /udA==
-X-Forwarded-Encrypted: i=1; AL+hErFhR5KNLlU0kLneRRWgHZpDDrPbnfYC+7oT/NXa+K5Ubk4oomAtc+E6S6wmYIBJ7Xg7qnUuXZk2HZtH95M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGp38yy8dqNxUjxDLFq+IsQ9wee4MOI6+UrCwv8rV/eHcmvUh0G
-	7Cr51WzFuGRdGNVxkGO4x2GPKUeKGpNV/0JLSCQHPflK+6tTLseYiT0c
-X-Gm-Gg: AZFdTZe8vsfdKOfBi3ptH9/5MxSgn9LEo6K3myCL4cGJ0q8bXS8IY6AHjDiHeajz7S1
-	70Vo7MxWO6I9GDx5yruBdc21XHufbdcQvFtOTflas82zqc14MghD022sKTvsC6OXoeTcLxOMCKe
-	X5SVcCqSDGDoAQoD8W+jzJKHQaPsmjunPHDZAhZ0GTCdG1KyuA0h/fqQ5/sRZjfyrLkbzTKHRgQ
-	9k5oOtvmr+wUeUUfdEjsEHGQ+IpTKwPnfHJlW40EoktSkuaE4aZUWODt6PvhE4ndsBiPbtNhyqm
-	TcK9Cwx1mV8XbqOJxmT8MsocJeU9ZD3q5FdGePsuOnLFDH9BsnXGSSs4F4Eq/KMc0D0WTsubVdb
-	l3g/zCmHCODEsgJIuVHzGouzL3yL2oXg7SAPHhFFhks/OawFRJ3ckBsZ2wzXjMqfTtXk26UvwFa
-	ULWD08Y/7RwL4Z3RiheXH9gJsqE2wOz4sX3eZRpGtFxKE9Mupd1maUgKpqnPTPmEUvVBVaUIJr5
-	b9GYOsHEkXbrDMzXcH3UFw0tWpThbdDaxqS4iU8lO3qIEjFCdvQsh1VuMWXbb+/A3kEZoBUcTih
-	FT9WPKDFaJZ2JLBZPyxBbZ9WivBomqLsJF8VN0az+t7TatGh+bb6CklzxElRURC2USC0ziI0Jwe
-	WxEKY1yqem52U9a6JsEmznlaxs6CREEf6HkQOSrcZdgqksZrhlg8e/F3E/c0ZiJU4nL95aCaHEw
-	Tm995mrtmkUmLYxGseKtqo9s8K+4adOeP1/A==
-X-Received: by 2002:a05:6830:2707:b0:862:c685:84bf with SMTP id 46e09a7af769-86683efa73bmr6765099a34.4.1798075891641;
-        Wed, 23 Dec 2026 17:31:31 -0800 (PST)
+        bh=9g9HrdPo3+dgMx7O3Dyuv+a4ujcoxAOYfH5L/0rlULo=;
+        b=qZMBCYI1cGfzXARu3kwdBj64oq0XhjAm7nzkUPoVK0XAXjQN1H4XY8LOW+v1fC2dkE
+         8CdMqwiCCmBmUwc/tQTcvS00vOY4CfKDK5J2nBjamz217xvDQK6mWFBuQztfZD8PHCPU
+         fu2pmvpuygXhsle4a3UM4W3qk7CXQZSgdy0L0N/Uz1s/HPZDT5J/2a92fIhZ+v/Q1FD3
+         S5hZUiLA0gjsM0tkQIJW7y5rhkv9ntcFM90heI7s6YVMDfvncSPTUhN+oNnD6FHCOEaV
+         aXqR3lkV0P8souGr+qUQJSXnjWbX/g81qhYkN6P35zme9K2oe7zAlXU/arb4PHZCZMHF
+         ARkQ==
+X-Forwarded-Encrypted: i=1; AL+hErEgjgzoTDh9qDst8VXVtPsWuqjyojlURsbV8aC5RiIP2u9cybLbW3qnbSbUJ0r8eRnGcRObD6wmrwEVhV8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFju9wXgyPL/KT1cbL9D5CSiKDohZCOGgUvn2K7WbD9uYns++Pa
+	iQJNfLxJlIkDjZuODD+h6p1CNoZVaSAJo3JMH9zk1iMAbDsjQkI1YdtM
+X-Gm-Gg: AZFdTZeDTMcC2w4g3fQn/HPqizHq9KlBa2knpaWtJLxML3bqzwUOEDg3oZofAhK6X2l
+	Fgbp2fhmBL/gPnoZvyQwF0M8T4P2ZWsw7qktjagsnW0I6smcUp7A5M6qxJZVBS9pVXVlNK3U2AE
+	tX3jiKsCLgN9Ya4ZbVsS3i1Q/k1ChexPRqpl/m4WueBJcT1ZKMRiPOngD/my9LOZqufGUQUybt4
+	+gnI+CXhmhe1Ij0IXb0r4HgDRCfinJrCmnmSUpzAtKEakOsDnJZyAYYwaQdw1JJcl9uqYbKfvVe
+	bEYyT2dbxLLI6itC3AcdttS19rPIgEoSU6pmt+mXaNaLejLeVAAumIXimxlAmexs0QZxAHjKe/L
+	vlk17bCmSVbr6B8gF1kJKtX6YX56bBtp1HZ/1W8hik/HKAIg9YzZjm7nU9UdC/09okm5vluqaYR
+	qPfqJt7WFF8LUtB4bS4noj4HgFuj+9RlM9jaFBCs2OrI6EMRVx5qlc6Usshp/NpnM8zPHTEq8dH
+	L9+ns2Fw4tPhkMi2IlNrOG/WZW6OCcQZcgu0XpqmFIm6q6Oo87MT7sgQesrwWmTXN0Q90lnVLly
+	YtLMlN9UVcdxcmUg2A9o9W+CmzT8STmm7rDoxnbHA0AVifvx7JdU4NLvUqBXUF2VR1hinA+BZs/
+	DNa5UuTdn2iX2+SRUcGX/N8MMwFQ8qvAyvc1mpqceZk4Qa2sDB7g7RbEpcgKnniUbtUcn3OGb0q
+	9F9if8Xr5mhsoG
+X-Received: by 2002:a05:6820:1502:b0:71d:a81d:7d63 with SMTP id 006d021491bc7-73ab49890d4mr5792205eaf.0.1798075893501;
+        Wed, 23 Dec 2026 17:31:33 -0800 (PST)
 Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-866802b66b6sm6477851a34.16.2026.12.23.17.31.30
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-866802b66b6sm6477851a34.16.2026.12.23.17.31.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 17:31:31 -0800 (PST)
+        Wed, 23 Dec 2026 17:31:32 -0800 (PST)
 From: Yuho Choi <oss.patchbox@gmail.com>
 To: Daniel Lezcano <daniel.lezcano@kernel.org>,
 	Thomas Gleixner <tglx@kernel.org>
@@ -104,9 +104,9 @@ Cc: Patrice Chotard <patrice.chotard@foss.st.com>,
 	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH 08/12] clocksource/drivers/rockchip: Put the clocks on init errors
-Date: Thu, 24 Dec 2026 01:30:24 +0000
-Message-ID: <20261224013057.3518964-22-oss.patchbox@gmail.com>
+Subject: [PATCH 09/12] clocksource/drivers/timer-ti-32k: Put a clock that cannot be enabled
+Date: Thu, 24 Dec 2026 01:30:25 +0000
+Message-ID: <20261224013057.3518964-23-oss.patchbox@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261224013057.3518964-14-oss.patchbox@gmail.com>
 References: <20261224013057.3518964-14-oss.patchbox@gmail.com>
@@ -121,63 +121,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The error path of rk_timer_probe() and rk_timer_cleanup() disable the two
-clocks of the timer but do not put them.
+ti_32k_timer_enable_clock() gets a clock and enables it for good. When
+enabling fails, it returns without putting the clock.
 
-Put them as well.
+Put it on this path.
 
-Fixes: 468b8c4cf396 ("clockevents: rockchip: Add rockchip timer for rk3288")
-Fixes: 5e0a39d0f727 ("clocksource/drivers/rockchip_timer: Implement clocksource timer")
+Fixes: 46b30515f97e ("clocksource/drivers/timer-ti-32k: Add support for initializing directly")
 Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
 ---
- drivers/clocksource/timer-rockchip.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ drivers/clocksource/timer-ti-32k.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/clocksource/timer-rockchip.c b/drivers/clocksource/timer-rockchip.c
-index 540a16667145..31adeeb13d74 100644
---- a/drivers/clocksource/timer-rockchip.c
-+++ b/drivers/clocksource/timer-rockchip.c
-@@ -153,7 +153,7 @@ rk_timer_probe(struct rk_timer *timer, struct device_node *np)
- 	ret = clk_prepare_enable(pclk);
- 	if (ret) {
- 		pr_err("Failed to enable pclk for '%s'\n", TIMER_NAME);
--		goto out_unmap;
-+		goto out_put_pclk;
+diff --git a/drivers/clocksource/timer-ti-32k.c b/drivers/clocksource/timer-ti-32k.c
+index a86529a70737..115e6d27bc45 100644
+--- a/drivers/clocksource/timer-ti-32k.c
++++ b/drivers/clocksource/timer-ti-32k.c
+@@ -98,6 +98,7 @@ static void __init ti_32k_timer_enable_clock(struct device_node *np,
+ 	if (error) {
+ 		pr_warn("%s: could not enable %s: %i\n",
+ 			__func__, name, error);
++		clk_put(clock);
+ 		return;
  	}
- 	timer->pclk = pclk;
- 
-@@ -167,7 +167,7 @@ rk_timer_probe(struct rk_timer *timer, struct device_node *np)
- 	ret = clk_prepare_enable(timer_clk);
- 	if (ret) {
- 		pr_err("Failed to enable timer clock\n");
--		goto out_timer_clk;
-+		goto out_put_timer_clk;
- 	}
- 	timer->clk = timer_clk;
- 
-@@ -187,8 +187,12 @@ rk_timer_probe(struct rk_timer *timer, struct device_node *np)
- 
- out_irq:
- 	clk_disable_unprepare(timer_clk);
-+out_put_timer_clk:
-+	clk_put(timer_clk);
- out_timer_clk:
- 	clk_disable_unprepare(pclk);
-+out_put_pclk:
-+	clk_put(pclk);
- out_unmap:
- 	iounmap(timer->base);
- 
-@@ -198,7 +202,9 @@ out_unmap:
- static void __init rk_timer_cleanup(struct rk_timer *timer)
- {
- 	clk_disable_unprepare(timer->clk);
-+	clk_put(timer->clk);
- 	clk_disable_unprepare(timer->pclk);
-+	clk_put(timer->pclk);
- 	iounmap(timer->base);
  }
- 
 -- 
 2.56.1
 
