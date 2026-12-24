@@ -1,87 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798126633;
-	b=BBzXeFWdcPdrwVtd9FsUCWkUkRC06pK9/uQIOm2MdM8WFE546SbIeKg+rKaCZ3yrgmRK
-	 Ky5DBsECRxst8O3E2+2lzs8uxiRTNGp5k31Crwuv3soDPV7W3zdVTf+n9FSUgQSuFDI1m
-	 7NNZ/HEMdvnFPDCHtJUfdo967veIvLOZAq1v1adFUyG7Zv3wdZ4T5/6Qz2BtfTLFMuQhH
-	 VAl9zxxO+r2/TsrAwfwB/bScffy/hJl5595Q0J5hmB2+7kqcjanchRnrgExDJ/gjrEG+k
-	 6DjmB4BIWjNwro4w8gqxUPc6mb3MT+nTmlaqs0/GwfWxkQXgArAzpx+2psMkvfdA3nA==
+	t=1798126682;
+	b=tp3rfvP4TY4qaKy9jeDNEkGnAmcttEI26Vg/OPV3w1+tNd2xAdCi5rZCZuvmVkypwVDw
+	 5aecrUck/kYxFTqSh08Pnr8zIDrpZQzpVBKk2J6fvTYBSnt4KXyErEfNvDbEbsTGtvYxz
+	 8HxpWwyjRlxmyUM2aeKQdCzuZNmRYC/sQiCNbzl6dpKcSwdbqLH6O5QynIs8tLdY4vIeR
+	 pJ0OBkzOFq3hMksKYZuoRwpUI7qh0BbLCOXnDJ+bQhaPANFHkCajYdXjKlazDKrI1hQn/
+	 en6tmo2qQHaiVpjZYM92i57QtGZgowQ26saJRftX2yR3gxXjKjipS63ufytiY83EbYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798126633;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798126682;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=Dj618/PH3CPPVMopnbV2QlGjfdaqLmdx90GMqVNbIwI=;
-	b=m8Qv2WR/VzVdJ+3p/fH1h2Z2g2LK6QdwidpxD7V8w6bCtfjRqAOgyDFViOmtPiF5mJTO
-	 NtFj/8fX7HWURUYWogmpL8GGZ3nsqLndZU+MOqlwn9we8dKcpBz7Kn0/Iqu3Ps2FceSLV
-	 mtbx5JAb5oupWJZqK7s+beB100TPV/cZf0rMMXDMoq7NKSZOkbPBYiwVLxhfeDHXWWZfA
-	 QZdMjeA3Ea5WZDoeYW4nilpb250NH/Su8iPTsddYF5Xc7uTFqPxV3QxX4vKc1JJYgdsFB
-	 6TxVrkbHfgyvGvh+Rjnyow+37IIqoKBQWTs+0hbBPoc7GARMnGBcOR2kvrKm5JwrBCQ==
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=NsrpxTxlFj5SJmlDna2Z06fXkc40AujstmK7bxQap98=;
+	b=z71l5z9npIXJP48lHw/V1S9OjndUXqyFZT+ZJHJvxJ7CQZbA/DI/E6mDLIC2JlwvH5Pb
+	 NhJk0MsNItllrPoNomcXGiNPACLLMx09kkaP4crZ/5omdgUFj8AukjRpcEzsW1FexPIb3
+	 2omghTtP6pNCPJA1ISAHjyXN/g9J+UckZnfuVrnU9d/SGuXtcfyJTtTIEdCmQ9A1lWLEL
+	 Q8lvDM8AgQ0qRSMeOhwG5QF0v7pihliduzBB19YLcvUE4BPj3uG0FmN4BAaQTeEH0/1Iz
+	 Kcoh29S7d+N042O2fRLkavYPuO6P8OsxbNAcMLY6e+nAsw0X9aZkNwDFkhlSU/siw/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BKDCBvaX;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="Pp8fS2u/";
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF0F5606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 15:37:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF0F5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D97606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 15:38:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63D97606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BKDCBvaX
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso20916615e9.0
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 07:37:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Pp8fS2u/
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38adbe81e8dso3709747eec.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 07:38:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798126631; x=1798731431; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Dj618/PH3CPPVMopnbV2QlGjfdaqLmdx90GMqVNbIwI=;
-        b=BKDCBvaXNXJxulA6ZmEbr+5Mpae62UY0zWVwCd0x0gTq5ffMGkqISfLUICvfbtvcVE
-         9XWHo+qg4TDlV7ztMZdJMe6fbgprO8TyKRAAY8Is7ud7p7iEQZIM0bTOz85FxdCCXlUe
-         U4Ho0uV2ElcBlMF9HAxfsPc/WcO4Mn4XcXDKvPJNiEwjkKfApoCaAaV0Pmvz1ynU+Hnp
-         OuVi5E5Gy/ZjkInpjDvbF87SDeJPdcrfAqb3wDpkAvdqlpUnoVpt8nayXlv+1l5/nVZS
-         vLMz2XArHUNrcBP6Y5NQmD0O+6u203jOES/awoRcGV4F+ihSCezbOYIcUPh8xWI8GngR
-         kaEA==
+        d=kernel.dk; s=google; t=1798126680; x=1798731480; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NsrpxTxlFj5SJmlDna2Z06fXkc40AujstmK7bxQap98=;
+        b=Pp8fS2u/yKOM3Ms0QCRkIqfjTjAs7o9S1kUq6W+bA3niHliUCnI7FSmsd+16ivaB5f
+         hO2ggd6MD9HTgk5ovRZd2JR4evzw0U5pMbXSwHJkPUTezSx27Y/2hQ3rSmkd3zvlYYh+
+         R0/zpOqovhA4dd86tPwShzrUaMbM1ytA4nbg6061j6UuZUHHyYqg0YSuddFvFKBuY8Vx
+         5UcaoDmUvcTG/oDzmSajWELIEV2Mx06wXMctjIcAdvXe7MchPTKEP5c2hZU5NU/FIHdN
+         D2RflusvME/bheK/Fjtez+UGm2d2bEaxMt9p/MLhehqCrvC0/XfI23nuKqJKWNSw2Ev/
+         OYZg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798126631; x=1798731431;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=Dj618/PH3CPPVMopnbV2QlGjfdaqLmdx90GMqVNbIwI=;
-        b=xcX5ATNCRK9HCNxkr7g0wwQqYXhH6BHNtqYMrCfaRANT5zGLFNzJzVhZ4OUhV618nd
-         fwlXs724XTLapGBtSG6o3cGJp2fr+1n5t5pYhzWOeHgkyVfxV8/b5JpC16DatohfLaSI
-         RRS6KIicoqcvDCyP4wvwZpmE7hbKLXo7OQS3ARPj+XbQDhdmOKj+8HcQfspozM6ljqKj
-         nvprMsUSR2cZ+JLYTClg/itkGMMhj8aH1QgU6d7rYLQHOlSvqXL65oo9T3VA2jZLjaQ/
-         CiKY0JcqYMl/JUe7stUbmssEHnIOHKvh+I2LnNKw9WzXI3co8dLgTyFUpESoP8ZBtXQ7
-         4BKQ==
-X-Forwarded-Encrypted: i=1; AL+hErHuJ/gRPH7Umc2fW03V2E4S9aQIgJhaNb0neUYjIJy7tCGCHDWw4z17j6tN0A7r7kd+oZFTl3kstCSTEbc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH0U8M58dJlVr/uV7nvplwGrj+JM9fLj5ne/cojwYUSWNWirIsd
-	X7vjcoctprftZA+Stk+1UCVcXV4FI6I/iJa9X+BXmNPayCJGyjBidEuI
-X-Gm-Gg: AZFdTZfqxZ6QPFiWD3WXZ+kr1V6zHQiDjMZA0SpzUpvCCA1zmgjfqiT4WergiE9VQtu
-	6fcmDdv2SFQ0T3GG33sqM5rdX1pLBPP+aplQUEwcpjitbGKG+iPSwOgm4WeGxK9Ym+rHsqi/YNc
-	jQ8j3uE4yT0phefGG0QzkK5HAXpkahJ3JoIV1gFBzdyx7pUtyZCz94I55AExhmXwO2FDkiyMbOe
-	0ihJUvQxFcVg2e/lYlP3VtRKYZCmMtp61/9xPMI8x7QSqK6K1TWsqwppHcbGvE1+Sawe0UrN/gL
-	gsyUgaEEMlXx8c2gaCvY4CfaXWSc8vG5/sKZ5+UItuYTInlPcRU/RxmxnLYctoh9LyaXO006hAb
-	D4H5g/7XegcI983YEeDDisgO3RS5e8w+/RAGbuJJeoZUDmN0fg0GQ9BJ5dlm32xAAANjW+PIl5r
-	T4ro1sOWSuqmSHi3l2OdbRxh4P9UGxaOfJPbjb9I96tkTfzpwvpADL52XsE+CD4jvAYzrCCxobR
-	Q0/mlR6YF5afrIU2dHcwKzcJhj4p0npubT6FZV1M2bU3y7mAluKV4Gct7npJAOXX/m6/ygZPjNR
-	F4eiPdOF5vnAj8lw6D22E8c5eILSMQHqYEkurA1vBAzXKR/kLeKbNGLHEZE3Dp9kuUzbS5mmGMx
-	9W7trAcaxH9yIodwXvU9+Rs+FGw==
-X-Received: by 2002:a05:600c:8519:b0:4bd:bca1:ff60 with SMTP id 5b1f17b1804b1-4bdcf8ba224mr154119795e9.30.1798126631198;
-        Thu, 24 Dec 2026 07:37:11 -0800 (PST)
-Received: from [192.168.0.253] (3EC96E3B.catv.pool.telekom.hu. [62.201.110.59])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056a43sm417507335e9.14.2026.12.24.07.37.10
+        d=1e100.net; s=20260707; t=1798126680; x=1798731480;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NsrpxTxlFj5SJmlDna2Z06fXkc40AujstmK7bxQap98=;
+        b=Txv1t54k1Dg5uw5gZmCPD8Jbj9C2I9x+NViHh6hFwKHp6FSLJeAbMnFl4zrAAVgyiS
+         CoySMjV3VTh9z/9+UJlt+ewQHRiP/Ey+P1s1QX0qDN9R1aeHvorrA26RZJKd0ty5hIhd
+         Pyiuv4kW+5ARP0u8Zk28I+EratA9juqSr2/1sSd0tPRZ/co9Ri6GmO4x3M12CX0k1qSv
+         MOgqphYmC+ElWgxaT8zqhmBFMoXc8WaEPIh0qPjWWl3npkLVoRXA5bTw1VudYVVHWt62
+         nRDpvpmDmcftF6JIwlcV8s+0EoXHdebB7JKVOg/r7zDsvrd3YLsYGfNALxHsw1FQX6n/
+         fk7w==
+X-Forwarded-Encrypted: i=1; AL+hErFP8LpRhD7xDAjJK3v++4k/UZtgu54S/VGR4tdLnr19PClQeHmxNDBCYt5uPsbArKVGqMQuCjGB0RlNftk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFnTicOfLG2B6YEVn7xmg//OvvJYj5oX4qocWxy6f5ZQO+gGLSN
+	O5iU70HM9yulDTRk7pmxvgxTs3sNstpniGEFobpkp/rSqGtjfGhf9dYeUAhyRoAdVgs=
+X-Gm-Gg: AZFdTZcNtX/pnHAJ2nbkeD97D9Axb6HJP/QMMKTe401Nrgh6kCGmCdAldLE45xFlAj1
+	ufI4GwVZfdWwKBJPDvLBSvVTaSUFVUMdgF+hhAsCdIOMGtffFqfoTJN4xb4Ozqh5hE8dr0mvdRp
+	JZRRUFqJMcY8QLl6dsrd/5ofVXF3emsIJ+WOxIeankQ83bGGe3xSWh4DqrrjAsE0ycOoQCbnHkG
+	naITfzW4SnwuJDbi3wYpYnSR2Psef6ajDs/IRrhZExVJ88bl+o1mdltcpsmWkpf6d/SQZ+Qqt9G
+	/qORP7rLHdnqCxZj+d2QnyMAdy0RjZhNetThP6WtncVZOCVj5m2fSRGa5F9OxUSMd0upSGtSOzk
+	gI0qIGRGK9Q2OJimbHQDP33MGXDPr/wwDiKlXqzGmVybH5e5BAJrdiyQookrT/THCUQEShSBaiR
+	7IHyoVsnKosrG2qcI2Hir5W5hTc6hDAmCzA72I+HVkkm5kSV3acThs3P2qGf0a+7jcHZSNRpBwZ
+	kTHpSqTOq/XKzvez1vkIGXu610RQvh9drgrPuIwJBrsbvarR2AuMXfB62YlQfrEeRByJyY0RJwz
+	ueXcPaxYS96h6h2T4Gp/CvxgrSCtRPLAUZvq1PkTEHt4F0kkuJzwXhmVuctgogxaGG9gbJ6ej1o
+	m8f7uomnCGcpJ2nq8buBccywFNloC7obDWlk436wTKxfRgptQK3jRD8etlFnkfSFnkCQYEVX5
+X-Received: by 2002:a05:7301:e8e:b0:374:ba43:ae2e with SMTP id 5a478bee46e88-38b277e6468mr14813650eec.14.1798126680312;
+        Thu, 24 Dec 2026 07:38:00 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160189a4csm49752770c88.13.2026.12.24.07.37.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 07:37:10 -0800 (PST)
-From: Gabor Juhos <j4g8y7@gmail.com>
-Date: Thu, 24 Dec 2026 16:37:00 +0100
-Subject: [PATCH] MIPS: rb532: fix RAM base/size detection
+        Thu, 24 Dec 2026 07:37:59 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: io-uring@vger.kernel.org, Ruofan Zhu <zhuzhuzhuzai@gmail.com>
+Cc: Miklos Szeredi <miklos@szeredi.hu>, fuse-devel@lists.linux.dev, 
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <179807563564.84257.4255806979003968176@mail.gmail.com>
+References: <179807563564.84257.4255806979003968176@mail.gmail.com>
+Subject: Re: [PATCH v2] io_uring: defer request file release for task
+ completions
+Message-Id: <179812667938.142867.4495705420720438585.b4-ty@b4>
+Date: Thu, 24 Dec 2026 08:37:59 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,61 +101,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-rb532-fix-mem-detect-v1-1-78cc15b01cde@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2MQQqAIBAAvxJ7bsE269BXokPqWnvQQiMC6e9Jx
- 4GZKZA5CWeYmgKJb8lyxApd24Dd17gxiqsMpGjsiDQmM/SEXh4MHNDxxfZC7bxRox2U9wQ1PRN
- X49/Oy/t+S0Y/LmYAAAA=
-X-Change-ID: 20261224-rb532-fix-mem-detect-4dfb06c50ff2
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- Phil Sutter <n0-1@freewrt.org>, Florian Fainelli <f.fainelli@gmail.com>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Gabor Juhos <j4g8y7@gmail.com>
-X-Mailer: b4 0.14.3
+X-Mailer: b4 0.15.2
 
-The RB532 specific prom_init() function tries to determine the base
-address and the size of the available RAM based on the actual value
-of DDR controller registers configured by the bootloader. However
-instead of using IO accessors for reading the DDR 'base' and the
-'mask' registers, it simply casts the remapped IO address of those
-registers to a 'phys_addr_t ' type and uses that for calculating the
-RAM base and size.
+On Thu, 24 Dec 2026 09:27:15 +0800, Ruofan Zhu wrote:
+> __io_submit_flush_completions() holds ctx->uring_lock and calls
+> io_req_put_file(req, true), which can invoke __fput_sync() and block in
+> a file's ->release while still holding uring_lock.  For FUSE with
+> writeback cache, fuse_release() waits for writeback and the FUSE daemon
+> needs uring_lock to process the ring, creating an ABBA deadlock.
+> 
+> Keep the synchronous release for SQPOLL, where deferred task work would
+> delay the release until after the completion is visible to userspace.
+> For task submitters use deferred fput in the completion flush paths so
+> ->release runs after uring_lock is dropped.
+> 
+> [...]
 
-As the result, it always registers a memory block starting at address
-0xb8018400 with size of 0x47fe7ffc (1207861244) bytes which is simply
-wrong.
+Applied to io_uring-7.5, thanks!
 
-Change the function to use the readl() IO accessor for reading the
-actual register values, so it detects the configured base address and
-memory size correctly.
-
-Fixes: 73b4390fb234 ("[MIPS] Routerboard 532: Support for base system")
-Cc: stable@vger.kernel.org
-Signed-off-by: Gabor Juhos <j4g8y7@gmail.com>
----
- arch/mips/rb532/prom.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/arch/mips/rb532/prom.c b/arch/mips/rb532/prom.c
-index 8c370eb180ef..e27622b097d2 100644
---- a/arch/mips/rb532/prom.c
-+++ b/arch/mips/rb532/prom.c
-@@ -113,8 +113,8 @@ void __init prom_init(void)
- 		return;
- 	}
- 
--	ddrbase = (phys_addr_t)&ddr->ddrbase;
--	memsize = (phys_addr_t)&ddr->ddrmask;
-+	ddrbase = readl(&ddr->ddrbase);
-+	memsize = readl(&ddr->ddrmask);
- 	memsize = 0 - memsize;
- 
- 	prom_setup_cmdline();
-
----
-base-commit: 75a4086856ce8dfda60e09466f28820f7ac1070c
-change-id: 20261224-rb532-fix-mem-detect-4dfb06c50ff2
+[1/1] io_uring: defer request file release for task completions
+      commit: d8d90e5c1d36b6f92921781642adf3e9986d152a
 
 Best regards,
 -- 
-Gabor Juhos <j4g8y7@gmail.com>
+Jens Axboe
+
+
 
