@@ -1,49 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798070406;
-	b=XjdXLdP1sw8KOfVqGYszpctzfBg4DkWTliZTybwBgwiTY4OUgtbrKv2C3XTd2jJ0knpS
-	 snyJzEOTIXc4IsiaUAeNV4T/n8OV3pwA9CA7MAO+cAw0FRZ8ONRkfZqxyDAhnKP9ce/i/
-	 xvE/IqC5nbQmsxQs/+2FPa2CMoLEsEEOZKXLNkS01swmJa/5gdM0KrcDKRvMu1l5a3yYO
-	 1WejtlyEWY9GrdRiaw2Qsx49R2rFJycGZLNlUAoCquoa5k/u5ElaR+Tru8CYYO8OpM80Q
-	 fl+fCB+brz1/X20N8RD8HU7xQ3hhrLB3yksj6xy3kzyHnM0dv2cxYyM2F9jgc7vAO6A==
+	t=1798070478;
+	b=w/t66QBnu7HpWoM6gXTxkuU+JXwBQNVnpRmn0qywVLlVuwTFzu/kxGTcpdh7Owzja0qM
+	 RHUaZ/vzaUgHZcWY+WTTodeFVXxa24Fv4x28778JQl4QUeTSTISwuQGzoLVOM0VZlx+Na
+	 fgBQrF30PbQuVAlEAkMdZcaHFgE7RWHQPqAXffr5Vz3sBB0Uqmq1mFcnSCHVvLPAIhZ3l
+	 h7v86GJLJFg5dQ0j2xC2EwmQnhux8Xr1flRHlEHBsEm6BaVGIazXMCwfCDVHGxKbZqobg
+	 vsvL1SLKI9hgko81wGFQr0E6tzjyCZsdgGjJ7gVL0PmaKmm3uXcLYlwg3RpEnEvvMSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798070406;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=nC9qr8jT2ixc9drXdYyr8y0anFcn6VJJWRpnUBoa924=;
-	b=CGA0k4fBPCWJVPUUKNS5+PH+5U70sySmwBB6850x4N9JriWTNDWSN9KU/FrKYKNI5eCQ
-	 UgIfINwYzzfp5H/dWRdyIqLghbCfAw+xPmG56o3CHJzcME1ABxiciOwr3KkP+Q5YNpdPX
-	 3h2knpPJSRqDGdV9KaaQWRt/tCbVcgGf2qFnmb6VlwdnZ/L+a24i6XB5JtDiZjMEtWhtn
-	 6mPLbOqYpb6Wga+0kDIxgn4a6jS7/4u72DeUQZFetTVFIngpao/bF7Aj7yQeqklHeG7hy
-	 bVpM4nDQSK2pivDFbLeESYDV5UyT0eSZKS+Tk8dQ12aA75ma8Xj3mJrS4LY2m6QjDmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798070478;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=sDAUsVEDwG9bTvuP9SH6cc3mEPhAn/3Mi34S9O36K78=;
+	b=uRi3ovvSkb02+Tcrky2cjzL2BvLFw07w2pejctGFO6rWWVltWp20KMJ9M0Ysv4r1iFrw
+	 2NqX1VfWOEyTs5kWLzEpKxdBvpKlgd7057DDzroeGKXoSQNIREpnCs1mZmllX1RoaukQA
+	 c7EZNzJ6AWM/YnYDkha/YWS5wv0VKbGaqv3ThEL4vgqXLzGl12N7ZE3Hf82OfQKd8YQHx
+	 vtqr7BI9yFyowEBZ0+DXkvaJZy/Mdq89FND52ZUKd6ChgHuIk04DdRbYF9iB752Ke5QF/
+	 7Zdht9KjZd7ouSSuoqzUQT6ySfjROOjlmyWpDuioeEBzJC9jQTT8Cu4Ltt56UHnWtlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MT4WxtyY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b="q/0EZCmp";
+	arc=none smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89404606A31A;
-	Thu, 24 Dec 2026 00:00:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71FC0606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 00:01:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71FC0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MT4WxtyY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4939D1F000DA;
-	Thu, 24 Dec 2026 00:00:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798070406;
-	bh=nC9qr8jT2ixc9drXdYyr8y0anFcn6VJJWRpnUBoa924=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=MT4WxtyYIgYWgKcYYqYnv9GwUPLjzQOQtrZMz+W3xXDATA+CT9cfqLtudMSoq/Moo
-	 4pG7XcwIlmc0rysavyjavcd3Fh+aU5bfkPYMu+eqZg1ST08r51Ak9aJU+b84MJNRc2
-	 fAAR+jS1u+1LUqNarcX4D/Bi+6KJbUhUjBcM3qUHMm2VS3md0NkgyGgC4BOW9Y9HaC
-	 QqwxosM+ERlkC/1aRvXtQJlQyU8dIo9CjPlPwo0CPnjKOwtG9VPGOWyK9XdCuQiCvh
-	 7bTI/LUHwtqyX6qzfbf2Pmu/HVwbx+9Acfrfx0UuxES1CP49EPcE48+j7+gIaAniUD
-	 KA6rj2tBhiSZw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 32AB23808236;
-	Thu, 24 Dec 2026 00:00:06 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=q/0EZCmp
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c55995a9ca3so273227166b.1
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 16:01:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1798070477; x=1798675277; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sDAUsVEDwG9bTvuP9SH6cc3mEPhAn/3Mi34S9O36K78=;
+        b=q/0EZCmpQ2jv7xErWwyG1ZwHzW+ej/iiXqYWHaLAFpWpnYAf+/axoAjN/PD7WvFan0
+         UAWDih54pgkCGdgkqpfbJgD/EUm2u5gV3paBIMogLMPyWLhg7LNQlT96Z3w4XYB+VHDg
+         BryLbye9dp7gdulfAfbr46kfUj+3dalhNBuUQKURPvb3P1JlX9d/FxXQkPTmPtNsJDhS
+         0k/W2j3IE2OxaDCWLv68Yfqd152GosFfAFfCv/E/y0kgHA/kk40gub/BeoDYcl6avG35
+         x+6g+FBlqxEz3hpQabdPL0Ldkkyq8raD3/jtwwQLfvCytrVZHUxhERs61qdN84oaJcHU
+         sYKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798070477; x=1798675277;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sDAUsVEDwG9bTvuP9SH6cc3mEPhAn/3Mi34S9O36K78=;
+        b=qzNW0lILhTRfKzyNy8CojXiuikd0yux15ZsuspWAbg8iBXRQptj3YGRR+DGrLi0Bm4
+         kOpQATPYtpi4YOs0oFK8InXfwuaG/e6ceMFNr0ClOQXOxHgT2+QEh0ESIGWjyrWmx3o0
+         NCOcftaN8/V2BJ5rHal/4EOmMjzfM0kguLQnXAZSf53MxIcnMIZinMvguUjMRAuYCNSl
+         2LbdrfigehQdKFk9rElNFcWvlVaFoXRQcynOHc0Aul4xfSGQjvfKhGaRM+lDZOOSKLIZ
+         kSrZM3nGNngs9vAVQ3P7cUMRbI6g1mBhH4SrWilrcejGiKFYRH6qrJTw4fQEVuh2srUZ
+         bGcg==
+X-Forwarded-Encrypted: i=1; AL+hErF4pPQGBkCDCiqs+lI+sa/ppWRU0gwVJaCem625VjjzYR+wLSTvXoKiDg/TbVcJ6BSIfemRiAod8o5U73U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGVrPzTLdKsZYxOkl6Fvdd7e8TT341brQOHpmjfIkZT0O181T2s
+	KFBZLg1IOYHl651jEZEb+Xy6QGHtYghnmtYxa66iZm5LtGLJ2xfFWQiDyEVWUE2bOB4=
+X-Gm-Gg: AZFdTZc2xs4rGX5eBdZeGyLnIf/SRzWC04pty/higeRlYzMJlBWZ5qb4gNOGJeLNeME
+	f2mIkVILOIxi8Ykylm0UUcHUU1TGO4LdQWe9aso4rGEJiz/CDx1kHoGPJ6j5T/riLnVoj3CoCan
+	+dzlbpOTZkkAt/a7Y9NM2GkKA1qGVKW5EjoeLMwPAS0BkZt07G2xxKh+onJBzK3mvtn1Zu6UD5U
+	RjRxC05ZJ3sWXHqnlQQMChxd/PjEAXqg7cighvLS6JW6rSAjju7/u8sPuoGv5vDJculf+Jx5C38
+	whZqSH2kHf8h4f2TRQVXd65CEyKmMc6ndtBwrUW/3PMrvl+asymCT0Cmu1Kum5BfOPF8RGsmufc
+	BPRhT4c4vj75FMH5ZeIvfWtMQ2Oi7x8Y1EhbipMgzHcsKANXBDz3i3LCeySywdcV7dUMk01ftbe
+	LxLL9iVytNxDsiYPDppmd6rxv+kFwiofSfg7AVpvB2BKO5yD6wmz6to+rqFZK1ffdBpUoJP2Quh
+	kauNLGy0+CuXxVs/49w1ignO7Wb0faLBmEPMQbI4YUgXzL6lEgwulLFgQMf7dteKg7jIEsLs4HN
+	KrFpslIynpXlq4zBD5RYv+E7SGh8rL2EPe+Dvbspv6T+OVbiORztFqibuvxuEiZMkCCTZQ7uPzP
+	W8nDcz7Qe0tmWLDMAHg/MVvBhsC0Bq8L3+CL27Y52z1kiq0qzSpIMbI+eF8sOB3VDpCR5zDSyvz
+	CACld3cuOL3h3RHqIqa7/kMR9mLQta
+X-Received: by 2002:a17:907:d402:b0:c58:f229:450e with SMTP id a640c23a62f3a-c59ea957352mr482869166b.46.1798070476263;
+        Wed, 23 Dec 2026 16:01:16 -0800 (PST)
+Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626bab2sm11895989b3a.34.2026.12.23.16.01.11
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 23 Dec 2026 16:01:15 -0800 (PST)
+Message-ID: <b5f02341-34ae-4ac0-980a-48fa82336bfa@clyso.com>
+Date: Thu, 24 Dec 2026 01:01:09 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,44 +94,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH] sctp: include the last complete chunk header in OOTB scan
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179807040500.2054038.3333620801836034109.git-patchwork-notify@kernel.org>
-Date: Thu, 24 Dec 2026 00:00:05 +0000
-References: <20261219044738.3926117-1-l1za0.sec@gmail.com>
-In-Reply-To: <20261219044738.3926117-1-l1za0.sec@gmail.com>
-To: Li Zao <l1za0.sec@gmail.com>
-Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- linux-sctp@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, l1zao@zju.edu.cn, stable@vger.kernel.org
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 00/30] libceph: EC direct reads, pool migration and EC
+ pools over zones
+To: aainscow@uk.ibm.com, Ilya Dryomov <idryomov@gmail.com>,
+ Alex Markuze <amarkuze@redhat.com>, Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>,
+ Alejandro Pacheco <ale@alepacheco.dev>,
+ Daolong Zhang <dlzhangak@isoftstone.com>, ceph-devel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org
+References: <20261222-libceph-ec-direct-reads-pool-migration-v3-0-a0d2eba46bc1@uk.ibm.com>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <20261222-libceph-ec-direct-reads-pool-migration-v3-0-a0d2eba46bc1@uk.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hello:
+On Tue, Dec 22, 2026 at 04:08:01PM +0000, Alex Ainscow wrote:
+ >  - Patch 12: a watch or a notify follows a pool migration again.
 
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+Hi Alex,
 
-On Sat, 19 Dec 2026 12:47:38 +0800 you wrote:
-> From: Haocheng Yu <l1za0.sec@gmail.com>
-> 
-> The out-of-the-blue chunk scan stops when exactly one chunk header
-> remains. A final four-byte COOKIE ACK or SHUTDOWN ACK is consequently
-> missed and the packet may receive the wrong response.
-> 
-> Continue when a complete header remains, while still excluding a
-> truncated header.
-> 
-> [...]
+Thanks for v3.  I tested it on a KASAN kernel against ceph main, and the
+watches follow a migration now.  With 6 mapped images and their pool
+migrated once:
 
-Here is the summary with links:
-  - sctp: include the last complete chunk header in OOTB scan
-    https://git.kernel.org/netdev/net/c/80f351925fbe
+                                              v2       v3
+   watches on the new pool                0 of 6   6 of 6
+   redirects in 20 idle seconds               24        0
+   watch errors (-110) after marking the
+   primaries of the headers' PGs down          6        0
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+There is still a problem in 12/30 though: in two cases a delete that the
+source has already applied is applied again in the target.  The details
+are in my reply to that patch, so please don't add my tags to it yet.
+
+I also ran these on v3 again, with no bad data and no KASAN report:
+
+- CephFS (EC 2+1, EC 4+2, replicated; buffered, O_DIRECT and 4K reads;
+   with and without sparseread) and a krbd image with an EC 2+1 data
+   pool, with read_from_replica=balance.
+- O_DIRECT reads against full-stripe writes on krbd: no torn read.
+- Readers killed, timed out and force-unmounted while their split reads
+   wait for a stopped OSD, and split reads while OSDs are marked down.
+- Writes and reads of PGs with a primary-first pg_temp.
+- A replicated pool migrated to an EC 2+1 pool under krbd reads and
+   writes, and a CephFS data pool migrated to another replicated pool.
 
 
+Feel free to add the following tags for all the other patches:
+
+Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
+Tested-by: Xiubo Li <xiubo.li@clyso.com>
+
+Thanks,
+Xiubo
