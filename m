@@ -1,49 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798114856;
-	b=wX6lpV3UtVOhqhZ91jPbWhL8JD4GN29p6aOV8L7zmBT5T2hUP50iqe5wfohs750sHIhf
-	 Ny9irDGW7SJNKU71ueapnEGWxZ9LcrG56Oy8SMf3z5ljtCow3lD20+VHR/eccbptAMGQO
-	 S6YYOZqkbJreh99J2CZca6gzt8w9CwroVHQdoyG8ypxQ3eX3NeNdtqWmCnJO9UQs4yfv1
-	 rE59rVVIAeOe8o1SVx6h9x8Q6hH74P0lSCqHzZwREF+HqaJVrpizLsggEY15iayrE+G3H
-	 nhz0LK1IRJ7V7pheabxSlKoBVtwx3yxlap7g+0OPFU936d+PCP/t/bqkbSe/QqBk8JA==
+	t=1798114885;
+	b=kEg6jyRGqNPGI+wpAqze8XaWYtQFTPgAdWDeUemnPvBF6Idkv4IP905UM/DhAvD4g6Sl
+	 5Ind0PpXG73yemh5F9bWNWC1+wBYFD6mfNCo/QdPvCCA211wWM0/654IksL0JM0gqEREY
+	 Us5LRVXYaahwyfcc5sZBc/h8O3G5HbroPHnqkgbtKi0Ra+GpKq9247qOSYHdS0ryPd9wT
+	 ApnjbATDuLOyujf9gbMV1kvCLMi7krAV09epPcfqbq21HXP2i0GeFR5PD6AvEcint9G1j
+	 SNmctcJOfTqnqBPcBaWVhanVC8Za8r8N3VJrrzfh9o6pxCtauj7B7ebto1z4vYp0vlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798114856;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=K68DYotqhwpcJuD3kU/j4efF6qSUXjONW6e5B2a4Q9U=;
-	b=HV5eEDQBV+GRNsK76DxsU3HV8Nna4l29/Pay/RNl2EWYk2PvWGUMW0tp+yRE9ncfIVfH
-	 JMvD+sUBHNGEDbb56Tjif2et5Mre9cwHc32QW2AGHoeoHWNV7g0ddU8ObVI6NejgULCFt
-	 dg00utBOa8idsEq7FqXleJN+7SCBCVltW2e1Z8JuoNejQsebqqjtMbv49FKjz8kmBWSYa
-	 VMGI/W3gQ/Rw4ITLoy464YoFsH30jrSubvzaJEWwNpKZGSqj1v5w4U9mUPDMAfc9Wu+Wq
-	 oBkQUBceiPQfSz5QBckTx660z7++YYCbCgCoY27LrO+/m0j+VkTdj56MRxSoUrAxHmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798114885;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=7fxocxCNJwrJCNO27QVYWvegggthtYxBuHyBgV6A1Iw=;
+	b=sPe3oV1c5r8B3PDOf1qK/ZJiGqLO7kCFDuvANGP9q2AVVN1hiYOZznQkJjH7jSavhNNl
+	 gge/Lb03fH6wqzuRWDAgNQuNZcSBf1duqqCes/62GImuGg+nIApA2CIxzRhFwxRyt1xto
+	 qw1KGGVkBzTw0WTq0r3I+HB2fbjhNiQAjEQAStgSORWxANRKdtbFJ8JF3aFo3wgor9rc6
+	 C5Y1FxphOIT78HLK0o2Ks+ql9Nsf7Qq3FDwreCx/qcfb0j1ta3nwSD5/gWTblQr7ld/qv
+	 A4uS8mbSywllu1Z5i8tcPwheTX7YVrgSmfWG/mG4CKCybcdkbRI1tzgVpv3I07C7DDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=nT13HTne;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A74E6606A31F;
-	Thu, 24 Dec 2026 12:20:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A74E6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SvGwTlWi;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC6DF606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 12:21:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC6DF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=nT13HTne
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F16811476;
-	Thu, 24 Dec 2026 04:20:51 -0800 (PST)
-Received: from [10.57.1.142] (unknown [10.57.1.142])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 470C33F85F;
-	Thu, 24 Dec 2026 04:20:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798114854; bh=g1RYgervObL11H+Z3ZiFNwDMO6MSqk13J0TVe5rs3wc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=nT13HTne5s3owxCFWzzepioQ5v/oYkpKa/pmMdppjf1h+s5tldBr1MwhcZI5oVIvU
-	 cuFvddthiJUyE7mnwdIn3TELtcSKf2qYtQkC7IYvizjs/cLiUAcfztneUZG5fOptFD
-	 kmphmkzt/U17Lqd96jNfSV6fOvxUfT+qEEpYRjlQ=
-Message-ID: <43d7bd03-2c17-4f8e-b9c5-1b39a90451a4@arm.com>
-Date: Thu, 24 Dec 2026 12:20:45 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SvGwTlWi
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bdc46187d0so19184835e9.3
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 04:21:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798114883; x=1798719683; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7fxocxCNJwrJCNO27QVYWvegggthtYxBuHyBgV6A1Iw=;
+        b=SvGwTlWi1YQmzPdGImc3l4V/5+3SJFvoK+0OvHBwfP9fFuhKy4WzlnXHf6YNmjEtno
+         X0xLlSgCJJwoU+g+8oCx/8/HZrbMY2NJr0bIxXvIjj+V0xz2surnMd6ZocFxeyRlFP6k
+         HZLpk5iMSR0Xj387EDdQDzwEDQOojcsj96xLSk8ywPsJD82NH3IQ4ArF+oY+KQTm0CcM
+         zr0KJp4LmZIYv/K44Nk/sz/AbBaxH6lYrLfQrpxlyjLIDdNF7dKnzLF3QABeq0/ONH1U
+         y1ae6dU6G0rN+RqQG+gY+FyDnBQECBegBpRpO5JJfL8bxKPvbLDkORRDhxBKStYWyTcQ
+         OpJA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798114883; x=1798719683;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7fxocxCNJwrJCNO27QVYWvegggthtYxBuHyBgV6A1Iw=;
+        b=1aDUUuX9AWiDHdClp1p4JOQ/IyPwiAh2LWhBb7OvxWhxOM+Tq4KwpESZgW/ffezJX5
+         7AXtyTI8+X1ISPCY1kXm/F7lJJ5lqzoMEScCWoo8dM9+ER6IabjMhkgXBlIHK7A1wyEr
+         fPekKKRxtAh2h/dH1Y7guiCk4Tvc1BDCJENs77cZSgSqBbM32ujan6Lb2Z+Ry4L5uVzn
+         zQcMRuo8m7qJaJRbWFVtup48GcFinfCnPPwKRCE1f+hNaegHCAk2I7JYWpEfrEKB0Prm
+         R4yyNQwfS24CNisgHFEt/O8nWZ/QkIE5XZPZgSa3UQT3eExaUCDgknOrSnoc6Juimfud
+         Qy+Q==
+X-Forwarded-Encrypted: i=1; AL+hErGeRgIkcrZR3fq7gUyY+jYwXv4FgLkzWVycegPSFSuh3JbWRyFEmle84ck4at4aLsJkSmDy0VcMxSIYD50=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF07Nj7D08IJiHcEHDlTHhi0+VPziaxh5sblBPn+qEkykb6rWah
+	1k15yVErylyxiqLSeOPMKztUJUpymoI2lxe0YA+rJAsy5UaUEN9ie915JsFJfCLkPok=
+X-Gm-Gg: AZFdTZcaZsjk6U65w01tSlGs0H6+IFArlefnlkH+YP9o3NBhEcnJNuiH9zUiGyI5JPs
+	Hz2FS/oy3BRTjvtUr5mUCvVJC7ET5tJJXAEJB1lmxlEUbEEKOpMZvQhp/F/SDkzU65cn/DhS0P2
+	KCqCAEo773TzyzYdYopu6nONdfDLYPArRaATf+WtsGQn/ni3kALOR03A1fSTT8PVr6Q8uxbtwJ2
+	bu9hZjLArM0u0gsID6wZzLTwo4LtzmJzOmzVK0fAfwHUrXeVNNnlaaYFiH3gYHHTW1XwZdluuZU
+	Lss3nxQtpOqCUVcRVJT1LwoegaoBDc+Ej6162XBtQDG52AKZXLjH66Ty6jUKYy4/Z48+6cFP3/c
+	DH9op5uc0rlXuaq/o8Rh3lFi6CtjbysDVKd+qrqP0y4tHvGhPr/ZFYHVYYo4XNn3EWIoGNbX73i
+	hdgqPnTI128X2n+VA2JKpjOQASO2IKpsldqQHWLWBcff5//UGLFPOzbev1L6ZY+2yxWevifmUCh
+	vitJ/xvwq6SjbZPp4rtdXqnsV5EuVZG5ZnOOX9QTCv0vyozR/t72ykFgIBIVBcW9AJE+WzmDksM
+	nuySUOI8BLem9vEe/gFcSzGcz3KJCYWosleFY2ugI1uvKcc8/VSHV9otcMJ1Vee+NbUVMZH0IxF
+	w4P8Pmi7eq3nrRqoEOsFVsulO7CC2O9g8
+X-Received: by 2002:a05:600d:82c5:b0:4bd:afed:266f with SMTP id 5b1f17b1804b1-4bdcf896660mr142530455e9.15.1798114883030;
+        Thu, 24 Dec 2026 04:21:23 -0800 (PST)
+Received: from lorenzcoder.home (217-149-162-234.nat.highway.telekom.at. [217.149.162.234])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efae474099sm30522371f8f.1.2026.12.24.04.21.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 04:21:22 -0800 (PST)
+From: Lorenz Barta <lorenz.b.barta@gmail.com>
+To: Anitha Chrisanthus <anitha.chrisanthus@intel.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>
+Cc: David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Lorenz Barta <lorenz.b.barta@gmail.com>
+Subject: [PATCH] drm/kmb: convert to drm_mode_config_helper_suspend/resume()
+Date: Thu, 24 Dec 2026 13:21:19 +0100
+Message-ID: <20261224122119.112309-1-lorenz.b.barta@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,130 +101,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 2/3] arch_topology: seed capacity_freq_ref with highest
- available frequency
-To: Ananthu C V <ananthu.cv@oss.qualcomm.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Viresh Kumar <viresh.kumar@linaro.org>,
- Vincent Guittot <vincent.guittot@linaro.org>,
- Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
- Pierre Gondois <pierre.gondois@arm.com>, Jie Zhan <zhanjie9@hisilicon.com>,
- Sudeep Holla <sudeep.holla@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
- Lifeng Zheng <zhenglifeng1@huawei.com>
-Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
- linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
- driver-core@lists.linux.dev, Oleg Keri <okerixx@gmail.com>,
- Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
-References: <20261224-schedutil-boost-frequency-handling-v6-0-25e79e59ffb1@oss.qualcomm.com>
- <20261224-schedutil-boost-frequency-handling-v6-2-25e79e59ffb1@oss.qualcomm.com>
-From: Christian Loehle <christian.loehle@arm.com>
-Content-Language: en-US
-In-Reply-To: <20261224-schedutil-boost-frequency-handling-v6-2-25e79e59ffb1@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/24/26 09:03, Ananthu C V wrote:
-> capacity_freq_ref, the per-CPU frequency-invariance reference used by
-> schedutil, is seeded from policy->cpuinfo.max_freq at policy creation.
-> If boost isn't enabled yet at boot, max_freq reflects only the
-> non-boost ceiling, so capacity_freq_ref never learns about boost
-> frequencies for the policy's lifetime. Enabling boost later raises
-> policy->max, but capacity_freq_ref stays stale, leaving schedutil
-> unable to scale utilization or target a frequency above the non-boost
-> maximum.
-> 
-> Seed capacity_freq_ref with the highest available frequency regardless
-> of whether boost is enabled. Runtime enforcement, still handled by
-> policy->max, is unaffected.
+Use drm_mode_config_helper_suspend() and
 
+drm_mode_config_helper_resume() instead of open-coding
 
-I think this deserves a small addition to
-Documentation/scheduler/sched-capacity.rst
+suspend/resume with drm_atomic_helper_suspend/resume() and
 
-This also changes the original CPU capacities on systems where
-the relative boost headroom differs between clusters, even if
-boost is never enabled (as discussed).)
+drm_kms_helper_poll_disable/enable(), and remove the now
 
-Maybe something like
-"The reference frequency includes boost frequencies present in the
-frequency table, regardless of whether boost is enabled at boot.
-This ensures that CPU capacity, frequency invariance and schedutil
-use a consistent reference across changes to the boost state."
+unused state field from struct kmb_drm_private.
 
-When boost is disabled, the resulting reduction in available CPU
-capacity is accounted for through cpufreq pressure. The original
-CPU capacity remains unchanged."
+Signed-off-by: Lorenz Barta <lorenz.b.barta@gmail.com>
+---
+ drivers/gpu/drm/kmb/kmb_drv.c | 20 ++++----------------
+ drivers/gpu/drm/kmb/kmb_drv.h |  1 -
+ 2 files changed, 4 insertions(+), 17 deletions(-)
 
-Documentation/devicetree/bindings/cpu/cpu-capacity.txt
-already implies what this patch is doing
-"At boot time, the maximum frequency available to the cpu is then used to calculate the capacity value internally used by the kernel."
-Although arguably even that could be clarified now.
+diff --git a/drivers/gpu/drm/kmb/kmb_drv.c b/drivers/gpu/drm/kmb/kmb_drv.c
+index 7c2eb1152f..c62062fd66 100644
+--- a/drivers/gpu/drm/kmb/kmb_drv.c
++++ b/drivers/gpu/drm/kmb/kmb_drv.c
+@@ -19,6 +19,7 @@
+ #include <drm/drm_fbdev_dma.h>
+ #include <drm/drm_gem_dma_helper.h>
+ #include <drm/drm_gem_framebuffer_helper.h>
++#include <drm/drm_modeset_helper.h>
+ #include <drm/drm_module.h>
+ #include <drm/drm_print.h>
+ #include <drm/drm_probe_helper.h>
+@@ -591,31 +592,18 @@ MODULE_DEVICE_TABLE(of, kmb_of_match);
+ static int __maybe_unused kmb_pm_suspend(struct device *dev)
+ {
+ 	struct drm_device *drm = dev_get_drvdata(dev);
+-	struct kmb_drm_private *kmb = to_kmb(drm);
+-
+-	drm_kms_helper_poll_disable(drm);
+-
+-	kmb->state = drm_atomic_helper_suspend(drm);
+-	if (IS_ERR(kmb->state)) {
+-		drm_kms_helper_poll_enable(drm);
+-		return PTR_ERR(kmb->state);
+-	}
+ 
+-	return 0;
++	return drm_mode_config_helper_suspend(drm);
+ }
+ 
+ static int __maybe_unused kmb_pm_resume(struct device *dev)
+ {
+ 	struct drm_device *drm = dev_get_drvdata(dev);
+-	struct kmb_drm_private *kmb = drm ? to_kmb(drm) : NULL;
+ 
+-	if (!kmb)
++	if (!drm)
+ 		return 0;
+ 
+-	drm_atomic_helper_resume(drm, kmb->state);
+-	drm_kms_helper_poll_enable(drm);
+-
+-	return 0;
++	return drm_mode_config_helper_resume(drm);
+ }
+ 
+ static SIMPLE_DEV_PM_OPS(kmb_pm_ops, kmb_pm_suspend, kmb_pm_resume);
+diff --git a/drivers/gpu/drm/kmb/kmb_drv.h b/drivers/gpu/drm/kmb/kmb_drv.h
+index 52ec4c2369..1ef38e3734 100644
+--- a/drivers/gpu/drm/kmb/kmb_drv.h
++++ b/drivers/gpu/drm/kmb/kmb_drv.h
+@@ -52,7 +52,6 @@ struct kmb_drm_private {
+ 	struct kmb_clock		kmb_clk;
+ 	struct drm_crtc			crtc;
+ 	struct kmb_plane		*plane;
+-	struct drm_atomic_commit		*state;
+ 	spinlock_t			irq_lock;
+ 	int				irq_lcd;
+ 	int				sys_clk_mhz;
+-- 
+2.53.0
 
-> 
-> Suggested-by: Vincent Guittot <vincent.guittot@linaro.org>
-> Signed-off-by: Ananthu C V <ananthu.cv@oss.qualcomm.com>
-> ---
->  drivers/base/arch_topology.c |  3 ++-
->  include/linux/cpufreq.h      | 14 ++++++++++++++
->  2 files changed, 16 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
-> index e51fc9f5e976..dd5bd1b73c43 100644
-> --- a/drivers/base/arch_topology.c
-> +++ b/drivers/base/arch_topology.c
-> @@ -402,7 +402,8 @@ init_cpu_capacity_callback(struct notifier_block *nb,
->  	cpumask_andnot(cpus_to_visit, cpus_to_visit, policy->related_cpus);
->  
->  	for_each_cpu(cpu, policy->related_cpus) {
-> -		per_cpu(capacity_freq_ref, cpu) = policy->cpuinfo.max_freq;
-> +		per_cpu(capacity_freq_ref, cpu) = max(policy->cpuinfo.max_freq,
-
-nit: I don't see why this needs to be in the for_each_cpu()?
-
-> +						      cpufreq_frequency_table_max(policy));
->  		freq_inv_set_max_ratio(cpu,
->  				       per_cpu(capacity_freq_ref, cpu) * HZ_PER_KHZ);
->  	}
-> diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
-> index 17beab6eac69..67629bcab646 100644
-> --- a/include/linux/cpufreq.h
-> +++ b/include/linux/cpufreq.h
-> @@ -1113,6 +1113,20 @@ static inline int cpufreq_frequency_table_target(struct cpufreq_policy *policy,
->  	return idx;
->  }
->  
-> +static inline unsigned int cpufreq_frequency_table_max(struct cpufreq_policy *policy)
-> +{
-> +	struct cpufreq_frequency_table *pos;
-> +	unsigned int max_freq = 0;
-> +
-> +	if (!policy->freq_table)
-> +		return 0;
-> +
-> +	cpufreq_for_each_valid_entry(pos, policy->freq_table)
-> +		max_freq = max(max_freq, pos->frequency);
-> +
-> +	return max_freq;
-> +}
-> +
->  static inline int cpufreq_table_count_valid_entries(const struct cpufreq_policy *policy)
->  {
->  	struct cpufreq_frequency_table *pos;
-> 
-
-Another nit, given this is the big behaviour change, I would've swapped it with 3/3.
-Arguably we could also add:
-Fixes: b3edde44e5d4 ("cpufreq/schedutil: Use a fixed reference frequency")
-
-Most of my comments are nits, the actual change is the right direction FWIW,
-so even if we will add the rest later on:
-Reviewed-by: Christian Loehle <christian.loehle@arm.com>
-Tested-by: Christian Loehle <christian.loehle@arm.com>
-
-There's also an almost philosophical question about what to do with PELT values
-(at least they will decay soon) from a 'previous scale' but also UCLAMP values (which may refer
-to the 'old scale' indefinitely now).
-Let's leave that for another time/patch though.
