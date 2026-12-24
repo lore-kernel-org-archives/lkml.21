@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798138137;
-	b=FpcrvEN7P6RD+K6bwXQ9bOIp6C35br4q9PhDmf8ZSDl6kKSFX+xZvD/Er6cit25vK1rl
-	 WfyqtPHDVsTh6/GBYw8mTT0eUeaT494ADyi7AyUwMQq/OBrlZeyAHdr+iTzO0hK/0AVY0
-	 /+9ean0+QDe7KwcT97YqLYedkfj1VPOP4Q9jT7XdbdYVPjYyu/Pk8aP5e0+Zqa9C0Sm0v
-	 F4PL4RDwDEFj14sCG//F+pPH55sSNWXKNnLA2dRn1WzvZhlPZvk22j0sqNfgrfjgbLDk9
-	 KYQpQvrNogSmPL4fWnFJXwIKZHJ4rm8T7DZSA1k4U+drCPXxuOArAkwZRRaWrbik+gQ==
+	t=1798138153;
+	b=KuYXjbJbpEnp4yNhfMSIdg9HOi5NnZ35A0jZ9gM1/HH18nR2aCYURY9PAZErV1bS8/DI
+	 q4RJ+AViimFY8bDB2XVYicuepNeLVNctSdwuSDdl26P290aeGZD3JakzqEwXPcZ8A4e8k
+	 WPzmKSN6W7W65RxLLD1yesa0gNVXlhkVCp3JJNVCmpWe+ndzXYoGbDmkZ5vrS5IpFWnZT
+	 +rdcwYVRaFlNT6+6D/pzwvoX3nCbicxGHtFs9DGnuY9bUUzxP26MssTAkw67ooNsEPsaW
+	 dC6Oq4KGbXZr4Cn9U93NWfMmP97TOVztZ4ZpGOahWg3TRZXqQwICVil2uAxxkfPRTBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798138137;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798138153;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=2fm7HZhqQiaWbS8CUjJugZRGQfWdklf4RBdAR5o2WaQ=;
-	b=1GauBZsQ0766Ihh1L7v3NnwF8UpVQgSk6shFYP7jFP6Q1PMxfljQnnCLUAlx0tJ+XJIY
-	 YbKGRCGmvh54ySorWgpWsT9X8c4sL/EctwN4t4CKhQH6aWFJvv+ZF0Up2CCpn6Xze15uc
-	 B52JjkET/eibWt/LcFNC/moGpbhgvSdiyphk4K7hoMJ1Qo/GbpJEWQi1IMElNoI5d/WOI
-	 KzaodOamEmqXzvgzlqTZGcx3frAdGeqr2NJusPSXhbKyutbdifrBtd1nvSvtjKI2yIGrc
-	 Wyp2Zx16FSLZU6lw9hv90Dh+cBUw4b4BYu999pZ9pBTUmxWxdYJoj/dP88PzvWqjUBg==
+	bh=XEjYZALH1y3b5ONwgw8RwJsifQvpp/wEUl1y1gJ0M18=;
+	b=Yuow1FK10F7oGU7lolDTljATWAhnafTtNKUEf6uamEs7xasGIVfiGT1cAgMiMZXn5jTq
+	 hAS5fhctxyQ0lQZOOjmouJKGfchssxNIqP/NbE3z+WpFF+BWknaJNBgeyV6I0xZjHVOez
+	 2fIkLKnvKG/iz2t+QnnS8Znllu4JfQjpVe5JKchfONGhL11JrjmfPYa4mim4PE10zdocD
+	 EE0cdt23RW7Wr0Aqyg3NDFzEKO/C122wI8woXJdxMmHPUu5pWcM504WIPa+dP2KejEGVz
+	 0krcF3vixXTPAJXWCHkdPeDW3+GXWh8zBWu3wRO/ZXvzaulmJYIvqSKmBiNkXA+8m9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lEBYcrTJ;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=BeLk2cUn;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24A97606A68C;
-	Thu, 24 Dec 2026 18:48:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24A97606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA2B1606A68C
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 18:49:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA2B1606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lEBYcrTJ
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=BeLk2cUn
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 058E11A1BEF;
-	Thu, 24 Dec 2026 18:48:55 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id AC0E6C0D61E;
+	Thu, 24 Dec 2026 18:49:09 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C69A9608A0;
-	Thu, 24 Dec 2026 18:48:54 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 251FA1155015C;
-	Thu, 24 Dec 2026 19:48:49 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 84306608A0;
+	Thu, 24 Dec 2026 18:49:10 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5668E11550168;
+	Thu, 24 Dec 2026 19:49:03 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798138132; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1798138148; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=2fm7HZhqQiaWbS8CUjJugZRGQfWdklf4RBdAR5o2WaQ=;
-	b=lEBYcrTJ7fOq1buA0RK3XhJ9UeNBXp0/xyZ1yNSykMspKSXcYEzNUjX1/woRz2CTSnLcra
-	ORYwE+1ZZm9szk/lWGqgLqvjdqhXPzMIca7jGcurfOhwmTJQeUFFYV3vyI0CFHpmesFZdN
-	RaJWBosY9hKDXgLZH9tInQmzVUbb4+LI+foO3Frb3cfgzGVN2E3LCgjnE+2mA1QFgh7uyf
-	sad1EwbynaRz9L44VcwZKy5suFnygutg44KEIn3sTSzbkN7zR7+uafS982UXPAcO6bq1Bz
-	vDoash3YaP+ZsIFvDhkadwA1WjfZEXgCB4o+VAq1mqHbC06EOAdU6D29tV/ipA==
+	bh=XEjYZALH1y3b5ONwgw8RwJsifQvpp/wEUl1y1gJ0M18=;
+	b=BeLk2cUn6el7IzsFJashGLhdFkfUtATu+XX/MTfTae0qb5289Ai2CHxytIhgzApu9bhbmm
+	ISnBQEwlNivcJ9CT8o4O95ah6aHWRA85+gMH837kzQf5fLv7dCnkLTu9tbNQbn8sAMOUfz
+	0IsKeO4h5tFrj6jPNtYO1z75PuLD9FzGxuOKIUCXAAJqw95oTJ5ccf9st/3MrwskWMwDkg
+	WfQG3rdmHcRejFhukJycqb/YFuedw4bAQwEsI8haGbMIJvtp7iwo16Pw5FqV0A2/0tM3sg
+	0E+ZW+iTevhhQxqten50Syk1ic4XUUDwAjdBdZrHD7sdMkGVWybhbyNlP7IPPw==
 From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Date: Thu, 24 Dec 2026 19:45:59 +0100
-Subject: [PATCH v2 29/33] MIPS: KVM: make the CP0_Count hrtimer expire in
- hard interrupt context
+Date: Thu, 24 Dec 2026 19:46:02 +0100
+Subject: [PATCH v2 32/33] MIPS: select HAVE_POSIX_CPU_TIMERS_TASK_WORK
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261224-rt-mips-preempt-rt-v2-29-be8ce9341ef3@bootlin.com>
+Message-Id: <20261224-rt-mips-preempt-rt-v2-32-be8ce9341ef3@bootlin.com>
 References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 In-Reply-To: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
@@ -97,76 +96,28 @@ Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-On PREEMPT_RT, hrtimer_cancel() may sleep unless the timer is a hard
-one. comparecount_timer can be cancelled in atomic context from:
-
- - kvm_arch_vcpu_load(), irqs off;
- - the VZ vcpu_put() callback, irqs off;
- - kvm_vz_acquire_htimer(), irqs off;
- - kvm_vz_lose_htimer(), preemption off.
-
-Mark it as hard, like the arm64 and x86 KVM timers. Replace
-hrtimer_restart(), which hardcodes HRTIMER_MODE_ABS, by
-hrtimer_start_expires().
+On PREEMPT_RT, run_posix_cpu_timers() cannot run from the timer
+interrupt as it takes the sleeping sighand->siglock. Move POSIX CPU
+timer expiry to task context.
 
 Reviewed-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
 Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
 ---
- arch/mips/kvm/emulate.c | 5 +++--
- arch/mips/kvm/mips.c    | 2 +-
- arch/mips/kvm/mmu.c     | 3 ++-
- 3 files changed, 6 insertions(+), 4 deletions(-)
+ arch/mips/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/mips/kvm/emulate.c b/arch/mips/kvm/emulate.c
-index 0feec52222fb..bd029e44e4f2 100644
---- a/arch/mips/kvm/emulate.c
-+++ b/arch/mips/kvm/emulate.c
-@@ -426,7 +426,7 @@ static u32 kvm_mips_read_count_running(struct kvm_vcpu *vcpu, ktime_t now)
- 			expires = ktime_add_ns(expires,
- 					       vcpu->arch.count_period);
- 			hrtimer_start(&vcpu->arch.comparecount_timer, expires,
--				      HRTIMER_MODE_ABS);
-+				      HRTIMER_MODE_ABS_HARD);
- 		}
- 	}
- 
-@@ -515,7 +515,8 @@ static void kvm_mips_resume_hrtimer(struct kvm_vcpu *vcpu,
- 
- 	/* Update hrtimer to use new timeout */
- 	hrtimer_cancel(&vcpu->arch.comparecount_timer);
--	hrtimer_start(&vcpu->arch.comparecount_timer, expire, HRTIMER_MODE_ABS);
-+	hrtimer_start(&vcpu->arch.comparecount_timer, expire,
-+		      HRTIMER_MODE_ABS_HARD);
- }
- 
- /**
-diff --git a/arch/mips/kvm/mips.c b/arch/mips/kvm/mips.c
-index 7a183a51703f..4c3d18c62feb 100644
---- a/arch/mips/kvm/mips.c
-+++ b/arch/mips/kvm/mips.c
-@@ -289,7 +289,7 @@ int kvm_arch_vcpu_create(struct kvm_vcpu *vcpu)
- 		return err;
- 
- 	hrtimer_setup(&vcpu->arch.comparecount_timer, kvm_mips_comparecount_wakeup, CLOCK_MONOTONIC,
--		      HRTIMER_MODE_REL);
-+		      HRTIMER_MODE_REL_HARD);
- 
- 	/*
- 	 * Allocate space for host mode exception handlers that handle
-diff --git a/arch/mips/kvm/mmu.c b/arch/mips/kvm/mmu.c
-index 997b526b3452..e215e59fde1b 100644
---- a/arch/mips/kvm/mmu.c
-+++ b/arch/mips/kvm/mmu.c
-@@ -696,7 +696,8 @@ int kvm_mips_handle_vz_root_tlb_fault(unsigned long badvaddr,
- static void kvm_mips_migrate_count(struct kvm_vcpu *vcpu)
- {
- 	if (hrtimer_cancel(&vcpu->arch.comparecount_timer))
--		hrtimer_restart(&vcpu->arch.comparecount_timer);
-+		hrtimer_start_expires(&vcpu->arch.comparecount_timer,
-+				      HRTIMER_MODE_ABS_HARD);
- }
- 
- /* Restore ASID once we are scheduled back after preemption */
+diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
+index 0b5f740518dc..b87def49930f 100644
+--- a/arch/mips/Kconfig
++++ b/arch/mips/Kconfig
+@@ -88,6 +88,7 @@ config MIPS
+ 	select HAVE_PERF_EVENTS
+ 	select HAVE_PERF_REGS
+ 	select HAVE_PERF_USER_STACK_DUMP
++	select HAVE_POSIX_CPU_TIMERS_TASK_WORK
+ 	select HAVE_REGS_AND_STACK_ACCESS_API
+ 	select HAVE_RSEQ
+ 	select HAVE_SPARSE_SYSCALL_NR
 
 -- 
 2.56.1
