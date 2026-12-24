@@ -1,72 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.157.23.187
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798119513;
-	b=SK5Qsut+G3tLxxQ0D56Z672+8Rwro+QrDJ6wbZ7QvMkn3eVBvBOJJz/u6jE6v3SQF37s
-	 DF5CEKWE98oDwqg4Ytlk87QWZEHxuYOvKmNWJF2GmKCJvmXeWiVD+Xa62seY/6/twfl77
-	 SzRVNcSgYFcPVoeY8DENhgR4qfo6hnP6zHb1t4+vbqW8xrUobcl42cXV2nrp2KjGPWWwE
-	 9sJa/P4i0z2TJwWrIqgN3/0uS/A8nbP52X6954kmBaSiHa5HFJT3gJlo4vWCnzQ/KLub4
-	 AU8GAWlTIj/Jrr3HT/vddl+qcrozFSMPzluyI12ma3rOScdUV39dhE72T4sG8n/z6iA==
+	t=1798119523;
+	b=BO34ehFgTNZczWuxgDgM7u3gdpeAwqYZRRfLYedEpzM5V7rhHaZCTXH8kYqtKuccSpSB
+	 q9Xlc8sc/xuQiCMbn129Fdz2aNYQPcUBuM+NZRmR9eQTD9lx0jEkNDjw3WwTutsVb7GOX
+	 9osbGbYXlQXgM14SYVXkZAHJyG6p+fj43CRsEA911TmrLNIEaA8ThvbEW3WrxJdFxaoG5
+	 M5+a8Dkw79ozhqAZNvL6xdVSZCG4x54suG8fZ0SwsztgDvjsGeNir2S/85oyUXN6mGPRg
+	 ek8VOLnTdEjDvqMKUB0YWAkRHx9aQynR9DaJJq9bnCaXIJHuaMAiGugtR/E4gRig6KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798119513;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
-	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
-	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
-	bh=cGIGyQsMM1ZyDCDwDntwYKH8/M7KiTQ/C8JNmV8DTLc=;
-	b=DRrByH6vfo18ns5YpJAOywZAG4TGgL7xeumRX41WiErgfmL5XruJ1DbJ8GB8mNC8iFpA
-	 uLhFgshzV1odPS8YJZiO1Mu2YEO9q6ZMD7WAV1ZMD7T80B6zuooHibhgYkHZVX7wTBGN7
-	 1UPA4L0NfIih3Z67wQifYDOj9CYdtBU7rnPYeWVQ/xH4901/96Gz6sMbRen3pbxCybtdB
-	 UaI311mIvJGqLbiTKdGevYvVN/TmjKz5EJ0F2CZbLp7u1MfwZsUmyLlN/z8ehXIw3wCAi
-	 h1hHDWW4ZpG8sF4uLYHFeL4iHFa/HJR4valSNgh1TArNkux+zYG8uvzSFQMjZBJGlSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798119523;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=JqFBeaTzrGfoFb9Vurjm2zJlP3N6WVDyL0y8wfecWkM=;
+	b=VF/TXaxrb6EdbGOxMXIvWiGerm0I8r2Jt1Z0kOmMlP97LCLrNjrID73oUxwMozUAXpPe
+	 j1u/LWJMSpVWt2Xwn4ITFDB0FT6MFx2b18hFr7zgl0pX7tIN+ckpQVECUoUYEHMJyLgJe
+	 kLvFAVjjB4y4o7q3rPGCVNeFling15UwcBvioCJpn9LtNGUAMFB4Dm/C86Lhk6z2f3Am9
+	 O52NBClpgz8pg2zjqjWF4gdrO8nn4dJo5qq7Y57WXxyW9yCbC09icJx0tN1MuQ+kM7H+L
+	 vSluJLlJxMS3ImTfqwMmCvzY04PtQ8xvHVTdBvwDOYB/6Skfiy9JDMtD1Aps3JgpRDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=F9I4vzDF;
-	arc=none smtp.remote-ip=160.30.148.34
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=paragon-software.com;
+	spf=pass smtp.mailfrom=paragon-software.com;
+	dkim=pass header.d=paragon-software.com header.i=@paragon-software.com header.a=rsa-sha256 header.s=mail header.b="keY++CA/";
+	arc=none smtp.remote-ip=35.157.23.187
+Received: from relayaws-01.paragon-software.com (relayaws-01.paragon-software.com [35.157.23.187])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CF63606A31A;
-	Thu, 24 Dec 2026 13:38:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CF63606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21D76606A321;
+	Thu, 24 Dec 2026 13:38:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21D76606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=paragon-software.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paragon-software.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=F9I4vzDF
-Received: from mxct.zte.com.cn (unknown [192.168.251.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jw91L4Qpfz5BNRf;
-	Thu, 24 Dec 2026 21:38:30 +0800 (CST)
-Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jw91B4y5Rz5B1Ks;
-	Thu, 24 Dec 2026 21:38:22 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1798119502;
-	bh=Q+J3hGG8JrWc/x0L45MbRojN/hfY+1GdOjEQoYwcYcQ=;
-	h=Date:From:To:Cc:Subject;
-	b=F9I4vzDFxid3DAII+Auk1qxeW9waWXJTYymaeiyV26Ip/ZfMkKlGPj+b5LKCN1RQT
-	 F+V35Ww+uJulLog1N37mIiHYeMrDDQZdmIZIt+rWuX0H5bX6HyeuyOaMAMS4Rl/lST
-	 KU+ScoffsbD35qt/V/FJHjzuGk3hs5x1T20B9KdOPd1tajFG+joYDf947tu4alU81Z
-	 4BQUHrky8kMuxQB69qVePTW+wXAdM6iT9agSRifMWOGzfduANpMBiyjxpVJKwB37Z0
-	 5eBC1+dYQVHurnGVM2cIT78edTSVdELeCRa1fiI0rzvdm5SK21Xpm2SqW+ZKKOR21L
-	 O4Mn050j2Z8yg==
-Received: from xaxapp01.zte.com.cn ([10.88.99.176])
-	by mse-fl1.zte.com.cn with SMTP id 6BODcDwM026262;
-	Thu, 24 Dec 2026 21:38:13 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp04[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Thu, 24 Dec 2026 21:38:16 +0800 (CST)
-X-Zmail-TransId: 2afb6b2d2048d6f-68389
-X-Mailer: Zmail v1.0
-Message-ID: <202612242138164953SuiYPW1U1chMbOw0THL5@zte.com.cn>
-Date: Thu, 24 Dec 2026 21:38:16 +0800 (CST)
+	dkim=pass (1024-bit key, unprotected) header.d=paragon-software.com header.i=@paragon-software.com header.a=rsa-sha256 header.s=mail header.b=keY++CA/
+Received: from relayfre-01.paragon-software.com (relayfre-01.paragon-software.com [176.12.100.13])
+	by relayaws-01.paragon-software.com (Postfix) with ESMTPS id AC2F41D28;
+	Thu, 24 Dec 2026 13:39:17 +0000 (UTC)
+Authentication-Results: relayaws-01.paragon-software.com;
+	dkim=pass (1024-bit key; unprotected) header.d=paragon-software.com header.i=@paragon-software.com header.b=keY++CA/;
+	dkim-atps=neutral
+Received: from dlg2.mail.paragon-software.com (vdlg-exch-02.paragon-software.com [172.30.1.105])
+	by relayfre-01.paragon-software.com (Postfix) with ESMTPS id 454F91CC;
+	Thu, 24 Dec 2026 13:38:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=paragon-software.com; s=mail; t=1798119521;
+	bh=JqFBeaTzrGfoFb9Vurjm2zJlP3N6WVDyL0y8wfecWkM=;
+	h=From:To:CC:Subject:Date:In-Reply-To:References;
+	b=keY++CA/Bt1cVAJV+iJiaN83pV1twQ+uN2sTXBXq8tsEztVnxTBn+gZPlPtI0u2Q3
+	 IZoumJroG4z6l6ybs4g6w4+gepalJBPsOpeLOnE+yBvGncRPcIMPGt8bixHW94HXuS
+	 8O6okPs1YolyshlxqCltoOLxkzJdVdVlmoeigNkE=
+Received: from localhost.localdomain (172.30.20.168) by
+ vdlg-exch-02.paragon-software.com (172.30.1.105) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2375.7; Thu, 24 Dec 2026 16:38:40 +0300
+From: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+To: <ntfs3@lists.linux.dev>
+CC: <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Subject: [PATCH 02/10] fs/ntfs3: make ntfs_set_shared() and ntfs_put_shared() static
+Date: Thu, 24 Dec 2026 14:38:17 +0100
+Message-ID: <20261224133825.4748-3-almaz.alexandrovich@paragon-software.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261224133825.4748-1-almaz.alexandrovich@paragon-software.com>
+References: <20261224133825.4748-1-almaz.alexandrovich@paragon-software.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,101 +71,61 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <kbusch@kernel.org>, <axboe@kernel.dk>, <hch@lst.de>, <sagi@grimberg.me>,
-        <linux-nvme@lists.infradead.org>
-Cc: <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: =?UTF-8?B?W1BBVENIIHYyXSBudm1ldDogY29tcGFyZSB0aGUgZnVsbCBuYW1lIHdoZW4gcmVqZWN0aW5nIGEgZHVwbGljYXRlIGRpc2NvdmVyeSBOUU4=?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl1.zte.com.cn 6BODcDwM026262
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 192.168.251.13 unknown Thu, 24 Dec 2026 21:38:30 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B2D2056.000/4jw91L4Qpfz5BNRf
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: vdlg-exch-02.paragon-software.com (172.30.1.105) To
+ vdlg-exch-02.paragon-software.com (172.30.1.105)
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+ntfs_set_shared() and ntfs_put_shared() let several mounted volumes
+share one copy of identical read-only data. ntfs3 uses them to share
+the upcase table, so each mount does not keep its own 128K copy.
 
-nvmet_root_discovery_nqn_store() refuses a discovery NQN that collides
-with an existing subsystem name, but it compares only the first len
-characters of the subsystem name.  A subsystem whose NQN extends the
-requested discovery NQN - for example "nqn.2026-01.com.example:storage"
-when "nqn.2026-01.com.example" is written - is taken for a duplicate and
-the write fails with -EINVAL, although the two names differ.
+Both functions are defined and used only in super.c. They have no
+callers in other files, so they do not need external linkage or
+prototypes in ntfs_fs.h.
 
-The check also compares against config_item_name(), which keeps the full
-configfs name, instead of the subsystem NQN stored in nvmet_subsys.
-nvmet_subsys_alloc() keeps at most NVMF_NQN_SIZE bytes while configfs
-accepts names up to NAME_MAX, and discovery_nqn accepts up to
-NVMF_NQN_FIELD_LEN - 1 bytes.  This allows a discovery NQN to slip past
-the duplicate check and still match the same subsystem in
-nvmet_find_get_subsys(), which compares NVMF_NQN_SIZE bytes.
-
-Limit the discovery NQN to NVMF_NQN_SIZE - 1 bytes, the same limit the
-host enforces, and compare it against subsys->subsysnqn with strcmp().
-
-Fixes: 95409e277d83 ("nvmet: implement unique discovery NQN")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 ---
-Changes in v2:
-- Compare the new NQN against the subsystem's stored NQN instead of the
-  untruncated configfs item name, and reject discovery NQNs of
-  NVMF_NQN_SIZE bytes or more.
-- Use strcmp() now that both strings are bounded.
+ fs/ntfs3/ntfs_fs.h | 2 --
+ fs/ntfs3/super.c   | 4 ++--
+ 2 files changed, 2 insertions(+), 4 deletions(-)
 
-v1: https://lore.kernel.org/all/20261223164257850FhrlfCb2VnEF7xYHWfQuv@zte.com.cn/
-
-Tested on 7.4.0-next-20261221 (QEMU/TCG guest) with nvmet configfs.
-Writing nqn.2026-01.com.example to the discovery_nqn attribute while a
-nqn.2026-01.com.example:storage subsystem exists is no longer rejected.
-The same guest also exercised an existing subsystem NQN, a 240-byte
-subsystem name (stored as its 223-byte prefix), and the NQN length limit:
-
-                            unpatched              patched
-  prefix of subsystem NQN   -EINVAL (rc=-22)       success (rc=23)
-  same subsystem NQN        -EINVAL (rc=-22)       -EINVAL (rc=-22)
-  222-byte discovery NQN    success (rc=222)       success (rc=222)
-  223-byte discovery NQN    success (rc=223)       -EINVAL (rc=-22)
-  224-byte shadow NQN       success (rc=224)       -EINVAL (rc=-22)
-  222-byte prefix of long   -EINVAL (rc=-22)       success (rc=222)
-
-Only the configfs discovery_nqn store is exercised; no transport is
-involved.
-
- drivers/nvme/target/configfs.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
-index a276d0b849c7..86adb9f5e147 100644
---- a/drivers/nvme/target/configfs.c
-+++ b/drivers/nvme/target/configfs.c
-@@ -2475,7 +2475,7 @@ static ssize_t nvmet_root_discovery_nqn_store(struct config_item *item,
- 	size_t len;
+diff --git a/fs/ntfs3/ntfs_fs.h b/fs/ntfs3/ntfs_fs.h
+index fe9eebfe71c7..ae8541f5f734 100644
+--- a/fs/ntfs3/ntfs_fs.h
++++ b/fs/ntfs3/ntfs_fs.h
+@@ -922,8 +922,6 @@ CLST run_len(const struct runs_tree *run);
+ CLST run_get_max_vcn(const struct runs_tree *run);
  
- 	len = strcspn(page, "\n");
--	if (!len || len > NVMF_NQN_FIELD_LEN - 1)
-+	if (!len || len >= NVMF_NQN_SIZE)
- 		return -EINVAL;
+ /* Globals from super.c */
+-void *ntfs_set_shared(void *ptr, u32 bytes);
+-void *ntfs_put_shared(void *ptr);
+ void ntfs_unmap_meta(struct super_block *sb, CLST lcn, CLST len);
+ int ntfs_discard(struct ntfs_sb_info *sbi, CLST Lcn, CLST Len);
  
- 	new_nqn = kstrndup(page, len, GFP_KERNEL);
-@@ -2486,9 +2486,10 @@ static ssize_t nvmet_root_discovery_nqn_store(struct config_item *item,
- 	list_for_each(entry, &nvmet_subsystems_group.cg_children) {
- 		struct config_item *item =
- 			container_of(entry, struct config_item, ci_entry);
-+		struct nvmet_subsys *subsys = to_subsys(item);
- 
--		if (!strncmp(config_item_name(item), page, len)) {
--			pr_err("duplicate NQN %s\n", config_item_name(item));
-+		if (!strcmp(subsys->subsysnqn, new_nqn)) {
-+			pr_err("duplicate NQN %s\n", subsys->subsysnqn);
- 			up_write(&nvmet_config_sem);
- 			kfree(new_nqn);
- 			return -EINVAL;
-
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+diff --git a/fs/ntfs3/super.c b/fs/ntfs3/super.c
+index 7c1299cc457f..0e0cec4971a4 100644
+--- a/fs/ntfs3/super.c
++++ b/fs/ntfs3/super.c
+@@ -194,7 +194,7 @@ static struct {
+  * * @ptr - If pointer was saved in shared memory.
+  * * NULL - If pointer was not shared.
+  */
+-void *ntfs_set_shared(void *ptr, u32 bytes)
++static void *ntfs_set_shared(void *ptr, u32 bytes)
+ {
+ 	void *ret = NULL;
+ 	int i, j = -1;
+@@ -229,7 +229,7 @@ void *ntfs_set_shared(void *ptr, u32 bytes)
+  * * @ptr - If pointer is not shared anymore.
+  * * NULL - If pointer is still shared.
+  */
+-void *ntfs_put_shared(void *ptr)
++static void *ntfs_put_shared(void *ptr)
+ {
+ 	void *ret = ptr;
+ 	int i;
 -- 
-2.27.0
+2.43.0
+
