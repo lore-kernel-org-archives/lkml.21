@@ -1,59 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798135030;
-	b=eI5UvGnBSftWLXj7BiI0iFLmgY7t0LfmbZADUUNKdACieZka5+XyPI5DPktxCeW48wRS
-	 tUPxj3baHAyP1hjFYPRUlfWlW0IzBh/zhQJIs97gljewJ2P0W6dY0wFaQUb2Jau6Jls6G
-	 gAABNwb8T0MLHX4Y1b1cSnJcPfax1GwBDtzll7WOvaPS/KM34Oy2dQeE3hgkwbw3k4u1T
-	 i4DYS/eyZwp7o++cWgK8DhFZd1qrnADZfwtAKlW9KnoEo+2PStl6RBArOaoDUS44w8idt
-	 WB31JEiWFrDn0cSuTfCWJekmsCSO29RXQ8lqQkjVqhh3YiSg44fp+YL0nFEXRDMuywA==
+	t=1798135271;
+	b=aVzRJAVy/V2MrxR8XPkDtR3q+KGF3gt6cPT2Vj81D2JWG+NhhY0ao8n9Wq8kttYcvH3n
+	 qCrvXSqGXuGhlKId/2mxf5pVGj1hZmeekitvIVPl51500tSNOS1lA0OieY1iX4fXXhYsk
+	 6trT9xgEFqy4VE+rm/jM3AwA+gJPic0YQLKcBhHrwW1aKLpCGVNzdGn92tYf5toDmuPvR
+	 t6PYNRZrUIIKwUhErv/SyNYBNVT/jGI9ElbVVfVy/hPmlVcrAl+UWlQYKzqC2XEyTmWuz
+	 r1SSt9NDhUJpEVbQSyHyS72vSQskh8oId6VQUPTqeI+E95trhGb9a/OYpXVP9Ip7mmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798135030;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=GDl1wEFILWqPWgHK+YNjzVBR/MfV44QmG/i9ZtTOFOY=;
-	b=VKBu2h1bGIX0W6ZGTRG7HOG3yOIKMJlRr/NIY8kLZRwdkw71ex58BT/UDN4vIm9Qf8Fa
-	 +pkihnrS+/7eZEdwpLEeRWpgW3mUtk4mwZvb5in92lUf/fp0wgh47+2v6iLdThXjoU/sY
-	 snwVoPOahW1WB08f12n65n35Ur/1jwWIOFIF42lYiJk9SGfKfTPpPkNZCCtPvQfEpc4k4
-	 o+6hVardHH8bAvE7Oduk1Cu0aNtI8rOeCFx8m6T4uEMSoHudWdcaGL5B5oJ3cAXILv/OM
-	 lmHJYRQJZTZebn1BDphKz469FFafcKPzlNBDQzXerlfd6YnbG0+Lhgf+rcmyuOypnOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798135271;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=N4PNPFdHuld9F0TpBFNZm6zvZacxKoDOGtluSHeb6Ck=;
+	b=kmSHUsTVgZBXsGNh6NkbgBivu9WCcAqDG5b6xtRFpfPBsV0NUDoXp6GkXpufXfxy4JVQ
+	 Fj6Co/sBMoXlrUiWwb3q1kn5nToKa8hpeo+eQBRRTIy7ukEtdIkWLZDw5AuImhfLFDOAI
+	 l/HTEnmgaLWA80IG6NRIVaXWFJ9CKPGpU5y+x6r2xYvn+q5DpnEVsvbNTP0PRDCyihMrp
+	 zWU0dSoG9quP7OBztW2R+MjEOXEwCKkKylvaWcDIHjhiIXVwn7MmqS7xf0B7et3eCoylm
+	 s4omrgmprCYu4S+HWcbGz35i+MPRM42eqiIDgb7TnTnBefAsbbkVTaiEaYjNrqj8XrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGiNNjwP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b="r/pONB3C";
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6AD0606A31A;
-	Thu, 24 Dec 2026 17:57:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99983606A31A;
+	Thu, 24 Dec 2026 18:01:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99983606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGiNNjwP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 190AD1F000D9;
-	Thu, 24 Dec 2026 17:57:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798135030;
-	bh=GDl1wEFILWqPWgHK+YNjzVBR/MfV44QmG/i9ZtTOFOY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=VGiNNjwPYSSK1pFptRrXAxfISwDXHhh8ndsgq7r5DMpaeO94eyoGxho4F0eUk+ZiQ
-	 GaeP7GV2GFL4rFNUoBE7Lw1DbeDWSd/knQmnukiw7QYcyED0MnDZ7H7uskyPxjc+2N
-	 EIkjepxd6nI3OKIrUTrWpCj1RHjVyXySu5etmiY7yy1xg6iTYTw0kVy5POFAipG+oQ
-	 iLLTwO7TFanXWKiJMp20RLV4rVmFeJYUgPp+ShqYV4PK+j58vPjbBEx0HVw3/y/Knh
-	 MsOIBSN2pI4H6cpzS67TWEiN+y9+NVSIOsd4GrshAT+bNcPcEB+agNWcBtmrK3F7M7
-	 GPDgF2M4g+IVw==
-Subject:
- Re: [PATCH net v2] net/mlx5e: use test_bit_acquire() in __flow_flag_test()
-From: netdev-bot+sashiko@kernel.org
-To: wangyang25@otcaix.iscas.ac.cn
-Cc: jianbol@nvidia.com, saeedm@nvidia.com, tariqt@nvidia.com,
- mbloch@nvidia.com, leonro@nvidia.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, kuba@kernel.org
-Date: Thu, 24 Dec 2026 17:57:09 +0000
-Message-ID: <179813502964.179043.7982509928557838108@kernel.org>
-In-Reply-To: <179790806010.1290947.12869728784890870934@otcaix.iscas.ac.cn>
-References: <179790806010.1290947.12869728784890870934@otcaix.iscas.ac.cn>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=r/pONB3C
+Received: from [11.0.0.10] (unknown [11.0.0.10])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 9A2A2534029E;
+	Thu, 24 Dec 2026 19:01:07 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1798135268;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=N4PNPFdHuld9F0TpBFNZm6zvZacxKoDOGtluSHeb6Ck=;
+	b=r/pONB3CX/GSeOi3m/nxaimqSQpSweAVvzXIhV7amOcmKc++WeqBywFP4hYfVJaRoEdJPE
+	9XM7lyPYriojV6M+NP5zy8XLnTGGZmF4R9fkWOQsBzrQqYstktozkxCM7E+wbotLR/XnhW
+	UwlxW6D1130nSYR5tJYoCnUQXfaOUdc=
+Message-ID: <66162021-5aa7-4b6f-b111-af68784b4613@ixit.cz>
+Date: Thu, 24 Dec 2026 19:01:06 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,86 +60,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 5/5] Input: s6sy761 - add support for ST FTS1BA90A
+To: nacht@dxdmail.cc, Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+ Henrik Rydberg <rydberg@bitmath.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+ Andi Shyti <andi@etezian.org>
+Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, Paul Menzel <pmenzel@molgen.mpg.de>,
+ Lukas Timmermann <foss@timmermann.space>
+References: <20261224-b4-s6sy761-fts1ba90a-v2-0-f6aa24a08f4d@dxdmail.cc>
+ <20261224-b4-s6sy761-fts1ba90a-v2-5-f6aa24a08f4d@dxdmail.cc>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <20261224-b4-s6sy761-fts1ba90a-v2-5-f6aa24a08f4d@dxdmail.cc>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+[...]
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+> +static int fts1ba90a_boot(struct s6sy761_data *sdata)
+> +{
+> +	static const u8 system_reset[] = { 0xfa, 0x20, 0x00, 0x00, 0x24, 0x81 };
+> +	int ret;
+> +
+> +	/*
+> +	 * Right after a cold power-on the chip does not accept the reset, so
+> +	 * wait for its boot complete event. If VDD stayed on, there may be
+> +	 * none, so ignore a timeout.
+> +	 */
+> +	read_poll_timeout(s6sy761_boot_complete, ret, !ret,
+> +			  5 * USEC_PER_MSEC, 100 * USEC_PER_MSEC, false, sdata);
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Hello Nizat.
 
-- [Medium] The commit message gives the wrong reason for the change.
+Thanks for enhancing the driver with another touchscreen.
 
---
+This part sounds like a bad idea even for the original s6sy761.
 
-net/mlx5e: use test_bit_acquire() in __flow_flag_test()
+stmfts5 had similar issue on some phones (more or less often). I think this is 
+controller-wide thing, to wait until it gets back, which may take various times 
+in different scenarios from 300 to 500 ms.
 
-This patch replaces the test_bit() plus smp_mb__after_atomic() sequence in
-__flow_flag_test() with test_bit_acquire(). The commit message says the
-old sequence gave no ordering on arm64, riscv and powerpc. That would let
-a reader see OFFLOADED while still holding a stale flow counter pointer.
+David
 
-> __flow_flag_test() pairs test_bit() with smp_mb__after_atomic(). Because
-> test_bit() is not an atomic RMW operation, smp_mb__after_atomic() does
-> not provide hardware ordering on weakly ordered architectures such as
-> arm64, riscv, and powerpc (see Documentation/atomic_t.txt).
->
-> For example, the writer initializes the flow counter before setting
-> OFFLOADED, and mlx5e_tc_update_neigh_used_value() checks OFFLOADED
-> before accessing the counter. Without acquire ordering on the reader, a
-> CPU could observe OFFLOADED while still seeing a stale counter pointer.
-
-[Severity: Medium]
-
-Is this description accurate for the architectures it names? The code
-change looks correct. However, the stated reason doesn't seem to match
-what the old code compiled to on arm64, riscv and powerpc.
-
-None of arm64, riscv or powerpc override __smp_mb__after_atomic(). They
-all use the generic fallback:
-
-include/asm-generic/barrier.h:
-#ifndef __smp_mb__after_atomic
-#define __smp_mb__after_atomic()	__smp_mb()
-#endif
-
-__smp_mb() is dmb(ish) on arm64, RISCV_FENCE(rw, rw) on riscv and __mb()
-(sync) on powerpc. So on those architectures the old reader was in
-practice:
-
-	ret = test_bit(flag, &flow->flags);
-	smp_mb();
-
-That already orders the OFFLOADED load before later loads of the flow
-counter. Can the race described above actually happen there?
-
-On these three architectures, the patch also relaxes a full barrier to
-acquire. The commit message doesn't mention this.
-
-The configurations where the old code really had no read-to-read ordering
-seem to be weakly ordered MIPS. In arch/mips/include/asm/barrier.h:
-
-#define __smp_mb__after_atomic()	smp_llsc_mb()
-
-smp_llsc_mb() is do { } while (0) unless CONFIG_WEAK_REORDERING_BEYOND_LLSC
-is set. CPU_SB1, CPU_CAVIUM_OCTEON, CPU_BMIPS and MIPS_CPS select
-WEAK_ORDERING but not WEAK_REORDERING_BEYOND_LLSC. MLX5_CORE only depends
-on PCI, so it can be built for them.
-
-Could the commit message describe this as aligning __flow_flag_test() with
-Documentation/atomic_t.txt, since smp_mb__after_atomic() is only defined
-for atomic RMW operations? It could also name those MIPS configurations as
-the concrete affected case, and note the barrier relaxation on arm64,
-riscv and powerpc.
-
-The message also says "Cross-compiled the two affected arm64 objects".
-However, flow_flag_test() is used from five .c files: en_tc.c,
-en/tc_tun_encap.c, en/tc/act/mirred.c, en/tc/act/vlan.c and
-en/tc/act_stats.c. Could that sentence be updated?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179790806010.1290947.12869728784890870934%40otcaix.iscas.ac.cn
+[...]
