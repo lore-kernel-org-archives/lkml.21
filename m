@@ -1,91 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798153003;
-	b=BzfWKRmJ1Y/i4lk0Tv2+resv8OPltRKB2i3jqW1gEX1lfo2Pm8wGgUvcEhPsV3SCmokp
-	 MLIQm8HrI33vjWWcJk6FdP+OPlVpfCygRa7Hyg0npHEdiov8omQ9X3Rn4wFqalyDH103i
-	 KSLLAF6U9RWFVuqZDoEpJ/0OVyIPRAhIJHxJGaS1lodELnc7vv8waYHT4Of6+SDCL8AtC
-	 WOZbO/cypMTpPaWnaeW07jrrTonUzQLkKz0FvTB6cA7g7K+u6y797aE2hlss65zHG00zk
-	 pzwKZu4sreTqpiofU9qF+18pu3zmk5jSYYm8JHIi2UB8xqQ8ec2ieNb9AC1zVy31QGA==
+	t=1798153177;
+	b=AY05TT9DMQDDuvgVgYfEN0psaZ3hGCXQ79Y9t0ZzuOygkhJeoH16ARYyQzzkLJjuUfgA
+	 g5p3Ad6AdTPp9lPrqwSS32OB2ckOiBed6aSVQ6gRSTP0yOp288EO9OtrlXHGlwktARDNm
+	 D25DRkxU7WJKM2L3+M2s/NXyeSEV8PtDj+bKelh226gdaoTnf0KbKc342l9nmvHJXT6E+
+	 2R/EUhPFSPVxQ6UQpmXHqVv94sNp8ykg2zQgXFAC5xxDZk0XnmaoHohpFBH1Ey2Oz+/51
+	 h+KzOzprYi/ilHuvDIZZv4Udspb+m3t0aXgPS0ShZk+9dJBzCtsfbnzGeaQQQGNiqUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798153003;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=GRD4/BgZM3kFn/eLTIFUCOxdbzBjXYxUOmMJcCk/D0c=;
-	b=E4SeenHGVN28AsNNpthYmpQOFko3+neeMAdLTju3hfLf2oGMALMRif8WsZ06BI7GSCda
-	 Cv914W2k/X06yu0UVmrRE1mRbEo8ozp11CATQWSCGG0ikshL9AnS1KjDKdswA1rfUPDm+
-	 CanprZFqL8fTa3ZbhrAQwdgOptvXwcaM9JEYbB+0E7qLFdAh/iwAsIlVwTy0vHld2L0j2
-	 KXIqTF8n8ahqI11PjTYzbNHthD5SRk9wVaQapxpNiZfT2zr7ri0GWDAc0SbEemEvMZbMh
-	 0QxlnBzndCsb8+UwPRzt01GtYpCXPKx/8NAmGuQDtCeQcbFMQyjoI+b+9byxeiyx1Wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798153177;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=46WdM4Qw1/QrKaxVNZLxEBbfpVskEFGU8MyON6x6qhI=;
+	b=yrjKrN87q4MMM0BXUGdpUtKXDiGPvIfrVKCl5cGm8TDRdzPnFmi7aHeMAch/BU/GfitY
+	 Cgq6NbVdq11EdM1udVltJsf4TWncs9ZItq09PuFKJNN/mKR3a8dcTSlfWvEb+idEOqAaT
+	 j2M2QUhSNSUJ7Q7kNUnxvnrc0B0F9HOpRInkASh5v6/dpUEFxjaQ6/rUT2I++wCtjnbWz
+	 CJPD6bwbxN/8D4mIkskmyHsKRbBmOLnxJNwjL7jGoSyVsgmMPYDiy0GJ5ctUHqnKI4Ef7
+	 AEUoRa8uKGVCKBsVSHNHlInxCdyfDIhdom6/4s9CI9xjffMR8H1n3BouGvLmAp40PWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QbzJtTuX;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="fWpi+T7/";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Y8UeyPt6;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B423B606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 22:56:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B423B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8198F606A322
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 22:59:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8198F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QbzJtTuX
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdc862b885so30329605e9.2
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 14:56:42 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fWpi+T7/;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Y8UeyPt6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798153175;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=46WdM4Qw1/QrKaxVNZLxEBbfpVskEFGU8MyON6x6qhI=;
+	b=fWpi+T7/ABQ/Zecc0boZJI8Pmr5b7v2H3B5CuTbSimjjqMpzZi2VrKGExqkRnvxaLsjUra
+	qd9NmMZhiFFDbMBYLFIcwRn181FpeV/bFDAjOk+o3WV4VDDUKrmWEROGJp48deoSWyiBeD
+	RKHHY/d2Md++fug2zGu1rNwZgJECM58=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-592-II-PLdWuPgKjftScnZVuDQ-1; Thu, 24 Dec 2026 22:59:33 +0000
+X-MC-Unique: II-PLdWuPgKjftScnZVuDQ-1
+X-Mimecast-MFC-AGG-ID: II-PLdWuPgKjftScnZVuDQ_1798153172
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4efeee02543so1944829f8f.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 14:59:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798153001; x=1798757801; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GRD4/BgZM3kFn/eLTIFUCOxdbzBjXYxUOmMJcCk/D0c=;
-        b=QbzJtTuXlk0rqwCZTfujtatll/f59hMyA5euJuA+LfQ7RppB6DWGF6ARR9/WGuoObq
-         PhEwKmkA0EVAlPu93GT3ovHwxKfSZ2O4uyaw0GuETdu5vdbIRWgi98HtOe80+iRQfNin
-         MP7/AYpMTuR4DxV8JflTa3HnsaSyYJBQljlqmX1ZcG1sWn4e81UcCjksLvnv04v8PChA
-         7k+azE2YaYHELR35dsqHyALPHZTxHq++dJrzRo4btVUy6X8qYwcJsWvQ3T63oWkXcLSh
-         UZJvfpXcT3LAOtKdmPxi7qAYX627Qlpl41v+N70SwZpAwu7HXTN/evLj9rBjmdPCI/CZ
-         na4A==
+        d=redhat.com; s=google; t=1798153172; x=1798757972; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=46WdM4Qw1/QrKaxVNZLxEBbfpVskEFGU8MyON6x6qhI=;
+        b=Y8UeyPt6U06OrDftniisMP0fBzOsTGJ60hrr28Tb3HxZuBZHVLBbB5wU9C6RdnXrAF
+         /MdMv3oA0jr5IjtcXrhmATr0YACjRXBH9Nxb7oIjLANzFo80G30q5wNABOGZRsWkVI+P
+         XlqFA0ib63I/b87DqebG+bywrS7aJgGZ3jFe1OR5tBoBj+sjg0genXYnQt0mYBa7Zyky
+         BKSmXfUrrDGGCJVomScOctn8WprXh4tvlO+aZ9c/0mGdHz+mXBeCTPKRlzXt1JF49LOh
+         gsnMBsikVutfGXAwjtXMPVDsKxcf4TTm8/4qPmH8QB2Wp4f2FLnV+mqBoNxbTmHS2aRA
+         Ih4w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798153001; x=1798757801;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GRD4/BgZM3kFn/eLTIFUCOxdbzBjXYxUOmMJcCk/D0c=;
-        b=w3i32E/lRKSamg6lrJ2s9MHMjbPmLiyCnCuqnbNqTYO620J7gdG2/+Pv1DIZA5PmCS
-         cJdtuqI8PyM37y72oFZce/yfG9Mn1FEnIMmKL212OjDo/DsGrIC1kyOvBuBwddQPSfS3
-         8U5F8yzIpjFrxx0GXzJouP9OyLFX/vTESVJzvSS3Etjj91m1sECJ7Y8PX5ef8VY6GWxi
-         jWtZTVM1NEA/LJiEMdz92M3CImSZkCgmpIX4biINvJETXCELxB4fXtbxoHInOy48gMIF
-         YNR2obNNBmOG5RhtYgrNaNV12xRtPeLVcPkaI9a7F8GQ3Y+kDgdL7n0j64BZm4SdxU8x
-         gb+A==
-X-Forwarded-Encrypted: i=1; AL+hErHcAbJKkqzMcJVCI1jOux8ijeJNsn+m7Mdsy9I8/nk/EmZvCGKMWzkYIAx4747KOqtWu3BtD7rl9mSQ6XA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHfRkdW60th+hbuXjqRvAN2Gm4qrlXuXvhhh11vKI6VyIpfFaTE
-	admjdQ2qE9GRFVJNO6Blc9EARVXYfB4b7flEpZzgNj2SntCoCcx0kaee
-X-Gm-Gg: AZFdTZdk3+O9ZtMQT7ELLFBg3lhQKN/pK0m1zu4bUSDjo9tDLDSM0Hr8kwXPW9TrbKo
-	UmREPtPU8RyBDCt0da1aa1We+1Y1bfptM006Gp69w5jcE0NB66cJNKjs4JE6x+0Fz0GRfLWqObP
-	ocdLS9rf17SUUNjSsqkfos80bO/jf1DbredW/Zabou52fI0oijs+YY0a57QLFrNgE2nXNsVc+r+
-	iGb4SWtcgiGiPbVTSOo42aPusZCmNkUcq/hbOpoY5kyGpYfuyI761eW82Skd0ZKujFXEdHQEOLM
-	FnXPajd1y4yZs+izcVoZZRwe92qSWMszuO0fITGokZC4ljdt9WPqDheQjMP/Qi2nOCPiqMqOZE8
-	Fk6Yz8GHDmSKIHqXg4RaqUoLw+Bl2KUREw4WvEweksw6q3SIskpqlPm46Tl1UHwkOQ/CrZBSUwU
-	EkiJ2CUUUq4bcNb661x1D5iuVl1x6grXaIMSJuAm9MGLmcWvLPAIlKr7W9xiTqKhs8juRL+Og/w
-	8nFdMlQ7Sface0ZT++YXWlQhlbtlqHjhrtw+htjAxFtTcvdSHkbWIuk7rL2yhJ8ZahTFSWzI/QW
-	CFPtdF2N/y1vlJxFzIHLSnQaFdigyINBmv6xyK4HWh+2pGTyG/UikDg23Yb+RQ==
-X-Received: by 2002:a05:600c:4e86:b0:4bb:741d:ea0 with SMTP id 5b1f17b1804b1-4bdcf8aa528mr184963835e9.17.1798153000732;
-        Thu, 24 Dec 2026 14:56:40 -0800 (PST)
-Received: from localhost.localdomain ([2a02:587:d809:df00:be24:11ff:feb8:d61])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm35355887f8f.58.2026.12.24.14.56.39
+        d=1e100.net; s=20260707; t=1798153172; x=1798757972;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=46WdM4Qw1/QrKaxVNZLxEBbfpVskEFGU8MyON6x6qhI=;
+        b=CieEUNhxSKQqkQ95nNinfmQCJVUtEv/qO0lR2FnxeHc0gQVgiya0L73zCmvCEnDOJU
+         BE28aTQTZYDCzqp9uLN0ydPKdsLdx5KhvKRBmaFGQF6nt3cDaFVcYjiBQ9u9zZn4r3LQ
+         jWuAFya0eEi98ENGT27v4/vyi6ELvgIHbHejPS2KyzmWmLmpLWmsWNkPhMnsT1jVNAwr
+         Nun31D2Ios+YgzMhcAH4ouVJno6ZXQ02xweH7Bk9SeBBRVHetPDuL1hlwdawTqqr10xr
+         rZFT7to2g8nA+7/A7ilbbz7kh2s//bSNhS3Zx2WTNz9hA8AilyUQaSJbGH9L5mSDsnEz
+         01rQ==
+X-Forwarded-Encrypted: i=1; AL+hErHM3bQz2kTXAzhOhKvsV/r8ofig9cj33oS6rS4c0aykVO/wFkZHJwI0jpcRVjr/GYrlqpEGsLG91wI5A1w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEaRdElo69CZF0+naj9UXOqxIXY4Eo/Mz+SbOMsCyVZhdCGSmDF
+	NpZxM52cSntFMVFQ3bGc5liovDmcwxRfxe9rbxPk4LiCwjNqV6QkJP+5lmYVaCxnk+MdXh4LRb5
+	gOj7DXnqginq9/gpiAyEzwlpQ3MPdGWx0wx34ERUaWBaCXTlj3IiFYTe/5K6n2MAlPw==
+X-Gm-Gg: AZFdTZfKsPfCiAoXSYLW9flmFoF69dd1ZodhmdA+gom7aVoj56gOUlzQJBaEf2HRIra
+	ZdD61A6G843g1+z+9ut/yimo6UV8+UZbNRnMjn8QUbypNwPlohKX669IrUPrcn49fitVe0QvM27
+	XgJ6BhmCYBhlDWZjFd0uAF3uvprAhu/GVWulFUapsdar+cDOf4xoqZhqD1VkoSPgxCWxQax/VMj
+	GT/yLRIlQJcoyHWgz5V2ynnnNookekeaYVHw4ZpkeSRBX5cc7Hfcwi+St7Zoledi5L2Qzs4+CXJ
+	H0Hy0Gu4wfWEnPh3/S5E7JJvLGmoO2A+q7808cFhY6tGjccUgEJ8fd9mPPmyaWVcRk/VLdRYssj
+	dsdPXiwPgpahdmmiqJGkspCv5AwjJrOw1NEWd+VCBpdeTDztwLrIZdg==
+X-Received: by 2002:a05:6000:4313:b0:4ef:7564:2785 with SMTP id ffacd0b85a97d-4f00e1e75ffmr20242717f8f.54.1798153171938;
+        Thu, 24 Dec 2026 14:59:31 -0800 (PST)
+X-Received: by 2002:a05:6000:4313:b0:4ef:7564:2785 with SMTP id ffacd0b85a97d-4f00e1e75ffmr20242697f8f.54.1798153171456;
+        Thu, 24 Dec 2026 14:59:31 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:1503:5600:8d78:c0aa:572c:214a])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f01653ea71sm20465732f8f.13.2026.12.24.14.59.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 14:56:39 -0800 (PST)
-From: Miltiadis Xynopoulos <miltos211@gmail.com>
-To: linux-media@vger.kernel.org
-Cc: mchehab@kernel.org,
-	linux-kernel@vger.kernel.org,
-	Miltiadis Xynopoulos <miltos211@gmail.com>
-Subject: [PATCH] media: cx231xx: send the register address with long I2C reads
-Date: Fri, 25 Dec 2026 00:56:34 +0200
-Message-ID: <20261224225634.86754-1-miltos211@gmail.com>
-X-Mailer: git-send-email 2.47.3
+        Thu, 24 Dec 2026 14:59:30 -0800 (PST)
+Date: Thu, 24 Dec 2026 17:59:28 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Mingshu Liu <17868388227@163.com>
+Cc: jasowangio@gmail.com, eperezma@redhat.com, netdev@vger.kernel.org,
+	virtualization@lists.linux.dev, xuanzhuo@linux.alibaba.com,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+	byu@xidian.edu.cn, Mingshu Liu <26031212613@stu.xidian.edu.cn>
+Subject: Re: [PATCH] virtio-net: ignore announce requests without
+ GUEST_ANNOUNCE
+Message-ID: <20261224175623-mutt-send-email-mst@kernel.org>
+References: <20261224154417.75606-1-17868388227@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,74 +117,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261224154417.75606-1-17868388227@163.com>
 
-The bridge can only read 4 bytes at a time over I2C, so
-cx231xx_send_vendor_cmd() splits longer reads. Before the first piece it
-masks wValue with 0xFFFB. That clears bit 2, which tells the bridge that
-there is a one byte register address in wIndex. The address is never
-sent, and the read continues wherever the previous one stopped, without
-any error. I found this with the EEPROM of an unsupported stick. I don't
-know of a supported device where it causes visible trouble.
+On Thu, Dec 24, 2026 at 11:44:17PM +0800, Mingshu Liu wrote:
+> From: Mingshu Liu <26031212613@stu.xidian.edu.cn>
+> 
+> virtnet_config_changed_work() treats VIRTIO_NET_S_ANNOUNCE as a request
+> to send gratuitous packets and to acknowledge the request on the
+> control virtqueue. The acknowledgment is sent through
+> virtnet_ack_link_announce(), which calls virtnet_send_command(). That
+> path hits BUG_ON(!VIRTIO_NET_F_CTRL_VQ) when the control virtqueue was
+> not negotiated.
+> 
+> The driver already rejects a device that offers
+> VIRTIO_NET_F_GUEST_ANNOUNCE without VIRTIO_NET_F_CTRL_VQ. It does not
+> check the feature before acting on the status bit. A device that
+> offers VIRTIO_NET_F_STATUS, does not offer GUEST_ANNOUNCE or CTRL_VQ,
+> and sets VIRTIO_NET_S_ANNOUNCE in config space therefore reaches
+> virtnet_send_command() and oopses. The same path is present on
+> mainline.
+> 
+> One observed configuration is a device with MAC, MRG_RXBUF, STATUS and
+> GUEST_CSUM, and with status set to 0xaa. That value has
+> VIRTIO_NET_S_ANNOUNCE set. On mainline the failing path is
+> virtnet_config_changed_work() -> virtnet_ack_link_announce() ->
+> virtnet_send_command() -> virtnet_send_command_reply(), which hits
+> BUG_ON(!VIRTIO_NET_F_CTRL_VQ).
+> 
+> The BUG_ON executes ud2 and oopses in the events workqueue running
+> virtnet_config_changed_work(). This happens while the guest is
+> bringing the interface up. A malicious device can therefore oops the
+> guest, and panic it if panic_on_oops is set. This is a denial of
+> service.
+> 
+> The virtio specification allows the device to request an announcement
+> only after the driver has negotiated VIRTIO_NET_F_GUEST_ANNOUNCE, and
+> that feature depends on VIRTIO_NET_F_CTRL_VQ. Ignore the status bit
+> unless GUEST_ANNOUNCE was negotiated. Link status continues to be
+> handled as before.
 
-With a two byte address bit 3 is set instead and stays set for all the
-pieces, so the address should be sent again with each of them. I have no
-device to test that.
+The real problem is that accessing the status bit unconditionally
+means device can't use it for something else.
 
-Keep the address length for the first piece, and clear both bits for the
-others.
+But please rewrite commit log not to be so verbose.
 
-Writes do not change. Only those on bus 2 are split, and they never carry
-a register address.
+For example how is it relevant that status is 0xaa or that
+MRG_RXBUF is set? It's not.
 
-Tested on 6.12.122 with an AVerMedia H830 (07ca:0830) and a minimal board
-entry, because the H830 is not supported yet. 5 of 5 EEPROM reads of 5 to
-16 bytes were wrong before and are right now. Only build tested on the
-media tree.
 
-I found and fixed this together with Claude while working on H830 support.
+Post that, and I'll ack.
 
-Fixes: 64fbf4445526 ("[media] cx231xx: Added support for Carraera, Shelby, RDx_253S and VIDEO_GRABBER")
-Signed-off-by: Miltiadis Xynopoulos <miltos211@gmail.com>
----
-The test script, it only reads the EEPROM:
-https://github.com/miltos211/avermedia-h830-linux/blob/f626d8654ab4/tests/kernel-bugs/long-i2c-read.py
 
-The minimal board entry:
-https://github.com/miltos211/avermedia-h830-linux/blob/9dc702b7f972/tests/kernel-bugs/h830-entry.patch
+> Fixes: 586d17c5a01b ("virtio-net: send gratuitous packets when needed")
+> Cc: Bin Yu <byu@xidian.edu.cn>
+> Cc: stable@vger.kernel.org
 
-They are part of my out-of-tree driver for the H830, with DVB-T and FM radio:
-https://github.com/miltos211/avermedia-h830-linux
+And yes it is best to backport to stable simply because otherwise
+it is harder to use this.
 
-I would like to send H830 support later. Advice on that is welcome.
-
- drivers/media/usb/cx231xx/cx231xx-core.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/media/usb/cx231xx/cx231xx-core.c b/drivers/media/usb/cx231xx/cx231xx-core.c
-index d83122016..b0da233d9 100644
---- a/drivers/media/usb/cx231xx/cx231xx-core.c
-+++ b/drivers/media/usb/cx231xx/cx231xx-core.c
-@@ -351,8 +351,7 @@ int cx231xx_send_vendor_cmd(struct cx231xx *dev,
- 
- 		unsend_size = ven_req->wLength;
- 
--		/* the first package */
--		ven_req->wValue = ven_req->wValue & 0xFFFB;
-+		/* the first package, the only one that sends the sub address */
- 		ven_req->wValue = (ven_req->wValue & 0xFFBD) | 0x2;
- 		ret = __usb_control_msg(dev, pipe, ven_req->bRequest,
- 			ven_req->direction | USB_TYPE_VENDOR | USB_RECIP_DEVICE,
-@@ -361,6 +360,7 @@ int cx231xx_send_vendor_cmd(struct cx231xx *dev,
- 		unsend_size = unsend_size - 4;
- 
- 		/* the middle package */
-+		ven_req->wValue = ven_req->wValue & 0xFFF3;
- 		ven_req->wValue = (ven_req->wValue & 0xFFBD) | 0x42;
- 		while (unsend_size - 4 > 0) {
- 			pdata = pdata + 4;
-
-base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
--- 
-2.47.3
-
+> Signed-off-by: Mingshu Liu <26031212613@stu.xidian.edu.cn>
+> ---
+>  drivers/net/virtio_net.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+> index 5eef2c3..0e4e9f4 100644
+> --- a/drivers/net/virtio_net.c
+> +++ b/drivers/net/virtio_net.c
+> @@ -6369,7 +6369,8 @@ static void virtnet_config_changed_work(struct work_struct *work)
+>  				 struct virtio_net_config, status, &v) < 0)
+>  		return;
+>  
+> -	if (v & VIRTIO_NET_S_ANNOUNCE) {
+> +	if ((v & VIRTIO_NET_S_ANNOUNCE) &&
+> +	    virtio_has_feature(vi->vdev, VIRTIO_NET_F_GUEST_ANNOUNCE)) {
+>  		netdev_notify_peers(vi->dev);
+>  		virtnet_ack_link_announce(vi);
+>  	}
+> -- 
+> 2.34.1
