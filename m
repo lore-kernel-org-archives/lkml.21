@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798151381;
-	b=dQawPQjuJtuNH7lJluNAs8eHQoRM6hJC30SzEwihOUSUig0p/wOY28ib32rtfAgjj2H9
-	 uWMex0Z3/ITd9czTVgeGz9+TICFfIM9wp38HANCP5IajGVtVhyyBl9aGl+fbs4nB7TpaW
-	 9fO+mIt/sDO7K/dXZp+wic2EokborBg7slzLFICHobNbF0fDjSL7eeDujAaqQK38syJx6
-	 V8NPyZJxM6/8351gNlM/XATTycmb6AD9fhZ0G6+6M65np4YN32QJBwL+mrAvSczb2zMOe
-	 JtKrNAjC3Ne3qdYFjokyYm64/fuZW4GL1/XHwrw7SrY73QGwQZzGbrSa7oJGisoaErw==
+	t=1798151382;
+	b=XmOdiA5k1G9aulAdgEQqgI9dEolpvn7Y1V+TmFwoBPoC8zTVUbOxb0tpEwAjuHox87Ef
+	 D10L87M6nWtUVwboTIVRsUGci1SxhDm37z8TqoH4q4LdYsQwNSSvTmosBDBVMqsbOfDuq
+	 19J3CUYig+hLmU6PVBfaLHpje3HcOzGTy0EIiPxAqhRcwPSmBd3ieiYQhYqs0yIIjF3st
+	 XuEqr6BO4x1atrGrwUqFj1vxvJWal0BpA2OFf3iYNf/epjgG9x4YXXnoTNRGSTOl7fDab
+	 4hpetIPL6JwL4UzgG4SZ0v305IyNMC2Tm6IVRkJkwS8jq7DbWoa3hhBmwtLbzkup/zA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798151381;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798151382;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=5JMGGEcM5aDgDdgOq3kq+eGnKn6sHcsZqo2jgZZiCiw=;
-	b=5Hm7ZVaqh5+6CUB6coYf19Ed6eGqtmNDclvVo9bNbMmO6p4z1zCp7FgB8Nz5wSqlLN9I
-	 Do3epnbDnlcWJSURQ6xg6omUGWXyLqxE9RnNIz+TijGZwU27SXue6wfKx2cTMj9wukkxa
-	 FqnfYUBOguZ8/Bx3TO70ZYyIEjLfVYvu+0YIcB2051yWWnPg+iP4ReWc1GVuh5IYJIjwG
-	 S6VQZpmrIWXFAUA2s+xqLGcdAdQV/tJMb8Oz/1YpDvLN8XsMs0X+cR4F27A6V09Yvpkou
-	 JasCAMWIvrrgmRdLB5iXb+kCt0yqSjyCC2H1o1yA/CEO2OLGKuHnMNNsb2ujR5mrpmA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=w/i/9A2irz54QTpH8zGLFSyYZ7qlUz4dvzCI/zMdDoI=;
+	b=0uQGit4CBHuEZqetsmB46Xtb5cXvB7vwhTVJL4buJncjIya0GD1sBc1pxedoJTHdXnpc
+	 3z5qVA9SWhWrjih8vTFNvzMsnFll5jUaI9NKJxFges2iOOi4pwW6ReR096BUgWh+tzTME
+	 qwaUBaRBBt2qjYbzSlsjj72Ls5vNTrxngRPEg3B5ZOa3wb0Zo1lt1josQ7v5m+JYT+Qqi
+	 LSqeVI8/6pYYoksbJyMTwnuI8mCp5brs9YVl72mEGCk44ks/ZKWe6IkUSlzLlHcn3NR7A
+	 yAQngVRqMgiC72o6wtOiEOLCDujAwEBtESO4bjeZ9qh9L8XOrR718wNVslolXofBf+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="e38VXRr/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CVqko0Ye;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3C31606A31A;
-	Thu, 24 Dec 2026 22:29:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5B0E606A327;
+	Thu, 24 Dec 2026 22:29:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e38VXRr/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F9C11F000DA;
-	Thu, 24 Dec 2026 22:29:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CVqko0Ye
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84B941F000D9;
+	Thu, 24 Dec 2026 22:29:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798151381;
-	bh=5JMGGEcM5aDgDdgOq3kq+eGnKn6sHcsZqo2jgZZiCiw=;
-	h=From:To:Cc:Subject:Date;
-	b=e38VXRr/xJG7XZv8pvntOe/LbHVoDXtJiYR2qkwCEBZ9TyfbR0SdWqSCA/qn/f7IL
-	 s7opvpcWOUPgxzUgQaF71O4B6J0N5wlYkRBekMqSRgW90MzjVJXjPTHlqEl6ICksjV
-	 fqEqQ8ip+hRdrVIs8jmKYma1AZugExYLHE6mXsx7N8XhBAqtck3kx58Z0vyfNvSazW
-	 8mwWpKO5K+r3tB8hiJhBaWNknzeUvZ0S4nt2tcvMO8EHFoQPHaTUtJ113AwV3JUOtY
-	 28xCyhZkXy9ZkgdepjhVvcHI1FACTzSrvHTmJI4Pm+o+aznjg+XanZRiPpEgh49byc
-	 XMABxeOiuA8iQ==
+	s=k20260515; t=1798151382;
+	bh=w/i/9A2irz54QTpH8zGLFSyYZ7qlUz4dvzCI/zMdDoI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=CVqko0YeKUXBjykFQ1i25HgXXOPhR4793SrqH2wr/a7bY7bo09qvtTzq36kG1ro5f
+	 fyAcZQPDxx+i4x1308a8tHMKY5BOhO9bRVEi3UA07haWC4ny5yR3oqTEvJtCQWSnPy
+	 3n2O0cfE4YJo55sbfsRzc5WuzouWHilKPAFLj9XXG84UV/5uLkBGXcWQAN7DTetWeP
+	 GXmxUJyJlShILjKsd1usTHGECV95PG8sh4VJqUrr55Ne8IukwT3yUCRHiqMxsI+GjL
+	 fxgkZkl2+m0YbkVeag7Db3B4Q8NeRZKr3JgAQxWaR8tmnvbDjez72xACKcwhcgCXgz
+	 iUmEZ1bMrg+6w==
 From: Pasha Tatashin <tatashin@kernel.org>
 To: akpm@linux-foundation.org,
 	baoquan.he@linux.dev,
@@ -53,10 +53,12 @@ Cc: devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-mm@kvack.org,
 	liveupdate@lists.linux.dev
-Subject: [PATCH v1 0/3] kho: fix FDT property access and stale handover data
-Date: Thu, 24 Dec 2026 17:29:35 -0500
-Message-ID: <20261224222938.811248-1-tatashin@kernel.org>
+Subject: [PATCH v1 1/3] kho: read 64-bit subtree properties with get_unaligned()
+Date: Thu, 24 Dec 2026 17:29:36 -0500
+Message-ID: <20261224222938.811248-2-tatashin@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+In-Reply-To: <20261224222938.811248-1-tatashin@kernel.org>
+References: <20261224222938.811248-1-tatashin@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,35 +70,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A couple more fixes from working on kho-ro series...
+The FDT guarantees only four-byte alignment for property values. The
+preserved-data and blob-size properties each have a 12-byte header
+and an eight-byte value. Their values are 20 bytes apart, so one is
+always misaligned for a u64 load.
 
-FDT properties need only be four-byte aligned. With
-CONFIG_UBSAN_ALIGNMENT=y, a regular kexec exposed misaligned 64-bit
-loads in kho_retrieve_subtree(). With reserve_mem=, the same problem
-showed up in memblock. The first two patches use get_unaligned() for
-these reads.
+A regular kexec with CONFIG_UBSAN_ALIGNMENT=y reports a misaligned
+load in kho_retrieve_subtree(). The same access can fault on machines
+that require naturally aligned loads.
 
-The last patch fixes a separate issue with successive kexecs. A
-kernel built without kho support can reuse the memory described by
-inherited /chosen properties, then pass those properties to the next
-kernel. Remove the stale properties when copying the device tree,
-even when the current kernel cannot provide a new handover.
+Use get_unaligned() to read both properties and to compare the saved
+address in kho_remove_subtree().
 
-The x86-64 QEMU tests covered kexec with and without reserve_mem=.
-Host tests using libfdt also checked that the outgoing device tree
-drops stale properties with kho both enabled and disabled.
+Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
+---
+ kernel/liveupdate/kho_core.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-No need to backport these to stable, so no Fixes.
-
-Pasha Tatashin (3):
-  kho: read 64-bit subtree properties with get_unaligned()
-  mm/memblock: use get_unaligned() for kho memory reservations
-  of: kexec: remove stale kho properties even without kho support
-
- drivers/of/kexec.c           |  4 +---
- kernel/liveupdate/kho_core.c |  6 +++---
- mm/memblock.c                | 16 ++++++++++------
- 3 files changed, 14 insertions(+), 12 deletions(-)
-
-
-base-commit: 507b1167dcd868ab7ad0fdb92051a723aa4bb44d
+diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
+index 055e0fa3e604..0c7dd2e9dbb9 100644
+--- a/kernel/liveupdate/kho_core.c
++++ b/kernel/liveupdate/kho_core.c
+@@ -1176,7 +1176,7 @@ void kho_remove_subtree(void *blob)
+ 		if (!val || len != sizeof(phys_addr_t))
+ 			continue;
+ 
+-		if ((phys_addr_t)*val == target_phys) {
++		if ((phys_addr_t)get_unaligned(val) == target_phys) {
+ 			fdt_del_node(root_fdt, off);
+ 			kho_debugfs_blob_remove(&kho_out.dbg, blob);
+ 			break;
+@@ -1717,7 +1717,7 @@ int kho_retrieve_subtree(const char *name, phys_addr_t *phys, size_t *size)
+ 	if (!val || len != sizeof(*val))
+ 		return -EINVAL;
+ 
+-	*phys = (phys_addr_t)*val;
++	*phys = (phys_addr_t)get_unaligned(val);
+ 
+ 	val = fdt_getprop(fdt, offset, KHO_SUB_TREE_SIZE_PROP_NAME, &len);
+ 	if (!val || len != sizeof(*val)) {
+@@ -1727,7 +1727,7 @@ int kho_retrieve_subtree(const char *name, phys_addr_t *phys, size_t *size)
+ 	}
+ 
+ 	if (size)
+-		*size = (size_t)*val;
++		*size = (size_t)get_unaligned(val);
+ 
+ 	return 0;
+ }
