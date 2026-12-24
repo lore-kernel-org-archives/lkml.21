@@ -1,80 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798109317;
-	b=HxDimOg2gCHJ++2X4p6UUTr522j0lJzVNt5/vKx+2gQIQrQTGbHPrijzMXCHLPFmroOP
-	 SyPeNDCTi4kOqLt9xofwU85TUlE6vsnSGQJesofnvdXAlCAZviXhXEUmy+AEuO0Vv7Oid
-	 lz2x7NS3a0gYdFNID3oYHE1/dqFnMYTSe7gUvC2zSSs9XSoY2nM1qd3oDqa5345q2a6Um
-	 IUoXF1wafm52PPzw8Gh1BI1NLB83mfCtpCNOGBdFC2glYdCMMv2rOFqbKfpiJs0YpS/08
-	 2+EcCKLCX5yaDLd3an3HwaG6dhMkw/kk2FsWGidorxYdEzyjsu20j2WcIERsav4glmA==
+	b=ItSTIz/mw/sv9yWkO0MKr0xJ2iFHzyfnzyqCLLeLwR1qOq2aRi+J181xBviIM7X39uvZ
+	 P30GaiHhRSH1bufNNvDoqQJn5v+TOF4qx2sZIcSr035WcLiJcT4DO/lfPScSDI/S69wjF
+	 s7DfrSWIpHR66pPL5eOgTOQI0kpKdCBFFsxsP441F9tYs3m3IaXU02Rt4agEAsfSOD8Mj
+	 VtAOI9DG6ipwH/syAjt03GquRgda0uGbe6S5Cv0e3IL7pXZWzVMXsajbSC4/jj700RM/6
+	 c50OwK5dpQzTCkJCS4MtNmQ7Q/ExvVytwgcBle+nlcGdy4mC3MdmmKJuleyhq+JRnfg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798109317;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=DCJe9Qq736wry7ukj9hOeIC7I2UcRqKyyXKs+NLgf+8=;
-	b=Svncd5jKmo8vhF77htotjxR0OM5jBHXBVWuJ/7P/0eRaHtwUIJljH0VX6RLH0L1/aKhM
-	 pALG3k1O/blOYtJQ001J9ictMlGyQI8MKV0NExeB7ya0W/VA+ISiL/8fvGR1I/tN9eICg
-	 2mMOimxXU+fp3It7V7M1fdJ9QCQpmP+BdtEbvcYmW7AOvVUMuwuYpchPHbJ3CXzyK4qy3
-	 tjGazki8PaaTbkphZt6QTcNNOyBjHwb0w1/a9i3R4kKPjB97P8m7bQx94T51/V2Ks85rh
-	 3HxDY+26c84JZ3D/UuWMfklwrK6y8X6KR/uGXI4oRlVKVWean66i1lpyaKkmW5r1CtA==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=DbLei7nJRRZ/oVO4z032UMeJrx+9UcOpM431ZxMit8I=;
+	b=fwiYT36EBFNhwcj2AZIr8sU2h3mAvpVPfrP024dl2yIfx+1HhOv7bBtbIeXu5jLVEQRm
+	 DDshtqjjWpx8AZiO44a1aaD2NiDI72K7X2UcUcVagdVglMu7Gxn6fkwCfn6M48gnJZuKF
+	 ZwttpQ5FU5fqKkvvDz8FcEViKa+3awGdpJFD8AupsPr9FxQ4/8FC0jkeH30xo3DelSkNG
+	 sGmzdg2NEylG1J0/Ra2xkZ1DXkZbD77AjXB57RhzZXx3leCpj2edtBI+dm0785DmoY6gt
+	 KSTAfOaEZj20tiKwnfQwjxNRMNPyM9PJNdjaLzTi09KoE5wuPCzLwWer0BSpazZeSiA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FKXDyacH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KqfZ6ZIT;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30431606A31A;
-	Thu, 24 Dec 2026 10:48:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D67E606A321;
+	Thu, 24 Dec 2026 10:48:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FKXDyacH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KqfZ6ZIT
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798109316;
-	b=hkK4loOfVxfKj59MdIkWShf0niFcCctlKij3rzjlh1dC/Jp6m9JbJZZ/62uKm9DhQd+Q
-	 qawamvHzsSdWeEi7pC5i3B9mVIfVUCvSwHn4+lIA/dxz/jSaUdEH8KwEUCnox2WLI1AcI
-	 w3tJg1WBctRwor8ZfCCzz5eJmzHL39jUZNXblmVlm6ClEWw0zoxj6AOKfjLiJlEphmPJH
-	 tctcK7fjfmC5I1tSKEJN0veuj9B6cvpy50tqA+U5MPiHQxV9z4PBBenK/PikWsFbFnILZ
-	 qhlEnyuReUqmNgiA1TJPqHKt/xHPrvxPONeQCBiB8h8V1JJgt7ISodT1gnMmIDpP2zw==
+	t=1798109317;
+	b=S2VRUZ/Izkn2w+MDsRbsJ6m7DgISmx7RUbT0bkfHUumbb+J44A0ToC6XsGg4lPnD0OAD
+	 CBsoTKRVQgfamRO87VtevSmm+PWiYiGrIGkUmdZsotqvWiqcO4ETsAx1wb33Vbb/loSJ8
+	 AT0RDzDRIPUGcCQvbz0UkfYCu3WtIyO461i+Cw3sCq+6rb5cgahygFsKnIOLJzwx1IPXG
+	 vBVQe6CElZ3QH8rWQ2C6R9BGMw6OH+T6sP+O2W2zIHUoZQ+683Mefrc5Pouu1d2VLOfHY
+	 rXw1Tb7qitHIi2NSDfuiXOW1bUOayUNvSvi4ZmLDOrhcLqcGM2qHBazBN8XpPeYnl5w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798109316;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	c=relaxed/relaxed; t=1798109317;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=DCJe9Qq736wry7ukj9hOeIC7I2UcRqKyyXKs+NLgf+8=;
-	b=2sGHIclr/6reRiOQhT9m8LPLxf4NaIbivugZXPsBRvstBKkvt48P1N83sMN74BKR3Z3a
-	 IOpNoXoF8uj84w8sK9QIPxvz7aAHt8QhCHACaOG3PZeTzOCOIBtRxvzC2A1mNH7x/zDUa
-	 owxuNT78ZqdBKItCYVRPUz+1abm9sVnBujmEg/TqdFgA9uhYKJYcswy2/V9fZnShrbiPn
-	 41lRLESuCjakC+Bhq+yNvuwh9QaQp/HLJ28WYJ7YGACkvXxpoo45cUHARJqBswNc2UtSD
-	 z4eVaL24vHh+7FYvrJSl5EajeYwoOJXBgVzdh/w8+j0P5A5rEzaTDE+bRs8QUo67RGg==
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=DbLei7nJRRZ/oVO4z032UMeJrx+9UcOpM431ZxMit8I=;
+	b=tmRBmPmjzp6KtGjweT3czD/lBIzE5xATGxhgme4fRumf921jwMVmkhAgQdFsmDsQnX58
+	 cPsZuv55erZ7uRAi1pMfpk/rUeAxuYkbHi02ivMn4r3YD06qb1iZU94psLkxJBZ2kTgfz
+	 Sp4bbXFCSlLJv35ob7C0Cx7iJn6Kv5MtZUmlKXSqOEO+MfwTbynfY3gOcB4mwWpum7pLE
+	 i/Dshj7EDT+cp0nzrddsoTT8XZuWSzqkLHNhrTue2sw2K9XKkMAjfTOwmpPaDTvmlNG3r
+	 W2r48veX3XRSJ5l14w70uR9zNYpiWTCZyaCsh6j+FbNnyUH6Q+kL/qfCuNE8ruyEaiQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 388351F000D9;
+	by smtp.kernel.org (Postfix) with ESMTPS id A0D461F000DA;
 	Thu, 24 Dec 2026 10:48:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798109316;
-	bh=DCJe9Qq736wry7ukj9hOeIC7I2UcRqKyyXKs+NLgf+8=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=FKXDyacHTu+2JkvyWql/FQb/6rn3b8ddT/DoVHn9XAY1+xbO7vzNUPIUENT5H7+nS
-	 wfOMTDb3ejxY6jf3uDC1ZFbJ/ZBAW+eZYt/amz0rgASemcu2q/PQ1nkUZcSh0kO2Fg
-	 OiRFa5Ue5koDzWv2/DxPOj5VLrKgq+1z7q1WgdJ02G3WP55W+4BEKcgwSAsY7ddOX/
-	 k7453TlPcTfrQ5jxmCs42QTGaDNwblQcf/8Usg1GwmlbaP/5uSUs2GiTUF4eZ9UVZ4
-	 jor/k2e28HV8r6be4+fQcmVJHEpsGuRf20l0icHMgr7Mc7U5ljWrz20Wv2iMGkggFs
-	 wqyLBw2qthJHQ==
+	s=k20260515; t=1798109317;
+	bh=DbLei7nJRRZ/oVO4z032UMeJrx+9UcOpM431ZxMit8I=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=KqfZ6ZIT6nf9ym7kjTsEUXX70dsFmLxFFRd3ZKzDt1t3fSpnuQLYO8yHIBmzw6+F7
+	 zY6MzD4aRUxPcbePkMSIJVJPIHchBCdUD/Mid2DZIpVhsAUiSu2JbANI7XtjMQNoR0
+	 hpvUl7TMx/w0PL/G6gpHqB+p9tA5hoJGrAAvXuRI5LygPb9l/KKPxRa50ISl+1Bv1e
+	 CUpBNcGHiqPWeqRrPes1uoxFdwsej3bZ17V7ASlW93X8wYBL0zDHFLqLxzaNUbBDg/
+	 lVeyBpXLfA4pweA4kDi4y4iUOjai/LI0IOgckUtnPpiQS5OsxUmSHgBlMDJERxdQmt
+	 KjACX/7PsEwWw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8C686574C8;
-	Thu, 24 Dec 2026 10:48:35 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2C5FB574B9;
+	Thu, 24 Dec 2026 10:48:36 +0000 (UTC)
 From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
-Subject: [PATCH 0/3] f2fs: fix lost flushes in atomic commit and strict
- fsync
-Date: Thu, 24 Dec 2026 19:48:34 +0900
-Message-Id: <20261224-f2fs-flush-devices-v1-0-f3429df74774@samsung.com>
+Date: Thu, 24 Dec 2026 19:48:35 +0900
+Subject: [PATCH 1/3] f2fs: flush all devices before an atomic commit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,57 +83,173 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAIL4LGsC/x2M0QpAQBAAf0X7bOtsh/gVedDZdVtCt5GSf3d5n
- JqZB4yTskFfPJD4UtN9y1CVBYQ4bQujzpmBHDUVkUchMZT1tIhz9gMbtp6kE1d3gQLk8Egsev/
- TYXzfD6Tp93tkAAAA
+Message-Id: <20261224-f2fs-flush-devices-v1-1-f3429df74774@samsung.com>
+References: <20261224-f2fs-flush-devices-v1-0-f3429df74774@samsung.com>
+In-Reply-To: <20261224-f2fs-flush-devices-v1-0-f3429df74774@samsung.com>
 To: Jaegeuk Kim <jaegeuk@kernel.org>, Chao Yu <chao@kernel.org>
 Cc: Jingbo Fan <fanjingbo1@gmail.com>, Daeho Jeong <daeho43@gmail.com>, 
  linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org, 
  pdaejun@gmail.com, stable@vger.kernel.org, 
  Daejun Park <daejun7.park@samsung.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798109314; l=1195;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798109314; l=5655;
  i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
- bh=P/zHpS5/D/HSWjtAbRTLVmJf0J0Xzkcr3ZBH4MlO/rk=;
- b=fMnG1ECHLnEZKBRga6HYesVWZ9hMkoz19yKoIqZS9hmT7SUnwnR2KoGXWjn5BVorG6/0kwulA
- yqXQ7DerVcnDmk4zTFwrzOvrv5wTjLk76EwvgRGSGucpmRaaejrSqsp
+ bh=VXxdWLV5klwmj1EjcC0tGM9z/4uB84qvvSMbBdDslQM=;
+ b=kAU39co8naI4zesfEHhFjCKz0Gvwr9fDj85hKuBAspzzB0Xoc/fyP0c0qKvUxTorfYnY7k5M+
+ /HDnUbo9nZ4CiJIpS4rMQKXxhKKP2lhDVAzANBQJoKP6gBgFPaW5uUn
 X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
  pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
 X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
  auth_id=1122
 X-Original-From: Daejun Park <daejun7.park@samsung.com>
 Reply-To: daejun7.park@samsung.com
+Content-Transfer-Encoding: 7bit
 
-An atomic commit, and fsync() of new blocks with fsync_mode=strict, rely
-on the REQ_PREFLUSH | REQ_FUA of their last node block. That flush can
-miss a device or get lost, and a power cut then loses data.
+From: Daejun Park <daejun7.park@samsung.com>
 
-Patch 3 has to come last. Without the first two, it makes node blocks
-durable whose data is still in the cache of another device.
+On a volume with several devices, REQ_PREFLUSH on the last node block of
+an atomic commit only reaches the device of that block. A power cut can
+then keep the new node blocks and lose the data on another device. The
+file has neither the old nor the new content.
 
-Tested with power cuts on null_blk with a volatile cache, on one and two
-devices, and on a kernel with KASAN and lockdep.
+Flush all devices before the COW blocks replace the old ones, so that a
+failed flush aborts the commit. Hold i_gc_rwsem until the node blocks are
+written, so that GC cannot move the flushed blocks. Write the data back
+before taking it, as that can need GC to move blocks of this file.
 
-fstests in the default mode, with mode=lfs and with fsync_mode=strict show
-no new failure. They ran with my other pending f2fs fixes applied.
-
+Fixes: e7c75ab099c8 ("f2fs: avoid out-of-order execution of atomic writes")
+Cc: stable@vger.kernel.org
+Signed-off-by: Daejun Park <daejun7.park@samsung.com>
 ---
-Daejun Park (3):
-      f2fs: flush all devices before an atomic commit
-      f2fs: flush all devices before a strict fsync of new blocks
-      f2fs: keep PREFLUSH and FUA when merging node writes
+Two null_blk devices with volatile caches, data on the second one, power
+cut 1 s after the last commit: 15 of 20 files lost their data before, 0 of
+20 after. The commits wrote one node block each. 50 of them sent 50 and 1
+flushes to the two devices before, 100 and 51 after.
 
- fs/f2fs/data.c    |  3 +++
- fs/f2fs/file.c    | 36 ++++++++++++++++++++++++++++++------
+Each commit now waits for one flush of all devices. In a QEMU guest, with
+both devices on one NVMe SSD, the median commit took 0.08 ms before and
+1.0 ms after with 20 ms between commits. For commits back to back it stays
+at 1.4 ms, as they already waited for the flush of the commit before.
+
+If the flush fails, the commit returns EIO and the file keeps its old
+content. The dirty device marks cannot pick the devices here, as fsync()
+with fsync_mode=nobarrier clears them without a flush.
+
+A commit whose node blocks are on two devices can still be lost as a whole
+after it returned, because nothing flushes the device of the earlier ones
+after they are written. Recovery stops there, so later fsync() calls of
+other files can be lost too, unless they flush that device. From reading
+the code, the commit can also be lost on one device, if the earlier node
+blocks went out in their own bio that is still in flight when the last one
+is submitted. All of this is the same before this patch and needs its own
+fix.
+
+A GC write that is still in flight when the commit flushes is not covered,
+also for blocks that the transaction did not write. With GC running on the
+file at the same time, 7 of 30 commits lost such blocks. The code before
+this patch does not wait for these writes either, and neither does fsync()
+of an encrypted file.
+
+Daeho Jeong's pending "f2fs: flush devices when a sync checkpoint is
+skipped" adds a helper that flushes all devices. This can use it if that
+goes in first.
+
+This is for v6.1 and later. Kernels before v5.19 have no COW inode.
+---
+ fs/f2fs/file.c    | 15 ++++++++++++---
  fs/f2fs/segment.c | 28 +++++++++++++++++++++-------
- 3 files changed, 54 insertions(+), 13 deletions(-)
----
-base-commit: 7b9e3243d8c3b553e14c283d111f274308f8975a
-change-id: 20261224-f2fs-flush-devices-742f9f059c2c
+ 2 files changed, 33 insertions(+), 10 deletions(-)
 
-Best regards,
+diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
+index 6993c30162..e2b71917f1 100644
+--- a/fs/f2fs/file.c
++++ b/fs/f2fs/file.c
+@@ -2765,9 +2765,18 @@ static int f2fs_ioc_commit_atomic_write(struct file *filp)
+ 	inode_lock(inode);
+ 
+ 	if (f2fs_is_atomic_file(inode)) {
+-		ret = f2fs_commit_atomic_write(inode);
+-		if (!ret)
+-			ret = f2fs_do_sync_file(filp, 0, LLONG_MAX, 0, true);
++		/* this can need GC to free space, so do it without the lock */
++		ret = filemap_write_and_wait_range(inode->i_mapping, 0,
++						   LLONG_MAX);
++		if (!ret) {
++			/* GC must not move blocks until nodes are written */
++			f2fs_down_write(&F2FS_I(inode)->i_gc_rwsem[WRITE]);
++			ret = f2fs_commit_atomic_write(inode);
++			if (!ret)
++				ret = f2fs_do_sync_file(filp, 0, LLONG_MAX, 0,
++							true);
++			f2fs_up_write(&F2FS_I(inode)->i_gc_rwsem[WRITE]);
++		}
+ 
+ 		f2fs_abort_atomic_write_locked(inode, ret);
+ 	} else {
+diff --git a/fs/f2fs/segment.c b/fs/f2fs/segment.c
+index 6f4bdaec24..455ef1f5f6 100644
+--- a/fs/f2fs/segment.c
++++ b/fs/f2fs/segment.c
+@@ -408,21 +408,34 @@ static int __f2fs_commit_atomic_write(struct inode *inode)
+ int f2fs_commit_atomic_write(struct inode *inode)
+ {
+ 	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
+-	struct f2fs_inode_info *fi = F2FS_I(inode);
++	struct f2fs_inode_info *cow_fi = F2FS_I(F2FS_I(inode)->cow_inode);
+ 	struct f2fs_lock_context lc;
+ 	int err;
+ 
+-	err = filemap_write_and_wait_range(inode->i_mapping, 0, LLONG_MAX);
+-	if (err)
+-		return err;
++	/*
++	 * GC must not move the COW blocks after the flush. The caller holds
++	 * i_gc_rwsem of the atomic inode.
++	 */
++	f2fs_down_write_nested(&cow_fi->i_gc_rwsem[WRITE],
++			       SINGLE_DEPTH_NESTING);
++
++	/*
++	 * PREFLUSH on the last node block only reaches its device. Flush all
++	 * devices before the blocks are replaced, so a failure can abort.
++	 */
++	if (f2fs_is_multi_device(sbi)) {
++		err = f2fs_issue_flush(sbi, 0);
++		if (err)
++			goto out;
++	}
+ 
+-	f2fs_down_write(&fi->i_gc_rwsem[WRITE]);
+ 	f2fs_lock_op(sbi, &lc);
+ 
+ 	err = __f2fs_commit_atomic_write(inode);
+ 
+ 	f2fs_unlock_op(sbi, &lc);
+-	f2fs_up_write(&fi->i_gc_rwsem[WRITE]);
++out:
++	f2fs_up_write(&cow_fi->i_gc_rwsem[WRITE]);
+ 
+ 	return err;
+ }
+@@ -605,7 +618,7 @@ static int submit_flush_wait(struct f2fs_sb_info *sbi, nid_t ino)
+ 				GFP_NOFS | __GFP_NOFAIL);
+ 
+ 	for (i = 0; i < sbi->s_ndevs; i++) {
+-		if (!f2fs_is_dirty_device(sbi, ino, i, FLUSH_INO))
++		if (ino && !f2fs_is_dirty_device(sbi, ino, i, FLUSH_INO))
+ 			continue;
+ 
+ 		bio_init(&flush_bio[i].bio, FDEV(i).bdev, NULL, 0,
+@@ -671,6 +684,7 @@ static int issue_flush_thread(void *data)
+ 	goto repeat;
+ }
+ 
++/* flush the devices that have dirty data of @ino, or all if @ino is 0 */
+ int f2fs_issue_flush(struct f2fs_sb_info *sbi, nid_t ino)
+ {
+ 	struct flush_cmd_control *fcc = SM_I(sbi)->fcc_info;
+
 -- 
-Daejun Park <daejun7.park@samsung.com>
+2.43.0
 
 
