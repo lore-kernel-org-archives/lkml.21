@@ -1,54 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798106927;
-	b=JIE2Z3zxq9Hlii5TcXZAFGjANMP5+DJV2C5s9NXSMau0gAUX72S+1V6YaKTkFGLgJ8St
-	 0O8gi5ijgvN6yLnoc9XlSvKEooz291O5OVuX+c/h2Ji6rnMkfcVEhgR3liK/PxrlTqobH
-	 05r9FXMdHSzn7sBB3aQvYbZeuBM9EcN2NvWEEW5+CDBXOcbuGarZqfVGJnhoETTrFQzrg
-	 Q4uS/4HnxzRTUg6U2p3t60bo9EDVVgIx1ZTztySdxwOwxuJ0LTUXuLaddxsY9oLSsFn7T
-	 S/SOOkpxsmOrSGksg4ZxP2XbMpizgVs4n5Ga1uWZEd44AjjM+7xRBsaplg0l65+yFvg==
+	t=1798106978;
+	b=YRYgbmfs4a5/RQYj1EcVGHRUAIIE4AVPVACn07J8HOZqOPtwKofmc7VBzAXCakNyluS+
+	 Gc0lU8KS0Vn7unE9QPQc1GdWKIxWV1cZ8BqCjBnFNK0EGtvngkHKomD4th7hDsZlYC8jl
+	 GsSzl+HJwqoZZVyMqnSRWHuEbEszViZ6zVRUnc7fFKEZ/jlJUAy3VRBTs/71cYOPN8rnM
+	 g2l7HSVtvzA2fApvaDbtxIKighg2mWeaN/pY+uNGUMNnrBWEJhBln65m23zgSfjIr8Uu3
+	 4AReANapQetMm0bky4OyWspGw062yl5TiMdm5zp13HVYpeF/OVSwl/hrcWnsPtbUFKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798106927;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type:Content-Transfer-Encoding;
-	bh=TbeGX6a/I8uP1S4C8lM98fuR3FREgjoH7kj26HCP2qc=;
-	b=2oQ1gbvC3WJKY8Pf/EMg476MLH/0S4RkEmCfmxNhdqnThgFY8aoa4eUxNnFFhfAm5VIJ
-	 +JzWoqj2u4kvOXaTWfgwlzorQB+fgVRIjgg0AxABBUE0oR/ehhtFc1AqCTQDIGxxCN0Mm
-	 keXik0vVA0je5oMGs9tErEKw6lC6NvOCkmkXtTIj0IxAP9s1kHWcxkBIai1rxSyW2Zi/5
-	 aAchAuHPwqLVkLupnZHowt+QXHq+uEyz3USaW0ppoPlLX74BxO0KnzBFJsYtzZfFP0BmW
-	 9l8PsCEWiYZs3BKnaKNxXR+LWDe1YlwNGniY/n4rsyEwwNTHvFC8AtpegA5YAhkFK7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798106978;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=2XNk9iETVFgBl0HWr028zuECNcdAldKY94EF/5yqPzc=;
+	b=BH1Sc1D+kWGGycKAfGMASK+jgECiD4Ds4+xBeJf/1dOixe/+EMIutxUWc9y2ugnpIvyn
+	 OsI6zrk+Q2E1xqgxaWcI4lJnfHHWm3NZAFrJEASYgWN+XXauMAngTz2RvxNp00nBATdM6
+	 iZOIM7cK888KHI0+ruR6g1oHv10baDWyblz65fdQbkPSAs+6l74n0jrrWkWErkRJU9Tp6
+	 L4/nM9OB9FoScVsFjIr0n8eUK3GeynnBX5k+yk/q1JCQIwGuOK8vGc/TOOtXIgYt+UnPW
+	 hfk6tjk7cfTG+cN3iX+AshWNhkHhPO7UO0/NgmhzpcVzuz0GpKQgqMEgVGzG7uXjW2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YL5ovXRh;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15FB0606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 10:08:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15FB0606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4eb0b989f0eso2812754b6e.0
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 02:08:46 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5553A606A320
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 10:09:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5553A606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YL5ovXRh
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f402a8ae66so2897705ad.2
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 02:09:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798106978; x=1798711778; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2XNk9iETVFgBl0HWr028zuECNcdAldKY94EF/5yqPzc=;
+        b=YL5ovXRhhqea7b2UjO0GojEfr83L/qJzZOIN43lJuxWby56hPHAaNidvOhXAnAGXYt
+         h8Y6ety0xerALLSK0mG6KWuWu0jEJRWCYb8GgLVQ70mxJlWvqT3NwtSR3O/ywLLqKx6T
+         fHofy+TrhMMmprHEE12AOlU091bRbAJztUEYFO0w5spTfRJFov3EBi6+c2c9m9VlNSAj
+         sdnlYmqRlYXbBnvvA81090Snbnj6fExvAp/kzJB47myfSUiDFo+mJK0fvEqMdft9OArY
+         4FUTyah+0XbLcDl7JilpNBa7/p3f7+E2/JPxRns8jubOHTGYO1SRaZNJYTOUx0C2ZRFN
+         7lcA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798106926; x=1798711726;
-        h=content-transfer-encoding:content-type:to:from:subject:message-id
-         :in-reply-to:date:mime-version:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=TbeGX6a/I8uP1S4C8lM98fuR3FREgjoH7kj26HCP2qc=;
-        b=W0AKPxh0l0qTrD+ZFcdkIZ6GzmzX8z0J+BNzQX8taETPdCTYOlCaBcRgqWaqMNGBX/
-         BFU4DNXs6hTpylg3b01PIX9Ey9uawTnpZuRGk0e8/Nf/DMGDQb5G6qMbeRDAFlFX2Kq2
-         yUqUv1+cDiW6NCEb8Qo/nJRaTWpPyn/nxuo21qFEYUcqGSpjXCcNpT7nabQMC9IkKP49
-         BAHC9+KtJISFcayHy1ANac+DdBBbTCoFsj5CxMfXG8dtW7XLbAIFhG45xsSFAYy7w52+
-         uC5snIMEbLF50Y3c+lHhWgPuG8zGMsRtIOX33JHzZsxc60Qjo9DPaQ0W39CnNNT8Gd/Z
-         awpg==
-X-Forwarded-Encrypted: i=1; AL+hErHsG28Qvu+bP1Q4Mglmgkq9/W7oS3QckCgM63SeNmE2pWNHzuwZIahqeMyi80HoQtdTTitL+81w10TmdxM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEIb9wNROL+6eQBv+DNoksi+Rv1KaYc14Do+DH7r+P4jLLNgaXZ
-	MJ/xfxAXyLDZBQR2tDmX9KWBE6WDYFmk90k38kQzKy3Xpoul2cZi9qsoPt/GzMhoTffMuYS72WL
-	ir8bd2C87QwWOW8pF8JrN6xyd/uL4TIs2K7YTNoXk+7LXDXJNUO+wgTe8b9A=
+        d=1e100.net; s=20260707; t=1798106978; x=1798711778;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2XNk9iETVFgBl0HWr028zuECNcdAldKY94EF/5yqPzc=;
+        b=RWFtLUtzY3dG+b3f8JQhYz+KnCDO8FTl/m3s38Rhhh7u+0Gz73FqCKNDc4wgdHaXvJ
+         pvLRTu2RQBOzhYVbwiX2VMcYeVyJYfHTjnGSc/KJOZc86fnaM/6ynxIbu30R1OE1C3yM
+         8/gU5tbV+WbSJk8cgim/d+QwehjyBhhXp0hCamOc+qC8nWIRUrJiYergQAWajVW5ufX3
+         B5gwYBVm8xSR2vL6ZP8nj+4poDpCOXXns7mnBe872yEsi0t8RUdDQdFpRQnQpWqbyt9L
+         rdI6JG6BmgsYc+jk6WVFji/wFLzN0Nez2+x7rJQPCu0YEAbzH3BGCKhvjGzj/T9QhjxQ
+         Z02Q==
+X-Forwarded-Encrypted: i=1; AL+hErGZ7gUFWC8MDBI4e0AfU+6Gker3BUtMpAQizswytFUwL0MXRDOVNzAQUy0B4GlFj7DvjNGy5nisJRKLcO4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEs59lddFuGT5D5bUKF4Z3qxVPJbMVmpu5xuRkPWFB+WRQsliIF
+	UwhMpjoK3RRpAPxxf7u47CdXG1xyrwR68fhf9svwGABaxvEF9q1tDeKB
+X-Gm-Gg: AZFdTZcwFn1BFZF/v0XXevkdMCwRWK+Gyqhsr2sb17NY/yJNi4GPMLdL0BcVYDRxWRp
+	jwXdBf4pAilQZMdK0L16yUh4JvOb8No7fM+ukAugYx2icKjgLIrjWMjBD29Kj+JGqe6T6QqgtOw
+	iPOMuFDOJ/DryXPMVxS0eJL6LmJs1ZLn1lxp4fJl3UtAn/i5q/dDXHKR8L6MsiPaCcgl1RfGURO
+	99dUfNI3JU9X69sfWfB/ytuMYTvaODiVeVSGe/9pZAQknnPNhKWvaK+EQbOpsZe6ENhY+pftAVl
+	NSg8EQ7TCBkldTd78OV9Ezace6n8sAurWqiTB8qmZVNHOKgv3zvdxytyleSKek4do+Vbz1SG17/
+	NBrBHmyQ2Gus3SrPuUaDwJuZll9c5r7xZlGV4XrFIUN6l5w8v5dY9tB/JCHkowK9KgahE2zyjql
+	Sr4eBkA+SFXaW+fLW5YCyMYs43W1fEcq3Y3mmOF2Oa3uRD+RlaOGiRU6rfUArPyDm59I1bwHyy5
+	IfkAfptiqVDkhlbha18CuMwNXZO0kvskduB8rtVSdahencf1hbeJ1xNIc/BLQZlzbXJsPVwlY81
+	+JHGD+5bVXFCnsWgFMI6qFNdQu22rFpc26SRtv1Beuz6FfqINV/oilLTqLaJ8oD0EQAHlHtU/du
+	LvgubaP0xU/y9endLu1+qHpKNrqg+w4lALbBrEr7Jpwv4EIdSQIX+vc5gWbl9dYYXjw6AWQ7YzV
+	KHuCWd1Q==
+X-Received: by 2002:a17:90b:3c02:b0:3bb:7067:14ba with SMTP id 98e67ed59e1d1-3bbbadf4261mr11906983a91.0.1798106977527;
+        Thu, 24 Dec 2026 02:09:37 -0800 (PST)
+Received: from lima-ssd.tail011d47.ts.net (60-198-96-189.dynamic.tfn.net.tw. [60.198.96.189])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7a433861sm22247812a91.17.2026.12.24.02.09.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 02:09:36 -0800 (PST)
+From: Chung-Wei Lan <zwwe1f@gmail.com>
+To: Christoph Hellwig <hch@lst.de>
+Cc: Christian Brauner <brauner@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Jan Kara <jack@suse.cz>,
+	Keith Busch <kbusch@kernel.org>,
+	David Sterba <dsterba@suse.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Sungjong Seo <sj1557.seo@samsung.com>,
+	Yuezhang Mo <yuezhang.mo@sony.com>,
+	OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+	Yangtao Li <frank.li@vivo.com>,
+	Dave Kleikamp <shaggy@kernel.org>,
+	Ryusuke Konishi <konishi.ryusuke@gmail.com>,
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+	linux-fsdevel@vger.kernel.org,
+	exfat@lists.linux.dev,
+	linux-ext4@vger.kernel.org,
+	jfs-discussion@lists.sourceforge.net,
+	linux-nilfs@vger.kernel.org,
+	ntfs3@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 01/11] fs: add generic_fill_statx_dioalign()
+Date: Thu, 24 Dec 2026 18:08:59 +0800
+Message-ID: <20261224100859.7555-1-zwwe1f@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261222073038.GA9118@lst.de>
+References: <20261218101202.241119-1-zwwe1f@gmail.com> <20261218101202.241119-2-zwwe1f@gmail.com> <20261222073038.GA9118@lst.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,121 +119,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:c232:b0:4dd:f8bb:e1bd with SMTP id
- 5614622812f47-5892cc7a799mr5931260b6e.13.1798106926208; Thu, 24 Dec 2026
- 02:08:46 -0800 (PST)
-Date: Thu, 24 Dec 2026 02:08:46 -0800
-In-Reply-To: <6b2cad19.eb87b31e.378437.0018.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2cef2e.ae0c2b3a.1ce7c2.0016.GAE@google.com>
-Subject: Re: [syzbot] [cifs?] KMSAN: uninit-value in SMB2_negotiate
-From: syzbot <syzbot+ee68e8ce9c27df02a299@syzkaller.appspotmail.com>
-To: bharathsm@microsoft.com, linkinjeon@kernel.org, linux-cifs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, pc@manguebit.org, pshilov@microsoft.com, 
-	ronniesahlberg@gmail.com, samba-technical@lists.samba.org, 
-	sprasad@microsoft.com, syzkaller-bugs@googlegroups.com, tom@talpey.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-syzbot has found a reproducer for the following issue on:
+On Tue, Dec 22, 2026 at 08:30:38AM +0100, Christoph Hellwig wrote:
+> > +	if (inode->i_mapping->a_ops->direct_IO)
+> > +		stat->dio_mem_align = max(stat->dio_mem_align,
+> > +					  stat->dio_offset_align);
+> > +}
+> > +EXPORT_SYMBOL_GPL(generic_fill_statx_dioalign);
+>
+> This is wrong.  __blockdev_direct_IO and the ->direct_IO not quite method
+> are deprecated.  I'm also not sure what the check is supposed to do in
+> a function that should only be called on inodes that are supposed to
+> support direct I/O anyway.
 
-HEAD commit:    902b6b938e50 Merge tag 'for-7.5/io_uring-20261221' of git:.=
-.
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/li=
-nux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=3D141ffe4b580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=3D91dc2afa3484dd
-dashboard link: https://syzkaller.appspot.com/bug?extid=3Dee68e8ce9c27df02a=
-299
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=3D165241ff980000
+You're right, v2 drops the check. It was meant to tell the two paths
+apart: __blockdev_direct_IO() needs memory aligned to the logical block
+size, iomap only to the DMA alignment. A generic helper shouldn't care
+about the old path.
 
-The issue was bisected by AI to:
+In v2 the helper only reports what iomap needs, and only file systems
+that use iomap call it. That leaves out the six from your July mail [1]
+that still use blockdev_direct_IO(): affs, fat, hfs, hfsplus, jfs and
+udf.
 
-commit da502f7df03d2d0b416775f92ae022f3f82bedd5
-Author: Pavel Shilovsky <pshilov@microsoft.com>
-Date:   Tue Oct 25 18:38:47 2016 +0000
+Should those six wait until they move to iomap, or report the logical
+block size in their own ->getattr until then? If you have no
+preference, they wait, and v2 only covers exfat, ext2, nilfs2 and
+ntfs3.
 
-    CIFS: Make SendReceive2() takes resp iov
+[1] https://lore.kernel.org/r/20260710050744.GA6720@lst.de
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=3D8fad310e-7de8-40f=
-a-8702-871bb754f741
-
-AI-generated root cause summary:
-In SMB2_negotiate() (fs/smb/client/smb2pdu.c), the local variable `rsp_iov`
-(line 1154) is declared without initialization. On error paths where
-`cifs_send_recv()` / `compound_send_recv()` returns non-zero with `num_proc=
-essed
-=3D=3D 0` (leaving `resp_iov[0]` untouched while setting `resp_buf_type[0] =
-=3D
-CIFS_NO_BUFFER`), SMB2_negotiate() still unconditionally reads
-`rsp_iov.iov_base` into `rsp` (line 1235) before checking `rc`, jumps to
-`neg_exit` (lines 1242/1244), and passes the uninitialized `rsp` argument t=
-o the
-non-inlined `free_rsp_buf(resp_buftype, rsp)` (line 1394). With
-`CONFIG_KMSAN_CHECK_PARAM_RETVAL=3Dy`, passing this uninitialized value tri=
-ggers
-the KMSAN uninit-value report.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=3Dee68e8ce9=
-c27df02a299
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit=
-:
-Reported-by: syzbot+ee68e8ce9c27df02a299@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: da502f7df03d ("CIFS: Make SendReceive2() takes resp iov")
-
-CIFS: No dialect specified on mount. Default has changed to a more secure d=
-ialect, SMB2.1 or later (e.g. SMB3.1.1), from CIFS (SMB1). To use the less =
-secure SMB1 dialect to access old servers which do not support SMB3.1.1 (or=
- even SMB3 or SMB2.1) specify vers=3D1.0 o
-CIFS: No dialect specified on mount. Default has changed to a more secure d=
-ialect, SMB2.1 or later (e.g. SMB3.1.1), from CIFS (SMB1). To use the less =
-secure SMB1 dialect to access old servers which do not support SMB3.1.1 (or=
- even SMB3 or SMB2.1) specify vers=3D1.0 on mount.
-CIFS: Attempting to mount //127.0.0.1/share
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D
-BUG: KMSAN: uninit-value in SMB2_negotiate+0x3811/0x3d00 fs/smb/client/smb2=
-pdu.c:1394
- SMB2_negotiate+0x3811/0x3d00 fs/smb/client/smb2pdu.c:1394
- smb2_negotiate+0x76/0x90 fs/smb/client/smb2ops.c:483
- cifs_negotiate_protocol+0x33e/0x840 fs/smb/client/connect.c:4143
- cifs_get_smb_ses+0x1771/0x3800 fs/smb/client/connect.c:2543
- cifs_mount_get_session+0x187/0x7f0 fs/smb/client/connect.c:3670
- get_session fs/smb/client/dfs.c:71 [inline]
- dfs_mount_share+0x339/0xfc0 fs/smb/client/dfs.c:352
- cifs_mount+0xa0/0x1420 fs/smb/client/connect.c:3952
- cifs_smb3_do_mount+0x542/0xd90 fs/smb/client/cifsfs.c:1133
- smb3_get_tree_common fs/smb/client/fs_context.c:897 [inline]
- smb3_get_tree+0x6dd/0x890 fs/smb/client/fs_context.c:917
- vfs_get_tree+0xae/0x5d0 fs/super.c:2171
- fc_mount fs/namespace.c:1306 [inline]
- do_new_mount_fc fs/namespace.c:4094 [inline]
- do_new_mount+0x88a/0x1a60 fs/namespace.c:4170
- path_mount+0x7a2/0x2150 fs/namespace.c:4521
- do_mount fs/namespace.c:4534 [inline]
- __do_sys_mount fs/namespace.c:4761 [inline]
- __se_sys_mount+0x704/0x7f0 fs/namespace.c:4738
- __x64_sys_mount+0xed/0x180 fs/namespace.c:4738
- x64_sys_call+0xe65/0x3350 arch/x86/include/generated/asm/syscalls_64.h:166
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Local variable rsp_iov created at:
- SMB2_negotiate+0x96/0x3d00 fs/smb/client/smb2pdu.c:1154
- smb2_negotiate+0x76/0x90 fs/smb/client/smb2ops.c:483
-
-CPU: 1 UID: 0 PID: 6137 Comm: syz-executor286 Not tainted syzkaller #0 PREE=
-MPT(lazy)=20
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Goo=
-gle 12/15/2026
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D
+Chung-Wei
