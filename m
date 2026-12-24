@@ -1,98 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798073910;
-	b=M8KN5j8Ti7bJdKTKbYpRjxXzlL1qIuNcUE6yS7RYNTq+pTSS1gQTn0kyrwBw1TP3SY2p
-	 n5Dnq3y7IMUQHEpvna8X3v2gXvpRt488//1O+QoIqHygehGpvg0NPELvRMz7pRP3NDjKu
-	 H+iS2tGUuT3eJP2/+IRoqugsNloAN7ntaawk5z377pCNKKSV2IiA63GoqZdBF5s4AAvDg
-	 VQYufGFJATmmQCIqp3QEpe7H4C7bLC6h8XZWF2ot82KycM/oomDDjYuo78lcntbeWi8XI
-	 6dWQeT4hDIKjjz49nQ6VYIcCf0v1EeSPuND49QhPSLjiW6JjKhPMRh+pYq8vB4fsTRQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798073910;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=+R80erCJqKv1CeevRLxyUXJHpx72lW8MmqlAZ8BsBuw=;
-	b=zEbpMq7JJAwXSnUg99Nt2hkkl/M7y/qlW/Eq34cVQxbEqnDgawodh+NGGfv3tTkZV+WN
-	 5llDemoOIk6+ArcZQXQ937wwqxdiAWqXJAepUPBZrLYq9T8EMG0ppLlpdSt3Kz6YtRbLd
-	 vfvq2+WH93KB/5VnLUSptwwAvaUDaS7/1L+EapCziPlu6he6cB7u8DZR1Gr2P7taCcBrV
-	 lBfTPzAhy+SYQJ7dq3f3ZmfHsKewxB6QR3yxqihuj2gUn6kdCcpsvZ8YhNMYkZqLMGsBe
-	 ICmCGh+c89pi/n3T8U+dkvi2YEIKWAA2hS4uPtih9dITxnbz4ycFRAI1RKIQM9V1MiA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XiT5Pr+G;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.109
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798073948;
+	b=I9kH5SEv4unIoJIQa8p7sfMRbqCtICjGEp8ZPmrCunOtCfED5EcfRjNYbRA3/kgN57p7
+	 s6MOM0+seC2j/kHT13KYkHldPmcUSten3cD5baqGnyE+v3JQAdRreGY0TrA+cWVMfltxx
+	 KiWPinCMeBpVYiubFf7LF/1byYFbd3Lc3qJfQWHsFSEVPQ+hpLwGB2vAquBX0dsFOMJWY
+	 buFGny3djKCagFCAe86YavprBJoZ3SVPNkj2ku6eQAt1qSCc1mEz5XZgLboqJCVEAlgfz
+	 2qti21K5Bm4MB6FSqXaurDDWvryPycjLHBxUpCxENUs0TBFysDTd1d5JcoX0G/wQp3Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798073948;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-ZohoMailClient;
+	bh=tlsSIxrhMtLyoQROR7rFqf/ElckpLOJrV0EZ/R1ojNI=;
+	b=iyPJmgkSYsc7opF6EaZW9YLVumvJZo7Rrzu6sf1453yokHXbdAZ+ftiGBjiLV0iAexGy
+	 ccwF1OQaWNIjOPC/CylPBTziEmTB0F002sRFNh0gpCLGYTnrjHL8WzhfCFEIy3QCgIKsN
+	 mJb9trwNr3Qy7/IIpC3xuCihXyeRrBlE/UnLmddBN+bkcvDh86TrHcdoyen5T5tvo/rIK
+	 DZeyDOx+BBl+ZQxw/gPNhp1KmdhJPbs+YN1/YvKpzkyPkh3q7Djz/d0PrQCkZHUDnTDrI
+	 GzlB1MUQ5NSXv4FfNsH/lecn7EbcO0AcJplO3g8VQDExeZlp084IirhxxzkyUT4wx2A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bmak.me;
+	spf=pass smtp.mailfrom=bmak.me;
+	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=QKbiwInK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.109
+Received: from sender6-pp-e109.zoho.com (sender6-pp-e109.zoho.com [165.173.180.109])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF72D606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 00:58:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF72D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79C13606A31A;
+	Thu, 24 Dec 2026 00:59:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79C13606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XiT5Pr+G
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f761231c6cso151685ad.1
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 16:58:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798073909; x=1798678709; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+R80erCJqKv1CeevRLxyUXJHpx72lW8MmqlAZ8BsBuw=;
-        b=XiT5Pr+GFEjtFpA9mkNlUTnahFtJmtGUTS5Brlq/b60TgyWf88Byvn/4/f9BPZ1Sun
-         7MUSDwLpNfw68tlzMLDq4RnP5YJAIJQHnRGyVct010gUvIegeatgzNVR+yOV3uS3rwli
-         fO2xMdAiKpbnwJQvGbF9BQInlla9dGCr430PTChANIrkrObHu9911oXhwan2hXKFBn4K
-         LtqonbdvzzmwczbXWuRiJRwbkrpl5Z+imu3oFgJvd4ZfpNeJ2z89adWN8h4wgqzvrhIA
-         82gAbNC/TSTQ+NtXKveDMKpOX642Wmiu0DD4P1l16qfzbbWn8twEJHhDi/8cjuOMuFzE
-         t6AQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798073909; x=1798678709;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+R80erCJqKv1CeevRLxyUXJHpx72lW8MmqlAZ8BsBuw=;
-        b=WLUQ+eGu5XypsGASYY1J00NOES7lRyiae1YQ/r/YiSVJpTwsA/Knk2aUBj3TZ1+WkL
-         TavsgowjZXDuHUtgsTeK0fW/lqh7gT+/8xie4/NyNm/oTsylUpoQo5Tl/j/BHBwYbl1E
-         j6XUUuVKzZpbwhgVCfSPpkP8a5k/9d2KQgkPHJqQhUs6heZBa83OgATn1dD9KFqUUpXw
-         YqfV77pCCq0Tl1HNDM+VTwgUbXZotXVQsbDn3lo3d02hIstM3cRvcN7HN5BPTqsg/9F1
-         iivKjXcPB5zziA86mbR/aZ9fkhBc/NYCaY9ICgoSqDW1jDUFQkPW8k4RyurO9czC/VR8
-         bMeQ==
-X-Forwarded-Encrypted: i=1; AL+hErHcs+sjWV6Q21a5EuotfcDIijRGipayWfvDsUqEabcqY5naR8cKJHo48QsTWGdbl9zcceOwbfVajt4Yn7k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHfBbrSjVaT/zuRu9BQQQ+iry94qYLcRHyEvrKCP//DWq1QK5u0
-	lV02UnvpWLpwwrg9fOT4Roi7ngjzTbiGIWs7NFi7JUNZIQTmaMd0keDw5Ms9lZcUFmCtK8b4gBc
-	NG2c1Dg==
-X-Gm-Gg: AZFdTZdoWwdU4zYCSDxz9RlZ2JdGNBAeMnb1zQpepZSFRc89p/qmrCvVeWNzE6FZmT9
-	RR8RHXTKLOBMI0l4Zq14NwjibVOK6XjsCkFZFK15I4BF3XjKM6EAskbd3OtzPCPKlnwZAjjmiEn
-	Gqx1Fo+czFrFM6tXfIxkgMn6O7buOjbxdoFMCjpLzBU+CZ+BELkQrGum+yEJ/W1T0qA73xMomEi
-	ipzrkEh7R1jClBpQmk0jlJ5wunf2RUzRF2S9vFk2FZU1BtnIT4kAyo3IYs9ThRQZkec05SwV9Sp
-	7tUJTyXc+MetqGHUk+obtr9OoV1mQulkyKkLu5W+pPjNTX2DB152xe0i5IJ2SCRQ17ni1pOy9aE
-	FTB+FIbdTg+t+mN3KNguTQcaP/ohhYOvNzORpoYsxfoE578qmkCcXNzPjheiWvzzG2Un803qpdG
-	PLX5GU7GIxIy1Eyfvi1X3rtGMALPAS2bwNr8HLbIZTuEtB/GZMM7mPnX/p76jmmv7ttjsSZRK/J
-	fvToClef6mC8prdIqjyBeTWiw6HtLp9/w3Y9pdBZ9kxKyYqee7yJIVB3yD8cgIcDA2kPTdbjFDi
-	Eqlyesg5YHVsGKOCpIAODFCUCjo1I4l0hcWzTd6LD3W1E71eD/c7bskSngG/DNobDY0iE8pvLL9
-	AzJMMvvFwn1E98jSL11PfxiPPkWYokBJL
-X-Received: by 2002:a17:902:ce0e:b0:2f5:3ac7:deca with SMTP id d9443c01a7336-2f76811b9f6mr6584945ad.13.1798073908712;
-        Wed, 23 Dec 2026 16:58:28 -0800 (PST)
-Received: from google.com (60.89.247.35.bc.googleusercontent.com. [35.247.89.60])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626cba8sm12204246b3a.35.2026.12.23.16.58.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 16:58:27 -0800 (PST)
-Date: Wed, 23 Dec 2026 16:58:24 -0800
-From: Vipin Sharma <vipinsh@google.com>
-To: Mina Almasry <almasrymina@google.com>
-Cc: Alex Williamson <alex@shazbot.org>, kvm@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	David Matlack <dmatlack@google.com>, Shuah Khan <shuah@kernel.org>, Matt Evans <matt@ozlabs.org>, 
-	Raghavendra Rao Ananta <rananta@google.com>, Samiullah Khawaja <skhawaja@google.com>
-Subject: Re: [PATCH v5 1/4] vfio: selftests: Add vfio_pci_find_ram_bar()
- helper
-Message-ID: <20261224005804.GA1919139.vipinsh@google.com>
-References: <20261223002159.724622-1-almasrymina@google.com>
- <20261223002159.724622-2-almasrymina@google.com>
+	dkim=pass (1024-bit key, unprotected) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=QKbiwInK
+ARC-Seal: i=1; a=rsa-sha256; t=1798073937; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=khPnMxkwMJROszqFtR2CXOpN4CyPx6rJOqT2kemW/DQ3U6aDTM+6xGBgYZ5xuvQeUUyc1mOqY8yOeY9+Z3/kWtuGDb8JdM7FlUNa1ikO3tYOBz2ZBPjFN2OCnezVRK8D9KU/smj0MslbqFkdsiTx25vGueCYeIotl5O2RGZypEk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798073937; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=tlsSIxrhMtLyoQROR7rFqf/ElckpLOJrV0EZ/R1ojNI=; 
+	b=G5IHtXtiLP3HciUfjbSbb7QUsjx+DM9hDFtOFO7f+nBUp5VhRofv5sG2en5m/Z1O69oOtwN61nvV0U1CK99FIFYaT5iC8/LM2mHZBDkaDt6i71xbRh8GmUdwo/GLyk5E9vTWeuH2mtKS//5g4u7yrFw3eElZGUbAA+duEA5B7Y4=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=bmak.me;
+	spf=pass  smtp.mailfrom=brian@bmak.me;
+	dmarc=pass header.from=<brian@bmak.me>
+DKIM-Signature: a=rsa-sha256; b=QKbiwInKeZZ44e9AnoWEncQ9z00bEvO1onaSHVtamKLPzg39HgT+jX1dA6a93Rrs/HD8KI77hcjgM6pbnXXVnSoeK4fRU9rPHc63E9kh+k6SUV6kWCZzEnw+uBCCbmKcRYaQaKCBcNZ3AJpGw0y3Vjtf/q/IAezN7xh42SpAYIM=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=tlsSIxrhMtLyoQROR7rFqf/ElckpLOJrV0EZ/R1ojNI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 179807393601359.29925194390512;
+	Wed, 23 Dec 2026 16:58:56 -0800 (PST)
+From: Brian Mak <brian@bmak.me>
+To: Sofia Schneider <sofia@schn.dev>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>
+Cc: Stefan Ghetu <stefanghetu9@gmail.com>,
+	stefan.ghetu@nxp.com,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/4] HID: hp: Add support for HyperX Cloud Alpha Wireless
+Date: Wed, 23 Dec 2026 16:58:21 -0800
+Message-ID: <20261224005825.1716517-1-brian@bmak.me>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,42 +68,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261223002159.724622-2-almasrymina@google.com>
+Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-On Wed, 23 Dec 2026 00:21:56 +0000, Mina Almasry wrote:
-> +struct vfio_pci_ram_bar {
-> +	struct vfio_pci_bar *bar;
-> +	void *vaddr;
-> +	u64 offset;
-> +	u64 size;
-> +};
+This series adds support for the HyperX Cloud Alpha Wireless (03f0:098d)
+to hid-hp. It reports the battery level, the charging status, and
+whether the headset is connected.
 
-Only vaddr is used in this series. Can we drop bar, offset and size until
-a test needs them?
+The headset reports the same information as the Cloud III Wireless, but
+with a different protocol. Patch 3 moves the protocol of the Cloud III
+Wireless to a struct, with no functional change intended. Patch 4 adds
+the protocol of the Cloud Alpha Wireless.
 
-> +struct vfio_pci_ram_bar_desc {
-> +	u16 vendor_id;
-> +	u16 device_id;
-> +	u8 bar_index;
-> +	u64 offset;
-> +	u64 size;
-> +};
+Patch 1 requests the charging status before the battery level, so that a
+headset that is found while charging is not reported as discharging
+first.
 
-offset and size are both 0 for the only device in the table, so the range
-handling in vfio_pci_find_ram_bar() has no user yet. I know David's
-original suggestion mentioned a range within a BAR. Is there a device you
-have in mind which needs it? If not, I would drop both fields for now and
-add them along with the first device that needs them.
+Patch 2 registers the battery only once its level is known. With a
+pending fix [2], it is registered without a level first, and UPower then
+ignores it. I've replied on Stefan's thread to ask him to fold that
+change into his. I'll drop mine if that is folded in.
 
-> +		if (!vfio_pci_bar_is_ram(device, vaddr, size)) {
-> +			dev_info(device,
-> +				 "BAR %u offset 0x%llx failed RAM check\n",
-> +				 desc->bar_index,
-> +				 (unsigned long long)desc->offset);
-> +			continue;
+The series applies on top of these pending fixes for hid-hp:
+- [1] HID: hp: Battery naming, validation, and suspend/resume fixes (v3)
+- [2] HID: hp: Do not report a battery level before the headset sends
+  one
 
-Why print only for this case? A matching device whose BAR is too small or
-isn't mmappable is skipped silently. Either print a reason for those too,
-or drop this one and rely on the SKIP() message in the caller.
+Tested on a HyperX Cloud Alpha Wireless:
+- Battery level, model name, and charging status
+- Turning the headset off and on
+- Turning the headset on while it is charging
+- Plugging the charger in and out
+- Unplugging the dongle, and plugging it in with the headset on and off
+- Turning the headset off and on during suspend
+
+Sofia, I would appreciate it if you could help test on a Cloud III
+Wireless, as I do not have one.
+
+[1] https://lore.kernel.org/all/20261217215752.707057-1-sofia@schn.dev/
+[2] https://lore.kernel.org/all/20261223114215.2112485-1-stefan.ghetu@nxp.com/
+
+Brian Mak (4):
+  HID: hp: Request the charging status before the battery level
+  HID: hp: Register the battery once its level is known
+  HID: hp: Describe the Cloud III Wireless protocol in a struct
+  HID: hp: Add support for HyperX Cloud Alpha Wireless
+
+ drivers/hid/hid-hp.c  | 186 +++++++++++++++++++++++++++++-------------
+ drivers/hid/hid-ids.h |   1 +
+ 2 files changed, 131 insertions(+), 56 deletions(-)
+
+
+base-commit: 86d355d34e65da9a2d131bbebaa247b6b049823a
+prerequisite-patch-id: 2338956a0d2d7d4747ec724119feed6c77207c2c
+prerequisite-patch-id: 332855adedc0bffa7209b2d14e883c81aad98329
+prerequisite-patch-id: 54602ef82ddfd38ff260b394c2c17f8f092b025c
+prerequisite-patch-id: ab51ef29b3029b0cd9e0d1feae2c84ce81e5f912
+-- 
+2.56.1
+
