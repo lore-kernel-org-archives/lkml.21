@@ -1,113 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798118802;
-	b=tolUq3nDkuiKOmSjnNVwnWrI0qaczuEjw47+X4B1NzHD6jtq6XhIa+Wb3sgSVHdkYdlf
-	 VouKd231io9wDRgweOY5tkED1SEWDpBF08mtyOA7ARn2+AFuOeOSJtAtxznqd81D2NRa2
-	 Ba5sWYmelpGZ+Q1BpRCZBJ9bdcfYHhVgqddqgq/n8inND9BVHJwPA58anaImLYhkQU6qX
-	 1BNNJurJrUzKTGV53cOucZhdBR1CdEJEDs/nNThJMLHRHEy49HFQ1xvb2DJIrK7zGDOjs
-	 CPxLh8FQOETRtW6Rpe8FkH86ZqXe1GrlXKAq9z51S6nKCDApaCDMNu9bGXipSyKyrOw==
+	t=1798118807;
+	b=aXo6r7UPH/LuEBrEPPedPWR9+QCZBKpQ4dSQLJNpHDg6/8wn10J7PXytwgT0bqJlElg2
+	 hSDwU8i5TElG5MfwP0hFuReWIduux4/gKAcC0XWJUjHHe5UxPuR22ijj4824dulGEnFeO
+	 dvdpiuwKC6TBGCBDgCbeMsrKE/MDRY/qEtGxa2GdBZkmWKuQQ5Id6FXhKID5TJmrXSLaJ
+	 bsEsr50sTV72Bw2YKPEUY4IWuH8axTgty6uKRnYAniITVSUxHOaNygoFQpqz4vso4Bo4I
+	 LWCawvMgF3lPgu3zEww6a3VzycDQj48u8LxigZmHCuYLy3A/nrRHmS9QfGecTlKm28w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798118802;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798118807;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=4NgKnPuYxjz9n+skZaj4pQbxLhujGvZaEsJYjWYO58I=;
-	b=ol0A4RBtw2hOPifjdXInOsHQd4huSLuQw9t4nQi5vuqVHhjKReyfUn8Jm0Q1aV5K0ORZ
-	 a6AULZFksPN3t/g9S2fpCQX3SytTGgKxBWqot2wGXkGB+LI0tjJszD/OfSWH6KDmYlAIO
-	 AXuZ3rIxZyp9/k7uFWoSMJt+c9KWNzd7al3rqqFPRmeLTFyoy2dACqVmEJ33wi6pZSywD
-	 Qory0dXZgeJ3qCttddybC/ppoVYJcOWIuaQUcaT/NujzmvZidtcycyiLzTPozG4luFZdw
-	 0uBXGUzwymUeCZfYUd4LbjManC87jg1o35Q58p9LVgr5IsPhwhkjBEbr/golAVsmCVg==
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=ko4q246CFRwLdfXeoePTiUrC3nqLW4OHv9JuWMXZll0=;
+	b=CItDl6dQIUKDtSMH+CcCydQoVm8OnvZmFWm+9Ss6LX+dcnsbQUlQgG00bK6e0LILRkRb
+	 dv7EGly8iSVDMdcImpiwInSPw3fIzeg9la5/5ftT2PggtO0grH3stQYNkSsOyYyfcPweg
+	 B0XvuKhgb3HEMBB6RWWh3dZzvKtnRUEVYsFtErPETQqGIcHxSlThu+I0dCB3W6PQD5V8t
+	 2za94dsA2yq5BQezjRVRSvk+7n1WdXccLoDRXH4B3myB4Vrs0j3gMb28eZNBTUXOlz3WS
+	 Z8DNFtwzdG+lAacEmV7M5ARkJ+nje1B0KR03+UOVxHvBNx8Kdwpco1asJcRpMaZTCUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=INoVPias;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ovm9XTLK;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jEPhgu8E;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hPApaPi2;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3C88606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 13:26:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3C88606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AFB7606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 13:26:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AFB7606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=INoVPias;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ovm9XTLK
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BOD3VvA2481195
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 13:26:41 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jEPhgu8E;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hPApaPi2
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BOD3pBW3283123
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 13:26:46 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	4NgKnPuYxjz9n+skZaj4pQbxLhujGvZaEsJYjWYO58I=; b=INoVPiasgtrV6edD
-	eLJgXhPW6vgKKWgjSFIq8le3Q7Q8qU/WsRn+HLaWEchySOSf7TmCt1PjiMyiZDp4
-	/tM8FIaUwcuTBJtFpcxR+SEve9KKiYf6P4EoGdrJ5NMT4SomS1EMmy16gPQI8+PN
-	kpJOcE/g3jaKzO8kCI555qnXJR5AvxrFLHXiejJ74qyz4RP/SJJSkdoAilZxKbBe
-	9ilAG8ahQFkpdKfooUlP6ynoffBL5ZD6rKT/Cg+3zNA40t3wqFeYl1j3YnxPvwpw
-	sm2xZIzRiOcGSq+7s+mqzzGqxP7oa4TnPdru7SCOLI+AygrzFBcr/YnKgS74TdDq
-	ROIYfg==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrrpda7bc-1
+	ko4q246CFRwLdfXeoePTiUrC3nqLW4OHv9JuWMXZll0=; b=jEPhgu8EEBqLEIbk
+	f5gBWC1ijFiWzCBgoZnXtf7RF2dR0Tyxj6lhYCwybnSRk4UM/BrVtB3eM+ap/mwr
+	+OPxTt/JBAGm1mGYwWMKmHjj4axHRuL5TCKRzi8PxblgqAz1P0shvZekbeiqTrKm
+	vQVeE4P0TZwDi/iHTQRN+ZG6wJKJ7rGg4xTqsWgjZV13OgYFxnP7+hVwCgYHA5O2
+	XoFRTFo6H8SMmX9E7C14Eih/6B5GIpEvW195SHuKqLvuAajRE5DiZKnlc8Q6SIa+
+	ChSmYI5ks74lIPookuVYdJX15bWcoCf0F58oW8jeCyJCYxJqhCX/v46vUBBadZnT
+	OAM1Zg==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrnw72kcm-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 13:26:40 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3bba05c1250so3834601a91.2
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 05:26:40 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 13:26:46 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b49dd1e77cso2571726a91.0
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 05:26:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798118800; x=1798723600; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798118805; x=1798723605; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4NgKnPuYxjz9n+skZaj4pQbxLhujGvZaEsJYjWYO58I=;
-        b=Ovm9XTLK/uZMVFxyQHrbwi5ZY9TUZPmSfkbLdFWBex/zDOg3LoyBe9cYy8lUO0gel8
-         QS3sA1zpBJUrH/nIamdiu/4YTP+tJdu+tFMiQrq7WZNbh/B9c1w8oR4d59d5Jjl/aMD8
-         oK1dMeSs3cGSL5Xd+YiQBkXlBwt1W/UOO82RxSP9PigP5x+yekQpWUCxMqwsM4RQaH81
-         ckdGFFfIgnEnBiKpYsC7Pcv3WfZn54cJmd5Hir5nA8EggGEFf2vj/+IpUnZ5ic8/SlVJ
-         j81E6BLmJz4yCNZo7qgZPprUaXfxru5d4kT031OxuTFFphgDgFKw51rEM3/9olY1XQzX
-         xftA==
+        bh=ko4q246CFRwLdfXeoePTiUrC3nqLW4OHv9JuWMXZll0=;
+        b=hPApaPi2mYZW3DqkeSCBraYjZB+64h2zG4Dii8uIuXNMan2GPoy4XWNEeNHbGDu8Kd
+         HeCZPSa7qtAbnUcjUGFeBjP5dHYwVQVNqFGb1No6HY7pQpCGBfQl9tJIDAiJo7wyIqxr
+         7Nc5uwqhAuOHNdE36v4h4jzQy559aj53Qcsth8nh9JHa5mvo9fDGxqlyk0mPYRrWsdDG
+         dsxAnebMpv4L0Y/0o/Gjl0n291GpUNUc3uYirjFXJieyNNTkE17ilELywDjnoUkzdwHH
+         wD8XPu9irHU5HLOw3NJecNemtyojgaLUkbqMUZYoOnX92zSdcnAHpTeGqR8ov6P52PB9
+         B2IQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798118800; x=1798723600;
+        d=1e100.net; s=20260707; t=1798118805; x=1798723605;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4NgKnPuYxjz9n+skZaj4pQbxLhujGvZaEsJYjWYO58I=;
-        b=1G/VWOmNgQevnYFsKp9GfcqNtnNDMiCecI+Qu8lirymooIv9smN1dqDNHnSnvsgIcB
-         v8Wtx4N77SJcYwjcRCYq47g37uCGxN+BhcFOztAlu5+Pf8pSfjy/JQvQ7K429nUIRvWM
-         VAUCIYdMhuh9iL8gX0qjlbo6ZU4bUS5Pw3KRA6YYz7MVaePDuTQByC5Lo2uXtvsfDR+J
-         hEUZ6MNhNqEY2Pe2kvcjSJXUdpjvyVCZOD/U0XFXUiQFrKYYy3RJgJ6tqo9DVIsPbwVM
-         c1y4H6yJ3TIXitHXo8dHdbXYFmpzFh2Z7kIiVfCL+ZZ9oJmQhDMXuY+jiVG5R6kD8Z2n
-         go/Q==
-X-Forwarded-Encrypted: i=1; AL+hErFvGfoZhYb4mSJye42HGmQgt8xbU1UXHn5ZMJUrj67GDGjj+GJxfNJ8hNAwXL59HkggAWareHFzEDHX+ds=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGoouLevhnqmep+QE94fahlIjMtXuzRvOUiPxT3vLDOGHxn6ih0
-	wwFAz9aFTEmwwdQHkIbVlM3/fXC4LNoe2ZUKEMu/CogbS7yjY3VbLHompnsUFNCWJ5Tzg502Xi9
-	v3Y2lUfVpyEEp4xLnHpOp1/ftk4Lv1yn4YmTCVd5e3m/G9DjyhZFM+EpqMxp6k7h3Plo=
-X-Gm-Gg: AZFdTZdFKZPkdBSZWGkiRna6tRyfLuAzMaaQakRVUNDKe5sEPKl13CLStbzhvgXCW7G
-	ojg52xB1nrbdT+YrT+Ta5TSELNNdzDJqd+5xwZJ1UJ0DAxh6J1dhklDpbHQei/obBJyZoN1nux/
-	3xgqVq5Pu2Hn4ICwYX23wBiptXJARj6wEbtcWw8cz3mX314jcWkHrOtlTd+81W6ypwiySV2VjuJ
-	KOYRto66uQdiiNfJhBghA72l4zyby2qFBC5jBbyixwk9AO0H/q2pg3JQFqcEStvvYPU4Zx2TLEI
-	AcMKGUJnLTgenG2ycCVHcM7WtlCIhWoSf00DP4xs7e5D8xqhwKXUQmsAL6eHWOc2Qa8o4+57Z1w
-	fpN3QUIDjwb2fEjq6IAwuY40wq3GEBnsiMiHEtWUy3L2jdv9IKXFbGZzpWy729JyPyL7PToI4Ui
-	S6WW6tlxBWWnHdYmOtX5KOgHOPm2H1Nq1/SudOASlqVPPOmoNYmqNJGORKPVH7yaHO5xon4lzAJ
-	c57+U1Nww==
-X-Received: by 2002:a17:90a:d00d:b0:3bb:96bb:d149 with SMTP id 98e67ed59e1d1-3bbbb7c653dmr7930888a91.37.1798118800079;
-        Thu, 24 Dec 2026 05:26:40 -0800 (PST)
-X-Received: by 2002:a17:90a:d00d:b0:3bb:96bb:d149 with SMTP id 98e67ed59e1d1-3bbbb7c653dmr7930851a91.37.1798118799520;
-        Thu, 24 Dec 2026 05:26:39 -0800 (PST)
+        bh=ko4q246CFRwLdfXeoePTiUrC3nqLW4OHv9JuWMXZll0=;
+        b=xGxLqTcoOqn54Fy1dOHQ0BklXNb1DnHCUDQTTziJwEmWTj4icJkzcn00HCkAPCWA+n
+         2TmlnsorvHgZ7Pfd0y6y8EERVWYFN9k4DKixDB9QV+FE30I96tnyRkmOsj1oV0WNPg13
+         Gx8NGKjZ3/Ci2K4f0F02trCrz7eNSZALaNZegSFTUAqv8gRYtxMy5xFvhYl7b7QD4gBH
+         0y/hJScJ5WqdMLttDVYYgp+A09EQivRNDGaYNYNHdNRcLWuilPagddj8KS+NmZ1nB5k7
+         vf6mWfeuGu7jUVlN58IrWd3tFOnmc8YOT24Y0K+2IBVkPK0wj96XloU+1nx3gaYLSGJ/
+         mSpw==
+X-Forwarded-Encrypted: i=1; AL+hErG8uurfGut7NeRk0y6r518muDJPW3dtyJrDGuPYKSgh9vMFfBNq9jhSr7vsCggbvlqLR/0HsuDAE9SS+lU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGVMoHu0O2y54zZPpmxSLreOSM1GE3YRQcl4XQa23BJPW5lKbbf
+	griffSKAhY6OEsqBCCPor8XMRa4Y+yJQZ1VRm3HsbibQslZFTolHFSWmtN9tHIBZ7R2moh7nnCg
+	ncaKpEvpF10ya5Gw53RvA6/SWo5VDrmOdCTya0XFedo6p91eluHQaLXp7umW52g94MXA=
+X-Gm-Gg: AZFdTZe3nycfVwR613LAfJjkq9SLNrs+F2Fnsnbopwf3RjI8ZDzjrgb/nrBN06tT44K
+	cvoJdhdg+V4PFgiJu8RGduZAMNb7DiD92WuICxMMZAZ9rgGiP2BM5CRVihB+otXqAcjhqxFo2lV
+	ezzKjPBuMtIDbsroucuCDYB7QsIWeSzlPLa9MMyM++L3B8y571m5/b7MnH9s/A0Kyo/lA5i5cFW
+	IKD1RpqLYLOXldt2EGI+mok9Pwkl9P7ICsX1gTo3O9sjFZDKBzSLT1YFbGvKnHoUkciQPbPVqgT
+	j+Y3/JC/t1383RnMxItcYHnDI8ncTLRWHHQiWiQJNMeH6epOr0nLIJw9uMt/d15ujqzb5uWbQ83
+	6FmaCJmk7Lgr4XRvHbXnkZgrBTxbbpesryt9yqjSAsD5QirhQYBt55yjotrZEVhJOVd7K/AedWH
+	/dTY6np2enkE/aNDbjXLaFAwtn57nbFhXTAkRG62Lwa2tZ0AsPwXPpziQdV2BdMbBIgmsfLrz31
+	mJCWBmRJA==
+X-Received: by 2002:a17:90b:17ca:b0:3b9:53f8:d4d1 with SMTP id 98e67ed59e1d1-3bbbb491063mr7709917a91.40.1798118805167;
+        Thu, 24 Dec 2026 05:26:45 -0800 (PST)
+X-Received: by 2002:a17:90b:17ca:b0:3b9:53f8:d4d1 with SMTP id 98e67ed59e1d1-3bbbb491063mr7709897a91.40.1798118804691;
+        Thu, 24 Dec 2026 05:26:44 -0800 (PST)
 Received: from hu-sivagupt-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc08e62bd5sm4215073a91.9.2026.12.24.05.26.34
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc08e62bd5sm4215073a91.9.2026.12.24.05.26.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 05:26:39 -0800 (PST)
+        Thu, 24 Dec 2026 05:26:44 -0800 (PST)
 From: Sivansh Gupta <sivansh.gupta@oss.qualcomm.com>
-Date: Thu, 24 Dec 2026 18:55:53 +0530
-Subject: [PATCH RFC 3/4] mailbox: qcom-cpucp: support multiple regions
+Date: Thu, 24 Dec 2026 18:55:54 +0530
+Subject: [PATCH RFC 4/4] arm64: dts: qcom: update SCMI to use new mailbox
+ encoding
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,7 +120,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-mbox-v1-3-23822f62502a@oss.qualcomm.com>
+Message-Id: <20261224-mbox-v1-4-23822f62502a@oss.qualcomm.com>
 References: <20261224-mbox-v1-0-23822f62502a@oss.qualcomm.com>
 In-Reply-To: <20261224-mbox-v1-0-23822f62502a@oss.qualcomm.com>
 To: Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
@@ -136,422 +137,188 @@ Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
         devicetree@vger.kernel.org, linux-rt-devel@lists.linux.dev,
         Sivansh Gupta <sivansh.gupta@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798118778; l=12961;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798118778; l=5701;
  i=sivansh.gupta@oss.qualcomm.com; s=20261009; h=from:subject:message-id;
- bh=uIEO1ehPD5I6YiWDcnyk1zmL+HGC9KOPCd6rojL5Ptg=;
- b=hdCpRP0z11LcQlap6Ufe4Iw9HLIStDGiJB8ahRQl426ltqHg04NScxp42bYGCJ0szjTMpPNOc
- xyEM/ghONenAcvmcGfK+HOQoDLglUzChUj4O+0X/iZVFWCR07we7E55
+ bh=tOIBWSi7lWPUsuYc0SIiIeH5qGHlWdyROevn9jNlWwg=;
+ b=6bWqy98LZfiSrCN6rUCp+GieVizkfMKrHNUecHHT7AtUHM3durGVy2ykln3DZl76OXqnsuntY
+ LD/qHbtaq2zBZ4a3hOtUcPpMNFU/JtwGCok+QqE6/It1m7pvCLwGKJP
 X-Developer-Key: i=sivansh.gupta@oss.qualcomm.com; a=ed25519;
  pk=FlECOaX69DTzzKU8Gkt1zsAy0qNbAjbWuX+HULfCv/Q=
-X-Proofpoint-ORIG-GUID: w8ueFBPkJNv8MnzC7Ki7hOtrh6IbZTcY
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA1MyBTYWx0ZWRfX38GiHy1gPK0C
- 1E2AQE8js7qo0xhTb9JJ5KVYo91ILuSY+D9sZUwy7d5kT1qIY1sADq136Z8+DR85Bh0stY4+q64
- fxlEOHLMuZbHNBeJQkB78azsk7DVQguq3agZo1OfQTAV7AWlGqkRAT/7mS6WdU5EHEksuWkxANY
- hL2woywID70vTR6jN6tKwg/qrRFm5TI+xCUW/FnxR/kcMHWEhJ8Zc1/fpHVygK+kU2zCPUATCoZ
- CO2rvxBs4aCbvVc44/fslQzryF05x0YT3rb4Guqz/21Us5Zokt0gAUOcFFArobSzAW9eXcbI7u8
- 5EBjsWp8FnimnkptNvC7lxZQqpLYNdpP52UQSl+4yPif/0vLj8q1W/gC7Z2r3QLLCik0YzBIL7g
- Ydf3wurPR2iSjdmH9clYieYAMUblKO9amqd/dv33nVaaKTGYXnSVRjuP4rJQpY7H200W6TSaLFA
- Yy+3F1VB3IXE9QZe7eQ==
-X-Authority-Analysis: v=2.4 cv=ALtcAUhV c=1 sm=1 tr=0 ts=6b2d1d90 cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+X-Proofpoint-GUID: jyV736hm8vvegLkzT5L3RhfOmqipJYtI
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA1MyBTYWx0ZWRfX8I1FxAMIEgmN
+ 6OE2KYqXFORUCcF6WaEYzWyKmU5H+kp7M3+Al7VBw6cNfkVb1+o0UxF/i1YkNhbmvejFX9ptPXd
+ PBVCTGXKqRtk0+VhYBpodXrGxeBB1YmzvslNeTrBgEMjJeBedg6BYmrh11r2z2cyFN8li9+xjSO
+ 5ZpQfA+PsfG/RzNyL3yu3XH+sO7YwBAqwEkAvsHmSp5R8N7UYnWjVQNbhqj6VPZl4fDrml2Iggg
+ 1pQPfbXmnqfJZBnAKJ+F55G1DnKLRujcJpWW299iYWOQW7r/lxalxCZmdEYnqPcJqoHXqYTdi5E
+ d6x+Oldp8Ly9PDMFTfaQFOkTnaSPSobaECrjQeDtwr2hgCSsvpbxI8h3AIAsPvU0ZhXghQCIBGU
+ F1jCHMEng8XkHoNVqlMcwIpJNxwLXOZofu0ObhIQKpfK4P2o/RQkomQmKjPai17C9flBugZQxwB
+ t/YvnLqTqlBiMrBTTzg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA1MyBTYWx0ZWRfX/CuCYDoi7rae
+ G6V1Di1op7owdwH479f1mv4vcQLH+oNPxQAtG+09mdEszuzgjKoTi7MYV7wjkI7uryXOEAie7mI
+ iwOxEVxWr3noLrOpvLvduDvNJPv0sxY=
+X-Proofpoint-ORIG-GUID: jyV736hm8vvegLkzT5L3RhfOmqipJYtI
+X-Authority-Analysis: v=2.4 cv=dNQzC+Zb c=1 sm=1 tr=0 ts=6b2d1d96 cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=EUspDBNiAAAA:8 a=F1mQwStx83Mkul4kBLcA:9 a=QEXdDO2ut3YA:10
- a=rl5im9kqc5Lf4LNbBjHf:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA1MyBTYWx0ZWRfXz9oyMzU3OqRP
- LOzeNd+cQWn9BxzkB3t+IE1fQilDSvXwZr8vXLvYJ5vq/iiPLpJSAHAN31HljvphrhbqGnfZuzJ
- 7/4hiTauYP8kh2GPxpLE8d7Hm0aP5oU=
-X-Proofpoint-GUID: w8ueFBPkJNv8MnzC7Ki7hOtrh6IbZTcY
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=EUspDBNiAAAA:8 a=N_qI7lMjragtr8ymgcIA:9 a=QEXdDO2ut3YA:10
+ a=uKXjsCUrEbL0IQVhDsJ9:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-24_04,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 priorityscore=1501 suspectscore=0 phishscore=0
- malwarescore=0 clxscore=1015 impostorscore=0 lowpriorityscore=0 adultscore=0
+ priorityscore=1501 spamscore=0 clxscore=1015 impostorscore=0 adultscore=0
+ malwarescore=0 phishscore=0 lowpriorityscore=0 bulkscore=0 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240053
 
-Add support for shared RX region and multiple TX regions.
-
-Mailbox clients now encode the desired channel and region within the
-passed cell value, the lower 8 bits describe the desired channel and
-the rest describe the desired region.
-
-The new driver also adds reference counting for channels in use, disables
-them when no clients are using the channel.
+Use the new encoding to update existing mailbox clients.
 
 Signed-off-by: Sivansh Gupta <sivansh.gupta@oss.qualcomm.com>
 ---
- drivers/mailbox/qcom-cpucp-mbox.c | 277 +++++++++++++++++++++++++++-----------
- 1 file changed, 197 insertions(+), 80 deletions(-)
+ arch/arm64/boot/dts/qcom/glymur.dtsi    | 4 +++-
+ arch/arm64/boot/dts/qcom/hamoa.dtsi     | 4 +++-
+ arch/arm64/boot/dts/qcom/hawi.dtsi      | 4 +++-
+ arch/arm64/boot/dts/qcom/kaanapali.dtsi | 4 +++-
+ arch/arm64/boot/dts/qcom/nord.dtsi      | 7 ++++---
+ arch/arm64/boot/dts/qcom/sm8750.dtsi    | 4 +++-
+ 6 files changed, 19 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/mailbox/qcom-cpucp-mbox.c b/drivers/mailbox/qcom-cpucp-mbox.c
-index b88ea2527265..1122ae4b5f29 100644
---- a/drivers/mailbox/qcom-cpucp-mbox.c
-+++ b/drivers/mailbox/qcom-cpucp-mbox.c
-@@ -12,6 +12,8 @@
- #include <linux/module.h>
- #include <linux/platform_device.h>
- 
+diff --git a/arch/arm64/boot/dts/qcom/glymur.dtsi b/arch/arm64/boot/dts/qcom/glymur.dtsi
+index 65a398c0a992..c29bde8ff533 100644
+--- a/arch/arm64/boot/dts/qcom/glymur.dtsi
++++ b/arch/arm64/boot/dts/qcom/glymur.dtsi
+@@ -18,6 +18,7 @@
+ #include <dt-bindings/interconnect/qcom,icc.h>
+ #include <dt-bindings/interconnect/qcom,glymur-rpmh.h>
+ #include <dt-bindings/interrupt-controller/arm-gic.h>
 +#include <dt-bindings/mailbox/qcom-cpucp.h>
-+
- #define APSS_CPUCP_MBOX_CMD_OFF			0x4
+ #include <dt-bindings/mailbox/qcom-ipcc.h>
+ #include <dt-bindings/phy/phy-qcom-qmp.h>
+ #include <dt-bindings/power/qcom,rpmhpd.h>
+@@ -407,7 +408,8 @@ scm: scm {
  
- /* Tx Registers */
-@@ -25,6 +27,8 @@
- #define APSS_CPUCP_RX_MBOX_EN			0x4c00
- #define APSS_CPUCP_RX_MBOX_CMD_MASK		GENMASK_ULL(63, 0)
+ 		scmi {
+ 			compatible = "arm,scmi";
+-			mboxes = <&pdp0_mbox 0>, <&pdp0_mbox 1>;
++			mboxes = <&pdp0_mbox QCOM_CPUCP_MBOX_CHAN(0, 0)>,
++				 <&pdp0_mbox QCOM_CPUCP_MBOX_CHAN(0, 1)>;
+ 			mbox-names = "tx", "rx";
+ 			shmem = <&cpu_scp_lpri1>, <&cpu_scp_lpri0>;
  
-+#define MAX_SUPPORTED_CHANNELS 64
-+
- /**
-  * struct qcom_cpucp_mbox_data - Per-hardware mailbox configuration data
-  * @num_chans:			Number of IPC channels supported by this hardware
-@@ -33,90 +37,122 @@ struct qcom_cpucp_mbox_data {
- 	int num_chans;
- };
+diff --git a/arch/arm64/boot/dts/qcom/hamoa.dtsi b/arch/arm64/boot/dts/qcom/hamoa.dtsi
+index 48f47aa6ba3c..0e80e048def1 100644
+--- a/arch/arm64/boot/dts/qcom/hamoa.dtsi
++++ b/arch/arm64/boot/dts/qcom/hamoa.dtsi
+@@ -16,6 +16,7 @@
+ #include <dt-bindings/interconnect/qcom,icc.h>
+ #include <dt-bindings/interconnect/qcom,x1e80100-rpmh.h>
+ #include <dt-bindings/interrupt-controller/arm-gic.h>
++#include <dt-bindings/mailbox/qcom-cpucp.h>
+ #include <dt-bindings/mailbox/qcom-ipcc.h>
+ #include <dt-bindings/phy/phy-qcom-qmp.h>
+ #include <dt-bindings/power/qcom,rpmhpd.h>
+@@ -336,7 +337,8 @@ scm: scm {
  
-+struct qcom_cpucp_mbox;
-+
- /**
-- * struct qcom_cpucp_mbox - Holder for the mailbox driver
-- * @chans:			The mailbox channel
-- * @mbox:			The mailbox controller
-- * @tx_base:			Base address of the CPUCP tx registers
-- * @rx_base:			Base address of the CPUCP rx registers
-+ * struct qcom_cpucp_mbox_controller - Per controller data
-+ * @parent: Parent mailbox driver
-+ * @chans: Mailbox channels
-+ * @mbox: Mailbox controller
-+ * @chan_mask: Mask of active channels
-+ * @tx_base: CPUCP TX register base
-+ * @rx_base: Shared CPUCP RX register base
+ 		scmi {
+ 			compatible = "arm,scmi";
+-			mboxes = <&cpucp_mbox 0>, <&cpucp_mbox 2>;
++			mboxes = <&cpucp_mbox QCOM_CPUCP_MBOX_CHAN(0, 0)>,
++				 <&cpucp_mbox QCOM_CPUCP_MBOX_CHAN(0, 2)>;
+ 			mbox-names = "tx", "rx";
+ 			shmem = <&cpu_scp_lpri0>, <&cpu_scp_lpri1>;
+ 
+diff --git a/arch/arm64/boot/dts/qcom/hawi.dtsi b/arch/arm64/boot/dts/qcom/hawi.dtsi
+index 6b0a0ff0faa4..bb3f2f35c4b5 100644
+--- a/arch/arm64/boot/dts/qcom/hawi.dtsi
++++ b/arch/arm64/boot/dts/qcom/hawi.dtsi
+@@ -15,6 +15,7 @@
+ #include <dt-bindings/interconnect/qcom,hawi-rpmh.h>
+ #include <dt-bindings/interconnect/qcom,icc.h>
+ #include <dt-bindings/interrupt-controller/arm-gic.h>
++#include <dt-bindings/mailbox/qcom-cpucp.h>
+ #include <dt-bindings/mailbox/qcom-ipcc.h>
+ #include <dt-bindings/phy/phy-qcom-qmp.h>
+ #include <dt-bindings/power/qcom,rpmhpd.h>
+@@ -219,7 +220,8 @@ scm {
+ 
+ 		scmi {
+ 			compatible = "arm,scmi";
+-			mboxes = <&pdp0_mbox 0>, <&pdp0_mbox 1>;
++			mboxes = <&pdp0_mbox QCOM_CPUCP_MBOX_CHAN(0, 0)>,
++				 <&pdp0_mbox QCOM_CPUCP_MBOX_CHAN(0, 1)>;
+ 			mbox-names = "tx", "rx";
+ 			shmem = <&pdp_tx>, <&pdp_rx>;
+ 			#address-cells = <1>;
+diff --git a/arch/arm64/boot/dts/qcom/kaanapali.dtsi b/arch/arm64/boot/dts/qcom/kaanapali.dtsi
+index e48a179d0722..44293b770f81 100644
+--- a/arch/arm64/boot/dts/qcom/kaanapali.dtsi
++++ b/arch/arm64/boot/dts/qcom/kaanapali.dtsi
+@@ -19,6 +19,7 @@
+ #include <dt-bindings/interconnect/qcom,icc.h>
+ #include <dt-bindings/interconnect/qcom,kaanapali-rpmh.h>
+ #include <dt-bindings/interrupt-controller/arm-gic.h>
++#include <dt-bindings/mailbox/qcom-cpucp.h>
+ #include <dt-bindings/mailbox/qcom-ipcc.h>
+ #include <dt-bindings/phy/phy-qcom-qmp.h>
+ #include <dt-bindings/power/qcom-rpmpd.h>
+@@ -230,7 +231,8 @@ scm: scm {
+ 
+ 		scmi: scmi {
+ 			compatible = "arm,scmi";
+-			mboxes = <&pdp0_mbox 0>, <&pdp0_mbox 1>;
++			mboxes = <&pdp0_mbox QCOM_CPUCP_MBOX_CHAN(0, 0)>,
++				 <&pdp0_mbox QCOM_CPUCP_MBOX_CHAN(0, 1)>;
+ 			mbox-names = "tx", "rx";
+ 			shmem = <&pdp_tx>, <&pdp_rx>;
+ 
+diff --git a/arch/arm64/boot/dts/qcom/nord.dtsi b/arch/arm64/boot/dts/qcom/nord.dtsi
+index fdbe290350dd..e36a8801b722 100644
+--- a/arch/arm64/boot/dts/qcom/nord.dtsi
++++ b/arch/arm64/boot/dts/qcom/nord.dtsi
+@@ -4,6 +4,7 @@
   */
--struct qcom_cpucp_mbox {
-+struct qcom_cpucp_mbox_controller {
-+	struct qcom_cpucp_mbox *parent;
- 	struct mbox_chan *chans;
- 	struct mbox_controller mbox;
-+	u64 chan_mask;
- 	void __iomem *tx_base;
- 	void __iomem *rx_base;
- };
  
--static inline int channel_number(struct mbox_chan *chan)
--{
--	return chan - chan->mbox->chans;
--}
-+/**
-+ * struct qcom_cpucp_mbox - Main mailbox driver
-+ * @num_controllers: Number of TX-region controllers
-+ * @controllers: Per-TX-region controller data
-+ * @chan_users: Users of each shared RX channel
-+ * @rx_base: Shared CPUCP RX register base
-+ * @lock: Protects shared RX channel state
-+ */
-+struct qcom_cpucp_mbox {
-+	u64 num_controllers;
-+	struct qcom_cpucp_mbox_controller *controllers;
-+	u64 chan_users[MAX_SUPPORTED_CHANNELS];
-+	void __iomem *rx_base;
-+	// lock for shared RX
-+	spinlock_t lock;
-+};
+ #include <dt-bindings/interrupt-controller/arm-gic.h>
++#include <dt-bindings/mailbox/qcom-cpucp.h>
  
- static irqreturn_t qcom_cpucp_mbox_irq_fn(int irq, void *data)
- {
- 	struct qcom_cpucp_mbox *cpucp = data;
- 	u64 status;
--	int i;
-+	u64 val;
-+	int i, j;
-+	bool is_owning = false, is_handled = false, is_channel_handled = false;
-+	struct qcom_cpucp_mbox_controller *controller;
-+	struct mbox_chan *chan;
+ / {
+ 	interrupt-parent = <&intc>;
+@@ -351,9 +352,9 @@ scm {
  
- 	status = readq(cpucp->rx_base + APSS_CPUCP_RX_MBOX_STAT);
+ 		pdp_scmi: scmi {
+ 			compatible = "arm,scmi";
+-			mboxes = <&pdp0_mbox 0>,
+-				 <&pdp0_mbox 11>,
+-				 <&pdp0_mbox 1>;
++			mboxes = <&pdp0_mbox QCOM_CPUCP_MBOX_CHAN(0, 0)>,
++				 <&pdp0_mbox QCOM_CPUCP_MBOX_CHAN(0, 11)>,
++				 <&pdp0_mbox QCOM_CPUCP_MBOX_CHAN(0, 1)>;
+ 			mbox-names = "tx",
+ 				     "tx_reply",
+ 				     "rx";
+diff --git a/arch/arm64/boot/dts/qcom/sm8750.dtsi b/arch/arm64/boot/dts/qcom/sm8750.dtsi
+index cf947acc5760..bd868b53fcb7 100644
+--- a/arch/arm64/boot/dts/qcom/sm8750.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm8750.dtsi
+@@ -19,6 +19,7 @@
+ #include <dt-bindings/interconnect/qcom,icc.h>
+ #include <dt-bindings/interconnect/qcom,sm8750-rpmh.h>
+ #include <dt-bindings/interrupt-controller/arm-gic.h>
++#include <dt-bindings/mailbox/qcom-cpucp.h>
+ #include <dt-bindings/mailbox/qcom-ipcc.h>
+ #include <dt-bindings/phy/phy-qcom-qmp.h>
+ #include <dt-bindings/power/qcom,rpmhpd.h>
+@@ -225,7 +226,8 @@ scm: scm {
  
--	for_each_set_bit(i, (unsigned long *)&status, cpucp->mbox.num_chans) {
--		u64 val = readq(cpucp->rx_base + APSS_CPUCP_RX_MBOX_CMD(i));
--		struct mbox_chan *chan = &cpucp->chans[i];
--		struct mbox_client *cl;
--		unsigned long flags;
--
--		/*
--		 * Provide mutual exclusion with changes to chan->cl.
--		 * Save cl locally and clear the HW interrupt inside the lock,
--		 * then invoke mbox_chan_received_data() outside the lock to
--		 * avoid a PREEMPT_RT self-deadlock: mbox_chan_received_data()
--		 * can call back into mbox_send_message() via scmi_rx_callback()
--		 * -> mailbox_clear_channel(), which re-acquires chan->lock
--		 * (converted to an rt_spinlock under PREEMPT_RT).
--		 */
--		spin_lock_irqsave(&chan->lock, flags);
--		cl = chan->cl;
--		writeq(BIT(i), cpucp->rx_base + APSS_CPUCP_RX_MBOX_CLEAR);
--		spin_unlock_irqrestore(&chan->lock, flags);
--
--		if (cl)
--			mbox_chan_received_data(chan, &val);
-+	for_each_set_bit(i, (unsigned long *)&status, MAX_SUPPORTED_CHANNELS) {
-+		is_channel_handled = false;
-+		for (j = 0; j < cpucp->num_controllers; j++) {
-+			unsigned long flags;
-+			struct mbox_client *cl;
-+
-+			controller = &cpucp->controllers[j];
-+			spin_lock_irqsave(&cpucp->lock, flags);
-+			is_owning = controller->chan_mask & BIT_ULL(i);
-+			spin_unlock_irqrestore(&cpucp->lock, flags);
-+			if (!is_owning)
-+				continue;
-+
-+			if (!is_channel_handled) {
-+				val = readq(cpucp->rx_base + APSS_CPUCP_RX_MBOX_CMD(i));
-+				writeq(BIT_ULL(i),
-+				       cpucp->rx_base + APSS_CPUCP_RX_MBOX_CLEAR);
-+				is_channel_handled = true;
-+				is_handled = true;
-+			}
-+
-+			chan = &controller->chans[i];
-+
-+			spin_lock_irqsave(&chan->lock, flags);
-+			cl = chan->cl;
-+			spin_unlock_irqrestore(&chan->lock, flags);
-+
-+			if (cl)
-+				mbox_chan_received_data(chan, &val);
-+		}
- 	}
--
--	return IRQ_HANDLED;
-+	return is_handled ? IRQ_HANDLED : IRQ_NONE;
- }
+ 		scmi {
+ 			compatible = "arm,scmi";
+-			mboxes = <&cpucp_mbox 0>, <&cpucp_mbox 2>;
++			mboxes = <&cpucp_mbox QCOM_CPUCP_MBOX_CHAN(0, 0)>,
++				 <&cpucp_mbox QCOM_CPUCP_MBOX_CHAN(0, 2)>;
+ 			mbox-names = "tx", "rx";
+ 			shmem = <&cpu_scp_lpri0>, <&cpu_scp_lpri1>;
  
--static int qcom_cpucp_mbox_startup(struct mbox_chan *chan)
-+static inline int channel_number(struct mbox_chan *chan)
- {
--	struct qcom_cpucp_mbox *cpucp = container_of(chan->mbox, struct qcom_cpucp_mbox, mbox);
--	unsigned long chan_id = channel_number(chan);
--	u64 val;
--
--	val = readq(cpucp->rx_base + APSS_CPUCP_RX_MBOX_EN);
--	val |= BIT(chan_id);
--	writeq(val, cpucp->rx_base + APSS_CPUCP_RX_MBOX_EN);
--
--	return 0;
-+	return chan - chan->mbox->chans;
- }
- 
--static void qcom_cpucp_mbox_shutdown(struct mbox_chan *chan)
-+static int qcom_cpucp_mbox_startup(struct mbox_chan *chan)
- {
--	struct qcom_cpucp_mbox *cpucp = container_of(chan->mbox, struct qcom_cpucp_mbox, mbox);
--	unsigned long chan_id = channel_number(chan);
--	u64 val;
-+	struct qcom_cpucp_mbox_controller *controller =
-+		container_of(chan->mbox, struct qcom_cpucp_mbox_controller, mbox);
-+	u64 val, chan_num;
-+	unsigned long flags;
-+
-+	chan_num = channel_number(chan);
-+	spin_lock_irqsave(&controller->parent->lock, flags);
-+	val = readq(controller->rx_base + APSS_CPUCP_RX_MBOX_EN);
-+	val |= BIT_ULL(chan_num);
-+	writeq(val, controller->rx_base + APSS_CPUCP_RX_MBOX_EN);
-+	controller->parent->chan_users[chan_num]++;
-+	controller->chan_mask |= BIT_ULL(chan_num);
-+	spin_unlock_irqrestore(&controller->parent->lock, flags);
- 
--	val = readq(cpucp->rx_base + APSS_CPUCP_RX_MBOX_EN);
--	val &= ~BIT(chan_id);
--	writeq(val, cpucp->rx_base + APSS_CPUCP_RX_MBOX_EN);
-+	return 0;
- }
- 
- static int qcom_cpucp_mbox_send_data(struct mbox_chan *chan, void *data)
- {
--	struct qcom_cpucp_mbox *cpucp = container_of(chan->mbox, struct qcom_cpucp_mbox, mbox);
--	unsigned long chan_id = channel_number(chan);
--	u32 *val = data;
-+	struct qcom_cpucp_mbox_controller *controller =
-+		container_of(chan->mbox, struct qcom_cpucp_mbox_controller, mbox);
-+	u64 chan_num;
-+	u32 *val;
- 
-+	chan_num = channel_number(chan);
-+	val = data;
- 	/*
- 	 * mailbox_clear_channel() calls mbox_send_message() with NULL data to
- 	 * signal the remote side that the channel has been cleared.  Nothing
-@@ -125,11 +161,58 @@ static int qcom_cpucp_mbox_send_data(struct mbox_chan *chan, void *data)
- 	if (!val)
- 		return 0;
- 
--	writel(*val, cpucp->tx_base + APSS_CPUCP_TX_MBOX_CMD(chan_id) + APSS_CPUCP_MBOX_CMD_OFF);
-+	writel(*val,
-+	       controller->tx_base + APSS_CPUCP_TX_MBOX_CMD(chan_num) +
-+	       APSS_CPUCP_MBOX_CMD_OFF);
- 
- 	return 0;
- }
- 
-+static void qcom_cpucp_mbox_shutdown(struct mbox_chan *chan)
-+{
-+	struct qcom_cpucp_mbox_controller *controller =
-+		container_of(chan->mbox, struct qcom_cpucp_mbox_controller, mbox);
-+	u64 val, chan_num;
-+	unsigned long flags;
-+
-+	chan_num = channel_number(chan);
-+	spin_lock_irqsave(&controller->parent->lock, flags);
-+	val = readq(controller->rx_base + APSS_CPUCP_RX_MBOX_EN);
-+	if (WARN_ON_ONCE(!controller->parent->chan_users[chan_num])) {
-+		spin_unlock_irqrestore(&controller->parent->lock, flags);
-+		return;
-+	}
-+	controller->parent->chan_users[chan_num]--;
-+	controller->chan_mask &= ~BIT_ULL(chan_num);
-+	if (val & BIT_ULL(chan_num) &&
-+	    controller->parent->chan_users[chan_num] == 0) {
-+		val &= ~BIT_ULL(chan_num);
-+		writeq(val, controller->rx_base + APSS_CPUCP_RX_MBOX_EN);
-+	}
-+	spin_unlock_irqrestore(&controller->parent->lock, flags);
-+}
-+
-+static struct mbox_chan *
-+qcom_cpucp_mbox_of_xlate(struct mbox_controller *mbox,
-+			 const struct of_phandle_args *sp)
-+{
-+	struct qcom_cpucp_mbox_controller *controller =
-+		container_of(mbox, struct qcom_cpucp_mbox_controller, mbox);
-+	u32 region_num, chan_num;
-+
-+	if (sp->args_count != 1)
-+		return ERR_PTR(-EINVAL);
-+
-+	region_num = sp->args[0] >> QCOM_CPUCP_MBOX_REGION_SHIFT;
-+	chan_num = sp->args[0] & QCOM_CPUCP_MBOX_CHAN_MASK;
-+	if (region_num >= controller->parent->num_controllers ||
-+	    region_num != controller - controller->parent->controllers ||
-+	    chan_num >= mbox->num_chans)
-+		return ERR_PTR(-EINVAL);
-+
-+	return &controller->chans[chan_num];
-+}
-+
- static const struct mbox_chan_ops qcom_cpucp_mbox_chan_ops = {
- 	.startup = qcom_cpucp_mbox_startup,
- 	.send_data = qcom_cpucp_mbox_send_data,
-@@ -141,7 +224,8 @@ static int qcom_cpucp_mbox_probe(struct platform_device *pdev)
- 	const struct qcom_cpucp_mbox_data *data;
- 	struct device *dev = &pdev->dev;
- 	struct qcom_cpucp_mbox *cpucp;
--	struct mbox_controller *mbox;
-+	struct resource *res;
-+	struct qcom_cpucp_mbox_controller *controller;
- 	int irq, ret;
- 
- 	data = of_device_get_match_data(dev);
-@@ -151,18 +235,37 @@ static int qcom_cpucp_mbox_probe(struct platform_device *pdev)
- 	cpucp = devm_kzalloc(dev, sizeof(*cpucp), GFP_KERNEL);
- 	if (!cpucp)
- 		return -ENOMEM;
-+	spin_lock_init(&cpucp->lock);
- 
--	cpucp->chans = devm_kcalloc(dev, data->num_chans, sizeof(*cpucp->chans), GFP_KERNEL);
--	if (!cpucp->chans)
--		return -ENOMEM;
-+	if (pdev->num_resources < 2)
-+		return dev_err_probe(dev, -EINVAL,
-+				     "need at least 2 regs, %u given",
-+				     pdev->num_resources);
- 
--	cpucp->rx_base = devm_of_iomap(dev, dev->of_node, 0, NULL);
--	if (IS_ERR(cpucp->rx_base))
--		return PTR_ERR(cpucp->rx_base);
-+	cpucp->num_controllers = pdev->num_resources - 1;
- 
--	cpucp->tx_base = devm_of_iomap(dev, dev->of_node, 1, NULL);
--	if (IS_ERR(cpucp->tx_base))
--		return PTR_ERR(cpucp->tx_base);
-+	cpucp->controllers =
-+		devm_kcalloc(dev, cpucp->num_controllers,
-+			     sizeof(struct qcom_cpucp_mbox_controller),
-+			     GFP_KERNEL);
-+
-+	if (!cpucp->controllers)
-+		return -ENOMEM;
-+
-+	for (u64 i = 0; i < pdev->num_resources; i++) {
-+		res = platform_get_resource(pdev, IORESOURCE_MEM, i);
-+		if (!res)
-+			return -EINVAL;
-+		if (i == 0) {
-+			cpucp->rx_base = devm_ioremap_resource(dev, res);
-+			if (IS_ERR(cpucp->rx_base))
-+				return PTR_ERR(cpucp->rx_base);
-+		} else {
-+			cpucp->controllers[i - 1].tx_base = devm_ioremap_resource(dev, res);
-+			if (IS_ERR(cpucp->controllers[i - 1].tx_base))
-+				return PTR_ERR(cpucp->controllers[i - 1].tx_base);
-+		}
-+	}
- 
- 	writeq(0, cpucp->rx_base + APSS_CPUCP_RX_MBOX_EN);
- 	writeq(0, cpucp->rx_base + APSS_CPUCP_RX_MBOX_CLEAR);
-@@ -173,21 +276,35 @@ static int qcom_cpucp_mbox_probe(struct platform_device *pdev)
- 		return irq;
- 
- 	ret = devm_request_irq(dev, irq, qcom_cpucp_mbox_irq_fn,
--			       IRQF_TRIGGER_HIGH | IRQF_NO_SUSPEND, "apss_cpucp_mbox", cpucp);
-+			       IRQF_TRIGGER_HIGH | IRQF_NO_SUSPEND,
-+			       "apss_cpucp_mbox", cpucp);
- 	if (ret < 0)
--		return ret;
--
--	writeq(APSS_CPUCP_RX_MBOX_CMD_MASK, cpucp->rx_base + APSS_CPUCP_RX_MBOX_MAP);
--
--	mbox = &cpucp->mbox;
--	mbox->dev = dev;
--	mbox->num_chans = data->num_chans;
--	mbox->chans = cpucp->chans;
--	mbox->ops = &qcom_cpucp_mbox_chan_ops;
--
--	ret = devm_mbox_controller_register(dev, mbox);
--	if (ret)
--		return dev_err_probe(dev, ret, "Failed to create mailbox\n");
-+		return dev_err_probe(dev, ret, "Failed to register irq: %d\n",
-+				     irq);
-+
-+	writeq(APSS_CPUCP_RX_MBOX_CMD_MASK,
-+	       cpucp->rx_base + APSS_CPUCP_RX_MBOX_MAP);
-+
-+	for (u64 i = 0; i < cpucp->num_controllers; i++) {
-+		controller = &cpucp->controllers[i];
-+		controller->parent = cpucp;
-+		controller->chans = devm_kcalloc(dev, data->num_chans,
-+						 sizeof(*controller->chans),
-+						 GFP_KERNEL);
-+		if (!controller->chans)
-+			return -ENOMEM;
-+		controller->rx_base = cpucp->rx_base;
-+		controller->mbox.dev = dev;
-+		controller->mbox.num_chans = data->num_chans;
-+		controller->mbox.chans = controller->chans;
-+		controller->mbox.ops = &qcom_cpucp_mbox_chan_ops;
-+		controller->mbox.of_xlate = qcom_cpucp_mbox_of_xlate;
-+
-+		ret = devm_mbox_controller_register(dev, &controller->mbox);
-+		if (ret)
-+			return dev_err_probe(dev, ret,
-+					     "Failed to create mailbox\n");
-+	}
- 
- 	return 0;
- }
 
 -- 
 2.43.0
