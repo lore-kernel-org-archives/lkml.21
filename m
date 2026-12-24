@@ -1,57 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.224.83.191
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798118447;
-	b=kgISTyOiWKQxca+Rs4RjQZHaGZzg15I67TKb5GdPlM/gC7ktm/Efi/bCh6Ts7Fjymi7h
-	 POZM+2VuZmAwoUx+e4yVLqJ9k1vUhGuJQRtAua7Bc2lx/n1E3Jc4owCTSTKdReqAbmkrC
-	 seI6N03JXTbvtH49/xRC1rs+iT99LJd72E8tD6eDEJnWFLz2gCFKzmir2j2JXZnhhYbxg
-	 dOJvt59FtCFSLVj2z61EYugPvqcaJbqyoAFPFUDi41DNcSeo8Lj5ltvrS58LeOIFqED4a
-	 a3AGzRDKA8pVTQZeX9voygINDbYl9yJ4ZCn3j/oSuZYLpEBIQYeUWXrQPmY6+eq66Xw==
+	t=1798118449;
+	b=jb3b7shXmimzJq0Gzb2HoavCuF2ZQuaxH8u500qniBYY7TNDkIDZIN9Dc1fvkyzpbp85
+	 jAbzjeBw3sRaccgKlStUvls6de/qmLezCsBf14xWMD11/lHlpoPnQEj4FOIv+r29VjFvH
+	 9fxjpJOEkh5YVIX6VpQ1O3+PDlVumMu+LmYC1GAHLbHcUEHrYy1wfQAJE+gPoYaVCllXA
+	 1d7bZesTOZbrXbZOXUI5lt5ZkI96qOKnMtsnQouCzN2unzkkaY/+mcXDoZMfkNCWQkWqB
+	 lc6p95alIloR5awwQiVpuxIvjP0bgJDhY7NVQulryZx6l70tRmQFUk+BAOqhLiVihow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798118447;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=km6R2Dakjz8SF93w8Bkx4PVQdGVg8on73hcYK27PGY8=;
-	b=ovIRQB3jrZAicsYekU3BXj70fj6La5HVUMOyhHqx6Peu9VjXSacQEdThPZEdK4kSFSuN
-	 r6YEsE2KH0i3yINmyXBB554G5EDhjSeodPqTm1KBByHbuvpYeDsFQleettEE/fsDqJJBV
-	 OhulcupkfSDLPo+qCi6aA6PrhddvObfYyrUzHoZ6MKYL3DkFsTnT8XPCcqdxwZWhyeZOT
-	 mdbsjH8UsPAPYX6E8xEAEKEU4lc8RT9RoJznFdFEXMIbS79qMQDAUDyttH5EWPk85djiv
-	 Kb1hkvEMRs/O9LchAYtRIAaaJmErdFq255BMehHNN7bksgNewBS491oXkoRGUYqdLfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798118449;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=V/XqIe7vqy1huXjkY4/MlWxpQeJQQX4EUWJ19A01ngk=;
+	b=KK2tzvAYvHRMiEmCV4Mt/rh321hkAj5AyQVvIrKN5UFCzogNNOkuX2ofyGBQREQwgMMJ
+	 1UZ0rmWRHWxVb3DFzYXjmmVgFmNHCWS5e/qZwBZyMOqbR9Y2Yr4IL/nIy26XbBe3YVbDT
+	 cDLA/AN6/OH90HADc+4jwIsX9PqOFyv5cRjEIxxQd/XjrP/Emavv37PxTezfIdPhkNECP
+	 Y2UTH5bDTz5qZn/qQ33k1XMek5EHszTcHUrC9VHuQMR0VGwYLtf401l24Nzn5pZb0IEYa
+	 MWvF80Rr8PQFRP/Sf7OGMkPZDm4S+FiIjwE+y4wzbxUhtKM3Jps7oEx+ax3Shn86vuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m11gnbRf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=leap-io-kernel.com;
+	spf=pass smtp.mailfrom=leap-io-kernel.com;
+	dkim=pass header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b=KyGZVNnk;
+	arc=none smtp.remote-ip=156.224.83.191
+Received: from mail-m83191.xmail.ntesmail.com (mail-m83191.xmail.ntesmail.com [156.224.83.191])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A87DE606A31F;
-	Thu, 24 Dec 2026 13:20:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC3C8606A31A;
+	Thu, 24 Dec 2026 13:20:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC3C8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leap-io-kernel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leap-io-kernel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m11gnbRf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB9A21F000D9;
-	Thu, 24 Dec 2026 13:20:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798118447;
-	bh=km6R2Dakjz8SF93w8Bkx4PVQdGVg8on73hcYK27PGY8=;
-	h=From:To:Cc:Subject:Date;
-	b=m11gnbRfTbqhMd5rQthITEQQsG3abDRpfsSUAreL6+iigBpEsoOb9F/c+EBH8ugvU
-	 YStZDiVKxY6yT5h40c4wJ/daXiTtEDjVej5RuO6CQtJ2z3y/MjQxHgJFEuCcpZmONO
-	 S+/rmO/VwAJ+2kAFPCeJzLyQftMoDQZO3qpzQSv4F7cbIUNiEy7JFs8/7Lh1VIXGgw
-	 bnsmdFcE2l9veaq7WPTtU5yfVnmeWoKLR94h/jKwpT13xZgHCDO1GcwuHeJTd5OPrx
-	 hlL0glAMSwzYl2aMCxFS25HSSAu0GwYjcWkxW7t3QoYKXosINVWKgthqiZOYMIcO68
-	 kSQQ9ses0DT4w==
-From: Pasha Tatashin <tatashin@kernel.org>
-To: akpm@linux-foundation.org,
-	pratyush@kernel.org,
-	rppt@kernel.org,
-	tatashin@kernel.org
-Cc: chris@chrisdown.name,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	liveupdate@lists.linux.dev
-Subject: [PATCH v2] mm/memfd_luo: snapshot the file position only at freeze time
-Date: Thu, 24 Dec 2026 08:20:44 -0500
-Message-ID: <20261224132044.879188-1-tatashin@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+	dkim=pass (2048-bit key, unprotected) header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b=KyGZVNnk
+Received: from [10.0.66.4] (unknown [222.130.22.242])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 722369a79;
+	Thu, 24 Dec 2026 21:20:35 +0800 (GMT+08:00)
+Message-ID: <ebb64b2b-cd69-4b07-8a03-a706ea356fb1@leap-io-kernel.com>
+Date: Thu, 24 Dec 2026 21:20:33 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,86 +48,148 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [BUG] scsi: leapraid: deadlock between adapter_reset_mutex and
+ leapraid_clean_active_fw_evt()
+To: Keqin Zhang <2024302183046@whu.edu.cn>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <179791928684.243262.12331260322423663305@whu.edu.cn>
+From: Dongdong Hao <doubled@leap-io-kernel.com>
+In-Reply-To: <179791928684.243262.12331260322423663305@whu.edu.cn>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2a835e96503aekunmc76d4f0f514891
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaT0xKVkodHR1JTUIfShhOTlYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkhLVUlJVUlPSVlXWRYaDxIVHRRZQVlPS0hVQk
+	JJTkpVSktLVUpCS0JZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=KyGZVNnkGPWp/NesEmhzauqKaCK/i5aEHZ2iZv68pkiZyNupsm/TBZd+WqzMezT2awTop9bJr5HunFJxTpI0d/hD+0FE6x9/zNS9VtR7pTpc3ssfS1l9Xu9IcAgKMtfJxtyQNTKwNooX5NgzJ8HBI2nRMJOqgk8XkrfJveZ8KqfOtGkUci8Bbf16m9nY4eZOdjYmXyCI8+WE2nWYmLCO4oHBMYKV8Cm81wuSEwqOuvwizkL+h7owh8FmWFKHBGcXh1QWUoaH13cbfNXvG7WpMpf6WTCsy8eLBxDRBhDCK+J3Uhpt3cLZww11WPQ1iRtw/pJFz1lqaI0A200PD3+G2g==; c=relaxed/relaxed; s=default; d=leap-io-kernel.com; v=1;
+	bh=V/XqIe7vqy1huXjkY4/MlWxpQeJQQX4EUWJ19A01ngk=;
+	h=date:mime-version:subject:message-id:from;
 
-Sashiko flagged an unlocked read of f_pos in memfd_luo_preserve().
-KCSAN confirmed races with concurrent lseek() in both
-memfd_luo_preserve() and memfd_luo_freeze().
+在 2026/12/22 14:01, Keqin Zhang 写道:
+> Hi,
+> 
+> During source inspection of Linux v7.4-rc4 (7cd8495c0f16), I noticed a
+> deadlock between adapter->reset_desc.adapter_reset_mutex in
+> leapraid_hard_reset_handler() and cancel_work_sync() in
+> leapraid_clean_active_fw_evt().
+> 
+> I am sending this as a bug report rather than a patch because simply
+> skipping cancel_work_sync() during hard reset allows active firmware
+> event work (including LEAPRAID_EVT_REMOVE_DEAD_DEV /
+> leapraid_hardreset_async_logic()) to run concurrently with controller
+> reset and topology scanning.
+> 
+> 1. Deadlock paths
+> -----------------
+> Thread A enters leapraid_hard_reset_handler()
+> (drivers/scsi/leapraid/leapraid_func.c:6689) and holds
+> adapter_reset_mutex across leapraid_clean_active_fw_evt():
+> 
+>   leapraid_hard_reset_handler()
+>   -> mutex_lock(&adapter->reset_desc.adapter_reset_mutex)
+>      (leapraid_func.c:6696)
+>   -> leapraid_clean_active_cmds() (leapraid_func.c:6743, :634)
+>     -> leapraid_clean_active_fw_evt()
+>        (leapraid_func.c:637, :3054)
+>       -> cancel_work_sync(&fw_evt->work)
+>          (leapraid_func.c:3071 on dequeued fw_evt, and
+>           leapraid_func.c:3086 on adapter->fw_evt_s.cur_evt)
+> 
+> Meanwhile, Thread B runs on the ordered workqueue
+> adapter->fw_evt_s.fw_evt_thread in leapraid_run_fw_evt_work()
+> (leapraid_func.c:2995) -> leapraid_fw_work() (leapraid_func.c:5112).
+> Any firmware event handler that calls leapraid_hard_reset_handler() on
+> command timeout or error recovery blocks on adapter_reset_mutex held by
+> Thread A.  For example:
+> 
+>   leapraid_run_fw_evt_work() (leapraid_func.c:2995)
+>   -> leapraid_fw_work() (leapraid_func.c:5112)
+>     -> leapraid_set_led() (leapraid_func.c:5151, :5039)
+>       -> leapraid_send_enc_cmd() (leapraid_func.c:5058, :4987)
+>         -> leapraid_hard_reset_handler() (leapraid_func.c:5030)
+>           -> mutex_lock(&adapter->reset_desc.adapter_reset_mutex)
+>              (leapraid_func.c:6696)
+> 
+> Two paths in leapraid_clean_active_fw_evt() trigger this deadlock:
+> 1) Lines 3077-3088 explicitly take adapter->fw_evt_s.cur_evt and call
+>    cancel_work_sync(&fw_evt->work) whenever cur_evt_task != current.
+>    When cur_evt is blocked on adapter_reset_mutex inside
+>    leapraid_hard_reset_handler(), Thread A deadlocks waiting for
+>    cur_evt to exit.
+> 2) Even for items on fw_evt_list, there is a window after
+>    fw_evt_thread starts executing leapraid_run_fw_evt_work() and before
+>    leapraid_fw_work() assigns cur_evt under fw_evt_lock (:5118-5121)
+>    where leapraid_next_fw_evt() (:3070) can dequeue fw_evt and call
+>    cancel_work_sync(&fw_evt->work) (:3071) on the active work item.
+> 
+> 2. Why a simple change is non-trivial
+> -------------------------------------
+> Skipping cancel_work_sync() on cur_evt during hard reset avoids waiting
+> for a blocked event worker, but if cur_evt is already executing
+> LEAPRAID_EVT_REMOVE_DEAD_DEV -> leapraid_hardreset_async_logic()
+> (leapraid_func.c:5146, :4969) or another topology/device event, it
+> would continue mutating sas_dev_list / raid_volume_list and
+> shost_recover_async concurrently with leapraid_hard_reset_handler()'s
+> post-reset topology rebuild (:6757-6766).  Conversely, checking
+> shost_recovering before acquiring adapter_reset_mutex in
+> leapraid_hard_reset_handler() introduces a TOCTOU race and breaks
+> callers that rely on adapter_reset_mutex to wait for the active reset
+> to finish.
+> 
+> 3. Possible fix directions
+> --------------------------
+> 1) Avoid calling leapraid_hard_reset_handler() synchronously from
+>    fw_evt_thread (for example, queue an async reset request or bail out
+>    when shost_recovering is already set and let the active reset finish
+>    cleaning up), or
+> 2) During reset (as opposed to remove/shutdown where host_removing is
+>    set and adapter_reset_mutex is not held), use non-blocking
+>    cancel_work() on queued items and coordinate cur_evt completion
+>    (especially LEAPRAID_EVT_REMOVE_DEAD_DEV) outside
+>    adapter_reset_mutex.
+> 
+> I have not reproduced this on hardware; it was found by code inspection
+> against v7.4-rc4.  Maintainer guidance on the preferred synchronization
+> design would be appreciated.
+> 
+> Thanks.
 
-Drop the redundant snapshot in memfd_luo_preserve(), since
-memfd_luo_freeze() always saves the position before handover.
+Hi Keqin,
 
-Userspace can still access the memfd during freeze. Taking f_pos_lock
-would not exclude all position updates, as sendfile(), splice() and
-copy_file_range() can update f_pos without taking that lock. Waiting
-for the lock could also stall kexec behind an ongoing I/O operation.
+Thanks for the detailed report.
 
-Use data_race(READ_ONCE()) to take a best-effort snapshot without
-blocking or failing the update. Userspace must quiesce operations
-that change the file position before freeze if it needs an exact
-offset.
+We had also noticed this potential deadlock in leapraid while
+looking into similar issues in mpt3sas discussed on the mailing
+list.
 
-Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
-Reviewed-by: Chris Down <chris@chrisdown.name>
-Tested-by: Chris Down <chris@chrisdown.name>
----
-v2:
-- Document that userspace must quiesce file position updates before
-  freeze for an exact offset (Mike Rapoport).
-- Add Reviewed-by and Tested-by tags from Chris Down.
+The key observation here is that the deadlock involves two
+concurrent hard reset requests, one from the firmware event
+worker and the other from a different execution context.
 
- mm/memfd_luo.c | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+We have carefully considered both approaches you suggested.
+However, both would introduce additional complexity into the
+existing reset and recovery paths.
 
-diff --git a/mm/memfd_luo.c b/mm/memfd_luo.c
-index b8b995f65e8c..1ff63bfb7334 100644
---- a/mm/memfd_luo.c
-+++ b/mm/memfd_luo.c
-@@ -43,8 +43,10 @@
-  *   allocating pages for them during preservation.
-  *
-  * File Position
-- *   The current file position is preserved, allowing applications to continue
-- *   reading/writing from their last position.
-+ *   The file position is snapshotted at freeze time, allowing applications to
-+ *   continue reading/writing from their last position. Userspace must quiesce
-+ *   operations that change the file position before freeze if it needs an
-+ *   exact offset.
-  *
-  * File Status Flags
-  *   memfds are always opened with ``O_RDWR`` and ``O_LARGEFILE``. This property
-@@ -84,6 +86,7 @@
- #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
- 
- #include <linux/bits.h>
-+#include <linux/compiler.h>
- #include <linux/err.h>
- #include <linux/file.h>
- #include <linux/io.h>
-@@ -387,7 +390,6 @@ static int memfd_luo_preserve(struct liveupdate_file_op_args *args)
- 		goto err_free_ser;
- 	}
- 
--	ser->pos = args->file->f_pos;
- 	inode_size = i_size_read(inode);
- 
- 	ser->size = inode_size;
-@@ -423,11 +425,8 @@ static int memfd_luo_freeze(struct liveupdate_file_op_args *args)
- 
- 	ser = phys_to_virt(args->serialized_data);
- 
--	/*
--	 * The pos might have changed since prepare. Everything else stays the
--	 * same.
--	 */
--	ser->pos = args->file->f_pos;
-+	/* Userspace must quiesce f_pos updates for an exact snapshot. */
-+	ser->pos = data_race(READ_ONCE(args->file->f_pos));
- 
- 	return 0;
- }
+We believe that hard reset requests from the firmware event
+worker should always yield to an ongoing reset initiated by
+another thread.
 
-base-commit: 507b1167dcd868ab7ad0fdb92051a723aa4bb44d
--- 
-2.98.0.rc2.307.g244b56dba8-goog
+Specifically, we would use mutex_trylock() only when
+leapraid_hard_reset_handler() is called from the firmware event
+worker, while retaining the existing mutex_lock() behavior for
+all other callers.
 
+This approach should break the circular dependency while
+preserving the existing reset serialization and synchronous
+firmware event cleanup.
+
+Further comments and suggestions are welcome.
+
+Thanks,
+Dongdong
