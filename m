@@ -1,86 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.107
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798074652;
-	b=3kDKNXUcjokNblslr3GjdZ6ICJpA+kUr5X5UKGtYCU6KZxYvsnlk6zeOY2NrDuBx4UNX
-	 nbObsr5n59NKye/L8An8JXIit/0rAuDidEw+PQFXGqUntKEilb26M1jMtfIA9nSq8CPfc
-	 nbB6HLMVvS6gwb6FIOjhIQDEYTD5KGLt5dOjoBpa1d4Ia8MlC3wlz65whJo3qh/FbYYWb
-	 OWpaEbgzu8r/TApITCWCd9BV64h10y7xTuffILHu2ZcyP0aMkQhDfxgW155RiN/JJYO60
-	 nFC9vRWOqCx+OhrcaiBz14rSrIinVi3rZG657KsxycJLcM64y5pbaE9ZwMwQ4M+yLQg==
+	t=1798074851;
+	b=xD+d8bu7JnCqAN2wVYoulEy7I48djUbyDHR/qZNnr6s1Vn5+zaMY/vYYheKMYqplCM6p
+	 /gW5hd9oluYEHRnoD3EpKZjIegMcuqpmTQmaCvV8JTS3wXiEhc+HpTpEqheWAfSemVXDX
+	 1QP4VwLbkoMoNR3NoI3EVCMwkiaSAqDBBFMeuCN32slPoAXHSWHCH+xwiT/Y7NaElny/0
+	 SBXsMmdMqyuv7lEoR4vl9A0KdCr4cb5VVioNP0tDY9ulhZ+X0EHdgS6uVz7dgjWrg5tEJ
+	 pyarwGKatd1zKavfy6MBvF9XCRp0WVJQq+X8rhSvU1w5j1p7/cFxG2E3qyb0qyT0WGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798074652;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=XxkLBWYVHijeO4JMbIESaAmsQJbXCTNXwpcoI4jALYk=;
-	b=ZSB1iG5BSWSviP1ZLb44ZjvonP8HQfrsndoeUjYws/pOCBpLjKp+EwFzZoxDVimrcjum
-	 hWaTd8xJwd3vzl4wnvQYce40BB67BBMRe6SwT71zhtYMXAxUlTP1Mg3VjL/SA1eocM+xB
-	 hvEtw9hhctvuxeyZST4lCg92AHiQdqkkKZlMY5g64WeJF6CcINxRRICF7Wqo6IngXJAP5
-	 t4n1ipMFBh4qZ6mbYsZnE68lDLdmtwhAAIl4lh+lZe9g4aJBhg5y+omMne3be16lDduHs
-	 rlre+LH1UiTHxuWVA9+Ce85aSXj5+yOQfrmowKnjXNBHn+NJ/wxVhcARGsc1mT86X5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798074851;
+	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-Coremail-Antispam;
+	bh=LSy/YMgI0c5XRHl0h6bIH2C495N3p65dh3pZf+ZNt7M=;
+	b=aCm1bJthA0FrIIwZMSZ1v3/UH8pkau8Rf/6ASdT4Tv6yTr81cS+cf4ptWgGwTwzYizy0
+	 fNwY2tfTAhdf65BhIDi6tKMDxwKn644mXz/ivp8yy7+NSkLFOZzoscgdVUrJTOZ9/EIUC
+	 YX3/rkWPjG2DdaXyoy/HlGt42pZzQDxQuX3+sTHpBByg+q5CCzMnZsnpgbybIQh7wcTkJ
+	 iiJWenwaAezB7r67h4Kf8f8n2Kj0ZHp9lu18ECgnsv2yRTEwLY8K1UvB/P4EwYiKJcnhD
+	 58Kc8I8nB8NG+PAg+YP/bSajP5Vt612KBZJ6kGUMZ98U/T2rIp5KOc9y6fxg8m6b4mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TqimKP9w;
-	arc=none smtp.remote-ip=95.215.58.107
-Received: from out-107.mta1.migadu.com (out-107.mta1.migadu.com [95.215.58.107])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3665E606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 01:10:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3665E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TqimKP9w
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=j2R+SVQoyGZwVFe55TY0/RpTjTzZmeUsP/p+R3P5K80=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798074649; v=1; x=1798679449;
- b=TqimKP9w0J3luXPtv6FOaZkJsLS/IWR9YTm8yKGNsoaC6JrwGdJyucriXgMsfytjL73N5GEl
- /TrPB27EgrlbmxVy/qHVvxlCuYJztQkupMyf87ShmWWzQeYFrtOWzjk9Pgi2aw8s0h2szOLL0+X
- sKs8g+JKYkNSZdctzTsVeDL0=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 884f61a990a29aba;
-	Thu, 24 Dec 2026 01:10:47 +0000
-X-Mizu-Trace-ID: 884f61a990a29aba
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 24 Dec 2026 09:10:36 +0800
-From: Baoquan He <baoquan.he@linux.dev>
-To: Barry Song <baohua@kernel.org>, Kairui Song <ryncsn@gmail.com>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
-	Chuanhua Han <hanchuanhua802@gmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
-	Chuanhua Han <hanchuanhua@xiaomi.com>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	Michal Hocko <mhocko@kernel.org>, Pedro Falcato <pfalcato@suse.de>,
-	Jann Horn <jannh@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
-	Matthew Wilcox <willy@infradead.org>, Yu Zhao <yuzhao@google.com>,
-	Kalesh Singh <kaleshsingh@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ridong Chen <ridong.chen@linux.dev>,
-	Zicheng Wang <wangzicheng@honor.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v2 0/4] mm/mglru: walk page tables under per-VMA locks
-Message-ID: <ayxxDHnnPA-H9fDY@fedora>
-References: <20261217120221.4124777-1-hanchuanhua802@gmail.com>
- <9afaa6b5-851f-4df9-960c-7499ec84f885@kernel.org>
- <ayPzHjoPXMe8kEgT@KASONG-MC4>
- <CAGsJ_4zFXUzM2Y1y-eNYvRTBJYHmdoe2+g6+ukUXFm6Bnz3vxA@mail.gmail.com>
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E2017606A31F;
+	Thu, 24 Dec 2026 01:14:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2017606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [10.40.46.54])
+	by gateway (Coremail) with SMTP id _____8CxPNDacSxrMLYrAA--.12493S3;
+	Thu, 24 Dec 2026 09:14:02 +0800 (CST)
+Received: from [127.0.0.1] (unknown [127.0.0.1])
+	by front1 (Coremail) with SMTP id qMiowJCxf8_XcSxrwvJAAA--.64860S2;
+	Thu, 24 Dec 2026 09:14:00 +0800 (CST)
+Message-ID: <ceacfb3d-c456-430a-a9c0-c952cea1717a@loongson.cn>
+Date: Thu, 24 Dec 2026 09:15:41 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,73 +45,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] LoongArch: KVM: Remove lock parameter from
+ kvm_flush_range()
+To: Tao Cui <cui.tao@linux.dev>, Huacai Chen <chenhuacai@kernel.org>
+Cc: WANG Xuerui <kernel@xen0n.name>, kvm@vger.kernel.org,
+ loongarch@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261222114329.2019762-1-maobibo@loongson.cn>
+ <78ed457a-ae2c-4e07-b409-3294d5b8e748@linux.dev>
+Content-Language: en-US
+From: Bibo Mao <maobibo@loongson.cn>
+In-Reply-To: <78ed457a-ae2c-4e07-b409-3294d5b8e748@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAGsJ_4zFXUzM2Y1y-eNYvRTBJYHmdoe2+g6+ukUXFm6Bnz3vxA@mail.gmail.com>
+X-CM-TRANSID:qMiowJCxf8_XcSxrwvJAAA--.64860S2
+X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
+X-Coremail-Antispam: 1Uk129KBj93XoW7KF48Zw43XryDJry3XFy7Jwc_yoW8GF4kpF
+	Z8XFn8Ar4kC3s29w1jkw4xJFyxWw4DWF18A3WrGa97ArW5XF1kWFW7Gr4SkrnFqrn3Wa12
+	va43tr95urWFvFXCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUyCb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
+	Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I
+	8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17McIj6I8E87Iv67AK
+	xVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41l42xK82IYc2Ij64vIr4
+	1l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK
+	67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI
+	8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAv
+	wI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14
+	v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07j1WlkUUUUU=
 
-On 12/23/26 at 06:34pm, Barry Song wrote:
-> On Wed, Dec 23, 2026 at 12:25 AM Kairui Song <ryncsn@gmail.com> wrote:
-> >
-> > On Thu, Dec 17, 2026 at 03:21:20PM +0800, David Hildenbrand (Arm) wrote:
-> > > > Series layout> =============
-> > > >
-> > > >  1.   Preparation, no functional change: should_skip_vma() takes the
-> > > >       VMA and the walk, so that the new walk can call it directly.
-> > > >
-> > > >  2.   Walk each mm under per-VMA locks instead of mmap_lock.
-> > > >
-> > > >  3.   Keep the PTE lock across a handoff at the PTE level, instead of
-> > > >       dropping and retaking it for each VMA in the table.
-> > > >
-> > >
-> > > There is a lot of hand-crafted VMA lookup+walking code in there that makes me a
-> > > bit uneasy.
-> > >
-> > > Does it really make sense that vmscan.c implements all that itself?
-> > >
-> > > I mean walk_trylock_next_vma, walk_mm_per_vma and get_next_vma_rcu.
-> > >
-> > > From a quick glimpse this is open-coding too much in vmscan.c
-> > >
-> > > VMA (lock) maintainers, please have a look if/how it should be done cleanly.
-> > >
-> > >
-> > > Last but not least, it was raised in the past that we don't want to make MGLRU
-> > > ever more special. What's the plan here?
-> >
-> > What I have in mind is, for the page table walking part, it can be
-> > merged into the generic walker, and optimize the generic walker instead,
-> > so others can benefit too, while de-bloating the code. I had a try locally
-> > and it worked fine, with even better performance for some cases, while
-> > removing the burden of re-implementing page table walking in vmscan.c
-> > competely.
-> >
-> > Once mentioned this somewhere but not every one reads every lore
-> > discussion...
-> >
-> > https://lore.kernel.org/all/CAMgjq7DzLFcznTqVaRneoN+qa9StPTvcBwHMdLM52ZbfZ-ffEQ@mail.gmail.com/
-> >
-> > But I think it better be done after the recent cross memcg promotion
-> > from Barry and PUD filter from Baoquan, there will be a lot of conflicts
-> > with them, and the implementation may have to change a bit after that
-> > two series.
-> >
-> > Also add Barry, Baoquan here, how do you think?
-> 
-> Hi Kairui,
-> 
-> From my side, feel free to post the RFC without taking cross-memcg
-> aging into account for now. As for the PUD filter, I'd also like
-> to hear Baoquan's thoughts on this.
-> 
-> How to sequence these patchsets is a separate issue, but I'd be
-> really glad to see your patchset early to get a better understanding
-> of the full picture.
 
-Thank both. I agree with Barry that RFC is welcome, For pud filter,
-I can quickly post v7 according to discussion with Barry. I planned
-to post it after 7.5 merge window being closed. I can post it soon, or
-carry Kairui's patch and rebase pud filter patches on top. Both is fine,
-not sure how the conflicts look like.
+
+在 2026/12/23 17:32, Tao Cui 写道:
+> Hello, Bibo,
+> 
+> 在 2026/12/22 19:43, Bibo Mao 写道:
+>> kvm_flush_range() currently takes a parameter indicating whether it
+>> should acquire mmu_lock. This was needed because some callers already
+>> hold mmu_lock. However, with the kvm_arch_flush_shadow_all() API,
+>> the shadow-flush path is invoked when the VM is destroyed, so any
+>> savings from skipping mmu_lock are negligible.
+>>
+>> Drop the lock parameter and always take mmu_lock inside
+>> kvm_flush_range() for simplicity.
+> 
+> As documented in struct mmu_notifier_ops, ->release() can run
+> concurrently with other MMU notifier callbacks.
+> 
+> kvm_unmap_gfn_range() walks the GPA page tables under mmu_lock,
+> while kvm_arch_flush_shadow_all() currently walks and frees
+> the same page tables without holding mmu_lock.
+> 
+> If I understand correctly, this change also fixes a potential
+> race, which would be worth mentioning in the commit message.
+There is similar review comments from Sashiko, and it is replied at 
+https://lore.kernel.org/kvm/78ed457a-ae2c-4e07-b409-3294d5b8e748@linux.dev/T/#m392e9dda6b0b16758ee7f5bc37fa021dd906188c.
+
+By my understanding, the race condition comes from VM fd release and MM 
+release from different tasks, such as duplicated fd by forked process or 
+mm release by work queue.
+
+Regards
+Bibo Mao
+> 
+> Thanks,
+> Tao
 
