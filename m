@@ -1,88 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798111979;
-	b=XdhoabOI/fIOKBjvSkUh+xF4jEWmYiufdM2T6xRaMLNMEHSBHSIblo9QvQjFIsC2sZUR
-	 fFt9W2Ei3f1YHCDi0Geb4bb5Xo6ayvKYcLT/6mYyy0lYmVAA4CPD9LzB65oA1K/gJDxlA
-	 eC38hh1Xus4lYRF8AmkxbD+xe/+nCZy1Mc8HBGjVeczRbMPcOVOLrKWJanPVY+daBLwsO
-	 mEdoi+ivfJC96mYXdgJ/pxFL3cAZe9xjUWmMIwFnGrrBUlcZIXzswdR+B7P+skeG5ezSr
-	 3207WcfYB1uwaeWlxVeUclzE7PGof9i0W+Lwm5ZvvlNBlqK9nkI9X5+XhwEqYGJW2Xw==
+	t=1798112017;
+	b=X/i1hWl4godPw6vBup+PQylPvWuYneyQ8VRoJDLcRgBw4lxRlNr/wuUexqUTEofvIgAa
+	 gaaKUIAJxsS4nzEU8UCczMPmpmvAwLpJlrpQnjIhXc05XklvCHyWS8G+mD/Iu++OxYwnk
+	 uc50FmGi4/LVvhrL6D+dDiJsW4cWxTq0v5kMKAJeeZJPJFLEPhP4jNeZVzqU3WmL7l7M6
+	 JxD64UWSdk/3xn1LrmoBc4aZO84qx7lzAPysjdBf2XtUSdgGv53jY9/xiUick0FH4f84d
+	 2IHD0BD1MxXXYjcg/8ZRSPudNkWLzYVVzFhorTk3nBpcCPeQcTFEd3ZlA6IC1SwoiTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798111979;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798112017;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=IFDDIyiwauItd8QyAoDsWwwhx84PhlKHu9Hb7/Mr1Kw=;
-	b=Omlvp+t6La1NUjnQZxnMoiA+qqPMxJ6bqxhqU+fQk6T7Kr3YL1QCt1GdI0RHlDmrSxJE
-	 yqFpEdPJqjZ/l0QlM9xXH9/Qtv9FTuUksuLyRuU5xDnJv/2mYqfgIrup782bOvNjrfsP5
-	 RQ/lD/41ieTPTeqMdUnxHY8NidvgZTtcBlu2wuAg94HUFgSUxyg4oU7T+OfOQYoTjUgqr
-	 9Eto+NYBNdN9YaZMdsvVroQXNEMVctqOvbbBGfP+Rzy1kcJ45ONUXPsoUxYP/Yi2JP+XV
-	 tf/mYHp+vau9x4q4yKzJtim9yxCXqSOFfe3qyRj+Uzdua1v8O3emleaHqmmqnoI49qA==
+	 Subject:From:To:Cc:Date:Message-ID;
+	bh=5oDAzGaCnk308ivzRzCeztZ/8n8RtBX0pxLGzRbphi0=;
+	b=AyerhMWVyUD6JrK1lLGmvwt+bdzK2Et71KG4WG/7TXzgsNr9bmFFWSXjyCT5YggUcFY0
+	 MZ+ANRlt+JhhHclM1tnxVfO3UhdXFrj0IAlXXOVM+a7XSzQ4gG4wrLzWPVcWGi50xWQ9R
+	 9w/hSWAsP6QEqVJ89CC6iaWoLS/z7KXFf+MOQYIa6v6ayN3Ui9iX3z/d0y2yp0Eqz/iIf
+	 txTMVgm9J5v6jr9GoWrlkCVaDXZ6ohPLuLDQAp11dIRlVYcDoWe7iEFnRhPIBR3rEAu1M
+	 hLtB+/2ehad/OQ7LyEJxTThxicpuzq4zox0OgvxlvV0p4HIUuQcFyPPBwLJMrZ556aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YQtJaIVq;
-	arc=none smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M2OejW7r;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7827606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:32:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7827606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A15CD606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:33:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A15CD606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YQtJaIVq
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6d30bdc64cdso3066105a12.2
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 03:32:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M2OejW7r
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f7309e15a4so24750995ad.3
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 03:33:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798111977; x=1798716777; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IFDDIyiwauItd8QyAoDsWwwhx84PhlKHu9Hb7/Mr1Kw=;
-        b=YQtJaIVq1lt+ajdV/F9fZwNlpBrasOqhFEtUKrXJ5woPyrGk7idBtNrVxJBMJVQd6z
-         rT6p/PyCgNclSjtOBxm4mmeQIsMV8q7NWdyOvfICAo4kvEzjC4+9wEl2baD+K/EuvsDA
-         80flyIYHutX8WASfOjiOhZdscfj+k32mLGpOm9hyCz5XFAzklkyGS9ZEVk8nF2HIJKim
-         TogJxDKOPR496Krs4WVSweMccF0QQPTo3XmavotShNY8OyL/k6IQ8d7YxZz6jSa3mPxX
-         lVirTOqqXTmXGE0sqOYcVp3ieYCvhNGvCTOmQ1rnFgQUwox8D0AqD35FQyf4bZQooAtk
-         Ia2w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798111977; x=1798716777;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798112016; x=1798716816; darn=vger.kernel.org;
+        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IFDDIyiwauItd8QyAoDsWwwhx84PhlKHu9Hb7/Mr1Kw=;
-        b=QFYr99UxbfPs6mpHQeLlVSBQn+VgXZM3xpVU2ZjgcZnTdwZ5Gh6yd6U5P4RXZ1TxVG
-         D7eMk0swfaa5gjpBmojmCB0pCPNCWu20XXU3RQs2AmWTT6irqQZ/FdBkLSXTQpNPftgo
-         ZiGGnknF/RdAKglENPiohajTYIKzcn9E2v94GDmoKx4KRCbXZllOIrt0oQtQFocftFIX
-         v5u8roW5etKFPX3l6j5uF9VxZ+zDGf6WREJeaC5VWhfK7WBf6aayP2qDIy6q9fbExX2o
-         gkRowrgFLh06plE4+kPIEeI9NX9PYeqH05YPAmPe/oHsC+n47RxuN6q5XH7/DhiBPiUa
-         XiPA==
-X-Forwarded-Encrypted: i=1; AL+hErEoRt+GNu5dL1KH5tzQQRQp/iw+UlxHGqkupjOSfGEzofi+c9VYWwygmiqrsUG5cNKlJjHZTFfeduKAlcA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHUxf6wWb7tqBEkfo6WH9rTRkuvqJxvG0FqWPtfn73c6XKaKzCB
-	3mx62xhTuri5WYiDAZQ31MHYUsG7F7rxiZAi3e+leQb5URh+Fhe/HXcS
-X-Gm-Gg: AZFdTZfqxlNo0g+5QciZWK86YZ+YmurFPqc6cHe2Ccbo95sh8363JNFMSkXEaICMieK
-	44hHWWc2U2zcAl/ssSM95gcU9wna4KSkxjJivhHQT1b5wt92cdWv5dFxaAFSF10sf/x+gKMsvM4
-	lxN/dMthsMrOoxLSDHo2pO9mowvqOxEsEoXxFDfslIr2/hsImx++1g5e84gNVjiGC4sLzvPRGtC
-	1pbCZ5MkqnVf1Sm3j8fUXMlk9wkOCnZMqGtVRkhsQ9ecL4WbX0biOu/sB8JWHFXeK0M7SSTrbkj
-	L2UQ5SQm0ueIbkvxtY4rtt8Fbdzm17dOciP5lX3dZW4fDKLlJxPsojCYFwI96wzsB0XLAR4fUzf
-	f10y6pkN8RfXwapzHsGqt6maVV3fnt/whVAAeQ19/FXG1MTg6rkMSQN/R1aAhJxREgAyBFEPzSl
-	ZXqueoPIxVoVK+1WBrqFIggio6TaBjgtr4OsocvCE/5RQZ4f4ush/YWsAXRzk0dsMFviKREpHEJ
-	FOul92uc66ue3nvG6KFsDBJ5sxYjR/cf6go5NvSTC0OqBvvNqPaE0krVxYzDnhHMsCKog9TSr2l
-	NXXNXpD/HQIM74HrHhvvUDpkD4gQqouvX59ru7jOTQhK5nbFa/owwJuk7zz+XA==
-X-Received: by 2002:a05:6402:2809:b0:6c8:4b60:c848 with SMTP id 4fb4d7f45d1cf-6d2ff30023bmr4785422a12.9.1798111977014;
-        Thu, 24 Dec 2026 03:32:57 -0800 (PST)
-Received: from [192.168.0.193] ([194.183.54.57])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d2c935e686sm2580624a12.9.2026.12.24.03.32.55
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 24 Dec 2026 03:32:55 -0800 (PST)
-Message-ID: <d7552450-b92f-4cc1-b16e-bc91a879d7da@gmail.com>
-Date: Thu, 24 Dec 2026 12:32:54 +0100
+        bh=5oDAzGaCnk308ivzRzCeztZ/8n8RtBX0pxLGzRbphi0=;
+        b=M2OejW7r8DrSdhkBmt+O8toqOwF0lSaw4sLTcZYrwtPEeka+5YIJhgQ9p2cyaYKUiY
+         4W9qYPgb+7aydC00gH3tWcd7wyfMMVjunMphsmsaUBs1D6s9bIAllOD30+4v1cLkVZWC
+         DAsNHuUHbvF9vmSzZlKnk7OaqUqoxemKS8ZVIdgzd+dQEu+qTItYG+FTuQQCDWofZfO7
+         wCDeb6Ta9kNIDfd1VlP4XiKrSpmx+Oyo/gYoCoORDL+2Jg/ndGX/tYFwD1EM0uRh6Fui
+         8lLF3waANnU29Qe4KDxWqRh36P3JHxrjcX+lbGI4Tz21Z6mWP44bCx2C/GdDnRFzSJ48
+         mSKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798112016; x=1798716816;
+        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5oDAzGaCnk308ivzRzCeztZ/8n8RtBX0pxLGzRbphi0=;
+        b=w8mzeCMZ3AgIZoAcXNVHWPyVsynWsTPVMsFmUu3LPSffX3aiuuo1Ut3puwD9bYhWGG
+         2nLkuCF6U0JOoIntxYAlM3uaMaw6z2mbKFCOirHwL+06O57b0C/7uSBHQJfKIH9KhuB5
+         WaSLPNATmhd/FJn0fheRH99TFZdhmBarqiBLb0hoj/hQL86OVU1yPEocmRcHnUGUgsas
+         Y6uy6bx51A47JQSBsgckcwco2gs4fGZ4uQrQ/E73X9LfeEYQwjBmV0hI8vw/QWOb/505
+         vZfVYqzWdy9n3m5z0tdqYg7lupieOnjhto0sA1wRkCxa39/4n6gpUrVjvntfJieybYi/
+         lVqw==
+X-Forwarded-Encrypted: i=1; AL+hErEZIr0ZlZ1oGk3EJkwuVkivKHjdQnF5ZjEf6rWS6ogd3+LZP12OIKZ9GZHCEp8RvUJxUy1TJhI7wQOcZao=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFNiv7U6HxoYzUY/Q0nC6nXHXHpNCgvXKwQ85W+EvwR15h2xtXq
+	ZiNpvEd2BHAPnf6+kxpmDBnfW4ugzs2MG1K81ofWwKmRpOxY+GflRJ71
+X-Gm-Gg: AZFdTZdmjgZd/MPi3kFMl0u4Wx/BQuhyMPuchmdqtWF00Cqkz/+l40E5OXqV8XIg7Bl
+	nU6X3C3izq2/IxAOGDyYNmHpQVCvlISwLL7eB2kvIiBSxt6wU96hjYjmh68jKK2IfEjWgf9ssRh
+	emvqAI2zj+ANC/H60rdKE564yLZvE35sphOwTD65sOEO08JzZpUvHlXxCxKUwtX62/Yitwr2vDS
+	3rRBTPtPatn7sh76FGdBi/ymUS2PBGKMWkGFeHScSzO6sXFoX4lVyJxXq4CVlHWa6ed7s6NfoJv
+	wyiPXFBUdbXNlt9wMEi7+xKZJWxxuZb1IHLLcxV5quxF8kVQSdwXEux2MDEFJOQnIoDtf0aRXnL
+	BH00cazF/0fXlEdd2lx2lpCeouNuSB83kpqY6cdSH6e39iRNwUYGEZY3a3PfUPa4nFsPfT+xGyB
+	ntcJHni8bkW94O6mPVGk6sfIo1sBET8YTcr0EOTTi27c2CF5U4BN/vWEKudMk3cDtFMjZOe4L3H
+	uRHuP4NY5pajArr96XqzNMtGgKhX4fvZ6bfJ03kmQuBK2XnRXTkFiX+WLx394AKYH+Gy783yIvZ
+	vFKVjzUPvA8T77Z6JxivtNs9C2uNSzH89D/sTNhCtc3VDZzrHFVHaAm/T4L6BQ==
+X-Received: by 2002:a17:902:cec9:b0:2f7:649d:2aa7 with SMTP id d9443c01a7336-2f77238f317mr87022365ad.53.1798112015876;
+        Thu, 24 Dec 2026 03:33:35 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21297asm60808325ad.18.2026.12.24.03.33.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 03:33:35 -0800 (PST)
+Subject: [PATCH] i2c: ls2x-v2: Generate STOP and disable interrupts after a
+ timeout
+From: Alex Guo <alexguo1023@gmail.com>
+To: Binbin Zhou <zhoubinbin@loongson.cn>, Andi Shyti <andi.shyti@kernel.org>
+Cc: linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Thu, 24 Dec 2026 11:33:31 +0000
+Message-ID: <179811201139.3891902.17128781965439826554@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,67 +90,63 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] media: s5p-jpeg: Do not read past the source buffer when
- parsing tables
-To: Hyeonjun Hong <hyeonjunhong330@gmail.com>,
- Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>,
- Sylwester Nawrocki <s.nawrocki@samsung.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- stable@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261221054945.67284-1-hyeonjunhong330@gmail.com>
-Content-Language: en-US
-From: Jacek Anaszewski <jacek.anaszewski@gmail.com>
-In-Reply-To: <20261221054945.67284-1-hyeonjunhong330@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-Hi Hyeonjun,
+loongson2_i2c_xfer() sets CR1.START and then calls
+loongson2_i2c_xfer_msg() for each message, which enables the event and
+error interrupts and waits for the completion. When the wait times out,
+loongson2_i2c_xfer_msg() just returns -ETIMEDOUT. It neither generates
+a STOP condition nor disables the interrupts, unlike the error path in
+loongson2_i2c_isr_error(), which writes STOP on an acknowledge failure
+and always disables the interrupts.
 
-On 12/21/26 6:49 AM, Hyeonjun Hong wrote:
-> On Exynos5433 the decoder reads the Huffman and quantisation tables and
-> the SOF0 and SOS headers from the source buffer again in device_run(),
-> at the positions that s5p_jpeg_parse_hdr() stored when the buffer was
-> queued. Nothing limits these reads to the buffer:
-> 
-> - s5p_jpeg_parse_hdr() stops as soon as it has seen the SOS marker. If
->    the marker is in the last two bytes of the buffer,
->    exynos4_jpeg_parse_decode_h_tbl() reads the SOS header length, and
->    then up to that many bytes, from behind the buffer.
-> - The SOF0 length is stored without checking that the segment fits in
->    the buffer, and exynos4_jpeg_parse_decode_q_tbl() takes the number of
->    components from the buffer again. The buffer is shared with
->    userspace, so that number can differ from the one that was checked
->    in s5p_jpeg_parse_hdr().
-> 
-> Add a helper that sets up the reader for a part of the source buffer
-> and limits it to the payload, and use it in the four functions.
-> 
-> Fixes: 6c96dbbc2aa9 ("[media] s5p-jpeg: add support for 5433")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
-> ---
-> I do not have an Exynos5433 board, so this is not tested on a device.
-> 
-> What I did check:
-> - A userspace model built from the unchanged function bodies with ASan.
->    With the SOS marker in the last two bytes of a 4096 byte buffer, and
->    with an SOF0 segment at the end of the buffer whose component count
->    is changed after s5p_jpeg_parse_hdr(), it reports a read behind the
->    buffer before this patch and none with it. A well-formed header gives
->    the same register writes before and after.
-> - Compile-tested on arm64 with COMPILE_TEST and W=1.
-> 
-> Found and fixed with the help of an LLM (Claude) while reading how media
-> drivers use the OUTPUT buffers they get from userspace. I went through
-> the code and the results myself before sending.
+A timeout happens when no event arrives in time, for example when a
+slave stretches SCL longer than the adapter timeout. The controller is
+then left in the middle of the transfer with interrupts enabled: the
+bus stays busy, so the next transfer can fail in the SR2.BUSY poll, and
+a late event interrupt can run the state machine on the old message.
 
-I assume that this change wasn't tested on the target device.
-I'd rather not merge this change until it is tested.
-I will be able to test it no sooner than in a few weeks, though.
+Disable the interrupts and generate a STOP condition on timeout.
 
+Fixes: 6d1b0785f6d5 ("i2c: ls2x-v2: Add driver for Loongson-2K0300 I2C controller")
+Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+---
+    
+    Similar fixes:
+    - f8160d3b35fc ("i2c: ocores: generate stop condition after timeout in
+      polling mode"): timeout path did not generate STOP, leaving SCL low.
+    - 98f2e9e6d6f9 ("i2c: iproc: reset bus after timeout if START_BUSY is
+      stuck"): controller left busy after a transfer timeout.
+    
+    Build: Compile-tested with x86_64 allmodconfig: drivers/i2c/busses/i2c-ls2x-v2.c.
+    
+    How it was found: by an LLM-based static analysis tool that starts from
+    existing bug fixes and looks for other code with a similar bug pattern,
+    then confirmed by reading the code. It has not been reproduced at
+    runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
+    hardware.
+
+ drivers/i2c/busses/i2c-ls2x-v2.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/i2c/busses/i2c-ls2x-v2.c b/drivers/i2c/busses/i2c-ls2x-v2.c
+index f99af3fb8a96..7e4e34b2d3f8 100644
+--- a/drivers/i2c/busses/i2c-ls2x-v2.c
++++ b/drivers/i2c/busses/i2c-ls2x-v2.c
+@@ -381,8 +381,13 @@ static int loongson2_i2c_xfer_msg(struct loongson2_i2c_priv *priv, struct i2c_ms
+ 			   LOONGSON2_I2C_CR2_ITEVTEN | LOONGSON2_I2C_CR2_ITERREN);
+ 
+ 	timeout = wait_for_completion_timeout(&priv->complete, priv->adapter.timeout);
+-	if (!timeout)
++	if (!timeout) {
++		/* Stop the transfer so that the controller releases the bus */
++		loongson2_i2c_disable_irq(priv);
++		regmap_update_bits(priv->regmap, LOONGSON2_I2C_CR1, LOONGSON2_I2C_CR1_STOP,
++				   LOONGSON2_I2C_CR1_STOP);
+ 		return -ETIMEDOUT;
++	}
+ 
+ 	return l_msg->result;
+ }
 -- 
-Best regards,
-Jacek Anaszewski
+2.43.0
+
