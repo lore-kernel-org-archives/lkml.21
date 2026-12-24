@@ -1,112 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798091974;
-	b=UM9h3/CmSd9ptAn8gcpRfSfnZmcusJKEk5fnR2c47XiDiEFYzm/aME5FA1Ljo4uE/kTe
-	 jE98eS0mBSIeBAhoZaGBz+1AWn+v/MHOYn3vZ3Y79FNs/qo2ikRkuLy5X/BQ+JD1xS4bM
-	 l85IVSDDAKtSMvcNJyI6Tj8k6VGuFJGzcPaWh9DHw2VgXtGPxbKUrP2sWraxCuv4uTqYE
-	 cdVxhVpx7MjKmrKc/ddiQydISHqKwHkg57xwiQ1FHnbqgXabdFuVs5t7plbA9dYLIS8tk
-	 Y+Z0SN7wW/fcoBjPjhwMl5CHHLZyOeNUxS7Yip7LA0dmvOkj2H9jG9k92mPqGTGcG+A==
+	t=1798091987;
+	b=WHP9kDJ9hxJDpcjN9TBMHcd1ErZcpfouOrREpwzo83httRvV4hi6a4vrS+kkc2VvHK5E
+	 zE96Nu+Zww7V57vwOLIxuVt0Acw6zAST4A/nTU6JH7El+9ga1TkTAnQ03VJgeArrYdZNY
+	 xMtEtk3srE+OrW7ZwkGRHDub4uD34RxZwakxkWNres8tdXFJSG7bswAIhooByidGgsSuA
+	 aaKeqvC4bZWJwgQl68QfL7LAOTKuk4Po8K52MqYjHmXO37LgNtMjEjFxD1cJpEykZbgg4
+	 x/moIzNes/pgk5qOdVFmJUIKSSo/M1Y9P7vmS9mLb1xwZMftz6XIrtbP0FV/b2n75nA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798091974;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798091987;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=5LPKN6AEvh2/pRLRMJXKari8lVlPH6WWP0rXqZkvjVQ=;
-	b=AY6u15Gd1p9T0pVASLYMLmxittYbSH9AKt8THytBH0El3GbsFEH8tG++9vcV46HnRcTC
-	 PAcOF6kouDlfaxZnt01BAhTs7DSfzrJ0/EKoWdnHcfIz5A1Q6a6tS0vq+6la/HJYuNz/K
-	 oEvMM3U6vDw1e4kwETxUNX++Zpa2kuOB1zU9xKIdJnXUt0KoGg8sipXqbsleXm219TKBI
-	 j0CEI0CR5sR3Akfs+OjClFhXNw4LfKjpYp0w3AEgjXfwR0faYlY7BCzRy9dWjlGLqJcHu
-	 i9mSnkfLmDH+spPWTyEAQsXxFxZQeqO7EThrQrjCr1qdyjnxf6xxd6ghVg6frk0QMzA==
+	bh=Cb1SbxCRH5bOEtdyJwXYni2XVIQYn1LcETtyp2+KUD8=;
+	b=MZtzeGz+GSO56gy0Ur7nD5676B+lNoXAUxEXAez6yyV4puK1/m58K3Tddi3utygHaJRL
+	 mA9o88ic1B4oqllTVL42G3VoFX2dEK+NOMZZHuqfNMI378E88Pt9aV1DCmhze1yRcf4bL
+	 e6vj511ixlUDFseDOca0FJY9hypcHNDVHKd+dB7rxgGPxhiB7ytANeZ2pfUigrgXfcNQo
+	 DYpjB5cq3t20TgOUPdE/gdDcWBczS2GtebD4nvWBndeIjL4dEAT09xXXCM2ywR50OCah+
+	 BP6p05905tnlyOOzWALEKtGx5CxX1AkKo+Mv/jaGcxkemxBcinEuoqOi47PaZoGID/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mwJgny6Q;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kRQDGwno;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=e6k4k0o9;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NOLaEpM7;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0B75606A336
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 05:59:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0B75606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51480606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 05:59:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51480606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mwJgny6Q;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kRQDGwno
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5SFu53660203
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 05:59:33 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=e6k4k0o9;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NOLaEpM7
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5SNb73721856
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 05:59:44 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	5LPKN6AEvh2/pRLRMJXKari8lVlPH6WWP0rXqZkvjVQ=; b=mwJgny6QHhBbZk7U
-	XtDAj+HiHlm7bYxbfffVlsY6UT4qVLl/FbVssR/AKfNEDYaQx/jFp8M6Oh5AeWeW
-	i86bEQCP+CCMIlTYhVeMLGEgPrc3TglXNQ+UgUVj7o/TSIjrnow96rYPWFnmVg10
-	0aj9UlGhzoRZQ/xQkAJkysz+LRAhxwUVbGTBdxYspjIr/OUPKq5YdwHRhiems79Z
-	a+y8Jg8Cu5VgEjtXLayHiEPZ3wKuDSC7bMaIDF0r6gJL6lLeKEbTLQn0O0MTZQf+
-	scViiJuiKj5S+k/QEthw6BTFwwCC7qAzNilgcGvPntIpgyOV38mIIcinS4ELNCl2
-	PIhT3A==
-Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrbceke1m-1
+	Cb1SbxCRH5bOEtdyJwXYni2XVIQYn1LcETtyp2+KUD8=; b=e6k4k0o9UT3ftupy
+	MW8Uxg/pzdqZXDjQLvm4p6ZSKUl412QIZ17z+w+raFE/ZmMgLbSrDvHRXr122XYr
+	0qxc1gqF+WGeqeahGpTdEhpCOhrtJ6RIVteEMvvAxfp7c7xpO1Pl/dVoa4Z1iyXq
+	cVCnR1QKHljq9ThVL9Niek6SmJE1POw721yDxi/mKhO7cwE/UwvNo/kxXosBpitQ
+	lPe6+qp5wJFm7CKLKOhZHgzK4MoQYOai5nnxgJ+U5oli/bSY8SK9BRIncuLxBpk4
+	xlGVT++ziLzmMAuVNAUnvP7drnfMIylwdTINoIE/4tV5p+5SN7MxPH4hHT0uZUvj
+	S37p5w==
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrfbctgmn-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 05:59:32 +0000 (GMT)
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cdb86c39250so1692182a12.2
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 21:59:32 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 05:59:44 +0000 (GMT)
+Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8f250928625so2320250b3a.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 21:59:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798091972; x=1798696772; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798091983; x=1798696783; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5LPKN6AEvh2/pRLRMJXKari8lVlPH6WWP0rXqZkvjVQ=;
-        b=kRQDGwnoGLohzTKqc1qYCRft+ZqY2fuOZ++JIJEhwwVFm5ZFA8R+vRkFDgtCHN5EZc
-         dI4cpySSMN0nGOxVTYrtfr+7lvGkI9wpuvI6aYVp0nOHq8oqTY8ohSwSBRFtJo/LYqZ1
-         mMl1M90KOcqGq+U4F+rPNwtfU3q76pdRUSKJ22iCWL5dZDPcPTGH4hJsV24kGNMyh2kw
-         N2OdDRh88pq21Zr9vOiHCjhKMgpCY+6s3c4Nu6VkIvERR/aB6uCbaP/H3oKpjfHcTgB1
-         +WqYfNlt7ECUpodonlwLtt4eZQUsQNkMTHDy0sGRXgYXpSSuPndV688HHyW9LtseTPxD
-         xy5g==
+        bh=Cb1SbxCRH5bOEtdyJwXYni2XVIQYn1LcETtyp2+KUD8=;
+        b=NOLaEpM7NTpxrNgBTEV7y83th4VuFCZI3PvJ7F3e9EEqEpEWl3isGpCJCuDRRapVPd
+         GQLRmyu9KvK49PJdKIssRxhFFQQPYlQWg5pDtbiOJ/YPpE0a3GQu00V0/UqLzzYtIPCw
+         f22H88/6uVvih1YGleEm786Su/j+E5iRZu86A5CxpDqJua/w68qCOxXnIUsOCD0E/Rhb
+         oclAWGtQ+fFxwMLG51aIkJPeEbUjKgkBdN7q5IwDLLRc0qFnuZvBNtfwQn84ROcu/Fzu
+         ymgcZB5mRE4RDzlyOqfto5XIwFumQKBxHKKadzW9FZSmJtGTaFwfHmXOUxqJt955rl8e
+         21Xg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798091972; x=1798696772;
+        d=1e100.net; s=20260707; t=1798091983; x=1798696783;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=5LPKN6AEvh2/pRLRMJXKari8lVlPH6WWP0rXqZkvjVQ=;
-        b=uVDCaVcnHW73asCRwqV6wmxqZNZksIvhz5OpGi0X0caQsZHRl3mKnfdJPMgBiaOrYM
-         kPj0FXQka7uTwVVkY05EzaY7x4Y6qd1cSgTOeH6/xkDaqxAlShOztHD2BVkly9pFtxeI
-         ME7WjAMIkacWL8C1UbZN3Ws1Cj1vCsVSxsEIFHq+qQEeWzHYFGrloU408VVhXRrWpV9J
-         T1VPUAfEsZH7si/oTdV7ZTKaqGL227F4OlYCx4uFYXtNgJ1GfNn8grGRMRDpi78W1IHB
-         shgI4BCpbG0P5fxNVh+3NtG4jIW0TOs2GArLEhVlbj6Qo0kBITgRR6QGW8xuRu5G6KRM
-         vfkg==
-X-Forwarded-Encrypted: i=1; AL+hErGUlS8S1bGRbu6kKXg0SUgKkX6V5HcAaVF+AaZGr96R9hfmQqCiLowsuEMHTi22+aZcPMGtGnWk3YYEqvA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFKDjK8fNmoxSnbb0E36vdb/cVxdV+8YJlFEquIwRlDn7p3X9r8
-	ig7hckl/0PhKgE2MQMJjjx7iXCQXZtb2UA40BXafTn6DRuOupYIqUIBzrd5xm4ubldnm/hNiaWx
-	mqhK4fdMGxgRSimSsHa7HXbLTRMPxacxcn21CeRShO+NRoyi+oE8Kw6V0yOvj4FLGyqE=
-X-Gm-Gg: AZFdTZdcu2UsTanWXFv14bAAS/PGm51rT5nfjnNfMvbQMNc6F1KOpDJSrvEiXvR3fKo
-	xsMwaZSLyF6OhqXPBndAFUfGYzEuPhjrGNCx7km8XCfCO6ugJUe1dKn33DmfvEimvD9CBZFwDhi
-	UL0NwKSjL1tyLqP/+AL7835EhuXmVI77qnjHSAwRaNqEaTu005StUiTjD/RT067RoDhqVOyOgC8
-	fJlq4X6vB9/lGiWqaME6o4M+m8vQXrritXlGiwni5+fmWBF3JdeW1M8JwRHGZbtfFufTv2J61M5
-	ZgsHvu6mDtTBCLVjU3EmNlC9CmY0nNCW/E5u7njgWvVZzemTNOpScjIsJfzAGJIUiOEZyI6+aAL
-	BH+IHaiTpGRGda4KQgcCQDEUjXKpcim36zTNKgU2iReAnPIOYZ5urieXcz9lASH/N/H9pQJL8zi
-	+V4LDbLcQUhjGsDxslPQo=
-X-Received: by 2002:aa7:8883:0:b0:8e1:6388:b51a with SMTP id d2e1a72fcca58-8f274c071dcmr5955456b3a.3.1798091972008;
-        Wed, 23 Dec 2026 21:59:32 -0800 (PST)
-X-Received: by 2002:aa7:8883:0:b0:8e1:6388:b51a with SMTP id d2e1a72fcca58-8f274c071dcmr5955419b3a.3.1798091971398;
-        Wed, 23 Dec 2026 21:59:31 -0800 (PST)
+        bh=Cb1SbxCRH5bOEtdyJwXYni2XVIQYn1LcETtyp2+KUD8=;
+        b=sijgMu4FYrB0MsyVMEKN01fObJSG7XeKEFBu5kfkF8rhM4qkJwZ+BWZ1x0rNuDvzhd
+         kzObl1DpS2rH0luMZJrljrrsOUTdiMlRhDh9Ez8ioEiPQSUfChGw+BmrEc+I84IeIy8O
+         WcwEm8MBmTZJnRAjAhKayj0o0VMW33PCrreWLM1BXLmeTuCOQRakd2loQhmXD/XytgEZ
+         A6P+jGNm80qBPUwtih6oo5UvoJRUAeL3sVbm6kxpv/hEE5ToMQ2wtkWyWjed+AVISDO/
+         +8INI5exdg1m+c0Ex+vQpIxxRTo9AYe/TP0kr4Tc/KLoc+jxQiaSWBM6X65bu9GcX+PX
+         aJhg==
+X-Forwarded-Encrypted: i=1; AL+hErF38llXSDOhPWSudXsBex+iWhJ9ie1tRYbF+dyUh9Nb5bkpD8ebOcNGmiw2hsGq++iMuRzLh7cSFkPBaPc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGAmmcfG5LSdvGxmlTG069UK0KW74Ae5OpcihK4f3JOtyP7PRZ1
+	utcaPN0RlPG0FkXFCMRWB8ntxT/By5ayk7fb96WHiJLwmT4AJ3iPuaoNhkMKRHX0nscli/sZdwc
+	MeIfNXGrL8YVRj7GWTzK5/lfhajGHCYeAxdffu27c42asvXYg48te9QULc8n9CiU5YB0=
+X-Gm-Gg: AZFdTZc7Fs506FHDw2mLeZMub9vqXWBiEoA/OEzwjCs8c8KxyA5m/zZwT9/MkmKCW/9
+	b4aLjluuwSgSt7OCvTtKaPKp/U3kC33R7nMyu5i7lXjHj7khuEyeNYTMby1/F90IlpuhLxCFUF3
+	heM+dYicyU8DvV7sGKm6FHSujDWKzXQf95B9hrgKKAOceoRNNWmLWWXOD0oG08nJWrfxnH+Z+DO
+	M4x5L3vfv57vstwYHSpaZH16OxsTR3KdDtSBaJQuB6Bv7PkOFsflfdr5+0J8zIyVPo+A/Hu1IYo
+	QLr8hOuGqpcAebBUEKIWJ66ZBn/YVWMCYCa6EVP9HMl/jPgrFtL5VHVnwLb8JmQ26h5wdBBLUAj
+	k8OmefdQVEhV6+x5zh+TvmlHSp/Kc/MW0YVxvyQTc0rHcFM8m0YLBOarthurRVhMAUdhMMj99CM
+	7JyaMjDf0nweGkrEalw8E=
+X-Received: by 2002:a05:6a00:178b:b0:8e1:af82:d3b3 with SMTP id d2e1a72fcca58-8f274dca1b5mr7267273b3a.23.1798091982927;
+        Wed, 23 Dec 2026 21:59:42 -0800 (PST)
+X-Received: by 2002:a05:6a00:178b:b0:8e1:af82:d3b3 with SMTP id d2e1a72fcca58-8f274dca1b5mr7267234b3a.23.1798091982335;
+        Wed, 23 Dec 2026 21:59:42 -0800 (PST)
 Received: from hu-jshekhar-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462525e9sm12490778b3a.21.2026.12.23.21.59.20
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462525e9sm12490778b3a.21.2026.12.23.21.59.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 21:59:31 -0800 (PST)
+        Wed, 23 Dec 2026 21:59:42 -0800 (PST)
 From: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
-Date: Thu, 24 Dec 2026 11:27:12 +0530
-Subject: [PATCH v4 12/25] drm/msm/dcp: Add DCP CRTCs
+Date: Thu, 24 Dec 2026 11:27:13 +0530
+Subject: [PATCH v4 13/25] drm/msm/dcp: Add DCP planes
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-jshekhar-dcp-v4-v4-12-cc623f1deaa0@oss.qualcomm.com>
+Message-Id: <20261224-jshekhar-dcp-v4-v4-13-cc623f1deaa0@oss.qualcomm.com>
 References: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
 In-Reply-To: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
 To: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
@@ -154,944 +154,1265 @@ Cc: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>,
         linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
         iommu@lists.linux.dev
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798091829; l=27350;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798091829; l=38914;
  i=jayant.shekhar@oss.qualcomm.com; s=20260925; h=from:subject:message-id;
- bh=22Env+UskJY81TeWkZN86OFFhcdNNaA9gnitmsBZOAE=;
- b=Rhz0r5CnaMTlKORji4gL4u2GoqxYhk4iNJGT2BuXvfs8Z4LxG0QOZ4CddjFnCaY6EhpGoWU73
- 1u8pcAY9UOvDfNFGET5FTIYj04fvEwSK/EYll8hGEPuqNU4vfFpDioI
+ bh=T1whvy03cIbihkuErNOO+nf3h7xHaHG3kagwwgwG/SI=;
+ b=jPDuKePvMF+77jcjR9CRMnRD96N9RoZXdSJ1GWcynUXk56axzVeNrzh0V85GuX+GzaqlZNEMB
+ Ma/85DjU4tDChis9TOTODHuRz+DLK02/5kiW0GeLktN5g/Gmj0Uh6/f
 X-Developer-Key: i=jayant.shekhar@oss.qualcomm.com; a=ed25519;
  pk=saYTwtCCpug4b0Hz0jHFoATgDtdhFVicwMzDJo2z5ZE=
-X-Authority-Analysis: v=2.4 cv=Jb0pPkKV c=1 sm=1 tr=0 ts=6b2cb4c4 cx=c_pps
- a=Qgeoaf8Lrialg5Z894R3/Q==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAyMyBTYWx0ZWRfX8ISfoK7r67YR
+ IZfkA5A2/eIGyjnpVi+DMFo8D5TeUYYaaWH6kVpQqTy4Z/brWmAHw851c10NUbsI6HUKPU6+p91
+ VvMZO4t8nJvbazZ0BdNiVfh71DbyiUA=
+X-Proofpoint-ORIG-GUID: UCQv9k1YHGzjywN7TuRwbYqwUfUFZ_Bg
+X-Proofpoint-GUID: UCQv9k1YHGzjywN7TuRwbYqwUfUFZ_Bg
+X-Authority-Analysis: v=2.4 cv=fp9J914f c=1 sm=1 tr=0 ts=6b2cb4d0 cx=c_pps
+ a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=QCpdk0AzI6U2_Kzp3TkA:9 a=QEXdDO2ut3YA:10
- a=x9snwWr2DeNwDh03kgHS:22
-X-Proofpoint-ORIG-GUID: rLqvtVW9NYbEt6bXo28tlbzIdi4ksoF_
-X-Proofpoint-GUID: rLqvtVW9NYbEt6bXo28tlbzIdi4ksoF_
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAyMyBTYWx0ZWRfX7hgELKcrBAqf
- 9vl7DUjrFS/HB5XkoSYhQor2yKhAqfQlV0kDtk5vacVxv6gZ2FBWxjK3VCLk2n/WrkbDQXqGylA
- yFSzkKtTS+gXg1hgdiRMriP07N3LGHs=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAyMyBTYWx0ZWRfX7ON4DHaNXy2p
- h0PnrZ6HFxwEIanR1+b9vWm/SyJMxXQq2qTXjQ6kaIDTKYy3/Ux4V7JVeKwUElG9QcJC70GzunA
- 9UONmIgFjbvw0Dp9zwU87Mw+HhrL/6T9TF0G+X7xLuxLWmw1NYifQntrKJ2rwxAmgYNbHKMy5Tz
- PjOq3LWOnG2DeknzurB/kaHIpGPEexAUoHXdyTjyJj5HrUldq+gCjmPR9ms6Yx8DI9mFvKnPyln
- jzXvVZD5mZ3JssYn+hwLrHwOig+wap+cOrJ0mssh+rmwYvOi5juOMPG2VRYeuxL8xQdJZLMLJJZ
- nh7SoA9vh6UKWJYd8UTwYPMELZplfpSl772dSCp0zObuydBAzU0Dmz//Tg9jT1uJQxXO0ydnB5m
- jOcNKs1H6Odf2XillBDm+nEmPVmvWTQZyM5A8TNRb9ZzdeEza4nbmJL+WPZBd3IznAh1PN/Cu/j
- T4TVeMkhS6lrNc0L2zw==
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=EUspDBNiAAAA:8 a=K24J6YuaatAtwjXtsW4A:9 a=QEXdDO2ut3YA:10
+ a=OpyuDcXvxspvyRM73sMx:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAyMyBTYWx0ZWRfX0EaBvRtk4lAu
+ 0JEs5fSNVTj8vigXAmkorAqOJzXwKbsWD1h4mxP/d9qTKBEjGw7oT/PokEUJq93yjTKFMSWK7z7
+ sFyhes02daXE336ntB1ObdRwr90zf0KgNobuVQKKqpaOBQqvpUWEZl7okckUkhhzD7HL/U86RxI
+ /aDJuPBeruGDUf4xZANrRUkGDG2V2ZrVdnR4cxDQ9dfqcXhEnK1wIuxiN8VHWdC6FW31xh8djQ7
+ SQSCdlGRFLRyQZarDXbWCB2Esj6cfZQ90qUzJ8f/F0gap05RWehaGmHu5F47q7j0o4QagCua+Te
+ nUYbtUqLxksxAwG5cfjocydl+y8vsagBVISUHn/3fnSwtASSlLEZ0YH5/EG+KV8pDIBuD3iQPXf
+ WeIycWIg4+1AtwsLwmPX87lED3DmWgpqKK4rg2MKv/xVVI+ks25H6xjBQolks5NaPVVBPsXWMCh
+ DB3R937S92Z1YboXPmw==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-24_02,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 impostorscore=0 phishscore=0 spamscore=0 priorityscore=1501
- suspectscore=0 bulkscore=0 malwarescore=0 lowpriorityscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240023
+ clxscore=1015 adultscore=0 malwarescore=0 lowpriorityscore=0
+ priorityscore=1501 impostorscore=0 phishscore=0 spamscore=0 bulkscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612240023
 
-Create DRM CRTC objects to expose firmware-owned displays through the
-MSM DRM driver. Track display topology and firmware sessions so atomic
-modesetting and frame completion can be handled per display.
+Expose DCP overlay planes through the DRM plane API. Userspace needs
+normal atomic plane state while the firmware-owned pipeline requires
+validated formats, assigned pipes, mapped buffers, bandwidth votes,
+and HFI property packets.
 
-Implement CRTC objects, display lookup, session state, and vblank handling.
+Implement plane validation, format and scaling checks, firmware pipe
+assignment, framebuffer mapping, bandwidth calculation, atomic state
+handling, and HFI updates and disables.
 
 Signed-off-by: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 ---
- drivers/gpu/drm/msm/Makefile          |   2 +
- drivers/gpu/drm/msm/dcp/dcp_crtc.c    | 688 ++++++++++++++++++++++++++++++++++
- drivers/gpu/drm/msm/dcp/dcp_crtc.h    |  87 +++++
- drivers/gpu/drm/msm/dcp/dcp_dpu_kms.c |  21 ++
- drivers/gpu/drm/msm/dcp/dcp_dpu_kms.h |  55 +++
- 5 files changed, 853 insertions(+)
+ drivers/gpu/drm/msm/Makefile              |    1 +
+ drivers/gpu/drm/msm/dcp/dcp_crtc.c        |   35 +
+ drivers/gpu/drm/msm/dcp/dcp_plane.c       | 1042 +++++++++++++++++++++++++++++
+ drivers/gpu/drm/msm/dcp/dcp_plane.h       |   36 +
+ drivers/gpu/drm/msm/dcp/dcp_plane_state.h |   37 +
+ 5 files changed, 1151 insertions(+)
 
 diff --git a/drivers/gpu/drm/msm/Makefile b/drivers/gpu/drm/msm/Makefile
-index 377b584e06ae..b9eda64f7346 100644
+index b9eda64f7346..2c3fe86322e5 100644
 --- a/drivers/gpu/drm/msm/Makefile
 +++ b/drivers/gpu/drm/msm/Makefile
-@@ -74,6 +74,8 @@ msm-display-$(CONFIG_DRM_MSM_MDP5) += \
- 	disp/mdp5/mdp5_smp.o \
- 
+@@ -76,6 +76,7 @@ msm-display-$(CONFIG_DRM_MSM_MDP5) += \
  msm-display-$(CONFIG_DRM_MSM_DCP) += \
-+	dcp/dcp_crtc.o \
-+	dcp/dcp_dpu_kms.o \
+ 	dcp/dcp_crtc.o \
+ 	dcp/dcp_dpu_kms.o \
++	dcp/dcp_plane.o \
  	dcp/dcp_hfi_core.o \
  	dcp/dcp_hfi_crtc.o \
  	dcp/dcp_hfi_dsi.o \
 diff --git a/drivers/gpu/drm/msm/dcp/dcp_crtc.c b/drivers/gpu/drm/msm/dcp/dcp_crtc.c
-new file mode 100644
-index 000000000000..81ee894e54df
---- /dev/null
+index 81ee894e54df..8a03dca28037 100644
+--- a/drivers/gpu/drm/msm/dcp/dcp_crtc.c
 +++ b/drivers/gpu/drm/msm/dcp/dcp_crtc.c
-@@ -0,0 +1,688 @@
+@@ -84,6 +84,36 @@ dcp_crtc_atomic_create_state(struct drm_crtc *crtc)
+ 	return &cstate->base;
+ }
+ 
++static void dcp_crtc_aggregate_bw(struct drm_crtc_state *crtc_state,
++				  bool enable)
++{
++	struct dcp_crtc_state *cstate = to_dcp_crtc_state(crtc_state);
++	struct drm_plane *plane;
++	const struct drm_plane_state *pstate;
++
++	cstate->dram_ib  = 0;
++	cstate->dram_ab  = 0;
++	cstate->llcc_ib  = 0;
++	cstate->llcc_ab  = 0;
++	cstate->core_clk = 0;
++
++	if (!enable)
++		return;
++
++	drm_atomic_crtc_state_for_each_plane_state(plane, pstate, crtc_state) {
++		if (!pstate->visible)
++			continue;
++
++		const struct dcp_plane_state *dcp_pstate = to_dcp_plane_state(pstate);
++
++		cstate->dram_ib  = max(cstate->dram_ib, dcp_pstate->fetch_bw);
++		cstate->dram_ab += dcp_pstate->fetch_bw;
++		cstate->llcc_ib  = max(cstate->llcc_ib, dcp_pstate->fetch_bw);
++		cstate->llcc_ab += dcp_pstate->fetch_bw;
++		cstate->core_clk = max(cstate->core_clk, dcp_pstate->clk);
++	}
++}
++
+ static enum drm_mode_status
+ dcp_crtc_mode_valid(struct drm_crtc *crtc,
+ 		    const struct drm_display_mode *mode)
+@@ -331,6 +361,9 @@ void dcp_crtc_complete_commit(struct drm_crtc *crtc)
+ 	struct dcp_crtc_state *cstate = to_dcp_crtc_state(crtc->state);
+ 	unsigned long flags;
+ 
++	if (!crtc->state->active)
++		dcp_crtc_aggregate_bw(crtc->state, false);
++
+ 	spin_lock_irqsave(&crtc->dev->event_lock, flags);
+ 	if (dcp_crtc->event) {
+ 		drm_dbg_driver(crtc->dev,
+@@ -561,6 +594,8 @@ static int dcp_crtc_atomic_check(struct drm_crtc *crtc,
+ 		return -E2BIG;
+ 	}
+ 
++	dcp_crtc_aggregate_bw(crtc_state, true);
++
+ 	return 0;
+ }
+ 
+diff --git a/drivers/gpu/drm/msm/dcp/dcp_plane.c b/drivers/gpu/drm/msm/dcp/dcp_plane.c
+new file mode 100644
+index 000000000000..ff6ce28d61c8
+--- /dev/null
++++ b/drivers/gpu/drm/msm/dcp/dcp_plane.c
+@@ -0,0 +1,1042 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
 + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ * DCP CRTC implementation.
++ *
++ * DCP plane state validation and HFI property packet construction.
 + */
 +
++#include <linux/math64.h>
 +#include <linux/slab.h>
-+#include <linux/spinlock.h>
-+#include <linux/wait.h>
++#include <linux/string.h>
 +
 +#include <drm/drm_atomic.h>
 +#include <drm/drm_atomic_helper.h>
 +#include <drm/drm_blend.h>
-+#include <drm/drm_crtc.h>
++#include <drm/drm_damage_helper.h>
++#include <drm/drm_fourcc.h>
 +#include <drm/drm_framebuffer.h>
++#include <drm/drm_gem_atomic_helper.h>
++#include <drm/drm_plane.h>
 +#include <drm/drm_rect.h>
-+#include <drm/drm_vblank.h>
-+
-+#include <drm/drm_managed.h>
 +
 +#include "msm_drv.h"
 +
 +#include "dcp_crtc.h"
-+#include "dcp_drv.h"
 +#include "dcp_hfi.h"
 +#include "dcp_dpu_kms.h"
++#include "dcp_plane.h"
 +
-+#include "hfi/hfi_defs_display.h"
-+#include "hfi/hfi_properties_display.h"
++#define DCP_ZPOS_MAX			255
++#define DCP_MAX_IMG_WIDTH		0x3FFF
++#define DCP_MAX_IMG_HEIGHT		0x3FFF
++#define DCP_SSPP_MAX_PITCH_SIZE	0xFF00
++#define DCP_MAX_UPSCALE_RATIO	20
++#define DCP_MAX_DOWNSCALE_RATIO	4
 +
-+#define DCP_FRAME_DONE_TIMEOUT_MS	500
++static const u32 dcp_plane_formats[] = {
++	DRM_FORMAT_ARGB8888, DRM_FORMAT_ABGR8888,
++	DRM_FORMAT_RGBA8888, DRM_FORMAT_BGRA8888,
++	DRM_FORMAT_XRGB8888, DRM_FORMAT_XBGR8888,
++	DRM_FORMAT_RGBX8888, DRM_FORMAT_BGRX8888,
++	DRM_FORMAT_RGB888,   DRM_FORMAT_BGR888,
++	DRM_FORMAT_RGB565,   DRM_FORMAT_BGR565,
++	DRM_FORMAT_ARGB1555, DRM_FORMAT_ABGR1555,
++	DRM_FORMAT_RGBA5551, DRM_FORMAT_BGRA5551,
++	DRM_FORMAT_XRGB1555, DRM_FORMAT_XBGR1555,
++	DRM_FORMAT_RGBX5551, DRM_FORMAT_BGRX5551,
++	DRM_FORMAT_ARGB4444, DRM_FORMAT_ABGR4444,
++	DRM_FORMAT_RGBA4444, DRM_FORMAT_BGRA4444,
++	DRM_FORMAT_XRGB4444, DRM_FORMAT_XBGR4444,
++	DRM_FORMAT_RGBX4444, DRM_FORMAT_BGRX4444,
++	DRM_FORMAT_ARGB2101010, DRM_FORMAT_XRGB2101010,
++	DRM_FORMAT_ABGR2101010, DRM_FORMAT_XBGR2101010,
++	DRM_FORMAT_NV12, DRM_FORMAT_NV21,
++	DRM_FORMAT_P010, DRM_FORMAT_YUV420, DRM_FORMAT_YVU420,
++};
 +
-+static struct dcp_dpu_kms *dcp_crtc_get_kms(struct drm_crtc *crtc)
++static const u64 dcp_format_modifiers[] = {
++	DRM_FORMAT_MOD_QCOM_COMPRESSED,
++	DRM_FORMAT_MOD_LINEAR,
++	DRM_FORMAT_MOD_INVALID,
++};
++
++static struct dcp_dpu_kms *_dcp_plane_get_kms(struct drm_plane *plane)
 +{
-+	struct msm_drm_private *priv = crtc->dev->dev_private;
++	struct msm_drm_private *priv = plane->dev->dev_private;
 +
 +	return to_dcp_dpu_kms(priv->kms);
 +}
 +
-+static struct drm_crtc_state *
-+dcp_crtc_atomic_duplicate_state(struct drm_crtc *crtc)
++static bool dcp_plane_hfi_pipe_valid(struct dcp_dpu_kms *dcp_kms, u32 pipe_id)
 +{
-+	struct dcp_crtc_state *cstate;
-+
-+	if (WARN_ON(!crtc->state))
-+		return NULL;
-+
-+	cstate = kzalloc_obj(*cstate, GFP_KERNEL);
-+	if (!cstate)
-+		return NULL;
-+
-+	__drm_atomic_helper_crtc_duplicate_state(crtc, &cstate->base);
-+
-+	cstate->topology_mixer_count =
-+		to_dcp_crtc_state(crtc->state)->topology_mixer_count;
-+	cstate->topology_bits_per_component =
-+		to_dcp_crtc_state(crtc->state)->topology_bits_per_component;
-+	memcpy(cstate->mixer_roi, to_dcp_crtc_state(crtc->state)->mixer_roi,
-+	       sizeof(cstate->mixer_roi));
-+	return &cstate->base;
-+}
-+
-+static void dcp_crtc_atomic_destroy_state(struct drm_crtc *crtc,
-+					  struct drm_crtc_state *state)
-+{
-+	struct dcp_crtc_state *cstate = to_dcp_crtc_state(state);
-+
-+	__drm_atomic_helper_crtc_destroy_state(state);
-+	kfree(cstate);
-+}
-+
-+static struct drm_crtc_state *
-+dcp_crtc_atomic_create_state(struct drm_crtc *crtc)
-+{
-+	struct dcp_crtc_state *cstate;
-+
-+	cstate = kzalloc_obj(*cstate, GFP_KERNEL);
-+	if (!cstate)
-+		return ERR_PTR(-ENOMEM);
-+
-+	__drm_atomic_helper_crtc_state_init(&cstate->base, crtc);
-+	cstate->topology_mixer_count = 1;
-+	cstate->topology_bits_per_component = 8;
-+	return &cstate->base;
-+}
-+
-+static enum drm_mode_status
-+dcp_crtc_mode_valid(struct drm_crtc *crtc,
-+		    const struct drm_display_mode *mode)
-+{
-+	struct dcp_dpu_kms *kms = dcp_crtc_get_kms(crtc);
-+
-+	if (mode->hdisplay > kms->caps->max_width)
-+		return MODE_BAD_WIDTH;
-+
-+	return MODE_OK;
-+}
-+
-+static void dcp_crtc_atomic_begin(struct drm_crtc *crtc,
-+				  struct drm_atomic_commit *state)
-+{
-+	struct dcp_crtc *dcp_crtc = to_dcp_crtc(crtc);
-+	struct dcp_crtc_state *cstate = to_dcp_crtc_state(crtc->state);
-+	struct dcp_dpu_kms *dcp_kms = dcp_crtc_get_kms(crtc);
-+	u32 mixer_count;
-+	u32 session_id;
++	const struct dcp_caps *caps;
 +	u32 i;
-+	int ret;
++
++	if (!dcp_kms->caps)
++		return false;
++
++	caps = dcp_kms->caps;
++	for (i = 0; i < caps->num_vig_pipes; i++)
++		if (caps->vig_pipe_ids[i] == pipe_id)
++			return true;
++
++	for (i = 0; i < caps->num_dma_pipes; i++)
++		if (caps->dma_pipe_ids[i] == pipe_id)
++			return true;
++
++	return false;
++}
++
++static bool dcp_plane_pipe_is_vig(const struct dcp_caps *caps, u32 pipe_id)
++{
++	u32 i;
++
++	for (i = 0; i < caps->num_vig_pipes; i++)
++		if (caps->vig_pipe_ids[i] == pipe_id)
++			return true;
++
++	return false;
++}
++
++static bool dcp_plane_pipe_busy(struct drm_atomic_commit *state,
++				struct drm_plane *self, u32 pipe_id)
++{
++	struct drm_plane *plane;
++	struct drm_plane_state *plane_state;
++	struct drm_plane *iter_plane;
++	struct drm_plane_state *new_plane_state;
++	int i;
++
++	drm_for_each_plane(plane, state->dev) {
++		if (plane == self)
++			continue;
++
++		plane_state = plane->state;
++		for_each_new_plane_in_state(state, iter_plane, new_plane_state, i) {
++			if (iter_plane == plane) {
++				plane_state = new_plane_state;
++				break;
++			}
++		}
++
++		if (plane_state && plane_state->crtc && plane_state->visible &&
++		    to_dcp_plane_state(plane_state)->hfi_pipe_id == pipe_id)
++			return true;
++	}
++
++	return false;
++}
++
++static u32 dcp_plane_assign_pipe(struct dcp_dpu_kms *dcp_kms,
++				 struct drm_atomic_commit *state,
++				 struct drm_plane *plane,
++				 struct dcp_plane_state *pstate,
++				 bool yuv, bool scaling)
++{
++	const struct dcp_caps *caps = dcp_kms->caps;
++	u32 i, pipe_id;
++
++	/* YUV scanout requires a VIG pipe with the CSC path. */
++	if (dcp_plane_hfi_pipe_valid(dcp_kms, pstate->hfi_pipe_id) &&
++	    (!yuv || dcp_plane_pipe_is_vig(caps, pstate->hfi_pipe_id)) &&
++	    (!scaling || dcp_plane_pipe_is_vig(caps, pstate->hfi_pipe_id)) &&
++	    !dcp_plane_pipe_busy(state, plane, pstate->hfi_pipe_id))
++		return pstate->hfi_pipe_id;
 +
 +	/*
-+	 * MSM commits pass flags=0 to drm_atomic_helper_commit_planes().
-+	 * ACTIVE_ONLY would also skip atomic_flush() for inactive CRTCs, where
-+	 * this driver still needs to capture pending DRM events.
++	 * R1/virtual pipes are intentionally not allocated as independent
++	 * planes yet. They require transactional physical-pipe/R1 ownership
++	 * and multirect programming, which will be added with the resource
++	 * manager.
 +	 */
-+	if (!crtc->state->active)
-+		return;
-+	if (!dcp_kms->commit_pm_active) {
-+		cstate->hfi_error = -EIO;
-+		return;
++	for (i = 0; i < caps->num_vig_pipes; i++) {
++		pipe_id = caps->vig_pipe_ids[i];
++		if (!dcp_plane_pipe_busy(state, plane, pipe_id))
++			return pipe_id;
 +	}
 +
-+	if (!dcp_crtc_get_session(crtc, &session_id)) {
-+		cstate->hfi_error = -ENODEV;
-+		return;
++	if (yuv || scaling)
++		return U32_MAX;
++
++	for (i = 0; i < caps->num_dma_pipes; i++) {
++		pipe_id = caps->dma_pipe_ids[i];
++		if (!dcp_plane_pipe_busy(state, plane, pipe_id))
++			return pipe_id;
 +	}
 +
-+	if (cstate->core_clk > 0 || cstate->dram_ib > 0) {
-+		ret = dcp_hfi_crtc_set_bw(dcp_kms->hfi, session_id,
-+					  cstate->dram_ib,  cstate->dram_ab,
-+					  cstate->llcc_ib,  cstate->llcc_ab,
-+					  cstate->core_clk);
-+		if (ret) {
-+			cstate->hfi_error = ret;
-+			return;
-+		}
++	return U32_MAX;
++}
++
++static const struct {
++	u32 fourcc;
++	u64 modifier;
++	u32 hfi_fmt;
++} dcp_fmt_table[] = {
++	{ DRM_FORMAT_ABGR8888,    DRM_FORMAT_MOD_QCOM_COMPRESSED, HFI_COLOR_FORMAT_UBWC_RGBA8888 },
++	{ DRM_FORMAT_XBGR8888,    DRM_FORMAT_MOD_QCOM_COMPRESSED, HFI_COLOR_FORMAT_UBWC_RGBX8888 },
++	{ DRM_FORMAT_ABGR2101010, DRM_FORMAT_MOD_QCOM_COMPRESSED,
++		HFI_COLOR_FORMAT_UBWC_RGBA10_10_10_2 },
++	{ DRM_FORMAT_XBGR2101010, DRM_FORMAT_MOD_QCOM_COMPRESSED,
++		HFI_COLOR_FORMAT_UBWC_RGBX10_10_10_2 },
++	{ DRM_FORMAT_BGR565,      DRM_FORMAT_MOD_QCOM_COMPRESSED, HFI_COLOR_FORMAT_UBWC_RGB565 },
++	{ DRM_FORMAT_NV12,        DRM_FORMAT_MOD_QCOM_COMPRESSED, HFI_COLOR_FORMAT_UBWC_NV12 },
++	{ DRM_FORMAT_P010,        DRM_FORMAT_MOD_QCOM_COMPRESSED, HFI_COLOR_FORMAT_UBWC_P010 },
++
++	{ DRM_FORMAT_RGB565,       DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_BGR565 },
++	{ DRM_FORMAT_BGR565,       DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_RGB565 },
++	{ DRM_FORMAT_RGB888,       DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_BGR888 },
++	{ DRM_FORMAT_BGR888,       DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_RGB888 },
++	{ DRM_FORMAT_ARGB8888,     DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_BGRA8888 },
++	{ DRM_FORMAT_ABGR8888,     DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_RGBA8888 },
++	{ DRM_FORMAT_RGBA8888,     DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_ABGR8888 },
++	{ DRM_FORMAT_BGRA8888,     DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_ARGB8888 },
++	{ DRM_FORMAT_XRGB8888,     DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_BGRX8888 },
++	{ DRM_FORMAT_XBGR8888,     DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_RGBX8888 },
++	{ DRM_FORMAT_RGBX8888,     DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_XBGR8888 },
++	{ DRM_FORMAT_BGRX8888,     DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_XRGB8888 },
++	{ DRM_FORMAT_ARGB2101010,  DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_BGRA10_10_10_2 },
++	{ DRM_FORMAT_ABGR2101010,  DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_RGBA10_10_10_2 },
++	{ DRM_FORMAT_RGBA1010102,  DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_ABGR2_10_10_10 },
++	{ DRM_FORMAT_BGRA1010102,  DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_ARGB2_10_10_10 },
++	{ DRM_FORMAT_XRGB2101010,  DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_BGRX10_10_10_2 },
++	{ DRM_FORMAT_XBGR2101010,  DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_RGBX10_10_10_2 },
++	{ DRM_FORMAT_RGBX1010102,  DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_XBGR2_10_10_10 },
++	{ DRM_FORMAT_BGRX1010102,  DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_XRGB2_10_10_10 },
++	{ DRM_FORMAT_ARGB1555,     DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_BGRA5551 },
++	{ DRM_FORMAT_ABGR1555,     DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_RGBA5551 },
++	{ DRM_FORMAT_RGBA5551,     DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_ABGR1555 },
++	{ DRM_FORMAT_BGRA5551,     DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_ARGB1555 },
++	{ DRM_FORMAT_XRGB1555,     DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_BGRX5551 },
++	{ DRM_FORMAT_XBGR1555,     DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_RGBX5551 },
++	{ DRM_FORMAT_RGBX5551,     DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_XBGR1555 },
++	{ DRM_FORMAT_BGRX5551,     DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_XRGB1555 },
++	{ DRM_FORMAT_ARGB4444,     DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_BGRA4444 },
++	{ DRM_FORMAT_ABGR4444,     DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_RGBA4444 },
++	{ DRM_FORMAT_RGBA4444,     DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_ABGR4444 },
++	{ DRM_FORMAT_BGRA4444,     DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_ARGB4444 },
++	{ DRM_FORMAT_XRGB4444,     DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_BGRX4444 },
++	{ DRM_FORMAT_XBGR4444,     DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_RGBX4444 },
++	{ DRM_FORMAT_RGBX4444,     DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_XBGR4444 },
++	{ DRM_FORMAT_BGRX4444,     DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_XRGB4444 },
++	{ DRM_FORMAT_YUV420,       DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_YU12 },
++	{ DRM_FORMAT_YVU420,       DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_YV12 },
++	{ DRM_FORMAT_NV12,         DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_NV12 },
++	{ DRM_FORMAT_NV21,         DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_NV21 },
++	{ DRM_FORMAT_P010,         DRM_FORMAT_MOD_LINEAR, HFI_COLOR_FORMAT_P010 },
++};
++
++static u32 dcp_drm_to_hfi_format(u32 fourcc, u64 modifier)
++{
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(dcp_fmt_table); i++) {
++		if (dcp_fmt_table[i].fourcc == fourcc &&
++		    dcp_fmt_table[i].modifier == modifier)
++			return dcp_fmt_table[i].hfi_fmt;
 +	}
 +
-+	mixer_count = cstate->topology_mixer_count;
-+	if (mixer_count < 1 || mixer_count > DCP_MAX_MIXERS) {
-+		cstate->hfi_error = -EINVAL;
-+		return;
-+	}
-+	for (i = 0; i < mixer_count; i++) {
-+		struct drm_rect *roi = &cstate->mixer_roi[i];
++	return U32_MAX;
++}
 +
-+		if (drm_rect_width(roi) <= 0 || drm_rect_height(roi) <= 0) {
-+			drm_err(crtc->dev, "CRTC%u: invalid zero-sized LM%u ROI\n",
-+				dcp_crtc->display_id, i);
-+			cstate->hfi_error = -EINVAL;
-+			return;
-+		}
++static u32 dcp_drm_to_hfi_rotation(u32 drm_rotation)
++{
++	u32 hfi_rot = 0;
 +
-+		ret = dcp_hfi_crtc_set_resource(dcp_kms->hfi, session_id,
-+						i, drm_rect_width(roi),
-+						drm_rect_height(roi),
-+						roi->x1, roi->y1);
-+		if (ret) {
-+			cstate->hfi_error = ret;
-+			return;
-+		}
-+	}
++	if (drm_rotation & DRM_MODE_ROTATE_0)
++		hfi_rot |= HFI_DISPLAY_ROTATION_0;
++	if (drm_rotation & DRM_MODE_ROTATE_90)
++		hfi_rot |= HFI_DISPLAY_ROTATION_90;
++	if (drm_rotation & DRM_MODE_ROTATE_180)
++		hfi_rot |= HFI_DISPLAY_ROTATION_180;
++	if (drm_rotation & DRM_MODE_ROTATE_270)
++		hfi_rot |= HFI_DISPLAY_ROTATION_270;
++	if (drm_rotation & DRM_MODE_REFLECT_X)
++		hfi_rot |= HFI_DISPLAY_REFLECT_X;
++	if (drm_rotation & DRM_MODE_REFLECT_Y)
++		hfi_rot |= HFI_DISPLAY_REFLECT_Y;
 +
-+	ret = dcp_hfi_crtc_set_dest_roi(dcp_kms->hfi, session_id, 0, 0,
-+					crtc->state->adjusted_mode.hdisplay,
-+					crtc->state->adjusted_mode.vdisplay);
-+	if (ret) {
-+		cstate->hfi_error = ret;
-+		return;
++	if (!hfi_rot)
++		hfi_rot = HFI_DISPLAY_ROTATION_0;
++
++	return hfi_rot;
++}
++
++static u32 dcp_drm_to_hfi_blend_op(u32 drm_blend_mode)
++{
++	switch (drm_blend_mode) {
++	case DRM_MODE_BLEND_PIXEL_NONE:	return HFI_BLEND_OP_OPAQUE;
++	case DRM_MODE_BLEND_PREMULTI:	return HFI_BLEND_OP_PREMULTIPLIED;
++	case DRM_MODE_BLEND_COVERAGE:	return HFI_BLEND_OP_COVERAGE;
++	default:			return HFI_BLEND_OP_NOT_DEFINED;
 +	}
 +}
 +
-+static void dcp_crtc_atomic_flush(struct drm_crtc *crtc,
-+				  struct drm_atomic_commit *state)
++static u16 dcp_compute_bg_alpha(u32 pixel_blend_mode, u16 fg_alpha)
 +{
-+	struct dcp_crtc *dcp_crtc = to_dcp_crtc(crtc);
-+	struct dcp_crtc_state *cstate = to_dcp_crtc_state(crtc->state);
-+	struct dcp_dpu_kms *dcp_kms = dcp_crtc_get_kms(crtc);
-+	unsigned long flags;
-+	u32 session_id;
-+	int ret;
-+
-+	/* Inactive CRTCs may carry an event but must not receive HFI updates. */
-+	if (!crtc->state->enable || !crtc->state->active)
-+		goto flush_done;
-+	drm_dbg_driver(crtc->dev, "DCP_FLUSH CRTC%u mask=0x%x err=%d\n",
-+		       dcp_crtc->display_id, crtc->state->plane_mask,
-+		       cstate->hfi_error);
-+
-+	if (!dcp_crtc_get_session(crtc, &session_id)) {
-+		drm_dbg_driver(crtc->dev,
-+			       "CRTC%u: atomic flush without HFI session\n",
-+			       dcp_crtc->display_id);
-+		goto flush_done;
-+	}
-+
-+	if (cstate->hfi_error)
-+		goto flush_done;
-+
-+	ret = dcp_hfi_crtc_set_scan_sequence_id(dcp_kms->hfi, session_id,
-+						++dcp_crtc->commit_seq_id);
-+	if (ret)
-+		goto flush_error;
-+
-+	goto flush_done;
-+
-+flush_error:
-+	cstate->hfi_error = ret;
-+
-+flush_done:
-+	spin_lock_irqsave(&crtc->dev->event_lock, flags);
-+	dcp_crtc->event = crtc->state->event;
-+	crtc->state->event = NULL;
-+	spin_unlock_irqrestore(&crtc->dev->event_lock, flags);
-+}
-+
-+void dcp_crtc_set_session(struct drm_crtc *crtc, u32 session_id)
-+{
-+	struct dcp_crtc *dcp_crtc;
-+	unsigned long flags;
-+
-+	dcp_crtc = to_dcp_crtc(crtc);
-+	spin_lock_irqsave(&dcp_crtc->spin_lock, flags);
-+	dcp_crtc->session_id = session_id;
-+	dcp_crtc->session_valid = true;
-+	spin_unlock_irqrestore(&dcp_crtc->spin_lock, flags);
-+}
-+
-+void dcp_crtc_clear_session(struct drm_crtc *crtc)
-+{
-+	struct dcp_crtc *dcp_crtc;
-+	unsigned long flags;
-+
-+	dcp_crtc = to_dcp_crtc(crtc);
-+	spin_lock_irqsave(&dcp_crtc->spin_lock, flags);
-+	dcp_crtc->session_valid = false;
-+	dcp_crtc->session_id = 0;
-+	spin_unlock_irqrestore(&dcp_crtc->spin_lock, flags);
-+}
-+
-+bool dcp_crtc_get_session(struct drm_crtc *crtc, u32 *session_id)
-+{
-+	struct dcp_crtc *dcp_crtc;
-+	unsigned long flags;
-+	bool valid;
-+
-+	dcp_crtc = to_dcp_crtc(crtc);
-+	spin_lock_irqsave(&dcp_crtc->spin_lock, flags);
-+	valid = dcp_crtc->session_valid;
-+	if (valid)
-+		*session_id = dcp_crtc->session_id;
-+	spin_unlock_irqrestore(&dcp_crtc->spin_lock, flags);
-+
-+	return valid;
-+}
-+
-+void dcp_crtc_set_topology_state(struct drm_crtc_state *state,
-+				 u32 mixer_count,
-+				 u32 bits_per_component)
-+{
-+	struct dcp_crtc_state *cstate = to_dcp_crtc_state(state);
-+
-+	cstate->topology_mixer_count = mixer_count;
-+	cstate->topology_bits_per_component = bits_per_component;
-+}
-+
-+void dcp_crtc_commit_kickoff(struct drm_crtc *crtc)
-+{
-+	struct dcp_crtc *dcp_crtc = to_dcp_crtc(crtc);
-+	struct dcp_dpu_kms *dcp_kms = dcp_crtc_get_kms(crtc);
-+	struct dcp_crtc_state *cstate = to_dcp_crtc_state(crtc->state);
-+	u32 session_id;
-+	int ret;
-+
-+	if (cstate->hfi_error) {
-+		drm_err(crtc->dev,
-+			"DCP_TRIGGER CRTC%u suppressed after HFI error %d\n",
-+			dcp_crtc->display_id, cstate->hfi_error);
-+		return;
-+	}
-+
-+	if (!dcp_crtc_get_session(crtc, &session_id)) {
-+		drm_warn(crtc->dev,
-+			 "CRTC%u: no active session, skipping FRAME_TRIGGER\n",
-+			 dcp_crtc->display_id);
-+		return;
-+	}
-+
-+	/* MSM serializes commits, so only one scan-start may be pending. */
-+	if (atomic_cmpxchg(&dcp_crtc->pending_kickoff_cnt, 0, 1)) {
-+		drm_err(crtc->dev,
-+			"CRTC%u: frame scan-start already pending (dropped commit_seq_id=%u, in-flight pending_seq_id=%u)\n",
-+			dcp_crtc->display_id, dcp_crtc->commit_seq_id,
-+			dcp_crtc->pending_seq_id);
-+		cstate->hfi_error = -EBUSY;
-+		return;
-+	}
-+	dcp_crtc->pending_seq_id = dcp_crtc->commit_seq_id;
-+
-+	ret = dcp_hfi_display_commit(dcp_kms->hfi, session_id);
-+	if (ret) {
-+		drm_err(crtc->dev,
-+			"HFI commit failed for CRTC%u (session=%u): %d\n",
-+			dcp_crtc->display_id, session_id, ret);
-+		atomic_dec(&dcp_crtc->pending_kickoff_cnt);
-+		wake_up(&dcp_crtc->frame_done_wq);
++	switch (pixel_blend_mode) {
++	case DRM_MODE_BLEND_PIXEL_NONE:
++		return DRM_BLEND_ALPHA_OPAQUE - fg_alpha;
++	case DRM_MODE_BLEND_PREMULTI:
++	case DRM_MODE_BLEND_COVERAGE:
++		return (fg_alpha != DRM_BLEND_ALPHA_OPAQUE) ? fg_alpha : 0;
++	default:
++		return DRM_BLEND_ALPHA_OPAQUE;
 +	}
 +}
 +
-+void dcp_crtc_wait_for_commit_done(struct drm_crtc *crtc)
++static u32 dcp_hfi_scale_alpha(const struct drm_plane_state *state, u32 alpha)
 +{
-+	struct dcp_crtc *dcp_crtc = to_dcp_crtc(crtc);
-+	unsigned long timeout = msecs_to_jiffies(DCP_FRAME_DONE_TIMEOUT_MS);
++	if (to_dcp_crtc_state(state->crtc->state)->topology_bits_per_component >= 10)
++		return alpha;
 +
-+	if (!atomic_read(&dcp_crtc->pending_kickoff_cnt))
-+		return;
-+
-+	if (!wait_event_timeout(dcp_crtc->frame_done_wq,
-+				atomic_read(&dcp_crtc->pending_kickoff_cnt) == 0,
-+				timeout)) {
-+		drm_err(crtc->dev,
-+			"frame scan-start timeout for CRTC%u pending_seq_id=%u commit_seq_id=%u\n",
-+			dcp_crtc->display_id, dcp_crtc->pending_seq_id,
-+			dcp_crtc->commit_seq_id);
-+		atomic_set(&dcp_crtc->pending_kickoff_cnt, 0);
-+	}
++	return alpha << 8;
 +}
 +
-+void dcp_crtc_complete_commit(struct drm_crtc *crtc)
++static u64 dcp_plane_calc_bw(u32 bpp,
++			     const struct drm_display_mode *mode,
++			     const struct drm_rect *src,
++			     const struct drm_rect *dst)
 +{
-+	struct dcp_crtc *dcp_crtc = to_dcp_crtc(crtc);
-+	struct dcp_crtc_state *cstate = to_dcp_crtc_state(crtc->state);
-+	unsigned long flags;
++	int src_w = drm_rect_width(src) >> 16;
++	int src_h = drm_rect_height(src) >> 16;
++	int dst_h = drm_rect_height(dst);
++	int fps   = drm_mode_vrefresh(mode);
++	int vbp   = mode->vtotal - mode->vsync_end;
++	int vpw   = mode->vsync_end - mode->vsync_start;
++	int vfp   = mode->vsync_start - mode->vdisplay;
++	u32 hw_latency = 25;
++	u64 scale_factor = (src_h > dst_h) ? mult_frac(src_h, 1, dst_h) : 1;
++	u64 plane_bw, prefill_bw;
 +
-+	spin_lock_irqsave(&crtc->dev->event_lock, flags);
-+	if (dcp_crtc->event) {
-+		drm_dbg_driver(crtc->dev,
-+			       "DCP_TS CRTC%u: page-flip event send time=%lld vblank_count=%llu commit_seq_id=%u pending_seq_id=%u hfi_error=%d%s\n",
-+			       dcp_crtc->display_id, ktime_to_ns(ktime_get()),
-+			       drm_crtc_vblank_count(crtc),
-+			       dcp_crtc->commit_seq_id, dcp_crtc->pending_seq_id,
-+			       cstate->hfi_error,
-+			       dcp_crtc->commit_seq_id != dcp_crtc->pending_seq_id ?
-+			       " MISMATCH-UNCONFIRMED-FRAME" : "");
-+		drm_crtc_send_vblank_event(crtc, dcp_crtc->event);
-+		dcp_crtc->event = NULL;
-+	}
-+	spin_unlock_irqrestore(&crtc->dev->event_lock, flags);
-+}
++	plane_bw = (u64)src_w * mode->vtotal * fps * bpp * scale_factor;
++	prefill_bw = plane_bw * hw_latency;
 +
-+int dcp_crtc_vblank(struct drm_crtc *crtc, bool enable)
-+{
-+	struct dcp_dpu_kms *dcp_kms = dcp_crtc_get_kms(crtc);
-+	u32 session_id;
-+	int ret;
-+
-+	/* A published session implies KMS/HFI setup has completed. */
-+	if (!dcp_crtc_get_session(crtc, &session_id))
-+		return -ENODEV;
-+
-+	if (enable)
-+		ret = dcp_hfi_display_event_register_async(dcp_kms->hfi,
-+							   session_id, HFI_EVENT_VSYNC);
++	if ((vbp + vpw) > hw_latency)
++		do_div(prefill_bw, (vbp + vpw));
++	else if ((vbp + vpw + vfp) < hw_latency)
++		do_div(prefill_bw, (vbp + vpw + vfp));
 +	else
-+		ret = dcp_hfi_display_event_deregister_async(dcp_kms->hfi,
-+							     session_id, HFI_EVENT_VSYNC);
++		do_div(prefill_bw, hw_latency);
++
++	/* HFI DRAM/LLCC votes are expressed in Kbps. */
++	return div_u64(max(plane_bw, prefill_bw), 1000);
++}
++
++static u64 dcp_plane_calc_clk(const struct drm_display_mode *mode,
++			      const struct drm_rect *src,
++			      const struct drm_rect *dst)
++{
++	int src_h = drm_rect_height(src) >> 16;
++	int dst_w = drm_rect_width(dst);
++	int dst_h = drm_rect_height(dst);
++	int fps   = drm_mode_vrefresh(mode);
++	u64 clk   = (u64)dst_w * mode->vtotal * fps;
++
++	if (src_h > dst_h) {
++		clk *= src_h;
++		do_div(clk, dst_h);
++	}
++	return clk;
++}
++
++void dcp_plane_calc_perf(const struct drm_plane_state *state,
++			 const struct drm_display_mode *mode,
++			 struct dcp_plane_perf *perf)
++{
++	struct drm_rect src, dst;
++	u32 bpp;
++
++	memset(perf, 0, sizeof(*perf));
++
++	if (!state || !state->visible || !state->fb || !mode || !mode->clock ||
++	    !drm_mode_vrefresh(mode))
++		return;
++
++	src = drm_plane_state_src(state);
++	dst = drm_plane_state_dest(state);
++	bpp = drm_format_info_bpp(state->fb->format, 0);
++
++	perf->fetch_bw = dcp_plane_calc_bw(bpp, mode, &src, &dst);
++	perf->clk = dcp_plane_calc_clk(mode, &src, &dst);
++}
++
++static inline u32 *prop_u32(u32 *p, u32 prop_id, u32 lid, u32 val)
++{
++	*p++ = HFI_PACK_KEY(prop_id, 0, 2);
++	*p++ = lid;
++	*p++ = val;
++	return p;
++}
++
++static inline u32 *prop_roi(u32 *p, u32 prop_id, u32 lid,
++			    u32 x, u32 y, u32 w, u32 h)
++{
++	*p++ = HFI_PACK_KEY(prop_id, 0, 5);
++	*p++ = lid;
++	*p++ = x; *p++ = y; *p++ = w; *p++ = h;
++	return p;
++}
++
++static inline u32 *prop_attach(u32 *p, u32 lid)
++{
++	*p++ = HFI_PACK_KEY(HFI_PROPERTY_DISPLAY_ATTACH_LAYER, 0, 1);
++	*p++ = lid;
++	return p;
++}
++
++static inline u32 *prop_src_addr(u32 *p, u32 lid,
++				 const dma_addr_t *iova, u32 hfi_fmt)
++{
++	/* The firmware format is struct hfi_plane_buff: all low words,
++	 * followed by all high words, then the common descriptor fields.
++	 */
++	p += HFI_PACK(p, HFI_PROPERTY_LAYER_SRC_ADDR, lid,
++		      lower_32_bits(iova[0]), lower_32_bits(iova[1]),
++		      lower_32_bits(iova[2]), lower_32_bits(iova[3]),
++		      upper_32_bits(iova[0]), upper_32_bits(iova[1]),
++		      upper_32_bits(iova[2]), upper_32_bits(iova[3]),
++		      0, 0, 0, hfi_fmt);
++	return p;
++}
++
++static inline u32 *prop_stride(u32 *p, u32 lid, const u32 *pitches)
++{
++	int i;
++
++	*p++ = HFI_PACK_KEY(HFI_PROPERTY_LAYER_STRIDE, 0, 5);
++	*p++ = lid;
++	for (i = 0; i < 4; i++)
++		*p++ = pitches[i];
++	return p;
++}
++
++static inline u32 *prop_cache_attr(u32 *p, u32 lid, u32 state, u32 op)
++{
++	*p++ = HFI_PACK_KEY(HFI_PROPERTY_LAYER_CACHE_ATTR, 0, 3);
++	*p++ = lid;
++	*p++ = state;
++	*p++ = op;
++	return p;
++}
++
++static int dcp_plane_build_one_hfi_props_packet(struct dcp_plane_state *pstate,
++						const struct drm_plane_state *state,
++						u32 session_id, u32 packet_id,
++						u8 *packet)
++{
++	struct drm_framebuffer *fb = state->fb;
++	struct hfi_cmd_buff_hdl hdl;
++	struct hfi_header_info hdr_info;
++	struct hfi_packet_info pkt_info;
++	u32 payload[DCP_PLANE_PROP_PKT_MAX_SIZE / sizeof(u32)];
++	u32 *p = payload;
++	u32 *num_props_ptr;
++	u32 num_props = 0;
++	u32 hfi_format;
++	u32 hfi_rotation;
++	u32 hfi_blend_op;
++	u32 pitches[4] = { 0 };
++	dma_addr_t fb_iova[HFI_MAX_PLANES] = { 0 };
++	u32 src_x, src_y, src_w, src_h;
++	u32 dst_x, dst_y, dst_w, dst_h;
++	u32 hfi_alpha, hfi_bg_alpha;
++	u32 lid = pstate->hfi_pipe_id;
++	int i, ret;
++	u32 payload_words;
++
++	hfi_format = pstate->hfi_format;
++
++	hfi_rotation = dcp_drm_to_hfi_rotation(state->rotation);
++	hfi_blend_op = dcp_drm_to_hfi_blend_op(state->pixel_blend_mode);
++
++	src_x = state->src_x >> 16;
++	src_y = state->src_y >> 16;
++	src_w = state->src_w >> 16;
++	src_h = state->src_h >> 16;
++	dst_x = state->crtc_x;
++	dst_y = state->crtc_y;
++	dst_w = state->crtc_w;
++	dst_h = state->crtc_h;
++
++	hfi_alpha = dcp_hfi_scale_alpha(state, state->alpha);
++	hfi_bg_alpha = dcp_hfi_scale_alpha(state,
++					   dcp_compute_bg_alpha(state->pixel_blend_mode,
++								state->alpha));
++
++	for (i = 0; i < 4 && i < fb->format->num_planes; i++)
++		pitches[i] = fb->pitches[i];
++
++	for (i = 0; i < HFI_MAX_PLANES && i < fb->format->num_planes; i++)
++		fb_iova[i] = msm_framebuffer_iova(fb, i);
++
++	num_props_ptr = p++;
++
++	p = prop_roi(p, HFI_PROPERTY_LAYER_SRC_ROI, lid,
++		     src_x, src_y, src_w, src_h);
++	num_props++;
++
++	p = prop_roi(p, HFI_PROPERTY_LAYER_DEST_ROI, lid,
++		     dst_x, dst_y, dst_w, dst_h);
++	num_props++;
++
++	p = prop_attach(p, lid);
++	num_props++;
++
++	p = prop_src_addr(p, lid, fb_iova, hfi_format);
++	num_props++;
++
++	p = prop_stride(p, lid, pitches);
++	num_props++;
++
++	p = prop_u32(p, HFI_PROPERTY_LAYER_SRC_FORMAT, lid, hfi_format);
++	num_props++;
++
++	p = prop_u32(p, HFI_PROPERTY_LAYER_ROTATION, lid, hfi_rotation);
++	num_props++;
++
++	p = prop_cache_attr(p, lid,
++			    HFI_CACHE_STATE_DISABLE,
++			    HFI_CACHE_OP_TYPE_NONE);
++	num_props++;
++
++	p = prop_u32(p, HFI_PROPERTY_LAYER_ZPOS, lid,
++		     state->normalized_zpos);
++	num_props++;
++
++	p = prop_u32(p, HFI_PROPERTY_LAYER_ALPHA, lid, hfi_alpha);
++	num_props++;
++
++	p = prop_u32(p, HFI_PROPERTY_LAYER_BG_ALPHA, lid, hfi_bg_alpha);
++	num_props++;
++
++	p = prop_u32(p, HFI_PROPERTY_LAYER_BLEND_TYPE, lid, hfi_blend_op);
++	num_props++;
++
++	p = prop_u32(p, HFI_PROPERTY_LAYER_SRC_IMG_SIZE_W, lid,
++		     pstate->src_img_w);
++	num_props++;
++
++	p = prop_u32(p, HFI_PROPERTY_LAYER_SRC_IMG_SIZE_H, lid,
++		     pstate->src_img_h);
++	num_props++;
++
++	*num_props_ptr = num_props;
++
++	payload_words = p - payload;
++
++	hdl.cmd_buffer = packet;
++	hdl.size       = DCP_PLANE_PROP_PKT_MAX_SIZE;
++
++	hdr_info.num_packets   = 0;
++	hdr_info.cmd_buff_type = HFI_CMD_BUFF_DISPLAY;
++	hdr_info.object_id     = session_id;
++	hdr_info.header_id     = packet_id;
++
++	ret = hfi_create_header(&hdl, &hdr_info);
 +	if (ret)
 +		return ret;
 +
++	pkt_info.cmd          = HFI_COMMAND_DISPLAY_SET_PROPERTY;
++	pkt_info.id           = session_id & 0xFFFF;
++	pkt_info.flags        = HFI_TX_FLAGS_NON_DISCARDABLE;
++	pkt_info.packet_id    = packet_id;
++	pkt_info.payload_type = HFI_PAYLOAD_U32_ARRAY;
++	pkt_info.payload_size = payload_words * sizeof(u32);
++	pkt_info.payload_ptr  = payload;
++
++	ret = hfi_create_full_packet(&hdl, &pkt_info);
++	if (ret) {
++		pstate->prop_pkt_size = 0;
++		return ret;
++	}
++
++	pstate->prop_pkt_size = hfi_get_header_size(&hdl);
++
++	drm_dbg_driver(state->plane->dev,
++		       "DCP_COMMIT p=%u pipe=%u src=%ux%u+%ux%u dst=%ux%u+%ux%u fmt=0x%x mod=0x%llx alpha=%u bg_alpha=%u props=%u words=%u size=%zu\n",
++		       state->plane->base.id, lid, src_x, src_y, src_w, src_h,
++		       dst_x, dst_y, dst_w, dst_h, hfi_format, fb->modifier,
++		       hfi_alpha, hfi_bg_alpha, num_props, payload_words,
++		       pstate->prop_pkt_size);
 +	return 0;
 +}
 +
-+static void dcp_crtc_vblank_callback(struct drm_crtc *crtc, u64 timestamp_ns)
++static int dcp_plane_build_hfi_props_packet(struct dcp_plane_state *pstate,
++					    const struct drm_plane_state *state,
++					    u32 session_id, u32 packet_id)
 +{
-+	struct dcp_crtc *dcp_crtc = to_dcp_crtc(crtc);
-+
-+	/* DRM owns the vblank enable state and filters late HFI callbacks. */
-+	if (!READ_ONCE(drm_crtc_vblank_crtc(crtc)->enabled))
-+		return;
-+
-+	if (timestamp_ns)
-+		WRITE_ONCE(dcp_crtc->hw_vblank_timestamp_ns, timestamp_ns);
-+
-+	if (ktime_compare(dcp_crtc->vblank_cb_time, ktime_set(0, 0)) == 0)
-+		dcp_crtc->vblank_cb_time = ktime_get();
-+	else
-+		dcp_crtc->vblank_cb_count++;
-+
-+	drm_dbg_driver(crtc->dev,
-+		       "DCP_TS CRTC%u: HFI VSYNC time=%lld hw_time=%llu vblank_count=%llu (pre-handle)\n",
-+		       dcp_crtc->display_id, ktime_to_ns(ktime_get()),
-+		       timestamp_ns, drm_crtc_vblank_count(crtc));
-+	drm_crtc_handle_vblank(crtc);
-+}
-+
-+static struct drm_crtc *dcp_crtc_find_by_session_id(struct dcp_dpu_kms *dcp_kms,
-+						    u32 session_id)
-+{
-+	struct drm_crtc *crtc;
-+	u32 active_session_id;
-+	unsigned int i;
-+
-+	for (i = 0; i < dcp_kms->num_crtcs; i++) {
-+		crtc = dcp_kms->crtcs[i].crtc;
-+		if (crtc && dcp_crtc_get_session(crtc, &active_session_id) &&
-+		    active_session_id == session_id)
-+			return crtc;
-+	}
-+
-+	return NULL;
-+}
-+
-+void dcp_crtc_hfi_vblank_cb(struct dcp_drv *drv, u32 session_id, u64 timestamp_ns)
-+{
-+	struct drm_crtc *crtc;
-+
-+	/* Ignore async events until KMS is linked during probe or teardown. */
-+	if (!drv || !drv->kms)
-+		return;
-+
-+	crtc = dcp_crtc_find_by_session_id(drv->kms, session_id);
-+	if (!crtc) {
-+		drm_err_ratelimited(drv->kms->dev,
-+				    "unknown CRTC for HFI VSYNC session %u\n",
-+				    session_id);
-+		return;
-+	}
-+
-+	dcp_crtc_vblank_callback(crtc, timestamp_ns);
-+}
-+
-+void dcp_crtc_hfi_frame_scan_start_cb(struct dcp_drv *drv, u32 session_id,
-+				      u32 sequence_id, u64 timestamp_ns)
-+{
-+	struct dcp_dpu_kms *dcp_kms;
-+	struct dcp_crtc *dcp_crtc;
-+	struct drm_crtc *crtc;
-+
-+	/* Ignore async events until KMS is linked during probe or teardown. */
-+	if (!drv || !drv->kms)
-+		return;
-+
-+	dcp_kms = drv->kms;
-+	crtc = dcp_crtc_find_by_session_id(dcp_kms, session_id);
-+	if (!crtc) {
-+		drm_err_ratelimited(dcp_kms->dev,
-+				    "unknown CRTC for HFI frame-scan-start session %u seq=%u\n",
-+				    session_id, sequence_id);
-+		return;
-+	}
-+
-+	dcp_crtc = to_dcp_crtc(crtc);
-+	/* A single pending commit makes equality valid across sequence wrap. */
-+	if (sequence_id != dcp_crtc->pending_seq_id) {
-+		drm_warn(crtc->dev,
-+			 "CRTC%u: ignoring stale FRAME_SCAN_START seq=%u expected=%u\n",
-+			 dcp_crtc->display_id, sequence_id,
-+			 dcp_crtc->pending_seq_id);
-+		return;
-+	}
-+	drm_dbg_driver(crtc->dev,
-+		       "DCP_TS CRTC%u: FRAME_SCAN_START seq=%u time=%lld hw_time=%llu vblank_count=%llu\n",
-+		       dcp_crtc->display_id, sequence_id,
-+		       ktime_to_ns(ktime_get()), timestamp_ns,
-+		       drm_crtc_vblank_count(crtc));
-+	/* Scan start retires the buffers from the previous frame. */
-+	if (atomic_cmpxchg(&dcp_crtc->pending_kickoff_cnt, 1, 0) == 1)
-+		wake_up(&dcp_crtc->frame_done_wq);
-+}
-+
-+void dcp_crtc_hfi_frame_scan_complete_cb(struct dcp_drv *drv, u32 session_id,
-+					 u32 sequence_id, u64 timestamp_ns)
-+{
-+	struct dcp_dpu_kms *dcp_kms;
-+	struct drm_crtc *crtc;
-+
-+	/* Ignore async events until KMS is linked during probe or teardown. */
-+	if (!drv || !drv->kms)
-+		return;
-+
-+	dcp_kms = drv->kms;
-+	crtc = dcp_crtc_find_by_session_id(dcp_kms, session_id);
-+	if (!crtc) {
-+		drm_err_ratelimited(dcp_kms->dev,
-+				    "unknown CRTC for HFI frame-scan-complete session %u seq=%u\n",
-+				    session_id, sequence_id);
-+		return;
-+	}
-+
-+	/* Scan complete is independent of commit retirement at scan start. */
-+	drm_dbg_driver(crtc->dev,
-+		       "DCP_TS CRTC%u: FRAME_SCAN_COMPLETE seq=%u time=%lld hw_time=%llu vblank_count=%llu\n",
-+		       to_dcp_crtc(crtc)->display_id, sequence_id,
-+		       ktime_to_ns(ktime_get()), timestamp_ns,
-+		       drm_crtc_vblank_count(crtc));
-+}
-+
-+static int dcp_crtc_setup_mixer_rois(struct drm_crtc *crtc,
-+				     struct drm_crtc_state *crtc_state,
-+				     struct dcp_crtc_state *cstate)
-+{
-+	const struct drm_display_mode *mode = &crtc_state->adjusted_mode;
-+	u32 mixer_count = cstate->topology_mixer_count;
-+	u32 mixer_width = mode->hdisplay / mixer_count;
-+	u32 i;
-+
-+	if (!mixer_width)
-+		return -EINVAL;
-+
-+	for (i = 0; i < mixer_count; i++) {
-+		struct drm_rect *roi = &cstate->mixer_roi[i];
-+
-+		roi->x1 = (mode->hdisplay * i) / mixer_count;
-+		roi->y1 = 0;
-+		roi->x2 = (mode->hdisplay * (i + 1)) / mixer_count;
-+		roi->y2 = mode->vdisplay;
-+		drm_dbg_driver(crtc->dev,
-+			       "DCP_CHECK CRTC%u LM%u roi=(%d,%d %dx%d)\n",
-+				to_dcp_crtc(crtc)->display_id, i,
-+				roi->x1, roi->y1,
-+				drm_rect_width(roi), drm_rect_height(roi));
-+	}
-+
-+	return 0;
-+}
-+
-+static int dcp_crtc_atomic_check(struct drm_crtc *crtc,
-+				 struct drm_atomic_commit *state)
-+{
-+	struct dcp_dpu_kms *dcp_kms = dcp_crtc_get_kms(crtc);
-+	struct drm_crtc_state *crtc_state =
-+		drm_atomic_get_new_crtc_state(state, crtc);
-+	struct dcp_crtc_state *cstate = to_dcp_crtc_state(crtc_state);
-+	u32 mixer_count;
 +	int ret;
 +
-+	drm_dbg_atomic(crtc->dev, "CRTC%u: atomic_check enable=%d active=%d mode=%s\n",
-+		       crtc->base.id, crtc_state->enable, crtc_state->active,
-+		       crtc_state->mode.name[0] ? crtc_state->mode.name : "none");
++	pstate->prop_pkt_size = 0;
 +
-+	if (!crtc_state->enable || !crtc_state->active)
++	ret = dcp_plane_build_one_hfi_props_packet(pstate, state, session_id,
++						   packet_id, pstate->prop_pkt);
++	return ret;
++}
++
++static int dcp_plane_prepare_fb(struct drm_plane *plane,
++				struct drm_plane_state *new_state)
++{
++	struct dcp_plane_state *pstate = to_dcp_plane_state(new_state);
++	int ret;
++
++	drm_dbg_driver(plane->dev,
++		       "plane%u: prepare_fb fb=%u\n",
++		       plane->base.id,
++		       new_state->fb ? new_state->fb->base.id : 0);
++
++	if (!new_state->fb)
 +		return 0;
 +
-+	mixer_count = cstate->topology_mixer_count;
-+	if (mixer_count < 1 || mixer_count > DCP_MAX_MIXERS) {
-+		drm_dbg_atomic(crtc->dev,
-+			       "CRTC%u: invalid mixer count %u (limit 1..%u)\n",
-+				crtc->base.id, mixer_count, DCP_MAX_MIXERS);
-+		return -EINVAL;
-+	}
-+
-+	ret = dcp_crtc_setup_mixer_rois(crtc, crtc_state, cstate);
++	ret = drm_gem_plane_helper_prepare_fb(plane, new_state);
 +	if (ret)
 +		return ret;
 +
-+	if (crtc_state->adjusted_mode.hdisplay > dcp_kms->caps->max_width) {
-+		drm_dbg_atomic(crtc->dev,
-+			       "CRTC%u: mode width %d exceeds DCP max width %u\n",
-+			       crtc->base.id,
-+			       crtc_state->adjusted_mode.hdisplay,
-+			       dcp_kms->caps->max_width);
++	ret = msm_framebuffer_prepare(new_state->fb, pstate->needs_dirtyfb);
++	if (ret) {
++		drm_err(plane->dev, "plane%u: framebuffer prepare failed: %d\n",
++			plane->base.id, ret);
++		return ret;
++	}
++
++	return 0;
++}
++
++static void dcp_plane_cleanup_fb(struct drm_plane *plane,
++				 struct drm_plane_state *old_state)
++{
++	struct dcp_plane_state *pstate = to_dcp_plane_state(old_state);
++
++	drm_dbg_driver(plane->dev,
++		       "plane%u: cleanup_fb fb=%u\n",
++		       plane->base.id,
++		       old_state->fb ? old_state->fb->base.id : 0);
++
++	if (!old_state->fb)
++		return;
++
++	msm_framebuffer_cleanup(old_state->fb, pstate->needs_dirtyfb);
++}
++
++static int dcp_plane_atomic_check(struct drm_plane *plane,
++				  struct drm_atomic_commit *state)
++{
++	struct drm_plane_state *new_state =
++		drm_atomic_get_new_plane_state(state, plane);
++	struct dcp_plane_state *pstate = to_dcp_plane_state(new_state);
++	struct dcp_dpu_kms *dcp_kms = _dcp_plane_get_kms(plane);
++	struct drm_crtc_state *crtc_state;
++	struct drm_rect src;
++	struct drm_rect fb_rect = { 0 };
++	int min_scale = DRM_PLANE_NO_SCALING;
++	int max_scale = DRM_PLANE_NO_SCALING;
++	bool scaling;
++	int ret, i;
++	struct dcp_plane_perf perf;
++
++	drm_dbg_driver(plane->dev,
++		       "DCP_CHECK plane%u pipe=%u src=(%u,%u %ux%u) dst=(%d,%d %ux%u)\n",
++			plane->base.id, pstate->hfi_pipe_id,
++			new_state->src_x >> 16, new_state->src_y >> 16,
++			new_state->src_w >> 16, new_state->src_h >> 16,
++			new_state->crtc_x, new_state->crtc_y,
++			new_state->crtc_w, new_state->crtc_h);
++
++	pstate->prop_pkt_size = 0;
++	pstate->fetch_bw = 0;
++	pstate->clk = 0;
++
++	if (!new_state->crtc)
++		return 0;
++
++	crtc_state = drm_atomic_get_new_crtc_state(state, new_state->crtc);
++	if (IS_ERR(crtc_state)) {
++		ret = PTR_ERR(crtc_state);
++		drm_err(plane->dev, "plane%u: failed to get CRTC state: %d\n",
++			plane->base.id, ret);
++		return ret;
++	}
++
++	if (!new_state->fb)
++		return 0;
++
++	scaling = new_state->src_w != ((u32)new_state->crtc_w << 16) ||
++			  new_state->src_h != ((u32)new_state->crtc_h << 16);
++
++	pstate->hfi_pipe_id = dcp_plane_assign_pipe(dcp_kms, state, plane,
++						    pstate, new_state->fb->format->is_yuv,
++						    scaling);
++	if (pstate->hfi_pipe_id == U32_MAX) {
++		drm_err(plane->dev, "plane%u: no compatible HFI pipe available\n",
++			plane->base.id);
++		return -ENOSPC;
++	}
++
++	if (dcp_plane_pipe_is_vig(dcp_kms->caps, pstate->hfi_pipe_id)) {
++		min_scale = FRAC_16_16(1, DCP_MAX_UPSCALE_RATIO);
++		max_scale = DCP_MAX_DOWNSCALE_RATIO << 16;
++	}
++
++	ret = drm_atomic_helper_check_plane_state(new_state, crtc_state,
++						  min_scale, max_scale,
++						  true, true);
++	if (ret) {
++		drm_err(plane->dev, "plane%u: plane state check failed: %d\n",
++			plane->base.id, ret);
++		return ret;
++	}
++
++	if (!new_state->visible)
++		return 0;
++	if (new_state->crtc_x < 0 || new_state->crtc_y < 0 ||
++	    new_state->crtc_w <= 0 || new_state->crtc_h <= 0 ||
++	    (u64)new_state->crtc_x + new_state->crtc_w >
++			crtc_state->adjusted_mode.hdisplay ||
++	    (u64)new_state->crtc_y + new_state->crtc_h >
++			crtc_state->adjusted_mode.vdisplay) {
++		drm_err(plane->dev,
++			"plane%u: destination out of bounds: (%d,%d %ux%u), mode %ux%u\n",
++			plane->base.id, new_state->crtc_x, new_state->crtc_y,
++			new_state->crtc_w, new_state->crtc_h,
++			crtc_state->adjusted_mode.hdisplay,
++			crtc_state->adjusted_mode.vdisplay);
++		return -EINVAL;
++	}
++
++	if (new_state->normalized_zpos >= DCP_MAX_BLEND_STAGES) {
++		drm_dbg_atomic(plane->dev,
++			       "plane%u: zpos %u exceeds blend stages %u\n",
++				plane->base.id, new_state->normalized_zpos,
++				DCP_MAX_BLEND_STAGES);
++		return -EINVAL;
++	}
++
++	dcp_plane_calc_perf(new_state, &crtc_state->adjusted_mode, &perf);
++	pstate->fetch_bw = perf.fetch_bw;
++	pstate->clk = perf.clk;
++
++	pstate->hfi_format = dcp_drm_to_hfi_format(new_state->fb->format->format,
++						   new_state->fb->modifier);
++	if (pstate->hfi_format == U32_MAX) {
++		drm_dbg_atomic(plane->dev, "plane%u: unsupported format 0x%x mod 0x%llx\n",
++			       plane->base.id,
++				 new_state->fb->format->format,
++				 new_state->fb->modifier);
++		drm_err(plane->dev,
++			"plane%u: unsupported format 0x%x modifier 0x%llx\n",
++			plane->base.id, new_state->fb->format->format,
++			new_state->fb->modifier);
++		return -EINVAL;
++	}
++
++	fb_rect.x2 = new_state->fb->width;
++	fb_rect.y2 = new_state->fb->height;
++
++	if (drm_rect_width(&fb_rect) > DCP_MAX_IMG_WIDTH ||
++	    drm_rect_height(&fb_rect) > DCP_MAX_IMG_HEIGHT) {
++		drm_err(plane->dev,
++			"plane%u: framebuffer too large: %ux%u (limit %ux%u)\n",
++			plane->base.id, new_state->fb->width, new_state->fb->height,
++			DCP_MAX_IMG_WIDTH, DCP_MAX_IMG_HEIGHT);
 +		return -E2BIG;
 +	}
 +
++	for (i = 0; i < new_state->fb->format->num_planes; i++) {
++		if (new_state->fb->pitches[i] > DCP_SSPP_MAX_PITCH_SIZE) {
++			drm_err(plane->dev,
++				"plane%u: pitch[%d]=%u exceeds limit %u\n",
++				plane->base.id, i, new_state->fb->pitches[i],
++				DCP_SSPP_MAX_PITCH_SIZE);
++			return -E2BIG;
++		}
++	}
++
++	src = drm_plane_state_src(new_state);
++
++	pstate->src_img_w = new_state->fb->width;
++	pstate->src_img_h = new_state->fb->height;
++
++	if (new_state->fb->format->is_yuv) {
++		u32 src_x = src.x1 >> 16;
++		u32 src_y = src.y1 >> 16;
++		u32 src_w = drm_rect_width(&src) >> 16;
++		u32 src_h = drm_rect_height(&src) >> 16;
++
++		if (src_w < 2 || src_h < 2) {
++			drm_err(plane->dev,
++				"plane%u: YUV source too small: %ux%u\n",
++				plane->base.id, src_w, src_h);
++			return -EINVAL;
++		}
++
++		if (src_x & 0x1 || src_y & 0x1 || src_w & 0x1 || src_h & 0x1) {
++			drm_err(plane->dev,
++				"plane%u: unaligned YUV source: (%u,%u %ux%u)\n",
++				plane->base.id, src_x, src_y, src_w, src_h);
++			return -EINVAL;
++		}
++	}
++
 +	return 0;
 +}
 +
-+static u32 dcp_crtc_get_vblank_counter(struct drm_crtc *crtc)
++static void dcp_plane_set_hfi_error(const struct drm_plane_state *state, int ret)
 +{
-+	return drm_crtc_vblank_count(crtc);
++	struct dcp_crtc_state *cstate;
++
++	cstate = to_dcp_crtc_state(state->crtc->state);
++	if (!cstate->hfi_error)
++		cstate->hfi_error = ret;
 +}
 +
-+static bool dcp_crtc_get_vblank_timestamp(struct drm_crtc *crtc, int *max_error,
-+					  ktime_t *vblank_time, bool in_vblank_irq)
++static int dcp_plane_submit_update(struct drm_plane *plane,
++				   struct drm_plane_state *new_state)
 +{
-+	struct dcp_crtc *dcp_crtc = to_dcp_crtc(crtc);
-+	u64 timestamp_ns = READ_ONCE(dcp_crtc->hw_vblank_timestamp_ns);
-+
-+	if (!timestamp_ns)
-+		return false;
-+
-+	*vblank_time = ns_to_ktime(timestamp_ns);
-+	return true;
-+}
-+
-+static void dcp_crtc_atomic_enable(struct drm_crtc *crtc,
-+				   struct drm_atomic_commit *state)
-+{
-+	struct dcp_dpu_kms *dcp_kms = dcp_crtc_get_kms(crtc);
-+	struct dcp_crtc_state *cstate = to_dcp_crtc_state(crtc->state);
++	struct dcp_plane_state *pstate = to_dcp_plane_state(new_state);
++	struct dcp_dpu_kms *dcp_kms = _dcp_plane_get_kms(plane);
 +	u32 session_id;
 +	int ret;
 +
-+	if (!dcp_crtc_get_session(crtc, &session_id))
-+		return;
-+
-+	ret = dcp_hfi_crtc_set_power_mode(dcp_kms->hfi, session_id,
-+					  HFI_MODE_DPMS_ON);
-+	if (ret) {
-+		drm_err(crtc->dev, "CRTC%u: DPMS ON failed: %d\n",
-+			to_dcp_crtc(crtc)->display_id, ret);
-+		cstate->hfi_error = ret;
++	if (!dcp_crtc_get_session(new_state->crtc, &session_id)) {
++		drm_dbg_driver(plane->dev,
++			       "plane%u: update before HFI session open, deferring\n",
++			       plane->base.id);
++		return 0;
 +	}
 +
-+	drm_crtc_vblank_on(crtc);
++	pstate->prop_pkt_id =
++		(u32)atomic_inc_return(&dcp_kms->hfi->packet_id);
++
++	ret = dcp_plane_build_hfi_props_packet(pstate, new_state, session_id,
++					       pstate->prop_pkt_id);
++	if (ret)
++		return ret;
++
++	ret = dcp_hfi_submit_prop_pkt(dcp_kms->hfi, pstate->prop_pkt,
++				      pstate->prop_pkt_size);
++	if (ret)
++		return ret;
++
++	drm_dbg_driver(plane->dev,
++		       "plane%u: submitted HFI update pipe=%u bytes=%zu\n",
++		       plane->base.id, pstate->hfi_pipe_id, pstate->prop_pkt_size);
++
++	return 0;
 +}
 +
-+static void dcp_crtc_atomic_disable(struct drm_crtc *crtc,
++static int dcp_plane_submit_disable(struct drm_plane *plane,
++				    struct drm_plane_state *old_state)
++{
++	struct dcp_plane_state *pstate = to_dcp_plane_state(old_state);
++	struct dcp_dpu_kms *dcp_kms = _dcp_plane_get_kms(plane);
++	u32 session_id;
++
++	if (!old_state->crtc)
++		return 0;
++
++	if (!dcp_crtc_get_session(old_state->crtc, &session_id)) {
++		drm_dbg_driver(plane->dev,
++			       "plane%u: disable after HFI session close, skipping detach\n",
++			       plane->base.id);
++		return 0;
++	}
++
++	return dcp_hfi_plane_disable(dcp_kms->hfi, session_id,
++				     pstate->hfi_pipe_id);
++}
++
++static void dcp_plane_atomic_update(struct drm_plane *plane,
 +				    struct drm_atomic_commit *state)
 +{
-+	struct dcp_dpu_kms *dcp_kms = dcp_crtc_get_kms(crtc);
-+	struct dcp_crtc_state *cstate = to_dcp_crtc_state(crtc->state);
-+	u32 session_id;
++	struct drm_plane_state *new_state =
++		drm_atomic_get_new_plane_state(state, plane);
++	struct dcp_plane_state *pstate = to_dcp_plane_state(new_state);
 +	int ret;
 +
-+	if (dcp_crtc_get_session(crtc, &session_id)) {
-+		ret = dcp_hfi_crtc_set_bw(dcp_kms->hfi, session_id, 0, 0, 0, 0, 0);
-+		if (ret) {
-+			drm_err(crtc->dev,
-+				"CRTC%u: clearing bandwidth vote failed: %d\n",
-+				to_dcp_crtc(crtc)->display_id, ret);
-+			cstate->hfi_error = ret;
-+		}
++	drm_dbg_driver(plane->dev,
++		       "plane%u: atomic_update visible=%d fb=%u pipe_id=%u\n",
++		       plane->base.id, new_state->visible,
++		       new_state->fb ? new_state->fb->base.id : 0,
++		       pstate->hfi_pipe_id);
 +
-+		ret = dcp_hfi_crtc_set_power_mode(dcp_kms->hfi, session_id,
-+						  HFI_MODE_DPMS_OFF);
-+		if (ret) {
-+			drm_err(crtc->dev, "CRTC%u: DPMS OFF failed: %d\n",
-+				to_dcp_crtc(crtc)->display_id, ret);
-+			cstate->hfi_error = ret;
-+		}
-+	}
++	pstate->prop_pkt_size = 0;
 +
-+	drm_crtc_vblank_off(crtc);
-+}
++	if (!new_state->visible || !new_state->fb)
++		return;
 +
-+static const struct drm_crtc_funcs dcp_crtc_funcs = {
-+	.set_config             = drm_atomic_helper_set_config,
-+	.page_flip              = drm_atomic_helper_page_flip,
-+	.atomic_create_state    = dcp_crtc_atomic_create_state,
-+	.atomic_duplicate_state = dcp_crtc_atomic_duplicate_state,
-+	.atomic_destroy_state   = dcp_crtc_atomic_destroy_state,
-+	.enable_vblank          = msm_crtc_enable_vblank,
-+	.disable_vblank         = msm_crtc_disable_vblank,
-+	.get_vblank_counter     = dcp_crtc_get_vblank_counter,
-+	.get_vblank_timestamp   = dcp_crtc_get_vblank_timestamp,
-+};
-+
-+static const struct drm_crtc_helper_funcs dcp_crtc_helper_funcs = {
-+	.atomic_check         = dcp_crtc_atomic_check,
-+	.atomic_enable        = dcp_crtc_atomic_enable,
-+	.atomic_disable       = dcp_crtc_atomic_disable,
-+	.atomic_begin         = dcp_crtc_atomic_begin,
-+	.atomic_flush         = dcp_crtc_atomic_flush,
-+	.mode_valid           = dcp_crtc_mode_valid,
-+};
-+
-+struct drm_crtc *dcp_crtc_init(struct dcp_dpu_kms *kms,
-+			       struct drm_plane *primary_plane,
-+			       u32 display_id)
-+{
-+	struct drm_device *dev = kms->dev;
-+	struct dcp_crtc *dcp_crtc;
-+	int ret;
-+
-+	dcp_crtc = drmm_kzalloc(dev, sizeof(*dcp_crtc), GFP_KERNEL);
-+	if (!dcp_crtc)
-+		return ERR_PTR(-ENOMEM);
-+
-+	dcp_crtc->display_id = display_id;
-+
-+	spin_lock_init(&dcp_crtc->spin_lock);
-+	init_waitqueue_head(&dcp_crtc->frame_done_wq);
-+	atomic_set(&dcp_crtc->pending_kickoff_cnt, 0);
-+
-+	ret = drmm_crtc_init_with_planes(dev, &dcp_crtc->base,
-+					 primary_plane, NULL,
-+					 &dcp_crtc_funcs,
-+					 NULL);
++	ret = dcp_plane_submit_update(plane, new_state);
 +	if (ret) {
-+		drm_err(dev, "CRTC%u init failed: %d\n", display_id, ret);
-+		return ERR_PTR(ret);
++		drm_err(plane->dev,
++			"plane%u: HFI update failed: %d\n", plane->base.id, ret);
++		dcp_plane_set_hfi_error(new_state, ret);
++		return;
++	}
++}
++
++static void dcp_plane_atomic_disable(struct drm_plane *plane,
++				     struct drm_atomic_commit *state)
++{
++	struct drm_plane_state *old_state =
++		drm_atomic_get_old_plane_state(state, plane);
++	struct dcp_plane_state *pstate = to_dcp_plane_state(old_state);
++	int ret;
++
++	drm_dbg_driver(plane->dev,
++		       "plane%u: atomic_disable pipe_id=%u\n",
++		       plane->base.id, pstate->hfi_pipe_id);
++
++	ret = dcp_plane_submit_disable(plane, old_state);
++	if (ret) {
++		drm_err(plane->dev,
++			"plane%u: HFI detach failed: %d\n", plane->base.id, ret);
++		dcp_plane_set_hfi_error(old_state, ret);
 +	}
 +
-+	drm_crtc_helper_add(&dcp_crtc->base, &dcp_crtc_helper_funcs);
-+
-+	drm_dbg_driver(dev, "CRTC%u initialized\n", display_id);
-+	return &dcp_crtc->base;
++	pstate->prop_pkt_size = 0;
++	pstate->prop_pkt_id = 0;
 +}
-diff --git a/drivers/gpu/drm/msm/dcp/dcp_crtc.h b/drivers/gpu/drm/msm/dcp/dcp_crtc.h
++
++static struct drm_plane_state *
++dcp_plane_atomic_duplicate_state(struct drm_plane *plane)
++{
++	struct dcp_plane_state *pstate, *old_pstate;
++
++	if (WARN_ON(!plane->state))
++		return NULL;
++
++	old_pstate = to_dcp_plane_state(plane->state);
++	pstate = kzalloc_obj(*pstate, GFP_KERNEL);
++	if (!pstate)
++		return NULL;
++
++	__drm_atomic_helper_plane_duplicate_state(plane, &pstate->base);
++	pstate->hfi_pipe_id     = old_pstate->hfi_pipe_id;
++	pstate->src_img_w       = old_pstate->src_img_w;
++	pstate->src_img_h       = old_pstate->src_img_h;
++	pstate->fetch_bw       = old_pstate->fetch_bw;
++	pstate->clk            = old_pstate->clk;
++	pstate->needs_dirtyfb  = old_pstate->needs_dirtyfb;
++	pstate->prop_pkt_size   = 0;
++	pstate->prop_pkt_id     = old_pstate->prop_pkt_id;
++
++	return &pstate->base;
++}
++
++static void dcp_plane_atomic_destroy_state(struct drm_plane *plane,
++					   struct drm_plane_state *state)
++{
++	__drm_atomic_helper_plane_destroy_state(state);
++	kfree(to_dcp_plane_state(state));
++}
++
++static struct drm_plane_state *
++dcp_plane_atomic_create_state(struct drm_plane *plane)
++{
++	struct dcp_plane_state *pstate;
++	u32 hfi_pipe_id = to_dcp_plane(plane)->hfi_pipe_id;
++
++	pstate = kzalloc_obj(*pstate, GFP_KERNEL);
++	if (!pstate)
++		return NULL;
++
++	__drm_atomic_helper_plane_state_init(&pstate->base, plane);
++	pstate->hfi_pipe_id = hfi_pipe_id;
++
++	return &pstate->base;
++}
++
++static void dcp_plane_atomic_print_state(struct drm_printer *p,
++					 const struct drm_plane_state *state)
++{
++	const struct dcp_plane_state *pstate = to_dcp_plane_state(state);
++
++	drm_printf(p, "\tprop_pkt_size=%zu\n", pstate->prop_pkt_size);
++	drm_printf(p, "\thfi_pipe_id=%u\n", pstate->hfi_pipe_id);
++
++	if (pstate->prop_pkt_size) {
++		u32 hfi_rot = dcp_drm_to_hfi_rotation(state->rotation);
++
++		drm_printf(p, "\thfi_format=0x%x\n", pstate->hfi_format);
++		drm_printf(p, "\thfi_rotation=0x%x\n", hfi_rot);
++	}
++}
++
++static bool dcp_plane_format_mod_supported(struct drm_plane *plane,
++					   u32 format, uint64_t modifier)
++{
++	if (modifier == DRM_FORMAT_MOD_LINEAR)
++		return true;
++
++	if (modifier == DRM_FORMAT_MOD_QCOM_COMPRESSED)
++		return dcp_drm_to_hfi_format(format, modifier) != U32_MAX;
++
++	return false;
++}
++
++static const struct drm_plane_helper_funcs dcp_plane_helper_funcs = {
++	.prepare_fb     = dcp_plane_prepare_fb,
++	.cleanup_fb     = dcp_plane_cleanup_fb,
++	.atomic_check   = dcp_plane_atomic_check,
++	.atomic_update  = dcp_plane_atomic_update,
++	.atomic_disable = dcp_plane_atomic_disable,
++};
++
++static const struct drm_plane_funcs dcp_plane_funcs = {
++	.update_plane           = drm_atomic_helper_update_plane,
++	.disable_plane          = drm_atomic_helper_disable_plane,
++	.atomic_create_state    = dcp_plane_atomic_create_state,
++	.atomic_duplicate_state = dcp_plane_atomic_duplicate_state,
++	.atomic_destroy_state   = dcp_plane_atomic_destroy_state,
++	.format_mod_supported   = dcp_plane_format_mod_supported,
++	.atomic_print_state     = dcp_plane_atomic_print_state,
++};
++
++struct drm_plane *dcp_plane_init(struct drm_device *dev,
++				 u32 hfi_pipe_id,
++				 enum drm_plane_type type,
++				 unsigned long possible_crtcs)
++{
++	struct dcp_plane *dcp_plane;
++	struct drm_plane *plane;
++	int ret;
++
++	dcp_plane = drmm_universal_plane_alloc(dev, struct dcp_plane, base,
++					       possible_crtcs,
++							       &dcp_plane_funcs,
++							       dcp_plane_formats,
++							       ARRAY_SIZE(dcp_plane_formats),
++							       dcp_format_modifiers,
++					   type, NULL);
++	if (IS_ERR(dcp_plane))
++		return ERR_CAST(dcp_plane);
++
++	plane = &dcp_plane->base;
++	drm_plane_helper_add(plane, &dcp_plane_helper_funcs);
++
++	ret = drm_plane_create_zpos_property(plane, 0, 0, DCP_ZPOS_MAX);
++	if (ret)
++		drm_dbg_driver(plane->dev, "plane%u: zpos property failed\n", hfi_pipe_id);
++
++	drm_plane_create_alpha_property(plane);
++
++	drm_plane_create_blend_mode_property(plane,
++					     BIT(DRM_MODE_BLEND_PIXEL_NONE) |
++		BIT(DRM_MODE_BLEND_PREMULTI) |
++		BIT(DRM_MODE_BLEND_COVERAGE));
++
++	drm_plane_create_rotation_property(plane,
++					   DRM_MODE_ROTATE_0,
++		DRM_MODE_ROTATE_0 | DRM_MODE_ROTATE_90 |
++		DRM_MODE_ROTATE_180 | DRM_MODE_ROTATE_270 |
++		DRM_MODE_REFLECT_X | DRM_MODE_REFLECT_Y);
++
++	drm_plane_enable_fb_damage_clips(plane);
++
++	dcp_plane->hfi_pipe_id = hfi_pipe_id;
++	if (plane->state)
++		to_dcp_plane_state(plane->state)->hfi_pipe_id = hfi_pipe_id;
++
++	drm_dbg_driver(dev, "plane initialized (type=%d, hfi_pipe_id=%u)\n",
++		       type, hfi_pipe_id);
++	return plane;
++}
+diff --git a/drivers/gpu/drm/msm/dcp/dcp_plane.h b/drivers/gpu/drm/msm/dcp/dcp_plane.h
 new file mode 100644
-index 000000000000..5866670da1e8
+index 000000000000..377a156c046a
 --- /dev/null
-+++ b/drivers/gpu/drm/msm/dcp/dcp_crtc.h
-@@ -0,0 +1,87 @@
++++ b/drivers/gpu/drm/msm/dcp/dcp_plane.h
+@@ -0,0 +1,36 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
 +/*
 + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 + *
-+ * DCP CRTC implementation.
++ * DCP plane implementation and API.
 + */
 +
-+#ifndef __DCP_CRTC_H__
-+#define __DCP_CRTC_H__
++#ifndef __DCP_PLANE_H__
++#define __DCP_PLANE_H__
 +
-+#include <linux/completion.h>
-+#include <linux/spinlock.h>
-+
-+#include <drm/drm_crtc.h>
-+#include <drm/drm_rect.h>
++#include "dcp_plane_state.h"
 +
 +struct dcp_dpu_kms;
-+struct drm_plane;
++struct drm_display_mode;
 +
-+#define DCP_MAX_MIXERS 6
-+#define DCP_MAX_BLEND_STAGES 12
-+
-+struct dcp_crtc {
-+	struct drm_crtc base;
-+	u32 display_id;
-+	u32 session_id;
-+	/* Set after DISPLAY_ENABLE; cleared after display teardown. ID zero is valid. */
-+	bool session_valid;
-+
-+	struct drm_pending_vblank_event *event;
-+	wait_queue_head_t frame_done_wq;
-+	atomic_t          pending_kickoff_cnt;
-+	/* Protects CRTC-local vblank and commit state. */
-+	spinlock_t        spin_lock;
-+	u32     vblank_cb_count;
-+	ktime_t vblank_cb_time;
-+	/* Latest firmware-reported VSYNC timestamp; 0 until the first HFI VSYNC. */
-+	u64     hw_vblank_timestamp_ns;
-+	bool    enabled;
-+	u32 commit_seq_id;
-+	u32 pending_seq_id;
++struct dcp_plane_perf {
++	u64 fetch_bw;
++	u64 clk;
 +};
 +
-+struct dcp_crtc_state {
-+	struct drm_crtc_state base;
-+
-+	u32 topology_mixer_count;
-+	u32 topology_bits_per_component;
-+	struct drm_rect mixer_roi[DCP_MAX_MIXERS];
-+
-+	int hfi_error;
-+	u64 bw_ctl;
-+
-+	u64 dram_ib;
-+	u64 dram_ab;
-+	u64 llcc_ib;
-+	u64 llcc_ab;
-+	u64 core_clk;
++struct dcp_plane {
++	struct drm_plane base;
++	u32 hfi_pipe_id;
 +};
 +
-+#define to_dcp_crtc(x)       container_of(x, struct dcp_crtc, base)
-+#define to_dcp_crtc_state(x) container_of(x, struct dcp_crtc_state, base)
++#define to_dcp_plane(x) container_of(x, struct dcp_plane, base)
 +
-+struct drm_crtc *dcp_crtc_init(struct dcp_dpu_kms *kms,
-+			       struct drm_plane *primary_plane,
-+			       u32 display_id);
++void dcp_plane_calc_perf(const struct drm_plane_state *state,
++			 const struct drm_display_mode *mode,
++			 struct dcp_plane_perf *perf);
++struct drm_plane *dcp_plane_init(struct drm_device *dev,
++				 u32 hfi_pipe_id,
++				 enum drm_plane_type type,
++				 unsigned long possible_crtcs);
 +
-+void dcp_crtc_commit_kickoff(struct drm_crtc *crtc);
-+void dcp_crtc_wait_for_commit_done(struct drm_crtc *crtc);
-+void dcp_crtc_complete_commit(struct drm_crtc *crtc);
-+int dcp_crtc_vblank(struct drm_crtc *crtc, bool enable);
-+
-+struct dcp_drv;
-+void dcp_crtc_hfi_vblank_cb(struct dcp_drv *drv, u32 session_id, u64 timestamp_ns);
-+void dcp_crtc_hfi_frame_scan_start_cb(struct dcp_drv *drv, u32 session_id,
-+				      u32 sequence_id, u64 timestamp_ns);
-+void dcp_crtc_hfi_frame_scan_complete_cb(struct dcp_drv *drv, u32 session_id,
-+					 u32 sequence_id, u64 timestamp_ns);
-+
-+void dcp_crtc_set_session(struct drm_crtc *crtc, u32 session_id);
-+void dcp_crtc_clear_session(struct drm_crtc *crtc);
-+bool dcp_crtc_get_session(struct drm_crtc *crtc, u32 *session_id);
-+void dcp_crtc_set_topology_state(struct drm_crtc_state *state,
-+				 u32 mixer_count,
-+				 u32 bits_per_component);
-+
-+#endif /* __DCP_CRTC_H__ */
-diff --git a/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.c b/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.c
++#endif /* __DCP_PLANE_H__ */
+diff --git a/drivers/gpu/drm/msm/dcp/dcp_plane_state.h b/drivers/gpu/drm/msm/dcp/dcp_plane_state.h
 new file mode 100644
-index 000000000000..44b1c2200aee
+index 000000000000..aafa93cb69b9
 --- /dev/null
-+++ b/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.c
-@@ -0,0 +1,21 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ * DCP KMS driver.
-+ */
-+
-+#include <drm/drm_crtc.h>
-+
-+#include "dcp_dpu_kms.h"
-+
-+struct drm_crtc *dcp_dpu_kms_get_crtc(struct dcp_dpu_kms *dcp_kms,
-+				      u32 display_id)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < dcp_kms->num_crtcs; i++)
-+		if (dcp_kms->crtcs[i].display_id == display_id)
-+			return dcp_kms->crtcs[i].crtc;
-+
-+	return NULL;
-+}
-diff --git a/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.h b/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.h
-new file mode 100644
-index 000000000000..528a90e71537
---- /dev/null
-+++ b/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.h
-@@ -0,0 +1,55 @@
++++ b/drivers/gpu/drm/msm/dcp/dcp_plane_state.h
+@@ -0,0 +1,37 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
 +/*
 + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ * DCP KMS state.
++ *
++ * DCP plane state definitions.
 + */
 +
-+#ifndef __DCP_DPU_KMS_H__
-+#define __DCP_DPU_KMS_H__
++#ifndef __DCP_PLANE_STATE_H__
++#define __DCP_PLANE_STATE_H__
 +
-+#include <linux/spinlock.h>
++#include <drm/drm_plane.h>
 +
-+#include "msm_drv.h"
-+#include "msm_kms.h"
++#define DCP_PLANE_PROP_PKT_MAX_SIZE	512
 +
-+struct dcp_hfi;
-+struct dcp_caps;
-+struct dcp_dsi_bridge;
-+struct dcp_drv;
-+struct drm_crtc;
++struct dcp_plane_state {
++	struct drm_plane_state base;
 +
-+#define DCP_DPU_AUTOSUSPEND_DELAY_MS	5000
-+#define DCP_DPU_MAX_CRTCS	4
-+#define DCP_DPU_MAX_PLANES	12
-+#define DCP_DPU_MAX_DSI	2
++	u64 fetch_bw;
++	u64 clk;
 +
-+struct dcp_dpu_kms {
-+	struct msm_kms		 base;
-+	struct drm_device	*dev;
-+	struct device		*pm_dev;
-+	struct dcp_drv		*drv;
-+	struct dcp_hfi		*hfi;
-+	struct dcp_caps		*caps;
-+	struct device_node	*dpus_np;
-+	struct device		*iommu_dev;
-+	bool			 rpm_enabled;
-+	bool			 commit_pm_active;
-+	struct dcp_dsi_bridge	*dsi_bridge[DCP_DPU_MAX_DSI];
-+	struct {
-+		struct drm_crtc *crtc;
-+		u32 display_id;
-+	} crtcs[DCP_DPU_MAX_CRTCS];
-+	unsigned int num_crtcs;
++	u8     prop_pkt[DCP_PLANE_PROP_PKT_MAX_SIZE];
++	size_t prop_pkt_size;
++	u32 prop_pkt_id;
++
++	bool needs_dirtyfb;
++
++	u32 src_img_w;
++	u32 src_img_h;
++
++	u32 hfi_pipe_id;
++	u32 hfi_format;
 +};
 +
-+#define to_dcp_dpu_kms(x) container_of(x, struct dcp_dpu_kms, base)
-+struct drm_crtc *dcp_dpu_kms_get_crtc(struct dcp_dpu_kms *dcp_kms,
-+				      u32 display_id);
-+int dcp_dpu_kms_prepare_crtc_session(struct dcp_dpu_kms *dcp_kms,
-+				     struct drm_crtc *crtc);
++#define to_dcp_plane_state(x) \
++	container_of(x, struct dcp_plane_state, base)
 +
-+int dcp_dpu_drm_obj_init(struct dcp_dpu_kms *dcp_kms);
-+extern const struct msm_kms_funcs dcp_dpu_kms_funcs;
-+int dcp_kms_init(struct drm_device *ddev);
-+
-+#endif /* __DCP_DPU_KMS_H__ */
++#endif /* __DCP_PLANE_STATE_H__ */
 
 -- 
 2.43.0
