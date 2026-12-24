@@ -1,51 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798100956;
-	b=PNHKxlvKmWd0nmcZPIKiag6fs8UepOK2RtFfd+FRVMPXKK9zS9m4NRhHR2k1W85juqZy
-	 gjBITvYlx27z+yApsoHFax5YAQDlq54nasMYgj7voTlZTkZL4FAk6+RZUttjr5uYRSo2p
-	 cKmnfIG2p8tFhQpGuMjuNcmXRexlXHLYXx4NUGxxkbc5KD0HEywLu2iLLCfUvBkA/8r6F
-	 RnjArq+46qghXtJcEv6Yv+yc6xdyaIJmisSF46nOhTkIFsiti+0+09AqyFUbF76BPHpKY
-	 P0zBASwejKJ2//VQ5yl8gD0GdLozGVdp7Upkf3nRij2Z8KArHdQEH75Cdrq95+pBDIg==
+	b=TMu/1DB+i1XtQyR3x6axLAOZv+tS/X5yvaqRF2Yd0vLW4MfgHkdjdJtWyCvan6kKOPUC
+	 hdwtkhcCEAFZjXP97tGai1NNQxFFl544YBwM2kKRVByBW2DRMwjG2EW9pv6nyPGegP/PO
+	 zOkCVCym69Na5ucOkM7e8gHk44xtG/FHkNYfULSdC26coyzaPpcA3fpU7Hei46KlH8OTf
+	 tZi+taQ+YsyMpWo3QwoWJjR+XCu48I+WviDyr+3ZYBSvnA+i7+MM2PMyTT86QbUkBKKIX
+	 fIRdY1xe2UiAnUFvzF2tLt1ILNaoMrfWXZFLYvU8oLDupt81J/ecp+l2B8Lbe9m8gIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798100956;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=1FFU0iLrm11ESk930c134i9K64UVroJM6qwpJcQ7e/E=;
-	b=XJp5IaIGKoFovLw9V6wYARf7alDnBR98PAMGKVhbj+lkxO/DfcEVA+90hV04KqyFXHxV
-	 PV+xX+32CjnDmDQOsehCG09LIQ4EQqzUGN4k7EMQTrUBDLFVqiS+i+MSUl4QrUq4fLvop
-	 jTqK+HVuZI7ftDuGLZEFXKHxCzZ0kknUnPuKxtAznNmRrJCCijejJzy7rnrzRljjJ2eNz
-	 0YeQHDJYp+ZZN2ubZ3oV+9q0iCoX8c4bsrJsEQdIPASs7fpCHlMNDmyREmws3k2rsGTkR
-	 wiHWBscWSpFDd5CPH4GFuN4BwX1ZUe7uyqD3ubW6U3Ioh/yT6UXpulHnm1ToWHZv4eA==
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=SvmFomuUNs5cZE1yvlWskDvVkmxKIDPFqbsTgEL4PHU=;
+	b=eokxissfW94GUmb9ej8+0q5r0z6SF082BtTTLsUSGl1GVlD9JZAg3YrOMBp56npCtAi6
+	 u5A9ef1xrOToPTdbbxO6ypufQi8zfEhmCRAeBj8g6OUu3j6rjElUijfjv9OChDxD6cXkM
+	 yd8Wl7/js0iKotUtbvI2qYXj00LpT+1/YiKaoADDIKJdUXLGPm7mAFLXz9GDQLo7nqJVn
+	 Gx21trYsl9mN+gWHvILSCbaQlbzVP8YjjJdSMEdruMro2c4cc3BevYyT0vkw9VKJdEvjV
+	 0pK4YclABvWqpjHnROmAW/wfy0ZXUvCIQXIaV7O+6pvcgQjez7dW6IvzSBLBlO3qjfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=otcaix.iscas.ac.cn;
-	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.81
-Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BaypxDx0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53B95606A327;
-	Thu, 24 Dec 2026 08:29:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53B95606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
-Received: from [127.0.1.1] (unknown [124.16.137.194])
-	by APP-03 (Coremail) with SMTP id rQCowABn817Q1yxrzS_HAA--.7075S4;
-	Thu, 24 Dec 2026 16:29:08 +0800 (CST)
-From: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
-To: Francois Romieu <romieu@fr.zoreil.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>
-Cc: Hillf Danton <hdanton@sina.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH net v3] net: sis190: fix lost TX queue wakeup between xmit and
- completion
-Date: Thu, 24 Dec 2026 08:29:04 -0000
-Message-ID: <179810094455.2581819.8787085895799823873@otcaix.iscas.ac.cn>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ECFD606A33C;
+	Thu, 24 Dec 2026 08:29:16 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BaypxDx0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D3B31F000D9;
+	Thu, 24 Dec 2026 08:29:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798100956;
+	bh=SvmFomuUNs5cZE1yvlWskDvVkmxKIDPFqbsTgEL4PHU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BaypxDx0I0nhjTijnItH5bFcSygLz7YElp49sbV+kZLPyBLhTYDSJbguJO+9PX5DU
+	 KICbHpF8483tP8zRcgtM/g0cEfNWwZUeDlPG/1PDbp9OTRw7mJ29JMzCGRmD2XBs4a
+	 ePUVY1w6P82AbRgL3V+qnDUgaK7x71YRGE8x6NcF3EK/qH0+K/ubktyoKN9W06aunx
+	 nxCza7jEcg48Vu5YI6XvAUdErRA1VgbZEZwBxWEIiVueCgF+OvtJJ2RzknNvmE/Prl
+	 Y0hZULNerJoNndkHK5rN5PCyhyXGwm1RuHKFH8lftsQJo4Zsb9Ysi+f4Xs9lsW2eBP
+	 mID77cRLDQv3Q==
+Date: Thu, 24 Dec 2026 13:59:05 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: =?utf-8?B?5qWK5pm65oiQ?= <jason98166@gmail.com>
+Cc: Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Heiko Stuebner <heiko@sntech.de>, Guochun Huang <hero.huang@rock-chips.com>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, Michael Riesch <michael.riesch@collabora.com>, 
+	Sebastian Reichel <sebastian.reichel@collabora.com>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+	Quentin Schulz <quentin.schulz@cherry.de>, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v9 08/10] phy: rockchip-samsung-dcphy: Support the new
+ phy-type and direction binding
+Message-ID: <ayzXPgvd-Vvy4P5V@debian>
+References: <20261204-dcphy-rx-v1-v9-0-fad1cfe7f536@gmail.com>
+ <20261204-dcphy-rx-v1-v9-8-fad1cfe7f536@gmail.com>
+ <ayv7V6zJ4fMbToWq@debian>
+ <CAPwA33+ejvFMgDmzwk3+4hZELTry6SxqTePT=4GWQeYn_if15g@mail.gmail.com>
+ <ayzJz1ROTuDeNhDG@debian>
+ <CAPwA33Lvf=1S_5r6J0fa5XBi6oZDsbcxmUd8REcJnMk_2Wt12w@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,133 +69,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:rQCowABn817Q1yxrzS_HAA--.7075S4
-X-Coremail-Antispam: 1UD129KBjvJXoWxuF45Zr15tr1Uur4ktrW8JFb_yoW7JrWrpF
-	WkJa4qvr1kXanYvw4xtF47JFWaga93Gr93CrZ5C3yFyw1Ykr1Uury0kay3Wr47CFWkWay8
-	Zr45Aws7Z34DJw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUm2b7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUXwA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF
-	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcV
-	CY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIE
-	c7CjxVAFwI0_Gr1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62
-	kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2
-	z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxkF7I0En4
-	kS14v26r1q6r43MxkIecxEwVAFwVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkE
-	bVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67
-	AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI
-	42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMI
-	IF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVF
-	xhVjvjDU0xZFpf9x07bIFxUUUUUU=
-X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAPwA33Lvf=1S_5r6J0fa5XBi6oZDsbcxmUd8REcJnMk_2Wt12w@mail.gmail.com>
 
-sis190_start_xmit() and sis190_tx_interrupt() run concurrently
-without a shared lock and coordinate TX queue stop/wake through
-tp->cur_tx, tp->dirty_tx, and the queue XOFF bit. Two defects in
-this handshake can leave the TX queue permanently stopped until
-dev_watchdog fires sis190_tx_timeout() and resets the device:
+On Thu, Dec 24, 2026 at 04:02:23PM +0800, 楊智成 wrote:
+> Hi Mani,
+> 
+> On Thu, Dec 24, 2026 at 01:00:44PM +0530, Manivannan Sadhasivam wrote:
+> > 'legacy' doesn't give context about 'legacy DT'. So use 'legacy_dt_phy_type'
+> > maybe?
+> 
+> But the flag is only set when the legacy cell does not match phy-type.
 
-1. Stale queue_stopped snapshot in sis190_tx_interrupt() (reachable
-   even under sequential consistency):
-   sis190_tx_interrupt() computes queue_stopped = (pending ==
-   NUM_TX_DESC) before reclaiming descriptors. If the ring holds
-   NUM_TX_DESC - 1 entries when sis190_tx_interrupt() starts,
-   queue_stopped is false. While the reclaim loop runs,
-   sis190_start_xmit() can submit one more frame, reach NUM_TX_DESC,
-   call netif_stop_queue(dev), re-read the still-unchanged
-   tp->dirty_tx, and leave the queue stopped. When
-   sis190_tx_interrupt() then publishes the advanced tp->dirty_tx,
-   queue_stopped is false so it skips netif_wake_queue(dev). Future
-   completions see pending < NUM_TX_DESC, so queue_stopped never
-   becomes true again.
+Ah, I read it otherwise.
 
-2. Missing store-load ordering on both sides:
-   sis190_start_xmit() follows netif_stop_queue(dev) with smp_rmb()
-   before re-reading tp->dirty_tx, which does not order the XOFF
-   store before the tp->dirty_tx load on weakly ordered architectures
-   (arm64, powerpc, riscv). On the completion side, smp_wmb() after
-   publishing tp->dirty_tx does not order that store before checking
-   netif_queue_stopped(dev).
+> The existing DTs with the legacy cell PHY_TYPE_DPHY do not set it, so
+> "mismatch" seems worth keeping?
+> 
 
-Fix both sides:
-- In sis190_tx_interrupt(), remove the pre-reclaim queue_stopped
-  snapshot; after updating tp->dirty_tx, issue smp_mb() and wake the
-  queue if netif_queue_stopped(dev) and
-  (READ_ONCE(tp->cur_tx) - dirty_tx) < NUM_TX_DESC.
-- In sis190_start_xmit(), replace smp_rmb() after netif_stop_queue()
-  with smp_mb__after_atomic() to pair with smp_mb() in
-  sis190_tx_interrupt().
+But 'mismatch' doesn't convey why the mismatch has occured. How about
+'legacy_phys_mismatch' or 'legacy_dt_phys_mismatch'? Here, 'phys' represents the
+DT 'phys' property.
 
-Checking (READ_ONCE(tp->cur_tx) - dirty_tx) < NUM_TX_DESC preserves
-the guard against waking a ring that was concurrently refilled.
+- Mani
 
-Found by static analysis and manual code review. Verified with LKMM
-herd7 7.58 (lost-wakeup outcome changes from Sometimes to Never) and
-by cross-compiling drivers/net/ethernet/sis/sis190.o for arm64 and
-riscv64 SMP (disassembly confirms dmb ishld/dmb ishst -> dmb ish and
-fence r,r/fence w,w -> fence rw,rw on both sides). Not tested on
-real sis190 hardware. AI assistance was used for review triage and
-drafting.
-
-Fixes: 890e8d0a3ded ("[PATCH] sis190: resurrection")
-Signed-off-by: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
----
-Changes in v3:
-- Fix the completion side in sis190_tx_interrupt() as well: drop the
-  stale pre-reclaim queue_stopped snapshot, replace smp_wmb() with
-  smp_mb(), and re-check netif_queue_stopped(dev) and available ring
-  space after publishing tp->dirty_tx.
-- Add barrier pairing comments and full SC + weak-memory analysis.
-- Start a new thread per netdev guidelines and verify with arm64 and
-  riscv64 Kbuild builds plus LKMM herd7.
-
-Link: https://lore.kernel.org/netdev/179790806013.1290947.7903106532099804083@otcaix.iscas.ac.cn/
-Link: https://lore.kernel.org/netdev/179782946958.3834726.1650924786462437855@otcaix.iscas.ac.cn/
-
- drivers/net/ethernet/sis/sis190.c | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/net/ethernet/sis/sis190.c b/drivers/net/ethernet/sis/sis190.c
-index ed5276d49..6fcc48f18 100644
---- a/drivers/net/ethernet/sis/sis190.c
-+++ b/drivers/net/ethernet/sis/sis190.c
-@@ -688,15 +688,9 @@ static void sis190_tx_interrupt(struct net_device *dev,
- {
- 	struct net_device_stats *stats = &dev->stats;
- 	u32 pending, dirty_tx = tp->dirty_tx;
--	/*
--	 * It would not be needed if queueing was allowed to be enabled
--	 * again too early (hint: think preempt and unclocked smp systems).
--	 */
--	unsigned int queue_stopped;
- 
- 	smp_rmb();
- 	pending = tp->cur_tx - dirty_tx;
--	queue_stopped = (pending == NUM_TX_DESC);
- 
- 	for (; pending; pending--, dirty_tx++) {
- 		unsigned int entry = dirty_tx % NUM_TX_DESC;
-@@ -722,8 +716,10 @@ static void sis190_tx_interrupt(struct net_device *dev,
- 
- 	if (tp->dirty_tx != dirty_tx) {
- 		tp->dirty_tx = dirty_tx;
--		smp_wmb();
--		if (queue_stopped)
-+		/* Pairs with smp_mb__after_atomic() in sis190_start_xmit(). */
-+		smp_mb();
-+		if (netif_queue_stopped(dev) &&
-+		    (READ_ONCE(tp->cur_tx) - dirty_tx) < NUM_TX_DESC)
- 			netif_wake_queue(dev);
- 	}
- }
-@@ -1242,7 +1238,8 @@ static netdev_tx_t sis190_start_xmit(struct sk_buff *skb,
- 	dirty_tx = tp->dirty_tx;
- 	if ((tp->cur_tx - NUM_TX_DESC) == dirty_tx) {
- 		netif_stop_queue(dev);
--		smp_rmb();
-+		/* Pairs with smp_mb() in sis190_tx_interrupt(). */
-+		smp_mb__after_atomic();
- 		if (dirty_tx != tp->dirty_tx)
- 			netif_wake_queue(dev);
- 	}
-
+-- 
+மணிவண்ணன் சதாசிவம்
