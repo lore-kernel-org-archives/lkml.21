@@ -1,68 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798118834;
-	b=z+eQr28wwyPPs3L1yll9PKDF+81jKU8kL5tIgHgYEIE4E4scjvdDeKcY+S0E/OpzFQW4
-	 ct+fcR+wbMVxAB6WcSfaPFlzSA/TMmLbxpPiR9DkK11wyTiSID5fpuqBvwJEjsxS0/uwX
-	 nXUXmU1QN2MfK9QhMPltx2Sx4+9+1nioWdj/vyU0CcPZxZtK1mE29TLDrl84lnwgIT2V0
-	 Pr4KUr4p9zcMo3EVr0Q5SWCyqYgPSoKNfcFlbSpJ6Fgf8zzSu/gxShhMg2g+foY9cjb3x
-	 K+sfRRmsT+zUxCfmaff35v+jPtEf+siW6rtT18CrMyGJpu/I4tE/mM90uWR405iQMdQ==
+	t=1798118891;
+	b=dJyFb/Ds23cWo8JYSrQsW1gyoo6Wr+w240C/ebUhKZUONNubqCwEe0cC0bDjghBCaIp9
+	 vr3GiaZwwPSnAC6td6XAnToOsZDL+4jfqIpjULqUY0VLSfQDeTbbHMu9wxy1A0EpWd3ZW
+	 tNaOhjOWYVXNt2NBOfWVI9iOoJ8kGhook71EWq0FwaGhQesH6Lq4xQjbZK1JdhZbQjG05
+	 nO3DX4GeMctK/ytUvKxUbbNuCqDp049tuvDRYJHnLilBUjqylU42KCi1bztIgujvU9OBx
+	 MTYOQQnG/Bi8YS0bSN8hHuaZuwbdg2EFKH1gLkKDg9ct9aHY81YK4KHQbJXOxDs+WGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798118834;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=WR175Nrm1rFTF0GBcXpj0z4O+f9kxpojZvRcWsmK65Y=;
-	b=IpzrOIa4aL3Wi0Ahu/pkruUVygejZ8v0HToJ+sl8JbZTWT/KQJG+93tree8f6HblT+35
-	 C/PPfNZOl5XsfcrRfqZoG4ZnRZk6InsRf1ytQa7NycyeY1Vry1HVacMOIlHfg0HSfZRmD
-	 RHWzLAc8pYm5fDwk8ZU/8ONQKLJ2f90DFLTZKs7nUTfQgC8X7nHS7AJbwf5YiQpyzDUwG
-	 jgQB0d4SgA9kUOQKAAKHQrKGOvlyE+dTx/07Nky02QgLdCw6MucNup+zncwm1iQOnWtm4
-	 t4ILIdxE89assSGTLqG8l9EykzFm5W5+2d64gmiR0aThmCKkONsmolXwpLqgRqrUOhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798118891;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Zmail-LocalSMTP:X-ZMAIL-USEORIGINALEMLTOOUTBOUND:
+	 X-Zmail-RealSender:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
+	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=0VGZxgiZsgm+ZPLHcRCumbcW2Rc8hBuZn+zr9hZ5pcU=;
+	b=ju3CuXSt/L2PVbSYA6hkqu1+FiTMLAJ9To6djyIuwrIdS7ad97gAqPmXjZENgBpKluDu
+	 772F5zfJnM9dGf2kuhK03K8W7eF5ZRuMqbD+pjbZTiPD/Xk/plXLr9U/JlMbgLf3IHwoP
+	 BmPH+Dht2afXNQl4fRNADeyyOuE1RPR8GnP7UDhpXkhXzwKyTws4cOaGAWz5kXyz0RYie
+	 6ySKLY0exgJgnnfLbTdkR20osdfofYAUYz2pQ9QNCTDTzT+eIjLb+Noye37gZodauQy0o
+	 IyR4/lacF5WsoEbyeqcmcHH2w/bPNuepf27+6wD1ASa7s122PjVHkW6QiW8MQsI4Wbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kjCZgG/n";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=YfOmPeoe;
+	arc=none smtp.remote-ip=160.30.148.34
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E54A1606A31A;
-	Thu, 24 Dec 2026 13:27:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 536FC606A31A;
+	Thu, 24 Dec 2026 13:28:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 536FC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kjCZgG/n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0193C1F000D9;
-	Thu, 24 Dec 2026 13:27:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798118833;
-	bh=WR175Nrm1rFTF0GBcXpj0z4O+f9kxpojZvRcWsmK65Y=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kjCZgG/niSU9Lkk0Ty2wqwrUQqbyrLtTCf0HomdMf7l/TUy9J6ptJR6xnCEKKB2JC
-	 pOj9J4ZCLZTROwDMxr4HCNemnna+x5QEol6GAMLlquO4Y7SEo96j0aKIbyiwIPJ137
-	 AfNlUD4tugktyssqWJ2XeL1X73lmQkp9pPXwyvfhW/PXYqpqO10mia0K5V1lIf4T/i
-	 OaVfRuCUnukqoqA2CTlydvwyswoGpdmU31YmTcE53V6JQg+YNHpVElx1/WHDcjNOmp
-	 xIuT5tZ1An9nWYKamoPkVcp7kLtwxwirxMajyieFijsDcmkAqBzQsEaXxLvjttEYoE
-	 YOiW5/buc1lTQ==
-Date: Thu, 24 Dec 2026 18:57:00 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Koichiro Den <den@valinux.co.jp>
-Cc: Marek Vasut <marek.vasut@mailbox.org>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, linux-pci@vger.kernel.org, Bartosz Golaszewski <brgl@kernel.org>, 
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Alex Elder <elder@riscstar.com>, Arnd Bergmann <arnd@arndb.de>, 
-	Bjorn Helgaas <bhelgaas@google.com>, Frank Li <Frank.Li@nxp.com>, 
-	Geert Uytterhoeven <geert+renesas@glider.be>, Jingoo Han <jingoohan1@gmail.com>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Magnus Damm <magnus.damm@gmail.com>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Randolph Lin <randolph@andestech.com>, 
-	Rob Herring <robh@kernel.org>, Sherry Sun <sherry.sun@nxp.com>, 
-	Siddharth Vadapalli <s-vadapalli@ti.com>, Vidya Sagar <vidyas@nvidia.com>, 
-	Vincent Guittot <vincent.guittot@linaro.org>, Wilfred Mallawa <wilfred.mallawa@wdc.com>, 
-	Xincheng Zhang <zhangxincheng@ultrarisc.com>, Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, 
-	linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org
-Subject: Re: [PATCH 1/2] PCI: dwc: rcar-gen4: Replace pe_rst GPIO PERST with
- GPIO reset aux driver
-Message-ID: <ay0djXYytu6WOlRw@debian>
-References: <20261028172133.20903-1-marek.vasut+renesas@mailbox.org>
- <18b4e960-caa1-48b0-a5aa-f3585274787d@mailbox.org>
- <auNPg8kAs2_O2_9R@ashevche-desk.local>
- <d71a988a-988e-4769-8966-0ca54eb00528@mailbox.org>
- <aywDS90g-zKpmVJW@z790sl>
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=YfOmPeoe
+Received: from mxct.zte.com.cn (unknown [192.168.251.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jw8nN1vFNz57DCf;
+	Thu, 24 Dec 2026 21:28:08 +0800 (CST)
+Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jw8n36h5Vz4x6DP;
+	Thu, 24 Dec 2026 21:27:51 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1798118871;
+	bh=86AKkcGAqNaQ4cNeifWiHawyTrP4H2J4lqwI/++SPiA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=YfOmPeoeAjG9aOmedLi2dZGzpyn4ITYzy3l+2zHatL/213Uvs+htCcnCuFIHut9Yv
+	 Z3uFSOFpG9wOsS7yzPNfTKA+8epXs4EytKcqI1wKq2AyNwUSK73hbzMLaUIW4quTnY
+	 CW67PMw1++mJ/ZZZ9bneL1gzchi8ghFxgsNXUpVsr/sIvv86/D2cU6w6fOrzFt5Qeq
+	 tXsnzTBcGdQp5IzyKvEjypjkmREblpcxQax8rePD3scvLjcljzwCCdEGl/VPaSEx5D
+	 q1UkPxuNPOjmBebg13myQQApnbvWHofa2lx6equPpoU66n7bC+QEuGUL2P6dsrrbEz
+	 2C5GjymGfN/3A==
+Received: from szxl2zmapp06.zte.com.cn ([10.1.32.108])
+	by mse-fl2.zte.com.cn with SMTP id 6BODRoxg093924;
+	Thu, 24 Dec 2026 21:27:50 +0800 (+08)
+	(envelope-from wang.yechao255@zte.com.cn)
+Received: from localhost.localdomain (unknown [10.234.74.162])
+	by smtp (Zmail) with SMTP;
+	Thu, 24 Dec 2026 21:27:53 +0800
+X-Zmail-TransId: 3e816b2d1dd803b-dbb31
+X-Zmail-LocalSMTP: 1
+X-ZMAIL-USEORIGINALEMLTOOUTBOUND: 1
+X-Zmail-RealSender: wang.yechao255@zte.com.cn
+From: Wang Yechao <wang.yechao255@zte.com.cn>
+To: liwen.wu@linux.spacemit.com
+Cc: alex@ghiti.fr, aou@eecs.berkeley.edu, lenb@kernel.org,
+        linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-riscv@lists.infradead.org, palmer@dabbelt.com, pjw@kernel.org,
+        rafael@kernel.org, stable@vger.kernel.org, sunilvl@oss.qualcomm.com,
+        sunilvl@ventanamicro.com, wang.yechao255@zte.com.cn,
+        zhanjie9@hisilicon.com
+Subject: Re: [PATCH] ACPI: RISC-V: Remove obsolete IRQ check in cpc_read_ffh()
+Date: Thu, 24 Dec 2026 21:20:35 +0800
+Message-ID: <20261224132041.4133798-1-wang.yechao255@zte.com.cn>
+X-Mailer: git-send-email 2.41.0
+In-Reply-To: <015480A9144297EB+20261224104748.2349861-1-liwen.wu@linux.spacemit.com>
+References: <015480A9144297EB+20261224104748.2349861-1-liwen.wu@linux.spacemit.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,46 +93,59 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <aywDS90g-zKpmVJW@z790sl>
+X-MAIL:mse-fl2.zte.com.cn 6BODRoxg093924
+X-TLS: YES
+X-ENVELOPE-SENDER: wang.yechao255@zte.com.cn
+X-SOURCE-IP: 192.168.251.13 unknown Thu, 24 Dec 2026 21:28:08 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B2D1DE8.000/4jw8nN1vFNz57DCf
 
-On Thu, Dec 24, 2026 at 02:40:58AM +0900, Koichiro Den wrote:
-> On Thu, Oct 29, 2026 at 05:19:35PM +0100, Marek Vasut wrote:
-> > On 10/29/26 2:52 PM, Andy Shevchenko wrote:
-> > > On Wed, Oct 28, 2026 at 06:27:36PM +0100, Marek Vasut wrote:
-> > > > On 10/28/26 6:21 PM, Marek Vasut wrote:
-> > > 
-> > > [...]
-> > > 
-> > > > Bartosz, alternatively, I wonder if there is any way to request the
-> > > > reset-gpios as reset controller reset here already. That might be even
-> > > > cleaner, but I don't think there is anything like
-> > > > devm_reset_control_bulk_get_optional_exclusive_and_also_request_the_gpio_reset()
-> > > > or devm_reset_control_get_optional_exclusive_gpio_reset() . Maybe something
-> > > > like that could be added to the reset subsystem instead ?
-> > > 
-> > > It's already there, if I'm not mistaken, one describes reset-gpios in DT,
-> > > and reset-gpio driver takes care of this.
-> > That part works fine, but please see the DT snippets in the patch, I have
-> > both resets/reset-names and reset-gpios DT properties in the same DT node.
-> > That is why I need this crutch.
+
+> Commit fcd035659dae ("ACPI: RISC-V: Fix false warning in
+> cppc_read_ffh() for same-CPU reads") added support for local FFH
+> reads with IRQs disabled. However, the original IRQ check remains
+> in place, causing cpc_read_ffh() to return -EPERM before reaching
+> the new local read paths.
 > 
-> Hi Marek,
+> This prevents CPPC FIE from reading FFH feedback counters from the
+> scheduler tick. On a SpacemiT V100 server, the resulting warning
+> flood during poweroff prevents the system from shutting down.
 > 
-> I just wonder if it would also make sense at this point to move 'reset-gpios' to
-> the Root Port node in R-Car Gen4 DTs, following 1af156149d9a. With PERST# as the
-> only reset described in the Root Port node, I think the "crutch" would no longer
-> be necessary.
-> We would need to fall back to the host bridge GPIO for old DTs (somewhat similar
-> to 250eea5c06f5?), but we could still drop dw_pcie::pe_rst in favor of something
-> like rcar_gen4_pcie::legacy_perst_gpio.
-> Please correct me if I'm missing something.
+> Remove the obsolete check as both the SBI and CSR read paths
+> already reject cross-CPU accesses with IRQs disabled.
 > 
+> Fixes: fcd035659dae ("ACPI: RISC-V: Fix false warning in cppc_read_ffh() for same-CPU reads")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Liwen Wu <liwen.wu@linux.spacemit.com>
+> ---
+> Tested on a SpacemiT V100 RISC-V server with 80 CPUs. With this
+> patch applied, CPPC FIE works correctly and the system powers off
+> normally.
+> 
+>  drivers/acpi/riscv/cppc.c | 3 ---
+>  1 file changed, 3 deletions(-)
+> 
+> diff --git a/drivers/acpi/riscv/cppc.c b/drivers/acpi/riscv/cppc.c
+> index 6eff147..774816a 100644
+> --- a/drivers/acpi/riscv/cppc.c
+> +++ b/drivers/acpi/riscv/cppc.c
+> @@ -99,9 +99,6 @@ int cpc_read_ffh(int cpu, struct cpc_reg *reg, u64 *val)
+>      struct sbi_cppc_data data;
+>      int ret;
+>  
+> -    if (WARN_ON_ONCE(irqs_disabled()))
+> -        return -EPERM;
+> -
+>      if (FFH_CPPC_TYPE(reg->address) == FFH_CPPC_SBI) {
+>          if (!cppc_ext_present)
+>              return -EINVAL;
 
-+1 for switching to Root Port binding.
+The original patch[1] I submitted removed the IRQ check, but it was modified
+during apply, so this needs to be fixed.
 
-- Mani
+[1] https://lore.kernel.org/all/20260609192856874Y8AaPpKL5TnmbgiWI8DI3@zte.com.cn/
 
--- 
-மணிவண்ணன் சதாசிவம்
+Otherwise:
+Reviewed-by: Wang Yechao <wang.yechao255@zte.com.cn>
