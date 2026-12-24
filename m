@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798120361;
-	b=n4cvDpZPg9WFE8yMEipr7gGmr3/iTQHzhrMb83iVS+YsalhS0XGLgTgS+PuVEXd0v4ct
-	 0PwPcg6OW5ZQgkA9NqHloihl04zm37rd7jEv6wfHfOmgSM4u9z7X56qddc2Pi8+nVpuXZ
-	 HeljkT86QUCazSXK5hlgYDUyHK+d90hk45lxPqvzerUtKx2QGu7Y7DH9Nd+hN3K3nUDm5
-	 QojztNDW/MDoPtYtLbv3ofPvKsbCS/y6nHg/jr7ZUbRPkYUU6+TaQctsNQRiaSsrV/4rq
-	 QANMyB+T0KBWg8vY9lJDNaGwdcv1hEHERDPb4LCGzmcM23nZ+4F5QmODV+iV5fjA6gA==
+	t=1798120438;
+	b=h1t2nssYFLWawz01DW8L4Zlyv/9S0+Dkko65JH6HE72A12uO1oVSk3D4w/RSPNYdzUHd
+	 z1iNImwx29MC+ott8lrp7lzp1zHj2XP2QGb6gXoDN3kzJmmmvKZDOneq2GAF5qhL1mwhh
+	 dC2FH6bCVqKdfmGZe3iFAxUSQHRfBmndVpazdMOZr0UMJRwB/RRm3UIAnGhTFS0gSC3W+
+	 uEcumyvc/Rvkekvhbzw9T0UR5n1KmY1gKWxIqvCRhwVlaiPnWN2OULN435fP+Bly2vonk
+	 6Nrrb2f6kzd9lp5zKn5ev0noXGZfANWoZpgl4byVBOq1mok4o5QwbKh8YdMgp0nK9Vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798120361;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798120438;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=5nfO5t2ApkSfyVF5pmK1opSlqMozpMoJ1VvA39OEuiY=;
-	b=RJMO5b9+FTpp073NNkZyZK+cURWUzy2R0/zho1+D6fq1vw3aXgBRjSY/1TANtyPz7Twq
-	 0MvFCe83WmM+CAgMjg+q72t2Lp8Bq4/Y01kATDWWQURkKmYEH4M05SZ0MlILXdoblvKBm
-	 8Y12cuMPP1OAu7+feMen9OTWr6jXFVm7Ym4Ioi79NEe82lmQmihVl95jorTNZ/LiKWDwr
-	 cyf+zV7aE61m6X6GWZyB3aX9ahkhX7bWnCi5cuPHHCwFwIwJahO+vDBckCzHbzx6V27FJ
-	 7IGIwmjVx9thdo5J2vZqHCZRY+UvoKsElwR43OCjOpXNBEPoXNIelUdo5i59Jt0xopw==
+	bh=xxD75w5U0R+E/HKT2UOmEitO9k1oIat6WIIpn+APKdg=;
+	b=UwOyxIyx/PRh6xA6MP0SiBS5+MeR8VOb81zD2Tn/81kseeiTjbtnbwXO+6CWGZR7S/zf
+	 1WZuQzXViAuBkReY/3dVDtCkHWizkNCc2FnHsvallSUZClFH4KMYEIjidI/wAVbpl8ZP7
+	 BsGRwxtzuTFeA5o43mY/4VkiCiYkLc3r0m3yWuotDEHqxgJXdyQYQQttG4dNyo0r0kmvs
+	 y8whRoMrHOPlgAJAvumufJWUMWbCoECydIR3IL6b6SWcT08M0gl5P6BLdPZsW1IYsRd5q
+	 pxX3fg3qX1lcRifTm0VWIaVsWSGZLj1dnsz/nWzjd0yESWxjPd84dwlvLzNi5v4l7+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ecCPOhVf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o2Qi+7+d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A35A606A31A;
-	Thu, 24 Dec 2026 13:52:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEE98606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 13:53:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ecCPOhVf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51B3C1F000D9;
-	Thu, 24 Dec 2026 13:52:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o2Qi+7+d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0ADCC1F000DC;
+	Thu, 24 Dec 2026 13:53:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798120360;
-	bh=5nfO5t2ApkSfyVF5pmK1opSlqMozpMoJ1VvA39OEuiY=;
+	s=k20260515; t=1798120437;
+	bh=xxD75w5U0R+E/HKT2UOmEitO9k1oIat6WIIpn+APKdg=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ecCPOhVf0KVRfnnKYJGCg9VTr8kl1IwEDYMfzJ2J+3U3EyE1cqgWy3eHsZzcwMHlZ
-	 Gz3Dje6H0+miYkaTttKQbdtf1IcDSvhfk1THgap7RUP9Ja0gl8vF3HbdVGv+amWDBF
-	 Xc2HhzqjIUM2zIRT2/Dot9VCIBCunidiUFxyRiRVtoHvZfVcX5DGwvIkw/DKBV2Idt
-	 6HTob4dpejwXEI8I0Grlnbl8iVyHFILHUFIuW+EzA9whb4ygqK3lrtnF3qMAblhEHK
-	 RvoPbwxPioztpD2nTBJw6438YldCPSfTxrZdOpSG1i12Hxuo1J/Uk5+FR7SMNRe93L
-	 gRhBWdFKbBNpQ==
-Message-ID: <bd22ad5c-b49c-4673-949c-d1ed1d40146f@kernel.org>
-Date: Thu, 24 Dec 2026 14:52:30 +0100
+	b=o2Qi+7+dmxbLMAtUSvHyTs5Urz6pID2c2rWZ5Yhj0SKwOmnsAOBMVowYUg1CwwFwe
+	 PkfJVapgqaRE02tLActJ16IzIyilDeQow/t06j2PRFipOyi5itT7TMWWCszE9VdqhY
+	 wiV2XjJItto8bG6r1tjokIpXcE1qZ/nwpl0C5eF+dbAwYx69rMzdFBHg2r0TGLfmGT
+	 ya6D5aWxTGuL2JvhnLfwhW3ZgIOTsFKgnBfniOxolaVOMhQ8VbBPsDrz1l08hkGpDK
+	 UG9RMpSBDl7KTUfIqBYDwryh5Rnwc3C4f5ZLygvGjPaXMwCMgvFVDZFL5JXKqLVQgk
+	 yykP1exoqr6oA==
+Message-ID: <380bc670-d771-4268-a9f3-434f0faadc65@kernel.org>
+Date: Thu, 24 Dec 2026 14:53:53 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,24 +52,13 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4] mm/gup: check write access in memfd_pin_folios()
-To: Ding Feng <dingf3ng@gmail.com>, Andrew Morton
- <akpm@linux-foundation.org>, Jason Gunthorpe <jgg@nvidia.com>
-Cc: Yiming Qian <yimingqian591@gmail.com>,
- Keenan Dong <keenanat2000@gmail.com>, John Hubbard <jhubbard@nvidia.com>,
- Peter Xu <peterx@redhat.com>, "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Philipp Stanner <phasta@kernel.org>, Kevin Tian <kevin.tian@intel.com>,
- Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>, linux-mm@kvack.org,
- iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
- linux-kernel@vger.kernel.org
-References: <20261223153916.31285-1-dingf3ng@gmail.com>
+Subject: Re: [PATCH] mm/ksm: reject a zero or truncated advisor pages_to_scan
+ bound
+To: "Xu Xin (vivo)" <xu.xin@linux.dev>, Jinjie Ruan <ruanjinjie@huawei.com>
+Cc: chengming.zhou@linux.dev, akpm@linux-foundation.org, shr@devkernel.io,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org
+References: <20261223071623.1954855-1-ruanjinjie@huawei.com>
+ <ayt6tQmGufqOHFbX@dgvxl46587.localhost.localdomain>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -116,62 +105,46 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261223153916.31285-1-dingf3ng@gmail.com>
+In-Reply-To: <ayt6tQmGufqOHFbX@dgvxl46587.localhost.localdomain>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-On 12/23/26 16:39, Ding Feng wrote:
-> memfd_pin_folios() pins the folios of a shmem or hugetlbfs file without
-> checking that its caller may write to them. udmabuf and a writable
-> IOMMU_IOAS_MAP_FILE both let the pinned folios be written, yet neither
-> checks that the file is open for writing, and iommufd ignores the write
-> seals.
+On 12/23/26 08:39, Xu Xin (vivo) wrote:
+> On Wed, Dec 23, 2026 at 03:16:23PM +0800, Jinjie Ruan wrote:
+>> The scan time advisor only recalculates pages_to_scan at the end of a
+>> full scan. Once pages_to_scan is zero, ksmd scans no page and no full
+>> scan ends, so the advisor never runs again; with pages_to_scan_store()
+>> rejecting writes while an advisor is enabled, only switching advisor_mode
+>> to none recovers ksmd.
+>>
+>> set_advisor_defaults() copies advisor_min_pages_to_scan into the unsigned
+>> int pages_to_scan when the advisor is enabled, and scan_time_advisor()
+>> caps the unsigned long pages by advisor_max_pages_to_scan before
+>> assigning pages to pages_to_scan. Both stores accept zero, or a bound
+>> that truncates to zero in that assignment. Reject them in both stores.
+>>
+>> Fixes: 66790e9a735b ("mm/ksm: add sysfs knobs for advisor")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+>> ---
+>>  mm/ksm.c | 13 +++++++++++++
+>>  1 file changed, 13 insertions(+)
 > 
-> Pin for writing unless the caller passes MEMFD_PIN_READONLY, and apply
-> the checks of a new shared mapping: EACCES if the file is not open for
-> reading, and for a writable pin also EACCES if it is not open for
-> writing or is append-only, and EPERM if it is sealed against writing.
-> For a writable pin, i_mmap_writable stays raised for the duration of
-> the call, so F_SEAL_WRITE cannot be added before the folios are pinned.
-> After that, memfd_add_seals() sees the pins.
 > 
-> A caller that leaves the flag out gets the write checks, so forgetting
-> it cannot skip them. udmabuf exports a dma-buf that its importers may
-> write, and passes no flag. iommufd passes MEMFD_PIN_READONLY for a
-> mapping without IOMMU_IOAS_MAP_WRITEABLE, so QEMU can still map a
-> read-only memory backend, which it does with IOMMU_IOAS_MAP_FILE for
-> every shared, fd-backed RAM block.
+> Thanks for your work. Make sense to me.
 > 
-> memfd_luo_preserve_folios() does not use memfd_pin_folios(). It takes
-> its own references to hand the contents to the next kernel and never
-> writes through them.
+> But Just as David said:
 > 
-> Yiming Qian and Keenan Dong reported the iommufd case and sent a fix
-> there, where Jason Gunthorpe asked for the check to live in
-> memfd_pin_folios(). David Hildenbrand and Christian König asked for
-> every pin to count as a write.
+> "we're closed for everything except urgent stuff during the holiday season, please try
+> again next year after we had a decent break"
+> https://lore.kernel.org/all/78c81b25-b867-4825-babe-329090390415@kernel.org/
 > 
-> The udmabuf case was found with the AI coding assistant Claude, which
-> was also used to write the patch and this text.
-> 
-> Fixes: fbb0de795078 ("Add udmabuf misc device")
-> Fixes: f4986a72d6e4 ("iommufd: Add IOMMU_IOAS_MAP_FILE")
-> Reported-by: Yiming Qian <yimingqian591@gmail.com>
-> Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
-> Reported-by: Keenan Dong <keenanat2000@gmail.com>
-> Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
-> Suggested-by: Jason Gunthorpe <jgg@nvidia.com>
-> Suggested-by: David Hildenbrand <david@kernel.org>
-> Suggested-by: Christian König <christian.koenig@amd.com>
-> Acked-by: Christian König <christian.koenig@amd.com>
-> Cc: stable@vger.kernel.org # 6.11.x
-> Signed-off-by: Ding Feng <dingf3ng@gmail.com>
-> ---
-> Resent with the lists on Cc; the first copy reached only the To:
-> recipients.
+> AFAIS, you can resend it in the middle of Jan next year, since it's not urgent.
 
-I'll look at this after the holidays season, as I am sure it can wait a bit
-longer and is not super urgent :)
+Yes, please. And also re-think cc:stable. if only an admin can shoot itself into
+the foot, likely this isn't cc-stable material.
+
+Happy holidays everyone :)
 
 -- 
 Cheers,
