@@ -1,54 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.201
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798136907;
-	b=pkgNj7zNrcoHNzryXHIyH12qPdRgBdWaR4RXXpHtFdOCIZAIpik4zPIow6pE8Fn7kTK1
-	 Vz1ujn8fcrnL3dtCpVckIAQPvoE4LJY590Aa3KrkRf6CltVEzkpE6Dye26IqqfRn0gBLh
-	 U3U5kj4FL3bq1oaAcbV6sZd4xIpSm7BN2Q3KYriM5WRsyTqPft3z+QFYI3oGTwNnUoPaw
-	 XWBDNLFYXfnxtjHBdSuiqiYRgyHQMrR0tkldCz+lm6pQgzX+sRJukTYlkdPWDglZRdxHK
-	 piNmwuojC3oXFTSVdXGSOQdeV7gukoM5Na21s4c5zOZq2gCwB0S2Y2Wg+78AN8Kipfg==
+	t=1798137126;
+	b=biscwJUJC7r1LThyog2uoCLpbutfb2wO4122M6ICbbeuXSukE7+Chddg2Ojlme106rp4
+	 SNKWPT8rgb2DwvSBeBhAb7SPi2U/GCePUt7o6dnXRKYKqyZc6TswBfioUstDZFoxn8rpS
+	 xJZCqHnN8XZlWOSCYYiqp4NNPGXcBDrI58bs1Xzemej6e5MvG0ruqOetmqPQj5FnIAehz
+	 RNYsIXNBx8fhlQFVcO2GxGcAQnZKnbL0RFekH6cDwXgtwdr72evSyyGHwuWo2zodGh5UI
+	 GiM4FokzzVGpDYc2oZKamyaoeZJDBaFOXh9ltIsBdctGpmjzQaNN2w2niAiy8yMxUxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798136907;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=1qoCZ6/3rr/K1zspEORMuh1A1WR/8r0tAY2/p9GchYE=;
-	b=rxj785c1O9bKGCGKyE6d3kfQFYJ5iCHwVGyLHgJDgM2JLiYNjXhj29UoL9I7Q4S51X1T
-	 hcNoam37W60FFx/fWXUt59geQHE7ahP2a4y1bMbL3xFO/ac/tXvfwMhCd24j/IHtedSc9
-	 PwqHGlAj1upKeKe3+Pv0MIHI6YB7nn4pfb3cGi4L9vdKatGEFr9HNKlpkZUhWgnvaF56s
-	 gxZPlBbLmeqIU65NV2+XAuL9eb12hv8haKeqoal2KDHgsXIQkipuEYxHjuZlkOd82je30
-	 ko+YqdNlVKJrrPrHInaRz0U3rosBz8jF6vgwcCoXbDwLBJFp83NTvcGqs+hbqIhJMtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798137126;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:To:Cc:References:Subject:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=GUq0KUXW7j4f+fwjhBoHKDdUCGKnFwsfNEp39XnLRLI=;
+	b=dxBNMKcnK78qce5dIJOtyyTy8Qr+08vpc8GbVJvSgPPvEVctfLjMPz33Rw8OgqIJUAi8
+	 8uMjYLvHUbiOtLY4UoawwSFiIA/DZpZEShkjbUMSue4p9nteL/l0L8HFN0flxd1tyQn7B
+	 5pTOY0CUW4j1Fx+Wgfyor/vSSFa9d7QcW42Fqx9ZqPSkr5QQxoCICzELyPgG4GAkqtMIn
+	 oD2D0XWcAzm0+HCOc9cWwv3wZNL4iGk55aOtlrhfiFIqCIZiweXVFOcaAHH3q3J+4rGs0
+	 rVojdL5QKWJ4c5ozvwsYW8H3uGAKAbSpZuJNhRy4VcZl9FNm23NjfLNDIZ89fWpKBSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=softbase.tech;
-	spf=pass smtp.mailfrom=softbase.tech;
-	dkim=pass header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=T4EbmmRL;
-	arc=none smtp.remote-ip=185.70.43.170
-Received: from mail-43170.protonmail.ch (mail-43170.protonmail.ch [185.70.43.170])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EkENhnd7;
+	arc=none smtp.remote-ip=74.125.231.201
+Received: from mail-oi2-f9.google.com (mail-oi2-f9.google.com [74.125.231.201])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D9CC606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 18:28:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D9CC606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=softbase.tech
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=softbase.tech
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADB5E606A327
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 18:32:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADB5E606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=T4EbmmRL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=softbase.tech;
-	s=protonmail; t=1798136904; x=1798396104;
-	bh=1qoCZ6/3rr/K1zspEORMuh1A1WR/8r0tAY2/p9GchYE=;
-	h=From:Date:Subject:Message-Id:References:In-Reply-To:To:Cc:From:To:
-	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=T4EbmmRLWhZZn0cLY4hspvdMz/wy3HzvghMrxDmM5mUXUL8yDa/pRI4Ushy35g5m4
-	 NM7phmXh6jQHHGNDxJZn/fdsQIaRi6FQuaOxS2Yw9WZqJyikPi5fKU/bs0LmOqZ/ec
-	 VFPeAcbL00jouXF8x4UB+fx7zSlD71o7EZoJZroP7RASUqoAa2LV9sQAhbsckBvuJ/
-	 34+paAf0ZGjltRGwjBLyjhVZjg5N65QSPmhZK+O/6SLXgYbxpFqOlBWWmgBHvmst3y
-	 Y8bILo4skpC1VIrHtk4lwg2aVWQDURgmwBnie9lF4bZ6/ddsZk+T9tdAznKyMfzr4W
-	 tcHaLo+fjUbrA==
-X-Pm-Submission-Id: 4jwHRp6Ym6z1DF7h
-From: "Beat M. Liechti" <beat@softbase.tech>
-Date: Thu, 24 Dec 2026 19:28:16 +0100
-Subject: [PATCH v5 3/4] drm/msm/dpu: don't reassign resources on color
- management changes
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EkENhnd7
+Received: by mail-oi2-f9.google.com with SMTP id 5614622812f47-580689b58e9so371517b6e.0
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 10:32:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798137125; x=1798741925; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:subject:references:cc:to:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GUq0KUXW7j4f+fwjhBoHKDdUCGKnFwsfNEp39XnLRLI=;
+        b=EkENhnd7SPDSBYUWqrsTdlNtR2ik8p2f+LjJfv6OQol8o1KVEImdeOVnYqTqKorqjc
+         nLZsYtdinjMzG70IH7tNEmJru2jLq8ac0AARkHf/swsDceEVVyWdV6ut6++dvj5611ls
+         ikIJjNyyHV/EnfbDuIEgjwXwJcq+esSdaHQIQetHUenghneK2TzNbexE+5C3T6t5uubs
+         buxm2WqNk9AE6jipaxYRLUqcnZSNOAttd5p4qPVIL5iBO2YlSqKWfkd/0xJR4I8qKvwK
+         MUoJRiJAqFuyZz+Y+l6tViuHYbtRhUQYQgQIHZELbqyqJ1Avy3oeun+tVcqJEVB/2JQA
+         iffA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798137125; x=1798741925;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:subject:references:cc:to:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GUq0KUXW7j4f+fwjhBoHKDdUCGKnFwsfNEp39XnLRLI=;
+        b=a6KKXqg+CyWe8CeHB/ie0tcOl7fjPglbHCrateBmB1jWl+k8JECQHKzQJRvcvXs6CX
+         SQQQ/2iu9v+oOm4iCgpBNttiTFakPdcl6U+jhljvLaPUD0VGX8WftP6G5FZP8+NK0MjG
+         fUX/zQIp9+DSaRZoN+ihb1LVv7AKOXyInqfxtN1OU2ssDL2wbiqLLX2gFbC5TIrVFG03
+         R1C+8WpUIPS9ntWy1FVOTQTL0W9l1vBSLuJSPHd+AwHjSym+RP9pWneqJJnCOiQa6p2p
+         dIQfEhPfF/Ypaa9PQjAputd4Qi1djuc0PbYDs4EQGXznPvjMjHrxIvPO286L5g/Hk5yL
+         VjIQ==
+X-Forwarded-Encrypted: i=1; AL+hErEW/KFVz50shQvDnXHiCr/tR2tP+i8xVSxdmHrNKrrQgxT6TEyc1bWWMu/76MNMi3JHbR1xSW2vYloucyg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF7IKAB5viAEggu2c48kaKNAsPvbfAnmazzzir+EGxKMMtgt2Y6
+	ARvDNY3vqVDyV6zJyu3tW3pZsxZ18mTkBINk9CAFPIffkPwOLPWQGXva
+X-Gm-Gg: AZFdTZeK2lXhU6fWtdoMFcTPQpu8n/vCPNsFTJI26krhNVFxIugyoPqO0wim4EpQqwh
+	yw1V3mTC90EDgXkV/j4p3x19NPR7Fa+x3gYf198CiskgyPURoByrLG36V9VdrWvK+6371/iHJ5Y
+	qD6kKSD9zbejgi6PIR/O9czyLQVN55BEh9BCY2gFq459mIMgF/0MYhjzntRsl2a3OhfcSw1nODn
+	XDC/MNEl0VwXEN8zsGFqYdIOQV+AxLkf7bPeGYAQ171OSiW0/7eKboCQrSSAMtKFmcYH/693W3K
+	r+HO7yFF+0pk939IQHEd5Qs3BX0QpPhnHZEZQ/jajpT94kMz5SaQqMK9qByY1KY+dOZkRw8Phad
+	RWVgQZ4gRKqv2JhS6FWE1pTZMbDrYJ1nC2zOM1XhVEefQGxzKmkrpvKiieLZRwn+JVOqE6Vglq2
+	4WDCZEdfjqL5ZzSjrdKEQx55eAQJe9swcT5hMdJGQx9p6L3DQhonLUFp2mLOfZEQsXROyTE9yvN
+	UaGKwlsXGvjM4gbtdSJkaFdlKnjXWVdfLcKylW8aVqyVIWfLV1Sb6VLaPXx80ZeM08QTv2BnbZD
+	DoIZtX73ZTaOacISEocy97FueFmuJXKWBelRQIKDg0YklwNd+7KvkLPRSQ==
+X-Received: by 2002:a05:6808:1903:b0:586:73a8:c8bc with SMTP id 5614622812f47-589a334e2bfmr6377601b6e.25.1798137124747;
+        Thu, 24 Dec 2026 10:32:04 -0800 (PST)
+Received: from [192.168.0.98] ([50.26.120.197])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-585664cfec9sm12696755b6e.9.2026.12.24.10.32.01
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 24 Dec 2026 10:32:03 -0800 (PST)
+Message-ID: <ad7b5701-4d8f-4554-9ddc-b97991da4fbc@gmail.com>
+Date: Thu, 24 Dec 2026 12:32:00 -0600
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,117 +92,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+To: lorenzo@kernel.org
+Cc: angelogioacchino.delregno@collabora.com, deren.wu@mediatek.com,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-mediatek@lists.infradead.org, linux-wireless@vger.kernel.org,
+ matthias.bgg@gmail.com, nbd@nbd.name, ryanbrue.dev@gmail.com,
+ ryder.lee@mediatek.com, sean.wang@mediatek.com, shayne.chen@mediatek.com,
+ wang.zhao@mediatek.com
+References: <ayZxR_p67epCvZUO@lore-desk>
+Subject: Re: [PATCH 2/4] wifi: mt76: mt7663s: park the TX worker across
+ suspend
+Content-Language: en-US
+From: Ryan Brue <ryanbrue.dev@gmail.com>
+In-Reply-To: <ayZxR_p67epCvZUO@lore-desk>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-dpu-no-resource-swap-v3-v5-3-986dfb46f037@softbase.tech>
-References: <20261224-dpu-no-resource-swap-v3-v5-0-986dfb46f037@softbase.tech>
-In-Reply-To: <20261224-dpu-no-resource-swap-v3-v5-0-986dfb46f037@softbase.tech>
-To: Rob Clark <robin.clark@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Federico Amedeo Izzo <federico@izzo.pro>, 
- Zhongyuan Zhang <zhongyuan026@gmail.com>, 
- Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>, 
- Tyler Baker <tyler.baker@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, "Beat M. Liechti" <beat@softbase.tech>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.16.0
 
-Since commit 39a750ff5fc9 ("drm/msm/dpu: Add DSPP GC driver to provide
-GAMMA_LUT DRM property"), dpu_crtc_atomic_check() releases and reserves
-the hardware blocks of a CRTC whenever color_mgmt_changed is set, not
-only on a modeset. A commit that merely replaces the GAMMA_LUT or CTM
-blob of an active CRTC can therefore move that CRTC to a different
-CTL/LM pair without disabling and re-enabling the pipeline, and the
-hardware keeps scanning out through blocks the driver no longer
-considers in use.
+Hi Lorenzo,
 
-This is easy to hit with GNOME/mutter on a laptop driving an external
-display: closing the lid disables the eDP CRTC, and in the same atomic
-commit mutter sets new color blobs on the still active HDMI CRTC. With
-drm.debug enabled, dpu_rm_reserve() moves the HDMI CRTC from CTL_1 to
-the just released CTL_0 while its encoder is neither disabled nor
-re-enabled. A few seconds later the display SMMU reports context faults
-at the refresh rate and the external screen fills with garbage. Opening
-the lid again leads to a stream of "vblank timeout" and "frame done
-timeout" errors and the machine has to be power cycled.
+> >  static int mt7663s_resume(struct device *dev) > @@ -239,6 +245,7 @@ static int mt7663s_resume(struct device *dev) > 
+> mt76_worker_enable(&mdev->mt76.sdio.net_worker); > > err = 
+> mt7615_mcu_set_drv_ctrl(mdev); > + 
+> mt76_worker_enable(&mdev->mt76.tx_worker);
+> why not before mt7615_mcu_set_drv_ctrl()?
+>
+> Regards,
+> Lorenzo
 
-Color management affects the topology in only one way: every mixer
-needs a DSPP when either CTM or GAMMA_LUT is set. As the DSPPs are
-always reserved together with their mixers, stop reallocating resources
-on a bare color_mgmt_changed, and instead require a full modeset in
-dpu_crtc_check_mode_changed() when CTM or GAMMA_LUT is set on a CRTC
-that has a mixer without a DSPP. This relies on mixers[].hw_dspp being
-cleared for such mixers, see the previous patch.
+No good reason. If it runs before the driver has the chip back, it only
+queues the wake work, which waits on pm.mutex and does nothing more. I
+will move it up to the other workers in v2.
 
-Don't set allow_modeset here: if userspace did not allow a modeset, the
-atomic core rejects the commit instead of the CRTC being silently moved
-to other blocks.
-
-The legacy gamma ioctl and the fbdev color map always allow a modeset.
-If they are used on a CRTC that has a mixer without a DSPP, the first
-update now causes one visible modeset.
-
-Fixes: 39a750ff5fc9 ("drm/msm/dpu: Add DSPP GC driver to provide GAMMA_LUT DRM property")
-Cc: stable@vger.kernel.org
-Suggested-by: Tyler Baker <tyler.baker@oss.qualcomm.com> # DSPP check on all mixers
-Assisted-by: LLM
-Signed-off-by: Beat M. Liechti <beat@softbase.tech>
----
- drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c | 21 +++++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-index 0860f7bd8..7dd39472d 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-@@ -1490,6 +1490,18 @@ static int dpu_crtc_assign_resources(struct drm_crtc *crtc,
- 	return 0;
- }
- 
-+static bool dpu_crtc_has_dspps(const struct dpu_crtc_state *cstate)
-+{
-+	int i;
-+
-+	for (i = 0; i < cstate->num_mixers; i++) {
-+		if (!cstate->mixers[i].hw_dspp)
-+			return false;
-+	}
-+
-+	return cstate->num_mixers > 0;
-+}
-+
- /**
-  * dpu_crtc_check_mode_changed: check if full modeset is required
-  * @old_crtc_state:	Previous CRTC state
-@@ -1517,6 +1529,12 @@ int dpu_crtc_check_mode_changed(struct drm_crtc_state *old_crtc_state,
- 	    (!clone_mode_requested && clone_mode_enabled))
- 		new_crtc_state->mode_changed = true;
- 
-+	/* CTM and GAMMA_LUT need a DSPP on every mixer, or other mixers */
-+	if (new_crtc_state->enable &&
-+	    (new_crtc_state->ctm || new_crtc_state->gamma_lut) &&
-+	    !dpu_crtc_has_dspps(to_dpu_crtc_state(old_crtc_state)))
-+		new_crtc_state->mode_changed = true;
-+
- 	return 0;
- }
- 
-@@ -1536,8 +1554,7 @@ static int dpu_crtc_atomic_check(struct drm_crtc *crtc,
- 	bool needs_dirtyfb = dpu_crtc_needs_dirtyfb(crtc_state);
- 
- 	/* don't reallocate resources if only ACTIVE has beeen changed */
--	if (crtc_state->mode_changed || crtc_state->connectors_changed ||
--	    crtc_state->color_mgmt_changed) {
-+	if (crtc_state->mode_changed || crtc_state->connectors_changed) {
- 		rc = dpu_crtc_assign_resources(crtc, crtc_state);
- 		if (rc < 0)
- 			return rc;
-
--- 
-2.53.0
-
+Thanks,
+Ryan Brue
