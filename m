@@ -1,97 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798116887;
-	b=a5CT06w9fdA7/LuDyki1fpRDG6ocau6UkYWJmv/OucVEUcMTseP9lJettoiWw0Ub2FX9
-	 lUz/0kNHuuK8uc+OoWlzUrgNwhDFXAiTz2LePeqJdTv6MGDjq5RN04bjeJtCDqxSEcOpV
-	 perk+3TWof49P3LquWUFHBKs6MSvmG7o3I1r94uSt9X2+PV1NRuRtFbe/nh35UBg+lMaD
-	 qAj2jul4DPZHG8JtUjan+SVmjPA/9nzgKWU2Wcp9F9ESShxC1ew/96kcxZpT3hcbGaJQ3
-	 9aVNwg2yZeBkBEBQl6sZOkcIdFU3E0hHUh8OCh3tyoP9dQj9aMproQ3oPDH4+46+A4Q==
+	t=1798116890;
+	b=iJXrm68IrkqlAONRGRPyb3ki1DdLWMlmmaNk9dVCrJVWF53y/mXBlQO1AV/KKDEUNtth
+	 qHHgZih0WZ/3NlP6xKELMJPuwuZd0nawwOcFR9RzDv8JL0E8qC1a9MzAU3bQ5lPYrF+tg
+	 zGmDdhrfru4rS2m61IyWU8Dl6ScvkV9atGcsEW9PK9imgBy4z2bv4XNqrTuNwoqvz/RN9
+	 OK5MReaJT3dIGGAof8u36v/eqj8DThr8b79mBV4WXHtS022QIhKxA7M5tmYo0kNaAjgeF
+	 jbPBO7kDqrbTnqnBIg5z2zNgOpJQ2nVxMy0MNfa+5eXKiSX/Rnh0LJ2uDft/pODJiQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798116887;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=PqGZ412mGvLJMohKEwnoaiDPwekH2MVGKiBlDjIued4=;
-	b=w/c3/g6uu0y6vvi9zcci5/ZUxb+dcuNj5PAR0Zt6emoR/sxihJ9xHNp4PlGaf7M4Htgs
-	 j08Xr4vPGzr8diMru/gF6hI+IBuQaRLeJ+OVHYCLdooctorq+2pBF3y+Tqepx0zaDuyWw
-	 J7UF6TRClaqudL+9ZksBr5I/22I4vhkiNCamS3CshGRBbu+lpgr07BIy2PxWeQlZJePkV
-	 eCINqlAjmkiZkd/vJRx1+wtu8ZFFTsTJvtnZgHT/rSY+wxpGy+hc/445sIqhmps2Fyf9n
-	 ODPV0uPDw2lUd7bLbj/AgIkpU0wm7HdeIFHVL/PUOKO70f0p2jt91ouY2alMnsjbwng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798116890;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=MW5Pwznt5k6W+ZQZIjnkHveTst1MU/RvTxeg0/0ANM8=;
+	b=pQYfWRKi8fryarXIrX7gBAUkWd/WuPcwHnfCZFHHp/q1uyZurkejYKINjOE0iDPFKrpi
+	 yIaCXX2F0TceABIVqZZybPLes8jzqLFp79kuGEJzjZuddOOkHkTzIXvYyVljqSilk/YIn
+	 4NsrW7O5esfSOZEY9MrBBSvA5asj6t0XSdNBitN4k1HA0giXFNhnXUXX9zu+PPlb26sJf
+	 b5lapqqNrhLxSrVzw6eeLyJVp9MHSTcQFAsBISCzywNBEZGJJQAin5jBBSjPJ7+wBGxKb
+	 ga5a6IROMFiJJoLxdj5gXqq4vFgKp4gG1gR78YYFkvVtifU0AnQ7Ejvrdhd9ked32CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EQtx+ATc;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EAjxfByL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4296F606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 12:54:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4296F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9164606A326;
+	Thu, 24 Dec 2026 12:54:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EQtx+ATc
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f7c08fa3bdso1322495ad.0
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 04:54:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798116886; x=1798721686; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PqGZ412mGvLJMohKEwnoaiDPwekH2MVGKiBlDjIued4=;
-        b=EQtx+ATcuPT1xG+HlALKPw1THQ+To2TWobo5/EW4tOoykpfxnzL7uAQT9DYVlwI1Cg
-         OzxloJOuy9lALikg9KoHNp5y2M1+rBK1X2O/vwxQULyuqWe507GNrNaMQbWiwjF0z4EB
-         QXortr4E2w1MoHvw2N74ZnxudAQdL6xBJ+4TXWMp9/suRuKAt0XkqtJcqbGcR3wJX+qT
-         Peb60fITwi+kpWV1SaN373fy5B/FdLbb+w4ICYhJ97jIKDiwVbUSybMaSCWLCwOFnLCD
-         dvUtSE4VX0zIzvTaG14vcxFWXfm8holKyCqjGYOYX5RmChhnD83Q4S7yaEZbwzLtY04p
-         4k9Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798116886; x=1798721686;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PqGZ412mGvLJMohKEwnoaiDPwekH2MVGKiBlDjIued4=;
-        b=U/IZl1Tf4aZN9fPynqsR6YyGtzTfZ5/Ol8hJPD8xGPn/bHJwfNEhH/axde6q04uBZo
-         USivgFgO8dybHlk4zcoVOQUqMJiApBvTxJhOn5txSLEWqbtval2azneuJIcyg2M8vgBV
-         t/EZSnHJvV8X8hpna8zeuL0HWKmuLIm9GEgMUUFegB2oggSN41LXeW7Uk9KjO/hwdbVx
-         gZWKMACFRxAoGGe7sA+OUu39+patterLMLj55a8N6b9ZL7Ox20tNoAHWMrisRJJpkdeh
-         LcYbIX8N8yF685q2XhR8jqQhRQIxcMidD2DRJVZZuZbzXRDARu3R4klCsZWEAvuiGBuo
-         H/nw==
-X-Forwarded-Encrypted: i=1; AL+hErHE1aPpipSyqXSbSybpQb6ukftXP+b99zKfTDdVd/MDC/Q0jxp3zgOp35R0C6L4eIfe72N9FMNGGoTV6rE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFLuu4lRujrU54RMuyBQtbSpTxxtYE4apbdL5y/BTcdv61/kQOA
-	5QLz6VCIGQzL/C90KXGQ9AV1l1OdblJ2fWxlV5WREKUAS3KM9UteRQo=
-X-Gm-Gg: AZFdTZdfPnOowM4hFmMdBvl4nrtWawUptoPCZsH1a0inTuCeYAIEUz0hgGVQWCzAFuH
-	t7iBMmgj2kuZajARuTjxnzxRRjwgwuoLVWj8StOX2K3R7mj45/vnN7XbXG3HyCfwtQja0IAq59r
-	RAwNzdUHvCEsFqCn1KorFucNV10hoyadKq61vMqNc8LeEwW/91tubm7p8KUW79V4prhOoR3YsIj
-	CD2ubvCtW9Eo7xFuZK7dXhb3h32HR5VkZxrwkl4XoXKPV1xcRJQkwEDYXpb5TddkvMgyORTyYsw
-	LteC4h1nlC8bPUWuMvccVtORf6RTkd9buJWsRi/f63Vq6xZcMSW5pAYmRuBno6Nk0sjR4hGTBNI
-	EQf0XjRloztq78Tjtofj+KkHCDdEpRpG4p89XXedPhRTnDvNRzsDQqZQ618BedcS7dCjpijS59f
-	N24EYT5I2m1dMyw5+mc4I+8IsvDr7Bii+NrdjJuex/h5bOPo4NYo19I1cJHo/qAI/xbVCSk0FTB
-	6jh3FDWEr1LyLlwHHMpFWUl28m5wrDCfcboCGC1Brpe8v1xdm4o0/C3mxJunCWrFIZ316XNNIwC
-	8h6q6VIM9lWfbeFm99GvudAa4B/0FU8mGpEbTbMfkEQMg12F4+YlX7ne6EeVDDmS//L9x6iwdLQ
-	5DVnl9hi8V+8TRY+ROeSKUKqfag9HpMUdpA==
-X-Received: by 2002:a17:902:fc46:b0:2ed:38c0:332d with SMTP id d9443c01a7336-2f7722fdd3dmr71183815ad.23.1798116886472;
-        Thu, 24 Dec 2026 04:54:46 -0800 (PST)
-Received: from MalHyuk.localdomain ([211.201.32.99])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a89b9eesm114210705ad.13.2026.12.24.04.54.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 04:54:45 -0800 (PST)
-From: "JongHyuk Kim(MalHyuk)" <malhyuk97@gmail.com>
-To: Thomas Gleixner <tglx@kernel.org>
-Cc: Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Darren Hart <dvhart@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	=?UTF-8?q?Andr=C3=A9=20Almeida?= <andrealmeid@igalia.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Christian Brauner <brauner@kernel.org>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] futex: Don't warn when a killed exec() runs the exit cleanup again
-Date: Thu, 24 Dec 2026 21:54:42 +0900
-Message-ID: <20261224125442.1463550-1-malhyuk97@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EAjxfByL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B6681F000DA;
+	Thu, 24 Dec 2026 12:54:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798116889;
+	bh=MW5Pwznt5k6W+ZQZIjnkHveTst1MU/RvTxeg0/0ANM8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=EAjxfByL4QRgVL/4u3BmVwqPeVD1ZkYPwMJDknVVgeCxv3xXTEzlve9Z77/ONQUQb
+	 gbkFjDDOe5lgzQktZortIqPVMoGntbQYpucFR7p6lGIXQpOAq5K7n3pMjXOgp3bKXb
+	 a8rEbcMRDUC7gt27JW+25ebPWqTPOBdgXAWlCPIMcuivbPbGce70K6fPzzi6GCzdAq
+	 ahjaTrFUColxpLr23bHuaojNnxkVvJ5XlTc5S/9mPgUcAPnySLdnuaN9zL3dfBpFEt
+	 L6UCxc9ksLBnWb/jUJm6QPHU82vUsTDHPQ2N1Oqtss+H/9CXI8GKzWLZDLctTIXl9i
+	 5DLNTy0qFfGOA==
+Message-ID: <3e7142a4-7aec-47f9-81ab-881c28463457@kernel.org>
+Date: Thu, 24 Dec 2026 14:54:41 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,56 +51,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] media: microchip-csi2dc: don't put the input endpoint
+ twice
+To: Yuho Choi <oss.patchbox@gmail.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Hans Verkuil <hverkuil@kernel.org>,
+ Jacopo Mondi <jacopo+renesas@jmondi.org>, linux-media@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261212184326.1160370-2-oss.patchbox@gmail.com>
+From: Eugen Hristev <ehristev@kernel.org>
+Content-Language: en-US
+In-Reply-To: <20261212184326.1160370-2-oss.patchbox@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-exec_mmap() calls mm_exit_exec_release(), which sets the futex state to
-FUTEX_STATE_DEAD, and only then takes exec_update_lock and the old mm's
-mmap_lock with killable lock functions. If the task is killed while it
-waits for one of them, exec() fails and exit_mm() calls
-mm_exit_exec_release() a second time. futex_exit_required() now warns
-about that:
+On 12/12/26 20:43, Yuho Choi wrote:
+> csi2dc_of_parse() passes input_fwnode as @prev to
+> fwnode_graph_get_next_endpoint(), which drops the reference on it, and
+> then puts input_fwnode again on every exit. On OF_DYNAMIC kernels each
+> probe leaves the input endpoint node one reference short, and once the
+> count reaches zero of_node_release() reports a bad of_node_put(). Take
+> an extra reference before looking up the output endpoint.
+> 
+> Fixes: 2de0b3c0f678 ("media: atmel: introduce microchip csi2dc driver")
+> Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+> ---
+> An LLM helped me write and run the reproduction test.
+> 
+> Tested on media.git fixes 870d766e7558 in an x86_64 KVM guest with
+> CONFIG_OF_OVERLAY. A test module applied a DT overlay with a csi2dc
+> node and probed the driver twice, once with a parallel output endpoint
+> and once with a CSI-2 one (the error exit). Without this patch (3/3
+> each), every probe dropped the input endpoint refcount by one (e.g.
+> 6 -> 5 -> 4), and removing the overlay printed:
+> 
+>   OF: ERROR: memory leak before free overlay changeset,  /csi2dc@d0000000/ports/port@0/endpoint
+>   refcount_t: underflow; use-after-free.
+> 
+> With it (3/3 each), the refcount stayed at 6 and nothing was printed.
+> 
+>  drivers/media/platform/microchip/microchip-csi2dc.c | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/media/platform/microchip/microchip-csi2dc.c b/drivers/media/platform/microchip/microchip-csi2dc.c
+> index 0368f3e80c0c..fe18180f6b0e 100644
+> --- a/drivers/media/platform/microchip/microchip-csi2dc.c
+> +++ b/drivers/media/platform/microchip/microchip-csi2dc.c
+> @@ -593,8 +593,10 @@ static int csi2dc_of_parse(struct csi2dc_device *csi2dc,
+>  			csi2dc->clk_gated ? "gated" : "free running");
+>  	}
+>  
+> +	/* fwnode_graph_get_next_endpoint() drops a reference on @prev */
+>  	output_fwnode = fwnode_graph_get_next_endpoint
+> -				(of_fwnode_handle(of_node), input_fwnode);
+> +				(of_fwnode_handle(of_node),
+> +				 fwnode_handle_get(input_fwnode));
+>  
+>  	if (output_fwnode)
+>  		ret = v4l2_fwnode_endpoint_parse(output_fwnode,
+> 
+> base-commit: 870d766e75582759e2cb3d214a4c39aad4b031ea
 
-  WARNING: kernel/futex/core.c:1563 at futex_exit_exec_release+0xab/0x920, CPU#3: exploit/95
-  CPU: 3 UID: 1000 PID: 95 Comm: exploit Not tainted 7.4.0 #1 PREEMPT(lazy)
 
-An unprivileged user can trigger this, which matters with panic_on_warn.
-
-The state is fine. The first call has already done the cleanup and the
-task can't return to user space, so skip the second cleanup silently.
-
-My reproducer hits the warning on commit 19ccdec18fd3. With this patch
-there was no warning in two runs with about 1200 killed exec() calls
-each.
-
-Found with an LLM-assisted audit of the 7.5 merge window changes.
-
-Fixes: 7e7e9aa97c23 ("futex/pi: Don't attach to tasks without MM")
-Cc: stable@vger.kernel.org
-Signed-off-by: JongHyuk Kim(MalHyuk) <malhyuk97@gmail.com>
----
- kernel/futex/core.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/kernel/futex/core.c b/kernel/futex/core.c
-index adf512a..759cae7 100644
---- a/kernel/futex/core.c
-+++ b/kernel/futex/core.c
-@@ -1558,10 +1558,13 @@ static bool futex_exit_required(struct task_struct *tsk)
- 		return false;
- 	case FUTEX_STATE_OK:
- 		return !WARN_ON_ONCE(!tsk->mm);
--	case FUTEX_STATE_EXITING:
- 	case FUTEX_STATE_DEAD:
--		WARN_ON_ONCE(1);
-+		/*
-+		 * exec_mmap() failed after the cleanup because the task was
-+		 * killed. It does not return to user space, nothing to do.
-+		 */
- 		return false;
-+	case FUTEX_STATE_EXITING:
- 	default:
- 		WARN_ON_ONCE(1);
- 		return false;
--- 
-2.43.0
-
+Reviewed-by: Eugen Hristev <ehristev@kernel.org>
