@@ -1,98 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798087957;
-	b=EVWhJ3YIZVeGxCEyMe7Baig6spP8vBnMiMSGdQwVy3bvxrlNsHhJV2wRJrhmKDFTg9pi
-	 ixKgTPs9Ng+Cq4qe0mM0cdbga9vWrvi+TPs3PxsAQ5bqTj1FTSB0cetjoGrmHzQxg+Z4s
-	 3EOFk0hmGkW8T9HL+gqKva93KoDd0IQEcmshdpBxHmq6E2JuSUPDtdQtNW4oufmGaBFNw
-	 2MnteHl43WlP577xsGCHUHxXIPDxzc8h+cg1wQeBzMofJ+/YUqLl9vow1eed7VQLw+5JK
-	 idXGU+JZQLQiAZz6bWrayKa8AvBcuUeQxPkdDQ9nBFvdEMHzDCR0dgAkWfXsbpjlT4A==
+	t=1798087999;
+	b=qLBoqAKSP3RFLo+Bot5GwhREls7ZP6xdyn92rrXmHMLGJn220yhWvuoZlKfvpP3IEeKd
+	 VS8R8sMYMUUxk/iUrHi6rOFG6Lx5wgZyZHmzU/VNsi+B60xcuAiknHQ5a3E9DsfIGw9va
+	 WAOpD6BkrXjNMZidWBd/Xpbj7CFu3yRFaj+JfyWVWDMWiiESffiWei22O3CXVtD1wzMgn
+	 2NCJv5l0m1OknFEiCikxpmZWAVnreJVnL+AF8lKOeZkaIvJoUNDZlifh/r5QH72RFOItD
+	 42mApHsrCQfCz5HaZbMNxRcw3qO3bxOYlfxW3hdbP9sXZakMgeFJDw+FL57iYOgn5OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798087957;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=bE9mA9VUFjJWzSLkt7lUicTZhZwKtVWih7CZHgEJRKA=;
-	b=17trQteAo6zOe2tGwEm2qKHGaIN9Oy8dvTDVcTx176Zviu/kGtW/k4yMh+dkLoJfe6bP
-	 eE4CJFalBYVYzcQ5x8x3C0v7MncZHRYJl/B3WNQDxV22dWwiWovtnuHMNxjQNc+NjrtEF
-	 5QKpFGcNddTfDImCrxSc+ya8gOiM7ft0m9dHzONeKzoReokIRyp96rgGqPEVvW7D6jM/E
-	 LOyIqpbaBydXVAkRfCnftDsVVDGRf7U/t99YqGBaNjKcVYr0FbPL3xyvvQ4yh10UcTEud
-	 Lus4QFwBSxtJxlUgK3IGtPFCi+1SN5uW05eT9N0kw0Q8ABKjNC8Cuwl9YzhfYHkvYMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798087999;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=31QwC807BYDfq6SExVgDFMvc4Ml7SHzW9QWzcKTH+1E=;
+	b=vq0leAne8yuPFc4Zbzyy0ltLIXYO/7CEZfCleipNd/1Nf6OqXjwBlJBoGJkLSgp12qfV
+	 woG0RMx9vmMDtYm6QjuW5LJLEJwj3y91fEkJbz3FZbGm3ikNC6sFa/T1N3zmla0Eo+e+q
+	 4h6PFaMPukpO/DpxwDQstBCM/QP1ME1xjqW1s1gSdACXRHa3bB6uhYATjhPfECcewOsRT
+	 39mKARTfgc1BrdKFU4YyJNZbSU81gbSMkfYFH7LLrJLjNIb0fbsX0dAfJdQEKtUUWgFZL
+	 dFSI2yyoPLkMMMfYUmmMigw0Th/Uds9P+aXmb81Cm96PA05uk7U8A417a0OzD8ryvEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EuT8d2Jv;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jMlLssmp;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B75606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 04:52:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22B75606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E468606A31F;
+	Thu, 24 Dec 2026 04:53:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E468606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EuT8d2Jv
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38abd922fc3so3946701eec.0
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 20:52:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jMlLssmp
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798087955; x=1798692755; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bE9mA9VUFjJWzSLkt7lUicTZhZwKtVWih7CZHgEJRKA=;
-        b=EuT8d2JveMO7ErqbAumB5a9UzlnxzywYtwYoY42pXHCun1RHUiHloFzHQcK3iPHv1u
-         VlC6Gxg96+OvGBoT033dpYkKsg62xzvngGJwsPzFHYIHsofzxgTISzUQxyBf6mPCDA1k
-         tEl8Iz7YWA15SPpBU8oS2LzcMB1BE/+1rku4LxcywWpT4odRgnv+QaytsqBBMz2W3YN3
-         7JCAXy51CFPIBayuNavStpOVkF1vUNVlRPTa3QwdYJd+eFf66exmVeVuOO+EAn79z8Cu
-         /kT0UBJuDBPzF4/q7Q2EKBM00ryZZqC5wdeHSKr65yfXn4o6LjhkrIhdMouEA/Y85UgD
-         6Dvg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798087955; x=1798692755;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=bE9mA9VUFjJWzSLkt7lUicTZhZwKtVWih7CZHgEJRKA=;
-        b=lLypmpbPU7tj+5w4HfqZsiPbSgZeeM+/gMnAj1MbRgGLmnonhe3OqOFJxSZD5JkW6a
-         Rf/wcxSP3GMJMT12XapAOAeQwu9+dLPxn1pqEWbnWNML2fmnfsqOzTZRetz/OFusXbw+
-         l3KyqsPxyOy/kxub9XkwVq5fGi7QVg5xxJ66E7zOukUUpX0tT0IIRKvaaFdLk3x5cgaV
-         W+V7Mi7vOrvJ3sw10+WkwvlDFXMibf6ExSOZojJTH8J8dmXj7a686lUpnJpgjcpM5wfn
-         9vfq2Al50sdf0kIyFgtlqM9IyJdTGch4213wQet334tAwX2iHLEkPRMbiVuemaCBgiCA
-         9sAg==
-X-Forwarded-Encrypted: i=1; AL+hErHbKxI7Jl1O9x0sqQgVQL6b2GWktk0cI3Fko8cRvAQSL8Mc6qyE4n4BIR4ds0Pboz1xVznnENqcQLzh9zo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFPByuuWUdfBve81FAXZXOhAbELmh2Ol8IZ+BAt3F97IksgsLrX
-	Jpe35m3ITjyJXtBW/H3d/7uDNxYRIrujDrnt3lWdq+MTUhwQibvXPS6C
-X-Gm-Gg: AZFdTZcJSxHXeXYowdsvDOdkMIp7xvrh1nI0SKo6sesvrbdh1KSlrOOo6DFCy6/j4gS
-	zSL5+lomDKoefvbNiHA1RRy/oRFqCpFBecoAbCafnQCdVIEmL4NKLquru0rJQ/Xy/kvfVucuT8k
-	eVJdzzAJqvY6axCcKwE1amSMcFJEGxsUe8byfESnXFThyn8HReeo9cu+s8IdXbwVljch8ula0fj
-	IvNrsD/wG/ztCLkN7aLcWCQU+4J8Ur2Yhls1kUwcv0SaB91eYwigLYKmaGt7ZAbFIfF1CzJilU2
-	6MisyAJEG29tjrVMJmm3oJRLuT5tf1XHA6t8oslN4LXKVm46It3UiNSV3CxfgEas8UClC8UwsBY
-	sytUJyoMRw/rzcqk1zVz5EcOiL4XnHhnLtaaf8YfKcDEi8R7VDhlpRCIfepBCtpXtZb+OhVlMdG
-	9sSXdlUpNFAI5PtW5+XF2yjXca3K+ovrPPn3ot24x9FRHUUIOb11d8DVCM5cGfAS5B8p6ZpRqf7
-	6k92rxIl9mkTThSdoCE5py9uBq/5im1mcEYU3o0O/FRoKC6xFIXYGr3KfCx899MXEZNL5E+XNVy
-	2DuW9jzpEDQFgxCMO/sTLIhXK0Ssn45C4MQuiorJSc5q/OymoYo=
-X-Received: by 2002:a05:7300:dc11:b0:38a:3cd6:10f7 with SMTP id 5a478bee46e88-38b181e6befmr9207871eec.4.1798087954982;
-        Wed, 23 Dec 2026 20:52:34 -0800 (PST)
-Received: from raiz ([45.251.35.66])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a394451sm50056878eec.26.2026.12.23.20.52.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 20:52:34 -0800 (PST)
-Date: Thu, 24 Dec 2026 10:22:26 +0530
-From: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>
-To: Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Greg KH <gregkh@linuxfoundation.org>, bhelgaas@google.com,
-	skhan@linuxfoundation.org, jkoolstra@xs4all.nl,
-	linux-pci@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] PCI: Fix use-after-free race in pci_find_bus()
-Message-ID: <ayylCmaw7n4HqHwx@raiz>
-References: <20260812024713.4958-1-raizudeen.kerneldev@gmail.com>
- <2026081227-sandy-imaginary-fa49@gregkh>
- <anwgQ4MtqfEOWQCu@kernel>
- <2026081203-tradition-coeditor-2048@gregkh>
- <f935c2f1-02be-e9f6-0e12-65376567f740@linux.intel.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798088000; x=1829624000;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=31QwC807BYDfq6SExVgDFMvc4Ml7SHzW9QWzcKTH+1E=;
+  b=jMlLssmpwxWjpEzfdaCAVvsTOHBtmUtJEdIbiUwMhPVjK8zuiAVNeaXq
+   eFIhPRmoDEXv3miRdxppK3Luw/jyqNjqtIoe8ib+lBmKqwy+2x+CsAO0E
+   E66j9A7NFt7sjOlI8fVaqvT9p9ICW5Y2wKDSN3SFIwbD+HoU4zEm3cRAv
+   jP7RUi/YoYOP7H3Ae0c8HWq4tRjA3qjSqVwlnD+cgex6ljCsUeVJCuKSi
+   WqvpACHeYOhdRQ+a1GnNNNUeQIDt/STqpHwnV79XfEHKSDKwOcv24k9g+
+   Zwls7iqXSnGOoZqAlPh+LrWhpgqOqa4Br0ndzv1nLAV9D4iVBG0L09vUg
+   w==;
+X-CSE-ConnectionGUID: G1Sw2R+GT7GgDXnN5eWMLg==
+X-CSE-MsgGUID: kw1CGOlLSMeTktlMw6X1vg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7174175"
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="7174175"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 20:53:00 -0800
+X-CSE-ConnectionGUID: TBKl5lOaSO+a67AKdvePGQ==
+X-CSE-MsgGUID: ldi9NNSYRJeZ+k4/lnzopA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="20136947"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa010.fm.intel.com with ESMTP; 23 Dec 2026 20:52:58 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xgaot-000000001hX-1dcF;
+	Thu, 24 Dec 2026 04:52:51 +0000
+Date: Thu, 24 Dec 2026 05:52:50 +0100
+From: kernel test robot <lkp@intel.com>
+To: Ruofan Zhu <zhuzhuzhuzai@gmail.com>, Carlos Maiolino <cem@kernel.org>,
+	linux-xfs@vger.kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] xfs: dispatch zoned write completions from the ioend
+Message-ID: <20261224054920.lXOGDTsx-lkp@intel.com>
+References: <20261223170207.76274-1-zhuruofan.zrf@alibaba-inc.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,148 +83,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <f935c2f1-02be-e9f6-0e12-65376567f740@linux.intel.com>
+In-Reply-To: <20261223170207.76274-1-zhuruofan.zrf@alibaba-inc.com>
 
-On Wed, Dec 23, 2026 at 02:38:31PM +0200, Ilpo Järvinen wrote:
-> On Wed, 12 Aug 2026, Greg KH wrote:
-> 
-> > On Wed, Aug 12, 2026 at 12:56:59PM +0530, Mohamad Raizudeen wrote:
-> > > On Wed, Aug 12, 2026 at 12:00:33PM +0900, Greg KH wrote:
-> > > > On Wed, Aug 12, 2026 at 08:17:13AM +0530, Mohamad Raizudeen wrote:
-> > > > > pci_find_bus() iterates over the list of PCI root buses using
-> > > > > pci_find_next_bus(). This helper acquires pci_bus_sem, retrieves the
-> > > > > next bus and drops the lock before returning the pointer to the caller.
-> > > > > 
-> > > > > pci_find_bus() then uses this pointer to check the domain and traverses
-> > > > > the child buses via pci_do_find_bus() without holding the pci_bus_sem
-> > > > > lock.
-> > > > > 
-> > > > > If a PCI bus is concurrently removed for example via hotplug between
-> > > > > loop iterations, the from pointer passed back into pci_find_next_bus()
-> > > > > becomes stale, leading to a user-after-free when dereferencing
-> > > > > from->node.next. Additionally, traversing the bus tree without holding
-> > > > > the lock is a race condition.
-> > > > 
-> > > > Did you find this actually happens?  How did you find this at all?
-> > > 
-> > > I found this purely through by reading and reviewing the code, while
-> > > analyzing the locking patterns in the PCI subsystem. I have not seen it
-> > > crash in production, but the race condition is statically clear from
-> > > reading the code.
-> > > >
-> > > > > 
-> > > > > Fix this by iterating pci_root_buses list directly using
-> > > > > list_for_each_entry() inside pci_find_bus() while holding the
-> > > > > pci_bus_sem read lock for the entire duration of the search. This
-> > > > > ensures the list and tree structures cannot change while being
-> > > > > traversed, eliminating the use-after-free.
-> > > > 
-> > > > Why do two changes here, and not just make a patch series?
-> > > I did both in one patch because they are connected. Since
-> > > pci_find_next_bus() drops the lock early, I couldn't use it to hold the
-> > > lock for the whole search. I had to change the loop to fix the locking.
-> > > > 
-> > > > > Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> > > > > Signed-off-by: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>
-> > > > > ---
-> > > > >  drivers/pci/search.c | 20 +++++++++++---------
-> > > > >  1 file changed, 11 insertions(+), 9 deletions(-)
-> > > > > 
-> > > > > diff --git a/drivers/pci/search.c b/drivers/pci/search.c
-> > > > > index e3d3177fce54..f50e83061b76 100644
-> > > > > --- a/drivers/pci/search.c
-> > > > > +++ b/drivers/pci/search.c
-> > > > > @@ -142,17 +142,19 @@ static struct pci_bus *pci_do_find_bus(struct pci_bus *bus, unsigned char busnr)
-> > > > >   */
-> > > > >  struct pci_bus *pci_find_bus(int domain, int busnr)
-> > > > >  {
-> > > > > -	struct pci_bus *bus = NULL;
-> > > > > -	struct pci_bus *tmp_bus;
-> > > > > +	struct pci_bus *bus;
-> > > > > +	struct pci_bus *tmp_bus = NULL;
-> > > > >  
-> > > > > -	while ((bus = pci_find_next_bus(bus)) != NULL)  {
-> > > > > -		if (pci_domain_nr(bus) != domain)
-> > > > > -			continue;
-> > > > > -		tmp_bus = pci_do_find_bus(bus, busnr);
-> > > > > -		if (tmp_bus)
-> > > > > -			return tmp_bus;
-> > > > > +	down_read(&pci_bus_sem);
-> > > > > +	list_for_each_entry(bus, &pci_root_buses, node) {
-> > > > > +		if (pci_domain_nr(bus) == domain) {
-> > > > > +			tmp_bus = pci_do_find_bus(bus, busnr);
-> > > > > +			if (tmp_bus)
-> > > > > +				break;
-> > > > > +		}
-> > > > 
-> > > > Are you sure this logic is the same as the original?
-> > > Yes, I used list_for_each_entry() that does the exact same thing as the
-> > > old while loop, but it let me keep the lock saefely for the whole
-> > > search.
-> > > 
-> > > > pci_find_next_bus() does grab the needed lock here, so why do you think
-> > > > this is racy?
-> > > You are right, it grabs the lock. But it drops the lock before returning
-> > > the bus pointer. So the caller then uses that pointer without a lock and
-> > > passes it back for the next loop. If a bus is removed in that moment,
-> > > the next call reads freed memory.
-> > > > 
-> > > > And pci_bus_sem is just for root busses, not the individual busses,
-> > > > right?
-> > > It protects the root bus list, but it also protects the child buses.
-> > > Since pci_do_find_bus() walks through the child buses, needed to hold
-> > > the lock to make that safe too.
-> > > > 
-> > > > How was this tested?
-> > > I compiled ir and booted it in x86_64 qemu vm. It booted fine without
-> > > any PCI crashes. I will run the same test on v2 patch before sending it.
-> > 
-> > Booting in a vm is very simple as a vm does not have many PCI devices.
-> > Try it on a real system with a big topology as well as a pci hotplug
-> > system please.
-> > 
-> > Also note that this function should only be called when pci devices are
-> > being added to the system, so odds are it can't race with a device being
-> > removed due to the pci bus lock in the first place, right?
-> 
-> Hi,
-> 
-> I don't know why you assumed this function is only called when adding 
-> devices?? There are unlocked callers that are unrelated to add (e.g. 
-> pcie_pme_handle_request()) but the race window is somewhat small.
-> 
-> The port itself is well protected in PME's case but not nested buses 
-> underneath it (beyond the direct subordinate bus) nor its siblings.
-> 
-> Another caveat: once this function drops pci_bus_sem, something should 
-> keep the bus alive which in PME's case is also lacking. Thus, this should 
-> also take reference before returning the bus (and the callers need to 
-> adapt to that changes). (Needs a patch series to do those conversions.)
-> 
-> 
-> The change should use guard() though so it becomes a two-liner instead of 
-> all that goto/label play.
-> 
-> -- 
->  i.
->
+Hi Ruofan,
 
-Hi,
+kernel test robot noticed the following build errors:
 
-Thanks for the review. 
+[auto build test ERROR on xfs-linux/for-next]
+[also build test ERROR on linus/master v7.4 next-20261221]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-I will again work on this as a patch series, use guard() to hold
-pci_bus_sem for the whole search, take a reference on the found bus
-brefore releasing the lock and will update the callers to release that
-reference.
+url:    https://github.com/intel-lab-lkp/linux/commits/Ruofan-Zhu/xfs-dispatch-zoned-write-completions-from-the-ioend/20261224-010207
+base:   https://git.kernel.org/pub/scm/fs/xfs/xfs-linux.git for-next
+patch link:    https://lore.kernel.org/r/20261223170207.76274-1-zhuruofan.zrf%40alibaba-inc.com
+patch subject: [PATCH] xfs: dispatch zoned write completions from the ioend
+config: sparc-randconfig-2001-20261224 (https://download.01.org/0day-ci/archive/20261224/20261224054920.lXOGDTsx-lkp@intel.com/config)
+compiler: sparc64-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224054920.lXOGDTsx-lkp@intel.com/reproduce)
 
-One question related to API, pci_find_bus() is exported, but
-pci_bus_put() is internal to drivers/pci. Should callers outside
-drivers/pci use 'put_device(&bus->dev)' or would you prefer exporting
-pci_bus_put() again?
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261224054920.lXOGDTsx-lkp@intel.com/
 
-Thanks,
-Mohamad Raizudeen.
+All errors (new ones prefixed by >>):
+
+   sparc64-linux-ld: fs/xfs/xfs_ioend.o: in function `xfs_end_ioend_write_zoned':
+>> fs/xfs/xfs_ioend.c:175:(.text+0x598): undefined reference to `xfs_zoned_end_io'
+>> sparc64-linux-ld: fs/xfs/xfs_ioend.c:192:(.text+0x604): undefined reference to `xfs_open_zone_put'
+   sparc64-linux-ld: fs/xfs/xfs_ioend.c:195:(.text+0x61c): undefined reference to `xfs_open_zone_put'
+
+
+vim +175 fs/xfs/xfs_ioend.c
+
+6b855256eb9e652 Christoph Hellwig 2026-08-11  148  
+6b855256eb9e652 Christoph Hellwig 2026-08-11  149  static void
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  150  xfs_end_ioend_write_zoned(
+6b855256eb9e652 Christoph Hellwig 2026-08-11  151  	struct iomap_ioend	*ioend)
+6b855256eb9e652 Christoph Hellwig 2026-08-11  152  {
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  153  	struct xfs_inode	*ip = XFS_I(ioend->io_inode);
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  154  	struct xfs_open_zone	*oz = ioend->io_private;
+6b855256eb9e652 Christoph Hellwig 2026-08-11  155  	struct iomap_ioend	*tmp;
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  156  	int			error = -EIO;
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  157  
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  158  	ASSERT(!(ioend->io_flags & IOMAP_IOEND_SHARED));
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  159  
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  160  	if (xfs_is_shutdown(ip->i_mount))
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  161  		goto done;
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  162  
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  163  	/*
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  164  	 * Zoned writes update the in-core open zone accounting before I/O
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  165  	 * submission.  A failed write leaves that state inconsistent, so shut
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  166  	 * down the filesystem instead of letting later writers wait forever for
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  167  	 * open zone space to become available.
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  168  	 */
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  169  	error = blk_status_to_errno(ioend->io_bio.bi_status);
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  170  	if (unlikely(error)) {
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  171  		xfs_force_shutdown(ip->i_mount, SHUTDOWN_META_IO_ERROR);
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  172  		goto done;
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  173  	}
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  174  
+0c94f5499d694a9 Christoph Hellwig 2026-09-24 @175  	error = xfs_zoned_end_io(ip, ioend->io_offset, ioend->io_size,
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  176  			ioend->io_sector, oz, NULLFSBLOCK);
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  177  	if (error)
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  178  		goto done;
+6b855256eb9e652 Christoph Hellwig 2026-08-11  179  
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  180  	if (!(ioend->io_flags & IOMAP_IOEND_DIRECT) &&
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  181  	    xfs_ioend_is_append(ioend))
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  182  		error = xfs_setfilesize(ip, ioend->io_offset, ioend->io_size);
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  183  done:
+6b855256eb9e652 Christoph Hellwig 2026-08-11  184  	/*
+90388d46b08ac8d Christoph Hellwig 2026-10-13  185  	 * Put the open zone references for all ioends merged into this one in
+90388d46b08ac8d Christoph Hellwig 2026-10-13  186  	 * addition to the main one they were merged into.  If the submission
+90388d46b08ac8d Christoph Hellwig 2026-10-13  187  	 * failed before xfs_zone_alloc_and_submit got called, there is no open
+90388d46b08ac8d Christoph Hellwig 2026-10-13  188  	 * zone and at least in theory that could also happen for merged ioends.
+6b855256eb9e652 Christoph Hellwig 2026-08-11  189  	 */
+90388d46b08ac8d Christoph Hellwig 2026-10-13  190  	list_for_each_entry(tmp, &ioend->io_list, io_list) {
+90388d46b08ac8d Christoph Hellwig 2026-10-13  191  		if (tmp->io_private)
+6b855256eb9e652 Christoph Hellwig 2026-08-11 @192  			xfs_open_zone_put(tmp->io_private);
+90388d46b08ac8d Christoph Hellwig 2026-10-13  193  	}
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  194  	if (oz)
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  195  		xfs_open_zone_put(oz);
+0c94f5499d694a9 Christoph Hellwig 2026-09-24  196  	iomap_finish_ioends(ioend, error);
+6b855256eb9e652 Christoph Hellwig 2026-08-11  197  }
+6b855256eb9e652 Christoph Hellwig 2026-08-11  198  
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
