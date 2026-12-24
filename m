@@ -1,89 +1,89 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798137828;
-	b=pFNNkJ6fJ0/Mch+UmPcjAEYQr6ZmgN+GqBby6vju0JUcGShdshETePeu72FKwNQrmoTc
-	 IAgH/Ba5lhjZkzWewGO3r4P4tW6jYh2Uf2AucainnJcXifseDds75uuRV1gUTovkkL1t8
-	 CCbhJ8KdfXR5h+bjiXbXtDlSxMaRq42CHrcx2IXUgg63f9uUt1GJOS/JioHL0C3iyc8o7
-	 FeUgL5Zy/xpasMGYfMIX8JoKymtX9UHQXP0G9O6LZelPcORsjt5iSxjZFzM/dEHuMAhnI
-	 BALjn8z5tw2Eg+8DN6nSZ+t/RU4a+R7rcccXGnyDhlEoKRF40wZqKMFSr42fSJeOnHg==
+	t=1798137826;
+	b=cLDA0x5IhkHT7qkgA/IKGH2x0zzj33Uw4foBnGXlY8hxirVrquO8XHYv3rWZkLt8EVBI
+	 aK3Yb8mX/A8pydcmlc9XDJCZO5eiRk3oJ0NSIvQFbpsatRZhimjXOaixuShUSXech28HW
+	 vl5vXThZ7n28888B5zGo8R7lu+zgfxBTT7lmy6nw6uHixI5sm1kyAMvGIp7loBkRafW0P
+	 D55ccDL7l4v3+0dAxKc5rwkhRJaQuAkq6mz5ooZQf8YYQAOk5Z7qa8mV9SiJUyaJfgWPN
+	 TInX8kI0f+pcm67ZhueZfituZk48e5mUFid1MIpT8Sam9mgNs8I0+UooeIzEKYr1qNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798137828;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798137826;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=nOL/u3rEtx4tB0XblZLHw14xKgoWzLtWXeewsIErvww=;
-	b=TLZsx9sPxNTuBK3A0ZjVkD5Ht2z7v0Vh0JUoEH39xuGCFQ6/zfbfwLVAwNyzGQrjeapc
-	 wFm1LIChUmpbuwGtAIwmvgV6eKd1gT3zEzjQapU5SVjq6Gq5gfB9vkRR5GOPwxT4kvP1X
-	 y3TeZYDbrD4gBbo7asLUBUbrAp/0CweCeCRoIZu5ID6B7tOUGJYQyad1ZqypEHGU/o2Qt
-	 0Ey6HXOEiASmi1Bve+ulI7enf22ADMaLI0+DlPAJ6AazTxIvfgl0eya2b53x8IIjz67iz
-	 TeEdo97MNKzaZwEXkXFiAza6ATwyReSmhpxHBa8DfX6qTisDS0ObUPDQSK9OvQBFvfg==
+	bh=/vhjV1TP4Fy9dQedkpEgUlVvEwTC6KeaK2vEgtWsbCo=;
+	b=dJRe27K5A1a53b9qb8D/CMxhZhKDPT2fIKHkAqEXalauD7as8cKyEozfV81cfiG/H5lh
+	 k100R90wEsXkcE4UmkvKnSpGMGb6jNhuymcxJnJ9C4e/bt+7ooWuCft+uw0JNT3p4IW5J
+	 QAIBFzbkr4AqFi5/hLWV6UF0jBs0BvOg6W012TINTzTVd0nNjvv7/95kqdbvKzvr8Ev48
+	 0wasFkdzBAbVA1LRjPVo7rar5CezvhEyOIa2eXAx6/Ivnut19zImYk4hKyW540XVIT9pC
+	 Rwm7KSrpNIVIYRyv69KBrkvWfSma4lHPRDT0k5reGtTeLzJ6kUCqAWkzRU3imWvWuPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nhX9nfwt;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nkBYsGAh;
 	arc=none smtp.remote-ip=74.125.231.137
 Received: from mail-oo2-f9.google.com (mail-oo2-f9.google.com [74.125.231.137])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA0B8606A68A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 18:43:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA0B8606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1452606A684
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 18:43:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1452606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nhX9nfwt
-Received: by mail-oo2-f9.google.com with SMTP id 46e09a7af769-866c38f15cbso52449a34.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 10:43:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nkBYsGAh
+Received: by mail-oo2-f9.google.com with SMTP id 46e09a7af769-866c38f15cbso52426a34.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 10:43:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798137827; x=1798742627; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nOL/u3rEtx4tB0XblZLHw14xKgoWzLtWXeewsIErvww=;
-        b=nhX9nfwt8mR1rtnKyo4Qh2nOvHTXRym9TgcHADuuqnVBD+7EgerVmrTh+wdV/pwZzU
-         LCfD4q8C+jtcpnfpiRgbZ6EjRXvk6QzygK2ZJMSv9Hw4wmyW5/tYrhvKefGVDyqOF09i
-         hzswaFImGrPfN1R/mWrW4S51CgONl9IvbsDt6KDXerAbox8cZT7LkboP4sJlwt4HFCtD
-         tFc9UeuSC+1/kDjpaQXs96m9W8yYHleWfIe5PfQSoJSIggbiTSfyUOvdXVGCQnXwn7VE
-         AsEuWEFcN8fYqSe9C79Z3jFznPxdmR1aIJwWTKXULwA4SKfl4aqXPa2aBpTasHCBUdN4
-         V19w==
+        d=gmail.com; s=20260707; t=1798137818; x=1798742618; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=/vhjV1TP4Fy9dQedkpEgUlVvEwTC6KeaK2vEgtWsbCo=;
+        b=nkBYsGAh4FKIa+LwlViTa6fKLlwyJEOSFIQ19WmvQUr4gIWn0Rx3RtdyV4K4sGgd+6
+         bI3iF91/31VpfN+4GEcRFDSlcEHfm4g90YVe4rGcsPcCE7njcwm+FPyzNqVfEc9HhVo/
+         oNflJxsb8fcaamlPiv57rLU4hSJUcysdCCJVDaxkwcwO5nEqxi7vz86Yfq9rpwnSoMBU
+         78HpJ/GUTw/kh7EiLL/jXPw0E6QFZF25U7ErNrZ7QrsfAP8CHOdkCujMOV4uvDN/Tbeu
+         OxRrjJ/SrJkQdOfenNrOITncRF02N4LSVAcBd7/CpNdPuLh0sinnKaR8nTyImYLpxGFX
+         kXOw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798137827; x=1798742627;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nOL/u3rEtx4tB0XblZLHw14xKgoWzLtWXeewsIErvww=;
-        b=IcsByjB532xPgC7pbVhUyqVix0XGRNA3MANp+0jMp2fRmT6eLG8XlEU9tCURLyAJxV
-         PKO00cOeyli4qcDq4v1MsayNO8aS6ODGUx5/UUiamDkKLTmXly5gu32EqoNRBrhE0QHN
-         hUcXNiXWE86AfDZCSoow6c64gGXqbCzGyubnZ3YQVYITuu+mPPkuNSeRMfYyGYdgWBH4
-         mBi4Ok5Nk0kp434JYbtexY3tvoJojkwiF9NKxmm9EoA4wMo6UeY1/9GQlO4xYpJQvMpN
-         W6KBi+wEeaLyJIFM7accWS3u0Qn65/X9mJif2nJxrKwwIjt2GYJlkpDDvQIEQ3P0EGqz
-         DxXw==
-X-Forwarded-Encrypted: i=1; AL+hErHE57hWtBxS6eNEDXBPIhc/gBYBcFwO0M893BnSq46dj3DBiTzkDd+tBnOzdsJHGMp23RFNaS/TMvX/yy4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHbW7Nw+2Bv4ep1qrkB+MZXNpxwyUuvGbsIDDTBm21wgkCvz9E/
-	N5VlueDO8Q+7sZyfauNCtTzm6F4tFwEtiMrZEg4+njqNmEYR4y2g7EwV
-X-Gm-Gg: AZFdTZfo3FrNTxtaySenujXcNdczKSf+W31jidDevig341/2b1fxzmxvwxgmN/jAenj
-	vRQNHjjAs+RJrgN0J6iVXxfOHQQmh3H09cY/zTj7t2K7wtLb8HasgQdvxLCEpztFzV278uhGrfB
-	3suo31Q9mS97vfyxbMnDFbS1WL2P0LoewGeXbcNrqt8RTLJv1DmFlBAb9EgNfIu8o/DehGyWU/6
-	X4rVw+vWGsYz+jh7Bo1v4RJ+LDKz014f2Ndnx1UFotc9dChVUa09OW2G8yyTaHrgSAsnmIQLE1p
-	Tp/o0mzc+5Eib0rfLQzVpgwUWLsGwr1Md8/2Dm9Y6gIfsxTZVEdHpEKCwmomdD6dTGrQJqieE2r
-	vO+I50CTDpfXdarLWNpQmhRkL/AoNXzfYjZ7fsmObWGQKnmGcLl5v0s51saJQWFbRuLBTRUoxd9
-	1/wCGpE4pYF5zzFhPPVTZ3PZn2OEQX8iN63Da7Ix2KExwTGTR1MNbL1MvZEnSiC5LPu4KJAThsN
-	v9oFdV91Xyp7xrI5SeyBOv5oIsGHcCX/h4fyoF0KTuoSDTYJgOzXIriYPTma26CTgSDqUwQ+9Uh
-	CHZIetv6ba0X+PlDwEANMhYtCqw9POCj9TQHlzPjj3CQYR+iZHwbTxOq
-X-Received: by 2002:a05:6830:34aa:b0:862:a53e:6f51 with SMTP id 46e09a7af769-86684022a51mr6341516a34.11.1798137826877;
-        Thu, 24 Dec 2026 10:43:46 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798137818; x=1798742618;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=/vhjV1TP4Fy9dQedkpEgUlVvEwTC6KeaK2vEgtWsbCo=;
+        b=ZTql8xbJxjBTOGeXtMOxnjQKE/a7VSudRdizFl94tuQ+TdGFpCVoHFgNMNSTowhVSQ
+         otJB4YnvdA0p25WVys8h7K6myGtAHfcyvApy44DCNlNYRuh4I2yFTZjM8L2cP0T6ojyG
+         eiE1N1pT1qVtFVw7ihpEpOoeifpH2ciXXUJbH638AxT3huI2GZXtXnvpoAe2zvgGahv9
+         rFp4u3LmltnLCtOZQyHjxSnnPtZbsUt/pbWum3ndalc5+LIHUlrM0UiQ0t2pzLbDoPTl
+         V0HX3Cq9aj2o70+H6e41jpcQpPIow/7OXXVCTnDoJAXMPoJ2OQNT0vKZLkT66mjJIEWe
+         3dew==
+X-Forwarded-Encrypted: i=1; AL+hErHWJYXoLx9BmJkrl0XZ0agtR1y2OgaPJoB9ixn0QiVzgFsRNtvT73T5AXejRWlFrcK3gLQt5cza65Ovg1E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHv3aik24YRMm21botG46ugNFW1MMYnL68qAAM0Yv31OcMSHOeJ
+	8yldSQTvnC532gsE4eLWPtgnIhAUFj4xT4MbNdd2WQTB+b8Nl0wo64I5
+X-Gm-Gg: AZFdTZd4w/0ANQLZLQ1SkC/gkhLfW6fy/MUoAuy7eXmOoo2wJbbq835RjM7kHuN+Nbj
+	wDoweiJlgszwiaO/tPayg8VrAW+fKgve8TDUAvp1WGU9ACMYqNSlJqE6qSna7XRtqH6w6bLRx0g
+	f9UwKkPDbp7X9kDyebxVk4ecd6urvXf0SDfO+g7gY8fE+95i3HC2yHfN96j59ynMM3og6NCUiqK
+	CPOT3d0tVWtgqdLxucglMK0wCEMAxlBUCnrHE5ohzed5kAtDieR+C+kjEJhiSsV5VXpSbRWQboW
+	JzE6doePrTULeZTvAtZGALUpK4JJ/FQLnShj/V1kaDUvuDmLyHsm1idpoXZYeYvkjdNCTDTmlZj
+	py+bwT7NuN9C+GVMsAGJ0QrJ+uYCE6sILeGdpELkISDr1FWrjOQBXJlfDEUU/uS8fAFG5aQaoiJ
+	YOYsa2vwo2m4CIsa43phaRmt8642aDKlFy8TRZKn3jBNx8v4QMvRbt78ASnc5rG4sJgxVL9iHVL
+	cQYwaWau7eEJITvCpL3d/CBisw/FKTUct8s1oxb7gkuA2Mok0osRneRyxpXDKKmsuQaLvyYCAxp
+	YY/sd7NpmiMU2TlxbXl42C+/vrHFm7vZO48j/PT63BZ4t4H3coOmPwAYPMmyzJnuqZaTDN8EBnx
+	JIg==
+X-Received: by 2002:a05:6830:680b:b0:866:746f:ea8e with SMTP id 46e09a7af769-86683fe0727mr5429039a34.5.1798137817865;
+        Thu, 24 Dec 2026 10:43:37 -0800 (PST)
 Received: from [192.168.0.98] ([50.26.120.197])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1bfebcsm17808922a34.12.2026.12.24.10.43.43
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1bfebcsm17808922a34.12.2026.12.24.10.43.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 10:43:45 -0800 (PST)
+        Thu, 24 Dec 2026 10:43:36 -0800 (PST)
 From: Ryan Brue <ryanbrue.dev@gmail.com>
-Date: Thu, 24 Dec 2026 12:43:36 -0600
-Subject: [PATCH v2 4/4] wifi: mt76: mt7663s: re-enable the stat worker on
- resume
+Subject: [PATCH v2 0/4] wifi: mt76: mt7663s: fix system suspend with WoWLAN
+Date: Thu, 24 Dec 2026 12:43:32 -0600
+Message-Id: <20261224-rbrue-sheldon-upstreaming-mt76-sdio-suspend-v2-0-1ee107d895d8@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,9 +95,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-rbrue-sheldon-upstreaming-mt76-sdio-suspend-v2-4-1ee107d895d8@gmail.com>
-References: <20261224-rbrue-sheldon-upstreaming-mt76-sdio-suspend-v2-0-1ee107d895d8@gmail.com>
-In-Reply-To: <20261224-rbrue-sheldon-upstreaming-mt76-sdio-suspend-v2-0-1ee107d895d8@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/5XNSw6CMBAA0Ks0s2YMrchv5T0Mi0JHmARa0gGiI
+ dzdiCdw+zZvB6HIJFCrHSJtLBw81MokCrrB+p6QHdQKTGpyrXWFsY0roQw0uuBxnWWJZCf2PU5
+ LkaM4DiirzOQdttZcXWFsUZYZJArmSE9+ndujSRQMLEuI7zPf9Fd/j9HlX8+mMcW0yinXWXrTt
+ rr3k+Xx0oUJmuM4PqvRsbnmAAAA
+X-Change-ID: 20261119-rbrue-sheldon-upstreaming-mt76-sdio-suspend-ba23d72a7884
 To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
  Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>, 
  Sean Wang <sean.wang@mediatek.com>, 
@@ -108,38 +110,57 @@ Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  Ryan Brue <ryanbrue.dev@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798137815; l=1145;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798137815; l=1995;
  i=ryanbrue.dev@gmail.com; s=20260906; h=from:subject:message-id;
- bh=BpEdetYHG44WZT8XhI9hcCxuLxyiPUyK5QCglLTrCHA=;
- b=XDXpt/S0HkPfoYXVUJnUqRMr9Cs7dyMOILE+syYCGROOtpFyo+pnafS1jwZ+v0PVDr8d8M/Q+
- Qo4zwEp7ANhAOtytzBCp6zMwtKV9/7FlHNiqkQlBQcyh4ND74I2NrNN
+ bh=yt44eqIz0gYepypJlnr0ennsosFIGZuVGP8zxIP99Xo=;
+ b=V9JMJyrFowMuOPW6+WgxeIZWoZRilA7Xw1jmgf3xv9hiB91ZTLafiXIYd715tC0BLGoUfYuAR
+ jrOZh8K/IJSCyFAyVfYls2J9gvC//VVpvHGXjtveN9u9k9gLwZvqGb6
 X-Developer-Key: i=ryanbrue.dev@gmail.com; a=ed25519;
  pk=KsUvVaP//v/2q+ZBuacc7cLbsyEYn+AD71Sn28oZWKo=
 
-mt7663s_suspend() parks the stat worker, but mt7663s_resume() never
-unparks it. After a resume TX status data is no longer processed, and the
-next suspend warns in kthread_park(). Unpark it, as mt7921s does.
+On the MT7663 SDIO Wi-Fi module of the Amazon Fire TV Stick (3rd
+generation, MT8695), suspending with WoWLAN either crashes (patch 1) or
+hangs on resume (patches 2 and 3). Patch 4 restarts a worker that stays
+stopped after the first resume.
 
-Fixes: 92184eae1d5a ("wifi: mt76: mt7921s: fix workqueue problem causes STA association fail")
-Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
+Patch 1 touches all SDIO drivers and patch 3 also mt7663u; only mt7663s
+was tested.
+
+Tested with 7.4-rc7: four WoWLAN suspends of 1 to 2.5 minutes, three of
+them started under traffic, all woke up on a magic packet.
+
+This series was developed with the help of an LLM.
+
 Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
 ---
- drivers/net/wireless/mediatek/mt76/mt7615/sdio.c | 1 +
- 1 file changed, 1 insertion(+)
+Changes in v2:
+- Patch 2: unpark the TX worker with the others, before taking the chip
+  back (Lorenzo).
+- Patch 3: clear MT76_STATE_SUSPEND only where the suspend can fail, and
+  check it only with the mutex held (Lorenzo). Set pm.suspended on
+  mt7663s, as taking the mutex would otherwise wake the chip up.
+- Add Lorenzo's Reviewed-by to patches 1 and 4.
+- Rebase onto the current mt76 tree.
+- Link to v1: https://lore.kernel.org/r/20261218-rbrue-sheldon-upstreaming-mt76-sdio-suspend-v1-0-096e614051a9@gmail.com
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7615/sdio.c b/drivers/net/wireless/mediatek/mt76/mt7615/sdio.c
-index e5708a66af76..6c60e7415045 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7615/sdio.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7615/sdio.c
-@@ -247,6 +247,7 @@ static int mt7663s_resume(struct device *dev)
- 	mt76_worker_enable(&mdev->mt76.sdio.txrx_worker);
- 	mt76_worker_enable(&mdev->mt76.sdio.status_worker);
- 	mt76_worker_enable(&mdev->mt76.sdio.net_worker);
-+	mt76_worker_enable(&mdev->mt76.sdio.stat_worker);
- 
- 	err = mt7615_mcu_set_drv_ctrl(mdev);
- 	mdev->pm.suspended = false;
+---
+Ryan Brue (4):
+      wifi: mt76: sdio: initialize the wait queue for all SDIO drivers
+      wifi: mt76: mt7663s: park the TX worker across suspend
+      wifi: mt76: mt7615: keep the rate and stats works off a suspended chip
+      wifi: mt76: mt7663s: re-enable the stat worker on resume
 
+ drivers/net/wireless/mediatek/mt76/mt7615/main.c     |  6 +++++-
+ drivers/net/wireless/mediatek/mt76/mt7615/sdio.c     | 20 ++++++++++++++++----
+ drivers/net/wireless/mediatek/mt76/mt7615/usb_sdio.c |  6 ++++--
+ drivers/net/wireless/mediatek/mt76/mt7921/init.c     |  2 --
+ drivers/net/wireless/mediatek/mt76/sdio.c            |  2 ++
+ 5 files changed, 27 insertions(+), 9 deletions(-)
+---
+base-commit: b0ffe3371ff338fd83774abd412bf7fa66740f37
+change-id: 20261119-rbrue-sheldon-upstreaming-mt76-sdio-suspend-ba23d72a7884
+
+Best regards,
 -- 
-2.56.1
+Ryan Brue <ryanbrue.dev@gmail.com>
 
