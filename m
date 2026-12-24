@@ -1,79 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.133
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798104910;
-	b=cor3vwonHnkjLj5NRFYKbm0Dk6RSmLw+iU7tJ5V7o1CVEWMO42uE632KPhhHa0YHkbK5
-	 Gpiw5/i0zkDnHwptQhdBW+921+ZUx9GJ43PyKl90uF5wZvEYbGu6n5sV4ymDPILs5cAEr
-	 7e2Hrc7WfjAH0Jf4VCcHeHrixdnl5w0AJFa9ugjP8ZyokIz5Z3a5vBZdVQCfShuhsp5Dk
-	 L7eT0EKNTE+jLwtCQ/oaKwGsBkwstoYPJ3cXM8p8ZgpbRQKeU5wDxRkGT281KO73rbtUp
-	 ulqiYm4Tq1iM8DF/qguI/zDqB45crrz4Ma+TjRmwDkgayRHsx9vXOljhAQffeUz3Kxw==
+	t=1798105164;
+	b=DF//pWkae0A+emB1pnmVQnwI/9gBmZVv8HMDjecVge0+4Ry0XpLZeADRyeWbCXdYSTlZ
+	 ReIBPFTLYGUiVoJGRGaVucY6CIUx4+tr7hmWJjYX07ECxJV2ZoElCMfFbP/cJcryURrS7
+	 Iuf6dpUyjHumr26v1mIGjDWSU4ipiYeX3A+my9dXDYgyW3zP8gkN8gW4/FQ+4zYdjnIpQ
+	 Fmnv9AfRQKouSX60F+wji9j3rXJlFRfwiZm/lUbaMX2QNt1VCUQrHEbTZkTAGQJRMZpfG
+	 UdkBDYBkkI0earmdfeU/l6iKrDwLeVSd5KeDsQS7EbuNojwwde77mFGLWmRXtXHSzCA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798104910;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=I4JIFxvT4bnW/x2nO2sye1Y14wkG1TFJs9A/MOz8jUc=;
-	b=0lEWsn8OxjV8hngDoNtw30uSs1A/o2x74GsDJZofnyKE0zpkZrbWNpQLl6KKLLXpEgL5
-	 RWgXOBe2GGkOzQdXc0AM7aPn+zOcV+5MnN19HqcQg6eYpOt1ZAvVZEtShibTlMiGYAZ0u
-	 d8514/uDBe/WkCTuoNnbeaU0y9sfBPE5pGMdm0u788Cmr7kIODi7iFlAuLXN9H10Od5gb
-	 sqHRNMVPuIsyR+5LAYVurPYy1kcPeyq2ydyauDt/up3xWuhefTf9ghp2krIKpehRfUjbf
-	 3c7GFZfVIisWHlyQ2+QXGRtUuaSSaM7i0IZSOY6RwabZTk6pgVR5BiO9Qz8tBaM6N2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798105164;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=4rK+LiEe1EFA2TAUXCM1/tnMddj+B1IdlQtegBKPvlA=;
+	b=tMu2XMzVb9jDHjqzcye0imsNcfxkEZZ+7SYSnqvaT0Ir8TvfwJ3wpAAkkvDn4IniQ/FV
+	 E6IBlM6YGLnsk3s9HsZOL+Lao9QxVBNkuRDZfSTHB0VNiK6weJqQqwZPMpFn5m9MxhIYK
+	 jh3i5QJH1KrhzA9QwD9LBz0t6kwqA65xBettzslN+9JqnhwqbvzMLrmlmjssAl9LQnm8C
+	 J1mQPKHUrzP20p8dFw3XoRlQzR4wlYmN8pdLJ67KRUY4FgJ3bPCg1fC6r8cct3pRiIDnl
+	 gyz0pHMoGvK/nhdSOa5dLEsxWtF5inNzlvm83XG7D+CR4q27Y9dJHrkUVSV0P4xeazg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QOwA0VkW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=U534WiPN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.133
+Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazon11022133.outbound.protection.outlook.com [52.101.126.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B29B606A31A;
-	Thu, 24 Dec 2026 09:35:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44254606A31A;
+	Thu, 24 Dec 2026 09:39:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44254606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QOwA0VkW
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798104910;
-	b=ppJwW4teQs3S8vytmOspCapyLfG1WjM2drjMPQPlCusNhG9wgEOortOYsfcJ4DuRxiHF
-	 fHtsm+6txzoMgjKYpPBMhB6OsALOj9iokhPG+XYOjdzLzo2mbYI92cU85h4M716XN6iG7
-	 9Jeahun+fHhiQl3fUy3nTk+IsTX5+nbxhrZRBinBGLOzft182+MxPMXWCP0DVS4Eb31UY
-	 Zy4n5PC4JXg6qqYJSC9Mbt/C+luovVObfMrs9Yf7AH8KW+PsUDDX87AuCzFIFDJFQcIPE
-	 GwqNjgxMaM0GRBJvwlcr/63HmKJ4vv4FHwt4WV0rt7vEbaGFAZ8SpjGAputu8lhcyDw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798104910;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=I4JIFxvT4bnW/x2nO2sye1Y14wkG1TFJs9A/MOz8jUc=;
-	b=A0womO1zvoAS5kEkK96JAcPWliLrIkOu+SkTiRRYb/JeMlhppO1ScvfSWglRGHO5+lEr
-	 Fydal9xQt0mcGCsAZt9B8HoQRH7whY4jQJgydqI01y6nICKQy4GJ92hg1rXiG14D4Ksy9
-	 KNdxIfFNemwA1GU1+L3TgEE94tWZ3QOwa6hBrLl1zxpjvFF0NPdj7cVyOnK04PbRxz2Md
-	 4YbBHhWuhsgG6VzkxCDADGpAY13jTqX6mKnhvNDsRktQR1ttRoqmR2t14dKYNmDon+iLQ
-	 mF+Vf0YGTfq+mda9IoAFCXs1bvg0uHZ0TEj5fDutPERvoNI3HP0ci/TIK+PA0zdm0SA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 681111F000D9;
-	Thu, 24 Dec 2026 09:35:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798104910;
-	bh=I4JIFxvT4bnW/x2nO2sye1Y14wkG1TFJs9A/MOz8jUc=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=QOwA0VkWo4wU8C5JOqA7JjtRlmgtaVOzoxanF0EMKBj5gZas1A4u1kcMrC0gGZFnw
-	 VrN2j/6W/LN3MOGj9TB4j7zjGh6n0q3lt6P06Nar9njB9LdRxC0OBXGzmTsLTRFzaN
-	 3gfOXAIS4TOwvxej3KvEDDaKFKuJe2b3dzv09JhGrg2r6g6xuovuXeIxrCuAFE+18V
-	 QI57xTT+RaOFTwslJ3NbkUYUXqPkFVuf6X7xmunBDhDoy+EAjTaXlBj0gOJWJ1Xrgu
-	 XjUg+CetgQdcC8e0oqamM1bTDf8a3xxRuMAWkh3xet6VXO0iH4QaPxYLuZEW5YxwDD
-	 TgEhCEaCsJqJg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B104B57475;
-	Thu, 24 Dec 2026 09:35:08 +0000 (UTC)
-From: Vyacheslav Yurkov via B4 Relay <devnull+V.Yurkov.EXT.bruker.com@kernel.org>
-Subject: [PATCH v4 0/2] Add Altera timeout bridge driver
-Date: Thu, 24 Dec 2026 09:35:00 +0000
-Message-Id: <20261224-feature-timeout-ip-v4-0-aa195b1a6542@bruker.com>
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=U534WiPN
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=dJxN4lnhbuQiDv2dr6vxblzN73RqWNB3YC6L5iv+9ZXgJnJBHY7IZNQ4yblPg+qc5D2BVFVoI15h7rvajqolyJoZ0ry7awYYvxIFT1ULBModUsRYsPXK2A+v8OyOcF2wq6ULo4zFyI8P6QoWt+IPbH1SE8HXxRfOK04rsYZBDknATwp8ovpq5F+quoYy++KA2Apvv/XsWrYyOgQDyifMwiTvQkddt6qPnidUbihDgbH1lUureResWUkh+yaSczix/QFVtIe7WHQdGvpasflvAP0v+jiShEu9oJUEvJTzz8Rca9KdqbXC/JDB7ub6z4SyDUBpZkzZZd+hHNeOw3leBg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4rK+LiEe1EFA2TAUXCM1/tnMddj+B1IdlQtegBKPvlA=;
+ b=SdKMzJReyVhpBfri5TSFb/HANvJq85tftZN75wfvLL08g6HsD9UnqWScHW2aPNc6bwk2oQpCnt4X+b7cDWZXaQBPWP3+Qs89rBoE/mEcqxq84R7hIrkZBiBdhmmeCa+pE970WE1T+XXLw8ikI97YuMsyxdmfUUP0dOYnAmCDEYilEsOsjlvVimVyzP5MtPimg1jf4/z4dunb5bscIEXhPWYkQTAouDTkAbB1/kOSmBO33xY7WOxWsrszLVHAu+xvy7R9au30uDooKq/dnFkieNf+nIq47bG34Sk7Qs8LPfy0wzQ2fLpLmzBFVNPz9Z2vRYtVVWp5BAEVbhEN51DZRQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
+ dkim=pass header.d=amlogic.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4rK+LiEe1EFA2TAUXCM1/tnMddj+B1IdlQtegBKPvlA=;
+ b=U534WiPNxApaQFx6HDveWvh7wKsNJHIIXAW8q6lAqBwHRyyRDJbufV1Xsb7yNwoLh54hI52ufh/Dj8RH1K784A/JJiSnOHAKiCZLNnOsqUs6WAIfgUOph4gSK0rqhh8bSBlLfpseue6LShtujfxhi0RGmzx/nZMIuVaSJfJEpFmNQ60BcS+eWOw8mUbagJY6ycHcxnXYij115R0hC5eEnS8743lI6yQLYIeTSXXniIUoK96/TJMQAaNjxId16pU6P2RMeTmN+Pxwy7XxjQILbT5YPFKOuMzqI4bOAh+tDf8tKZZBHaO9L36qh09gBjDL31LyUKKJWXveB0mWkznabQ==
+Received: from TYZPR03MB6896.apcprd03.prod.outlook.com (2603:1096:400:289::14)
+ by TY0PR03MB8277.apcprd03.prod.outlook.com with HTTP via P2P; Thu, 24 Dec
+ 2026 09:39:20 +0000
+Received: from TYZPR03MB6896.apcprd03.prod.outlook.com
+ ([fe80::78d4:9dee:2e32:d1e4]) by TYZPR03MB6896.apcprd03.prod.outlook.com
+ ([fe80::78d4:9dee:2e32:d1e4%5]) with mapi id 15.21.0731.011; Thu, 24 Dec 2026
+ 09:39:20 +0000
+Message-ID: <5516705e-6ebf-43e8-b923-c6ddad5bba39@amlogic.com>
+Date: Thu, 24 Dec 2026 17:39:14 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] dt-bindings: pinctrl: amlogic: Add SC2 peripherals
+ pin controller
+Content-Language: en-US
+To: Mayank Raut <msingh2127@gmail.com>, Conor Dooley <conor@kernel.org>
+Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Bartosz Golaszewski <brgl@kernel.org>, linux-gpio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261222-sc2-pinctrl-v2-0-1c5966113162@gmail.com>
+ <20261222-sc2-pinctrl-v2-1-1c5966113162@gmail.com>
+ <20261223-bazooka-mantra-61d57d5ce88e@spud>
+ <CAEsGsFnOomk53qAh4h+Y7oBvnjXay-5hBZt3mmcQbpV6t3uVLg@mail.gmail.com>
+From: Xianwei Zhao <xianwei.zhao@amlogic.com>
+In-Reply-To: <CAEsGsFnOomk53qAh4h+Y7oBvnjXay-5hBZt3mmcQbpV6t3uVLg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: TPYP295CA0032.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:7d0:7::13) To TYZPR03MB6896.apcprd03.prod.outlook.com
+ (2603:1096:400:289::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,80 +103,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAETnLGsC/33NQQ6CMBCF4auQrq3ptEDBlfcwLkqZSmOgpECjI
- dzdwkaNxOX/kvlmJgN6iwM5JTPxGOxgXRcjPSREN6q7IbV1bMIZz4ExQQ2qcfJIR9uim0Zqeyp
- VKXLBauRlSeJh79HYx4ZerrEbO4zOP7cfAdb1LxeAMloUQmoBUGcSzpWf7uiP2rVk9QL/MDjsG
- jwaiglZISvKDIofQ7wN4GzXEKthjNZ5miqT4ZexLMsL8ZAooD0BAAA=
-X-Change-ID: 20261003-feature-timeout-ip-7a93630de299
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Vyacheslav Yurkov <uvv.mail@gmail.com>, 
- Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798104908; l=1997;
- i=V.Yurkov.EXT@bruker.com; s=20260318; h=from:subject:message-id;
- bh=WcDses56xxWkb99hNP8ZF1m13/dizsRznUpKJw66jTs=;
- b=OKk+J1sLHGyDxqOtB6BUbxre85n1ZSPnXqhrS3DQVbcxVOsGRRNBMPHdv7Kt8nTRbyDeaLtu6
- pqsgOuorXBwDVT3WyAmzF09e92LD+ujixz5ALHg1Ih8VuBhrzH+9I8G
-X-Developer-Key: i=V.Yurkov.EXT@bruker.com; a=ed25519;
- pk=snJmgYVOKlp7aQtK9tWnEI7QTYxpPpJJvxdVsnxA7Fk=
-X-Endpoint-Received: by B4 Relay for V.Yurkov.EXT@bruker.com/20260318 with
- auth_id=686
-X-Original-From: Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>
-Reply-To: V.Yurkov.EXT@bruker.com
+X-MS-TrafficTypeDiagnostic: TYZPR03MB6896:EE_|TY0PR03MB8277:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: c7ab847b-14c2-4c8d-9e46-34ddb37f3218
+request-id: 5d69f05d-70f8-43f5-e4bb-08df61a1c921
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|261223233116899003|366016|7416014|1800799024|376014|4143699003|56012099006|11063799006|6133799003|18002099003|22082099003|261021121427099003|261102123227099003|10067099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info:
+	UoMv2RYN0snZjuiu0mPm3VkDYWXrYYWYTead5Voj8XMgNqt+FEYQqDGDofIHj2bRzQyzbeTmTIFutrR6bEG/YvY3WHh5BOW97CMxhKhzMyRKSkSZLn33iS2z6idu0UQs9dQHU2w15lNXCfzfMMwke90ykAz72QH2DGl33S7m1rUko+cEQWoWqFEoJyH13C4/Aht0voKSoILydL0ZZWcMFvLj8IJjnsavmUpACdED62c0NmFXC6SOorQmX7ayibsT9kDC9eO2o2FjVTJfi45bPtXz8tzIOoxFPqtEKEqEx3TZgPufIojnfyfiQqAN9pvvaS5HWmtH8B7fgLGpz3payrpeV6m4zwJdD4eSuxPLvs5bAtzVilmXeXE5XKEo51w6nu93v6EBo8wxL/oqJAV96b/0+J4jff5tkr3az4VtD3NcK2N607klb9lu8a1mN1Ca7dZ5M4KZbfbBTT8R3+DrjIt7Yr8bzZQa1qbYHBTHemXoT8+HkPKDw8sVL9f1s7CgZaPfLSqai4ZIklrIlZS0DJPpAMvobVHPMFbOEV+DCPBXxOeP02rMb4Wer5Q8GcorrwztIyUohzhDO3JPFaPBeD4J2zIMkkgLbZQEFSUN9apSIkRikbeUAEU74W2uJxosoMrlniiJb1uGCI2prEPMqyTqU5Rt88LBb3EVuliiSiM=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(366016)(7416014)(1800799024)(376014)(4143699003)(56012099006)(11063799006)(6133799003)(18002099003)(22082099003)(261021121427099003)(261102123227099003)(10067099003)(261026121527099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?bHZLL2w0bEcyS1g3ZG12QlJrRmg5YTZodDFJN3htc1VsMnR2M3B1WTNlKzVG?=
+ =?utf-8?B?SlBCZld4M3BYL1Z1T0lsc2ZFOXRjUjliQTJMdzdmQkJ5QUlCQ2hkU29YaGk0?=
+ =?utf-8?B?T1MxR091NEdIb0xaeVR3VTNGNUpIOXM2cGt5TWhGNHp2Q3g5bFVuVW5qelpD?=
+ =?utf-8?B?YStQZmhaUHZwVkhLSXVlRy9RVk04UEdvTVZhVmZULzdQdzQrclJpS25vb2pv?=
+ =?utf-8?B?L214MmV2T2FEMGd2RkN6T1U4TTFVVXZPaWY5a05qd29YRGErVXE4VVZNZVVH?=
+ =?utf-8?B?c0lOMnhuY2RoTTdPYURXcDBaQjFsN0tRNmVGQVBzc0tWZEhSVmkwVDlxdWJX?=
+ =?utf-8?B?V3FaUithTGYyRFgxRmlOMEZpZm5lbVQxUjRNa2xrM1ArazZ3VXRLZE9SK0li?=
+ =?utf-8?B?ZnEzRGVMcG1iKzFFNklyK2dMcnVHMXNReGxtZ3NRa3FUcDltUnVIeVNJanBw?=
+ =?utf-8?B?Rkx0aUgrTlNkdkRjY1llQy9oOFRsVUtjL3h4TFNLcnkyMjRxdWNXRmJRMk5p?=
+ =?utf-8?B?SWpJUXpvaC9sK0NxcHF3RzgrWXRJbDhWeW9OVGE4eWJJUTF2V3BYRm1hbnU5?=
+ =?utf-8?B?VHJRaHpBdkMzc3RtRHZINjJ5bmhQL3c3b3B0K0c4bGlNeUN1eFFSdithcUt6?=
+ =?utf-8?B?ZUQvRUE4a3BzcEJ3MkE2UytoZFA1cGVCY09GbVhVVDNaMVBOQ245L3oyL0Fl?=
+ =?utf-8?B?SjhvWUhSZ1QvWHJOcWw5SExNYytFcCsyV2lsYk8xVmlwTC9DaWJMWStFdzBF?=
+ =?utf-8?B?MWNJaDZhMUhWSFRobnFqeEcrQlFBYThSeWJSbUhHQUtLdEJOdlZtemQyWXVr?=
+ =?utf-8?B?ZWpXd0hCUk5JTHg4ZThNVFhZVjhkV0hOTGViUUNYU1RSL2Y1ZE9udlVuaVBL?=
+ =?utf-8?B?N1pnUFAyNHNMY1pGbGFtRUhlN2xSODRNZ3pZVXpYSWl3bkZHWVlOVUFxUlhq?=
+ =?utf-8?B?YTFaaCtlR2hha0NVMTFhWGdYSWtpa0lOUjdNb2UvL0lWMnZUWkxIMVdPSWlm?=
+ =?utf-8?B?TUxrOUtKMkxVNDZhNDZSMW5Hc2QrTDZIeFZGeE1GNDNKU05EV0Fvb2kxUWlo?=
+ =?utf-8?B?YnpRSzRxcVhYM3BVcWR3dFFPZThyMUl6bGVDamszdVFZdE1FNUVDQjVQUWN2?=
+ =?utf-8?B?T3dJZzJESzI3WTdsbDUvR2grdk9Pb1NYZTYyaW9yUE9nUXhxZ05tTDZONytu?=
+ =?utf-8?B?dXYzMVJ1MW5GV1kyMjg1Q3ZRTUFuUzBQNWJlMGY0Rk43aDhST2tCYUZjMFd2?=
+ =?utf-8?B?OU9QZ1lncjZtZ3ZzZ01uK2p0MmFvUFBuNkVrQUJYSmx5ZXBKM2pESmFEQVAx?=
+ =?utf-8?B?NDRvakhhVllUQnlYbVN4V0t6aFFyQWlIQ0ZPZXI4L1lLSmNMUzhGRWQ1SExQ?=
+ =?utf-8?B?d2M0VzlQV2JiM0pFYmR1Q3hKbGt4MmRuVlZ0TWp5aGpKVEd2bWlzZVc4Zk4y?=
+ =?utf-8?B?c2IzN2tZK0RnMmdQbG1JbGN4bTJCeGNxbFRHaWJTYmxEbzNHMk9rd1h3VTlh?=
+ =?utf-8?B?TVhha3RSd3lVaUt5dHVBclAvSXhPV0ZsV29MUFJzUFVYd2FkQ2ZhTjBSR1Zz?=
+ =?utf-8?B?WHJKdTdsd1djOW5oandVTE1GZHNseEZvTStaU1lGZHF6cFhkbXRBeDdqTVlY?=
+ =?utf-8?B?ckEra3VlMHdwb2R6MEYvVDBFYTRzdGhFa0tGczNIL1d3c1U1TWhRZnRqS0NQ?=
+ =?utf-8?B?Uk50NnoyckdjY2szbjNnb3pDb3ZqNGxkV29rM0ZOT0Nmd2hyWFNHdms1djdt?=
+ =?utf-8?B?VXBVOFBxMDkvd21MT3R5SDhqOGhlREVxanZTVDdSVTI0cFk4N3p1cERBbWlM?=
+ =?utf-8?B?NnAwM2xvUVMxUGpkM01Ba051OE9kOW5EZFp5MVFpblYyL2FXd1NNR2lSRGEv?=
+ =?utf-8?B?eGN2U3hXYzEvUEVFSVVGMjlyeUNlVXNudzJDaEFvMGgrZU1lNmZpWmJHV21O?=
+ =?utf-8?B?UlpWL0VCUUhVaStTR25odkxhckk2MlVRbFpBeFh4aUtZUVgrb09sUi9pYVVJ?=
+ =?utf-8?B?bHJ4UEJhNzh6cDgwL0w5NUI3Z2Zuc1NqQ0JMbHFRTlRtcTVOVkZaV2k2eEFW?=
+ =?utf-8?B?ckVvWEFDT0hsY2ExckhsaVkvcUZSSU56VVFJK2JzMWdrUXFhZ3dhaXl6Nzdl?=
+ =?utf-8?B?eXBmZWRPUlcwdytXU09aY29BcnloRnFWMERkYUViVGFWMHExNkRPUFliL2Y5?=
+ =?utf-8?B?M1ljNjIyeVpsWHpJcTVpUDg0VFdKRGhpWTN3cmxLR1hYanVsbGpETFdCbmdL?=
+ =?utf-8?B?bElsbzZsNzB4MUptRnJsVTY3emdOR3NnRnVSVk1uQmtWTUlnOUVHbU5WaHZO?=
+ =?utf-8?B?RUtzcnFrVTc4cHQwZ3Z2cVRiTSs1dHBqQWIvMjVHM2dVS1p2akFNZz09?=
+X-OriginatorOrg: amlogic.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5d69f05d-70f8-43f5-e4bb-08df61a1c921
+X-MS-Exchange-CrossTenant-AuthSource: TYZPR03MB6896.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 09:39:20.3309
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: v3ADeumlSjPZMnrundaL/TX1BJG123YhaY35ESxU1TfaY41xsL0OQW0i1+4LvTNeMVMHXEGncxR7aK2Lq1j34IFQImud+VGPu3GYoRW7vqY=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY0PR03MB8277
 
-This series adds support for the Altera's AXI Timeout Bridge IP. 
+Hi Mayank,
+    SC2 can reuse the existing pinctrl driver for the new architecture, 
+pinctrl-amlogic-a4.c. You only need to provide the corresponding 
+bindings and DTS changes to support it. There is no need to add a new 
+driver. You can try it out locally.
 
-The timeout bridge connects an Axi bus to the HPS and provides a
-downstream address space for devices implemented in the FPGA. The
-bridge also exposes status information and generates an interrupt when
-a timeout occurs.
-
-The driver registers the timeout bridge as a bus and allows child
-devices behind the bridge to be described as the child nodes in the
-device tree.
-
-The latest bridge documentation (as of November 2026):
-https://docs.altera.com/r/docs/683609/26.1/quartus-prime-pro-edition-user-guide-platform-designer/axi-timeout-bridge-ip
-
-Signed-off-by: Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>
----
-Changes in v4:
-- Adjust compatible string to the Quartus version
-- Use a new devm_kzalloc_obj.
-- Link to v3: https://lore.kernel.org/r/20261120-feature-timeout-ip-v3-0-affcc644af5e@bruker.com
-
-Changes in v3:
-- Addressed sashiko findings.
-- Link to v2: https://lore.kernel.org/r/20261021-feature-timeout-ip-v2-0-a037be089518@bruker.com
-
-Changes in v2:
-- Address review notes
-- Simplify error handling
-- Provide better description for DT Schema
-- Link to v1: https://lore.kernel.org/r/20261003-feature-timeout-ip-v1-0-8837c311d571@bruker.com
-
----
-Vyacheslav Yurkov (2):
-      dt-bindings: bus: Add Altera AXI Timeout Bridge
-      bus: Add Altera AXI Timeout Bridge driver
-
- .../ABI/testing/sysfs-driver-altera-timeout-bridge |  21 +++
- .../bindings/bus/altr,axi-timeout-bridge-22.2.yaml |  86 ++++++++++
- MAINTAINERS                                        |   7 +
- drivers/bus/Kconfig                                |  13 ++
- drivers/bus/Makefile                               |   1 +
- drivers/bus/altera-timeout-bridge.c                | 184 +++++++++++++++++++++
- 6 files changed, 312 insertions(+)
----
-base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
-change-id: 20261003-feature-timeout-ip-7a93630de299
-
-Best regards,
--- 
-Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>
-
-
+On 2026/12/24 17:28, Mayank Raut wrote:
+> On Wed, Dec 23, 2026 at 11:10:07PM +0000, Conor Dooley wrote:
+>> On Tue, Dec 22, 2026 at 09:08:20AM +0000, Mayank Raut via B4 Relay wrote:
+>>> +#define GPIO_TEST_N 86
+>> Is this an actual pin?
+> Yes. TEST_N is a real pad on SC2. It is the last pin of the peripherals
+> pin controller and a one-pin bank of its own (pin 86), with its own mux
+> field (bits 3:0 of PERIPHS_PIN_MUX_F) and its own GPIO, pull and
+> drive-strength registers. Patch 2/2 registers it as the TEST_N bank, so
+> it can be used as a normal GPIO. The A4, A5 and S7 bindings describe
+> the same pad as a one-pin bank too.
+> 
+> Mayank
