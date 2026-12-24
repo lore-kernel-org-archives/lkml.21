@@ -1,45 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798112785;
-	b=eEK6psCGlkZdU7O7mrhXOWyp7gmLmsKcxb2WlRyq+8rIOrybnWyo3qc+N86SYHGam+eV
-	 T/9eUYuqol2jVSFfiBfQ6FvaO6xiOpctTc9JJKnveDAKGaIVYh/CRZerjieFVV+FSuLzL
-	 8UNtOmlMQYfj02W8jQMERB8drgKxbNKvlmUfwFm+JFKHR3k7gabRZtQ040aMiQifEnSO+
-	 Rf+3GyyoDicKAwE533TJPG/QjlRFDZYv4kXXXDISZj8XO6hLbd9FsvO9q8YxbHSz18U8W
-	 t5cN2ThkArs1Rt2Um9LPn17cBkWUoDX95HmuNbkWHkzfpIVY99Kc3GLU8HYNRrB9jfw==
+	t=1798112889;
+	b=jhcwAvcHvsaZoIEMfB74lhzrNhJ2TzGKhFAwZxklRKKJUK/HKH246+RfzSSmIobvZFhU
+	 b2nRat37AqimjqLyVDP/SEBL4Yfu4Vg/TfqRxop6T6ZuiRzMIAkGhT2GNgpe64pPERFw0
+	 z4ZJ9eCyyo1xUPj4Ia+QNnYY/efzoy1+Uac4a7B5dxYbXqDWHDWkByZ4Z/aAxnlLe9brz
+	 YqyL1kk2nUq3T5Bg2wZD/JSADseDEPDwHC9NmX64k0JTEdjsvkU1UNI1DRrOLCfIV1vP3
+	 ZoCtxBmUrYHLj9u6z1aEG/HROBxAQWiIGpMERi5C6VZiggnXXBBWHH+/TubsdYwiebg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798112785;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=5KHJIYXbeBpIRIkHFZYgwNpwuoWlMXZStnbX+oH27jo=;
-	b=GNUjTeQsv1ju4DRDkgQDbKlbl4kNAWQq979d6RMhhVbPTR6A/IBGN0PtoLi+pcZ1kHMA
-	 ChBRxTlNVgZEydIHnQMzxYmTxeTNwZiZJWSnCbKQKfP8ZnKJ4nVHHpVJM812j/+b1u5Jq
-	 XkkhGRR4tz4+0OhmNXT15rGOqcjjn5LARgmOL7Nnc39kMMHTMv7K+NvTWE5JnokFBNZ2l
-	 CZXsPY2lVZRBmd58YBPJ91FTksHVC+8VB0GCL4SYJl/5Omg6EkmxHdz+4zxTUWHfYOaVR
-	 FHGvOxKUf9ekYOexnaUuH3u4FHp3DYFiYc6EJ5t78n5/ew1orvxQgd1lk+Uipdz2ZdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798112889;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=lApbpU0lQq6Z5LUYRIk22HMPiXNAEf0HDh1bxoZZARg=;
+	b=DomkU7s2JsgYcwKUB/rFb+SqOVH3W5pOC+gwfW0xBn5zdrr3uVQY2FOySRhSUMgaA8Qx
+	 ycqsZBxlatnyKVz1W1UEqax7WbxkPUVB0ifOHaktfWz2X2rdDzV6DAvKq0vDjP7ZjxH2q
+	 Ji+F81THZr9bwbW1xYTT2H65R+RyvMFK0O2FC1awAHFVyMX3ra8oQT5odUOwh2A68Ti3L
+	 rMhds9Jp+WNwHSrbf83/sCXLmdK6K9zmvUbn87SsNC0x4yXpAEc5aqxcEuRSv2VhiZBw+
+	 RAwiw+ZWjIWUKXZAXvviwk9QYZJam5RCxg0R802VrsKk2aru6+erZEhtcZifBXU9EzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gFJYr8kC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RNYWHPy6;
+	arc=none smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C1AF606A320;
-	Thu, 24 Dec 2026 11:46:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCEB5606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:48:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCEB5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gFJYr8kC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9DE61F000E8;
-	Thu, 24 Dec 2026 11:46:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798112784;
-	bh=5KHJIYXbeBpIRIkHFZYgwNpwuoWlMXZStnbX+oH27jo=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=gFJYr8kC2e0g4jvPlwx/4+o9+wtikZBhLIXu/KUf0QXLWTQf25G4gqYIfkZZV97dS
-	 mFPY1+LEv4wI42iuSH/vzrZaJzZvizIbxfPtHrE7TjuZTez+ojIgnpXJNNPM6sdioX
-	 KBWN5lAWFyFVaYl0MU+mzhhhHL9Hmnle08t/0tpNUVyIoX/xrcxEfNxlBrp2PeyQgb
-	 2Ca+f4E3acqsUzgkn+X4/VP+kg7c9A9Podb/HztasSXWZRy1nDcSTqOjUPK7v+wBqn
-	 7Sr65skNcoJIEK5Le8pIvlxBxuX9fnJP+F6KDkOAQ+Hxzp/QnWS2w/OU0+ahmhUplJ
-	 NK8yrFC955SfA==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RNYWHPy6
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3bb81a06d39so1300898a91.2
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 03:48:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798112888; x=1798717688; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lApbpU0lQq6Z5LUYRIk22HMPiXNAEf0HDh1bxoZZARg=;
+        b=RNYWHPy6MotoCJwbjFPVWl5KbFgGNH6wkzm9+EnwTs78jaQO1d1To68oPyg/aTolV2
+         vhLG2eSidCxFr380QdIOQOE46o/mgRCCyI7SEHlQVe9+fUKJrCKqwBwqOstzEw9nQYe1
+         MY5015EAxd7Ep11u7zEzD7Uly5zkqhAT59ZcVPtb/neysGfOiHsa/Llv9BOkDjTZttGc
+         zLeiai92Ogr6w9dxQhcdelIXrIuA73mJSt7QlTz1+EbWD0dNIT6rxNx9hLYE4gAG2Cgo
+         l4XTN1sMNixnlGv7CNZdWXoCK1Qf5AOV9wv6bo1eOBBhOQFVQEDcYKKnDgtuyb/sDPDm
+         1s+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798112888; x=1798717688;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lApbpU0lQq6Z5LUYRIk22HMPiXNAEf0HDh1bxoZZARg=;
+        b=kqC+ynVEN69wLGWHpjmQ9NaICSqG3bytTiD+AlIunR6cFgrP/uZ7A911K9L4bpITal
+         30P/2W2Glj5OG/CWCeDLEpYdc/Y+bts7CSEzJVbdzKRVii7eFcV2RF3RujzKui+65/6G
+         yreB1vVb4U7HwFxbixHq+nDIYVWFvellLM8W2rsMiZRYWEqvKRrnRZuiSq29H5jKS/JV
+         +yjnOfHu7eQGYCTXn4Ug9Wq7tUuApQ9PlsoVB//OqTNlnGrAMYMeuC/DcKCk2HLaYUhc
+         oNDBowbqeUGJwnlOGcbFQ1NUSbI1n3HBXV44Sx3INSDODqlBo+D/tqvopQ/bpyccQmwL
+         rvog==
+X-Gm-Message-State: AB4q+uFTyh7B0JW4yFjN2XAT5D4On0e3YWs7mWp6d8MleA2CyKsJleY4
+	AsZaDfWfLisSpSZEr8Q01GMTB4gNpLn61bKZGGLMVxEtr9bay6nEFZJT
+X-Gm-Gg: AZFdTZfY1TwgNT04oX1CZMkEEGKtC/4ndnMFoTt99tz8KxRR9Kf57JyLXNzKHojZhIe
+	zEZ5uoAoRd0ERnqLqZzXyLGpN0tFSxd3a30gNXo1d1JZ2nqhQOsoB+wUp04faE465MGn/xUPsX3
+	+EUre48OQ9EW3VWc1JMof0KctGlPWl/aLJMZiPQGjmk3GyOkB3h7H6L1HkV34UCkZIkc3SwNUH8
+	AaaEb+QDIhAa1EDXKbFjRFQSfEpIVWaR777s1h4Mg9azhsQSBD1XeMG2ijsJA0dx2fB3y1SQ3DD
+	EyezBPntZcj/51Ez3RK/BRZ9CS+TTXbyyyxYqI6aoGzejZLGPfYiu6HW7VI2YqxjMBUpC0M2Ufy
+	1ccTrPjTSdLLHb8E6OQpacTRb31HsYcHKWQpt2jxqUJU0STKTVEPc69KRoOoAQLt06hMLKQuj/b
+	/yw8aVgjhTD8p8TUzGOnHC7czSSAZun1oc3n6NAvM3CroW3LHjC6zlH+l9WaA5FfPVq2X5O5euQ
+	pwaOQJVCLzYE2UvZUti8D+w2WXJfhosMyLuTzvOPOp+DqbjwglYceJp86hy4NxaUP3dKWAQuzKQ
+	o7IPGjID9BuJ9CbuDjBvRDaxEBu+OIXJ3qGLQeUewUzulpEnfeXjgUdnwHt4cBKxwSZCR8DidoU
+	r9o/0jxFmzcuAqcSZwhD5EXr0+y6ieXvu
+X-Received: by 2002:a17:90b:2781:b0:3b9:9380:7b5f with SMTP id 98e67ed59e1d1-3bbbb48b384mr6979392a91.16.1798112888248;
+        Thu, 24 Dec 2026 03:48:08 -0800 (PST)
+Received: from yafangs-Air ([240e:46e:1b00:3f6e:3498:76f4:97ae:214d])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd176597dsm11680222a91.11.2026.12.24.03.48.01
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 24 Dec 2026 03:48:07 -0800 (PST)
+From: Yafang Shao <laoar.shao@gmail.com>
+To: peterz@infradead.org,
+	mingo@redhat.com,
+	will@kernel.org,
+	boqun@kernel.org,
+	longman@redhat.com,
+	rostedt@goodmis.org,
+	mhiramat@kernel.org,
+	mark.rutland@arm.com,
+	mathieu.desnoyers@efficios.com
+Cc: linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	Yafang Shao <laoar.shao@gmail.com>
+Subject: [PATCH] locking: yield optimistic spinning to sleep when local rq is congested
+Date: Thu, 24 Dec 2026 19:47:44 +0800
+Message-ID: <20261224114744.51171-1-laoar.shao@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,249 +102,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v5 11/18] mm/shmem_luo: Retrieve tmpfs files into a
- file created by userspace
-From: Mike Rapoport <rppt@kernel.org>
-To: David Matlack <dmatlack@google.com>
-Cc: kexec@lists.infradead.org, linux-doc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- linux-mm@kvack.org, Alexander Graf <graf@amazon.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Christian Brauner <brauner@kernel.org>, 
- David Hildenbrand <david@kernel.org>, Hugh Dickins <hughd@google.com>, 
- Jonathan Corbet <corbet@lwn.net>, "Liam R. Howlett" <liam@infradead.org>, 
- Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
- Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
- Samiullah Khawaja <skhawaja@google.com>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>
-In-Reply-To: <20261123233924.3970932-12-dmatlack@google.com>
-References: <20261123233924.3970932-1-dmatlack@google.com>
- <20261123233924.3970932-12-dmatlack@google.com>
-Date: Thu, 24 Dec 2026 13:45:59 +0200
-Message-Id: <179811275980.3033804.7552870868650191181.b4-review@b4>
-X-Mailer: b4 0.16.1-dev
+Content-Transfer-Encoding: 8bit
 
-Hi David,
+Since the last latency spikes caused by the optimistic spinning [0], we
+recently encounter another case that was caused by the
+os_acquire_rwlock_write() in the nvidia driver[1]. The detail for this
+case is:
 
-> Add support for retrieving files that were preserved from a tmpfs mount
-> by restoring them into a file that userspace created on a tmpfs mount.
-> Add struct liveupdate_shmem_retrieve_arg, which userspace passes as the
-> retrieve argument of LIVEUPDATE_SESSION_RETRIEVE_FD with a file
-> descriptor for that file, and record which files were on a tmpfs mount
-> with a new SHMEM_LUO_FLAG_TMPFS flag in struct shmem_luo_ser. The next
-> commit allows preserving tmpfs files.
+When user tasks are running on the GPUs, another monitor tool is trying
+to collect the GPU util. Since the os_acquire_rwlock_write is already
+held by the user tasks and it is running, the monitor tool has to
+spinning for a long time. However, the CPU of the monitor tool is
+running on is pinned by anther user task and this tasks is pinned on the
+single CPU, so the user task can't be migrated and has to wait on the
+rq. Although there is cond_resched() in the optimistic spinning, the
+user task still has to wait for at most base_slice_ns. Each time the
+user task is running with a small slice and sleep, and then the monitor
+tool will be runing again, and next time the user task is waked up, it
+will wait for anothr base_slice_ns. Finnaly, the latency spike occurred.
 
-I think it's better to start changelog with the problem description and
-then explain how the proposed change solves it.
+To improve this situation, the nr running is also checked in optimistic
+spinning. When the local CPU runqueue has other runnable tasks (!single_task_running()),
+immediately abort optimistic spinning for the current task across mutex and
+rwsem (both writer and reader owner paths) so it enters the sleep queue and
+yields the CPU without affecting lock-wide spin flags or other idle CPUs.
 
-> The mount a tmpfs file was on doesn't exist in the new kernel, and the
-> path, owner, mode, extended attributes and other metadata of the file
-> are not preserved. Userspace knows what they should be, so let it create
-> the file, e.g. with O_TMPFILE, and only restore the contents and size of
-> the preserved file into it. Userspace can then link the file at the path
-> it wants. Like for any other retrieve, LIVEUPDATE_SESSION_RETRIEVE_FD
-> returns a new file descriptor for the file.
-> 
-> This also fixes a bug: shmem_luo_can_preserve() is meant to only accept
-> memfds, but it only checks that the file has no links, so it accepts
-> unlinked tmpfs files by mistake. They are then retrieved as memfds,
-> which moves them off their mount and out from under the size limit and
-> quotas of the mount. Retrieving such a file without an argument now
-> fails with -EINVAL if it was preserved by a kernel with this commit. The
-> new flag uses an existing field that is zero otherwise, so an older
-> kernel that this kernel live updates to ignores it, and still retrieves
-> tmpfs files as memfds.
+The result is as follows with my reproducer,
 
-This is buried in the third paragraph. Can it be a separate fix at the
-beginning of the series, with a Fixes: tag, that makes
-shmem_luo_can_preserve() reject files that are not on the internal shmem
-mount? Then patch 12 can enable tmpfs files and there is no need to explain
-the bug here. If you prefer to keep the fix in this patch, please move it
-closer to the top.
+With the default base_slice_ns (2.8ms)
 
-> 
-> The target must be an empty regular file on a tmpfs mount, opened for
-> writing. Like the preserved file, it must be on a tmpfs mount, so that
-> memfds stay memfds and tmpfs files stay tmpfs files. Files on tmpfs
-> mounts always have exactly F_SEAL_SEAL, so there are no seals to
-> restore. The file position isn't restored either, since the open file
-> belongs to userspace.
-> 
-> A preserved file with unknown flags or seals, or a tmpfs file with
-> seals other than F_SEAL_SEAL, can't be restored, so fail its retrieve
-> permanently.
-> 
-> Fill the target like a write does: with write access to the superblock
-> and the inode lock held, calling file_modified() before and
-> fsnotify_modify() after. Add the folios while i_size is still 0, and set
-> i_size last. Reads, page faults and memfd_pin_folios() don't look past
-> i_size, so they don't see the folios until the file is complete, and if
-> adding them fails, the folios can be removed again to leave the target
-> empty. Like fallocate(), raise fallocend while adding the folios, so
-> that splitting a large folio doesn't drop its pages past i_size.
+- before this change
 
-This paragraph retells the code, and the comments in
-shmem_luo_retrieve_into() already explain the locking, i_size and
-fallocend.  Please drop it.
+  test_spin_yield result: samples=5134, avg_lat=738 us, max_lat=2760 us
 
-> 
-> Userspace must not use the target until the retrieve returns. For
-> example, MADV_COLLAPSE on a mapping of the target could change its page
-> cache while the folios are added, and make the restore fail. Document
-> that, instead of trying to reject every such use. Userspace that creates
-> the target with O_TMPFILE controls who can access it.
-> 
-> Claim the target with liveupdate_claim_file() before modifying it, so
-> that a file that LUO already manages is rejected, e.g. a file that is
-> preserved in an outgoing session and whose size is frozen.
-> 
-> Like the other failures before the folios are restored, problems with
-> the argument and the target can be retried.
-> 
-> Signed-off-by: David Matlack <dmatlack@google.com>
-> ---
->  Documentation/mm/shmem_preservation.rst |  12 +-
->  include/linux/kho/abi/shmem.h           |  22 ++-
->  include/uapi/linux/liveupdate.h         |  48 +++++++
->  kernel/liveupdate/Kconfig               |   6 +-
->  mm/internal.h                           |   1 +
->  mm/shmem.c                              |   9 ++
->  mm/shmem_luo.c                          | 178 ++++++++++++++++++++++--
->  7 files changed, 247 insertions(+), 29 deletions(-)
->
-> diff --git a/Documentation/mm/shmem_preservation.rst b/Documentation/mm/shmem_preservation.rst
-> index e79bf8afaa9e2..193c044ca6375 100644
-> --- a/Documentation/mm/shmem_preservation.rst
-> +++ b/Documentation/mm/shmem_preservation.rst
-> @@ -1,14 +1,14 @@
->  .. SPDX-License-Identifier: GPL-2.0-or-later
->  
-> -==========================
-> -Memfd Preservation via LUO
-> -==========================
-> +====================================
-> +Memfd and Tmpfs Preservation via LUO
-> +====================================
->  
->  .. kernel-doc:: mm/shmem_luo.c
-> -   :doc: Memfd Preservation via LUO
-> +   :doc: Memfd and Tmpfs Preservation via LUO
->  
-> -Memfd Preservation ABI
-> -======================
-> +Memfd and Tmpfs Preservation ABI
-> +================================
->  
->  .. kernel-doc:: include/linux/kho/abi/shmem.h
->     :doc: shmem Live Update ABI
-> diff --git a/include/linux/kho/abi/shmem.h b/include/linux/kho/abi/shmem.h
-> index b61687e358a22..30fac9a9234bc 100644
-> --- a/include/linux/kho/abi/shmem.h
-> +++ b/include/linux/kho/abi/shmem.h
-> @@ -18,8 +18,8 @@
->   * DOC: shmem Live Update ABI
->   *
->   * The shmem file handler, which preserves memfds created without
-> - * ``MFD_HUGETLB``, uses the ABI defined below for preserving their state across
-> - * a kexec reboot using the LUO.
-> + * ``MFD_HUGETLB`` and tmpfs files, uses the ABI defined below for preserving
-> + * their state across a kexec reboot using the LUO.
->   *
->   * The state is serialized into a packed structure `struct shmem_luo_ser`
->   * which is handed over to the next kernel via the KHO mechanism.
-> @@ -69,12 +69,24 @@ struct shmem_luo_folio_ser {
->  			     F_SEAL_EXEC)
->  
->  /**
-> - * struct shmem_luo_ser - Main serialization structure for a memfd.
-> + * SHMEM_LUO_FLAG_TMPFS - The file was on a tmpfs mount.
-> + *
-> + * Set for files on a user-visible tmpfs mount. Such files can only be retrieved
-> + * into a file on a tmpfs mount, and never as a memfd.
-> + */
-> +#define SHMEM_LUO_FLAG_TMPFS		BIT(0)
-> +
-> +/* The set of flags this version supports. */
-> +#define SHMEM_LUO_ALL_FLAGS		SHMEM_LUO_FLAG_TMPFS
-> +
-> +/**
-> + * struct shmem_luo_ser - Serialized state of a shmem file.
->   * @pos:       The file's current position (f_pos).
->   * @size:      The total size of the file in bytes (i_size).
-> - * @seals:     The seals present on the memfd. The seals are uABI so it is safe
-> + * @seals:     The seals of the file. The seals are uABI so it is safe
->   *             to directly use them in the ABI.
-> - * @flags:     Flags for the file. Unused flag bits must be set to 0.
-> + * @flags:     Flags for the file (SHMEM_LUO_FLAG_*). Unused flag bits must be
-> + *             set to 0.
->   * @nr_folios: Number of folios in the folios array.
->   * @folios:    KHO vmalloc descriptor pointing to the array of
->   *             struct shmem_luo_folio_ser.
-> diff --git a/include/uapi/linux/liveupdate.h b/include/uapi/linux/liveupdate.h
-> index 38ba1cf23d2ca..5ebd62e0d294a 100644
-> --- a/include/uapi/linux/liveupdate.h
-> +++ b/include/uapi/linux/liveupdate.h
-> @@ -252,4 +252,52 @@ struct liveupdate_session_get_name {
->  #define LIVEUPDATE_SESSION_GET_NAME					\
->  	_IO(LIVEUPDATE_IOCTL_TYPE, LIVEUPDATE_CMD_SESSION_GET_NAME)
->  
-> +/**
-> + * struct liveupdate_shmem_retrieve_arg - Argument to retrieve a tmpfs file
-> + * @size: Input; sizeof(struct liveupdate_shmem_retrieve_arg)
-> + * @fd:   Input; The file to restore the preserved file into.
-> + *
-> + * Passed via &struct liveupdate_session_retrieve_fd.arg to retrieve a file that
-> + * was preserved from a tmpfs mount. Such files can only be retrieved with this
-> + * argument, and memfds can only be retrieved without it. Otherwise, the
-> + * retrieve fails with -EINVAL.
-> + *
-> + * The kernel restores the contents and size of the preserved file into @fd,
-> + * which must be an empty regular file on a tmpfs mount, opened for writing, and
-> + * returns a new file descriptor for the same open file as @fd in &struct
-> + * liveupdate_session_retrieve_fd.fd. Userspace creates the file, and its path,
-> + * owner, mode and file status flags are left unchanged. To keep anyone from
-> + * accessing the file before it is complete, userspace can create it with
-> + * O_TMPFILE and link it with linkat() after the retrieve. The blocks of the
-> + * file are charged to the mount of @fd, and its memory to the memory cgroup of
-> + * the caller.
-> + *
-> + * Userspace must not use the file, e.g. map it, until the retrieve returns.
-> + * Otherwise, the retrieve can fail permanently.
-> + *
-> + * LUO keeps a reference to the file until the session is finished. Since the
-> + * file is open for writing, it can't be executed until then (execve() fails
-> + * with -ETXTBSY).
-> + *
-> + * The following errors can be retried, e.g. with another file:
-> + *
-> + * - EBADF: @fd is not a file descriptor opened for writing.
-> + * - EINVAL: @fd is not an empty regular file on a tmpfs mount.
-> + * - EPERM: @fd is immutable.
-> + * - EBUSY: LUO already manages @fd, e.g. because it is preserved in an
-> + *   outgoing session.
-> + *
-> + * The following errors happen while restoring the contents, or because this
-> + * kernel can't restore the preserved file. They are permanent, and retrieving
-> + * the token again returns the same error. @fd is left empty.
-> + *
-> + * - ENOMEM: Out of memory.
-> + * - ENOSPC: The contents don't fit on the mount of @fd.
-> + * - EOPNOTSUPP, EINVAL: This kernel can't restore the preserved file.
+- after this change
 
-My review bot notes:
+  test_spin_yield result: samples=6670, avg_lat=16 us, max_lat=222 u
 
-EINVAL is listed both as retryable (bad @fd) and permanent (this kernel
-can't restore the file), and it is also what a missing or unexpected
-argument returns, which is retryable. Userspace can't tell from errno
-alone whether to retry. Maybe use a distinct errno for one of these
-cases?
+And after adjust the base_slice_ns to 10ms
 
+- before this change
+
+  test_spin_yield result: samples=1994, avg_lat=3685 us, max_lat=10019 us
+
+- after this change
+
+  test_spin_yield result: samples=6670, avg_lat=13 us, max_lat=215 us
+
+Link: https://lore.kernel.org/all/20260311115250.78488-1-laoar.shao@gmail.com/ [0]
+Link: https://github.com/NVIDIA/open-gpu-kernel-modules [1]
+Signed-off-by: Yafang Shao <laoar.shao@gmail.com>
+---
+ kernel/locking/mutex.c | 3 ++-
+ kernel/locking/rwsem.c | 7 ++++++-
+ 2 files changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/kernel/locking/mutex.c b/kernel/locking/mutex.c
+index 942a939cee95..22e92262dc47 100644
+--- a/kernel/locking/mutex.c
++++ b/kernel/locking/mutex.c
+@@ -24,6 +24,7 @@
+ #include <linux/sched/rt.h>
+ #include <linux/sched/wake_q.h>
+ #include <linux/sched/debug.h>
++#include <linux/sched/stat.h>
+ #include <linux/export.h>
+ #include <linux/spinlock.h>
+ #include <linux/interrupt.h>
+@@ -403,7 +404,7 @@ bool mutex_spin_on_owner(struct mutex *lock, struct task_struct *owner,
+ 		/*
+ 		 * Use vcpu_is_preempted to detect lock holder preemption issue.
+ 		 */
+-		if (!owner_on_cpu(owner) || need_resched()) {
++		if (!owner_on_cpu(owner) || need_resched() || !single_task_running()) {
+ 			ret = false;
+ 			break;
+ 		}
+diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
+index b9c180ac1eee..a215e9127cfb 100644
+--- a/kernel/locking/rwsem.c
++++ b/kernel/locking/rwsem.c
+@@ -24,6 +24,7 @@
+ #include <linux/sched/wake_q.h>
+ #include <linux/sched/signal.h>
+ #include <linux/sched/clock.h>
++#include <linux/sched/stat.h>
+ #include <linux/export.h>
+ #include <linux/rwsem.h>
+ #include <linux/atomic.h>
+@@ -801,7 +802,7 @@ rwsem_spin_on_owner(struct rw_semaphore *sem)
+ 		 */
+ 		barrier();
+ 
+-		if (need_resched() || !owner_on_cpu(owner)) {
++		if (need_resched() || !owner_on_cpu(owner) || !single_task_running()) {
+ 			state = OWNER_NONSPINNABLE;
+ 			break;
+ 		}
+@@ -941,6 +942,10 @@ static bool rwsem_optimistic_spin(struct rw_semaphore *sem)
+ 		}
+ 		prev_owner_state = owner_state;
+ 
++		if (!single_task_running()) {
++			break;
++		}
++
+ 		/*
+ 		 * The cpu_relax() call is a compiler barrier which forces
+ 		 * everything in this loop to be re-loaded. We don't need
 -- 
-Sincerely yours,
-Mike.
+2.52.0
 
