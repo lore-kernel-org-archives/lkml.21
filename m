@@ -1,60 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798146033;
-	b=0do2fg95UNRCq8N3VhDcO2rsvtDJNqKslMNwJ2l7VScev4G3An07/h7WZubduzJXPhAQ
-	 wTOZIod5Y8fDfrGlW0Fx/sjZtAMz1Apo1YHEc4+y2miBTJECTr5Z7wdK5ctq+jMGW5nsp
-	 +TGrb036FZ3tmO2D3zQxunrr7BjycyU6HyvSDrCyWeRybAKpOjXFnzzdt/1hNDCD+a2nM
-	 z6TCR9RR8u982KtYIMDIkJeQVhkA5iXZ0cNTiD4y3nqvedqSIZH2rEBs7k/vG/1+1QM9A
-	 r7h5fbbs+2okVBHEEYvkJV3kzGezIldCwRX4Fa8rEYThEsyRo9kTK8+eee4VWiq3UcA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798146033;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=qhbP3aTd4cB8bPr58EeyJpntp03M7+Jk4F3gpPuc8lE=;
-	b=eIIwxG0gknQH/4C7cNnylqpquUB1aALSuiRgAvX8q8tCw5cBvmYJv0/zPBupzCkTpv40
-	 pbts3xEsqRWlM0AZbeeMVhp1HX3vGV621BoqYmYQ0UamYNMRpsa2+Dhr9w4lTGDO4vx4x
-	 gD3t9e0q+3DZa11yeSDPuAndRVimXFpmLUkZyj6P4p/NRVIdjdylo6d3en++6oWCoaxU6
-	 Gu/B8ivkNWwoSxdx9JvVMJk5f3Kk81Og6h4cm6Bps6Ga4TQZME/U9Q5VKF9LqS3wBTVsa
-	 8xT4+Sto1RdCaZyKd3vlYHn4FLo67ToMDqgFClmU+w1iHsP2ZsXFBhZtGRYif9/noiA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nSON2UqF;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798146138;
+	b=K87yEGzob7W0ycgtUtUCpFt+YmcazB6QT2rbHAp+uOWFt/wwdF2k8+nUAtVlH2aMO38R
+	 rRrRN4h0PdxG3BBeMsYwkI6bxXlDQuKFQqddQmNFq7hXFOKRHSXeI3ktm/qrrfvAIj4mp
+	 mCIEx6rMtxgEAgFL7ESDpfMPr3A509IzQ6QGRZXgiau2XK0j8yGB7NlxjhfU5tsEYH/MX
+	 NRru/6513ulZrNUhf7rMjW4e7AfjmSoL6TAsQ3D5XPy38zmp1uscBulEd2j1v4FyWk0xp
+	 TW5+/DLRngNQoUoK+46glJichabR0q4W/BZy4axqVfh6lImd//4lGbDec2TYphA8jYQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798146138;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=FfFGU0loUz8YWq7tgaZPU39GV33buKZlDMfkBnyYHM0=;
+	b=zpWTWj2UzNlnxsllrxjO9mYrr8KOSsmpCsmbGa5Ji1NNZ3Mp1Tg+EUgZLb5yKdmtKhGm
+	 2THthLzERpHvQwp3SXvkz0fqwBhqwTz8DiJCeKdyvlYMPMBSelxaYdSjaxU2uivvcgKnN
+	 Y02hcfJajSPfu47wSqIVeazLFZOSZnUMlFGDwbc4R+5+rBquFfQ0RMri7ZcvH+kjD8wsZ
+	 8mP6TY7kweejcZlmME6J4YAxRGPfOG/3OxC+bgR6/oC3GrnI3NSjPioCD0mcTub4YlaVu
+	 2aHRQ7qS0Hv0FnIpNYw/QKQsegpTessZyIden6UgAlvUA3qf+BFfLUKHlXC6RWOaavA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O/5xGmN0";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 071BB606A321;
-	Thu, 24 Dec 2026 21:00:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66712606A31A;
+	Thu, 24 Dec 2026 21:02:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nSON2UqF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 007FD1F000D9;
-	Thu, 24 Dec 2026 21:00:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O/5xGmN0
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798146137;
+	b=ILQEhivpSaWQ2ZA2l4bl/VRWqATksueRQT7L53sC0ko11Xn/k5+OXVlTumZyB4rRTjgB
+	 R74Sh71ZNIg6G88Gikfarh0IzxSzbabQg4g3ecBV3F/Up4c4vz51fXm4R9faiPccHyaOQ
+	 D3d2gwHrtPSp3bhN3IRfz5iI7RqRAS2fmyeB3HM10El0Zdqjt/vuI4c+KYZRpjTsJyx2z
+	 LplUf828afSb37LTiPXZbP7I02DQyqWfnvg+bCA7KWA5VdmfpFJP6uno/Ji/Js6M+CQZB
+	 w1ySoTT2KQ4Piy3UBmxAgjacKJtD4yZyXNCCBZDeUSfSodqNrjgNk00b/JBCoX8xOWA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798146137;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=FfFGU0loUz8YWq7tgaZPU39GV33buKZlDMfkBnyYHM0=;
+	b=OOsz0GAFklme10XgboGFnn7SuoXaNixPDTcp4SGmnA9Qs43Vf1AEBEsYoa1T6OH9VuW/
+	 b5R412Pnw8aNnBJjna/yspblEsQUfOnXYDF4kYbxETK2bnWL/BtufN7TkUCgLHvEw/qtE
+	 Qt3Q8/ug5G2sY5dwyIVlmsCAnu5ZvPUtMbd53o2+OXITZar/llUOMsB67VufkpbqJN4qw
+	 x/s2mN1jh0KRl/Mcszc7X9Fa4OAxM5oXN/AVh/d8UxHVDhfTtmuskT25UbV/CUwvthDnE
+	 zW/DUlzpQLzq6hkV0mULJ9k2kh9xcpe5uj771ZEmKuwqpfbI2cNdSvZFYjsEIhCFSrA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 26AC71F000D9;
+	Thu, 24 Dec 2026 21:02:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798146032;
-	bh=qhbP3aTd4cB8bPr58EeyJpntp03M7+Jk4F3gpPuc8lE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=nSON2UqFKMGbpP4ZW6fy/1IvDQCaE0JfA7jfZl9WZbYq3ZZQEAOHTsMdE8tqcGKID
-	 4x8f+knoaiKOG6I2dHus8YIGeVVjw01x0A7lnHrC1LufR0LjORfbV8sXLfaAoilPtc
-	 /753pfHuvmu4Isc/Ry2M3m0xMnFsR1XvDV1jzoqSKh9n9j/xm6OUe/MfSReKDXWqUw
-	 ISwAzOWbWL+hQzudCzGWsSXTHUh6ZF89GMJvYq2lMCDT6gkIf3FNbqovtPGk1TJ9b2
-	 Brfi/I3SwRWtRM3OEg1TITwe06c3ggTk/ZKiZzMEvcBxXyboPF1/KPkacUYP9SA1Md
-	 lBsLCFhi6z7aw==
-Subject: Re: [PATCH net v2 3/3] seg6: enforce seg6_require_hmac in NEXT-C-SID
- End/End.X
-From: netdev-bot+sashiko@kernel.org
-To: 1578597627@qq.com
-Cc: andrea.mayer@uniroma2.it, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, dsahern@kernel.org,
- idosch@nvidia.com, horms@kernel.org, stefano.salsano@uniroma2.it,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 24 Dec 2026 21:00:31 +0000
-Message-ID: <179814603158.179043.10721436531097571694@kernel.org>
-In-Reply-To: <tencent_089F1270F01F1BCDD8E5384038C905523409@qq.com>
-References: <tencent_089F1270F01F1BCDD8E5384038C905523409@qq.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1798146137;
+	bh=FfFGU0loUz8YWq7tgaZPU39GV33buKZlDMfkBnyYHM0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=O/5xGmN0w1yiPp8VavLdjDLQR1m+e8YnbHjw+3qgv1v/jcyESILmA1DtUsazoSNYl
+	 aD0M7EVrdF7Iw/ihCAMC9F+ag34JUKtH+v9dNbIoyYiicYxQHgYyF+EOg3UOJEsweI
+	 7Tcf5R0eD7s0QN4+Vpgcy5V7ClAWZw0Wfrs+GHviK3Rj+ADVeLPLNLCvHhq/SVoTqH
+	 WAyjtaBYL/Dxdj/4yK4PS+HL8izrxKjXXFzlearp2qFc6MghqZCoNObbx9hAFhxrJq
+	 7YFtjyDT//VqWj6Vaabhh588EenAlznPVSynFjYQ7QgBgAkf/zAprjnf1pVUzfiBPV
+	 Egxt+NQWERf/w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 70A7D576AE;
+	Thu, 24 Dec 2026 21:02:16 +0000 (UTC)
+From: Ruiqi Liu via B4 Relay <devnull+Pnut.vip.qq.com@kernel.org>
+Date: Fri, 25 Dec 2026 05:02:15 +0800
+Subject: [PATCH] regulator: of: Use node parameter in of_get_regulator()
+ fallback
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,238 +83,142 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261225-b4-regulator-of-get-node-v1-1-60bbd92f572d@vip.qq.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWMQQ7CMAwEv1L5jKXUKT3wFcQhSd02CBJkpwip6
+ t9J4DirndlBWSIrXLodhN9RY04V+lMHYXVpYYxTZSBDY090Rj+g8LI9XMmCecaFC6Y8MY5k2Zr
+ BULAOqv4SnuPnl77e/qybv3Mordce3imjF5fC2qan08ICx/EFMNO3d5UAAAA=
+X-Change-ID: 20261225-b4-regulator-of-get-node-623e30402c3a
+To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>
+Cc: Chen-Yu Tsai <wenst@chromium.org>, 
+ Sebastian Reichel <sebastian.reichel@collabora.com>, 
+ Heiko Stuebner <heiko@sntech.de>, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ stable@vger.kernel.org, Ruiqi Liu <Pnut@vip.qq.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798146135; l=5206;
+ i=Pnut@vip.qq.com; s=20261224; h=from:subject:message-id;
+ bh=K8jjLAH954LGJfBJVJu3FRHwPzz3cGB9jN0rKicVkqM=;
+ b=pc5xC7BNJ8ZklBdDeorKmFo9k64OyxQNTQlj/G7RBn3n2kTG+iRrPEqHXfnnHwKELutChEJQc
+ t/Xmw/Twn6LDlkgC/uJlla86ZOkQ4CVE4i9zF+D8wTQP3FWBsvkLwlO
+X-Developer-Key: i=Pnut@vip.qq.com; a=ed25519;
+ pk=CdIoF9l3A1vHgPJXQ58zcWntxB44bGqWSczMOfSm8Xk=
+X-Endpoint-Received: by B4 Relay for Pnut@vip.qq.com/20261224 with
+ auth_id=1990
+X-Original-From: Ruiqi Liu <Pnut@vip.qq.com>
+Reply-To: Pnut@vip.qq.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+From: Ruiqi Liu <Pnut@vip.qq.com>
 
-Critical: 0 · High: 1 · Medium: 2 · Low: 0
+Commit 5441b6975adc ("regulator: Add of_regulator_get_optional() for
+pure DT regulator lookup") added a separate device_node parameter to
+of_get_regulator() and updated the initial dev_dbg() and
+of_parse_phandle() calls to use @node instead of dev->of_node, but
+missed the fallback of_get_child_regulator() call and the failure
+dev_dbg() message.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+When callers such as devm_of_regulator_get() or
+of_regulator_get_optional() pass a child device_node that does not have
+the requested "<supply>-supply" property, of_get_child_regulator()
+walks all children of dev->of_node instead of @node and silently
+returns the first sibling's supply. For example, on RK3588
+rockchip-pm-domain, power-domain@13 (pd_vcodec) omits domain-supply
+and instead of falling back to the dummy regulator, silently binds to
+a sibling domain's supply (vdd_gpu_s0 on power-domain@12, or
+vdd_npu_s0 on power-domain@8 when enabled), causing VPU decode to
+toggle the GPU or NPU buck regulator.
 
-- [High] seg6: seg6_next_csid_hmac_check() stops at first SL==0 routing
-  header
-- [Medium] The new seg6_next_csid_hmac_check() (net/ipv6/seg6_local.c)
-  adds SRH parsing to the non-zero-argument NEXT-C-SID End/End.X path…
-- [Medium] seg6: seg6_next_csid_hmac_check() leaves DA.Argument
-  unauthenticated
+Passing dev == NULL, which is permitted since @dev is only used for
+dev_printk() messages, also triggers a NULL pointer dereference on
+dev->of_node if the direct property lookup misses.
 
---
+Use @node in both of_get_child_regulator() and the failure dev_dbg()
+message.
 
-seg6: enforce seg6_require_hmac in NEXT-C-SID End/End.X
+Fixes: 5441b6975adc ("regulator: Add of_regulator_get_optional() for pure DT regulator lookup")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ruiqi Liu <Pnut@vip.qq.com>
+---
+Testing (Cool Pi CM5 GenBook RK3588, 7.3.10-edge + this patch, with
+of_regulator.dyndbg=+p):
+- Static / compile:
+  * make ARCH=arm64 W=1 drivers/regulator/of_regulator.o: 0 warnings.
+  * scripts/checkpatch.pl --strict: 0 errors, 0 warnings, 0 checks.
+- RED (unpatched 7.3.10-edge, stock DTB):
+  * vdd_gpu_s0 open_count=3 (mali + pd_gpu + hijacking pd_vcodec);
+    regulator-dummy has no power-controller-domain consumer.
+  * H.264/H.265/VP9 hardware decode (rkvdec0 -> pd_vcodec) increments
+    vdd_gpu_s0 num_users 1 -> 2 -> 1.
+- RED (unpatched 7.3.10-edge, DTB with &pd_npu domain-supply and
+  vdd_npu_s0 minus regulator-always-on, rocket unloaded so vdd_npu_s0
+  is disabled/users=0):
+  * pd_vcodec migrates to vdd_npu_s0 (open_count=2 with rocket
+    unloaded, 3 with rocket loaded); every H.264/H.265/VP9 decode
+    toggles vdd_npu_s0 disabled(0) -> enabled(1) -> disabled(0).
+- GREEN (patched 7.3.10-edge-regfix, stock DTB):
+  * dmesg captures:
+      rockchip-pm-domain fd8d8000.power-management:power-controller:
+        Looking up domain-supply property in node
+        /power-management@fd8d8000/power-controller/power-domain@13
+        failed
+      rockchip-pm-domain fd8d8000.power-management:power-controller:
+        supply domain not found, using dummy regulator
+  * vdd_gpu_s0 open_count drops 3 -> 2; regulator-dummy gains
+    power-controller-domain (open_count 7 -> 8).
+  * 6-codec VPU hardware decode (H.264/H.265/VP9/AV1/VP8/MPEG-2,
+    60/60 bit-exact frames each, 0 dmesg errors): vdd_gpu_s0 stays
+    enabled(675000uV,users=1) strictly throughout while regulator-dummy
+    transitions 8 -> 9 -> 8 on H.264/H.265/VP9.
+- GREEN (patched 7.3.10-edge-regfix, rebuilt DTB with &pd_npu enabled
+  and vdd_npu_s0 minus regulator-always-on):
+  * vdd_npu_s0 open_count drops 3 -> 2 (with rocket loaded) and 2 -> 1
+    (with rocket unloaded, state=disabled, num_users=0).
+  * Rocket 3-core runtime PM, 200-1000 MHz / 700-850 mV DVFS, DRM BO
+    IOCTLs, and Mesa Teflon delegate load all pass.
+  * With rocket unloaded (vdd_npu_s0=disabled, users=0), all 6 VPU
+    decoders decode 60/60 bit-exact frames with 0 dmesg errors while
+    vdd_npu_s0 remains disabled(700000uV,users=0) and vdd_gpu_s0
+    remains enabled(675000uV,users=1) before, during, and after every
+    decode (regulator-dummy transitions 8 -> 9 -> 8 on H.264/H.265/VP9).
+  * modprobe rocket cleanly restores all 3 cores and /dev/accel/accel0.
 
-This commit adds an HMAC check to end_next_csid_core() and
-end_x_next_csid_core() for packets whose SID argument is non-zero. The
-goal is to honour seg6_require_hmac on the NEXT-C-SID End and End.X paths.
-A new helper, seg6_next_csid_hmac_check(), is built only with
-CONFIG_IPV6_SEG6_HMAC. It calls seg6_get_srh() and seg6_hmac_validate_skb()
-before the DA argument is advanced.
+Tool-assisted development disclosure (per
+Documentation/process/generated-content.rst):
+- Root-cause discovery during RK3588 hardware testing, patch authoring,
+  and live hardware-in-the-loop verification: Antigravity CLI (Gemini
+  Neon).
+- Independent adversarial caller, code, and raw HIL log audit:
+  Antigravity CLI (Gemini Carbon, High).
+---
+ drivers/regulator/of_regulator.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-> diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
-> index 1124d34a96bd5..ee9e4cb0e67f2 100644
-> --- a/net/ipv6/seg6_local.c
-> +++ b/net/ipv6/seg6_local.c
-> @@ -498,15 +498,41 @@ static int input_action_end_core(struct sk_buff *skb,
->  	return err;
->  }
->  
-> +#ifdef CONFIG_IPV6_SEG6_HMAC
-> +static int seg6_next_csid_hmac_check(struct sk_buff *skb)
-> +{
-> +	struct ipv6_sr_hdr *srh;
-> +
-> +	srh = seg6_get_srh(skb, 0);
-> +	if (IS_ERR(srh)) {
-> +		kfree_skb_reason(skb, SKB_DROP_REASON_NOT_SPECIFIED);
-> +		return PTR_ERR(srh);
-> +	}
-> +	if (!seg6_hmac_validate_skb(skb, srh)) {
-> +		kfree_skb_reason(skb, SKB_DROP_REASON_NOT_SPECIFIED);
-> +		return -EINVAL;
-> +	}
-> +	return 0;
-> +}
-> +#endif
+diff --git a/drivers/regulator/of_regulator.c b/drivers/regulator/of_regulator.c
+index 81d4f8b64..f009c9bdd 100644
+--- a/drivers/regulator/of_regulator.c
++++ b/drivers/regulator/of_regulator.c
+@@ -625,11 +625,11 @@ static struct device_node *of_get_regulator(struct device *dev, struct device_no
+ 	if (regnode)
+ 		return regnode;
+ 
+-	regnode = of_get_child_regulator(dev->of_node, prop_name);
++	regnode = of_get_child_regulator(node, prop_name);
+ 	if (regnode)
+ 		return regnode;
+ 
+-	dev_dbg(dev, "Looking up %s property in node %pOF failed\n", prop_name, dev->of_node);
++	dev_dbg(dev, "Looking up %s property in node %pOF failed\n", prop_name, node);
+ 	return NULL;
+ }
+ 
 
-[Severity: High]
-Why does this helper pass 0 as the flags to seg6_get_srh()? On the
-argument-zero path of the same two functions, get_and_validate_srh()
-uses IP6_FH_F_SKIP_RH.
+---
+base-commit: f0457033b41dc8e59db6532666f1f9024c1b4418
+change-id: 20261225-b4-regulator-of-get-node-623e30402c3a
 
-With flags == 0, ipv6_find_hdr() returns the first routing header even
-when its segments_left is 0. Then seg6_get_srh() does one of two
-things:
+Best regards,
+--  
+Ruiqi Liu <Pnut@vip.qq.com>
 
-  - if that header is not type 4, it returns NULL;
-  - if it is an exhausted type 4 SRH, it returns that SRH.
 
-In both cases a later active SRH is never examined.
-
-Once the argument reaches zero, input_action_end_core() and
-input_action_end_x_core() call get_and_validate_srh(). That function
-skips SL == 0 routing headers and validates the next active SRH. The
-NEXT-C-SID path also forwards the packet with every routing header left
-in place. So the two halves of the same behaviour can end up looking at
-different SRHs.
-
-This seems to cause both wrong drops and bypasses.
-
-With seg6_require_hmac=1, a legitimate packet is dropped if a signed
-active SRH is preceded by either:
-
-  - an ignored routing header (type != 4, SL == 0), or
-  - an exhausted outer SRH, for example after End.B6 or inline SRH
-    insertion.
-
-The drop happens because seg6_hmac_validate_skb() is given NULL or the
-unsigned outer SRH.
-
-With seg6_require_hmac=0, a sender can put an empty non-type-4 routing
-header, or an SL == 0 type 4 SRH without a TLV, in front of an active
-SRH that carries a bad HMAC TLV. seg6_hmac_validate_skb() sees no TLV
-and returns true, so this node never checks the bad HMAC.
-
-With seg6_require_hmac=1 on a domain edge router, there is a further
-problem. seg6_hmac_compute() covers neither segments_left nor nexthdr.
-An attacker who has seen one valid signed SRH for a source address can
-do the following:
-
-  - set segments_left of that SRH to 0;
-  - set its nexthdr to NEXTHDR_ROUTING;
-  - append a forged, unsigned SRH with SL > 0.
-
-This helper validates only the first SRH, so the packet is forwarded
-into the domain. A later hop where the argument is zero goes through
-get_and_validate_srh(). It skips the first SRH and executes the forged
-one if that hop runs with seg6_require_hmac <= 0.
-
-Switching to IP6_FH_F_SKIP_RH does not look sufficient on its own. For
-the last container of a single-SRH NEXT-C-SID packet,
-advance_nextseg() has already decremented segments_left to 0 while
-DA.Argument is still non-zero. A lookup with IP6_FH_F_SKIP_RH would
-find no SRH at all there.
-
-How should the lookup choose the SRH on this path? Should it prefer an
-active SRH (SL > 0) when one exists, and otherwise fall back to the
-SL == 0 type 4 SRH, skipping ignored non-type-4 routing headers in
-both cases?
-
-[Severity: Medium]
-With seg6_require_hmac=1, does this check bind the forwarding decision
-to anything that was actually authenticated?
-
-seg6_hmac_compute() covers the source address, first_segment, flags,
-the HMAC key id and segments[0..first_segment]. It does not cover
-ipv6_hdr(skb)->daddr. On the classic End and End.X path that is fine.
-advance_nextseg() overwrites daddr with
-srh->segments[--srh->segments_left], so the next hop always comes from
-the signed segment list.
-
-On the NEXT-C-SID path the next hop comes from DA.Argument instead.
-seg6_next_csid_hmac_check() only verifies that some SRH with a valid
-HMAC for saddr is present. It does not look at srh->segments_left. It
-also does not check that the current daddr is related to the active
-entry of the signed segment list. After that,
-seg6_next_csid_advance_arg() shifts whatever argument is in daddr, and
-input_action_end_finish() or input_action_end_x_finish() routes on the
-result.
-
-An on-path attacker can therefore pass this check in two ways. They can
-rewrite DA.Argument of a signed packet in flight. Or they can replay any
-captured signed SRH for that saddr, even one with segments_left == 0,
-with a DA of their choice. Either way they can steer the packet to any
-C-SID inside the Locator-Block, for example to skip a service SID or to
-land on an End.DT4 or End.DT6 SID. This works even though
-seg6_require_hmac=1 is set.
-
-Is seg6_require_hmac=1 meant to authenticate the path taken through
-this node? If so, the check probably needs to tie daddr to
-srh->segments[srh->segments_left]. I am not sure what that comparison
-should look like, because earlier C-SID hops have already shifted
-daddr. Could you say how you intend to handle this? If the intent is
-only to require that a signed SRH is present, could the commit message
-state that DA.Argument is not covered by the HMAC?
-
-[Severity: Medium]
-Is this claim in the commit message accurate?
-
-  With the default seg6_require_hmac=0 the behaviour is unchanged, so
-  reduced encapsulation and SRH-less NEXT-C-SID packets keep working
-
-Before this patch, the non-zero argument path in end_next_csid_core() and
-end_x_next_csid_core() did no SRH parsing and forwarded every packet.
-With CONFIG_IPV6_SEG6_HMAC=y, this helper adds two new ways to drop a
-packet.
-
-First, seg6_get_srh() can return an ERR_PTR. This happens on a
-pskb_may_pull() failure, on a routing header with type != 4 and
-segments_left != 0, or when seg6_validate_srh() fails:
-
-net/ipv6/seg6.c:seg6_get_srh() {
-    ...
-	if (srh->type != IPV6_SRCRT_TYPE_4)
-		return srh->segments_left ? ERR_PTR(-EINVAL) : NULL;
-
-	if (!seg6_validate_srh(srh, len, true))
-		return ERR_PTR(-EINVAL);
-    ...
-}
-
-The helper drops the skb before seg6_hmac_validate_skb() runs, so
-seg6_require_hmac is never read. Doesn't that mean these packets are
-dropped even with seg6_require_hmac=-1? The documentation in
-Documentation/networking/seg6-sysctl.rst describes -1 as "Ignore HMAC
-field".
-
-Second, with seg6_require_hmac=0, seg6_hmac_validate_skb() still checks
-an HMAC TLV if one is present:
-
-net/ipv6/seg6_hmac.c:seg6_hmac_validate_skb() {
-    ...
-	/* check only if present */
-	if (require_hmac == 0 && !tlv)
-		return true;
-
-	/* now, seg6_require_hmac >= 0 && tlv */
-
-	hinfo = seg6_hmac_info_lookup(net, be32_to_cpu(tlv->hmackeyid));
-	if (!hinfo)
-		return false;
-    ...
-}
-
-A C-SID hop that only shifts the DA argument would now drop a packet with
-an HMAC TLV if the key is configured only on other nodes, or if the HMAC
-does not match. Before this patch these packets were forwarded. Is that
-intended at the default setting?
-
-The SRH parse also happens only under CONFIG_IPV6_SEG6_HMAC. With HMAC
-compiled out, the same malformed-SRH packets are still forwarded on this
-path. By contrast, decap_and_validate() calls seg6_get_srh()
-unconditionally and puts only seg6_hmac_validate_skb() under the ifdef:
-
-net/ipv6/seg6_local.c:decap_and_validate() {
-	srh = seg6_get_srh(skb, 0);
-	if (IS_ERR(srh))
-		return false;
-	...
-#ifdef CONFIG_IPV6_SEG6_HMAC
-	if (!seg6_hmac_validate_skb(skb, srh))
-		return false;
-#endif
-	...
-}
-
-Should the handling of malformed SRHs on the NEXT-C-SID path depend on a
-Kconfig option?
-
-If these drops are intended, could the commit message describe them? Right
-now it says nothing changes at the default setting.
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/tencent_0A28E05B355AB17B71C071620BC869EA240A%40qq.com
