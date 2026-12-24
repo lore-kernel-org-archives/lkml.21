@@ -1,44 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.224.83.191
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798118449;
-	b=jb3b7shXmimzJq0Gzb2HoavCuF2ZQuaxH8u500qniBYY7TNDkIDZIN9Dc1fvkyzpbp85
-	 jAbzjeBw3sRaccgKlStUvls6de/qmLezCsBf14xWMD11/lHlpoPnQEj4FOIv+r29VjFvH
-	 9fxjpJOEkh5YVIX6VpQ1O3+PDlVumMu+LmYC1GAHLbHcUEHrYy1wfQAJE+gPoYaVCllXA
-	 1d7bZesTOZbrXbZOXUI5lt5ZkI96qOKnMtsnQouCzN2unzkkaY/+mcXDoZMfkNCWQkWqB
-	 lc6p95alIloR5awwQiVpuxIvjP0bgJDhY7NVQulryZx6l70tRmQFUk+BAOqhLiVihow==
+	t=1798118486;
+	b=BXRdkT/ISXPzuXw6k+5qcI2oFSHvmwIjr58rNmo+k5927Gox6eCbkhortVI1+YHiAlVO
+	 c4X2pVozNW3y+SDZf47MHG7ypPjm7meIKngQgNlP+rg4bwUgAX7cA6Ht7xcERMi8ztXVS
+	 YQAUXYx4WnkkxybGZCEsAF5jMt9p6nUJ4hsi2wJ+td969KnWV2H4O9XaK5zywSvTcW/gI
+	 KgJsAq+JbKvLpyz7AiMT0jRmFlJTGR7IPqdLKBecDSoHNS487df4CqzhPmOkGkClbPi4d
+	 xDc8g2enEbLJQsiGhKBj51Az4nxvMPmcYXKO0FVv2MnWAoWt5QlQZ9DP0yasoy/jnsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798118449;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=V/XqIe7vqy1huXjkY4/MlWxpQeJQQX4EUWJ19A01ngk=;
-	b=KK2tzvAYvHRMiEmCV4Mt/rh321hkAj5AyQVvIrKN5UFCzogNNOkuX2ofyGBQREQwgMMJ
-	 1UZ0rmWRHWxVb3DFzYXjmmVgFmNHCWS5e/qZwBZyMOqbR9Y2Yr4IL/nIy26XbBe3YVbDT
-	 cDLA/AN6/OH90HADc+4jwIsX9PqOFyv5cRjEIxxQd/XjrP/Emavv37PxTezfIdPhkNECP
-	 Y2UTH5bDTz5qZn/qQ33k1XMek5EHszTcHUrC9VHuQMR0VGwYLtf401l24Nzn5pZb0IEYa
-	 MWvF80Rr8PQFRP/Sf7OGMkPZDm4S+FiIjwE+y4wzbxUhtKM3Jps7oEx+ax3Shn86vuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798118486;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=pBDP85rmSi0+7Q5pRlpLZ5bLMBdrDauZ/hWFhDSdq8s=;
+	b=2o9vLiAcowod/qbbNgphReNb/LlHd8IDHxd02QmTCQNfc/dVCs0rVL+vG3RxWL/F43lu
+	 /tW1/QLwsD/hokErRV1kz7Qy9idG5iSZYYW2ucYvu76s7Pi+/VAxgYcm4OpGqusjk8SLa
+	 bVTZQ4GcNe81BSLGx192hxaAyfnhvqhCTUEHpXDyRmPLy2fc9zWFb7BrpVXA9XjKwqCd0
+	 7Y1lyV0nnukubB/jXelB0WRmLUT9kZw/o9vWDJjxxRrPXF70NF6UQvbrcKfF49AGbhVeW
+	 KmVNFfRIfSPPuhhY7m8CRcWENwCVy6lG5uld0GDvDRXvaLSpwaH52JVbWNF1kU9c/7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leap-io-kernel.com;
-	spf=pass smtp.mailfrom=leap-io-kernel.com;
-	dkim=pass header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b=KyGZVNnk;
-	arc=none smtp.remote-ip=156.224.83.191
-Received: from mail-m83191.xmail.ntesmail.com (mail-m83191.xmail.ntesmail.com [156.224.83.191])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fgSJGhOD;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC3C8606A31A;
-	Thu, 24 Dec 2026 13:20:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC3C8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leap-io-kernel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leap-io-kernel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78DD6606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 13:21:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78DD6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b=KyGZVNnk
-Received: from [10.0.66.4] (unknown [222.130.22.242])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 722369a79;
-	Thu, 24 Dec 2026 21:20:35 +0800 (GMT+08:00)
-Message-ID: <ebb64b2b-cd69-4b07-8a03-a706ea356fb1@leap-io-kernel.com>
-Date: Thu, 24 Dec 2026 21:20:33 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fgSJGhOD
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38acbc73b74so2868246eec.0
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 05:21:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798118486; x=1798723286; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=pBDP85rmSi0+7Q5pRlpLZ5bLMBdrDauZ/hWFhDSdq8s=;
+        b=fgSJGhODz+VoUErvetB/c5HMNrEXBCw0HwmNjBx86gnedYmq9wTD5bOF8FbQuAR9k1
+         84UpXIVUmAiqp05gWaxc9HrfW14lUih1W4zk26d19p27f0OmhEsIVP7ljcOq42zWQiQ7
+         nTawhRN5ncD2FNpMV5brrXTjNNKL02Wvc4d0n8qXkHLd5GM9COyGfu4Ur5LgWLzvTJ2K
+         YfgBArdHUdUZc2OowKsKRa5B9eH9X85+GGiqlFwLbKD92Ckiyayzt4I5hLIzQcdGj8fe
+         jip40LpOI0L5ZMDQMiVSBN98XwRhprXbdNWwdAS4Di2SccXHPC6lWOqY1cj6f8EeuEAX
+         IwYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798118486; x=1798723286;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pBDP85rmSi0+7Q5pRlpLZ5bLMBdrDauZ/hWFhDSdq8s=;
+        b=ZuVt9/tgqaoCB7nphvQ4tthOORC6znFmpmWI89moygMw4WZtwz9CGXp41i9P40CEJa
+         3nlvzJBWmbXcwiUec1JQDgUlk5lP3ntXe0pgf4h2uH4C51/L4ysW/lKurvCGhCLFhODm
+         F/e0WLg2w1BBRCeyxec2p3lt9agjYJ4dYVBjsJXHzVgbG6ww9K1tbzn4nmcPzmFXgNJb
+         2xDUgkZ4v7dWblWlDGdF8JGa1+X0Ldh2a1iAIX/RUWbteFrkG+INqqelgr38AW2CwAos
+         rY3xfTnXI7JlXEzqZQYPDHwKlzd+Nm5toL+2+Ry2BpmI+QYr9CwFmL4kipvjHxZbTvUY
+         WtwQ==
+X-Forwarded-Encrypted: i=1; AL+hErGjO5gEMm2NekT9oJTKrKTW19E4TT6xQxJ9z3W3DYKGXPg0wyyGfxaVLWhFRlSXxWW/7J3jukldvr6Dn04=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH5HWmtqnOxRY6DAVIVuqiEdi4vafZmNJMewEPUC9FztI69pc6H
+	jXgksYSetj21eaGfYJROuB/cgBrM5UpdqcRrtDSRbxkxwHWMqtumMZGp
+X-Gm-Gg: AZFdTZeGjWsDbOnbxwh+NArDCWK77vUNn69g4L7qreJcipl02Q3+95xRBe4byTs0Bvz
+	nwx/rjdKa04laLbaMDKSIuHuPpkSboweC1QO71bvc2goaDavz6VHf+QLHnwqm+y1mUnyuP+8MhB
+	kpLRoOO/+UMusNvG6xCoDVnioiR2XFkWSbD1pPz4y2aJq4ya0SB1FGihfM3oleuOmwZySxLTSlw
+	koEnEHMLcJwnZGG+JjrQpV6vTL8dLJmMlXGS68R/+4mHFsKInAAx/AgYNQbi8I/xZye01MN/Hw+
+	U9QXqMDOEsbAwp/RbO+XGHRIl+/FKT6fj2+mB0N7MD5MlCxl1umgNOJzKb7fwgRS7S4KoxC6GpX
+	fjDzgHy1gUQn13siH8jqMH+hYdyHkHCVmZK8v6krsbUzAdbMkWOODSMZGwpLJJYYII2VVI5eJOJ
+	mM5uA07nS+hxLXQdMhTUT1eGMxiSrjjSILy2gdgmImlBzIU4hqdKVF7LjUUE1ElHSHJ8qZ8LZBK
+	cJgiy1M7FuVbxsc34vCwCeJ7OJXIJkD7kxhJ/MdaLRg5C/mkfD8c6YSiUu97dXfRPvra9/snCCd
+	YEo6FZNeND23Dyqvrz6iNRqkZLTologtCdR8rY0xsD6flRWhi8NvdQ5Di0RC
+X-Received: by 2002:a05:7300:fd13:b0:38a:b66c:f8ef with SMTP id 5a478bee46e88-38b181e8bbbmr15386582eec.2.1798118485538;
+        Thu, 24 Dec 2026 05:21:25 -0800 (PST)
+Received: from [192.168.29.85] ([2405:201:a414:19d6:26e4:d370:f06c:7003])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38bfd67a38asm26358266eec.3.2026.12.24.05.21.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 05:21:25 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,148 +88,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [BUG] scsi: leapraid: deadlock between adapter_reset_mutex and
- leapraid_clean_active_fw_evt()
-To: Keqin Zhang <2024302183046@whu.edu.cn>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <179791928684.243262.12331260322423663305@whu.edu.cn>
-From: Dongdong Hao <doubled@leap-io-kernel.com>
-In-Reply-To: <179791928684.243262.12331260322423663305@whu.edu.cn>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2a835e96503aekunmc76d4f0f514891
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaT0xKVkodHR1JTUIfShhOTlYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkhLVUlJVUlPSVlXWRYaDxIVHRRZQVlPS0hVQk
-	JJTkpVSktLVUpCS0JZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=KyGZVNnkGPWp/NesEmhzauqKaCK/i5aEHZ2iZv68pkiZyNupsm/TBZd+WqzMezT2awTop9bJr5HunFJxTpI0d/hD+0FE6x9/zNS9VtR7pTpc3ssfS1l9Xu9IcAgKMtfJxtyQNTKwNooX5NgzJ8HBI2nRMJOqgk8XkrfJveZ8KqfOtGkUci8Bbf16m9nY4eZOdjYmXyCI8+WE2nWYmLCO4oHBMYKV8Cm81wuSEwqOuvwizkL+h7owh8FmWFKHBGcXh1QWUoaH13cbfNXvG7WpMpf6WTCsy8eLBxDRBhDCK+J3Uhpt3cLZww11WPQ1iRtw/pJFz1lqaI0A200PD3+G2g==; c=relaxed/relaxed; s=default; d=leap-io-kernel.com; v=1;
-	bh=V/XqIe7vqy1huXjkY4/MlWxpQeJQQX4EUWJ19A01ngk=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] i2c: scmi: fix memory leak on invalid block length
+From: mdshahid03@gmail.com
+To: mdshahid03@gmail.com
+Cc: Andi Shyti <andi.shyti@kernel.org>, linux-i2c@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <179552496489.186639.4680455408849151360.b4-reply@b4>
+References: <20261120054138.194076-1-mdshahid03@gmail.com>
+ <179552496489.186639.4680455408849151360.b4-reply@b4>
+Date: Thu, 24 Dec 2026 18:51:01 +0530
+Message-Id: <179811846178.11555.16725935669446147745.b4-reply@b4>
+X-Mailer: b4 0.16.0
 
-在 2026/12/22 14:01, Keqin Zhang 写道:
+Hi ,
+
+Could you please review and give your feedback, when time permits.
+
+Thanks
+Shahid.
+
+On 2026-11-24 18:26 +0530, mdshahid03@gmail.com wrote:
 > Hi,
 > 
-> During source inspection of Linux v7.4-rc4 (7cd8495c0f16), I noticed a
-> deadlock between adapter->reset_desc.adapter_reset_mutex in
-> leapraid_hard_reset_handler() and cancel_work_sync() in
-> leapraid_clean_active_fw_evt().
+> could you please review and give your feedback ,when time permits.
 > 
-> I am sending this as a bug report rather than a patch because simply
-> skipping cancel_work_sync() during hard reset allows active firmware
-> event work (including LEAPRAID_EVT_REMOVE_DEAD_DEV /
-> leapraid_hardreset_async_logic()) to run concurrently with controller
-> reset and topology scanning.
+> Thanks
+> Shahid.
 > 
-> 1. Deadlock paths
-> -----------------
-> Thread A enters leapraid_hard_reset_handler()
-> (drivers/scsi/leapraid/leapraid_func.c:6689) and holds
-> adapter_reset_mutex across leapraid_clean_active_fw_evt():
+> On 2026-11-20 11:11 +0530, mdshahid03@gmail.com wrote:
+> > From: Mohammad Shahid <mdshahid03@gmail.com>
+> > 
+> > When the returned block length is invalid,the function returns
+> > -EPROTO directly without freeing the ACPI response buffer.
+> > 
+> > Use goto out instead, so the allocated buffer is freed before
+> > returning the error.
+> > 
+> > Signed-off-by: Mohammad Shahid <mdshahid03@gmail.com>
+> > ---
+> >  drivers/i2c/busses/i2c-scmi.c | 6 ++++--
+> >  1 file changed, 4 insertions(+), 2 deletions(-)
+> > 
+> > diff --git a/drivers/i2c/busses/i2c-scmi.c b/drivers/i2c/busses/i2c-scmi.c
+> > index 37442c9ee222..b65771d31a28 100644
+> > --- a/drivers/i2c/busses/i2c-scmi.c
+> > +++ b/drivers/i2c/busses/i2c-scmi.c
+> > @@ -248,8 +248,10 @@ acpi_smbus_cmi_access(struct i2c_adapter *adap, u16 addr, unsigned short flags,
+> >  			result = -EIO;
+> >  			goto out;
+> >  		}
+> > -		if (len == 0 || len > I2C_SMBUS_BLOCK_MAX)
+> > -			return -EPROTO;
+> > +		if (len == 0 || len > I2C_SMBUS_BLOCK_MAX) {
+> > +			result = -EPROTO;
+> > +			goto out;
+> > +		}
+> >  		data->block[0] = len;
+> >  		memcpy(data->block + 1, obj->buffer.pointer, len);
+> >  		break;
+> > -- 
+> > 2.43.0
+> > 
+> > 
+> > 
 > 
->   leapraid_hard_reset_handler()
->   -> mutex_lock(&adapter->reset_desc.adapter_reset_mutex)
->      (leapraid_func.c:6696)
->   -> leapraid_clean_active_cmds() (leapraid_func.c:6743, :634)
->     -> leapraid_clean_active_fw_evt()
->        (leapraid_func.c:637, :3054)
->       -> cancel_work_sync(&fw_evt->work)
->          (leapraid_func.c:3071 on dequeued fw_evt, and
->           leapraid_func.c:3086 on adapter->fw_evt_s.cur_evt)
 > 
-> Meanwhile, Thread B runs on the ordered workqueue
-> adapter->fw_evt_s.fw_evt_thread in leapraid_run_fw_evt_work()
-> (leapraid_func.c:2995) -> leapraid_fw_work() (leapraid_func.c:5112).
-> Any firmware event handler that calls leapraid_hard_reset_handler() on
-> command timeout or error recovery blocks on adapter_reset_mutex held by
-> Thread A.  For example:
 > 
->   leapraid_run_fw_evt_work() (leapraid_func.c:2995)
->   -> leapraid_fw_work() (leapraid_func.c:5112)
->     -> leapraid_set_led() (leapraid_func.c:5151, :5039)
->       -> leapraid_send_enc_cmd() (leapraid_func.c:5058, :4987)
->         -> leapraid_hard_reset_handler() (leapraid_func.c:5030)
->           -> mutex_lock(&adapter->reset_desc.adapter_reset_mutex)
->              (leapraid_func.c:6696)
 > 
-> Two paths in leapraid_clean_active_fw_evt() trigger this deadlock:
-> 1) Lines 3077-3088 explicitly take adapter->fw_evt_s.cur_evt and call
->    cancel_work_sync(&fw_evt->work) whenever cur_evt_task != current.
->    When cur_evt is blocked on adapter_reset_mutex inside
->    leapraid_hard_reset_handler(), Thread A deadlocks waiting for
->    cur_evt to exit.
-> 2) Even for items on fw_evt_list, there is a window after
->    fw_evt_thread starts executing leapraid_run_fw_evt_work() and before
->    leapraid_fw_work() assigns cur_evt under fw_evt_lock (:5118-5121)
->    where leapraid_next_fw_evt() (:3070) can dequeue fw_evt and call
->    cancel_work_sync(&fw_evt->work) (:3071) on the active work item.
-> 
-> 2. Why a simple change is non-trivial
-> -------------------------------------
-> Skipping cancel_work_sync() on cur_evt during hard reset avoids waiting
-> for a blocked event worker, but if cur_evt is already executing
-> LEAPRAID_EVT_REMOVE_DEAD_DEV -> leapraid_hardreset_async_logic()
-> (leapraid_func.c:5146, :4969) or another topology/device event, it
-> would continue mutating sas_dev_list / raid_volume_list and
-> shost_recover_async concurrently with leapraid_hard_reset_handler()'s
-> post-reset topology rebuild (:6757-6766).  Conversely, checking
-> shost_recovering before acquiring adapter_reset_mutex in
-> leapraid_hard_reset_handler() introduces a TOCTOU race and breaks
-> callers that rely on adapter_reset_mutex to wait for the active reset
-> to finish.
-> 
-> 3. Possible fix directions
-> --------------------------
-> 1) Avoid calling leapraid_hard_reset_handler() synchronously from
->    fw_evt_thread (for example, queue an async reset request or bail out
->    when shost_recovering is already set and let the active reset finish
->    cleaning up), or
-> 2) During reset (as opposed to remove/shutdown where host_removing is
->    set and adapter_reset_mutex is not held), use non-blocking
->    cancel_work() on queued items and coordinate cur_evt completion
->    (especially LEAPRAID_EVT_REMOVE_DEAD_DEV) outside
->    adapter_reset_mutex.
-> 
-> I have not reproduced this on hardware; it was found by code inspection
-> against v7.4-rc4.  Maintainer guidance on the preferred synchronization
-> design would be appreciated.
-> 
-> Thanks.
 
-Hi Keqin,
 
-Thanks for the detailed report.
-
-We had also noticed this potential deadlock in leapraid while
-looking into similar issues in mpt3sas discussed on the mailing
-list.
-
-The key observation here is that the deadlock involves two
-concurrent hard reset requests, one from the firmware event
-worker and the other from a different execution context.
-
-We have carefully considered both approaches you suggested.
-However, both would introduce additional complexity into the
-existing reset and recovery paths.
-
-We believe that hard reset requests from the firmware event
-worker should always yield to an ongoing reset initiated by
-another thread.
-
-Specifically, we would use mutex_trylock() only when
-leapraid_hard_reset_handler() is called from the firmware event
-worker, while retaining the existing mutex_lock() behavior for
-all other callers.
-
-This approach should break the circular dependency while
-preserving the existing reset serialization and synchronous
-firmware event cleanup.
-
-Further comments and suggestions are welcome.
-
-Thanks,
-Dongdong
