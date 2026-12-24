@@ -1,99 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798082136;
-	b=ZeWIkj7B8wXIg4B66q4xqomiwsFMAsLpLZulXD9sWXBND5f0C2hxGQbUyH97YtX6S8Ml
-	 VvVcWcSTZW7Z+yOzRlLoD4cV+EEOdjRTJtgIgpU/P02sMskfKeeiqoP6p4pEok3BROm/7
-	 rqNkGKvg7+vQkV0+Li3Lxg1Jg/0TsKpEPsh/hRUQcB1fckil2CFU0M7MK9uQ8I0IE/w9T
-	 g1rwk/YcU/1GVwSjjmhkXmr/dq0lYiK9TIbwOA2WCYRUjIzitLKnJdejdcMf5yl9h6LuQ
-	 Z0mwOQTi/7dqxRp7QxQcHXC/3ZcpIGJco6BRj3isF5VKAUtWv1adw4kik3HD96SNrOw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798082136;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=OFPLsRgTB4FaHuZvmBc6BMyujcW3abHGyGNzoFmuPZI=;
-	b=USLHn1Cyp4xrzmzyvphyXv89BhGvWR+iuzLfd0ZM6ELaxd2TlLt3XSTgndMDsHUz5h3g
-	 AalppPevrW0YVmyJvvGkFV/HVllIGwdGgPZ5t9lqkgvwX6yE+kMTPUS1CKYKoUuBu5Xkp
-	 DJ7hLjGwYJ9h6/8NqHRxh+WpracLQCh2z1Xj3RnPoBbNAu8ewwqKez3LgAPT324YN8ejF
-	 64kVu/5CU4tc6yeh5H8SeVtHffXGUc70k3lE1K4AZVeTk0VB27HtIlheo05zAXeLdbC4Z
-	 RRlcHYsXws3TTw4nNVHSiOqcvHkzHepMEGI4pXkYE2dCTo6km8GvfmAevWnggDE1AHQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=SUbn4ot9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.51
-Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013051.outbound.protection.outlook.com [40.107.162.51])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798082200;
+	b=EdSNuz/wUp15aYyxtxE5h1/3jvcQX/xEYE/6t45aSADMLk/6X1KKm5JvjcFm6nEvaSiv
+	 mQmjTxNUMOaaNhD6nikOhqPdO68KZom8c3fXSprTruEv/klMgkT2Pt6pkC69avsqS6mX0
+	 Alu3XVKd2+43NPJzETZBwZxS4p0CN80VgAqxE+RuedZWtzEOnERfzXWCSC1JUneutRoJf
+	 JM5cb6V1vConmbkwMIr9kA/0CzmUdxsXKzh7xHoiO7TV31HyVTpboxQfcde1/4B1tM90l
+	 GkW/pnf0XHMoF9+k/+Eibbg3FnuoDCOzdap6fuouUJRZa4dz22AqkI7W2APICOZfO2Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798082200;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=v+nNSaAtOiXneDZboOR0rTJJ8tI9uDP+Ztk9ZOyeagc=;
+	b=vybEccGARSEtYKDK2bx71UlPnjLZDtEaeO08mAb0uARzItwniVCP3fykqx/sVF/oP/fi
+	 CpOwt5jUsEI0HP+QWEGjCoz0HD+x1OcXZNsRY2CYUMd6b/BENhNmPWEaLVnaj1WleqVWg
+	 P5IznJByLCYas9VuRD8ngb+M4u6u8AKCi0e3XazALy2rE6X38QAmzbF1ObXkTuDFDf7uz
+	 2uAQJZ5dSSx1LiID3OiXPOPuaTrvo8VyrRvDLXov30AtkwgmMJa5i9GTxstFXfZD/+ERi
+	 TYLgw0Mn/jQue0CMBhMxOVj7OANSV/T/YjC5Q/Pyi7i/TWsZ5yTJ//epX9reWVDllpA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.198
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F11D1606A33E;
-	Thu, 24 Dec 2026 03:15:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F11D1606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=SUbn4ot9
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Z76DAchE6+BHKtRCkeqha2U59i11LpWKjsIBu6OzjzDw+wiFbRv7uHiLWl7M8Sao7jCVAlD0B5SxcOzZFAB6fYZmZvLPcXa1xdhuBpGqv8MoEd9jJP4MA0mZ8Bg8H5wwJrV298mv1mCQklJRZLesesltZk+U1x4iUZmF4Xni7PA4vNGoFlDaR3Db7Y5AW7muYwdWOF1/7m73t40TSigjO8YcYLJAsdQkYNFaSuhs+KQv8RnXf5MIOsSfq9cHp101gR4YhNSOhqfGiWSkcq4NYkxXsq6kaPSdfK33LKTafkxDj2RdMeiMl9V0sqkeC9xdk0AnN2ofEOkKlEI37Bxxbg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=OFPLsRgTB4FaHuZvmBc6BMyujcW3abHGyGNzoFmuPZI=;
- b=vgM1JQUIWV/ZnPUqZ7KQyeaZXuyY+4+05ro96ZlKnWnpuzPN9phTgz0CcPV67saSx5ap7GUBGQGO4ls0YxE041cRVFvUg0yeL7v/KVTciPYWFdT+mmlu8bjNsLI7vODeblNsqqjfexcDBU8o4aJIri2gtWAKAndRhY9yTwD0v2BsUgcy6ZsHAWUx5pH3gpVHx0S7uO3enoDGD9HQ+AQgM+PHMdwD7aBghgZ6SFNmSHgmUQFVP9a9xYA4kPq5Yo2OrG50hesr3zda4TdotsSmBZCfKY0y/KAnLoemeYj74CPoYJRSoWLRRgZKDH+RBtkGd4RUWtHq7oBeyjtxXDlhlQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=OFPLsRgTB4FaHuZvmBc6BMyujcW3abHGyGNzoFmuPZI=;
- b=SUbn4ot99o8+RPRnvIcylws17YiYlGq4UtDLqu8kJeQi05iEylv7LAbl8G53DOkk+M51PoLUp4FdV6YLSzCv/VewkN1WXVXvuen0mK2UiNe8gIqDWI2Qua3HfaU8pJipYQ5q+ryY8RqVNa/H5z5s6sUOR9yi7Z0yYTha3kncHQlaRxWH7EbFrs4HDwbU2Fnqkt0o4OzyTywNPewzMQ0xV6+xS3ZbiXjdXJej6V2sfu9FcldgolbZnvgzXw+w9/rhcH6k2VOxPgHLqzNNQunzjq0DzYJeB5gSvS3/dHcu4IWb4JoHaOhvWMW35ndWsRrD4rQG4ksYMbFrtHGjd4s3Lg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from DB9SPR01MB71928.eurprd04.prod.outlook.com (2603:10a6:10:1d2::6)
- by AS8PR04MB8563.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 24 Dec
- 2026 03:15:32 +0000
-Received: from DB9SPR01MB71928.eurprd04.prod.outlook.com
- ([fe80::7de0:d305:dd70:1608]) by DB9SPR01MB71928.eurprd04.prod.outlook.com
- ([fe80::7de0:d305:dd70:1608%4]) with mapi id 15.21.0731.011; Thu, 24 Dec 2026
- 03:15:32 +0000
-From: Alex Zhou <alex.zhou@oss.nxp.com>
-To: linux-kernel@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org,
-	sherry.sun@nxp.com,
-	luiz.dentz@gmail.com,
-	marcel@holtmann.org,
-	lgirdwood@gmail.com,
-	broonie@kernel.org,
-	neeraj.sanjaykale@nxp.com
-Cc: amitkumar.karwar@nxp.com,
-	song.xue_1@nxp.com,
-	alex.zhou@nxp.com
-Subject: [PATCH v2 2/2] Bluetooth: btnxpuart: Fix power sequencing and baudrate on reopen
-Date: Thu, 24 Dec 2026 04:15:19 +0100
-Message-Id: <20261224031519.1159248-3-alex.zhou@oss.nxp.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261224031519.1159248-1-alex.zhou@oss.nxp.com>
-References: <20261224031519.1159248-1-alex.zhou@oss.nxp.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: AS4P189CA0002.EURP189.PROD.OUTLOOK.COM
- (2603:10a6:20b:5d7::11) To DB9SPR01MB71928.eurprd04.prod.outlook.com
- (2603:10a6:10:1d2::6)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FED8606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 03:16:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FED8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-57f046962e9so1513458b6e.1
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 19:16:40 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798082199; x=1798686999;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=v+nNSaAtOiXneDZboOR0rTJJ8tI9uDP+Ztk9ZOyeagc=;
+        b=QXFpBUaKj7Gl2HutxervUgh/jUp5NvX3ZBkaMF6y0l/o12PAM3hFPhXRNxs90KXtCE
+         MXFSgF2gNbOSADhy9/WNZrnfoqmDg0kc2LH0dQw5ljny9fA4A1ER9VOQY2op5MqrBKBe
+         ob6HWqUCXauUcsWXRHZA3UO+fFV5eVXgsOHWGsrjGgxe/imcOWm8YugowWZBLFviFacD
+         88+nn8uMQLywur4A7BLeZE9PDxTDoIOr63DWcyGYg/Yk+xy/W9pRSskxHOnbtLNki8Ao
+         Godlijtg5Wombztc1uX41nFvtHtBIvodu9siXqjCfvvTzYOFFnaRjozeGwlHibA2zGpZ
+         LdoA==
+X-Forwarded-Encrypted: i=1; AL+hErFrQkGX/JtQiV79fhaVGZrNtwqT79a8X04OX9R0DffbbUUzfdw7ct1EUU1pSxum9a3k6bzKVg1sYXUd5FM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGMs2Vcft9GdQSb7Kl86wHgqBiU+fRXhOHzyW8/91vzjKAJ9Q09
+	VPUYoAXalo36s4OJaI0qeAPQSTrmfKWCKP0FlNDuljsiepdU7QwgzsLWKPx1sg/oLDM1qqSpU1U
+	0t4JC6ZJKV++CnzHhUvH+LBtM8tT94w5IIdYp8qCqw1GRmJYV3zaX7WJRLhg=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,445 +58,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: DB9SPR01MB71928:EE_|AS8PR04MB8563:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 68d66105-3836-4096-a07b-8d13420ed930
-request-id: 052195e9-a8f5-41bb-6de1-08df616c2b8a
-X-MS-Office365-Filtering-Correlation-Id: 052195e9-a8f5-41bb-6de1-08df616c2b8a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|1800799024|23010399003|366016|376014|11063799006|56012099006|6133799003|22082099003|18002099003|261021121427099003|261021123027099003|261026140227099003|261026121527099003|261028144727099003|261022075727099003|261022105027099003|261009223027099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	aV6HyWdJi4S6vpgb5YXCtlQIYtvbJZSNxcCjDddJCHyweiCpjOHzMA7X5mjeZwSwbmHPLfZjdb21XEsnnezKVc016v4ZezQv5tWrABJ3ObuBP1akkYR3l83/mzBVi7i47d4/KQDflYdi12J3z73qWNdjl1yWZFYNA7lvCCqlwZzPoZwe5v9IpMeD0XfJyjhqQdJvG25yHwRHBMsMeeAlCkLrfzMUk5ZXS5C6LfiALCtxjuAc7KKbD5hoe58m36BXyiqerJ0xwVHAKgj4RaV/vX7bgoPnP5aNApvddMGoB+QvbBw5pd/hC6PXq4szCgKc+n6Gra56NwnUjZKJlbukY+NV7jCwkTZS8XDMC/J5e63uJhrhB828UxSJxuszwUwpOjMzKWxMuBfaK0OUbh/v9LrnOKHG2PDYJSvay0PPw4MPH8ZcR23hYkTWhW90WowXtyN4UompmiY/5bhvDs3fMyHtZm7AZsnTfFT9vXOVNtRAZMf+1q5TXJ8+nY6fkfyza9gmZ4vIV7hNeUCIcVeH2oDDFzEeWG8icrN1qyZMpe3uAQcNcGaIRYKAYxpHRzoO4QCRn97c1VM6nlb40QK/vlOr9flPe0amYPrityDTAl6JlHofPRJk3dkN1yI9xcaeeO1v43UW++bI3oKfQmP9XdeaZGN8/EPJrc4/ed2wJlM=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(1800799024)(23010399003)(366016)(376014)(11063799006)(56012099006)(6133799003)(22082099003)(18002099003)(261021121427099003)(261021123027099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022075727099003)(261022105027099003)(261009223027099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?OnOrzFX5ZMAtJDsyA9MS62hKcsT5Eb+n35WGLTHeQBLU9ScAFpyD25/B7NXS?=
- =?us-ascii?Q?jvnKZLAF15fD77LqLxtFf20GTfG1oExGIUTWss0SUm8Rsv6AUa03MVO06yZd?=
- =?us-ascii?Q?y3d02w01HxgpnslNpkOs9Y197DSpn+YxkUcvYAuEqfwXeoTlmdFdc8lShOlC?=
- =?us-ascii?Q?e6nBh+hJ435mkKT277OdoHUoB8/f2TRfwZaTXn0hQplCCUP+BVPHhpf19DuY?=
- =?us-ascii?Q?ZyK8DMTbwf53Fb8vtxx+Sk1Y1RclYBT+x2htaOPjFvMjjUCAgu/Owk46Nkvk?=
- =?us-ascii?Q?KlUBHbjEynNaAB4HuXe9uFfCxF2GJGQ+4qWhJXUlVBnLJdu4O1CirV/iM2qo?=
- =?us-ascii?Q?0IsAy1d0oeBaj4Ke66orJhvCj2lD6U0RwfGuwXwIvPYq78FqbQE3O7aumcj9?=
- =?us-ascii?Q?jMzAIKREoCnAnXkpyADX0sznbNko5U6ZEmxqe15gTpBD7L6HNO3BFTTP5YgT?=
- =?us-ascii?Q?PjN5MnjdOhgQ3q6WIfCqW1wkFkgKr3rFhABEBL+9vUAoWmqXM11RpzRIuzNv?=
- =?us-ascii?Q?b7WWR9jPgL2Iw3/UmavY1SRHfIMDKI9tN/qGRYQhbDHWOS2Wihnidr3vMHwa?=
- =?us-ascii?Q?B8HMta99+hrZBQcjtvwuIp+lSU7866XgDqzgxqbrQdCdDcRP839JMd1SqvWw?=
- =?us-ascii?Q?/XcN1xkdrFBT/h7/zh38nls1peKaLlbMWbPGt9vK8DCDbgMzP0l4KnZipwO1?=
- =?us-ascii?Q?Bfn++3BWHb6Fcfdm0ynfdjhiKVhbGxncvyeiSXCppFhZEniIIqZQmeC9rPsZ?=
- =?us-ascii?Q?80orHndbgtisDVmqSVO6Ydnmfr9Leu7wssDXY1LEV/O5aFr3VYtzhhgIjWIz?=
- =?us-ascii?Q?4Ouhy+W7pDnETHPvgOUlOFIbH9SWdOcMWpxolgixLhA/pa3p2oMQFClsNGH6?=
- =?us-ascii?Q?QwHm9RhKdZFz42iw4ii/zBl2kzgk2NSBy/F1Kydg1YkeapVCuIYjQmrn5/vT?=
- =?us-ascii?Q?wDFGy4qUp9v0MpyTCMbtWZtmAoJlypMzSwpVtMUFIl+StgddonVJWdMRF/ig?=
- =?us-ascii?Q?heWv2BiDbPgrH2kI04OjSWBdYfvCCKAzhi6cWvSDXnDzIjrS+kSPHs5pD0i/?=
- =?us-ascii?Q?iqFDWeNOsLTADQTViyfybBQzICN7vqcMSVTTNq73VyWU2OUOtFrxzx2N2Gnl?=
- =?us-ascii?Q?Kz3wktpaM74KS19WMRfwShN2mmT5u0lW7zM50tZhdAsp9Pb/LsQpOajGGiYi?=
- =?us-ascii?Q?26SBfUY6q6Xx3nmGu1PqIdSYufAtZyDfntXiwi8lD7WSs1HT/scCQHzYI40A?=
- =?us-ascii?Q?swFiDmlGLsfpu/rCxhgz5GBcGGVVljUScWS3SI6tl0bN3TdjxPE4hB+OOUUQ?=
- =?us-ascii?Q?YPpaEPJ6w2OjNFIMPWQC/S1VrffE6lIlkq+dKtIItrejoCodG3vg88EKaK9B?=
- =?us-ascii?Q?+LDqsq53qBF5lgwDTZ146bYD6Z9hOHdBFLADRHGOF66hQSJ3ZqaGtNKQYCzC?=
- =?us-ascii?Q?TH570NNu8XtU8rmoUy6RY1IidOux3hFi88q9dJg+oj2KcJw07NqT72wFMHBt?=
- =?us-ascii?Q?+0nVMP6sRJup8uH64IUMm9PMzVnk+/7pYfVNG4vhL1zWu3jn+XpCkekLfEQd?=
- =?us-ascii?Q?UCyrzvSXolXG2xsv4BSUoBHwn4SEFEHN9eBcrRCBjfi3Sey092No79KlptR7?=
- =?us-ascii?Q?kvtb51bQ0ehM53w82JroM6v+HzBQOypeLUUfFFOETKTnNQQudWqxfmuYcp23?=
- =?us-ascii?Q?tc3OmULM833K8DLZwMfbCzVJ0q1+e3n9swLaIWDEr3nluL2KsqcZxFh0WeqA?=
- =?us-ascii?Q?u/5v4ad78X4YbfcJ0Jvj0CxMm7iOdolgkbyrWb/g6RrR9FGryqH7?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 052195e9-a8f5-41bb-6de1-08df616c2b8a
-X-MS-Exchange-CrossTenant-AuthSource: DB9SPR01MB71928.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 03:15:32.5632
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 9CjeAHzSSgVshpBAyYf/VaUpD41QLq1DIiqub4GT8r00SNqx2KqX5hus12bBFDAiq7GxQJ5CJ8ZQ1ws484bx1TCFRL7K7s8Ne+8LGgpui1HqZgi7u5NHEO9sQGpMNNSk
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR04MB8563
+X-Received: by 2002:a05:6808:2210:b0:574:93c0:5aea with SMTP id
+ 5614622812f47-5899ebcc51fmr6119918b6e.63.1798082199585; Wed, 23 Dec 2026
+ 19:16:39 -0800 (PST)
+Date: Wed, 23 Dec 2026 19:16:39 -0800
+In-Reply-To: <6b2c3ba4.eb87b31e.378437.0014.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2c8e97.649a30c8.2d8e6e.052c.GAE@google.com>
+Subject: Re: [syzbot] [udf?] WARNING in __udf_add_aext (4)
+From: syzbot <syzbot+ef4f93af2ebe8e099af3@syzkaller.appspotmail.com>
+To: jack@suse.com, jack@suse.cz, linux-kernel@vger.kernel.org, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-From: Alex Zhou <alex.zhou@nxp.com>
+syzbot has found a reproducer for the following issue on:
 
-Manage the optional vcc supply or the M.2 power sequencer on HCI open
-and close. Enable power before deasserting PDn and assert PDn before
-removing power. Rerun setup when power can be lost, and stop power-save
-work and the timer before powering off.
+HEAD commit:    c4a6ad67fcaf Merge tag 'perf-tools-for-v7.5-2026-12-21' of..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=10450d83580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=b16324d7008ca785
+dashboard link: https://syzkaller.appspot.com/bug?extid=ef4f93af2ebe8e099af3
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=11076583580000
 
-Initialize the saved baudrate at probe for controllers with firmware
-already running. Restore the saved rate when firmware survives, or use
-the firmware initial rate after a download.
+AI-generated root cause summary:
+When following an EXT_NEXT_EXTENT_ALLOCDESCS pointer to an indirect allocation
+extent descriptor (struct allocExtDesc), udf_next_aext() reads the block with
+raw sb_bread() without validating the descriptor tag, confirming
+lengthAllocDescs is a multiple of the descriptor size (adsize), or rejecting
+early zero-length terminator entries. udf_current_aext() only checks that
+sizeof(struct allocExtDesc) + lengthAllocDescs does not overflow or exceed
+epos->bh->b_size, then returns 0 (EOF) without advancing epos->offset if either
+trailing bytes smaller than adsize exist or an entry has extLength == 0. On a
+crafted UDF image, udf_insert_aext() exits its loop on EOF and calls
+udf_add_aext() -> __udf_add_aext(), violating the invariant
+le32_to_cpu(aed->lengthAllocDescs) == epos->offset - sizeof(struct allocExtDesc)
+and triggering the WARN_ON at fs/udf/inode.c:2143-2144. Furthermore,
+__udf_add_aext() does not return an error after the warning and unconditionally
+increments aed->lengthAllocDescs by adsize, allowing it to grow past the buffer
+size and corrupt metadata.
 
-Wake boot signature and firmware download waiters on removal and keep
-the abort flag set. Unregister HCI before releasing the power resources
-so the remove and close paths do not disable the supply concurrently.
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=ef4f93af2ebe8e099af3
 
-Validated on i.MX8MQ with a Murata Type 2EL module.
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+ef4f93af2ebe8e099af3@syzkaller.appspotmail.com
 
-Signed-off-by: Alex Zhou <alex.zhou@nxp.com>
----
- drivers/bluetooth/btnxpuart.c | 202 ++++++++++++++++++++++++++++------
- 1 file changed, 171 insertions(+), 31 deletions(-)
-
-diff --git a/drivers/bluetooth/btnxpuart.c b/drivers/bluetooth/btnxpuart.c
-index 00180a9ff1f2..19e393c2870a 100644
---- a/drivers/bluetooth/btnxpuart.c
-+++ b/drivers/bluetooth/btnxpuart.c
-@@ -210,12 +210,15 @@ struct btnxpuart_dev {
- 	enum bootloader_param_change timeout_changed;
- 	enum bootloader_param_change baudrate_changed;
- 	bool helper_downloaded;
-+	bool supply_enabled;
- 
- 	struct ps_data psdata;
- 	struct btnxpuart_data *nxp_data;
- 	struct pwrseq_desc *pwrseq;
- 	struct reset_control *pdn;
- 	struct hci_uart hu;
-+	/* Only used for non-M.2 devices powered through HCI open/close. */
-+	struct regulator *supply;
- };
- 
- #define NXP_V1_FW_REQ_PKT	0xa5
-@@ -756,7 +759,9 @@ static int nxp_download_firmware(struct hci_dev *hdev)
- 	/* Wait till FW is downloaded */
- 	err = wait_event_interruptible_timeout(nxpdev->fw_dnld_done_wait_q,
- 					       !test_bit(BTNXPUART_FW_DOWNLOADING,
--							 &nxpdev->tx_state),
-+							 &nxpdev->tx_state) ||
-+					       test_bit(BTNXPUART_FW_DOWNLOAD_ABORT,
-+							&nxpdev->tx_state),
- 					       msecs_to_jiffies(60000));
- 
- 	if (nxpdev->fw && strlen(nxpdev->fw_name)) {
-@@ -776,6 +781,9 @@ static int nxp_download_firmware(struct hci_dev *hdev)
- 		return -EINTR;
- 	}
- 
-+	if (err < 0)
-+		return err;
-+
- 	serdev_device_set_flow_control(nxpdev->serdev, true);
- 
- 	/* Allow the downloaded FW to initialize */
-@@ -890,6 +898,73 @@ static bool fw_dump_in_progress(struct btnxpuart_dev *nxpdev)
- 	return test_bit(BTNXPUART_FW_DUMP_IN_PROGRESS, &nxpdev->tx_state);
- }
- 
-+static int btnxpuart_disable_supply(struct btnxpuart_dev *nxpdev)
-+{
-+	int err;
-+
-+	if (!nxpdev->supply || !nxpdev->supply_enabled)
-+		return 0;
-+
-+	err = regulator_disable(nxpdev->supply);
-+	if (err)
-+		bt_dev_err(nxpdev->hdev,
-+			   "Failed to disable vcc regulator: %d", err);
-+	else
-+		nxpdev->supply_enabled = false;
-+
-+	return err;
-+}
-+
-+static int btnxpuart_enable_supply(struct btnxpuart_dev *nxpdev)
-+{
-+	int err;
-+
-+	if (!nxpdev->supply || nxpdev->supply_enabled)
-+		return 0;
-+
-+	err = regulator_enable(nxpdev->supply);
-+	if (err)
-+		bt_dev_err(nxpdev->hdev,
-+			   "Failed to enable vcc regulator: %d", err);
-+	else
-+		nxpdev->supply_enabled = true;
-+
-+	return err;
-+}
-+
-+static bool btnxpuart_has_power_control(struct btnxpuart_dev *nxpdev)
-+{
-+	return nxpdev->pwrseq || nxpdev->supply;
-+}
-+
-+static int btnxpuart_power_on(struct btnxpuart_dev *nxpdev)
-+{
-+	int err;
-+
-+	if (!nxpdev->pwrseq)
-+		return btnxpuart_enable_supply(nxpdev);
-+
-+	err = pwrseq_enable(nxpdev->pwrseq);
-+	if (err)
-+		bt_dev_err(nxpdev->hdev, "Failed to enable UART power sequence: %d", err);
-+
-+	return err;
-+}
-+
-+static int btnxpuart_power_off(struct btnxpuart_dev *nxpdev)
-+{
-+	int err;
-+
-+	if (!nxpdev->pwrseq)
-+		return btnxpuart_disable_supply(nxpdev);
-+
-+	err = pwrseq_disable(nxpdev->pwrseq);
-+	if (err)
-+		bt_dev_err(nxpdev->hdev, "Failed to disable UART power sequence: %d", err);
-+
-+	return err;
-+}
-+
- static bool process_boot_signature(struct btnxpuart_dev *nxpdev)
- {
- 	if (test_bit(BTNXPUART_CHECK_BOOT_SIGNATURE, &nxpdev->tx_state)) {
-@@ -1319,6 +1394,8 @@ static int nxp_set_baudrate_cmd(struct hci_dev *hdev, void *data)
- 
- static int nxp_check_boot_sign(struct btnxpuart_dev *nxpdev)
- {
-+	int err;
-+
- 	serdev_device_set_baudrate(nxpdev->serdev, HCI_NXP_PRI_BAUDRATE);
- 	if (ind_reset_in_progress(nxpdev))
- 		serdev_device_set_flow_control(nxpdev->serdev, false);
-@@ -1326,10 +1403,17 @@ static int nxp_check_boot_sign(struct btnxpuart_dev *nxpdev)
- 		serdev_device_set_flow_control(nxpdev->serdev, true);
- 	set_bit(BTNXPUART_CHECK_BOOT_SIGNATURE, &nxpdev->tx_state);
- 
--	return wait_event_interruptible_timeout(nxpdev->check_boot_sign_wait_q,
--					       !test_bit(BTNXPUART_CHECK_BOOT_SIGNATURE,
--							 &nxpdev->tx_state),
--					       msecs_to_jiffies(1000));
-+	err = wait_event_interruptible_timeout(nxpdev->check_boot_sign_wait_q,
-+					      !test_bit(BTNXPUART_CHECK_BOOT_SIGNATURE,
-+							&nxpdev->tx_state) ||
-+					      test_bit(BTNXPUART_FW_DOWNLOAD_ABORT,
-+						       &nxpdev->tx_state),
-+					      msecs_to_jiffies(1000));
-+	clear_bit(BTNXPUART_CHECK_BOOT_SIGNATURE, &nxpdev->tx_state);
-+	if (test_bit(BTNXPUART_FW_DOWNLOAD_ABORT, &nxpdev->tx_state))
-+		return -EINTR;
-+
-+	return err;
- }
- 
- static int nxp_set_ind_reset(struct hci_dev *hdev, void *data)
-@@ -1453,14 +1537,20 @@ static int nxp_setup(struct hci_dev *hdev)
- 	char *envp[] = {device_string, event_string, NULL};
- 	int err = 0;
- 
--	if (nxp_check_boot_sign(nxpdev)) {
-+	err = nxp_check_boot_sign(nxpdev);
-+	if (err < 0)
-+		return err;
-+	if (err) {
- 		bt_dev_dbg(hdev, "Need FW Download.");
- 		err = nxp_download_firmware(hdev);
- 		if (err < 0)
- 			return err;
-+		serdev_device_set_baudrate(nxpdev->serdev, nxpdev->fw_init_baudrate);
-+		nxpdev->current_baudrate = nxpdev->fw_init_baudrate;
- 	} else {
- 		bt_dev_info(hdev, "FW already running.");
- 		clear_bit(BTNXPUART_FW_DOWNLOADING, &nxpdev->tx_state);
-+		serdev_device_set_baudrate(nxpdev->serdev, nxpdev->current_baudrate);
- 	}
- 
- 	snprintf(device_string, 30, "BTNXPUART_DEV=%s", dev_name(&serdev->dev));
-@@ -1469,9 +1559,6 @@ static int nxp_setup(struct hci_dev *hdev)
- 		   event_string);
- 	kobject_uevent_env(&serdev->dev.kobj, KOBJ_CHANGE, envp);
- 
--	serdev_device_set_baudrate(nxpdev->serdev, nxpdev->fw_init_baudrate);
--	nxpdev->current_baudrate = nxpdev->fw_init_baudrate;
--
- 	ps_init(hdev);
- 
- 	if (test_and_clear_bit(BTNXPUART_IR_IN_PROGRESS, &nxpdev->tx_state))
-@@ -1701,21 +1788,53 @@ static void btnxpuart_tx_work(struct work_struct *work)
- static int btnxpuart_open(struct hci_dev *hdev)
- {
- 	struct btnxpuart_dev *nxpdev = hci_get_drvdata(hdev);
--	int err = 0;
-+	int err;
-+
-+	if (test_bit(BTNXPUART_FW_DOWNLOAD_ABORT, &nxpdev->tx_state))
-+		return -ENODEV;
- 
- 	err = serdev_device_open(nxpdev->serdev);
- 	if (err) {
- 		bt_dev_err(hdev, "Unable to open UART device %s",
- 			   dev_name(&nxpdev->serdev->dev));
--	} else {
--		set_bit(BTNXPUART_SERDEV_OPEN, &nxpdev->tx_state);
-+		return err;
- 	}
-+	set_bit(BTNXPUART_SERDEV_OPEN, &nxpdev->tx_state);
-+
-+	if (!btnxpuart_has_power_control(nxpdev))
-+		return 0;
-+
-+	set_bit(BTNXPUART_FW_DOWNLOADING, &nxpdev->tx_state);
-+	err = btnxpuart_power_on(nxpdev);
-+	if (err)
-+		goto close_serdev;
-+
-+	err = reset_control_deassert(nxpdev->pdn);
-+	if (!err)
-+		return 0;
-+
-+	bt_dev_err(hdev, "Failed to deassert PDn: %d", err);
-+	btnxpuart_power_off(nxpdev);
-+close_serdev:
-+	clear_bit(BTNXPUART_SERDEV_OPEN, &nxpdev->tx_state);
-+	serdev_device_close(nxpdev->serdev);
-+	clear_bit(BTNXPUART_FW_DOWNLOADING, &nxpdev->tx_state);
- 	return err;
- }
- 
- static int btnxpuart_close(struct hci_dev *hdev)
- {
- 	struct btnxpuart_dev *nxpdev = hci_get_drvdata(hdev);
-+	struct ps_data *psdata = &nxpdev->psdata;
-+	bool power_control = btnxpuart_has_power_control(nxpdev);
-+	int err;
-+
-+	if (power_control) {
-+		disable_work_sync(&psdata->work);
-+		ps_control(hdev, PS_STATE_AWAKE);
-+		cancel_work_sync(&nxpdev->tx_work);
-+		clear_bit(BTNXPUART_TX_STATE_ACTIVE, &nxpdev->tx_state);
-+	}
- 
- 	serdev_device_close(nxpdev->serdev);
- 	skb_queue_purge(&nxpdev->txq);
-@@ -1724,7 +1843,18 @@ static int btnxpuart_close(struct hci_dev *hdev)
- 		nxpdev->rx_skb = NULL;
- 	}
- 	clear_bit(BTNXPUART_SERDEV_OPEN, &nxpdev->tx_state);
--	return 0;
-+	if (!power_control)
-+		return 0;
-+
-+	timer_delete_sync(&psdata->ps_timer);
-+	psdata->cur_psmode = PS_MODE_DISABLE;
-+	enable_work(&psdata->work);
-+	clear_bit(BTNXPUART_FW_DOWNLOADING, &nxpdev->tx_state);
-+
-+	err = reset_control_assert(nxpdev->pdn);
-+	if (err)
-+		bt_dev_err(hdev, "Failed to assert PDn: %d", err);
-+	return btnxpuart_power_off(nxpdev) ?: err;
- }
- 
- static int btnxpuart_flush(struct hci_dev *hdev)
-@@ -1868,6 +1998,7 @@ static int nxp_serdev_probe(struct serdev_device *serdev)
- 				 &nxpdev->fw_init_baudrate);
- 	if (!nxpdev->fw_init_baudrate)
- 		nxpdev->fw_init_baudrate = FW_INIT_BAUDRATE;
-+	nxpdev->current_baudrate = nxpdev->fw_init_baudrate;
- 
- 	device_property_read_u32(&nxpdev->serdev->dev, "max-speed",
- 				 &nxpdev->secondary_baudrate);
-@@ -1888,12 +2019,6 @@ static int nxp_serdev_probe(struct serdev_device *serdev)
- 	if (IS_ERR(nxpdev->pdn))
- 		return PTR_ERR(nxpdev->pdn);
- 
--	err = devm_regulator_get_enable(&serdev->dev, "vcc");
--	if (err) {
--		dev_err(&serdev->dev, "Failed to enable vcc regulator\n");
--		return err;
--	}
--
- 	if (nxp_m2_connector_is_available(&serdev->ctrl->dev)) {
- 		struct pwrseq_desc *pwrseq;
- 
-@@ -1902,10 +2027,17 @@ static int nxp_serdev_probe(struct serdev_device *serdev)
- 			return dev_err_probe(&serdev->dev, PTR_ERR(pwrseq),
- 					     "failed to get pwrseq\n");
- 
-+		/* The connector sequencer owns the M.2 supply rails. */
- 		nxpdev->pwrseq = pwrseq;
--		err = pwrseq_enable(pwrseq);
--		if (err)
--			goto err_pwrseq_put;
-+	} else {
-+		nxpdev->supply = devm_regulator_get_optional(&serdev->dev, "vcc");
-+		if (IS_ERR(nxpdev->supply)) {
-+			err = PTR_ERR(nxpdev->supply);
-+			if (err != -ENODEV)
-+				return dev_err_probe(&serdev->dev, err,
-+						     "Failed to get vcc regulator\n");
-+			nxpdev->supply = NULL;
-+		}
- 	}
- 
- 	/* Initialize and register HCI device */
-@@ -1916,7 +2048,8 @@ static int nxp_serdev_probe(struct serdev_device *serdev)
- 		goto err_pwrseq_put;
- 	}
- 
--	reset_control_deassert(nxpdev->pdn);
-+	if (!btnxpuart_has_power_control(nxpdev))
-+		reset_control_deassert(nxpdev->pdn);
- 
- 	nxpdev->hdev = hdev;
- 	nxpdev->hu.hdev = hdev;
-@@ -1944,6 +2077,9 @@ static int nxp_serdev_probe(struct serdev_device *serdev)
- 	if (bacmp(&ba, BDADDR_ANY))
- 		hci_set_quirk(hdev, HCI_QUIRK_USE_BDADDR_PROPERTY);
- 
-+	if (btnxpuart_has_power_control(nxpdev))
-+		hci_set_quirk(hdev, HCI_QUIRK_NON_PERSISTENT_SETUP);
-+
- 	err = ps_setup(hdev);
- 	if (err)
- 		goto probe_fail;
-@@ -1961,7 +2097,8 @@ static int nxp_serdev_probe(struct serdev_device *serdev)
- 	return 0;
- 
- probe_fail:
--	reset_control_assert(nxpdev->pdn);
-+	if (!btnxpuart_has_power_control(nxpdev))
-+		reset_control_assert(nxpdev->pdn);
- 	hci_free_dev(hdev);
- err_pwrseq_put:
- 	if (nxpdev->pwrseq)
-@@ -1974,12 +2111,12 @@ static void nxp_serdev_remove(struct serdev_device *serdev)
- 	struct btnxpuart_dev *nxpdev = serdev_device_get_drvdata(serdev);
- 	struct hci_dev *hdev = nxpdev->hdev;
- 
--	if (is_fw_downloading(nxpdev)) {
--		set_bit(BTNXPUART_FW_DOWNLOAD_ABORT, &nxpdev->tx_state);
--		clear_bit(BTNXPUART_FW_DOWNLOADING, &nxpdev->tx_state);
--		wake_up_interruptible(&nxpdev->check_boot_sign_wait_q);
--		wake_up_interruptible(&nxpdev->fw_dnld_done_wait_q);
--	} else {
-+	set_bit(BTNXPUART_FW_DOWNLOAD_ABORT, &nxpdev->tx_state);
-+	wake_up_interruptible(&nxpdev->check_boot_sign_wait_q);
-+	wake_up_interruptible(&nxpdev->fw_dnld_done_wait_q);
-+
-+	if (!is_fw_downloading(nxpdev) &&
-+	    test_bit(BTNXPUART_SERDEV_OPEN, &nxpdev->tx_state)) {
- 		/* Restore FW baudrate to fw_init_baudrate if changed.
- 		 * This will ensure FW baudrate is in sync with
- 		 * driver baudrate in case this driver is re-inserted.
-@@ -1992,9 +2129,12 @@ static void nxp_serdev_remove(struct serdev_device *serdev)
- 
- 	hci_unregister_dev(hdev);
- 	ps_cleanup(nxpdev);
--	reset_control_assert(nxpdev->pdn);
- 	if (nxpdev->pwrseq)
- 		pwrseq_put(nxpdev->pwrseq);
-+	else if (nxpdev->supply)
-+		btnxpuart_disable_supply(nxpdev);
-+	else
-+		reset_control_assert(nxpdev->pdn);
- 	hci_free_dev(hdev);
- }
- 
--- 
-2.34.1
-
+------------[ cut here ]------------
+le32_to_cpu(aed->lengthAllocDescs) != epos->offset - sizeof(struct allocExtDesc)
+WARNING: fs/udf/inode.c:2151 at __udf_add_aext+0x52b/0x6e0 fs/udf/inode.c:2150, CPU#0: syz-executor654/5675
+Modules linked in:
+CPU: 0 UID: 0 PID: 5675 Comm: syz-executor654 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+RIP: 0010:__udf_add_aext+0x52b/0x6e0 fs/udf/inode.c:2150
+Code: 81 c4 48 ff ff ff 4c 89 e6 e8 71 81 ee fe 31 c0 48 83 c4 28 5b 41 5c 41 5d 41 5e 41 5f 5d e9 4c 12 a4 08 cc e8 d6 f0 37 fe 90 <0f> 0b 90 e9 0d fc ff ff e8 c8 f0 37 fe 90 0f 0b 90 e9 5f fd ff ff
+RSP: 0018:ffffc9000cbcf4a0 EFLAGS: 00010293
+RAX: ffff88803eec4b80 RBX: dffffc0000000000 RCX: 0000000000000000
+RDX: 0000000000000000 RSI: 0000000000000009 RDI: 0000000000000008
+RBP: 1ffff92001979ecb R08: ffff88803eec4b80 R09: 0000000000000002
+R10: 0000000000000001 R11: 0000000000000000 R12: 0000000000000008
+R13: 0000000000000009 R14: ffffc9000cbcf650 R15: ffffc9000cbcf658
+FS:  0000555566add400(0000) GS:ffff88808a733000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 000055b62d4161f0 CR3: 000000003f5ed000 CR4: 0000000000352ef0
+Call Trace:
+ <TASK>
+ udf_add_aext fs/udf/inode.c:2208 [inline]
+ udf_insert_aext fs/udf/inode.c:2397 [inline]
+ udf_update_extents fs/udf/inode.c:1219 [inline]
+ inode_getblk fs/udf/inode.c:936 [inline]
+ udf_map_block+0x33f1/0x4240 fs/udf/inode.c:390
+ __udf_get_block+0x52/0x250 fs/udf/inode.c:474
+ __block_write_begin_int+0x6c1/0x1930 fs/buffer.c:2043
+ block_write_begin+0x8d/0x120 fs/buffer.c:2157
+ udf_write_begin+0x118/0x270 fs/udf/inode.c:257
+ generic_perform_write+0x359/0x9e0 mm/filemap.c:4426
+ udf_file_write_iter+0x2e8/0x6c0 fs/udf/file.c:112
+ new_sync_write fs/read_write.c:580 [inline]
+ vfs_write+0x612/0xba0 fs/read_write.c:672
+ ksys_pwrite64 fs/read_write.c:779 [inline]
+ __do_sys_pwrite64 fs/read_write.c:787 [inline]
+ __se_sys_pwrite64 fs/read_write.c:784 [inline]
+ __x64_sys_pwrite64+0x210/0x2c0 fs/read_write.c:784
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7fb77027c2b7
+Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
+RSP: 002b:00007ffc815f1c30 EFLAGS: 00000202 ORIG_RAX: 0000000000000012
+RAX: ffffffffffffffda RBX: 0000555566add400 RCX: 00007fb77027c2b7
+RDX: 0000000000000001 RSI: 00007ffc815f1c8f RDI: 0000000000000003
+RBP: 00007ffc815f1c90 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000003
+R13: 00007ffc815f1cd0 R14: 00007fb7702b8e06 R15: 00007fb7702b8e33
+ </TASK>
