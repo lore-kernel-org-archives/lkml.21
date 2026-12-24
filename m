@@ -1,55 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798080839;
-	b=Eyztg1f4Tt6jjkNXJ4oAxOwsqz6s3wW78gVn+SY5Rx1b66yCLVdTPu6GsR7zqIBbnB6g
-	 syPMRmQt4Ad8MQnvmz0hCaYigM4BHN4/og14ha6jkjamQwQkFUhPDOMQMaOuC1kes0rhT
-	 Jb5rDVLYSBcHuMSUlGPOipEXPRdud1D+Z9dplWDVCuTrqRIyocz8i8F4MPcwPZjfyLyFH
-	 CliVENokaKKRime5ivRYkSO/v6C4ekw6ktRlE/55m7LnOIGG0/nQGpbwCNp6iXcomzzdz
-	 V0olxvOA5kQmqrCSsOnDvsbpzR2AKIcjET1ioLGTvN/Pmd+qV+a0wLL0igmUN4EpRWQ==
+	t=1798081100;
+	b=LCneU4J0U6L7EHcUE9gi6FvbUceuxTClvWhNG+SfFUznJuMg1DqfiQGAv8u6mTMVrKGf
+	 yNe+I1H3Qxn8AEI8YA+3A7YKemiLlxk1y40ye9DrP5mbqQWy0g1W22hd6nh1HPuhN2DaE
+	 9j7RZDhd6MiZyGXwsXBfQzgvoLK7T1bP+9LLs1k84NSLJj2RM2iVlkQoEVll7W/H5Fntz
+	 NGjjEf/fMFLdI/GJVTjgeLFFjHXOqdLGf2MGIDiFa50mYctN4Rw64ogCf1x6BD0AfyNeI
+	 Fvs0UX3CaBjEUor2RpT6qFhkmP1QtqDmFVC8l/v4dyWOUA0Or/kzLceI256a8ef092w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798080839;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=mLCc1OMv/+kBIIRH0tDfP0lVaB8WBV1oK0HQPl5exkQ=;
-	b=RaGE3OZNMk1rm/WUzRMK4KVBCmlRvhwS0a6l1ppX1GLyiVZEI+lXqvjMgvip3JVrm7Lx
-	 ccN/AFOIvTu8wTng9bvzS4HXFH4t0OXnH74/JtAl1anJ6GUqBSipdMapfpTBvKh4e+l6o
-	 /kC+oX2uGZS4PRD/hsF8pfQNZIc0J5RpJ7JOYWJiVmveH3FME9jwXiW8RdKNx68PhqQcG
-	 YRlZPxc3lKyJp8cWo2TC88y3/NWUBu0pUafKdduSkN/fgWOoO2ljTSqddhU3wbUT+ZHfd
-	 xeRfagCbjcGQyMjynvlgrOWxg5lNWgsrbHEweifYoTmtIfZBvIhVc5PZFrN61oYG6eQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798081100;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=i4zVi2iWVkwYof1omWLsuinMSbl3Fsl+WnvTemiOpZ8=;
+	b=sNCye9ncK6aMLc2HH27orJdmh/EhOwBSDVlPwex/AdqVbbvIF9eir9oU99pOEc9gvQJe
+	 0ac8gqXWKEaNxdl9mvvcCFEwHmhSjK0fAL8rvkft5teUjsD7k6odovxyd0VUKjPw3JHDd
+	 23K7xctCoa8Zy6MYh4m/TXPHJPr02VHPSSCP82qq4Ej6FdkfDu0zmWVvRPNPDyLEaQgT8
+	 NMLTrly6vwdXvfrnnmlrcoCKoi+7QIB15PpR7D13k3V571nBDVcxxI3SGT3k6yzbk+6wG
+	 TYUsiKaOLtG8Hv+NbtNi95mGAafjpN7mbEXPy4cvXwpLP4SjCRSPNTu8LC/F0EHcGwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nGddU9Kf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=linux-foundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=Un+oCtBF;
+	arc=none smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA783606A333
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 02:53:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6D39606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 02:58:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6D39606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nGddU9Kf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F35B1F000D9
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 02:53:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798080839;
-	bh=mLCc1OMv/+kBIIRH0tDfP0lVaB8WBV1oK0HQPl5exkQ=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=nGddU9KfVyoaBwRXQmsngzxn6yqz4iJgZ1dJTNAfG5JMepTCdhR/qjxSd4YhHTj5U
-	 dyzBjyw+TKMZbWDxZMPAIdnCywjE48vpaeku1f6qj0r1WrasTeCWXSfwv2VQU+bEcP
-	 DCMm25xDVPlw10iXpp323PN1lkHJI/+fpMlzDVRf1VBfAAEaJyoFRm3x9IJ5N61jXV
-	 j9KAphc8A8jKa7QW0JrkouX4lFatoICQV1XkWO8nhpqYGmR9khpAoafqVmTDAowVbg
-	 /FojSxKQ8/DlqxwRMF0OJstGEM2spy8/IsENodc3zGBQVCtxsFtO98v9VDfur0nj8S
-	 Z4JHOOLHN5ijw==
-Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-95302c86c24so273596985a.0
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 18:53:59 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEgi0Wtr0p2zqkvdaWxsFeQNmMgBGXefMxlrT5XOdbdMn3zBJnvNnAdgQVJdAr+5zeuWi2z76IVq3QNItw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE4UNiHICW/S0H3vzHJhr90kfWZpBKaLqR4tEBMoMCM9DZQ2Ph7
-	lPh/W8xiLTgwGrxPNtHHwsqAGIHR26PrqEAP4+B3eyL/QKgFQf4/yp9Omd1DXro59xZi93Wjtuu
-	n2Bm84y/GGgn/TJGl76jaVmc0/BeA0KA=
-X-Received: by 2002:a05:620a:4623:b0:94a:4944:dbfd with SMTP id
- af79cd13be357-9562c5d205emr1539802585a.43.1798080838531; Wed, 23 Dec 2026
- 18:53:58 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=Un+oCtBF
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c5235be7be9so306912966b.2
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 18:58:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linux-foundation.org; s=google; t=1798081097; x=1798685897; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=i4zVi2iWVkwYof1omWLsuinMSbl3Fsl+WnvTemiOpZ8=;
+        b=Un+oCtBFTRwfTtnraPHJCB3/Ti1LsOvFcVYwKO+uSqyUAaR7lTJNy2rqHBWm5Zo/uj
+         S6Qz/EYmfLxmlFSChv+nKISWPqcL4Hz0tlofLuraTQPci+T1/8Xr9kpq32ExfeOerIcc
+         JjBIhvkJAovN3OhtNBHi/Fl8842+XRPD1UHCo=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798081097; x=1798685897;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=i4zVi2iWVkwYof1omWLsuinMSbl3Fsl+WnvTemiOpZ8=;
+        b=qcwVCch72taHWBbga+9kQkpTIOJ8pvPv7pxFWrMIm5CxBswYLAdqEa/SLPCYIfl0ao
+         g1nBbampEXInqqPuByz5DLAcHhUdI7otMKLWrpavxMbV0LMtdfo2DK0r5NHi3EBHMs2A
+         PrcWZikBNRS6h/6TQcMZZDGqouFLGa4979O1C/j9P5vdj8+W67Wu9wOhc+P75UYANB7S
+         D7+yLndSs6pdHsfICyFOE3O16jGM/To15eP+nl5RQgQcNbrhyuZDMNYbS0Oh8Qkg2J1k
+         fGBd4BfqLRW107A+UGoxlizIrEX3WNDFuONbT3TZafytXkQ32fOb1a/Wwwm8iQ7Yvn5e
+         JQ+g==
+X-Forwarded-Encrypted: i=1; AL+hErEM2eBRRSeYCKcqsjS+bbMjs9vCMY7U3+eQ2EOv9Fw7UW83jvmrLI4PysMb49Ud9JcDmhxRCqQ02TM5N3o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHOHD0ZPMEelctsh3wAa1apEaly+6YJj/0xKGrylO/yVX2iVNin
+	8lVHhlM15rvwe7wcoPpN8JPsZizqkFPYM8zmZfoEnDTi0q8Vz66YIh19USYHeSKGd6tpP8DEf49
+	eBCiewmA=
+X-Gm-Gg: AZFdTZcLqnhe6pCIq7R97r3/Ct+ygn3yFiOvPMtNVUnVHRAF4DReMZ7A7BtNqlbqal3
+	cO3UltgTpmJZgLyzyxQQMVJ+TS40xSSvfZqmS3T7KbAt8/HCKBXTnEkw0byUIyDW87bu9GY5n5/
+	/enc+z9Es0uxyKDddiJ8Xj9X8y5ocmFyOWbMnH4CaatDFYDkh43/zd0884e6mrnsdk4BTcWFb3y
+	rtp2HrAUIYDn3UK1RGA3mnHW5nYh7po3Vep87/+gZWgUQu5NAmAoFhsOk+DbtFff1ZVQpUyhdys
+	/gU7UcMobCbCUNQsbyzteYxjiav1t/0NqTeu1AxNzMdLie4l1zBbrUjW+4IEqdG0MyNe65iOu8/
+	1gHOxkIwBhGJeSJLgbzCdChaNeT2+ccOPz86TgMuEBx36wI6IhipN46e8xwloCWFooDu4TMOiY6
+	niIugpvzfBNA3XWLBu7lGbOOPDNMJXl8t7R2ejS0jf7uKsQ1LsvIsUHjgDahgdg6H2VxEUfFI8+
+	W+YnBw23hXUVsWgsoE7cpcDjGlVe+bNr/suO2CAGzgkjwyCSS9T//DF8s2IQLGbxy9TZjAzlQyH
+	zsuw9u0vwE0DShaliQ6dw1VVeR0kZn0qNu6UPZv7mOrmiduZoAu34ht5frjGqUxKEYK8bVBuJH7
+	e2ZUqr1pUKpGl28WbgPFF09+idg==
+X-Received: by 2002:a17:907:728b:b0:c42:82ac:b6a9 with SMTP id a640c23a62f3a-c59ea829566mr460556866b.29.1798081097196;
+        Wed, 23 Dec 2026 18:58:17 -0800 (PST)
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com. [209.85.208.48])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5ca76bsm381172766b.19.2026.12.23.18.58.16
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 23 Dec 2026 18:58:16 -0800 (PST)
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fffso2830009a12.3
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 18:58:16 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEKaowLc3k7YSLrv7ZWUR93Ra5LYGaFCfPLpwkUykOXXMyLDPK8bUNZvipOL/gNwURZKHKkDYWqKIbd6Tc=@vger.kernel.org
+X-Received: by 2002:a05:6402:5517:b0:6d6:17eb:9b11 with SMTP id
+ 4fb4d7f45d1cf-6d617eb9e6cmr390508a12.8.1798081096539; Wed, 23 Dec 2026
+ 18:58:16 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,164 +94,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217120221.4124777-1-hanchuanhua802@gmail.com>
- <9afaa6b5-851f-4df9-960c-7499ec84f885@kernel.org> <ayPzHjoPXMe8kEgT@KASONG-MC4>
- <CAJuCfpHYp0=KYgfjCxKcbMm3S8XWyP_G3sJq=02xEswGSd1b2Q@mail.gmail.com>
- <CAD0eUrZVEPfJ3sfyP3Oy=p8_d8w3txCMoodZ9a9R45wsZHbnrA@mail.gmail.com>
- <CAGsJ_4z41WvGm-pjAKqeK4YLmycsuh=qaHpi8vBdAQX5r28FSg@mail.gmail.com> <CAJuCfpHiLkNK6-SpmK4d8REef9Txj+1apzGGXcF2ONu-Q9VMSg@mail.gmail.com>
-In-Reply-To: <CAJuCfpHiLkNK6-SpmK4d8REef9Txj+1apzGGXcF2ONu-Q9VMSg@mail.gmail.com>
-From: Barry Song <baohua@kernel.org>
-Date: Thu, 24 Dec 2026 10:53:47 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4zyMcy2Hw4gpKyFp1KHxNGQt0qeuTJyCx6xjDWmaKd+tg@mail.gmail.com>
-X-Gm-Features: Aa3M54pKBkyRkGCBTKeblK_yY09bUEaWTMntQexDTGCU42kC1otqIHP_L0myssI
-Message-ID: <CAGsJ_4zyMcy2Hw4gpKyFp1KHxNGQt0qeuTJyCx6xjDWmaKd+tg@mail.gmail.com>
-Subject: Re: [RFC PATCH v2 0/4] mm/mglru: walk page tables under per-VMA locks
-To: Suren Baghdasaryan <surenb@google.com>
-Cc: Chuanhua Han <hanchuanhua802@gmail.com>, Kairui Song <ryncsn@gmail.com>, 
-	"David Hildenbrand (Arm)" <david@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
-	Chuanhua Han <hanchuanhua@xiaomi.com>, Lorenzo Stoakes <ljs@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Kairui Song <kasong@tencent.com>, 
-	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Wei Xu <weixugc@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Michal Hocko <mhocko@kernel.org>, 
-	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Matthew Wilcox <willy@infradead.org>, Yu Zhao <yuzhao@google.com>, 
-	Kalesh Singh <kaleshsingh@google.com>, Hugh Dickins <hughd@google.com>, 
-	Ridong Chen <ridong.chen@linux.dev>, Zicheng Wang <wangzicheng@honor.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org, 
+References: <ayPFFdcwOgrNBjrV@x1g10>
+In-Reply-To: <ayPFFdcwOgrNBjrV@x1g10>
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Wed, 23 Dec 2026 18:58:00 -0800
+X-Gmail-Original-Message-ID: <CAHk-=wgfwy8aQkYnffQV6U2TeYxwQ=L36Y-BJXO_omUjP2igyg@mail.gmail.com>
+X-Gm-Features: Aa3M54qr9ZcpXYsImB3koR6j44tb6ggzZbmZ75Ldp09CPbbjZJhcWwmjzfc3s3E
+Message-ID: <CAHk-=wgfwy8aQkYnffQV6U2TeYxwQ=L36Y-BJXO_omUjP2igyg@mail.gmail.com>
+Subject: Re: [GIT PULL] clk changes for the v7.5 merge window
+To: Brian Masney <masneyb@kernel.org>
+Cc: Stephen Boyd <sboyd@kernel.org>, Jerome Brunet <jbrunet@baylibre.com>, linux-clk@vger.kernel.org, 
 	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 24, 2026 at 7:59=E2=80=AFAM Suren Baghdasaryan <surenb@google.c=
-om> wrote:
+On Thu, 17 Dec 2026 at 03:19, Brian Masney <masneyb@kernel.org> wrote:
 >
-> On Wed, Dec 23, 2026 at 3:42=E2=80=AFPM Barry Song <baohua@kernel.org> wr=
-ote:
-> >
-> > On Wed, Dec 23, 2026 at 8:40=E2=80=AFPM Chuanhua Han <hanchuanhua802@gm=
-ail.com> wrote:
-> > >
-> > [...]
-> > >
-> > > >
-> > > > Another detail that seems very fragile in this series is walking th=
-e
-> > > > VMA tree while dropping mm_users. AFAIK we never walk the VMA tree
-> > > > this way anywhere else and I think that conceptually doing this is
-> > > > wrong. You explain why it is safe today with regards to exit_mmap()
-> > > > path but this sounds like a side-effect of the current implementati=
-on
-> > > > and could easily break.
-> > >
-> > > I don't want to keep relying on that ordering in exit_mmap() either.
-> > > mm_users was dropped early because of commit d14514c66cb9 ("mm/vmscan=
-:
-> > > prevent MGLRU reclaim from pinning address space"): a walker preempte=
-d
-> > > in the middle of an mm shouldn't hold up exit_mmap() of a killed
-> > > process, and pinning mm_users for a whole round brings that back. The
-> > > current way avoids it by keeping the tree alive through a locked VMA,
-> > > but Sashiko already found a data race there: exit_mmap() clears
-> > > MT_FLAGS_USE_RCU in mt_clear_in_rcu() before free_pgtables() waits fo=
-r
-> > > walk->locked_vma, so a later RCU lookup can race on mm->mm_mt.ma_flag=
-s.
-> > >
-> > > Both ways have a cost. I'd rather not go back to pinning mm_users for
-> > > the whole round, so if there is another way to keep the tree valid,
-> > > that would be better. Otherwise, would pinning it for the round be
-> > > acceptable? I'll rework this once we agree.
-> >
-> > I guess we could do two things here:
-> >
-> > 1. Pin mm_users for each round rather than the entire mm walk.
-> > 2. Check if the mm is going away while scanning PTEs and stop aging
-> >    early.
-> >
-> > We already do something similar in reclaim:
-> >
-> > https://lore.kernel.org/all/20240710083641.546-1-justinjiang@vivo.com/
-> >
-> > It checks mm_users and check_stable_address_space() to avoid
-> > reclaiming anon folios that are about to be freed.
-> >
-> > MMF_UNSTABLE is set quite late in __oom_reap_task_mm().
+>   https://git.kernel.org/pub/scm/linux/kernel/git/clk/linux.git tags/clk-for-linux-v7.5-rc1
 >
-> Why do you think it's late? MMF_UNSTABLE is set at the beginning of
-> __oom_reap_task_mm(), before walking the VMA tree and zapping VMA
-> ranges. So, effectively before the address space is freed. What did I
-> miss?
->
+> for you to fetch changes up to b16947c0b2ff451ae8071dba0707be23cb2427c7:
 
-I meant late relative to when the process is killed or starts
-exiting, not when its address space is freed.
+So this has been merged, but it hasn't gotten a pr-tracker-bot reply
+because that tag was changed without notifying me and updating the
+pull request. The commit you claim was the "up to" is not the commit
+the tag contains.
 
-There can be a window between sending SIGKILL and calling
-process_mrelease() in the LMKD case. Also, a process exiting
-normally or killed by a regular SIGKILL may never go through
-__oom_reap_task_mm() at all.
+Don't do that.
 
-I was thinking that the aging walker could detect these cases and
-drop its mm_users reference as early as possible, though latency
-may not be as critical here as in the LMKD case.
+I checked, and the tag that I merged did *mostly* match what I pulled.
+I say "mostly", because there was an extra merge in there of yours and
+some minor commits that came in that way.
 
-Also your commit d14514c66cb97 says:
+So the changes weren't substantive, but they were *annoying*. You made
+me do extra work just to check.
 
-"
-This also prevents mm reapers
-    (both in-kernel oom-reaper and userspace process_mrelease()) from doing
-    their job during MGLRU scan because they check task_will_free_mem() whi=
-ch
-    will yield negative result due to the elevated mm->mm_users.
-"
+In other words - when you change a tag, LET ME KNOW. Don't just
+silently change the tag to update it.
 
-But is that really the case? We can still return true after the
-for_each_process() loop below, can't we?
+It annoys me, and it breaks the pr-tracker bot.
 
-        if (atomic_read(&mm->mm_users) <=3D 1)
-                return true;
+Don't do this again. Next time I'll just start ignoring the pull
+requests from you entirely as being something I can't rely on and that
+I simply won't bother with.
 
-        /*
-         * Make sure that all tasks which share the mm with the given tasks
-         * are dying as well to make sure that a) nobody pins its mm and
-         * b) the task is also reapable by the oom reaper.
-         */
-        rcu_read_lock();
-        for_each_process(p) {
-                if (!process_shares_mm(p, mm))
-                        continue;
-                if (same_thread_group(task, p))
-                        continue;
-                ret =3D __task_will_free_mem(p);
-                if (!ret)
-                        break;
-        }
-        rcu_read_unlock();
-
-
-I disabled the fast path below and found that process_mrelease()
-still works after sending SIGKILL:
-
-@@ -881,8 +882,10 @@ static bool task_will_free_mem(struct task_struct *tas=
-k)
-        if (mm_flags_test(MMF_OOM_SKIP, mm))
-                return false;
-
-+#if 0
-        if (atomic_read(&mm->mm_users) <=3D 1)
-                return true;
-+#endif
-
-        /*
-         * Make sure that all tasks which share the mm with the given tasks
-
-So if check_stable_address_space(mm) covers most of the cases we
-care about in production, I'd be more than happy to go with the
-simpler solution.
-
-Thanks,
-Barry
+              Linus
