@@ -1,91 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798112081;
-	b=RRBZMkSwkGE78BLaeo8K5KFkV1K8ezfVMkYwMg5zaBVrc7I35Z65TcRrL6aaKRPrOCY7
-	 8P36w0/ncBfP+A3btkPhLFynJ44A8hL2yFU1ldiq22Lv3T2iTePFIiIiV5z1hr7YDUN2T
-	 VWrvf8BZJiNWxSU9CjSwpezdB+s64m4sCC7G9UvTOzs/voHTT2Odv9kgNxO6DPgF4frZQ
-	 QlZ3CFK+p9l80bEp68YjgPIDB9Mbswe6BT5Jij1euDjthQmTTrZN+1SANTnv6/IKiFAxH
-	 a4gtNnROxd4Tn8MPQN8FCHyeLDLieYt2xlyo6+fU9HdYa4qZcsIURBaj9bW9FMH7UOQ==
+	t=1798112085;
+	b=N+q3pMm9gKuCN38M+eFK0UcTvvAB+PuCokUTSb2ywXtoygQ8NRPN3Jzr+GX+sr7/m3Rf
+	 e3Hext4QX2bTwSqqUowFT0wogqOAsxTA/D2QR2pttQ55cfM1xR4a5oPyGjzmkxnt21tWI
+	 oaXsVUSOK6r8+otN8VeSV+rYREMn9ddq3Y5ZJbjvKQHHWr0sDI7cboLNoBpku2g6zaXe+
+	 i17XOFWy338LonQKWn6OOkP5w3o2m8/5OENOr5+BzGSZiGMtfgIoEDEJbGtgECJjMxBkX
+	 v6GPhgvcrlkkZ7sXDPHsTnIOx8h2jphT/ZKPYwjpuMrekQkSSS+0KM5N+ZmFiVdcBzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798112081;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Subject:From:To:Cc:Date:Message-ID;
-	bh=2LC6TTooKlHi3nKT43E03mCPSyP8OE5OkCaivvfmv1U=;
-	b=lAVNIZKAhdhaQKnfgGolXyii0WGWJXkXCQ/iOmltdJqIkOSpIFOcfmE/2b69tBoCevXX
-	 4kZxD9apkPocpiIB71U7652TZkzCtK6ieXwieu6JYWEggaQhO7DxW3d3g5nAE1q8aKcK0
-	 wyeUzS3gwnDpWmSXoW3ebv1Z3vNKH6FaroI1TXJzSqi2j7Q6bJHeizjF0PLDW+2k2qBUE
-	 DxIzm+w/AXXkYiIHDNta78SWLc9uOAWD56NuqLXU8kt0m/ORXmhs0J7PxHULqKGp8pcTi
-	 T6/S7Ux2UjCqQzKEOOgwvecs4WAMa46UWV2+WqeVLz8nH7fXMOMLcgsN0bmpqMXHTGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798112085;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=M3LNxfiewdD6jdrUfKHcqRlGokoFC3TPlpXK+i9h6jE=;
+	b=ilanC5ROTA4YvJpiV8qRG5HsjtEmhx/qcZoP2Mjhipl+bh0SmjsTGst5L7qz/4JI9bmU
+	 7Az1lGGt3miWOaK2vL8ox04dihI2+7N7qmvahjxSidVyC+Z7ZYDidjwpPcRfhMtOZTp1h
+	 8xESW4mghCmdZQlPdB25BKB0oEk7S6j6KxAWI/ZJyfKOdlhcN/J3/GjX3Hpnh20sZBrk0
+	 uGKppdEDivpzE4WUzl7Pvapcyww4skcbIXFImP6xSkUaJx1W++DCfYJ4Q+/RSboeMevnd
+	 ckW+6wzFbu368YcFSUfuiKtAb/uLzE1EAAKxH+32JyqSlwMFABSbgqfcXPhJjZKvZFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lqy8EjU9;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.139
+Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6412A606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:34:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6412A606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lqy8EjU9
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3bb812cb6deso1250877a91.2
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 03:34:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798112081; x=1798716881; darn=vger.kernel.org;
-        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2LC6TTooKlHi3nKT43E03mCPSyP8OE5OkCaivvfmv1U=;
-        b=Lqy8EjU97F7EMe4KCQPoo9kflmwKz4r2GYnwEbtu3jdZvD4JlGIy9Rfm05kXzLExW/
-         BQVHWr2HUDc4LV5B+4O9aAill2ldTgCGLSV2NX7GV/hfESJsbIm4W+vV+cAAb97quMZU
-         BKMelYWy8X8Dtt/XAWTzsKa0zi8LDmpTVL3BrL5v4kSvCLVyTDsGb12lNZDDgfxecoQU
-         24oVzF4ykL1W5W69+NC9MN/iLMnfV9PT6WhDlrMLh5im4ITO22TR7Fx8kSt8uFHxpfiO
-         3WCBPFPZtFvQFHpM28Bsg1kh82irY3GxLOVom7lXglwu1OEjv51JeGpe9gFANEEofBlY
-         y1dg==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F693606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:34:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F693606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo2-f11.google.com with SMTP id 46e09a7af769-863208c7496so1041007a34.0
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 03:34:44 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798112081; x=1798716881;
-        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2LC6TTooKlHi3nKT43E03mCPSyP8OE5OkCaivvfmv1U=;
-        b=JSsUSETMdZHAhWAe1Tg7egfz3V1ezX4TEBlXBCueqXP5napl20eOlzGL3ZNfBSIKbs
-         IoJcNP1IZH+Pz0bA1XUCEZkCx+4OvvQdTFHOgAuKB3VfPlNgNoA/EuV/GE05MMznmsBa
-         aatu0I4t947RrU9LS7M8jHm6pHngQ4USK4vYjjpK7EpitL71BO+fNqw+hISGcfkKueZi
-         v8+ZGAugKSRXvKasI1AGckI6ghoGpfpLlszU/mteNNK0rBssdXO6TLc+DKUztrUXfh/U
-         ZMscKzrA3DbHgAZVYPpOzbVsmrvDb+ey+uiSDqSpbew1FKEs6+lmBVnQl4qtWgmg+5RR
-         2yLg==
-X-Forwarded-Encrypted: i=1; AL+hErEP5c5bQw/jvyWzNO7I7J1k9n0C1lnKNjtIkcvdVDYOF4R0/lx6/oBmYJuoSlSig6YxA3YWo+CpTIee/VY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEmB9rXiVVcXwJOGMrJTS6KcMm+iekJidQYwTeUdRFZghgfsoYu
-	K6Bze5dbkihOiUcS9Bgd5X/3kG1ygM28DFPgKWTjwXuxuKOLoKQdXAFW
-X-Gm-Gg: AZFdTZfpPbFQdM0ZpZnGDFW8C7M0A+nl3Q+2Z5T77Ew8DlLP7z6gneoaSdhEGQX+p3H
-	pTj/hFQtt6TiGEj4DSguHbTTfkiwA3Mv3UnEbDUnhc/OZiPe5FvkR/JIqc/ehtTaAKV9ovYYVdh
-	3iWcfDrrePEHQFsTinLkETbiTfSlMcCzg5LG+2i7hpmvVQF3rt82tVpBpnPXJtahv6hv3qc/S1U
-	9wh7A+P2B7u4DLQeIjyLbU/PFHyaDzrVI0IefNRH3OztdzVzO2/QVv+GBHParJOxdbJxha06b8S
-	T+yz9hbqO/Cfjv0d3TfBfQPVHYNJVdVb+I8kcCFFA5RWIxaA3LxsTnrWEGlkxMvEj2dPn3SbcgZ
-	qsKUogHvzenEWwJPxtBWrKrSPbaB+fI+9+ufgqjjnnXiHqTQCedVSDsziypRlWOSFH4NtpQInre
-	Rg2hhw1BqT3uPMUR72S47VhStZ1fxYbig8sweofkF5XKNFhIqAlDc4/4kr+KpXIP+bZS9QQrjJP
-	pjW1KjPfVMZkvzseQdGjCPoTyRKjt3IXPeILqCH2wdWFO0ZZOJIOiKiyF37F1WOIlLJoj6trhkw
-	sfgwBAKcG+sA0tsRWWefKWULjCI92B1Qtd3crEXthocl7SpdOcg42h77j1uYg04=
-X-Received: by 2002:a17:90b:48:b0:3bb:ac6f:48bc with SMTP id 98e67ed59e1d1-3bbbae070c2mr6320855a91.0.1798112080617;
-        Thu, 24 Dec 2026 03:34:40 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3ba0f1dd4a6sm26092905a91.10.2026.12.24.03.34.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 03:34:39 -0800 (PST)
-Subject: [PATCH] i2c: microchip-corei2c: reset the controller after a transfer
- timeout
-From: Alex Guo <alexguo1023@gmail.com>
-To: Conor Dooley <conor.dooley@microchip.com>,
- Valentina Fernandez <valentina.fernandezalanis@microchip.com>,
- Daire McNamara <daire.mcnamara@microchip.com>,
- Andi Shyti <andi.shyti@kernel.org>
-Cc: linux-riscv@lists.infradead.org, linux-i2c@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Thu, 24 Dec 2026 11:34:33 +0000
-Message-ID: <179811207303.3892554.12145876467182055640@gmail.com>
+        d=1e100.net; s=20260707; t=1798112084; x=1798716884;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=M3LNxfiewdD6jdrUfKHcqRlGokoFC3TPlpXK+i9h6jE=;
+        b=icUqTmF8CslUPJkx8qDjnYzGrQrKkaz5Px5FoGjdLWZ2+uSsaZ03B4XWVJczozL08Q
+         Jy0qafDeuEHUHAnWFX+AorHCalcYyn5+zgjb4gWDzWCGOWCHQxJ86tatpODhW3GglBto
+         ybEtWZqcc6hjSlmiDS6VeNQl/r3OxN2VzA8+a87RJwbTwzTMxIzgAt4UVD1JA4eSX+Jy
+         apZNF2eJeuVu/nk+AJXOA+bGFv/g3X5Z4wa5X6ZIBQB8zEwodnjXFSkVZDoNPlBmlpEW
+         OSyXMZ4d9YlrMGjJGu7S+XTooipgT0mg1OX72MW7KSG8BKj5nTfgsemfc4XEEiV9bqip
+         kKPg==
+X-Forwarded-Encrypted: i=1; AL+hErGm0/rfwOMXz/UYC3QXhiZ1kr6D/qioyzClyo0xu/J+r523egupkYgc5W+pDv4W1BtI39rqaPcupR4DoZc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGhrP+0ZuMOYkWhwbFj2Kpir6uWKf2uCoPJ52qtv7qnXy8XKcQr
+	Zkjf06BgXsKOsMqTv9JQySUj8KNSAobChxj6AZj2XmS4JlOOyUJ0iw8GDN9mqmGbu5F/mVhUEu1
+	ObEQhPla5kEPEjdxYK80xHpkiWkxF8GhRiWVCaz3Ede6lX09ekq0bcCWkdgg=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,65 +57,137 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-Received: by 2002:a05:6808:5395:b0:588:840a:e3c8 with SMTP id
+ 5614622812f47-5899a49810dmr7730555b6e.4.1798112084065; Thu, 24 Dec 2026
+ 03:34:44 -0800 (PST)
+Date: Thu, 24 Dec 2026 03:34:44 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2d0354.814921c8.554b7.0003.GAE@google.com>
+Subject: [syzbot] [nilfs?] WARNING in nilfs_btree_assign (4)
+From: syzbot <syzbot+fe82ed06173461b15f1f@syzkaller.appspotmail.com>
+To: akpm@linux-foundation.org, konishi.ryusuke@gmail.com, 
+	konishi.ryusuke@lab.ntt.co.jp, linux-kernel@vger.kernel.org, 
+	linux-nilfs@vger.kernel.org, sato.koji@lab.ntt.co.jp, slava@dubeyko.com, 
+	syzkaller-bugs@googlegroups.com, torvalds@linux-foundation.org
+Content-Type: text/plain; charset="UTF-8"
 
-mchp_corei2c_xfer() sets CTRL_STA to start a transfer and then waits
-for the ISR to complete it. If the wait times out, the function just
-returns -ETIMEDOUT. No STOP is generated and the controller is not
-reset, so it stays in the state of the aborted transfer.
+Hello,
 
-The ISR ignores STATUS_BUS_ERROR (0x00) and STATUS_S_SCL_LOW_TIMEOUT
-(0xD8) in its default case, so a bus error caused by noise or a slave
-holding SCL low leads exactly to this timeout. The next transfer only
-sets ENS1 and STA again on a controller that is still stuck, so it can
-fail as well, and SCL/SDA may stay held low.
+syzbot found the following issue on:
 
-Reset the controller (clear and set ENS1) on timeout, which aborts the
-transfer and releases the bus, as the driver already does at probe time.
+HEAD commit:    204d9a62039b Merge tag 'liveupdate-v7.5-rc1' of git://git...
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=158c4f73580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=b16324d7008ca785
+dashboard link: https://syzkaller.appspot.com/bug?extid=fe82ed06173461b15f1f
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=167897b5580000
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=10004583580000
 
-Fixes: 64a6f1c4987e ("i2c: add support for microchip fpga i2c controllers")
-Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+Downloadable assets:
+disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-204d9a62.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/0b3d27d36c59/vmlinux-204d9a62.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/d36839cd6cdf/bzImage-204d9a62.xz
+mounted in repro: https://storage.googleapis.com/syzbot-assets/9f67cb72e3ae/mount_0.gz
+
+The issue was bisected by AI to:
+
+commit 17c76b0104e4a6513983777e1a17e0297a12b0c4
+Author: Koji Sato <sato.koji@lab.ntt.co.jp>
+Date:   Tue Apr 7 02:01:24 2009 +0000
+
+    nilfs2: B-tree based block mapping
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=ad26714c-77f6-4013-9050-1f3b29161e0e
+
+AI-generated root cause summary:
+On a corrupted NILFS2 filesystem, a non-root B-tree node P (level >= 1) can pass
+nilfs_btree_node_broken() (which only checks local header fields and intra-node
+key ordering) while its first key P->key[0] does not match the key stored for P
+in its parent node. In nilfs_segctor_scan_file(),
+nilfs_lookup_dirty_node_buffers() runs before collect_data/collect_node invoke
+nilfs_btree_propagate(), so when propagating a dirty child marks a previously
+clean ancestor node P dirty, P bypasses nilfs_btree_propagate() (which converts
+-ENOENT to -EINVAL) and is collected directly into sb_payload_buffers by
+nilfs_bmap_lookup_dirty_buffers(). Subsequently, nilfs_btree_assign() looks up P
+using P->key[0] at level + 1, causing nilfs_btree_do_lookup() to return -ENOENT
+and triggering WARN_ON(ret == -ENOENT) at fs/nilfs2/btree.c:2340 instead of
+reporting B-tree corruption (-EINVAL).
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=fe82ed06173461b15f1f
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+fe82ed06173461b15f1f@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 17c76b0104e4 ("nilfs2: B-tree based block mapping")
+
+NILFS (loop0): nilfs_sufile_do_free: segment 9 is already clean
+------------[ cut here ]------------
+ret == -ENOENT
+WARNING: fs/nilfs2/btree.c:2362 at nilfs_btree_assign+0xa97/0xcf0 fs/nilfs2/btree.c:2362, CPU#0: syz.0.20/5837
+Modules linked in:
+CPU: 0 UID: 0 PID: 5837 Comm: syz.0.20 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+RIP: 0010:nilfs_btree_assign+0xa97/0xcf0 fs/nilfs2/btree.c:2362
+Code: 8d 65 d8 5b 41 5c 41 5d 41 5e 41 5f 5d e9 01 69 32 08 cc e8 8b 47 c6 fd 49 bf 00 00 00 00 00 fc ff df eb 9f e8 7a 47 c6 fd 90 <0f> 0b 90 41 be fe ff ff ff 49 bf 00 00 00 00 00 fc ff df eb 84 e8
+RSP: 0018:ffffc9000d497080 EFLAGS: 00010293
+RAX: ffff88803f76cb80 RBX: ffff8880591fd230 RCX: 0000000000000000
+RDX: ffff88803f76cb80 RSI: 00000000fffffffe RDI: 00000000fffffffe
+RBP: ffffc9000d4971b8 R08: ffff88804518fd27 R09: 1ffff11008a31fa4
+R10: dffffc0000000000 R11: ffffed1008a31fa5 R12: 1ffff92001a92e20
+R13: ffffc9000d497560 R14: 00000000fffffffe R15: 0000000000000001
+FS:  00007fbe147dd6c0(0000) GS:ffff88808a733000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 000055c233996138 CR3: 000000004380f000 CR4: 0000000000352ef0
+Call Trace:
+ <TASK>
+ nilfs_bmap_assign+0x8c/0x160 fs/nilfs2/bmap.c:381
+ nilfs_segctor_update_payload_blocknr fs/nilfs2/segment.c:1675 [inline]
+ nilfs_segctor_assign fs/nilfs2/segment.c:1709 [inline]
+ nilfs_segctor_do_construct+0x4396/0x80e0 fs/nilfs2/segment.c:2210
+ nilfs_segctor_construct+0x170/0x690 fs/nilfs2/segment.c:2539
+ nilfs_clean_segments+0x6ab/0x1010 fs/nilfs2/segment.c:2651
+ nilfs_ioctl_clean_segments fs/nilfs2/ioctl.c:904 [inline]
+ nilfs_ioctl+0x2655/0x27b0 fs/nilfs2/ioctl.c:1338
+ vfs_ioctl fs/ioctl.c:52 [inline]
+ __do_sys_ioctl fs/ioctl.c:604 [inline]
+ __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7fbe151a9c99
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007fbe147dd028 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+RAX: ffffffffffffffda RBX: 00007fbe15436098 RCX: 00007fbe151a9c99
+RDX: 0000200000001a00 RSI: 0000000040786e88 RDI: 0000000000000005
+RBP: 00007fbe1523d203 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fbe15436130 R14: 00007fbe15436098 R15: 00007ffdb69fa188
+ </TASK>
+
+
 ---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-    Similar fixes:
-    - fee465150b45 ("i2c: aspeed: Reset the i2c controller when timeout
-      occurs"): reset the controller on the transfer timeout path.
-    - f8160d3b35fc ("i2c: ocores: generate stop condition after timeout in
-      polling mode"): timeout path left SCL low and blocked the bus.
-    - 98f2e9e6d6f9 ("i2c: iproc: reset bus after timeout if START_BUSY is
-      stuck"): subsequent transfers failed after one timeout until reset.
-    
-    Build: Compile-tested with x86_64 allmodconfig: drivers/i2c/busses/i2c-microchip-corei2c.c.
-    
-    How it was found: by an LLM-based static analysis tool that starts from
-    existing bug fixes and looks for other code with a similar bug pattern,
-    then confirmed by reading the code. It has not been reproduced at
-    runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
-    hardware.
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
- drivers/i2c/busses/i2c-microchip-corei2c.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
-diff --git a/drivers/i2c/busses/i2c-microchip-corei2c.c b/drivers/i2c/busses/i2c-microchip-corei2c.c
-index e5fa28f20228..110b95a6aa2a 100644
---- a/drivers/i2c/busses/i2c-microchip-corei2c.c
-+++ b/drivers/i2c/busses/i2c-microchip-corei2c.c
-@@ -412,8 +412,15 @@ static int mchp_corei2c_xfer(struct i2c_adapter *adap, struct i2c_msg *msgs,
- 
- 	time_left = wait_for_completion_timeout(&idev->msg_complete,
- 						idev->adapter.timeout);
--	if (!time_left)
-+	if (!time_left) {
-+		/*
-+		 * The transfer is stuck, e.g. after a bus error or an SCL low
-+		 * timeout. Reset the controller so that it releases the bus
-+		 * and the next transfer starts from a clean state.
-+		 */
-+		mchp_corei2c_reset(idev);
- 		return -ETIMEDOUT;
-+	}
- 
- 	if (idev->msg_err)
- 		return idev->msg_err;
--- 
-2.43.0
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
 
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
