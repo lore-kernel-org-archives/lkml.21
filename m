@@ -1,101 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798112529;
-	b=3ZAu4C9LHdzlbcIogb/IM1ShLBXnIzzDSNSTq/eW7jHK6eJ0RvtMTdTMy9POsA79deVw
-	 ojWolz/wEGJUW8CPnUT9HsGy2RrJms0pncPc5TM4mxIfoGAeeExA5QegRZj/azy6t4phk
-	 hOzfedQ01ZPUL39uud4Fv619CVXWbjwWdJYSo8z7L0RhW3vQG9vscNVkrmBTLftaJWz/i
-	 qrOLnZ0UDhpIft4ITL4BmOXwG3E++J7blUZRoBx7JHZCYV2iC9u7XDYdGk951lGuhiTx4
-	 Q7LZwi58wQJPkZZrDqUXNIyAPBFsT87vDft3g2gmyK1kwlrZIB66d6bKdpLWLMTOw9g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798112529;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798112537;
+	b=Os/XRKh2FzXWDUbad1cC433eHObkOn50w51WQVppNWfM8wegikfEMN3tlS7xIx5Yh1OV
+	 sCrLTUVvnBOu5suMQsBuBkG+iV1UGjqKVKFCgjt6LxQ/mlfgLdwaleX4kEG6i12KHN1/8
+	 KHhOC0tIDePx3NDjw9zV2y8Mgx/krhsaXKfwsuHebxviM0wfS2y+/3Rxwa43CbiJgFJ4/
+	 C/faiht9d4UozWQ86b4luXXCmW0QYeTmmXZdGE51KhZG2KrX96JNmttZ/ifk2zfFcim2N
+	 yODT74/9Mq0qXHJAX6DyA0n5rMSSP0YenKnVh+K4asjsuT/PuRNlseAc90AM7RfVeSA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798112537;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ax0OAIDmxtQqfBNfYoOlPzcnROOrFTr9D5V1YlsS5V8=;
-	b=yq2FbP8Sxi+Cck1PqYMSObfQR/QWNvqkXKq4hSvdq9Rvbt3vusu0qNnM8MtUEXGGd1NH
-	 YwB8/wv7mzqABmjtZWgX1foeOb4T/EfxSYslElH0q+kAD+EyIYOxmCKumzv11mA+qgAoR
-	 M8FK7CHEJm3mkkv4o101yvCNfblQUg0686dEfa1fWmJ519BzsgeyS+wgSeKXN70RHDOUV
-	 f7aKJofONa6c3EZJIo9FmPE2XBhHt2DZjNaVwcs09AFSmBUogKIGhm6Idd5cXMK1aqv5/
-	 U1Vfz4Z8+JQkQjNkqWu/q0oUKRCQDrouHh0a+6Hnj2EKKdpmPFFd7Wi9rLrK8VgIX6g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=d5t2boKT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.46
-Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Subject:From:To:Cc:Date:Message-ID;
+	bh=0Ub9qF/xeEObv4Bei7XBcRCseIVRz9t0MfLl5ALWKBk=;
+	b=NLzHvCAWlemS+1MbnzBqHFp/TtQElA18UokGozk5Kw/ASD11UEF66zGa8CzIqjziJFPS
+	 0I2g+QDdlNapCLu37A+B3uaHk0hCN8zTn8qmg3yOHvxbqBtalu5+eQfrUSeCWhmEIqcAa
+	 7Pg1dtFOzXhvCze8DGV63W39zYCOYt7Nhy7oXcKM3KqCKtymfMr2gS++Nn1zwv0S7eAOR
+	 lYfvPDCtOiNqtHU3vtIgAXsr9z/SKHSPVuvip5ZWZ4X79/mXarWLIOGLm5UrkrgHufiKL
+	 A7Cw5j7jAwtmnrngsE1BBDD1G+FmAU6ZWWvV0pcId3SXyJphgszH3KAe1TWAURBpzZQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uOTfyqX5;
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73D33606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:42:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73D33606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8B6E606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:42:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8B6E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=d5t2boKT
-Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-7215fde316dso1498344eaf.0
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 03:42:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798112527; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YA+NYmAeDlmB3AlMuGRqfMEo5F+ojYWv5Lo//8aR9NzecsEpsC6tkkg5nwDGFHgWUz
-         I06RaPisvw0yOBVOSo0CcCkkM4PeXHqTjbm4K5Yo8gM66bwGCRtdeBuNE14cmQVQBpU+
-         XM1Q7GZX3Z/Aq0YRCqsjB3GcMNX7tYcBBw8xdCx0SWsYadcr4EWabTOkiDs3BgfSl4uu
-         pClNpr5AS0M/L/y2z//SX9vPBD7j6vpwkrSO97ihBMVmW0d+CoTmGZ0MqxReiuzlZlAv
-         AlSi50dIznkc5UfkCUkRSgjuTVCjFQHsxloO2HLl47cCP8FIqlc+JaxsyzPI9EEL6xvj
-         qHag==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ax0OAIDmxtQqfBNfYoOlPzcnROOrFTr9D5V1YlsS5V8=;
-        fh=GKNAfIE8sZ+MBv6Cu3a35Bk1gUD12wJaBOa+WhDkDGg=;
-        b=EWY7xB7Kqw5DsvNGPO+g8TdEfMj/32YYZgTbgt69mMasHAVCR6nofzNtL20uOw7PEE
-         fD1WyEIPn/uW9prSOG5dKzMSy9SlGQyosepsAUx5hKy5/wHHr8lt0aEFRMkjd3yIYvN3
-         GjU3CtRyubwFOHgM+ixxHp6lrpYv/KyMxebe5G9ZY0Sf27e4RCYW6P4KmeGnQ/jKPt4Y
-         bdQoPETD9QjCIqDYdd6apkXZy2sOCwi3yIdGFRKcLG5ZJkvlkY+tftbmgHoqOBGOU+3V
-         e+0Dd10WfhCVbyPn2tDTKzqmnepVFfPPNHzozHdpNso0w7DJy2KXj4R8i4P9fPtRA4Ee
-         x48A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uOTfyqX5
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8b4c8b51b58so1813716b3a.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 03:42:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1798112527; x=1798717327; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ax0OAIDmxtQqfBNfYoOlPzcnROOrFTr9D5V1YlsS5V8=;
-        b=d5t2boKTEmeYT5kzQVULlA88tegGTwVVoX6RMA/SAlOJSmsTPlMBQ9dwXeKtT2QUrz
-         rOdEZw/OAypS+KO+XOdNAE1Hk7WKe7cP6AJEYhvMVVtaAD/JUubsZo1P/S86vnuX20kL
-         7RO3rrGIm/3KuCISQlB3ZdMfWJSpWyFP7jGvZBlihFeIT/hiOIY1QFq2JBSFuA4jGdOi
-         7KJm1vQpvbOsHqodovttWBvlaAKxj1aVqAICYKyscRDDu3wHRMMReOcjNfOX0x5OSSPh
-         XV42uuSrjq83rxQOZgjjZ92y5jF3jXA7fpfpJp5V49UoDpsIViAxcbhE44clllp2t4Zd
-         7vgA==
+        d=gmail.com; s=20260707; t=1798112536; x=1798717336; darn=vger.kernel.org;
+        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0Ub9qF/xeEObv4Bei7XBcRCseIVRz9t0MfLl5ALWKBk=;
+        b=uOTfyqX5/N9UJxVxRF012npKMt7mlwPnxCAIR3bC6Jp9+JWls/V6bmqIxuFAEOUf+5
+         /5AuAuis83YXwDlx+dyT5BVgfzyACQEwCX56tFAtTmXYaMJdtyv9p8wQNP6opki62SUo
+         t1OWxioe93v+PQPPaXDu4LeacoHTCY+9ubkP2KGP6gf7Bx6qYcr7mNe+VHRlmJ89kmd9
+         vRW6UUvQwcgeLUn1irMK2uFXKk/H3eHXVGfjZ3x0Ll4Jmkm1VTJ9VBWS7Zn8TaqWhVIP
+         CrXp81u7Fq5zW3sqJXh/gPGbXImqlsWfz3od1qU+QNKNHbcFgfy/0TBOzlKjmKzpSi0l
+         SABA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798112527; x=1798717327;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ax0OAIDmxtQqfBNfYoOlPzcnROOrFTr9D5V1YlsS5V8=;
-        b=GXgV/qoQMyZNkOzL9K8RX6KKyBkdTYvbF2K4J3oBz14htoVcGuRYBDXgK/kqugAhBO
-         SXwZwMR+/XGtt4D/EJsx43GrdoHLZyX4TfRSOpwoMnei1UQFDDAoUgf5f9faAjYxjd9l
-         53pO8wH7sDlWikrrpEPy3F95rFxUQyxWfplThgYxV4slfiqb6p3ZgMmbC3aERJ/iCPlI
-         JT7oLk+QuET6g0B4fmPEVSgcCRcu1vC0HFGL0Ajbi/KvvqKNR/iu42ypa2ciQwsVaxEw
-         E0uiDAojTNvO8W9/3NPOXbXQp2BD+IyeNOkJ63irtyXXvwetLbElX+hqofuu6sWdzxlR
-         UP6w==
-X-Forwarded-Encrypted: i=1; AL+hErFcQucQg1k9DLSr0TCpFWwZDDbTatZdIAKAhFjpjNLLXOZ0DMkAtsT9JW0KTY4W0eEB5LZmh8X7Z5+zdlg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGb+IOwjKSAS7S4UVS3k6lLIfkPgCFp6TELpd2a/BOtI5XtrUyI
-	WKU3zoEpIVbpLJguA0bAYSBeSVthcNUGO6/A/tpZSYpMi53sdWz3k0j0foX8E5wQeakFyjCDLXy
-	8BJ8RIZKjmp01j4fBx41WoYxsrVmxijgh489xQXnOQg==
-X-Gm-Gg: AZFdTZcYgw8Tsmtx0wV5PWuVic/dnAX7kb4wB+R7j9QB3nNWQCIou5gG3mV7H8BcZrt
-	iK9dxFaHdCf7icIE2b+bxPsI8deEAmXBLzNHFJwXB+Tq1hUwcjwIhWN7XYu3j2flQFShfONdelb
-	wKfzZo8rPVkJ4GNC9xhp7n1C26v5ntZsxP2nS5w8dLRbC2tyyntlCU59DBmKtNUdfELYhYk//Tz
-	c2brb9o312bm4hcU/pIcRRSRdxOyQccsR16YgnNBfkKvWX14RqJ+zXM373hFZO+FiCKkTuf3nPs
-	5Tfd8PCqqxFQPj0N5CnSmVKm/xxOcNTyI4TC/jfw/DEE9VES1z+0+3fdde+xUhn/UVnBJmU9Qza
-	sPmWLRNUSnvBELMdpyjFaw5PE+whiN/zqTb4vCn5f/HuBCK1tqiwlqK9FwOkG0AQmZmk1kA0YcO
-	tYAJDlsg==
-X-Received: by 2002:a05:6820:c746:b0:71b:817f:63aa with SMTP id
- 006d021491bc7-73ac49a2a2dmr5769812eaf.30.1798112527165; Thu, 24 Dec 2026
- 03:42:07 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798112536; x=1798717336;
+        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0Ub9qF/xeEObv4Bei7XBcRCseIVRz9t0MfLl5ALWKBk=;
+        b=mq7mFKBX/0F3xCvTEISDiz2ephj9SQ+znWAbd7KLQYrZUCtyxVnYWuMFdkgORQUaGR
+         a5A9WMj+nwByyEQa2/LX6bixKnYadvUshLJMj4vKhCK5ZM56V9u36x50Z7Ab9ZEJXSHF
+         u06Ac4t2kLiGQtW1r2Y/1QLWLR5jYQiIWsI5YCA1ZLfqSerqOZTsj3UDZQm8ZEfIzAsq
+         3pyQdfAcikGPX0gzft0dkPtbwoI2aClMFTzlfsyAY2VaqgfP3TVFDlrcgT6oX/An4svu
+         GwnDQtllom1NUGXjBeZ+Hwv98WC25WFncAy96V64nG6G3OI+b6o3Zwr0FEcCzu8evGe5
+         6v/w==
+X-Forwarded-Encrypted: i=1; AL+hErEV1PM1ilPjLlB837xW5SHfD3sr3L5EbpbqK2NildsM6Bf8MpACfceZHDd5rr94ShEKpBt+RayHBgd8Nd0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHfnPCErMXeYm6OapUlKxi3Xl+C+7PmKTBttCMyqq/wYCh1D/My
+	kJQV5ZPXHMjCRM55WgyfXQdUc5MtLHrw3qz5lnqOUQGkVh4uKOyAauOeVOnGKv/9
+X-Gm-Gg: AZFdTZfc7Vxl3Zv6jK9qytesFwwt2Gyme0tHz61TVu8PklMjy5clu71wpCjs54YIgLH
+	N3Nv+qfUcR+DfJUillZQOOpqJO8OmD9nxRMtVPQe2DwKomCgFs1Q7kfTro3iyWWBKAhU2/RTa7t
+	RHc0Efo4kmxSGzerut3W6ESI4hvRSo/Vr46YaGMQMZIikPCDPm3gOmbFhZWhNHZjsCN1zLD/eJT
+	J1o0mMawZPJBR/LBEc0aswR+LLTRkissyxh6RodiVs7x8Z/OiMr2GoS0QLxgWapnr+A6R1TCpat
+	VmtnkONMs3I3vNYgtjF5EEPpv5O6Ye/Y7DKN1LqvzJsOyEGQ59i8gnB//qlx6XtNFcfOuBrIm83
+	ye584CfDQ6NgRKlC0t1MN0H/aVAnnOo7SjHT7AqOP6bVm7dveFMm9wvpN5iT8JAgG2ychEbjYXw
+	v3KbdmCimNmx6Zg1zMrUR6eRikWUfC8yeRhZnDJ0ZKD75Ou19m81XsmsH0DpmXgBwqKsi0G12C6
+	sLvKhQ5oGGwT/Q+IBuQNWmSNspKugHqsFu5/bVYsn/c+I+URoqLExa3BoAULKAhDog/RgBg8buT
+	iW7Hsui7XHY4cDmWLpsKIQSWRDxmomo/EyNAB2L1utJmn/JW7HhDtc7OgPmQrG0XUGBPmaJ+NGQ
+	QU47czrk=
+X-Received: by 2002:a17:90b:3d43:b0:3b9:4bc8:b1f4 with SMTP id 98e67ed59e1d1-3bbbb6b5b5bmr8111305a91.24.1798112536038;
+        Thu, 24 Dec 2026 03:42:16 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbf8da3b87sm6243998a91.6.2026.12.24.03.42.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 03:42:15 -0800 (PST)
+Subject: [PATCH] usb: usbtest: avoid a divide by zero for isoc endpoints with
+ maxp 0
+From: Alex Guo <alexguo1023@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Thu, 24 Dec 2026 11:42:11 +0000
+Message-ID: <179811253157.3896389.18078345190041347404@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,226 +91,56 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261207150604.44872-1-yang.yicong@picoheart.com> <20261207150604.44872-4-yang.yicong@picoheart.com>
-In-Reply-To: <20261207150604.44872-4-yang.yicong@picoheart.com>
-From: yunhui cui <cuiyunhui@bytedance.com>
-Date: Thu, 24 Dec 2026 19:41:56 +0800
-X-Gm-Features: Aa3M54qFwigSyi37oCQ65V3qR5mJ_RxHQ4O2aLb8fZosrpkWtsHd9z2aAvEqLXU
-Message-ID: <CAEEQ3wk8Y=eg+ms257G8Rvqfnej=PoNcVdXt00-_j08k07GZTA@mail.gmail.com>
-Subject: Re: [External] [PATCH v8 3/4] riscv: errata: Add init framework for
- picoheart errata
-To: Yicong Yang <yang.yicong@picoheart.com>
-Cc: pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, 
-	linux-riscv@lists.infradead.org, conor@kernel.org, wangruikang@iscas.ac.cn, 
-	ganboing@gmail.com, alex@ghiti.fr, cleger@meta.com, geshijian@picoheart.com, 
-	niehaitao@picoheart.com, gaohan@iscas.ac.cn, jszhang@kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Yicong,
+iso_alloc_urb() computes maxp from the isochronous endpoint descriptor
+and multiplies it by a packet count that is at least 1. It then divides
+by it with DIV_ROUND_UP(bytes, maxp) without checking for zero. The USB
+spec allows an isochronous endpoint with wMaxPacketSize 0 (the usual
+zero-bandwidth altsetting 0), and the USB core only prints a notice
+for it when parsing the configuration.
 
-On Mon, Dec 7, 2026 at 11:06=E2=80=AFPM Yicong Yang <yang.yicong@picoheart.=
-com> wrote:
->
-> Add init framework for handling upcoming picoheart erratas.
->
-> Tested-by: Han Gao <gaohan@iscas.ac.cn>
-> Signed-off-by: Yicong Yang <yang.yicong@picoheart.com>
-> ---
->  arch/riscv/Kconfig.errata                    | 10 ++++
->  arch/riscv/errata/Makefile                   |  1 +
->  arch/riscv/errata/picoheart/Makefile         | 15 ++++++
->  arch/riscv/errata/picoheart/errata.c         | 54 ++++++++++++++++++++
->  arch/riscv/include/asm/alternative.h         |  3 ++
->  arch/riscv/include/asm/errata_list_vendors.h |  4 ++
->  arch/riscv/include/asm/vendorid_list.h       |  1 +
->  arch/riscv/kernel/alternative.c              |  5 ++
->  8 files changed, 93 insertions(+)
->  create mode 100644 arch/riscv/errata/picoheart/Makefile
->  create mode 100644 arch/riscv/errata/picoheart/errata.c
->
-> diff --git a/arch/riscv/Kconfig.errata b/arch/riscv/Kconfig.errata
-> index 4f77b3c6d7fd..3713e88bb446 100644
-> --- a/arch/riscv/Kconfig.errata
-> +++ b/arch/riscv/Kconfig.errata
-> @@ -179,4 +179,14 @@ config ERRATA_THEAD_GHOSTWRITE
->
->           If you don't know what to do here, say "Y".
->
-> +config ERRATA_PICOHEART
-> +       bool "Picoheart errata"
-> +       depends on 64BIT
-> +       help
-> +         All Picoheart errata Kconfig depend on this Kconfig. Disabling
-> +         this Kconfig will disable all Picoheart errata. Please say "Y"
-> +         here if your platform uses Picoheart CPU cores.
-> +
-> +         Otherwise, please say "N" here to avoid unnecessary overhead.
-> +
->  endmenu # "CPU errata selection"
-> diff --git a/arch/riscv/errata/Makefile b/arch/riscv/errata/Makefile
-> index 02a7a3335b1d..a36c5ce1ce7b 100644
-> --- a/arch/riscv/errata/Makefile
-> +++ b/arch/riscv/errata/Makefile
-> @@ -16,3 +16,4 @@ obj-$(CONFIG_ERRATA_ANDES) +=3D andes/
->  obj-$(CONFIG_ERRATA_MIPS) +=3D mips/
->  obj-$(CONFIG_ERRATA_SIFIVE) +=3D sifive/
->  obj-$(CONFIG_ERRATA_THEAD) +=3D thead/
-> +obj-$(CONFIG_ERRATA_PICOHEART) +=3D picoheart/
-> diff --git a/arch/riscv/errata/picoheart/Makefile b/arch/riscv/errata/pic=
-oheart/Makefile
-> new file mode 100644
-> index 000000000000..1a780c47f7a9
-> --- /dev/null
-> +++ b/arch/riscv/errata/picoheart/Makefile
-> @@ -0,0 +1,15 @@
-> +# SPDX-License-Identifier: GPL-2.0
-> +
-> +ifdef CONFIG_RISCV_ALTERNATIVE_EARLY
-> +CFLAGS_errata.o :=3D -mcmodel=3Dmedany
-> +
-> +ifdef CONFIG_FTRACE
-> +CFLAGS_REMOVE_errata.o =3D $(CC_FLAGS_FTRACE)
-> +endif
-> +ifdef CONFIG_KASAN
-> +KASAN_SANITIZE_errata.o :=3D n
-> +endif
-> +
-> +endif
-> +
-> +obj-y +=3D errata.o
-> diff --git a/arch/riscv/errata/picoheart/errata.c b/arch/riscv/errata/pic=
-oheart/errata.c
-> new file mode 100644
-> index 000000000000..29084bb186f3
-> --- /dev/null
-> +++ b/arch/riscv/errata/picoheart/errata.c
-> @@ -0,0 +1,54 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * Copyright (c) 2026 Picoheart (SG) Pte. Ltd.
-> + *
-> + * Author: Yicong Yang <yang.yicong@picoheart.com>
-> + */
-> +
-> +#include <linux/cacheflush.h>
-> +#include <linux/cleanup.h>
-> +#include <linux/kernel.h>
-> +#include <linux/memory.h>
-> +#include <linux/string.h>
-> +#include <asm/alternative.h>
-> +#include <asm/errata_list.h>
-> +#include <asm/text-patching.h>
-> +#include <asm/vendor_extensions.h>
-> +#include <asm/vendorid_list.h>
-> +
-> +static u32 picoheart_errata_probe(unsigned int stage, unsigned long arch=
-id,
-> +                                 unsigned long impid)
-> +{
-> +       return 0;
-> +}
-> +
-> +void picoheart_errata_patch_func(struct alt_entry *begin, struct alt_ent=
-ry *end,
-> +                                unsigned long archid, unsigned long impi=
-d,
-> +                                unsigned int stage)
-> +{
-> +       struct alt_entry *alt;
-> +       void *oldptr, *altptr;
-> +       u32 cpu_req_errata;
-> +       u32 tmp;
-> +
-> +       BUILD_BUG_ON(ERRATA_PICOHEART_NUMBER >=3D RISCV_VENDOR_EXT_ALTERN=
-ATIVES_BASE);
-> +
-> +       if (stage =3D=3D RISCV_ALTERNATIVES_EARLY_BOOT)
-> +               return;
-> +
-> +       cpu_req_errata =3D picoheart_errata_probe(stage, archid, impid);
-> +       for (alt =3D begin; alt < end; alt++) {
-> +               if (alt->vendor_id !=3D PICOHEART_VENDOR_ID ||
-> +                   alt->patch_id >=3D ERRATA_PICOHEART_NUMBER)
-> +                       continue;
-> +
-> +               tmp =3D (1U << alt->patch_id);
-> +               if (cpu_req_errata & tmp) {
-> +                       oldptr =3D ALT_OLD_PTR(alt);
-> +                       altptr =3D ALT_ALT_PTR(alt);
-> +
-> +                       guard(mutex)(&text_mutex);
-> +                       patch_text_nosync(oldptr, altptr, alt->alt_len);
-> +               }
-> +       }
-> +}
-> diff --git a/arch/riscv/include/asm/alternative.h b/arch/riscv/include/as=
-m/alternative.h
-> index 6be7b2b6ade9..b727e74606bf 100644
-> --- a/arch/riscv/include/asm/alternative.h
-> +++ b/arch/riscv/include/asm/alternative.h
-> @@ -55,6 +55,9 @@ void sifive_errata_patch_func(struct alt_entry *begin, =
-struct alt_entry *end,
->  void thead_errata_patch_func(struct alt_entry *begin, struct alt_entry *=
-end,
->                              unsigned long archid, unsigned long impid,
->                              unsigned int stage);
-> +void picoheart_errata_patch_func(struct alt_entry *begin, struct alt_ent=
-ry *end,
-> +                                unsigned long archid, unsigned long impi=
-d,
-> +                                unsigned int stage);
->
->  void riscv_cpufeature_patch_func(struct alt_entry *begin, struct alt_ent=
-ry *end,
->                                  unsigned int stage);
-> diff --git a/arch/riscv/include/asm/errata_list_vendors.h b/arch/riscv/in=
-clude/asm/errata_list_vendors.h
-> index 02b5ab0d23a8..8160afed8d21 100644
-> --- a/arch/riscv/include/asm/errata_list_vendors.h
-> +++ b/arch/riscv/include/asm/errata_list_vendors.h
-> @@ -28,4 +28,8 @@
->  #define ERRATA_MIPS_NUMBER 2
->  #endif
->
-> +#ifdef CONFIG_ERRATA_PICOHEART
-> +#define ERRATA_PICOHEART_NUMBER        0
-> +#endif
-> +
->  #endif /* ASM_ERRATA_LIST_VENDORS_H */
-> diff --git a/arch/riscv/include/asm/vendorid_list.h b/arch/riscv/include/=
-asm/vendorid_list.h
-> index 7f5030ee1fcf..1ea6d00eb61a 100644
-> --- a/arch/riscv/include/asm/vendorid_list.h
-> +++ b/arch/riscv/include/asm/vendorid_list.h
-> @@ -10,5 +10,6 @@
->  #define MIPS_VENDOR_ID         0x127
->  #define SIFIVE_VENDOR_ID       0x489
->  #define THEAD_VENDOR_ID                0x5b7
-> +#define PICOHEART_VENDOR_ID     0x77d
->
->  #endif
-> diff --git a/arch/riscv/kernel/alternative.c b/arch/riscv/kernel/alternat=
-ive.c
-> index bbb215349452..d9e0e963237c 100644
-> --- a/arch/riscv/kernel/alternative.c
-> +++ b/arch/riscv/kernel/alternative.c
-> @@ -61,6 +61,11 @@ static void riscv_fill_cpu_mfr_info(struct cpu_manufac=
-turer_info_t *cpu_mfr_info
->         case THEAD_VENDOR_ID:
->                 cpu_mfr_info->patch_func =3D thead_errata_patch_func;
->                 break;
-> +#endif
-> +#ifdef CONFIG_ERRATA_PICOHEART
-> +       case PICOHEART_VENDOR_ID:
-> +               cpu_mfr_info->patch_func =3D picoheart_errata_patch_func;
-> +               break;
->  #endif
->         default:
->                 cpu_mfr_info->patch_func =3D NULL;
-> --
-> 2.54.0 (Apple Git-157)
+get_endpoints() can pick such a descriptor for dev->iso_in or
+dev->iso_out, so running test 15, 16, 25 or 26 against a device like
+this hits the division by zero.
 
-Reviewed-by: Yunhui Cui <cuiyunhui@bytedance.com>
+Return NULL when maxp is zero. The caller already treats a NULL return
+as a failed allocation. The same kind of check was added to
+alloc_sglist() in commit 564e69893c63 ("USB: usbtest: prevent a divide
+by zero bug").
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+---
+
+    Similar fixes:
+      564e69893c63 USB: usbtest: prevent a divide by zero bug
+      8e58b7710d66 usb: isp1760: check maxpacketsize before using it
+    
+    Build: Compile-tested with x86_64 allmodconfig: drivers/usb/misc/usbtest.c.
+    
+    How it was found: by an LLM-based static analysis tool that starts from
+    existing bug fixes and looks for other code with a similar bug pattern,
+    then confirmed by reading the code. It has not been reproduced at
+    runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
+    hardware.
+
+ drivers/usb/misc/usbtest.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/usb/misc/usbtest.c b/drivers/usb/misc/usbtest.c
+index 8759df49be28..6ee8e0b76931 100644
+--- a/drivers/usb/misc/usbtest.c
++++ b/drivers/usb/misc/usbtest.c
+@@ -1991,6 +1991,9 @@ static struct urb *iso_alloc_urb(
+ 	else
+ 		maxp *= usb_endpoint_maxp_mult(desc);
+ 
++	if (!maxp)
++		return NULL;
++
+ 	packets = DIV_ROUND_UP(bytes, maxp);
+ 
+ 	urb = usb_alloc_urb(packets, GFP_KERNEL);
+-- 
+2.43.0
+
