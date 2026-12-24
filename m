@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.181.183.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798102958;
-	b=3/q7zmbUAD2QhVe5MwxdJE6i4Ldzl3Qjna6epXKzE+rGGyhECElij8MTvEABotOd/olf
-	 fttAxsffxC2fRGIRoVcizk5e1HdNBxu4zb+McH4AZW0RIotfRN1GNqTt0FDpCDlMktNb8
-	 W3br0kfYeEsnv2SvUwH1xri0cvP18ojyXXm9hGjb1AZJOcOl2OrKZH7QBGR97fBjk8c2u
-	 QCk0xBzv7HFsltVVdDTwb2uj5iWjAyhN8YcUWXVrDcpx0fpc2ANcrRiG/fWdf2u60JWas
-	 tjjreewK75eN94HPAkF7LUNInc2quvM5YjiUN4ZI/lUIooRlOuG7TkU2fELSbZ+8p3w==
+	b=J5RLKhFj/WwBRpU6L83bBe4Y3ybtOv98JycAnla4iWMDySj9HAoYGkXbRZzO8yMjbetO
+	 P16NOV6ZoFJh9YSXGdPQntCCkESX+9LIcYDIe2R08y8TPTHy8kbGSV2WwxxxJdzEG6lzz
+	 6KHKHFgQDK/iUfhVov1+APATUh4Nq9WtXRh4YpmbAhGfTz9+acctDr6P9zdH9rPY1OaGR
+	 GTz2MBHFGV7hUSpAMxjvAmKFhTVyffeGB6vDjtpo2vNApk20uSNVEo1mDOTl4A59nAwfD
+	 tuCPYb2B6MelaNRTFJHf80uzRX2+Cm+KdpiM0CMII6QCJ8sT8MoS+29KjkY9IHySO2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798102958;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:From:Date:
@@ -18,51 +18,50 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-KSMG-AntiSpam-Version:X-KSMG-AntiVirus:X-KSMG-AntiVirus-Status:
 	 X-KSMG-KATA-Status:X-KSMG-LinksScanning:X-KSMG-Message-Action:
 	 X-KSMG-Rule-ID;
-	bh=PVppLxFj+0dobrhylyMYwo26K3Wkh87OwYk0FHnJzhw=;
-	b=2Ap5FKtUlfWKBo8ns7+Y6S/V6MpNFFGNH4UBuZLegPTUp1s2QyzvxjSOu/hGFeZilPOJ
-	 ZflaQ2N/9uj6nf7CZAKtsOBKephQIg8OZNO7X2Q3Qd0J+SE5miXhin/3Gq5mDfzWIuKM/
-	 XGlLToo0hANcxkdlApjRJyQsqJBS59qusnNevhSPoU/4p+OAPhWSASpoIXPOovsjgCQxF
-	 oD7blV9twwOOS18PR8V21o7q8qE/djLh3bSWoEQsLFllOfs8czquLWGcEo5CHhAwNpTEa
-	 TkV32hJjTMIehg0VjPmaNAAjb7k41YVfXowuYnnxd6YtmF7XhZ7CJK2du/Rc1P6iPlw==
+	bh=6vNWHm/rW52x0vjXx2clP/YuHnkPuhPsAfWnYJcHaIM=;
+	b=uZ/nwJgQE23XZv4tpFbakiahntfWZAJaYQ/zYHX6UO2k+RHkDOUQIVtcyGYiSwEqnuLu
+	 u0WbAy0F8LJR+vPx5oNnGkPuQmk8n5cMp7n8G7aslq39TVo0UN0ucaHm/A6ehzUZklpUj
+	 GtmQLBLdPDaoWhxhH5Usy4Gd6puvYDBhNzZRFtGe9oknOoTlbwlJkW0kQOrJskX9OKauY
+	 Nf+GERblvgm24GaglgbXABdQHKb8EMJELoHEejZ8BGHC3shKFnQMCaqaMb61wpsaWVyZD
+	 yTQnsjTT1D0UOztYim07fRBupY/DgvStQbZ6gHcGSg0oXVplDcwt/oVxWMoUacMUN3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=salutedevices.com;
 	spf=pass smtp.mailfrom=salutedevices.com;
-	dkim=pass header.d=salutedevices.com header.i=@salutedevices.com header.a=rsa-sha256 header.s=post header.b=e0pQckoV;
+	dkim=pass header.d=salutedevices.com header.i=@salutedevices.com header.a=rsa-sha256 header.s=post header.b=gfFUBG7C;
 	arc=none smtp.remote-ip=95.181.183.35
 Received: from mx5.sberdevices.ru (mx5.sberdevices.ru [95.181.183.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A7A2606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 09:02:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A7A2606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37AD7606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 09:02:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37AD7606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=salutedevices.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=salutedevices.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=salutedevices.com header.i=@salutedevices.com header.a=rsa-sha256 header.s=post header.b=e0pQckoV
+	dkim=pass (2048-bit key) header.d=salutedevices.com header.i=@salutedevices.com header.a=rsa-sha256 header.s=post header.b=gfFUBG7C
 Received: from p-antispam-ksmg-gc-msk01.sberdevices.ru (localhost [127.0.0.1])
-	by mx5.sberdevices.ru (Postfix) with ESMTP id 1D4D1240006;
-	Thu, 24 Dec 2026 12:02:28 +0300 (MSK)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx5.sberdevices.ru 1D4D1240006
+	by mx5.sberdevices.ru (Postfix) with ESMTP id 0E5C1240054;
+	Thu, 24 Dec 2026 12:02:29 +0300 (MSK)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx5.sberdevices.ru 0E5C1240054
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=salutedevices.com;
-	s=post; t=1798102948;
-	bh=PVppLxFj+0dobrhylyMYwo26K3Wkh87OwYk0FHnJzhw=;
+	s=post; t=1798102949;
+	bh=6vNWHm/rW52x0vjXx2clP/YuHnkPuhPsAfWnYJcHaIM=;
 	h=From:Date:Subject:MIME-Version:Content-Type:Message-ID:To:From;
-	b=e0pQckoVc/VdU+cQibiT8hMRvzFb4BP+HbG93/gUnTGfwvBsAIE30P4Dqr/8QN4gZ
-	 NSTt2wenBxPW/aVkoqeVKRlBm1nKa6jr+kXqwe/JZeegL31+UHMXhRs1NNt7jflPSO
-	 KYjPdl5Cmh4kN9IsPXv8EBenGFG3bunsWPkzfG2eDnjjr8Q3V8CTiSOk7mf4UQ1WGO
-	 VcHCD5mc5K1UmpOMGfHYEDbYnpxT03W1Homtp0UhyiQTghfVKVITWYzqmQFGuUC7Jk
-	 JRTY0JT9TIKc7UYc8Dmm9LER7CHVUibz+iw5xcgVhnpnYFn/na/+aH8JxwR4sxg+l6
-	 obdlJnL+fYQ3g==
+	b=gfFUBG7C1EQqMrxANzwHC+cvbcwsRO9Bh0ZT306InpjNZujzY4wIG8z/7KSSB+bWF
+	 k6551NfdfRLXuRuoPGtdiaAXeT12KTfaXDcbvhJxIAHZ6MCFVnw1MfYeQNv3uM08eP
+	 2NsyZQI1REAmvDjpodW5IwoB7RD3jOZ1D29trO6iYSFGahMd3/D72pKXZdt/XvOJbG
+	 ELQcqz8b+opLpYkhE1kpUQxYasv7iwCj/z8fg0Q6ZYDLQPf7792+gL4KXzoWK2b/Nr
+	 t46puunkh8qC8t5MDjmkyIC27Q/9RdjLER6GCIoKxdIjxavPozfkZDvHvS3QjC4rrF
+	 t1Y42wtKrx1kA==
 Received: from smtp.sberdevices.ru (p-exch-cas-s-m2.sberdevices.ru [172.16.210.3])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(Client CN "*.sberdevices.ru", Issuer "Russian Trusted Sub CA" (not verified))
 	by mx5.sberdevices.ru (Postfix) with ESMTPS;
-	Thu, 24 Dec 2026 12:02:27 +0300 (MSK)
+	Thu, 24 Dec 2026 12:02:28 +0300 (MSK)
 From: Evgeny Bachinin <eabachinin@salutedevices.com>
-Date: Thu, 24 Dec 2026 11:53:06 +0300
-Subject: [PATCH 1/6] tee: optee: close race window with supp.ctx on
- teardown
+Date: Thu, 24 Dec 2026 11:53:09 +0300
+Subject: [PATCH 4/6] tee_core: forbid new clients during shutdown
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,7 +73,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261224-optee_fix_reboot_hangs-v1-1-f6445b1e28bb@salutedevices.com>
+Message-ID: <20261224-optee_fix_reboot_hangs-v1-4-f6445b1e28bb@salutedevices.com>
 References: <20261224-optee_fix_reboot_hangs-v1-0-f6445b1e28bb@salutedevices.com>
 In-Reply-To: <20261224-optee_fix_reboot_hangs-v1-0-f6445b1e28bb@salutedevices.com>
 To: Jens Wiklander <jenswi@kernel.org>, Sumit Garg <sumit.garg@kernel.org>
@@ -101,139 +100,201 @@ X-KSMG-LinksScanning: NotDetected
 X-KSMG-Message-Action: skipped
 X-KSMG-Rule-ID: 5
 
-Race is between
-* the check (!supp->ctx && ctx->supp_nowait) in optee_supp_thrd_req()
-* and teardown paths of tee-supplicant or shutdown in which there is
-  invocation of optee_supp_release(), e.g. during closing of
-  /dev/teepriv (release() callback from tee_fops)
+Drivers having clients which are able to sleep must forbid new clients
+to open the device file and wake up currently waiting clients in order
+to avoid hangs during shutting down.
 
-Thread A: enter optee_supp_thrd_req(). supp->ctx points to the valid
-          context.
-Thread A: check if (!supp->ctx && ctx->supp_nowait). Preempted.
-Thread B: enter optee_supp_release() and everything necessary is
-          completed and cleaned up, including supp->ctx = NULL.
-Thread A: Re-scheduled, new request is queued after optee_supp_release,
-          then client waits forever on wait_for_completion_killable,
-          because nobody ever completes it after teardown happened
+Patch forbids both userspace and in-kernel new TEEC clients in one
+place inside teedev_open(). This could be sufficient, since RPC-related
+code-paths are common for both client's flavors and defended against
+hangs via supp_nowait setting, teedev->shutdown flag and supp.ctx.
 
-Patch drops the lockless fast-path and evaluates the condition only
-while holding the lock.
+Nevertheless, the ioctl-related code-path (for userspace clients) and
+open_session & invoke_func (for in-kernel clients) are additionally
+guarded, but tee_release() and in-kernel TEEC cleanup API are not
+touched because they must be called for any currently running clients
+to cleanup resources.
 
 Signed-off-by: Evgeny Bachinin <eabachinin@salutedevices.com>
 ---
+ drivers/tee/tee_core.c   | 64 ++++++++++++++++++++++++++++++++++++++++++------
+ include/linux/tee_core.h | 18 ++++++++++++--
+ 2 files changed, 72 insertions(+), 10 deletions(-)
 
-=== Reproducer
-
-1) Apply modifications, like pseudocode below:
-* drivers/tee/optee/core.c:
-```
-+int optee_supp_race_test;
-+
-+static ssize_t supp_race_test_store()
+diff --git a/drivers/tee/tee_core.c b/drivers/tee/tee_core.c
+index 4b2cd20a716cecf8b89fa9ef1c64c301337e2635..0b9539fb78643aed477c503dc8655136aaa16965 100644
+--- a/drivers/tee/tee_core.c
++++ b/drivers/tee/tee_core.c
+@@ -43,13 +43,30 @@ static DEFINE_SPINLOCK(driver_lock);
+ static const struct class tee_class;
+ static dev_t tee_devt;
+ 
++/* Must be called with teedev->mutex held. */
++static bool __tee_device_get(struct tee_device *teedev)
 +{
-
-+    kstrtoint(buf, 10, &optee_supp_race_test);
-+    return count;
++	if (!teedev->desc)
++		return false;
++	teedev->num_users++;
++	return true;
 +}
-+static DEVICE_ATTR_WO(supp_race_test);
- static struct attribute *optee_dev_attrs[] = {
-     &dev_attr_rpmb_routing_model.attr,
-+    &dev_attr_supp_race_test.attr,
-
-```
-
-* drivers/tee/optee/supp.c
-```
-+extern int optee_supp_race_test;
-+static DECLARE_COMPLETION(supp_release_done);
-
-void optee_supp_release()
-{
-<...>
-     supp->ctx = NULL;
-     supp->req_id = -1;
-
-+    if (optee_supp_race_test) {
-+        complete(&supp_release_done);
-+    }
 +
-     mutex_unlock(&supp->mutex);
- }
-
- u32 optee_supp_thrd_req()
-{
-<...>
-     req->param = param;
-
-+    if (optee_supp_race_test) {
-+        wait_for_completion(&supp_release_done);
-+    }
-+
-     /* Insert the request in the request list */
-     mutex_lock(&supp->mutex);
-     /*
-<...>
-+    pr_info("waiting for supplicant response\n");
-     if (wait_for_completion_killable(&req->c)) {
-         mutex_lock(&supp->mutex);
-         if (req->in_queue) {
-```
-
-2)
-adb shell1:
-```
-echo 1 > /sys/devices/virtual/tee/tee0/supp_race_test
-client_application
-  <... hangs & is not unblocked by kill of tee-supplicant ...>
-```
-
-adb shell2:
-```
-pkill -9 tee-supplicant
-```
----
- drivers/tee/optee/supp.c | 21 ++++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/tee/optee/supp.c b/drivers/tee/optee/supp.c
-index 06747e90c2309b8a27cfc2e68cb29cdd4a4c0412..a5014b33355d91915332309e88c77a5f0ec5b6fd 100644
---- a/drivers/tee/optee/supp.c
-+++ b/drivers/tee/optee/supp.c
-@@ -91,13 +91,6 @@ u32 optee_supp_thrd_req(struct tee_context *ctx, u32 func, size_t num_params,
- 	struct optee_supp_req *req;
- 	u32 ret;
+ struct tee_context *teedev_open(struct tee_device *teedev)
+ {
+ 	int rc;
+ 	struct tee_context *ctx;
  
--	/*
--	 * Return in case there is no supplicant available and
--	 * non-blocking request.
--	 */
--	if (!supp->ctx && ctx->supp_nowait)
--		return TEEC_ERROR_COMMUNICATION;
--
- 	req = kzalloc_obj(*req);
- 	if (!req)
- 		return TEEC_ERROR_OUT_OF_MEMORY;
-@@ -109,6 +102,20 @@ u32 optee_supp_thrd_req(struct tee_context *ctx, u32 func, size_t num_params,
+-	if (!tee_device_get(teedev))
++	mutex_lock(&teedev->mutex);
++	if (READ_ONCE(teedev->shutdown)) {
++		mutex_unlock(&teedev->mutex);
++		return ERR_PTR(-ENODEV);
++	}
++	if (!__tee_device_get(teedev)) {
++		mutex_unlock(&teedev->mutex);
+ 		return ERR_PTR(-EINVAL);
++	}
++	mutex_unlock(&teedev->mutex);
  
- 	/* Insert the request in the request list */
- 	mutex_lock(&supp->mutex);
-+	/*
-+	 * Return in case there is no supplicant available and non-blocking
-+	 * request.
-+	 * Protect w.r.t. teardown paths (i.e. optee_supp_release() invocation)
-+	 * when all requests from request list are completed by this point.
-+	 * So prevent the addition of new one, otherwise leading to infinite
-+	 * wait during teardown.
-+	 */
-+	if (!supp->ctx && ctx->supp_nowait) {
-+		mutex_unlock(&supp->mutex);
-+		kfree(req);
-+		return TEEC_ERROR_COMMUNICATION;
+ 	ctx = kzalloc_obj(*ctx);
+ 	if (!ctx) {
+@@ -971,6 +988,15 @@ static long tee_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
+ 	struct tee_context *ctx = filp->private_data;
+ 	void __user *uarg = (void __user *)arg;
+ 
++	if (cmd != TEE_IOC_CLOSE_SESSION && cmd != TEE_IOC_CANCEL) {
++		mutex_lock(&ctx->teedev->mutex);
++		if (READ_ONCE(ctx->teedev->shutdown)) {
++			mutex_unlock(&ctx->teedev->mutex);
++			return -ENODEV;
++		}
++		mutex_unlock(&ctx->teedev->mutex);
 +	}
 +
- 	req->id = idr_alloc(&supp->idr, req, 1, 0, GFP_KERNEL);
- 	if (req->id < 0) {
- 		mutex_unlock(&supp->mutex);
+ 	switch (cmd) {
+ 	case TEE_IOC_VERSION:
+ 		return tee_ioctl_version(ctx, uarg);
+@@ -1245,14 +1271,12 @@ EXPORT_SYMBOL_GPL(tee_device_put);
+ 
+ bool tee_device_get(struct tee_device *teedev)
+ {
++	bool ret;
++
+ 	mutex_lock(&teedev->mutex);
+-	if (!teedev->desc) {
+-		mutex_unlock(&teedev->mutex);
+-		return false;
+-	}
+-	teedev->num_users++;
++	ret = __tee_device_get(teedev);
+ 	mutex_unlock(&teedev->mutex);
+-	return true;
++	return ret;
+ }
+ EXPORT_SYMBOL_GPL(tee_device_get);
+ 
+@@ -1288,6 +1312,14 @@ void tee_device_unregister(struct tee_device *teedev)
+ }
+ EXPORT_SYMBOL_GPL(tee_device_unregister);
+ 
++void tee_device_set_shutdown(struct tee_device *teedev)
++{
++	mutex_lock(&teedev->mutex);
++	WRITE_ONCE(teedev->shutdown, true);
++	mutex_unlock(&teedev->mutex);
++}
++EXPORT_SYMBOL_GPL(tee_device_set_shutdown);
++
+ /**
+  * tee_get_drvdata() - Return driver_data pointer
+  * @teedev:	Device containing the driver_data pointer
+@@ -1340,7 +1372,9 @@ tee_client_open_context(struct tee_context *start,
+ 		put_dev = dev;
+ 
+ 		ctx = teedev_open(container_of(dev, struct tee_device, dev));
+-	} while (IS_ERR(ctx) && PTR_ERR(ctx) != -ENOMEM);
++	} while (IS_ERR(ctx) &&
++			PTR_ERR(ctx) != -ENOMEM &&
++			PTR_ERR(ctx) != -ENODEV);
+ 
+ 	put_device(put_dev);
+ 	/*
+@@ -1374,6 +1408,13 @@ int tee_client_open_session(struct tee_context *ctx,
+ 			    struct tee_ioctl_open_session_arg *arg,
+ 			    struct tee_param *param)
+ {
++	mutex_lock(&ctx->teedev->mutex);
++	if (READ_ONCE(ctx->teedev->shutdown)) {
++		mutex_unlock(&ctx->teedev->mutex);
++		return -ENODEV;
++	}
++	mutex_unlock(&ctx->teedev->mutex);
++
+ 	if (!ctx->teedev->desc->ops->open_session)
+ 		return -EINVAL;
+ 	return ctx->teedev->desc->ops->open_session(ctx, arg, param);
+@@ -1400,6 +1441,13 @@ int tee_client_invoke_func(struct tee_context *ctx,
+ 			   struct tee_ioctl_invoke_arg *arg,
+ 			   struct tee_param *param)
+ {
++	mutex_lock(&ctx->teedev->mutex);
++	if (READ_ONCE(ctx->teedev->shutdown)) {
++		mutex_unlock(&ctx->teedev->mutex);
++		return -ENODEV;
++	}
++	mutex_unlock(&ctx->teedev->mutex);
++
+ 	if (!ctx->teedev->desc->ops->invoke_func)
+ 		return -EINVAL;
+ 	return ctx->teedev->desc->ops->invoke_func(ctx, arg, param);
+diff --git a/include/linux/tee_core.h b/include/linux/tee_core.h
+index f993d5118eddabcc55205fca8542c47eb73550cb..cd9d896e7fe386c9339f48bad7d670110e916f63 100644
+--- a/include/linux/tee_core.h
++++ b/include/linux/tee_core.h
+@@ -51,10 +51,11 @@ enum tee_dma_heap_id {
+  * @cdev:	embedded cdev
+  * @num_users:	number of active users of this device
+  * @c_no_users:	completion used when unregistering the device
+- * @mutex:	mutex protecting @num_users and @idr
++ * @mutex:	mutex protecting @num_users, @idr, @shutdown
+  * @idr:	register of user space shared memory objects allocated or
+  *		registered on this device
+  * @pool:	shared memory pool
++ * @shutdown:	signal that shutdown is in progress
+  */
+ struct tee_device {
+ 	char name[TEE_MAX_DEV_NAME_LEN];
+@@ -67,10 +68,11 @@ struct tee_device {
+ 
+ 	size_t num_users;
+ 	struct completion c_no_users;
+-	struct mutex mutex;	/* protects num_users and idr */
++	struct mutex mutex;	/* protects num_users, idr, shutdown */
+ 
+ 	struct idr idr;
+ 	struct tee_shm_pool *pool;
++	bool shutdown;
+ };
+ 
+ /**
+@@ -215,6 +217,18 @@ int tee_device_register(struct tee_device *teedev);
+  */
+ void tee_device_unregister(struct tee_device *teedev);
+ 
++/**
++ * tee_device_set_shutdown() - mark a TEE device as shutting down
++ * @teedev:	the TEE device to mark
++ *
++ * Sets the @shutdown flag of @teedev to signal a shutdown is in progress and
++ * block the opening of new TEE contexts and future TEE API/tee_ioctl calls;
++ * existing cleanup paths intentionally remain allowed.
++ *
++ * Context: This function may sleep.
++ */
++void tee_device_set_shutdown(struct tee_device *teedev);
++
+ int tee_device_register_dma_heap(struct tee_device *teedev,
+ 				 enum tee_dma_heap_id id,
+ 				 struct tee_protmem_pool *pool);
 
 -- 
 2.34.1
