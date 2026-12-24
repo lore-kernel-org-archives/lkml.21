@@ -1,90 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798077874;
-	b=Dq2JsTA/D2u3W4DUxIFMIjcfcwLiBBfw5Z9XQSSAgn7Hef3DXzUGAp1jonXWsk4oJLj8
-	 pHcKLlHMJKZBlvU9i6aUVdvmu4cLG4FFIVI2FUd7FOUUPdw0EG614qZ3z8CRDF9sVsvkC
-	 ZKjZdCJaCyzXDYji9s3k+RA0tjrOBd1FweufdXqLhbSt2CEUVA5mZbVIlTHKcWVVILrEO
-	 JTAwxHuN+jD3nakZr8sd3gnbS5vmlfWPXzo5+UwGAaTUH/FYACK43hKEFOxhWsSE9dhWl
-	 FnnpfKurSfYvHiklGVNPdkqVWrwLu0VogCuGJmD4hSqhPhWlNujBCgAQ6LpfUXCnYEQ==
+	t=1798077896;
+	b=IcCOCj8v/kxjHRsQw9yxHV3zYGQOGvn4w1SXhAYO8PaZAvl+yi3wkh12qBeHXpa9O5sU
+	 kDkla5Eyvoq+n93uPqmFlO3K3ZByd6abOdMx52sOCee6IkxZcNvjWnMg3lvn4alZQ8ARl
+	 fhyqi7EJwvYh9df7kgk2PN++K4rEpQjLF6Rji7qSVG7gSzx9puYncxiFp9d2PEQvUckYu
+	 ndke4WUmoazhRjNLSOV41zx9bIaXUQlgf7eamcQsCCPA2gNQiaVcAgPtRnhzG9fQb58Td
+	 mcQGz4DXLQ1GUR1EVpZAvGcyUaf7O4U7I1gcBBqOUJhdEurMF5tGVxHpGQMstTfwSLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798077874;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=SSs2rwtXBUrXV29XcldMiyDceejuVQYWx27pUejiYH4=;
-	b=tGOAgq4DtkhKlya/3rgZ0Q0yodPXDpOwxteRXJdBMHySO+dE8lKVSvxqeqI5EEKfqo5B
-	 53txy0JAsdXc6cwaZdVvuTbMbZAD3DHuvKUeP3i0Hsb/9UEdEMvGMC68EgHPRyJbnLo62
-	 6gVMwm1JBkUTn3cRoNXEt7dfAH/omIXupCBX7M/k4EfCFWTC06AMHx+Hk1nusOd/on1h6
-	 ISFmqbimf+R+xTb6bOl+x1b/HwabYaoVSFYIppPDjdF8o1HExNqu76dNubryRDKI3hLbE
-	 QF8ufbd391XgoKzTnW2C4YYBttuL8dMv6jUQx6pyNLJXkkym6cgJ7tiW4+BgECW12LA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798077896;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=GTBTJMKZUqXn8+tRm1fUCsKEoegOXzP7YGvMdvUqdHI=;
+	b=RK5E6iDEqq2v4XtCyyErtmaucWoIZkT4LPzJXk23FK6VTm97AMAjVPk0XDTDqRKgUbgL
+	 uoU5Q4vjpZqEE1ctWUIRvzWD07aQeYDW/+ausdqw+UURhJm4RS+7qF0c5ABIWBbz/nS/a
+	 B6M59EbiWW4Elr7ZV2X66MzfoaX+sfE+jIz8NAGOTODNmrxsT13S3GpljIuDpwr+b15gb
+	 7bxatMrV0ylnyB0HCH59GjlqqfshhmLMpn9QA2gotUPORbl4R9UKE554sqlTGEwIujOsO
+	 1+TbYJzW4XqS2GwKjmqAJK6v86t+o3v+PMEPyrMwJjVZPbqwDjzlmyodnAuayTHHQvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Zzqk4h7w;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MgWFLHZI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C2E7606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 02:04:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C2E7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A3AF606A685;
+	Thu, 24 Dec 2026 02:04:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Zzqk4h7w
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdd16d737bso20918455e9.3
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 18:04:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798077872; x=1798682672; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SSs2rwtXBUrXV29XcldMiyDceejuVQYWx27pUejiYH4=;
-        b=Zzqk4h7wDjBhxL52XxIlBk5YbmQa9aK/lnu/W5lmf4PRxhijKQOi1dxQa4WyC1vgWc
-         qxhJwVivqQKCsRMFxC8el3ffGm6mgJk6O51ElAIRql+aA04jIRyjdJVoZy6rdVdEinG4
-         GbsnwQMH/g2d8oFAQIkZQUYWPi3pcYPIDwaRxuZppsOr6K6unnY4WqLK3pYplq5bgSWE
-         TBR/XSt7f2sInb+qU9qsWi/A3tVuKqp7DKttlC7OSUupTwobNs/+w9bYevA9KNQD+Her
-         NjLuKu2SaqSdkz5xiu4uOk6J7oG1sm3oOTSA7qGN4pN+njS07yZ8JUhXkvO+fP1fa8hQ
-         +vjw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798077872; x=1798682672;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SSs2rwtXBUrXV29XcldMiyDceejuVQYWx27pUejiYH4=;
-        b=brHe6dkvXf8i4dcFyLPI3m+567fK64zBQdxNcL85QMv64xv5z84ageLYkgvWJqELFq
-         um5v0lGcfzt+eNEZpUMlpQvPTD571DUYsKnyS/VJPGWYcRKFa88atzpWt+nuWvIniilh
-         ZnoSgjZUyu5wO0g1X/BCysx9fGZBG7oqASLmOXtyelaaGFNSRJ+j1jwCJWlBMG+Cx6gw
-         v6pYKV2q4lPNCKbBM/ekTFAb2ieCwf99v925YL3vZqzOk9g46P2fJy3ZXvCD2gpmsuSb
-         cOnArJYnPTnzs8tR10hRyJCkfYnCyIU37hjQkp/FW0qvgT7ww/AtzsM8sfmNeZJTtXnR
-         /2Nw==
-X-Forwarded-Encrypted: i=1; AL+hErFVgO11bzPVOXOhTxbng+OX+nXoc3g5JakkWQBYXCpJMqPGZj255TKPvcus1ExjvYvb82wgUKCP86VMie0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFXHy1wZi7SwEh9RkbBF7y0JyUJywjbCOrU8ewamCTFlRg85Cro
-	zd1qH4ViqMdsTRwe51DEM29GKBL6u3TKf0E52s1be3XqRnUf49qTroNIAwiRtdVIG2YiQuKeBxf
-	WQT/ycGQ=
-X-Gm-Gg: AZFdTZejVctIoic+GRa7bQ16J2mShb6x74yu5e/sgJGZrDRKHifBjnKDcnK5sAjhkdG
-	xTRp+QDPIvhJA5/CLk8L2n9VhyEbYv8MWuMYWVvbNxirtftEZQM2jxCUKeVIaoFe1F46fuva2bR
-	5mjsjVOajlYAZU6B4QUh+35e1+/VT2ON43BwPZNkbed4V/YIjFsOEh/p12MkpSYOTBiMWuhL8pL
-	9RlTgONzEzU5UT3ZO/0L1Q5RkrZuc253ka2YICrA1DSZ9lRlOplm5P6E6fkgseswj/F3yqP1K4l
-	+updNyZzOz1hGf6tR29DnsUZVB3E40zsu0DQJg/vD+B6ZgB/U9DbDeJep/Dt3QCyd2ukqUcygUA
-	PrWyLVtk+9XNO6ET/z3NJe4YMr+c4r0rhnr0vVnR1iY4caK55WVSlnd+O4FpasKu2NEHxNUpigb
-	5se5aD57AK+S0qsLEmv4NfXKL/gsy8onvrr1HuzHjl6uJptBSzP7duQEt3pB+BOFFFuQ866zRSn
-	rlAmEKECjfQxoUdBEGiLb6gvVLd2poCn59QOIiGllt6EUl1m+Ymkxt+3GEhgHvijtFCAbpSEY8T
-	RlQ7wBopq9S4R4VXrVOCz2yKKhdc/fi7eub5/o6hVLzGjxCVByAM4/Ru+CvmxFAQwcp29P+XShC
-	J1W0AhI/p1PPNYKjRngOOkRhbJmGwAC8vU5SWMnkEJ6UMFZODm+QgovUpxTfLm+gAMHq2Jbp/Jk
-	6FOzddObZriAvQZpzaOMA8s8gQ87Nq
-X-Received: by 2002:a05:600c:8b84:b0:4bc:245f:67ab with SMTP id 5b1f17b1804b1-4bdcf8c0617mr109282555e9.35.1798077871892;
-        Wed, 23 Dec 2026 18:04:31 -0800 (PST)
-Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6afbecfesm21338874a91.17.2026.12.23.18.04.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 23 Dec 2026 18:04:29 -0800 (PST)
-Message-ID: <c4d3bb24-3555-402e-86f8-77d4c6f777d1@clyso.com>
-Date: Thu, 24 Dec 2026 03:04:26 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MgWFLHZI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8E7A1F000D9;
+	Thu, 24 Dec 2026 02:04:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798077896;
+	bh=GTBTJMKZUqXn8+tRm1fUCsKEoegOXzP7YGvMdvUqdHI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=MgWFLHZIOYUhOvqYjMxBRHE+S4AdpqVXJW90IOc2TMrARUNM0q6GN6pJt1zG5Q4az
+	 KNxCBPtm6flvBbZV2FhtKqQS1D2CDvbG58bs3NxyBku7Sal2iLJ1dMOWgrmX4pJCUS
+	 dePJHN+dQgl9jeo1ruBqPSvFEojlQqOWTi9ruTDmUNEBWQwvUILGnUmo8bHqRU+XMB
+	 URsmQ7vxbBhHQ9lqeG1Eola7yLi4WM22C/FUHrGeYDP19GPXhrYvGCwHqW6DdtFG4o
+	 hh2rivOIn7Mn4FH7bJXAsVB85Ynga8mcbHpa6aG1ZPGxTOmJhy7EONRlX8uU9pbseR
+	 UK2UxRCEltNfA==
+Subject: Re: [PATCH] net: via-rhine: replace smp_rmb() with
+ smp_mb__after_atomic() in rhine_start_tx()
+From: netdev-bot+sashiko@kernel.org
+To: wangyang25@otcaix.iscas.ac.cn
+Cc: kevinbrace@bracecomputerlab.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, kuba@kernel.org
+Date: Thu, 24 Dec 2026 02:04:55 +0000
+Message-ID: <179807789522.179043.5712341170393699984@kernel.org>
+In-Reply-To: <179782946958.3834726.11712716810685720988@otcaix.iscas.ac.cn>
+References: <179782946958.3834726.11712716810685720988@otcaix.iscas.ac.cn>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,40 +62,137 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/4] netfs: pass the kiocb to netfs_write_begin()
-To: Max Kellermann <max.kellermann@ionos.com>, idryomov@gmail.com,
- amarkuze@redhat.com, ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261221131950.787808-1-max.kellermann@ionos.com>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20261221131950.787808-1-max.kellermann@ionos.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-Hi Max,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-On 12/21/26 2:19 PM, Max Kellermann wrote:
-> netfs_write_begin() gets its folio with __filemap_get_folio() and
-> FGP_WRITEBEGIN, so it loses the IOCB_DONTCACHE flag of the write, and
-> an RWF_DONTCACHE write never marks the folio for dropbehind.
-> 
-> Pass the kiocb to netfs_write_begin() and get the folio with
-> write_begin_get_folio(), which turns IOCB_DONTCACHE into FGP_DONTCACHE.
-> It also passes the length of the write as a folio order hint, which
-> changes nothing for mappings without large folios.  Ceph is the only
-> user of netfs_write_begin().
-> 
-> Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
-> ---
-Tested on ceph-client/testing (52117d176e39) with KASAN, lockdep and
-DEBUG_VM, as part of the whole series.
+Critical: 0 · High: 1 · Medium: 0 · Low: 2
 
-And code LGTM.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
-Tested-by: Xiubo Li <xiubo.li@clyso.com>
+- [High] The patch fixes only one side of the TX stop/wake race, so it
+  does not close the lost-wakeup bug its commit message targets.
+- [Low] The patch says it fixes a lost TX-queue wakeup (a 'Dekker TX-
+  queue wakeup defect') but has no Fixes: tag and no stable Cc.
+- [Low] The commit message does not follow kernel changelog conventions
+  and leaves out what a maintainer needs.
 
-Thanks
-- Xiubo
+--
 
+net: via-rhine: replace smp_rmb() with smp_mb__after_atomic() in rhine_start_tx()
+
+This commit replaces the smp_rmb() that follows netif_stop_queue() in
+rhine_start_tx() with smp_mb__after_atomic(). The aim is to close a
+store-buffering race between stopping the TX queue and re-reading
+rp->dirty_tx. The changelog cites herd7 AArch64 litmus results as
+verification.
+
+> Affected Location:
+> - Repository: `https://github.com/torvalds/linux` (`linux-v7.3-rc7`)
+> - File: `drivers/net/ethernet/via/via-rhine.c:1870`
+
+[ ... ]
+
+> Verification:
+> `herd7 7.58` AArch64 litmus verification: both `DMB ISHST` (`smp_wmb`) and `DMB ISHLD` (`smp_rmb`) allow Dekker store-load reordering (`Sometimes 1 3`); replacing with `DMB ISH` (`smp_mb__after_atomic`) yields `Never 0 3`.
+
+[Severity: Low]
+This isn't a bug, but could the changelog follow the usual kernel
+conventions? Right now it uses markdown code fences, a GitHub URL, a
+"linux-v7.3-rc7" version string and absolute line numbers.
+
+The message also doesn't name the accesses that race:
+
+  the XOFF bit store vs the rp->dirty_tx load in rhine_start_tx()
+  the rp->dirty_tx store vs the XOFF load in rhine_tx()
+
+It also doesn't describe what the user sees: the TX queue stays stuck
+until the watchdog resets the chip.
+
+The herd7 summary says DMB ISHST (smp_wmb) also allows the reordering,
+but this patch doesn't change any smp_wmb(). The only smp_wmb() on this
+path is in rhine_tx(), and it is left as it is.
+
+Did the litmus model behind "Never 0 3" include the rhine_tx() side?
+Could the litmus test be added so the result can be reproduced?
+
+It may also be worth saying that on x86 set_bit() is already a full
+barrier, and smp_rmb() and smp_mb__after_atomic() both compile to
+barrier(). The change therefore produces the same code there.
+
+> Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
+
+[Severity: Low]
+This is described as a fix for a lost TX wakeup, so should it have a
+Fixes: tag, and possibly a stable Cc? The smp_rmb() being replaced and
+the stop/rejuvenate logic around it came from:
+
+Fixes: 3a5a883a8a66 ("via-rhine: close SMP transmit races.")
+
+> diff --git a/drivers/net/ethernet/via/via-rhine.c b/drivers/net/ethernet/via/via-rhine.c
+> index dbbbaf7f20ac9..4c3c06ef6414b 100644
+> --- a/drivers/net/ethernet/via/via-rhine.c
+> +++ b/drivers/net/ethernet/via/via-rhine.c
+> @@ -1868,7 +1868,7 @@ static netdev_tx_t rhine_start_tx(struct sk_buff *skb,
+>  	/* dirty_tx may be pessimistically out-of-sync. See rhine_tx. */
+>  	if (rhine_tx_queue_full(rp)) {
+>  		netif_stop_queue(dev);
+> -		smp_rmb();
+> +		smp_mb__after_atomic();
+
+[Severity: High]
+Does this change close the lost wakeup by itself? The completion side
+in rhine_tx() is not changed. It still has only smp_wmb() between its
+dirty_tx store and the XOFF load:
+
+drivers/net/ethernet/via/via-rhine.c:rhine_tx() {
+    ...
+	rp->dirty_tx = dirty_tx;
+	/* Pity we can't rely on the nearby BQL completion implicit barrier. */
+	smp_wmb();
+
+	netdev_completed_queue(dev, pkts_compl, bytes_compl);
+
+	/* cur_tx may be optimistically out-of-sync. See rhine_start_tx. */
+	if (!rhine_tx_queue_full(rp) && netif_queue_stopped(dev)) {
+    ...
+}
+
+smp_wmb() doesn't order an earlier store against a later load. The only
+full barrier on this path is the smp_mb() in netdev_tx_completed_queue().
+That barrier is only built under CONFIG_BQL, and BQL can be turned off
+in net/Kconfig.
+
+With CONFIG_BQL=n this is still a store-buffering pattern with a full
+barrier on only one side:
+
+CPU0 rhine_start_tx()
+    netif_stop_queue();        /* sets XOFF */
+    smp_mb__after_atomic();
+    rhine_tx_queue_full();     /* reads old dirty_tx, still full */
+
+CPU1 rhine_tx() (NAPI, no netif_tx_lock)
+    rp->dirty_tx = dirty_tx;   /* still in store buffer */
+    smp_wmb();
+    netif_queue_stopped();     /* reads XOFF == 0, skips the wake */
+
+Suppose that rhine_tx() pass retired every outstanding descriptor. Then
+no later completion retries the wake. Would the queue stay stopped
+until the watchdog runs rhine_tx_timeout() and resets the chip?
+
+On x86 this change doesn't alter the generated code, and TSO still
+allows the store->load reordering in rhine_tx().
+
+Should the smp_wmb() after rp->dirty_tx = dirty_tx in rhine_tx() also
+become smp_mb(), so that both sides of the pattern are ordered?
+
+>  		/* Rejuvenate. */
+>  		if (!rhine_tx_queue_full(rp))
+>  			netif_wake_queue(dev);
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179782946958.3834726.11712716810685720988%40otcaix.iscas.ac.cn
