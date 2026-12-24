@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798096176;
-	b=prjXmwGwWa40FY8KhEtj2kbkSpKl4pkS4eHqDi2/s7WY0NZsQ44c2WGdRQbWHfSYtgm8
-	 Zdk8Spw4vExjwdaVj9/97JUYQLBRR1vmT0vgc2KogcCLyyVZgqPr3PwtGCEaTCBgmA+/l
-	 P++5KJg79TjsTWqF3L5XREY5B6EtHmRBWUgxnzU95XuP910bpZ2sN0STP4Ty2O1rriuOc
-	 frTFkvLzbNoug+y18apBQA9hfsFF6Gc6UHL/4EcLuSSIZVOmXShWZqe6pWcKZ8vafDkPt
-	 0hJrriAO5YITC/xXZUFnmllzCheczTCNtliIbMpu3bTHBId7HNUfAuObInx/sKdmcng==
+	t=1798096179;
+	b=HkaS+XDXrnMeiOTAPGmksxFkt6l+d6vrUuiiIE9klm3s8pzOco+GvUH5zGh0h3QjBZGh
+	 XAKw8x0SQXs1dDPEmGlOGbJebOvcDBDueIT6pH90bd0T4GInxHV9jM5vaCDK0+CkiI0Le
+	 8FRFrV6r1rrzZ8+xpOebjvDYOaIokXyImAFJgNrn+DlTGGHWcB+ld27Ws/Gpkkm844koQ
+	 YLds61/RsJxVMyhnuouKfVGZiFknarN3UJ5htOxUb6p30S7g9vba9qjt0xG36A+a/73XB
+	 fauaqZVPmKbZ+L/6k+GdtNnMKlZDNKJOCXaozmizfS++3LxFcyxiVIHotumMywp/TfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798096176;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798096179;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CKFfLfWp7TPS1uoXNjvoMTPdbBBkfEacwefKox7W4yo=;
-	b=nsgovduUJruWfskLE+4R1vebtPRt36RMr6R8BjpwDW775YPKE+79ZOmDNDk5lz07Wulb
-	 qt+xWs66+9ZyROLk5EhEIGRDfADIkVWtoWggu3QMga7ZVTZb+kNcIUReBISnXHc5fmFD4
-	 jJJFofARtpqF79Y2dXfn34QMS87H0crFhlAxaCeVfKeIvKwLwc56YILLJeUvQ/dE0rUgx
-	 SvswMLubbizYXZ+q7Y88btvtgZjnbgyjdCVQBGWEBFFBXYauyy/5qv4+UCJroYeZ9hSUl
-	 N7euvGr+9U1fn6Ydw8bquphJMFlcvHKUfQDujSPXyI4krsyA8yShPjq5Tm/XuZJQNbQ==
+	bh=7exD5od8LDeOy5Rvi9n/24vlN4BIp7YvlpxEvQ0Rxz8=;
+	b=dxQImGPwPEkzoA65liDJC9ekBxby0lZBB5/z71g+lbqd/NqVRJTiSUdNgeN4yzVpdoR9
+	 Lr9QY1qXDLnyzzzDXaK0jIDeyciwkajegG7GHOlulMMPpgpV/zpQ+CQHIx9iiKQKD3XP6
+	 vlBchjHWOlBXQCXq4BRjnP8s1pp96MAV58W/RzECILeBr6O6OS9jc1Bh1HLKf/qGqtspP
+	 REuKC5tl3LtBO/2saQuCQyuuEHvbMicOCen3/O+6eegJ2yhUL/UE+xqlmc6vLlm2RwrYi
+	 566gFYkXMbKu5CVBQUDRdva4cpNGLA1UhyJhPie2GqhuB4QZj2yZUSnfNZ3kvQoiEzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gLxBgRtl;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="xq/YQeYz";
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E97E3606A336
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 07:09:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E97E3606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4165A606A322
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 07:09:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4165A606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gLxBgRtl
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8f262056765so1339295b3a.0
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 23:09:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xq/YQeYz
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f775b08c86so15915895ad.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 23:09:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798096175; x=1798700975; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798096178; x=1798700978; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=CKFfLfWp7TPS1uoXNjvoMTPdbBBkfEacwefKox7W4yo=;
-        b=gLxBgRtlA1xnFCbk3HJFzcUa9t0LmoezfkEJlvNqZMj4scD6+K1tubyiZFZ1LQTfmm
-         Hg2PbiEsmIluvQ3BwFyzZrYP3yKZ94woEp73NWTVg1rLpfSr66C/NwvwfL9NOUwxhALq
-         Jc404HZ2XRO8MS9GazzHGoqSwgpKmgl59Zxp33mUWElJhxOaXhus1RCdREBiqo4y0/PL
-         A+02Hh2Sw3OZGfb/m84p0thzHhzQeQlJfnH6o/K8ebXVaLX0mySEJz8o547hMImZgRzb
-         im+nsx1JnrN3Qmc6jQhW6WLH8Dn1m+Kkrf+kCl1xGyk+FBJYdaoNErZz+OcGZ3WGpQD3
-         nS3w==
+        bh=7exD5od8LDeOy5Rvi9n/24vlN4BIp7YvlpxEvQ0Rxz8=;
+        b=xq/YQeYznv+dF8b3SyC6SvN1M6uV66YIYbcP2H86cClBC5+AhqKoLgaG40A0I5NPlF
+         KCRYjNAITfbgV2dgQuAAvzPzLz/DHC6+BlyFXH20UlgktVj4tMEXTGWragXG5fP3nlLG
+         BkrikSSuou76wZTrjnX7UEQhMWwSOWs1wK7sWNO4lDwOnEeaw3UnhNQAZMyCBc/U8cU4
+         hx++enVaKxYEhZHqt1tiQjX+GK0TqkqwTrCb30HyD3X+plmdfQw1Lv6S4REsqKJDGWkK
+         gS76Fyk0W+0D2ToJdfgExr/R1CVvsCYqsIFCw/CqtsJQXyQoujs770pubPyxwj7re1ig
+         qLTw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798096175; x=1798700975;
+        d=1e100.net; s=20260707; t=1798096178; x=1798700978;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CKFfLfWp7TPS1uoXNjvoMTPdbBBkfEacwefKox7W4yo=;
-        b=IDXt/7uvUaJiFgOA8LI4LHCE/wblZ0yH4kzIb6JfGrHbWSmaVUsbJH54bP21yzEwgk
-         SUM1C5atQxwpAU39+gLYTwA1YPCZuYcTiV6Bw4LYb9qRRrKotgS8cRYVVBbeIsf3dbUH
-         2Pg7fWqeksgMN0cOqI+jiYuds9aHUjL9P0HMoMXlxnlGTAZcOoYVkybTOZiC8uGlzKe2
-         2nRPNN36AGMvt28YhbDgFhT87dasMb+6XwfWc9LC/txq3fbDY/rW7xlKlxsy4CwAUBDG
-         qZg7/clP10QQRrk/GUobo4QnTtkf6xnpB7iQmh1QHBhWAM6melu4QFSDhJbwNu1ra2O4
-         RBpQ==
-X-Forwarded-Encrypted: i=1; AL+hErEDKbl54JqcTC8jALYrt0VqMRji5JXJj4aMR7CWWXvgJnA6PKzwntdeoQVDIEWL6JXCKcf0S+HaNUgAO5Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFS+pVSFQ/QGTOWqG213LQd2wXNP+q1IMowJLnjFgXPw8qcXZjf
-	Swk4yJZ8IUtYfsGEXvXoCkEmLgO4LTdJ4GniUBfUdJBdyNtMXD2DlhT0
-X-Gm-Gg: AZFdTZdqCRErMs69uVaQhc6kxIbFXOEb6FWeEAG+W5ksLCHgIHNkUgFP9jo4yOef5We
-	qSQxqsq4Fclea49RrbhK2h9yCJcmid3lLY//UyTO9TZHPv/YehIBeEtW2ttfVJ85lM1dNYN663I
-	7Ji8IGyl6FiZI+nV3Ufe26Tw+Pw/VRdFHoAEuLLEzQfaKOt25JSXzMsJkEeYC2fYiKLq+jOfYhy
-	Y9JVSVMgbe0NNzKm3piMqFW1d3XTm0YbEyAxfWoyhyc0lxJjIWwJC5HlqBkiINqkM94vNSwb8hf
-	XAT670V8LcL9RfoxH4vQoldWab6myW2PwqZy+TYYjLFRzdoXEJLxV94cBS+HmivsQCns5F6h0rU
-	MU6k0MUu98yozTdns/RLOMHYEeg9RYXzQh0qSctDUkkZ7ZGSQ1i2joWbhn8dp4cGei+VwBxO7cq
-	6DR5xtNWN4rw9DbiyWvwje5XfJWav+5HLE21vORAw6yam7ptb1MzYFGpKtqo9uVsaSDxOFNoFjq
-	WJ0i5rOn5+tfxEzWgaDCiaI3LOtSrRyFZEPXxejDFQjTeWghA7D2Gh3apjlMW0z7cSxh0j0O6c/
-	02X4TZgQYlvgLMHxSDlTJBDS4t9K1ImgFkMg9u5gZKj68rpFv51kJuiZQuSxTn4dtEyAfGiaiyb
-	UZGGZ0W4oWTcZ
-X-Received: by 2002:a05:6a00:951a:b0:8e3:c5fc:8de1 with SMTP id d2e1a72fcca58-8f274dc5aafmr6046591b3a.21.1798096175204;
-        Wed, 23 Dec 2026 23:09:35 -0800 (PST)
+        bh=7exD5od8LDeOy5Rvi9n/24vlN4BIp7YvlpxEvQ0Rxz8=;
+        b=Kuw+JJzisBjD65GD1T4KNalbYxz/7LyuduhRrxjkRqIeIj3eVM8GhepUxNrEM8yRTQ
+         gFYyl/kB8JCXvd6fb/J0R4LCH8K7xB0TVnjDISNmpY3p4zgX75zi83MgsnvV43zmUKHc
+         /DRVs8NWdFLAIYAkPZCuQGJJj7m5UuUFvpVV9w9os9fat3Y1ZyVA/I11Eb7nqrSxze+/
+         dhl5C8k3ViP83njZfO8iWOVAJCzYBiup5QkITnymJRtj8+48C5HGyV5nhRnc4PkK3F8n
+         CGhwbWMtgn4Jd5DZdRXf+44M+SDEdR4tuEZBk8oFqihsuA5CO/XXLgINy9hYAStgufiy
+         EH1g==
+X-Forwarded-Encrypted: i=1; AL+hErHUdAfS+C8x/1Tih9jWoHGeq9B+7WsUBa1ZLj5p/79Q8a1/PI4rvED4hmUDAXOHifQYMoqTktrHNbEG2ic=@vger.kernel.org
+X-Gm-Message-State: AB4q+uExYYwA9asg1TsCP31x05MiP9KKTR85cvnV/8N+tRg/Et02mfmd
+	kKftGaj2N3Qe8BsW2OdrVZDpcqHMRJNsir206+b7njahKk2mq4Cgibob
+X-Gm-Gg: AZFdTZeJOn2klfm22PcdQ8P6cC4MLyCMbicul41mn5ZYRsklnfGMad2EzW8VAAhYktl
+	94bL5E0mo5JBM6LBdsXn6RguUFc9m2qt+rhtlAPsNdeVL+nTBXTJqbMhnt6RN/+nrKlaIqSLpzl
+	8/vwwWigHUZHB49W+7o65awwPGqWQZ95NR9NaHogf3kfTYcWW0Ib2NMYpR5dHasTDfOGG/OwWyG
+	lKnx94ZeFPXBUWSaoBtyqe+8BJ8SKAbhFSMS87bHEZOMKKYyb/gLl4N54pMwrCPcIo4TtHWdb3c
+	SklRjkfUapWtruoVijzP95miz3Gu7hoBlnLkFdSdd2m5dBuw0byB8ZNrBpPmyNRsGYpqzLlgtwa
+	zNsyZkbLw2BL3MWzs5tq/GHf0MSiEg9+QpHVBckVUrexRnCKzwxf1qaWrWgmJChGE/UADFhFmnd
+	PeKBmiMYDmqLbVBU3I5sEsSQCt05u/DOOmhaLKciNkQ3Cwrjgl6SfDbPIHqJgiTwhnaA2W5+/y1
+	q5agF23m2rD/xxWT/akIkQ7OG+aRb+Z3Vip88gogZ6I/Ur04rBhYQcOOwFX94GpHSeaFbUSd3gF
+	CfN9QuKDQ5gpi3jcVO2Vk5tLdTbF5eevtJdKe/pQzc9C6uFs5Cn8AkE8RXcDjwOYmmE0zrd0NSQ
+	iCVuQxuJtmY45
+X-Received: by 2002:a17:903:2284:b0:2f7:3736:6c7b with SMTP id d9443c01a7336-2f772110c91mr66803755ad.7.1798096178474;
+        Wed, 23 Dec 2026 23:09:38 -0800 (PST)
 Received: from archlinux ([2402:e280:3d52:6ed:433e:591b:123:597e])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246253116sm12520087b3a.25.2026.12.23.23.09.32
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246253116sm12520087b3a.25.2026.12.23.23.09.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 23:09:34 -0800 (PST)
+        Wed, 23 Dec 2026 23:09:38 -0800 (PST)
 From: Danish Khateeb <danishkhateeb03@gmail.com>
 To: Parthiban Veerasooran <parthiban.veerasooran@microchip.com>,
 	Christian Gromm <christian.gromm@microchip.com>
@@ -86,9 +86,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	linux-kernel@vger.kernel.org,
 	Danish Khateeb <danishkhateeb03@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 2/3] most: cdev: don't use the interface after it was removed
-Date: Thu, 24 Dec 2026 12:39:21 +0530
-Message-ID: <20261224070922.153945-3-danishkhateeb03@gmail.com>
+Subject: [PATCH 3/3] most: configfs: fix use-after-free of links to a removed device
+Date: Thu, 24 Dec 2026 12:39:22 +0530
+Message-ID: <20261224070922.153945-4-danishkhateeb03@gmail.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261224070922.153945-1-danishkhateeb03@gmail.com>
 References: <20261224070922.153945-1-danishkhateeb03@gmail.com>
@@ -103,134 +103,112 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-c->iface and c->cfg point into objects owned by the MOST core, which are
-freed when the interface is removed. A file that is still open can
-outlive them, but some paths use them without checking c->dev first.
+mdev_link_release() only takes the link off mdev_link_list if
+most_remove_link() succeeds. That fails when the device is gone, so
+removing the configfs directory of a link after unplugging its device
+frees the link while it is still on the list. The next device to be
+registered walks over it:
 
-comp_poll() reads c->cfg->direction:
+  BUG: KASAN: slab-use-after-free in strcmp+0x16/0x40
+  Read of size 1 at addr ffff888006bb115c by task insmod/78
+   strcmp+0x16/0x40
+   most_interface_register_notify+0x37/0x90 [most_core]
+   most_register_interface+0x650/0x6c0 [most_core]
+  Allocated by task 75:
+   most_common_make_item+0x48/0x120 [most_core]
+   configfs_mkdir+0x24f/0x440
 
-  BUG: KASAN: slab-use-after-free in comp_poll+0x6e/0x120 [most_cdev]
-  Read of size 4 at addr ffff888008a274d8 by task all/79
-   comp_poll+0x6e/0x120 [most_cdev]
-   do_sys_poll+0x3c6/0x6a0
-  Freed by task 79:
-   device_release+0xbb/0x100
-   kobject_put+0xd4/0xf0
-   most_deregister_interface+0x140/0x190 [most_core]
+The opposite happens for a link that was never created. It is not on
+the list, but if another link to the same channel is, most_remove_link()
+succeeds, disconnects that other link, and list_del() is called on an
+entry that was never added.
 
-A writer waiting for a buffer calls ch_has_mbo() when the removal wakes
-it up:
+Initialize the list head of each link, so that list_empty() tells
+whether the link is on the list. Only disconnect it if it is, and always
+take it off the list before freeing it.
 
-  BUG: KASAN: slab-use-after-free in channel_has_mbo+0x77/0x120 [most_core]
-  Read of size 8 at addr ffff88800444c4f0 by task all/89
-   channel_has_mbo+0x77/0x120 [most_core]
-   ch_has_mbo+0x38/0x40 [most_cdev]
-   comp_write+0x24f/0x430 [most_cdev]
-   vfs_write+0x121/0x2b0
-  Freed by task 87:
-   device_release+0xbb/0x100
-   kobject_put+0xd4/0xf0
-   most_deregister_interface+0x140/0x190 [most_core]
-
-comp_open() has the same problem when it races with the removal, as it
-checks the direction before it takes io_mutex.
-
-In comp_poll(), derive the direction from the file mode, which
-comp_open() has already matched against the channel. In comp_write(),
-check c->dev first and hold c->unlink while using the interface, so that
-it cannot be removed in between. In comp_open(), check the direction
-under io_mutex and after c->dev.
-
-Fixes: 9bc79bbcd0c5 ("Staging: most: add MOST driver's aim-cdev module")
-Fixes: aac997dfdd58 ("staging: most: add poll syscall to AIM cdev")
+Fixes: f9e6b51a998d ("staging: next: configfs: fix release link")
 Cc: stable@vger.kernel.org
 Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
 ---
 
 Notes:
-    Tested in the same way as patch 1. With only patch 1 applied, poll()
-    after the removal hits the first report, and removing the interface
-    under a blocked writer hits the second one within 5 rounds. With this
-    patch there are no reports in 60 rounds. poll() was tested on RX and TX
-    channels.
+    Tested in the same way as patch 1, with CONFIG_DEBUG_LIST=y.
     
-    The comp_open() race was found by reading the code, I did not reproduce
-    it.
+    Without this patch, removing the directory of a link after its device is
+    gone hits the report above when the next device is registered. Removing
+    the directory of a link that was never created makes the device node of
+    another link to the same channel disappear, and warns about list_del
+    corruption. With it, both are clean and the other link keeps working.
     
     An LLM was used to help with this patch.
 
- drivers/most/most_cdev.c | 32 ++++++++++++++++++++++++--------
- 1 file changed, 24 insertions(+), 8 deletions(-)
+ drivers/most/configfs.c | 28 ++++++++++++----------------
+ 1 file changed, 12 insertions(+), 16 deletions(-)
 
-diff --git a/drivers/most/most_cdev.c b/drivers/most/most_cdev.c
-index 7177eb53f60e..afd8470a68fb 100644
---- a/drivers/most/most_cdev.c
-+++ b/drivers/most/most_cdev.c
-@@ -55,6 +55,20 @@ static inline bool ch_has_mbo(struct comp_channel *c)
- 	return channel_has_mbo(c->iface, c->channel_id, &comp.cc) > 0;
- }
+diff --git a/drivers/most/configfs.c b/drivers/most/configfs.c
+index 8f5158d95bc3..fada61e9cf81 100644
+--- a/drivers/most/configfs.c
++++ b/drivers/most/configfs.c
+@@ -149,8 +149,7 @@ static ssize_t mdev_link_destroy_link_store(struct config_item *item,
+ 			       mdev_link->comp);
+ 	if (ret)
+ 		return ret;
+-	if (!list_empty(&mdev_link_list))
+-		list_del(&mdev_link->list);
++	list_del_init(&mdev_link->list);
  
-+/*
-+ * Condition for a writer to stop waiting. c->iface may only be used while the
-+ * channel is connected, and holding c->unlink keeps it that way.
-+ */
-+static bool ch_tx_ready(struct comp_channel *c)
-+{
-+	bool ready;
-+
-+	spin_lock_irq(&c->unlink);
-+	ready = !c->dev || ch_has_mbo(c);
-+	spin_unlock_irq(&c->unlink);
-+	return ready;
-+}
-+
- static inline struct mbo *ch_get_mbo(struct comp_channel *c, struct mbo **mbo)
+ 	mdev_link->destroy_link = tmp;
+ 
+@@ -380,23 +379,18 @@ static struct configfs_attribute *mdev_link_attrs[] = {
+ static void mdev_link_release(struct config_item *item)
  {
- 	if (!kfifo_peek(&c->fifo, mbo)) {
-@@ -126,17 +140,18 @@ static int comp_open(struct inode *inode, struct file *filp)
- 	c = to_channel(inode->i_cdev);
- 	filp->private_data = c;
+ 	struct mdev_link *mdev_link = to_mdev_link(item);
+-	int ret;
+-
+-	if (mdev_link->destroy_link)
+-		goto free_item;
  
-+	mutex_lock(&c->io_mutex);
-+	if (!c->dev) {
-+		mutex_unlock(&c->io_mutex);
-+		return -ENODEV;
-+	}
-+
- 	if (((c->cfg->direction == MOST_CH_RX) &&
- 	     ((filp->f_flags & O_ACCMODE) != O_RDONLY)) ||
- 	     ((c->cfg->direction == MOST_CH_TX) &&
- 		((filp->f_flags & O_ACCMODE) != O_WRONLY))) {
--		return -EACCES;
+-	ret = most_remove_link(mdev_link->device, mdev_link->channel,
+-			       mdev_link->comp);
+-	if (ret) {
++	/*
++	 * Only links on the list are connected. Take them off it even if this
++	 * fails, which it does when the device is gone.
++	 */
++	if (!list_empty(&mdev_link->list) &&
++	    most_remove_link(mdev_link->device, mdev_link->channel,
++			     mdev_link->comp))
+ 		pr_err("Removing link failed.\n");
+-		goto free_item;
 -	}
 -
--	mutex_lock(&c->io_mutex);
--	if (!c->dev) {
- 		mutex_unlock(&c->io_mutex);
--		return -ENODEV;
-+		return -EACCES;
+-	if (!list_empty(&mdev_link_list))
+-		list_del(&mdev_link->list);
+ 
+-free_item:
+-	kfree(to_mdev_link(item));
++	list_del_init(&mdev_link->list);
++	kfree(mdev_link);
+ }
+ 
+ static struct configfs_item_operations mdev_link_item_ops = {
+@@ -434,6 +428,7 @@ static struct config_item *most_common_make_item(struct config_group *group,
+ 		kfree(mdev_link);
+ 		return ERR_PTR(-ENOLCK);
  	}
++	INIT_LIST_HEAD(&mdev_link->list);
+ 	config_item_init_type_name(&mdev_link->item, name,
+ 				   &mdev_link_type);
  
- 	if (c->access_ref) {
-@@ -194,7 +209,7 @@ static ssize_t comp_write(struct file *filp, const char __user *buf,
+@@ -530,6 +525,7 @@ static struct config_item *most_snd_grp_make_item(struct config_group *group,
+ 	if (!mdev_link)
+ 		return ERR_PTR(-ENOMEM);
  
- 		if ((filp->f_flags & O_NONBLOCK))
- 			return -EAGAIN;
--		if (wait_event_interruptible(c->wq, ch_has_mbo(c) || !c->dev))
-+		if (wait_event_interruptible(c->wq, ch_tx_ready(c)))
- 			return -ERESTARTSYS;
- 		mutex_lock(&c->io_mutex);
- 	}
-@@ -287,7 +302,8 @@ static __poll_t comp_poll(struct file *filp, poll_table *wait)
- 	poll_wait(filp, &c->wq, wait);
- 
- 	mutex_lock(&c->io_mutex);
--	if (c->cfg->direction == MOST_CH_RX) {
-+	/* c->cfg is gone after a disconnect, but open() matched it to f_mode */
-+	if (filp->f_mode & FMODE_READ) {
- 		if (!c->dev || !kfifo_is_empty(&c->fifo))
- 			mask |= EPOLLIN | EPOLLRDNORM;
- 	} else {
++	INIT_LIST_HEAD(&mdev_link->list);
+ 	config_item_init_type_name(&mdev_link->item, name, &mdev_link_type);
+ 	mdev_link->create_link = false;
+ 	strcpy(mdev_link->name, name);
 -- 
 2.98.0
 
