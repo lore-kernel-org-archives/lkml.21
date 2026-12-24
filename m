@@ -1,65 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798108005;
-	b=IDsWosJ3I0Kef/kOHI6vHSGLTT/CkpNnHQG+q0wMXgP19dFQcQB+spLqeYxG6f5LtX1M
-	 tEs8jIpKEE7TTeDTnKzH8OagQE606dPvBBpU/uxNLR8rJWIbEPG4o28vmc2nuzzu4e0su
-	 BtklIDIJGPSA00ms+G9Y426eyXkgpgcbNxOjfB3wxbhmc2R7wqzToxI56mFOgPVTTYzRN
-	 K+fIobMq8R863u9arwZGsrMVtXcVV6eJUaAFjh330tjqR9piX7XE2bQshovZ/DzfVXw3g
-	 h6eOq03uAyNBHcEY/qs0+ht9hDxEcPlrt6kNtyUdoT1lzyZu9s8OZKZujjlUawUsvWg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798108005;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-ZohoMailClient;
-	bh=Ot6CcYGxOtYT/H5lKhC+8g/9THq18kn775Bbf1jbDmc=;
-	b=ISVpRK6NsBZyApm6OQSHTm82i5q50fQpFrhzCYepJNKV6uELiWYacwybrXt8dDav2vs6
-	 x7wLSvkro7uuyLuF5LtyQQaq5O05MawYHHvN2dEok/EJB3Zc0/0eehMXZ3sNh1duQQCNB
-	 A4TZ+KTFPlhVWI9ePO8tmM79BsrMcEwcuhAm1V7dfY8KoP+X/X43Kgyfkqkz4kbWnSXfJ
-	 oLS2hX0dkqemzHb0qKJrjcjEQvVXB0J/LuNgGRf76/GGl6FnW58JXFzCXQaHuBQ1a6j7w
-	 ktwuyeoPPl+x3IT6z+kCz7i0RMW0/ipikfB/UkHSbgIfyVsPRCizMeNHunmKvZJtIAQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lucianonery.dev;
-	spf=pass smtp.mailfrom=lucianonery.dev;
-	dkim=pass header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b="J2/dWM5P";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
-Received: from sender-op-o17.zoho.eu (sender-op-o17.zoho.eu [136.143.169.17])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798108011;
+	b=pAm6cmaEQsUkJGOW6yCo/6UXk6w6iFfxP9jemOucAtMMBhf2rOR9Cnd7w4kN240ADrbp
+	 1YE9wovb++CfOriG9dJhSgbvSlgzt5a6/6ZO+NPfh4NW41f2MH2qYLcykSzXObgeIZWwT
+	 CA9maZfA7A7wyANYvoOQtEwptn8UJGOAU9KzXm9kkb2Pkadp9MvDoxKK+XsqmF8mAtO+S
+	 bIetjayGKK1BpfrVY/OZU0XV3AWQJaF+Ton52QjlZyXn194pkp6GTGTjSyhntIo+JMusq
+	 6hPJwplD/yfgr1/7DK/t6LwbLSWE0pe6Z+tvtTWvIlkSFOM8auHQN8So9HytpQ0ocrA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798108011;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=qkJopjHGoDJ33JdB3aZVt3wmr2AqEB2eLA52N/tOjkg=;
+	b=TdPuY/HcEqJT5MvG5lqNJzvzncsgo1bBojLkDFnEV/KzC8aFAy1FaMySovkFkLLkuANv
+	 sOvrwE6TCk6N39HdePLpQKV+O+sNBZRBIk8A+mLnAqyR/KaeqzBpDO3jwKYquHA0I1pfB
+	 LBflqmRHwi9Z30VM4BQ7gPgofVzHZhF8i7GHZpk/6Tb/Z/nyPpILEmthIDpzjylvPdq0r
+	 VTIu796sVGBa8u8E03s08/rsSd2rJ7EzikUQGQtAfBie/6tFXp4jFoQeEVjHRoChF7UcN
+	 MmIUntv17tk7VymW5hRWVW4xDbWPmXz/lUHKo2MJ+A3a0aavImUEaMJaTqKgtf+oGmg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G13ukmaI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6460A606A31A;
-	Thu, 24 Dec 2026 10:26:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6460A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lucianonery.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucianonery.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96921606A339;
+	Thu, 24 Dec 2026 10:26:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=J2/dWM5P
-ARC-Seal: i=1; a=rsa-sha256; t=1798107992; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=HBzv93A1rzDn6lZo6Fejaq7//VQXciNm1cWs6rfoeqHid5HpzSKlluMEI9aO/58Tq6vsf4WgEjYNCUqX5XN5wFi43nznnfwjFIV+HO/lWdsoREr1hDztGi06/TcssjIX9gZz5Y3sP6N1+6/adyhfBpx4b/BCP9BaylRDOWnX43I=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1798107992; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=Ot6CcYGxOtYT/H5lKhC+8g/9THq18kn775Bbf1jbDmc=; 
-	b=hSPeNBJ9U44k9h684wXFOuvA425H2/ebsIy5dZ1GQX9nb08XiwWYPGibJZjmxHG6HTvMPEU0Tph5xMtE7GlPenXihlv/+0reInFmRtBHeycEDucKwtZrdk7dXnto2sigMR/S1FdodBSqIOklolrbp5NO+PjkSPqzZIlxUqp5Opw=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=lucianonery.dev;
-	spf=pass  smtp.mailfrom=luciano@lucianonery.dev;
-	dmarc=pass header.from=<luciano@lucianonery.dev>
-DKIM-Signature: a=rsa-sha256; b=J2/dWM5PRbumlDE3RuZEU5wGkdTPPVPyMEUNkUNCG2zRVDqw6ucj+5Duwko85r4HcZdJhwfJrcWbbPrkLxL+HTXea4c09RWUlkg0F95oXK4L2ucpRHAEXZ126swBGvxg+BJ5VEl+Zrk+MotXb6S3Gqw2Q7kwv4lTT4vB3SGR01c=; c=relaxed/relaxed; s=zmail; d=lucianonery.dev; v=1; bh=Ot6CcYGxOtYT/H5lKhC+8g/9THq18kn775Bbf1jbDmc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1798107991523668.7329686669152;
-	Thu, 24 Dec 2026 11:26:31 +0100 (CET)
-From: Luciano Nery <luciano@lucianonery.dev>
-To: ariana.lazar@microchip.com,
-	jic23@kernel.org
-Cc: dlechner@baylibre.com,
-	nuno.sa@analog.com,
-	andy@kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] iio: dac: mcp47feb02: fix powerdown state read back at probe
-Date: Thu, 24 Dec 2026 10:26:30 +0000
-Message-ID: <20261224102630.1988169-1-luciano@lucianonery.dev>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G13ukmaI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 410BF1F000E7;
+	Thu, 24 Dec 2026 10:26:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798108011;
+	bh=qkJopjHGoDJ33JdB3aZVt3wmr2AqEB2eLA52N/tOjkg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=G13ukmaI9QGFgwAtVnDRhifNC5jFZ/6p6IbkwCNAoHxwVzJlWkz5DxSoduusk4P91
+	 7oYdYYN//dVITgwHM8JhvUaC1CxPK4fTjiss2dQZdfiueknsfbliUYgQLiTv0pSSt5
+	 pB2h7mxeOXWzTx4c1IOOwyILwhVA4nW+8+hxpIkKzxSnXjgppZ2kekUUV/prfyrs5N
+	 IaDwr6wmzQtkz5Hzv8bdbUHDosAHoQFWjGFcUBira8nIPimvQ3tJqobM5QqkGWSLOe
+	 TllxUrYjo/xxbIXfpCA+c7UkDTRUGPMH01cJcL3nbWmn6pROA9ToBB5izJik8P6Snb
+	 oMeIkHwFq237Q==
+Message-ID: <sashiko-outbox-287191@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH 3/3] firmware: arm: scmi: smc: Use a semaphore for
+ shmem_lock
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Xin Liu" <xin.liu@oss.qualcomm.com>
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261224101510.787235-4-xin.liu@oss.qualcomm.com>
+References: <20261224101510.787235-1-xin.liu@oss.qualcomm.com>
+ <20261224101510.787235-4-xin.liu@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,50 +61,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+Date: Thu, 24 Dec 2026 10:26:50 +0000
 
-At probe the driver reads the power-down bits of each channel, but it
-derives the powerdown flag from the mode index, which is the register
-value minus one. For a channel that is powered down with 1 kOhm to
-ground, the default mode, the index is 0, so out_voltageY_powerdown reads
-0 although the output is off. This happens when the driver is bound again
-while the chip keeps its state.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] firmware: arm_scmi: semaphore shmem_lock regresses latency
+  and RT PI
+--
 
-Use the register value instead.
+commit 155b995d49999923145b69335cde79e63e9c8903
+Author: Xin Liu <xin.liu@oss.qualcomm.com>
 
-The bug was found with the help of an AI coding assistant, which also
-helped write the fix. More exactly, I used an Opus 5.6 orchestrator with
-Opus 5.6 subagents.
+firmware: arm: scmi: smc: Use a semaphore for shmem_lock
 
-Tested in QEMU with i2c-stub by powering the channel down in each mode
-and binding the driver again, not on real hardware.
+This commit replaces the shmem_lock mutex in the SCMI SMC transport with a
+binary semaphore so that SCMI Raw mode can acquire it in smc_send_message()
+and release it from scmi_xfer_raw_worker().
 
-Fixes: bf394cc80369 ("iio: dac: adding support for Microchip MCP47FEB02")
-Cc: stable@vger.kernel.org
-Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
----
-pls dont judge me for the AI, I already got another model, but I didn't
-want to throw away the limits we got for Christmas and already had
+> diff --git a/drivers/firmware/arm/scmi/transports/smc.c b/drivers/firmwar=
+e/arm/scmi/transports/smc.c
+> index d8cc87e777381..8b9680d28de0c 100644
+> --- a/drivers/firmware/arm/scmi/transports/smc.c
+> +++ b/drivers/firmware/arm/scmi/transports/smc.c
 
- drivers/iio/dac/mcp47feb02-core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+[ ... ]
 
-diff --git a/drivers/iio/dac/mcp47feb02-core.c b/drivers/iio/dac/mcp47feb02-core.c
-index 30c23df6294e..a395e97a9cac 100644
---- a/drivers/iio/dac/mcp47feb02-core.c
-+++ b/drivers/iio/dac/mcp47feb02-core.c
-@@ -879,7 +879,7 @@ static int mcp47feb02_init_ctrl_regs(struct mcp47feb02_data *data)
- 
- 		pd_tmp = field_get(MCP47FEB02_VREF_PD_MASK(i), pd_ch);
- 		data->chdata[i].powerdown_mode = pd_tmp ? (pd_tmp - 1) : pd_tmp;
--		data->chdata[i].powerdown = !!(data->chdata[i].powerdown_mode);
-+		data->chdata[i].powerdown = !!pd_tmp;
- 	}
- 
- 	return 0;
+> @@ -124,7 +127,7 @@ smc_channel_lock_acquire(struct scmi_smc *scmi_info,
+>  	if (IS_ENABLED(CONFIG_ARM_SCMI_TRANSPORT_SMC_ATOMIC_ENABLE))
+>  		spin_until_cond(smc_xfer_inflight(xfer, &scmi_info->inflight));
+>  	else
+> -		mutex_lock(&scmi_info->shmem_lock);
+> +		down(&scmi_info->shmem_lock);
+>  }
+> =20
+>  static inline void smc_channel_lock_release(struct scmi_smc *scmi_info)
+> @@ -132,7 +135,7 @@ static inline void smc_channel_lock_release(struct sc=
+mi_smc *scmi_info)
+>  	if (IS_ENABLED(CONFIG_ARM_SCMI_TRANSPORT_SMC_ATOMIC_ENABLE))
+>  		atomic_set(&scmi_info->inflight, INFLIGHT_NONE);
+>  	else
+> -		mutex_unlock(&scmi_info->shmem_lock);
+> +		up(&scmi_info->shmem_lock);
+>  }
 
-base-commit: 9a88e54b751d5e6e155aee61bcae29cef695724c
--- 
-2.47.3
+[Severity: Medium]
+Does unconditionally converting shmem_lock to a semaphore introduce
+priority inversion and latency regressions on normal SCMI transfers?
 
+Cross-task release only happens in SCMI Raw mode, which is an optional
+default-n debugfs feature (CONFIG_ARM_SCMI_RAW_MODE_SUPPORT); regular
+do_xfer() callers always release shmem_lock in the same task.
+
+On PREEMPT_RT, struct semaphore lacks the priority inheritance and
+priority-ordered wakeup of struct mutex.  A SCHED_DEADLINE schedutil
+kthread in scmi_cpufreq_set_target() -> do_xfer() -> smc_send_message()
+can hit unbounded priority inversion or FIFO blocking on a shared channel.
+
+On non-PREEMPT_RT, down() also drops optimistic spinning and sleeps
+unconditionally on contention during synchronous SMC round-trips.  In
+addition, down() and up() take raw_spin_lock_irqsave(&sem->lock, flags) on
+every uncontended transfer, adding two IRQ-disabled sections per SMC call.
+
+Could the semaphore be gated on CONFIG_ARM_SCMI_RAW_MODE_SUPPORT, or could
+Raw mode keep .send_message() and .mark_txdone() in the same task so normal
+builds retain a mutex?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224101510.7872=
+35-1-xin.liu@oss.qualcomm.com?part=3D3
