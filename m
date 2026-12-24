@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798082527;
-	b=M/L+YLre08dLyBDtsRfJWKyQgT1vB9YKdgN1oDMDQ4RQXKWiMxqO/4/zoN4libnOpM/e
-	 uQNh/KNanXuYZvf3znU2zQoDJkTgMcMkwlIS21zYs3NShq0hG2iGnSrAskCuAw4v53G0p
-	 OAd2E6sanEqoR8ZRu2bHNwV/QvIbNGsJ5BygnxohXSPpql2JqQClzp9Y08no2hWbuKXiU
-	 moINq+RKUaCCxO4/Ur/BjXI6Fs1onJX9N8BPRl74caRoONYCWq6joXbzz4DqSc3OVdHG/
-	 2i6VSHu8jAypEHxG9xRNZJe7Jpo90BHkOuSMiQ2mtPqewmldRk/B5+Sf+8iUYocv1jg==
+	t=1798082535;
+	b=1XMYA6E4Pj7FzHQbQAWeKQYD8aib5vQoMDz0HxyAttGE7cpWDQc4S6qjaLPkiSG13qKX
+	 1dE1ElBctHopUvIVe05f8KNj7Q55AV24pbF1D013M1gAu0vx+BAIvJf73a3/0I+mqOc68
+	 VZQHP1zeVqSJrdNO9yzujJqHTc8CKyels8iJWW9x83RIkMnn/iMoIkcf3TksqEAvHk9z1
+	 iXGzIm/TdVYGyWkXocGcVCz9gO0Hic5ERdbDephzeNKpxIj9Qgw6ZypjI2h6sjoZ6+LU1
+	 2PbZ6J1FB/mIO07Hxr2jGaexHqS148W5iJ5K2BJP5frbU10pBTbozYS08IvzRoTentQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798082527;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798082535;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qKY60sxfx2UhY+zTJRxkWVmzuhYauyi0uSzOA0Y0G50=;
-	b=rX7pg9RCaSy9+KQm34Tx+HA9DqLYIhvWuqaULi2EvBUC07Ndn3l8CehYMTnHU8HLuf5a
-	 QNuidv8Xv/mY8yDwsEtxAOBEsHEWDGXYK7dTkN0afLcigc0wz4/hmP5IJqJLS9leIAu7K
-	 mEg31ze0qlBbl4a5yEc53CaFy266U+jg+FxizIerI+vrPBUSr/WJr/0oRhk2wYai532/X
-	 h6/6wJiYBicxp78lJ0Z1fcCOhq5ZP8ut/V89tVZpxW4xqmfdF7eP/hvwCElSfmZJjSBDT
-	 3JnqRTlviQsFEBgY4BTPyaDEFvWF3dBzLETLOdY91ZSLLhQ8zNa7KvSW9Ng7IGERahQ==
+	bh=ME8drLkn5PbEPaO5eezI7X1jvD1cPgHy1h742Jh/0uA=;
+	b=VuWNYAImhR2tW4f8JUWb695j+xMk/en/bA52QgU7ol1cK7BBjjAs/pCx4zM8n7dXfc1O
+	 yyL4Es+Y+YyshynzONaKnHLuDtj82wHpka25jLpx2g1fbIx5X5nE1qldun0UICkwA/mzG
+	 beOKKO7VUHGClCmhGjVfo6OMi9jEp++pdSAP6gzggWYcXLft10NU+FomtNhLv5iIdgyQB
+	 UzGcbcO3grDDSYG9GVIjtDSj4p391ybTzzKjoLUns4CN8bQ6sX1aTF9wlLtK78qcSjYOd
+	 RAts10aDfU5PiM73nEO7kEEocaDE43fRLutGaay50pd/Te0n4yL8bdaZ45F5SOhPvhA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PvSbfwZj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YnGSstNu;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBA58606A333;
-	Thu, 24 Dec 2026 03:22:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A19DB606A31A;
+	Thu, 24 Dec 2026 03:22:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PvSbfwZj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YnGSstNu
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798082527;
-	b=YTkGZm8ASYrXu/hpMW3BQxLNxmVlj3kw44Y2M8Mfc93yqRd2PfPIPO1Pv8rAYsHwIxhX
-	 CN6LnXycKIouVkHN32jvC3CTX+oWc3dtrgF38+YdJc2QClmMmpz1Pw8YI3WM3qWzbiEfk
-	 bg4I6X0KesH5nzH18LJuK7uWrnXz+m0nvQqNxpEsFu03dKsu3T2CQhB+uotuUHe9fj9kn
-	 1pFJgFhaaVA2ocJsV0oV+41xW1/GeK2kDW8JLgwcYVvsbBWbGLlLxyA5KuCSL0yCBOXyZ
-	 5lqCuTvIgPdF0F7K0Nb2ILAi7d27ky/mJ6TbNybECxgDC4Ts6S26r/bA3D2AeaJj8Ww==
+	t=1798082535;
+	b=jYRl7AcNbvGsGQNWd5AuFCOFAxi4ZsemawtVFQjtRTLGjTdIbQHd2wmB69TKEiswv8qj
+	 mAa+eCFK5prr4QQ72zrxluVrqw/1OlSSufnt5Yb50FZ3UXJsrU+xGecTVhVaalJdbYrgp
+	 oksmNImj6joevh0p+pYqPeWLCbtFGB2KfTuDtLfJj7hzjxj4EdKC6xs/36aj2Wy+AGsdZ
+	 /nFgz8dCu1E+KCRQi3JsaZ1UDSsBGHoroRrCIn9Uk1jRwzyyJNR6cOJ03LGM/yd4XHq0y
+	 ZB5FqS2aZey3tNRHnYCAuMFHYQQyK051YVaMi5erTO5yBzPvMoq16/FmaoVbGeoB8qw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798082527;
+	c=relaxed/relaxed; t=1798082535;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qKY60sxfx2UhY+zTJRxkWVmzuhYauyi0uSzOA0Y0G50=;
-	b=xBIARcidmufdp2MVgV2vBt4hMKMbLsHdMPTalIWp5V7J5GFB8X/SmLUXzdCs0UwS374Z
-	 08q6uw3YOdQf9kp0iogdYfCAAxS2ODszci5NEzCnJFuMpEk+bJ1i1/HQn/bXxK7WmC66d
-	 LP+IZYHMM57oPGWFCcKdpgeOVQGFEsgXbHavHIwmTss9YzdRV4FudVBtEpV88UGEWfkTU
-	 5KNwpoK7eU0BMDVrEhrWokM2hGSSXmLpWrzPYj1lMmTugfLWp2dsladpIWnkILha+XLVB
-	 ZVrFER3qBvG0ILR+CAtf3AN9xeenlNM7KIsRinwDE7n9TBDKFZB/xMP509y3aEAdxEg==
+	bh=ME8drLkn5PbEPaO5eezI7X1jvD1cPgHy1h742Jh/0uA=;
+	b=ERG/AyCJfLX44chR0S1Xz0LAjF2wEI3WsL4+JwqoKs4Zw6GrxnqiEJMRwVm6cfOgxs6v
+	 e3vXlNdnbdRUVA952Adc4Ajutc8utmbNn+wuzIusioDPwm/w2EhFoHouBTwFIkm721jes
+	 KGXbjE7eC5pGromYF5H7u8cOC2HsErkk0faH1bgqKaeaGFqlC8NB2a+XnPVyWAo6J2kch
+	 pjMEBI3LDeo+k8fG/F+IrauohBf1OE2b0ardGuipJ64T/UZMm9OGQnO/ofYssgms3KX6k
+	 sMuERWJSIa2wj5VxaIq5EoLV+z3LmvsGp19DpT/iAD+FdfS80fGT4+gtjgN6Pj26l2w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 126131F000DD;
-	Thu, 24 Dec 2026 03:22:07 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 877E61F000DB;
+	Thu, 24 Dec 2026 03:22:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798082527;
-	bh=qKY60sxfx2UhY+zTJRxkWVmzuhYauyi0uSzOA0Y0G50=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=PvSbfwZjKH452SIfBW7H3bdHNq0Ui59qpIygLi0UedH3X1J7Bahf6ZMBnn9+nOmnl
-	 vmSXf2ZjRTk4OK5BM0BfpUmMdhS65G14lKcwf2mhuH0arbIMvsFQ7sgVN1ihGWY7ny
-	 IKU8m5iZjM+SC6TkUPshpZwe/PzfG0+CpRj1IhDRfM6F/rafO0HojEgPoSp/eb8ZUa
-	 k8aht2oXSOk7YrBaEOdhVnACkvb++jNMdI2mZlwg1EE8LvSDwEbZGo5B1rjkTH2m6a
-	 Nhx04Ox39IRDr6qQR3gJ6RErMlOjHh9YocfHf2ReusspG/swAXQIbvAgJN4pZz2Su8
-	 iMQ2CupBoSdZQ==
+	s=k20260515; t=1798082535;
+	bh=ME8drLkn5PbEPaO5eezI7X1jvD1cPgHy1h742Jh/0uA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=YnGSstNu1GNvnythnATqHDaZTOf1LssQZvxd/L3MteUsqMo4fSARoy4eNrgq6YLzT
+	 CXxyKyaVxMSu0kuPNTkJyiNhmaekzPbckNO4cwZHLwF7oalZgssTxJa7QLXWosqArK
+	 AQ/MfypFXm5vaxpE7SZ2nlcdgfCTMVlbT35J18RpSXZNjyZvg+PlF+QWK92W89EDuZ
+	 NY74cziCGE8NtU20fLV1GB62KvJ0x21+yzray2SWWeihZS0yu845BQ4bSvD67sov7i
+	 oIw/YwdFELpk5diNA25qT87RIJUyksVteODMW3DjR1t9MJFGlBXfD8Me3Xi5hPxW/W
+	 VSDKyJqlN427Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8BDA4572E1;
-	Thu, 24 Dec 2026 03:22:06 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 18373572D8;
+	Thu, 24 Dec 2026 03:22:14 +0000 (UTC)
 From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
-Date: Thu, 24 Dec 2026 03:22:05 +0000
-Subject: [PATCH v2 1/3] dt-bindings: media: qcom,sdm845-camss: Add
- interconnects
+Date: Thu, 24 Dec 2026 03:22:14 +0000
+Subject: [PATCH v2] power: supply: qcom_smbx: Make the float voltage
+ adjustable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,26 +84,24 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-b4-camss-sdm845-icc-v2-1-eecdfc9d4822@enser.io>
-References: <20261224-b4-camss-sdm845-icc-v2-0-eecdfc9d4822@enser.io>
-In-Reply-To: <20261224-b4-camss-sdm845-icc-v2-0-eecdfc9d4822@enser.io>
-To: Bryan O'Donoghue <bod@kernel.org>, 
- Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
- Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, Robert Foss <rfoss@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Erik Peterson <emcp@enser.io>
+Message-Id: <20261224-b4-smbx-ccv-v2-1-a0b0dff50bd2@enser.io>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22PwQ6CMAyGX4XsbNU16MCT72E4sFKkJg6z4YIhv
+ LsbXj1+zf9/bRcV2AsHdSkW5TlKkNElwF2haGjdnUG6xAqPeNYaEWwJ4WlnIIrQG2O6vqw6W9c
+ qNV6ee5k32635cXjbB9OUFTlh28BgfetoyKOMB8fzBJsfUefQIGEa/We7Keos+78+atBwZKISt
+ bGniq7s0jt7GVWzrusXwuY8XNwAAAA=
+X-Change-ID: 20261122-b4-smbx-ccv-f777df48db99
+To: Sebastian Reichel <sre@kernel.org>
+Cc: Casey Connolly <casey.connolly@linaro.org>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ Robin Snyders <robin@snyders.xyz>, Raj Aryan <raj.aryan@oss.qualcomm.com>, 
+ linux-pm@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Erik Peterson <emcp@enser.io>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082525; l=2382;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082533; l=7347;
  i=emcp@enser.io; s=ultron; h=from:subject:message-id;
- bh=A3IFNWbNKiDDtPIu5rO1zbiqhwNY48AY1kV0MTPHmfk=;
- b=KKUGoU1puRLI6rKilfgUu6pZn8QiH3t8NKsyQNbBVsau32Jnmw59mGbj0QQCUGNfv+3bruaqh
- Fulp9VYfRWTBHGZ7DNNClSE6h/uJnA5E4XeBe+OFhxcvUKKa6rXPMVZ
+ bh=prk2CFYsF54sCdLHhwlhDZ+097oeSWv1lG8tbJJi0cU=;
+ b=x6ogMPZpxkpvP/ba7f7HrgvR/cgqrDHRbFHkxIE7UDIQ2SoxH9o8GiO47T0xMzD/8mEww6ZLz
+ 5Bml2hr3mV2BD15eHZIm+RnyYHTQW8cGvCIQlhzw2aLqS5suicdD1BX
 X-Developer-Key: i=emcp@enser.io; a=ed25519;
  pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
 X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
@@ -113,69 +111,184 @@ Content-Transfer-Encoding: 7bit
 
 From: Erik Peterson <emcp@enser.io>
 
-CAMSS on SDM845 reaches DDR through two camnoc HF ports and one SF
-port, and its registers through the config NoC. Describe the four
-paths, named as in the sm6150 binding, which has the same two HF ports.
+The driver programs the float voltage once at probe, from the battery's
+constant-charge-voltage-max-microvolt or voltage-max-design-microvolt,
+and userspace cannot change it afterwards. Charging to a lower voltage
+is the usual way to slow the ageing of a battery that stays plugged in,
+and other chargers allow it through a writable constant_charge_voltage,
+for example bq25890 and bq256xx.
 
-The properties are optional, so existing device trees stay valid.
+Expose the float voltage as a writable CONSTANT_CHARGE_VOLTAGE, and the
+value programmed at probe as CONSTANT_CHARGE_VOLTAGE_MAX. Writes are
+clamped between the lowest setting (3487500 uV) and that maximum and
+rounded down to a 7.5 mV step, so userspace can charge to less than the
+battery data allows but never to more, as bq25890 does. The encoding is
+the one commit 2a26d260e72a ("power: supply: qcom_smbx: fix float voltage
+selector") corrected. Without battery data the maximum is the setting
+the boot firmware left, which probe keeps since commit a2d7dc538da2
+("power: supply: qcom_smbx: validate battery float voltage"). It is read
+before the power supply is registered, so a write that arrives as soon
+as the supply appears is clamped too.
+
+A float voltage below the battery's present voltage stops charging, as
+intended, but the charger also raises BAT_OV, and that bit can stay set
+after the float voltage is raised again. The driver derives status and
+health from it, so they keep reading "Not charging" and "Over voltage".
+This patch does not change that.
 
 Signed-off-by: Erik Peterson <emcp@enser.io>
 ---
- .../bindings/media/qcom,sdm845-camss.yaml          | 25 ++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+Tested on a OnePlus 6T (PMI8998) on v7.4-rc3. constant_charge_voltage_max
+reads 4395000, and writes read back as follows, with the register checked
+through regmap debugfs:
 
-diff --git a/Documentation/devicetree/bindings/media/qcom,sdm845-camss.yaml b/Documentation/devicetree/bindings/media/qcom,sdm845-camss.yaml
-index be09cf3a3b3b..cd74255050dc 100644
---- a/Documentation/devicetree/bindings/media/qcom,sdm845-camss.yaml
-+++ b/Documentation/devicetree/bindings/media/qcom,sdm845-camss.yaml
-@@ -76,6 +76,16 @@ properties:
-       - const: vfe1
-       - const: vfe_lite
- 
-+  interconnects:
-+    maxItems: 4
-+
-+  interconnect-names:
-+    items:
-+      - const: ahb
-+      - const: hf_0
-+      - const: hf_1
-+      - const: sf_mnoc
-+
-   iommus:
-     maxItems: 4
- 
-@@ -233,6 +243,8 @@ examples:
-     #include <dt-bindings/interrupt-controller/arm-gic.h>
-     #include <dt-bindings/clock/qcom,camcc-sdm845.h>
-     #include <dt-bindings/clock/qcom,gcc-sdm845.h>
-+    #include <dt-bindings/interconnect/qcom,icc.h>
-+    #include <dt-bindings/interconnect/qcom,sdm845.h>
- 
-     soc {
-       #address-cells = <2>;
-@@ -337,6 +349,19 @@ examples:
-           "vfe1",
-           "vfe_lite";
- 
-+        interconnects = <&gladiator_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
-+                         &config_noc SLAVE_CAMERA_CFG QCOM_ICC_TAG_ACTIVE_ONLY>,
-+                        <&mmss_noc MASTER_CAMNOC_HF0 QCOM_ICC_TAG_ALWAYS
-+                         &mem_noc SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
-+                        <&mmss_noc MASTER_CAMNOC_HF1 QCOM_ICC_TAG_ALWAYS
-+                         &mem_noc SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
-+                        <&mmss_noc MASTER_CAMNOC_SF QCOM_ICC_TAG_ALWAYS
-+                         &mem_noc SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
-+        interconnect-names = "ahb",
-+                             "hf_0",
-+                             "hf_1",
-+                             "sf_mnoc";
-+
-         iommus = <&apps_smmu 0x0808 0x0>,
-           <&apps_smmu 0x0810 0x8>,
-           <&apps_smmu 0x0c08 0x0>,
+  4100000 -> 4095000 (selector 0x51)
+  4500000 -> 4395000 (selector 0x79, the maximum)
+  3000000 -> 3487500 (selector 0x00, the lowest setting)
 
--- 
-2.56.1
+After the float voltage was raised again the battery charged within
+seconds, but BAT_OV was still set ten minutes later and cleared at the
+next boot. Commit 2548e4fa576a ("power: supply: qcom_smbx: notify battery
+overvoltage recovery") reports the fall of that bit; here it did not fall.
+
+PM660 was not tested.
+
+Robin Snyders' SMB5 series and Raj Aryan's PM4125 series, both pending,
+touch the same driver. Neither makes the float voltage writable; whichever
+goes second needs a small rebase.
+---
+Changes in v2:
+- Read the maximum before registering the power supply; a write that arrived in between
+  was clamped to 0 and programmed 3.84 V
+- Set the maximum from the programmed selector instead of reading it back
+- Test results below the --- line, not in the commit message
+- Changelog names the merged commits this builds on (Robin Snyders' selector fix,
+  float-voltage validation and BAT_OV recovery notify)
+- Sent under my real name; v1 went out as EMCP333
+- Link to v1: https://lore.kernel.org/r/20261122-b4-smbx-ccv-v1-1-0ecc4217b58c@enser.io
+---
+ drivers/power/supply/qcom_smbx.c | 45 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+
+diff --git a/drivers/power/supply/qcom_smbx.c b/drivers/power/supply/qcom_smbx.c
+index a4f5ffd3cd6e..cf661d3be909 100644
+--- a/drivers/power/supply/qcom_smbx.c
++++ b/drivers/power/supply/qcom_smbx.c
+@@ -369,6 +369,7 @@ struct smb_init_register {
+  * @base:		Base address for smb registers
+  * @regmap:		Register map
+  * @batt_info:		Battery data from DT
++ * @float_voltage_max_uv: Highest float voltage userspace may set, in uV
+  * @initial_charge_enable: Charging enable state before hardware setup
+  * @status_change_work: Worker to handle plug/unplug events
+  * @cable_irq:		USB plugin IRQ
+@@ -383,6 +384,7 @@ struct smb_chip {
+ 	unsigned int base;
+ 	struct regmap *regmap;
+ 	struct power_supply_battery_info *batt_info;
++	int float_voltage_max_uv;
+ 	u8 initial_charge_enable;
+ 
+ 	struct delayed_work status_change_work;
+@@ -405,6 +407,8 @@ static enum power_supply_property smb_properties[] = {
+ 	POWER_SUPPLY_PROP_HEALTH,
+ 	POWER_SUPPLY_PROP_ONLINE,
+ 	POWER_SUPPLY_PROP_USB_TYPE,
++	POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE,
++	POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE_MAX,
+ };
+ 
+ static int smb_get_prop_usb_online(struct smb_chip *chip, int *val)
+@@ -639,6 +643,32 @@ static int smb_get_prop_health(struct smb_chip *chip, int *val)
+ 	return 0;
+ }
+ 
++static int smb_get_float_voltage(struct smb_chip *chip, int *val)
++{
++	unsigned int sel;
++	int rc;
++
++	rc = regmap_read(chip->regmap, chip->base + FLOAT_VOLTAGE_CFG, &sel);
++	if (rc < 0)
++		return rc;
++
++	*val = SMB2_FLOAT_VOLTAGE_MIN_UV +
++	       (sel & FLOAT_VOLTAGE_SETTING_MASK) * SMB2_FLOAT_VOLTAGE_STEP_UV;
++
++	return 0;
++}
++
++static int smb_set_float_voltage(struct smb_chip *chip, int val)
++{
++	unsigned int sel;
++
++	val = clamp(val, SMB2_FLOAT_VOLTAGE_MIN_UV, chip->float_voltage_max_uv);
++	sel = (val - SMB2_FLOAT_VOLTAGE_MIN_UV) / SMB2_FLOAT_VOLTAGE_STEP_UV;
++
++	return regmap_update_bits(chip->regmap, chip->base + FLOAT_VOLTAGE_CFG,
++				  FLOAT_VOLTAGE_SETTING_MASK, sel);
++}
++
+ static int smb_get_property(struct power_supply *psy,
+ 			     enum power_supply_property psp,
+ 			     union power_supply_propval *val)
+@@ -668,6 +698,11 @@ static int smb_get_property(struct power_supply *psy,
+ 		return smb_get_prop_health(chip, &val->intval);
+ 	case POWER_SUPPLY_PROP_USB_TYPE:
+ 		return smb_apsd_get_charger_type(chip, &val->intval);
++	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE:
++		return smb_get_float_voltage(chip, &val->intval);
++	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE_MAX:
++		val->intval = chip->float_voltage_max_uv;
++		return 0;
+ 	default:
+ 		dev_err(chip->dev, "invalid property: %d\n", psp);
+ 		return -EINVAL;
+@@ -686,6 +721,8 @@ static int smb_set_property(struct power_supply *psy,
+ 					  USBIN_SUSPEND_BIT, !val->intval);
+ 	case POWER_SUPPLY_PROP_CURRENT_MAX:
+ 		return smb_set_current_limit(chip, val->intval);
++	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE:
++		return smb_set_float_voltage(chip, val->intval);
+ 	default:
+ 		dev_err(chip->dev, "No setter for property: %d\n", psp);
+ 		return -EINVAL;
+@@ -698,6 +735,7 @@ static int smb_property_is_writable(struct power_supply *psy,
+ 	switch (psp) {
+ 	case POWER_SUPPLY_PROP_STATUS:
+ 	case POWER_SUPPLY_PROP_CURRENT_MAX:
++	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE:
+ 		return 1;
+ 	default:
+ 		return 0;
+@@ -1011,6 +1049,10 @@ static int smb_probe(struct platform_device *pdev)
+ 	if (!desc->name)
+ 		return -ENOMEM;
+ 
++	rc = smb_get_float_voltage(chip, &chip->float_voltage_max_uv);
++	if (rc < 0)
++		return dev_err_probe(chip->dev, rc, "Couldn't read vbat max\n");
++
+ 	chip->chg_psy =
+ 		devm_power_supply_register(chip->dev, desc, &supply_config);
+ 	if (IS_ERR(chip->chg_psy))
+@@ -1056,6 +1098,9 @@ static int smb_probe(struct platform_device *pdev)
+ 	if (rc < 0)
+ 		return dev_err_probe(chip->dev, rc, "Couldn't set vbat max\n");
+ 
++	chip->float_voltage_max_uv = SMB2_FLOAT_VOLTAGE_MIN_UV +
++				     float_voltage_sel * SMB2_FLOAT_VOLTAGE_STEP_UV;
++
+ skip_float_voltage:
+ 	rc = smb_init_irq(chip, &irq, "bat-ov", smb_handle_batt_overvoltage);
+ 	if (rc < 0)
+
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261122-b4-smbx-ccv-f777df48db99
+
+Best regards,
+--  
+Erik Peterson <emcp@enser.io>
 
 
