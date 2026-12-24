@@ -1,96 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798117204;
-	b=pPEBR1QTJ9h7dMvMqOhtP8dvDqFoy6dNyB6uDi0MQFasdJ/EcSnIAnyDmK834Bvs7mTR
-	 oq7zi17jQVjuAHayRlqKbHQK3o6TubiEBWnBY5CliSP/Ej0L+c+7j8nsa3svssCwQnHMD
-	 9+uUEEtTbpw/9pB1je7pdn/tzb5pi3kCSLdqrxttyBqYexrakBrLcpwVi6Tw64nGIVb4f
-	 ycD02CX9/R8ExFQgSMgs5TM3FeT/5jHILzOEnN8LzHGUQ5kEO+qePe/1GvbZX/qfDs5/c
-	 YbGe7DDG5jR7ghH3hgstMh1u4L+G1KyZErkqm/4q2/tYARel18fEUp73ZwIv8/CxU+g==
+	t=1798117228;
+	b=PiyIr+50xJ3X/IkqM59cccXClQ011IwIXZeo+pwTkbX3ySrhu4/jjwwkGhKSWoRlUl7R
+	 2jlEZ9kggdptpK9m8U42NQ7hdDS5Dro7zIoZBMtAO5Y4PJc0K54UpZ8gqEhn9naBU8NEM
+	 Dd5XyWR0dKKz+Peu7coM2BNNJkYPlJxA1M8HiEjL2BtE4Uq2JzAlmNlQzVs9yvY4+FRJO
+	 seNcpxP+yWFXXL8/JAzheREQSB6bG5clFRoB3/1uK3CJHQED4Mm19+f8Fu04HLAeicvkV
+	 RAbFDjuEEcuqNVb3BF6bo+CRUNiWIwCsRD7K7ICd4QfbsSqhqtB/1DiostW8Tn6efSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798117204;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798117228;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=G5HwGLSvqzm7wAAT/CB5O3dbLWZlOReWP4FMVuMPsfI=;
-	b=q1+tLRWe3mAHnUckkOkGszvb5cP2oi99QFYK/akUZIZW7TEegu+1KIQq8WJi85svBGV1
-	 kLZ5K/hV7B3FRK7Oql0yVACVZN85cojdjk085WORk6N7Yj/SURCdzEJppJe7jKOivzduX
-	 9aJqUQuca4DuxEPD2fPtZaKxLkpwfjiznxv6qxTRbvR+9salFw58JR9eZKqcLEdUXeUrR
-	 dPjCrLj587uILj2ILYIFdkmrztcjm/mN9K8K42cHEDt08bnoIvyyl7FCU9T2DSAp3EAH2
-	 N90K7eexIGztzIMSnXYW7vu9EVMVoUKO2gpt5KZtCOUCSywuBehXyWfPI3ZZq703+7A==
+	bh=SN9ggoJNh38cqWGCrvybky31gzMalhrpbjZ5AuLv/Mw=;
+	b=jBbDBdtRBBhApCCzIbYc3Cm14zWRwVQXkdYw5nx8nKZ901hgF9r4jegrSfFNH9BgXMYL
+	 EadBiScEsom8wTPCmQRtGQHB4Y5Bk6DARAY13QHafs4QckOIAmbIFMsUyzt/x/9kngwq/
+	 tHaIFWevstgG/Mq9Ohl0u7Zb5kPUKgFHiBIMDzjbWj53GvNhSC7I82ooEvWR6GKK2KUJr
+	 /wcQ/GzPVrYP5Waz7ys/t3rdNZ59cvoYJruCMKGCSfX40JEZX3jAf9CLvobC5xIzhJ2km
+	 52h3hzFGD1iP4rzTc238UaZ3zjf3Dajn7w8K3H2Cq/bhS/PaCoMreRCXUnMZJrJk9MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Igoao2VW;
-	arc=none smtp.remote-ip=209.85.128.175
-Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=i5yC6N1e;
+	arc=none smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E6EC606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 13:00:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E6EC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1438606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 13:00:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1438606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Igoao2VW
-Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b8fb9dcb2fso28395567b3.3
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 05:00:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=i5yC6N1e
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c566b9e2899so452844666b.0
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 05:00:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798117203; x=1798722003; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=G5HwGLSvqzm7wAAT/CB5O3dbLWZlOReWP4FMVuMPsfI=;
-        b=Igoao2VWtb13x0hx4cOttgoX5tgKJ+qJPubweZBfJI2oIxialMxVJ1EMrju/QzQCGD
-         6moCdt4YGZhXCGgB0yghrpGY7vjDXFGfTPHALwexnMwdNlCwEhmdJgWXWjZtyErMfxnI
-         OOGaMiyUGBzG4TtQNrYf/yNG+tBgOEDXY4QuDT+clIYSmLHWG3OVYW4JEb31is6Vkxw5
-         W50PpfP8YlOi6pke0ZgPWpFTrFNsmjRHowgGuvVBP0YlExwZFlGUWWs8CoCSfx6KK4sv
-         AnoIApS9BOFbLi9MGQjFKsvidL2GFzpdMuru6fr+U+1XHGoU80mbIqT0qAAOBQpA782/
-         AbzQ==
+        d=clyso.com; s=google; t=1798117225; x=1798722025; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SN9ggoJNh38cqWGCrvybky31gzMalhrpbjZ5AuLv/Mw=;
+        b=i5yC6N1eXTONhSy1f6e0S0FhbhGZDcRN1ObriCWFXtbFomV/dYgzM91JWn4XoROrIF
+         zeOO+68GKUWGuGFXgt0IKJ1dpsbRBujh9TP3z2V9UQOqIXtlZdRtFznLyiVjAUBmLYMl
+         sin29iY5o/ak1XEfkTnoFLlhhb9QQozeh6aaqirU+hulW2VEZ/83F9uhUh23eVBMoVT6
+         /n9/5n6cUxNAq10WuBudzEiHnZG7nr23Ajuu66lrcZu+HMdACwu//XeG5C7I2P+fIvIz
+         nX/ZbTZhBqfd8qE+ZhtOPqQQ1a7BSSUtb4jujnRnVf0IHzWNBVMvsG2uXSCLE3R9PSuC
+         EQgg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798117203; x=1798722003;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798117225; x=1798722025;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=G5HwGLSvqzm7wAAT/CB5O3dbLWZlOReWP4FMVuMPsfI=;
-        b=P0hLqazxhm8hiumkD69OKLDoXwEzzXbXqBLNdV/kDyi8wcz7vmnv/QEZsObxnsw3bo
-         uz3ytUtxxb7Zxcy3mkuxjbzfFW6JuDJT1mCU6fScBQSd9C8ptgDTqrke2KlfxKZHn1DQ
-         plAdXHT5RE0r9jq7wz5YpqsvTXbW3U/OryA9CzMXdYmS33vSK9j94rys8X6FRgL3d0vz
-         cWbBBMIVsr3LrVV+z3zfMLIc13YeeWmuC6sTYN1/JLy7H2BWw9KjCk1Lz5IRJhypTrgB
-         wIGV8PFvbKKqLNlr4Zvy1QXAplmiPrWTGlhZ4MVSmP6BSv1A+rIE29V6WD6zxSIPC239
-         IBHw==
-X-Forwarded-Encrypted: i=1; AL+hErEOs5Ew+JmXgWq0DT5EftYx2OqNY0LgHPillwCLcFU1ykg2BiqxqorQSHeTix501dVRGbCnlCQoMuRBwys=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFqGVYW/QeCLWYVNpi16TXkvcovAuYApKRVYrYSUXcDA9woAChI
-	KaD58xvC2/Gue3T9anCArhahL4x5voPjb9HQs50sAJ1pgSeGyNlZjEFn
-X-Gm-Gg: AZFdTZfng4ezLGFaR2q3/ls6yGzoxVW9ESkRTLsXYuKFDcAh9Uzlp6sRfDZlaFIc7L4
-	k8A3otm6Qd9EueNupnJUprOCe9Nqe2YRYXljSYFdh2qc4cY7+OyAlfqlxIgYfxbmnb3VuEBtY5C
-	LHLQP2fxx1i6aUM+eoM/tl9n7CH6TgA7hMUrxJ3iXJrt3Ix/5m7C73SpB43d30Wqc9xwv0J+DNo
-	z2Z3FAPa15WDt3fyuq6bldp3IHsZzc3GCpe3TSPga+B6T2+txeAf7Qz7AQBfFS2jaAj9VEwvObT
-	6Hf/dUO3fylpQymJ+LZ1ULkvS3TR018WPWeS9Ff81rLgrU8/56FOuWu0pos81LcpG7IWw5MoAKu
-	mx+2Z1SYQpIewtONJDXUBhuKP8kaQm25VJR6EAmLO9CR9VqQ+PC67DLFJ+8t0S2egtUNkelaTQG
-	Jlc6am+PgdZ1+95yZVQL+FSyuAVdN0RpoAYiSMvA7HKSkvtXv5zKZ0Mm33gutRdkhVpkKeXgmh3
-	F82uXDK0Bx0PabaUtHNrPpEAqiDg/YvYtoyu/5xI5DVbqmrD8IvWRH/0rNQK4zMca1d57cBlt4z
-	kiUG4pV+IR1A9HE2wNSlYvPE2RePYinnw8n33qxpIV4A9n/ZwjYSKjCtqHz/xkVYPnUaxJ8O0I5
-	kRg==
-X-Received: by 2002:a05:690c:a846:10b0:8b7:cdd3:c691 with SMTP id 00721157ae682-8b9192abc0cmr23496037b3.36.1798117202646;
-        Thu, 24 Dec 2026 05:00:02 -0800 (PST)
-Received: from jdoh-CompSec.. ([141.223.124.60])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b90d8e01cdsm46266437b3.30.2026.12.24.04.59.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 05:00:01 -0800 (PST)
-From: Junwoong Doh <jdoh.kernel@gmail.com>
-To: Zhu Yanjun <zyjzyj2000@gmail.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>
-Cc: Bob Pearson <rpearsonhpe@gmail.com>,
-	linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Junwoong Doh <jdoh.kernel@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] RDMA/rxe: fix rxe_mcg double destroy race in rxe_attach_mcast()
-Date: Thu, 24 Dec 2026 21:59:32 +0900
-Message-Id: <20261224125932.2712512-1-jdoh.kernel@gmail.com>
-X-Mailer: git-send-email 2.34.1
+        bh=SN9ggoJNh38cqWGCrvybky31gzMalhrpbjZ5AuLv/Mw=;
+        b=gYjsR/95GWK+t2uZJnBW4fqG/hOs4utz7zFqcAvXIuHlx71Y8nuqMPLSvY3bT2uLVR
+         elU7EgZBWJgL0xMIjNVQHQOJwuHvgsiZRoAN5waCBNfWen9Ufx9Tb8F/yw9NE/SewsS+
+         o36YmNjy7O8nZyZaXPae4DuNGEfLK6VNSApaXdFVumvmb3CckOpsjFSbZdxfarovcxis
+         P5GFzXYelXV8CDrc9Us9d/rCBGMDa2MpRuYGL7RWzywU9KJpdbhjGXV/ZUjrqoTVEnkB
+         2rKfusGK2dpNNqfO1ktHH25TJ7sJD9CX0kMwODLe36FZO6aSdU0NPFgZWGFU36qC8/HT
+         llBA==
+X-Forwarded-Encrypted: i=1; AL+hErFGwivq2sWlzXrl9mFUO6wTIoY1H2qsxZ6z0r1Ce3USXOmmABB0ffcLEBFgWkmMnYZpxxmlph60itD4CRI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFfV5Abwn4PZTkKXklpeeLsKFEe9aEhaXmGMq+qBQV9+FYsrGLP
+	FJ33+z7lk6+XjPX+ZRRaDUiHFMWD5m4I/wE7NRfbX+dakRH5Sh0YVnF+9DKFGs2rkw0=
+X-Gm-Gg: AZFdTZcoRTNu18WV80S0aADzkNwd2cbOmAY2j9RYdQvmreFL7O7qD1873PgQsuieMX0
+	Keo9SFeuxV1tl6/8i3tqNEALWpgbDcjB/EthLdWdIY2BNUxH8k2a7HODuYZlrGpCqR8DZE9wIq0
+	UgmIUIle+Bht6lu+fiUhyXDXWF+0h4sFeQBopq9Jf2cI8XM99uVwKSWMn9qoe71OFt5H6Upscuc
+	w6uo1B7Ap5jKp6JNAiBhwmBSKyX+MC9EqmBTd09bwmvK7ibTPgO1iZy6LjSVymL1Ipe2NpF/0s9
+	VKY1FcrVaRI9vWQl8+QcbjOUB4v+g5qA3kL4dC3vA8MPoJWF2Dw/cOG9EqTGi6LEOYesSBXE1PD
+	G46qpzR5msgIFgdeeBJ6OWexxL8UzLUnfA51yrKRmq52AnJXrSYiPTMBpnfY6CHepo5PALFd08M
+	/bAlK/UKVaQP2zP5vNfmt5wmhiFXRTVzTkrPUpryoPxzMDxiBQn9+jO6hB7pi5KKupZNYuW1/ve
+	5w2CuafhSNhqMCw7a+NSsPI8M5weZQJJDhMnjflC20n9eSD/WmOVOMTmNW+nXfCXg0U4aGRi3AQ
+	fd2JC99CpeIU4srKqo8BMjEtqprR7od0wWBkMH5AxF+KiOUTW3fpaU35nKp+DmA7lxLb3oK2fd9
+	rh9VXvVyv0SMlNBclCavNUA+dD+p4J1k/Nbtxuc0EV8DTbqlh7VnRvMJhPrcsPCvZ4Cl0BC0XbT
+	FCpQgjmsU=
+X-Received: by 2002:a17:907:96a7:b0:c52:6163:706f with SMTP id a640c23a62f3a-c59ea94ad94mr559783766b.45.1798117224896;
+        Thu, 24 Dec 2026 05:00:24 -0800 (PST)
+Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626ff9dsm13043746b3a.40.2026.12.24.05.00.20
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 24 Dec 2026 05:00:23 -0800 (PST)
+Message-ID: <e5cd775c-9bfa-495c-affa-67ef5c9b61d5@clyso.com>
+Date: Thu, 24 Dec 2026 14:00:18 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,97 +94,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-
-Two threads can execute rxe_attach_mcast() concurrently on the same
-mcg object. If both of them fail in rxe_attach_mcg(), mcg->qp_num is never
-incremented and stays zero. Each thread then passes the
-atomic_read(&mcg->qp_num) == 0 check and calls rxe_destroy_mcg().
-
-rxe_destroy_mcg() removes the mcg from the red-black tree and drops the
-tree's reference under mcg_lock. However, the function itself is called by
-each thread, without checking if the mcg is already removed by the other
-thread. This can trigger an over-put of the mcg's refcount, which can lead
-to a use-after-free bug.
-
-Reproduced under KASAN on QEMU with fault injection in rxe_attach_mcg():
-
-  BUG: KASAN: slab-use-after-free in refcount_warn_saturate+0xf0/0x110
-  Write of size 4 at addr ffff88802134d798 by task c2_race/9840
-  Call Trace:
-   <TASK>
-   refcount_warn_saturate+0xf0/0x110
-   rxe_attach_mcast+0x71c/0xf40
-   ? __pfx_rxe_attach_mcast+0x10/0x10
-   ? kasan_save_track+0x14/0x40
-   ? __kasan_kmalloc+0xaa/0xb0
-   ? __kmalloc_cache_noprof+0x2f2/0x720
-   ib_attach_mcast+0x269/0x320
-   ib_uverbs_attach_mcast+0x41d/0x630
-   ? __pfx_ib_uverbs_attach_mcast+0x10/0x10
-   ib_uverbs_write+0xad0/0xfe0
-   </TASK>
-
-  Allocated by task 9840:
-   __kmalloc_cache_noprof+0x2f2/0x720
-   rxe_attach_mcast+0x7cf/0xf40
-   ib_attach_mcast+0x269/0x320
-   ib_uverbs_attach_mcast+0x41d/0x630
-   ib_uverbs_write+0xad0/0xfe0
-   vfs_write+0x2b1/0x1140
-   ksys_write+0x1ef/0x240
-   do_syscall_64+0x132/0x7c0
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-  Freed by task 9840:
-   kfree+0x2d0/0x6b0
-   __rxe_destroy_mcg+0xb7/0xe0
-   rxe_attach_mcast+0x473/0xf40
-   ib_attach_mcast+0x269/0x320
-   ib_uverbs_attach_mcast+0x41d/0x630
-   ib_uverbs_write+0xad0/0xfe0
-   vfs_write+0x2b1/0x1140
-   ksys_write+0x1ef/0x240
-   do_syscall_64+0x132/0x7c0
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-  ==================================================================
-  refcount_t: underflow; use-after-free.
-
-Fix this by
-- Clear the node (RB_CLEAR_NODE) after removing it from the tree.
-- Skip the removal and the refcount put if the node is already cleared
-  (RB_EMPTY_NODE).
-
-Fixes: 8a0a5fe0c462 ("RDMA/rxe: Replace pool key by rxe->mcg_tree")
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/3] ceph: move the MDS reply result clamp to a helper
+To: Max Kellermann <max.kellermann@ionos.com>, idryomov@gmail.com,
+ amarkuze@redhat.com, ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org
 Cc: stable@vger.kernel.org
-Signed-off-by: Junwoong Doh <jdoh.kernel@gmail.com>
----
- drivers/infiniband/sw/rxe/rxe_mcast.c | 5 +++++
- 1 file changed, 5 insertions(+)
+References: <20261221134958.810317-1-max.kellermann@ionos.com>
+ <20261221134958.810317-2-max.kellermann@ionos.com>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <20261221134958.810317-2-max.kellermann@ionos.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-diff --git a/drivers/infiniband/sw/rxe/rxe_mcast.c b/drivers/infiniband/sw/rxe/rxe_mcast.c
-index 5ca9211ab33b..8e426db07408 100644
---- a/drivers/infiniband/sw/rxe/rxe_mcast.c
-+++ b/drivers/infiniband/sw/rxe/rxe_mcast.c
-@@ -110,6 +110,7 @@ static void __rxe_insert_mcg(struct rxe_mcg *mcg)
- static void __rxe_remove_mcg(struct rxe_mcg *mcg)
- {
- 	rb_erase(&mcg->node, &mcg->rxe->mcg_tree);
-+	RB_CLEAR_NODE(&mcg->node);
- }
- 
- /**
-@@ -297,6 +298,10 @@ static void __rxe_destroy_mcg(struct rxe_mcg *mcg)
- {
- 	struct rxe_dev *rxe = mcg->rxe;
- 
-+	/* check if someone else has removed this mcg */
-+	if (RB_EMPTY_NODE(&mcg->node))
-+		return;
-+
- 	/* remove mcg from red-black tree then drop ref */
- 	__rxe_remove_mcg(mcg);
- 	kref_put(&mcg->ref_cnt, rxe_cleanup_mcg);
--- 
-2.34.1
+Hi Max,
 
+On 12/21/26 2:49 PM, Max Kellermann wrote:
+> Since commit ec8d583469ed ("ceph: clamp MDS reply result code to the
+> errno range"), ceph_mdsc_wait_request() turns a reply result outside
+> the errno range into -EIO.  The async create and unlink callbacks read
+> head->result as well and need the same check.  Move it to
+> ceph_mdsc_reply_result().
+> 
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
+> ---
+LGTM.
+
+Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
+Tested-by: Xiubo Li <xiubo.li@clyso.com>
+
+Thanks
+- Xiubo
