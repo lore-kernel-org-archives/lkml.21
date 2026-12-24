@@ -1,89 +1,89 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798137824;
-	b=mZ7o774ka57EV1mktWzyttMpKZ3Sjs7RBhrGrqOYFdyO3xGLsF9QB5rBsK6IpLCkCqk/
-	 GtI7YM8duyVK6vzrcMC4laryGpDb3Dah3jK3nkVqXHtm1NX2UhZXVunQyes58P548i418
-	 M2jmEH38jkcYZTROR8xi19lDSjIXB89faLUDMEmFZ003ctUkcayk1iIYvcxKiUZnEMTv2
-	 +iqTxAporDFW+VGDqpwzQmVDIkYXqdyfTWSeWjYf4dcYr9GRLswSaqgRzXxHgEwcSgoNv
-	 dxZZKXNu4zpVAMLPbHTTyjXdxcVWG3y5baMil2ksXRucnlhMHlIBYXd81Kv+AW9fT6w==
+	t=1798137826;
+	b=Vfzatnc96BIbpl/M7PS4Ewa+/y4cMWf+hZ46hFo6n8cJz5EUm4l5ouv/VMgHhj/qNYCQ
+	 +vLhjVpFiFzDLfQJCxNwUvtITlbPSb/JLsaIWgPVkE2JER+KZz8vYS+4vICiqt/PyVtOX
+	 /VS/fJgB/skgIxd54vSSAXwePdH7SO+fCgo1K5cDnmMXtq1/ONtFH2kd2RIL/xx9Bz33Q
+	 1erBlnA7aBkn2RZujQcPlt25tn6p5H9NLQ/ssDZjJaCWEB+rhVoNDbAen3/+U+S0QWZBM
+	 BuNnvlXLV2fIjpONE6yK0vhpB3EPQ7rJ93jwuQ5uImzuYqdMQTqOEuY4/i0arwcX+6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798137824;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798137826;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=EA/varn2hGjRfd9eGrDxSNiW3WqXvbc+SeCOwbBKmsw=;
-	b=EWFemKovorvDfv01W/8DzMTvplJRnUlLBqdAoKdbD4z8PkikIuet9n93WBaqeLxBZayj
-	 0vojMFf8MB07RNegFFlqqTifb//RElXlVj9uKNouV4b6CxVVciZpCFMh8pa7zqfV06P3p
-	 gS69avYzjq5PV+hKWsWxTHkh2vZs2Lqi7r1mfJK0w+li3FVdH1W/YqjZpBEyt/K8UU91S
-	 DSwXUfyTtBhQ/QDZYZxHbKbtD2dhqRgW5ShWEtleDguHa4scMMLoFgMiPAXKd5nlTDV79
-	 EHTJxUstu6KTAKHRYzOoxGVWYG6UQn3SCCnLeqtJXGovCjsAGUXsPyrz88v6gxrekNQ==
+	bh=hKgOy/2FSPS7QI4PcFexi8U6LQfwCuae6elCO/nUQ78=;
+	b=r3/ehK3KIoMwbw8X9fBaooit1k/M91WhuxravbrWQkl1JFsBBFMW0Ddez7NunYyjYTpD
+	 Tzw5ZEehLbqbj3qXpscI2FUQ3vQBDf/4ZONjkMdCFQi9Nb2gtWXNc9HEo+/19D16UFsS9
+	 Odc/ZLungw1OgsJlyrrhPSL8SxlJHy8d7iSLKS6s6A4adXpu318kMdZCSwbLvYDRqx62S
+	 VEtDoDnKcblYkr2Cb355AzyBQEVSfTbyy0F3PLFNyRWyqygBJM25eDoUbG/AammY5n7KY
+	 ckqd5FCiYLQH/rN5fGTCSKYpB917/p9nwBjWk2K52/Olakjaw1CoMGzEqtTxzsG4kuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ilEKvC66;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Id1zm8Pa;
 	arc=none smtp.remote-ip=74.125.231.138
 Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com [74.125.231.138])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 063CD606A327
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 18:43:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 063CD606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A774606A6A1
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 18:43:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A774606A6A1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ilEKvC66
-Received: by mail-oo2-f10.google.com with SMTP id 46e09a7af769-8668acf2465so311177a34.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 10:43:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Id1zm8Pa
+Received: by mail-oo2-f10.google.com with SMTP id 46e09a7af769-8654beabcaaso1490631a34.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 10:43:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798137820; x=1798742620; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798137822; x=1798742622; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EA/varn2hGjRfd9eGrDxSNiW3WqXvbc+SeCOwbBKmsw=;
-        b=ilEKvC66bRSrI6hIhA9ADLtFY4SgMbx1QmgKPEUd3gofIVWag3wxgUV/K/bKBfu91+
-         6yYWDsoqs+tZ14tuz8jYtxzcQ/I8NGAy1Nt0I8cCFYrCnVRuYj+/a0C6LwVgfyOqtIsC
-         TzEZHm6k5PEPuCTTGNT2hIP1Q33KU4nc8sLCc/c71wLGusfG5OXNYZUfQNN5NqAGR5ab
-         cTJVLaW0CmQFS3g6e95Q53DeYByWS+uMskFKOIbioBZj0DK/3y+XmLuM2qGoElrKDPmo
-         YsOqW3N0pRmAw0X+p/1xKk67s7n8wPRlQL33sgJ4E37rO5Ar3719UqnO5MlHLDcY64Qm
-         YmPg==
+        bh=hKgOy/2FSPS7QI4PcFexi8U6LQfwCuae6elCO/nUQ78=;
+        b=Id1zm8Pa/NNPFwwrCvPhWgytqWojXYVEmgO+/9hSSa7ADNKfHnMh+wALnl4Cdjva20
+         cUY0cv22RvcPjzJ92K08xyc3g/WHGZ9mgXKLAcdrfQ8RN+6d/xB6ujP/R1+uDxxbmSgv
+         a8CU3OMhgLlk29olfljem1Nep6bdEeE4O7uFCN5H65pNVgmL0wb2a7ngUm5kpyjeCuXr
+         /9UjWcgqoDA5H9iQ3QvSv7Au/9mTUPy7xLNyAe+o2dCQf+Qi6ad3J3Pk40ZOiUq3ro5o
+         rwFOPg4LyaVeNJWuzSc+soct/69xJJNn3SK8qM6T4rIyg3D8uYwYSd0Rlai5zmQ9CNMa
+         ns/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798137820; x=1798742620;
+        d=1e100.net; s=20260707; t=1798137822; x=1798742622;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EA/varn2hGjRfd9eGrDxSNiW3WqXvbc+SeCOwbBKmsw=;
-        b=Q9jE179m+VecIk0UeJA752uiJdJ8Cx/nJ/NJyTmX9Y41aNggxd1I4C+9i5IfsyiJxa
-         8FYY2dX1wLIt6A8GDXdwdvls/XdfKCmUEfPaA1jsnpddaaFdLl/K8PQkI6OQXCn0o1f/
-         OhM4Enk4Vw+vF1h5GONwIDBd149g15uPm6IKdxZ0qpAPWKfUMvRJ+92TM56D/37USlZZ
-         P2U35ZPkNSH3z7auxLxMzOy/vrFn3bRQLZo462OIidBridtsQ0tavlXGZEe8ar6S50vx
-         8IWkHiLl8DBzCBvGLQWEK3BS5m1uKKo1MlB0hKn/d5PeZ+8gimL1EXovOhatHwus+nRP
-         aEPw==
-X-Forwarded-Encrypted: i=1; AL+hErHjs5N1dUH0J3E6Dfe7kCerBsDSkUsIiqBdP5xxTzFs3V4MMmtRq+hUWNULQFVWSj1Uzl7Mbxpys+peE5M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3ce2N1K2G/8Z34CJf/lPBUfL1drhxOZW2VGZ+HmCwmpo6EZlQ
-	2qzROlI+8nb7eKPwvXi8Y4g14ETK/x1YVtUzznWjI7YLQoTDT3ZUHcpw
-X-Gm-Gg: AZFdTZete9m1HRwOvwaxM6xOdIo08erijdAHxWzAkpHc/bs2J97iBNH/sJSuC4NNTA4
-	TXAuq2HGgMKtuvkzcMd/s4iJaGJCvkTzhrXZbUP2BM9B8ESCgSWwUdCYuzuCvKYh2wUJEgQZOML
-	EwXplfVDgFS++HkmmGNtIcQhKluugi1/IMWCfWrsIzYZ625wSrka4r3ZNouqRM1EIraSm65FZIf
-	XoXSzU74ysoG8HLJiwkuBTCbRr8EpC4QMuheUK9I2G7SaPzQ8/SF4K01w/2UygpETLR9x3kVnjb
-	wErw66HQzvYC8ibGQTcHQ7/lkvXWzgC6gbpxih2+3JF+bOeLFBrGV8RmsZ8eHdC4rf7EDBFEY8F
-	OMg/6r29od6i3O5EoJVf4OuoRM1m98R30FyHjvyof2jn42+D4M6LwrGMs3Zgdl3VfOH682AHJjD
-	JXZQuo8DWgZwX71XZsenwdn1itGXWKrzG1BJo3LuDwMhyP/Z1wcUVxwkCdl3gPledoyKH9dQdi1
-	bPH5kGgFmwAOq15fRnSvA9QhrirPXNEHG8rs8R4WXnrpsK16kqdI5bHr0Z6GHYz1Ll4o6n53vVD
-	8lQR8fl+40BCaOYRn6H2zLAmmORUVRoyeG1ahjveq/kpdr2YvgF8VdzA
-X-Received: by 2002:a05:6830:6782:b0:866:c784:27f7 with SMTP id 46e09a7af769-866c78486b3mr330080a34.7.1798137820032;
-        Thu, 24 Dec 2026 10:43:40 -0800 (PST)
+        bh=hKgOy/2FSPS7QI4PcFexi8U6LQfwCuae6elCO/nUQ78=;
+        b=F8b+gySymI9rLnRWzVVt+rl8CKQa/2NQkwoGUyMsuUg/DKc/ztvDcyIie3fixWX7zz
+         m8wvIlRH/6Gkf5VKO4YfvZEyCG2icIzjeHtDOng91Q9yXlRBiXJ4UBDFT/6rsKh7goJ0
+         ghT/0ecJyprX1fDyKpCfP7QXmFvtqe/KvAwwi2azttICj4UAY1gSxIamCqvjPgYNP6No
+         DlMLmYV25zq3xqyxiLlzi2IpenGq+bi/nU1hDTL8DYQaN7jGHGP+4EPaXZyHlTA1pe5+
+         kmSDH3OFUgjnn/5RELR+MEWuv3AkvdrrriaksmQ/SZyjLNleRuwkoXYOGo8iiY0lRruV
+         gBGw==
+X-Forwarded-Encrypted: i=1; AL+hErEVQ/jAL7nRAs7u7xgHghvDvn0WfQnQz4LLk2/P/x8SoXYmPmqD95GTe+7IjoZmvYzlwEe43I8qKPBiNsQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFUJd5Z25rNz8slcyKatWM6lc32k1+F1bCMja9g0THRRXiV4rD5
+	DRTZ4w/LvXVcMgPMleuS6Y2Tk5BaVLWAcSZs1eEV/N+PfIH3OEK2SdFO
+X-Gm-Gg: AZFdTZfg5Um5r/ymnhppBv3KzqqF9RyQ7UbftXsSBoDH3kIdXw+7JeVWkErCc9yWSFY
+	hMAq1p5iYZ87f0SxfpnzPDotin7ZEOhNlO3vRyG3ZjL/kRfYKNw2npcyvOv99x8gqsmfzHYptaP
+	l//IixnOa9m5/dJ9+UYL+xIXW+6jZ6GQtJlgJ25IYfAQsZXLs7k9i8LTEIQXMUIGqdUT3u34RCy
+	pEewoSHNhho0gk9d3LJCWTLgclw1uy4ozLH5BxFWYagOD/Nk7NU+SeWp+hQmR5g3x+56K/YgGmr
+	DkGreZJvwZho8VukQMWffSee2qpvneNB6kSf83Jcdq+bRfm71LMCMLdAabIHzHYnMxgGHeoMX9a
+	wBuIRwePDR5dmA/yS0K9DU2ScxCSjpzz+FrmuDYfqvF8MbUXMEPg8oE6ImRh5HCg2A5BdZD2/w6
+	4JCuTU/d+PCXok3YRuLzqfOHmFl5NkmBeDX8If7e2aua5QI03XsfVZN1urFeWXHmsRvhzfGKcYU
+	8cos8KiqPopcqUrNpnGWsgRs/m6ZbAsDYco6ImlRK6PEhbxM6BjUVlQ9tm6ERm0z74mHF9nK5EU
+	yR7wTYia2x51M9KhmzRCwCueI6qh7qi6hPwMIZrTeBNpOk4Z17futUPi
+X-Received: by 2002:a05:6830:25c2:b0:866:1217:169c with SMTP id 46e09a7af769-8668402647dmr8367697a34.5.1798137822263;
+        Thu, 24 Dec 2026 10:43:42 -0800 (PST)
 Received: from [192.168.0.98] ([50.26.120.197])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1bfebcsm17808922a34.12.2026.12.24.10.43.37
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1bfebcsm17808922a34.12.2026.12.24.10.43.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 10:43:38 -0800 (PST)
+        Thu, 24 Dec 2026 10:43:41 -0800 (PST)
 From: Ryan Brue <ryanbrue.dev@gmail.com>
-Date: Thu, 24 Dec 2026 12:43:33 -0600
-Subject: [PATCH v2 1/4] wifi: mt76: sdio: initialize the wait queue for all
- SDIO drivers
+Date: Thu, 24 Dec 2026 12:43:34 -0600
+Subject: [PATCH v2 2/4] wifi: mt76: mt7663s: park the TX worker across
+ suspend
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-rbrue-sheldon-upstreaming-mt76-sdio-suspend-v2-1-1ee107d895d8@gmail.com>
+Message-Id: <20261224-rbrue-sheldon-upstreaming-mt76-sdio-suspend-v2-2-1ee107d895d8@gmail.com>
 References: <20261224-rbrue-sheldon-upstreaming-mt76-sdio-suspend-v2-0-1ee107d895d8@gmail.com>
 In-Reply-To: <20261224-rbrue-sheldon-upstreaming-mt76-sdio-suspend-v2-0-1ee107d895d8@gmail.com>
 To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
@@ -108,52 +108,75 @@ Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  Ryan Brue <ryanbrue.dev@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798137815; l=1754;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798137815; l=2164;
  i=ryanbrue.dev@gmail.com; s=20260906; h=from:subject:message-id;
- bh=9v2pGhJ7+C64meKKn8t5l0vi0wGCSXHI+UsEWHRZFvY=;
- b=i2j/yl9C2RzsnIo9316WCYaz5tI32IqpZS2nzikH5uzQcbhpwtOycnw2fJW3FakSDvgGIvJ1A
- gA3jeJXyVTAA0mEQ4i5X4TXoi0P/wtM1aK5aW7FGVED4134enI8Tk1c
+ bh=CS0E25tj0qZPEjtbXNIhf0HA6BHkeBLTZ7Q31PhuuZg=;
+ b=1MDA1TJak5wuaaMsDsnTXvH/BVx5b8Lc4MX9CptTZVlnzmZopC6/NGUkxBa5xmkls/mwOJN7h
+ 64QRvCiIAY/B0zdGTt+T0x4Eky6ANTOJQYLutTiQ4w9hSxFO1Cpt5sy
 X-Developer-Key: i=ryanbrue.dev@gmail.com; a=ed25519;
  pk=KsUvVaP//v/2q+ZBuacc7cLbsyEYn+AD71Sn28oZWKo=
 
-mt76s_txrx_worker() wakes up sdio->wait while the chip is suspended, but
-only mt7921 initializes that wait queue, so a WoWLAN suspend crashes
-mt7663s in __wake_up(). Initialize it in mt76s_init() instead.
+During a WoWLAN suspend the TX worker keeps running and takes the chip
+back from the firmware. Every MCU command in mt7615_resume() then times
+out after 20 s, and the resume hangs. Park the worker across suspend, as
+the mt7615 PCIe driver does.
 
-Fixes: ca74b9b907f9 ("mt76: mt7921s: add reset support")
-Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
+Fixes: a66cbdd6573d ("mt76: mt7615: introduce mt7663s support")
 Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
 ---
- drivers/net/wireless/mediatek/mt76/mt7921/init.c | 2 --
- drivers/net/wireless/mediatek/mt76/sdio.c        | 2 ++
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ drivers/net/wireless/mediatek/mt76/mt7615/sdio.c | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/init.c b/drivers/net/wireless/mediatek/mt76/mt7921/init.c
-index 2a33c8f2a156..0c3d2f13df7f 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7921/init.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7921/init.c
-@@ -219,8 +219,6 @@ int mt7921_register_device(struct mt792x_dev *dev)
- 	mutex_init(&dev->pm.mutex);
- 	init_waitqueue_head(&dev->pm.wait);
- 	init_waitqueue_head(&dev->wait);
--	if (mt76_is_sdio(&dev->mt76))
--		init_waitqueue_head(&dev->mt76.sdio.wait);
- 	spin_lock_init(&dev->pm.txq_lock);
- 	INIT_DELAYED_WORK(&dev->mphy.mac_work, mt792x_mac_work);
- 	INIT_DELAYED_WORK(&dev->phy.scan_work, mt7921_scan_work);
-diff --git a/drivers/net/wireless/mediatek/mt76/sdio.c b/drivers/net/wireless/mediatek/mt76/sdio.c
-index 3aab588eb87f..e37f1531ced0 100644
---- a/drivers/net/wireless/mediatek/mt76/sdio.c
-+++ b/drivers/net/wireless/mediatek/mt76/sdio.c
-@@ -656,6 +656,8 @@ int mt76s_init(struct mt76_dev *dev, struct sdio_func *func,
- 	u32 host_max_cap;
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7615/sdio.c b/drivers/net/wireless/mediatek/mt76/mt7615/sdio.c
+index 51cfd5951cc5..c4806723892f 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7615/sdio.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7615/sdio.c
+@@ -201,20 +201,21 @@ static int mt7663s_suspend(struct device *dev)
+ 	struct mt7615_dev *mdev = sdio_get_drvdata(func);
  	int err;
  
-+	init_waitqueue_head(&sdio->wait);
++	/* The TX worker would take the chip back from the firmware. */
++	mt76_worker_disable(&mdev->mt76.tx_worker);
 +
- 	err = mt76_worker_setup(dev->hw, &sdio->status_worker,
- 				mt76s_status_worker, "sdio-status");
+ 	if (!test_bit(MT76_STATE_SUSPEND, &mdev->mphy.state) &&
+ 	    mt7615_firmware_offload(mdev)) {
+-		int err;
+-
+ 		err = mt76_connac_mcu_set_hif_suspend(&mdev->mt76, true, true);
+ 		if (err < 0)
+-			return err;
++			goto restore_tx_worker;
+ 	}
+ 
+ 	sdio_set_host_pm_flags(func, MMC_PM_KEEP_POWER);
+ 
+ 	err = mt7615_mcu_set_fw_ctrl(mdev);
  	if (err)
+-		return err;
++		goto restore_tx_worker;
+ 
+ 	mt76_worker_disable(&mdev->mt76.sdio.txrx_worker);
+ 	mt76_worker_disable(&mdev->mt76.sdio.status_worker);
+@@ -226,6 +227,11 @@ static int mt7663s_suspend(struct device *dev)
+ 	mt76_tx_status_check(&mdev->mt76, true);
+ 
+ 	return 0;
++
++restore_tx_worker:
++	mt76_worker_enable(&mdev->mt76.tx_worker);
++
++	return err;
+ }
+ 
+ static int mt7663s_resume(struct device *dev)
+@@ -234,6 +240,7 @@ static int mt7663s_resume(struct device *dev)
+ 	struct mt7615_dev *mdev = sdio_get_drvdata(func);
+ 	int err;
+ 
++	mt76_worker_enable(&mdev->mt76.tx_worker);
+ 	mt76_worker_enable(&mdev->mt76.sdio.txrx_worker);
+ 	mt76_worker_enable(&mdev->mt76.sdio.status_worker);
+ 	mt76_worker_enable(&mdev->mt76.sdio.net_worker);
 
 -- 
 2.56.1
