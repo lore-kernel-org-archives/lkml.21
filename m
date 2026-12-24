@@ -1,79 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798121466;
-	b=3fDTXyLP0fBmAcTPL7jnMW9oUNF0wiEKYxCdOyNvh9lhlkGUhOAnsorXKIJT7x7Vr96M
-	 ltZAudDywVr6o4XnIKKLyY/FJHUIlkHRtxqyfNuVhEsvupTDZVmGX51BF/V6u8Tli9vuT
-	 kANwdO9dBDvUiyZezL4WGQQx3jUr5U0E5qtQSZnhkw8bo2j17gb/+Qae8vlG+sknHseRp
-	 Py83d2XEGnMf8K+vWQIlBQa7rmBFEv4HXiVH0WpR2tjGRHefoU/WtIIhhDYyPZPl4tLYM
-	 MEoq63soQWEyKdYjtuvqJlQGYRoC41s8ZSxOaaIHTjs+XEwXPqC33WI1qIYYP+SaY+w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798121466;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mITTHq4WIM+Lx7Dlnt5O06THR8k84E7qXypxArXxgi0=;
-	b=vVnE4sj6RgIrR6H9ldZynb1d878Lk1N5sJwhZLfM/jLCUgqNeH7mR/cQNP9Rl1MGnrJ3
-	 VsPj3rVSNnWMpQtYlD63vXIGjnMbFNonWy6F1184lns9TtAPqALH4gAHMGHWtQsKAH+Vx
-	 EwjNOGFlbLsIZWZjvmMN3E91ZbqXN7exmUQN7ULLuXnbyWLukNyB2U8gUxoeHXskvAJqN
-	 eVssheQ+9DtkPJj6qMh7yYCUbx+s9sGAePYtSGPGJ7gh1n7y7YsCrAet/OrO+mJRmKHJP
-	 yAl3Mxw44mou+eGDybRmTcdNC8cx26wXz+98RXHWNEobYxUOpwRm4uo2I5+5kQ7TgbA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gUqRafTf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798121807;
+	b=464/HQv2Kj6vSVx1KYxJyfUbQ9mwLVfwMDLGFAdYnSeo6K9G/NftOWwEEZ0GQvKh4rmY
+	 MQRhZpmuODmkM8myD3CWtIm7s+rXSDnuUPjWq7Mv4Ctlp0xdznht3SMUEK6oIqEwXT9xw
+	 pJ2Y0XVmLL9qWw9Sd7ELqEPax20JYYwpdotnRe5QS28ykVDWQRzLSowZgWjXTjCAs28F3
+	 cQXCto6eoQ9QklEV9N9oOzj8pM+TJ0sQjYWvJygbQOxQmr27cD+BJmtpJlUm/rnAaO0O7
+	 Rfp/TY4ZzUSCEJtpu5Z59qlAcgDPKNOet0q2l8/ArUQgz4kA9H6auUB5K+PWw6ONUpA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798121807;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=XrZBZetF9/gTLxklP6IJrnRZKX6TnzTpxsnsbRHnjyk=;
+	b=eYg1oWiz0Jr3DNk8Z65Qsj/qqrGzVBoQabc4HMsp3+qaQS1HRpzS1Dsy783xr0B8+jf2
+	 69Gf7lkehzAr02+6dHzALN558z+fU0F6htpUmkP1iLg8XHQ9mpzl/q0DGsCvzaINL65ta
+	 Aec75aZ1ip/ebMnYTwnxzxZujWhmdKlDPAr90bRm5PNNtvdTGwRQgnODoGEdLdAE6WnBj
+	 X16AqLIUOlFKz5PL18Zuv4WE5lfJ+9HTc4NsOvAt9PO5dmBWhoxTnwkdZZjssmFOcIJue
+	 aununCXFwPcvQnRmpl24qd+nH5ur2j9HKJvxAaf1Ehqg1hW0Ca5RzqvAVhfbsGjREgg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hallyn.com;
+	spf=(null) smtp.mailfrom=hallyn.com;
+	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=zYUncaPw;
+	arc=none smtp.remote-ip=178.63.66.53
+Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13FCE606A31A;
-	Thu, 24 Dec 2026 14:11:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F33D1606A31F;
+	Thu, 24 Dec 2026 14:16:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F33D1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
+Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=hallyn.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gUqRafTf
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798121465;
-	b=zG46UC2jYRcjAPY4qhSnYDKR+ZQy9aCX3DWW4RunKRjNQ3zpPCtAeXjErvsFWTo97cRz
-	 CK1HW7LvL5EI+KEgHxVkYyokyvKT2slpTYNPQNcyhYjUIbfBg16WhVAB4dM8zLkodGlhl
-	 aZG2NE8Rx/Huphba5SXJ1/t5Iy7D6Trq6Y+2WWc4agDCAoy1qTwOgvfCRNMHqmRMmmcAk
-	 LBOMDhkvBbCZMspbbU2Pyc+kXCuaX1ip7/34GAq1yh9R8/1Iq+rtDNWE9fGJ7JYDfXWBG
-	 6qAwwEfZHSTClzPdCseUxEHn5R18Tc4VBsCs3KWBZaiGRi//dDDN3jOiKlnKMbKAbWQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798121465;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mITTHq4WIM+Lx7Dlnt5O06THR8k84E7qXypxArXxgi0=;
-	b=ayfiiJN8AXylCyEXfZuE9MYxo7zGlKxpbc16pMAfeXb+/J5B4Zv7q2XsDfO2PEGGsV8X
-	 XhffzKpBp/hU/R0Pvits3muPoGdcygTJ4IDSey06Y2mP8TJIz7QhE1yp06s7BectPRzcv
-	 dpxsg9QQWY2gUuKNxzz93J3DRjwMtI1SR7WLxccqjWcE5WTF89dKQuqY6MEYBArOH3cr3
-	 mH43jEkxOUGF6syzGdGfuWbyGqlTLMgzJ2py4jCMVm2zpWLUTo4SQf+WFYZ6JmYT5BxQt
-	 iP8ofz0B/+uLYaTnNj65c3labsLgiEzTkxY9hww1l0YqXHTkcYwG5xA5LyIC8ak0hUQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 567651F000D9;
-	Thu, 24 Dec 2026 14:11:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798121465;
-	bh=mITTHq4WIM+Lx7Dlnt5O06THR8k84E7qXypxArXxgi0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=gUqRafTfbgSJzAghlsVM6W35ohAxysV7BcA0NhYgOPYApzDtC0DstT0KNJDhxbS/9
-	 bIJSmUSrVa+kTdhJXSK8/ZpIAF7WXWor0MuYKrfQRAkbNaQaaO7bR5AEaOw52JRRA0
-	 RZUywzdbkXx4xge00mtoGUs9nBQ0kYgmu5k7OGHL8I+yv8c/+4sryS7QVDc/vU3Ool
-	 BsR54b6sndzSSperWvkkDo1sm8dlrXGWhqXNxLECuEn2/9cPZ8wcVwce7vIbl3Ze0u
-	 MVKnYHLTwZ4EaqP9Ry2zhA0A7FRW8P2pFO9IwzJmllFObAXft2ZFmENIJ/Q5Hlj3VV
-	 syMRAga4zPIyA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D818B5758A;
-	Thu, 24 Dec 2026 14:11:04 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Thu, 24 Dec 2026 14:11:03 +0000
-Subject: [PATCH v2] SUNRPC: hash auth.unix.ip entries with a keyed hash of
- the whole address
+	dkim=pass (2048-bit key) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=zYUncaPw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
+	t=1798121803; bh=OGsuwi4BtK2Xl+oMGMb+pF1eOX6bNab0UpBuJF28Y40=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=zYUncaPwciNnHidjYhtXA8Nq4OD3KHNba75Y5lZNh8Ii4aC0yP0qg5YJOUFM8l3iK
+	 SlW/9/3I6Ls2Dz/SXkZ19+Spu8j09DJTFZeB0q7POydPQ85QdAzLJDOlzb+IBC9bSO
+	 idtjfrC64pm2zqQwypK0XZgJTfNZkUWd/ULhmiwFQQqoXCh2YlLrWXTx+msjBPcwLv
+	 Ss5cWut7W78OXGL/uFZc09O0jYoRomA7+13Y86UfUiIRwkq1qvH/XEBuwAz4wKg8L5
+	 N03GsUOWvR93aVmkDeWgKKvFd1KWp9Wv6W8NwugKQj0ng7DUSChZF/V1Oqp/+e/AS8
+	 4oc8aTp2/Uw+Q==
+Received: by mail.hallyn.com (Postfix, from userid 1001)
+	id BB1413FE; Thu, 24 Dec 2026 08:16:43 -0600 (CST)
+Date: Thu, 24 Dec 2026 08:16:43 -0600
+From: "Serge E. Hallyn" <serge@hallyn.com>
+To: Andy Lutomirski <luto@amacapital.net>
+Cc: Kees Cook <kees@kernel.org>, Christian Brauner <brauner@kernel.org>,
+	Andy Lutomirski <luto@kernel.org>, selinux@vger.kernel.org,
+	apparmor@lists.ubuntu.com,
+	"Hallgrimur H. Gunnarsson" <halg@google.com>,
+	Serge Hallyn <sergeh@kernel.org>, Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	David Howells <dhowells@redhat.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>,
+	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
+	Singh KP <kpsingh@kernel.org>,
+	Casey Schaufler <casey@schaufler-ca.com>,
+	Linux FS Devel <linux-fsdevel@vger.kernel.org>,
+	LSM List <linux-security-module@vger.kernel.org>,
+	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev,
+	keyrings@vger.kernel.org,
+	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	LKML <linux-kernel@vger.kernel.org>
+Subject: Re: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
+ bounding set for user namespaces)
+Message-ID: <ay0pS3yYavthp5cS@hallyn.com>
+References: <8FC90E7A-1B1E-41AA-BE43-F4FCA330A65C@amacapital.net>
+ <20261218-kernig-ringt-alzheimer-d481a59dfc60@brauner>
+ <D9B2E81F-03FD-4661-88B0-DBDF7971C52D@kernel.org>
+ <CALCETrVfvf6-jBAvGT=you0ccD+0kbpdWS1N4XT+Nm5tneinfw@mail.gmail.com>
+ <1797613639.94342a57146408d7@kernel.org>
+ <CALCETrUbmDupjCDdCOAXYoOShnkygZu0zpWM0zfQa5+F8OVi9g@mail.gmail.com>
+ <1797617882.e1a12170592c97ac@kernel.org>
+ <CALCETrUK3=i1cpdDyUFYNoP4te=uqGnWbjEVrGT3hn6P09tpOQ@mail.gmail.com>
+ <ayiJ2TSMqSwcV6EK@hallyn.com>
+ <CALCETrVQo=kNk20-RHST3hfOpvk89=hfEh8G8EfbS17PX-VnPA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,121 +92,166 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-sunrpc-ipmap-siphash-v2-1-90ff74b5e154@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr2K6dggtsSauvIdhMZSpHQzQdAAlh
- LsLeACXL3n//UUJJSZRt9OiEk0s3HcbmPNJuYDdk4DrjZXJjdXGFCBjl6IDji1GEI4BJQDqS0G
- 5rXOrUW3TmMjz58g+yh/LWDXkhr21G4Fl6NN8/E569/5cTBo0eLKVcdeiRu/vDbYkgu+ZUub6b
- Hypcl3XL6EhC/nSAAAA
-X-Change-ID: 20261223-sunrpc-ipmap-siphash-a153e06d061a
-To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
- Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
- NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, 
- Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>
-Cc: linux-nfs@vger.kernel.org, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Eric Biggers <ebiggers@kernel.org>, 
- James Sawyer <james@jamessawyer.co.uk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798121464; l=3337;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=p4SeQG9bmowxMvB8OKOagJnV4t6u898Nw1i+qfzzqM8=;
- b=aKBnXbs1g1mHZrSJoncyUE8f+QIPjRAr5XnLL+wFv1QEEzkpTYj9qZUnvmRLAUlgdpm27fQD0
- Wnp0CY2/pHIAyzXZpAqX0OpL8PFMoxneAI/sFja3yxs8mcgUoYUPaf0
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CALCETrVQo=kNk20-RHST3hfOpvk89=hfEh8G8EfbS17PX-VnPA@mail.gmail.com>
 
-From: James Sawyer <james@jamessawyer.co.uk>
+On Mon, Dec 21, 2026 at 09:23:22AM -0800, Andy Lutomirski wrote:
+> On Sun, Dec 20, 2026 at 6:07 PM Serge E. Hallyn <serge@hallyn.com> wrote:
+> >
+> > On Sat, Dec 19, 2026 at 10:46:05AM -0800, Andy Lutomirski wrote:
+> > > On Fri, Dec 18, 2026 at 10:58 AM Kees Cook <kees@kernel.org> wrote:
+> > > >
+> > > > I think you're right about the hooks. NNP needs them because an LSM policy
+> > > > may rely on it, but nobody can rely on a new flag that's documented to
+> > > > go away with the next user namespace.
+> > > >
+> > > > I'd want two things from it:
+> > > >
+> > > > - A name and a prctl() of its own, so that nobody takes it for NNP by
+> > > >   mistake. PR_GET_NO_NEW_PRIVS and "NoNewPrivs:" in /proc/$pid/status
+> > > >   would keep reporting only NNP.
+> > > > - It doesn't count where we ask for NNP today, as in seccomp, Landlock,
+> > > >   and io_uring.
+> > >
+> > > I think this latter one may almost completely defeat the purpose.
+> > >
+> > > I thought about all this yesterday and overnight, and here's a sort of
+> > > philosophical answer in the form of a counterfactual scenario:
+> > >
+> > > Suppose we we back in time (or had enormous staffing or, um, enormous
+> > > LLM resources) and we designed a spiritually Linux-like system from
+> > > scratch.  And we wanted to get the security model right, remembering
+> > > all the lessons from the last few decades.  I bet we would settle on
+> > > something where exec (or spawn) just starts a process and does nothing
+> > > that that a process couldn't do itself.  The evolution of a task's
+> >
+> > I haven't read this thread in enough detail, but felt I should point out
+> > that this idea flies in the face of "type enforcement" in systems like
+> > selinux, a well thought out and studied system where the new execution
+> > domain very much is dependant on what is being executed.  Exec is in
+> > fact the main place where auto transitions happen.
+> >
+> > Can you be a bit more precise about what you do propose as the
+> > credential or privilege switching mechanism?  It sounds like you are
+> > suggesting that new privilege only comes in a VM or a container?  So
+> > once init launches something, it can never change privilege again?
+> 
+> No, that's not what I'm trying to say.
+> 
+> In my idealized model, processes/tasks would have a tree (just like in
+> most OSes including Linux).  But there would be two rules that Linux
+> does not have:
+> 
+> 1. The ordinary spawn API never grants privilege: if task A directly
+> spawns task B, then task B cannot do anything that task A could not
+> have done.
+> 
+> 2. The ordinary spawn API grants complete control over the child: if
+> task A directly spawns task B, then task A may fully control task B.
+> 
+> and there would be a couple features that Linux makes somewhat
+> awkward.  First, there would be real capability passing.  Second, the
+> process tree would be less entangled with terminals and such -- it
+> should be completely non-awkward for task C to ask task I to spawn D
+> where D lives in C's terminal.  And third, I'm fine with having tasks
+> have types, labels, etc, and even a way to attest to their labels (but
+> labels need to have an appropriately transitive definition here: a
+> task should not be able to arbitrarily label its children).
+> 
+> In this model, no_new_privs is basically implicit.
+> 
+> But I think that TE works even better than it does in Linux.  It just
+> feels a little different.  Let's suppose that we want to use TE to
+> make some rules: let's make it so that /home/user/.ssh can only be
+> accessed by ssh, sshd and ssh-agent.  We can make up labels for sshd,
+> ssh and ssh-agent.  sshd gets its label from systemd.  But ssh is
+> tricky.
+> 
+> In Linux, if I'm in bash and I do:
+> 
+> $ ssh host
+> 
+> then, with SELinux running, a transition rule gets evaluated
+> implicitly as part of the execve() call and, if no_new_privs is not
+> set, then ssh gets labeled ssh_t:user. [0]
+> 
+> In my hypothetical system, that doesn't work at all.  If bash is
+> labeled user:user/bash, then at best ssh can get labeled
+> user:user/bash/ssh, and user:user/bash/ssh can only do things that
+> user:user/bash can do, which had better not include accessing
+> /home/user/.ssh.
+> 
+> So instead bash doesn't directly spawn ssh.  Bash observes that the
+> user wants to run ssh and calls out to the user's service manager,
+> which is part of the user's TCB.  So bash says:
+> 
+> "Hey user:user/tcb, I'm user:user/bash.  Please run ssh host in my
+> terminal.  Here's the capability to launch into my terminal."
+> 
+> the service manager runs its AAA code and decides that this is okay.
+> It spawns ssh into the terminal with label user:user/tcb/ssh.  And the
+> MAC policy grants the appopriate access.
+> 
+> sshd, in contrast, can probably get its label directly as
+> systemd/service:sshd or something.
+> 
+> Notably, bash is free to set seccomp and io_uring task restrictions,
+> but those restrictions are not inherited by ssh, because ssh is not
+> actually bash's direct child.
+> 
+> 
+> Now we run a Linux container.  Per #2 above, it's completely fine for
+> a task (whatever unprivileged program decided to run the container) to
+> start the container tasks under completely different rules, so long as
+> the container itself can't do anything that the parent can't do.  If
+> that means that no_new_privs=0 inside the container, that's fine --
+> nothing in the container will ever gain a privilege that the parent
+> didn't have unless the container convinces an outside service to grant
+> a privilege.  (And the container can't even *talk to* outside services
+> without permission from the manager.)
+> 
+> 
+> 
+> [0] I'm pretending that ssh_t:user is the label for this particular
+> user's ssh client.  I imagine that selinux can do this, possibly with
+> extreme awkwardness.  I try to never write selinux policies.
+> 
+> >
+> > There's a strong push right now to use large centralized network
+> > services to hand out credentials and resources (like user namespace
+> > ranges) and ban setuid (or filecap) executables entirely.  I've also
+> > previously submitted p9auth patches, but centralized services have
+> > their downsides (for instance challenge in providing separation that
+> > TE provides) and completely lose their advantage when they become
+> > large, complicated, consolidated, and frequently updated.  So I'm
+> > curious what you're envisioning.
+> 
+> Did the above answer the question?
 
-hash_ip6() is hash_32(ipv6_addr_hash(ip), IP_HASHBITS). ipv6_addr_hash()
-XOR-folds the four words of the address and hash_32() has no key, so a
-client that owns a /64 can pick source addresses with the same fold and
-put every one of them in the same one of the 256 buckets.
+Yes, thank you.
 
-Entries are created for any client address that sends an RPC with a
-non-zero procedure, before export permission is known: rpc.mountd
-answers "no domain" and the negative entry stays for its ttl, 30
-minutes by default. Every lookup of a new address walks the bucket,
-and insertion walks it again under the cache-wide hash_lock.
+The "task A asks task C to start task D in A's terminal" is scary
+given that A may be able to greatly control D through the terminal,
+but I'm sure that's solvable.
 
-On a 2 vCPU VM running Ubuntu's 7.0 kernel with nfs-kernel-server, after
-20,000 NFSv3 GETATTR calls from different addresses of one /64, a lookup
-for a new address took on average 14 us when the addresses were random
-and 689 us when they shared a fold.
+> (FWIW, I really really dislike selinux, primarily because it does not
+> work the way
+> 
+> 
+> In any case, I'm not actually advocating that Linux fully implement my
+> dream, although I think it would be nice.  But I am trying to argue
+> that no_new_privs=1 is a bit like my dream, and this sort of
+> interpretation of no_new_privs=1 is fully compatible with running a
+> container that has no_new_privs=0 inside.  And Linux could spell that
+> CLONE_CLEAR_NNP | CLONE_NEWUSER.
 
-Hash the whole address with siphash and a random key.
+I'm not a big NNP user, but I'd have two comments,
 
-The problem was found with an AI coding assistant (Claude, Anthropic)
-while auditing unkeyed hash tables in the kernel. The assistant also
-wrote the patch and this changelog and ran the measurements above. I
-have reviewed all of it.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
----
-Found by reading the source with LLM assistance. The timings above are
-from a stock Ubuntu 7.0 kernel; the patched kernel was built from
-v7.4-rc1 and booted in a VM serving NFSv3, but I have no in-kernel
-timing comparison between patched and unpatched kernels.
----
-Changes in v2:
-- Disclose AI assistance in the changelog.
-- Reword the comment to describe the current behaviour (Eric Biggers).
-- Hash with siphash_4u32() over the four address words (Eric Biggers).
-- Link to v1: https://patch.msgid.link/20261223-sunrpc-ipmap-siphash-v1-1-fe6b2c73daff@jamessawyer.co.uk
----
- net/sunrpc/svcauth_unix.c | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
-
-diff --git a/net/sunrpc/svcauth_unix.c b/net/sunrpc/svcauth_unix.c
-index a68fe44d1f62..dd259da7dcdf 100644
---- a/net/sunrpc/svcauth_unix.c
-+++ b/net/sunrpc/svcauth_unix.c
-@@ -11,6 +11,8 @@
- #include <linux/err.h>
- #include <linux/seq_file.h>
- #include <linux/hash.h>
-+#include <linux/net.h>
-+#include <linux/siphash.h>
- #include <linux/string.h>
- #include <linux/slab.h>
- #include <net/sock.h>
-@@ -117,9 +119,20 @@ static void ip_map_put(struct kref *kref)
- 	kfree_rcu(im, m_rcu);
- }
- 
-+static siphash_key_t ip_map_hash_key __read_mostly;
-+
-+/*
-+ * Hash the full address with a secret key so that a client controlling
-+ * a /64 cannot choose addresses that all land in the same bucket.
-+ */
- static inline int hash_ip6(const struct in6_addr *ip)
- {
--	return hash_32(ipv6_addr_hash(ip), IP_HASHBITS);
-+	net_get_random_once(&ip_map_hash_key, sizeof(ip_map_hash_key));
-+	return siphash_4u32((__force u32)ip->s6_addr32[0],
-+			    (__force u32)ip->s6_addr32[1],
-+			    (__force u32)ip->s6_addr32[2],
-+			    (__force u32)ip->s6_addr32[3],
-+			    &ip_map_hash_key) & (IP_HASHMAX - 1);
- }
- static int ip_map_match(struct cache_head *corig, struct cache_head *cnew)
- {
-
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261223-sunrpc-ipmap-siphash-a153e06d061a
-
-Best regards,
---  
-James Sawyer <james@jamessawyer.co.uk>
-
-
+1. If you do CLONE_CLEAR_NNP | CLONE_NEWUSER, then you should not be
+   allowed to map uid 0 into the container, right?
+2. If people use NNP with the expectation that it prevent exercising
+   less-trusted kernel code, then I guess this would not be ok unless
+   the new user namespace continues to have no capabilities.  If that's
+   not the case, then that's no problem.
