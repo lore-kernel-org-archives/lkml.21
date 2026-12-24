@@ -1,93 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798139659;
-	b=IqmSIAdLz44lsW3Ubfg94GzzNDsW09Bpiw77PC6cvdOg1IUM2oe7b6S3NE/IBMThHyZ4
-	 9F5xhHKJo+KfHITN2vCyU8G6jpXS+eARGBKeacaAVFJ1m52oxd9Dj0y6ur7DZUbZO5tE8
-	 IBLzy4CAHVsbWmEB9/0EBYVIT2pQ/KKM2CTWg5Qv7PgB06sfEwpho5H8Sg3AiUMxiOexa
-	 OvF62yTE6rkVEHcnUA+m9P2+oT+tfZmc2YVnqzYa0bC170vKpsChVPodVfs0zsuQ5eoOY
-	 wd+DRz9M27XG74dOvP/yFHo9N2XVVHKxCBxXIwLlhnwTvsBfjj2sorKpPegWUNb3AAA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798139659;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798139682;
+	b=lT4s+fdjRvSZzgpJ4twcfvQQTERIqqOexK2NlLhap4OZhs4faJ2faEyrWf9YxZ1Q3o+W
+	 f4i1mYguWdrfrBH/yNCYfVjEM/hNtagPnnlsax321nuNnb3j2vvyUMwFpB2I1q5OIwk5t
+	 xoC5XYN8/0PqS6E5JijavubxFr9smtZdtAAMpIS3I5FT9fh82QRg6aJPhep3RhUnvg/HE
+	 BmGE4Hq68YCBemU9id0U1wMGKs1rPk2AzHZShhIsb9nDafHzk8i66YjfHSuBP4lsD2VIC
+	 9qin8uGD9MpZWsvap+4LCBXvJHM4dm/V3jk4p7c1JwH1JI68evdXQgmDDoZ0pSuu/wg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798139682;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=LKCZKJHv0WLbiGL9gftDp1aBcRaooStCbkxpG5RXBFY=;
-	b=YDyPCEdc45Zdb5IUL6ughGbF8IWcZH/Hg8oalZ+6aP80BeZkpGLrW3SWMrfizIUMrkrw
-	 t8QxQWt2KdeMaJp09JgX6nzWLZq19by1/y8rQTa4zK0NLaYRo+j6G6L212X37j8aX/Gp5
-	 n/xxDfQycIsHq9QffhUz28ylCEPkU7jQgMPYGtOejoDOGZgaYBiAfsw+kYHGYcViJ4PRt
-	 8zljFtW9naJSL9G3+h6fdne39wLJlt5RpoPf9PjLTwXrQqIgJZ8ETRSzS1Kn/oXQx1Fwp
-	 R31IPeymxr97Ozj14fp5ajjprALDZf0VZwwbvI8r95K59zmIU4RT7o3vGCcW18i1NaQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=/ygDJFExYhctReNpYlWCkoK5sq47ip+7NxO4MdqZ/1Y=;
+	b=lAFt7sM5yCDXEvb66H9Hwpi6Wt+8acnGBqNsm6igdDd/3N7fwCa2b4no7tXw1YYz8s+s
+	 TwgjIqIyMsM/ooKEPcgs6XVYwxHBpT6Won0312FUunZGxaVtzTYe5c8Jf0NZb5yo7hhZ4
+	 Eb7HHj/Cw3eccyZab9bVHG4lrUGBxLVRX+4pUUfkU3xpfmvf+hbs2FuNOzEVlPjW9wwPD
+	 CZvnFFU80fnjlJyxer5fNdsKNnKoHMhtRH7f4Qsiy26cU4atFQZOip0oeT6MnAZCFRPdR
+	 6kDifPfQvd2vdAT2EFw10yp4IlQF/ko4UfG0YhlXkS1vvYNXQn8H7M18StVPp4iptSQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="e/cHpPOn";
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xps9hWvZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
+Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31184606A33B
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 19:14:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31184606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BD54606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 19:14:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BD54606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e/cHpPOn
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38abd922fc3so4743395eec.0
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:14:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xps9hWvZ
+Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-681efff3512so2466865d50.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 11:14:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798139681; cv=none;
+        d=google.com; s=arc-20260327;
+        b=PJL2+fqtT+j3HfFOW3Xo0TqkEa2sxhegb13w5TIZAJnuWPN+q0Sn92wexAQJ57xFPo
+         LQiTNEJ4nC0hshgNr/crZsoxeZanY70zovmRs+o0vdZJbqs2a7G6rlDCBhj3UNRJR/hc
+         pIDBJOqEyzO/xiv6Wer21lPnUSy10uBRi+hz1skjFHIQSJsIJNR0H6kQQCfHMsM4t+4s
+         3pTN5H5ljqdMtNTDXRObeauo9bET6txLjcCQE/DxkaU7ZqAiVhdKhDFJL3X97t6Drl0q
+         nfpMINokbR4+huGXQYY2qSjR6W1kz7Ow1iVBgS672+B9iMKDFqP6VTyQhUEUY6gY3R8L
+         Dzlw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=/ygDJFExYhctReNpYlWCkoK5sq47ip+7NxO4MdqZ/1Y=;
+        fh=ZLWcxGQJWyEZajhsfVSEPcjyg6ADnAvzMySp89KtGuo=;
+        b=eT+Wb7eh0C/NGjaOv7peq6+2ccYrbYWcfUW8fG11B5JPmKykA/CK3/GGqM+8ks3k4R
+         D4v9EMYSeYkN8QfJtB1vop282joJ/YDHleh68vxfE361vvzn5bfwLzNhhGThD0feBn00
+         jZp/OZVqDzXhS9wlzzm7u3CdVfRG1cNHQ9Xrh8qdWLU60IJDdGlMMCWuR6GrQ8SLMul5
+         dTmo05mwCsIzNHiiPHw9ywulzqLj/0fk/pc06AoXJnWdGz/13ZY5H9WYqZvHqCjmxo5V
+         kGtBO7q/caYHp++HSOtKO1ZNTaLF63xBViDkLs1/miqs/9LRFmuksDBesgVYd+d916uF
+         ecpQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798139658; x=1798744458; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LKCZKJHv0WLbiGL9gftDp1aBcRaooStCbkxpG5RXBFY=;
-        b=e/cHpPOnPjyaF9bdZmVdUcni2FzYJwkZsDoPCJG1DAvwFWTxVCETY2RWH4MiwgUZ5U
-         3VW7jd/xFriN/m1X5e4GtDtvi87/AE+SMANemocWsXE2P1o3CrtA9GDnT8Vu7DY7ZoBa
-         uoR3u36vjHwkCShADEiXeE2/xmq8BKtJM/vh1igcTtDio6yj/tWEEnBZHbKkB27H4V4p
-         BtAEKqYA/zzHRzXTOrWgCgw0gDip6WdsK7CWnCjxQWyspbPBXhJiWzVNXtNnbJvf5l08
-         GeYMdfaPsZ91RfzsO285rPEOhVnhZ6wXz9c/yxruzwk170jGONaO6tUlCTV1gEpA9wKB
-         lkRg==
+        d=gmail.com; s=20260707; t=1798139681; x=1798744481; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/ygDJFExYhctReNpYlWCkoK5sq47ip+7NxO4MdqZ/1Y=;
+        b=xps9hWvZ2ITUHCXLiGXKeiZhqvvmEsy69S9FPDYso+kXbhmBqu02Brt4LUvxE2/4I7
+         KiU1vWpBPN0za28FtecBSlidhk5vNvNI1/y2cCKoujFNazrKQ9NUL0rCc5uAvSSroQdy
+         fQpkdGJccACUK5Vec/1LWr7U+hwYOMogCt36SG9EXLb3lzgX6dmFOR/H4we+H2jShW2M
+         z6ixKrf7OBfS2g4gdFoe94ZJJfeWQzNJZtAsTTixFkRDC3Dafwc2nbbmEcnBhZWgltUE
+         qfR6PzCo7gn3hHh5CWW713y7E+7xGwDX4MaZEeqJ1OEc/b7VAtnYSdm3VGj6gggQXVdb
+         K+7g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798139658; x=1798744458;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LKCZKJHv0WLbiGL9gftDp1aBcRaooStCbkxpG5RXBFY=;
-        b=0JBqvY7WWeis2f5oeYdiO7Rc4agdNxlDhW/6CliSIl23/cQQLXth3LWSeyBGly16n9
-         a++Wb4wat7fy1KeKnrHnPcuoZPx82DX6X9TBzBBN3DOzLhwfJpEBBydWOai2vjyg8jiK
-         ovvDIZPSHqWHWwAc6SD7tooo+YADXuU1jdZuTNlNmXIdMafJdAl8kKJ1d1q7iIxOZraD
-         Uh9EjMqY/5wgPbADCWILHxcSQqlPObtRt0CdWrc483Id9pYhGsBYGhObwEaNV+FGLfh0
-         LgF0aTFW1ZGIu1PD/+hlzxHiqfPbCcF5rlesp9M66yAUao2P1IVkPAg5wPj+O3xSAuDF
-         lDUw==
-X-Forwarded-Encrypted: i=1; AL+hErFjQLwFY0IrvK6U5umRRQgetruzYl6IGEGBU6Z1iRyRJ3soZc6hilxrozB87rIXgOH3SUnusEaTa+T/9Mc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGlAbSdW3L7+3uzp1TEb0xLo4zftz3zqf40Z3FLRLJ6ukp4rx12
-	Ql+0AfZpFRjYo9gzDtxluS506LjEEHXqU95god5KHPp4+prWPc1FaOsslz8ARLws55w=
-X-Gm-Gg: AZFdTZeEhVi3bLfqDWNNIEP4JAkHKlViWGIkf1rvIphmSohzApz3bf8c7IbXVRiL9TO
-	aTTPFa2adCNyPqHphD0UmUF2D1RUH2wiXx7Z0j9lx09dXJe1sLVeG9SgsDcstQsyrGGxV/Tj4Ne
-	6ARjcVOpNOstk//pqtdKDjcFOYf0QjQoai7kTfa4JOcZGQ6E6ZZTYtDLpzssC9Vk4MUaDcKnV2j
-	JITkL94FHgvqOhvWPWpndXGYOJEuZJ2ssukI3Y8wRQjTuSaLkeonOerBJRZa7unDAYt2uFc5RZY
-	my5V6CFGQ//OSOf66RgRfgIFuIAIagpBtanoYQB5tb8UzssmbZiZHRvvrPVBf4d4w1qDR/0Xx+N
-	hWOkxYi7LIW0HS80UFsurePzQNAa5z8h2b67jXVoGYrID/pTEQps7QzorpSSe9QvWOym465+sFE
-	QBSWQk8gXoXzRwvl9RTaO1WTpWmsII1/PqFQwWPbf9ivGaJU3OJU3rAaR6/cnxc0MQsiIOQYftz
-	oGRsZREdGQJcL9frJdkiRaQ5s0gPDao78XrHCbZ+ZXn0PNhpE93E5waZkFtzh4b8bbOrfb8WCVS
-	Lcs30AYAFoGMz66obPfJ71bgxGMAFbmmV5h063gI38252CWfHNuogASuWBnJ0wFv8/XDCeLfVBn
-	Fc0Et7gBpUMQSfddVOVU+dlL9/yeXUeVSYnL8qry0kTz4Y7lJqjkqPAKJUQKxQ1waluRX0t0HQK
-	+g+9NWLrNBx18sTykrCtxRqFSYQAs+xrAoHhKZdnYUo/nWywLUfOnCp4hceZH8pCxHqvu/Zp1Ga
-	zVXf24DbPG9yWNOmMN10vVoyL12MIwsE7OT1oSO45nR
-X-Received: by 2002:a05:7300:4349:b0:38a:c775:11b8 with SMTP id 5a478bee46e88-38b278484cbmr13192218eec.7.1798139658231;
-        Thu, 24 Dec 2026 11:14:18 -0800 (PST)
-Received: from desktop-murilo ([177.34.164.82])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d15cbd6dcsm12953178eec.5.2026.12.24.11.14.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 11:14:17 -0800 (PST)
-From: Murilo Scolari <murilo.v.scolari@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] USB: quirks: add GameSir Tegenaria Lite reset-resume quirk
-Date: Thu, 24 Dec 2026 16:14:07 -0300
-Message-ID: <20261224191407.166240-1-murilo.v.scolari@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1798139681; x=1798744481;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/ygDJFExYhctReNpYlWCkoK5sq47ip+7NxO4MdqZ/1Y=;
+        b=ZjGcoqQ/MGpej/cuC4kTXCK/NO9sihY5sWjKQ6o9qs0BqZRbTTNoeFFutxcgb4l131
+         O4iZ2aRG5klsuXuhLKQvMfNTLK6caJm7sZpMjwXQaC5hjqstAWF+U9vdYtJZY2tcgApp
+         z4EtVYPfzP+hU+cQXKf0ceoI5c6hDNOlexhCa4PvUsZsvI2CQ6jXwANPJv5imUdW8dzO
+         LtMl7uZoA8bd0Q6moQ1BDrGkYp4l0J7lf0YsC6ET4C9p3q43RL3t4rj37rXMOpM0qvUh
+         Zypq8pMGtdGIpelNDAZvd11pA+XcvKZNlm+R8Iv8nheWWNGzkKJGmEJF91g+owPm84RS
+         b0bA==
+X-Forwarded-Encrypted: i=1; AL+hErEAfe4jiZ9KEEirNGpwyH3yxCJbIGDm85cD1bAAePwrDzcTDzQ5+wJJNTQ1ACFM+N8crf20H8U/5rhGuJE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEaSN+XLOBGUKO8/YQNnO1qXWD1jcgbs5sz5Wwz0eM6l2HmcalJ
+	vhYVEhsfx7n9EYEuALq/QXnc7gxFbOPOu1p2RHsOsGyUIIXa72X/ylMr1+bzClI17YxOvZoxwFz
+	Qu8xTutxLe0Mry20ilC6TJztahd/F6ODUqyeH
+X-Gm-Gg: AZFdTZfx0dmka2xcGXq0tACsavpr6vmV0JFPFcCghKhKIkJ5pZVyykyByUMTwOQXH/2
+	raht/LNWen/btdImIiESE039cIxyT2d8aFi1wI1aS+S/QKl8puLKD6zVoPqXAj9sWrslXDV/RFC
+	7A9iw5N7dkqEN+cIxLgbTUW2dlr//4SQiOeqaDDMYS7ktUy8ju9jbCuVti6zOMtHQZSDVFdlCbG
+	84lIa/hteG6T2+D6X3VEf21MX8VmWS2GDkMLxruLiOKZOs1FtvODOWUvAOrPNfpsKkBF6grMLFw
+	Zan5D85IHHh7yIbvtoVa7LoMesyJP2PADPqK7hSkYF2ohJ1RbOrNa9zHnuO35wqQMve05HipeSR
+	qFoa7vlIv+ODeidl9+9fJQFB6Ra9i+6YPM3pjOnhOK26EZKax3X6k80X+HfaX/oI2eqiNMknm/J
+	+vMJiwFi+ZjSdi6hjDkUdSPA/yqpT4W/WEoyoE
+X-Received: by 2002:a05:690e:4814:b0:67b:fdfb:1827 with SMTP id
+ 956f58d0204a3-6820eb86090mr2429582d50.60.1798139681386; Thu, 24 Dec 2026
+ 11:14:41 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,35 +105,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20260811121831.577848-1-yuntao.wang@linux.dev> <20260827013134.1486880-1-yuntao.wang@linux.dev>
+In-Reply-To: <20260827013134.1486880-1-yuntao.wang@linux.dev>
+From: jim.cromie@gmail.com
+Date: Thu, 24 Dec 2026 12:14:15 -0700
+X-Gm-Features: Aa3M54odp03GorDobTCyliqt8vplRGtr8bnhagl6wf46gcwQ-7OuJL083a-25vg
+Message-ID: <CAJfuBxzbTPM2f5kDLw-MNs+5aJTGA285vyTjxqKU8tduANYEFg@mail.gmail.com>
+Subject: Re: [PATCH 0/2] dyndbg: fix incorrect mod_ct value in dynamic_debug_init()
+To: Yuntao Wang <yuntao.wang@linux.dev>
+Cc: akpm@linux-foundation.org, jbaron@akamai.com, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The GameSir Tegenaria Lite wired controller (0x3537:0x1093) is a composite
-USB device (Xbox 360 vendor interface + HID interface) whose firmware stops
-delivering interrupt IN reports on both interfaces after system S3
-suspend/resume unless a USB port reset is performed on resume.
+On Wed, Aug 26, 2026 at 7:32=E2=80=AFPM Yuntao Wang <yuntao.wang@linux.dev>=
+ wrote:
+>
+> Hi all,
+>
+> Just a gentle ping on this patch series. Any chance someone could
+> take a look and review it?
+>
+> I'd really appreciate it.
+>
+> Thanks,
+> Yuntao
 
-Add USB_QUIRK_RESET_RESUME for 0x3537:0x1093 so the controller recovers
-cleanly across suspend/resume cycles.
+for the commits, as they appear in akpm/mm-nonmm-unstable,
 
-Signed-off-by: Murilo Scolari <murilo.v.scolari@gmail.com>
----
- drivers/usb/core/quirks.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/usb/core/quirks.c b/drivers/usb/core/quirks.c
-index 90a7912..ad04a66 100644
---- a/drivers/usb/core/quirks.c
-+++ b/drivers/usb/core/quirks.c
-@@ -649,6 +649,9 @@ static const struct usb_device_id usb_quirk_list[] = {
- 	/* Keychron Ultra-Link 8K receiver - disconnects after resume */
- 	{ USB_DEVICE(0x3434, 0xd028), .driver_info = USB_QUIRK_RESET_RESUME },
- 
-+	/* GameSir Tegenaria Lite */
-+	{ USB_DEVICE(0x3537, 0x1093), .driver_info = USB_QUIRK_RESET_RESUME },
-+
- 	/* GameSir G7 SE */
- 	{ USB_DEVICE(0x3537, 0x10a0), .driver_info = USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
- 
--- 
-2.56.1
-
+Reviewed-by: Jim Cromie <jim.cromie@gmail.com>
