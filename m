@@ -1,54 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798113844;
-	b=ZjhskRacJqi3WhcY+qtcodYdfU9TASdnG30BldnxuK9LuodO+pvbw//LghHrNaU68pYB
-	 fDW1N3XpdW9MSyS5Z0zcYjVoj8iTXNfb6JG122k+dffylK5T4iiGFuyJjbAMhWO+Y5jJA
-	 BMfIl5Ep6yNevr8q2rCcAKPDSFKYdU2LtYauas4tiOmRs03YfbpBGKpAQIG1ExQKJ3r8O
-	 Lmz1ZDhZdcOJe4I++n1c/bqFVMGeQgp5wTOLCo7XyQDMKXRahQWDdXPf/ONRFDk9gclrV
-	 QVJz67S9hEwHVXuclaXV4IMUNyZPsS+/VavoXF/Q/7AhnYVEPaVT85urci4qlD0d8og==
+	t=1798113947;
+	b=SLh7nTrksQbk/7Qq138HwAhDckf5KLmh3IbUbqL/sGKhJaKsUVlr78IF7YndqI+xfNNl
+	 uLKo7yJ33poixipo3d7cszmMpnfZH1vnNkZ1L1s+9mkCjI3a0w9nGorFiLfpd8P8NTKRb
+	 PfwIF9d1gk+iwC3hV7LXuHHN3op83FbXUSjReiXSE2IVv+U1DwR9nOg/F0TvrMQf/Dk/s
+	 9zkMGRXl7m7chtTDumxR0CQ+oREsXdolwqz54zK5SgVEcdlSsoaX+3xjRUTV//PjI26p6
+	 et5CxmpfGaRMutbyDG4ONJQuMS/udklP9nitECZIw2UN17KvWMDFcM8AvYNL4J0MTzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798113844;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
-	 Date:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=pg/AfKIVT47TOwFlMAtZX8SzEOpnkylC48UreT57/Z4=;
-	b=1rXpGFereUI7DDrWWN8DFgYBJVEuQoV8wvteEUBkU3jCTg3jb1FQU2NPufGAk/4ShGH3
-	 SK35yvSAWJjQDw7GUezLycpmTVPZjf9JuusnKFkDVPUj6C00Dc1Gb8Fv0AqhSn0zo0o90
-	 AN31ifKBGE1EeF3gOhSofshPriiBX1qMTjgKSjPY/+V1UHZ7oyYpOK9qCfXLXPnTKGmiK
-	 8kUTaGyA3ZpAfotvuzGn0mdfQwfctwiVFXQKfpMn0pj2m8O6suB59QxG/HQdZc/J4M3bn
-	 NyHXmGppqaykba39FnfyslsyrHq208NTwOzoaHmD9qxZexBb94KKiHwAN3YBtGBBdSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798113947;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:Cc:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=YsqZxbxQbU99ACoP0ZpbpeD8fOHKiGz/WeA3KdHlGfs=;
+	b=aViZcxp3Ie6+/KfcPyZwBqOnfrYzas3dJuiznt4grgt3uDxWiaxVE4VvACGgJD4k5KdY
+	 SATnVny9nUQr889d9Zq/alpi31OVJMEUCxbyEX86y/rflgLFCPF2yq3bG811OZZkAw+3x
+	 7VkG9yc2CsCItHmkN+ib+5uDd8O9IQm4glI1kKy6T8xODtNt7UgM9XykGINWpnpXHulRM
+	 U3GDa9DIByP9vqIYil+VbTMdJKbc367buR+1uFAUvurkdFhYWd9hSd7CP2JH0/MhM6JVf
+	 Lip40M7DDzrkO8FeFxOEaALwF2xJkmBnfJ97v2yT/ul7gkZsbtG0vzwhEtxoacBs1Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=aSYFoltl;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 52759606A31F;
-	Thu, 24 Dec 2026 12:04:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52759606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+	dmarc=pass header.from=exposition.systems;
+	spf=pass smtp.mailfrom=cf-bounce.exposition.systems;
+	dkim=pass header.d=exposition.systems header.i=@exposition.systems header.a=rsa-sha256 header.s=cf-bounce header.b=RjavHn0Q;
+	dkim=pass header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=WMMR94cT;
+	arc=none smtp.remote-ip=104.30.16.101
+Received: from bg-bab.cloudflare-smtp.net (bg-bab.cloudflare-smtp.net [104.30.16.101])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00BFE606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 12:05:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00BFE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=exposition.systems
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.exposition.systems
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=aSYFoltl
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 73748C9358; Thu, 24 Dec 2026 21:04:02 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798113842;
-	bh=/HxmGcZxrtHGRX7d2PxUEpV6QJTHC5ykBgMFASufVEc=;
-	h=From:To:Cc:Subject:Date:From;
-	b=aSYFoltlPS1161nNSwLH5w61srgjo13GnPZP0z5/bHXvxBUE9NHhLHiFPPwvfQwUs
-	 Z5fOHKj02Igu8TBTv6FsaELga+noMdRKi8iVix36+dMj4xedb+OwRytEv8XgUF/Rzw
-	 xFNYvb1r+BZD1u16iciuQo4UsE45ihEEnsT2xFYLHYFjl7GBS+U4g9v0dgZTEJk4Ur
-	 71w5+axBEwGtO8slTS9M9YTwhXdp+nxz/YQgMJJUPVlyZzfhrmmhg7fHDHAU+8PVjN
-	 8sgDm09RURE8Qc4Sie1xSyQ8Ic1uo77gUNE+ivPA5hiQnFD6J6EU3jzdSBtj/qI99e
-	 yiJEOiTarDPEw==
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: ntfs3@lists.linux.dev, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH] fs/ntfs3: write the index root when an entry is replaced in it
-Message-ID: <20261224-ntfs3-index-root-dirty-1@snowrabbit.org>
-Date: Thu, 24 Dec 2026 21:00:15 +0900
+	dkim=pass (2048-bit key) header.d=exposition.systems header.i=@exposition.systems header.a=rsa-sha256 header.s=cf-bounce header.b=RjavHn0Q;
+	dkim=pass (2048-bit key) header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=WMMR94cT
+DKIM2-Signature: i=1; m=1; t=1798113947; d=exposition.systems; mf=PGIxYXVr
+	bDZ4cG9xeDVwemlocmlsNmRwam4zcHFwbXd1bWhudjJpMmU1aG55cHphMmtrNnFAY2YtYm91
+	bmNlLmV4cG9zaXRpb24uc3lzdGVtcz4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5v
+	cmc+; s=cf-bounce:rsa-sha256:fZ8VgR3/QMUR7Ta5OfXJpwinmePpLBLbHhDibbRhmyfl
+	lMcCd4BV9eG9V9JraiTtJfKo7Ym+qxxiw7ltByB7ri22IWCEja/XN/pNsa4JNkTRDyKeUX1y
+	kCv2Qw8fn6cpnCD1y8TbCcSE3GkIAygFJFrOm4mP1TwaR3i5cgz3wuUg2vwK5JTA8cg1FD62
+	dRZMiGrHAAofBhRcPiFGRfh0CmdXTI2BHH75+F66pe3NwJgyz9t592zYGmfT/q0pG4TfChym
+	g0RdQs2XbAus35Bb4p1oLs0Mqg9P59cYwjxncsJ174BFhWnFLreJ/zzrkjzf6QqXsJ1QmttN
+	oMoqmR9ZsA==;
+Message-Instance: m=1; h=sha256:f916X79xJnSBnm7ayU8R2J0Zw3dOQ92pOcqtzFSl
+	if4=:YsqZxbxQbU99ACoP0ZpbpeD8fOHKiGz/WeA3KdHlGfs=;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=exposition.systems; c=relaxed/relaxed;
+	h=References:In-Reply-To:Cc:To:Subject:Date:From:Feedback-ID:from:reply-to
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1798113947; x=1798718747; bh=
+	YsqZxbxQbU99ACoP0ZpbpeD8fOHKiGz/WeA3KdHlGfs=; b=RjavHn0Qr0axK3lztSmxTf0ZzHa
+	9bOgOMJf4qw7JGLOY6XHgrItuvaGs4CZ1QpGNu4zeg8ab4nyqbEH1SD+rqrOBbDqpnan1Omum1O
+	4qT+G/mK9cmVmcWTf4x5LWsM2PRex3zewxzIka0JZzR1+CzvBesjYT002xH7gg5KkxMP2AZC5yO
+	9rm4gxqorRCgmGvbCTS/JHPg21PLYzIIjBC0VW3w0FZ6Xp/RwlVor43rIiJ+iAu+RuMUssthIaD
+	m1KWpQvbs5E2bwK+CYbwnZAJPhQ6NerenquWf79k6Gi13fdT562IAvWM1ighUkUzNl/NgPokcOh
+	NkU7lfSVTiLRgcA==;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.net; c=relaxed/relaxed;
+	h=References:In-Reply-To:Cc:To:Subject:Date:From:Feedback-ID:from:reply-to
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1798113947; x=1798718747; bh=
+	YsqZxbxQbU99ACoP0ZpbpeD8fOHKiGz/WeA3KdHlGfs=; b=WMMR94cTK61WpNVkFb4v9udBYkC
+	RrdjRfhG47QPZH/l+GflNP1oydEX0rE5ZL7yX/H7DN5933AhOiln+w1FOAVL28vYkZYryOy4Ke1
+	FaXDK+99dtEp4LKCixjASG8roh5uw6PkhCf3+XlsplFfSfDpZAYGFYmDzQTMvUifjfqEh52x8S4
+	eW1dp6L5NDd5JodKTHRwqfxzUp0D/ByOGp6FubLlWQb1dDaEdyZe7eH8h1wqTQ5sV1X6SS1v+FY
+	YxWeC70ZBrj74+/fM+lCCm+4XgZQXSuelmt9eu2JFFUriiEGb3Pzxhz1TruydunsCinP26UrvLk
+	q7j6Z0YlxoxWkEg==;
+Feedback-ID: exposition.systems:5:5:Cloudflare
+From: "Scott Moeller" <disclosure@exposition.systems>
+Message-ID: <i1tPqTeKr7O7uykl46EZ9IkfI7truRDd2msk@exposition.systems>
+Date: Thu, 24 Dec 2026 12:05:43 +0000
+Subject: Re: [PATCH 1/3] md/raid5-ppl: fix recovery when the newest PPL ends
+ the log
+To: sashiko-reviews@lists.linux.dev
+Cc: yukuai@fygo.io, song@kernel.org, magiclinan@didiglobal.com, nixiao@fygo.io, linux-raid@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <sashiko-outbox-287170@kernel.org>
+References: <PVGPbcZciVcvvw7C07TG8NvsEab6emF1M37W@exposition.systems>
+ <QvQPEQoQrHhQqnvYDtqlWwxPVWyVZ3a037iT@exposition.systems>
+ <sashiko-outbox-287170@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,52 +90,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-indx_delete_entry() replaces an entry that has a subnode with the next
-entry from a leaf. In the root, the replacement goes into the room that
-the old entry leaves. If both have the same size, mi_resize_attr() has
-nothing to do and does not mark the MFT record dirty. The leaf is written
-without the entry, but the root is not, and it still has the deleted one.
+On Thu, 24 Dec 2026 at 09:59:46 +0000, sashiko-bot@kernel.org wrote:
+> Can this replay a stale preceding PPL when the newest entry at the end of
+> the log is a full-stripe PPL?
+[...]
+> Changing the while condition to <=3D
+> would let the loop read a full-stripe PPL in the final slot before exitin=
+g.
 
-All entries of $Extend/$Reparse:$R have the same size, and that record
-is seldom changed by anything else. After the symlink whose entry is in
-the root is deleted, the index has an entry of a file that does not
-exist, and the entry of another symlink is lost. chkdsk reports "An index
-entry from index $R of file 1A is incorrect".
+Yes, this is right, and it is worse than before the patch. I reproduced
+it on md-7.5: with a full stripe PPL in the last 4 KiB, v1 replays the
+older PPL, mismatch_cnt is 8 and the array is marked clean. Without the
+patch the array resyncs.
 
-Mark the record dirty.
+Please don't apply this version. v2 will also check the last header.
 
-Fixes: 82cae269cfa9 ("fs/ntfs3: Add initialization of super block")
-Cc: stable@vger.kernel.org
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
----
-Creating 300 symlinks on a new volume and deleting one that has its entry
-in the root shows it every time. With random symlinks, unlinks and
-renames split over 40 mounts, $R was wrong at the end of 31 of them, and
-of none with this patch.
+This reply was drafted with help from an LLM.
 
-chkdsk on Windows found the error on all five volumes written by the
-plain kernel, and no problems on the five written with the patch. Both
-kernels were ntfs3 master at 6ad211033e3e, with KASAN and lockdep on.
-
- fs/ntfs3/index.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/fs/ntfs3/index.c b/fs/ntfs3/index.c
-index c06b367..6bfee54 100644
---- a/fs/ntfs3/index.c
-+++ b/fs/ntfs3/index.c
-@@ -1677,6 +1677,8 @@ static int indx_insert_into_root(struct ntfs_index *indx, struct ntfs_inode *ni,
- 		hdr->total = cpu_to_le32(hdr_total + ds_root);
- 		e = hdr_insert_de(indx, hdr, new_de, root_de, ctx, cmp);
- 		WARN_ON(!e);
-+		/* mi_resize_attr() does nothing if the size is the same. */
-+		mi->dirty = true;
- 		fnd_clear(fnd);
- 		fnd->root_de = e;
- 
--- 
-2.54.0 (Apple Git-157)
+Thanks,
+Scott
 
