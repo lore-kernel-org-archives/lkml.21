@@ -1,79 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.52
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798082969;
-	b=B6BuSxpR4GdnAp8cvikkIVjpTSZ1VbM5mf2xL1l2nhY7aWnBM0boZ3Zxf22Hf8/o+b6R
-	 m+bO9q7YXrDdloUQYupn8dtIAsstrwgGFsdbbkcT+kFJY/FRZBupbmd6XytajqE4IihzG
-	 VxpjB8CVI2XeuVd/fKkxBNFAQZvy/umNvVrIZZlC9BiitpKyfx9tx7cnZp/bQeaUw/I8w
-	 ISig34HZ4TcLfuosnwaAKxcib8+dEh2swSMzsO4tvpTjvRSl02Ooy7QebMn5CEtSZHu1h
-	 +5yZeCETF8BB1Q8vl+QOBipsSEKjZ+50Uxs+6RpLOUqcPUBT3h3v6X696HYqqWpdYbw==
+	t=1798083049;
+	b=QzI4BPmSfRieSPWG86Hg/DjIVgySR/wQKIDfbEmmdyDb55sEWhW7gpAANFVcRsNUwQoY
+	 OIpX1xYNfF4f+UHjrjVWD5gSo8JKSg49iFNegzJGNLRcem+bC6yf9IFJKUAFK7jQfgM/q
+	 d6JZuX3dXPQW4mvIQfqTkkKBb9S1a+DaXg/gxiB548mbm/f872kMUhPrI4FMDF7DIrc+f
+	 wwcM6bX9yDaJRN7+BnPlBPP7h/wtULwSVEl9pvCBN+85gmftGZKeRWIZWJxXlEonm5tFb
+	 0HgnSJ+WQoFPCHso09+oeFC7vu9xYYQ2WBeBeNxKlv2VV5tQagZSqoUex2XrjjNmHFg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798082969;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+YBWrnrJzHzu0xxlmgk5Vt7fmCi5oFLBPP6CTgWX9Hc=;
-	b=P/cw5RfkOl0mW0b125e9rwpSFfhYRUd6/eOe0WFuY3M4Tbd0rAhOs45PDxzfUc0gZ2DF
-	 Fj7ghNlt7szUkubx8KvjDo4JyBaVxrJoybn/mK8tjFgnSEnfQGfxG0D0aMq8xbjUT0XJl
-	 KbUVBo1mO7n6OJ+HU7JKKKZe3NfjI1yHJJ4E/yK/MvfVuQ/ljs3mwrFpTug8Jtf7Y7UOj
-	 M2Wzua1hstNQxASuaAsJU9m4xUmwYf1L+2X1aOrzkefc17NlhLbDG12tt767cM8X8pZ8/
-	 Od5uzCPqNH0GOkywQgEAfm/YQUuj/McTA6kvFYRrrMXv72ebQH6F13BP/RWjQmXORoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798083049;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=/vo+DtdP1jXxqrJ42CVwAR1zPY4PldyFrWjocGVoeT4=;
+	b=4QuLN5/GOJELwmhcdLI3LKFhb+1mUp/zl4iOm+tAZfDF0XPRvMNCAJCY0xOSXzlEOolN
+	 mkEeu2aI/XylGRe2Ah92mKk4fgUOWlgU5FxLBkv5w6i4M49YqqPUL8TczrWZe1TwNqXH4
+	 GtGjS8SsHCZJOrzszrmkCDhsVGsq3LL7z6FvQ8FhaywqOfNgIbUMN/RaljbPD0luQr4zX
+	 KH7RQLmbDpUP6MTmOCFhW7qgCC0KAGaqukIXGQ/WIL7ubra5R4WMUPg2cUdnoJgvBOogH
+	 H3ZLFmO09MhzIo4kYzYSWPInjdSupiC5gE0ROf0Og4NQ5cBR/N9xUVBdIG0/OLUf+8g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=StZOe9Eb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADA4D606A31F;
-	Thu, 24 Dec 2026 03:29:29 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=StZOe9Eb
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798082969;
-	b=cQM8rXghNDuMudnI1kwqGsocPa8cTW1jF1Xl3d8dSvtisAu3e+5hkP2eW1+PmWxymQ9d
-	 u5oVM/bsAXaxIpVBz+TJJ6JiO7A/YfqMHpeLIAbybdG4R1329CY1ZquUGET6nuXthxxMS
-	 OMwJMTclgw6+Zxjl4TEBY+FTCmrL6l5W6pJAQaNQ0tKVJ+hbKq6wGsD/aeYhUJ07UqEBf
-	 5Oc6TVimIoXVnrvuuxUAXlUwgIgp9MMFIqIymbdBAzzGEzp3LFVst/DGERdDGKIJKyJ3x
-	 thy7OLPwlZ/ON2wRQPOX7ynmTzzXubNgbBgdd1QXGElODuM9nPGPDvfn5ryyL7+miRw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798082969;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+YBWrnrJzHzu0xxlmgk5Vt7fmCi5oFLBPP6CTgWX9Hc=;
-	b=Jc1wqr1ffJaGpFVCDdn+xYwiW52BYE+QsrLbMS0V9Itb1ibv1rvPWGwCvY+ctG2hcN1G
-	 l8aTXqUE5at88ptzUFBTHF9UtwPIgKcsy2m+4MjPToO7+Km1kkSLeYeESwv6uUU2Sc92D
-	 JkTEm2pDf3G20GuB8SBVSasMcNR9A54wLq/pgR0NT08HYzOhwRGgbOYkkhBeZyL/xhjTz
-	 qn01B8JhJeO8UycAWAOWNtN59ZHLFPn6wE/bDbtwZxFxCLEJ+2nMmr+PGx/O1RYxhGPj3
-	 RzBjNdr/b8pKcAt8p7IEvt5Gq+x7Oj/xZNosGfo9+oof6SNKGcEwHLmfTjkh8J7RvmA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=0x0f.com;
+	spf=pass smtp.mailfrom=0x0f.com;
+	dkim=pass header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=OsufeMDK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F29C11F000D9;
-	Thu, 24 Dec 2026 03:29:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798082969;
-	bh=+YBWrnrJzHzu0xxlmgk5Vt7fmCi5oFLBPP6CTgWX9Hc=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=StZOe9Eb6XxsT+pg144ONmSzmkyepj8aNCQiMVyZJ1+yD/MNCxb8OIr1LzOz2InLh
-	 Py1CHgnFnmaWcN4bKyvxYMBit6bP6x6sQT9SSUHtKOXEMlLj412HB4aa46OTsmP1r8
-	 g7XxekbKcWwtjoMMEOODGEpmoxr+nWzJux58HFhGLqNKB2YB/WC/ZjXU4qFHT7YYOT
-	 K0F7E2M12johAxsQVOVOzRuKDolNvnxf+x/66+zRu/r618wGYULBKVR+h2n3g7z2de
-	 myVESZ3DCusYxuIZf6fUHy5cvIEqE64WFfDay+t3VjhZoXg8aYg3jiql1BB2YjDIun
-	 tgjkeA2qEOnNQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 82E24572E9;
-	Thu, 24 Dec 2026 03:29:28 +0000 (UTC)
-From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
-Date: Thu, 24 Dec 2026 03:29:15 +0000
-Subject: [PATCH v2] drm/tegra: dc: Drop the bandwidth of planes detached
- along with the CRTC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7037F606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 03:30:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7037F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=0x0f.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=OsufeMDK
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so1726764c88.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 19:30:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798083047; cv=none;
+        d=google.com; s=arc-20260327;
+        b=O7/GWTu7Hmm4sphz0yY2NY2eF6Ha07Go1KRD/9oDRrjQhDhbkDL8f1CyLmwLPCQHMM
+         Xuyx7OA0FL24Avt91F5CJkZml0IwLuyhAb7u/fHOrG0nKD22ilmxmrEZOZex8qWhYM7Y
+         E0OoI4h0wsyRbM4Bl8Z6klef8ytM+o6cH3vjxYD8meOKbV2oK/ZtmzLSn6pDbXam4Nla
+         5+P3oerhxA04GPysUxjRC6quV9d8LvVq0Bd8NoYMkUpIQ2Oyeo5rMugcINae4Di+usxl
+         i6BTXl38PmGYTNtjbdaYAb86CiKAnnful+9I69QnBaagVU6wjMr6TGj3SH8dPYthz0t5
+         EOPw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=/vo+DtdP1jXxqrJ42CVwAR1zPY4PldyFrWjocGVoeT4=;
+        fh=3GW3cl81wlPltLNPG/ke1js58FRsWaCry7WpLeeTuSQ=;
+        b=AoUTntVmdM/znkTdxd8gNWkCIA/WT6KEzIW8T/bn3fPJUMuljEy6OXeXC4+ROK/7Ms
+         cs+LjT4lZjv9G7cNmEe98hEyaDX2edh+RNeW/xwxphdseDFYdYcodaBrhCwWgGllnM8h
+         GW7luKyLPwhobS8H5q2HGU5p6PYFdaj/whePaQb9xTHoNIrYGBnQe/TSwrY65XsZeeQK
+         njPqwUR989J16MzLbDHklythbdFDrJcySIqXvyxE60wc1S+4kh281a0bqlQwY90YM+Jc
+         RuRqvzrp7h9zQF7yKpTj9Aac/1sstB9pB9Mht64LuOLDtEviYsTrGdGNYogSgMwYAr6k
+         HrFQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=0x0f.com; s=google; t=1798083047; x=1798687847; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/vo+DtdP1jXxqrJ42CVwAR1zPY4PldyFrWjocGVoeT4=;
+        b=OsufeMDKJIC7dyPs2mrTQEn12FBAmLaQDbEhtPGc1CwjrECufoxjKH+4c+W/JHWz0U
+         6s/fxuGVZ/isN83W3qFIrLy02bpOtGz3mS4SEoGMTSbqC4V7fBL1cQV+5KuugpmUi21s
+         l6s8TTtQL+dLorR4RrNyMTRiG+pLyMF46zSIc=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798083047; x=1798687847;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=/vo+DtdP1jXxqrJ42CVwAR1zPY4PldyFrWjocGVoeT4=;
+        b=O8LTql3BZ6eIML2g/rpwntpUb/RoN3OI31UduiV94zS42x1mXaJW4C1eMTMINIFkgY
+         lva70mX0PwLtbjlcxvgLGONd4GiMNRJWFsY9+dEXDUjup0PNjwhXtAbsW41zpY4gNYU7
+         XRe5nIx/kPIdcUHJl+K4L6vd71IHy5JxbVGewe0hiKWvClCggBPATRkL8AOVdGL+kuhT
+         xcIcYyK4RTYZlwrZKH+ygDIE0VDITLQOwE42tDdasbyws7p4kD3ht8SYSS23FRTlnrgT
+         owizRiWu0qriUbb7po4XT/MEt3NDrC2Xp0TOpjWgDLLFFqKIvntDJCSqnRE4xToXBVUA
+         +P1A==
+X-Forwarded-Encrypted: i=1; AL+hErF34naOVCqaIOq7Lf/avHIK3VcTkZECVLihbshmnM2C1gGqCTlsVSiVUA6baQIvsSB625u8Q9yC7Wz02tw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH0zDQblKyjdTOp4nENou0Bhnv0rGFjGAFtdHez5JKJ6SL3+V0c
+	4JMf7B7ccXGZwtKXparYIKfdq65h8XbQnFb+gfawtT+5WOtf+B/vEq5U+2g/dH4pF7ooGmsgPGi
+	/o8iFLsKoS7bDjV4EiVH86QyJ9K1TCNigzK+As++7ww==
+X-Gm-Gg: AZFdTZeplqZe/JJASlAgSgsQj+JWk+EYCy+7n5UDdGCJ2pm0enKkS6JVeNE7/LqKe4Z
+	clYmhuomlvesfZ0aG7DNXdEzNi8W1pyu0F/i8qSj6PWrz36xx34cmIpnZ2/2aCHyITRIwQZNU2c
+	HWKG3Z8mKqWE98Jx3F3xytagKN0BIP9BPOIZDEUEyKamy55AoCut63V1iqpiYniicfq863pc7Ya
+	ZRzWva0pn21GtTYOLGdm701IXL3GMk1UPvI8A0PcWLs7uxBTLVBAh98hh/9pwOzVCSiXNTiiro5
+	SUdLmuE/wKDdkZmz8cI9Am0dUKx8lDtbGV4/mwPCiZeNIq4nti/DNaF0e5/p4cp/oOv1BQDmTNm
+	1iOwyFalmMsp5I59YUa1Y3w0zPpoAuNg2ZhpgC+DU0eBq+29Fn0zCDjdOR/nVfkaSWsHPWYhG3B
+	92J7BXCJHY9s2+Kivz
+X-Received: by 2002:a05:7023:c9c6:20b0:1ba:5489:6067 with SMTP id
+ a92af1059eb24-1c9b96c89b9mr6520170c88.31.1798083047310; Wed, 23 Dec 2026
+ 19:30:47 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,92 +101,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-b4-tegra-dc-bw-detached-planes-v2-1-5696cf072d10@enser.io>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42PQQ6CMBBFr0K6dpRpUYkr72FYtNMRakwhbUUM4
- e5SvIDLN/l5/88sIgfHUVyKWQQeXXS9X0HuCkGd9i2DsysLWcoTopRgKkjcBg2WwLzBctLUsYX
- hqT1HOJ6VrrWqbClJrJIh8N1NW8Gt+XF8mQdTytacMDoymKA9dfmU8eB5SrBVSok51LmY+vDZZ
- o6YZX8vGhEQuEYmUkilwiv79em960WzLMsXNjg9SwIBAAA=
-X-Change-ID: 20261122-b4-tegra-dc-bw-detached-planes-573a8a34d02c
-To: Thierry Reding <thierry.reding@kernel.org>, 
- Mikko Perttunen <mperttunen@nvidia.com>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Jonathan Hunter <jonathanh@nvidia.com>, Dmitry Osipenko <digetx@gmail.com>, 
- dri-devel@lists.freedesktop.org, linux-tegra@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Erik Peterson <emcp@enser.io>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082968; l=2595;
- i=emcp@enser.io; s=ultron; h=from:subject:message-id;
- bh=uhfiSJJkXw9rJ5r4ifX9JkNjafiU7BcijiCKvV+1jVg=;
- b=oX9QRxiIpAsM+eHVpyC6CJlIvtEoYZVrhZY37c2ZOnTchMW2KphRIKexp+qYEkeab5XgqnRf5
- MHb2wTqfmRSBd+BIrwJTb24xcLbnFAYzwgiriwHzI5X8b9be/5wutAQ
-X-Developer-Key: i=emcp@enser.io; a=ed25519;
- pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
-X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
-X-Original-From: Erik Peterson <emcp@enser.io>
-Reply-To: emcp@enser.io
-Content-Transfer-Encoding: 7bit
+References: <20261222-b4-radeon-fixes-v1-0-874970a1e56d@gmail.com> <20261222-b4-radeon-fixes-v1-2-874970a1e56d@gmail.com>
+In-Reply-To: <20261222-b4-radeon-fixes-v1-2-874970a1e56d@gmail.com>
+From: Daniel Palmer <daniel@0x0f.com>
+Date: Thu, 24 Dec 2026 12:30:35 +0900
+X-Gm-Features: Aa3M54pBgEO485XkjA4z_MutQntoz9e29DPvmaKoWLvsUb2tsz8rnfNhg6TV9aE
+Message-ID: <CAFr9PXnxzeXJLY1BeN6YNJSiueYm0_gbJ_CbwJ8cyGWj0maaJg@mail.gmail.com>
+Subject: Re: [PATCH 2/5] drm/radeon: byte-swap the CP read pointer writeback
+ on big-endian
+To: Matt Turner <mattst88@gmail.com>
+Cc: Alex Deucher <alexander.deucher@amd.com>, 
+	=?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Dave Airlie <airlied@redhat.com>, 
+	Wu Hoi Pok <wuhoipok@gmail.com>, Thomas Zimmermann <tzimmermann@suse.de>, amd-gfx@lists.freedesktop.org, 
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Erik Peterson <emcp@enser.io>
+Hi Matt,
 
-When a CRTC is disabled, tegra_crtc_update_memory_bandwidth() removes
-the bandwidth requests of the planes in the new CRTC state's plane_mask
-and returns early. That covers DPMS off, which leaves the planes
-attached. Userspace may instead disable the CRTC and detach its planes
-in the same commit, as wlroots-based compositors do when they turn an
-output off. The new plane_mask is then empty, nothing is removed, and
-the planes keep their requests while nothing is scanned out.
+On Wed, 23 Dec 2026 at 05:20, Matt Turner <mattst88@gmail.com> wrote:
+> Seen on an RV730 in an HP C8000 (parisc), loaded with radeon.agpmode=-1
+> so that writeback is enabled, where debugfs radeon_ring_gfx showed
+> "rptr: 0x60000000". PCIe cards on big-endian hosts hit this by default.
 
-On a Tegra Note 7 (Tegra114) under sway with the output off, dc0 still
-requests 245760 kB/s average and 1098832 kB/s peak from the memory
-controller, and the EMC does not go below 102 MHz.
+I tested this on my Amiga 4000 with HD2400 (rv610). The bug doesn't
+cause any issues right now running some test programs like an
+accelerated GLQuake build but that's probably because the CPU isn't
+fast enough to push the GPU hard enough. I confirmed rptr is wrong in
+debugfs though.
 
-Walk the planes in the old CRTC state's plane_mask instead. For DPMS
-off the old and new masks are the same.
+There seems to be an issue with new sparse warnings but as far as "the
+patch seems to work and doesn't regress another BE machine":
 
-Fixes: 04d5d5df9df7 ("drm/tegra: dc: Support memory bandwidth management")
-Signed-off-by: Erik Peterson <emcp@enser.io>
----
-Tested on a Tegra Note 7 (Tegra114) under sway with next-20261218 plus
-pending Tegra114 patches and other Tegra Note 7 fixes, with and without
-this patch. With it, the request is 0 while the output is off and
-returns when the output is turned on, and the EMC goes down to 12 MHz.
-Other Tegra generations were not tested.
----
-Changes in v2:
-- Code comment no longer names a compositor
-- Changelog: figures measured on linux-next
-- Tested on linux-next; the test notes are below the --- line
-- Link to v1: https://lore.kernel.org/r/20261122-b4-tegra-dc-bw-detached-planes-v1-1-e81ecc31c031@enser.io
----
- drivers/gpu/drm/tegra/dc.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpu/drm/tegra/dc.c b/drivers/gpu/drm/tegra/dc.c
-index c9df14544ced..80e04c51f478 100644
---- a/drivers/gpu/drm/tegra/dc.c
-+++ b/drivers/gpu/drm/tegra/dc.c
-@@ -2127,9 +2127,11 @@ tegra_crtc_update_memory_bandwidth(struct drm_crtc *crtc,
- 		/*
- 		 * When CRTC is disabled on DPMS, the state of attached planes
- 		 * is kept unchanged. Hence we need to enforce removal of the
--		 * bandwidths from the ICC paths.
-+		 * bandwidths from the ICC paths. Planes may also be detached
-+		 * in the same commit, so walk the old state's plane mask.
- 		 */
--		drm_atomic_crtc_for_each_plane(plane, crtc) {
-+		drm_for_each_plane_mask(plane, crtc->dev,
-+					old_crtc_state->plane_mask) {
- 			tegra = to_tegra_plane(plane);
- 
- 			icc_set_bw(tegra->icc_mem, 0, 0);
-
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261122-b4-tegra-dc-bw-detached-planes-573a8a34d02c
-
-Best regards,
---  
-Erik Peterson <emcp@enser.io>
-
-
+Tested-by: Daniel Palmer <daniel@thingy.jp> # rv610 on m68k
