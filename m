@@ -1,55 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.143.121.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=94.236.202.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798096842;
-	b=bZMxIr5VvT6V9I1epCADduYuWn4jKoHgart+f5tl80gPdEUD7lwY93WWtw29CVUU9HbC
-	 PO2r6K4Mvm4zo88gXT9BkZZV8xhSGPmfe6CzKXVLDADJMgpG8yQkvC7UtJ4gLXxPfXCD7
-	 K9IhboMJoDWF5Q3ChNsK1Ybg2GIY0Aetc6pCP9POCeJjbhw03ogSN0OeVHaeVROK6fd9r
-	 TChebGB8mCHbl6r5NMtJgw0faU/OMojMlAvj/2ZgoM2XZKHc08olXphRVtsNb3d84eTl5
-	 n+nhCURhDG3VZlWyJyFJv6EoUxiOOIDHg5uQPINMFy1zianYcHuWVnAbWeUUFAiMSQA==
+	t=1798096895;
+	b=TEYFKUdFgLz9Pbpo1A11TrTdyJNcGU/tsy9lig6+R5yRR+A1OVLxKmNh9u04hUomH9dc
+	 63FZYJCqgT/dPKmYXnZaew12LYOESAeTpuarCVCkLI+PAl7IhgDi/7iA9SjtQ2C667tUJ
+	 XumUo7RlsCtG4Vt0ovc8IOsOA7VJSITbzD6zdxD1AQxZKfnbC+99IHV5iLT7hSp/+lJ1E
+	 YoO9x05r9rq3j7KjtkyMOvcGSBau7ygk4xzcDBbjpahCA5Fey5gQ5wJgqZkqdqfBH5b31
+	 HuAbS0DmQv7FphehhGn6gMikvhPODwtVWNYeTQEu3LIxoXBsdhy84lL2R6aFeGeQV3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798096842;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
-	 X-FangMail-Miltered:X-FangMail-Envelope:X-FangMail-Bounce-Flag:
-	 X-FangMail-Outinfo:X-CLEAN:Message-Id:X-Fangmail-Anti-Spam-Filtered:
-	 X-Fangmail-MID-QID;
-	bh=GhPG3aQ/Zr8zG8NtOW5kGVBAqpSO/xv2HqtNxiRKNOA=;
-	b=ljX44DPn2GLgK9Aolr1CZ+KtwIGfxgwXcjpMVW9ZNJwKjz9GYq35cq5Y/ZDwdajbvqEg
-	 wZAgKaeFqQYLtyixD3Nrt89wPdguFjBNNNiip6lIMQ9wzouWzVbctuDJ5j87f+MNNwfug
-	 sX+Bv9lwtt1sUIlyRe+qvqSExqZhAHrjRFnbzaA3cP6SDO9j+CzAQZYATDKpgD21ej8AO
-	 myM7q2UsdJAORXDcsI1Wz5gVM56btDacqVbSdan/BkvSDZKNSQ2PIMnNfsBFqWYUil21Y
-	 1XmOpKN9C0IH5SojaThNGMMxvc8C1q/VFZ/rSKVVVQCqrjoBip9JkcaIyjlbgJO5r8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798096895;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Spam-Checker-Version:
+	 X-Spam-Level:X-Spam-Status:X-Spam-ASN:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=8S6uvv6sqrMpxL5J8X+QDxiKwTWYgnb9z/nmPBEUJ2A=;
+	b=rGUOT1OiIS/f21XNoii2OBIz1xpaV8pcnyIaGhZKNAriu5cvgv9WrkTOBsEeKsb0MAno
+	 XxuhmY8HKmEa3Cj06rnCCASu1kdYAzW1gSEKKM7Ar5Dc1Jwh2epp/iaI3/ZugwDA+L6Yd
+	 qnHelBn1fe5FMJOvcEXoKW23qs9b9VernxqzBNMzK8FMYOV9rS8/pOT08DON6A86TI6Up
+	 XRMDmQJn3Hy/7y+U/7hPpPUsFM8nxyYtPnTUQww8Dk/Ht5MhniClXU0SJuBCx2JBFV77l
+	 h7CJ8RDJh8ZZLap/E51DHvTrvbBIxOYYGDzdtXnK5LOegvB89yL/f+HyELjpZP3Cc2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=isoftstone.com;
-	spf=pass smtp.mailfrom=isoftstone.com;
-	arc=none smtp.remote-ip=219.143.121.9
-Received: from spam.isoftstone.com (smg.isoftstone.com [219.143.121.9])
+	dmarc=pass header.from=terazid.com;
+	spf=pass smtp.mailfrom=terazid.com;
+	dkim=pass header.d=terazid.com header.i=@terazid.com header.a=rsa-sha256 header.s=default header.b=JHPfCwLj;
+	arc=none smtp.remote-ip=94.236.202.155
+Received: from mail.terazid.com (mail.terazid.com [94.236.202.155])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 573A1606A31F;
-	Thu, 24 Dec 2026 07:20:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 573A1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=isoftstone.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=isoftstone.com
-Received: from ldzh.. (unknown [221.226.109.28])
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D98F4606A698;
+	Thu, 24 Dec 2026 07:21:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D98F4606A698
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=terazid.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=terazid.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=terazid.com header.i=@terazid.com header.a=rsa-sha256 header.s=default header.b=JHPfCwLj
+Received: by mail.terazid.com (Postfix, from userid 501)
+	id 4jw0f96nLMz2Nj3k; Thu, 24 Dec 2026 09:21:21 +0200 (EET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=terazid.com;
+	s=default; t=1798096881;
+	bh=8S6uvv6sqrMpxL5J8X+QDxiKwTWYgnb9z/nmPBEUJ2A=;
+	h=From:To:Subject:Date:Message-ID:From;
+	b=JHPfCwLjWh19o/sVDGYVdRH3N2z1q95KpU1yzwwhjJ700Yu5C/kpRWTmFdhgp8j1C
+	 fWI1s8RvGAcK0ZZuxaR0lqJHQl+XSSbQ64e7pAWEb4WHMv0OSCJ+Gu7QZ4OBFeRBLZ
+	 Nzs3XKYzRih8i3Na+ETwdaew6tvUF3d//PStitImtXkr2N/69SXQKDbKQ8TpobFnPz
+	 yazdm6AqNmlRSfRVGXPwArQ7ezJDaBHgrNc/RVoB4PrT4qFZlnnTUFmuw49QsJQsSM
+	 6WAujOJ7qIT4/sygIX7j1KtrpEwxpkObH432HYjGQTi0JkKppQ0MoNH9sxN92rIA40
+	 svuzAInlefdMw==
+X-Spam-Level: 
+X-Spam-ASN:  
+Received: from bluefin.tail3b519d.ts.net (87-121-152-96.telecablenet.com [87.121.152.96])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	(Authenticated sender: dlzhangak@isoftstone.com)
-	by spam.isoftstone.com (FangMail) with ESMTPSA id 4jw0dH1B73z49lS;
-	Thu, 24 Dec 2026 15:20:35 +0800 (CST)
-From: Daolong Zhang <dlzhangak@isoftstone.com>
-To: Ilya Dryomov <idryomov@gmail.com>,
-	Alex Markuze <amarkuze@redhat.com>,
-	Xiubo Li <xiubo.li@clyso.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Daolong Zhang <dlzhangak@isoftstone.com>
-Subject: [PATCH] ceph: refresh stale truncate_seq during writeback after concurrent truncate
-Date: Thu, 24 Dec 2026 15:20:34 +0800
-X-Mailer: git-send-email 2.48.1
+	(Authenticated sender: g.murdzheff@terazid.com)
+	by mail.terazid.com (Postfix) with ESMTPSA id 4jw0f22yfmz2NcD8;
+	Thu, 24 Dec 2026 09:21:14 +0200 (EET)
+From: "G.Murdzheff" <g.murdzheff@terazid.com>
+To: broonie@kernel.org,
+	Vijendar.Mukunda@amd.com
+Cc: venkataprasad.potturu@amd.com,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ASoC: amd: acp70: add rt721 + 2x tas2783 on link 0 for ASUS UX3480KA
+Date: Thu, 24 Dec 2026 09:20:49 +0200
+Message-ID: <20261224072049.82958-1-g.murdzheff@terazid.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,156 +77,86 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-TLS: YES
-X-ENVELOPE-SENDER: dlzhangak@isoftstone.com
-X-SOURCE-IP: 221.226.109.28 unknown Thu, 24 Dec 2026 15:20:35 +0800
-X-FangMail-Miltered: at fangwg01 with ID 6B2CC7C2.002 by FangMail milter!
-X-FangMail-Envelope: 1798096835/4jw0dH1B73z49lS/6B2CC7C2.002/221.226.109.28/[221.226.109.28]/ldzh../<dlzhangak@isoftstone.com>
-X-FangMail-Bounce-Flag: 1798096835.6B2CC7C2.002
-X-FangMail-Outinfo: 1798096835/6B2CC7C2.002/4jw0dH1B73z49lS/dlzhangak@isoftstone.com/1
-X-CLEAN: YES
-Message-Id: <1798096836.6B2CC7C2.002.4jw0dH1B73z49lS@fangwg01>
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B2CC7C2.002/4jw0dH1B73z49lS
 
-ceph_writepages_start() snapshots ci->i_truncate_seq, ci->i_truncate_size,
-and i_size once in get_oldest_context() before scanning folios, and reuses
-those cached values across the entire writeback loop.
+The ASUS Zenbook 14 UX3480KA (Ryzen AI 7 345, ACP PCI revision 0x72,
+subsystem 1043:1ac4) has an RT721 codec for the jack and DMICs and two
+TAS2783 speaker amplifiers at unique IDs 0x8 and 0xB, all on SoundWire
+link 0.
 
-When an application repeatedly performs a shrinking ftruncate() followed
-by buffered append writes (without an intervening fsync()), a background
-writeback pass that started before ftruncate() can remain active across
-the truncate, pick up newly dirtied folios from the post-truncate append,
-and submit them to the OSD carrying the stale pre-truncate truncate_seq:
+The existing acp70_rt721_l1u0_tas2783x2_l1u8b entry describes the same
+devices on link 1, so nothing matches, no sound card is registered for
+the internal audio and userspace is left with a dummy output.
 
-  1. If the MDS TRIMTRUNC (with the newer truncate_seq) reaches the OSD
-     first, PrimaryLogPG::do_osd_ops() sees op.extent.truncate_seq <
-     oi.truncate_seq, clamps the write to oi.size, silently drops the
-     appended bytes, and returns 0 (success) to the client.
-  2. If the write with the stale truncate_seq reaches the OSD before
-     TRIMTRUNC, the subsequent TRIMTRUNC sees a higher truncate_seq and
-     truncates the newly written data off the object.
+Add the equivalent entry for link 0.
 
-In both cases, writepages_finish() marks those folios clean and uptodate
-in the client page cache while leaving an unallocated hole in the RADOS
-object.
+An equivalent entry was tested on this laptop on top of 7.3.6 and 7.3.9.
+The amd-soundwire card registers with components
+"cfg-amp:2 hs:rt721 mic:rt721 spk:tas2783".
 
-Fix this in ceph_process_folio_batch() by checking ci->i_truncate_seq
-under ci->i_ceph_lock after locking each folio for the head snap context:
-
-  - If folios are already locked in the current batch (locked_pages > 0),
-    unlock the current folio and break so the already-locked batch is
-    submitted under the previous truncate_seq first without mixing pre-
-    and post-truncate folios or blocking a pending truncate_pagecache().
-  - If no folios are locked and a vmtruncate is still pending
-    (ci->i_truncate_pending != 0), drop the folio lock so
-    __ceph_do_pending_vmtruncate() can complete; stop early for
-    WB_SYNC_NONE (preserving writeback_index) or wait on ci->i_cap_wq
-    for WB_SYNC_ALL and retry the folio.
-  - Once ci->i_truncate_pending == 0 with locked_pages == 0,
-    truncate_pagecache() for the new truncate_seq has finished, so safely
-    refresh ceph_wbc->truncate_seq, truncate_size, and i_size.
-
-Link: https://tracker.ceph.com/issues/80704
-Signed-off-by: Daolong Zhang <dlzhangak@isoftstone.com>
+Link: https://github.com/omacom/omarchy/issues/22972
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: G.Murdzheff <g.murdzheff@terazid.com>
 ---
-Note: The WB_SYNC_NONE early-exit via ceph_wbc->done = true relies on the
-companion fix "ceph: fix inverted condition in has_writeback_done()".
+ sound/soc/amd/acp/amd-acp70-acpi-match.c | 39 ++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
 
- fs/ceph/addr.c | 66 ++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 66 insertions(+)
-
-diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
-index 4f9cc784a88d..1d7d488b52e9 100644
---- a/fs/ceph/addr.c
-+++ b/fs/ceph/addr.c
-@@ -1712,6 +1712,16 @@ static inline int move_dirty_folio_in_page_array(struct address_space *mapping,
- 	return 0;
- }
+diff --git a/sound/soc/amd/acp/amd-acp70-acpi-match.c b/sound/soc/amd/acp/amd-acp70-acpi-match.c
+index 951d582..fae24d9 100644
+--- a/sound/soc/amd/acp/amd-acp70-acpi-match.c
++++ b/sound/soc/amd/acp/amd-acp70-acpi-match.c
+@@ -761,6 +761,40 @@ static const struct snd_soc_acpi_link_adr acp70_rt721_l1u0_tas2783x2_l1u8b[] = {
+ 	{}
+ };
  
-+static bool ceph_has_pending_truncate(struct ceph_inode_info *ci)
-+{
-+	bool pending;
++static const struct snd_soc_acpi_adr_device rt721_l0u0_tas2783x2_l0u8b_adr[] = {
++	{
++		.adr = 0x000030025D072101ull,
++		/*
++		 * On this platform speakers are provided by two TAS2783 amps.
++		 * Keep rt721 as UAJ + DMIC only.
++		 */
++		.num_endpoints = ARRAY_SIZE(jack_dmic_endpoints),
++		.endpoints = jack_dmic_endpoints,
++		.name_prefix = "rt721",
++	},
++	{
++		.adr = 0x0000380102000001ull,
++		.num_endpoints = 1,
++		.endpoints = &spk_l_endpoint,
++		.name_prefix = "tas2783-1",
++	},
++	{
++		.adr = 0x00003B0102000001ull,
++		.num_endpoints = 1,
++		.endpoints = &spk_r_endpoint,
++		.name_prefix = "tas2783-2",
++	},
++};
 +
-+	spin_lock(&ci->i_ceph_lock);
-+	pending = ci->i_truncate_pending != 0;
-+	spin_unlock(&ci->i_ceph_lock);
-+	return pending;
-+}
++static const struct snd_soc_acpi_link_adr acp70_rt721_l0u0_tas2783x2_l0u8b[] = {
++	{
++		.mask = BIT(0),
++		.num_adr = ARRAY_SIZE(rt721_l0u0_tas2783x2_l0u8b_adr),
++		.adr_d = rt721_l0u0_tas2783x2_l0u8b_adr,
++	},
++	{}
++};
 +
- static
- void ceph_process_folio_batch(struct address_space *mapping,
- 			      struct writeback_control *wbc,
-@@ -1731,6 +1741,7 @@ void ceph_process_folio_batch(struct address_space *mapping,
- 		if (!folio)
- 			continue;
- 
-+retry_folio:
- 		doutc(cl, "? %p idx %lu, folio_test_writeback %#x, "
- 			"folio_test_dirty %#x, folio_test_locked %#x\n",
- 			folio, folio->index, folio_test_writeback(folio),
-@@ -1750,6 +1761,61 @@ void ceph_process_folio_batch(struct address_space *mapping,
- 		else if (!folio_trylock(folio))
- 			break;
- 
-+		if (ceph_wbc->head_snapc) {
-+			struct ceph_inode_info *ci = ceph_inode(inode);
-+			bool seq_changed = false;
-+			bool pending_trunc = false;
-+
-+			spin_lock(&ci->i_ceph_lock);
-+			if (ceph_wbc->truncate_seq != ci->i_truncate_seq) {
-+				seq_changed = true;
-+				pending_trunc = ci->i_truncate_pending != 0;
-+				if (!pending_trunc &&
-+				    ceph_wbc->locked_pages == 0) {
-+					ceph_wbc->truncate_seq =
-+						ci->i_truncate_seq;
-+					ceph_wbc->truncate_size =
-+						ci->i_truncate_size;
-+					if (!ceph_wbc->size_stable)
-+						ceph_wbc->i_size =
-+							i_size_read(inode);
-+				}
-+			}
-+			spin_unlock(&ci->i_ceph_lock);
-+
-+			if (seq_changed) {
-+				if (ceph_wbc->locked_pages > 0) {
-+					/*
-+					 * Flush already-locked folios under the
-+					 * previous truncate_seq first.
-+					 */
-+					folio_unlock(folio);
-+					break;
-+				}
-+				if (pending_trunc) {
-+					/*
-+					 * Let __ceph_do_pending_vmtruncate()
-+					 * finish truncate_pagecache() before
-+					 * adopting the new truncate_seq.
-+					 */
-+					folio_unlock(folio);
-+					if (wbc->sync_mode == WB_SYNC_NONE) {
-+						ceph_wbc->index = folio->index;
-+						ceph_wbc->done = true;
-+						break;
-+					}
-+					wait_event(ci->i_cap_wq,
-+						   !ceph_has_pending_truncate(ci) ||
-+						   is_forced_umount(mapping));
-+					if (is_forced_umount(mapping)) {
-+						ceph_wbc->done = true;
-+						break;
-+					}
-+					goto retry_folio;
-+				}
-+			}
-+		}
-+
- 		rc = ceph_check_folio_before_write(mapping, wbc,
- 						   ceph_wbc, folio);
- 		if (rc == -ENODATA) {
+ static const struct snd_soc_acpi_adr_device rt712_vb_l1u0_adr[] = {
+ 	{
+ 		.adr = 0x000130025D071201ull,
+@@ -1053,6 +1087,11 @@ struct snd_soc_acpi_mach snd_soc_acpi_amd_acp70_sdw_machines[] = {
+ 		.machine_check = snd_soc_acpi_amd_sdca_is_device_rt712_vb,
+ 		.drv_name = "amd_sdw",
+ 	},
++	{
++		.link_mask = BIT(0),
++		.links = acp70_rt721_l0u0_tas2783x2_l0u8b,
++		.drv_name = "amd_sdw",
++	},
+ 	{
+ 		.link_mask = BIT(1),
+ 		.links = acp70_rt721_l1u0_tas2783x2_l1u8b,
 -- 
-2.48.1
+2.56.1
 
