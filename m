@@ -1,102 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798093977;
-	b=4W2EY3Ej0Vb3Fkw2887LzvMKvjAkMr7QoT+ecD/LFCyOVKA7XAb+Rh3bi5S2bPJIhmOA
-	 waR3OCE/y3/c7ExKV74GHwlMhhk+Bz5jlGi134zeyBmQ35mNtPEcZsJI59cGj3tX0J71i
-	 cUP16cZga5QEJcJueVcwCrae3sCAORKjfy5WMR/mJbuApepGzUpC6wNAIjs0RwrG2ZVSb
-	 Y9xevkiJqcltECiDnYoRWleYdudnIXUnBSmgA+jOLLEQ03BYNmt5ONOOgOiECmfX9wXsc
-	 wVq2YaIulNcI1yK9be4R80Y6yMizmhs0tLjsdl8/77MjBGvyrXxodLh+yIBeoK/VQlw==
+	t=1798094020;
+	b=JTKdaeHGrkdELFahKNqoL1H3fU0M7ja7v6prJVY9ELKvOx09ReKWmSoZoPJUkb10MXto
+	 tTgKNMJhKt+hr3qTfXHwN8w2gEjlwjiMlMb9t45katKXoL8cEPXJfpWGuYqsZUadsF+7K
+	 E5Ln3yO7Ok+C90i2ynz1v8kq8Y51PJWSutFZ0PDbNUIiEkjXvHljRuO3HSz1uSKvenXnM
+	 WipzUQde49EuF5Q2fg7datO3mKwl/hZ7uPq1yRUeWtvBayPrqKlcyYtwnmmuErjRPr4dK
+	 ynnqYXhsf/Mya6iZkfoGMy6BkRikdCKpNKvynTd5b0uTslgtEsZP4kTMafOsgvsQbPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798093977;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798094020;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:In-Reply-To:References:Date:
-	 Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=ajhSdbTWrN+t3fRP14ok6Ayyw/OZLfG4787PWnXvly4=;
-	b=cNidX+jjHUapJkHEYSGZR3jPzlsJzXvL8hD5SZBjAZQWufFhKEsMgGWMHeqYazA5/6xN
-	 B+GmMZwbaukAyuD4mjH+bcIdtM0v7jJWjZlP/I9dfLwFVw7nLXN54kKYND9BGdbwZv7Gz
-	 zNlcjgdkdKD5NZ5zgRULQ0C/HQGlaTJm7rk4Q/NWkK9VfsHyMz5xmFwjPPbZgqAhGSxsO
-	 aNo9/u3YfLR8epR0A5AyMt3kFnQPYA+3tut4/WUTmYnuY/hGnQv2ZAuCnPdNCUzioA8iF
-	 Db5JyODKBIC9PV09j26LloDKK47Grvx6pd14hNJh8DxoHs93GMWj+usefSsn8L7SPTg==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=/G928/pKFk2/7X+PiplzkI8u5xq7AYw2FQ3+huU5fK4=;
+	b=I2JXBt3veVOcMc8t3xJYqdlMpsnXVAP6Q/JlAOkAgN+mR5sJAitGm+YnzoVhdvm2H4NT
+	 c/VSOBK8XJiUXAPpXETS0vSmoBFMw8TzaWKzRELvQgrvlnNwIRLWvMAOJj2N0vyuJJ7Rq
+	 //jJnlT9A+4wXtOTS5enAUfHTvT6tpdM8ZVk+VuyL6T3cGCjrY3nnCLfKK/GnHw/JI+iW
+	 WuAhVzf+0WwbiR4C/706VkWHMfRwOzFjCsSP3xFnqgRx4nPfCQOxqtpZy6xZOWNsmJ21G
+	 BzXXpWXcrpatoJWcX3CLt5+NtI7JqFSx7TwWfNmB+kJG/gzoChpd+OlKcRzVoY8Nsmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iDCAXYBq;
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U4mXI440;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93D74606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 06:32:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93D74606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E59B606A333
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 06:33:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E59B606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iDCAXYBq
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so3617087c88.1
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 22:32:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U4mXI440
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38adaf3b69aso2749814eec.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 22:33:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798093977; x=1798698777; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798094019; x=1798698819; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ajhSdbTWrN+t3fRP14ok6Ayyw/OZLfG4787PWnXvly4=;
-        b=iDCAXYBqdl67diCfMMpkHOHuHyaZnBZGU3R8Z82RGugQqgmkSy2KOOCNQ12YH+js2H
-         n1j2xwGylku3yu93Y/NkmI/Fr3JxQWBfOBEDnPp4cOBmMuIQ77dF6MUYwGlkEj5fWRRU
-         VPfcOBBG5v4dtWkq1j8Vw/Oir0kj+FFe1F7FQj9dyIjIX5M77+fi0zdzSdLtn70f2eEe
-         3DyMre12G1afew+tTWNDA3HfhB8tcqAV8ttjRvJzl5m3/EOUdPfYKVNdIJhiwSvbooxb
-         6m/ULy6DA8YcbB/rRi16J3KuDP3yoCLMYhwHFR7XBDeJD+lNZCDFlIT5a/eRmI4Obgif
-         2HvA==
+        bh=/G928/pKFk2/7X+PiplzkI8u5xq7AYw2FQ3+huU5fK4=;
+        b=U4mXI440LoNhpQt2UPZtLbLqrP4ON0aCWNJLsmtym8J6Z39CB1PPXnkLpiSZSYiXm1
+         jzsJSHguUZvhrJs5oQSCcqyj/T5Uq8ViZJ2QAukGILbkv+3B7aXyi47JIZVTHjenciSW
+         QdUfeu4l2XjhfDdYr14x5wDIcEkN5gNvTjxTjVXLxKOkWnyu7e1+okqfoXtG704r0meH
+         Tm2sHdhCNNByYofQwNi2xYdrC81UizAiB/uFqiLhPnQpMSgHkpQ03zdf0/kYShcZknW9
+         yRRKnhA916z7OW9lNSREp9JzzTh+sZ7/9tfmyzwE7BrADeNADGM1op5uoAQM3tcPVPRP
+         siGA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798093977; x=1798698777;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ajhSdbTWrN+t3fRP14ok6Ayyw/OZLfG4787PWnXvly4=;
-        b=eNxTE94Hi6nWuZUCosWZFbqsA5Rd/qk4ThCh9I9SM51V3VvsfkLOsr5+/0PIN2stUZ
-         rT52ex0GGAU86avKlAZtVwSfQTELyjhs1I1lgRnzt5yaY6kfV4XbpLIbZnuggRhiHwUf
-         BrnAVB1rDlVu2Zu6hPOmBFkN4zTBDylKtJrq4xJKjQtu8/wDDnMXjO3nRy2faoZfSoI2
-         I7UBLpHh4W+yReeIe7Mq4NoC+RUMXP4UPzIPabHekxqyErxy+3GlQyR4WEh4rjx99SNq
-         jRx3EB7zGz3MZ09svmsLT7GlwamxbZkJtnECB1W3PgdwihjO9dnNgpzcnooGbYQFvCzl
-         5SZQ==
-X-Forwarded-Encrypted: i=1; AL+hErEY75ghj4sBjPrZpm75RZxznd+V/mjUrCgqYUK6AtJ2ze9iy+XvMCpzGB2jenLUegb6RALoOrbDbq71mbI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEYtUxirfegL7OMSatq1vuTWOSgEHS9nGeSG5VP0wyWn6xaWK56
-	hIU6tM/7JOZf0M1GpBtfuA1qJy/jNnlG8YnOMslbJy7O6xkZmCXQ+74F
-X-Gm-Gg: AZFdTZcxsQm4yTSYM0yyuQxunMDt7L2HPY0jJD1uDRJ0meaBnWYvuWwE+86fIYcH3B8
-	fxuyooGWKPoArV53wKSgvFkyhrZr88lXP+TzPWt4FvwexuA0ypaljG94EBEhRYjAVKDk+Ia2ERb
-	4c7H/cGzp/2ESnaALInGB5dX6OivQIr/oW+UZ7NZv1hiBvd2HC2DTuShIUrVhKEc40DOHtA3gZL
-	8cn3LddOv6Ir6zz6b0A2JB4wRZ+a64xQ4Qvx6P3c50ZM1ApsAxzsH1KPvbMZNqz1KoFlt/RORNl
-	Do7KSI4LoEPct2Y796soIHU1wyxMOoWMsCwG6qqU8tqvdmEdtRspR2+mzt2GixQuuhPeCykNuxe
-	282WuN9m114kles+vG+rar0cGRHxem6oHZfDQWrO3a78jTejle8xfeQHlIrWDfk5beONA/2x4Zi
-	WoHLx72J7qv8uNjWewivq4CbkMcpYxw0X9bwBbw9v9vuSFCeYDooWFCbAb6mc72WCsRfVBoS4hi
-	EIbfivr6Cga53f8tPQocZjVhNLRxBHO+lR48ygEYB/PF1yLAT4E8tEkq4mQX1I6xLCe8geucCZn
-	SeaHGah41xFu8AeoUnWHWTQnMtEkHB3bKHj1Pj2k5Se2VngxLS3Th4Yt45r+N0f6YZHidxXAJ8N
-	XG2GrEJlqVij4KT+D2FVmiJPbFaVfYXWFCSF9Sgjh/nj227lsWi0o1QtWZgDZJ6/fxP93qGbAIo
-	OMvFZHLm8=
-X-Received: by 2002:a05:7023:c9e2:20b0:1a7:7160:ffc8 with SMTP id a92af1059eb24-1c9b6883eedmr7124144c88.10.1798093976706;
-        Wed, 23 Dec 2026 22:32:56 -0800 (PST)
-Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([128.14.31.132])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm37302386c88.2.2026.12.23.22.32.54
+        d=1e100.net; s=20260707; t=1798094019; x=1798698819;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/G928/pKFk2/7X+PiplzkI8u5xq7AYw2FQ3+huU5fK4=;
+        b=OzUpAJat3vgAqrlaMlMOFrIHRJS3WXxmGtDw8SxIVffACDZbBv+gIci9wu86hoyGl2
+         gpq4ZhewXFcwnTemVszD3evYaw/r30NmGgP2fE7yJrgOSs2BSwoMxk0VHhVPWapFWbBH
+         CQO+IbNpeOD8LgNd3TzZBTt3JbF6fhfC92FFZSUY7xHpJfU8gZOUTffe354Bo5NAUkRJ
+         IrP/2jQ2+2Y0nd/5mJ7g+BJMg0YM8VPHifgiX76ksl6+qcO2T5VDN/KFxU+OOiOpUuaY
+         jVHJoEqeYuuyP265aKfn+1xtq3Mo/Burxkt/Sr+nvP75vk77Qm4OG2HM3nYo/1Ejkn7F
+         C1Tg==
+X-Forwarded-Encrypted: i=1; AL+hErF+8gySq1YsUbBpdQnpHL702SfeV+pDwjzXzPRD9AqTz/3o202SJU3g1Qa3AU5Qo4ZGRZt4jNG3E+uCqqw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHPCNzI8wQby6DwqPxnVynPxcUT/F30c6k5PGfk17+dpjBRl3AS
+	94DBwOnNbljDQ48lfNSt2kfOTmX4IPsMVWPrXi8bd/vrDoKbSJgdXTox
+X-Gm-Gg: AZFdTZeMOjHDAa6doXV/BwJzD+WcQioKVyTH1V0xtQzqNRd6KhEMTxsomrMNvPxBmCO
+	DqTp5M1KhAW7DawqXrXhs8dLKgjVCxCd7+jYce9mESU7p5iIKhA6yAB52GXRS/JU5WOLTt+x5Q6
+	Fb59HMlDjou6J+gpKCbSahel98GmfY0+6Vn3XGbPo3MDlF0daZpdvdVz5JcAMOhZM7Tn9Y8+lTf
+	g4Tjc1OX9bgTOgvTvDPkJrptBwQWlUbpVB4f7fz6otX3XdaGr+P9uq9IpVOH/3CFu291FyjvJ7o
+	yJRArt838IiJtztJBhafGjhOAlJ/VUCYu5V5uEP8v4IiZ7YqoDyhWGG68GimcRivUwSS5YJDtbZ
+	FfV7mzXRS+0KzrLnNlnPQ/+qDUkwzo5FIlsERLgmqnsgKwjmofERChnIVn2G20gxK+pvQoJpu78
+	ODJz83lZGZB6bIAisgCzT1ImccJv72enfxMuLohSTKEiZHkF19l+QGGA29+EewQz4mwXwyXwGU3
+	fqK3u+n4Z4xjAiB/9DFiPOupYUJr42ljxSOn6jWoj7bSzSj+eTJ6PzQPYzSAiimjWG+r4B2qVRB
+	G3OIVkF7fV3hY6yrcrF1v51/ng7uYBJfNnXbWhu76AZdzfPff9XkRVRW1HZ7bFYLlFz+Drnfnhr
+	qblcZEG424VwSUAhrIkA=
+X-Received: by 2002:a05:693c:2293:b0:376:37a2:87f3 with SMTP id 5a478bee46e88-38b277d405fmr10907476eec.31.1798094019015;
+        Wed, 23 Dec 2026 22:33:39 -0800 (PST)
+Received: from vps-3062.localdomain ([103.72.56.236])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a394451sm50851489eec.26.2026.12.23.22.33.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 22:32:56 -0800 (PST)
-From: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
-X-Google-Original-From: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
-To: Mahanta Jambigi <mjambigi@linux.ibm.com>
-Cc: D. Wythe <alibuda@linux.alibaba.com>, Dust Li <dust.li@linux.alibaba.com>,
- Sidraya Jayagond <sidraya@linux.ibm.com>, Tony Lu <tonylu@linux.alibaba.com>,
- Wen Gu <guwen@linux.alibaba.com>, linux-rdma@vger.kernel.org,
- linux-s390@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] net/smc: update link references in smc_cdc_msg_validate()
-In-Reply-To: <20261224055825.5963-2-mjambigi@linux.ibm.com>
-References: <20261223170145.74857-1-zhuruofan.zrf@alibaba-inc.com>
- <20261224055825.5963-2-mjambigi@linux.ibm.com>
-Date: Thu, 24 Dec 2026 14:32:53 +0800
-Message-ID: <179809397342.21664.6694236168616383509@alibaba-inc.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+        Wed, 23 Dec 2026 22:33:38 -0800 (PST)
+From: Quynh Anh <quynhanhhh75@gmail.com>
+To: netdev@vger.kernel.org
+Cc: janislacis06@gmail.com,
+	virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	mst@redhat.com,
+	jasowang@redhat.com,
+	xuanzhuo@linux.alibaba.com,
+	eperezma@redhat.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	gregkh@linuxfoundation.org
+Subject: Re: [PATCH net 2/2] virtio_net: whitelist the vq index in device-stats reply records
+Date: Thu, 24 Dec 2026 13:33:32 +0700
+Message-Id: <20261224063332.369696-1-quynhanhhh75@gmail.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <1386b2c790650136ff995bccb2d2ef49970d6d6e.1798075773.git.quynhanhhh75@gmail.com>
+References: <20261223083546.248970-1-quynhanhhh75@gmail.com> <861d40964ccb42293ddbb2e2396cd011e311652d.1798075773.git.quynhanhhh75@gmail.com> <1386b2c790650136ff995bccb2d2ef49970d6d6e.1798075773.git.quynhanhhh75@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,70 +108,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi Mahanta,
+Hi Janis,
 
-Thanks for the detailed review and for catching both concurrency issues.
+I checked. The series you linked ([PATCH net v3 0/4] virtio_net: fix
+out-of-bounds accesses and a heap info leak via the device stats reply,
+Lianjie Wang, Nov 16 2026) already covers everything this series fixes:
 
-On Thu, Dec 24, 2026 at 11:28:26AM +0530, Mahanta Jambigi wrote:
-> Nit: the received sequence number is not stale. diff < 0 means the
-> peer's seqno is ahead of ours, i.e. we missed CDC messages.
+  - the unvalidated vq_index OOB write is its 1/4 (including the
+    per-queue netlink variant, which mine did not cover),
+  - the size == 0 infinite parse loop and the reply-buffer info leak are
+    its 2/4 (kzalloc),
+  - the reads past the reply buffer are its 3/4.
 
-Agreed, fixed the commit description in v2.
+That series was applied to net-next main on Nov 19 2026 (patchwork-bot
+notification in the thread), so this series is a duplicate. Please drop
+it. Sorry for the noise.
 
-> Please add a Fixes tag. The ref imbalance comes from 20c9398d3309
-> ("net/smc: Resolve the race between SMC-R link access and clear"),
-> which added the per-connection link ref/put, not from b286a0651e44.
-> And since this is a fix, please target net.
+Your comment-style point is noted as well.
 
-Added Fixes: 20c9398d3309 ("net/smc: Resolve the race between SMC-R link
-access and clear") and targeted [PATCH net v2].
+I am boot-testing the applied series with a reproducer and will follow
+up on that thread with the results and a Tested-by.
 
-> smc_lgr_register_conn() publishes the alert token before
-> smc_conn_create() takes the link reference. A failover-validation CDC
-> arriving in that window reaches this path with the socket still in
-> SMC_INIT, and the smcr_link_put() drops a reference the connection does
-> not own. smc_switch_conns() skips SMC_INIT connections for the same
-> reason. Please guard this path too, or take the link reference before
-> the token becomes visible.
-
-Good catch. In v2, smc_cdc_msg_validate() checks the socket state with
-smp_load_acquire(&smc->sk.sk_state) and skips SMC_INIT (and SMC_CLOSED),
-pairing with smp_store_release(&sk->sk_state, SMC_ACTIVE) at the end of
-handshake in smc_connect_rdma() and smc_listen_out_connected(). Guarding
-SMC_INIT directly also avoids racing with smc_conn_create() before
-abort_work is initialized and with smc_connect_rdma()'s unlocked
-smc_switch_link_and_count() during client handshake.
-
-> Also, the RX handler only holds a socket reference after the lookup. A
-> concurrent smc_conn_free() can drop the connection's link reference
-> between the lookup and smc_cdc_msg_validate(), making this a double
-> put. What serializes these?
-
-Nothing serialized them in v1 -- that was a real race with both
-smc_conn_free() and an earlier smc_conn_kill() unregistering the
-connection and decrementing conn_cnt.
-
-In v2, smc_cdc_rx_handler() keeps read_lock_bh(&lgr->conns_lock) held
-across smc_cdc_msg_validate(), and queues conn->abort_work only after
-dropping conns_lock (taking sock_hold() before unlock when aborting).
-Because smc_conn_free() cannot reach smcr_link_put(conn->lnk) until
-smc_lgr_unregister_conn() has acquired write_lock_bh(&lgr->conns_lock),
-erased conn from lgr->conns_all, and decremented conn->lnk->conn_cnt:
-- if the RX handler wins conns_lock, unregister blocks until
-  smc_cdc_msg_validate() finishes switching conn->lnk, and then
-  unregister/free drop conn_cnt and the link reference on the new link;
-- if unregister wins conns_lock, smc_lgr_find_conn() returns NULL and
-  smc_cdc_msg_validate() is not called.
-
-Inside smc_cdc_msg_validate(), conn->send_lock nests under
-lgr->conns_lock (the same lock order already used by smc_switch_conns()),
-serializing conn->lnk and conn->out_of_sync updates against
-smc_switch_conns(), TX paths, and concurrent RX tasklets on other links,
-and smc_link_usable(link) prevents switching onto a link that has already
-become inactive.
-
-I have just posted [PATCH net v2] with these fixes.
-
-Best regards,
-Ruofan
+Thanks,
+Quynh Anh
