@@ -1,93 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798079029;
-	b=NnlxR6LTKlm+i4CTTiP/SNsUT6elVkzJOvm0/IwVp/IYW53tfwxv16s5G6KGQDysCgX4
-	 TwWS+2VhsEy3UFJ/UOasprFZcPOXP20kDL/BBoeZYqPy/KO3/mb0MaxvEcjG+nSomR9V9
-	 SpR1x0396wyU0ui9o3TZgnDy+9sBi7U5VMWsBmEArLkX/n7xyhQJxjpqSm5JkntLawuzt
-	 eOZWuyDT0C8Ag3JFtjO0N/GmPHqflwX02EMlI+A0zBahpIH7DfMjARrF/Ikx9OxU2iDtw
-	 RDIgJG+9LFnfUH43v9cxcRj6+RJQfoN7EviiSuztm7yFpA3I5OwGzmCWxNSRyQ0gKVw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798079029;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.227.129
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798079394;
+	b=vjBW7v4tbIO8o1SzA2IFDggx3SEwDddVsxZNTkscDIp93EvFl3jyYQkqjJegQZ9nD3Ov
+	 MwvTviT1Z60Izfn00+wVH1fYGrMPK3mnseKu5dCqZoYiz6meA0zCT+Omyyjyq2y5XvBRt
+	 nxZIUaXSHtCmWML4oGQl8cB7BuYgovn45TDcnmgjCtic37cG+iPLZozn+RT2Qpp7anWzG
+	 3MwZWZRHoN69PlHzYvO0TPHQF+2TeZ3qZtSFI+Qw/kt60a37OJYoDPqx67hvdxRbTIUDF
+	 SITCj0H13TVlPvLGnI+25NQa1CLUKFLsFiGxaUrb0dmLunEutNYS2O/DnGRkwOjA73Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798079394;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=QjxyOzZ91albXHPW30nnsU91fKydJF2K6jA5VKUlUH0=;
-	b=V8QhAC4pMq9SiBfjksn5T8ae4FmdaFcAzvLlp8QzWPIKyofuhx+ol5JgIwjIGFebIa27
-	 FiN08I2hwhv8/sT8Wj6YOmEJ2yDNwIb+Tdq7ESXHwM7juRL/xrJVdflbIvFfG2Qnk3lXo
-	 BX2AUAeWEHUbjNOg4lW2dCMr5iWCnfwf40n4lwqbkKygEN+4N5NM0XliboAzpcSl2DjFm
-	 upA9IWWJE4sJsseQQsqVetGrKOsDrEqhoz8PXXUpAZRXrvfn9UkX7KgPVOwZqbt8VXIkQ
-	 WruQNvrhcWXRLv0Qu75+JF5+ROn2qXQ9AWe8l1/PqjQ2tpOkTTtxl4awmA+mjIvmcsg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=l2Fa1MtiUrYmhNDiPPMA2eNw41o05Bz/KwgH/LL+Yzw=;
+	b=pRiOGYkA2bCoUE87GAoPVKmQfVTPO4FuKJ3zDzeCt+wpmCzQ7TbQxPCITk0aKyMaLH4L
+	 gPO0bSXKwWathbj1Jigy2yj8BqsblVXySoWrhIoqElwT+A7LRuCogIzF0bCCvhfkvz0em
+	 Da2DhBuJn0qg40X3VVuBoF0qiI+6Etvc0ROvXe5LndCY+ltw0zt1YG0L6HQo63H+kkZv0
+	 IW/q010B3c+UBl6QBdCr/RJKb0dmLwlKh7ps7mGH9jD+SCH4tYtOWEwHSM+CxI7303qd8
+	 tUzAigkTVwSe118nOIYi6eBZVXjZa42jwDorZeXaYSdsofPzkNzYXyh1fkDy5S772qA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hwqdsYTP;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K9z8fxCg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.227.129
+Received: from mail-pj2-f1.google.com (mail-pj2-f1.google.com [74.125.227.129])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7045F606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 02:23:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7045F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2664606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 02:29:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2664606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hwqdsYTP
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4ed62c3bb67so1495002f8f.3
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 18:23:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K9z8fxCg
+Received: by mail-pj2-f1.google.com with SMTP id d9443c01a7336-2f7779e325dso1583895ad.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 18:29:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798079393; cv=none;
+        d=google.com; s=arc-20260327;
+        b=pnanoEkafZRfcwultr+KkujYy7BzliWU2yHIATsTiqCuob+bVYUGTqREe+rEaJKBZQ
+         viIXclx0+MAKQNl/UzJNrvvr93LWjCLn2WJEbqpyp5EPsri4+CRH8SNlBNkV98F80shm
+         6giYTWP2/B6nCrk6gBZJqd9E6Ks9/9QoMU2WMxZX/lFFEq/E3S++TOEl1vT0QZhZgGdB
+         98Awr1Lmt3mM4B+d8poorGu9KJ/Js+MyJWm7UV0HKeKfrb88acfKZIDMbrkkLp3wQVat
+         2PcugWBh+tFsky9gyYZn87dL3Nyd9cfhmg7Jfc9Ra2wokfZyv2b5qtXGwhHafvUoHz7g
+         WHlg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=l2Fa1MtiUrYmhNDiPPMA2eNw41o05Bz/KwgH/LL+Yzw=;
+        fh=iutXsaKpAdANcYm/pjsYAlWf/uN6CrE0Z7D9kdoJUS0=;
+        b=mmypgSgeYKzDW2SDWmPpLa7eWeM0lNJahRMDecOD1/yVJMQIN9hTjjLnVDW+lidEFq
+         QdyCAgtiWRozpOcaLaehw4ddSFCjL62taPXtHo9+sfU/Db/ojhtrWIERwBtMysglHu5z
+         kWB1u1ByQTxkU0thjXcjketOHwVe8mHTiMHPlQsxzA/a8SoBLRL3OfxTx/EiEqD4nOpZ
+         sfa71w5pEPNEvrPvGeOv+WiY8NYefPg710OPLykPSe3eRk4jZZCagM12t4jYATQk1cnB
+         VH4mpI7rD380S3AmsNvhXyFq1MOwihXt8wHIVW4odccA6td7BSSWVBueHjzYEtvOduwp
+         dkAA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798079027; x=1798683827; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QjxyOzZ91albXHPW30nnsU91fKydJF2K6jA5VKUlUH0=;
-        b=hwqdsYTPMPrtghzNfnoWhoyqstm0X7IANAARCOLFUQOiNWRHJD+RYvS9pK8p92m0t2
-         0XLrXdiMoLrjy5IaFJUPYjdO8laGjmcvdZqBXg98reidJpFFtAyGcOiKYxwVxZjwY/FI
-         NCrfzdErq50XAW57ruf7Zu9/efKJHc3DsbeBEXB5oXZ2M4JDq+Lgz96u9SMvKeekaNrM
-         vEbczfUXzHqO+/ap8aHH7uuozmoRLAmVwFiUNb2hUlqo4LjNnO+6dq0FSWWoqrCukk9j
-         cb7/c2GTeTbjIVCcecwxo1JvbdLp091G1stKw2VwVv1sDe3EcQ23LI1XFu0TcfY+EGva
-         HDpw==
+        d=gmail.com; s=20260707; t=1798079393; x=1798684193; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=l2Fa1MtiUrYmhNDiPPMA2eNw41o05Bz/KwgH/LL+Yzw=;
+        b=K9z8fxCgsmW7qopsgcVDgv1Y8Zp/q35mbiVGyMYb0dMSMc/hjBnBTEZTxY0jFF3Dij
+         QEYYeB8EOIhm9v8z102n5x6gW2ecrWuyZv823Sn1OwytEHSHUQASoow9INTOvnmk7t9X
+         KtF6btRl+f+C0t1tttSWfvwSpXc3k7y4JCzVWE3mc3gzMLAFGmhaEgYTUfvo1CQiAXiF
+         yT5ZjTd+9vq8ovuquT7Jy41P7CSMA4Inw3Wy6tXEvNGb3H40GKVMoCYPixrAsLn2uhvX
+         hrK8ZPCi1iakTVD59KYu4sdpvdRkH8NteA8twUCMJKL84nC4UGVI/ULkpQAUpqDxefc6
+         QimA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798079027; x=1798683827;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QjxyOzZ91albXHPW30nnsU91fKydJF2K6jA5VKUlUH0=;
-        b=0h1k9aIA86hLC9Cs0ZHaMWCeeG16cfeBAooSrKQz6WgNGYkg0haHjXdb5xeE4M4536
-         dVx936tR/hecRIz9Rn3uskNK5p7yHeZuq2GcOLGhJu5QD1TkxjB1ln/h6X4WZUe79PCs
-         fi4DHPq69t8jqvw3wEIuuenVt4+dFb+yCW0vVTPKUu96OD03Fb2391sWgWuw2Jw2O6Qh
-         HsbStYG7SuyobKOGzBlBFXzD28pEB5dBzb/3rpj2y29/o8SKfd3C8mwG7S+Binvnm3rI
-         3ntFThoQ6UK4ZHHyJWEK6UNhBk4X792rwo0b01MgmjHsc2tNa8DRjf5PPL+xbdJdX1c7
-         8nLw==
-X-Forwarded-Encrypted: i=1; AL+hErGsIBRFmNxtLngKtA4ek9IrxEpEUMcO3/j5lYlsUlyOiQHfUosmI/Zu/WM1IAx0XuC7rkhsXqwkgngqkU0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE825mmX/VwLrBwFhcIQgiTswTTyvuO6RuR8GQDvCJ3Pp72U0MD
-	nF1j+dW+EOSngI1ZXNS95RlV8YciAamLZnwlLDyIP2WXovHwdBTDv7db
-X-Gm-Gg: AZFdTZesTwAvThtIDyOR35qErEZta7cjSXTvpeHvLqb6XSifKaWglpv+sOZ3ViwQ+jT
-	wkzVmN95PeWD5KvAxo2FgCHq9NTRGMlHXk8qEje14EVXs9sax39nXiCc7NhXAIA+DMhDSXFfpx9
-	E33wptupCiloxrR7jPPdSYCSKSqG4RxxszISj1EPcZ3PeV9VAep+koYPvfZaPeT3m29xIljAI7K
-	wHwPxUPePq9+OFQkMGmjBc1Mej9WvRolCh3xrujdwWdzJwICtANgd/D7GYUtsZfmNr7mQIBFeUP
-	vVOyM/H/dbECvHGrnn49qPNQb3PLCY/tgiAwc2lE+M3UeuEkuXlsMnJl7PD5y61zt47bLb6eoiy
-	nA43G7RlkU0JZGn6IVfs70XlUnEb7D7f7m+enIpSDfOmcPfnq00r4WHjrZqg3XH+aahSRHI0eJ4
-	gKE7BV4eHdzyPaGNgwIJRxLRf/PoRIeeQgwj1Ug2duVCvwQAkVXG04RjB4pkj6jMsuHyX7G9nYw
-	VOzz/AT0pi9zY8MyaAhZ7u6soAwDyijSzxk4AXj9qdtq5GrRlUO9ybCnk+Los6+VucTfUm+N812
-	4VRGfGiFGhcYhl0EUnNKP1aafScVwVHUF88qZ6IUELP/yDA5wZdzGCHWS2d1scFAnm8rgiS+ZPj
-	JLTlWjxKgmr/PgpVKsTKlZcVNf9Hs7ZSiqLnNrjZ7mQT6gxH7hdEHS6rM
-X-Received: by 2002:a05:6000:26c1:b0:4ac:84c:70df with SMTP id ffacd0b85a97d-4effe7c3938mr12151547f8f.45.1798079026672;
-        Wed, 23 Dec 2026 18:23:46 -0800 (PST)
-Received: from 1Z10 ([2a02:b123:8040:25d9:b2fb:d7c2:3701:7c9e])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff5baad8fsm19047600f8f.34.2026.12.23.18.23.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 18:23:45 -0800 (PST)
-From: Maurizio Casciano <mauriziocasciano7@gmail.com>
-To: dmitry.torokhov@gmail.com
-Cc: linux-input@vger.kernel.org,
-	hansg@kernel.org,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] Input: drv260x - supply missing Yoga Book actuator properties at probe
-Date: Thu, 24 Dec 2026 03:23:39 +0100
-Message-ID: <20261224022339.1755098-1-mauriziocasciano7@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        d=1e100.net; s=20260707; t=1798079393; x=1798684193;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=l2Fa1MtiUrYmhNDiPPMA2eNw41o05Bz/KwgH/LL+Yzw=;
+        b=vSGg6pUeNP8dG9TwZ6zfhSwzBeVNTzwOQzXFCALwjU82GzVVuf/DMVWcnn0h1bby5G
+         VgCMYkfZIEuRUaPATBqVmFCXbicU1pojdJmUZYmbeejPcQ6ZgfKHAxU4y5gefxGq51Z1
+         9cl+3g7Yj5chGEpRApqRjpO8EFMtYqx7m4cco7Nwhpi2yF+WPtufnt6rmverMv3CGGNP
+         e4a4U8lk6KsppXGuZmFrLqSjyF4g4RZ2KfnRfOSaVBotAj6n7P1Yv3uuj5J1vmsqFSGB
+         yhH8vsTpCvmq2FuyezZ4CfKKPGDx7wa+xE2MukVRIeLkqwfw1EP3hfHasJqHatfFm1Qs
+         KZlQ==
+X-Forwarded-Encrypted: i=1; AL+hErF0DBF1b7QxyILrYmZk0qJ4rRInFAP/q2k8U9rvFuEnpOKPHfJ7iqOG+96q5fM8fjKwBh6gvSd1/X9RJps=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFLGf3Np3ZcU1yoZo12usWWdLQ6f5qksyyCosJ3nQygss7IVlga
+	k23riKzp1yK41xXCllYPIxWAgR6YzQgcm/J9fZfKfW2qBkiKyaf5ZjmK8vK603hPfxHCR2IZUnn
+	7RTIemv/6DwupDbRZZ6FNi5cz1JmuNFA8rvTbqv2oOcPSyR9hWA==
+X-Gm-Gg: AZFdTZfWsUgDBGSS+N6PoVZACHOpMwgazOdsM/s3+3pzcTV2k/SE1R3zzS5dgsTI8iq
+	XS88Apa9F1f1kQ1h9NqGVkdIpRcK3aldMvbzvVa8B4qVBhyEHnkDcFy+XQ5VaGW1+32Lo2B5/rq
+	b29nHyE/7BARxbN+zGWirXmZ5FhxzW4zneOVe67gw5aTB40N+GN1/00+6fgTZof7LCeO0Q3L3Qy
+	wKZklyeA9cQv90A+1sYv4CITYqRfj/wjlMgJnoRim5MnrBfQDzFIOpoyqI00ZecQhsUIiDsfJ24
+	h7iaVhJ5jFrSZ11ogG0Gj9TGftuYnNu/5+FRbwXJec93ibkk0PuEhnea/xaudNrSykhJORJu9XL
+	mlvJOhJSg8x6Z3FtFKKDQs4cnulG5+Ehx2bB22xy1x1fL9I2vpuH3QdmjQfmgHRn/0El7SPERSg
+	==
+X-Received: by 2002:a17:903:9cc:b0:2f7:5605:4f10 with SMTP id
+ d9443c01a7336-2f772373befmr76088895ad.57.1798079393008; Wed, 23 Dec 2026
+ 18:29:53 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,153 +105,144 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261217-patch-fix-mm-migrate-device-compound-mismatch-v1-1-c1782910e1e7@gmail.com>
+ <aykPgdxMDR4lCsHL@raptor>
+In-Reply-To: <aykPgdxMDR4lCsHL@raptor>
+From: Pavee <pavee.zheng@gmail.com>
+Date: Thu, 24 Dec 2026 10:29:41 +0800
+X-Gm-Features: Aa3M54q_siG5DS8y06uvhg7_u7C4raCpvfmMZJeVEWYGTln3G9xK9e-9cx4FGZA
+Message-ID: <CA+razEP3c3WyBoLzBSEWtCaX1WAkWmQ7YCnHkLVbSRhWZ4FOEw@mail.gmail.com>
+Subject: Re: [PATCH] mm/migrate_device: skip migration when dst is compound
+ and src is not
+To: Alexandru Elisei <alexandru.elisei@arm.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
+	Alistair Popple <apopple@nvidia.com>, Balbir Singh <balbirs@nvidia.com>, 
+	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-YB1-X91F/L firmware enumerates both DRV2604 devices without mode,
-library or enable properties. Resolve the Cherryview GPIO provider
-for each actuator and use private properties only when firmware
-does not describe the mode.
+Hi Alex,
 
-Do this at client probe to cover late adapters and rebinding. Avoid
-modifying a live client or reprobe from the tablet driver. A missing
-GPIO provider cannot interfere with fuel gauge registration.
+Thanks for taking a look!
 
-Sashiko identified the original registration and removal races.
-OpenAI Codex assisted with the code, tests and description.
+On Mon, Dec 21, 2026 at 11:37:37AM +0000, Alexandru Elisei wrote:
+> I think we should skip nr =3D folio_nr_pages(newfolio) instead though, an=
+d
+> mark all the source pfns up to i+nr as not migrated. Can't put my finger =
+on
+> exactly what will blow up, but it feels wrong to migrate __to__ the tail
+> pages of a compound page, but skip the head page.
 
-Signed-off-by: Maurizio Casciano <mauriziocasciano7@gmail.com>
----
-This replaces the haptics portion of platform/x86 v4. The earlier
-approach needed to find and reprobe already enumerated devices.
-https://lore.kernel.org/r/20261223231945.1332841-1-mauriziocasciano7@gmail.com/
+Good point, but I think we're fine here: for a compound dst only the
+head entry is populated, so the tail entries are 0. They hit the
+!newpage check at the top of the loop, which clears MIGRATE_PFN_MIGRATE,
+and nothing gets migrated to the tail pages.
 
-Both DRV2604 devices bound and registered input devices on a
-YB1-X91L running a local Linux 7.4 build. Both used the dummy
-vbat regulator. I did not test vibration or the X91F.
+If a driver did fill in the tails, __migrate_device_finalize() would
+blow up anyway, since it would unlock and put the same folio for each
+entry.
 
-Base commit d23ce7cdbec182e4f6f4c80847b7e386c9caf587
+So I'd lean towards keeping the one-liner, but happy to send a v2 if
+you'd still prefer clearing the whole range explicitly :)
 
-With Best Regards,
-Maurizio Casciano
+Thanks,
+Pavee
 
- drivers/input/misc/drv260x.c | 75 ++++++++++++++++++++++++++++++++++--
- 1 file changed, 71 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/input/misc/drv260x.c b/drivers/input/misc/drv260x.c
-index 49dc84245..06b3d09fa 100644
---- a/drivers/input/misc/drv260x.c
-+++ b/drivers/input/misc/drv260x.c
-@@ -10,7 +10,10 @@
- #include <linux/acpi.h>
- #include <linux/delay.h>
- #include <linux/device/devres.h>
-+#include <linux/dmi.h>
- #include <linux/gpio/consumer.h>
-+#include <linux/gpio/machine.h>
-+#include <linux/gpio/property.h>
- #include <linux/i2c.h>
- #include <linux/input.h>
- #include <linux/module.h>
-@@ -441,9 +444,60 @@ static void drv260x_power_off(void *data)
- 	regulator_disable(haptics->regulator);
- }
- 
-+#ifdef CONFIG_ACPI
-+static struct fwnode_handle *drv260x_create_node(struct fwnode_handle *gpio, unsigned int pin)
-+{
-+	const struct property_entry props[] = {
-+		PROPERTY_ENTRY_U32("mode", DRV260X_LRA_MODE),
-+		PROPERTY_ENTRY_U32("library-sel", DRV260X_LIB_EMPTY),
-+		PROPERTY_ENTRY_GPIO("enable-gpios", gpio, pin, GPIO_ACTIVE_HIGH),
-+		{ }
-+	};
-+
-+	return fwnode_create_software_node(props, NULL);
-+}
-+
-+/* ACPI enumerates the two actuators but omits their configuration. */
-+static struct fwnode_handle *drv260x_yoga_book_node(struct device *dev)
-+{
-+	struct device *provider __free(put_device) = NULL;
-+	struct fwnode_handle *gpio;
-+	unsigned int pin;
-+
-+	if (!ACPI_COMPANION(dev) ||
-+	    (!dmi_match(DMI_PRODUCT_NAME, "Lenovo YB1-X91L") &&
-+	     !dmi_match(DMI_PRODUCT_NAME, "Lenovo YB1-X91F")))
-+		return NULL;
-+
-+	if (!strcmp(dev_name(dev), "i2c-DRV2604:00")) {
-+		provider = acpi_bus_find_device_by_name("INT33FF:00");
-+		pin = 79;
-+	} else if (!strcmp(dev_name(dev), "i2c-DRV2604:01")) {
-+		provider = acpi_bus_find_device_by_name("INT33FF:01");
-+		pin = 47;
-+	} else {
-+		return NULL;
-+	}
-+
-+	if (!provider)
-+		return ERR_PTR(-ENODEV);
-+
-+	gpio = acpi_fwnode_handle(to_acpi_device(provider));
-+
-+	return drv260x_create_node(gpio, pin);
-+}
-+#else
-+static struct fwnode_handle *drv260x_yoga_book_node(struct device *dev)
-+{
-+	return NULL;
-+}
-+#endif
-+
- static int drv260x_probe(struct i2c_client *client)
- {
- 	struct device *dev = &client->dev;
-+	struct fwnode_handle *node __free(fwnode_handle) = NULL;
-+	struct fwnode_handle *config = dev_fwnode(dev);
- 	struct drv260x_data *haptics;
- 	u32 voltage;
- 	int error;
-@@ -452,7 +506,16 @@ static int drv260x_probe(struct i2c_client *client)
- 	if (!haptics)
- 		return -ENOMEM;
- 
--	error = device_property_read_u32(dev, "mode", &haptics->mode);
-+	if (!device_property_present(dev, "mode")) {
-+		node = drv260x_yoga_book_node(dev);
-+		if (IS_ERR(node))
-+			return dev_err_probe(dev, PTR_ERR(node),
-+					     "getting haptic properties failed\n");
-+		if (node)
-+			config = node;
-+	}
-+
-+	error = fwnode_property_read_u32(config, "mode", &haptics->mode);
- 	if (error) {
- 		dev_err(dev, "Can't fetch 'mode' property: %d\n", error);
- 		return error;
-@@ -464,7 +527,7 @@ static int drv260x_probe(struct i2c_client *client)
- 		return -EINVAL;
- 	}
- 
--	error = device_property_read_u32(dev, "library-sel", &haptics->library);
-+	error = fwnode_property_read_u32(config, "library-sel", &haptics->library);
- 	if (error) {
- 		dev_err(dev, "Can't fetch 'library-sel' property: %d\n", error);
- 		return error;
-@@ -516,8 +579,12 @@ static int drv260x_probe(struct i2c_client *client)
- 	if (error)
- 		return error;
- 
--	haptics->enable_gpio = devm_gpiod_get_optional(dev, "enable",
--						       GPIOD_OUT_HIGH);
-+	if (node)
-+		haptics->enable_gpio = devm_fwnode_gpiod_get(dev, node, "enable",
-+							     GPIOD_OUT_HIGH, "enable");
-+	else
-+		haptics->enable_gpio = devm_gpiod_get_optional(dev, "enable",
-+							       GPIOD_OUT_HIGH);
- 	if (IS_ERR(haptics->enable_gpio))
- 		return PTR_ERR(haptics->enable_gpio);
- 
+On Mon, Dec 21, 2026 at 7:37=E2=80=AFPM Alexandru Elisei
+<alexandru.elisei@arm.com> wrote:
+>
+> Hi,
+>
+> On Thu, Dec 17, 2026 at 10:32:28PM +0800, Pavee Zheng via B4 Relay wrote:
+> > From: Pavee Zheng <pavee.zheng@gmail.com>
+> >
+> > When __migrate_device_pages() sees a destination entry with
+> > MIGRATE_PFN_COMPOUND set and a source entry without it, it clears
+> > MIGRATE_PFN_MIGRATE to abort migration of that entry, but does not
+> > jump to the next label.
+> >
+> > Execution therefore falls through to folio_migrate_mapping() and
+> > folio_migrate_flags() with an order-0 source folio and a compound
+> > destination folio. With CONFIG_MEMCG and CONFIG_DEBUG_VM enabled,
+> > mem_cgroup_migrate() triggers
+> > VM_BUG_ON_FOLIO(folio_nr_pages(old) !=3D folio_nr_pages(new), new).
+>
+> That looks to be the case to me.
+>
+> > Otherwise, folio_migrate_mapping() copies the anonymous mapping to the
+> > compound destination without accounting MTHP_STAT_NR_ANON and
+> > mem_cgroup_migrate() moves the single-page charge onto the compound
+> > destination while clearing the source folio's memcg_data. Because
+> > MIGRATE_PFN_MIGRATE was cleared, __migrate_device_finalize() then frees
+> > the destination folio (uncharging a full compound folio and decrementin=
+g
+> > MTHP_STAT_NR_ANON) and restores the source folio with its memcg_data
+> > cleared.
+> >
+> > This mismatch can be reached in nouveau_dmem_migrate_to_ram(), which
+> > caches order =3D folio_order(sfolio) before calling migrate_vma_setup()=
+.
+> > If a concurrent partial madvise(MADV_DONTNEED) splits the device-privat=
+e
+> > PMD after do_huge_pmd_device_private() drops the PMD lock,
+> > migrate_vma_setup() splits the source folio and populates an order-0
+> > src entry without MIGRATE_PFN_COMPOUND, while
+> > nouveau_dmem_migrate_to_ram() still allocates a compound destination
+> > folio and sets MIGRATE_PFN_COMPOUND on dst[0].
+> >
+> > Jump to next after clearing MIGRATE_PFN_MIGRATE so the mismatched entry
+> > is skipped (with nr already 1) and __migrate_device_finalize() cleanly
+> > unlocks and puts the untouched destination folio while restoring the
+> > source folio.
+> >
+> > Fixes: a30b48bf1b24 ("mm/migrate_device: implement THP migration of zon=
+e device pages")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
+> > ---
+> > This analysis and patch draft were prepared with the assistance of an A=
+I
+> > coding assistant.
+> >
+> > Compile-tested on arm64 (Debian GCC 12.2.0, defconfig with
+> > CONFIG_ZONE_DEVICE=3Dy, CONFIG_DEVICE_PRIVATE=3Dy,
+> > CONFIG_TRANSPARENT_HUGEPAGE=3Dy, CONFIG_MEMCG=3Dy, and CONFIG_DEBUG_VM=
+=3Dy)
+> > via "make W=3D1 mm/migrate_device.o" (0 errors, 0 warnings), and checke=
+d
+> > with scripts/checkpatch.pl --strict. A full kernel build and
+> > runtime/GPU/HMM testing were not performed.
+> > ---
+> >  mm/migrate_device.c | 1 +
+> >  1 file changed, 1 insertion(+)
+> >
+> > diff --git a/mm/migrate_device.c b/mm/migrate_device.c
+> > index b4660eeb975a..8b6396b666ec 100644
+> > --- a/mm/migrate_device.c
+> > +++ b/mm/migrate_device.c
+> > @@ -1223,6 +1223,7 @@ static void __migrate_device_pages(unsigned long =
+*src_pfns,
+> >                               (dst_pfns[i] & MIGRATE_PFN_COMPOUND) &&
+> >                               !(src_pfns[i] & MIGRATE_PFN_COMPOUND)) {
+> >                               src_pfns[i] &=3D ~MIGRATE_PFN_MIGRATE;
+> > +                             goto next;
+>
+> This is definitely a logic error, because a source pfn without
+> MIGRATE_PFN_MIGRATE communicates to the caller that the pfn wasn't
+> migrated, yet the code migrates the mapping and the folio flags to the
+> destination.
+>
+> I think we should skip nr =3D folio_nr_pages(newfolio) instead though, an=
+d
+> mark all the source pfns up to i+nr as not migrated. Can't put my finger =
+on
+> exactly what will blow up, but it feels wrong to migrate __to__ the tail
+> pages of a compound page, but skip the head page.
+>
+> Any thoughts here?
+>
+> Thanks,
+> Alex
