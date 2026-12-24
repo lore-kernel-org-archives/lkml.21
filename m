@@ -1,56 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798088517;
-	b=eW82jz49gpbssY00hmGZ6HlipWm012UKdVk6p300hy725crpjj4BpBca0dmeZuSqdbev
-	 tKIk2BO33/eKNLY9swJ73iy0GSF0lWezSDoLtgZA6SAytOFFZbREJWnbhCCancxLzPGsk
-	 bwrIBqSLOw2GuaST4Zb2OBIDtqddUU7Y7KJFyDLeNROlHX+XG3Mht/+oJDWtg6bOh0NSw
-	 pl3lnSYwd7lcDk7PlR9p7ODg95zjXodkIHArHzq6y5Enm1n5gkoxuLwtJtZRXYcjXCjsk
-	 4eobsT3KmAanYLDeMw6zayou1F5q9iaaOLZ5lhKKWJpLEp8dj3wyu/fvjC+UbUpjeRQ==
+	t=1798088638;
+	b=d+3XB2UVS3KLDJMvCzdBortZwqDzTkM6SED2YeMftlHUW4fdqgHPBncsY44ZtvtRW1ZZ
+	 OJ2Nwi0FxERCa2M7EL23lchcF/gW3GKXCFTnUKkn2ECYZGb46Iq7EFlQqNfNyCrszBkgh
+	 qZq6ljUIWNBUbkZMpaLQUzk2SQ2rEdbT9YpubUiSApUN7vFLTVbtCyiWwFnbdEVeesROJ
+	 97pD3Hh0HfVifBFCDEOK/HyWYRlfU9OG7zmgbVJQcVi8LybppxP+Ncj1kB31crtii4m6C
+	 izRJ385Zdey61hUZn7SneKiReWUXkxA8As66G+n7Mefgk2AzaHy3wgWc5+WHhFbCxvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798088517;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798088638;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Message-ID:Date:MIME-Version:User-Agent:From:
-	 Subject:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Ak/ckHHh6R/YNrqtOVpCvF0O+sGHNpX3no2iqkj4ulA=;
-	b=QlIjeRYE1ZbbXd7XFQeodmV0OfCkYhmo91c3cPxHtzMAz7RPe9hSXbS4mIbHxpZsINak
-	 KZcSoFzwUfyfkICBkUULIUEpK3Qk3tZzHfMAln7u2YpRAHV/387oGemHJlcYScvOnB5HU
-	 C+++nXZq5+UCyLe6lDQ9RW4xm9qtzzpJ86Em4aiJPgQPakc69Pfn/zKpZOcGSPrqWQc5m
-	 LV4V3Gn5WdYxKUgmj1m7AiMC+bTP+kBGi4QZFR8y6U1xNO4tRztwBHYJyL3u/X1lN2FbX
-	 gxhnW4kuwKntZKEh9YsSMGFK2LBRCPvnXgeHsyYZdxa1x300djZfzgKpygLz2BeA8Lg==
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=dO3A2z3oFbItbUAJfEy60BCXazxyurUyPqXem0Mf7J8=;
+	b=1NIWoFpljL7wyC6orrMZhoKzM28idyx2YuHzOThIrFjekuJ2wSRuYiwwFjubs6liIriq
+	 /B/OYDnfHHDtd5BhroGTHIfeJL0m4KM5A5XPrhEsB3Qwo/Umne83JB8ox31OviXwvxrZO
+	 Gu3sjBDXkJp4qzukxwQdtQrDQVcNIW/A8GBi3HzVatzsrwVm3xg2cQquLMfWyLXfMukju
+	 QPiog795+HrTwHZhDSVkNyYhDtDABCON4a1UWALhGQ96Acd6TXA5705YTKULCBaozvupB
+	 LwIMpHYAnP9qBjBqjt3dvc1m1Gv45K1CLATtWlN9lDwLC9TiYVVvIJLgK+dhBDZ3DzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=tKrxN0Qk;
-	arc=none smtp.remote-ip=192.134.164.104
-Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZTiwD9mO;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2725606A31A;
-	Thu, 24 Dec 2026 05:01:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2725606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABF84606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 05:03:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABF84606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=tKrxN0Qk
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZTiwD9mO
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=message-id:date:mime-version:from:subject:to:cc:
-   references:in-reply-to:content-transfer-encoding;
-  bh=Ak/ckHHh6R/YNrqtOVpCvF0O+sGHNpX3no2iqkj4ulA=;
-  b=tKrxN0QkwGXmU8a02R6Pnlm4IzeardtQJYUbJBWwcmSEkotukh4MxcG6
-   YgHgl8L2GfGGKTILd6AnKWmLI4nmDpZvZOD7yzbv6jpoKIXXxOO6d4aE7
-   XdHTq/me6walCB2/w8d/JjA+bRVKRNtS63+5rPS8g+ReswQf3yPUV95aX
-   o=;
-X-CSE-ConnectionGUID: LpoBA95sQ5m3d6jnaZG84Q==
-X-CSE-MsgGUID: RP/X+UUBR4Whg3l1QsgaxQ==
-Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=keisuke.nishimura@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,123,1794870000"; 
-   d="scan'208";a="166439957"
-Received: from unknown (HELO [10.121.102.3]) ([78.241.177.131])
-  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 06:01:53 +0100
-Message-ID: <5307e20e-7e49-4fd5-ab24-b9686b8cc33b@inria.fr>
-Date: Thu, 24 Dec 2026 06:01:50 +0100
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798088636; x=1829624636;
+  h=date:from:to:cc:subject:message-id;
+  bh=dO3A2z3oFbItbUAJfEy60BCXazxyurUyPqXem0Mf7J8=;
+  b=ZTiwD9mOU+fKvaBUNOaYPMci4Z8xH76+46xgp8scQevWrkZNNKE6P/2n
+   6GCuuVOSUTQfZly/K3iV3Nmg+QDYpv44e3GuaZ9TbkzmbIyh5N+5q4wud
+   hMkJ8Ap7SNS1uiUai1s3R2AyluhYLBHhIye9+swIaYMVKYc0Pe3WI+vta
+   jC+g3b/1TngGo7VwIx1Zg2sfe2H/jsKVn1NZcGcfUFPbRIRV01EVfmdUC
+   q0Uk9w9Ja3LMLSXthPPnFRH3oWxl31ssWS5HON7pPikkOzk7iDcbXAJ++
+   vFotIg1QzKt7rD4xWy1UpflB6FtmZ23wjMlc+PSZ4Pp9HrvLPLEBtT8xD
+   g==;
+X-CSE-ConnectionGUID: Ps1qksXAROaYXvaeSdnTtg==
+X-CSE-MsgGUID: x2k/aPOUSDSBCgzKf8W8LA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7204510"
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="7204510"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 21:03:56 -0800
+X-CSE-ConnectionGUID: RhFUzrOzQiucrduEYaThVg==
+X-CSE-MsgGUID: lx2Gp+xrRT2XvBjhBvxcPw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="19751187"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa009.fm.intel.com with ESMTP; 23 Dec 2026 21:03:54 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xgazX-000000001hn-2mCi;
+	Thu, 24 Dec 2026 05:03:51 +0000
+Date: Thu, 24 Dec 2026 06:03:23 +0100
+From: kernel test robot <lkp@intel.com>
+To: Imre Kaloz <kaloz@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Subject: Kernel image exceeds maximum size for relocation!
+Message-ID: <20261224055836.Ee5GVjet-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,74 +79,25 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-Subject: Re: RT/DL tasks in isolated cpuset partitions
-To: Juri Lelli <juri.lelli@redhat.com>, Waiman Long <longman@redhat.com>
-Cc: mumumu0722@gmail.com, Steven Rostedt <rostedt@goodmis.org>,
- Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Tejun Heo <tj@kernel.org>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, Gabriele Monaco <gmonaco@redhat.com>,
- linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
- linux-doc@vger.kernel.org
-References: <20261207144347.294504-1-keisuke.nishimura@inria.fr>
- <ayLEZxaly9N6tpYg@jlelli-thinkpadt14gen4.remote.csb>
-Content-Language: en-US
-In-Reply-To: <ayLEZxaly9N6tpYg@jlelli-thinkpadt14gen4.remote.csb>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-Hello Juri and Waiman,
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   902b6b938e50b59e47d86d701f9ad36f24d57a48
+commit: 4694258579888ea1e17707b0acab29423b104748 MIPS: vmlinux.lds.S: Keep .sbss in every vmlinux link
+date:   13 days ago
+config: mips-randconfig-2002-20261223 (https://download.01.org/0day-ci/archive/20261224/20261224055836.Ee5GVjet-lkp@intel.com/config)
+compiler: mips64-linux-gcc (GCC) 8.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224055836.Ee5GVjet-lkp@intel.com/reproduce)
 
-Thank you a lot for the confirmation, and sorry for the late reply.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 469425857988 ("MIPS: vmlinux.lds.S: Keep .sbss in every vmlinux link")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261224055836.Ee5GVjet-lkp@intel.com/
 
-Based on your feedback, I think it's worth documenting this behavior. 
-I've sent v2 of the patch.
+All errors (new ones prefixed by >>):
 
-Best,
-Keisuke
+>> Kernel image exceeds maximum size for relocation!
 
-On 2026/12/16 18:03, Juri Lelli wrote:
-> Hello,
-> 
-> On 07/12/26 15:43, Keisuke Nishimura wrote:
-> 
-> ...
-> 
->> First, with deadline admission control enabled, no deadline task can be
->> created in an isolated partition once there are two isolated partitions
->> (or an isolated partition and isolcpus=).
-> 
-> Right, that's not intended; it's a side effect of all isolated CPUs
-> being attached to def_root_domain, so the span check in
-> __sched_setscheduler() / dl_task_check_affinity() sees all of them. It
-> also means they share a single DEADLINE bandwidth pool, and RT push IPIs
-> (rto_mask lives in the root domain) can cross from one isolated
-> partition to another. Giving isolated partitions their own root
-> domain(s) instead of sharing def_root_domain is probably the direction
-> to look at; whether per partition or per CPU changes RT/DL migration
-> inside multi-CPU isolated partitions, so it needs some thought.
-> 
-> ...
-> 
->> Second, ... RT and deadline tasks can move within the partition
->> via push/pull if their affinity allows it. Is my understanding
->> correct?
-> 
-> Yes. Isolated partitions only lose sched-domain (fair) load balancing;
-> RT/DL wakeup placement and push/pull work on the root domain, so tasks
-> whose affinity spans several CPUs of the partition can still migrate.
-> Waiman, that's why the "should not move" expectation doesn't hold for
-> RT/DL today.
-> 
-> On the doc patch, a few nits: please mention deadline tasks as well as
-> RT in cgroup-v2.rst, and in sched-deadline.rst please avoid "do not use
-> isolated partitions": a single isolated partition (with no
-> isolcpus=domain) works. Better to say the affinity must cover all
-> isolated CPUs when admission control is enabled, and point to the
-> example above (cpuset.cpus.partition set to "root") for pinning.
-> 
-> Thanks,
-> Juri
-
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
