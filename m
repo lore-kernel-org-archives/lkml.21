@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798109409;
-	b=J8uNGsM3GWyoZ8mzD8xDcwQryOnrLpLLVvPKcvuzdXzEoaN6XujZb3JN4CUfMBWmu4mC
-	 fhTwfmTU1BdjDagmyIADKYTlRM3PzcuMX12xmVRWevBPCVRs1TCgLLtYZsv2E7UJhrgt/
-	 70U0pXvS6zcIOQyixbQoG6v3mpbAatKD5isLDABWBh1sD50iDOIZc6EZcuY5b0i/7iPgx
-	 cI5b/eqBYIr6pmIoRc4D/14FiyWEU6zK4nbIM7SEHFG4UUOx25XPTI58keZwJnUo0JPh+
-	 BFcP+eNIoiZdkZ7LZUdEibnHT1kqX9c8ek7LWokZTpJLvT+nrWPCr8ke0sAyhWfZC3w==
+	t=1798109451;
+	b=RCVvZh+EcKqy+qCmvMalRbGH2eZGEcSdRkrdv2BBGG6dEIf6r5eno92+q/u1edeX94Op
+	 cQnz5A1T79TBJCWhpin93E0VmGGtgVc9mB46v5kWP8q00OFkyzmRxZZOqRWNp37DRS2Jg
+	 E1rwujSQKPTjLWy9tZfWE0lWFCZ+3bAQd1BS3yj3dhCOtn/k2YU+OgT8zJ3wyRf8YJYip
+	 Qt5huUFTUm6+xjqXcczkroSrSVmuJed6S+FkqSrIepB4Y26ZvxOmCs+2OjizZ/Bedn3AJ
+	 lAmLx53rfa+dztvuTzorZGPnaqSjddLbEg2hFnc3osWIv+C38LgTO2q0XUDtZIIvUaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798109409;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wfFNXOZPJ703z5SKlEbqYa72hiXqG/qNqIfv+wyhjBk=;
-	b=nWj8sGsWzIP2J9pYe1kPwbmt4p708wt8r852vj6+YMIk48IQsATrbipMsjmE8VQzFXHg
-	 zauzCPv+8CmQp3Rm0d6dtqHz30Z/dGecXmyjA1jHnS05GwZgGfE0FKfIQvh1t2L1VXCGL
-	 SCI7qqOuLo2JTPVZCQk50E8SE7+xOv9wWRi56VQEEK/8bGxlpKfXWU8V9EaIdl2Inyijq
-	 qo3bGTcmXYXDRHIV8D93cO7Nmfv6F14dCVlO7hIFb5zG6v7rNZc3qvd16sYXTwAZk8sDB
-	 RvKuFJod3FHXgQ4MZhh/dRRbWCuZ9bP4jDBC4qmZfy/4Ko2DN/PdiUJhRK9zEoktWyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798109451;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	b=picMzPi/QFSr+Quy+ALKvD377cDScLt3dlGZL+4xL0MPzz2nNKiK4CtDtaDGt0elo0Gc
+	 kK/CKbUfIuLQy11hB+oM3K0dm1FmkAEIbmQ9G8tq0KacEIOMOzUhC/BHnH4g2d0Zv6eAM
+	 maNAVakZiTlk2OqUkXmoZRtJbGiYVUQ21WSErOfRE9Uk32aO9HsmQF/lyk1Tb0ffhflq/
+	 iE/6bR29cPYMVXfJEzb+3vu8htmIYUe/N6Ag+JhspiLqKpbYHUNO1ThnLd54SBLamX3qy
+	 qUEM5B9y6YCMkUZH2IfE1n3/1G7s1Vu7udzKOAQsw5PJP5Vvcq+7peWVTvL9FYofkPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aJyExuRM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=haYu43KR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8013606A31A;
-	Thu, 24 Dec 2026 10:50:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BD84606A31A;
+	Thu, 24 Dec 2026 10:50:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aJyExuRM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E660C1F000D9;
-	Thu, 24 Dec 2026 10:50:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=haYu43KR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 766641F000D9;
+	Thu, 24 Dec 2026 10:50:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798109408;
-	bh=wfFNXOZPJ703z5SKlEbqYa72hiXqG/qNqIfv+wyhjBk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=aJyExuRMckI64fkqjqr2i9yZ8C8exJQT08cPaU0qLKKIpCPQndGCw5B+a6WUARCUP
-	 l1KOR8c7vLGIDd+I7xSg70ktfAhdmEQqIsQIRnf5OANykz8cE+BsPKOOpCUnKX8EAl
-	 BGmfN4Ciwy2/pt1LCiG1qJdaFz7KXCbywGrdSVgiGBzohJJ2LpvsuAx0H/Oh7sviA5
-	 xfnJ9Fixw36z30y33MRE6IwUQaMjhByS9PanZ5wGYsIjODug8bXaTyiUI8iVpFAheN
-	 0iIQ2NodiXmU0jEY0b84Z3HhdEuhg3kSlyc4PAZiVy0/gpL41kWLkcTbkSgTgLSrg8
-	 01yznAjj8/BGA==
-Date: Thu, 24 Dec 2026 11:50:05 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yushan Li <yushan.li@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Jie Gan <jie.gan@oss.qualcomm.com>, 
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH 5/9] arm64: dts: qcom: kaanapali: Add dump-table node to
- SRAM
-Message-ID: <20261224-unstoppable-aggressive-chowchow-99d3ec@quoll>
-References: <20261223-memory_dump-v1-0-d2c00c463ee4@oss.qualcomm.com>
- <20261223-memory_dump-v1-5-d2c00c463ee4@oss.qualcomm.com>
+	s=k20260515; t=1798109450;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=haYu43KRTwvtUrCJO2DMRPsBz95QL9CgFIWgU6f/kZNB5Spisk+3OCgDfFHf7Czg+
+	 skBntSuBe8GzdlZb8Zyc64u2raXb97xnMF3n9X8ktm9d78qf8ExmgYNMXcrVJ3sTE0
+	 TVYNlNUpVMvxoiC1naxH3513LIYqled2ZKbZSy7i+XkS0XGVWeFsLljP/pFtGD5W5L
+	 p/AQ0gk+4p3Yiqx4L7YPpMGwx3mYj99nPxuimJQV6DXeuPTitD2EHQGOjegVAL1W9S
+	 eolNq74EYXnzdhKfiumwyQ9zGefkqCArKI1t9KILzsKbU0JTwY8WNL/tsUXFwfAsVW
+	 jKGrwOxO30JTA==
+From: netdev-bot+sinfo@kernel.org
+To: "JongHyuk Kim(MalHyuk)" <malhyuk97@gmail.com>
+Cc: Steffen Klassert <steffen.klassert@secunet.com>, netdev@vger.kernel.org,
+ Herbert Xu <herbert@gondor.apana.org.au>, Eric Dumazet <edumazet@google.com>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, linux-kernel@vger.kernel.org
+Subject: 
+ Re: [PATCH] xfrm: interface: make the skb head writable before transforming
+Date: Thu, 24 Dec 2026 10:50:50 +0000
+Message-ID: <179810945002.3287.4290002179086425141@kernel.org>
+In-Reply-To: <20261224104519.868666-1-malhyuk97@gmail.com>
+References: <20261224104519.868666-1-malhyuk97@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,25 +64,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261223-memory_dump-v1-5-d2c00c463ee4@oss.qualcomm.com>
 
-On Wed, Dec 23, 2026 at 04:57:06PM +0800, Yushan Li wrote:
-> After a crash that ends in a warm reset, firmware finds
-> the dump table through two words kept in always-on SRAM:
-> the physical address of the table and its total size.
-> Their offsets are fixed by the SoC's SRAM layout.
-> 
-> Describe them with a dump-table-sram node under the SRAM.
-> Kaanapali firmware parses 48-byte dump table entries, hence the
-> qcom,dump-table-48 fallback compatible.
+Hi!
 
-Please wrap commit message according to Linux coding style / submission
-process (neither too early nor over the limit):
-https://elixir.bootlin.com/linux/v6.4-rc1/source/Documentation/process/submitting-patches.rst#L597
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Best regards,
-Krzysztof
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
