@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798113792;
-	b=gnaSh04pb+5VTqy6LXvEswnLkPT0C3LJLjEIpqqXTSwzwmSzYBEPkJBOYv47vU9SLG6v
-	 4gLjYPcMx4DwpQLJZPZtFtrMe8du4qGAfhlMSBhpQFGhStT+ObPt6azJS/uyAKjtrPC59
-	 tMqkDL1oPrL8I2gqFrupHB3xxpYhv896g5VghbH0ZtuKLI037UrMpQVk05hBgcVBuSloM
-	 gYwFi9nL79Zwk+smWzkNpIEgvDv8srVQ1lQbR7k5EXTc78HiEf4pdJXDdJmXF2Oa+qrfT
-	 XZjgVMRY6Tg6YF++43tdI+yE8RlKQHCr0wXWw2uoxRcHaZvGWbmahSHfQ+3mCZZDWpQ==
+	t=1798113844;
+	b=0myADVA7YiKbNtQxHIVVjSFzmu8olOTJ1jxHkikNj5EWel/TObqe3AgBP7keqSYO4o7A
+	 gI4VZyWiPWxlGCPs3Xua9pq3q7rlkLTM5LZT5FCsFiqIoPHX5KxYX3tdf22ZC3vDXd85Z
+	 h8jQvVjZnoqaq8Mu4KJ/htN8NpPzEOZCmHScSad6gMZ259poRoDEQHM2r9MxrdZE1BILG
+	 FO1lHYEh76OW3yT2955rdErgALu3RTp/+vgKhGDeImh4pNDuCL8GB8LK1GEZ4SU3fqXEE
+	 B2x+VLYA5iVjmXu60b8OXXdo6lkog8krtI3geSmpUpFWbFUdY6FHrURmgt4ibFjjjHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798113792;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=RIw4iVCGASLBr3VRjf2x5D1vl3ClTzVAKV/rFlM6Eaw=;
-	b=mu8IjH62qKvJBZidM72C6LEL3RRlT76UH52X+kYOelNlmdziAuRKVX2lhraoy+hdp3my
-	 gUFWq2BkIBywxIrAeQ5xjMoA3bsJOivmER9PQU+hlJEoSM+YzNez3p3JeITBLQJlaupAB
-	 J+iq/giT2oVAp1CiG3wKCll9g/i8MZtoRdL11bZEAvMH2cJlHUcGB/5q3G+WR+MfVFzHN
-	 h+OYFTTDJiss52cR2+RFOPouoCRUg5ArfRwhvfjlpDb0iHKlJb254XIJHq36zrySFRkdY
-	 0IIv3X3ezeFdn/xkx9nHIqYbAuwQSIyi1nPG5p8I0lsINoocrT9jdSgxd1Nw/DnVZkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798113844;
+	h=DMARC-Filter:Received:DKIM-Signature:To:Cc:From:Subject:In-Reply-To:
+	 References:Message-ID:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=RqvXpEoqPj50UyDL56aINwdrrrG9jjjiu259P54rkMQ=;
+	b=4KawIIc7BCzqhq7UK6YQpgFLm3TUHAsSA/7ZbIEinwhWCf17IvVzmrVkUm36PlqEScdO
+	 rg+cgKDg+VICragQ2wJwNELmMgFDxOIB7dI2imOWRnm2SIoKiSau0aYDTqm9Ks/NFEd81
+	 wCZBMxQOdCTG9ozyjBIeb/eM9JC1Eh2n6GvgzauJhEQY9vH+bcr1HY6FiWLdbyzV72VnR
+	 8H22b63ZJx9d7QPIcwsL3v8hQtYhVNKDvMK7fTmQm5Rsknlb3P/AL4W1JDfcCa7VszuhP
+	 ZSfBVnQu6rV+zKj/khbawZiPlCYqL65I5GCfLrSfyu6y4PxY+X4iBGalBEwD+X3GRhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=CNh8YYlt;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5DE9C606A31A;
-	Thu, 24 Dec 2026 12:03:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DE9C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=J4uFMYM7;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0E62D606A31A;
+	Thu, 24 Dec 2026 12:04:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E62D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=CNh8YYlt
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1C1881476;
-	Thu, 24 Dec 2026 04:03:01 -0800 (PST)
-Received: from localhost (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6594F3F85F;
-	Thu, 24 Dec 2026 04:03:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798113783; bh=/H9iQEE3oaYc61PAKZPgHsimtadWqqn0gIgd90WA/pk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=CNh8YYltzDpdjxak28R2u+eF+uVAYEWY/nehLiXuU4gfTgOrq/zF2Nek8QfCzg++j
-	 ocrxd+gkYL5RdwdURWE5HdKcPeItr3aJ4UmoDHm5fnqiccj9BbYTb3rZwJAXWXozRN
-	 6XPkR380HEKaOIv+XBb7Ma1WpSsoYPFdqpclQc3s=
-Date: Thu, 24 Dec 2026 12:03:01 +0000
-From: Leo Yan <leo.yan@arm.com>
-To: Andrii Nakryiko <andrii@kernel.org>
-Cc: bpf@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
-	linux-perf-users@vger.kernel.org, peterz@infradead.org,
-	jolsa@kernel.orrg, rostedt@goodmis.org, mingo@redhat.com,
-	acme@kernel.org, namhyung@kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH bpf-next v5 2/4] arm64: perf: Don't report the caller
- twice in caller-regs callchains
-Message-ID: <20261224120301.GW7232@e132581.arm.com>
-References: <20261222204206.847953-1-andrii@kernel.org>
- <20261222204206.847953-3-andrii@kernel.org>
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=J4uFMYM7
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id 003BFC9313; Thu, 24 Dec 2026 21:04:01 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
+	s=bambi; t=1798113842;
+	bh=RqvXpEoqPj50UyDL56aINwdrrrG9jjjiu259P54rkMQ=;
+	h=To:Cc:From:Subject:In-Reply-To:References:Date:From;
+	b=J4uFMYM7ztUGFcXiWKUv+KVkfLfLkfmBB0OHVQNzAGMi4dcmWopRfODpuQDFRl4Er
+	 uzHQJ9wO6lXuacSKXXJ8SNt2AyHIANtLob7FUs98gYhLnp8q385VbUw+DwP5dnlljB
+	 81I4QcwmcGEuwT9jEeakItphf8Eoo6ofzmj/GCLha8ZXpW4mljINPwO0h8ZiIFgYJv
+	 7ehXOAbM60iPXQsskdQJAfAnt/uyTL7OCs3dBUPbE2NmQC9H2EBK/HC29PCKT7eGlU
+	 /er2protGX62TwueRZUKJDvB8O42Hj272jE5/yCDC9mmbltaRRx79ig1rJbmh8SX1g
+	 1u3RQNFN57AQA==
+To: Ali Ahmet Memis <ali@iusegentoo.com>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org, Showta Ishizaki <zakinko@snowrabbit.org>
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: Re: [PATCH 06/10] ufs: fix fragment relocation offsets within a folio
+In-Reply-To: <20260801225530.148386-7-ali@iusegentoo.com>
+References: <20260801225530.148386-1-ali@iusegentoo.com>
+ <20260801225530.148386-7-ali@iusegentoo.com>
+Message-ID: <20261224-ufs-re-memis-06@snowrabbit.org>
+Date: Thu, 24 Dec 2026 21:00:15 +0900
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,31 +64,33 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222204206.847953-3-andrii@kernel.org>
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 22, 2026 at 12:42:04PM -0800, Andrii Nakryiko wrote:
+On Sat, 1 Aug 2026 22:55:26 +0000, Ali Ahmet Memis wrote:
+> The tail of the relocation ends up past the
+> end of the new allocation, which is only count fragments long, leaving
+> dirty buffers pointing at fragments that can belong to another file or
+> to metadata.
 
-> Use __builtin_frame_address(1), the frame record of the function that
-> regs->pc points into, so that pc and x29 describe the same frame.
-> kunwind_init_from_caller() does the same, and commit c607ab4f916d
-> ("arm64: stacktrace: don't trace arch_stack_walk()") notes that
-> __builtin_frame_address(1) is safe on arm64.
+Thank you for this one. I ran into the same bug while writing to UFS images
+from FreeBSD and NetBSD on an arm64 kernel with 64K pages, came to the same
+fix, and then found that you had already sent it.
 
-Tested with both aarch64-linux-gnu-gcc 13.3.0 and Clang 20.1.2.
+For me it was the metadata case. A 40 MB file written to a new filesystem lost
+its first indirect block: the moved tail was written over it. After umount and
+mount about 20 MB of the file read as a hole. There was no error, and the
+filesystem was marked clean.
 
-  perf record -e sched:sched_process_fork -c 1 -g --kernel-callchains \
-       -- sh -c '/bin/true & wait'
+I tested your patch on master with 8 new images, UFS1 and UFS2 made by FreeBSD
+15.0 and NetBSD 11.0, with blocks of 4K to 32K and 8 fragments in a block. The
+test writes 42 files into each, 40 of which grow a little at a time in turn.
+With 64K pages and without the patch, 41 or 42 of the 42 files are wrong after
+a new mount in every image where I could compare them, and fsck_ffs reports bad
+blocks in most of them. With the patch no file differs in any of the 8. With 4K
+pages all files are right with and without it.
 
-  perf script --no-inline
-  sh     806 [004]   121.219563: sched:sched_process_fork: comm=sh pid=806 child_comm=sh child_pid=808
-          ffff80008015ae50 __traceiter_sched_process_fork+0x48 ([kernel.kallsyms])
-          ffff80008010bf60 kernel_clone+0x318 ([kernel.kallsyms])
-          ffff80008010c514 __arm64_sys_clone+0x74 ([kernel.kallsyms])
-          ffff800080055c18 invoke_syscall+0x50 ([kernel.kallsyms])
-          ffff8000800557c0 do_el0_svc+0x68 ([kernel.kallsyms])
-          ffff8000818da3d0 el0_svc+0x58 ([kernel.kallsyms])
-          ffff8000818da2cc el0t_64_sync_handler+0x84 ([kernel.kallsyms])
-          ffff800080011634 el0t_64_sync+0x1a4 ([kernel.kallsyms])
+It still applies to today's master (902b6b938e50) with an offset, and builds
+there without new warnings at W=123 and with sparse. It would be nice to see it
+merged.
 
-Tested-by: Leo Yan <leo.yan@arm.com>
+Tested-by: Showta Ishizaki <zakinko@snowrabbit.org>
