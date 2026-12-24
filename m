@@ -1,97 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798119341;
-	b=0t+8gtTXStpo10cnqLNdQFEgRl9H3a/6fGgj3uZKU7GZazYdVqQ7XDmSqhvbJYBxPUYx
-	 fByedsC1kP5Vb20dGRUT10VEP+2ljvXQTC77RwxxeQO5u6RrESIUOqS/Ema3i0q7IPa/b
-	 xIAKYK5wAvwQn4WU4lcXS748vUT5sRmhMnTCsrEfrBKHxqcXcdHWBfKZAfBgcUMuzpfiW
-	 /q0isZyHGDIe05pSmgPD2usUicRVbI6Vt9ed/+bgMIhIoqzOl8tHtv2jx6nXMGLUrGpJ6
-	 buF0eCd7exEIYoo1Jkcz1ZIJE03wRLOvnyq4mPIn7OIGpXgKH2QSK1HiVvieye2iQHA==
+	t=1798119513;
+	b=SK5Qsut+G3tLxxQ0D56Z672+8Rwro+QrDJ6wbZ7QvMkn3eVBvBOJJz/u6jE6v3SQF37s
+	 DF5CEKWE98oDwqg4Ytlk87QWZEHxuYOvKmNWJF2GmKCJvmXeWiVD+Xa62seY/6/twfl77
+	 SzRVNcSgYFcPVoeY8DENhgR4qfo6hnP6zHb1t4+vbqW8xrUobcl42cXV2nrp2KjGPWWwE
+	 9sJa/P4i0z2TJwWrIqgN3/0uS/A8nbP52X6954kmBaSiHa5HFJT3gJlo4vWCnzQ/KLub4
+	 AU8GAWlTIj/Jrr3HT/vddl+qcrozFSMPzluyI12ma3rOScdUV39dhE72T4sG8n/z6iA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798119341;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=91FCSldoMWW9XB5c/F7UxHi2/9NzDOImLAfapE6gOYs=;
-	b=Fhq+2Vkidoq6/1teA44CG/0H5jZu3+/5Nyo92k6jVkJvkluhRNCtjAW09/rHQwL6yVvy
-	 O1wIM8WCJjy2H9qOjqWYeUdXroasvxSOFUDZCdVqq5IlIyNa1k/fXVVbZd4eiCbKsM61G
-	 GgLQnE6pWeS8WGEeNIwy3w+eZWf6eV7uxHu58q8i57n7h9iLCzoYCaxQP8Pz/Epo6DQkV
-	 6MpmHEBJEN6PwO16XaGwpAkk4aglq62B9G786Er8Q2EuRSD0d1g7Qn3UOR3A/Mb7NXlNU
-	 iaAXaWQAs1TydMBksAzoA+m/7iphCf48a5YE/GtzX2mTzqOo0KyIr2Wr9RzzzsZZ4MQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798119513;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
+	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
+	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=cGIGyQsMM1ZyDCDwDntwYKH8/M7KiTQ/C8JNmV8DTLc=;
+	b=DRrByH6vfo18ns5YpJAOywZAG4TGgL7xeumRX41WiErgfmL5XruJ1DbJ8GB8mNC8iFpA
+	 uLhFgshzV1odPS8YJZiO1Mu2YEO9q6ZMD7WAV1ZMD7T80B6zuooHibhgYkHZVX7wTBGN7
+	 1UPA4L0NfIih3Z67wQifYDOj9CYdtBU7rnPYeWVQ/xH4901/96Gz6sMbRen3pbxCybtdB
+	 UaI311mIvJGqLbiTKdGevYvVN/TmjKz5EJ0F2CZbLp7u1MfwZsUmyLlN/z8ehXIw3wCAi
+	 h1hHDWW4ZpG8sF4uLYHFeL4iHFa/HJR4valSNgh1TArNkux+zYG8uvzSFQMjZBJGlSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="00/SCY++";
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=F9I4vzDF;
+	arc=none smtp.remote-ip=160.30.148.34
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA3AE606A693
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 13:35:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA3AE606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CF63606A31A;
+	Thu, 24 Dec 2026 13:38:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CF63606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=00/SCY++
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5d60183f9so2673279c88.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 05:35:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798119340; x=1798724140; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=91FCSldoMWW9XB5c/F7UxHi2/9NzDOImLAfapE6gOYs=;
-        b=00/SCY++PtGk3pbhwDSBHrFEVpINJFQFKnatVDgonJf9zwjpkwuG8uCQxoGP9yWn39
-         Tq/gafmdHr0bxxxUj1DXgGqaho6qUCRohURPhw+BaKvZqudBVRajMWC+r2HsImFa2cqC
-         +/XRw5ffx03CLMDSiP6fvElzmi59RxlcUyHY9oHvdJRtV99nqlUQJfNs9m+LQ+ZdKnl1
-         nO5B7tqbz3OUdPWnwzs+1Fe3D8pEXFQdYxYOfVqpKcUVRxSpHJD8TDfucY4s5RRsOUm6
-         knDu9fLzxpkkjdlhr2nOaIZupgqZ9aSjcp17Y+i8eIaQJ28fhUVu2OvmAWFX8CXrbD9V
-         mTyg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798119340; x=1798724140;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=91FCSldoMWW9XB5c/F7UxHi2/9NzDOImLAfapE6gOYs=;
-        b=aaQuJ1VuzPVSKUDJaWD3lHUTUtRTPPUZiOasWjlH8ezxM+38v7LjhHHdJyhrLE+7eI
-         TkvJ4eQFPWiTteXh5pkqdyMmh3Hx7mT0NyQikimiwnCHdBJvEjSV29tDjEc0B4wJPTK5
-         KUErvjargsrUZ9V8PaTFTKUcuKjaCdeZkrirI6KpjxRkQRt37U383nnh+wecMs2admVF
-         SmntnoOs8n15MoyFBiF9ayBvNpTABuQyh7B9kyo5PhBF9pBGTx89L9NLvjo/TmO8UWOm
-         k7cq9w8zE5FxYOu5nQiKBp//KnQHWzTei1o5gaCQM8r7U4uMFRLohg4eM5+/sdMX48bA
-         GuVA==
-X-Forwarded-Encrypted: i=1; AL+hErFbT0X2fZcp9y2mJoQZpKshn+5cyb0WLV/GhzvvQyhQcxHnmy0ZJT0+/gBldu2q+D3HF+ve/tJNH4H+Oc8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG9uiAFJfxMtqiYP9POJm/KVQKjUgPc+A/ucCLUkQ7qHESswp8u
-	76XE95aYU0Tgcezoev8l7Uv9YhFJHn+/JSuPZjnULA4RrPAIYcbCiko9
-X-Gm-Gg: AZFdTZddRuTBM4wuIDWIGLD+kwb0ucHhvRGKy7XjrjYoUvk5wSdwYCDj9GFlxPg6vKH
-	cFMclTL61FSh5mBuIbRHMsBg2GRxYAOCQhUMlPbTQi0euiIBunyy4TJ9lSqAOnt6ZLoa7PrVext
-	FOPGzMxUjbXTF+tTrjM5/VIjzMQfWfumFEcJkzBYFPs7zIBTpSJ5jbNRwqfrkw8JeQsMdlfgXoi
-	UmfgzuYS/YSsDrzsnrgeyidnsKAQv6O7B4y/oRK74JT/2M9Fp1R/V0loVfrMvpuOEFhY7lYejKI
-	5nfn6kYbq0GKlrrkX8c7gefdWK9mW2ALFC7/aYFM9pylDENZtTfd48oxl3KkAks2XFo84LBqhQn
-	Dhz5VWCH87JYhsaeAfkj0fEj9/J6a7d4injDRT/0LGJtaSl7p6O0hp6o1TlB+GCJUysIwVjzdeo
-	KXBN10+zlcBKgcq+nAH8JeoxGXVXbmBhpO0IbITyjro8xlFzwPisNuN3W+kB3+PAbs+FEi/tZs5
-	bzPgt8/AWb8Q6+utKfO5TEuu4Qz76IBKpr+0bGZWZlCeOsK93ZpvO6vnpWi4DxHbwHFmIRs46tu
-	9SzHVp0oLir1R95hT+2WdUuQE6JG0kz6KXNPUGNf8q27nQ==
-X-Received: by 2002:a05:701a:cb94:20b0:1b6:2c3a:ad13 with SMTP id a92af1059eb24-1c9b7f9cef6mr8404271c88.12.1798119339877;
-        Thu, 24 Dec 2026 05:35:39 -0800 (PST)
-Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm48603738c88.12.2026.12.24.05.35.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 05:35:39 -0800 (PST)
-From: Cong Nguyen <congnt264@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] tracing/kprobe: Remove stale TODO about module init functions
-Date: Thu, 24 Dec 2026 20:35:30 +0700
-Message-Id: <20261224133530.1386156-2-congnt264@gmail.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261224133530.1386156-1-congnt264@gmail.com>
-References: <20261224133530.1386156-1-congnt264@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=F9I4vzDF
+Received: from mxct.zte.com.cn (unknown [192.168.251.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jw91L4Qpfz5BNRf;
+	Thu, 24 Dec 2026 21:38:30 +0800 (CST)
+Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jw91B4y5Rz5B1Ks;
+	Thu, 24 Dec 2026 21:38:22 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1798119502;
+	bh=Q+J3hGG8JrWc/x0L45MbRojN/hfY+1GdOjEQoYwcYcQ=;
+	h=Date:From:To:Cc:Subject;
+	b=F9I4vzDFxid3DAII+Auk1qxeW9waWXJTYymaeiyV26Ip/ZfMkKlGPj+b5LKCN1RQT
+	 F+V35Ww+uJulLog1N37mIiHYeMrDDQZdmIZIt+rWuX0H5bX6HyeuyOaMAMS4Rl/lST
+	 KU+ScoffsbD35qt/V/FJHjzuGk3hs5x1T20B9KdOPd1tajFG+joYDf947tu4alU81Z
+	 4BQUHrky8kMuxQB69qVePTW+wXAdM6iT9agSRifMWOGzfduANpMBiyjxpVJKwB37Z0
+	 5eBC1+dYQVHurnGVM2cIT78edTSVdELeCRa1fiI0rzvdm5SK21Xpm2SqW+ZKKOR21L
+	 O4Mn050j2Z8yg==
+Received: from xaxapp01.zte.com.cn ([10.88.99.176])
+	by mse-fl1.zte.com.cn with SMTP id 6BODcDwM026262;
+	Thu, 24 Dec 2026 21:38:13 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp04[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Thu, 24 Dec 2026 21:38:16 +0800 (CST)
+X-Zmail-TransId: 2afb6b2d2048d6f-68389
+X-Mailer: Zmail v1.0
+Message-ID: <202612242138164953SuiYPW1U1chMbOw0THL5@zte.com.cn>
+Date: Thu, 24 Dec 2026 21:38:16 +0800 (CST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,31 +75,101 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <kbusch@kernel.org>, <axboe@kernel.dk>, <hch@lst.de>, <sagi@grimberg.me>,
+        <linux-nvme@lists.infradead.org>
+Cc: <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
+Subject: =?UTF-8?B?W1BBVENIIHYyXSBudm1ldDogY29tcGFyZSB0aGUgZnVsbCBuYW1lIHdoZW4gcmVqZWN0aW5nIGEgZHVwbGljYXRlIGRpc2NvdmVyeSBOUU4=?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl1.zte.com.cn 6BODcDwM026262
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 192.168.251.13 unknown Thu, 24 Dec 2026 21:38:30 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B2D2056.000/4jw91L4Qpfz5BNRf
 
-A kprobe event on a module __init function already works. The module
-notifier registers the probe at MODULE_STATE_COMING, when
-check_kprobe_address_safe() still accepts the init text. The previous
-patch adds a selftest for it. Remove the TODO.
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+nvmet_root_discovery_nqn_store() refuses a discovery NQN that collides
+with an existing subsystem name, but it compares only the first len
+characters of the subsystem name.  A subsystem whose NQN extends the
+requested discovery NQN - for example "nqn.2026-01.com.example:storage"
+when "nqn.2026-01.com.example" is written - is taken for a duplicate and
+the write fails with -EINVAL, although the two names differ.
+
+The check also compares against config_item_name(), which keeps the full
+configfs name, instead of the subsystem NQN stored in nvmet_subsys.
+nvmet_subsys_alloc() keeps at most NVMF_NQN_SIZE bytes while configfs
+accepts names up to NAME_MAX, and discovery_nqn accepts up to
+NVMF_NQN_FIELD_LEN - 1 bytes.  This allows a discovery NQN to slip past
+the duplicate check and still match the same subsystem in
+nvmet_find_get_subsys(), which compares NVMF_NQN_SIZE bytes.
+
+Limit the discovery NQN to NVMF_NQN_SIZE - 1 bytes, the same limit the
+host enforces, and compare it against subsys->subsysnqn with strcmp().
+
+Fixes: 95409e277d83 ("nvmet: implement unique discovery NQN")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 ---
- kernel/trace/trace_kprobe.c | 1 -
- 1 file changed, 1 deletion(-)
+Changes in v2:
+- Compare the new NQN against the subsystem's stored NQN instead of the
+  untruncated configfs item name, and reject discovery NQNs of
+  NVMF_NQN_SIZE bytes or more.
+- Use strcmp() now that both strings are bounded.
 
-diff --git a/kernel/trace/trace_kprobe.c b/kernel/trace/trace_kprobe.c
-index da80ccd0182a..708082050b15 100644
---- a/kernel/trace/trace_kprobe.c
-+++ b/kernel/trace/trace_kprobe.c
-@@ -972,7 +972,6 @@ static int trace_kprobe_create_internal(int argc, const char *argv[],
- 			}
- 		}
+v1: https://lore.kernel.org/all/20261223164257850FhrlfCb2VnEF7xYHWfQuv@zte.com.cn/
+
+Tested on 7.4.0-next-20261221 (QEMU/TCG guest) with nvmet configfs.
+Writing nqn.2026-01.com.example to the discovery_nqn attribute while a
+nqn.2026-01.com.example:storage subsystem exists is no longer rejected.
+The same guest also exercised an existing subsystem NQN, a 240-byte
+subsystem name (stored as its 223-byte prefix), and the NQN length limit:
+
+                            unpatched              patched
+  prefix of subsystem NQN   -EINVAL (rc=-22)       success (rc=23)
+  same subsystem NQN        -EINVAL (rc=-22)       -EINVAL (rc=-22)
+  222-byte discovery NQN    success (rc=222)       success (rc=222)
+  223-byte discovery NQN    success (rc=223)       -EINVAL (rc=-22)
+  224-byte shadow NQN       success (rc=224)       -EINVAL (rc=-22)
+  222-byte prefix of long   -EINVAL (rc=-22)       success (rc=222)
+
+Only the configfs discovery_nqn store is exercised; no transport is
+involved.
+
+ drivers/nvme/target/configfs.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
+index a276d0b849c7..86adb9f5e147 100644
+--- a/drivers/nvme/target/configfs.c
++++ b/drivers/nvme/target/configfs.c
+@@ -2475,7 +2475,7 @@ static ssize_t nvmet_root_discovery_nqn_store(struct config_item *item,
+ 	size_t len;
  
--		/* TODO: support .init module functions */
- 		ret = traceprobe_split_symbol_offset(symbol, &offset);
- 		if (ret || offset < 0 || offset > UINT_MAX) {
- 			trace_probe_log_err(0, BAD_PROBE_ADDR);
--- 
-2.25.1
+ 	len = strcspn(page, "\n");
+-	if (!len || len > NVMF_NQN_FIELD_LEN - 1)
++	if (!len || len >= NVMF_NQN_SIZE)
+ 		return -EINVAL;
+ 
+ 	new_nqn = kstrndup(page, len, GFP_KERNEL);
+@@ -2486,9 +2486,10 @@ static ssize_t nvmet_root_discovery_nqn_store(struct config_item *item,
+ 	list_for_each(entry, &nvmet_subsystems_group.cg_children) {
+ 		struct config_item *item =
+ 			container_of(entry, struct config_item, ci_entry);
++		struct nvmet_subsys *subsys = to_subsys(item);
+ 
+-		if (!strncmp(config_item_name(item), page, len)) {
+-			pr_err("duplicate NQN %s\n", config_item_name(item));
++		if (!strcmp(subsys->subsysnqn, new_nqn)) {
++			pr_err("duplicate NQN %s\n", subsys->subsysnqn);
+ 			up_write(&nvmet_config_sem);
+ 			kfree(new_nqn);
+ 			return -EINVAL;
 
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+-- 
+2.27.0
