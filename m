@@ -1,88 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798080350;
-	b=duuGMKNF1rujIfkYFsbEnRgEa6v5td26UMY+a/pHI6Mn1hhq/CZhIkzdZ3+dFq+zPB1p
-	 qg46t08KxqpMm3vY42PWLrfQsYOGFajWzH64kjW69GGRwqK+vNk+Su/Tws7oS89UJeMDk
-	 eSd8C0OHfhYg3PYPZ6wUklru/rqJlylb0TeAbGEFQH1F9SzrSxXp9lPBA50KkAfB8T76e
-	 DYwzMdzTaw8W36/PkSrR7H7ORzMGT6fQIIk6IdT+09twSAkV4KkNNug03xOGL2ZleUz+6
-	 TxPmUldG4wk1ZA/WD6bZCZchkqMAE1HX93Tg8z4/7WdWVy0EqjFeKSup+q4QvpxRCow==
+	t=1798080523;
+	b=3XiSqn2Xy+4ZeybQzPzTJZqSa9uorLTK5OC6J1jWSH+EXJxqYdJEODvL8kjO+fXgwlm7
+	 23aHPitZQqlpGjyLeU3SBGFcSMX31T0BP+HlAIuNNxYXV1TAMYTEQF3tE5bdoub1nJFVj
+	 LPIsItqpCl0RBuHFxFzeMzB+j11h/wZ8zlUOA+ldl9/llrkw8CraRvmgIyj8NEWSI9wmi
+	 jKbWyNSu/kYwAUvCdAK/LczZVTRes9oVy0Tcv9gNFcxrbYB70w5ARukwRiI7qDmkianGM
+	 A1DqEuT7cLj/Fzjk/FHoA6B5kOYEPLWGMEIpDSbUe3RTytFiQ3pJfh2iwXkRK8CiJIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798080350;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=YCvkp9Dng/4OxMNemjhuUPJaG5YBYnH0aBLGaWfv1HY=;
-	b=1gstmgz++lhUAMTY6G4U4ziKuYWVu0xTHasl+GH8tYtRqimxAwCIjhHIBH4g4aAhXSD5
-	 G0zUDEGIQj0ImnZ9ud/tgGG8smAE/upUUZa3Vl3QTaeMKGlLQla6VNBbxenOrgFuHpz0X
-	 7at1nob4ESgCAhnkHsfqCpDzBe256oYKzdzJ57XHvI3TFrnfz1zPlwG37XFGcykK8LCEc
-	 b4hsJCaN3+h3oIna7s4/9riNJmLjNHP/9L2/tLS5gCtwn8H3wrKlUPJlpBzSyhOG/1dU7
-	 z1m2YsIqn8GSJIyD5BsXt5LB+TwyQWUUsQueXq9XlvcC9P4sPU8OATQOpT7C4kP+7cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798080523;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=iSL1wRR5mTGglB42gs2D45re3Blm8P0cKnCxYXo/KF4=;
+	b=XL7663Y40XO7jjzMBYR0dynwoGUCHj+2HKCRFRVRZBFuibkxVEyIS0e7K6iUrX2nFFpq
+	 hsHqxlJ4UBiW01B4I3EZKqaw4WaQLS6f5a49u46oGLnZjl9cxRs/uh4HMVbz/G3e2bgO5
+	 zR7m6yQSPh9URs7rs1aCs7b/Z6PexF8bLrJD8c0d71V808vNnVsBKmDYOyDef5CVNqQs2
+	 Ww55qqNQm5o6tNS4rG7aHJpO99N60HQSWrM+3tQigj+3pS3MThFXZ1M3KPWVrFBgiYgr7
+	 gPiEkulrmirJvBEbBwgwLnMSS9Ns9RQCyGg2bUdwKpnfyuHPIfaobXPsgaTGJKZ+TXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=H2UZMGCb;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.69
+Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2556F606A333
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 02:45:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2556F606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=H2UZMGCb
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bdc46187d0so16663205e9.3
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 18:45:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798080347; x=1798685147; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YCvkp9Dng/4OxMNemjhuUPJaG5YBYnH0aBLGaWfv1HY=;
-        b=H2UZMGCb8+G5opdhvge2ycAZooHaH0ejdMhISU8Y7EhddJT0aLCaGIhOu4zpzUB26q
-         1JTFy44SMAbgWdMVajgSAowjPi1M3DUw/jHy21ldBpL6L7EwF4T+nJ1+z36dROEvAInP
-         34w2L9/RS+fVPW0rv2pwkVyVR/znGGocruIEXFD4IdwC1UuaJeGwHE8MH+nGjByu4+If
-         X30EXK6iu5SR8JGeGtbm6Wg4FRohHT1AiGg0T73gJCdGGHst5LYd/IxUrlgZY4xqTIjx
-         qCHlpmYNaH4XBWt3lyaByKMQbHzxnExWwq8fWJ3ar/gTKMhQhnbEsqtd7jOjdk313cmN
-         CCog==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A707E606A337
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 02:48:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A707E606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-86680491f52so2264362a34.0
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 18:48:42 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798080347; x=1798685147;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YCvkp9Dng/4OxMNemjhuUPJaG5YBYnH0aBLGaWfv1HY=;
-        b=tAd7j5/xc3DGfIj7EMwOL5+uCZ7ASyq51GxfMDJ6g4mh5b4eCQo/J5az9X751dYGGj
-         inQ5jEUJpT4t4jSPWDSC/46QwFBMXy3tHTskEt2EvyEfoFnIbqS1sraUsDh92wfeVgvB
-         cc+O+L5mavAVafH6vgjbTv5lOZPqa1supG1WWk2O1GaiIZ2zEHwqfj6GD1XXmKjVRnnJ
-         iQq4u27OvSeStzlly2IppzR6sB25yD/o9Fb0fcOe7nfLCd7EkMB7bxgHom3gB3qlbpXG
-         p4Fq8oBBgY9O1BxorSBAcMKaMS0JFW0CkEcaH9gh2KCqbtQTBchI64SKaI4jhdmtql84
-         JY5w==
-X-Forwarded-Encrypted: i=1; AL+hErE4+XFkUhdW1jCgZ2RIH4tC8wmD74ZGaGNcP0Dim7a8xl8f5m7IHrL/HS4PYj8z5t7wOtWmb/DEJeGN9HA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEf29OxK5BtOCOPNnHsad+rIKqwoHVXHDNWqY64RgSOt4OHwzkj
-	reh8WfwG0t/dm95EKJphiGq2yxTreqRZmVHRL1v96cxuD/1oiXI8uCeykvFhbfiXNA8=
-X-Gm-Gg: AZFdTZcQhvzqyYiaY3WyZND4KYDGgx7KcoMIKFPH5t8ZoCX3g4zQLdEzlql6+evY6DT
-	fb1brQo/RUN6k/XTfvGNsIF6gyeVpIz45yGKcb2V8OFrGumDdSpGeBv0GsTcntTSBDwdNu+vR9a
-	CbhnV4KUitoAjr7R6bPuIkNjRPJsXblm2JEifiO6L3p94mC2Q8YJR7aEiqDt8I47L9gHMI6PpqA
-	KbR9GxtTykOmeXCg8baEUOcioaFi6npnmULnbWGBNIyBe9RXzKTKPRDMsFHK6CgNmKYEDgBmrg4
-	s5usS3JDjP3mEimJkhu1M0OHH9ortlu9kLTmrRWnRFMqNIpR09NjPEcm7xcxOFrre0+3TPZuAFc
-	iHH4iPVch/EEbgK8/MkAVmcO/oHtbh/EAOmWXr9/bNPuothPDhGoNezdN5MKCuYOWHmMFZRZnmQ
-	pMvB/6UhXkaPLpIcVvUaJcoCjoy4V0YDY8njC5j0UeUWltBNUZs4+vw8qYt9B3SY8aqgOfeihAh
-	mD4P4mjGNcYCJDME4pHGnC+Y9ih/jndsH9IamGfh2wRKzJ28Phq0o5tf/o+CHbekuBVflgjecdK
-	YA+Ym3B+ou7fW0oLXF7kgOSbO96aAAKh6YRvwh+nfCgQaZEPf+AgMbUNFIFujtv7MaxA+HKbxLB
-	+siun3sLpQGDAx5qdQH5vqNWIbiQqYXH0EA==
-X-Received: by 2002:a05:600c:3b9d:b0:4bd:ca55:7184 with SMTP id 5b1f17b1804b1-4bdcf85be56mr128917255e9.3.1798080347425;
-        Wed, 23 Dec 2026 18:45:47 -0800 (PST)
-Received: from [192.168.1.5] ([112.22.250.236])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb830e7970sm18839047a91.15.2026.12.23.18.45.41
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 23 Dec 2026 18:45:45 -0800 (PST)
-Message-ID: <9543b260-7631-44cc-83a4-0301a720f0d3@clyso.com>
-Date: Thu, 24 Dec 2026 03:43:27 +0100
+        d=1e100.net; s=20260707; t=1798080521; x=1798685321;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=iSL1wRR5mTGglB42gs2D45re3Blm8P0cKnCxYXo/KF4=;
+        b=ZEX92OSvT1EEb22jEVHmqhR+ZwlcVhj0G+Ttm4gA3osye0TkxWuu385r8UGhPdKvbH
+         FOhpFlKMd8oUotX2Cb7hS8yK1NTioNh8Ey6Oaxv7HtdtUmNR8PVsOnQQK567h+04ajhx
+         IDAtiCNiXC/lGMDIgb+Wu4zf3+91i5e/BsOqvT+jOx5qFRWC9GTMsZNE2MXl3ymwzxEh
+         yULa14k+kVZVgmWg3Jm1gDkFxITRrtJqyFff4Rv2F2/UQRoJleuh8vY7PjNxb/SkU+7n
+         CKTrrX3hue9VlEfOesCxxA7qsr52Lk44gqnreNxLrY9sBcwS8SHoFijo5U9sM6JmeZ1s
+         rYQg==
+X-Forwarded-Encrypted: i=1; AL+hErENslJInHq8BiMYvlXFyG+fxJRLj66KsK2fxiLuBfcXpL8InBqjdMEWJaqJiRBuFv3Ix2It7fk2h/SW4Sw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdQ/tGdKML6shlvY3QAcYEXeOiVbdfbdAyPY6KZc3DrAplzSsx
+	FaXeshKTMf7Sn26vcuZJR7ypPhQDAn83PP6AOp9hfKA8pLZtp2i9pdkQ1HrU3fFVR/IGDArHImt
+	bRj8W0XzUQHEh7+p21A1KMhAAj3/RyUgB4uY2GgdZo0vFcgRIDraJX/mCVYU=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,68 +58,163 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/4] ceph: support RWF_DONTCACHE
-To: Max Kellermann <max.kellermann@ionos.com>, idryomov@gmail.com,
- amarkuze@redhat.com, ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261221131950.787808-1-max.kellermann@ionos.com>
- <20261221131950.787808-3-max.kellermann@ionos.com>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20261221131950.787808-3-max.kellermann@ionos.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-Received: by 2002:a05:6808:c137:b0:586:85aa:f250 with SMTP id
+ 5614622812f47-5899cabccd6mr6844088b6e.30.1798080521731; Wed, 23 Dec 2026
+ 18:48:41 -0800 (PST)
+Date: Wed, 23 Dec 2026 18:48:41 -0800
+In-Reply-To: <6b2c6891.730ae3bf.1c51ce.003a.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2c8809.649a30c8.2d8e6e.0529.GAE@google.com>
+Subject: Re: [syzbot] [wireless?] WARNING in mac80211_hwsim_tx (3)
+From: syzbot <syzbot+aff609de9ebd785bf4b2@syzkaller.appspotmail.com>
+To: johannes.berg@intel.com, johannes@sipsolutions.net, 
+	linux-kernel@vger.kernel.org, linux-wireless@vger.kernel.org, nbd@nbd.name, 
+	netdev@vger.kernel.org, ryder.lee@mediatek.com, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-Max,
+syzbot has found a reproducer for the following issue on:
 
-On 12/21/26 2:19 PM, Max Kellermann wrote:
-> Similar to commit 902893e39076 ("NFS: Enable use of the RWF_DONTCACHE
-> flag on the NFS client").
-> 
-> Set FOP_DONTCACHE on ceph_file_fops so the VFS accepts RWF_DONTCACHE
-> for files on Ceph.  netfs_write_begin() gets dropbehind folios for
-> such writes now, and so does ceph_write_begin_noread(), which gets the
-> folio of a lazy I/O write itself, with write_begin_get_folio().
-> 
+HEAD commit:    c4a6ad67fcaf Merge tag 'perf-tools-for-v7.5-2026-12-21' of..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=11749773580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=8b2efacf5ef9ffd2
+dashboard link: https://syzkaller.appspot.com/bug?extid=aff609de9ebd785bf4b2
+compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+userspace arch: i386
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=13eb48ed580000
 
-[...]
+The issue was bisected by AI to:
 
-> diff --git a/fs/ceph/file.c b/fs/ceph/file.c
-> index b3e6da844762..cf7fc4e9d954 100644
-> --- a/fs/ceph/file.c
-> +++ b/fs/ceph/file.c
-> @@ -3364,4 +3364,5 @@ const struct file_operations ceph_file_fops = {
->   	.compat_ioctl = compat_ptr_ioctl,
->   	.fallocate	= ceph_fallocate,
->   	.copy_file_range = ceph_copy_file_range,
-> +	.fop_flags = FOP_DONTCACHE,
+commit d5edb9ae8d568745f893c5c5fa3837d85311b131
+Author: Felix Fietkau <nbd@nbd.name>
+Date:   Tue Mar 14 09:59:53 2023 +0000
 
- > @@ -3364,4 +3364,5 @@ const struct file_operations ceph_file_fops = {
- >  	.compat_ioctl = compat_ptr_ioctl,
- >  	.fallocate	= ceph_fallocate,
- >  	.copy_file_range = ceph_copy_file_range,
- > +	.fop_flags = FOP_DONTCACHE,
- >  };
+    wifi: mac80211: mesh fast xmit support
 
-This enables RWF_DONTCACHE for reads as well, but with "fsc" most of the
-pages read are not dropped.  After reading an uncached 16M file with
-preadv2(RWF_DONTCACHE), whole series applied, the page cache still has:
+reasoning:      https://syzkaller.appspot.com/ai_job?id=cd3c5066-8075-42be-96fa-581cb90a7276
 
-   without fsc:     0 of 4096 pages
-   with fsc:     2560 of 4096 pages (2816 in some runs)
+AI-generated root cause summary:
+On mac80211 drivers that implement legacy .sta_add/.sta_remove callbacks instead
+of .sta_state (such as non-MLO mac80211_hwsim), a mesh peer station added
+without NL80211_STA_FLAG_AUTHENTICATED remains in IEEE80211_STA_NONE with
+sta->uploaded == false and uninitialized sta->sta.drv_priv (sp->magic == 0).
+Such a station can still be installed as an active mesh path's next_hop via
+NL80211_CMD_NEW_MPATH/SET_MPATH (mesh_path_fix_nexthop()), and
+mesh_fast_tx_cache() caches the path without checking sta->uploaded or
+WLAN_STA_AUTHORIZED (unlike ieee80211_check_fast_xmit()). On subsequent frames,
+ieee80211_mesh_xmit_fast() calls __ieee80211_xmit_fast() with this unuploaded
+sta; ieee80211_queue_skb() returns false because ieee80211_get_txq() rejects
+!sta->uploaded, causing execution to fall through to ieee80211_tx_frags().
+Unlike __ieee80211_tx(), ieee80211_tx_frags() does not clear control.sta when
+!sta->uploaded, so it passes the unuploaded station directly to drv_tx(),
+triggering WARN_ON(sp->magic != HWSIM_STA_MAGIC) in mac80211_hwsim_tx().
 
-They are still there 4 seconds later.  The data is also copied to
-fscache, which 4/4 avoids only for writes.
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=aff609de9ebd785bf4b2
 
-The data is correct, but the flag doesn't do its job here, and it is this
-patch that enables it for reads.  Please fix this in the series: with
-"fsc", RWF_DONTCACHE reads should not leave their pages in the page
-cache either.
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+aff609de9ebd785bf4b2@syzkaller.appspotmail.com
 
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: d5edb9ae8d56 ("wifi: mac80211: mesh fast xmit support")
 
-Thanks
-- Xiubo
-
->   };
-
-
+------------[ cut here ]------------
+sp->magic != HWSIM_STA_MAGIC
+WARNING: drivers/net/wireless/virtual/mac80211_hwsim_main.c:258 at hwsim_check_sta_magic drivers/net/wireless/virtual/mac80211_hwsim_main.c:258 [inline], CPU#2: syz-executor171/6109
+WARNING: drivers/net/wireless/virtual/mac80211_hwsim_main.c:258 at hwsim_check_sta_magic drivers/net/wireless/virtual/mac80211_hwsim_main.c:255 [inline], CPU#2: syz-executor171/6109
+WARNING: drivers/net/wireless/virtual/mac80211_hwsim_main.c:258 at mac80211_hwsim_tx+0x1f18/0x2a20 drivers/net/wireless/virtual/mac80211_hwsim_main.c:2262, CPU#2: syz-executor171/6109
+Modules linked in:
+CPU: 2 UID: 0 PID: 6109 Comm: syz-executor171 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+RIP: 0010:hwsim_check_sta_magic drivers/net/wireless/virtual/mac80211_hwsim_main.c:258 [inline]
+RIP: 0010:hwsim_check_sta_magic drivers/net/wireless/virtual/mac80211_hwsim_main.c:255 [inline]
+RIP: 0010:mac80211_hwsim_tx+0x1f18/0x2a20 drivers/net/wireless/virtual/mac80211_hwsim_main.c:2262
+Code: b6 58 1b 89 de e8 58 e9 7c fa 84 db 0f 85 e5 ee ff ff e8 3b ef 7c fa c7 44 24 38 0f 00 00 00 e9 0c ff ff ff e8 29 ef 7c fa 90 <0f> 0b 90 e9 7b e5 ff ff 48 8b 44 24 10 48 05 88 04 00 00 48 89 44
+RSP: 0018:ffffc900031bef58 EFLAGS: 00010293
+RAX: 0000000000000000 RBX: 0000000000000000 RCX: 0000000000000201
+RDX: ffff888025d90000 RSI: ffffffff87924b8f RDI: 0000000000000005
+RBP: ffff88804e09ad58 R08: 000000006d537749 R09: 0000000000000000
+R10: 0000000000000001 R11: 0000000000000000 R12: 0000000000000000
+R13: ffffc900031bf110 R14: ffff88806c982d80 R15: ffff88804c60adc0
+FS:  0000000000000000(0000) GS:ffff88809519e000(0063) knlGS:000000005676b3c0
+CS:  0010 DS: 002b ES: 002b CR0: 0000000080050033
+CR2: 00000000ff870000 CR3: 00000000692b9000 CR4: 0000000000352ef0
+Call Trace:
+ <TASK>
+ drv_tx net/mac80211/driver-ops.h:38 [inline]
+ ieee80211_tx_frags+0x5c9/0xa70 net/mac80211/tx.c:1810
+ __ieee80211_xmit_fast+0x834/0x2b70 net/mac80211/tx.c:3896
+ ieee80211_mesh_xmit_fast+0xbc1/0x1260 net/mac80211/mesh.c:824
+ __ieee80211_subif_start_xmit+0xb36/0x16a0 net/mac80211/tx.c:4484
+ ieee80211_subif_start_xmit+0xf8/0x7c0 net/mac80211/tx.c:4741
+ __netdev_start_xmit include/linux/netdevice.h:5501 [inline]
+ netdev_start_xmit include/linux/netdevice.h:5510 [inline]
+ xmit_one net/core/dev.c:4078 [inline]
+ dev_hard_start_xmit+0x121/0x760 net/core/dev.c:4094
+ __dev_queue_xmit+0x1bef/0x48d0 net/core/dev.c:5114
+ dev_queue_xmit include/linux/netdevice.h:3502 [inline]
+ packet_xmit+0x24b/0x320 net/packet/af_packet.c:277
+ packet_snd net/packet/af_packet.c:3176 [inline]
+ packet_sendmsg+0x32f4/0x5020 net/packet/af_packet.c:3208
+ sock_sendmsg_nosec net/socket.c:798 [inline]
+ __sock_sendmsg net/socket.c:816 [inline]
+ sock_write_iter+0x560/0x5d0 net/socket.c:1267
+ new_sync_write fs/read_write.c:580 [inline]
+ vfs_write+0x6af/0x1040 fs/read_write.c:672
+ ksys_write+0x1f8/0x250 fs/read_write.c:724
+ do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
+ __do_fast_syscall_32+0x14d/0x8e0 arch/x86/entry/syscall_32.c:286
+ do_fast_syscall_32+0x32/0x70 arch/x86/entry/syscall_32.c:311
+ entry_SYSENTER_compat_after_hwframe+0x84/0x8e
+RIP: 0023:0xf7ec4fbc
+Code: d2 74 05 c1 e8 0c 89 02 8b 5d fc 31 c0 c9 c3 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 0f 1f 00 51 52 55 89 e5 0f 34 cd 80 <5d> 5a 59 c3 90 2e 8d b4 26 00 00 00 00 8d b4 26 00 00 00 00 58 b8
+RSP: 002b:00000000ff8737e0 EFLAGS: 00000246 ORIG_RAX: 0000000000000004
+RAX: ffffffffffffffda RBX: 0000000000000004 RCX: 00000000ff87392c
+RDX: 0000000000000040 RSI: 0000000000000000 RDI: 0000000000000000
+RBP: 0000000000000000 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000000000
+ </TASK>
+----------------
+Code disassembly (best guess):
+   0:	d2 74 05 c1          	shlb   %cl,-0x3f(%rbp,%rax,1)
+   4:	e8 0c 89 02 8b       	call   0x8b028915
+   9:	5d                   	pop    %rbp
+   a:	fc                   	cld
+   b:	31 c0                	xor    %eax,%eax
+   d:	c9                   	leave
+   e:	c3                   	ret
+   f:	90                   	nop
+  10:	90                   	nop
+  11:	90                   	nop
+  12:	90                   	nop
+  13:	90                   	nop
+  14:	90                   	nop
+  15:	90                   	nop
+  16:	90                   	nop
+  17:	90                   	nop
+  18:	90                   	nop
+  19:	90                   	nop
+  1a:	90                   	nop
+  1b:	90                   	nop
+  1c:	90                   	nop
+  1d:	90                   	nop
+  1e:	0f 1f 00             	nopl   (%rax)
+  21:	51                   	push   %rcx
+  22:	52                   	push   %rdx
+  23:	55                   	push   %rbp
+  24:	89 e5                	mov    %esp,%ebp
+  26:	0f 34                	sysenter
+  28:	cd 80                	int    $0x80
+* 2a:	5d                   	pop    %rbp <-- trapping instruction
+  2b:	5a                   	pop    %rdx
+  2c:	59                   	pop    %rcx
+  2d:	c3                   	ret
+  2e:	90                   	nop
+  2f:	2e 8d b4 26 00 00 00 	cs lea 0x0(%rsi,%riz,1),%esi
+  36:	00
+  37:	8d b4 26 00 00 00 00 	lea    0x0(%rsi,%riz,1),%esi
+  3e:	58                   	pop    %rax
+  3f:	b8                   	.byte 0xb8
