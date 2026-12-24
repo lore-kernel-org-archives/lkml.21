@@ -1,79 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798087999;
-	b=qLBoqAKSP3RFLo+Bot5GwhREls7ZP6xdyn92rrXmHMLGJn220yhWvuoZlKfvpP3IEeKd
-	 VS8R8sMYMUUxk/iUrHi6rOFG6Lx5wgZyZHmzU/VNsi+B60xcuAiknHQ5a3E9DsfIGw9va
-	 WAOpD6BkrXjNMZidWBd/Xpbj7CFu3yRFaj+JfyWVWDMWiiESffiWei22O3CXVtD1wzMgn
-	 2NCJv5l0m1OknFEiCikxpmZWAVnreJVnL+AF8lKOeZkaIvJoUNDZlifh/r5QH72RFOItD
-	 42mApHsrCQfCz5HaZbMNxRcw3qO3bxOYlfxW3hdbP9sXZakMgeFJDw+FL57iYOgn5OA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798087999;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=31QwC807BYDfq6SExVgDFMvc4Ml7SHzW9QWzcKTH+1E=;
-	b=vq0leAne8yuPFc4Zbzyy0ltLIXYO/7CEZfCleipNd/1Nf6OqXjwBlJBoGJkLSgp12qfV
-	 woG0RMx9vmMDtYm6QjuW5LJLEJwj3y91fEkJbz3FZbGm3ikNC6sFa/T1N3zmla0Eo+e+q
-	 4h6PFaMPukpO/DpxwDQstBCM/QP1ME1xjqW1s1gSdACXRHa3bB6uhYATjhPfECcewOsRT
-	 39mKARTfgc1BrdKFU4YyJNZbSU81gbSMkfYFH7LLrJLjNIb0fbsX0dAfJdQEKtUUWgFZL
-	 dFSI2yyoPLkMMMfYUmmMigw0Th/Uds9P+aXmb81Cm96PA05uk7U8A417a0OzD8ryvEQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jMlLssmp;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.109
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798088143;
+	b=2SXYGueEynCyAaVJXQm9b8P6q+hVYhLihjm+XPzD3RvMiQm9Yv43KbYmqjjMNhIZvZEv
+	 Wl8eZJ4F0Y+oPcDrWzOLwCZUHR/r7pNMBf/1SvPhT6654sMvVeHT26NyR3evxzNrbXINd
+	 gkC9MWr654V37R1Bkp8LkJpAYb3ELKNIrHwwHOEOIs2lwhFQ66x5fs0oS2vMOn65a7CIO
+	 XZ+QktH73dP1iY+O152mpPeDKhwBsfPrfJDfVEjaSEDICnvbfMZWBMIIorDggSKQf3raD
+	 UMXirMBp+ps9mzI2sfoLz81ijfhmjNdaZUvbWUC8K3WzjgIlKnkH3Jh5Vkya90GKH2g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798088143;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-ZohoMailClient;
+	bh=Mk3ROoFztQlQii7d/LLuR2D8ZsBtV3hQuoxpVZl6Bmw=;
+	b=PS7zD+BMzMzd86B72U8NwPdRQMf6llcf0ycAZ8gSMMSssvEp+LCepi3XKOWHrA9r5twz
+	 QitOMj9MsMVwWUoJHnvrlA+Senedb0WBphSX5YBWICqU3vPRzNeiV8JqklxZ47LozSOAx
+	 OXn51LzKZWaE7vW8UZBLYj8Glj/odwdQ1d/AW0rDgeRMQLH//yjSibDbfUom8eQRHoqVD
+	 QKDws/Z5INGaxVhKt3Zr6R7H1sWlpVdG/IwWhs0NP8+NAuGzVfx4XKmQDtWLVNJlII4Xu
+	 6DzonHJSJJCCZS7SoeQLkmA5dq0wmh+1mLAYcmxunsOtXdRvSCKUonuXzSQzDcv2evA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bmak.me;
+	spf=pass smtp.mailfrom=bmak.me;
+	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=EiOlvtUO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.109
+Received: from sender6-pp-e109.zoho.com (sender6-pp-e109.zoho.com [165.173.180.109])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E468606A31F;
-	Thu, 24 Dec 2026 04:53:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E468606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D74E2606A31A;
+	Thu, 24 Dec 2026 04:55:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D74E2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jMlLssmp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798088000; x=1829624000;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=31QwC807BYDfq6SExVgDFMvc4Ml7SHzW9QWzcKTH+1E=;
-  b=jMlLssmpwxWjpEzfdaCAVvsTOHBtmUtJEdIbiUwMhPVjK8zuiAVNeaXq
-   eFIhPRmoDEXv3miRdxppK3Luw/jyqNjqtIoe8ib+lBmKqwy+2x+CsAO0E
-   E66j9A7NFt7sjOlI8fVaqvT9p9ICW5Y2wKDSN3SFIwbD+HoU4zEm3cRAv
-   jP7RUi/YoYOP7H3Ae0c8HWq4tRjA3qjSqVwlnD+cgex6ljCsUeVJCuKSi
-   WqvpACHeYOhdRQ+a1GnNNNUeQIDt/STqpHwnV79XfEHKSDKwOcv24k9g+
-   Zwls7iqXSnGOoZqAlPh+LrWhpgqOqa4Br0ndzv1nLAV9D4iVBG0L09vUg
-   w==;
-X-CSE-ConnectionGUID: G1Sw2R+GT7GgDXnN5eWMLg==
-X-CSE-MsgGUID: kw1CGOlLSMeTktlMw6X1vg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7174175"
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="7174175"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 20:53:00 -0800
-X-CSE-ConnectionGUID: TBKl5lOaSO+a67AKdvePGQ==
-X-CSE-MsgGUID: ldi9NNSYRJeZ+k4/lnzopA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="20136947"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa010.fm.intel.com with ESMTP; 23 Dec 2026 20:52:58 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xgaot-000000001hX-1dcF;
-	Thu, 24 Dec 2026 04:52:51 +0000
-Date: Thu, 24 Dec 2026 05:52:50 +0100
-From: kernel test robot <lkp@intel.com>
-To: Ruofan Zhu <zhuzhuzhuzai@gmail.com>, Carlos Maiolino <cem@kernel.org>,
-	linux-xfs@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] xfs: dispatch zoned write completions from the ioend
-Message-ID: <20261224054920.lXOGDTsx-lkp@intel.com>
-References: <20261223170207.76274-1-zhuruofan.zrf@alibaba-inc.com>
+	dkim=pass (1024-bit key, unprotected) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=EiOlvtUO
+ARC-Seal: i=1; a=rsa-sha256; t=1798088138; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=OJK1osBfhDyXdW1Jlcj/BOsHRxfvcz+t+ub9iRzv7R0QCcttwlEu6c12KUjypJVWfa8GhD2Tchi/1Km4mrlhsJCfrTnsqduyGRnj6r3/DBodIAd3qE2jHncUJtbSSZ5/pZdOuxy+Mlk7LHnM2z3pPmnHtfpVbGIweG5STjne9Xo=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798088138; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=Mk3ROoFztQlQii7d/LLuR2D8ZsBtV3hQuoxpVZl6Bmw=; 
+	b=iFfYe5O4bLQuljOQmIRI81+DCGt4Ngi1ckFEEHoruW4gIdZkOvrJLQAvPFLATQPkOoMloVX4T7MNrN8C/njy1KZUZv2eiebL/cnBVdqtMMgGJqh2IheLuXmdLaVpIeXRyotnb7y2KxXejxoMW+c3L9BsYlMSPTigRjJpZo/g3Tg=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=bmak.me;
+	spf=pass  smtp.mailfrom=brian@bmak.me;
+	dmarc=pass header.from=<brian@bmak.me>
+DKIM-Signature: a=rsa-sha256; b=EiOlvtUOKfWK046TxNf4+B7kfzTle56uCWagN6nzy0ebmBCPtdpNCKB05hVjkxMJHlvEomOHghrJMThlOJkV+VO2B44vkDfl7MBRpuuV9GzfmlkL61MZgV3RAY36d4kw+G/SewgtPS60iaWpZxHur5/IhnPbKN5m05klcZzTUMU=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=Mk3ROoFztQlQii7d/LLuR2D8ZsBtV3hQuoxpVZl6Bmw=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798088135255564.7327079664436;
+	Wed, 23 Dec 2026 20:55:35 -0800 (PST)
+From: Brian Mak <brian@bmak.me>
+To: Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>
+Cc: Jiri Slaby <jirislaby@kernel.org>,
+	linux-input@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Brian Mak <brian@bmak.me>,
+	Sashiko <sashiko-bot@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH] HID: core: Keep the device powered while removing a driver
+Date: Wed, 23 Dec 2026 20:55:19 -0800
+Message-ID: <20261224045519.615749-1-brian@bmak.me>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,95 +70,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261223170207.76274-1-zhuruofan.zrf@alibaba-inc.com>
+Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-Hi Ruofan,
+Unbinding the HID driver of a USB device through sysfs, or removing its
+module, can race with runtime suspend of the device. The interface stays
+bound to usbhid, so usb_unbind_interface(), which would resume the
+device, is not called. hid_suspend() can then use memory that
+hid_device_remove() has already freed.
 
-kernel test robot noticed the following build errors:
+Unbinding and binding hid-generic in a loop, while the device suspends
+and resumes, shows this:
 
-[auto build test ERROR on xfs-linux/for-next]
-[also build test ERROR on linus/master v7.4 next-20261221]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+  BUG: KASAN: slab-use-after-free in hidinput_count_leds+0x29b/0x340
+  Read of size 4 at addr ffff88800670a018 by task kworker/u8:0/11
+  ...
+  Workqueue: pm pm_runtime_work
+  Call Trace:
+   ...
+   hidinput_count_leds+0x29b/0x340
+   ...
+   hid_suspend+0xeb/0x600
+   ...
+   usb_suspend_both+0x234/0x9d0
+   ...
+   usb_runtime_suspend+0x37/0xe0
+   ...
+   pm_runtime_work+0xe7/0x120
+  ...
+  Freed by task 41:
+   ...
+   kfree+0x13d/0x550
+   kvfree+0x29/0x30
+   hid_close_report+0xf2/0x480
+   hid_device_remove+0xf3/0x1d0
+   device_remove+0xbd/0x170
+   device_release_driver_internal+0x339/0x520
+   device_driver_detach+0x38/0x50
+   unbind_store+0xdd/0x100
+  ...
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Ruofan-Zhu/xfs-dispatch-zoned-write-completions-from-the-ioend/20261224-010207
-base:   https://git.kernel.org/pub/scm/fs/xfs/xfs-linux.git for-next
-patch link:    https://lore.kernel.org/r/20261223170207.76274-1-zhuruofan.zrf%40alibaba-inc.com
-patch subject: [PATCH] xfs: dispatch zoned write completions from the ioend
-config: sparc-randconfig-2001-20261224 (https://download.01.org/0day-ci/archive/20261224/20261224054920.lXOGDTsx-lkp@intel.com/config)
-compiler: sparc64-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224054920.lXOGDTsx-lkp@intel.com/reproduce)
+In other runs, KASAN instead reports usb_kill_urb(), called from
+hid_suspend(), using an URB that usbhid_stop() has already freed.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261224054920.lXOGDTsx-lkp@intel.com/
+usbhid cannot prevent this on its own, since usbhid_stop() only runs in
+the middle of the removal. Call hid_hw_power() around the whole removal
+in hid_device_remove(). For usbhid, this takes a runtime PM reference on
+the interface. It waits for a suspend that is already running, resumes
+the device if it is suspended, and prevents a new suspend until the
+driver is removed.
 
-All errors (new ones prefixed by >>):
+Fixes: c500c9714011 ("HID: hid, make parsing event driven")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/linux-input/sashiko-outbox-276314@kernel.org/
+Cc: stable@vger.kernel.org
+Signed-off-by: Brian Mak <brian@bmak.me>
+---
+ drivers/hid/hid-core.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-   sparc64-linux-ld: fs/xfs/xfs_ioend.o: in function `xfs_end_ioend_write_zoned':
->> fs/xfs/xfs_ioend.c:175:(.text+0x598): undefined reference to `xfs_zoned_end_io'
->> sparc64-linux-ld: fs/xfs/xfs_ioend.c:192:(.text+0x604): undefined reference to `xfs_open_zone_put'
-   sparc64-linux-ld: fs/xfs/xfs_ioend.c:195:(.text+0x61c): undefined reference to `xfs_open_zone_put'
-
-
-vim +175 fs/xfs/xfs_ioend.c
-
-6b855256eb9e652 Christoph Hellwig 2026-08-11  148  
-6b855256eb9e652 Christoph Hellwig 2026-08-11  149  static void
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  150  xfs_end_ioend_write_zoned(
-6b855256eb9e652 Christoph Hellwig 2026-08-11  151  	struct iomap_ioend	*ioend)
-6b855256eb9e652 Christoph Hellwig 2026-08-11  152  {
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  153  	struct xfs_inode	*ip = XFS_I(ioend->io_inode);
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  154  	struct xfs_open_zone	*oz = ioend->io_private;
-6b855256eb9e652 Christoph Hellwig 2026-08-11  155  	struct iomap_ioend	*tmp;
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  156  	int			error = -EIO;
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  157  
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  158  	ASSERT(!(ioend->io_flags & IOMAP_IOEND_SHARED));
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  159  
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  160  	if (xfs_is_shutdown(ip->i_mount))
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  161  		goto done;
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  162  
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  163  	/*
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  164  	 * Zoned writes update the in-core open zone accounting before I/O
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  165  	 * submission.  A failed write leaves that state inconsistent, so shut
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  166  	 * down the filesystem instead of letting later writers wait forever for
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  167  	 * open zone space to become available.
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  168  	 */
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  169  	error = blk_status_to_errno(ioend->io_bio.bi_status);
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  170  	if (unlikely(error)) {
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  171  		xfs_force_shutdown(ip->i_mount, SHUTDOWN_META_IO_ERROR);
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  172  		goto done;
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  173  	}
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  174  
-0c94f5499d694a9 Christoph Hellwig 2026-09-24 @175  	error = xfs_zoned_end_io(ip, ioend->io_offset, ioend->io_size,
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  176  			ioend->io_sector, oz, NULLFSBLOCK);
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  177  	if (error)
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  178  		goto done;
-6b855256eb9e652 Christoph Hellwig 2026-08-11  179  
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  180  	if (!(ioend->io_flags & IOMAP_IOEND_DIRECT) &&
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  181  	    xfs_ioend_is_append(ioend))
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  182  		error = xfs_setfilesize(ip, ioend->io_offset, ioend->io_size);
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  183  done:
-6b855256eb9e652 Christoph Hellwig 2026-08-11  184  	/*
-90388d46b08ac8d Christoph Hellwig 2026-10-13  185  	 * Put the open zone references for all ioends merged into this one in
-90388d46b08ac8d Christoph Hellwig 2026-10-13  186  	 * addition to the main one they were merged into.  If the submission
-90388d46b08ac8d Christoph Hellwig 2026-10-13  187  	 * failed before xfs_zone_alloc_and_submit got called, there is no open
-90388d46b08ac8d Christoph Hellwig 2026-10-13  188  	 * zone and at least in theory that could also happen for merged ioends.
-6b855256eb9e652 Christoph Hellwig 2026-08-11  189  	 */
-90388d46b08ac8d Christoph Hellwig 2026-10-13  190  	list_for_each_entry(tmp, &ioend->io_list, io_list) {
-90388d46b08ac8d Christoph Hellwig 2026-10-13  191  		if (tmp->io_private)
-6b855256eb9e652 Christoph Hellwig 2026-08-11 @192  			xfs_open_zone_put(tmp->io_private);
-90388d46b08ac8d Christoph Hellwig 2026-10-13  193  	}
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  194  	if (oz)
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  195  		xfs_open_zone_put(oz);
-0c94f5499d694a9 Christoph Hellwig 2026-09-24  196  	iomap_finish_ioends(ioend, error);
-6b855256eb9e652 Christoph Hellwig 2026-08-11  197  }
-6b855256eb9e652 Christoph Hellwig 2026-08-11  198  
-
+diff --git a/drivers/hid/hid-core.c b/drivers/hid/hid-core.c
+index 32b3c11a7ce6..d247f06eee3f 100644
+--- a/drivers/hid/hid-core.c
++++ b/drivers/hid/hid-core.c
+@@ -2888,6 +2888,15 @@ static void hid_device_remove(struct device *dev)
+ {
+ 	struct hid_device *hdev = to_hid_device(dev);
+ 	struct hid_driver *hdrv;
++	int ret;
++
++	/*
++	 * Keep the device from suspending, since the PM callbacks of the
++	 * transport driver can use what is freed below. Do this before taking
++	 * the lock, since input reports are dropped while it is held, and
++	 * resuming the device can call a driver callback that waits for one.
++	 */
++	ret = hid_hw_power(hdev, PM_HINT_FULLON);
+ 
+ 	down(&hdev->driver_input_lock);
+ 	hdev->io_started = false;
+@@ -2908,6 +2917,9 @@ static void hid_device_remove(struct device *dev)
+ 
+ 	if (!hdev->io_started)
+ 		up(&hdev->driver_input_lock);
++
++	if (ret >= 0)
++		hid_hw_power(hdev, PM_HINT_NORMAL);
+ }
+ 
+ static ssize_t modalias_show(struct device *dev, struct device_attribute *a,
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.56.1
+
