@@ -1,82 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.27.239
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798115504;
-	b=FP16fZ82wOf/pIkOHuAb2jAM8lWS82fR1ZwNtvtzBQQkNdLeP5ash2yQDRXMeAsbmui0
-	 fpxstc6vI69GrFDzacGn2Pqc2BMMjGE0f2Tv70yjTcTCgOLgUN9s6wn/Ook+eRMZ8eSV8
-	 vmn7gH5xYOaOsQ1r7ymsufn2CQWRyhxdpKCghiBM0nTDSLagrG+Ln+DIvPbAYgs2+Zxru
-	 yCn/7x/oPOJedOFZnNTyNwwyiuUCuQ23HY1DCMXVTtaGjYDxd0SmrZUsIhytEGsFY160+
-	 k9be0O87ZUw2pYktc2kCzhU8Ve+c2HvHuZVUB8WzX952znlOviR5cXZKvqD1sdlUcnQ==
+	t=1798115521;
+	b=wBqCkZQhknHauJNlve9CBv7EtM5YsPBdOBUvn6fa/oCttf9XbKpnrHYGY/GSM1OJpxTM
+	 U+3YVbhkdffsyDIEP/rGRksXFy6obSv+L1LFuZzwprRJQHL9h3geUbqREKDK/UHOS2rRV
+	 Kz5WBbwS8TAKqjQa8D8K87CAj7RrYh2oVpS304LKXvYNXGzdZy4ocUad0B0oqCe771bct
+	 c8Xl+9WsRrkXdUjGscND44q/NQ+fWo1UdtlXF+yM3x3kdRh3RGMw7AEgA9D3kgMENxri/
+	 8gZ0huUd7q7PPOH25BPFFm8LgC3BLponPK4DKUPyDt8L6DpSp4kEuTqom/vJ0PIRojw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798115504;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Subject:From:To:Cc:Date:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:
-	 References:X-Mailer:Thread-Index:Thread-Topic:X-Original-Mailer:
-	 X-Wm-Sent-Timestamp:Message-ID:Feedback-ID:X-SES-Outgoing;
-	bh=dzrDXARYhCw8LaGyVXhL8NVycmoMXk2J5HUWnzLSP3Y=;
-	b=yjla7cj1tNday9nx6m4Jj3uKWhjsQ7RRldKUfhFLqyOIgK90yZgM1sUscZzxcQLi/VV7
-	 ny7dd8KLiNtJhKMyOVm+TscAmHQ07Oxv1ln0lgwYDa9ZwPVys9+UITD/tl19yFlWakVSL
-	 T8oQgN2wsfpVrzmxReLhBvjSh0T89EgF6foRqSLcZUNooC1qOrYu3ijBpufaO8Gtj52YP
-	 efFb+jwgDrQH4D8f9+umO7b4yLYuRaz3z84p0oehpOdtVetJxDX7Ihbjx1gN40YqBRzNY
-	 jrKRnFEeR8/Nivwd7LPIse1Yv3XJsDJ/O+3n+EOT5kp/Vt3r7FfcFhj9q8HO1nbNvhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798115521;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=stRwVaWagSWNAHvbuT2DIB9ZnwxObcx+oNd80dLg8no=;
+	b=z8xdtBvTH5qFclAkJnh/t2CGtlXu3aaiEwEI1klron+pHpIO5bkmxpBCL889xXkC4nmW
+	 3LQU55/+wObS9SkB08mYFhcYTeaymYO/u+30DGLgYFNG+iconXN1EsVPfDiAmS82wC7fE
+	 0bdXRub+xTpHidWeTPZurI5dBBkn8/Ff8JKSSFYajK3aYswZU3fZuHDaFTZgjnPie8zuf
+	 YZN0U1sbUFgLtRh/WD0SqaecXfFTFy5GXMM6jZHeKv+ReYvHwtMfIARDG0oeNG/x7yeJq
+	 odjHgqWCTNg2YGSu/CDNb1//o1MD7Xg/B5TELp1oqhim4gLfQ8XZMcrnZsCHMHp0TLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=morkel.me;
-	spf=pass smtp.mailfrom=mail.morkel.me;
-	dkim=pass header.d=morkel.me header.i=@morkel.me header.a=rsa-sha256 header.s=7oifpgmfn7jta425joldfbiugvoaoocy header.b=MTEsQgNG;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=QAUoLqBx;
-	arc=none smtp.remote-ip=54.240.27.239
-Received: from a27-239.smtp-out.us-west-2.amazonses.com (a27-239.smtp-out.us-west-2.amazonses.com [54.240.27.239])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kCEdRfjK;
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ACBE606A31A;
-	Thu, 24 Dec 2026 12:31:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2ACBE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=morkel.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.morkel.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A938A606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 12:32:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A938A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=morkel.me header.i=@morkel.me header.a=rsa-sha256 header.s=7oifpgmfn7jta425joldfbiugvoaoocy header.b=MTEsQgNG;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=QAUoLqBx
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=7oifpgmfn7jta425joldfbiugvoaoocy; d=morkel.me; t=1798115503;
-	h=Subject:From:To:Cc:Date:Mime-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References:Message-Id;
-	bh=7zUOkMUBIp68/qS8c2L5SfZXEjfIaduz/em/8BXHxbY=;
-	b=MTEsQgNGY2BhyMWKCQ8b38apegvFFVdblps8HhXa9UA5PPlijJjZ+sYq7xzVOd1E
-	d+tQEebJTmf+AqZdhJVnm8Qxef+wBd7z87r+nDfV91XcbiS4JSmgX9kwzBOxtmmkjeZ
-	AECePVgFJffnC1rXbk6FtH0qn/5Qt2AICp3bf8lY=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798115503;
-	h=Subject:From:To:Cc:Date:Mime-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References:Message-Id:Feedback-ID;
-	bh=7zUOkMUBIp68/qS8c2L5SfZXEjfIaduz/em/8BXHxbY=;
-	b=QAUoLqBxBTHL0CUxCHkH5XB/rRkjnBNSpSYfqF7bZhgW200ViPR4C5aTDUqwh1U4
-	h0WBALy8xq6XntqzoXCdIXwEiirBHkepCzab7f8f6as2ZMMPNEYMltLV11GXwYHVCgA
-	NVouPYF6ZkUpf34aH2XG8AlzG7S7Q3JMchnayjis=
-Subject: Re: [PATCH net-next v27 13/15] dt-bindings: net: pcs: Document
- support for Airoha Ethernet PCS
-From: =?UTF-8?Q?John_Morkel?= <john@morkel.me>
-To: =?UTF-8?Q?Christian_Marangi?= <ansuelsmth@gmail.com>
-Cc: =?UTF-8?Q?Russell_King?= <linux@armlinux.org.uk>, 
-	=?UTF-8?Q?Andrew_Lunn?= <andrew@lunn.ch>, 
-	=?UTF-8?Q?Heiner_Kallweit?= <hkallweit1@gmail.com>, 
-	=?UTF-8?Q?David_S=2E_Miller?= <davem@davemloft.net>, 
-	=?UTF-8?Q?Eric_Dumazet?= <edumazet@kernel.org>, 
-	=?UTF-8?Q?Jakub_Kicinski?= <kuba@kernel.org>, 
-	=?UTF-8?Q?Paolo_Abeni?= <pabeni@redhat.com>, 
-	=?UTF-8?Q?Maxime_Chevallier?= <maxime.chevallier@bootlin.com>, 
-	=?UTF-8?Q?Willem_de_Bruijn?= <willemb@google.com>, 
-	=?UTF-8?Q?Simon_Horman?= <horms@kernel.org>, 
-	=?UTF-8?Q?Rob_Herring?= <robh@kernel.org>, 
-	=?UTF-8?Q?Krzysztof_Kozlowski?= <krzk+dt@kernel.org>, 
-	=?UTF-8?Q?Conor_Dooley?= <conor+dt@kernel.org>, 
-	=?UTF-8?Q?Philipp_Zabel?= <p.zabel@pengutronix.de>, 
-	=?UTF-8?Q?Lorenzo_Bianconi?= <lorenzo@kernel.org>, 
-	=?UTF-8?Q?John_Crispin?= <john@phrozen.org>, 
-	=?UTF-8?Q?Andrew_Lunn?= <andrew+netdev@lunn.ch>, 
-	=?UTF-8?Q?netdev=40vger=2Ekernel=2Eorg?= <netdev@vger.kernel.org>, 
-	=?UTF-8?Q?linux-kernel=40vger=2Ekernel=2Eorg?= <linux-kernel@vger.kernel.org>, 
-	=?UTF-8?Q?devicetree=40vger=2Ekernel=2Eorg?= <devicetree@vger.kernel.org>, 
-	=?UTF-8?Q?linux-arm-kernel=40lists=2Einfradead=2Eorg?= <linux-arm-kernel@lists.infradead.org>, 
-	=?UTF-8?Q?linux-mediatek=40lis?= =?UTF-8?Q?ts=2Einfradead=2Eorg?= <linux-mediatek@lists.infradead.org>
-Date: Thu, 24 Dec 2026 12:31:43 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kCEdRfjK
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so1348604b3a.2
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 04:32:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798115520; x=1798720320; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=stRwVaWagSWNAHvbuT2DIB9ZnwxObcx+oNd80dLg8no=;
+        b=kCEdRfjKMf2WMslO78+PcyIWBdFZv2Zvs51ukLBL2VJ88Cqme0Rx9A+58gdQ8gzqAO
+         roONss+VopDPKJgWPOKub1XCUFSx2+A6ISQPqiH/GDKC7/t+l4bPyW/WPLwbdSF8dLZJ
+         Ngqsmbl2LqbMTcYYOGXOBE4lGS9w46YgL81815fGxOyDbgogid2V0OH+e5icdYMQcO2k
+         Mz33j54PR1vwRC6cjsNK6MOeyozvKgpU2oTHINN+eSvuSARQlJcX8ta5G7IgkoYHfkFN
+         ccVAt3X6HFOd1HeObfUyxd+q6U7VXvMKrTP3Lt0LdGV04sHglk4cXIjYO55RLTT+CP6r
+         /ROw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798115520; x=1798720320;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=stRwVaWagSWNAHvbuT2DIB9ZnwxObcx+oNd80dLg8no=;
+        b=2nvFxJjopxWD5+R7pNOnhkazUFPeoS3MPeNfePhgU9botdjbG4a3Q1SrTeeqBAPvnF
+         WLKSpLxY/NddGt9RQ2/dJ/BwnVYhBh8bfKMt1hKXhTnMNtsgWJ5WFTIazyHcAKCtqNbJ
+         ScZJCy5RBXCTqSKZBC3OUKXFdQ1Qu//+vJAI8pFia+LVkjD4In5DUKzg9aK8KZFr8wz3
+         QNa01QLlAgK8WGegMXK2y43uC74AFC0F5pJLkltof6enCS6qWQUtVD9tW3C35x61gila
+         cAsMJ2VI8eTzkp6bh1LQR+soRDI/2Gwn/DzPaLkZGe/G/fH9xjkGngYvM32TvqWEq7fE
+         K1zg==
+X-Forwarded-Encrypted: i=1; AL+hErH1ApZ/furuyrIDkKxNX7mjJnuuBmg4dCn1TaCQuJyMTJkkqVdSnIHM1kearckyaPiSODnNNhN4tKEASys=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHQbt6jXLVMeHVD/LbXr0Gw2rLEltphY1+OXU4kZS6KQynWM8eP
+	yFmE2PVnwRHOAKpnM6ZsEi4XshDBb/MAM1iXQVRLISDM76Jo15uh73/9
+X-Gm-Gg: AZFdTZccMY4CwhSYH047eKw0HP+K4pLF3yFkbyQdzzjKxwhk8SP+InPel0FAWQ2NFT3
+	RW2/4uzshA53Aj42OytwRBXn03N+WCgAnzJb+ltznIOW3EW6iFPGY4LgnpcU4rcjDTAtMxEHLPK
+	dk6oCnwmAfuuUyClMHdKY/eWDuDJfCGRRZlKxQuGCPXtmmWcyCXPztyj4AaHLfD7oVrJ+CZMHzo
+	S966jGDfhKutUMIfK6Hfwq3dhC5pmimeFoDKnWKxa0VRLfdbHPjQEFPGqxE8x1B+ZwwRJ+URfKC
+	dYCXlK4TOhnRz3o0FRqr4dEJkKmYnROxE/tmcJgZE4L/Tvt6Sqo1e6ODdXiedFoqVs55j2hyzrv
+	pAqehcsU823Yz2Og3YJmZM8i+4soYWdTkJ1zZ8phVCaNV1ktbmV1V910vulm/yrIMOarjWm8qSi
+	VPCrwJtU5Cg9VTDVE0pyGYALidiztU0VQpCKRRTDIf7waIKx7bQ5lbtrtu0y4MsrmwMu21jp+CY
+	wP4xAtG27Aowyxbc25lIMByEvW6aPR96aslfTCmGONSt1NfTt+91YC7YldvRo2tMgKrxS20LeSj
+	+xgRl0SrFSDUe0/svzVM10IuJ4mfocGCh28nip0V1fQB4g==
+X-Received: by 2002:a17:90b:2fc6:b0:3b1:bee2:223d with SMTP id 98e67ed59e1d1-3bbbb7bd990mr7277779a91.53.1798115519889;
+        Thu, 24 Dec 2026 04:31:59 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628b576sm13303885b3a.44.2026.12.24.04.31.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 04:31:59 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>
+Cc: Eduard Zingerman <eddyz87@gmail.com>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH bpf] bpf: struct_ops: return -EINVAL for a non-zero module member
+Date: Thu, 24 Dec 2026 19:31:52 +0700
+Message-Id: <20261224123152.1241512-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,80 +99,42 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-In-Reply-To: <20261222-phylink-generic-pcs-v27-13-b8ad23a7bcc1@gmail.com>
-References: <20261222-phylink-generic-pcs-v27-0-b8ad23a7bcc1@gmail.com> 
- <20261222-phylink-generic-pcs-v27-13-b8ad23a7bcc1@gmail.com> 
- <20261224123049.34460-1-john@morkel.me>
-X-Mailer: Amazon WorkMail
-Thread-Index: AQHdk6K6VHksi1h3R7WvKUJhia3rxw==
-Thread-Topic: [PATCH net-next v27 13/15] dt-bindings: net: pcs: Document
- support for Airoha Ethernet PCS
-X-Original-Mailer: git-send-email 2.54.0
-X-Wm-Sent-Timestamp: 1798115502
-Message-ID: <010101a2a8092d0e-ca6b6bf7-5ef2-4631-ae37-4140a04f1321-000000@us-west-2.amazonses.com>
-Feedback-ID: ::1.us-west-2.An468LAV0jCjQDrDLvlZjeAthld7qrhZr+vow8irkvU=:AmazonSES
-X-SES-Outgoing: 2026.12.24-54.240.27.239
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi Christian
+__bpf_struct_ops_map_update_elem() requires the "struct module *" member
+of the user-supplied value to be zero and fills it with BPF_MODULE_OWNER
+itself. When that member is non-zero, it jumps to reset_unlock without
+setting err. At that point err still holds 0 from check_zero_holes() or
+a positive value from an earlier st_ops->init_member() call, so the
+function resets the map back to BPF_STRUCT_OPS_STATE_INIT but returns a
+non-negative value to the caller.
 
-Thanks for your work on this. I'm working on an out-of-tree GPON
-driver for the AN7581 in my Quantum Fiber Q1000K. It uses the same
-SerDes as your pcs-pon instance.
+Set err to -EINVAL before jumping to reset_unlock, matching the other
+validation checks in the loop.
 
-> +additionalProperties: false
+Fixes: 85d33df357b6 ("bpf: Introduce BPF_MAP_TYPE_STRUCT_OPS")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+---
+ kernel/bpf/bpf_struct_ops.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-1) Could airoha,an7581-pcs-pon leave out the "mac" reset?
+diff --git a/kernel/bpf/bpf_struct_ops.c b/kernel/bpf/bpf_struct_ops.c
+index fa97cadb1d0a..f7db6826047b 100644
+--- a/kernel/bpf/bpf_struct_ops.c
++++ b/kernel/bpf/bpf_struct_ops.c
+@@ -1011,8 +1011,10 @@ static long __bpf_struct_ops_map_update_elem(struct bpf_map *map, void *key,
+ 		mname = btf_name_by_offset(st_map->btf, member->name_off);
+ 		ptype = btf_type_resolve_ptr(st_map->btf, member->type, NULL);
+ 		if (ptype == module_type) {
+-			if (*(void **)(udata + moff))
++			if (*(void **)(udata + moff)) {
++				err = -EINVAL;
+ 				goto reset_unlock;
++			}
+ 			*(void **)(kdata + moff) = BPF_MODULE_OWNER;
+ 			continue;
+ 		}
+-- 
+2.25.1
 
-14/15 requests "mac" and "phy" as optional exclusive resets, but
-the binding doesn't allow them. This also came up during review
-of v22 [1].
-
-OpenWrt's an7581.dtsi sets "mac" to EN7581_XPON_MAC_RST for pcs-pon.
-That resets the GPON/XGS-PON MAC. While pcs-pon is bound, a PON MAC
-driver can't get that reset.
-
-If you add resets to the binding, could pcs-pon list only "phy"? Or do
-the Ethernet modes on that port need the XPON MAC reset too? I'd like
-to sort this out before the binding is merged.
-
-2) Which driver should own the PON SerDes?
-
-> +      reg-names = "pcs_mac", "hsgmii_an", "hsgmii_pcs",
-> +                  "multi_sgmii", "usxgmii",
-> +                  "hsgmii_rate_adp", "pcs_ana", "pcs_pma";
-
-My PHY driver and pcs-pon both map pcs_ana and pcs_pma and request
-EN7581_XPON_PHY_RST, so they can't both be enabled. For now I disable
-the pcs-pon node, but that leaves two DT nodes describing the same
-registers. I'd rather build on your binding.
-
-Both drivers also write WAN_SEL in the SCU. pcs-pon sets it to 0x10,
-0x11 or 0x12, and PON_XSI_SEL to 1 or 2. For GPON my driver sets
-WAN_SEL to 0. I read both fields on my Q1000K running the vendor
-firmware with GPON in service. Both were 0.
-
-Would you be open to adding a PON mode to pcs-airoha? pcs-pon could
-register as a generic PHY for the PON MAC to use. I'd build on the
-PON mode John Crispin mentions in his net/pon RFC [2]. A board
-would use the port for either Ethernet or PON.
-
-I'm happy to implement and test the GPON side. That can come later
-without holding up the Ethernet work.
-
-If you'd prefer to keep PON out of pcs-airoha, how would you
-suggest sharing the registers?
-
-John, your RFC says the AN7581 PON MAC and PHY drivers depend on
-this series. How are you planning to share the SerDes with pcs-pon?
-
-Disclaimer: An AI coding assistant helped with the register comparison
-and with drafting this mail, but I reviewed all the output.
-
-Thanks
-John
-
-[1] https://lore.kernel.org/netdev/20261121232654.1365615-1-kuba@kernel.org/
-[2] https://lore.kernel.org/netdev/20261008143249.3439762-1-john@phrozen.org/
