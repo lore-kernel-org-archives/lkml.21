@@ -1,77 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798099800;
-	b=p8jjbXnfZ9SwQ0EOG50oUnE/vwmoadqKHCjmKEfeCXnheR8NQrIisEMfUVKATOnoLKYE
-	 k80WrchQiT0Lk/8S2JBlQfh4pYlnD9PDTGsx9H+Ce3gq0WFvLuDxISSp47H4GZbzLWnWF
-	 ar5lBhEKMsKpCt7n5I2yZNn3/h385p0SfwBox2Z57meeT6O1nrDT4h8eJW5zttsBsQraP
-	 8pCKu+nvsLsI64uV2Nyho7guSJ0IT84qclNHW+xY3YL6PEDn91sAGLVpb7EOta5J8VhSQ
-	 2tr0DZvgLGg4YNHbJTf9vWmGDN5YrLULRTn/e+v6ve4o9x0mYRBW2lZH+eXke6m+VUw==
+	t=1798099927;
+	b=27QEj/lOBptrltJDZfWfiNxOyr5wXJwUytlpAmdtvCwXoUhixomOf/Q9IecS3A1Kx6EY
+	 TADuhMSWTOajgDNA9MxTqz9lM2aFuqe7t0lu+NY4EvM8d8GeVRzgYo/v2X6Rmv5/lfBss
+	 4F5I+bfS54oQ5I44c/+iKuJYSwdDitC+8q1XlGPpDrZgtSGCDgJr1ys3i1rJ+A5TX3ebp
+	 C8tNuBpRK07C22jx/hM98QWkJM9Fn4K2ddwJSE4tVWp/rj4YMFid6haBwHrbVjH/nDMxn
+	 rxnmAASzLD/jo2q2Pp4ogOmvH5wajJ+TDP0b61RxsyTU0MOMceuN7dkIvhhWmaX/vww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798099800;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=FkuuwOyKc2tRQKjqIS99/vLXQAIlJ5GaGMK3X03oVz8=;
-	b=iRK37U/bWt6vkbiflQW7/hDvc/UGuxz+BE3qNrm71DLfHqk+sVq0cNR4baIKHsKNq8YM
-	 m3jwHXRa3Icl5uZGt5CNx/rdnPI0dWYibK4ffW3SsulfayeegBCsgv4koRaPPP3nn1kLx
-	 aa7BPgKSJTB7Sd7VShaOqjiMa3Pxr7Jbp4GLK3YS/GLiriChmG/d2tXfJ5bNikE2x3Iuw
-	 Afb6++hDV8WzltbbIZMqIfhOrromwQDfL/cIudUWy8xxSU++wlSGjYfL9/Taa4z+t8vkG
-	 qqtoReqsarjTPAHSjUnLmbs10GDaTdq0q9S2SWpTPARvntTOtyzulAKPnJgAa3TQNIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798099927;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=PfAPS1RqOb5xWYUReqzGG3BwZHRviF5u28Pd215x8p8=;
+	b=hZCTEq4sW3edjL8KsXbYTDBGAzYJ2xeQCsWltVrn4jeWar/NnGXJdPXLmxFMeT7Q2NTH
+	 TqCZ6bATbp7vy5sOvdop5YoDHpcbYVhEN7SpQz4Fq8TMM+xtH4TGUEAeFIDtEvONLpmm1
+	 53CC3MvjkWNab4QymUEsLwBa0pRYSffMMk7q2DFpa5l1lFWcSjvUA9+HGtRWEPOb0O3sN
+	 AeLkEB7gbCmVrapLso9hL+2/AMZNSjtngQ1Nkqf4qDWVrSFOdRi8kbmJUtKLGZWc+hjp1
+	 pCo/l0Ew8Scm9o3CjQcDEKqj+KKylyaIpU/GoQ6wEPjn0IQsXslTWfnoJmzkTpCfPKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n95Ju0Az;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fFEroQ6l;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A1nO4Q35;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B1FC606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 08:09:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B1FC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4CD2606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 08:12:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4CD2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n95Ju0Az
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fFEroQ6l;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A1nO4Q35
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5SbLV2770225
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 08:12:06 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	PfAPS1RqOb5xWYUReqzGG3BwZHRviF5u28Pd215x8p8=; b=fFEroQ6lVjjndqrC
+	3nmcycBtSbCt7r1henrxKevHHBBhxSlPSQ+TlA+d3LuKkXrqoNqipw+dJS9mcJ88
+	d8IYuhhLhue3pJP6JDzwoGE6dCxlVQTmwsIS3E7mJVch/BPVZACX74qOPJwQkJiD
+	01UfkIKJes6B/N+Zz2uGqIcnD5T9rdv8EUnHLprLuzE+T5hfkE8ovX8h5KMCIqxL
+	qc/x5KuVFwfMaK/psrMOuP9XVqYVlbuaStURaryBsZA2kXZK19EEpL6R7sRG5/Dv
+	eqgcFJuQBHkJ6iOw8tsR/FWT3tOnl7BnIN5s7G7dMBR7Ly50qb5xHS3/6ei1CID8
+	Oh7HoQ==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrd4buf9c-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 08:12:06 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b933ce3f96so2281963a91.0
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 00:12:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798099799; x=1829635799;
-  h=date:from:to:cc:subject:message-id;
-  bh=FkuuwOyKc2tRQKjqIS99/vLXQAIlJ5GaGMK3X03oVz8=;
-  b=n95Ju0AzMbBGsE5trQVCeyZosxmWaknfD1TXRlx5I5ytIkoQ/xSSkoXY
-   7oKx5pgKxccMS/o6md1zISzhBUd0ThyFgj1ZECUqbZkDg+stlmm742lPN
-   WfAuCRJVe2qJ+UP4/Zat7lSsuMLz3r8wNdsEOMjC0HockBdz9JlQP1qB+
-   IhUVnv5wnxohNpjtNMTtZIlvveZW6v3mIO8Avy3uo11m+FXjzFRLTAOY8
-   crmHn3ciPNZlbhw8AMH9aEMTp3isRZ3ZEdO+i6PXyKINYHIU/ZCzksF9Q
-   an9FxOCABYHuYVH8QXd5awbiHehJ91txx+XHAQ6CGEAPjad4XkIJLKfcZ
-   A==;
-X-CSE-ConnectionGUID: zE3q0pWlRgOYzio/Ji+U5w==
-X-CSE-MsgGUID: 5Ta4y2YkRDWmNjTdnl7WkA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7128662"
-X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
-   d="scan'208";a="7128662"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 00:09:58 -0800
-X-CSE-ConnectionGUID: HTktAEYwS3idSTu4g+moAg==
-X-CSE-MsgGUID: IrysV1cnSJKyrggUiiwp6Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
-   d="scan'208";a="19379272"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa006.jf.intel.com with ESMTP; 24 Dec 2026 00:09:57 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xgdta-000000001kx-2ZKE;
-	Thu, 24 Dec 2026 08:09:54 +0000
-Date: Thu, 24 Dec 2026 09:08:55 +0100
-From: kernel test robot <lkp@intel.com>
-To: Josef Bacik <josef@toxicpanda.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Jakub Kicinski <kuba@kernel.org>, Mina Almasry <almasrymina@google.com>
-Subject: drivers/net/ethernet/sun/sunvnet_common.c:1184:46: sparse:
- sparse: incorrect type in assignment (different base types)
-Message-ID: <20261224090814.GBiQyJXd-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+        d=oss.qualcomm.com; s=google; t=1798099925; x=1798704725; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PfAPS1RqOb5xWYUReqzGG3BwZHRviF5u28Pd215x8p8=;
+        b=A1nO4Q35fA1M9kyX4mHF5YXCwY5cWAb7G/h7ABsx+Za8vivfei+nuT62Uym0E58Q+T
+         /7Dv0xRYyxTiTndN4ETX6fqodUV4muaQI55rfX2SPTssrkW10PtbBI/IjiXPvfjiEMdg
+         Fz1pIXUehnYXtbdc2GEvF0zlywNl6NIDczCvQvL1v4tVl9qiN8SzCSJCWvB8LiwyItNo
+         36NvOHxS/8cDfTnLrSGS90XgIln2EuzDWwiHqbbdVcV0r9t6OVMzBRHHM4fizhN/7Uwu
+         X/EHNo5iOQZzFdI1ElRYxKZme0kd1L61CX81QphZOla5U1IIz4wEEVyvcklXgIcl21zR
+         UEkw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798099925; x=1798704725;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PfAPS1RqOb5xWYUReqzGG3BwZHRviF5u28Pd215x8p8=;
+        b=vR9FbhrQ3VbUi454MuXL+1NmSQX6Nrbid0bscCTDZAy2LRNpWgj8nA9AjgGEoG3PEt
+         ij/ADyf+WNve7KhgOZJxyntZIbgDUxSt8jVrrG4psuCybvCC7rp2EjPjhnjfuqJX4rlH
+         PZLXSUrDlf6nidRR1lyu64P6mBbU7kkmyPI3HXgGWEzZomQorwCkphXh42RSGnpBvYvR
+         vN4ur9laA2CYLHgexkVDaYZh3KJ9uP0ybBO1y6fzrxi6MPQvJpt5s0XH3Js5RvHfBTgE
+         2LxztZTc/6edFtPI8rzFhhBB3EuOpaTVHURI6BN30rSMeZumcAscrvW4VQhaOm1fsjZv
+         MTyw==
+X-Forwarded-Encrypted: i=1; AL+hErFpK8sup3RxH1Nqs7UvcGX9au+mLHNdqKMHe04tDxEi7cjMPDSS4qBm/xY84ZuW2724mXI1ceYhdnuroIk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHTLUyZaQdvGsxU5Rzh00E3EwONIOvGcHr4MkgCER9FEIqUKyQU
+	nv9Kpt6BrVb8Hp6d1kh9Tzp1rtG+Tz/MOrvxwjqQGROakLdraKeofr012b5cFSsnnKGkvdJA4CN
+	0yCrtwqAtJO61Valo1gybptUyHkigi8Fq/9bse5LIXcjVWDWNMPu5C9r52SAA1GajeS8=
+X-Gm-Gg: AZFdTZeGSzk/VVb3qjV7lmdUJ7h12B3BkY1dXcB00NpxhZvu+WPdfKfVT4CqyVVxmmX
+	tGrsDl1A0OA2QwM5n/eUGar+edtSP1c6/APwtdToRsSkY1ydyr3jTDTVJba2OrLcBljhRJKmgJJ
+	/vPQkDMFhgfeSspq7YkPdLNplGjyHys4R88zDquMtGNTmdJAh8fzFf3ROs3qnqu7i4PyQfHzmxK
+	Cz2N6wsUuK0KiKyKq0ymaDg2kmOe3QYNQu432nznQaiVVBn2mSY4jiq6F2IPZdlYZIIOl0PA9/J
+	9HHHplFg/ETimA6FKnPwmnUB+APgxgyd4y9Saw5HyCuCAf1wUSxxcP7fjM19pufiFvz3uHH5+Jp
+	tyMTUzIjWgIHCd+swTZLugIOlmK7NNtPJ+BshQXFZhhXrPjx/7bNmighqkiEfrBM5bAT/9pYp9J
+	wbWxhDk5EDWJl+
+X-Received: by 2002:a17:90b:4c48:b0:3bb:2cd2:8ca8 with SMTP id 98e67ed59e1d1-3bbbb436914mr5912419a91.28.1798099925428;
+        Thu, 24 Dec 2026 00:12:05 -0800 (PST)
+X-Received: by 2002:a17:90b:4c48:b0:3bb:2cd2:8ca8 with SMTP id 98e67ed59e1d1-3bbbb436914mr5912369a91.28.1798099924773;
+        Thu, 24 Dec 2026 00:12:04 -0800 (PST)
+Received: from [192.168.0.6] ([183.82.187.43])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c27e43c6sm25550342a91.12.2026.12.24.00.11.59
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 24 Dec 2026 00:12:04 -0800 (PST)
+Message-ID: <6ef6fa97-b6bf-4859-a13c-a192f4f5e8a4@oss.qualcomm.com>
+Date: Thu, 24 Dec 2026 13:41:57 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,159 +115,123 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/3] media: iris: Skip redundant decoder input config
+ params
+To: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>,
+        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Bryan O'Donoghue <bod@kernel.org>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Vedang Nagar <quic_vnagar@quicinc.com>,
+        Hans Verkuil <hverkuil@kernel.org>,
+        Stefan Schmidt <stefan.schmidt@linaro.org>,
+        Hans Verkuil <hverkuil+cisco@kernel.org>,
+        Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Bryan O'Donoghue <bryan.odonoghue@linaro.org>, stable@vger.kernel.org,
+        Shigeaki Asai <asai.6265@gmail.com>
+References: <20261218-fix_dec_seek-v4-0-e05542fc5440@oss.qualcomm.com>
+ <20261218-fix_dec_seek-v4-1-e05542fc5440@oss.qualcomm.com>
+Content-Language: en-US
+From: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
+In-Reply-To: <20261218-fix_dec_seek-v4-1-e05542fc5440@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: J3Vwg2129KgvZ5zcIeKbaboq5DfV70Ms
+X-Proofpoint-GUID: J3Vwg2129KgvZ5zcIeKbaboq5DfV70Ms
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAzMiBTYWx0ZWRfXyUR+aALLQoAL
+ 7aiswx8ASeof6a1QVNgLOB4UZqOU5Y31IjmTMx+K7SBkff2iN6zxuWkl4pBZoXb0GnQgvjX7fgk
+ IWPGmgkZforCsu7c+t/eyKdEN0Kej4A=
+X-Authority-Analysis: v=2.4 cv=ANQlMPdo c=1 sm=1 tr=0 ts=6b2cd3d6 cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=Kw8OHdQ2vmpEK0yXMDyT3g==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=VwQbUJbxAAAA:8 a=KKAkSRfTAAAA:8 a=EUspDBNiAAAA:8 a=pGLkceISAAAA:8
+ a=GBgq5WZLQ0m--CLJaDkA:9 a=QEXdDO2ut3YA:10 a=uKXjsCUrEbL0IQVhDsJ9:22
+ a=cvBusfyB2V15izCimMoJ:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAzMiBTYWx0ZWRfXze1KZvYk7HaX
+ ZCVcRD6VuedDmmr6+UuVGmy+9GXIUrusThVso5+kD1dyONJMm2zcRWZf/c6Sw1aOEgeMgRRa/Zp
+ wkXaMmoMSQb+fMp2i4PNbALGfSawiy5hYeEQndEAB+jC3tZfp4iwiXx4W1ATWjtcBs1wx343gfG
+ eBT9STYH8eTikHJ3T8a1WANz4DxR5Jxs6Sd16Vf5KFR25UYa3KZcrMz9PVXQgwg3ivLZyKgleVH
+ yQLI9JW4Tg8M3bq5hCLSC23Vsb6IU9/IudsbNLWEH/2CgxlECRvZI7CA3HKpyVsg+zzgVpb+U4B
+ IowXbbLveFEn8hBLOiOGC0uG+bOvEEwvI1AYvuVKwCLaFXYAqeSCT6pp1baN/88/3xJ4hztx8Ic
+ U7nVbEyafJEulYzgmah42LkaBhFRn2njf28A9x014rSlEMnFF9wS96ZT42WTdmLmP9KfDDAySFD
+ 6sJRfg/ttOYNa/9UHkQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-24_02,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 bulkscore=0 adultscore=0 malwarescore=0 phishscore=0
+ suspectscore=0 clxscore=1015 priorityscore=1501 spamscore=0
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612240032
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   19ccdec18fd37b0d8444f1eccf231f2e344450a2
-commit: 23fe6ac2e97a932cff1472f81498e2c42810125c net: skbuff: make skb_copy_and_csum_bits() report unreadable frags
-date:   6 weeks ago
-config: sparc-randconfig-r2302-20261224 (https://download.01.org/0day-ci/archive/20261224/20261224090814.GBiQyJXd-lkp@intel.com/config)
-compiler: sparc64-linux-gcc (GCC) 16.2.0
-sparse: v0.6.5-rc1-360-g56b9aef7
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224090814.GBiQyJXd-lkp@intel.com/reproduce)
+On 12/18/2026 3:27 PM, Vishnu Reddy wrote:
+> When a decoder session starts, the driver sends the input configuration
+> to the firmware on streamon of the output plane. This includes the
+> aligned frame size and the default property settings. The firmware
+> parses the frames and raises an input port settings change (IPSC) event
+> if the stream properties differ from the programmed values. The capture
+> port is not started at this stage. The driver forwards the event to the
+> client as V4L2_EVENT_SOURCE_CHANGE. When the client then streams on the
+> capture port, the driver resumes the input port, starts the capture port
+> and decoding begins.
+> 
+> On a seek, the client stops and restarts the output plane. The driver
+> sends the same aligned input configuration and the other input
+> properties again on the same session, and the firmware raises another
+> IPSC event. No PSC last flag is sent after this, as the stream
+> properties are the same as the ones already running. The client keeps
+> waiting for the last flag and hangs.
+> 
+> As per the firmware, the input configuration parameters must be set only
+> once per session, and not on every stop and start of the input port. Skip
+> sending the decoder input configuration once the input port properties
+> have been programmed, reusing the existing ipsc_properties_set state.
+> 
+> Fixes: 025398e9121c ("media: iris: subscribe parameters and properties to firmware for hfi_gen2")
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+> Reviewed-by: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
+> Tested-by: Shigeaki Asai <asai.6265@gmail.com>
+> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+> ---
+>  drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c | 5 +++++
+>  1 file changed, 5 insertions(+)
+> 
+> diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c b/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
+> index a43a9d7687ad..638324f5fc8a 100644
+> --- a/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
+> +++ b/drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c
+> @@ -668,6 +668,7 @@ static int iris_hfi_gen2_set_super_block(struct iris_inst *inst, u32 plane)
+>  static int iris_hfi_gen2_session_set_config_params(struct iris_inst *inst, u32 plane)
+>  {
+>  	const struct iris_firmware_data *fdata = inst->core->iris_firmware_data;
+> +	struct iris_inst_hfi_gen2 *inst_hfi_gen2 = to_iris_inst_hfi_gen2(inst);
+>  	u32 config_params_size = 0, i, j;
+>  	const u32 *config_params = NULL;
+>  	int ret;
+> @@ -693,6 +694,10 @@ static int iris_hfi_gen2_session_set_config_params(struct iris_inst *inst, u32 p
+>  		{HFI_PROP_AV1_SUPER_BLOCK_ENABLED,    iris_hfi_gen2_set_super_block            },
+>  	};
+>  
+> +	if (inst->domain == DECODER && V4L2_TYPE_IS_OUTPUT(plane) &&
+> +	    inst_hfi_gen2->ipsc_properties_set)
+> +		return 0;
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 23fe6ac2e97a ("net: skbuff: make skb_copy_and_csum_bits() report unreadable frags")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261224090814.GBiQyJXd-lkp@intel.com/
+After this return, a new OUTPUT format (size,crop,colour) set by client
+between two GOPs is not sent to firmware anymore. For a seek in same
+stream that is fine, but relying on firmware to find new values from
+stream is not enough for rewind-seek case. Driver should retain new values.
 
-sparse warnings: (new ones prefixed by >>)
-   drivers/net/ethernet/sun/sunvnet_common.c:420:32: sparse: sparse: restricted __be16 degrades to integer
->> drivers/net/ethernet/sun/sunvnet_common.c:1184:46: sparse: sparse: incorrect type in assignment (different base types) @@     expected restricted __wsum [addressable] [usertype] csum @@     got restricted __sum16 @@
-   drivers/net/ethernet/sun/sunvnet_common.c:1184:46: sparse:     expected restricted __wsum [addressable] [usertype] csum
-   drivers/net/ethernet/sun/sunvnet_common.c:1184:46: sparse:     got restricted __sum16
-   drivers/net/ethernet/sun/sunvnet_common.c:1195:46: sparse: sparse: incorrect type in assignment (different base types) @@     expected restricted __wsum [addressable] [usertype] csum @@     got restricted __sum16 @@
-   drivers/net/ethernet/sun/sunvnet_common.c:1195:46: sparse:     expected restricted __wsum [addressable] [usertype] csum
-   drivers/net/ethernet/sun/sunvnet_common.c:1195:46: sparse:     got restricted __sum16
->> drivers/net/ethernet/sun/sunvnet_common.c:1204:59: sparse: sparse: incorrect type in assignment (different base types) @@     expected restricted __sum16 [usertype] @@     got restricted __wsum [addressable] [usertype] csum @@
-   drivers/net/ethernet/sun/sunvnet_common.c:1204:59: sparse:     expected restricted __sum16 [usertype]
-   drivers/net/ethernet/sun/sunvnet_common.c:1204:59: sparse:     got restricted __wsum [addressable] [usertype] csum
+> +
+>  	if (inst->domain == DECODER) {
+>  		if (V4L2_TYPE_IS_OUTPUT(plane)) {
+>  			if (inst->codec == V4L2_PIX_FMT_H264) {
+> 
 
-vim +1184 drivers/net/ethernet/sun/sunvnet_common.c
-
-31762eaa0d0804d Aaron Young    2016-03-15  1108  
-31762eaa0d0804d Aaron Young    2016-03-15  1109  static inline struct sk_buff *vnet_skb_shape(struct sk_buff *skb, int ncookies)
-31762eaa0d0804d Aaron Young    2016-03-15  1110  {
-31762eaa0d0804d Aaron Young    2016-03-15  1111  	struct sk_buff *nskb;
-31762eaa0d0804d Aaron Young    2016-03-15  1112  	int i, len, pad, docopy;
-31762eaa0d0804d Aaron Young    2016-03-15  1113  
-31762eaa0d0804d Aaron Young    2016-03-15  1114  	len = skb->len;
-31762eaa0d0804d Aaron Young    2016-03-15  1115  	pad = 0;
-31762eaa0d0804d Aaron Young    2016-03-15  1116  	if (len < ETH_ZLEN) {
-31762eaa0d0804d Aaron Young    2016-03-15  1117  		pad += ETH_ZLEN - skb->len;
-31762eaa0d0804d Aaron Young    2016-03-15  1118  		len += pad;
-31762eaa0d0804d Aaron Young    2016-03-15  1119  	}
-31762eaa0d0804d Aaron Young    2016-03-15  1120  	len += VNET_PACKET_SKIP;
-31762eaa0d0804d Aaron Young    2016-03-15  1121  	pad += 8 - (len & 7);
-31762eaa0d0804d Aaron Young    2016-03-15  1122  
-31762eaa0d0804d Aaron Young    2016-03-15  1123  	/* make sure we have enough cookies and alignment in every frag */
-31762eaa0d0804d Aaron Young    2016-03-15  1124  	docopy = skb_shinfo(skb)->nr_frags >= ncookies;
-31762eaa0d0804d Aaron Young    2016-03-15  1125  	for (i = 0; i < skb_shinfo(skb)->nr_frags; i++) {
-31762eaa0d0804d Aaron Young    2016-03-15  1126  		skb_frag_t *f = &skb_shinfo(skb)->frags[i];
-31762eaa0d0804d Aaron Young    2016-03-15  1127  
-b54c9d5bd6e38ed Jonathan Lemon 2019-07-30  1128  		docopy |= skb_frag_off(f) & 7;
-31762eaa0d0804d Aaron Young    2016-03-15  1129  	}
-31762eaa0d0804d Aaron Young    2016-03-15  1130  	if (((unsigned long)skb->data & 7) != VNET_PACKET_SKIP ||
-31762eaa0d0804d Aaron Young    2016-03-15  1131  	    skb_tailroom(skb) < pad ||
-31762eaa0d0804d Aaron Young    2016-03-15  1132  	    skb_headroom(skb) < VNET_PACKET_SKIP || docopy) {
-31762eaa0d0804d Aaron Young    2016-03-15  1133  		int start = 0, offset;
-31762eaa0d0804d Aaron Young    2016-03-15  1134  		__wsum csum;
-31762eaa0d0804d Aaron Young    2016-03-15  1135  
-31762eaa0d0804d Aaron Young    2016-03-15  1136  		len = skb->len > ETH_ZLEN ? skb->len : ETH_ZLEN;
-31762eaa0d0804d Aaron Young    2016-03-15  1137  		nskb = alloc_and_align_skb(skb->dev, len);
-dc153f850daba6e Aaron Young    2016-03-15  1138  		if (!nskb) {
-31762eaa0d0804d Aaron Young    2016-03-15  1139  			dev_kfree_skb(skb);
-31762eaa0d0804d Aaron Young    2016-03-15  1140  			return NULL;
-31762eaa0d0804d Aaron Young    2016-03-15  1141  		}
-31762eaa0d0804d Aaron Young    2016-03-15  1142  		skb_reserve(nskb, VNET_PACKET_SKIP);
-31762eaa0d0804d Aaron Young    2016-03-15  1143  
-31762eaa0d0804d Aaron Young    2016-03-15  1144  		nskb->protocol = skb->protocol;
-31762eaa0d0804d Aaron Young    2016-03-15  1145  		offset = skb_mac_header(skb) - skb->data;
-31762eaa0d0804d Aaron Young    2016-03-15  1146  		skb_set_mac_header(nskb, offset);
-80bfab79b8351c8 Eric Dumazet   2024-02-29  1147  		offset = skb_network_offset(skb);
-31762eaa0d0804d Aaron Young    2016-03-15  1148  		skb_set_network_header(nskb, offset);
-80bfab79b8351c8 Eric Dumazet   2024-02-29  1149  		offset = skb_transport_offset(skb);
-31762eaa0d0804d Aaron Young    2016-03-15  1150  		skb_set_transport_header(nskb, offset);
-31762eaa0d0804d Aaron Young    2016-03-15  1151  
-31762eaa0d0804d Aaron Young    2016-03-15  1152  		offset = 0;
-31762eaa0d0804d Aaron Young    2016-03-15  1153  		nskb->csum_offset = skb->csum_offset;
-31762eaa0d0804d Aaron Young    2016-03-15  1154  		nskb->ip_summed = skb->ip_summed;
-31762eaa0d0804d Aaron Young    2016-03-15  1155  
-31762eaa0d0804d Aaron Young    2016-03-15  1156  		if (skb->ip_summed == CHECKSUM_PARTIAL)
-31762eaa0d0804d Aaron Young    2016-03-15  1157  			start = skb_checksum_start_offset(skb);
-31762eaa0d0804d Aaron Young    2016-03-15  1158  		if (start) {
-31762eaa0d0804d Aaron Young    2016-03-15  1159  			int offset = start + nskb->csum_offset;
-31762eaa0d0804d Aaron Young    2016-03-15  1160  
-98524e04e0500a0 Shannon Nelson 2017-07-06  1161  			/* copy the headers, no csum here */
-31762eaa0d0804d Aaron Young    2016-03-15  1162  			if (skb_copy_bits(skb, 0, nskb->data, start)) {
-31762eaa0d0804d Aaron Young    2016-03-15  1163  				dev_kfree_skb(nskb);
-31762eaa0d0804d Aaron Young    2016-03-15  1164  				dev_kfree_skb(skb);
-31762eaa0d0804d Aaron Young    2016-03-15  1165  				return NULL;
-31762eaa0d0804d Aaron Young    2016-03-15  1166  			}
-98524e04e0500a0 Shannon Nelson 2017-07-06  1167  
-98524e04e0500a0 Shannon Nelson 2017-07-06  1168  			/* copy the rest, with csum calculation */
-31762eaa0d0804d Aaron Young    2016-03-15  1169  			*(__sum16 *)(skb->data + offset) = 0;
-23fe6ac2e97a932 Josef Bacik    2026-11-04  1170  			if (skb_copy_and_csum_bits(skb, start,
-31762eaa0d0804d Aaron Young    2016-03-15  1171  						   nskb->data + start,
-23fe6ac2e97a932 Josef Bacik    2026-11-04  1172  						   skb->len - start, &csum)) {
-23fe6ac2e97a932 Josef Bacik    2026-11-04  1173  				dev_kfree_skb(nskb);
-23fe6ac2e97a932 Josef Bacik    2026-11-04  1174  				dev_kfree_skb(skb);
-23fe6ac2e97a932 Josef Bacik    2026-11-04  1175  				return NULL;
-23fe6ac2e97a932 Josef Bacik    2026-11-04  1176  			}
-98524e04e0500a0 Shannon Nelson 2017-07-06  1177  
-98524e04e0500a0 Shannon Nelson 2017-07-06  1178  			/* add in the header checksums */
-98524e04e0500a0 Shannon Nelson 2017-07-06  1179  			if (skb->protocol == htons(ETH_P_IP)) {
-98524e04e0500a0 Shannon Nelson 2017-07-06  1180  				struct iphdr *iph = ip_hdr(nskb);
-98524e04e0500a0 Shannon Nelson 2017-07-06  1181  
-31762eaa0d0804d Aaron Young    2016-03-15  1182  				if (iph->protocol == IPPROTO_TCP ||
-31762eaa0d0804d Aaron Young    2016-03-15  1183  				    iph->protocol == IPPROTO_UDP) {
-98524e04e0500a0 Shannon Nelson 2017-07-06 @1184  					csum = csum_tcpudp_magic(iph->saddr,
-98524e04e0500a0 Shannon Nelson 2017-07-06  1185  								 iph->daddr,
-31762eaa0d0804d Aaron Young    2016-03-15  1186  								 skb->len - start,
-98524e04e0500a0 Shannon Nelson 2017-07-06  1187  								 iph->protocol,
-98524e04e0500a0 Shannon Nelson 2017-07-06  1188  								 csum);
-31762eaa0d0804d Aaron Young    2016-03-15  1189  				}
-98524e04e0500a0 Shannon Nelson 2017-07-06  1190  			} else if (skb->protocol == htons(ETH_P_IPV6)) {
-98524e04e0500a0 Shannon Nelson 2017-07-06  1191  				struct ipv6hdr *ip6h = ipv6_hdr(nskb);
-98524e04e0500a0 Shannon Nelson 2017-07-06  1192  
-98524e04e0500a0 Shannon Nelson 2017-07-06  1193  				if (ip6h->nexthdr == IPPROTO_TCP ||
-98524e04e0500a0 Shannon Nelson 2017-07-06  1194  				    ip6h->nexthdr == IPPROTO_UDP) {
-98524e04e0500a0 Shannon Nelson 2017-07-06  1195  					csum = csum_ipv6_magic(&ip6h->saddr,
-98524e04e0500a0 Shannon Nelson 2017-07-06  1196  							       &ip6h->daddr,
-98524e04e0500a0 Shannon Nelson 2017-07-06  1197  							       skb->len - start,
-98524e04e0500a0 Shannon Nelson 2017-07-06  1198  							       ip6h->nexthdr,
-98524e04e0500a0 Shannon Nelson 2017-07-06  1199  							       csum);
-98524e04e0500a0 Shannon Nelson 2017-07-06  1200  				}
-98524e04e0500a0 Shannon Nelson 2017-07-06  1201  			}
-98524e04e0500a0 Shannon Nelson 2017-07-06  1202  
-98524e04e0500a0 Shannon Nelson 2017-07-06  1203  			/* save the final result */
-31762eaa0d0804d Aaron Young    2016-03-15 @1204  			*(__sum16 *)(nskb->data + offset) = csum;
-31762eaa0d0804d Aaron Young    2016-03-15  1205  
-31762eaa0d0804d Aaron Young    2016-03-15  1206  			nskb->ip_summed = CHECKSUM_NONE;
-31762eaa0d0804d Aaron Young    2016-03-15  1207  		} else if (skb_copy_bits(skb, 0, nskb->data, skb->len)) {
-31762eaa0d0804d Aaron Young    2016-03-15  1208  			dev_kfree_skb(nskb);
-31762eaa0d0804d Aaron Young    2016-03-15  1209  			dev_kfree_skb(skb);
-31762eaa0d0804d Aaron Young    2016-03-15  1210  			return NULL;
-31762eaa0d0804d Aaron Young    2016-03-15  1211  		}
-31762eaa0d0804d Aaron Young    2016-03-15  1212  		(void)skb_put(nskb, skb->len);
-31762eaa0d0804d Aaron Young    2016-03-15  1213  		if (skb_is_gso(skb)) {
-31762eaa0d0804d Aaron Young    2016-03-15  1214  			skb_shinfo(nskb)->gso_size = skb_shinfo(skb)->gso_size;
-31762eaa0d0804d Aaron Young    2016-03-15  1215  			skb_shinfo(nskb)->gso_type = skb_shinfo(skb)->gso_type;
-31762eaa0d0804d Aaron Young    2016-03-15  1216  		}
-31762eaa0d0804d Aaron Young    2016-03-15  1217  		nskb->queue_mapping = skb->queue_mapping;
-31762eaa0d0804d Aaron Young    2016-03-15  1218  		dev_kfree_skb(skb);
-31762eaa0d0804d Aaron Young    2016-03-15  1219  		skb = nskb;
-31762eaa0d0804d Aaron Young    2016-03-15  1220  	}
-31762eaa0d0804d Aaron Young    2016-03-15  1221  	return skb;
-31762eaa0d0804d Aaron Young    2016-03-15  1222  }
-31762eaa0d0804d Aaron Young    2016-03-15  1223  
-
-:::::: The code at line 1184 was first introduced by commit
-:::::: 98524e04e0500a04fc461195c99e4385001fc18f sunvnet: add support for IPv6 checksum offloads
-
-:::::: TO: Shannon Nelson <shannon.nelson@oracle.com>
-:::::: CC: David S. Miller <davem@davemloft.net>
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
