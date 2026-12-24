@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798106369;
-	b=XVgVnIOzMFT4dnE0hoVb/+J2AsujtWWXajAo0Kmt49WgeE0dDAuTEyD1CH43EiOK9bsX
-	 RZ/2e5Wl3Su+lgxPwtM8H35g/vyvWzzuIhRW+oAio8azm0RMm3UC/Y50MFRLwpZP+vNca
-	 GuLaXw+cLGAZanuR1aTJmkBXLUMVkQ2uyvtnwAQZIi+ocQF5YxOtC+SJOlaM/QeEQxy3t
-	 7FQZ1muKv1VqGzPu6Rw4yo2iyLKpbXPuT7qrg2cckQy0fEQBhwK3c2a4kSecAKBjLi6wV
-	 FGAJUyeemIoRpOH+rU19UKFOKL+ZI4eAMRS6foAzvRi7QpqWhPx3uAAviTdLOrotoQw==
+	b=Qcbn/Pf81SL6074MXUXfiaHqN+/ZfsAhYs2vQ0wnio6jELrH6BIW94O7P6yY1RCgiMdd
+	 b2HgaZQXNotdFKzRQ6wq2XIyJGU7BdK1BQqp6uhFdxGDll57C0ch+X5L1mpavZtWr4lIJ
+	 cVl1YQ5GjZAHBL10y24l9ZMi20nbNp4zJW43eL417ucPIv5zoZgGzCbClSIkUx2oKyzkj
+	 GJuSIZnmKiVz/410517Gfvnc/HMU8GvdfUKX0tfuYjcoXgkWZOUy9YE/MC04J9k4A/EZW
+	 oIBvDuJk+5Fy3psCWPNCdGaIPE4CvlWx5gQ89iXOxV6A/1VjhJAkPUG1TgW7g98DEhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798106369;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=c/nTh1Emxta15nBfLag+eKHwNqWQ6a27Hajw5C37r/s=;
-	b=lS6xBIv9ih42FMzZIhZAGM4xNB2iziR7WkroHD1xQ+xcUSR77pxvpMHIPat7fW3QZHe4
-	 K3mnKQCutM1qefmal9FyXKH3srsrVfQzwdKITH6ONE58HcB31F/4ufOFeozXBEIdD72nu
-	 jXznKVDSSszMyr2dA4HLA3J3YTmZcSOWKUmTFTqIZK0UamiYu0OnrwMYqk/WWqMq1Lbtu
-	 zrHtmC3aOU2NqJ7Tqay2SyrirbMvotPTCZ21zD5FlTL54OVJPQyCFWbRf9nxbplvLTn/r
-	 8HvTyVC2RlnaX6VDUFlcU3NVkWt6tsfz48V6GPS0i7LY6lwLgSohNvWANhbFxQNGLxw==
+	bh=HKphgnnkFILVKRgk+Q9SmQMQlYU/3XrJmwbxLcJb2TA=;
+	b=cOg5fEhtXi3BIMjnepwEHc9PV+TUJfVyPu68AOitu6kqjQMZhRXY0YGTdYnfMOlZRt9t
+	 OAqOb8a3i5O0lgvUYy2LReb9hUOj3Kxsn1cSyuU63ofDYM2k6eOh1vBdT8cNCqK0oztL7
+	 D9kZFpEbC+UCXWvOy1wCRW4qc2+tAK+HvbRgTpl7RyU0hU8Tj481gtKCuDeu2qh1WhsV9
+	 4KC1N9TeIykU9KKGp01Q7mXbEWLHNQIrsq1fRLIWQCcu+A7SPLvJQMhFxP/E6CEv7E8Nk
+	 75BagGgN3qro1CT/hzZNIZ2QXExU5AMlk3BdGS39iSov/wGlUKXDm61rc3ptZkNxQTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nqkyNJ91;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PedCskRi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C76E8606A326;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C67B9606A324;
 	Thu, 24 Dec 2026 09:59:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nqkyNJ91
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F4AC1F000DB;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PedCskRi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 313101F000DC;
 	Thu, 24 Dec 2026 09:59:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798106369;
-	bh=c/nTh1Emxta15nBfLag+eKHwNqWQ6a27Hajw5C37r/s=;
+	bh=HKphgnnkFILVKRgk+Q9SmQMQlYU/3XrJmwbxLcJb2TA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nqkyNJ91zcS9UwMGG8YhpvddwAPnB0PSUjqao+uiyyfIhCOLfSwHUcksWP8M6Zvnz
-	 K9tofUF46zfWdr5EDA7owczAEsI/qgY1v5PN8sCN8afbGYE+BUd+0p6CuvixLpteAW
-	 aWh1ZPey9fl8WH1r+5Pr/m9BwMd9hbnoonwm9kuzZYrMeeuUhWkYuI+w3i6ouZ35uj
-	 5vpeyEqd0wDw4mJdxK9fyhXnH0ug9gcKiC1eyU5ygWq4riJ/5Bg424uR1qnfmqRT8f
-	 9ozwHr3cxEn2RQVCbrUkP+/G3uduYws3hd5qgC9G6JwKeFQmCJ0OOpgBE5ybx1S781
-	 WcV9fFwlHsIiw==
+	b=PedCskRik2uhERN01YmVzFE71hGD4zaV9TNNrGSvveTUirpwtGQ0usan8fJwV1k9y
+	 YSg5DxypTD0yhIciPenZ9kkJl5RvYktXei9O7xtnLCK76ab1RkFgD44a/vdnW08GJF
+	 8s12uaKAjQS5sXdQDTnxX4aTaEB1M0+AxKCMd1p3WCXt4HTWdW/3vjKxJMA1VCAFy5
+	 G1sCIukIbqg8JSKZM4BVtCMW6+UFeqjw29svWxp10ihTyuCmhb8JUqcztwLgT6QZfi
+	 omigjXtl8Hkb/ZaP/SqWm29rd3kqMtZaomZT9xR2KiWBrBnGUPNbgVgBwrt+SxmC0L
+	 Ptzdp/cIrTnsQ==
 Date: Thu, 24 Dec 2026 10:59:25 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Arthur Saylor <me@asailor.org>
-Cc: conor+dt@kernel.org, andrew@lunn.ch, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org, 
-	krzk+dt@kernel.org, heiko@sntech.de, devicetree@vger.kernel.org, 
-	shawn.lin@rock-chips.com, robh@kernel.org
-Subject: Re: [PATCH v4 2/3] dt-bindings: arm: rockchip: Add NLnet XiGuaPi V3
-Message-ID: <20261224-chubby-galago-of-foundation-d44de2@quoll>
-References: <010001a2a64e9441-0bd207ee-6d99-4bad-8090-9d66c85ca223-000000@email.amazonses.com>
- <010001a2a64f5e48-bb5cc635-f63d-4f02-805d-a47402fd5e82-000000@email.amazonses.com>
+To: Julius Bairaktaris <julius@bairaktaris.de>
+Cc: netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	Jakub Kicinski <kuba@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Christian Marangi <ansuelsmth@gmail.com>, devicetree@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Robert Marko <robert.marko@sartura.hr>, Paolo Abeni <pabeni@redhat.com>, linux-kernel@vger.kernel.org, 
+	Eric Dumazet <edumazet@kernel.org>, "David S . Miller" <davem@davemloft.net>
+Subject: Re: [PATCH net] dt-bindings: net: qcom,qca807x: fix the
+ tx-drive-strength type
+Message-ID: <20261224-camel-of-scientific-popularity-9ccf55@quoll>
+References: <20261222190355.3200152-1-julius@bairaktaris.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,17 +63,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <010001a2a64f5e48-bb5cc635-f63d-4f02-805d-a47402fd5e82-000000@email.amazonses.com>
+In-Reply-To: <20261222190355.3200152-1-julius@bairaktaris.de>
 
 
-On Thu, 24 Dec 2026 04:29:09 +0000, Arthur Saylor wrote:
-> Document the compatible for the NLnet XiGuaPi V3, a board based on
-> the Rockchip RK3568.
+On Tue, 22 Dec 2026 20:03:55 +0100, Julius Bairaktaris wrote:
+> dt-schema defines every property with the -milliwatt suffix as a
+> uint32-array. The uint32 reference in this binding contradicts that, and
+> dtbs_check rejects every PHY package that sets the property, for example
+> on the 8devices Jalapeno and the other IPQ4019 boards:
 > 
-> Signed-off-by: Arthur Saylor <me@asailor.org>
+>   ethernet-phy-package@0 (qcom,qca8075-package):
+>   qcom,tx-drive-strength-milliwatt: 300 is not of type 'array'
+> 
+> Drop the reference, the type comes from the suffix.
+> 
+> Fixes: dd87eaa13787 ("dt-bindings: net: Document Qcom QCA807x PHY package")
+> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 > ---
+> dtbs_check on qcom-ipq4018-jalapeno.dtb and qcom-ipq4019-ap.dk04.1-c1.dtb
+> reports the property once each without this patch and not at all with it.
+> 
+> I used Claude (Anthropic) to help write these patches.
+> 
+>  Documentation/devicetree/bindings/net/qcom,qca807x.yaml | 1 -
+>  1 file changed, 1 deletion(-)
+> [...]
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
