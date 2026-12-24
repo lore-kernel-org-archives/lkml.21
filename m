@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798155433;
-	b=JIgTEiJnOrpkhD+ykDOJWWYpTMimCCExQoVRvXjTconU7oL3jpb41RQFEAStc+NUcwKg
-	 9SXuojC/HwVJPpcqyx/oEHK1ydIRnmWqa76/OEwIcU4olCU8iJ4A4tpbS1eBjDkB9vAZD
-	 iKyrTFzKq3Oq1nQ67D7Oebyxre6GVttMgmqQVeDGOG1ldqSXvvpBqfI+Pe5d2eY0lYth0
-	 EsQf5k4ZhtFoqy6M900FSMi3df79itgenK6rbCKYYW8G08fludls4bgpv5tS81YfIp6Rd
-	 AEODWPC6MQUwBjBkfupu8b2Iko3vofMDkbcyS3EeJBrjOujzP5eLp0b4HYARCNeEfEA==
+	t=1798155436;
+	b=kgKE1+1iF5Bbc57XG+SaKyb/eLAXinsc/TrE3C6NQ7jOEC+4dBo+Q1poK5znXkc5c+bN
+	 qq+RZGEFV/2UhDep16jlhGfAqS+W5azBJUIVHeX6+VmQTrhx1TvzlhNb+iIvLDqwfW1RO
+	 y/Iua1dxWWkT5msePFRnASZm8aNsvGWPlkflkm3TzwHpnL4JVjY40xSCqg/x7EFpOpml6
+	 CT3u/tX9JcWyNxgnSXfe8YqEcEaMIay/CrrjMROnjBP03KVTwhHUWsKgW/AjC+bWJ/pK8
+	 eZdaEZnSHi1yeLdkk2sjfiM0l1s2D+nIUVSlA2volcI2oBBzDNyoLUhk3XxAJnkVPXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798155433;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798155436;
 	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
 	 Subject:Message-Id:Date:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Mailer;
-	bh=1CPgFmduRkmHrHX0En1EEzbBRbnMrMP38klITZ4/+Io=;
-	b=UWbIcRirHpTn2b52v9Gyi6jNfAwCIq8KbXcGFzMM5MMgCW7sYV6RI2yRkLRTbb2t3JSv
-	 jM4rmbYqEdXDtfs6K4BdgPvsfMwwqWfyteJVHX21lJ5YEDk9B+u0NcLqn1D8PEzKeu9Pq
-	 0NIKQtaotJENUaG934XDjdL4Vg/mwdb2neScWVUYXt4hsV6QA3X+NOsCUgj50C60UVNy0
-	 whae3eM/1JAuCm8kMTFGgVefq8cZqGdFnFaPYFO5md1gbih1Qx1FC4YhIbw5o3C6kOMI5
-	 YgW05b3GNeqPzA5QXR5zehhtn2PkwqHIOYSeAw7lpYjkht1kY1y0mPsyrtCKVDy8ufQ==
+	bh=oSh5x/GEKrZ9n1S+rfIA75f7aAUQhWRjIuc8G9b65To=;
+	b=oUW/CR+zrJs4orQFf6jMEdp//pDSgGZCXaKMxBRL5FlyZif3AqgH9UJmnaM2EhB3G0nr
+	 32blzgx3DkDmFUW2K7iGZulvzaW6vycrRtB3nSqMVdrkNclz0pvk5/2qV0qkEypN7utzf
+	 FV9fi93LPaS94eFp25sMk501BmqxUoIPeFK4+dTY1aYjbgUykhBTj7CQQOt/LlW4JgLtH
+	 /cv6K1235OlpnBmWA/5kJE5+/zO+Mg4IT8KDOjAX3G5SAFymfpm7GsgrdNQmA7svdK90S
+	 a7BvlCn1iJj8bMnTT5qCPgyvnsmZ89NYLCbFUIPuIIYFo6X5Ij5RM2KRK6wSEgGh2uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KmulAqat;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ku3Fc+WP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0669C606A31A;
-	Thu, 24 Dec 2026 23:37:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3461B606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 23:37:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KmulAqat
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 960B71F000D9;
-	Thu, 24 Dec 2026 23:37:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ku3Fc+WP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0FF01F000DA;
+	Thu, 24 Dec 2026 23:37:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798155432;
-	bh=1CPgFmduRkmHrHX0En1EEzbBRbnMrMP38klITZ4/+Io=;
+	s=k20260515; t=1798155435;
+	bh=oSh5x/GEKrZ9n1S+rfIA75f7aAUQhWRjIuc8G9b65To=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=KmulAqatx2PkS4c0anu5udwv49GfIRDywoAyxTRe7B9mKml7TBXb6rH9OEKIcxQh3
-	 IpkyNHuUaWXKlqgaS5GtbX0aMTey8C5m7c7JU96K/LPKXJ7SMy4pSPXUMnlLawg0E2
-	 c65FJFkqUDa/m2bY9+n0TLNH1T+2YKli/h/0aLZd22uYW8o2jRpCFHQqsVw7Jo290I
-	 TRwWs3dkqQLdfkZyT01TFRnOzTFSNr9W3TGe5Eoxt6SUfi+QCuUQjk1sqTEyDUvIAO
-	 sIG130+DEeOFBRUYo/ihsjNjyONVWeBmWGn9qONoZHDpSvxhwiDUKJ5LX1E6eck6xz
-	 Lb77RuYKmqFjQ==
+	b=ku3Fc+WPVe4r1aTpfumIt/6dAs+DrZ2AF47wafZA/d96K/gozmUQ77yWrnbHkPbiD
+	 jkBnneRApjM3SEXkJ0JRAwuVDxWgZzrgdyHbyLCCSqN37erchGx3gCOOXepMquKhsV
+	 /VNYdNKffdR6yKkcNfjafloZFLXuqR0vtKZzPzxrv5x8Ri0G67KyrIvw5OVfod3vys
+	 7CAXMX9l5uj+VlxZP89ltVEjJyojPDaF4p4kElV+sQy4EVFcqK7VL1+N/JjeE08KH9
+	 y0VYEcOBRJfEZ+cAXh07HkelYfJLsMWnvyP4g970ISyMeemo9kn9JFhI2Kpt/XtX93
+	 QJvbm2SITUpyQ==
 Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id CB71D3E69272;
-	Thu, 24 Dec 2026 23:37:10 +0000 (GMT)
+	by traversing.sirena.org.uk (Postfix) with ESMTP id CA2763E69286;
+	Thu, 24 Dec 2026 23:37:13 +0000 (GMT)
 From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, Peng Fan <peng.fan@nxp.com>, 
- Gyungoh Yoo <jack.yoo@maxim-ic.com>, Graeme Gregory <gg@slimlogic.co.uk>, 
- Eduardo Candelaria <jedu@slimlogic.co.uk>, 
- Stephen Warren <swarren@nvidia.com>, Laxman Dewangan <ldewangan@nvidia.com>, 
- linux-kernel@vger.kernel.org, Lee Jones <lee@kernel.org>
-Cc: stable@vger.kernel.org
-In-Reply-To: <20261213173939.3576603-1-lee@kernel.org>
-References: <20261213173939.3576603-1-lee@kernel.org>
-Subject: Re: [PATCH v3] regulator: max8907: Duplicate of_regulator_match
- table per device
-Message-Id: <179811918428.962067.14051346054348079078.b4-ty@b4>
-Date: Thu, 24 Dec 2026 13:33:04 +0000
+To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
+ Bongjin Jeong <raum.jeong@ucgroup.io>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, linux-kernel@vger.kernel.org
+In-Reply-To: <20261223141650.801-1-raum.jeong@ucgroup.io>
+References: <20261223141650.801-1-raum.jeong@ucgroup.io>
+Subject: Re: [PATCH] regulator: max20086: Fix double put of the enable GPIO
+Message-Id: <179811591699.962067.1942442761035149508.b4-ty@b4>
+Date: Thu, 24 Dec 2026 12:38:36 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,8 +65,8 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
 
-On Sun, 13 Dec 2026 17:39:28 +0000, Lee Jones wrote:
-> regulator: max8907: Duplicate of_regulator_match table per device
+On Wed, 23 Dec 2026 23:16:50 +0900, Bongjin Jeong wrote:
+> regulator: max20086: Fix double put of the enable GPIO
 
 Applied to
 
@@ -78,8 +74,8 @@ Applied to
 
 Thanks!
 
-[1/1] regulator: max8907: Duplicate of_regulator_match table per device
-      https://git.kernel.org/broonie/regulator/c/cec252758318
+[1/1] regulator: max20086: Fix double put of the enable GPIO
+      https://git.kernel.org/broonie/regulator/c/a88cef7e29dc
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
