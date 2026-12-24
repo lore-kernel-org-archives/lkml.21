@@ -1,54 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.78.93
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798144425;
-	b=eQUfJ+6l4LANHfiVo7iGan07/ukjWoBxy9eI3oA9TDrlB/z3JsYMwP5gY3no3oUjAgTa
-	 /rgaim2ae8levw6RFqrsoWmytq7c+9IErd5bxEhgsNzK3V39Z8+Ce2z7lI0o4mNLzMEhi
-	 qyP9YVJwr/GWwWaPtYTPRZJAermP2wlqdmaqsO4qqU6LAtu7Ossnmhv+5b+PG6VYLkrAg
-	 Q5KMFmTK7Ybx55p6qUoWIJ1MEvFiiXNBnFtR1YZgcjc1aEcsjRB1dVYNC8kSDaRyUfTIu
-	 5Fd2Yz4CDY/1rK/wWiOdUZU2WO5BwsuUwSnrcLAg0t8H3xLpp/b+Mk3Zep6VTzilujg==
+	t=1798145015;
+	b=Vx6AaFzbogjeNhDRRr/RruPZ44YjQleHdoo5Jj1xuWoY8LdRWQRKT4sBl19S9a0Jn+lj
+	 IPJSS4lMooOmohXAF3pyvrNsdCV1lH9xn4aT9MPNNM1bjfR/Y6JGeufQ+/uEhHKewhAVS
+	 VRTks4cE/YMRnVeOhGfOxxYDD9EZ5P9a2bdhfFhdFz8XM3nwkjRU/gyrDIIy/+x4py7Gl
+	 djInbnmKe3Anh3TfGSvCZibspFbXVO0pgpunKCAGNB9T9rKK9r2pBmeMHDygRH5j0p3XY
+	 5yeSZAzIVoCO6voJTkqid95aaha+Kcid/Fc5F8WVBhVkAzUh5pVdzqm5xbd+Tzan6KQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798144425;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=8b6hRigxZCjNgePLzjTn6nOOrII+l7RbRkp4sdW/7Bo=;
-	b=Fia/6maEOXNI3akujtYcyqrDcd+ZBytcFSCYLB1CnOy1A15K2p1fvvN8WIwxuumhPan6
-	 LmoltkmWNdSXfiJWzkkhLAqIe7NDu3SbTvL/t1d6XyK7La5VDF0mSuYxrb1OQA9sVF7K2
-	 WI3z3Ek4qlwL47DdErfUXH3r8RBGcj5Avu6+q0n5wK8xiv5M3qqbe6TvLb9Elsx+2JZXQ
-	 GPRaxOMRV7Jx3FJyLjKvyWgULiPS+pDILhdwhiSQI39ihDAdM6RJPwntVX4my/mj2JhZd
-	 gjefXOv0+4AeiJCkgjcvd2o0/Ntf9wvBjzbgk8rGTyuq7nsSOdw8f0Xv013+PTzcCUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798145015;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:Content-Type:Mime-Version:Subject:
+	 From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
+	 References:To:X-Mailer:X-Authority-Info-Out:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-JNJ;
+	bh=HP8Vt0EB/XRqQvUHH0qE4Wmocu162kEJIbf//zozSYc=;
+	b=YjPcnvB4Wq/JSIpgI7XMYvWOFXDqWySH2nIv2mO+b/RDf6ex1v9YRPF0UUEblUM3oTgI
+	 d+GypWdEDAYx0dybgaTJEKEHPxWVVa+Qs3F8Lg2t2BVZryOrL1ObmwHvwkWp6NMZs3io6
+	 r4WQHZoLTuqfYSGRbZ8QYumCWAb8s1XPjmKrgN44GpFAET6aDVrQfdnfb+LB9s9MB4Co3
+	 QBX0EZn7CHk1Udg6tLKKjd2jtw+7UHQPNC+acyEp2ZqetZ7XbVJIe/4aV6Wuf/9Fo3+U8
+	 LiFoQe00PnF8B4/4k/WKh7R+L6Xv9ewW9E5/ka/OZF5sNnrgxdj6fh93MTLrZg0oLyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=verdict.gg;
+	spf=pass smtp.mailfrom=verdict.gg;
+	dkim=pass header.d=verdict.gg header.i=@verdict.gg header.a=rsa-sha256 header.s=sig1 header.b=cOQJiEq9;
+	arc=none smtp.remote-ip=57.103.78.93
+Received: from outbound.st.icloud.com (st-2002k-snip4-11.eps.apple.com [57.103.78.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37A50606A680
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 20:33:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37A50606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4c734afb8deso3248179b6e.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 12:33:45 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798144424; x=1798749224;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8b6hRigxZCjNgePLzjTn6nOOrII+l7RbRkp4sdW/7Bo=;
-        b=aJIj9bcHDX/SucujtG6FiDa0yhU2PxOY19zg69wWUlnp1HmT2NSrxttnaPb8wZcjVy
-         T8tSEv7E9FE15DNwUUWz7uQ2BdITylA7Uld977BBU8w8gn4NH1XCzvGIA1vaq8aMEdE0
-         E7eiqO67m9c05xCn08ooUHkRtzdpQgSdUBIZWmCKRws2Q3a5Or4t/iIaZh/xY36W+muV
-         xDliejml2fadHvHD+KoryfJIXXu1FlVpjJK0RZgqynvjcCmEwMgjfY7gBpddtc2XfuGr
-         6zsO//Tgx/qDn8pKyYFd/SOZv1PWk6AXqBwIptyZzcwUslzZv1o6TLBST7u1wBKKPp+0
-         wjNg==
-X-Forwarded-Encrypted: i=1; AL+hErEAbb6zicdYkzXRFxNiU1KcTFHtkoojpnCBJzKe6qP1oCZdCP0w2S6BMpbx0x2ajSt/Sy7sQxja+E7oquY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHzrAd5btF4EXN+qJ3h/QgPaP2fTXPA7cIks3YTO54N6BAaU6i3
-	P7G1rfL6aIsm2FizVA2OfPk1Tgu6KP0ZX+zMpJfP6zjS7jitafHD/k8xgkRVD7mCEBFd7CHNu7V
-	NOqwipRX1IHrwv2Y5UPb7hXc2lquKbcutCpMk+Zy35McjrcbwAgVJv2RSoRw=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45843606A320
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 20:43:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45843606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=verdict.gg
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=verdict.gg
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=verdict.gg header.i=@verdict.gg header.a=rsa-sha256 header.s=sig1 header.b=cOQJiEq9
+Received: from outbound.st.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-1a-10-percent-1 (Postfix) with ESMTPS id 14BA31800216;
+	Thu, 24 Dec 2026 20:43:30 +0000 (UTC)
+X-ICL-RepId: 01a2a9cb-6cc3-74d2-9613-8b25ced39b4d
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=verdict.gg; s=sig1; t=1798145012; x=1829681012; bh=HP8Vt0EB/XRqQvUHH0qE4Wmocu162kEJIbf//zozSYc=; h=Content-Type:Mime-Version:Subject:From:Date:Message-Id:To:x-icloud-hme; b=cOQJiEq9QQWaQAt1mjXF2YJnqDb8ysgu0GDffwiITAmdbUhpjUBjVmH3R0VFO5iW3hBt4l63aXcSdlHQtkzkvbidubRXp7xHBhxGrCifkQbTJq67aOdeW8CiYMqHAKxvyivkE02mOizeeYUqn/B/3xTLiU6ES2vZUvAZqsOlm5uj30jVb3+D5ntjWOytB5Q1p5binYsmjaoRCQ+Ia1PuFyU5l1vPz9PLbsMuv53aCWkcaIscdmg6jIAfXHugLf0mFaYP27WWkou/rfsm2We4YVsnV/XsceMopuMNNMZHDWAeo9Cg4e+dcK+M4aQYDOYud4mJHU+ha9qtu5zZ2RlkEg==
+mail-alias-created-date: 1621344842221
+Received: from smtpclient.apple (unknown [17.156.216.30])
+	by p00-icloudmta-asmtp-us-east-1a-10-percent-1 (Postfix) with ESMTPSA id E5B6A18001E0;
+	Thu, 24 Dec 2026 20:43:28 +0000 (UTC)
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,234 +55,76 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1907:b0:4f8:4a95:9969 with SMTP id
- 5614622812f47-589a2729261mr9307755b6e.15.1798144424286; Thu, 24 Dec 2026
- 12:33:44 -0800 (PST)
-Date: Thu, 24 Dec 2026 12:33:44 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2d81a8.0dd17b64.7f3a.0003.GAE@google.com>
-Subject: [syzbot] [dm?] WARNING in mod_delayed_work_on (3)
-From: syzbot <syzbot+bac178fcfc683634f829@syzkaller.appspotmail.com>
-To: agk@redhat.com, axboe@kernel.dk, bart.vanassche@sandisk.com, 
-	bmarzins@redhat.com, dm-devel@lists.linux.dev, linux-block@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, mpatocka@redhat.com, snitzer@kernel.org, 
-	snitzer@redhat.com, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
-
-Hello,
-
-syzbot found the following issue on:
-
-HEAD commit:    204d9a62039b Merge tag 'liveupdate-v7.5-rc1' of git://git...
-git tree:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux
-console output: https://syzkaller.appspot.com/x/log.txt?x=10786a87580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=93c288e2e019981d
-dashboard link: https://syzkaller.appspot.com/bug?extid=bac178fcfc683634f829
-compiler:       aarch64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-userspace arch: arm64
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=13fc3fd9580000
-
-The issue was bisected by AI to:
-
-commit 6936c12cf809850180b24947271b8f068fdb15e9
-Author: Mike Snitzer <snitzer@redhat.com>
-Date:   Wed Nov 23 18:51:09 2016 +0000
-
-    dm table: fix 'all_blk_mq' inconsistency when an empty table is loaded
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=8d80c7b4-27c4-404e-bc3a-3f143fc0ce4f
-
-AI-generated root cause summary:
-When loading a new multipath table with zero priority groups (no underlying
-devices) onto an existing bio-based device-mapper device,
-dm_table_determine_type() unconditionally overwrites the table's type from
-DM_TYPE_REQUEST_BASED to the live table's DM_TYPE_BIO_BASED (or
-DM_TYPE_DAX_BIO_BASED) type. This bypasses table_load()'s is_valid_type() check
-while leaving struct multipath::queue_mode set to DM_TYPE_REQUEST_BASED and
-md->queue uninitialized for blk-mq. When the device is later suspended or
-removed, multipath_presuspend() -> process_queued_io_list() calls
-dm_mq_kick_requeue_list() on the bio-based md->queue whose requeue_work
-delayed_work struct is zero-initialized, triggering the three workqueue
-warnings.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=bac178fcfc683634f829
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+bac178fcfc683634f829@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 6936c12cf809 ("dm table: fix 'all_blk_mq' inconsistency when an empty table is loaded")
-
-------------[ cut here ]------------
-WARNING: kernel/workqueue.c:2726 at __queue_delayed_work+0x12c/0x144 kernel/workqueue.c:2727, CPU#1: syz-executor335/3797
-Modules linked in:
-CPU: 1 UID: 0 PID: 3797 Comm: syz-executor335 Not tainted syzkaller #0 PREEMPT 
-Hardware name: linux,dummy-virt (DT)
-pstate: 014020c9 (nzcv daIF +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
-pc : __queue_delayed_work+0x12c/0x144 kernel/workqueue.c:2726
-lr : mod_delayed_work_on+0xc0/0xc8 kernel/workqueue.c:2825
-sp : ffff800086a4b9e0
-x29: ffff800086a4b9e0 x28: f9f00000071633c0 x27: 0000000000000131
-x26: 0000000000000000 x25: f2f0000014400e00 x24: f7f0000014412c08
-x23: 0000000000000000 x22: fdf0000004323c00 x21: 0000000000000008
-x20: f5f00000067c9820 x19: 0000000000000008 x18: 00000000ffffffff
-x17: 0000000000000000 x16: 003d687361685f65 x15: fbf000000727729c
-x14: 0000000000000040 x13: fbf0000007277a1c x12: 615f656369766564
-x11: 0000000000000040 x10: ffff8000838d18c0 x9 : 0000000000000001
-x8 : ffffffffffffffff x7 : 0000000000000004 x6 : ffffffffffffffff
-x5 : fff07ffffc1ff000 x4 : ffff8000801154a0 x3 : 0000000000000000
-x2 : f5f00000067c9800 x1 : fdf0000004323c00 x0 : 0000000000000000
-Call trace:
- __queue_delayed_work+0x12c/0x144 kernel/workqueue.c:2727 (P)
- mod_delayed_work_on+0xc0/0xc8 kernel/workqueue.c:2825
- kblockd_mod_delayed_work_on+0x20/0x30 block/blk-core.c:1168
- blk_mq_delay_kick_requeue_list+0x2c/0x40 block/blk-mq.c:1661
- __dm_mq_kick_requeue_list drivers/md/dm-rq.c:180 [inline]
- dm_mq_kick_requeue_list+0x18/0x24 drivers/md/dm-rq.c:185
- process_queued_io_list drivers/md/dm-mpath.c:680 [inline]
- queue_if_no_path.isra.0+0x1e8/0x218 drivers/md/dm-mpath.c:774
- multipath_presuspend+0x3c/0x4c drivers/md/dm-mpath.c:1752
- suspend_targets drivers/md/dm-table.c:2157 [inline]
- dm_table_presuspend_targets+0x48/0x80 drivers/md/dm-table.c:2176
- __dm_destroy+0x1c8/0x240 drivers/md/dm.c:2756
- dm_destroy+0x14/0x20 drivers/md/dm.c:2784
- dev_remove+0x180/0x1c0 drivers/md/dm-ioctl.c:1121
- ctl_ioctl+0x290/0x5b4 drivers/md/dm-ioctl.c:2221
- dm_ctl_ioctl+0x10/0x20 drivers/md/dm-ioctl.c:2243
- vfs_ioctl fs/ioctl.c:52 [inline]
- __do_sys_ioctl fs/ioctl.c:604 [inline]
- __se_sys_ioctl fs/ioctl.c:590 [inline]
- __arm64_sys_ioctl+0xa8/0x100 fs/ioctl.c:590
- __invoke_syscall arch/arm64/kernel/syscall.c:36 [inline]
- invoke_syscall.constprop.0+0x50/0x104 arch/arm64/kernel/syscall.c:50
- el0_svc_common arch/arm64/kernel/syscall.c:123 [inline]
- do_el0_svc+0x54/0x31c arch/arm64/kernel/syscall.c:130
- el0_svc+0x38/0x1fc arch/arm64/kernel/entry-common.c:797
- el0t_64_sync_handler+0xd0/0x140 arch/arm64/kernel/entry-common.c:816
- el0t_64_sync+0x1a4/0x1a8 arch/arm64/kernel/entry.S:606
----[ end trace 0000000000000000 ]---
-------------[ cut here ]------------
-WARNING: kernel/workqueue.c:2728 at __queue_delayed_work+0x11c/0x144 kernel/workqueue.c:2758, CPU#1: syz-executor335/3797
-Modules linked in:
-CPU: 1 UID: 0 PID: 3797 Comm: syz-executor335 Tainted: G        W            syzkaller #0 PREEMPT 
-Tainted: [W]=WARN
-Hardware name: linux,dummy-virt (DT)
-pstate: 014020c9 (nzcv daIF +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
-pc : __queue_delayed_work+0x11c/0x144 kernel/workqueue.c:2728
-lr : mod_delayed_work_on+0xc0/0xc8 kernel/workqueue.c:2825
-sp : ffff800086a4b9e0
-x29: ffff800086a4b9e0 x28: f9f00000071633c0 x27: 0000000000000131
-x26: 0000000000000000 x25: f2f0000014400e00 x24: f7f0000014412c08
-x23: 0000000000000000 x22: fdf0000004323c00 x21: 0000000000000008
-x20: f5f00000067c9820 x19: 0000000000000008 x18: 00000000ffffffff
-x17: 0000000000000000 x16: 003d687361685f65 x15: fbf000000727729c
-x14: 0000000000000040 x13: fbf0000007277a1c x12: 615f656369766564
-x11: 0000000000000040 x10: ffff8000838d18c0 x9 : 0000000000000001
-x8 : ffffffffffffffff x7 : 0000000000000004 x6 : ffffffffffffffff
-x5 : fff07ffffc1ff000 x4 : 0000000000000000 x3 : 0000000000000000
-x2 : f5f00000067c9800 x1 : fdf0000004323c00 x0 : f5f00000067c9808
-Call trace:
- __queue_delayed_work+0x11c/0x144 kernel/workqueue.c:2758 (P)
- mod_delayed_work_on+0xc0/0xc8 kernel/workqueue.c:2825
- kblockd_mod_delayed_work_on+0x20/0x30 block/blk-core.c:1168
- blk_mq_delay_kick_requeue_list+0x2c/0x40 block/blk-mq.c:1661
- __dm_mq_kick_requeue_list drivers/md/dm-rq.c:180 [inline]
- dm_mq_kick_requeue_list+0x18/0x24 drivers/md/dm-rq.c:185
- process_queued_io_list drivers/md/dm-mpath.c:680 [inline]
- queue_if_no_path.isra.0+0x1e8/0x218 drivers/md/dm-mpath.c:774
- multipath_presuspend+0x3c/0x4c drivers/md/dm-mpath.c:1752
- suspend_targets drivers/md/dm-table.c:2157 [inline]
- dm_table_presuspend_targets+0x48/0x80 drivers/md/dm-table.c:2176
- __dm_destroy+0x1c8/0x240 drivers/md/dm.c:2756
- dm_destroy+0x14/0x20 drivers/md/dm.c:2784
- dev_remove+0x180/0x1c0 drivers/md/dm-ioctl.c:1121
- ctl_ioctl+0x290/0x5b4 drivers/md/dm-ioctl.c:2221
- dm_ctl_ioctl+0x10/0x20 drivers/md/dm-ioctl.c:2243
- vfs_ioctl fs/ioctl.c:52 [inline]
- __do_sys_ioctl fs/ioctl.c:604 [inline]
- __se_sys_ioctl fs/ioctl.c:590 [inline]
- __arm64_sys_ioctl+0xa8/0x100 fs/ioctl.c:590
- __invoke_syscall arch/arm64/kernel/syscall.c:36 [inline]
- invoke_syscall.constprop.0+0x50/0x104 arch/arm64/kernel/syscall.c:50
- el0_svc_common arch/arm64/kernel/syscall.c:123 [inline]
- do_el0_svc+0x54/0x31c arch/arm64/kernel/syscall.c:130
- el0_svc+0x38/0x1fc arch/arm64/kernel/entry-common.c:797
- el0t_64_sync_handler+0xd0/0x140 arch/arm64/kernel/entry-common.c:816
- el0t_64_sync+0x1a4/0x1a8 arch/arm64/kernel/entry.S:606
----[ end trace 0000000000000000 ]---
-------------[ cut here ]------------
-WARNING: kernel/workqueue.c:2538 at __queue_work+0x46c/0x620 kernel/workqueue.c:2453, CPU#1: syz-executor335/3797
-Modules linked in:
-CPU: 1 UID: 0 PID: 3797 Comm: syz-executor335 Tainted: G        W            syzkaller #0 PREEMPT 
-Tainted: [W]=WARN
-Hardware name: linux,dummy-virt (DT)
-pstate: a14020c9 (NzCv daIF +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
-pc : __queue_work+0x46c/0x620 kernel/workqueue.c:2538
-lr : __queue_work+0x22c/0x620 kernel/workqueue.c:2511
-sp : ffff800086a4b960
-x29: ffff800086a4b980 x28: f9f00000071633c0 x27: 0000000000000131
-x26: 0000000000000001 x25: fff000007f8c1340 x24: ffff8000837014a0
-x23: f5f00000067c9808 x22: fff000007f8dcca0 x21: fdf0000004323c00
-x20: f5f00000067c9800 x19: fcf00000040ddc00 x18: 00000000ffffffff
-x17: 0000000000000000 x16: 003d687361685f65 x15: fbf000000727729c
-x14: 0000000000000040 x13: fbf0000007277a1c x12: 615f656369766564
-x11: 0000000000000040 x10: ffff800083723d58 x9 : ffff800083723d50
-x8 : f4f0000004404278 x7 : 0000000000000000 x6 : 0000000000000000
-x5 : f4f0000004404250 x4 : 0000000000000000 x3 : 0000000000000000
-x2 : 0000000000000001 x1 : 0000000000000000 x0 : 0000000000000000
-Call trace:
- __queue_work+0x46c/0x620 kernel/workqueue.c:2453 (P)
- __queue_delayed_work+0x10c/0x144 kernel/workqueue.c:2737
- mod_delayed_work_on+0xc0/0xc8 kernel/workqueue.c:2825
- kblockd_mod_delayed_work_on+0x20/0x30 block/blk-core.c:1168
- blk_mq_delay_kick_requeue_list+0x2c/0x40 block/blk-mq.c:1661
- __dm_mq_kick_requeue_list drivers/md/dm-rq.c:180 [inline]
- dm_mq_kick_requeue_list+0x18/0x24 drivers/md/dm-rq.c:185
- process_queued_io_list drivers/md/dm-mpath.c:680 [inline]
- queue_if_no_path.isra.0+0x1e8/0x218 drivers/md/dm-mpath.c:774
- multipath_presuspend+0x3c/0x4c drivers/md/dm-mpath.c:1752
- suspend_targets drivers/md/dm-table.c:2157 [inline]
- dm_table_presuspend_targets+0x48/0x80 drivers/md/dm-table.c:2176
- __dm_destroy+0x1c8/0x240 drivers/md/dm.c:2756
- dm_destroy+0x14/0x20 drivers/md/dm.c:2784
- dev_remove+0x180/0x1c0 drivers/md/dm-ioctl.c:1121
- ctl_ioctl+0x290/0x5b4 drivers/md/dm-ioctl.c:2221
- dm_ctl_ioctl+0x10/0x20 drivers/md/dm-ioctl.c:2243
- vfs_ioctl fs/ioctl.c:52 [inline]
- __do_sys_ioctl fs/ioctl.c:604 [inline]
- __se_sys_ioctl fs/ioctl.c:590 [inline]
- __arm64_sys_ioctl+0xa8/0x100 fs/ioctl.c:590
- __invoke_syscall arch/arm64/kernel/syscall.c:36 [inline]
- invoke_syscall.constprop.0+0x50/0x104 arch/arm64/kernel/syscall.c:50
- el0_svc_common arch/arm64/kernel/syscall.c:123 [inline]
- do_el0_svc+0x54/0x31c arch/arm64/kernel/syscall.c:130
- el0_svc+0x38/0x1fc arch/arm64/kernel/entry-common.c:797
- el0t_64_sync_handler+0xd0/0x140 arch/arm64/kernel/entry-common.c:816
- el0t_64_sync+0x1a4/0x1a8 arch/arm64/kernel/entry.S:606
----[ end trace 0000000000000000 ]---
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH nf-next v1 1/5] netfilter: nf_conncount: bound the gc walk
+ by examined entries
+From: Vladimir Vdovin <deliran@verdict.gg>
+In-Reply-To: <MRWP194MB2957686988B003AE6EF500CAA726A@MRWP194MB2957.EURP194.PROD.OUTLOOK.COM>
+Date: Thu, 24 Dec 2026 23:43:16 +0300
+Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
+ Florian Westphal <fw@strlen.de>,
+ Phil Sutter <phil@nwl.cc>,
+ Fernando Fernandez Mancera <fmancera@suse.de>,
+ "netfilter-devel@vger.kernel.org" <netfilter-devel@vger.kernel.org>,
+ "coreteam@netfilter.org" <coreteam@netfilter.org>,
+ "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <83851B13-1631-466C-BFE0-839EA1CE5B3C@verdict.gg>
+References: <20261117115308.95134-1-deliran@verdict.gg>
+ <20261117115308.95134-2-deliran@verdict.gg>
+ <DU4P194MB2971BF001962DD268C485FB7A726A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
+ <AB495A84-B979-4E29-B0A3-35405DFF2BE0@verdict.gg>
+ <MRWP194MB2957686988B003AE6EF500CAA726A@MRWP194MB2957.EURP194.PROD.OUTLOOK.COM>
+To: James Sawyer <jamessawyer@outlook.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-Authority-Info-Out: v=2.4 cv=crQOAF4i c=1 sm=1 tr=0 ts=6b2d83f3
+ cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
+ a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=fajnDIswKVxD1YtQT70F:22 a=x1C4zziCqCbxjpHT2gcQ:22
+ a=N0iQqgEeDHrRwXDhT-oA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA4MiBTYWx0ZWRfX9oYrT5Bd7FB2
+ P4aD5ndCOlShwowqu4hQFmSKyTRy35olwas7aZu9rvRqbaXbDV99NCQZME8ZCyGvevntf0bRh+G
+ 0GmYPZJHun+DNEuJCNv+CzKAlwxD+eo=
+X-Proofpoint-GUID: pKkJVWREYGnX3VVrPy2N7xfhu537aeyk
+X-Proofpoint-ORIG-GUID: pKkJVWREYGnX3VVrPy2N7xfhu537aeyk
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA4MiBTYWx0ZWRfXzdxoynXmLlTB
+ lo2Wjybqe3BLjiHdNuXv/5YMLi7HJEReh13AXVDA+sFfF3yLj7dIk+QryhelcbGlvdtws7fqF4v
+ tD7dlY+OU2zL1XPpkUNGkGQTxWuHe56yRcTxwelbZ7JtspYzatD5wyMDYh77Vgjp5PqxtdGUamy
+ AcRpU1UYAqhAsw0RLowdYme9jnMnwLD7HvAQOB3GrOMX+94B/Ha2Nsl7+8/IoDfS72A9yL3fDhc
+ h1L7ix3qVQ8C3Z91Dc5bst8l3zndU1D76P0cDXjkxfkx2+AbzFb1stSw+eFWCOX/RZJ/lj3vLCH
+ uCAthIS7FZmXe4oblquf3DHw+v2moxEr7/Jr4bJOrnENh7OeNIsUKYWCKP7Ya4=
+X-JNJ: AAAAAAAB1vpgaKeYyx9QlR3RGQUE1NXb9Ea+idkx2K/AhA8hd222/tHoZmFsqS7F83P/H/
+ xwHvkHPW17jCqHR95r/fcJTY6IY1by35JUeA4kX7axbZ4fpNDyBsq+U+3DDUF6vIvNeCph
+ cVATq2bsCJCbOFYLxVoTT8NCRwFTJ1dwhTYCvZxk+nIdoiPBdKoDHlgUWPYNwlcGVJ1H3y
+ 0gRMDbUfeoqBteEhqHSgullG+y1VapafPPLt4lhCJNYKKBVNcF+j7osZPWTV/ANYGK5ars
+ jSA6sS4XgwbFqYJB8DDbupVK7nUN7vKlr/suWIHcTd/XDRaFhbr7BxBdZ1NECaZxjeiKjE
+ Mc6WcW9DbjLg9BZ4ce5zWKSJfHtruLSZO7ZNGDt13f/Au8BCKbJYtMTe0f42H6pH5w8ZAo
+ +t7jfThqWQ8b7kbitTWncUGpOJ+btlalFWzm6EXsnnTYDWtRZGfCzqXbZJ8YGt9mZuSh77
+ Zv80+hzRRSq+t+H56Qvev1GhJHOZoPOtPdSL1I0m1MfRdXGPr4yHVC3xuk2K0tDqhWZJvl
+ VbZyPjhbGNNzgorXdj6qVf9x9fxsDFSchHbvkV9IYbLE/nn0o4NQVaDEz2g9D5ASI0lq2d
+ v80ydnrq74iYFXiMd0yJyj0uJDgriAFoQKiFAmKbIKGQ2yQkmvergbm1rJ2NIJavCCL06z
+ FqriaVi9ymQWU6yOBOga/ritgtWDL3QcFoM7wrRKr9RAgGjuW97n8l8fbnV2WnZEcVsKmO
+ N0+Jv/FCSkNE2FwVnh2oxitHvmGrm5xkc0mX+05+049aYhLbROIjXlx4zICt5Ok3Syt6pu
+ bdz3/j0KYl5vpbJAYDJ93Aa+s6/r85JyPupfBuqvbZq5SePgCQEEqEG56Gs6MKYWNszb0A
+ aEQVNyoiWrZz6V61N8gvdKCJi3Xo/pdddgA6RsYvsa7UioKoCb+oACbNKE0EMYtpbPBsIX
+ cQoXgFI3JKEFvcN0dQnAKj9eNVLMy/S9Gj/KhHFcnHR5F+hPZyY2fU+na9R0VfWwVSlJ/R
+ QLs+RpARMh1f5i72Nla4lVXrQAVblvYFFcKwVl9u6QpX6fV5cEq0ooiHwQ6PIsQEIgoUDZ
+ cUSeGSiKJj7OgqyzNUWgJ6To6/luPAFrVW/U0ek+6y/30V8DwD+PnKMToi+1EtI8em/P8m
+ 0IClewXnMbI/m/3u8R39JsSJBdjOmsuPPMxGVIkrp4rTOhx58U+V5fQ4j3xKXTasNMASOQ
+ UPjoO073ZLzzOzF4Na0AyxKXU9QB3jJ1ZLcuzt2e47Y+RhqO1NsONhcLM/hmiKrWrMviL+
+ iKGkyj+TjtEGKBJK9ls567pAgOFoCbl/dH0lcKTOG+d/yvprItiPgS5nZj1vnG11iKf/LI
+ CJVTVDlfmQCRlnbtWkVjSYepgF+QfOCRNjBQ5zBL2NuWDlaZ0A==
 
 
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+Hi James,
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+I'd like to check both cases against mainline for v2. I don't plan to =
+change the duplicate lookup in this series, though. A GC pass can stop =
+after 128 entries and resume later. If we did that when looking for a =
+duplicate, we could miss the entry at the tail and count the same flow =
+twice.
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+Thanks for offering to rerun it!
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+Vladimir=
