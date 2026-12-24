@@ -1,84 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798089507;
-	b=NI1i3kOCzRq69XlU0qpN4Qi7GPC7rLc970ZCPlNM3ptigEooErwRj5cq+iiFH9Z0FH8i
-	 Y0diduDbRG4p+Fmb2GYbcwspXS6fpYJnkMf6NYeQ9QPbe2MBfbkHoqwvAuNR392Or1oA+
-	 ySGNQ6ZK8WG1KAKi6pR+LDBTbU+QAsRDJ5EV+thIkWTpPnB9qT/gzEKs0nL2Ai7TkRwav
-	 bJF9MUt+6I/JOT14A5FT3ELDFWbCX+xyHvZ/9z+7h4azGQIzJdQFyaB4RcJzJr6d895cr
-	 ULwGTupgFxAw+Wbjtbyk3wOOC5dsfU095H1AgJGOzLv52/gjBLJph0WZZI3evIMX/2Q==
+	t=1798089508;
+	b=Z6vj0Gm2e9UO4nAR3Pc99lL0Y/4XEY7O0tmH4cGbwJ0jF+abs5shTh26nCdokwz5I8P+
+	 3TGWPK0PftpJMf3dEB8Yh0W2jkDZTtpZUJZj5QaAgZB/WnZRqYH/DcLJUwhQ48naZmMVL
+	 hmU5ATkbIRfWtwDKF2fzJ3Ao1G8Vf/yiivnJolKG+iu3G5/REDpcTqbjFBN4R9/WlPkD1
+	 aRE+OdtzW9ycKkwxLbVMPUYplPBm+iw+mc2xTbfOYhK7/flWNDzgIVpPjcaYhLm0LdmAr
+	 7Zehn5nliLVrFHS+A6IHckkCtnZGZ2HWtIV0BI72wZN2g/aM3T5hWGJMmvxaIFMIeHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798089507;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798089508;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vUyvsaIwQjRVuhnWyLuhJRYT3rl64i8DRrAXNQmaSPM=;
-	b=fyejEt5HuqjgpDtVmGLFNMI5y1MSD0hUqmi8y3fYU64/EKO3XGdUtlZiUAnnSTYPp+Jg
-	 pPXNQ2Ch+oCkh7PYZ4FJUD/FlgJLGbnvYix2IaOzeGEZT0ZzLkHEOlvDd10BAe7200xa7
-	 VENDjkO18KIK+9GxNB4q2ap4ckTJp/NBjuszDbeK6oZqraa3EmQ7qer6hXoOC88opKbUQ
-	 KAlOgopQQEnooAFwhMnHFJhhI3aOInGvg7pEbDe8rvhZ7gHdjIbjvR0d9cwjhc9Sb+dL3
-	 +VRNGgLMQJXa/8khs9+QQiG5A9XdSzkh4vyZwAhRIv2H0RAlOk9XVb1s9/c4PWmJwnw==
+	bh=VwB1DWO840IXz4iPfstW6femXUYlYvynfeU9KfvWwec=;
+	b=DhXimnek1Psz/qzxRqWP9j0Z1U81FBVRMjxDajB8H+UID05DXHGrlmxAM7SQSYvRvb+y
+	 41zzoT1Jwg+KNCOnoxx3GrStpw3WreERTXXa4okfvA7bdMNY1hBkXXA767sjvangjULAn
+	 JhaHwO3xPiH/3+mpjt1zuI5JPvfO6YNg1FpXVMvpIaNEi/0e/E0v1eSc6GmB/rGrPurHw
+	 SXBzTTx4trEilaxBKo3bXC173DswZfbWkbMAO5Ctspi0qfaR6Gjd17h+od4JrBhJuTjdB
+	 FkDFfqWS32St6kk1LNdLWREbzVmdvU4Yxhjq7VJ4AKMVa4UDUTPcZp0mAKm73XySxrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GSsVUkJa;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zYxlag71;
 	arc=none smtp.remote-ip=74.125.82.179
 Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19882606A33C
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 05:18:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19882606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BAEA606A33A
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 05:18:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BAEA606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GSsVUkJa
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38a3a7cb097so4931246eec.0
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 21:18:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zYxlag71
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38af265f23cso5010382eec.1
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 21:18:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798089506; x=1798694306; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798089507; x=1798694307; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vUyvsaIwQjRVuhnWyLuhJRYT3rl64i8DRrAXNQmaSPM=;
-        b=GSsVUkJaHq/TEPhqNtNa3MLDA6GczdaK9mKflcqAJoFIL7CmGjHl1RuMIjqXERrB9r
-         w43u99kXkoKY5CalhUFcMhgsVQ6FGXS2JyU6/Q91V8xDYtaUVDVlgfW+knjNNVvSr65W
-         hPF9kju7F8psu0ivcJGwJERHEETqRqYma8qUG7v9djAsuwMI1yY6AFjcN15p63pCVyvp
-         qrrWOmdA0khLc901BFTJppIaw02otiik0p2lgGe/+nIYtjmVg2hPK9u7wiIlTOE9FucG
-         JqHeYVTCMWdd9Mq4138lge7uzTVZzEhiQI4zpKoXNyq9na94UMMIi+/DX73v5n/+slil
-         jD+Q==
+        bh=VwB1DWO840IXz4iPfstW6femXUYlYvynfeU9KfvWwec=;
+        b=zYxlag71FCIXygVpfS6jnYg5YSh2E6DXLc3QstTUpEkrC1dABy01Uo6+JFzKuu5XQc
+         /uXYJAuy5S5pohd8a6fWxBDcnqgIHwH5r02sK1be+z9ruUGBh34FT7hv//FqPDK3X0Za
+         8a/GjUQVyWy8pkSYqZSYrjIueAxYz4WTBKnNjSIiEb4QxX7w+pRVterqFArbgAMHF7of
+         1gXmZYH68NyIp33eNz6s8IfE7tYqZjJncaMqxwZp/ts8klitf4y6c2oTNS0M9y6cBkYq
+         l34VbWVmGtcnt0U37UorZCq/RJju7O0IBGSCn57lC+0Z7rH7MtTzRu2TTCyjUTfcnu1B
+         xZ2A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798089506; x=1798694306;
+        d=1e100.net; s=20260707; t=1798089507; x=1798694307;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vUyvsaIwQjRVuhnWyLuhJRYT3rl64i8DRrAXNQmaSPM=;
-        b=cPRqmBf0K5IM+WMCaf93Qc4mTWPFkjXPnLsGxCU9U2uBzI7gp2YORwvwDXXAkHsvhs
-         etSzrV8A7tEcUdcfNoIk+HcfMr70h5QSwX6Lp87zAJlYftBz59y0Nz3zBwBubvZTqonC
-         ylL78YVmnD4rf1NJBuKOLHYed0hNs7/+j1dwzIKRTvQHGSjTVmIne1h/Zgr1QeVKcaKF
-         sbfvQPX3FJaY3s8h1g7XT0aaepHWQk0HEtU3Ye86LpgQ7/a5oDmUhXaXGyH1ynaiI6HJ
-         hOZqo01J/wuscvGy4+FUiumFbIPuz5joE44qveaF4yqXWRVdoVuj+6DXMarG02pUeIJn
-         pFJQ==
-X-Forwarded-Encrypted: i=1; AL+hErHAmIxMuTh+OIv2QP5JQEh8n13CNLzCB1sBCFdIbS5lU/5lGsvXp1o+yaTzMBTjhjqvTttynXcQC2CoyHI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHkfoOjR2O1iH9qWTHAM18bJkI2+XRoUu7uHyEoXswwBUpEtDii
-	mynFV0y6riayD6aIrT2ux1CTC8DrJwCSKYPr2/GNPENs9xc4ohd/TEqV
-X-Gm-Gg: AZFdTZfGkg9DRxT1pWxoKI8ePJ5803BIM8j2XblpMnn4WlLmBAqclaaZmA3vdwXeBsk
-	sl/4iZR0xWVgLKUzdxqKCq4VtC+IhSUVM9HzHC5aKMylQsZY+7SR2XQ1jxupK19xbZ7Dr5IhV5s
-	Zbx7nAJ1/cVQq77dTOUwkz5SpCuLenoo/mYXtR6xLptZoAeqz3YwyCFbLlmJBrDyi6u42KhQLLu
-	rDsDXbcWj40ROe0YrqrArwS47VQkmMFqHjg7jJHZh0EIUePQiGQb/+16+F86IsA1Cd9W/NwS9ok
-	Zu1mqtUe9CGOE/mNOBWaV6fWj+nqb5mOWREzmHD8pLgQaTF6zR7M55oaSzL3DE19b91kmoI2POF
-	g49iAnw8qrpLot05nu61HSFr03okb/4MnYu1ae0xBr3HUocdViDprws8qApfqr6/sc8dAkplrPc
-	6FFngAAk5n7P19m2SwIIR8CquR3SJubpb7GW83B5u4JBEdQaXj4RYxVCOLPRdqyj80r3QUjcoet
-	jx6yOkA8rNC4kyX2utNOdiCwI/0HaYkq/qQM68Ra84cNr0AWC0NyTHn4i5erTgJKmx10oNIYVSJ
-	/GfoFKZUVFNi8/4Hw7TUAlZvnMpwFMbE+Gd7UEGS5A7VhFo76QgpFY5tp7dijpkC2Dua8Fi7p6x
-	a0OBEyk+I+OwPD7grHJu/S5MgnoMX5UXEu7MdSw==
-X-Received: by 2002:a05:701a:cc92:10b0:1b7:7637:2543 with SMTP id a92af1059eb24-1c9b3738816mr6649327c88.4.1798089506168;
-        Wed, 23 Dec 2026 21:18:26 -0800 (PST)
+        bh=VwB1DWO840IXz4iPfstW6femXUYlYvynfeU9KfvWwec=;
+        b=fzL/5J+miXf83jutWHhj1cotktynCFbFdbqka9E8908Fh76w4kjTW7b7wt3+UHIUOH
+         3Nk9VDyIGQjEwOJadzVFPYK2ZsIvZPQW/RHm13bp8xTj4VApbs5dkCapoaYVkJNN4M+M
+         tajg7urUntR+eZ5ZA71QOp2Igsd84K7MX5aUoeS+LeduOt9VSOrSTQoOZUZcIBL+z4LF
+         9eDPRTBXP98xPhdwIztdJ+8x9tb5IqFQ0R1pKBpuTSg91gFAm1E3kU5xvp08JGiIt+bZ
+         rkcxd4fqJuEge5aNA97Rr7VqJ5UxMCcHz+VFom2zhfqf8ixQsjGeVTyIZfec4HTHVtU6
+         obvg==
+X-Forwarded-Encrypted: i=1; AL+hErGyiGgnbG3RMej6spCFG2/MUKrojTVY+bTkamLXGipYMsDqu3hbhgCuzUghxZKRBc91OBTjcH5bRTnTxYI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFHVl93WzdIRAiqboDWTezO5a6eql04Zrlu2K+0CjhjxZcsjIwN
+	Fg7C8wWg90XAVPUmsq3qGYlQ/8owKJjbRexpHBiyQqUX2sLADHZbkeWQ
+X-Gm-Gg: AZFdTZd1DaBboqwPaLstawnFxHDu1vPQQESrzVgSkZXjAvxAJZP/s+qOtSeKN8t8y8f
+	USAPrghthtwN3LTKSiWbcYAbMFPBqCcG9WOJoR7AyAk9wT7JMFpu2iiitwBz8RBw6yE7pm6sr5+
+	B3CYwg9P3YIJOM+DUnxAGHVdhyYHAp+PSNI++0u7/RFZ6bJA5HVWgMYONuAngrLDjUxMA6HQTFz
+	xKNvMqDJMYUw650zv5IGq7ntpXYC7YJFa8sGiAtU1LHjgUyJ9EjKXxbOvb+w9ggfoPN/aGziQu6
+	TxNeSL0gt5+rifvDEkAJpJvEVQb0rtpZarvWfIbVe6aMRe7RuOhj+eeqBmxjwda8rFOvC8m3E92
+	ZNRc0x3BmWTTSnRC4fy0yEfTVR7sNYJ8Qfg2BwP3JYI6tXIvs5j9kWkE26w7IDSzBxhcNgQ+OFm
+	7ZSZUAiZpeFqX8gvslEPsTiq3greOZm40YXDTYGWco4eeQakBWk43YaYJP3Vl9jWaaerdJhAqlQ
+	m/B1zClIj+8JJs9GXJkSj5IZvxqBFkA5jk3QX17J+GTZ1L2ExgRCzy7aueqGKVZ/taH4AqbSDmB
+	lv2kxInxWeOUOLK8IRzuMGpzmKLAxuuLgR6LOQExFuNPNfMI+dm+n9/tVWAjTo6A+sl+szMcbBW
+	4ZNpbtA7WMv8xseOqusedY1h7CckT8CyYnXp11g==
+X-Received: by 2002:a05:701a:cb8d:10b0:1c4:2ae0:8ee8 with SMTP id a92af1059eb24-1c9b94df814mr7171638c88.26.1798089507368;
+        Wed, 23 Dec 2026 21:18:27 -0800 (PST)
 Received: from dtor-ws.sjc.corp.google.com ([2a00:79e0:2ebe:8:7dbd:9648:a47:5f94])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm54417223c88.11.2026.12.23.21.18.25
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm54417223c88.11.2026.12.23.21.18.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 21:18:25 -0800 (PST)
+        Wed, 23 Dec 2026 21:18:26 -0800 (PST)
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 To: linux-input@vger.kernel.org
 Cc: Jiri Kosina <jikos@kernel.org>,
@@ -93,9 +93,9 @@ Cc: Jiri Kosina <jikos@kernel.org>,
 	Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>,
 	Linus Walleij <linusw@kernel.org>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/3] Input: ff-memless - fix live updates of started effects
-Date: Wed, 23 Dec 2026 21:18:18 -0800
-Message-ID: <20261224051820.3549373-2-dmitry.torokhov@gmail.com>
+Subject: [PATCH 2/3] Input: ff-memless - preserve FF_EFFECT_PLAYING invariant across updates
+Date: Wed, 23 Dec 2026 21:18:19 -0800
+Message-ID: <20261224051820.3549373-3-dmitry.torokhov@gmail.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261224051820.3549373-1-dmitry.torokhov@gmail.com>
 References: <20261224051820.3549373-1-dmitry.torokhov@gmail.com>
@@ -110,46 +110,98 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-input_ff_upload() invokes ff->upload() before copying the new effect
-into ff->effects[id]. Inside ml_ff_upload(), state->effect still holds
-the old effect, so replay timing is recalculated from stale delay and
-length values. Calling only ml_schedule_timer() also leaves hardware
-running with the old parameters until a future timer tick, and dropping
-dev->event_lock before input_ff_upload() updates ff->effects[id] lets a
-racing timer or playback pass read stale data.
+FF_EFFECT_PLAYING tracks whether hardware is currently outputting force
+for an effect slot, and stopping an effect relies on it to decide
+whether a zero-magnitude update is needed. Clearing FF_EFFECT_PLAYING
+prematurely on effect upload or gain changes breaks that invariant: if a
+playing effect is updated or restarted with a delay,
+ml_get_combo_effect() skips it while state->play_at is in the future,
+leaving the actuator running during the delay and causing a later stop
+to skip the zero-force command. Similarly, restarting an effect without
+clearing a pending FF_EFFECT_ABORTING bit can let the stale abort cancel
+the new playback.
 
-Copy the new effect into *state->effect under dev->event_lock, compute
-the replay timestamps from the incoming effect, and call
-ml_play_effects() so live updates to a started effect apply immediately.
+Keep FF_EFFECT_PLAYING intact until ml_get_combo_effect() actually stops
+or emits zero force for the slot, including when a playing effect moves
+into a future delay window. Clear FF_EFFECT_ABORTING when starting
+playback, and skip triggering a playback pass on gain changes when no
+effect is started.
 
 Fixes: 7d928a2b14ee ("Input: unified force feedback support for memoryless devices")
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 ---
- drivers/input/ff-memless.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ drivers/input/ff-memless.c | 23 ++++++++++++++---------
+ 1 file changed, 14 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/input/ff-memless.c b/drivers/input/ff-memless.c
-index 64d7e670abd9..b772be6e5de2 100644
+index b772be6e5de2..afb7e745d884 100644
 --- a/drivers/input/ff-memless.c
 +++ b/drivers/input/ff-memless.c
-@@ -467,13 +467,14 @@ static int ml_ff_upload(struct input_dev *dev,
- 	guard(spinlock_irq)(&dev->event_lock);
+@@ -29,9 +29,9 @@ MODULE_DESCRIPTION("Force feedback support for memoryless devices");
+ /* Envelope update interval in ms */
+ #define FF_ENVELOPE_INTERVAL	50
+ 
+-#define FF_EFFECT_STARTED	0
+-#define FF_EFFECT_PLAYING	1
+-#define FF_EFFECT_ABORTING	2
++#define FF_EFFECT_STARTED	0	/* scheduled to play (may be delayed) */
++#define FF_EFFECT_PLAYING	1	/* hardware is playing the effect */
++#define FF_EFFECT_ABORTING	2	/* stopping, needs zero-force update */
+ 
+ struct ml_effect_state {
+ 	struct ff_effect *effect;
+@@ -342,7 +342,8 @@ static int ml_get_combo_effect(struct ml_device *ml,
+ 		if (!test_bit(FF_EFFECT_STARTED, &state->flags))
+ 			continue;
+ 
+-		if (time_before(jiffies, state->play_at))
++		if (time_before(jiffies, state->play_at) &&
++		    !test_bit(FF_EFFECT_PLAYING, &state->flags))
+ 			continue;
+ 
+ 		/*
+@@ -362,6 +363,8 @@ static int ml_get_combo_effect(struct ml_device *ml,
+ 		if (__test_and_clear_bit(FF_EFFECT_ABORTING, &state->flags)) {
+ 			__clear_bit(FF_EFFECT_PLAYING, &state->flags);
+ 			__clear_bit(FF_EFFECT_STARTED, &state->flags);
++		} else if (time_before(jiffies, state->play_at)) {
++			__clear_bit(FF_EFFECT_PLAYING, &state->flags);
+ 		} else if (effect->replay.length &&
+ 			   time_after_eq(jiffies, state->stop_at)) {
+ 
+@@ -419,10 +422,12 @@ static void ml_ff_set_gain(struct input_dev *dev, u16 gain)
+ 
+ 	ml->gain = gain;
+ 
+-	for (i = 0; i < FF_MEMLESS_EFFECTS; i++)
+-		__clear_bit(FF_EFFECT_PLAYING, &ml->states[i].flags);
+-
+-	ml_play_effects(ml);
++	for (i = 0; i < FF_MEMLESS_EFFECTS; i++) {
++		if (test_bit(FF_EFFECT_STARTED, &ml->states[i].flags)) {
++			ml_play_effects(ml);
++			break;
++		}
++	}
+ }
+ 
+ /*
+@@ -436,6 +441,7 @@ static int ml_ff_playback(struct input_dev *dev, int effect_id, int value)
+ 	if (value > 0) {
+ 		pr_debug("initiated play\n");
+ 
++		__clear_bit(FF_EFFECT_ABORTING, &state->flags);
+ 		__set_bit(FF_EFFECT_STARTED, &state->flags);
+ 		state->count = value;
+ 		state->play_at = jiffies +
+@@ -468,7 +474,6 @@ static int ml_ff_upload(struct input_dev *dev,
  
  	if (test_bit(FF_EFFECT_STARTED, &state->flags)) {
-+		*state->effect = *effect;
- 		__clear_bit(FF_EFFECT_PLAYING, &state->flags);
+ 		*state->effect = *effect;
+-		__clear_bit(FF_EFFECT_PLAYING, &state->flags);
  		state->play_at = jiffies +
--				 msecs_to_jiffies(state->effect->replay.delay);
-+				 msecs_to_jiffies(effect->replay.delay);
+ 				 msecs_to_jiffies(effect->replay.delay);
  		state->stop_at = state->play_at +
--				 msecs_to_jiffies(state->effect->replay.length);
-+				 msecs_to_jiffies(effect->replay.length);
- 		state->adj_at = state->play_at;
--		ml_schedule_timer(ml);
-+		ml_play_effects(ml);
- 	}
- 
- 	return 0;
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
