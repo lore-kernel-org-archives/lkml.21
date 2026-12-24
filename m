@@ -1,92 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798101984;
-	b=kF47OdoNtdhdAm/43wgA4QK5tJO0Z1yxLvif/gRZPVXZf+fxgpqSgANWNd4IEqIGl/O9
-	 pDZCUOVE2My+zPEdSnX7Dm/5LR0PxrXx9Jrv/pG9GaC09l99zdpnDL96xP483iAYc6I64
-	 c3uL9nLunJN+zSB6w/6tQhLRIhlSNxv7FlTu/5BfzD31/UGnKh8HazwfUNYEcT0/AUHp7
-	 ukU49TquH1vFPgqVLBr0lqduUVHjgZbU2fkPcg+Mm/zPFhlfkA0roa4TfHZ1nqPBIgFQ9
-	 M/y4vuBDazPS8lX4Yt5ql5FMc4QalQv5W6L4kuIOpGGYTlT9uLOJZYLg2IMMVBtxZDw==
+	b=xFC22o5FeP83L654KVMLATQkKsiB7aF+LASr/pDP/1vAFtgKQDh7Sph4340HIbGuacew
+	 CxyISPJn+9mtmRUlm7cNdwZaYZ+kufJWIGI0frj6vS27OL+4R0sKk/exSxUkYhzZYJFw7
+	 kQizmzV1iL7L7AbyaMlMpis37CX75S4WkgoGZsJoWxynqtQVUTP3vDKIG5kiuGCLmZh7d
+	 IF4wPplT6lmKjdIjDWArqIRr9Z9mU/Et48zGSavyqASOK2gYukLWVr8GWdISiKDc+d0ei
+	 HEu3DTOAGOJ53qzaH26xOtV5NwcDs7uKsj+YimSDqbtsZX12BuGmA1x4x+/GNUS2krg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798101984;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Subject:From:To:Cc:Date:Message-ID;
-	bh=4g/0bUVbli1EcHy9wp5qIsYhJup6jaXBigsO2F2D488=;
-	b=MkmczZbngyPWkRCC37+5l2ZW1gEBfWkx/qNWYp6fIw7HRt8yk41bhbQ/2epxCetKgKM1
-	 c5uEt9oCFrtlKy8ZtKLATnTIayGqJCnDCM/4uzekhv63qtFq9uBSF9fi9Ei9AQ1zMh6bj
-	 LOxTuPPyFbXepyGVqDppIz5T9uoAMn3qGynIzEFq+fsfzv8JRhs+Qh4uh1QUeL18JArMV
-	 nQ3skdovWDaqClKATQBhA3BCMuHjP3oHtfexLIFzYrLmzILQDntuJG0YDFLntxry47Ci+
-	 sgIP8+jVilbjHBAHlx77rZQH0A2m9NeTNOqbqUNeNmQsGTEIvPR6XDu0xlcldWSswqg==
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=L2/6AO963t5mpyaiFpkwqtkebIw/85FWaef+4QK9n8Y=;
+	b=uPM5EUjmbCcX8LU5fxEtmINtz/hIFxJXcMEeTM3ixTYFz1bJERGBLMV8fApr38Tz6l4k
+	 iVTIz6sGuiF6fqa/r3G6tLxBVI/d10hzrcjM4d1E/0+PnyvGpedFDsgcIA69K4acyB1BL
+	 M6JKIQ+JM6culWH0PsudaNSfgyZ13QfbpKXS+7ctfbAQs7Xt5GW2tHawY9vbfPAf4k+Ld
+	 dht4On0ghZjZ1x0jloDPApqnUdkOEyaZfiIvm3RWq9Xd4le8TjeB6Dl9G/5UOSv2/HLEA
+	 DcU/Wa50gawPtQxWUi+Hu80AEkIc5auJdP4ldVO8vYZGicREcZpqimqIa8vQhtmeMhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vNs4wkti;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GLkNR+rD;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2587E606A33C
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 08:46:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2587E606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E26D606A692;
+	Thu, 24 Dec 2026 08:46:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E26D606A692
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vNs4wkti
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f554371927so17349615ad.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 00:46:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GLkNR+rD
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798101983; x=1798706783; darn=vger.kernel.org;
-        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4g/0bUVbli1EcHy9wp5qIsYhJup6jaXBigsO2F2D488=;
-        b=vNs4wktiy5YtV0tbdGNAplmf6QgPkC6JUx9mCRwIwbxznhCTujWD/2xNtXxAiz6YQl
-         TP8iIkAtmgjJtjLv59egGwTm/mBo++4BbnjSqdpWvWGBiAY/sNYUshuxIk1j5DB73OFA
-         ibVgn47ksskFu2hdblBSsnEepeOfAcsF7HD9FuSHFyo0gC/8meUXWbtBOZTYiI5UcqFm
-         JXsHe/2sL6LQa4DLMxTVpXAls6L4qt8s3gNrprVcSmVt7FFrYbNJw/XTNM8AZIq8tzrU
-         qmUh7dvDQgHJfYKRvDnXJ6UT5WTYX8Bpk7MCshZcoMm/lTyRqmmnX7ggt/jAzkcmrA3f
-         q0zw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798101983; x=1798706783;
-        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4g/0bUVbli1EcHy9wp5qIsYhJup6jaXBigsO2F2D488=;
-        b=13C0q1G1BVYaWe0ny7Qf17cnXjJnzEhgM3GlbkFi+ZS4GCRdw1skkF/Str60eNkpbL
-         yiVP8peWAKu8y7lHkSu48G1Z1YfhgH6caiHjlcmufUwH4smxNvzprpuT7LR8uYSAAdJt
-         sQ1UJEy5ING8Rb/hqPJz1KuWAvtZXIfn49d3Q4thZcOHBuDXAQhRI4TOFBYWOtarxF+e
-         HkMAbgRNk3BVdrt7kt0bid5L/W4YR1VobUQKOd2HV9OxeGcRYJDI0/rpJEzZcgjvJqSL
-         mbh5CxIX9tNj5hmL4hB29EF1iXQz46fEn6G6nrgWTUPuIRsgLUDJ1enA9hPBmuRTdk1c
-         oZ5g==
-X-Forwarded-Encrypted: i=1; AL+hErE9r7RrPyV6iW0w72hO1NchwGwUcYn9HSXuv1Gdy9F3FEPoKQGiBMwKA2AMAJbQm1NoHyPVhFH2Q0MDRCc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGB1nSEG9VAKVsVg3z0WQF2UQF8V0qXNntFM6pRYHaA7JWtaRSa
-	AoMR+I/2NGc137nBjNMXmkeJdaSCYGL06U7E0nC3H4Ob+jdXgWu6g7dg
-X-Gm-Gg: AZFdTZd1Jzpqvnnwqx50/NzXEY1fKe6stLL3EBIyQNNKRUFBAAp4hZ5UV2juxSe4cZg
-	Y6ZVtjGOtRd5Ska5ZOWow5eCMNquls3LPhTWiTF+8F7kXLtm9iuucCigoG60fOdHnAMTiLFsgzt
-	28Qkfd1Bh6dls/gwEch1+oBG5Jxz6wIpZdTLgPawEs+MXvLjMQlp4PGiERTAAI/+3XlsimGsFWB
-	OzkCBzAOWPBaeJNNj6DWTYr1SsQ/FSxJ/TVIdUxktgDeZPGwbvuhnOrZUF7dLW446ycnKMZMfb9
-	b+ie1oLjKqZr3v5879/FlCfCRSwqvepqrKNw3H7ngU3kRcuC/4Z836MZ2v0L+H9RdbiRJbXLiTr
-	fyEHeE99wqe9x/iJgHTR+aj6rCmzAryGw7mtzJwi0PIQuR5Hciwy5jQW2ESOhan3jDTqX/6bkoQ
-	Pa4Ci4Ej8MFCLUSbcLmOqQev53KNjpC5zUGO+zLbtHAl83XHc0rPln7haWXA3nEuwna/lTAAbQU
-	CadK4nwr2BnlwAVyMDk1yxwRyiB3zs1R6BbUlHfnsZHWY9+TvMBGZmhGGZSpBGLTrTsKrs+mf9E
-	kQ77njDiKwspEyz//qT29cvBrX3VeqN/3zBOdyIXco0QxHdXh6Aj+dhwhmGHCg==
-X-Received: by 2002:a17:902:d4c7:b0:2f7:15a1:50c9 with SMTP id d9443c01a7336-2f77215237cmr58717705ad.23.1798101983492;
-        Thu, 24 Dec 2026 00:46:23 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212744sm111639785ad.22.2026.12.24.00.46.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 00:46:23 -0800 (PST)
-Subject: [PATCH] cxl/hdm: Hold the region lock when checking the decoder
- region
-From: Alex Guo <alexguo1023@gmail.com>
-To: Davidlohr Bueso <dave@stgolabs.net>, Jonathan Cameron <jic23@kernel.org>,
- Dave Jiang <dave.jiang@intel.com>,
- Alison Schofield <alison.schofield@intel.com>,
- Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>,
- Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>,
- Richard Cheng <icheng@nvidia.com>
-Cc: linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 24 Dec 2026 08:46:16 +0000
-Message-ID: <179810197685.3856667.3284225068817879188@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798101984; x=1829637984;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=L2/6AO963t5mpyaiFpkwqtkebIw/85FWaef+4QK9n8Y=;
+  b=GLkNR+rDNdFigoSft4O1ToNQRn0ehQ4sU//h7XI4z5Z1MqvNsAFd9gXh
+   re3AxGpkwBSHt7oy+a1PhOivC4FXInW3RwyOCG8o6gbQV1S42iYo9MCUV
+   mDH5Z7EgT4C3fYjshxXjiTfF7kJV03EI2prjbBIx704drDNci+pHIFV7j
+   XeGTYV+jk6RVpN+aPcN+ucIFcMwuJApsyCBDoos9QHsEhj2mmwODDAqsy
+   zMNh6azQwcXmzBgynm7D7z0EEUencUkJPhuIxJj3fwFMNoVTClFvGcyxJ
+   CEcOGhxhL74r/MpzAerOL5At/2NjPubWgo6p4ApEji+9pfl0BKspaROaD
+   g==;
+X-CSE-ConnectionGUID: b2/jACgNRuCE1q+OjG81WQ==
+X-CSE-MsgGUID: Gbeu1x5wTIeik+5VYaydiw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7217767"
+X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
+   d="scan'208";a="7217767"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 00:46:24 -0800
+X-CSE-ConnectionGUID: wJG/7li0TAKWSHkG9naC8A==
+X-CSE-MsgGUID: xMQpDBiFQnq6dhl5PutDWQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,124,1794902400"; 
+   d="scan'208";a="21422371"
+Received: from faizal-nuc12wski7.png.intel.com ([10.107.255.69])
+  by fmviesa013.fm.intel.com with ESMTP; 24 Dec 2026 00:46:22 -0800
+From: KhaiWenTan <khai.wen.tan@linux.intel.com>
+To: Rodolfo Giometti <giometti@enneenne.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Thomas Gleixner <tglx@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	david.zage@intel.com,
+	weifeng.voon@intel.com,
+	hong.aun.looi@intel.com,
+	christopher.s.hall@intel.com,
+	khai.wen.tan@intel.com,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 4/5] pps: generators: cancel TIO timer outside spinlock
+Date: Fri, 25 Dec 2026 00:59:21 +0800
+Message-ID: <20261224170008.2261788-5-khai.wen.tan@linux.intel.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261224170008.2261788-1-khai.wen.tan@linux.intel.com>
+References: <20261224170008.2261788-1-khai.wen.tan@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,63 +87,75 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-cxl_dpa_free() and __cxl_dpa_alloc() test cxled->cxld.region while
-holding only cxl_rwsem.dpa, and then read the pointer a second time for
-dev_name() in a dev_dbg(). The pointer is protected by cxl_rwsem.region:
-cxl_decoder_detach() clears it and drops the region reference under the
-region write lock without taking the dpa lock.
+From: Voon Weifeng <weifeng.voon@intel.com>
 
-A detach racing with a dpa_size write can therefore make the second load
-see NULL, or see a region device that is being released. The argument of
-dev_dbg() is evaluated when the dynamic debug site is enabled, so this
-can dereference a NULL or freed region. The flags test has the same
-problem. 
+Disabling the TIO PPS generator through sysfs or PPS_GEN_SETENABLE
+can hang if the timer callback is running on another CPU.
 
-Take cxl_rwsem.region for read before cxl_rwsem.dpa in both functions.
-This is the same order cxl_region_attach() callers use (region, then dpa)
-so no new lock order is introduced.
+pps_tio_gen_enable() calls hrtimer_cancel() while holding tio->lock.
+If the callback is waiting for that lock, hrtimer_cancel() waits for
+the callback to finish, but the callback cannot proceed until the
+caller releases the lock.
 
-Fixes: b9686e8c8e39 ("cxl/region: Enable the assignment of endpoint decoders to regions")
-Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+Cancel the timer before taking tio->lock in pps_tio_gen_enable().
+Use the same ordering in pps_gen_tio_remove() by taking the lock
+around pps_tio_disable() after cancelling the timer.
+
+Fixes: c89755d1111f ("pps: generators: Add PPS Generator TIO Driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Voon Weifeng <weifeng.voon@intel.com>
+Signed-off-by: KhaiWenTan <khai.wen.tan@linux.intel.com>
 ---
-    
-    Similar fixes:
-    d03fcf50ba56 (cxl: Convert to ACQUIRE() for conditional rwsem locking): 
-      the current lock layout; callers that need both locks take region 
-      before dpa (region.c __attach_target()), which this patch follows.
-    
-    Build: Compile-tested with x86_64 allmodconfig: drivers/cxl/core/hdm.c.
-    
-    How it was found: by an LLM-based static analysis tool that starts from
-    existing bug fixes and looks for other code with a similar bug pattern,
-    then confirmed by reading the code. It has not been reproduced at
-    runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
-    hardware.
+ drivers/pps/generators/pps_gen_tio.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
- drivers/cxl/core/hdm.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/cxl/core/hdm.c b/drivers/cxl/core/hdm.c
-index 6329eb3b9214..132c12d4ee18 100644
---- a/drivers/cxl/core/hdm.c
-+++ b/drivers/cxl/core/hdm.c
-@@ -597,6 +597,7 @@ int cxl_dpa_free(struct cxl_endpoint_decoder *cxled)
- 	struct cxl_port *port = cxled_to_port(cxled);
- 	struct device *dev = &cxled->cxld.dev;
+diff --git a/drivers/pps/generators/pps_gen_tio.c b/drivers/pps/generators/pps_gen_tio.c
+index c6d41fb2105f4..30b5682642053 100644
+--- a/drivers/pps/generators/pps_gen_tio.c
++++ b/drivers/pps/generators/pps_gen_tio.c
+@@ -167,20 +167,24 @@ static enum hrtimer_restart hrtimer_callback(struct hrtimer *timer)
+ static int pps_tio_gen_enable(struct pps_gen_device *pps_gen, bool enable)
+ {
+ 	struct pps_tio *tio = container_of(pps_gen->info, struct pps_tio, gen_info);
++	unsigned long flags;
  
-+	guard(rwsem_read)(&cxl_rwsem.region);
- 	guard(rwsem_write)(&cxl_rwsem.dpa);
- 	if (!cxled->dpa_res)
- 		return 0;
-@@ -659,6 +660,7 @@ static int __cxl_dpa_alloc(struct cxl_endpoint_decoder *cxled, u64 size)
- 	struct resource *p, *last;
- 	int part;
+ 	if (!timekeeping_clocksource_has_base(CSID_X86_ART)) {
+ 		dev_err_once(tio->dev, "PPS cannot be used as clock is not related to ART");
+ 		return -ENODEV;
+ 	}
  
-+	guard(rwsem_read)(&cxl_rwsem.region);
- 	guard(rwsem_write)(&cxl_rwsem.dpa);
- 	if (cxled->cxld.region) {
- 		dev_dbg(dev, "decoder attached to %s\n",
+-	guard(spinlock_irqsave)(&tio->lock);
++	if (!enable)
++		hrtimer_cancel(&tio->timer);
++
++	spin_lock_irqsave(&tio->lock, flags);
+ 	if (enable && !pps_gen->enabled) {
+ 		pps_tio_direction_output(tio);
+ 		hrtimer_start(&tio->timer, first_event(tio), HRTIMER_MODE_ABS);
+ 	} else if (!enable && pps_gen->enabled) {
+-		hrtimer_cancel(&tio->timer);
+ 		pps_tio_disable(tio);
+ 	}
++	spin_unlock_irqrestore(&tio->lock, flags);
+ 
+ 	return 0;
+ }
+@@ -233,9 +237,12 @@ static int pps_gen_tio_probe(struct platform_device *pdev)
+ static void pps_gen_tio_remove(struct platform_device *pdev)
+ {
+ 	struct pps_tio *tio = platform_get_drvdata(pdev);
++	unsigned long flags;
+ 
+ 	hrtimer_cancel(&tio->timer);
++	spin_lock_irqsave(&tio->lock, flags);
+ 	pps_tio_disable(tio);
++	spin_unlock_irqrestore(&tio->lock, flags);
+ 	pps_gen_unregister_source(tio->pps_gen);
+ }
+ 
 -- 
 2.43.0
 
