@@ -1,92 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798114823;
-	b=B51JyCbWlpU1FcWup+NfPp2UQZC4PU6/5pZ8Cie7Vz7q5UX7M1btUqZ9bj5ZHMPSuCgQ
-	 ivJAJIO4F3AfByf4f1FfaovJ2cSAGurr74fYH6ibhd2u+RQ6+OViNPsAa4uNkeq2KWe+J
-	 AbLCfTTCBPHuGCLTWpdvOxaqlxUiwTheRBZvf0mD5GIMvMs60z8vPYVWrNO9WAz0aYIUw
-	 U0DN2M0AUVpmBI6EToXXFMhT0+3YALfwiABJIi1BNNFY7EapTIE0UXwLyu/gVuzBynYVW
-	 gDqzAJG6g5DSCSWDNNMua+7K2u+qjewr0YQ/sEPw0qFXxfwiC0z0xQoSkHxaKFrfUKg==
+	t=1798114856;
+	b=wX6lpV3UtVOhqhZ91jPbWhL8JD4GN29p6aOV8L7zmBT5T2hUP50iqe5wfohs750sHIhf
+	 Ny9irDGW7SJNKU71ueapnEGWxZ9LcrG56Oy8SMf3z5ljtCow3lD20+VHR/eccbptAMGQO
+	 S6YYOZqkbJreh99J2CZca6gzt8w9CwroVHQdoyG8ypxQ3eX3NeNdtqWmCnJO9UQs4yfv1
+	 rE59rVVIAeOe8o1SVx6h9x8Q6hH74P0lSCqHzZwREF+HqaJVrpizLsggEY15iayrE+G3H
+	 nhz0LK1IRJ7V7pheabxSlKoBVtwx3yxlap7g+0OPFU936d+PCP/t/bqkbSe/QqBk8JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798114823;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=jU/74E41MCCEPahs941Yze6iDBWiZMxn5sp9gS+oRFQ=;
-	b=mMCvsFN4W9c8WGnJiyrLfWwhAMSQ+uJkjqA5WQqfnzn1fa4SAkgqPUHa8T9bKi/ZEC7S
-	 +pky1sETNgSzb9Ri18PcW9kOMwgWxe8CNgsLUkMrrZKkNzhf06cG7qIr7jbbw8DuGSp/f
-	 +Chy9DBswmYq5I34WFohRuLL+RH5Z0kfNw+SSK//FmWmP9HZaJ8ihOO3UnE9nyES7GGZS
-	 rbPhx4srBB1tIytB6gy77U3mgSeeb+uc4Z3vtsHZMw51vLoq4c6/hiWaBqFWNIHI574iR
-	 BDN4O5WvX0J+oPFxipvT6NUYeN1kXZlRRBk48vIzv6mZf+NleEXZoZQUArDd/cJzAxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798114856;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=K68DYotqhwpcJuD3kU/j4efF6qSUXjONW6e5B2a4Q9U=;
+	b=HV5eEDQBV+GRNsK76DxsU3HV8Nna4l29/Pay/RNl2EWYk2PvWGUMW0tp+yRE9ncfIVfH
+	 JMvD+sUBHNGEDbb56Tjif2et5Mre9cwHc32QW2AGHoeoHWNV7g0ddU8ObVI6NejgULCFt
+	 dg00utBOa8idsEq7FqXleJN+7SCBCVltW2e1Z8JuoNejQsebqqjtMbv49FKjz8kmBWSYa
+	 VMGI/W3gQ/Rw4ITLoy464YoFsH30jrSubvzaJEWwNpKZGSqj1v5w4U9mUPDMAfc9Wu+Wq
+	 oBkQUBceiPQfSz5QBckTx660z7++YYCbCgCoY27LrO+/m0j+VkTdj56MRxSoUrAxHmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wcDrKMrN;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E241E606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 12:20:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E241E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=nT13HTne;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A74E6606A31F;
+	Thu, 24 Dec 2026 12:20:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A74E6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wcDrKMrN
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38a2a394335so3838213eec.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 04:20:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798114822; x=1798719622; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jU/74E41MCCEPahs941Yze6iDBWiZMxn5sp9gS+oRFQ=;
-        b=wcDrKMrNgpy8EqpdNAWML+MEvj4kqGsQnyZfeNW6f6Poz+EDPz7ZtiEmW62HT5lnpe
-         +KML0Pp1iu3nn/RGiy1QSMLBrwo3rR0Cw9cYAFQa6rkbzQmTvvoT3d7QMTboXiKSJHgb
-         z1DFZpXY0zg9Fex0nku5lifIvVs4tTjwuYGiYRLR/gNm4/U6sw52UWevk8lxxpUKP1Qo
-         gbF18ZCEd3jY2Q/7Nb4NQYKLMole8d+O3Ee6ZRMjp/V2s2fdKaIBaEVJ0rBZA49LT45s
-         OaYmZwsMQi6BTFLuVVv77eT62yKJdkyl5UrikYmcaHDspPh73JVrLCQd/m0+GsQabMSq
-         qCsg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798114822; x=1798719622;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jU/74E41MCCEPahs941Yze6iDBWiZMxn5sp9gS+oRFQ=;
-        b=KgYasPCf2VCreTDMotKwgExzWyNWXKmMyYAj0b+TbPCBqO31kHQlKQ/z3sXdl/O03+
-         fTuUSyeF+arldMKfsh6YdDOltJ60hDX9ocrYKxHkFxQKqiEuJ6nwLBXEqv87sJGXkkfp
-         4Tjsoy9WemggfWHoHjNMydh6Ss8SVfp3zz2LS0+y4kChslLJPYdLT9fHlOT6MqgUAGI7
-         /ms800vIM+qK9iD8761xl/b6hgmC9tg7GaZmTA5tBsW4bFoSC3shipy/KYhI3WzGWuif
-         DS2I8ElOGXpEsDgqVRfMRwW7/GhzqGHYS2L1yit7Al5cWgtVx+uKbGiELqjYhyLL9p9Q
-         zhaw==
-X-Forwarded-Encrypted: i=1; AL+hErElhUKbmJn2a+oa61I8mQmyULMZ60a7CD/boiJUFyNP45bSE0CNB2k6oZR5HAUneqP3ThewGNqJaON9M2Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHqoPatPUYoorrrIgLKByThx6oukG7IjAwW4KdiKaNQdfI1/u+R
-	hl6AGyD5oceCOE+MKIuq6Typ9vAn3+O071YeFID5/lJaMiOFSxL/tUlG
-X-Gm-Gg: AZFdTZeW4FqG8sYMGoMLbeKoJ/ULluaEE2vTMgaQhy9xai7WUGBX7K6hbXlz7n4SUqN
-	RCTf7AXl15EXHrJSlPfTd8nxNvHeDj7GWYyIT7++XX8oz1XsWKNXuQPL6d0lXEj3TKwKLl+RZQn
-	Hx6DGnGb0ySi22nefVvzJukZg9iaXxriud5BH480DEc1CuM4kaUom2cK508vsg9ihGDe9xbwoiO
-	Vd+DLrcONuRafb/v8CNcWhFE31SpnL4iB2dUBr8RRsYKxZlnrGqBaYvXzTyE3z0EQc8VEXTBS6T
-	zJNj4tmyH6MoTrEaKFEdPlrMOdFDkr4AesqwB2P0bsmeLziqbh52LgUU1GehJwgTPTXZSz18+Nc
-	1mgcnbmyMLG3h7Y3OES7/pSmTiBnEswg45qi6jFNR7BJSCjPmE1k2WKa65wXLN885FaVnlPAMcy
-	JDvC3r7g0jHlra6i4zYZxcvEyi6vOOjDrS2Z2mjyKCWVVg1Dgf7GuIUCkGwAmlC0pZluQfsfHie
-	7+8TtcEpP3toiQs6UH0Iskx6bh4F2NXkMhmbFt7eUEwx8FIcaGZGzVWnYBWcsmbcHasbQue8qh1
-	CnyRlBhJOJuq7aAFn2Zg3lfrG5X0oET6WL4elgrKPPY4kpHv3rDgwWTUTTT5neJDNYpa8439iFV
-	jFDOuqnXzBieQXZuGMLqqx48unqcsb0r7
-X-Received: by 2002:a05:7300:5403:b0:36f:4981:da16 with SMTP id 5a478bee46e88-38b1fc8a847mr11212048eec.25.1798114821686;
-        Thu, 24 Dec 2026 04:20:21 -0800 (PST)
-Received: from localhost.localdomain (104.194.92.52.16clouds.com. [104.194.92.52])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a366864sm49865324eec.21.2026.12.24.04.20.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 04:20:21 -0800 (PST)
-From: Qijun Xie <xqjun0315@gmail.com>
-To: mhiramat@kernel.org
-Cc: linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org
-Subject: [PATCH] proc: bootconfig: Track the output length without advancing a NULL pointer
-Date: Thu, 24 Dec 2026 12:20:17 +0000
-Message-ID: <20261224122017.968448-1-xqjun0315@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=nT13HTne
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F16811476;
+	Thu, 24 Dec 2026 04:20:51 -0800 (PST)
+Received: from [10.57.1.142] (unknown [10.57.1.142])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 470C33F85F;
+	Thu, 24 Dec 2026 04:20:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1798114854; bh=g1RYgervObL11H+Z3ZiFNwDMO6MSqk13J0TVe5rs3wc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=nT13HTne5s3owxCFWzzepioQ5v/oYkpKa/pmMdppjf1h+s5tldBr1MwhcZI5oVIvU
+	 cuFvddthiJUyE7mnwdIn3TELtcSKf2qYtQkC7IYvizjs/cLiUAcfztneUZG5fOptFD
+	 kmphmkzt/U17Lqd96jNfSV6fOvxUfT+qEEpYRjlQ=
+Message-ID: <43d7bd03-2c17-4f8e-b9c5-1b39a90451a4@arm.com>
+Date: Thu, 24 Dec 2026 12:20:45 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,100 +53,130 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 2/3] arch_topology: seed capacity_freq_ref with highest
+ available frequency
+To: Ananthu C V <ananthu.cv@oss.qualcomm.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Viresh Kumar <viresh.kumar@linaro.org>,
+ Vincent Guittot <vincent.guittot@linaro.org>,
+ Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
+ Pierre Gondois <pierre.gondois@arm.com>, Jie Zhan <zhanjie9@hisilicon.com>,
+ Sudeep Holla <sudeep.holla@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+ Lifeng Zheng <zhenglifeng1@huawei.com>
+Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+ linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ driver-core@lists.linux.dev, Oleg Keri <okerixx@gmail.com>,
+ Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
+References: <20261224-schedutil-boost-frequency-handling-v6-0-25e79e59ffb1@oss.qualcomm.com>
+ <20261224-schedutil-boost-frequency-handling-v6-2-25e79e59ffb1@oss.qualcomm.com>
+From: Christian Loehle <christian.loehle@arm.com>
+Content-Language: en-US
+In-Reply-To: <20261224-schedutil-boost-frequency-handling-v6-2-25e79e59ffb1@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-proc_boot_config_init() calls copy_xbc_key_value_list(NULL, 0) to
-measure the text for /proc/bootconfig. The formatter advances dst by
-each snprintf() return value and subtracts pointers to recover the
-length, even though the sizing pass has no destination buffer.
+On 12/24/26 09:03, Ananthu C V wrote:
+> capacity_freq_ref, the per-CPU frequency-invariance reference used by
+> schedutil, is seeded from policy->cpuinfo.max_freq at policy creation.
+> If boost isn't enabled yet at boot, max_freq reflects only the
+> non-boost ceiling, so capacity_freq_ref never learns about boost
+> frequencies for the policy's lifetime. Enabling boost later raises
+> policy->max, but capacity_freq_ref stays stale, leaving schedutil
+> unable to scale utilization or target a frequency above the non-boost
+> maximum.
+> 
+> Seed capacity_freq_ref with the highest available frequency regardless
+> of whether boost is enabled. Runtime enforcement, still handled by
+> policy->max, is unaffected.
 
-Count bytes separately, as xbc_snprint_cmdline_filter() does. Only
-form a pointer into the destination while space remains. Otherwise
-use snprintf(NULL, 0, ...) to keep counting.
 
-Made with an AI coding assistant, reviewed by the submitter.
+I think this deserves a small addition to
+Documentation/scheduler/sched-capacity.rst
 
-Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
----
-Booted x86-64 QEMU before and after the change with no bootconfig,
-mixed values, a large subtree and an init argument. /proc/bootconfig
-matched the expected output byte for byte in each case. A host harness
-also checked the required length and truncated output for 170 buffer
-size and bootloader comment combinations.
+This also changes the original CPU capacities on systems where
+the relative boost headroom differs between clusters, even if
+boost is never enabled (as discussed).)
 
- fs/proc/bootconfig.c | 27 ++++++++++++++++-----------
- 1 file changed, 16 insertions(+), 11 deletions(-)
+Maybe something like
+"The reference frequency includes boost frequencies present in the
+frequency table, regardless of whether boost is enabled at boot.
+This ensures that CPU capacity, frequency invariance and schedutil
+use a consistent reference across changes to the boost state."
 
-diff --git a/fs/proc/bootconfig.c b/fs/proc/bootconfig.c
-index 87dcaae32..673eb15c6 100644
---- a/fs/proc/bootconfig.c
-+++ b/fs/proc/bootconfig.c
-@@ -26,8 +26,9 @@ static int boot_config_proc_show(struct seq_file *m, void *v)
- static int __init copy_xbc_key_value_list(char *dst, size_t size)
- {
- 	struct xbc_node *leaf, *vnode;
--	char *key, *end = dst + size;
-+	char *key;
- 	const char *val;
-+	size_t len = 0;
- 	char q;
- 	int ret = 0;
- 
-@@ -39,10 +40,11 @@ static int __init copy_xbc_key_value_list(char *dst, size_t size)
- 		ret = xbc_node_compose_key(leaf, key, XBC_KEYLEN_MAX);
- 		if (ret < 0)
- 			break;
--		ret = snprintf(dst, rest(dst, end), "%s = ", key);
-+		ret = snprintf(dst && len < size ? dst + len : NULL,
-+			       rest(len, size), "%s = ", key);
- 		if (ret < 0)
- 			break;
--		dst += ret;
-+		len += ret;
- 		vnode = xbc_node_get_child(leaf);
- 		if (vnode) {
- 			xbc_array_for_each_value(vnode, val) {
-@@ -50,29 +52,32 @@ static int __init copy_xbc_key_value_list(char *dst, size_t size)
- 					q = '\'';
- 				else
- 					q = '"';
--				ret = snprintf(dst, rest(dst, end), "%c%s%c%s",
--					q, val, q, xbc_node_is_array(vnode) ? ", " : "\n");
-+				ret = snprintf(dst && len < size ? dst + len : NULL,
-+					       rest(len, size), "%c%s%c%s", q, val, q,
-+					       xbc_node_is_array(vnode) ? ", " : "\n");
- 				if (ret < 0)
- 					goto out;
--				dst += ret;
-+				len += ret;
- 			}
- 		} else {
--			ret = snprintf(dst, rest(dst, end), "\"\"\n");
-+			ret = snprintf(dst && len < size ? dst + len : NULL,
-+				       rest(len, size), "\"\"\n");
- 			if (ret < 0)
- 				break;
--			dst += ret;
-+			len += ret;
- 		}
- 	}
- 	if (cmdline_has_extra_options() && ret >= 0 && boot_command_line[0]) {
--		ret = snprintf(dst, rest(dst, end), "# Parameters from bootloader:\n# %s\n",
-+		ret = snprintf(dst && len < size ? dst + len : NULL,
-+			       rest(len, size), "# Parameters from bootloader:\n# %s\n",
- 			       boot_command_line);
- 		if (ret > 0)
--			dst += ret;
-+			len += ret;
- 	}
- out:
- 	kfree(key);
- 
--	return ret < 0 ? ret : dst - (end - size);
-+	return ret < 0 ? ret : (int)len;
- }
- 
- static int __init proc_boot_config_init(void)
--- 
-2.47.3
+When boost is disabled, the resulting reduction in available CPU
+capacity is accounted for through cpufreq pressure. The original
+CPU capacity remains unchanged."
 
+Documentation/devicetree/bindings/cpu/cpu-capacity.txt
+already implies what this patch is doing
+"At boot time, the maximum frequency available to the cpu is then used to calculate the capacity value internally used by the kernel."
+Although arguably even that could be clarified now.
+
+> 
+> Suggested-by: Vincent Guittot <vincent.guittot@linaro.org>
+> Signed-off-by: Ananthu C V <ananthu.cv@oss.qualcomm.com>
+> ---
+>  drivers/base/arch_topology.c |  3 ++-
+>  include/linux/cpufreq.h      | 14 ++++++++++++++
+>  2 files changed, 16 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
+> index e51fc9f5e976..dd5bd1b73c43 100644
+> --- a/drivers/base/arch_topology.c
+> +++ b/drivers/base/arch_topology.c
+> @@ -402,7 +402,8 @@ init_cpu_capacity_callback(struct notifier_block *nb,
+>  	cpumask_andnot(cpus_to_visit, cpus_to_visit, policy->related_cpus);
+>  
+>  	for_each_cpu(cpu, policy->related_cpus) {
+> -		per_cpu(capacity_freq_ref, cpu) = policy->cpuinfo.max_freq;
+> +		per_cpu(capacity_freq_ref, cpu) = max(policy->cpuinfo.max_freq,
+
+nit: I don't see why this needs to be in the for_each_cpu()?
+
+> +						      cpufreq_frequency_table_max(policy));
+>  		freq_inv_set_max_ratio(cpu,
+>  				       per_cpu(capacity_freq_ref, cpu) * HZ_PER_KHZ);
+>  	}
+> diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
+> index 17beab6eac69..67629bcab646 100644
+> --- a/include/linux/cpufreq.h
+> +++ b/include/linux/cpufreq.h
+> @@ -1113,6 +1113,20 @@ static inline int cpufreq_frequency_table_target(struct cpufreq_policy *policy,
+>  	return idx;
+>  }
+>  
+> +static inline unsigned int cpufreq_frequency_table_max(struct cpufreq_policy *policy)
+> +{
+> +	struct cpufreq_frequency_table *pos;
+> +	unsigned int max_freq = 0;
+> +
+> +	if (!policy->freq_table)
+> +		return 0;
+> +
+> +	cpufreq_for_each_valid_entry(pos, policy->freq_table)
+> +		max_freq = max(max_freq, pos->frequency);
+> +
+> +	return max_freq;
+> +}
+> +
+>  static inline int cpufreq_table_count_valid_entries(const struct cpufreq_policy *policy)
+>  {
+>  	struct cpufreq_frequency_table *pos;
+> 
+
+Another nit, given this is the big behaviour change, I would've swapped it with 3/3.
+Arguably we could also add:
+Fixes: b3edde44e5d4 ("cpufreq/schedutil: Use a fixed reference frequency")
+
+Most of my comments are nits, the actual change is the right direction FWIW,
+so even if we will add the rest later on:
+Reviewed-by: Christian Loehle <christian.loehle@arm.com>
+Tested-by: Christian Loehle <christian.loehle@arm.com>
+
+There's also an almost philosophical question about what to do with PELT values
+(at least they will decay soon) from a 'previous scale' but also UCLAMP values (which may refer
+to the 'old scale' indefinitely now).
+Let's leave that for another time/patch though.
