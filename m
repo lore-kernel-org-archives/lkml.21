@@ -1,96 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.117
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798126228;
-	b=iAhByqSK6/BOvwGSqp74UHHsNirVHJ4jc3CwhUp0Fl0mX4pmoghyngIE7PvYBL3WYBph
-	 6i2tOHPHj5f+IeGOahOqGjUWo9HAiOFmlEL2a9BmptVkSWmM4SnmmjQ9/9i5lz8p/kRfd
-	 ERZAOPi2ENzPOmZBSJiU+r+gcGiIvKiUNLvWu6DJOqLdGDQWKadrfDhiFuEMqBlhxryna
-	 bBgU3aq7gfea86njF4Dons91i9LSeHt03YQtfK/J1+w5//M/9rb64swBm2BIlbnTq8EbN
-	 fq125QUXcj1miK6Hc8J3Q43ESU1ECXTu/pBnIbShsyeWUin0sUdVRM7RjLeOGvO712g==
+	t=1798126250;
+	b=hZdVbYmPeAv0PFxV/PdtlpB5XNey7MQQIcgY6K5HgZhiTb1ny+xrEbFuCNdKcuQonl1s
+	 0+3GH/NHXpWZYjZQJl/Ed1NOd+/uFKDBvxJdNEVRfpIMYo11pJTXGPH3D8KQ/ZUMilqqO
+	 j2or+CoSR1cexjfcaec14gRDz1HuQIhTLr0xanvQ6xZApXBQu0AoHTVN1g4XFeSFIOA7G
+	 n2vY0xXPPs0/1gCdgsJ+Konywp1YHkzk4qkhfTvv1hhzRmegHEg0RuiwQFDrJRXriwi2L
+	 nli87iq469zWE4WaOdDQT+lwmJdi2LHvH7FFEXM4jMt8AskKYbRGjlCt89Df5oddBxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798126228;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=+AmWG/nkJFQMqRXVErHf51xQZ//REbWJtUlaDXWUFdk=;
-	b=zszM4MDELIlacVf+fEK9wS2rE4x0Ut1Dfz2/yBE2Va1lRP4aoyfANajeaRApWMVc5bET
-	 ohOJBrdVwdhnuWpo2C40RdARsOhDYuHfqIBegkiiyQ2+1n/FMILiXzMqkxE+vhVaNAUCy
-	 G1i6FoJUrXquDfnm9G0LwNR+LTFT8u2ea5IFL0CLYWJDpCKmx93W4uCUvshvu3nniXWx8
-	 DRPfcxUcIWc+Rdu/Q/zkrHrWAnC10ftWVFTP5eydz0yCDG1hqyRGyFi6RZXuhxCrReBOV
-	 H557+g13OGvXGT8AQ+0iTVp7h2DR6tBr4h4chmCJoQj27VDr39YgW4U0DU2eZml+a/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798126250;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=kKgaL2pP2oD/cDtYR1CgVhf3P7BmDFthN79LNtncTg4=;
+	b=Gcb5R/VV2Fv5W/6mWl302WsMsC77+aJlpmU+aa7dCFGsf6UQUgorZ/3FCook1D5ZnlTr
+	 knPI+kfyyM6G0ZJVwAA5t16BmB7zpa2Uq9kbDDoDHiyEzlseNWApxa+KGqv5aVoW9PgOY
+	 Dl3dsy8yPa5/lW0sdbJWf0MXbM/k0Al3DQCvTjOPv4IKOp0OFarI7fn9A/zBI2WEaKa91
+	 24ewwsr9gaYp+gauZ1/o5nk+CPPdJlBH9T/+TRtkeq8oCa2DhEe/vXFo1JmfOzEGzly84
+	 9zeiT1ApbRzw7Ava69dNVZvwOPiDB8ub1dKjKyKdAKNBaPBmsrbKPpcRNNXxkwVRBcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="XT4Lt/uG";
-	arc=none smtp.remote-ip=74.125.231.139
-Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=a7snv.com;
+	spf=pass smtp.mailfrom=a7snv.com;
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=TX1OAH2m;
+	arc=none smtp.remote-ip=109.224.244.117
+Received: from mail-244117.protonmail.ch (mail-244117.protonmail.ch [109.224.244.117])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BCA3606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 15:30:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BCA3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27253606A320
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 15:30:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27253606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XT4Lt/uG
-Received: by mail-oo2-f11.google.com with SMTP id 006d021491bc7-71cb9ffaa52so310734eaf.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 07:30:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798126226; x=1798731026; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+AmWG/nkJFQMqRXVErHf51xQZ//REbWJtUlaDXWUFdk=;
-        b=XT4Lt/uG+K9B9A06KeqRT9I+oUyf9xOH81rjVAGTx/RiVix45EDohyCEPfcKbYxP79
-         Vl5q4XM66GwuqlGr3lZfsHp3D3pmqr/mhIOHP2Dumsi1GsGK1gcRMTx1dRQzfdRSxdKY
-         tpB7AP680Smuaygi2/WVQOR4sK0JiP6RIh/V5MD2loxnJxJKeK8RCcGKgycusO0wm8N8
-         8kzXMjf6WW7iC9wb9gyCBoylM9sFx0pLmzwBhi293p/N95Ka8Js0+bHwgWwW2rpMoG6J
-         fgJKvBdZhQ90gq+LLZGiGAKUqovrK+2BHAsZ7N/9Mh9lRufBb40obKNafJFkQtMtl6SL
-         +rMw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798126226; x=1798731026;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+AmWG/nkJFQMqRXVErHf51xQZ//REbWJtUlaDXWUFdk=;
-        b=vqHPrjMOEdCvcpS2b4DoKb9xAY1am8LFB6h64iwFRTpaz/9GXbSoi2d7v02Sw4fGhT
-         oPs60ZrWZNMd9h+3RA2KgN1bk/ABTBoAZ9Ia3SZjj8wkt2luPbG2uijlYClxmBMv9siD
-         NK3i7UXz1gS2PwSaDW0SYTpk7kHYzQ+PrrdKznE6535+xgOaJEZKtfSeVH1yABYQnDso
-         01uCjSUs9aCGo9h+kWtX1dv88DQbCuLNvt/xlL+03sQ+Bivqz3uChed/Dbw7Qt+c9KiL
-         EC+CD44Upqk8VmqQl9WcwpUL/kfbt+zMS8USYI40NCLVP7H9PMglG1A/W60E+3qCg44/
-         5vag==
-X-Forwarded-Encrypted: i=1; AL+hErHThqwrumHnK5Q2mOVPqAuzwRDsloJlZROplKdr/4uyLPEy+3PLcTx9BGZr2iaxaHRmh4qHW3VfNlyNuww=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF63AUdVKAIJl6E1/AX/XdeGFhpJWxXRi6CUE5WW9iDpG5KnqFF
-	jMOJzlB150n61Fa9PBe1BTicTk2WchkuKSeNsSBs6eQrdOjcJsEc3QxDbS6itmyisFTrUg==
-X-Gm-Gg: AZFdTZdixpl/MZJjP9QyVwcI5p+oIxZD02NWScJga8WUi5WGb3YtS5JNhgDsAKuR8eV
-	wkVCwuppRC2b8Ncn/0kUzy9vz4CtNpHXhqC2/HixG58P2eg6m0e/jCj8A9nQ5QiRQqtSS+rx/7a
-	oBTUhAndozQuEx8fBrRGYXOnVFCYCu1/EzPYDy3+WdedRNp2bKkkYBxHvkQqJKv8HNWAifP9YMS
-	+twz0vlHuGlakiCI8pYM+0UmpWKbKwrNIdSvl+NEsQia5h7v3ob5Yo8EE/ZjGpAL8M1KM+05ZmG
-	B00yfyRfxj/YPjIvNGS2dQVwqL0S5SxT++nbcws5ICdM9CWt0yD+2/eyuXW9x3VKX9s03ev/HYl
-	ShFFqQ1YqjENNbPVzQPJQfzDW02c+ReUX+8hTCnBi2/pPSC1M4vsUBubd7L6Q3tKEllMRI28TUT
-	vt+WOdZJQEwUgctXLv07uOiAj2qYCXgExapI9ryMprK4CwB/V7A0tnuA5SjM3Fl9mezCezsF65I
-	uVKASKr7czdczi9Rj5gNFxvRWyKiVZAyMoR4v/T1jsGGwlwZtTxvHPCzd04FJyxFF3BzUc1je8o
-	OxPYJJvG0AJ/Vne95Xn2rbVoHjm9o3iBc1rC3tOF0yKVLSo4JX7J4epKVDHnVqbUX99V6CN03Rd
-	KZwHbe/I=
-X-Received: by 2002:a05:6820:a0a:b0:724:986:6018 with SMTP id 006d021491bc7-73ac7113c06mr6976841eaf.58.1798126225819;
-        Thu, 24 Dec 2026 07:30:25 -0800 (PST)
-Received: from fedora (c-76-142-242-58.hsd1.tx.comcast.net. [76.142.242.58])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e683e5a62sm12482817eaf.7.2026.12.24.07.30.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 07:30:25 -0800 (PST)
-From: Hezekiah Mogere Joseph Mayaka <hmjm081106@gmail.com>
-To: Dongdong Hao <doubled@leap-io-kernel.com>
-Cc: "James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K . Petersen" <mkp@kernel.org>,
-	Damien Le Moal <dlemoal@kernel.org>,
-	Hannes Reinecke <hare@kernel.org>,
-	linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Hezekiah Mogere Joseph Mayaka <hmjm081106@gmail.com>
-Subject: [PATCH] scsi: leapraid: don't warn on a task management request from user space
-Date: Thu, 24 Dec 2026 09:29:47 -0600
-Message-ID: <20261224152947.580581-1-hmjm081106@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=TX1OAH2m
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
+	s=protonmail; t=1798126246; x=1798385446;
+	bh=kKgaL2pP2oD/cDtYR1CgVhf3P7BmDFthN79LNtncTg4=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=TX1OAH2m6/kvFpxK8NdcMtvKbY7YLBW1wHAsI07WkReftkE2PKHP8sWaSTNXBRqmK
+	 TygZFB7kLnCvSHDhlfEuXXevXYtQPHsk4C1H2gr8Wl+U+tSb4a6ZF1OmnvqIV0Dfp9
+	 JJIUasMO4Sx7bgFif4AShGBPzEqQmLsQKTva1wJxWn2NBHLcTkyg0E/TfTfz3BFwZD
+	 oo+AOFo/0EBWhvXhuc8UcHSZsa83webZzxxYfQlDntxXNj9GHyGyav2CkInb4zPIa4
+	 hRV7NQgmPPt4laxG+eZkr0GfquGSoKVUxDa1ZQVcvLQIv6RjK34IRcwsqUuVw13GSs
+	 OViLT3I/lYwmQ==
+Date: Thu, 24 Dec 2026 15:30:42 +0000
+To: Michael McAllister <me@michaelmcallister.org>
+From: Yun Wang <arsenova@a7snv.com>
+Cc: marcel@holtmann.org, luiz.dentz@gmail.com, brgl@kernel.org, enderaoelyther@gmail.com, linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, lumag@kernel.org, markus.probst@posteo.de, mka@chromium.org, phone-devel@vger.kernel.org, quic_bgodavar@quicinc.com, shuai.zhang@oss.qualcomm.com, zhaojinming@uniontech.com, "mo@mowerk.net" <mo@mowerk.net>
+Subject: Re: [PATCH v4 0/4] Bluetooth: qca: Power off WCN3950 safely
+Message-ID: <TOyiIXrp7tS21FY-fQV1o_iERd3q3TF6nfYndkruoS6jqfys2MO9Crt3qMbgP_hiNc8BYZ1LJXhZrwGx79V6eMIRFpYEI3umdPr7_EicxDU=@a7snv.com>
+In-Reply-To: <179571958163.81221.3368253997777320112.wcn3950-poweroff-v4-0@michaelmcallister.org>
+References: <179484638195.54009.1916641645532262287.wcn3950-poweroff-v3-0@michaelmcallister.org> <hvwqozj3r7n7igxw5qogu7xxya4fkhqanb334sroj37ufzdizu@qarvtlkkulmj> <179571958163.81221.3368253997777320112.wcn3950-poweroff-v4-0@michaelmcallister.org>
+Feedback-ID: 235448903:user:proton
+X-Pm-Message-ID: 534c03bae493c0526cca044fcb33e41cb8e44721
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,34 +64,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-The func field of the request is copied from user space by the ioctl
-handler, so WARN_ON() here can be triggered by any caller that is able
-to open the device. A WARN_ON() is meant for kernel bugs, not for bad
-input, and it panics the machine when panic_on_warn is set.
+On Friday, November 27th, 2026 at 2:59 AM, Michael McAllister <me@michaelmc=
+allister.org> wrote:
+> On my Moto G10, turning Bluetooth off leaves its four regulator votes
+> enabled. This series adds the missing WCN3950 power-off handling and fixe=
+s
+> the UART teardown ordering needed to send the pulse safely.
 
-Drop the WARN_ON() and keep rejecting the request with -EINVAL.
+I am backporting hci_serdev and hci_qca fixes to 6.12.y, 6.6.y and
+6.1.y. While testing them, I ran into a use-after-free when hci_uart_qca
+is unbound while its setup is still running. Patch 2 fixes it.
 
-Fixes: 5597088c9e79 ("scsi: leapraid: Add new SCSI driver")
-Signed-off-by: Hezekiah Mogere Joseph Mayaka <hmjm081106@gmail.com>
----
- drivers/scsi/leapraid/leapraid_app.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Without patch 2, qca_serdev_remove() powers the chip off while the
+running setup can close and reopen the same port. On mainline, if the
+port is closed at that moment, the kernel oopses:
 
-diff --git a/drivers/scsi/leapraid/leapraid_app.c b/drivers/scsi/leapraid/leapraid_app.c
-index 84eef50947ae..1885e0cf0813 100644
---- a/drivers/scsi/leapraid/leapraid_app.c
-+++ b/drivers/scsi/leapraid/leapraid_app.c
-@@ -365,7 +365,7 @@ static int leapraid_ctl_do_command(struct leapraid_adapter *adapter,
- 		}
- 	}
- 
--	if (WARN_ON(ctl_sp_mpi_req->func == LEAPRAID_FUNC_SCSI_TMF)) {
-+	if (ctl_sp_mpi_req->func == LEAPRAID_FUNC_SCSI_TMF) {
- 		rc = -EINVAL;
- 		goto out_cleanup;
- 	}
--- 
-2.56.1
+  tty_set_termios
+  ttyport_set_baudrate
+  serdev_device_set_baudrate
+  qca_power_off
+  qca_serdev_remove
+
+The window is small: 128 unbinds during setup did not hit it on
+mainline. With two msleep() calls added to widen it, mainline crashes in
+4 of 4 boots. With this series on top, all 32 unbinds in 4 boots finish.
+
+Tested on mainline (19ccdec18fd3) in arm64 QEMU with KASAN and lockdep,
+hci_uart_qca bound to an emulated controller on a serdev UART:
+
+- WCN3950, Bluetooth off and on six times, then unbind. Without the
+  series, all four supplies stay on after every power-off, and unbinding
+  prints regulator_put() warnings. With it, they are off every time.
+- WCN3990, unbind with the adapter up, with it down, and with an HCI
+  socket and a debugfs file held open, plus 130 unbinds while setup was
+  still running. No crash, hang or warning.
+- Patch 3, with every fourth power pulse made to fail (0 bytes written
+  or -EIO). Every failure is reported and Bluetooth still comes up.
+  Without the patch, the 0-byte writes go unnoticed.
+
+Patch 1 no longer applies to mainline, because 480c38b8e2c8 ("Bluetooth:
+hci_serdev: initialize HCI state before publishing protocol readiness")
+moved the serdev_device_open() call in hci_uart_register_device_priv().
+I only adjusted the context, the changed lines are the same as yours.
+
+Would you consider a Fixes: tag and Cc: stable for patch 2? The order in
+qca_serdev_remove() goes back to fa9ad876b8e0 ("Bluetooth: hci_qca: Add
+support for Qualcomm Bluetooth chip wcn3990"). On the three stable
+trees, KASAN reports the use-after-free without any msleep(). Patches 1
+to 3, adapted to them on top of 0b70f26a31f3 and 9ff5ff0b9175
+("Bluetooth: hci_qca: Fix BT not getting powered-off on rmmod"), fix it
+there as well.
+
+An AI assistant (Claude) helped with the analysis, the tests and this
+mail.
+
+Tested-by: Yun Wang <arsenova@a7snv.com> # QEMU, emulated WCN3950/WCN3990
+
+--=20
+Thanks,
+Yun Wang
 
