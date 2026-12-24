@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798108368;
-	b=hDaeGmjSimZsvBl6T4GItUe1VM6LTCjzPYTLAM94upVWxYlawW32tGVSvHaN6xRyHb4H
-	 rV4disOPosie5tgkIEuntVxztbWKackxHFxpaydOjlWzWtExcvGEg/2vJCEFzG1N+qizr
-	 S7kDS2GiAuU6jy4c3omomd13/5FF8k/jTBs5a/3umD0rAV2TB0rZQnceHZsjtySLLX1JT
-	 jjPzonl+HHRwqkdCz/4MK0+9I1nCujTFYpblpakh29r+iWw0vu5zjpXrM/fbT6sC126QC
-	 m2hqM4NpvmuAHlS1o6kwJMax1CzAG5kCu39WCIg38vGPdokIXLYIZrY20LtpGS3N38g==
+	t=1798108406;
+	b=cnc6bHQ3mnqn6XDY+p4W59Q5JLd/Yt+A8nj4fQvkLGws0f50wIveYSaCIhl/pFHTktl0
+	 b4vhqOy0GTLeY94zJAkAdsn3wiVgxJhCQoKj4MSutNCQcFmDnYG4lJMxvJx2N1p6Y/+lR
+	 pQLfWLDOdmoD2Bvza8cd3vI3qb396x1C4Lsufo3uRQxiY0pgqK0dd+cRcOgjMq0SvgZen
+	 2vzeejCinFcNt4UDkoxhXI08eItVs/R1IBmomnGpmcV+Vneks24Yz6N3W8KI36NYAGJ30
+	 BHDZBPXT/Hm1WUW8xpGQgXcMFoc6vzYFKhBPtj7PApD7puGH8PE9E5jN7jA7grOlbSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798108368;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798108406;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Subject:From:To:Cc:References:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=4YcBYeYpNBLYvm+R/IIeyTItyJswWQLWPTvuBucd1Zw=;
-	b=bPNcGhXCrfPXLQPMWNAKhH0Ns22lrwK3Ta852FC3YGXO1vyIf26rLyiByoLl5CDodvVe
-	 WHeiFH/YuWnyN3yHUTofEU4XWfZszftbK41jON0i6OSsEBbQU54HwTIMCrAzGNbc0vd5U
-	 xtYEOavdEBKezWVSef508sqY+uDfVKDYdjuEg8ZNM4vcvo8DLTihbRGe+G4NVTIVEyZ6Q
-	 JZfHeJqtoVNPjODZZRzxx4/5EUEGpv7yLJ/LMBxC0R8JOZP0VGAEJ67gjq4jCkIJR6W94
-	 2t08BjIEjqOX8LOzq3RMUZzh7P06N+4Iv550AbC/OZLS2b0B+rFWnESl8eIMCiA3aSg==
+	bh=ckAzaT25blgpe/oobZ/oeGxpmGtJFy/b7zuwsvK6sJw=;
+	b=noPxby9/zEHv8F0zeC/3RLxRvBodPtDp69bjTXvMy8XC0NLaQcMl4PI1fTBUtymZ7VZm
+	 O6yZH6Cba0hhM7OxQaFjgI59yvx1ZR0IBNDpGh1S3UZrPJneDSjgdSLHLY3qGedapexqN
+	 EHutYb9EX1L+IvTM0JSWoqZvjVdxFlZ4jJySOOXSt29YJuTZwdn6IZEz687ryHx9YeTZo
+	 xhcjIM6w7QsJ4yGVGCjGMiQlw6aHFvBS7K1MUiAk8shj6ltRndu6JwsoPYtmNLdunmRnT
+	 mcCu1O7oZkX7Y8CjHr+GdeazWDUhX3NMM5m5E0rMPjzJT/1VECtZoZ3bPx+qVfLr6IA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H0nMQM86;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=REYh2moi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7C81606A31A;
-	Thu, 24 Dec 2026 10:32:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EA4E606A31A;
+	Thu, 24 Dec 2026 10:33:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H0nMQM86
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C23701F000D9;
-	Thu, 24 Dec 2026 10:32:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=REYh2moi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76D051F000D9;
+	Thu, 24 Dec 2026 10:33:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798108368;
-	bh=4YcBYeYpNBLYvm+R/IIeyTItyJswWQLWPTvuBucd1Zw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=H0nMQM86lzN0blopMR/yt5j/tdx3rVU8a6V3xxFew5bJY/o9MF3xDbdBKxVCqt8DV
-	 t+tglA6rwP5wcZ4q3WtbMiu5o3c16ziC/Or1xHzgBDLuU6TgFGdh+Aqe7ikFt5zuwj
-	 L0NZLXbqW5V1TjHvqCmJMA94uKG9BNLRy0s+Nek/CP0J30DioCnhiWW1wd00DyPpAF
-	 5j5/o+rWZsrgZhPF7RZiHYS1YJ9LouvcGSpkmw2GNZMp5sTJKMchJjBFx353hymv2C
-	 QzRL3/eKp7u9Jha/c6wYW+m43SXYQuYWvc0TEG12RoF7UQFhIFy6CGdv37+PM3Tlvf
-	 7hGISLD2rSHmw==
-Message-ID: <df422695-5432-4b66-831a-daa02077beac@kernel.org>
-Date: Thu, 24 Dec 2026 11:32:37 +0100
+	s=k20260515; t=1798108405;
+	bh=ckAzaT25blgpe/oobZ/oeGxpmGtJFy/b7zuwsvK6sJw=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=REYh2moiEFJKwsDqeIBIGToN1IhsjI0Z7s7G+mXdxCk7QHHWu1+o3Qp1RIVX7Ek7P
+	 izolrOJLo3rLuhoHtyTsRXYG0Cvpm5f9aUjoi9QaViDya1yM+lOCToAix4O+54ik6C
+	 qVeqQMFDVYDLdO+7xlYk8zUrB8DF2Cxo7rqCzka9DhdI84+CCfjuhZmd94WNQyUfre
+	 Lr12Aj2vxZ94sIoKI94TNaPYiob57me6wuBxRwBpajBHwQhl2dFSG1dhmik5U8b8/j
+	 0Ouvn+lNCyK0vO/pkkzkfDsE4YtP6d9Xr4JAgABrteNma03q8dmApwtYfJRaUXCJs/
+	 TO/O5fpsZNr8w==
+Message-ID: <e6c17796-4bf4-493d-a6da-784c48bc1cc0@kernel.org>
+Date: Thu, 24 Dec 2026 11:33:19 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,26 +52,19 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 09/12] dt-bindings: PCI: sophgo,sg2042: Allow numa-node-id
-To: Han Gao <rabenda.cn@gmail.com>
-Cc: Han Gao <gaohan@iscas.ac.cn>, Lorenzo Pieralisi <lpieralisi@kernel.org>,
- netdev@vger.kernel.org, linux-riscv@lists.infradead.org,
- linux-clk@vger.kernel.org, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?=
- <kwilczynski@kernel.org>, Rob Herring <robh@kernel.org>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, Alexandre Ghiti <alex@ghiti.fr>,
- Chen Wang <unicorn_wang@outlook.com>, Yao Zi <me@ziyao.cc>,
- Thomas Gleixner <tglx@kernel.org>, devicetree@vger.kernel.org,
- Conor Dooley <conor+dt@kernel.org>, Albert Ou <aou@eecs.berkeley.edu>,
- Manivannan Sadhasivam <mani@kernel.org>,
- Richard Cochran <richardcochran@gmail.com>, sophgo@lists.linux.dev,
- Daniel Lezcano <daniel.lezcano@kernel.org>,
- Bjorn Helgaas <bhelgaas@google.com>, Brian Masney <bmasney+clk@redhat.com>,
- Paul Walmsley <pjw@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
- Inochi Amaoto <inochiama@gmail.com>, Chao Wei <chao.wei@sophgo.com>,
- linux-kernel@vger.kernel.org, Palmer Dabbelt <palmer@dabbelt.com>,
- Chen Wang <chen.wang@linux.dev>, Krzysztof Kozlowski <krzk+dt@kernel.org>
-References: <20261224102531.2999727-1-rabenda.cn@gmail.com>
+Subject: Re: [PATCH ath-next 1/2] dt-bindings: net: wireless: ath11k: describe
+ the nvmem cells
 From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Julius Bairaktaris <julius@bairaktaris.de>
+Cc: Jeff Johnson <jjohnson@kernel.org>,
+ Johannes Berg <johannes@sipsolutions.net>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Robert Marko <robimarko@gmail.com>,
+ linux-wireless@vger.kernel.org, devicetree@vger.kernel.org,
+ ath11k@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261222212954.1594349-1-julius@bairaktaris.de>
+ <20261222212954.1594349-2-julius@bairaktaris.de>
+ <20261224-mellow-righteous-flamingo-1e7d45@quoll>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
  xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
@@ -116,54 +109,55 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261224102531.2999727-1-rabenda.cn@gmail.com>
+In-Reply-To: <20261224-mellow-righteous-flamingo-1e7d45@quoll>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 24/12/2026 11:25, Han Gao wrote:
-> Hi,
-> 
-> On Thu, 24 Dec 2026 11:10:33 +0100 Krzysztof Kozlowski <krzk@kernel.org> wrote:
-> 
->> On Wed, Dec 16, 2026 at 08:45:42PM +0800, Han Gao wrote:
->>> Allow each SG2042 PCIe host controller to specify its local NUMA node.
->>>
->>> Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
->>> ---
->>>  Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml | 4 ++++
->>>  1 file changed, 4 insertions(+)
->>>
->>> diff --git a/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml b/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
->>> index ab482488b0475368cd85b86698d6f82d94eea8c0..8259d46e836ebb30227ed02e98b38d08200c9655 100644
->>> --- a/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
->>> +++ b/Documentation/devicetree/bindings/pci/sophgo,sg2042-pcie-host.yaml
->>> @@ -34,6 +34,10 @@ properties:
->>>  
->>>    msi-parent: true
->>>  
->>> +  numa-node-id:
+On 24/12/2026 11:31, Krzysztof Kozlowski wrote:
+> On Tue, Dec 22, 2026 at 10:29:53PM +0100, Julius Bairaktaris wrote:
+>> The calibration data of the AHB radios is in a flash partition on many
+>> boards. Describe it as an nvmem cell named "calibration", the name that
+>> qcom,ath10k.yaml uses for the same data.
 >>
->> : true
+>> ath11k already takes its MAC address from a "mac-address" cell through
+>> device_get_mac_address(). List that one as well.
 >>
->> You do not need to redefine standard properties.
+>> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+>> ---
+>>  .../bindings/net/wireless/qcom,ath11k.yaml         | 14 ++++++++++++++
+>>  1 file changed, 14 insertions(+)
+>>
+>> diff --git a/Documentation/devicetree/bindings/net/wireless/qcom,ath11k.yaml b/Documentation/devicetree/bindings/net/wireless/qcom,ath11k.yaml
+>> index 929a3d60aaefe..35d4c0bc7f922 100644
+>> --- a/Documentation/devicetree/bindings/net/wireless/qcom,ath11k.yaml
+>> +++ b/Documentation/devicetree/bindings/net/wireless/qcom,ath11k.yaml
+>> @@ -73,6 +73,20 @@ properties:
+>>  
+>>    ieee80211-freq-limit: true
+>>  
+>> +  nvmem-cells:
+>> +    minItems: 1
+>> +    maxItems: 2
+>> +    description:
+>> +      References to nvmem cells for MAC address and/or calibration data.
+>> +
+>> +  nvmem-cell-names:
+>> +    minItems: 1
+>> +    maxItems: 2
+>> +    items:
+>> +      enum:
 > 
-> It seems this was previously described in numa.txt,
-> but that file appears to be completely gone now.
-> 
-> However, of_numa.c still uses these attributes.
-> 
-> $ rg numa-node-id | grep -v dts
-> drivers/of/of_numa.c:  r = of_property_read_u32(np, "numa-node-id", &nid);
-> drivers/of/of_numa.c:  r = of_property_read_u32(np, "numa-node-id", &nid);
-> drivers/of/of_numa.c:    * "numa-node-id" property
-> drivers/of/of_numa.c:  r = of_property_read_u32(np, "numa-node-id", &nid);
-> drivers/of/of_numa.c:   *  "numa-node-id".  Any other type of error indicates
-> drivers/of/of_numa.c:  pr_warn("Invalid \"numa-node-id\" property in node %pOFn\n",
-> 
-> $ rg numa-node-id | grep binding
+> This should not be flexible, so rather:
+> minItems: 1
+> items:
+>  - const: mac-address
+
+Or if mac-address is completely optional, then first is enum:
+[mac-address, calibration]. Anyway, needs explanation in commit msg.
+
+>  - const: calibration
 
 
-Standard properties are in dtschema.
 
 Best regards,
 Krzysztof
