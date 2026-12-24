@@ -1,102 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798109688;
-	b=d0YQX6Qnb33K/yreRiNkQb1oK2VJ28e6miFzSlrJSHFiajPFQLy8fZBxcY6kMFMliA7G
-	 pIx1WGmp2Rrls3ARtQbVGDNw65kJZJhb+Fho5JtA4bEzI+SW+KDodZ5zcvdj41jm4fhaR
-	 mStFjxlOMc7jb4NH2TGucITxeChQ0biCVkdm3RArHbO+cYdp79V9HUOlVmN/V9nMuF/p/
-	 1BDkFqGpTdT6B7a2xMx6LGm5NA7ojVI7nMEQJMWJW8gTQBBudP7f7RlQU6t1FtNgNd/d2
-	 y34GzjQm2vdl2MkHXh2H8eTOiMnXvJ+neWuY9gSz2PAEwpPO/uQzru8U6YEdEY1HZxw==
+	t=1798109691;
+	b=IK1IllDEL0esaU1jRa+c23JqTpsEVkCTmJUXv4DXxuYi+ykyiBTMmpNJgKVPgFYXUJ6p
+	 UuU7IFQHxSem07SmcE5MXHg2l98JrlGNDBbfiH/MCTBG4dfxwwU3EAMDKQDGabbFJ7zgB
+	 mAZUJ+gzUY6QO5bZohYnCLUsA5UjxO7B89P7rOtLT/7ia0YAfc887WRJf04Iln7ykqzu/
+	 6GnnWKDUkBKXXGMjPP3EzB8OLUOjuBary/gse9RcreLki8zrjGETFeR4iZFf9KA1Yxw/1
+	 LKbKkmqwUvPtYrETCveSuGfBJzBcK+fQ9NSaQtpl/IaVteUZ6IwGgUCeNk7FuCg5cBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798109688;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=vsdOFEWnGFPVN2yI2Ew1r1Gu4ElRQSDHUPeG0s9+ozs=;
-	b=iWrkRUgmFXX6fhhwnSBC1k0oQ7+NjnpV2hwplnE43HYtahd40Gz1yUZwV/gdEGCEvaBO
-	 NhYB0U+IIGjN47wUhJZd9Az0yubzZ7jqOz4I4oNjGo8ihEQDLFUyQXrjs53dCrhukzVPe
-	 Km3JQGiCe1y1LD698cQw6qaVXcZQWo4ScCmYy7hsQEMUvfKF71fszyHs++h1xb+6cxJgY
-	 x+RkCRfQj/pT98X6l5J7eBhXFCs+5zFWszHKG11g5+BYYg7t0nqYaXtrHAhfY9CUzywyk
-	 CXtxaaVLVi8VWVMbRZtHm2z24rgPz6RhUS3Um0PGNwQXcqC/CtPDPzY8lZHVd33RatQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798109691;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=MYqWWfMvW3I4G67bphLh2LxOuHIVvmNg5WnLCjOS0FE=;
+	b=r/PzZaYB4tWO+vLs5ir1PK3FlJK5nU9foRZJJvUCmcLcFJ7TwyhnRUC/oDyphZPLons6
+	 i2MIAFj0DUtu5s6ax53eGhWwYTzGGeNSlOjLeKZj+h3aqTW8Qen/ke2YcwkUS0verAJ5v
+	 8ZhNeUxV64Ad4P7OM0XUgEdqo3+pQM4DYLmk32HtCUcB5hV+CUMTScWT/HL7CTT3i0tpi
+	 J42fjyHZHcXBU3YGAyg+KiwWbXTJmV1oFRpdsos1t48k52tDwvfs2eC+oeJjPeV0BXk/3
+	 zpHlZn3pQSPNfjs6QL5Ja5B0ost219NTm7DrW+RAHsbJ/DIs4UEuKFIaQiEeSIsnMdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IJBZYGLm;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KQdQZCgg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B0B9606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 10:54:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B0B9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B432B606A33F;
+	Thu, 24 Dec 2026 10:54:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IJBZYGLm
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4f1416dd8a2so888221f8f.3
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 02:54:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798109687; x=1798714487; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vsdOFEWnGFPVN2yI2Ew1r1Gu4ElRQSDHUPeG0s9+ozs=;
-        b=IJBZYGLm7YEMnxonoBscHJw16cOSJFkaUAwGqpJ3k8gKwPMNJSh0DLlOF97Vhabzte
-         HDLc8JeC+wst6JCYmlOpaVy+fHJb5r/zlShygdiy+WdNYOcW0wbXw6qwWf3eliXY2GWE
-         E61JCcJhseS9PULTYRbUJpSTl+Bia6B3QQOQlLZLvLyLXQtGX8xxhDoTwM+IVKyPiP1g
-         sDOVMIqKDKf6mXWzegEH7JvoK723Wdd+fkO7nMncigHY3ORwjRPydR3QCHIRyDN2TRfX
-         JVQu9T+3GJNdwBWfWfSgXqQYG0n+35GOKED3kwYsr/U2Ap9Qjcik+4zd7E8TXimjN5xh
-         WXwg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798109687; x=1798714487;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vsdOFEWnGFPVN2yI2Ew1r1Gu4ElRQSDHUPeG0s9+ozs=;
-        b=NQOdpEaM3gZXbRdzb/yLAo9tbYiKKzE+vFGIgjTuwpHwuMMQFZlidAIGO8N1Fg6UrE
-         d85mJRwTzpGBiJ5HmkjLbIlbD43L01RrBXJgWnr/vqD75QNoliRz9W8cF1s/Vjc3IihO
-         S0mxFRpWDXhG3AjYcmjjedktqYbsvGQMvwa4B15O3CEQOGwgU6Uqs1R+CU6ck1pXdJxW
-         GPHciRDHw5xy8sX/+ExjOOhBpkI37BMVVUGG3I3kXRPqAoW+wQ7ZEYTEu1fg2cTgZwSa
-         0rxwbPlPPP9Gn/EnqTk6LqB117bV9699vH7oXeaw61QXt1qeWLrx43AJ8SkYPjLcLrUF
-         Efiw==
-X-Forwarded-Encrypted: i=1; AL+hErEmGUUjfnoYK9ycOz4Q3fgejcooI24+menjV21SSq17sDtFQd223nKdAKyLaf7XMmFu1EodIIIUexUX46M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG5RndMGGsZ343DgBo14cq4NdYMU7T654bhCVX2fRYz5lVNaUa2
-	1MaekYC63gD1RrE7o2Og26bJNsoStpv3KM6r7AIg2MdiH8lEMW7NksMy
-X-Gm-Gg: AZFdTZedclvhrltx5G8SUckCu5gVAE+9v06Q/7PADA96nToiaT6mjz4i6idptQ7wYwZ
-	F20Ce6asr7nj1DPNiDS4YHfaayTqvw+LT/3O81wMUAHjAUCjTbuN2VJwfdAsF0S8qBkqtdQGPKv
-	C8ExT296zd5Z4OBecqDKBfFBgIgyLEPK8GIafIV1r+hNf9WhNcPoWp9f5b3Avhl8yqSh9004+Ov
-	ZdW1/0HfMQsuayQAy8XhsF4Bb68iT0LXpFNnk3fZCl5o3llMJs08xmV6jgcaYziIkMgb4Om8kaL
-	okwW9icsM3K+DNUC663ns4yuI0dBQVlIj5tuepUWYCdVTe3mpdhqLUlksvtoTiDRMyS2OarjygZ
-	oV9TImUHQ+Q7Wpy/5qHBKEIT8Nw07m1TANFodZXtHzxB2W+4sA5rTURCnA2tzdxhZ1hJMFDy4JY
-	mBEqTFK00kCfI0upTdIDobDwuW9LZMZOc5jt8RR7YEiyEluXcoDVlVa3inPKeU/Z4bUObVG+q0G
-	IG7qlLThHbSKuXEyNS5juQFl09TgxYa9u1fIEjEsAvwb4SolXU/izNP3UGswXSJHDXOQ7oBAIV4
-	ShXNH+Hr9tTee8ERMNfe8PYlI6jZZK7NeujTo04lv/bnJDUDvKBU62Q7sospreRVIMt1cndumQx
-	T288I
-X-Received: by 2002:a05:6000:1844:b0:4ef:efd7:bb82 with SMTP id ffacd0b85a97d-4f00dee9093mr14751176f8f.28.1798109686642;
-        Thu, 24 Dec 2026 02:54:46 -0800 (PST)
-Received: from pumpkin (host-92-21-235-9.as13285.net. [92.21.235.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4612fsm37609446f8f.9.2026.12.24.02.54.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 02:54:46 -0800 (PST)
-Date: Thu, 24 Dec 2026 10:54:45 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Trung =?UTF-8?B?TMOq?= <8@tle.id.au>
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman
- <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, Christophe Leroy
- <chleroy@kernel.org>, linuxppc-dev@lists.ozlabs.org,
- linux-kernel@vger.kernel.org, Ritesh Harjani <ritesh.list@gmail.com>,
- Shrikanth Hegde <sshegde@linux.ibm.com>, Arnd Bergmann <arnd@arndb.de>,
- Segher Boessenkool <segher@kernel.crashing.org>, Julian Vetter
- <julian@outer-limits.org>, Madalin Bucur <madalin.bucur@nxp.com>, Sean
- Anderson <sean.anderson@linux.dev>, Andrew Donnellan
- <andrew+kernel@donnellan.id.au>
-Subject: Re: [PATCH 0/2] powerpc/io: Speed up the I/O block operations
-Message-ID: <20261224105445.471e65be@pumpkin>
-In-Reply-To: <20261221232105.3275-1-8@tle.id.au>
-References: <20261221232105.3275-1-8@tle.id.au>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KQdQZCgg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C0D61F000DB;
+	Thu, 24 Dec 2026 10:54:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798109691;
+	bh=MYqWWfMvW3I4G67bphLh2LxOuHIVvmNg5WnLCjOS0FE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=KQdQZCggbgCHqLj9P/qOhIlulLtXK4xBt7YOUtMNm5IMgEA34cvOk9WO+PJc5Aklz
+	 3/00Ef2h/8Y16taVgc4YJLL3e6RVLbEyZ9Oj8ZVzT/yMYgIbkRJTuu0SdvQ5sNKMMw
+	 4inJzCwfGmZ1GBMOIf0YchO6nvj9Cmi2pGgRINpAl22pWG1oIxB9cIOFnvQXlplZlK
+	 7jZM4o4kaVPmrZjsrVfayIXlafyuLgVV6VDRND+iIDANfEY0EGTGtTNg+GzaTKXa3Z
+	 P4sXn8V1M/OBIu0NkHfFl6nl5F24DT7yoj0CkkFXfSuVoIxW8iNm/pY6H+7+GRCJOF
+	 nW9uPeLT6Jwwg==
+Date: Thu, 24 Dec 2026 11:54:48 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Akari Tsuyukusa <akkun11.open@gmail.com>
+Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, 
+	Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Ryder Lee <ryder.lee@mediatek.com>, 
+	Chuanhong Guo <gch981213@gmail.com>, 
+	"open list:WATCHDOG DEVICE DRIVERS" <linux-watchdog@vger.kernel.org>, 
+	"open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS" <devicetree@vger.kernel.org>, 
+	"open list:ARM/Mediatek SoC support" <linux-kernel@vger.kernel.org>, 
+	"moderated list:ARM/Mediatek SoC support" <linux-arm-kernel@lists.infradead.org>, 
+	"moderated list:ARM/Mediatek SoC support" <linux-mediatek@lists.infradead.org>
+Subject: Re: [PATCH 2/2] arm: dts: mediatek: mt7629: Drop MT6589 wdt fallback
+ and add reset-cells
+Message-ID: <20261224-gentle-gaur-of-science-e3fac1@quoll>
+References: <20261223095529.953352-1-akkun11.open@gmail.com>
+ <20261223095529.953352-3-akkun11.open@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,31 +67,16 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261223095529.953352-3-akkun11.open@gmail.com>
 
-On Tue, 22 Dec 2026 10:21:03 +1100
-Trung L=C3=AA <8@tle.id.au> wrote:
+On Wed, Dec 23, 2026 at 06:55:29PM +0900, Akari Tsuyukusa wrote:
+> MT7629's TOPRGU reset configuration does not match that of MT6589.
 
-> _memcpy_fromio() reads the device four bytes at a time and executes an
-> eieio after every read. On a POWER9 with a Radeon RX 6600 that makes one
-> memcpy_fromio() of 32 MiB, which amdgpu does while probing the card,
-> take 12 seconds of the boot. The same copy takes 58 seconds once the
-> desktop is running.
->=20
-> Patch 1 makes the three block operations use machine word accesses.
-> This alone halves the time during probe (12.22 s -> 6.11 s).
+Does not seem to be true according to
+f200385545586f8a5979af3ea73d6900af7943f4 commit.
 
-Does unrolling the main loop once make any difference?
-(It may not if the 'out-of-order' hardware makes everything stall
-on the slow IO reads.)
+Best regards,
+Krzysztof
 
-IIRC some ppc have a lq instruction (that loads 2 registers).
-Using that might double the speed again if it uses 16 byte TLP
-for PCIe reads.
-The little ppc I used had a dma controller associated with the PCIe
-master interface that generated 128 byte TLP. Spinning waiting for
-that to perform transfers was the only way to get sane throughput.
-
-David
-=20
