@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798082502;
-	b=yFGEiPP5V8iXYVqeFdRQPtR1YaA46k+HGgIHg1YBFqIy6S9RNHz4h0JMgyp8hfjkPsW3
-	 oQno/YK2fRByJkVry8GerLsEks216Vtx6u1B3G7SkqQf2Vb1o6CE+rKMZbMv8CW7Jamn/
-	 xD3fORwfsaUm/IBQNxU1qllWANnOsYn1ibtUEKjQMxUNsgHpywH+t9PzrzVrMdxQnsger
-	 je/T+ztLPEyMpLOpijxUQMqGUtG8zTdLU73u9kznNeQf4oco+jKjrPFzrkujT1IaJp0Kk
-	 6nYDR2Oo1340rsZlrbC08daKw9naJzf/Wyto81QOMf7mhvjoBUeC6rAvzkl7xRaURLw==
+	t=1798082518;
+	b=U8rcgZvGrVKfI2E/R599K1qbf1Vr0EITZfygCtxrGgco82bpQ49Xppf2UkbGrM3Td92E
+	 zqTGXCex5mGqQhM6YUQeznSOMGKYlFxykLIQuV1GDda3atQDBDLVKO0l/XS5L2rYapMTe
+	 BvyCCPpWwvLZoGD8LdJH1TydZC8GUOQ2RZ5tfz8Ig3aF8V3dA5yW+lGqK0gmlDL7CdApM
+	 OcE0LJzWRH3d5fAM9r+vVB6z7b3hQd937bhE6fvxccwUP1vTMPE/8D6w9TexC3q4jXcaC
+	 d0AGgx96ug2t9T4668SpKqNQ6q3ItjlT4VCGTeOgqajWX0Nd9hQuxhQ5Nlm2FvIBugQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798082502;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798082518;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=yvgkPvweoyHeUBT0e+T6D91N1Y0YdTjLPzIwCqLTZdU=;
-	b=BWVByC44SyFkQ1CBW82gkrQqZlHu/42+RuZ4+hxV8bUAF3PF0ndG9C7Xj/ZA7B6Ck13l
-	 sgxc8qsFSVYqicFtYtkTLzAwoA0bXV8lcmBjAf+E2tBPvGGQY3OwDDxHqz7u+5ny1VkHy
-	 JyrVCV97BHwx3Ef+BIWp/muR1rBj8/Zw+vo4xyCkZzxnu24zqgNOt2tACMKNt9gslcz/S
-	 RKNHpHE36qv4kakhGIy29Dyk5plI9nfK0DCK97hcVFcHBrkMYFeWNMF2aANCZ7lr5/bZJ
-	 QWsPSwdcU4j/PcvTBMmsCBLPaBpi8yuRm9T3KrbKwcznbApvlgsEuLrJe7amte8ps5g==
+	bh=0HTzIWuasRtrJtYrcjvJJZy9H573A+sQxlhcM6kx9Uc=;
+	b=wLF4gCinDHKc3d8sLYEseoAXy5LVGfRj7zxe/4E4VM2qzScmyLX2pYuKKiQSTAkpIoOi
+	 BG/JAA4ouGUR8mBXd2xGulSMQ2fX5OmHURpt4xZWvxayDTPwiy2cWSs5eUJxUa5ahxTDI
+	 I5Eqc/sZM80sJKrbpbnEW/V5DgvkKyNshUgM3gRrrAQWFoTLu1wdDag54FyYS5cVkr2VN
+	 0wwNA9ckc8DsveDluVHEZbwXYcgeppGSUHz6bJ5H9mkRvicn54/ronViVp4J+hY0A6q6d
+	 jhmAKhJOlSaC/yzGnAbZWD+OyAGy0p14ZBiu91k6x4ulvTjuDZFoI/kqJOh2d5mY2yg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ub5woFvA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dSFIK2S4;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9181D606A31A;
-	Thu, 24 Dec 2026 03:21:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BE2A606A31A;
+	Thu, 24 Dec 2026 03:21:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ub5woFvA
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dSFIK2S4
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798082502;
-	b=f0fSz/yOuJk/pnAqd6/F8ZUaBDzvJEoOMm9GmRDHvrh9Q8aEq17OQ4NN62cW4IT8ZdzM
-	 5whePN7Vb2+zKOIaAWW2hr8qwqIMwbfQ8oyrZxjlLplhI0xvKH0jNJ9vXbGRIZESOIhTR
-	 +z26VDXF46pXkq3bHNXALMYSv3kVHVtX7UxIJxQpZ/xL4PtnIVtc+R5JcngU4xmI9nbrI
-	 O4YV3Ekw9C+8ZJn93N4/Uc4rPzu/WBa8vMzwEzMspid3Em4H4ZLB2dHQT+jmoV25B8+F4
-	 miEHjuuhMSvr0yIbvrSYBETXkkF7eQsdxH2mS21+ipwtr2ZG1pjTL6DPLKZebTf6wiQ==
+	t=1798082517;
+	b=TaE9StrPNK7XYb/CUc/RjosruDYg6jBVTaukHYTUboAHJRFCc9Ayn1tDQxdIsfqV8Q+1
+	 Kp4u/VBCqzQEP3Bc9QQhAKaVOTZ/mFFSba5rd3X6yEpvpR+CJQsTmJs5QpHdWGGz1V8Vg
+	 rSm8hoUOo5LQpwHY8VBr0PR486WLYh/JkBTRSh8eKV/V1XlcDkmqrMwI764QjoRhwP/i+
+	 rzRTnXh1BG+NjntaghpuWO3qlhE9CoxJQJsHpkbSUhq58yObYVKO2caxAHzrts887V4Yt
+	 i0b2XFD6O7WiF2aKgyw5CFKnpmEsLbs0b1k/wxuS5s0wMVVCtk1Kj9+TH0tZQyLZKrg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798082502;
+	c=relaxed/relaxed; t=1798082517;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=yvgkPvweoyHeUBT0e+T6D91N1Y0YdTjLPzIwCqLTZdU=;
-	b=T4sLW3ihAG7V8qbbfDyRV0oLWFOd7JB+4UO4SubJVMO3bEzkqsUQM8UGSaScf+JcQJ3Y
-	 X46V+ky7SWkjpx6pkwc7bule2LV53t+CQMHGXKe5K5WBlS6HcwAy6V/Ovh3CSMGatMTJX
-	 FLj+ntFjQqVd6t3gsvpfZOSeATI9RzjwxttWinn7vhN6zQzxe+wy59Crs7zGmoC76czre
-	 yR2FQfIS38KWDFE0VfTzw4MIIF0DtSa7CDzGzqeFpj0ofJoUUAzXBVWG9DjFicnOMTatq
-	 SkCszIARSGcH1KvMMyd7skR3m42ah+ftaRPUdhvjdtNt7PKgkcCLZrnCzxIpBllJI6g==
+	bh=0HTzIWuasRtrJtYrcjvJJZy9H573A+sQxlhcM6kx9Uc=;
+	b=fSFPu4ag+u3tg290LeDvj2HxIBdbav7e3bnTwm5brMRKwCtV244cVSG9vIkik1uWY7F2
+	 BB8sIQIvuwwOCiQ245IA1wWRtnRG5jgkvXHFBOdRs0sFsFPJV3NE5x8E9lJjVp1RDYjFg
+	 oMjaym37yWV8iLdmwIjBKz9t+valyZt8nfDgazYWe0qkbmwq+bCyVZtTra3YXE6WYc3Ia
+	 CA49ICIB5wRnawBzTyJxxT09Bs2sedwEea351w4igfzyQzWgyR0YZwxX/14G3O+fbDcBn
+	 kx1U96vWOQTyE/nsaGkWwy4C29/txDtFpjS00JhYnlZP1ve7gzmvA4w5HahcnI+4IoQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 71F2D1F000D9;
-	Thu, 24 Dec 2026 03:21:41 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id CD0091F000DA;
+	Thu, 24 Dec 2026 03:21:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798082502;
-	bh=yvgkPvweoyHeUBT0e+T6D91N1Y0YdTjLPzIwCqLTZdU=;
+	s=k20260515; t=1798082517;
+	bh=0HTzIWuasRtrJtYrcjvJJZy9H573A+sQxlhcM6kx9Uc=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Ub5woFvADe1wfp6Ls8MZUoETcUP5M4mwJxwCeTeoMFI0LTfJ8u+HsPJsnUQLw756o
-	 J76m8bB99lWHILcoo/OXSgWd/ne9BCqryowdz0FgJJntnm3OTF4Oqmp0b569UdlXQg
-	 fNU38OE6d+Ii4fvpK40ViagSHaEPrjTcjZ6c9hI6KXYtyVeirJW/PUlQkkoZdSPUwd
-	 Q43TEhOjeRPGzUAy15gwS4heeSB5nT35geo8JdAl+jfnpl289Mkn7o58f/4HUqhnCH
-	 mhFG6SZ6WENN3/06ggYVxbBxEo62Ij+aftS+kESTMr+iIrrPh0t3SySNBRLPWEdUbz
-	 qVCO3ogAwLnKA==
+	b=dSFIK2S4RGoN6pNV8/hHDu13AMxep0cc8kC2Q55BRzb4gcCrsepaADtD3FJTVKwV0
+	 dXBB54YRYBrMqKMzOZNpCnzmSlzqRDHCrdVQ8c3cE4T5kRcWnJH2+sn/8SAaHlc7iZ
+	 xHl9qyKWH9fRcxh0lUR6L2tg81TUn5Z8/oMjFux3FLVkv9lECiu2p3KpzXUgFYboZq
+	 NcBU8EqFF6+XdJRXSsCTT51+oFxj51KpG/EQ925/MGEFLbpaXpPXbQ/ubhKL6+uVFh
+	 PfgCYL113cFF2WjJ+ODhwNXk5ntSYCi4oAG29XCa2p2Ae0g2Vx6/WAog7VdJ7SITtd
+	 Z1YXd9ThAxpyA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C841E572DB;
-	Thu, 24 Dec 2026 03:21:40 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 5DB03572D8;
+	Thu, 24 Dec 2026 03:21:56 +0000 (UTC)
 From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
-Date: Thu, 24 Dec 2026 03:21:37 +0000
-Subject: [PATCH v2] drm/msm/mdp5: Assign new pipes to planes restored on
- resume
+Date: Thu, 24 Dec 2026 03:21:47 +0000
+Subject: [PATCH v3] arm64: dts: qcom: sdm845-oneplus-fajita: Add the
+ battery's design energy
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,27 +84,29 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-b4-drm-msm-mdp5-resume-pipes-v2-1-90b1f682e7ca@enser.io>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32PQQ6CMBBFr2K6drQtFoIr72FY0HaQmlBIBwiGc
- HdbDFsXs3iTnzd/VkYYHBK7n1YWcHbkeh9Bnk/MtLV/ITgbmUkucyGlAH0DGzroKI4dFASkqUM
- Y3IAEJdZK5UrajHMWFUPAxi27/ln9mCb9RjMmZ0romhB0qL1p0yrh1eMywnEwhVpHYx8+e8lZJ
- NnRR/7vMwsQYJqyKHiGQhT6gT4+fHE9q7Zt+wLhYTbY/gAAAA==
-X-Change-ID: 20261221-b4-drm-msm-mdp5-resume-pipes-9ea55652d300
-To: Rob Clark <robin.clark@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Daniel Mack <daniel@zonque.org>, linux-arm-msm@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Erik Peterson <emcp@enser.io>
+Message-Id: <20261224-b4-fajita-battery-energy-v3-1-a08052d5ecfd@enser.io>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42PQW6DMBBFrxJ53WnxxIDoqveIsrDNJzgLE9kOA
+ kXcPTZdtKsoyzeaef/PQ0QEhyi+Dw8RMLvoJp/h+HEQdtT+AnJ9ZsEVN1Iyk1E06KtLmoxOCWE
+ leITLSspyg75GV1e1yOe3gMEtu/p0/uV4N1fYVHxlw+gIMkF7O5ZRwS+PJdEexizL0uhimsK6F
+ 5xlkb3RZZYkyaIZqr7pOtXiBz4/+ukmUarM/OfJMS88nD3S2CNXrUJbq3+ebdueWkhY3D4BAAA
+ =
+X-Change-ID: 20261122-b4-fajita-battery-energy-4c26ed5e9505
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Casey Connolly <casey.connolly@linaro.org>, 
+ Rinat Muhamedgaliev <rinat.muhamedgaliev@gmail.com>, 
+ Hex Lindqvist <hex@freenixos.com>, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Erik Peterson <emcp@enser.io>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082500; l=3303;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082516; l=1938;
  i=emcp@enser.io; s=ultron; h=from:subject:message-id;
- bh=CKBeRdhDAAAudv29VNdQoN8uzaNhtI0hIghtxVSzc/o=;
- b=Y7Nfbo7bJArFiSosg9ZooRQVuU23uPZQjEYm06l3UOZBRXz4iVVWNQbxrQxlEeVDxwFe4rIoJ
- HffrSnEXOZ9Ccd1AgGhGObGMomvHIxc8redWERIyGgyEFskHtVVhgyO
+ bh=n6vb6djWGDFqlTOz3Py/VPtnqCxwhdGH9c3rRZK6rC4=;
+ b=lu2UjtuVYOhasKEjLQR8EEa7OGp69yGcQAbN+0gX/MCKgbGJOg6+RodLMCJ6E+ypSRYQbbiAC
+ 3JpuUEfVaqtDR93ywkpZBNM7GFcHRXVHBoeDDTWLDD6CFjiMPLxJXmH
 X-Developer-Key: i=emcp@enser.io; a=ed25519;
  pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
 X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
@@ -114,78 +116,49 @@ Content-Transfer-Encoding: 7bit
 
 From: Erik Peterson <emcp@enser.io>
 
-drm_atomic_helper_suspend() commits a state with all planes disabled,
-which releases their hardware pipes in the MDP5 global state.
-drm_atomic_helper_resume() then commits the plane states saved before
-that, and these still point at the released pipes. The plane check
-keeps a pipe the plane state already has, so after resume the planes
-scan out from pipes that the global state records as free. Another
-plane can then be given the same pipe, and the next suspend releases
-a pipe that no plane owns:
+The fajita battery node has charge-full-design-microamp-hours but no
+energy-full-design-microwatt-hours. bq27xxx programs the design
+capacity and design energy into the bq27411 data memory only when both
+are given, so it programs neither and warns at every probe:
 
-  WARNING: drivers/gpu/drm/msm/disp/mdp5/mdp5_pipe.c:138 at mdp5_pipe_release+0xf8/0x104
-  msm_mdp fd900100.display-controller: PM: device_prepare(): msm_kms_pm_prepare returns -22
+  bq27xxx-battery 10-0055: missing battery:energy-full-design-microwatt-hours
 
-On an LG Nexus 5 (MDP5 v1.2) every system suspend after the first one
-fails this way.
+Add the design energy: the node's 3700 mAh at the BLP685 pack's rated
+3.85 V is 14245 mWh (the pack label gives 14.24 Wh typical).
 
-When checking a duplicated state, take the pipes from the current plane
-state instead of the saved one. After a suspend it has none, so the
-check assigns new pipes.
-
-Fixes: ec446d09366c ("drm/msm: call drm_atomic_helper_suspend() and drm_atomic_helper_resume()")
+Fixes: 12dfb002ca01 ("arm64: dts: qcom: sdm845-oneplus-*: add fuel gauge")
 Signed-off-by: Erik Peterson <emcp@enser.io>
 ---
-Tested on an LG Nexus 5 (MDP5 v1.2, video-mode DSI panel) with
-next-20261221 plus the pending MSM8974 IOMMU series v3 [1], which the
-display needs, and other Nexus 5 fixes. 10 of 10 s2idle cycles with the
-screen on and 3 of 3 with it off succeeded without the warning, and the
-plane had a pipe again each time the screen was on. Without a fix, tested
-with v2 of that series, the first of three cycles succeeded and the other
-two failed as above.
-
-[1] https://lore.kernel.org/r/20261223-msm8974-iommu-upstream-v3-0-4a3c5e71e61f@oss.qualcomm.com
+Tested on a OnePlus 6T with a bq27411 gauge (DeviceType 0x0421): the
+first boot with this change, on a 6.18-based kernel, logs "update
+design-energy to 14245" and no warning; later boots, including
+v7.4-rc3, log "design-energy has 14245", and energy_full_design reads
+14245000.
 ---
-Changes in v2:
-- When checking a duplicated state, take the pipes from the current plane
-  state instead of looking them up in the global state. That lookup did
-  not hold the global state's lock and could use it after free (Sashiko)
-- Both pipes now always come from the same state, so neither can be
-  leaked (Sashiko)
-- Link to v1: https://lore.kernel.org/r/20261222-b4-drm-msm-mdp5-resume-pipes-v1-1-cf97703e117b@enser.io
+Changes in v3:
+- Move the test results out of the commit message (Konrad)
+- Add the Fixes tag (sashiko-bot)
+- Link to v2: https://lore.kernel.org/r/20261221-b4-fajita-battery-energy-v2-1-1bc32074e754@enser.io
 ---
- drivers/gpu/drm/msm/disp/mdp5/mdp5_plane.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/msm/disp/mdp5/mdp5_plane.c b/drivers/gpu/drm/msm/disp/mdp5/mdp5_plane.c
-index 7e878c698247..3ee19561e0cc 100644
---- a/drivers/gpu/drm/msm/disp/mdp5/mdp5_plane.c
-+++ b/drivers/gpu/drm/msm/disp/mdp5/mdp5_plane.c
-@@ -336,6 +336,20 @@ static int mdp5_plane_atomic_check(struct drm_plane *plane,
- 	if (WARN_ON(!crtc_state))
- 		return -EINVAL;
+diff --git a/arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts b/arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts
+index e9d1a1c6ac59..dc3a7a8f97ba 100644
+--- a/arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts
++++ b/arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts
+@@ -16,6 +16,7 @@ battery: battery {
+ 		compatible = "simple-battery";
  
-+	/*
-+	 * A duplicated state holds the pipes the plane had when it was saved.
-+	 * Suspend has released those since, so go by the current plane state.
-+	 */
-+	if (state->duplicated) {
-+		struct mdp5_plane_state *old_state =
-+					to_mdp5_plane_state(old_plane_state);
-+		struct mdp5_plane_state *new_state =
-+					to_mdp5_plane_state(new_plane_state);
-+
-+		new_state->hwpipe = old_state->hwpipe;
-+		new_state->r_hwpipe = old_state->r_hwpipe;
-+	}
-+
- 	return mdp5_plane_atomic_check_with_state(crtc_state, new_plane_state);
- }
+ 		charge-full-design-microamp-hours = <3700000>;
++		energy-full-design-microwatt-hours = <14245000>;
+ 		voltage-min-design-microvolt = <3400000>;
+ 		voltage-max-design-microvolt = <4400000>;
  
 
 ---
 base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261221-b4-drm-msm-mdp5-resume-pipes-9ea55652d300
+change-id: 20261122-b4-fajita-battery-energy-4c26ed5e9505
 
 Best regards,
 --  
