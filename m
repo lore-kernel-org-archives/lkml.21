@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798109317;
-	b=zeH1GwygHxQJX7B4b8i51yyiluDxeAufgSwyh8yAgLZPC//O6R+MnBg+RpkWcJeFQLj6
-	 43k6nwU9aWGeZhb4XC2rSNoGGjs/dSW874C6EA+zzAhCvlsrWpL09vC+vJL5irNLEXX+s
-	 NJmZgkCsN2LH4fM+Ifob6sSF5UZV4GJz7Lp4xBRhSkc1jPGVaAKFWVP3lv+9zGc5MShD2
-	 1Q/Bd/7aUD6mGlrQx0P/0IXwvWQ2A/x4CtoIXG2xz5xbtl4tqFde7R2W9kvfoJLjimlfL
-	 +DksY8iGZ9yHbxexT+F736hkFW1tOan1q+L1WJ8hEQzuSyQmARtk//BImkt9X2AffQg==
+	t=1798109326;
+	b=u/mEoioYykieL5+zbfRYQpLB11DVrJL+p+DlTstW/FG+0IuGvlRbVR/MqMxcHNqimUj2
+	 j06nQcqENZYClmNUWPNrCl3VupI1XbXufSvFCsdJRkHpfoAE8IiJ0bTCkKx6XXVzAxLEk
+	 A9wllGP8DcWTEKoqSj3CeqySThfK91yacQRSPfB8n1xxWRlOnxYeOUHWryh5PymeICfoR
+	 cbmhg2RMv9oeGlN75zGvGgZqSjjHu/TClp3V1qx4JVyRLAk8Q7VuU2WvtIxm0dwo1zXMm
+	 YqtanmQsGiEO64kZBw5P2MyL9p0/L3lofPNvtcLZQy24iN7BI7x2hIoRdE3a9PeL4Sg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798109317;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798109326;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qGLg4Q3vzSpMg6Fot9xNKgbWcFtgmejnOnTt+1XEnNs=;
-	b=hIw2Lqr0fpQKTonu+kAw18VQ2SNEzE7rWHV4HxS+Mhs7gkMc53Ym6+U2atxEyTcuj2KQ
-	 2f4iCWUkom99qzgCm4wgCpTck5MGS0W2lhgIarVTzw9AFHn7FL3j8oiYqiqx+91HRsx5S
-	 CMCpYVpLt7c15LR5idMceJcIUKk8VaXjQF00oakh2deQAAtQwcf/QCWTH8pzs3xeejaia
-	 SgmDBbZYh7bd7eXVdQBz3uKiAiuX8qTuHxP1oNEA0zXlu9d4sh/bihdHvB/DxXdGW9QR0
-	 Nf3cuq7ooTc/fAX4DiDyn4US1LjJkb/npJMAR3w1YE7J5qZ5mGE9YRMBlopOGYGZ+Aw==
+	bh=uMj8CyhlkLnOtZVxJrd+nQxivseEs81ZXx94YwQpnvg=;
+	b=K1w1+mear6KGlZmv8ocbPfkewE1GE50yc9LSN4aeYtDyzYSsgX3Tf3BC7w+pbY2KAUdj
+	 S6PmSRvk9UI1smGujTpaaFKID8wsFHe+jg6dI8UojoQsUM9qhXe5WI48B1hkahoJEOcMz
+	 Q13M/tM5J4kbj0rH3TKD6PX/BSsKpAMsLEciP8O+vEJ6YmpQVUqZao2PmJjyiSXeJTu0w
+	 y7BvTS+H2r22OazBGW6vzYSelPuIAcWpE1s8fPLxo1ESHMFvEK5tcnyPIOt2c2GwMnLTH
+	 UyyFghPsZycpK+z45Da7VLcucY05GtE/2okRUnZUAXOI9xJtm/vZwzfnSy6wxyVF0Dg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jw8ffQMD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TF8dIQWJ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB5C1606A33A;
-	Thu, 24 Dec 2026 10:48:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32F2E606A320;
+	Thu, 24 Dec 2026 10:48:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jw8ffQMD
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TF8dIQWJ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798109317;
-	b=lKASfZv0AvjwG/aN/fPYQhm9ODPlicR0H+FHcb90rEjx0MOWclacB9g6FMfNOfSIyZfi
-	 HLrSoSC7lxwvEl+l7upbzQQv+7dXZdxsDL1OctFg6/28wegBxm9AL268ZWS1NNh+Gd4jJ
-	 RHPgBKbmFNBlU3yOZp68ky5B4pFs12gi2KAOQTgZGq/a3zIjG00YipAvIm4jri6g5q7YK
-	 wuwdD31qeNy0c8QziwDeO5ffJ989tmxLWaLRCsRrP8yOZ9xTqpDVkRvnVgmWcldw/pG0g
-	 GUCXyeNHwj9AZijw28Btld0E00QDqCm40dNKXt/heL5X12Bw/EQp+mUPkfWFZnQhOVg==
+	t=1798109325;
+	b=VSck5aUuccI7I+61EwnB37ZY+XdraJs+/Ab+INKDk25tRMQKA0o0WmRtF5FIUmezGILU
+	 MpUl7BxKGQYRXQODBP5dS5eKqfQofNTrNPh0w92VVMozddWzkwzSRxyMN5a2QNGXDe6oK
+	 PkipKjmuhvBIi8v+hBorvWP4IH3TGRDxKlT6xHgwPAHfA/fnRHGwfHb4gnP1NjIbkV6wE
+	 p/1j4FNwJQlqBVtshCpSlYW/A+Jl6RvAzg6WeMRASfq4OyLRV3OZ//aUAxfVsiNyqPtoD
+	 mD8O2axUrnFupIO9iBYc61J0lmGsfPPyRV19bVJCaKXe8GSk64dXk8b3txQxi264sOg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798109317;
+	c=relaxed/relaxed; t=1798109325;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qGLg4Q3vzSpMg6Fot9xNKgbWcFtgmejnOnTt+1XEnNs=;
-	b=N+0DpDHyEOMIgMCeCBInMSRklwKQPCLQHJErMrCtvfd1gcUZ88UcSHdqr4UizetWF0nR
-	 E3ffWwazlW4SUFVyIWlD+RVVtpWTKXuN5tJNdpR65nhn8ArhI26GfRv+JIrGiM7am1Pze
-	 asQLBRz+do87g1yELjt6Q0GLDaE/NnTJtnrgt50Dj5rJ/pkHxqkvpLUSkua0MQVcPdBm3
-	 2q13gJxEG5Pe2uhiDy1oKgBfVYj+nDhMcpr8RVUUz30XLS+NZjHTeFH+ELNSy//t/Kc4F
-	 mfnuupmkNPxgHpqKqJuXsXaI1A0bJaYqd+XjUaLrLBmEXXrh50UPdiZrRBwlBgVFG2w==
+	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=uMj8CyhlkLnOtZVxJrd+nQxivseEs81ZXx94YwQpnvg=;
+	b=NY0yr9+tC5L+wgkxZBjkxV8XGRUt52697tTfvWXj5PXTTnwP2V18nD1PN82kkevj2Vf4
+	 nsvPRx2Bq1hhVgtRp96txaMZCiT7wUImi7bChNgme62QwBPrH2+dU2XeADUlCvhFd9tab
+	 +7cfIdc2cvi6dyg8GyUAnketRBpS+9gapKeQ+fZuUQGVooUHuRMSgEKQ04RpTHr1XUT9g
+	 7b4namlIOsS3V3RgTDPdYsnqVxFI+/SPSYoQVmrTP8GVGycJlW+NPWxpGBzpMWveMPHWF
+	 L9qhiYP9zSr4QCzJnpsb3xZ9zTg+vBN9alX0NiD7eT59i5wynb0grl7U55M4BZ3pM6Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2B3F11F000DC;
-	Thu, 24 Dec 2026 10:48:37 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4894E1F000E7;
+	Thu, 24 Dec 2026 10:48:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798109317;
-	bh=qGLg4Q3vzSpMg6Fot9xNKgbWcFtgmejnOnTt+1XEnNs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jw8ffQMD/KS0a9pAbXDm25nloMW2mqNoT9VAI1MzCkfbc7eC5o0XViCSeZb+z4jxA
-	 sskI2Koi2MDX6tCCD1/pMB8wAfgKGDPOl9Fi5Vdz4wOmPxTtIRLtdHqGbPb1eV3MpZ
-	 6gcKQwNMt3ElxRHaftVeBs7V+cTOhzd+KXM0tD1L4kCoUQl9oyxgmmhGlGmFSy4iCW
-	 Zch2yWqXWxoGgtXdy9YCNq3tj0WabbPjN7zN8e65ryrVDWb9AvVwGktjuhn8fDkXGi
-	 6YzeYCvbUkWVgjFUdOmI28qsCNKj5id94EeDxNDydLWuNIXCtTgdtsNASyU4wdhhxv
-	 WQlbCfD0T/znA==
+	s=k20260515; t=1798109325;
+	bh=uMj8CyhlkLnOtZVxJrd+nQxivseEs81ZXx94YwQpnvg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=TF8dIQWJ9m0CxF1UvM0hJytwIUCXGtX/LTDtVuj6oLcPwF63mCxLjMJ9K470JWtNX
+	 VWuB3vNVanOm6OfpUpm4w4i4fSozQbYl38afLvnzLgCxa+nsbUVU2qCeC8tvIz9vPh
+	 bUxT6G6z9bHeKxaqkgb7wywA8tiEhqzBMz/CQgrNHMxbvzKj3y21poSY0P5pYQf8I4
+	 Tnrt810oApYzYiyGZ5HGvG+h4wTfieicBymsFcRYAdqyNkh5UlH3iW1Lo9UzcPQq1B
+	 sHWB807pdTtv6+olRh2TUZfuftYt7C13FzBYEleV2OGlH0izzneKxB8EUEhSEPSh7h
+	 74jUzpP/vC9bQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AAB0E574D1;
-	Thu, 24 Dec 2026 10:48:36 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id CCC94574C3;
+	Thu, 24 Dec 2026 10:48:44 +0000 (UTC)
 From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
-Date: Thu, 24 Dec 2026 19:48:37 +0900
-Subject: [PATCH 3/3] f2fs: keep PREFLUSH and FUA when merging node writes
+Date: Thu, 24 Dec 2026 19:48:45 +0900
+Subject: [PATCH] f2fs: mark the device of blocks moved by move_data_block()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,20 +83,20 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-f2fs-flush-devices-v1-3-f3429df74774@samsung.com>
-References: <20261224-f2fs-flush-devices-v1-0-f3429df74774@samsung.com>
-In-Reply-To: <20261224-f2fs-flush-devices-v1-0-f3429df74774@samsung.com>
+Message-Id: <20261224-f2fs-gc-mark-device-v1-1-468f612d80dd@samsung.com>
+X-B4-Tracking: v=1; b=H4sIAIz4LGsC/x3MSwqAMAwA0atI1gZqlApeRVyUNqlB/NCCCNK7W
+ 1zO4s0LmZNyhql5IfGtWc+jRtc24Fd3REYNtYEM2Y5oQCHJGD3uLm0YqvCMI4+mN16cpQBVXol
+ Fn/86L6V8cdSU6GUAAAA=
 To: Jaegeuk Kim <jaegeuk@kernel.org>, Chao Yu <chao@kernel.org>
-Cc: Jingbo Fan <fanjingbo1@gmail.com>, Daeho Jeong <daeho43@gmail.com>, 
- linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org, 
+Cc: linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org, 
  pdaejun@gmail.com, stable@vger.kernel.org, 
  Daejun Park <daejun7.park@samsung.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798109314; l=1789;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798109324; l=2028;
  i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
- bh=GCinYUNRKVQJff1z0YFeHZha/fmOyqLXA5j0IFu1EO0=;
- b=2XvP6MhrjCzvw/dM3ciQS6Kgp5iXVa6D3PjcMYWPuhFPmiVtpUmc4ATuiyXkmm6Fj/SqDEi0W
- DcsoeaqswgrACBiztaI7ORwKp0Eq7CtElTvbxkIF5ux3oYd3XuxpGmg
+ bh=RjOCCW/B2l1wCIJ/i/aK4MW6g30XWx+gLwr27CeHF8Q=;
+ b=2U8uz+cgYRLzTn9MVUJzz9pASCXIfCLZJb3E1mDtJTXguULWRfRiAUo80ffjBDfyHfbesM6gv
+ IxIbNNODbEbAdm41le//wIgGR8Nwo8qHzuA2PTnyD/KvgyFaklhZpsA
 X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
  pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
 X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
@@ -107,52 +107,56 @@ Content-Transfer-Encoding: 7bit
 
 From: Daejun Park <daejun7.park@samsung.com>
 
-The last node block of an atomic commit carries REQ_PREFLUSH | REQ_FUA.
-io_type_is_mergeable() ignores both flags, so the block can join a bio
-that was opened without them, and they are lost.
+On a volume with several devices, fsync() and a checkpoint flush a
+secondary device only if it is marked dirty. move_data_block(), which GC
+uses for encrypted, verity, compressed and atomic files, sets no mark.
 
-A power cut can then drop a commit that returned seconds ago, or keep its
-node blocks without the data. fsync() with fsync_mode=strict can lose its
-flush the same way.
+If GC moves such blocks to an unmarked device, a power cut after fsync()
+or sync() can lose data that was safely on disk before.
 
-Set the flags on the bio when such a block joins it. On several devices
-this needs "f2fs: flush all devices before an atomic commit" and "f2fs:
-flush all devices before a strict fsync of new blocks".
+Set the marks as do_write_block() does. fsync() with fsync_mode=strict
+and the commit of an atomic write do not use the marks, so there only
+sync() is fixed. fsync() also still does not wait for a write that GC
+has not finished.
 
-Fixes: 44749759d5e6 ("f2fs: merge FUA command with the existing writes")
+Fixes: 39d787bec4f7 ("f2fs: enhance multiple device flush")
+Fixes: 1228b482c4ee ("f2fs: fix to flush multiple device in checkpoint")
 Cc: stable@vger.kernel.org
 Signed-off-by: Daejun Park <daejun7.park@samsung.com>
 ---
-Of 100 atomic commits that write 4 node blocks each, 100 sent no PREFLUSH
-or FUA before, and 0 after.
+Two null_blk devices with volatile caches, an encrypted file of 1,598
+blocks on the first one. GC moved 960 of them to the second one. fsync()
+or sync() followed 0.5 s later, then a power cut of both devices after
+another second. Before, the 960 blocks read back as garbage in 6 of 6
+runs. With the patch, no block was lost in 6 runs.
 
-In a QEMU guest on an NVMe SSD, back to back commits of this kind took
-58 us each before, because they did not flush, and 1.4 ms after. With one
-node block they take 1.4 ms in both. With 20 ms between commits, both take
-about 0.1 ms before and after.
-
-f2fs_submit_cache_write() is new in v7.4-rc1. v6.18 to v7.3 need the same
-lines in f2fs_submit_page_write().
+fstests in the default mode, with mode=lfs and with fsync_mode=strict show
+no new failure. They ran with my other pending f2fs fixes applied.
 ---
- fs/f2fs/data.c | 3 +++
+ fs/f2fs/gc.c | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
-index c952c526aa..0e76f20150 100644
---- a/fs/f2fs/data.c
-+++ b/fs/f2fs/data.c
-@@ -1530,6 +1530,9 @@ void f2fs_submit_cache_write(struct f2fs_io_info *fio)
- 	f2fs_bio_add_cache(fio, io->bio);
- 	F2FS_BIO(io->bio)->entry_cnt++;
+diff --git a/fs/f2fs/gc.c b/fs/f2fs/gc.c
+index 2d2d26eb60..6fd3d495eb 100644
+--- a/fs/f2fs/gc.c
++++ b/fs/f2fs/gc.c
+@@ -1527,6 +1527,9 @@ static int move_data_block(struct inode *inode, block_t bidx,
+ 	fio.new_blkaddr = newaddr;
+ 	f2fs_submit_cache_write(&fio);
  
-+	/* io_type_is_mergeable() lets a flush/FUA block join a plain bio */
-+	io->bio->bi_opf |= fio->op_flags & (REQ_PREFLUSH | REQ_FUA);
++	/* fsync() looks up the atomic file, not its COW inode */
++	f2fs_update_device_state(fio.sbi, mapping->host->i_ino, newaddr, 1);
 +
- 	io->last_block_in_bio = fio->new_blkaddr;
+ 	f2fs_update_iostat(fio.sbi, NULL, FS_GC_DATA_IO,
+ 					F2FS_BLKSIZE(fio.sbi));
  
- #ifdef CONFIG_BLK_DEV_ZONED
 
+---
+base-commit: 7b9e3243d8c3b553e14c283d111f274308f8975a
+change-id: 20261224-f2fs-gc-mark-device-7e7030cfa62d
+
+Best regards,
 -- 
-2.43.0
+Daejun Park <daejun7.park@samsung.com>
 
 
