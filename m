@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798098593;
-	b=GgrTbpnywIPQfgqJrRzA4VRUgx3T1UzLcG93fSm6sM9XGUEjHs4wSaS1HJBgBLDh+Vya
-	 WdXrv6HCrpV1vvBIibsQE6NuD9gmTbaEaMbWqRXaTtWx+89q98Tn2uJGPvDP9giX0dToQ
-	 vBjMUnd8Mr7UyETEbq4OvDGMmRh689NL0oQ8u3/r91ihr/fEif820Nvb+vDd/8nLHPms8
-	 m20OUFIlYloRBPEvm1RnF8vNcH41NROWh7/eKEXzqvydc/+FddDmPcaRc1uU2kG2L+sNs
-	 Hj+nn7vS05XPgRWs191w8V1zO+3d/4Nn82gyI1uJptnCrXnrbay5S/J1ll51ww7xg5A==
+	t=1798098612;
+	b=doQhyIV1P85jFRZslqY7Sbqgq9ASMxbld0Z/f6jZX8tFCz9YH5AEDi5FNzz5QypYQAFD
+	 PUVh+mf7ZFJ0rx9CJP9rgxv3ujt6WIKhdGGftbu7BRVDEeoVQdBx0TZcZ51v6cupurk5z
+	 1EzQIjnIykOukFYlCiraraWMIuGHlF7SLG1hkUN0hZ4LSBQ5WBs9Td0t/DSjeWeyOeviO
+	 gkR0hMFvM/j+ENCijipHNu1DsOBzhvRJvZn8G0uN5PLwvw/VHMBDzy75J3eavSXMHRW4T
+	 I78BAKKl8CMJfzueLje3wpAB7RJXS7TUlz9aL70+2nwtzS+9HDeweQMJaY8tOCAXLaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798098593;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798098612;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Subject:From:To:Cc:Date:Message-ID;
-	bh=EaOpr3pQTuH11cLFQBOQhyIHUBXn17Atp4IljUUj8Dk=;
-	b=zCgUSOash1Fm3n2UpLqEBoY97q2yUln0FW3WjVQQT3pXSBOww9ZlD8s6oETUm5pCPWXb
-	 lAuqTyeSw4salKj73218mfXc02bWjC8JfzQGrwrVRZOy/sw2hZ4sGkWjrbHvu1rSncoLb
-	 Sp+UsHDOTPILP/LinhEnLLCec7szdRutpQL8280+eVk00BFua9mBr3//y3ZHEwgNExGGw
-	 3kBjWVnzNXELkWpOh9gBYa7B60dd1QxiIFnFX1t3Jf9DVCUkU9GsSDfpuI31RZxbulw1h
-	 lTpJyGQR1yJ+1OYksH/Z7MQr8PaIzMYlHsvHWnmuynjmx3g+c9i5tpOoiYVaqDRWCSw==
+	bh=RV9Oe4JYxuGz36O1MkH5aLOifcZLFheYoDu3Iz/pgB4=;
+	b=m5Wmdf67M5FAC2ExiDtDkIqbJJjrGQA8DM7F19Y4I5IOfi9HhU2+/z0zva4IqCGLNxYg
+	 NvPi3lvoLxdmXg3cSGEowaTtwfzbtZeaGT4gCt8GX91g0QT4KwiqUmP94XPplz4CwEDsj
+	 ofwx/VUVshntFkVnZWPo+CRKDzUavLVWfcbbMuOR/md0wSK5rnXVv+rCFQeFZW4Npx42K
+	 XhdPrnQ8dy8p6m9IOaNabB9Ky0ToR0ZdvKLBOIqxEz3+A8LIHkOoCJaUQRQ2xY6LHkRAH
+	 e7ez+GVZKLkL7wyFzo9kp1xJL9LyiXnX1IJBOf4DWFKrqe02SIIsxzAJqFsjNSdk2RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iDhPioQa;
-	arc=none smtp.remote-ip=209.85.214.174
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GS9EuRYA;
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C52E6606A320
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 07:49:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C52E6606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0852606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 07:50:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0852606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iDhPioQa
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f7470ce351so25922505ad.1
-        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 23:49:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GS9EuRYA
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3bba3b1ef79so1538373a91.2
+        for <linux-kernel@vger.kernel.org>; Wed, 23 Dec 2026 23:50:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798098592; x=1798703392; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798098611; x=1798703411; darn=vger.kernel.org;
         h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EaOpr3pQTuH11cLFQBOQhyIHUBXn17Atp4IljUUj8Dk=;
-        b=iDhPioQa7NBtv4Qh9dns+/3/kqiJT9rtW6jhfBV8dNvl+5d8ZlgQ44PftkA0FEeTSr
-         mY/AAJTSRWu6/sxpptfXGvLxF3x5jAewu0fpyCpo0i6m+4TLjppnQysDNhpB88S0R6IH
-         TAod7patnGRLABulHoPAtKeINhqM81CLCL9xJb2ZfTZ/B7OCKtPVDg1rpyVurlUpPHXO
-         Pe0Y5mNuE0abB9H4Fe/oGu2jMaqxe4ZsOjKvjhzRGMJUJDxMEMrF+YTo7Db340vWxTD5
-         DTUwFSDGXrzxi+elPpMPfKa9rnZWdOJNAJ2NycDmiGtKXPkzTJ1kNdhalR/icHQiv2g4
-         wp9w==
+        bh=RV9Oe4JYxuGz36O1MkH5aLOifcZLFheYoDu3Iz/pgB4=;
+        b=GS9EuRYAXVuTGxd8uUgM/8RrKd1vASM4b8PDGir/cUIIxZQLGK9hu982JmzFppMtqq
+         8a1vVN45QTgZtzwoWmOMU92JBdUnWtq3wFDa38lXKQT8pLXrVDT7e06UOf0cxveHgzkU
+         YLA3iIKAXfzmlaO3WSDCk2CspJDTk7F0nlpJQu74i8LIBBVVIptRhw/MpPV5umC05a97
+         JneK9h0h/sEnRCiVqFW5iDUfIHslsc22WMI3BVPOG1mC5N8V1fw4YooMQ8pWW+WY9I8j
+         9LHNV8ulUcgj/JDUSWNZZhErFOM6UnkUihIWh4xzk6DhK6jjE5T9MtFAK5OnBFXmPy/x
+         6e7w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798098592; x=1798703392;
+        d=1e100.net; s=20260707; t=1798098611; x=1798703411;
         h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EaOpr3pQTuH11cLFQBOQhyIHUBXn17Atp4IljUUj8Dk=;
-        b=OVPxD0zVEmJlCIOdK6tvoGjdV/WhG9zElJthVTduTKiGKwUVKakiVF/UkwntvMI4gh
-         kTcQ1cdE1Q14RAsyjKdbkeJrr/6lqMVnJsragjb6C8rlNQ4pocQwJsqjCKRS0dOPbN71
-         sR9YIVHW9MpCqmm/+Nl46qGQfPcXMuqnvkdsd8rf7MwFHd4OtV0g9PdG7uCvy/vLi2Lw
-         GVEEUtFPp6rKBPYFL0Kr+OSsi+lHallnRCPxOjf14NHtbM/15ChOuu/80sICYdqRLrEL
-         5RVTsPJd6vBhpJjiHHURoiGkYuXE9BIQ6Qd3EAaXx8drDgrCp1eJdjN30jYzBDli7Jc6
-         13ng==
-X-Forwarded-Encrypted: i=1; AL+hErGrezgME+coI7O7W5LvJ+jbFx+FrLMMtsU7E8x+6WQBApjZ0Lga/E22vuRS/ogwvUYHBY0CMT8jouAIHaA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFnzNhlcsOf1g42iKaW9gPfQGIMRA4eB+AvwXWu0xuwkeTzVb0z
-	R8qH9pZY7FyqDTIcS90iFI62y2QWMw2rqozXfhvn+R4bRMvPu/Su0XS4
-X-Gm-Gg: AZFdTZdRfxICJ0VnMM7OoEpcDiwXLFCvmftqjDr8XskOiWxyVQb3xObtH749AwVDqjA
-	wHiEmkloMgdVxpRz/ca5M8JuaV0ehDsmDyEYMIBZy5gWvF/D7WHqLHHjbQnLQEJ97pVcT7oqFLu
-	g6XjEsd9oEqQfYBJbgbSrwiXnhGjp/cQMv76raH0bvYmafNLwM3bivZkjRhQ5mEHaf4lew0n2Cc
-	OWxdxjOio7Bec4p4Mv43lsY3pQYiQvqpFncErs2Frjv0hA4NjYaEXzBu+BAHLT2fA/VR7HCcPt4
-	q0zyu9mlc0GThrqd6SquBt4PqbBbaQpLh0bFQnTMg1BRaw+VSSeX9yDUF+CoYItHxzUU4GpSkme
-	itvzps+8DHT+jrvbYsXM3tLvorCF13qdch+D8cVC+7/H5u4tbTg3UiBYXUmtFZSwN+VRcQXxDS9
-	0POmhjwAEI7kRZS4aeDx04vmwB9pL6K33iO+Mfu+++7JPjOBIWL1jCDUCL/iNgxjc41vUnhpBXH
-	VdUqW+eSFhHfNF+90T2yPawjc8STCTHHncNZLXEXTz2GMMu2xvrZpepS9v3K4MSxXq5LFaQBt0N
-	WBfRuQ1lJ/H+Y+HLF8w3DsVZHzaXUxw3o+IFzmmz7Sa+cCd3Cpk8IDCVgbo1Gg==
-X-Received: by 2002:a17:903:98d:b0:2f7:1a51:56cf with SMTP id d9443c01a7336-2f7722ffedemr75829115ad.18.1798098592071;
-        Wed, 23 Dec 2026 23:49:52 -0800 (PST)
+        bh=RV9Oe4JYxuGz36O1MkH5aLOifcZLFheYoDu3Iz/pgB4=;
+        b=uafsUCjsoDqaw+dvM3dt51ubIRsiINVu1H7NvKRhS8l3vSDhFLsYkM+hhtVVop/SsT
+         K4zX85aQdYaY9YNomfurH3qW+Omo12wiA4Mq6Gk5BW9t1pVvGhu3UR6aiuI6efLUtzbx
+         ZnD0kzZAA6u+5iS5uE8f7OoRJr5wFodtiH7pzTrqeqw/Xsq1gqQYGml9+yDjWeatFvTf
+         XSw8363iyXpdkshgyjIeJxYvhM8uSfmukw1KzmcoxzXxN8yNmtH8zLHI0UD00fIV6RxE
+         jNvHfP4PfUYcvh4CZBlVAHAHeAlec58b25VVWb+JsVx4QfoZsrxn7G+vYLc7x/rKyKYa
+         iNcw==
+X-Forwarded-Encrypted: i=1; AL+hErHJhN9EksjfNEk2htk2hFul45br77fbVRdU30Q8eS0Lfv7P5L01wBdOM99TeDEVTL/w0ky7Xc1bDi/pBYc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFFRBBITdHt3fZ32/Za/A8+e78Md3LhmEsZqSmFnZtar+BZ3pJZ
+	+et7vBrdq46S/0WJoI1mY0NOGzHLU9dW8tYmlub9gD43W6dTJYPEYegm
+X-Gm-Gg: AZFdTZcKayst/Bmf6eKtWMCA1SJjHTwCvNC+g59MCeHSowamLgfmBse8guHLfKNDg74
+	9zNw1WHiP6WwX/Bqh5kumP7pEC1Z+59DoczOmILhYry7DXVXMX9EgjUpQoqxScQsupjMa9FkwEh
+	MQuALsa4Gp7JxXIWCb8Tco5TzVt+P6OjZ/hL85HXIEDEeQ6nMWnE5tQG3eJEBEJSn+aKVcsUaXc
+	gRuE+3AkfNi4i1zvWrMF0GPl6/jIb2dVRN4pq51tI2jZYpmoR+qmNWXoDTTGtu4rYWKj/dQkeEm
+	KOSNXJLkq/61AJD5BLdSnlEiwoT8xIw/8aPICmP4cUAxzxaASaMDxIoyqTUOwU9f3KiJB2/TlqT
+	wFtjXFylcE2xbFrXYSaOdGGTMIgExXOw8BiuqRZf8wwUzkTNhg1m23jCOXtCLloFwgeAH8d+EbF
+	2Cycgc/pBqWSLEg8NbQeaPD2Tcs/tNGtv53Gkcm74BdJUcmoPlZBpk8+LWqyWq8tPAWt1ls7oWS
+	B4QpWPCOr6O1a+S09R4dR1Quh3NeCIadpP3sxdp3X44Rq6D661f0+gmFIl55gmXl5NnvTXFYj4b
+	MZ6pqB8SHBStDpO4Y/INIptHvtIRMs1Q1wbH7ph6wh2JbXlqGJ0GZnJJ3RTCtQ==
+X-Received: by 2002:a17:90b:4c10:b0:3b5:cef6:12b5 with SMTP id 98e67ed59e1d1-3bbbb8e2bf4mr6869914a91.66.1798098611129;
+        Wed, 23 Dec 2026 23:50:11 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58d8ad179sm109816165ad.67.2026.12.23.23.49.50
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9afd23eb2sm26307630a91.1.2026.12.23.23.50.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 23:49:51 -0800 (PST)
-Subject: [PATCH v3] scsi: lpfc: Fix vmid_priority_range leak when a vport is
- removed
+        Wed, 23 Dec 2026 23:50:10 -0800 (PST)
+Subject: [PATCH v3] usb: cdns3: fix the wrong mult value for HS isoc
 From: Alex Guo <alexguo1023@gmail.com>
-To: Paul Ely <paul.ely@broadcom.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 24 Dec 2026 07:49:46 +0000
-Message-ID: <179809858620.3834502.13977469147243155357@gmail.com>
+To: Peter Chen <peter.chen@kernel.org>, Pawel Laszczak <pawell@cadence.com>,
+ Roger Quadros <rogerq@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Frank Li <Frank.Li@nxp.com>, linux-usb@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Thu, 24 Dec 2026 07:50:04 +0000
+Message-ID: <179809860491.3835015.6063333525004404164@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,43 +93,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 
-lpfc_vmid_res_alloc() allocates vport->vmid_priority_range with
-bitmap_zalloc() when VMID is enabled. lpfc_vmid_vport_cleanup() frees the
-other VMID buffers, but not this one. The only bitmap_free() of the field
-is on the lpfc_create_port() failure path.
+cdns3_gadget_match_ep() takes the mult of a high-bandwidth endpoint from
+USB_EP_MAXP_MULT(usb_endpoint_maxp(desc)). usb_endpoint_maxp() only
+returns bits 10:0 of wMaxPacketSize, so bits 12:11 are already masked
+off and priv_ep->mult is always 0 unless a SuperSpeed companion
+descriptor is passed.
 
-As a result the bitmap is leaked for every vport that had VMID enabled
-when it is deleted, or when the driver is unbound or unloaded.
+This matters when a function autoconfigures an isochronous endpoint with
+a high-speed descriptor, e.g. f_uvc on a controller limited to high-speed
+with the "maximum-speed" property. cdns3_ep_config() then programs
+EP_CFG_MULT(0) and reserves on-chip buffering for one packet only, and
+cdns3_gadget_check_config() underestimates the memory needed.
 
-Freeing it during the vport removal is fragile, because a QFPA ELS command
-may still be outstanding and lpfc_cmpl_els_qfpa() writes to the bitmap.
-The bitmap has a fixed size of 256 bits, so embed it in struct lpfc_vport
-instead. It then lives as long as the vport and needs no separate
-allocation or free. The vport is part of the zeroed Scsi_Host allocation,
-so the bitmap still starts out empty.
+Use usb_endpoint_maxp_mult() for isochronous endpoints, limited to
+EP_CFG_MULT_MAX because the descriptor can hold the reserved value 3.
+Keep mult at 0 for the other endpoint types: cdns3_ep_config() uses a
+fixed packet size of 512 for them at high speed and does not size their
+buffers by mult.
 
-Fixes: 5e633302ace1 ("scsi: lpfc: vmid: Add support for VMID in mailbox command")
+The descriptor is chosen before the bus speed is known. There are no
+high-bandwidth endpoints at full speed, so use mult 0 in
+cdns3_ep_config() when the gadget is connected at that speed.
+
+Fixes: 92f02efa1d86 ("usb: cdns3: fix iso transfer error when mult is not zero")
 Signed-off-by: Alex Guo <alexguo1023@gmail.com>
 ---
 
     Changes in v3:
-    - Embed the bitmap in struct lpfc_vport instead of freeing it at the end
-      of the vport removal, where a late QFPA completion for an NPIV vport
-      could still write to it (Sashiko review). New subject to match.
-    - The v2 notes said that QFPA is only issued for the physical port. That
-      was wrong: NPIV vports can inherit LPFC_VMID_ISSUE_QFPA from it.
+    - Use mult 0 in cdns3_ep_config() at full speed, so that a high-speed
+      descriptor does not reserve too much on-chip memory there (Sashiko
+      review).
     Changes in v2:
-    - Free the bitmap at the end of the vport removal instead of in
-      lpfc_vmid_vport_cleanup() (Sashiko review).
-    - v2: https://lore.kernel.org/r/179802825210.3373102.13759231852035989493@gmail.com
-    - v1: https://lore.kernel.org/r/179801259878.3140591.18386061914640511154@gmail.com
+    - Only take mult from the descriptor for isochronous endpoints; interrupt
+      endpoints would also need changes in cdns3_ep_config() (Sashiko review).
+    - Limit mult to EP_CFG_MULT_MAX (Sashiko review).
+    - v2: https://lore.kernel.org/r/179802833309.3379348.2153664168952474357@gmail.com
+    - v1: https://lore.kernel.org/r/179801393049.3166790.11491250095247763023@gmail.com
     
-    Not fixed here: lpfc_vmid_set_cs_ctl_range() accepts max == 256 and then
-    sets bit 256, one past the end of the bitmap. It did so before this patch
-    as well.
+    Not fixed here:
+    - Functions that autoconfigure with full-speed descriptors and fill in the
+      high-speed ones later still get mult 0, because it is not recomputed in
+      cdns3_gadget_ep_enable().
+    - cdns3_ep_config() keeps a non-zero maxburst for isochronous endpoints
+      below SuperSpeed. It did so before this patch as well.
     
     Similar fixes:
-    - dc8e483f684a scsi: lpfc: Fix memory leak in lpfc_create_port() (same VMID allocations, on the create error path)
+    - e9ab75f26eb9 usb: cdnsp: fix the wrong mult value for HS isoc or intr
+    - eeb0cfb6b2b6 usb: gadget: tegra-xudc: fix the wrong mult value for HS isoc or intr
     
     How it was found: by an LLM-based static analysis tool that starts from
     existing bug fixes and looks for other code with a similar bug pattern,
@@ -137,51 +147,61 @@ Signed-off-by: Alex Guo <alexguo1023@gmail.com>
     runtime. Compile-tested only (x86_64 allmodconfig); not tested on real
     hardware.
 
- drivers/scsi/lpfc/lpfc.h      | 2 +-
- drivers/scsi/lpfc/lpfc_init.c | 9 ---------
- 2 files changed, 1 insertion(+), 10 deletions(-)
+ drivers/usb/cdns3/cdns3-gadget.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/scsi/lpfc/lpfc.h b/drivers/scsi/lpfc/lpfc.h
-index b67ea1730dcf..5516049146b8 100644
---- a/drivers/scsi/lpfc/lpfc.h
-+++ b/drivers/scsi/lpfc/lpfc.h
-@@ -719,8 +719,8 @@ struct lpfc_vport {
- #define LPFC_VMID_PRIO_TAG_DISABLE	0 /* Disable */
- #define LPFC_VMID_PRIO_TAG_SUP_TARGETS	1 /* Allow supported targets only */
- #define LPFC_VMID_PRIO_TAG_ALL_TARGETS	2 /* Allow all targets */
--	unsigned long *vmid_priority_range;
- #define LPFC_VMID_MAX_PRIORITY_RANGE    256
-+	DECLARE_BITMAP(vmid_priority_range, LPFC_VMID_MAX_PRIORITY_RANGE);
- #define LPFC_VMID_PRIORITY_BITMAP_SIZE  32
- 	u8 vmid_flag;
- #define LPFC_VMID_IN_USE		0x1
-diff --git a/drivers/scsi/lpfc/lpfc_init.c b/drivers/scsi/lpfc/lpfc_init.c
-index 6df5f4e7c5d6..d77dce5e908d 100644
---- a/drivers/scsi/lpfc/lpfc_init.c
-+++ b/drivers/scsi/lpfc/lpfc_init.c
-@@ -4656,14 +4656,6 @@ lpfc_vmid_res_alloc(struct lpfc_hba *phba, struct lpfc_vport *vport)
- 		vport->max_vmid = phba->cfg_max_vmid;
- 		vport->cur_vmid_cnt = 0;
+diff --git a/drivers/usb/cdns3/cdns3-gadget.c b/drivers/usb/cdns3/cdns3-gadget.c
+index 380c4fde8298..cbd70376a40b 100644
+--- a/drivers/usb/cdns3/cdns3-gadget.c
++++ b/drivers/usb/cdns3/cdns3-gadget.c
+@@ -2103,12 +2103,17 @@ int cdns3_ep_config(struct cdns3_endpoint *priv_ep, bool enable)
+ 	u32 bEndpointAddress = priv_ep->num | priv_ep->dir;
+ 	u32 max_packet_size = priv_ep->wMaxPacketSize;
+ 	u8 maxburst = priv_ep->bMaxBurst;
++	u8 mult = priv_ep->mult;
+ 	u32 ep_cfg = 0;
+ 	u8 buffering;
+ 	int ret;
  
--		vport->vmid_priority_range = bitmap_zalloc
--			(LPFC_VMID_MAX_PRIORITY_RANGE, GFP_KERNEL);
--
--		if (!vport->vmid_priority_range) {
--			kfree(vport->vmid);
--			return -ENOMEM;
--		}
--
- 		hash_init(vport->hash_table);
+ 	buffering = priv_dev->ep_buf_size - 1;
+ 
++	/* There are no high-bandwidth endpoints at full speed */
++	if (priv_dev->gadget.speed == USB_SPEED_FULL)
++		mult = 0;
++
+ 	cdns3_configure_dmult(priv_dev, priv_ep);
+ 
+ 	switch (priv_ep->type) {
+@@ -2126,7 +2131,7 @@ int cdns3_ep_config(struct cdns3_endpoint *priv_ep, bool enable)
+ 		break;
+ 	default:
+ 		ep_cfg = EP_CFG_EPTYPE(USB_ENDPOINT_XFER_ISOC);
+-		buffering = (priv_ep->bMaxBurst + 1) * (priv_ep->mult + 1) - 1;
++		buffering = (priv_ep->bMaxBurst + 1) * (mult + 1) - 1;
  	}
- 	return 0;
-@@ -4858,7 +4850,6 @@ lpfc_create_port(struct lpfc_hba *phba, int instance, struct device *dev)
  
- out_free_vmid:
- 	kfree(vport->vmid);
--	bitmap_free(vport->vmid_priority_range);
- out_put_shost:
- 	scsi_host_put(shost);
- out:
+ 	switch (priv_dev->gadget.speed) {
+@@ -2200,7 +2205,7 @@ int cdns3_ep_config(struct cdns3_endpoint *priv_ep, bool enable)
+ 	}
+ 
+ 	ep_cfg |= EP_CFG_MAXPKTSIZE(max_packet_size) |
+-		  EP_CFG_MULT(priv_ep->mult) |			/* must match EP setting */
++		  EP_CFG_MULT(mult) |			/* must match EP setting */
+ 		  EP_CFG_BUFFERING(buffering) |
+ 		  EP_CFG_MAXBURST(maxburst);
+ 
+@@ -2291,7 +2296,10 @@ usb_ep *cdns3_gadget_match_ep(struct usb_gadget *gadget,
+ 	priv_ep->flags |= EP_CLAIMED;
+ 	priv_ep->interval = desc->bInterval ? BIT(desc->bInterval - 1) : 0;
+ 	priv_ep->wMaxPacketSize =  usb_endpoint_maxp(desc);
+-	priv_ep->mult = USB_EP_MAXP_MULT(priv_ep->wMaxPacketSize);
++	priv_ep->mult = 0;
++	if (priv_ep->type == USB_ENDPOINT_XFER_ISOC)
++		priv_ep->mult = min(usb_endpoint_maxp_mult(desc) - 1,
++				    EP_CFG_MULT_MAX);
+ 	priv_ep->wMaxPacketSize &= USB_ENDPOINT_MAXP_MASK;
+ 	if (priv_ep->type == USB_ENDPOINT_XFER_ISOC && comp_desc) {
+ 		priv_ep->mult =  USB_SS_MULT(comp_desc->bmAttributes) - 1;
 -- 
 2.43.0
 
