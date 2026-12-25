@@ -1,84 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798206784;
-	b=PcZM00lqgonnHb9KWwBGEbVr4qzq2iK7nTsa+oUOBxHQmXrVT4v867HvpwI7TTxz335b
-	 tRHfI3sxLVDcYFsd61LdEY6pTkCIPerl9tIl4oNWnBq9IoSlxJcvyJoEx65VJSnf32QIh
-	 4uQ2e6fOEOBEE8m1izXOz7/DNi/GxmfxSb8hCV5voL9HLpjjyxOEYO9j8Ju+Cv2088Zyz
-	 SDOdRZwdmhr5tG8fmhK67/0yub9lt1Uu63XRzivezV6TTNpfD84oc3yZT5SjccIGrzKGb
-	 jCbUaVzlHQPAozrbRY6O1G9+Cl5ylmMynATYeveWU3ja2ZbZlaSezCXSxUJ9UVjOkMg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798206784;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=MWhlDX5aYdD4kOklFjOqLLEclIvENsEHTExTd+BO1+o=;
-	b=MTBCGi7N7RzJXAGQervXpsKBWzfTGuddv5AatIfjYfBTz3I+AmN297XurV2fQ9UHkk9O
-	 quQP+Q+B4zW1FFfkMPKK4BSDw5rp1qr2w2jGnXebj35WFlmzPxAx5F8j6tgleOF/+OCZ6
-	 xEab/2XzKXiQmSVmoW7pXKI2bREr5NdjJmumrKrHJn2zJLF4EjzNsN5QTR19H5ZEZrD0n
-	 QVFIChiQFg+bGoAUqEWRLlKBBN7X3Dt6yp+q1kvAGRkIe6H0W3mqXyvonT7X4gc4HonGJ
-	 FUHnW4U9dIR3dbi596NXsu9/7NspY2Eh+jleJiWdNH01UJzhb6VONNEuYdXU5OxY9zg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kXtAm9bm;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798206859;
+	b=5X8Izbel4fH/m1uX8ISRDFSsa2ICZYYPkg4Fk0cAqZtUqmYCwYg1lG8NT3tVuPBU8PC2
+	 aJ5ZUsU7FGZQ68TmaS2axaXB/i9x1HQAhAujSlrbhikOxvb4W34xJj6wpZJBtGtc+zAUB
+	 1GiYJr0Wc8IPGxMqAUVnsZxZHP5+BvnGZgWMImttHtlSjLALx2uMJ8ZS1t5t1DS9akWzZ
+	 3s1G6w1pLWisjVr9ExQB8YnHEBxA9HN7OCHJmcyzE9BH6X9G53Kigx0Ujb28LCiygqte6
+	 h5DH+B76W24VifdWlgjOMAQBKxV4YoJ5T4YNCfWtQerZZrvyPWrB7k681M1Df0/dfVA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798206859;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Pq+n7uyBCiifG9YiH8Wf3j8ymsof/29wk8oamKNIQyE=;
+	b=3FjDePsceVaCz+HRFjwO0N9QQiuXUj9G+cG36iCGaZVRloZududl/gATrCDZyryVlQ9Y
+	 Oj8F4dgxaJB+HNFpkiumyojyqUkOyOl+L9Kbqh6dPqXYXDlNya1kVe0y6BsEALfYz6A4S
+	 MIvOBkuWHVGCgQQG8/qnjFvgsF2jnxKMCybA0N1EF2td87P5q1SpP5bEVvjqM9wjxRk7R
+	 QAJ1thI3a3Net0ve6LsGw93oU+fipHcwmCiT68iQ2e7ud6eWflkoiMmTxvavqHWULFhJW
+	 OuHmjO8fhucFe7PX0iwPlANYJ2fCB074dtZABN4156vg/iviTi1O+e7YI9M74c4nMSA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWSyGbZV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 202D4606A31A;
-	Fri, 25 Dec 2026 13:53:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 202D4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9ED0606A31A;
+	Fri, 25 Dec 2026 13:54:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kXtAm9bm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798206784; x=1829742784;
-  h=message-id:subject:from:to:cc:date:in-reply-to:
-   references:content-transfer-encoding:mime-version;
-  bh=MWhlDX5aYdD4kOklFjOqLLEclIvENsEHTExTd+BO1+o=;
-  b=kXtAm9bmF9ZumR5tNKYkEREGUkKpCo7NdecaJhShVH9voHOMSilSVwaZ
-   kyKYd1mlgwEQPRrD/pK/9RX4axw81viHawjIY6XgGSvMRDlbkKYf7E1Yx
-   vKN/AhI76QEGbzTrI7v3+lRC55cgtBaNRFkTmi/1Lmidxj4MT/Ojs1Fom
-   XwjvXHMjohYpCERh8MPOQ7Tv7qgvCm3viUq+1g92ANPoMrFCXrTG7U5J+
-   w/hvbQSk/3mwLFgTyKNAhFUUSNEIwI0Leegp/6S8OM5PsDUkz7hmOAJB1
-   o2lJbPlnDTCodf5HVw/+FqhGWRa07x+hhTAAVER5ukfZNqTJTZ6mlOMIQ
-   Q==;
-X-CSE-ConnectionGUID: /VppORASSyWJtxZLvauxQA==
-X-CSE-MsgGUID: 98H342cFRBmjvAy11KDX4g==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7280524"
-X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
-   d="scan'208";a="7280524"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 05:53:03 -0800
-X-CSE-ConnectionGUID: sA/HQZ0iSdSMv2WrKgkInQ==
-X-CSE-MsgGUID: CHG1GsALShC5OS0EXVSG8A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
-   d="scan'208";a="19732946"
-Received: from spandruv-mobl5.amr.corp.intel.com (HELO [10.124.223.233]) ([10.124.223.233])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 05:53:02 -0800
-Message-ID: <3a22302a30f76ea9f03fc8b9098f332539c6cfe4.camel@linux.intel.com>
-Subject: Re: [PATCH 1/3] HID: hid-sensor-hub: Reject feature values that
- don't fit in the field
-From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-To: Ignacio Gallegos =?ISO-8859-1?Q?S=E1nchez?= <igallaecus@gmail.com>, 
- Jonathan Cameron
-	 <jic23@kernel.org>, Jiri Kosina <jikos@kernel.org>
-Cc: Benjamin Tissoires <bentiss@kernel.org>, David Lechner	
- <dlechner@baylibre.com>, Nuno =?ISO-8859-1?Q?S=E1?= <nuno.sa@analog.com>, 
- Andy Shevchenko	 <andy@kernel.org>, linux-iio@vger.kernel.org,
- linux-input@vger.kernel.org, 	linux-kernel@vger.kernel.org
-Date: Fri, 25 Dec 2026 05:53:01 -0800
-In-Reply-To: <20261222094123.30757-2-igallaecus@gmail.com>
-References: <20261222094123.30757-1-igallaecus@gmail.com>
-	 <20261222094123.30757-2-igallaecus@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oWSyGbZV
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798206859;
+	b=zj42DswDJF3XJwJhAGrc52EXu0w2fepNb0R+ZeJvtCBWrLt78350uYT17ZbK4Klk+L2l
+	 kqUTUHho9WdFsEMpnvEHbyz1buJygDuM+ZNvrrIqzZqWez8r+2AB8LRDt7RZz4hSg35Zf
+	 EUecsiiKlNUNjrTvwBc1cjnEOEYwrDe3aIz44/1NWqSZxYS7ic/te+r4YV8v/V3/kGC3x
+	 5ax3qM124rfWBq3n0vsvDFWOffMK5//yEgX6FWMSBZqGfKgS4xMW2LH5TnmDdPt+ph65a
+	 qJ53xDoFq0/Sb4uVfgwqOvDgcJoJ7H8K3aE/ZRSxtDiI6AQLr+FjXH5oGTc2WZQ2hrQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798206859;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Pq+n7uyBCiifG9YiH8Wf3j8ymsof/29wk8oamKNIQyE=;
+	b=jSAdDgaRj0bKzjSZftLHAnkBUqgPL9EdMlBIX5fss3oKA4unM5EoDSn4TjlpL+LkhOwR
+	 xt9B03Aoqhwh9bG+pEYDqNc2Wq8V8iaCefd9ttNTrvh3iuD0QePSZozGQLlcs0SXWSfAT
+	 YYJ92+bsjfmuehAMkqDSVMUM9YxOE74NjV+otF1/QXIwQtSWJ03vuHQbCS+Q42Ra/QqCf
+	 U4NvZMVUfSFy6Xv8ar+choZ0P7iSbqpc5DQbFJhdKe9Ws7VjzGEMq7rynUAced3JMXPFc
+	 KSV9bhPdahhSPdBEqY5+QkygUjfllOixdfeMgBB4d2paoMOjR32m6uWrcEn+tVILhlw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id D0A9D1F000DA;
+	Fri, 25 Dec 2026 13:54:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798206859;
+	bh=Pq+n7uyBCiifG9YiH8Wf3j8ymsof/29wk8oamKNIQyE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=oWSyGbZVAqjnGRMDOIbizo6b+mSmIAmFjRqtCOWErWN2lKxS2VKcFDU9O4nxPjcLN
+	 F74esa1Fd3viWSqDwnX+WFP49xZomyiAGtRNQBqFLLfytCDwKR0wlZ8pqlFuM/AGVb
+	 1CXGnr5rysM+AIx0AIHqm90+eyjgK/zRpqI5hvOX3+BEoCv4sOuHvKlFJtuZZIzRjd
+	 AMv9W9nx4W5whaU9BWGag+RhTB6PjNTq1aaaVbsIqPR0kc+35BZWuOTzYqGGPJ3RxO
+	 SkyMTnYiJ6hzKQm7knV5gfO4zCtZqQhWfYZJhJqyr+S2M9ly+qcLXikCPksY+8tbGg
+	 5EOezRB1S4+nw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 31093579A1;
+	Fri, 25 Dec 2026 13:54:18 +0000 (UTC)
+From: Bobek Brzeczyszczykiewicz via B4 Relay <devnull+admin.roadbobek.com@kernel.org>
+Date: Sat, 26 Dec 2026 00:55:28 +1100
+Subject: [PATCH] phy: sun4i-usb: Check regulator_is_enabled() before
+ skipping VBUS enable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,104 +83,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261226-usb-sunxi-vbus-fix-pr-v1-1-7367da0c100b@roadbobek.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqAIBCF4avErBsog4KuEi3UxpoWFk5GIN09q
+ +XH4/0JhAKTQF8kCHSy8OYz6rIAu2g/E/KUDapSba1Ui1EMSvQX42mioOML94Cm051rtHWTdZC
+ /e6C8fN1h/C3RrGSPNwb3/QAj6D/XeQAAAA==
+X-Change-ID: 20261226-usb-sunxi-vbus-fix-pr-b7a7f3acfdcf
+To: Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, Hans de Goede <hansg@kernel.org>, 
+ Kishon Vijay Abraham I <kishon@kernel.org>
+Cc: linux-phy@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798206927; l=2354;
+ i=admin@roadbobek.com; s=20261117; h=from:subject:message-id;
+ bh=7eEXPGnmp7M4YWY5XViPxA/SsBEYj4tPL1yKcGKddcM=;
+ b=tum5Y+ge9X3MkjT5HZTyBW28CBx78QfdLDttOCmSTW7JFDxt6PU805Gp+rDN1Zyz9kYNjKi96
+ Vvv7HnJbyagBoKBdcc0k5C9I9Mc996pZ3wF34poGHeD1HSEAdNm2ZJU
+X-Developer-Key: i=admin@roadbobek.com; a=ed25519;
+ pk=TcWSTwITMylwCZLYbw80sv2LQx1zButqiT90TFVvhas=
+X-Endpoint-Received: by B4 Relay for admin@roadbobek.com/20261117 with
+ auth_id=1548
+X-Original-From: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
+Reply-To: admin@roadbobek.com
+Content-Transfer-Encoding: 7bit
 
-On Tue, 2026-12-22 at 10:41 +0100, Ignacio Gallegos S=C3=A1nchez wrote:
-> When a value is too large for an unsigned field, hid-core logs a
-> warning
-> and sends the low bits. For signed fields hid_set_field() returns an
-> error
-> instead.
->=20
-> Every value that the sensor drivers write goes through
-> sensor_hub_set_feature(), so this affects the report interval, the
-> sensitivity, the report latency and the custom sensors. For example,
-> writing a sensitivity of 70000 to a 16-bit field sets it to 4464 and
-> returns success. If the low bits are 0, the sensor gets a 0, which
-> selects
-> the default in the case of the report interval.
->=20
-> Return an error for unsigned fields too. The check only looks at the
-> size
-> of the field and not at its logical range, because there are sensors
-> that
-> adjust values out of that range themselves.
->=20
+From: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
 
-Some nits below.
+When a bootloader such as U-Boot (for example with
+CONFIG_USB_MUSB_HOST=y and CONFIG_REGULATOR_AXP_DRIVEVBUS=y) enables
+the PHY0 VBUS regulator and boots Linux without disabling it first,
+the regulator is already active in hardware while its kernel use count
+is still 0.
 
-> Signed-off-by: Ignacio Gallegos S=C3=A1nchez <igallaecus@gmail.com>
-> ---
-> =C2=A0drivers/hid/hid-sensor-hub.c | 19 +++++++++++++++----
-> =C2=A01 file changed, 15 insertions(+), 4 deletions(-)
->=20
-> diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-
-> hub.c
-> index 81c8e72..8ec0ba1 100644
-> --- a/drivers/hid/hid-sensor-hub.c
-> +++ b/drivers/hid/hid-sensor-hub.c
-> @@ -187,6 +187,17 @@ int sensor_hub_remove_callback(struct
-> hid_sensor_hub_device *hsdev,
-> =C2=A0}
-> =C2=A0EXPORT_SYMBOL_GPL(sensor_hub_remove_callback);
-> =C2=A0
-> +static int sensor_hub_set_field(struct hid_field *field, unsigned
-> int offset,
-> +				__s32 value)
-> +{
-> +	/* hid-core rejects these for signed fields, but truncates
-> the others */
-> +	if (field->logical_minimum >=3D 0 && field->report_size < 32
-> &&
-> +	=C2=A0=C2=A0=C2=A0 (u32)value >=3D BIT(field->report_size))
-> +		return -EINVAL;
-> +
+Because our own VBUS output is driving 5V onto the shared Micro-USB
+VBUS pin, data->vbus_det reports VBUS as present. In
+sun4i_usb_phy_power_on(), checking only data->vbus_det mistakes this
+bootloader-enabled regulator for an external VBUS supply and skips
+regulator_enable(phy->vbus), leaving the regulator's kernel use count
+at 0 until regulator_late_cleanup() disables it and cuts VBUS power.
 
-Better to add
-include <linux/bits.h>
+When data->vbus_det is set, check regulator_is_enabled(phy->vbus)
+first: propagate any error, only skip enabling for external VBUS when
+our own regulator is disabled, and otherwise fall through to
+regulator_enable(phy->vbus) to adopt the bootloader-enabled regulator.
 
-> +	return hid_set_field(field, offset, (__force
-> __s32)cpu_to_le32(value));
+Tested on an Allwinner A33 Q8 tablet (Laser MID-786).
 
-The return error value can be consistent in both cases (-EINVAL)
-instead of -1 and -EINVAL.
+Fixes: d2332303efc0 ("phy-sun4i-usb: Add id and vbus detection support for the otg phy (phy0)")
+Signed-off-by: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
+---
+ drivers/phy/allwinner/phy-sun4i-usb.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-Thanks,
-Srinivas
+diff --git a/drivers/phy/allwinner/phy-sun4i-usb.c b/drivers/phy/allwinner/phy-sun4i-usb.c
+index f26eed0db17e..c974a45d7db1 100644
+--- a/drivers/phy/allwinner/phy-sun4i-usb.c
++++ b/drivers/phy/allwinner/phy-sun4i-usb.c
+@@ -470,8 +470,15 @@ static int sun4i_usb_phy_power_on(struct phy *_phy)
+ 	/* For phy0 only turn on Vbus if we don't have an ext. Vbus */
+ 	if (phy->index == 0 && sun4i_usb_phy0_have_vbus_det(data) &&
+ 				data->vbus_det) {
+-		dev_warn(&_phy->dev, "External vbus detected, not enabling our own vbus\n");
+-		return 0;
++		ret = regulator_is_enabled(phy->vbus);
++		if (ret < 0) {
++			dev_err(&_phy->dev, "Error checking VBUS regulator state: %d\n", ret);
++			return ret;
++		}
++		if (ret == 0) {
++			dev_warn(&_phy->dev, "External vbus detected, not enabling our own vbus\n");
++			return 0;
++		}
+ 	}
+ 
+ 	ret = regulator_enable(phy->vbus);
+
+---
+base-commit: 666539eecdf4db623f5e3c3e55cf9f2dfad24aa4
+change-id: 20261226-usb-sunxi-vbus-fix-pr-b7a7f3acfdcf
+
+Best regards,
+--  
+Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
 
 
-> +}
-> +
-> =C2=A0int sensor_hub_set_feature(struct hid_sensor_hub_device *hsdev, u32
-> report_id,
-> =C2=A0			=C2=A0=C2=A0 u32 field_index, int buffer_size, void
-> *buffer)
-> =C2=A0{
-> @@ -209,8 +220,8 @@ int sensor_hub_set_feature(struct
-> hid_sensor_hub_device *hsdev, u32 report_id,
-> =C2=A0	buffer_size =3D buffer_size / sizeof(__s32);
-> =C2=A0	if (buffer_size) {
-> =C2=A0		for (i =3D 0; i < buffer_size; ++i) {
-> -			ret =3D hid_set_field(report-
-> >field[field_index], i,
-> -					=C2=A0=C2=A0=C2=A0 (__force
-> __s32)cpu_to_le32(*buf32));
-> +			ret =3D sensor_hub_set_field(report-
-> >field[field_index],
-> +						=C2=A0=C2=A0 i, *buf32);
-> =C2=A0			if (ret)
-> =C2=A0				goto done_proc;
-> =C2=A0
-> @@ -220,8 +231,8 @@ int sensor_hub_set_feature(struct
-> hid_sensor_hub_device *hsdev, u32 report_id,
-> =C2=A0	if (remaining_bytes) {
-> =C2=A0		value =3D 0;
-> =C2=A0		memcpy(&value, (u8 *)buf32, remaining_bytes);
-> -		ret =3D hid_set_field(report->field[field_index], i,
-> -				=C2=A0=C2=A0=C2=A0 (__force
-> __s32)cpu_to_le32(value));
-> +		ret =3D sensor_hub_set_field(report-
-> >field[field_index], i,
-> +					=C2=A0=C2=A0 value);
-> =C2=A0		if (ret)
-> =C2=A0			goto done_proc;
-> =C2=A0	}
