@@ -1,54 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.83.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798189674;
-	b=dOJ/HNkq2r+0xV/kDTm7rXB+/NEkLp/lVZ2GK4JSI4FjEASjy9cdm5I2fRIfDo4GLRcC
-	 OJPNfDiph1THW57mZ22eFGASskISvfi1Xf5v0w9CwfcEyLyDoou7ccPWO0F+XeJhRnZK5
-	 S+SkDeAqWWTs1Km3nT0rW3Kk/oR5Y0PI3QPyvrnChIbomRh8TZDJONQhsGEGdCKq78DyE
-	 WhFf23Pugpn0FWer5Z792NDMR48v+v/YLoS1Tz5k7pnxLAvyfN1sDGA0x4YaSIqgUwR17
-	 7kmOjsf2BWLOvTsi/NNGAEiQ7BKCpPsovUDm5rQnWicWmihaoz/UXzzbymPe7CGEU2w==
+	t=1798189676;
+	b=CtoAJaHqPUZXg6mI/ED73tQlvz4sZCu3pSW0tk0nA70KgwFd5vre/puoS3armziTmVJE
+	 B4zYPcLOn5pBhRFHA7oY72evkJ5/ledi7iDXDrAh/bbKDVBfwWJ54bkzmlVwNU2XBAgW2
+	 LiKznCe+K9vlcV0u9NgzxpVnCcxvqdoyIP84mpAmU7SzLbKvMdJ9eatcRvFSS0RuWvVrf
+	 aGZXozuPkr1SYCt01fhfNjfSdgwflyiVdcS0jcmw50Rvrl3n6bUIaswh/Cp+VWH9Slii1
+	 SAO3au0IXn5zDzAJN7Gd5ucw7TuFoltUxqiClGvc8sOTS/po2JWdiCIP7j9BKQH+VAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798189674;
-	h=DMARC-Filter:DKIM-Signature:Received:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-Report-Abuse:Feedback-ID:
-	 X-smtpcorp-track;
-	bh=40Zjzxd5QliCTU2LQunEze8E4aOv/BHPyPnJbK2IQoc=;
-	b=MM9Xw9VouinJgawzlUD3FZEGO22tDsqEMf2jnlWzd4b9OyEb/dF5+fTcIJRVBzIHmtIQ
-	 oTlfi+8dUk9Jb87dwcMfrPSSyXDorLtmVlysBFv2uGenD3Q5p2S8hpxyEEJgfl0bCNAAB
-	 qZcRRWPFTY0rGUGJV2yARmkNOT2g+buBWDPZlCxHmvKKOrETDyRDJuNSFmqAam8RTOQmD
-	 XWn75DTYmYVb2tplggUe5oDM1wfgXinPydxmHn4fFeyVzqHmsVoNsdvrgzDcpMrnejpWc
-	 149YTbdX/KCqjMZE2w06pSba7w4Am9cJuXJp1vYOPX7aXMqATxwPJ/q3Lsjdfi/7WaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798189676;
+	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=WWEDku2gnNHz9pQDStNkS82EIVQHyVg7ipItgJFrE94=;
+	b=bYKft6nimYc4IpvO8GgDot3RESNI3sXk9aAZfsDgQLdX9ihyxtGz4KjOhliXBr1ZViDk
+	 4DlJ7q44dLQ4weqR24hOV6fojm0zjloNhG6/qv9bIHhykPhT0KaP5ini0JnO7lN8hORPz
+	 oh+g1YSyS3ojL9F7I5bGBHhSuWL7FGORV3AUJ22Q+cl8Pe735+5qLg819kHcUlCMqGq1T
+	 /qiFiq2aztJXUrgJIEOymQTjWwYJHbhc6/Lcz5hxff8zxbAkCMSp9ZIzieFFSBWZJxUx9
+	 jvc5pFcjNF92JaEpfe+n4bPCOLBjuewuxhQjIzsMOvxQArhKQVZfDL8qDN39OiC1fOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=schn.dev;
-	spf=pass smtp.mailfrom=em1293540.schn.dev;
-	dkim=pass header.d=schn.dev header.i=@schn.dev header.a=rsa-sha256 header.s=s1293540 header.b="iL/KufXc";
-	arc=none smtp.remote-ip=158.120.83.102
-Received: from a4i870.smtp2go.com (a4i870.smtp2go.com [158.120.83.102])
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.93.99
+Received: from dggmsgout11.his.huawei.com (dggmsgout11.his.huawei.com [124.71.93.99])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDE6F606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 09:07:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDE6F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=schn.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em1293540.schn.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=schn.dev header.i=@schn.dev header.a=rsa-sha256 header.s=s1293540 header.b=iL/KufXc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=schn.dev;
- i=@schn.dev; q=dns/txt; s=s1293540; t=1798189673; h=from : subject :
- to : message-id : date : list-unsubscribe : list-unsubscribe-post;
- bh=40Zjzxd5QliCTU2LQunEze8E4aOv/BHPyPnJbK2IQoc=;
- b=iL/KufXc0ROfdERpX9fXX6MTNDXY217uhlAXfR/8pjGC+siha4S/TEfkTTtGESh/BokrP
- ixGCihOYaFr4dKiJiWat2ovWKzI3wmqjSQNcmG2vDODnq/aWe/VsD1DelyyenZg00dXhTyg
- CLLvA4ixVuU1mS0NZUz4qSoC2wj+9C40E06XVBVHxkxN5K6W4HFZDCqos7auBtH+d3umD6O
- bwOmFCMinvKrW5bhfK2gTuOC9fjiUMJey80WU/l+UiuIFhK+EAEOmX5eZgTbaKL/65E4ha5
- 5BEJiCv8p0ODrXZOxb31MZfsDgMpTjMicaeaDSWq4N0eMeFw7FveYa3JDIxA==
-Received: from [10.47.251.38] (helo=localhost)
-	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128:X25519)
-	(Exim 4.100.3)
-	(envelope-from <sofia@schn.dev>)
-	id 1xh1HC-4o5NDgrnu39-l1PR;
-	Fri, 25 Dec 2026 09:07:50 +0000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61CA5606A320
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 09:07:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61CA5606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.198])
+	by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jwfxR2qBNz1c136
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 17:06:51 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.112])
+	by mail.maildlp.com (Postfix) with ESMTP id 614AB40574
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 17:07:50 +0800 (CST)
+Received: from huawei.com (unknown [10.67.174.193])
+	by APP1 (Coremail) with UTF8SMTPA id cCh0CgDXwJdZMi5r61zNCQ--.23321S2;
+	Fri, 25 Dec 2026 17:07:50 +0800 (CST)
+From: Luo Gengkun <luogengkun@huaweicloud.com>
+To: yu.c.chen@intel.com,
+	hang.zhengyang1010@gmail.com
+Cc: bsegall@google.com,
+	dietmar.eggemann@arm.com,
+	jemmywong512@gmail.com,
+	jhladky@redhat.com,
+	juri.lelli@redhat.com,
+	kprateek.nayak@amd.com,
+	linux-kernel@vger.kernel.org,
+	mgorman@suse.de,
+	mingo@redhat.com,
+	pauld@redhat.com,
+	peterz@infradead.org,
+	rostedt@goodmis.org,
+	tim.c.chen@linux.intel.com,
+	vincent.guittot@linaro.org,
+	vschneid@redhat.com,
+	luogengkun@huaweicloud.com
+Subject: [PATCH] sched/cache: Round nr_running_avg away from zero
+Date: Fri, 25 Dec 2026 09:39:28 +0000
+Message-Id: <20261225093928.3548663-1-luogengkun@huaweicloud.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <34ee7023301c5f1afa10fa0b87b26dbe43057540.1796981894.git.yu.c.chen@intel.com>
+References: <34ee7023301c5f1afa10fa0b87b26dbe43057540.1796981894.git.yu.c.chen@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,26 +73,95 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 25 Dec 2026 06:07:46 -0300
-Message-Id: <DNTP1CLM6OX6.GPEYN7O848X0@schn.dev>
-Cc: "Stefan Ghetu" <stefanghetu9@gmail.com>, <stefan.ghetu@nxp.com>,
- <linux-input@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2 4/4] HID: hp: Add support for HyperX Cloud Alpha
- Wireless
-From: "Sofia Schneider" <sofia@schn.dev>
-To: "Brian Mak" <brian@bmak.me>, "Jiri Kosina" <jikos@kernel.org>, "Benjamin
- Tissoires" <bentiss@kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261224033418.3235929-1-brian@bmak.me>
- <20261224033418.3235929-5-brian@bmak.me>
-In-Reply-To: <20261224033418.3235929-5-brian@bmak.me>
-X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
-Feedback-ID: 1293540m:1293540aeMqBQq:1293540siY2KX0d_W
-X-smtpcorp-track: fMkF2a_veGOq.WRSTMEv77gpd.jXDhHgBFiy-
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:cCh0CgDXwJdZMi5r61zNCQ--.23321S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxGr1UtrWfGw18Kw48Aw15twb_yoW5Jw43pa
+	95KF4Utr4ktr15u3ZIva18XrW5G34fGayjgw4jkFWIvw1Yga1YvryrKa1a9F4jyws5tw43
+	tF98tFZrArWFkFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9014x267AKxVW5JVWrJwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j
+	6r4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oV
+	Cq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0
+	I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r
+	4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IErcIFxwACI402YVCY1x02628v
+	n2kIc2xKxwCY1x0262kKe7AKxVW8ZVWrXwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7x
+	kEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E
+	67AF67kF1VAFwI0_GFv_WrylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCw
+	CI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1x
+	MIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIda
+	VFxhVjvjDU0xZFpf9x0pRHUDLUUUUU=
+X-CM-SenderInfo: 5oxrwvpqjn3046kxt4xhlfz01xgou0bp/
 
-Verified no regressions on the HyperX Cloud III Wireless. Thanks!
+update_avg_scale() tracks nr_running_avg as an integer, and
+div64_s64(nr_running - nr_running_avg, divisor) truncates any delta
+smaller than divisor to zero. Once a thread burst pushes nr_running_avg
+over the LLC limit, the average gets stuck and never decays back below
+the threshold, permanently disabling cache-aware scheduling for the group.
 
-Reviewed-by: Sofia Schneider <sofia@schn.dev>
+Round the delta away from zero before dividing, the same way
+perf_adjust_period() does after commit 62c0b1061593 ("perf/core: Fix small
+negative period being ignored"). A nonzero delta now always moves the
+average by at least one, so the average properly decays when the group
+shrinks and converges exactly to a steady sample.
+
+For example, assuming an LLC of 16 logical CPUs (SMT2) and a divisor of
+4, nr_running_avg behaves as follows:
+
+1. Steady load (sample = 10):
+   epoch:   1  2  3  4  5  6  7  8  9 10
+   before:  2  4  5  6  7  7  7  7  7  7  (stuck at 7)
+   after:   3  5  7  8  9 10 10 10 10 10  (converges to 10)
+
+2. Load drops from 10 to 4 at epoch 11 (LLC threshold = 6):
+   epoch:  11 12 13 14 15 16 17 18 19 20
+   before:  7  7  7  7  7  7  7  7  7  7  (never recovers)
+   after:   8  7  6  5  4  4  4  4  4  4  (recovers, settles at 4)
+
+Fixes: deee5e27d5b6 ("sched/cache: Disable cache aware scheduling for processes with high thread counts")
+Signed-off-by: Luo Gengkun <luogengkun@huaweicloud.com>
+---
+Hi ChenYu, Zhengyang,
+
+While reviewing this patch, I noticed a remaining edge case with
+nr_running_avg. Even after updating it before exceed_llc_nr(), integer
+truncation in update_avg_scale() can still cause nr_running_avg to get
+stuck above the LLC threshold once a thread burst happens, preventing
+cache-aware scheduling from ever recovering when the load drops.
+
+Here is a follow-up fix on top of this series to round the delta away
+from zero before dividing. Any feedback is appreciated!
+
+Thanks,
+Gengkun
+---
+ kernel/sched/fair.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index 44dbc3a02668..cb751f707cb7 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -1984,6 +1984,18 @@ static inline void update_avg_scale(u64 *avg, u64 sample)
+ 	 * factor of EWMA in update_avg().
+ 	 */
+ 	divisor = clamp_t(u32, (factor >> 2), 2, 8);
++
++	/*
++	 * Round away from zero, like perf_adjust_period(). Otherwise,
++	 * small deltas get truncated to zero, leaving the average stuck
++	 * above the LLC limit when load drops or unable to reach a steady
++	 * sample.
++	 */
++	if (diff >= 0)
++		diff += divisor - 1;
++	else
++		diff -= divisor - 1;
++
+ 	*avg += div64_s64(diff, divisor);
+ }
+ 
+-- 
+2.34.1
+
