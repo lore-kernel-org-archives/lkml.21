@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798188123;
-	b=Mtcy3R8zP3c80UkNTrTiZBfOKq+/wSNrr0QhPvsN5+KVWuQemrp5P8aarSHdmypqC8t7
-	 jbx1zvElSFVLSBYchuf6B9gQDvUPHQ2kdCEXY6g7KfPCHsV4yxa4VKICe3fF+XOnzh2so
-	 H3FaaqFqk/v3upPrpLMmdUyVPdPrf45LC7ByHSmW7BAJfG6yGy5KuUhO4WlqvE6Z8B6Z2
-	 Wtsa83rbDxlOTrYco/liwM1IlovE1DexqCmxZJ9B4eJUqoHvIYKzKEVhOiweV5gdVE5Ae
-	 p5PpHpDhV4srFe6cg8OS8gEu36K5nd+pwml/Ldnyg9DdiCA3fFVJF1PDp+NUSTIIoDg==
+	t=1798188121;
+	b=zGi8ngRpt8xwEnrIvG2G/w4Ahk5ve7kdiwI7e+R1Tl8+NG5A/LvPLS1lNiZmN+8mTNXo
+	 th3e8t5PnbVlf7jelapT+B56/o9ssXYR9L/eDWXNzje3P1u48WdxjnQklWRMte+DfA+/K
+	 JJ2Wpi+7cUJ+8bpSEZxypoRzxcWB8EzQ2HtzGDxJztviCJmbwQq50RdNY1dDv+gXx0BPG
+	 V4iUt/ecqRr1435kbQ1LCdz+npWp3Dhbq0FE1dms6SLi1Rjgjv4DOuG35iI3rhWRD5WG2
+	 xBZ1/7JAmeqMD32TftHevOXeHlVcMRGgPgBTECN2n4GphcrRiDFyE7AXKRdlEVag0oA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798188123;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798188121;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=o3Sh6fDApUO8rz3I/ieBfKtjKikGgLFt8OF9usxwRVs=;
-	b=jqm4x3GoMVWCOfrSujPfeVAsFqrd6qYl2bg2j/o10Pdna5JFwM1sXpcVxMGsE+gBSTo8
-	 E/579IAAW6k0Rwu00wbD8/bq2R29eBt9RTwfrWCwWxFHlKVbgHKvj+ZQCd/9gNmQA76BI
-	 UW3g5f0tYUD+dZDZSnwRf/sa2k3CVxXnahvuG9mNgJ8fBq8He5eRi35pdQhKWSLVTbPKs
-	 kA2CVWbsBKpuMEy3VGRzg+esqhejGbdGuBEumLMGrbwWd+BZaulRf9a6Gin0R5a6qr85Y
-	 VMjovbue/MmB7HhulgKuQFTl+riTys6lGdIOkXqtwp/eNSyP/0q9cFum9Fohz6yicWA==
+	bh=LuR07zT0oDsUG5JokHkAvwd570oOIBJyC9SCdacfAsI=;
+	b=dsutvIT71F6WAW1L6h/1ZSsnw2cmiljj18OybYzRfD/hEePAgCMFy1yPUutIt2lztVrg
+	 tvOYnx2aJZ+4PBAVUN5sBdV5OyIcwdefbtJ+Lwn1E/upZQ0jK6jtRlJgGZ65Q87MkQmq2
+	 IhC21ww3lKxyiF9uCOvDcNRJZX3un+vqU2EOLIe/wC3fagIGVpYylGYRpWiZWILesel99
+	 bdP26w2Keal4Vx84KNeCfSJ66icKJ0J/Il2CdeyT1/heAEv14BOhYPl6yFItsLSsJPKBU
+	 IrBATG+gtFBy0uTwTEnm2+2dfnhOh7jEkYpwtQVZ+CyQI1eCyt5twGPcAieaNl9APaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YblNVfhR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HYxq3/A/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D9C5606A333;
-	Fri, 25 Dec 2026 08:42:03 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YblNVfhR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F31611F000DE;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3C73606A69B;
 	Fri, 25 Dec 2026 08:42:01 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HYxq3/A/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 643821F000DD;
+	Fri, 25 Dec 2026 08:42:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798188122;
-	bh=o3Sh6fDApUO8rz3I/ieBfKtjKikGgLFt8OF9usxwRVs=;
+	s=k20260515; t=1798188121;
+	bh=LuR07zT0oDsUG5JokHkAvwd570oOIBJyC9SCdacfAsI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=YblNVfhRkYD3ccXE8ylSGdxSZoEBc+0EphVyTlcoPeZ9g3X6xMWpdG9Z56IjUyfdv
-	 ElLLecNiurox++39HzxChqR5KCXRuYMhOj8JPrVbRhdOwQ4lUdCE9ioTUyi2j2GjDY
-	 ZQQzKer9ljVMcnJmAniKaSC9bqYHhMaie0A6iBRhPGxQS5HYYBo9FFu2cajOE0BWOn
-	 ZFB+EV5t5F2aNMdWPOy74DIZiDO5u8MMGyQkZq3+18Fxjy99ZI/zRwBhVTKWLNHy8p
-	 +zBDXS/Cfh7RFZ8abCDn0Px02KGavRq6YVHoXNlT4frBHAWX3sZAlxwf02YQJVQ7Xz
-	 QNPp9UvzLIadA==
-Subject: Re: [PATCH net v8 10/12] net: au1000: keep the MAC stopped until the
- PHY link is ready
+	b=HYxq3/A/KtkUQqnRuSTUt/a0+F6jdb0qnDVLCDSfPV4auV8IL+FiD8HnBuEnz5j4R
+	 LTgGS/DRH06DQurX9ZBctMM6I+Znae7XcHOg9rPJltDRnJCn8YEE9g6VWnDNj2yERw
+	 HU7LdR9w5sPeHG5ZznWCmbU8mUrx0PLvsdFZAS12twfl11kuyx0gx7KmASgmh44ca8
+	 qaaRB4l1TbEnP5lH+AqvjkHZIoFikDvyjXYfBrlPsK9/M/RnB0Pe3Skhv6k8KI2QZI
+	 hHVCuqGz13OwnHKBeAkbTpa8BznVYXB6/dQgCAX0DgKE5raUFCVAxJCCAhkuTaBMdP
+	 7nd3Q7LZYlNkg==
+Subject: Re: [PATCH net v8 09/12] net: phy: add helpers for MAC-managed PHY
+ power transitions
 From: netdev-bot+sashiko@kernel.org
 To: f.fainelli@gmail.com
 Cc: netdev@vger.kernel.org, horms@kernel.org, andrew+netdev@lunn.ch,
@@ -50,10 +50,10 @@ Cc: netdev@vger.kernel.org, horms@kernel.org, andrew+netdev@lunn.ch,
  runyu.xiao@seu.edu.cn, mmyangfl@gmail.com, hvr@gnu.org,
  danny.kukawka@bisect.de, mugunthanvnm@ti.com, sebastian.hesselbarth@gmail.com,
  linux-kernel@vger.kernel.org, manuel.lauss@gmail.com
-Date: Fri, 25 Dec 2026 08:42:01 +0000
-Message-ID: <179818812149.179043.11581134348011408954@kernel.org>
-In-Reply-To: <20261222174133.2885567-11-f.fainelli@gmail.com>
-References: <20261222174133.2885567-11-f.fainelli@gmail.com>
+Date: Fri, 25 Dec 2026 08:41:59 +0000
+Message-ID: <179818811987.179043.16673725066940286341@kernel.org>
+In-Reply-To: <20261222174133.2885567-10-f.fainelli@gmail.com>
+References: <20261222174133.2885567-10-f.fainelli@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -67,10 +67,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1
+Critical: 0 · High: 0 · Medium: 3 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,209 +78,266 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] au1000_adjust_link()'s link-down branch and au1000_stop() are
-  the only places that clear MAC_RX_ENABLE/MAC_TX_ENABLE before the PHY…
-- [Medium] net: au1000: au1000_stop() races with au1000_adjust_link()
-  stop wait
-- [Low] This commit has a Fixes: tag (be9dad1f9f26), so stable tooling
-  will pick it up.
+- [Medium] phy_init_hw_and_resume() (drivers/net/phy/phy_device.c:2176)
+  is meant to bring a stopped PHY back up so the MAC can be set up…
+- [Medium] net: phy: phy_init_hw_and_resume() skips suspend after failed
+  soft_reset()
+- [Medium] net: phy: phy_init_hw_and_resume() can unbalance PHY clk on
+  init failure
+- [Low] Likely false positive.
 
 --
 
-net: au1000: keep the MAC stopped until the PHY link is ready
+net: phy: add helpers for MAC-managed PHY power transitions
 
-On open, this patch initializes and resumes the PHY synchronously before
-the MAC is set up. RX/TX stay disabled until the link-up callback has
-programmed the duplex mode. On link-down and on close, RX/TX are stopped
-before the PHY can be powered down.
+This commit adds two helpers. phy_init_hw_and_resume() reinitializes and
+resumes a stopped PHY. phy_suspend_for_pm() works like phy_suspend() but
+returns success when phylib keeps the PHY awake for Wake-on-LAN. Both are
+meant for the Au1000 driver, which needs the PHY up before it enables the
+MAC and down before it gates the clock that supplies MDIO.
 
-> diff --git a/drivers/net/ethernet/amd/au1000_eth.c b/drivers/net/ethernet/amd/au1000_eth.c
-> index ec28ed33bf698..7131f606a52c9 100644
-> --- a/drivers/net/ethernet/amd/au1000_eth.c
-> +++ b/drivers/net/ethernet/amd/au1000_eth.c
-
-[ ... ]
-
-> @@ -456,7 +466,8 @@ au1000_adjust_link(struct net_device *dev)
->  		/* link state changed */
->  
->  		if (!phydev->link) {
-> -			/* link went down */
-> +			/* Stop the MAC before the PHY can remove its clocks. */
-> +			wait_for_stop = au1000_disable_rx_tx(dev);
->  			aup->old_speed = 0;
->  			aup->old_duplex = -1;
->  		}
-
-[Severity: Medium]
-Can the PHY be powered down while au1000_stop() is still sleeping here,
-before the MAC has had its 10 ms to stop?
-
-au1000_stop() clears MAC_RX_ENABLE and MAC_TX_ENABLE under aup->lock,
-drops the lock and then sleeps. The caller holds rtnl_lock(), but
-phy_state_machine() does not take it, and the PHY state machine is not
-stopped until phy_stop() is called after the sleep.
-
-Suppose an MDIO read fails in genphy_update_link() while the link is up,
-for example when au1000_mdio_read() returns -ETIMEDOUT. phydev->link
-stays 1, the PHY moves to PHY_ERROR and the state machine is triggered.
-If it runs during the sleep above:
-
-drivers/net/phy/phy.c:_phy_state_machine() {
-    ...
-	case PHY_ERROR:
-		if (phydev->link) {
-			phydev->link = 0;
-			...
-			phy_link_down(phydev);
-		}
-		state_work = PHY_STATE_WORK_SUSPEND;
-    ...
-}
-
-phy_link_down() ends up in au1000_adjust_link(), which calls
-au1000_disable_rx_tx(). The enable bits were already cleared by
-au1000_stop(), so it returns false:
-
-drivers/net/ethernet/amd/au1000_eth.c:au1000_disable_rx_tx() {
-    ...
-	reg = readl(&aup->mac->control);
-	if (!(reg & (MAC_RX_ENABLE | MAC_TX_ENABLE)))
-		return false;
-    ...
-}
-
-wait_for_stop is then false and au1000_adjust_link() returns without
-waiting. _phy_state_machine_post_work() goes straight on to
-phy_suspend(), and genphy_suspend() sets BMCR_PDOWN while au1000_stop()
-is still waiting for the MAC to stop.
-
-The window is narrow and needs a PHY error at the same time as a close,
-but it breaks the MAC-before-PHY ordering this patch is meant to
-guarantee, and could remove the MII clocks from a MAC that is still
-stopping. The commit message describes that as the cause of the MTX-1
-hang.
-
-Clear enable bits only show that a stop was requested, not that the
-10 ms have passed. The next patch, "net: au1000: stop the MAC before PHY
-suspend during system sleep", adds au1000_suspend() as a second caller
-of au1000_stop(), so the same window would exist there.
-
-Should the disable and the wait be serialized between au1000_stop() and
-au1000_adjust_link(), for example with a mutex held across both, or by
-tracking a stop in progress so that the second caller also waits?
-
-[Severity: Medium]
-
-Outside of close, this branch seems to be the only place that clears
-MAC_RX_ENABLE and MAC_TX_ENABLE before the PHY loses power. Can phylib
-power down the PHY while the interface is up, without ever calling
-au1000_adjust_link() with link == 0?
-
-The LAN83C183 has no .read_status, so it uses genphy_read_status().
-genphy_update_link() can set phydev->link to 0, and a later MDIO read can
-then fail, for example when au1000_mdio_read() returns -ETIMEDOUT:
-
-drivers/net/phy/phy_device.c:genphy_read_status() {
-    ...
-	err = genphy_update_link(phydev);
-    ...
-	err = genphy_read_lpa(phydev);
-	if (err < 0)
-		return err;
-    ...
-}
-
-The BMCR read in genphy_read_status_fixed() with autoneg disabled can
-fail in the same way.
-
-phy_check_link_status() then returns before it reaches phy_link_down():
-
-drivers/net/phy/phy.c:phy_check_link_status() {
-    ...
-	err = phy_read_status(phydev);
-	if (err)
-		return err;
-    ...
-}
-
-phy_error_precise() -> phy_process_error() moves the PHY to PHY_ERROR,
-and the state machine then does:
-
-drivers/net/phy/phy.c:_phy_state_machine() {
-    ...
-	case PHY_ERROR:
-		if (phydev->link) {
-			phydev->link = 0;
-			...
-			phy_link_down(phydev);
-		}
-		state_work = PHY_STATE_WORK_SUSPEND;
-    ...
-}
-
-phydev->link is already 0 at this point, so there is no link-down
-callback. _phy_state_machine_post_work() then calls phy_suspend(), and
-genphy_suspend sets BMCR_PDOWN.
-
-The MAC would then keep RX/TX enabled after the PHY stops supplying MII
-clocks. The commit message says this is the condition that hangs the
-MTX-1. aup->old_link also stays 1, and the carrier stays on.
-
-If the TX ring then fills, dev_watchdog() calls au1000_tx_timeout() ->
-au1000_reset_mac() -> au1000_init(). The stale aup->old_link then turns
-RX/TX back on while the PHY is powered down:
-
-drivers/net/ethernet/amd/au1000_eth.c:au1000_init() {
-    ...
-	/* Only use link state acknowledged by au1000_adjust_link(). */
-	if (!dev->phydev || aup->old_link)
-		control |= MAC_RX_ENABLE | MAC_TX_ENABLE;
-    ...
-}
-
-This patch covers the case where phy_stop() gives no callback. The
-following patch, "net: au1000: stop the MAC before PHY suspend during
-system sleep", covers MDIO bus PM. au1000_adjust_link() and
-au1000_tx_timeout() still look unchanged at the end of the series.
-
-Should the PHY_ERROR suspend path be handled as well?
+> diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
+> index 06c5a8c8cc2a2..a6720ce358707 100644
+> --- a/drivers/net/phy/phy_device.c
+> +++ b/drivers/net/phy/phy_device.c
 
 [ ... ]
 
-> @@ -916,25 +932,48 @@ static irqreturn_t au1000_interrupt(int irq, void *dev_id)
->  	return IRQ_RETVAL(1);
+> @@ -2141,6 +2163,44 @@ int phy_resume(struct phy_device *phydev)
 >  }
+>  EXPORT_SYMBOL(phy_resume);
 >  
-> +static int au1000_start(struct net_device *dev)
+> +/**
+> + * phy_init_hw_and_resume - initialize and resume a stopped PHY
+> + * @phydev: PHY device to bring up
+> + *
+> + * The caller must serialize this with other power transitions and keep
+> + * the PHY state machine stopped. On failure, try to suspend the PHY again
+> + * before the caller removes access to the MDIO bus.
+> + *
+> + * Return: Zero on success or the original setup error.
+> + */
+> +int phy_init_hw_and_resume(struct phy_device *phydev)
 > +{
+> +	int ret, err;
+> +
+> +	ret = phy_init_hw(phydev);
+> +	if (!ret) {
+> +		mutex_lock(&phydev->lock);
+> +		ret = __phy_resume(phydev);
+> +		/* A failed resume may already have powered up the PHY. */
+> +		if (ret)
+> +			phydev->suspended = false;
+> +		mutex_unlock(&phydev->lock);
+> +	}
+
+[Severity: Medium]
+The kernel-doc says the caller must keep the PHY state machine stopped.
+Can a caller with an interrupt-driven PHY actually guarantee that?
+
+phy_stop() sets PHY_HALTED and calls phy_stop_machine(). It does not free
+or disable the PHY interrupt, and phydev->interrupts stays
+PHY_INTERRUPT_ENABLED. phy_init_hw() then re-arms the PHY side of the
+interrupt through drv->config_intr().
+
+Suppose a PHY interrupt arrives after phy_init_hw_and_resume() returns but
+before the caller's phy_start(). The path would be:
+
+phy_interrupt()
+  drv->handle_interrupt()       /* under phydev->lock */
+    phy_trigger_machine()
+      phy_queue_state_machine(phydev, 0)
+
+Then, in the state machine work, with phydev->state == PHY_HALTED:
+
+_phy_state_machine() returns PHY_STATE_WORK_SUSPEND
+_phy_state_machine_post_work()
+    if (state_work == PHY_STATE_WORK_SUSPEND)
+        phy_suspend(phydev);
+
+This helper has just cleared phydev->suspended. Wouldn't this power the PHY
+down again right after the helper reported success? For a MAC whose MII
+clock comes from the PHY, that is the state this helper is supposed to
+avoid.
+
+There is also a locking question. phy_init_hw() writes the
+phydev->suspended bitfield and runs the driver's config_intr and EEE
+register sequences without phydev->lock. handle_interrupt() and the state
+machine run under that lock. Can these race?
+
+mdio_bus_phy_suspend() and mdio_bus_phy_resume() avoid this by setting
+phydev->irq_suspended, but both return early when mac_managed_pm is set.
+Should phy_init_hw_and_resume() gate the PHY IRQ in a similar way? If not,
+should the kernel-doc say that the helper is only safe for polled PHYs?
+
+au1000_start(), added later in the series, uses PHY polling, so it is not
+affected today. This is still an exported API, though.
 
 [ ... ]
 
-> +	/* Restore the MII clocks before starting the MAC or PHY worker. */
-> +	if (dev->phydev) {
-> +		ret = phy_init_hw_and_resume(dev->phydev);
+> diff --git a/include/linux/phy.h b/include/linux/phy.h
+> index 21afc2082b174..64069320e8538 100644
+> --- a/include/linux/phy.h
+> +++ b/include/linux/phy.h
+> @@ -2190,7 +2190,9 @@ void phy_device_free(struct phy_device *phydev);
+>  void phy_device_remove(struct phy_device *phydev);
+>  int phy_get_c45_ids(struct phy_device *phydev);
+>  int phy_init_hw(struct phy_device *phydev);
+> +int phy_init_hw_and_resume(struct phy_device *phydev);
+>  int phy_suspend(struct phy_device *phydev);
+> +int phy_suspend_for_pm(struct phy_device *phydev);
 
 [Severity: Low]
+This isn't a bug, but neither phy_init_hw_and_resume() nor
+phy_suspend_for_pm() has an in-tree caller in this patch. The callers
+arrive later in the series:
 
-This doesn't affect mainline, but because of the Fixes: tag, stable
-tooling will pick this commit up. phy_init_hw_and_resume() is added only
-by the previous commit in the series, "net: phy: add helpers for
-MAC-managed PHY power transitions". That commit has no Fixes: tag and no
-stable dependency annotation.
+au1000_start() in "net: au1000: keep the MAC stopped until the PHY link
+is ready"
 
-The commit message names only "net: phy: smsc: wait for LAN83C183
-power-down recovery" as a dependency.
+au1000_suspend() in "net: au1000: stop the MAC before PHY suspend during
+system sleep"
 
-Would a backport of this commit alone, or with only the smsc change, fail
-to build with an implicit declaration of phy_init_hw_and_resume()?
+If the au1000 changes are meant for stable, would it help to note that
+they depend on this patch, so backporters pick it up as well?
 
-The next patch, "net: au1000: stop the MAC before PHY suspend during
-system sleep", also has a Fixes: tag. It depends on phy_suspend_for_pm()
-from the same helper commit.
+>  int phy_resume(struct phy_device *phydev);
+>  int __phy_resume(struct phy_device *phydev);
+>  int phy_loopback(struct phy_device *phydev, bool enable, int speed);
 
-Could the helper commit also be marked for stable, or could the
-dependency be noted in these commit messages?
+[ ... ]
+
+> @@ -2141,6 +2163,44 @@ int phy_resume(struct phy_device *phydev)
+>  }
+>  EXPORT_SYMBOL(phy_resume);
+>  
+> +/**
+> + * phy_init_hw_and_resume - initialize and resume a stopped PHY
+> + * @phydev: PHY device to bring up
+> + *
+> + * The caller must serialize this with other power transitions and keep
+> + * the PHY state machine stopped. On failure, try to suspend the PHY again
+> + * before the caller removes access to the MDIO bus.
+> + *
+> + * Return: Zero on success or the original setup error.
+> + */
+> +int phy_init_hw_and_resume(struct phy_device *phydev)
+> +{
+> +	int ret, err;
+> +
+> +	ret = phy_init_hw(phydev);
+> +	if (!ret) {
+> +		mutex_lock(&phydev->lock);
+> +		ret = __phy_resume(phydev);
+> +		/* A failed resume may already have powered up the PHY. */
+> +		if (ret)
+> +			phydev->suspended = false;
+> +		mutex_unlock(&phydev->lock);
+> +	}
+> +
+> +	if (ret) {
+> +		/* On init failure, keep the suspend state left by reset.
+> +		 * Checking WoL can take phydev->lock.
+> +		 */
+> +		err = phy_suspend_for_pm(phydev);
+> +		if (err)
+> +			phydev_warn(phydev, "failed to suspend after setup error: %d\n",
+> +				    err);
+> +	}
+> +
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL_GPL(phy_init_hw_and_resume);
+> +
+>  /**
+>   * phy_reset_after_clk_enable - perform a PHY reset if needed
+>   * @phydev: target phy_device struct
+
+[Severity: Medium]
+Can this call drv->suspend() a second time without a resume in between,
+and unbalance a PHY clock?
+
+The commit message says that honoring the suspend state left by
+phy_init_hw() avoids this. But phydev->suspended == 0 after a soft reset
+only means that the reset cleared BMCR_PDOWN. It does not mean that
+drv->resume() ran and re-enabled resources managed by the driver.
+
+Take a suspended RTL8211F with an external clock (priv->clk),
+realtek,clkout-disable set and WoL disabled. rtl821x_suspend() has
+already called clk_disable_unprepare(priv->clk). Then:
+
+phy_init_hw_and_resume()
+  phy_init_hw()
+    rtl8211f_config_init()
+      rtl8211f_config_clk_out()
+        genphy_soft_reset()
+          phydev->suspended = 0
+          phy_poll_reset()      /* fails */
+  /* __phy_resume() skipped, priv->clk is still disabled */
+  phy_suspend_for_pm()
+    phy_suspend_internal()
+      rtl8211f_suspend()
+        rtl821x_suspend()
+          genphy_suspend()
+          clk_disable_unprepare(priv->clk)      /* second disable */
+
+An error from a later step in phy_init_hw(), such as
+rtl8211f_config_intr(), ends up in the same place. If genphy_suspend()
+succeeds, the clock is disabled and unprepared twice for one enable.
+That can trigger the clock framework underflow warnings, or drop a
+reference held by another user if the clock is shared.
+
+The commit message also says that a successful soft reset clears the
+suspend state. genphy_soft_reset() clears it before phy_poll_reset(), so
+a failed reset can clear it too.
+
+phydev->suspended seems to be standing in for two things here: whether
+the hardware is powered down, and whether drv->suspend() still needs a
+matching drv->resume(). Would it make sense to record the suspend state
+before calling phy_init_hw(), and on failure either run the resume
+callback before suspending again or only put the hardware back into
+power-down? Or should drivers like realtek track whether their clock is
+enabled?
+
+[Severity: Medium]
+Can this leave the PHY powered up when drv->soft_reset() itself fails?
+
+The cleanup relies on phydev->suspended being accurate after
+phy_init_hw() returns an error. However, phy_init_hw() only clears the
+flag once drv->soft_reset() has succeeded. If the callback returns an
+error, phy_init_hw() returns early and the flag keeps its old value.
+
+genphy_soft_reset() handles this by clearing phydev->suspended itself,
+right after it writes BMCR_RESET. Several other callbacks do not:
+
+dp83822_phy_reset() writes DP83822_SW_RESET and then returns the result
+of config_init().
+
+genphy_c45_pma_soft_reset() sets MDIO_CTRL1_RESET and then polls for
+completion.
+
+In both cases the reset write can take the PHY out of power-down before
+a later step fails. For a PHY that was suspended on entry:
+
+phy_init_hw_and_resume()
+  phy_init_hw()
+    drv->soft_reset()           /* PHY awake, then returns an error */
+  phy_suspend_for_pm()
+    phy_suspend_internal()
+      if (phydev->suspended || !phydrv)
+          return 0;             /* drv->suspend() is skipped */
+
+The helper then returns the setup error without a warning, and the
+caller goes on to gate the MDIO clock with the PHY still powered and
+phydev->suspended still true. Later phy_suspend() calls would also be
+skipped until something clears the flag.
+
+Where should this be handled? Clearing phydev->suspended in
+phy_init_hw() when soft_reset() fails would cover these drivers, but it
+would also be wrong if the reset write never reached the PHY, and it
+could cause the unbalanced suspend that the commit message wants to
+avoid. Should the soft_reset() callbacks clear the flag themselves after
+the reset write, as genphy_soft_reset() does?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222174133.2885567-1-f.fainelli%40gmail.com
