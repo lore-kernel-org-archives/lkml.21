@@ -1,95 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.1
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798174497;
-	b=PeTA+izPbwtL97JS56oIE3ePMHKCwhsVJs2eLIycekVUkiStCuTYJWeJ/sW2eHTy6aUY
-	 ogiq7bn+TPzaMf2EFzmGiugvN2l2ocRDO7pmQ5ParSwaQASzx14pEXndK3+7g1c80TaE9
-	 HHOBzgeB2I845d+2a/jPKT2P9ga7yrsu/wBjG2b4yBtT6f3H+E9LSJuxthiPk1XH5r1B/
-	 esoAs/nNtaNOuFUQJkK2sBY7oxVPay6aWxwIYP8LAlENzO7x8SGqieFBpQBMdyWakLFcZ
-	 R7SzPFhzdu8mP89+6H/GwyFoXUccSmns+KL6tu7gxv8N2ECY/Ozv0iH0i/a6vyNzJxA==
+	t=1798174499;
+	b=3gXcuA30Kh2ULp4LRlaD57NgUnkBCxzrTmtLf1Y7FTelxlwLLUU6om4eou1izNlYeqg/
+	 GyaNjiAAz2PcMh/637KHP0pOPFsqOvyGrUxv6rQTlZ/nGkmIZlWBljXfpRcCrUdQmY5Vy
+	 Xub5mM8rIURHddPHshIluLN88B2riLZaZtlqxHyyPyGmmtxpKnBFdGZDq5unXbkuWrV1M
+	 IlVD00tVV/lDEZp1u1adQPsu456Kg7NHZfjMobRXMckv6oZ5v+BuoGASEH3hbON1qGAVE
+	 7wPsF+dbFgsgI+jjlg5BFfoj7KrB0jneDusQrxga6uaI0lpvwr6WmKPOT/XZM98Zz/w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798174497;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=1QHGADMencac1xfmCVbdBL6p1ey2xSmMbNL4hnXHugY=;
-	b=uaRm+uTM6b9K0G/nodJupA0H8cfziAE7gKriXmOhSKcRDear4a9tGiI2QSFOKAXhlkZ0
-	 0hfsrxG7PEJBBfv4ifPS7bPTFUzUEugPz7oro7dqYvD2854CZB41Ue/8KldlmrX92Gq80
-	 FglEdBkI+95Ey5T8+eO2jW2ZoDtY9pPxR7mbtKJN63QR7c58Rt6xfPTT3rRf2khtGlnYf
-	 6XQByfFhmqvrhsBycLuzyIj1Mcj9AYpo+RZhybvL8kZhmyhf2Umgys5xMgrY929VSMfiU
-	 zpU4476VdWe0qQv8gX3jew/b+UmCilemdF810vTIrALLZNDj5+WSqA3lvOto7wNhWzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798174499;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=qsQGM5RCkngCFp63C2nMpqra3jAZZYukuO7QXtBWBu0=;
+	b=ZA0iz3eN5HvmOOiGtkeKsir2t+drxqsNwhrOeU5cYgjnCHeHCZpQNGt9hUg5L00d8HfK
+	 pHeqKeFPS1yHKJsIDmB6NdZ6weLQg8s2aVEPHwHyjlGJe07TspFaB1A2o6GWyNLmEP8Sy
+	 /oSxyvrArQZSVxsm64xY0TjIKrkTU2ZRy/dfTMzYfanf6d3Ct4FB0M690unZ3ORHbrYo/
+	 sHo6y6beEPcgL/XyxzX3CFkgr7S8BAWsqT0bTdaw/tjX7/P+Crdlo7w5DofWT8W2nI4J0
+	 E1RkEMNEQs0ID7bgdhstYG3OH1tqjEI2wTeH7uG7Kly1oDmw2LVNiCV4Aphe8eVeIiQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=oiJ3NTTP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.1
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010001.outbound.protection.outlook.com [52.101.46.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INXUvvZi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56F3D606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 04:54:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56F3D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 835BF606A31F;
+	Fri, 25 Dec 2026 04:54:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=oiJ3NTTP
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=p+ehCszX5td5KlH5OPzs0kjiUu+e5wsfLrsIu9oDnCvtRAzjoCCnms/E1mDt4MMWDW1A7a2lK9xuC/7MQKw3KKw3M6sOJxC2t/MI3HFU63AAvTuczIunJAweku7567nLynOElkaKx8y/FYnEmFSoco7YuMNZEb9vkyBWZej1vyDkjZgs6uOycLulfZwNSHY0sl6puRVYYl4U0FMKJf//KMDn2pTYcVwU+cHi3ecxqti7sfWdXDGOfdpy0raaJh+coeIeCJjxCpRI+9e206iAKEZQ/7wv8wIeulAohVaHEuhxloaJ9TfK6gb3YBGDCaIhCKShLf8eIX7Z9lXQMu//SA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1QHGADMencac1xfmCVbdBL6p1ey2xSmMbNL4hnXHugY=;
- b=l9vga1CUbQZBrELLsLE0sa+2peW9Mv0ntGNQxCdvIeUEM2h0JUXs0WhSsPug0wGupurtyqaT58Ou665VI/AVWekoJHR3NzR0yRZLRPeXl7besCjGJT3Txo17IQfdeL/rZqEQPlVydRyc7N4x+bYKHEiGyRFShWgK2tuuwMqDLFl9OGFA4fBPZhGD4UQN7iJD3kMnl7YyTPxrUpaGeGmqNrxmmY4izmWmi0CDcp3k1TcTR9d3Y9rcGRo/JU3xI7BZuQYj02J3LOg9fgIYlfjGHxIdZ6C6b3DysKANWYsVPHnBqyQXD4M3p/MhUl4zoTBWhMOB9jV4epslJeGhrINPnQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1QHGADMencac1xfmCVbdBL6p1ey2xSmMbNL4hnXHugY=;
- b=oiJ3NTTP4268skzyeMWFjcWWLOGGuXk6X7rg4yplsMJoN3usKNXEfipEjUOMfwOSF/cQBxwycKYdpFK9pl1Gh+87kRfOn6O2K4oFZjqpSjojZonWr+sjzYDRcCXRdReK8IvRVuGKp2SxZxgyfiDq11F2InmUx+n3gv7YxB62jmq0kAusANsgtfaLLB+2x0xVXT6x3/PUdFtSTl2h/gcMuw81wUYYeLvOPfqOpBjtQF564+v9GEaNNb/yqvIecjZsh4xGpibaLlCyzieRQA0VLl2u2MnA1SdNXcTt7eFkn/aLsLJeEMxyLyLnWTbikg/YoRe/AuuOXAsBV14FW5b10g==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from BL1PR12MB5705.namprd12.prod.outlook.com (2603:10b6:208:384::5)
- by SA1PR12MB6727.namprd12.prod.outlook.com (2603:10b6:806:256::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.13; Fri, 25 Dec
- 2026 04:54:52 +0000
-Received: from BL1PR12MB5705.namprd12.prod.outlook.com
- ([fe80::9f7b:f445:12f2:f2b4]) by BL1PR12MB5705.namprd12.prod.outlook.com
- ([fe80::9f7b:f445:12f2:f2b4%7]) with mapi id 15.21.0731.005; Fri, 25 Dec 2026
- 04:54:52 +0000
-Date: Thu, 24 Dec 2026 23:54:51 -0500
-From: Yury Norov <ynorov@nvidia.com>
-To: Alessio Maroni <alessiomaroni0@gmail.com>
-Cc: yury.norov@gmail.com, akpm@linux-foundation.org, david@kernel.org,
-	mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
-	linux@rasmusvillemoes.dk, xuanzhuo@linux.alibaba.com,
-	linux-kernel@vger.kernel.org, virtualization@lists.linux.dev
-Subject: Re: [PATCH v5 1/2] bitmap: add bitmap_empty_from() and
- bitmap_full_from()
-Message-ID: <ay33G21ykiyqlToy@yury>
-References: <20261216184008.10246-1-alessiomaroni0@gmail.com>
- <20261216184008.10246-2-alessiomaroni0@gmail.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216184008.10246-2-alessiomaroni0@gmail.com>
-X-ClientProxiedBy: BN9P220CA0016.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:408:13e::21) To BL1PR12MB5705.namprd12.prod.outlook.com
- (2603:10b6:208:384::5)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INXUvvZi
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798174499;
+	b=oHyK+i0G5sFc5Hv+/NulvRCeUkaf7UN+CkO+zSYQuu8h8Ue1nhmcIoyT7nW2O9aVWnBp
+	 Fdhgj5D/Dq08nWH87nWxphpcKAcBXl0hHqOrzBMwm25EaTME1iXY480G2TCADu5uN0yY2
+	 vbEkU7y2F10AluUCSO7VH1eJ/bqMLt/7QRpcbLoG1MYWR+Tm0pAVewis43gvAd+gA9hu/
+	 /Jv8/vgVAUIBWn+J3q9WJ0XyaaUePhN2PI+E/CuX2ZaC0nZ6zhIczWrhUYhOhGkrho5ic
+	 MwGDTl4JG3U0T2d8VwQbLsbEYf22De3hEh7SCUPPXefdcwE+s74e825uetZNi5G6TOg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798174499;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=qsQGM5RCkngCFp63C2nMpqra3jAZZYukuO7QXtBWBu0=;
+	b=vetoPuKMRnh4ETC2jE4D95UqIaPOMEaEYSjaYNaoZ4IKXiKCcm/J4csmnK2zcQ302a1w
+	 ccTvIHH7UsP32kM0tmEjrQYha/GwYk/T+i6uvBQP87M1187iUj2PAjKTKisfzhAyvL6CG
+	 j7jRYSVsUpSkbjOt9yJyDXC18NNfOW/RrmmNUapv/F85MrtkRue2zwqh93/omrlMYpeET
+	 1EXoCUQpyH5kSbM8t2xvs6X3raVLC9+l3eOwQailASrp09NVayh8yTVSNSPUaRRR1cWx4
+	 Ulvr66ytV71oJdaupkXDN6/9pZHuFoDkcOA4JGZ2mPIXU6njwOThtg7OHda3FL9gJcw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C82271F000D9;
+	Fri, 25 Dec 2026 04:54:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798174499;
+	bh=qsQGM5RCkngCFp63C2nMpqra3jAZZYukuO7QXtBWBu0=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=INXUvvZipGuQQe0I42ehkT51V71uztTO9GSPTJ1nygF5pvmsMQzQRHQR4A4DRNILx
+	 sqnyw2w8cj/xn5BEycZVsYQCKsaw0CLfUSWTc4H11yOb+l/HhplfWI2CFdL4jRMw9j
+	 HketTFVOXAAzgsyBKfmzjRVY4xIy+FAYuSgquiyANIkDi1nCLbnBK6w5ZNaPQArEG/
+	 /EVy9WlVRDsgEg4+TKwiy2t7aDymAdJmC15XF++o+INKy4pmFUsEeZ4LQ9K3+imKAV
+	 aetowvfBkINEJc95mIIWseksV+HSpDExiwf5hUSHxcNXwVrsp/5jiYMYaYQ3YfDXTp
+	 V1xnyszaiNFSw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2142F5782B;
+	Fri, 25 Dec 2026 04:54:58 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Subject: [PATCH 0/3] ceph: fix garbage and lost data when a file grows
+Date: Fri, 25 Dec 2026 05:54:49 +0100
+Message-Id: <20261225-ceph-eof-page-v1-0-67834e1d1060@clyso.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,151 +83,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5705:EE_|SA1PR12MB6727:EE_
-X-MS-Office365-Filtering-Correlation-Id: 238b21da-4bcc-49bf-b8e3-08df62433633
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|261223233116899003|366016|23010399003|1800799024|4143699003|56012099006|11063799006|22082099003|18002099003|261021121427099003|261022105027099003|261102123227099003|261028144727099003|261009223027099003|261026140227099003|261026121527099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	dHIgGCF24QET7W7DRgENMECXLBes21HKnzMUduXY+RmHs/H+7kiW+WxP3rYc4Oz8GtqWEJaXxhKPVDMWpeAXXQKZc2XFvh48L4OcpMJB4hHIYW+YMDifT73sQNMVbCPB71i9HtTlT+RyTvUdsjRANmfkGGYj2btIhY0+SUn9OW0aPhx3Kqnd4tp6Xtn+O/2S+70lBWq49TXscC1Et65o/nJSZypfgvvzOYr466yY4EF3FQ6TqcK/e1WmS9mrTmUlwQGjxI141gGkf6mOQooT/FLJXyOS/kEqQQ09KP6ki+3sjPQTUxgKzM24E3F/srEPvIF9pzkar8jxNW6k+uMV0WFwPnJK38R2R51O8AaUdh6dpPhi2MRxRtKfj/J+FLTacXRLvdhDsB3ksbClKWWAtIJgVLVtJT7oA/iDGaCIFy5R3mmSOmOnewP7qANG6q2G2IwXnlmWxDlKE7Ns2tV9r7CwyAxR6z6RQHfaCzTNekUXVDjjWYuS4wplP9ngAD7KC5PvCSc3tQxcNCa7nnD7COzb6nMIiQ2g6XoMnk4d599CZ2YIU2yewk0Q+QDp4OOzjHaU5sNx0eBwh/jgFpCUz443NNlLP1K8UU8NlrfZ8PjbSMc8NO4sg5txw9o2lCNHVK1aix7Zw+TRc8Qvg1iS4MdfXnvgla3E1kmaUdXa7eQ=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5705.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(261223233116899003)(366016)(23010399003)(1800799024)(4143699003)(56012099006)(11063799006)(22082099003)(18002099003)(261021121427099003)(261022105027099003)(261102123227099003)(261028144727099003)(261009223027099003)(261026140227099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?wJbNGThnXECb5uaSrsVh+qm8ES9sTxRimyEFSYdKiGjvFlK5fCfkwc3DkPld?=
- =?us-ascii?Q?BgAt9GHEbFSX/WAA9bTqFfXCLELuta9zIo+ItoeweJzxWqeJ8HOQqhbaunXn?=
- =?us-ascii?Q?BRCOfeYlLh7lF9p5I1HwTgcedMYfUMcEioD9mxeyMg/m3glxdAEjQodwXZFd?=
- =?us-ascii?Q?B1uYWuGKHZuCg74FzQymocrr3zEdUvWnen7+9psjLd1mMAz6HNKMqLgBEd1N?=
- =?us-ascii?Q?UQthBHhT0OIWbYPMXPxiqKFr5BL7RvtyBNi2Y9yL8PmrfsTPBIBJ+tHyQR1w?=
- =?us-ascii?Q?pjQKBl14TO/652a437ydwbPDRePWwhnwgJbwQiqEuaBp788ITXH0wLlB2siG?=
- =?us-ascii?Q?k7rMmJbEsWF55M68e+lPrtT1M2pw+mS7AdJ/blkR2xqyS+sMHXvpCc71ToEu?=
- =?us-ascii?Q?LjH/1CQDd416/yxbJ51zWHfF1u1oqiYX5s49I4C7E/8pwhf04CIOkDYCkceK?=
- =?us-ascii?Q?bj5VFps5J8LUFPuLLIfbapkir8F7tWSOHUumpRUZ4gvKjPZVCw2FMTB0vZJX?=
- =?us-ascii?Q?henw7jeYg/P2vnkPPi4Iixp5aM3kHp3ceI6fVCRJx+SoXfmgrW9iicRhGkpK?=
- =?us-ascii?Q?z66pa813tlL3De7M57LD4QUmLVdc5DiMlo/LtwjaGxt+H9vnPpOVKyELhsd6?=
- =?us-ascii?Q?WebUd/6OOvUW2YL8rUyrYwsusYmCBxBGyT/8ci+1V1dkigKE1qv0xSs1dYKu?=
- =?us-ascii?Q?iSzUd1XvpYmGV9FmLxPBjIs0MCRI+/7tD3hVvMzrj4KTIrCVHhlHqg3JZ26r?=
- =?us-ascii?Q?DH6J9/4yh11B4rgnAfV2hPL1/Muv66W7ZGUtAYz+Vqa98OGowDRESKITdYUY?=
- =?us-ascii?Q?Yjh8oUshoC94ZJT7PoEeXeQ+C5DtAjq/7yki1RJWiKhtuxR9u14IOnVFPuvd?=
- =?us-ascii?Q?mX9VuCtEddSizuiB8whQXMvDq/pA7uNu028nmYhSBRrH7XicOmBNb6/MpX9X?=
- =?us-ascii?Q?AP+3STzTOxkAQEngPciXfEv5X/CJeBYEWhvvNKshW72SaRbp+7ImOtN72iUp?=
- =?us-ascii?Q?ke7o30Zi75u+wGTtfbgPgnySoTif6i7i3wMQjEGVQ/GzdTOtceYa4l37FOVF?=
- =?us-ascii?Q?rPiXlbSQxz9iDEC5LXpuLA1o5pEPHKYMj/rVAsv9nWTUwGoXkA139EQyFZto?=
- =?us-ascii?Q?jZMavYB7+E8OGh7FN3bPWYKvtoOud180UhVHFjhYDGfwbBF2Ef7klhEdFAEn?=
- =?us-ascii?Q?NwJNLBfEAcwDchjjmJtmPGsyYedfktFKpoV3PpLFHDEFZiGzdGOnhY5SK0TS?=
- =?us-ascii?Q?dbeNTv35UPHvVkxrcEXYUgYolpE5JHrbvHkVUoeCsTAmNvEIyaehbi8bgvJy?=
- =?us-ascii?Q?uWJnyce0aFcB4cX207ILEJk7BhF3vaunPWhNe2xRjyK2oFInXg+bQXAOb3tk?=
- =?us-ascii?Q?q4emm+7ALqZ/fP9j3LRDIy6j5LjAWVHIIiT0oZ0Ph+knU95UzmJ0dvrYVQyv?=
- =?us-ascii?Q?1Cb9Nuqh5VhAZmXL8SMDFK+buiOcKkexS0f/02+RYW8H/FyxQ4Pxv+AS3yiL?=
- =?us-ascii?Q?s49RS16GNPGEaJtPRqw8HTX0uZObLoiT3vkCjDTuWAtiFAipdUUrbGvKTs3Q?=
- =?us-ascii?Q?8pEXxzpmHg5Q1q6CpcG9Cr6Orn8dvP7xioThjSVRLOJtsq+kdj4QnC/b1jN4?=
- =?us-ascii?Q?NmHi3hvHZvmc8ANZMu3hbYoHXpvQXwq0h7oD848P7qdVcxKJvhJzWqQwhSrZ?=
- =?us-ascii?Q?9rdI3fcwThrj5PSS8ucyv2j9aaPJikpIRBE+VYqPIdYsgIzRkC7IMabgZIne?=
- =?us-ascii?Q?/jT1NKRNRg=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 238b21da-4bcc-49bf-b8e3-08df62433633
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5705.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 25 Dec 2026 04:54:52.3695
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: sd8G7hHrEx2iL7aCd3WVQ04wkG4vTGeAzDby8cKnD+Nl0UIlasrREyloiy63ES0vmzFNpF78vx+IXQa/iOkadA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB6727
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBSE4avIW2tCU5SriAU1eBY0LSIRd1csv
+ 0zmv8jDMTxV0UUOB3tel4A0jshM7TJCcB9MMpF5KqUSBnYSWAdh2zBqo7OiKFWvNCh8rMPA59e
+ rm99+72aY7Y3QfT9i3eUZcQAAAA==
+X-Change-ID: 20261224-ceph-eof-page-8c857794d48e
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: Max Kellermann <max.kellermann@ionos.com>, 
+ David Howells <dhowells@redhat.com>, ceph-devel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Xiubo Li <xiubo.li@clyso.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798174496; l=2907;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=QVitB9HobTkM832CwZDJHTwsbVHTI+0DJG5OSbJMbgM=;
+ b=e9/CoxcP4Pjn5M0zHBvvVNGKo2WEpK2R9dB9Ylfks8Y0MwEHVskePSXwRx+qgijz6CSuEbnG4
+ MGI5aeNS6/4B+NJuFM3ogjvU1htkc7aJkpcp11RIjvIBUD1kJL5Wh4s
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
 
-On Wed, Dec 16, 2026 at 07:40:07PM +0100, Alessio Maroni wrote:
-> Add bitmap_empty_from() and bitmap_full_from() to check whether all
-> bits in a specified bitmap region are respectively clear or set.
-> 
-> Both helpers operate on the half-open interval [start, end), allowing
-> callers to check a subregion without manually adjusting the bitmap
-> pointer or implementing their own bit-search logic.
-> 
-> Use small_const_nbits() to select the constant-size fast path, with
-> GENMASK() to restrict the operation to the requested region. For
-> other cases, use find_next_bit() and find_next_zero_bit() to detect
-> whether a bit violates the expected state.
-> 
-> Treat empty regions as satisfying both conditions, preserving the
-> conventional bitmap semantics.
-> 
-> Extend test_bitmap_empty_full_from() to cover bitmap regions spanning
-> 300 bits, including ranges beyond the first unsigned long and
-> non-word-aligned boundaries.
-> 
-> Exercise every non-empty interval in the bitmap and calculate the
-> expected results independently using test_bit(), avoiding an oracle
-> that relies on the helpers being tested.
+An application can store something after the EOF through a shared mapping.
+ceph never cleans that up, so when the file grows, garbage appears in it
+instead of zeros, also on the OSDs.  With a snapshot, data that is stored
+after the file has grown can get lost.  This doesn't need "fsc".
 
-Please ask your AI to not explain every line of code in the commit
-message. Sentences like 
+- Patch 1 cleans up the page at the old EOF when the file grows.  It also
+  fixes copy_file_range() making a file shorter that somebody else has
+  extended meanwhile.
+- Patch 2 clears what is after the EOF when the page is written back.  It
+  needs patch 1.
+- Patch 3 fixes old data being read from the cache ("fsc") after a file was
+  truncated.
 
-        Extend test_bitmap_empty_full_from() to ... 300 bits
+Test results on a KASAN and lockdep kernel, failures of the total number of
+files tested, without and with this series:
 
-are simply wrong because you're adding the new test, not modifying
-the existing one.
++-------+------------------------------------------+----------+---------+
+| patch | test                                     | before   | after   |
++-------+------------------------------------------+----------+---------+
+| 1     | store after the EOF, then grow the file  | 42 of 42 | 0 of 42 |
+| 1     | same, with writeback at that time        | 18 of 18 | 0 of 18 |
+| 1     | store after a snapshot and growing: lost | 20 of 20 | 0 of 20 |
+| 1     | write during copy_file_range(): lost     | 8 of 8   | 0 of 8  |
+| 1     | xfstests fsx -e 1 (as generic/363)       | 5 of 5   | 0 of 5  |
+| 1     | same, mounted with "copyfrom"            | 5 of 5   | 0 of 5  |
+| 2     | store after the EOF, fsync, then grow    | 16 of 16 | 0 of 16 |
+| 2     | same, encrypted file without "fsc"       | 8 of 8   | 0 of 8  |
+| 3     | truncate to 0 right after a read, grow   | 16 of 16 | 0 of 32 |
++-------+------------------------------------------+----------+---------+
 
-Can you please try writing the commit message yourself?
+Random I/O with truncates and mmap showed no wrong data without "fsc" (84
+runs, and 40 on encrypted files), and KASAN and lockdep are quiet.  fsx
+with O_DIRECT passes as before.
 
-> Suggested-by: Yury Norov <yury.norov@gmail.com>
-> Signed-off-by: Alessio Maroni <alessiomaroni0@gmail.com>
-> ---
->  include/linux/bitmap.h | 47 ++++++++++++++++++++
->  lib/test_bitmap.c      | 97 ++++++++++++++++++++++++++++++++++++++++++
->  2 files changed, 144 insertions(+)
-> 
-> diff --git a/include/linux/bitmap.h b/include/linux/bitmap.h
-> index 08de1467367e..6e146b2a01eb 100644
-> --- a/include/linux/bitmap.h
-> +++ b/include/linux/bitmap.h
-> @@ -62,6 +62,8 @@ struct device;
->   *  bitmap_weight_from(src, start, end)         Hamming Weight starting from @start
->   *  bitmap_set(dst, pos, nbits)                 Set specified bit area
->   *  bitmap_clear(dst, pos, nbits)               Clear specified bit area
-> + *  bitmap_empty_from(map, start, end)          Check if all bits in [start, end) are clear
-> + *  bitmap_full_from(map, start, end)           Check if all bits in [start, end) are set
->   *  bitmap_find_next_zero_area(buf, len, pos, n, mask)  Find bit free area
->   *  bitmap_find_next_zero_area_off(buf, len, pos, n, mask, mask_off)  as above
->   *  bitmap_shift_right(dst, src, n, nbits)      *dst = *src >> n
-> @@ -576,6 +578,51 @@ void bitmap_clear(unsigned long *map, unsigned int start, unsigned int nbits)
->  		__bitmap_clear(map, start, nbits);
->  }
->  
-> +/**
-> + * bitmap_empty_from - check if all bits in a region are clear
-> + * @map: address to the bitmap memory region
-> + * @start: bit offset of the region (inclusive)
-> + * @end: end bit offset of the region (exclusive)
-> + *
-> + * Return: true if all bits in [@start, @end) are clear, false otherwise.
-> + */
-> +static __always_inline
-> +bool bitmap_empty_from(const unsigned long *map, unsigned int start,
-> +		       unsigned int end)
-> +{
-> +	if (small_const_nbits(end)) {
-> +		if (unlikely(start >= end))
-> +			return true;
-> +
-> +		return !(*map & GENMASK(end - 1, start));
-> +	}
+With "fsc", reads can still return wrong data or fail with ENODATA because
+of bugs in cachefiles and fscache.  These are fixed by a separate series,
+"cachefiles, fscache, netfs: fix wrong data read back from the cache".  It
+needs patch 2, so this one should go in first.
 
-If start >= end, it's a caller error. We don't optimize for this
-case. Your unlikely() return path is consistent with what the
-outline version returns, but that's more a coincidence. Please
-route 'start >= end' case to the outline handler with this: 
+Based on ceph-client/testing.
 
-	if (small_const_nbits(end) && start < end)
-		return !(*map & GENMASK(end - 1, start));
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+---
+Xiubo Li (3):
+      ceph: clean up the page at the old EOF when a file grows
+      ceph: clear the page after the EOF before writing it back
+      ceph: truncate the page cache before resizing the fscache cookie
 
-	return find_next_bit(map, end, start) >= end;
+ fs/ceph/addr.c  | 104 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ fs/ceph/file.c  |  27 ++++++++++++---
+ fs/ceph/inode.c |  12 ++++++-
+ fs/ceph/super.h |   2 ++
+ 4 files changed, 139 insertions(+), 6 deletions(-)
+---
+base-commit: 44e42d117715711c86ac37ede5a11e52dc819903
+change-id: 20261224-ceph-eof-page-8c857794d48e
 
-> +
-> +	return find_next_bit(map, end, start) >= end;
-> +}
+Best regards,
+--  
+Xiubo Li <xiubo.li@clyso.com>
 
-Thanks,
-Yury
+
