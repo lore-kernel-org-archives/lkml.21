@@ -1,92 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798186699;
-	b=Cy/Wb+Z+MCIW7LXJkYV4XOyRRfz19gkhK/Wf3252AHWqG+VY5Hz0Ns5xY6fusiQVLQJk
-	 ucVTWk5Ylfq6F8E9H2Kr+zwAKEaX2DcItPgoULinlb58TZ9pbMfDJE2fWFB2RiKkSFA62
-	 p7fd7Jo8N/zuiGtE77BVT42njU+xReYx+Kz87Iz1vPu8Nw7sAmndaLWwGXXpPUiywZxAB
-	 LD2d4fIrImWst4azNLVtb4JMg6oy4USMXV89dvx92nODfThwjxpI8rEk+TTnvRQRfpIqb
-	 8kF2XwipblIu8aSZihzR8cD6jlD8t2kjg+M8sC6e4zQMlhvmIBNl8yxE3a8/1XpSw6w==
+	t=1798186740;
+	b=COsYmL3u6fSqRqdm6rHNsKUT6tck1PmEmIPJQRedXcn7G45oPVaUmnYLz0IrWc+t1yFd
+	 ffJrSoDgVnYgDgjlTXYsNWnb2GlYTjaqtKu31/wphIu7eXo28gX9FNMilI9CPhONStwaG
+	 PwZOIV5CKyw/WwB+mdtgU4MPuMKE8WVt1Elb9sEm7wQ2yHgrZrU6TtRS0FK36vJtLoYSN
+	 YHnLdnbYg1nCvVi9aRDLCfPXnnKxTY8GCbZg8WXrCfeKH76miHabfICGsm7612XIG/FHs
+	 fUsbrM9RChSzEvKhGbgKcDNfzeGNL0OIH3IMmsyO2xGwW8N4oHZbOxc6olCZGrc/bEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798186699;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798186740;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=vuohbvpAaX6MwaQUbhOfZlhVfBwO2uMjYfCOzWbxiiw=;
-	b=nLR4u+fYRdLToi++22BQS92go0fCt6QGQ8U1xN3stmlSaBEGus+vrVboxOX1l6vTMr2Y
-	 szrCWDXCg59WXtu2FbNNNGxnw05Z94B2/i3yuWu6AAD38AhQ4IzVlknL5uKVZj7s25AJf
-	 +4ExjSsdizkmam28JixA0j3LNxmIU4EztKhwevTxnVnWkaJwe/qIrTsQqFShk+wPCCE3q
-	 JUdwnfX47kZUbqmvXW8pGwI/e7P9QI3VBE0Eu89iSPfSY7kCHwYm74LykfZi8hiTklf0n
-	 niDBmTMUBVHBp9CFbUj8Xh9FsbSvKQt9xUbXdbRAEunrrUQ5DEdc0TAnjFaflKzMBfQ==
+	bh=U9bpdX1TUdZjm9hXN3LFjjkyFRnseb3NP1HQr5OWyQE=;
+	b=MT5UWZeMquyAkoL/NoE9zl1YkW1iggYhXi7lkASFU/W0q18fNtsAlCKMpCZjzF+FVlag
+	 1XKgwxV8Lo8e74zstYgSTW56MVdu05++Nekj88MND8uqsUMPK3sSoTMkgGufPPV6fUi+h
+	 oB28MpdXlTi1dRi2oScuQahnFeaitcfmrMco355ZkgW2u/qw8R++cEJAPA755Ra7qAVKb
+	 aZoKNSVufJnWk+v3nf/i3J9wQjp46tHvhcXwFLBm4iYZKsyZ74Nv9AQdIMiIuc0QZbR1v
+	 ogFwwrHrxV1doD0vB9BZQaahPnX5abodZZRBKBTOS0EO3IKIg8drWn5QmyCCAv/b83Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uf0y7dNX;
-	arc=none smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=KucRYnNl;
+	arc=none smtp.remote-ip=209.85.208.50
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D7A6606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 08:18:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D7A6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DBBE606A31F
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 08:18:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DBBE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uf0y7dNX
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b5ffcf1681so4435151c88.1
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 00:18:19 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=KucRYnNl
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b8977f2785so4092367a12.3
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 00:18:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798186698; x=1798791498; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vuohbvpAaX6MwaQUbhOfZlhVfBwO2uMjYfCOzWbxiiw=;
-        b=Uf0y7dNX/TbHswLFm8bxoa2qMkn/OwcI/04jh7YI/S9MaUTmCkik2aBuKw6nf+jemr
-         hr0RoR7p3bBHWftix14uI67Ho2FVqAomIlNnAGBVIUkXVAp/PpCJXlM4WAXIB1ZUn/jO
-         HMMGV/U+SA4lBCWBIdZYxWVSMZVhWGGBDKXwydZGJVp7ismA5kml6gQw69QHD+Owl5n/
-         xz6OnbeI06yRE17kJ45Y8nZf3tbbJMvndPRglT5mhwzLpfBO6mGoM9+zN3iAFlEfCffs
-         sMnMw2+T2bJGOWbHLyu9kTfvNfYGreuo/pUfYG/Tg1NXqs3SBurz+o6pBpf0IUqVLcfx
-         NMDg==
+        d=clyso.com; s=google; t=1798186737; x=1798791537; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=U9bpdX1TUdZjm9hXN3LFjjkyFRnseb3NP1HQr5OWyQE=;
+        b=KucRYnNlzPenEpAV9V4bfu2Vej2tCN6ADJK1PjF5OkvemRX8rjqkir5R1ZpdezXScT
+         h5JlA4hv85pKwUjQqNrbEW1Py5UqNGhvP7OaBpgSIpEbMH2srcCumblDiRE+TPncl7rr
+         QzGo7i0yceZFB4B1lK7lnGctWcnIy6l5jObHnQjSwpk4wqZyl4HtOCw3exHDbz+hxUlw
+         Hv/f8FM3E7iPpQvqaRMkVSIp0evJHNyBD/fwyOORUCVzfXYGBvYaSepRRoAGaUsdyJO9
+         w8apeG5tY6+iLYKCGovbP/xD2e0nvA+DOwvk6qeoqVfhn2/pvhfalqpAo98PkZavxlhM
+         CMzw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798186698; x=1798791498;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798186737; x=1798791537;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vuohbvpAaX6MwaQUbhOfZlhVfBwO2uMjYfCOzWbxiiw=;
-        b=TRZHUKXoJhy1vSigz0HRt+YjE4n/kNhvtYYykKTvid9vPhnP9yZrAJmaoK7RHUM7L4
-         OervQ6hFCFwJh0U7qVLuDUZP9eTQ87PNaGmck1aaQ9R1cYGo2ojH1gy5CMBws0z35o8b
-         bDTftWgz6/CpvKcuIJ+P10BssUTmNTmPJbo4Ct9frVFxcnQXyLVTlRQGuFQ5hl/6BVyt
-         j2stLntAOXpxn1SkDOjO6L/m381bGTbO9fNRB4abuXNFdpcoC1M+D7P6xnRCsPj5FpvP
-         8WDU++tYVqB57ACi9sZrZVDKL7wT7Hk6oBZ/En4SPdKLUhEN25zPVTetvhQ18V9LM7Is
-         mcfw==
-X-Forwarded-Encrypted: i=1; AL+hErFrMKDcYiyDqft9kebjGD/h+UwFEMfzHyywFFP2cnsDIFhRY48NW1WqBv8OLcjOStF4VNqCg0WXzbr7qLI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHqaO3b7J7klFWfSYaEzMlSzmcUX8TPvDPID3x6+q6KYy0hwdrK
-	4pbAkE5cDCv0BH5JdIO3PvG8c9aquFlT88stP0AaT3Nizrhid1YyfnP/
-X-Gm-Gg: AZFdTZed3kq0Sf5nW1iCeX9lXX55iqpjXUgmNKljBBayuo+53+UeKMhXaW0XcSIjt3F
-	FMFerfIyoPf+hzfv3c6kCkB/nkTQGKiKiv3Av8SQMk5+cyzSDqAm69ljUTA/TErplviqIurmS3c
-	yFqHcvkLm6hTzGd6p2V/v5P/0//iWLOe/gkH4aN8Lnt0/oiSl4GpHGwX4vOX9yLbsRd2qnJ+z90
-	+Qag/8uSJ8VtvdqJGTW5+8AA0MsyUKPR3C8ZfT1W+mRT3uhihY9Zt3gaD3Nsp+g7uLhzpfyCuKN
-	ISAleEeTScc8HPqGlSQMulHTTq/6fxre35c92LbDmqVEfRigpe9gsTHp4+8al9Yhg9XLLq+Ah6m
-	Fz5ZSRuYps7CX1zIJXDRJTL/tLrY9l3rP91IWUE3LWoBIvZuOvXnWE1O+Q+lZGhAMroiHWRft4N
-	s7RD2gYgRfOWBq+6tSbPlNAbM//fb07jNfZH+we8tjwaiWx4+ueiUEZEMmk2EiPGDiZmvbkinsT
-	26dYiXhEneKd1prlJxSvox9fcbvYzgNaiRr9pDtlWGx+xH5w79XR06REK+X9Kxsci9WbG3JydNA
-	D7qwAMxK8iL8anzDwdXVPa+u2yEwoLQstLUuuDg4UbAIsw==
-X-Received: by 2002:a05:701a:6987:10b0:1b5:d515:d2e with SMTP id a92af1059eb24-1c9b8375e0dmr10198320c88.5.1798186698431;
-        Fri, 25 Dec 2026 00:18:18 -0800 (PST)
-Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160189a4csm55300584c88.13.2026.12.25.00.18.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 00:18:18 -0800 (PST)
-From: Cong Nguyen <congnt264@gmail.com>
-To: Masami Hiramatsu <mhiramat@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [RFC] tracing/fprobe: syntax for filter, notfilter, and symbol lists in fprobe-events
-Date: Fri, 25 Dec 2026 15:18:12 +0700
-Message-Id: <20261225081812.364728-1-congnt264@gmail.com>
-X-Mailer: git-send-email 2.25.1
+        bh=U9bpdX1TUdZjm9hXN3LFjjkyFRnseb3NP1HQr5OWyQE=;
+        b=FB0AAN4T1mlQeSmwvv9dT3UfPX+dIM51omBUX7bcgFug0ZRryNopyVYUnnbVy7Og4C
+         cXJK/3tHWKPBhOOnRbUwaR8KaQU8qJbNzIxnU2dfQOUq86jtwTuR7Nz8iim/VPZtGRC2
+         H4Jb6Rdhwl1jlt7kSAxgAMPNCzg1rDIVJgkKEchfudZpoV9eeGwRHnn0HROmWlC4OxU7
+         sj1GpoltlZKSJZLbmHY8YUCFC5Nyc8cldQ9ODwy3i5v2RmlaA1q/nYEAsOWAZSzidnNq
+         BV/XCuI/NEZ9mpVyvuTijLgd76W7eY+XTMC6Qn8hPow0QduaWEUOsYg5Lb3BSRZN+7DJ
+         dzEA==
+X-Forwarded-Encrypted: i=1; AL+hErHZJjyEzBtICL1NeTpxXXlxGY9bwajE7SzMKcAyFfjrgBs+TiXrYPRYnOvgzMR5/xF47969AAldb0XcM1Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGhDx3enVKOK3ZKWxusSMF4o88dcZflW/nDKsng6yw4TsNjhhLI
+	YDK3K8ZyQ55KhdTCcs2zl0Qb6aiDAwZjBAoiWI94pxVJU8OFK7Hv2Ry+8V89SPHFzp0=
+X-Gm-Gg: AZFdTZfkXw/ACcWo1FUYywbCPu1mT1E4iNsaOOHYbzVfttywImFG/CSOzURLP35Wyrz
+	LqY/3k8UvWDUo0xexnn2HijBoKyMi+0T4c+e7dXf3yPSIGWRIMdCKLT1HpIKYi9Q9agib6qeC26
+	A5zMzBJjcmYTLYbujR/03v70R/zyHbgdeTa1XRt9WJ/jluJrVvL54+v9szP/qzvgRX3MRhX8a8b
+	momAAs1I4BvMOdUNwtVRayPnhy7rdFQ2vssbODsoP9g0PSbk2YS1XWL48WKpJDq63h5Vxcy//jT
+	tOgWqoYt2T+9VfLL6DnhJgo1gLLam5RR8ZUBdDPdVMlYAli9htS0+nSDhrfzJhbKSW80qMZUzcN
+	FiK93hJ0qn2aiWcWcYSc3+taMS6d+ok7TeJG9AgagFT5SEVhvCxPhwE7BrFCUTSVslOz4xNm+Td
+	GJHYsQFYeS7t2nsClVb2/nK3M0MaBuR3UHWSY5oPZeiRf/cMcZAcZNdYU7kbt2Ruct6UKIUvgUS
+	kFDTUPWBJtHR/SnL6ORgjFkoVoTj0AQsjRgcm4H7CqAkYl4yIFSkri1nZU+n9BpmSvgjoUk4sIm
+	aWq4ZdL7MO1WZbbv+8RnfAVzGXZ8VzJyQ3VGJiorV15fN5BDZdUH++XX5A+56XUalM23N+mEUEf
+	zcU9DedLaTF3+XVzztnxRHjAzER65A31M
+X-Received: by 2002:a05:6402:4287:b0:6cc:db97:4d9b with SMTP id 4fb4d7f45d1cf-6d30055976fmr6485677a12.43.1798186736997;
+        Fri, 25 Dec 2026 00:18:56 -0800 (PST)
+Received: from [192.168.1.5] ([112.22.227.25])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246294ab8sm14599421b3a.52.2026.12.25.00.18.53
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 25 Dec 2026 00:18:56 -0800 (PST)
+Message-ID: <b45a903d-ee91-43b5-ba4d-dfd9acf848e1@clyso.com>
+Date: Fri, 25 Dec 2026 09:18:50 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,44 +93,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ceph: drop failed writeback folios and report wb errors
+ on close()
+To: Daolong Zhang <dlzhangak@isoftstone.com>,
+ Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <1798096837.6B2CC7C5.000.4jw0dK1rYMz5Z5T@fangwg01>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <1798096837.6B2CC7C5.000.4jw0dK1rYMz5Z5T@fangwg01>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Masami and Steven,
+Hi Daolong,
 
-In kernel/trace/trace_fprobe.c, __register_trace_fprobe() currently has:
+Thanks for the patch.  I tested it on top of ceph-client testing plus the
+patches queued for it, KASAN + lockdep, with real -ENOSPC: dirty the file,
+let the data pool go full through a quota, then start writeback.
 
-  /* TODO: handle filter, nofilter or symbol list */
-  return register_fprobe(&tf->fp, tf->symbol, NULL);
+The case you describe reproduces.  Without the patch the writer still reads
+its new data, another client reads zeros and close() returns 0.  With it both
+clients read zeros and close() returns -ENOSPC.  On an encrypted file
+the failed folios are dropped as well.
 
-Both register_fprobe() and fprobe_count_ips_from_filter() already accept
-comma-separated filter and notfilter patterns, and single-glob filters
-(e.g. "f:ev vfs_rea*") already work in practice, though they are not yet
-documented in Documentation/trace/fprobetrace.rst.
+The queue already has Andrew Morton's "ceph: preserve data writeback errors in
+fsync()", which fixes the same bug as your "ceph: do not clobber writeback
+error in ceph_fsync()".  With it fsync() after the failed writeback returns
+-ENOSPC, so that part needs nothing more here.
 
-I would like to work on adding notfilter and comma-separated symbol list
-support for fprobe events (along with fprobetrace.rst documentation and
-ftracetest coverage). Before writing the parser, could you confirm the
-preferred user-space syntax for dynamic_events?
+Some problems remain, though:
 
-1. Filter / exclusion syntax:
-   Comma-separated patterns in SYM using "!" to mark exclusions, e.g.:
-     f:ev vfs_*,!vfs_read,!vfs_write
-     f:ev vfs_read,vfs_write
-   Positive entries would be joined into filter and "!"-prefixed entries
-   (with "!" stripped) into notfilter. Or would you prefer a separate
-   token/option?
+On 12/24/26 15:20, Daolong Zhang wrote:
+ > +static int ceph_flush(struct file *file, fl_owner_t id)
+ > +{
+ > +	if ((file->f_mode & FMODE_WRITE) == 0)
+ > +		return 0;
+ > +
+ > +	return filemap_check_wb_err(file->f_mapping, file->f_wb_err);
+ > +}
 
-2. Exit probes (%return):
-   Keep %return as a single trailing suffix on the whole SYM spec, e.g.:
-     f:ev vfs_*,!vfs_read%return
-   (rejected if combined with t: tracepoint events).
+1) After one failure, close() keeps failing for every later writer.
 
-3. Auto-generated event names & BTF args:
-   Require an explicit event name when SYM contains a comma or "!", and
-   continue rejecting BTF argument fetching for glob/multi-symbol probes.
+filemap_check_wb_err() does not mark the error as seen, and errseq_sample()
+returns 0 for an error nobody has seen, so each new open starts from 0 and
+finds the old error again.  After the failed close() I removed the quota and
+used the same file again, without fsync():
 
-If this direction looks reasonable, I am happy to send a patch series
-with the implementation, docs, and ftracetest cases.
+   open(O_WRONLY), close(), no write     close: -ENOSPC
+   open(O_TRUNC), write(), close(), x5   close: -ENOSPC, all 5 times
+   cp /etc/services <file>               "failed to close", exit status 1
+
+The data of that cp was complete when read from another client.  Without the
+patch all of these closes return 0 and cp succeeds.  With it the failures went
+on until somebody called fsync().
+
+This variant marks the error as seen but leaves f_wb_err alone:
+
+	errseq_t since = READ_ONCE(file->f_wb_err);
+
+	if (!errseq_check(&file->f_mapping->wb_err, since))
+		return 0;
+	return errseq_check_and_advance(&file->f_mapping->wb_err, &since);
+
+With it the first close() returns -ENOSPC, the later opens above all close
+with 0, and fsync() on another fd dup()ed from the closed one still returns
+-ENOSPC.
+
+ > -	remove_page = !(ceph_caps_issued(ci) &
+ > +	remove_page = rc < 0 || !(ceph_caps_issued(ci) &
+ >  			(CEPH_CAP_FILE_CACHE|CEPH_CAP_FILE_LAZYIO));
+
+2) With "-o fsc" the unwritten data still comes back.
+
+ceph_submit_write() copies the folios to fscache before the OSD has replied,
+and nothing invalidates that copy when the write fails.  For a file that
+already has a cache object, I overwrote stored data and let the writeback
+fail: with the patch the local client still read the new data, also after
+closing and reopening the file, while another client read the old data.
+
+Calling ceph_fscache_invalidate(inode, false) in the rc < 0 branch at the top
+of writepages_finish() fixed that in my test.
+
+3) write_folio_nounlock() has the same problem and is not covered.
+
+ceph_find_incompatible() uses it to write out a folio that is dirty in an
+older snap context.  On an error it sets the mapping error and leaves the
+folio clean and uptodate.  To reproduce: dirty the file through a mapping,
+let the pool go full, take a snapshot, and store to the last page again right
+away.  The store gets SIGBUS, and with this patch the local client still
+reads the new data from that page, while another client reads the old data in
+both the head and the snapshot.
+
+Removing the folio there after folio_end_writeback(), in the branch that
+sets the mapping error (not for -ERESTARTSYS, which redirties it), fixed
+that in my test.
+
+4) A shared mapping now loses its content while it is in use.
+
+A program that stored to a MAP_SHARED page sees the page go back to the old
+data as soon as the writeback fails, before any call has reported an error.
+Without the patch the page keeps the new data.
+
+Recovery changes too: I overwrote a page with write(), let its writeback fail,
+and after space was back stored one byte to it through a mapping and called
+fsync().  Without the patch the whole new page reaches the OSD; with it only
+that byte does, and the rest is the old data.
+
+iomap stopped dropping folios on writeback errors for this reason, see
+e9c3a8e820ed ("iomap: don't invalidate folios after writeback errors").
+
+Skipping the removal for a folio_mapped() folio kept the mapping's content in
+the first case.  It did not help in the second one, where the folio was not
+mapped yet when the write failed, and the local client keeps reading the
+unwritten data of a mapped folio.  So I would like to hear what you and the
+others think is the right rule here.
+
+The two changes are also independent of each other, so please split them into
+two patches: one for dropping the folios, one for close().
 
 Thanks,
-Cong
+Xiubo
