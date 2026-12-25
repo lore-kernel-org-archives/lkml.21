@@ -1,70 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.143.121.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798189676;
-	b=CtoAJaHqPUZXg6mI/ED73tQlvz4sZCu3pSW0tk0nA70KgwFd5vre/puoS3armziTmVJE
-	 B4zYPcLOn5pBhRFHA7oY72evkJ5/ledi7iDXDrAh/bbKDVBfwWJ54bkzmlVwNU2XBAgW2
-	 LiKznCe+K9vlcV0u9NgzxpVnCcxvqdoyIP84mpAmU7SzLbKvMdJ9eatcRvFSS0RuWvVrf
-	 aGZXozuPkr1SYCt01fhfNjfSdgwflyiVdcS0jcmw50Rvrl3n6bUIaswh/Cp+VWH9Slii1
-	 SAO3au0IXn5zDzAJN7Gd5ucw7TuFoltUxqiClGvc8sOTS/po2JWdiCIP7j9BKQH+VAQ==
+	t=1798189716;
+	b=1X65HXdGLjzDGkiS6XqzVVHAPaO4rFq2fn3Hk9x1QUNCg1jUp1CLLZzle2QDJxIBHe0E
+	 mkm7k5Z7Vk4z1P4vOcS2TujG3FbNGl1o9xo4VkDKK8eq1l3rVmo1j1MfrbPKveWqusgyt
+	 WIZ1g3ujTUxCSqHj6OSsmAQI3OeKEf9+SKj2n1IItJKEn6s6tsJ6b9Grf1+VxjNapGVaF
+	 fcodb7Mc26QE1OhBVsHCigYKYghiyOuGYEeHT5n4SzZmQ2bIrRDr8uferox/XzLjrFRyM
+	 QwM2b/TEngdfGpdgwfII9gWEqQCDYx20YU0OX8brrRZq0F8wDv89GD5BXcgCT7Y0ltg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798189676;
-	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=WWEDku2gnNHz9pQDStNkS82EIVQHyVg7ipItgJFrE94=;
-	b=bYKft6nimYc4IpvO8GgDot3RESNI3sXk9aAZfsDgQLdX9ihyxtGz4KjOhliXBr1ZViDk
-	 4DlJ7q44dLQ4weqR24hOV6fojm0zjloNhG6/qv9bIHhykPhT0KaP5ini0JnO7lN8hORPz
-	 oh+g1YSyS3ojL9F7I5bGBHhSuWL7FGORV3AUJ22Q+cl8Pe735+5qLg819kHcUlCMqGq1T
-	 /qiFiq2aztJXUrgJIEOymQTjWwYJHbhc6/Lcz5hxff8zxbAkCMSp9ZIzieFFSBWZJxUx9
-	 jvc5pFcjNF92JaEpfe+n4bPCOLBjuewuxhQjIzsMOvxQArhKQVZfDL8qDN39OiC1fOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798189716;
+	h=DMARC-Filter:Received:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
+	 X-FangMail-Miltered:X-FangMail-Envelope:X-FangMail-Bounce-Flag:
+	 X-FangMail-Outinfo:X-CLEAN:Message-Id:X-Fangmail-Anti-Spam-Filtered:
+	 X-Fangmail-MID-QID;
+	bh=ky9I3XFSBHwKa4GIfYHNQ5pDZwlDCBLiJt4mBdNd+pc=;
+	b=fOYWNTa8WmlPNCUIMys7Tla0Fb6Lxf+J1KVDMGmGwzuvWF0BbvEuVz/PT4kRolGxLxew
+	 eR4S0S8B37u/iml4NfrQCBcj3KtFZx+O1KvEOje7DmwWWkOBzUexVz5ScvWpxgeUMVtDy
+	 6RQmDFv07TeNndOtEqzi3acxJWH9wInhdtVWmyJgrDZgjUypz3eSJ84Np6yK2OIuke1HW
+	 UMRcwvWKgRQ8TFaA6Om0QKeF0By67HJJkhnKjYyq1oB+yy2+UusLsU2lLX8z4Y6Xr1KiN
+	 q5V9+bXj92xv5BYKSoE6qb1/J28poQyJY9GHFNJ8oJTaMcKRc1+v0s/2XVzN+chpLoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.93.99
-Received: from dggmsgout11.his.huawei.com (dggmsgout11.his.huawei.com [124.71.93.99])
+	dmarc=pass header.from=isoftstone.com;
+	spf=pass smtp.mailfrom=isoftstone.com;
+	arc=none smtp.remote-ip=219.143.121.9
+Received: from spam.isoftstone.com (smg.isoftstone.com [219.143.121.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61CA5606A320
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 09:07:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61CA5606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.198])
-	by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jwfxR2qBNz1c136
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 17:06:51 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id 614AB40574
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 17:07:50 +0800 (CST)
-Received: from huawei.com (unknown [10.67.174.193])
-	by APP1 (Coremail) with UTF8SMTPA id cCh0CgDXwJdZMi5r61zNCQ--.23321S2;
-	Fri, 25 Dec 2026 17:07:50 +0800 (CST)
-From: Luo Gengkun <luogengkun@huaweicloud.com>
-To: yu.c.chen@intel.com,
-	hang.zhengyang1010@gmail.com
-Cc: bsegall@google.com,
-	dietmar.eggemann@arm.com,
-	jemmywong512@gmail.com,
-	jhladky@redhat.com,
-	juri.lelli@redhat.com,
-	kprateek.nayak@amd.com,
-	linux-kernel@vger.kernel.org,
-	mgorman@suse.de,
-	mingo@redhat.com,
-	pauld@redhat.com,
-	peterz@infradead.org,
-	rostedt@goodmis.org,
-	tim.c.chen@linux.intel.com,
-	vincent.guittot@linaro.org,
-	vschneid@redhat.com,
-	luogengkun@huaweicloud.com
-Subject: [PATCH] sched/cache: Round nr_running_avg away from zero
-Date: Fri, 25 Dec 2026 09:39:28 +0000
-Message-Id: <20261225093928.3548663-1-luogengkun@huaweicloud.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <34ee7023301c5f1afa10fa0b87b26dbe43057540.1796981894.git.yu.c.chen@intel.com>
-References: <34ee7023301c5f1afa10fa0b87b26dbe43057540.1796981894.git.yu.c.chen@intel.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0221A606A31A;
+	Fri, 25 Dec 2026 09:08:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0221A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=isoftstone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=isoftstone.com
+Received: from [10.40.125.248] (unknown [221.226.109.28])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: dlzhangak)
+	by spam.isoftstone.com (FangMail) with ESMTPSA id 4jwfzG4PdDz4Dnw;
+	Fri, 25 Dec 2026 17:08:26 +0800 (CST)
+Date: Fri, 25 Dec 2026 17:08:26 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,94 +50,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ceph: fix inverted condition in has_writeback_done()
+To: Xiubo Li <xiubo.li@clyso.com>, Ilya Dryomov <idryomov@gmail.com>,
+ Alex Markuze <amarkuze@redhat.com>, Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <1798080023.6B2C8616.001.4jvtPy5Ymnz3jSw@fangwg01>
+ <1798187268.6B2E2903.007.4jwf4N6XYKz23p7@fangwg01>
+Content-Language: en-US
+From: dlzhangak <dlzhangak@isoftstone.com>
+In-Reply-To: <1798187268.6B2E2903.007.4jwf4N6XYKz23p7@fangwg01>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:cCh0CgDXwJdZMi5r61zNCQ--.23321S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxGr1UtrWfGw18Kw48Aw15twb_yoW5Jw43pa
-	95KF4Utr4ktr15u3ZIva18XrW5G34fGayjgw4jkFWIvw1Yga1YvryrKa1a9F4jyws5tw43
-	tF98tFZrArWFkFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9014x267AKxVW5JVWrJwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j
-	6r4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oV
-	Cq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0
-	I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r
-	4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IErcIFxwACI402YVCY1x02628v
-	n2kIc2xKxwCY1x0262kKe7AKxVW8ZVWrXwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7x
-	kEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E
-	67AF67kF1VAFwI0_GFv_WrylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCw
-	CI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1x
-	MIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIda
-	VFxhVjvjDU0xZFpf9x0pRHUDLUUUUU=
-X-CM-SenderInfo: 5oxrwvpqjn3046kxt4xhlfz01xgou0bp/
+X-TLS: YES
+X-ENVELOPE-SENDER: dlzhangak@isoftstone.com
+X-SOURCE-IP: 221.226.109.28 unknown Fri, 25 Dec 2026 17:08:26 +0800
+X-FangMail-Miltered: at fangwg01 with ID 6B2E328A.002 by FangMail milter!
+X-FangMail-Envelope: 1798189706/4jwfzG4PdDz4Dnw/6B2E328A.002/221.226.109.28/[221.226.109.28]/[10.40.125.248]/<dlzhangak@isoftstone.com>
+X-FangMail-Bounce-Flag: 1798189706.6B2E328A.002
+X-FangMail-Outinfo: 1798189706/6B2E328A.002/4jwfzG4PdDz4Dnw/dlzhangak@isoftstone.com/1
+X-CLEAN: YES
+Message-Id: <1798189706.6B2E328A.002.4jwfzG4PdDz4Dnw@fangwg01>
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B2E328A.002/4jwfzG4PdDz4Dnw
 
-update_avg_scale() tracks nr_running_avg as an integer, and
-div64_s64(nr_running - nr_running_avg, divisor) truncates any delta
-smaller than divisor to zero. Once a thread burst pushes nr_running_avg
-over the LLC limit, the average gets stuck and never decays back below
-the threshold, permanently disabling cache-aware scheduling for the group.
+Hi Xiubo,
 
-Round the delta away from zero before dividing, the same way
-perf_adjust_period() does after commit 62c0b1061593 ("perf/core: Fix small
-negative period being ignored"). A nonzero delta now always moves the
-average by at least one, so the average properly decays when the group
-shrinks and converges exactly to a steady sample.
+Thanks for the review and for testing it.
 
-For example, assuming an LLC of 16 logical CPUs (SMT2) and a divisor of
-4, nr_running_avg behaves as follows:
-
-1. Steady load (sample = 10):
-   epoch:   1  2  3  4  5  6  7  8  9 10
-   before:  2  4  5  6  7  7  7  7  7  7  (stuck at 7)
-   after:   3  5  7  8  9 10 10 10 10 10  (converges to 10)
-
-2. Load drops from 10 to 4 at epoch 11 (LLC threshold = 6):
-   epoch:  11 12 13 14 15 16 17 18 19 20
-   before:  7  7  7  7  7  7  7  7  7  7  (never recovers)
-   after:   8  7  6  5  4  4  4  4  4  4  (recovers, settles at 4)
-
-Fixes: deee5e27d5b6 ("sched/cache: Disable cache aware scheduling for processes with high thread counts")
-Signed-off-by: Luo Gengkun <luogengkun@huaweicloud.com>
----
-Hi ChenYu, Zhengyang,
-
-While reviewing this patch, I noticed a remaining edge case with
-nr_running_avg. Even after updating it before exceed_llc_nr(), integer
-truncation in update_avg_scale() can still cause nr_running_avg to get
-stuck above the LLC threshold once a thread burst happens, preventing
-cache-aware scheduling from ever recovering when the load drops.
-
-Here is a follow-up fix on top of this series to round the delta away
-from zero before dividing. Any feedback is appreciated!
+Sorry I missed your earlier v3/v4 mmap series — I'll drop this patch so
+you can carry the fix along with the additional nr_to_write check fix.
 
 Thanks,
-Gengkun
----
- kernel/sched/fair.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 44dbc3a02668..cb751f707cb7 100644
---- a/kernel/sched/fair.c
-+++ b/kernel/sched/fair.c
-@@ -1984,6 +1984,18 @@ static inline void update_avg_scale(u64 *avg, u64 sample)
- 	 * factor of EWMA in update_avg().
- 	 */
- 	divisor = clamp_t(u32, (factor >> 2), 2, 8);
-+
-+	/*
-+	 * Round away from zero, like perf_adjust_period(). Otherwise,
-+	 * small deltas get truncated to zero, leaving the average stuck
-+	 * above the LLC limit when load drops or unable to reach a steady
-+	 * sample.
-+	 */
-+	if (diff >= 0)
-+		diff += divisor - 1;
-+	else
-+		diff -= divisor - 1;
-+
- 	*avg += div64_s64(diff, divisor);
- }
- 
--- 
-2.34.1
+Daolong
 
