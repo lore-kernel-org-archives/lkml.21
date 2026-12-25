@@ -1,97 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798233131;
-	b=hGeHrT6Ze5h84ITS+MfXDTdi+L2OTgur+bVRREy5Pm6a2z0SVmOJ9xor/0jsdcGpKjyZ
-	 GhkAd/2nV1b0dEnV31/SzOYSjoquLinu3GTMWQuwfy1o02nm1Ux1rWTggfN/2iurmZPEM
-	 nOdr6wOoLjp7wQ5R1hwtsp9DhNPrbV2IXtE9dQp1vCvjmKAN96d2TtM6mxWImws6+y7sl
-	 DMVDCdwlfJfowQp5lm5LQV0J2EmS6QhyJaCqf8rtFaBdVJa+h47QKt/rJ5X00PVM3XTOL
-	 FU0H4omPw66sl7w4ZTzaT0+GkMeBXmxG6SDYgeEnAx2l/LU0v3M4CcdraOb00yTWG6w==
+	t=1798233225;
+	b=Tb3944vvizcAo5FbKJDvIj30VnJy3nK3Q01O+PwPAZ6fJQsN+OYDDYsHoMLelKFuLHJS
+	 SfNBFiODNXdoMeSvOodouHvLziHQMJCrPxFL4WaYK4RCaieGR6CoSo2byb7FB/N28RuTN
+	 8aFzNvaqoor7YJ18Ht1o4zX3juoyShM8lcffYeGbQ96qB8lWB5buv4TM8DN+hRtVIDaZu
+	 dkH92xrw8BZQI8SkceGN84eeGpnNvEFhLkXjo1NagJFG4Bc5/gvkVY6FR35vuubCTftua
+	 kbpFyqeGxE49k3biEWxORM/ow17NpaUnBCn5cneDibOXVmOF29BBHBciycVDqLXVngA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798233131;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=e/3n4fO/HiaNXOyRnd2i1Dttiol1glM+qx4GOMHtOb8=;
-	b=kJujr1bYUnqzoLz/kECiCNbRxPRBscexwFqw3o19OYHy9pAoKoHNq46gC79xzV2KvKfa
-	 xX9pimoePxpuBsOcib1Xl2Xq1rqfqv1Ryf9EoxlZsCWyDvA42c7pdK2dY2WJzKQlnc4p7
-	 aDIkUD1hFt0hRpuWyYcqeWHgfNDhWDi7DhSTQDvs6HQV2TR4m4zgAYP0SDAmgdkZtiCPJ
-	 kQ0j0qZA2XyVacsvhlsAhWOioZCV53jCGGLqNfG4SwgNPQD13Jz2FPttEFY/D7PSxz1Zi
-	 9BlMEKCzeZlRLCy62vyLrSe6fAUo6xL3hTj+NMVPKcxnd1vd45n3G4vV/t2aavTTtbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798233225;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-META:X-MBO-RS-ID;
+	bh=MNSq4TzRUtm2kqvkLfkrYyEo5qKeOHUAsakNd0d8b+I=;
+	b=QsaCysp6Ln+9kGYvj8CWCwF80XixUKjpVPmer4KyWQrFXMX944FH6pN8ukRz2d0eKtQb
+	 3S+WwXYvDkj7CfFj0fZkAsAA5BPQLJ/39eRgAER10pIfir0vBSqm3vqMDRcLzZB8f7r0l
+	 wDRs5oPhCQLXlAw1BU2JjMdOxQuQ2DZ66cVlNUfqmyFoi7xAMyVKZEKUKfhnMluKInUK1
+	 gtRCwMyp6DUMC8hjOm+1hnJVZLukUU8xNGED02+C8aNkNBGSwLfDbo1W2dJYaovzu/CLx
+	 CC+qfZ68541DmUgIoOGZEsZBchiN7eWuOkH1cSMJ6cXXm/V4R5lh0z7z3TaDTyRsEdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=Oxddqv2s;
-	arc=none smtp.remote-ip=209.85.160.180
-Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=MGnJ8Fgz;
+	arc=none smtp.remote-ip=80.241.56.161
+Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2D62606A31F
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 21:12:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2D62606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95DB5606A31A;
+	Fri, 25 Dec 2026 21:13:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95DB5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=Oxddqv2s
-Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-56074c14164so42578551cf.0
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 13:12:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1798233130; x=1798837930; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=e/3n4fO/HiaNXOyRnd2i1Dttiol1glM+qx4GOMHtOb8=;
-        b=Oxddqv2sdmO0hlRuoAeo86YwbjFW8W8M/JU4vaMhi6gS8kb12Wn3CPwO4trV9qMg36
-         mcZUVz6EwwUOVujqHDaO/2joMPE7YM1v+lM1Hg7PQ0cs6qCNfTKHH17Rzjyf7/FgrnpE
-         frRgUMhSyRjnL4uAzGHtlKhVR+QGviMPY3hErLpkVxdnS5Uvv0xaskUIPkEM1VfYS4gq
-         5cIGCf40NzxTXJq7nR7I3RVqMost2drlz8OeCgf/nKV6Ce7T6C0KxldXOYmP3h6IDt9z
-         GCbsT3OFAoJoPWXL/7zuLUpSy/v4LB/mQWaumN2qw/WYGcV2jVPUf1C+YsuIvp9Fi6oa
-         ZJ8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798233130; x=1798837930;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e/3n4fO/HiaNXOyRnd2i1Dttiol1glM+qx4GOMHtOb8=;
-        b=No6sNApAkjT5WWbfaAoRc+/ney7gUiK/hRgDgM2wtVTjw6z0UxQuHa/I3hpRqXj6OP
-         GwvVfQ/orpZQQ/1FkKIc8A9VuVKpqUICWpaI4ffgb1VOOOEJA65mHMnrnVBCGJnBvUVD
-         5PbRTTTXEUI3tVjFbQa13owcMsZ7CMK3ojht1sT6ugqyM6GHGHK9BwVpDjg67vE72k9a
-         VssuSMOs1vZZATTozv3spWfMdCxiosHcZ/qN82DSe0SmR5aUaBX1kpWEJ3whWdF9Wyuj
-         taky94Grs4pggix6s2jcGoecdKXccFutAl/tBQakjPN/QJWAMASNYocSlSmThtDNWBco
-         Hexg==
-X-Forwarded-Encrypted: i=1; AL+hErHi+Y8MPJDF2M5rJ2vcasp0CFLQ0vAMhMGOuV+4M0LEUJAhysyLoKO7nyQS9QcjJJK++mVmp8pUPPQXBsw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFbdGmCMv7y3+7MTyzP2l0xzeoytZz1d5oOG3nzCw9WU5FizbbC
-	W21UJBW4BP1clPR35OC9fMYtBvMv0bUNuY9S+OlWrSnFEnt5WrPtuUjdn2xRqYxWoQ==
-X-Gm-Gg: AZFdTZfe8AZpC1aeUrjMKNmxTT5ER5gXQQyUqsoO9oqlwMOQFV5eGwcC9TxKI0U0P7D
-	4lb/jorKDhhyV/M6mOlTAAPeH8eqWQtHuN6cm8oiAQNQri6edHyhbs8cmqzAfyd4PHPLNNtn+/E
-	OFdPZp5qyolsx3hZpE/ZjVTgCEGyw6/bP8cXxbiGMlWDvhJLDCaQ95ZhyFR3Dj6//E0CRiVbqY7
-	GUSzBzLYWlTWA6n/FHRApN5DxWm6Zj1u6o9/pR4cmvy8vifcCymEffuFvHS0J0PwpxL/ISHW/t2
-	dWGrac2Q86Tun4vkkRxSGlz41ibD9i1Vb1h5/3j2ojj3GfozQViclJaU5yOcJ2oKc1xl+Hjz8jR
-	1BlJrtPt1RteEDFAc5QnHh9BkQu7UiEkeN5hsm3ju6DSFtj9+fuQbBB01fB9oNEGD7IjAJPk/JY
-	5Yf9Lc54LoidXo4b6bZF35l59RZ9Ioh3kjcFwWepnfntStGySEI/HY5AowOYFr3+Fii8OfoM/zK
-	9roVJ0xtGOYwwOAmVGdrYbG0k+2+PK2OrIlpE6tgq7J8vAjUfGq89192Vw/VmSor3NB2RtKG1r2
-	SQuCCkBL26jhckpodVmrTDSK6+hZJ4GmDZX3sFEnkEJXofy0mAQ=
-X-Received: by 2002:a05:622b:289:20b0:55f:c7e8:6b62 with SMTP id d75a77b69052e-5608f4a6046mr176922531cf.73.1798233129862;
-        Fri, 25 Dec 2026 13:12:09 -0800 (PST)
-Received: from rowland.harvard.edu ([2601:19b:d00:161a::83b6])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a698462sm174102671cf.29.2026.12.25.13.12.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 13:12:08 -0800 (PST)
-Date: Fri, 25 Dec 2026 16:12:05 -0500
-From: "stern@rowland.harvard.edu" <stern@rowland.harvard.edu>
-To: Daniel Owens <dowens@arescorporation.com>
-Cc: "gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>,
-	"mdharm-usb@one-eyed-alien.net" <mdharm-usb@one-eyed-alien.net>,
-	"usb-storage@lists.one-eyed-alien.net" <usb-storage@lists.one-eyed-alien.net>,
-	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] usb: storage: add timeout budgets to alauda and freecom
- status polling
-Message-ID: <97e6b8f9-aa73-4baa-a909-88480f25af0c@rowland.harvard.edu>
-References: <PH1P110MB1363D29B82C1F2EBAD07F87DDA25A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=MGnJ8Fgz
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jwz444WmKzKnSx;
+	Fri, 25 Dec 2026 22:13:40 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1798233220;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=MNSq4TzRUtm2kqvkLfkrYyEo5qKeOHUAsakNd0d8b+I=;
+	b=MGnJ8FgzZKLURd1H9QfBUd2VsAOLuAG4Tr3j8FoAUISqZ/Rn3k7KdZ4EATVUIL/raiHEvu
+	DkEfVUPb075gyFdgxUPSwypyArmQh4v8qrO4J/UjsJwDTfLK1AFceh37N7Km/DIVps/gHY
+	dryqI7HJSVVbZ7vE7hEDCR0swbG6woJcTBqmpZLjgdFLQABG8PWGSCra5PlSrrayh4NYYK
+	FEQSgdWp6sTSjMOl8mP4913FXAWV2h1Dw4BMzFF00SFQmOcGjD3gHaLzthfGXwMIswOMz4
+	gctKh72zWprirNx7T7CupM8PmVSto9zKKHzFmNVuPiXVhvkiLF6He/eWcUJJ+w==
+Message-ID: <ce7aee95-474a-4c9c-ac25-b2dd2ee7c561@mailbox.org>
+Date: Fri, 25 Dec 2026 22:13:34 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,116 +62,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <PH1P110MB1363D29B82C1F2EBAD07F87DDA25A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] PCI: dwc: rcar-gen4: Replace pe_rst GPIO PERST with
+ GPIO reset aux driver
+To: Manivannan Sadhasivam <mani@kernel.org>, Koichiro Den <den@valinux.co.jp>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ linux-pci@vger.kernel.org, Bartosz Golaszewski <brgl@kernel.org>,
+ =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+ Alex Elder <elder@riscstar.com>, Arnd Bergmann <arnd@arndb.de>,
+ Bjorn Helgaas <bhelgaas@google.com>, Frank Li <Frank.Li@nxp.com>,
+ Geert Uytterhoeven <geert+renesas@glider.be>,
+ Jingoo Han <jingoohan1@gmail.com>, Lorenzo Pieralisi
+ <lpieralisi@kernel.org>, Magnus Damm <magnus.damm@gmail.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Randolph Lin <randolph@andestech.com>, Rob Herring <robh@kernel.org>,
+ Sherry Sun <sherry.sun@nxp.com>, Siddharth Vadapalli <s-vadapalli@ti.com>,
+ Vidya Sagar <vidyas@nvidia.com>, Vincent Guittot
+ <vincent.guittot@linaro.org>, Wilfred Mallawa <wilfred.mallawa@wdc.com>,
+ Xincheng Zhang <zhangxincheng@ultrarisc.com>,
+ Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+ linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org
+References: <20261028172133.20903-1-marek.vasut+renesas@mailbox.org>
+ <18b4e960-caa1-48b0-a5aa-f3585274787d@mailbox.org>
+ <auNPg8kAs2_O2_9R@ashevche-desk.local>
+ <d71a988a-988e-4769-8966-0ca54eb00528@mailbox.org> <aywDS90g-zKpmVJW@z790sl>
+ <ay0djXYytu6WOlRw@debian>
+Content-Language: en-US
+From: Marek Vasut <marek.vasut@mailbox.org>
+In-Reply-To: <ay0djXYytu6WOlRw@debian>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-MBO-RS-META: 9hnoboh58jk1quhmihadk3m6dhk5yxm1
+X-MBO-RS-ID: 8cd05e0d2ea61bdb1d6
 
-On Fri, Dec 25, 2026 at 07:11:13PM +0000, Daniel Owens wrote:
-> alauda_init_media() in drivers/usb/storage/alauda.c and
-> freecom_transport() in drivers/usb/storage/freecom.c poll a
-> device-supplied status byte inside an unbounded msleep() loop with no
-> retry limit or timeout budget.
-
-These two different fixes should be submitted as two different patches.
-
-> A malicious or malfunctioning USB device that holds the busy/not-ready
-> status bit set indefinitely pins the usb-storage control thread in
-> TASK_UNINTERRUPTIBLE (D) state for the lifetime of the attachment,
-> stalling the SCSI queue and triggering hung-task warnings or panics.
-
-Have you tested this and observed it happening?
-
-> Bound alauda_init_media() with a 5-second jiffies deadline and bound
-> freecom_transport() with the SCSI request's own timeout budget, returning
-> USB_STOR_TRANSPORT_ERROR if the deadline expires.
+On 12/24/26 2:27 PM, Manivannan Sadhasivam wrote:
+> On Thu, Dec 24, 2026 at 02:40:58AM +0900, Koichiro Den wrote:
+>> On Thu, Oct 29, 2026 at 05:19:35PM +0100, Marek Vasut wrote:
+>>> On 10/29/26 2:52 PM, Andy Shevchenko wrote:
+>>>> On Wed, Oct 28, 2026 at 06:27:36PM +0100, Marek Vasut wrote:
+>>>>> On 10/28/26 6:21 PM, Marek Vasut wrote:
+>>>>
+>>>> [...]
+>>>>
+>>>>> Bartosz, alternatively, I wonder if there is any way to request the
+>>>>> reset-gpios as reset controller reset here already. That might be even
+>>>>> cleaner, but I don't think there is anything like
+>>>>> devm_reset_control_bulk_get_optional_exclusive_and_also_request_the_gpio_reset()
+>>>>> or devm_reset_control_get_optional_exclusive_gpio_reset() . Maybe something
+>>>>> like that could be added to the reset subsystem instead ?
+>>>>
+>>>> It's already there, if I'm not mistaken, one describes reset-gpios in DT,
+>>>> and reset-gpio driver takes care of this.
+>>> That part works fine, but please see the DT snippets in the patch, I have
+>>> both resets/reset-names and reset-gpios DT properties in the same DT node.
+>>> That is why I need this crutch.
+>>
+>> Hi Marek,
+>>
+>> I just wonder if it would also make sense at this point to move 'reset-gpios' to
+>> the Root Port node in R-Car Gen4 DTs, following 1af156149d9a. With PERST# as the
+>> only reset described in the Root Port node, I think the "crutch" would no longer
+>> be necessary.
+>> We would need to fall back to the host bridge GPIO for old DTs (somewhat similar
+>> to 250eea5c06f5?), but we could still drop dw_pcie::pe_rst in favor of something
+>> like rcar_gen4_pcie::legacy_perst_gpio.
+>> Please correct me if I'm missing something.
+>>
 > 
-> Reported by Daniel Owens of ARES, Ron Edgerson of Amtrust, Cory Dunn
-> of Citizens Bank, Logan Coulson of RSM
-> 
-> Cc: stable@vger.kernel.org
-> Reported-by: Daniel Owens <dowens@arescorporation.com>
-> Signed-off-by: Daniel Owens <dowens@arescorporation.com>
-> ---
-> 
-> 
-> diff --git a/drivers/usb/storage/alauda.c b/drivers/usb/storage/alauda.c
-> --- a/drivers/usb/storage/alauda.c
-> +++ b/drivers/usb/storage/alauda.c
-> @@ -377,16 +377,31 @@
->  }
->  
->  /*
-> + * Wall-clock budget for waiting on the media-ready bit. Reporting ready is
-> + * a short hardware operation, so this is generous for a working reader and
-> + * stops one that never reports ready from polling for the lifetime of the
-> + * command.
-> + */
-> +#define ALAUDA_READY_TIMEOUT_MS		5000
-> +
-> +/*
->   * Examines the media and deduces capacity, etc.
->   */
->  static int alauda_init_media(struct us_data *us)
->  {
-> +	unsigned long deadline = jiffies +
-> +			msecs_to_jiffies(ALAUDA_READY_TIMEOUT_MS);
->  	unsigned char *data = us->iobuf;
->  	int ready = 0;
->  	const struct alauda_card_info *media_info;
->  	unsigned int num_zones;
->  
->  	while (ready == 0) {
-> +		if (time_after(jiffies, deadline)) {
-> +			usb_stor_dbg(us, "Media never became ready\n");
-> +			return USB_STOR_TRANSPORT_ERROR;
-> +		}
-> +
->  		msleep(20);
->  
->  		if (alauda_get_media_status(us, data) != USB_STOR_XFER_GOOD)
+> +1 for switching to Root Port binding.
+Don't we have to support older DTs ? I think we cannot get rid of that 
+crutch.
 
-alauda_get_media_status() calls usb_stor_ctrl_transport(), which does 
-not have a timeout.  What happens if that call lasts a very long time?
-
-> diff --git a/drivers/usb/storage/freecom.c b/drivers/usb/storage/freecom.c
-> --- a/drivers/usb/storage/freecom.c
-> +++ b/drivers/usb/storage/freecom.c
-> @@ -226,6 +226,7 @@
->  	int result;
->  	unsigned int partial;
->  	int length;
-> +	unsigned long deadline = jiffies + scsi_cmd_to_rq(srb)->timeout;
->  
->  	fcb = (struct freecom_cb_wrap *) us->iobuf;
->  	fst = (struct freecom_status *) us->iobuf;
-> @@ -276,10 +277,21 @@
->  	 * command that only waits for the interrupt and then sends status,
->  	 * without having to send a new ATAPI command to the device.
->  	 *
-> +	 * Re-reading the status is therefore how a legitimately long command
-> +	 * is waited out, so the only safe bound on it is the command's own
-> +	 * SCSI timeout: once that has passed the error handler is going to
-> +	 * abort the command anyway, while a bridge that never clears
-> +	 * FCM_STATUS_BUSY would otherwise keep this thread polling forever.
-> +	 *
-
-I don't get the point of this comment.  What is it trying to say?  That 
-the deadline value should be computed using the SCSI timeout?  If that's 
-the case, why isn't this comment placed where the deadline is computed?
-
->  	 * NOTE: There is some indication that a data transfer after a timeout
->  	 * may not work, but that is a condition that should never happen.
->  	 */
->  	while (fst->Status & FCM_STATUS_BUSY) {
-> +		if (time_after(jiffies, deadline)) {
-> +			usb_stor_dbg(us, "Bridge still BUSY, giving up\n");
-> +			return USB_STOR_TRANSPORT_ERROR;
-> +		}
-> +
->  		usb_stor_dbg(us, "20 second USB/ATAPI bridge TIMEOUT occurred!\n");
->  		usb_stor_dbg(us, "fst->Status is %x\n", fst->Status);
-
-Doesn't the regular SCSI command timeout handle this already?  What 
-additional benefit is there in checking against this deadline?
-
-Alan Stern
+(sorry for my slow reply, I am still flooded by emails)
