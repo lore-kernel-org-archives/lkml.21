@@ -1,62 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798234337;
-	b=U2g6LueflOEfnVJMpXpnL1mSYU/KTf/N0JdbxDnq2gt78lX2lq8ogWSlNj/RhWW7AiY0
-	 oyJZSMrw4YU4fXaJJsVsakhjd4VmMMI5e5yf2rrTAky3DuDX2lbQIlDtrL4uIF6WZHbi5
-	 8vt2VzU9wmhd6nkuBlhKz8IUhOLwv6XPHoepACaQwLrPNFdAgL7rOkhHdvL6+PLeZJ3Aq
-	 XVGUr+oAMUt6u/EYP3MTASykJDCmLTY6cCmRPNyzqHad2K+2KheujEOeg5Sl32HtFogXp
-	 wuUy7BxC0aD6L0+IRhNqdKxTc9H/jT8iZu3NgyhxbNWb3AhuAH4gvJ0CwsQ7//cbSBQ==
+	b=Bd5nlTJs/Pj4jZB//jqk1q7Y9FSmYPB9VJJHZTHO6dxKe/l2gPB7/QgTJn6Ou/3UC+Mn
+	 d5YVdgyVSazWZ4SMV/D/WmbloCnMwSTaa77cIAK7lcnGhUpLj0aJmRsiV6et8vh9xwlV0
+	 48S3+rrYLwsqbMuaj6Ixkn9fVppUgg+2IHtxxN4qsP9j2efIGclCX+broXwNliIAKScSR
+	 IoPcHUs9KtI7oyZhfB0IUSJhmVSQIPjfttRq1SCmecKogrHjjAaFmflFPP8ZK0anMZ9Aw
+	 XCWxnslz0rE3OC2Ln7/Fud2+pd6brsceugDDkU/LyWHS+NUIgyWGEtGvUyjZp4eO/GQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798234337;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
-	 Date:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=1rGEhrlrlpmaYLNmh+tTzg350IBcWnMWjB4LEsS6Xy4=;
-	b=EF6WpRg3dDV29AcwD0GPMw+49hUhhUjY+oYVNkUuTiXCl1fGii3QK3e/i8LV2GJkUXdz
-	 jer2Nj9GLiDeOT+lxagfoNYdDNJhG+vy6fl1YeOyofEz1TR0zZBhmYywuWUfy0xDZg5Rv
-	 KP2TyctVA8lWyMSrjDMCHqly04SOcF8LmIVd2YL/CqOWv1wUjT16b70jCOlLI+eXJ8mtv
-	 zp3TvYzd3tnw4IXrYog8C2XvRDugYYDL8ZYqpbksvInuusSGCbZBssjyYNcOl4PQLtczg
-	 Wccx9JubosXvmtH00U/cCnZ/pgbuwXpkrBgZdM2PV0xbjCpR3xHL0yv0iwb4o1qsT4g==
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ds4/rlXArMunv+Rz0jJM8f4MJXxwjXZH+XVuBHlqYnA=;
+	b=F5JSkIIpUCpuqv2Uo8qMNvMtUUv+dcigxiKKYoiGTSdV/D4UyNLPNl0TojSD9Qbkho9w
+	 Pcwrm6PzxS3Z/+tGxFHzZ+BJzGi2gq8WnQYhK8JTkMGpCXI4xqd3WgsmllOdXPKQ236hu
+	 cbOUrHO9pjZ8LEkdfypJpx/XT83mK//kXO9YTbqN1eHEXHjnxM0sRAJAjZdc1O0hwugPG
+	 WNXKaCKUBhoob+adhbwlT5ywkzR1zo5mRp8Gzknr/iLatyc4rVI2WqCRpdaw5E0rBWJTu
+	 Y+E86R81y5thaRsY88DolFfLN8XL3oX8+fMjX0c4sMgJdeBHzhAjddq7mmkCIeJcgbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b="d/4Y0Q2S";
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9A932606A68C;
-	Fri, 25 Dec 2026 21:32:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A932606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0d0kFLe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0F05606A323;
+	Fri, 25 Dec 2026 21:32:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=d/4Y0Q2S
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id BB463C9336; Sat, 26 Dec 2026 06:32:15 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798234335;
-	bh=73fSN2VoLnWwstZ84Bxw/KLHxw2TKKq4OfbpD04lnY0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=d/4Y0Q2SLV8bTf7WZhha5a/QZTUUi/cT7j/U6Nqj0KBn4gjFLz5MjU5xr9IucpjzC
-	 d8MDGBHZxGxoUdMdndtbofdEm7HRKjH/z/bdIqB4tZxm4RqTCOFCcMTJLlfA+ro+Wo
-	 RHbWiGZl5QlIDgLQKDWJHwhsMSc2kgJd4b3+emgH/h/68iiFMB/MgQt8mlW1pvakN3
-	 abQgg4hMSoxKTKnuzgnQh1tN9sgVKULfi55r0JBMBBENfYl4z64lX0rMfil2LtPXeP
-	 xXX4GeaKYNHMCw/6/YOMJa1MzllWDeDP5KLN6Y+WlltnLabGeJX4IgpGbq8v17tALp
-	 13aQezWKc1y4w==
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>
-Cc: Jan Kara <jack@suse.cz>,
-	Ali Ahmet Memis <ali@iusegentoo.com>,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH v3 6/6] ufs: leave fs_clean of a 44bsd filesystem at 0 after an error
-Message-ID: <20261226-ufs-suj-6-v3@snowrabbit.org>
-Date: Sat, 26 Dec 2026 06:21:22 +0900
-In-Reply-To: <20261226-ufs-suj-0-v3@snowrabbit.org>
-References: <20261127-ufs-suj-0-v1@snowrabbit.org>
-	<20261223-ufs-suj-0-v2@snowrabbit.org>
-	<20261226-ufs-suj-0-v3@snowrabbit.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0d0kFLe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F1C71F000E7;
+	Fri, 25 Dec 2026 21:32:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798234337;
+	bh=ds4/rlXArMunv+Rz0jJM8f4MJXxwjXZH+XVuBHlqYnA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=e0d0kFLeZ8Je1DgbigWX36s5s5F2ogyKVDJtMGuQs6/RIo409rqXwIU2GRLd+g3JI
+	 GSRAB3P05VAYaX/W4tWY4YPtcRN13A7ZnmeKAwuGr06rK6piEXwoefbuOBqWaqzWOK
+	 419bRtJzyd2sK+tNvba+M2/TzLvQ+wKKuVtl/vR2RXsQJjGnk35ChULPm+PHKRnf2U
+	 n1JkupEIvNSfETJ403PKoi01mIZeC/G48BLDVptONzLeNNBVbOpD8utXsiBVqX2X+u
+	 586mRdva6cyPuM4cJzEVpCIGRdr7dhZwGZVMQnZEphnE8R7TGT0hPwK27xYPR5kcx3
+	 PlbqojnVtCEtg==
+Date: Fri, 25 Dec 2026 22:32:13 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Aaro Koskinen <aaro.koskinen@iki.fi>, linux-i2c@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] dt-bindings: i2c: i2c-cbus-gpio: Convert to DT schema
+Message-ID: <ay7gzOT9XeRRsyKb@zenone.zhora.eu>
+References: <20261210110104.552414-1-ankitkhushwaha.linux@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,48 +59,18 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+In-Reply-To: <20261210110104.552414-1-ankitkhushwaha.linux@gmail.com>
 
-ufs_error() and ufs_panic() set fs_clean to 0xff.  That is a Solaris
-value.  The kernel and fsck of FreeBSD test fs_clean for 0, and those of
-NetBSD test its lowest bit, so that they take it for clean.
+Hi Ankit,
 
-Leave it at 0.  With an image whose fragments are marked free, removing
-the files gives the error, and fs_clean is 0 then and after the unmount;
-it was 255.
+On Thu, Dec 10, 2026 at 04:31:04PM +0530, Ankit Khushwaha wrote:
+> Convert the Nokia CBUS GPIO controller bindings from legacy text
+> format to modern dt-schema (YAML).
+> 
+> Signed-off-by: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
 
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
----
-v3: in ufs_set_bad() of the second patch.  FreeBSD's fsck does it too.
-v2: unchanged.
+pushed to i2c/i2c-2.
 
- fs/ufs/super.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/fs/ufs/super.c b/fs/ufs/super.c
-index f56901777..3c8040dcd 100644
---- a/fs/ufs/super.c
-+++ b/fs/ufs/super.c
-@@ -277,11 +277,18 @@ static void ufs_set_bad(struct super_block *sb)
- {
- 	struct ufs_sb_info *sbi = UFS_SB(sb);
- 	struct ufs_super_block_first *usb1 = ubh_get_usb_first(sbi->s_uspi);
-+	__s8 bad = UFS_FSBAD;
- 
- 	if (sb_rdonly(sb) || !sb_set_emergency_ro(sb))
- 		return;
-+	/*
-+	 * FreeBSD and NetBSD have no such value.  Their kernels and fsck test
-+	 * a bit or compare with 0, and would take UFS_FSBAD for clean.
-+	 */
-+	if ((sbi->s_flags & UFS_ST_MASK) == UFS_ST_44BSD)
-+		bad = UFS_FSACTIVE;
- 	spin_lock(&sbi->s_clean_lock);
--	usb1->fs_clean = UFS_FSBAD;
-+	usb1->fs_clean = bad;
- 	spin_unlock(&sbi->s_clean_lock);
- 	ubh_mark_buffer_dirty(USPI_UBH(sbi->s_uspi));
- }
--- 
-2.54.0 (Apple Git-157)
-
+Thanks,
+Andi
