@@ -1,92 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798224240;
-	b=WBlNqxXlsdgjZ0Unn31bP3jSEnJzDz2ouRKyvGWoKWsNIBFe9n1dGom4xmU2XXYkRRPJ
-	 H/oTQFmFKc2zfjoCjRr30vItxVyaqNbzgw0tOcexH0DbDI/riqcjgwsESnEISQVaWr171
-	 9Yb0EqnOre1Ym3sLn3m678jF4w2LKyHWSoNduT+3bTyNy3tAuIGYJmI3BTH97Hh4V+xg2
-	 lFJjtvWm1mKbJJHEvNEFtEV+K1sT8oIUhtbKQuwOr0xaAkiUUs2W03Ehr9kYCty6tS696
-	 qkbqhFpI3Q2aRJKY8KB5grFT+AdOX2ux1fiwkSwHDMkMEEA29Fb5z4UipKmplk6QYnQ==
+	t=1798224446;
+	b=RLpPruaW+L1z6s7pQrslkZ25vf8qSvPqPNxMOinm2yVXyO4nJxbwClZUIoi2e+zndATn
+	 kCDiCha0fS+r+AFvK80vpQb/9nWFlLOpyCA2t34+bTduvUWIgcQvvFkX7F2tXuvOGs2Cx
+	 Jw6RZZ4+0G2vkn6z3rx9o+3K/5AA7r9KnwX5Emh+cl8wjjbGCJyYk1siIe4BcvezV54KJ
+	 u1wWCdJbF3+rQtgyqPk1a+/WUPpZoSEJ7APb9HFQa+NHfWE6GfxlkyECzflYNjql55im6
+	 owsaWq0cXBQ8o55F2lBLXWFlFHpCtkNs3LQATTNniSM61EKReXfkyWbVd/FQwd8IslQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798224240;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=VYKnZACxHRb50tP/QUWJFogAKozDktQYfLDbkOSvznA=;
-	b=b9r+PxOIToFLpnnFzxJqWe9UtkWmaLNPTmnIQb3NcZXh7PEh6+1RXbh7gq/Rj1tDOjT/
-	 cOsJ2i953V8jGUIXBBJsAxn0JxYDQ+ykVLMCHZdqFfdfm8tQ5DZakZhy+tmsCN6yWGRAk
-	 C39N4qtR9SJWhPZrpT0CIOScZADlJ+X17EGQb8Dvf4vszpDQV+uc1FKsd0CbscdPs1pzY
-	 lUgBrQvxovHaA0VYxbYtrGwGBAwG/kAsfqf4r9oJQ9pb91z2bXUsccF83lOygx796r8wM
-	 LBVVoiuc1XI0bOCmvLpZBPoUqeJg1OkFM3IZqjWpkRDG4fkBxK/yNPAV7xZ9Ifuio5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798224446;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
+	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=V2lllWP4hzJhchtmdjpLBS6Y4nBmj4mtv3GNZfsA/qw=;
+	b=eT6MVrbWW+oTDmnXvRk8iHdtWhDOvNNutNfoUGqUAy+cAfKuT04hwoFRkNK+KeC+Trdq
+	 +ogBSjVkGHp+b6xlXOb1K5cEUphrSZhl2mPqRXiAxe6e2u9cV2WlkJ0HNj9bslTs3iwAn
+	 z4o3ZUGnoHHc4BedywLt6BxhVwjObCjdVD2UNUlqhBhPFwGtHKq+M4sEXrxaZHg3NIvD+
+	 wPowjX1zTBh614NEoMDmGh6aINLh/jIKB2uicOIX8n1z1E+CK7bSCUbeGJ7EO1p+08gwg
+	 EU775dE/WrWyE68uHgzfE1+WXbOo6rWoPoUH8PjxDCqrRgWpmzHoUwTbr9kbSgFO3kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eS1yuMGa;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b="veJYqD8/";
+	arc=none smtp.remote-ip=212.227.17.11
+Received: from mout.web.de (mout.web.de [212.227.17.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 913D5606A32C;
-	Fri, 25 Dec 2026 18:43:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 913D5606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FC0A606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 18:47:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FC0A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eS1yuMGa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798224240; x=1829760240;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=VYKnZACxHRb50tP/QUWJFogAKozDktQYfLDbkOSvznA=;
-  b=eS1yuMGaKu1qgSFmSjVRE7xDHkXd1ZQhZ2xdPXb9UJ0TxgoRdTrwrU3d
-   sZ/e6ZD0jmiNTEytFv1wP9e0NlXZVlCE6YASSQVYQ198HCMRbJGvoWHxL
-   CsLTGUZGeAr+zlf4/yPYS1ModoZF7GX4kv7CyETDUyHFo2DfDi3AZofF5
-   H3cDdOYbKXTU9eBfDZwG6EKvP2vmlXnX4LaHiReQCtJpKU4y4IBOm48SW
-   0LsebcUKZUSl+4MCFllsHe/7Q5XA9lIsPP7MB5yWOKhNx0+G7eC/29MyA
-   cE5nX1c8GS6hiBravjqTWMya2QWuNL0GcBGZptViciPqgPEh0tLgkBDz2
-   w==;
-X-CSE-ConnectionGUID: GRu6eznoTHCRLNc2nE02sw==
-X-CSE-MsgGUID: hAB+BaFsR7SGPMZhPIGTXA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7259272"
-X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
-   d="scan'208";a="7259272"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 10:44:00 -0800
-X-CSE-ConnectionGUID: RUpbMYRnSfGI0Y14onLSAw==
-X-CSE-MsgGUID: fEx3cS5vRr2UqrhGTIeRjg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
-   d="scan'208";a="19840259"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa002.jf.intel.com with ESMTP; 25 Dec 2026 10:43:55 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xhAGe-000000002YR-2D8n;
-	Fri, 25 Dec 2026 18:43:52 +0000
-Date: Fri, 25 Dec 2026 19:43:42 +0100
-From: kernel test robot <lkp@intel.com>
-To: Cheng Li <cheng.li@amlogic.com>, Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: oe-kbuild-all@lists.linux.dev, linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, Cheng Li <cheng.li@amlogic.com>
-Subject: Re: [PATCH 4/6] drm/meson: cvbs: switch to PHY consumer API
-Message-ID: <20261225193234.dEWXXS03-lkp@intel.com>
-References: <20261225-cvbs-community-v1-4-d672929ce26f@amlogic.com>
+	dkim=pass (2048-bit key, unprotected) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=veJYqD8/
+DKIM2-Signature:  i=1; m=1; t=1798224443;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=web.de;
+ s=s29768273:rsa-sha256:Z8m6pTQLOPwOMiwr+8h64JDOKIrD
+   2H8/QbfhjZdCsJFJ3lrPa3eG6euUraErDxbqv4cEwZqH450pTRIYYdvOgUerl9gJBM+NQeCW6Dm
+   BAmswmnyKnWs0Ou2XILz9lcNPTNG6S6NtIqo18/eBybHAZOHRTyG5YZBiQ+MVXfjk5b6XPl2yVV
+   NRl2r6IxRHxZZbQeoV/1AKE3ZnhV/VDQYSj7YDLhbiYQwNlaa9mYVPn38kqoPPySlF0XUwwGgzY
+   DXSPPtg1s/7uEodFftxp2OFITWWUqDKAtmJ6MFH65iAeKioPgchmhQz4y/nRM9twD2JM/RCggNU
+   lr7l9toljtf6rA==;
+Message-Instance:  m=1;
+ h=sha256:
+   yhLaPcJlNYA92bj9aZLZjZUf15BD02bUihji3TJrHpo=:
+   ICSqk3isw2+A5U64gcpPiWoiv3dXyJG2eDUGZwfmm+M=,
+  sha512:
+   lD4DPaE5kircQz6RryNLTofd5deKtFWX6hxHB1z76IEIz+Djst9pxGkgVzeoR2meHeLPx5NcNbajgyNN9r9d7A==:
+   K/iS/TAcenLq6Iq/SY0pqwsx8H8cdaXaIh/PX3pR9SmUu0TMQZttBjzzfOoIcS6pSXHpCNSyYnCvQwz5nnyn4w==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1798224443; x=1798829243; i=markus.elfring@web.de;
+	bh=V2lllWP4hzJhchtmdjpLBS6Y4nBmj4mtv3GNZfsA/qw=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=veJYqD8/jiL9d287H+rm9odgFqRq56N2CC15k69Ao4RIwAlKlH5sgYvBw6tMSfEH
+	 p/1KVg7uNKUxJ5WkgZVabbnCmdndR4EkQn+qqdZ+tLp+xE4aN+Zm4XkfkRl18SyGj
+	 ZFy7x501a6eD2lO3LsZEySNcSJJc8T7CT/qDw2SAjaSldl/kcoHhktDKKYEVykMWh
+	 sSZrL30vSR0cijKayo8Kau6TWPX9Bi0GuBTwWXPX6LIbMpx0xoOGrWLOHt8rr9zr0
+	 G+H3XRjELWlh0h4kGIBYaTPMSF9t+ohGk7mtc6XZxuL9Q1pIuap0GJMrg7dEWcH0w
+	 ktd6Ji1SofGFtKlOog==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb105
+ [213.165.67.124]) with ESMTPSA (Nemesis) id 1MIc7b-1xbtWB3rYz-00CUo1; Fri, 25
+ Dec 2026 19:47:22 +0100
+Message-ID: <fd86f2ad-9a50-42c0-ae88-b9e292111a43@web.de>
+Date: Fri, 25 Dec 2026 19:47:21 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,58 +79,151 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261225-cvbs-community-v1-4-d672929ce26f@amlogic.com>
+User-Agent: Mozilla Thunderbird
+To: Bin Luo <luob87709@gmail.com>, linux-media@vger.kernel.org,
+ "Daniel W. S. Almeida" <dwlsalmeida@gmail.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: stable@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
+References: <20261225041113.392-1-luob87709@gmail.com>
+Subject: Re: [PATCH] media: vidtv: fix teardown order and feed_lock lifecycle
+ in vidtv_bridge_remove()
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <20261225041113.392-1-luob87709@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:l9hyMqrdJoFY8Wyo0b5oQ9QsVWiqiSV2H4sF5SWLyQaOqccY1Nn
+ nXEJIhQ3qIXgly0V5DdcE/xd3qF3iju8Bq/qHBo/YWs9G+j4ixmGOOUqIleTyyEfYstTR0L
+ Tppx8Z5Ldd+gz6XE73l+MFW2F6KGSZcSU1GwhKMp4c8ClUXLHIhZH0G0O0Q8chSaKvnY5uS
+ 5g6tyTHkUQ401BXzSOgyA==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:30Pq8o7K15g=;EQv9RLl/y/C+GDBKi8Nr69kq4VL
+ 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
+ NsRAe2XBSk6WN9p
 
-Hi Cheng,
+=E2=80=A6
+> +++ b/drivers/media/test-drivers/vidtv/vidtv_bridge.c
+=E2=80=A6
+> @@ -613,14 +614,14 @@ static void vidtv_bridge_remove(struct platform_de=
+vice *pdev)
+=E2=80=A6
+> -	mutex_destroy(&dvb->feed_lock);
+> +	mutex_lock(&dvb->feed_lock);
+> +	if (dvb->streaming)
+> +		vidtv_stop_streaming(dvb);
+> +	mutex_unlock(&dvb->feed_lock);
+> =20
+> -	vidtv_stop_streaming(dvb);
+> +	dvb_dmx_release(&dvb->demux);
+=E2=80=A6
 
-kernel test robot noticed the following build errors:
+Would you become interested to apply a macro call like =E2=80=9Cscoped_gua=
+rd(mutex, &dvb->feed_lock)=E2=80=9D?
+https://elixir.bootlin.com/linux/v7.4/source/include/linux/mutex.h#L253
 
-[auto build test ERROR on 742bc5bf1c12d4ca86de3d45fc3347781332dd54]
+https://elixir.bootlin.com/linux/v7.4/source/drivers/media/test-drivers/vi=
+dtv/vidtv_bridge.c#L609-L636
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Cheng-Li/dt-bindings-phy-Add-bindings-for-the-Amlogic-Meson-CVBS-DAC/20261225-044153
-base:   742bc5bf1c12d4ca86de3d45fc3347781332dd54
-patch link:    https://lore.kernel.org/r/20261225-cvbs-community-v1-4-d672929ce26f%40amlogic.com
-patch subject: [PATCH 4/6] drm/meson: cvbs: switch to PHY consumer API
-config: arm64-randconfig-2200-20261225 (https://download.01.org/0day-ci/archive/20261225/20261225193234.dEWXXS03-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261225/20261225193234.dEWXXS03-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261225193234.dEWXXS03-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
->> drivers/gpu/drm/meson/meson_encoder_cvbs.c:225:20: error: use of undeclared identifier 'priv'
-     225 |         writel_relaxed(0, priv->io_base + _REG(ENCI_VIDEO_EN));
-         |                           ^~~~
-   drivers/gpu/drm/meson/meson_encoder_cvbs.c:226:2: error: use of undeclared identifier 'priv'
-     226 |         priv->venc.current_mode = MESON_VENC_MODE_NONE;
-         |         ^~~~
-   2 errors generated.
-
-
-vim +/priv +225 drivers/gpu/drm/meson/meson_encoder_cvbs.c
-
-bbbe775ec5b5da drivers/gpu/drm/meson/meson_venc_cvbs.c    Neil Armstrong     2016-11-10  215  
-318ba02cd8a8ba drivers/gpu/drm/meson/meson_encoder_cvbs.c Neil Armstrong     2021-10-20  216  static void meson_encoder_cvbs_atomic_disable(struct drm_bridge *bridge,
-5164f7e7ff8ec7 drivers/gpu/drm/meson/meson_encoder_cvbs.c Maxime Ripard      2026-04-27  217  					      struct drm_atomic_commit *state)
-bbbe775ec5b5da drivers/gpu/drm/meson/meson_venc_cvbs.c    Neil Armstrong     2016-11-10  218  {
-94356b48fe63d5 drivers/gpu/drm/meson/meson_encoder_cvbs.c Cheng Li           2026-12-25  219  	struct meson_encoder_cvbs *encoder_cvbs = bridge_to_meson_encoder_cvbs(bridge);
-bbbe775ec5b5da drivers/gpu/drm/meson/meson_venc_cvbs.c    Neil Armstrong     2016-11-10  220  
-318ba02cd8a8ba drivers/gpu/drm/meson/meson_encoder_cvbs.c Neil Armstrong     2021-10-20  221  	/* Disable CVBS VDAC */
-94356b48fe63d5 drivers/gpu/drm/meson/meson_encoder_cvbs.c Cheng Li           2026-12-25  222  	if (encoder_cvbs->phy)
-94356b48fe63d5 drivers/gpu/drm/meson/meson_encoder_cvbs.c Cheng Li           2026-12-25  223  		phy_power_off(encoder_cvbs->phy);
-031cb26cef4940 drivers/gpu/drm/meson/meson_encoder_cvbs.c Guillaume La Roque 2026-12-07  224  
-031cb26cef4940 drivers/gpu/drm/meson/meson_encoder_cvbs.c Guillaume La Roque 2026-12-07 @225  	writel_relaxed(0, priv->io_base + _REG(ENCI_VIDEO_EN));
-031cb26cef4940 drivers/gpu/drm/meson/meson_encoder_cvbs.c Guillaume La Roque 2026-12-07  226  	priv->venc.current_mode = MESON_VENC_MODE_NONE;
-bbbe775ec5b5da drivers/gpu/drm/meson/meson_venc_cvbs.c    Neil Armstrong     2016-11-10  227  }
-bbbe775ec5b5da drivers/gpu/drm/meson/meson_venc_cvbs.c    Neil Armstrong     2016-11-10  228  
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Regards,
+Markus
