@@ -1,78 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798182906;
-	b=4joCGThJgPtAPL+3dl3GEf3Nj5jK3eyJqLbYkjqkR0VJZK4Gr4mXY/li9edl4cF13cvX
-	 uW4CT/siQ3DJ7R2gQp5q84hEAhXpC0YqyA6xSczDUu8h7xzi4G+tRAqDxu4c1JGWhky2R
-	 eB5QK7huOSvGPzCIM5jiK+gDT8OIazhW2CnHpWytf9ZfdABDD8slmC2uh0TDzh/40PyOf
-	 ldASb8Ek5ZrSQ/Qh0PAvh/+kfhDUPElDqbZ6NoAfOtwIjWFk3+qfmLHpKkTHSPpHTfdNC
-	 HuBqr3pw5BI/i5L7xG2gj65r3Vd+wJ8wgtuQ1AARtySvQsTu79lCthFlQkRRzc4Fzzw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798182906;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=D9lwsoDoUnRVNTxp1m5D2/3KoJVrK6vqM7igIxlMYeQ=;
-	b=h+pXvPyYYPhIIn6JtfrG00MFeEGaJ0OQB/HIL+Ni8ncgk4sXSxlMe39ccOIhD9MVxjAS
-	 j3Vv75a06or8mRo8iXCI2JrpqCbD9VTaQo57DVQVZffNDfpGw84HpzfD/Z6vva7Awqhat
-	 1+db59rjOwwDSh6wmETnLGwIQ5Tv09m6mughD0b7DunFXou1KY2TIMzkHUgZl/cu+Y4Uw
-	 T6OVADRXc1Elh0W6bS/cz7Iom0QvmJDMvFJ4tOk+B7c5lHmquc2XBbNHs3fpUSoUQm0IO
-	 T+Q/LtWzhNu8g641LP747myzpwGSvLSQ0qOkxBGRvaOh3FPw8MWPmG1xwLmePPP/DKw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F6vlODHs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43D8E606A696;
-	Fri, 25 Dec 2026 07:15:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F6vlODHs
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798182905;
-	b=j2xK3YwP3ZdSsETOWwcI14yNeAZjn3LxL+4iwFTZCcpbTQtuADkEkBjsLJ96Ljle5W6X
-	 fhVaPL1ksVN0mNTUNLYUWGUbyKBW4OkV6PQ5kZGYuAsLiZTivwzUXNHzPByiL+UmOgxkf
-	 fqfWhvqbMzMMkdUYX+Tl5KyavjDOpMBhvlKN9uuii99RC58x6zqFqVgSEDyoJlj2Xw3zx
-	 fO0DSP2VZC1cggpGrm0hOa/1eM5PDojU9IolZx4DLA2nm8MpdPlm0A7u9JybBr1OMaB1t
-	 hawnvg/LH5VafpCiF17wAAFmU6sxsL3f+2Gad1SU6qq98lO33dJOVASS92fZahD2tRg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798182905;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=D9lwsoDoUnRVNTxp1m5D2/3KoJVrK6vqM7igIxlMYeQ=;
-	b=E5Gf4seJu1Taz8qFqyU9AyEI8QC+iUgu7sdH9twLmPjSTq2DvoJajr9wMgKldk5/lWto
-	 A79DOURGgDUbHYP9FnJBwKB/rJ2ZRMg75mpxlG1Z54B68qDqSmVbtrq5lJwSKaRRnRGvm
-	 TXwBxAFdyNWOzkqhk9xJrkamrEEIAWoTn4PJIXFy+J+7cDezGf59Hex1JlCvst0laWJyR
-	 FsWvxp10bMHi9Vn4P+w9ehikOOYpJ6l0FkEtL8uD3dEhSivXp8cuhAKv5tOK5EJNkuO6o
-	 e2S3rebCyOhOzWDriyOP3VOI4tjge5ahOFkF9g04oBYsdLD69+Z/PBU/epBz0CqSXqg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798183128;
+	b=LNs4QkZ8dboVM0VjdnXwvDUZ2IxVZsWaq1d1yN/HZWDiwwD2EsfCM3+Fi+0jy/og4mGe
+	 xLTRUTj+ygVEbLpkl/a1UowmfVdS8tlHSZGH52RlVb1UbLHKOQWaZyBQfUbGWG4VT+3em
+	 /7P5aAU+6BMilRg3RLEl4RVvcSKePsS1shUiN943rEjE1qDYHZJK4wbplHHtiEhmeqRV+
+	 3PqMuGvnNttzcME9LZ8o0mPyn8jOa0n3d2bx77HNPAHjZjRzcZ5SeDLhlpZQmjeyHmB7q
+	 4n9aehkDVLoNHHIExabwKco8j8sMryx8dCgf2r1d7gBxsMoxrQDcIoxh0RrUBf8xRMQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798183128;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=DpLrSO1TjytR8T7glPGJh4Tkqa59VIbR9sNfDYQr+XM=;
+	b=v4Icme2b1V6Y1TEptnZwYkTK+MruVbouCIxrz/FuLTe6mUESUtNFJiEHOSMMYrd3ZiFz
+	 gR/dofgeLXehZxUVFiDTmI9OjPaOhfIXxBuBR3kbyloaD7NyqtRhrU6K2BFdnKuiS/drq
+	 5Bp4IJQJNl7V7MHmNt7pzLcqIIhvxnbXQ43aQZNonP6zJtiyknDcFZ56a91V7PMUDsdDl
+	 /D5zuF5lq+0eK/BJV/pOvXVwddjLCioarPPVZUr8XxBPoO7rrn4xR5qJzqyOMZPOrv5To
+	 khhqC17WrkG6sMuYk+sG00+lb1xCTCE1ajxAgesYChZGH8+tihc9t0nbwXYXYsjicWg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zTsmQFDn;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1EF271F000DB;
-	Fri, 25 Dec 2026 07:15:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798182905;
-	bh=D9lwsoDoUnRVNTxp1m5D2/3KoJVrK6vqM7igIxlMYeQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=F6vlODHs+p5apBunU+oIsm+ZWEE1fMU6+xbcCnFD8LFGy8pNk9pCuRwfr44vlnXpp
-	 YMDwqSTJy/Xupw2a0RpMSHPq9lUL0/0zNDhcKETyjobAcYgxIoRUtTpT+SGjy16uUC
-	 aNscdk2FQQjIFv8J5vjLp9v9J47h0srMZFXtUqOTx6pZP2hnx3sgbRn5dAj54qwii+
-	 hMK0obhac6JZfYbrOKEVFOUoGC3ZyMe1V77aqxFMhDZ5EvgD+OcbTeBWXuv8xGKc1R
-	 HsuPrRoGbqIpxlks3Jho7K6GIEf1CowiJsHLuG3CYMoPkJ1FB07Gj2ECVORg4bc685
-	 2MuyqxK6MWutg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9F2AC5789B;
-	Fri, 25 Dec 2026 07:15:03 +0000 (UTC)
-From: Alexandre Hamamdjian via B4 Relay <devnull+azkali.limited.gmail.com@kernel.org>
-Date: Fri, 25 Dec 2026 14:15:02 +0700
-Subject: [PATCH v3 2/4] drm/panel: Add LG LH500WX1-SD03 panel driver
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 754DB606A33D
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 07:18:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 754DB606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zTsmQFDn
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38a2a394335so4543715eec.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 23:18:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798183124; x=1798787924; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=DpLrSO1TjytR8T7glPGJh4Tkqa59VIbR9sNfDYQr+XM=;
+        b=zTsmQFDnYKF/rvXeEfgICbAst9ifI4LXWQ1qmZh4CgLtUMqDT9JUAgg+3/EX6P5CFO
+         Mg8YREqgxvG2+nE7NL20o7hzUubTGx+nVJIflNhbNn90vtt9+zWIVnH0/E0N5xnCon+h
+         vwdtI1nd5HoP66Ofi5SyeHX4wtNGzFYiKl9jn4PgOXaAAYJ6tAKDCwuMqnjHD6GL3JWV
+         XfwnGHc/V1kQRGQOpKWqVDvB3To7WrXPEo91b+ol17hSFZ7314Zi2m9GuIeLF+Tmw0Hy
+         Vg6YMv865Bwe0a4tnv0awEtEdNdlEhb5fFui7pcFpO9+KrNMnvyZa4ITqVIlzYGc8Wqe
+         060g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798183124; x=1798787924;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DpLrSO1TjytR8T7glPGJh4Tkqa59VIbR9sNfDYQr+XM=;
+        b=VEIOv975GRGkVLrQtu27121AZVlQeUrqme9f6XB1uMYW8lWWnTffCodgCOAXkWLJ1W
+         PiOpaEUhG1pzXscGhWTvuTlVdKva1FYG5oZpOfdpPthUG3EK54wsX1+aqPA5QgMaYNrG
+         3rKOPsutY2Nauy1VUJB9OT/h+ZBNVcDt/YDTMrQr/yasDCf1EzPNW6De5v6uP9WJ0lUv
+         dgOP7/smoYPWJyoWOgP05k35yjNlbh8Zt5GWnBXF6xsGld3v0nf3cLCqePnY2PcEfpsC
+         mM35Wa3QT37JqO7MvdCF9d5rYgz5DrjY6lIpfJhS/BMYgD1JP1VjV1zFVkh5TsgfEgPi
+         dk9A==
+X-Forwarded-Encrypted: i=1; AL+hErEti50FfQjQCbtj/xLh9xuPDDvsoc/acNNa/BmR9oyoHPp2Hml93kr88lvDPk7YmEeLefAW4If9wytlbCE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEHIByNHQEws0S6x5fuKCoiivCUuuHXCIornRtmHmSygCuV/Ku2
+	Et0OxoCpKY+U0rmBHX0Nv+tb3djEdHeIHPRI1nKdAnkO9MKuH66LtoKh
+X-Gm-Gg: AZFdTZcnPN2ZQReJd51tYb6V4z9EwJ4V+L13pWE7ycQJ5PvqcfcMeWASIOhR/soJqr6
+	ODs+mPaPaMAZXFvxyxf7WU71TGC+TzwHarNS7pUrn7Z0pxbR5pQvwO3bJ6f4Q9gfVdXqgtapyJc
+	8hljgKeS0NnSkhrihebjctfdxshhItvNJQ8f9XZY1H6WsHs+roa+bQAKVvcLNQWUpLXXuQdIhNx
+	mA+phGzxbg6u40RQOvxDZK/SjOmUHlPq1JDcW4nu6gtIeX+yBrhQ8hSlQKCwM8fqWOWnjq7fbYf
+	LUqJOIn1J8jL+RhSos+d8fal8DebsGMgM3N21YPJ/+aoGN7GdIO4hXqovmQnPJ8niagHcFIEWk8
+	UO6RDAAS6jgwVf481QzwnPjPN6JXEArk8pnsT4/QPxqtVDdV2OgfJaN4iTejiX1sF+omSl/o4Na
+	eY/cK9A8H6Eehci3luxln2fP79kmhfxIRBSXIcfidL3XN+vKT2UT5Kc4cFOxQwMvSF+3UsZgVXR
+	u61Y/CxpUq8G4I/C6JGAXu0EMqrrRNqfK/HrZo5QBzj5pryN7VNjNhTsA6x6F8dIxy/yRtnmDq3
+	+tfb+mnwruLHYoWIwAYAiw17WkGQ27Z4/OJdx63bLgbtrFTwWlBersO++6wxlnxro92JqheDUVX
+	fXikQxRgsgDE5BAh/+ypdaBWwbyXP6/6fkpH1Af/PARg/yek43ptYmAZ+wzvAQoyyZQ==
+X-Received: by 2002:a05:693c:8848:b0:38d:1d8d:7c81 with SMTP id 5a478bee46e88-38d1d8d9352mr4423581eec.0.1798183124291;
+        Thu, 24 Dec 2026 23:18:44 -0800 (PST)
+Received: from [127.0.1.1] ([74.176.208.23])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d217346eesm12438174eec.2.2026.12.24.23.18.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 23:18:43 -0800 (PST)
+From: Yaohan Li <shunsheng1218@gmail.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: Wei Fang <wei.fang@nxp.com>, Frank Li <frank.li@nxp.com>,
+ Shenwei Wang <shenwei.wang@nxp.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Richard Cochran <richardcochran@gmail.com>, imx@lists.linux.dev,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v5 2/3] net: fec: ptp: guard PTP register accesses
+ when PTP clock is disabled
+Date: Fri, 25 Dec 2026 15:18:30 +0800
+Message-ID: <179818311077.1313681.9363268275570778317@gmail.com>
+In-Reply-To: <179808828851.179043.4255329153767639188@kernel.org>
+References: <20261222015624.1526804-1-shunsheng1218@gmail.com>
+ <20261222015624.1526804-3-shunsheng1218@gmail.com>
+ <179808828851.179043.4255329153767639188@kernel.org>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,375 +107,155 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-lg-lh500wx1-panel-v3-2-bba2e4f7432e@gmail.com>
-References: <20261225-lg-lh500wx1-panel-v3-0-bba2e4f7432e@gmail.com>
-In-Reply-To: <20261225-lg-lh500wx1-panel-v3-0-bba2e4f7432e@gmail.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Jessica Zhang <jesszhan0024@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Thierry Reding <thierry.reding@gmail.com>, Sam Ravnborg <sam@ravnborg.org>, 
- Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>
-Cc: Svyatoslav Ryhel <clamor95@gmail.com>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
- dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-tegra@vger.kernel.org, 
- Alexandre Hamamdjian <azkali.limited@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798182901; l=11142;
- i=azkali.limited@gmail.com; s=20260510; h=from:subject:message-id;
- bh=g3ATmWTnvE6hyCqyh9LybC4MwamHQbzEADURueMM9XA=;
- b=eAQ1JTaS93ILnbnkOK7vDKR50ARO6lJ04U6Z4kmRRQG1KeFpe0Emh0uEZLBKKLgcAk60Qzvcc
- wAi+mK+hTzgDoc6RIgpGL/Nj9mXHkilwEiddyncQNr35ezeHKm+wtLB
-X-Developer-Key: i=azkali.limited@gmail.com; a=ed25519;
- pk=I0Z0IdCdQJqNGX+FQUnXhrHg950u3cM6Xzz3YT6JOyQ=
-X-Endpoint-Received: by B4 Relay for azkali.limited@gmail.com/20260510 with
- auth_id=774
-X-Original-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
-Reply-To: azkali.limited@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+Hi,
 
-The LG LH500WX1-SD03 is the 5" 720x1280 DSI panel of the NVIDIA SHIELD
-Portable. panel-simple only powers it up and relies on the bootloader
-setup, so the picture is smeared after a reset or power cycle.
+Thanks for the review.  Inline responses below, plus three hardware
+confirmation questions for Wei before sending v6.
 
-Add a dedicated MIPI-DSI driver with the init sequence from the NVIDIA
-downstream kernel, both supplies, and the reset line (requested as
-GPIOD_OUT_LOW in probe and pulsed in prepare).
+On Thu, Dec 24, 2026 at 04:58:08AM +0000, netdev-bot+sashiko@kernel.org wrote:
+> > +static void fec_ptp_disarm_tcsr(struct fec_enet_private *fep, uint channel)
+> > +{
+> > +	u32 val;
+> > +
+> > +	/* TMODE updates are synchronized to the 1588 clock domain. */
+> > +	do {
+> > +		writel(FEC_T_TF_MASK, fep->hwp + FEC_TCSR(channel));
+> > +		val = readl(fep->hwp + FEC_TCSR(channel));
+> > +	} while (val & FEC_T_TMODE_MASK);
+> > +}
+>
+> [Severity: Medium]
+>
+> Can this loop spin forever with interrupts disabled?
+> [...]
+> The WoL branch of fec_suspend() looks like the most exposed case:
+>
+> fec_suspend()
+>     fec_stop()
+>         fec_ptp_restore_state()       /* can re-arm PPS, TMODE != 0 */
+>     fec_enet_stop_mode(fep, true)     /* asserts IPG_STOP */
+>     fec_enet_clk_enable(ndev, false)
+>         fec_ptp_clock_off()
+>             fec_ptp_disarm_tcsr()     /* TCSR write + TMODE poll */
+>
+> Before this patch, nothing on this path touched ENET registers after
+> stop mode was entered. If the 1588 synchronizer does not advance in
+> that state, would the CPU hang here with local IRQs off and rtnl held?
+> [...]
+> The remove path has a similar window. fec_drv_remove() calls
+> fec_ptp_stop() before unregister_netdev() and without rtnl. A
+> concurrent fec_restart() from adjust_link could then rewrite
+> ECNTRL/EN1588 outside tmreg_lock while this poll is running.
+>
+> Would a bounded poll, such as readl_poll_timeout_atomic() with a short
+> timeout and a dev_warn() on expiry, be safer here? Alternatively, could
+> the WoL suspend path disarm TCSR before fec_enet_stop_mode(fep, true)?
 
-Remove the panel-simple entry, as the SHIELD Portable is its only user.
+I do not want to add a speculative timeout-and-dev_warn() path: during
+v3/v4 review Wei noted that TMODE synchronization normally settles in a
+few 1588 cycles and advised against adding dead timeout code, and
+continuing to gate clk_ptp with TCSR still armed would not be safe
+without defined error handling.
 
-Reviewed-by: Svyatoslav Ryhel <clamor95@gmail.com>
-Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
----
- drivers/gpu/drm/panel/Kconfig                  |  12 ++
- drivers/gpu/drm/panel/Makefile                 |   1 +
- drivers/gpu/drm/panel/panel-lg-lh500wx1-sd03.c | 223 +++++++++++++++++++++++++
- drivers/gpu/drm/panel/panel-simple.c           |  31 ----
- 4 files changed, 236 insertions(+), 31 deletions(-)
+On the fec_drv_remove() vs adjust_link path, the source-level audit
+does not identify a direct software lock-order deadlock (fec_restart()
+and fec_stop() restore FEC_ECR_EN1588 without acquiring tmreg_lock in
+between and do not gate clk_ptp/clk_ipg/clk_ahb).  However,
+fec_restart() and fec_stop() re-enable FEC_ATIME_CTRL
+(FEC_T_CTRL_ENABLE) in fec_ptp_start_cyclecounter(), which acquires
+tmreg_lock, so completion of the TMODE synchronization also depends on
+hardware behavior during controller reconfiguration, which still needs
+confirmation.
 
-diff --git a/drivers/gpu/drm/panel/Kconfig b/drivers/gpu/drm/panel/Kconfig
-index 40d186d41eae..30e62f70ff15 100644
---- a/drivers/gpu/drm/panel/Kconfig
-+++ b/drivers/gpu/drm/panel/Kconfig
-@@ -598,6 +598,18 @@ config DRM_PANEL_LG_LH400WV3
- 	  To compile this driver as a module, choose M here: the module will
- 	  be called panel-lg-lh400wv3.
- 
-+config DRM_PANEL_LG_LH500WX1_SD03
-+	tristate "LG LH500WX1-SD03 DSI panel"
-+	depends on OF
-+	depends on DRM_MIPI_DSI
-+	depends on BACKLIGHT_CLASS_DEVICE
-+	help
-+	  Say Y here if you want to enable support for the LG LH500WX1-SD03
-+	  5.0" 720x1280 MIPI DSI panel found in the NVIDIA SHIELD Portable.
-+
-+	  To compile this driver as a module, choose M here: the module will
-+	  be called panel-lg-lh500wx1-sd03.
-+
- config DRM_PANEL_LG_SW43408
- 	tristate "LG SW43408 panel"
- 	depends on GPIOLIB
-diff --git a/drivers/gpu/drm/panel/Makefile b/drivers/gpu/drm/panel/Makefile
-index 964d7c889c63..a73fe18cb7f9 100644
---- a/drivers/gpu/drm/panel/Makefile
-+++ b/drivers/gpu/drm/panel/Makefile
-@@ -57,6 +57,7 @@ obj-$(CONFIG_DRM_PANEL_LG_LB035Q02) += panel-lg-lb035q02.o
- obj-$(CONFIG_DRM_PANEL_LG_LD070WX3) += panel-lg-ld070wx3.o
- obj-$(CONFIG_DRM_PANEL_LG_LG4573) += panel-lg-lg4573.o
- obj-$(CONFIG_DRM_PANEL_LG_LH400WV3) += panel-lg-lh400wv3.o
-+obj-$(CONFIG_DRM_PANEL_LG_LH500WX1_SD03) += panel-lg-lh500wx1-sd03.o
- obj-$(CONFIG_DRM_PANEL_LG_SW43408) += panel-lg-sw43408.o
- obj-$(CONFIG_DRM_PANEL_LXD_M9189A) += panel-lxd-m9189a.o
- obj-$(CONFIG_DRM_PANEL_MAGNACHIP_D53E6EA8966) += panel-magnachip-d53e6ea8966.o
-diff --git a/drivers/gpu/drm/panel/panel-lg-lh500wx1-sd03.c b/drivers/gpu/drm/panel/panel-lg-lh500wx1-sd03.c
-new file mode 100644
-index 000000000000..fbe5cef78407
---- /dev/null
-+++ b/drivers/gpu/drm/panel/panel-lg-lh500wx1-sd03.c
-@@ -0,0 +1,223 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+
-+#include <linux/delay.h>
-+#include <linux/gpio/consumer.h>
-+#include <linux/module.h>
-+#include <linux/regulator/consumer.h>
-+
-+#include <video/mipi_display.h>
-+
-+#include <drm/drm_mipi_dsi.h>
-+#include <drm/drm_modes.h>
-+#include <drm/drm_panel.h>
-+#include <drm/drm_probe_helper.h>
-+
-+static const struct regulator_bulk_data lg_lh500wx1_supplies[] = {
-+	{ .supply = "vdd" }, { .supply = "vcc" },
-+};
-+
-+struct lg_lh500wx1 {
-+	struct drm_panel panel;
-+	struct mipi_dsi_device *dsi;
-+	struct gpio_desc *reset_gpio;
-+	struct regulator_bulk_data *supplies;
-+};
-+
-+static inline struct lg_lh500wx1 *to_lg_lh500wx1(struct drm_panel *panel)
-+{
-+	return container_of(panel, struct lg_lh500wx1, panel);
-+}
-+
-+static int lg_lh500wx1_init(struct lg_lh500wx1 *priv)
-+{
-+	struct mipi_dsi_multi_context ctx = { .dsi = priv->dsi };
-+
-+	/* DSI interface configuration */
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xe0, 0x43, 0x00, 0x80, 0x00, 0x00);
-+
-+	/* display control 1 and 2 */
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xb5, 0x34, 0x20, 0x40, 0x00, 0x20);
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xb6, 0x04, 0x74, 0x0f, 0x16, 0x13);
-+
-+	/* internal clock */
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xc0, 0x01, 0x08);
-+
-+	/* power control 1, 3 and 4 */
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xc1, 0x00);
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xc3, 0x00, 0x09, 0x10, 0x02, 0x00,
-+					 0x66, 0x00, 0x13, 0x00);
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xc4, 0x23, 0x24, 0x12, 0x12, 0x60);
-+
-+	/* positive and negative gamma for red, green and blue */
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xd0, 0x21, 0x25, 0x67, 0x36, 0x0a,
-+					 0x06, 0x61, 0x23, 0x03);
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xd1, 0x31, 0x25, 0x66, 0x36, 0x05,
-+					 0x06, 0x61, 0x23, 0x03);
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xd2, 0x41, 0x26, 0x56, 0x36, 0x0a,
-+					 0x06, 0x61, 0x23, 0x03);
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xd3, 0x51, 0x26, 0x55, 0x36, 0x05,
-+					 0x06, 0x61, 0x23, 0x03);
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xd4, 0x41, 0x26, 0x56, 0x36, 0x0a,
-+					 0x06, 0x61, 0x23, 0x03);
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xd5, 0x51, 0x26, 0x55, 0x36, 0x05,
-+					 0x06, 0x61, 0x23, 0x03);
-+
-+	/* horizontal and vertical flip, BGR order */
-+	mipi_dsi_dcs_write_seq_multi(&ctx, MIPI_DCS_SET_ADDRESS_MODE, 0x0b);
-+
-+	/* OTP 2 */
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xf9, 0x00);
-+
-+	/* power control 2, stepped up */
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xc2, 0x02);
-+	mipi_dsi_msleep(&ctx, 20);
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xc2, 0x06);
-+	mipi_dsi_msleep(&ctx, 20);
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xc2, 0x4e);
-+	mipi_dsi_msleep(&ctx, 100);
-+
-+	mipi_dsi_dcs_exit_sleep_mode_multi(&ctx);
-+	mipi_dsi_msleep(&ctx, 140);
-+
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xf9, 0x80);
-+	mipi_dsi_msleep(&ctx, 20);
-+
-+	mipi_dsi_dcs_set_display_on_multi(&ctx);
-+
-+	return ctx.accum_err;
-+}
-+
-+static int lg_lh500wx1_prepare(struct drm_panel *panel)
-+{
-+	struct lg_lh500wx1 *priv = to_lg_lh500wx1(panel);
-+	int ret;
-+	struct device *dev = panel->dev;
-+
-+	ret = regulator_bulk_enable(ARRAY_SIZE(lg_lh500wx1_supplies), priv->supplies);
-+	if (ret < 0) {
-+		dev_err(dev, "failed to enable power supplies: %d\n", ret);
-+		return ret;
-+	}
-+
-+	msleep(20);
-+
-+	gpiod_set_value_cansleep(priv->reset_gpio, 1);
-+	msleep(20);
-+
-+	gpiod_set_value_cansleep(priv->reset_gpio, 0);
-+	msleep(20);
-+
-+	ret = lg_lh500wx1_init(priv);
-+	if (ret) {
-+		gpiod_set_value_cansleep(priv->reset_gpio, 1);
-+		regulator_bulk_disable(ARRAY_SIZE(lg_lh500wx1_supplies), priv->supplies);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static int lg_lh500wx1_unprepare(struct drm_panel *panel)
-+{
-+	struct lg_lh500wx1 *priv = to_lg_lh500wx1(panel);
-+	struct mipi_dsi_multi_context ctx = { .dsi = priv->dsi };
-+
-+	mipi_dsi_dcs_set_display_off_multi(&ctx);
-+	mipi_dsi_dcs_enter_sleep_mode_multi(&ctx);
-+	msleep(100);
-+
-+	gpiod_set_value_cansleep(priv->reset_gpio, 1);
-+	regulator_bulk_disable(ARRAY_SIZE(lg_lh500wx1_supplies), priv->supplies);
-+
-+	return 0;
-+}
-+
-+static const struct drm_display_mode lg_lh500wx1_mode = {
-+	.clock = (720 + 12 + 4 + 112) * (1280 + 8 + 4 + 12) * 60 / 1000,
-+	.hdisplay = 720,
-+	.hsync_start = 720 + 12,
-+	.hsync_end = 720 + 12 + 4,
-+	.htotal = 720 + 12 + 4 + 112,
-+	.vdisplay = 1280,
-+	.vsync_start = 1280 + 8,
-+	.vsync_end = 1280 + 8 + 4,
-+	.vtotal = 1280 + 8 + 4 + 12,
-+	.width_mm = 62,
-+	.height_mm = 110,
-+	.type = DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED,
-+};
-+
-+static int lg_lh500wx1_get_modes(struct drm_panel *panel,
-+				 struct drm_connector *connector)
-+{
-+	return drm_connector_helper_get_modes_fixed(connector, &lg_lh500wx1_mode);
-+}
-+
-+static const struct drm_panel_funcs lg_lh500wx1_panel_funcs = {
-+	.prepare = lg_lh500wx1_prepare,
-+	.unprepare = lg_lh500wx1_unprepare,
-+	.get_modes = lg_lh500wx1_get_modes,
-+};
-+
-+static int lg_lh500wx1_probe(struct mipi_dsi_device *dsi)
-+{
-+	struct device *dev = &dsi->dev;
-+	struct lg_lh500wx1 *priv;
-+	int ret;
-+
-+	priv = devm_drm_panel_alloc(dev, struct lg_lh500wx1, panel,
-+				    &lg_lh500wx1_panel_funcs,
-+				    DRM_MODE_CONNECTOR_DSI);
-+	if (IS_ERR(priv))
-+		return PTR_ERR(priv);
-+
-+	ret = devm_regulator_bulk_get_const(dev, ARRAY_SIZE(lg_lh500wx1_supplies),
-+					    lg_lh500wx1_supplies, &priv->supplies);
-+	if (ret < 0)
-+		return dev_err_probe(dev, ret, "failed to get supplies\n");
-+
-+	ret = drm_panel_of_backlight(&priv->panel);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to get backlight\n");
-+
-+	/* keep the panel the bootloader left running until prepare() */
-+	priv->reset_gpio = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_LOW);
-+	if (IS_ERR(priv->reset_gpio))
-+		return dev_err_probe(dev, PTR_ERR(priv->reset_gpio),
-+				     "failed to get reset gpio\n");
-+
-+	priv->dsi = dsi;
-+
-+	dsi->lanes = 4;
-+	dsi->format = MIPI_DSI_FMT_RGB888;
-+	dsi->mode_flags = MIPI_DSI_MODE_VIDEO;
-+
-+	ret = devm_drm_panel_add(dev, &priv->panel);
-+	if (ret < 0)
-+		return dev_err_probe(dev, ret, "failed to register panel\n");
-+
-+	ret = devm_mipi_dsi_attach(dev, dsi);
-+	if (ret < 0)
-+		return dev_err_probe(dev, ret, "failed to attach to DSI host\n");
-+
-+	return 0;
-+}
-+
-+static const struct of_device_id lg_lh500wx1_of_match[] = {
-+	{ .compatible = "lg,lh500wx1-sd03" },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, lg_lh500wx1_of_match);
-+
-+static struct mipi_dsi_driver lg_lh500wx1_driver = {
-+	.probe = lg_lh500wx1_probe,
-+	.driver = {
-+		.name = "panel-lg-lh500wx1",
-+		.of_match_table = lg_lh500wx1_of_match,
-+	},
-+};
-+module_mipi_dsi_driver(lg_lh500wx1_driver);
-+
-+MODULE_AUTHOR("Alexandre Hamamdjian <azkali.limited@gmail.com>");
-+MODULE_DESCRIPTION("LG LH500WX1-SD03 DSI panel driver");
-+MODULE_LICENSE("GPL");
-diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel/panel-simple.c
-index 4455de340c34..00a8d51e888d 100644
---- a/drivers/gpu/drm/panel/panel-simple.c
-+++ b/drivers/gpu/drm/panel/panel-simple.c
-@@ -6424,34 +6424,6 @@ static const struct panel_desc_dsi boe_tv080wum_nl0 = {
- 	.lanes = 4,
- };
- 
--static const struct drm_display_mode lg_lh500wx1_sd03_mode = {
--	.clock = 67000,
--	.hdisplay = 720,
--	.hsync_start = 720 + 12,
--	.hsync_end = 720 + 12 + 4,
--	.htotal = 720 + 12 + 4 + 112,
--	.vdisplay = 1280,
--	.vsync_start = 1280 + 8,
--	.vsync_end = 1280 + 8 + 4,
--	.vtotal = 1280 + 8 + 4 + 12,
--};
--
--static const struct panel_desc_dsi lg_lh500wx1_sd03 = {
--	.desc = {
--		.modes = &lg_lh500wx1_sd03_mode,
--		.num_modes = 1,
--		.bpc = 8,
--		.size = {
--			.width = 62,
--			.height = 110,
--		},
--		.connector_type = DRM_MODE_CONNECTOR_DSI,
--	},
--	.flags = MIPI_DSI_MODE_VIDEO,
--	.format = MIPI_DSI_FMT_RGB888,
--	.lanes = 4,
--};
--
- static const struct drm_display_mode panasonic_vvx10f004b00_mode = {
- 	.clock = 157200,
- 	.hdisplay = 1920,
-@@ -6583,9 +6555,6 @@ static const struct of_device_id dsi_of_match[] = {
- 	}, {
- 		.compatible = "boe,tv080wum-nl0",
- 		.data = &boe_tv080wum_nl0
--	}, {
--		.compatible = "lg,lh500wx1-sd03",
--		.data = &lg_lh500wx1_sd03
- 	}, {
- 		.compatible = "panasonic,vvx10f004b00",
- 		.data = &panasonic_vvx10f004b00
+Because my simulated QEMU harness cannot verify physical i.MX
+cross-clock-domain behavior across these call sites, Wei, could you
+please confirm three hardware details before I send v6?
 
--- 
-2.56.1
+1. In fec_suspend() with WoL enabled, fec_stop() sets FEC_ECR_SLEEP and
+   fec_enet_stop_mode(fep, true) asserts IPG_STOP before
+   fec_enet_clk_enable(ndev, false) runs.  While clk_ptp, clk_ipg, and
+   clk_ahb are still enabled at that point, does the 1588 clock-domain
+   synchronizer still complete a TMODE=0 write and read back 0?  Or
+   should the WoL suspend path disarm FEC_TCSR before
+   fec_enet_stop_mode(fep, true)?
+2. On the fec_ptp_init() ptp_clock_register() error path (and
+   fec_probe() failed_init before fec_restart() sets FEC_ECR_EN1588),
+   does FEC_TCSR TMODE synchronization require FEC_ECR_EN1588 in
+   FEC_ECNTRL, or only clk_ptp (and FEC_ATIME_CTRL enable)?
+3. During a concurrent controller reset/reconfiguration
+   (fec_ctrl_reset() -> fec_restart()/fec_stop() racing with
+   fec_ptp_stop() in fec_drv_remove()), does FEC_TCSR TMODE
+   synchronization depend on FEC_ATIME_CTRL (FEC_T_CTRL_ENABLE) being
+   re-initialized by fec_ptp_start_cyclecounter() (which takes
+   tmreg_lock), or does TMODE still clear to 0 while clk_ptp is on?
 
+If all three hardware preconditions hold, I will keep the TMODE-only
+helper and document the confirmed preconditions; otherwise I will
+adjust the call-site ordering or serialization per your guidance before
+sending v6.
 
+> >  void fec_ptp_stop(struct platform_device *pdev)
+> >  {
+> >  	struct net_device *ndev = platform_get_drvdata(pdev);
+> >  	struct fec_enet_private *fep = netdev_priv(ndev);
+> >
+> >  	cancel_delayed_work_sync(&fep->time_keep);
+> > +	fec_ptp_stop_outputs(fep);
+> >  	if (fep->ptp_clock)
+> >  		ptp_clock_unregister(fep->ptp_clock);
+> >  }
+>
+> [Severity: High]
+>
+> This is a pre-existing issue and was not introduced by this patch. The
+> PTP teardown still seems to have use-after-free windows that the new
+> lock-serialized stop path does not close.
+
+This series addresses PTP channel state and clock-off register access.
+The broader PHC, IRQ and netdev lifetime synchronization remains a
+separate issue, as agreed in the previous review [1].
+
+[1] https://lore.kernel.org/all/AS4PR04MB9338186FE9722C04EA90955088592@AS4PR04MB9338.eurprd04.prod.outlook.com/
+
+> > +	spin_lock(&fep->tmreg_lock);
+> > +	if (!fep->ptp_clk_on)
+> > +		goto unlock;
+> >
+> >  	val = readl(fep->hwp + FEC_TCSR(channel));
+>
+> [Severity: Medium]
+> Should this check also test fep->ptp_present?
+> [...]
+> Because fec_pps_interrupt() only looks at ptp_clk_on, which is still
+> true for most of the fec_probe() unwind [...] a PPS interrupt arriving
+> between disabling clk_ipg and fec_enet_clk_enable(ndev, false) reads
+> FEC_TCSR with clk_ipg and clk_ahb already off.
+
+Good catch -- this is legitimate.  In v6 I will check
+`if (!fep->ptp_clk_on || !fep->ptp_present) goto unlock;` in
+fec_pps_interrupt(), and initialize `fep->ptp_present = true` before
+devm_request_irq() (resetting it to false if devm_request_irq() fails)
+so there is no race between IRQ registration and ptp_present setup
+without adding a spinlock in fec_ptp_init().
+
+I will also include the two Low fixes in v6:
+- Patch 2/3: check fep->ptp_clk_on under fep->tmreg_lock on the
+  ppb == 0 early-return path in fec_ptp_adjfine() so
+  ptp_clock_adjtime() does not overwrite ptp->dialed_frequency while
+  the PTP clock is off (flagged on Dec 23 [2]).
+- Patch 1/3: drop fep->tmreg_lock before calling dev_err() on the
+  !fep->ptp_clk_on path in fec_ptp_enable() (flagged on Dec 24 [3]).
+
+Because patches 1/3 and 2/3 change C code, I will drop Wei's
+Reviewed-by from those two patches in v6 and retain it on unchanged
+patch 3/3.  I will hold v6 until Wei confirms the three hardware
+questions above.
+
+[2] https://lore.kernel.org/all/sashiko-outbox-285246@kernel.org/
+[3] https://lore.kernel.org/all/179808828725.179043.13653388280271497029@kernel.org/
+
+Thanks,
+Yaohan
+
+pw-bot: cr
