@@ -1,56 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798166345;
-	b=RDKDAYDtRqVWHiJ0u29Zf1YFUF6BfWtTIAgQZ4Cu/ocbf93PuKNvZMOkfXQ23ykai16q
-	 0BO/YfEdc3EbOytzs8mHG3IdRw8xIKpuW2iBqX+Gv2YgL0DvriDCDkJfbqaO4sudPI8ml
-	 vfy9M8rILwFUsee+x6yGtyeqkT1uKdGF3SFVdvVzcMDBGs5RpMeyiCjw1mU31SQCt+t2Y
-	 9VLZYsXgKqH0GGyLbernUSzq9qCxM9DGpb4ba82dXAKXNof8lVX4OPP7p/O91u1B1KQIQ
-	 0vcNy0vwgeZaYphbagos3k/7Dc8Abdx0FhLXmqPaC/KsiA4v01bXCMOQDzekXLUvp1Q==
+	t=1798166585;
+	b=Wvyx2xYZ59UK0VqSUgkV/v9wR1JGXaMrhcK7qjUQM2dk7mtC+VMdpp3Msrv1xGjSRU2Y
+	 +qdOt2gOc8JXdG6woU+7mmlFXWoeChuzCYiwAd3sMbAwsK0oUoMGbgk3FQg5/SXKccaG2
+	 h1f9cYZirQtsDrtvGKgBpuxw0uXFr2s76N2rORVQi2OX2GfDliJl8JI4xQH+PD+k/GM8Q
+	 RbnYufFH938DTADyPuaTLE5gVNvRyJanp1WCzxE0EIapk8myjp+cDorGPpb6Ghp2lZ5YA
+	 WcEz5qAxYmCMbnF2NHtTOvVjerPAPb6vdqNrxD0aK676cknGlCJfyGBVrbLQ6riagSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798166345;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=x2JrzX972q5HK6XyWyC7ljwsJYu2V3rWtvz53Q6Gw3o=;
-	b=ENqNt6whXMIpuEhMuL6fJu3iukgjpy+nab7oYLMk3SYPi7y42jGZ6v8e1V/7CcSvYCLz
-	 PQ9JUsOYeDUFGPRxKhV+qMm03okXxaGsKgkofQY4Uoq1HS+WmJxIUy/HvDxZiq4G9z5EQ
-	 Ic1OFphKY1pfKvqTbbiXK3nWL5H1W7NxTXe6AygSu5VIqAekOK48XOUCx3xoCBKwuWU0c
-	 Gt6w12xbOH0FNnE3UTCdTPYaijsUzvxU5BYaym99icfsXll+ff30ZDZJCTETcpru7hnkO
-	 vQm/nc1CicOVdMlCKbnGiK7OjyxwWy4dGFgsQT5mjpSdvfJ/yJgfV/k0C9g2dESM18g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798166585;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=cAWbMb1iE4QrqiZsJ0kaAPbO9cEyktzgSE08//QA1Ws=;
+	b=V41xNU8L4AnSXdRpYZ0Slw55y+DINxEfspJ/qr5P0QF8HnS/x8u7yfCAgPRP73xRHAkx
+	 kw44OZYJX59xocNncsKNl4MPfpD8Yw/QX7TbllLMKhfzw+kUMBjz+V8rwfWN/cuWNAfIL
+	 af5CPpO9baSeUpwWoMCcnu2DQ27LHUfuyf2YQN9oUq0/RbzH32fMaYDvitJGqezLVKQCi
+	 0gPbPn22494fp7ekC+zsEip/zZGpTgU3O8162vY1MlrdsuHGDVxBkZT8rLvk1ZCCi3LpS
+	 wV1MCWWmqyDeY7XIHZ9a99+70x+j5zNitlTCUfhOePvK/mLhwI2tpq/QKuPlWwoUHgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F2E10606A31A;
-	Fri, 25 Dec 2026 02:39:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2E10606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ldk5SFWi;
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E62C606A321
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 02:43:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E62C606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ldk5SFWi
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ce15b24ec2fso1287414a12.3
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 18:43:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=x2JrzX972q
-	5HK6XyWyC7ljwsJYu2V3rWtvz53Q6Gw3o=; b=odK93nUzhZToBeq09VGAkUXq9/
-	/UZuuUvOOcVp/CT7eD2nAn3Xk+vjdoX3ToNbEDd0Ekd8IH2BcAbQvXAtIuvaNlhk
-	li0GaDz3WDBsG5vShdCKJMKast4vF5zZRUOf/JnAvD16v03zHdQXR1lWC+TOlxq4
-	oERaqib6I4DaIKpqg=
-Received: from stu.xidian.edu.cn (unknown [113.200.174.124])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkB2_P4x1y1r0kU7AA--.38752S2;
-	Fri, 25 Dec 2026 10:38:41 +0800 (CST)
-From: Xincheng Wang <26031212453@stu.xidian.edu.cn>
-To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>
-Cc: John Garry <john.garry@linux.dev>,
-	Jason Yan <yanaijie@huawei.com>,
-	linux-scsi@vger.kernel.org,
-	stable@vger.kernel.org,
+        d=gmail.com; s=20260707; t=1798166584; x=1798771384; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cAWbMb1iE4QrqiZsJ0kaAPbO9cEyktzgSE08//QA1Ws=;
+        b=ldk5SFWiVznSRlFGiSa6qRKeqKF2fvycgGtH9pT2E4otcwRHzoTXCdcIfjyAwUX886
+         cz4rcr3s0OJUW63wUt0yDMVuNnAao7IFMp4veDEUK0Qd0k+rPxoBeou/WL6gTHYStKtt
+         YIIKlVEmBWg6J/Ef/lo2TGDFBzskyzu/kAFJuoujQZLK+omXVEo1L+x0XNmkIvPhjksV
+         MUBDM98dFVn93Btqfi4Cvxyu6zZC7fyG/1MkmdIJzDOhi5ajfklKGHkM0lfsZJjFww7D
+         sgo3ZpD8Lnj3wIQZFQvDEzPgB1XyhAlcr1Gf62Xh4s84iktCOgEoJnvYN5ZT8PVy/N+X
+         LVgg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798166584; x=1798771384;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cAWbMb1iE4QrqiZsJ0kaAPbO9cEyktzgSE08//QA1Ws=;
+        b=VlasCZfZf4y/lJU8Gj5nUfAseAq+6f8AScFJgtav40HBWl0sup2XHZ+w8H7QM+maJT
+         h43261IjZbPLBUnNcGCzFLVYZA147mCf3kcUF/Vd+LbXjY6PvB9qAB9apMnG/EpMB+2+
+         7nFHFbVQauWh+K6bAw/cAIz2jRFhcWci7jSCNB28bwOKgc5FsQwf1N470cBdVU2MtHW+
+         1X3LG61RDL4nuacg4q68nf8T+jGpPzw+wrFK/Zn7pXT36DPWTLqwsOdB48OtHjAI5fin
+         +P5QsM+wM189T9nYPmAtXpRr0PiEEDRteuVdXwbHszQJpb1lICnV399IxSzrhWZDZSOk
+         CxFQ==
+X-Forwarded-Encrypted: i=1; AL+hErEHbIR5zdcHe36LPeuqQVF4q+ijYes8uCiq4vPZaw85sNuZz/YJTRbyVs93/yKznrmXDgAy0h1X2iPoFzg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHt2okodbwryZ/SgKeKragmMgj0UiKbAlf8aBiBjnpT6KNdWQ+6
+	zmNsx8eiYYVhZgGLCxaHor/ftf2AWZi491nf5I6IOOHfzOgpLR+WPQ2N
+X-Gm-Gg: AZFdTZfJ4HbLatDeYaelCYcn7iEQodMTg2ZfGVs62/xd84mQLWhQBn6xJ1DfccvWXbg
+	12UTNOenrNl3J0Kand26yIe6i4N/TwYZLi812Iuo96Gr1a/GJ8XXI88i7BXPGYO6lXEQzi59aV4
+	+9po7jXLDKC3sVttsxhxUU+jMeF4EzYMftPszhNQaJbZ0NT1WFZkpFY60hqfaJGRUeLg4BAbO0m
+	8H9z/MO1B7sPmIYVibSfyZxaHwZsX/iMablUUTnLAOH7oQVM1teQwSslgrM4IcgQh3/9ud4T4sz
+	Wd3OVC8Aj2cNsV6RABKwSeOaHJ0METweJmTvCpgcEhEIlH0grsIiAovErZtkulvVpLJQ/mDOyQK
+	X4p/w/qbteeOy6YmxZwGh9NpnBMmm3Ra1+3Xk8fj94abkoW0g1kOHupxKXf4HNodBsR6AXHGaKN
+	CMjOVMF+d1Pv/Va3nrq//TRtQOgYHa+i73tfrhyZuGxwyKihCyjCZ2SLJrmqW2z8BVVbLVzvOl9
+	OUbr4AnnKsN0+p29qHZRBb+FlCxBGRAON3UxtJyMTiyyAZ/5qmKUR7uWACLedfif8hpRRxofA2Z
+	RUmQh/YiVfZeOIYQ99Mf8S2FWjmgMRIXLtP7HbCt0flg4/lHADkb7fjkLgo8dx9xTjVdPSufXCx
+	cVjBa7T3ecodNcg==
+X-Received: by 2002:a05:6a20:10ca:b0:3fa:c1f3:5406 with SMTP id adf61e73a8af0-430dca37a96mr9982604637.12.1798166584455;
+        Thu, 24 Dec 2026 18:43:04 -0800 (PST)
+Received: from archlinux ([2402:e280:3d52:6ed:433e:591b:123:597e])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce465f05a12sm1162177a12.26.2026.12.24.18.42.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 18:43:03 -0800 (PST)
+From: Danish Khateeb <danishkhateeb03@gmail.com>
+To: Paul Moore <paul@paul-moore.com>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	John Johansen <john.johansen@canonical.com>,
+	Georgia Garcia <georgia.garcia@canonical.com>
+Cc: =?UTF-8?q?Ondrej=20Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Christian Brauner <brauner@kernel.org>,
+	Serge Hallyn <serge@hallyn.com>,
+	Bradley Morgan <bradley.morgan@linux.dev>,
+	"Dr. David Alan Gilbert" <linux@treblig.org>,
+	Adam Williamson <adamwill@fedoraproject.org>,
+	selinux@vger.kernel.org,
+	apparmor@lists.ubuntu.com,
+	linux-security-module@vger.kernel.org,
+	regressions@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Shuo Qin <23159100078@stu.xidian.edu.cn>
-Subject: [PATCH v4] scsi: libsas: Bound the host name copy in manufacturer information
-Date: Fri, 25 Dec 2026 10:38:40 +0800
-Message-Id: <20261225023840.179926-1-26031212453@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	Danish Khateeb <danishkhateeb03@gmail.com>
+Subject: [PATCH 1/2] selinux: don't check setfcap when creating a user namespace
+Date: Fri, 25 Dec 2026 08:12:53 +0530
+Message-ID: <20261225024254.88465-1-danishkhateeb03@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,84 +110,79 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkB2_P4x1y1r0kU7AA--.38752S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxCr15Kw4rArW8XFW3ZF1DKFg_yoW5XrWxpF
-	Z5CFy2g3yUtr1xKanrWa17AasYv3W8JFyDGFWjk3s5ZryxXryqv34vkF4YyFn8tw1xuFWj
-	vF4vqF1Yka4rZ37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9l14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
-	6F4UM28EF7xvwVC2z280aVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8JV
-	W8Jr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xv
-	F2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r
-	4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I
-	648v4I1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r4UMxAIw28IcxkI7VAKI48JMx
-	C20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAF
-	wI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20x
-	vE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v2
-	0xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxV
-	WUJVW8JbIYCTnIWIevJa73UjIFyTuYvjfUOTmhUUUUU
-X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAgUSBWstMmNZdAAAsq
 
-The SMP REPORT MANUFACTURER INFORMATION response copies eight bytes
-from the SCSI host template name. If the name is shorter than the
-vendor ID field, memcpy() can read past the end of the string, as
-reported by KASAN.
+Since commit 2397c70f7645 ("userns: Let LSMs deny the CAP_SETFCAP
+snapshot for mapping uid 0"), creating a user namespace asks the LSMs for
+CAP_SETFCAP, and if they deny it, the namespace can't map uid 0.
 
-Use memcpy_and_pad() with ASCII space (' ') padding so only the
-available bytes of shost->hostt->name are read and any remaining bytes
-in the 8-byte left-aligned ASCII VENDOR IDENTIFICATION field (bytes
-12..19) are padded with ASCII space (20h), per T10 SAS-2 section
-10.4.3.4 ("REPORT MANUFACTURER INFORMATION function") and SPC-4
-section 4.4.1 ("ASCII and UTF-8 data format").
+Existing policies never had to allow that.  In Fedora, xdm_t can create
+user namespaces and has cap_userns { sys_admin }, but not setfcap, so
+bubblewrap fails there:
 
-Found while testing with syzkaller in QEMU. Compile-tested on x86-64
-with W=1 (no physical hardware).
+  bwrap: setting up uid map: Operation not permitted
 
-Fixes: b98e66fa0b68 ("[SCSI] libsas: add host SMP processing")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+"bwrap --dev" maps the user to uid 0 in one namespace, and then maps that
+uid 0 back to the user in a second one.  It has all capabilities in the
+first one, so this used to work.  GTK loads images in such a sandbox, so
+lightdm-gtk-greeter aborts and there is no login screen.  The check isn't
+audited, so nothing is logged either.
+
+Skip it.  Policies still control the creation of user namespaces with
+user_namespace { create }.
+
+Fixes: 2397c70f7645 ("userns: Let LSMs deny the CAP_SETFCAP snapshot for mapping uid 0")
+Reported-by: "Dr. David Alan Gilbert" <linux@treblig.org>
+Closes: https://lore.kernel.org/all/ayr3aPtaYJyujvp4@gallifrey/
+Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
 ---
-Changes in v4:
-- Add T10 SAS-2 section 10.4.3.4 and SPC-4 section 4.4.1 references
-  for the space-padded ASCII VENDOR IDENTIFICATION field, as suggested
-  by John Garry. No code changes.
 
-Changes in v3:
-- Space-pad unused bytes in the VENDOR IDENTIFICATION field with ' '
-  using memcpy_and_pad() per the SAS/SPL specification, as pointed out
-  by Martin K. Petersen. Dropped John Garry's Reviewed-by tag due to
-  the change.
+Notes:
+    Checking cap_raised() first, as suggested in the report's thread, doesn't
+    help because bwrap does have CAP_SETFCAP in the first namespace.
+    
+    Reverting 2397c70f7645 would fix this too, but then a task that Landlock
+    denies CAP_SETFCAP (new in 7.5) could still map uid 0. With this series
+    that is still refused.
+    
+    2397c70f7645 is marked for stable. If it gets backported, it needs this
+    series and 8db7265b44a2, which adds CAP_OPT_USERNS_CREATE.
+    
+    Tested in a VM with Fedora 45 (selinux-policy 45.23-1, enforcing) and
+    a79543c10b20, with KASAN and lockdep:
+    
+                                      before    after
+      lightdm login screen            missing   shown
+      in xdm_t:
+        bwrap --unshare-all           ok        ok
+        bwrap --unshare-all --dev     EPERM     ok
+        unshare -r unshare -r         EPERM     ok
+    
+    The namespaces setfcap_test selftest passes, and the results of Landlock's
+    cap_test are the same before and after. I didn't look into the HDMI audio
+    problem from the report.
+    
+    An LLM was used to help with this patch.
 
-Changes in v2:
-- Use memcpy() with min(strlen(...), SAS_EXPANDER_VENDOR_ID_LEN)
-  instead of memcpy_and_pad(..., 0), as suggested by John Garry.
+ security/selinux/hooks.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-v3: https://lore.kernel.org/linux-scsi/20261222023136.22692-1-26031212453@stu.xidian.edu.cn/
-v2: https://lore.kernel.org/linux-scsi/179764674802.5948.15185438668387031531@stu.xidian.edu.cn/
-v1: https://lore.kernel.org/linux-scsi/179758374445.5948.6748716032853142323@stu.xidian.edu.cn/
-
- drivers/scsi/libsas/sas_host_smp.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/scsi/libsas/sas_host_smp.c b/drivers/scsi/libsas/sas_host_smp.c
-index 2ecb85356..e71c5b633 100644
---- a/drivers/scsi/libsas/sas_host_smp.c
-+++ b/drivers/scsi/libsas/sas_host_smp.c
-@@ -267,8 +267,9 @@ void sas_smp_host_handler(struct bsg_job *job, struct Scsi_Host *shost)
+diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+index 54bec0ff7680..31315f7e5e92 100644
+--- a/security/selinux/hooks.c
++++ b/security/selinux/hooks.c
+@@ -2261,6 +2261,10 @@ static int selinux_capset(struct cred *new, const struct cred *old,
+ static int selinux_capable(const struct cred *cred, struct user_namespace *ns,
+ 			   int cap, unsigned int opts)
+ {
++	/* Policies that allow creating user namespaces may lack setfcap. */
++	if (opts & CAP_OPT_USERNS_CREATE)
++		return 0;
++
+ 	return cred_has_capability(cred, cap, opts, ns == &init_user_ns);
+ }
  
- 	case SMP_REPORT_MANUF_INFO:
- 		resp_data[2] = SMP_RESP_FUNC_ACC;
--		memcpy(resp_data + 12, shost->hostt->name,
--		       SAS_EXPANDER_VENDOR_ID_LEN);
-+		memcpy_and_pad(resp_data + 12, SAS_EXPANDER_VENDOR_ID_LEN,
-+			       shost->hostt->name, strlen(shost->hostt->name),
-+			       ' ');
- 		memcpy(resp_data + 20, "libsas virt phy",
- 		       SAS_EXPANDER_PRODUCT_ID_LEN);
- 		reslen = 64;
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
-2.34.1
+2.98.0
 
