@@ -1,82 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.77.23
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798201965;
-	b=e0q4ofOb1PieTMrKVUlawPOLzu30f3JUDHysp31ReJuD8wfnofSJbfTZWlYQfARcE3/+
-	 9gfOgtAkCdCquXLUWW6C0pqPZpwcy6isk0sbo+HNTs9hObuhgk/CesRL50evHK0Ud3ZLZ
-	 ekOLitguS6oGMx/usQD2TMxyZEp3M6qBZEMsGoPV46Baxb0n6IPi6kpKM4iZDvxxk15xA
-	 2UyhiAVfl3FjYn8r+6TIoWrWq945y5dqn+GwwudM2loZig9uboajW5dGY7ytAthE0/RPI
-	 Fkmefh1DtU7KHlb3jcokQTvCg0xGgt87pfhjW8wmKQtSRIRl/GYFK32q0k5Rv9+L5TQ==
+	t=1798202166;
+	b=QtD3BG2d3Nj3/KigNAt68efoAd1f3Nv8O3eZOMGpp4aForwQTgRwiqJeUPB8FhLHZ1Aw
+	 yEJOwEwc8fbDK4zcdE4PjtKbpOlaIg8xRw4PTn89POm8dYaF4hz/CqccPdlepKbkUf+xZ
+	 WeSL5BDlfSgLc0oOgD3RzygBSepz8tfXPjF6r1MZo0zNiqFZfUMstbk4KF777P4bxFBAC
+	 ryyaYDC7BGJ6VrPca9b8Sn+RWMWzjpqDck4Tgm74i43A49BF+oE90WOjko8U1Ii0IsTU4
+	 gv3b8kxD29+phjPreapAcllp3kKu18RnDwC06D2kbgxqwDID1OSLT6mH5SSUP+MZMQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798201965;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-Id:References:In-Reply-To:Mime-Version:X-Mailer:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=44AVK5uaj2Lagxtz/vG8xA7EKV/05mmaEJ1KJCI8llY=;
-	b=vEcStj7qr+GsO+4sg2rnWRR/ATWnjQCyxhWN1oxiwLpYH61V4OtGm5L2ggQ/4qTgB2gt
-	 DDbIerMhfhXP04ECHV+hpThUEMekCHo1crsg9nXFKCOWN5qbVMK9pxaYSTs196RciVnD1
-	 P14Uz1JG5nl0vUT2ZbsSgw8SwZDxZZwQFiOrQWO9+U/KHmZSJb0/RnPaS/GK9kbV2QzkT
-	 8RyOBhggnw5O8HoSUE5qlyfBtSo39N8fL3GwXq6pFFny/mIw4gmXaAqD2ic3U7jipZMCh
-	 aB6yZTCHab6VvY0b6rFFxGgitOiMIyWxYrbM4HXbtesyu+jJPX1XGWsIP7AEZ79vwIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798202166;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=NqLODSu5A8PSgyazdYkvKV+LXav3EvTQZ/8ApZJqTBQ=;
+	b=q0ODuiA4/tStB38Um/1MFpdoLNumY6e6nCNxQDV/WWQrsPF6n46fHRdSlJhBlIQKwHbz
+	 G70dwaB9EfgFIY35cwmkg4ZZj3iZLfJCAJMpgtVi1kWnuh9Yxa9orH7xn7NlVbLp5Rfsy
+	 NXvU5Denf6jVqA7s9+8KPS3aHTX8h2gKO/TgiY1bVKr34iZsDJvDsQa+NtdLrhF2M8NFy
+	 1Oe9sqGiKmnaBFhjyNWOv8Y/auhakh2ZqBiTg3IAdonZHNh9c6fz8uELtfxNyBUjCMybj
+	 3/mh8GpvXeiH+AQ7URfdtBB+fXhCRCIc9YraYc5FJee0hQnA1bPdkR6Sodu/dm9OQpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=email.cz;
-	spf=pass smtp.mailfrom=email.cz;
-	dkim=pass header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=d0BuBwuU;
-	arc=none smtp.remote-ip=77.75.77.23
-Received: from mxc.seznam.cz (mxc.seznam.cz [77.75.77.23])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zlkZ04OO;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14F2B606A31A;
-	Fri, 25 Dec 2026 12:32:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14F2B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=email.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=email.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A1FA606A320
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 12:36:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A1FA606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=d0BuBwuU
-Received: from email.seznam.cz
-	by smtpc-mxc-6cd498db94-s8jmp
-	(smtpc-mxc-6cd498db94-s8jmp [2a02:598:96:8a00::1200:597])
-	id 4e51b29ab0a500304edf3c82;
-	Fri, 25 Dec 2026 13:31:47 +0100 (CET)
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed; d=email.cz; s=szn1;
-	t=1798201907; bh=44AVK5uaj2Lagxtz/vG8xA7EKV/05mmaEJ1KJCI8llY=;
-	h=From:To:Cc:Subject:Date:Message-Id:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	b=d0BuBwuUkifUYse3nx0wNaQEeRVA/LwLcXZ/+QCGsjZuDN3Mdt5ln4egpVl1KK5CV
-	 3PdGo5TuYtdwC4DG+EhJ3zZylDf3sS+dh/WGU0Hjegfl8z/7dm+cqp796v7DkfAMvE
-	 K9NzKEmSsAaEK8W1zNvnortLTZfak37K1w3uID1jeRh6gFLOgg57OpHfI74dSnjNrC
-	 j9OAzaFa+kapQUXaU78ilT4b1H1LnRQ4huYMdT79Itd5uqI7pP0PDsNofWGGO+8h9C
-	 YYPpbMNpOCjCwFYGlihmvtU93QcwIfNuBYLJIjWoM8FZk7N4hP2AmL1+j7EZWnbVWT
-	 l4BpYWS41MFJQ==
-Received: from 184-143.ktuo.cz (184-143.ktuo.cz [82.144.143.184])
-	by email.seznam.cz (szn-email-ebox-5.1.48) with HTTP;
-	Fri, 25 Dec 2026 13:31:31 +0100 (CET)
-From: "Tomas Paukrt" <tomaspaukrt@email.cz>
-To: "Eric Biggers" <ebiggers@kernel.org>
-Cc: "Herbert Xu" <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	"Frank Li" <Frank.Li@nxp.com>,
-	"Sascha Hauer" <s.hauer@pengutronix.de>,
-	"Pengutronix Kernel Team" <kernel@pengutronix.de>,
-	"Fabio Estevam" <festevam@gmail.com>,
-	"Radu Solea" <radu.solea@nxp.com>,
-	"Franck LENORMAND" <franck.lenormand@nxp.com>,
-	"Leonard Crestez" <cdleonard@gmail.com>,
-	"Marek Vasut" <marex@denx.de>,
-	<linux-crypto@vger.kernel.org>,
-	<imx@lists.linux.dev>,
-	<linux-arm-kernel@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>
-Subject: =?utf-8?q?Re=3A_=5BPATCH_v2_6/7=5D_crypto=3A_mxs-dcp_-_Keep_the_s?=
-	=?utf-8?q?tate_of_a_hash_in_the_request?=
-Date: Fri, 25 Dec 2026 13:31:30 +0100 (CET)
-Message-Id: <}j.Zswl.10M0COO36{J.1hBc8Y@seznam.cz>
-References: <20261220190011.313877-1-tomaspaukrt@email.cz>
-	<20261220190011.313877-7-tomaspaukrt@email.cz>
-	<20261220194742.GA6798@quark>
-	<1L5.Zr0R.1Vp80ygTzAJ.1hABmf@seznam.cz>
-	<20261222211847.GC1103432@google.com>
-In-Reply-To: <20261222211847.GC1103432@google.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zlkZ04OO
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f7a7d28898so15032945ad.0
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 04:36:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798202166; x=1798806966; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NqLODSu5A8PSgyazdYkvKV+LXav3EvTQZ/8ApZJqTBQ=;
+        b=zlkZ04OO/uzvvYwklDYSmZmbRQkBFXqvtrd/HtV9c15fHd4LSXXcgpAHSjA4V21rtn
+         9IIERG5HAwQjjkYvdWuftSyr+mgWI4kEnNrw4FJhvrpUQhvSiohWU34ohI8CJ5hFxPTW
+         wJ4ay0GQqkv9shRt+0ROM1ofPCkkoqjbYHFJVE4aoOsC0q0nZZbAbHs4H30dFrbAm8b2
+         fyJMCnU1PzLS3IITkwOGUeaoDiINu9K1feGXsAn7eC2VALGbV1v8C9gWAV5nYR8flj6+
+         lkKETeBeDTEmfQh8bbxmhhn9l11pjiVel8SpKta3N3IJ/j23om+No0ztF+zp8ALLVfOc
+         sWzw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798202166; x=1798806966;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NqLODSu5A8PSgyazdYkvKV+LXav3EvTQZ/8ApZJqTBQ=;
+        b=Ur9cxooA3rQv8/T5S/TfUuwL8+8zQM7qKLOQ+NjQQs82+MuVtIo2shcqR2/2TK5bT1
+         GohB3jqa2R3/Ed0nXGIa/Ck1+jsjFb/xW+a1OsBOcJZVlg1ZQ0erZGfuAcCpi8d/dfzD
+         dSPowyNIQ8HQok1UpnXw6EkHIehky59+I8DGTIZ+T1EFLYMEwPOL8Chr1u0Kk5/3NVPZ
+         T6LX4igA3cAp3HKZJIPqVFGllpg/OVP94pGA35dmhJ+PZmLpaZKvxiA6ypAVIGS9tvIH
+         h3484yMt3AD+0LqdgbZ9RpUPg0kuDJvnGTlJhDvchbha0gIUqHM8LWvGuNQyehX/s2HI
+         zGeg==
+X-Forwarded-Encrypted: i=1; AL+hErEXo7tJQvfbPv7LJr8JSSe/CJ4l0V/A2BLOm05SbYRKXTDFGKNOu6VRVTy+wDRuqzv/+sGSgxMRfocnuZk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEc+U71v4GuVBd2epDdeHojVH/g+Am4rC4VV+K11WXzwC53BZHO
+	1krNEx6ekO89ATNp3yn9UQnyjZNfvRsqcowm3pj+aqTZXXvf1yxMvmlz
+X-Gm-Gg: AZFdTZfcgS1oCVg2iTRV2CGGSHlNnh2wyBhzhzngt1ArEumIhDKxCz9lSrxMYSzk4tR
+	AYltSYBhcYBPh1M0OzodMausuW9T1GR94FhgstYrVNKQoeJCJMbaOoyWJl/lJrbAWULxKhpUg9x
+	OX0FPwr4n1YiQCp8Al5jLVcsU59+JK1FSQFYBi3PWvj4fFeVhagQSG2Y90GPcfrDj6GSSeVmFxh
+	FhqZ5Sq5MHOd0K3N2Xbks5WPQ8qOndcvqaYRFgVh1twExAdmMgPW6k6BAHqVdLvHjZwH03/YvcL
+	RG9PP9k4KYIvGUqyXsWkUjmQC+e4k8etbEfbZKFbP5jrKF/w5COYT3zjvAoWGzSmVFuY0XryP19
+	xakYxIKScBb8+D8yyZ/Wt0xPpwkB6tuWmeQn/vQCdxFmiySFH0m5orUtMIR4Y1MZyY6Pna1g8zb
+	He9jdh3fqnKhYX3rRZ5cTH7xsjvXROztXozDOWxgLdwNRo6qLbpWboUI0D3SUFk0S27yMJ+mj4c
+	40eiyNrG4s4VDud+UD1LO6FdhitxCrUAKyXrLYT4xAkH05dxmo71ygp1YuU/yohTwL1/vLOEwzi
+	owHGegQi6uGO7XNdMek52ozpjZbeh4Rw5qX5evLgvVbJwg==
+X-Received: by 2002:a17:90b:1d03:b0:3bb:f120:3e1d with SMTP id 98e67ed59e1d1-3bbf1204e15mr6228657a91.15.1798202165588;
+        Fri, 25 Dec 2026 04:36:05 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4650b67c3sm2192095a12.3.2026.12.25.04.36.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 04:36:05 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: "Rafael J . Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>
+Cc: Zhang Rui <rui.zhang@intel.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	linux-pm@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] thermal/drivers/tegra-bpmp: cancel update work on remove
+Date: Fri, 25 Dec 2026 19:35:58 +0700
+Message-Id: <20261225123558.944660-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,32 +99,39 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (szn-mime-2.2.28)
-X-Mailer: szn-email-ebox-5.1.48
-Content-Type: text/plain;
-	charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi Eric,
+bpmp_mrq_thermal() schedules tz_device_update_work for each thermal
+zone. tegra_bpmp_thermal_remove() frees the BPMP MRQ handler, but does
+not cancel pending work items before devm unregisters the thermal zones
+and frees the zone structures.
 
-You are right, and I was wrong about digest(). I had only tested it from=
+Cancel each zone's tz_device_update_work after tegra_bpmp_free_mrq().
 
-one thread. When a thread and a timer in softirq context both call
-digest() on the same tfm, about 1 % of the digests on my i.MX6ULL board
-are wrong, and all of the calls return 0. The mutex in atomic context
-and the broken export() / import() are real as well.
+Fixes: 7afebede62be ("thermal: Add Tegra BPMP thermal sensor driver")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+---
+ drivers/thermal/tegra/tegra-bpmp-thermal.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-So the first patch of v3 will remove the current hashes, with Cc stable.=
+diff --git a/drivers/thermal/tegra/tegra-bpmp-thermal.c b/drivers/thermal/tegra/tegra-bpmp-thermal.c
+index 5ac1f63e163e..7893c0d059b6 100644
+--- a/drivers/thermal/tegra/tegra-bpmp-thermal.c
++++ b/drivers/thermal/tegra/tegra-bpmp-thermal.c
+@@ -303,8 +303,12 @@ static int tegra_bpmp_thermal_probe(struct platform_device *pdev)
+ static void tegra_bpmp_thermal_remove(struct platform_device *pdev)
+ {
+ 	struct tegra_bpmp_thermal *tegra = platform_get_drvdata(pdev);
++	unsigned int i;
+ 
+ 	tegra_bpmp_free_mrq(tegra->bpmp, MRQ_THERMAL, tegra);
++
++	for (i = 0; i < tegra->num_zones; i++)
++		cancel_work_sync(&tegra->zones[i]->tz_device_update_work);
+ }
+ 
+ static const struct of_device_id tegra_bpmp_thermal_of_match[] = {
+-- 
+2.25.1
 
-
-I would still like to add them back with a new implementation, as the
-last patch of the series, so it can be left out if it is not wanted. It
-keeps the state of a hash in the request, has no mutex, and
-export() / import() work. The same test gives no wrong digests with it.
-
-It can also speed up IPsec, although it is not used there by default.
-With AES and HMAC in hardware, my board receives about 70 Mbit/s. With
-only AES in hardware it is 53, and with everything in software 47. When
-sending, the gain is smaller.
-
-Tomas
