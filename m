@@ -1,60 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.143.121.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798169357;
-	b=Aac35ZLPQCsh3WmJRVYOImEuBz8fu8u5aIgElZbQrcytWM19j/XmJxpxQC8YLLm+oZoC
-	 owMiBaoKYKokqee8PgD890b6gfCyImCWamYqCZA1+fwZ8vy6UxpJIJdhFbuGa/y8g8Arv
-	 Z4BSnhHusceo4nhdtFgbylZaIBDQG6XGK4Z3xWj3nx9nh0HsEvaUTjyDi90jZTrd7mnnO
-	 aG0RQpn7IV1J6UZD8ko1eVPq619Xo6l9ijFiKWSuveHC1MWRGtv5MN9r3dZOsCSfwg3LF
-	 4DyxphcyicKqthIL3Wkzn9oEbx1XXE87rx+fG/qaPbFOSYEPHMv1AX8yozNIuZERPqA==
+	t=1798169442;
+	b=bvwq/sj4QkT5oYVSFY0bGW7YIlhZMX+G8Yg+8uT7JQLYsj+FH1uk2uHAbuV3kyHASYc7
+	 bQXyReSsyFLM2POeC03J9kDwgGlGo7wC7eXwlsgeuDz8VAHw09QUECKmvEeFdHUXiGxqc
+	 q+/rQv6rOnzfZ1BOVjcvQvx6IPgpBi6xodCCf1fmDhBcZGzMU9mycxbmq+M0krS2neMFT
+	 yvUjYZbB6dAXAqzw7OICloc8s2lFo9Y2yZQtd9edabFiUK/bit98EalfQd5LS2ZUU8FZN
+	 UMdBnLne4seZprPIUXcTFO6kQsPEzG0sFKW+VxPnIcwzFNSzYU0UU2ak6+xT8ThQIzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798169357;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=cP7qrW7hg2mxXc7kILdcIoyEV0e4myn3DC4FvW35ZiY=;
-	b=FRIKv3g7yyNKHzCA0jSXX+gO+YsilQUPxbi4XWvR/lrSYu8r9JDNgEmV9xHwe35NBtfS
-	 ozsRUDotUrnSZiUbcwxsTyRQ9RPMbSbTh5PmBUD75kIgYNBIgx+uttbcXFU/4QtUepbwp
-	 UB5EfPC/pqFdzd9qDecQwg2t7h8gPC4LuUAdxR6K0UIpoefezN8vxuuGASLykN53LEn5T
-	 vSQPtvYq8zelrnHbrJ7VHBpd+6zZfuK6lGAkgETKoMfaYqGLNxR/7nEotXi+Z7EUN++HJ
-	 aVoFs3/hVCWrV6B14aYAiSQCxpJdv1VTjHD5us6OLELn5nmd9N95WXn+DTxUi62LFbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798169442;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:X-TLS:
+	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-FangMail-Miltered:X-FangMail-Envelope:
+	 X-FangMail-Bounce-Flag:X-FangMail-Outinfo:X-CLEAN:Message-Id:
+	 X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=EIj186Xu/PXKMpMLvyGM2oX32Qi/trBJcMhFeRa/SzQ=;
+	b=n8KaXJ9rhPPcyOAPZtKnh1vo7pKDhRElvJ0l9Sct6OL0+A91KzB6Mf4yslH0p7HOSBsX
+	 sP8n8zE31PRlsRZ8IEJL/MbYnpRR3S6eAkvNVzipnB4zD99TXRXj6f+d3HLMMsjF+uABv
+	 EdRDVt4QxUYrIpBAIQymFcuumeL6sIH1XkW/4whuDwut5a7y5vBFXlUTgDF0QfLyqrh2I
+	 +QFLPBpLnPutBNfHAE9LZ6NftxcbWbCQJjOuvydZEt0lN0VqQFOnm09wSiNeM09KXz2IV
+	 fNk+fKx/9WhHADwyA6yrFZZUbkV3z9WAzYQ93VbNN7fiJToIg/PIesVT0Kfs1w6PmTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=ne9pQ3qi;
-	arc=none smtp.remote-ip=185.70.43.25
-Received: from mail-4325.protonmail.ch (mail-4325.protonmail.ch [185.70.43.25])
+	dmarc=pass header.from=isoftstone.com;
+	spf=pass smtp.mailfrom=isoftstone.com;
+	arc=none smtp.remote-ip=219.143.121.9
+Received: from spam.isoftstone.com (smg.isoftstone.com [219.143.121.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A930D606A31A;
-	Fri, 25 Dec 2026 03:29:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A930D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=ne9pQ3qi
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1798169353; x=1798428553;
-	bh=cP7qrW7hg2mxXc7kILdcIoyEV0e4myn3DC4FvW35ZiY=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=ne9pQ3qijJwPr1sPa/UdzgMi/2PUGoE2SQ1nUZeKqOtmeHrbU3dlHdhHhy/dPkdcv
-	 QRdnLmqHzACSDOcIiO1zMh9pEKczopYABhsyHajCmfyOI31W78xzWpflaIigzMLFPq
-	 qqMK0WR4mMNXyIoQs0HPjfUiezWr18Q6yZMS/PZiLCTQbkWrVhHToGi4SCO/xq+wQo
-	 PX3dyJsy+x+HoT3G5GaXB7VLfO032Z6B3ZC/MEyP/Zvul6S+P9FSbL4BWoW+XyYbJs
-	 29bIznNYQN1COSsQnO/9EvwBobEkVy8vOs9NyBvzUK5JoAYz/JnICd8J320bBsFc3/
-	 QDMZfqDXXbiGg==
-Date: Fri, 25 Dec 2026 03:29:09 +0000
-To: Mark Brown <broonie@kernel.org>
-From: Devon Openheim <devopenm@proton.me>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] regulator: qcom-labibb: disable OCP IRQ while regulator is disabled
-Message-ID: <YMNgG2XqBCo5CEEXp3NOCl44lqm5WjgyD5zBKR2iCnINe4HyN5QrOlOJSe5lB7L3t0PDU6GGC-oYjBXibOMnjXwb_Nnml_P9ruzJB71EdDg=@proton.me>
-In-Reply-To: <179812818956.962067.1837538421615360033.b4-review@b4>
-References: <20261215-b4-labibb-ocp-irq-v2-1-2cebe432aeb2@proton.me> <179812818956.962067.1837538421615360033.b4-review@b4>
-Feedback-ID: 195534043:user:proton
-X-Pm-Message-ID: e72f70835081245f63297737857bea4886496fe7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4932606A320;
+	Fri, 25 Dec 2026 03:30:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4932606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=isoftstone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=isoftstone.com
+Received: from ldzh.. (unknown [221.226.109.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: dlzhangak@isoftstone.com)
+	by spam.isoftstone.com (FangMail) with ESMTPSA id 4jwWTW02n9z22Vg;
+	Fri, 25 Dec 2026 11:30:38 +0800 (CST)
+From: Daolong Zhang <dlzhangak@isoftstone.com>
+To: Ilya Dryomov <idryomov@gmail.com>,
+	Alex Markuze <amarkuze@redhat.com>,
+	Xiubo Li <xiubo.li@clyso.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Daolong Zhang <dlzhangak@isoftstone.com>
+Subject: [PATCH v2 2/2] ceph: preserve writeback error on cap flush error in ceph_fsync()
+Date: Fri, 25 Dec 2026 11:30:34 +0800
+X-Mailer: git-send-email 2.48.1
+In-Reply-To: <20261225033034.350385-1-dlzhangak@isoftstone.com>
+References: <20261225033034.350385-1-dlzhangak@isoftstone.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,42 +62,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-TLS: YES
+X-ENVELOPE-SENDER: dlzhangak@isoftstone.com
+X-SOURCE-IP: 221.226.109.28 unknown Fri, 25 Dec 2026 11:30:39 +0800
+X-FangMail-Miltered: at fangwg01 with ID 6B2DE35B.001 by FangMail milter!
+X-FangMail-Envelope: 1798169439/4jwWTW02n9z22Vg/6B2DE35B.001/221.226.109.28/[221.226.109.28]/ldzh../<dlzhangak@isoftstone.com>
+X-FangMail-Bounce-Flag: 1798169439.6B2DE35B.001
+X-FangMail-Outinfo: 1798169439/6B2DE35B.001/4jwWTW02n9z22Vg/dlzhangak@isoftstone.com/1
+X-CLEAN: YES
+Message-Id: <1798169440.6B2DE35B.001.4jwWTW02n9z22Vg@fangwg01>
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B2DE35B.001/4jwWTW02n9z22Vg
 
-On Thursday, December 24th, 2026 at 5:03 PM, Mark Brown <broonie@kernel.org=
-> wrote:
+In ceph_fsync(), if waiting for dirty cap flushes is interrupted by a
+signal, 'err' (-ERESTARTSYS) unconditionally overwrites the writeback
+error already captured in 'ret' from file_write_and_wait_range().
+Because file->f_wb_err was already consumed, the restarted fsync()
+returns 0 and silently loses the writeback error.
 
->=20
-> How do we ensure nothing else is running while the recovery worker is
-> running?
->=20
-> --
-> Mark Brown <broonie@kernel.org>
->=20
+Only assign 'err' to 'ret' when '!ret'.
 
-Hi Mark,
-Thanks for the review and for pointing out the Sashiko report.
+Fixes: f4b97866223b ("ceph: track and report error of async metadata operation")
+Suggested-by: Xiubo Li <xiubo.li@clyso.com>
+Cc: stable@vger.kernel.org
+Link: https://tracker.ceph.com/issues/80704
+Signed-off-by: Daolong Zhang <dlzhangak@isoftstone.com>
+---
+ fs/ceph/caps.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-v2 does not serialize qcom_labibb_ocp_recovery_worker()
-against enable/disable transitions, and the Sashiko findings on
-regmap_update_bits() on W1C/W1S registers, genirq state sync,
-IRQ/workqueue teardown, and error rollback are valid as well.
+diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
+index 9eebc8bc0162..373b09027d76 100644
+--- a/fs/ceph/caps.c
++++ b/fs/ceph/caps.c
+@@ -2727,7 +2727,7 @@ int ceph_fsync(struct file *file, loff_t start, loff_t end, int datasync)
+ 					caps_are_flushed(inode, flush_tid));
+ 	}
+ 
+-	if (err < 0)
++	if (err < 0 && !ret)
+ 		ret = err;
+ 
+ 	err = file_check_and_advance_wb_err(file);
+-- 
+2.48.1
 
-I am reworking v3 to:
-- track regulator enabled state and counters under ocp_lock across the
-  full enable/disable transitions and recovery worker checks,
-- synchronize the threaded IRQ and cancel ocp_recovery_work on disable
-  (with ocp_lock dropped and emergency disable split into an internal
-  helper so the worker cannot deadlock against itself),
-- use IRQ_DISABLE_UNLAZY and let genirq manage INT_EN_SET/CLR and
-  LATCHED_CLR (avoiding RMW on W1S/W1C registers and mask desync),
-- roll back on enable/disable errors cleanly.
-
-On ordering with Yaohan Li's qcom_labibb_setup_ocp_irq() unwind patch:
-would you prefer I rebase v3 on top of his patch once you apply it, or
-keep v3 independent against your current for-next?
-
-I will test v3 on MSM8937/PMI8950 hardware and send it shortly.
-
-Best regards.
