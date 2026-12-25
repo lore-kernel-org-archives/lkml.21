@@ -1,90 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.84.251
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798229951;
-	b=WDuUX6l9wQ0zCbxbOIFidB0p75IDmOvxyJg7UVnah6U6GVHHOkOzSKuq4eFHU5JSr+CU
-	 aZvy14X+qqfqxBVPPvw/62c9mQ48fZlrQ05PJNzLuDEw43lRUfd5b8yLZjK0sEFt/tANW
-	 lfxUpSX+8NM8rWuSOgxAhpfKMiOHvCCbD4aekUrqcpFWvcQNU+3Obu65LOMSSsmme49OR
-	 R1+KkGJwgqItovte1biTBLEH5coFoD9GYSVKyG8/ZeMoZvHqNNb9Buu+gpxzalXHUtSZh
-	 LvlarHVrdI/Nk9eYYrmG2v8JHBst2+B+NVS0jRhonQ0UfyzX2rq16OEk3Pvk4uUw7vw==
+	t=1798230951;
+	b=dfsNzrr6/UceLKnO9C/RkmQ3x1WXoBfCk/rkC2sT9wsTYcGnwp7mVNEYELnxHsUiQpRa
+	 ddinM8nFD88aXk4xJHFnYD/gw3e64u3ESDzX6fbVa/OmYwzBEd7Cxxo5QWRYBDgz4COGz
+	 BhjSSfmPWDGZNSABGuZh474OuwFvt9YGl60iQj+sKm9Ja8DUfGLJyj4NRFeSwTFDK8Y4p
+	 PsdZXRD1rNYI5/s2bTBlR8WoKVh0K/GnjS+o3ivQLmUnhho33u/rKuPS/BYWPsakPkUnS
+	 Iolbz3cZ24Xdga4LGut/b11T6ze5QMBzhQn9RIlF5PTXoKn4XKzhKTreqY0t+pndSVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798229951;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=sEwOb5sI7To7DWPXKJu4V57QqUPA2IQ9bFowQilyZfw=;
-	b=WB/kqXvwXjyHNnrdahfzAMSLngf8UK9Ak71IeedGPDNHF2NTEqs/mL+cHffyfzuqnf22
-	 myym2nlaNOpZsyEpXkbjqEBiiOwg91z8VcQK+oOoKR2NRk0LsxJk+7ceysyJfKuzd6ZKx
-	 It1+PP/V+tSrfLWtrLpdZzKzw1mxLFLiR+IkdAGIZCZHbqBCqhDuRNt1q1VRm5+4X9fq6
-	 X0Q8cVTRhfJJhzT+MSwTT/2gv8OKpMT3m+uOD64iDbhn+6lU/Z0u3oqa+e4n9n4tpyILP
-	 ufyEb2EjPPDYkezmAvdcM9QLimWeDWbBW+qS6aUDdtOBPsCvLazLjf5nZLbo5WbFeGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798230951;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Info-Out:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-JNJ:X-Apple-Category-Label;
+	bh=OAyHcrB/xy/bFNg2hpftHXVsC2XhQK6bTdsfdXR6Lx0=;
+	b=NZgUhfizUTk405JTlJWBkmh9xnIYuUdx6NKHSmNwbRBvR1z+Tgzx+YUpjhBDislSO0E4
+	 6E3aJssk/LWzbdhA/UK76tSPkxCjnWkbOvEwxNXusF4NF3Pl5xqy8Wb2F+Uf5glHsoOZL
+	 NjCfTPxpjY6AMpm9r8WPoszL9++2gnoUeITrREeb87L6T2lwasaSmabE5Ri/WmVhBjmD6
+	 bf8kGNdlZNNFj/mVLbJPRr+J172vDOPHWKtSEvwAZ9Gx537C/++eWYVWEnl2ozLkPQedS
+	 wyvT9Ejg7eywnZXBuCFJ/VJVOcCUZ52fXGctkLKkPyrLP807vLFrdRdL/9UyFU2CaHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=tx9+UZ1Y;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=lCyixAaW;
+	arc=none smtp.remote-ip=57.103.84.251
+Received: from outbound.qs.icloud.com (qs-2007l-snip4-11.eps.apple.com [57.103.84.251])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B3E3606A31F
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 20:19:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B3E3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CABC8606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 20:35:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CABC8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=tx9+UZ1Y
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38d1f92f073so1132562eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 12:19:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798229949; x=1798834749; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sEwOb5sI7To7DWPXKJu4V57QqUPA2IQ9bFowQilyZfw=;
-        b=tx9+UZ1Y44L+5H682gn5sbPI7f87nkxECGJhNRN5pFplzNbAs//AxP+0jAAJ4mdeDB
-         cBshuwSWWhqiQqFD2XeikuqfzhfKRgQgYC9eGDhyOnKuU+3K1OT2XMtZwjToQdlR4jfF
-         kPv934h24CQPcIu/h1nizR8rzPzd0irRRb/DtXLlqc9w+txsIUJDzaI3Y6Ky4FVMy0UH
-         0C2Ah0TSjBPfx7r6ecGM6vLLZpNTUpRzXuY7jFHL6igfZPf2vajN7fa/OMJDO2kI2TUk
-         mUnn3DjDbvv2sAesc/okVDKjVgf0fqnZkb2pl7RWyyEAG6MCPMTzkFaPZVaTF9a9FrjL
-         3/iQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798229949; x=1798834749;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sEwOb5sI7To7DWPXKJu4V57QqUPA2IQ9bFowQilyZfw=;
-        b=xRTQkmq9jJx6R6b50qfUliseqilTcCJviCrQ+N+75uI0GSOk5YoKoxzDFOaD0IkDK0
-         vL351foKyOSYKngj50kR/p98+QUT5ttF6j8hOiiZpCGwYckJ9ld9s9HUKSGst9z5Qv+h
-         9k4A2QVGRcsdjeGyN7bDK0MlgjH96XN9l1sCC3vMR3L3COsHO5GG2JURehOPCYtRnoRr
-         hsHQ/4+T54IkJZH2QudnhP960IVIFtYbG7Tes68pvHe8YBOSF9ImIyOJ7UW9sHhPBYPj
-         w8fVZts5X0MJLuqbs7tUS/vmJAEcaLwHuJDKdWHqN0iJZ5ofdV+SchXQd+YgoqPjX8VA
-         vgDg==
-X-Forwarded-Encrypted: i=1; AL+hErF1qAUezsoP7Uy+YAY1bf6UbHu2hm4Jt2MzEwAHAJLdoRtLtGoaqduH8MMzof0JS1e54/2Ipo4TJLTHvCA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHFpJwAL1XxuxYVjkaXdE/N/q3Z27bt7uGCGXmcIxmv3uET8LaO
-	a1tK4zT/BDkPxHwezY3+U0lSb4kNY/jbMZ9KsoQ7r6LpGRYcZ+8pwI/JIYB71g+g+Q8=
-X-Gm-Gg: AZFdTZeApJY8NlU/oe4CfDUc8R+YcKk+T/YXo1RDFs+fYdKFWV8iJF8qUUVRbcoXTD9
-	SeANOrtYLmWdypuuzeC4WAKTdD2X94NhX5TOd6w0uOEfnNu/cLjlXMUfOuUFdpeYamIqRS5Oezy
-	2Bu1L35nLablucXmm68F8fhQtSn6rMb08cXvj40FumyPXv/2F0ajexrj33O4g7bKAmpNbW0YFWm
-	vxX/93lprBkum5Jo9TFI41nZmN7iLVMXq6ixtH+56pVg3B3JR8yK8F4afVUdA41DyNz11X72VQD
-	73IdFvWLeKidsfR8SJbiPE4sSb68bArPEmSgEIlzx0jziatYhehBc03UdJe9o/Xv0G2jvOK6xQI
-	AUvHShz1wblFeZWdBkQMMmYPJ5B8VIjaGC2bIgeyB7LMVFpLLjz+m7R7h5uQS7eZWmCUiPgBbXo
-	PWGhnTooBqXS/htgj8KnPEXRM8hULwZZNFLp6wcV3NVOdreVWK2CBN2mF+nCTaVAOEZKWiTNg0W
-	6lEzEAo35s/+/O3SDQN0IUqb9HPzdt7/UZWXr+H5FAL9D327+M4KhY4Xurfuxwg279YGVMzLTi+
-	MlGwUs23hsheukxt7u68uJuCBTa4AUjvYJqfAxN6qtnZcCqH6r+75KlqazRmtVO2yhh47pMWXfY
-	z2k1et8Id5V6pFVJINI1jXNll3ryYDf08tZXtpm8YrDrxH+NeOc5268u7MMmGS+XZwcbz8JTvwL
-	7QYkwrcMxIpYPOgco9Yg==
-X-Received: by 2002:a05:693c:a8c2:20b0:38a:9d80:b4c4 with SMTP id 5a478bee46e88-38ad34a9506mr13595402eec.0.1798229949157;
-        Fri, 25 Dec 2026 12:19:09 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2b40ce42sm12166616eec.14.2026.12.25.12.19.07
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 25 Dec 2026 12:19:08 -0800 (PST)
-Message-ID: <04c2b2f2-5120-4b92-8b7d-e63b3184009e@kernel.dk>
-Date: Fri, 25 Dec 2026 13:19:07 -0700
+	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=lCyixAaW
+Received: from outbound.qs.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-2d-10-percent-0 (Postfix) with ESMTPS id 8915730002CA;
+	Fri, 25 Dec 2026 20:35:45 +0000 (UTC)
+X-ICL-RepId: 01a2aeea-ae99-7418-99c3-e4b85c9a4f36
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798230949; x=1829766949; bh=OAyHcrB/xy/bFNg2hpftHXVsC2XhQK6bTdsfdXR6Lx0=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=lCyixAaWYojSyyPsGY3CBfkXncA09Rd0ngygMk6aMN4CFOdGcImMdG6tRcrXiiELUc9YhJPJmpYbldEXPAbJz90FDBg8A8utjQ80doUKIf43UnoshXCeS9YEn9npeUfc77sxvpw6YNrv/JLOT6DhIx5fI4+U82zdBMhZy4eC80H4NHLj1MHNz30AVajOS9qwM8jkvav5BI5Z/fNHrH5qNPif/PdY/z/UzM2Mm1s8GwZv7m/JZcbwMxUY511uXN003JuXIXty7U0jd95iyD5sCw8pNtc8449FurjLUjrsQ5WuZCbojb6HEmL8kzfJCVFSBSIe9FGtoGmaNEQpVB0MVQ==
+Received: from komputa (unknown [17.57.155.37])
+	by p00-icloudmta-asmtp-us-east-2d-10-percent-0 (Postfix) with ESMTPSA id C20CB30004D6;
+	Fri, 25 Dec 2026 20:35:43 +0000 (UTC)
+From: Cristian Mazzotta <cmmazzo@icloud.com>
+To: i@rong.moe
+Cc: aczubak@google.com,
+	aer@tuxedocomputers.com,
+	bentiss@kernel.org,
+	ciro.pedrini@gmail.com,
+	cmmazzo@icloud.com,
+	dmitry.torokhov@gmail.com,
+	jikos@kernel.org,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	rydberg@bitmath.org
+Subject: Re: On the hid-lamparray design
+Date: Fri, 25 Dec 2026 14:35:42 -0600
+Message-ID: <20261225203542.25146-1-cmmazzo@icloud.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <202b4e6fc00c89180490f1125e68fb838649f9f4.camel@rong.moe>
+References: <202b4e6fc00c89180490f1125e68fb838649f9f4.camel@rong.moe>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,26 +70,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] sbitmap: Fix out-of-bounds access when racing with
- sbitmap_resize()
-To: "JongHyuk Kim(MalHyuk)" <malhyuk97@gmail.com>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Ming Lei <tom.leiming@gmail.com>, Bart Van Assche <bvanassche@acm.org>,
- "James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K . Petersen" <mkp@kernel.org>, linux-block@vger.kernel.org,
- linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261225201639.1058200-1-malhyuk97@gmail.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <20261225201639.1058200-1-malhyuk97@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDA4MiBTYWx0ZWRfXxGUzwh7PYa0b
+ tNm1XiaxbVs2j9CMnYll+kvq+cqAv7sxbFaiErBng0dl/P4e1KklCkcJTng053KyVD0tGgXyaK3
+ AxYm/eHnydlTf+mYqGpcNNalOuzBMlrPww0n2g/6t2mnKdq14A04i6NEeohwCANgSC0Uu+PNW0N
+ I52132KgZAfshCjbPze3wSD0pWIcZ1A0dt0EtQzR5DSl7YsU+9ODijT4nO86iZg9btj/uyzY9CT
+ D1M//+kqeOAhUnF5LYvWe29SqsL6bZfVcG0u1iqjsM8v/2ieLv1/oh5kXq7s8JbFWcSMzG/DKD8
+ GHN8oFRJuNAjnaXJSdd9S3V1y7E9SuufRBXGOpHEYky/C7ls8EyltpfcvvN6gk=
+X-Authority-Info-Out: v=2.4 cv=PalqFShd c=1 sm=1 tr=0 ts=6b2ed3a3
+ cx=c_apl:c_pps:t_out a=bsP7O+dXZ5uKcj+dsLqiMw==:117
+ a=bsP7O+dXZ5uKcj+dsLqiMw==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
+ a=zMoZyIPnO1cA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Lz8lNifEoAKVmCoaIBl5:22
+ a=zaE7u2tvhngv6054aE9a:22 a=NEAV23lmAAAA:8 a=Pu-IToxG9kI35xGk_uwA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDA4MiBTYWx0ZWRfXwIeML/dCKG2D
+ 7a62d0tOtd7ZXuhO0PnKlPeIOfvohVLXa0OU3wczsgn8laTelXMx6w874SDTb3DTsgsAO/0/RaG
+ jPsdutVtIuQdZrVdSe8LcjsCjjCC8Fs=
+X-Proofpoint-ORIG-GUID: dBxatyce6juQvnoRe3-xdnhsTTcsR0SI
+X-Proofpoint-GUID: dBxatyce6juQvnoRe3-xdnhsTTcsR0SI
+X-JNJ: AAAAAAABdpV4VCG9FyBjzIdvLyGE1DikYA61UnGnTQvSF08Ncd+EeiFHwJfA7qX3kduVCb
+ 0CaZ0gdkwGp6MPAjf+QgXVCnhxVEAJEZgcqXJSdOTn9qk/6QaACzYApun/x7IiXUxsUDTP
+ 4BoHApGKfX9FxToUhD6ZpxmeOFmEK7GYn555s7gV60c6JPgcXPGmDdqszSHZt8FtMs4Yp/
+ PintMvw0orl/k+ZdEtZKwL4tXVOBEQwf9P1BSrIWEiefT0LNupoN/hnMesREKDsXqIeKQA
+ VilY2lT3bYjY9PCICFeTv+MNNmmUItT6e7Ftl8pWeqOQjQ6H13LR4Fy62S3HhO/tI8N2GY
+ Hc+1OOCA8w/mbk5W2yZ+I/4LV4I17Ygjq0/GuKH8qqU4+93wCUW4tK5uVnUCjVoRUY3RqB
+ ajjZD2ULyULQiXA30TIbWr3eOLxfCBYCSXjiQ9UDvCFHcpgyjpJX+8/GVdm/3FBWnQDqm4
+ tYkdDiE2NAqWicj4sG7/3fiEpgZDqQUzmfRZ7otJryMQqfB94o/pChGrTErEbUy5BnGlW/
+ QVnj7S1HChS6EOPzW0aAj25PjhAmKorhMqmWda++UJ3G0Jr/NG0hhw+uESVbjZk6VH2FFB
+ zZLepi0Z4sHady0ogwU//J4rcvEX+8I2rQFkMQ2W3O8VVKm+0j+B8iLxacPm3CEAGVESux
+ FQUCuEvifGr1qRbWFSvSOfVbzDKwBFGfAAEzUs4gLVi0BhXuA2fb4TsxA4PUUlqjV7OiO2
+ ue+9SOx5wuSlAByhk33AyCYN4LkhnmtytN2nXzNtXzCi8pg4TjiC6/w4L8J/kCYwcPlyAA
+ B+Hdwf6PRY3cV5LiUmw2FjWNkfUclCNDQ3WP0YS25/HOP09GowWSHhvkHtMYkda+D/Iii6
+ /rDtd6jB+PDqIykp0AP5xT22FuO5r9gvf8UFnX5vF2GML5fs70WgHRDNWohHjY3r3kSGBm
+ JB4DCCbkGf6U6QzCKd87Nt6d4HNSHfxnsVRBjRJBu+0Xmb9ENX44LwSt8W/XOr3Mzf3L3y
+ o9/5ViWS0iKED2pO2EE2oE7Enhvbz41d81MgOg+OgOC89rWsH7kNhCdiEgsTqEeaqnBQqW
+ E/txRbi2nft/EZM7nbosouQhqGif4SEEtognoE3iWOWn/ld7jLP3NgfpBPnZDhiimEgex5
+ G1g9WQY1h+cHZJRV9omqw6DnF2PrgcLaMVQLvKcdw4+dIxWl5gXnOs9sU2Ga7ArHp6QyOr
+ 0AFzjVgSmFywKqA6QPjMwBjDOMwJEWoOP1LVLochCJVLX+FCQDOiv0XCGgwqlIbvQ8uxHQ
+ xnT6jnSoV3GEbyI8Y62yF7B9UKyFPDGOIUanbD
+X-Apple-Category-Label: MTAwOTY2NDY3NDc6JGNhdGVnb3J5JF9QZXJzb25hbCw=
 
-I keep telling people this, DO NOT respin and repost so soon. Let it
-simmer for a day in case other people have commits, don't knee jerk
-react to a review and repost.
+Hello Rong,
 
--- 
-Jens Axboe
+I hope you're having a wonderful holiday season. I have just pushed
+my branch (multi-collection-wrapper) which has the hook and wrapper,
+which gets my keyboard and both ENE zones working!!
+
+Link here:
+https://github.com/BoiledEggs18/linux/tree/multi-collection-wrapper
+
+I tested both zones on my ENE controller to work independently,
+unbind properly, and keep different autonomous mode states, all while
+keeping my keyboard working as expected. I also tested with KASAN and
+lockdep on.
+
+This took me a little longer than I would've wanted, but I noticed a
+couple of other things regarding this driver, on top of my device being
+extraordinarily quirky -- I literally found about 6 other, unrelated,
+things that can become another kernel contribution because my device is
+just odd.
+
+I found a bug with the autonomous mode, if someone writes a color
+through the sysfs while an hidraw program keeps the lamp in autonomous
+mode, the trigger will read none, but the hardware stays autonomous.
+After release, new colors are ignored until lamparray-autonomous and
+then none gets written.
+
+How should we handle that?
+
+Then there were also 2 small bugs I noticed that I left alone:
+ - The multi update loop uses s <= count, so it reads one too many
+ - And the range update limits idx_end to lamp_count instead of
+   lamp_count - 1, so it can write past the end of lamps.
+
+I can send fixes for both if you'd like.
+
+The branch still has my heap-allocated bitmap. I know you preffered a
+smaller MAX_LAMP_COUNT, so what do you think it should be?
+
+I'd also want to work on suspend handling next, if thats fine with you.
+The lamps stay lit during s2idle, and on my laptop, that's 12.35W at
+the charger compared to the 2.84W with every zone blanked (measured on
+my older multi-zone branch). AFAIK, plugins don't have suspend/resume
+callbacks right now, so would you want those added to the plugin
+framework, or handled somewhere else?
+
+Happy holidays,
+Cristian Mazzotta
