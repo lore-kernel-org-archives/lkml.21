@@ -1,91 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798207315;
-	b=Z1l7JfFgbwOk7KjLPgy8K94SZ0vUWRhJgX/KLZwuwB8BO+E1fA7YeUJ+fIAnAR+Ub/By
-	 +7iWIUq2/IeA4RfCEkW3PUx19XhGj4AfB2PxCpBhsl5cjO8NfxVxxJYkZAs32CEei2hG3
-	 Y5XMEd0RmPX1iK28ANwjTe0tXpV4wRzf3ntdUTHDeVwFyfvHtQWcPRD6HofDWrhcHhQPs
-	 hXMLP/glY556xPXPw4pU+uf/hWdoOCMwN+5zRBfgDzCug9F/HMYNnye40aftenaMjX091
-	 H5/QRrt+5JbWauINDLQHCcwwtEUTMR5xn+hY2XC9fNhbSLnzdlPu7IvWWFKjMsIbmpg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798207315;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798207386;
+	b=xQfcMDsD320V2gO3crjADcdB19a6X/u04NnBzTVX/CStBcglrb34qU0KV/6S8hbP+P3d
+	 Hb9iorJrax1AiQfUGpikoxXyuEZSvtEbPeUTEP3H4KKmKg4Q/a0uwaa5I+gDwaP/ShNJ7
+	 14eH0dnpMhoBwyFd1DEnIhVSXKzbeJpEfnlDkzjyFxqlGZg5Ob0sLhZFNefj6LmmevqzF
+	 EGSv2rYjhNPD9+grMblMjpnCT5X0R47rRBtlVRAfA1+m/wIcR+j20Umfbo4vdELMA2n15
+	 Wj0ZvR2Xd7I9TVTO1RP7+wUC5aeHO7xHcCiYUKViuccMXWZPDOhQLWOluZCND/N9yCA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798207386;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=DymbUCu0vYmcKuwzlMIIvhVWQGK5NlJy6YiLGx3vUos=;
-	b=h6B4eyPRlpehC9Mb1rkS/3ELQ5jjI+Xgoirq+OwefbeobV3KpjCo6P7vLOVEP3P7cHA0
-	 oG5ll5jlVpt3+s3QUVG2UAbmCtyDGkOSNQJ3EFy79JzLPnuoUPhBki9qUqQKGDT3oC3oO
-	 f85QiZwThICbWTqv64QvT8xZyglQdess3+0QGGAsIAq6fLfYdfjtpx4lilc5AcORfm7UP
-	 ybTORZT3A24HOmCLB2PmbZ5UhWZsXWaWyOTN/mR+kE5KDoyQI5nSTS85iXU3xN6Y1InaM
-	 8AkMi97pNWiN2kuaeL/VlxNrVyQ/E7u+Owy87a7UkuTt9Uy5XOudqKjtnrdx25l388w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=gJd3PpRAa7ZuYgsAEOy622kDvA3hEYk5T90xW3F9UCE=;
+	b=eJ46WjuzbZkuT+rhSaoAHcr1T/xFQ3zUTkdS5ks0UC8M+aZ/lc+mt8exX29u7KYS4Hjs
+	 QOObdXQp0Y+BHBv4fa9mcFu1hyjHODAEgCSR7no8AvVgOHoRZQaXk3xVr4n83hc8htY8H
+	 iCKu5ROOYSTxnpxGz9dkWifg7hWN+xn+otNbtsqZJ5IukI7iv/bYKGo5FzpvXMNCmvxJF
+	 Hvr4Y0xeJmdc9AAce0OT3QvwNeOf4/qDdWgmowjAXGxf6m2r1F5/F0f41ADfZpaXaG0/b
+	 C6syCHycpW10MnywiF3BF/U8dLLsPrHA5fVQEzGQS4We/beOvsO5/LLD4prhIyPbdaA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MjpxSUjO;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hJbdeSPU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2A46606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 14:01:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2A46606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FDFE606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 14:03:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FDFE606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MjpxSUjO
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f74b3a1c2bso24936955ad.1
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 06:01:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hJbdeSPU
+Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6bcbb79c939so4493020a12.2
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 06:03:06 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798207385; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TyrPUSa3ikrv0NnPRGV9JW99k7kISKn/Ei7MB/7GEHI+pXjrCAwhumbGKCW0Q2xThn
+         stPkvOkwaxY/1aq2dLEjVn5SRJ/DelD0jNuhlFTI0s0jLy68QIGXbcel8JyStcMdMb5m
+         CM0YtiW38x2L/4JmsGhoeUMGJTrp6P4LZR2QKg0V+dyikdzYMyi4ymiOGhLVKyRDv6xN
+         c3opkEtZd0QkRZWzdTmBY0OwEV/sfZcD7FzeXIOserI2fNGKJtno7JgqfJKOPvGqM5Cl
+         AJRqagQW1MoA02xrO/plhQSUXbmTBW+1yJBt4ecnn0T58nSAma68hRqALMHKwYhyCMk2
+         ik4w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=gJd3PpRAa7ZuYgsAEOy622kDvA3hEYk5T90xW3F9UCE=;
+        fh=QWqRLIoIqc4AzcoDgqzAwKLW+WxUBmSj0FnWRU5HqrA=;
+        b=RHVi5MhA5bbUjndRiSKF8UCbkLQtPv3xbP/MXDEEh2Y1Mi2LpNTsXD613gPZ/aMEXd
+         SMPpJnv5wHMgQkF1oETxAEz/ezHNGXxV0LXpUVWuQA/Ti3YGC2v3pyedoc7UbnFgU4pj
+         zx17lX29jhT0DTS0329PItlSb25B/o3ISwdJptT4S7HY+qXzoeIe8CO21Eg7hmupSJCq
+         uDT3+WEIy9YN0fvsoQH13ZqL7H0jNOXYxUaITgTjZhW3HezU9lWJUsZeop9GXo7tcWw3
+         eYrpZf6sdXFNB0eR5C6scQiv19io7X1UUUjWwxNNnCTRwRPhczma7DW6chd2wBhUr8PZ
+         jfTQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798207314; x=1798812114; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DymbUCu0vYmcKuwzlMIIvhVWQGK5NlJy6YiLGx3vUos=;
-        b=MjpxSUjOv1TDXY/BZzsxnR9qhqqVu5GO97Db2VPYa20aMVvngW/zCM5EIjzAOoPGbg
-         zGYZvffVS4hvo9jlu30W4dDXMd+wTakFAbByq12202y/kRA1k2+FZq/Z7Qy6qLRwYazI
-         tE04uIJoH9H1emNsmbo4n2R7dFHF0g7G1GYU9YwzqTlVNcNO6JpaH5sSYjiktLddPEYP
-         ENW5quzoraWIxIMtJgyUqyBiaog0K4GVGQlLsGYwT+37uVlfbPStrN++avN6RafvIyep
-         puEOiruFSmwYvwAvY5BTrMOr493WAhkRyC+P0m7u5dvjvhXRYv6LLR4vpYCXpFBQTC9+
-         Oo7Q==
+        d=gmail.com; s=20260707; t=1798207385; x=1798812185; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=gJd3PpRAa7ZuYgsAEOy622kDvA3hEYk5T90xW3F9UCE=;
+        b=hJbdeSPUG1Io7lfYEr6aSHnZHTCv/CGgmsbWdfqXde4f+6ANrKbDj4594pOpt9UgvR
+         BTNzgcSVJXODP1r00KiG4YgDS0pblw6YXmQEJzz2Pamf5NjGgq2JjKqHERF+WwIfLjXq
+         rP3rWJ4yyHl37SiUZ3HXmVqp/szZvd9UueQ8RGu9XILDOKSpxLsB4R1S7RgrFpE/yTCo
+         Bl45qiUUQipw6RfWkft1SDZLsxVAxwcrUG1T0LeJNSXYoH9L0s4v8jPOhZQ6cl34PNTK
+         UzXWf4r3jXVixZchXwGaSd58MPqfR1czmbeIWPvwKixF/09DgKNS7uzWJLWissvirCRW
+         RNzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798207314; x=1798812114;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DymbUCu0vYmcKuwzlMIIvhVWQGK5NlJy6YiLGx3vUos=;
-        b=yI1xPrARPVIaqkVW9x4PU8zArDl67cg+eqlYYm0nbcBgCHC/QxLSFiMmr1eqYZdAe9
-         g5+aVuvBJFt/ouMx63NwiROAkDVAX/M7+nlRZLCEiGSJDTx93VTW8gqtOKfmeRcnCWlx
-         GB33vFqnnhrZeo5t9Rd9VagQ5czjN4/qPFsCCPX7xY2k8HnoXglHarRELsu/6aVmCdN9
-         8ZsBTGS/kLq36YDNZDdw+tw4t8qKrAVmQTqYaJAcimyfea5skUW290M2+qIaFcSvqGes
-         ocVux+RaggyO3Ui1IWh2TfXf7MQrPGdlGNzbDN5m/yrIwXAW5tOF/2iKgDm5gn2HwKuy
-         00mw==
-X-Gm-Message-State: AB4q+uG6qY2N4hBTC2n+J2ZjZWAuHV6vDBEq7HaN/HFSKAUkzLVrYGGy
-	EL6QF8m5SGKd+nv/RK85qCa2hN9BMLfXB7LoRrU5a5d2u0enqwk0PkFcQoWZq4Be
-X-Gm-Gg: AZFdTZeQoWaDmhs5JauovKNX82Fs40wuROa1HKuAdt72pT/Q8VWLZOC3VVerM9+c8R7
-	PZeNJtEdgqva5HFtv6xWfXsk7pGLDZKliuNNDBAWgYQGLqQXyRG5IhfH/jpVsTUJtHQGDoiHUs9
-	JUbPbr7SyAuWfv1O08eR1B6Bo+C38CMj/CgUJP8oZnTGBCJ7nCMX4d3rCniAxlwq3ZAwUiu7G6c
-	C7AuW2EucFhI97Y/lOAE+L+8RKjpVdyg4dUTutRDQtFd46dWIzaErdzgQzTbPJQ4Ijf/EaijF5L
-	Pm5Xo0tslRIvarvRRjXBPxcYr/o6bVJrWSLFH/T/Xji2Hn4ejecVl4z5D22wNwZjD0mJ6rydaEO
-	XE1cE4ER8/bfrVMm7gtUX0Jt1JQfvzR1Y6XEvU2jCubBEhNUOemNf4xn0WwD3A9QYi+7nv1VXxD
-	ltE94txeh1uuSeGaQ69Y78eJ7zkt7vE7jwV1irczzMFQaVea2DOa44VbzYPL151GQC9feYR4h1Y
-	ODluX9CDrbuPOJOknrUSIi2oe4tIJ+ehJsAo2/GanQkvjHWnByyfskxpeu9JtvhCxc6+NyvfiXF
-	Tz6XNke9fLKK0CnZzppQkKMS8mNuiw6x+rCUUM3D2ZY66S1gAcLiplzVj5UudkQZgCu1yoIRTls
-	VzuhenYMlAI6uNvIUeSalT+LdTtffK1If6Toge1j1y+OvQQzpY1o/3datmgrDjsRY4yqe5rZ/Rw
-	pryWl9pjmYtg0xNWaQmZbXYN2EYZ4kWGo1mwx0Oh6ItZJ4qYb5I7UWQd500mm0oltP
-X-Received: by 2002:a17:90b:264d:b0:3b3:ae0b:4e01 with SMTP id 98e67ed59e1d1-3bbbb4a1550mr8948390a91.13.1798207314100;
-        Fri, 25 Dec 2026 06:01:54 -0800 (PST)
-Received: from bishnuneup4ne.worldlink.com.np ([2400:1a00:3b66:2f78:a1d0:905:1552:36a1])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bae938e379sm16266835a91.4.2026.12.25.06.01.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 06:01:53 -0800 (PST)
-From: Bishnu Neupane <bishnuneup4ne@gmail.com>
-To: akpm@linux-foundation.org
-Cc: linux-kernel@vger.kernel.org,
-	visitorckw@gmail.com,
-	Bishnu Neupane <bishnuneup4ne@gmail.com>
-Subject: [PATCH v2] lib/math: handle x < 2 in slow_is_prime_number()
-Date: Fri, 25 Dec 2026 19:38:52 +0545
-Message-ID: <20261225135352.78621-1-bishnuneup4ne@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        d=1e100.net; s=20260707; t=1798207385; x=1798812185;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gJd3PpRAa7ZuYgsAEOy622kDvA3hEYk5T90xW3F9UCE=;
+        b=sECA280Ftqg/BO+UM5ELHi26s1bxI3g4S4OwNxrPGuB2i4ki7jxNb+zyvhI4mWzpDe
+         nPGITzJ50QqhueXV829svFiLZ6T2WFJqjk1f7q0DWWXvvnizrECO9Coq9X646s13pZz5
+         ma7wdX+kNexvI8uj4B4T2HlckKY3wLL5C3WQZXHo8aw/OUMAgp0rEV9ljwX8WHXkfyQ5
+         Nuk7aiRmILi1J3CwBT+HR67OU8cfYL0+7NR/Y1fCWiXF/uhOCu6X8mLl1Cz2nzfWc+gR
+         EDmWWulAPmGlq4Cjts8JMKU8pRPn9aIjbl1C5OysaVq0fRnOxq+MjsZAmtqvzc2C/eF2
+         u6fA==
+X-Forwarded-Encrypted: i=1; AL+hErEJvnWCgaS8diodFZMRnHS5HKcWRULeUiIXF2UA0caiVXuv/eZAsIQmMuu9yI1PWqZbYuMqKT1DzT8GNtg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH5WBGqzTglBvH5YaGrmhrLXKNthfgxW4DoD7pPu8RHlJndG/6A
+	9nJRXE+lsjFgJWK+TH+AabJA5t6Ab0jkVg1cOkJE+KXji5lHSTIslBnt2373TlPVE65qBlA9UOL
+	2rRfzIZDQJqjmadHBnS99L6iUDmI1wuA=
+X-Gm-Gg: AZFdTZd1j9mos/KqOF3aNpqi2ZlB2pOHheG9UlrbmTC8/invhKAVFlr2ZySVY0dgq+U
+	fMCPeMZhJCStXJZmbwcwgHQceiQKYkPE5sEPgOlcyZVjfIdhYugTQLe42drU8iS72THnH+ZwnUa
+	1vWVygMY7tQodmKJB8w0OsmWYfMRZBKwzSl840mV7Xk1KUDwIHSL0n4xUSKX1TVCmSnhm7om1Lx
+	qIRb+JiAgUAD6toGJ9u8YnuJGazA/DYpJoQTWw8nQZ7BhEcjsmQAkFq/99bBbE/R/+F6sgHu+l1
+	THrVnlwcsvbbfIYd681QiId7E02j459Ii/IfEZZqIMy87G7wyLWyFzi5ZPfp+Ioq27oWDWDdI9r
+	rvngKVB3BKqslDCmyZJ4G1OgNsFih2hELmVisPLrFaiSOLVPdYAk5jScM8wJie18S2st5Y5LeOk
+	gQP7cioMbgPt9T+rZt
+X-Received: by 2002:a05:6402:28c9:b0:6d7:ea4:ae62 with SMTP id
+ 4fb4d7f45d1cf-6d70ea4b0e7mr1568634a12.41.1798207384547; Fri, 25 Dec 2026
+ 06:03:04 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,61 +105,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261225023726.105514-2-eraykrdg1@gmail.com> <DNTRTNI4VCVK.WZ6O03KDBTRK@schn.dev>
+In-Reply-To: <DNTRTNI4VCVK.WZ6O03KDBTRK@schn.dev>
+From: Ahmet Eray Karadag <eraykrdg1@gmail.com>
+Date: Fri, 25 Dec 2026 17:02:28 +0300
+X-Gm-Features: Aa3M54rD9mU8_dmGeRsDri4tK6wAoIdwIfmFFm0XemHGPMwpmmPBjCMlZDLOjFg
+Message-ID: <CAHxJ8O9=Aiap7tGk_+iowNPwRYZzxD4v0Jxtvegk1Q1JaSTkow@mail.gmail.com>
+Subject: Re: [PATCH] HID: hp: Report mic mute button on HyperX Cloud III Wireless
+To: Sofia Schneider <sofia@schn.dev>
+Cc: jikos@kernel.org, bentiss@kernel.org, linux-input@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Brian Mak <brian@bmak.me>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-slow_is_prime_number(1) currently returns true: int_sqrt(1) is 1, the
-trial-division loop does not run, and the final check sees y == 1.
+Hi Sofia,
 
-Return false for inputs smaller than 2 before computing the square root,
-matching the definition of a prime number as an integer greater than 1.
+Thanks for explaining this, I had missed the ALSA path completely.
 
-The public is_prime_number() and next_prime_number() API serves small
-values from the cached bitmap and only enters the slow paths for
-x >= p->sz or x >= p->last, so this is not reachable through those
-interfaces.  It is a correctness cleanup of the helper; extend the KUnit
-test loop to cover inputs below 2.
+On Fri, Dec 25, 2026 at 2:18=E2=80=AFPM Sofia Schneider <sofia@schn.dev> wr=
+ote:
+>
+> On Thu Dec 24, 2026 at 11:37 PM -03, Ahmet Eray Karadag wrote:
+> > The mic mute button on the HyperX Cloud III Wireless mutes the micropho=
+ne
+> > in hardware. The headset reports the new state in a vendor defined repo=
+rt,
+> > which the driver ignores, so userspace never learns that the microphone=
+ is
+> > muted.
+> >
+> > Handle this report and emit KEY_MICMUTE. Userspace treats the key as a
+> > toggle, so only send it when the reported state changes. The headset
+> > unmutes when it is powered off and the dongle reports that as well, so
+> > the state stays in sync across power cycles. This follows what hid-hype=
+rx
+> > does for the QuadCast 2.
+>
+> Hi Ahmet,
+>
+> I previously tried to implement mute button reporting in the exact same
+> way, emitting KEY_MICMUTE, but soon discovered it was not feasible.
+>
+> The HyperX Cloud III Wireless exposes a hardware ALSA "Mic Capture
+> Switch" via snd-usb-audio. When the microphone is muted via ALSA (for
+> example, from GNOME or with `amixer -c Wireless sset Mic nocap`), the
+> headset syncs its internal state with the incoming request, but also
+> echoes it over HID through the HYPERX_RESP_MUTE event. This causes the
+> driver to emit KEY_MICMUTE, which makes userspace (such as GNOME) toggle
+> the mic back to unmuted via snd-usb-audio, triggering another HID echo
+> and an infinite loop.
+>
+> Since we can't differentiate between that HID echo and an actual button
+> press, there is no way to reliably implement this feature as far as I
+> know. As Brian's reply showed, it is also debatable whether this
+> behavior is even wanted by all users.
 
-Signed-off-by: Bishnu Neupane <bishnuneup4ne@gmail.com>
----
-I used an AI coding assistant to help write this patch. I reviewed the
-change, build-tested it with defconfig (lib/math/prime_numbers.o), and
-the math-prime_numbers KUnit suite passes under UML.
----
- lib/math/prime_numbers.c             | 6 +++++-
- lib/math/tests/prime_numbers_kunit.c | 2 +-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+I can confirm this: the button and "amixer sset Mic nocap/cap" produce
+identical reports. KEY_MICMUTE does not work here, so please drop this
+patch.
 
-diff --git a/lib/math/prime_numbers.c b/lib/math/prime_numbers.c
-index 95a6f7960..204edce1d 100644
---- a/lib/math/prime_numbers.c
-+++ b/lib/math/prime_numbers.c
-@@ -77,8 +77,12 @@ static
- #endif
- bool slow_is_prime_number(unsigned long x)
- {
--	unsigned long y = int_sqrt(x);
-+	unsigned long y;
- 
-+	if (x < 2)
-+		return false;
-+
-+	y = int_sqrt(x);
- 	while (y > 1) {
- 		if ((x % y) == 0)
- 			break;
-diff --git a/lib/math/tests/prime_numbers_kunit.c b/lib/math/tests/prime_numbers_kunit.c
-index 55ac160c6..d24016834 100644
---- a/lib/math/tests/prime_numbers_kunit.c
-+++ b/lib/math/tests/prime_numbers_kunit.c
-@@ -19,7 +19,7 @@ static void prime_numbers_test(struct kunit *test)
- 	const unsigned long max = 65536;
- 	unsigned long x, last, next;
- 
--	for (last = 0, x = 2; x < max; x++) {
-+	for (last = 0, x = 0; x < max; x++) {
- 		const bool slow = slow_is_prime_number(x);
- 		const bool fast = is_prime_number(x);
- 
--- 
-2.53.0
+I looked at the ALSA side a bit more. Muting from the host reaches the
+headset, but the button does not reach ALSA: the switch does not change,
+"alsactl monitor" stays silent, and GNOME still shows the microphone as
+active. Reading the mute control over USB does not help either, it only
+returns the last value set by the host. So the HID report is the only
+place with the real state.
 
+Maybe the button should update the ALSA switch instead of sending a key.
+hid-hp could report SW_MUTE_DEVICE, and a snd-usb-audio quirk could listen
+for it, update "Mic Capture Switch" and notify userspace. mixer_quirks.c
+already has both parts: snd_dualsense_ih_event() listens for switch events
+from a HID driver, and snd_usb_soundblaster_remote_complete() notifies the
+mute control when the button on the remote is pressed.
+
+An echo would then only repeat the current state, so it should not loop.
+Setting the switch from the host still works after the button was used,
+and PipeWire follows changes to it. Only the headset's own microphone
+would be affected, not all of them as Brian described.
+
+I have not implemented this yet. Does it sound reasonable to you, or do
+you see a problem with it?
+
+Thanks,
+Eray
+
+>
+> If you find a way around this limitation, please let me know so we can
+> discuss this further.
+>
+> Best regards,
+> Sofia
