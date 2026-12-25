@@ -1,64 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.157
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.247.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798190370;
-	b=rT9ChdPlC4gUChX5ObVLgSWDzEYmU1UwxD0yfRzGfDKy1zpekjEXrUPEcZFDLVXKvTkz
-	 54/UydCRTQc4YP1kOaqRBGdQcgxJ+KtqPrUYNl7wPSOaXJ/7oFx8Ndil1q3ACfSDrQ7Gx
-	 c6nnWyO2LKxStGwjp423Y+aveQWDFv7yzRwT8fadgVbP/QLtVqzZX1RdTkBgcaGeWQUDu
-	 49Vk9WUbdksUGbL/CC30yTVP2jYVlUvolc/oimE8dFqZfPwhUyDrr7v6cpsWy+B9TnoWp
-	 NDwDRCeR8h8Vnc8x3zkDXlZhaFk4MTRXyxtxmVtSfgZ+z9xbAwiM5kHRewz1mWYtt4w==
+	t=1798190378;
+	b=uS+XffWpF0eXI60jz8pjOukF9sFT1vTBXuUsBCBR/qjRnnqjxE0efUMah2rojyOp17cW
+	 sowaG0gk8DLFYDtQSATQ58uvLKyj921X4TOPyyr/O1zGU1Gey01bjdS2NwHTq34DQ4/4D
+	 Jwd43airP7QjwhC2J8XYp8g2odSU9dvqc5m7WjkBdgF3jsc6glbv/hN44QwWgoHgbcPuN
+	 QTtXS494ensA2enRjFSgWTFrvtAQeG+Ag8xY/NA3UI3mJ6r5hv1J9aW5RQmxRDozQYgt+
+	 guD0stp2QGoDs3SHsOn0i668iuxhzv96AQwizZQ8OtQKHDp4dTJmgH+fSW45eEFnGXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798190370;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Vg97HijF93hgUg6sbmAGr7yyWVeqsfr/Co/5+ZeH4lI=;
-	b=sheY7AxKaK7LPPrZnEqJPkCAZfxYi72nigjyCKQ5UjJuPfr8SRbm6Eq6lhcnpvy3g+Zx
-	 ErumcVXp681Q135vZWJS3tYE0/570jgHXYw0eu876WVu1x5lsZdEm6aKmNnY+Add3I1bA
-	 SkuzHTXJ0U5bWuMBLfD6RKFUh8LMscNKXB0d2ZO6L67dp1pNPJF/dAiMy3Nel5LEqOLuD
-	 SGedjWnx2HfRZaUvdI0s4jAMN25kJIJwV7G6WQ/cjzo64ZiL9ayat+5iMXDjPi5pHBzGM
-	 V4Xn5xrU7pfGd7K0995JbrWQg+iTqTrwejyYvf6AlzBWEqC16gp7iGkmPI59aSks6hQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798190378;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-Virus-Scanned:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id:X-Rspamd-Action:X-NC-CID;
+	bh=3hnCgWl/gh2H0olQ9HNIwQt+F53MTjcmhKZ2EbeQcOM=;
+	b=pWGYoOhXZv+RvXgEIbUcteldU43IYaXndvg/CntTMwdIy8fLlatDLdiu6bZD/Qg9x0Jr
+	 F4KlWxW3bwKB94wz0136NGWsHlzMZl27lNKzRtSwCvaqcxWz2oXFGBmiQI+5GYwBIQj6Z
+	 uSuWJLxKH/8COBW4dpwfeZSrgoKxTU91hv+JPk+CBPY/jET5KcDz39BEIt6x00FRAb0TB
+	 Yl8EoR06jbSfn3DKAsUi6SZiUGyKAOpqlDrIGqvxabTbK1ywmbmbSz1LTs1kwMWUTjM8C
+	 mKS4W87ca3HRDtipchcZto4MYsoPAnx916+eQvBsQ5ggdGFsYEOpJVoEn8NA6XV7Frg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PkVlFQLN;
-	arc=none smtp.remote-ip=91.218.175.157
-Received: from out-157.mta0.migadu.com (out-157.mta0.migadu.com [91.218.175.157])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=D2loBCRg;
+	arc=none smtp.remote-ip=46.38.247.119
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [46.38.247.119])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C66F7606A31F
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 09:19:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C66F7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B681606A68B;
+	Fri, 25 Dec 2026 09:19:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B681606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PkVlFQLN
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=/8v9UFs2m9KzhKoJQfUdBLdIo2abp+lwETbTWJpDrSw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798190367; v=1; x=1798795167;
- b=PkVlFQLN3SLEGMountjqADWlcBMcv6S4b4/BOWN2AtZF77M0/6K95NC12wjLhm76ggSx1L6k
- sOmbZGql3eCyLrVzRjZhEvO91SMn3cj9J6b2y+WzCKRTuF4/0ffKfmTznUUKbXnCRaNtH1eT9gD
- UJRYG4yQeAlMT6Tpvvor4hns=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3e497544825eac6a;
-	Fri, 25 Dec 2026 09:19:27 +0000
-X-Mizu-Trace-ID: 3e497544825eac6a
-X-Migadu-Flow: FLOW_OUT
-From: Baokun Li <baokun.li@linux.dev>
-To: fuse-devel@lists.linux.dev
-Cc: miklos@szeredi.hu,
-	bernd@bsbernd.com,
-	joannelkoong@gmail.com,
-	amir73il@gmail.com,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Baokun Li <libaokun@linux.alibaba.com>
-Subject: [PATCH 0/3] fuse: reduce unique request id allocation contention
-Date: Fri, 25 Dec 2026 17:19:09 +0800
-Message-ID: <20261225091912.3691160-1-baokun.li@linux.dev>
-X-Mailer: git-send-email 2.55.0.427.g3ec1f9b5025c.dirty
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=D2loBCRg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1798190368;
+	bh=EI/7GMLnnrSnnAgvnmzKZBQG2JmQP6jOnLwDnyUXyno=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=D2loBCRgWSXb9ZSXC4bxKLNQ/XCvbiDxHsvTljVxEaRxhCbspyLTwkuMfZ5Ae0kdq
+	 W9Cn25iDlEMPqlVi8fJzPcssYmJ6bLoTFtKYx3LFCq2d41WIXMFsKrsJTNlsRxJjUU
+	 BeJ8m3xXs8cmWjJY6ATaQdZH/KvhUsiRcusljkia6BqUK0CW6OyC4/9kvG+CZovPoM
+	 UAsTqPcBCvLKRM579huKEOgBHPmmz9DS1AlTlp4ERs++n/xr2C7FGv2blObx66lXRt
+	 7kYeMicW/fi+E5NqWouGaVhDKFHnGhCxoDF87SFpN5NWYLCcAWUPlzJJ/8PVnqRnVL
+	 hGmQBO3NS/UPQ==
+Received: from mors-relay-8404.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jwgD04VNcz8CHt;
+	Fri, 25 Dec 2026 10:19:28 +0100 (CET)
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jwgD03jwtz50TW;
+	Fri, 25 Dec 2026 10:19:28 +0100 (CET)
+X-Virus-Scanned: Debian amavis at policy01-mors.netcup.net
+X-Spam-Flag: NO
+X-Spam-Score: -2.901
+X-Spam-Level: 
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jwgD00hLlz8sh6;
+	Fri, 25 Dec 2026 10:19:28 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 974F25F762;
+	Fri, 25 Dec 2026 10:19:26 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <bbf88436-5996-483c-a2fe-4a8d94a962bb@leemhuis.info>
+Date: Fri, 25 Dec 2026 10:19:25 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,45 +79,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
+To: Liviu Nicoara <lnicoara@thinkoid.org>, Burke Cates
+ <burke.cates@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ David Airlie <airlied@gmail.com>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ robin.clark@oss.qualcomm.com, Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Xilin Wu <sophon@radxa.com>,
+ Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ regressions@lists.linux.dev
+References: <564c699b-394e-4111-b603-004be2e415e9@gmail.com>
+ <20261224232857.5670-1-lnicoara@thinkoid.org>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <20261224232857.5670-1-lnicoara@thinkoid.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: <179819036756.1843958.130384844963561070@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8401
+X-Rspamd-Queue-Id: 974F25F762
+X-Rspamd-Action: no action
+X-NC-CID: WmpWQhPxURmwUFcKzuOb2IRYkn7D6MSmmGSZrAsJwufdlOE/qdg=
 
-From: Baokun Li <libaokun@linux.alibaba.com>
+On 25.12.26 00:28, Liviu Nicoara wrote:
+> On Fri, 4 Dec 2026 00:58:15 -0800, Burke Cates wrote:
+>> A Tested-by would help if you find the time.
+> 
+> Following up on my earlier status note: the organic
+> disp_cc_mdss_dptx1_link_clk -16 failure has now hit repeatedly on this
+> patched v7.4-rc5 kernel on Dell XPS 13 9345 (X1E80100) during external
+> [...]
+> Tested-by: Liviu Nicoara <lnicoara@thinkoid.org>
 
-Hi all,
+Sadly this missed 7.4 final. Wondering how many people will be affected
+by this -- and if the answer is "likely quite a few or many" I wonder if
+we should we ask the stable team to pick this up rather sooner that later.
 
-All FUSE requests on a connection allocate unique IDs from a shared
-fiq->reqctr protected by fiq->lock, which becomes the IOPS bottleneck
-at high concurrency.  Switch to an atomic counter and per-CPU batched
-ranges to remove the contention.  Also add a tracepoint to observe
-the refill behavior.  See individual patches for details.
+Burke, Liviu, what do you think?
 
-Performance
-===========
-
-64 fio jobs, 1 KiB direct random reads at QD256 over a single
-FUSE-over-io_uring mount on a 64C/256G VM:
-
-             IOPS             P50 (ms)   P99 (ms)
-  Before     3.77M            4.31       4.62
-  After      5.98M (+58.6%)   2.69       3.12
-
-Comments and questions are, as always, welcome.
-
-Thanks,
-Baokun
-
-Baokun Li (3):
-  fuse: allocate unique request ids with an atomic counter
-  fuse: allocate unique request ids from per-CPU batched ranges
-  fuse: add fuse_unique_refill tracepoint
-
- fs/fuse/dev.c        | 64 ++++++++++++++++++++++++++++----------------
- fs/fuse/fuse_dev_i.h | 19 ++++++++++---
- fs/fuse/fuse_trace.h | 19 +++++++++++++
- 3 files changed, 76 insertions(+), 26 deletions(-)
-
-
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
--- 
-2.43.7
+Ciao, Thorsten
 
