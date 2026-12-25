@@ -1,64 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.109
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798240643;
-	b=LLYaYpVuy8a0tvrn8vbyD/tfGWFaFK2jtnGwyOsWGFyttyY6/Pf13qwo694IgTf+5DOv
-	 A5SbICOKMMFZ7NrrNPi8481QvfXrNPWPvfaR5DU5zPAEXBGvNtj9OR74EGAdZFF5zG7N1
-	 LSEei/qKpz1Kk64hHrE1DdCnHAfh5WWDfMPJrjQSfP0hSMO+LLY1NLtZOK1BfSXfEXymd
-	 R8kn9dmHCiZ77UHcUSKpQ6t3WghfN2i6lfxWIKhi1cpcykUgGtk0xdcpQwqY2Apfkb6nl
-	 /ed12PoyrFIv0QX2uS8VaIS9H1W9lRihcJ9Fm5U+HGBkXD0SWqqSnWmttn3XOcpRv8g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798240643;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-Zoho-Virus-Status:
-	 X-Zoho-AV-Stamp:X-ZohoMailClient;
-	bh=qaSRTyTsGghHzpnezWAJreH2ljvyJfYobmMIlPYXL2w=;
-	b=L9be/YEVNCKnRPBNlKucKjTbBWkqzqm8kFt5DM+vcDwMsefh3vfF36uGCv6ZVAwbWOiE
-	 F9UcWwkrNYVXRyIoMURz1jBDLPvusDXidVF7jIMFmvK9BlQJXreeWX8WICqXNcolyAykb
-	 YI3r5SNvlPozHpXpGfQOeN2fHy/rAX4KoyBCFgBEnr0o8XleDgIojUl57LhSwnsoHNmKr
-	 clOmEmDYgfnDpVanGVbiOGkvJoZqBEkA07EI/dx3SydmZzqL6SqV1Ju9n9CfRC8xwvt+W
-	 c7kcdj/2vMmHHgq5tfzdBbOP+QmOipjMQVFw37dNZqMSm196YkvZG63C0QTclDMSL0Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bmak.me;
-	spf=pass smtp.mailfrom=bmak.me;
-	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b="aKHU/eap";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.109
-Received: from sender5-pp-e109.zoho.com (sender5-pp-e109.zoho.com [165.173.182.109])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798241114;
+	b=nFQn8K6Jl0F50F8h3KfKIusoI0dUO/3tgNHdViBiup+y4Q/BDyGWDpfZ8tMsQm4tRlhq
+	 TPhp165IA1vEjc4aeBa+44+1GMMQ7k5JJOCZJa5MZvnf6Em0shcP/lQSkakAMvGWSU4ds
+	 0DY3z/MCFfXVB3GJ9CKsKoyAqzOgNibmCBibqAJQKQ4AqvUHmL2ukGjsoXyrXCPC3xcMj
+	 TELaMp3UAJWb4XpbiwibeD1A9+mP6gQH8zxpjscJLxmd3QNyBrf3b1juzrqkjOUDczg95
+	 zDypy5JnhZXM1nKdVA6zr8m3A7vRzYZKajCFxc8ZWWgBJMXAkUbowYPpt3UIqGY60YQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798241114;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=dMlnILIHWfbOi93EwIwdYXe+YSZvMFgZF+citP2ubi8=;
+	b=ySAnsSQkQl4tWda5W6DRAPyXyhjSyF//WTEb3YKtv/A9RMnAcj9ncqp9Cky6niZmTcKf
+	 n0JnB/X8ti1eXWcmAjmpB2HvIkRoV68njtaXkkUP5f0Q7/CCzBpZ45hn313fmAlEPfPC6
+	 hgmQ5zboFxdk1kJA/yhA/0eWZ6AnPyDqbWT3OHxBpu+WaiYurkj66ruVCuHpagL+99nGR
+	 F/6KgU3nfccQloJuMQlwyVXmCZYalQub8OoykbJz69QxMApMWhPfQY7T8Z+8809MyS7Rx
+	 G79euegcduu894TJvp/GihXWHuQnbkYdj/RFv/kHXpk4+MYd9hgw2jaZjC8SVBVoPXg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DF8V0u9c;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 570C9606A31A;
-	Fri, 25 Dec 2026 23:17:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 570C9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18383606A322
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 23:25:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18383606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=aKHU/eap
-ARC-Seal: i=1; a=rsa-sha256; t=1798240635; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=bVUoNjhFIYUba+I6y3tH56Iiw11hV0vCyXq0NKcwPi2pGeEjcL4h+ru5aE3c5pYlkvGjLKlUozDDW4/+3rjKA0yn0is8M+7nTorQHbbXV77kPfm64IgarTA/JclqGAS1eYcV+V3Sca6lVQGR/WvPEJP6T8vdNfPPLuYHgERINjo=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798240635; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=qaSRTyTsGghHzpnezWAJreH2ljvyJfYobmMIlPYXL2w=; 
-	b=QHYk0DsH55Ie/hKy24T+RykDyZ5wRCYOOlFvFTZkTVXeqGIrHSur8NUxkv8Py12sYkAVvkp3DuL3MohS9NWI8Sq05RQd5cej27be9ZZLtlTNh/xYOidMRqLQPKqy6A09sCiV9pBjuGkm1xwjt4TzAH4i++ujrIcGeuKzrAlH3ww=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=bmak.me;
-	spf=pass  smtp.mailfrom=brian@bmak.me;
-	dmarc=pass header.from=<brian@bmak.me>
-DKIM-Signature: a=rsa-sha256; b=aKHU/eapowe3uHmLZKouZo4/iCu97Q4icu/8ca/BDiHrFUB27TjyOQpnp1xHf2YLNjdncaV/W4iqi0amINkVI1VJE3O9/MLitsYUj0mpgQsFIDUtyQtx9bcV7wx2Na9xifVCXC/A0Nn6Z9cjh4B5k/iLfI2k8ds0p0BTg3QvnJg=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=qaSRTyTsGghHzpnezWAJreH2ljvyJfYobmMIlPYXL2w=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798240632804770.8335511953959;
-	Fri, 25 Dec 2026 15:17:12 -0800 (PST)
-Date: Fri, 25 Dec 2026 15:17:06 -0800
-From: Brian Mak <brian@bmak.me>
-To: Ahmet Eray Karadag <eraykrdg1@gmail.com>
-Cc: Sofia Schneider <sofia@schn.dev>, jikos@kernel.org, bentiss@kernel.org, 
-	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] HID: hp: Report mic mute button on HyperX Cloud III
- Wireless
-Message-ID: <9c507c75-a912-4028-9aaa-0731e833b0aa@bmak.me>
-References: <20261225023726.105514-2-eraykrdg1@gmail.com>
- <DNTRTNI4VCVK.WZ6O03KDBTRK@schn.dev>
- <CAHxJ8O9=Aiap7tGk_+iowNPwRYZzxD4v0Jxtvegk1Q1JaSTkow@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DF8V0u9c
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4f1540b4945so536048f8f.1
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 15:25:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798241112; x=1798845912; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dMlnILIHWfbOi93EwIwdYXe+YSZvMFgZF+citP2ubi8=;
+        b=DF8V0u9cURnSTXWK1snHDihoKZhJZMhErKpab+pf+UXa9dFFA4SgBpds+K8R5mATOB
+         k732DZMAm3YGjnV9MltpMnu7+jJhxUnvBlbWaswdqZ2uGJ+Unb8PFyrooVqUoKrcHiXp
+         0Q4wpDZg9g9p8yeOYk8PZ+uEr/NCMY4lokIIQHF4Pohur9SptPBUIz2gyuiYd67FfUhJ
+         6kdMbBnxXY+Mg5nZYkigS17nzdnenPSNo5FZaaAvjMPbLcvHY5aclFRvgfNMNomKf5UA
+         /qntddi0BdP+kH3NSCp5GMuKXZ+VCh4abq7PaQI2scognSG+E7gsabOcsYBkY12nzYTj
+         j+rw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798241112; x=1798845912;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dMlnILIHWfbOi93EwIwdYXe+YSZvMFgZF+citP2ubi8=;
+        b=zYvellwaeTb0LQSmHEy4IGHZ6VyfuMQri7GFvXgbHROspTECzW2GBBz+asueJAdg9Q
+         k3w7tflyIXaLZ6R18I+fBy8WTP1pt8x6COLIdTwWbY05GTRvBmp9TYyMJuId+dbW67u/
+         jkGB1m2WJB6sHgRvYJLAxoFTgH4X3AF8nIAASXrY3z+EmwBbCI39sBWnGPAP8R+NI0sA
+         AOzF8CwvtUoR+bEsXI9Wt0g72QUY2xYpJv9chLwlW7ALcuIOm7GgIO1lUMa8AGR7YLXv
+         rJ4CfdCznQ9LGCpJrvWiyqSUnCSZx/v4aPOkL6uyo/OzbfT75zN+hSsvgNVCjr5zD9MR
+         Q4xQ==
+X-Forwarded-Encrypted: i=1; AL+hErHYPVBEqYijdn7FU07a/zHYsfuMukt2dWX4FeeFUhcJ5UlXETFU6615CYk7kdp1OC2PpXhpL1UpVWLn+v8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHU3I90XInx3HkAffCIzPJsW8ya1O47zSVTGpSzTlIztFy0pMDF
+	f4yv0js8AgV2qffd9CB/jXFlrbeqo5DyvPibRptD1+PxekxB6xy8v8A=
+X-Gm-Gg: AZFdTZdDMUVUwhEgip1wZUccLAQMBKlhY0z0LanZyQTPDiiLy1mvjVSoG4HY7XWUfZs
+	q8v5QKy53+MYyIYV130qAM5sYtYwzCvQq5BmKevYI3q4sxJHYSKC+ECpH29w7x2FbnZV/oJc8eY
+	rEMuLvFw9nhqhZve9lifZaPMJvrY6ecRFVUe/HJlA2+3ejq94SV0igTTAHeDO+T/NtRFNBgapi1
+	G+CUO+mNfTW+65o4gZsbrrU8X1J+wTEmToRFKoHllny4nWeulFoXeJejPtzFVlPeorpfF+Hzbyz
+	RR3d+FRwTx34GbG1KMs3jC4FQNOZK3Jipw26CvITqcsD+RS/2IuQr/0dQi5+YjCbZK9y5c90IrS
+	jL7TABYxi8TBLq5kxtmPT0n8I9UK4K5NOI1zEiwkAceHeA7SRWxJ/7YF1sjOwqvrL133KMyGzfE
+	buZQyjoA28bDySwJ57U3RccH+dcw0L7QAHkQlNn8sQygF9Wt1I8xQ4f7UpgBNtVOWbAam1mb1Vp
+	aSGb0lkBHd9LNYWi9XrtpJRDb+p+iXa8iQWnvkJ1cUKzou+O4IV7kxnqhPgIS3Zbp3ImYG0jogs
+	OivqB+37Hz/aRpOxhOAGtwirOl/z0qMvnLjIVy8x1bM75nZiPhGUAcFWUc4kiCrRzn/gtcoOefL
+	YnLZQulayrZSjBoExqQ==
+X-Received: by 2002:a05:6000:1849:b0:4f0:e68f:e2ce with SMTP id ffacd0b85a97d-4f0e68fe4c5mr21168507f8f.48.1798241112330;
+        Fri, 25 Dec 2026 15:25:12 -0800 (PST)
+Received: from gm-5411 ([193.207.99.255])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1413a3713sm19192816f8f.11.2026.12.25.15.25.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 15:25:11 -0800 (PST)
+From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jessica.zhang@oss.qualcomm.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
+	Stephen Boyd <swboyd@chromium.org>,
+	Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+Subject: [PATCH v4 1/5] drm/msm/dp: configure voltage swing and pre-emphasis for all active lanes
+Date: Sat, 26 Dec 2026 00:24:41 +0100
+Message-ID: <20261225232445.23102-2-gianfranco.mariotti94@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261225232445.23102-1-gianfranco.mariotti94@gmail.com>
+References: <20261225232445.23102-1-gianfranco.mariotti94@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,78 +112,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAHxJ8O9=Aiap7tGk_+iowNPwRYZzxD4v0Jxtvegk1Q1JaSTkow@mail.gmail.com>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/298.232.21
-X-ZohoMailClient: External
 
-On Fri, Dec 25, 2026 at 05:02:28PM +0300, Ahmet Eray Karadag wrote:
-> On Fri, Dec 25, 2026 at 2:18 PM Sofia Schneider <sofia@schn.dev> wrote:
-> > On Thu Dec 24, 2026 at 11:37 PM -03, Ahmet Eray Karadag wrote:
-> > Hi Ahmet,
-> >
-> > I previously tried to implement mute button reporting in the exact same
-> > way, emitting KEY_MICMUTE, but soon discovered it was not feasible.
-> >
-> > The HyperX Cloud III Wireless exposes a hardware ALSA "Mic Capture
-> > Switch" via snd-usb-audio. When the microphone is muted via ALSA (for
-> > example, from GNOME or with `amixer -c Wireless sset Mic nocap`), the
-> > headset syncs its internal state with the incoming request, but also
-> > echoes it over HID through the HYPERX_RESP_MUTE event. This causes the
-> > driver to emit KEY_MICMUTE, which makes userspace (such as GNOME) toggle
-> > the mic back to unmuted via snd-usb-audio, triggering another HID echo
-> > and an infinite loop.
-> >
-> > Since we can't differentiate between that HID echo and an actual button
-> > press, there is no way to reliably implement this feature as far as I
-> > know. As Brian's reply showed, it is also debatable whether this
-> > behavior is even wanted by all users.
-> 
-> I can confirm this: the button and "amixer sset Mic nocap/cap" produce
-> identical reports. KEY_MICMUTE does not work here, so please drop this
-> patch.
-> 
-> I looked at the ALSA side a bit more. Muting from the host reaches the
-> headset, but the button does not reach ALSA: the switch does not change,
-> "alsactl monitor" stays silent, and GNOME still shows the microphone as
-> active. Reading the mute control over USB does not help either, it only
-> returns the last value set by the host. So the HID report is the only
-> place with the real state.
-> 
-> Maybe the button should update the ALSA switch instead of sending a key.
-> hid-hp could report SW_MUTE_DEVICE, and a snd-usb-audio quirk could listen
-> for it, update "Mic Capture Switch" and notify userspace. mixer_quirks.c
-> already has both parts: snd_dualsense_ih_event() listens for switch events
-> from a HID driver, and snd_usb_soundblaster_remote_complete() notifies the
-> mute control when the button on the remote is pressed.
-> 
-> An echo would then only repeat the current state, so it should not loop.
-> Setting the switch from the host still works after the button was used,
-> and PipeWire follows changes to it. Only the headset's own microphone
-> would be affected, not all of them as Brian described.
-> 
-> I have not implemented this yet. Does it sound reasonable to you, or do
-> you see a problem with it?
+msm_dp_ctrl_set_vx_px() only populated voltage[0] and pre[0] in struct
+phy_configure_opts_dp and relied on phy_opts->dp.lanes and
+phy_opts->dp.link_rate remaining unchanged since
+msm_dp_ctrl_enable_mainlink_clocks(), which leaves them stale if link
+parameters change during link maintenance (e.g. DP_TEST_LINK_TRAINING).
 
-I don't have access to my main setup currently, as I'm away from home,
-but from what I remember about KDE, if one of the mics get unmuted,
-while the global mute is active, it will turn off global mute too, which
-will impact other mics.
+Populate phy_opts->dp.lanes and phy_opts->dp.link_rate from the active
+link parameters and program voltage swing and pre-emphasis across all
+active lanes to match the generic PHY DP configuration contract.
 
-Your commit message also states "The headset unmutes when it is powered
-off and the dongle reports that as well". This would mean that turning
-off the headset can have the unintended side effect of turning off
-global mute in KDE. Imagine a scenario where you're globally muted while
-you're sitting in a call, using another headset, and you left your
-Hyper-X headset turned on from earlier. After the auto-shutoff kicks in,
-you will end up unintentionally unmuted, which can lead to some pretty
-embarrassing events...
+Fixes: 937f941ca06f ("drm/msm/dp: Use qmp phy for DP PLL and PHY")
+Tested-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz> # x1p42100-lenovo-ideacentre-mini
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+---
+ drivers/gpu/drm/msm/dp/dp_ctrl.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-Now of course, I'm not in front of my setup to verify this, so please
-verify on your own.
+diff --git a/drivers/gpu/drm/msm/dp/dp_ctrl.c b/drivers/gpu/drm/msm/dp/dp_ctrl.c
+index c10f77486c9c..c67c174e66a5 100644
+--- a/drivers/gpu/drm/msm/dp/dp_ctrl.c
++++ b/drivers/gpu/drm/msm/dp/dp_ctrl.c
+@@ -1528,13 +1528,18 @@ static int msm_dp_ctrl_wait4video_ready(struct msm_dp_ctrl_private *ctrl)
+ }
+ 
+ static int msm_dp_ctrl_set_vx_px(struct msm_dp_ctrl_private *ctrl,
+-			     u8 v_level, u8 p_level)
++				 u8 v_level, u8 p_level)
+ {
+ 	union phy_configure_opts *phy_opts = &ctrl->phy_opts;
++	int i;
++
++	phy_opts->dp.lanes = ctrl->link->link_params.num_lanes;
++	phy_opts->dp.link_rate = ctrl->link->link_params.rate / 100;
+ 
+-	/* TODO: Update for all lanes instead of just first one */
+-	phy_opts->dp.voltage[0] = v_level;
+-	phy_opts->dp.pre[0] = p_level;
++	for (i = 0; i < phy_opts->dp.lanes; i++) {
++		phy_opts->dp.voltage[i] = v_level;
++		phy_opts->dp.pre[i] = p_level;
++	}
+ 	phy_opts->dp.set_voltages = 1;
+ 	phy_configure(ctrl->phy, phy_opts);
+ 	phy_opts->dp.set_voltages = 0;
+-- 
+2.50.1
 
-Thanks,
-Brian
