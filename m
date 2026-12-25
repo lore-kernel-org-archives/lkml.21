@@ -1,101 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.47
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.10
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798178242;
-	b=qj6PyDZ70ClSKGkoEmj2zOhMqtNWoKLAY0SxXFvTltyN8DK6N2C7s9oX2ItvOjiOE3LV
-	 zKDksT0en8a6+ErWXpmITWLtT0vH8k6Nb4sm3gOYBjHc4y1IG5UFWZszfH5wGmTLBuaxa
-	 pyDnT3j/eFd+Rg+SD0NJsv79N5GYREonQXEJPdvqiIenggPiO59DA8AmEVsg7+Ca2fFXW
-	 VuEFU6A/wXE3YRteSmlg2dTF5HHGuLd1F6mrEh/qkFJtPlae69mRPqtF7OuBmJEfllbjN
-	 sblPr03YYBEHB+/RoZn/lKhBCmxr2y9FmjbYBH8YSaC7R5EeqowCzzt9HYVPWReiiSA==
+	t=1798178422;
+	b=TpMQRER90T1yHtSXua1jpDFbNbRJZzoTuctzeeD1JbGoU6AlvjrvW+wi6tC2wfNUaF33
+	 ++iOd6mZtyTVzzh3vPFb/Xdm9R8Z40Uutr4nARkWRA0cH8c9Va7VeyejinH/WJ+kLDnZx
+	 FBKem1xXAERK36Y6Nc+3MgUsjTtkytPNYDvb1WaGRWwzsd0GeJ7cHem41VGZpo8L586wg
+	 cT7yz3OfIBO/Y85KeiYzmiwQGggTsckHhWcdeJdTetk5w5F/2/yAUyFvJEalrX7L2Z917
+	 LCS7l6UYYbbp+h82aJDUUoNTxI19fV/QGSGjZC4RHTTMKxawFtcCkZoVDLc/Zr6/85g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798178242;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=3U4NQlneganq83XMq/AAdaG7BjtLHhDLIMx3C1bsTbU=;
-	b=V3mcImMduMovANOdXG/WXNVIfJJ9WQOZ9OGuTHvea5ANVEtLbX+655U3fjZGpE/5NBBx
-	 lH86wmDPp2bKiyGfK9MhGPexhaTwlyuwA4emE/9CILQiOD6KY5BaQs2SdseFh1QlTiea1
-	 a0gcX6VHP2wGotqlrYzzw3yLfzM69zmT8/xa3iCp9I8Cwh1w0f+DSdHcK7GKvd6cMNtm8
-	 69PDwQgdDRyw8B2reAv3A6buggmGV/w0erDd5hnhglmbHkyDjvgbKo6OFESY4/Bl8pXX2
-	 /OQWxz69cZWHpx3wg/eX2TPNTNZ4M9K+dcVqHhQnl2mssTAk305fbibIfI0J6I2oE7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798178422;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
+	 Message-ID:To:Cc:Date:Content-Type:Content-Transfer-Encoding:
+	 X-ClientProxiedBy:X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SLBlob-MailProps:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=LsU5enelYrECFpvPQ7gl+aDMZ+NZKU4ZqRJQDtG8Ayc=;
+	b=q6+104i1uEG7NsZHJZG7zji1Fx0jGbuLdCxy1X0BK63WYIY//qW0wGI3shNsjCb8YimD
+	 0IHn6voFM7WWviNj31rKPrDA2fCP588fPAVE5QMzipx+SP5J7ID3+gYZyxZknRYQ+Zn16
+	 QIJPfpgRzrV+nBrJJoy47p6ONJTm2T9wz09QLn5g4b+uOs4zeAYLyZZvjbwOHiJNFucor
+	 pEceGZw4GkKISj2wndMRz50gdFPC7dw8wkBbJivSH+iV6eZCTkxpf72kx983DTRMSNQL1
+	 MnVFVMSrjU9Tgw2Mvfbqf6x6pgf+PEkA7n/8GFZDd4Xh3UrkPKKyfR8FHc5xMAcOZ0w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OXQXCyiu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=hotmail.com;
+	spf=pass smtp.mailfrom=hotmail.com;
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b="K6ai4A/0";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.10
+Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazolkn19011010.outbound.protection.outlook.com [52.103.66.10])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D31DB606A681
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 05:57:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D31DB606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BCEB606A31F
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 06:00:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BCEB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OXQXCyiu
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1aefd1bf74aso3064938c88.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 21:57:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798178241; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NIICHdrFB7Y+1PTpfdi0dc0NzzB7fXnugQ20kODggArzFPSuUHxcCETotYygADGnsq
-         NZib2MuIm59jcFJqJIwoo6HsoBJ3OqiLCxJuuBeDY7iSkO6cMo0X7aZw3Jli4VcxLhaL
-         hmnQPO9LuUzrYe6I6L2b3gkJH8Ge0dhDIEcFW/EYfFwV1hyA9ciZW2IRrC579brB6YYW
-         RCYghiDu3Thwq9ttXsWdjke9+1Wae3FSbpokw5MOcehHDCyxb8KHljI3IbQnW+1c6fsz
-         ZzPMKSgDl64OontugQRE94bsN4AaJEvc0ZH22Y443Une10XRZ0YtKyXuTSsHM/rkodlt
-         xN4g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
-        bh=3U4NQlneganq83XMq/AAdaG7BjtLHhDLIMx3C1bsTbU=;
-        fh=sf8PWJnAuvysiFjzwOecXy820LdARO9lSEqvLIg9Fwk=;
-        b=athoyTxdWT0PK/9YRxY+SI4kiX8yXoIolMFXGSaf3g2+pJIK6XFd00USlShZz0CJEY
-         Ue2yVyVa2xXsK56y70Vlal2cxzEDlJhVInurwy4Pb/DACK5Mr6XTf99BjTU2zqPx8DxN
-         ncwHnbDiBTad0A72xpg/Sy6Dt7sbRIsCF4okENDfN7aHCU8+6DWIvUbL7ZMgZqy5IaCf
-         PYyTjNTeuFOdoNzxU3SP71AZuexP7gAB8huzL83eicwOZ8YD/C/JYXiye3k6ZkQTGSl2
-         p2gVbjkkEqG9DVO2b+eK1Bq78Ainh97wUorRXzIxNlFBs9+X70jubmxciRb1y20WJcHe
-         cFcw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798178241; x=1798783041; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3U4NQlneganq83XMq/AAdaG7BjtLHhDLIMx3C1bsTbU=;
-        b=OXQXCyiu0uaqXWD9EAMBr1YhBRTyCR1socWC+u/eALJphlFh1XQir39f/4Ufl5s559
-         efVvq++zgdb4jqakMp7JE2XuciD2b5SIVVUXWBflhSxSzCqC6DBify4/Ui9lqJGnzf+7
-         3EYNIsY/Qhs8AaHR83MZAKQ4emNzet+UWcM83rw57Qo6kCdGQo2xNeEjBKGt/1PinUcV
-         yhjfqii9gx02TuBxGFeNBuVl7wj9Mu1LQt6ghcV1K1I3sQziFnBYRBylCEOC6Hk7bv9b
-         q4BVaczdDQxR4KLG+c8kn5q17VWEZu5dVBe1fZIwGY71tK/0ZjuLKeWXLKylMo922QXl
-         FA/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798178241; x=1798783041;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=3U4NQlneganq83XMq/AAdaG7BjtLHhDLIMx3C1bsTbU=;
-        b=rsn9uX3rZC0STLPLFYTa/SD9JBQcznIaIGfveYngHjfDOmVAKbnwXFBxBOINXClo+a
-         vQZMJSmu3Ug5CMfkWb2ymiulO34uyqMqeVj6KVjrPF5QSaR27GKCuTmy2bhvIcxcT9MP
-         cw76+afT6TRFQ6btx2D7grBlTeSevYC32aJgMvtLs+wIUtiVxRBUogVzMTRAkK44HeKr
-         wxZY9MjFX+LKmGDfyvBuuc4jtWyceArC1PINI2iakP4XXnLtfwVy3JXbrWNee4dRm7HS
-         EG87G8g3lCDqZf3dA3ubmPsXUNzjUkEypnbad5uSqlvrcB5IWGqY1h0mG29MMY41llve
-         Aknw==
-X-Forwarded-Encrypted: i=1; AL+hErEDubUuHsiByTbugSlP+3qksfeAMe+iDFZ/6eo3Pbcr5QZ/U+ZfcnxfqrVZlFX2R52IQtTE5vetT5w83aE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFpSofl9P0M9+VxWfIgIJHixAJVEeyfM/5VATWd2EkYBhExmGQ4
-	DatThHVbb5j+7kJ9BdgJpNEcqTeY4bEosykp0JJ9lqx1GsIxXxJHRnxTynImULGsLNKkLeMmy2g
-	HV72+8PZN8iHtf8YFULjLZwdsMM2Yobk=
-X-Gm-Gg: AZFdTZf8IKjyma+9WnPqLVQXi6QhqH4S+mjlUniiI1SzuvOFIxccrLNAcomlHAkuSbe
-	PV4ntMOm3q1C4DvoqGKk8pwgJ7M5Vf8aw0tCML4vS5k0YHciraSw6SuqzSPu/BXQC3zz+RyEt1G
-	0L26vuCH/1fhXJfL/vwsnnpkLVPWOd2XUsBNhPmUUWwaEHfS2kQgnQZ8zZoaVZMXWyYCNAItcQW
-	2XLhqlyMgOIHY39yg6NK9fWIMAm+DGdBNbDqJcv36vrEv5wB9drdseJnkcHasnmhGrQ8rMAh6zW
-	idGQWT57zkMYHMp8DYG0X7CW7Ou4+X3k6Ezx3raWoZ27YSHdYNuPn50IYxL4S22qUMY5kzhy96C
-	BRuycIeQ3rs20yUqZeb7lK66jzdpw+rKKCAO/rkx50UDPwDJRw4igqGR7oxcA53ZqrKNRra8Hys
-	WzgArY
-X-Received: by 2002:a05:7022:b149:20b0:1c2:a14d:7ea6 with SMTP id
- a92af1059eb24-1c8b5f01f37mr11838593c88.6.1798178240869; Thu, 24 Dec 2026
- 21:57:20 -0800 (PST)
-Received: from 407408718192 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 24 Dec 2026 23:57:19 -0600
-From: Hanyang Zhou <justiceupholdyqm@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=K6ai4A/0
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=osxMtWKk6dfOiPK064cUckgJnxo15JQS2RC1F6Ql+Xh4/sZU28Vw9lj4UxFWimp6XGs4/k8PuOu/HcmD92bWwjLEOCVFQzeckB5xC30Se9wQRMDXAPvBNJNfFv2FwmqueOgy7/O/hYnquqqBH+Aq3//Y+xz9x+Mh4cl9hw65xErgMfwoZ5NfMdhoVKDfJnmjjriTOd7eysn9AcTG4Kt7NItIt4Lfhrt8E8Ha/niZYL8Jh44qm4C5lMhvw6lTtCKM9Y+BpFpoXTgmVek8XcldS4CalMNME4JlNd5WrIVxh8zZfDJ7v/rP8pWx9Z+gMevXdxMCWpLxM/Dsj5I002vPow==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=LsU5enelYrECFpvPQ7gl+aDMZ+NZKU4ZqRJQDtG8Ayc=;
+ b=HF/nwFGVY+WzF4pAZ6tqrG3LHkUe67uJgFtTnhZ4cIQEJmyvYEBV+g9MX7kuMgcAn3jDVKJ7KCn11WT76sBVY28UlcAbBm7pphNG2ECdH6d0NjI6pT2riri37yY7WUSazAJ3qqheabP6Ug6j/U3ulLDNEQhCi8xjYlJJUbx7iIIci6BvIWaz7ehgPM3/dn/vYUyL+zej1iIMRkrlNyxaKEsn37YPI9yh5kFP/b1Ds90eozzV3eCJPCKPMGZqpPyyHwqX5PF4+5tsAxM+t7C2o4kQZuhQb3gkM4dIQXtprYvImXXegNjhji0/mIBD6SbZv+fVe0dmN8JAyi/vAVCHmA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=LsU5enelYrECFpvPQ7gl+aDMZ+NZKU4ZqRJQDtG8Ayc=;
+ b=K6ai4A/0FQmgMfUB89bGMUeSOwXzWbZbves2fXDQkzN63j12IpsVEKjEkyjerKSj5UCKiVwbGHxCovr2tfO5DTlYTcqW/gmj3OzQ/TcqaFRoGTBqsRGEiwa6qFerXzue96TA/6hmMLjKGb6VR59jC7cM1c4Ljf7QXCRt5D0+qUBQrKHnYAKzwM60gO3ZvPOBh7p4r68qRfEBWCw+VWAPT9H8OBEuw6im9HP0hMUuHXlAeOemGboS7nQ9gErypPi4x4uPkKjn1+I6dLP3j7OKjs6HEiE1WwmW/gaHGaJZI5HxV2fEVuxDOLqKs2g8lWXZiOOPdaypR3DbJMfj35lF9w==
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
+ by TY7PR01MB17204.jpnprd01.prod.outlook.com (2603:1096:405:32a::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.13; Fri, 25 Dec
+ 2026 06:00:17 +0000
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0755.011; Fri, 25 Dec 2026
+ 06:00:17 +0000
+From: "Jiaming Fan" <fan.jiaming@hotmail.com>
+Subject: [PATCH] fs/9p: Also drop APPEND for O_RDWR opens when writeback cache
+	 is used
+Message-ID:
+ <OS3PR01MB1025110F9268C45CC05DCF0DAE725A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+To: "Dominique Martinet" <asmadeus@codewreck.org>, 
+	"Eric Van Hensbergen" <ericvh@kernel.org>, 
+	"Latchesar Ionkov" <lucho@ionkov.net>
+Cc: "Christian Schoenebeck" <linux_oss@crudebyte.com>, 
+	"Tingmao Wang" <m@maowtm.org>, <v9fs@lists.linux.dev>, 
+	<linux-kernel@vger.kernel.org>
+Date: Fri, 25 Dec 2026 06:00:10 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: SEYPR03CA0025.apcprd03.prod.outlook.com
+ (2603:1096:101:163::19) To OS3PR01MB10251.jpnprd01.prod.outlook.com
+ (2603:1096:604:1e1::9)
+X-Microsoft-Original-Message-ID:
+ <1f8e85a7-564f-4626-8313-2d2b2772b8cb@milk.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,118 +97,186 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 23:57:19 -0600
-X-Gm-Features: Aa3M54qFEnanqtO8xUPOUas5BLMDZAOWkH3ymf9qy3eFxgMxq3OyWlbTr3QPVkk
-Message-ID: <CA+TLk-52J_AFt32wh+11eDmSn3_e4vkfCW=4mAuWiD3OfXF-9g@mail.gmail.com>
-Subject: [PATCH net v5] cxgb4: fix unbounded ETHTOOL_GRXCLSRLALL walk and NULL deref
-To: netdev@vger.kernel.org
-Cc: Potnuri Bharat Teja <bharat@chelsio.com>, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|TY7PR01MB17204:EE_
+X-MS-Office365-Filtering-Correlation-Id: 09aad840-18a2-462c-f0f3-08df624c59aa
+X-MS-Exchange-SLBlob-MailProps:
+	AlkLxVwsndm0VyxXF8Qt58maZsxVls0acZkymznUQ9xEDJkKI+HVI4dZNV3ShYauHXnG6yqBtzlfF6CCYq41JFkWs8lxG7ghOF6gdfw2Sj1e9UPPTXCL2/BJoEzagvXIg63OsTCOdgvRZtTvvtXiCPDr/1yAsbSNFCgygAYc/lwGwgpq/IkDDs4Nll+l6TPXhWhR35aVptXhVurVUujFpBGv5+ykwhC4pX91fKmbaPklcrrNbYmhcdGERXT6Fpvfr4Jw/Wr7MrDqsHhZ3l/MJXL4C2N9ESf/6nsvUydxTXdqSbKqDwEWzmhv77II75Q3MRTtC6LBnznkk73uAxLhnhmr//tkw+GlKRbypTVDbwzcXzbk0sOKJVdPYXCqTfsEp0Fcps885wDMnB8T45t9np2rkbZjLC8G4W1z7lzDNmvTCP4QjR/D6hqSKBE8JS7PouU3lKioheWghKqYQFvtxtRPVP+/p6ncvUkksT5H6tYiqIo74+VUx1m1KlVMs58+Rti0j6priu527oY7r7PXs9p17JgprtFSFGYK+wxb8O+t08T7s1jM34UK6y9+6eZrq+T5WRoEXLWFUMijxOIgwkyDGVS/CvQsQdiQke7RtC1jOjwHTFagZr60M9KEbGQc3Lr+uPniISVH1Jr0m6/zo9zWKZABiMRNSFJ5pyGxJHG20UmjsaRm8kpOePAu1n+7G1b0XP31PUlPwI+0pAaHRx+OTu0I4Me4OdPxYEpMEJ+6s0cs7KvdIWYSL2Wcnb8szEoeKmWBmfVHByaUaIgeS/BwLM3ydrnU
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|41001999006|5062599005|25010399006|4140399003|23021999003|24021099003|6090799003|261223233016899003|5072599009|55001999006|15080799012|22091999003|25031999004|24121999003|51005399006|19110799012|8060799015|3412199025|440099028|40105399003;
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?TUtVMGs3UW1ZRmVEeUdQZXVDQW1SYmR0aUdnQzRnZTZVb2Nobzk4V3F0NHc2?=
+ =?utf-8?B?WlNQbW5kWEZYTUZmVXo2NU80d2pNaHZhRVdjcGx0UDVuYVZ4cGFRU3FHODZu?=
+ =?utf-8?B?M1dydlgvbGNMdTFRVzlxbXFpejNwYXNVbHo3cWlTcHRaVVV2ZnBqbDRpY0RP?=
+ =?utf-8?B?S3Z3MW1GcDlVeU40YWNYWXJQaFRYMTJJVkhLMFcxWGcvQU5Jbk13bWFFSUw5?=
+ =?utf-8?B?dU1zOEVucmR3UXI5U3dKWEhiTkdzaVJvcnUvbGxkUDFxdkJkQ2NPUG9ROTZ6?=
+ =?utf-8?B?d2c4UldQOHRRZzB1RHdIUm9SaVRHTUJ5VDY3ZFBldjJicnlMV29Rem5nNVVv?=
+ =?utf-8?B?WCtqMVdyM0gvbmdsNGRVb3BCUm5ULzhuWmUyeFFMdldDbXh2SEQvekJYYWFu?=
+ =?utf-8?B?dkNhL21KR1ZzazlwU2hxRnhWUlhVVkVRU21TS1hwN25hVUZTa1RDa0tXM2JN?=
+ =?utf-8?B?eE1BK1hCZUc3THFOYnVZMVZGSGlwbFpUZExtWUJadXVxNzhramlTY012d3VP?=
+ =?utf-8?B?bTdTNDVGbWl3aDQzcDF4U05jOUI1dGJ6SXN5NEVUQVJjdHdpT1Q4a04yT0Np?=
+ =?utf-8?B?L0dqK1dXbitka2UwVjdBeGxONGwvbFBTbGlTUVNHd00wb3hKMnlsVFlvSmYy?=
+ =?utf-8?B?S25pU2tiZHVTZUJrSkIxTnRXRmRZZE1lend3WTNHdU5UdzlWb05yTFJTT2pJ?=
+ =?utf-8?B?UHRPYjBxY0x5Y0tIaDgwQTVRbm5TWmxieWxYNGNiUnNmYmhHcDI0dXNaQ1Zy?=
+ =?utf-8?B?dTlvb0RWdHN5bjVNenYxNi9ac2FXcS9aWWp1N3B1Q1hqWDFJa2NkQm0wQXFu?=
+ =?utf-8?B?ak5sbGpUSWdZQW1RWWptdXpzR25mdER0M3JRamRyaVhqRGNtb1lPZTF5Y1l2?=
+ =?utf-8?B?MDRUM0JBdnBJZzRndWt6bk1PdVFpSzVQby9XYitsUFBQejU4aVJ1bnYvT0Jr?=
+ =?utf-8?B?SVdyY2xUL0NPeGRldnFNejhWQjdnZ3FoOERLRkRuLzNjYmtTaU0wSW5MSmoz?=
+ =?utf-8?B?d1dLLzRkbzFLd2FSOUZEYy9qeUlyMyt6Ykl6VkRJczlzWmhFQXVINUwweVdY?=
+ =?utf-8?B?WlFGeHVmd0NGdGoreEYwaW1rWU0vU2xUd01xME1QcUtkR2ZOTGFRZTVUVDRa?=
+ =?utf-8?B?M3FURUh1QzQ5aWpPZTVyTHZzSGNjbXd3R0lXUnZWRlVxM2tsQVJCbk5OUHJZ?=
+ =?utf-8?B?eE8zbXVwcUs4TGRyanoxaWdjdjk4ZVlVTjMyckJmUkc3Z2RxMTVOZThGRWtG?=
+ =?utf-8?B?RUFlU2Izb3k0TW8rTm1xTDZqWUpucHdkTWNRT3cxZDk4MnkrSVczVUdUUjFB?=
+ =?utf-8?B?VzAzakRQS1dVNnM4QnJLU0oxZnI0RDBRcnMzb1pLdG00QVYwSzJQdTNCa3Nz?=
+ =?utf-8?B?cmlGNzQ1ZjRhdXQyVVZLMi9zQTJNbmtWaDRwbURVcWhCeG5SMTJFdUIyaDZj?=
+ =?utf-8?B?TlppSDBucEthU3JxVXUxb3A4UjNGRWdSZVFubkRxQXZSbUwwNDgzT2s3Yklj?=
+ =?utf-8?B?OHJJQjRWZnQ4UUgxdjNGblBjR0wxdi9jeWY4cE93Q3JmWTJLOVp3b0RhYUM5?=
+ =?utf-8?B?YzMrQT09?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?bGc2aXpSMEdJV0NwYlRYRWpoaXBpWWd2ZWExbEtzNFJBNTJIUVY0SU5FOHBW?=
+ =?utf-8?B?TjJYN1cvVUtlSCs1bEpDTWQ0UVJPL3NZZFkzUGVGZnhlRWxISi9pVW4wSXVn?=
+ =?utf-8?B?Njc5L0FJSVlMTXorTHpGYm5VNkNoaEoyckpZTndoRU43TS9wTXNYR043WjV2?=
+ =?utf-8?B?eWlPTlpUYTBCUFltUVVIZ0xHYUo1QVp6MUREalNPanI1b1BpVTBuS2dkd2Q3?=
+ =?utf-8?B?ejZHOHNjWTlqL0lNZlkrNGl2dThhWXVZV210d0JSL1BONmZvZUdGUmpTcHRn?=
+ =?utf-8?B?YVlMSTV6eUZqaDZkM1NQV3lzU3g4a3lKbEM5YXlFOTlhd2R2TDBJcU5saTBa?=
+ =?utf-8?B?UnNUNDdzMXJaT3dzMlZuSjNDOWxwM2tDZHB4ZC9idWFNc3RWR0lML0VuWXhr?=
+ =?utf-8?B?dlFmd3ZaS1oxdVFXb2dCU2tqbjA4Rk9paEtCS0NRK1JWWnpXWlA1WktjUFJw?=
+ =?utf-8?B?SFlmM1grL3dNNWRiQzVyNThpamZTc0pjdy9kYjE3SzJPRVZhNXhBRzhWWjY3?=
+ =?utf-8?B?eFAzRWVEZzhDYWlZdjViQVg4NHhldC9WTUZQdTNUUUp3SFdQRE9KSFM3UEpr?=
+ =?utf-8?B?cFl0QXhWTFJ6RDJtcHYvWlBRWVZqRE9aQnIzenMrK1p5SlRLMzY4bC9rck5D?=
+ =?utf-8?B?V1BnOExRWXpHZ0tycFBueHpKZUhFa3BYRU5hTlRjSktJUi84TDRHbGZtNTVn?=
+ =?utf-8?B?TXY1WTNzUFB0Q2xmSG1hR3lyMXcwaVNrTnpzT09rVzVDbS9zdDNGYmRlYk93?=
+ =?utf-8?B?UjVId3ZxUEJBOGJuRm9JK0RqVmdiWjE4NG1icDVHeWprWi9LNS9abkoyVE1p?=
+ =?utf-8?B?NFVOczhKUUFhelJ1a3c1a2hlcTBzK1BSUWtpWkFEMnFHWnVVUTVOTkpFTEFN?=
+ =?utf-8?B?T3J4OVV6T0ZaM3k4c20xaTZBbVVXWDVqVnQxcVZielpKcUdQVFIzK01oZzlj?=
+ =?utf-8?B?aSt1L2Y2d1E3MERCSlBhcEo3Nm5yVkJvMWRhTTNGcTdYaW9SY1BmMVROZXFy?=
+ =?utf-8?B?T1djWktHMWtoR2xKWG1kOGtZa1hJZERwOG1NNTZOaWRRU2p1eE9DMGk1cVlR?=
+ =?utf-8?B?OEQ4am9hVkhSOGlFRjJXSmZIRE5IcGExL09qNDMrUjBnRU5FMStHdzFtbFhT?=
+ =?utf-8?B?YXpZeTQva2xxYkM0WEVVbjF6WWdYaW1xcG1OdmtkNUhxdkx2LzRPaExMM2VI?=
+ =?utf-8?B?cHJ0ejNLTmx4UzlhZTBGakF1c2Q2MnVNWFhSMzZlSmh2bjhTVjFBdW9nbUFp?=
+ =?utf-8?B?Z0xxd2RPRk5nelVXaW9saXZlbzVuTlpnVjFkNkt1TUc2UTg2c3dOTzY3MXFD?=
+ =?utf-8?B?VUljeWhNQXBMdUhRR1VUNHBvREVwYlJ0Y0ViVWRyQUFVM1kzdWNybFlkM3dR?=
+ =?utf-8?B?SSs2cnBYRWRkTlZGbkwwdU5kKzJYanpvUXlCM084ZjNxYi8rWWVZUjVhN3pK?=
+ =?utf-8?B?WVA1NDNwS2ltbEtMUkNEdXRjNk1mNkN6VjhmL0NJbkluKzJvTzFCdlRyS3NZ?=
+ =?utf-8?B?Z0lxK2YrUTh1djQ2ZWI2OGpmbnFSOXdncDBOYjFyNVpJVFBKRVZpV1JUTHVV?=
+ =?utf-8?B?Ump4d05yc0VmWis3dHpmVHByS0JZWDZpU0FRKzNVSWtpL0tVSVZsSW4vVzVW?=
+ =?utf-8?B?N1J1RkJxRU5oUDdod3dpYWdqZm5QVEk4T3MyYnMrOE9yb2l4VzQ1OG84NTRy?=
+ =?utf-8?B?U3BOd09EbnlKcVpiTlpOWkR4T2w4bXlGczloM3lObWg0WGh3cFoxaDFtLzg1?=
+ =?utf-8?B?NFRjYWp0NVJ1eUFoYUZpeTBtMmJwOEhoakZOSG1zakhNZUlXa1FtZFB0RS93?=
+ =?utf-8?B?d01iR1N2YXZLQU4xb3hZeHgxa09vYXZZMUUxRXI5RFNaZmo1MXRoQVduSzJR?=
+ =?utf-8?B?UXkrMnpncGIrcFc4OFdYb2laQXV6eUx1Skd0N3RiL2NKNUNwVFZjT0ZTVFd0?=
+ =?utf-8?Q?ExmWKUhS/Bu6GXblJR/salfNGyLNgIwe?=
+X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: 09aad840-18a2-462c-f0f3-08df624c59aa
+X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 25 Dec 2026 06:00:17.3395
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY7PR01MB17204
 
-cxgb4: fix unbounded ETHTOOL_GRXCLSRLALL walk and NULL deref
+Commit a63dd8fd1379 ("fs/9p: Don't open remote file with APPEND mode when
+writeback cache is used") only handles O_WRONLY. If a file is opened with
+O_RDWR | O_APPEND, for example by fopen("a+"), APPEND is still passed to
+the server.
 
-get_rxnfc() implements ETHTOOL_GRXCLSRLALL by collecting filter
-locations until the caller's array is full.  rule_cnt is the array
-capacity on entry, not the number of filters installed on the port.
+This corrupts files with QEMU as the server. QEMU opens the file with
+O_APPEND, and pwrite() on such a file ignores the offset on Linux, so
+writeback of a cached page goes to the end of the file instead of where
+the page belongs. With cache=3Dmmap, on a new file:
 
-The old loop incremented index unconditionally and ignored every error
-from cxgb4_ntuple_get_filter().  Past the end of the filter table the
-helper returns -ERANGE, count never grows, and the loop keeps running
-with RTNL held.  The command is available to unprivileged users, so a
-caller that passes a rule_cnt larger than the port's filter count can
-stall the kernel on a cxgb4 port.
+  write "one\n", fsync, write "two\n", fsync
 
-adap->ethtool_filters is also dereferenced without a check.  It stays
-NULL when init_one() takes the fw_attach_fail path, when tid_init()
-fails, or when cxgb4_init_ethtool_filters() fails, while the port
-netdevs remain registered.  A plain "ethtool -n ethX" from an
-unprivileged user then oopses on ETHTOOL_GRXCLSRLCNT or
-ETHTOOL_GRXCLSRLALL.
+  expected: one\ntwo\n
+  got:      one\none\ntwo\n
 
-Walk the filter table once, bounded by nentries.  Skip empty slots
-(-ENOENT) and propagate any other error.  Return -EAGAIN up front while
-CXGB4_FULL_INIT_DONE is clear, as the set and delete paths already do,
-so a device that is going down does not report an empty list as
-complete.  Return -EMSGSIZE when the caller's buffer is too small, so a
-truncated list is not reported as complete either.  Do not dereference
-a filter table that failed to initialize.
+Drop APPEND for O_RDWR too. If the server refuses that open,
+v9fs_file_open() retries with the original flags, same as for O_WRONLY.
 
-Fixes: 27ee29936443 ("cxgb4: add support to fetch ethtool n-tuple filters")
+Fixes: 4eb3117888a9 ("fs/9p: Rework cache modes and add new options to Docu=
+mentation")
 Cc: stable@vger.kernel.org
-Signed-off-by: Hanyang Zhou <justiceupholdyqm@gmail.com>
-
+Signed-off-by: Jiaming Fan <fan.jiaming@hotmail.com>
 ---
-v5:
- - resend; no code change.  The v4 copy was line-wrapped at 80 columns
-   on the way to the list, the same way as the mv88e6xxx v3 patch, so
-   the diff did not apply.  This revision is base64-encoded; I verified
-   a self round trip and git apply against the current net-next
-   cxgb4_ethtool.c.  Sorry for the noise.
+I ran into this by chance while working on mini-vmm, a small VMM I am
+writing as a learning project.
 
-v4:
- - resend; no code change.  v3 could not be parsed because one
-   changelog line started with the word "diff", which a patch splitter
-   took for the beginning of the patch
+Tested with QEMU 11.2.0 on mainline a79543c10b20 plus this patch, with
+cache=3Dnone, mmap and loose. The fs/9p files touched here are the same in
+9p-next.
 
-v3:
- - return -EAGAIN up front while CXGB4_FULL_INIT_DONE is clear, so a
-   device that is going down cannot report an empty list as complete
- - describe the unprivileged NULL pointer dereference in the message
- - correct the testing note; the subject now covers both fixes
+ fs/9p/vfs_file.c       | 5 +++--
+ fs/9p/vfs_inode.c      | 5 +++--
+ fs/9p/vfs_inode_dotl.c | 5 +++--
+ 3 files changed, 9 insertions(+), 6 deletions(-)
 
-v2:
- - propagate errors other than -ENOENT instead of ignoring them
- - return -EMSGSIZE when the caller's buffer is too small
- - align From and Signed-off-by on the sending identity
-
-Correction to the v1 note: the hunk context only exists after
-8d90593fd539 (ETHTOOL_GRXFH moved to cxgb4_get_rxfh_fields()) and
-ceec168d03db (ETHTOOL_GRXRINGS moved to get_rx_ring_count()), so the
-change does not apply to v5.15; stable backports will need a rebased
-version.  v3 was checked with patch --dry-run against the
-cxgb4_ethtool.c from net at 3caa9b7e43fc (2026-12-14), and was not
-built here.  No cxgb4 hardware is available, so the hang and the oops
-are verified by code inspection only.
-
- drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-index c72c0bcd45c80..320f791292534 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-+++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-@@ -1801,19 +1801,31 @@
-
- 	switch (info->cmd) {
- 	case ETHTOOL_GRXCLSRLCNT:
-+		if (!adap->ethtool_filters)
-+			return -EOPNOTSUPP;
- 		info->rule_cnt =
- 		       adap->ethtool_filters->port[pi->port_id].in_use;
- 		return 0;
- 	case ETHTOOL_GRXCLSRULE:
- 		return cxgb4_ntuple_get_filter(dev, info, info->fs.location);
- 	case ETHTOOL_GRXCLSRLALL:
-+		if (!(adap->flags & CXGB4_FULL_INIT_DONE))
-+			return -EAGAIN;
-+		if (!adap->ethtool_filters)
-+			return -EOPNOTSUPP;
- 		info->data = adap->ethtool_filters->nentries;
--		while (count < info->rule_cnt) {
-+		if (adap->ethtool_filters->port[pi->port_id].in_use >
-+		    info->rule_cnt)
-+			return -EMSGSIZE;
-+		for (index = 0; index < adap->ethtool_filters->nentries &&
-+		     count < info->rule_cnt; index++) {
- 			ret = cxgb4_ntuple_get_filter(dev, info, index);
- 			if (!ret)
- 				rules[count++] = index;
--			index++;
-+			else if (ret != -ENOENT)
-+				return ret;
- 		}
-+		info->rule_cnt = count;
- 		return 0;
+diff --git a/fs/9p/vfs_file.c b/fs/9p/vfs_file.c
+index a983ef866713..bf660ee574e8 100644
+--- a/fs/9p/vfs_file.c
++++ b/fs/9p/vfs_file.c
+@@ -61,10 +61,11 @@ int v9fs_file_open(struct inode *inode, struct file *fi=
+le)
+ 		if (IS_ERR(fid))
+ 			return PTR_ERR(fid);
+=20
+-		if ((v9ses->cache & CACHE_WRITEBACK) && (omode & P9_OWRITE)) {
++		if ((v9ses->cache & CACHE_WRITEBACK) &&
++		    (omode & (P9_OWRITE | P9_ORDWR))) {
+ 			int writeback_omode =3D (omode & ~(P9_OWRITE | o_append)) | P9_ORDWR;
+=20
+-			p9_debug(P9_DEBUG_CACHE, "write-only file with writeback enabled, try o=
+pening O_RDWR\n");
++			p9_debug(P9_DEBUG_CACHE, "writeback enabled, try opening O_RDWR without=
+ append\n");
+=20
+ 			err =3D p9_client_open(fid, writeback_omode);
+ 			if (err < 0) {
+diff --git a/fs/9p/vfs_inode.c b/fs/9p/vfs_inode.c
+index 73776416902c..381ef8b520b4 100644
+--- a/fs/9p/vfs_inode.c
++++ b/fs/9p/vfs_inode.c
+@@ -798,10 +798,11 @@ v9fs_vfs_atomic_open(struct inode *dir, struct dentry=
+ *dentry,
+ 	perm =3D unixmode2p9mode(v9ses, mode);
+ 	p9_omode =3D v9fs_uflags2omode(flags, v9fs_proto_dotu(v9ses));
+=20
+-	if ((v9ses->cache & CACHE_WRITEBACK) && (p9_omode & P9_OWRITE)) {
++	if ((v9ses->cache & CACHE_WRITEBACK) &&
++	    (p9_omode & (P9_OWRITE | P9_ORDWR))) {
+ 		p9_omode =3D (p9_omode & ~(P9_OWRITE | P9_OAPPEND)) | P9_ORDWR;
+ 		p9_debug(P9_DEBUG_CACHE,
+-			"write-only file with writeback enabled, creating w/ O_RDWR\n");
++			"writeback enabled, creating w/ O_RDWR without append\n");
  	}
+ 	fid =3D v9fs_create(v9ses, dir, dentry, NULL, perm, p9_omode);
+ 	if (IS_ERR(fid))
+diff --git a/fs/9p/vfs_inode_dotl.c b/fs/9p/vfs_inode_dotl.c
+index b224a0893177..961ab443bfa9 100644
+--- a/fs/9p/vfs_inode_dotl.c
++++ b/fs/9p/vfs_inode_dotl.c
+@@ -280,10 +280,11 @@ v9fs_vfs_atomic_open_dotl(struct inode *dir, struct d=
+entry *dentry,
+ 		goto out;
+ 	}
+=20
+-	if ((v9ses->cache & CACHE_WRITEBACK) && (p9_omode & P9_OWRITE)) {
++	if ((v9ses->cache & CACHE_WRITEBACK) &&
++	    (p9_omode & (P9_OWRITE | P9_ORDWR))) {
+ 		p9_omode =3D (p9_omode & ~(P9_OWRITE | P9_DOTL_APPEND)) | P9_ORDWR;
+ 		p9_debug(P9_DEBUG_CACHE,
+-			"write-only file with writeback enabled, creating w/ O_RDWR\n");
++			"writeback enabled, creating w/ O_RDWR without append\n");
+ 	}
+ 	err =3D p9_client_create_dotl(ofid, name, p9_omode, mode, gid, &qid);
+ 	if (err < 0) {
+
+base-commit: 45cf2b26cf260ce66b89c390245579527ae60782
+--=20
+2.56.1
+
+
