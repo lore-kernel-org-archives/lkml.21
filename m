@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798221204;
-	b=HSK+JZDzj0llJlV+O350/ZFMDdni6Zb4YMJ+oUyb177s2O5LFT9tDEPixaez2yDNHktv
-	 FtVPcOD0IgrKwlt4Vbq3HtaWlglg57fA09C1H8a5J1kHgkHh88nyk5QC/hQK8FW3Sm8HN
-	 lNRzvSe0bYvwK2IjfCv0UQMhffpXsBGEAYINyS6wTzuXTMlGZeK8zfSA2ZO0iOD/GuO2E
-	 7ECT09gM1wyuwbXPgg3w60JUfVEBGedZYjZODS/oBrQqnoV7XMyOO3b5UydcUHQinaUtK
-	 wh53x/J8eFfvK1Oz1a0IrOaQhrl+zRdgdhqe1Lfe57+BfITyPyu2r0in4sFTwxksFJQ==
+	t=1798221257;
+	b=oNsgRlOfCL6z+cg9hw3BylOgvnOGvZarF47DEX6RUt8ULYHDUFR8LPIrtX0hbf3ET/6y
+	 CbxhXYtv/J3XUuL7MTwSGeGokxPtgmDVSOSsZ93hhAseYx3ntlRpwl0FJwewiM2jWBNZy
+	 0u450T3woQMsiwxBALycxea3NSJXv6lo5EA7fDk3YMqGZsFDZlFC6zcGAvnV+NN2HYM/p
+	 qNcbTWUnSjjLCV79Aa5bBi//IWgrZri+prUNuNZJ4JJ8msTlx9QZgjnytXeiqPRCRMx8W
+	 8Y0YehgMKK30xJYa6kuigKSxzDEx+j/58mvbFmiCQEY0v0YjrdMmT0kUrFV54kPA1jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798221204;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798221257;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=XV9sZVeYVJ5unxPTYC6KSaYyfUbdf6HT0tuyAwE5Bbc=;
-	b=k7IOttKF78y9SeV8j2JshlV2YWz5qiv+UHMJpw2FJx4AnX4tC11EpwxFN26NwXRwPrph
-	 DPjXbasv0gzNRsJ2P8y8FuV73tXiippKpKYn6e0OBYMuvZesZwW9HO1Y1KEPNk84YEHsg
-	 E5KsqfU/LnQWgf4hLo67HwKFmu0RdoTB+Dpy3Mag+9Ah2igXsAgyr8oOnuY2ao4mIwOcy
-	 DPw9bhSaRCd5p8yqBKjkJKo1Crl9A5Tl3Nk74yu861ul+6WQnQlEgGpqJxpxMI62q+3Vi
-	 3qiyzFl8XKRyUpAjRBGOsaYulkBFOxknE7jc1q5b7G7mO5PTfP8izye2vE566ogjNbA==
+	bh=tP+46wA+3zg3RBiE/+uaOYf+wS1niw7cv//CI8Uk2bQ=;
+	b=S3Ix4sKx2jtBAniFlDbtlggM56I0GpYLG9DxZTpYhrhvoWYjB04xCYdUY5+Zv4+2C4qF
+	 ayuQUiMlKZDrEihoYlHKWf0y/jKftKAtn9gDxpk5RVMvyTZ4kNNpiWuwB6odM78JkRjuR
+	 JPsxdSAVzvpp5OIEe2UAueCZjuBTeO2HA/nlntci69auJw/Ro0ludpcC5pD84YMN6xMoU
+	 8PI3rgCakE9MQ5fQfiH5ualmxzeHyLWhxHh/olt5DtSbYKh8fIXze4eMKdfHaH2VLS1Gn
+	 HCCmOSi9PX8tg6GOJbLzRvr44g37wylCiQtVuSeKnRYejPvQL0agsOD7dGJjeLgs/Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DIbSfKwU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VXJkniEO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA46E606A31A;
-	Fri, 25 Dec 2026 17:53:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0AFF606A31A;
+	Fri, 25 Dec 2026 17:54:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DIbSfKwU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D67D1F000D9;
-	Fri, 25 Dec 2026 17:53:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VXJkniEO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9E461F000D9;
+	Fri, 25 Dec 2026 17:54:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798221204;
-	bh=XV9sZVeYVJ5unxPTYC6KSaYyfUbdf6HT0tuyAwE5Bbc=;
+	s=k20260515; t=1798221257;
+	bh=tP+46wA+3zg3RBiE/+uaOYf+wS1niw7cv//CI8Uk2bQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DIbSfKwUXQFQpTLCzfslFvaB//BNhWpEXqhYL5WhziS3AArYuzQ0ysGbseschjg3d
-	 kDpJVTxmf+rqSKs3Uj4NqFG1B6xTT5chdcPheY1h3FTuFB3M70aZXEYD0/q2g0Lvwr
-	 VL/qdkfzv28tuxRHO/NjbmYc4Z5KmkkmYCWXFIUwy8OiOT36wozbnzjMEkpAA6o2X5
-	 sgnclSoRO3sxoJXTS77wc5HvCTgTifunv6NQHybC7CAAit5UjvtYvgIU5YYzyXj5lI
-	 5a8enHda9EcfH5MY8oI82tV1a/2G6FE575lYQ8wbu4n1b//xYxw3YdTUQG101TZau/
-	 qiV72qPklexQw==
-Date: Fri, 25 Dec 2026 18:53:20 +0100
+	b=VXJkniEOzs/ToJJKnBfjJZfiJqUBJhh8kv4FpFge6NxVBGlMsc7+5eqZkvvb/+yZ0
+	 051wGCVdas6U4lPSCgAawkNKLqaGstDyiP5YoymVKJ45VD32f/QlTNSqq/AUnckKRF
+	 Mx+toD/vlnaii7pGbNfxP/X1MpjKQE7QcOhGVU5/wRD68j3PxbE86SFQiXSpJWABxE
+	 tHg3cnDRCr6Xr7uxwSW6nwQsk4IbOqfE6JVo7kEWWzfSR6GtCxQyOgyX+N4Qvri7Av
+	 n8I8zqWITjgJ5miGpqCnq9ydSAh3OqW//8Y619mpuVp0g9qvFm5uRzbCg/jPcbQVJL
+	 cdA7mEnnE9img==
+Date: Fri, 25 Dec 2026 18:54:14 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Jiang Tianyou <jiangtianyou189@gmail.com>
-Cc: lee@kernel.org, broonie@kernel.org, krzk+dt@kernel.org, 
-	robh@kernel.org, andre.draszik@linaro.org, conor+dt@kernel.org, 
-	lgirdwood@gmail.com, linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-leds@vger.kernel.org, mfd@lists.linux.dev, 
-	dsankouski@gmail.com
-Subject: Re: [PATCH v4 1/4] mfd: sec: Skip IRQ handling during sleep without
- an IRQ chip
-Message-ID: <20261225-lemon-flamingo-of-perfection-c879bd@quoll>
-References: <20261221-regulator-s2mpb02-v4-0-23b95da1b2c9@gmail.com>
- <20261221-regulator-s2mpb02-v4-1-23b95da1b2c9@gmail.com>
+To: Zhentao Lin <173039613@qq.com>
+Cc: linux-gpio@vger.kernel.org, dave.stevenson@raspberrypi.com, 
+	895761900@qq.com, airlied@gmail.com, dri-devel@lists.freedesktop.org, 
+	robh@kernel.org, linusw@kernel.org, linux-kernel@vger.kernel.org, 
+	krzk+dt@kernel.org, simona@ffwll.ch, tzimmermann@suse.de, conor+dt@kernel.org, 
+	dmitry.baryshkov@oss.qualcomm.com, neil.armstrong@linaro.org, devicetree@vger.kernel.org, 
+	mripard@kernel.org, jesszhan0024@gmail.com, maarten.lankhorst@linux.intel.com, 
+	brgl@kernel.org
+Subject: Re: [PATCH v2 1/6] dt-bindings: Add freenove vendor prefix
+Message-ID: <20261225-greedy-silkworm-of-warranty-0dc74a@quoll>
+References: <tencent_DE2C9B9ED1DA7F3C68F4DDDFD630CCCAD909@qq.com>
+ <tencent_CB302ACA992C1D9E27DB133CB6F417DE6E09@qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,27 +64,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261221-regulator-s2mpb02-v4-1-23b95da1b2c9@gmail.com>
+In-Reply-To: <tencent_CB302ACA992C1D9E27DB133CB6F417DE6E09@qq.com>
 
-On Mon, Dec 21, 2026 at 01:27:32PM +0000, Jiang Tianyou wrote:
-> S2DOS05 was added without an IRQ chip. Its probe could succeed
-> without an interrupt because the driver ignored the result of
-> sec_irq_init(). The suspend and resume callbacks still operated on
-> IRQ 0. Returning NULL explicitly for S2DOS05 later allowed the same
-> callbacks to mask a supplied interrupt that the driver never owned.
+
+On Fri, 25 Dec 2026 09:46:23 +0800, Zhentao Lin wrote:
+> From: SuhaylZhao <895761900@qq.com>
 > 
-> Clear the saved IRQ number when no IRQ chip was registered and skip
-> both the wake and interrupt operations in that case.
+> Add the vendor prefix for Freenove (https://www.freenove.com). The
+> prefix matches the company name and domain. The FNK0118C DSI panel
+> bindings use this prefix.
 > 
-> Fixes: bf231e5febcf ("mfd: sec-core: Add support for the Samsung s2dos05")
-> Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
+> Signed-off-by: SuhaylZhao <895761900@qq.com>
+> Signed-off-by: Zhentao Lin <173039613@qq.com>
 > ---
->  drivers/mfd/sec-common.c | 8 ++++++++
->  1 file changed, 8 insertions(+)
->
+>  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
 
-Sashiko and my previous comment seem to be valid...
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
 
