@@ -1,127 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798182568;
-	b=o//VQFvwj0tX1rfbqIGF9wmG/Faw3KuRDnN1uZYqztpsclzoi+P6x9Jg/A4akYDEbuia
-	 +cmVHJJh94spAbnFSUCRRBfZ+wRabERa9PX+vupNxp5omBBfMNEeOltLY7/n4yXB12+Ef
-	 eEgMogWN7c+R6IGe2YH9WrGE8M5OVmPI0wUKhYck5Mpt6HOYkYf/Pr08++2/IRYFlLeiI
-	 q8X1CBO1S8RnpQSqvwA3niWc0yCXwQ4/xpsX+0S0ZozDSHddeR2LPDuSauCXMf2U4X9HK
-	 8VfLO29/LKn3kgl4VspnWbNLJkH+kPFxl86DmXwft96dL+3scGxlEvMoSawuKEm54yg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798182568;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=jfDbQV229NKW0OVPFw+01JiiNk33Mma6qD7jzaxx0jY=;
-	b=UuJzm/aiDfDKCX/hTFjN8VeMGw/rIoYSoWXOs3qZ9xLRKLzf0SKiZjCj0txQT9Cz9CB9
-	 21M80lLJ95du8oCEhpMhEBhyuZDPvo64weLKRIzbYwYZZLmw4doSrQPDZGNJjHQBXvlSQ
-	 DSy27qWcuhMqrkb91L7AdQmqm1HmAipXFOdf/ohtNQXOCFgUUJETeZY4xHBysXPY10FvQ
-	 kDmTq4PcPlsUGIvAzXL8qUCzUls5rCIX42evgrlgh+i8NkehWnVumyXXw/cPXKW1YYVqz
-	 yzWPEryMciOUabFVTj675x4nHl45BR2SLA9u+YyyQgL6CrgknEo8CMOwpob5ejRh1Dw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i4dWrU4k;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=X07083eD;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798182904;
+	b=y7qsDsFm92tgzCJ4CRYjst/XgB9YMbGaLowY9Quu1GwAy+lg17HjqJawYTvbAeZ7vJSz
+	 +Su6lA9abGTJK2SARjgr4lM5m48gO+PLbGk+2yjYGO24RVs0cCBS9obqX225lFphymIlt
+	 6B4pz0saYS40oUc6CWgDnOjzMjQJDGcQjIerrBfrdAGGtyjw9Wf3eRNOoKCbbM3afyRIQ
+	 5ZKh+IcFeY1t/k8VcI0v1edus61Kfpj2ipg1G4Ls+kxp4eD9HpfDddsFtjxWkT3Q9QhXj
+	 3QJ5NNkGN073MfZG9pD1ysWa4fVu1ZIVfTRk/pJVAVvb0O9rerfwxXiph/EZ+xT5W4Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798182904;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=QEAOEMxTXdhjpUDSKxYM8sljeOHX1ju9bD2hOqh0oIw=;
+	b=PWEWdF5vJnu+kc/17AsQSjQG8gmzfBEJeQ3ND2NDk48C1jhb3VzN9PLrQrcpgspCW/m0
+	 KPc2j1Q/cLam0fInkYFwuPqiCpfByL3sZOA0Sei93gxIwlQTY5fPNw9xUvn1qtKwL4XZ0
+	 /VGKPwS20BE5CAutyVDwqdvB7i0hQCEGjrTLvML1jgAqZeU1EGMefjAVe/dnhHf1VXILg
+	 v/l+7XO30GpMMVOcE1XLVX7jFbV6enBFM4OZ9z91qoKANKF5KmiVlBO0NM0yqr+so38xC
+	 z606KFDOStlkjJK0JUJ2blKua6LIcxjj18OXAX/MN1rFR3Je8106XwokfDXrRy8d4LQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N9OBfBtD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FD75606A322;
+	Fri, 25 Dec 2026 07:15:04 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N9OBfBtD
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798182904;
+	b=ePspGbu9ejKJSuReAKWCzDTnIwzUsj4+dkbNeXPeBVso8I4gAuvANmZmlnT0GIBjdh7o
+	 5TRYKA2sXj4mQQyygnoIt/bFY03Id1LRt7dQVIYHYEESmdOWiwgtXb+2pNaKU0L560+fG
+	 r99WVaZKlBkIMnVWpl0r097Od6pAmNw6hl1HLmZOkk0mcBM+99L4lVB6q94i9h9OAjlk9
+	 D5/E+KswQW0BfYewtQJMFphzKRRY+lumPc5ubdUvB+R49lR5L85BXMhIHvSpfehPOgOBL
+	 UBstqQ6z60J4Jg3jwVV0hPWFm0QpUeRBl0tdZ9ZOP8mPXYXbV+Ijztys5nQkxMKAMCQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798182904;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=QEAOEMxTXdhjpUDSKxYM8sljeOHX1ju9bD2hOqh0oIw=;
+	b=AyznkWyrvGDNuAbGiJgS5PxsYhk4uhtoK1KM/Mdkol/p/x2vAsfmrLFn3PIDfmTdVc+Z
+	 ppPRZOucqIaeM/81Z9pvtgppxT8MB/dq+pc+mv8iQK5PvYpHMAZtaBwM6XuTbIdwykFky
+	 thgTJPaWe/YIpOjEMCB0hKJtsESjVGPaunbwR35D5ek7DUPfhQSkWwg+qKEmFuDZYlrkN
+	 rJV7pwVatUj/qtc3mG6l3WKs8TB2vUQTKkVmzV2cHcTzr7DllftLQmP+yPX1T8Cxw5XwP
+	 SbAQ2ixAU2kFmCRe15uc9q2JCqNFFa3XiP8tz5s+Zyzcyv6KciPbY3ABuPOrLZLxYhQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69FB7606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 07:09:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69FB7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i4dWrU4k;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=X07083eD
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BP412I11496928
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 07:09:27 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=jfDbQV229NK
-	W0OVPFw+01JiiNk33Mma6qD7jzaxx0jY=; b=i4dWrU4koG/YhUaOMOu7vFTSvhH
-	8PBXrpEe70tV1r29uqeuurM1SsgceNyMzMqrkZn4/jdZgCjM6qa9pfq6EE1Mules
-	5JC9kORUbqlALnFZPmRBd3NYOZ4dFbFpiGhxJUR0Jaga277dAwx5BpsuZXGv78U0
-	QK8bvzfcsJ/F1Omqgut7ZKNXsEIeKBgMv8k5OujQ9ILks/2Aub+tiQyps5tkzUkv
-	3l/IPV514IgMDC5yXscC63/YXRXj9jf309wKe5x9E7Bc/5MsZ/WxS0T6BmcxLJOP
-	fChjp/FTqNO4uK4VBGtXIAC1pFdQBm+0EyAj+HuKuq3JWhf9qvXDWSwkwGg==
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4js992s929-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 07:09:27 +0000 (GMT)
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38aad61c18cso11620054eec.0
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 23:09:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798182567; x=1798787367; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jfDbQV229NKW0OVPFw+01JiiNk33Mma6qD7jzaxx0jY=;
-        b=X07083eDnyKXYlIVPbev+EiOyUzJJv0DnBe/r2eSgBdHhT6ItmStgoFWoGeBy8BIP8
-         V76GltmmTg0SLxUqQlJIfvk91+YOy60891VmQYJLLad3N/grnXBKYq9GFFW8GjGyQjgF
-         5csNd1PtoikZ7cZRZoRfc3Ay/9fhpcCl3IG+6XUSirKmvsHoQ09Asz6nN1iIlb3ZIJ4t
-         briPj5F3bFjlMvntjMYdwNDSX27hVyaqSM+8RRNjuDtHUk/q9frvrB9u5HDq9IwVupzY
-         DPwdDQWKOz0U0BVKGrARWB15NL94ZSkLqcj0H0cRdx6gVC/cjF5T3FKL6p0ZSDOvBBp0
-         wJUQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798182567; x=1798787367;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jfDbQV229NKW0OVPFw+01JiiNk33Mma6qD7jzaxx0jY=;
-        b=v/0a91uru+eEOyCB3HQjxDI1aOZJfJHiq944xozGdta+zWAxSl3o9b1s/b8ny1onRt
-         ryjFCM7WgZJlp5rgdN/PUVGSTp0ZdM8L1mFk2oxN/82RyVBWYB2kkxP2HhdnmMo7Er9T
-         OPtJOg3yultavOQItyadPzjt+ri8sqdDK5btN2VNu/hu/9tvekA8pZfBj2MpKqnOrgMZ
-         VoCud/viQujU5UZJlr27xFUw79HED/lSTC29l9MXZ+bFDprV5iMvo9GjICZ8TDdXDCil
-         azUSJWdV0tQm0U6WqiJ7apOPWxtG/fiwxptxqBlPhDI1ItXhoMYAM6polAtOQPGtz6RZ
-         eVvA==
-X-Forwarded-Encrypted: i=1; AL+hErEuGbThrZVh6cLwoKxSCMwtoqK0lg9dlM9dxONnQWfIq0aBWBtaZqQsXhZpp25Aro4PX6MJQJrOpqd+uUE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF4I3QBKkcVOD1VNQehbTklRMLeJWBzDPfEShJv1srtK4NRrC94
-	QCoxa221CzGZ8N6wE0hoYALNo+PURsXRJT+GHFWeyZE9TsvLqvnM5Q+FPvafjau4pp3rd0iTC6f
-	+S0qe33fx1awhzo/+tn55BN6vXeGl0AyAw4clGPc4PuWDpz8EA0V9cIpVB0uIpa5G/4Y=
-X-Gm-Gg: AZFdTZfF1TiA1D/GkEOIg1LTvu15Ngdu+wCzz/bfiqH4aVwr+x4OEOLoj0SG5z/gVZ7
-	nPaT5R7OvuOBPkLrBLVBGPpdsUDS1MVhDVAA3wW4y8XKD3vp99yYHp0nOoW5KiQS0RUX4mNyfo3
-	yv3KltBsY+6nBeE9Q0PJ+A4tIl0t5mqAa0o5hdUx2HaJMVTP4AOeP44A5ZM0OpbTMgJUxQq08W7
-	NOFE+/r8k9L+ahPgLpTKxkkbkSwPH2TjOXkR4mEyp5f2178F8u1cnS1PjrZWQ5qRXL77ZLaMc47
-	ba7Z5jDzOggKG2t7xE9ddRKbFsF07CKYGMXaZ1aDRWxOT+0957/WrxWO+cDCTavOBxNmBY+npSX
-	oR7lv26tU3OZEYzybsYpXcYzD5VKPYPPv3tyHTq+NG6bmnz9n0juYvZvWFebXtqtfBjgvDNxN/S
-	pl6GSwdTAEMq3e5JgJbR9d60idyvsu/zaCyDbhEK1FCw4=
-X-Received: by 2002:a05:7300:434b:b0:38a:7059:7c67 with SMTP id 5a478bee46e88-38b2790a7efmr15293079eec.12.1798182566867;
-        Thu, 24 Dec 2026 23:09:26 -0800 (PST)
-X-Received: by 2002:a05:7300:434b:b0:38a:7059:7c67 with SMTP id 5a478bee46e88-38b2790a7efmr15293059eec.12.1798182566399;
-        Thu, 24 Dec 2026 23:09:26 -0800 (PST)
-Received: from QCOM-aGQu4IUr3Y.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2c04302asm6031971eec.13.2026.12.24.23.09.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 23:09:26 -0800 (PST)
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Bjorn Andersson <andersson@kernel.org>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>,
-        Mahadevan P <mahadevan.p@oss.qualcomm.com>,
-        Nabige Aala <nabige.aala@oss.qualcomm.com>, devicetree@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-        Abel Vesa <abel.vesa@oss.qualcomm.com>,
-        Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Subject: [PATCH RFC v4 3/3] arm64: dts: qcom: nord-rrd: Enable eDP0/1 display output
-Date: Fri, 25 Dec 2026 15:09:01 +0800
-Message-ID: <20261225070901.1302584-4-shengchao.guo@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261225070901.1302584-1-shengchao.guo@oss.qualcomm.com>
-References: <20261225070901.1302584-1-shengchao.guo@oss.qualcomm.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 9F96C1F000D9;
+	Fri, 25 Dec 2026 07:15:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798182904;
+	bh=QEAOEMxTXdhjpUDSKxYM8sljeOHX1ju9bD2hOqh0oIw=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=N9OBfBtDYSDHkY3yVoT0KF+mxOtXLGcs+PnBi/Ut2sLpsda+11sSg63oT4X0WpQtC
+	 jem0tVOZA4m5k6Ruo+zC2G1RHCapzuxb5fNq2quFghzlFCSgoOLw1N/sEacPlZv0oW
+	 mbomgatmiJiDSv+DAh3aJHvPLFOSZFqwg3ElC44SJLWjPwKbZIZTuWpJJFitMy1g++
+	 oag/HsaqrftxG8GZHATwNl8Q+oBcWEeCKXt15sUPzQCoPoBXY2BrpTUT/uepN4syzI
+	 PuxeS4iycBxPU7l3qa4YA4GEcv5Yb55yZHxpDMefj9y1y/QyDDVRq1+zUhrdxvOGFK
+	 9NU7UfjMf4Gcw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2E52857897;
+	Fri, 25 Dec 2026 07:15:03 +0000 (UTC)
+From: Alexandre Hamamdjian via B4 Relay <devnull+azkali.limited.gmail.com@kernel.org>
+Subject: [PATCH v3 0/4] drm/panel: Dedicated driver for the LG
+ LH500WX1-SD03
+Date: Fri, 25 Dec 2026 14:15:00 +0700
+Message-Id: <20261225-lg-lh500wx1-panel-v3-0-bba2e4f7432e@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -131,130 +84,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: e22DPDaAAvUk8BZ_eOqnebMzntuX1Si1
-X-Authority-Analysis: v=2.4 cv=cdtHPXDM c=1 sm=1 tr=0 ts=6b2e16a7 cx=c_pps
- a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=EUspDBNiAAAA:8
- a=UC3133FenRHOfqtEnEEA:9 a=6Ab_bkdmUrQuMsNx7PHu:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDAyOCBTYWx0ZWRfX0VOWt/YcGfs7
- qwhkMd3lWpb71zKJYLN7slTBb7Pb9pzwWZyd4L3Ay6gJhNo+M6EjKtXvHgehKCODOexaGqF7DWv
- ukkZay0Owqd/pX8A6T2KoWbP02iUoAs=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDAyOCBTYWx0ZWRfX4H4zxbQtdp1l
- U/L5M/SMEZgaOnrDB+6VA9S1bBTg/SV2L3raJo5SO+Spe5bXB1kzeNUEpFVA24HPmG+huyY3GiC
- xlJWvm61Xu5SPG1554qnNFKR80bNwq4hGu4Dyzj0exesRWj+65jAK5QA6SULLPLBj66kWQntV//
- 8EmsYwtQB+0BBYUrrpWY0PyIEZaESX5xdLw7nY9ZZ1ofHRccxsRMJxiz8NU4TXU25A5BCv/+pOE
- IzYZ8IoDTCzGdm3z4tDJdsUiC/HuZNakuLQbLl/2g5Ymd957bNF9Xrzrkc4r9LRB4jD7SWeiqTc
- ds/tkvCR905MgEUfN1xhReOmIosWhw9h8q2+pXjceXem9W6qdK/M031Bf+6QXcyPbHs6IZ1DDfO
- tEtANnDes051erAnIkMLkK7scpZR1c0i3Pa0XgrwG/Y2j6rMhBFP3IF2N/G724YoVp9QpFDSloI
- wBlLJEL/yZ4TEAhNJEw==
-X-Proofpoint-GUID: e22DPDaAAvUk8BZ_eOqnebMzntuX1Si1
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-25_02,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 malwarescore=0 spamscore=0 suspectscore=0 adultscore=0
- phishscore=0 clxscore=1015 impostorscore=0 bulkscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612250028
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33NTQ6CMBCG4auQrq1pB0rFlfcwLmoZoIa/tFgxh
+ Lvb4oaFcfkm3zyzEIfWoCPnZCEWvXFm6EOkh4ToRvU1UlOGJsAg5wCMtjVtG8HYa+Z0VD22tED
+ MThVqYCoj4W60WJl5M6+3b7vn/YF6ilBcNMZNg31vTz2Pu3++55RRzJSQvJAgK3apO2Xaox46E
+ n0PewF+CRCEvEy1kGVVSCX2wrquHx4qrHkGAQAA
+X-Change-ID: 20261220-lg-lh500wx1-panel-9ee48fec20a4
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Thierry Reding <thierry.reding@gmail.com>, Sam Ravnborg <sam@ravnborg.org>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>
+Cc: Svyatoslav Ryhel <clamor95@gmail.com>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-tegra@vger.kernel.org, 
+ Alexandre Hamamdjian <azkali.limited@gmail.com>, 
+ Conor Dooley <conor.dooley@microchip.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798182901; l=4247;
+ i=azkali.limited@gmail.com; s=20260510; h=from:subject:message-id;
+ bh=AUxlKqRxm6TLOa/HAFoJLzpjbdD0pWOS/cVsUxoZ8Tk=;
+ b=9dok+8bZTjCpDITZsUzsgcifyvI9y95l/0RkTryyW8ikF7oaOKS9ikSyXcSTLTU3svbz6wBSZ
+ Q4LaM/aT/RCAugxGVtU6qslbtoT03KrHposoZKq7ww1PkAwU8ygegB5
+X-Developer-Key: i=azkali.limited@gmail.com; a=ed25519;
+ pk=I0Z0IdCdQJqNGX+FQUnXhrHg950u3cM6Xzz3YT6JOyQ=
+X-Endpoint-Received: by B4 Relay for azkali.limited@gmail.com/20260510 with
+ auth_id=774
+X-Original-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+Reply-To: azkali.limited@gmail.com
 
-From: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>
+The LG LH500WX1-SD03 of the NVIDIA SHIELD Portable (roth) is currently
+handled by panel-simple, which only works while the bootloader setup
+lasts: after a reset or power cycle the picture is smeared.
 
-Enable the MDSS, DP0/1 controllers and eDP0/1 PHYs on the Nord RRD
-board and describe the eDP0/1 connector, its 4 data lanes and supported
-link frequencies.
+This follows the same approach as the LG LD070WX3-SL01 (88a18859791e,
+02349a513683): a dedicated binding with both supplies, a driver with the
+downstream init sequence, and the 2.8 V rail handed to the panel instead
+of staying always-on.
 
-Signed-off-by: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>
-Signed-off-by: Nabige Aala <nabige.aala@oss.qualcomm.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Note on complementary drm/tegra fix: switching .clock to the 60 Hz
+timing expression (66347 kHz) lowers Tegra DSI plld from 402 MHz to
+399 MHz. Below 400 MHz, drivers/gpu/drm/tegra/{dsi.c,mipi-phy.c} hits
+integer-ns rounding and a T_CLK-PRE bug (8 ns instead of 8 * UI), causing
+DSI_TIMING_FIELD() to underflow to 0xff and time out (-110) during init.
+A complementary standalone patch ("drm/tegra: dsi: Compute D-PHY timings
+in picoseconds and fix T_CLK-PRE") has been submitted separately [1]
+to fix this in drm/tegra.
+
+A second complementary standalone patch ("clk: tegra114: Do not
+pre-initialize display clocks parent") [2] removes TEGRA114_CLK_DISP1/2
+from init_table[] so the clock driver does not reparent DISP1 away from
+PLL_D_OUT0 before simpledrm/tegra-drm takes over.
+
+Tested on an NVIDIA SHIELD Portable across boot and DPMS off/on cycles
+together with both complementary fixes. Patches 3 and 4 are for the
+Tegra tree.
+
+I wrote the driver and DT changes. An AI assistant was used for code
+review, to draft the cover letter and commit messages, and to run the
+builds, DT checks, and on-device tests.
+
+[1] https://patch.msgid.link/20261225-tegra-dsi-dphy-ps-v2-1-548eba43e97f@gmail.com
+[2] https://patch.msgid.link/20261225-tegra114-disp-clk-init-v1-1-4b676e0531b1@gmail.com
+
+Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
 ---
- arch/arm64/boot/dts/qcom/nord-rrd.dts | 62 +++++++++++++++++++++++++++
- 1 file changed, 62 insertions(+)
+Changes in v3:
+- Patch 4 (simple-framebuffer): drop redundant reg property and use
+  memory-region only (avoiding the boot warning), and use page-aligned
+  size (720 * 1280 * 4) = 0x384000 instead of 0x713400.
+- Collect Acked-by from Conor Dooley (patch 1) and Reviewed-by from
+  Svyatoslav Ryhel (patches 2 and 3).
+- Update link [1] to v2 of the drm/tegra D-PHY fix and reference [2]
+  for the complementary clk-tegra114 DISP1/2 init_table fix.
+- Link to v2: https://patch.msgid.link/20261222-lg-lh500wx1-panel-v2-0-6d3c57df97a5@gmail.com
 
-diff --git a/arch/arm64/boot/dts/qcom/nord-rrd.dts b/arch/arm64/boot/dts/qcom/nord-rrd.dts
-index 8606e8d17647..b532e0e6ff14 100644
---- a/arch/arm64/boot/dts/qcom/nord-rrd.dts
-+++ b/arch/arm64/boot/dts/qcom/nord-rrd.dts
-@@ -68,6 +68,30 @@ bi_tcxo_ao_div2: bi-tcxo-ao-div2-clk {
- 		};
- 	};
- 
-+	dp0_connector: connector-dp0 {
-+		compatible = "dp-connector";
-+		label = "eDP0";
-+		type = "full-size";
-+
-+		port {
-+			dp0_connector_in: endpoint {
-+				remote-endpoint = <&mdss0_dp0_out>;
-+			};
-+		};
-+	};
-+
-+	dp1_connector: connector-dp1 {
-+		compatible = "dp-connector";
-+		label = "eDP1";
-+		type = "full-size";
-+
-+		port {
-+			dp1_connector_in: endpoint {
-+				remote-endpoint = <&mdss0_dp1_out>;
-+			};
-+		};
-+	};
-+
- 	/*
- 	 * DAC_ENABLE gates two load switches feeding the PCM1681, one for the
- 	 * analog and one for the digital supply.
-@@ -633,6 +657,44 @@ rtc@32 {
- 	};
- };
- 
-+&mdss0 {
-+	status = "okay";
-+};
-+
-+&mdss0_dp0 {
-+	status = "okay";
-+};
-+
-+&mdss0_dp0_out {
-+	data-lanes = <0 1 2 3>;
-+	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
-+	remote-endpoint = <&dp0_connector_in>;
-+};
-+
-+&mdss0_dp0_phy {
-+	vdda-phy-supply = <&vreg_l2h_1p2>;
-+	vdda-pll-supply = <&vreg_l1h_0p9>;
-+
-+	status = "okay";
-+};
-+
-+&mdss0_dp1 {
-+	status = "okay";
-+};
-+
-+&mdss0_dp1_out {
-+	data-lanes = <0 1 2 3>;
-+	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
-+	remote-endpoint = <&dp1_connector_in>;
-+};
-+
-+&mdss0_dp1_phy {
-+	vdda-phy-supply = <&vreg_l2h_1p2>;
-+	vdda-pll-supply = <&vreg_l1h_0p9>;
-+
-+	status = "okay";
-+};
-+
- &pcie_phy {
- 	vdda-phy-a-supply = <&vreg_l6a_1p2>;
- 	vdda-phy-b-supply = <&vreg_l4a_1p2>;
--- 
-2.43.0
+Changes in v2:
+- Driver: drop top comment, <linux/mod_devicetable.h>, bpc = 8,
+  mipi_dsi_set_drvdata(), and manual remove() callback.
+- Driver: switch to devm_drm_panel_add() and devm_mipi_dsi_attach().
+- Driver: request reset GPIO with GPIOD_OUT_LOW in probe() and pulse it
+  with gpiod_set_value_cansleep() in prepare().
+- Driver: express .clock as (720 + 12 + 4 + 112) * (1280 + 8 + 4 + 12) *
+  60 / 1000 (requires the complementary drm/tegra D-PHY timing fix).
+- Driver: keep MIPI_DSI_MODE_LPM unset — tested on hardware, enabling LPM
+  leaves the panel blank (with backlight on) and triggers -110 on
+  SET_DISPLAY_OFF.
+- DTS: squash v1 patches 3 and 4 into a single patch.
+- DTS: add a simple-framebuffer node and reserved-memory region for
+  smooth bootloader-to-DRM handoff.
+- Link to v1: https://patch.msgid.link/20261220-lg-lh500wx1-panel-v1-0-e4a5719727f0@gmail.com
+
+---
+Alexandre Hamamdjian (4):
+      dt-bindings: display: panel: Document LG LH500WX1-SD03 properly
+      drm/panel: Add LG LH500WX1-SD03 panel driver
+      ARM: tegra: roth: Add panel reset GPIO and power supplies
+      ARM: tegra: roth: Add simple-framebuffer node
+
+ .../bindings/display/panel/lg,lh500wx1-sd03.yaml   |  66 ++++++
+ .../bindings/display/panel/panel-simple-dsi.yaml   |   2 -
+ arch/arm/boot/dts/nvidia/tegra114-roth.dts         |  37 +++-
+ drivers/gpu/drm/panel/Kconfig                      |  12 ++
+ drivers/gpu/drm/panel/Makefile                     |   1 +
+ drivers/gpu/drm/panel/panel-lg-lh500wx1-sd03.c     | 223 +++++++++++++++++++++
+ drivers/gpu/drm/panel/panel-simple.c               |  31 ---
+ 7 files changed, 335 insertions(+), 37 deletions(-)
+---
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+change-id: 20261220-lg-lh500wx1-panel-9ee48fec20a4
+
+Best regards,
+--  
+Alexandre Hamamdjian <azkali.limited@gmail.com>
+
 
