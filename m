@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798187278;
-	b=fDWC7Igi3K/mZLvBqeIUOzlhhPKq0BRRs4kYj5CmC9YHY1NiJrlUWUjRBxy1DA070aNH
-	 rvYja8Z+hP2aoPKTJmb8pUWz+PGZ7dJqFSNhVzBt7Oy6zFbAtOYuURCW1CDAuNleKYLZQ
-	 QEJmdX+Vh42HXq80BWblQTMklmxulxEsDx33EsRS0KLyYybiNrt8srw2k5JrwiAVgGUOz
-	 D0b+tI6jzQVVjEGm5/76/dMclgn8whjBM72/cpgRkitNkb8I8XrwjWj408I29Grd6ueb9
-	 8dV+XHCZC9ubUNwbGoHQNUovyrPyVYRD0DfxAB7g7znRSB/W6HpfK53lt8ScWLum3Gg==
+	t=1798187302;
+	b=zhTrb35kVy8ibpfyQbRIqBXQZP5lMQTTe1O2fR0EV+B3xBuZ24jOLZ6/GlobKoOlVwGY
+	 h46dD/YfqmaaeyEZSH+K4T/5udYVy5iSwURNoGP2+HEu7rSKeMc5RAQrPuo6RwpmZtGSh
+	 SFNFpw02mLEKE8DTSJIpK07kK8mRUfqhTlBBB6L8sbGoP+/FUZDFyj/XL24SvZW7mW8CW
+	 AKJNpiQKtkvHTpFFP/pYLN9UuwwxeY7Z5w+TcrojbBlaTY8Tbd6ux63Kr154HKTkqb/Ew
+	 w1VY33irU1ymz5baZao0K/dwz/6XRzS41yr6Zww6/sXONIVPXiclUsTN5tEIcfH69Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798187278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798187302;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=onTBW8yyASvaKns0DrSv7ZQWr8HH4QM1tlraOWdABFU=;
-	b=KX74enwK9Pshaiu4XEwM3N0FHqXsqxqAxoUnzwsafT3SIg90IB1bbFLEIPBH/j1rtu0c
-	 lVfDuF/6IVM9bLkJguWDPyg8oR4ODHTzEBaWNPvJ+cKRAOwvP59LGwcmoJA76LRTN8M0d
-	 AI4xTYYTZcQV2btFNch5E64If61QiMQLF81/EMef+OZPzvgslLkG8WNy7BmmhjQJltiwX
-	 IYlgqO8jV1NMfjHAcKYLvoee/N/AnLyzVFvs+RhXozLNCakJQ4CmYrIaJBrlwH9dBhl6w
-	 XfRmd7W8G0HP9xWG+nFqx498sq3bx42QouX6laczIHKGOKNuJIMEpFHn8aYTdDRcH7g==
+	bh=DNU0nPnZgLrwoSihmMaEm3r+yIHk2+NWyUNODXXIH2M=;
+	b=TC/CX76VNzO8H+/iMrvRsqNih0bg1t2wCl2U8pfXshMpNItzvpBsFz29ie+t41md8jKJ
+	 +0pZkyGbw9C7DFN7mQz+JG5rDObjP7U0pB53ZULm6qinqSORo+y8SCeuaJyzcy9ss0DwX
+	 KZs/U6o+zN87PpvWNYfF5f6FBWABifUCZjT3SoNIyZrFmnH4RWbJs4DBgoSus3iinhlQh
+	 phEgJJC1sFh2mQhl3PrQNjKd0W42uJW26EY716ib+CcpOy6uBdoS6gtJrk2q0wtlZyWrx
+	 nTJh2Sx4/NjjJDntBCgaU1C/mGy/LqrKdyDR3EwUc7apbLu5sZ4NoQ7l/3ETd4nJbXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oue2YYYr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fM78wgSr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F49E606A31A;
-	Fri, 25 Dec 2026 08:27:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75F41606A31A;
+	Fri, 25 Dec 2026 08:28:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oue2YYYr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 663101F000D9;
-	Fri, 25 Dec 2026 08:27:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fM78wgSr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C4C11F000DA;
+	Fri, 25 Dec 2026 08:28:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798187278;
-	bh=onTBW8yyASvaKns0DrSv7ZQWr8HH4QM1tlraOWdABFU=;
+	s=k20260515; t=1798187302;
+	bh=DNU0nPnZgLrwoSihmMaEm3r+yIHk2+NWyUNODXXIH2M=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oue2YYYrdoJG0q+eqNMmwHXhXBUvXK4MoNDbUru5JugvW35GheuClqoirLYwd9Kvm
-	 w0syXsh02WaO+XuR6O1N2deX371BegSg80a25ioS5tFbH+LslnU6+a8e6mb5T9NtcT
-	 QqotxtlYwfXV/tsK0wEXt/eruFcCjx/PAV+yTcvds9g8lSIcuf4RYJKSoFE6tT8eMC
-	 gk7jR9YV926CjSJswoomk2vneEY+QJjxUQziH4CNRuJHiOhSMkPc3XiFjx8iVHY05+
-	 70BkHdJd9tS8sDEWp9pz4fihSYKJCktg96YS3NV4Xc8bH3QBv7dGVd9h7NB4b8bvhT
-	 XNjQtZ2wGTlZw==
-Date: Fri, 25 Dec 2026 09:27:55 +0100
+	b=fM78wgSrKmdRg7YHucf58tl/YQDxTbZU9cEUfWD/b+1kpZIBpPuIZCQZSri9K+u97
+	 X3IkozTiMREietAKtoNEy/lF34ng6C+R2GCR3Qu4VsqWIqNWGtdN5rBj0xFLBUeola
+	 rvJZFHfw0K7YotdCF8+XXKdAl6Do8cCFtj75vvcp0G8MLksiJJEP32h4FvIT4PVV+c
+	 rGO7xYxDeswibNpGQQSn7A6SjBM5Phs0r1TmWM56zXMqATVLSlApbDAeM9dXnhrJ/w
+	 wyEQ5vBFNjBQF6XU8mREwNxn084tiFxvaW2RVQiuklh1CjiCYsy4xOpskGbgCftZoD
+	 x2DihBffJIl8Q==
+Date: Fri, 25 Dec 2026 09:28:19 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Adam Szyma <adamszyma@wp.pl>
 Cc: andersson@kernel.org, konradybcio@kernel.org, 
 	konrad.dybcio@oss.qualcomm.com, val@packett.cool, robh@kernel.org, krzk+dt@kernel.org, 
 	conor+dt@kernel.org, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] dt-bindings: arm: qcom: Add Dell Inspiron 14 Plus
- 5441
-Message-ID: <20261225-cordial-amorphous-gibbon-4d4adf@quoll>
+Subject: Re: [PATCH v3 2/2] arm64: dts: qcom: Add support for Dell Inspiron
+ 14 Plus 5441
+Message-ID: <20261225-infallible-gerbil-of-pluck-75f8e2@quoll>
 References: <20261224134354.37472-1-adamszyma@wp.pl>
- <20261224134354.37472-2-adamszyma@wp.pl>
+ <20261224134354.37472-3-adamszyma@wp.pl>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,15 +62,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261224134354.37472-2-adamszyma@wp.pl>
+In-Reply-To: <20261224134354.37472-3-adamszyma@wp.pl>
 
-On Thu, Dec 24, 2026 at 02:43:53PM +0100, Adam Szyma wrote:
-> Document the Dell Inspiron 14 Plus 5441, a laptop based on the
-> X1P64100 SoC.
+On Thu, Dec 24, 2026 at 02:43:54PM +0100, Adam Szyma wrote:
+> The Dell Inspiron 14 Plus 5441 is the X1P64100 variant of the Inspiron
+> 14 Plus 7441 and shares the "Thena" platform with it.
+> 
+> Unlike the 7441 it has only two speakers, both on the first SoundWire
+> bus, and no touchscreen. The panel backlight is driven by the PMK8550
+> PWM, as on the 7441. Audio over
+> DisplayPort is wired up for both USB Type-C ports.
 > 
 > Assisted-by: Claude:claude-sonnet-5-6
-
-Drop
 
 Please run scripts/checkpatch.pl on the patches and fix reported
 warnings. After that, run also 'scripts/checkpatch.pl --strict' on the
