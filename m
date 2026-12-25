@@ -1,60 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798228055;
-	b=OVMOr+9NqLTfqpSZxTtYOooKfuJfIUF/1zKaU1w7lh/jeC7RfdbtkTAqG3QzruOp+d7y
-	 S6Tr/vtCMZiMsiyarH9/TKKavrFl+1a0Ix2pRN466w2xXkY+/+kRn5ubzAExh+4OKLt87
-	 ibdCvpRQi2sGWNyXr/Ibn3X1r5ZzTbz6tpTaiaeOh+RzeeZ6A2Zk8pFvwSy4qABcd36q7
-	 iksvpCYKOAxhwZdWhUiMznH/G6eVbAaWO0zDreBqc5IF5dSKcpfG8og6mZXSqbiDH+e8O
-	 UBYdUESFioXIT+oe3i/rHNH2q5JvamMXhWwz4pMoAr85A/x4XHUlNEhKyRQF6CeaW4g==
+	t=1798228140;
+	b=Pgw7HrsUyGtVPYyFlDnxU4FPIveVNCM+x1HIsqkOCaeJZhm3s/o83b1GnTtOlM1xFTHE
+	 aWRtJdvN0k908EgIrtxKi4m2aMnhOpmJpcxoFfzgnB+JwUHkM24odjqZCwVEo+8RR2KuA
+	 HOBHQqu0ODxH6pxL5H57FPdQpCWLe3AKTH30l3aXZWKXa8vzVOY2FT8mGHS9tBA8Fsi5N
+	 Yqi1RIJO4iGOV6JDbF67a3j6NCuM/h/G3zhR4pYRKLGdYKDBbX4VloFKVShqd1GmICs26
+	 AO2/5HDfhtlNN/gMaP/buB1gQN4WiWJRe9ZIdG04vEw8PA+Zl7H9GNJFeXpXdaCeS6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798228055;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=vbgXQy1yiEQJkmO2C3eAO8gLgL0ErX94m25huAkK4sI=;
-	b=WmOSEmrSDU8xB1L/sMYH4jQwtTAMMLuh1wdVrh6ihOVvNgSg6qX2cqkNe8f50Vf+v1iY
-	 tz2FMH6zuhFrrZjhADwYssjma1bcPlrBWSsE9pdGolDryjgAWQt3V8fzhSQYs2r5vtJUE
-	 RM/GdoNVtSbwvFMpaL5xYaVWmjVVV7ac/HWwjBI/s1JS066kAzXkiXIW9rytTTkqaA0Fh
-	 uxgBRELCm+T/tjOQY/WyKPGwaiVFoGtqADW1VyMw2+qYc+kCEHcHfrmV8L7cxrM0c16Qm
-	 6zRI5vPlVGa8QNIqE/j1qkIgxhP04hAL+MSSGnYXfIXj0TLzmHeo3ETr633KshymlGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798228140;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=QDA6iHj7Nv2sW1cuqnp28jlgE9whNS6H1NxUYE0rYVw=;
+	b=0N8F9NvZZzb4/oso3oHUsqNet1i5+mH082R7COz4Zm4ohanM2w2Lhc/a9kxcL15Q1mW4
+	 Y/hFUSHddwPiOHu2yLmQPiS5mZGWT4zvC8sJpmSH/sgrjcYQ52xM25+1PQjpHzQfxGj93
+	 hbzpZjGK3X5+PtedXBVcxnsZ6S9YTkv/jZQONhOA/wEsNVlt5cslN4cRqvBM3cN9EUSj/
+	 cFXCsNU/GWLKam797poA1kBbnahoxyVyH0/D33V9XlGRzFwQPMdKpiPh4vC6S2AFc7Dms
+	 umzz0r1pn62tpYz8zQv89KqhuwEtd5MVp3+F8rHh6oHHisKWBGhr2vc6BDcqmyCEh8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=Y4l1JZVn;
-	arc=none smtp.remote-ip=192.134.164.83
-Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ux4cpD0g;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2443606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 19:47:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2443606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE59F606A323;
+	Fri, 25 Dec 2026 19:49:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=Y4l1JZVn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=vbgXQy1yiEQJkmO2C3eAO8gLgL0ErX94m25huAkK4sI=;
-  b=Y4l1JZVnXEn2VAJbLS7Jilty1o3Nd3iI3bAD4gWD7rROy7PMMLCwSzKF
-   CUSZ6s73IRCpN3oO0cF2Tp3JTKHlIHvBrCWPiGRzG+AoBp7zC2pYHzYmW
-   cSkdq1A+TnDoBc/txCTPhgzZ9ltFbuzlt1s8djK0bOGtiBWmC2hoKMO8k
-   I=;
-X-CSE-ConnectionGUID: ZtpmIFHwThGrO6vVTNV+gQ==
-X-CSE-MsgGUID: e1z5soPGQTOFyVBrBUGIzw==
-Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,127,1794870000"; 
-   d="scan'208";a="311932124"
-Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
-  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 20:47:25 +0100
-Date: Fri, 25 Dec 2026 20:47:24 +0100 (CET)
-From: Julia Lawall <julia.lawall@inria.fr>
-To: Jack Yu <jack.yu@realtek.com>
-cc: Mark Brown <broonie@kernel.org>, linux-kernel@vger.kernel.org, 
-    oe-kbuild-all@lists.linux.de
-Subject: sound/soc/codecs/rt1320-sdw.c:2612:2-32: opportunity for str_yes_no((
- c5c3 == 0xf2 && c5c8 == 0x03 )) (fwd)
-Message-ID: <c12cc8ef-7bc0-9c1e-76f9-b64f8d5a3e4@inria.fr>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ux4cpD0g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C05581F000DA;
+	Fri, 25 Dec 2026 19:48:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798228140;
+	bh=QDA6iHj7Nv2sW1cuqnp28jlgE9whNS6H1NxUYE0rYVw=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=Ux4cpD0g9ZVDM6gNW7Jbq5uEauUrG9T5fmngZKDPHBXMMe110Rvkzm+yN4Cx4MguL
+	 RO69D3EFrecFlfKXLPPaIfYzXTt+Cq5kxRekntbOiITJvGagnjU1nR36tb8Qz915QK
+	 yawy6jULzCJAXaBkn95Bfv7HBM6ryypfUoblxJP6QsFhMmPXQLZhUjV7yRlyVlfK9x
+	 AYzRcffmeVIGZP02ihlr3JRNxnwBUXJ34G5iguMOiyOP77BlhnnvkVt5CS5InKdRHk
+	 n6+N3MT+/97HQUwh6r8FFhHq2AVASwNursWW+uAlNcJg7+8q8sAeGJfQynLeEKq/wI
+	 E1Wu6wtVXMsAg==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 01208F40066;
+	Fri, 25 Dec 2026 14:48:58 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Fri, 25 Dec 2026 14:48:59 -0500
+X-ME-Sender: <xms:qsgua2xU1LUp2HnIzp8vOvwenFl9Ghh313WMR5YrR-3ezrmvsVbj8Q>
+    <xme:qsgua9HNX4ZoH-wBduoMawRx5m0boyugDKJTWhKN2fJQpeowOYmOkyaOrIyHrAT4b
+    nflxwbGmzrDhLX9Wj4UFE-llmK_G346NsYi0XnGEOiAOV1Px2y2U3I>
+X-ME-Proxy-Cause: dmFkZTEYsA2N1ZXRnF4IcoFpCz6gXS0COchAn8n6cHW7LGsK6RVird+zzx3GRatPRklTOH
+    XFC5+CzAsZa+3PLQtdwhgePLSK+LLMH0V3+yjdN/9x+cOaCG/hweYXApNVPa0u2l1Q8YXA
+    Ieclms2fPrkTRbE3JgyIWgntbT64L+D5mr8CmUb8JDnEbEf/SoWhgrSKDGyiHIW2Lb8S66
+    SlFPJCZxmughBYpr489kF+Wjnv8QRG/BvtKwTb6GTUZhwyW/qcD+61WlXyptrKJZE2Elnp
+    6aAX6IMXP473ozFC0JEVsvtn/sLmfnXjr8vQX9mirzl0Vpv/r6eklk8mPm83Us88Rz25AF
+    GZC5nRtiwXGan/x0xC4XdKP5ByXvMwcHjmWMAvjva1yAsO1AWJZwP0+G3yzbwPk+Gh2t8y
+    WB76NGzSSFnxlo0Zk8uP3CTt9/idRlTG5KnRyjEz7XIVJT2MoXkI0RF8KqInx3zCW5okvV
+    pEaYqsTzv7qru5Bb67ww/SYYdTmP5W/ManJetpZLEHIJI8PQXGf5hyMQcTU5kg6ScebheG
+    GcCwhlpjYKN8DvQ1+JT1q5DQbPNEdI5iFPKxwMYodwiifaLU6lEIXp7PawsGzKGXaFNkSG
+    ihMqF5EVU1VQTzAYVYJkd0dk8D1QARvkTzkasLni6IoI4/dXJQsNVGBklhIw
+X-ME-Proxy: <xmx:qsgua8IxliZ2F_tOV9SNXXKLU_i780XHNNeOg8jsMWCbCGjcq1_kDg>
+    <xmx:qsgua7u6nReKCDxJ5pEJMJAcqEkQ-BGksDmgW_h4U3_aryUltdGPFg>
+    <xmx:qsguaxAXzPQbXdj6Zya3u8uA26ElhRZ_-ZP3tZchq1Fip_3847sv9w>
+    <xmx:qsgua76xPvs6E46KAXbjIlHSx4EkyW04fUcWFpM4UWAlOQD26IWOzg>
+    <xmx:qsguaxDzRS-4s08sGhsKEqpOur-TMwC36k1TcDum35AlDTF_zIpVfdc0>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id CE883780712; Fri, 25 Dec 2026 14:48:58 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,59 +77,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+X-ThreadId: AmTNEB5sg7fV
+Date: Fri, 25 Dec 2026 14:48:33 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: "Salvatore Bonaccorso" <carnil@debian.org>,
+ "Trond Myklebust" <trondmy@kernel.org>, "Anna Schumaker" <anna@kernel.org>
+Cc: "Avi Weiss" <thnkslprpt@gmail.com>, "Jeff Layton" <jlayton@kernel.org>,
+ NeilBrown <neil@brown.name>,
+ "Benjamin Coddington" <bcodding@hammerspace.com>,
+ "Steve Dickson" <steved@redhat.com>,
+ "Linux kernel -stable discussions" <stable@vger.kernel.org>,
+ "Linux kernel regressions" <regressions@lists.linux.dev>,
+ linux-nfs@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Message-Id: <a4d63e3a-1e93-49e5-925f-4a3d7b2cd23c@slotpi15m67>
+In-Reply-To: <ayadDbOGggKFTKqj@eldamar.lan>
+References: <ayadDbOGggKFTKqj@eldamar.lan>
+Subject: Re: [regression] After backport of 702d55edc017 ("SUNRPC: wake poll waiters
+ when an empty pipe is unlinked") to at least 6.12.y and earlier:
+ "nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe" log spam
+ when nfsd shutdown
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
+On Sat, Dec 19, 2026 at 04:04:45PM +0100, Salvatore Bonaccorso wrote:
+> This possibly could be fixed as well in nfs-utils, as per report in
+> https://lore.kernel.org/linux-nfs/18b45da6abb51186d62cc0f8fb559fe8fa2bd0d2.1795106790.git.bcodding@hammerspace.com/
+> but is at least percieved as regression from the above commit.
+>
+> Should it be fixed in nfs-utils or is reporting this a regression the
+> right thing?
 
+nfs-utils needs the fix, and reporting a kernel regression is also
+right. A kernel change made an existing nfs-utils misbehave. I count
+that as a kernel regression regardless of where the bug is.
 
----------- Forwarded message ----------
-Date: Fri, 25 Dec 2026 18:31:24 +0100
-From: kernel test robot <lkp@intel.com>
-To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: sound/soc/codecs/rt1320-sdw.c:2612:2-32: opportunity for str_yes_no((
-    c5c3 == 0xf2 && c5c8 == 0x03 ))
+The posting of 702d55edc017 does not mention any daemon that needs the
+wakeup. Its only test is epoll_wait() on an empty pipe under QEMU. I
+think 702d55edc017 should be reverted in mainline and in the stable
+trees that picked it up.
 
-BCC: lkp@intel.com
-CC: oe-kbuild-all@lists.linux.dev
-CC: linux-kernel@vger.kernel.org
-TO: Jack Yu <jack.yu@realtek.com>
-CC: Mark Brown <broonie@kernel.org>
+Anna, Trond, would one of you send the revert when you are back? The
+spin lasts only while nfsd is stopped, so I don't think the revert
+has to happen over the holidays.
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-commit: 3f7c5730351a8c7312c09fc56796e56540018ca6 ASoC: rt1320-sdw: use ACPI SDCA init table on MSI MS-2631
-date:   2 weeks ago
-:::::: branch date: 24 hours ago
-:::::: commit date: 2 weeks ago
-config: loongarch-randconfig-r2100-20261225 (https://download.01.org/0day-ci/archive/20261225/20261225182909.Q4KmW7qb-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 3f7c5730351a ("ASoC: rt1320-sdw: use ACPI SDCA init table on MSI MS-2631")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261225182909.Q4KmW7qb-lkp@intel.com/
-
-cocci warnings: (new ones prefixed by >>)
->> sound/soc/codecs/rt1320-sdw.c:2612:2-32: opportunity for str_yes_no(( c5c3 == 0xf2 && c5c8 == 0x03 ))
-
-vim +2612 sound/soc/codecs/rt1320-sdw.c
-
-3f7c5730351a8c7 Jack Yu 2026-12-03  2602
-3f7c5730351a8c7 Jack Yu 2026-12-03  2603  static void rt1320_dump_bypass_state(struct rt1320_sdw_priv *rt1320)
-3f7c5730351a8c7 Jack Yu 2026-12-03  2604  {
-3f7c5730351a8c7 Jack Yu 2026-12-03  2605  	unsigned int c5c3 = 0, c5c8 = 0;
-3f7c5730351a8c7 Jack Yu 2026-12-03  2606
-3f7c5730351a8c7 Jack Yu 2026-12-03  2607  	regmap_read(rt1320->regmap, 0xc5c3, &c5c3);
-3f7c5730351a8c7 Jack Yu 2026-12-03  2608  	regmap_read(rt1320->regmap, 0xc5c8, &c5c8);
-3f7c5730351a8c7 Jack Yu 2026-12-03  2609
-3f7c5730351a8c7 Jack Yu 2026-12-03  2610  	dev_dbg(&rt1320->sdw_slave->dev, "%s: c5c3=0x%02x c5c8=0x%02x, DSP bypass: %s\n",
-3f7c5730351a8c7 Jack Yu 2026-12-03  2611  		__func__, c5c3, c5c8,
-3f7c5730351a8c7 Jack Yu 2026-12-03 @2612  		(c5c3 == 0xf2 && c5c8 == 0x03) ? "yes" : "no");
-3f7c5730351a8c7 Jack Yu 2026-12-03  2613  }
-3f7c5730351a8c7 Jack Yu 2026-12-03  2614
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Chuck Lever
