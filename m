@@ -1,59 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798166854;
-	b=3kS6eLjNPDIh5hWFKLHaPamdgAtSrxs9ocA1UjYhCzDkyhNen/767hpDGpy6dt3EeFst
-	 VVH41W/KGGV8/TKgFHcIRdbuX2BlYcRSy4NmSe11Uux5KAW5Kxo7NNYFk1QL4dvQbeyi7
-	 Q2D+Q7rgyPPCXmlOip/XK1EyzdUpgP7VxQgfgZGyCAVuULVnGGc2t2bZrzvXhl7slvjj8
-	 K0723y8T7fdaMy4KEw9g9DWEezf3cDUJwq4ZKETB31LDjBFtQEledHdB/LeDk1qckPfdc
-	 Udpxj4yS79fdnxi3BnIe98Xwb8c4yFAcNeOk8GMiA0qIxWMg9VMXQUpraz++9hiCpAA==
+	t=1798166855;
+	b=m6ZZcelaqHWB9ocn+U1aSMDqCCMz76YMPgaPAJQLMUgcc1CNN6t/9hE4CRPDT4ggeMOZ
+	 koGFroPQtL8fi41YQgatYExD+zKI4Ej5WisvMVtuekXtgrCGW3H/0dEU7O4hggaSI72NW
+	 Fu/MkLoZaciHkOPa4Qa8cBMQinJDI5+RdHDNoG6f7NhKZRq2sxfkv8HUzC87Wm4V6ROl+
+	 IBSAzro3C53yRgB+CgIyt4hyWg5Sr5bn9KYGtlrxQZv8WP14WusClJWsClZEZqCG6kc/U
+	 gCza9UfWEQuqmnFD/4klb4BoXZhhUkjG5jy/1ZeqjCXssBl8n0/gIV96dbvfVM59iUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798166854;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=HKuSiLbnsiOiPak+rfuPJzuvozBOEX8z3prejqAzCfY=;
-	b=ir+FeVfgIQhuGky62yTC1xDUpwa7hxVCzYsQ6bo/UvKRW73VCWQacIPqWsZ45q8WI5fb
-	 2vAQZEPdhBZeo4NYcElCM5OzRw8gnSfpLyMXjRP1xbfK964Hp8PrXx7RhlR3f9cb4Gvi6
-	 xdTi6l726RIera9/dW9XqzA/as+2JIxrRnY5BlRTQKmULK1HzmJbgP5dcHuQ1TExYjlAt
-	 OG0l+atkyMtgdWLPYPGAO7iMFWceaZkdeZqdSOImFAnZ3kA5mr3W66q/BpYkyMG1Q8AtH
-	 v4aTqzifm01hKM1e5htw8MLKIUpORxgZweHvGQaOvdEUh8gak2+qAb7c3dCyaZjY5ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798166855;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=IK3xyWB4Dta0cnbH7SkOTDzku5ZMiE6LTP0w2lhBg0U=;
+	b=kDHxXnU1TsN2a5e1qaU99OwGUvWfyMFib3wvH/XbKztljff1zhG91blCt8nB0HppEjVk
+	 3L0Zy1yejNdjp7me5v2tT7dPXe7i0HFThOoaIobWLK1fbnE0LAwjfs4ZmnNwv2XeNEJf8
+	 PB+RLfAINxRhoncevR3gfP0HqmnVh2yok2QAqVzWT8crfJp0hyui2fwIwG0B7rnBMiD1Z
+	 fmNuKmWLL4BLXdEgA9HI2GnspHc9NHT1ot03yGVgYvNFjvXd0fPUbCaKadrMXKlK6V0tk
+	 TTLQPPQymT1VWGm3Eap8CjRyU9aIvvtOh9u3Og23mbcC8ILUGf1N8xM0w1U33f/xHEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Df/JYl6H";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=motor-comm.com;
+	spf=pass smtp.mailfrom=motor-comm.com;
+	arc=none smtp.remote-ip=115.124.28.221
+Received: from out28-221.mail.aliyun.com (out28-221.mail.aliyun.com [115.124.28.221])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 356CC606A320;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC097606A31F;
 	Fri, 25 Dec 2026 02:47:33 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Df/JYl6H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B28B41F000D9;
-	Fri, 25 Dec 2026 02:47:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798166853;
-	bh=HKuSiLbnsiOiPak+rfuPJzuvozBOEX8z3prejqAzCfY=;
-	h=From:To:Cc:Subject:Date;
-	b=Df/JYl6HgmTH4FoT2BY8ZvJ2dX5/UtGtVihB/enFbMkowMl0R6M9k8Em5G+PGXy5Q
-	 RMILRM/Ki6YsD/0s3pebS7GjKoXhfHso6AzealZwoEpb5xVteUpZNpT3I4E1Ip+jf6
-	 z9b9uWjw8HOFFSMod6HVAFpZ9gA96K7xXEFz/TUNuvD60gXhSEWJ7kw5obX1MytzrU
-	 sPzeKL2AjAJOXf1oLlJfa6du4+OYrIEf1Da1KwigJvZrGYeFfjIZ7OP7MXMqzXoFYv
-	 kLcSMB8lQbz6AiTBWfnOn3VWnswvdB50FQjBZvTxFngNhPGhxhLWpLvCr08qzv3TD2
-	 ZQbpXEmdztvfA==
-From: Sasha Levin <sashal@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Sasha Levin <sashal@kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Max Filippov <jcmvbkbc@gmail.com>,
-	kernel test robot <lkp@intel.com>,
-	linux-kbuild@vger.kernel.org,
-	linux-modules@vger.kernel.org,
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC097606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436271|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.139407-0.00111615-0.859477;FP=16280957101760064690|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037006180;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=23;RT=23;SR=0;TI=SMTPD_---.kVaMMCN_1798166837;
+Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kVaMMCN_1798166837 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Fri, 25 Dec 2026 10:47:23 +0800
+From: Kyle Switch <kyle.switch@motor-comm.com>
+To: andrew@lunn.ch,
+	olteanv@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	mmyangfl@gmail.com,
+	horms@kernel.org,
+	linux@armlinux.org.uk,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] kallsyms: support module lineinfo on the remaining architectures
-Date: Thu, 24 Dec 2026 21:47:31 -0500
-Message-ID: <20261225024731.2027465-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+Cc: devicetree@vger.kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	david.laight.linux@gmail.com,
+	ming.xu@motor-comm.com,
+	xiaolin.xu@motor-comm.com,
+	jianmin.wang@motor-comm.com,
+	wei.zhang@gl-inet.com,
+	sijia.huang@gl-inet.com,
+	robh@kernel.org,
+	willemb@google.com,
+	mail@tioan.org
+Subject: [RFC net-next v21 0/5] net: dsa: motorcomm: add support yt922x driver
+Date: Fri, 25 Dec 2026 10:47:12 +0800
+Message-Id: <20261225024717.3956627-1-kyle.switch@motor-comm.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,175 +72,167 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The kernel test robot hit this on xtensa:
+This patchset mainly adds support for the yt922x series to the dsa driver.
+Currently, only the yt9224 in the yt922x series is supported, and the
+corresponding tag handling for yt922x is added.
 
-  gen_lineinfo: error: no known absolute relocation type for ELF machine 94; refusing to emit line info from unrelocated DWARF
+At the same time, it optimizes the max ports boundary check in the
+existing code, and initializes the dsa switch based on the chipid.
 
-The DWARF in a module isn't relocated yet, so gen_lineinfo applies the
-relocations itself, and it doesn't know the relocation types of alpha,
-arc, csky, hexagon, m68k, microblaze, nios2, openrisc, sh, sparc and
-xtensa. With KALLSYMS_LINEINFO_MODULES=y every module there prints this
-error and is linked without a lineinfo table, so its stack traces have no
-file:line. The build still succeeds.
+changes in v21:
+patch1:
+1. Modify commit message information.
+patch3:
+1. Fix DTS error: duplicate definition of sw_phy4 and missing
+newline at end of file warning
+patch5:
+1. Optimize MTU configuration interface: calculate MTU only for CPU port
+and apply to all ports.
 
-Add the missing types for all of them but xtensa. SPARC has separate
-types for aligned and unaligned fields, and clang uses both. On SH part
-of the addend is in the relocated field, even though the records are
-RELA.
+changes in v20:
+Patch1:
+1. Remove the yt92xx_series_lookup() interface and add series_mode
+   defined in yt921x_info to locate the yt92xx_series information.
+2. Adjust the macro layout by moving YT921X_AGEING_TIME_UNIT to
+   the FDB definition location.
+3. Add a max_ports range check.
+patch2:
+1. Remove unuse max_ports check.
+patch3:
+1. merge YT922X to motorcomm,yt921x.yaml.
+patch5:
+1. Modify the MTU configuration process: because it is a global
+   configuration, only configure the CPU port, and it is not a
+   multiple of 1024-configure it to the smallest integer multiple
+   rounded up. For values less than 2048, configure to 2048.
+   For values greater than 9K, return unsupported.
+2. Change yt921x_needs_extmode_check() to an inline function.
+3. Add autonegotiation completion check when getting PCS link
+   status.
+4. Add exception handling logic instead of returning directly
+   when yt922x_sds_phyaddr_get() fails.
 
-Xtensa needs more than that. Its linker moves the module's .text in front
-of the empty one the table is anchored to, so the anchor points to the
-end of the code and every lookup misses. Don't offer the option there for
-now. The vmlinux table works on xtensa and isn't affected.
+changes in v19:
+1. Move mdio-reset to before the chipid detect operation in patch1.
+2. Add mdiobus_free operation if max_portscheck fails in patch2.
+3. Add yt921x_mbus_int_cleanup if mbus init fails or the driver exits in
+patch6.
+4. Add teardown interface in patch6.
+5. Add MTU configuration interface in patch6.
 
-Fixes: 407872437c31 ("kallsyms: extend lineinfo to loadable modules")
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/20261224190129.pw4If1QJ-lkp@intel.com/
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-Tested by building ext4 and a few other modules for each architecture and
-comparing their tables with addr2line. The lineinfo KUnit tests also pass
-as a module in QEMU on alpha, m68k, openrisc, sh, sparc32 and sparc64.
-arc, csky, hexagon, microblaze and nios2 are not tested at runtime.
+changes in v18:
+This series adds yt9224 driver support and includes several fixes and
+cleanups for the yt92xx driver.
 
- init/Kconfig           |  2 ++
- scripts/gen_lineinfo.c | 75 ++++++++++++++++++++++++++++++++++++++++--
- 2 files changed, 75 insertions(+), 2 deletions(-)
+Patch 1 updates the commit message, improves the chip lookup series
+failure logging to print the failure reason instead of a potentially
+stale chip id, aligns the data types of ageing_time_max/ageing_time_min
+with dsa_switch, and removes the YT92XX_MODE_YT922X definition (to be
+re-added when the yt922x driver is introduced).
 
-diff --git a/init/Kconfig b/init/Kconfig
-index 37527af92693e..76250129b1f7d 100644
---- a/init/Kconfig
-+++ b/init/Kconfig
-@@ -1982,6 +1982,8 @@ config KALLSYMS_LINEINFO
- config KALLSYMS_LINEINFO_MODULES
- 	bool "Embed source file:line information in module stack traces"
- 	depends on KALLSYMS_LINEINFO && MODULES
-+	# The xtensa linker moves the .text the table is anchored to
-+	depends on !XTENSA
- 	help
- 	  Extends KALLSYMS_LINEINFO to loadable kernel modules.  Each .ko
- 	  gets a lineinfo table generated from its DWARF data at build time,
-diff --git a/scripts/gen_lineinfo.c b/scripts/gen_lineinfo.c
-index 38bacbd115381..5b3a7c303d740 100644
---- a/scripts/gen_lineinfo.c
-+++ b/scripts/gen_lineinfo.c
-@@ -933,6 +933,42 @@ static struct covered_section *section_by_index(struct covered_section *sections
- #ifndef R_LARCH_SUB64
- #define R_LARCH_SUB64		56
- #endif
-+#ifndef EM_ALTERA_NIOS2
-+#define EM_ALTERA_NIOS2		113
-+#endif
-+#ifndef R_NIOS2_BFD_RELOC_32
-+#define R_NIOS2_BFD_RELOC_32	12
-+#endif
-+#ifndef EM_ARC_COMPACT
-+#define EM_ARC_COMPACT		93
-+#endif
-+#ifndef EM_ARC_COMPACT2
-+#define EM_ARC_COMPACT2		195
-+#endif
-+#ifndef R_ARC_32
-+#define R_ARC_32		4
-+#endif
-+#ifndef EM_CSKY
-+#define EM_CSKY			252
-+#endif
-+#ifndef R_CKCORE_ADDR32
-+#define R_CKCORE_ADDR32		1
-+#endif
-+#ifndef EM_MICROBLAZE
-+#define EM_MICROBLAZE		189
-+#endif
-+#ifndef R_MICROBLAZE_32
-+#define R_MICROBLAZE_32		1
-+#endif
-+#ifndef EM_QDSP6
-+#define EM_QDSP6		164
-+#endif
-+#ifndef R_HEX_32
-+#define R_HEX_32		6
-+#endif
-+#ifndef R_OR1K_32
-+#define R_OR1K_32		1
-+#endif
- 
- /*
-  * MIPS n64 stores r_info as a symbol index followed by three extra
-@@ -1023,6 +1059,22 @@ static size_t arith_reloc_width(unsigned int e_machine, unsigned int r_type,
- 	return 0;
- }
- 
-+/*
-+ * SPARC has separate types for aligned and unaligned fields.  GCC only uses
-+ * the unaligned ones in debug sections, clang uses both.
-+ */
-+static unsigned int canonical_r_type(unsigned int e_machine,
-+				     unsigned int r_type)
-+{
-+	if (e_machine == EM_SPARC || e_machine == EM_SPARCV9) {
-+		if (r_type == R_SPARC_32)
-+			return R_SPARC_UA32;
-+		if (r_type == R_SPARC_64)
-+			return R_SPARC_UA64;
-+	}
-+	return r_type;
-+}
-+
- /* Relocations we could not apply; the caller refuses to emit a table. */
- static unsigned int unhandled_relocs;
- 
-@@ -1040,6 +1092,18 @@ static unsigned int r_type_abs32(unsigned int e_machine)
- 	case EM_PPC:		return R_PPC_ADDR32;
- 	case EM_LOONGARCH:	return R_LARCH_32;
- 	case EM_PARISC:		return R_PARISC_DIR32;
-+	case EM_68K:		return R_68K_32;
-+	case EM_ALPHA:		return R_ALPHA_REFLONG;
-+	case EM_ALTERA_NIOS2:	return R_NIOS2_BFD_RELOC_32;
-+	case EM_ARC_COMPACT:
-+	case EM_ARC_COMPACT2:	return R_ARC_32;
-+	case EM_CSKY:		return R_CKCORE_ADDR32;
-+	case EM_MICROBLAZE:	return R_MICROBLAZE_32;
-+	case EM_OPENRISC:	return R_OR1K_32;
-+	case EM_QDSP6:		return R_HEX_32;
-+	case EM_SH:		return R_SH_DIR32;
-+	case EM_SPARC:
-+	case EM_SPARCV9:	return R_SPARC_UA32;
- 	default:		return 0;
- 	}
- }
-@@ -1060,6 +1124,8 @@ static unsigned int r_type_abs64(unsigned int e_machine)
- 	case EM_PPC64:		return R_PPC64_ADDR64;
- 	case EM_LOONGARCH:	return R_LARCH_64;
- 	case EM_PARISC:		return R_PARISC_DIR64;
-+	case EM_ALPHA:		return R_ALPHA_REFQUAD;
-+	case EM_SPARCV9:	return R_SPARC_UA64;
- 	default:		return 0;
- 	}
- }
-@@ -1131,6 +1197,7 @@ static void apply_one_debug_reloc(Elf_Data *dl_data, Elf_Data *sym_data,
- 	uint64_t value;
- 
- 	decode_r_info(ehdr, r_info, &r_type, &r_sym);
-+	r_type = canonical_r_type(ehdr->e_machine, r_type);
- 	arith_width = arith_reloc_width(ehdr->e_machine, r_type, &is_sub);
- 
- 	if (abs32_type && r_type == abs32_type)
-@@ -1174,8 +1241,12 @@ static void apply_one_debug_reloc(Elf_Data *dl_data, Elf_Data *sym_data,
- 	if (r_offset > dl_data->d_size || dl_data->d_size - r_offset < width)
- 		return;
- 
--	if (!has_addend)
--		addend = (GElf_Sxword)elf_read_uint(
-+	/*
-+	 * On SH, ld -r leaves part of the addend in the relocated field even
-+	 * though the records are RELA, so the two have to be added up.
-+	 */
-+	if (!has_addend || ehdr->e_machine == EM_SH)
-+		addend += (GElf_Sxword)elf_read_uint(
- 				(unsigned char *)dl_data->d_buf + r_offset,
- 				width, target_le);
- 
+Patch 2 updates the commit message and adds max_port check logic.
+
+Patch 3 updates the commit message.
+
+Patch 4 adds the yt9224 driver dts.
+
+Patch 5 improves the format comments for the YT9224 tag.
+
+Patch 6 improves the commit message, adds BX100 handling, and adds
+some code comments.
+
+changes in v17:
+1) Rebase.
+
+changes in v16:
+1) Add missing break in switch case to prevent fall-through in
+   yt922x_port_config()
+
+changes in v15:
+1) Revert the use of GENMASK_U16() to replace GENMASK(), so as to
+   facilitate adaptation to scenarios with more ports in the future.
+2) Group functions with the same functionality together in mdio_bus.c.
+3) Remove meaningless code comments.
+4) Renaming parameters in yt922x_pcs_get_state().
+5) Add neg_mode and advertising handle.
+
+changes in v14:
+1) Replace the goto-based skip_extmode_check path with an early
+   conditional in yt921x_chip_detect().
+
+changes in v13:
+1) Fix a compilation error in patch1 only.
+   The change is limited to the yt92xx_register_switch function:
+   - Replace yt921x_priv with dsa_to_yt921x_priv
+   - Replace to_device with yt921x_priv_to_device
+
+changes in v12:
+1) Rebase the code.
+2) Delete origin patch4 and patch5 about MIB init and remove operation.
+3) Optimize error message logging.
+4) Add documents about yt922x tag.
+
+changes in v11:
+1) Initialize ctrl variable inside yt922x_port_up().
+2) Update maitainer for new file.
+
+changes in v10:
+1) Rebase the code.
+
+changes in v9:
+patch 1: 1) Add a dev_err() when chipid mismatch.
+patch 3: 1) Using GENMASK_U* to replace GENMASK
+
+changes in v8:
+patch 1: 1) Add a lock operation to acquire the chip ID during the probe()
+         stage.
+         2) Remove meaningless changes.
+patch 3: Modify the changelog description.
+patch 6: 1) Remove sds_init() in this patch.
+         2) Code refactoring, including yt922x_sds_phyaddr_get() and
+            yt921x_needs_extmode_check()
+         3) In yt921x_intif_ext_write() and yt921x_intif_ext_read(),
+            add a boundary check for phyaddr. The reason is that the
+            phyaddr of the top ext register is 9, so max_ports should
+            be used for the check to include it.
+         4) In the yt922x driver, added initialization of yt921x_port
+            for exporting priv.
+
+changes in v7:
+patch 1: Fix the series_lookup() redundancy issue.
+         Fix the dsa->priv initialization and the code style issue.
+patch 6: Move psc definition to yt921x_port
+         Fix psc_get_state() and an_restart().
+         Use the existing yt921x driver interface for the duplicated
+         logic for chip_reset().
+         Move the yt922x_cpu_port_set() to chip_setup_dsa() to align
+         with yt921x function.
+
+Kyle Switch (5):
+  net: dsa: motorcomm: initialize dsa_switch based on chipid
+  net: dsa: motorcomm: use max_ports in series for port bounds checking
+  dt-bindings: net: dsa: motorcomm: add YT9224 support to yt921x schema
+  net: dsa: tag_yt922x: add support for Motorcomm YT922x tags
+  net: dsa: motorcomm: Add support for Motorcomm YT922x
+
+ .../bindings/net/dsa/motorcomm,yt921x.yaml    | 113 ++-
+ MAINTAINERS                                   |   4 +-
+ drivers/net/dsa/motorcomm/Kconfig             |   7 +-
+ drivers/net/dsa/motorcomm/Makefile            |   1 +
+ drivers/net/dsa/motorcomm/chip.c              | 676 +++++++++++++++++-
+ drivers/net/dsa/motorcomm/chip.h              | 129 +++-
+ drivers/net/dsa/motorcomm/mdio_bus.c          |  41 +-
+ drivers/net/dsa/motorcomm/mdio_bus.h          |   4 +
+ drivers/net/dsa/motorcomm/pcs-922x.c          | 326 +++++++++
+ drivers/net/dsa/motorcomm/pcs.h               |   1 +
+ include/net/dsa.h                             |   2 +
+ net/dsa/Kconfig                               |   6 +
+ net/dsa/Makefile                              |   1 +
+ net/dsa/tag_yt922x.c                          | 128 ++++
+ 14 files changed, 1400 insertions(+), 39 deletions(-)
+ create mode 100644 drivers/net/dsa/motorcomm/pcs-922x.c
+ create mode 100644 net/dsa/tag_yt922x.c
+
 -- 
-2.53.0
+2.25.1
 
