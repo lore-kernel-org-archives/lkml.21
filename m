@@ -1,94 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798182023;
-	b=qY7rZMm2m7xhtF2okyNU6Qq+HwjxwmQ1MYkLk6854Vl0YTQfadqesiAFhS6DH2PYUcxk
-	 g2PwrD3d91arzBAUQAhtjygIswweIvRzbj1tT554r05QdeKrfzLR6CRX6UlR2MuLCPK+l
-	 QlsYKIhiT0lngRF2qBi6/XuxTVLxfglNEyw9E1qFVv/G5Fta8CftEjvq0hirqY3Sautnw
-	 h9uD134Pu0KAVGKk8Cdq0PKCHy0f8QZJKILdHF9jDM2hjSF8Vm2IOJ2VP7lyY2bZEB9xj
-	 nQKKHyRatDrISZQBo7h0sSUvUnOhWInD4acDjCPK2OYabDzE9Rsa+UIAwsRbCEcE7cw==
+	t=1798182417;
+	b=Tml0luGA2MI2CXcXjANC/FRboryRgZ9O7OO6eUnEYFbblEg3wbVT/bXyFkmq5E1RHXMj
+	 nj+lfDEbYMAYDYexqU+5/9/pxZPnHkVS4c5TBdz2691l3W2lkL4Ffx/rEJKQhGoXTIfsl
+	 DGeB/mJQYxDt7jmTvgHSnZ+QylPHvCJ3DAdoJcNr2AXNMk3TY/ItDs2woA0wsehdCyZxt
+	 9KykExGYL/hTcmdPkLvr8SkLji15oryn6Ix5+BJS4MCvWqkaTHG8ajXhT0oveCViQPfA5
+	 2eBqmGPofLZhhEPupiFtK9TJmG64MWl+gIqn0hTG929pt6m8Cuk1sG1RrKfJJxkEDjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798182023;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798182417;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=VGG7fNigF1aJvyo6tMYz1NO9xfmZBxUVlZlnfTKkvwE=;
-	b=ZUzarH/oGyHyEm9S3YYLgSxZHRHLckVuibg6RQie0vF14JSG+K4p9J8MmU2EKsXWbIUm
-	 UYAuRr+nTczya8z7aB/qsYwQwlm/1Od1FKNSYrb+EUKWKt470UxbNqqx7xzhDwRy8zY/g
-	 reDQdIN5s1FAS6S1ltxeJuvCNpRdJ9XSQ0SkT44oJcEhfKuBzYomBeR5x/ascBpaeGhHD
-	 9/yNYJ0ztrqwvVUTzZKfm6gAo2AE3reF1X8w2H3WpBc6xC4fDY1PBnsB9UKV978Fx2fax
-	 qQMTTN7ZxIqUPQ3CtgUeE6X0JRXEKZqLD8pCS3y0NnWGeJhf0GPTi3OQ5WVPy1nPCiA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=oj8y1/HgL7K3riFveE7jP0ec09Mu9RPBVBa0SAwwWzQ=;
+	b=evI9OSUGHdICL/hXxDH0iE15DmWDbMpT7b9i8eurAYFCsnT6N3G6pTcOOurbHOydLwhE
+	 QeAu7FQmcIW/KfpGd1d5kYuvDkPS7we0tlsXkyFkixvHULh5U/QLgbz0/A0AQrPSpfQ/7
+	 zwfaiIo2O7KV8+mkydlkVHJJDcxGkOOLVI+6GmPTUaFkHuSvblK/9Ov9LVQb2xvwV2D+p
+	 d2OoIrh4t/BA1T7els067TB4lSKqD50I9oHGp5FSFlz8SfLVMUgbQV3juqWoG+e7CWvrh
+	 4PZ7WG6NOw4MV6Jsls6U70MNMizhFUCTPSu6c8l7N2USnZQDcLvb27b+i4JwGmnxwAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=obrhgYsj;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wwp+8bZs;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30D29606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 07:00:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30D29606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F763606A320
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 07:06:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F763606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=obrhgYsj
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38ab8092b33so5381260eec.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 23:00:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wwp+8bZs
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38431138772so4044388eec.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 23:06:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798182022; x=1798786822; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VGG7fNigF1aJvyo6tMYz1NO9xfmZBxUVlZlnfTKkvwE=;
-        b=obrhgYsjWvXHdHZrZsDcJtGBnOVehuT6jh8BETSI7aaYPb0KWhoprHAbEToQY58Ps8
-         hCDqkAwGFqytRBiDVrCEj8Mx9dCbXfdHGIkOp2gpCbzr4qYDdU8H6csoAxGC02k6dk3J
-         iK/XcugZ3lRvb+sOTaIIoheGEgFxvpUtgO3J10zHTn4QkMWwBPx/lkBNPbI1DKSF/kqI
-         hUeQs2G2X8VnHG9QnQTO2yA8ng+OxEPShS9nStW/l2Ci0DPHQdd8owT61lJT+C2rCBRJ
-         CQx8ZhhsrYdtrDs9PNh++Qbug7Rt6RTcLsQVX5BX+NG8xd2vgUIEItdcK3FXaR/EXZw6
-         38Lg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798182022; x=1798786822;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798182416; x=1798787216; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VGG7fNigF1aJvyo6tMYz1NO9xfmZBxUVlZlnfTKkvwE=;
-        b=VnEcrGvNAdWJCkRka+mQpR/L+YrjPPVKUksNLgBpZUo1l/5LYk0m2d7WyOkYLl8Ra4
-         DMig3Xfb9BS93wIxRlhEyqFB/5nmneWa8t+4CLYz8mKRPxUDP4XnE57tbBqytXK1O7q4
-         sHnwfqWdWXtHOoD8/0d1zeK0PNhd2afT6hGSVlPfQPQGY0gi1Iz5OPgIeUfwDdMNaea5
-         gTE00jS859WtV4ZQ6OrFUXz7CRQJk6sKMe5wpylY214TlWYp1ZiBdl8LDPZpqJ++Xei3
-         jNsv3KakD0UYlYqrbTKZOOKsSi+/zeLsR9i6oNrV/G1BWWzv5bnUHRdEQLLoubJp2r39
-         x6/A==
-X-Forwarded-Encrypted: i=1; AL+hErGk+Jj+BthCHKdOjFWbza04qc7Pqs1pzjvVVFH17nPzfKRxo4Wv1+8qCvoBUg9ffPUqJOT8hrVoH99CGro=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEOO/90Yn1Dt4W/SvwQsWmMJ5teEPVQ6Wey1jwu8haJLVP4Op54
-	QYBQgdHdVpFksK1+I9B3Q3ENJzTlFGBLYqeG0g+jazRV8kiVEbfetz50
-X-Gm-Gg: AZFdTZdNFTQELcv1MDT/fQCgPAMeyDzdUapwiHiWJXBhtCAr9OLlGU22cDA+yKXf8q/
-	kzCFHy/GKlyMU0vTdl94tFQ2YPPQq5Ma/VtuXFGTooU/0aGuzfifl6pDBPs6e/4ggEAndcKEdef
-	gJ4Br1ePF+3UTzNRYcZBjhMhyaBNKf0nrUJqgQgCikDLKdtAhWsYDvDDK1Nc0lK8Kz67oMRwUB5
-	Fm/FwcNQzpcDNZ0I0UyMVbC41gMEaAu7ciYWJBmyuJKDMYcUNaLr0CynNh041Nqq6xjdhQBNSaS
-	P9mZq2bVoH5nl6qZklHSFjP+68MyOwnYD/FEn251MLZ75R73Oha2PArOhJPvQxsdJ3dQ70mq2CC
-	Qr0C5dpO4xARUpRctlyJGbkOEGoevbNDGcHjIsHfrPTr/UroxYVd7LOmhdpMlmfq6SAC0WusFeX
-	W5w7IDPcC9ZsIG7jqDQwdKUZTH4MEeSrLb/Ho6Ig966lr4qlflG9/0lrLcIGfl/YJOgFaz1RNBG
-	ZsEc8QjWAFZVWOtt4UR7X221eAIcNJiJai+xHz6tTr3Hk9rnXLE6aemI+7HywfEyxR8+jW0e7Sn
-	Ub/CsqLP0yvZHC8bHB25wTwN8zdrK9MyL7ymmGXRR+AmEQ==
-X-Received: by 2002:a05:7300:8c15:b0:385:cbc5:7eeb with SMTP id 5a478bee46e88-38b278b26b2mr16439246eec.15.1798182022301;
-        Thu, 24 Dec 2026 23:00:22 -0800 (PST)
-Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d11f40658sm21158074eec.28.2026.12.24.23.00.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 23:00:22 -0800 (PST)
-From: Cong Nguyen <congnt264@gmail.com>
-To: Codrin Ciubotariu <codrin.ciubotariu@microchip.com>,
-	Andi Shyti <andi.shyti@kernel.org>
-Cc: Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	linux-i2c@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] i2c: at91: fix clock disable underflow in remove()
-Date: Fri, 25 Dec 2026 14:00:16 +0700
-Message-Id: <20261225070016.191141-1-congnt264@gmail.com>
-X-Mailer: git-send-email 2.25.1
+        bh=oj8y1/HgL7K3riFveE7jP0ec09Mu9RPBVBa0SAwwWzQ=;
+        b=wwp+8bZsDH8fGTzpHVelhYjRyMJoVFjoha9JHJdStOyZDyTG9BpMvspmlPcJKEDv4M
+         CYHl20UrB2PyKygdxQf5tjN5GRCT6f+w14CEcams2FJsg8av8YcYrq0zUbEqxN9R82pr
+         Hx9SznjOnBTKVVlRQkEuaZ4DMERoyffvhVSAWD7i407N4429pZNGw4j2xeKwkOMvfLAF
+         CcGSsQ9k4I8LPd8oggNnfe5//O9UcPg5tP44zOld5ZrHoqeTLgoN38fH8L6nZrrdEgiP
+         TxlJKURV6MrsVMqM3pWVEXV41I4hsvMbWIjslTsjnTmPI/MGuUXkPape7v/kEkcBUMms
+         VIkw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798182416; x=1798787216;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oj8y1/HgL7K3riFveE7jP0ec09Mu9RPBVBa0SAwwWzQ=;
+        b=IYc6j4iX0f1mnwnp+mCOJCedoI8jME8w0NeN097Rwfhu3PCj/8LBfw5aRoanwDLiIt
+         uep23QUUEvjq01CmMBaejfUelj3hSX428drfRxwFGxgJ47pNuv1fAFYIM4KVSZhq5uOw
+         bKPHcDA1cR+1+S3KhXCkH/KyV7hlbUjGN8n8YEEpvYyQeeWmxOrefcfwxGJFA3u81Uj+
+         5pHQV8I5JNaZFX92yiSMCMjx1Yqyk78VkvM9wggl7clwI0l3yUeRFTVmxAdvo/TVpXB/
+         XEptqaW5PSIotz8TlrMyA4jxHHmZNicd+0sp3uUDYWE2Ln6AK/GINC1kuYP0SORduj1z
+         4DMA==
+X-Forwarded-Encrypted: i=1; AL+hErFKpAawavEE+wDUI53QPRbhOT3ufJ8y/uNeJZQ6r6UJAUktHB+orfsGBjxNaiMK4rSRy6JzEf9xDHx8rrY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGqUK5IUCOazh1rlH95GKr6Bsgiyc4nsdNUW8peyYMemsPnyw77
+	KS9iy+Hrb3HV1PeceCPB9BizTRuEyjKyd9yMEfDcAXDwUl6NO50kRM+G
+X-Gm-Gg: AZFdTZdiGqKlvaEuFuz8ZZKx/ry94wWmkw4UQsnB4NDWModpwvVTqMY11RX2of110qM
+	t8JW1E+RW4lhtE0DXxu79TaeoBkJ7DIMddQkZhvmLBy84XPbfulyUfVBUzCITSzXqDbjjO6QQ8B
+	7wf32cFqPrY65aiyTyVWyjXmT3NuRphdJIXE1qgUM2PO38cKZGNIpE+/ovpgFqx81wcVYtPkpyN
+	GZdDuJ6xkMGqwwhdPCjbf1V3uWAva6NyABowvTJp3m+CK41B4hWKQy4HBhKDuLqvLVFioSTCEEc
+	173qYkG5IE9OLD5zeSFP9eS5+faQ9OPIpcupci+JVJDfX/tGLTUeMDrFWOUpriebBJQcXyv0J/m
+	uV66a5iZOMQ9f9mq0Qcj7A//fYBROq828c1gB0Hf7klQ7Sm/78Ny54s5s5Q0ae5qHoMQjgxpKfJ
+	l1d55rrLjQBctlKSfHCNyzf3kCvCMRCD7brdWbnjeGv0LrWJcCfEKQNz6z94yrDk93LlQ3/hP6A
+	J24NCqpEseuOdaG8Pt9j0zDwWGYLFPZ8bGdzliJdUZ2CUwm5wv/E86uJ5bExKaR9U1XQfxNFKLX
+	iex5I1QG5aHztIInsAcGPAJKEhhok4uHShMvzhTQWhAJg8V+ryV9sbdxCbiHsAQdew==
+X-Received: by 2002:a05:7300:7244:b0:389:9758:295f with SMTP id 5a478bee46e88-38b27967f12mr15312264eec.29.1798182415695;
+        Thu, 24 Dec 2026 23:06:55 -0800 (PST)
+Received: from localhost.localdomain ([156.239.40.4])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a393391sm71369026eec.24.2026.12.24.23.06.48
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 24 Dec 2026 23:06:55 -0800 (PST)
+From: Dailin Guo <dailin.guo.dev@gmail.com>
+To: Daejun Park <daejun7.park@samsung.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Janosch Frank <frankja@linux.ibm.com>,
+	Claudio Imbrenda <imbrenda@linux.ibm.com>
+Cc: Steffen Eiden <seiden@linux.ibm.com>,
+	Andreas Grapentin <gra@linux.ibm.com>,
+	Marc Zyngier <maz@kernel.org>,
+	David Hildenbrand <david@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Nina Schoetterl-Glausch <nsg@linux.ibm.com>,
+	Douglas Freimuth <freimuth@linux.ibm.com>,
+	Marcelo Tosatti <mtosatti@redhat.com>,
+	Avi Kivity <avi@redhat.com>,
+	Dominik Dingel <dingel@linux.vnet.ibm.com>,
+	kvm@vger.kernel.org,
+	linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Vivek Goyal <vgoyal@redhat.com>,
+	pdaejun@gmail.com,
+	zyr_ms@outlook.com
+Subject: Re: [PATCH 1/3] KVM: Don't treat guest reads as writes in the async #PF worker
+Date: Fri, 25 Dec 2026 15:06:42 +0800
+Message-ID: <20261225070642.94687-1-dailin.guo.dev@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261223-kvm-apf-read-faults-v1-1-6264215e2c1c@samsung.com>
+References: <20261223-kvm-apf-read-faults-v1-1-6264215e2c1c@samsung.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,46 +129,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-at91_twi_probe() enables dev->clk with devm_clk_get_enabled(), while
-at91_twi_runtime_suspend() disables and unprepares the same clock.
-at91_twi_remove() does not hold a runtime PM reference across adapter
-removal and pm_runtime_disable(). If the device runtime-suspends before
-pm_runtime_disable() (for example with a zero autosuspend delay), the
-devm cleanup disables an already-disabled clock.
+Hi Daejun,
 
-Resume the device in remove(), disable autosuspend, delete the adapter,
-then disable runtime PM and drop the usage count with
-pm_runtime_put_noidle() so the devm cleanup runs with the clock enabled.
+Tested this patch (with patch 3) on Intel VMX in a nested L1 guest
+(Intel Core i7-8550U host), based on kvm-x86/next (692aec42b449):
 
-Fixes: d64a818859af ("i2c: at91: add support for runtime PM")
-Signed-off-by: Cong Nguyen <congnt264@gmail.com>
----
- drivers/i2c/busses/i2c-at91-core.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+- Unpatched kernel with patch 3's test (kvm_intel.ept=1):
+  x86/async_pf_access_test fails as expected ("Guest read was a write
+  fault in the host").
 
-diff --git a/drivers/i2c/busses/i2c-at91-core.c b/drivers/i2c/busses/i2c-at91-core.c
-index b64adef778d4..2961967ec15e 100644
---- a/drivers/i2c/busses/i2c-at91-core.c
-+++ b/drivers/i2c/busses/i2c-at91-core.c
-@@ -267,10 +267,18 @@ static int at91_twi_probe(struct platform_device *pdev)
- static void at91_twi_remove(struct platform_device *pdev)
- {
- 	struct at91_twi_dev *dev = platform_get_drvdata(pdev);
-+	int ret;
-+
-+	ret = pm_runtime_get_sync(dev->dev);
-+	if (ret < 0)
-+		dev_err(dev->dev, "Failed to resume device (%pe)\n", ERR_PTR(ret));
-+
-+	pm_runtime_dont_use_autosuspend(dev->dev);
- 
- 	i2c_del_adapter(&dev->adapter);
- 
- 	pm_runtime_disable(dev->dev);
-+	pm_runtime_put_noidle(dev->dev);
- 	pm_runtime_set_suspended(dev->dev);
- }
- 
--- 
-2.25.1
+- With the series applied:
+  * kvm_intel.ept=1: x86/async_pf_access_test (10/10 PASS),
+                     faultin_efault_test (5/5 PASS)
+  * kvm_intel.ept=0: x86/async_pf_access_test (10/10 PASS),
+                     faultin_efault_test (5/5 PASS)
+  No warnings or errors observed in L1 dmesg.
 
+Tested-by: Dailin Guo <dailin.guo.dev@gmail.com>
