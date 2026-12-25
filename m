@@ -1,66 +1,139 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.84.251
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798230951;
-	b=dfsNzrr6/UceLKnO9C/RkmQ3x1WXoBfCk/rkC2sT9wsTYcGnwp7mVNEYELnxHsUiQpRa
-	 ddinM8nFD88aXk4xJHFnYD/gw3e64u3ESDzX6fbVa/OmYwzBEd7Cxxo5QWRYBDgz4COGz
-	 BhjSSfmPWDGZNSABGuZh474OuwFvt9YGl60iQj+sKm9Ja8DUfGLJyj4NRFeSwTFDK8Y4p
-	 PsdZXRD1rNYI5/s2bTBlR8WoKVh0K/GnjS+o3ivQLmUnhho33u/rKuPS/BYWPsakPkUnS
-	 Iolbz3cZ24Xdga4LGut/b11T6ze5QMBzhQn9RIlF5PTXoKn4XKzhKTreqY0t+pndSVA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798230951;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Info-Out:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-JNJ:X-Apple-Category-Label;
-	bh=OAyHcrB/xy/bFNg2hpftHXVsC2XhQK6bTdsfdXR6Lx0=;
-	b=NZgUhfizUTk405JTlJWBkmh9xnIYuUdx6NKHSmNwbRBvR1z+Tgzx+YUpjhBDislSO0E4
-	 6E3aJssk/LWzbdhA/UK76tSPkxCjnWkbOvEwxNXusF4NF3Pl5xqy8Wb2F+Uf5glHsoOZL
-	 NjCfTPxpjY6AMpm9r8WPoszL9++2gnoUeITrREeb87L6T2lwasaSmabE5Ri/WmVhBjmD6
-	 bf8kGNdlZNNFj/mVLbJPRr+J172vDOPHWKtSEvwAZ9Gx537C/++eWYVWEnl2ozLkPQedS
-	 wyvT9Ejg7eywnZXBuCFJ/VJVOcCUZ52fXGctkLKkPyrLP807vLFrdRdL/9UyFU2CaHQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=lCyixAaW;
-	arc=none smtp.remote-ip=57.103.84.251
-Received: from outbound.qs.icloud.com (qs-2007l-snip4-11.eps.apple.com [57.103.84.251])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.209.80
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798231006;
+	b=SoXsfwJ54TzgJTHBtC0jYj+Ac/Trwvhinx4ufd+SD/PEvgPnOEE8IK7mIVGDrR4a8/pa
+	 X3e2t2CCFKZqjxM6aiALvromznzoHms5bLUbJCU93XGaqp9UKuNBN0Fq4WN+SqK3sAEu5
+	 ihuOHuD3aguKet5SprlKVTmhBHnrnGxSjUIBIuz4bhRLw1H/cS3Zh44oI1kwJ0fjv7gNH
+	 iGhtof/e/NfyBnkPybROlL78HZPV74WUkhbo1v3c8NrjoUvViQsAhRCQ/W2tcwb+Kwj9A
+	 nmHMmc6jrV+cU26hgmFxt8Z/st5ZvcJs3mE5l8QEsY28ZLYcZ5AkU4NWDc22ByRZsiA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798231006;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=s/FFtyzpB8ksv9tDMu3KAjU0myG8muFW1eL5wRb+SkY=;
+	b=IvC8LN5qWWhZFAA5OGszLuYiNmCxOZeoZb0wNb3zSIXG3v+4i7p9lqLzlB0aF+0hiUPG
+	 fHRWC1QBRhr5USPu0CUZFJ/gfZ86tRYB+zIm1AT9urjq8cufBqdoroEtBUCoAQt6Bybn+
+	 MjQE1xGiq3O+qy3X3dQRxnCkX1BNIwt+yoV1PCKl2CgxdlmIa6vV7AtWVAWsZB9iKvnAZ
+	 4zViNMxZvDtP72EWy+4/ODJRTMHKu+S9pNtV50n/mhYlBREjNL8uUKDDE0s4OMIv3icmb
+	 8D36PGBFNX7ruWHQsmCSECMN5TrS1aKRXvcONXfhRikzlzVf8I06W3O6PIK5tTKxqUg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arescorporation.com;
+	spf=pass smtp.mailfrom=arescorporation.com;
+	dkim=pass header.d=arescorporation.com header.i=@arescorporation.com header.a=rsa-sha256 header.s=selector1 header.b=PkSodIUv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=23.103.209.80
+Received: from USG02-CY1-obe.outbound.protection.office365.us (mail-cy1usg02on0080.outbound.protection.office365.us [23.103.209.80])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CABC8606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 20:35:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CABC8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C328606A31A;
+	Fri, 25 Dec 2026 20:36:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C328606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arescorporation.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arescorporation.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=lCyixAaW
-Received: from outbound.qs.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-2d-10-percent-0 (Postfix) with ESMTPS id 8915730002CA;
-	Fri, 25 Dec 2026 20:35:45 +0000 (UTC)
-X-ICL-RepId: 01a2aeea-ae99-7418-99c3-e4b85c9a4f36
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798230949; x=1829766949; bh=OAyHcrB/xy/bFNg2hpftHXVsC2XhQK6bTdsfdXR6Lx0=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=lCyixAaWYojSyyPsGY3CBfkXncA09Rd0ngygMk6aMN4CFOdGcImMdG6tRcrXiiELUc9YhJPJmpYbldEXPAbJz90FDBg8A8utjQ80doUKIf43UnoshXCeS9YEn9npeUfc77sxvpw6YNrv/JLOT6DhIx5fI4+U82zdBMhZy4eC80H4NHLj1MHNz30AVajOS9qwM8jkvav5BI5Z/fNHrH5qNPif/PdY/z/UzM2Mm1s8GwZv7m/JZcbwMxUY511uXN003JuXIXty7U0jd95iyD5sCw8pNtc8449FurjLUjrsQ5WuZCbojb6HEmL8kzfJCVFSBSIe9FGtoGmaNEQpVB0MVQ==
-Received: from komputa (unknown [17.57.155.37])
-	by p00-icloudmta-asmtp-us-east-2d-10-percent-0 (Postfix) with ESMTPSA id C20CB30004D6;
-	Fri, 25 Dec 2026 20:35:43 +0000 (UTC)
-From: Cristian Mazzotta <cmmazzo@icloud.com>
-To: i@rong.moe
-Cc: aczubak@google.com,
-	aer@tuxedocomputers.com,
-	bentiss@kernel.org,
-	ciro.pedrini@gmail.com,
-	cmmazzo@icloud.com,
-	dmitry.torokhov@gmail.com,
-	jikos@kernel.org,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	rydberg@bitmath.org
-Subject: Re: On the hid-lamparray design
-Date: Fri, 25 Dec 2026 14:35:42 -0600
-Message-ID: <20261225203542.25146-1-cmmazzo@icloud.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <202b4e6fc00c89180490f1125e68fb838649f9f4.camel@rong.moe>
-References: <202b4e6fc00c89180490f1125e68fb838649f9f4.camel@rong.moe>
+	dkim=pass (2048-bit key, unprotected) header.d=arescorporation.com header.i=@arescorporation.com header.a=rsa-sha256 header.s=selector1 header.b=PkSodIUv
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector5401; d=microsoft.com; cv=none;
+ b=sifQSYTEAufJAAyi1PsfX1wO7kl3LqeyNoMLPTO+TEvIdpNOqm+7gcz+qwTeHzMaQ/9spBM3H2oUaKmcEEUVrEO13ndZ7W0meoUWHJk4FX/WrdJSLpjS1KUxsg1LDaOEBGqK9GQU9/mudj1VvWHa5SBkpTeSKdxeqPt9Dt9zAQr8MruN9RkxImVwmHMYfh4ldToj/94iw+PjrLjHJ+bj0tN7p8nhMzl/M5Slofj608qR7STenYNapcP7fu5fzP2w0Zf9X107CiCdxXuj6bYk4uI6iGtUSudreS3+xQE2NHrcZf71ZzRjghdSQVJx7rwAuSE8fBycbiEeCqZcr6ks2g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector5401;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=s/FFtyzpB8ksv9tDMu3KAjU0myG8muFW1eL5wRb+SkY=;
+ b=YX2QV8/VqCrN2iZ4/1Obdttc1C1ZJl15XYl0woDRJZtwfWKYYKoCGQSDvYp8UOU35MsQY63HuL16o/lUvqMzVWc8Jm1I6YCdVnjB0K7mKFICICQWO8CG4dsTTW0YBBkHxlAEKmnHxg8A7IhO1PH9p12I5xwkbk/E74bunXY+gfAWEAO0O5fG1oWXCVKabXbz1MmITML/iM1lrMdH8VBYhfNKWjzsCd4O3y7Rx1iGiqtp1qKl23SqocCbHpfWo9GN+CkJQEb7cgYHuaaxJgpqlfRdcW0sf/zJaH3JNYc/ueWxgWnqikme7s9uqFEBGTfaxsrR6Thz1FGJ4OeE4wWuJA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=arescorporation.com; dmarc=pass action=none
+ header.from=arescorporation.com; dkim=pass header.d=arescorporation.com;
+ arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arescorporation.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=s/FFtyzpB8ksv9tDMu3KAjU0myG8muFW1eL5wRb+SkY=;
+ b=PkSodIUvwaGecYsUBY/a05UsBxh++BZOp8DXZFtN7s/gBe1cwKq2dNQSgvc6NNfx4WYNDY9PHhGuuTIjoMzSksWQ1fzzjMdAM8DqfmAc1iH/6qxIDLnx9Hk1TgcsMOLTUBRGMpRTvkLfltKLBfQVJLh7fRnaB2/oHd+YGYmAwf+8QCAYd5gCL0XIvOt3Ctof7jSlw0dS2SLZPomsBnfrCHIqV/oixDZAaAVO8eapZECkgbWWvyM7pi6kNwkvdgLci7Mq3qOjkJ4vUGlTqh92DExObj0GJur9I2B8vSSU87ZdiiOUSoJH0Xuhde4p/lY3J0JzwixTAaP/ZprZT/GENw==
+Received: from PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:18f::12)
+ by BN0P110MB1209.NAMP110.PROD.OUTLOOK.COM (2001:489a:200:180::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.22; Fri, 25 Dec
+ 2026 20:36:37 +0000
+Received: from PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
+ ([fe80::b13:b5ad:6cef:718f]) by PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
+ ([fe80::b13:b5ad:6cef:718f%4]) with mapi id 15.21.0709.020; Fri, 25 Dec 2026
+ 20:36:37 +0000
+From: Daniel Owens <dowens@arescorporation.com>
+To: "johannes@sipsolutions.net" <johannes@sipsolutions.net>,
+	"mirco.kober@intel.com" <mirco.kober@intel.com>, "linuxwifi@intel.com"
+	<linuxwifi@intel.com>
+CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: [PATCH] wifi: iwlwifi: dbg: fix integer overflow in
+ iwl_dump_ini_mon_smem_get_size()
+Thread-Topic: [PATCH] wifi: iwlwifi: dbg: fix integer overflow in
+ iwl_dump_ini_mon_smem_get_size()
+Thread-Index: Ad2Ur48m3WTCuLrSQL2H/9R4CzWsuQ==
+Date: Fri, 25 Dec 2026 20:36:36 +0000
+Message-ID:
+ <PH1P110MB1363AE393E20066800578D18DA25A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=arescorporation.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: PH1P110MB1363:EE_|BN0P110MB1209:EE_
+x-ms-office365-filtering-correlation-id: b8a5c544-3f6c-4dea-3250-08df62c6c5bc
+x-ms-exchange-senderadcheck: 1
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|261223233116899003|1800799024|41320700013|366016|23010399003|261022075727099003|18002099003|38070700021|10067099003|261102123227099003|261021121427099003|6133799003|56012099006|261009223027099003;
+x-microsoft-antispam-message-info:
+ H4FXepO0BGhBRBLjuD3EGO23JJko/xk3rP/Cd+gMwsRgSY3Hk0Qtzd/T1dIgLsN/fhr2aDHmj4ITcuar32IrxPqP4+JEElkLOEYNYQqETwBbC9suXIeT7MwYjhUKQ92XZzDdY2lzKKooaYiG25x8GAeBikd/HWnZ47i58m+XQ8NbNo0NpI2YsYKMDJafk3L6fxvXWxVQJHgFDINFitf+G2j0sXLaZcohkl6Ou/QgznCrMqtZgj8BX7J8AYyIjXyCaCiDkTffsPRIFSyiOhdOcTmktMN9hQkamoMJ61BARTx0fRZYKzakGzn1qfFzfONACBT7fh6c5lHYWibCcJxOScrgGyu9HjXr8kGDyxjgztrmsuSUk5w+3RJIP7Px818IFGS/QXlT9YbtY1Ngzejmp56ibjUuaxQgmBvIzaAQQGDDbC9iIDEsPNOABOYGvPL8wcw79fsvyqfozsT30M/CV3rkAksdArI6W9okmJ8tvM+TtuDlUZI3GUxREd8Ov2UGg5NYrm3BlE0ZcqwYY0JgnMPptIHFrspmRMMk3GprgpA8k5nEQ0FRxWMEmdNHnV3nglQ75AUzPAdAe+0hdtSDo49vO3/lHRfoIovWSPQv/YfcWW1dwCp2Q/F6IUbm2L3MVl1QjGDqLS7Q052PqMJiPCFe3rv//4sfwtoJkpPCBw2ETol1NREPuJ4BeXvy4ZBHob1Sdfi6whD7IXnPce1QbzcT1fHJNiELSpYA9WxWHbE=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(1800799024)(41320700013)(366016)(23010399003)(261022075727099003)(18002099003)(38070700021)(10067099003)(261102123227099003)(261021121427099003)(6133799003)(56012099006)(261009223027099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?30N5RQMNTQaHzcD62h2yeoiFpelagluZt2G+lROO8YLLABeoPyo2dL9AAuKe?=
+ =?us-ascii?Q?Hfoa0xNXg+0+Lvts1vmJmuVckpX8Vx2u9Zb9U3w1PZa0gOLFiOGSaJ0vgaBy?=
+ =?us-ascii?Q?/c65SDuUkQMbUhusDSKxBCbSSlhSkdFctLjoCErqRBN3UTdar/Sv31FeYAxC?=
+ =?us-ascii?Q?1SJX8m2ahy2PcTLglR3bJ7SOLbVIORpvNyvU866hhZvbcn57ShqQBdgVrHhO?=
+ =?us-ascii?Q?Rx0RMUdSevKZggi4BUCPgIEzroqbQbim6tHAA7VQKjlJ6S/D4WxburJ0uuhv?=
+ =?us-ascii?Q?QpS3SC2xnz8t6VMb/1CDkPOpk2i17xzvUmYh7RVp0tNEEmSin5lc9QpOwpJD?=
+ =?us-ascii?Q?jCJFWZZ83jkos3nbh+061Ct9LrQtxXpgbRaaHje8XUfwgv9gn+tcWRe0G1Wr?=
+ =?us-ascii?Q?wegED/F4hoPvPY7rhhbugWwzMF8JXCTfVQnowjBznndreYe43Z4Y/BR8etG4?=
+ =?us-ascii?Q?z1keWJ1TLloHTYG8+zlqP2TVEuOaGwVMnZrwo/rvnO7ZayEKddI0A1dLuNQm?=
+ =?us-ascii?Q?dWOSEE64VV6m0guGBhT4fsitr4X66+N/gHvzDRBv4AZtBw+3EZCvQ5Ed26bY?=
+ =?us-ascii?Q?ptOpycWnFl6gt8/ieaLQIVCOF0Qhw9tmRx+jbcjjA+udJzdE9K0gN8N8Y0Nb?=
+ =?us-ascii?Q?EdIggREz9R59SRC1vGmFo40rcI0NLTf43C1UoCnoCQk7WMNEQmAIforxx1Bu?=
+ =?us-ascii?Q?dVHYfX7RszlLaaDMdl7zFNJqxdWS5YXOOhy2ueNaJGGPal3glt2Q0kVPN7/6?=
+ =?us-ascii?Q?lkXv2UTP8CNeU78PabSkv6vP8ns0yTG+z+7UeaaiCMruDMTwNgvP4QdCpS9o?=
+ =?us-ascii?Q?561Owm53JCzxS39fgIZTHE2OEwEWrn6VYz3zKF3kq0vD1UfZ9xe3PZ7ZleNr?=
+ =?us-ascii?Q?A+Q8q5hvxWoIQ5MzSazUMv7YFCpVo8PACFEk+TNjRlKR2URpnYs39SmUo5Ta?=
+ =?us-ascii?Q?OHTLycZeX6HPR5h2VqMydFq58TyBxBq9G2TgFC/8EBsnil8luNk8Ko/WxR7l?=
+ =?us-ascii?Q?KkLBZmthJnYZIEdW5baN/QaC5FVxb6oNgPQKfcuLTG6zh1VaMmR6X/TQUmqj?=
+ =?us-ascii?Q?5/P5Q2TYMLu+t5vSjp/r3AiL7l9xr3q0LJDDQz3PHpzl+sQS+hb2+rNSnIyJ?=
+ =?us-ascii?Q?VyUjz6q2DUxleKLNsJDxg+Irz6WjGK1SiShc6n+pUoZTAleVBIIqUi5Zy6dy?=
+ =?us-ascii?Q?hQIOgqcdE0ptwBOD5eZKsASG9fPGF0jCeRr2cb8+GHr2+9RPiREZ7G76qmtS?=
+ =?us-ascii?Q?uzqznit+8dDaMbufXZYNV/hIcCn0/oIWmAm6vWNRwIA3vbguYtITANO85qVd?=
+ =?us-ascii?Q?TEGR7FhoM6OuYSDfL2BtJTlVEpyKigvzA5C5b4xg9VEa+vmCZh1Pkwp1tFto?=
+ =?us-ascii?Q?SEiBGr6q04gaIesOjciqycImiKMfQ3aIfhvCCvIZKBNzrpFZPk8OCqLStyzm?=
+ =?us-ascii?Q?dKSItQp6o2Gc9I2Juc/8n5l7LI5JrNmsYDTmGlkDMjtBCi7Y5Z6Ai+E7STiP?=
+ =?us-ascii?Q?EwOru4ei16r3UvPZ2OnKAfFPH7nGUHge/eeSv9YoagA6C7O7rG6qEbwUdmjd?=
+ =?us-ascii?Q?w9acVyXGQK6Mc/xXfdQ+ho4O1jGd71ynvRxtk+ErRKdbYM3yu03raUV/Ty/s?=
+ =?us-ascii?Q?edULgRsb1W06z7b+soPpg6i2P+guet7RuynuwlWYnMoyQwhYORc+87kKH9Bl?=
+ =?us-ascii?Q?1zdjYw=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,89 +143,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDA4MiBTYWx0ZWRfXxGUzwh7PYa0b
- tNm1XiaxbVs2j9CMnYll+kvq+cqAv7sxbFaiErBng0dl/P4e1KklCkcJTng053KyVD0tGgXyaK3
- AxYm/eHnydlTf+mYqGpcNNalOuzBMlrPww0n2g/6t2mnKdq14A04i6NEeohwCANgSC0Uu+PNW0N
- I52132KgZAfshCjbPze3wSD0pWIcZ1A0dt0EtQzR5DSl7YsU+9ODijT4nO86iZg9btj/uyzY9CT
- D1M//+kqeOAhUnF5LYvWe29SqsL6bZfVcG0u1iqjsM8v/2ieLv1/oh5kXq7s8JbFWcSMzG/DKD8
- GHN8oFRJuNAjnaXJSdd9S3V1y7E9SuufRBXGOpHEYky/C7ls8EyltpfcvvN6gk=
-X-Authority-Info-Out: v=2.4 cv=PalqFShd c=1 sm=1 tr=0 ts=6b2ed3a3
- cx=c_apl:c_pps:t_out a=bsP7O+dXZ5uKcj+dsLqiMw==:117
- a=bsP7O+dXZ5uKcj+dsLqiMw==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
- a=zMoZyIPnO1cA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Lz8lNifEoAKVmCoaIBl5:22
- a=zaE7u2tvhngv6054aE9a:22 a=NEAV23lmAAAA:8 a=Pu-IToxG9kI35xGk_uwA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDA4MiBTYWx0ZWRfXwIeML/dCKG2D
- 7a62d0tOtd7ZXuhO0PnKlPeIOfvohVLXa0OU3wczsgn8laTelXMx6w874SDTb3DTsgsAO/0/RaG
- jPsdutVtIuQdZrVdSe8LcjsCjjCC8Fs=
-X-Proofpoint-ORIG-GUID: dBxatyce6juQvnoRe3-xdnhsTTcsR0SI
-X-Proofpoint-GUID: dBxatyce6juQvnoRe3-xdnhsTTcsR0SI
-X-JNJ: AAAAAAABdpV4VCG9FyBjzIdvLyGE1DikYA61UnGnTQvSF08Ncd+EeiFHwJfA7qX3kduVCb
- 0CaZ0gdkwGp6MPAjf+QgXVCnhxVEAJEZgcqXJSdOTn9qk/6QaACzYApun/x7IiXUxsUDTP
- 4BoHApGKfX9FxToUhD6ZpxmeOFmEK7GYn555s7gV60c6JPgcXPGmDdqszSHZt8FtMs4Yp/
- PintMvw0orl/k+ZdEtZKwL4tXVOBEQwf9P1BSrIWEiefT0LNupoN/hnMesREKDsXqIeKQA
- VilY2lT3bYjY9PCICFeTv+MNNmmUItT6e7Ftl8pWeqOQjQ6H13LR4Fy62S3HhO/tI8N2GY
- Hc+1OOCA8w/mbk5W2yZ+I/4LV4I17Ygjq0/GuKH8qqU4+93wCUW4tK5uVnUCjVoRUY3RqB
- ajjZD2ULyULQiXA30TIbWr3eOLxfCBYCSXjiQ9UDvCFHcpgyjpJX+8/GVdm/3FBWnQDqm4
- tYkdDiE2NAqWicj4sG7/3fiEpgZDqQUzmfRZ7otJryMQqfB94o/pChGrTErEbUy5BnGlW/
- QVnj7S1HChS6EOPzW0aAj25PjhAmKorhMqmWda++UJ3G0Jr/NG0hhw+uESVbjZk6VH2FFB
- zZLepi0Z4sHady0ogwU//J4rcvEX+8I2rQFkMQ2W3O8VVKm+0j+B8iLxacPm3CEAGVESux
- FQUCuEvifGr1qRbWFSvSOfVbzDKwBFGfAAEzUs4gLVi0BhXuA2fb4TsxA4PUUlqjV7OiO2
- ue+9SOx5wuSlAByhk33AyCYN4LkhnmtytN2nXzNtXzCi8pg4TjiC6/w4L8J/kCYwcPlyAA
- B+Hdwf6PRY3cV5LiUmw2FjWNkfUclCNDQ3WP0YS25/HOP09GowWSHhvkHtMYkda+D/Iii6
- /rDtd6jB+PDqIykp0AP5xT22FuO5r9gvf8UFnX5vF2GML5fs70WgHRDNWohHjY3r3kSGBm
- JB4DCCbkGf6U6QzCKd87Nt6d4HNSHfxnsVRBjRJBu+0Xmb9ENX44LwSt8W/XOr3Mzf3L3y
- o9/5ViWS0iKED2pO2EE2oE7Enhvbz41d81MgOg+OgOC89rWsH7kNhCdiEgsTqEeaqnBQqW
- E/txRbi2nft/EZM7nbosouQhqGif4SEEtognoE3iWOWn/ld7jLP3NgfpBPnZDhiimEgex5
- G1g9WQY1h+cHZJRV9omqw6DnF2PrgcLaMVQLvKcdw4+dIxWl5gXnOs9sU2Ga7ArHp6QyOr
- 0AFzjVgSmFywKqA6QPjMwBjDOMwJEWoOP1LVLochCJVLX+FCQDOiv0XCGgwqlIbvQ8uxHQ
- xnT6jnSoV3GEbyI8Y62yF7B9UKyFPDGOIUanbD
-X-Apple-Category-Label: MTAwOTY2NDY3NDc6JGNhdGVnb3J5JF9QZXJzb25hbCw=
+X-OriginatorOrg: arescorporation.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: b8a5c544-3f6c-4dea-3250-08df62c6c5bc
+X-MS-Exchange-CrossTenant-originalarrivaltime: 25 Dec 2026 20:36:37.0330
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 8fb73d9b-8318-4520-b9be-149aab393ed5
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN0P110MB1209
 
-Hello Rong,
+iwl_dump_ini_mon_smem_get_size() reads reg->internal_buffer.size from a
+firmware debug TLV and adds the sizes of struct iwl_fw_ini_monitor_dump
+and struct iwl_fw_ini_error_dump_range using unchecked 32-bit arithmetic.
 
-I hope you're having a wonderful holiday season. I have just pushed
-my branch (multi-collection-wrapper) which has the hook and wrapper,
-which gets my keyboard and both ENE zones working!!
+If reg->internal_buffer.size is near U32_MAX, the addition wraps to a
+small value, causing iwl_dump_ini_mem_prep() to vzalloc() an undersized
+buffer before iwl_dump_ini_mon_smem_iter() copies the full unwrapped
+internal_buffer.size into range->data.
 
-Link here:
-https://github.com/BoiledEggs18/linux/tree/multi-collection-wrapper
+Guard the addition in iwl_dump_ini_mon_smem_get_size() with
+check_add_overflow(), returning 0 on overflow to match the other
+iwl_dump_ini_*_get_size() helpers, and use size_add() for the vzalloc()
+size calculation in iwl_dump_ini_mem_prep() to prevent 32-bit size_t
+truncation.
 
-I tested both zones on my ENE controller to work independently,
-unbind properly, and keep different autonomous mode states, all while
-keeping my keyboard working as expected. I also tested with KASAN and
-lockdep on.
+Reported by Daniel Owens of ARES, Ron Edgerson of Amtrust, Cory Dunn
+of Citizens Bank, Logan Coulson of RSM
 
-This took me a little longer than I would've wanted, but I noticed a
-couple of other things regarding this driver, on top of my device being
-extraordinarily quirky -- I literally found about 6 other, unrelated,
-things that can become another kernel contribution because my device is
-just odd.
+Cc: stable@vger.kernel.org
+Reported-by: Daniel Owens <dowens@arescorporation.com>
+Signed-off-by: Daniel Owens <dowens@arescorporation.com>
+---
 
-I found a bug with the autonomous mode, if someone writes a color
-through the sysfs while an hidraw program keeps the lamp in autonomous
-mode, the trigger will read none, but the hardware stays autonomous.
-After release, new colors are ignored until lamparray-autonomous and
-then none gets written.
 
-How should we handle that?
-
-Then there were also 2 small bugs I noticed that I left alone:
- - The multi update loop uses s <= count, so it reads one too many
- - And the range update limits idx_end to lamp_count instead of
-   lamp_count - 1, so it can write past the end of lamps.
-
-I can send fixes for both if you'd like.
-
-The branch still has my heap-allocated bitmap. I know you preffered a
-smaller MAX_LAMP_COUNT, so what do you think it should be?
-
-I'd also want to work on suspend handling next, if thats fine with you.
-The lamps stay lit during s2idle, and on my laptop, that's 12.35W at
-the charger compared to the 2.84W with every zone blanked (measured on
-my older multi-zone branch). AFAIK, plugins don't have suspend/resume
-callbacks right now, so would you want those added to the plugin
-framework, or handled somewhere else?
-
-Happy holidays,
-Cristian Mazzotta
+diff --git a/drivers/net/wireless/intel/iwlwifi/fw/dbg.c b/drivers/net/wire=
+less/intel/iwlwifi/fw/dbg.c
+--- a/drivers/net/wireless/intel/iwlwifi/fw/dbg.c
++++ b/drivers/net/wireless/intel/iwlwifi/fw/dbg.c
+@@ -1122,8 +1122,13 @@
+ 	if (!size)
+ 		return 0;
+=20
+-	size +=3D sizeof(struct iwl_fw_ini_monitor_dump) +
+-		sizeof(struct iwl_fw_ini_error_dump_range);
++	if (check_add_overflow(size,
++			       (u32)sizeof(struct iwl_fw_ini_monitor_dump),
++			       &size) ||
++	    check_add_overflow(size,
++			       (u32)sizeof(struct iwl_fw_ini_error_dump_range),
++			       &size))
++		return 0;
+=20
+ 	return size;
+ }
+@@ -1352,7 +1357,8 @@
+ 		return;
+ 	}
+=20
+-	entry =3D vzalloc(sizeof(*entry) + sizeof(*tlv) + size);
++	/* size is FW controlled: saturate rather than wrap on 32 bit */
++	entry =3D vzalloc(size_add(sizeof(*entry) + sizeof(*tlv), size));
+ 	if (!entry)
+ 		return;
