@@ -1,61 +1,133 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.21.217.86
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798223566;
-	b=sFsELeaxFe9yJruYOqxzIM//2NmGWG3gdraTWw6UMuXm26wdtI4MQlwfsUWa2OBRsa/f
-	 XyNg4/B92fjFQnrDItLgTCiAuehQCAERbw9rjEP5borPV+Lq6d4jbPJiUha+iXRLY0CJD
-	 OTh3vcT+gjCQSXWFIgAO3hZcAVysluQwPGOweIZZVeaICG6LyBh+QtvTxv5Qdk/X1JJqe
-	 gRkrsyCIQULcTYTlxf2ZZFRSazT29oDBs2tf/QKWzaOyXrbVa1gZrj+DfP1GOZpXgTAsV
-	 65xzRu1LX73+rNvj4g9KpeLY8le4SWr9XgGn89TYNDppyW57ueL6K7LOoRqYmOIG2bA==
+	t=1798223980;
+	b=wgaPy8g07LofrS2e7PwolheqCbu4fJhbcvOqOVfaFnlO9Ap0A+Ek9UvqZehJYZcmdIgY
+	 R6krvITIsGOVYb9pchmBi3QulTdaI5kdKGM+Xee4ViWerT798tzqmiDlg6E6IlJdvwEuQ
+	 ZURm69L7zYt1KeSRPhR1BBNiLFKFk8y+ET4MC7iD5eNDoifxJpHlp9naiCzjFQFgtTwLq
+	 ZQrktrV6/kYfPKVQgAi9nYIaEhi6POpESqh35XuNt4Ktq4shO0opqUyFesKnStsV8++S+
+	 FHdtxVUT9Ug9YQuM9Tx9ciQA4lFb8qqF+jQjU+9rYDdwbU/Tt+tcZjiLFnE93eQz5qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798223566;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:Sender;
-	bh=qjmlnvf84hgXpQTFxeVlm0zrsWA/ugjZqUiEFFYqJOA=;
-	b=k95kdmBxPLwCUl93QtNJJMb3GGRz1f8zVpC/PSlqNVr+vQAtW4rURATKGXYcUunl8q5R
-	 DMSpmTWJ/yE0gLDC44z/bXVYr1LnHkIqJAws2KZfnfzWfaeS68/oM0yWtQ1au1TnvhOvT
-	 FUAfJYRTIm/X5RRcdn+dG0sQPEBUzLzu5KUvfxPoO0mnm/K0+iLb+ZixSBv1D1cnWr91o
-	 EZeTp/XbP4UpRgsIutEXu/xH0VizA7L4SH/RPiapBr4RwtC7rkpgXbX3PYwozj+dpZW5G
-	 pTNyomgwSvSiNTAnM3hw0xlIhw/QeHog02KCQMxY6m0WdQuXA2LF/p6/o09/o/MLCQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798223980;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=Du7oTnKTuFOb/Dppp2uVF8K+mcodZZyuPhtj6gjwAJM=;
+	b=yboS9j8Pi3lIqKgqR/pzwFZ8T4Ten2svbCp3D2++ILkOnFy/TYDtlNtqq71w65rlft39
+	 G/sImxUmN8S8uzxQ6dnVld6KlmqzyGPQeZzCMBuRTtz8AJGjuEP683UA1s6VjY3xytc7w
+	 uY2UqWcm1yboL7KonRyKbAvXw69ETJwLaaMtdE6W35fwIZtGXcd4uV4stNrO9v+z0Qc9+
+	 Y9dJX9+vn3C8tzVpusoesPRlhzUz8bAOveR5Ez0xxXzan+vF00xCU6Y5+yu7V9iCPBCCy
+	 o3R8WyBMa4FSLzjQmO++HMJ+vpoP17BLYVUCQfXP8KBBk8Klfz1GhTW2cA/Up5PCSAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hosting.lv;
-	spf=fail smtp.mailfrom=mail.hosting.lv;
-	dkim=pass header.d=hosting.lv header.i=@hosting.lv header.a=rsa-sha256 header.s=mail header.b=DM50iauX;
-	arc=none smtp.remote-ip=213.21.217.86
-Received: from smtp.hosting.lv (smtp.hosting.lv [213.21.217.86])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=dubeyko.com;
+	spf=pass smtp.mailfrom=dubeyko.com;
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FZqi7rh0;
+	arc=none smtp.remote-ip=209.85.128.182
+Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACA23606A31A;
-	Fri, 25 Dec 2026 18:32:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACA23606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hosting.lv
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=mail.hosting.lv
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1075F606A327
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 18:39:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1075F606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=hosting.lv header.i=@hosting.lv header.a=rsa-sha256 header.s=mail header.b=DM50iauX
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=hosting.lv;
-	 s=mail; h=Sender:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:
-	Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=qjmlnvf84hgXpQTFxeVlm0zrsWA/ugjZqUiEFFYqJOA=; b=DM50iauXnvSO7agdJFZoKvQNMf
-	XoxUxyIJHuK4bAHIHbGxuH7s1/UdSZUp1GsR9wbLmqrDGAkt40ZvrotEAILoRuINVWqzuaaXjkoq+
-	HTulLDiHFpcAJ9j87SUDEMJ9UfHFuvadyq3IAYtRiMFeTLK8JmW/L1mh4dn1/De9BBSg=;
-Received: from arkadi by mail.hosting.lv with local id 1xhA5A-0001bH-BZ; Fri, 25 Dec 2026 20:32:00 +0200
-From: Arkadi Shishlov <arkadi@hosting.lv>
-To: dri-devel@lists.freedesktop.org
-Cc: Natalie Vock <nat@pixelcluster.dev>,
-	Arun Pravin <arunpravin.paneerselvam@amd.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Matthew Auld <matthew.auld@intel.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
-	linux-kernel@vger.kernel.org,
-	Arkadi Shishlov <arkadi.shishlov@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] drm/ttm: flush highmem pages before write-combined or uncached use
-Date: Fri, 25 Dec 2026 20:31:35 +0200
-Message-ID: <20261225183135.1049210-1-arkadi@hosting.lv>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FZqi7rh0
+Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b8fd3018cbso31777037b3.3
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 10:39:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1798223979; x=1798828779; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Du7oTnKTuFOb/Dppp2uVF8K+mcodZZyuPhtj6gjwAJM=;
+        b=FZqi7rh0idsbKDOkBcM3JoivdWBzUZQ/zbusLAIN8URw2BvPiWoImwqrZtq07h5IBy
+         ydpyxL68myKKvJ8cdof5+IWysVP7XD+rUVxYQrBP6uaC6Jm7mSGxL2TyWqgoblL/UaHB
+         /nGZZmeCuy5ae2SdD3UnmOAmAOBIh5++tBY15oB3BAo5IojlTVOR1/VAQlIALIY1sYJZ
+         OipYul4x89vFccFGO+YnE6py/+epDwKLFISR3pQQ3cI4L/WlQmoEHf7rU+ghiFSWpXx2
+         EksNbXIs09ruuvlRoDsrMReIzJOX+7Y+SXIbtSQdaEzBBPY/m9T7XYa8xodX0ZGJK/Im
+         tMnw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798223979; x=1798828779;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Du7oTnKTuFOb/Dppp2uVF8K+mcodZZyuPhtj6gjwAJM=;
+        b=Lr0BKhrV4P5eUfCk0t3ltpvSUkJFwz/SIGXD+mNCDSrllkyPI2LARHMLIS+VtpkoqJ
+         Rmb/jflMQ5tQo6GK/BEurIyH2HWA54b7HUSfbI/kTNV4HH6dZraaovefIFs+BqPs7rMK
+         paXc4daaBiNRu3ZOD3+MKPxlRqtm/0E96cJ+D3jpXIvmRgdAFEpku2sMSQmSunlrD3v3
+         YvDYAQNMODkBWodsOcZV0QSjUucr/no2ZgFQH3rg2MjqiCSIduKmdfCMBu21LT4ciR/R
+         nSeJK9e7X+Y2gSwjvPjBHhJC3llZttWk2IflVj4UE1vozA5GiaQsqt0TqM62xLP0W//I
+         8kdg==
+X-Forwarded-Encrypted: i=1; AL+hErF93jkU5lZzBoVI/XcegifoF9VbC3kaa8gZ7Wsn+fgM4lO35biMHVcu96OhjU5dGWGmq+MH1Bonz28dLOo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGg42TpPqysF3vKk06opfeRBQvijVFD3K7zGI0C5c1PUvhxZPb6
+	ikSiHFOvQrQYrdFbH7mHkElPkBDcOo8lKgtgHFLoEAB2Cs/fJFsCdf9+2nWHz/2w8So=
+X-Gm-Gg: AZFdTZeX4qnpeSoDlzS5JWxkkSLk7zH0ZG3wxHMggYL/bdJV00hcn3U0stU2Ygvhp5u
+	noEtYS9naMic/cppSPaL0pU2XzJwjlYaPSFP8fPapaa2ncd3JiuZxTC5SJafMlQv+rJQVDbmPQf
+	zbQ6BkYZU9VMwRQN/+EYB82leGAe46Cdp3ztaD+3rpNS0qzLDovhIo0j+Mo0k+svxjol+D8ShJm
+	0wNDR0mzCXnApef6CWoP6X72qnLCuxPZExRnTRPEICkusnSHW4x0mgwAJ9NnTl2Ea74p47o8X6b
+	7DP0LGgbuxaCldPqD7myfynjXIX0Cb0mvmJHE7VjswmiCj3KmLHVH/FSCsTG9Eiz8Lb160nfPFW
+	wJHMXFe6jTa+X9LqUNPGwGvSh6LX12DBgQhimcIkRByEDn4MkRn4MEWFcfH2br9EkhVPVu7RpEb
+	lTzMDtM92YLv0mLZTJp4U57rDeGGeVfDGkHVXsblxrQIt4AB15rcuhIU/DKA3JADJMhRE1WT7ad
+	64jDviXgbbTGSK3niBUPgAnCGeCYvm5Z92kY/xDpjsrWsX5tulhn48j9Zdg/Xidl2WQ21iCNS0P
+	/yLnDGCr8dLhXh5icesi3LtvUUyr9ysb3WmKmEd4invbUv0A/trT8/GHpUxemDJE7dj0OBTVI+j
+	L+MqIYpaku6fJw9El5LvQJL2S7/eCQsKapLWfNeF0imHQTTpfqv+EMM+2jXxROSEWho24CxcGly
+	9UWDCTROJ3UjgPGN4w8uffZz2wtuYrsLFUUpIj47Xd
+X-Received: by 2002:a05:690c:8013:10b0:8b7:d258:b9a1 with SMTP id 00721157ae682-8b91913be50mr24979697b3.7.1798223979006;
+        Fri, 25 Dec 2026 10:39:39 -0800 (PST)
+Received: from ?IPv6:2600:1700:6476:1430:a981:bfe0:66f6:6ee1? ([2600:1700:6476:1430:a981:bfe0:66f6:6ee1])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b9132287c5sm57885787b3.15.2026.12.25.10.39.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 10:39:37 -0800 (PST)
+Message-ID: <1bf288dbdc3a178094167e7449b213dd2277be8e.camel@dubeyko.com>
+Subject: Re: [PATCH v2] hfsplus: reject reserved CNIDs for the hidden
+ directory and in lookup
+From: Viacheslav Dubeyko <slava@dubeyko.com>
+To: Shuai Liu <847807867@qq.com>, linux-fsdevel@vger.kernel.org
+Cc: glaubitz@physik.fu-berlin.de, frank.li@vivo.com, 
+	syzbot+0bd31fddddb14dd36714@syzkaller.appspotmail.com, 
+	linux-kernel@vger.kernel.org
+Date: Fri, 25 Dec 2026 10:39:36 -0800
+In-Reply-To: <tencent_C49918D14491BBAAB4040B973C5ED3036E06@qq.com>
+References: <tencent_C49918D14491BBAAB4040B973C5ED3036E06@qq.com>
+Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
+ keydata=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
+ NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,94 +137,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Sender: User Arkadi <arkadi@mail.hosting.lv>
 
-From: Arkadi Shishlov <arkadi.shishlov@gmail.com>
+On Fri, 2026-12-25 at 18:15 +0800, Shuai Liu wrote:
+> A crafted catalog record for the hidden directory
+> ("\0\0\0\0HFS+ Private Data") can carry the CNID 6
+> (HFSPLUS_ALLOC_CNID).=C2=A0 hfsplus_fill_super() passes this CNID to
+> hfsplus_iget() without any check, gets the already instantiated
+> allocation file inode and uses it as sbi->hidden_dir.
+>=20
+> hfsplus_link() then moves the linked file into this "hidden
+> directory"
+> by means of hfsplus_rename_cat(), and dst_dir->i_size++ grows i_size
+> of the allocation file from 1024 to 1025.=C2=A0 The next writeback of the
+> allocation file calls hfsplus_get_block() beyond hip->fs_blocks,
+> which
+> reaches hfsplus_file_extend() and hfsplus_block_allocate().=C2=A0 The sca=
+n
+> does read_mapping_page() on the bitmap folio that the writeback
+> currently holds locked, and lock_page() deadlocks against the
+> writeback thread itself.=C2=A0 The delayed sync work hangs forever and
+> blocks all writeback of the device.
+>=20
+> Reject reserved CNIDs (below HFSPLUS_FIRSTUSER_CNID) at mount time in
+> hfsplus_fill_super() and for folder and file records in
+> hfsplus_lookup(), which a crafted record can also use to expose a
+> special file inode to userspace.
+>=20
+> With these checks, the mount of the syzbot image fails with
+> "hfsplus: invalid hidden directory CNID 6", there is no hang, and the
+> image stays unchanged.
+>=20
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Reported-by: syzbot+0bd31fddddb14dd36714@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=3D0bd31fddddb14dd36714
+> Signed-off-by: Shuai Liu <847807867@qq.com>
+> ---
+> =C2=A0fs/hfsplus/dir.c=C2=A0=C2=A0 | 8 ++++++++
+> =C2=A0fs/hfsplus/super.c | 6 ++++++
+> =C2=A02 files changed, 14 insertions(+)
+>=20
+> diff --git a/fs/hfsplus/dir.c b/fs/hfsplus/dir.c
+> index 4244493e02ab..d17cede0da84 100644
+> --- a/fs/hfsplus/dir.c
+> +++ b/fs/hfsplus/dir.c
+> @@ -104,6 +104,8 @@ static struct dentry *hfsplus_lookup(struct inode
+> *dir, struct dentry *dentry,
+> =C2=A0			goto fail;
+> =C2=A0		}
+> =C2=A0		cnid =3D be32_to_cpu(entry.folder.id);
+> +		if (cnid < HFSPLUS_FIRSTUSER_CNID)
+> +			goto bad_cnid;
+> =C2=A0		dentry->d_fsdata =3D (void *)(unsigned long)cnid;
+> =C2=A0	} else if (type =3D=3D HFSPLUS_FILE) {
+> =C2=A0		if (fd.entrylength < sizeof(struct
+> hfsplus_cat_file)) {
+> @@ -111,6 +113,8 @@ static struct dentry *hfsplus_lookup(struct inode
+> *dir, struct dentry *dentry,
+> =C2=A0			goto fail;
+> =C2=A0		}
+> =C2=A0		cnid =3D be32_to_cpu(entry.file.id);
+> +		if (cnid < HFSPLUS_FIRSTUSER_CNID)
+> +			goto bad_cnid;
+> =C2=A0		if (entry.file.user_info.fdType =3D=3D
+> =C2=A0				cpu_to_be32(HFSP_HARDLINK_TYPE) &&
+> =C2=A0				entry.file.user_info.fdCreator =3D=3D
+> @@ -160,6 +164,10 @@ static struct dentry *hfsplus_lookup(struct
+> inode *dir, struct dentry *dentry,
+> =C2=A0		HFSPLUS_I(inode)->linkid =3D linkid;
+> =C2=A0out:
+> =C2=A0	return d_splice_alias(inode, dentry);
+> +bad_cnid:
+> +	/* reserved CNIDs belong to the root and the special files
+> */
+> +	pr_err("invalid CNID %u in catalog record\n", cnid);
+> +	err =3D -EIO;
+> =C2=A0fail:
+> =C2=A0	hfs_find_exit(&fd);
+> =C2=A0	return ERR_PTR(err);
+> diff --git a/fs/hfsplus/super.c b/fs/hfsplus/super.c
+> index 61d518559e6b..5a4a486c5b34 100644
+> --- a/fs/hfsplus/super.c
+> +++ b/fs/hfsplus/super.c
+> @@ -834,6 +834,12 @@ static int hfsplus_fill_super(struct super_block
+> *sb, struct fs_context *fc)
+> =C2=A0			err =3D -EIO;
+> =C2=A0			goto out_put_root;
+> =C2=A0		}
+> +		if (be32_to_cpu(entry.folder.id) <
+> HFSPLUS_FIRSTUSER_CNID) {
+> +			pr_err("invalid hidden directory CNID %u\n",
+> +			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 be32_to_cpu(entry.folder.id));
+> +			err =3D -EIO;
+> +			goto out_put_root;
+> +		}
+> =C2=A0		inode =3D hfsplus_iget(sb,
+> be32_to_cpu(entry.folder.id));
+> =C2=A0		if (IS_ERR(inode)) {
+> =C2=A0			err =3D PTR_ERR(inode);
 
-On 32-bit x86 the CPU cache is not flushed for highmem pages which TTM
-hands out for write-combined or uncached use:
+Looks good.
 
- - set_pages_array_wc()/uc() skip highmem pages, as they have no linear
-   mapping, and ttm_pool_page_allocated() does not even call them for
-   newly allocated highmem pages;
+I tested v2 in a KASAN/lockdep VM on top of the HFS/HFS+ for-next tree:
 
- - the pages are zeroed through a cached mapping, by __GFP_ZERO or by
-   clear_highpage() in ttm_pool_type_give().
+- The syzbot reproducer: the mount fails with "hfsplus: invalid hidden
+  directory CNID 6", no hang, no D-state tasks. The allocation file in
+  the volume header still has the logical size 1024 after the mount
+  attempt, and fsck.hfsplus reports the same as before.
+- A fresh HFS+ volume with a file, a folder and a hard link, with the
+  CNIDs of the file, of the folder and of the iNode record of the hard
+  link changed to 6, 3 and 4: stat() of each of them fails with EIO
+  and "hfsplus: invalid CNID N in catalog record", and the other files
+  work. On the clean volume, the mount, reads, link() and fsck.hfsplus
+  are OK.
+- xfstests -g quick on HFS+: the same 7 failures as without the patch,
+  no KASAN or lockdep reports.
 
-The dirty cache lines are written back later, over data which the CPU or
-the GPU has written in the meantime.
+Reviewed-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Tested-by: Viacheslav Dubeyko <slava@dubeyko.com>
 
-With AGP this shows as screen corruption, black horizontal dashes in
-multiples of the cache line size. Flush once when the pages have been
-allocated, which covers both new and recycled pages.
-
-The issue was diagnosed and fixed with Claude.
-
-Cc: stable@vger.kernel.org
-Signed-off-by: Arkadi Shishlov <arkadi.shishlov@gmail.com>
----
-Tested on a Radeon 9600 (RV350) with radeon.agpmode=8, VIA KT880, Athlon XP
-(no CLFLUSH), 2 GB of RAM, on drm-misc-fixes 7.4-rc1 and 6.18.71. Drawing a
-1024x512 window and reading it back gave about 1% wrong pixels on 7.4 before
-the change; none with mem=768M, and none in 200 rounds with the patch and all
-memory, on both kernels.
-
-Without CLFLUSH the flush is a wbinvd per buffer allocation. glxgears on 7.4
-was unchanged; I have no reliable 2D performance comparison.
- drivers/gpu/drm/ttm/ttm_pool.c | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
-
-diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
-index 0076594b0..2a8d6f923 100644
---- a/drivers/gpu/drm/ttm/ttm_pool.c
-+++ b/drivers/gpu/drm/ttm/ttm_pool.c
-@@ -42,6 +42,7 @@
- #include <asm/set_memory.h>
- #endif
- 
-+#include <drm/drm_cache.h>
- #include <drm/ttm/ttm_backup.h>
- #include <drm/ttm/ttm_pool.h>
- #include <drm/ttm/ttm_tt.h>
-@@ -781,6 +782,28 @@ static unsigned int ttm_pool_alloc_find_order(unsigned int highest,
- 	return min_t(unsigned int, highest, __fls(alloc->remaining_pages));
- }
- 
-+/*
-+ * Highmem pages have no linear mapping, so nothing has flushed the CPU cache
-+ * for them, neither after zeroing nor when changing the caching attributes.
-+ * Flush before they are used write-combined or uncached, or the dirty lines
-+ * are written back over newer data.
-+ */
-+static void ttm_pool_flush_highmem(struct ttm_tt *tt)
-+{
-+	pgoff_t i;
-+
-+	if (!IS_ENABLED(CONFIG_X86) || !IS_ENABLED(CONFIG_HIGHMEM) ||
-+	    tt->caching == ttm_cached)
-+		return;
-+
-+	for (i = 0; i < tt->num_pages; ++i) {
-+		if (PageHighMem(tt->pages[i])) {
-+			drm_clflush_pages(tt->pages, tt->num_pages);
-+			return;
-+		}
-+	}
-+}
-+
- static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 			    const struct ttm_operation_ctx *ctx,
- 			    struct ttm_pool_alloc_state *alloc,
-@@ -859,6 +882,8 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 	if (r)
- 		goto error_free_all;
- 
-+	ttm_pool_flush_highmem(tt);
-+
- 	kfree(tt->restore);
- 	tt->restore = NULL;
- 
--- 
-2.34.1
-
+Thanks,
+Slava.
