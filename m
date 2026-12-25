@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798174412;
-	b=hiaX/LYojc1jwxASxxlf1G5fTwZGZCcg4je4YvCuys4At9iqdTk6ILy9WLIwXf0Yus2O
-	 TCKArpokT8PeEw2hMrF7iNbE3Mci/ast81GBvJB+54m6IO+2KfnxBrlOVNIy3AzmGTgNG
-	 rCYgLllCSpaw5sXs8ooOUr8DCqS5mIj+jfRhzQvl0xhZ23lE80XuYYJ2XYdUcyKrdmsGY
-	 uS4OteLO96wCK+epVir+e73uJjgQ4rzqmbySd40VL6zIxDeu48m+sqi8bCm65/RDfKz9W
-	 DmicPG65YWYCaiH5z4p/ZbpBEiCCMnZpDUo7N+SfekCNgQravjmXfQZmbojbr1r2msQ==
+	t=1798174415;
+	b=R1VPAXhuLkzVWNaUZlSTclcfWh35RZjOJcECH9CUWeW55yWDo/xHD+bqKqEPptk81dFb
+	 rECQajGOMz6ID79MKs4BrlUIvixQWTfTLK9ETmKrljPFbxvdXtLEfNuWbyMF2Ba4lAoBX
+	 ZfVW2gLFTcOi4kK7Kp4p2wkigzMZZKWJsxQsvPjlZLFJ7tF8kvG4FjSnKiuFHhwBP3JEg
+	 Q+E4ve573j6M8eFgZmhwbHM9cgg2rGBSXJCPJsmXt2t3aLkRtYtUeWbE8H7ELSkKkTc4U
+	 oXIOIfhXxcLvaX1u2JILKzCbUjFN75rrHKfGT6IricTXHmqpFaZ0VqXsDPy/5QdBXcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798174412;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798174415;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Pg0P+pG1Mgne0jbLPrff4Horek+mIFwWP5P34utVIvg=;
-	b=N9YWYgit23VuIUBpZu6ZIvjgc+/jUGymnAgD0VOQnpAVSKF4pG64smzH6WULr7SWXxXv
-	 nNuD/t6YXNm7qH3HJN5WyAPd1WLSkD9YRC5U/V0F0+7Uf1IFkenuwn1Da+nUcDez7S758
-	 gz/Sys4YifGq4yzZd/DYNUVq7/VrTxOOdmYToJwYdV2YyJhREtPCsPKIFTX07sG5hsNNL
-	 n0fPlu1McOsomKhuonQ9G4dKiEH2bTtzVOMLaLvHLchF4ivDl3PQqF1Yo0ru2ndTVNc6V
-	 3EThiYM7OH2QBznMN2lTgUt60YtJL6kyFMCQCNXiubWDcYQYcGsjguOxZ69aD1n7e6A==
+	bh=ulvmOB5AB26rOruJaMNKBkF2xf8SVdZqHTFr7lyvtPI=;
+	b=DCWnppDbl6UtM39vGLbG9u2RLnU85fxH0cParXJSbBEVTAelh0eRdcU1TJ6T19KbreHV
+	 b0SsFT5Cd3Yr0sZMwhOflNhITMlcL6bUVW5rMq3zO32Kxev2SwxeNM70HN+KX/2Vkcrf4
+	 pe/1mnDDFAFhzQcYPHcxqfPT5wkBzJjGqdnGa2JKYhNw1h6ydOYJiX91W5wkWnRlIXQp3
+	 7+b142NfA8uu2bejWG9do2ahdgD3hCrTr0BpU4mwAjbkNLSqX9T/QyC9sPNKhhSCRteSF
+	 qyyHg+Gb5Q2/skTXc70RVv4Ig0bHk94rb63WQs0KH8OOH6DOL1cCgJwtqoAb73StH/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=bWGICyDH;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=L8jbrvl9;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2244606A31F
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 04:53:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2244606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B2B1606A323
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 04:53:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B2B1606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=bWGICyDH
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38431138772so3977589eec.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 20:53:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=L8jbrvl9
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-3282db206d3so3485256eec.0
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 20:53:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1798174411; x=1798779211; darn=vger.kernel.org;
+        d=bytedance.com; s=google; t=1798174414; x=1798779214; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Pg0P+pG1Mgne0jbLPrff4Horek+mIFwWP5P34utVIvg=;
-        b=bWGICyDHiknBH/4ttvTXuFegv587urJmrQUEzu6qGrItekwGGI5/pN8QNJ0Agw9lda
-         XYEB83i+K/PoY9i1Tl8ezUzviMhkPgc7YKgGWr/8u2u49XEs+EXE6VoqYlHlKxiAD8FP
-         VUowkLY2T63y9QtHa2KdrrCE8D2xB9jwOl4PxvfdTvfKlVWWp46acQ8jBgPGaPZXCU8X
-         myRICQ7asSzFHPtyyNhqwnppnk1bUdS5UF+9QdPyTdR/8V9F/8V1fOlQF1LnAwEyQWoB
-         b1/DLjpDnNKvXBYBz8gUYmqZi/VGWmNIDX5Go6iRc1WFMhUQiS2RIeK+k2pmdwstUUhn
-         DOXQ==
+        bh=ulvmOB5AB26rOruJaMNKBkF2xf8SVdZqHTFr7lyvtPI=;
+        b=L8jbrvl946XaXP/LxALaRK12Z2y8hk1gaXm2CvNPgGW4UPvov4k+kfVNWDqe8NbMWm
+         6qYhWrihQHZj9g2JIIZn+dYFOAkLvu0+WsUJv2kkmRMmzpeS4FQpfe9l2OarE+TpqwNc
+         uMPPMNKnGF4bqAcz5r3ifJhgMAcZT0pUjXaZ7va4bIYO4YkoSShtCHRKmAUbriVuX/jN
+         F2oAF9TJLmrx5vlU94lP+a3vec91LWs/lKCqjIx2oqy9vtDEArlLrkaVvNaWpFdzsZ3f
+         ECyh7OweAyl6XcBJu+Vl5qN2Dt/RIOTLOX6tWCEOc3QszUud5siwUHJFarpJWn9tSH2n
+         WYxQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798174411; x=1798779211;
+        d=1e100.net; s=20260707; t=1798174414; x=1798779214;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Pg0P+pG1Mgne0jbLPrff4Horek+mIFwWP5P34utVIvg=;
-        b=S9pMVfIjYjyGeZIBVmQLdrIW2jW8s3DYD9eGld1yqd6Py3XiUQzjQrh8HJKbNqnsdQ
-         d+ozm25IJqZFNJhiQyGc2H2ovF5MO4toLzt/sKr6P0o5WmWZHb+UVsIgXU0ttK7H4WfA
-         Cox6XC0UWAnlwribdoHiARDC5DRqse9AZm44QW6P79lU4YIs9YWjNpso7sKK5adHqc3/
-         Zde3bhO7EZfuJhYcnNLTxj1yq0yZKDlOUFIK5T+lzk6D4jBsdR0MlFa7jEv/XmW/ffQJ
-         SeEKD30DoHc4sEiO3ed6K4JuJb9q1bdSNzH+mq6x6qtkNDI52SP7jAWY73czciX94h2c
-         B5Mw==
-X-Forwarded-Encrypted: i=1; AL+hErGlhJqxNzjfZhzGaSk778z9FAkKgzfekBI5UWTmghTDapgl8hvHsnPXiIe5Bd8l/DF/mnw21gpZv99D4d4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG0hoPhsBj2nvGTt2zrUY/KqMoWfvQUJeGiKpZEbFfX0kunA5eO
-	QLHdNzTAb5b9fLFzycjN8ZqO6oan1yPhBvvGx8ueMXKlzxcpvCfhxL9BqLRBcvc3J+w=
-X-Gm-Gg: AZFdTZe1Rmv2eZ4Rn/om5bX7lW9c97nzrMJPfpJJIcR6Fn3TX0kNAXyy8maqWOt/tml
-	TJKO5JtqEitUJroJcR7QmOnFeiMDzrN6umHv2qLt7XmgA1TR0ATpQEWiOzhM9TEdiGsRa3zI8pD
-	BRVUdL1eF73krPWDbHQGwZ72u5+sEYueWgb15wuJJIvCKBvBc6rJbNsrBrNEBOHVxlLAMipfRXW
-	sqksGtOvwzRHPEnbnKXOpRKAAg/HuvRS4693PMzLho2xilRJ6MQgiVlN6V3WFVipGHZYPw0lB2n
-	kXzHhIluFdWY1A/vT3+ny8yblP/7Gk+jZXjoa8eostmszvpRKn31VQ//DZuJeaAVAfBvocVLW3e
-	DQYHPpJj01MJtpitHRrSlMutdBxLM5Fd9yp1EZhIvycMT6snnF0OuK12YEAvX1tXSAhEr0p5ucc
-	PuOwy4D7eW+6WBdXgkKoGkWNYJj7NSwtOXA/5gLBihpUYTuh3wyMjmFNEbTQPl93Kqd2zPLZJQL
-	xt7Zez2aIaVn7iQ/CTaRT3DAas7Ra0Uxx9TfrOx0hzwP6wxZe5Wnv/alSmfnZqbb/N0p6teTnzq
-	S8EZOsYCRA6pSI67u8eGghx+lYcCpxXD8l1Tk8yddfUdmLwcgMZl254DBVwAOfOCkP6Q6jWZWZJ
-	TciXjFw0HhVcDoEIK8f1/5IrF9xehiacRMYI=
-X-Received: by 2002:a05:7301:2f85:b0:38a:abc3:9e67 with SMTP id 5a478bee46e88-38b27967bf8mr16228885eec.27.1798174410899;
-        Thu, 24 Dec 2026 20:53:30 -0800 (PST)
+        bh=ulvmOB5AB26rOruJaMNKBkF2xf8SVdZqHTFr7lyvtPI=;
+        b=t8Itn1fwt0jX1QVvZ2hJ4UP7gl42clIqULZDqOZEQl3Lx5Mewk/PIDG1j7+buBrOoU
+         B7PYOpj2xoBnk5UVq7srVQvcpUo7HqILEyLBpuyKzhxAtPP9eUUqcX2dwUq60YV6DJF0
+         Hbn++mgTKlw6wibNGEQzkXZ0+oncp7TvkQq0o/ZZ2rWXoIgcf1IFRBOgw2BKseJjN3sL
+         ml/ljEVYQF4etNoDCBj0X3OmzuscLqZXdFowGjlLOJPn3O6B/Ge5yRDI7mCjAfZtcNaF
+         BxVNTPETT7fgG66Tf7wqSFJ/HpiBlvrvI+ouF7D+ywEQzi4rt2KzrfUmGjNXRW9t5qmB
+         pEmg==
+X-Forwarded-Encrypted: i=1; AL+hErG133r++oq/nzRGbSWn3ta7FihD2JtLJWZhkusDojzFGKB3s4WIV/yTeOxXTW3EnASf3FUrUI2+f718wag=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH+9zWiTDIehB0+NusBixbNe73lO5l0gNNXhWl2H90bs+JESlZ4
+	QW/AMTIgczq7dxB4q9LLELEQsFd2Zvt49yJWkv+xvLeN+Pz+VhCV5aEmuph+Ud0AEeKsMPFLfO1
+	1garszRv2VQ==
+X-Gm-Gg: AZFdTZd+DD333Cf+tGSDyZ5Z1tzh+geENSf1PS1Ob7zp7BEsnjtG9tDx5GOqdIup5X0
+	LGmPM+zt8mxUuBw1aV5UThta209+BLfFY748LSjrqxzEQZzJwzMmzmztlh8UVBndXsujmTIfdkT
+	VVPY6ZsKr1hychYa9Vlb5cWpS3817OQYjU5xAW34ZFUMuIecmnOozlS7+Nq8wT8AOKZw8V7stQs
+	AuY20/bq8kHH9EXyTTN+1tpTCVcaZgKQHWqSA4kAFc6Q5WPZNhhtbNwZ0t/bsDLUuVVjURnf2jj
+	bmf/xxqyhGrMivu97lcXg6H9uGCQwP89ERz5FokWB1VFpJLD7X+IwV6/tTU9/9pv28yspZjF52A
+	+wh31UU6wouLoMYc4dAz6WsJsWXfjRLEL1/SSF2V1EWkb+VlldNO0v+AEtbRtyn0exTtMrcmiWR
+	ILGYjUT9mqCDyHc3792AJNS7aT9p04NDx3kAlHLgmuNeHP+BXRlZS80OOINJRss7LHJKGc1U61X
+	8mat6JEY5FWkroGbuYWvMV6C63VOqi8B1jmNfA4ioSCIhskTZwPKw6pcUHu0IpIX5ABEzFgly2/
+	qRmbY5/FjEkR45IBQTOjaTO58tbPA1T1CfT7WRj7QhpyMLymL83vqlI7hh9ZkB4bEa7umu1mFT9
+	//9p1muGmJh1TUA==
+X-Received: by 2002:a05:7300:6c2b:b0:389:cbb7:257f with SMTP id 5a478bee46e88-38b27aa668cmr15835594eec.26.1798174414138;
+        Thu, 24 Dec 2026 20:53:34 -0800 (PST)
 Received: from FR9WL0RHKY.bytedance.net ([186.240.245.239])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a363e7csm56322467eec.17.2026.12.24.20.53.27
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a363e7csm56322467eec.17.2026.12.24.20.53.31
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 24 Dec 2026 20:53:30 -0800 (PST)
+        Thu, 24 Dec 2026 20:53:33 -0800 (PST)
 From: Yunhui Cui <cuiyunhui@bytedance.com>
 To: pjw@kernel.org,
 	palmer@dabbelt.com,
@@ -87,9 +88,9 @@ Cc: alex@ghiti.fr,
 	linux-riscv@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Yunhui Cui <cuiyunhui@bytedance.com>
-Subject: [PATCH 2/4] riscv: lib: Implement memcmp() in RV64 assembly
-Date: Fri, 25 Dec 2026 12:53:07 +0800
-Message-Id: <20261225045309.91635-3-cuiyunhui@bytedance.com>
+Subject: [PATCH 3/4] riscv: lib: Optimize large memmove() copies
+Date: Fri, 25 Dec 2026 12:53:08 +0800
+Message-Id: <20261225045309.91635-4-cuiyunhui@bytedance.com>
 X-Mailer: git-send-email 2.39.2 (Apple Git-143)
 In-Reply-To: <20261225045309.91635-1-cuiyunhui@bytedance.com>
 References: <20261225045309.91635-1-cuiyunhui@bytedance.com>
@@ -104,154 +105,172 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add an RV64 memcmp() that compares two words at a time and uses
-Zbb to speed up mismatch handling when available. In a
-BPF_MAP_LOOKUP_ELEM benchmark, lookup time for 1 KiB keys fell by
-about 28% with this patch.
+Copy four words per iteration when the length is at least 128
+bytes and both addresses have the same byte offset within a
+machine word. Align the shift loops to fit within a fetch block.
+With direct calls to the RV64 assembly, a 4 KiB overlapping copy
+with an 8-byte offset took about 70% less time forward and about
+40% less time backward.
 
 Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
 ---
- arch/riscv/include/asm/string.h |   5 ++
- arch/riscv/lib/Makefile         |   1 +
- arch/riscv/lib/memcmp.S         | 101 ++++++++++++++++++++++++++++++++
- 3 files changed, 107 insertions(+)
- create mode 100644 arch/riscv/lib/memcmp.S
+ arch/riscv/lib/memmove.S | 82 +++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 80 insertions(+), 2 deletions(-)
 
-diff --git a/arch/riscv/include/asm/string.h b/arch/riscv/include/asm/string.h
-index 6d50bec9d5684..e119cbf281bbf 100644
---- a/arch/riscv/include/asm/string.h
-+++ b/arch/riscv/include/asm/string.h
-@@ -26,6 +26,11 @@ extern asmlinkage void *__memmove(void *, const void *, size_t);
- extern asmlinkage void *memchr(const void *, int, size_t);
- #endif
+diff --git a/arch/riscv/lib/memmove.S b/arch/riscv/lib/memmove.S
+index 410e598d46773..2ee9e87fdf770 100644
+--- a/arch/riscv/lib/memmove.S
++++ b/arch/riscv/lib/memmove.S
+@@ -5,6 +5,7 @@
  
-+#if defined(CONFIG_64BIT) && !defined(__DISABLE_EXPORTS)
-+#define __HAVE_ARCH_MEMCMP
-+extern asmlinkage int memcmp(const void *, const void *, size_t);
-+#endif
-+
- #define __HAVE_ARCH_STRCMP
- extern asmlinkage int strcmp(const char *cs, const char *ct);
+ #include <linux/linkage.h>
+ #include <asm/asm.h>
++#include <asm/cache.h>
  
-diff --git a/arch/riscv/lib/Makefile b/arch/riscv/lib/Makefile
-index 288a70a14bad0..a94357d5d2ae7 100644
---- a/arch/riscv/lib/Makefile
-+++ b/arch/riscv/lib/Makefile
-@@ -7,6 +7,7 @@ ifeq ($(CONFIG_KASAN_GENERIC)$(CONFIG_KASAN_SW_TAGS),)
- ifeq ($(CONFIG_RISCV_ISA_ZBB)$(CONFIG_TOOLCHAIN_HAS_ZBB),yy)
- lib-y			+= memchr.o
- endif
-+lib-$(CONFIG_64BIT)	+= memcmp.o
- lib-y			+= strcmp.o
- lib-y			+= strlen.o
- lib-y			+= strncmp.o
-diff --git a/arch/riscv/lib/memcmp.S b/arch/riscv/lib/memcmp.S
-new file mode 100644
-index 0000000000000..d77e189f61922
---- /dev/null
-+++ b/arch/riscv/lib/memcmp.S
-@@ -0,0 +1,101 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
+ SYM_FUNC_START(__memmove)
+ 	/*
+@@ -129,6 +130,9 @@ SYM_FUNC_START(__memmove)
+ 	 * store_ptr = store_ptr_end;
+ 	 */
+ 
++	j	.Lmisaligned_load_forward
++	.balign L1_CACHE_BYTES
++.Lmisaligned_load_forward:
+ 	REG_L t0, (0 * SZREG)(a1)
+ 	1:
+ 	REG_L t1, (1 * SZREG)(a1)
+@@ -191,6 +195,9 @@ SYM_FUNC_START(__memmove)
+ 	 * store_ptr = store_ptr_end;
+ 	 */
+ 
++	j	.Lmisaligned_load_reverse
++	.balign L1_CACHE_BYTES
++.Lmisaligned_load_reverse:
+ 	REG_L t1, ( 0 * SZREG)(a4)
+ 	1:
+ 	REG_L t0, (-1 * SZREG)(a4)
+@@ -222,11 +229,18 @@ SYM_FUNC_START(__memmove)
+  * data at their terminations.
+  */
+ .Lcoaligned_copy:
++	/* Save the four-word setup for copies of at least 128 bytes. */
++	srli t0, a2, 7
++	bnez t0, .Lcoaligned_bulk_copy
+ 	bltu a1, a0, .Lcoaligned_copy_reverse
+ 
+ .Lcoaligned_copy_forward:
+-	jal t0, .Lbyte_copy_until_aligned_forward
++	beq t3, t5, .Lcoaligned_word_forward
++	jal t0, .Lalign_bytes_forward
++	j .Lcoaligned_word_forward
+ 
++	.balign (L1_CACHE_BYTES / 2)
++.Lcoaligned_word_forward:
+ 	1:
+ 	REG_L t1, ( 0 * SZREG)(a1)
+ 	addi  a1, a1, SZREG
+@@ -237,8 +251,12 @@ SYM_FUNC_START(__memmove)
+ 	j .Lbyte_copy_forward /* Copy any remaining bytes */
+ 
+ .Lcoaligned_copy_reverse:
+-	jal t0, .Lbyte_copy_until_aligned_reverse
++	beq t4, t6, .Lcoaligned_word_reverse
++	jal t0, .Lalign_bytes_reverse
++	j .Lcoaligned_word_reverse
+ 
++	.balign (L1_CACHE_BYTES / 2)
++.Lcoaligned_word_reverse:
+ 	1:
+ 	REG_L t1, (-1 * SZREG)(a4)
+ 	addi  a4, a4, -SZREG
+@@ -259,6 +277,7 @@ SYM_FUNC_START(__memmove)
+  */
+ .Lbyte_copy_until_aligned_forward:
+ 	beq  t3, t5, 2f
++.Lalign_bytes_forward:
+ 	1:
+ 	lb   t1,  0(a1)
+ 	addi a1, a1, 1
+@@ -270,6 +289,7 @@ SYM_FUNC_START(__memmove)
+ 
+ .Lbyte_copy_until_aligned_reverse:
+ 	beq  t4, t6, 2f
++.Lalign_bytes_reverse:
+ 	1:
+ 	lb   t1, -1(a4)
+ 	addi a4, a4, -1
+@@ -298,6 +318,7 @@ SYM_FUNC_START(__memmove)
+ 	2:
+ 	ret
+ 
++	.balign (L1_CACHE_BYTES / 2)
+ .Lbyte_copy_reverse:
+ 	beq  t4, t3, 2f
+ 	1:
+@@ -311,6 +332,63 @@ SYM_FUNC_START(__memmove)
+ .Lreturn_from_memmove:
+ 	ret
+ 
++/*
++ * Long co-aligned copies load a whole group before storing it.
++ * Keep this path out of the short-copy loops.
++ */
++.Lcoaligned_bulk_copy:
++	bltu a1, a0, .Lcoaligned_bulk_copy_reverse
 +
-+#include <linux/linkage.h>
-+#include <asm/alternative-macros.h>
-+#include <asm/hwcap.h>
++.Lcoaligned_bulk_copy_forward:
++	beq t3, t5, .Lcoaligned_bulk_ready_forward
++	jal t0, .Lalign_bytes_forward
 +
-+/* int memcmp(const void *s1, const void *s2, size_t n) */
-+SYM_FUNC_START(memcmp)
-+	li	t0, 8
-+	bltu	a2, t0, .Lbytes
++.Lcoaligned_bulk_ready_forward:
++	sub   a2, t6, t3
++	andi  a2, a2, -(4 * SZREG)
++	add   a2, t3, a2
++	j	.Lcoaligned_bulk_forward
++	.balign L1_CACHE_BYTES
++.Lcoaligned_bulk_forward:
++	REG_L t1, (0 * SZREG)(a1)
++	REG_L a5, (1 * SZREG)(a1)
++	REG_L a6, (2 * SZREG)(a1)
++	REG_L a7, (3 * SZREG)(a1)
++	REG_S t1, (0 * SZREG)(t3)
++	REG_S a5, (1 * SZREG)(t3)
++	REG_S a6, (2 * SZREG)(t3)
++	REG_S a7, (3 * SZREG)(t3)
++	addi  a1, a1, 4 * SZREG
++	addi  t3, t3, 4 * SZREG
++	bne   t3, a2, .Lcoaligned_bulk_forward
++	beq   t3, t6, .Lbyte_copy_forward
++	j	.Lcoaligned_word_forward
 +
-+#ifndef CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS
-+	/* Align both pointers when their offsets within a word match. */
-+	andi	t0, a0, 7
-+	andi	t1, a1, 7
-+	bne	t0, t1, .Lbytes
-+	beqz	t0, .Lwords
-+	li	t1, 8
-+	sub	t0, t1, t0
-+	sub	a2, a2, t0
-+.Lprefix:
-+	lbu	t1, 0(a0)
-+	lbu	t2, 0(a1)
-+	bne	t1, t2, .Lbyte_diff
-+	addi	a0, a0, 1
-+	addi	a1, a1, 1
-+	addi	t0, t0, -1
-+	bnez	t0, .Lprefix
-+#endif
++.Lcoaligned_bulk_copy_reverse:
++	beq t4, t6, .Lcoaligned_bulk_ready_reverse
++	jal t0, .Lalign_bytes_reverse
 +
-+.Lwords:
-+	srli	a3, a2, 4
-+	andi	a2, a2, 15
-+	beqz	a3, .Ltail
-+.Lword_loop:
-+	ld	a4, 0(a0)
-+	ld	a5, 0(a1)
-+	bne	a4, a5, .Lword_diff
-+	ld	a4, 8(a0)
-+	ld	a5, 8(a1)
-+	bne	a4, a5, .Lsecond_word_diff
-+	addi	a0, a0, 16
-+	addi	a1, a1, 16
-+	addi	a3, a3, -1
-+	bnez	a3, .Lword_loop
++.Lcoaligned_bulk_ready_reverse:
++	sub   a2, t4, t5
++	andi  a2, a2, -(4 * SZREG)
++	sub   a2, t4, a2
++	j	.Lcoaligned_bulk_reverse
++	.balign L1_CACHE_BYTES
++.Lcoaligned_bulk_reverse:
++	REG_L t1, (-1 * SZREG)(a4)
++	REG_L a5, (-2 * SZREG)(a4)
++	REG_L a6, (-3 * SZREG)(a4)
++	REG_L a7, (-4 * SZREG)(a4)
++	REG_S t1, (-1 * SZREG)(t4)
++	REG_S a5, (-2 * SZREG)(t4)
++	REG_S a6, (-3 * SZREG)(t4)
++	REG_S a7, (-4 * SZREG)(t4)
++	addi  a4, a4, -4 * SZREG
++	addi  t4, t4, -4 * SZREG
++	bne   t4, a2, .Lcoaligned_bulk_reverse
++	beq   t4, t5, .Lbyte_copy_reverse
++	j	.Lcoaligned_word_reverse
 +
-+.Ltail:
-+	li	t4, 8
-+	bltu	a2, t4, .Lbytes
-+	ld	a4, 0(a0)
-+	ld	a5, 0(a1)
-+	bne	a4, a5, .Lword_diff
-+	addi	a0, a0, 8
-+	addi	a1, a1, 8
-+	addi	a2, a2, -8
-+
-+.Lbytes:
-+	beqz	a2, .Lequal
-+.Lbyte_loop:
-+	lbu	t1, 0(a0)
-+	lbu	t2, 0(a1)
-+	bne	t1, t2, .Lbyte_diff
-+	addi	a0, a0, 1
-+	addi	a1, a1, 1
-+	addi	a2, a2, -1
-+	bnez	a2, .Lbyte_loop
-+.Lequal:
-+	li	a0, 0
-+	ret
-+.Lbyte_diff:
-+	sub	a0, t1, t2
-+	ret
-+
-+.Lsecond_word_diff:
-+	addi	a0, a0, 8
-+	addi	a1, a1, 8
-+.Lword_diff:
-+#if defined(CONFIG_RISCV_ISA_ZBB) && defined(CONFIG_TOOLCHAIN_HAS_ZBB)
-+	ALTERNATIVE("nop", "j .Lword_diff_zbb", 0, RISCV_ISA_EXT_ZBB,
-+		    CONFIG_RISCV_ISA_ZBB)
-+#endif
-+	li	a2, 8
-+	j	.Lbyte_loop
-+
-+#if defined(CONFIG_RISCV_ISA_ZBB) && defined(CONFIG_TOOLCHAIN_HAS_ZBB)
-+	.option push
-+	.option arch,+zbb
-+.Lword_diff_zbb:
-+	/* Put the earliest byte at the most significant end for SLTU. */
-+#ifndef CONFIG_CPU_BIG_ENDIAN
-+	rev8	a4, a4
-+	rev8	a5, a5
-+#endif
-+	sltu	a0, a4, a5
-+	neg	a0, a0
-+	ori	a0, a0, 1
-+	ret
-+	.option pop
-+#endif
-+SYM_FUNC_END(memcmp)
-+EXPORT_SYMBOL(memcmp)
+ SYM_FUNC_END(__memmove)
+ SYM_FUNC_ALIAS_WEAK(memmove, __memmove)
+ SYM_FUNC_ALIAS(__pi_memmove, __memmove)
 -- 
 2.39.2 (Apple Git-143)
 
