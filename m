@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798228212;
-	b=URc/eGMwMBlSwHl1we9ljZQKKISLc3J/PnCwccbFurb++chapwrYLEvGtjGpVjYjmMqV
-	 j9oc0zHbmy/uQchocueE3WQlf2uq+G+rzfLaSboGuIE/LzljoZYKgt0WRUD8ht0DdOccW
-	 S2fMDp2sH6Lc/zPvqBLMknl2mnYZII0KgzFkGRORTSDTh/6XZgkNBVGCFGMhv0/LfP+E2
-	 BB2ukXjdf9UlCgguqyYF37lossuZ2IWKYmvS9CnxSME5vG5SFldD31VQqSlD36BjPdS/8
-	 D0DfFFXKXm+PT1mael5gDo2rLfGZqHlpahCi4G2bEKwOCHE4K+5g3seoqGzY/NT4SrQ==
+	t=1798228213;
+	b=rp5wFFKkdzrP/mQY1UGmL4xpLmxgjU+afOPao6z/vXuQxysSVZYehtd/3O9rZKjelDVn
+	 cHcp2n00P1U0gdES213gcmVTAxq3vH9CyafNkiamWGe4rMufoXQSuxTjwSzgcxwzKZrEM
+	 HkULHAFHXB0wRWKGqogd8+dM2r2cmijGPGSslOVaqyBvM+Ji+EymeGvcxCGblYqLYeZ+j
+	 0dDgz6nW0VpDp3uZBnBkdJJn/8llbA5awNjSJzYsZcfWZhwerSg9D882ZzuRXKu/B/y0a
+	 umeOmj2BDIPYh3UTIqOon7Wl/U2fFQaslg4aNi+RozeXztsnDRmWeQjiBa4Ugv+CSjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798228212;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798228213;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=mY9lo6cinWtSH2axMdQaozj/P+DsabhYAhU4mQX0bH4=;
-	b=mv11kV7aZjbnDXNE31Y/TWhSwA/vkcNCOBOms9BXoHCNENtxV969+VLnaKVS9V9S5zCM
-	 ZjyXIqGZzb7UBFnporpVdpQL97MP7qLAFPLn9ZMPHZXwOr3vIIzTKCVKod2b7jHuCcSn3
-	 WQ+v05mQWvHrBJRf3Gcoe0OdwknXtOraawMvQjbM1r51uE9nuxPz1J4Qt5kBNWxRIt9jc
-	 Icsr5JE/kPG3+hMNsk07PNLyiVsr68vuDEoeBVEFLN28i4RSbCMhPHWs9ci1/bhZ2Kh0Q
-	 arpT3sz9l1PC7AoYuI3B9LDTgn/Usd+wOdqDrM3xOMorxd7nTpXa86s1583fqRqtIIg==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=v6xYpc/hKTM6o0CoIbhHZKKGejNCCNXVVDOhYTXtU28=;
+	b=FlB+E7mwqNHuqDG19sle2NZDl+h2XIPFeyNBWjVsSKqQIJam91b2sZ5pVIMWrW84URoO
+	 iWo1aetxRL1kCDle0MRyqCNFmPSq97mWWI+bRKlbePVHh7Oy0pNwQpQJNafi8Oybym0Wb
+	 3yxeomcRZ/dmb0nEC4/g5wX49YD2/JlPMSutL4B2H3FHluny0KuY1bzBL4nusBcFRzaQG
+	 rcGY57KdC/tqUfSXrGajY9/5gCtPFwCea2fCcoLqlCYvWbpsgtWR4dsXOhUqF/oItOap7
+	 q5cTrUltpWmV23Mh4oJmn78UKZTuk8Wq4252EkftgaTmxsUXY6hJpMPnEaoXmYYzoug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I18pypd2;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ved+eQF0;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AC1A606A322
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 19:50:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AC1A606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0784F606A336
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 19:50:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0784F606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I18pypd2
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b7839816d1so3511354c88.1
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 11:50:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ved+eQF0
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38ab8092b33so5842897eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 11:50:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798228211; x=1798833011; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mY9lo6cinWtSH2axMdQaozj/P+DsabhYAhU4mQX0bH4=;
-        b=I18pypd2/7TesL6wNq1z209H86+sG2POZa5KvfPZ75BFe533fExoDC4oT4X39KLCPk
-         OSqePNtG89mJOj48DFvEvvG54LFlRB8mocpKwh2gcpbm+OhRrPdPYrLWAqiLzm9m9tRh
-         VYDYUClCZbcFinUeDYfRtBmZXGD8LRKglbFrI45g7mMjrE/uWIkr9f6Tz5d8yxorLJG0
-         E5tGxMBPGX8B5a64+hmt6GtEagDh1T4VosAwxjZC5S4VwOElxv6406XsfLe0IRPrV2Ke
-         yJ63hj3MRhfCEfy28k23zENfW/qubH8Ts6iKkjanKqxUinY/vdyW4NtBkmLCa1qpaDtd
-         CGTA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798228211; x=1798833011;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798228212; x=1798833012; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mY9lo6cinWtSH2axMdQaozj/P+DsabhYAhU4mQX0bH4=;
-        b=MlKCJMSV5F7nG1Xsk7Vxi77hTNkIeo2vGjEPmfYeYLMdypARKWTDtXl/Luaoh4WP0n
-         /XSYCYQBeuqKD8c+v7yK3zCID4O76ezGDMXkXU2FJmQ8tUWmlMH+vMviKvZ7LeycJJFq
-         wjCs507kyG8wUUaCO3AaGXbT4it41K0/YONyhvG5UbdMFreWCyBe3wPX4EeP2LuKd5SG
-         Pf08eA5Yg2iV1oV7QHrHkL4LjDrMPm4IOWEUQJhWzF3x53sl4gi4tjdmllJbGH/ZdzUb
-         0DTBxLjzCno7m8RRxaPxXeGGmoI32ZJ25j5a/QDBssTKFTTPPaYgIEeze/FkRlEWNe/H
-         zpqQ==
-X-Forwarded-Encrypted: i=1; AL+hErFxO/t7/k7WppmR/4TV+3Wy3PGhl2grOv14LlsRNDyhEc8E6HGnBTSsjKAVXFFPUbGEPUkYSWgGWyTFy7g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGKqX8E/WJzl9oZabokbBvvG2lYcM6e4RFYByw+jhOs/COAOWWa
-	1efqA0HRMn+7UQ1Z3VF494Tw/9I0m6A8hLHoNocFU5qgs2JSgAhQBLGU
-X-Gm-Gg: AZFdTZe13xh2RLbUelKM35gCIzpmVEnYTutWYEeI5dn0YAd/jlZcjAdAzetMgsij8eo
-	x3AV+orqgTZ4KUApzaIQ41Xt2CiCJVFByzc6wPaWAaNM3KVV9bSk7a09KXMlMz8cNBdWPjr7aF9
-	E2OaVUgXJhTdRHJGpeOA3y0w78bfU7MI0ErXJ9l9i54ihqdUnYZM7+r8wXU2xJxtDfmDZFnM20m
-	Zjmv/P70ZV4xbKGqt1rYnOuAMY6cYpzq7eFZTA1wMcdqXJ7wjzTeB3lA4ZwCssUd5KcoLKxcpN9
-	gZejbhY+YXkmGPpK0XwQBRjlwwp9DVvaW4bwLGKxDZI5gY1vjKGT7+9+Lno1oN+saqCwa7ij2b0
-	ZV65vaO1yqpf49YYsFV+hojp8dXmyZOrQbd+E9PR7DQgOWP3pG2kDjb0B1ieXbBLIf+60HV4c5k
-	ubT7Qw7GEYKBt7QzgkSkk5AqBTQ72IK/nTX1Rg68k9sN9iKsCyCPDSGEhurNfRTlKGkhUNg/Q6H
-	GiEh6Vhy3P8K36vu1T3rIdrv99TR2iMp6Fe6j/mPsmoAE1/4kwr/ohVhJKMEhi297ylyzu8s0JS
-	KvdufFn9PkSGfg22smvu0nCJRs2WTYAskZ0jYUfFWntzWbqljC3iomZLVA+1m2X9NJeUUA0mBqI
-	m7IWs//cAlZbP4gBUG30pJZIVxN5stdIm4kgyl4qVkyVCb19+rIVQrtSuxxy4vvUPW+8fJVRyRx
-	ijJwCrmKSibgMci0mS46wYJFA=
-X-Received: by 2002:a05:7300:8196:b0:386:9a67:3be with SMTP id 5a478bee46e88-38b27a88b26mr17883282eec.23.1798228210541;
-        Fri, 25 Dec 2026 11:50:10 -0800 (PST)
+        bh=v6xYpc/hKTM6o0CoIbhHZKKGejNCCNXVVDOhYTXtU28=;
+        b=Ved+eQF0FWijG29N4pFjMFW7sWd0jSGHR4h5uvf4CS4mWdqfcKd4IRn8uNH620HquJ
+         1SqWXC2pFocObTPOVGJKjhyP0+n2pyaFBxCGr29NmfZBHwAKffcOOApb5bpf2yl7f+S3
+         TLcnI9uhdTfxsWQ9X73agO2UVx2YtEeGAH8fu/bgVY908eL7Eucg2230KEkwRBuCaIc9
+         /pneaVrKw6xW8GdMQXESyNCQFX1nV7UrCXqwYtji019zVSmuiD1DUhlt82YTr1Nk+O61
+         8/isMqswlhG7w5gAgWetIiF8mVZHxJUOr9qqFKcDREI/cvSktiXKTvWPjklamQnC6JIO
+         iTMg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798228212; x=1798833012;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=v6xYpc/hKTM6o0CoIbhHZKKGejNCCNXVVDOhYTXtU28=;
+        b=I5v3/zAHluXWYILkKbE+9MeHtLphE2v3pMF7o5rtyVewRETZQ43Rg37T9sbF/rVTtj
+         r31TRrOggwO1MhIa5aov/d2JzxQozn2S05IkyyVzH+JMwAO4N74GO0c1Jd9zlyRm/yQH
+         sbRO0hWfidZwjn7uX6H7PLsOp+eU4lsbiSthlaIqJWq8i3bnR6WByxnDi4/4OfXVoEfk
+         lBWt8OuBYsbjKbKjYOd8ZlVJH37/2xwLdMA6SdsUCBmf7bjTuSOBmNFy3EnzXnhEG3Zt
+         YNPTJDKoDbmz7QUSDnxVCPV3wUY2NQCvqgqf23+F4PqzY387fUI8BVUsIibHy2BMIpUF
+         HJfg==
+X-Forwarded-Encrypted: i=1; AL+hErGApHwZo/6CduIli8VISISt7II0xqHeKYB0Z2mlnBw5oUIXi4yqzRDSvalmyo7ZnqHFWkQzOiKs9mWaeFU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGnhXcJHRpq2VhRwL93rEJdLVVUBVa6KZMZoLfJHqOJf/mH0a65
+	ERu/fbg0Mq9FqAErkwMyTqFxoJpCgins6wzoNvEu9OOk4Dl86FfXiUh7
+X-Gm-Gg: AZFdTZf3w0FT6pt8WavR6lx2Lh9414wChQJAMbYLf/wyo2qNR/lT+OymfXZQHAItv1R
+	ol1ctk5eB1IXrbPRBObYmZ8bv6NCGQ8i3zebrlKtzLUh5vqzObiA0hPGiwZIu9IMrkv9hhwitRs
+	BwLgroJmTtXPD8GHHp9ihOEx62tcPvATTy1DYws0LaEe4KPYqm14g1DV69krNb8tn8GVV+Acz/x
+	zXvfyrh05/pJrpxdPyDcQ1OBT7PygxiqoxjWYPXzqdR9lLhodsMV02dak3n64+OAa1UOrqauNs5
+	uv53qhOogEcVZntaUPx7j6+viZnD/QP1vjq55KZJhivTgkgQn/xWKuGFn2ctxlrQok9QQWIS3ps
+	iBJ0HVJ38OyGtPNcD2tcseGpqHvUQcE6EPT8ruqw4z1wVxT+S3gj+IvT2Buf6aYCQ+r/lC85ytp
+	FqCWA7O+tIPPnKDGUGabySQuEebeMp4Xbof0hTKPp6zIqoWKs5kqFEEX5I4iOw1Z3do0UE3N3r2
+	Dc8iPVVqzjx2FWoslgR64NkqC3BxUuQYOSqlRYc58PEqnJwigYj7qb1feYENE4l6EoDi8CkdWKr
+	WLV0aErVHg43j/M86hS1x0U1lQJutE77RLkEJrAJF26Su4lu1DTI8Iif18mdrOGlj+UTviprORW
+	vHhXXnNIy9pk0QDxkaMsE8tpjBfHfMxRIGsCn5wztXggs1MUpo6F5+g5WbGRHMOb++jIE9g3TA0
+	Fh7N+hmw9vXLyT9T/YCD/Ob69L
+X-Received: by 2002:a05:7300:d70b:b0:38a:a854:b707 with SMTP id 5a478bee46e88-38b2787b7edmr17052958eec.9.1798228211970;
+        Fri, 25 Dec 2026 11:50:11 -0800 (PST)
 Received: from localhost.localdomain (c-107-3-155-154.hsd1.ca.comcast.net. [107.3.155.154])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d10adacf8sm24729877eec.8.2026.12.25.11.50.09
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d10adacf8sm24729877eec.8.2026.12.25.11.50.10
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 25 Dec 2026 11:50:10 -0800 (PST)
+        Fri, 25 Dec 2026 11:50:11 -0800 (PST)
 From: Yifan Feng <evanfengff@gmail.com>
 To: Zhu Yanjun <zyjzyj2000@gmail.com>,
 	Jason Gunthorpe <jgg@ziepe.ca>,
@@ -89,10 +90,12 @@ Cc: Bob Pearson <rpearsonhpe@gmail.com>,
 	linux-rdma@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Yifan Feng <yifan.feng@bytedance.com>
-Subject: [PATCH rdma-next RESEND 0/3] RDMA/rxe: Fix a read that reports success without its data
-Date: Fri, 25 Dec 2026 11:50:05 -0800
-Message-Id: <20261225195008.54115-1-evanfengff@gmail.com>
+Subject: [PATCH rdma-next RESEND 1/3] RDMA/rxe: Restart a read response whose first packet was not sent
+Date: Fri, 25 Dec 2026 11:50:06 -0800
+Message-Id: <20261225195008.54115-2-evanfengff@gmail.com>
 X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+In-Reply-To: <20261225195008.54115-1-evanfengff@gmail.com>
+References: <20261225195008.54115-1-evanfengff@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,66 +109,69 @@ Content-Transfer-Encoding: 8bit
 
 From: Yifan Feng <yifan.feng@bytedance.com>
 
-A soft RoCE RDMA READ can complete with IB_WC_SUCCESS and byte_len set to
-the whole transfer length while none of the data arrived.
+read_reply() chooses RDMA READ RESPONSE FIRST or ONLY only while the
+responder resource is in rdatm_res_state_new, and it leaves that state
+before the packet is given to rxe_xmit_packet(). When that send fails,
+res->read.resid and res->cur_psn still describe the packet that was not
+sent, so the retried read request is answered with a RDMA READ RESPONSE
+MIDDLE packet carrying the PSN of the first packet. The requester has no
+response sequence to attach that packet to, and the read does not
+deliver its data.
 
-The responder is the first half.  read_reply() leaves rdatm_res_state_new
-before it sends the first packet of a read response, so when that send
-fails the resource keeps the state of a response that is under way while
-res->read.resid and res->cur_psn still describe the packet that was never
-sent.  The next read request at that PSN is answered with a RDMA READ
-RESPONSE MIDDLE packet carrying the PSN of the first packet.  Patch 1
-chooses the opcode from the data that was sent instead.  It also keeps
-the memory-region pointer NULL when resending the response of a zero-byte
-read, which has no valid memory key to recheck; without that the same
-failed send ends the read with a remote access error.
+Choose the opcode from what was sent instead, and begin a new response
+while res->read.resid is still the whole length of the response. The
+state keeps its other job, which is to tell the memory region lookup of
+a new request from the lookup of a response that is being continued.
+For a zero-byte read, do not recheck the invalid rkey when resending the
+response, since no memory region was looked up for that read.
 
-The requester is the second half.  check_ack() returns COMPST_ERROR for a
-response packet that cannot start a response sequence without setting
-wqe->status, so do_complete() reports the IB_WC_SUCCESS the work request
-still carries and make_send_cqe() fills in the full byte_len.  Patch 2
-returns COMPST_ERROR_RETRY there, so the requester can retry instead of
-completing the read with the unchanged success status.
+Fixes: 8700e3e7c485 ("Soft RoCE driver")
 
-Six more paths of check_ack() return COMPST_ERROR with wqe->status
-untouched, so a peer that answers a read or an atomic with a NAK
-syndrome, a reserved AETH type or an unexpected opcode ends the work
-request the same way.  Patch 3 sets IB_WC_FATAL_ERR on all of them, as
-the one path of that function which already does.
 
-Reproduced with rxe on a veth pair between two network namespaces, with an
-nftables rule in the output hook of the server that drops the first packet
-of every read response: a 64 KiB read completes with success and 0 of
-65536 bytes.  With patches 1 and 2 it returns an RNR retry error after a
-finite retry limit, or delivers all 65536 bytes once the rule is removed.
-A zero-byte read also succeeds after the drop stops.  With 5% of the
-read response packets dropped, rping finished 2 of 5 runs before and
-5 of 5 after.  The paths of patch 3 were reached with a responder changed
-for the test to answer a read with AETH_NAK_REM_ACC_ERR and a send with a
-reserved AETH type: without the patch the read completes with success and
-byte_len 65536 and rxe_comp.c:899 warns, with it both complete with a
-fatal error.
-
-Tested in arm64 QEMU with two rxe devices on a veth pair, with KASAN
-and lockdep on and no report.
-Found and written with the help of an AI coding assistant.
-
-This is a resend as a new thread, as Leon asked: the first posting went
-out in two parts a day apart.  The patches are unchanged.  The author
-address is now my work address.
-https://lore.kernel.org/r/20261220234734.16951-1-evanfengff@gmail.com
-
-Yifan Feng (3):
-  RDMA/rxe: Restart a read response whose first packet was not sent
-  RDMA/rxe: Do not report success for a read whose data never arrived
-  RDMA/rxe: Set a completion status on the remaining check_ack() errors
-
- drivers/infiniband/sw/rxe/rxe_comp.c | 17 +++++++++++++----
+Signed-off-by: Yifan Feng <yifan.feng@bytedance.com>
+---
  drivers/infiniband/sw/rxe/rxe_resp.c | 22 ++++++++++++++--------
- 2 files changed, 27 insertions(+), 12 deletions(-)
+ 1 file changed, 14 insertions(+), 8 deletions(-)
 
-
-base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
+diff --git a/drivers/infiniband/sw/rxe/rxe_resp.c b/drivers/infiniband/sw/rxe/rxe_resp.c
+index 1e6622ce2158..b8abbe4e297d 100644
+--- a/drivers/infiniband/sw/rxe/rxe_resp.c
++++ b/drivers/infiniband/sw/rxe/rxe_resp.c
+@@ -971,20 +971,26 @@ static enum resp_states read_reply(struct rxe_qp *qp,
+ 			if (!mr)
+ 				return RESPST_ERR_RKEY_VIOLATION;
+ 		}
++	} else {
++		/* re-lookup mr from rkey on later packets of a non-zero read.
++		 * This can fail if someone modifies or destroys the mr
++		 * since the first packet.
++		 */
++		if (res->read.length) {
++			mr = rxe_recheck_mr(qp, res->read.rkey);
++			if (!mr)
++				return RESPST_ERR_RKEY_VIOLATION;
++		} else {
++			mr = NULL;
++		}
++	}
+ 
++	if (res->read.resid == res->read.length) {
+ 		if (res->read.resid <= mtu)
+ 			opcode = IB_OPCODE_RC_RDMA_READ_RESPONSE_ONLY;
+ 		else
+ 			opcode = IB_OPCODE_RC_RDMA_READ_RESPONSE_FIRST;
+ 	} else {
+-		/* re-lookup mr from rkey on all later packets.
+-		 * length will be non-zero. This can fail if someone
+-		 * modifies or destroys the mr since the first packet.
+-		 */
+-		mr = rxe_recheck_mr(qp, res->read.rkey);
+-		if (!mr)
+-			return RESPST_ERR_RKEY_VIOLATION;
+-
+ 		if (res->read.resid > mtu)
+ 			opcode = IB_OPCODE_RC_RDMA_READ_RESPONSE_MIDDLE;
+ 		else
 -- 
 2.39.3 (Apple Git-146)
 
