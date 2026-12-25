@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798221727;
-	b=c9wxCCk5TrqowXeNr9NJN3F3/J0D6TtS6I1I9FbwbkLyn9+Tn8NM+Zg4XJv1EbhwStlT
-	 2P/a90R3Hd2IT8cCJwGosRcwpw1MdzoQ4c7e75ABR88nf7duu3oD3LRE++kf1+mHI5wck
-	 MFrIGdF/SiOOZEZFZ8En0vb2r3ud7lEXRvLGRu8IFBhkheOvJBaRL3GxRHpEtjj2EtbTY
-	 YKJFv4siUcGOJTu8r+R0tCnzK4eFTg2Jrr8xW5KrmskBLfvDlrLpDzgwMudTUkzYRBQmK
-	 xZsF8+1zaiMXlzc5KP1hNoeuUSe0K6USrE1iRf/U6VWM8wXXIF/Ri2oZJgFdxtqoOWg==
+	t=1798221890;
+	b=wB9+jO8dA7K21AgmrCL68M0kDVcWi/VJeBzuLHawyMc+7Q2Vv2BHWncDHhnqWyuJ8QF+
+	 dNGX2pSrG7B+lGsLNZIwbnSyk3CDD0QawecbTzmUGZwVoOvtxl0IvfmfCQcA7HWbbgJn4
+	 e90u2YBycBYr85MGGvzVwadskOqDGUyqSXsJ/gzpE0zyrvCc0Hc4Y4cN6NSp86X8PRBSy
+	 g+cFgciNdz59YHL0BPqCZz8fu4opAXTXHmesmQipmlbfwlnJJJgu8cq0XIwjvt1fI7Pqj
+	 BK2fyyZNLB3SDYs32dr5Y6ejpysaNS+sWxVUZ7KVP517jDsABAQZk50Lp4UCTt7ZUKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798221727;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798221890;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=AtOsPbw2t/I6KNVb+3P6Ix5GqqfylKqBz5jvRNMTYik=;
-	b=QiPpbSppIerMZINt2Gt1ZAU7rTlczmUjPPli5pl5WdEVx1RUzirDQTyWcx0Hx2TKIq6s
-	 EMzTjKbpPMsg3cyT2LUb5e+ZQOIOiMRw8jR/gncBpRvkp0+bT9PObjp4GvvNJ2K8Dt+nd
-	 XiXgYi+XVtnmSCcj720K9Qlu44TFuzvC92IYVhgpYHOE5TipvIkEdmayiLLiuQq+kBtIa
-	 64g16y6E60TmYkp3gZQcgZuFXCrvXS4Cg1PZA1fj2KyEOOzwEFOB0hlAaaxH3Or3uLi03
-	 TUXdQjCZoRZ3rTqRj/mFs5jpECkFr+bOvW6302PEp5aVadBofCTMazd8/HsohhNKR2g==
+	bh=METz8MAT67nT/XxFMmKjqCNbdlittRPqM3P0by0fmEg=;
+	b=QyHzaEyPmsgYNP0dcaOqDCulMBSfWeXXo5bjNDpSkx1klcCDn03kf4EaS6hwnS9hI1AS
+	 nOn+/c9uz+tg+RdgHEMM4HaoprA9ISTT3PbyHbnhPKmw+M0G8hzZCBR7MIZkBpAT+UPv+
+	 fOSKupZA7SJUHBQVAuslEITHCbURSaS5YnnKqZ4Qd3aqSlT6WOkhSegYfLXarzAHaw1q8
+	 4dW0Z6kCal1RMBcGEEIgowt6kzCZy7IODO2M/BpKgZUdkyM0DBUUDhw/b5JWwx6M6bGY/
+	 OOo1sdm8IvyFNvFU+O/MY4dncgEz/L3nqvVJdBZC7g7giOPWXo0Ge7jTxyGH8r1BfEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jhyxyp4C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HxIpue+3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3A9F606A31A;
-	Fri, 25 Dec 2026 18:02:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7192606A31A;
+	Fri, 25 Dec 2026 18:04:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jhyxyp4C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0D3E1F000DA;
-	Fri, 25 Dec 2026 18:02:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HxIpue+3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A26801F000D9;
+	Fri, 25 Dec 2026 18:04:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798221727;
-	bh=AtOsPbw2t/I6KNVb+3P6Ix5GqqfylKqBz5jvRNMTYik=;
+	s=k20260515; t=1798221890;
+	bh=METz8MAT67nT/XxFMmKjqCNbdlittRPqM3P0by0fmEg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Jhyxyp4C0t10+jkCKXslPKU1tYkO9tXV5hHB3GTMCgt+R1kfqwXrNmfXOBh/Lh/H8
-	 J/UFu9rS7dSFbpDPhlL1fsHLCMr5WQfAC7ggGbAcDEOIymog2sSl1bI2ROAK9B4FTt
-	 4qq0/31PgsGMHedQ44NaNN0gqFZM6rfLnoobvAffGzP1Po4Wp94Zw+ZPKWpEyzDmgA
-	 66MW8EhOELiYhGIQindoor3zR7LxqUkrtKX0odSB+NwafLXzjFAhtBcO/xW/XhRs7H
-	 rZorwA0xvWmN1iv423S3qm0rDuwt3OHFj4P6Z5Lvx3VF75Gdb6+2WfnGTrofBmLsQo
-	 sCItSv7nZo1Fw==
-Date: Fri, 25 Dec 2026 19:02:03 +0100
+	b=HxIpue+3fvR4L3R3FxjEUMwZJ1HkeaJQfWeinOmNSAjd1/dParxsHfPFdrD6AdMy/
+	 xnlmnySdLvzw/o/uewOD6GcXr/IcjEhpDD55cfoTBAXpFWFNl4QdNXVN4H5y9Qu1go
+	 gDWPUfwmzuZDrqt/7Cy2Cbe72a94oiXz3O4J1naVCp8Lpk17eTJPsBzzIRVH0BzEic
+	 NzER8ohlYEgTJtWLX007nQoN8v7q6OSX8bKi56HoMMrEkS0StDbbTIxW5XoYRIQtRj
+	 y11Ym+WfG7/pEY6Gl0asbGqG4rAonu20Y4eMWOfQ7lPgzzsnOn2S2joZi1lSHTdCc6
+	 luzUPNyANjkOw==
+Date: Fri, 25 Dec 2026 19:04:47 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Michal Simek <michal.simek@amd.com>
-Cc: linux-kernel@vger.kernel.org, monstr@monstr.eu, git@amd.com, 
-	Conor Dooley <conor+dt@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Shyam Pandey <radhey.shyam.pandey@amd.com>, 
-	"open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS" <devicetree@vger.kernel.org>, "open list:USB SUBSYSTEM" <linux-usb@vger.kernel.org>
-Subject: Re: [PATCH v2 1/3] dt-bindings: usb: microchip,usb5744: Allow
- post-init-providers
-Message-ID: <20261225-humorous-stingray-of-chemistry-ac7eb6@quoll>
-References: <cover.1796913299.git.michal.simek@amd.com>
- <b109ae63f0213842b299cf29bbbb56757c6a5aa4.1796913299.git.michal.simek@amd.com>
+To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
+	Richard Cochran <richardcochran@gmail.com>, Taniya Das <taniya.das@oss.qualcomm.com>, 
+	linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org
+Subject: Re: [PATCH v2 1/5] dt-bindings: clock: qcom,nord-gcc: describe the
+ CX power domain
+Message-ID: <20261225-worthy-beautiful-swan-e2ec47@quoll>
+References: <20261217-seca-gcc-segcc-v2-0-09f0e80870ed@oss.qualcomm.com>
+ <20261217-seca-gcc-segcc-v2-1-09f0e80870ed@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,14 +66,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <b109ae63f0213842b299cf29bbbb56757c6a5aa4.1796913299.git.michal.simek@amd.com>
+In-Reply-To: <20261217-seca-gcc-segcc-v2-1-09f0e80870ed@oss.qualcomm.com>
 
-On Thu, Dec 10, 2026 at 03:35:03PM +0100, Michal Simek wrote:
-> The two peer hub nodes share one reset provider. Either peer can
-> mark that provider as not required for its own initialization.
+On Thu, Dec 17, 2026 at 04:52:41PM +0100, Bartosz Golaszewski wrote:
+> The PCIe and NoC GDSCs of the main GCC on Nord and Seca are powered by
 
-But both need it, honestly. If device with post-init property probes
-first, then its probe or early calls will fail.
+There is no Seca. This commit - if applicable to Nord - should be
+specific and verified against Nord.
+
+> CX, but the binding doesn't let the GCC node reference it, so the GDSCs
+> can't propagate performance votes to it.
+> 
+> Allow the CX power domain to be described. Make it required on Seca but
+> not on Nord as this would break the ABI.
+> 
+> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> ---
+>  Documentation/devicetree/bindings/clock/qcom,nord-gcc.yaml | 12 ++++++++++++
+>  1 file changed, 12 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/clock/qcom,nord-gcc.yaml b/Documentation/devicetree/bindings/clock/qcom,nord-gcc.yaml
+> index e35136722a931..148bfd6c75a75 100644
+> --- a/Documentation/devicetree/bindings/clock/qcom,nord-gcc.yaml
+> +++ b/Documentation/devicetree/bindings/clock/qcom,nord-gcc.yaml
+> @@ -28,6 +28,10 @@ properties:
+>        - description: PCIE C Pipe clock source
+>        - description: PCIE D Pipe clock source
+>  
+> +  power-domains:
+> +    items:
+> +      - description: CX power domain
+> +
+>  required:
+>    - compatible
+>    - clocks
+> @@ -35,6 +39,14 @@ required:
+>  
+>  allOf:
+>    - $ref: qcom,gcc.yaml#
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: qcom,seca-gcc
+
+There is no such compatible.
 
 Best regards,
 Krzysztof
