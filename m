@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798182905;
-	b=KEK3iFJ1YUMwpkxEMLNtWbYsj+sxMlDQo7HVWlYNZeVAOt28fpbVayEU1S23b4HWsgD1
-	 OXPyf+oKzGQmpGhZ8v2A2CVE5V+E3gdybMjo6WZ3cjkdn9On6750ImwK2TKGeo/Mx5azb
-	 01ScZ/EBjwY2x69cY3J8vkincQdh5GMEA8zu+oturvzcmMlFuY5sd99eX6s9Yv/uBxknE
-	 0el/ddwqeTvotb8DPbSvU7WIlgKHSeYq6tNb2TZNryT+Kb1NUMkL+gXU9qvQ8Em1l9hPf
-	 Ooz4H2Uj3QY4trPtPBt6JZg9w42Jmm0UDWdCgpzkvFiLdZtjm+3UxCv7NedIpfbMttg==
+	t=1798182904;
+	b=sVf0UvV/LvhaP9HNmJlWnTfXm+2m/ZYbYKV8CbJy67f9LDVWSzVuZaiXKhk52L8HbK7Z
+	 6uUZDL1y4ojpOeP78gbsxzMihFWXujamSsqtw7hBFnPwyQnHYnP3PcEwXn0BFD+5aOXbi
+	 7ag1qSmaZBIttIqmgkBpsvgLrwUi0AK3FkuykETwlmKEfqZbP6jv31eADuoInNhWVVNuZ
+	 69y+WV0vwJVdVu0FFV7vehpseBcwV17m6HkBl9sNU3jO7VO7X1m8T42TACUphREZ/3rB1
+	 WG7BSpStAQXoK7Q7HJv3FeKjpcrb/oM6MKC3svbJ66U+ihwhpuPmbHm95Mbl8Zyr+9w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798182905;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798182904;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6we2OldVPvVadSAuri11PmmRgzoZN9u8IJEueSg3dRI=;
-	b=SaYBENmTJlzMgG5mYcrNkzXDLehWtJcDVIxgadCg/gbZPwcgZZnBZuF76kaWC181vkie
-	 qE18hHvJCPsKsyiYp9/GNVbnryr66JfkLQV761id3cBc8ymORuAZB5wRy9O1qdDu2eupn
-	 u3fd0fD2EWez8keYjVEnpcRDxMqscU6Sm+eljMEu+trRih9cg3P6MViVg7WiSiJKJJ+p0
-	 eUU/U2JkkhwhEkjy2F4pW8O6pr57qo4fND6S4isYIiVsigl49cpgybxuZWBZ8ZXnrNyGV
-	 H36S1o+3jjwHWKKrLvTO/ElC/Gt83mlxCsb0e9U9btD2ixosSbjBXat9K4o27lrjLrQ==
+	bh=B5XRZ+YPDUd4K4s3h/AxhDCWe11iTYR0vqAmANdT8lc=;
+	b=i0fMwuILs+QEDsJpEzC5QSlta6XPzF1eM6sYWT05KT5FJlsMcMCgSCIcMtIXDZjX9VST
+	 mMWL90riIPBTYG3Vk88wzyC241FGS2yjkbSMQC6jzND8hCuT+f3r5FcWKTlxnemvRjj0r
+	 5Jn5sH49EuPJgZnZ17lXs/h/enCPfF3K6j+ggTHVSm3m3sd06KNg32AqR4HQF+aptbHuf
+	 +/oSDLyLaGpuUGkRKXCrQB1vaqJvnW6j7ISiyUR/AV/+SIZgp+r0H9r89IhjXF7KPdLyz
+	 +GKubZUdd+xeafc5XH5vPjsA6zncrdAkx1Slx1eBqjohd3rkg9hfQ9kzrFh41kry4PA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XiR/sLRh";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7094y0F;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E968606A33F;
-	Fri, 25 Dec 2026 07:15:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B415C606A323;
+	Fri, 25 Dec 2026 07:15:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XiR/sLRh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7094y0F
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798182905;
-	b=eKboywJCM2woTnA/1rkXG7s38xjqwHjGINXfjgh8xhCQHf2rUm4hJBsCthgzssbl20Rn
-	 zHE/zX8qP6XlxmT/6zgTtjPYcxzIpCkS8cIWNdfGlKc/vxKI5SZdNgoJ6X0ibv2nh2FeT
-	 oyCK6bJMKCiKaim26Li658C8vihHPX3GvIqqk/LPqGBRtQDfcJIcA41FRe0X2qpdiTpMH
-	 tTvfyhzKFAA9O33F7+O8qPiwddciXT705BEDXgQKQmcnwIB5EVwajm4SgSIbJ9SeNpmIj
-	 fRbKI4XdKmhObHGT+avYh/uSQWe5jEARcwPNYSHiGeZHdoOs3rcHPYZnn9m4hEv18LQ==
+	t=1798182904;
+	b=F4fUxDN7f7s2xB7mMqgqBIeceXf8Lr+DdpzEm6WbAiYqUBqOAS19xr+y3ZFbW8XU3Og8
+	 +dl8boEnIFtATFCEB9teEMLXOY0OXvwSL4fP97nLVcsW+tt6DMcGrUQRW8qB/WGyttOa9
+	 gg6t6rGKnWFbT4xveKR1vrRJGAvKzKL/ZIX/kTwdWme77c0UDo0E7sQMCyKkv4ntaBxHe
+	 wECx3ZwzKx3eZ2FKsNt2Ug7dwuebQ8FLRy0J3oW6b2ABRib2aWo+cR5kY4M8StRXBUPdc
+	 oeuectOHkOnduoPFKkzxb23n8YujN0KD9g6F7FnQnHXKuoIokQYUaiJbNN4seplZo/Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798182905;
+	c=relaxed/relaxed; t=1798182904;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6we2OldVPvVadSAuri11PmmRgzoZN9u8IJEueSg3dRI=;
-	b=QgI45wBfT1Xeu2AYGgZj5LkO33Y/EVlci2DZJ8264ocNnDLGCPY5UpRZVPFxhKLArT/J
-	 BATL0Xvbw810CbB3QyJEgzGWfGigEObdwI4iwZXJYWTrcAUq8eQKH9Fd9ST+3w+j/aah1
-	 ZfOscRdGjjkj+woFwGzCTis1U87dh6vqsznVVw8tH0nZaKZVRh88tQwAUoVKhbza6ucLr
-	 tkLyZd2JlQwzYOxs50U8JXoOBhk9RH4bG3zNy2fvBPtez8pRIcyGyBluisuWpx1ClhKzl
-	 44vswrOF44FCPQJwqiPue2mb3igVPNDA+TOTuKdzj2/zTTWT0bknfD55xhhVAD9SvsA==
+	bh=B5XRZ+YPDUd4K4s3h/AxhDCWe11iTYR0vqAmANdT8lc=;
+	b=FTANsnOB0j/F6/235ISmKBkT1a4XD1a4udfIi0v94CabZ4QNfsE4JuyRzT5Erz6nOmf4
+	 iN2LnnFtxY9OpejyxmyhGcTye7kYbEKHr0IkbNq6EVWpBoQileH97NfBX1RDyplwtv9PI
+	 9qW0pZQ27wxlDSO0udMdwhjKe5VBCotdR4dfy6xAU2ub+hD67+JPiv9RQt8RZyMVvtsbd
+	 e+0zHJGRC8GS5CUA2Lr9VS0l+uKB0xtMGDMY6gv8A1/VtYG/hZ41jwtW4RFoZlzp0dnCD
+	 8kFwUGagK5wT+UCP5pMP5Za/uwlIPpCe97rs9RkC18GiFP+81R+vNed0okYKpG1FzKA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9E8E01F000DE;
-	Fri, 25 Dec 2026 07:15:04 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id DB7451F000DA;
+	Fri, 25 Dec 2026 07:15:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798182905;
-	bh=6we2OldVPvVadSAuri11PmmRgzoZN9u8IJEueSg3dRI=;
+	s=k20260515; t=1798182904;
+	bh=B5XRZ+YPDUd4K4s3h/AxhDCWe11iTYR0vqAmANdT8lc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=XiR/sLRh3XA4Ldocav8Yt1SAy/v0PflktHHnbz1jihyp5s1FnY0jmjIBvuUsa3HIN
-	 KaYwh/27PxWh8IkiUItzbSm3tV5/4KZi79XRB7J0eyOvAeG0k6kjiXBr7qzVvupH0F
-	 oUnwEIoe4VpDrFj9bdHGVJfs1FL5r4NaNnMmvl10TId/03p1mHjYgUKijH9GVapf5O
-	 x3DbK7I57bNN40mIQvb57M1rc6ovksSMEiTn1XVWfWgWUPwFNlWvGldOQCFzHA3z/y
-	 AcmMcsLE8FSRdU4jqzi8TFtjZEO2lrC9JOjniA7IGzf0tL73+yCHhMoPsjn1iWHHjx
-	 lw5GtBFVu4xOQ==
+	b=B7094y0F3EzMNMkNICMwL8mvgppEHJyE1Docc3FT+gfQOe7+kbRDOQStoDIvObEit
+	 0kpxMtEOf3cspTMCsyM8qUsCOYaOG60wsJOgl7wlViYdKyfjRR8yngbFEVO0I4FqiQ
+	 OaqRnvo1muaYYK2x7XaO4r8sbh2M8NpKVqllCq/Egf584k1MUK9tsw0GL6cPEqeD8w
+	 3kwa4a5QeaqDWYqy83nXJkRW61aAEI3GzSt+sROplRTXO4zlvlGJYWD0jnMGCMFYZT
+	 o1mD+2RZ7PtRpp/ZHhvbcu4JrTzAzl3SXFGR4o38SuVBsanL0/VU0FfLgmczMWO/wJ
+	 IEx6RrrPs7DOg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 27558578A3;
-	Fri, 25 Dec 2026 07:15:04 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 679C157895;
+	Fri, 25 Dec 2026 07:15:03 +0000 (UTC)
 From: Alexandre Hamamdjian via B4 Relay <devnull+azkali.limited.gmail.com@kernel.org>
-Date: Fri, 25 Dec 2026 14:15:04 +0700
-Subject: [PATCH v3 4/4] ARM: tegra: roth: Add simple-framebuffer node
+Date: Fri, 25 Dec 2026 14:15:01 +0700
+Subject: [PATCH v3 1/4] dt-bindings: display: panel: Document LG
+ LH500WX1-SD03 properly
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-lg-lh500wx1-panel-v3-4-bba2e4f7432e@gmail.com>
+Message-Id: <20261225-lg-lh500wx1-panel-v3-1-bba2e4f7432e@gmail.com>
 References: <20261225-lg-lh500wx1-panel-v3-0-bba2e4f7432e@gmail.com>
 In-Reply-To: <20261225-lg-lh500wx1-panel-v3-0-bba2e4f7432e@gmail.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -100,79 +101,122 @@ Cc: Svyatoslav Ryhel <clamor95@gmail.com>,
  =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
  dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-tegra@vger.kernel.org, 
- Alexandre Hamamdjian <azkali.limited@gmail.com>
+ Alexandre Hamamdjian <azkali.limited@gmail.com>, 
+ Conor Dooley <conor.dooley@microchip.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798182901; l=1769;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798182901; l=2983;
  i=azkali.limited@gmail.com; s=20260510; h=from:subject:message-id;
- bh=fdogzlE4aKIRLbmlm5o8W+yX8kmlUY7GFwrp2pnDqKg=;
- b=XX1S+9RWr3Jc0ip6AUVo90xAOkesZSlbPlcFb922iMOwAH8KxkLQALoz9yJVlKvGOpY1CNq88
- beEOW9VCL/rANgHWlebJs7TUZenPAYVgsZP3Y07devLkHwEsUc1Anzr
+ bh=3ZMJlp+F1DkxQ1MYOxkIzGJhKOQguBKqHq+0OFwRHeI=;
+ b=KfzFZFbTtiyEjf8Y08Yq/cwKepautFPdmxoPQLZujH7E7qeHdOC+keRdiOXql6CRWr5z5AJo2
+ +7MtOiiQ9CgBYG9cJ2Xg/vJYMrQhlS6HY2KK1cLQYarSTZwFqOOxkw8
 X-Developer-Key: i=azkali.limited@gmail.com; a=ed25519;
  pk=I0Z0IdCdQJqNGX+FQUnXhrHg950u3cM6Xzz3YT6JOyQ=
 X-Endpoint-Received: by B4 Relay for azkali.limited@gmail.com/20260510 with
  auth_id=774
 X-Original-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
 Reply-To: azkali.limited@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
 From: Alexandre Hamamdjian <azkali.limited@gmail.com>
 
-Describe the bootloader-initialized 720x1280 a8r8g8b8 framebuffer at
-0xace23000 via a page-aligned (3600 KiB) no-map reserved-memory region,
-along with its display clocks, power domain, and panel supplies so
-simpledrm can keep the display active until tegra-drm takes over.
+The LG LH500WX1-SD03 is documented as a simple DSI panel, but it needs
+an init sequence, a reset line and two supplies. Give it its own schema.
 
+power-supply becomes vdd-supply (2.8 V) and vcc-supply (1.8 V). The
+only user is the NVIDIA SHIELD Portable, updated in this series.
+
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
 Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
 ---
- arch/arm/boot/dts/nvidia/tegra114-roth.dts | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
+ .../bindings/display/panel/lg,lh500wx1-sd03.yaml   | 66 ++++++++++++++++++++++
+ .../bindings/display/panel/panel-simple-dsi.yaml   |  2 -
+ 2 files changed, 66 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm/boot/dts/nvidia/tegra114-roth.dts b/arch/arm/boot/dts/nvidia/tegra114-roth.dts
-index dcae5bc66911..e936a2782dfa 100644
---- a/arch/arm/boot/dts/nvidia/tegra114-roth.dts
-+++ b/arch/arm/boot/dts/nvidia/tegra114-roth.dts
-@@ -14,6 +14,23 @@ chosen {
- 		/* SHIELD's bootloader will place initrd at this address */
- 		linux,initrd-start = <0x82000000>;
- 		linux,initrd-end = <0x82800000>;
+diff --git a/Documentation/devicetree/bindings/display/panel/lg,lh500wx1-sd03.yaml b/Documentation/devicetree/bindings/display/panel/lg,lh500wx1-sd03.yaml
+new file mode 100644
+index 000000000000..ab56fbab6366
+--- /dev/null
++++ b/Documentation/devicetree/bindings/display/panel/lg,lh500wx1-sd03.yaml
+@@ -0,0 +1,66 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/display/panel/lg,lh500wx1-sd03.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+		framebuffer {
-+			compatible = "simple-framebuffer";
-+			memory-region = <&framebuffer_reserved>;
-+			width = <720>;
-+			height = <1280>;
-+			stride = <(720 * 4)>;
-+			format = "a8r8g8b8";
-+			clocks = <&tegra_car TEGRA114_CLK_DISP1>,
-+				 <&tegra_car TEGRA114_CLK_DSIA>,
-+				 <&tegra_car TEGRA114_CLK_DSIALP>,
-+				 <&tegra_car TEGRA114_CLK_PLL_D_OUT0>;
-+			power-domains = <&pd_core>;
-+			vcc-supply = <&vdd_lcd>;
-+			vdd-supply = <&vdd_2v8_display>;
-+			display = <&dsia>;
-+		};
- 	};
- 
- 	aliases {
-@@ -33,6 +50,17 @@ memory@80000000 {
- 		reg = <0x80000000 0x79600000>;
- 	};
- 
-+	reserved-memory {
-+		#address-cells = <1>;
-+		#size-cells = <1>;
-+		ranges;
++title: LG Corporation 5" HD TFT LCD panel
 +
-+		framebuffer_reserved: framebuffer@ace23000 {
-+			reg = <0xace23000 (720 * 1280 * 4)>;
-+			no-map;
-+		};
-+	};
++maintainers:
++  - Alexandre Hamamdjian <azkali.limited@gmail.com>
 +
- 	host1x@50000000 {
- 		dsi@54300000 {
- 			status = "okay";
++allOf:
++  - $ref: panel-common.yaml#
++
++properties:
++  compatible:
++    items:
++      - const: lg,lh500wx1-sd03
++
++  reg:
++    maxItems: 1
++
++  vdd-supply:
++    description: 2.8 V analog supply
++
++  vcc-supply:
++    description: 1.8 V logic supply
++
++  backlight: true
++  port: true
++
++  reset-gpios: true
++
++required:
++  - compatible
++  - vdd-supply
++  - vcc-supply
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++
++    dsi {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        panel@0 {
++            compatible = "lg,lh500wx1-sd03";
++            reg = <0>;
++
++            vdd-supply = <&vdd_2v8_lcd>;
++            vcc-supply = <&vcc_1v8_lcd>;
++
++            backlight = <&backlight>;
++            reset-gpios = <&gpio 59 GPIO_ACTIVE_LOW>;
++
++            port {
++                endpoint {
++                    remote-endpoint = <&dsi0_out>;
++                };
++            };
++        };
++    };
++...
+diff --git a/Documentation/devicetree/bindings/display/panel/panel-simple-dsi.yaml b/Documentation/devicetree/bindings/display/panel/panel-simple-dsi.yaml
+index ae191bca494a..9e70fc990822 100644
+--- a/Documentation/devicetree/bindings/display/panel/panel-simple-dsi.yaml
++++ b/Documentation/devicetree/bindings/display/panel/panel-simple-dsi.yaml
+@@ -45,8 +45,6 @@ properties:
+       - khadas,ts050v2
+         # LG ACX467AKM-7 4.95" 1080×1920 LCD Panel
+       - lg,acx467akm-7
+-        # LG Corporation 5" HD TFT LCD panel
+-      - lg,lh500wx1-sd03
+         # Lincoln LCD197 5" 1080x1920 LCD panel
+       - lincolntech,lcd197
+         # Novatek NT37700F 1080x2160 AMOLED panel
 
 -- 
 2.56.1
