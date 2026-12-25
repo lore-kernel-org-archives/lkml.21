@@ -1,73 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.38.221.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798228140;
-	b=Pgw7HrsUyGtVPYyFlDnxU4FPIveVNCM+x1HIsqkOCaeJZhm3s/o83b1GnTtOlM1xFTHE
-	 aWRtJdvN0k908EgIrtxKi4m2aMnhOpmJpcxoFfzgnB+JwUHkM24odjqZCwVEo+8RR2KuA
-	 HOBHQqu0ODxH6pxL5H57FPdQpCWLe3AKTH30l3aXZWKXa8vzVOY2FT8mGHS9tBA8Fsi5N
-	 Yqi1RIJO4iGOV6JDbF67a3j6NCuM/h/G3zhR4pYRKLGdYKDBbX4VloFKVShqd1GmICs26
-	 AO2/5HDfhtlNN/gMaP/buB1gQN4WiWJRe9ZIdG04vEw8PA+Zl7H9GNJFeXpXdaCeS6w==
+	t=1798228168;
+	b=3gEXaqXYGHocvPcoz56008MLTVHGSIOUXc8UVZ/Tdq1sLuSbhrWJECMm4A+lw/rrIYSJ
+	 Ga+HzIVm3beVpkbSc6iSb2VbVuWiZX2m1/6KhKnYH8EKVXOhIFFNECyypAmTebsAe2vU6
+	 QQw1TLgXq+pqnC2/WqMh2ycfTU+q9eN/wbb+Mn00m45QwG1tPEwfwaOcBv42Gk/4wV17R
+	 sCTW4alH3tY+ek6yNcF6BbQgzMRFieIG80vaOypu/h7ZwyiBRFs9Lv11w2AhONL9cv48/
+	 P/f2IDWRjjNdPyz2/Pdvv/LAFr5c3z765tlljWC3yLBuiCmYxNXTOxHnxw+sCJIb6Vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798228140;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=QDA6iHj7Nv2sW1cuqnp28jlgE9whNS6H1NxUYE0rYVw=;
-	b=0N8F9NvZZzb4/oso3oHUsqNet1i5+mH082R7COz4Zm4ohanM2w2Lhc/a9kxcL15Q1mW4
-	 Y/hFUSHddwPiOHu2yLmQPiS5mZGWT4zvC8sJpmSH/sgrjcYQ52xM25+1PQjpHzQfxGj93
-	 hbzpZjGK3X5+PtedXBVcxnsZ6S9YTkv/jZQONhOA/wEsNVlt5cslN4cRqvBM3cN9EUSj/
-	 cFXCsNU/GWLKam797poA1kBbnahoxyVyH0/D33V9XlGRzFwQPMdKpiPh4vC6S2AFc7Dms
-	 umzz0r1pn62tpYz8zQv89KqhuwEtd5MVp3+F8rHh6oHHisKWBGhr2vc6BDcqmyCEh8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798228168;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Cc:Cc:Cc:Cc:Cc:Cc:
+	 Subject:Date:Message-Id:In-Reply-To:References:MIME-Version:
+	 Content-Type;
+	bh=zi3UKPl66TXQFdT2QLn63XFz5QPuszBn+W/5hQ9NHlg=;
+	b=M3Eq4vJBnPeQUav7WeNjSR68kScwOpHL4BdJBSetfNL85W995SfTqMj02V/TxUvCKEHP
+	 fUcio2SCsgpAm7IHq6hgdxBRoaKKCdamjoSgn7JjoBXzdUC24MYF/GgmKTeuzgV4p2TP3
+	 7bgMUCZlSM2r70l1Q5sa8rH4FDomTGG3nUuD+A8DmK0bkHkhQpqJ4fgen67Exi+qjwX+k
+	 hTtjHayI8dgzY4SRDhObuVyOdWxmFsVr/WNA1AxanuYz8SYrq8Iowmxo/T1U3eBxp6/Iy
+	 zu4ov/q/Nwuabd4aTXYFdB0Gf/11/vJgt/mQGVPUQIHUbbG1v+xhJMdWMzyIrzwLX1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ux4cpD0g;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=loljews.com;
+	spf=pass smtp.mailfrom=loljews.com;
+	dkim=pass header.d=loljews.com header.i=@loljews.com header.a=rsa-sha256 header.s=mail header.b=j2VVqA8N;
+	arc=none smtp.remote-ip=54.38.221.178
+Received: from mnc015mcc432.ss7-reroute.local (hss.epc.mnc015.mcc432.3gppnetwork.pp.ua [54.38.221.178])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE59F606A323;
-	Fri, 25 Dec 2026 19:49:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AD31606A31F;
+	Fri, 25 Dec 2026 19:49:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AD31606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=loljews.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loljews.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ux4cpD0g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C05581F000DA;
-	Fri, 25 Dec 2026 19:48:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798228140;
-	bh=QDA6iHj7Nv2sW1cuqnp28jlgE9whNS6H1NxUYE0rYVw=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=Ux4cpD0g9ZVDM6gNW7Jbq5uEauUrG9T5fmngZKDPHBXMMe110Rvkzm+yN4Cx4MguL
-	 RO69D3EFrecFlfKXLPPaIfYzXTt+Cq5kxRekntbOiITJvGagnjU1nR36tb8Qz915QK
-	 yawy6jULzCJAXaBkn95Bfv7HBM6ryypfUoblxJP6QsFhMmPXQLZhUjV7yRlyVlfK9x
-	 AYzRcffmeVIGZP02ihlr3JRNxnwBUXJ34G5iguMOiyOP77BlhnnvkVt5CS5InKdRHk
-	 n6+N3MT+/97HQUwh6r8FFhHq2AVASwNursWW+uAlNcJg7+8q8sAeGJfQynLeEKq/wI
-	 E1Wu6wtVXMsAg==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 01208F40066;
-	Fri, 25 Dec 2026 14:48:58 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Fri, 25 Dec 2026 14:48:59 -0500
-X-ME-Sender: <xms:qsgua2xU1LUp2HnIzp8vOvwenFl9Ghh313WMR5YrR-3ezrmvsVbj8Q>
-    <xme:qsgua9HNX4ZoH-wBduoMawRx5m0boyugDKJTWhKN2fJQpeowOYmOkyaOrIyHrAT4b
-    nflxwbGmzrDhLX9Wj4UFE-llmK_G346NsYi0XnGEOiAOV1Px2y2U3I>
-X-ME-Proxy-Cause: dmFkZTEYsA2N1ZXRnF4IcoFpCz6gXS0COchAn8n6cHW7LGsK6RVird+zzx3GRatPRklTOH
-    XFC5+CzAsZa+3PLQtdwhgePLSK+LLMH0V3+yjdN/9x+cOaCG/hweYXApNVPa0u2l1Q8YXA
-    Ieclms2fPrkTRbE3JgyIWgntbT64L+D5mr8CmUb8JDnEbEf/SoWhgrSKDGyiHIW2Lb8S66
-    SlFPJCZxmughBYpr489kF+Wjnv8QRG/BvtKwTb6GTUZhwyW/qcD+61WlXyptrKJZE2Elnp
-    6aAX6IMXP473ozFC0JEVsvtn/sLmfnXjr8vQX9mirzl0Vpv/r6eklk8mPm83Us88Rz25AF
-    GZC5nRtiwXGan/x0xC4XdKP5ByXvMwcHjmWMAvjva1yAsO1AWJZwP0+G3yzbwPk+Gh2t8y
-    WB76NGzSSFnxlo0Zk8uP3CTt9/idRlTG5KnRyjEz7XIVJT2MoXkI0RF8KqInx3zCW5okvV
-    pEaYqsTzv7qru5Bb67ww/SYYdTmP5W/ManJetpZLEHIJI8PQXGf5hyMQcTU5kg6ScebheG
-    GcCwhlpjYKN8DvQ1+JT1q5DQbPNEdI5iFPKxwMYodwiifaLU6lEIXp7PawsGzKGXaFNkSG
-    ihMqF5EVU1VQTzAYVYJkd0dk8D1QARvkTzkasLni6IoI4/dXJQsNVGBklhIw
-X-ME-Proxy: <xmx:qsgua8IxliZ2F_tOV9SNXXKLU_i780XHNNeOg8jsMWCbCGjcq1_kDg>
-    <xmx:qsgua7u6nReKCDxJ5pEJMJAcqEkQ-BGksDmgW_h4U3_aryUltdGPFg>
-    <xmx:qsguaxAXzPQbXdj6Zya3u8uA26ElhRZ_-ZP3tZchq1Fip_3847sv9w>
-    <xmx:qsgua76xPvs6E46KAXbjIlHSx4EkyW04fUcWFpM4UWAlOQD26IWOzg>
-    <xmx:qsguaxDzRS-4s08sGhsKEqpOur-TMwC36k1TcDum35AlDTF_zIpVfdc0>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id CE883780712; Fri, 25 Dec 2026 14:48:58 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=loljews.com header.i=@loljews.com header.a=rsa-sha256 header.s=mail header.b=j2VVqA8N
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=loljews.com; s=mail;
+	t=1798228156; bh=zi3UKPl66TXQFdT2QLn63XFz5QPuszBn+W/5hQ9NHlg=;
+	h=From:To:Cc:Cc:Cc:Cc:Cc:Cc:Cc:Subject:Date:In-Reply-To:References;
+	b=j2VVqA8N3/HyCitBty+p8UNFKfvmgmZbrMjNKkScJo05wlbtFDhzdeD7MxsbHSi3J
+	 KFq3//KJyIXjFuRERkFfaJGRCfh4EUoRwsU1AFINFEwHnGpSVXuJbyB42QvzyDH6Wl
+	 acdspSJs8AiveW3Bw6u0XDtwinTN0y1p+NoV+FWTv2mwOmMyhpTghHIgFxlII+IXjH
+	 8WBN0NfxlcJvlSds0agRYCJYrjpga8vu4ss3o82/uHhqcs51eShBmtM5Z17wW5+r4O
+	 N2XEq1TibNA/xRC93+mYkAMGwboRFELFND6NFRRFoIwkk2+2bMeYYh5Aq1og1ACZLa
+	 jeSAK78UwpC5w==
+Received: from loljews.com (localhost [127.0.0.1])
+	by postfix (Postfix) with ESMTP id 8696727A0E99;
+	Fri, 25 Dec 2026 21:49:16 +0200 (EET)
+From: Sandeep Haemoon <sandeeph@loljews.com>
+To: Frank Wunderlich <frank-w@public-files.de>
+Cc: netdev@vger.kernel.org
+Cc: linux-mediatek@lists.infradead.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org
+Cc: Felix Fietkau <nbd@nbd.name>
+Cc: Lorenzo Bianconi <lorenzo@kernel.org>
+Cc: Daniel Golle <daniel@makrotopia.org>
+Subject: Re: [PATCH net-next v10 0/2] net: ethernet: mtk_eth_soc: 9K jumbo frame support
+Date: Fri, 25 Dec 2026 21:49:05 +0200
+Message-Id: <reply-a04396eeedc5f4c38fdba3b3aa3b210f@loljews.com>
+In-Reply-To: <5ECDAC31-D6D9-4780-8617-94C680847707@public-files.de>
+References: <patch-c389a2c7359fa031d97b153db89af4c8@loljews.com> <5ECDAC31-D6D9-4780-8617-94C680847707@public-files.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,50 +68,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AmTNEB5sg7fV
-Date: Fri, 25 Dec 2026 14:48:33 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Salvatore Bonaccorso" <carnil@debian.org>,
- "Trond Myklebust" <trondmy@kernel.org>, "Anna Schumaker" <anna@kernel.org>
-Cc: "Avi Weiss" <thnkslprpt@gmail.com>, "Jeff Layton" <jlayton@kernel.org>,
- NeilBrown <neil@brown.name>,
- "Benjamin Coddington" <bcodding@hammerspace.com>,
- "Steve Dickson" <steved@redhat.com>,
- "Linux kernel -stable discussions" <stable@vger.kernel.org>,
- "Linux kernel regressions" <regressions@lists.linux.dev>,
- linux-nfs@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Message-Id: <a4d63e3a-1e93-49e5-925f-4a3d7b2cd23c@slotpi15m67>
-In-Reply-To: <ayadDbOGggKFTKqj@eldamar.lan>
-References: <ayadDbOGggKFTKqj@eldamar.lan>
-Subject: Re: [regression] After backport of 702d55edc017 ("SUNRPC: wake poll waiters
- when an empty pipe is unlinked") to at least 6.12.y and earlier:
- "nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe" log spam
- when nfsd shutdown
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
 
-On Sat, Dec 19, 2026 at 04:04:45PM +0100, Salvatore Bonaccorso wrote:
-> This possibly could be fixed as well in nfs-utils, as per report in
-> https://lore.kernel.org/linux-nfs/18b45da6abb51186d62cc0f8fb559fe8fa2bd0d2.1795106790.git.bcodding@hammerspace.com/
-> but is at least percieved as regression from the above commit.
->
-> Should it be fixed in nfs-utils or is reporting this a regression the
-> right thing?
+Hi Frank,
 
-nfs-utils needs the fix, and reporting a kernel regression is also
-right. A kernel change made an existing nfs-utils misbehave. I count
-that as a kernel regression regardless of where the bug is.
+Thanks - this is the same point you raised on the v9 post, and the answer
+has not changed in v10: yes, an increase that needs bigger buffers is
+refused with -EBUSY while DMA is running and takes effect at the next
+open, while a decrease is applied live.  The rings are shared by every
+netdev of the controller, so the buffers cannot be swapped under a
+running NAPI.
 
-The posting of 702d55edc017 does not mention any daemon that needs the
-wakeup. Its only test is epoll_wait() on an empty pipe under QEMU. I
-think 702d55edc017 should be reverted in mainline and in the stable
-trees that picked it up.
+The fix you point at is the follow-up this series deliberately leaves
+out: Mihai's commit builds on Mason's netdev restart and dynamic rx
+buffer adjustment work, which are in your tree but not upstream yet.  The
+natural order is to get that machinery in first and the ring stop/start
+reallocation on top, after which the -EBUSY rule here can go away.  If
+that is still the plan on your side, I would rather coordinate than
+reimplement it.
 
-Anna, Trond, would one of you send the revert when you are back? The
-spin lasts only while nfsd is stopped, so I don't think the revert
-has to happen over the holidays.
+On the buffer footprint: agreed, it is the smaller of the two problems.
 
+One timing note: net-next is closed for the holidays, so nothing will
+move on the list before January; I will come back to this series and
+the follow-up next year.
 
--- 
-Chuck Lever
+regards
+Sandeep
+
