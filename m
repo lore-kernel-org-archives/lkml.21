@@ -1,93 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798227477;
-	b=JOxlGU5TfXuy4DSumfAmNZGCsGJxYuOa42LCa/AUtrNEFJoTlDpaIFXmKLtLRDtrmQQh
-	 P3ZmT2XKH2nnzFRjXl72y1ghkMCd9QD/ExeIw2dsdKPuUeDh9vc0y+naL/sI9Q+uDk4j5
-	 ftQV6T2l63L03tNOKN0p8S+QN998x8vWWEDsp9DUNIxWajMLkvQfytpZbFuJAN+B7oeBD
-	 duMDkmVWRc//tK7k9f8jD1v2v0YVPNyUsu/G49qPURMS3qwXpcu744Z1JHha87O6wBmrg
-	 /3MLkW5JriYlym+SUhROphFCTVY5QtgnAhXLN+B+cDwReDXceIum3pt3gpjyVibUsEw==
+	t=1798228055;
+	b=OVMOr+9NqLTfqpSZxTtYOooKfuJfIUF/1zKaU1w7lh/jeC7RfdbtkTAqG3QzruOp+d7y
+	 S6Tr/vtCMZiMsiyarH9/TKKavrFl+1a0Ix2pRN466w2xXkY+/+kRn5ubzAExh+4OKLt87
+	 ibdCvpRQi2sGWNyXr/Ibn3X1r5ZzTbz6tpTaiaeOh+RzeeZ6A2Zk8pFvwSy4qABcd36q7
+	 iksvpCYKOAxhwZdWhUiMznH/G6eVbAaWO0zDreBqc5IF5dSKcpfG8og6mZXSqbiDH+e8O
+	 UBYdUESFioXIT+oe3i/rHNH2q5JvamMXhWwz4pMoAr85A/x4XHUlNEhKyRQF6CeaW4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798227477;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=E+GGnAYzfXh2Au9Vo2tIsNWjGzqR+0icZN81fQymbno=;
-	b=4vr47k9h1gBX1iz7Sz3fBL2LNdsGu/GC5nX5LVQeTWlPPyXbTs9oQ6u+DwP+JKBP/q9x
-	 wsogPpqIZNQwVMANm7sgOFmXa7lUBPUTl8nwSlskBTi4ksqh063ckA1r3KeRj+4OaZbZf
-	 4BFcCHcIkQmrYO6K6ClBKcn1hZYGmgEFRKDkHtV4BDTf6hYJBlqVbF9+7LDOaNmtaGyOZ
-	 Uyfflrgn0GL2Xbqvja3eKdDwWJWJZ+GXNrJdKPC+u0zx9QzaKMv8RPOIiTGArgSIwJzdv
-	 G3hDNoyNIi+GDX5mQQXqAxUuZeKlgf+zyv7peGz1Z3amz3gosxLOpUJx6Z50z8ygMGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798228055;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=vbgXQy1yiEQJkmO2C3eAO8gLgL0ErX94m25huAkK4sI=;
+	b=WmOSEmrSDU8xB1L/sMYH4jQwtTAMMLuh1wdVrh6ihOVvNgSg6qX2cqkNe8f50Vf+v1iY
+	 tz2FMH6zuhFrrZjhADwYssjma1bcPlrBWSsE9pdGolDryjgAWQt3V8fzhSQYs2r5vtJUE
+	 RM/GdoNVtSbwvFMpaL5xYaVWmjVVV7ac/HWwjBI/s1JS066kAzXkiXIW9rytTTkqaA0Fh
+	 uxgBRELCm+T/tjOQY/WyKPGwaiVFoGtqADW1VyMw2+qYc+kCEHcHfrmV8L7cxrM0c16Qm
+	 6zRI5vPlVGa8QNIqE/j1qkIgxhP04hAL+MSSGnYXfIXj0TLzmHeo3ETr633KshymlGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TVTZNuhe;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=Y4l1JZVn;
+	arc=none smtp.remote-ip=192.134.164.83
+Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F008606A31F
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 19:37:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F008606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2443606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 19:47:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2443606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TVTZNuhe
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso29233605e9.1
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 11:37:56 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=Y4l1JZVn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798227475; x=1798832275; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=E+GGnAYzfXh2Au9Vo2tIsNWjGzqR+0icZN81fQymbno=;
-        b=TVTZNuhe4lWBxBKhcScy6UVBeRVmblGGPQ/CXAgEa2w2EqRTrmnjXuPt8VZsYOG7tJ
-         iVXn6vNiI7cyHoXZhOYQ9Caj4lOh+8jfo4PwcJlQYH4W/B/6qTpKJNju2IX27l/S0r3T
-         26dNrsp+Cge6nEI0931+ZSC8Yz45l73fAisQ5Slu7vbysyKkaciUvCa2Tz+FqgcOvT9p
-         GsN+Skmru1CFqTEZGKYFMIBcSgHrfBuP9vAP19tPVmMBvXBP5HXLdqztsLjzSoWzorYh
-         HcJ5ILsUquQkAHMWDQNZrqbPT+zolO7Y6aerOCw3GQOnObyCAqHJ0I6ccIz9hjQg85GL
-         ARGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798227475; x=1798832275;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=E+GGnAYzfXh2Au9Vo2tIsNWjGzqR+0icZN81fQymbno=;
-        b=WYhjyBEYdQ+cNUYmvPleEMdlXbOkGf7CpwnOAS/zlUgO03ZVGre7v5x+kMrRM/HWvP
-         6kzvfoZBIYV0RU05aNXL0vzpOZtl6OeSsY3ZDtzUg07SiL/QykvMnSOt50a5kFGdG0MO
-         sNDqxqcXpqKRpRIGgbzIMDSktiPHc9Oi0JDjEP1oPfmWbXqoL847i/fLyi0wCKU/ewFv
-         HW5baRyOpFQshV4Qpw5m+R3+sgQ07KKijL4OLHtuHvdp6Gna36aJ2OdJdzVSPsReh7d8
-         AC5kCXB63oVMGYb14iKw/0gQx3ExiXUlKmpQYJSaTsgzIW6PbnON9MFaSqaefPq4OgAi
-         wP/Q==
-X-Forwarded-Encrypted: i=1; AL+hErGpYjIISGmNMg3fwPD3tvyzAWkge5t8ZQOI/BCP+vZnCg8yEWEEfXg+ym6v5Gm/YivyJd1IdHIBCz1XDSk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF4Si1T2P5qZwad9iUPbiftURLjYR+/ddOBfhYrnF7g4DdELWHo
-	NBayS8UCNr5TS7bHi5CpE0FTuZl6NB8E/JoisL6DxPCxV8ejitnq9sNZ
-X-Gm-Gg: AZFdTZeuCHZYId1SDRWI6s2paaQUA/eiG4vdfj9+gLbBpBBW2OT1KaNuM6UCDs/Wi/r
-	0A11Xm35/Vbb5Fn+ulNWoIlX+UQBxRbaPQPEFGt/IZ1vEr6KbAStAsojPxpg24i9+90Aa3Ryumx
-	Bhr+w5i/RtSfdGg8sMVAlCYKoRKGu3L38pjt1EMn2vIGVxpFWMCWFmsXb7gWRPaB0CvR08ZuTyt
-	bDlZySKruiV8o0AEvE218LjJvKQXvLxelLkdDeijzC6wJN79eHm+KHPhcLCYH+1SoWt46MYoy3N
-	1tJkGVNB9WWtHjdvutlDIUiVNjs6gH6U4Awd9q50ORV7vFTBo9YSguzZBdNig4TCOv/N+EKhkEo
-	ef9WIqHJijA/Q5Ayt4cHdXWu0wg8oVooOCZjXGdJ0mtE9gh2N1fM4bJEdkx8MUi+D9xbClGod9N
-	BzC9OFg5gmIibWHjIv+0YLW0/WV6HVO021wOT16GYgiVeVEsUL1XM/xJfs5OnxrfU6Ic1VBXyDw
-	g577XZ4CvEUBSnKf1jgaauoRHAKaNB2z4OVrWZUelxlgYpJbiMBcoMU6G0SWmt/O6y4O929cWOS
-	JKiGa1G1CCo6dxMsJcxQyarve8x3X4WYd8piNTwcC7KIKdGoLQ==
-X-Received: by 2002:a05:600c:c16e:b0:4bb:5345:606b with SMTP id 5b1f17b1804b1-4bdcf8e49f4mr206268505e9.31.1798227475628;
-        Fri, 25 Dec 2026 11:37:55 -0800 (PST)
-Received: from TPE16G3.. ([37.142.146.205])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f74adsm507428275e9.14.2026.12.25.11.37.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 11:37:55 -0800 (PST)
-From: Vladislav Perepelichnyi <9884070144v@gmail.com>
-To: Stafford Horne <shorne@gmail.com>
-Cc: Jonas Bonn <jonas@southpole.se>,
-	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
-	linux-openrisc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Vladislav Perepelichnyi <9884070144v@gmail.com>
-Subject: [PATCH] openrisc: Add pgprot_noncached()
-Date: Fri, 25 Dec 2026 21:37:11 +0200
-Message-ID: <20261225193711.278470-1-9884070144v@gmail.com>
-X-Mailer: git-send-email 2.43.0
+  d=inria.fr; s=dc;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=vbgXQy1yiEQJkmO2C3eAO8gLgL0ErX94m25huAkK4sI=;
+  b=Y4l1JZVnXEn2VAJbLS7Jilty1o3Nd3iI3bAD4gWD7rROy7PMMLCwSzKF
+   CUSZ6s73IRCpN3oO0cF2Tp3JTKHlIHvBrCWPiGRzG+AoBp7zC2pYHzYmW
+   cSkdq1A+TnDoBc/txCTPhgzZ9ltFbuzlt1s8djK0bOGtiBWmC2hoKMO8k
+   I=;
+X-CSE-ConnectionGUID: ZtpmIFHwThGrO6vVTNV+gQ==
+X-CSE-MsgGUID: e1z5soPGQTOFyVBrBUGIzw==
+Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,127,1794870000"; 
+   d="scan'208";a="311932124"
+Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
+  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 20:47:25 +0100
+Date: Fri, 25 Dec 2026 20:47:24 +0100 (CET)
+From: Julia Lawall <julia.lawall@inria.fr>
+To: Jack Yu <jack.yu@realtek.com>
+cc: Mark Brown <broonie@kernel.org>, linux-kernel@vger.kernel.org, 
+    oe-kbuild-all@lists.linux.de
+Subject: sound/soc/codecs/rt1320-sdw.c:2612:2-32: opportunity for str_yes_no((
+ c5c3 == 0xf2 && c5c8 == 0x03 )) (fwd)
+Message-ID: <c12cc8ef-7bc0-9c1e-76f9-b64f8d5a3e4@inria.fr>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,51 +64,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
 
-Currently, when a user-space process maps physical MMIO memory into
-its virtual address space (for example, via mmap() on /dev/mem),
-the device page ends up being cached because OpenRISC does not define
-pgprot_noncached() in asm/pgtable.h and falls back to the no-op in
-include/linux/pgtable.h. This bug was reproduced on a Sipeed Tang
-Mega 138K Pro FPGA board using LiteX and a mor1kx processor, with
-the issue confirmed through timing measurements.
 
-Define pgprot_noncached() in arch/openrisc/include/asm/pgtable.h to
-set _PAGE_CI (disable caching) and clear _PAGE_WBC (write-back cache)
-and _PAGE_WOM (weakly ordered memory). The fix was verified on the
-same board and confirmed to work correctly.
 
-Fixes: 61e85e367535 ("OpenRISC: Memory management")
-Signed-off-by: Vladislav Perepelichnyi <9884070144v@gmail.com>
----
- arch/openrisc/include/asm/pgtable.h | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+---------- Forwarded message ----------
+Date: Fri, 25 Dec 2026 18:31:24 +0100
+From: kernel test robot <lkp@intel.com>
+To: oe-kbuild@lists.linux.dev
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: sound/soc/codecs/rt1320-sdw.c:2612:2-32: opportunity for str_yes_no((
+    c5c3 == 0xf2 && c5c8 == 0x03 ))
 
-diff --git a/arch/openrisc/include/asm/pgtable.h b/arch/openrisc/include/asm/pgtable.h
-index 7fceed641610..e862310c3e57 100644
---- a/arch/openrisc/include/asm/pgtable.h
-+++ b/arch/openrisc/include/asm/pgtable.h
-@@ -335,6 +335,17 @@ static inline unsigned long pmd_page_vaddr(pmd_t pmd)
- #define pte_pfn(x)		((unsigned long)(((x).pte)) >> PAGE_SHIFT)
- #define pfn_pte(pfn, prot)  __pte((((pfn) << PAGE_SHIFT)) | pgprot_val(prot))
- 
-+static inline pgprot_t pgprot_noncached(pgprot_t _prot)
-+{
-+	unsigned long prot = pgprot_val(_prot);
-+
-+	prot = (prot & ~(_PAGE_WBC | _PAGE_WOM)) | _PAGE_CI;
-+
-+	return __pgprot(prot);
-+}
-+
-+#define pgprot_noncached pgprot_noncached
-+
- extern pgd_t swapper_pg_dir[PTRS_PER_PGD]; /* defined in head.S */
- 
- struct vm_area_struct;
+BCC: lkp@intel.com
+CC: oe-kbuild-all@lists.linux.dev
+CC: linux-kernel@vger.kernel.org
+TO: Jack Yu <jack.yu@realtek.com>
+CC: Mark Brown <broonie@kernel.org>
 
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+commit: 3f7c5730351a8c7312c09fc56796e56540018ca6 ASoC: rt1320-sdw: use ACPI SDCA init table on MSI MS-2631
+date:   2 weeks ago
+:::::: branch date: 24 hours ago
+:::::: commit date: 2 weeks ago
+config: loongarch-randconfig-r2100-20261225 (https://download.01.org/0day-ci/archive/20261225/20261225182909.Q4KmW7qb-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 3f7c5730351a ("ASoC: rt1320-sdw: use ACPI SDCA init table on MSI MS-2631")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20261225182909.Q4KmW7qb-lkp@intel.com/
+
+cocci warnings: (new ones prefixed by >>)
+>> sound/soc/codecs/rt1320-sdw.c:2612:2-32: opportunity for str_yes_no(( c5c3 == 0xf2 && c5c8 == 0x03 ))
+
+vim +2612 sound/soc/codecs/rt1320-sdw.c
+
+3f7c5730351a8c7 Jack Yu 2026-12-03  2602
+3f7c5730351a8c7 Jack Yu 2026-12-03  2603  static void rt1320_dump_bypass_state(struct rt1320_sdw_priv *rt1320)
+3f7c5730351a8c7 Jack Yu 2026-12-03  2604  {
+3f7c5730351a8c7 Jack Yu 2026-12-03  2605  	unsigned int c5c3 = 0, c5c8 = 0;
+3f7c5730351a8c7 Jack Yu 2026-12-03  2606
+3f7c5730351a8c7 Jack Yu 2026-12-03  2607  	regmap_read(rt1320->regmap, 0xc5c3, &c5c3);
+3f7c5730351a8c7 Jack Yu 2026-12-03  2608  	regmap_read(rt1320->regmap, 0xc5c8, &c5c8);
+3f7c5730351a8c7 Jack Yu 2026-12-03  2609
+3f7c5730351a8c7 Jack Yu 2026-12-03  2610  	dev_dbg(&rt1320->sdw_slave->dev, "%s: c5c3=0x%02x c5c8=0x%02x, DSP bypass: %s\n",
+3f7c5730351a8c7 Jack Yu 2026-12-03  2611  		__func__, c5c3, c5c8,
+3f7c5730351a8c7 Jack Yu 2026-12-03 @2612  		(c5c3 == 0xf2 && c5c8 == 0x03) ? "yes" : "no");
+3f7c5730351a8c7 Jack Yu 2026-12-03  2613  }
+3f7c5730351a8c7 Jack Yu 2026-12-03  2614
+
 -- 
-2.43.0
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
