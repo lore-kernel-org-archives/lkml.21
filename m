@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798241398;
-	b=uhW0eeTPTpuyJHPHcmPsWanLHJ9wi1HiSIX3MJBa+2gJmg+vqJlhwGXmPbcMRD7g+w6b
-	 Z12RIAMWWNQWWH3F3D9P8t+fZ3NvLqenPdEYcuIioNjnp6m7JCSufJHMNYtowG5DkYWEz
-	 6A8oDNC61lMxQwkITbgubKcqq86u8k0W+86x+C1Hf8cKJyY/v6Co5Bzho0yjFb3bpvwho
-	 1T+cNhnq0Gm9uT37PDaNoSRvV/TogLZL6/LVvzIZmr5MhE0KTVXvFP2Dct2HGXRc7GBal
-	 CYByzYg8f0cIIM7RIVfzIsv9dUNMGFuH/gYhqIx3WvjxpFD/gVfIRhPPmGfI43Kv40g==
+	t=1798241498;
+	b=mgb/J501znKxEAKIsQorXqxxUdG8GTl9zrQF07TucVVjirsfYTKFREUpzKELwxOiHWmO
+	 XpFYXRpsk8Kr2lqE/90aen5QzaKZun9hXaFuY6Ouh4v0pRyf0pKoL9CKH0Wpg+1NOYgQ4
+	 5gwNRkGNZp/nfD5nKbmTPZnRYRAArbCv1Udhhw6GG5FhRV3uv7+plFHoPeEdyx/7N9OYM
+	 P8XfrSDYhyDrKsOrz7gfzu1gRpj1r/sW7X3iUjwv12r5NPmvEZjnLkooOgr4aSemq1kOY
+	 cxJQys/JDr4se9PBVBW3FXDDE/kN6QtHTmMaZ4/xPlncH+tDBD3Djc9fKqN5QuHlr8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798241398;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798241498;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=317m+G8cbtG1rrDfrT5U2VDzokxRF1uYXfsvfQzyIuo=;
-	b=fj+mmT5psN1eRRAiYAWQYVXMYeP6uQbhxD0D1GdUVDgH79NcbRwsbjuCDC1tZ/nZ+4Hs
-	 e4W244Y0NmOyQQYoIUnq4wMjiIpgJeSsx+o8cPzchvdD4rMMINB+IEXcovUo7aVQi80Hy
-	 xE/vn2dAbge+OGb8gUTUtZqUUOIfDGk+w1Ua5IMVrP+gKHszVH0SK4RVphSpUW1UTOpmu
-	 lNABK/T7Su77QwS1y8jehDQ1WgTF78A1gDvyYUvitKNFv7giSH7mLttXy85xuNiYOpOqH
-	 lbs7iYqV1HsCjLdLwbHu+suOGPBMEKIrKRGW4nkPbE9zBrUFmf3yM6eqC0azylAzJHw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=MSucLg+ToUyB+9Trip8JUcQn4Q/5xN0LRrQRnnVbyJ8=;
+	b=TElh/E/uWxQXdT1ikbA482+V+M9+4FUbKhwiyLe58KXnHHNXtJWpo+ll8wx2t5ZLBogf
+	 QIYFfgbEtHWdfwdR9Aak2E2+SDh6DQALXIiGxWVuGlp9yd17JHKIwVayD7luc14aZU9rV
+	 v0crazGnTncGIZiWCMCuPXe7kUWs2i0+QubzoCba5LkDvBAxEydWEZsuGLfmDXoyUIOq5
+	 Pbaa/hxFGcUMNXuTzWVDvCY4yZVIQ758Usgtv6soZYNZR0zG5P9xdfjFy/g8lvuJqs4O0
+	 yAzrBmK4N3EbELFvFeOu+UaxD6VlwB4TwnR/mYYugtOup11soSiBcZCd2hzMQsa7sJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mRvfq5aT;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OMgGBae4;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC69A606A32A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 23:29:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC69A606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE0BA606A31F
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 23:31:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE0BA606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mRvfq5aT
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so35011285e9.0
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 15:29:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OMgGBae4
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so26267855e9.0
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 15:31:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798241396; x=1798846196; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=317m+G8cbtG1rrDfrT5U2VDzokxRF1uYXfsvfQzyIuo=;
-        b=mRvfq5aTadkZgyRNVyS2JQj3XD2tUr0ruaAvqWaPrUzb/lMbBloCmVdiEbK3RoM+8d
-         kOf1d4CXlVQWLPIDF0P9gfmdHw7mLpzavXliBixaZFruyNzunxHP1aC8MS4uU+S0B/Uq
-         AShUYicIEF03HzDoaKU0dPMDLeca15BqHqZc7rKslBrEGNQB2IjhsLxujLZhA3IhWnaU
-         wXsOuHF99ZBKVKOnX9PHrfW+cJFEc9bxdglrPfcuM6BeHcaiHz73uIY4fok1cbI+iZsy
-         E+7IydIFXQ1LYbSqyBW6xuYlRa5O7jsPLTFNUUgoMdiYlYf6VjNtrrdgexqnQcL4Kf5V
-         c47Q==
+        d=gmail.com; s=20260707; t=1798241496; x=1798846296; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MSucLg+ToUyB+9Trip8JUcQn4Q/5xN0LRrQRnnVbyJ8=;
+        b=OMgGBae4CLzysgaU5vIkEHXh4/uQbsVjXqkPmeqCuhmWsOVoYB+WZvwuPU/AyuiOWk
+         CBSL7ndHzWoCiYt6ollInv+iJ4/1Fei0hTE1V143K1x85jc8jY0WUfSSXPDOgvz8O6UE
+         0kIuGbexKMSd7SkzJ5HnBir9vNHfu5bWO77lD8MZf6X+qmFzjBD44KCM2rkHDTIehTur
+         4kmxkcYbzB+0DAEs+LQzIHDlcMEsX9VJqsrT+ikrdWjEbr+UlvtAxlRCGyKNhLlFq8gs
+         PF2oRPiJmM10Wsvfv80YkbHVuVO7HrlWaPD4ue3ka2Cur3/B5U4zO8NlZHkUG1h2Sm6c
+         0Rwg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798241396; x=1798846196;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=317m+G8cbtG1rrDfrT5U2VDzokxRF1uYXfsvfQzyIuo=;
-        b=0XHsXXjKQlSh8qX+L7wmlOkwHyhaAvLqP7qgt+m3wHcO6c5UnN9lh95u92IrQXf2tl
-         kRU6L+fFfsomyFIvj2uE5GhQbqYXpqD5MDKD/iF6YXKgB+GyVy8588wRyc6DEXWTIsdX
-         TmfrEp1PulLq+FYJPI/fRt1RxeHzB0TbDfuPGM/ZA4tnTnuq1h3V2RSGHnaJob6iGEKB
-         VqZb+SLAXQzzqv+1OhaRUaFO+0XDZXA05GsdMF5LPZBXjbcYPPrqcGFXZ5GIV42lKoNA
-         Et2+Zvc3mPTnsKw9Bxo/m8Z5Z9yccWtMh1A7FD7Mwn5v6Ud6/2JdtdLSJNQ0o8m4iZzr
-         Pepg==
-X-Forwarded-Encrypted: i=1; AL+hErHqpKWH7Z79YjCQdRCIk99LyJIWOrhSSKzCC9BbOHHjv3dK0GKjDJH9MTRYW5Zmhl1KyrRXVrlkdYVQt9s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFYZg1uIz/kCm2hJm/F8T/1KRYvUnzeLyhHT0udzLaf73ENv/Iv
-	WfHc7P8B6EKkBBEYjIAK1e6tQ74lUc3uiNGINOfTTQrAcv+AQB/Lafs=
-X-Gm-Gg: AZFdTZcEPiKJNyQbsRDAidAj2hBK86HRzej+vCK+CTNr13xseh4i0RsrzjDZpJXabVn
-	zjPouozujmzzlecH40QRlUpVjePJYgSLDznotW3OkbpAQpFVy9C8DsQpJ93mC+O+3dADRh3oJcI
-	9Ceb4SzfTYIDmCmJz3DQqClj5fIn+uzYC/i5EmNRt2O1UyPxb9uTZNB8NUAcllI3B5XDdzTFBj8
-	W19cPg0Tt92aiw0TBF2pRwd5FbbolFzN3r+QW8Sl2ERA3gPgpbOuap1IdMxaIdc5oK0HfsTl8qA
-	V+ak6+XB9bG74BXu9GKwz/ilTRC9Vi7OGg/6utLJYLw4zZaC+CnHLS43QGO+UpmY6a96FQ3jYvH
-	NGYpjB5DXdmfQAJ+BXrgMuxNL6mB/m73aywRHbotCT1u3/YB0y/BSDtNsZ3qf2nxrhuFS5k2n6d
-	jtHIG0FmkZhe7fMyKreviUT/1pEUevgIB0pG4hXVh42p8cOlmfZpiCDqP+2pBjnetSWQ3nolSjR
-	U/hKYbtD5EqpvwbVC02RvwVnEe+bvO9ZGRJrk+NDPfjfbP0ZuJ1IV712FnkSwM/q4sWG6uBFL6U
-	/7TM9i1bn4J0+rJNOAEEmP2n+KPrSJiMDtxR2078IrTH3trLOENm+fuDChMtvFW6f6gXC7lodkw
-	OhUzR9NaMYQ4Xjpm2CQ==
-X-Received: by 2002:a05:600c:46c9:b0:4bb:5f43:23bb with SMTP id 5b1f17b1804b1-4bdcf8c5864mr199954985e9.33.1798241396435;
-        Fri, 25 Dec 2026 15:29:56 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798241496; x=1798846296;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MSucLg+ToUyB+9Trip8JUcQn4Q/5xN0LRrQRnnVbyJ8=;
+        b=04e4DTT1K+BcAhMcv+y1kSJ/PDoo2XfYKOJOUj/8J1u9cl3f1P1yWb6arr2yidL3Yn
+         SWwUJbr9cIC2tS8/INRddiwDYQfU8abrK7JSnfoL6XpM+FfL7DppSrkW+NQm0TTClYVU
+         O2NwOVufeBcXCEhFUer/Y6YhNvCodK4Cf5GGPbf+QiKswe3lj2ztCBYSmfYa2ZqIDvw2
+         vMLaAh0UOwHObTCbJzjFdVFAqFKh6IuNu5hsriGzJiULQQy1diPRvRckLHiWk3qkElp+
+         hcZR8F/NrHBaN64GHFAtM0bz2bK48aOqdmbtDd4v2k7tm5+hAsafcUkpx9QOAPNJ8DUR
+         MKsQ==
+X-Forwarded-Encrypted: i=1; AL+hErGBKnchJ+Yzh89veQ2GY3mwl6Sguti0A+1Gn4wtm8jfpRQCnUOH5HLJtpy+fR3j7nbQ4TCeo9xxJoYoDlo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHKC+oaaVpYcHtQfeK4fLt+E9fAGqmkZMquZZwUqGn57U1QtcAk
+	UMmaS3/VDpcjmhO0GzYaMKPmPYSgCkxgdmOXwj2KrPgWYbCZTW9qxY4=
+X-Gm-Gg: AZFdTZcV1vCZcwkKNgtJXUgYXii/K5JbIEAElZpAdDMZnKH6SA+4qvJLhTkGk943FSX
+	kfS9ZM6Q7Ds4p8P2ZmF2IovmYPJSO2EbqfpmA756XdzVVCiCeDihv/onEbOOI7M429N9TjdS2KE
+	pqByx4ustj2gyuAXrjWGDpln+S3uHt70ZB3lDWxYYJqkWIZUto2f5DiJN4lHNbqj02oQ5SKuIf5
+	zp+7dsiNLZKqusvLZLtCpDa3w/NmXlMvxj8qqRm5RzQpT+qfqxE5yflYtvHgw7UnyklBX3Yop1C
+	DEK9HTRffAIGJwpdHwDat7zhGOuRYLCTHRV2KuFFIdGOSS/hToRcAYQ/PosGK1WCB7so1NIMWyv
+	mBIQ53o1IT+fVs0UXI9F8t8MyztflWZy18p+vxF/KgKdm36Hn1UTkAVvDfidQqq8GgNhErUAcdy
+	fswxEbVrjGdWU/Of3Q/7R2lypJxuOStresIJPFcjX6MY3E/SVen7rfOHmJAFTGn/9E1v9DTZAXo
+	RuNbAXiSiOv2eFQf6Nem1evu+qbgjqo37C4OXdAxgW2E5bsvmoIdZx5xb6Bqy6+KpZGL6jBmdzC
+	UTXvHr1vH7tFaxQXFXAN7SuIdAZTqegpHslUhq9QbpnUv+TECzmIBHSUM0RR+6J64FEzm2z1gHb
+	bNGFaVtgHhmic4iLXuLVex4n9gJkNbWGTNTdDPgOv
+X-Received: by 2002:a05:600c:8b74:b0:4bc:2d6b:66d2 with SMTP id 5b1f17b1804b1-4bdcf8914demr202244725e9.11.1798241496117;
+        Fri, 25 Dec 2026 15:31:36 -0800 (PST)
 Received: from gm-5411 ([193.207.99.255])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f74adsm517064325e9.14.2026.12.25.15.29.53
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a8f0sm435265315e9.12.2026.12.25.15.31.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 15:29:56 -0800 (PST)
+        Fri, 25 Dec 2026 15:31:35 -0800 (PST)
 From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>,
 	Dmitry Baryshkov <lumag@kernel.org>,
@@ -88,22 +87,19 @@ To: Rob Clark <robin.clark@oss.qualcomm.com>,
 	Marijn Suijten <marijn.suijten@somainline.org>,
 	David Airlie <airlied@gmail.com>,
 	Simona Vetter <simona@ffwll.ch>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
-	Stephen Boyd <swboyd@chromium.org>,
-	Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Douglas Anderson <dianders@chromium.org>,
 	linux-arm-msm@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
 	freedreno@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Subject: [PATCH v4 5/6] drm/msm/dp: guard internal HPD state checks when external HPD is used
-Date: Sat, 26 Dec 2026 00:29:35 +0100
-Message-ID: <20261225232936.23323-6-gianfranco.mariotti94@gmail.com>
+Subject: [PATCH 0/2] drm/msm/dp: support non-aux-bus eDP panels and bridges
+Date: Sat, 26 Dec 2026 00:31:25 +0100
+Message-ID: <20261225233127.23390-1-gianfranco.mariotti94@gmail.com>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261225232936.23323-1-gianfranco.mariotti94@gmail.com>
-References: <20261225232936.23323-1-gianfranco.mariotti94@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,159 +111,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When HPD is driven by a downstream bridge (such as USB Type-C AltMode or
-display-connector with hpd-gpios), msm_dp_bridge_hpd_enable() is not
-called and REG_DP_DP_HPD_CTRL stays disabled. Reading
-msm_dp_aux_is_link_connected() then always returns 0 (disconnected) even
-while a sink is connected.
+Currently the MSM DP driver only puts a controller into eDP mode when an
+aux-bus/panel child node is present in Device Tree, and still performs
+an unconditional AUX DDC EDID read in the HPD path even when is_edp is
+set.
 
-Commit 1356a1657bf6 ("drm/msm/dp: don't gate link-training fallback on
-the controller's HPD block") fixed msm_dp_ctrl_on_link(), but the
-remaining internal HPD checks still fail on external-HPD boards:
-- msm_dp_display_process_hpd_high() treats a failed EDID read as an
-  unplug and aborts with -ETIMEDOUT.
-- msm_dp_aux_transfer() skips msm_dp_aux_reset() on AUX timeouts.
+On boards that connect a non-aux-bus eDP panel or an eDP-to-LVDS bridge
+(such as nxp-ptn3460) to port@1, the controller is misconfigured as
+external DisplayPort and overwrites the panel/bridge display_info in the
+HPD path.
 
-Track whether the internal HPD block is enabled under aux->mutex and add
-msm_dp_aux_get_hpd_status() to read both the enabled flag and live HPD
-status atomically. Gate those internal HPD checks (as well as the
-internal-HPD fast path in msm_dp_display_is_dongle_plugged()) on it,
-while keeping msm_dp_bridge_detect()'s !priv->plugged && !ret check
-unconditional so Type-C ports stay disconnected until AltMode notifies
-HPD.
+Patch 1 skips the HPD DDC EDID read and EDID-based sink request handling
+for eDP outputs.
+Patch 2 checks the downstream DT graph from port@1 during probe (walking
+past transparent DRM_MODE_CONNECTOR_Unknown bridges such as the QMP
+combo PHY drm_aux_bridge) so eDP panels and eDP-to-LVDS bridges without
+an aux-bus node are properly detected as eDP.
 
-Fixes: a8e981ac2d0e ("drm/msm/dp: enable HDP plugin/unplugged interrupts at hpd_enable/disable")
-Fixes: 5043357e75ba ("drm/msm/dp: rework HPD handling")
 Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
----
- drivers/gpu/drm/msm/dp/dp_aux.c     | 25 ++++++++++++++++++++++++-
- drivers/gpu/drm/msm/dp/dp_aux.h     |  1 +
- drivers/gpu/drm/msm/dp/dp_display.c | 14 ++++++++++----
- 3 files changed, 35 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/dp/dp_aux.c b/drivers/gpu/drm/msm/dp/dp_aux.c
-index 0fde8bbef381..193fa3cb4538 100644
---- a/drivers/gpu/drm/msm/dp/dp_aux.c
-+++ b/drivers/gpu/drm/msm/dp/dp_aux.c
-@@ -40,6 +40,7 @@ struct msm_dp_aux_private {
- 	bool initted;
- 	bool is_edp;
- 	bool enable_xfers;
-+	bool hpd_enabled;
- 	u32 offset;
- 	u32 segment;
- 
-@@ -412,7 +413,7 @@ static ssize_t msm_dp_aux_transfer(struct drm_dp_aux *msm_dp_aux,
- 				phy_calibrate(aux->phy);
- 		}
- 		/* reset aux if link is in connected state */
--		if (msm_dp_aux_is_link_connected(msm_dp_aux))
-+		if (!aux->hpd_enabled || msm_dp_aux_is_link_connected(msm_dp_aux))
- 			msm_dp_aux_reset(aux);
- 	} else {
- 		aux->retry_cnt = 0;
-@@ -606,6 +607,7 @@ void msm_dp_aux_hpd_enable(struct drm_dp_aux *msm_dp_aux)
- 		container_of(msm_dp_aux, struct msm_dp_aux_private, msm_dp_aux);
- 	u32 reg;
- 
-+	mutex_lock(&aux->mutex);
- 	/* Configure REFTIMER and enable it */
- 	reg = msm_dp_read_aux(aux, REG_DP_DP_HPD_REFTIMER);
- 	reg |= DP_DP_HPD_REFTIMER_ENABLE;
-@@ -613,6 +615,8 @@ void msm_dp_aux_hpd_enable(struct drm_dp_aux *msm_dp_aux)
- 
- 	/* Enable HPD */
- 	msm_dp_write_aux(aux, REG_DP_DP_HPD_CTRL, DP_DP_HPD_CTRL_HPD_EN);
-+	aux->hpd_enabled = true;
-+	mutex_unlock(&aux->mutex);
- }
- 
- void msm_dp_aux_hpd_disable(struct drm_dp_aux *msm_dp_aux)
-@@ -621,11 +625,14 @@ void msm_dp_aux_hpd_disable(struct drm_dp_aux *msm_dp_aux)
- 		container_of(msm_dp_aux, struct msm_dp_aux_private, msm_dp_aux);
- 	u32 reg;
- 
-+	mutex_lock(&aux->mutex);
- 	reg = msm_dp_read_aux(aux, REG_DP_DP_HPD_REFTIMER);
- 	reg &= ~DP_DP_HPD_REFTIMER_ENABLE;
- 	msm_dp_write_aux(aux, REG_DP_DP_HPD_REFTIMER, reg);
- 
- 	msm_dp_write_aux(aux, REG_DP_DP_HPD_CTRL, 0);
-+	aux->hpd_enabled = false;
-+	mutex_unlock(&aux->mutex);
- }
- 
- void msm_dp_aux_hpd_intr_enable(struct drm_dp_aux *msm_dp_aux)
-@@ -688,6 +695,22 @@ u32 msm_dp_aux_is_link_connected(struct drm_dp_aux *msm_dp_aux)
- 	return status;
- }
- 
-+bool msm_dp_aux_get_hpd_status(struct drm_dp_aux *msm_dp_aux, u32 *status)
-+{
-+	struct msm_dp_aux_private *aux =
-+		container_of(msm_dp_aux, struct msm_dp_aux_private, msm_dp_aux);
-+
-+	mutex_lock(&aux->mutex);
-+	if (!aux->hpd_enabled) {
-+		mutex_unlock(&aux->mutex);
-+		return false;
-+	}
-+	*status = msm_dp_aux_is_link_connected(msm_dp_aux);
-+	mutex_unlock(&aux->mutex);
-+
-+	return true;
-+}
-+
- struct drm_dp_aux *msm_dp_aux_get(struct device *dev,
- 			      struct phy *phy,
- 			      bool is_edp,
-diff --git a/drivers/gpu/drm/msm/dp/dp_aux.h b/drivers/gpu/drm/msm/dp/dp_aux.h
-index 4be02e8b4d0b..7a8aba8358bf 100644
---- a/drivers/gpu/drm/msm/dp/dp_aux.h
-+++ b/drivers/gpu/drm/msm/dp/dp_aux.h
-@@ -22,6 +22,7 @@ void msm_dp_aux_hpd_intr_enable(struct drm_dp_aux *msm_dp_aux);
- void msm_dp_aux_hpd_intr_disable(struct drm_dp_aux *msm_dp_aux);
- u32 msm_dp_aux_get_hpd_intr_status(struct drm_dp_aux *msm_dp_aux);
- u32 msm_dp_aux_is_link_connected(struct drm_dp_aux *msm_dp_aux);
-+bool msm_dp_aux_get_hpd_status(struct drm_dp_aux *msm_dp_aux, u32 *status);
- 
- struct phy;
- struct drm_dp_aux *msm_dp_aux_get(struct device *dev,
-diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp/dp_display.c
-index 3f8fca1bb274..db43777eaad9 100644
---- a/drivers/gpu/drm/msm/dp/dp_display.c
-+++ b/drivers/gpu/drm/msm/dp/dp_display.c
-@@ -290,10 +290,13 @@ static int msm_dp_display_process_hpd_high(struct msm_dp_display_private *dp)
- 	drm_edid_connector_update(connector, drm_edid);
- 
- 	if (!drm_edid) {
-+		u32 hpd_status;
-+
- 		if (connector->force != DRM_FORCE_OFF)
- 			DRM_ERROR("panel edid read failed\n");
- 		/* check edid read fail is due to unplug */
--		if (!msm_dp_aux_is_link_connected(dp->aux)) {
-+		if (msm_dp_aux_get_hpd_status(dp->aux, &hpd_status) &&
-+		    !hpd_status) {
- 			rc = -ETIMEDOUT;
- 			goto end;
- 		}
-@@ -1826,9 +1829,12 @@ static bool msm_dp_display_is_dongle_plugged(struct msm_dp_display_private *dp)
- 	if (!dp->plugged || !dp->link->has_sink_count)
- 		return false;
- 
--	hpd_link_status = msm_dp_aux_is_link_connected(dp->aux);
--	if (!dp->link->sink_count && hpd_link_status != ISR_DISCONNECTED)
--		return true;
-+	if (msm_dp_aux_get_hpd_status(dp->aux, &hpd_link_status)) {
-+		if (hpd_link_status == ISR_DISCONNECTED)
-+			return false;
-+		if (!dp->link->sink_count)
-+			return true;
-+	}
- 
- 	phy_deinit = msm_dp_display_host_phy_init(dp);
- 	sink_count = drm_dp_read_sink_count(dp->aux);
+Gianfranco Mariotti (2):
+  drm/msm/dp: skip DDC EDID read in HPD path for eDP
+  drm/msm/dp: support eDP panels and bridges without aux-bus
+
+ drivers/gpu/drm/msm/dp/dp_display.c | 159 +++++++++++++++++++++++-----
+ 1 file changed, 135 insertions(+), 24 deletions(-)
+
+
+base-commit: b1aa8624ea18f29fee8ce2f343071d7f7563c54f
 -- 
 2.50.1
-
