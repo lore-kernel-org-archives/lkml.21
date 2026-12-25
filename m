@@ -1,52 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798239162;
-	b=2nfPaLufs3OcEc00qmW03op46BDwGZqFUHAa8bS6OybUO/5rENgSC75BjssrWamaYg7y
-	 6MuRI0omB0Rt27Zc41WzhynjVaNfUqTm2iKPWcNHXO0v0YzjjhqdC026IFIPQHd6kbkiV
-	 OSA7s2ZTj0b8Qy1gMPfuzOBWNzGqorhOIxzH4u8duk79o6cyKf5iUCSLWbC3BAfXk6g7J
-	 hJHeXO1dbfpuddshqsl1cJDi5iAIL4BL7tleb1V2Hn814sOT0/HfkrNXtETk401RSdp3S
-	 QLYKUEEEeOa3Bu5qPuavkDASudntFVY7aSKgK2W4tt3Hhl6ZHCxZS12DwezLbxYbvzw==
+	t=1798239173;
+	b=LQxVpnEIoTqTyicWNnWJuiHsMMeGedz74gMcFWvdSpE3N/jMUbosIOW3tB7DbRco8DlI
+	 NsclOk5bKaRmytQSxfTs1+bZJmZsFhvy1gaE++YArSoHjsnYaSiSkMD0qe9Xdo+3R88lR
+	 H/6Tc7ASG1l7vXv6qdTPwDXdP+u6Wp8tZ22bkjr3Wks7+2z4iq0p5+jeLUrpZ07vCZS0b
+	 oQeLivi/ljNGoEkzkp8sFsMVZHlsX5B2/tlVJpRCL+N7EhLD03qj3vsQrqw6d/kuO50XF
+	 ToEaewSjhPtCfnd3XQJ2bljrOOdPGkOz/ytVIgfkmkxFgKZgGtBO+RR8/0XMH9yYwhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798239162;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=8uZZOORpo14msO7rYOcC/w9mj8KqGtX+jTnNvpSrIqI=;
-	b=kfmnV0puMXsmDjY/+htSIRDTKJ3dgaG5quZjVPM3SWtjpP/8dElxmma+zgGM1wVhJbQG
-	 8Z/CxQGGSuJj/t4zwL4lPeeUpHoOePBVnwxa/ns/uYoTIMVupKCB+og/2B9dJimmUP/Si
-	 n+W9ZrVgOlatUWOrLWoYagIIvIeMGozO4MU+KsOBFk3iMcX1PfqstXltVuEzh9wt50a5R
-	 1In7loSEMT9EHqwRT0KY08sxTP/wlnwZM7iEZFVrJskwcvpmd6vZiCl3ZW3M7c8mdf9nz
-	 eTsx6gV+uolv7YFZn/bm09jdqdtRu93FvxNT+MMadrolTY/WmhWD5620ZP5qFNF2yDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798239173;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
+	bh=5Iwb/FWPZhEzgD+UWFfrLqaZMpjno1+3/II+lyOR+3I=;
+	b=f+6J9vkhDsuf96y0ONkNHcjnOc7/ZRg11pfm8f41sp32IAYjbr9E/fyARrb0WDf07qGT
+	 lXRznpEcIMuyEMCmeYwkc/z/j34lgzA+RDck0wpNUQiJXOgvFgrFZRw69zkOnTE9+kJf9
+	 mWeb35UmwjfJJhx2Umndo4DqqNMruPueJZDWYVrELjAx08UHFegUo5Fs1C55eS4QLOpKn
+	 hnu1e4WH8rMSL98Y2BfPAL4l11f9m8jR+hPfRTdLH5Ag7hlcPGQFNb4aZp4BHPc+vILn2
+	 7XLnW4+ytoLaYM8OZpzS1hDYb3x1l7vmPN5ZLhS/zKEOfMICdSxE4Qa8Q3nrMC+2iKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TfZBV9Xq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=molgen.mpg.de;
+	spf=pass smtp.mailfrom=molgen.mpg.de;
+	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=T90pRbBk;
+	arc=none smtp.remote-ip=141.14.17.11
+Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CA57606A31A;
-	Fri, 25 Dec 2026 22:52:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8BD4606A31F;
+	Fri, 25 Dec 2026 22:52:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8BD4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TfZBV9Xq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 907B91F000D9;
-	Fri, 25 Dec 2026 22:52:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798239162;
-	bh=8uZZOORpo14msO7rYOcC/w9mj8KqGtX+jTnNvpSrIqI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TfZBV9XqroxqZuK2XXcB9a0O1YXnd/PTU2F76CvDF/YXjW4Mcnnaywtl8mrzqPD0l
-	 BMDRIRqamisWNv+4nDmWMrCftEQaeNxcOvyv72zZ9dGB/UdD0VhBuYmzFTCXQwtNi8
-	 ASx6X5VBKtGixez18F8VRNOxiGBN5h/euFeJnW7IL3QQ8LDkM/HMzuRl3lXbnIz2W7
-	 RhBT8G9m0H36+ltTPqyWzQYZGGC42JbX8RdeMWaknB8zeOM+7fxagLnzL2oj7ec7Hk
-	 V8YEGYWAuzd4i5uuIwROtv/+LvOGYFv2ciqtkrdP+2CfD3zYXUdG5IeeeXjmcVSNuC
-	 8UOFwx/JGUKQg==
-Date: Fri, 25 Dec 2026 23:52:39 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Chris Babroski <cbabroski@nvidia.com>
-Cc: linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	kblaiech@nvidia.com, asmaa@nvidia.com, davthompson@nvidia.com
-Subject: Re: [PATCH RESEND v1 0/3] i2c: mlxbf: Fix master GW corruption
-Message-ID: <ay7zdpIB0tdJOz5N@zenone.zhora.eu>
-References: <cover.1795203929.git.cbabroski@nvidia.com>
+	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=T90pRbBk
+Received: from abreu.localdomain (dynamic-077-011-039-177.77.11.pool.telefonica.de [77.11.39.177])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pmenzel)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 989464C14F521F;
+	Fri, 25 Dec 2026 23:52:47 +0100 (CET)
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+To: akpm@linux-foundation.org
+Cc: linux-wireless@vger.kernel.org,
+	Paul Menzel <pmenzel@molgen.mpg.de>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] .get_maintainer.ignore: Add Wey-Yi Guy
+Date: Fri, 25 Dec 2026 23:52:38 +0100
+Message-ID: <20261225225238.344769-2-pmenzel@molgen.mpg.de>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,19 +57,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1795203929.git.cbabroski@nvidia.com>
+Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
+	t=1798239167; 
+	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
+	bh=5Iwb/FWPZhEzgD+UWFfrLqaZMpjno1+3/II+lyOR+3I=; 
+	b=T90pRbBklX5TFmb72j68qHq/u4NaPBMu0za28OO+WgTgZmKJpdS7ua0xQozqyzJ3bVv9fnHpaP8+
+	DH2k2tMuH5pyAa9S3V10ed9BeR20/MEmKqKrYCyNLnFsQxnl4liDVszWAZhUB5KLAxuJs6PSFH8xWA
+	rErlaQNkt2ix49y6ty30u6qLiZVQK1PwzO7k1CycdDedtqHo/xZUGDoL/mpJx28frqBxKylS1FZK5K
+	eWYDlQqDYOGWAOjBI+LdDfjeVchu4ZtqAzG5Ub8hcyKP5Xy3Vk7Rv1RjAHT6QsSuurvhYLFK4aC5Zu
+	iJsDjcd68X7PijdG9Eu6CXfUx/kp6v/A==
 
-Hi Chris,
+Wey-Yi was removed as iwlwifi maintainer in commit 6161b02b934b
+("iwlwifi: list Emmanuel in maintainers file") in 2013, having moved on,
+and the Intel address no longer works. But Wey-Yi signed off almost 1500
+wireless commits, so get_maintainer.pl still suggests the address, for
+example, for patches with a Fixes: tag referencing one of them.
 
-> Chris Babroski (3):
->   i2c: mlxbf: Fix master GW corruption from unmasked SMBus flags
->   i2c: mlxbf: Use GENMASK()/FIELD_PREP() for GW fields
->   i2c: mlxbf: Remove unused slave GW PEC handling
+No replacement address is known, so an entry in .mailmap is not possible.
 
-Because the last two patches are independent from the first patch
-I pushed them to i2c/i2c-2.
+Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+---
 
-Thanks,
-Andi
+ .get_maintainer.ignore | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/.get_maintainer.ignore b/.get_maintainer.ignore
+index 230b001d7f249..7c5e5481af36c 100644
+--- a/.get_maintainer.ignore
++++ b/.get_maintainer.ignore
+@@ -11,3 +11,4 @@ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+ Marc Gonzalez <marc.w.gonzalez@free.fr>
+ Nathan Chancellor <nathan@kernel.org>
+ Ralf Baechle <ralf@linux-mips.org>
++Wey-Yi Guy <wey-yi.w.guy@intel.com>
+-- 
+2.56.1
+
