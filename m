@@ -1,42 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.106.246.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798173747;
-	b=XwDoZzPlPXlR2KbM/jzatc0g2gRIzW2HmG3gApdudF2RcoNcaT/xbQoOhJlC5BZORoLV
-	 0MdLROXuiie5M4aaAE5LuwiKsTbO5N5iNMvBpWBWFj5kyD4GBXamk1BCItTo6f60QA6gc
-	 HfR6Y38iXhsbAZ4hgBnzHsWBlFjNi8x0Y7rcIM13FZtWIpHuKCzs0PooBUreXrrC3XVtB
-	 cLQW8NBlmqbjPvkmlqXySoTfwwVXNg70tWRZ9Modw+z79nlIVlSIYlz4Ed8e6bH3Svztp
-	 wmP5b5IZHc3iZ2Tny/7O3I2PlHFd87T28k3AqF/Se//DqEn7GI7qPcx+kNiPsayfAPg==
+	t=1798173754;
+	b=aNnB2JiHpv8mx2BWYiAdz60khKcP9E1URr2z19N+j6lgPei4DidTmaTI0EPLceKS9XPr
+	 bO9ugrDdJpR9/387NGMRk8mNW1H2lX+JVAuo6HaD71kFuI2gReZVFnjGGas0/ooQYxQTV
+	 3Fd5R8QWOwhnfXEZxZbbWHDT6oY+9crAZaw3QedUoM2s137JDcXvLdU3CAphBjvISifr6
+	 m2pzDJ0VrbnTUFaRw1qoF2IJoKSomWSyKEBW0ZEaEMSRMdVmua8RS/U4ROA9udAn3i2WN
+	 FCpsuG6d0jnLw9UTrB1HijiVWlJF/Rf4M1oU4VErUHGOSp1l4ihoHYjM2YbZk41xt1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798173747;
-	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=YqrorLFrA9XWY7jvp+vX8v46lpPzdxox4oFZVTVGdGQ=;
-	b=hPdTL637ishnz5UncvpWtFRuhtXUVP6i0H2XJqJy4Qpuws9LdYhBQMJ1onQG8O2T6ced
-	 rKuF6NYzHWEEeI2e2VCDoYEQV2FJxq3xNlGCNds427OajeiVMiY9ed+gCNR38glWzWY5Q
-	 zgjzBVvXH7kqDqTjLTDmycD1F+cwdKmz/qcbWbCEyfInsvXBpsQKZc7qsFwlYZvMfEuoV
-	 11utGMeP939TqYgr7A4bWTqlWI6AHfvDvzIO0tUnj67VRMVZbmr5gZT2wPkmQMNwADYnx
-	 TiCyXKVEgvctY5tGgvcUDq5QjX9WtMnhLjW0oVggq+5VVhDxfF+z/LmuJTkVabrfGkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798173754;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=lU7kKXCi/BrGY2Pob3eFntG4u+lOXKX48WHygXoRyBc=;
+	b=DkjB/6LZD4wGQYsFGXWqKUNcF0QqDtgrmEAkNFl/4Wp65bxHTSVsvkzd9i27sMCm/lZm
+	 c4sJcfoYuTM1U3tw1Ul4Z8OGsrSNWoNFnouA5S/ZyfU+/8wMGr0+xVuf43biev/Roj1eV
+	 jue8PPm864/EGNPvs8PHixin5CQnJ+nSjfgSBZMUdWxrzUApI0ZRmQxtPZwyI1WBuYxRK
+	 I2xh3JO3FVp6ofk2GtfvwGBbd/HySEzIIfUgcnPcFUk9sCB3ErNabEfmu14myqixgLR48
+	 A0r7IMUnI4dAILQiarvwYbqMtKAsSk/rCnE1X4SEZop5s+0z7yFvD4ZOToBbq0CB4QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	arc=none smtp.remote-ip=64.106.246.77
-Received: from mailsc.amlogic.com (unknown [64.106.246.77])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=OiyjEMFQ;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C1A3606A321;
-	Fri, 25 Dec 2026 04:42:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C1A3606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
-Received: from [127.0.1.1] (10.28.11.139) by mailsc.amlogic.com (10.8.11.35)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 24 Dec
- 2026 20:42:21 -0800
-From: Cheng Li <cheng.li@amlogic.com>
-Date: Fri, 25 Dec 2026 04:41:56 +0000
-Subject: [PATCH 4/6] drm/meson: cvbs: switch to PHY consumer API
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CE95606A337
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 04:42:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CE95606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=OiyjEMFQ
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso28764865e9.0
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 20:42:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1798173752; x=1798778552; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lU7kKXCi/BrGY2Pob3eFntG4u+lOXKX48WHygXoRyBc=;
+        b=OiyjEMFQxqpl0v8r6FQeuNZBvk3794FmzTFPLBxAxibmAYtyvtiPoapuRTnMk5IRmn
+         TtIEIuM/3djGdLQuAYmWulMCRcugG1J15Z4t04FcztLEY4bymAwsFgUjsC6EKGmXgvQ2
+         3dAirAo+3TdAsl3EVTIazaVmyTnFqPv0utDOZU/GqpCHnRFQW5egILvwbJpk/shW8Btl
+         3hkhVfF4vqSmgoxOS58qvyTCKhXtP+lVbdl28ZMzHFAYRJOaC4jVjcuD1/rnOFbzKaia
+         XcFjR3gZsHWg+dUln8W1YVXi9oyh1n6ZqTWqrRK94QZxypvjGRE42VfkDfDVbFyh3Pc1
+         fzQA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798173752; x=1798778552;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lU7kKXCi/BrGY2Pob3eFntG4u+lOXKX48WHygXoRyBc=;
+        b=IGC5PZJNUgKBmrsSDr/Yntz8F9ArWwuQshc+7D+BTRdjJnXCGvchIffiQvAtfLByiV
+         UYEm2NPo25el7iEt8oltXOxPrhRX3z8tcl/24nx7eNYWqiCLRfTtaNcuO36SPIsO2TMc
+         xBMINsisPX/4Od18qrWJBfs7B+cdPYWZkUkD39dy5Da+u/NKg6jXdYdb9az8HbX0UTTV
+         ML86eKM/hTh/Ffj3qStQ11WHe2tuKymSwfeVMigFaLf9XCi6BmZT58hA3ZsURWGAdO0f
+         w7IykkRqTVsR5d8EqjHW8gKh8/LHEwMULsfOpUnOja2BhHJxm4qfu0HKCu+QWdKB2sAp
+         i2DQ==
+X-Forwarded-Encrypted: i=1; AL+hErHCNUpCTqaNGcrHSYAYxBzDTkf0yp+MEwY/2HZB7CEFkOR7Vh/zxACWtVCpOwg8BpJ4BeOUwjzE864qSxs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEQFtPi71m0SW7eLWVZEFodWnwnvoi2NW4wYVdlPTI8N8XMChDC
+	ShJ9ZlJyXhr+Jmm2AmdDWSJXSzotIi8R+I1bg85fqWURLthbSyTLQLcWh82VGRDezRI=
+X-Gm-Gg: AZFdTZdiu1CXVkdglI9s1ifSI3J6n1DHV65rkTcjXR6o+B41bqXM9nZ//ueAntLpkCa
+	E5p8N6WzqzC3gJuMq7vh84qkpa/aVTjJH2Kwz9tsyFp+HjpIdTnu+EWdKoLOccGsvXjeuX6kAsp
+	DDZDJlMyVoG2+KlbA11uJWADA/7xvvVDdLDRSyWd56jqxfhL4EkOUbfnLRZF71Qp/UAMfY9xRBC
+	159wR83SGUizqBi6VNRU4fKx4YEAqdKyRXUo3osePPVGaND/RpsLO0OBEfdMmAyJuN9OvWeQB72
+	aK/4diI+SadWU7JSL95xyGR8wsJ8DT83oocYZghQIESCNLfG7bE+gzExDNYcQ08Z7TtWJsRLRB4
+	ge9H4y9wEp7s2evwLPy9uNFWWP0xDCsd5pcHFdwQdgS8D+DMXWRsxIohTVFpoZRfU3j78U/bI2m
+	sgBfAk/CEG/VOcz6yjDN1XW/pf8ZdzdwRCRERHiOoOC/puUgQmDu5++SVb7sN/vchEQQoUrSIEW
+	b0yq6FWL+/94BFyPaRquA7asKYYW/APoSrD1Imvb8ABavmvxtj9fSGpDW1LZjXV1AE49eUfBudQ
+	Z/iyNO7X/4DBATeles14zI4SkpsNiDQdGq1FdxNBtKseI36atvlAxzfUjkmJNxC9FLJQZz/ca+i
+	3C8liK0PLzUqph0EsV6f28RhfFHUMb8jTeAeJtGoLROanmzSEB9uEfg==
+X-Received: by 2002:a7b:cb16:0:b0:4bd:c62f:a9be with SMTP id 5b1f17b1804b1-4bdccf560f6mr170819315e9.9.1798173752031;
+        Thu, 24 Dec 2026 20:42:32 -0800 (PST)
+Received: from [192.168.1.5] ([112.22.227.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7415ffd7sm26672454a91.8.2026.12.24.20.42.27
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 24 Dec 2026 20:42:31 -0800 (PST)
+Message-ID: <fdc11932-3180-457c-8347-27427bef463a@clyso.com>
+Date: Fri, 25 Dec 2026 05:42:25 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -46,375 +93,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 3/3] rbd: add "full-force" unmap option
+To: Daolong Zhang <dlzhangak@isoftstone.com>,
+ Alex Markuze <amarkuze@redhat.com>, Ilya Dryomov <idryomov@gmail.com>,
+ Jens Axboe <axboe@kernel.dk>
+Cc: Dongsheng Yang <dongsheng.yang@linux.dev>,
+ Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org,
+ linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261224013158.3127796-1-dlzhangak@isoftstone.com>
+ <1798075922.6B2C760F.000.4jvrv44P9Lz4894@fangwg01>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <1798075922.6B2C760F.000.4jvrv44P9Lz4894@fangwg01>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261225-cvbs-community-v1-4-d672929ce26f@amlogic.com>
-References: <20261225-cvbs-community-v1-0-d672929ce26f@amlogic.com>
-In-Reply-To: <20261225-cvbs-community-v1-0-d672929ce26f@amlogic.com>
-To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Maarten Lankhorst
-	<maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>
-CC: <linux-phy@lists.infradead.org>, <devicetree@vger.kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-amlogic@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>, Cheng Li
-	<cheng.li@amlogic.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798173722; l=11807;
- i=cheng.li@amlogic.com; s=20261225; h=from:subject:message-id;
- bh=0M+soYTlHWWT0EZ0qyMDo/MmCbCXuZXsAlt/jLuArIo=;
- b=Ql10e6tvN1QP2Rh8ejxFfDkUCt62jVYm0d0UPHVOM0KgT9ChMTnxHTVO5kMNVSPsdGKI4X3jo
- etS9wFuUClfAVJKzeSgnpY+l7MO2ZkufG9/tMhW05prRd49582N2SHt
-X-Developer-Key: i=cheng.li@amlogic.com; a=ed25519;
- pk=aGSOUsaIf18Sbfp4kxgJ0e38kjTNc5/OEzdkoGNMvyM=
-X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
- (10.8.11.35)
 
-The VPU driver currently hardcodes the initialization, power-on and
-power-off sequences for the CVBS DAC by directly writing to the
-HHI_VDAC_CNTL registers. As the CVBS DAC is a separate hardware block
-it can be modelled as a PHY, which allows de-coupling the VPU driver
-from the HHI register area (at least for this part of the
-implementation).
+Hi Daolong,
 
-Switch the CVBS encoder to the generic PHY consumer API so that all
-SoC-specific VDAC register handling is moved into the dedicated
-phy-meson-cvbs-dac driver.
+Thanks for v4. I applied it to current testing (44e42d117715) and ran all of
+my v3 tests again with a KASAN + lockdep kernel. They still pass. I also
+tried some new cases and found the problems below. There is one more in my
+reply to patch 2.
 
-The PHY is initialized once when the bridge is attached and exited
-when it is detached, while power_on/power_off are called for each
-enable/disable cycle. This matches the lifecycle of the CVBS DAC,
-which only needs its reserved bits cleared once but must be powered
-up for each display session.
+ > +	if (full_force)
+ > +		rbd_dev_abort(rbd_dev);
+ > +
+ >  	if (force) {
 
-The VDAC is now disabled by the PHY driver's power_off callback
-instead of being directly written by meson_venc_init(). This is
-part of the de-coupling effort.
+1) "full-force" can still hang here, in blk_mq_freeze_queue(), because of
+other mappings. All devices queue their I/O work on the shared rbd_wq. When
+the cluster is gone and a sibling device is trying to take its exclusive
+lock, rbd_try_acquire_lock() holds lock_rwsem for write, and every write to
+that sibling blocks a worker. Once these use up rbd_wq on a CPU, the queued
+requests of the device being removed never run, so they never see
+RBD_DEV_FLAG_ABORTING.
 
-For backwards compatibility with old .dtbs that don't have a CVBS DAC
-PHY node, dynamically register a platform device (which creates a
-lookup entry to compensate for the missing .dtb entry) so the PHY
-driver can be probed via its platform_device_id table. If the PHY
-cannot be obtained, CVBS support is disabled but the rest of the DRM
-driver continues to work.
+I reproduced it with two siblings mapped with queue_depth=1024, 4k random
+writes to both from one CPU, and one write to device A from the same CPU.
+"<A> full-force" was still stuck after 60s with 1028 blocked workers, and
+returned only after I did "full-force" on the siblings too (2 of 2 runs):
 
-Signed-off-by: Cheng Li <cheng.li@amlogic.com>
----
- drivers/gpu/drm/meson/Kconfig              |   1 +
- drivers/gpu/drm/meson/meson_encoder_cvbs.c | 179 ++++++++++++++++++++++++-----
- drivers/gpu/drm/meson/meson_venc.c         |  13 ---
- 3 files changed, 152 insertions(+), 41 deletions(-)
+   blk_mq_freeze_queue_wait
+   do_rbd_remove
 
-diff --git a/drivers/gpu/drm/meson/Kconfig b/drivers/gpu/drm/meson/Kconfig
-index 417f79829cf8f..09312aa449d6c 100644
---- a/drivers/gpu/drm/meson/Kconfig
-+++ b/drivers/gpu/drm/meson/Kconfig
-@@ -13,6 +13,7 @@ config DRM_MESON
- 	select REGMAP_MMIO
- 	select MESON_CANVAS
- 	select CEC_CORE if CEC_NOTIFIER
-+	imply PHY_MESON_CVBS_DAC
- 
- config DRM_MESON_DW_HDMI
- 	tristate "HDMI Synopsys Controller support for Amlogic Meson Display"
-diff --git a/drivers/gpu/drm/meson/meson_encoder_cvbs.c b/drivers/gpu/drm/meson/meson_encoder_cvbs.c
-index f5de3d5c2dfb0..cb71705a003b6 100644
---- a/drivers/gpu/drm/meson/meson_encoder_cvbs.c
-+++ b/drivers/gpu/drm/meson/meson_encoder_cvbs.c
-@@ -11,29 +11,26 @@
- 
- #include <linux/export.h>
- #include <linux/of_graph.h>
-+#include <linux/phy/phy.h>
-+#include <linux/platform_device.h>
- 
- #include <drm/drm_atomic_helper.h>
- #include <drm/drm_bridge.h>
- #include <drm/drm_bridge_connector.h>
- #include <drm/drm_device.h>
- #include <drm/drm_edid.h>
--#include <drm/drm_encoder.h>
- #include <drm/drm_probe_helper.h>
-+#include <drm/drm_encoder.h>
- 
- #include "meson_registers.h"
- #include "meson_vclk.h"
- #include "meson_encoder_cvbs.h"
- 
--/* HHI VDAC Registers */
--#define HHI_VDAC_CNTL0		0x2F4 /* 0xbd offset in data sheet */
--#define HHI_VDAC_CNTL0_G12A	0x2EC /* 0xbd offset in data sheet */
--#define HHI_VDAC_CNTL1		0x2F8 /* 0xbe offset in data sheet */
--#define HHI_VDAC_CNTL1_G12A	0x2F0 /* 0xbe offset in data sheet */
--
- struct meson_encoder_cvbs {
- 	struct drm_encoder	encoder;
- 	struct drm_bridge	bridge;
- 	struct meson_drm	*priv;
-+	struct phy		*phy;
- };
- 
- #define bridge_to_meson_encoder_cvbs(x) \
-@@ -87,9 +84,40 @@ static int meson_encoder_cvbs_attach(struct drm_bridge *bridge,
- {
- 	struct meson_encoder_cvbs *meson_encoder_cvbs =
- 					bridge_to_meson_encoder_cvbs(bridge);
-+	int ret;
-+
-+	if (meson_encoder_cvbs->phy) {
-+		ret = phy_init(meson_encoder_cvbs->phy);
-+		if (ret) {
-+			dev_err(meson_encoder_cvbs->priv->dev,
-+				"Failed to init CVBS PHY: %d\n", ret);
-+			return ret;
-+		}
-+	} else {
-+		dev_dbg(meson_encoder_cvbs->priv->dev, "No CVBS PHY available\n");
-+	}
- 
--	return drm_bridge_attach(encoder, meson_encoder_cvbs->bridge.next_bridge,
-+	ret = drm_bridge_attach(encoder, meson_encoder_cvbs->bridge.next_bridge,
- 				 &meson_encoder_cvbs->bridge, flags);
-+	if (ret && meson_encoder_cvbs->phy)
-+		phy_exit(meson_encoder_cvbs->phy);
-+
-+	return ret;
-+}
-+
-+static void meson_encoder_cvbs_detach(struct drm_bridge *bridge)
-+{
-+	struct meson_encoder_cvbs *meson_encoder_cvbs =
-+					bridge_to_meson_encoder_cvbs(bridge);
-+	int ret;
-+
-+	if (!meson_encoder_cvbs->phy)
-+		return;
-+
-+	ret = phy_exit(meson_encoder_cvbs->phy);
-+	if (ret)
-+		dev_warn(meson_encoder_cvbs->priv->dev,
-+			"Failed to exit the CVBS DAC\n");
- }
- 
- static int meson_encoder_cvbs_get_modes(struct drm_bridge *bridge,
-@@ -141,6 +169,7 @@ static int meson_encoder_cvbs_atomic_check(struct drm_bridge *bridge,
- static void meson_encoder_cvbs_atomic_enable(struct drm_bridge *bridge,
- 					     struct drm_atomic_commit *state)
- {
-+	int ret;
- 	struct meson_encoder_cvbs *encoder_cvbs = bridge_to_meson_encoder_cvbs(bridge);
- 	struct meson_drm *priv = encoder_cvbs->priv;
- 	const struct meson_cvbs_mode *meson_mode;
-@@ -176,34 +205,22 @@ static void meson_encoder_cvbs_atomic_enable(struct drm_bridge *bridge,
- 	writel_bits_relaxed(VENC_VDAC_SEL_ATV_DMD, 0,
- 			    priv->io_base + _REG(VENC_VDAC_DACSEL0));
- 
--	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXBB)) {
--		regmap_write(priv->hhi, HHI_VDAC_CNTL0, 1);
--		regmap_write(priv->hhi, HHI_VDAC_CNTL1, 0);
--	} else if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM) ||
--		 meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXL)) {
--		regmap_write(priv->hhi, HHI_VDAC_CNTL0, 0xf0001);
--		regmap_write(priv->hhi, HHI_VDAC_CNTL1, 0);
--	} else if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
--		regmap_write(priv->hhi, HHI_VDAC_CNTL0_G12A, 0x906001);
--		regmap_write(priv->hhi, HHI_VDAC_CNTL1_G12A, 0);
-+	if (encoder_cvbs->phy) {
-+		ret = phy_power_on(encoder_cvbs->phy);
-+		if (ret)
-+			dev_err(encoder_cvbs->priv->dev,
-+				"Failed to power on CVBS PHY: %d\n", ret);
- 	}
- }
- 
- static void meson_encoder_cvbs_atomic_disable(struct drm_bridge *bridge,
- 					      struct drm_atomic_commit *state)
- {
--	struct meson_encoder_cvbs *meson_encoder_cvbs =
--					bridge_to_meson_encoder_cvbs(bridge);
--	struct meson_drm *priv = meson_encoder_cvbs->priv;
-+	struct meson_encoder_cvbs *encoder_cvbs = bridge_to_meson_encoder_cvbs(bridge);
- 
- 	/* Disable CVBS VDAC */
--	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
--		regmap_write(priv->hhi, HHI_VDAC_CNTL0_G12A, 0);
--		regmap_write(priv->hhi, HHI_VDAC_CNTL1_G12A, 0);
--	} else {
--		regmap_write(priv->hhi, HHI_VDAC_CNTL0, 0);
--		regmap_write(priv->hhi, HHI_VDAC_CNTL1, 8);
--	}
-+	if (encoder_cvbs->phy)
-+		phy_power_off(encoder_cvbs->phy);
- 
- 	writel_relaxed(0, priv->io_base + _REG(ENCI_VIDEO_EN));
- 	priv->venc.current_mode = MESON_VENC_MODE_NONE;
-@@ -211,6 +228,7 @@ static void meson_encoder_cvbs_atomic_disable(struct drm_bridge *bridge,
- 
- static const struct drm_bridge_funcs meson_encoder_cvbs_bridge_funcs = {
- 	.attach = meson_encoder_cvbs_attach,
-+	.detach = meson_encoder_cvbs_detach,
- 	.mode_valid = meson_encoder_cvbs_mode_valid,
- 	.get_modes = meson_encoder_cvbs_get_modes,
- 	.atomic_enable = meson_encoder_cvbs_atomic_enable,
-@@ -221,6 +239,104 @@ static const struct drm_bridge_funcs meson_encoder_cvbs_bridge_funcs = {
- 	.atomic_create_state = drm_atomic_helper_bridge_create_state,
- };
- 
-+struct meson_encoder_cvbs_pdev_ctx {
-+	struct platform_device *pdev;
-+	struct phy *phy;
-+};
-+
-+static void meson_encoder_cvbs_phy_release(void *data)
-+{
-+	struct meson_encoder_cvbs_pdev_ctx *ctx = data;
-+
-+	if (ctx->pdev)
-+		platform_device_unregister(ctx->pdev);
-+
-+	if (ctx->phy)
-+		module_put(ctx->phy->ops->owner);
-+
-+	kfree(ctx);
-+}
-+
-+static struct phy *meson_encoder_cvbs_get_pdev_phy(struct device *dev,
-+						   const char *phy_name)
-+{
-+	int ret;
-+	struct phy *phy;
-+	struct platform_device *pdev;
-+	struct meson_encoder_cvbs_pdev_ctx *ctx;
-+
-+	ctx = kzalloc_obj(*ctx, GFP_KERNEL);
-+	if (!ctx)
-+		return ERR_PTR(-ENOMEM);
-+
-+	ret = devm_add_action_or_reset(dev, meson_encoder_cvbs_phy_release, ctx);
-+	if (ret)
-+		return ERR_PTR(ret);
-+
-+	pdev = platform_device_register_simple(phy_name, PLATFORM_DEVID_NONE, NULL, 0);
-+	if (IS_ERR(pdev))
-+		return ERR_CAST(pdev);
-+	ctx->pdev = pdev;
-+
-+	phy = platform_get_drvdata(pdev);
-+	if (!phy)
-+		return ERR_PTR(-EPROBE_DEFER);
-+
-+	/*
-+	 * platform_get_drvdata() does not bump the module reference
-+	 * count like devm_phy_get() does, so do it manually here.
-+	 */
-+	if (!try_module_get(phy->ops->owner))
-+		return ERR_PTR(-ENODEV);
-+	ctx->phy = phy;
-+
-+	return phy;
-+}
-+
-+static const char *meson_encoder_cvbs_get_pdev_phy_name(enum vpu_compatible compat)
-+{
-+	switch (compat) {
-+	case VPU_COMPATIBLE_GXBB:
-+		return "meson-gxbb-cvbs-dac";
-+	case VPU_COMPATIBLE_GXL:
-+	case VPU_COMPATIBLE_GXM:
-+		return "meson-gxl-cvbs-dac";
-+	case VPU_COMPATIBLE_G12A:
-+		return "meson-g12a-cvbs-dac";
-+	default:
-+		return NULL;
-+	}
-+}
-+
-+static int meson_encoder_cvbs_get_phy(struct meson_encoder_cvbs *encoder_cvbs)
-+{
-+	const char *phy_name;
-+	struct meson_drm *priv = encoder_cvbs->priv;
-+
-+	encoder_cvbs->phy = devm_phy_optional_get(priv->dev, "cvbs-dac");
-+	if (IS_ERR(encoder_cvbs->phy))
-+		return PTR_ERR(encoder_cvbs->phy);
-+	if (encoder_cvbs->phy)
-+		return 0;
-+
-+	phy_name = meson_encoder_cvbs_get_pdev_phy_name(priv->compat);
-+	if (!phy_name) {
-+		dev_info(priv->dev, "CVBS DAC PHY not supported, CVBS disabled\n");
-+		return 0;
-+	}
-+
-+	encoder_cvbs->phy = meson_encoder_cvbs_get_pdev_phy(priv->dev, phy_name);
-+	if (IS_ERR(encoder_cvbs->phy)) {
-+		if (PTR_ERR(encoder_cvbs->phy) == -EPROBE_DEFER)
-+			return -EPROBE_DEFER;
-+
-+		dev_warn(priv->dev, "CVBS DAC PHY unavailable, CVBS disabled\n");
-+		encoder_cvbs->phy = NULL;
-+	}
-+
-+	return 0;
-+}
-+
- static const struct drm_encoder_funcs meson_encoder_cvbs_funcs = {
- 	.destroy = drm_encoder_cleanup,
- };
-@@ -263,6 +379,11 @@ int meson_encoder_cvbs_probe(struct meson_drm *priv)
- 
- 	meson_encoder_cvbs->priv = priv;
- 
-+	/* CVBS Connector DAC PHY */
-+	ret = meson_encoder_cvbs_get_phy(meson_encoder_cvbs);
-+	if (ret)
-+		return dev_err_probe(priv->dev, ret, "Failed to get CVBS DAC PHY\n");
-+
- 	/* Encoder */
- 	ret = drm_encoder_init(priv->drm, &meson_encoder_cvbs->encoder,
- 			       &meson_encoder_cvbs_funcs,
-@@ -301,3 +422,5 @@ void meson_encoder_cvbs_remove(struct meson_drm *priv)
- 		drm_bridge_remove(&meson_encoder_cvbs->bridge);
- 	}
- }
-+
-+MODULE_SOFTDEP("pre: phy-meson-cvbs-dac");
-diff --git a/drivers/gpu/drm/meson/meson_venc.c b/drivers/gpu/drm/meson/meson_venc.c
-index 4abd0c09b442e..502e04f8064f6 100644
---- a/drivers/gpu/drm/meson/meson_venc.c
-+++ b/drivers/gpu/drm/meson/meson_venc.c
-@@ -62,10 +62,6 @@
- 
- /* HHI Registers */
- #define HHI_GCLK_MPEG2		0x148 /* 0x52 offset in data sheet */
--#define HHI_VDAC_CNTL0		0x2F4 /* 0xbd offset in data sheet */
--#define HHI_VDAC_CNTL0_G12A	0x2EC /* 0xbb offset in data sheet */
--#define HHI_VDAC_CNTL1		0x2F8 /* 0xbe offset in data sheet */
--#define HHI_VDAC_CNTL1_G12A	0x2F0 /* 0xbc offset in data sheet */
- #define HHI_HDMI_PHY_CNTL0	0x3a0 /* 0xe8 offset in data sheet */
- 
- struct meson_cvbs_enci_mode meson_cvbs_enci_pal = {
-@@ -1968,15 +1964,6 @@ void meson_venc_disable_vsync(struct meson_drm *priv)
- 
- void meson_venc_init(struct meson_drm *priv)
- {
--	/* Disable CVBS VDAC */
--	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
--		regmap_write(priv->hhi, HHI_VDAC_CNTL0_G12A, 0);
--		regmap_write(priv->hhi, HHI_VDAC_CNTL1_G12A, 8);
--	} else {
--		regmap_write(priv->hhi, HHI_VDAC_CNTL0, 0);
--		regmap_write(priv->hhi, HHI_VDAC_CNTL1, 8);
--	}
--
- 	/* Power Down Dacs */
- 	writel_relaxed(0xff, priv->io_base + _REG(VENC_VDAC_SETTING));
- 
+With a workqueue per mapped device, shared with its parent images, in place
+of rbd_wq, "<A> full-force" returned in 0.2s in the same test.
 
--- 
-2.49.0
+ > +		and monitor requests for the device, allowing unconditional
+ > +		unmapping even when the cluster is permanently inaccessible
 
+2) This is not true for a device whose "rbd map" has not finished. If the
+cluster goes away before the partition scan in device_add_disk(), /dev/rbd0
+and the sysfs device already exist, but the device is not on rbd_dev_list
+yet. "0 full-force" then fails with ENOENT and "rbd map" stays in D state. I
+tested this with a delay added before device_add_disk(). I am fine with only
+correcting the text for this one.
+
+ > +		unless mapped with "noshare".  Mapping the image again on the
+ > +		same host without "noshare" will likewise cause krbd to
+ > +		blocklist its own shared client, failing the new map with
+ > +		ESHUTDOWN and taking down sibling mappings on that client.
+
+3) What matters is how the images were mapped before "full-force", not how
+the image is mapped again. With A removed by "full-force" on a healthy
+cluster:
+
+   - no other mapping on the client: mapping A again without "noshare" works,
+     because the old client is gone;
+   - B on the same client, A mapped again without "noshare": the map fails
+     with ESHUTDOWN and writes to B fail with EIO;
+   - B on the same client, A mapped again with "noshare": the map works, but
+     the old client is blocklisted and writes to B still fail with EIO.
+
+So the text should not suggest that "noshare" on the new map protects the
+siblings.
+
+ > +    during teardown now returns -EINPROGRESS instead of -ENOENT.
+
+4) A plain remove gets -EBUSY if the device is still held open at that
+point. Also, "<id> forceXYZ" was accepted as "force" before and now fails
+with -EINVAL. That is better, but please mention both in the changelog.
+
+Thanks,
+Xiubo
