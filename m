@@ -1,104 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798210625;
-	b=5p+kAvFWwVskM3TILWziup9+pcfVW2NcLoGJPPxYxDWBIl7UVLBjM3hjr+zeS1I9e2i3
-	 EJCbDUVQc6FwqKEB8W5CxhEBGeBFz2L9DRsKFYMKxDkz+ltMLWiSmbexZzV533dbSZ8F3
-	 Nl52AOea25eLrYgyBtxVohhgNOn2zxdQPZCZqKEbEqFQRuskgl6sp42UDXt5E5xj2qMSc
-	 PJIetgJs+xlWmoboy61SYe4i+u5N51T/g3jhwTerJ8Ehi0MX0XBAUGOmNjQ+yJmi4+/R+
-	 /EBYceMlY+rTwS36VfpDhLrj68FFFRRy6PwnxOf2ly28pwwvEG3hQX0Sl3IsBM/f/TQ==
+	t=1798210834;
+	b=vHsWL5vvGAFPq6WIsx1V28sgFHAGCre0SxdC9qnzMHxyUWfCoLlbA7zcFFsU24EEJPH8
+	 FUTBjfT9Ifqhxy3tM7hTzoYuofhwGocDGUDI2cgmbgwFCLyG5Rpjm5uEfNCniCYkGxXjT
+	 2areR+tn9jCxcGYYe+vsVVV6Xbmn8TAnLj+v6gtnZfi4uwcsF5cIIxAjIoP86jv3fItid
+	 +x7SsbecKYCQVZAVdTUOYNbSfDlJS3TqgTgP1GalxTcFzBxsAoVyBsCWXMzGlOaec/2S3
+	 8Tq3DukjKtcu0+d+1Mqoztj6oE8U4mr6PHeQkjaN+kWiSJ2d/mPqCLT/CTAi9z1TlSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798210625;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798210834;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=LN+y7pN2yA8sLI+sDY3G3W1mVnp5H8TWu7xX/k6xDO8=;
-	b=KIN2dzQ4Vq+E0pIxU4J97LqcxeMGkVyvDvAxJUi8D9pnAFvKnKzU4h50iOlszeEuQzCi
-	 J/YsAvlU6GAG7Xad8QHlGwKRwhPK9t35Pd0SqMXKL+aeu11vxqsRgafalgYEs2ZzijyLk
-	 uhv88h5FAjymRhVI54J0Qw9PrMObUtGxll9WTvy9PQ0Imm3ExjzDBfxwBSwqc5RGrB+3i
-	 iurmDTLuCFxQ03ue9QUXA1XmxUzGuMDzyqP5om2mvwCYmghwDV53TGoSfuSL+jxqDsPhK
-	 l7k1KjHnGpkxz+hV5fLL1xbkeb6m4eJyhXwr3cTbQ/eHeNFy/fG18jjifMoyp4NZfxA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=hzBVC5m6UyAxAr+e0Gh40prLJzjiSMiRx+0Zaxtlwew=;
+	b=0/eFUln4QPNait7w9RLHhqAPDNbFZ4OAmxhCOKQQlBxPaNeOPmIKR3dzNLo0gqpM299U
+	 ijvFArJd3tv0UbJPOctdd6GwOVdkmr4PX7e+Fq2YeN3kMLnRG/7VxMvwpu4TtgRfd2ftX
+	 vV/V7F6TJG2aUAMvLbFmtl4wWEbub29xC/3UkCncx9dx2FKJi0FTviERjFMh0J0nI0YRP
+	 GWIK28AGtFCOeGu89PGDSsLJstwhUwD5/6kmxofZfAK4pN9OYfkSqHAovESL6OTnRTRWr
+	 /XtU0WC4LPusWZw1EWvidtsykxxTt+3MSIB7cBM66xfLBBK1zZNVpvcOCt1LCQJfDjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r9B+gQie;
-	arc=none smtp.remote-ip=74.125.229.6
-Received: from mail-dy2-f6.google.com (mail-dy2-f6.google.com [74.125.229.6])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KGKZ7Wwx;
+	arc=none smtp.remote-ip=209.85.208.177
+Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com [209.85.208.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB671606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 14:57:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB671606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C794E606A31F
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 15:00:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C794E606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r9B+gQie
-Received: by mail-dy2-f6.google.com with SMTP id 5a478bee46e88-33e48934fa8so1274518eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 06:57:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KGKZ7Wwx
+Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3aff86b9d91so23828131fa.2
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 07:00:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798210624; x=1798815424; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LN+y7pN2yA8sLI+sDY3G3W1mVnp5H8TWu7xX/k6xDO8=;
-        b=r9B+gQie7+6qXDwCY84ifbzOIqlnem9IUbSuc3vXUZoZ9XUsdOkucc43WcYRzxCqNa
-         Hx/Qf25gfBauIE6hNT5DkNWfScZsKjjML9Elvci7ivINg6nXrPTpin2hRphWCIXgBNHL
-         UtDT2hX6cGWrXOgvYITzoLny7uAJ6K38phCA7BOsjU60B01rLvJ3xDdPiZ2BdQJ6cHnE
-         GLO5ycyiEhPHNL5kNao+vrMl/Tpblkxaw9rmllfOE8OKcQXi2LBsL4ZwAERW3Gw5PpRY
-         QBs7vQeZl+TXQVuDRFN7z2s0/T+K7L+xUx84EvRGYXI1ig9XsukweyLIlkdqwmMyUumY
-         8B3Q==
+        d=gmail.com; s=20260707; t=1798210832; x=1798815632; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hzBVC5m6UyAxAr+e0Gh40prLJzjiSMiRx+0Zaxtlwew=;
+        b=KGKZ7Wwx1uuCDrJWfUC+r4/6WVskCaQE8clY2dvu3F90bs6ff/vDszhV7SM8L+UYPc
+         mRV2O9bsl9sAafCLpYpHgDysyWLtIgNyFWrTUgFZLvtaCgLN7oD8YBUUiAhVVGV0S4oI
+         WaUWQNDZL6pdNNQwE+7JrjwB9SsJSCK/WL9phL7wPOHFOeplkaAs8YvgDTHhafD72RjD
+         DTn13Yb40hcYv2BXLGtUbGmkONNlHinTHOjI2clUjO0Nt7qL5G5sAUUucPUxlrOnBZUs
+         kIROO7E5fwrB2nV6KCVyMej5ACnpblgAR3D35fljKn30y9UlEc6Qz/WmSE7nwLWZ0lBq
+         dPdw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798210624; x=1798815424;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LN+y7pN2yA8sLI+sDY3G3W1mVnp5H8TWu7xX/k6xDO8=;
-        b=SIcyk+Sqcxi7/81ss8ZAW7Lw03w+JAFVpRr5l7kO3feJq2HQ8pl142ReHPCXglcOEH
-         uYNmDi7L8KPAvx8kFlRrM+oL1kr88X07SFkfdQp1bcAAuxC3AKbP0BEKbxe7VuNHkNV3
-         3su7aWoHPVMDpYbGUxLer3ULBbBUK3rZAuYwj639hLrk74UIEwDXmfK3T04A6+aC3XmS
-         MlGlb/ayt1atRGA5ukciBZAyx+XnRezucuVXvn4uZwyZrOpQ+RiOpYrKyf07GWH9bO4T
-         v3pJisBbD2dnIpKGDZaqSyN4CEJwJaDtpO+BbYZ9+XGAz1Hm6MqqHnb/x8PygM+HsJl1
-         UyFw==
-X-Forwarded-Encrypted: i=1; AL+hErETuK1xxECe+q9hEvd6eBcxC7IIaTeeKo1LVbIOSPyqHvyKz3lwrRNG/JPFRSY0k65iVD5xfTyd+SiE4+E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGu9KyZ4Aie6jPNUaW8L/wQF5iZU7LMjI6a/CIHpqy0FlFqqD2B
-	vuMoMuEd/7coCKB6b1shDQTVLJO1r3HkmajRFgjT5XjlXB6ic6wMNsGJ
-X-Gm-Gg: AZFdTZev9mEtAxsuoSPstDm2hyrS7nRvnMDKlTgXhQVBPI4KB2gJX+Z4dyoPsqtf5m2
-	/iGtR063VynapTLy/Ryzkploiziz7/WQuwZnYOfcAxrdSXKUg8BNgPlxt950xL2Cypui2AW8zd9
-	u4Evb4Ib91QX1H4cFrWLQ197D+lFHKaFp6H/7IbCTUiM/qN+1GBKkY0MOEVkJOnu9Dd0oAldVUR
-	Vm6QB+va7vdtybjH89MhEkAV1aRvtFR1VzqVSDr+N56vX0gShdfBvTtzlR8Hq0rrCne2Ukkuqdj
-	0hdR6GnyuO7fZhMUZ8oxPf2l5QBMnXxU7JMw7JZ0gyMT8yUiwgY2gTfYY7my30iDWXQH6SQoIh5
-	fRQHxhe8QZHcEmFo+mnLl2HHfnyHRKh878injmuKXvfsPn+SMAd69KSESN3uFi7oD53OWtwK+Mx
-	tvB5NfkzCL24o98PgvQxHXyGvH/957esSVnn0xftH9w9wCQQPs1+sP2LTrdoZ1wU264QUXLiwUy
-	4fK74y8bIHqPkG+Detj2TTCBpfGR2IyBCcLxV56ZmRO5KTNS6w8k2S3ly0dh1byGpjYopOpnAyf
-	BkUDdLxpbTYS0CFRtXqMh3lw6r0jg+UIShGpjCI38FsKjUGURcXenGZw6vd3HZ0DqjpsFRdBrfL
-	u
-X-Received: by 2002:a05:7300:434b:b0:386:b745:ac60 with SMTP id 5a478bee46e88-38b27831528mr16352472eec.18.1798210623678;
-        Fri, 25 Dec 2026 06:57:03 -0800 (PST)
-Received: from server.lan ([103.213.4.52])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm58724035eec.4.2026.12.25.06.56.59
+        d=1e100.net; s=20260707; t=1798210832; x=1798815632;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hzBVC5m6UyAxAr+e0Gh40prLJzjiSMiRx+0Zaxtlwew=;
+        b=wreSVL3bcTks74bWjBbvdV/zcl/t5eUZc+OS/OssKq5yHyWiVKxjedq6D0iUG8CNd/
+         jt6F92FPGakpmRck5dFe/9tAh4tPv86OOZzcjrQSKOy44H/kTnxf0rmMvx7Ge0FpBJz8
+         gDldIUTLtZ35odeLrKyAPkOrcPy4l+LVuIZwjcw9SWnjLMZXMcYwCvXR4sUJUDjheuYx
+         OHa27bcaq+73tWoXMxlw7dH4wzCuLrMKacEtPBxk1Qtg7bp13Qzkth29G8JiEhAsXgCY
+         wg/4J0r62WLA8wV7nYd5XbOgO8fDg6ZpfJ1M8AAv2xvoQlK+LKndaaNdQHTj/qWSUilt
+         +EWA==
+X-Forwarded-Encrypted: i=1; AL+hErH11EMBzoy0e+zoAp90dS6kN+OZL8pz1Vgh3jaJlPy7dstYdKtySD5pYVXXtbNPRw0Z8oUYvY4xHyQqCg4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEGMRZTmdXvyVQn+ftDXdv8dfnh69h+QEiwS3Usq4ali+zJa17J
+	3u4N1tkQYm7hpySSDHEXJ6TO1JXwLFMsUTdR0SF9dBctv9eXcViZ1LA/
+X-Gm-Gg: AZFdTZd+Fr2G7O/HC8U15PiLzGb96WoHeASXl1DzUgTkTTv1y4TPItVuTdkpgQlPrew
+	sP/NgUomqJohOajK0/4ax63NcYpQaHA0ORlI3SfRTXu+x/TocZ+ffNbEKUoOJLE1Rh4J6nvyP8u
+	Cg+ztXULJ+99soqIf/l+oXMplkU5jLHvPqExXNKWkbxYYujBK/VeLt3g0nTfednLXJiHYA+pHdE
+	9LEMfz4hFqI019X28VqIcvA5TjfFkqK2fRboKhUeqcGBZ264/DWaCcrdOkBDO7zaHvVz5/OMSrr
+	/OQDPrpDEtKvmm8Pn0rvrDnvr1uS2Zw8LhS2+hHsGnSvu5/FId5EoD4lCIl8OpfE3PIJFEPNucA
+	24NsayaZwwGfM2oDnr6I/n+IZL9BMmn6Lr9875ZPRix6R+gHXqY6T2lICw3zoWdY89BLzzjy0yE
+	lCAIBxzAXIdXsSozIAnkB6vMB7jBbP1ByaTJqrcyYZqoB+75mcg4cxHUgPVtsj8QCZnuNN8zWsX
+	keDPxE2WAkGFOj0k77IAFqgsZon40xS0VaEKg6e/OcvpOs4fxgH55YfUGc4P5FKmbpyZfI+SkBg
+	0U8IRXIgMhQt7j8IHgYrMVOUotjxpy+fGErQ7j70VnUjfNdX8GCmJtAy5TJlWlG8p6sEjzWTvPx
+	MmIRg
+X-Received: by 2002:a05:6512:130b:b0:5bf:b7d8:dc0c with SMTP id 2adb3069b0e04-5c5a3d2be47mr2972061e87.56.1798210831513;
+        Fri, 25 Dec 2026 07:00:31 -0800 (PST)
+Received: from xen ([2a03:ec00:b989:e414:8e0:afff:fea1:4b57])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5d220dc1fsm854316e87.43.2026.12.25.07.00.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 06:57:03 -0800 (PST)
-From: Coia Prant <coiaprant@gmail.com>
-To: heiko@sntech.de
-Cc: andrew@lunn.ch,
-	bigfoot@classfun.cn,
-	coiaprant@gmail.com,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	frank-w@public-files.de,
-	krzk+dt@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
+        Fri, 25 Dec 2026 07:00:31 -0800 (PST)
+From: Mark Shishlov <marks.sislovs@gmail.com>
+To: shaggy@kernel.org
+Cc: brauner@kernel.org,
+	sandeen@redhat.com,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	jfs-discussion@lists.sourceforge.net,
+	linux-fsdevel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	pgwipeout@gmail.com,
-	robh@kernel.org
-Subject: Re: (subset) [PATCH v3 0/6] arm64: dts: rockchip: fix GMAC clocks and USB OTG power on RK3568 boards
-Date: Fri, 25 Dec 2026 22:56:50 +0800
-Message-ID: <20261225145649.3883587-2-coiaprant@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <179538782477.3150822.9311810146574826911.b4-ty@b4>
-References: <179538782477.3150822.9311810146574826911.b4-ty@b4>
+	Mark Shishlov <marks.sislovs@gmail.com>
+Subject: [PATCH v2] jfs: refuse to change nointegrity on a read-write mount
+Date: Fri, 25 Dec 2026 17:00:26 +0200
+Message-ID: <20261225150026.84885-1-marks.sislovs@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,15 +105,133 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Heiko,
+Since commit 945be8ca819e ("jfs: convert jfs to use the new mount api"),
+jfs_reconfigure() copies the parsed flags into sbi->flag before it
+compares the old and new JFS_NOINTEGRITY settings.  They are always
+equal, so a read-write remount that changes nointegrity no longer
+switches between the real log and the dummy log.  /proc/mounts reports
+the new option, but the filesystem keeps using the old log.
 
-Thanks for applying the series.
+updateSuper() looks at sbi->flag too and can write the wrong state:
 
-I noticed that patch 5 ("arm64: dts: rockchip: fix USB OTG power on Photonicat in battery mode") was not included in the applied subset.
+ - After remounting a nointegrity mount with integrity or ro,integrity,
+   a clean unmount leaves the superblock marked FM_DIRTY and the next
+   read-write mount fails:
 
-Could you share your thoughts on that patch? If there are any concerns or changes you'd like to see, I'd be happy to update it accordingly.
+     jfs_mount: Mount Failure: File System Dirty.
 
-Thanks!
+ - After an error, remounting with nointegrity makes the unmount mark
+   the superblock FM_CLEAN in spite of the error.
 
-Best regards,
-Coia Prant
+Dropping the early assignment alone would bring the log switch back, but
+that isn't safe on a mount that is in use.  Nothing keeps writers out
+while jfs_umount_rw() closes the log and jfs_mount_rw() opens the other
+one.  With a single process writing to a file, the switch hits
+
+  BUG at jfs_logmgr.c:1585 assert(list_empty(&log->cqueue))
+
+in jfs_flush_journal().  It also can't work after an error, when the
+superblock is dirty and jfs_mount_rw() fails with the log closed.
+
+So refuse to change nointegrity if the filesystem is read-write and
+stays read-write, before any other option is applied, and remove the log
+switch.  The option can still be changed together with a remount to
+read-only or from read-only to read-write, where the log is closed or
+opened anyway and the VFS keeps writers out.
+
+Drop the early assignment as well, so that a remount to read-only closes
+the log with the flags it was opened with.  sbi->flag is then set where
+the code before the conversion set it.  The exception is a remount to
+read-only after an error, which returns early and now leaves sbi->flag
+alone, so the unmount doesn't mark the superblock clean.
+
+Tested in QEMU with KASAN and lockdep: changing the option on rw to rw,
+rw to ro and ro to rw remounts, with concurrent writers for rw to rw,
+and after an error caused by a corrupted directory page.  The on-disk
+s_state was checked after each step.
+
+Fixes: 945be8ca819e ("jfs: convert jfs to use the new mount api")
+Assisted-by: Claude:claude-opus-5-5
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: Mark Shishlov <marks.sislovs@gmail.com>
+---
+Changes in v2:
+ - Refuse the change on a read-write mount instead of making the log
+   switch work again.  v1 crashes if files are being written during the
+   remount, please don't apply it.
+ - This also covers remounts after an error, which no longer set
+   SB_RDONLY in mainline.
+ - Update the documentation, new subject and commit message.
+ - Correct the spelling of my name.
+
+A read-write remount that changes nointegrity now fails with -EINVAL.
+Since v6.13 it returned success without switching the log.
+
+v1: https://lore.kernel.org/r/20261202210912.3437967-1-marks.sislovs@gmail.com
+
+ Documentation/admin-guide/jfs.rst |  2 ++
+ fs/jfs/super.c                    | 24 +++++++++++-------------
+ 2 files changed, 13 insertions(+), 13 deletions(-)
+
+diff --git a/Documentation/admin-guide/jfs.rst b/Documentation/admin-guide/jfs.rst
+index 9e12d936bc90..bbbd7cf1137e 100644
+--- a/Documentation/admin-guide/jfs.rst
++++ b/Documentation/admin-guide/jfs.rst
+@@ -32,6 +32,8 @@ integrity(*)
+                 Commit metadata changes to the journal.  Use this option to
+ 		remount a volume where the nointegrity option was
+ 		previously specified in order to restore normal behavior.
++		A volume mounted read-write has to be remounted read-only
++		first, e.g. with remount,ro,integrity and then remount,rw.
+ 
+ errors=continue
+                         Keep going on a filesystem error.
+diff --git a/fs/jfs/super.c b/fs/jfs/super.c
+index e7b43c2860a3..faef7593b3fc 100644
+--- a/fs/jfs/super.c
++++ b/fs/jfs/super.c
+@@ -372,10 +372,19 @@ static int jfs_reconfigure(struct fs_context *fc)
+ 	if (ctx->resize && sb_emergency_ro(sb))
+ 		return -EROFS;
+ 
++	/* The log can't be switched while the filesystem is in use. */
++	if (!sb_rdonly(sb) && !readonly &&
++	    (JFS_SBI(sb)->flag & JFS_NOINTEGRITY) != (flag & JFS_NOINTEGRITY)) {
++		pr_err("JFS: can't change nointegrity on a read-write mount\n");
++		return -EINVAL;
++	}
++
+ 	sync_filesystem(sb);
+ 
+-	/* Transfer results of parsing to the sbi */
+-	JFS_SBI(sb)->flag = ctx->flag;
++	/*
++	 * Transfer results of parsing to the sbi.  sbi->flag is updated
++	 * below, as the log has to be closed with the old flags.
++	 */
+ 	JFS_SBI(sb)->uid = ctx->uid;
+ 	JFS_SBI(sb)->gid = ctx->gid;
+ 	JFS_SBI(sb)->umask = ctx->umask;
+@@ -431,17 +440,6 @@ static int jfs_reconfigure(struct fs_context *fc)
+ 		JFS_SBI(sb)->flag = flag;
+ 		return rc;
+ 	}
+-	if ((JFS_SBI(sb)->flag & JFS_NOINTEGRITY) != (flag & JFS_NOINTEGRITY)) {
+-		if (!sb_rdonly(sb)) {
+-			rc = jfs_umount_rw(sb);
+-			if (rc)
+-				return rc;
+-
+-			JFS_SBI(sb)->flag = flag;
+-			ret = jfs_mount_rw(sb, 1);
+-			return ret;
+-		}
+-	}
+ 	JFS_SBI(sb)->flag = flag;
+ 
+ 	return 0;
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.56.1
+
