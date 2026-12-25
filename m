@@ -1,89 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798238059;
-	b=gjtiu6BPsAhbLsAuSQo9jkdNz0RrflrKyfQOThnY4lDj0Cu17BTNUZ52To8x0y6GslJY
-	 ioVdVJNqpL+Vq2QypWX0kI9Ly/iLe4KTP4rZfh50fXut4WTVdQmZiKd2a/tgglJSHJitD
-	 cuT/ObUc75RqJHCmgHs/yptHq0u6TqZreeHvpQ+hOJeJgIrj5JOolq1yrVvLe7OGwwvT8
-	 B48YZtRmT8v1VMJXv5lJ/XYqFip6POl99f8D9h8SEOpsZfR3Mt9WpXSvrbxWBN830Ql7e
-	 pp9U/AZ92GTcJE2GppfQo0STdDkhSWzKUREmhVJpfOLMmxvknI3CofGGZL/c1IhpvBw==
+	t=1798238064;
+	b=J1Z8HXkOlR7VtlLjL8q7FlAPwRql2WTgmlkRBUdKm5ImkNftNkL+a1eWbLG6wfuIWRuk
+	 t58kqDriM+MOZCPYMVmC/8zK68n/d3Oz52U4oLmMhGf5BMH3aac6fVW1KfJUO8Pm2H5i1
+	 aIf5bHppOc2tlr8BkEWkJe1z0SGR13qQmHvPdz/j/JRxBQlM2pd8K5FYti0wQq92a3ZsV
+	 UhkwpNe1gAnCmZX0deECJRLCjSSJLRLhIeMFfuMS9E5wZWbcP2HLw2qsCLkGj2zHphBPb
+	 YLFF8xKDHV293ffw+GRaYKDaRaSxl1uB/8fqDrrThwpctnZPmYNHWN6jJthmazIAw/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798238059;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798238064;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=S6vMv7RY82629AwyrK14VjlsBJuNolvp+IN9uGUyJxE=;
-	b=KDrkDaiV9U9gMtpS3VbJfrtKRIPoYyxVMo4SW8pd6z69H28sjt+kCQxf4qzn8oExJ3LF
-	 qwKaBQIiCYz+ePaS/6jBoP8I00UV1M+PTQh3GIJl+H+ZbiBWkpq3VzA0hnx4a44Y14WUV
-	 vSV2VI6333LK0J/EqtGmUwGt/Wh8yA4lnA3Rw59gMeIwSylHUEny5moi45+DuuQBrgGGL
-	 TbVzzylr9BKeDYOMDcuWYdeXUtC63ylDvGILkAAqX4j2+G+FErr1K5crCJQu9zxPbT23p
-	 HEmvBbZc6fdDo4j1+BLV3ssfi5k+4CP/puKRTHAkM1Wxr4xTdcxhP13UpfxaqtKfVIA==
+	bh=saulwmVV1c2FY0lJ10hjeU365hRj7Sybl9a4eMFl2SU=;
+	b=L3DMF0BGTTkLq+FTcTgJE85OpytxLyl1I2MypEai2at7Dc3VmRDBSFjkrNl06QHVKWL4
+	 MxntdswqKnfR0N+tDWO11tpYvlM5qv1LD6eTpyHieIOyVZJzy9PyW9Qh+JujW0yfahmZt
+	 Kr/BMxlNiB6POHOHMLGFI47hBcNY+SVCMxywe4RTGuWAu9aA45r/ayOXkfpQROWuMz8ra
+	 BHDcv0V7YLt4I8n431faVZDXLl2E2V0HJA96tkBC6TCjDSN4grYJ9ns9/1jFP7QWi9CDm
+	 874NNOHEyzjV9T/0SRvhv1d4T7wOCyKsBUu2fqYgcUbWaPPktRiVEoLfm2fQXkEIpwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DYGUy53r;
-	arc=none smtp.remote-ip=209.85.160.177
-Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X2I0MKlz;
+	arc=none smtp.remote-ip=209.85.219.44
+Received: from mail-qv1-f44.google.com (mail-qv1-f44.google.com [209.85.219.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74E45606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 22:34:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74E45606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BD8F606A31F
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 22:34:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BD8F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DYGUy53r
-Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-5604f82e240so49020611cf.0
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 14:34:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X2I0MKlz
+Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-92485961ff3so39438236d6.2
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 14:34:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798238058; x=1798842858; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798238063; x=1798842863; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=S6vMv7RY82629AwyrK14VjlsBJuNolvp+IN9uGUyJxE=;
-        b=DYGUy53rzlSkLenbAYiGgVhpqqcaxL4lQQ/AbOGBJHpxTKKcQI5fNGP0haQd5urMFA
-         eU3tj8IRx+daeuULGxQPYgxlplXP104IggOikiDqkd+GPzPxF8Ibid1Y8e9tKqdv6nPf
-         EVZ7uM0D7iEGlpkgz7eOEQp4iUPqXsmVSqU0jyBZiMe+9bF1jKZRMblOiSTYHn0bw+U9
-         s1R05vk7RVl90EaMN5p4d0PooBpXS211L4GzP5Hqjo0kApV2GWchIQy2ezvCIWSx+oYx
-         u4Wa+EoX8PkrNyJWgpjM8ZHOnuxrLw+W40YGFz1IhgyV0jC/QRScc9kwfPoHeyMod2b7
-         Y/vg==
+        bh=saulwmVV1c2FY0lJ10hjeU365hRj7Sybl9a4eMFl2SU=;
+        b=X2I0MKlz5zMjwAeV1O0czV9+Mhq52xHCO2tHA6D+yIlhSDHC449KvVopv2qCdibuc1
+         ltT+xNFvyUXOA/LjQRf9XEySSLCqFjMAaaeSD5VYExpwGexdtKxBJ79Dd412jBHKGeNK
+         d2vmigZDp7xpGlFOZVV+phaFtNfENbZoPxSa/zgXQnpyzBDAG9Txy1uW915RwdPW2a+y
+         GMWQaKDUnGu6WH6scRwq44krDBtsoqaiCIduGm3Q5lG1Q2nXNzQeODAffePOUzIEInZ4
+         0HHYd7NfrY+L+xLNFdC30SJXWJy1Tif1+giyakkRo+lux63z9It8wqps06DjG4Wfkx5s
+         bMCQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798238058; x=1798842858;
+        d=1e100.net; s=20260707; t=1798238063; x=1798842863;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=S6vMv7RY82629AwyrK14VjlsBJuNolvp+IN9uGUyJxE=;
-        b=gD+BZLO1S3JqONKfbXqglvAZtR9bIngUxbAAac5w/Xqaiam8zoys6uY2lf/eMIrtb6
-         smG+EI2fN54jI57bDKD9LJG6NP55ujq0jzGBZicnZ0wM/33/d5+lBHMVDN0Ecgp5UCbi
-         Kf3tgPiRNUhojaFFaPTAT12leYVVZoK5CerzxUsPaLpLFENVCjwDch3lng4NeDG3fQ2T
-         IMzO/9ppIwwwKDh+CW9+c8AAvYIR3cQj6tuwXAGjGAxQtsr9WPRgyjY9hAd9luGkHU6o
-         L24u8PQMcsh4qsAngbfnhg0V9Pz7VbpQBwPvxZiYJqROLRdC6kfypkQDw8nrFHivZunb
-         v8Ow==
-X-Forwarded-Encrypted: i=1; AL+hErHI1bOlja9bGpWqDU4Efx/qY8bvPHHsaMHI9wqVHQx1xcMdzdw55k8s1v6hZBbv96Z2gkGlfx4j46kkGrQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGfVa6rw9sntP7peg2NIvspi2XKQnCqL2dFP0IPIvqQEDGduyf3
-	RosvT32LJpxK4C5cpsJpm2lWU3d7Ur/iIMlzF0n0tIWqowsUhz9Wz1tb
-X-Gm-Gg: AZFdTZdN07pU11K8m3IJQ8AG1RXW2Ppt0cA9FfqsZA2uDwZpRkTaBJJHV5/XzRPdT3v
-	YYkKzeYoZTIQAFirTWywmw+TVAz3WdwxGQIRjaZdDaZnnqMj/OYNNohiCreCLS2tHuXH+Lw1jGk
-	JqBb/MMaLYE5n201EXqyxoxGxn71OSYzNNbBsGhr1RNyXX6axShBEB/3Uw3pDinKr+BHdjDpEhe
-	7K9MfHzPJJiS//uizcNWIgyyoulSJR68o9fGfr6YZY/xLHt2ekFv863w4KyFM1qNL4qQozliF8q
-	4pH6VfiXcyNLzk8LUKSLXT9tMw1L2+JAUhT2/W4W6Odm5wM6j3KGCBLepgiBxC2wNunIiw4t7sL
-	+MZ4cFjoLVE2nTMtahQLEEh13rFgjjr3Kyj3VjBhsXEx6CKETFaQGt/oy+JV1UO+ofU0xgzZedN
-	dAOEDMUuaH18p312S60mz9j3Z62afG/KgY7BF0RgoiWUhSBXDKr2zU281TvQIWFOrUeRvbKFj4e
-	N6HaRFXCAQ5n0kJd0csIE3Fzbd7kR0EDQsmk/0MlDibfffNmVyKNOlSxnrG0Qj65JG9FU5psvTl
-	UslaHvTzeBU0c3rylGuAcjLJ4XouaeCzriR+Qu2I7H+Nd+7/dIW3aIwXBwUocGTRjXwEI3/nsnp
-	HsGM=
-X-Received: by 2002:a05:622a:40f:b0:560:83fa:fbb2 with SMTP id d75a77b69052e-5608f49164fmr229381071cf.57.1798238058397;
-        Fri, 25 Dec 2026 14:34:18 -0800 (PST)
+        bh=saulwmVV1c2FY0lJ10hjeU365hRj7Sybl9a4eMFl2SU=;
+        b=quoFCk6RLNoTtAUQYHeArmWwMvMBhFjyHhoXenZQeQr+Q9cclAv0kaFiDltVUtclhu
+         DsIu0Hkc/ULmacLWD32dEOspdKogXSdABCdrKCVc6jUO1fZSWL13tQcwDoJcxUtCg54Z
+         CoaDlrY+twr9NdJEm7qm1RLVC/v4bAP7j6T6HS425jwNaYpxuiyq2uPqRnvPgSp+Noz8
+         nJK3dz15hNa26z6ZSzklbWmFC3glfzrd+S4gjrXnXT79YFVxFHkrrOcrOKy8pxVBNfvn
+         TqQhbog/4bGPg8tAH1HxAOlTZByboqvl2IXtgB+TfImQN0oJH++xxhkR75Cq4pGRCyBw
+         J1NQ==
+X-Forwarded-Encrypted: i=1; AL+hErEltJZaCcamkyudHoyw7Iw2vNLEFFGh/Desgo12I/NKDipvppemAcMeITXUvr79jLQcrpPUjHZaWakVkEA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGtqU1iRyg0+O43WiNJvv3tjQkMxweHI9PLoJKjCuVSnZLuyFZB
+	tGtxWFLprO9E8aSQv23kJjhakELdh0oQ5mug/xQmC5hacMvAMumbRbmv
+X-Gm-Gg: AZFdTZfSGefm5M1GC/E/wiGk3eZ0u1BkGxLBQkf+thbBQlR0aST1JJ4dQuMMEWLdy9W
+	osE/e3RMO93H7uDdXCsyVN+8bt+JgzFWe50z7xfB59HhLD4U8aBh9d5rcQo9Ch2ind2pk6XH9PK
+	NKkh3aoMOOhNNXurxwkIJgik8ZIFIZ2IAIwqJZBonqkRdN/EKa0p3P1MWh/U/wK8h/JTvc31cYg
+	M+m1HMFx1xHRQ6cv7rl4N0NbkE8lUFXJP4v9IP6znq3DM0lp+/HioWKHc/482cCaZ566/33D6ag
+	KHJ0S5ujXvUo/XnNpp8H3SPkisJ6knhYZjYD2us5F7+qhYSFKPfAUwIih0N3wawT0uXMIVTx2DJ
+	eZmNB0QjwF8JGXi1LNJtH797TMOt06LUz38iUCxcFxeiIHKo1CGqauOFUavkRYdQFU7tTdbmp4O
+	FLB4waVWBSaGNxQJzDYofH6X1ePCxvzrFuMdMA63sSc2jfkbb+sRigTEzYXXcWuyhuXS7Kykvn2
+	yXTKgmgiVrpPRQODStrwMzv9MkLNsPqf2gfc5a1DifyAC7KJoIxjrERRnYbab3INdT6oaQqDT/5
+	X8eS03WUesth1q40mgICeYmFtSudcpqTGRby+W82b+txzV8KkUksjpnwUAYi/seSzukeDyPgSEl
+	LoqE=
+X-Received: by 2002:a05:6214:19cb:b0:923:c917:9eb7 with SMTP id 6a1803df08f44-9249fc64360mr235512276d6.10.1798238063359;
+        Fri, 25 Dec 2026 14:34:23 -0800 (PST)
 Received: from localhost ([72.53.202.194])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-56073e16097sm155845031cf.22.2026.12.25.14.34.16
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef40935sm167648896d6.40.2026.12.25.14.34.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 14:34:17 -0800 (PST)
+        Fri, 25 Dec 2026 14:34:22 -0800 (PST)
 From: Felix Huang <akafelixab@gmail.com>
-Date: Fri, 25 Dec 2026 17:33:33 -0500
-Subject: [PATCH v2 1/2] kfifo: clean up KUnit test style
+Date: Fri, 25 Dec 2026 17:33:34 -0500
+Subject: [PATCH v2 2/2] kfifo: add tests for kfifo_avail and full-FIFO
+ behavior
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261225-kfifo-kunit-tests-v2-1-19920b4aee61@gmail.com>
+Message-Id: <20261225-kfifo-kunit-tests-v2-2-19920b4aee61@gmail.com>
 References: <20261225-kfifo-kunit-tests-v2-0-19920b4aee61@gmail.com>
 In-Reply-To: <20261225-kfifo-kunit-tests-v2-0-19920b4aee61@gmail.com>
 To: Andrew Morton <akpm@linux-foundation.org>, 
@@ -103,205 +104,100 @@ To: Andrew Morton <akpm@linux-foundation.org>,
 Cc: kunit-dev@googlegroups.com, linux-kernel@vger.kernel.org, 
  Felix Huang <akafelixab@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798238049; l=7086;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798238049; l=3109;
  i=akafelixab@gmail.com; s=20261128; h=from:subject:message-id;
- bh=bwcNlsL8EXfFfbC8btpSQOQAW6lnm6/kNBaVCIQYdrs=;
- b=g5IihiAXfk/8mybjLDeRnivx8ws7rtjA6kZNyodErRZl5v2OxYzDM2eInPq+n6U6otroqcJXu
- xSIA/YTl8czCYuXYhi2mSfH9AKRevSdgKtH1rceCNLi++iiBlonINrc
+ bh=i3iwrrjtD2YbWDarkpRhCc4cLPFXN0sIQg9h67YlQXM=;
+ b=IAgu/YDLKV1rpU8TujoYhLBB5hLn1LwDeVIbKF54W0UKC1knYRo5BI7XUkz0RQTP7b39v9Cbd
+ /WpmNWZrLLeDqYur/LVI53VPaVl6PgourudtXrdzLAJdNZIceRjRh66
 X-Developer-Key: i=akafelixab@gmail.com; a=ed25519;
  pk=Axl3BM1UWa+m0/AWcEhRIdIk/WY9FnY4wZkyQn64uVY=
 
-Clean up the kfifo KUnit test to follow the kernel coding style.
+Add KUnit tests covering kfifo_avail() and the behavior of a full
+FIFO.
 
-Replace // comments with the preferred /* */ comment style and remove
-comments that merely restate the following code. Move loop counter
-declarations to the beginning of their functions and use ARRAY_SIZE()
-instead of hardcoded element counts.
-
-Also fix the misspelled test name "initiliaze" and update its
-corresponding KUNIT_CASE() entry.
-
-No functional change is intended.
+Verify that kfifo_avail() reports the remaining writable capacity as
+elements are added and removed. Also verify that a full FIFO rejects
+further kfifo_put() calls and that reading an element makes space
+available again.
 
 Signed-off-by: Felix Huang <akafelixab@gmail.com>
 ---
- lib/tests/kfifo_kunit.c | 59 ++++++++++++++++++++++++++-----------------------
- 1 file changed, 31 insertions(+), 28 deletions(-)
+ lib/tests/kfifo_kunit.c | 55 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
 
 diff --git a/lib/tests/kfifo_kunit.c b/lib/tests/kfifo_kunit.c
-index a85eedc3195a..233ceb896fb4 100644
+index 233ceb896fb4..3bdd6d459a41 100644
 --- a/lib/tests/kfifo_kunit.c
 +++ b/lib/tests/kfifo_kunit.c
-@@ -38,12 +38,13 @@ static void kfifo_test_define_should_define_an_empty_fifo(struct kunit *test)
- static void kfifo_test_len_should_ret_n_of_stored_elements(struct kunit *test)
- {
- 	u8 buffer1[N_ELEMENTS];
--
--	for (int i = 0; i < N_ELEMENTS; i++)
--		buffer1[i] = i + 1;
-+	int i;
- 
- 	DEFINE_KFIFO(my_fifo, u8, KFIFO_SIZE);
- 
-+	for (i = 0; i < N_ELEMENTS; i++)
-+		buffer1[i] = i + 1;
-+
- 	KUNIT_EXPECT_EQ(test, kfifo_len(&my_fifo), 0);
- 
- 	kfifo_in(&my_fifo, buffer1, N_ELEMENTS);
-@@ -60,19 +61,20 @@ static void kfifo_test_put_should_insert_and_get_should_pop(struct kunit *test)
- {
- 	u8 out_data = 0;
- 	int processed_elements;
-+	int i;
- 	u8 elements[] = { 3, 5, 11 };
- 
- 	DEFINE_KFIFO(my_fifo, u8, KFIFO_SIZE);
- 
--	// If the fifo is empty, get returns 0
-+	/* An empty FIFO returns no element. */
- 	processed_elements = kfifo_get(&my_fifo, &out_data);
- 	KUNIT_EXPECT_EQ(test, processed_elements, 0);
- 	KUNIT_EXPECT_EQ(test, out_data, 0);
- 
--	for (int i = 0; i < 3; i++)
-+	for (i = 0; i < ARRAY_SIZE(elements); i++)
- 		kfifo_put(&my_fifo, elements[i]);
- 
--	for (int i = 0; i < 3; i++) {
-+	for (i = 0; i < ARRAY_SIZE(elements); i++) {
- 		processed_elements = kfifo_get(&my_fifo, &out_data);
- 		KUNIT_EXPECT_EQ(test, processed_elements, 1);
- 		KUNIT_EXPECT_EQ(test, out_data, elements[i]);
-@@ -84,12 +86,13 @@ static void kfifo_test_in_should_insert_multiple_elements(struct kunit *test)
- 	u8 in_buffer[] = { 11, 25, 65 };
- 	u8 out_data;
- 	int processed_elements;
-+	int i;
- 
- 	DEFINE_KFIFO(my_fifo, u8, KFIFO_SIZE);
- 
--	kfifo_in(&my_fifo, in_buffer, 3);
-+	kfifo_in(&my_fifo, in_buffer, ARRAY_SIZE(in_buffer));
- 
--	for (int i = 0; i < 3; i++) {
-+	for (i = 0; i < ARRAY_SIZE(in_buffer); i++) {
- 		processed_elements = kfifo_get(&my_fifo, &out_data);
- 		KUNIT_EXPECT_EQ(test, processed_elements, 1);
- 		KUNIT_EXPECT_EQ(test, out_data, in_buffer[i]);
-@@ -99,18 +102,19 @@ static void kfifo_test_in_should_insert_multiple_elements(struct kunit *test)
- static void kfifo_test_out_should_pop_multiple_elements(struct kunit *test)
- {
- 	u8 in_buffer[] = { 11, 25, 65 };
--	u8 out_buffer[3];
-+	u8 out_buffer[ARRAY_SIZE(in_buffer)];
- 	int copied_elements;
-+	int i;
- 
- 	DEFINE_KFIFO(my_fifo, u8, KFIFO_SIZE);
- 
--	for (int i = 0; i < 3; i++)
-+	for (i = 0; i < ARRAY_SIZE(in_buffer); i++)
- 		kfifo_put(&my_fifo, in_buffer[i]);
- 
--	copied_elements = kfifo_out(&my_fifo, out_buffer, 3);
--	KUNIT_EXPECT_EQ(test, copied_elements, 3);
-+	copied_elements = kfifo_out(&my_fifo, out_buffer, ARRAY_SIZE(out_buffer));
-+	KUNIT_EXPECT_EQ(test, copied_elements, ARRAY_SIZE(in_buffer));
- 
--	for (int i = 0; i < 3; i++)
-+	for (i = 0; i < ARRAY_SIZE(in_buffer); i++)
- 		KUNIT_EXPECT_EQ(test, out_buffer[i], in_buffer[i]);
- 	KUNIT_EXPECT_TRUE(test, kfifo_is_empty(&my_fifo));
- }
-@@ -121,7 +125,7 @@ static void kfifo_test_dec_init_should_define_an_empty_fifo(struct kunit *test)
- 
- 	INIT_KFIFO(my_fifo);
- 
--	// my_fifo is a struct with an inplace buffer
-+	/* my_fifo is a struct with an inplace buffer */
- 	KUNIT_EXPECT_FALSE(test, __is_kfifo_ptr(&my_fifo));
- 
- 	KUNIT_EXPECT_TRUE(test, kfifo_initialized(&my_fifo));
-@@ -129,16 +133,15 @@ static void kfifo_test_dec_init_should_define_an_empty_fifo(struct kunit *test)
- 
- static void kfifo_test_define_should_equal_declare_init(struct kunit *test)
- {
--	// declare a variable my_fifo of type struct kfifo of u8
- 	DECLARE_KFIFO(my_fifo1, u8, KFIFO_SIZE);
--	// initialize the my_fifo variable
- 	INIT_KFIFO(my_fifo1);
- 
--	// DEFINE_KFIFO declares the variable with the initial value
--	// essentially the same as calling DECLARE_KFIFO and INIT_KFIFO
-+	/*
-+	 * DEFINE_KFIFO() both declares and initializes the FIFO, equivalent to
-+	 * DECLARE_KFIFO() followed by INIT_KFIFO().
-+	 */
- 	DEFINE_KFIFO(my_fifo2, u8, KFIFO_SIZE);
- 
--	// my_fifo1 and my_fifo2 have the same size
- 	KUNIT_EXPECT_EQ(test, sizeof(my_fifo1), sizeof(my_fifo2));
- 	KUNIT_EXPECT_EQ(test, kfifo_initialized(&my_fifo1),
- 			kfifo_initialized(&my_fifo2));
-@@ -146,22 +149,20 @@ static void kfifo_test_define_should_equal_declare_init(struct kunit *test)
- 			kfifo_is_empty(&my_fifo2));
- }
- 
--static void kfifo_test_alloc_should_initiliaze_a_ptr_fifo(struct kunit *test)
-+static void kfifo_test_alloc_should_initialize_a_ptr_fifo(struct kunit *test)
- {
- 	int ret;
- 	DECLARE_KFIFO_PTR(my_fifo, u8);
- 
- 	INIT_KFIFO(my_fifo);
- 
--	// kfifo_initialized returns false signaling the buffer pointer is NULL
-+	/* kfifo_initialized returns false signaling the buffer pointer is NULL */
- 	KUNIT_EXPECT_FALSE(test, kfifo_initialized(&my_fifo));
- 
--	// kfifo_alloc allocates the buffer
- 	ret = kfifo_alloc(&my_fifo, KFIFO_SIZE, GFP_KERNEL);
- 	KUNIT_EXPECT_EQ_MSG(test, ret, 0, "Memory allocation should succeed");
- 	KUNIT_EXPECT_TRUE(test, kfifo_initialized(&my_fifo));
- 
--	// kfifo_free frees the buffer
- 	kfifo_free(&my_fifo);
- }
- 
-@@ -172,7 +173,7 @@ static void kfifo_test_peek_should_not_remove_elements(struct kunit *test)
- 
- 	DEFINE_KFIFO(my_fifo, u8, KFIFO_SIZE);
- 
--	// If the fifo is empty, peek returns 0
-+	/* If the fifo is empty, peek returns 0 */
- 	processed_elements = kfifo_peek(&my_fifo, &out_data);
- 	KUNIT_EXPECT_EQ(test, processed_elements, 0);
- 
-@@ -188,9 +189,11 @@ static void kfifo_test_peek_should_not_remove_elements(struct kunit *test)
- 
+@@ -201,6 +201,59 @@ static void kfifo_test_peek_should_not_remove_elements(struct kunit *test)
  	KUNIT_EXPECT_EQ(test, kfifo_len(&my_fifo), 3);
+ }
  
--	// Using peek doesn't remove the element
--	// so the read element and the fifo length
--	// remains the same
-+	/*
-+	 * Using peek doesn't remove the element
-+	 * so the read element and the fifo length
-+	 * remains the same
-+	 */
- 	processed_elements = kfifo_peek(&my_fifo, &out_data);
- 	KUNIT_EXPECT_EQ(test, processed_elements, 1);
- 	KUNIT_EXPECT_EQ(test, out_data, 3);
-@@ -207,7 +210,7 @@ static struct kunit_case kfifo_test_cases[] = {
- 	KUNIT_CASE(kfifo_test_out_should_pop_multiple_elements),
- 	KUNIT_CASE(kfifo_test_dec_init_should_define_an_empty_fifo),
++static void kfifo_test_avail_tracks_free_space(struct kunit *test)
++{
++	DEFINE_KFIFO(my_fifo, u8, KFIFO_SIZE);
++
++	KUNIT_EXPECT_EQ(test, kfifo_len(&my_fifo), 0);
++	KUNIT_EXPECT_EQ(test, kfifo_avail(&my_fifo), KFIFO_SIZE);
++	KUNIT_EXPECT_FALSE(test, kfifo_is_full(&my_fifo));
++
++	KUNIT_ASSERT_EQ(test, kfifo_put(&my_fifo, 0), 1);
++
++	KUNIT_EXPECT_EQ(test, kfifo_len(&my_fifo), 1);
++	KUNIT_EXPECT_EQ(test, kfifo_avail(&my_fifo), KFIFO_SIZE - 1);
++	KUNIT_EXPECT_FALSE(test, kfifo_is_full(&my_fifo));
++
++	kfifo_reset(&my_fifo);
++
++	KUNIT_EXPECT_EQ(test, kfifo_len(&my_fifo), 0);
++	KUNIT_EXPECT_EQ(test, kfifo_avail(&my_fifo), KFIFO_SIZE);
++	KUNIT_EXPECT_FALSE(test, kfifo_is_full(&my_fifo));
++}
++
++static void kfifo_test_full_fifo_rejects_put(struct kunit *test)
++{
++	u8 value;
++	int i;
++
++	DEFINE_KFIFO(my_fifo, u8, KFIFO_SIZE);
++
++	for (i = 0; i < KFIFO_SIZE; i++)
++		kfifo_put(&my_fifo, i);
++
++	KUNIT_EXPECT_EQ(test, kfifo_len(&my_fifo), KFIFO_SIZE);
++	KUNIT_EXPECT_EQ(test, kfifo_avail(&my_fifo), 0);
++	KUNIT_EXPECT_TRUE(test, kfifo_is_full(&my_fifo));
++
++	KUNIT_EXPECT_EQ(test, kfifo_put(&my_fifo, U8_MAX), 0);
++	KUNIT_EXPECT_EQ(test, kfifo_len(&my_fifo), KFIFO_SIZE);
++	KUNIT_EXPECT_EQ(test, kfifo_avail(&my_fifo), 0);
++
++	KUNIT_ASSERT_EQ(test, kfifo_get(&my_fifo, &value), 1);
++	KUNIT_EXPECT_EQ(test, value, 0);
++
++	KUNIT_EXPECT_EQ(test, kfifo_len(&my_fifo), KFIFO_SIZE - 1);
++	KUNIT_EXPECT_EQ(test, kfifo_avail(&my_fifo), 1);
++	KUNIT_EXPECT_FALSE(test, kfifo_is_full(&my_fifo));
++
++	KUNIT_EXPECT_EQ(test, kfifo_put(&my_fifo, U8_MAX), 1);
++
++	KUNIT_EXPECT_EQ(test, kfifo_len(&my_fifo), KFIFO_SIZE);
++	KUNIT_EXPECT_EQ(test, kfifo_avail(&my_fifo), 0);
++	KUNIT_EXPECT_TRUE(test, kfifo_is_full(&my_fifo));
++}
++
+ static struct kunit_case kfifo_test_cases[] = {
+ 	KUNIT_CASE(kfifo_test_reset_should_clear_the_fifo),
+ 	KUNIT_CASE(kfifo_test_define_should_define_an_empty_fifo),
+@@ -212,6 +265,8 @@ static struct kunit_case kfifo_test_cases[] = {
  	KUNIT_CASE(kfifo_test_define_should_equal_declare_init),
--	KUNIT_CASE(kfifo_test_alloc_should_initiliaze_a_ptr_fifo),
-+	KUNIT_CASE(kfifo_test_alloc_should_initialize_a_ptr_fifo),
+ 	KUNIT_CASE(kfifo_test_alloc_should_initialize_a_ptr_fifo),
  	KUNIT_CASE(kfifo_test_peek_should_not_remove_elements),
++	KUNIT_CASE(kfifo_test_avail_tracks_free_space),
++	KUNIT_CASE(kfifo_test_full_fifo_rejects_put),
  	{},
  };
+ 
 
 -- 
 2.98.0
