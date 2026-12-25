@@ -1,91 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798212135;
-	b=dUENvzqAYpvKD9CMdJ5WO0woi4OK6O+m8sCxouvLCkqt/j03CLeDDZVVufyWY8hiiHJe
-	 ++lSpoK8EnOl0mo4Mq+ugsfDHcBFI+iK+4ucfpwSA39rMRLBGYZSS1KGlSKJDNTOTW9bg
-	 ZqNkJ5ANXl67MUvRokIg4XnGkEjsKNp2Qa+KsDvBSgwv9zMLpjf0L6js8HS40rvdixSIx
-	 ODRDrcJ+wwGvb+EwoG6T1JT6KpsJZryYRziSVGDG8Uxw5V/giXZYW6bkUVLscoLbYfTuE
-	 5FY9IzfmzF9RC2HHTTb9tqIFBwh28Np+oPv95EzJiYrI5UHdf/S3UhR65fkCSxrxDIw==
+	t=1798212145;
+	b=Y9k5xym0iEsuCydjukUNiBGvi6mYExv/ixnRj3sgy0vMIJ1Tp/2Bu7m2+8+a00TkDEOQ
+	 jSvAON4/uSkDtz2D0Ji4/hzGLypT6rzCDuJkLFBSz0dtzAKl2nuT+S7tsjL7HIcgvTzEM
+	 DwnIhf12LVkqouvezo5GGTZ0cjbB0+l6x74zYOdBfEtMWLAIargYrAtM+msNCVhvYkqgJ
+	 uoSMjJjqv5R5fD+lFuRkreOmqjHK/80DQrDxfjHxJEAj4c0duAouZKNiaL4Oegv9Hrgp3
+	 T3bnHg3+OOnK4wJs83mwkhjD0+Sx5aDk8t9DXB7QoFvuXXSwgmIO+c13YA6oU8Pkv0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798212135;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798212145;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=TK1AwJ6/3rsBdpKmgSHx7NOwlgZq06j49tfE8ITeTnk=;
-	b=qxt7OyqVEfJXXEYXv7rXy5BROZfaE7cis7zHd+1FSdbeEPFYpw5XowtAHAjnA2IKsx41
-	 mgmWO1YM6DISO78N3bGyPJ0ASnHHYYsLsIoHgTVgymg2CUIMiY7s2+W2OaemNTdPZJtJP
-	 tW18cL+oB5SLZ0PnEfHcih1BMruxtyHEooTm7daq7b2IklPsDja9EBDkCrIRKZdCf2RCw
-	 ONbJXtOt80L0pBtfVD/nu4LV4nAj2pM+fCN5QoNow5Zb8+Do1vV6c8aMAEXMlEsa5LHdW
-	 THLKmUoxnmWvkBH9RKRTuk7AwKQx5rjP/q3xLs8rev0dacEJmVp/9YSFa1ohSGu1Xsg==
+	bh=mrxbKNceRpjUKPxUHE5ah99LRwV9oltfs9PlUYUCvsQ=;
+	b=5oTi1cehoCtqwpY8WBbzBss7nLSOACSar3nfBYeyN2H7ncI67zfpL4Mmc6bKhfblOtLp
+	 ei4ZET02+YQTOie8HQ9i6LVmNoLSfbBW/9xxCYTYm+dPFgBEfs4XK3I/m8I/Kkyh16wWX
+	 jk/LhmI34GF7pYZRvsQkLjTDALGbvRDxg/coB+YMHq1zh4i9fxRRFMtwG+AgpsyTd2EOg
+	 eSY59ip1JsoTUfHX0ATlUAI7nyXIQkcg84vfR3EyRDJjkTD6mNfCUZ71cqa9jCYx9buwq
+	 bG4NhXquInPH47xVQLbmYgLZyPJFXdag5qcbGpMFVlb/7Swq9VoZoL+1xBvMCTVfxtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=crwClxj2;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dq0CRKWI;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B299C606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 15:22:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B299C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A80BD606A31F
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 15:22:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A80BD606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=crwClxj2
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f723cd65f8so16965565ad.0
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 07:22:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dq0CRKWI
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1a2761c69fbso6757497c88.0
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 07:22:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798212134; x=1798816934; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798212144; x=1798816944; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TK1AwJ6/3rsBdpKmgSHx7NOwlgZq06j49tfE8ITeTnk=;
-        b=crwClxj27psIZ+2uxQ6PW0Erk32/tJoOTCteH9demTcjGygiOJmYvSeXEl0CuCGPPL
-         tydjZeCSQC5/+ona6dl4JPfOCuEx4PCrNZQX1SbmuUc0loUP6YtIHgR9Fr7474JCg20H
-         OQLPDcY+zXnaxzKuVIH4TXKCT4nRpmCbG0C5ULk8FyzR8ZZIprssH5+Y3GanzG38P5BF
-         aiavf/YJD7G1//QHWJONmxqrrAx3PZz2jtMxfpg4EN5OvGN2XhrbidIBYupey+i7FvEd
-         lU4ivwsFaGZ/CBlQ6rqohflKMecn/3kGg2RhsulvsddQXE2noHCl+l5Al6n5PvOyagl5
-         rjzw==
+        bh=mrxbKNceRpjUKPxUHE5ah99LRwV9oltfs9PlUYUCvsQ=;
+        b=dq0CRKWIib7tyLqrpw0XlbZhahbLxwLucHoEH0+eEq/4UjPdA14W7TrzH4qJPbhzLs
+         KPzlCdDyrOdnj9WuPxPe2W7D57xTSRyLnt6NkKJg0Q+nGN3WUgcE/jwyyIXMwY6ALR/e
+         n1poZOT5W19FMx689x/tFsxpmDrmmVU25XrVSxCIGscZ8s5AsU/Ysq5i9yc2uT7FzNY8
+         W7SKJsix/LdlD5cEJgstMuRYDPxLw9xqc6q7Qbo6lowF9D9cJhAkdwEOjF5Z3rQ2i5Bz
+         EpErUkQq6dUvTrcKVZ6PQyiXp/oIfMwFn7hDind69uZIHN8gaxVJofG9rJU27tE18ZlT
+         +1zA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798212134; x=1798816934;
+        d=1e100.net; s=20260707; t=1798212144; x=1798816944;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TK1AwJ6/3rsBdpKmgSHx7NOwlgZq06j49tfE8ITeTnk=;
-        b=UMQ3nwPrFerTPxZr4thvae69QNfN7VORxjzvgeYUntliHFR+eJ8qO258OIa/6RBf88
-         rP3RTIo6oJLtP7obDHlOgZi6H0ldkhxSHjhYh0mdofVHnKwqmo7UyrTnP24ekXhq7ls7
-         P3EPGmOXeeDohaCfIwQQNPR3VayngyfGBbvwkVMGGVFyGp7wNhqGFz960h/dzxtvQoFO
-         eP76CjbIPuZRGPoXNQqWB9SjuZQTha68L1sbj4mazJnSJ0tdSK9menyp6gnLYGhChcc6
-         iHXHkWKUAs0evbwlwVIWgl51muvtMsmZyo04c8ooyiefF9heguNoLJxGu3Z+Ktyzi1No
-         oT6g==
-X-Forwarded-Encrypted: i=1; AL+hErGORZkk8YpBUeH6mbgjlZOYdp3pjfBalA7J8zgxapuzCR0Hm8YLHpvlCTFVkPQ5Jq6Jyf8d6ovRJjVa2LE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEUe0lEcntLAgMkWgKmR74Xnvy9BX3qF4D1pcP+gQlOGYDA+Ue4
-	FpNNqfDIJ8y0GTJTPJ4z4AHrW7+WzFFEbfjYPM2H09vdja9wRMiOMZQC9a1f0Zg1
-X-Gm-Gg: AZFdTZe0A0Oqj2wvkEDm0uA7p14LD87E0kumvB8+qtStfpJlEYoLyAHhN6p/BwbAlZE
-	kJuXK8U3vLn4Cv2PZfeK5azNTOolAWVvp8LNHXtoIoCrakOxw4suCm+Y9yzZbN1lmnyPjMVblxd
-	/94s91EgTILj3lmSZBoVPoEjTre5oZFeuoJAdStVbka8StQU2RDLATdWYVwX9m2+Hus4pY8YNQR
-	8olm/AztHzRffZMbweq/7TxXHc/DhShwwpstT/jUR+KxJHD39xVfRuJfuHon0Uzx/MmjjfbqODR
-	F5Ow6ZoKeRk/X+d1KFq+WXTbmZcO6F3nqNpXX+BfOxTD38lUuw58wrg+7Ibn857ZKAsSETq8x6p
-	M44A4BvBkxKSPJZe+xs4bG+XRjUx0RPPwWGdSW3JEwxGIJ7UJ24+LROyq7EzdCcdN7fp5aC9Qmz
-	vKTREibxPjcnAJ3g5pkKRocm77PKT5u4r4OurDL10KhA/aN1s82rtm/oIGOTHCKZ3wheISuKU85
-	o27IFoesiBb76i6rhDfYJ4KvObfibed18cjazJg477wIgs8xo0PjB1vEgHuIjI32C4uQIxj1QXP
-	6krNBjcNl6H2zf9MM/a51s1G9lEYuc5TZz6r06KVv/yUK/E=
-X-Received: by 2002:a17:902:ef12:b0:2f0:c1cb:c61d with SMTP id d9443c01a7336-2f7659eb464mr84925905ad.33.1798212133986;
-        Fri, 25 Dec 2026 07:22:13 -0800 (PST)
-Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462530e6sm15217727b3a.26.2026.12.25.07.22.12
+        bh=mrxbKNceRpjUKPxUHE5ah99LRwV9oltfs9PlUYUCvsQ=;
+        b=iPSqpVC5ddNJT2G+GijN95RmY5KDTVxpMb/diDQJlEXclnco9UxGSbCzCms5AUd36i
+         +cKCTA2VzC2H/h19mOHiV2oEVMpoTC6lpzWRpEKQ0qZ7ZAwjOP1hh4G4HETMMMQVXejs
+         PBFKpKyBGWXhJbXKjCCQfu0V3DBxRHssOWGF1+O14JnMzr1llBWiD2na8MjOj1ImnMBt
+         BisITNg9seG0W3jcpz9/Wdvh52hNiyTAl8D0e59bglbxV6lsyHZBQolGo/UKymHryCIu
+         I2kycTw0HLkSh7SfHQZ5yNZ8wc5hnKK1eTwKIxrgezcYui7Tu/525jBNlU2hEXMyQol2
+         qANA==
+X-Forwarded-Encrypted: i=1; AL+hErE7+WCWoyY3VmPmgUeBMYd55mj6YFC1poi46BF7f45Gsvq/1MKgypqvSrS8+sQVLFBRe8LDIv4IHzCtk+Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG81GAPOZBlcRbcmm7ZrwQffBEErjpGhYsszQOO7E3a+aTuVnV2
+	TSaz1oC7rdmKY24h3F1vTMKW5zCJJnyrc5XmDNrHbqfdPYE1wXruM9Qc
+X-Gm-Gg: AZFdTZeEZSQGL0w6dereKYRpP3xxQ8XTI/WwTgL3kUxwGcdiFIsLbpfBjvICTbWcc0/
+	iYHOeanfNcZakZqoAlcYLn2PEJrlR93Qcl7P6hLNGAChNqwtq4eE8ds+GG0bnsXCWllriQgu7s4
+	aC+7a02G7sT62sI/oQQF3tEiDoGGtXqTiqzWoOI0gSjaNzyRRX5l4fsPCguhaBQf2Lq45XL5/MK
+	T2ailZLUL0X/d/7phYtujvTYpGUux4p6MkbHano/rO/vMy1u7exv3fmL6PNp/pEmbjgPj4uO3Dj
+	0e2YW2vrYz2ifGVwpdvb8NZZI18KqQ8yR1ep8jNa2mkbOrhRLeuT5fI0IsUWhmLJ6OkxTxQCkCJ
+	AovBvlx71vLXGuwTWglzP5Yb9vpIHF9jNjnvynta8KrM8vlBdh4YeqD0D1uu8N6+4C/Bm1cB10C
+	PafawsyxcO6dcCRmkY1lEP+lV5S2xYxFQYMoR6cnf2ouMR54UFp6lyHzyjBC9IIhfJKlfRitYLw
+	LnalNudZHKqT8zbKi1FFF5KVgUn51jDccB9XWeCSTF/esinUlzZFzAqyUgbubUfXT8wxniFs3GO
+	59ubL9pBO35gV9/3XTZQFDfCWAsmT77K6x98rrZ6ek8q5pQLfByNWDvYJVJBMMoKTr0nHADdCJt
+	Mkn7ue7ZKXcffeDTIZAW54iNSA2h2fQaFyg==
+X-Received: by 2002:a05:701a:69a1:10b0:1b2:48db:23dd with SMTP id a92af1059eb24-1c9b731b8dcmr11614467c88.16.1798212143590;
+        Fri, 25 Dec 2026 07:22:23 -0800 (PST)
+Received: from localhost (144.34.225.111.16clouds.com. [144.34.225.111])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb45204sm59528761c88.6.2026.12.25.07.22.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 07:22:13 -0800 (PST)
-From: Cong Nguyen <congnt264@gmail.com>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [RFC] usb: typec: pd: EPR AVS APDO sysfs support
-Date: Fri, 25 Dec 2026 22:22:07 +0700
-Message-Id: <20261225152207.1323917-1-congnt264@gmail.com>
-X-Mailer: git-send-email 2.25.1
+        Fri, 25 Dec 2026 07:22:23 -0800 (PST)
+From: Lai Jiangshan <jiangshanlai@gmail.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Will Deacon <will@kernel.org>,
+	Boqun Feng <boqun@kernel.org>
+Cc: Waiman Long <longman@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	linux-kernel@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	Lai Jiangshan <jiangshan.ljs@antgroup.com>
+Subject: [PATCH v2 0/3] locking/rwbase: Wake the writer without taking wait_lock
+Date: Fri, 25 Dec 2026 23:22:15 +0800
+Message-Id: <20261225152218.98595-1-jiangshanlai@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,22 +106,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Heikki, Greg,
+From: Lai Jiangshan <jiangshan.ljs@antgroup.com>
 
-include/linux/usb/pd.h already defines APDO_TYPE_EPR_AVS and its field
-accessors (pdo_epr_avs_apdo_min_voltage_mv, max_voltage_mv, pdp_w, and
-src_peak_current), while drivers/usb/typec/pd.c currently only exposes
-APDO_TYPE_PPS and APDO_TYPE_SPR_AVS in add_pdo().
+When the last reader of an RT rwsem or rwlock leaves,
+__rwbase_read_unlock() takes the rtmutex wait_lock only to look up the
+writer which waits for the readers to leave.
 
-Is adding APDO_TYPE_EPR_AVS sysfs support to drivers/usb/typec/pd.c
-wanted now, or is it waiting on broader EPR capabilities work?
+Patch 1 marks the remaining plain stores to the rtmutex owner field, so
+that a lockless reader can dereference the owner.
+Patch 2 makes the lookup lockless and wakes the writer directly.
+Patch 3 removes rt_mutex_wake_q_add_task(), which patch 2 leaves
+without a user outside of rtmutex.c.
 
-If wanted, what sysfs naming do you prefer?
-- Supply name: "epr_adjustable_voltage_supply" (matching
-  "spr_adjustable_voltage_supply")
-- Attributes: maximum_voltage (%umV), minimum_voltage (%umV),
-  peak_current (%u, source only), and for PDP either "pdp" (%uW) or
-  "maximum_power" / "operational_power" (%umW, matching battery PDOs)
+Changes since v1, addressing the review comments in the v1 thread:
+ - New patch 1: use WRITE_ONCE() for the plain stores to lock->owner.
+ - Patch 2: keep preemption disabled across the lookup and the wakeup
+   instead of using rcu_read_lock(), so that a woken up writer does not
+   preempt a rwsem reader inside of an RCU read side critical section.
+   Drop the changelog paragraph about the plain stores.
 
-Thanks,
-Cong
+v1: https://lore.kernel.org/all/20261224115859.64364-1-jiangshanlai@gmail.com/
+
+
+Lai Jiangshan (3):
+  locking/rtmutex: Use WRITE_ONCE() for the plain stores to lock->owner
+  locking/rwbase: Wake the writer without taking wait_lock
+  locking/rtmutex: Remove rt_mutex_wake_q_add_task()
+
+ kernel/locking/rtmutex.c     | 31 ++++++++++--------------
+ kernel/locking/rtmutex_api.c |  2 +-
+ kernel/locking/rwbase_rt.c   | 46 +++++++++++++++++++++++++-----------
+ 3 files changed, 45 insertions(+), 34 deletions(-)
+
+
+base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
+-- 
+2.56.1
+
