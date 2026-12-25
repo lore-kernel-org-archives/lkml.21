@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798180445;
-	b=mo5hKJNYLGGke/SKEkrB9i1JMr5yTi0qYSccQeXF42QAoKlx+XozAw55RSp9IDBsKtMr
-	 uNz7OM4LxM1wbE1jSFqNTP7ivzWth+VPUhpaOQxfcgfnoiZnOCu6PACiJcaVpxCrQh1wK
-	 khH0cLu753MKztAs2LTxQVMnHcJDWfDwGXSBPSJCnXceEWFqdjylGGKSl4b6sAItPgVFP
-	 IIY7QbxvMiDQ1wRegOXYO9V6ZE1m0myZpCIa6aHY8jOhIJdJ7s9Xq1eJlihD73Qy1jUi8
-	 TyeIseIY2vdg+jmClXtRjFsVobxow19AcOY3rJrzrpqA+FKhdizSwbleL7NQ4Sx7QDA==
+	t=1798180892;
+	b=1rRpnuTrspFOQ28xV7hx3mgClrXgGSBADM9ZTjCYwRtMq3kB5edHOfMU95UIc63+HJ+W
+	 kauvSt7mrysk+5+L9aftR5gNB8bT2krKmlBwcv2Z1xQBZYpJGHXkhoPFScexVl0v49tXZ
+	 7B4SXfoXk+SvIxRrmSTR07gg9rW8xSvnSZD5Wbwf/LSdx3s/wuXlTf0LJMbE5n5tHC1Cj
+	 CXPhtM3smYQhkYH+v6cdxDchCbQosGECgjcDqUk+Wp4K7Tz8u+4b0ZOY2HUp7HeSJ7Gbh
+	 UebzWSnHU56h3dopiPUQ8cs9uzEp0uJA0QLR+btf6PlkoymW92tbUJ7GdcvZgeOjg2g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798180445;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zcaLyMiM8/dD/RytsTyPCFYS2LPLuSqGN6pcgnCDe7Q=;
-	b=etfP+Koqy61r2w4NnZ5Lg5YLPoSlrlbLwJ0X6yPFR76gMHpGGvMwr0zApx5L7KiLpf+Z
-	 BbV7YmT52vz94WbubzIed6yJq50AWysOTIasgI6mwQ+7YE2IsnU1B0ryNM2+xrJqV5C48
-	 FSfii/2zgRcKuJNZ9Y5KJFBAAIv8Mza2Hq8oCOa/8b79qVUHVcDjRR2tIsIJIbgcHJYnr
-	 48PNp00kcaMzNyUivaKVIolorLOuV0LPhXF89rag8D+62lSDpf5K/6tjOf1sBs9rH4UzC
-	 oRTST/1SxAcNLHJVVa3zjBN4QTe7BZn+6T2fbWiUlTEQooKpS2Exz1sPoOfOXaM12dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798180892;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=bop/5qsH20M4fg3Dzo2+n5YnTFuKHzRG6Sag/1nzA4Y=;
+	b=38RBLQrC3AviAl6KnESrJ2y+H7gGItZ7BUnCqnlmL2CWixgB1gS8SSV25mVsIMJup45o
+	 Podp7pI0nNbM+66KKYLHkULoGbGx9liIFenu519rxcITvQRWljS1o6xLdfsBA+Q9T2eH5
+	 7wD0URIgDDrlowP6+R4wdHo5inpohdprPFQ/SPXKhxdSA3/Y9rqXVVRdsaLmAoew+gW36
+	 dmDPkmEFIEpohFPuDdQVIeHpdy2wklg2GH0tf428urF5eBSGVaJ4vSlRb4J3ONqB8XwWD
+	 d/+x2/psi2Uneuda5BTIQhVYcJ1toJeGTSE+oU+3apIkvOGO/6uRxaKkdnnTRhWlOkw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhAoQLsb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=etSrpUnU;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A54DF606A31A;
-	Fri, 25 Dec 2026 06:34:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D4C7606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 06:41:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhAoQLsb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=etSrpUnU
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798180445;
-	b=odbqcA9wUHWxwniTVwpqBdS/NBXZsfLyoNajNiAYMR7DbvDlp7SiqQ3rJ6n1jomPbObo
-	 tbbE+ZqmtsOnOQQYSvIeIbUIrFG2EW9r/iiifariXgv3CsFNRgnUU4niBDGM78vkYHn/O
-	 5wwfRL9xGcJI1bY8tEGum3UZy/2sNH5hNNj9xPayTqJkNWe377nP9OvExEP2H8J5lPjdZ
-	 PHGujQS6Hr2Lo+Nxm13qGdZ/moRxBSRwsbE89dvNxFx/K+rQ94QfykKD2OzHUEa9yKQF2
-	 QULBwgJ7tZ1CjImu9OrdVh/SOqWwcEVKaFYnx41ZSUse+5dPlbfisjiBZwrcOEzBl5g==
+	t=1798180892;
+	b=rh7UyJL47mmnGuRHr51//2AYd+sUJ9bSUDYua3IXh0LkxNQPIuQgN9xaOYULsGn4p1pv
+	 nxEGl/s0CLtqYIOECQP4MzF9Uu7mrF26p7xthZ0xu7oVbO4QFOIRbi82AFOCscgOJdkCn
+	 HwL9L7V29xlcrV/TSkrTl7a5Z0Y7h9mk3O8g7noQD2qgjlrjxwyxdY9Y2KhMqEWQfz3rS
+	 cgNqsHPiQ1gQDpYtEnPEnvrE79zkC0iBa/Ouy5QE1ZxcEcBnL1OiVYhUI0C9nbFiVSoaF
+	 035N+2UohzkxVeXjC7FRT1gV/GrQq1pcmfb7hUl+9KQxTd++ABoht8YpB76Y2AdyyZA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798180445;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zcaLyMiM8/dD/RytsTyPCFYS2LPLuSqGN6pcgnCDe7Q=;
-	b=0yw+Se3GANi7Sr9IY/U7hfrTlUbnorrDZRTDb1qzcJjBQzYRNpkV8wPQ785pEtRERA9D
-	 w0y17sLqpd0lIOFruu7lg2NkLr1Dxy0IJvW0OsCJo3KUvX+rfXHaFF7OF4syz7W3vj5Nx
-	 slVwefWAgG/5t3ho6isUL0j2hJ0D1x0eLIVnKWXSwJhdkG+LudwYRBHBln7CWeblI7W/s
-	 g8D+Ya7Kj5/v5KTLaWqr//BzuTbPOAKi03iFPQR2AOiwxIlluh4bM58EDCdtHJcI6fnft
-	 VIA7wD4v9Ph9mmVzgjTJCwV0hDiFvtVOrS5JObh8R6KXfmp+UHtOLB63jtH9FJccpJQ==
+	c=relaxed/relaxed; t=1798180892;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=bop/5qsH20M4fg3Dzo2+n5YnTFuKHzRG6Sag/1nzA4Y=;
+	b=VDWJmEoUzQA1GC28GJUCtClRb/jGIfuTb8S3zWbrN3rDwYWDVXQHvYo5Te7Uwkc17YoW
+	 edYUbtNN7W6+Q6SPH/PVG2XTuuaNLXXJSPl7XtG7hpYh4VOuxTLQtJgxXHzI7V+IHwBBv
+	 GBQFNVppaJJZA0dZ8rXcB8UYeiCjOwSmcmrztL+h8kIfoWELThIdIIH1HhXDuegFQlVw4
+	 sLtACDaFxTjhuu4Uodmg2GDNCagR/j4vCTW9M+J/j/g/whjbEYLpiJKExR4HO93T+cVH4
+	 7rA+uHb1E3u557vsKdUWe6dPFPvpLbE8OlI2rTAC2jROGX2OSES2JhI6pRukftREvlA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F3EB21F000DA;
-	Fri, 25 Dec 2026 06:34:04 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A9D6B1F000DA;
+	Fri, 25 Dec 2026 06:41:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798180445;
-	bh=zcaLyMiM8/dD/RytsTyPCFYS2LPLuSqGN6pcgnCDe7Q=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=XhAoQLsbGoNZNeLLxl1cbrIkBpJi9q0AD135qIXs2g2lcJgAlMmJ3ft+lu7YqXEw8
-	 WLhkKvhTyh0FGHR/plh1OWDIoQ+vZgJe4JPddarA3pVq/vzpssZYR+z6GXmbkx3BUW
-	 +UiXyC/XrbdCkf345HJRWw3/nQV7gcgjUQ8s3p3L+X5aqanPgZEEA7GRS8ys8SHQXa
-	 +3YUCGDdmpPPAUUv5oapW2Po57FTwk5jlVKBGxLd8pefWB73gucyw60m+GPvZ9s2wr
-	 7X/iH1D6mnIbJJPXBu42QaHt2VbCg9wEANgpHwqaMOhFNdmPuClhZ8b2s59k6RvmlU
-	 Kzw0KtJqKR4wQ==
+	s=k20260515; t=1798180892;
+	bh=bop/5qsH20M4fg3Dzo2+n5YnTFuKHzRG6Sag/1nzA4Y=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=etSrpUnURoM1+9tWCH1hB7kyeu9sH0xakHerzn30uke+ObOql8SbtUID0FgN2EdIK
+	 wEDHwK/BO3ApRGMRdJN5Hkc+D80YPmGAzM3m0N98gYMWzOj4AVuHwJCvGMKXBt2rIE
+	 Qt6U4yBFLpET6ERo3VFSh85xuUtO78F1fopLr/8Zbg+NzSLms/rLjUb93fBNs3d1oe
+	 Nwrq490JKrspyN8fxEwoR2TFwmZyuJFlE9x/xoHYJjmhb+hynN1YMtyB/mv6ecFb4Z
+	 JxzuFMo0n2sqW4tMOhjNqKjpGVpLIALoqV5e+3QH5d1CoVXXDHNv03VWaL9bxNBs4K
+	 WUlNszcXArFww==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8577657850;
-	Fri, 25 Dec 2026 06:34:04 +0000 (UTC)
-From: Alexandre Hamamdjian via B4 Relay <devnull+azkali.limited.gmail.com@kernel.org>
-Date: Fri, 25 Dec 2026 13:34:04 +0700
-Subject: [PATCH v3] usb: chipidea: host: Bounce pre-mapped URBs properly
+	by lkml.kernel.org (Postfix) with ESMTP id 26ACB57871;
+	Fri, 25 Dec 2026 06:41:31 +0000 (UTC)
+From: moongomon via B4 Relay <devnull+moongomon.proton.me@kernel.org>
+Subject: [PATCH RFC 0/5] delaytop: rank tasks across the full /proc scan
+Date: Thu, 24 Dec 2026 22:41:28 -0800
+Message-Id: <20261224-delaytop-full-scan-v1-0-382b64f85d05@proton.me>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,138 +84,92 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-chipidea-premapped-urb-v3-1-3feb5d62db16@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0K6toa2oaAr72FctNMWxog0LTQaw
- t2luGFjXL7Mn/dmEm1AG8m5mEmwCSMOzxXEoSDQqWdrKZqVCS+5ZJw1FDr0aKyiPtheeW8NnYK
- mWgIoUQrDHZD1eb06fG3i6+3LcdJ3C2O25UWHcRzCeysnlnd/I4lRRsGBZJWoedlUl7ZX+DjC0
- JMcSXyvOf3U8KypNVPOSSEN32uWZfkA2Ms3jBUBAAA=
-X-Change-ID: 20261218-chipidea-premapped-urb-b6cca303d2fc
-To: Xu Yang <xu.yang_2@nxp.com>, Peter Chen <peter.chen@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Dmitry Osipenko <digetx@gmail.com>, Thierry Reding <treding@nvidia.com>, 
- Peter Geis <pgwipeout@gmail.com>
-Cc: =?utf-8?q?Micha=C5=82_Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>, 
- Xu Yang <xu.yang_2@oss.nxp.com>, linux-usb@vger.kernel.org, 
- linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Alexandre Hamamdjian <azkali.limited@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798180443; l=4069;
- i=azkali.limited@gmail.com; s=20260510; h=from:subject:message-id;
- bh=Obq03Jq/tT2AReG1NCtVZW54PEVFLHiKUZMPEbaRB0A=;
- b=LKfdmhNb1xzC8+D6YeOxE1RHAW42zco4l4BJ+3wvpc//lz/n8qewBAJ5gkshovvVBV8jFlGRn
- HY4oWaKCdcdD5JZpFavSWa2BYbm5Q/Zkw453rANTVRUwDPyjCz5yf9P
-X-Developer-Key: i=azkali.limited@gmail.com; a=ed25519;
- pk=I0Z0IdCdQJqNGX+FQUnXhrHg950u3cM6Xzz3YT6JOyQ=
-X-Endpoint-Received: by B4 Relay for azkali.limited@gmail.com/20260510 with
- auth_id=774
-X-Original-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
-Reply-To: azkali.limited@gmail.com
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIABgQLmsC/yWMQQrCMBBFr1Jm7YAdJKBbwQO4lS4mydRGYloyq
+ Sild7fR5Xv8/xZQyUEUTs0CWV5Bw5g2aHcNuIHTXTD4jYH2ZFqiA3qJ/CnjhP0cI6rjhIYMH70
+ nMtbAdpyy9OH9i97gejlD95c624e4UnN1ZlkFbebkhqqerEUyrOsXKCasVJQAAAA=
+X-Change-ID: 20261224-delaytop-full-scan-626a9dd226b6
+To: Andrew Morton <akpm@linux-foundation.org>, 
+ Wang Yaxin <wang.yaxin@zte.com.cn>, Fan Yu <fan.yu9@zte.com.cn>
+Cc: linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798180889; l=3086;
+ i=moongomon@proton.me; s=moongomon; h=from:subject:message-id;
+ bh=uQJx/Vf4QBkaDOXnDRHqdDbBrHYv4bfFAtETbZ2FB8Q=;
+ b=/S9At72PplyjJ/ngPR2q4XogYzl0my1Hzn88NuF4BUnX/A0/vc+cxDE7GhufWJQL2Y+tvGY9A
+ o6YWZ3aHtMeC/P+u+H+V5ncPWK6i4XY4pIuo1UqfCwTg8TZ8+MasGW+
+X-Developer-Key: i=moongomon@proton.me; a=ed25519;
+ pk=i7+pRzIcoe7nyAa7gS+ISDSXTIMydkvbEziZ7A9ZhlY=
+X-Endpoint-Received: by B4 Relay for moongomon@proton.me/moongomon with
+ auth_id=1976
+X-Original-From: moongomon <moongomon@proton.me>
+Reply-To: moongomon@proton.me
 
-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+delaytop stops at the first 1000 successful samples even though -P
+limits the displayed rows. This can hide the busiest task for the
+chosen delay metric.
 
-With URB_NO_TRANSFER_DMA_MAP the controller uses urb->transfer_dma, so
-replacing urb->transfer_buffer with a bounce buffer changes nothing: the
-transfer still goes to the original buffer, and for IN the untouched
-bounce buffer is then copied over the received data.
+Patch 1 scans all visible PIDs in bounded space. Patch 2 checks
+for quit during a terminal scan. These can be reviewed separately
+from the optimizations in patches 3-5. I would welcome feedback
+on the cost of the full scan, and in particular on the lookup
+order in patch 3.
 
-This breaks the SHIELD Portable (Tegra114) gamepad: its 14-byte HID
-reports never change.
+For -P 20 with 5000 sleepers in a single-vCPU Linux 7.0.13 QEMU
+TCG guest, the median times in milliseconds were:
 
-Check the alignment of transfer_dma for these URBs and drop the flag
-while the bounce buffer is in place, so the core maps it. transfer_dma
-and the flag are restored afterwards. Pre-mapped URBs without a CPU
-address or with an sg table are left alone.
+                    PID queries   comm opens    Scan    Quit
+  Before                   1000         1000     273     232
+  Patches 1-2              5052         5052    1120      29
+  Patches 1-5              5052          162     408      18
 
-Fixes: fc53d5279094 ("usb: chipidea: tegra: Support host mode")
-Cc: stable@vger.kernel.org
-Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
----
-Tested on the NVIDIA SHIELD Portable (Tegra114, roth) on v7.4-rc7:
-the built-in gamepad reports stick and button state again.
+The builds ran in rotating order for six two-scan trials. Scan
+time is measured from opendir() to closedir(), excluding final
+sorting and output. Quit time covers six separate trials from
+queuing q or Q on a pseudo-terminal just before the first PID
+query to process exit. Output went to a file. With 500 sleepers,
+the corresponding scan times were 143, 135 and 60 ms.
 
-I wrote v1. The v2 rework and v3 review updates were drafted with an AI
-assistant; I reviewed them and tested them on the device.
----
-Changes in v3:
-- Rename original_flags to no_dma_map_flag since only
-  URB_NO_TRANSFER_DMA_MAP is saved.
-- Restore urb->transfer_dma and URB_NO_TRANSFER_DMA_MAP unconditionally
-  in ci_hdrc_free_dma_aligned_buffer().
-- Link to v2: https://patch.msgid.link/20261219-chipidea-premapped-urb-v2-1-c7b1aff636d2@gmail.com
+A separate end-to-end test used -P 1000 -o with 5000 sleepers.
+Median elapsed times over six runs after warm-up were 344 ms
+before the series, 1495 ms with patches 1-2 and 1349 ms with
+patches 1-5. These timings include startup, sorting, output to
+/dev/null and exit. The original stops at 1000 successful samples.
 
-Changes in v2:
-- Bounce unaligned pre-mapped URBs instead of skipping all of them
-- Fixes tag points at the commit that added the bounce code
-- New subject, was "Do not bounce pre-mapped URBs"
-- Link to v1: https://patch.msgid.link/20261218-chipidea-premapped-urb-v1-1-cfc615372085@gmail.com
----
- drivers/usb/chipidea/host.c | 20 ++++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+The complete ranking still takes more time on large systems than
+stopping early. Skipping comm reads saves nothing if every score
+improves on the cutoff. Opening comm after the taskstats request
+can also affect sampling and diagnostics as processes exit. A PID
+whose name is inaccessible may still cost a request even if its
+score is too low to try reading the name.
 
-diff --git a/drivers/usb/chipidea/host.c b/drivers/usb/chipidea/host.c
-index 3862aebccb23..746c4ba13f1f 100644
---- a/drivers/usb/chipidea/host.c
-+++ b/drivers/usb/chipidea/host.c
-@@ -32,6 +32,8 @@ struct ehci_ci_priv {
- 
- struct ci_hdrc_dma_aligned_buffer {
- 	void *original_buffer;
-+	dma_addr_t original_dma;
-+	unsigned int no_dma_map_flag;
- 	u8 data[];
- };
- 
-@@ -397,6 +399,8 @@ static void ci_hdrc_free_dma_aligned_buffer(struct urb *urb, bool copy_back)
- 	temp = container_of(urb->transfer_buffer,
- 			    struct ci_hdrc_dma_aligned_buffer, data);
- 	urb->transfer_buffer = temp->original_buffer;
-+	urb->transfer_dma = temp->original_dma;
-+	urb->transfer_flags |= temp->no_dma_map_flag;
- 
- 	if (copy_back && usb_urb_dir_in(urb)) {
- 		size_t length;
-@@ -415,11 +419,20 @@ static void ci_hdrc_free_dma_aligned_buffer(struct urb *urb, bool copy_back)
- static int ci_hdrc_alloc_dma_aligned_buffer(struct urb *urb, gfp_t mem_flags)
- {
- 	struct ci_hdrc_dma_aligned_buffer *temp;
-+	bool aligned;
- 
- 	if (urb->num_sgs || urb->sg || urb->transfer_buffer_length == 0)
- 		return 0;
--	if (IS_ALIGNED((uintptr_t)urb->transfer_buffer, 4)
--	    && IS_ALIGNED(urb->transfer_buffer_length, 4))
-+
-+	if (urb->transfer_flags & URB_NO_TRANSFER_DMA_MAP) {
-+		if (!urb->transfer_buffer || urb->sgt)
-+			return 0;
-+		aligned = IS_ALIGNED(urb->transfer_dma, 4);
-+	} else {
-+		aligned = IS_ALIGNED((uintptr_t)urb->transfer_buffer, 4);
-+	}
-+
-+	if (aligned && IS_ALIGNED(urb->transfer_buffer_length, 4))
- 		return 0;
- 
- 	temp = kmalloc(sizeof(*temp) + ALIGN(urb->transfer_buffer_length, 4), mem_flags);
-@@ -431,7 +444,10 @@ static int ci_hdrc_alloc_dma_aligned_buffer(struct urb *urb, gfp_t mem_flags)
- 		       urb->transfer_buffer_length);
- 
- 	temp->original_buffer = urb->transfer_buffer;
-+	temp->original_dma = urb->transfer_dma;
-+	temp->no_dma_map_flag = urb->transfer_flags & URB_NO_TRANSFER_DMA_MAP;
- 	urb->transfer_buffer = temp->data;
-+	urb->transfer_flags &= ~URB_NO_TRANSFER_DMA_MAP;
- 	urb->transfer_flags |= URB_ALIGNED_TEMP_BUFFER;
- 
- 	return 0;
+Guest tests recovered late tasks sorted by average CPU delay on
+Linux 6.12 and by peak CPU delay on Linux 6.17 and 7.0. Tests also
+included full-sort comparisons, simulated failures, short reads,
+and interactive input. The figures above are emulated timings.
+Bare-metal full scans were not tested.
+
+OpenAI Codex was asked to investigate missing results, compare
+ranking methods, reduce scan and quit latency, and review the
+changes. It wrote the code, tests and messages, ran the experiments
+and reviewed the results.
 
 ---
-base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-change-id: 20261218-chipidea-premapped-urb-b6cca303d2fc
+moongomon (5):
+      tools/accounting/delaytop: rank tasks beyond the first 1000
+      tools/accounting/delaytop: check for quit while scanning /proc
+      tools/accounting/delaytop: skip comm lookups below the top N
+      tools/accounting/delaytop: read comm without a stdio stream
+      tools/accounting/delaytop: reuse the sender PID for netlink requests
+
+ tools/accounting/delaytop.c | 218 +++++++++++++++++++++++++++++---------------
+ 1 file changed, 144 insertions(+), 74 deletions(-)
+---
+base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
+change-id: 20261224-delaytop-full-scan-626a9dd226b6
 
 Best regards,
 --  
-Alexandre Hamamdjian <azkali.limited@gmail.com>
+moongomon <moongomon@proton.me>
 
 
