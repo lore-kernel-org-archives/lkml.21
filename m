@@ -1,63 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798236429;
-	b=VEK+qevgbQCL2sZdrMbLTV/f0JuAPS3+2cILWPurnvkgj1/m3h4NRcGaJ6odcMZgBVMa
-	 EhGFl0+Y6trIStg7aVJn7Wb9HeNIqFJrgdNzsJUrfjTSsv1zCzt/8dKHYMs2ummugnSwG
-	 iJpyDS5wIql8ZXLzXqOIsnlJTHiTP92BpBdTD8bql0PKiaPGyBmM23shQ1tgZ77UfI1BY
-	 BXW+eW/Npz1xkjQsClL5sme2blVjTEgClhrHBXGKkU2xXwgA88gXKM1ZHX9SzglHTlK/6
-	 udGJ2n8xFhqVGvrafPW7eXMaYL1mnFzKbpxGy9leU7lRetnwIDN5ZvdSxMD6ejww3gQ==
+	t=1798237567;
+	b=TySbvhFmvP0WCWTb3sN4fURaP6DVDQh2Fr7MB0VUmDJ9hugrvBgSxFhop9aXUebXZUR0
+	 Hw50panpWCtoO3QREm+gpUmlB6DL1clfxB7OJhFrSoQuobv3dqiXhy/oLdWCtMHdmvNRr
+	 AYWl/v1gEHRSZMKnebW8XyOfdP9bZzW+UiCeCxOUrhVc5ZjIfG8xUSylYDjcK1uGdDRyJ
+	 sdMOEAxxe0x1XDG0jv4UlFHKMWitiwvcSGfFgY0+y7pb0etHHANr+xSQQFA3DHbdmm7Vl
+	 G3K4M9DREDrCHbMWmkrddjQD+5zYrUI/UrJb7I8onZh6Zm6bBQ2gbLqViRyKnY6QXSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798236429;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=POCypkGynRwRCkTs4VYpkXYqQfUb+YLdCokogMO6u74=;
-	b=KI6s/P9akhLJBBrAIkSL2j29OnUVTbjTzS6wY16Mw00Ij44QKpA6vCz0aSVcKB30FgON
-	 tpA6/JMzgLYqH3nrlgqnoFLrtmwwb9aSJLiknLoUjdjatffTv9UYn0YKSMJA/3Fkd07gN
-	 I/qbJ0NOBlxPgUvOFrQ93kSGucygyaRzutVtQ2GS1u17sWTYE0vjOgZiFKK5XbEfksGYx
-	 7EOqnkdFh7BJ38S8+pt3gWmV3F+oBi9j/bHR+kefac4AqW7NHWDaQ9m0sk9lUVXZLv017
-	 r+yu+rVvwsgeaTJo6Wrt5uV0rrpfVHjfnRwWud46+HPHAOw4IT03w1OnrM3uOIu2hJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798237567;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=yfe5zc5/xYHetzE3bDnD1Huk5XpuJXx9h1I2v3H1eh8=;
+	b=x4ZJy4jJq8X+VnTIweUtuMgM6B5z3xBH5JF+KU3vlribp3cybvbXqgaSlkmRd1uQHaDB
+	 lRdfdoNwYKMnFHFFusNG079Hp04NUIKpEfnXfpIUmZCeuc6VMn7dLoFaqeUpKRQV1p7RW
+	 LpLGAl1APZC6mtMaG/0qLTBZyEPgmCnn9jJ7OOONIgjKbq165UmA6x6hkmYjFiuaNMzkR
+	 Nsh8hX0mkCiueznnFj7P1LfHHmTV92I9kCbQyBuVCFzXq4U5Xe1c3TegRNlIDiSIUyns2
+	 EFlzC7ZMoc3C5kFBomOQDYNaFoRbCGsQ+v76Ag+XycOp1EDPSlVn4JRt3W+YYQ0CyLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9siYDAs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h6jkreBf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FFAF606A31A;
-	Fri, 25 Dec 2026 22:07:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D1F8606A31A;
+	Fri, 25 Dec 2026 22:26:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9siYDAs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD76A1F000D9;
-	Fri, 25 Dec 2026 22:07:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h6jkreBf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26AC81F000DD;
+	Fri, 25 Dec 2026 22:26:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798236429;
-	bh=POCypkGynRwRCkTs4VYpkXYqQfUb+YLdCokogMO6u74=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=U9siYDAse476d2tDlxA3ivAdsb7+DAwc2pjirOQL8bjWtkmLfhTeN1yBD672L/qxs
-	 U9k3KvT44pdJRKKg3rdEXrSTiOjZ50ApVVJCOM49wua6sfIs4ySsV1pQXIp+jaL9QR
-	 4+3cVZvBUXU6/A4lnR3ZsviOAWZK2iy0/HDIebozjvvEpxTkrX5c9xWvYd9Nbip2Rh
-	 ueJh/L8LlfISfRvZJRV4UkPRM6jhg5eaU9zfeVsSv1Zmgq6O0dobnCuzGvmqOldwxl
-	 Psm16PrTe3i7p51lhcBsiRGcHlKH8feO9XCv/XJpybJZMyReMTA0UBjnApHSpGSqcm
-	 1CdGT3CBFfIqQ==
-Date: Fri, 25 Dec 2026 23:07:05 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
-Cc: Bryan O'Donoghue <bod@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
-	Loic Poulain <loic.poulain@oss.qualcomm.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
-	Robert Foss <rfoss@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
-	linux-phy@lists.infradead.org, linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org, 
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v8 05/23] dt-bindings: i2c: qcom-cci: Document Eliza
- compatible
-Message-ID: <ay7o8l5j6OMycqSV@zenone.zhora.eu>
-References: <20261202-add-support-for-camss-on-sm8750-v8-0-a07210023c55@oss.qualcomm.com>
- <20261202-add-support-for-camss-on-sm8750-v8-5-a07210023c55@oss.qualcomm.com>
+	s=k20260515; t=1798237567;
+	bh=yfe5zc5/xYHetzE3bDnD1Huk5XpuJXx9h1I2v3H1eh8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=h6jkreBf00HlTyuK2YGZPe/+F/eIC82EokXeBO3JDqdaLT7luYpOwDuI+6+6bA/y8
+	 2dsTKK6Ql1GFQiGfkZT5BK4LVuaNYCDAP8DKHcj0sJGMlc04PjG0xKdZSvW0zTv2yI
+	 e4rke1ogxTufjxqLjsvJKqNpjA6loRSEbia2FZ2+sByrm0qsuKJIBkMxkjFeLK0LMu
+	 ykksKBch4hMTtzMk33o5P/CB+Fjqw8+ETebLxSOwSnwdVXJP3qBd2v67vRscm6xSW9
+	 0U6hze/ltMdOMZnIyN3Ti4pqugVY2gjmUL2fx9hcFdgZAMaEHd2QLtXE+Zmfiarbif
+	 TZ5YJbRpZiKKA==
+From: Sasha Levin <sashal@kernel.org>
+To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+	Gregor Herburger <gregor.herburger@linutronix.de>
+Cc: Sasha Levin <sashal@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Ray Jui <rjui@broadcom.com>,
+	Scott Branden <sbranden@broadcom.com>,
+	Eric Anholt <eric@anholt.net>,
+	Stefan Wahren <wahrenst@gmx.net>,
+	Dave Stevenson <dave.stevenson@raspberrypi.com>,
+	devicetree@vger.kernel.org,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: Re: [PATCH v4 2/2] arm64: dts: broadcom: bcm2712-d-rpi-5-b: add compatible
+Date: Fri, 25 Dec 2026 17:25:53 -0500
+Message-ID: <2026-12-25-1-daily-reply-r2-0006@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <ay5oircIf0RCLGqV@monoceros>
+References: <ay5oircIf0RCLGqV@monoceros>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,19 +75,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202-add-support-for-camss-on-sm8750-v8-5-a07210023c55@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Wenmeng,
+On Fri, Dec 25, 2026 at 02:06:12PM +0100, Uwe Kleine-König wrote:
+> This patch became v7.4-rc1~162^2~19^2~7 = ef76568f5191 ("arm64: dts:
+> broadcom: bcm2712-d-rpi-5-b: add compatible"). It was also backported to
+> 7.3.x (as v7.3.6~2456 = e5038c8f5007 ("arm64: dts: broadcom:
+> bcm2712-d-rpi-5-b: add compatible"))
 
-On Wed, Dec 02, 2026 at 05:59:37PM +0800, Wenmeng Liu wrote:
-> Add Eliza compatible consistent with CAMSS CCI interfaces, falling back
-> to "qcom,msm8996-cci".
-> 
-> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+6.18.y carries it as well, since v6.18.65, as bc94d4d5a346 ("arm64: dts:
+broadcom: bcm2712-d-rpi-5-b: add compatible"), so the stock firmware
+rejects the D0 dtb there too.
 
-Acked-by: Andi Shyti <andi.shyti@kernel.org>
+> Patching the dtb to use brcm,bcm2712 again makes the machine boot again.
 
-Andi
+We won't revert it in 7.3.y and 6.18.y alone, that would leave 7.4.y as
+the only tree with the bootloop. We'll take what mainline settles on (a
+revert, or a "brcm,bcm2712" fallback in the compatible) for 7.4, 7.3 and
+6.18 together.
+
+-- 
+Thanks,
+Sasha
