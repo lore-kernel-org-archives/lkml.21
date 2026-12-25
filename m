@@ -1,65 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=118.184.176.68
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798173614;
-	b=niyF7TtEyz+cI2rH6/cPIcooKguRciv8CA9GwmuY/YbsK6EffI2I3YTFB488eGknR5ek
-	 U1yX29tkh93xP37jko1hNHSDvehayVrM8N9pFBnom1WtdRxNkymrT7ap/Uu0HgCWB2ea9
-	 ldqjKJAhxMfr/fUPVr63pS0gfe8CT+SlCIsbSHlKrcuF1LwnqVAOpAXqmFN38Xkph2HdC
-	 DjaQCRmCU/YHvU52fIW0lyUw061ML05cuQ6R+pug9w9ZLENVYeEfwntTJMrYQYkIqJfNm
-	 3+eeLDyq81DnkklJMALn7gMPTh2ny2kenAo2uRwQvmYDRxZaBRwocorzQNTh9YSoCxw==
+	t=1798173695;
+	b=uvMJVqmCsmZuw/sHHMwGiztBFTHMqdVlrk5plZAT7kF+KjtMIBPsXrF3SxYMNbnxJedu
+	 GE+LmN4vAwM5VvonD1kcwB/h2nSYjUUDmn3aDTIUfPyCOzX+OVGGIvBbb4uvvtUrbk4pA
+	 47glubqCk+EALTvZNfRxfhk7PUHStzSLJVQfMQpB3sENACJVN2hdEiHP9bpOqOfaIU6Rg
+	 3npG0hR7f/1N06SLBF6VDVj8Oq9dz/NJzclgCi3q9aJoFLStqaY70OIEyg+mWLm/evQHO
+	 xjnALuZK0fg9zjV0wi/CceCp+RzebF5OWkGZnEiTuKC5Z77Yy6SI+ZrgvcZprqcaPbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798173614;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=w21SNadT88DFFaEMgDuOq4b56x0ScbrSi3yUpgVVUCo=;
-	b=qfC8up35yii4/lpgI5+GdnP8PuqL6PpKSwojYDyU06G7G55g61HTGec1wF2Yiao2/EO8
-	 nFCAFUhpqzvkzEr7TSklWgSd4Fmr9lhc80t1rosJg8zf8p5R6yY42ducOKJAihvs2wJFz
-	 iMCzD4SSmYJ/Te1GFJr8cjxYswWRzDEJEL6Xk/R6HUpWROKFXGvrhczyjPxHy0rj5eB0x
-	 cT1tIkBUd0Q/UEVafbd8uOmkv1RYB3+Kbrzhc/TpQuG7JzVQsgIa86AINLGy7gGwLnoxv
-	 zkMchAfw7HR5xZ4MqV1t0HFPKppkl0x6RLB2ZlQZstv507tDI6KjDO4u5few2RRkLHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798173695;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=k9zlUbfh+P2Cd51ydiYbkSmvyQO19Je/4MI+1ElLH18=;
+	b=kCpulhfb5LBfwolNkGtbwSr2+aUtY0R4s71YJdVk9qnncSIK4QB3dlwxRyznJifnrbxW
+	 gnHbxp6nLz3JKw/KrgQQwgqEwwSCz8uJ0f+yrrvdC4URM2ZaFPA0N3A4TyUhu5htPoE1L
+	 vwLKUjmD9TKTfHWy7NL1emTkuNdkExl2wrUKta/YNOpJE/VNu+lYiwULEZ5y2F4edMXeB
+	 7xK0DB+QsgjmjctQ/aPsaUADDJyduI1vYL8Ouhhoct6DuWMkht21uDOiQrDrJLRX4ezTZ
+	 9kmBhLZpKqje9G4eisUVhyUkZznl/RURt9pzAHyZjPfqJku/XsjNlHVY3/yYLVNpcjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pubyun.com;
-	spf=pass smtp.mailfrom=pubyun.com;
-	dkim=pass header.d=pubyun.com header.i=@pubyun.com header.a=rsa-sha256 header.s=mta header.b=l6Fcx70g;
-	arc=none smtp.remote-ip=118.184.176.68
-Received: from mta.pubyun.com (mta.pubyun.com [118.184.176.68])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D9BAB606A31A;
-	Fri, 25 Dec 2026 04:40:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9BAB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pubyun.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pubyun.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pubyun.com header.i=@pubyun.com header.a=rsa-sha256 header.s=mta header.b=l6Fcx70g
-Received: from mta2.pubyun.com (localhost.localdomain [127.0.0.1])
-	by mta.pubyun.com (Proxmox) with ESMTP id 1584230ADB30;
-	Fri, 25 Dec 2026 12:40:11 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pubyun.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:from:from:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=mta; bh=w21SNadT88DFFaEMgDuOq
-	4b56x0ScbrSi3yUpgVVUCo=; b=l6Fcx70grBbf4V7Baj55D0xzrmqmq+7pCwwhg
-	ddj7ZmmyAEMyEt8eHynWtEb1QzjO8q5GhMtKN4tXP8nDXsBNCGIg+bn5RQgymk+z
-	+XowWiD7Th24SbIi+Rd1uf+roohTEuftYHdGdzJt0U9pXUn9G5rxJKoAzldMlx3r
-	xz3dV3WXgBoAiL3AhWeCPsyPegQ1x1MiO3vSOVNsPxl1th4BMQj4jqOPUYBBGA0q
-	caXNkjF6+nRtFPrz5DG3acK9liYSXBKrJJQzgYBfcWBeV6Q6tZSVhYBqwBiFuK5E
-	f47PoMYViI3YcJB5G/YkKHGVeG0Qst3ECgl1k8P3wDkBjjnjw==
-Received: from pubyun.com (service.pubyun.com [118.184.176.3])
-	by mta.pubyun.com (Proxmox) with ESMTP id E304F30ADB47;
-	Fri, 25 Dec 2026 12:40:10 +0800 (CST)
-From: Peng Yong <ppyy@pubyun.com>
-To: Daolong Zhang <dlzhangak@isoftstone.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
- Xiubo Li <xiubo.li@clyso.com>, Viacheslav Dubeyko <slava@dubeyko.com>,
- ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ceph: drop failed writeback folios and report wb errors
- on close()
-Date: Fri, 25 Dec 2026 12:40:10 +0800
-Message-ID:
- <179817361084.1208087.5398332660147446347.ceph-p4-review@pubyun.com>
-In-Reply-To: <1798096837.6B2CC7C5.000.4jw0dK1rYMz5Z5T@fangwg01>
-References: <1798096837.6B2CC7C5.000.4jw0dK1rYMz5Z5T@fangwg01>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.138
+Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com [74.125.231.138])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F0C3606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 04:41:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F0C3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo2-f10.google.com with SMTP id 46e09a7af769-8668acf2465so326618a34.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 20:41:34 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798173694; x=1798778494;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=k9zlUbfh+P2Cd51ydiYbkSmvyQO19Je/4MI+1ElLH18=;
+        b=b3seyZyXhx/k3cG19wCInCyMq6asG8R4M6x1PmhVS9k5pDkdLRPH6OrUa9VEerWb4N
+         8PAg3aM/hBH1jb+EvYM+nEZNQpoJOoduGOiG+oEpJfMH5JvMW1uJRo/ebzpyfG+5K5sA
+         +GeU5u+Xi8HXCvQ3k59rqVuONyT/XzqC4BOqA5eMuw+YUv56hJr4C2SENlUD9G+J9QvF
+         yymJNuVq0Vne6YXW5YmFMq7KVhh8WnGhv+LPbAnWKaeMCSWlDBYfGph+/Tu9KZqiUKik
+         ZGTfMQ4bpBZhA563MxV94pVUsZKkfYeK/xsXGchTPLj9Sr9eklvcmaD8f9pd9Sn0a5QR
+         KbKA==
+X-Forwarded-Encrypted: i=1; AL+hErGpGcISIUrDwguoQVgThOAzaWxj+zVHiRvE9aCdYzf3szEFn0YwzvC69NO5zrS7s+tVS6Ul3YNnBXAMq1w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHhYCMq6DQlGiXc3IDCXVQkJ23pDvNmKvaeGO4i6siD5SY67RBt
+	6tqsqmE9SPpEhgpN1oL7/HaUJwBiczCuvOe01rMJat93SdEcz6exuIoje9ThtAPhU7amz8WQ4ig
+	Gy/oYE8ljYCNlKBCi0u4bKrFx2oHEvULruzcCA92KK8f+MsCjbvDsc0plgko=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,141 +58,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-Received: by 2002:a05:6808:5395:b0:588:2177:92aa with SMTP id
+ 5614622812f47-5899d4b95b0mr7849184b6e.10.1798173694273; Thu, 24 Dec 2026
+ 20:41:34 -0800 (PST)
+Date: Thu, 24 Dec 2026 20:41:34 -0800
+In-Reply-To: <6b09fccc.15291bde.1a1328.0230.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2df3fe.80a2ead0.1ca5a7.0008.GAE@google.com>
+Subject: Re: [syzbot] [block?] WARNING: lock held when returning to user space
+ in blk_mq_freeze_queue_nomemsave
+From: syzbot <syzbot+0c1cc7a4dd90af186bc8@syzkaller.appspotmail.com>
+To: axboe@kernel.dk, bdas@suse.de, bvanassche@acm.org, 
+	care@chinamailservice.com, linux-block@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, listout@listout.xyz, ming.lei@redhat.com, 
+	support@mslogicmx.net, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, 24 Dec 2026 15:20:36 +0800, Daolong Zhang wrote:
-> When an asynchronous writeback request fails in writepages_finish() (for
-> example, when ceph_osdc_abort_on_full() aborts in-flight writes with
-> -ENOSPC upon receiving an OSDMap with CEPH_POOL_FLAG_FULL),
-> writepages_finish() records the error via mapping_set_error() and ends
-> writeback, but leaves the folios in the page cache as clean and uptodate
-> whenever CEPH_CAP_FILE_CACHE is still held.
-[...]
-> Fix this by:
-> - Removing failed folios from the page cache in writepages_finish() when
->   rc < 0.
-> - Implementing ceph_flush() in ceph_file_fops to check for any recorded
->   writeback errors via filemap_check_wb_err() when closing a writable
->   file, without forcing synchronous writeback or advancing f_wb_err (so
->   closing a dup'd fd will not hide errors from a subsequent fsync()).
+syzbot has found a reproducer for the following issue on:
 
-Hi Daolong,
+HEAD commit:    19ccdec18fd3 Merge tag 'for-v7.5' of git://git.kernel.org/..
+git tree:       upstream
+console+strace: https://syzkaller.appspot.com/x/log.txt?x=16c4ce87580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=39b9a3d735fff91e
+dashboard link: https://syzkaller.appspot.com/bug?extid=0c1cc7a4dd90af186bc8
+compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=1206d8ed580000
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=12af2511580000
 
-Thanks for the patch.  This patch bundles two distinct changes; I would
-suggest splitting them, dropping the ceph_flush() (.flush) part, and
-re-sending the failed-writeback cache eviction part as a standalone patch
-with a few gaps addressed.
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/4736154c06a9/disk-19ccdec1.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/5bfdf0c05928/vmlinux-19ccdec1.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/3afd738ac7ac/bzImage-19ccdec1.xz
 
-1. ceph_flush() (.flush): errseq_t sticky-error bug and VFS contract
+The issue was bisected by AI to:
 
-> +static int ceph_flush(struct file *file, fl_owner_t id)
-> +{
-> +	if ((file->f_mode & FMODE_WRITE) == 0)
-> +		return 0;
-> +
-> +	return filemap_check_wb_err(file->f_mapping, file->f_wb_err);
-> +}
+commit f6661b1d0525f3764596a1b65eeed9e75aecafa7
+Author: Ming Lei <ming.lei@redhat.com>
+Date:   Wed Nov 27 13:51:30 2024 +0000
 
-There are several issues with this approach:
+    block: track queue dying state automatically for modeling queue freeze lockdep
 
-(a) ERRSEQ_SEEN is never set, poisoning future unrelated open()+close()
+reasoning:      https://syzkaller.appspot.com/ai_job?id=6c65907e-a9c9-4263-b0ae-ceb09f07d1ee
 
-filemap_check_wb_err() calls errseq_check(), which is read-only and never
-sets ERRSEQ_SEEN on mapping->wb_err.  When async writeback fails
-(mapping_set_error() clears ERRSEQ_SEEN) and the writer calls close()
-without fsync(), any subsequent unrelated open() of the same inode samples
-f->f_wb_err via filemap_sample_wb_err() -> errseq_sample(), which returns
-0 whenever !(old & ERRSEQ_SEEN).
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+0c1cc7a4dd90af186bc8@syzkaller.appspotmail.com
 
-As a result, even after the pool-full or I/O condition has completely
-recovered, every subsequent writable open() + close() on that inode --
-even if it writes nothing or all of its writes succeed -- will keep
-returning the stale -ENOSPC / -EIO forever until something calls fsync()
-or the inode is evicted from cache.
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: f6661b1d0525 ("block: track queue dying state automatically for modeling queue freeze lockdep")
 
-(b) Switching to errseq_check_and_advance() in .flush does not fix this
-
-- Advancing file->f_wb_err directly via file_check_and_advance_wb_err()
-  breaks dup()/fork(): closing one fd would hide the writeback error from
-  a subsequent fsync() on another fd sharing the same struct file (which
-  is why you avoided it).
-- Even calling errseq_check_and_advance(&file->f_mapping->wb_err, &since)
-  on a local copy of file->f_wb_err to set ERRSEQ_SEEN without advancing
-  file->f_wb_err breaks the errseq_t contract: multiple VFS paths call
-  filp_close() and discard the .flush return value (close_files(),
-  __range_close(), do_close_on_exec(), and do_dup2() in fs/file.c).  If
-  .flush marks the global mapping->wb_err as SEEN on those paths, the
-  error return value is thrown away and a later process that opens the
-  file to fsync() will sample a SEEN errseq and get 0, silently losing an
-  undelivered writeback error.
-
-(c) Mismatch with Linux VFS semantics and incomplete coverage
-
-Because ceph_flush() neither initiates nor waits for writeback (and CephFS
-should not pay the NFS/CIFS close-to-open synchronous flush penalty on
-every close()), most write()+close() sequences where dirty pages are still
-in the page cache or in flight will still return 0.  Linux VFS documents
-(Documentation/filesystems/vfs.rst, "Handling errors during writeback")
-that writeback errors are consumed via fsync()/fdatasync()/msync() using
-file_check_and_advance_wb_err().  Once ceph_fsync() stops losing writeback
-errors (addressed separately), CephFS should not add .flush.
-
-2. Dropping failed folios in writepages_finish(): good direction, please
-   split out and address a few gaps
-
-> -	remove_page = !(ceph_caps_issued(ci) &
-> +	remove_page = rc < 0 || !(ceph_caps_issued(ci) &
->  			(CEPH_CAP_FILE_CACHE|CEPH_CAP_FILE_LAZYIO));
-
-In writepages_finish(), Ceph has already cleared dirty state, detached
-snapc, and will not retry the writeback.  Removing the failed folios via
-generic_error_remove_folio() while holding the folio lock is a reasonable
-way to avoid serving unwritten "ghost" data from clean uptodate page cache
-(concurrent buffered writes and ceph_page_mkwrite() are serialized by the
-folio lock and folio_mkwrite_check_truncate(), and folio_detach_private()
-runs beforehand so ceph_invalidate_folio() will not double-put
-i_wrbuffer_ref).
-
-If you split this out as a standalone patch, please also consider:
-
-(a) FS-Cache (-o fsc) invalidation
-
-ceph_submit_write() calls ceph_set_page_fscache() and
-ceph_fscache_write_to_cache() before submitting the OSD write request.
-When writepages_finish() later calls generic_error_remove_folio() ->
-ceph_invalidate_folio() -> netfs_invalidate_folio(), it only waits on
-PG_private_2 and does not invalidate the fscache cookie.  With -o fsc
-enabled, a subsequent local read can therefore still read back the
-unwritten data from local fscache even after the RAM folio is dropped.
-Calling ceph_fscache_invalidate(inode, false) when rc < 0 after all folios
-in the request have been unlocked (similar to
-ceph_fscache_write_terminated()) would close this gap.
-
-(b) Synchronous write_folio_nounlock() error path
-
-When ceph_find_incompatible() triggers synchronous writeback of an older
-snapc folio via write_folio_nounlock() and it fails (err < 0 &&
-err != -ERESTARTSYS), write_folio_nounlock() similarly clears dirty,
-detaches private/snapc, ends writeback, and leaves the unwritten folio in
-the page cache as clean and uptodate (after having also called
-ceph_fscache_write_to_cache()).  It would be worth auditing and handling
-that path consistently as well.
-
-(c) Comment and commit message details
-
-- The comment right above `remove_page = ...` in writepages_finish() still
-  only mentions losing the cache cap and should be updated.
-- It would be helpful to mention in the commit message what happens to
-  partially overwritten existing folios: dropping the whole folio causes
-  subsequent reads to re-read the pre-write on-OSD contents (consistent
-  with the persisted state once dirty state is discarded).
-
-(d) Rebase onto current upstream tree
-
-The fs/ceph/addr.c hunk (`@@ -1282,7 +1282,7 @@` and `if (num_ops > 1 &&`)
-does not apply cleanly to current linux-next / ceph-client testing
-(where writepages_finish() is around line 931).  Please rebase onto the
-latest tree when resending.
-
-Best regards,
-Peng Yong
-
+================================================
+WARNING: lock held when returning to user space!
+syzkaller #0 Not tainted
+------------------------------------------------
+syz-executor209/13652 is leaving the kernel with locks still held!
+locks held by syz-executor209/13652: 1, on CPU#1:
+ #0: ffff88802f3f2f28 (&q->q_usage_counter(queue)#59){+.+.}-{0:0}, at: blk_mq_freeze_queue_nomemsave+0x15/0x20 block/blk-mq.c:206
