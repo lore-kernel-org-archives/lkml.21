@@ -1,59 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.95
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798165618;
-	b=PwZXCRiaBKrMz0bwlRGCITeMJkd0grh4/PQFQC3q0OsZ6yIQgR9f7/zTSQgle10rQtkl
-	 rKsZPq3GeW+sxiTibkusbxcvp+sXCNghgAf3ub1YNpBwrXhoZjIsx9M2P73jo0ZrboW/j
-	 vX/iWoJnAfNrvR6mP6DMxaKr1F/9ZTmWLokpXMOy6sJsm6o0gejuebb6IGh/HgKWEDyIu
-	 lWEMsEgsz+WT/n7GrmgoMmxa/CwaUEx1HAWQ5AEJbGvgOAlVfm0C9i9qPA+ZKfEho3PDd
-	 Bo/7j2KJYkOdpL4HIm1TXKFOv2f4e2FdW3AX5AiZzTcjMhK8iPf+OjkBxWsq2rak/yw==
+	t=1798165697;
+	b=VXlCLwvg7joRnW2Z0VPeSjTvJ1C/6OkOJEiFMfZQJKTIdgJkoEMFL5pr3RUOr+5cVWtB
+	 jiGJ+dw2lIGa984s8iRx5xYtEyEN/EpRHSbub3YmLhB5XJ8wgajXJg7wORV5rewc5zngd
+	 E2pHbKg8xgVQ7ElWkCqvsHTBpC7ANU6dqIg0zfKRhXH+UNwvFhfhfqw9fkImCsokuGtU7
+	 AS+ubrrN4CkXrHUoJfYNcQfiMU1IzhVW1u0zuO+UQ/7vnMfM7Pwh1pBEB5ojRY/POdzeF
+	 KANqHQx6rjDrb2eWWWNnr5exnVHJlgJv9xxrl2go/aLL2Q4Cssk5sOrVrpCDpXQcdWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798165618;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798165697;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xn0n4BZbehI+YERr43kp1REN0PsICt5RnkxnjdiB8r0=;
-	b=u5PqKcavzz0AJnQ+ZYY7Vd8wlS2+us5bskeK+KACjkLuNCadujiASAhorvajzZKVfqF7
-	 PICRb4XKtpNUYCAHapary3ZyrM5uCFwM/f4Oms3QM8MrOr1feppOLnpvTuEmdTIgkkHtN
-	 bTVpVbiZpz6cBxhSV0xCohEdRNJMCC9F7Pg/IQ6vrOy2PrNlN49O9bXCEyUd3U973e6FT
-	 IEl/eGg7+JwzOUGUwjmG1Olwy4u8nImJz6lP1PWOVeX7ht+GgJ62gtxxASkCunzkPuRgv
-	 N22ksQJgmLLjx46n6S9tztPjv04xXw/g2CUEquqvJjj1eoCYVGOPJ58ROkfrADC6+MQ==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ipEFaqp8+OfnMcUwGZhTzGjMMrkK/gPe+ZJMiUdmx/M=;
+	b=ARr1/5CQ9jG/x5Q/WZv4dh79JDmO3BVmcMJfXJx1tVJpOshLsoKReZRW6LPCH6KOTyov
+	 wT8JsaXbTNGRBLcdE4PaXkMXDkIX+t02gu51lM8tNFGQjL+ox+6Zpln7fYZnGO63sD6cz
+	 OgD7WwSSIPbl0dX8vHtff2XjU9se2xIs1XZ/S+dBk8ANPrSDdCXa8qp1Si0hsPb8ZhdYc
+	 61S9kWMQ+Yo+mzUewS7ilrYPb5aAfBtrm2xPchPmVpeN80RekHzCxl5Q7hZ7PJudzUY3j
+	 h3apKGBbPCQ351qEdWH22Q+XfAOGoJLTdhZrDDzXnZWwIUV51E8Rv9WQCWxrA2UoAmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Jn5Xcfav;
-	arc=none smtp.remote-ip=95.215.58.95
-Received: from out-95.mta1.migadu.com (out-95.mta1.migadu.com [95.215.58.95])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KaYkU6uv;
+	arc=none smtp.remote-ip=91.218.175.37
+Received: from out-37.mta0.migadu.com (out-37.mta0.migadu.com [91.218.175.37])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6BF1606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 02:26:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6BF1606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 587ED606A322
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 02:28:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 587ED606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Jn5Xcfav
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KaYkU6uv
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=E0LsBnmKwPH5Jy3PGKPlAabNhWEom4eS/2sPs8vvLq0=;
+DKIM-Signature: a=rsa-sha256; bh=fbTZozX2she3xAGPlluAzU5uL3IwH5JwuLR3qtkI/Dc=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798165615; v=1; x=1798770415;
- b=Jn5XcfavdXGOSDBjsGeMjg9/Og0Y7/czE9W8n2MFNe15wOSdUjpNgLIA9hMNJ9M59PhmRxXK
- lBamHwPpfK1ZePX2Pzicw7jyXBpIp34iGZ/sDdZA5zc0FmfOgwSfsl2E0cjh89kUrhWVs3vl4cO
- 4VYQ2g5yr06fo1Jog1nIChbg=
+ t=1798165694; v=1; x=1798770494;
+ b=KaYkU6uvjCpsiXaJuOTyfWifzfSznwhyDb+F0VH+Ux7GUVEI3NDx1XyndAvrG4/OzPC2N8Cg
+ f+fFhD70/lHwcatD/LFZkUy4ewvtGn9eJsoG8eG+/V1KAPjV7F0ZrYxPsaaCA8zYgtBcx0gdWJo
+ Caaa8Hgw/y9BK5Jkq//AlnnA=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 6de97f0624a1d8cd;
-	Fri, 25 Dec 2026 02:26:55 +0000
-X-Mizu-Trace-ID: 6de97f0624a1d8cd
+Received: by smtp.migadu.com with ESMTPS id a84e41471de603d6;
+	Fri, 25 Dec 2026 02:28:13 +0000
+X-Mizu-Trace-ID: a84e41471de603d6
 X-Migadu-Flow: FLOW_OUT
-Date: Fri, 25 Dec 2026 10:26:46 +0800
-From: Baoquan He <baoquan.he@linux.dev>
-To: Pasha Tatashin <tatashin@kernel.org>, akpm@linux-foundation.org
-Cc: rppt@kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	kexec@lists.infradead.org, pratyush@kernel.org
-Subject: Re: [PATCH] MAINTAINERS: remove Andrew Morton from KDUMP and KEXEC
-Message-ID: <ay3UZn6kCuMpu5o8@fedora>
-References: <20261222195745.1699770-1-tatashin@kernel.org>
+Message-ID: <e665cd56-11e4-4f52-9b3c-33f5f95ffbab@linux.dev>
+Date: Fri, 25 Dec 2026 10:28:05 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,51 +58,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222195745.1699770-1-tatashin@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2] net: initialize ICMP error queue opt_stats
+To: Weiming Shi <bestswngs@gmail.com>, David Ahern <dsahern@kernel.org>,
+ Ido Schimmel <idosch@nvidia.com>, "David S . Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A . R . Silva" <gustavoars@kernel.org>
+Cc: netdev@vger.kernel.org, linux-hardening@vger.kernel.org,
+ bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
+ co+beaa1ed2d7aaec16@bugs.sh, Ido Schimmel <idosch@idosch.org>,
+ Hangbin Liu <hangbin.liu@linux.dev>, Xiang Mei <xmei5@asu.edu>,
+ stable@vger.kernel.org
+References: <20261222190014.1231546-2-bestswngs@gmail.com>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+In-Reply-To: <20261222190014.1231546-2-bestswngs@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On 12/22/26 at 02:57pm, Pasha Tatashin wrote:
-> Kexec and kdump changes have been going through the dedicated liveupdate
-> tree (git://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git)
-> for several cycles now.
-> 
-> Remove Andrew Morton from the KDUMP and KEXEC MAINTAINERS entries to
-> conclude the handover. Thanks to Andrew for maintaining kexec and kdump
-> and helping with the transition.
 
-Thanks a lot for helping maintain kexec/kdump all these years, Andrew.
-I have learned a lot from you, thanks again.
 
-Acked-by: Baoquan He <baoquan.he@linux.dev>
+On 12/23/26 3:00 AM, Weiming Shi wrote:
+> ip_icmp_error() and ipv6_icmp_error() clone a received ICMP skb before
+> building its error queue entry.  skb_clone() preserves the complete control
+> buffer, while the IP receive paths initialize only the portion aliased by
+> sock_exterr_skb::header.  The two functions initialize ee, addr_offset, and
+> port, but leave the final byte containing opt_stats and unused untouched.
+> A TCX classifier can leave bpf_skb_data_end::data_end across that byte,
+> forging opt_stats and making __sock_recv_timestamp() pass skb->len bytes
+> from skb->data to put_cmsg().  For a non-linear ICMP skb, this reads beyond
+> its linear head.
+> 
+> Use memset_after(serr, 0, header) in both functions to zero everything
+> after the saved IP control-buffer header, and drop the now-redundant
+> zeroing of ee_pad and ee_data.
+> 
+>   usercopy: Kernel memory exposure attempt detected from SLUB object
+>             'skbuff_small_head' (offset 72, size 59964)!
+>   kernel BUG at mm/usercopy.c:102!
+>   Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+>   RIP: usercopy_abort (mm/usercopy.c:102)
+>   Call Trace:
+>    __check_heap_object (mm/slub.c:8146)
+>    __check_object_size (mm/usercopy.c:258)
+>    put_cmsg (net/core/scm.c:276)
+>    __sock_recv_timestamp (net/socket.c:1061)
+>    ip_recv_error (net/ipv4/ip_sockglue.c:550)
+>    udp_recvmsg (net/ipv4/udp.c:2034)
+>    inet_recvmsg (net/ipv4/af_inet.c:896)
+>    sock_recvmsg (net/socket.c:1159)
+>    ____sys_recvmsg (net/socket.c:2918)
+>    ___sys_recvmsg (net/socket.c:2961)
+>    __sys_recvmsg (net/socket.c:2993)
+>    do_syscall_64 (arch/x86/entry/syscall_64.c:94)
+>    entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:130)
+>   Kernel panic - not syncing: Fatal exception
+> 
+> With HARDENED_USERCOPY enabled, the reproducer aborted the unpatched kernel
+> on its first packet.  With runtime usercopy checks disabled and KASAN left
+> in report mode, the same recvmsg() returned 59,964 control-message data
+> bytes sourced past a 704-byte skb head.  Beyond offset 1,024, 58,932 bytes
+> differed from the prefilled userspace marker, including 6,288 nonzero
+> bytes.  The patched build completed 2,000 packets under both configurations
+> without a forged SCM_TIMESTAMPING_OPT_STATS message or sanitizer report.
+> Networking selftests were not run.
+> 
+> Fixes: 4ef1b2869447 ("tcp: mark skbs with SCM_TIMESTAMPING_OPT_STATS")
+> Cc: stable@vger.kernel.org
+> Reported-by: <co+beaa1ed2d7aaec16@bugs.sh>
+> Suggested-by: Ido Schimmel <idosch@idosch.org>
+> Signed-off-by: Weiming Shi <bestswngs@gmail.com>
 
-> 
-> Acked-by: Andrew Morton <akpm@linux-foundation.org>
-> Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
-> ---
->  MAINTAINERS | 2 --
->  1 file changed, 2 deletions(-)
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index bbd8d7748bd7..bec10df2bb02 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -14423,7 +14423,6 @@ F:	lib/Kconfig.kcsan
->  F:	scripts/Makefile.kcsan
->  
->  KDUMP
-> -M:	Andrew Morton <akpm@linux-foundation.org>
->  M:	Baoquan He <baoquan.he@linux.dev>
->  M:	Mike Rapoport <rppt@kernel.org>
->  M:	Pasha Tatashin <tatashin@kernel.org>
-> @@ -14772,7 +14771,6 @@ F:	include/linux/kernfs.h
->  F:	tools/testing/selftests/filesystems/kernfs_test.c
->  
->  KEXEC
-> -M:	Andrew Morton <akpm@linux-foundation.org>
->  M:	Baoquan He <baoquan.he@linux.dev>
->  M:	Mike Rapoport <rppt@kernel.org>
->  M:	Pasha Tatashin <tatashin@kernel.org>
-> -- 
-> 2.98.0.rc2.307.g244b56dba8-goog
-> 
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+
