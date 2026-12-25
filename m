@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=134.76.10.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798196932;
-	b=yFUhmsxovCwYPyScC/hmK7ASE58oWjpHFPcgiiFwN6HN4WcRTesdZj7c+v6Uwx8QP1Xh
-	 EijyDxeaCsiTib2S0b0cX4E1OonXJKrHe0Rmu5bOL/VgHRARCSjw5B09maRGAMgaOacE0
-	 nfD5tBBbsLvG/xQQHPSBTCbTXwZsOUgbOVCDeaRulRFGpqqBKb2uZZS9A+bTbVEopWEMi
-	 cc+XNCpj470/Z7ijiH4N5SwPaSvLS/85TXruVcdVyBgfdRZJXe8W44Biym8iTb+u4Ihuj
-	 fdb21g/Lm3ri7iHNKax50k/UhitUSk8g37FcVbhg416EwPULV9K7R3FSS+Kn7Uec0WA==
+	t=1798196939;
+	b=m/M4PIerEvyEs7Fchh8z6+4CxjQEiTzVOYTsBgkaYL8GnqOUVPnQ4yEvbDSVvaukaAVq
+	 D1hPybR63ivzt5TxSXmmKRec5PUh2VSZROUEptpJf7fg21Kh3ESDCfWZ8rHFYlQ0hD0Mu
+	 GaXfIR5T9GSryyDitDL+p32tU1NfUiEMp5wGp1WttNLed7ld+Tf64W9BCq6iJ5WM50EUR
+	 XP6hz72qHqeMDfSBaw8KIhA3AocA9us8+y79H0tSbsrgoHldkWLBl6gDvA2YyqIqurXpv
+	 2ynr3D80ijQGbbR6dnqEYbSi8W9u4yPfd1POnVrNAWTJGO6bASIVTPLh2PTWs8S/Waw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798196932;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-Virus-Scanned:X-Spam-Level;
-	bh=z0RmcJLR9eeCXYUSNpoKRORsiPh5ZmTBnutp0urP23M=;
-	b=HgMHxb2V2Ssviy5VNCbRrNbjL/ih7sho2H43K7tHr9Pc9oPRJZJezl1LNY+BYP3oeL+S
-	 oVDpXOSELwR/oWIVhH43pwmMhF1Ob6cOTAaDsYeR7MqwPT/SgjkgDTo+tNr/70OY9Qu9e
-	 TjvGdbxW7Nk9AVtIJwhBNh9he01xuwyVevtquEvf0WPvg/+/JAJ0go/LSPODLp0+881Ac
-	 vXgJ9zMbVKoptJCMNBAFAukNuZ2QetazbP3chmNFP3U73KBo38300/ME8FP77Ow2V35VE
-	 zGxBeRZZWvj1DZoFKMUXDuhNcPrXZz5LFc8eXOWY4uythi+HF67qrXOpTro0X4sFCJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798196939;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Dab14qOTmP1mUKUKpbfYPQwmKYneQ41HebPaygetDR0=;
+	b=R2Z43fijeQMQV8eHlNjagw4iNa3jYL84p0j7SCvn6s9gYn6LzewDql0dyyvKf3hMjnjG
+	 ht8A/w0Y1Vw/CHpdnnWvHaghZ3gvtabS2IOGW42I/J59nz8RRFvf2PxKv3ZQX1/o6qc81
+	 7/TVwJR9rCAu8WFU2ohQCtGtc0rGcXt00z7QscmCzdwfN8NbclDRlQf7AfbBJQVomZ0iV
+	 KQTcUKW4BPc4BRG/D3IXincVNfHUsjxIHRyA8/7Y729FJdOAhy84Q0JaHNZXnr5BZmmyc
+	 VLrI2OFhlkmJwHlG+SRvFK6V5VcujPh+/IxstQcPjfw+PGI3oOgkZievBSKgiDK7Q3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cispa.de;
-	spf=pass smtp.mailfrom=cispa.de;
-	dkim=pass header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=V1r19tEW;
-	arc=none smtp.remote-ip=134.76.10.21
-Received: from mx-2023-1.gwdg.de (mx-2023-1.gwdg.de [134.76.10.21])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=tle.id.au;
+	spf=none smtp.mailfrom=tle.id.au;
+	dkim=pass header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=YiGUFGTq;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47C15606A31A;
-	Fri, 25 Dec 2026 11:08:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47C15606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cispa.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cispa.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D70E9606A32C
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 11:08:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D70E9606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tle.id.au
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=tle.id.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=V1r19tEW
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=cispa.de;
-	s=2023-rsa; h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:
-	In-Reply-To:Message-ID:Date:Subject:CC:To:From:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=z0RmcJLR9eeCXYUSNpoKRORsiPh5ZmTBnutp0urP23M=; b=V1r19tEWNFp7rrQI9qquOyfi8A
-	nfYwWhHnWkyukz11ipLeXaC6k7vkzeQJG4dT6k5DSK+XzVy3Jm139dovXOpk6mjAsOcablQKx1l0I
-	4aiXWiwRf5nZtjsYVBZFhUZBK51FRcvdQVLqxIXRLtE9A5dNJYQZS5erxiyzomb70iagEpL4XK1WP
-	9p8hLR/c6m9D31NKbmgddwSpAgH3bMbWDLfXlPc/S6ztc/Nj/YSwqhMHLA+GeeOMFG3A2V/ruhOrm
-	XTELMYiFJknw+jTNE5qOkwCy+FxnasXKS2tqZKBc95QBvo6j6esg2f4HfWA5SHq2BBys7ces+j+8c
-	ihZCcqpQ==;
-Received: from mailer.gwdg.de ([134.76.10.26]:56224)
-	by mailer.gwdg.de with esmtp (GWDG Mailer)
-	(envelope-from <amirmohammad.eftekhar@cispa.de>)
-	id 1xh3AF-009bTc-0E;
-	Fri, 25 Dec 2026 12:08:47 +0100
-Received: from mbx19-gwd-01.um.gwdg.de ([10.108.142.50] helo=email.gwdg.de)
-	by mailer.gwdg.de with esmtps (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256:secp384r1)
-	(GWDG Mailer)
-	(envelope-from <amirmohammad.eftekhar@cispa.de>)
-	id 1xh3AE-000000001K5-48RS;
-	Fri, 25 Dec 2026 12:08:47 +0100
-Received: from localhost (10.250.9.200) by mbx19-gwd-01.um.gwdg.de
- (10.108.142.50) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Fri, 25 Dec
- 2026 12:08:46 +0100
-From: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
-To: <seanjc@google.com>, <pbonzini@redhat.com>
-CC: <amirmohammad.eftekhar@cispa.de>, <amirmohammadeftekhar@gmail.com>,
-	<kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>, <tglx@kernel.org>,
-	<mingo@redhat.com>, <bp@alien8.de>, <dave.hansen@linux.intel.com>,
-	<x86@kernel.org>, <hpa@zytor.com>, <linux-kselftest@vger.kernel.org>,
-	<shuah@kernel.org>
-Subject: Re: [PATCH 0/3] KVM: nVMX: Fix nested PML-full when KVM emulates L2's write
-Date: Fri, 25 Dec 2026 12:08:39 +0100
-Message-ID: <20261225110839.4096895-1-amirmohammad.eftekhar@cispa.de>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261225094751.4022948-1-amirmohammad.eftekhar@cispa.de>
-References: <20261225094751.4022948-1-amirmohammad.eftekhar@cispa.de>
+	dkim=pass (2048-bit key, unprotected) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=YiGUFGTq
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3bbce259cf9so2001612a91.1
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 03:08:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=tle.id.au; s=google; t=1798196938; x=1798801738; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Dab14qOTmP1mUKUKpbfYPQwmKYneQ41HebPaygetDR0=;
+        b=YiGUFGTqEIpUfruq9pMbXP+SiWiVgbBYNey2zv3TWTlp4IiO8olKOEU8qXIj7w4dv9
+         rwRC5gjUJt2dv4ADkswV1Tyng3tRN74U/1Z7ZtDiFFRQ4DFD0OEDyzDN7PR12Od9Y1qH
+         sDE67lFhsdrVg2v7FxV0e78QzmITU4eHnQh+dkY5jklg0OIaXdVUJpXEejjGglEVEAQt
+         HZWIwjIXEYl7V57EzpNUFMC2F+rrNnF3gP2mATrEOKgemuiKv4QtOwPAfE1TkfYgEq39
+         tozCN1u2Sa6zkR47RCpJhgrQitEEnrAo37/2bT/+gB4V+upgN6GJltK4mGnmTiDujQ9z
+         +IPA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798196938; x=1798801738;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Dab14qOTmP1mUKUKpbfYPQwmKYneQ41HebPaygetDR0=;
+        b=CjpUMahpBfkYwqn7v0Y8BDDy31q9ksehfsT7hzlj8s43w4ct6ldfeutwO86GOvBZ5F
+         Iblym/mya4I4Z4HrB1SxV7hj4QMQhcMJXpc/a87BMeHt4AiJe+oMjL1GzJjTYddpZj1Y
+         7kKLZIMXpX8Peu9iK+/C0JgMxlapTbJsBWtZORj7w4KSfj3tq1GTXsCIybGoLL5+bboa
+         Eq14CJTzAy3C0fxYmMPoxtzhar4CIF3h7v0rAtsI2Pw9SEREgfFNHDQw8IJBai3ZwOxL
+         bONknQbQ8JznIGP6L+sADtiAB4++mq1davWV1n1IyY+/OHZBuWDiqPvMJAWF4iXN8l/U
+         HtPA==
+X-Forwarded-Encrypted: i=1; AL+hErGqtiog+ZFTCNaiUqaiw+S8Zn/3sqs5u+AGhLg0Xa5kh1vd8ro++mEY0eFGXmQH7mz5w2fqBFsFk3KA5jQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE5sn3gLLQsZAQ2Af0/SESummUaLrUH1ZUDnBGr9BDgHbHGigJO
+	0eLAQ8D1dtl0D3WPyU+hC3Bc6HObxRnJ67K0lueNAAofjpCQpFSdhEKPfCxzd5phEIA=
+X-Gm-Gg: AZFdTZf+S4StKMZPDizzCReU/vC63YnWeqcqDYQF/CMxKGYz2R//INSwTi9/feGJIkk
+	GxjCpxvsYPMIisKi5hcT5kANzkwTl3oeZGPq9AB6JqNJkQFm0sXFuwiwdkFqr5UkIVrN5obELEx
+	fkRh3CvCWOR8mY3gjtee6riVu3tmovK0cbuYWc+HjFWEedwDLIJBGMGFWZ8cdqybUZv5HZBeczO
+	4citaq/aUFuHuE0p9ojavg5MYCfYFzeXlOVc7fod1nvFO2ozkAqxhB10uyF+iqdQcN7884lE6vU
+	HorB+RhXHqVfLa2xeUyk6PVpkSfIcantGB8+6hox/urmystvXS1NpvoF0YUCeS7xhNFVjeC6H18
+	3hz59dixCNtNe2aAvkTbLJxpErDLLTBPefJ9xUmmOHoMUkq5ceL4DoXbxc6bwigeCdMla3s7K9U
+	UWzgJr3veiaMiMsKVoyEHjeFRD2mqHFKbtmkpQlC/9rekhoWIho+M5PYPJL7J5nNGG53bugZJ0N
+	zMAaRMHbI1fpkgyhI8HlizbCPv/L/VJuE6Gd8qZhuZOijnp662M14fjVZnwuafudHD+BbpRnBMF
+	93g2pW7AbEziYa4J21SY9WsLEcXmK+GwFw72om1Di1FE/DwbPDR/jKfYT1gx7Y7QBxBwotyjP1o
+	/Qxh0iYFCKSWPtbAI5C+5nqsINkjU0Hh5/D6V80mKB2U+K+pb1g==
+X-Received: by 2002:a17:90b:5590:b0:3bb:88b7:ff74 with SMTP id 98e67ed59e1d1-3bbbaead447mr6999841a91.4.1798196937929;
+        Fri, 25 Dec 2026 03:08:57 -0800 (PST)
+Received: from MacBookPro.lan (112-213-188-224.dyn.ip.vocus.au. [112.213.188.224])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb75416c47sm28122617a91.13.2026.12.25.03.08.53
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 25 Dec 2026 03:08:57 -0800 (PST)
+From: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
+To: Alex Deucher <alexander.deucher@amd.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	amd-gfx@lists.freedesktop.org
+Cc: Mario Limonciello <mario.limonciello@amd.com>,
+	Lijo Lazar <lijo.lazar@amd.com>,
+	Tim Huang <tim.huang@amd.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
+Subject: [PATCH 0/2] drm/amdgpu: Reset the GPU at hibernation freeze without ACPI
+Date: Fri, 25 Dec 2026 22:08:45 +1100
+Message-ID: <20261225110847.37243-1-8@tle.id.au>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,19 +104,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: MBX19-SUB-04.um.gwdg.de (10.108.142.69) To
- mbx19-gwd-01.um.gwdg.de (10.108.142.50)
-X-Virus-Scanned: (clean) by clamav
-X-Spam-Level: -
 
-Hi,
+On a kernel without CONFIG_ACPI the reset that amdgpu_pmops_freeze()
+does after suspending the device never happens: it is decided by a
+function in amdgpu_acpi.c whose non-ACPI stub returns false. On the one
+machine I have, a POWER9 with a Radeon RX 6600 XT, the driver's restore
+callback then fails in SMU resume and the device drops off the bus.
 
-I forgot to sign off on the patches, sorry.  Sashiko also found a few
-problems in the selftest, I'll fix those in v2 after the holidays.
-Patches 1 and 2 won't change.
+Patch 1 makes amdgpu_pmops_suspend_noirq() skip the reset for a device
+that amdgpu_pmops_suspend() did not suspend. With ACPI that changes one
+case, described in the patch, which I found by reading the code and
+could not test. Patch 2 needs it and must not be applied without it.
 
-For all three patches:
+Patch 2 moves the reset decision out of amdgpu_acpi.c so it applies
+without ACPI too. With CONFIG_ACPI it changes nothing.
 
-Signed-off-by: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
+Out of scope here: on a kernel without CONFIG_ACPI the device is not
+suspended at all for system suspend, because the stubs of
+amdgpu_acpi_is_s3_active() and amdgpu_acpi_is_s0ix_active() both return
+false. The series neither fixes nor depends on that.
+
+These are the two amdgpu patches mentioned in
+https://lore.kernel.org/r/20261225001229.42119-1-8@tle.id.au
+
+Tested for hibernation only, on one machine: a Raptor Blackbird (POWER9,
+PowerNV) with a Radeon RX 6600 XT, v7.4 plus work-in-progress patches
+that add hibernation to PowerNV. The unpatched driver was only run
+through a pm_test "devices" cycle, which failed; details are in patch 2.
+I could not test a machine with ACPI, system suspend, or an APU.
+
+The patches are against v7.4.
+
+Trung Lê (2):
+  drm/amdgpu: Skip the noirq reset when the device was not suspended
+  drm/amdgpu: Make the freeze-time reset decision independent of ACPI
+
+ drivers/gpu/drm/amd/amdgpu/amdgpu_acpi.c | 27 -----------------
+ drivers/gpu/drm/amd/amdgpu/amdgpu_acpi.h |  2 --
+ drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c  | 37 ++++++++++++++++++++++--
+ 3 files changed, 35 insertions(+), 31 deletions(-)
+
+
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+-- 
+2.98.0
+
