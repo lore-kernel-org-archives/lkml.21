@@ -1,59 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.29
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798199385;
-	b=NoWUoJvbsWuX0iUFHZup/R+oPsbp15YOzVRBYNJBpbNrf6+oddzioSmMq2s+DM1uI6kI
-	 oKMRNVbpt7O3ChiXxreLCWM3/mdfB1hYgX7kMA3Y12BAM9k1Cd4y5pVqGCoo+sgKz+m8I
-	 F04FOg0Vi3WwwZt4h4FwQ5739mJr5AHGTCZrIiPh9W3i5QBdWz1i8/oYoMA/JTan6caID
-	 HNNlLx6kZQtMcq/WaFT16yweh6jK5AHMt9/oXdIXVmD5T2D38801dOA7XF5hNlQT/UnOo
-	 oFc8733wBNToEORUSeRMm7ONAgUNklwMd96QDo2nKOdVCurW3FV2wcizM5QfuCPyivA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798199385;
-	h=DMARC-Filter:DKIM-Signature:Cc:Received:X-Mailer:X-Original-From:
-	 Content-Type:To:From:Date:Mime-Version:Content-Transfer-Encoding:
-	 Subject:Message-Id:X-Lms-Return-Path;
-	bh=CNdXSnZXY0VjSKuhr3PDy18BvRtzQcAC+qIJaBIscKU=;
-	b=hnCLpxms2vTKeZFDsQSNxDwRDu/kZNzjZjxqP9pBBXRs9Zn9JGSiEJwFWcgZt9sFvmBb
-	 xUp07IDSDf8Jiy7u8Y0N5fDTHhuxjOLsAVL/5L1GKzJfHGJ/Lgzv+Ew8rFYdxKE4CWMf2
-	 hs4G2WRbLtCSEXvShNMFnnDqq9kKlQsNwVrzj7pkDUnGtCUTTd0SymoGUZeo3p7x+90OM
-	 SDC1GxHHimusIAIooPWCiBU9qbOQkwh3O2+u27DDWbzuXhJfuSJmk3SWWBYgqCkZpGqCR
-	 0b+Iddj28nrO86S5MzIf5NrQVBhCoSviT+N0trm78T1fkSUw3yccGCqwtJJDEq7qQwA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=picoheart.com;
-	spf=pass smtp.mailfrom=picoheart.com;
-	dkim=pass header.d=picoheart.com header.i=@picoheart.com header.a=rsa-sha256 header.s=feishu2604151535 header.b=fh5+bzwB;
-	arc=none smtp.remote-ip=209.127.231.29
-Received: from va-2-29.ptr.blmpb.com (va-2-29.ptr.blmpb.com [209.127.231.29])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798199742;
+	b=4PTril05VqlxVVDEJap1T9XEMCYvquuccqhQKJwgQ7FxZLtBZ3qYrbQfSkfUb9V5/xF5
+	 N6fCxiYWYJFMqv95yMdKmnYV5FplRlQDnaJNu3OrlEnkRk1U29DPfyK53KQHUyoVzR0cp
+	 cMW3o1MvMeHOWjIo6x3stt8q2o4Qo3NU7GIwP2mPqqKBJ972f4zZ0VzMvtCoFKqKuFQV0
+	 TSCH/wTHMNLZ6caPG8BWINo9fklN5xGbSI1YDq1WDtMdFzVtQRNpDbOpIU7QJYcKvnn16
+	 flfYeALrSYCekHQI6vwoqCiAfsLlMWPlvOg03PkdMt7COik/DE9sUY+Q00hyRXwKbcQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798199742;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=ivDA9c02jZxvzZ78rQ6mLIXhdNOjMlnlsoKMNnXLdxE=;
+	b=JQZ9PTzpbWwwo5quBm1gOMLA/d/4GslVT+nfDFRfwa7tDG/vD44Gg8hzn9SYIvuwiXTV
+	 ocHQeiEiRnmDHi9cKJTjA7GL7MRAapw86D4brboY8O1kCGgzKGdJ6kISMwWPVep2w6YuH
+	 MgLCiJCAQChyUdOwPQ/gA14YOfPXhcDXzu63khiow+eNNbyo/jBuwIROqvvni+6VXJr2Q
+	 zPDSiD66V5Lxd9744j+nyc9tCaO0xapMXvcoGK+tBJOuK3QbUeDxQ9WHSZD//O1XXzzCc
+	 zTj043Q/blnigAGvVyXtFWIIHPcw+BVCOl2XjodKMc/WGOq5pty+givhNhP2XYKvXtQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U4BoskHO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 847EB606A31A;
+	Fri, 25 Dec 2026 11:55:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U4BoskHO
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798199742;
+	b=hxynQqTDOyyWeY7IgqNyMfnALwXz1mhDhnd1tWjM9pu/FM6dRxhOAl616l+c5Ab+p1tm
+	 yIgx2Qn5iIdH/ajshugqHWIroQ277aZfp1Nv5plLCrfN7Xwsv5iTHGU1FyZQifrnY+RTW
+	 YDcFE5SwBpxsK+vSYg4Q9USRk1YU5U6Gq8wDXmn9zsLpyKf85QuhspUrr9aSHd+Erv4Bf
+	 BkFtl/pSsnFZ0IbkFo13uUeT44G6GARkwPvaQv7D551SyWfNAwzC+j8mDQbkVKt0XjMbA
+	 h74hhrLhDXXVRP9u1vb7aK460V484MJNq6dcn8Xq5TAXKKViGrxILMPxwPXFb+TigQA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798199742;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=ivDA9c02jZxvzZ78rQ6mLIXhdNOjMlnlsoKMNnXLdxE=;
+	b=Q9SCuKHSjMNaJSf9+0HRLzzhx9Qjl2Te7iyPICRlRHqyds6Vd35z1HD/HjXX8OpoKVtZ
+	 acODLZXmoWOZmtc2e/8Ka0+4utfdQyFpcVrgaWOROIZ/OuliZ1mbru72ss7oB8y1EF33y
+	 gX9BvHGgvvpyCRLT+8csFU6LjAkpT9z2fnE6zltyxEzSPF0yjiXSJp93qFpCrmwzymY57
+	 mjvaoKJ2CmOpl4KbmdP3r4CdlPBTsTPnSDbEsUY2uN9YsWnFLksQCow0FtFKNSKa+m8T6
+	 NB/0C8eO0uktKbxwwKBNLgr23qmecyHTu46ezeiwtgyfESkhSTELlBsmmQLt6r9oM9w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18ADD606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 11:49:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18ADD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=picoheart.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=picoheart.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=picoheart.com header.i=@picoheart.com header.a=rsa-sha256 header.s=feishu2604151535 header.b=fh5+bzwB
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=feishu2604151535; d=picoheart.com; t=1798199377; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=CNdXSnZXY0VjSKuhr3PDy18BvRtzQcAC+qIJaBIscKU=;
- b=fh5+bzwBHTHi9Bog7SZY3tKxTOFTyyawAdTHZPMKfJ9HzujkgPjL2qekp2rMvVcSlS9OwZ
- 8PRdQEugk5ldaWIpRy/6qL9vm1qXtDymWP0jRJti50bGUT0A2LqLoQUQdy6CSR1Em6egxw
- 3KR3aAKE8+ocvR0q7QXpaoPeiPh3md8NULdZJD145aZjPw4ip/IkMfVUwMJZegjTSPzLtS
- S+Heu4OgUFyc0hqt5eZTVxRk/6qHdMTDph/ypoKvnpsKOq+GISwWhc0Yu/4qD+LHcTb9b7
- vLUTwsT5ApY/j5XydYdElbP4plwx0/Ly1f+MksXcm+6mIwbCIK4kdl1mgK0Pag==
-Cc: <pjw@kernel.org>, <palmer@dabbelt.com>, <aou@eecs.berkeley.edu>, 
-	<alex@ghiti.fr>, <linux-kernel@vger.kernel.org>, 
-	<geshijian@picoheart.com>, <yang.yicong@picoheart.com>
-Received: from G9WYR9K0VW ([120.234.49.250]) by smtp.feishu.cn with ESMTPS; Fri, 25 Dec 2026 19:49:35 +0800
-X-Mailer: git-send-email 2.54.0
-X-Original-From: Yicong Yang <yang.yicong@picoheart.com>
-Content-Type: text/plain; charset=UTF-8
-To: <anup@brainfault.org>, <tglx@kernel.org>, 
-	<linux-riscv@lists.infradead.org>
-From: "Yicong Yang" <yang.yicong@picoheart.com>
-Date: Fri, 25 Dec 2026 19:49:32 +0800
+	by smtp.kernel.org (Postfix) with ESMTPS id 933461F000D9;
+	Fri, 25 Dec 2026 11:55:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798199742;
+	bh=ivDA9c02jZxvzZ78rQ6mLIXhdNOjMlnlsoKMNnXLdxE=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=U4BoskHO4oPgNAsyGV3wniF4G41bVQ86Itt3g/mF5kGTCXFUcaAaAoqUJ/Cetv+Cj
+	 xZaoSjGoXYOoVMuAEYvOmwZRASyZN493oI2H3kdp+tJwXFfwyTIyx5a98XS8/OFsOS
+	 zKTqq5JSwFsRJOvD56gnf4f8dLitGYUEas8woAuAZvmYGDdXMuakMDPW8i+GPub9JC
+	 bD8w3b+ldhbL0EWh2IdlYt0PSYmoEl3R5Cq+5yerBGeJH8Ty1NJWMXtjHoRdx6K+Zh
+	 MKl6h/sg1EfIEKS79NyuH2It56v4HowjfjiM8Dk6CQOEYWI1bsoXmkQXJbIG584iXZ
+	 QXYht3W7WVtuQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E401657942;
+	Fri, 25 Dec 2026 11:55:40 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Subject: [PATCH 00/11] cachefiles, fscache, netfs: fix wrong data read back
+ from the cache
+Date: Fri, 25 Dec 2026 12:55:26 +0100
+Message-Id: <20261225-cachefiles-state-v1-0-583240f65562@clyso.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,467 +83,124 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: [PATCH] irqchip/riscv-imsic: Add support for split IPI
-Message-Id: <20261225114932.31325-1-yang.yicong@picoheart.com>
-X-Lms-Return-Path: <lba+26b2e584f+fb0c2e+vger.kernel.org+yang.yicong@picoheart.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXM0QqCQBCF4VeRuXahnSzDV5EudsdTToTFzhaC+
+ O6udflxOP9ChqQw6qqFEr5q+poKfF2RjGG6w+lQTHzgs2dunAQZcdMnzFkOGc7LEW3L8XSRSOX
+ 2TmWef8n++rd94gOS9w6t6wYA5CFEdAAAAA==
+X-Change-ID: 20261224-cachefiles-state-1c3e772b58cb
+To: David Howells <dhowells@redhat.com>, Paulo Alcantara <pc@manguebit.org>, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>
+Cc: netfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+ ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xiubo Li <xiubo.li@clyso.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798199734; l=4947;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=aqa4nI0NJck9NHE5BRjIQKtn0xR9mPsmCFToZlwC9o8=;
+ b=l6nNtHdIk0qRIU6bdxWecL66KwKzenxIw86e5rSkkvqj+Nom2HGn3xbGJo7rVpDm6SCm18Z2W
+ R8+CcVXJSZtCRqWJsoLoTGeNFF7WPl9/X4C5W4aMa+SWFGBkMCdoaGW
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
 
-The IPIs is implemented by ipi-mux using a single IID on IMSIC
-based system. The enable and status of each IPI is managed by
-software using atomics thus:
-- introduce additional memory access and synchronize overhead
-  across CPUs
-- barriers between software status and doorbell ring are
-  required to ensure visibility. This may further enforce
-  hardware to ring the doorbells serialized for IPI broadcast
+On a ceph mount with "fsc", reads can return zeros or old data instead of
+what the OSDs have, or fail with ENODATA.  Plain buffered I/O or mmap is
+enough.  These are several bugs:
 
-ipi-mux is necessary and simple to support IPI with less IIDs
-per hardware irqfile, e.g. 63. But for high-end server processors
-there are usually more IIDs per irqfile thus support to use split
-IIDs for each IPI interrupt separately is possible and will help
-with the performace. Split IID for each IPI could get rid of the
-software managed IPI status and eliminate the related overhead.
+- cachefiles loses track of what the backing file has: for writes by
+  fscache_write_to_cache() (patch 1), after a truncate (patch 2), after an
+  invalidation (patch 3) and with parallel copies of read data (patch 4)
+- the state on disk can claim more than there is (patches 5 and 6)
+- failures of the cache lead to old data (patches 7, 9 and 10) or are
+  returned to the application (patch 8)
+- a tracepoint uses memory that was freed (patch 11)
 
-Add a split IPI mode besides ipi-mux to support using separate IIDs
-for each IPI. Currently user need to enable the split IPI explicitly
-by cmdline, otherwise the driver will fallback to the ipi-mux.
+Patch 6 needs patch 5.  Patch 1 needs "ceph: clear the page after the EOF
+before writing it back" from the series "ceph: fix garbage and lost data
+when a file grows", which should go in first.  Without it, garbage that an
+application has stored after the EOF is read back when the file has grown.
+cachefiles sometimes hid that before.
 
-With split IPI, significant performance improvement observed for IPI
-latency and throughput (and users, e.g. TLB invalidation) on our platform:
-                                                    Base   Split    Change
-Latency (lower is better)
- smp_call_function_single, CPU 7 -> 8 callback      1.000   0.861   +13.86%
- smp_call_function_single, CPU 7 -> 31 callback     1.000   0.876   +12.39%
- smp_call_function_single, 16-pair callback latency 1.000   0.886   +11.37%
- smp_call_function_many, 31-target completion       1.000   0.688   +31.21%
- libmicro mprotect (-P 1 -T 32 -l 262144 -w)        1.000   0.726   +27.44%
- libmicro munmap (-P 1 -T 32 -l 262144 -w)          1.000   0.859   +14.10%
-Throughput (higher is better)
- smp_call_function_single, 16 pairs, callbacks/s    1.000   1.089    +8.90%
- smp_call_function_many, 31 targets, callbacks/s    1.000   1.454   +45.37%
- libmicro mprotect, 32 threads, samples/s           1.000   1.304   +30.38%
- libmicro munmap, 32 threads, samples/s             1.000   1.153   +15.25%
-Elapsed time (lower is better)
- hackbench (-P -g 1 -f 16)                          1.000   0.915    +8.54%
- hackbench (-T -g 1 -f 16)                          1.000   0.924    +7.60%
+Test results on a KASAN and lockdep kernel, failures of the total number of
+files tested, without and with both series:
 
-Signed-off-by: Yicong Yang <yang.yicong@picoheart.com>
++-------+---------------------------------------+-------------+-----------+
+| patch | test                                  | before      | after     |
++-------+---------------------------------------+-------------+-----------+
+| 1     | append to, extend, read cached files  | 133 of 1998 | 0 of 3000 |
+| 2     | truncate, then write beyond the EOF   | 4 of 4      | 0 of 4    |
+| 4     | parallel reads of an uncached file    | 3 of 8      | 0 of 16   |
+| 5     | object not marked dirty on disk       | 30 of 40    | 0 of 40   |
+| 6     | read-only use, remount, read a hole   | 6 of 6      | 0 of 6    |
+| 6     | read-only use, crash, read a hole     | 8 of 8      | 0 of 8    |
+| 7     | no memory for a cache write: old data | 8 of 8      | 0 of 8    |
+| 8     | cache not usable: write fails         | 24 of 24    | 0 of 24   |
+| 9     | failed invalidation, daemon restarted | 12 of 18    | 0 of 18   |
+| 10    | failed write to the cache, read again | 15 of 16    | 0 of 16   |
+| 11    | cache withdrawn, netfs_sreq event on  | crash       | ok        |
++-------+---------------------------------------+-------------+-----------+
+
+Patch 3 has no reproducer of its own, see patch 4 for the test of both.
+
+Random I/O with truncates and mmap showed no wrong data and no errors with
+the series while the cache had enough space (84 runs).  With only the ceph
+series, 34 of 84 runs failed.  xfstests fsx passes, too.
+
+When the cache runs out of space, a read can still return zeros on very
+rare occasions (2 of 4606 runs).  This is a bug in ext4, not in the cache:
+if there is no space to split an extent when a direct write completes, ext4
+zeroes the rest of the extent, including data of other writes that aren't
+completed yet.  The traces of both cases show that, and it also happens
+without cachefiles.  Ojaswin Mujoo is working on it:
+
+https://lore.kernel.org/linux-ext4/20261220-ext4-endio-zero-bug-v3-0-4c55cd5fb5ae@linux.ibm.com
+
+With patch 1 of that series there were no zeros, also when ENOSPC was
+injected there (118 times in 168 runs; without it, 3 of 168 runs failed).
+
+One run hit an oops in iov_iter_revert() when a copy to the cache was
+retried.  That isn't new, and there is a fix from Kim Sondrup:
+
+https://lore.kernel.org/netfs/20261203104718.2-1-kim@sondrup.io
+
+Tested on v7.4 plus the current merge window, with ceph-client/testing and
+the ceph series merged.
+
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- .../admin-guide/kernel-parameters.txt         |   6 +
- drivers/irqchip/Kconfig                       |   9 +
- drivers/irqchip/irq-riscv-imsic-early.c       | 195 +++++++++++++++++-
- drivers/irqchip/irq-riscv-imsic-platform.c    |   2 +-
- drivers/irqchip/irq-riscv-imsic-state.c       |   4 +-
- drivers/irqchip/irq-riscv-imsic-state.h       |  55 +++++
- 6 files changed, 264 insertions(+), 7 deletions(-)
+Xiubo Li (11):
+      cachefiles: track the size of writes by fscache_write_to_cache()
+      cachefiles: lower read_limit when the backing file is shortened
+      cachefiles: reset the state of an object when it is invalidated
+      cachefiles: fix the accounting of parallel copies of read data
+      fscache: mark an object dirty that is opened for writing during lookup
+      cachefiles: record on disk that the backing file got a hole
+      fscache: report that a write to the cache failed for lack of memory
+      netfs: read from the server if the cache can't be queried
+      cachefiles: drop the old file if an invalidation fails
+      fscache: report a failed write before the folios are released
+      cachefiles: don't trace a write request that was freed
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 36a6e3bfeb74..bf58b783d3b4 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -2757,6 +2757,12 @@ Kernel parameters
- 			and thus want to reduce MMIO traps when triggering IPIs
- 			to multiple harts.
- 
-+	irqchip.riscv_imsic_split_ipi=
-+			[RISC-V,EARLY]
-+			Enables support to use a separate IMSIC interrupt identity
-+			for each IPI type. This requires the kernel to be built
-+			with CONFIG_RISCV_IMSIC_SPLIT_IPI.
-+
- 	irqfixup	[HW]
- 			When an interrupt is not handled search all handlers
- 			for it. Intended to get systems with badly broken
-diff --git a/drivers/irqchip/Kconfig b/drivers/irqchip/Kconfig
-index de26e80246b8..74a50ad2490b 100644
---- a/drivers/irqchip/Kconfig
-+++ b/drivers/irqchip/Kconfig
-@@ -656,6 +656,15 @@ config RISCV_IMSIC
- 	select IRQ_MSI_IOMMU
- 	select IRQ_MSI_LIB
- 
-+config RISCV_IMSIC_SPLIT_IPI
-+	bool "Use separate IMSIC interrupt identities for RISC-V IPIs"
-+	depends on RISCV_IMSIC && SMP
-+	help
-+	  Allow the IMSIC to deliver each IPI type using its own interrupt
-+	  identity instead of multiplexing them on a single identity.
-+	  Select this mode at boot with irqchip.riscv_imsic_split_ipi=1.
-+	  Without the parameter, the IMSIC still uses IPI multiplexing.
-+
- config RISCV_RPMI_SYSMSI
- 	bool
- 	depends on RISCV && MAILBOX
-diff --git a/drivers/irqchip/irq-riscv-imsic-early.c b/drivers/irqchip/irq-riscv-imsic-early.c
-index 06726a062b75..49a5c5b58eeb 100644
---- a/drivers/irqchip/irq-riscv-imsic-early.c
-+++ b/drivers/irqchip/irq-riscv-imsic-early.c
-@@ -16,15 +16,18 @@
- #include <linux/irqchip.h>
- #include <linux/irqchip/chained_irq.h>
- #include <linux/irqchip/riscv-imsic.h>
-+#include <linux/kstrtox.h>
- #include <linux/module.h>
- #include <linux/pci.h>
- #include <linux/spinlock.h>
- #include <linux/smp.h>
-+#include <asm/barrier.h>
- 
- #include "irq-riscv-imsic-state.h"
- 
- static int imsic_parent_irq;
- bool imsic_noipi __ro_after_init;
-+DEFINE_STATIC_KEY_FALSE_RO(imsic_split_ipi_key);
- 
- static int __init imsic_noipi_cfg(char *buf)
- {
-@@ -33,6 +36,172 @@ static int __init imsic_noipi_cfg(char *buf)
- }
- early_param("irqchip.riscv_imsic_noipi", imsic_noipi_cfg);
- 
-+#ifdef CONFIG_RISCV_IMSIC_SPLIT_IPI
-+
-+static bool imsic_split_ipi_requested __initdata;
-+static struct irq_domain *imsic_split_ipi_domain __ro_after_init;
-+
-+static int __init imsic_split_ipi_cfg(char *buf)
-+{
-+	bool enable;
-+	int ret;
-+
-+	ret = kstrtobool(buf, &enable);
-+	if (ret)
-+		return ret;
-+
-+	imsic_split_ipi_requested = enable;
-+	return 0;
-+}
-+early_param("irqchip.riscv_imsic_split_ipi", imsic_split_ipi_cfg);
-+
-+static void imsic_split_ipi_send(unsigned int cpu, unsigned int id)
-+{
-+	struct imsic_local_config *local = per_cpu_ptr(imsic->global.local, cpu);
-+
-+	writel_relaxed(id, local->msi_va);
-+}
-+
-+static void imsic_split_ipi_send_mask(struct irq_data *d, const struct cpumask *mask)
-+{
-+	unsigned int id = irqd_to_hwirq(d);
-+	unsigned int cpu;
-+
-+	/* Order queued work before the relaxed MMIO writes to the doorbells. */
-+	RISCV_FENCE(w, o);
-+	for_each_cpu(cpu, mask)
-+		imsic_split_ipi_send(cpu, id);
-+}
-+
-+static void imsic_split_ipi_mask(struct irq_data *d)
-+{
-+	__imsic_id_clear_enable(irqd_to_hwirq(d));
-+}
-+
-+static void imsic_split_ipi_unmask(struct irq_data *d)
-+{
-+	__imsic_id_set_enable(irqd_to_hwirq(d));
-+}
-+
-+static const struct irq_chip imsic_split_ipi_chip = {
-+	.name		= "IMSIC-Split-IPI",
-+	.irq_mask	= imsic_split_ipi_mask,
-+	.irq_unmask	= imsic_split_ipi_unmask,
-+	.ipi_send_mask	= imsic_split_ipi_send_mask,
-+};
-+
-+static int imsic_split_ipi_alloc(struct irq_domain *d, unsigned int virq,
-+				 unsigned int nr_irqs, void *arg)
-+{
-+	unsigned int i;
-+	int ret;
-+
-+	for (i = 0; i < nr_irqs; i++) {
-+		ret = irq_set_percpu_devid(virq + i);
-+		if (ret)
-+			return ret;
-+
-+		irq_domain_set_info(d, virq + i, IMSIC_IPI_ID + i,
-+				    &imsic_split_ipi_chip, NULL,
-+				    handle_percpu_devid_irq, NULL, NULL);
-+	}
-+
-+	return 0;
-+}
-+
-+static const struct irq_domain_ops imsic_split_ipi_domain_ops = {
-+	.alloc	= imsic_split_ipi_alloc,
-+	.free	= irq_domain_free_irqs_top,
-+};
-+
-+static int __init imsic_split_ipi_init(void)
-+{
-+	struct fwnode_handle *fwnode;
-+	struct irq_domain *domain;
-+	int virq;
-+
-+	if (imsic_noipi || !imsic_split_ipi_requested)
-+		return -ENODEV;
-+
-+	if (riscv_ipi_have_virq_range())
-+		return -EEXIST;
-+
-+	if (imsic->global.nr_ids < IPI_MAX)
-+		return -ENOSPC;
-+
-+	fwnode = irq_domain_alloc_named_fwnode("IMSIC-Split-IPI");
-+	if (!fwnode)
-+		return -ENOMEM;
-+
-+	domain = irq_domain_create_linear(fwnode, IPI_MAX + 1,
-+					  &imsic_split_ipi_domain_ops, NULL);
-+	if (!domain) {
-+		virq = -ENOMEM;
-+		goto out_free_fwnode;
-+	}
-+
-+	domain->flags |= IRQ_DOMAIN_FLAG_IPI_SINGLE;
-+	irq_domain_update_bus_token(domain, DOMAIN_BUS_IPI);
-+	virq = irq_domain_alloc_irqs(domain, IPI_MAX, NUMA_NO_NODE, NULL);
-+	if (virq < 0)
-+		goto out_remove_domain;
-+
-+	imsic_split_ipi_domain = domain;
-+	riscv_ipi_set_virq_range(virq, IPI_MAX);
-+
-+	/* IID 1 is already reserved. Keep the remaining IPI IDs out of MSI allocation. */
-+	for (unsigned int id = IMSIC_IPI_ID + 1; id <= IPI_MAX; id++)
-+		irq_matrix_assign_system(imsic->matrix, id, false);
-+
-+	static_branch_enable(&imsic_split_ipi_key);
-+	pr_info("%pfwP: providing split IPIs using interrupts %d-%d\n",
-+		imsic->global.fwnode, IMSIC_IPI_ID, IPI_MAX);
-+
-+	return 0;
-+
-+out_remove_domain:
-+	irq_domain_remove(domain);
-+out_free_fwnode:
-+	irq_domain_free_fwnode(fwnode);
-+	return virq;
-+}
-+
-+static void imsic_split_ipi_restore(void)
-+{
-+	unsigned int id, virq;
-+
-+	for (id = IMSIC_IPI_ID; id <= IPI_MAX; id++) {
-+		virq = irq_find_mapping(imsic_split_ipi_domain, id);
-+		__imsic_eix_update(id, 1, false, irq_percpu_is_enabled(virq));
-+	}
-+}
-+
-+static int imsic_handle_split_ipi(unsigned long iid)
-+{
-+	/* Pair with imsic_split_ipi_send_mask() */
-+	RISCV_FENCE(i, r);
-+	return generic_handle_domain_irq(imsic_split_ipi_domain, iid);
-+}
-+
-+#else /* CONFIG_RISCV_IMSIC_SPLIT_IPI */
-+
-+static inline int __init imsic_split_ipi_init(void)
-+{
-+	return -ENODEV;
-+}
-+
-+static inline void imsic_split_ipi_restore(void)
-+{
-+}
-+
-+
-+static inline int imsic_handle_split_ipi(unsigned long iid)
-+{
-+	return -EINVAL;
-+}
-+
-+#endif /* CONFIG_RISCV_IMSIC_SPLIT_IPI */
-+
- #ifdef CONFIG_SMP
- static void imsic_ipi_send(unsigned int cpu)
- {
-@@ -46,6 +215,11 @@ static void imsic_ipi_starting_cpu(void)
- 	if (imsic_noipi)
- 		return;
- 
-+	if (imsic_split_ipi_enabled()) {
-+		imsic_split_ipi_restore();
-+		return;
-+	}
-+
- 	/* Enable IPIs for current CPU. */
- 	__imsic_id_set_enable(IMSIC_IPI_ID);
- }
-@@ -56,7 +230,8 @@ static void imsic_ipi_dying_cpu(void)
- 		return;
- 
- 	/* Disable IPIs for current CPU. */
--	__imsic_id_clear_enable(IMSIC_IPI_ID);
-+	if (!imsic_split_ipi_enabled())
-+		__imsic_id_clear_enable(IMSIC_IPI_ID);
- }
- 
- static int __init imsic_ipi_domain_init(void)
-@@ -66,6 +241,13 @@ static int __init imsic_ipi_domain_init(void)
- 	if (imsic_noipi)
- 		return 0;
- 
-+	virq = imsic_split_ipi_init();
-+	if (!virq)
-+		return 0;
-+	else if (virq != -ENODEV)
-+		pr_warn("%pfwP: split IPI setup failed (%d), fallback to IPI Mux\n",
-+			imsic->global.fwnode, virq);
-+
- 	/* Create IMSIC IPI multiplexing */
- 	virq = ipi_mux_create(IPI_MAX, imsic_ipi_send);
- 	if (virq <= 0)
-@@ -75,7 +257,8 @@ static int __init imsic_ipi_domain_init(void)
- 	riscv_ipi_set_virq_range(virq, IPI_MAX);
- 
- 	/* Announce that IMSIC is providing IPIs */
--	pr_info("%pfwP: providing IPIs using interrupt %d\n", imsic->global.fwnode, IMSIC_IPI_ID);
-+	pr_info("%pfwP: providing IPIs using interrupt %d (IPI Mux)\n",
-+		imsic->global.fwnode, IMSIC_IPI_ID);
- 
- 	return 0;
- }
-@@ -107,6 +290,11 @@ static void imsic_handle_irq(struct irq_desc *desc)
- 	while ((local_id = csr_swap(CSR_TOPEI, 0))) {
- 		local_id >>= TOPEI_ID_SHIFT;
- 
-+		if (imsic_split_ipi_enabled() && imsic_id_is_split_ipi(local_id)) {
-+			imsic_handle_split_ipi(local_id);
-+			continue;
-+		}
-+
- 		if (!imsic_noipi && local_id == IMSIC_IPI_ID) {
- 			if (IS_ENABLED(CONFIG_SMP))
- 				ipi_mux_process();
-@@ -213,8 +401,7 @@ static int __init imsic_early_probe(struct fwnode_handle *fwnode)
- 	 * Setup cpuhp state (must be done after setting imsic_parent_irq)
- 	 *
- 	 * Don't disable per-CPU IMSIC file when CPU goes offline
--	 * because this affects IPI and the masking/unmasking of
--	 * virtual IPIs is done via generic IPI-Mux
-+	 * because IPI enable state is managed separately from device MSIs.
- 	 */
- 	cpuhp_setup_state(CPUHP_AP_IRQ_RISCV_IMSIC_STARTING, "irqchip/riscv/imsic:starting",
- 			  imsic_starting_cpu, imsic_dying_cpu);
-diff --git a/drivers/irqchip/irq-riscv-imsic-platform.c b/drivers/irqchip/irq-riscv-imsic-platform.c
-index 8961c4cdd981..044a6cf89fb0 100644
---- a/drivers/irqchip/irq-riscv-imsic-platform.c
-+++ b/drivers/irqchip/irq-riscv-imsic-platform.c
-@@ -357,7 +357,7 @@ int imsic_irqdomain_init(void)
- 	pr_info("%pfwP: per-CPU IDs %d at base address %pa\n",
- 		imsic->global.fwnode, global->nr_ids, &global->base_addr);
- 	pr_info("%pfwP: total %d interrupts available\n",
--		imsic->global.fwnode, num_possible_cpus() * (global->nr_ids - 1));
-+		imsic->global.fwnode, num_possible_cpus() * (global->nr_ids - imsic_ipi_num()));
- 
- 	return 0;
- }
-diff --git a/drivers/irqchip/irq-riscv-imsic-state.c b/drivers/irqchip/irq-riscv-imsic-state.c
-index d7ce474124b5..3e43dfebac37 100644
---- a/drivers/irqchip/irq-riscv-imsic-state.c
-+++ b/drivers/irqchip/irq-riscv-imsic-state.c
-@@ -135,7 +135,7 @@ static bool __imsic_local_sync(struct imsic_local_priv *lpriv)
- 	lockdep_assert_held(&lpriv->lock);
- 
- 	for_each_set_bit(i, lpriv->dirty_bitmap, imsic->global.nr_ids + 1) {
--		if (!i || (!imsic_noipi && i == IMSIC_IPI_ID))
-+		if (!i || imsic_id_is_ipi(i))
- 			goto skip;
- 		vec = &lpriv->vectors[i];
- 
-@@ -420,7 +420,7 @@ void imsic_vector_debug_show(struct seq_file *m, struct imsic_vector *vec, int i
- 	seq_printf(m, "%*starget_cpu      : %5u\n", ind, "", vec->cpu);
- 	seq_printf(m, "%*starget_local_id : %5u\n", ind, "", vec->local_id);
- 	seq_printf(m, "%*sis_reserved     : %5u\n", ind, "",
--		   (!imsic_noipi && vec->local_id <= IMSIC_IPI_ID) ? 1 : 0);
-+		   !vec->local_id || imsic_id_is_ipi(vec->local_id));
- 	seq_printf(m, "%*sis_enabled      : %5u\n", ind, "", is_enabled ? 1 : 0);
- 	seq_printf(m, "%*sis_move_pending : %5u\n", ind, "", mvec ? 1 : 0);
- 	if (mvec) {
-diff --git a/drivers/irqchip/irq-riscv-imsic-state.h b/drivers/irqchip/irq-riscv-imsic-state.h
-index d4da6e50afb4..8348d4bdcb37 100644
---- a/drivers/irqchip/irq-riscv-imsic-state.h
-+++ b/drivers/irqchip/irq-riscv-imsic-state.h
-@@ -10,6 +10,7 @@
- #include <linux/irqchip/riscv-imsic.h>
- #include <linux/irqdomain.h>
- #include <linux/fwnode.h>
-+#include <linux/jump_label.h>
- #include <linux/timer.h>
- 
- #define IMSIC_IPI_ID				1
-@@ -105,4 +106,58 @@ void imsic_state_offline(void);
- int imsic_setup_state(struct fwnode_handle *fwnode, void *opaque);
- int imsic_irqdomain_init(void);
- 
-+#ifdef CONFIG_RISCV_IMSIC_SPLIT_IPI
-+DECLARE_STATIC_KEY_FALSE(imsic_split_ipi_key);
-+
-+static inline bool imsic_split_ipi_enabled(void)
-+{
-+	return IS_ENABLED(CONFIG_RISCV_IMSIC_SPLIT_IPI) &&
-+	       static_branch_unlikely(&imsic_split_ipi_key);
-+}
-+
-+static inline bool imsic_id_is_split_ipi(unsigned long id)
-+{
-+	return id >= IMSIC_IPI_ID && id < IMSIC_IPI_ID + IPI_MAX;
-+}
-+
-+static inline bool imsic_id_is_ipi(unsigned long id)
-+{
-+	if (imsic_split_ipi_enabled())
-+		return imsic_id_is_split_ipi(id);
-+
-+	return id == IMSIC_IPI_ID && !imsic_noipi;
-+}
-+
-+static inline unsigned int imsic_ipi_num(void)
-+{
-+	if (imsic_split_ipi_enabled())
-+		return IPI_MAX;
-+
-+	return 1;
-+}
-+
-+#else /* CONFIG_RISCV_IMSIC_SPLIT_IPI */
-+
-+static inline bool imsic_split_ipi_enabled(void)
-+{
-+	return false;
-+}
-+
-+static inline bool imsic_id_is_split_ipi(unsigned long id)
-+{
-+	return false;
-+}
-+
-+static inline bool imsic_id_is_ipi(unsigned long id)
-+{
-+	return !imsic_noipi && id == IMSIC_IPI_ID;
-+}
-+
-+static inline unsigned int imsic_ipi_num(void)
-+{
-+	return 1;
-+}
-+
-+#endif /* CONFIG_RISCV_IMSIC_SPLIT_IPI */
-+
- #endif
--- 
-2.54.0 (Apple Git-157)
+ fs/cachefiles/interface.c |  37 ++++++++++++--
+ fs/cachefiles/internal.h  |   3 ++
+ fs/cachefiles/io.c        | 122 +++++++++++++++++++++++++++++++++++++++++-----
+ fs/cachefiles/namei.c     |   2 +-
+ fs/cachefiles/xattr.c     |   7 +++
+ fs/netfs/buffered_read.c  |  12 +++--
+ fs/netfs/fscache_cookie.c |   6 ++-
+ fs/netfs/fscache_io.c     |  18 ++++---
+ 8 files changed, 181 insertions(+), 26 deletions(-)
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261224-cachefiles-state-1c3e772b58cb
+
+Best regards,
+--  
+Xiubo Li <xiubo.li@clyso.com>
+
+
