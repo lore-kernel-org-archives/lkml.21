@@ -1,102 +1,43 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798173734;
-	b=lMHOjB+2dpvLKLV+unMDwQGsQQV6dVOaK3AdmB24mAGG+mJbFgJddalDkkpc31YGcjrE
-	 davoOOayGwoqonKIDAX7uf0mu408RQIZTPcI/WfUHWRDD8/qH3LwJYhFvqV6hJ75EP+hk
-	 BU1p9d4e/lURZoq+W2+T+pNqtqnUbqLFFdq/DFyPIvF2+XygRpBp5+eA04NrM8ve5FkpG
-	 EEVIc1wAO4Ym91YZ39ZFYBhnQbqbliBPS/2ZyYcnD2J8rUwF1PTy/fyQPnYjKfLlXZyUP
-	 h9Q2DrNYNpPZ8fnA5TGQI/IUTtRIloGc+IR2BTTNHDr92vGypp5hpb7/TUjL2FoXT1A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798173734;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:In-Reply-To:X-Original-From:From:User-Agent:References:
-	 Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=n7gk8ZyYQpholxuh3dIlBHgj55sPaS0tqUSScmXqy+M=;
-	b=vGyXGt1w0FHtWKgkHL7V8YjzrPWffN3z2BXF5aioGGPc6VV2HzIKlVDeLIDWammkr50i
-	 VPgV8IOKCRsBeiZJ8hyM44g8ofQctcHatTZMx1PHQ1R1ynAknUPEGOJDGnezCISprkQsH
-	 B3+jVWUDONpaC+xs7IfyDsqC/2Z49GZtVzfDpWuUvYXK4Id0KTXp7qqL+Sk9SYmaCf9B4
-	 j1CgJqzpL9RMGltmDHbdYVi9ERrAFyEZDwxsRmS6Dzd7ZHfHE/B4tdeL0Cso+C6v8m535
-	 4oLfve7OVzWtKEH4c22zZGANn7AA2/kDkDsIXyolMa79c3Fhc2hR3cDPfzzMHM+S/ig==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=eOPZg7hK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
-Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.106.246.77
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798173735;
+	b=sa+WkwWMqDe/ab5R1rPc9BswPt6I01sJFlyzbmqR9F5ZeQU7Ugk/1Z5Kcj2vU/kG4HxK
+	 4r/wJRORqH0MKFIAGKwrC9g1lXFGNTJLtlXUAMuqMzMxvAPNqSaqhgZBE82rAhe5tHSj+
+	 Pj218SBhwURqkqYWkSHfYnCWBFZ+SiF5n7J6aJvrrhdfx9Hz9Ol4DS0AhiXHIYrTtrHar
+	 stZHK1tGdKOLx7Ad55d9RJceVLaDmLZ3emAHEsToOOPN2t+LZbA+icxVIH7g/MPoBVtdX
+	 U9BnKDQls5erS6cN0reYFC06xo6QlnwlEAO5lJGbSP2e75sKNriiIK+X+wZq9GMhkAA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798173735;
+	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=HNIYIefrgSBtSOA553lpNjI5LXE8Wjonra76OJu+Ilc=;
+	b=knQRDvJLVaoH6jWgi68Yx4Aro6Pl6K1tldemA1dD1sC4KXA+aPGmlIMQKT4USw+TKlDp
+	 ITHeeBr9h+q7w4w5Ypc5le/GsAQmDzyUnJ0ibfgmD0KbpWI9/UbxUpgNjqQebjMDbdRWf
+	 3iWY2BjiiFXsVe1OGe8oQCsKexRd5KzF46eNvmoPJdjvla1ERfuAC5eG1ZvCeiwj4dgCJ
+	 Hnim4O3tJUjtogk4IUpoEdycLjepd69RGMR4u1cESSIMPRmWD8I98S/BhUlcBC4xUGDUN
+	 XrM2zfmdIEeQD+Zo7hHB6dg2kZjEBfNp5Kn0YsCSwgaaSMV9u+uCSzpJZTvC+scwpwg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	arc=none smtp.remote-ip=64.106.246.77
+Received: from mailsc.amlogic.com (unknown [64.106.246.77])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58A54606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 04:42:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58A54606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=eOPZg7hK
-Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b9149a795dso29588927b3.0
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 20:42:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798173732; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TKiWN8n33fzCjEJ0JiX9PKDcpbCUFCmOyMhufvadiMNt2sTf0apzNvkTFfqPMTm2Pt
-         IAhiGmzZ6eATcJ6ymM5B4OGF9nOXZFyEy2IDvdo9ydbxavojyGyzzQHvkWuaejQDVc78
-         llnBdCoQbJ7tJnIvPuZMBaLfTdlrRB76ST9xlzFjA8/UxuFZWaiLuVhSV3H8Sen0RpZc
-         ZUF2VzofpAI/t8DlwBfueZfEera7QHK0xj0uPAJUX0zDO6O1H64lMtKMKbDcWirqa247
-         i9hAe+boe9E5GGO0ezY/K+9tdwsMTJQEoOZGmS8ddaMZTErK6n5y0VAonCzd9kRASwVb
-         gDnA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:references:user-agent:from
-         :in-reply-to:mime-version:dkim-signature;
-        bh=n7gk8ZyYQpholxuh3dIlBHgj55sPaS0tqUSScmXqy+M=;
-        fh=2ANtiKbR8DeWlbM1ehq8EzDhW8aLhwT/Jj8cn5YfZXk=;
-        b=aomE2reHCgXX/SlClBG9gwE5CgAFY6GURe/2EZD7uayhP2lSyOICmBDy+SICZejvmy
-         6Q82NgA7XLt8iEWTnZJ06ZvRewpHVFyQ5LJ+PqJ4rhAcsrVLfOuwMTBzHL8vOO0DnhWq
-         MZmAiXTwaq6rMQ6itQb/ux7oDbwDy9y7u0oSXZ7gqi+rmYfYrU3JWheat3ivrGJnzvTF
-         p3st2FmJxabcwOG0BmGy+xSKuhpirNZabuH4zA9qB5Ge2pY+B/ckzUXR2FaDLiGclSJg
-         CgjjgKK1iCpxyAwLliM+DSbqa7ceWdbxw0Dq3c2y7hBlpi9YVjXuw9Wgp9Vt3RLW6YLt
-         ba+g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1798173732; x=1798778532; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:references:user-agent
-         :from:in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=n7gk8ZyYQpholxuh3dIlBHgj55sPaS0tqUSScmXqy+M=;
-        b=eOPZg7hKyvwxfMJG/njyEeoy607HNYrjFsykbYFwsEfNz9/r9nG3J/4RtMIhk/Qewi
-         WpiCUH9/JubINgDKQy9BcTJaB8q6qM902LaqfV5iZDpJtCh6fWIiWY+7DX4fuxqwCw4p
-         6B4tFCA+UwhhiX0+vr3SWi38v2r2NWJQjEPzE7/CdeR+hYzTOmmopJus2+NIas1DNXh4
-         EGMZX1guaelswrivVc1kFpIEvozTaKPuDA/kOGNz18IxdIuF0cmaoJZX6j3xCk5+zgQA
-         BlvIkSbOwf5U4JA2OZSzfDLc/wQ5tVckY/5glvlXta4J8GkPcEuIgxvrqOSfbSPmqTis
-         9MJg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798173732; x=1798778532;
-        h=content-type:cc:to:subject:message-id:date:references:user-agent
-         :from:in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=n7gk8ZyYQpholxuh3dIlBHgj55sPaS0tqUSScmXqy+M=;
-        b=P8YVP2AjiRfFh44T8AZdN8nIW2HbyN8C7OOFm2u+B3CFHZOy9ZOjiq9APH046j+6Ct
-         +aRle4gOEmTBNUuuCM3znTygjPJP1yLD8xTw5SgpJMpIPjWo57E0svPiL2MR/enT5vmp
-         1+QMpgpn3bVp78DVNLTZpHZZ67NpbUT6eB06U28NcI8lhLLUh9IlyJFNRhs2DtASZ3Hc
-         KBUaanNs0NMQw8s83T3M/MntoisOrw7f8cgqk7Giq32jwDja3qyNR8GT9dJT7ojgzTsy
-         jJV5ztzxO9/fFw3+upYgT0penwLxUVXh7iwKqXHsO35ClgY9suJrN2GezeEjbZR3C5tm
-         CUKg==
-X-Forwarded-Encrypted: i=1; AL+hErFYqH9yD9s03dXlYU1jclTgE4tORZykXgfJl8i3MjH5uIiiWa1apJUNPgqkGbcgP/Ir/ol6LNXB53i9TY4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGh3bzSYkHc7bsjVCZ5HDtxA1g4S3ayfM3VGF28pNCJcEfxexLc
-	YTCWsrc1mQvR43QRBCPttkr1BZig0kmxbO1oCpp6n0oF8XFR/9SMXcjX6MfWIRZC/hGOxfUSIPf
-	tFqNZdQgbIyehfLMbsOdaGdVmPJeN59rSd3WDjTLciyxxA6Laj9xV
-X-Gm-Gg: AZFdTZcPmKswcgsfAL1NeEN3H+BQWf3KtwW4XgckMmaNZJZnrna1o6ahSX8fJszCJvw
-	fRc7XNC2bCPNmoFvpkZqLUtiTKcnVOzzfK0DneH+FKnqRvmV3zhvnrdTBDCNrq5lmdbzZCBlM5d
-	qimWM16gk0KyrKdCjcikhiWj9mutkUfkv6cjcpjZy9Mqh4l0KY/U2dvtzxXQU6VKMfKJ1kn2bZv
-	3XQvLBwTcCnlX/Iji+hyFpanzen779MoYLBGR1ehVoStc1sanMGwVmi4CoxGQ+EjOof3h1XPSYW
-	XT5C/JrRydwMXF17/1wd0EhILzo2HYifLVy3slDGqN8BR49lKlHPMaSlDukFEtUzNIAQTCFhGnH
-	ODmhDyU+ORE11r3+JUTAeDoXMEC9K+vYo15o/JG1SRIUn686L8SMXTPD2XZFVoIpbHpOZavZtLh
-	18DA==
-X-Received: by 2002:a05:690c:6d84:b0:8b4:cd96:e2e1 with SMTP id
- 00721157ae682-8b91913da69mr35142037b3.3.1798173732037; Thu, 24 Dec 2026
- 20:42:12 -0800 (PST)
-Received: from 44278815321 named unknown by gmailapi.google.com with HTTPREST;
- Thu, 24 Dec 2026 23:42:11 -0500
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23524606A333;
+	Fri, 25 Dec 2026 04:42:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23524606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
+Received: from [127.0.1.1] (10.28.11.139) by mailsc.amlogic.com (10.8.11.35)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 24 Dec
+ 2026 20:42:07 -0800
+From: Cheng Li <cheng.li@amlogic.com>
+Date: Fri, 25 Dec 2026 04:41:53 +0000
+Subject: [PATCH 1/6] dt-bindings: phy: Add bindings for the Amlogic Meson
+ CVBS DAC
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,93 +46,145 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-In-Reply-To: <20261225112620890x98Udt9o-aXVkltI85Ttz@zte.com.cn>
-X-Original-From: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
-From: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
-User-Agent: Mozilla Thunderbird
-References: <20261225112620890x98Udt9o-aXVkltI85Ttz@zte.com.cn>
-Date: Thu, 24 Dec 2026 23:42:11 -0500
-X-Gm-Features: Aa3M54rZc9RDLkdB4-zqLsxOVWG4WPk7UmJ2BLqtlU-NEMEK7zzdagqYL1GCaQI
-Message-ID: <CACnXVnc+UYAzmA8BVLh0-yOv_tWiZyVXabMd=uQDBXgQcD=VTg@mail.gmail.com>
-Subject: Re: [PATCH v3] iommu/riscv: Use 32-bit MMIO accesses for 64-bit registers
-To: zhang.cheng35@zte.com.cn
-Cc: guoren@kernel.org, robin.murphy@arm.com, pjw@kernel.org, 
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
-	david.laight.linux@gmail.com, wangruikang@iscas.ac.cn, zong.li@sifive.com, 
-	cuiyunhui@bytedance.com, yuanzhu@bytedance.com, iommu@lists.linux.dev, 
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	tomasz.jeznach@linux.dev, joro@8bytes.org, will@kernel.org, 
-	zhu.chaomin@sanechips.com.cn, li.hao305@sanechips.com.cn, 
-	wu.yong11@sanechips.com.cn, tan.hu@zte.com.cn, jia.yunxiang@zte.com.cn, 
-	dai.hualiang@zte.com.cn, liu.wenhong35@zte.com.cn, xue.lei1@zte.com.cn, 
-	jin.qi@zte.com.cn, liu.qingtao2@zte.com.cn, ye.zhihao1@zte.com.cn, 
-	lv.yating@zte.com.cn, he.yilin@zte.com.cn, song.yuna@zte.com.cn
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261225-cvbs-community-v1-1-d672929ce26f@amlogic.com>
+References: <20261225-cvbs-community-v1-0-d672929ce26f@amlogic.com>
+In-Reply-To: <20261225-cvbs-community-v1-0-d672929ce26f@amlogic.com>
+To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>
+CC: <linux-phy@lists.infradead.org>, <devicetree@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-amlogic@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>, Cheng Li
+	<cheng.li@amlogic.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798173722; l=3189;
+ i=cheng.li@amlogic.com; s=20261225; h=from:subject:message-id;
+ bh=+Fao1yhExf1Us3KBUm9RGyxEO2CCX+Rq3qJ5L0KM8Ew=;
+ b=vUpO93EGkcGh7ZTFA83trA0tEDAw/j/ZnF6qD2y5R+SyxiCDLDGFTOf6FJi6Vl8s9fmqyDtKv
+ i+F//YU3vNXAIrfo2aOHhROVcSwhNRbr3ocLOH58++2C/SGyFSs5YHz
+X-Developer-Key: i=cheng.li@amlogic.com; a=ed25519;
+ pk=aGSOUsaIf18Sbfp4kxgJ0e38kjTNc5/OEzdkoGNMvyM=
+X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
+ (10.8.11.35)
 
-Hi Cheng,
+From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 
-Thanks for your feedback.
+Amlogic Meson SoCs embed a Composite Video Baseband Signal DAC. Add the
+bindings for this IP.
 
-> Why does the patch remove 64-bit access ? We suggest that adding two 32-bit
-> accesses support as an optional workaround while preserving the existing 64-bit
-> access, rather than removing them.
->
-The ratified RISC-V IOMMU specification [1] is the authoritative source
-of architectural requirements and should take precedence over any
-subsequent interpretations.
+The VDAC clock is part of the VPU clock tree and is currently managed
+by the DRM CVBS encoder through the VPU node, so this binding does not
+describe a clock for the PHY.
 
-Chapter 6 explicitly states:
+Also declare the compatible for the S4 SoC, which shares the same
+programming interface.
 
- > Whether an 8-byte access to an IOMMU register is single-copy atomic is
- > UNSPECIFIED.
+Signed-off-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Signed-off-by: Cheng Li <cheng.li@amlogic.com>
+---
+ .../bindings/phy/amlogic,meson-cvbs-dac-phy.yaml   | 85 ++++++++++++++++++++++
+ 1 file changed, 85 insertions(+)
 
-Section 7.1 also explicitly permits software to access 64-bit registers
-using 32-bit accesses. As Ved pointed out in [2], the choice of access
-width belongs to software.
+diff --git a/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac-phy.yaml b/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac-phy.yaml
+new file mode 100644
+index 0000000000000..240d4c1a4ed98
+--- /dev/null
++++ b/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac-phy.yaml
+@@ -0,0 +1,85 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++# Copyright (C) 2026 Amlogic, Inc. All rights reserved
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/phy/amlogic,meson-cvbs-dac-phy.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Amlogic Meson Composite Video Baseband Signal DAC
++
++maintainers:
++  - Martin Blumenstingl <martin.blumenstingl@googlemail.com>
++
++description: |+
++  On Meson8, Meson8b, GXBB, GXL and G12A SoCs the CVBS DAC node should be
++  the child of a syscon node with the required property:
++
++  compatible = "amlogic,meson-hhi-sysctrl", "simple-mfd", "syscon"
++
++  Refer to the bindings described in
++  Documentation/devicetree/bindings/mfd/syscon.yaml
++
++  On S4 the CVBS DAC registers are located in the ANACTRL register area
++  which is not modeled as a syscon. The CVBS DAC node is then a standalone
++  node with its own reg property describing the VDAC registers.
++
++properties:
++  $nodename:
++    pattern: "^video-dac@[0-9a-f]+$"
++
++  compatible:
++    items:
++      - enum:
++          - amlogic,meson8-cvbs-dac
++          - amlogic,meson8b-cvbs-dac
++          - amlogic,meson-gxbb-cvbs-dac
++          - amlogic,meson-gxl-cvbs-dac
++          - amlogic,meson-g12a-cvbs-dac
++          - amlogic,meson-s4-cvbs-dac
++      - const: amlogic,meson-cvbs-dac
++
++  reg:
++    maxItems: 1
++
++  nvmem-cells:
++    minItems: 1
++
++  nvmem-cell-names:
++    items:
++      - const: cvbs_trimming
++
++  "#phy-cells":
++    const: 0
++
++required:
++  - compatible
++  - reg
++  - "#phy-cells"
++
++additionalProperties: false
++
++examples:
++  - |
++    video-dac@2f4 {
++      compatible = "amlogic,meson8-cvbs-dac", "amlogic,meson-cvbs-dac";
++      reg = <0x2f4 0x8>;
++
++      #phy-cells = <0>;
++
++      nvmem-cells = <&cvbs_trimming>;
++      nvmem-cell-names = "cvbs_trimming";
++    };
++  - |
++    video-dac@2ec {
++      compatible = "amlogic,meson-g12a-cvbs-dac", "amlogic,meson-cvbs-dac";
++      reg = <0x2ec 0x8>;
++
++      #phy-cells = <0>;
++    };
++  - |
++    video-dac@82c0 {
++        compatible = "amlogic,meson-s4-cvbs-dac", "amlogic,meson-cvbs-dac";
++        reg = <0x82c0 0x8>;
++
++        #phy-cells = <0>;
++    };
 
- From a driver perspective, correctness must take precedence over potential
-performance optimizations. The generic driver should remain correct under
-the minimum guarantees provided by the ratified specification.
+-- 
+2.49.0
 
- > The two 32-bit accesses should be a KCONFIG option or vendor specific
- > switch. ARM added a workaround for two 32-bit accesses rather than
- > removing native 64-bit access [3].
-
-The ARM example you referenced addresses a specific hardware erratum.
-
-I would also like to clarify that this patch adopts an access mechanism
-explicitly defined by the ratified specification. I therefore do not
-consider it an erratum workaround.
-
-We have already discussed this extensively in previous review rounds
-[4][5]. In fact, my v1 patch included the Kconfig option you suggested.
-It was subsequently dropped following community feedback in favor of a
-common access mechanism suitable for a generic kernel.
-
-As previously discussed, the affected registers are primarily accessed
-during initialization and configuration, outside performance-critical
-paths.
-
-Given this, what concrete benefit would justify maintaining two separate
-MMIO access paths in the generic driver?
-
-If you have observed any functional or performance regressions with v3,
-please share your comparative test results.
-
-I believe the current approach provides a reasonable compatibility
-baseline for the generic driver. You are certainly welcome to submit a
-follow-up optimization for native 64-bit accesses on top of this
-baseline if there is a measurable benefit on your hardware.
-
-[1] https://docs.riscv.org/reference/iommu/
-[2]
-https://github.com/riscv-non-isa/riscv-iommu/issues/765#issuecomment-4742941894
-[3] https://lore.kernel.org/all/20200715070649.18733-3-tn@semihalf.com/
-[4]
-https://lore.kernel.org/linux-riscv/20260615064855.90316-1-zhangzhanpeng.jasper@bytedance.com/T/
-[5]
-https://lore.kernel.org/linux-riscv/20260713122903.9458-1-zhangzhanpeng.jasper@bytedance.com/T/
-
-Regards,
-Zhanpeng
