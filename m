@@ -1,55 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798217550;
-	b=vcvKdTXmSsJ0XqC0oNScAMP9kJ07n5w6uKAI8TtnSpE6266eHSTZjzNBngM1tpZ4EMt4
-	 a5OgfUotMekbYTYWTGRj+jN92R7pyBS2H+TcvyCgn68PZpRTkhzACYsh0IVwrS9HRpBF3
-	 kxoPNrfXVMosGExdJbQxa7z8UgiADRfPj9CsCXkzghtWTJ6ID+5KsiJw9osI+GEBdVoUx
-	 wfWMHUDfLiESVPkMvu8IBS/LE5g7fhX8+tgf6x0autivaLq2gpor58huKlK9NUBfISKHj
-	 4UTMdD6qyLyCzB2tw2VzDkhYaFm2VGJZEA4JeQJEf2JcFypzWUAA8EsaVrtROlk3PmA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798217550;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=iygbjMmZkf7w886wxBqdKancIbTfS2+qvZBw3iv/Nec=;
-	b=oHf8B5ikixNth1/4kY1JgGeYBIYZSWQCube0YsoqOtVwbdH1VA8qqLsGKO1kXHaLl3D9
-	 S9HEI7EhBjyFwdkngg7nOQIxu0J6jMbX/EBENHsLr1VrWGY1tDWfxIFLL/XSz+ZQEhlxK
-	 BX/wLtraJ9WR0pBoim+1cRzNmGVcw0WC5RGlSnNSm+a/DWH/csl5jwlijUyfe7nPNkQgM
-	 7b5J20dbAhqMoEWW8CYy2cHlBiedh5Uy9WllaunV/2w16a+uOjVDHRtl2piAeYbwyFN7U
-	 vA/A+p69FOljGL0X4f6N7pdB0dq9HNzdNwSgqh0Nj80qIhQ+43pIu4nheJymsE0I3QA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=FgPLG43d;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798217586;
+	b=EgQfkEdRWRx+qZZXlYOc+5zokGVKJA+tvNgGIATn5MbByBokiWRoMJEGH46IWKL7+fBB
+	 bfuCMv9Gw6Ua+IVVCibthyYoN9xXwoav3RvV5So/HB7LqxzBbspREvZasSLxt4F2PyUMI
+	 gWqOLnG1/m3Mr9zlHsfJ6RIO7e8J5aiLeeZuFrIDj56YURZw09AXSfuoSOubaZqVbfS+l
+	 mEzkajyijLVlSavA4xzWwqjtaR9OdiLHtOaHBA51jLAnuGafgU+HBi5FK8n970hTu6P+D
+	 ksvwPz0OjeQw+/A/q9bZz+NY0d0o+XFE+iijdP2J7hZRmXBNdoAxnpskE/W1uoseOfg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798217586;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=2dEhZ1pNjV6YiATQA4h9IWpOs4RLRkKikuHIlUQddv4=;
+	b=UdvpXh9oXBgsnLWsILGSCSBehAP8f9QyWmfTbjYRiM1O58nVwUgJjBxCmhIurVF3Zp+f
+	 DywAbvJ6bky++6yXaVtBoZO+AJvHlJMnYHj4P70vUZqUSqI3Z6qJvQ9M1v30i7sBGj1XY
+	 QAODb9FEyFHXMcnbFof2uhwbZN2ksQCLzAvawMQa65J5Fb3bz6nY+D3mRrFN7PUgGvb9O
+	 UWZRxQiVXOUi8ZNMi/y/z5w0ObfSLskUMMeLI3fAzNADXeZrsTXUt8rQ95Yo7HSVEqVhK
+	 +AZn6VadQaQ7XJc2cbyFRHWGaepZit9L19lr+0MAIFyzI78ct/w6SmgnNvDbjkLZtug==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RM24vPzx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.174
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6605606A329;
-	Fri, 25 Dec 2026 16:52:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6605606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37E63606A320
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 16:53:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37E63606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=FgPLG43d
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:From:Reply-To;
-	bh=iygbjMmZkf7w886wxBqdKancIbTfS2+qvZBw3iv/Nec=; t=1798217549; x=2113577549; 
-	b=FgPLG43dpSMk9NhHTsSQi87wVUvm/fG16mNTZcRnLHoEELFA5UxD3+FQpXa08GNJZFNFTUCVW3G
-	oAz/7PKr7s23XDs+xhNm6RQE4Hr6Wfxrv0JeKRMcjY96PrPNMPUucQHQ14GfYBivGsJNg+PaXJU+E
-	QL3SN6Z0bocHSnXSdfycMeazlxf1LyKoil/hNk/3yOHu3Y6MrR+1akg9fw8is/ezsUtQA0vC8c/cp
-	DJTeSpI87Wm2C6UWDX3uUdmhpyZrMrAkFII2wugyUiO6WMRMD4qGMQFF4xRtWv5TWr7zxCMejpZGU
-	xR87v1OmzVt2dKU7ZgkqdFt2Xmk44MZAlnZg==;
-Received: from 200-207-32-218.dsl.telesp.net.br ([200.207.32.218] helo=[192.168.15.3])
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
-	(envelope-from <gpiccoli@igalia.com>)
-	id 1xh8Wo-0000000A3cO-16Oj;
-	Fri, 25 Dec 2026 17:52:26 +0100
-Message-ID: <26a1f761-3885-214d-9e9f-0feaadaf659f@igalia.com>
-Date: Fri, 25 Dec 2026 13:52:23 -0300
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RM24vPzx
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ce46f965939so115819a12.2
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 08:53:06 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798217585; cv=none;
+        d=google.com; s=arc-20260327;
+        b=pUO754xsiohuxyww+ddHSLI7UnXtL4panhihlB/KzCYaUr7N4My3/J7dP1T6CuCYDC
+         P67OtZYxbEeh5BAtSil/6aLKV9yVgeF+mcvqdqLsTjC4HF6k3Qs3hc4v+KKQpr+P2Hpn
+         fqG8wh3koBMGOOP03u5/cZLol0unbgtTiFCAg5IPXnfvIenyAfDe/DLALZ10pnS3ZHLQ
+         ypBuxOkpfZ74iLL3NKINP+QizH7vmHG3Ms7NzdgJTUPjMIMeCVTk5eNHv5/nWT9vnS7f
+         ybmJ2w6D/O/w2XLehGniqkxVF6WuBIRdTsYmjli1u4sHspJ4rDmbZPjDR/0B/iXq2UQa
+         Uv6g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=2dEhZ1pNjV6YiATQA4h9IWpOs4RLRkKikuHIlUQddv4=;
+        fh=DZVZU8mNvxGfqUs72h1Wlp3XLe/vSQLKCCYLyaxW9Rk=;
+        b=HE9zncA8hjhmDifv/Wj4kwPUDHI+kuGf3Tb+/u2ElxCgQ3uONSReJZFEGuQDCfh35d
+         WfblHhPql+xrtYWikOsp07MHeWQq0RAufh49DsHrHK/BGVvkIlVtyyZ6C3Qp29WpFBK5
+         vcKSyVjEkis2WPlVFmG1tkpHsvTYGrawRk8D4N++Kjjfa+RsHSHwZxoLz4WOsvOEVz0u
+         0j/3CvJ8t7z6CvDd1LMKJQePCgbvsxIbaV4ix0JJONmc0+haVAdn/RdtdOpcOh6C9dNs
+         YL4Gh826P+dpMIzlukk4X5EXw6u9WaIuGyks4Pw3HHL+8y1alwZV/kFmOthS/wiIbvzG
+         odQg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798217585; x=1798822385; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2dEhZ1pNjV6YiATQA4h9IWpOs4RLRkKikuHIlUQddv4=;
+        b=RM24vPzxyxt3xI/z+3zKfsc7eZaaE/5iazoLTelZS+daWRBa5HXaLVhUMqpE0UZhEm
+         GK1Em9cGOgwX/kTyCBYNsPJVQaDPhrX9xGZjfqVVy3cN6DPE2gJ4d5uBgRdOfAsXBJHv
+         gZsde5u6DAhg36K4eGKeusjgt3A73IKmlML8CSXvG0Y1HmD0Nvi0lVE36YorExwf0v/d
+         RdCPJVVrAm5Aoz7gmwTK+553Sr2OGfjCmh2cl7aqtFsyEso+jhbNKlu8WtEWNcLg14WN
+         mFubqJ8cVXAFYGoaGVKeAAfvbpBdKdExoHK51ILQ1XC7FSeaaw8juaFuxNUMtofIyKHx
+         cGTg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798217585; x=1798822385;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2dEhZ1pNjV6YiATQA4h9IWpOs4RLRkKikuHIlUQddv4=;
+        b=Fmw4gGDwKapwmgGj1TKmfQnnWO0smVZCQwcaSrRGISY0hLlyMQxyXKpKoS+CkbLKmw
+         43x7gqEFaJgCPgEFRoGTBCZnqKagjAjPWsiiu7RgkTNJ2V/NhpyeNKTEBVA90p/Ztj5N
+         uVyEf0+r+a43nSe/AAh2Y7SxHhucMN6hC9HAfhCY2MWWAHvfjhp7aPjNDAfw0gxpjrGB
+         260iVocUF59fhzeogZGpOEUtHXSnq8aCT2KUfuQ1QqAS8D+VSvd4LTuc3Ysg1msfY21L
+         AKMydKv3VZPEry0lGCAP1MZuYcUslInLs7I4nNpJV3fmdMx8o9oHw2wAFhqg09Fk+9Pt
+         nzWg==
+X-Forwarded-Encrypted: i=1; AL+hErGTnXSo9200qcc/178ue9YGajopYHaMJ2SHxo81NX7NHGdu3k8td16ta0NAvHCl2P/Mef4ypzA6xM8heLg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHg9/3AJkbrx/klDxPf+spG2ZGQeFqej4zhjT0p0aTmPvArNowR
+	iKRcSsHknToyOPtLW6cAJVMugMvQbwLjmojpiHJemWVZIxIfw24xVNsOwa7vaySpGkcV8a/erha
+	1pMb3nOZI0fHkywyv6On5u01HC3Br0jfS/mcHEw==
+X-Gm-Gg: AZFdTZepULgPjFTwh1bK2UXNXxNI5rz5v/1iNnuCBHBjxVzZrQYD4zwqdSbhc8yfxAS
+	vyTSxVy4w5ui+k1bC8wHt+4mSnFOdlkxYgEocgkWOpCOmg6SezhUWpWuT5TEWFYjWNeeF+snp5D
+	6xndevChub6QIUd0agczO/YZfx0CKY7uEy/qF5dYiWJZd/xu2e+JDoZRyzyJyHU9fQDT3rxPd4r
+	2soxaxj3Ihf8cAWKn5DE9+DuEh3NFWHemZf5cMHh/N8xmxXSULUmbrRZh1oOxCKxY9mzoUzyQGZ
+	L4OgGyF3Z0DpHV5wSK9YgSnWFO40MgajdWtLLxoYY6OewPjzxARu0oHikdjCaEoIRw/hNLxHmF4
+	td/a4QI26zKta6JZyXE7ekw4D4QVLdnmWjEZHiHSQ1GgVswNCVYEfYqL6rw==
+X-Received: by 2002:a17:90b:44:b0:3b8:af5a:a9e5 with SMTP id
+ 98e67ed59e1d1-3bbbb22701amr9728541a91.10.1798217585405; Fri, 25 Dec 2026
+ 08:53:05 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,55 +104,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
- Thunderbird/102.15.1
-Subject: Re: [PATCH 2/2] pstore/ram: skip zones overlapping the initrd
-Content-Language: en-US
-To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-Cc: linux-kernel@vger.kernel.org, Tony Luck <tony.luck@intel.com>,
- Kees Cook <kees@kernel.org>, linux-arm-msm@vger.kernel.org
-References: <20261116040049.434247-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261116040049.434247-3-xiaqinghuan@mail.ustc.edu.cn>
-From: "Guilherme G. Piccoli" <gpiccoli@igalia.com>
-In-Reply-To: <20261116040049.434247-3-xiaqinghuan@mail.ustc.edu.cn>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261108-b4-sm5714-fuel-gauge-v1-0-c659b6c0884a@dxdmail.cc>
+ <20261114194800.503418-1-korryasdlerto@gmail.com> <0704b88a-c805-4277-94e6-f3428c548f89@dxdmail.cc>
+In-Reply-To: <0704b88a-c805-4277-94e6-f3428c548f89@dxdmail.cc>
+From: Asdlerto Korry <korryasdlerto@gmail.com>
+Date: Fri, 25 Dec 2026 18:52:54 +0200
+X-Gm-Features: Aa3M54rx5pzDT1w5yV6NIDz8TRfApz2jP2kLot9sI80tXlqBjsZ6B42dOM8Jqk4
+Message-ID: <CAARotkcJLk+N689u9Bd9webFYCU8wWsrFLAGDD9Tb++e2QNS+Q@mail.gmail.com>
+Subject: Re: [PATCH 0/2] power: supply: Add Silicon Mitus SM5714 fuel gauge
+To: Nizat Mikayilli <nacht@dxdmail.cc>
+Cc: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-pm@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 16/11/2026 01:00, Qianhui Xu wrote:
-> The areas described in the device tree only exist in the kernel, so the
-> firmware placing the initrd cannot avoid them and the initrd may end up
-> inside one of them.  When that happens, registering the overlapping zone
-> silently corrupts the initrd: the console zone in particular is written
-> continuously once it is registered as a printk console, so the initrd is
-> destroyed within milliseconds of the zone being set up, and the boot
-> fails with "Initramfs unpacking failed: invalid magic at start of
-> compressed archive".
-> 
-> Refuse to register any zone that overlaps the initrd and log which one
-> was dropped.  The dropped zone is not used for this boot only; the initrd
-> is freed later, and nothing stops the memory from being used afterwards.
-> 
-> This can only detect the overlap while the initrd still exists.  The
-> built-in driver probes at postcore_initcall(), well before the initramfs
-> is unpacked, so the check covers the normal case; a module loaded later
-> cannot see the initrd and gets no protection.
-> 
-> Report the zone sizes from the effective context, not from the parsed
-> data, so /sys/module/ramoops/parameters/ describes what was registered.
-> 
-> Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-> ---
+Hi Nizat,
 
-Hi Qianhui Xu, thanks for the patch!
+Great to hear it is merged, thanks for the work.
 
-Logically it makes sense and I think it's a good safeguard - I might be
-missing some caveat, but overall I'd support this one.
+I am busy with other things right now, so I cannot say when I will get
+to the TEMP and VOLTAGE_OCV patches. If you want to add them yourself,
+please go ahead.
 
-Only 2 things, a bit of personal taste: I think comments are on the
-verbose side and again, using struct range on patch 1 would allow to
-simplify the checks by using range_overlaps(), etc.
+I have charger and Type-C drivers running on the M52 in my own tree,
+but they are not ready to post yet. I will Cc you if I send them.
 
-Cheers,
+Best regards,
+Asdlerto
 
-
-Guilherme
+On Thu, Dec 24, 2026 at 8:28=E2=80=AFPM Nizat Mikayilli <nacht@dxdmail.cc> =
+wrote:
+>
+> Hi Asdlerto,
+>
+> > If you're interested, I could send a follow-up on top of your series
+> > that adds TEMP through io-channels, and VOLTAGE_OCV from the gauge,
+> > once this is merged.
+>
+> Thanks for testing, and sorry for the late reply. Yes, please send it. Th=
+e
+> driver is in Linus's tree now. The Tab S9 has its battery thermistor on a=
+n
+> ADC channel too, so I can test it.
+>
+> Have you started on the charger and Type-C parts? I can test those as wel=
+l.
+>
+> Best regards,
+> Nizat
