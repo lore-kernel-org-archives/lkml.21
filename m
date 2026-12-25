@@ -1,95 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798227185;
-	b=CsEe4kVDMz8ScCccfskOVFzMWENQOKG8i4+Gu1Mv170gyMY2Z+xqnqmlBpZ92OPCvFKM
-	 PtUESuSHFOQYQ5J6d25KQlFkgg2nokVmQAVjvdi+sycF9xPX+t/YtkK+GNb1t50+HPX1q
-	 bJfLoh+U3ZzxtfocgVD5EoWkyNcZmMF7zedwRyte/EtGsIEr1cVU5+GG2T6uskIAg4FCh
-	 ubASo/MD+fQm9fMuzlauSCWsSMuok4zxRFEWqLAAGdJE+JzLonsN1vm1psb2XHzPxK9De
-	 37YpFtm14dFYJuSactNeB8AZoqWPYUYYnqskXigYUuTjFb9N+pEubT5VxXLf1Yhj/Pg==
+	t=1798227194;
+	b=nc8DXctIm1SQONYD0um3FVy3gCq1Tlb8OY8N0psobj3nW/BYQ7CnNdL5C/8J42X9l1DB
+	 G6wGmMhu6QFHhW+QLo96I1Kip4PtZgTKuGXpuU16HBeESWjDOn9qebinOYaDiYzGlUuz1
+	 0t3IdkCWdJSjWcYy3lA5V13C9Ui1+Jj09lFl8tbaqitdAU/ToG1kW40gsOW9Vo6LskFYS
+	 40Kjtj3uN1uispXAemsnkob2NCIcDsOgz3W5S0QmXPm1KU+3+o6xXqg7VdpQgvdJuYBrJ
+	 RZ8TuUoWYKNtI50Ceh03X4Il5sRUomdEF6yE5y1m6BINReynG4mvSzMRfIJ8TeXViIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798227185;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798227194;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=HFE9Wbjp6wMQFYcYSZPqdQByBn8Z2J4rz1y55fis4N4=;
-	b=5rwA8t5qiDkTyvlh74CzK08/dLwiVkf4ml2ZGXQly4NqLQv9qt7cDX97aDwdv6oaT4nf
-	 HRCCb4Siho+S2liHaBwp5lmtPHM++SfFHn/F2jbojP5308rjTKgjlZf6cC7/9vZHLGXjI
-	 V4tfmjny+MctUk9WAme6QgWKeIa+REeeaJIBiRQ8cEp3WF5AWhLXahda+gXmuZpoFHwg+
-	 Mcl9pcFQW8AzSfrhycslhfXYIjjq7C6xk7uEXdUis1RDj7K+opG8q1U9UngMWb/eWflGL
-	 DpRSzwDQtS2wGovJqeaf1OQNWIMRk2K0UPQRdZt/Kcx6qd9FcMfd0JfydS0ItOCWAig==
+	bh=eKgadd+KOSFSj6gyaj4xA+6ZTlm6gVF/HD8N/xwRdec=;
+	b=4Gn9woUd7wAON1oH2GBglX6hmRK61pbDtdT7ZqDi5xaF9zDsXtrHJmZEUN96qxwjxQo/
+	 C8qRTLikW6rf8QcvEGP14X9FNmr5RETEkv5cn1JNfSIrLnjBPGI6EiKRlYf3cJF5jWi5e
+	 ux5mnr9M3/FjJRmzAssAQgSauT2UM6q/qkjlwMm9tJzAHNVmzsN8c+5j66ll9sR/s43Sa
+	 qJx+1zxpkBKMU9gqlf6ktxxCUKY6AapzUM3tHmpctPvpAUJnf18TX2G9OvBnngR0g7U+u
+	 v9xud4Bxt0VKvfFVQ2xDrCN1xPp0ZPSW0NHHbEQ38dtTdXTblLyG4RPNLCrYXnKdh2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cca20jfH;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gBs6WrrS;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E5E3606A31F
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 19:33:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E5E3606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BE1C606A320
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 19:33:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BE1C606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cca20jfH
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38ab58f2d41so8459286eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 11:33:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gBs6WrrS
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-3282db206d3so4458868eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 11:33:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798227184; x=1798831984; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798227193; x=1798831993; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HFE9Wbjp6wMQFYcYSZPqdQByBn8Z2J4rz1y55fis4N4=;
-        b=Cca20jfH87GfzbakQdpoTHDPjjBIC7xGoyEM5FCd8do8w9mE7IVzqaazWssGLNQWeY
-         ByrBYZL23jaBl0HDhNeXltMONFf6x5RcOSBK23IJ6ZM0wE+++zGlBLcWky8g2Pu6ixyo
-         9AP/TTvf8hK/ivDe6Lsf8knESIejbRL9wR067CBQjVW5I8LiXG3cbHkef+JAx7Vg9YHU
-         wIZLNDKInNIh6FJKamslyQomMlfcKsdAGATVBML3zX7CInQEXALWfujl5PxRc5522a8n
-         Enq1Dn6ciRkwqJgPUhajKDimCjGlJE7uBzDVpJxN+oHpbwMhwijXfEVUgc0POCroeR0w
-         yJow==
+        bh=eKgadd+KOSFSj6gyaj4xA+6ZTlm6gVF/HD8N/xwRdec=;
+        b=gBs6WrrSkit/gW6voNtmVehpIwA0F59JdVYhHDUdz4EEJ9T7LfNtozdAxARv89etwY
+         vu3RQUiJ/PpGl9ZT8Bg4GaTAzfKFdlxA7nKHXOsL+LVv11XaszNHkpUjLoJpkUgVxyUP
+         aFqDEysOkDWfqBFxw0qnhRVw3N0d2fbkfScIah2Cn2UuMGVfdG3u/Q53Ieo3QAR7bnRI
+         K0Re9mOTSNNrInvDvKS8040mOyUW+OIi4dlRvnrKYAVpR1rE+Y5wcv1c7nV11oy1dDan
+         o+4njV8vFIoMP8HxqH4SzwVPGoR2UWftqY7m4PAaJj4FaJ79hvK73k8l/fWEb/zji0+c
+         SAAw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798227184; x=1798831984;
+        d=1e100.net; s=20260707; t=1798227193; x=1798831993;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HFE9Wbjp6wMQFYcYSZPqdQByBn8Z2J4rz1y55fis4N4=;
-        b=fcvgepBxhEoB+HjAh2yBNHJzSFwxMJEllV/bLiH1rQqfDQYSBpLKWOjG19WA1HIZv4
-         q0Vj0EiBrlS0cKkyMTk10iJslLrhSIR+YcKQh+9k4zc1kQx521zb/hCQOatOUMRWiCl6
-         M1A81ZhSxjqHKdpqpZk3wtqAkiZe7YKalommRFsgnab3IlBSp7rOS0ln6ws/OBDPolbG
-         qaw7hOvMstpEu76mGJfnmZiKfpQvd2EptxroRsZ6i+bm+frtySkB8UoW8RqgUJn1AQD6
-         8hNcHQPewBq6T6gQkW+O7gmsADAuF4QuoPqtvYno109HioWwcgESUO+5f3lLp/6XSeQE
-         j75Q==
-X-Forwarded-Encrypted: i=1; AL+hErGUD8mqCHEPjM8vUDe7dZ1FW83DtTkqCdKHcnHOIWw75uPJMesnvfPT3AebDfLrzsgKxzlpm8ZBpMaezt8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGHmFf6swPlVJG1k2XK45SypxCEX7HqIiPOWt2pndffioI+NWuM
-	DUgFj7X+HPNp2Wo2g0i7QYBxNb/vSP1EQwkvWS2hwI29CcAWcScxDfo=
-X-Gm-Gg: AZFdTZdM0s4ynk3m1M70nvTA/4zZDrqSyFrwuxwOmuXNEzqly7LV1JRq/DBBZ/ITmCW
-	siSGG6iW4cnOPaTCBoi8ffWthW8fcgTEUcss0NyoCn1Atz9g+2HEESu2C1s/3KyJTJjOZhT/tzW
-	2z2YdehrlYbLzmSv+DZhUDCrZcjCIdpvUidw1cOMb0j8/YSwA/D8DfTFYbppci2S9RIGYkKLXtc
-	ZdOzYcS5qXuf2hpyFx+9P7tC3YH6oQZYlG4FvYNjvBb9qdqKaFEkaqDuKDKLGVCL0pba1y3tpW3
-	jaOUyZvnLUUQXGAvRgvCmhAUOP62l7lhcqiyXYxYr1VzvI1mhJYh5OIwMV1Ah5vdMVdnxpIAAxv
-	f8wtYjfyzRdnGSH6oGCQGCoF9PNKxJydmf95V+xMcWjVC2KO2S1xezZP623mSXHCX1W91AWeiI7
-	2Ax4AUguJqv3f5WzRUwE7Om7k+G92C4hEZgJMarXG2SUrpq6uPyFIZ3WhJkQAT9vdCn4/rfYWyB
-	V7DJFfVRu6wYXywCnVsLnaCD59ttvmJ5avXXSnniQ0Ww2qlbtFNRFqQ3MbB3u0KBAlDud5Vb5aF
-	Di0iUpD3zeOcrVlN3pjof/XiWBSvriPr7lPgV6ePAdnjrRW7pESBtQW4jqncKgz/5h/uvGnMt6w
-	rFnrlcSnhWzW8
-X-Received: by 2002:a05:7300:7244:b0:389:9758:295f with SMTP id 5a478bee46e88-38b27967f12mr17539413eec.29.1798227184120;
-        Fri, 25 Dec 2026 11:33:04 -0800 (PST)
+        bh=eKgadd+KOSFSj6gyaj4xA+6ZTlm6gVF/HD8N/xwRdec=;
+        b=laZG8kB2vZlAkdl6zW9XtLErLc7whGOFABQF3DFD0sMOWVhK6TPMTgODjkSpF4HwTL
+         GUqgtIdn4M0RwQ/yMkiP9Wt09GqZhCQ0q/wgnlem7PpJAs5gAp7+uKXEncBShH4SpsF1
+         aeEMBXC0yK9QaLR088iriRqUyjCuIDH7U1/8gbft7zaNajLIzPEBNI0V5mJwj+H3UPbp
+         wJSFiq+3LTnXeu4EaZkfgRpo4yuIryxHEKysROyy/gmFRqmn3C6ndjOeNH5ukk913OuH
+         VKPQgA7v0cCysZrPMtI4Ha/My5Ak69XdRsTrYaVBwDCz2rlRSC+X3riYiXmW+8jDPYWe
+         0G2w==
+X-Forwarded-Encrypted: i=1; AL+hErGz9+o1xZcJuYUlOA9Bc8jKl9pBPBJK9KsYyfdTjSiCf3BHGHSc1t6jL4bZ6NrEU3Zw9r4mdl6cItuygPM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFc0mBp7OEmcAJAOYPVGdZ/HzBQ3eFzdIn0FWKshhJ8geKXUjJp
+	jW3vVGv5BK0f9RtITKDWJUbU2bf+C0i809zrToKUIk2EVWyOCzm2tT0=
+X-Gm-Gg: AZFdTZeKUIYznkUJLEqm9m5w7tZ3V0kyR80Y7jnEEKem6lqO2AJy3nRSijNX1tEgtzE
+	qlakpYtmDxU85HP5blGXs42y/tQvEOnRUm3yv4n4yqbGbOGdnicFoLY0rNWk63CeZKXV32tXrFT
+	GcOhM9Kj8lkmEZZdPUVTUtRA/+3vn4oiqNasFMsm5hREHI7gZnHVDHmyy2FOXO/ZNXq183EK6MO
+	rBHaIHmiJI0e6r1QUc2m2530CwBBiC3KDHjhjBBH5M0h4rwaCBLLDXznHERs2VjdllATsT/uCeA
+	NFAODdrr8IBEoej05R/Dk/WTPZWcQnFiZ9hD5bMK9S2MT3Pp9bo3D6YjlN3fm9o7aieD/WEX7ug
+	ttL2ZoR0nyCz7B21sh4HzL02/+XnaDzX/Whw4LpsYPDq2vHaRlMMxX62r+Ex/IWNSDiZZM3Ain9
+	N/ne1Za6pStpU7ckLwoLPj+8gptt3cTPPUANq9GUoP2/B+vw9U59ajuV4q+P6+nAcgqHzWMJjn3
+	42LzxeTy1fgc664eWjYLb+LYZMYCV1ALy0L7VwFzw28x4gr8MBP0Vwslh6G3CIeM/obLc9mDczi
+	qwqlLiTjL1kjVcJ++drtKI4V/vQNnODip9JuYsVyPVW/icxmdqwifdPNjjb5ObVe2vVN/rOj5AR
+	TcpX9oTxnP3FI
+X-Received: by 2002:a05:7300:6c2b:b0:389:cbb7:257f with SMTP id 5a478bee46e88-38b27aa668cmr18630587eec.26.1798227193462;
+        Fri, 25 Dec 2026 11:33:13 -0800 (PST)
 Received: from MalHyuk.localdomain ([211.201.32.99])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm17430546eec.27.2026.12.25.11.33.01
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm15075082eec.11.2026.12.25.11.33.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 11:33:03 -0800 (PST)
+        Fri, 25 Dec 2026 11:33:12 -0800 (PST)
 From: "JongHyuk Kim(MalHyuk)" <malhyuk97@gmail.com>
-To: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net] netlink: don't let a socket filter trim broadcasts for other listeners
-Date: Sat, 26 Dec 2026 04:32:59 +0900
-Message-ID: <20261225193259.969893-1-malhyuk97@gmail.com>
+To: John Johansen <john.johansen@canonical.com>,
+	Georgia Garcia <georgia.garcia@canonical.com>
+Cc: Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	"Serge E . Hallyn" <serge@hallyn.com>,
+	apparmor@lists.ubuntu.com,
+	linux-security-module@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] apparmor: fix use-after-free in find_attach() after the xattr check
+Date: Sat, 26 Dec 2026 04:33:07 +0900
+Message-ID: <20261225193307.970107-1-malhyuk97@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -102,82 +103,130 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-do_one_broadcast() can hand the same skb to more than one socket:
+When a profile has xattr conditions, find_attach() takes a reference on
+that profile, drops the RCU read lock and calls aa_xattrs_match(), which
+can sleep. It then retakes the lock and, if ns->revision did not change,
+continues the walk from profile->base.list.next.
 
- - if nobody else holds a reference, the first listener gets the original
-   skb and later listeners get clones of it;
- - if a listener's receive buffer is full, the skb prepared for it is
-   reused for the next listener.
+An unchanged revision does not mean that the list position is still good:
 
-sk_filter() runs before that and may trim the skb, so the other listeners
-receive a message cut to the length the filter returned. Any user can join
-the rtnetlink and uevent groups, so an unprivileged process can truncate
-what root daemons receive there. With a filter that returns 20 and a full
-receive buffer, a uid 0 listener on RTNLGRP_LINK sees
+ - ns_rmdir_op() removes a namespace and all its profiles without
+   changing ns->revision.
 
-  recv 20 bytes, nlmsg_len 1496
+ - aa_remove_profiles() and aa_replace_profiles() change ns->revision
+   before they modify the lists. A walk that reads the revision after
+   that point and sleeps while the lists are modified sees no change.
 
-for every link change, and only 20 bytes of each uevent.
+The reference keeps the current profile alive, but not the next one. When
+the namespace goes away, the walk reads a freed profile. When a child
+profile is inherited, __replace_profile() moves it to the list of the new
+parent, so the walk continues on that list, does not find the head it
+started from and uses the new parent's list head as a profile.
 
-systemd-udevd (v255) drops such uevents ("Invalid message length (20),
-ignoring message"). With a uid 1000 process doing this it handled 0 of 6
-change events in a VM, and 6 of 6 with this patch.
+root removes a policy namespace with rmdir while a uid 1000 task in that
+namespace executes a file on a FUSE mount, and the FUSE server delays the
+getxattr reply by 2 seconds:
 
-Always give a listener its own clone, and don't reuse it after a failed
-delivery.
+  BUG: KASAN: slab-use-after-free in find_attach+0xebd/0x1490
+  Read of size 8 at addr ffff8881041e0538 by task exploit/78
+  Call Trace:
+   find_attach+0xebd/0x1490
+   profile_transition+0x3c5/0x1970
+   apparmor_bprm_creds_for_exec+0x11ed/0x21b0
+   security_bprm_creds_for_exec+0x2d/0x40
+   bprm_execve+0x3ce/0x1360
+  Last potentially related work creation:
+   call_rcu+0xd/0x10
+   aa_label_kref+0x97/0xd0
+   __remove_profile+0x4cd/0x680
+   __aa_profile_list_release+0x77/0xc0
+   destroy_ns.part.0+0x5b/0x410
+   __aa_remove_ns+0xe4/0x1b0
+   ns_rmdir_op+0x43f/0x830
 
-Tested on mainline (19ccdec18fd3): with the patch the uid 0 listener gets the
-complete messages in both cases. Also reproduced on 6.12.123.
+After retaking the RCU read lock, check that the profile can still be
+reached from the list head, and restart the walk if it cannot. If it can,
+its next pointer is safe to follow for the rest of the RCU read section.
 
 Found with an LLM-assisted code audit.
 
-Fixes: b1153f29ee07 ("netlink: make socket filters work on netlink")
+Fixes: 8c62ed27a12c ("apparmor: fix aa_xattrs_match() may sleep while holding a RCU lock")
 Cc: stable@vger.kernel.org
 Signed-off-by: JongHyuk Kim(MalHyuk) <malhyuk97@gmail.com>
 ---
- net/netlink/af_netlink.c | 18 +++++-------------
- 1 file changed, 5 insertions(+), 13 deletions(-)
+Tested in QEMU on 19ccdec18fd3 with KASAN: namespace rmdir,
+namespace removal through .remove, and profile replacement that inherits a
+child profile all crash without this patch and are quiet with it. The last
+two need the revision to be read while the removal or replacement is
+running. The policy had 402 and 41 top-level profiles to make that window
+longer. No delay was added to the kernel. Replacing a profile in a loop
+for 5 seconds while three tasks execute the matching file is quiet too,
+and profiles with xattr conditions still attach only when the value
+matches.
 
-diff --git a/net/netlink/af_netlink.c b/net/netlink/af_netlink.c
-index ee573ba..ad27065 100644
---- a/net/netlink/af_netlink.c
-+++ b/net/netlink/af_netlink.c
-@@ -1476,18 +1476,9 @@ static void do_one_broadcast(struct sock *sk,
- 	}
- 
- 	sock_hold(sk);
--	if (p->skb2 == NULL) {
--		if (skb_shared(p->skb)) {
--			p->skb2 = skb_clone(p->skb, p->allocation);
--		} else {
--			p->skb2 = skb_get(p->skb);
--			/*
--			 * skb ownership may have been set when
--			 * delivered to a previous socket.
--			 */
--			skb_orphan(p->skb2);
--		}
--	}
-+	/* sk_filter() may trim the skb, other sockets must not see that. */
-+	if (p->skb2 == NULL)
-+		p->skb2 = skb_clone(p->skb, p->allocation);
- 	if (p->skb2 == NULL) {
- 		netlink_overrun(sk);
- 		/* Clone failed. Notify ALL listeners. */
-@@ -1523,11 +1514,12 @@ static void do_one_broadcast(struct sock *sk,
- 		netlink_overrun(sk);
- 		if (nlk_test_bit(BROADCAST_SEND_ERROR, sk))
- 			p->delivery_failure = 1;
-+		kfree_skb(p->skb2);
- 	} else {
- 		p->congested |= val;
- 		p->delivered = 1;
--		p->skb2 = NULL;
- 	}
-+	p->skb2 = NULL;
- out:
- 	sock_put(sk);
+The crashes also happen with "apparmor: hold candidate profile reference
+during attachment lookup" applied. That patch fixes a different problem.
+This one applies with or without it.
+
+ security/apparmor/domain.c | 30 +++++++++++++++++++++++++++++-
+ 1 file changed, 29 insertions(+), 1 deletion(-)
+
+diff --git a/security/apparmor/domain.c b/security/apparmor/domain.c
+index af9e843..76f32ac 100644
+--- a/security/apparmor/domain.c
++++ b/security/apparmor/domain.c
+@@ -374,6 +374,32 @@ out:
+ 	return ret;
  }
+ 
++/**
++ * on_profile_list - check that a profile is still reachable from a list head
++ * @profile: profile to look for  (NOT NULL)
++ * @head: profile list to walk  (NOT NULL)
++ *
++ * After sleeping, a list position is only good if it can be reached from
++ * @head again: @profile may have been removed, or moved to another list by
++ * __replace_profile().
++ *
++ * Requires: rcu_read_lock held, and kept held while continuing from @profile
++ *
++ * Returns: true if @profile is on @head
++ */
++static bool on_profile_list(const struct aa_profile *profile,
++			    struct list_head *head)
++{
++	struct aa_profile *pos;
++
++	list_for_each_entry_rcu(pos, head, base.list) {
++		if (pos == profile)
++			return true;
++	}
++
++	return false;
++}
++
+ /**
+  * find_attach - do attachment search for unconfined processes
+  * @path: path of file in question (NOT NULL)
+@@ -441,6 +467,7 @@ restart:
+ 
+ 				if (attach->xattr_count) {
+ 					long rev = READ_ONCE(ns->revision);
++					bool on_list;
+ 
+ 					if (!aa_get_profile_not0(profile))
+ 						goto restart;
+@@ -448,8 +475,9 @@ restart:
+ 					ret = aa_xattrs_match(path, profile,
+ 							      state);
+ 					rcu_read_lock();
++					on_list = on_profile_list(profile, head);
+ 					aa_put_profile(profile);
+-					if (rev !=
++					if (!on_list || rev !=
+ 					    READ_ONCE(ns->revision))
+ 						/* policy changed */
+ 						goto restart;
 -- 
 2.43.0
 
