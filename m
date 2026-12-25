@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798167630;
-	b=zaETbD/zMt1lKkpcOyIfL/Vv1HVKFLncHwaSzf3mr9hB20cLsuSAllwGBlJ0bN7vrICI
-	 2VWrspoH03ZUgmrTIZQhspMKfd7FTQK9LVkuxL/z0qhAn3IULiwy4tatKa7dKWb0fuKCU
-	 qjNlyg7duL3CCOmjN/Nj13Y8F/gSJ6PC7a0EQDx+wVB/GRv2DD6wVyuXfe8Oj0erVnu3n
-	 LdxbpxC4IPw1Jq9UitJNfzcJQjZv/r07cTy3Yp/q0WdHIL7vMMcXjnZu31eBu6rwisgVx
-	 BJiwOLN72toP6LLacLi+WzhtuVWwLRVSKLX5TPj+xnGQfXvvdm+IxRpMAnCVqgmrjcg==
+	t=1798167631;
+	b=LVbkgLPaea+2zue9JLEJoNqgjAkIY5+bo3yHaxbR+TxzebOLhc11lt3sGOlNopLpWCxY
+	 On+bT3bbud6G1668lQpUSENOQM0q0XgaIyo9LVee8Bhsyzbo76VRSB0l5pyf1PmSLZU3j
+	 48md4EuEAGgC/fPv41Y9CrAYOBI0umacfLat4DbgR1d0agciwlEBNovXTT12ITnXyWx+D
+	 d68iRNNadhAx1EkSTR/KZL1rK2v4+vt9pU/Q2f7w71ThZi82vnFtP4ojWWK5ZUebQXa/5
+	 uOsL+b3jPQ+T1HjX8r6yf5J0K8Dmrf5Wb3QzaUV6Wyc1sCjh/K5otW1SzCrikIwlw5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798167630;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798167631;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=k3BQkk0gddZthhN0UNBt/VrGB3U79QRnpb8MK/5Hx+I=;
-	b=W5fNBo/am3KDWO271RD9FEVX3f8RJzciT5lLwq6YpVS5nt/jwrYkcgjKhc9hn+aqW2Hm
-	 +woyA8blPhzHY+Gky04VIbk2r8Roz55TTw1DJcwA0J3Z+emWhUYAaGT3Gpx5f7OeI6a9J
-	 60Wyn1xI5K56tJwE90qsqQk3Vqu3GYEP+OHSMJDHiejMF8g7drXSmekjb90Fbk7+NIEk7
-	 C/0ble1RzX5JsTYz2kp3ai5THRdTSbm3Tp3zbxvRYmYdjPUTrz1O2T+yDnv1sPYA67nvb
-	 6NsMP3fq3VsnKi11WZEIQ3rLRqSbrKCWYZejndLkBu5f/yb4d06naFY3d48puK/6viQ==
+	bh=wpmwDBFlnNBWzlfIKUxWEpSr52wwvVOKlMY0evMYq9w=;
+	b=t3MNI+LytY4vT7zqud1nQ/o6Kbf9NR6odBFkns3/Hf0j8cH/CFMHt/a0l25+eOY0YM/a
+	 DLwFISih4em3hNpo9vDyCUuOVXaLFRozmhY8J5RReQRC0OlZmGcMwu06GOd2PJtD4Gxyd
+	 g/tEkfzBlVAzSWXc2mh4chDHTQhD0t1l71fNQyrmqDwVtQztxxkzNufC8PT29uyEcoFZk
+	 ybyBTJJUlv1wCvoRUwd8jEsmsPNkESSPXZJhBzfqGnsJiQuK5q2rt3QFHDlRt0/RFae/X
+	 sBAHkS2AibmLkWRUZviGryyR+eONoKZfDLa1uNvNVzyfVq3zfVOj3kCvlRKJMGP4ybQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kiwnf6hf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AorFu7GE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B38E0606A31A;
-	Fri, 25 Dec 2026 03:00:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDD4C606A339;
+	Fri, 25 Dec 2026 03:00:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kiwnf6hf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E70F1F000DA;
-	Fri, 25 Dec 2026 03:00:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AorFu7GE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6EBF1F000D9;
+	Fri, 25 Dec 2026 03:00:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798167630;
-	bh=k3BQkk0gddZthhN0UNBt/VrGB3U79QRnpb8MK/5Hx+I=;
+	s=k20260515; t=1798167631;
+	bh=wpmwDBFlnNBWzlfIKUxWEpSr52wwvVOKlMY0evMYq9w=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=kiwnf6hfVlq+o2owdIyiVBUh+2lVkmKK/pyVpsHySE5EhtfkLF0TzkQjgciTt28/4
-	 WMYSfG40pTWgEEzllPEzMOuL4Dhasmr536ddit69KDG+HXrmtvph2MmwVRjn9+FmF9
-	 Ql/WYQGOS7bMysmWEq/AQ9LK1URGFjUGXSYGfIEiFAia3vttCFMIkJY47dPEpNUbHr
-	 dtXM7Ugmr22qCNLlz0Xr+6tFhBb3AxqC20qhm/yPPyuxmRaA3Lk+6kQqC9UlS4gmZj
-	 7ISUflMmwERU4TUDp530GjH3avm5jJfIiWK4PyfEUYuyY83AvHG61YetqUW9DmD0ks
-	 6SKPtsl1JgJrA==
-Subject: Re: [PATCH net v2 1/4] rxrpc: Fix use-after-free of the socket in
- rxrpc_post_challenge()
+	b=AorFu7GENeZoN2lx6I5PPSiNjOx7vHKFcjJoRrP1Aw4loJRZzO0GbPnT9V1K48MNT
+	 D/QrwJ+V6a0FmlDPsVte3/DFhR3SdDmWGzsAbcJ67rufdDLAUxuYUaSRjM4y8T2ftk
+	 c3HrQ4n4prrjy7HlybovFeSfhzWGeQNbXPwBHnGfCFyOutEbtctUDxlK+QVoNCCt9M
+	 YJtTcdnnJ8cBc6HQZHdpSrhgnBtV4Op6o9sy8COQq79/PY7qIJhL+uCUZou+tPZS3X
+	 Hvnx61i7Fo3iyVDrxSiSI5GfStsfiJxw4ny19jTvX8VFtZnkq22aRkoibCgHnhhgJ6
+	 RvJWRJ9d5sLSg==
+Subject: Re: [PATCH net v2 3/4] rxrpc: Fix leak of conn ref if a CHALLENGE is
+ queued for an aborted conn
 From: netdev-bot+sashiko@kernel.org
 To: ihopenre@gmail.com
 Cc: netdev@vger.kernel.org, linux-afs@lists.infradead.org, dhowells@redhat.com,
  marc.dionne@auristor.com, davem@davemloft.net, edumazet@kernel.org,
  kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
  linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Fri, 25 Dec 2026 03:00:29 +0000
-Message-ID: <179816762919.179043.5894214204495273382@kernel.org>
-In-Reply-To: <20261222115807.289718-2-ihopenre@gmail.com>
-References: <20261222115807.289718-2-ihopenre@gmail.com>
-X-sashiko-severity: Medium
+Date: Fri, 25 Dec 2026 03:00:30 +0000
+Message-ID: <179816763046.179043.14987933483929895700@kernel.org>
+In-Reply-To: <20261222115807.289718-4-ihopenre@gmail.com>
+References: <20261222115807.289718-4-ihopenre@gmail.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -65,189 +65,67 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] rxrpc: rxrpc_post_challenge() bypasses
-  RXRPC_SOCK_MANAGE_RESPONSE on release
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the patch
-  relies on it and leaves it in place.
+- [Low] rxrpc: avoid self-referential conn ref on conn->rx_queue
+  CHALLENGE skbs
 
 --
 
-rxrpc: Fix use-after-free of the socket in rxrpc_post_challenge()
-
-The patch makes rxrpc_post_challenge() skip calls that have
-RXRPC_CALL_RELEASED set before it dereferences call->socket. This stops
-the I/O thread from reading a freed rxrpc_sock when a CHALLENGE arrives.
-In that case the kernel answers the CHALLENGE itself, so later calls on
-the connection don't stall.
-
 > diff --git a/net/rxrpc/conn_event.c b/net/rxrpc/conn_event.c
-> index 611c790bc6d0c..474db9952b117 100644
 > --- a/net/rxrpc/conn_event.c
 > +++ b/net/rxrpc/conn_event.c
-> @@ -451,6 +451,15 @@ static bool rxrpc_post_challenge(struct rxrpc_connection *conn,
->  	for (int i = 0; i < ARRAY_SIZE(conn->channels); i++) {
->  		if (conn->channels[i].call) {
->  			call = conn->channels[i].call;
-> +			/* A released call may still be on its channel, but
-> +			 * its socket may have been freed.  Let the kernel
-> +			 * respond so that the connection isn't left unsecured.
-> +			 */
-> +			if (test_bit(RXRPC_CALL_RELEASED, &call->flags)) {
-> +				respond = true;
-> +				call = NULL;
-> +				continue;
-> +			}
+> @@ -407,6 +420,17 @@ void rxrpc_process_connection(struct work_struct *work)
+>  	if (__rxrpc_use_local(conn->local, rxrpc_local_use_conn_work)) {
+>  		rxrpc_do_process_connection(conn);
+>  		rxrpc_unuse_local(conn->local, rxrpc_local_unuse_conn_work);
+> +	} else {
+> +		struct sk_buff *skb;
+> +
+> +		/* The local endpoint is going away, so nothing will process
+> +		 * these packets.  Drop them or a CHALLENGE would pin the conn.
+> +		 */
+> +		while ((skb = skb_dequeue(&conn->rx_queue))) {
+> +			if (rxrpc_skb(skb)->hdr.type == RXRPC_PACKET_TYPE_CHALLENGE)
+> +				rxrpc_put_challenge_conn(conn, skb);
+> +			rxrpc_free_skb(skb, rxrpc_skb_put_conn_work);
+> +		}
+>  	}
+>  }
+>  
 
-[Severity: Medium]
-Can this bypass RXRPC_SOCK_MANAGE_RESPONSE when the call has been
-released but its socket is still open?
+[Severity: Low]
+This isn't a bug, but does a CHALLENGE that goes onto conn->rx_queue
+need to hold a ref on the connection at all?
 
-RXRPC_CALL_RELEASED is set whenever a single call is released, not only
-when the socket is closed. For example, rxrpc_recvmsg() calls
-rxrpc_release_call() on a completed call while the socket stays in use,
-and afs_free_call() does the same through rxrpc_kernel_shutdown_call()
-while net->socket stays open.
+rxrpc_post_challenge() sets sp->chall.conn with rxrpc_get_connection()
+before it decides where the packet is going.  If the packet is then
+passed to rxrpc_post_packet_to_conn(), the conn owns a queue holding an
+skb that in turn pins the conn.  That cycle is what makes the leak
+possible, and it is why both the aborted case in rxrpc_process_event()
+and the new drain loop in rxrpc_process_connection() have to drop the
+ref by hand.  Any early exit added later would have to do the same.
 
-If a CHALLENGE arrives in that window, and no other channel has an
-unreleased call whose socket manages responses, could this happen?
+Only the OOB paths appear to read sp->chall.conn (oob.c, recvmsg.c and
+the rxgk/rxkad kernel query/respond helpers).  rxrpc_process_event() and
+the respond_to_challenge() implementations it calls are given conn
+directly.  RESPONSE packets already sit on the same queue without a ref,
+relying on rxrpc_clean_up_connection() to call cancel_work_sync() on
+conn->processor before it purges conn->rx_queue.
 
-afs_free_call()
-  rxrpc_kernel_shutdown_call()
-    rxrpc_release_call()          /* sets RXRPC_CALL_RELEASED */
+Dropping the ref from within conn->processor also means that, if it is
+the last one, rxrpc_put_connection() sees the work item as busy and has
+to punt the teardown to conn->destructor on the system workqueue.
 
-I/O thread, before the call is disconnected from its channel
-  rxrpc_post_challenge()
-    /* loop ends with respond == true, call == NULL */
-    rxrpc_post_packet_to_conn()
-
-connection processor
-  rxrpc_process_event()
-    rxgk_respond_to_challenge_no_appdata()
-
-The kernel then sends a valid RESPONSE with empty appdata, and the
-application never sees the CHALLENGE. For kafs, that skips the
-service_id check in afs_respond_to_challenge() and leaves out
-server->cm_rxgk_appdata, which carries the callback manager token. A
-userspace socket that manages responses loses its chance to inspect or
-reject the CHALLENGE, or to supply its own appdata.
-
-The effect can outlast the released call. The connection stays in its
-bundle, and rxrpc_look_up_bundle() matches only on peer, key,
-security_level and upgrade. Later calls can therefore reuse a connection
-that was secured without the application data, and a server that
-challenges only once gives no second chance to supply it.
-
-The commit message says the CHALLENGE is answered "as it is for a socket
-that does not manage responses", but here the socket may have asked to
-manage them. Before this patch, the flag was still honoured if the
-socket was open.
-
-call->socket can't safely be dereferenced once the flag is seen, so the
-socket flag can't simply be tested here. Could the manage-response
-setting be recorded somewhere that outlives the socket, such as in the
-call or the connection, so that this case can be told apart? If so, what
-should happen to the CHALLENGE then, given your point that dropping it
-could stall later calls? Would it be better to stop the connection from
-being reused?
-
-If answering without appdata is the intended trade-off, could the commit
-message and the comment say so explicitly?
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch. It
-matters here because the commit message points to rxrpc_notify_socket()
-as the model for this fix:
-
-    Fix this by skipping calls that have RXRPC_CALL_RELEASED set, as
-    rxrpc_notify_socket() does.  The flag is set before the socket can be
-    released and the socket is freed by RCU, so a call seen without the flag
-    under the RCU read lock still has a valid socket.
-
-The new check in rxrpc_post_challenge() runs inside rcu_read_lock(), so
-it follows that rule. rxrpc_notify_socket() in net/rxrpc/recvmsg.c tests
-the flag before it takes the RCU read lock:
-
-net/rxrpc/recvmsg.c:rxrpc_notify_socket() {
-    ...
-	if (test_bit(RXRPC_CALL_RELEASED, &call->flags)) {
-		rxrpc_see_call(call, rxrpc_call_see_notify_released);
-		return;
-	}
-
-	rcu_read_lock();
-
-	rx = rcu_dereference(call->socket);
-	sk = &rx->sk;
-	if (rx && sk->sk_state < RXRPC_CLOSE) {
-    ...
-			spin_lock_irqsave(&rx->recvmsg_lock, flags);
-			if (list_empty(&call->recvmsg_link)) {
-				rxrpc_get_call(call, rxrpc_call_get_notify_socket);
-				list_add_tail(&call->recvmsg_link, &rx->recvmsg_q);
-			}
-    ...
-				sk->sk_data_ready(sk);
-    ...
-}
-
-The I/O thread callers hold no outer RCU read lock:
-
-  - rxrpc_input_packet_on_conn() runs after rcu_read_unlock().
-  - rxrpc_input_call_event() is called from rxrpc_io_thread() with no
-    RCU lock held.
-
-Both can reach rxrpc_notify_socket() through rxrpc_input_data() or
-rxrpc_set_call_completion(). The call also holds no sock_hold() on
-call->socket.
-
-With CONFIG_PREEMPT_RCU, could this sequence happen?
-
-I/O thread
-rxrpc_notify_socket()
-    test_bit(RXRPC_CALL_RELEASED) -> clear
-    <preempted before rcu_read_lock()>
-
-Socket owner
-close()
-  rxrpc_release_sock()
-    rxrpc_release_calls_on_socket()   /* sets RXRPC_CALL_RELEASED */
-    sock_put()                        /* SOCK_RCU_FREE -> call_rcu() */
-
-  <grace period ends; the I/O thread is not in a read-side section>
-  __sk_destruct() frees the rxrpc_sock
-
-I/O thread resumes
-    rcu_read_lock();
-    rx = rcu_dereference(call->socket);    /* freed socket */
-    spin_lock_irqsave(&rx->recvmsg_lock, flags);
-    list_add_tail(&call->recvmsg_link, &rx->recvmsg_q);
-    sk->sk_data_ready(sk);
-
-If so, that looks like the same use-after-free class as the one fixed
-here. This time it includes writes into the freed socket and an indirect
-call through sk->sk_data_ready.
-
-Would it make sense to move the RXRPC_CALL_RELEASED test in
-rxrpc_notify_socket() inside the rcu_read_lock() section? Also, should
-the commit message stop citing rxrpc_notify_socket() as already doing
-this correctly?
-
->  			rx = rcu_dereference(call->socket);
->  			if (!rx) {
->  				call = NULL;
+Would it be simpler to take the ref only when the CHALLENGE is handed to
+rxrpc_notify_socket_oob(), and drop it there if the packet doesn't get
+queued?  It looks like that would remove the need for
+rxrpc_put_challenge_conn() and for this drain loop.  Or is there a
+reason the packets on conn->rx_queue need their own ref?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222115807.289718-1-ihopenre%40gmail.com
