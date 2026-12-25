@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798218247;
-	b=KkUjV2UNHwLH7AZXr0OoOfsE6aMcqvbANpWOwMbK7KH/Tmx9s4IWFuoLpFaqqbYhmyZK
-	 y9LGPGTSQXUD6aTlequ50eaUX62/X/iw8iZB76rCCO3zvdw/yJOyk0BT7gFEJTBQK23i6
-	 PKK3nUWoWGadAthkqhXFnFwwPazd1XFZYKj3kPudgqLBw8jfvpehAORvywJRR0Neg1wYy
-	 RXN9RmBTzqTVyBzaaSHDXWlDIow5kX4I+tK3a5OshxvpIJQjWHkDusLwrc/IvG+IZ4eL2
-	 cenNViqq++fPu9a2r+F/HoO+bTx2pe9Sh9lr2zHKULUHR8eUw2zZHe5RXxGjwRBexzA==
+	t=1798218266;
+	b=baula8YolDz2d6anoqQCGuF6rrCF2X14SnLdNn7N0Ke9S97zmuQjfkDLfvjU91UREU/+
+	 voE9vWIOiL+etFXVt3611KGUXXDqSmLeSN5okDg0bzCBtP8/B96jYGkOa9SJrD8c/LH2z
+	 1XLXfYr3lSknzMztlO0yMvMAdp8V/1tKGzlDqx+h8/lMYk/sYxdzIJxJj3EN3YJcmXjpW
+	 ri2WxSShbu+RHiNsTF1vvJbYmwfp7MbwGQ58Cw6Pm30t1c0HwTGVTUNO1yc3hqHC00jcq
+	 zxs0ypLRdynY4fwhldpHyUXsu1J514d3uxO5jH/ANP3QRN8CsChUSg57MlgwwWC/rRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798218247;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798218266;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=uRTOPDgRxVD8/I/5UnLSN/sXqGazGw+UZsxaXGFH0kc=;
-	b=oKPFMWc4r3iUNgRP1xpSr97i0CQKv4Cz9o4TsgGPkpbga3+UpzUS6FkhtT89cTpecXwY
-	 z/X9MbG2lGTsy8hYcEIJiOXeQmKB0zUb9LyusJmxeX12TJIxgs574eXah2Hv43fbUpkMD
-	 aQvQFxQ17tKVj/0HZwIbHO0LO0hghDcJx1R2n37r8ayrQftYXpwTXr/XGJydy582XZiOh
-	 n471TkStaZNbVpEsJ3mnI8mi5/g0qvO/VfVljHcE4Er1iQ1RhMJ3LtCx+QtWJ88HcUTpP
-	 zqFbNgj1b8JrGpBLyHcEJPTJOh9KyHFAgsuFBpSBvBdH3b84oAV5Pkj3hg2PGE4S4Sg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=EsEcX6MhkQpEZ5lOb8O+RWpLTO46kGJNv2cyG/LZC2E=;
+	b=KJNiwD9jUFz0V6CxGGMKr8fefzD+Svdw7kh6iFasiuMHJh/gIhCspSY5wut1gJJnOSJY
+	 la5dFZr/P6G5baXVDVNomY2WJ4Wnth1yqQm0T5pyQm6KTe7SOARD3hh2skFotqj7ZmMLD
+	 uDkrCdbVelD1W8tW/5GGwtq8Bdyiqs9bVhcyxOxFZY+XFmdkb90nLVTzT3JhStBpvW0CY
+	 P+bKjObjb/kOK61Q+gQuDoAyNiAYIoRFFDynd0uwQuwuzp6COIpVD1HTc7yJvNUIV7ulB
+	 QEtUne40opwtx6FcTN0CoSRapcAKam7FH0vDK0iRqWECSUNu16PmtUg0bosaz3sJ7xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sKfpQg8i;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ebHgvAej;
+	arc=none smtp.remote-ip=209.85.215.176
+Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4470B606A31F
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 17:04:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4470B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBA7A606A31F
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 17:04:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBA7A606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sKfpQg8i
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f7607efdb3so32407135ad.3
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 09:04:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ebHgvAej
+Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-cd62c570b5dso2495755a12.2
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 09:04:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798218247; x=1798823047; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uRTOPDgRxVD8/I/5UnLSN/sXqGazGw+UZsxaXGFH0kc=;
-        b=sKfpQg8iabYABppxQfLLz0WxJmIqjFgwx6H27sMXWPzhs6p7O4HyWT+rimD49mV3zx
-         qU9DLWDyqRGUEVUOvSmHf8DU1YNQucFPnsAuhTxlnxngq+Pl1rNuNWHZnG80khw/inzo
-         NtRfWHWs/Q/9vIByDadYbMq7qfGfrIEqsXnMIOcPcRfFBSJsdLfh+Z7P4MWo+HGNJalk
-         TvqSKpU1axbL3gtkjdoRs3rbyECJT2mnPRRomySMgCwsyDRjS9r7Hhyfd6DljHh0QyFB
-         k4Dbi82ONmAOzNc5TTsxly+SU9gjRcsLyRnTrt8f8O9rGPzt8/3ilHCNN3HOyPhBLfqA
-         TyUw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798218247; x=1798823047;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798218264; x=1798823064; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=uRTOPDgRxVD8/I/5UnLSN/sXqGazGw+UZsxaXGFH0kc=;
-        b=R6SJcDA4jHo9BRp+9p0wKbpFpHxPVNus92/4UuiDj5qs4lgyKRmdI0QJn9h3VmUpZZ
-         pjiuSFL/dMIW967TPnE9B9YqW8a5JCW9yih/Pwj0limFSC6GYflj4zNFLQnTc3m3tnH/
-         PQZaX2Nhz1pqa+JWaKnenkxkXJ/nEgWCJ2pG+dbFUkp4oBBuKKhvvFpBQQxJNiOmOOI+
-         v8Zp2Itd5FzuSk2hUgpDJa2yMB9G3TJ25qs+9m9oTT5gUQFY/B3g6OItvjEVS19CsDWK
-         HvTVk4ur5Sk2YL4J+nDkF/hopqa/T3GPhRGj2z6VKE4Y3iLcLpZ5oS6cESiKtwcdApaL
-         mArQ==
-X-Forwarded-Encrypted: i=1; AL+hErGN00sNXsAWuuUeZID9IWo496DJhZH5FEQrwUtfVa00MtkThmZ6q+AqVV+0BYvKdPS4tkoX7EkWpQXgGYE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE4R/w5ppchV3MkBss0JzG7qVxEs22+EZJRPWTw/F8l3JtLCfOO
-	8AGel56S+M79ZZMxo958B6THIiOytYHSfv+Q0iaWO/iv2m5x/gaNLiLi
-X-Gm-Gg: AZFdTZfRGqF+FzLnrxUO+ppOiheQbeD7JF1A1oGC40fWSaHWNhzlWwzXaZVzdOLzSLM
-	DhJqo4iciF/U/UzfEQ3DJZN3HpbZSYYgzZSZJVCzCz/JEYq/F0dluXYpnVnTAHej8GAAKEgIbyn
-	Q3ZL52kSWPEy8Nue+f74EIzcRCHfRysI0hsEyUkAb8rLrWmqOQG1MLlIxp08UtN+qJJX3SFumRB
-	0PfGmYqWPxJgjXT2by8mAqarAAbanB2EpNui6wcOZANo4KBHKdA+iVoO9Hrfm3Em1awGGVJCXgS
-	l8HdW1an72FxM95mVAf9jTEx80C44R0D3sbwqpguYNchH+DuTvW1qqfqH8XiTjDFtfs0mpcau6C
-	Uh/KquM4sJVFktevzM+zzPBrjJgz2zGeyQFU/djO5Sa8irRATsAw5eYLvnwx49aj4UIdJPXzEng
-	v2yzY4axyt2WNcFt/vTUyNXuVkyOLlymOMjDbpUXt60icleWD9BNjX5J0HjbdiZ+CVuhbLjSGCY
-	5VqwN2E9dagQhFCKV9te2stsIFPSmyB7lDco4o2gS4MTT7Le5zJHLbzT8NfBko3ykZE+KT8txMK
-	47KqNRRSkfeH6XEO2iUC0OVodxM3c6wOYpo9p6/NfPzrAGGzrVkI9PmbwMzpzXnXgmVHV2D0MpX
-	yQ7JO
-X-Received: by 2002:a17:903:189:b0:2f1:8f60:3b88 with SMTP id d9443c01a7336-2f772387321mr106804065ad.53.1798218246421;
-        Fri, 25 Dec 2026 09:04:06 -0800 (PST)
+        bh=EsEcX6MhkQpEZ5lOb8O+RWpLTO46kGJNv2cyG/LZC2E=;
+        b=ebHgvAejpPi36WdmbV7DCq7t9NtIRfVxMrsGaKHsqeNpnEgpXjmny4YjQeu6RdO90W
+         +84YiSVBX+DBPPd7N6xlVQD0q9SDqEpYy2OxGPZ6+uVW0JwrNMySAx5ra5RKSAUP0ccL
+         Of+noa+oTepSwUE47K8J9rzM4H74zacq93hJTLRgBb4r2FQvf6PsDwAUev/TUl95xpvO
+         EAouSOGG1eK3RhyJLBz2eS97nZt3Qb0vqKi6PxhePYdE+mpT4SmVWE5anuzTXH9Wuq16
+         a7aS+vp3lxvNfH3h3eScYXTEUcdUgaehsayc9S4kfS75WXkJV5fvds4Rm1JSbn3Cq/Kr
+         a/kg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798218264; x=1798823064;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EsEcX6MhkQpEZ5lOb8O+RWpLTO46kGJNv2cyG/LZC2E=;
+        b=hiJ1gsP/yOZbtn76TNdeJ1R+LUePbDXfxnHV0xgseTjVDGgLFd2dAnGaUU69uOvA16
+         xShWAIKfJCyt/DAeAk4mIDJ/YUly3JSPT1n8kLC2UFMyh80QomT8lzYZ32nl8iUhviRD
+         Mp9kZ0icj0jrdTXxhD9jqLme1DH8mgULQg7cC5cwUakdpfJqjhnQgP7AvpmZ9Dvbc1pP
+         2k98/1uXd8GLbbYGylCtlDDjrbekIMrY82i5SzoGhzlHE0WTpR3zN2q7LDj+A+NNP6CD
+         ZubKcZFMusLmv0lEmmfEAMIBU5auDTEHmvGQOoIjHVOKgHBliQxo7Dyb0Odm3jc7D9l3
+         aF/g==
+X-Forwarded-Encrypted: i=1; AL+hErE+O2h6oFlqtKUfR/qE6iq458Z6bKEZZKTc3YKz2WQ7dcDeXjyQMXXwvns0BJGiuM3BJg2zDm7TAduvZ+0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEoP6J1LkB6KlxWY/8uUyEc2YWF3uZCJyDEdQhbQuvLGUwZGsW2
+	W3jF18ymUxjbqPfBPTnd1850U/yg0w75OTAWwcLqpd7pIuhByiKhLh0D
+X-Gm-Gg: AZFdTZctGN2f3ATYH2xLoiAf9CXReP1Z4zdmwi5IHI3OrM4zfRTM1HMnVGWrVy2CxYV
+	pJ4Jd1tzLu8HHS+6YAKIfz5VS2fQf9WDPST6DVnK6d5UP+rah/mnXRoo/nK0rHpvp5uyqH0T5HR
+	LRKm5HN8m5R0xixeAvQrsO9VUewz5lE2ck2ntnBOFeZK5MiKZx5P8j4ignDF1mSdesJMmc9Ikw0
+	PUF2Y9lE6U/lA2gwRAnFTgw74l+sfm7+QbkaQJeDqiXoeJaDn5qhWd5tkmV6jGcRJAvsZRI/GQk
+	jnYxAj95vRd+NP8Klyq9XG5fLAgjhsADUlt9vWM20Z8t45vnoTEVZc67sgp1t5p8n3fC62/NFoO
+	ZWNLqxn43O/br5UAZ2QBghLfZrFur9d37//tvhXlnuuMaH5HaBG7QBgyU0P+8wxi7BfObau4cKe
+	NWeiCdXnHhDFoqcHZVa3A4JVGAdWUcrCsmNA7MpQxEDT+7/NKXFi5DOQVptbOhR2o0skTwIcwMy
+	q1I29KUTBGdVbQN8IrxgwwbDGHpeyosxbO2Hskk2q5pDfgS1EB75HSUYW/zhp0EYfUyOK71s0Vl
+	0G/qeulk/tgZcaRkflogGioZaaG5irKZNq5NJF1Os+VaqNYEfMwUJkTwx8k=
+X-Received: by 2002:a17:90b:4d81:b0:3b4:9a2:9a2f with SMTP id 98e67ed59e1d1-3bbbb450b09mr11274761a91.14.1798218264196;
+        Fri, 25 Dec 2026 09:04:24 -0800 (PST)
 Received: from [127.0.1.1] ([2400:9fc0:2:2a2:1510:9536:41fd:7da6])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5a0f80c0asm128556565ad.49.2026.12.25.09.03.54
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd1ef9af6sm9639606a91.1.2026.12.25.09.04.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 09:04:06 -0800 (PST)
+        Fri, 25 Dec 2026 09:04:23 -0800 (PST)
 From: Mubashir Ahmed <mubashirrindbaloch@gmail.com>
 To: Miguel Ojeda <ojeda@kernel.org>
 Cc: rust-for-linux@vger.kernel.org,
@@ -96,10 +96,12 @@ Cc: rust-for-linux@vger.kernel.org,
 	work@onurozkan.dev,
 	lyude.paul@maintainer.cc,
 	Mubashir Ahmed <mubashirrindbaloch@gmail.com>
-Subject: [PATCH 1/2] rust: print: document remaining SAFETY comments
-Date: Fri, 25 Dec 2026 22:03:48 +0500
-Message-ID: <20261225170349.89285-1-mubashirrindbaloch@gmail.com>
+Subject: [PATCH 2/2] rust: aref: document SAFETY comments in doctest
+Date: Fri, 25 Dec 2026 22:03:49 +0500
+Message-ID: <20261225170349.89285-2-mubashirrindbaloch@gmail.com>
 X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261225170349.89285-1-mubashirrindbaloch@gmail.com>
+References: <20261225170349.89285-1-mubashirrindbaloch@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,42 +113,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Replace the two `// SAFETY: TODO.` markers in the printing
-abstractions with the contracts they rely on: `ptr` points to a live
-`fmt::Arguments<'_>` passed via `%pA`; `call_printk` relies on its
-documented format-string and NUL-termination requirements, and `args`
-outlives the synchronous `_printk` call.
+Replace the two hidden `// SAFETY: TODO.` markers in the
+`ARef::into_raw` doctest with the reasons `Empty` satisfies the
+`AlwaysRefCounted` contract and `ARef::from_raw`.
 
 Suggested-by: Miguel Ojeda <ojeda@kernel.org>
 Link: https://github.com/Rust-for-Linux/linux/issues/351
 Signed-off-by: Mubashir Ahmed <mubashirrindbaloch@gmail.com>
 ---
- rust/kernel/print.rs | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ rust/kernel/sync/aref.rs | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/rust/kernel/print.rs b/rust/kernel/print.rs
-index 0d62bee..21485d7 100644
---- a/rust/kernel/print.rs
-+++ b/rust/kernel/print.rs
-@@ -29,7 +29,7 @@ unsafe extern "C" fn rust_fmt_argument(
-     use fmt::Write;
-     // SAFETY: The C contract guarantees that `buf` is valid if it's less than `end`.
-     let mut w = unsafe { RawFormatter::from_ptrs(buf.cast(), end.cast()) };
--    // SAFETY: TODO.
-+    // SAFETY: `ptr` points to a live `fmt::Arguments<'_>` passed via `%pA`.
-     let _ = w.write_fmt(unsafe { *ptr.cast::<fmt::Arguments<'_>>() });
-     w.pos().cast()
- }
-@@ -109,7 +109,8 @@ pub unsafe fn call_printk(
- ) {
-     // `_printk` does not seem to fail in any path.
-     #[cfg(CONFIG_PRINTK)]
--    // SAFETY: TODO.
-+    // SAFETY: Caller upholds the format-string and NUL-termination requirements;
-+    // `args` outlives the synchronous `_printk` call.
-     unsafe {
-         bindings::_printk(
-             format_string.as_ptr(),
+diff --git a/rust/kernel/sync/aref.rs b/rust/kernel/sync/aref.rs
+index 9983ee0..d60aa33 100644
+--- a/rust/kernel/sync/aref.rs
++++ b/rust/kernel/sync/aref.rs
+@@ -129,7 +129,7 @@ impl<T: AlwaysRefCounted> ARef<T> {
+     ///
+     /// struct Empty {}
+     ///
+-    /// # // SAFETY: TODO.
++    /// # // SAFETY: `Empty` has no state, so no-op refcounting is trivially sound.
+     /// unsafe impl AlwaysRefCounted for Empty {
+     ///     fn inc_ref(&self) {}
+     ///     unsafe fn dec_ref(_obj: NonNull<Self>) {}
+@@ -137,7 +137,7 @@ impl<T: AlwaysRefCounted> ARef<T> {
+     ///
+     /// let mut data = Empty {};
+     /// let ptr = NonNull::<Empty>::new(&mut data).unwrap();
+-    /// # // SAFETY: TODO.
++    /// # // SAFETY: `Empty` uses no-op refcounting; `data` outlives `data_ref`.
+     /// let data_ref: ARef<Empty> = unsafe { ARef::from_raw(ptr) };
+     /// let raw_ptr: NonNull<Empty> = ARef::into_raw(data_ref);
+     ///
 -- 
 2.98.0
 
