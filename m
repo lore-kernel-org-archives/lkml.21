@@ -1,61 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798217867;
-	b=f+Bc+ptPeFD0oMChCWIwcRwooSQ7IoJjUiwxHQHRiamiHr3l7wdF+zK6qmzVcBahKrln
-	 jZwSeG8L3SwY/OsF96T7wjrW5eIsn7ZnUX0nu/I3HZKUt1flLFhJE4dT6BUCKEjSvxAB6
-	 KqCkjqLsk2ydXcVlMhMtjq0HJB70byS0JUKb6icdOL4ZJdmKL+AvITDL4CnxbWV2MawwV
-	 c3ABvOKjZL16oFDgp29a6bNbBOpAGrr2FaAYQZ7SWJLUOtT/zKK/Tac/vqd0cbNOfxFAZ
-	 J5OKtyJlYhJcpIlChcWAKznfUlsNKloOXYK29a5Y03xNH30X6Ri+fPI/NvQhBRhjxsQ==
+	t=1798218097;
+	b=10H2VGT0UmgWyl8bHL8SuwMUmznYLsT+2jaBDafBsmr1Z7PZimwOVrOmiZNzaWr+22kZ
+	 Ebmh/r2o9knTswmeA3BoYpzaV4j9W4ROkMB+7jcS7qhVaRClMTYJQdH25hEu6BsPM7MCN
+	 zr7gxwc4LFPXjMSJmgDt8oP5Uz+lEX7xxx1oZ1dV9iTfsGv7SxjzbgnWblKe0NqUFMW2w
+	 ukCG8W7cot+libNF7PKsbSoeyoIa0l1hbiegMEbC7kzKfnfrhk449d1LLI3sw/9AtlIzr
+	 3K0ez6s8pf1gFAhMevDJk807UJrimdN3wGpgqy4S2wJGwA+NSa1CozrIimf3u1BtGTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798217867;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798218097;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=kDQnmTgLAh4qrDhre+H0i2BvYY3qs46lViehju+0WqE=;
-	b=08YCnMSnMQpPeMm58LY0/mnRF/QF5swua5OEAiqE0w1YNB4XCoM7kY/zmA0aSfRjGEFh
-	 gccATjgs+QzWQOvQzdDcrxr44pGgA1GCMZxGete1MMpjzcpYiaj8iNYFZzPt4fOKAS+fQ
-	 6IUCORSkk83PlA6m5qOdIgTIeGVWHIRA2wloSJB8aWUAel16thYAaSJeZiMOklfYGOUsd
-	 S9AGhjELuDl2DEJMbG1QchNV7RHfLCvhegaqyt8tB3xYEzOJslKolhuzC7bW34kOOEbZq
-	 i3JBtmvTLUFU3f+KZzY/x4QUaWm851phirsZ9gprjlru+usqAFW/anVWCGIepZ7HzIg==
+	bh=EPAUMrLSd5eewHoSv6NEzMBQlVJvlyq2yT6Az06QpCE=;
+	b=GUkxZssDzcg0+1m4Npp/fJa9PYHk6n9Gn9Neu/r+QkQW+IuFCA/2FdKPH+jwNX7V/neV
+	 lGLlMJg1nIhvA5yl3G7gTu+vZ6/sOsQHte7XlbnSief+hEBkGAfE7HP5IePT+2MJDEi7o
+	 nkceilU+UHHdbez8YjVCMY8vR6jRu3OqAOBYvyKVX+hXsMHIGAc9WcTAtZI6nQ+OgWYVx
+	 JNeiSY53gJ+ChR7699e2CCAe98rKtNh0WaXGsYGH2sFERUxvdbidjRtMwRXqV5nekMyDA
+	 TgHeOD9OUvyZurpvG1WDGUBRD3YerAc3fi3PvCbqQOD+RkidCqws5CiHJCyIZHCx1fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=2p2xBUW6;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=stellman-greene.com;
+	spf=pass smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XUFjAsRq;
+	arc=none smtp.remote-ip=209.85.219.50
+Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 197B0606A31A;
-	Fri, 25 Dec 2026 16:57:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 197B0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 716E4606A320
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 17:01:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 716E4606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=2p2xBUW6
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=kDQnmTgLAh4qrDhre+H0i2BvYY3qs46lViehju+0WqE=; t=1798217866; x=1799427466; 
-	b=2p2xBUW6DCbi4vhCbCwdtN9lcaI+3d4erRDPcV+/rFpYk5y9yUUpFwwnlncIdLj/DBuF/CEEUzv
-	JpsHOSI/x43mdR/3/QupqReJUZrwrPzCzp6D0FaiXqk2alKsvoTwtTsge8XgYTnjr1UvOUDVduCUM
-	lVcxVL/ocgWASiLs50ZA3vWkdSn7a4o41MiHBNuswKUaWRzkNSSebdlgIBSBGeDZba5o+vmsQSppq
-	bdfm40e65GmWheOTeLoSpQ4F8VSi465njadD5oOjzfvo301YGbht725qg+LDtpJZf6mYdj4W1mZNH
-	smuSC+XSnDtFpHP3FuRFA38NNVZodPnTMOiQ==;
-Date: Fri, 25 Dec 2026 17:57:19 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Asaf Nuri =?UTF-8?B?QmVydGl6bGlvxJ9sdQ==?= <asafbertizlioglu@gmail.com>
-Cc: linux@roeck-us.net, yi1.lai@intel.com, lkp@intel.com,
- oe-lkp@lists.linux.dev, michielvanbeers@gmail.com, pmazzini@gmail.com,
- git@hrdl.eu, antoine@ayakael.net, linux-hwmon@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] hwmon: Add consumer interface
-Message-ID: <20261225175719.140cfbe0@kemnade.info>
-In-Reply-To: <20261225130416.509600-1-asafbertizlioglu@gmail.com>
-References: <20261218-hwmon-readout-v1-1-8d4cdeb2c2d1@kemnade.info>
-	<20261225160117.6ef938ba-lkp@intel.com>
-	<20261225130416.509600-1-asafbertizlioglu@gmail.com>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XUFjAsRq
+Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-926613a5cf9so5176476d6.2
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 09:01:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1798218095; x=1798822895; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EPAUMrLSd5eewHoSv6NEzMBQlVJvlyq2yT6Az06QpCE=;
+        b=XUFjAsRqKcP+umMB9Rahh/8NUhppANq1XcUV6raZ+YlCOtwjdGaUugH74xpW73rFnV
+         GoPuaiX0dPK+HwtLTuSNSOG0WdImwI6bBiWlx+X8HEFwgwwitCMUl2c9q0ZMRIBMyvHt
+         udUcP8lHqTqf1oc63tC0eoL6A/O32Ml3EncFZNZJYMxXq0tefxKrePZoBtObrL3NRjrx
+         x6rNTNvLiLYflQ2ppcSNj7MFpOkcigxk4iEJl/7wTPFDSOFVW9gDx1YeV8penJoH/ylO
+         3oQW0QWasQAph6YUYrw+HUcgOmIXYEoSnTeavpbKTTTgfRBbyZuquPdlMH3UptgZp20E
+         ZKLQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798218095; x=1798822895;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EPAUMrLSd5eewHoSv6NEzMBQlVJvlyq2yT6Az06QpCE=;
+        b=aQ+Ul+RUuFqQMbcyclAbfVlr27K1e8aA6vjfRr8xZCevliOFolvmK/adTTxs3CSn5h
+         TzlHVhGfmvU5VSId7jH29oRMEmGvwOlBrw5P6zARdngPPN/DIdwi2lxUB3yaOtP/GGAX
+         gM6cLDcRigXwyWv+Og7QXksazE98xah4Cc8ma7ELa4ee9o5F0b12oKjjXIN19Tuge5wh
+         Sc5myFBnY9NVZRhNeDtnQkD0XfvBtIbJmM80CZJD/68DnI0HrWlGWUv0g87r1rn/oqiy
+         K0HIRSacnx8TNbLKsOvnIloiceqbXS/dB21HdbFqRyPpTxa2CBpAAjLDH4HK6z48HLMh
+         eLNg==
+X-Forwarded-Encrypted: i=1; AL+hErGi13+YFN9vaL205qz6gZaRDhuYSAXcbHbj6Vq15dGaUQuYgeyZyl1JW7bH9QOQnUvJNQpmth9kO6PaV8c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGSBfciOqp8hCXhAyzj4M9NdlK0wA7eH0If62M4qcgAVNYusH4W
+	BWwSZ9FqfKxSRFDY18LWp1fMUWL6+1iQ5HFKXbe+T1RYgvbBpy96oS159YmiHkxcdQ55JQ9kJg8
+	rK3yLPn4=
+X-Gm-Gg: AZFdTZdOyEgq29GGuG3+08LsNtA7p14lgyrXF/hChNJl32o0HK2TEaggkpHAPtP5Vy3
+	LMfJ2st7e6YxNSxFYVksy6/AQ5bz6kbIOW9JJjtAoiWISJUHfSVAcBQcAVRxLVAo7E2SyY6vydH
+	0wSmpv4ylH/Lamele2QRkKOKZkGRZ4OWoLkAsaaOdDZurMGWBgApO/vBBpUXG3daqyQ1ecg5n6C
+	x4Zt96TB2/lJah21GSYq5gSAk5ENWAHntC6Hv7WHsx68zTaTE/Ga2H/utm+34tfnj1qOZrE8c5W
+	8dQgHgEizwb8J9TAfR5YxGeDswv+c331YA6rVMqoOYSsQfVUSfRV7R7p1yRS+lezkZTKPQRz6w+
+	E2JANRi3kTgIoo4D5kXI41k6oT7+Eys69VYkSH2eb5W3bAW8OT1WhWClevflOMd6tTiIbA/6tD9
+	XfU5F5F2kP3MXbRL4GqMuva2VCFFhw+ci3OHUS4PdHi8j2nKu96rQZZp+BfSjZ01hQx0ybwoYZx
+	cS0AugRiqvfLLGP4kQ42aRSoiTVW68aA7oBGT95llGbOO2G9jHr+OfYJQfPzsHZagQbJP7SgUER
+	iqBbWqcadIcqq57vpB5+FY0FM9fBdCr9puKTlCKT43uUrR+LOXtXdc4tQOL2c9/FWKFFnITY4MX
+	QmTgTebYNIjSVOYjTuLqnsurqklw7+vNDnSXPwOMINK8h
+X-Received: by 2002:a05:6214:2b8b:b0:924:6ef2:3358 with SMTP id 6a1803df08f44-9249fe87ce7mr215311856d6.52.1798218095305;
+        Fri, 25 Dec 2026 09:01:35 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:6ccf:d817:a75d:c8ae])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9247821802fsm157105446d6.9.2026.12.25.09.01.34
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 25 Dec 2026 09:01:35 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
+Cc: Stjepan Poljak <stjepan.poljak@gmail.com>,
+	kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] vhost: reject NEXT on indirect descriptors
+Date: Fri, 25 Dec 2026 12:01:33 -0500
+Message-ID: <20261225170133.6282-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,70 +101,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Fri, 25 Dec 2026 16:04:16 +0300
-Asaf Nuri Bertizlio=C4=9Flu <asafbertizlioglu@gmail.com> wrote:
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-> Hi Andreas,
->=20
-> On Fri, 25 Dec 2026 16:17:18 +0800, kernel test robot wrote:
-> > kernel test robot noticed "BUG:KASAN:slab-use-after-free_in_mutex_lock"=
- on: =20
-> [...]
-> >  hwmon_device_unregister (linux/mutex.h:253 hwmon/hwmon.c:1299)
-> >  coretemp_cpu_offline (hwmon/coretemp.c:784) coretemp =20
-> [...]
-> > Freed by task 1370: =20
-> [...]
-> >  kfree (linux/kasan.h:239 slub.c:2780 slub.c:6637 slub.c:6930)
-> >  device_release (base/core.c:2640)
-> >  kobject_cleanup (kobject.c:689)
-> >  hwmon_device_unregister (hwmon/hwmon.c:1288) =20
->=20
-> The new block at the end of hwmon_device_unregister() takes
-> hwdev->lock after device_unregister(). If nothing else holds a
-> reference to the hwmon device, device_unregister() drops the last
-> one, hwmon_dev_release() frees hwdev, and the following
-> guard(mutex)(&hwdev->lock) uses freed memory. The "Freed by" trace
-> above is that path.
->=20
-> coretemp hits it when the last housekeeping CPU of a die goes offline
-> (and on module unload), but it is not specific to coretemp: any driver
-> that reaches hwmon_device_unregister(), including devm users via
-> devm_hwmon_release(), can hit it if the device is freed before the
-> mutex is released.
->=20
-> Taking a reference for the duration fixes it for me, e.g.:
->=20
-> 	get_device(dev);
-> 	if (likely(sscanf(dev_name(dev), HWMON_ID_FORMAT, &id) =3D=3D 1)) {
-> 		device_unregister(dev);
-> 		...
-> 	}
->=20
-> 	scoped_guard(mutex, &hwdev->lock)
-> 		hwdev->chip =3D NULL;
-> 	put_device(dev);
->=20
-seems like a convincing solution. But it seems that the whole problem gets
-solved by using a hwmon -> iio bridge, so I will not improve this patchset
-unless that bridge approach gets rejected.
+vhost_get_vq_desc_n() follows NEXT on an indirect descriptor, so a guest
+can chain up to vq->num indirect tables with a large len, and
+get_indirect() translates each whole table.  Fail the chain if a
+descriptor has both INDIRECT and NEXT.  vhost used to accept such chains.
 
-> I reproduced this in a two-socket QEMU guest with KASAN by taking the
-> CPUs of the second socket offline, and by reloading the module. QEMU
-> has no thermal MSRs, so I used a coretemp build changed to return
-> fixed readings. The KASAN reports are gone with the change above.
->=20
-> Clearing hwdev->chip before device_unregister() looks simpler, but
-> the thermal zone callbacks and pec_store() still dereference
-> hwdev->chip until the zones and the pec attribute are removed inside
-> device_unregister().
->=20
-yes, that was the intention to put it after unregister, just somehow assumed
-that a reference is still there (which would be the case if there is a cons=
-umer).
+The issue was found by Claude Opus 5.5 and Claude Sonnet 5.5 running
+Quality Playbook, an LLM-driven code review tool:
+https://github.com/andrewstellman/quality-playbook
+The fix was drafted with OpenAI GPT-6 (Codex), and this changelog with
+OpenAI GPT-6 (Codex) and Claude Sonnet 5.6; I reviewed both of them.
 
-Regards,
-Andreas
+Fixes: 3a4d5c94e959 ("vhost_net: a kernel-level virtio server")
+Suggested-by: Stjepan Poljak <stjepan.poljak@gmail.com>
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+---
+v2: reject INDIRECT|NEXT, as Stjepan Poljak and the Sashiko review
+suggested, since v1's entry count could be bypassed.
+
+Tested on mainline a3e4404bbb72 (arm64 QEMU, KASAN, preempt=none): a
+32768-descriptor INDIRECT|NEXT chain completed before and failed after.
+
+A reproducer is available on request.
+
+v1: https://lore.kernel.org/r/20261211142516.94046-1-bugs@stellman-greene.com
+
+ drivers/vhost/vhost.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
+index a00151932e4e..bf2f0e8e155f 100644
+--- a/drivers/vhost/vhost.c
++++ b/drivers/vhost/vhost.c
+@@ -3012,6 +3012,10 @@ int vhost_get_vq_desc_n(struct vhost_virtqueue *vq,
+ 			return -EFAULT;
+ 		}
+ 		if (desc.flags & cpu_to_vhost16(vq, VRING_DESC_F_INDIRECT)) {
++			if (unlikely(desc.flags & cpu_to_vhost16(vq, VRING_DESC_F_NEXT))) {
++				vq_err(vq, "Indirect descriptor has NEXT flag: idx %d\n", i);
++				return -EINVAL;
++			}
+ 			ret = get_indirect(vq, iov, iov_size,
+ 					   out_num, in_num,
+ 					   log, log_num, &desc);
+-- 
+2.53.0
+
