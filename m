@@ -1,90 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798208650;
-	b=iPx4yXRmNZ9VGApPKvDJ6j90NLWHh9PmuEjz04yZ7KEatd8sE6e3Oz0KIxjYAg0rTgWu
-	 MBN+cojua4XUwtf0BSuo/biIBAwX4awFVY4ADf96yU80Xxy6a+Do2gVXKtDdsxYrw/YJd
-	 yWFZ6DkUY908Y++6ZaxkGPYcfvI0L8BUJfanTaslysbwHUa7REk6DE048iLVvVG81bic/
-	 ERlAXhQjgBhfchsbUEZShMoxf2/62ZQAtZ+cw0Ti1Ni0jmnkOSEicrrkKSmiLt6Cdqyz+
-	 XbXIrqCrTFX6DCf0cgnIkcZ5ZYBv+K5Cmi+gtTpO86sDLMEgoL+6kONe9PXOnxlltAA==
+	t=1798209144;
+	b=jZM1NCZHfu8xMZ0vtGI4tmoxMTiLr9/QIir1oLAM6swQUqfoDeCogvvSjBvwrVwQZu35
+	 G3BW87YxQ1PKOJ6I2zJ1gMziu3lPb/IEeXpHwu1WZZuEf94oh1+YYDuCLywOLpyUmVQP1
+	 107VFJzFNJ71ZSP5Or/vONDcQwN/JmxB1oFZPq9nkC1tIIanjjYJXHa80iFVpr1lpauoM
+	 RNomvVDvaGa/lcdpwzYVl9IJh3K5wki0IWDBc4JeaX8CY6XXDksiLWOMDbOmZPgNXbQBg
+	 2pQcFoj1Kc/VbeMhjUM1U/uGR9xAR8OfV3otx8fAMbXYmX4jtzG3yXOt7x2j4fpAX9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798208650;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798209144;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=A887y2USxrWpPTjQkCBPucr8+8z+qkBX84HVR9ZBwhU=;
-	b=E+FYQVjF2sWNfO3V5qAlz+MjYcm5oQf+Q7n3mj1AcM0CFAb87hdsBhhXNtUwzL9h0H/e
-	 fppncOvlLmT1MJGlgjbaxjOmbJjP02LwI82/vkGnqTimkfpMbX+XEY3X6vjuIKRnLnjpX
-	 3813rz5xW1eFPCmZYgPyDhN/JkVJVhwLTFhjmnYsBQxhYDKDfRS8942mcG97IwJWX78A5
-	 bplk/nMByKP7+n5ghWcCi2K93fpCWx8Ovagrbt9Pc5JORpMowBWXUWAVTS04RfMJuvK1C
-	 M2pU/AhfXKnBZcFlCyy/qLQXbtufUxlZpK+lmhZl2852NCz0Qne3mr8oTqhtM+7xvUA==
+	bh=bsYZBiziXNiCZZ8baXkPS/wsplVunL7ackA9+bdTEa8=;
+	b=4E2qsuV1xI8//OQkEYZSDHXS5hUGdeDIXGfOPOG3uLj317dklZmir4e7AORZygt8xvlB
+	 wUkIOZ1fiHIDzDcC+1eGAJwUH4tQJlWrzTHXhmDQXcZCt5DvJ4BAueu5JYvHfmHZuQkla
+	 X8o8nBiyxXvu0b506K9gYjXjFfTOEtazpRc4ad/DseC1BdHVCc4ZNgWZFCi1zqVFUm4B2
+	 5j6gZijDp+2PILCrtoLwOqmpykRqfWmREb8fHplr+VPdNKTeZnZltsx6E6eJFv2lUWtun
+	 Fg9IBLmSPuYHbeFBRT6k9wmC6RD4GgrNaVXskz/8KcMbDpJfmvkJXC/s2UgHtDhPEFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FCoUwGod;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qnCCXm9B;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78B8F606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 14:24:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78B8F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72BCC606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 14:32:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72BCC606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FCoUwGod
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8e23e2f6fb2so1560712b3a.1
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 06:24:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qnCCXm9B
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8b271e573adso1626012b3a.2
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 06:32:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798208649; x=1798813449; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798209143; x=1798813943; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=A887y2USxrWpPTjQkCBPucr8+8z+qkBX84HVR9ZBwhU=;
-        b=FCoUwGodn9NVShV8GM1oqlKCnUQI3w2Pv+vBTkBo2sDeGP3DoJSPZAaxU+uDfDQv+o
-         HcJkz08p9mIMxVeb06DOBTM4LVpCNyctCvi6xqyBOvYy46D8+N9dAA5BPURKH+iv139E
-         Phab4qOnV0VdUgAchrz5NDIKBjljnfB34hd/VaX/fTREm8uBOfWxjgK2FY8NhGTp0zZm
-         n5GQ5R8ZHHGLw3IhzTR4w7R9E126kvEyOw6Yjk2q+Q6u8Z9E21I4zOUrtNWW6LCuNH+4
-         2AsZQ0kN6IwvhYZVuI7cb/FVNEF0AEJq4kC4g1/+rvU0hapLX8mfBODKNmyNOWO6k4dd
-         WxQw==
+        bh=bsYZBiziXNiCZZ8baXkPS/wsplVunL7ackA9+bdTEa8=;
+        b=qnCCXm9BTtp31Vow8v7FswDQyMbVnVIGmwqzSQNSVU5uxK+F6vr6i8yfe17y0bCSvv
+         uUey0UOS2bgcBZN0hLrjej0D4kdAIsQONHUC6k8I+4iFUuHao5YgZMExkxt7ZYXGCnyk
+         1Ok+Z3JrY+rP1s/9DvFMrvCbHTOq8BwIonl2s8sSb8S5kkdbI8yPugrql1HHdu4eKmoT
+         Kll03PhPYoO6BjqMJtH/nr0mfpYK8ThLUGdrcSlMe+yjIbgKLOx9zExHilzB636E6xJK
+         0J4WGzqU7QplKESscPLw/Ucrb3UzQCnd4OdW+cv844fyT3B7waaZLAvSm2mDsxe7oYvQ
+         PFGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798208649; x=1798813449;
+        d=1e100.net; s=20260707; t=1798209143; x=1798813943;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=A887y2USxrWpPTjQkCBPucr8+8z+qkBX84HVR9ZBwhU=;
-        b=X9TDWGwXaQViiIVCtayNzfiooqklU1bTahLeUt/IOFDh9d9lWoZY1ccaVT1pBvOzju
-         Y8JZF2HWydUVs2nviWMnJjffQZV/n4VWUJzW3S8GhOi/eXKo/cyj0UkGBDfHFoSW4zkb
-         E3r04AyzZjqpyJv0PcGrQnAw3IrOW/MHfxd15aG3sDod6C8fG6YiFTBMxnEXK0vIAdoZ
-         klyeFtcs+eA9CC2/azZuaTmdHscy9WNdAU8h8wld7JN0biaTg563PNNgUbVM6JWn3T3l
-         FnxkdNWx1fojO3mFgrPsAABEPz5kSUkAB0OcHqYBIYm3njibPvehKUa+D7zbCaMI8ror
-         3ikA==
-X-Forwarded-Encrypted: i=1; AL+hErEi0AQX/SH5zzz0s1ZAewF8le/5pFtSoOnaJgMyvfAfe+oToasGrGlBvL2oo4iSsXkL84c8+bcPohf0T98=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGvJ9GpkpAwkjbOAagfctmsPZbYlkcHFMAwR8OSuWKAyHOHRFN1
-	jDlgBMK3hsJF/CKQRCD84Es/5bTY80BfiWzZCo9PppGmz4DYM74bveAK
-X-Gm-Gg: AZFdTZepMsIuX8By+n2sXLwZTc2PqkD3VHXQl6CB9oGzim/G97Hpwae0IB2Omipanj5
-	kYw801iuLZtK07YGSBJU9rJom0GVHq0l6/L01gSyff3tzq7vJNa8gNQ6VflPfH/v9/p9RWMcJYL
-	zb+ZV2l3rhpWxvmJ/WPlGx6ZjFo/pmmnxijUb/Lv9QXA8/9wLZ22ICpFYlBDbsu3QTg2jK3kMho
-	kHeCB+XaimIe9xqjj+Vj4rqx6JCecsFckz3XqO9bbzCNFi1NoxbloesqTvdPRrOisC+PnRKQgaz
-	9SdCoDArSEHCrl5ZUQ0/3/5h1vsC+1pMiwU616zNx/c9EvIjzqtUe3pqb6xT1Y7/YKVQbEZAksb
-	Oad2hqQ1XZRA3FT/zcPX/MWj2Inz+oRuP8xzEuebUf65HsTajgGipxt1+LeZYNLzMDBygdJxnei
-	dyRgFnZ5cfi5Ck7+pTpvmPl1fZNgNY2RpIWf4lW1RblVQtgbbuSQYrSBtoAIIBcixAw8TN2Mz2P
-	ERZKvdDNx1wczEm3GzDQPDJgY3tBuztmMx2/JgoCYFdosFgSCWVNYqAs0ycQNHz2KUhaWjX9q7O
-	6TQ30la88lTQji0/dGhIbb5ZQ5+0nk35Kq9F2fGdTlGVpoM+EyoeJYQiY2vMOJQIS/k=
-X-Received: by 2002:a05:6a00:2d04:b0:8e0:8606:43d7 with SMTP id d2e1a72fcca58-8f274d89399mr9346918b3a.35.1798208648637;
-        Fri, 25 Dec 2026 06:24:08 -0800 (PST)
+        bh=bsYZBiziXNiCZZ8baXkPS/wsplVunL7ackA9+bdTEa8=;
+        b=MZx5dfrtMwNn7ptdYQ6pjuEXtTsB5o4r1JfnY1Msp7JnasqsrTc4DQxg742z1IsaRk
+         DyEaVa9+ZHT/42Nh5q/3PN6jxZBn8MdCFLDyJdNp9F885PvpVeG6GKcprhGYAFcoHnKw
+         R/ozK7OQRt64Fva1WCPhB2eBbOepNisEyw2UgrQIC+5AqazNJz285SfbgTjGBl8KblDt
+         2YHmmt2m76O0qNr3kfeTsxKCYnKqcMuw/M3T2y0Cgtn/dOkIU/tG98MxXNC3PwAm3Up7
+         JpqigZXckBWsJBAwMmj/PtLYT+Cb/ma113zg3iAwuHAViVY/42BnGURmDRBapwIUIvAf
+         9FdA==
+X-Forwarded-Encrypted: i=1; AL+hErG9UYlUGvYgUiZMMMld1dohS7gWrm5JixJRdvHnWelvDi3OKrQ/bxf5/4wZJAXrCBmZ+y28JM9jMMsJiQk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF3HMu2TnzX/APT7NmzZ11qxf+ePinsKLjt0i7jgZyDsoQyuBO+
+	KkGzTle6OajOt1KtI9Q569vJoOsiRHXWXa5Ry8stbx9tEvRpsyJy/hz0
+X-Gm-Gg: AZFdTZfTUcoDeHgAYe3mo2R9lgT+f+xP9ZkdZKRMtyWcQsbgFXEeQvN1K0ROWn1MEi2
+	3xz7hG81YgUG79vziLColUv1MmXGd2HjO5NAC6li4H+Gv7cLmIvTrV2ijqneZYxP0HT8W1+kXLM
+	gTn6U3r4JZHS8fbA62XeNLnMACwlUWkGHw/V7jveyITE5kVOmmPpZyD3cyTXtxAmaoPk5SozHf0
+	ex5Uq3ppgUdBS8TGXDhhKeiIdgbozNPU7tOLO/ALrH5TxNKk5Bg6B2YqvBaKfTVF5RaNhWUeCFl
+	BkVMEVtIRcaptFHdzdFYOD1J536+cQZSiJk8KYSORRwwoc7bAf7JzfKa62NRyQt4rx7KTcHhxSo
+	5z0UL8l6mtXcx0b4EgnFD2sn7/zezfWiDsnuNime9EB4l21JdU6+vnDo0wu+ms/y2wuVmP6UTWk
+	KkHBZiCaLUxcWxcJuTMS+YFjxiBjrZkba69kH9OrFDDJDUP6PVbZqgdKqzdTGvV0uM2942ys9x3
+	SBIXQXw53LBNWAkToPc0AhHkyHCgKiVnmLOoyDCruJVQAfUe8sn90XYRwtNLbwVo6CPJA5t2ypu
+	i6DJuxquzTUzcWHI50y2/yIbTQmcO6CB23Mb2ZF7xbToMw==
+X-Received: by 2002:a05:6a00:408b:b0:898:3898:3826 with SMTP id d2e1a72fcca58-8f274c64bbamr9981196b3a.14.1798209142683;
+        Fri, 25 Dec 2026 06:32:22 -0800 (PST)
 Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24629fba4sm15110086b3a.55.2026.12.25.06.24.06
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24625346fsm15175144b3a.27.2026.12.25.06.32.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 06:24:08 -0800 (PST)
+        Fri, 25 Dec 2026 06:32:22 -0800 (PST)
 From: Cong Nguyen <congnt264@gmail.com>
 To: Neill Kapron <nkapron@google.com>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org,
+Cc: Vladimir Zapolskiy <vz@mleia.com>,
+	Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>,
+	linux-usb@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] usb: gadget: snps_udc_plat: fix extcon, work, and IRQ lifecycle
-Date: Fri, 25 Dec 2026 21:24:02 +0700
-Message-Id: <20261225142402.1193905-1-congnt264@gmail.com>
+Subject: [PATCH] usb: gadget: lpc32xx_udc: free IRQs and drain pullup_job on teardown
+Date: Fri, 25 Dec 2026 21:32:16 +0700
+Message-Id: <20261225143216.1217393-1-congnt264@gmail.com>
 X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -97,95 +100,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-udc_plat_probe() registers the extcon notifier before initializing
-udc->drd_work, leaving usbd_connect_notify() able to schedule an
-uninitialized work item. On probe failure and in udc_plat_remove(),
-drd_work is never cancelled and devm-managed udc->irq is not freed
-before freeing DMA pools and powering off the PHY. In addition,
-udc_plat_remove() unregisters the extcon notifier only after teardown.
+lpc32xx_udc_probe() registers four IRQs with devm_request_irq() and
+devm_request_threaded_irq(), and both lpc32xx_usb_vbus_irq() and
+pullup() schedule udc->pullup_job. Neither lpc32xx_udc_remove() nor the
+probe error paths free these IRQs or drain pullup_job before destroying
+DMA pools, disabling the clock, and dropping the ISP1301 I2C client
+reference.
 
-Initialize drd_work before registering the extcon notifier, unregister
-the notifier and cancel drd_work before teardown, and free udc->irq
-before freeing DMA pools and powering off the PHY.
+Free the IRQs and flush/cancel pullup_job before tearing down DMA,
+clock, and I2C resources on remove and probe error.
 
-Fixes: 1b9f35adb0ff ("usb: gadget: udc: Add Synopsys UDC Platform driver")
+Fixes: c67d4262f617 ("usb: gadget: udc: lpc32xx: rework interrupt handling")
 Signed-off-by: Cong Nguyen <congnt264@gmail.com>
 ---
- drivers/usb/gadget/udc/snps_udc_plat.c | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+ drivers/usb/gadget/udc/lpc32xx_udc.c | 23 +++++++++++++++++++----
+ 1 file changed, 19 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/usb/gadget/udc/snps_udc_plat.c b/drivers/usb/gadget/udc/snps_udc_plat.c
-index 97b4f1cabfd6..1e33bace60c5 100644
---- a/drivers/usb/gadget/udc/snps_udc_plat.c
-+++ b/drivers/usb/gadget/udc/snps_udc_plat.c
-@@ -165,6 +165,7 @@ static int udc_plat_probe(struct platform_device *pdev)
- 			goto exit_phy;
- 		}
- 
-+		INIT_DELAYED_WORK(&udc->drd_work, udc_drd_work);
- 		udc->nb.notifier_call = usbd_connect_notify;
- 		ret = extcon_register_notifier(udc->edev, EXTCON_USB,
- 					       &udc->nb);
-@@ -180,7 +181,6 @@ static int udc_plat_probe(struct platform_device *pdev)
- 		} else if (ret) {
- 			udc->conn_type = ret;
- 		}
--		INIT_DELAYED_WORK(&udc->drd_work, udc_drd_work);
+diff --git a/drivers/usb/gadget/udc/lpc32xx_udc.c b/drivers/usb/gadget/udc/lpc32xx_udc.c
+index f692ee46f828..df97665de349 100644
+--- a/drivers/usb/gadget/udc/lpc32xx_udc.c
++++ b/drivers/usb/gadget/udc/lpc32xx_udc.c
+@@ -3117,7 +3117,7 @@ static int lpc32xx_udc_probe(struct platform_device *pdev)
+ 	if (retval < 0) {
+ 		dev_err(udc->dev, "HP request irq %d failed\n",
+ 			udc->udp_irq[IRQ_USB_HP]);
+-		goto err_destroy_pool;
++		goto err_free_lp_irq;
  	}
  
- 	/* init dma pools */
-@@ -200,18 +200,22 @@ static int udc_plat_probe(struct platform_device *pdev)
- 
- 	if (udc_probe(udc)) {
- 		ret = -ENODEV;
--		goto exit_dma;
-+		goto exit_irq;
+ 	retval = devm_request_irq(dev, udc->udp_irq[IRQ_USB_DEVDMA],
+@@ -3125,7 +3125,7 @@ static int lpc32xx_udc_probe(struct platform_device *pdev)
+ 	if (retval < 0) {
+ 		dev_err(udc->dev, "DEV request irq %d failed\n",
+ 			udc->udp_irq[IRQ_USB_DEVDMA]);
+-		goto err_destroy_pool;
++		goto err_free_hp_irq;
  	}
- 	dev_info(dev, "Synopsys UDC platform driver probe successful\n");
  
+ 	/* The transceiver interrupt is used for VBUS detection and will
+@@ -3136,7 +3136,7 @@ static int lpc32xx_udc_probe(struct platform_device *pdev)
+ 	if (retval < 0) {
+ 		dev_err(udc->dev, "VBUS request irq %d failed\n",
+ 			udc->udp_irq[IRQ_USB_ATX]);
+-		goto err_destroy_pool;
++		goto err_free_dma_irq;
+ 	}
+ 
+ 	/* Initialize wait queue */
+@@ -3145,7 +3145,7 @@ static int lpc32xx_udc_probe(struct platform_device *pdev)
+ 
+ 	retval = usb_add_gadget_udc(dev, &udc->gadget);
+ 	if (retval < 0)
+-		goto err_destroy_pool;
++		goto err_free_atx_irq;
+ 
+ 	dev_set_drvdata(dev, udc);
+ 	device_init_wakeup(dev, 1);
+@@ -3157,6 +3157,15 @@ static int lpc32xx_udc_probe(struct platform_device *pdev)
+ 	dev_info(udc->dev, "%s version %s\n", driver_name, DRIVER_VERSION);
  	return 0;
  
-+exit_irq:
-+	devm_free_irq(dev, udc->irq, udc);
- exit_dma:
- 	if (use_dma)
- 		free_dma_pools(udc);
- exit_extcon:
--	if (udc->edev)
-+	if (udc->edev) {
- 		extcon_unregister_notifier(udc->edev, EXTCON_USB, &udc->nb);
-+		cancel_delayed_work_sync(&udc->drd_work);
-+	}
- exit_phy:
- 	if (udc->udc_phy) {
- 		phy_power_off(udc->udc_phy);
-@@ -226,11 +230,18 @@ static void udc_plat_remove(struct platform_device *pdev)
- 
- 	dev = platform_get_drvdata(pdev);
- 
-+	if (dev->edev) {
-+		extcon_unregister_notifier(dev->edev, EXTCON_USB, &dev->nb);
-+		cancel_delayed_work_sync(&dev->drd_work);
-+	}
-+
- 	usb_del_gadget_udc(&dev->gadget);
- 	/* gadget driver must not be registered */
- 	if (WARN_ON(dev->driver))
++err_free_atx_irq:
++	devm_free_irq(dev, udc->udp_irq[IRQ_USB_ATX], udc);
++	cancel_work_sync(&udc->pullup_job);
++err_free_dma_irq:
++	devm_free_irq(dev, udc->udp_irq[IRQ_USB_DEVDMA], udc);
++err_free_hp_irq:
++	devm_free_irq(dev, udc->udp_irq[IRQ_USB_HP], udc);
++err_free_lp_irq:
++	devm_free_irq(dev, udc->udp_irq[IRQ_USB_LP], udc);
+ err_destroy_pool:
+ 	dma_pool_destroy(udc->dd_cache);
+ err_free_dma:
+@@ -3183,9 +3192,15 @@ static void lpc32xx_udc_remove(struct platform_device *pdev)
  		return;
+ 	}
  
-+	devm_free_irq(&pdev->dev, dev->irq, dev);
++	devm_free_irq(&pdev->dev, udc->udp_irq[IRQ_USB_ATX], udc);
++	devm_free_irq(&pdev->dev, udc->udp_irq[IRQ_USB_DEVDMA], udc);
++	devm_free_irq(&pdev->dev, udc->udp_irq[IRQ_USB_HP], udc);
++	devm_free_irq(&pdev->dev, udc->udp_irq[IRQ_USB_LP], udc);
 +
- 	/* dma pool cleanup */
- 	free_dma_pools(dev);
+ 	udc_clk_set(udc, 1);
+ 	udc_disable(udc);
+ 	pullup(udc, 0);
++	flush_work(&udc->pullup_job);
  
-@@ -240,7 +251,6 @@ static void udc_plat_remove(struct platform_device *pdev)
- 
- 	phy_power_off(dev->udc_phy);
- 	phy_exit(dev->udc_phy);
--	extcon_unregister_notifier(dev->edev, EXTCON_USB, &dev->nb);
- 
- 	dev_info(&pdev->dev, "Synopsys UDC platform driver removed\n");
- }
+ 	device_init_wakeup(&pdev->dev, 0);
+ 	remove_debug_file(udc);
 -- 
 2.25.1
 
