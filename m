@@ -1,54 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.83.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.143.121.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798185183;
-	b=Bftxp+MO2pHQ2CdXp8MYbcqNQryikn3BbDnnnqTnVJ6tTDWkZsWX0PvfVi0BO43wmxpU
-	 V2gukAwOHjc0AqrI7KQT1NSKkEkFyZzCIcA5StcyW3Pu7tqiyuruE7pqkmtykTPOAhtq3
-	 35EIefmXcXIN8c3nLtn+lHH3qgXHoWOa8m+nQhDfEpfClc3MNzQ88ku6EFAFczv62o06Z
-	 33XIUCtOmftHmZ8PflUIKrBH1ucou7pCxLPAw/fSi3v5KjxvzWpUEsGIBhsXP94tlPKXr
-	 QmR9h8R2n2rFyVcxfNOrnU1woDsQVP60mCx1oo40+tpT83mIFD12TmqBSwbe1LEt7Dg==
+	t=1798185222;
+	b=kpyISUOp7+HxFqunvWTflDN1uIb4ew5GIB3A1nymQ4rD6nSd69i+L7E4ECGTI4VBbm9F
+	 E8RA/bUpU606CALT0TM3WXdcyRerJkL7ocVtLJARe65oSuHjHxgXMlqI4mAKhalaS8WmZ
+	 7Jdpa79LPGKLu15WozUl5hkDMjKMlRV/8vzy+aYG5v9Q7IAyZ5rX8BjVKm4agrEjPTs09
+	 p3dwe1a0hnWcImYwAdyVzhsrnfKrGPwnWx6ZbPcc/q2nZO6EE7Pg3djA8+lafaMWI24uv
+	 tmPh25jbCmwO1AaajMJMQ0sSgUT+PBWXDZNG0cOI8qZ/X2Ly8K86rXGmzc6uz4qHulg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798185183;
-	h=DMARC-Filter:DKIM-Signature:Received:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-Report-Abuse:Feedback-ID:
-	 X-smtpcorp-track;
-	bh=oxvJpCbI7/s3J12wH5XeFmTjjqdHaPuYByGlrNKVPfs=;
-	b=jq0zJp7qUnYJKCKefIuROqBuFNZ3lUdDRHfh0ks9PPjBMH0yfMKEtzKThwrHvaaDHgSI
-	 WcjCmTMwqjzKS5hKeiyA4yA8Lftbfj9UZeQlusFVzN3ebk23QJBJ9V6j/zeVRObxsWKwW
-	 fx3heZsV8hWpuYx6C8O0mT2OkKPIUh0esqI/uhI7mNcYCQ2TKPXC3eK5j/fiXx3qwSXsN
-	 fYkhdrBhdhXtL/II8HV8afq8aVwXFswAKtNQM7yfZBj09FkuFVu18SdT83vpSPJFoz79M
-	 6Cph5rCqRe80vUYEAEiG7xLwoSvCPYtAIqna9KhMeLdMXYMTwpuICgmxIrQO9rDUqaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798185222;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:X-TLS:
+	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-FangMail-Miltered:X-FangMail-Envelope:
+	 X-FangMail-Bounce-Flag:X-FangMail-Outinfo:X-CLEAN:Message-Id:
+	 X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=rAKrhplluB/Jt6Q6YlaBHYoSZIf7IFJbNl4Q2KOp7rc=;
+	b=q43+Zbss3ncYS7dunqR/cVX5obESUvK5XvKVuiK0GkfHKKr43WdY55FNYx0GPA2O17W0
+	 ACpu6zUWeFwZPWpiONtaQvBe/yE84e8eSuOpafIuZG1AW24V3wQWSN3yHJxkCihBze4kA
+	 IRrp/3bHW+N33EmkVFP81lywgW9FDs/gsDPXT57gS+l8Oxa4vaXtkwBh5aZYTm2kLDph8
+	 msaqCxmcj1Wjj0yYOc0P0LokogoQEyxadeKl6SLmZBgow3w9z7CXcDisF2cK+LTSA9Fg0
+	 aCI17DvMOuXSSEeZUwlgLBzXaBVRqr6dDj9gdG43UW1MLuw6RVFQGiutjHLtSUpy1cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=schn.dev;
-	spf=pass smtp.mailfrom=em1293540.schn.dev;
-	dkim=pass header.d=schn.dev header.i=@schn.dev header.a=rsa-sha256 header.s=s1293540 header.b=dZg0jZ6b;
-	arc=none smtp.remote-ip=158.120.83.102
-Received: from a4i870.smtp2go.com (a4i870.smtp2go.com [158.120.83.102])
+	dmarc=pass header.from=isoftstone.com;
+	spf=pass smtp.mailfrom=isoftstone.com;
+	arc=none smtp.remote-ip=219.143.121.9
+Received: from spam.isoftstone.com (smg.isoftstone.com [219.143.121.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54209606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 07:53:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54209606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=schn.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em1293540.schn.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=schn.dev header.i=@schn.dev header.a=rsa-sha256 header.s=s1293540 header.b=dZg0jZ6b
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=schn.dev;
- i=@schn.dev; q=dns/txt; s=s1293540; t=1798185175; h=from : subject :
- to : message-id : date : list-unsubscribe : list-unsubscribe-post;
- bh=oxvJpCbI7/s3J12wH5XeFmTjjqdHaPuYByGlrNKVPfs=;
- b=dZg0jZ6bVUUnWvQ62q7mSkrs9xh62KvzcCMSTwidxJSeNc6zSsRLoiFcXzPLfk9IvG/7f
- 0Q10i6k2WCj5to/5RB38x1Oa+4HjVY++MXV+I+cU/rRz/dyxlmqXOmq3Xovi2X9gyLnwYvi
- UKuk5LCzrjIHoghIn230D8hrmKk9ND1HB7eXo8Tiqx3By+d3ywYNpMpCCHjRuTXvTkWzWVx
- gCQ2JpvER4ElAZei9meME6ljZfgQXuQye2QfyNYi6EYeFcrAHeQvq/+j/lPzaOh5cYu+SfI
- yng6L/kEFtkJVvW1G3zDUxKbc7DKb1SY4RYjKswlC2P5vsqMSDHOgid67JZA==
-Received: from [10.47.251.38] (helo=localhost)
-	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128:X25519)
-	(Exim 4.100.3)
-	(envelope-from <sofia@schn.dev>)
-	id 1xh06e-FnQW0hPvLrG-mxem;
-	Fri, 25 Dec 2026 07:52:52 +0000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C19D606A31A;
+	Fri, 25 Dec 2026 07:53:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C19D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=isoftstone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=isoftstone.com
+Received: from ldzh.. (unknown [221.226.109.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: dlzhangak@isoftstone.com)
+	by spam.isoftstone.com (FangMail) with ESMTPSA id 4jwdJj1LRZzWN3;
+	Fri, 25 Dec 2026 15:53:25 +0800 (CST)
+From: Daolong Zhang <dlzhangak@isoftstone.com>
+To: Xiubo Li <xiubo.li@clyso.com>
+Cc: Daolong Zhang <dlzhangak@isoftstone.com>,
+	Alex Markuze <amarkuze@redhat.com>,
+	Ilya Dryomov <idryomov@gmail.com>,
+	Jens Axboe <axboe@kernel.dk>,
+	Dongsheng Yang <dongsheng.yang@linux.dev>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	ceph-devel@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 3/3] rbd: add "full-force" unmap option
+Date: Fri, 25 Dec 2026 15:53:11 +0800
+X-Mailer: git-send-email 2.48.1
+In-Reply-To: <1798173758.6B2DF43D.000.4jwY4Z0Q7rz4SGky2@fangwg02>
+References: <20261224013158.3127796-1-dlzhangak@isoftstone.com> <1798075922.6B2C760F.000.4jvrv44P9Lz4894@fangwg01> <1798173758.6B2DF43D.000.4jwY4Z0Q7rz4SGky2@fangwg02>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,25 +63,28 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 25 Dec 2026 04:52:49 -0300
-Message-Id: <DNTNFYK9YAQR.1EIVDINKTMU1A@schn.dev>
-Cc: <brian@bmak.me>, <linux-input@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2] HID: hp: Do not report a battery level before the
- headset sends one
-From: "Sofia Schneider" <sofia@schn.dev>
-To: <stefan.ghetu@nxp.com>, <jikos@kernel.org>, <bentiss@kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261224161627.2452003-1-stefan.ghetu@nxp.com>
-In-Reply-To: <20261224161627.2452003-1-stefan.ghetu@nxp.com>
-X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
-Feedback-ID: 1293540m:1293540aeMqBQq:1293540s2DwT6HdiC
-X-smtpcorp-track: 7qL2tgbsCEHX.iGJV8yxV9k50.aMFY-AR0JFd
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-TLS: YES
+X-ENVELOPE-SENDER: dlzhangak@isoftstone.com
+X-SOURCE-IP: 221.226.109.28 unknown Fri, 25 Dec 2026 15:53:25 +0800
+X-FangMail-Miltered: at fangwg01 with ID 6B2E20E8.003 by FangMail milter!
+X-FangMail-Envelope: 1798185205/4jwdJj1LRZzWN3/6B2E20E8.003/221.226.109.28/[221.226.109.28]/ldzh../<dlzhangak@isoftstone.com>
+X-FangMail-Bounce-Flag: 1798185205.6B2E20E8.003
+X-FangMail-Outinfo: 1798185205/6B2E20E8.003/4jwdJj1LRZzWN3/dlzhangak@isoftstone.com/1
+X-CLEAN: YES
+Message-Id: <1798185207.6B2E20E8.003.4jwdJj1LRZzWN3@fangwg01>
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B2E20E8.003/4jwdJj1LRZzWN3
 
-Tested on the HyperX Cloud III Wireless. Looks good to me, thanks!
+Hi Xiubo,
 
-Reviewed-by: Sofia Schneider <sofia@schn.dev>
-Tested-by: Sofia Schneider <sofia@schn.dev>
+Thanks for the review and testing! I'll address all four points on
+patch 3 in v5.
+
+I didn't receive your reply to patch 2 in my inbox and couldn't find it
+on https://lore.kernel.org/ceph-devel/ either. Could you please resend
+it?
+
+Thanks,
+Daolong
