@@ -1,96 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798210064;
-	b=RaDiAj7BFmZNTr/WJxaELz9rBuSpcLm7597lMCjuHZDOBvXM6Vjo659AtJOwbxpenYie
-	 ebtsN0Ii4rH9gj+6eGXHy92QEgpueqsziHAQGqJfuVry2P7tWxE4X+Mx7rbuKw+uVI9RW
-	 zMflGcDYKLeM85QDGhOKaUB6f52L7OiJifAYDxe5MS64gFADBCNRsTnxFY/ck8PhShBNm
-	 pXfNhUJ+vZGmR40XvckbvxKxqQBc0fvTHhbxe0gXjcM/Mwdudz7hp2KVdLgCv0Xbudgrq
-	 s1QahwpcE+evZ7+RQKbRcZIwLR6HIejQQg6NDwUYNv9/7pxfKuiCnMZNWA16ryc87mg==
+	t=1798210344;
+	b=hG1ZPRzi+uABnU/JgOKrdE9ZpDB1TF88+8TNzK+Yt04qaSzkqLL1IPkuApJHPPAi1wOB
+	 0gj0tuGKzJSDe+T15FkcujgjAY+6DcbzFxG6QqYbmzKOc1yaEcjktOnerrqy8e48jYT8W
+	 w8L4k0r1O1DlvH3uyUMALgjWdtWLfas0jK3psqCygzLYVHbXXs1JDTT7gvlzbyEMd98m4
+	 BIy3DttJoNkx9FhbebgDckXoGUrBfsooz1WgicX3Rzn5hdQu6ydQGseFSzoUEmrE7VloT
+	 EQja52W3TwhwT/Q78zykYoIfGQCvGSxt5enQ8LD5GJ2JlEeDFHypkaCKSWqKgGebB4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798210064;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798210344;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=JOHpgFOed1drUe7DxB5W1lE5NqSLQKNaVnONDjmMkMs=;
-	b=TQTk/pvkyPWTp8VjtwCnS2mAVZxeyj2WQdtdWZOToPzyHM25NUl8g9tA3TMfcehzms+V
-	 hx7zKBYlYzeYwcWq6si9x8DlLIeCmZFa2ws41r/NAhMwp4uv4V7JI1D0wm3BNqgBI2wm1
-	 SF7OI/MMYeUey3dHmCO/z0+uC9z+YBV0+oVygOSI2WJwXCIJgjiOl9/01YEvvVcw3BzlY
-	 wWFM8N7vzqmlBcYH8qpdZvrAbIkChREVBGbxZhFuepItOgR0q8q/FlgGOhyCVHnsbHM8v
-	 Oq6KBaUbIxHK2v7HLJwb7dLi4/Wnb7t5wvWmZPU4ldeWyR0/F9xeCtCA9BptITUkehQ==
+	bh=yckGvySBQYzyyXum3kxiGNL1yxAEi5ywSzo1s7CDpzU=;
+	b=Yd8QeOUONcGtQq7OgTDIFDEopbRscnacMqpPQ/KEqvPLtMhRTbI8VT/C2ugVO2AVsHBU
+	 uXnwUzCVjkttaWysql6U2WwF/faiELrOVS9N7DFKT6Uch3t/w7buUkbCg5fZeSctkkIIw
+	 u1GMfeOheZ2FpX4+UGBPZqj2iwSzhxrhNKW3ZcSI0Kq0VnuBlTZsYjePQC083t4VCtTBn
+	 edRAmytix2YVzOcjfTWNY+iDHVtZln2u2e4Bao1sN8nIBAONAT0yVEkkOXymHAJsHHvaa
+	 u9L+nuZkoimi9SXux3K2rcFY45Q01J13irB6umFjn3f9Tvv82W97zW8aFCizdlSAZ2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PJDhfRXd;
-	arc=none smtp.remote-ip=209.85.128.169
-Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QUqrZ9QI;
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ACE5606A31F
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 14:47:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3ACE5606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E488D606A320
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 14:52:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E488D606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PJDhfRXd
-Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b91030a189so30060457b3.3
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 06:47:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QUqrZ9QI
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b542b4d7bcso1655697a91.0
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 06:52:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798210063; x=1798814863; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JOHpgFOed1drUe7DxB5W1lE5NqSLQKNaVnONDjmMkMs=;
-        b=PJDhfRXdW33Gem6yFEgouttMGkrQHYqVE0I8z+H9ClcQssmUybGSN+F0O8De0YpFcf
-         s8kzOru+vW18a99A1h1wUyBDJLcNhiG0FF0KCMm0Af5wQmPFpkeckHuYC4iCGaUzY3YJ
-         l18kt2RVFUlxVtA2LlwsaepcO1BQbki3kNkF0t9mvtLoxpMqU4LbHZxNl21StlSviyuc
-         imQNUkg0v713U7vIflnMXApAbu1wjW/DjUP+K7H8PTF3F4p5IsszMGiod05VrL+AOww4
-         lgPTivdusfgVsFK8dFHxoTwTGsvq/QXVX7MrFKSx8Kr+I17YPwMI/x422YB34xTWZ8fz
-         3Iqg==
+        d=gmail.com; s=20260707; t=1798210343; x=1798815143; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yckGvySBQYzyyXum3kxiGNL1yxAEi5ywSzo1s7CDpzU=;
+        b=QUqrZ9QIOERfCQKCPhc3kMSl7DyvuScD/0F7W8rFek9fXVKDJ1VrQ5ZkJnIOnlnk3t
+         avFqm1oeMkkcJWat8n08AEOb3uVGnM3Y6DrsJmcO8HX5aw8fk+OjUyzqb0/TxRLx8ENN
+         XswL1KozCBDGoynGmcQETq4R6TYk3Hr4cHqJaADmGxx1yZKiVrQP7L4GqoDUjGFJiEwb
+         FkssjoC8SmhHHHGg8DTbGNgqagUGUMzEoTPjLZqB15z0Z+CpESQXH5Kj2vpDQ79d5/AB
+         Q3op3bnm54ws/iIBBTibRMEP47IzFQiykzWeu4xLRm3ULNyTR+fxcGqb7NrGdU3Hn5LA
+         pZFw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798210063; x=1798814863;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798210343; x=1798815143;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JOHpgFOed1drUe7DxB5W1lE5NqSLQKNaVnONDjmMkMs=;
-        b=D+bMEs85k8eNwmaxeQoarbVilIm4fRloHN2+akpaX6bzqRkVN92iovu1xI4i5kxySJ
-         hIRbeaTzC/xZb2b237rEzFppIR2AIEQrgxw3ss9TKW6Ixro7ijgLX4qhIdS+a1m3YnGK
-         pG/9ebnstGpRFwRS4W+3u50EOfdg99i9A4Lgwm2B7qT6KTsiii0xt9SyTl8CJT0Zkszh
-         T+mZ3yO9/vcprzNX3TxKiULFW+yuXlcQGo6UKYe5PKsyl/Aet3atZUKTNsWrwvw9q/Sb
-         M3n9r0Ab1DLIyEJfh4GLQI7h8TNRwSIapT/0XF4WcGzh6OK0ad4AVA1JJIYn2q7qjT5K
-         ZQ+Q==
-X-Forwarded-Encrypted: i=1; AL+hErGmHEZJiNWMUPXdwdvJCPOf02kcLoDpVeLGsWQgE0/mPTC86QRiOZiXIBQu1bEOsuK45DnGo4Q+sFQawRY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGEMy2lFoS/998Z8+1u/psVyjx/bgeE9/C1q/qIAaxxpikh5dhK
-	M9vTbgLfGcPfK1T6S9dNEuYdsoVqUSmTuZCkZFXzGBYp50ZXi3V3Ko67
-X-Gm-Gg: AZFdTZety+zuSHu6NxqQ6V0IeOPkB3iH22EQyvQE1/x3JQgz5JdUcRP0dDu/8cm77FP
-	M/uwNs0SUaGH0srLGL3Su8ML6uiH1NGwwpGszaDR7syt3SQ43Uz2OU6uwhg7MvDnXIYvROfILnE
-	KsSo0cqNgavHQ80RqNl2T5oBU5rWdVogztw62Ps/TMJbSVds4MEI4nykpMTeACWu0kNDto9NADg
-	fhzYQw0FyjvGacPk7z+uKb3B6D9gcqI4PBqjr0E+7Izt+ZqkbAJDrdDKOgVCMqQvVgnSuPBb0j3
-	/3WbYVYi/G1tH9M8q6OnAoVQQqexXpYhbYLEHV8HlBIdTj975Bp9eFxn+ZdXeRsGn4dMsprkZ2R
-	R60yHXrj7ZYQaq49s/CLELPtUVcoG0y57l1jOaKnuKvsVqM5HhuxjRiWxyzM0eKA5B2yVWd97Yh
-	vDe0qPIE8Qc0pCEJaVqKOuH7OC6Usu8GcVWtom0HwJ5m5I9j/AlAeRN4jVUAFDU9wuw+wMpA8p7
-	O45ep0VnQCRYOV09RxmvufsTPWXugZAiRlAe0sxW2rJW/v6GmeRo1e/a7KgwhiGWzdTKXSALHt6
-	9dTwPshMIA9YO8xsRudPxE37GQ/D4FNQWUYX8MhjiijZ2iiebTq0O4JO
-X-Received: by 2002:a05:690c:e3ec:b0:8b3:8c44:26df with SMTP id 00721157ae682-8b9192629demr47583887b3.34.1798210063164;
-        Fri, 25 Dec 2026 06:47:43 -0800 (PST)
-Received: from jdoh-CompSec.. ([141.223.124.60])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2ecff74sm91024367b3.25.2026.12.25.06.47.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 06:47:41 -0800 (PST)
-From: Junwoong Doh <jdoh.kernel@gmail.com>
-To: Ilya Dryomov <idryomov@gmail.com>,
-	Alex Markuze <amarkuze@redhat.com>,
-	Xiubo Li <xiubo.li@clyso.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: Jeff Layton <jlayton@kernel.org>,
-	ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Junwoong Doh <jdoh.kernel@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] ceph: fix early return in queue_realm_cap_snaps() if capsnap alloc fails
-Date: Fri, 25 Dec 2026 23:47:06 +0900
-Message-Id: <20261225144706.3042936-1-jdoh.kernel@gmail.com>
-X-Mailer: git-send-email 2.34.1
+        bh=yckGvySBQYzyyXum3kxiGNL1yxAEi5ywSzo1s7CDpzU=;
+        b=tCtXHsfEWblR43jf9v9s3+RlwbfV27b7wQpKEvTizdeChPU6qoY525VcKA5EWNc4F/
+         eNhL+BdcC6Hyn/3l1gt7hAikXs9r/xh5ab8LUA4UsuUaysOFFiopZob06TN7DjLMBjzZ
+         ly4XORFVoVoNFzumtrXgKzI/m6a0pc4D2ch1dYXGznr39rQBCctyHSvpNnN/E6TYp2lK
+         ESK3LmnvvSsvEG17n9vL/P9xekntci5xSHRQC4uf47OFIgI5uQyL0raO2+PWOGsSmnda
+         ak56pY/XJWB7Lnz3AGJwYSSv4Wu7z1LQAlCPxbW091IeiueMc+Abvo6CcvfFE2V1vkLs
+         IAxA==
+X-Forwarded-Encrypted: i=1; AL+hErEXIwrmX8sJY54/jNG8Moz8K7mnlWoLgBJ8zMfFHbVkdu20RmhD83Yy3S8LOpdCeesbjaDp0VRBkeMLk9I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEcR//MWraA4Oy90SeGJssSFuLO4GLdptSF3IxLNfTLzTtjGOD/
+	C8Ipr9YjUGS6r9h1VeDKTITwzzzP8M8uOAt7uZKpRSTXJ3OLX9+7sDAY
+X-Gm-Gg: AZFdTZchAuNxAgTqTfMrEPmcfsuHJEi2AW5TzFJcwNOHEIrGboevo64tTWAheg7xEJl
+	Uqn5Ba+iOr4RMesyQi6VnojtwB+vKr9SXe9K0ylqAtL/a+KiiFm7W0omRDDkff4v2OkXMPPnDpO
+	dkub5+2JqxCsUvw0VUBj7OdbKQBFPfUVTGcpNgVHfb2fGIv/YFpTa29I+k5DveKtz0VGqgeReW+
+	mTW65V03Xv1iXL3iCdZ/6yxiLOclsuYB44tYxKZ2GleyAeGATNNfGjbCyiOOrf1ZsGglE9YkMM5
+	DdauEpuWXyVwfIBcHUDXb3pYqhFruQcn0JxEwyOqaaNmOhxQzdWOv1EZ2IlOw0ToCaZJyeTnOBb
+	cq83l34RlpxQFiFxmlkQERoajytIeFGiOBAvFV1fQEdZzWI0Z9RXkBs6ysnNwTIoZ7+85HSzlCI
+	GC35cu0AghJHhuteqyMeExP0Dhe7Kybri+x60GiMtXgCA9tu0fICM45riQ8y52DIGG49EdQ35Yh
+	uJ5F92B3k6e3PXJKD46Pn0q5VWrimkWAGjaQIDl3Z4vrpBNd3rZ09ggHlLoQDlYySdVCjwZ6xPa
+	OIunEQJi5vGtvOIdi2mg2MP0YfYoQYWBH8zO7AG+AKQSGBoUxDBWCA==
+X-Received: by 2002:a17:90b:3c91:b0:3bb:66f0:4aae with SMTP id 98e67ed59e1d1-3bbbb7e0d40mr9454060a91.66.1798210343117;
+        Fri, 25 Dec 2026 06:52:23 -0800 (PST)
+Received: from [192.168.0.4] ([115.69.119.45])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbe762eb75sm6585484a91.3.2026.12.25.06.52.20
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 25 Dec 2026 06:52:22 -0800 (PST)
+Message-ID: <944e2de8-37f4-43ee-9e6a-42cf20cc0b8c@gmail.com>
+Date: Fri, 25 Dec 2026 23:52:33 +0900
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,62 +92,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ceph: fix inode refcount leak in queue_realm_cap_snaps()
+To: Xiubo Li <xiubo.li@clyso.com>, Ilya Dryomov <idryomov@gmail.com>,
+ Alex Markuze <amarkuze@redhat.com>, Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: Jeff Layton <jlayton@kernel.org>, ceph-devel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261222062729.1905662-1-jdoh.kernel@gmail.com>
+ <a474ac94-77bc-4b4b-9256-616f1ad7ba58@clyso.com>
+Content-Language: en-US
+From: Junwoong Doh <jdoh.kernel@gmail.com>
+In-Reply-To: <a474ac94-77bc-4b4b-9256-616f1ad7ba58@clyso.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-queue_realm_cap_snaps() walks realm->inodes_with_caps. For each inode, it
-takes a reference with igrab(), drops realm->inodes_with_caps_lock, and
-calls ceph_queue_cap_snap().
 
-Before commit 1ab36c9dfa01 ("ceph: allocate capsnap memory outside of
-ceph_queue_cap_snap()"), the capsnap was allocated inside
-ceph_queue_cap_snap(). An allocation failure affected only that inode, and
-the loop went on to the next one. The commit moved the allocation into the
-loop of queue_realm_cap_snaps() and made the function return on failure.
-However, returning from inside the loop causes two problems.
 
-First, the inode reference is leaked. The reference taken by igrab() is
-kept in lastinode and dropped only on the next iteration or after the loop.
-The early return skips both, so the inode stays pinned and can never be
-evicted.
+On 12/24/2026 10:10 PM, Xiubo Li wrote:
+> The same return has a second problem from 1ab36c9dfa01. It skips all
+> the remaining inodes in the realm, not only the one that failed, so the
+> snapshot gets their post-snapshot data. I wrote 'A' to six files and
+> left them dirty, took a snapshot, then overwrote the files with 'B'.
+> When the first allocation failed, all six files read 'B' in the
+> snapshot.
+> 
+> Continuing the loop fixes both problems and restores the behaviour
+> before 1ab36c9dfa01, where only the failed inode is affected (1/6 in
+> the same test):
+> 
+>             if (!capsnap) {
+>                 pr_err_client(cl,
+>                     "ENOMEM allocating ceph_cap_snap on %p\n",
+>                     inode);
+>                 spin_lock(&realm->inodes_with_caps_lock);
+>                 continue;
+>             }
+> 
+> Could you fix this at the same time in this patch.
+> 
+> 
+> Thanks,
+> - Xiubo
 
-Second, a single allocation failure now affects every remaining inode in
-the realm instead of one. ceph_queue_cap_snap() is not called for them, so
-data written after the snapshot can show up in the snapshot.
+Hi Xiubo,
 
-Fix it by retaking the spinlock and continuing the loop instead of
-returning. The reference is then dropped on the next iteration or after the
-loop as usual, and only the inode with allocation failure is skipped, as
-before the commit.
+Thank you for testing the patch, and for catching the second problem.
 
-Cc: stable@vger.kernel.org
-Fixes: 1ab36c9dfa01 ("ceph: allocate capsnap memory outside of ceph_queue_cap_snap()")
-Suggested-by: Xiubo Li <xiubo.li@clyso.com>
-Signed-off-by: Junwoong Doh <jdoh.kernel@gmail.com>
----
-Changes in v2:
-- Change the subject.
-- v1 adds iput(lastinode) before return, but it only resolves the first
-  problem, so remove it. Retake the lock and continue the loop instead of
-  returning, in order to resolve both problems. (Xiubo Li)
-- Link to v1: https://lore.kernel.org/all/20261222062729.1905662-1-jdoh.kernel@gmail.com/
+I have sent a v2 that continues the loop as you suggested:
+https://lore.kernel.org/ceph-devel/20261225144706.3042936-1-jdoh.kernel@gmail.com/
 
- fs/ceph/snap.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
-index 895968ab6a1f..bc7dd20fd738 100644
---- a/fs/ceph/snap.c
-+++ b/fs/ceph/snap.c
-@@ -749,7 +749,8 @@ static void queue_realm_cap_snaps(struct ceph_mds_client *mdsc,
- 				pr_err_client(cl,
- 					"ENOMEM allocating ceph_cap_snap on %p\n",
- 					inode);
--				return;
-+				spin_lock(&realm->inodes_with_caps_lock);
-+				continue;
- 			}
- 		}
- 		capsnap->cap_flush.is_capsnap = true;
--- 
-2.34.1
-
+Best regards,
+Junwoong
