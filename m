@@ -1,95 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798205683;
-	b=ZrkwLzKF2EKKOes6Jb6RMj72740iyM1JJIpxP98N8fjWpkwyPWA2Cnwj5LLIqUm661tV
-	 /htSGt+7zXdAMpudLgb4famFcJLj5S9bWlWUmwmNPSkg059GoI+P0hjFBtL5vTbReY6ZQ
-	 n6ULwTRtUVjmRU1+e+wjWVEFfKl5/rgJSYCMRuC7HgPPspmIaJzTZQIG6MlYLIWJXyNAf
-	 cW3bB059pZCgIACmsucYDl2Y3eJPTiYhcSzaMWkLb4+YDiCaK3ge6shxC672vn2B1pSPd
-	 V+HjOcy0q/dWh8b6NR3lk17ngGNhJBdcDP2Gv+m5gdpYhKei5ShJbw/AGdoc7vSNwuw==
+	t=1798206405;
+	b=wnGkbhr/NSUR6govzc9JvG6Kg02TjP27dXZpOHJ/UC2L7dmXVSrJO9uOo022SCPuig3J
+	 1nNKDMFjzYtj/2g7EGvnkUVGtfmnp/P1tY1t4VDbANYzmIuXWQbC0uSWygQ2wQGEa++EL
+	 LyjX8pOYZ+p3XLOZFj0fixioKkE7iTuOmdjPTjj09cUMqq0eafrwbxSD2IVnYXphl+NMv
+	 aDNgQ+aR8f2CzPhj5MTWb5fEAcKH4RViNwaDZyHxCFSroiJ62g8EVKxZe7XPIw54ut3wH
+	 4YvPzd4oyaevIcpAMnIFZCzbQ313PaIbtm2M23ruVNZKo8bipXeIJ2B6JYK6lxw4Bww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798205683;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798206405;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=f3mi6loGYaT4U7dPD0YLP9W2z8Z8Ki7cSf4HORyr3QY=;
-	b=OTfyW8CccxrFAI7tT3M8/10ycOKX5o/CbMiVKSRBdcE4tOpZjzU1v+6W4u4h15+q8JaB
-	 uV0g3rHqDcnAkUjIOY2Jw3SIWqxDZbDzRJGW4MUEPlGNEICzE/gqe8tfCIIyOFDZzdfVw
-	 LwU/Itwf7OhGdhbxUF6ys3MNrycKQW3Bo6URX3k2i/Y1ahsj5nL72I75PGEDVk1Zo1Yl3
-	 CA8i8VCyOXuom8CbmbiiwsDFULvJr1GsT5LFYah2GlUa4y/2AekGau63ljLbtRkq7Sx3p
-	 yGZtQ6k1Lzip2Sw1M6w/W+ECx/8AR1MVg2xV99+V+1dckpp+a7jMMC50CPLoSM/Giyw==
+	bh=dNx67AAOObW3d5q9ZMH0pwBnVMTThkoR60oQWIgX42o=;
+	b=McTh8oBBM+xrnBDTsJJNAWnfVMbbxTkIkE1+ITiMfOhIkg4Rp6DFHfanjRMpWQCkrsPl
+	 KILfuB5y2nUhiYI9dAvgOv+dgXMIX+DQkJ+o28/UKlRNqpn/4wDnHhrcOQxMDVi49W1DU
+	 L1HOUYw0wEEQBlJq+MlXB9UPR2vM8bEg2VOGu92N+B8c25GIZZ141vJBrJIU3kUf7kIvC
+	 Xx51H5iz0q0k5VbAxyg2HIPRqDjjMaha50Hhw4PlWcdJefSvxoDK88ftiiW7QKRm2Ulnn
+	 bY/VTQMQDaiJ5ebbG8Jq4QtEOB4oDXHJ5GDBlj8dqCfzSY0F1DQ+DvxDmUkImV+lM+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ylHuU84T;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dNHcKdRS;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8092A606A31F
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 13:34:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8092A606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C597606A31F
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 13:46:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C597606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ylHuU84T
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38ab58f2d41so8093942eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 05:34:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dNHcKdRS
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f59c999af7so26021075ad.2
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 05:46:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798205682; x=1798810482; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798206405; x=1798811205; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=f3mi6loGYaT4U7dPD0YLP9W2z8Z8Ki7cSf4HORyr3QY=;
-        b=ylHuU84TJBfUlFlBhuHeT/9DbmmKyh5fHGs1+s/6nDttmaysiCh+wl+uo3Pn01a60l
-         aLDBIfw7Xp0sIUH0mOezCdAIMKU027/8djSIVtfqu8P741aWfqah8pzt4bViOotJBOMT
-         Ah64v/yv2aQus52hsBmYQ0PtKMYM6/RIw99XcnCHZVPnkU0o3tgkEOzsA0Dl/mp2zPtU
-         Eu6ZOx3OIusED7zGCXMygnF1Rq5Pp15JCLQ2NB7V3wYgDSIVSU3qMGaFEP11tcdMWIBy
-         ohwMJtQQoMG5tIjGbs2jA9W80zJbhHUS9sXpv3CvJDWb1s78K1OyO7Mhfsc3tRR141s6
-         ff/Q==
+        bh=dNx67AAOObW3d5q9ZMH0pwBnVMTThkoR60oQWIgX42o=;
+        b=dNHcKdRS+Hwp4tyWfKWz92808mKodkzXTi5m3enDHzG6V8j57be8hVg/HyLn5if+o+
+         g/ChGfiIpoEQI9TIPejsYTWGQfBlVshAcNH3mOy2P3o8i/hX2fqhdusltLzMQXT2tBtF
+         ilG5zGAu/yht1GxD/1NYPcG7fqeZ3nwgnfWlsL3BR68GoAzxQo5bZ4vOX7I3NbLBeR3p
+         JokSu4tqXmXuZ8DdF5NMdfBJ3kSNWo+a0zjv+NILKNg2toQX58XOI3WYeiM0jjSHtIlb
+         xxMS0ENrA5Gidg55MQBqhi3JuLU2uI4BNQIWh4HdSE5AEwpILizbFd8XTJ2kjWwUfVs8
+         M7bA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798205682; x=1798810482;
+        d=1e100.net; s=20260707; t=1798206405; x=1798811205;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=f3mi6loGYaT4U7dPD0YLP9W2z8Z8Ki7cSf4HORyr3QY=;
-        b=yTJc3OhuFxDRkAdSKhBI2RXkW+m90IwkVbEElp8PZDcbMw9ytq+fV7lSihh2PHw1oT
-         WYWCvqttkdOdTOmTb7vbTqBj/uyR6UH9W8NACTCib7cQbtguirca1YCiijePaJomZLGl
-         EX/Totqj77u1a+yBCm8LADKauF5lLpXSTocnioVoDAWLdYW0yhmc/yG157uhpya6RbIX
-         AzhvhGX/yGo37Q9O4M93r95EVJwq9Ep5mg7olMoiJG55nJ6q5Jcn6NDFLu+kDTUo+N84
-         52klH888Dn3Lk7zvr2E17UYPMC99p9s7DEYHgULN/i6zTZkmr/CQC4u/f2yTWIEsyzvR
-         bKXg==
-X-Forwarded-Encrypted: i=1; AL+hErHJw5aL6IEbo5QX5to+oOGdOYXUS6xhQFBt60/77xBCsmb5JULlRWbpprRoZIybkyYGLcLHgmqw8/oQveQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGhA6hFBcI+/A9d/8oZIoyHkSlQNOjyhgSTC2doG58LGW/ck3UG
-	Hwqas+XxGdzJ5p+IiasnAV7M62avm2II1SwG4tx/Ui2q/RWhvMwiKwnT
-X-Gm-Gg: AZFdTZeA85MGxSpbXs+C6zyAJNrtozZkUGUKtSa+l1GF8GKsfNBE+j2Xf681btbB6Sr
-	hJmm2PkU/9FZJjRUFBO4O+ca2vdGEvUsc6Ba3SbgKOo6kWMHDeQdcu4QFSSZwg0xC6WIV5zJ2kW
-	WDh7o5o80tF4ysdoB3BmJj6A1ymnIM7VZyA7PsUxQLFjggTdAVRIY+1D2vm29wyqmmeAuviPEa5
-	iXX5IwclE7Nr9YA2dD5k7/y126hjfJyRnIQgaqlEQKn9KAHpGFwlNB+G7/U4+hEqcQRE7xZZSsN
-	avj3vL2ZmvbZkiVd+qKzqEeMjPnTNXPUkDdPQV5Odud8vMG8JJrYdFGRygDbc1VJVa7p3ePNDSG
-	CWNHtyXBQo6tjTI+59tVS66lf3nL29OYk0qfen+gR24rOw8ErK8+5TC0Ai1k6RIaRpBl/AbAWjm
-	uhgrfCUPsJ/Dspf6cqLSHTpzVB6ILqVoaiDVg9KGAPqpyM1N0nzx8tmBIlFrOWj8kIUh1gNTjVI
-	gv+DtS+iIAy6GdmRUhQBbTHWu6z8PwQT7UfyhCseJbYcSELzwB+JBvMYVEs7CXJf8g5Px7MdmQu
-	MzXHNncUfaeidthirNo0l8tWK2OBR4ibtPGukgwEANbN/A==
-X-Received: by 2002:a05:7300:7301:b0:376:203e:7d7b with SMTP id 5a478bee46e88-38b181e9ac6mr15332066eec.2.1798205682425;
-        Fri, 25 Dec 2026 05:34:42 -0800 (PST)
-Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm58089787eec.4.2026.12.25.05.34.39
+        bh=dNx67AAOObW3d5q9ZMH0pwBnVMTThkoR60oQWIgX42o=;
+        b=lxDDJQZ0uw55+VoaT4knq7ihQkpYf6wpq3OUci+nOaBSkkOsG6hBFb4WsRh32OErfL
+         ChOLMIjtueI8cmlsVc5oFGeYzjVm9biWayVIlS4IaMx6RE7RAaFdWuX5rHI+WGyDR5Uj
+         hHFjUXIGZv+/dnPsUnGE6KWqzFoqT8lJtqZD9MuvkVa+gOY6r1GslsnfJGyFjveYNAql
+         k049dg0HM+3dUxbN8fQkBdCiFPgOnmqMiyBHAhSI6ezAJI0MUYAMAZD54M5TlrZanbxy
+         1rtRDYyv5uE+oNeLMBAbFuDYGRIAEEuGZbI75RY7G51cQG8awEo3Glm6bBMKEGhRe3Mx
+         5I3A==
+X-Forwarded-Encrypted: i=1; AL+hErGgtaJFzyFSZaFUINJyxd9WK1zmzeIegoD8UdccJDmbJCMgsMA8angzsqsKc38iA1896fj9r0cGTUcTyCA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFHfNtxuNHKa/B4fEg3kEPhc1TU6ylg3eYNTR8T+YgeLegoqEuW
+	XJbHS2JsUBdozdQZ4A4g5ZMNH2vDRc6OoGsBYxTsJfIGBBlZv1326DD3
+X-Gm-Gg: AZFdTZcbAjMpgJw+9AHP5n3Np0Dj1zI3OhMcKDtAd/nOi0nMGzXAwN6FToMrwMWos05
+	PJu9YMYDzSiSzDPAd2mn5A6MsBFOXCJ+qAm3yz1XtKwBcak81n/UtnCwIzRSPBIUCHBnugX/4U1
+	ttjNgsVzntHBR6GmQdVl+8+wpnPo6iHuLshJ/cG8YpNGplK/wg77kk0NE/GA5365bX3Ip7+N/HL
+	E604p/ZbmTnLipL2e4g+lvcL271QGpzYgqZaQIpQqCHOyXks3lXE7X5DOr3y0xuunES54/kjbAR
+	7LyVsMacLFNM6r0C1fu+zF8QQnPc68dtmpN3PufzWukyKlMxNw8pkkjNlRccgyzIdjqxg8X4ltN
+	9dc+AKve0I37ok6qNJQ74yhJfdftjezVs/+/nOeDMa7aODyYcC2oXBEQ8z+bfB/Z/+U2skgY85X
+	QAXRRBAnjysi0RkSb0KLHaB/2JQhnH99sLJteDcQyE3zG5VRvJ5NkmFGYwGm4fOHB0+Hrk8mvs8
+	r/7l3nJD5dGihl/HmpdLIUZB9kJX5hx3qd0uFejesIPEXoL0oVBNf0K7vNfeJOaOm8It4gEPApp
+	d0kiBhdk1rjslo8kCzh51pQRa7tb3pHvk2qM5i7RXaV/KzmR+L7ZLUnlRgFaiv2c0CjGRA5D+7Y
+	FbXBqq0aKePjt
+X-Received: by 2002:a17:902:d54f:b0:2e9:3dd2:a8fe with SMTP id d9443c01a7336-2f7722e886emr107300005ad.21.1798206404616;
+        Fri, 25 Dec 2026 05:46:44 -0800 (PST)
+Received: from MSI.localdomain ([14.245.68.170])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a4ff7bfsm131457045ad.37.2026.12.25.05.46.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 05:34:42 -0800 (PST)
-From: Cong Nguyen <congnt264@gmail.com>
-To: Neal Liu <neal_liu@aspeedtech.com>,
-	Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	linux-aspeed@lists.ozlabs.org,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] usb: gadget: aspeed_udc: cancel wake_work on remove
-Date: Fri, 25 Dec 2026 20:34:36 +0700
-Message-Id: <20261225133436.1077014-1-congnt264@gmail.com>
-X-Mailer: git-send-email 2.25.1
+        Fri, 25 Dec 2026 05:46:44 -0800 (PST)
+From: Nhat-Trieu Huynh-Pham <vikingtc4@gmail.com>
+To: Tejun Heo <tj@kernel.org>,
+	David Vernet <void@manifault.com>,
+	Andrea Righi <arighi@nvidia.com>,
+	Changwoo Min <changwoo@igalia.com>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>
+Cc: sched-ext@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org
+Subject: [PATCH] sched_ext: Mark tasks cancelled when root enable fails
+Date: Fri, 25 Dec 2026 20:45:39 +0700
+Message-ID: <20261225134540.330298-1-vikingtc4@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,31 +111,112 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ast_udc_wakeup() schedules udc->wake_work, which accesses device
-registers under udc->lock. ast_udc_remove() frees the IRQ and calls
-ast_udc_cleanup() without cancelling wake_work, leaving it able to run
-after the clock is disabled and udc is freed.
+When root enable aborts after some tasks have completed ops.init_task(),
+those tasks remain in SCX_TASK_READY. __scx_disable_and_exit_task() then
+calls ops.exit_task() with args.cancelled == false even though the
+scheduler enable never committed and ops.enable() never ran for them.
+The sub-scheduler abort path already reports cancelled == true through
+scx_sub_init_cancel_task(), so the root path is inconsistent with the
+documented meaning of cancelled and with the sub-scheduler behavior.
 
-Cancel udc->wake_work before ast_udc_cleanup() in ast_udc_remove().
+Fix by tracking whether enable has committed in scx_sched and setting
+cancelled=true for READY tasks when it has not. The flag is published
+before the enable state transitions to SCX_ENABLED (and cleared if the
+transition fails) and before sub-scheduler bypass is lifted, avoiding a
+window where READY tasks exiting concurrently could observe a committed
+scheduler with the flag still clear. Tasks remaining READY on a normally
+enabled scheduler, such as partial-mode or non-ext-class tasks, still get
+cancelled=false on unload.
 
-Fixes: 055276c13205 ("usb: gadget: add Aspeed ast2600 udc driver")
-Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+Steps to reproduce
+==================
+
+On virtme-ng with 4-vCPU, 4-GB VM:
+
+(*) Start stress-ng to keep more than 16384 tasks alive
+
+root@virtme-ng:# stress-ng --loadavg 1 --loadavg-max 17000 --timeout 120s &
+
+/proc/loadavg reports ~17080 tasks.
+
+(*) Run stock scx_qmap with default settings:
+
+root@virtme-ng:# scx_qmap -i 1
+
+Root enable aborts with:
+
+EXIT: scx_bpf_error (scx_qmap.bpf.c:1035: task_ctx slab exhausted (max_tasks=16384)) on CPU 2
+[   46.875469] sched_ext: BPF scheduler "qmap" disabled (scx_bpf_error)
+[   46.875476] sched_ext: qmap: scx_qmap.bpf.c:1035: task_ctx slab exhausted (max_tasks=16384)
+
+(*) Observe SCX_TASK_READY tasks passed to ops.exit_task() during the
+    aborted enable (e.g. with a kprobe on the exit_task call): all 16384
+    READY tasks are reported with args.cancelled == false.
+
+root@virtme-ng:# grep 'scx_exit_call:' /sys/kernel/tracing/trace
+ sched_ext_helpe-17240   [003] d.Z2.    46.842931: scx_exit_call: (__scx_disable_and_exit_task+0x180/0x230) flags=100663300 cancelled=0
+
+With the fix, the same run reports args.cancelled == true for all 16384
+READY tasks.
+
+Fixes: 9753358a6a2b ("sched_ext: Fix SCX_TASK_INIT -> SCX_TASK_READY transitions in scx_ops_enable()")
+Signed-off-by: Nhat-Trieu Huynh-Pham <vikingtc4@gmail.com>
 ---
- drivers/usb/gadget/udc/aspeed_udc.c | 1 +
- 1 file changed, 1 insertion(+)
+ kernel/sched/ext/ext.c      | 5 +++++
+ kernel/sched/ext/internal.h | 2 ++
+ kernel/sched/ext/sub.c      | 2 ++
+ 3 files changed, 9 insertions(+)
 
-diff --git a/drivers/usb/gadget/udc/aspeed_udc.c b/drivers/usb/gadget/udc/aspeed_udc.c
-index cb0da726e45c..dc55bea6ded9 100644
---- a/drivers/usb/gadget/udc/aspeed_udc.c
-+++ b/drivers/usb/gadget/udc/aspeed_udc.c
-@@ -1473,6 +1473,7 @@ static void ast_udc_remove(struct platform_device *pdev)
- 	}
+diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+index 09e8b0bed..d40c80345 100644
+--- a/kernel/sched/ext/ext.c
++++ b/kernel/sched/ext/ext.c
+@@ -4826,6 +4826,8 @@ void __scx_disable_and_exit_task(struct scx_sched *sch, struct task_struct *p)
+ 		args.cancelled = true;
+ 		break;
+ 	case SCX_TASK_READY:
++		if (!READ_ONCE(sch->enable_committed))
++			args.cancelled = true;
+ 		break;
+ 	case SCX_TASK_ENABLED:
+ 		scx_disable_task(sch, p);
+@@ -9111,7 +9113,10 @@ static void scx_root_enable_workfn(struct kthread_work *work)
  
- 	devm_free_irq(&pdev->dev, udc->irq, udc);
-+	cancel_work_sync(&udc->wake_work);
- 	ast_udc_cleanup(pdev);
- }
+ 	scx_bypass(sch, false);
  
++	WRITE_ONCE(sch->enable_committed, true);
++
+ 	if (!scx_tryset_enable_state(SCX_ENABLED, SCX_ENABLING)) {
++		WRITE_ONCE(sch->enable_committed, false);
+ 		WARN_ON_ONCE(atomic_read(&sch->exit_kind) == SCX_EXIT_NONE);
+ 		ret = -EBUSY;
+ 		goto err_disable;
+diff --git a/kernel/sched/ext/internal.h b/kernel/sched/ext/internal.h
+index 82491eaf3..144e38ca5 100644
+--- a/kernel/sched/ext/internal.h
++++ b/kernel/sched/ext/internal.h
+@@ -1782,6 +1782,8 @@ struct scx_sched {
+ 	atomic_t		bypass_dsp_enable_depth;
+ 
+ 	bool			aborting;
++	/* enable has committed and won't be cancelled, see exit_task() */
++	bool			enable_committed;
+ 	bool			dump_disabled;	/* protected by scx_dump_lock */
+ 	u32			dsp_max_batch;
+ 	s32			level;
+diff --git a/kernel/sched/ext/sub.c b/kernel/sched/ext/sub.c
+index 8850894ce..52302b6a5 100644
+--- a/kernel/sched/ext/sub.c
++++ b/kernel/sched/ext/sub.c
+@@ -2534,6 +2534,8 @@ void scx_sub_enable_workfn(struct kthread_work *work)
+ 	ecaps_enable(sch);
+ 	ecaps_report(sch);
+ 
++	WRITE_ONCE(sch->enable_committed, true);
++
+ 	scx_bypass(sch, false);
+ 
+ 	pr_info("sched_ext: BPF sub-scheduler \"%s\" enabled\n", sch->ops.name);
 -- 
-2.25.1
+2.53.0
 
