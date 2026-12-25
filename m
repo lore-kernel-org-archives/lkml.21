@@ -1,103 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.202
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798193703;
-	b=w7Azo+h7YpFQzuVcxGxZPQGVJEihHKLmtrM39F9H+bze92QagyCEdw7SjJkVcToULIeL
-	 laPr27UN+X9s8VwVJtw9Rx76qzFL3EHG2dxN2ktxwa55qpMjyYSeLzz7UHEkzFTwuDZt6
-	 85RwhJDSWpEoRYKc6QHHm7x0DKkIOPW+QIEW6BHZqOdF3d0fqcZx8kabZBGpDpBAShCG+
-	 lpgNxM4W4sx/2lVsbkV/YdORHHTscdgMwbFlwsUTIOPyWm3Yr+KbWLPXr4qZadeCRjg5X
-	 K7tSxNs2GnX4m7xBrrieydrG/PRaRh3vDfAhMoCxytij2oYdyLwvy9AIDeI/f7xMK0g==
+	t=1798193714;
+	b=k2yeJGCLMJkMwj13AXqI7t3w4fZW1+kUSWEuCl3wXclyUmRJNwx9J3pUDj5PDsKWCp9U
+	 LmaMNTE233bM5accb6cYpDE+Wn9KG4BwYfK0Ap5H7Qm61hw1wcY3U7+eTCD3ixamtnIVB
+	 gZsNtdoxrYIvawnYQ5XbXQPpmhSzm2uCPmB88MZQxp0o6mtXPwyfg017Els7rE7rgEAy2
+	 kdkE2HKJvAeGWKMWE3oKKW0OJwv3FWBQ721Pqdih0S2Bkvc90wfoNPMnTk0WiZ8YwCcKx
+	 VYJxcV+yiaGBqerxataXkg32cjGSE1HdGYGVliII0XDraa2vu0qJgDQ22+hVkeIpcJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798193703;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=A60wBivweh6QuVE7Vc1tEiyuwpdin/c+AD79wBwB950=;
-	b=PbtfK8Q82aJAzetdkoqJhf4MX+gFVM85TmL8sHfncmxZ6mjA9nb5ovdwKRr0AujeG5Bi
-	 jIZu73tHZLVkp8lEmGym/S9fOjbrg1AbM/FZHeePwp4IbXNTKnfAOJO6ImjwYsXt4wPEI
-	 UkWLKc1QmbzmAUpLjvJ5n/fDA6HgSPMH5N0r3Gs7X6esrKzgAnEVg/6TDVm6GE8dH9jUv
-	 leV5OBwElzIqTgFGZS+tH64KbrI0UB6U99OeqvGjGgkEg4WFQ+huIIO/THNdhsEzDEkVT
-	 i6rYSP/0WP2p3w+fOb7wQb18aAh4nVvP8o4bVHpDM7qBoz9m1hH1G9wNsylgoUCrXRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798193714;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=MGKMuzPxylz9xEhTsQTbHmry2m1RoxWGkbh+pt0N8EM=;
+	b=orLoaxWRsstaHQ0L16ruWsl1QqQFaTAoC/PhWmpq8PmR4II6IYVjX2OmDb2oq2e2zC0L
+	 CJVoyHG2ESwFYX1IKFNt/Zi3YNMXu/FcYAt7yyzcqahUY985qG+lxjZMtXYhQsQYCD63u
+	 XFUaOcPtN05xecKItqbUkv1Awopp3i61g5sK4ZCeQEx4br6c+qQ7FlCq5uV9wgABB7jS5
+	 QRzLpNXZA8q8/a3foMvfmSNpdqSNVD9J4J4RDGCvfu4pa+dBCpsQMjaFt4LvYhlZDMU/P
+	 8KeR21A2FMxp6koDLqXujKRHnYeOJLmqapltfJ+DIosY4aFaV2XLuW32uobg99heOHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vCrLuLwD;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="G/aWuN4a";
+	arc=none smtp.remote-ip=203.205.221.202
+Received: from out203-205-221-202.mail.qq.com (out203-205-221-202.mail.qq.com [203.205.221.202])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6790E606A31F
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 10:15:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6790E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A86E9606A31F;
+	Fri, 25 Dec 2026 10:15:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A86E9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vCrLuLwD
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38aa699ce1cso5824306eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 02:15:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798193702; x=1798798502; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=A60wBivweh6QuVE7Vc1tEiyuwpdin/c+AD79wBwB950=;
-        b=vCrLuLwDjVa3AN36XPDmn0cRmN43HSYjx2Zs+yJxNLShPwKiMBpO1r/bzn26QQhAc3
-         OZF1vW2yB4r349Kh/8fTnVLSJDMogChZDd7FJD9JlvlpTzdVoZGjOAXxpidiJrirwaR0
-         5sLx8GMBK5KEixkSVBhnDb70lK76OeCIPCwDVHvnX4w332ccuxrBd1m1xYorZYdaFcAU
-         Fu8VQbfy3QoA17+aQYRrjxjfPSQ6dO5qF754LeHQxq2rx3ZC1JVRWUe/gpbb3GR+gC7V
-         HOHEvDVMoPO7vR/BKx5tnLxuoTIxNBAl+rcvPRN4Q3ORf85fQqCJTaiM/YK9efCcz+JE
-         ofrg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798193702; x=1798798502;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=A60wBivweh6QuVE7Vc1tEiyuwpdin/c+AD79wBwB950=;
-        b=tRuXs2PeBCikC/LVM0KW3nHBCn8O6KrhcT57W11Gd7CyxxbdRMx4BZPojFnipZedHb
-         rhyDCfvat0ZQR6hLsVSDoN2jS+d+n6sJLKuVmWWNUXfNgfLonaAA6ybS4QH/2Peso8ZR
-         LIoP5Fz5MTvusYH2Nwkhdp7/92qAyOaW6Jh2rTk0acu+cafWJc7Dlvxa3jggQP0iz14/
-         kQWS/R5e3C1BkMBQlgY6lbLy0F9YDiQtobPfrAP6ck3pHLmuVxAUpJAie19SL+1sBGRB
-         w/8JvQyU9+fgyr37LEpVV8TLAEAWt3YmEzWGyrkoV7RDiJfqkoypMYpjDjl7hpX5ce7M
-         J+6g==
-X-Forwarded-Encrypted: i=1; AL+hErEM+dUi4up7jMeLWKqWlGLsCYfcrhmxnknZBA6IgffwhD6tZsUhteohW5FSpqEGXgz/cQ0RBlhCBkJiOec=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGmd0+/gpuNlfbmueUSb8RM5GQuWMaHaTNMBkFOj2qkY06PcR8D
-	T27klmc/s3UNTxcEhxeJrt0ayiasl/heWzX4j1kaQ6pzbHI8FAIxO2LF
-X-Gm-Gg: AZFdTZeiiht4/isdroNWY0XN4xmqih9Qdocn19+4f/+V08hqwNBwiKAfISVMSJpiZTT
-	4JuULAelMMo4ozMo1fL1bRyzAWhHeeBtP0AiOniXDj8wGRORzciESsfN+KnWU+LKogknzpISZyW
-	vgvNzWiHQPQwzyaJcr2PHan5Ysm4htXG+FLa63FR1cAGV1Rpde+CqOm6lyRDDfY2BH8N31JHnTz
-	cB5nTeDdPL8X3jE/odjADEg6WzG9xfi6vFLXmUsDnC+vzxhhnAxnKr7RSTA+jKjOEHmpit5pp5U
-	vsd6KFBtpQzaSsPEUyucfkPfSRa/JeCJICLH2W0/n61cqRrCOY+o/EJzX2DBZXkcysJ7DceZbDE
-	m5EkYCJC1uiJ25Omv5zPKFIMKwW7mixDV5IfRk65YQDZSJOsRO7afFRCUquIclz+c6lPShQfXWp
-	OMSRtWCj4g6kn+OHkCGYvuDfPHXMwQ9VQTxRCe5ORqf4JIToJUQ3RxeXYs5ch7JqxqW62mkFJBo
-	BhpcJM/jWFe7FtcMrr/HsiKmpPFVbecU+mrO4ZqrYLeXap+jvKpqznlQhi3pgUWIk7tIurg0NQX
-	9gJUjQYbg6RDx/y3AYtjuR+NVrm78ZseFbYnVSFyEsUs9vV0HX6SpAKitcQaVij+4BSyuIPMliF
-	3rK5TB6w=
-X-Received: by 2002:a05:7022:787:b0:1c9:38be:3d46 with SMTP id a92af1059eb24-1c9b6b6c442mr16058322c88.13.1798193702254;
-        Fri, 25 Dec 2026 02:15:02 -0800 (PST)
-Received: from vineet-kernel.. ([106.51.245.14])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm55592250c88.12.2026.12.25.02.14.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 02:15:01 -0800 (PST)
-From: Vineet Thakran <vineet789thakran@gmail.com>
-To: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Vineet Thakran <vineet789thakran@gmail.com>
-Subject: Re: [PATCH net 2/2] net/sched: sch_htb: reject quantum above INT_MAX
-Date: Fri, 25 Dec 2026 10:14:55 +0000
-Message-ID: <20261225101455.305685-1-vineet789thakran@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=G/aWuN4a
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798193708; bh=MGKMuzPxylz9xEhTsQTbHmry2m1RoxWGkbh+pt0N8EM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=G/aWuN4aNGT4uVADCEztXxXv1Hz8eWABFIeR1SWglFKEjOzLwascyH2Eh1Lk3Tvzm
+	 gBILNvgLhNCcM++WKggL6UdqqZGsOXkHVsoaNTwRe1KfaRtu4cQvxXT5zjgkJjENgh
+	 jLCq8c5sFYJzU6F8IwjNNq5dqfz+uNJJfKM8efJE=
+Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id 3C61A44A; Fri, 25 Dec 2026 18:15:06 +0800
+X-QQ-mid: xmsmtpt1798193706tkswi75n9
+Message-ID: <tencent_0D2C96F25E4DA0B8A862671353EE6DD22308@qq.com>
+X-QQ-XMAILINFO: NibnO81X6Pb5H8F+w/tE4AZf23v1hxXy17Wcd7sYFp+r9g3mWEUeIAJbYQGP79
+	 wBxolTnac7rvmq0PcJv0Whvb0l0HekynbiSghEAqMOivzrDO5KqqLRKTJ5h3qZT5AEYObJemRNp9
+	 4atqFUs1DE3OYtst9kxC8SSM8V9eg5iV/sNDPZPPxI8o4HQ9MoKL3JzLICZG4BD3Sf4Q9Id4tDq3
+	 8+MBEq9V/cdDOWfykasMJoekHj24+CWn2y14NX7luCRKUuk49wYBqR+oaI/IZ5nWYtb9jrki/EKE
+	 duYF7SekysYodBS8dr7xg9jFQ7KBkNVu9KSENRPtgdXzPDw+V5Bqrhy9xR/vMCd4NQ8FOHWzFmBU
+	 8O8rAT2NrC7t+bcvkOWstjNfDMBNg/BmdsqQQ2jISRfbFr/OJy0DsNjxyJr6LVIMIKXgskILOs9q
+	 R5HWT2ffKNwHnVXN7988DcPoApShXd57rh1+d0zacdzDDaKLrYbG5lz3nnUn95OAjzJvOLup4q1T
+	 r5/dUKwVHsBwYfzugwTdC6+MjfONdt38KLPU++F+v4Ps1t9N0ejzYuzYrHZjxx8aGSWit4TSZOzE
+	 W03vaLQJGjai7tPmlx8MT1WmOXLSDjr5DTRS9xJgUD76PoyYfSWLXwJPgCvPzLosXpPNGbRmItsT
+	 tn2mxAFLpXgxsZ/8y4Xy4vhLEqRU+ACrpZTyD+Rqety3iaC0Fyo08MInhjkw2MnHQUotx/+Gy7H8
+	 aT/XhVdJAMMrEpimyVHWluygf6v1LHj295MR7loUYOt56R8g0jkE3capiLFF+VPJ2Ax1sKUoB3as
+	 n8yR6IHUrvuVE0JbE74REBBPhH/sossva6Ht3KDmar3KT3pVNv/gDyJErjN50lz56teFnNC0J1sy
+	 s4VgzTVURtzMEudxw7jxWz9X+JqHcq22T64P2kVFM3vj6QiHDn5Tds4Dit1YzhoPaOqKpC1TI9Mi
+	 2rlmocgC/OJqonEQU1Px6VVeKNNXL08MNP1ed4UsEc3aKZh5WA2V1sJCK38Zhd7cdExFBsHczqh6
+	 GsGpp/0btT7tRvyA96XN4+iGveLCglcBoQw9Ir20jCYcKXkZiLIxOY6EzzzQeBw/wg5EnvszYkDm
+	 iXXahl
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+From: Shuai Liu <847807867@qq.com>
+To: slava@dubeyko.com
+Cc: linux-fsdevel@vger.kernel.org,
+	glaubitz@physik.fu-berlin.de,
+	frank.li@vivo.com,
+	syzbot+0bd31fddddb14dd36714@syzkaller.appspotmail.com,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] hfsplus: do not extend the allocation file from its own writeback
+Date: Fri, 25 Dec 2026 18:15:06 +0800
+X-OQ-MSGID: <20261225101506.727727-1-847807867@qq.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261220183654.419829-3-jbt24@mails.tsinghua.edu.cn>
-References: <20261220183654.419829-3-jbt24@mails.tsinghua.edu.cn>
+In-Reply-To: <3238e82cbd08a2c2020b966419368a9b79044fd1.camel@dubeyko.com>
+References: <3238e82cbd08a2c2020b966419368a9b79044fd1.camel@dubeyko.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,44 +85,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 20, 2026 at 06:36:55PM +0800, Baiting Jiang wrote:
-> htb_change_class() assigns the userspace __u32 hopt->quantum directly to
-> the signed int cl->quantum without an upper bound check, while the
-> auto-derived path (!hopt->quantum) clamps its result to [1000, 200000].
->
-> Any hopt->quantum > INT_MAX therefore becomes a negative int. When
-> deficit drops below zero in htb_dequeue_tree(), adding this negative
-> cl->quantum decreases deficit instead of increasing it, keeping deficit
-> negative and rotating the class after every packet. This inverts
-> borrowed-bandwidth sharing and causes tc class dumps to report negative
-> quantum values.
+Hi Slava,
 
-I reproduced this independently, same setup as my review of 1/2
-(linux-next 20261211, arm64 QEMU, no KASAN, unprivileged user and net
-namespace, dummy device), using your own reproducer with Q=4294967295
-against two sibling classes, plus a Q=10000/10000 control.
+Thanks a lot for the detailed review and for testing the patch with the
+reproducer and xfstests.
 
-Unpatched, class 1:2 (quantum set to Q) dumps as "quantum -1" and gets
-starved relative to its evenly-configured sibling, which is the
-inversion you describe:
+You are right, and my analysis was wrong: the reproducer never reaches
+hfsplus_lookup() with the crafted record, and there is no truncate().
+The real path goes through hfsplus_fill_super() -> hfsplus_iget() with
+the hidden directory CNID 6, and the i_size growth happens in
+hfsplus_rename_cat() via dst_dir->i_size++ during link().  Also, my
+hfsplus_get_block() hunk was written against the wrong base and does
+not match the current for-next code.
 
-                final-burst packets
-  1:2 (Q=2^32-1)        15
-  1:3 (Q=10000)        111
+I agree with your rework plan, and v2 is on its way:
 
-  control, both Q=10000:
-  1:2    65
-  1:3    60
+- Based on the HFS/HFS+ for-next tree (2c73838e66db).
+- Your hidden directory check in hfsplus_fill_super() and your CNID
+  checks in hfsplus_lookup() for both folder and file records, as you
+  suggested.
+- The commit message describes the real path (hidden directory with
+  CNID 6 at mount time, then link() growing i_size of the allocation
+  file), no AI analysis.
+- Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2").
+- The hfsplus_get_block() check is dropped from this patch; I will
+  decide separately whether it is worth sending as a hardening patch
+  on top of for-next.
 
-With this patch, "tc class add ... quantum 4294967295" fails outright
-with "Error: sch_htb: quantum exceeds INT_MAX", class 1:2 is never
-created, and the control case (both classes at Q=10000) behaves the
-same as on the unpatched kernel, so the fix does not change ordinary
-configurations.
+I verified it in QEMU: a stock for-next build hangs with the
+reproducer (delayed_sync_fs -> hfsplus_get_block() ->
+hfsplus_block_allocate() -> lock_page(), the same stack), and with v2
+the mount fails with "hfsplus: invalid hidden directory CNID 6" and
+the kernel runs the reproducer until timeout with no warnings and a
+clean poweroff.
 
-I have not tested a value just above INT_MAX (INT_MAX+1) specifically,
-only the Q=4294967295 case from your changelog, and I have not re-tested
-1/2 of this series together with this patch applied.
+Thanks,
+Shuai
 
-Reviewed-by: Vineet Thakran <vineet789thakran@gmail.com>
-Tested-by: Vineet Thakran <vineet789thakran@gmail.com>
