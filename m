@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798180893;
-	b=NXGKGaXgQUb00KqHBYpOQHTlItrw2YxHI5um4cRib8SJFbemkz76C/Q3ho2jh4ibuV0X
-	 WBquRPiVtLFwknKXvl6KtZSDaK4gNHcTx9ZgKPFBNvE2BWrAzxrWuoLYZjV7DBOdAT7av
-	 6qUjhGLrP4yBI4bNQXtnGcz5WpDA7GP0VAoGMnjTGUyArYCa99UPGtr0iOE8sPkovDF8s
-	 dPBF7fvlq7coEBVVJ1qqNkxBmAIFqpsY0dIK2TEqgX00v7BhIvzS/jFFs08HDf6aDaBAc
-	 LPPjTG+e4qAyCHUhr8YLYb5xBYAxwanWGPkiAh31HX62/gwJ6Qm1Kgm8sHOUm8zL3Hg==
+	b=cjHVosmo84ISm6udHHf703smkcfINX0wIDTZtHPGcY1UfcExS6Al5BOCzUlShVlF2esl
+	 zPHjPpBG4gSGpLZN6UyDi2Kistve11+TR5SCW7ymZyc0oHr4VwDbFz7pAslgSnlWP4gPZ
+	 0YV8xZis7phaymGdml6tC465/SncmpjDChwCsbFsnCVlbEu/ttxUAvZpe54pEQXtaiC85
+	 iLDe3+s1YCwZXHVkuXk80NIe84/WXrV9N7yHcqzlY++Ce/LTJFLc4O2woUMW10I7/z+yW
+	 XW5JAg2cUFpWAT851vy1ZkUVXEvytxuRY8BJdJb1dVM7gHUzPWBSgwBjvc6ig/pY+3Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798180893;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0zFxg2sGkfxnhjF50KwnXU18v3HVV1heSseTuX2cfTE=;
-	b=UmMxW+6I6YAfPnVHjUDCX86F3j1VsUcdRiaCmxo27m94L+fX1Z4d0qeYgftjwGEcnn7L
-	 ZI1DxmDR17aFKM79vqQ1TRKjbrVAroE1ON6GZyAzZzkRRB0epFdVxx+enimpxRjZRVspO
-	 qn/VtrZgiM2EjqlzAH5cYzyUQiN5NY9WEP5BPSZgCFgQ7Qlhe+3EofKtKllKDKVCNtcDV
-	 zqxdsnL8HP/fIwQ8BfQ+UmOYgGoBZEgMmcuwYT+TQnwDArD4mg5/cj/uMnUsjgILxDQ//
-	 V/jvOk7bwtxna0GcTzbR3+7kfRZQGFhlvBoLaFC7WVU8uzcLkoLlJ9J/tR6BxIx6myg==
+	bh=j1smQjBqg719oY1dwqPFdZQTC86A73+dXF/ogOP6kUQ=;
+	b=ZnmBNkljFTPhH9RLULIFua3yWFsCPM6XBNjwaWPhiL5fncUkooBkGBarW12MoUwH6tk1
+	 km8myXihtfk2efSeVVOGBAZaCdkFTG3TuIvCYb759Yyj+CHWj7yLc6yDhEuMMOL+3p/p1
+	 bPbzZRgY+ubNV6rw8wFS6IGDJ6KUMxWjQvyiz9S3KPyreZbdXX2zFrZjkuQzXXyjw+XI7
+	 52yUnPvGHpMDPU7B/6yxY42gRJOSUHFOs4L+3lvVtd6i9sF56FULEUYH66WDq5Dns4vCz
+	 5fjYu77T3lNSNeZ7W5kWQipZ0Dxp3GMUzDiQZV5m1vDMXfz8vKao6EptIdQz9RmGXcg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fy1SFRuP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fF9h0EKy;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20831606A324
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 06:41:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5354C606A329
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 06:41:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fy1SFRuP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fF9h0EKy
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798180892;
-	b=ioVqndb0WjqURkwFxkgv2lddNZe8/fmdocCCE88CwHomu/rsCn1FTmcH0hxiBcKcQUPj
-	 AFCvYeBzHX5FIKVoBd4O1x3qojODQiVJyg+J5P71VR2tTLO0Yeb0lUBbVIT9TvK3pF2Br
-	 7O4zgLQVZEILc9kVtXpsDgrfKTlyfRN06Jh6dlvbqhxApqMzoyegEKjDqUgBJtv5mJs2B
-	 t75ba/ZqG0Ig353sL+sG1CXV5e+gdPweZg1gjHafCUZ1VQV/MknAXyFxFEtu4hhqUy4lL
-	 f60CnG/5uyrc8CScThP8PgDVfHAcPGh/p7Ct8IgVIuAdei1dCmF0+g4lJFOoXrBgPJQ==
+	t=1798180893;
+	b=kIoegXfUCkLH0jPUjQjzQRKsWheqCczw6uoT+PFWj61oXT95CmnkvQvVWjfQrRFc5uyI
+	 SceZ7+Q42RLj5NPqKgxeisSNU5vja7ngppBur9dQ0tn5CdSD9YMlOp4XLs/LNOINIi1dd
+	 Oe8prXkuIXp6KEBc7RCb3sweBobyxDdT4ERWNG8rk0++9+VR0DO2+zp4C5uBkN/GCwDLs
+	 S43zB8mRhj9lnjczkpJKrxgh4GY7rQRi5nt1JN1p3TGucJpNG5Gk6qI093dAPJyY/V0WU
+	 5mkFU7lDZVMH4xVUhaONZnAApcX/ExnqXvbISG3HKsFCBAQOWtLJE4gk5Vj5E5ybUbg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798180892;
+	c=relaxed/relaxed; t=1798180893;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0zFxg2sGkfxnhjF50KwnXU18v3HVV1heSseTuX2cfTE=;
-	b=rMi6XR0m0DFYsWpTaPliF/R7xKnQshFlKXt3pcstrsTrNNN2NnZLW6oE37FLY9uapiJK
-	 Ri7XlsKXHOQdaZG+BruzLTbjGr7QN0ain4OJQxXJtW3ts6rABSFvtydKSNHEwqBBo0X/0
-	 Pg7CQm5tjmsNCNB++4MiENZqCQGzooIh5tnoozuQd9l6tQTmtpd4XBMpbmaAWkqjRgVg2
-	 74JYJ+dJ+0qxOmEFalBFEzNAsLVvDJS3v7KFkX5X2lZL1mzOvyjUXYPhxQiiLtrKSoQIx
-	 sUWsNRXIateNjlBTKNtnb5VYucrR1M3JXUFoOwy7EmFMkmvElqvENoWpjPMF5zGby1Q==
+	bh=j1smQjBqg719oY1dwqPFdZQTC86A73+dXF/ogOP6kUQ=;
+	b=Sv86TormEwNjnGtRI7q0q//xP7lzB6ba51wPpj+1leGCD7I5bmHkQcTpUE8VeZ2eiIVA
+	 43NvP/gL8ANe1w140Hw1Eg3SI0PLbL3znycVB29NdFJDNJXrKiFQKxVLu6U5SZeY4pCmd
+	 mPoMfMBnYmlF5UaS10lvYRQFFvInHVftw6CC8zOwf12+/g9InsU2H3htQg2zed31aWK0P
+	 fw9vxJL3SznDD96kG/Dr96kqK/LtHIoOGVjyD2eiAlrRvzJ9hn0EznTMc+urErKdjxOiC
+	 rz2G3Y3aFoFoEx/m3kSXb75brdfl4LPqmIuxgiqkovznE/aPDfpje8gX9pGzjLuNt/w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E905B1F000DB;
-	Fri, 25 Dec 2026 06:41:31 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 32CC21F000DC;
+	Fri, 25 Dec 2026 06:41:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798180892;
-	bh=0zFxg2sGkfxnhjF50KwnXU18v3HVV1heSseTuX2cfTE=;
+	s=k20260515; t=1798180893;
+	bh=j1smQjBqg719oY1dwqPFdZQTC86A73+dXF/ogOP6kUQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fy1SFRuPL2/By66m8OxTF1n72pbiGFaNb4FkZdDTfX6WSWx78O29gKP0i0s9Lj9fl
-	 C/qRzFU92gEQXScdt5vzzwb2apVM1ZgHkV4PYBPkmwNp4CjdxD2FglOLrE5SLyoTFZ
-	 G8zI5l3136/XC57px5kkNB+7IeHTVqDZM2mNFSqmnM/jsZwEoKH6geYpvg24lHN4TN
-	 46wdjUsj2tYRAHFHXOATDCSJ4PN4kIBF0leKnd7bIq/sxW/tyLI+UA2s6D/G5HS85G
-	 uj62ONu9WdadiFS8uarmxcj+P/9Aq0mlCltbgMyqVuH25zKuCthNQh49fMW9AFcHM5
-	 xekRpxlA+3/6Q==
+	b=fF9h0EKyVEbu9Z0UEq6YR0f8PDGVbafbNMxidImBOmtbIxDOGg3QRJxhpjj40fX/X
+	 9L7QZ1cNzE9jxCqR4aVuZjKJp7xv1jSTjYSfe6MnAsrhzJb0NMOVkmdxLs0pBomSBS
+	 iFsGC02PSgQkodHg+saFKoTSgwWdaBND9HA8fDTJYruKHJJnj0csBoRUSqaW5xXMdM
+	 03Vo2qcB45IQA0M08mYsIfRIVEPKyhQwE21d7RMxZG78tQ/ZpVVvVsqj427XeBJzuY
+	 h2+mRAHW9DOtnN25WemGryVl0six/jb/bmZngC07rdXkmesI3U2WEEPRiodkUgM6tt
+	 5lGr40z11vSqQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 735D55786E;
+	by lkml.kernel.org (Postfix) with ESMTP id B0F8A57875;
 	Fri, 25 Dec 2026 06:41:31 +0000 (UTC)
 From: moongomon via B4 Relay <devnull+moongomon.proton.me@kernel.org>
-Date: Thu, 24 Dec 2026 22:41:29 -0800
-Subject: [PATCH RFC 1/5] tools/accounting/delaytop: rank tasks beyond the
- first 1000
+Date: Thu, 24 Dec 2026 22:41:30 -0800
+Subject: [PATCH RFC 2/5] tools/accounting/delaytop: check for quit while
+ scanning /proc
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,18 +84,18 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-delaytop-full-scan-v1-1-382b64f85d05@proton.me>
+Message-Id: <20261224-delaytop-full-scan-v1-2-382b64f85d05@proton.me>
 References: <20261224-delaytop-full-scan-v1-0-382b64f85d05@proton.me>
 In-Reply-To: <20261224-delaytop-full-scan-v1-0-382b64f85d05@proton.me>
 To: Andrew Morton <akpm@linux-foundation.org>, 
  Wang Yaxin <wang.yaxin@zte.com.cn>, Fan Yu <fan.yu9@zte.com.cn>
 Cc: linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798180889; l=4823;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798180889; l=7456;
  i=moongomon@proton.me; s=moongomon; h=from:subject:message-id;
- bh=VDgT3sbQ5grZhAAUhofcf5lCCx5+WKr824i6qV+H6+U=;
- b=nEwguDHM/l6rAKQWEIPUYuEN9dHGiiEHIt0k8IHo9OKAR+WtU6Vw5Ox/Jes1mENSWLDGBW/uF
- R0krSKelkq0Ce4b1kf0lFj8VL0qz2xl0XJh8SulciI0RBsir5mJUFE2
+ bh=nmgVuVhFEIXPd6wif+DODpKGTN0NTjU4i8qAzqt5508=;
+ b=HGLVyZtQohj2FbkLNc5ZtUUisYdU09ifANqys+/M6Zv6v36XRmacbVragL4/RiPZ+QvwINxkc
+ g1WPYAhxVJMCSFaQk4pniEHJA0nZUkn3EeWcIKoMUF6ADaFho1nKYtC
 X-Developer-Key: i=moongomon@proton.me; a=ed25519;
  pk=i7+pRzIcoe7nyAa7gS+ISDSXTIMydkvbEziZ7A9ZhlY=
 X-Endpoint-Received: by B4 Relay for moongomon@proton.me/moongomon with
@@ -106,142 +106,243 @@ Content-Transfer-Encoding: 7bit
 
 From: moongomon <moongomon@proton.me>
 
-delaytop stops reading /proc once it collects 1000 tasks. This can
-hide the task with the highest delay even when only one row was
-requested.
+Scanning all visible processes can leave delaytop busy for a long
+time after the user presses q. In a single-vCPU QEMU TCG guest with
+5000 sleepers, a quit key queued at the first taskstats request
+waited for 5052 queries and one frame of output.
 
-In a single-vCPU Linux 6.17 guest with delay accounting enabled,
-a task started after 2600 sleepers was kept runnable but off the
-CPU for 350 ms. Querying it with delaytop -t cpu -p PID -o showed
-a peak of 355.07 ms. Yet delaytop -t cpu -P 20 -o omitted that PID
-and listed a peak of just 3.92 ms in the last row.
+Poll terminal input with a zero timeout every 128 PIDs until the first
+key is pending. Count candidates before reading comm so that failed
+lookups cannot postpone polling. This adds one select() per 128
+candidates and avoids tying input checks to the display limit.
 
-Keep the 1000-row display cap and scan /proc to the end. Allocate
-space for twice the requested number of rows (N) once at startup.
-When the buffer fills and another candidate arrives, sort it and
-keep the top N. Each discarded task already has N tasks ranked at
-least as high under the same comparator. Reuse the final sort for
-the remaining entries. A single-PID query needs just one entry.
+On q or Q outside the sort menu, close /proc and discard the
+unfinished frame. Defer other keys until after displaying the
+complete results. This keeps the comparison rule fixed for the
+whole scan and lets q select IRQ in the default sort menu.
 
-With the default N of 20 the array takes 14400 bytes on x86-64.
-At N=1000 it takes 720000 bytes. Large systems also incur more
-taskstats requests, which can delay refreshes and interactive input.
+Skip in-scan polling on non-terminal input, single PID queries,
+one-shot output and the last requested iteration. A pending key or
+a blocking operation can still delay a subsequent quit.
 
-The missing task ranked first with -P 1, 20 and 1000 on both Linux
-6.17 and 7.0 guests. Synthetic tests matched a full sort for every
-supported display limit, including ties and failed queries.
+With a pseudo-terminal and the same guest workload, the median
+time from queuing a quit key to exit fell from 1228 ms to 28 ms
+over five trials per build. The interrupted runs issued 127 queries,
+printed no partial ranking and restored the terminal flags.
 
-OpenAI Codex helped identify and reproduce the issue, compare
-algorithms, write and review the fix, run the tests and prepare
-this message.
+OpenAI Codex helped measure the cost of full scans, implement and
+test this change, review input handling and draft this message.
 
-Fixes: 01bda05819b8 ("tools/accounting/delaytop: add delaytop to record top-n task delay")
 Signed-off-by: moongomon <moongomon@proton.me>
 ---
- tools/accounting/delaytop.c | 33 ++++++++++++++++++++++++++-------
- 1 file changed, 26 insertions(+), 7 deletions(-)
+ tools/accounting/delaytop.c | 77 +++++++++++++++++++++++++++------------------
+ 1 file changed, 47 insertions(+), 30 deletions(-)
 
 diff --git a/tools/accounting/delaytop.c b/tools/accounting/delaytop.c
-index c3ef1e30..883cf8a9 100644
+index 883cf8a9..b51da0be 100644
 --- a/tools/accounting/delaytop.c
 +++ b/tools/accounting/delaytop.c
-@@ -59,7 +59,7 @@
- 
+@@ -60,6 +60,7 @@
  #define TASK_COMM_LEN	16
  #define MAX_MSG_SIZE	1024
--#define MAX_TASKS		1000
-+#define MAX_DISPLAY_TASKS	1000
+ #define MAX_DISPLAY_TASKS	1000
++#define PIDS_PER_POLL	128
  #define MAX_BUF_LEN		256
  #define SET_TASK_STAT(task_count, field) tasks[task_count].field = stats.field
  #define BOOL_FPRINT(stream, fmt, ...) \
-@@ -188,7 +188,8 @@ struct config {
- /* Global variables */
- static struct config cfg;
- static struct psi_stats psi;
--static struct task_info tasks[MAX_TASKS];
-+static struct task_info *tasks;
-+static int task_capacity;
+@@ -191,7 +192,6 @@ static struct psi_stats psi;
+ static struct task_info *tasks;
+ static int task_capacity;
  static int task_count;
- static int running = 1;
+-static int running = 1;
  static struct container_stats container_stats;
-@@ -371,10 +372,10 @@ static void parse_args(int argc, char **argv)
- 				fprintf(stderr, "Error: processes must be >= 1.\n");
- 				exit(1);
- 			}
--			if (cfg.max_processes > MAX_TASKS) {
-+			if (cfg.max_processes > MAX_DISPLAY_TASKS) {
- 				fprintf(stderr, "Warning: processes capped to %d.\n",
--					MAX_TASKS);
--				cfg.max_processes = MAX_TASKS;
-+					MAX_DISPLAY_TASKS);
-+				cfg.max_processes = MAX_DISPLAY_TASKS;
- 			}
- 			break;
- 		case 'C':
-@@ -752,7 +753,7 @@ static void fetch_and_fill_task_info(int pid, const char *comm)
- 					if (payload_len > sizeof(stats))
- 						payload_len = sizeof(stats);
- 					memcpy(&stats, NLA_DATA(nested), payload_len);
--					if (task_count < MAX_TASKS) {
-+					if (task_count < task_capacity) {
- 						tasks[task_count].pid = pid;
- 						tasks[task_count].tgid = pid;
- 						strncpy(tasks[task_count].command, comm,
-@@ -806,6 +807,8 @@ static void fetch_and_fill_task_info(int pid, const char *comm)
- 	return;
+ static const struct field_desc sort_fields[] = {
+ 	SORT_FIELD(cpu,		c,	MODE_DEFAULT | MODE_TYPE),
+@@ -808,9 +808,18 @@ static void fetch_and_fill_task_info(int pid, const char *comm)
  }
  
-+static void sort_tasks(void);
-+
- static void get_task_delays(void)
+ static void sort_tasks(void);
++static char check_for_keypress(int timeout);
+ 
+-static void get_task_delays(void)
++static bool quit_requested(char key)
  {
++	/* The sort menu consumes the next key, including 'q' and 'Q'. */
++	return !sort_selected && (key == 'q' || key == 'Q');
++}
++
++static char get_task_delays(bool poll_keys)
++{
++	unsigned int scanned = 0;
++	char key = 0;
  	char comm[TASK_COMM_LEN];
-@@ -826,7 +829,7 @@ static void get_task_delays(void)
- 		return;
+ 	struct dirent *entry;
+ 	DIR *dir;
+@@ -820,13 +829,13 @@ static void get_task_delays(void)
+ 	if (cfg.monitor_pid > 0) {
+ 		if (read_comm(cfg.monitor_pid, comm, sizeof(comm)) == 0)
+ 			fetch_and_fill_task_info(cfg.monitor_pid, comm);
+-		return;
++		return 0;
  	}
  
--	while ((entry = readdir(dir)) != NULL && task_count < MAX_TASKS) {
-+	while ((entry = readdir(dir)) != NULL) {
- 		if (!isdigit(entry->d_name[0]))
- 			continue;
+ 	dir = opendir("/proc");
+ 	if (!dir) {
+ 		fprintf(stderr, "Error opening /proc directory\n");
+-		return;
++		return 0;
+ 	}
+ 
+ 	while ((entry = readdir(dir)) != NULL) {
+@@ -835,6 +844,14 @@ static void get_task_delays(void)
  		pid = atoi(entry->d_name);
-@@ -834,6 +837,12 @@ static void get_task_delays(void)
- 			continue;
- 		if (read_comm(pid, comm, sizeof(comm)) != 0)
+ 		if (pid == 0)
  			continue;
 +
-+		/* Keep the best N tasks seen so far and reuse the rest. */
-+		if (task_count == task_capacity) {
-+			sort_tasks();
-+			task_count = cfg.max_processes;
++		/* Defer sort and mode changes until this ranking is complete. */
++		if (poll_keys && !key && ++scanned % PIDS_PER_POLL == 0) {
++			key = check_for_keypress(0);
++			if (quit_requested(key))
++				break;
 +		}
++
+ 		if (read_comm(pid, comm, sizeof(comm)) != 0)
+ 			continue;
+ 
+@@ -846,6 +863,7 @@ static void get_task_delays(void)
  		fetch_and_fill_task_info(pid, comm);
  	}
  	closedir(dir);
-@@ -1300,6 +1309,15 @@ int main(int argc, char **argv)
- 		exit(1);
++	return key;
+ }
+ 
+ static void field_delay_max_and_ts(const struct task_info *task,
+@@ -1213,21 +1231,20 @@ static void display_results(int psi_ret)
+ 		perror("Error writing to output");
+ }
+ 
+-/* Check for keyboard input with timeout based on cfg.delay */
+-static char check_for_keypress(void)
++/* Check for keyboard input with a timeout in seconds. */
++static char check_for_keypress(int timeout)
+ {
+-	struct timeval tv = {cfg.delay, 0};
++	struct timeval tv = {timeout, 0};
+ 	fd_set readfds;
+-	char ch = 0;
++	char ch;
++	int r;
+ 
+ 	FD_ZERO(&readfds);
+ 	FD_SET(STDIN_FILENO, &readfds);
+-	int r = select(STDIN_FILENO + 1, &readfds, NULL, NULL, &tv);
++	r = select(STDIN_FILENO + 1, &readfds, NULL, NULL, &tv);
+ 
+-	if (r > 0 && FD_ISSET(STDIN_FILENO, &readfds)) {
+-		read(STDIN_FILENO, &ch, 1);
++	if (r > 0 && read(STDIN_FILENO, &ch, 1) == 1)
+ 		return ch;
+-	}
+ 
+ 	return 0;
+ }
+@@ -1242,8 +1259,8 @@ static void toggle_display_mode(void)
+ 	cfg.display_mode = modes[cur_index];
+ }
+ 
+-/* Handle keyboard input: sorting selection, mode toggle, or quit */
+-static void handle_keypress(char ch, int *running)
++/* Apply a sort selection or mode change between scans. */
++static void handle_keypress(char ch)
+ {
+ 	const struct field_desc *field;
+ 
+@@ -1254,7 +1271,7 @@ static void handle_keypress(char ch, int *running)
+ 			cfg.sort_field = field;
+ 
+ 		sort_selected = 0;
+-	/* Handle mode changes or quit */
++	/* Handle mode changes */
+ 	} else {
+ 		switch (ch) {
+ 		case 'o':
+@@ -1273,10 +1290,6 @@ static void handle_keypress(char ch, int *running)
+ 				}
+ 			}
+ 			break;
+-		case 'q':
+-		case 'Q':
+-			*running = 0;
+-			break;
+ 		default:
+ 			break;
+ 		}
+@@ -1287,12 +1300,14 @@ static void handle_keypress(char ch, int *running)
+ int main(int argc, char **argv)
+ {
+ 	const struct field_desc *field;
+-	int iterations = 0;
++	int remaining;
+ 	int psi_ret = 0;
++	bool interactive;
+ 	char keypress;
+ 
+ 	/* Parse command line arguments */
+ 	parse_args(argc, argv);
++	remaining = cfg.output_one_time ? 1 : cfg.iterations;
+ 
+ 	/* Setup netlink socket */
+ 	nl_sd = create_nl_socket();
+@@ -1319,10 +1334,11 @@ int main(int argc, char **argv)
  	}
  
-+	/* Allow another batch of N tasks after keeping the best N. */
-+	task_capacity = cfg.monitor_pid ? 1 : 2 * cfg.max_processes;
-+	tasks = calloc(task_capacity, sizeof(*tasks));
-+	if (!tasks) {
-+		perror("Failed to allocate task buffer");
-+		close(nl_sd);
-+		return 1;
-+	}
-+
  	/* Set terminal to non-canonical mode for interaction */
++	interactive = isatty(STDIN_FILENO);
  	enable_raw_mode();
  
-@@ -1351,6 +1369,7 @@ int main(int argc, char **argv)
+ 	/* Main loop */
+-	while (running) {
++	while (1) {
+ 		/* Auto-switch sort field when not matching display mode */
+ 		if (!(cfg.sort_field->supported_modes & cfg.display_mode)) {
+ 			for (field = sort_fields; field->name != NULL; field++) {
+@@ -1342,7 +1358,9 @@ int main(int argc, char **argv)
+ 			get_container_stats();
  
- 	/* Cleanup */
- 	close(nl_sd);
-+	free(tasks);
- 	if (cfg.container_path)
- 		free(cfg.container_path);
+ 		/* Get task delays */
+-		get_task_delays();
++		keypress = get_task_delays(interactive && remaining != 1);
++		if (quit_requested(keypress))
++			break;
  
+ 		/* Sort tasks */
+ 		sort_tasks();
+@@ -1350,18 +1368,17 @@ int main(int argc, char **argv)
+ 		/* Display results to stdout or log file */
+ 		display_results(psi_ret);
+ 
+-		/* Check for iterations */
+-		if (cfg.iterations > 0 && ++iterations >= cfg.iterations)
+-			break;
+-
+-		/* Exit if output_one_time is set */
+-		if (cfg.output_one_time)
++		/* A zero iteration count means continuous updates. */
++		if (remaining > 0 && --remaining == 0)
+ 			break;
+ 
+ 		/* Keypress for interactive usage */
+-		keypress = check_for_keypress();
++		if (!keypress)
++			keypress = check_for_keypress(cfg.delay);
++		if (quit_requested(keypress))
++			break;
+ 		if (keypress)
+-			handle_keypress(keypress, &running);
++			handle_keypress(keypress);
+ 	}
+ 
+ 	/* Restore terminal mode */
 
 -- 
 2.43.0
