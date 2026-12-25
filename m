@@ -1,56 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=118.184.176.68
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798175702;
-	b=kZeXfMeQemj6V80qpJQg44WvcFWJSWqfzM86/jGa4ONZixBdbC/wq3ZzHsGMOgzUNVhb
-	 REspgvp7RHOH8XhfnGhHVtjRtCi5B4r2Y3/300gpgmznpd4+xOgIQhlg/1YYcgLbZlo0v
-	 wcIIuaq+fI3ENL0s6NhanmZj+N+14QhFOyn2puwT9v77CMvUl0iyZ+5/GhYccBYEPvQ6b
-	 LC2DzM6dM/zTd+4UqEUR3jw0OYfDOcPiokC8Yc12ZesRBn0NatnnvSrCiPd0ur0jwyCWo
-	 FlbMmCIyy9i65d4O/C5YZGjhEVo8fhY1UE/DfVf6+PZ20rU4XYFOWrqaAPR1ijhVS9Q==
+	t=1798175794;
+	b=v9a9arDGPO5kfM9SQ8AYDub6tpnjhjkaHxXqZm5DkMnfnMwULn2eYX5mEDcyTc82iAZD
+	 OEdkd8uHk0xDz1uLFlR5wh7ovnSgHMZwbduiiIlIIdY31j/qno1x+rXhegiTeSKFH+woz
+	 oGblwMKiGjlg5PPLg5LRyeSl3rwbTlDP9GSfwkcIhGhPf6w0DDG3XkY2rax5/NSxWDdgt
+	 ospW6zyuA3ympPm/4K0z3vzahICLiwiHcdsH5yrBjoAuJRHWIP6czCl0cf1LiNXvjj8os
+	 jtyW5bx46p7mbZl1jOXeTZTYoEjibdYgm5Kb4an6KKikQVK6Uk+es9vBksSsnMx5sDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798175702;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=bWDOn81t6WdP/HAqZHOq5eoxvAwZoGsdajd3kyLvt4o=;
-	b=wmeGyFms+rOFxsHBkN9Os1NBuz4jieYXAt1gSkhHpON23ef63/sdGfqpPcSXlt5hzxHI
-	 XnT2whysgU6+AwDEw2R44YQXeKbaAz+oj8ubGP5nkAeFbUMS0GSA1GZ5JLWQ9ZZa8w7Y2
-	 2ifGhcgbCxX0ILy8I4IUbXqRNzJhwLFdcGOrqXTr/cgu9fgEEu0tCc9+qH/ZSc5W0vHD9
-	 RSmxmbqvZez3gS7XBFzv3HcCgDz+OCKw8LEK04zoVcnqxiRLp60INR7UCKv6nX/65dCNi
-	 +oNkhkkuULHfP3N+1gLMLQix73DmjSDPj//ZcFvZ+EWOTwymvAHoKgxG0uIPOOQCkbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798175794;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=vESoz7PrVFNBVouDGEBa5mb1sXtu4lcBW4o/FoicxEU=;
+	b=go7/L1C9qXx8kuTtudOWgBRjd738JQvPLQAEUobg+IG/TX9UxKINwOwf7dpTt+11rwNs
+	 1Ka5b5p8RlUE4eC7o5bpwbdShBdkLu+AzbpbWGJ2KDVPtB8D9hE8GAdwzC32x+cH+YUG+
+	 yUywS3Ob6RCzMWYcvK28qngrL66Ma+YMdkfV7kKk8+CYCDcEuGx3G2piSARsBLbor4jQB
+	 MERVJT8Jp9UM9aWv6aHByjdq0C5utD0CXfSOE5ozWMy4KoTK1xkN8wUxNaoAFf0rutFxt
+	 EsRAqjTJeJ+4MYKMPdPH+fIloT47NG99FJ2Bs9kgQJJBsD5LyP3Ot/UAQQTEilBIS0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Oe9RXyJJ;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 340B5606A31A;
-	Fri, 25 Dec 2026 05:15:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 340B5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=none header.from=pubyun.com;
+	spf=pass smtp.mailfrom=pubyun.com;
+	dkim=pass header.d=pubyun.com header.i=@pubyun.com header.a=rsa-sha256 header.s=mta header.b=BaERUSJ9;
+	arc=none smtp.remote-ip=118.184.176.68
+Received: from mta.pubyun.com (mta.pubyun.com [118.184.176.68])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E4424606A31A;
+	Fri, 25 Dec 2026 05:16:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4424606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pubyun.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pubyun.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Oe9RXyJJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=bWDOn81t6WdP/HAqZHOq5eoxvAwZoGsdajd3kyLvt4o=;
-	b=Oe9RXyJJPHcx8zcS4+sJwVsOEtx5hzsX0C3iLgFxfPQhcN3hYhX1hO/hHPaETp
-	lMn6BqPuS5GLQX4BGdEvVfg+FAXeOke7ewXjGb3WHm8jkgXXsKyz+PI4ZUykq2jU
-	fFaVDID37AKa3ZKqALw81n0JEAkXpXeSXnq2jOATRg2Ek=
-Received: from [127.0.1.1] (unknown [114.214.189.190])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgDnaD3T+y1rZzOaAQ--.239S2;
-	Fri, 25 Dec 2026 13:14:59 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: linux-pm@vger.kernel.org
-Cc: Sebastian Reichel <sre@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>,
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Fenglin Wu <fenglin.wu@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=pubyun.com header.i=@pubyun.com header.a=rsa-sha256 header.s=mta header.b=BaERUSJ9
+Received: from mta2.pubyun.com (localhost.localdomain [127.0.0.1])
+	by mta.pubyun.com (Proxmox) with ESMTP id 461CD30ADB30;
+	Fri, 25 Dec 2026 13:16:31 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pubyun.com; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:from:from:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=mta; bh=vESoz7PrVFNBVouDGEBa5
+	mb1sXtu4lcBW4o/FoicxEU=; b=BaERUSJ9/d83BNoOF4vgNYMi3EoZdRORju3k8
+	2n3N05nPx8pYpXzc7xQAIvBHPVL+Idqldhl/3OjR5p8CQuikk8Q6K6eryWbbAYX4
+	mqn9NKIqUmWLfhJJRA2+GqmPZfk0zfym0evv7e3GEIevuIfBqUlfqcjdX/D3EgB/
+	LK5AH1413i6bs/KKuiyw8zOx1mwp6jR7OivScQMUwrQ6j2WR1tlLgLct6LHobiec
+	mFau0HuLdpF/NPZUYrCcqx5+nsEpayoiBe/fTbynGpaZBqrbSOGihtmQnINjofhg
+	9kLbSR9x++6EbCDmhtKj+BaigIjbKmghxWqkleOV3lIHQWgKg==
+Received: from pubyun.com (service.pubyun.com [118.184.176.3])
+	by mta.pubyun.com (Proxmox) with ESMTP id 217F430ADB47;
+	Fri, 25 Dec 2026 13:16:31 +0800 (CST)
+From: Peng Yong <ppyy@pubyun.com>
+To: Xiubo Li <xiubo.li@clyso.com>, Daolong Zhang <dlzhangak@isoftstone.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
+ Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Subject:
- Re: [PATCH v3] power: supply: qcom_battmgr: do not report power_now on SM8750
-Date: Fri, 25 Dec 2026 13:14:59 +0800
-Message-ID: <179817569943.2904152.7736250069150290642@mail.ustc.edu.cn>
-In-Reply-To: <20261129091917.1324744-1-xiaqinghuan@mail.ustc.edu.cn>
+Subject: Re: [PATCH v2] ceph: refresh stale truncate_seq during writeback
+ after concurrent truncate
+Date: Fri, 25 Dec 2026 13:16:31 +0800
+Message-ID:
+ <179817579107.1228429.5662525755641584246.ceph-p3v2-followup@pubyun.com>
+In-Reply-To: <9337ec69-6dea-41c1-9a0d-13749c3e3c77@clyso.com>
+References: <1798162363.6B2DC7B9.001.4jwSsP1wgTz3CNs@fangwg01>
+ <9337ec69-6dea-41c1-9a0d-13749c3e3c77@clyso.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -62,46 +70,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:3pYKCgDnaD3T+y1rZzOaAQ--.239S2
-X-Coremail-Antispam: 1UD129KBjvdXoWrZw4xXFWfWFW3Ar17WryDKFg_yoWktrXEkr
-	Wqka97Gw4UJr9avr1fCFZruFZ7Gay0yr15JryUWr12yryUAan7WFZYyw1xXrWfGrWayr9F
-	k3WfXrWxuas7ZjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUbx8YjsxI4VW3JwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
-	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
-	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0
-	cI8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2z2
-	80aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAK
-	zVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Jr0_Gr1lOx
-	8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxkF7I0En4kS14v26r126r1DMxkIecxE
-	wVAFwVW8WwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F4
-	0E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1l
-	IxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxV
-	AFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j
-	6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jeeH
-	DUUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARELB2ssWadj6QBIsn
 
-A second and last ping on this one before I drop it -- v3 was posted on
-29 November, and the last reply from anyone else was Konrad's on 23 October.
+On Fri, 25 Dec 2026 05:25:09 +0100, Xiubo Li wrote:
+> Thanks for the v2. It fixes the case in the changelog, but refreshing in
+> place causes two new data corruptions, one with snapshots and one with a
+> truncate from another client.
+[...]
+> So while i_truncate_pending is set, the old seq is the right one for the
+> head. When the refresh is needed, I think it is better to pick the
+> context again with get_oldest_context(), as a new pass does.
 
-Nothing functional has changed since v3.  I re-checked it against master
-(8e6c3adc) on 24 December: the patch still applies there, and qcom_battmgr
-still publishes POWER_SUPPLY_PROP_POWER_NOW unconditionally, so SM8750
-userspace still sees a power_now that the charger manager cannot interpret.
-Since v3, for-next and linux-next gained the taoyao variant in the same
-enum, so I refreshed v3 into a v4 rebased on for-next (context and line
-numbers only; the added and removed lines are identical, and the commit
-message is trimmed to three paragraphs with the same facts).
+Hi Xiubo, Daolong,
 
-Fenglin's reply on 19 October was that SM8750 supports the property by
-default and OEMs may customise it.  Whether gating the property on the
-platform is the accepted shape is still unanswered; my question about the
-conservative form on 23 and 28 October got no reply.  I am happy to rework
-it if that is the preferred direction -- even a one-line "not this way" is
-useful.
+Thanks for catching both issues -- my earlier note on v2 was too hasty
+and missed the snapshot takeover and remote shrink+extend cases.  Using
+goto retry to re-pick the context via get_oldest_context() is much cleaner
+and also covers the existing snapshot tail-loss case.
 
-(AI-assisted; I reviewed the patch, built it, and ran it on the hardware.)
+While walking through the incremental diff, a few edge cases stood out
+that may be worth checking before/for v3 (untested on a live cluster so
+far):
 
-Thanks,
-Qianhui
+1) Stacked truncates while i_truncate_pending is true
+
+Checking `!ci->i_truncate_pending` cannot distinguish whether
+ceph_wbc->truncate_seq is from just before the currently pending truncate,
+or from an earlier epoch whose vmtruncate already completed.  For example
+(4M object size, single client):
+
+  - A WB_SYNC_NONE pass pauses before scanning [4M, 8M) with
+    ceph_wbc.truncate_seq = 1.
+  - ftruncate(4M + 64K) finishes (i_truncate_seq = 2, vmtruncate done,
+    i_truncate_pending = false; object1 on OSD has oi.truncate_seq = 2,
+    oi.size = 64K).
+  - Buffered append dirties [4M + 64K, 8M) (epoch 2).
+  - ftruncate(6M) starts (i_truncate_seq = 3, i_truncate_pending = true;
+    truncate_pagecache(6M) runs on >= 6M without locking [4M + 64K, 6M)).
+  - The paused pass resumes on [4M + 64K, 6M): because i_truncate_pending
+    is true and snapc == ci->i_head_snapc, stale is false, so the
+    surviving [4M + 64K, 6M) data is submitted with truncate_seq = 1.
+    If TRIMTRUNC(seq=3) has not reached object1 yet, PrimaryLogPG sees
+    oi.truncate_seq (2) > 1 and clamps the write to oi.size (64K).
+
+One possible direction is to track the last vmtruncate-completed pair
+(i_truncate_done_seq / i_truncate_done_size), synced in
+ceph_fill_file_size() when !i_truncate_pending and advanced when
+__ceph_do_pending_vmtruncate() finishes (verifying seq/size unchanged),
+have get_oldest_context() use it for head_snapc (which also protects a
+new pass started from ceph_inode_work() while i_truncate_pending is true
+in scenario 2), and check `ci->i_truncate_done_seq != ceph_wbc->truncate_seq`
+in the slow path under i_ceph_lock.
+
+2) Cyclic writeback losing should_loop on stale retry
+
+ceph_define_writeback_range() unconditionally resets
+`ceph_wbc->should_loop = false`.  When wbc->range_cyclic is true and
+start_index > 0, a stale retry that re-picks the same head_snapc
+(snapc == last_snapc) skips the head_snapc range-init branch and drops
+should_loop, skipping the [0, start_index - 1] wrap-around.
+
+3) Ranged writeback switching from head_snapc to capsnap keeping old end
+
+If a non-cyclic ranged pass (range_end < LLONG_MAX, e.g.
+sync_file_range()) sets ceph_wbc->end on the first pass and a stale retry
+transitions to !ceph_wbc->head_snapc, the !head_snapc branch does not
+reset ceph_wbc->end = -1 (or start_index = ceph_wbc->index), so this pass
+stops at the old end instead of covering the whole capsnap.  It may also
+be worth checking whether jumping back to `retry:` should avoid
+re-running tag_pages_for_writeback() when retrying the same head_snapc
+range under WB_SYNC_ALL.
+
+4) Potential interaction: cap_snap taken while i_truncate_pending is true
+
+Not specific to the retry patch, but worth confirming against the MDS/cap
+protocol: in __ceph_finish_cap_snap(), capsnap copies the current
+ci->i_size, ci->i_truncate_seq, and ci->i_truncate_size.  In scenario 2
+(12M old dirty data, remote shrink to 9M + extend to 12M with local
+vmtruncate still pending), if another client creates a snapshot and
+__ceph_finish_cap_snap() runs before __ceph_do_pending_vmtruncate(), could
+the capsnap record seq=2 and size=12M and flush the old [9M, 12M) pages
+under seq=2?  If the protocol allows that ordering, it would be great to
+test with the two-mount hook as well.
+
+Best regards,
+Peng Yong
 
