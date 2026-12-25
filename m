@@ -1,93 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.10
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.108
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798178422;
-	b=TpMQRER90T1yHtSXua1jpDFbNbRJZzoTuctzeeD1JbGoU6AlvjrvW+wi6tC2wfNUaF33
-	 ++iOd6mZtyTVzzh3vPFb/Xdm9R8Z40Uutr4nARkWRA0cH8c9Va7VeyejinH/WJ+kLDnZx
-	 FBKem1xXAERK36Y6Nc+3MgUsjTtkytPNYDvb1WaGRWwzsd0GeJ7cHem41VGZpo8L586wg
-	 cT7yz3OfIBO/Y85KeiYzmiwQGggTsckHhWcdeJdTetk5w5F/2/yAUyFvJEalrX7L2Z917
-	 LCS7l6UYYbbp+h82aJDUUoNTxI19fV/QGSGjZC4RHTTMKxawFtcCkZoVDLc/Zr6/85g==
+	t=1798178896;
+	b=aPy9eYxBx3Q0h7B4sYuq0OmfY9w8IB0DxI0j6Cz6vOsufoL7sUMPQf83vg8uo6i8EIt5
+	 3i5UMzzgk6/4zPjl5ta7EypMPO4vBW3v1Nc8BB4TQOwwkNVyJQiDpNcp4bxMimGP7sKOg
+	 KB/Q/Ub4hCpMKTtqQ7ostB1CVOu9oVrK2oONfvzxNa5ICXJDkVIqJ9ONMZ86IGhdvFS+I
+	 g9Bb2j6Lpi9Ud7KSVtpzrENbB7KSn9PDDM+WN2hX4pMwjK9rwqwtEb5a8paEy5V/ftgqW
+	 av2ecbekO727uJTPuX4c+1oMIflUsp2liSeAvkcMI5IgvSD2kYnkVyegVqnDJgzF3UA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798178422;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
-	 Message-ID:To:Cc:Date:Content-Type:Content-Transfer-Encoding:
-	 X-ClientProxiedBy:X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SLBlob-MailProps:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798178896;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:Content-Language:From:To:Cc:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=LsU5enelYrECFpvPQ7gl+aDMZ+NZKU4ZqRJQDtG8Ayc=;
-	b=q6+104i1uEG7NsZHJZG7zji1Fx0jGbuLdCxy1X0BK63WYIY//qW0wGI3shNsjCb8YimD
-	 0IHn6voFM7WWviNj31rKPrDA2fCP588fPAVE5QMzipx+SP5J7ID3+gYZyxZknRYQ+Zn16
-	 QIJPfpgRzrV+nBrJJoy47p6ONJTm2T9wz09QLn5g4b+uOs4zeAYLyZZvjbwOHiJNFucor
-	 pEceGZw4GkKISj2wndMRz50gdFPC7dw8wkBbJivSH+iV6eZCTkxpf72kx983DTRMSNQL1
-	 MnVFVMSrjU9Tgw2Mvfbqf6x6pgf+PEkA7n/8GFZDd4Xh3UrkPKKyfR8FHc5xMAcOZ0w==
+	bh=MRl9gbWO82Y8hk/SYrMP3FarIIFFn5yNf4bPEl0EAgY=;
+	b=mRJd6+Xk4M/ZNvHWQ6zQuMbRW5Gclhhb4+vc8VDGxIhEXC0FiIAromuetVAst7+bsdlH
+	 d2PptVgEMF5Tz8uq2sUN1gIFDlzDSBA63Uj10G3BsRZuMeM3Ts2BImeveYp6Qe30X19FG
+	 w1budVzfIYAODiALpGdSejP7AUV0OlHfLjcPErp2Yway26g33/R4kYBret74/zB5FmpW+
+	 dreOTCRVXXigcw1DctYaMSvkTc2umXpWhPIoU/Uhb4XxSVJeDxzC1xBcz0HV9i7lVIIXj
+	 OgRFIvc3a+sFsLNYA4UL52Go3mbQY4I4kmg1OE+8NtEbUJHQVBVOI9rc3i/fUzuE5IA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hotmail.com;
-	spf=pass smtp.mailfrom=hotmail.com;
-	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b="K6ai4A/0";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.10
-Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazolkn19011010.outbound.protection.outlook.com [52.103.66.10])
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=P8yswxXV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.108
+Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazon11022108.outbound.protection.outlook.com [52.101.126.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BCEB606A31F
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 06:00:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BCEB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BF14606A31A;
+	Fri, 25 Dec 2026 06:08:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BF14606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=K6ai4A/0
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=P8yswxXV
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=osxMtWKk6dfOiPK064cUckgJnxo15JQS2RC1F6Ql+Xh4/sZU28Vw9lj4UxFWimp6XGs4/k8PuOu/HcmD92bWwjLEOCVFQzeckB5xC30Se9wQRMDXAPvBNJNfFv2FwmqueOgy7/O/hYnquqqBH+Aq3//Y+xz9x+Mh4cl9hw65xErgMfwoZ5NfMdhoVKDfJnmjjriTOd7eysn9AcTG4Kt7NItIt4Lfhrt8E8Ha/niZYL8Jh44qm4C5lMhvw6lTtCKM9Y+BpFpoXTgmVek8XcldS4CalMNME4JlNd5WrIVxh8zZfDJ7v/rP8pWx9Z+gMevXdxMCWpLxM/Dsj5I002vPow==
+ b=i9Td2LKXyG1TkI8Jc24QnT/8MZBO+A6PCuqFuY/CmUlGrt3FPZjYwqGHTh5n7aiA1GgwjlhD5qHDdSUz0mn3O4kGxQwWrGRTdnHo/jIKZ8CQrb4daDw4RPuKkju/lX+RMIwewddc8KPHXPbrKNUWNW6BHigEycB2iUvEvkDwqKEY3q41WBIlrm3g/ZiMpilzJ089mTFO0wr8jQ0Wta2AycosARwaSTh4sNFkzQk499VIGDwANYE8r9z/+qSd2emRbn1i9Av0/hMQvMRhqUy7QQeFmgtyjdtLDNLrDJNbLAca3fdzEHubMJuegmPvgl/RO1itofUR5T+HrtySkQu7gg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=LsU5enelYrECFpvPQ7gl+aDMZ+NZKU4ZqRJQDtG8Ayc=;
- b=HF/nwFGVY+WzF4pAZ6tqrG3LHkUe67uJgFtTnhZ4cIQEJmyvYEBV+g9MX7kuMgcAn3jDVKJ7KCn11WT76sBVY28UlcAbBm7pphNG2ECdH6d0NjI6pT2riri37yY7WUSazAJ3qqheabP6Ug6j/U3ulLDNEQhCi8xjYlJJUbx7iIIci6BvIWaz7ehgPM3/dn/vYUyL+zej1iIMRkrlNyxaKEsn37YPI9yh5kFP/b1Ds90eozzV3eCJPCKPMGZqpPyyHwqX5PF4+5tsAxM+t7C2o4kQZuhQb3gkM4dIQXtprYvImXXegNjhji0/mIBD6SbZv+fVe0dmN8JAyi/vAVCHmA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ bh=MRl9gbWO82Y8hk/SYrMP3FarIIFFn5yNf4bPEl0EAgY=;
+ b=fxLT5oY8UiUHN9uNRpCjizDpNVF0oqfN/q9ztHu0gPq/5uoOj29yzROipFoqegaCsWemmvrLwcLRFTZAwFck8KbyqUuCwbcxUPEvN3MoJRpH8lrp4ImWRJt3iS1VkIOhs+uCZ0XMjJwBzMNbhE83Cm5ji901Xa6yzARxnRqwPS0SRg2M2oOxJaoUjiXTzfYxdgn6XFEYveDqU22z6lDw2aDGiGapqT9/OC+0WViPvVwBOxD4P1DcqZ9Kpeslv8LN9cOjyV52x18WMMNgMmJ7TsY3RcsQtLY0jOvtt/ibtuwL6k9g/mS5tas8tKp3KQ38U+VKfJ8DExeX44yG2EGm9w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
+ dkim=pass header.d=amlogic.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=LsU5enelYrECFpvPQ7gl+aDMZ+NZKU4ZqRJQDtG8Ayc=;
- b=K6ai4A/0FQmgMfUB89bGMUeSOwXzWbZbves2fXDQkzN63j12IpsVEKjEkyjerKSj5UCKiVwbGHxCovr2tfO5DTlYTcqW/gmj3OzQ/TcqaFRoGTBqsRGEiwa6qFerXzue96TA/6hmMLjKGb6VR59jC7cM1c4Ljf7QXCRt5D0+qUBQrKHnYAKzwM60gO3ZvPOBh7p4r68qRfEBWCw+VWAPT9H8OBEuw6im9HP0hMUuHXlAeOemGboS7nQ9gErypPi4x4uPkKjn1+I6dLP3j7OKjs6HEiE1WwmW/gaHGaJZI5HxV2fEVuxDOLqKs2g8lWXZiOOPdaypR3DbJMfj35lF9w==
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
- by TY7PR01MB17204.jpnprd01.prod.outlook.com (2603:1096:405:32a::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.13; Fri, 25 Dec
- 2026 06:00:17 +0000
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0755.011; Fri, 25 Dec 2026
- 06:00:17 +0000
-From: "Jiaming Fan" <fan.jiaming@hotmail.com>
-Subject: [PATCH] fs/9p: Also drop APPEND for O_RDWR opens when writeback cache
-	 is used
-Message-ID:
- <OS3PR01MB1025110F9268C45CC05DCF0DAE725A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-To: "Dominique Martinet" <asmadeus@codewreck.org>, 
-	"Eric Van Hensbergen" <ericvh@kernel.org>, 
-	"Latchesar Ionkov" <lucho@ionkov.net>
-Cc: "Christian Schoenebeck" <linux_oss@crudebyte.com>, 
-	"Tingmao Wang" <m@maowtm.org>, <v9fs@lists.linux.dev>, 
-	<linux-kernel@vger.kernel.org>
-Date: Fri, 25 Dec 2026 06:00:10 +0000
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: SEYPR03CA0025.apcprd03.prod.outlook.com
- (2603:1096:101:163::19) To OS3PR01MB10251.jpnprd01.prod.outlook.com
- (2603:1096:604:1e1::9)
-X-Microsoft-Original-Message-ID:
- <1f8e85a7-564f-4626-8313-2d2b2772b8cb@milk.local>
+ bh=MRl9gbWO82Y8hk/SYrMP3FarIIFFn5yNf4bPEl0EAgY=;
+ b=P8yswxXVIoHJx4q+kIJB5XjpENFEpasaTCev2rDtBAg12jmgZhnnHttX5eFtB4Q20ITfMfeHS48ZGySgKP+FTQ4NKGDObC14tgZzZl55KIUKwQ+IO15ZMxa+pxbLXDpHr6BTGGqdozIN9vbNo3RsEFwUgok6ffPo24o1FK/4PNoDzZY8inPd3O5Db/kazRlHUAM3GKhNBivvLGmoNBEFS+2gXrAb0Sif7mf2e53inyJrGylB+9PJAPlCbLRiTkuImbYtlY6QoCCZnWwLbXhG/cIZtY7gKpxStxAO6Jh1w6s+l8n4p5UosLg/C0n+L2y3BA6vis3zLeWr0zP8JNuFYA==
+Received: from PUZPR03MB6888.apcprd03.prod.outlook.com (2603:1096:301:100::7)
+ by JH0PR03MB8667.apcprd03.prod.outlook.com with HTTP via P2P; Fri, 25 Dec
+ 2026 06:08:08 +0000
+Received: from PUZPR03MB6888.apcprd03.prod.outlook.com
+ ([fe80::5fc1:b7a:831:340f]) by PUZPR03MB6888.apcprd03.prod.outlook.com
+ ([fe80::5fc1:b7a:831:340f%5]) with mapi id 15.21.0755.012; Fri, 25 Dec 2026
+ 06:08:08 +0000
+Message-ID: <30369e77-376a-4886-85b5-172b65022905@amlogic.com>
+Date: Fri, 25 Dec 2026 14:08:03 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] dt-bindings: pinctrl: amlogic: Add SC2 peripherals
+ pin controller
+Content-Language: en-US
+From: Xianwei Zhao <xianwei.zhao@amlogic.com>
+To: Mayank Raut <msingh2127@gmail.com>
+Cc: Conor Dooley <conor@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Bartosz Golaszewski <brgl@kernel.org>, linux-gpio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261222-sc2-pinctrl-v2-0-1c5966113162@gmail.com>
+ <20261222-sc2-pinctrl-v2-1-1c5966113162@gmail.com>
+ <20261223-bazooka-mantra-61d57d5ce88e@spud>
+ <CAEsGsFnOomk53qAh4h+Y7oBvnjXay-5hBZt3mmcQbpV6t3uVLg@mail.gmail.com>
+ <5516705e-6ebf-43e8-b923-c6ddad5bba39@amlogic.com>
+ <CAEsGsFm5Ptp-f2s3D4m2G75yqF8=W7s96ia4x4m0S5dxjM+ByQ@mail.gmail.com>
+ <2263aff6-6cac-4bfd-968e-fd695f9c3f16@amlogic.com>
+In-Reply-To: <2263aff6-6cac-4bfd-968e-fd695f9c3f16@amlogic.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: TP0P295CA0029.TWNP295.PROD.OUTLOOK.COM (2603:1096:910:5::9)
+ To PUZPR03MB6888.apcprd03.prod.outlook.com (2603:1096:301:100::7)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,186 +106,162 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-TrafficTypeDiagnostic: PUZPR03MB6888:EE_|JH0PR03MB8667:EE_
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|TY7PR01MB17204:EE_
-X-MS-Office365-Filtering-Correlation-Id: 09aad840-18a2-462c-f0f3-08df624c59aa
-X-MS-Exchange-SLBlob-MailProps:
-	AlkLxVwsndm0VyxXF8Qt58maZsxVls0acZkymznUQ9xEDJkKI+HVI4dZNV3ShYauHXnG6yqBtzlfF6CCYq41JFkWs8lxG7ghOF6gdfw2Sj1e9UPPTXCL2/BJoEzagvXIg63OsTCOdgvRZtTvvtXiCPDr/1yAsbSNFCgygAYc/lwGwgpq/IkDDs4Nll+l6TPXhWhR35aVptXhVurVUujFpBGv5+ykwhC4pX91fKmbaPklcrrNbYmhcdGERXT6Fpvfr4Jw/Wr7MrDqsHhZ3l/MJXL4C2N9ESf/6nsvUydxTXdqSbKqDwEWzmhv77II75Q3MRTtC6LBnznkk73uAxLhnhmr//tkw+GlKRbypTVDbwzcXzbk0sOKJVdPYXCqTfsEp0Fcps885wDMnB8T45t9np2rkbZjLC8G4W1z7lzDNmvTCP4QjR/D6hqSKBE8JS7PouU3lKioheWghKqYQFvtxtRPVP+/p6ncvUkksT5H6tYiqIo74+VUx1m1KlVMs58+Rti0j6priu527oY7r7PXs9p17JgprtFSFGYK+wxb8O+t08T7s1jM34UK6y9+6eZrq+T5WRoEXLWFUMijxOIgwkyDGVS/CvQsQdiQke7RtC1jOjwHTFagZr60M9KEbGQc3Lr+uPniISVH1Jr0m6/zo9zWKZABiMRNSFJ5pyGxJHG20UmjsaRm8kpOePAu1n+7G1b0XP31PUlPwI+0pAaHRx+OTu0I4Me4OdPxYEpMEJ+6s0cs7KvdIWYSL2Wcnb8szEoeKmWBmfVHByaUaIgeS/BwLM3ydrnU
+client-request-id: 30b982e7-62fc-4bf8-8aff-79173a2528a4
+request-id: 90a9ac75-9fbd-4bd6-b125-08df624d7286
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|41001999006|5062599005|25010399006|4140399003|23021999003|24021099003|6090799003|261223233016899003|5072599009|55001999006|15080799012|22091999003|25031999004|24121999003|51005399006|19110799012|8060799015|3412199025|440099028|40105399003;
+	BCL:0;ARA:13230040|366016|7416014|261223233116899003|1800799024|376014|4143699003|11063799006|56012099006|6133799003|18002099003|22082099003|261028144727099003|261022075727099003|261021121427099003|261022105027099003|261102123227099003|261026140227099003|261026121527099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	=?utf-8?B?TUtVMGs3UW1ZRmVEeUdQZXVDQW1SYmR0aUdnQzRnZTZVb2Nobzk4V3F0NHc2?=
- =?utf-8?B?WlNQbW5kWEZYTUZmVXo2NU80d2pNaHZhRVdjcGx0UDVuYVZ4cGFRU3FHODZu?=
- =?utf-8?B?M1dydlgvbGNMdTFRVzlxbXFpejNwYXNVbHo3cWlTcHRaVVV2ZnBqbDRpY0RP?=
- =?utf-8?B?S3Z3MW1GcDlVeU40YWNYWXJQaFRYMTJJVkhLMFcxWGcvQU5Jbk13bWFFSUw5?=
- =?utf-8?B?dU1zOEVucmR3UXI5U3dKWEhiTkdzaVJvcnUvbGxkUDFxdkJkQ2NPUG9ROTZ6?=
- =?utf-8?B?d2c4UldQOHRRZzB1RHdIUm9SaVRHTUJ5VDY3ZFBldjJicnlMV29Rem5nNVVv?=
- =?utf-8?B?WCtqMVdyM0gvbmdsNGRVb3BCUm5ULzhuWmUyeFFMdldDbXh2SEQvekJYYWFu?=
- =?utf-8?B?dkNhL21KR1ZzazlwU2hxRnhWUlhVVkVRU21TS1hwN25hVUZTa1RDa0tXM2JN?=
- =?utf-8?B?eE1BK1hCZUc3THFOYnVZMVZGSGlwbFpUZExtWUJadXVxNzhramlTY012d3VP?=
- =?utf-8?B?bTdTNDVGbWl3aDQzcDF4U05jOUI1dGJ6SXN5NEVUQVJjdHdpT1Q4a04yT0Np?=
- =?utf-8?B?L0dqK1dXbitka2UwVjdBeGxONGwvbFBTbGlTUVNHd00wb3hKMnlsVFlvSmYy?=
- =?utf-8?B?S25pU2tiZHVTZUJrSkIxTnRXRmRZZE1lend3WTNHdU5UdzlWb05yTFJTT2pJ?=
- =?utf-8?B?UHRPYjBxY0x5Y0tIaDgwQTVRbm5TWmxieWxYNGNiUnNmYmhHcDI0dXNaQ1Zy?=
- =?utf-8?B?dTlvb0RWdHN5bjVNenYxNi9ac2FXcS9aWWp1N3B1Q1hqWDFJa2NkQm0wQXFu?=
- =?utf-8?B?ak5sbGpUSWdZQW1RWWptdXpzR25mdER0M3JRamRyaVhqRGNtb1lPZTF5Y1l2?=
- =?utf-8?B?MDRUM0JBdnBJZzRndWt6bk1PdVFpSzVQby9XYitsUFBQejU4aVJ1bnYvT0Jr?=
- =?utf-8?B?SVdyY2xUL0NPeGRldnFNejhWQjdnZ3FoOERLRkRuLzNjYmtTaU0wSW5MSmoz?=
- =?utf-8?B?d1dLLzRkbzFLd2FSOUZEYy9qeUlyMyt6Ykl6VkRJczlzWmhFQXVINUwweVdY?=
- =?utf-8?B?WlFGeHVmd0NGdGoreEYwaW1rWU0vU2xUd01xME1QcUtkR2ZOTGFRZTVUVDRa?=
- =?utf-8?B?M3FURUh1QzQ5aWpPZTVyTHZzSGNjbXd3R0lXUnZWRlVxM2tsQVJCbk5OUHJZ?=
- =?utf-8?B?eE8zbXVwcUs4TGRyanoxaWdjdjk4ZVlVTjMyckJmUkc3Z2RxMTVOZThGRWtG?=
- =?utf-8?B?RUFlU2Izb3k0TW8rTm1xTDZqWUpucHdkTWNRT3cxZDk4MnkrSVczVUdUUjFB?=
- =?utf-8?B?VzAzakRQS1dVNnM4QnJLU0oxZnI0RDBRcnMzb1pLdG00QVYwSzJQdTNCa3Nz?=
- =?utf-8?B?cmlGNzQ1ZjRhdXQyVVZLMi9zQTJNbmtWaDRwbURVcWhCeG5SMTJFdUIyaDZj?=
- =?utf-8?B?TlppSDBucEthU3JxVXUxb3A4UjNGRWdSZVFubkRxQXZSbUwwNDgzT2s3Yklj?=
- =?utf-8?B?OHJJQjRWZnQ4UUgxdjNGblBjR0wxdi9jeWY4cE93Q3JmWTJLOVp3b0RhYUM5?=
- =?utf-8?B?YzMrQT09?=
+	8k9bTQRkta5qJkBw1y7zMixeUkFYGEyE2evgP3URgiHwZolHqpzxULPRR1PBCatwbsNXXBGgH6yPZpT8kDYwiovUHsoCXpDN4iw56RJ/KDlg2Be40rh7S204Th5gOAW4BaEhfs7v7elQisvDop6tYK3YDDJnMyTEErrQ6D78k9W4yFIz7pph5ZohV5eBgyyDQi8M89SSQ/eta533B0Y1DOXfxmpIQwFwO5uT6FwNGsGO3cjZNxo9rxVYX8GGtfeW1GLvFN3ZlUH8Y9ldkMAJxZwneah4fOfof1jrwETYNwyLmlBVQo9uv7iHrc+txsg0mJW/SoEzVsMEmKK2CDYv5NG6tbibqD+ONjx/tQ3BMIHUCcLFr85vJPfE0FmXBZHm/F8XNCcC+PUg3DkpRr4DKqd2XceU9+kguqGH9/S/4ml/YZesuofDe8bl6vvDj+gBGtwN5Wfcu3njGGSRT3gyePka8QOZ7dwn+pM0tUWOR4/vOvtjDz+MU7jSBnneoLdDzkbka6mmbS5rIhyruyyJRt5g+IeSXBnB6y5Pj9cRoaRHcLaqX2hYHXvQFKjrCl9dNkeKlBDZ13S6CQyHDVg5Ydj/hRCZlRGEPTWk+bk7f6w9MCigc2roAtRBlt06di3MTGCsZ7Fmf8jsKpulPOgbULEN8fztqkmqKt0+xrErjC4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(261223233116899003)(1800799024)(376014)(4143699003)(11063799006)(56012099006)(6133799003)(18002099003)(22082099003)(261028144727099003)(261022075727099003)(261021121427099003)(261022105027099003)(261102123227099003)(261026140227099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?bGc2aXpSMEdJV0NwYlRYRWpoaXBpWWd2ZWExbEtzNFJBNTJIUVY0SU5FOHBW?=
- =?utf-8?B?TjJYN1cvVUtlSCs1bEpDTWQ0UVJPL3NZZFkzUGVGZnhlRWxISi9pVW4wSXVn?=
- =?utf-8?B?Njc5L0FJSVlMTXorTHpGYm5VNkNoaEoyckpZTndoRU43TS9wTXNYR043WjV2?=
- =?utf-8?B?eWlPTlpUYTBCUFltUVVIZ0xHYUo1QVp6MUREalNPanI1b1BpVTBuS2dkd2Q3?=
- =?utf-8?B?ejZHOHNjWTlqL0lNZlkrNGl2dThhWXVZV210d0JSL1BONmZvZUdGUmpTcHRn?=
- =?utf-8?B?YVlMSTV6eUZqaDZkM1NQV3lzU3g4a3lKbEM5YXlFOTlhd2R2TDBJcU5saTBa?=
- =?utf-8?B?UnNUNDdzMXJaT3dzMlZuSjNDOWxwM2tDZHB4ZC9idWFNc3RWR0lML0VuWXhr?=
- =?utf-8?B?dlFmd3ZaS1oxdVFXb2dCU2tqbjA4Rk9paEtCS0NRK1JWWnpXWlA1WktjUFJw?=
- =?utf-8?B?SFlmM1grL3dNNWRiQzVyNThpamZTc0pjdy9kYjE3SzJPRVZhNXhBRzhWWjY3?=
- =?utf-8?B?eFAzRWVEZzhDYWlZdjViQVg4NHhldC9WTUZQdTNUUUp3SFdQRE9KSFM3UEpr?=
- =?utf-8?B?cFl0QXhWTFJ6RDJtcHYvWlBRWVZqRE9aQnIzenMrK1p5SlRLMzY4bC9rck5D?=
- =?utf-8?B?V1BnOExRWXpHZ0tycFBueHpKZUhFa3BYRU5hTlRjSktJUi84TDRHbGZtNTVn?=
- =?utf-8?B?TXY1WTNzUFB0Q2xmSG1hR3lyMXcwaVNrTnpzT09rVzVDbS9zdDNGYmRlYk93?=
- =?utf-8?B?UjVId3ZxUEJBOGJuRm9JK0RqVmdiWjE4NG1icDVHeWprWi9LNS9abkoyVE1p?=
- =?utf-8?B?NFVOczhKUUFhelJ1a3c1a2hlcTBzK1BSUWtpWkFEMnFHWnVVUTVOTkpFTEFN?=
- =?utf-8?B?T3J4OVV6T0ZaM3k4c20xaTZBbVVXWDVqVnQxcVZielpKcUdQVFIzK01oZzlj?=
- =?utf-8?B?aSt1L2Y2d1E3MERCSlBhcEo3Nm5yVkJvMWRhTTNGcTdYaW9SY1BmMVROZXFy?=
- =?utf-8?B?T1djWktHMWtoR2xKWG1kOGtZa1hJZERwOG1NNTZOaWRRU2p1eE9DMGk1cVlR?=
- =?utf-8?B?OEQ4am9hVkhSOGlFRjJXSmZIRE5IcGExL09qNDMrUjBnRU5FMStHdzFtbFhT?=
- =?utf-8?B?YXpZeTQva2xxYkM0WEVVbjF6WWdYaW1xcG1OdmtkNUhxdkx2LzRPaExMM2VI?=
- =?utf-8?B?cHJ0ejNLTmx4UzlhZTBGakF1c2Q2MnVNWFhSMzZlSmh2bjhTVjFBdW9nbUFp?=
- =?utf-8?B?Z0xxd2RPRk5nelVXaW9saXZlbzVuTlpnVjFkNkt1TUc2UTg2c3dOTzY3MXFD?=
- =?utf-8?B?VUljeWhNQXBMdUhRR1VUNHBvREVwYlJ0Y0ViVWRyQUFVM1kzdWNybFlkM3dR?=
- =?utf-8?B?SSs2cnBYRWRkTlZGbkwwdU5kKzJYanpvUXlCM084ZjNxYi8rWWVZUjVhN3pK?=
- =?utf-8?B?WVA1NDNwS2ltbEtMUkNEdXRjNk1mNkN6VjhmL0NJbkluKzJvTzFCdlRyS3NZ?=
- =?utf-8?B?Z0lxK2YrUTh1djQ2ZWI2OGpmbnFSOXdncDBOYjFyNVpJVFBKRVZpV1JUTHVV?=
- =?utf-8?B?Ump4d05yc0VmWis3dHpmVHByS0JZWDZpU0FRKzNVSWtpL0tVSVZsSW4vVzVW?=
- =?utf-8?B?N1J1RkJxRU5oUDdod3dpYWdqZm5QVEk4T3MyYnMrOE9yb2l4VzQ1OG84NTRy?=
- =?utf-8?B?U3BOd09EbnlKcVpiTlpOWkR4T2w4bXlGczloM3lObWg0WGh3cFoxaDFtLzg1?=
- =?utf-8?B?NFRjYWp0NVJ1eUFoYUZpeTBtMmJwOEhoakZOSG1zakhNZUlXa1FtZFB0RS93?=
- =?utf-8?B?d01iR1N2YXZLQU4xb3hZeHgxa09vYXZZMUUxRXI5RFNaZmo1MXRoQVduSzJR?=
- =?utf-8?B?UXkrMnpncGIrcFc4OFdYb2laQXV6eUx1Skd0N3RiL2NKNUNwVFZjT0ZTVFd0?=
- =?utf-8?Q?ExmWKUhS/Bu6GXblJR/salfNGyLNgIwe?=
-X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: 09aad840-18a2-462c-f0f3-08df624c59aa
-X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
+	=?utf-8?B?VXZnZUpDME1YZC9XSCs3TVd2Q00zV3JwK1N4ZlpTYmlUUHN1TEgrY09Rb0hv?=
+ =?utf-8?B?OXhCRVp5R2hQRnVIM3ljOXJod1RxcUFhaVh0ZnlIVlFndzBVUThFanpScFBX?=
+ =?utf-8?B?SnJsalMyRXF1TmYzcTIxWkRsT2tERXhuODVYYlJsb0kzU0hsMHFIZUZ0WGli?=
+ =?utf-8?B?dlBOT05ScmExMUwwYW5Ba3I0UUdhT2xOT0U0MGd1eW43SzkvSElORFFXdy9q?=
+ =?utf-8?B?Y3JRaDk5ZVlTZVZmNHVWMnVwZkVSNWdCT3lDc2dEM09tNXk4RVcwWDVDZndq?=
+ =?utf-8?B?UXZ5Nk10Y0ZxV0FwNGxYY2kvSXNkVWRzVTlxU0VRQ2g1eldhWDFJQno3SGJB?=
+ =?utf-8?B?SWowaEF0M2tCR1NrV0s3WjFPSEluU2J5R0lKVHR5b1JBOG9scGJHUkVtS1o3?=
+ =?utf-8?B?azIvUTlCdXpJcm8wUG9mM0dPUDJWbmhSSGw5SlFKaEZZNDNFMDF2S1A0alV0?=
+ =?utf-8?B?cWtYME00dXNNd3A2T3FqV1JaRldQamVST2x0MjhLTHJRd2VmOFpIQVkxbFJR?=
+ =?utf-8?B?VVFuam5LRi9ZSXA5WkY2Y1dScUtlZVF2bnJVM0hhSi90eFVmZDJpMTNxM2NC?=
+ =?utf-8?B?aXpDNDF2eHp6VXE1U2dqNGt4V0swUGhKVzRPRkc1cVRiVnNTUVhJbllGWG5z?=
+ =?utf-8?B?ZzdOZXpoZG50cTFPRWo4c3Z1ZVVsbTJINjNzejBVU2ZRaE05MUZFcEhybzRh?=
+ =?utf-8?B?eGJQYmtTNnpTaWVleW0rVEFlamptUStUM2tJQU1IS3B6SE9zS2NSMnQ4N1hr?=
+ =?utf-8?B?RlpCdGp4TUtJU0tzbFo0em5UYy9GdWZsQXpqSnpqdHhSQUxnQ3Jqb1ZGZHZz?=
+ =?utf-8?B?RzdjNTVpcWJSR1c3WVpraWE4Wk0zUlNMc1ZqWHpvK3pIN1F1QmN3aDBhRHVu?=
+ =?utf-8?B?cVgycFRHTVhJSC9NeHExemFmOUhDQXZnYUVGTTNDdmhOaTN2TkFhSXpaOTQ0?=
+ =?utf-8?B?cDlJUE5ERUpLalFtNHVTdWpMS2RsOXU1dmFvRldKakZUdCtaN0FLdVpkNTZw?=
+ =?utf-8?B?K21TNDZZQlp0TFM5NTNYZTRmamVNTzljVFR5aHVwaWNlMFpZRjBXTGJ0ZUUr?=
+ =?utf-8?B?K1Q1MDlYakMzaWkvaGMvL0YxUzZHdGRYaVhYbzZiUXluR1hSMDNPcmgrTW1X?=
+ =?utf-8?B?M3FzQko0RnJCTGQ2TWIxMS9BU2d5L29MM1JKczRBM3ltMG84eFplZjd1M1pu?=
+ =?utf-8?B?NTlzaTE5QXpmUytZTmxtVk9IZElXU0FFMnRHYU1oM1h5QnJvb2pSa0cxSzVO?=
+ =?utf-8?B?eFNnYVVTdHduSThyS0txTjFrSllqRjM0K1NVMWw4SHoyeFgrd05IWUJPSmlo?=
+ =?utf-8?B?a2VZVUlralIyZ09reXYxNVFudUc3eDhoYnN2ZmROb2Z5MzFLRWM2L2tZMWZF?=
+ =?utf-8?B?ZDFOc2d1bUxrS2VsOWZkbHhXWlFGYllPZFlsb2hiTko3RHNqeU5ZOEdWRHlt?=
+ =?utf-8?B?eU9Qd1VEcmVoTjM5SDkzbTQ2Z2JUazkzNHNhU3JZUUY2eTB1aFBOTnVrWFYz?=
+ =?utf-8?B?WGV5b20rOHBTWVJ3c2MzSFdqVU1ZaUNMbVV3ZS9ERVFpenZzbEJxcEhhOXc2?=
+ =?utf-8?B?QU1EMWNHaldHQTNtem8zU0xsWEdNMkNBVENsNnlUQm9BK0VMR1FkZFY2bXpl?=
+ =?utf-8?B?NCtkc0JDeHR3dDJabzMxQWNaVHZSZzdNeFQzU1VDK1VsVS82bTAra2hVc0VO?=
+ =?utf-8?B?dVJxdTlDQ0FyUVRHekdRYmc1VENzWlp0ZVBpMU9EZDBmcXcwYlNwYm93UEMr?=
+ =?utf-8?B?Wng0OFFpa2M0N1g0dzJ5RmNlanlxa1E1c0h4OEZ0emhUKzRpMTVUTzRENm9l?=
+ =?utf-8?B?d3RTTEg2OHZoSTkzV0hoL1lUc2pLcGlSRDc5ZytqWkRwbEtVU3oxY2NmeENr?=
+ =?utf-8?B?U3NVMStRR0xpMGxreTRQNmF5Tnh6dXd4OVRXY21yb043Zjh4NWY4Z1VzM0NE?=
+ =?utf-8?B?aCs4a1hxOXA0NUhNRm9DQjNFVWNQQVJyNkxWZmhCT2hZcnhRY0trNHF4U1h3?=
+ =?utf-8?B?YjlZU0dTS09Ta0FRaHJPS3FQaFZJejZHZ2Z2YUxDYzVlL09oc09hK1gyTDNR?=
+ =?utf-8?B?QlRiaTQvVEVZeHRrUEdabzlkRENhVUpOcEIxbXRQLzVBaENOUkEydjdZRk9o?=
+ =?utf-8?B?TDlMOEMxNzIrWFl4Q3BncTY2aVdzckIrWk5yY1dNVlQ5RHQ4RHJGY0kxb2Vo?=
+ =?utf-8?B?MDN1cVA3U2ZKUXFyQ1ZaR1RFSGtVdVk2QkRQZE1rMWVBTytYNmZCMnpxS2NV?=
+ =?utf-8?B?KzdQREVhV1k3Mm1aT3ZMZTUwNHpGMW5KM0JGcmxnM1FUZ0RDa0tpcit5dlkv?=
+ =?utf-8?B?bEh3a1pYQndtR1liMmZlcTM0ZWowaVRmYXRtUkVWb0hKL2ZQQ0xWeUNaVDky?=
+ =?utf-8?Q?2w0lBR4j7OGhbmqY=3D?=
+X-OriginatorOrg: amlogic.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 90a9ac75-9fbd-4bd6-b125-08df624d7286
+X-MS-Exchange-CrossTenant-AuthSource: PUZPR03MB6888.apcprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 25 Dec 2026 06:00:17.3395
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 25 Dec 2026 06:08:08.5241
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY7PR01MB17204
+X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 7IUe7uNk/OnWYK5a1d6EsemHHJsYN+FYP90WIM9c6gx0orEgMnl1wD6Vvp7v6mfnT9K5hPsUv5s/+q2c9lBy9lWz5g9bn2RWOW0WhsUBT10=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: JH0PR03MB8667
 
-Commit a63dd8fd1379 ("fs/9p: Don't open remote file with APPEND mode when
-writeback cache is used") only handles O_WRONLY. If a file is opened with
-O_RDWR | O_APPEND, for example by fopen("a+"), APPEND is still passed to
-the server.
+Hi Mayank,
 
-This corrupts files with QEMU as the server. QEMU opens the file with
-O_APPEND, and pwrite() on such a file ignores the offset on Linux, so
-writeback of a cached page goes to the end of the file instead of where
-the page belongs. With cache=3Dmmap, on a new file:
+     I've looked into the code. Regarding pinctrl support for the GPIO_A 
+bank, we could modify some code to allow the DTS to handle this case 
+similarly, without introducing any special handling in the pinctrl 
+configuration.
 
-  write "one\n", fsync, write "two\n", fsync
+  sc2_pinctrl: pinctrl@4000 {
+	compatible = "amlogic,pinctrl-sc2";
+	#address-cells = <2>;
+	#size-cells = <2>;
+	ranges = <0x0 0x0 0x0 0x4000 0x0 0x?>;
 
-  expected: one\ntwo\n
-  got:      one\none\ntwo\n
+	gpio_a: gpio@? {
+		reg = <0 0x? 0 0x40>, <0 0x? 0 0x8>;
+		reg-names = "gpio", "mux";
+		gpio-controller;
+		#gpio-cells = <2>;
+		gpio-ranges = <&sc2_pinctrl 0 (AMLOGIC_GPIO_A<<8)+14 2>;
+	};
 
-Drop APPEND for O_RDWR too. If the server refuses that open,
-v9fs_file_open() retries with the original flags, same as for O_WRONLY.
+	func-xxx {
+		group-xxx {
+			pinmux = <AML_PINMUX(AMLOGIC_GPIO_A, 14, 1)>,
+				 <AML_PINMUX(AMLOGIC_GPIO_A, 15, 1)>;
+		};
+	};
+};
 
-Fixes: 4eb3117888a9 ("fs/9p: Rework cache modes and add new options to Docu=
-mentation")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jiaming Fan <fan.jiaming@hotmail.com>
----
-I ran into this by chance while working on mini-vmm, a small VMM I am
-writing as a learning project.
+However, when GPIO_A is used as a general-purpose GPIO, its offset still 
+needs to start from 0. Otherwise, we would have to modify the GPIO core 
+code, which would involve a significant amount of work.
+{
+	gpios = <&gpio_a 0 xx>; //GPIOA_14
+	gpios = <&gpio_a 1 xx>; //GPIOA_15
+}
+This brings us back to the inconsistency: GPIO_A14 would use an offset 
+of 14 for pinconf, but an offset of 0 when used as a GPIO. That's quite 
+confusing.
 
-Tested with QEMU 11.2.0 on mainline a79543c10b20 plus this patch, with
-cache=3Dnone, mmap and loose. The fs/9p files touched here are the same in
-9p-next.
+Therefore, I would not recommend making this change. Keeping the offset 
+starting from 0 would result in minimal code changes, and we could 
+simply add a brief explanation in the DTS comments. What do you think?
 
- fs/9p/vfs_file.c       | 5 +++--
- fs/9p/vfs_inode.c      | 5 +++--
- fs/9p/vfs_inode_dotl.c | 5 +++--
- 3 files changed, 9 insertions(+), 6 deletions(-)
+  sc2_pinctrl: pinctrl@4000 {
+	compatible = "amlogic,pinctrl-sc2";
+	#address-cells = <2>;
+	#size-cells = <2>;
+	ranges = <0x0 0x0 0x0 0x4000 0x0 0x?>;
 
-diff --git a/fs/9p/vfs_file.c b/fs/9p/vfs_file.c
-index a983ef866713..bf660ee574e8 100644
---- a/fs/9p/vfs_file.c
-+++ b/fs/9p/vfs_file.c
-@@ -61,10 +61,11 @@ int v9fs_file_open(struct inode *inode, struct file *fi=
-le)
- 		if (IS_ERR(fid))
- 			return PTR_ERR(fid);
-=20
--		if ((v9ses->cache & CACHE_WRITEBACK) && (omode & P9_OWRITE)) {
-+		if ((v9ses->cache & CACHE_WRITEBACK) &&
-+		    (omode & (P9_OWRITE | P9_ORDWR))) {
- 			int writeback_omode =3D (omode & ~(P9_OWRITE | o_append)) | P9_ORDWR;
-=20
--			p9_debug(P9_DEBUG_CACHE, "write-only file with writeback enabled, try o=
-pening O_RDWR\n");
-+			p9_debug(P9_DEBUG_CACHE, "writeback enabled, try opening O_RDWR without=
- append\n");
-=20
- 			err =3D p9_client_open(fid, writeback_omode);
- 			if (err < 0) {
-diff --git a/fs/9p/vfs_inode.c b/fs/9p/vfs_inode.c
-index 73776416902c..381ef8b520b4 100644
---- a/fs/9p/vfs_inode.c
-+++ b/fs/9p/vfs_inode.c
-@@ -798,10 +798,11 @@ v9fs_vfs_atomic_open(struct inode *dir, struct dentry=
- *dentry,
- 	perm =3D unixmode2p9mode(v9ses, mode);
- 	p9_omode =3D v9fs_uflags2omode(flags, v9fs_proto_dotu(v9ses));
-=20
--	if ((v9ses->cache & CACHE_WRITEBACK) && (p9_omode & P9_OWRITE)) {
-+	if ((v9ses->cache & CACHE_WRITEBACK) &&
-+	    (p9_omode & (P9_OWRITE | P9_ORDWR))) {
- 		p9_omode =3D (p9_omode & ~(P9_OWRITE | P9_OAPPEND)) | P9_ORDWR;
- 		p9_debug(P9_DEBUG_CACHE,
--			"write-only file with writeback enabled, creating w/ O_RDWR\n");
-+			"writeback enabled, creating w/ O_RDWR without append\n");
- 	}
- 	fid =3D v9fs_create(v9ses, dir, dentry, NULL, perm, p9_omode);
- 	if (IS_ERR(fid))
-diff --git a/fs/9p/vfs_inode_dotl.c b/fs/9p/vfs_inode_dotl.c
-index b224a0893177..961ab443bfa9 100644
---- a/fs/9p/vfs_inode_dotl.c
-+++ b/fs/9p/vfs_inode_dotl.c
-@@ -280,10 +280,11 @@ v9fs_vfs_atomic_open_dotl(struct inode *dir, struct d=
-entry *dentry,
- 		goto out;
- 	}
-=20
--	if ((v9ses->cache & CACHE_WRITEBACK) && (p9_omode & P9_OWRITE)) {
-+	if ((v9ses->cache & CACHE_WRITEBACK) &&
-+	    (p9_omode & (P9_OWRITE | P9_ORDWR))) {
- 		p9_omode =3D (p9_omode & ~(P9_OWRITE | P9_DOTL_APPEND)) | P9_ORDWR;
- 		p9_debug(P9_DEBUG_CACHE,
--			"write-only file with writeback enabled, creating w/ O_RDWR\n");
-+			"writeback enabled, creating w/ O_RDWR without append\n");
- 	}
- 	err =3D p9_client_create_dotl(ofid, name, p9_omode, mode, gid, &qid);
- 	if (err < 0) {
+	gpio_a: gpio@? {
+		reg = <0 0x? 0 0x40>, <0 0x? 0 0x8>;
+		reg-names = "gpio", "mux";
+		gpio-controller;
+		#gpio-cells = <2>;
+		/* datasheet name GPIOA_14 & GPIOA_15 */*/
+		gpio-ranges = <&sc2_pinctrl 0 (AMLOGIC_GPIO_A<<8) 2>;
+	};
 
-base-commit: 45cf2b26cf260ce66b89c390245579527ae60782
---=20
-2.56.1
-
-
+	func-xxx {
+		group-xxx {
+			/* datasheet name GPIOA_14 & GPIOA_15 */
+			pinmux = <AML_PINMUX(AMLOGIC_GPIO_A, 0, 1)>,
+				 <AML_PINMUX(AMLOGIC_GPIO_A, 1, 1)>;
+		};
+	};
+};
+On 2026/12/24 18:09, Xianwei Zhao wrote:
+> Hi Mayank,
+> 
+> On 2026/12/24 17:44, Mayank Raut wrote:
+>> On Thu, Dec 24, 2026, Xianwei Zhao wrote:
+>>> SC2 can reuse the existing pinctrl driver for the new architecture,
+>>> pinctrl-amlogic-a4.c. You only need to provide the corresponding
+>>> bindings and DTS changes to support it. There is no need to add a new
+>>> driver. You can try it out locally.
+>> Hi Xianwei,
+>>
+>> Thanks, that is much better. The per-bank GPIO registers on SC2 are laid
+>> out the same way as on S7, so I'll move SC2 to pinctrl-amlogic-a4.c,
+>> test it on the board and drop the new driver in v3.
+>>
+>> One question before I do: SC2 bank A only has GPIOA_14 and GPIOA_15.
+>> They use bits 14 and 15 of the bank A GPIO registers and bits 31:24 of
+>> PIN_MUX_E, but the driver maps the first pin of a bank to bit 0. Would
+>> you rather have bank A described as 16 pins in the DTS, or a small
+>> driver change so that a bank can start at a pin other than 0?
+>>
+> The mux register sharing is also present in other chip implementations, 
+> so you can use them as a reference. However, GPIO A starts from pin 14, 
+> and this case has not been explicitly handled in the current code. I'll 
+> give it some further thought.
+>> Mayank
