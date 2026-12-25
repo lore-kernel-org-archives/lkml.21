@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798162568;
-	b=5BPDJdyDUZul7ceICMVpJ9DqSHotdW+/gqdgwtf86fn6aJ1kn3Usx6ashR4JFIwRthwq
-	 8cgyA+50Xn6862mmxESmnKLQqaOthnZqQtzQ6JphwW86NhrvwzcWrDiLHQGZNu0UhrjoQ
-	 qm1ciIgl9cyTbUOw3+PisXUV7QypXDIGTKQG2rqzKGG/Pfk/eQTRiTSozzh12uKUWsltW
-	 jj1tOj+3eX0SDc8bJ/6zjRrUbYSxMgu06+fr1z2ZqbRPofgb8x4RaaaFqS3wx8W1te6RS
-	 82GvVc+0G9h90yQwvCgJM2IUsaxxZztDgK7eUmDnkQxAEj4eFwWvW+TZYZRbysjNmhw==
+	t=1798162570;
+	b=kNvHRXlHdkGn5+A8MOBTpdNumGmcVEk5+DF6TX31VFqWUYmbmJDU1iQOGqifDjuNIpuA
+	 xrsFhw6dpwwqRCGAlS3DM+7YhffZW+DIYRRFQdZzzdL1m4hD02YgLf5FIYrK/+30L1DVn
+	 NZhS/TlzQAoqQL08NrDtPJU6frx6T3vnsOEdYz3WYrkzCBz7vOfsjMKIVRqa7rrPGcteu
+	 O7b6XuwRTUXAZVfByfsLv3I9ps1p3Z5tWE8vwkMCATDht8fVCU52BtH9ZSbcR2p9/NDHK
+	 scI1TM04QTD6YZ+QrZZNBX70PWGCRXvnKZwoeRmgkmNLlOVB4xBC7pMVpIM9nJvFD2g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798162568;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=7uSjRzt8PLl9MFzcV+iOeLE0BUli13MOdyGJ4DwUIM0=;
-	b=VY6z2VRcvwu/7gOa/+Oh/prQSWNRWkS4cNTog7+L/nIdilggag2KMnWCbDlfNuT2qnUY
-	 CQFYahnc7JPIL4ugYHeCl2i1d0NdZMY9fwHebcB76qs2LpwiHh+PFNftvB5y/FUV862OJ
-	 XMDJZrCS3prbNvCkojAFL4iZBf5jkBIzbhGcBz3kDnOn0P99zTLbVlu2E/ZRSEQxlcILs
-	 BVFF0t0UgBJ2EHFIAL1io9fXcnGA+bbSNwaaDV7WVe3x36CGaNuOoLLXNjaAXHeYW3T88
-	 INESfB6ywZnO/81nnLNrJL1v0763ntCFHTlzhAA0yxHx4gKcCcTk2fTSwtn2znXkk0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798162570;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=7SeqKHv/ZBlSh8p5XFP4hGfUHlTgtszrSBsEcrin+6A=;
+	b=4CgajcBc8ux9M9q+KyIUic3YMaVRFo66W4MqoPjNeYGgTpXa/mq7bzpXagnSIyRnNuXY
+	 H2vKSqV6d4OyW+9KGMwvSgt0ScwOTxOa54QZXoBbBiBPziRZZiVdF++P6gI/eUaZNf4wI
+	 Fb4o2YG1Z5Y6f9JnLK7TeqfBos+DSpVmmeqv29gT8awlgm9DRak39T6l4//MQe4x6aO79
+	 RJIvilpPg3VMTTO+TPFtjkfex6vTJb3I2cQrtZZPN9ByQ/t7GU8VdmfaLntqjNkfgyyDD
+	 c3OopXNzTeTuAskGOE245ISUGX9JYE2L1Eolo6p0o7qMpusoxie21vZgo0aMbL6O2cQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ItbzdmSO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z48qNwxS;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81684606A31A;
-	Fri, 25 Dec 2026 01:36:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E58AE606A321;
+	Fri, 25 Dec 2026 01:36:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ItbzdmSO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z48qNwxS
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798162568;
-	b=KpZxZN5rlcYvF2N5dzhwHGYkJ9qC4qJGTMeKqeq8yBdPRcsQicbdFJRtYgTTRsoG53es
-	 OgucbwKizxpbnYJxpVyPA0kZ85OcQT13ZitIn4VshdO3jculUfUC0w+eMGSsylmJGVtLd
-	 14QlGVx78CeRnW0JJIArLQu28AiwV1YWjI9OJnqu7Co00NxTU/2Rio7gwygQT1ZIr/QbH
-	 F18KqUxFsm1dI7r8oPVfARKfebiT4x7lST7uZ9vfT/VAPxEwY66r6541KX3IgVj8pom45
-	 snItmiPkh3H+szRVSxJWWquw3lIDHHan+l5g4Ts5hoy8cu4D7+mQCc5OdKTxr/fnWrw==
+	t=1798162569;
+	b=iPWV+tHHigsQB35CpTEv54WRfPvKF+67alTD7Ifow63CrrlICxnLsyEjHgc916kt3E4l
+	 FZBpUJa1TS9WiWGuMcV/dp0KwrDrxa6ss+bz+ofEBcL6gHYQWZiw/luKFqQg0RiES8TVc
+	 kJCHfhZ84WPXGySptpUeAGlqyYK/WAcIobMhOYQC7aHGi8FtsVVjv9uSwKAXyeVE2MLEZ
+	 tUu4ceDaXYRg0JnoomFIhXBIp+Kef0sMUNDeTjR1PHJ8eDBMpfd9q/ht4MRGPi6e/VTsa
+	 efJXmaNIeMSy12iC2qBJ1HPOcOjko3LYtmnuwHuQOpB1nA8qO/QBNoU7Gj1tVhs3Qlg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798162568;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=7uSjRzt8PLl9MFzcV+iOeLE0BUli13MOdyGJ4DwUIM0=;
-	b=gvEbW7Eqr94ayGZry0f/I+CWW4j3wtx2j2xsKi6fRmy++blF+vliJgdkd+SG8834LrnV
-	 Bi3/BZI2gWL3IwbSL9suRqvPtLvf2I3zC3BozZYGQiOVPjFOlZu+s/XXHNoA8/SaS6So8
-	 cR1JMM9NawkHQpa16Q3OqXAJIT45iQT3SqUmBI0hrhHulsG4J+cVIIsG1izYWlvmgG1WP
-	 DF7rSis1l6ZpDttfIHswy+AQ6CYDojGYuWJHulQO0GkVwqWkpPQxAL1shklZ0JA+MQpy9
-	 Df7MOnfW4I8cVU1PTVzGVPOZtVdM6fUcT5waC0EJJryNiBNULxVQd7JyOZMvuwHYVsg==
+	c=relaxed/relaxed; t=1798162569;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=7SeqKHv/ZBlSh8p5XFP4hGfUHlTgtszrSBsEcrin+6A=;
+	b=u1JDijYBCI/buS45Mmg5ZlRNM1rNY2k2BNB8ZgLjaKLwUA+JO/yGxpYD9mWAMeR/qyF7
+	 Ztwry4tzK3WQlPVmhkrz+2NvzBnpxTGwjYy4UazFIoC3WiHaLR3lK6fCS6cPfaNWHZ/DU
+	 Ow1XWWP9PJT4cQtTgYHCQTzUkXR1rJv4yRoB1o6+hNlDzmyrRNJ0uLRT5U6UKma3Iamuq
+	 atf45ByN8QTPkYF20DzGOxDNHOmRxAgD85w4AcghuBm5jMIgnBFqbVYhzntsmhW3H40m/
+	 Qt9NZnfjdc4I+WrhqCwuho0iw6DmrIqI2hnvyqw3YtbBM4HFi/IRrdxgKshfm2o/UNA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 544E41F000DA;
-	Fri, 25 Dec 2026 01:36:07 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 020641F000DC;
+	Fri, 25 Dec 2026 01:36:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798162568;
-	bh=7uSjRzt8PLl9MFzcV+iOeLE0BUli13MOdyGJ4DwUIM0=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=ItbzdmSOQPitDO2zbp+uXTkkdzETBXfPw+VKfItdoP42mDuJ+1DAzYFQNnAEvvhJf
-	 ZxyUs8/VORBI+u/1HK8PwaQXaLbpt/VKL+zpBp+y66SYM7vokclK7j/h87GOIocq+G
-	 wPY7L0+AU8uy4rr4/lWZec9uzFK/mGh+zAFeDTDdp3RzapXOTjRBHKbWioKu7ppvuL
-	 RE+j4b3EjLyCnB/QBV4xoX8qH2V2ICJJZ3skiFuGt5EeGhNU4uzSo37n0w89OR90SX
-	 dzTDGm7tQJdhre7F1ZKHYvBwWtoVV/FRfdsjinHlH/6VrqLHRMAxUPz+zsNlK1wO2A
-	 Yx8GtJ7SVMnmQ==
+	s=k20260515; t=1798162569;
+	bh=7SeqKHv/ZBlSh8p5XFP4hGfUHlTgtszrSBsEcrin+6A=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Z48qNwxSPeY/4mxvW1FoDFUig/E/I6uTlv4B7VsND/MtZzBScnEUBv0OI9oPcsw54
+	 MeEIKYO3aVfR1t49qct7sUja8IVrbGCHkb3/cC5YHjI9TyK4tGv1X0UVFB6XXRsoYW
+	 i5JPc8US7aQmE7wp8JEtRmfpdeggPcLqWOEkedcw9iWVK9T4VrjI/PFpo1bBuBr6K3
+	 1ruzJZp49UoXzxmD6H8UeY/Wx+/ji1ir7YMNjshWZqdHXYhO3TdwFsrc3TLn7HAqpR
+	 8eJIbHNkdLMyfjpqUAu4+N1/RMS51E0ROwerDpWU2Ahd00ZaR2Fyj64JEwve/xIvgK
+	 BiQaqbOUbl9Hw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A61A657797;
-	Fri, 25 Dec 2026 01:36:06 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 862AE5779F;
+	Fri, 25 Dec 2026 01:36:07 +0000 (UTC)
 From: Jing Lin via B4 Relay <devnull+kayano050408.gmail.com@kernel.org>
-Subject: [PATCH v12 0/5] usb: gadget: gadgetfs: fix ep0 request lifetime
- and control races
-Date: Fri, 25 Dec 2026 10:35:35 +0900
-Message-Id: <20261225-gadgetfs-ep0-v12-0-91590e57938d@gmail.com>
+Date: Fri, 25 Dec 2026 10:35:38 +0900
+Subject: [PATCH v12 3/5] usb: gadget: gadgetfs: NAK new setups while ep0
+ buffer is in use
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,12 +84,9 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAGfILWsC/33NTQ6CMBAF4KuQrq3pDLSCK+9hXJR2gBr5CUWiI
- dxdiguNRpdv8r43E/PUO/JsH02sp9F51zZLANxEzFS6KYk7uxwYClQAqHipbUlD4Tl1ghcGUcp
- YSL2TbCFdT4W7rXvH0zP7a34mM4SN0KicH9r+vj4cs9D7MT1mXPAU8kQlRpFK4FDW2l22pq1Zm
- B5B/NMgAtfWKpsZbQi/OLw4An5yWLiOc8gSlQpr5Tuf5/kBjniPNzkBAAA=
-X-Change-ID: 20261126-gadgetfs-ep0-fc2255305a75
+Message-Id: <20261225-gadgetfs-ep0-v12-3-91590e57938d@gmail.com>
+References: <20261225-gadgetfs-ep0-v12-0-91590e57938d@gmail.com>
+In-Reply-To: <20261225-gadgetfs-ep0-v12-0-91590e57938d@gmail.com>
 To: Neill Kapron <nkapron@google.com>, 
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: Alan Stern <stern@rowland.harvard.edu>, linux-usb@vger.kernel.org, 
@@ -98,136 +94,564 @@ Cc: Alan Stern <stern@rowland.harvard.edu>, linux-usb@vger.kernel.org,
  syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com, 
  stable@vger.kernel.org, Jing Lin <kayano050408@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798162565; l=6386;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798162565; l=19071;
  i=kayano050408@gmail.com; s=20261106-gadgetfs-gmail;
  h=from:subject:message-id;
- bh=u2tdrcwZTG8QyFAZswZU0tbOpKSEgFo2pDwvo+BNneM=;
- b=JYAIS4N22TT+cuLMGjoMbUjnPdZILYkv1qd9/MYruipQ7KBw02SWwcmVwQmDEphyaxSVfJFHD
- CZVjKdxOBFRAmg8PILQLA/lRtB4eZydmBP3DlF62CRXe8aowjPY8OdH
+ bh=WG9wa5DzS/yn9XEj1dnJ6vq8YZAME6ErVXJDxuh6bjo=;
+ b=VCyMC7o31TGcO6gc7fhdDn/jkvCyO71RslG9X97JAfDfWAdbGV7ZkvdtGwD5U0Ebdy21Q5WOX
+ 3OMXJvvheKgCLfyRRSmAGwkD1txW+0X8N68y+wptsMaOvufoi4XLibm
 X-Developer-Key: i=kayano050408@gmail.com; a=ed25519;
  pk=DtAI52kU3F0sVbAiS4n+5b4UKMnVF398eKHlj3H9KBY=
 X-Endpoint-Received: by B4 Relay for
  kayano050408@gmail.com/20261106-gadgetfs-gmail with auth_id=1433
 X-Original-From: Jing Lin <kayano050408@gmail.com>
 Reply-To: kayano050408@gmail.com
+Content-Transfer-Encoding: 7bit
 
-This series fixes the ep0 request lifetime on unbind, setup_abort state
-races, lost completed control-OUT transfers and control-IN copy races,
-event counter underflow, and the const cast in gadgetfs_setup().
+From: Jing Lin <kayano050408@gmail.com>
 
-1/5 tracks active ep0 requests, removes dynamic ep0 request buffer
-    allocation and clean_req(), unlocks dev->lock around
-    usb_ep_set_halt(), protects dev->gadget_registered under dev->lock,
-    and dequeues and waits (with a 1-second timeout) before freeing
-    dev->req in gadgetfs_unbind().
-2/5 fixes setup_abort tracking across ep0_poll(), gadgetfs_disconnect(),
-    gadgetfs_suspend(), ep0_read() waits, and gadgetfs_setup().
-3/5 saves newly arriving SETUP packets in dev->pending_setup while ep0
-    is busy, while ep0_read() or ep0_write() is copying to or from
-    dev->rbuf, or while a completed control-OUT payload has not yet been
-    read, and replays them once ep0 is idle.
-4/5 dequeues ep0 events before dropping dev->lock for copy_to_user() to
-    prevent dev->ev_next underflow.
-5/5 removes the const cast on ctrl->wLength in gadgetfs_setup().
+For a delegated 3-stage control-OUT transfer, gadgetfs_setup() submits
+the data-stage request immediately and the controller acknowledges the
+transfer to the host as soon as it completes, before userspace calls
+ep0_read() to collect the payload.  If another control transfer arrives
+in the meantime, aborting the earlier state erases the completed
+transfer before userspace receives it, and reuses dev->req and dev->rbuf
+while ep0_read() may be copying to userspace.  Similarly, ep0_write()
+drops dev->lock while copying a delegated control-IN payload from
+userspace into dev->rbuf, allowing a concurrent SETUP packet to point
+dev->req->buf at a descriptor buffer or reuse dev->rbuf.
 
-The setup() callback runs in atomic context and may not sleep, so a
-mutex cannot serialize it against ep0_read() and ep0_write(); shared ep0
-state remains protected by dev->lock.
+Save a newly arriving SETUP packet in dev->pending_setup and return
+without submitting an ep0 request (so the controller NAKs the new
+transfer) while an ep0 request is active, while ep0_read() or
+ep0_write() is copying to or from dev->rbuf, or while a completed
+control-OUT payload has not yet been read by userspace.  Once the active
+request completes or fails and any userspace copy finishes, replay
+dev->pending_setup via ep0_replay_pending_setup() and stall ep0 with
+halt_ep0() if the replayed setup fails without being superseded.  If a
+new SETUP arrives while a 0-length request is being submitted, dequeue
+the request in queue_ep0_req() so both completing UDCs and
+non-completing delayed-status UDCs replay cleanly without double-queueing
+dev->req.  (The narrow race where userspace calls usb_ep_queue() after a
+new SETUP has already arrived on the wire before gadgetfs_setup()
+acquires dev->lock remains unavoidable without UDC changes.)
 
----
-Changes in v12:
-- Drop v11 2/6 (per-write memdup_user() in ep0_write()); instead guard
-  ep0_write()'s copy_from_user() on dev->rbuf with dev->ep0_copying and
-  the SETUP deferral/replay path in 3/5, and transition dev->state to
-  STATE_DEV_CONNECTED before copying without holding udc_usage across
-  user copies (1/5, 3/5).
-- Reject len > sizeof(dev->rbuf) in setup_req() and drop clean_req() and
-  dev->ep0_req_buf since gadgetfs_setup() already clamps transfers to
-  RBUF_SIZE (1/5).
-- Avoid leaving dev->ep0_req_queued set for 0-length requests so UDCs
-  that never invoke req->complete() for delayed-status requests do not
-  wedge ep0; track 0-length submissions in dev->ep0_zlp_queued while
-  serializing usb_ep_queue() with dev->ep0_submitting, dequeue a raced
-  0-length request before replaying pending_setup, and add a 1-second
-  timeout to the unbind wait (1/5, 3/5).
-- Protect dev->gadget_registered with dev->lock, release dev->lock
-  around usb_ep_set_halt() via halt_ep0(), only wake dev->wait from
-  ep0_complete() on STATE_DEV_UNBOUND, call setup_req(..., 0) and drop
-  the redundant dev->state != STATE_DEV_SETUP check in gadgetfs_setup(),
-  discard queued GADGETFS_SETUP events on unbind, and keep
-  dev->state = STATE_DEV_CONNECTED before queue_ep0_req() in ep0_read()'s
-  0-length ACK path so disconnect/unbind cannot be clobbered and a fast
-  follow-up SETUP does not falsely trigger setup_abort (1/5).
-- Report EPOLLIN | EPOLLOUT (without clearing setup_abort) in ep0_poll()
-  and EPOLLHUP | EPOLLERR in STATE_DEV_UNBOUND (returning -ESRCH from
-  O_NONBLOCK ep0_read() once events are drained), remove the redundant
-  local state variable in ep0_read(), use wait_event_interruptible_lock_irq(),
-  clarify the ep0_check_abort() comment, and discard GADGETFS_SETUP and
-  record setup_abort on GADGETFS_SUSPEND (1/5, 2/5).
-- Simplify pending-setup replay in 3/5 (remove setup_generation and the
-  extra generation checks), allow STATE_DEV_SETUP in replay, serialize
-  replay and setup with dev->ep0_setup_active, clear dev->setup_pending
-  on disconnect even from STATE_DEV_UNCONNECTED and on suspend/unbind,
-  and abort ep0_write() if suspend/disconnect/unbind happens during
-  copy_from_user() (3/5).
-- Link to v11: https://patch.msgid.link/20261212-gadgetfs-ep0-v11-0-a3b194680dd5@gmail.com
+In ep0_write(), drop a control-IN response if a new SETUP, disconnect,
+suspend, or unbind arrived during copy_from_user(), avoiding any extra
+per-write buffer allocation.  In ep0_read(), check dev->setup_wLength ==
+0 for zero-length status acknowledgments, report EPOLLIN in ep0_poll()
+for readable control-OUT transfers, and clear dev->setup_pending on
+disconnect, suspend, and unbind.
 
-Changes in v11:
-- Declare ep0_req_queued and the new ep0 state flags as 1-bit bitfields
-  in struct dev_data, and drop unrelated whitespace changes across the
-  series (1/6, 4/6, 5/6).
-- Drop the unused ep parameter from clean_req(), unify ep0 completion
-  handling in ep0_complete() via setup_out_pending instead of adding
-  dev_req_complete(), and simplify the buffer allocation check in
-  setup_req() (1/6, 2/6, 4/6).
-- Avoid returning -EBUSY from gadgetfs_setup() when dev->ep0_req_queued
-  is set so ep0 is NAKed rather than halted, and defer and replay setups
-  arriving while dev->ep0_req_queued is active alongside unread
-  control-OUT payloads (1/6, 4/6).
-- Clear setup_abort unconditionally on generation mismatch in
-  ep0_write(), drop the redundant !dev->setup_in check, and prepare
-  dev->req through setup_req() instead of open-coding the busy checks
-  and request fields (2/6, 4/6).
-- Link to v10: https://patch.msgid.link/20261126-gadgetfs-ep0-v10-0-8add6d9cace2@gmail.com
-
-Changes in v10:
-- Re-check setup_abort and dev->state in ep0_read() after waking from
-  the event wait before jumping to scan: (3/6).
-- Track the active control-OUT request with dev->setup_out_generation so
-  ep0_complete() ignores requests superseded before completion, and
-  check setup_generation in the ep0_read() control-OUT wait path (4/6).
-- Recheck dev->state and dev->setup_generation after queue_ep0_req()
-  re-acquires dev->lock in gadgetfs_do_setup(), increment
-  setup_generation on disconnect and unbind, and verify generation and
-  state before calling usb_ep_set_halt() in ep0_process_pending_setup()
-  (4/6).
-- Link to v9: https://patch.msgid.link/20261126-gadgetfs-ep0-v9-0-81b464c6e641@gmail.com
-
-To: Neill Kapron <nkapron@google.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Alan Stern <stern@rowland.harvard.edu>
-Cc: linux-usb@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com
+Fixes: 1da177e4c3f41 ("Linux-2.6.12-rc2")
+Suggested-by: Alan Stern <stern@rowland.harvard.edu>
 Cc: stable@vger.kernel.org
 Signed-off-by: Jing Lin <kayano050408@gmail.com>
-
 ---
-Jing Lin (5):
-      usb: gadget: gadgetfs: fix ep0 request lifetime on unbind
-      usb: gadget: gadgetfs: fix ep0 setup_abort tracking and reporting
-      usb: gadget: gadgetfs: NAK new setups while ep0 buffer is in use
-      usb: gadget: gadgetfs: prevent ep0 event counter underflow
-      usb: gadget: gadgetfs: avoid writing through the const setup pointer
+ drivers/usb/gadget/legacy/inode.c | 259 +++++++++++++++++++++++++++++---------
+ 1 file changed, 199 insertions(+), 60 deletions(-)
 
- drivers/usb/gadget/legacy/inode.c | 681 ++++++++++++++++++++++++++++----------
- 1 file changed, 498 insertions(+), 183 deletions(-)
----
-base-commit: 90d6263e867be7089b3d3323bef8d2accd327c77
-change-id: 20261126-gadgetfs-ep0-fc2255305a75
+diff --git a/drivers/usb/gadget/legacy/inode.c b/drivers/usb/gadget/legacy/inode.c
+index 531c85f81..15e27bf45 100644
+--- a/drivers/usb/gadget/legacy/inode.c
++++ b/drivers/usb/gadget/legacy/inode.c
+@@ -131,6 +131,7 @@ struct dev_data {
+ 
+ 	/* drivers reading ep0 MUST handle control requests (SETUP)
+ 	 * reported that way; else the host will time out.
++	 * Userspace is expected not to issue concurrent accesses to ep0.
+ 	 */
+ 	unsigned			usermode_setup : 1,
+ 					setup_in : 1,
+@@ -138,12 +139,18 @@ struct dev_data {
+ 					setup_out_pending : 1,
+ 					setup_out_ready : 1,
+ 					setup_out_error : 1,
++					ep0_copying : 1,
++					ep0_copy_aborted : 1,
++					setup_pending : 1,
++					ep0_setup_active : 1,
+ 					setup_abort : 1,
+ 					gadget_registered : 1,
+ 					ep0_req_queued : 1,
+ 					ep0_zlp_queued : 1,
+ 					ep0_submitting : 1;
+ 	unsigned			setup_wLength;
++	unsigned int			setup_out_len;
++	struct usb_ctrlrequest		pending_setup;
+ 
+ 	/* the rest is basically write-once */
+ 	struct usb_config_descriptor	*config, *hs_config;
+@@ -988,6 +995,9 @@ static inline void ep0_readable (struct dev_data *dev)
+ 	kill_fasync (&dev->fasync, SIGIO, POLL_IN);
+ }
+ 
++static void ep0_replay_pending_setup(struct dev_data *dev,
++				     unsigned long *flags);
++
+ static void ep0_complete (struct usb_ep *ep, struct usb_request *req)
+ {
+ 	struct dev_data		*dev = req->context;
+@@ -999,12 +1009,18 @@ static void ep0_complete (struct usb_ep *ep, struct usb_request *req)
+ 	dev->ep0_zlp_queued = 0;
+ 	if (dev->setup_out_pending) {
+ 		dev->setup_out_error = (req->status != 0);
++		if (dev->setup_out_error)
++			dev->setup_out_len = 0;
++		else
++			dev->setup_out_len = min_t(unsigned int, req->actual,
++						   sizeof(dev->rbuf));
+ 		dev->setup_out_pending = 0;
+ 		dev->setup_out_ready = 1;
+ 		ep0_readable (dev);
+ 	} else if (dev->state == STATE_DEV_UNBOUND) {
+ 		wake_up(&dev->wait);
+ 	}
++	ep0_replay_pending_setup(dev, &flags);
+ 	spin_unlock_irqrestore(&dev->lock, flags);
+ }
+ 
+@@ -1013,7 +1029,7 @@ static int setup_req (struct usb_ep *ep, struct usb_request *req, u16 len)
+ 	struct dev_data	*dev = ep->driver_data;
+ 
+ 	if (dev->setup_out_ready || dev->ep0_req_queued ||
+-	    dev->ep0_submitting) {
++	    dev->ep0_submitting || dev->ep0_copying) {
+ 		DBG (dev, "ep0 request busy!\n");
+ 		return -EBUSY;
+ 	}
+@@ -1052,6 +1068,21 @@ static int queue_ep0_req(struct dev_data *dev, unsigned long *flags)
+ 	ret = usb_ep_queue(ep, req, GFP_ATOMIC);
+ 
+ 	spin_lock_irqsave(&dev->lock, *flags);
++	if (ret == 0 && dev->ep0_zlp_queued && dev->setup_pending) {
++		int dq;
++
++		/*
++		 * A new SETUP arrived while a 0-length request was being
++		 * submitted.  Dequeue it if the UDC actually queued it; if
++		 * not (e.g. delayed-status UDCs that never call complete()),
++		 * clear ep0_zlp_queued so pending_setup can replay now.
++		 */
++		spin_unlock_irqrestore(&dev->lock, *flags);
++		dq = usb_ep_dequeue(ep, req);
++		spin_lock_irqsave(&dev->lock, *flags);
++		if (dq < 0)
++			dev->ep0_zlp_queued = 0;
++	}
+ 	dev->ep0_submitting = 0;
+ 	--dev->udc_usage;
+ 	if (ret < 0) {
+@@ -1061,6 +1092,8 @@ static int queue_ep0_req(struct dev_data *dev, unsigned long *flags)
+ 		if (dev->state == STATE_DEV_UNBOUND)
+ 			wake_up(&dev->wait);
+ 	}
++	if (!dev->ep0_req_queued && !dev->ep0_zlp_queued)
++		ep0_replay_pending_setup(dev, flags);
+ 	return ret;
+ }
+ 
+@@ -1091,6 +1124,48 @@ static bool ep0_check_abort(struct dev_data *dev)
+ 	return true;
+ }
+ 
++static int gadgetfs_do_setup(struct dev_data *dev,
++			     const struct usb_ctrlrequest *ctrl,
++			     unsigned long *flags);
++
++/*
++ * Replay a SETUP packet that was NAKed while ep0 was busy or while
++ * userspace had not yet finished copying control data.  Called with
++ * dev->lock held.
++ */
++static void ep0_replay_pending_setup(struct dev_data *dev,
++				     unsigned long *flags)
++{
++	if (dev->ep0_setup_active)
++		return;
++
++	dev->ep0_setup_active = 1;
++	while (dev->setup_pending && !dev->ep0_req_queued &&
++	       !dev->ep0_submitting && !dev->ep0_copying &&
++	       !(dev->setup_out_ready && !dev->setup_out_error)) {
++		struct usb_ctrlrequest	ctrl = dev->pending_setup;
++		int			status;
++
++		if (dev->state != STATE_DEV_CONNECTED &&
++		    dev->state != STATE_DEV_UNCONNECTED &&
++		    dev->state != STATE_DEV_SETUP) {
++			dev->setup_pending = 0;
++			break;
++		}
++		dev->setup_pending = 0;
++
++		status = gadgetfs_do_setup(dev, &ctrl, flags);
++		if (status < 0 && !dev->setup_pending &&
++		    (dev->state == STATE_DEV_CONNECTED ||
++		     dev->state == STATE_DEV_UNCONNECTED)) {
++			halt_ep0(dev, flags);
++		} else if (status == 0 && dev->ep0_zlp_queued) {
++			break;
++		}
++	}
++	dev->ep0_setup_active = 0;
++}
++
+ static ssize_t
+ ep0_read (struct file *fd, char __user *buf, size_t len, loff_t *ptr)
+ {
+@@ -1119,7 +1194,7 @@ ep0_read (struct file *fd, char __user *buf, size_t len, loff_t *ptr)
+ 			halt_ep0(dev, &flags);
+ 			retval = -EL2HLT;
+ 
+-		} else if (len == 0) {		/* ack SET_CONFIGURATION etc */
++		} else if (dev->setup_wLength == 0) {	/* ack SET_CONFIGURATION etc */
+ 			struct usb_ep		*ep = dev->gadget->ep0;
+ 			struct usb_request	*req = dev->req;
+ 
+@@ -1175,18 +1250,22 @@ ep0_read (struct file *fd, char __user *buf, size_t len, loff_t *ptr)
+ 			if (dev->setup_out_error) {
+ 				dev->setup_out_ready = 0;
+ 				dev->setup_out_error = 0;
++				dev->setup_out_len = 0;
++				ep0_replay_pending_setup(dev, &flags);
+ 				retval = -EIO;
+ 			} else {
+-				len = min (len, (size_t)dev->req->actual);
+-				++dev->udc_usage;
++				len = min_t(size_t, len, dev->setup_out_len);
++				dev->setup_out_ready = 0;
++				dev->setup_out_len = 0;
++				dev->ep0_copying = 1;
+ 				spin_unlock_irqrestore(&dev->lock, flags);
+-				if (copy_to_user (buf, dev->req->buf, len))
++				if (copy_to_user(buf, dev->rbuf, len))
+ 					retval = -EFAULT;
+ 				else
+ 					retval = len;
+ 				spin_lock_irqsave(&dev->lock, flags);
+-				--dev->udc_usage;
+-				dev->setup_out_ready = 0;
++				dev->ep0_copying = 0;
++				ep0_replay_pending_setup(dev, &flags);
+ 				/* NOTE userspace can't yet choose to stall */
+ 			}
+ 		}
+@@ -1350,29 +1429,48 @@ ep0_write(struct file *fd, const char __user *buf, size_t len, loff_t *ptr,
+ 			unsigned int	w_length = dev->setup_wLength;
+ 
+ 			dev->state = STATE_DEV_CONNECTED;
+-			retval = setup_req (dev->gadget->ep0, dev->req, len);
++			retval = setup_req(dev->gadget->ep0, dev->req, len);
+ 			if (retval == 0) {
+-				++dev->udc_usage;
+-				spin_unlock_irqrestore(&dev->lock, *flags);
+-				if (copy_from_user (dev->req->buf, buf, len))
+-					retval = -EFAULT;
+-				spin_lock_irqsave(&dev->lock, *flags);
+-				--dev->udc_usage;
+-				if (retval < 0)
++				bool aborted = false;
++
++				if (len > 0) {
++					/*
++					 * Guard dev->rbuf while copying from
++					 * userspace so a new SETUP arriving in
++					 * the meantime is deferred instead of
++					 * clobbering dev->req or dev->rbuf.
++					 */
++					dev->ep0_copying = 1;
++					dev->ep0_copy_aborted = 0;
++					spin_unlock_irqrestore(&dev->lock,
++							       *flags);
++					if (copy_from_user(dev->rbuf, buf, len))
++						retval = -EFAULT;
++					spin_lock_irqsave(&dev->lock, *flags);
++					dev->ep0_copying = 0;
++					aborted = dev->ep0_copy_aborted;
++					dev->ep0_copy_aborted = 0;
++				}
++				if (retval < 0) {
++					ep0_replay_pending_setup(dev, flags);
+ 					return retval;
++				}
++				if (dev->setup_pending) {
++					ep0_replay_pending_setup(dev, flags);
++					return -EIDRM;
++				}
+ 				if (dev->state != STATE_DEV_CONNECTED ||
+-				    dev->ep0_req_queued ||
+-				    dev->ep0_submitting ||
+-				    dev->setup_out_ready ||
+-				    dev->req->length != len)
++				    aborted) {
++					ep0_replay_pending_setup(dev, flags);
+ 					return -ECANCELED;
++				}
+ 				if (len < w_length)
+ 					dev->req->zero = 1;
+ 				retval = queue_ep0_req(dev, flags);
+ 				if (retval == 0)
+ 					retval = len;
+-				return retval;
+ 			}
++			return retval;
+ 
+ 		/* can stall some OUT transfers */
+ 		} else if (dev->setup_can_stall) {
+@@ -1461,6 +1559,9 @@ ep0_poll (struct file *fd, poll_table *wait)
+ 	if (dev->state == STATE_DEV_SETUP) {
+ 		if (dev->setup_in || dev->setup_can_stall)
+ 			mask = EPOLLOUT;
++		if (!dev->setup_in &&
++		    (dev->setup_wLength == 0 || dev->setup_out_ready))
++			mask |= EPOLLIN;
+ 	} else {
+ 		if (dev->ev_next != 0)
+ 			mask = EPOLLIN;
+@@ -1552,37 +1653,22 @@ config_buf (struct dev_data *dev, u8 type, unsigned index)
+ 	return len;
+ }
+ 
++/* Called with dev->lock held and dev->ep0_setup_active set. */
+ static int
+-gadgetfs_setup (struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
++gadgetfs_do_setup(struct dev_data *dev, const struct usb_ctrlrequest *ctrl,
++		  unsigned long *flags)
+ {
+-	struct dev_data			*dev = get_gadget_data (gadget);
+-	struct usb_request		*req;
++	struct usb_gadget		*gadget = dev->gadget;
++	struct usb_request		*req = dev->req;
+ 	int				value = -EOPNOTSUPP;
+ 	struct usb_gadgetfs_event	*event;
+-	unsigned long			flags;
+ 	u16				w_value = le16_to_cpu(ctrl->wValue);
+ 	u16				w_length = le16_to_cpu(ctrl->wLength);
+ 
+-	spin_lock_irqsave(&dev->lock, flags);
+-	if (dev->state == STATE_DEV_UNBOUND || !dev->req) {
+-		spin_unlock_irqrestore(&dev->lock, flags);
+-		return -ESHUTDOWN;
+-	}
+-	if (dev->ep0_req_queued || dev->ep0_submitting ||
+-	    (dev->setup_out_ready && !dev->setup_out_error)) {
+-		/*
+-		 * An earlier ep0 request is still active or a completed
+-		 * control-OUT payload has not yet been read; leave ep0
+-		 * unqueued so the controller NAKs rather than reusing
+-		 * dev->req or halting the endpoint.
+-		 */
+-		spin_unlock_irqrestore(&dev->lock, flags);
+-		return w_length == 0 ? USB_GADGET_DELAYED_STATUS : 0;
+-	}
+-	req = dev->req;
+ 	dev->setup_out_pending = 0;
+ 	dev->setup_out_ready = 0;
+ 	dev->setup_out_error = 0;
++	dev->setup_out_len = 0;
+ 
+ 	/*
+ 	 * If userspace has not collected a previous GADGETFS_SETUP event,
+@@ -1610,7 +1696,6 @@ gadgetfs_setup (struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
+ 			*temp = cpu_to_le16(RBUF_SIZE);
+ 			w_length = RBUF_SIZE;
+ 		} else {
+-			spin_unlock_irqrestore(&dev->lock, flags);
+ 			return value;
+ 		}
+ 	}
+@@ -1619,7 +1704,6 @@ gadgetfs_setup (struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
+ 		if (gadget_is_dualspeed(gadget)
+ 				&& gadget->speed == USB_SPEED_HIGH
+ 				&& dev->hs_config == NULL) {
+-			spin_unlock_irqrestore(&dev->lock, flags);
+ 			ERROR (dev, "no high speed config??\n");
+ 			return -EINVAL;
+ 		}
+@@ -1633,10 +1717,8 @@ gadgetfs_setup (struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
+ 	}
+ 
+ 	value = setup_req(gadget->ep0, req, 0);
+-	if (value < 0) {
+-		spin_unlock_irqrestore(&dev->lock, flags);
++	if (value < 0)
+ 		return value;
+-	}
+ 	value = -EOPNOTSUPP;
+ 	switch (ctrl->bRequest) {
+ 
+@@ -1746,6 +1828,7 @@ gadgetfs_setup (struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
+ 			dev->setup_wLength = w_length;
+ 			dev->setup_out_ready = 0;
+ 			dev->setup_out_error = 0;
++			dev->setup_out_len = 0;
+ 
+ 			/* read DATA stage for OUT right away */
+ 			if (unlikely (!dev->setup_in && w_length)) {
+@@ -1757,21 +1840,20 @@ gadgetfs_setup (struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
+ 				/* we can't currently stall these */
+ 				dev->setup_can_stall = 0;
+ 				dev->setup_out_pending = 1;
+-				value = queue_ep0_req(dev, &flags);
+-				if (dev->state == STATE_DEV_UNCONNECTED ||
+-				    dev->state == STATE_DEV_UNBOUND) {
+-					spin_unlock_irqrestore(&dev->lock, flags);
++				value = queue_ep0_req(dev, flags);
++				if (dev->state != STATE_DEV_CONNECTED)
+ 					return 0;
+-				}
+ 				if (value < 0)
+ 					break;
++				if (!dev->setup_out_pending &&
++				    !dev->setup_out_ready)
++					return 0;
+ 			}
+ 
+ 			/* state changes when reader collects event */
+ 			event = next_event (dev, GADGETFS_SETUP);
+ 			event->u.setup = *ctrl;
+ 			ep0_readable (dev);
+-			spin_unlock_irqrestore(&dev->lock, flags);
+ 			/*
+ 			 * Return USB_GADGET_DELAYED_STATUS as a workaround to
+ 			 * stop some UDC drivers (e.g. dwc3) from automatically
+@@ -1790,21 +1872,57 @@ gadgetfs_setup (struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
+ 		req->length = value;
+ 		req->zero = value < w_length;
+ 
+-		value = queue_ep0_req(dev, &flags);
+-		if (dev->state == STATE_DEV_UNCONNECTED ||
+-		    dev->state == STATE_DEV_UNBOUND) {
+-			spin_unlock_irqrestore(&dev->lock, flags);
++		value = queue_ep0_req(dev, flags);
++		if (dev->state != STATE_DEV_CONNECTED)
+ 			return 0;
+-		}
+ 		if (value < 0) {
+ 			DBG (dev, "ep_queue --> %d\n", value);
+ 			req->status = 0;
+ 		}
+-		spin_unlock_irqrestore(&dev->lock, flags);
+ 		return value;
+ 	}
+ 
+ 	/* device stalls when value < 0 */
++	return value;
++}
++
++static int
++gadgetfs_setup(struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
++{
++	struct dev_data		*dev = get_gadget_data(gadget);
++	unsigned long		flags;
++	u16			w_length = le16_to_cpu(ctrl->wLength);
++	int			value;
++
++	spin_lock_irqsave(&dev->lock, flags);
++	if (dev->state == STATE_DEV_UNBOUND || !dev->req) {
++		spin_unlock_irqrestore(&dev->lock, flags);
++		return -ESHUTDOWN;
++	}
++	/*
++	 * Do not clobber an active ep0 request, an in-progress userspace
++	 * copy on dev->rbuf, or a completed control-OUT payload waiting to
++	 * be read.  Save the SETUP packet and leave ep0 unqueued so the
++	 * controller NAKs until ep0 is idle and we can replay it.
++	 */
++	if (dev->ep0_setup_active || dev->ep0_req_queued ||
++	    dev->ep0_submitting || dev->ep0_copying ||
++	    (dev->setup_out_ready && !dev->setup_out_error)) {
++		dev->pending_setup = *ctrl;
++		dev->setup_pending = 1;
++		spin_unlock_irqrestore(&dev->lock, flags);
++		return w_length == 0 ? USB_GADGET_DELAYED_STATUS : 0;
++	}
++	dev->setup_pending = 0;
++	dev->ep0_setup_active = 1;
++	value = gadgetfs_do_setup(dev, ctrl, &flags);
++	dev->ep0_setup_active = 0;
++	if (dev->setup_pending && !dev->ep0_req_queued &&
++	    !dev->ep0_zlp_queued) {
++		ep0_replay_pending_setup(dev, &flags);
++		if (value < 0)
++			value = w_length == 0 ? USB_GADGET_DELAYED_STATUS : 0;
++	}
+ 	spin_unlock_irqrestore(&dev->lock, flags);
+ 	return value;
+ }
+@@ -1907,6 +2025,10 @@ gadgetfs_unbind (struct usb_gadget *gadget)
+ 	dev->setup_out_pending = 0;
+ 	dev->setup_out_ready = 0;
+ 	dev->setup_out_error = 0;
++	dev->setup_out_len = 0;
++	dev->setup_pending = 0;
++	if (dev->ep0_copying)
++		dev->ep0_copy_aborted = 1;
+ 	ep0_discard_event(dev, GADGETFS_SETUP);
+ 	wake_up(&dev->wait);
+ 	while (dev->udc_usage > 0) {
+@@ -1988,9 +2110,12 @@ static int gadgetfs_bind(struct usb_gadget *gadget,
+ 	dev->ep0_req_queued = 0;
+ 	dev->ep0_zlp_queued = 0;
+ 	dev->ep0_submitting = 0;
++	dev->ep0_setup_active = 0;
++	dev->setup_pending = 0;
+ 	dev->setup_out_pending = 0;
+ 	dev->setup_out_ready = 0;
+ 	dev->setup_out_error = 0;
++	dev->setup_out_len = 0;
+ 	dev->state = STATE_DEV_UNCONNECTED;
+ 	spin_unlock_irq(&dev->lock);
+ 	return 0;
+@@ -2007,12 +2132,17 @@ gadgetfs_disconnect (struct usb_gadget *gadget)
+ 	unsigned long		flags;
+ 
+ 	spin_lock_irqsave (&dev->lock, flags);
+-	if (dev->state == STATE_DEV_UNCONNECTED ||
+-	    dev->state == STATE_DEV_UNBOUND)
++	if (dev->state == STATE_DEV_UNBOUND)
++		goto exit;
++	dev->setup_pending = 0;
++	if (dev->ep0_copying)
++		dev->ep0_copy_aborted = 1;
++	if (dev->state == STATE_DEV_UNCONNECTED)
+ 		goto exit;
+ 	dev->setup_out_pending = 0;
+ 	dev->setup_out_ready = 0;
+ 	dev->setup_out_error = 0;
++	dev->setup_out_len = 0;
+ 
+ 	INFO (dev, "disconnected\n");
+ 	next_event (dev, GADGETFS_DISCONNECT);
+@@ -2037,6 +2167,10 @@ gadgetfs_suspend (struct usb_gadget *gadget)
+ 		dev->setup_out_pending = 0;
+ 		dev->setup_out_ready = 0;
+ 		dev->setup_out_error = 0;
++		dev->setup_out_len = 0;
++		dev->setup_pending = 0;
++		if (dev->ep0_copying)
++			dev->ep0_copy_aborted = 1;
+ 		next_event (dev, GADGETFS_SUSPEND);
+ 		if (dev->state == STATE_DEV_SETUP)
+ 			dev->state = STATE_DEV_CONNECTED;
+@@ -2231,9 +2365,14 @@ gadget_dev_open (struct inode *inode, struct file *fd)
+ 		dev->ep0_req_queued = 0;
+ 		dev->ep0_zlp_queued = 0;
+ 		dev->ep0_submitting = 0;
++		dev->ep0_copying = 0;
++		dev->ep0_copy_aborted = 0;
++		dev->ep0_setup_active = 0;
++		dev->setup_pending = 0;
+ 		dev->setup_out_pending = 0;
+ 		dev->setup_out_ready = 0;
+ 		dev->setup_out_error = 0;
++		dev->setup_out_len = 0;
+ 		dev->state = STATE_DEV_OPENED;
+ 		fd->private_data = dev;
+ 		get_dev (dev);
 
-Best regards,
---  
-Jing Lin <kayano050408@gmail.com>
+-- 
+Git-155)
 
 
