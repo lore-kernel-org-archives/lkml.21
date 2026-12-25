@@ -1,79 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798201605;
-	b=qPMHdgxNBTS37P/Osd5D/HxopO/jSgbiLi13i1Et3xSo6PgQXWKP5vfmQtI5TAqEKpD9
-	 pKyz0G8XLouKLe/9kmLFZgOWP0YGQRgJ620jhOms1SuZWVX3Y38tWpIFLnmAOaZojRsd0
-	 aAWd7t1CvvH41Rg+WCZtxGQ0hdE2g8ZSh4aykgE+Ks2LDkUHfDWx3uvMcvLhbr2/zmhDa
-	 X/gx42VdTWgHpSShNPbqmW614WL8SsLslrehXbFLTVRjVeu74MKKKCIO6dhsZt/0YUYNR
-	 o0D5ljD013R3zi26DlCZdh3F4EMiodhTypJ/eFabX++kFytVtpwkPB5k4r+Qd9AWb+g==
+	t=1798201628;
+	b=YaGiaywhbETuPIv+P3Cq69pJNIFD4OWvNV7N2eybBoSdEMbWzRS1v/URvmHgpV3IjuQv
+	 s960u8ndOgdtDAO3EmvU1qAROa0eAX0Cd20kVOT74y0Ay32vFQBDKMMH0bfhN4/simWTb
+	 1LeWZcbg+fQNaxMJmPJ9VB1h014NFbdXDUcrprJcczByr2NusTgHmowIe9bhAkja7R+15
+	 eDJS0rOtymfzBb3tMSU+nZd/WorDyFzcILRM0wX7IHhQRk7btKV4xBLS3D/+Z3lOi+SZh
+	 q4W+5q3zWZS1j4fMZEhoxCuu3SpEjPc9xkl47V1kItwV8azF8DC+6DiHU8fM3Gu05Fw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798201605;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jG2pu/j+p2V8yedRTkOxrQq0O07QPfoQlJOawW1Fxek=;
-	b=mhQ06N4u233mOgt4M2lKTSFbqyh4E34Rx0CAK4t88MH549yrZCFwmucWtSv0KMeOQt2H
-	 5C0lKtWS1cuZcNVhRdf1ugIY4pFGr4XWxB/3qjl6JE0qd4QmYmAEIKkEIMlZkQ+QfvBpP
-	 +37x0Old90Kd1B3bVEA/V1xQbOq8d5OkemiwJcHkjfawxUDvEXkJdq0DE7rXVCjNVKZux
-	 okx6h89ZhnJxoM2mwMCE6KC6/JxrYNg5JdIHT9wnG4gELwAzz/N4AGpP6bSjUCNVtk6MC
-	 oEQ7J/7wyFNPXVyPbGaEh9vCjgAQKIrR9FSVxD0LuVDt9DDCR2EhSYfgEzBXCcU6D+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798201628;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:To:Cc:Message-Id:
+	 X-Mailer:MIME-Version:Content-Type:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=YYAoPfdwEmrHdpjwCayGj0VTcDXQp+udrJlpHBZOUzo=;
+	b=n0e9xbye7/OSGVYNQJzTlfPTWgWPpx5leI4GVlfDWrMC5ZSSrBEa9C8fe0qoxbcrO1wJ
+	 SRwWoajh773wzIFZj3KPPkmCFwUuXFy4sX1i4JyOW8CWtczGzNLIwTQm+G+0+Oi99sqyA
+	 q6Cnq3mPA0UndTQ3UB/9+OEd10QPJefTBMRnIflryY5rpOSuAd2jRx1CUTVagA1FNinP8
+	 vKPN2Bkli6JZwdJeM/UCrV9btX1dBohtWKfcF3Dz3o+HySk5yI5Z2QBg7ga49hFRkGA2C
+	 so1RJ9LbhK7DhuuSuTIuSOk0Wj0obxcfzRHH5w/+p8Kg/FkT/EMnAnYzhKYC6M+viKg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+j5sS+J;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bkYZRefP;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB73B606A323;
-	Fri, 25 Dec 2026 12:26:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86A85606A31F;
+	Fri, 25 Dec 2026 12:27:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+j5sS+J
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bkYZRefP
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798201605;
-	b=TsXQ2Js3prtBG/wPoC6MXsFoRcxrP7LqG5xmZTIiPsO5w6BlDTVnKP72LXS8X9YI2IQp
-	 5pezwQtdEngqsPsm7h/pZs5Z5SNSVDTARvZTo2FW8UWNUFm+ok8o2Tp73IfhCKU8tBQ7R
-	 xHaYm9xePRwuaAti8tHUjQG7Ahcwx5Ol9eJypU5MfC0wE9QT1POaJCkeP4ZtVJZ9spFnU
-	 +6zdIWshVtTle8eh/M3ovJZUFxSuln1XuLOa2k8euKssOZN2esI9uP6BYg4gpx+wL/QZf
-	 ZrXev/PH/h7/Z+rg5CPmoD5ZtQwN6xR7ToS6tlhLLuK24yWRRYAd6RIKnKlxpWKgJYA==
+	t=1798201628;
+	b=BSJHHoa34+WKFP30gcxmV6arteTnD33bdZPEyuuuwVoT6ED07E0tENaB6G+X9nSwMvgj
+	 3dthkBBU6JoWxCbIZ5JaZBfBTEOsT8LfKefatlzJ8YH2w5Gn4SEfCh6ACaqyKoJl0G1sV
+	 HU321Rp+7HnBTd+hHDvmqKxGPp90J/74O9JyrzrI0WrE1GinALhTfrwoGHQrfWx5etMWP
+	 q9OB/aisNhn8k+RtAf9LOClU6AlkOqf1as275Zc0jaw9V3cees+nxkuFJVJCLlwMTqJ3P
+	 QiU3fvtohEtoGNDrXPuJR8j3cV3mSAYkkbjHOOhwg20frYnhehJ7emRQ/eUo5SNYFjw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798201605;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jG2pu/j+p2V8yedRTkOxrQq0O07QPfoQlJOawW1Fxek=;
-	b=ypwxIppOsBJjLlZg82wLC15iKyvb2XGm4HTGx8vTen2rJiFG/vb5Eas5bLZPPyZoN+gK
-	 /blYdnWTBagNav/ifCBNLCsQBttFco6mgvsfabOSyHugcolRb4RnQt39GDjUIDP9K+0L+
-	 9dGIiOaURUtysCG04ZQVN01N803vZEJ1Xfoegv4Ql9WkRkoxjzhvNa8LM9vDMvnL+ZRR/
-	 fRz99fZ5HDmResbLJgb+kkfSml0haCv6qsbPFff/KT5OYFmZScl9Vz0lVblYv79yi2kvW
-	 XsLgT1onf2H0AKHDSiz2Whv7cpdMY+nBAzvhrN7594CaPXtkk2RawRHVYaKnL/6lRwg==
+	c=relaxed/relaxed; t=1798201628;
+	h=DKIM-Signature:Received:From:Subject:Date:To:Cc:Message-Id:X-Mailer:
+	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=YYAoPfdwEmrHdpjwCayGj0VTcDXQp+udrJlpHBZOUzo=;
+	b=LXOVcDChMMPb90XoMhgoQy/frVJArAQnbSsNmXZNBKqmYZg1ERmHtycCBduEu1EK+AY3
+	 sLg2kYMHChe1Dl6NQPC5Zhti//NBJW0IjAx6zP0TxCGp+8+SRKFfsc+GSon7cQCP7CPC/
+	 NFzFWYa3/bIFcOO98hKoFMaPO9OlKmdRM1+QnpHdOXHs9lIkULQW8RSh13rOfvujZp0NJ
+	 bhmqXMDmSZfXNJMna9HEQflltLcpBqaKvYo4admKREv4gsyiyDfy+57UoQr2jYAWymU13
+	 swStARN9UySiDsRfYJEPtYYhPXHT5gv1gWN7AhQMw0HiD2syqBc1qFfZuTwwIOBIflA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AB0EB1F000DA;
-	Fri, 25 Dec 2026 12:26:44 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id AFB421F000DA;
+	Fri, 25 Dec 2026 12:27:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798201605;
-	bh=jG2pu/j+p2V8yedRTkOxrQq0O07QPfoQlJOawW1Fxek=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=k+j5sS+JLjKJA7cNU4wyGwOOxicB7Drrt6uY0lOQC2va6JNTaNr/O7y4bN1rD+Lkj
-	 OQFySJkzENCVDs3bvx+bvF6gAaibGWiH0decV5o2oeHux8ZvvE8B1pbY1zlQNOc42l
-	 QXtT7i+rR5D/je4tsmfc6r8AUYLPLl0lm3j28FO1H6ElEDzaIEx2mXnMGoTHZ5Xh6s
-	 3kdCwBnYLNP+ciYeQCSfsu8CRSCOax+1WPlcfpJSRA4YcFRgnUXWOdTV9G1v6KcCm1
-	 FUfvvExMLWQ9GsTA4UHYyUnlzzwHCHeTINVwcnm/QrZNv8RvvHqwTJhTyu23v0kdBL
-	 suyvpbsFssvBA==
+	s=k20260515; t=1798201628;
+	bh=YYAoPfdwEmrHdpjwCayGj0VTcDXQp+udrJlpHBZOUzo=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=bkYZRefPenOTTboQ8zNMoGXb2JHW5lUTuYN/kk3oG1K/5Bz1cA1U0myMsaKYiH1np
+	 A2fTKEyRg0w5JHct2Bv75dRI07rHz5SRwMbs5MsnOXj9tTjbLF5xGI03hCXD1vuF5f
+	 ajDcSRSlmR5zBiQpA2lJvZEK0dP759N4y8lClyt/UaD9mMD+baoICsRaSBOwyasUYs
+	 cfDNg7pClV45hbbg90ZdODgpKqoKbb5W9mTSu5hHaCpExMt1dxhXgQc+chaXGwGArI
+	 e/a/RhTixLyMNC6uyklSJmrLmcc26w0Gf8NvSyUN6+scN1wik2xgzQo4Kyed0iaJpj
+	 QWG5hZBVbjEhw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3B6935796D;
-	Fri, 25 Dec 2026 12:26:44 +0000 (UTC)
-From: Nizat Mikayilli via B4 Relay <devnull+nacht.dxdmail.cc@kernel.org>
-Date: Fri, 25 Dec 2026 13:26:42 +0100
-Subject: [PATCH v2 1/4] dt-bindings: display: panel: anapass,ana38407: Drop
- vddio-supply
+	by lkml.kernel.org (Postfix) with ESMTP id 4452757940;
+	Fri, 25 Dec 2026 12:27:07 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+Subject: [PATCH] media: visl: release m2m context before freeing resources
+Date: Fri, 25 Dec 2026 20:27:06 +0800
+To: Daniel Almeida <daniel.almeida@collabora.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Hans Verkuil <hverkuil@kernel.org>, linux-media@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Message-Id: <20261225122706.352-1-luob87709@gmail.com>
+X-Mailer: b4 0.16.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,78 +89,69 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-gts9wifi-enable-display-v2-1-9753842637b4@dxdmail.cc>
-References: <20261225-gts9wifi-enable-display-v2-0-9753842637b4@dxdmail.cc>
-In-Reply-To: <20261225-gts9wifi-enable-display-v2-0-9753842637b4@dxdmail.cc>
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Jessica Zhang <jesszhan0024@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Nizat Mikayilli <nacht@dxdmail.cc>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798201602; l=1428;
- i=nacht@dxdmail.cc; s=20261004; h=from:subject:message-id;
- bh=2uiXVSzCig/kCtEgKtTSqJjl5WbolnE2MRnZBOF+OmY=;
- b=Gu/Ls1n1AlaLHVQF7neiHEDI7qKAj3J+A+WDq7D9rtyECIU+gdzwuoyXJY4Xk/S0vKoS9xqft
- gXWuLFkYvdYA82OUlLTLUIi704ofrqGCqL9VlXqG6EogimBTJAW1lJ8
-X-Developer-Key: i=nacht@dxdmail.cc; a=ed25519;
- pk=Kay3P3pOJq5klUD+0/I8QX8JGOh0CeQXEwRVv7CMm4k=
-X-Endpoint-Received: by B4 Relay for nacht@dxdmail.cc/20261004 with
- auth_id=1111
-X-Original-From: Nizat Mikayilli <nacht@dxdmail.cc>
-Reply-To: nacht@dxdmail.cc
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798201626; l=1981;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=EGvlc4+WFbJpgoHivIVday3VeZbnyKozTtCXVqsMXNE=;
+ b=sXGkW/iGlWPgGLlPOyzlji3RSJMyPHJaKYtm92pRYWMSPy//EUYSlL1loVEjsDbWhCn4wrUgy
+ KtuhtiQGj//DabgtaZmUo5FG/RiilhTZ1d8E+n5q/f78M1BjJUue959
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 Content-Transfer-Encoding: 7bit
 
-From: Nizat Mikayilli <nacht@dxdmail.cc>
+From: Bin Luo <luob87709@gmail.com>
 
-The panel node in the vendor device tree of the Galaxy Tab S9 Wi-Fi lists
-only one supply, which the binding describes as vci. The panel also works
-with L12B, the vddio-supply in the example, turned off.
+visl_release() frees ctx->tpg, removes and exits ctx->fh, and calls
+v4l2_ctrl_handler_free(&ctx->hdl) before calling
+v4l2_m2m_ctx_release(ctx->fh.m2m_ctx).
 
-Drop vddio-supply. The binding is new in 7.5 and no device tree uses it
-yet.
+v4l2_m2m_ctx_release() waits for any running visl_device_run() job
+(which uses ctx->tpg and ctx->hdl) and stops streaming via
+visl_stop_streaming() -> visl_queue_cleanup() ->
+v4l2_ctrl_request_complete(..., &ctx->hdl). Calling
+v4l2_ctrl_handler_free(&ctx->hdl) beforehand destroys ctx->hdl._lock
+and causes v4l2_ctrl_request_complete() to lock the destroyed mutex
+and re-bind the request to &ctx->hdl right before kfree(ctx). Closing
+the media request fd afterwards triggers a slab-use-after-free in
+v4l2_ctrl_request_unbind().
 
-Fixes: 175aac4cfd77 ("dt-bindings: display: panel: Document Anapass ANA38407 DDIC")
-Signed-off-by: Nizat Mikayilli <nacht@dxdmail.cc>
+Release ctx->fh.m2m_ctx first so all jobs and pending requests finish
+while ctx->tpg and ctx->hdl are still valid, then tear down tpg, fh,
+and the control handler, matching the unwind order used in visl_open()
+and other stateless mem2mem decoders.
+
+Fixes: 0c078e310b6d ("media: visl: add virtual stateless decoder driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Luo <luob87709@gmail.com>
 ---
- .../devicetree/bindings/display/panel/anapass,ana38407.yaml          | 5 -----
- 1 file changed, 5 deletions(-)
+ drivers/media/test-drivers/visl/visl-core.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/display/panel/anapass,ana38407.yaml b/Documentation/devicetree/bindings/display/panel/anapass,ana38407.yaml
-index 7811ea355026..a5903cdbc5c0 100644
---- a/Documentation/devicetree/bindings/display/panel/anapass,ana38407.yaml
-+++ b/Documentation/devicetree/bindings/display/panel/anapass,ana38407.yaml
-@@ -29,14 +29,10 @@ properties:
-   vci-supply:
-     description: Analog voltage rail
+diff --git a/drivers/media/test-drivers/visl/visl-core.c b/drivers/media/test-drivers/visl/visl-core.c
+index 5e9bdd425d4a..f05896a8a579 100644
+--- a/drivers/media/test-drivers/visl/visl-core.c
++++ b/drivers/media/test-drivers/visl/visl-core.c
+@@ -392,13 +392,13 @@ static int visl_release(struct file *file)
  
--  vddio-supply:
--    description: I/O voltage rail
--
- required:
-   - compatible
-   - reg
-   - vci-supply
--  - vddio-supply
-   - reset-gpios
+ 	dprintk(dev, "Releasing instance %p\n", ctx);
  
- unevaluatedProperties: false
-@@ -55,7 +51,6 @@ examples:
++	mutex_lock(&dev->dev_mutex);
++	v4l2_m2m_ctx_release(ctx->fh.m2m_ctx);
++	mutex_unlock(&dev->dev_mutex);
+ 	tpg_free(&ctx->tpg);
+ 	v4l2_fh_del(&ctx->fh, file);
+ 	v4l2_fh_exit(&ctx->fh);
+ 	v4l2_ctrl_handler_free(&ctx->hdl);
+-	mutex_lock(&dev->dev_mutex);
+-	v4l2_m2m_ctx_release(ctx->fh.m2m_ctx);
+-	mutex_unlock(&dev->dev_mutex);
  
-             reset-gpios = <&tlmm 125 GPIO_ACTIVE_LOW>;
-             vci-supply = <&panel_vci>;
--            vddio-supply = <&vreg_l12b_1p8>;
- 
-             port {
-                 panel_in: endpoint {
-
+ 	kfree(ctx->tpg_str_buf);
+ 	kfree(ctx);
 -- 
-2.56.1
+2.43.0
 
 
