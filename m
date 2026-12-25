@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.106.246.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798174217;
-	b=OPU/3JYOYe0TTFy29Xk5p8Rhypt2rF3ZyeYtb4FVOKDYzQ9oG5jSqkr5jeSNOqosCo1Y
-	 6Cu2mgawchdQThSDVQSn4wDkqK4Kd7UbPji2TzJQbF3wROja785LvFfBYmPAhYGcgNnBm
-	 v4MlvyBuh84Aoekp6++YRJ2TrHuqOJDWEdkKI+zVusoAp864YRfTfM9L/xu4Dm0zBQ+/O
-	 ydm7CmJnwbY8hQSBfYIcg1D6KNwderijFWzD627rHE++XByoDZ+b1OTikrCYlkk0Uty1M
-	 ksoMhxLAeTTK6haTJ1RQJrIhL3SsdxR908pEXGm8PXzahMOkADFNa+CJUK2roJExVGA==
+	t=1798174229;
+	b=Egs0lzzJKioA5XQuUqbCv6F5q4Sq8bX7X5mZPkiuxeTB+YW5y1lJG7B/q2oIB0/BVy4f
+	 CzxSVrcLJ2gvEtV5Yz1FVgrqOha1ABYApJJ42pwikh5YZl5zUOCv+A7jLE38ILc8oWjXD
+	 hKl6z4fa/IpluWIPPpRdaSYHL8oUwHogqbpXK6xXvZFS7CI7CLd75P785E2pkuq4grZ0m
+	 HTEiBJFkTWOopOP70etWCVTm4PbfaLmS6fUqCJft+ypRK5G69dPPk54LV1RVRWS8c7WOo
+	 0JrEdlu1A6fB7gDT4WsPVoo6hKsZv8jceuZsv9NLexcVDL4p2OFnWSqe1LtJtbMMD+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798174217;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798174229;
 	h=DMARC-Filter:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 Content-Type:X-Originating-IP:X-ClientProxiedBy;
-	bh=CQTYAVB79OLFsRVlsYtRbZHgbIOqmhBwOtJ37+tfwB8=;
-	b=eztMjVce4sPP4VGzB6aLwo05JSdudDpkMMhPPMGdpwCcdME0IQdoOlIIHp5w8eIMAEm/
-	 I7UDv9QDnPAsymm1Dr02x6smaJT4Bpif/PNsh+VWHvjq559ASIGmEfAEyOnYieq0rk6fG
-	 JOXVPH1ytvHw2nYAVwmOoIOKkIeLg8ptGvVFam9fljcWeiiY/F8GWj06rPO/crO8RmSKx
-	 H+9eAmm+q91xdrAXBuZSUFM5/lu2dfVL//kieV5EQtzImKd9xnEs2f2LPhXuyR9JUfYKL
-	 iMhjXvjCObYfHMcTlqB2lBWvvGVfaGVbxfJdRhRptOL8+YLwn8Cz4iW/cV0C0BEmarw==
+	bh=TwRa8y2Da12ASwRHFR2ZKgwjPUMGJYfznkpXLbGdkf8=;
+	b=GR+W0vJEbhgwH5R7NlCZWOvUhFwBJBd3S43Wlccz2rUI6IvEoG2Me7RxfiER0e6bRBPM
+	 F4JECKrACQRCQPJjOyZvd1e0/7Yt/7cb1oO3vXsv5qWlaEqLG+9QFQ8Q+WohG7ldw0WA/
+	 04BekOZ3rnAOy0He1Gf5KjsyS6oa+V1YuJjGXFKj/g7QH31CdeR2GpHBT8K6o7M16jbHT
+	 qGLwRvgHllCenCgvzGeGpX9KSeTGeAtCoRI9UoGSOCtK8OiSIUnVmWk8G/nOZFBUFdK+1
+	 0IBQ3xLV5qEn+Fk4VnnMAM9mgvR/jQ6zHb9Ldr/kCoqrw0WVEJfwVXqKQKVRqrj0jRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amlogic.com;
 	spf=pass smtp.mailfrom=amlogic.com;
@@ -24,15 +24,15 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from mailsc.amlogic.com (unknown [64.106.246.77])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3D00606A31A;
-	Fri, 25 Dec 2026 04:50:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3D00606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9A33606A685;
+	Fri, 25 Dec 2026 04:50:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9A33606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
 Received: from droid17-sz (10.28.11.139) by mailsc.amlogic.com (10.8.11.35)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 24 Dec
- 2026 20:50:11 -0800
+ 2026 20:50:06 -0800
 From: Cheng Li <cheng.li@amlogic.com>
 To: <vkoul@kernel.org>, <neil.armstrong@linaro.org>, <mani@kernel.org>,
 	<robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
@@ -44,13 +44,12 @@ CC: <linux-phy@lists.infradead.org>, <devicetree@vger.kernel.org>,
 	<linux-arm-kernel@lists.infradead.org>, <linux-amlogic@lists.infradead.org>,
 	<linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
 	<cheng.li@amlogic.com>
-Subject: [PATCH 6/6] arm64: dts: amlogic: gx: add CVBS DAC PHY support
-Date: Fri, 25 Dec 2026 04:49:53 +0000
-Message-ID: <20261225044953.2099654-2-cheng.li@amlogic.com>
+Subject: [PATCH 5/6] arm64: dts: amlogic: g12a: add CVBS DAC PHY support
+Date: Fri, 25 Dec 2026 04:49:52 +0000
+Message-ID: <20261225044953.2099654-1-cheng.li@amlogic.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261225044953.2099654-1-cheng.li@amlogic.com>
+In-Reply-To: <20261225-cvbs-community-v1-0-d672929ce26f@amlogic.com>
 References: <20261225-cvbs-community-v1-0-d672929ce26f@amlogic.com>
- <20261225044953.2099654-1-cheng.li@amlogic.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,33 +64,35 @@ Content-Type: text/plain
 X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
  (10.8.11.35)
 
-Add the CVBS DAC PHY node to the GXBB/GXL/GXM SoCs and hook it
-up on the affected boards, and enable CVBS output by default.
+Add the CVBS DAC PHY node to the G12A HHI syscon. The PHY is
+referenced by the VPU node on the U200 board so that the DRM
+CVBS encoder can control it via the generic PHY framework.
 
 Signed-off-by: Cheng Li <cheng.li@amlogic.com>
 ---
- arch/arm64/boot/dts/amlogic/meson-gx.dtsi   | 7 +++++++
- arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi | 4 ++++
- arch/arm64/boot/dts/amlogic/meson-gxl.dtsi  | 4 ++++
- 3 files changed, 15 insertions(+)
+ arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi | 9 +++++++++
+ arch/arm64/boot/dts/amlogic/meson-g12a-u200.dts   | 4 ++++
+ 2 files changed, 13 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/amlogic/meson-gx.dtsi b/arch/arm64/boot/dts/amlogic/meson-gx.dtsi
-index c1d8e81d95cb9..3689ba8e78170 100644
---- a/arch/arm64/boot/dts/amlogic/meson-gx.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/meson-gx.dtsi
-@@ -595,6 +595,11 @@ pwrc: power-controller {
- 					#power-domain-cells = <1>;
- 					amlogic,ao-sysctrl = <&sysctrl_AO>;
- 				};
+diff --git a/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi b/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi
+index 434df25f6247e..87b8e7427e267 100644
+--- a/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi
++++ b/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi
+@@ -1683,6 +1683,13 @@ mipi_analog_dphy: phy {
+ 						#phy-cells = <0>;
+ 						status = "disabled";
+ 					};
 +
-+				cvbs_dac: video-dac@2f4 {
-+					reg = <0x0 0x2f4 0x0 0x8>;
-+					#phy-cells = <0>;
-+				};
++					cvbs_dac: video-dac@2ec {
++						compatible = "amlogic,meson-g12a-cvbs-dac",
++							     "amlogic,meson-cvbs-dac";
++						reg = <0x0 0x2ec 0x0 0x8>;
++						#phy-cells = <0>;
++					};
+ 				};
  			};
  
- 			mailbox: mailbox@404 {
-@@ -659,6 +664,8 @@ vpu: vpu@d0100000 {
+@@ -2176,6 +2183,8 @@ vpu: vpu@ff900000 {
  			#address-cells = <1>;
  			#size-cells = <0>;
  			amlogic,canvas = <&canvas>;
@@ -100,36 +101,21 @@ index c1d8e81d95cb9..3689ba8e78170 100644
  
  			/* CVBS VDAC output port */
  			cvbs_vdac_port: port@0 {
-diff --git a/arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi b/arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi
-index 71bdb66e4f6da..7fc4333e0967b 100644
---- a/arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi
-@@ -287,6 +287,10 @@ &clkc_AO {
- 	clock-names = "xtal", "mpeg-clk";
- };
- 
-+&cvbs_dac {
-+	compatible = "amlogic,meson-gxbb-cvbs-dac", "amlogic,meson-cvbs-dac";
-+};
-+
- &efuse {
- 	clocks = <&clkc CLKID_EFUSE>;
- };
-diff --git a/arch/arm64/boot/dts/amlogic/meson-gxl.dtsi b/arch/arm64/boot/dts/amlogic/meson-gxl.dtsi
-index 59e7c6bb31e55..a0900e28a891b 100644
---- a/arch/arm64/boot/dts/amlogic/meson-gxl.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/meson-gxl.dtsi
-@@ -124,6 +124,10 @@ usb2_phy1: phy@78020 {
+diff --git a/arch/arm64/boot/dts/amlogic/meson-g12a-u200.dts b/arch/arm64/boot/dts/amlogic/meson-g12a-u200.dts
+index 91df4793dd6e9..ab829970f998a 100644
+--- a/arch/arm64/boot/dts/amlogic/meson-g12a-u200.dts
++++ b/arch/arm64/boot/dts/amlogic/meson-g12a-u200.dts
+@@ -428,6 +428,10 @@ cvbs_vdac_out: endpoint {
  	};
  };
  
 +&cvbs_dac {
-+	compatible = "amlogic,meson-gxl-cvbs-dac", "amlogic,meson-cvbs-dac";
++	status = "okay";
 +};
 +
- &efuse {
- 	clocks = <&clkc CLKID_EFUSE>;
- };
+ &ethmac {
+ 	status = "okay";
+ 	phy-handle = <&internal_ephy>;
 -- 
 2.49.0
 
