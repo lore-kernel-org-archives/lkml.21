@@ -1,101 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798228217;
-	b=B2SHyu0yN6/8HdcykjPtrXEAKMztB3YdobthF/GS+WRLrUeufgc6Vgr3bZtq0+Jqk3n6
-	 o2Vfo06vfcn/qe7gQEXZPfWxXkLc23WpbCQW27kAb8sstmuxfWHcxis0UgfTr4gvjgRF2
-	 oiz10fu9uaqjuhUzW0K0xBqWOIzCLlWqNqf3we4UIoyJedG87XEsBW8Y4iUIKzKXbTj56
-	 tL2/Xmd5GR6xq22D9gOAUrx6EuXg0Su/hNu4C6eNXmiGYiQv3JxZV3LETczykOfnUbSQL
-	 D0dRvELn3DJzI4nrR40sS175ZA3IBLlnPMXNRgnOkR6+yCPAmJjAwiZP2a7DS0k/Dvg==
+	t=1798228379;
+	b=ekKc51MMd9YAnZQTWlXfA11EEKqEU5iOjkzbuSJI0mbbAYD21UgQAzC3ZfTQbYkcPzZb
+	 AK4ZzDspJgczFwXOyR1yqpnbq25IO+NMZAWxAMbd+YDV6LVYQFa5yb7u4zQNLvCj2zH+6
+	 CpYEEZEYJsg5CRw7KUkAbyTNc02LjcPJrjcNtefVcPbd4WnCfDgDgyuSdCl5QCbCEY/+V
+	 Tue2/5D57z3sAJYSrnbMKyp9Tn5nhkWTC3CgZ7X3fDJwXIS38tLZdbE7JFcgjPGSmB58R
+	 fO9eGpWvTSkgeIaLXuG22/XvqdH0br2dx6LJwG5u1YrLCXWE2sxhCzTUx5eO1c/j0dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798228217;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=zKkoXycus4TK8yvaynG8BK7OOOawlUsD+ytEMVJb5RI=;
-	b=TLaVG1cCHZNSHZJGYoYDju1fKMvIowcYeB6MODzz2/gV7840bev0dn7dJ9J3c7r5a2j9
-	 V2IsXikqkCQJQEAlW2BO1IJ1oIuQdXdKrH11OK++eSWTyfeDsuXFPFRIb2IEiiGrenI/y
-	 u5hXGfpuKW0ZsinthO0uEXxp0iYoTOat6gOCI1mAdBhL2ZPuuSLkALrRTjx+B0tY5RJB1
-	 HwMn9W1QNtoubn0QPEigkAYBXsTQpeLHptRtqLh2ZqnWzichH4uDXdyWRSijPYoXq4g93
-	 LuTMKFPfYqCedqiKaLuF951eC+1tu6g+qPqYQl+pTF7VlaoSAkjf51lMBoNsrKzRBBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798228379;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=ry2xZ5m+/JsfllJ/I8CwUBhpcJc5885wmsYdaUVjELE=;
+	b=rO+u2Z9pgMP6HRhqzY6DDb8rEzROahVJwa15oQu+/BUxOnptvmT8KtrmdttrOAj1XuBk
+	 g3lLbRd24pA5tdwWR4PeNX4VItj6ZlzAHCR1C+XcJpoh+G9Af+M0jP1ob5nlQoocCsNM3
+	 Ng4C8T1y0SX91s0yAhYySeJCtAByUKzVwdX4bplf3RzUnNPv5pjSy0rtOEgzLZsqXPffV
+	 5zK8xUfO0iNR6X8NUfJ0ylavC7VqKnQSt6rzCZ3s7Ij7keiYd/5eQSu1ZVx3/cjlbbgce
+	 y20itulRCKKh2mpqPn/JJnkkGEKzMQwYMmlGg5vJvvLQ4kMdCu7ARhU/Yj0GAzYtc2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PLR8ioiD;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.136
+Received: from mail-oo2-f8.google.com (mail-oo2-f8.google.com [74.125.231.136])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA2EB606A68C
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 19:50:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA2EB606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PLR8ioiD
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-33fb4680717so5146877eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 11:50:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798228216; x=1798833016; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zKkoXycus4TK8yvaynG8BK7OOOawlUsD+ytEMVJb5RI=;
-        b=PLR8ioiDbOwNTgx7rtZ3LrcCxeQlolNF+AdYcy/wjCKBsqG1hK+x6a3pbQZyycruev
-         ovHwnogJ+YO5Z9rROqnBX4Sz24ZUhm8cXbGsMUaOJ001MO0JHxyOQRyofZIeE/jvnS0E
-         AlQ5cPNvDEZmSk1Bvb/W8gA8OTH2RKdTxQpODl0Myy+LNV0QVPMMUmYB/tCwf9rT6aFv
-         kTDfXnCNgJkk5IVYxNgbp0wy2a/woFs07f22yvy6DttD81xfl843g9Oe9DT8XVG1Swm0
-         nD6NfQtJa2mg2WP7bCW1wdSXeKnd7iCGTIq221I13dKgyKOobGIrJEiBCur4cj2Vm7oq
-         YJMw==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E4D7606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 19:52:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E4D7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo2-f8.google.com with SMTP id 46e09a7af769-867728e4e62so99034a34.0
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 11:52:59 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798228216; x=1798833016;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zKkoXycus4TK8yvaynG8BK7OOOawlUsD+ytEMVJb5RI=;
-        b=ApDf/mleSn1rduPnv9+/3opXnuJTzIYhSkcIRVLlJi+d7ycGNKn0Kvua9jwcJodKj9
-         bMf5O4Ao91E3zbJrPloowjuN658jEEnz3GGJUfe/Peu33rrLK+8aM/Oa9WftFWgjiNdt
-         5av4XmtcJeATZaZqAKa0xLc8NnLxYQfENNBx4BJNrAPvUA/pE8MjIQdsVs7TCibfFFJ1
-         GEnWLOqyaWEGzFYcEwdjB2jFNST0aOyiy5ORbT3Ei82i+TmnU3HlZckLK6KZfFHaH5ff
-         jCxrsDJF5BTc9U2F1HmnbGeHfy4SQr5wIwOALan/nEpQOR10siNYaSu1Jod/ATPdqqUI
-         G/8A==
-X-Forwarded-Encrypted: i=1; AL+hErHN/zIKiyxOv657JWniC8P18GcwB/woSEX7kLoJB7f8xe1iFZZ5E6BSs5GhvO/40sgeVee7goTl3QqXy7A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFXpiHcoXm5U+M59zeQROKpL0iEmwGJQycQYDlskWpRT3jEwjNP
-	eVkhbzYoEvq5QyzkkPuHko2rd3lWDJSdYqJysNvbu3HwqfVdjCz4dCi7XfiDsvI4
-X-Gm-Gg: AZFdTZfwTPU9MxsalEjyO1fhUSpHJ5MqoCcYqUl4dBrGr+askWZyoW7GLzCZCDSfQa9
-	sAcGQ+O+sDE/c3TjK67DT15v/EV/6d8uYuqD1K5/8+YQs/sdX5VF3HU++8WysBwFQBXf9I5NJ5S
-	TguwXQYQ/MuGXPshVDLKv9f8pdhaFLFrQk85O7DlT/Mh/vO35QUa7dczddy6OZkRhx3jh0IGbs9
-	gPVHcMLmbjdXRn0+R699x/n7UqaxyvXtb9UYqF3qcbxnJVKdTqxaD20ztXQz7//QeIJBQXL/VG8
-	32F84YEqycNTB/njAiL1aEsshdTN4We7GB+efc0GxPTK846bM2mgUUjFWPLxiss8JS3MRH1vFdq
-	dDqu30EYfq4RhQR9s0L9W/V4LAaIAIhZP5Sxquj9r/trmfjemSTMxV0maFRID25324jNKKCAJUM
-	SiSCfOiyg6yPWydFckhuYpmGyZ5LGj6NbWB3NbHhDgtzeZT0S/APSHr6sLyLPhBrwiAAxH+LG7j
-	/giNejrPHSQtA1j5qiXRPfmiErECf+CepqEoFICLDrs4rD1j831Nz0+mnW5LoZJpNGdBum8WaLv
-	VNS1MSQP7+pOcUTKOpKapbb4ifiXzX8lathEiewjkc7Fgasdr1rIQobaEfsez73wfLaC7TgyG3k
-	1f6/0hl7mhrZzukNdiVzRmJBjvbNOlx7StH1kwMxIRHoIcK+1RQVV5iNKoMU0K44+JlTAP/pa+q
-	BtSpMaT5/prhrohKfng6DZWsiDSuIMU8inSgKtXqD9hldh
-X-Received: by 2002:a05:693c:2d8a:b0:38a:c23c:300b with SMTP id 5a478bee46e88-38b27aa673amr18417575eec.24.1798228215999;
-        Fri, 25 Dec 2026 11:50:15 -0800 (PST)
-Received: from localhost.localdomain (c-107-3-155-154.hsd1.ca.comcast.net. [107.3.155.154])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d10adacf8sm24729877eec.8.2026.12.25.11.50.14
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 25 Dec 2026 11:50:15 -0800 (PST)
-From: Yifan Feng <evanfengff@gmail.com>
-To: Zhu Yanjun <zyjzyj2000@gmail.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>
-Cc: Bob Pearson <rpearsonhpe@gmail.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Vangelis Tasoulas <vangelis@tasoulas.net>,
-	linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yifan Feng <yifan.feng@bytedance.com>
-Subject: [PATCH rdma-next RESEND 3/3] RDMA/rxe: Set a completion status on the remaining check_ack() errors
-Date: Fri, 25 Dec 2026 11:50:08 -0800
-Message-Id: <20261225195008.54115-4-evanfengff@gmail.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
-In-Reply-To: <20261225195008.54115-1-evanfengff@gmail.com>
-References: <20261225195008.54115-1-evanfengff@gmail.com>
+        d=1e100.net; s=20260707; t=1798228378; x=1798833178;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ry2xZ5m+/JsfllJ/I8CwUBhpcJc5885wmsYdaUVjELE=;
+        b=W1FmXzkcZzJj5Ym061gPSi9NWwBt/OWDIftyURvdN/ztSxefdRCAq4Xp1hylCaSo8h
+         ZCLgTXwsKiRLEnYqRftkp3TzmJ+JejuM/HZbsu7vRV6Bv+BxmztgCkTUalj4ecdWtYpM
+         xgwcTPAmKSk182d1l4m8z/v0RLsqWVO+W5UygCsW4w6GzvgR8eFDs38hr6SGvTSx9i5r
+         0ZO7J8j5ICkTIDzEyIeqrpa34axshXLGLDHJpLSm1+QdqX+pljWUNrXw/KD8XdM5bMBO
+         RQEw+NCTe3UtjLevbqylKrHJi/1XJgCLsLqp9r7u5fhyO3Qe85g0L2JOn1zKQUw5OMJv
+         3alQ==
+X-Forwarded-Encrypted: i=1; AL+hErHBMaHKwnLsTzaFaM79TVbZTX1QTtMNzu9Lp07ySefZ9a/zUg4l7IDeowoMDPDGVW4sbIGiqvYx5Dd/oeA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFmiFJyIQ6GLR1dP0dHH8DlyMVwRjoj4RY37TeEkpP6Z9OrG+oZ
+	MWQpDMy6NZwVa7ebQ0plTASs5f5s49T6U9T34ykcMEm10Djecm79zFBoBCNr9/lqf+K8vfzzOpS
+	tgXGYjJXb5fsjbm1qau/KVINviQC2Tm1wYi/6NzTcR/tOhdhN9Y3xYIhKIMc=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,92 +58,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:2205:b0:55b:f88d:919f with SMTP id
+ 5614622812f47-5899ebccc15mr11360068b6e.53.1798228378487; Fri, 25 Dec 2026
+ 11:52:58 -0800 (PST)
+Date: Fri, 25 Dec 2026 11:52:58 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2ec99a.c821cf8b.1dec71.000e.GAE@google.com>
+Subject: [syzbot] [kernel?] WARNING: still has locks held in blk_mq_freeze_queue_nomemsave
+From: syzbot <syzbot+9a6994606d76e1569397@syzkaller.appspotmail.com>
+To: axboe@kernel.dk, linux-kernel@vger.kernel.org, luto@kernel.org, 
+	ming.lei@redhat.com, peterz@infradead.org, syzkaller-bugs@googlegroups.com, 
+	tglx@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Yifan Feng <yifan.feng@bytedance.com>
+Hello,
 
-check_ack() returns COMPST_ERROR in six places without setting
-wqe->status: a read response or an atomic acknowledge whose AETH
-syndrome is not an ACK, an atomic acknowledge for a work request that is
-not an atomic, an unexpected read response opcode while a read is in
-progress, a reserved AETH type and an unexpected opcode.
+syzbot found the following issue on:
 
-rxe_completer() warns about a work request that reaches COMPST_ERROR
-with IB_WC_SUCCESS and completes it anyway, so a response packet that
-takes one of these paths completes the work request with IB_WC_SUCCESS
-and byte_len set to the full length while no data was placed in the
-buffer.
+HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=117d5fbb580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=39b9a3d735fff91e
+dashboard link: https://syzkaller.appspot.com/bug?extid=9a6994606d76e1569397
+compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
 
-Set IB_WC_FATAL_ERR, as the sibling path for a read response of a
-non-read work request already does.
+Unfortunately, I don't have any reproducer for this issue yet.
 
-Fixes: 8700e3e7c485 ("Soft RoCE driver")
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/655f8fadb00f/disk-a79543c1.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/9aaff829c3ce/vmlinux-a79543c1.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/4bdb03bee563/bzImage-a79543c1.xz
+
+The issue was bisected by AI to:
+
+commit f6661b1d0525f3764596a1b65eeed9e75aecafa7
+Author: Ming Lei <ming.lei@redhat.com>
+Date:   Wed Nov 27 13:51:30 2024 +0000
+
+    block: track queue dying state automatically for modeling queue freeze lockdep
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=a09b9e82-7fa2-444c-a5e5-e6f60f4d2f6e
+
+AI-generated root cause summary:
+In blk_mq_unfreeze_queue_nomemrestore(), __blk_mq_unfreeze_queue() drops
+q->mq_freeze_depth to 0, clears q->mq_freeze_owner, and releases
+q->mq_freeze_lock before blk_unfreeze_release_lock() is called. If a concurrent
+operation (such as blk_mark_disk_dead() during DM_DEV_REMOVE) initiates a new
+freeze via __blk_freeze_queue_start() in this window, blk_freeze_set_owner()
+runs under q->mq_freeze_lock and overwrites q->mq_freeze_queue_dying to true.
+When the unfreezing thread subsequently executes blk_unfreeze_release_lock(), it
+checks q->mq_freeze_queue_dying outside the lock, finds it set to true, and
+skips rwsem_release(&q->q_lockdep_map, _RET_IP_), leaving q->q_lockdep_map held
+on the task and triggering a lockdep warning at process exit.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=9a6994606d76e1569397
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+9a6994606d76e1569397@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: f6661b1d0525 ("block: track queue dying state automatically for modeling queue freeze lockdep")
+
+====================================
+WARNING: syz.5.4015/20364 still has locks held!
+syzkaller #0 Not tainted
+------------------------------------
+locks held by syz.5.4015/20364: 1, on CPU#1:
+ #0: ffff888029b8ddb8 (&q->q_usage_counter(queue)#52){+.+.}-{0:0}, at: blk_mq_freeze_queue_nomemsave+0x15/0x20 block/blk-mq.c:206
+
+stack backtrace:
+CPU: 1 UID: 0 PID: 20364 Comm: syz.5.4015 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+Call Trace:
+ <TASK>
+ __dump_stack lib/dump_stack.c:94 [inline]
+ dump_stack_lvl+0x100/0x190 lib/dump_stack.c:120
+ print_held_locks_bug kernel/locking/lockdep.c:6847 [inline]
+ debug_check_no_locks_held+0x90/0xa0 kernel/locking/lockdep.c:6855
+ do_exit+0x16a4/0x2ae0 kernel/exit.c:1010
+ do_group_exit+0xd5/0x2a0 kernel/exit.c:1131
+ get_signal+0x20fa/0x2220 kernel/signal.c:3093
+ arch_do_signal_or_restart+0x91/0x7e0 arch/x86/kernel/signal.c:337
+ __exit_to_user_mode_loop kernel/entry/common.c:66 [inline]
+ exit_to_user_mode_loop+0x139/0x710 kernel/entry/common.c:101
+ __exit_to_user_mode_prepare include/linux/irq-entry-common.h:207 [inline]
+ syscall_exit_to_user_mode_prepare include/linux/irq-entry-common.h:230 [inline]
+ syscall_exit_to_user_mode include/linux/entry-common.h:343 [inline]
+ do_syscall_64+0x661/0x7b0 arch/x86/entry/syscall_64.c:107
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f41ab1a9c99
+Code: Unable to access opcode bytes at 0x7f41ab1a9c6f.
+RSP: 002b:00007f41abf96028 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+RAX: fffffffffffffffa RBX: 00007f41ab436190 RCX: 00007f41ab1a9c99
+RDX: 0000200000001a80 RSI: 00000000c138fd09 RDI: 0000000000000007
+RBP: 00007f41ab23e253 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f41ab436228 R14: 00007f41ab436190 R15: 00007ffc56a57278
+ </TASK>
 
 
-Signed-off-by: Yifan Feng <yifan.feng@bytedance.com>
 ---
- drivers/infiniband/sw/rxe/rxe_comp.c | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-diff --git a/drivers/infiniband/sw/rxe/rxe_comp.c b/drivers/infiniband/sw/rxe/rxe_comp.c
-index 917963ea7c2b..84517990dca3 100644
---- a/drivers/infiniband/sw/rxe/rxe_comp.c
-+++ b/drivers/infiniband/sw/rxe/rxe_comp.c
-@@ -316,6 +316,7 @@ static inline enum comp_state check_ack(struct rxe_qp *qp,
- 			     IB_OPCODE_RC_RDMA_READ_RESPONSE_ONLY))
- 				break;
- 
-+			wqe->status = IB_WC_FATAL_ERR;
- 			return COMPST_ERROR;
- 		}
- 		break;
-@@ -330,8 +331,10 @@ static inline enum comp_state check_ack(struct rxe_qp *qp,
- 	case IB_OPCODE_RC_RDMA_READ_RESPONSE_ONLY:
- 		syn = aeth_syn(pkt);
- 
--		if ((syn & AETH_TYPE_MASK) != AETH_ACK)
-+		if ((syn & AETH_TYPE_MASK) != AETH_ACK) {
-+			wqe->status = IB_WC_FATAL_ERR;
- 			return COMPST_ERROR;
-+		}
- 
- 		if (wqe->wr.opcode == IB_WR_ATOMIC_WRITE)
- 			return COMPST_WRITE_SEND;
-@@ -352,12 +355,16 @@ static inline enum comp_state check_ack(struct rxe_qp *qp,
- 	case IB_OPCODE_RC_ATOMIC_ACKNOWLEDGE:
- 		syn = aeth_syn(pkt);
- 
--		if ((syn & AETH_TYPE_MASK) != AETH_ACK)
-+		if ((syn & AETH_TYPE_MASK) != AETH_ACK) {
-+			wqe->status = IB_WC_FATAL_ERR;
- 			return COMPST_ERROR;
-+		}
- 
- 		if (wqe->wr.opcode != IB_WR_ATOMIC_CMP_AND_SWP &&
--		    wqe->wr.opcode != IB_WR_ATOMIC_FETCH_AND_ADD)
-+		    wqe->wr.opcode != IB_WR_ATOMIC_FETCH_AND_ADD) {
-+			wqe->status = IB_WC_FATAL_ERR;
- 			return COMPST_ERROR;
-+		}
- 		reset_retry_counters(qp);
- 		return COMPST_ATOMIC;
- 
-@@ -408,6 +415,7 @@ static inline enum comp_state check_ack(struct rxe_qp *qp,
- 			}
- 
- 		default:
-+			wqe->status = IB_WC_FATAL_ERR;
- 			return COMPST_ERROR;
- 		}
- 		break;
-@@ -416,6 +424,7 @@ static inline enum comp_state check_ack(struct rxe_qp *qp,
- 		rxe_dbg_qp(qp, "unexpected opcode\n");
- 	}
- 
-+	wqe->status = IB_WC_FATAL_ERR;
- 	return COMPST_ERROR;
- }
- 
--- 
-2.39.3 (Apple Git-146)
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
