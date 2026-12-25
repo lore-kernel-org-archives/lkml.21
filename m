@@ -1,45 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798164978;
-	b=YYgM0guDTjmzCgyzWP6eQxhA3FzqD+yQg86JziJk4pkDAlmK3VY2aMcVts34X7D4fRxZ
-	 +X6cFz2DhUfD0s4vb5MfndWD4ltxciI42bHfGxx5C+f/lGkaBNzV5evATbOVDht/bZuGT
-	 7IdEUNe0Ipeuo9anNrbWBYXtmi9D7vlkA4Woj0wK1vYLRjiEza+4muK8hUO7Kc22pqmZs
-	 V3wfVLk7RUxEuLqnb6YySbYRzR1uYLtctT9mOMUVFAFzbE6uzB/Z7mOhFAvLLW7TQxhl0
-	 hg2HnYkBGb0IbhNsjegsyzUMMeO+jpWFbdzjAhmqIjUTaLhk8O6zjvATGSimhQ7y6SA==
+	t=1798165216;
+	b=t1xks/XGxfD4A4hVvVXy0gIycklqwIW8MUSBx8RPUznm/o9iCY6esUAI3MO4A87EaKLQ
+	 At2Pe6i3l4ZfLnjtP9swYcnYud2rKoELVUOgL2cgaTN4o2PUiW7W5M14IzDYgiZ3aHmtQ
+	 96NDMip1II86aCLbZCQreStGnRCNI8A10NZuPScgijFn7iSgPyKrlm59KQKyepoqyTznB
+	 N+3n1/x+TSz9GBVT+ZqAlfLwAheAHnRrSyg7DL14nABMuFZ4ZQt9tq0dTBZWhgRSeZk/n
+	 YZsVf4hR9h6Fq+Wj6RkcymtEDnkYOZYUxiiyWeHE661fEzxlabVx6rIp/Taqtmujgrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798164978;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:To:Cc:Subject:From:X-Mailer:References:
-	 In-Reply-To;
-	bh=zOE6b2XmpErlL0x5OqlaCFk449v5mn4xKrZcX87Gybc=;
-	b=W/BQQBbITkJvNWqu6nsz9SX95NlM42ICUE2yH0hMM0/NtfL5E7IyxVGWcRqu6n74BQ+/
-	 DgIWQla3PAU8Fw9CutXd/TTjPDgC4akOR/xl/p9SG0wQxxydhkPBIk6eH06KMJ3XMmJ0V
-	 vQGf7evdHadH8sbpmJto9ZsuxwbohN1e9PKov8XSW6TQ1ybrJzzE/045NTbpz8uQCGycn
-	 QeCIKskCHR3l+bQSpPfHAAidNUxv+LNliA1N/yDFYCSOCIkwntxYTHxRvS5HVPkAwLV2H
-	 eVN01fs9ZADAtk2qe3wEfo07mseBbU3+aO9btvC0qC0Ig3X5AQBxKl1J8IPw+dxvfig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798165216;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Content-Disposition;
+	bh=++eiznmvzc5fB6e5GeLl061iJLyFq2nnV9zZq1ZJL9o=;
+	b=GjzohG5/W0iC5Aep8T9eap4TdkiGQZvo5KliYTMTjRvwJj3t5jjEH9KP0szMGTLmfaDX
+	 iOkd48zGvPWwgJ5F5rdRc26vdbsC17uncRzJji0Uwusk3JhkYgmtQTNrZ5YaFNdShvl8q
+	 8B7HBea6BkhwmINZXio3WvIvP2BLN7dObt3dD0JQalU59G3rucdG5C9s1H0TW8OpH57GV
+	 3BVpez9Cld8jz6uIkc0ENS7Yo635M6htV8J1R7287GpzrjzEBKSyg9Ew3SHbmNkcWIbzC
+	 4cuMrEOd670AAEEfEAWKztefE4I+niUo7awWS339IIMxAxTyciaD/hJ8LQPRJcek6DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hc+Xt3bQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NPE+iOvP;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE31A606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 02:16:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 90798606A321
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 02:20:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90798606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hc+Xt3bQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFE3C1F000D9;
-	Fri, 25 Dec 2026 02:16:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798164978;
-	bh=zOE6b2XmpErlL0x5OqlaCFk449v5mn4xKrZcX87Gybc=;
-	h=Date:To:Cc:Subject:From:References:In-Reply-To;
-	b=hc+Xt3bQO/N4+k6W18ATQvUJkLsIVxn3UF7DTpjWNKYiJzuiHkE3b83xRQ96sFBly
-	 enDwDvfm+LgYz5tPB+MEckR6JFUYIMUzc2NUpiKCp5pdXMUfou8j5gnGPq/OJNtIo2
-	 EIEW13LUQhSS4/nRTLaQCefQya8+WSkotG/d4hL+xJec7ShbqhhyZLcL6ULBvCC9Mm
-	 PU6Gdd57zpeGyKkgblkWNVI8ZX2mY9GQYuUrLkRh7RagjdcwUG4QVL2pGO2ZDHTa0T
-	 es3QZav+jY2KGPa1szgpTQIBT9AFggN7KxYKbcS8jS1od/P0Vs2fQQdZ+Pjq314liH
-	 jeA2WUJUw3JTg==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NPE+iOvP
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so4568731c88.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 18:20:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798165216; x=1798770016; darn=vger.kernel.org;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=++eiznmvzc5fB6e5GeLl061iJLyFq2nnV9zZq1ZJL9o=;
+        b=NPE+iOvPkn19Txg16YTn1ARrUJtF1vYm1ra8ujlws82t0EpJ2ECu2pjS2RcUDlXRBR
+         iYrPJ2ypBJ6KqhRel4hsUelwfNJx1zMVdvYfeHuakQesydUZqTmETDi0kgiCwCpRnnwI
+         VgFc1UjBFaDAA8pXMzl2w9NJ8uNL3a/PoJaQ3snK9UqSMrDhXjyjHcLwRBSZB0pRfKoL
+         y8+WmkD1q+pf1xJV89SPMyqsQ9+8fUyzt2xQOnuqZ84UGcfvajx8deAopPDU4yaMA/L2
+         kJaIiV13tQZKH6jE4AR7OuXx2TMDTXRiwu5OyG8F6Z6BfzGXM4ZFRclbBgoL/VTzw9Vd
+         nF6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798165216; x=1798770016;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=++eiznmvzc5fB6e5GeLl061iJLyFq2nnV9zZq1ZJL9o=;
+        b=d90OWW7RSiYncfSVYljN9wDkylo5Lc23qY/KTm0EuJi6ZqOw/RANHMlZxeAWAgfvaR
+         3zPwrWURooEsmsvn+yfELCHcfFNPqG2T9PvojSLgSURZ809BlBLhRDLMg0v1oSivWo6m
+         rrC0ItnIznGPQKARJVc4qH8N6UoHYcIemgeSMXvIehWRAhOiUpZ60KhUYdl+/LdjVdKT
+         FZJ33EkTWJh0XkR3eVSOQ/bZBlb39apNrMbElLe8ZFpDxVInVRr7EuhtOLGvQGiJlv2q
+         uz4GXQtDm80iGUI5+jnAgCQzdaEdwlsA0SSYDgPrWfYyCScL6Zr/ILZGXAS9dH4TnJ6x
+         MZNA==
+X-Forwarded-Encrypted: i=1; AL+hErHIBth4y1T4OjHLkJU5LOinmFOqxM1Jnoid5T8/JfmCalZWncgFX/XLqq7Kk+SQHcuinUdELdEZ23ittJ4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGwhcYCx69YBIL/2jXwAHtkVLOTGdLr7h3Z2hNYl++qLutK2QJq
+	AYc8uYFMxUU+C/JhvkL6AsMuTZbqSbLWLzsqOXuTUa0oJOXR8NuKCV9yOv5jlA==
+X-Gm-Gg: AZFdTZdf2UBLaICECyXI+xhjTEarUIJ1nCQWMBD+7BG8RJz38peeUg0KYcn5VvUOFkp
+	snCOWNKUZS6LiHNSa6cbUrugxniBowBgbpLlH7/e71sjM8boeX9eCrxTZjmSfBG463BC+uQq6vj
+	wfxWMh6iWhbKdgk7fnica+uFg6b2A7WfEXiI3ELLRpl723Vwu82LiAgGIyETLO0uIR8is57+HLp
+	arLHqtbU+qQR/GF5OajzsaVE3u+fmXegoHyISKtwesnppmN7Y3gyPT0lSXvdrSVFzh3n2PcctOx
+	K2FWUS+ECBczsBabFC3hyTNuQEFnltX18dtlfR7wsVj5dIz+GbzmNOq63vxZtIsW3YfKsSe3kIo
+	FW4lUojT9n9AmZeTh4TSG8V4EmmYPA1oNKa4PdMmuDfEChCQLoVHTf8AMBQnPkQK2Eo5x8IvT9y
+	JvzSzRfr+2H0E6DLvs5c37cfnltmM+Cjv4umjHZs7a0yWzM4bms6iMnxEDr84UJbqDEaa7dubED
+	zFRsx3Ckm9gHioeBCfPnad+XqyhiCAMx7nf2+ht0WZiOa39qowUfjzgTzSbAw9iyr4zT5M+qf+x
+	vwVY/NLTzK33mTLxlzASCIrYb/sruYTewOlYypPHMIf1ex9BFciIGR8XY6X7QQu06Cq712yaurI
+	B6gzrLTkF5XUC8g==
+X-Received: by 2002:a05:7300:578b:b0:38a:8823:f54b with SMTP id 5a478bee46e88-38b277d112fmr14673526eec.30.1798165215484;
+        Thu, 24 Dec 2026 18:20:15 -0800 (PST)
+Received: from localhost ([2a00:79e0:2ebe:8:7dbd:9648:a47:5f94])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm62433701c88.11.2026.12.24.18.20.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 18:20:14 -0800 (PST)
+Date: Thu, 24 Dec 2026 18:20:14 -0800
+Message-ID: <a756e6e6795591a589584304dfa8ba9f@gmail.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: David Heidelberg <david@ixit.cz>
+Cc: linux-input@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	Bjorn Andersson <andersson@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	Abel Vesa <abelvesa@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	phone-devel@vger.kernel.org,
+	Rob Herring <robh@kernel.org>,
+	Guido Günther <agx@sigxcpu.org>
+Subject: Re: [PATCH RFC 0/3] Input - Tap to wake for FT5452
+In-Reply-To: <3e1eeb64-5db2-4c68-afdc-1c4992a08124@ixit.cz>
+References: <20261104-ft5x06-double-tap-v1-0-5a1bd80449cc@ixit.cz> <3e1eeb64-5db2-4c68-afdc-1c4992a08124@ixit.cz>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,333 +108,55 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 24 Dec 2026 21:16:17 -0500
-Message-Id: <DNTGAAJI7MQU.11ARCHDDD9E8E@kernel.org>
-To: "Piotr Kubaj" <pkubaj@anongoth.pl>, <linuxppc-dev@lists.ozlabs.org>
-Cc: "Madhavan Srinivasan" <maddy@linux.ibm.com>, "Michael Ellerman"
- <mpe@ellerman.id.au>, "Nicholas Piggin" <npiggin@gmail.com>, "Christophe
- Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)"
- <ritesh.list@gmail.com>, "Shrikanth Hegde" <sshegde@linux.ibm.com>, "Andrew
- Donnellan" <ajd@linux.ibm.com>, "Rohan McLure" <rmclure@linux.ibm.com>,
- "Pasha Tatashin" <pasha.tatashin@soleen.com>, "Andrew Morton"
- <akpm@linux-foundation.org>, <linux-mm@kvack.org>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [BUG] powerpc/64s: page_table_check false positive on
- PMD-mapped THP
-From: "Pasha Tatashin" <tatashin@kernel.org>
-X-Mailer: aerc 0.22.1-11-g2477b438ad1f-dirty
-References: <20261224225739.20226@anongoth.pl>
-In-Reply-To: <20261224225739.20226@anongoth.pl>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-On Thu Dec 24, 2026 at 4:57 PM EST, Piotr Kubaj wrote:
-> Hi,
->
-> with CONFIG_PAGE_TABLE_CHECK enabled on Book3S 64, every path that does
-> pmdp_invalidate() followed by set_pmd_at() on a PMD-mapped anonymous THP
-> ends in
->
->   kernel BUG at mm/page_table_check.c:83!
->
-> which is BUG_ON(atomic_dec_return(&ptc->anon_map_count) < 0) in
-> page_table_check_clear(). Nothing is wrong with the page tables: the
-> powerpc hooks drop the count for the same mapping twice. One mprotect()
-> over a THP by an unprivileged process is enough, and with NUMA balancing
-> it happens without anybody asking for it.
->
-> Where I saw it
-> --------------
->
-> Talos II (2x POWER9, PowerNV, radix, 4K pages) running Gentoo's 7.4.0
-> kernel, built with GCC 16.2.1, with
->
->   CONFIG_PAGE_TABLE_CHECK=3Dy
->   CONFIG_PAGE_TABLE_CHECK_ENFORCED=3Dy
->   CONFIG_TRANSPARENT_HUGEPAGE_ALWAYS=3Dy
->   CONFIG_NUMA_BALANCING=3Dy
->   CONFIG_NUMA_BALANCING_DEFAULT_ENABLED=3Dy
->   # CONFIG_HUGETLB_PAGE is not set
->
-> There it fired from NUMA balancing in an ordinary process (vim). Note
-> the [#3]: it was not the first oops of that boot.
->
->   kernel BUG at mm/page_table_check.c:83!
->   Oops: Exception in kernel mode, sig: 5 [#3]
->   LE PAGE_SIZE=3D4K MMU=3DRadix  SMP NR_CPUS=3D176 NUMA PowerNV
->   CPU: 161 UID: 1000 PID: 19009 Comm: vim Tainted: G      D         T   7=
-.4.0-gentoo #2 PREEMPTLAZY
->   Tainted: [D]=3DDIE, [T]=3DRANDSTRUCT
->   Hardware name: T2P9D01 REV 1.01 POWER9 (raw) 0x4e1202 opal:skiboot-ecb1=
-dc7 PowerNV
->   NIP:  c0000000004ecf68 LR: c0000000004ecefc CTR: 0000000000000000
->   REGS: c00000008e60b4e0 TRAP: 0700   Tainted: G      D         T    (7.4=
-.0-gentoo)
->   MSR:  9000000000029033 <SF,HV,EE,ME,IR,DR,RI,LE>  CR: 24424802  XER: 00=
-000000
->   CFAR: c0000000004ec99c IRQMASK: 0
->   GPR00: c0000000004ede84 c00000008e60b780 c000000002664a00 c00000000465d=
-000
->   GPR04: 000000000009fc00 c000000003c255b0 c000000050d00080 c00000000392f=
-728
->   GPR08: ffffffffffffffff 0000000000000001 000000000009fa01 0000000000002=
-000
->   GPR12: 00003610421bc000 c000005ffffd2100 0000361042400000 c00c0000026ef=
-ec0
->   GPR16: bfffffffffff1fee 0000361042200000 8000000000000100 c00000008e60b=
-b30
->   GPR20: c000000072577d80 c0000000ae62c208 c000000002626ca0 8603a09f00000=
-0c0
->   GPR24: 0000000000000009 8003a09f000000c0 0000361042200000 c000000003c25=
-648
->   GPR28: 0000000000000001 c0000000779e1a00 c000000060701090 0000000000000=
-001
->   NIP [c0000000004ecf68] page_table_check_clear+0x1f8/0x3e0
->   LR [c0000000004ecefc] page_table_check_clear+0x18c/0x3e0
->   Call Trace:
->   [c00000008e60b780] [c00000008e60b7c0] 0xc00000008e60b7c0 (unreliable)
->   [c00000008e60b7c0] [c0000000004ede84] __page_table_check_pmds_set+0xb4/=
-0x300
->   [c00000008e60b830] [c000000000054728] set_pmd_at+0x68/0xb0
->   [c00000008e60b870] [c0000000004c5d80] change_huge_pmd+0x310/0x5c0
->   [c00000008e60b8f0] [c00000000043f4fc] change_protection+0x16cc/0x1fa0
->   [c00000008e60bb00] [c0000000004a4214] change_prot_numa+0x74/0x180
->   [c00000008e60bbd0] [c000000000183c8c] task_numa_work+0x4dc/0x7a0
->   [c00000008e60bd10] [c000000000157ce4] task_work_run+0xa4/0x120
->   [c00000008e60bd50] [c000000001d743f4] irqentry_exit+0x504/0x9e0
->   [c00000008e60bdf0] [c00000000001e61c] timer_interrupt+0x19c/0x2b0
->   [c00000008e60be50] [c00000000000a03c] decrementer_common_virt+0x28c/0x2=
-90
->   ---- interrupt: 900 at 0x1090ca6016e0
->   [user-mode registers trimmed]
->   Code: 39090004 41920194 81090004 7d0807b4 0b080000 7c0004ac 7d004828 31=
-08ffff 7d00492d 40c2fff4 7c0004ac 79090fe2 <0b090000> 7faa2040 71490fff 419=
-e002c
->
-> GPR08 is anon_map_count after the decrement (-1).
->
-> Reproducing it
-> --------------
->
-> It reproduces on unmodified v7.4 (kernel.org tarball, cross-built with
-> GCC 16.2.0) under QEMU 10.2.3: -M pseries -cpu power9, TCG, 2 CPUs on 2
-> NUMA nodes, radix, 4K pages, and the same six options as above. The
-> program at the end of this mail does it with one mprotect():
->
->   kernel BUG at mm/page_table_check.c:83!
->   Oops: Exception in kernel mode, sig: 5 [#1]
->   LE PAGE_SIZE=3D4K MMU=3DRadix  SMP NR_CPUS=3D2048 NUMA pSeries
->   CPU: 0 UID: 0 PID: 47 Comm: repro Not tainted 7.4.0 #2 PREEMPT(lazy)
->   Hardware name: IBM pSeries (emulated by qemu) POWER9 (architected) 0x4e=
-1202 0xf000005 of:SLOF,HEAD pSeries
->   NIP [c000000000319568] page_table_check_clear+0x1d8/0x370
->   LR [c0000000003194fc] page_table_check_clear+0x16c/0x370
->   Call Trace:
->   [c00000000367f850] [c00000000367f8a0] 0xc00000000367f8a0 (unreliable)
->   [c00000000367f8a0] [c00000000031a1b4] __page_table_check_pmds_set+0xa4/=
-0x2c0
->   [c00000000367f900] [c000000000068c48] set_pmd_at+0x48/0x80
->   [c00000000367f940] [c0000000002f7f10] change_huge_pmd+0x2f0/0x590
->   [c00000000367f9c0] [c000000000290bec] change_protection+0x174c/0x1f40
->   [c00000000367fbc0] [c000000000291550] mprotect_fixup+0x170/0x4b0
->   [c00000000367fc70] [c000000000291c5c] do_mprotect_pkey+0x3cc/0x570
->   [c00000000367fde0] [c000000000291e28] sys_mprotect+0x28/0x40
->   [c00000000367fe00] [c000000000028d50] system_call_exception+0x250/0x430
->   [c00000000367fe50] [c00000000000d2a0] system_call_common+0x160/0x2c4
->
-> The same BUG, with the same three innermost frames, comes from three
-> callers in mm/huge_memory.c. I triggered each of them under QEMU:
->
->   change_huge_pmd()          mprotect() covering the whole THP
->   change_huge_pmd()          NUMA balancing (task_numa_work ->
->                              change_prot_numa), same trace as on the
->                              Talos
->   madvise_free_huge_pmd()    madvise(MADV_FREE) on the THP
->   set_pmd_migration_entry()  mbind(MPOL_MF_MOVE) of the THP
->
-> PMD splits (partial mprotect() and munmap()), fork() with COW and
-> mremap() of a THP do not trigger it.
->
-> The BUG fires with the PMD lock held, and in the mprotect() case with
-> mmap_lock held for write, so the killed task does not go away. Under
-> QEMU it blocked for good in do_exit() -> acct_collect() -> down_read(),
-> and RCU stall warnings for it started 21 seconds later.
->
-> Cause
-> -----
->
-> 641d47d4c963 ("powerpc/mm: support page table check") added a clear hook
-> to pmdp_invalidate() in arch/powerpc/mm/book3s64/pgtable.c:
->
-> 	old_pmd =3D __pmd(pmd_hugepage_update(vma->vm_mm, address, pmdp, _PAGE_P=
-RESENT, _PAGE_INVALID));
-> 	flush_pmd_tlb_range(vma, address, address + HPAGE_PMD_SIZE);
-> 	page_table_check_pmd_clear(vma->vm_mm, address, old_pmd);
->
-> That is the first decrement (1 -> 0 for a THP mapped once). The callers
-> listed above then install the new entry with set_pmd_at(), and
-> __page_table_check_pmds_set() starts by clearing whatever is in the PMD
-> at that moment:
->
-> 	for (i =3D 0; i < nr; i++)
-> 		__page_table_check_pmd_clear(mm, addr + PMD_SIZE * i, *(pmdp + i));
->
-> What is in the PMD is the entry pmdp_invalidate() left there:
-> _PAGE_PRESENT clear, _PAGE_INVALID set, _PAGE_PTE still set. Since
-> 2f5e576598c9 ("powerpc/mm: implement *_user_accessible_page() for ptes")
-> the Book3S 64 helpers are
->
-> 	static inline bool pte_user_accessible_page(struct mm_struct *mm, unsign=
-ed long addr, pte_t pte)
-> 	{
-> 		return pte_present(pte) && pte_user(pte);
-> 	}
->
-> 	static inline bool pmd_user_accessible_page(struct mm_struct *mm, unsign=
-ed long addr, pmd_t pmd)
-> 	{
-> 		return pmd_leaf(pmd) && pte_user_accessible_page(mm, addr, pmd_pte(pmd)=
-);
-> 	}
->
-> and pte_present() is true for _PAGE_INVALID | _PAGE_PTE on purpose. So
-> the invalidated PMD still counts as a user mapping, the count is
-> dropped a second time (0 -> -1), and the BUG_ON fires.
->
-> x86 and arm64 have the same shape: their pmdp_invalidate() goes through
-> pmdp_establish(), which calls page_table_check_pmd_set(). But their
-> pmd_user_accessible_page() tests the hardware valid bit (_PAGE_PRESENT
-> on x86, pmd_valid() on arm64), which the invalidation clears, so the
-> clear in set_pmd_at() sees nothing to drop.
->
-> Both commits are in v7.0, so I expect 7.0 to 7.3 to behave the same,
-> but I only tested v7.4. Mainline as of 2026-12-24 has the same code in
-> these functions.
->
-> Not tested: the hash MMU, 64K pages, and PUD-sized mappings.
-> pudp_invalidate() got the same hook, and change_huge_pud() does
-> pudp_invalidate() + set_pud_at(), so I would expect the same there.
->
-> This probably went unnoticed because ARCH_SUPPORTS_PAGE_TABLE_CHECK is
-> only selected if !HUGETLB_PAGE, which rules out most distribution
-> configs.
->
-> Possible fix
-> ------------
->
-> Making the Book3S 64 helper test the hardware valid bit, as x86 and
-> arm64 do, fixes it for me:
->
-> --- a/arch/powerpc/include/asm/book3s/64/pgtable.h
-> +++ b/arch/powerpc/include/asm/book3s/64/pgtable.h
-> @@ -551,7 +551,12 @@
->
->  static inline bool pte_user_accessible_page(struct mm_struct *mm, unsign=
-ed long addr, pte_t pte)
->  {
-> -	return pte_present(pte) && pte_user(pte);
-> +	/*
-> +	 * An entry that pmdp_invalidate() and friends have marked
-> +	 * _PAGE_INVALID is still pte_present(), but it is no longer a
-> +	 * translation the MMU can use.
-> +	 */
-> +	return pte_hw_valid(pte) && pte_user(pte);
+Hi David,
 
-Thanks for the report. I submitted this patch; at least my AI agent
-tells me it is good, so let's have the PowerPC experts chime in.
+On Fri, Dec 04, 2026 at 11:12:08AM +0100, David Heidelberg wrote:
+> On 04/11/2026 13:54, David Heidelberg via B4 Relay wrote:
+> > Sending RFC just to validate if this would be the correct approach to
+> > implementing the tap toi wake functionality
+> > 
+> > I've tested this patch, it does wake up the phone.
+> > The second assessment is let device shell to react to double-tap input
+> > device when phone is only in screen-off mode, thus the second input
+> > device to bind to (when touchscreen is in the runtime sleep).
+>
+> Hello Dmitry,
+>
+> would you like implementation tap to wake like this or should I figure out 
+> something else, or do you have a better approach on your mind?
+>
+> Your decision early would help, as for full testing is better when compositors 
+> can handle this scenario with two input devices (when screen is off, but 
+> touchscreen is not suspended yet and need to show unlock screen after double 
+> tap, for example).
 
-https://lore.kernel.org/all/20261225021325.1431808-1-tatashin@kernel.org
+Sorry for the late reply. I think we should keep these two problems
+separate instead of adding a second gesture input device and overloading
+close(). When the screen is off while the AP is awake, the AP can
+already recognize double-tap or other gestures from normal touch input
+and decide what to do.
 
->  }
->
->  /*
->
-> With this on top of v7.4, in the same QEMU setup, the reproducer passes
-> in both modes, and so do:
->
->   - mprotect() of a whole THP to PROT_READ, PROT_NONE and back, three
->     rounds, then MADV_FREE and munmap()
->   - partial mprotect() and partial munmap() (thp_split_pmd 2)
->   - fork() with COW in the child and in the parent
->   - mremap() of the THP
->   - mbind(MPOL_MF_MOVE) to the other node and back
->     (thp_migration_success 2)
->   - 25 seconds of NUMA balancing on a THP (numa_huge_pte_updates 11)
->
-> There was no BUG or WARNING, and all THPs were freed at exit without
-> __page_table_check_zero() complaining about a leftover count.
->
-> That is all the testing it has had: QEMU TCG, pseries, radix, 4K pages.
-> It has not been run on real hardware, on hash, with 64K pages or with
-> PUD mappings. I do not expect a change at the PTE level, because
-> ptep_modify_prot_start() is not hooked and ptep_modify_prot_commit()
-> uses set_pte_at_unchecked(), but I may be missing a path. Please treat
-> it as a suggestion rather than a patch.
->
-> Tooling note
-> ------------
->
-> Per Documentation/process/generated-content.rst: I used an AI assistant
-> (Claude Fable 5.2, in Claude Code) to analyse the oops, to write the
-> reproducer and the change above, and to run the QEMU tests. This text
-> was drafted with it as well. The Talos II oops is from my own machine.
->
-> Reproducer
-> ----------
->
-> gcc -O2 -o thp-ptc-repro thp-ptc-repro.c; run it without arguments for
-> the mprotect() path, or with "madvfree" for the MADV_FREE path.
->
-> // SPDX-License-Identifier: GPL-2.0
-> /*
->  * powerpc Book3S 64 (radix): page_table_check BUG on a PMD-mapped
->  * anonymous THP.
->  *
->  *   ./thp-ptc-repro            mprotect() the whole THP   -> change_huge=
-_pmd()
->  *   ./thp-ptc-repro madvfree   madvise(MADV_FREE) the THP -> madvise_fre=
-e_huge_pmd()
->  *
->  * Needs CONFIG_PAGE_TABLE_CHECK=3Dy (and page_table_check=3Don unless
->  * CONFIG_PAGE_TABLE_CHECK_ENFORCED=3Dy) and transparent hugepages enable=
-d.
->  */
-> #include <stdio.h>
-> #include <string.h>
-> #include <sys/mman.h>
->
-> #define THP_SIZE	(2UL << 20)
->
-> int main(int argc, char **argv)
-> {
-> 	char *map, *thp;
->
-> 	map =3D mmap(NULL, 2 * THP_SIZE, PROT_READ | PROT_WRITE,
-> 		   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-> 	if (map =3D=3D MAP_FAILED) {
-> 		perror("mmap");
-> 		return 1;
-> 	}
-> 	thp =3D (char *)(((unsigned long)map + THP_SIZE - 1) & ~(THP_SIZE - 1));
->
-> 	if (madvise(thp, THP_SIZE, MADV_HUGEPAGE))
-> 		perror("madvise(MADV_HUGEPAGE)");
-> 	memset(thp, 0x5a, THP_SIZE);	/* fault in one PMD-mapped THP */
->
-> 	if (argc > 1 && !strcmp(argv[1], "madvfree")) {
-> 		if (madvise(thp, THP_SIZE, MADV_FREE))
-> 			perror("madvise(MADV_FREE)");
-> 	} else {
-> 		if (mprotect(thp, THP_SIZE, PROT_READ))
-> 			perror("mprotect");
-> 	}
->
-> 	puts("no BUG");
-> 	return 0;
-> }
->
-> Piotr Kubaj
+For waking from system suspend, we do not need to synthesize KEY_WAKEUP,
+which also fails if the wake IRQ tries to read gesture registers before
+the I2C bus resumes. Standard PM wakeup signaling via
+/sys/class/wakeup/, like ChromeOS powerd uses, lets userspace decide
+whether that wakeup source should turn the display on or keep it off.
 
---=20
-Pasha
+What we do need is a way to tell the controller which gestures should
+wake the system when device_may_wakeup() is enabled. If DT maintainers
+are OK with describing this in DTS (similar to wakeup-event-action
+in gpio-keys), a flat property in touchscreen.yaml such as
+"wakeup-gestures" parsed via device_property_*() is cleaner than
+event-* child nodes with linux,code and works for ACPI too. Otherwise we
+can expose it via sysfs for userspace to configure. When unset,
+edt-ft5x06 keeps its current wake-on-any-touch behavior.
+
+Thanks.
+
+-- 
+Dmitry
