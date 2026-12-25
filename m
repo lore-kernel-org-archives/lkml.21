@@ -1,126 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798222749;
-	b=o7GXf/Qd08BgERUcbkJDIovx+xeSx3c8LdBXy/n4pNn/D7qxN2Jl3mIx7K0RdxTguzIY
-	 KgdFZAlt3pVXW8XvMOSbHQJrybP/oSzZzV7JUcGCLTCMJGxqQeF9dASI6moRwAiB4F7Nx
-	 8D36i0PmyxrSNXJXVORsVON/onGUKt/JIs0jARtY7GdcXN+yFQkbR46JplGb3V1R9IlDd
-	 Sxl+GBL9W7Uc6wCaTtFDsDwOH4hYnQmzzvJppu7XiuRPG1pafFwegitWucGYQcxTFClk7
-	 vWCqXjRKYxnMbOMk9o1E6Ai30lUhMWcNwd47+ERnTyZ9hDXKGRnUtqrxmTj2qB+LKxw==
+	t=1798222978;
+	b=2elSGd0gOvvUCezFYXeTYBBRvUGErzup0Rs09cYnM9SkSBxdZil/WMETc62ZxGFhGN+e
+	 CXIpjLdAY9iA8mekr0swavz72+YOM2mEgeRE6XeWp/Pxz5412z78Z2diFJCkpx4wMjPjR
+	 TqTzV+za2fTQevCxcJE+eI0hmPQXMmtZIE1dpmk1wG4d6TW/gxP1lHRQhiO65fFsCQhPo
+	 nXGRdE5A7ubakmeQL4zpmNQPYWdEUZYhjNSaRsY25dnBYpgRDyUE/jobRINPyzwM049Fl
+	 Go2JenoQJITBvLoB9ThatnLBhCEn3QsAotsQgFxnhEhG2brn/7piFftHJ6SEciSXEhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798222749;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=KLqqJUoQioKM3Bx6kavIr6C49cNmDoae8Mec/7IEuJ8=;
-	b=bk23qOH9ajA8EXVKGzT6UsYgV8JYLgDosh3jtgO1YkN4d4lwcWyBOKPGwPmEDNh15L0X
-	 FwGBcjeO+B72yhSjYBBy6SCHAqTUcSbY00dVSIC4KAOOrLt1SuAU3H8snIsQCSjINKUgT
-	 W55IjI/8iN0lOt8wJtlkCNt3G4dtIJp4BYubYhXy53yIzQYaNJyYNVw3KU5N2354B905Y
-	 p5prnegwRC4ZsO28hzTf64ZQt1mzTrT41iZ58tnUofXvkFEkcOX+f+MCrwaIcXkDd3cPK
-	 wpsc2xhj7sHICykpm1JQrtNANQhxKIVYXRhdks7iVF2MwLveulw6eAJcGCk3IOd+kvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798222978;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=oMJ4PkwGmAwgldV3fGxX9Js6BHvMpEt/8S5WOQ6HQJA=;
+	b=n+Hv5esZQRD7eAMK6MSmD8HHP5dME7fHBq2Ct0dxwOqjDWMyAof9xc4cOa9l2cqEMWBk
+	 CKpyumpe3n1BQYDGXNhWz4U7CMw7qMycmodfuu+sUY3Bn/q5x8/wVUVvWCAWb/mTiOGOK
+	 qzWJSMLSeXEd9EfjYoMKM535TDJOrZhQdR2YfuQ8gvt3OdlojLUyYghXnw0hpSYZFIgn6
+	 NgMYLnB1hTZ69cd0K3RUZ6q+c7UpL/LysYg4ltqFM0otuW/TwhcbeQEh3H5hEG9DlVC1P
+	 0I3ofnkgAId0TvlYlk5Fgmd0kCdOmpPM1XmlFQkqiyF5WVQCm9Halz+KL9rF0qpdZBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gTWSlBPH;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MSblaPnS;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lC5tLgQF;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 524A6606A320
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 18:19:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 524A6606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1769606A31F
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 18:22:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1769606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gTWSlBPH;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MSblaPnS
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BPG1Ues977862
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 18:19:08 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=KLqqJUoQioKM3Bx6kavIr6C4
-	9cNmDoae8Mec/7IEuJ8=; b=gTWSlBPHc6Rn7PgWTe/1sbIKEve0frEXfoe+zD7D
-	/GDWVKJVYCBtvLwKeiAfjTAaram5Ow7OiW+amIULrhTn60nPdPeL37bfrCqu+tUv
-	pBR4wJEMHI9psYRiOemhgDXsa1rUXn5Q8ADXoDuM25sLsySUJf8DbO3yYcvwzDDI
-	/DLl2PqRG8lW3F0g+kCnTNZY/Pe+ZYQNdqZg9TeDN7dFjDldmEuDFUS2Wj7mXZEC
-	UUXxm+1/XXzUWRtV2HS7TNFmc8JgnytTesg9uZRNl/LmULhk4Gn+psTeE6Ab9CzD
-	KB6k6xJvP8r+npRPO6187hFXWH3VSBo1XFPHw/7iKQz48Q==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4js86bapr0-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 18:19:08 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-9545d18b186so17125185a.2
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 10:19:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798222747; x=1798827547; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KLqqJUoQioKM3Bx6kavIr6C49cNmDoae8Mec/7IEuJ8=;
-        b=MSblaPnSL2A3ADbGmIC5kj6uR+UkvvRbIA2ghC+V6JP/66RAdLqHgfrWDYlv7I8EBQ
-         JeYU9eqLs5g/eL/V6E3ASkdFHgmKsdx6POp6l9nDfxUKWkXiS0I5ETuhhBsHOuy21FJA
-         Rqv64BHokG1h1H4A7zxpQbVXJ0epcp3Gr0exuDSEcdxZFpm0V13CGNl9BTABx7++3Bk/
-         ZpG3V9x4NaSFviu66jcSIpiLvkRfyP/vg3bVfj0sf3XtwwJAJ7vOp+QKqscFpkNfjqRG
-         kqEjXAP7DCWr0d6lQowVKC79rYYAXqWN6QrXt3OzfaG2Lz3F5MEKKJ6PZnJfyheyQeYX
-         CiyA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798222747; x=1798827547;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KLqqJUoQioKM3Bx6kavIr6C49cNmDoae8Mec/7IEuJ8=;
-        b=JATsqbzhUHvqHmYXUkOfNNFn38EXZHbKHw3I0YSYDKXAh0kMybV3wMaIWFqPODbUc2
-         05Kmn9EVSDHRrxXmC0r7GDd1SX0bJJcQQHlMzNXyAWuj0FDpwjRgq9L2/b206h8lNQDk
-         v6mQ63/pPQtTKeQCfVa2k/EmZsJcA9uFM6lGM1xEdZ05F4kPa52dMPYdvvL/JuAa1k43
-         Ea4E9Cqp+gxOVVMnGggHvlLSViUqf8Q7PraBQXTjD4vc7vxX3LyCJRv1pUiIsBPIf1Z2
-         GOCxckv+pmbTWeupSdX/d08vy6fYd8Tviku9Tsuj0QbdwOKZh1XyLTL83VSd3IZiw84u
-         fa0A==
-X-Forwarded-Encrypted: i=1; AL+hErEzoCtbd0qHOxiMuF940kmBtbTRhF/0xYCSMva/jrC3PFc1GhII/geGmFuXtqhK2GGw0y8NIpT2kT2oNQ8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGwDW6Es8iDD7plzyKIZowdLaUUrhWaE4823j9DyfUN4+EO+Xa8
-	lEUlljagRhK5YCmwxtAMKfs1MKpT8uPONbaXY+wlE1Fy9VGrKO69VitPFP6DSgcsPKjlqwkyrV5
-	j7n5l+fHbEMZynVJiRyH6isNBlzWSxepfdMOe34bt1kL8oVp5eXd90d4c75VwZo6iJNw=
-X-Gm-Gg: AZFdTZfDDA8Strb+GsVAr9TpGWHx0CAEeN9qe4dUEaxFK/OoTBTPpsjzbJ7XMl8KlwV
-	0WImsh2ESQkc1WYE/g81cBF9jqU38CqNKstcnybnNOweGU9GpoueKzssyXjXqCZy4JAZ2loBLHO
-	mb85D1w5SqrCSRf41lP4lpNJNaGZ2KEJ+mH0RSbQ0Zs4bOYs3ur50WAA1FuNcOOEby161yc40WT
-	gliXxCrO1TWmnyiYCjOJ9ae/WXMk/SfCVrvyznYHENW0xpgZOAzQMW0tVAkP11bIkpFSACJ4kgJ
-	C8KeluHG+Vi4t5KfP9comX3peMulTORT725uixm+tV09LbDitCOaW+/FM42AnXso35fY+zHs/i5
-	dzxbmimqKZseMoTZgQF9ZKbtnZkfTN7OWZ7kJmC2qVg3tm2ZHLEX7/26KfsERJjdJq3YJ0tv92G
-	FUNEauq9Lk+iQ1gM6fglWi6AOTZt5dr7UNXXubvqmzqQ5gMSJRUwlZezr/U1ge1wfKmn2JgpMF
-X-Received: by 2002:a05:620a:f03:b0:93e:c12c:f147 with SMTP id af79cd13be357-9562c0043f2mr2388959185a.81.1798222747536;
-        Fri, 25 Dec 2026 10:19:07 -0800 (PST)
-X-Received: by 2002:a05:620a:f03:b0:93e:c12c:f147 with SMTP id af79cd13be357-9562c0043f2mr2388955885a.81.1798222747143;
-        Fri, 25 Dec 2026 10:19:07 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c2557cf846sm25698761fa.23.2026.12.25.10.19.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 10:19:04 -0800 (PST)
-Date: Fri, 25 Dec 2026 20:19:03 +0200
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: Thorsten Leemhuis <regressions@leemhuis.info>
-Cc: Liviu Nicoara <lnicoara@thinkoid.org>, Burke Cates <burke.cates@gmail.com>,
-        Simona Vetter <simona@ffwll.ch>, David Airlie <airlied@gmail.com>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>, robin.clark@oss.qualcomm.com,
-        Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
-        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        Dmitry Baryshkov <lumag@kernel.org>, Xilin Wu <sophon@radxa.com>,
-        Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
-        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
-        regressions@lists.linux.dev
-Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
-Message-ID: <3jhunpvvr44j5ubthy56j2yktvgbodhyibcrz65expluomeli4@sqlk65pwhkko>
-References: <564c699b-394e-4111-b603-004be2e415e9@gmail.com>
- <20261224232857.5670-1-lnicoara@thinkoid.org>
- <bbf88436-5996-483c-a2fe-4a8d94a962bb@leemhuis.info>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lC5tLgQF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798222977; x=1829758977;
+  h=date:from:to:cc:subject:message-id;
+  bh=J3LBd4QeNPcO9fKD9JUTAx/J0csBK/WlDBHQvgECp9o=;
+  b=lC5tLgQFUzGskgBzMfuTXKmsRgj4aUnN9aMdbB0dXqgv2ZWIovCVgGcc
+   hJDf2IRf/Kw/1hgxyof0iqCvPwktAwaNfwPkDvEDIYlBJFmOWoMCjYbH5
+   OeBxobaQDFnjwVh/EEakWu66CpCqkbMZlrUDqKO9UH4IuOL/gNjfJFIA4
+   PPOlRlYnPrTrFtbGbfJp+pOQLp+CMdcc80njM0s5gJkWWkPzoP5lRsAQQ
+   EBWNeRAhgYgCeTQtCBQeVogpTgdwyX9HHgKNlYHTCkV+1MPwHf0dpmOli
+   gk8nDy/avru2tcT+I9sphYfETODwwkqzylBs2WsSPtTP8/zZP04WIaq7t
+   Q==;
+X-CSE-ConnectionGUID: RCgqRqlQQFyFY6LKmHiQyQ==
+X-CSE-MsgGUID: ry7wWRFfQi+V4CNbtpiB+A==
+X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="1130929"
+X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
+   d="scan'208";a="1130929"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 10:22:57 -0800
+X-CSE-ConnectionGUID: UpGVJPAJQ0+pGn/lsrmudw==
+X-CSE-MsgGUID: ToBZYNe5RDuteW5L+kTCLQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
+   d="scan'208";a="19471661"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by orviesa005.jf.intel.com with ESMTP; 25 Dec 2026 10:22:54 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xh9wK-000000002Y9-1K57;
+	Fri, 25 Dec 2026 18:22:52 +0000
+Date: Fri, 25 Dec 2026 19:22:47 +0100
+From: kernel test robot <lkp@intel.com>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: fs/smb/server/smb2pdu.c:1911:7-42: opportunity for
+ str_enabled_disabled(conn -> rdma_transform_ids & BIT (
+ SMB2_RDMA_TRANSFORM_ENCRYPTION ))
+Message-ID: <20261225191239.hXnE786d-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -129,57 +80,216 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <bbf88436-5996-483c-a2fe-4a8d94a962bb@leemhuis.info>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDA3MiBTYWx0ZWRfX2Z4TFYPhPb1y
- sw0vmCKYhAAUmCqX58a2DtXhxFSu6rfprdpPgQeULKkz402fNM5XDisWJKer8SJyeXDf/rBWCA0
- +Xe0+IhJKbHLJBpOWNHHvx9OxfKkiVw=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDA3MiBTYWx0ZWRfX4uI5LvxFE0o2
- S6VqdZobAjXdaLchVhCtw+GCJy9tV2TXyR7eydHYkVacZTx92brIt5txH2Q7VvfRsx1LDLG39aw
- l0gmVDpRVq1lwV07TmezG/n/7OyFujEGr2de7ZcKPc1xd51o2JBrmyDI/fsuX/Aakn5JDBCZbpA
- cWWcao0qcPyE0cX+iTN971R1WpHFH2zQm6ab1Wn926WHppl7vGHcJ+XEFSGOoV6dmATZg8ZmIzS
- wEmn3z5Qg6Jk+wnwZrvabNYFg+CbhXjXRuJ5quz5cVtkVlW7GH4VytKnqZ8kvv5Ff9b2+09fd7A
- nLqcSljFxdSJQU+/3zIsIwKyijnwX6Y67/KAeAoj/NbDOHp8GmKJL74OAz4V3CuLE/pg4At+NFu
- xiuGnM/jwTnB9e9l56+YptaHuNZmORpks/gXPh91phL3O46y3FuG+bAbQb1U7edU2H1DhdWReIP
- v/0IrnQqFG6jKkGdf7g==
-X-Proofpoint-ORIG-GUID: FY3zTnD9Zt52Pe-U4ZbpooOYt91-rcK0
-X-Authority-Analysis: v=2.4 cv=Cr8q4X4D c=1 sm=1 tr=0 ts=6b2eb39c cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=KOsBq0R2AAAA:8
- a=edmAom6DnboRwdwsD7UA:9 a=CjuIK1q_8ugA:10 a=PEH46H7Ffwr30OY-TuGO:22
- a=p7IlednmDx7li90OXeev:22
-X-Proofpoint-GUID: FY3zTnD9Zt52Pe-U4ZbpooOYt91-rcK0
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-25_05,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 spamscore=0 malwarescore=0 suspectscore=0 priorityscore=1501
- lowpriorityscore=0 impostorscore=0 clxscore=1015 adultscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612250072
 
-On Fri, Dec 25, 2026 at 10:19:25AM +0100, Thorsten Leemhuis wrote:
-> On 25.12.26 00:28, Liviu Nicoara wrote:
-> > On Fri, 4 Dec 2026 00:58:15 -0800, Burke Cates wrote:
-> >> A Tested-by would help if you find the time.
-> > 
-> > Following up on my earlier status note: the organic
-> > disp_cc_mdss_dptx1_link_clk -16 failure has now hit repeatedly on this
-> > patched v7.4-rc5 kernel on Dell XPS 13 9345 (X1E80100) during external
-> > [...]
-> > Tested-by: Liviu Nicoara <lnicoara@thinkoid.org>
-> 
-> Sadly this missed 7.4 final. Wondering how many people will be affected
-> by this -- and if the answer is "likely quite a few or many" I wonder if
-> we should we ask the stable team to pick this up rather sooner that later.
-> 
-> Burke, Liviu, what do you think?
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+commit: f7157d148d05a800a9a24028266f8f821f8b2b98 ksmbd: make RDMA encryption diagnostics conditional
+date:   4 months ago
+config: i386-randconfig-2102-20261225 (https://download.01.org/0day-ci/archive/20261225/20261225191239.hXnE786d-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
 
-It should head to stable once it is merged to Linus's tree.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: f7157d148d05 ("ksmbd: make RDMA encryption diagnostics conditional")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261225191239.hXnE786d-lkp@intel.com/
+
+cocci warnings: (new ones prefixed by >>)
+>> fs/smb/server/smb2pdu.c:1911:7-42: opportunity for str_enabled_disabled(conn -> rdma_transform_ids & BIT ( SMB2_RDMA_TRANSFORM_ENCRYPTION ))
+
+vim +1911 fs/smb/server/smb2pdu.c
+
+  1816	
+  1817	/**
+  1818	 * smb2_handle_negotiate() - handler for smb2 negotiate command
+  1819	 * @work:	smb work containing smb request buffer
+  1820	 *
+  1821	 * The caller holds conn->srv_mutex.
+  1822	 *
+  1823	 * Return:      0
+  1824	 */
+  1825	int smb2_handle_negotiate(struct ksmbd_work *work)
+  1826	{
+  1827		struct ksmbd_conn *conn = work->conn;
+  1828		struct smb2_negotiate_req *req = smb_get_msg(work->request_buf);
+  1829		struct smb2_negotiate_rsp *rsp = smb_get_msg(work->response_buf);
+  1830		int rc = 0;
+  1831		unsigned int smb2_buf_len, smb2_neg_size, neg_ctxt_len = 0;
+  1832		__le32 status;
+  1833	
+  1834		ksmbd_debug(SMB, "Received negotiate request\n");
+  1835		conn->need_neg = false;
+  1836		smb2_buf_len = get_rfc1002_len(work->request_buf);
+  1837		smb2_neg_size = offsetof(struct smb2_negotiate_req, Dialects);
+  1838		if (smb2_neg_size > smb2_buf_len) {
+  1839			rsp->hdr.Status = STATUS_INVALID_PARAMETER;
+  1840			rc = -EINVAL;
+  1841			goto err_out;
+  1842		}
+  1843	
+  1844		if (req->DialectCount == 0) {
+  1845			pr_err("malformed packet\n");
+  1846			rsp->hdr.Status = STATUS_INVALID_PARAMETER;
+  1847			rc = -EINVAL;
+  1848			goto err_out;
+  1849		}
+  1850	
+  1851		if (conn->dialect == SMB311_PROT_ID) {
+  1852			unsigned int nego_ctxt_off = le32_to_cpu(req->NegotiateContextOffset);
+  1853	
+  1854			if (smb2_buf_len < nego_ctxt_off) {
+  1855				rsp->hdr.Status = STATUS_INVALID_PARAMETER;
+  1856				rc = -EINVAL;
+  1857				goto err_out;
+  1858			}
+  1859	
+  1860			if (smb2_neg_size > nego_ctxt_off) {
+  1861				rsp->hdr.Status = STATUS_INVALID_PARAMETER;
+  1862				rc = -EINVAL;
+  1863				goto err_out;
+  1864			}
+  1865	
+  1866			if (smb2_neg_size + le16_to_cpu(req->DialectCount) * sizeof(__le16) >
+  1867			    nego_ctxt_off) {
+  1868				rsp->hdr.Status = STATUS_INVALID_PARAMETER;
+  1869				rc = -EINVAL;
+  1870				goto err_out;
+  1871			}
+  1872		} else {
+  1873			if (smb2_neg_size + le16_to_cpu(req->DialectCount) * sizeof(__le16) >
+  1874			    smb2_buf_len) {
+  1875				rsp->hdr.Status = STATUS_INVALID_PARAMETER;
+  1876				rc = -EINVAL;
+  1877				goto err_out;
+  1878			}
+  1879		}
+  1880	
+  1881		conn->cli_cap = le32_to_cpu(req->Capabilities);
+  1882		switch (conn->dialect) {
+  1883		case SMB311_PROT_ID:
+  1884			conn->preauth_info =
+  1885				kzalloc_obj(struct preauth_integrity_info,
+  1886					    KSMBD_DEFAULT_GFP);
+  1887			if (!conn->preauth_info) {
+  1888				rc = -ENOMEM;
+  1889				rsp->hdr.Status = STATUS_INSUFFICIENT_RESOURCES;
+  1890				goto err_out;
+  1891			}
+  1892	
+  1893			status = deassemble_neg_contexts(conn, req,
+  1894							 get_rfc1002_len(work->request_buf));
+  1895			if (status != STATUS_SUCCESS) {
+  1896				pr_err("deassemble_neg_contexts error(0x%x)\n",
+  1897				       status);
+  1898				rsp->hdr.Status = status;
+  1899				rc = -EINVAL;
+  1900				kfree(conn->preauth_info);
+  1901				conn->preauth_info = NULL;
+  1902				goto err_out;
+  1903			}
+  1904			if (!conn->cipher_type)
+  1905				conn->rdma_transform_ids &=
+  1906					~BIT(SMB2_RDMA_TRANSFORM_ENCRYPTION);
+  1907			ksmbd_debug(RDMA,
+  1908				    "RDMA transform negotiation: transport=%s context=%s encryption=%s cipher=0x%04x\n",
+  1909				    conn->transport->ops->rdma_read ? "rdma" : "tcp",
+  1910				    conn->rdma_transform_negotiated ? "present" : "absent",
+> 1911				    conn->rdma_transform_ids &
+  1912				    BIT(SMB2_RDMA_TRANSFORM_ENCRYPTION) ? "enabled" : "disabled",
+  1913				    le16_to_cpu(conn->cipher_type));
+  1914	
+  1915			rc = init_smb3_11_server(conn);
+  1916			if (rc < 0) {
+  1917				rsp->hdr.Status = STATUS_INVALID_PARAMETER;
+  1918				kfree(conn->preauth_info);
+  1919				conn->preauth_info = NULL;
+  1920				goto err_out;
+  1921			}
+  1922	
+  1923			ksmbd_gen_preauth_integrity_hash(conn,
+  1924							 work->request_buf,
+  1925							 conn->preauth_info->Preauth_HashValue);
+  1926			rsp->NegotiateContextOffset =
+  1927					cpu_to_le32(OFFSET_OF_NEG_CONTEXT);
+  1928			neg_ctxt_len = assemble_neg_contexts(conn, rsp);
+  1929			break;
+  1930		case SMB302_PROT_ID:
+  1931			init_smb3_02_server(conn);
+  1932			break;
+  1933		case SMB30_PROT_ID:
+  1934			init_smb3_0_server(conn);
+  1935			break;
+  1936		case SMB21_PROT_ID:
+  1937			init_smb2_1_server(conn);
+  1938			break;
+  1939		case SMB2X_PROT_ID:
+  1940		case BAD_PROT_ID:
+  1941		default:
+  1942			ksmbd_debug(SMB, "Server dialect :0x%x not supported\n",
+  1943				    conn->dialect);
+  1944			rsp->hdr.Status = STATUS_NOT_SUPPORTED;
+  1945			rc = -EINVAL;
+  1946			goto err_out;
+  1947		}
+  1948		rsp->Capabilities = cpu_to_le32(conn->vals->req_capabilities);
+  1949	
+  1950		/* For stats */
+  1951		conn->connection_type = conn->dialect;
+  1952	
+  1953		rsp->MaxTransactSize = cpu_to_le32(conn->vals->max_trans_size);
+  1954		rsp->MaxReadSize = cpu_to_le32(conn->vals->max_read_size);
+  1955		rsp->MaxWriteSize = cpu_to_le32(conn->vals->max_write_size);
+  1956	
+  1957		memcpy(conn->ClientGUID, req->ClientGUID,
+  1958				SMB2_CLIENT_GUID_SIZE);
+  1959		conn->cli_sec_mode = le16_to_cpu(req->SecurityMode);
+  1960	
+  1961		rsp->StructureSize = cpu_to_le16(65);
+  1962		rsp->DialectRevision = cpu_to_le16(conn->dialect);
+  1963		/* Not setting conn guid rsp->ServerGUID, as it
+  1964		 * not used by client for identifying server
+  1965		 */
+  1966		memset(rsp->ServerGUID, 0, SMB2_CLIENT_GUID_SIZE);
+  1967	
+  1968		rsp->SystemTime = cpu_to_le64(ksmbd_systime());
+  1969		rsp->ServerStartTime = 0;
+  1970		ksmbd_debug(SMB, "negotiate context offset %d, count %d\n",
+  1971			    le32_to_cpu(rsp->NegotiateContextOffset),
+  1972			    le16_to_cpu(rsp->NegotiateContextCount));
+  1973	
+  1974		rsp->SecurityBufferOffset = cpu_to_le16(128);
+  1975		rsp->SecurityBufferLength = cpu_to_le16(AUTH_GSS_LENGTH);
+  1976		ksmbd_copy_gss_neg_header((char *)(&rsp->hdr) +
+  1977					  le16_to_cpu(rsp->SecurityBufferOffset));
+  1978	
+  1979		rsp->SecurityMode = SMB2_NEGOTIATE_SIGNING_ENABLED_LE;
+  1980		conn->use_spnego = true;
+  1981	
+  1982		if (req->SecurityMode & SMB2_NEGOTIATE_SIGNING_REQUIRED_LE)
+  1983			conn->sign = true;
+  1984		if (server_conf.signing == KSMBD_CONFIG_OPT_MANDATORY) {
+  1985			server_conf.enforced_signing = true;
+  1986			rsp->SecurityMode |= SMB2_NEGOTIATE_SIGNING_REQUIRED_LE;
+  1987			conn->sign = true;
+  1988		}
+  1989	
+  1990		conn->srv_sec_mode = le16_to_cpu(rsp->SecurityMode);
+  1991		ksmbd_conn_set_need_setup(conn);
+  1992	
+  1993	err_out:
+  1994		if (rc && rsp->hdr.Status == STATUS_SUCCESS)
+  1995			rsp->hdr.Status = STATUS_INSUFFICIENT_RESOURCES;
+  1996	
+  1997		if (!rc)
+  1998			rc = ksmbd_iov_pin_rsp(work, rsp,
+  1999					       sizeof(struct smb2_negotiate_rsp) +
+  2000						AUTH_GSS_LENGTH + neg_ctxt_len);
+  2001		if (rc < 0)
+  2002			smb2_set_err_rsp(work);
+  2003		return rc;
+  2004	}
+  2005	
 
 -- 
-With best wishes
-Dmitry
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
