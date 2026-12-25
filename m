@@ -1,72 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.91
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798189774;
-	b=RkooJFYGZIm3DYb2aMnHKqKn06rgyAKctTpC+UNrTs5MxHWx/7CfMvmwsjj+iZY4DIH/
-	 8E5Wfw+8flKIMJ4jpG94taJzPiruFQpL1Zdoj7/j6nzwo2FRmNnJHKZcS7iKXh8gInBxp
-	 cmp5j2ZlC/4t5/tSQRxcsHLWpsoAT7/I7/HXQy49T5jum8zxsbOi3EuqycRc3uJzk08VA
-	 Vv8ek2ebz+SiXT8lcma5YgXOuIcI7R6fnrGlCSQM4l+P8KLujd6xw6IBRHld75mVQWGPs
-	 CIq08tRCJFe6ULZ6/lAYIG8AXj2vWYurnPsyWeCi3M8cAEUnoaeqoWmINTCZ7sb4BAg==
+	t=1798189901;
+	b=gVr2mmEXy5dbx8SRWesPdqLYytoNDuRvkf+SWRqUUyJcEZ7mC/2NtfIBUkR9QDczMzxz
+	 8O1jwFk0ViOO74xJRybGc/hXv/Sy9Zy2b2gT9szc1FJX4trPyasfcuKxuk6t7Hav29DGb
+	 Otb9CN0OFv0hNM5IOwMj1SwKpZS1CQb3ynY46c9CQhOFcySQeGHKoRTF3qXnju9xJvUSw
+	 R/P5n0HSwSpRCtgvQ7r87A+kQISB/xKIgCu2OgMkQ+XheUxXLkakAD50sIHLD2z3XxSFf
+	 L07+OYhi5HmGUt+VOBl035RsNJ1GGw0Nh0MpK/WN+KNhFb1cnot9VgtIkJZJqiv6IKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798189774;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798189901;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 References:Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=adT38MLNmcNj9PwZrdfDS+vuReQU3AxatGhp4UsKcUM=;
-	b=CfB0+FghEXrY3d8nF8WUyzwlzLyMvYHoQODynx12ERPuvfpX9BX14+1MpOyeovfs2+hx
-	 iyuNKMhn496ZDGW6AzxxISpXPNr2uxYEBQF61FEYaFsfOnXsz0RVPfntA/5E/ytB6BLpz
-	 KfLMM9b0xA3bDTq/ylzn0pfU8qfVBmTCedKfRsJgq7VAb8DREnROQ0SFIcx+6UbxIEIp5
-	 el15VzL/mhHztS0KfvphwMSH2q7dXionZOQkzLo0Oi4ftLdzn+zSA3ZUtSh3v+ytzOJ2Q
-	 vf5vbYhxuffASYa2YxqpDPJaaX/sBUWEL7kDIRwZQ1T3mo5X1ab38ph6x0TeSEJbKrA==
+	bh=9JrnFs9FxiXIpKBj24iTiM7wo8Gb+e1iB6NvYmnXyI8=;
+	b=qFzgNye44Ws0Y6FvPR578Kc6/OeS/fwxQ/R1A8Q16iaEabttexYM0YHO/mmaI06+LTaU
+	 ZAEyOJeorOF6NR9XRr+/07wNeJC3r7ZdTR/N50jmdaX+v+CIaFIFLTwrO9MWnfHYPVGt+
+	 jLr5XCGnL4wLRpoxE52/PXwkLbkesgLlIJhStv1i2tTEFTslqR1bVE2XqMIu7HaPvTitU
+	 qS1sQTFFg8nF615pNYX2eNLdoxE5LqJaKqv3BCGjCqKcMaHWJFTskwhEV5wtTmnI9cFw/
+	 Xuq3pWIW1HQ+ZiMeFIjoeoTPNl4otJnhGX1Kz9Um3PsvySr5bpGaLuRm6FoOoy/5F6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZI7k66ha;
+	arc=none smtp.remote-ip=91.218.175.91
+Received: from out-91.mta0.migadu.com (out-91.mta0.migadu.com [91.218.175.91])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63C36606A31A;
-	Fri, 25 Dec 2026 09:09:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63C36606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: e1302894004211f29a56ed5b684f684d-20261225
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:10477075-83ab-493b-b0fb-31e95d353dd9,IP:0,U
-	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:-5
-X-CID-META: VersionHash:7db8b62,CLOUDID:016b162ba35fa381c7756a414d09e7d6,BulkI
-	D:nil,BulkQuantity:0,SF:102|850|865|898,TC:nil,Content:0|15|50|99,EDM:-3,I
-	P:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0
-	,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: e1302894004211f29a56ed5b684f684d-20261225
-X-User: lilinmao@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <lilinmao@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1741714503; Fri, 25 Dec 2026 17:09:24 +0800
-From: Linmao Li <lilinmao@kylinos.cn>
-To: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Shuah Khan <shuah@kernel.org>
-Cc: Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Chris Hyser <chris.hyser@oracle.com>,
-	Fernand Sieber <sieberf@amazon.com>,
-	Ibrahim Elshahed <lshahed@amazon.de>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Linmao Li <lilinmao@kylinos.cn>
-Subject: [PATCH] selftests/sched: Fix install with a separate output directory
-Date: Fri, 25 Dec 2026 17:09:20 +0800
-Message-Id: <20261225090920.1873294-1-lilinmao@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89D4F606A31F
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 09:11:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89D4F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZI7k66ha
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=KUmfjliFy7k173zV/rFn5easaqsTz5h5WGpnFpV5Im8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798189898; v=1; x=1798794698;
+ b=ZI7k66hab8FByBBP+2XyBRBmcrgNCm/ULb183ziC4LpQDyQDTrvwOtDrisGUt20jW6rz391Z
+ VTpGKYofoPdi8qXVtivBfvHkluOeyRabe+rFDpVaGCc1Qaczjy0EHeMAqeRD6ZURA23WyU1pwo/
+ vg90IzU5rKWW004mF96fCcJY=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 2ad41fe8174ac2ac;
+	Fri, 25 Dec 2026 09:11:38 +0000
+X-Mizu-Trace-ID: 2ad41fe8174ac2ac
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 25 Dec 2026 09:11:35 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: Danish Khateeb <danishkhateeb03@gmail.com>, Paul Moore <paul@paul-moore.com>,
+ Stephen Smalley <stephen.smalley.work@gmail.com>,
+ John Johansen <john.johansen@canonical.com>,
+ Georgia Garcia <georgia.garcia@canonical.com>
+CC: =?UTF-8?Q?Ondrej_Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
+ =?ISO-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+ Christian Brauner <brauner@kernel.org>, Serge Hallyn <serge@hallyn.com>,
+ "Dr. David Alan Gilbert" <linux@treblig.org>,
+ Adam Williamson <adamwill@fedoraproject.org>, selinux@vger.kernel.org,
+ apparmor@lists.ubuntu.com, linux-security-module@vger.kernel.org,
+ regressions@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_1/2=5D_selinux=3A_don=27t_check_?=
+ =?US-ASCII?Q?setfcap_when_creating_a_user_namespace?=
+In-Reply-To: <20261225024254.88465-1-danishkhateeb03@gmail.com>
+References: <20261225024254.88465-1-danishkhateeb03@gmail.com>
+Message-ID: <FC4EB767-6F07-45DE-BF97-C08749FBEB92@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,47 +74,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain;
+ charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-cs_prctl_test and cs_dl_server_test are compiled programs, but they are
-listed in TEST_PROGS, which lib.mk installs from the source directory.
-TEST_GEN_FILES builds them in the output directory instead, so the
-install rule does not find them when the two directories differ. With a
-clean source tree,
+On 25 December 2026 02:42:53 GMT, Danish Khateeb
+<danishkhateeb03@gmail.com> wrote:
+>Since commit 2397c70f7645 ("userns: Let LSMs deny the CAP_SETFCAP
+>snapshot for mapping uid 0"), creating a user namespace asks the LSMs for
+>CAP_SETFCAP, and if they deny it, the namespace can't map uid 0.
+>
+>Existing policies never had to allow that.  In Fedora, xdm_t can create
+>user namespaces and has cap_userns { sys_admin }, but not setfcap, so
+>bubblewrap fails there:
+>
+>  bwrap: setting up uid map: Operation not permitted
+>
+>"bwrap --dev" maps the user to uid 0 in one namespace, and then maps that
+>uid 0 back to the user in a second one.  It has all capabilities in the
+>first one, so this used to work.  GTK loads images in such a sandbox, so
+>lightdm-gtk-greeter aborts and there is no login screen.  The check isn't
+>audited, so nothing is logged either.
+>
+>Skip it.  Policies still control the creation of user namespaces with
+>user_namespace { create }.
+>
+>Fixes: 2397c70f7645 ("userns: Let LSMs deny the CAP_SETFCAP snapshot for mapping uid 0")
+>Reported-by: "Dr. David Alan Gilbert" <linux@treblig.org>
+>Closes: https://lore.kernel.org/all/ayr3aPtaYJyujvp4@gallifrey/
 
-  make -C tools/testing/selftests O=/tmp/kselftest TARGETS=sched \
-       INSTALL_PATH=/tmp/kselftest-install install
+Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev> 
 
-builds all the tests and then fails with rsync error 23. Building in the
-source tree hides the problem because both directories are the same.
+Whole series
 
-List both programs in TEST_GEN_PROGS, next to cs_forceidle_test, so that
-lib.mk builds, runs and installs them from the output directory. The
-order in which the tests run does not change.
 
-Fixes: 9f2699007493 ("kselftest: Add test for core sched prctl interface")
-Fixes: 6d6fca38f51f ("selftests/sched: Add a core-sched forced-idle DL server test")
-Signed-off-by: Linmao Li <lilinmao@kylinos.cn>
----
- tools/testing/selftests/sched/Makefile | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+>Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
+>---
+>
+>Notes:
+>    Checking cap_raised() first, as suggested in the report's thread, doesn't
+>    help because bwrap does have CAP_SETFCAP in the first namespace.
+>    
+>    Reverting 2397c70f7645 would fix this too, but then a task that Landlock
+>    denies CAP_SETFCAP (new in 7.5) could still map uid 0. With this series
+>    that is still refused.
+>    
+>    2397c70f7645 is marked for stable. If it gets backported, it needs this
+>    series and 8db7265b44a2, which adds CAP_OPT_USERNS_CREATE.
+>    
+>    Tested in a VM with Fedora 45 (selinux-policy 45.23-1, enforcing) and
+>    a79543c10b20, with KASAN and lockdep:
+>    
+>                                      before    after
+>      lightdm login screen            missing   shown
+>      in xdm_t:
+>        bwrap --unshare-all           ok        ok
+>        bwrap --unshare-all --dev     EPERM     ok
+>        unshare -r unshare -r         EPERM     ok
+>    
+>    The namespaces setfcap_test selftest passes, and the results of Landlock's
+>    cap_test are the same before and after. I didn't look into the HDMI audio
+>    problem from the report.
+>    
+>    An LLM was used to help with this patch.
+>
+> security/selinux/hooks.c | 4 ++++
+> 1 file changed, 4 insertions(+)
+>
+>diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+>index 54bec0ff7680..31315f7e5e92 100644
+>--- a/security/selinux/hooks.c
+>+++ b/security/selinux/hooks.c
+>@@ -2261,6 +2261,10 @@ static int selinux_capset(struct cred *new, const struct cred *old,
+> static int selinux_capable(const struct cred *cred, struct user_namespace
+> *ns,
+> 			   int cap, unsigned int opts)
+> {
+>+	/* Policies that allow creating user namespaces may lack setfcap. */
+>+	if (opts & CAP_OPT_USERNS_CREATE)
+>+		return 0;
+>+
+> 	return cred_has_capability(cred, cap, opts, ns == &init_user_ns);
+> }
+> 
+>
+>base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+>
 
-diff --git a/tools/testing/selftests/sched/Makefile b/tools/testing/selftests/sched/Makefile
-index 7d3e9cce1e03..8651e6fc91aa 100644
---- a/tools/testing/selftests/sched/Makefile
-+++ b/tools/testing/selftests/sched/Makefile
-@@ -8,8 +8,6 @@ CFLAGS += -O2 -Wall -g -I./ $(KHDR_INCLUDES) -Wl,-rpath=./ \
- 	  $(CLANG_FLAGS)
- LDLIBS += -lpthread
- 
--TEST_GEN_FILES := cs_prctl_test cs_dl_server_test
--TEST_PROGS := cs_prctl_test cs_dl_server_test
--TEST_GEN_PROGS := cs_forceidle_test
-+TEST_GEN_PROGS := cs_forceidle_test cs_prctl_test cs_dl_server_test
- 
- include ../lib.mk
-
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
--- 
-2.25.1
-
+--- Thanks!
