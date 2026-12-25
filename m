@@ -1,109 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798201653;
-	b=nc7FGrzrd+mhtU/Al5fYSpRoiEMzoF+g8vZOBLIPqeywpzuVZIxKFX2ocWFkGL0D2HOB
-	 TSX6hFnopU4kiAyrnsXz4tsMpDq+rjqVdG2XYxO9g2GFlydo+SaIepbvrraYJxctdnZ8n
-	 EB0PqSIlcu6ig29EaAdkgpNdStMaDWYt28hutd/WDHIZd+5E21Ujqum8QgG3ebIjPo3Ts
-	 eNU2bKinIm6HmMor3xB0uXgtM1n/ixowpoRo/ApYzEHbjuCh+R1TpClpCHMU/cdcZzB1h
-	 deWXgOXmO2asGfXY86cm7h1v1Bl2R8lr9xASNv2zECeLBc6h/dPCx4+p11WzpG7wing==
+	t=1798201873;
+	b=CyM0X5BykiU35u2gOjDDglRpmuseOFyIGT/V6xOl62l6J9Xex0Ot4b8w8uvq7ZQgeIAD
+	 b+gdWdiuP9B5c/Oi5+nFbge6cygOjDqnGhElBv126/zMKlMQ3FaG4bvyxkU0UTVPVKsW0
+	 IxshVYpeCsq0mozHetuaS1z8P19WSL2y+5qiqNvqN9WX486lSMmDY53ff2GripYc9H62h
+	 3Bubb+Mtm30nmGzDR6tKNk6SUNkS2FOBJeGQIBDgrK9qfeyG+Ndw40/LMZC+7RJJVKFoj
+	 kp7am6gwFnxKFIvjo9zSJfT5Z+Cr9rhEytjBZmiF3oknTOS4+ZguRm2czEfQmTS9MXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798201653;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798201873;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=yu3nJxn0WCd1ee25BdH8VDN6569X/UxUKMwFjxzvnWc=;
-	b=WBEq1f9RydbJqaIqMIij+z5fGdbI3qlF/ZwLwM6HCT0rzLDHfLReR3yUAgZdPFX77yQm
-	 qoqcdunuWN1tLJer924wvrcedx3ms3cbWCoJGwdhI1NLxsi24aEgBO/nZpUYfMg+EWLEM
-	 vb05Py2qHJ5nGSeHqpqWQsTurq2Yi0pPBg925zW05M0Ug1KmuTr9FsTbp/dWf4pLfablJ
-	 MxGIggIrVLlDgW2L04SXqn3ydtExFzYmZawVecvwWp2Rf3eNZrGFgUPWHBFgNAUh16RyY
-	 mrjP6bnQv5T6aG8HhRwfH1tyPtiEB9oAou+G0SsL3PY1+cJIAGP4i5OPlt5kf3S4gbw==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5g/ejsok3zgc1dU/t3NS4OjlK2f6mB9+dvzCbB48ayE=;
+	b=ZtYYXwNvBQ1WREzdx4gW9MMoyjcW0Knd5kTR7bSRYt1itSS/CNYn9/HkdBpT/vebw0pa
+	 cah0gahI7aYDTS0pNqUsGdYV7p0w7q2j4LcB8ZfXkV8bEpLcUKDgDyFEFdTyL16VvTbl/
+	 6Xyt6bUPSTpbbISZYHT4g0bdhAhT9EziO14rPk9dHYHdhF9nToMnaJKD2kXcsSpUxP76J
+	 mKlwJ02WbrL48btzn2xlLextMmvbdZpK4AOJUyn1mb9UCqX8pQwbC8FFMzv7n7fOnK0i3
+	 0XVkUhHDnk8nxE+AezWo/zrkw9deczPhC0PE/XcsKc/HXhptCEOWLhv3K7RklZe+nsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=thinkoid.org;
-	spf=none smtp.mailfrom=thinkoid.org;
-	dkim=pass header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="cb/XVQ2C";
-	arc=none smtp.remote-ip=209.85.160.172
-Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VKWtG0n2;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF70606A321
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 12:27:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEF70606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thinkoid.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=thinkoid.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD274606A31F
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 12:31:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD274606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cb/XVQ2C
-Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-55eba406428so40043221cf.0
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 04:27:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VKWtG0n2
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8e8253e8cc1so1446474b3a.1
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 04:31:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=thinkoid-org.20260707.gappssmtp.com; s=20260707; t=1798201652; x=1798806452; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yu3nJxn0WCd1ee25BdH8VDN6569X/UxUKMwFjxzvnWc=;
-        b=cb/XVQ2Cf0V35hL4pd/R9SBxfjF9CLm7XYz+/VFqjl0fVfhe21+M7fGmtAt+b2SmR4
-         V8ApkXWKqr+3Usqhbjbuudb8fbg7QF9gdI5gWT3e1Avha9bOG5Bg8G5Geo499eFXYLGu
-         mya6CRSIj6ZhPBY6GRYaWPQrXLLhTS/QoU9trDMHIzTwANBqQwyxXqXmoB2HeOY+Ac70
-         IymEifchTzq4UxePSOI1eQ8lZzlRUUtQFPwv6GvHG1JDdnmmnoKQZcVBePR3pvubD350
-         yv4Th8BVHr1HHSqDGlQ1d/kj+aZifFHTwMy5E6uhkzix/Y7/WfH8RyZk31ZXJejqodJ9
-         W5mw==
+        d=gmail.com; s=20260707; t=1798201872; x=1798806672; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5g/ejsok3zgc1dU/t3NS4OjlK2f6mB9+dvzCbB48ayE=;
+        b=VKWtG0n20tnnKuR9+de9Nxwd46oYJ05J3r5wdDaojx5FpENRdD4aWru4dVgiuM7n4U
+         WznaoodPZbiOSP2mjTHutOPZ6kqy+RT5S5kEYuwtd2ZvBF73PL4c3LVkaWysrLvUUCpD
+         1HaPy5DioeecJZ0Ymu0nDSDjwIsYsQ02drYjKHsrrfOCfvTPcasNoT3Sg3TeNC9wA5Vh
+         Zw5337MHY4odG0ZyW5feBQFzS/xFaoArfu9wt70pgSxTlZ3RGiatg2j44bLZS6fvuWDX
+         WqHr3WzmLEgKPLsm0BtiihGEYCy5WFHEBEPFMVN+MIkSy0yfazz4WZy4GhakbSbkXpSi
+         H6hw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798201652; x=1798806452;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yu3nJxn0WCd1ee25BdH8VDN6569X/UxUKMwFjxzvnWc=;
-        b=zTNz6+xBvCO5JexPH4iR+eKaHJS2wM5Ula0O1r2UA7V7d7I58QkhxCQmvgBQDC0OCh
-         plS7H9Goz4cJHg1gJUL4/Qp/8u+OGCRx6PL/I5IEAhBl7yBK8BmOSt7aMBNDfQNG17jR
-         r/mhAB+h6DO39LwXpA/KxGYWq04ZNR/7zPfKVQhDZW6IsdKkswgovhYwoATwRuqxzhdg
-         i71SCMcM/H918Z33H8vt3Rs75DDBdORHwklhUz/V31GlQZwJaxcFdk/82YLi6q124Hr3
-         o0vWu8DZc/do1T1dmpHecJq/a/4IkurA5vySrevp83P8ZnEsZ4Dveve5UpkayZXrtIHo
-         0swg==
-X-Forwarded-Encrypted: i=1; AL+hErEQ4qQhVaaEmHFMo6ehNNtH/rAt3mBVwG+GPYl8K6cQyFL00foM8/qE6I2BJCBmMa/E84gql3Zv/loqHdg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFGbfhSxs6nPv5yHSg6GzTt0Tzb1bEOxk+RCmv+2tDwqQ16GeeJ
-	ax44/YkQDWSXoHCbnSejfF9zcp34fJN8acOtTs8K4ZPFxICQeVk9Vpic6s489Nv0qb8=
-X-Gm-Gg: AZFdTZdnZviwjNd7NEVSikXzLv8kBvD0XDMo2Vktqyel6SaBNeLDDh1gE+VMGT1lXXr
-	UrgSOHLCaTsp9vpBE5KVFWraCoQVGOpc3BLoHTiXvCsL4h+sAdIDG/z5ZT/VjuGh7oQ2DQVoMXt
-	snUskbko9pAjcwpawr+9KGDLmrbXJRDWQfoKs2T97OL6r6dngfJhQMCuJt7tWeEMm2fTFnOaWf9
-	E0GI30RfIeHc0wbrmRap+dSvF601LNhj1nay/cfhOLa04WhL4slVg4P38mf8GwCGkVsUEdSqIki
-	C8ZsZksZtqJe3xd4FVoZcidBBrLDB0MlbkGuYA/Z1MfTW3E/jyzGk5lyOQbgkvPdIdArQg7c3aK
-	1ZlxUC7Lq3IN0L+iihnKXE2WUSi1oxPbi1lVlYlvsXaed5O2Ro9dCS2Z3e8mC+Wqjts1Cq1v2Ic
-	VlglXpiRaKt6+ke/Nb0pLR2BjbSB8fTGrqV2egGKU5iwGFN3ceAvLBhbbM9xOwfCAiBRhl3xQ51
-	lqySNtiHmXvmttwRLNPlRuBkWGGQu+TdUCEGnVjMXaiGYH8s4R/P87vOC7dUDzLJaxwu5CpFuZg
-	TeEBihNN0eblpbXyz1nM3zP1b6E=
-X-Received: by 2002:ac8:5a47:0:b0:560:45f5:ff39 with SMTP id d75a77b69052e-5608f0b2bd2mr187382681cf.0.1798201651786;
-        Fri, 25 Dec 2026 04:27:31 -0800 (PST)
-Received: from armok ([2605:a601:9b7d:cc00::9])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246edc5bc8sm157588336d6.6.2026.12.25.04.27.31
+        d=1e100.net; s=20260707; t=1798201872; x=1798806672;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5g/ejsok3zgc1dU/t3NS4OjlK2f6mB9+dvzCbB48ayE=;
+        b=dTtvINGu4gtjIgWSj9tayvb7RnOogi8PW5oPD4k6/OjNyX3rg+R1SUkg2P3vwUomjr
+         Zk4TxyClGeB98e4ac3v1XRxiWUFC+avTHVMi4AVBnqiNJT5YRAaIjHJ6SaoCZ2Ra38Ye
+         4V3NFDVBApamg+OZYnLOTxBYnN55UEO61FuwMif4I7iGu0P1uzO9SCcmWlUz2DWrFfwW
+         xQS8vuoj50D6DooPzeYEg2byHva4RU+Mvmh68rVTHLn0Jg8uxmHpF7yb28KBmU4NgIkh
+         SOAvnDxv5EFnpj8nCIkGTTdjVN5wgeO8dc3nnTbBDJIRmOR2d4XVcHbUxj7vm6sPAHTD
+         QZMg==
+X-Forwarded-Encrypted: i=1; AL+hErHQeAPvWHoBMprmuBQSIHEeUd1QnUbr3+22laoLBDdw/lR3rNbuX9Q7pVMzar/MbBmME2w6aUE/tf2yLP4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFT/ABxnEZu2rvCLQHgkv2gQipFVu11EbKGJXQEBJ37VyXljnct
+	MJ3l4fD4jyg0y5IEOXbBdxD/ORbZufrIuKDSjrgHmCD7oWmBvEMPDGCE
+X-Gm-Gg: AZFdTZdseM7fngstLVTLe0SFt2aQFnLVK4EukokP1Tf6xUMKtL28ZCXCnb0paj044u9
+	DYZARwbbd5IZiBT0+yGNEa/rAc0WE9FgdRF4VtCZfKvTtO07iIu2gR/1gyBem9X7xjfjcljm0dT
+	NwNyaGKCDSUT9GDUnHGU56eiMk3oBuH+/FKtgF39C7s7Z5leA5c187exVVi7BY6Aqfqcs2xNhbn
+	ZnOicHiR47QdmTT1FlTqutNxyRmsEZezt1rf5O5BEdNwn5GttzjkN/KpMfXJJeb6rVu9E9zQjNI
+	dK5+85XPL6sTbdPzc/ojQhvBfWCwl2Ui+65G/k+dwQOZVWbdjakiMoRspdMypMUDPt6JGW6Sknk
+	E2+3epSrzJ22GUhsFkqfynW8RWZsoBFL2+Q5zPU8zH2I1jHy+q3EiUhhMunXka1W+85MoJywGrt
+	TXNZY/7N0hdz7m9ySUWX3mjhW3B2yOXBuPgE8tLebtqLsLsJpc4lKTJ3j+4ad6Y2/A0fasEcQAL
+	6h3S4PV+snAErmIY1iB5NJCQdQ/GrjslJS0e98VKLwOe3c0nfhhAmWfVSNDWdxx2nwh3uH62xAk
+	8G0Ol/EHdIGtowWv9zaXMFPTDmyOMG7Q2rw/W01JKb/UVQ==
+X-Received: by 2002:a05:6a00:21ca:b0:8e0:eff1:af70 with SMTP id d2e1a72fcca58-8f274e1daeemr9889081b3a.60.1798201872085;
+        Fri, 25 Dec 2026 04:31:12 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626cbb5sm15059477b3a.38.2026.12.25.04.31.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 04:27:31 -0800 (PST)
-From: Liviu Nicoara <lnicoara@thinkoid.org>
-To: Thorsten Leemhuis <regressions@leemhuis.info>,
-	Burke Cates <burke.cates@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	David Airlie <airlied@gmail.com>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	robin.clark@oss.qualcomm.com,
-	Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Xilin Wu <sophon@radxa.com>,
-	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
-Date: Fri, 25 Dec 2026 07:27:24 -0500
-Message-ID: <20261225122724.9187-1-lnicoara@thinkoid.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <bbf88436-5996-483c-a2fe-4a8d94a962bb@leemhuis.info>
-References: <bbf88436-5996-483c-a2fe-4a8d94a962bb@leemhuis.info>
+        Fri, 25 Dec 2026 04:31:11 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] usb: typec: stusb160x: free IRQ and disable vbus on teardown
+Date: Fri, 25 Dec 2026 19:31:05 +0700
+Message-Id: <20261225123105.933655-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,24 +97,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Fri, 25 Dec 2026, Thorsten Leemhuis wrote:
-> Sadly this missed 7.4 final. Wondering how many people will be affected
-> by this -- and if the answer is "likely quite a few or many" I wonder if
-> we should we ask the stable team to pick this up rather sooner that later.
->
-> Burke, Liviu, what do you think?
+stusb160x_remove() tears down the partner, port, role switch, and
+regulators before devm frees client->irq, while the IRQ handler can
+still run. In stusb160x_irq_init(), error paths also leave the IRQ
+registered if unmasking alerts fails and leave vdd_supply enabled.
 
-Yes, please -- it is well worth getting into 7.4.y stable sooner rather
-than later.
+Mask alerts and free client->irq before tearing down resources in
+stusb160x_remove(), and free the IRQ and disable vdd_supply on error in
+stusb160x_irq_init().
 
-Without it, an otherwise recoverable DisplayPort hotplug hiccup turns
-into an immediate EL1 synchronous external abort and often leads to an
-unlogged hard reset. That is supremely annoying when it happens in the
-middle of work, and on X1E laptops running stock 7.4 external monitor
-hotplug triggers it easily.
+Fixes: da0cb6310094 ("usb: typec: add support for STUSB160x Type-C controller family")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+---
+ drivers/usb/typec/stusb160x.c | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-The fix is small, low-risk, and has been tested day in and day out on my
-daily driver across normal use and 12+ organic -16 hits.
+diff --git a/drivers/usb/typec/stusb160x.c b/drivers/usb/typec/stusb160x.c
+index a2ec0565bd85..de546d38cad4 100644
+--- a/drivers/usb/typec/stusb160x.c
++++ b/drivers/usb/typec/stusb160x.c
+@@ -459,15 +459,21 @@ static int stusb160x_irq_init(struct stusb160x *chip, int irq)
+ 	ret = regmap_write_bits(chip->regmap, STUSB160X_ALERT_STATUS_MASK_CTRL,
+ 				STUSB160X_CC_CONNECTION, 0);
+ 	if (ret)
+-		goto partner_unregister;
++		goto free_irq;
+ 
+ 	return 0;
+ 
++free_irq:
++	devm_free_irq(chip->dev, irq, chip);
+ partner_unregister:
+ 	if (chip->partner) {
+ 		typec_unregister_partner(chip->partner);
+ 		chip->partner = NULL;
+ 	}
++	if (chip->vbus_on) {
++		regulator_disable(chip->vdd_supply);
++		chip->vbus_on = false;
++	}
+ 
+ 	return ret;
+ }
+@@ -801,6 +807,13 @@ static void stusb160x_remove(struct i2c_client *client)
+ {
+ 	struct stusb160x *chip = i2c_get_clientdata(client);
+ 
++	if (client->irq) {
++		regmap_update_bits(chip->regmap,
++				   STUSB160X_ALERT_STATUS_MASK_CTRL,
++				   STUSB160X_ALL_ALERTS, STUSB160X_ALL_ALERTS);
++		devm_free_irq(chip->dev, client->irq, chip);
++	}
++
+ 	if (chip->partner) {
+ 		typec_unregister_partner(chip->partner);
+ 		chip->partner = NULL;
+-- 
+2.25.1
 
-Best,
-Liviu
