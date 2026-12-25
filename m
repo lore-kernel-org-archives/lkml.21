@@ -1,101 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798183131;
-	b=nKgl0qcySj+CK2F8QqGoNKc1DzH4rHdyvWMwcNAQ5lX7v56WlEFMjCc38cFpBYLj9lQe
-	 gZlY6UtmhdkiVBNH6y80XdxwoI04uwnQ8FEb/Dut2mRrlXL/Lz8xXHtFMzHWCnOTU/CSK
-	 5ItaxUKtw0RmGr6Rufal1ERTfhTb6XyNVOkB/QxG6+BPGs8/zTca9N2faZB/kWEPgC2TI
-	 FuR001IrSyqCfZnCt8c5Fc3cGfmzF0vwvxxcymSHz4LzrpX35oj+kcs3LjYxiqT5BRlHr
-	 1Stv1kBc1G/tvuRZ9uABhVrKp6w26MoyY/UffM1fUJEoJo1BFbTX+e+55QPCX90eljQ==
+	t=1798183578;
+	b=2rIc75rkED7ktTQNhoo8CBFltp5i8T8yk2go1Kk9BOwZnXrK7Y12zC4mcqMpI80EZg4P
+	 DeJAIaFX+z6MsJ+jWRSJtP68CrVDUa7QM0WkVzsXDiqi3K5Rk3bn3C1rcWCsbB0NBd5dj
+	 JhW8IlqD7w2z0nluhkwWhDq/TvXycxQYPVNv4d3cYnf1/odnCyQUtvg2J0qaCyY8qbsVB
+	 kRxl5CeXFqJD03Fr+q4Trcn/EOT22sM+q6kfN2HlNp5+KawTTMqcQziNf3s7XwIZhM7MZ
+	 P7foeLHB1nypLupxBdXs/69Qk3OLnCIOy1b37VJhEX1fYn+hqJeS9rZpLzD6nMbpJ3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798183131;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798183578;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=MYNsuv7pEuB8n32ROT6kJHLPeCzDMB/NT446Mi5H05Y=;
-	b=sBwFO+PEbkwxfsP2PFLoDkwk+ERWvWTXmAJCrtbbgEan47qis3UFZInc6OQxx2hw346c
-	 DOxc1L9M8su5ppzoSAFHnJL4phXaWI3/jrz6IwrzzWfxmlOrQcv4gbWWblIntwbnhjCUj
-	 5aWq+6OeG44HNS4GL1ztVeem9+uL6UDyXkq8bGfPMV5Fy7q4bRsu3mUVA53/7c3rON5wt
-	 s19agZU06Au63ay2lu0/szq/a2DUYErPxv166b0oM/L4WpZ4TES6uMThX7AWoFaiUfWV8
-	 xuZouxCD5ShnqXSPj7dhx3vRE6+GKIWYRx+3DdoaVm7f4TKbX0b3eHSyOlM2pLT4iQA==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9MmVXkmF1X8jEKGz3dkU1mSwuaX71kHJi54L4D/+MBs=;
+	b=n+f0tvYPU5ARzKHuHKnRf8qpj6ucMx4fMqqsQXGmEkImsDMVM8T803Ww6loJwGbjEA2y
+	 2DkdnqU7AikXySKiDZm//9URhzAB4HSL+mCSXFFQTzeRphZZxfG1gmTSnLE+CBOh9Y9m1
+	 PAKxOhVMerMoiU6otZzhqd36U4fowcWr9wkPN4pPPqjYsVR8JcqsOPrdBdEK3VglK6ZE8
+	 BqoqQMEnT294nGSHIEvgz/avxh+KBCTGS/Vab7EsULP0xHLFnF1SnF6tJ376VYmPnaSjt
+	 klziaJX22aDDxwPo0ZL4dS2kAHapS5qTuSzIb9HzWGCzkjUqTEROHat4GHW1gInQovQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ptve9VAe;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xSUPOY9e;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7411D606A337
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 07:18:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7411D606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B365C606A31F
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 07:26:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B365C606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ptve9VAe
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38adbe81e8dso4276127eec.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 23:18:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xSUPOY9e
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38af265f23cso6911184eec.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 23:26:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798183130; x=1798787930; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=MYNsuv7pEuB8n32ROT6kJHLPeCzDMB/NT446Mi5H05Y=;
-        b=Ptve9VAeLrL93nAEMrUxikG9uIpuV1L2UV1P/A0ZqKHrHxQhYu6R1TaUIpfpqKa4W4
-         nRQXrJLhfUTdLbt+7jsK6wnwlxUmNLsvR53hgrgfwNRTswAEFyqb9bO04HO0um4YZ7ZL
-         2hDjoBCwAaFr/DaWnkBfrT16d08QV0K8fc0r3Q0AWQ9nlU96m3wAXd4CvYE9V1CcsF5V
-         qEdBytf/qieW2c0X7bBQsqS6VkYKYttSmAYAFlPjmyyYfBhYKxlNJIWZnfJCveCeTWWq
-         j6Ih60/G9c/4DgdlcFBRvEgRt3CRHBOtfgUi2NB3L5mqV1wUmq2d6/PvYdaxb0Lb7h+q
-         2EKg==
+        d=gmail.com; s=20260707; t=1798183577; x=1798788377; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9MmVXkmF1X8jEKGz3dkU1mSwuaX71kHJi54L4D/+MBs=;
+        b=xSUPOY9erkiCXE8+BnW3PvYSvK8Fyq+evzeukfxRzMGn4vxKq5dzF1AwKXkOeXBz0n
+         nl4A0+lgJ2Z08iXKcXKXEU85zRpLnpw6Ze2lBVSgNEwaFEcPvuff6bAvm/xbezLblzgw
+         NSnOtwdr2jFTH/VMOkRn97mcssBaXoRW7NEtQzC6RLH4H/94LBQswVVQCsMuhH13e6hL
+         O/Bmzkd2FDuU0nHeh9f47az7BQpd4CykjtF45EXR6mgwpbDSC2lK0Bw++6UCD4iV+WdY
+         R36BhT6jtvag3ameUZaFeog9bE6x5vuL4Lv/AjGwkg43VBq63Y2AAjoVGAqyxFXalnoG
+         Z8HA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798183130; x=1798787930;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MYNsuv7pEuB8n32ROT6kJHLPeCzDMB/NT446Mi5H05Y=;
-        b=JcOZLT5eLYO3pgV1HD1lRazaat9dfuEU3Pnj+CQsH/2l4dWjagzUilIYrFLf4OKV5p
-         BaBZEspxvkTUhD8OocaH4N56Bxj1HU0uiB7eVTgaEge9d6pZtU+jkKWRx7+U066D/VA7
-         c7Ue9c68CgrWJN4H4T1xrXGuJTrqVGhTzn6SiXfpOeSQqK4lbGzekmpnoj+9Gq0GdRB2
-         SCAnMpRU4jmGZtTV8yJdevvF0/X0cSUYeJDcvzbbIJ2P6mmtWnSE8T7mf8bSmFViSLOd
-         /z5lj+eBoLFNIRiF8Q30JluWQHqT7ap3eyzRUwbMwR7sDG6fNHPQiF/yvYR0kKlBwzh5
-         FlAA==
-X-Forwarded-Encrypted: i=1; AL+hErELDia2pTbaXdC7o4gGH4m6a8SsmlR2lwSmmNUD5fMdzuRTS1aPbPjYZdEj6Ax6rNpvbxKO6TkGV5lPLvM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFj1FMIe+FJFh6MICVZBVtxSNfXxAHq2VReIeSmwLIWhXzEIaw0
-	2ACp8JFj9XpHypR/IXxHMyBQA1Hkbz7wGPtEAezrX7jFjt+hUdw0ANLs
-X-Gm-Gg: AZFdTZesnIJotvLn5hq8BFThNXRWRPi6jhSE1t1G1t24TuV9a6LAR5vthRXek8RaOdr
-	WAmWzzz+q+yXO+0CnJ9EHBMyggp4rYlQMd3syCbnGrBKGyHyoaX22DhOmuXgNlFEbttFOXOdCKW
-	h4+e4sYCHFKICEYwdrF1vdm4fiAwdGAgRS1igABWnyqpLJBkf/klYSi3G+g3Ax6OTcYUVtePeub
-	KZZ29jjORhGgSkChQu+CMseXkp8a5eUI4ZQo+XgcI2XrkC2wcvQoQ/7iIgMznncfC/sIYoN63Yh
-	QNDsyfYsgsZ9G8azxmIDJBQWBGmg0WWwykDQ0kOkho+YGIZAKWgs8ZpPqXQMzpg0gqCOOTsmsxa
-	Wfg7JQ9TT+0JnujFHtPLJiAQIn7FcvgfvFS377EB9iyVYK4Mm4ZeYKWMTEpvXneWaNi71BEpNHm
-	xaECq1mmnE328DzhX798LUYDzyxOA7KrGRMmjbgpOCUrHkj8nQmX28i+foLQ/MJWFIThd+1RpSq
-	NyqN/yOHWl3LUycubMfGF9HNqTMuZ+bIrFs/m8ku/2aDfREqVdQbJzze6vZIqYLzzrHBTY0JWOm
-	r/KnRJUzcQnQJBzVWfOMuMuIp1JuGyQZw+DyVBXRLOZQrdPuD4xUXESvZ2hXtaRbpYcD2Ru0TWh
-	L2MJawEaHIsDBjCXM2GcoJA62Jiuh0SywoNc91nz/Qq9E
-X-Received: by 2002:a05:7300:8b2c:b0:38a:b5cc:97f7 with SMTP id 5a478bee46e88-38b2787bab6mr14606943eec.28.1798183130349;
-        Thu, 24 Dec 2026 23:18:50 -0800 (PST)
-Received: from [127.0.1.1] ([74.176.208.23])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d217346eesm12438174eec.2.2026.12.24.23.18.46
+        d=1e100.net; s=20260707; t=1798183577; x=1798788377;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9MmVXkmF1X8jEKGz3dkU1mSwuaX71kHJi54L4D/+MBs=;
+        b=dxU0EALNvtPSL/m434xw6uuOwMy5sAQmMt9cPGJm3XvxcmZpx7Y076bgXhyO7i96np
+         TDGyTG3dVqN+t93ov0nRSYkkCFmc18WxpbIpGIcNHHsq2oj5jbZze8v8l5Hp3hjAOssu
+         LAN88aBRzpeLLvIP4+i/5AxOsUHBzcPaK174OZW+7a1gz/tO99y7CcGSb1+LdXeL8TDu
+         CMFb8Cb/vfPF5hYwsiv24qhZIo85daPjxuyjo72gDIJ8VLJgHJZBnmvz8ooUwtsuGGeK
+         O4Gpj14E1iFnwEarGmN6GXZ6Pu2VfLebnm40/NTCt7uUV63znZ3H32L6vaSbu9WeT4P4
+         QREg==
+X-Forwarded-Encrypted: i=1; AL+hErF6o8783XnE0daQzQ6emf9SLCUud51SPaUeHmS2E+L9C0EB66QnwTC2TWXuYkv0jwXncZmqcv3NeFJ1oFs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH3sn0SWr+VyhFU1dKHubRgwgVvvnTRRxeXV8RfSHP+2/51zc5u
+	B7zpAgCw+h/TYhWPXEI4L4QJ1fxuAnVJ2Gpz2Fmf3Q4cUaAv31WQFD2HiReA+g==
+X-Gm-Gg: AZFdTZfA+oBn86FkhVSqxU3bkxQEJ2aZcDdoNhNhs8MUd/3pwr8Djf4w0R31lp3s5m2
+	d+jrg+UIjAGWyI08Msvbf6+rpqWzGubeGV8EigP/Gzh6jTE1xQb6c7R9sW3Gn7y97x5h1N8TjV8
+	AQuTS0pR/XOt/KXMB9IQPdTi5ir6HTgebyRLS9+zH3cUxf0LawjgX+eKseS44hn3/zklp+8pMju
+	iGyWmBG1g8EQI+MuwZZyvBKlDok+zzLgqG/pKC2KGqVt9JZdpLTIbd7AXxcqJJ30uwgLtOYsFtQ
+	85nFmSPzHgQxOC3dQ4pqTyP8TBCVFjvoPtwzgjioQ+XNgGXroBTbbcu9ssEjeK6Sq0SST9XQMH7
+	fsCIl5c8rfKSY0HBr6QyCq+2ro7uPEf2jJHmovp15hxW+dNG7IWdbU+cdi9Vs/qOVTfoCnTJT7k
+	x48w2VfnWQJRHiAN7jopLJhEX9tnw5nqUfMQgq5FS7k331Wa9kFB1EZqkSU96wMtqcLX1lJc98g
+	HJDrRG0qVB3unY9+tjnhHtw06GsBzes+lLhwXaETfM/a3IocQ28CVuqUs0ZzaZ1qf2796uOQxZj
+	zxYjEzhA4Nux6NXPiFawZD3oHJAKCSbCmKMcZr3UKIBQLQ==
+X-Received: by 2002:a05:701b:4594:10b0:1a6:53cc:7454 with SMTP id a92af1059eb24-1c9b94dfe3cmr9488498c88.27.1798183576662;
+        Thu, 24 Dec 2026 23:26:16 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm64490575c88.11.2026.12.24.23.26.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 23:18:49 -0800 (PST)
-From: Yaohan Li <shunsheng1218@gmail.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: Oliver Neukum <oneukum@suse.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- netdev@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v2] net: usb: usbnet: preserve EVENT_UNPLUG and close
- disconnect teardown races
-Date: Fri, 25 Dec 2026 15:18:30 +0800
-Message-ID: <179818311077.1313681.13179927149265891617@gmail.com>
-In-Reply-To: <179808258570.179043.2382539598652810530@kernel.org>
-References: <20261221032225.43089-1-shunsheng1218@gmail.com>
- <179808258570.179043.2382539598652810530@kernel.org>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+        Thu, 24 Dec 2026 23:26:16 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 1/2] selftests/ftrace: Test kprobe event on module init function
+Date: Fri, 25 Dec 2026 14:26:09 +0700
+Message-Id: <20261225072610.243810-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,56 +98,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi,
+Extend kprobe_module.tc to also define a kprobe event on
+trace_printk_init() (an __init function) while trace-printk is
+unloaded, enable it, reload the module, and check that the event is
+recorded. Also add an EXIT trap so a failure does not leave
+trace-printk loaded.
 
-Thanks for the review.  This v2 patch has been superseded by v3 [1]:
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+---
+Changes in v2:
+- Fold the module __init test into existing kprobe_module.tc using
+  trace_printk_init() instead of adding a separate test file (Sashiko).
+- Use exit_fail instead of exit_failure and add an EXIT trap to unload
+  trace-printk on failure (Sashiko).
+- Link to v1: https://lore.kernel.org/r/20261224133530.1386156-1-congnt264@gmail.com
 
-  [1] https://lore.kernel.org/all/20261222084816.1993819-1-shunsheng1218@gmail.com/
+ .../selftests/ftrace/test.d/kprobe/kprobe_module.tc   | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-Summary of the concrete changes made in v3:
+diff --git a/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_module.tc b/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_module.tc
+index 4b32e1b9a8d3..75a86563fdec 100644
+--- a/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_module.tc
++++ b/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_module.tc
+@@ -9,6 +9,7 @@ if ! modprobe trace-printk ; then
+ m"
+   exit_unresolved;
+ fi
++trap 'rmmod trace-printk >/dev/null 2>&1 ||:' EXIT
+ 
+ MOD=trace_printk
+ FUNC=trace_printk_irq_work
+@@ -45,14 +46,22 @@ test -d events/kprobes1/event1
+ :;: "Check posibility to defining events on unloaded module";:
+ echo "p:event2 $MOD:$FUNC" >> kprobe_events
+ 
++:;: "Add an event on a module init function while the module is not loaded" ;:
++echo "p:event3 $MOD:trace_printk_init" >> kprobe_events
++test -d events/kprobes/event3 || exit_fail
++
+ :;: "Target is gone, but we can prepare for next time";:
+ echo 1 > events/kprobes1/event1/enable
++echo 1 > events/kprobes/event3/enable
+ 
+-:;: "Load module again, which means the event1 should be recorded";:
++:;: "Load module again, which means the event1 and event3 should be recorded";:
+ modprobe trace-printk
+ grep "event1:" trace
++grep "event3:" trace || exit_fail
+ 
+ :;: "Remove the module again and check the event is not locked"
+ rmmod trace-printk
+ echo 0 > events/kprobes1/event1/enable
+ echo "-:kprobes1/event1" >> kprobe_events
++echo 0 > events/kprobes/event3/enable
++echo "-:kprobes/event3" >> kprobe_events
+-- 
+2.25.1
 
-> - [High] The new drain of orphaned dev->done skbs can hit a kernel BUG on
->   a FLAG_AVOID_UNLINK_URBS (aqc111) device.
-
-Addressed in v3 patch 1/3 ("net: usb: usbnet: avoid resetting BQL queue
-for FLAG_AVOID_UNLINK_URBS"), which skips netdev_reset_queue() in
-usbnet_stop() when usbnet_terminate_urbs() did not run and in
-usbnet_open() for FLAG_AVOID_UNLINK_URBS drivers (aqc111 and the
-AX88179A-family driver).
-
-> - [Low] This Cc: stable patch bundles many independent fixes and
->   behaviour changes into one commit under a single Fixes: 04e906839a05...
-> - [Low] The commit message and the usbnet_disconnect() code do not match...
-> - [Low] The new close-path gating in rx_complete() and tx_complete() is a
->   lockless flag check that is not atomic with the timer arm...
-
-Addressed in v3:
-- Split the series into three commits: 1/3 BQL reset fix
-  (Fixes: 7ff14c52049e), 2/3 EVENT_UNPLUG preservation and gating
-  (Fixes: 04e906839a05), and 3/3 disconnect teardown cleanup
-  (Fixes: 04e906839a05).
-- Updated the patch 3/3 commit message to match the exact post-unbind
-  cancel_work_sync() calls (kevent and bh_work only) and document
-  netif_device_detach() and usbnet_purge_paused_rxq().
-- Clarified in patch 2/3 that defer_bh() still queues bh_work for
-  completing URBs and that full teardown synchronization relies on URB
-  termination and work/timer cancellation ordering.
-
-> - [Low] Point 3 of the commit message says that for
->   FLAG_AVOID_UNLINK_URBS drivers, 'bulk URBs ... can remain active'...
-
-v3 removed the soft_unbind mention and replaced it with the in-tree
-two-interface CDC status-endpoint case.  For single-interface
-FLAG_AVOID_UNLINK_URBS drivers (aqc111 and the AX88179A-family driver),
-USB core flushes the interface's endpoints in usb_unbind_interface()
-before ->disconnect(), so the down-state usbnet_terminate_urbs() call
-in usbnet_disconnect() primarily drains orphaned or just-completed skbs
-on dev->done and ensures bh_work cannot outlive free_netdev().  I will
-wait for v3 review feedback and, if a v4 respin is needed, tighten that
-commit-message phrasing and revisit Fixes: attribution for the
-pre-04e906839a05 teardown pieces in patch 3/3 together with any review
-comments.
-
-Thanks,
-Yaohan
