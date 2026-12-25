@@ -1,90 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798163957;
-	b=utAyfDFUYELjsvuDgnbngMtv1lk/vydfbvIiGUPDrigk3j53HC7PD5D8W2PwVUs0PnIh
-	 DtKr/s5L6lwqcRjEoC4erY6FkVMmcpVcgCYBnu62v6IvacRrrzynKrBbWX++HpR7m2Zlk
-	 jMyLr/vehOj42EyZdjIiTgLJuHsVj8VBVn5/pL/mKrNdOIIZYMrNa59fMsS8/EoFs+iV6
-	 ctkFh5BN0o3igASOCoWb7/mGeG3MndENToh9uz7mZ6SOfXTLN1Q/3G3V8QBFnt6NtjV6Y
-	 LILLwEtYUGZJjyBCdmeKsdJ18MvYK19xgpqDKQL4+OPkzynPnsbcdKdqn8DSMo53tOQ==
+	t=1798164064;
+	b=qoPyFTvm0kz12WWcCyu6C4S67f7Og45F4SzTAtLfma9urLZ2YpQ8xjIG2Qc/12eX4tle
+	 dSrWyRS4CMDuTV0Ci5NFpPJyHdD1exFEPL+wQjtb3t1dYyP9jDlxmYYu++duEhxGk7FHq
+	 Y+jTm5wwZPkl8ymurwqvXsFKF8PHUSl5JvZuF52zF0pY/AQ68tH7+8u0XVnnRcM/ZbZSE
+	 RKhojsb0JeHwxRV+xhfCcCrXAFdmcUqeIu6rksVkf2zFcR5mWh0HWd8fXvCkarJGOec0U
+	 uMqeQzobbHZ+qcaPmz4pUKUTWQC6MIvHXXXad2nBxBXK59v4oXxE9rRkhZ4P6k/4jRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798163957;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798164064;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=wMMRc69l5dnY3hbM0yq5qLBkHdRsYCuTrchXJ2YFV6Y=;
-	b=kSVIqra9K13c2ZJMLu7jQsJXB7PN4quHj/HLfa9aAuTzco+WISGpkaQJv1ikiu743Xl+
-	 bO97iKbZw9gYBlsISaklC/jr45A93RDRgT/5IbWKL25r40m6PG8CLB7oYiB18sFGR/xHw
-	 ueK1jwRQTyh4g9FidskH29ItaFxQ2pM+T3D9m3BZTOj0nkTUgV4wd9aX6LGNXH9/vqlPH
-	 thLUjgP+oKz39JAiSRCmNrhAeMKkymkYbHcB353UC6fFF1b5tJr2dEyvleocBodon3T3z
-	 furEREIHgAnu5CiRFVCaQA+Iwd73SIlsVbK9WhJPdXkTxOXZW+nU+ptg4xodhKzmCPw==
+	bh=LMRbnkt2QP/RLO6qLqXC3dhMRrLWz46g1ZQljkv8i4k=;
+	b=yuDVSZRG/DqqRt4ez0BiN3CYws4RltUOJ69jKZ4rIncoJsgItQU49NWTIEqx9mj6sTni
+	 2ubIc8qx1KmuL/TghLGkkiFv93DGpgMOIt28lQX7qWk9f/uaQgnskcJ4vnfY0BVSjMgDd
+	 eufcIGUPaPElzbZXOhgL8YRhWQewYnCdSW/kDSJK2LFpt7VKE+eRUGWX70w4/XEWi1HyJ
+	 8RBxL4Prk0v9YVl2JQEuD5I1UlMtXjvr0oPJ+ydUiMtVPHHGVsceuv3oaRQyTqUMRTpdi
+	 /E4BAk/UtbN+CCc37ADFzocVDLMseq8S6OYLDUsTOIL/LS2C9k2ZCJ+8aDQH+fegh/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CVVmRn0l;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tEz44zkX;
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31DFB606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 01:59:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31DFB606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76648606A320
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 02:01:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76648606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CVVmRn0l
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38acbc73b74so3249952eec.0
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 17:59:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tEz44zkX
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8f2a3f8942aso4629b3a.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 18:01:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798163956; x=1798768756; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wMMRc69l5dnY3hbM0yq5qLBkHdRsYCuTrchXJ2YFV6Y=;
-        b=CVVmRn0lq2zH3GNaKWYRydyi6kmeWVh63oDEIQJaiGTB10UvU5j/ktXdwVxBRHM4IX
-         iS8Yubr2xiGa+IR03MExM+7UHOA4W0Y8H88Ka44/wpOT0e1c6TPrMY3fXN321Js3obNU
-         5/2flVMJh5ZQbUCAuuq5WKsJZ3vjY+heIexJS/dzivz1OZhnKFPC6O2JJZYoCorGrdgO
-         9VyQcnZeuHz0Llw8K27ggL3sjRSnxItWRbJC+dCaPHAkhhhSI+x208/bxqR7BIBmXRqp
-         Bx3EFGekSnsSmze/im+/eoCaCP5QigMw2y46X/v6Ct/2vX941o8ptgVyMBaChEPP22BA
-         qTBQ==
+        d=gmail.com; s=20260707; t=1798164064; x=1798768864; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LMRbnkt2QP/RLO6qLqXC3dhMRrLWz46g1ZQljkv8i4k=;
+        b=tEz44zkXPksOIZ/EFCdFPYQrbILJscPv1z3/eTnK91VOlrEnnyln3i3N9vB0hu4v90
+         xh2POwZJmhXHQvkC1Mm7xYjagxGkzrEYctdd2WVwyVsRJwVADRO9m8M8hhY2fWKHqzID
+         ZES9lbvfcC7HqilO977PlmBwzV0rYUDupYNihlE7W6bJdYWpYndlGCGvw7q684HoX8ix
+         KJC+qZCuBGeut1PVMs7MpboJrsYPCDdQ3wpHoAefbSjAd/XPtDEMs8LG4ls76mVQ1nL6
+         E5KXhTPZtuM636BhSdgm9KbesbzM0fZscfWl/Vr2baWjgdAerBPQlxkWC57LXr3edPSc
+         wA9w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798163956; x=1798768756;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=wMMRc69l5dnY3hbM0yq5qLBkHdRsYCuTrchXJ2YFV6Y=;
-        b=a87XVH9bCCuiBZ03IQ3LERfM4W5DqJiq9P0zAHqVMc1UgLw1mWLGz+JHufIikmoU8s
-         evLT1S08RTBK5NnS4jilmgT8ZYDaM2+33mKNVkm0POIruTHSsxmEqp5wJoo5p8CY15Vc
-         QJ0DIzUVFTaWyZNOBwrTQqcDpzKdOLw3cuQAaZ5e6bAy4PFRoe73+dvR2BkJTPeghWk4
-         f5DhH1KZHUqYwZodXV9np8jZtOmdDTtNkXO7Rbi+j4wtdFX6z2EegA/4QBMpOfMbi+kP
-         P6Yz1mLHcE31hnwFLCz7TSLEgP6Iy8myK3V2FL14dlqNc5E1akUAVLpEWu9gH5KyfV2j
-         iehQ==
-X-Forwarded-Encrypted: i=1; AL+hErEUzQ50I+HdR7yxlPgCxgA8tBBnh55wT+LjxUn91jL13vZo8csUD0uJVuoF0JsFDCnIOpPqskg6uT63FE8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE7e85W41oMY+Nwa9HyGVHqM2J1TGBaurA/6g0vKnp3pZrM6Tus
-	6fstTZH11lpID6k5+ErDw0U5Luc44Hl8p6QciGwF+6cu/WUdRW+7/gRJ
-X-Gm-Gg: AZFdTZfzfx2Lkj/BSFU6ia0h4xO3TsXLFyrNa83sZj0j9mZMG1AE6d7imDhjTVL/FoA
-	fosd6OQpDEAObd5xpaqhJphnJFTwJ7ikZ5LFUzu3G91wAoDN4yR5h6q8QT4z1uF4F7qu6IcReQy
-	ZL0Fj2lReMzgzQg/jGGOf/x4a/CrRvytTZm/7JaIJeTrnMfQHy2S4XmFImhJe3FQ+lT/9O75Pyt
-	C76Z51hlTktwAo73pMWy+9ysydNPD/v96jIJQvIUmXFDbF4NdCW2Ji+Y8ohnr8DWnr9GrP6Ftbn
-	PC8/C8IzuV9lYCeorTa9wZDwFC/d0kQprv48ApXyszQsQAhl06KVdNbuViPIHEJ6E94SSctjtuD
-	q8vJ3QC6fz6Dm8Iz60kGI7j8A/oFOi6kBLXNZcQoNd1IDFIWH4ixTQOwyHpDmydIxmRTjaJCsJ2
-	6ocHp3z4FHuU52T98iFISRAJI+qme32GurivuJJ8VBiow73Pu1vDzbbz8KRYeusD7vKYgvMZCVh
-	x2NwI9c9nQEQQl8Rl9DHSwjs0c2giB5xNFiM+DeNIn/ywwOhophUwsfGsQgROOeGiOcg0U/l/Vg
-	nGrk0BdouIepwjjAS7CsyE/QUliUn0Zxx0qnlb7/QUt4TA1kG5wEvyxc7cbOeX4Cy2abRLdsLj5
-	PrduDKmBbg463upLpK5Dep8U=
-X-Received: by 2002:a05:7300:b597:b0:38a:adc5:4053 with SMTP id 5a478bee46e88-38b27a7cd2dmr16116947eec.12.1798163956183;
-        Thu, 24 Dec 2026 17:59:16 -0800 (PST)
-Received: from [169.254.88.66] (172-235-44-97.ip.linodeusercontent.com. [172.235.44.97])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm52451972eec.4.2026.12.24.17.59.13
+        d=1e100.net; s=20260707; t=1798164064; x=1798768864;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LMRbnkt2QP/RLO6qLqXC3dhMRrLWz46g1ZQljkv8i4k=;
+        b=HFDjmJNUayvrIRS/XqT0uDdkc3QKmZoLyI4sR2akzyuYjoaNW/LvTTlB1HMUr9hmWX
+         66PmMp6FNIeznHZf/YnQBn23VRATsiemEOJg9TLr6KK6YXSIJXlNn6wcSPtj/VOOjOv9
+         8hT3F4+1hoCBinYMeKd2uMx4ufefceBGKAmrxVEZbZTpeHB7Q9hqgZignZ3eUoRwl53g
+         no9vGcbxhLn9R9DD2Apm4sann4/ngoxHkkGogxXBe3XKj2A3sIfTf59KxohV9AOTNQL5
+         leeD7bKcyaR9Y7pfx7k5jeLAwPA5q0eGhUR6ecSWjGsrheo4oPRK7WFgkXOVmeYwZiTi
+         3bfg==
+X-Forwarded-Encrypted: i=1; AL+hErHJj5+e9053N0d9QJoN7u8xUUQ1BRCo22sFntYOgGbETYi4DYScphj15NqJ+h67LCxIj9W5sZC0cI+ve3g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFKST6VX+Q8qCK0ojYoi3LfEy2KcTOYdFT147fis88tqJWmYMhN
+	wcFQNcEqlG+MmcOdxghk0obncpvwHvJqI/8JkOkKMzbqpFuh2q4dWZJ5
+X-Gm-Gg: AZFdTZcB2lLkUSpVl5LmcVrW6x4RrIu1iR142LDs9F3M+DeZ/WiyV4XY7JYFjeWkCCO
+	F61kYRDnd0rWkkWtRqDL66FUxIgGtzEy5EauMY1bxYrkMzmX59T3IAMrfY+77yuPRTSjjKSvsSI
+	654lt12l1nbCvHjvFGHmxSshM9XRX7X/jqhEbRgN8ntpjp4XfFSRBUMimTs5FCgSVDJe0vmQpRT
+	QDk9mBz2kbLcYIi8yltyszJhrjQRqtpL+DSOsVzxtCnbXzxTu5jbBPc3gCgwiJY+HqYZlMfh2VD
+	CSsLMm8ij6QMrArGo+FNXCEaEZZZkj2nVORTEwvEHtCRIG2+CMicZahHAeYaxjw1Icpsm3KAza+
+	VaONQ2m/FeQcVTBDALp6hp3+A0AD+Tiozjvqom+zsVkNFDuLabOLF5rCAR2IINv/xb4/7miTDtp
+	8fgsASe1AVhcLGcTgN/Ut9qnLQzQ8L7r23RNeu+wxig2z+Is1EObpM/tVh+th2hmfDrG01OyzYF
+	+7aEgluuBHo447k6EGhrZudckVby0heOO/NjlxjWdGTKdZLTGREaaObwU0mBQeJi3PsTzeRSAHK
+	eBkQh62dWfZvLS04e5vr0+4PWgRXpBtYS4KTztsHrwHMMqcCIXn6LvDVo1mYjJqXBjWW9n12j3t
+	Cx+OrumMNnjbu
+X-Received: by 2002:a17:90b:17d0:b0:3b3:b61f:52a0 with SMTP id 98e67ed59e1d1-3bbbb45135bmr9201367a91.22.1798164063609;
+        Thu, 24 Dec 2026 18:01:03 -0800 (PST)
+Received: from archlinux ([2402:e280:3d52:6ed:433e:591b:123:597e])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b229c3sm30690230a91.7.2026.12.24.18.00.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 17:59:15 -0800 (PST)
-From: Taiqi Ding <yinshibai114@gmail.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Darron Broad <darron@kewl.org>, Steven Toth <stoth@linuxtv.org>, syzbot+de61d8634de82280b12d@syzkaller.appspotmail.com, linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] media: ttusb-dec: zero-initialize ttusbdecfe_state on attach
-Date: Fri, 25 Dec 2026 09:58:56 +0800
-Message-ID: <179816393666.19768.17689438960042696057@gmail.com>
+        Thu, 24 Dec 2026 18:01:02 -0800 (PST)
+From: Danish Khateeb <danishkhateeb03@gmail.com>
+To: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>
+Cc: Owen <bobodcf@gmail.com>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Danish Khateeb <danishkhateeb03@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] ALSA: rawmidi: Don't send data before it is copied from user space
+Date: Fri, 25 Dec 2026 07:30:56 +0530
+Message-ID: <20261225020056.40918-1-danishkhateeb03@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,63 +99,155 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both TTUSB DEC attach functions set only ops and demodulator_priv
-in the embedded dvb_frontend.  dvb_register_frontend() reads fe->id
-when logging the frontend number, before anyone has set it.  With
-SLUB poisoning enabled, both frontends register as frontend
-1802201963 (0x6b6b6b6b) instead of frontend 0.
+snd_rawmidi_kernel_write1() marks space in the output buffer as filled
+and drops the lock before it copies the data from user space. If the
+device is already sending, it can send the old contents of the buffer
+instead. This was reported as corrupted SysEx messages with USB MIDI
+when they are written in small pieces, but large writes are affected
+too.
 
-Allocate the state with kzalloc_obj() so the remaining frontend
-fields start out zeroed.  Drop the now redundant initializations of
-voltage and hi_band in the DVB-S path.
+Copy the data to a temporary buffer first, and then to the output buffer
+with the lock held. A write() that fails with -EFAULT now sends nothing.
+Before, it also sent old data.
 
-Fixes: 363c35fc4489 ("V4L/DVB (9222): S2API: Add Multiple-frontend on a single adapter support.")
-Reported-by: syzbot+de61d8634de82280b12d@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/all/6b2cd2cc.eb87b31e.378437.001b.GAE@google.com/
-Signed-off-by: Taiqi Ding <yinshibai114@gmail.com>
+Fixes: 81f577542af1 ("ALSA: rawmidi: Fix race at copying & updating the position")
+Reported-by: Owen <bobodcf@gmail.com>
+Closes: https://lore.kernel.org/linux-sound/CAOvpnj8nB7sYR_EFw2Oc_h3RVY6s2trNY5_UePqmM3yw2eCT7Q@mail.gmail.com/
+Cc: stable@vger.kernel.org
+Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
 ---
-AI assistance: OpenAI Codex (GPT-6) checked the reported issue,
-applied the requested zero-initialization change, drafted the
-changelog and prepared the QEMU attach/registration tests.
 
-Tested on x86-64 with slub_debug=P. A test module
-called both attach functions and registered each frontend with
-the DVB core. No physical receiver or KMSAN run was involved.
+Notes:
+    Tested in a VM with KASAN and lockdep, with f_midi and snd-usb-audio
+    connected through dummy_hcd. Batches of 712 bytes of SysEx, as in the
+    report:
+    
+                                  before          after
+      usb-audio, 6 byte writes    32/2000 bad     0/2000 bad
+      f_midi, 6 byte writes       26/2000 bad     0/2000 bad
+    
+    If the copy from user space is made slow with userfaultfd, the data is
+    always wrong without the patch and always correct with it.
+    
+    Blocking, non-blocking, O_DSYNC and O_APPEND writes, the sequencer and
+    amidi work as before.
+    
+    snd_rawmidi_kernel_read1() has a similar window, but only when the input
+    buffer is full and data gets lost anyway, so I left it alone.
+    
+    Owen, could you check that this fixes it for you?
+    
+    An LLM was used to help with this patch.
 
- drivers/media/usb/ttusb-dec/ttusbdecfe.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ sound/core/rawmidi.c | 45 +++++++++++++-------------------------------
+ 1 file changed, 13 insertions(+), 32 deletions(-)
 
-diff --git a/drivers/media/usb/ttusb-dec/ttusbdecfe.c b/drivers/media/usb/ttusb-dec/ttusbdecfe.c
-index 215221370..8a46caf9a 100644
---- a/drivers/media/usb/ttusb-dec/ttusbdecfe.c
-+++ b/drivers/media/usb/ttusb-dec/ttusbdecfe.c
-@@ -198,7 +198,7 @@ struct dvb_frontend* ttusbdecfe_dvbt_attach(const struct ttusbdecfe_config* conf
- 	struct ttusbdecfe_state* state = NULL;
+diff --git a/sound/core/rawmidi.c b/sound/core/rawmidi.c
+index 630d9fc8e9da..88a4b80cc679 100644
+--- a/sound/core/rawmidi.c
++++ b/sound/core/rawmidi.c
+@@ -1571,17 +1571,14 @@ int snd_rawmidi_proceed(struct snd_rawmidi_substream *substream)
+ }
+ EXPORT_SYMBOL(snd_rawmidi_proceed);
  
- 	/* allocate memory for the internal state */
--	state = kmalloc_obj(struct ttusbdecfe_state);
-+	state = kzalloc_obj(struct ttusbdecfe_state);
- 	if (state == NULL)
- 		return NULL;
+-static long snd_rawmidi_kernel_write1(struct snd_rawmidi_substream *substream,
+-				      const unsigned char __user *userbuf,
+-				      const unsigned char *kernelbuf,
+-				      long count)
++long snd_rawmidi_kernel_write(struct snd_rawmidi_substream *substream,
++			      const unsigned char *buf, long count)
+ {
+ 	unsigned long flags;
+ 	long count1, result;
+ 	struct snd_rawmidi_runtime *runtime = substream->runtime;
+-	unsigned long appl_ptr;
  
-@@ -218,14 +218,12 @@ struct dvb_frontend* ttusbdecfe_dvbs_attach(const struct ttusbdecfe_config* conf
- 	struct ttusbdecfe_state* state = NULL;
+-	if (!kernelbuf && !userbuf)
++	if (!buf)
+ 		return -EINVAL;
+ 	if (snd_BUG_ON(!runtime->buffer))
+ 		return -EINVAL;
+@@ -1594,7 +1591,6 @@ static long snd_rawmidi_kernel_write1(struct snd_rawmidi_substream *substream,
+ 			return -EAGAIN;
+ 		}
+ 	}
+-	snd_rawmidi_buffer_ref(runtime);
+ 	while (count > 0 && runtime->avail > 0) {
+ 		count1 = runtime->buffer_size - runtime->appl_ptr;
+ 		if (count1 > count)
+@@ -1602,42 +1598,19 @@ static long snd_rawmidi_kernel_write1(struct snd_rawmidi_substream *substream,
+ 		if (count1 > (long)runtime->avail)
+ 			count1 = runtime->avail;
  
- 	/* allocate memory for the internal state */
--	state = kmalloc_obj(struct ttusbdecfe_state);
-+	state = kzalloc_obj(struct ttusbdecfe_state);
- 	if (state == NULL)
- 		return NULL;
+-		/* update runtime->appl_ptr before unlocking for userbuf */
+-		appl_ptr = runtime->appl_ptr;
++		memcpy(runtime->buffer + runtime->appl_ptr, buf + result, count1);
+ 		runtime->appl_ptr += count1;
+ 		runtime->appl_ptr %= runtime->buffer_size;
+ 		runtime->avail -= count1;
+-
+-		if (kernelbuf)
+-			memcpy(runtime->buffer + appl_ptr,
+-			       kernelbuf + result, count1);
+-		else if (userbuf) {
+-			spin_unlock_irqrestore(&substream->lock, flags);
+-			if (copy_from_user(runtime->buffer + appl_ptr,
+-					   userbuf + result, count1)) {
+-				spin_lock_irqsave(&substream->lock, flags);
+-				result = result > 0 ? result : -EFAULT;
+-				goto __end;
+-			}
+-			spin_lock_irqsave(&substream->lock, flags);
+-		}
+ 		result += count1;
+ 		count -= count1;
+ 	}
+-      __end:
+ 	count1 = runtime->avail < runtime->buffer_size;
+-	snd_rawmidi_buffer_unref(runtime);
+ 	spin_unlock_irqrestore(&substream->lock, flags);
+ 	if (count1)
+ 		snd_rawmidi_output_trigger(substream, 1);
+ 	return result;
+ }
+-
+-long snd_rawmidi_kernel_write(struct snd_rawmidi_substream *substream,
+-			      const unsigned char *buf, long count)
+-{
+-	return snd_rawmidi_kernel_write1(substream, NULL, buf, count);
+-}
+ EXPORT_SYMBOL(snd_rawmidi_kernel_write);
  
- 	/* setup the state */
- 	state->config = config;
--	state->voltage = 0;
--	state->hi_band = 0;
+ static ssize_t snd_rawmidi_write(struct file *file, const char __user *buf,
+@@ -1648,6 +1621,7 @@ static ssize_t snd_rawmidi_write(struct file *file, const char __user *buf,
+ 	struct snd_rawmidi_file *rfile;
+ 	struct snd_rawmidi_runtime *runtime;
+ 	struct snd_rawmidi_substream *substream;
++	unsigned char *kbuf;
  
- 	/* create dvb_frontend */
- 	memcpy(&state->frontend.ops, &ttusbdecfe_dvbs_ops, sizeof(struct dvb_frontend_ops));
+ 	rfile = file->private_data;
+ 	substream = rfile->output;
+@@ -1681,8 +1655,15 @@ static ssize_t snd_rawmidi_write(struct file *file, const char __user *buf,
+ 				return result > 0 ? result : -EIO;
+ 			}
+ 		}
++		count1 = min(count, runtime->avail);
+ 		spin_unlock_irq(&substream->lock);
+-		count1 = snd_rawmidi_kernel_write1(substream, buf, NULL, count);
++
++		/* data in runtime->buffer can be sent at any time */
++		kbuf = vmemdup_user(buf, count1);
++		if (IS_ERR(kbuf))
++			return result > 0 ? result : PTR_ERR(kbuf);
++		count1 = snd_rawmidi_kernel_write(substream, kbuf, count1);
++		kvfree(kbuf);
+ 		if (count1 < 0)
+ 			return result > 0 ? result : count1;
+ 		result += count1;
 
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.98.0
+
