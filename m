@@ -1,54 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798228379;
-	b=ekKc51MMd9YAnZQTWlXfA11EEKqEU5iOjkzbuSJI0mbbAYD21UgQAzC3ZfTQbYkcPzZb
-	 AK4ZzDspJgczFwXOyR1yqpnbq25IO+NMZAWxAMbd+YDV6LVYQFa5yb7u4zQNLvCj2zH+6
-	 CpYEEZEYJsg5CRw7KUkAbyTNc02LjcPJrjcNtefVcPbd4WnCfDgDgyuSdCl5QCbCEY/+V
-	 Tue2/5D57z3sAJYSrnbMKyp9Tn5nhkWTC3CgZ7X3fDJwXIS38tLZdbE7JFcgjPGSmB58R
-	 fO9eGpWvTSkgeIaLXuG22/XvqdH0br2dx6LJwG5u1YrLCXWE2sxhCzTUx5eO1c/j0dw==
+	t=1798229806;
+	b=k9gJIcIZg7JXT0UlmOyBiL5pj9zoIfMR8ig8cFjTOZe/flRPdxPXNLIQIH+H+zbtQ1xC
+	 LT3bQ5R5Us+2XYXotDqyqkIPFViWWO/RWIeTytlBOBMFcKKOOrqnQpHBWG9olh6oaY0fA
+	 LKbkwPpfLDmVsNDHn8PELzZDT4Wp2Rj2oUsJwkMuz6ulWcA7lqxk3IOZ5ZupLBz+d26yj
+	 ulo21qZ80Uyd0lmSF9CjCOJ2kN06/1ZUuyW6g5vjUMDDMkc3bsDZy9hVQ6Okyd0VAeL46
+	 AuPsm6CTDbirn30l9kqpY9OrZZu3ZwamRDSTRDNLRKj+WowNAGRGSU+OxJePAapt3xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798228379;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=ry2xZ5m+/JsfllJ/I8CwUBhpcJc5885wmsYdaUVjELE=;
-	b=rO+u2Z9pgMP6HRhqzY6DDb8rEzROahVJwa15oQu+/BUxOnptvmT8KtrmdttrOAj1XuBk
-	 g3lLbRd24pA5tdwWR4PeNX4VItj6ZlzAHCR1C+XcJpoh+G9Af+M0jP1ob5nlQoocCsNM3
-	 Ng4C8T1y0SX91s0yAhYySeJCtAByUKzVwdX4bplf3RzUnNPv5pjSy0rtOEgzLZsqXPffV
-	 5zK8xUfO0iNR6X8NUfJ0ylavC7VqKnQSt6rzCZ3s7Ij7keiYd/5eQSu1ZVx3/cjlbbgce
-	 y20itulRCKKh2mpqPn/JJnkkGEKzMQwYMmlGg5vJvvLQ4kMdCu7ARhU/Yj0GAzYtc2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798229806;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=UvZuOUqaEFft312khLR59Y5ua/fqoPGKB6JtRe+5abc=;
+	b=Zty94DkC3rnB1tlymNBkPRUxwZMgwJGf/GoKiyldVaw37/TLRSwRZwORjQwZjOGRLxSG
+	 YiuVZqhSdCqHWB2/c/O6caIRh6aUr3t6vDT1wpTlhqkAuz5Fa0Cmm3B8yjZeBGd2Rq1LT
+	 sv+fpcRfsCoDNBFtXZjlbgl8M/zCmSUeFtEFJ5SRDGbPqV1cabNxlaGxEgTaVV3jbjAE0
+	 KmIz9gOTbS61YVvZ00mTe7Xzm0xPrvO+ZfiGVX1FJqCjRmvrk/cuqKm9BclzO8lOlOlDi
+	 DOBRCKOo1pnopwO6kYz4qwmnJGK6noJ/d7geHToT2eKubyVrgl/tqsnnf0+DCOnJO5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.136
-Received: from mail-oo2-f8.google.com (mail-oo2-f8.google.com [74.125.231.136])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lHUNpkga;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E4D7606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 19:52:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E4D7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo2-f8.google.com with SMTP id 46e09a7af769-867728e4e62so99034a34.0
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 11:52:59 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43281606A31F
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 20:16:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43281606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lHUNpkga
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38af265f23cso7748361eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 12:16:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798229804; x=1798834604; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UvZuOUqaEFft312khLR59Y5ua/fqoPGKB6JtRe+5abc=;
+        b=lHUNpkgafm2uNYNBCAl1FSZaqa7uZ3VvsZY7LLxc4vind7xe3X9C32kQd4ss3WZSCT
+         7sOAwC/gah6YbVIgZVd6nYKKWMDPY0kyD2QZtXNK4zN+VAcpCU60I7+a5T7DEzOHZeN/
+         QXSqnlyJFU/GhL53N6q7X2J0TyYwpZlioju6reL1rtoslPVx31WcqdZzQdQp960gakza
+         sedaFL96bQYoU6YC0+QDSGng8ctArB8Usj4QW/zxVfu1DsrmpcfjhdVLf/o4oqcvQFjH
+         vUQLh2ZYY29NfgGBaqEd3sbEG0raHUyzno0weP0wiesAgq/RbNPFwQQAV9fGG2Cc5XXd
+         +G2Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798228378; x=1798833178;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ry2xZ5m+/JsfllJ/I8CwUBhpcJc5885wmsYdaUVjELE=;
-        b=W1FmXzkcZzJj5Ym061gPSi9NWwBt/OWDIftyURvdN/ztSxefdRCAq4Xp1hylCaSo8h
-         ZCLgTXwsKiRLEnYqRftkp3TzmJ+JejuM/HZbsu7vRV6Bv+BxmztgCkTUalj4ecdWtYpM
-         xgwcTPAmKSk182d1l4m8z/v0RLsqWVO+W5UygCsW4w6GzvgR8eFDs38hr6SGvTSx9i5r
-         0ZO7J8j5ICkTIDzEyIeqrpa34axshXLGLDHJpLSm1+QdqX+pljWUNrXw/KD8XdM5bMBO
-         RQEw+NCTe3UtjLevbqylKrHJi/1XJgCLsLqp9r7u5fhyO3Qe85g0L2JOn1zKQUw5OMJv
-         3alQ==
-X-Forwarded-Encrypted: i=1; AL+hErHBMaHKwnLsTzaFaM79TVbZTX1QTtMNzu9Lp07ySefZ9a/zUg4l7IDeowoMDPDGVW4sbIGiqvYx5Dd/oeA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFmiFJyIQ6GLR1dP0dHH8DlyMVwRjoj4RY37TeEkpP6Z9OrG+oZ
-	MWQpDMy6NZwVa7ebQ0plTASs5f5s49T6U9T34ykcMEm10Djecm79zFBoBCNr9/lqf+K8vfzzOpS
-	tgXGYjJXb5fsjbm1qau/KVINviQC2Tm1wYi/6NzTcR/tOhdhN9Y3xYIhKIMc=
+        d=1e100.net; s=20260707; t=1798229804; x=1798834604;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UvZuOUqaEFft312khLR59Y5ua/fqoPGKB6JtRe+5abc=;
+        b=Z3z+jAuydMie71hoYtI8XCNg9Y4Z+LQafYERPEk58K/fUbLC/8YV0MHchVkrYZem22
+         x3wHEB4U+7fPqubS6VQVMgi5bOaB6Y4Fbu15PxoJ1JLNsOuYoCJEA+9gaBvlCwXdFLZy
+         5+au/eNnx1WBr5MyI9Uj+fZjbB/m9A78uaKVeHnGzrptZmD+4iMnrxBFWy9vkXEsEdbs
+         X6jEjrlBK93ef7TZrNUrzf5F2q4xytRSbf/4sAAA7mJjfde8KsvFLKix4cWBvnAkWQY3
+         /gISmieNVvsmOTXJdKnKRyy4Q7r26dawHSFEII/W7unNmde1F7uzXA5mJNxmCXNlNmdU
+         XvdA==
+X-Forwarded-Encrypted: i=1; AL+hErHZ35o5MHZ1QokPwDvqrO2p2egvMA06Em6cuWP+PsGOs/oMSXUhKRjzT2JbKr58faW8Q5k2VGDu+wzQlcI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG2y9rtzVWqZUW4328TKYcUJaPpQdHHkil7Rbm/ZQx9U+T2hSXT
+	sWAEsaXgv8rd0KaLeBfk9AFl2cD8vbv03ddWx0lIkrRiS50kurBJPR8=
+X-Gm-Gg: AZFdTZdl7SZzq98eo/aIjXCKMw9C2BzQIX6Yi50oLKCykqNzAzNSA8/Atm4oJyR8RSQ
+	f7WOcOWc7DOy6D6uR7t3bliJVr62Zg0V0741RIGXad/ja3J07stDGK7C4swSU54Vwx4OSiFG2Qe
+	iCrH7O2B8i51fABGghdXsfkz68Z22LBxszeR5qJ6hCvGAztVNmObHj2viU35ltEbxRdSSUQgYwU
+	yP76Rm4Fd+5Wdit9ogPfKFLKcZRGe4wVPt2aRSQ+u/OQuGAB5ICmE5fa/SW+ccESaAsfrl4ltmg
+	na+nfjfTv7laOW1Nkra5as1Tm4RrltR/BkrVI+GLFC4XHc2rrm5/qICqJ5O/Z7P9FK4GcnF8Ffb
+	xPrvwJpoWxi4u5sM9tGO6LW99TxXUXYtNldQJWBTPZjvZoLeojxkk0qBXpySk5ruXUwIDW6+QQO
+	NJP0t54bQk3G6o0gL1SHqA63Qr7jVY3i1j4bspo95bSqmpcpZRmhCKsk9sf7Mgfe6Twz/RsJnDu
+	JSvVLnbnGBdWnY8hS+Fu3bmw55+Bcq2OBEHbp6ignoVd8ikkbJu/5C8gAU0e+QNF7zdHoeS7EqG
+	1qukpXd0IOth7m7BsTsDTlQm404W0I+iRkFNAeLzYNx6gmtE4Joqvqs1nSr2qYk8eawfxHyHES2
+	UyoXks72See7y
+X-Received: by 2002:a05:7300:d507:b0:386:a8a1:9855 with SMTP id 5a478bee46e88-38b1487aeb9mr18333958eec.1.1798229804243;
+        Fri, 25 Dec 2026 12:16:44 -0800 (PST)
+Received: from MalHyuk.localdomain ([211.201.32.99])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d153e04ddsm31044718eec.1.2026.12.25.12.16.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 12:16:43 -0800 (PST)
+From: "JongHyuk Kim(MalHyuk)" <malhyuk97@gmail.com>
+To: Jens Axboe <axboe@kernel.dk>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Ming Lei <tom.leiming@gmail.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	"James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K . Petersen" <mkp@kernel.org>,
+	linux-block@vger.kernel.org,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] sbitmap: Fix out-of-bounds access when racing with sbitmap_resize()
+Date: Sat, 26 Dec 2026 05:16:39 +0900
+Message-ID: <20261225201639.1058200-1-malhyuk97@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,125 +102,229 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:2205:b0:55b:f88d:919f with SMTP id
- 5614622812f47-5899ebccc15mr11360068b6e.53.1798228378487; Fri, 25 Dec 2026
- 11:52:58 -0800 (PST)
-Date: Fri, 25 Dec 2026 11:52:58 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2ec99a.c821cf8b.1dec71.000e.GAE@google.com>
-Subject: [syzbot] [kernel?] WARNING: still has locks held in blk_mq_freeze_queue_nomemsave
-From: syzbot <syzbot+9a6994606d76e1569397@syzkaller.appspotmail.com>
-To: axboe@kernel.dk, linux-kernel@vger.kernel.org, luto@kernel.org, 
-	ming.lei@redhat.com, peterz@infradead.org, syzkaller-bugs@googlegroups.com, 
-	tglx@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello,
+__map_depth() uses sb->map_nr to find the last word and returns
+sb->depth - (index << sb->shift) for it. sbitmap_resize() updates the two
+fields one after the other, and scsi_change_queue_depth() and kyber call
+it while bits are being allocated. When the bitmap shrinks, __map_depth()
+can see the old map_nr together with the new depth. The subtraction then
+wraps and the callers treat the word as almost 4G bits long.
 
-syzbot found the following issue on:
+With a scsi_debug disk, root switching queue_depth between 192 and 1 and
+uid 1000 reading device_busy from sysfs:
 
-HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=117d5fbb580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=39b9a3d735fff91e
-dashboard link: https://syzkaller.appspot.com/bug?extid=9a6994606d76e1569397
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+  BUG: KASAN: slab-out-of-bounds in __bitmap_weight+0xc1/0xe0
+  Read of size 8 at addr ffff88810166d300 by task exploit/76
+  Call Trace:
+   __bitmap_weight+0xc1/0xe0
+   __sbitmap_weight+0xa7/0x1d0
+   sbitmap_weight+0x18/0x30
+   sdev_show_device_busy+0x18/0x40
 
-Unfortunately, I don't have any reproducer for this issue yet.
+If the last word is full, sbitmap_get() can also return a bit behind the
+end of the map, and freeing that bit writes out of bounds. With uid 1000
+reading from the disk instead:
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/655f8fadb00f/disk-a79543c1.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/9aaff829c3ce/vmlinux-a79543c1.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/4bdb03bee563/bzImage-a79543c1.xz
+  BUG: KASAN: slab-out-of-bounds in scsi_device_unbusy+0x171/0x310
+  Write of size 8 at addr ffff8881016bb340 by task exploit/113
 
-The issue was bisected by AI to:
+The per-word depth that was removed in the commit below was never larger
+than a word. Calculate the depth of a word from the total depth alone,
+limit it to the size of a word and return 0 for words behind the end.
 
-commit f6661b1d0525f3764596a1b65eeed9e75aecafa7
-Author: Ming Lei <ming.lei@redhat.com>
-Date:   Wed Nov 27 13:51:30 2024 +0000
+Read sb->depth only once per allocation or iteration, so that a resize in
+the middle cannot make sbitmap_find_bit() give up before it has looked at
+all words.
 
-    block: track queue dying state automatically for modeling queue freeze lockdep
+Found with an LLM-assisted code audit.
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=a09b9e82-7fa2-444c-a5e5-e6f60f4d2f6e
-
-AI-generated root cause summary:
-In blk_mq_unfreeze_queue_nomemrestore(), __blk_mq_unfreeze_queue() drops
-q->mq_freeze_depth to 0, clears q->mq_freeze_owner, and releases
-q->mq_freeze_lock before blk_unfreeze_release_lock() is called. If a concurrent
-operation (such as blk_mark_disk_dead() during DM_DEV_REMOVE) initiates a new
-freeze via __blk_freeze_queue_start() in this window, blk_freeze_set_owner()
-runs under q->mq_freeze_lock and overwrites q->mq_freeze_queue_dying to true.
-When the unfreezing thread subsequently executes blk_unfreeze_release_lock(), it
-checks q->mq_freeze_queue_dying outside the lock, finds it set to true, and
-skips rwsem_release(&q->q_lockdep_map, _RET_IP_), leaving q->q_lockdep_map held
-on the task and triggering a lockdep warning at process exit.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=9a6994606d76e1569397
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+9a6994606d76e1569397@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: f6661b1d0525 ("block: track queue dying state automatically for modeling queue freeze lockdep")
-
-====================================
-WARNING: syz.5.4015/20364 still has locks held!
-syzkaller #0 Not tainted
-------------------------------------
-locks held by syz.5.4015/20364: 1, on CPU#1:
- #0: ffff888029b8ddb8 (&q->q_usage_counter(queue)#52){+.+.}-{0:0}, at: blk_mq_freeze_queue_nomemsave+0x15/0x20 block/blk-mq.c:206
-
-stack backtrace:
-CPU: 1 UID: 0 PID: 20364 Comm: syz.5.4015 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-Call Trace:
- <TASK>
- __dump_stack lib/dump_stack.c:94 [inline]
- dump_stack_lvl+0x100/0x190 lib/dump_stack.c:120
- print_held_locks_bug kernel/locking/lockdep.c:6847 [inline]
- debug_check_no_locks_held+0x90/0xa0 kernel/locking/lockdep.c:6855
- do_exit+0x16a4/0x2ae0 kernel/exit.c:1010
- do_group_exit+0xd5/0x2a0 kernel/exit.c:1131
- get_signal+0x20fa/0x2220 kernel/signal.c:3093
- arch_do_signal_or_restart+0x91/0x7e0 arch/x86/kernel/signal.c:337
- __exit_to_user_mode_loop kernel/entry/common.c:66 [inline]
- exit_to_user_mode_loop+0x139/0x710 kernel/entry/common.c:101
- __exit_to_user_mode_prepare include/linux/irq-entry-common.h:207 [inline]
- syscall_exit_to_user_mode_prepare include/linux/irq-entry-common.h:230 [inline]
- syscall_exit_to_user_mode include/linux/entry-common.h:343 [inline]
- do_syscall_64+0x661/0x7b0 arch/x86/entry/syscall_64.c:107
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f41ab1a9c99
-Code: Unable to access opcode bytes at 0x7f41ab1a9c6f.
-RSP: 002b:00007f41abf96028 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
-RAX: fffffffffffffffa RBX: 00007f41ab436190 RCX: 00007f41ab1a9c99
-RDX: 0000200000001a80 RSI: 00000000c138fd09 RDI: 0000000000000007
-RBP: 00007f41ab23e253 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007f41ab436228 R14: 00007f41ab436190 R15: 00007ffc56a57278
- </TASK>
-
-
+Fixes: 3301bc53358a ("lib/sbitmap: kill 'depth' from sbitmap_word")
+Cc: stable@vger.kernel.org
+Signed-off-by: JongHyuk Kim(MalHyuk) <malhyuk97@gmail.com>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+v2:
+ - read sb->depth once in sbitmap_find_bit(), __sbitmap_queue_get_batch()
+   and __sbitmap_for_each_set(). With v1 an allocation that started in a
+   word behind the new end could fail although the bitmap was empty
+   (reported by Sashiko AI review).
+v1: https://lore.kernel.org/all/20261225193303.970026-1-malhyuk97@gmail.com/
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+Tested on a79543c10b20 with KASAN and PROVE_LOCKING: both tests from the
+changelog run without a report, and the sbitmap KUnit tests pass. I have
+not tested kyber.
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+ include/linux/sbitmap.h | 32 ++++++++++++++++++++++++--------
+ lib/sbitmap.c           | 33 +++++++++++++++++++++++----------
+ 2 files changed, 47 insertions(+), 18 deletions(-)
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
+diff --git a/include/linux/sbitmap.h b/include/linux/sbitmap.h
+index c06c4bd92..2f0322722 100644
+--- a/include/linux/sbitmap.h
++++ b/include/linux/sbitmap.h
+@@ -170,12 +170,27 @@ struct sbitmap_queue {
+ int sbitmap_init_node(struct sbitmap *sb, unsigned int depth, int shift,
+ 		      gfp_t flags, int node, bool round_robin, bool alloc_hint);
+ 
++/*
++ * sbitmap internal helper: number of bits that word @index has in a bitmap of
++ * @depth bits, 0 if the word is past the end. sbitmap_resize() can change
++ * sb->depth at any time, so users that need more than one value have to read
++ * it once and derive everything from that.
++ */
++static inline unsigned int __sbitmap_word_depth(const struct sbitmap *sb,
++						unsigned int depth,
++						unsigned int index)
++{
++	unsigned int start = index << sb->shift;
++
++	if (depth <= start)
++		return 0;
++	return min(depth - start, 1U << sb->shift);
++}
++
+ /* sbitmap internal helper */
+ static inline unsigned int __map_depth(const struct sbitmap *sb, int index)
+ {
+-	if (index == sb->map_nr - 1)
+-		return sb->depth - (index << sb->shift);
+-	return 1U << sb->shift;
++	return __sbitmap_word_depth(sb, READ_ONCE(sb->depth), index);
+ }
+ 
+ /**
+@@ -237,20 +252,21 @@ static inline void __sbitmap_for_each_set(struct sbitmap *sb,
+ 					  unsigned int start,
+ 					  sb_for_each_fn fn, void *data)
+ {
++	unsigned int sb_depth = READ_ONCE(sb->depth);
+ 	unsigned int index;
+ 	unsigned int nr;
+ 	unsigned int scanned = 0;
+ 
+-	if (start >= sb->depth)
++	if (start >= sb_depth)
+ 		start = 0;
+ 	index = SB_NR_TO_INDEX(sb, start);
+ 	nr = SB_NR_TO_BIT(sb, start);
+ 
+-	while (scanned < sb->depth) {
++	while (scanned < sb_depth) {
+ 		unsigned long word;
+ 		unsigned int depth = min_t(unsigned int,
+-					   __map_depth(sb, index) - nr,
+-					   sb->depth - scanned);
++					   __sbitmap_word_depth(sb, sb_depth, index) - nr,
++					   sb_depth - scanned);
+ 
+ 		scanned += depth;
+ 		word = sb->map[index].word & ~sb->map[index].cleared;
+@@ -274,7 +290,7 @@ static inline void __sbitmap_for_each_set(struct sbitmap *sb,
+ 		}
+ next:
+ 		nr = 0;
+-		if (++index >= sb->map_nr)
++		if ((++index << sb->shift) >= sb_depth)
+ 			index = 0;
+ 	}
+ }
+diff --git a/lib/sbitmap.c b/lib/sbitmap.c
+index 3ec95c95a..84404b46b 100644
+--- a/lib/sbitmap.c
++++ b/lib/sbitmap.c
+@@ -206,18 +206,19 @@ static int sbitmap_find_bit_in_word(struct sbitmap_word *map,
+ }
+ 
+ static unsigned int __map_depth_with_shallow(const struct sbitmap *sb,
++					     unsigned int depth,
+ 					     int index,
+ 					     unsigned int shallow_depth)
+ {
+ 	u64 shallow_word_depth;
+ 	unsigned int word_depth, reminder;
+ 
+-	word_depth = __map_depth(sb, index);
+-	if (shallow_depth >= sb->depth)
++	word_depth = __sbitmap_word_depth(sb, depth, index);
++	if (shallow_depth >= depth)
+ 		return word_depth;
+ 
+ 	shallow_word_depth = word_depth * shallow_depth;
+-	reminder = do_div(shallow_word_depth, sb->depth);
++	reminder = do_div(shallow_word_depth, depth);
+ 
+ 	if (reminder >= (index + 1) * word_depth)
+ 		shallow_word_depth++;
+@@ -231,11 +232,21 @@ static int sbitmap_find_bit(struct sbitmap *sb,
+ 			    unsigned int alloc_hint,
+ 			    bool wrap)
+ {
++	/* A concurrent sbitmap_resize() must not change the depth halfway. */
++	unsigned int sb_depth = READ_ONCE(sb->depth);
++	unsigned int map_nr = DIV_ROUND_UP(sb_depth, 1U << sb->shift);
+ 	unsigned int i;
+ 	int nr = -1;
+ 
+-	for (i = 0; i < sb->map_nr; i++) {
+-		unsigned int depth = __map_depth_with_shallow(sb, index,
++	/* @index may come from a hint that is older than the resize */
++	if (index >= map_nr) {
++		index = 0;
++		alloc_hint = 0;
++	}
++
++	for (i = 0; i < map_nr; i++) {
++		unsigned int depth = __map_depth_with_shallow(sb, sb_depth,
++							      index,
+ 							      shallow_depth);
+ 
+ 		if (depth)
+@@ -248,7 +259,7 @@ static int sbitmap_find_bit(struct sbitmap *sb,
+ 
+ 		/* Jump to next index. */
+ 		alloc_hint = 0;
+-		if (++index >= sb->map_nr)
++		if (++index >= map_nr)
+ 			index = 0;
+ 	}
+ 
+@@ -513,7 +524,7 @@ unsigned long __sbitmap_queue_get_batch(struct sbitmap_queue *sbq, int nr_tags,
+ 					unsigned int *offset)
+ {
+ 	struct sbitmap *sb = &sbq->sb;
+-	unsigned int hint, depth;
++	unsigned int hint, depth, map_nr;
+ 	unsigned long index, nr;
+ 	int i;
+ 
+@@ -521,14 +532,16 @@ unsigned long __sbitmap_queue_get_batch(struct sbitmap_queue *sbq, int nr_tags,
+ 		return 0;
+ 
+ 	depth = READ_ONCE(sb->depth);
++	map_nr = DIV_ROUND_UP(depth, 1U << sb->shift);
+ 	hint = update_alloc_hint_before_get(sb, depth);
+ 
+ 	index = SB_NR_TO_INDEX(sb, hint);
+ 
+-	for (i = 0; i < sb->map_nr; i++) {
++	for (i = 0; i < map_nr; i++) {
+ 		struct sbitmap_word *map = &sb->map[index];
+ 		unsigned long get_mask;
+-		unsigned int map_depth = __map_depth(sb, index);
++		unsigned int map_depth = __sbitmap_word_depth(sb, depth,
++							       index);
+ 		unsigned long val;
+ 
+ 		sbitmap_deferred_clear(map, 0, 0, 0);
+@@ -554,7 +567,7 @@ unsigned long __sbitmap_queue_get_batch(struct sbitmap_queue *sbq, int nr_tags,
+ 		}
+ next:
+ 		/* Jump to next index. */
+-		if (++index >= sb->map_nr)
++		if (++index >= map_nr)
+ 			index = 0;
+ 	}
+ 
+-- 
+2.43.0
 
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
