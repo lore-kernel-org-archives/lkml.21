@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798235798;
-	b=I6230a79rqWOyin+XNTpCXslartEXRI3j6oL7Jj2PpRThSENTOaIbUVPNODS/lVHlsdl
-	 mY9uMq1Hrpavb4vs4YFsE8kOfqbCmXuiO9yUWevRy5u6NCVOJkt0yxIZtIYRZYKe4NQCO
-	 F+YSbk+L60nunQh9Ikz4T6b/K3xHfRXEO/97HnEEuhWkzVT3d5qUfcbC+b1Q1wtoUCycM
-	 6uFOLR4ajvufQ2DpCaURq8u6Ssk3hlrhk6/eKJkarQUuHmGg7f84REBKiBat50KojUFwb
-	 lqyx2ZmC62AMbt3ioHVbcbVuZijK3qKfGP8dnT76FT+6hqXKCvQvPfhXDcpv2qZXBYw==
+	t=1798235801;
+	b=JMq/acYtMLGhSDufbIBKcttYcabxWcPO3TVtrLftdRTUuKzUzUxZylJkJOH9WdoqTF+y
+	 nkL7aTULJXU3a9xHP+adooKfqGAADGTOdHFXl1TotrbhLR3jq48eGr+TMv6ULEOnC9c6q
+	 SyYgSDeBTMGu4uc16M3XHeC7fe+6xJWNr17Agr4+xj7ewT6unhC5sLs9oXUWII+YF3Vdo
+	 u7plraEon5PYdVGyjVC0jQZiId3UjMtg8y84IxWM+j/HNwveCLIpOx3qyYAwyXTleuTL1
+	 ckcQhQF6JTcZMBlPgYPagGFIS0c2/usidrkYcjQM2aI0WUlbUPrCy+q1zj1/bb51msA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798235798;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798235801;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Sender:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=3zkc8tYKATp8UtFNKVxFokMEYKviTOfrXuRrBrxyB88=;
-	b=eID18lgJde6XU64XHZuK0CMWn4WeYO2p6+p+wfz38K69ji56axKoIxA2XdpJdjTkKnsm
-	 Z8ZFvt4Qt9blvxL6GWzef9BU2Y0pIjCuLWklChHcq+3ghRqp4cU0EYE6QvWS1GfgC9Mml
-	 MVDh7xO+EzPglGJZBcTdgkxTGv2KAKq9b+P2BIxKS6Y98yQdY8ABuvDho5hpbRat74UXG
-	 7brL0w+U/HW87fFDKlo5KlYhjBVNQitp2tsirvwq3DWApjdWl7tJqNLC7xwaqQOBmGcUM
-	 nd6UqS4q43eMlw1VtOFGPM02s++Y1dLJ+tQ5bXD4yuup/bazhmO8heNUJ/LZFTUD5Ug==
+	bh=/CDW5emPrZ7Iw4r6hlfbPDeEuqZQg/8E5q0BEzqDrcM=;
+	b=X+r1Wtc0rm+hsoDBPWh7I4jh3NSUiOaSrITYBLVaZdRSqe8whdOjnbn6IILvGq7k1RYn
+	 L2ugNEKHk4P4L8H1XBdbr03Bc0Lsk+z95e7m59yLy9N41+iOhsmk5INkvCFe/zc583woV
+	 5IcJ5dNXHzrD/MAchtUkozWlfIYvQtE7zF5i8AgE79omukdjLV56kMAcOwHqo56o4EfOG
+	 K0HFATHsV9Khe539pfsIlGYEoGRJQwQWAXB9kaQn9MYHz3cf8xnf1ioqmjF1K3U+9VpOO
+	 F6kMqN/qNyS33LNj0R910LM0YLn9rPU/XWuHCiUViFnBuROd0va7OGQwjY6l6gVDAXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WQmdl0Mk;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K0Nn27xN;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECF66606A320
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 21:56:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECF66606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FD0D606A320
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 21:56:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FD0D606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WQmdl0Mk
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38ab58f2d41so8594276eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 13:56:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K0Nn27xN
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-33fb4680717so5275712eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 13:56:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798235797; x=1798840597; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798235801; x=1798840601; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:sender:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=3zkc8tYKATp8UtFNKVxFokMEYKviTOfrXuRrBrxyB88=;
-        b=WQmdl0MkTJWnd4m2xKPMhc//dGctl1EiZzjbiY2Mo1oqOmpl6ExfHySZ+R2yvhlY1t
-         LjFYvhCS5q8DTK2LRP7yJNsfwxPB/9tBYudErWNggSl/TxxC+6HrniHrmq0CemEDER8J
-         Q2QxcQeUwNkLdpe7VRckp3S5M2HqmVFqGTrCoKS8uDEZ8Q1tjAVGeM6Qvj4kcs7TjdY9
-         hXvzgl6Thme9PiuKKkTI8d/N6BS3gKHAa2yt1kbGmE1gNWVuytDSEI+oKu5arwzUxVNK
-         QNQ2BX9+bOohzd3FntZcWqIu2i86qJ8jDxPrjJzpq0JCT9WXfY6RFlVDNkiV3DgCgbnj
-         GDfQ==
+        bh=/CDW5emPrZ7Iw4r6hlfbPDeEuqZQg/8E5q0BEzqDrcM=;
+        b=K0Nn27xNlJqtYXp9Cq6YlTAM8nxVC5FT1s08xkiKIDaFRy+pFEjQQtZcMGx1ZEOYcR
+         I0gWGP1wBmrsOwdA/OFQz2uUAUAwirbR2tc9IwDHP12Oh+7d4igGmoMBzi9vVpDuhDRV
+         HBOdtiG54KtzbIwvw3gWs3dvz4WrcWeoLxAxNNEOJNlhfA8hpXcWcCQZH2DQmAK6HNTF
+         ++L6QEm9aPZrYD59koQwZ3Nl0u/lL+Qc7RzDdCSJWGuJVsbGn+nP2cQ++fBUWH6MDAVB
+         Xw7YTHXYch/NlNB4M86grYN19K5TceXHHJLSk1H/DI2tdZ/rdaNksvoTuPPm8vSO3dYa
+         aUaA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798235797; x=1798840597;
+        d=1e100.net; s=20260707; t=1798235801; x=1798840601;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:sender:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3zkc8tYKATp8UtFNKVxFokMEYKviTOfrXuRrBrxyB88=;
-        b=wcLCf/2XJ13TUl+zkY8WEagDsrXjPNu4wX98RanfwH7sRXkSM/Q5pC+9+w41dNxcGh
-         a4idBg30O4w22DgCqWS1AKsT7xdMzWUi/tGLFP1A+YF94Rc2iicMUjSX28DBlP284ijW
-         wVwhV9ktHGX1efXPO3fQkqWxh2f+VBRtaxW7dJDP6vMHwxO3ucRIjBYnH+UWoZiNYveh
-         hw7bVgTOwtbW5wZQg/3b67xgACOPwVW9I/uySpVMJ7uoYs54Bi/f2uQQfU2qHLD9Vv7r
-         szUJxVscn8JdSp2VcAEEANyY/bQAhDHxUjfiblc/D2AaGJyuqrsR9K+UuTC83Cowck5x
-         Wr7Q==
-X-Forwarded-Encrypted: i=1; AL+hErEi/LaycNtVwt2KarqYtwN3WcjWls8xcKHWHh90SfjqEUhwabFnRM6a/j+23Ae884vwByu2TVxoBcU+ZXU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEvBYPxSgUrpQAyNZ6gYoil1qMFjRd8oAGTgDeTo7YWQbgxpR0p
-	IrWQV0SFFkKYcG84BtsRDA8gSxusN+ANd7d47Hm4UP758KlPN1y61GWC
-X-Gm-Gg: AZFdTZe7ZVPXZjmAI/DdZfPEhsy55NvlbGJmRV9uqkyZHHSkzukztY1dmz4STUtEBml
-	tMcYJNP0U4WeaMQEgdVQesiDemK6e8aIaBM+CIqv0czeZwMqyUBdZFYNnbY87zrgtFxqQm79lVv
-	dXE48m2GyNEXqk4CxQ9bxhLwsyTJ+hYyC16gvOL0+jRJHOISwIxfD2je2pL+s2jRXImiCxbOIpO
-	t/KotHu+6h1jLR+74X7sJs+kiyUWUiZKJsmqU0mbbLN+eVs/NA5JkiGYGWJow4wVudFulJ8xLYz
-	gCHo18TVXlI3K1Ax3LXU0l0hMmLcjXfCJfoYm14n14x+qUzUKYCrvp146X3hn2b2GZIZtL4rlcV
-	XWCrEZDKDzCaXg9t1RHpfxFtF7k0JeSzeMAbI5JqUS2RFaBP3BwgjvfhKCC+kbliluL4zvQ9rHs
-	nx2xPRCmTqcyllTjKzPB8xuwcci9y10wEtB6HIONauufdDFWyXdvFzThZvdF8dknjQQRzro/PdT
-	Yv88xTajEUmFnuDTfUUYBQ5yBCl+vmVd6XcEKtF6o9oxs4mcJBp+nh6TbLrmj9htpprH8TLKziR
-	AowPxD2UV9eWQKESlmcWRUVMPBI9c79aAfgZ/6p3VYID4DCCG1DbbSV95i9KRMnvl6oYEGc1QmO
-	GxbWWK5IBU78/IsdR4RYuCBfO4OS8cOHNCJIkGw==
-X-Received: by 2002:a05:701a:cb89:10b0:190:da74:2c89 with SMTP id a92af1059eb24-1c9b7132fa4mr11747844c88.21.1798235796854;
-        Fri, 25 Dec 2026 13:56:36 -0800 (PST)
+        bh=/CDW5emPrZ7Iw4r6hlfbPDeEuqZQg/8E5q0BEzqDrcM=;
+        b=Q0ApQouL4SngXK74IGQKE2Sr55SymIxbMCldl2jv3uJDPl2fXD5aaCVsnxiPmFD9v6
+         YYtD5xXeoOU3MC1A6I9zu8vhDQlP7oNZmC5EibSscsMrYJeJcG0ai55mH2xDTTrMbck6
+         t4ooEMhRMvzw2GOlgaj6r00JfhAkVDerF6xPS2NGlJnlIy7f8QeaOeiASNcQ/Cuz83gy
+         J3wpqQL6wmPBn++gcZrrGqxFOV6P6mopYwsKv2J8HX6bJJngicigBI6EsrlDcPMzWRE7
+         L3H2JOqCKojo1BnQtvC7W8UzNBkl3jDPWkUSIORC+Zbzw2ZxGSMbvh0IGk4OFygFbhMz
+         gXEw==
+X-Forwarded-Encrypted: i=1; AL+hErEM5lAjRAsHVAdvi8QUYq2lcVG+f695lvkeHm8jzPhvQtZIj5kUWmxJHwqhpz+4aUEkIDYwioy229HMOxE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFOQNX160+yrHzW4jgHv5g8/wFqNamIU6GBGmkmxV4BVz4H093F
+	P2JbX0YN9ZY7TjPjknV80u/wkyHv4r44tIk0sPtDLE1rVN8GychvOEu0
+X-Gm-Gg: AZFdTZeVY/LI3XTQTw55K2OZEcD4XEtM9zZzrH631AVCfe/iJuDkP1xZif4wf9lwCnO
+	zj5ca9CpbsmkjUhrq4QVVlcUYYJjW0H6MCZ+jkZufLUSWmjqx3LXOp0oeWl4Mr2Kh7cSpi3nDaA
+	qzVLD+ZLs9rhCHgRWiYQDN8MoJRb7k6KOvjZuuud1vV/19+wuq3Q6uszN/NEt4W8OVSVSnDt/1Z
+	HniUIW+tylEC/XKmAtREi6FAfnO2p7OMJ1JiuWv0UlRJIVsWYuWGvFZdpKxIMpeamsomomAazr/
+	dIL5FV6VFYG9cuu5jomXvwHYRNttGnQKKE6MdesaCjlw1QQoJ/8vOrrpStnuXhLXlVB2G34akbg
+	uWgFs6HQLQdB6RG96/o8Y5j8gpG4OAxsh5XE9UqjwKt/xow9bIlO1OLBRqiTqGZxSPbAlqZ+/b6
+	6g/oQDG/W9sh0A4rXG/ZUhWYtqvVZgA8z9PWxVptulgGnqEAVmbA2tSD4ExGDeVj+TyPUE1E3ho
+	2+UwBGEWVzR4na9nzvBSpQjokTBPTKXIZh9/+pKS4NfxMGoxv48dbxFYnrRPOupcpKVCu7PubTn
+	EHD9s2In+uFPgrEtB7ScZBLqz56NP8fCamBx3gBuIgf7DOLGac5KMq/0vJyGO/sY4D5cVYUIlDW
+	+TpE2905L+HFSIDWa41Xs3xO0mNEwspidwXltsw==
+X-Received: by 2002:a05:693c:2281:b0:38a:c470:1ed7 with SMTP id 5a478bee46e88-38b181eb94bmr19179229eec.1.1798235800612;
+        Fri, 25 Dec 2026 13:56:40 -0800 (PST)
 Received: from nb-x1-03 ([181.94.226.15])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm59581821c88.12.2026.12.25.13.56.35
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm70265465c88.11.2026.12.25.13.56.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 13:56:36 -0800 (PST)
+        Fri, 25 Dec 2026 13:56:40 -0800 (PST)
 Sender: Ciro Iriarte <ciro.iriarte@gmail.com>
 From: Ciro Iriarte <ciro.iriarte+software@gmail.com>
 To: Martin K. Petersen <mkp@kernel.org>
-Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v3 0/4] scsi: target: core: Write Exclusive and TransportID fixes
-Date: Fri, 25 Dec 2026 18:55:35 -0300
-Message-ID: <fef5fe27-c0d0-4588-afc4-fea4e30a6811@gmail.com>
-In-Reply-To: <5813530f-317e-4164-b85d-9e03d36290b3@gmail.com>
-References: <5813530f-317e-4164-b85d-9e03d36290b3@gmail.com>
+Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH v3 1/4] scsi: target: core: Only let reads pass a Write Exclusive reservation
+Date: Fri, 25 Dec 2026 18:55:36 -0300
+Message-ID: <348883b7-8133-4b5d-80f3-dd1bcf97c1f6@gmail.com>
+In-Reply-To: <fef5fe27-c0d0-4588-afc4-fea4e30a6811@gmail.com>
+References: <5813530f-317e-4164-b85d-9e03d36290b3@gmail.com> <fef5fe27-c0d0-4588-afc4-fea4e30a6811@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,84 +101,178 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Under a Write Exclusive reservation, core_scsi3_pr_seq_non_holder()
-lets a non-holder through for any command it does not list whose data
-direction is not DMA_TO_DEVICE (unregistered) or is DMA_FROM_DEVICE
-(registered). The direction comes from the fabric. Tested on an iSCSI
-fileio LUN with emulate_tpws=1: from a non-holder, WRITE SAME with
-UNMAP=1 and no data-out discards the holder's blocks if the non-holder
-is not registered, and WRITE SAME sent with a data-in buffer discards
-(UNMAP=1) or zeroes (UNMAP=0) them whether it is registered or not.
+core_scsi3_pr_seq_non_holder() decides the commands that its switch does
+not list by the data direction that the fabric driver reports. Under a
+Write Exclusive reservation it lets a non-holder that is not registered
+issue every such command that does not transfer data to the device. That
+includes commands without a data transfer that change the medium, and
+DMA_BIDIRECTIONAL ones, which the ramdisk and fileio backends execute as
+writes. With TCMU, such commands (MOVE MEDIUM, ERASE, FORMAT UNIT, ...)
+go to the userspace handler unchanged.
 
-Patch 1 lets only DMA_FROM_DEVICE commands that the switch leaves
-undecided through, for both kinds of non-holder, plus READ and the
-read-only SERVICE ACTION IN(16) actions when they transfer nothing,
-and keeps the explicit PR OUT conflicts. Patch 2 rejects WRITE SAME,
-and UNMAP with a parameter list, without a data-out buffer. Patch 3
-allows VERIFY and START STOP UNIT (START=1, POWER CONDITION 0h) for the
-SBC emulation. Patch 4 validates the ISID in iSCSI TransportIDs.
+Reproduced on an iSCSI fileio LUN with emulate_tpws=1: initiator A writes
+a pattern and takes a Write Exclusive reservation; initiator B, not
+registered, sends WRITE SAME(16) or WRITE SAME(10) with UNMAP=1 over that
+range and no data-out buffer (expected data transfer length 0, so
+DMA_NONE). Both complete with GOOD, A reads the range back as zeros and
+the backing file no longer has those blocks allocated.
 
-Changes since v2 [1] (all from Sashiko's review of v2):
-- Patch 1: iSCSI clears the R bit when the expected data transfer
-  length is 0, so a zero-length READ or READ CAPACITY(16) arrives as
-  DMA_NONE; v2 gave it RESERVATION CONFLICT from unregistered
-  non-holders, which stock lets through. It is accepted again, from
-  registered non-holders too, but only for those opcodes and only with
-  no data transferred, since fileio and ramdisk execute a READ in any
-  other direction as a write.
-- Patch 2: the UNMAP check moves from sbc_execute_unmap() to
-  sbc_parse_cdb(). In v2 it came after the data_length == 0 early
-  return, so UNMAP with a non-zero PARAMETER LIST LENGTH and no data-out
-  still completed with GOOD without unmapping; at parse time it also
-  runs before core allocates or clears the buffer. The changelog no
-  longer says that core clears only the first scatterlist entry, which
-  1ecb732b4524 ("scsi: target: Clear all control read scatterlist
-  entries") changed.
-- Patch 4: Fixes: c66ac9db8d4a; <linux/ctype.h> is no longer needed.
+The fallback also runs for the commands that the switch has already
+refused (ret = 1), such as PERSISTENT RESERVE OUT with RESERVE or
+REGISTER AND MOVE, because only an explicit allow returns early. A
+request of that kind without data-out from an unregistered non-holder
+passes the check and fails later with a different error.
 
-Related: Sujal Tuladhar's "scsi: target: core: Reject a data buffer
-with no data direction" [3] rejects, for every command, a data buffer
-whose direction is neither DMA_TO_DEVICE nor DMA_FROM_DEVICE, unless
-core sizes the command itself (TARGET_SCF_UNKNOWN_SIZE, as the USB
-gadget does). This series covers what that leaves: no data buffer at
-all (DMA_NONE with length 0, which is what iSCSI sends with no R/W
-bit), and a data-in buffer on WRITE SAME and UNMAP. The two are
-independent and apply in either order; a WRITE SAME with a DMA_NONE
-or bidirectional buffer is rejected by both with the same sense. Neither
-direction check rejects the USB gadget's DMA_NONE, unknown-size VERIFY
-and SYNCHRONIZE CACHE (checked with tcm_loop changed to submit them that
-way); reservation checks still apply to them as to any no-data command.
+Use the direction only for the commands that the switch leaves to it,
+and treat only DMA_FROM_DEVICE as a read, for registered and unregistered
+non-holders alike. Registered non-holders already get only
+DMA_FROM_DEVICE commands through this path, and the Registrants Only and
+All Registrants types keep allowing everything from registrants.
 
-Tested on v6.12.113 with the series ported, with and without [3]:
-iSCSI with two initiators and tcm_loop with two targets, the probes
-above and the zero-length reads, UNMAP with a data-in buffer and with
-no data-out, the no-data matrix for types 1/3/5/6/7/8, the TransportID
-cases, and the PR suites from [2] unchanged. drivers/target builds with
-W=1 and no new warnings after each patch.
+A read for which the initiator expects no data has no data-in buffer:
+iSCSI clears the R bit when the expected data transfer length is 0, so
+such a READ(10) or READ CAPACITY(16) arrives as DMA_NONE. Unregistered
+non-holders could send it so far. Keep accepting it, now from registered
+non-holders too, for READ(6/10/12/16/32) and the SERVICE ACTION IN(16)
+actions READ CAPACITY(16), GET LBA STATUS and REPORT REFERRALS, when no
+data is transferred. The opcode alone is not enough: the ramdisk and
+fileio backends execute a READ whose direction is not DMA_FROM_DEVICE as
+a write, which here has nothing to write.
 
-Patch 1 conflicts with the nexus registration series [2] in
-core_scsi3_pr_seq_non_holder(): with both applied, keep [2]'s
-registered_nexus declaration (adding read_cdb next to other_cdb) and
-its lazy lookup before the "if (reg_only || all_reg)" check.
+Other no-data commands that the switch does not list (VERIFY, START STOP
+UNIT, SYNCHRONIZE CACHE, ...) now get RESERVATION CONFLICT from
+unregistered non-holders, as they already do from registered ones; a
+later patch allows the ones that do not change the medium.
 
-[1] v2: https://lore.kernel.org/all/5813530f-317e-4164-b85d-9e03d36290b3@gmail.com/
-    v1: https://lore.kernel.org/all/3b6ef252-c1c7-4f71-8c40-0acdf84a8c7b@gmail.com/
-[2] https://lore.kernel.org/all/362d9b46-7a57-41e6-baf8-d281479beced@gmail.com/
-[3] https://lore.kernel.org/all/20261218123026.88326-1-sujaltuladhar1231@gmail.com/
+Fixes: c66ac9db8d4a ("[SCSI] target: Add LIO target core v4.0.0-rc6")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ciro Iriarte <ciro.iriarte+software@gmail.com>
+---
+ drivers/target/target_core_pr.c | 90 +++++++++++++++------------------
+ 1 file changed, 41 insertions(+), 49 deletions(-)
 
-Ciro Iriarte (4):
-  scsi: target: core: Only let reads pass a Write Exclusive reservation
-  scsi: target: core: Reject WRITE SAME and UNMAP without a data-out
-    buffer
-  scsi: target: core: Allow VERIFY and START STOP UNIT from non-holders
-  scsi: target: core: Reject malformed ISIDs in iSCSI TransportIDs
-
- drivers/target/target_core_fabric_lib.c |  57 ++++-------
- drivers/target/target_core_internal.h   |   2 +-
- drivers/target/target_core_pr.c         | 121 +++++++++++++-----------
- drivers/target/target_core_sbc.c        |  20 ++++
- 4 files changed, 107 insertions(+), 93 deletions(-)
-
+diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core_pr.c
+index 7b0a328766..0d8452a2f8 100644
+--- a/drivers/target/target_core_pr.c
++++ b/drivers/target/target_core_pr.c
+@@ -342,7 +342,7 @@ static int core_scsi3_pr_seq_non_holder(struct se_cmd *cmd, u32 pr_reg_type,
+ 	unsigned char *cdb = cmd->t_task_cdb;
+ 	struct se_session *se_sess = cmd->se_sess;
+ 	struct se_node_acl *nacl = se_sess->se_node_acl;
+-	int other_cdb = 0;
++	int other_cdb = 0, read_cdb = 0;
+ 	int registered_nexus = 0, ret = 1; /* Conflict by default */
+ 	int all_reg = 0, reg_only = 0; /* ALL_REG, REG_ONLY */
+ 	int we = 0; /* Write Exclusive */
+@@ -515,6 +515,27 @@ static int core_scsi3_pr_seq_non_holder(struct se_cmd *cmd, u32 pr_reg_type,
+ 	case PERSISTENT_RESERVE_IN:
+ 		ret = 0; /*/ Allowed CDBs */
+ 		break;
++	case SERVICE_ACTION_IN_16:
++		switch (cdb[1] & 0x1f) {
++		case SAI_READ_CAPACITY_16:
++		case SAI_GET_LBA_STATUS:
++		case SAI_REPORT_REFERRALS:
++			read_cdb = 1;
++			break;
++		}
++		other_cdb = 1;
++		break;
++	case READ_6:
++	case READ_10:
++	case READ_12:
++	case READ_16:
++		read_cdb = 1;
++		other_cdb = 1;
++		break;
++	case VARIABLE_LENGTH_CMD:
++		read_cdb = get_unaligned_be16(&cdb[8]) == READ_32;
++		other_cdb = 1;
++		break;
+ 	default:
+ 		other_cdb = 1;
+ 		break;
+@@ -530,42 +551,7 @@ static int core_scsi3_pr_seq_non_holder(struct se_cmd *cmd, u32 pr_reg_type,
+ 
+ 		return ret;
+ 	}
+-	/*
+-	 * Check if write exclusive initiator ports *NOT* holding the
+-	 * WRITE_EXCLUSIVE_* reservation.
+-	 */
+-	if (we && !registered_nexus) {
+-		if (cmd->data_direction == DMA_TO_DEVICE) {
+-			/*
+-			 * Conflict for write exclusive
+-			 */
+-			pr_debug("%s Conflict for unregistered nexus"
+-				" %s CDB: 0x%02x to %s reservation\n",
+-				transport_dump_cmd_direction(cmd),
+-				se_sess->se_node_acl->initiatorname, cdb[0],
+-				core_scsi3_pr_dump_type(pr_reg_type));
+-			return 1;
+-		} else {
+-			/*
+-			 * Allow non WRITE CDBs for all Write Exclusive
+-			 * PR TYPEs to pass for registered and
+-			 * non-registered_nexuxes NOT holding the reservation.
+-			 *
+-			 * We only make noise for the unregisterd nexuses,
+-			 * as we expect registered non-reservation holding
+-			 * nexuses to issue CDBs.
+-			 */
+-
+-			if (!registered_nexus) {
+-				pr_debug("Allowing implicit CDB: 0x%02x"
+-					" for %s reservation on unregistered"
+-					" nexus\n", cdb[0],
+-					core_scsi3_pr_dump_type(pr_reg_type));
+-			}
+-
+-			return 0;
+-		}
+-	} else if ((reg_only) || (all_reg)) {
++	if ((reg_only) || (all_reg)) {
+ 		if (registered_nexus) {
+ 			/*
+ 			 * For PR_*_REG_ONLY and PR_*_ALL_REG reservations,
+@@ -578,18 +564,24 @@ static int core_scsi3_pr_seq_non_holder(struct se_cmd *cmd, u32 pr_reg_type,
+ 
+ 			return 0;
+ 		}
+-       } else if (we && registered_nexus) {
+-               /*
+-                * Reads are allowed for Write Exclusive locks
+-                * from all registrants.
+-                */
+-               if (cmd->data_direction == DMA_FROM_DEVICE) {
+-                       pr_debug("Allowing READ CDB: 0x%02x for %s"
+-                               " reservation\n", cdb[0],
+-                               core_scsi3_pr_dump_type(pr_reg_type));
+-
+-                       return 0;
+-               }
++	}
++	/*
++	 * Write Exclusive non-holders may read.  Only the commands that the
++	 * switch above does not decide are judged by data direction, and
++	 * only DMA_FROM_DEVICE counts as a read: a command without a data
++	 * transfer, such as WRITE SAME with UNMAP=1, ERASE or MOVE MEDIUM,
++	 * can still change the medium.  A read for which the initiator
++	 * expects no data has no data-in buffer either (iSCSI then reports
++	 * DMA_NONE), so accept it by opcode when nothing is transferred.
++	 */
++	if (we && other_cdb &&
++	    (cmd->data_direction == DMA_FROM_DEVICE ||
++	     (read_cdb && cmd->data_direction == DMA_NONE &&
++	      !cmd->data_length))) {
++		pr_debug("Allowing READ CDB: 0x%02x for %s reservation\n",
++			 cdb[0], core_scsi3_pr_dump_type(pr_reg_type));
++
++		return 0;
+ 	}
+ 	pr_debug("%s Conflict for %sregistered nexus %s CDB: 0x%2x"
+ 		" for %s reservation\n", transport_dump_cmd_direction(cmd),
 -- 
 2.55.0
 
