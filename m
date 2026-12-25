@@ -1,70 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.63.194
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798163301;
-	b=X8V3R0c5SfQBElh/uoz9Nnh4mucJpufgd/Lnv1ap8qkInbo6hBoEUsUgHSSBq3jD/t4S
-	 H4YArqjcAsnkPx2xSURA2YHWfFovzjTYK3uW6ZvqE+6yjNzRRWpecjDCtQBy/3ijjDQGv
-	 pQ9MHgjz7PDUjvtf9nlt6mL+P2x7Iz79zju3BcGOWmfufNaWymSuBiTgjeNfbH2FhSk3n
-	 BuS9Lq4DssYpD/SobSdb2CHdSgTxTI53vTUIYT9SHYwbSsOzKlh/RZ6Ktvmhu68LIZX+O
-	 wQzOJ0oSBImbe9bavhdFTLePSqgM1kY8CkTzpXt46OZLq91r+/ktbhZL4Hieoc7dL6w==
+	t=1798163519;
+	b=NnhWhlj3gQkadgD00IuMzdK7vX+OJSLWZ27P5GuKkCBCWydL5oWr2n+vum/WywUsHpgV
+	 O5gnKLh5cYHwJum1WByfqOnjkKeE3Sk351RDzjH5xD4TQsQZCxcOH2YQ8Xmx/jI/OHSKR
+	 +j4TA+8LLYmEbaq0f8gvb6aodPhg9GzZVEamNqMIMAEI0IhLnyE2UFIJEPRRn2cn2ypNW
+	 PIXP9SHgoOVRC2jPYnsUcca2Ro0GUL7FEzYrgTpNG//kPfvbqXsuqKab3ZraHpgjMdV98
+	 hweC40UZIt1JmL5nwT6ZUbJaDkrWfA8NWjvB73aqJ0Lz91c4cAbmUZIfB092qY0GAnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798163301;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798163519;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-USESPAMBG:From:To:Cc:Subject:Date:
-	 X-OQ-MSGID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=atXDyW275U3FoY00nx6XEQmetzDprVY9Rmqch9MfsKU=;
-	b=iGpcW75RM6tfnjrzsQ2msI5UHlnihv4lN+32zWK/I6/SUCNCgcEROIlczFtlmAxE3l1/
-	 3VNGiBvFGE/4oMyrObz1NMLYEaopzWRQYOzKyPBphPzl828HWxG2+5tEHycJc+QnaDRqI
-	 Wxp8k0Aa+nmt2pobPEXsw4/MIBrTlnmwlv7DLQG8E6S+w8xiFynflV8w/IvzIt4/KnMGS
-	 +4kTWHNy+bAuD5qk/LRUgURVzrJTc2gtWw1fhalMLCRmx+xI4sA1tOEmfVr9RzKSzVwf+
-	 6KsNbEax2RUyy2TMKKOdNEAJehDZhMwXcQLqFbC2Mj4WMCZpxAQFtdiFtzdRjJv8Q4Q==
+	bh=aV3WmNnCRO32fJ1zBIlxbv5umRaEKOO7UGry13cVkic=;
+	b=JHou4AZxkGx0RCHBKoSus+C9a2GU0F4tByHe+S+K67QO3xduzTVVzn1jXXT90Pcig+XQ
+	 DrfUgm44TNkQPingTYtodLsJiyTW5sWtPoH81sVqDRwo9gswhn6OwShdZdPTfI457wOwh
+	 d0krK9NXpNkG1pCB7YuNwnzIWVXnrIZ+5bbYj02IHVE+O6YLfkE4ucE7XHx+OwpJ/qXal
+	 HmYfQUWhLjYCwx4zy4pmZC+6YjJLFO5giPuCKP8lJc3bWglFPTnpAV5G5M0l84BUw+BQ0
+	 x4+wsCaxfvbK5St9eDbtxfuPgQhPNiWMuZW48nF2f+V0rqm6lr9/qn5L+TqMzAh1Zrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=gi4kbM4a;
-	arc=none smtp.remote-ip=162.62.63.194
-Received: from out162-62-63-194.mail.qq.com (out162-62-63-194.mail.qq.com [162.62.63.194])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="dbqws1Q/";
+	arc=none smtp.remote-ip=203.205.221.239
+Received: from out203-205-221-239.mail.qq.com (out203-205-221-239.mail.qq.com [203.205.221.239])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9088A606A31A;
-	Fri, 25 Dec 2026 01:48:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9088A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47EFA606A31A;
+	Fri, 25 Dec 2026 01:51:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47EFA606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=gi4kbM4a
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=dbqws1Q/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798163289; bh=atXDyW275U3FoY00nx6XEQmetzDprVY9Rmqch9MfsKU=;
+	t=1798163515; bh=aV3WmNnCRO32fJ1zBIlxbv5umRaEKOO7UGry13cVkic=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gi4kbM4al9udI0MZAVjj5yHlyD8kI5/cQyhT09ZJUNS0E20kt/wWV0Uojtm7DQpj2
-	 IVTAOn17jSUvhZlddzzvCRM+X/h4El5KuWbsysWzc1naRA7DCuexJAroRHd3oEH41v
-	 +MwF8iAOn5lBMcWrt022OraYAcrn6Cw+Q5dGl9xY=
+	b=dbqws1Q/rYcUiYwW5rxXyfkpdlTr/ttGkUleUhL3BO7cRTod3QPPLDeJ+SwKwVU1p
+	 VIKKt1uT5zxcXUKsKhuVz0Vl4XSk69MhYIRF0mZdgW02Y8SrYOBhNteiS8HbDabWuE
+	 nybaZjm+TxVxfJhM1QzdXX54O98GTthS8bgYJlTo=
 Received: from DESKTOP-LIN ([240e:3ba:30cf:c1b0:f82e:11f1:afff:47eb])
-	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
-	id BAFADC21; Fri, 25 Dec 2026 09:46:47 +0800
-X-QQ-mid: xmsmtpt1798163217tlyvq04op
-Message-ID: <tencent_8BC3A3DCD512E379B17DDA035AFFE60D0B05@qq.com>
-X-QQ-XMAILINFO: Mf1Q+P0GqW6MJMEdgoP38a9VIGspBrOUQ2PeKBpoKlgC4lWPHEtSMK62M3CCWr
-	 gyAwDaxp2VnK4Zh2D7J/dAZyOmdttfkJlOBU79P+7HpsXH2w71USGKQPhKFTdUwCf8EafrJSkfyp
-	 zX0o3kqnn4gBQepVnAypl1afHuVI5f/lxE1F0FQ3US3mn8v4AVQIZr2Fn+Zh44IG410OVpMzYF2k
-	 pOFehFzU3ix07j3hq0qfj6y+kVoTh2NslnpxE4AMXDZcG9ExTk3n0bV2oq1AcYcQzswCQUAo0gPS
-	 cmZXxsjxAshopw0Qg6pzG6BYwmKbg8GIpKDe2oeJ8md1z2kdNIcwW0HH73TbPUZWFFV2e7PIzP4l
-	 7mZy/i0mCIQxJ8vOActUPkFYYb1dHxrJsggKpNBDqk6MLwhUgUQ5U/pLwuPnOfN5EV1eHR5HR80k
-	 OIQYtHnTwqRBiXrEU5Ah3cIJWE55hNKo/yPxfcgoPNQki322i++Vw8v2d1f/0QBYmFI/4wtOKbSs
-	 IpuEw/ZkwsJ2w9A7VIRcoydVOmHQTr3zWHO+I+vMpFOyGV0UzpyzFdgXi0e34Lkg17jnmf2DAaC8
-	 sneDGEZkbddPPaSGWckBC/JPraf675lfwAKAC1dMqY91s7CYKOIr0owpbdRJoMhk89nAVf3Ix1UB
-	 i5KIeKn0ZEdLd9AoplRAlZeok+6g9OQdnwLHDyWeKUxI+yjL+inVR5WzNI+3/2u5dsMD0SN6lWR8
-	 JY08jeeeBUWmXgs91/cDsu+IgMFereWUoEORJRLUxNHMx4isMlDt+uFkIeT9wVj1HSYX4OEvbiQV
-	 QiI6qwutoHl1JqoROIVEmj3f+8Fd+nHGnv8TZ30ldP0jon1mX2oSs5THjjMN0J83QENo4iYt5cUq
-	 fDYUi0lZuY/dTAa/b+3lIGUt6bctiMMJrYYYiWGlUniZPS5puj5zp+WU+Ek7b4CBPVf4/bPGPmBY
-	 2M4H6i7gSRBjCJua7fUm9W2a+bWqA0Yh4fTe3kamCgTgUw3ilahWi6YQF/3LWlQyTvWmRkT4tOuc
-	 wtKluXrCNDZGEhowwvCeux/l8sVtMl7GZA5c/Wt1oL0UY/C4rUvjqf2exRO8nebLeVK/qfT04mH6
-	 3glcJXQ96Q7Ag8oW/ecqXcZ84hplApPswHq2SAc1WRgcPOaTqsqLCFVdB56j1a3Kk5PwdWs0eakG
-	 uiCxAKkiyAjpmgj9QsBmLsvZKuhMFkgTRK0yWeM0LImVEqfz/cbuYUbqdP
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-X-QQ-USESPAMBG: true
+	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
+	id CEEAFC35; Fri, 25 Dec 2026 09:51:46 +0800
+X-QQ-mid: xmsmtpt1798163509ty50yfx29
+Message-ID: <tencent_7ECB8F67BFF66E8F16FD99B76B8CC7720507@qq.com>
+X-QQ-XMAILINFO: MvivV3k42cV+S8rO6VK5oVgaaeGXP/L1h93ow62UjJXGt/sGlG1LjgXmhaBulU
+	 ONWAvJf0ZtCsUaMUTJyNGqhCsijdZ7+3PAZkMeg9587nj7D83C8uOXQEEpW7sdh2CFSQ+oNif/y7
+	 1YgS4yph8EucsiCknzU/CrS/HxI1jtgQGnah/QokLjM4QSIYpPkpmV+0Tf47pojqqj6QmAmBFnzy
+	 tWCyzqWuPd7dExOMphUf9bnAvFttJr5qqqYZcZcxMnhc6bIMTBuiGbPxQ9y48XzKBbyad/Inhspl
+	 WJVyGjLS2Mtug4dUSlTVZYUCh9Gz9KE5CXiYoRbhoE+H1WaEtEd4AzZicXvdjLbsXojPhsgVntPU
+	 nB9U8P/2UgwpKv72tiWTYd0O3kET/piwqJxhYRFeCdDqKrZe40RdM2dpb7U+dWfAa71qvrE03SmO
+	 nbNwBa/OQUc0IUJE8HyeJZgWTGGvG/PTWx/6GjJsMhZ39wUhat+nmWCRRHE0UWOPt1e/1bgAnEbJ
+	 nfyt+Egb/ykfM3FiMH7AOJFVG2rMZGQdQGo2DbA9+6SRkh0YYHk45pjzdy2qC5wrUBW41xsiQfF4
+	 ZrGzvIJ4wmdc1XTuciVu8YfaMI9URH55jFkAPSZAOF+0oeBOsnzLx9P55pjyW57/Bb77DbLIfM9c
+	 9qjBj3Eo2oIgiLvjaAqjxMPOyrZSPp24B4ydUhPZOODCiXVhPQlcvnF01VpLiD2RdiRfHBqrT97B
+	 zPtOsJbigUGUHuLPUKKuUpUhPm6IcHIYSqYGC3409a4bsyKIHR5Czx4FSMMonwiyzOzS52tZEc5P
+	 6qKAcPcmhVx2rUV7CpxhHbrdQIcZVZol8QD19+aAZNY7kK4NefBXCoetcNkVnkR8jb4N54aA7zVJ
+	 sxkkyWBjqP0sP8zA3sfPUowj0G4Kgadps1m/P8QxXOXd1WOKt8zrF0S0l+qgLjWHy+/yrl55Zo7/
+	 VaS/bkJwQujyvAUD2RM2PXQhiETq0YQD8YcX9OrqzbrWx8Oe/MlFM1ZeLDGAcbBLilB+RlD4ipdG
+	 Ttv+40iRow3N28Q9kQ8yy5XsmGmzzFMqRXO41aV/N9SgHv7el9qEUzh4bNpmEPutn9FKmadYUyAz
+	 1blH0UKpwEiYiUplm1mOELkaEXkG9uXevC2fEmOfb83ltfEvgUKwHXyWT8l6Kud/1I4R3h
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
 From: Zhentao Lin <173039613@qq.com>
-To: neil.armstrong@linaro.org,
+To: krzk@kernel.org
+Cc: neil.armstrong@linaro.org,
 	jesszhan0024@gmail.com,
 	linusw@kernel.org,
 	brgl@kernel.org,
@@ -75,8 +74,8 @@ To: neil.armstrong@linaro.org,
 	mripard@kernel.org,
 	tzimmermann@suse.de,
 	airlied@gmail.com,
-	simona@ffwll.ch
-Cc: dmitry.baryshkov@oss.qualcomm.com,
+	simona@ffwll.ch,
+	dmitry.baryshkov@oss.qualcomm.com,
 	895761900@qq.com,
 	dave.stevenson@raspberrypi.com,
 	dri-devel@lists.freedesktop.org,
@@ -84,12 +83,12 @@ Cc: dmitry.baryshkov@oss.qualcomm.com,
 	linux-gpio@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	173039613@qq.com
-Subject: [PATCH v2 4/6] gpio: waveshare-dsi: Power off the Freenove panel on shutdown
-Date: Fri, 25 Dec 2026 09:46:26 +0800
-X-OQ-MSGID: <20261225014629.197-4-173039613@qq.com>
+Subject: Re: [PATCH 2/6] dt-bindings: gpio: waveshare,dsi-touch-gpio: Add Freenove panel MCU
+Date: Fri, 25 Dec 2026 09:51:13 +0800
+X-OQ-MSGID: <20261225015113.689-2-173039613@qq.com>
 X-Mailer: git-send-email 2.56.1.windows.1
-In-Reply-To: <tencent_DE2C9B9ED1DA7F3C68F4DDDFD630CCCAD909@qq.com>
-References: <tencent_DE2C9B9ED1DA7F3C68F4DDDFD630CCCAD909@qq.com>
+In-Reply-To: <20261224-finicky-silent-ibex-bc2cfc@quoll>
+References: <tencent_3C94F3588A3C2BB563790CEA93BC85631C0A@qq.com> <tencent_7A8CC8724B4BBD67F5765D0F6E7DA0B75307@qq.com> <20261224-finicky-silent-ibex-bc2cfc@quoll>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,69 +98,12 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-The Freenove panel MCU is not reset when the SoC reboots, so the panel
-supplies and the backlight stay on across a reboot. The Goodix touch
-controller shares the panel supply and is polled over the same I2C bus.
-If a reboot interrupts a transfer, the touch controller can hold SDA low,
-and the MCU driver then fails to probe on the next boot.
+On Thu, Dec 24, 2026 at 11:37:31AM +0100, Krzysztof Kozlowski wrote:
+> so freenove,fnk0118c is your compatible, no?
 
-Power the outputs down in a shutdown handler, as the Raspberry Pi panel
-regulator drivers already do. Do this only for the Freenove variant;
-waveshare,dsi-touch-gpio is unchanged.
-
-Signed-off-by: Zhentao Lin <173039613@qq.com>
----
- drivers/gpio/gpio-waveshare-dsi.c | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
-
-diff --git a/drivers/gpio/gpio-waveshare-dsi.c b/drivers/gpio/gpio-waveshare-dsi.c
-index 781f4b38c..f33c87a12 100644
---- a/drivers/gpio/gpio-waveshare-dsi.c
-+++ b/drivers/gpio/gpio-waveshare-dsi.c
-@@ -36,6 +36,7 @@ enum {
- struct waveshare_gpio_info {
- 	const struct regmap_config *regmap_config;
- 	bool read_id;
-+	bool power_off_on_shutdown;
- 	unsigned int xfer_delay_us;
- };
- 
-@@ -250,9 +251,25 @@ static int waveshare_gpio_probe(struct i2c_client *i2c)
- 	return PTR_ERR_OR_ZERO(bl);
- }
- 
-+static void waveshare_gpio_shutdown(struct i2c_client *i2c)
-+{
-+	struct waveshare_gpio *state = i2c_get_clientdata(i2c);
-+
-+	if (!state->info->power_off_on_shutdown)
-+		return;
-+
-+	guard(mutex)(&state->pwr_lock);
-+	state->poweron_state = 0;
-+
-+	waveshare_gpio_write(state, REG_PWM, 0);
-+	waveshare_gpio_write(state, REG_TP, 0);
-+	waveshare_gpio_write(state, REG_LCD, 0);
-+}
-+
- /* The Freenove MCU rejects repeated-start reads and needs >= 1 ms between transfers */
- static const struct waveshare_gpio_info freenove_fnk0118c_info = {
- 	.regmap_config = &freenove_fnk0118c_regmap_config,
-+	.power_off_on_shutdown = true,
- 	.xfer_delay_us = 1000,
- };
- 
-@@ -282,6 +299,7 @@ static struct i2c_driver waveshare_gpio_regulator_driver = {
- 		.of_match_table = of_match_ptr(waveshare_gpio_dt_ids),
- 	},
- 	.probe = waveshare_gpio_probe,
-+	.shutdown = waveshare_gpio_shutdown,
- 	.id_table = waveshare_gpio_i2c_ids,
- };
- 
--- 
-2.56.1.windows.1
+Yes. v2 uses "freenove,fnk0118c":
+https://lore.kernel.org/all/tencent_DE2C9B9ED1DA7F3C68F4DDDFD630CCCAD909@qq.com/
 
