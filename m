@@ -1,60 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798157759;
-	b=i92G7lMAWXiWMeWewSL00DGgYQPjLfO0rW6OdgfyXn00Ej3Bkzp8UlipE3yXIugbVODx
-	 oz9fRKWeWw2oQL1iRK07zAX5GBImnffOXXuZgBizGzk12QLM+dPGIasNrDKX/F8AKeMZA
-	 1vtnp2uGupJ/dUIaXfjIxZRnste8H7pGooYdntnCg0RgfVuFELYNx2nX6mrdKHM5EqRp1
-	 2QMnbaLmU4JCv6OhgTjxgJXHzwZgHTJhDKLBCE+lsGYi07k3eCdPBUOpprmee2DSmQyVB
-	 9aKbNWBQzZrGhSYcN4ps4uDLeocz+7lFcsrnyOYn9vCSvc2iyS+WaGTuitMXGDNK+LQ==
+	t=1798158048;
+	b=zFshmbU0Ls4H9/9Ab1v2qfSuH4qI4qJkVlalm40aW440Va+JLmfaKwq2IfD+PRtAUies
+	 7SACMehsB3P3DGMidZcOLLRyFz4oqtaRRy2biZJ2sIcQC3H4ATaq1COCMQVqCqML2sRij
+	 HSygRtlutwjRvtRDO1M6Pxapu1zNScoLInLgCAtKpWKuWWakruQU1TDzvtaAQk+fv4qga
+	 fDlJCu+ZiAbG/4BJ4nmQdHzASNhuzQL/ADxU4aO586oefAh3VutE2Dy1gjhiHsD+WNCYZ
+	 VqCvtSnXf1QrPgXZyWCJY0P0Zpy03OWTfqUuqn/p5UbFu/jtkk+Or6sRhAnZH9k8moQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798157759;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=iWFQOl31uJVROynz7lTsb8PXZZ68EXtp4PEKS4EVnpA=;
-	b=brxc5OLGRX0up4Qcd69KGegpT+2B19BS9B7wgpAoymnJkjSA2lONcu8GAToZaY0fz5nI
-	 IPXhO59JZ6UR+S1eOhbih+0j1jAK/Ww7lfb9FmbxUnJ49RE3jwJ81afRWtFwaVYjupVU6
-	 HWFrNFLDbEcIjLWlkrTkvqBNcl3Fxb63HFdtlqp4ZhyeLMNttuLSwZ+pAL+BEX8oS1D/+
-	 Ag1CD/ZwHrRhZZRsfzCGDJCX1OYhUJUJEJPb8fNli90EBddOfM77sblT0icCJxVbmZ/Pk
-	 kpLk7l95JeomJkiY0VAKtxN4wdx+QNO3/TQcWEBN6vr9h4jISiqrQlBCl8bInxC/Xmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798158048;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=C9+JT5hHhfvshHLctAFV8LNfEoILQ+mfv/bhius3iL0=;
+	b=ad2q+f8Ber/5N3iB9rSO3qkVry0Mxa8TdtFEKnMAusS2bGoK9xO7RTyiMKl7lUYgDBg+
+	 GWs4Zi4AI9KqfPgrLZm3hlcGxoHpNxuUyE53UckIF41qULqxaMPoMWPIdP707i8IlzVz8
+	 KLB5kUWrY5sq+mEKfNoc8FJPLP8JBd08WvL4SiJfbAQ4bz+hTZBdt7eiJEBeX9tTyoPU4
+	 Ux9SEWeLbbDqa5YgZNT0aZuIK6Fp2ZSDj9+yTwp0yoIPtHyqAciRHWBNNMCkPGBHGBQy4
+	 JGW7TiI+pfgDtvlAkO9EhH1oUbWQ+grRF9IZNtgIFUBddkgJPEqio4c/JjESWyjcspw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gXci03yz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Jf9uBwCH;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94365606A31A;
-	Fri, 25 Dec 2026 00:15:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC982606A31A;
+	Fri, 25 Dec 2026 00:20:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC982606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gXci03yz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 975541F000D9;
-	Fri, 25 Dec 2026 00:15:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798157759;
-	bh=iWFQOl31uJVROynz7lTsb8PXZZ68EXtp4PEKS4EVnpA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=gXci03yzfWJGJVWK3OeXW5nwzQvkyBoCUBgZ+caK3ATggLJFWNRrxhUasuhQzUqdq
-	 sHMjPxejZjkII9VKwQ6KFwiW4NFVsbIb2uOoGunMa39Ras2douZoHBVuU6P/uFB/NI
-	 xzIH6mCAYBHnYPNe3gjQHGPE+E5SwbNr9GTCAajEnm6QTveYd4aXDQIJE53p4x79EF
-	 9Vn2J7n43nGiDA0JOalcPd/BVrT0J7y77JiRMuOuq+LtqRZAiLVCddHp5gt9bnCfm5
-	 ZiXZmfpZ94fMjk8Bhx8Ft+g6D/LNVHjwC2ISWHoC0IooiwnKX+NfV2onQ017xtB79I
-	 F3iQke0wkNk6A==
-Subject:
- Re: [PATCH net] vxlan: cap the headroom inherited from the lower device
-From: netdev-bot+sashiko@kernel.org
-To: xmei5@asu.edu
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, co+f777b57e052ecd7e@bugs.sh,
- stable@vger.kernel.org
-Date: Fri, 25 Dec 2026 00:15:58 +0000
-Message-ID: <179815775817.179043.13943823604814365959@kernel.org>
-In-Reply-To: <20261222001522.2075833-1-xmei5@asu.edu>
-References: <20261222001522.2075833-1-xmei5@asu.edu>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Jf9uBwCH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=C9+JT5hHhfvshHLctAFV8LNfEoILQ+mfv/bhius3iL0=;
+	b=Jf9uBwCHhN9LJTfNpFXuSAm5fpHL/Axlc4NEF7iLTX2k0hJ088pXBWno5oVBnp
+	F6vzNXt/pPLMg5pMxwiQpbX5zEHJjkEL7N4eEANP06sQUK0ro7k4UXUrihQ9bmPp
+	sNXidBpRkzqzlBMspOcfB6yY3qWm/AhNhbEBkAnHJ25u8=
+Received: from [IPV6:2409:8950:6ed:703:be25:3a4d:bc21:b1dd] (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wCXhDbFti1r41iERQ--.6405S2;
+	Fri, 25 Dec 2026 08:20:22 +0800 (CST)
+Message-ID: <0fbadc9f-731e-4707-88ed-1677a8c75e6a@163.com>
+Date: Fri, 25 Dec 2026 08:20:21 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,113 +54,222 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] ntfs: accept $BadClus:$Bad covering the last partial
+ cluster
+To: Michailovich Den <d3nchk@outlook.com>,
+ "linkinjeon@kernel.org" <linkinjeon@kernel.org>,
+ "hyc.lee@gmail.com" <hyc.lee@gmail.com>
+Cc: "ntfs@lists.linux.dev" <ntfs@lists.linux.dev>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "regressions@lists.linux.dev" <regressions@lists.linux.dev>,
+ "stable@vger.kernel.org" <stable@vger.kernel.org>,
+ Baolin Liu <liubaolin@kylinos.cn>
+References: <20261224163013.3317969-1-liubaolin12138@163.com>
+ <VE1P190MB0877012D3FBA81A1C07F1FBD8526A@VE1P190MB0877.EURP190.PROD.OUTLOOK.COM>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <VE1P190MB0877012D3FBA81A1C07F1FBD8526A@VE1P190MB0877.EURP190.PROD.OUTLOOK.COM>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wCXhDbFti1r41iERQ--.6405S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxuFykWFW3Xr4UGrWxJrykuFg_yoW3XryUpr
+	Z3trsxK3WrJrnrKws8G3W29a4ru34rGr4UGw1DXw1IgrnYyr1kJF1qgr9Yvayq93s8tr1k
+	X3ZrWw4293s3ArDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UaNtsUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6gcFz2sttseKBAAA3e
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+在 2026/12/25 06:03, Michailovich Den 写道:
+> |Hi Baolin, Thank you for the quick fix! I have successfully tested your 
+> v2 patch on the original affected volume. Test environment: - Debian 13 
+> - Kernel: 7.3.9+deb14-amd64 - Samsung 990 PRO 4 TB NVMe - NTFS 3.1, 64 
+> KiB clusters I applied your v2 patch to the Debian 7.3.9 kernel sources, 
+> rebuilt the ntfs module and tested it on the affected volume. Test 
+> results: 1. Original driver: $BadClus initialization failed (-5),   
+> forcing a read-only mount. 2. Patched driver: successful read-write 
+> mount. 3. Reloaded the original driver: the error returned. 4. Reloaded 
+> the patched driver: read-write access restored. I also successfully 
+> tested file creation, writing, syncing, reading and deletion on the 
+> affected volume. After the read/write tests, I checked the kernel logs. 
+> No new NTFS or I/O errors were reported. The patch fully resolves the 
+> reported issue on my system. Please use the following name for both 
+> tags: Reported-by: d3nchk <d3nchk@outlook.com> Tested-by: d3nchk 
+> <d3nchk@outlook.com> Thank you for your work and the quick response! 
+> Best regards, d3nchk|
 
-- [High] The fix is incomplete.
+Hi d3nchk,
+    Thanks for reporting the issue and verifying the fix.
 
---
+Thanks,
+Baolin.
 
-vxlan: cap the headroom inherited from the lower device
+> 
+> 
+> ------------------------------------------------------------------------
+> *От:* Baolin Liu <liubaolin12138@163.com>
+> *Отправлено:* 24 декабря 2026 г. 19:30
+> *Кому:* linkinjeon@kernel.org <linkinjeon@kernel.org>; hyc.lee@gmail.com 
+> <hyc.lee@gmail.com>
+> *Копия:* ntfs@lists.linux.dev <ntfs@lists.linux.dev>; linux- 
+> kernel@vger.kernel.org <linux-kernel@vger.kernel.org>; 
+> d3nchk@outlook.com <d3nchk@outlook.com>; regressions@lists.linux.dev 
+> <regressions@lists.linux.dev>; stable@vger.kernel.org 
+> <stable@vger.kernel.org>; Baolin Liu <liubaolin12138@163.com>; Baolin 
+> Liu <liubaolin@kylinos.cn>
+> *Тема:* [PATCH v2] ntfs: accept $BadClus:$Bad covering the last partial 
+> cluster
+> Windows sizes $Bad to the volume in bytes, so on a volume that does not
+> end on a cluster boundary $Bad covers one cluster more than nr_clusters,
+> with its allocated size rounded up to that cluster.  Since commit
+> 8506a8031ebf ("ntfs: validate and reserve bad clusters at mount") such
+> a volume is mounted read-only.
+> 
+> Accept this layout when the volume does end in a partial cluster, and
+> let ntfs_validate_badclus() take the number of clusters $Bad has to
+> cover.  Mapped runs are still limited to the volume when the runlist is
+> decoded.
+> 
+> Fixes: 8506a8031ebf ("ntfs: validate and reserve bad clusters at mount")
+> Cc: stable@vger.kernel.org
+> Link: https://lore.kernel.org/ntfs/ 
+> DBAP190MB08704041C4667B4CE5B9D4038526A@DBAP190MB0870.EURP190.PROD.OUTLOOK.COM/ <https://lore.kernel.org/ntfs/DBAP190MB08704041C4667B4CE5B9D4038526A@DBAP190MB0870.EURP190.PROD.OUTLOOK.COM/>
+> Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
+> ---
+> Changes in v2:
+> - Drop the unused vol parameter from ntfs_validate_badclus(), as
+>    sashiko pointed out.
+> - Link to v1: https://lore.kernel.org/all/20261224160834.3280951-1- 
+> liubaolin12138@163.com/ <https://lore.kernel.org/ 
+> all/20261224160834.3280951-1-liubaolin12138@163.com/>
+>   fs/ntfs/super.c  | 34 +++++++++++++++++++++++++---------
+>   fs/ntfs/volume.h |  2 ++
+>   2 files changed, 27 insertions(+), 9 deletions(-)
+> 
+> diff --git a/fs/ntfs/super.c b/fs/ntfs/super.c
+> index a939484a01ae..6271fa33761b 100644
+> --- a/fs/ntfs/super.c
+> +++ b/fs/ntfs/super.c
+> @@ -995,7 +995,8 @@ static bool parse_ntfs_boot_sector(struct 
+> ntfs_volume *vol,
+>            * Windows currently only uses 32 bits to save the clusters so 
+> we do
+>            * the same as it is much faster on 32-bit CPUs.
+>            */
+> -       ll = le64_to_cpu(b->number_of_sectors) >> sectors_per_cluster_bits;
+> +       vol->nr_sectors = le64_to_cpu(b->number_of_sectors);
+> +       ll = vol->nr_sectors >> sectors_per_cluster_bits;
+>           if (ll >= 1ULL << 32) {
+>                   ntfs_error(vol->sb, "Cannot handle 64-bit clusters.");
+>                   return false;
+> @@ -1627,8 +1628,8 @@ static bool load_and_init_upcase(struct 
+> ntfs_volume *vol)
+>           return false;
+>   }
+> 
+> -static int ntfs_validate_badclus(struct ntfs_volume *vol,
+> -               const struct runlist *runlist, s64 *bad_clusters)
+> +static int ntfs_validate_badclus(const struct runlist *runlist, s64 
+> clusters,
+> +                                s64 *bad_clusters)
+>   {
+>           const struct runlist_element *rl = runlist->rl;
+>           s64 next_vcn = 0, bad = 0;
+> @@ -1640,15 +1641,15 @@ static int ntfs_validate_badclus(struct 
+> ntfs_volume *vol,
+>           for (i = 0; i < runlist->count; i++) {
+>                   if (!rl[i].length) {
+>                           if (i != runlist->count - 1 ||
+> -                           rl[i].vcn != vol->nr_clusters ||
+> +                           rl[i].vcn != clusters ||
+>                               rl[i].lcn != LCN_ENOENT ||
+> -                           next_vcn != vol->nr_clusters)
+> +                           next_vcn != clusters)
+>                                   return -EIO;
+>                           *bad_clusters = bad;
+>                           return 0;
+>                   }
+>                   if (rl[i].vcn != next_vcn || rl[i].length < 0 ||
+> -                   rl[i].length > vol->nr_clusters - next_vcn)
+> +                   rl[i].length > clusters - next_vcn)
+>                           return -EIO;
+>                   if (rl[i].lcn != LCN_HOLE) {
+>                           /* Each bad cluster is mapped to its own 
+> volume offset. */
+> @@ -1678,6 +1679,8 @@ static int load_and_check_badclus(struct 
+> ntfs_volume *vol)
+>           struct ntfs_inode *ni;
+>           s64 free_bits = 0;
+>           u64 size = ntfs_cluster_to_bytes(vol, vol->nr_clusters);
+> +       u64 volume_size = vol->nr_sectors << vol->sector_size_bits;
+> +       s64 clusters = vol->nr_clusters;
+>           size_t i;
+>           int err;
+> 
+> @@ -1695,17 +1698,30 @@ static int load_and_check_badclus(struct 
+> ntfs_volume *vol)
+>                   goto iput_base;
+>           }
+>           ni = NTFS_I(bad_ino);
+> -       if (!NInoNonResident(ni) || NInoCompressed(ni) || 
+> NInoEncrypted(ni) ||
+> -           ni->data_size != size || ni->allocated_size != size) {
+> +       if (!NInoNonResident(ni) || NInoCompressed(ni) || 
+> NInoEncrypted(ni)) {
+>                   err = -EIO;
+>                   goto iput_bad;
+>           }
+> +       if (ni->data_size != size || ni->allocated_size != size) {
+> +               /*
+> +                * Windows sizes $Bad to the volume in bytes, so with a 
+> final
+> +                * partial cluster $Bad covers one cluster more than the 
+> volume
+> +                * holds, and its allocation is rounded up to that 
+> cluster.  The
+> +                * extra cluster lies beyond the volume, so it is always 
+> a hole.
+> +                */
+> +               if (volume_size == size || ni->data_size != volume_size ||
+> +                   ni->allocated_size != size + vol->cluster_size) {
+> +                       err = -EIO;
+> +                       goto iput_bad;
+> +               }
+> +               clusters++;
+> +       }
+> 
+>           down_write(&ni->runlist.lock);
+>           err = ntfs_attr_map_whole_runlist(ni);
+>           if (err)
+>                   goto unlock;
+> -       err = ntfs_validate_badclus(vol, &ni->runlist, &vol->bad_clusters);
+> +       err = ntfs_validate_badclus(&ni->runlist, clusters, &vol- 
+>  >bad_clusters);
+>           if (err)
+>                   goto unlock;
+>           for (i = 0; i < ni->runlist.count - 1; i++) {
+> diff --git a/fs/ntfs/volume.h b/fs/ntfs/volume.h
+> index 911a27983e13..d43d6038916c 100644
+> --- a/fs/ntfs/volume.h
+> +++ b/fs/ntfs/volume.h
+> @@ -48,6 +48,7 @@
+>    * @index_record_size: in bytes
+>    * @index_record_size_mask: index_record_size - 1
+>    * @index_record_size_bits: log2(index_record_size)
+> + * @nr_sectors: Volume size in sectors, as recorded in the boot sector.
+>    * @nr_clusters: Volume size in clusters == number of bits in lcn bitmap.
+>    * @mft_lcn: Cluster location of mft data.
+>    * @mftmirr_lcn: Cluster location of copy of mft.
+> @@ -125,6 +126,7 @@ struct ntfs_volume {
+>           u32 index_record_size;
+>           u32 index_record_size_mask;
+>           u8 index_record_size_bits;
+> +       u64 nr_sectors;
+>           s64 nr_clusters;
+>           s64 bad_clusters;
+>           s64 mft_lcn;
+> -- 
+> 2.51.0
+> 
 
-This patch caps the needed_headroom that vxlan_config_apply() inherits
-from the lower device, using ip_tunnel_limit_headroom(). It also widens
-the local accumulator to unsigned int. The aim is to stop a bridge plus
-veth feedback loop from growing needed_headroom until the 16-bit skb
-header offsets truncate.
-
-> diff --git a/drivers/net/vxlan/vxlan_core.c b/drivers/net/vxlan/vxlan_core.c
-> index d11028b374721..d3e219d8104ec 100644
-> --- a/drivers/net/vxlan/vxlan_core.c
-> +++ b/drivers/net/vxlan/vxlan_core.c
-
-[ ... ]
-
-> @@ -4061,7 +4061,7 @@ static void vxlan_config_apply(struct net_device *dev,
->  	if (flags & VXLAN_F_COLLECT_METADATA)
->  		flags |= VXLAN_F_IPV6;
->  	needed_headroom += vxlan_headroom(flags);
-> -	dev->needed_headroom = needed_headroom;
-> +	dev->needed_headroom = ip_tunnel_limit_headroom(needed_headroom);
-
-[Severity: High]
-Does this fully close the loop described in the commit message? The
-amplifier is in the bridge and veth code, and neither puts a bound on
-the value it propagates:
-
-net/bridge/br_if.c:update_headroom() {
-	list_for_each_entry(p, &br->port_list, list)
-		netdev_set_rx_headroom(p->dev, new_hr);
-
-	br->dev->needed_headroom = new_hr;
-}
-
-drivers/net/veth.c:veth_set_rx_headroom() {
-    ...
-	new_hr = max(priv->requested_headroom, peer_priv->requested_headroom);
-	dev->needed_headroom = new_hr;
-	peer->needed_headroom = new_hr;
-    ...
-}
-
-Other upper devices still inherit the lower device's headroom and add a
-fixed amount with no cap:
-
-net/8021q/vlan_dev.c:vlan_dev_init() {
-    ...
-	dev->needed_headroom = real_dev->needed_headroom + VLAN_HLEN;
-    ...
-}
-
-vlan_transfer_features() does the same thing on every NETDEV_FEAT_CHANGE
-of the real device. drivers/net/macsec.c:macsec_set_head_tail_room()
-does this:
-
-	dev->needed_headroom = real_dev->needed_headroom + needed_headroom;
-
-Using only VLANs, with no vxlan device, this sequence looks like it
-works:
-
-  1. Enslave veth A to br0.
-  2. Create VLAN V1 on A (h+4) and enslave it. update_headroom() sets A
-     and br0 to h+4.
-  3. Create V2 on A (h+8) and enslave it. A and br0 become h+8.
-  4. Delete V1. del_nbp() only recomputes when the departing port's
-     headroom equals br0's (h+4 != h+8), so nothing shrinks.
-  5. Recreate V1 (now h+12), enslave it, delete V2, and repeat.
-
-Each round adds 4 to the headroom with no nesting, so MAX_NEST_DEV never
-applies.
-
-Macsec cannot be created on the enslaved A, because macsec_newlink()
-returns -EBUSY when a foreign rx_handler is present. It can be created
-on A's un-enslaved peer B, though, because veth mirrors the headroom
-onto both peers. That gives a feeder that adds 32 per round.
-
-Once br0, A or B reaches about 65520, LL_RESERVED_SPACE() reaches 65536.
-At that point the failures listed in the commit message look reachable
-again:
-
-  - neigh_resolve_output() passes a negative skb_network_offset() to
-    __skb_pull(), and eth_header() then faults.
-  - packet_rcv() leaks uninitialized headroom to an AF_PACKET reader.
-
-Creating veth, bridge and VLAN devices only needs CAP_NET_ADMIN in the
-netns, which an unprivileged user namespace provides.
-
-Would it make more sense to cap the value where it propagates, for
-example in update_headroom(), veth_set_rx_headroom() or
-netdev_set_rx_headroom()? Another option would be a cap in every driver
-that inherits needed_headroom, not only in vxlan.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222001522.2075833-1-xmei5%40asu.edu
