@@ -1,114 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798157515;
-	b=lnf3GxYRrQIXI9Dgd0HXMIPZ0ABAtcfqtbitNYrgEA2y8fQ0pLgyDyGRwrcBf0ddxXKV
-	 cyaaHOy+jbPJ617cplwjC+AWKu/CeoCBKhX8INZ+srJk8QP6fJjRalJAa/xbh/68HAJoR
-	 pULDMyUpR3KNYfzETP+Q+B0doyg9XtZAjkPRQjeAfXlUvaEaqTb82sxxcqegHb9KZ7GUX
-	 oZrvbAruuZT7Ixw2wyE2lXwiY+R1EWm9XQAjLKg33HM/cJtnbMnbzpjDUxaR3RbAOyOZ0
-	 WBmIvUnjCBwn9LJtJvwo/D9wPRR96b2NXMbo6014Jdc+92uNvQTNnDJVmkyQNKoBP/w==
+	t=1798157562;
+	b=Wpo9REt3B5gWv+Le+QhHhvXiCXlVfuabkcQjt5/WYZR6aifqDouk337smm72EmhBr1xQ
+	 fw5TrQkFFdcu+Z7TNTFWlruGwwtWnh3Tj6qhU7tRreFl4PNoRP3KcagHnxMErrIWLI6F+
+	 G7JksrqZoUF++CZrzzuERUs+y9tkUIjyaW7QTE1AW7Qpr5HuutzIKdQSkB6W97aGdv2Cv
+	 rM2MmhGIE2ovgRLLH5+FjC3FIi26n3da40e47v/GnjIvERmhoerSd4J8VEnFkD2kp/XPZ
+	 T472a0pkPX2v6bmYZ7V6kYkuJ3u+B77vU03anjWB+lkAsmsy5Yj1YLBjTQGENn/G8nA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798157515;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=UdXmYbEQ6d1uwtvOyIt+SScL3pk3Y+3O3HO3IvZO5U0=;
-	b=t1aEj2fNfb2NyUdDLo5UUvO69qINgGZKPOX6C+VwIAWnpfokylbcCf5wQeegTL9Op875
-	 frYDLg5dSGkI3kBnXwjjylCWVBVczt1YUyCiIeOZbTMk/sOta2Y99XUDB6AzJahhogJlT
-	 bVZgosoqTtV/RrLkoHYJLn1mJDuW6BVt+g3MFLnwlyQ7EWgogd/CezCxPJyAuBvVUhxmH
-	 5tOFrd6ZInbsqI5+tDynPq8x0tDpDjzpN+hpmxITBKR1CI0DSSIhKuEpfrzUSSOSYfbck
-	 aXm/wQEvJ5/woZ6pYJaNxF4bLIzHM9V61SdoIm5aHS1ZtZqnOoRjsrLAobCDP8v1ZQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798157562;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=HDyV67MFIxQ+TM/GxgPL4BXg+XYDTFGotgofKXRw9Tw=;
+	b=camx9H4dUmIS+XB++V1xbMEyYTR1j4NWHwwnZ4XOTuXwSNT1J3Ynh42VzlP5KGJ4vxxV
+	 ARmlNRhHrcNrER1HsDrmDkhd9IeApsANnG5iH+JivW0q2eZtBLajXGuOwVnhuR7jwMnu3
+	 zAlMXfpcce6oHqlj2Y80wFqmKEI0DVflBSdUn5WUTXRN4uWvEY71wOxjtn3EIeXGBS/zd
+	 c94WPK8CAY4N5Hqc0Ew1YEx+759Hs/T/EQJ+UDq54A6UyQYInQqMwklQYcNBBv1dg3Jsa
+	 zeWcygKNKkozhQx+p2un2Psn7MS+MY4+NYxJF8DZ9jLy3DbDEcUkdxqILCJAONBkayg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dOmD9q+9;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="AYm/l/gr";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=tle.id.au;
+	spf=none smtp.mailfrom=tle.id.au;
+	dkim=pass header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=SxOGGSpI;
+	arc=none smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55E10606A333
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 00:11:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55E10606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F469606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 00:12:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F469606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tle.id.au
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=tle.id.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dOmD9q+9;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AYm/l/gr
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BOKkrHZ2523358
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 00:11:54 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	UdXmYbEQ6d1uwtvOyIt+SScL3pk3Y+3O3HO3IvZO5U0=; b=dOmD9q+9COFyQ9KV
-	hxFA/YAEQMnCPW9j4MiYNcEfVswEQUdMjuP7TC2mRsnepReO83Et6YOVK8k8uYDd
-	BEMENk6W4OcFSjasyHCR2w/ofhjFnM9pSpPS9mYAlCUH9YWV5tWykv2dS1fyYlDG
-	BGlWeg91tsZ1SwF8mcYRWG+VDF6WuuWKLFWPsRR6VmiBGMoQlWW/t2SSTNMO79OO
-	wOAMEZwh6RMLK1YCoU43Niv/bimG/NdLUfmwwLKKpm2axTFzuav+C+0jMC5iAhnd
-	djXroTDinrb1IT903uA1s+WOVKJZFkGMqG5f8Q1sPjSv6gMR3QPC7j0qYlIkpaoA
-	3nCxOg==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrmamvbek-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 00:11:54 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-9547fb7cacbso655377485a.0
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 16:11:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=SxOGGSpI
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-89d6bd67045so1647987b3a.0
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 16:12:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798157514; x=1798762314; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UdXmYbEQ6d1uwtvOyIt+SScL3pk3Y+3O3HO3IvZO5U0=;
-        b=AYm/l/groQUn6knur11tAn0A1RGzgIhue/ZJKfSA3Srv1Y0D9vzTYzzjZ95RphibOr
-         O76LAL8CKarENWvNdU877HWUcsjn/aPz8yXP/6ttKJYBpy74TWMs1K1NklayYmX+yX26
-         f+2y7a+2+H95pFD1c3vFdRvj5+6jSFhboSFwkTGgKD/Inha4ZyfD8rzO5eBBqNxvH+Ng
-         4ot9tsfG0a9dpQr2Ec5UbyKl+uBUB90YT0uwr6q21jHcGcnh46e9GepyTz8E6Z65Smwy
-         6JDSjDxzT/tSt7wKnI2mW0WJYeo54QvunSjQirgqHtAR5CDKO6lkEXnPVUMIJEBtU0oI
-         aMKA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798157514; x=1798762314;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=tle.id.au; s=google; t=1798157560; x=1798762360; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=UdXmYbEQ6d1uwtvOyIt+SScL3pk3Y+3O3HO3IvZO5U0=;
-        b=jq4vEv83wr0+/t7yvgCaHqWyxdjITEGdC1tepTJ/F0Bz8woqYfrSOvJA38/L3Agn9c
-         8YCoVhVoucjN2C3gVTU5PuDWrKOjO60plJj0NjQKtQSrelqp/ZeeHJ/qsO93t+nN8rlt
-         TViJGckZCMC6TNxYzkGtU7vojtz6Fpj35PnE33VFHkeQsEBZqO5YB1pWtkvUv35EcYzV
-         oSjmat54JMIMrf+/Hg1zOSN+D6JwuE8bp67Yx3FUTzNTOTh8st67v8blCz1NklncMuYN
-         j9TqZby18wZXOKHteFY0dI6jbGAqalXWYVCrFvNGkc9g+ssYj7kita3QglnXYH2gHzXN
-         VfPQ==
-X-Forwarded-Encrypted: i=1; AL+hErEkkSISTbcfHL71zERD49JborXcdAzFN7fycvCokk5VhoaZzDTP1EPGyXSqmjizoHYenxVK2Y5opyW8LbA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF0b01NoQMFR5L72LYEALtVhwKZbhDmIBZKSiT8y2jhlYMIL/1x
-	Vo7nfubl+xZuj4jBrOJ1R0q1vBd99QM+KWunSRnyYxyH65butwLbH/ZIvwPV4NbqHnPbk9XBy+N
-	bi2I65Ak1PpfJdX/RTw/CrzzEU2WLHqxCpkcAiAHc6CXeYhWIXleWjYZ6DM05BaJvZP5E9cB70u
-	k=
-X-Gm-Gg: AZFdTZejDeZuabO+oLTA00sU2+UbGTe8kRLITgIFlZDsnVt3Buwdj/Xd54MoV0eilu4
-	p5DZ40DmNymFSoj9WrBOa3xZsrgYjVQhAbygscxpjZLl5EGVP7cxYPqspPIUhoRAzUNqI0xoOfj
-	dUk9onQ4RP2mqU0/6Uh4BftbzzEJ2lqIpSWc2JhELY6RE6xokW8KAkUlKW+DRpCaAYQTex+F1X2
-	/7ndzHtV382IxOh3B404Ho5dwH/M8tsDBAtVtlRQvlhG6ZwvTHRGbK7iizxHOMd3yYi1sM6t/LC
-	0KY8g05SV3ivDbltefILlPQLz3ESsIP8e2iVw3srgz39YudgefcMLc6+cew9jzPxQwc5fWikWmC
-	kvf+xa7K7kykOjzi4z87JlGc1ds5RVZ4qe5latn8gSTnMZ0NWPVH9JZxypsJqk7P686sqYjQGYA
-	cBKggnb16SSXIDUX3V6dbp3jFNhsR4jzjvj2r43aSNLA5HH6RWZieqbUh3p42sTgmjSQXsGQST
-X-Received: by 2002:a05:620a:178e:b0:95b:1444:3e76 with SMTP id af79cd13be357-95b14444319mr465354085a.2.1798157513857;
-        Thu, 24 Dec 2026 16:11:53 -0800 (PST)
-X-Received: by 2002:a05:620a:178e:b0:95b:1444:3e76 with SMTP id af79cd13be357-95b14444319mr465351585a.2.1798157513338;
-        Thu, 24 Dec 2026 16:11:53 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3bfc3b6cfaasm31691671fa.3.2026.12.24.16.11.50
+        bh=HDyV67MFIxQ+TM/GxgPL4BXg+XYDTFGotgofKXRw9Tw=;
+        b=SxOGGSpIPmyISI9McyWfszeIfghZyFcoaL0R0osRVgP3gHxe88qVgoApyU5oEOlibc
+         Xq5jsGn/QGo68LB82yM3k7E+Wd27QK+aKIipJjBEwlz6XmNIH71rGHmGov3Cg19zM13R
+         HmppLbMaWLFns/gQV6AmKSoM72bi1d5LW7nYsgBe7KHFviGNJXv42QmG+f9D3mXTYEzJ
+         6X5XLCbanUJAsdkko8FcSfTV/QvkS86LP8vB/r4FBKtH09p2BC8ULnkdrzpN50rW1DdN
+         lydO4qp/vrsMvx7x8QLN3jr4K95Ai7He/6b+WfIzEohrYeKv/cnjBE1DNQJLvkfNaKBE
+         9N/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798157560; x=1798762360;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HDyV67MFIxQ+TM/GxgPL4BXg+XYDTFGotgofKXRw9Tw=;
+        b=OKw7FR2nZwlAVThmzI1x2VMJWHSU4G6ENtseaQ6HDwk7zcH2wWRXBkF38+x0wq84qg
+         bV70nqRFaLQxRAXviqqrXkAZeeuymdnVK4e4ONtOmykB/GPxkvM/lqlvV7LbTPTXHPsF
+         EKLNdHNnyex3WmwyusDdKYxp/tZavIL/5F7NSDmrmhJD1HjZHO3k8Pu7UUcNTM4AxCbi
+         KEQJI+l6xbAmyh4aNQbdTC3ZHtTYk2F0vfJefBWKsBpTmPqgjzFTHbg8wKKjnlb0WWgZ
+         vwDN5GsJ1bxEu7V8PjPfmZO0OZFvyPk1B8BidTFNblsooS+1aLJylESMjF4+4eGMCn9W
+         v3nQ==
+X-Forwarded-Encrypted: i=1; AL+hErEnKTytYUyJq2jeozolM1aBzbkz2biHPm+XKFL3Wq8rskTNNjtNhnJRPbMndcn1Ej4DzYq2KbqJFHbL8qs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHgz1c2e6RIHqUG+4McLaDGWeXcbfeUhgCk6SVCISluDD2qNI7J
+	spDKweiImqAiLtJ7OyEw+CvW5T06+Jmuw4P13mHwUOZOdgE3DMppP9q5H3RUOP1Vqxs=
+X-Gm-Gg: AZFdTZdl3gWJRMJ3Nhs1mJxpOehj6CyLUHifucOAuM2E+nhnJPxrsvbwAJxaKsjO/Q7
+	YbLSXCm0gDGyxdyCC6qckfhgbqMxyoi+NnkWFJ1p4KHkQktSQ2IlK1I1N3uTvUYKS7+so23aN8S
+	GSt/Z+R1xy4UulIs8PeBG33ZTkGVc/SYsoLXO0kP0UagoZqsDAShrbR8+I+Xua6JezJXrPPbtdT
+	cyCkqyzhL7EefYjx3rrZUJ8+BKogG53WEAHJCAfEJXFKxCGqILhO4wnp5Ib5gqa4WkJ4Bsl4S4t
+	CX2haRRsroqqFUnlZaM3lJRa2VzSIO5s6iFKw3XDayCLUVUYmtyPHjObBNQoNjFM6BiDeCkPzAs
+	KHb2dI4MWjyOJ1fWopC7VK1/iddDdFX2/7mAlt+kQYitH1P+GYllUJyZI6N6hkkBuFFznP39ask
+	t8meTlVaCTj2s3iO9nWv1kpYz2YIAW9YYPgvn9N2w+YuQPYj7xcx36Li9JND/l+sgtqWl+vzIoG
+	kGgCODg62vTr/j3qqvr6zessEI54aILKrDbCdX34TwmG/MROc/d/L4a5PfD7Vuw8q3AQOLqViG1
+	xEmwXZ2G7/lWrSfrrS55O6Pt5U+cZlYq8UHZ3hoxSIjC3qqBLIHVJsTnlEjQWHuYI4l0lLUoLaX
+	geX6mZrkVdJqqyBI8t67YOtk/K8apzjZOBSl1Xs00KzGIssGiEbdy9tuPaqx/C9UJ
+X-Received: by 2002:a05:6a00:b603:b0:8f2:283b:4e80 with SMTP id d2e1a72fcca58-8f26fc1f6a9mr6453328b3a.22.1798157560160;
+        Thu, 24 Dec 2026 16:12:40 -0800 (PST)
+Received: from power9.lan (2403-4800-34cf-9200-7dc7-75cc-6ab7-4d81.sta.dodo.net.au. [2403:4800:34cf:9200:7dc7:75cc:6ab7:4d81])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623c3d8sm13360431b3a.14.2026.12.24.16.12.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 16:11:51 -0800 (PST)
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Fri, 25 Dec 2026 02:11:41 +0200
-Subject: [PATCH 2/2] regulator: qcom_spmi: remember the voltage of the SAW
- leader
+        Thu, 24 Dec 2026 16:12:39 -0800 (PST)
+From: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
+To: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	linux-pm@vger.kernel.org
+Cc: Samuel Zhang <guoqing.zhang@amd.com>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Lijo Lazar <lijo.lazar@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	amd-gfx@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
+Subject: [RFC PATCH] PM: hibernate: Resume devices when the image cannot be saved
+Date: Fri, 25 Dec 2026 11:12:29 +1100
+Message-ID: <20261225001229.42119-1-8@tle.id.au>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,115 +105,201 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261225-spmi-saw-speedup-v1-2-8941a399a12c@oss.qualcomm.com>
-References: <20261225-spmi-saw-speedup-v1-0-8941a399a12c@oss.qualcomm.com>
-In-Reply-To: <20261225-spmi-saw-speedup-v1-0-8941a399a12c@oss.qualcomm.com>
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2221;
- i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=gExDiABglzTAdIwVbP6dcuFJw5LQOBZofgpk4ZgbMzw=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrLbTBruLcHMZZCtGG9TzB3zzLlPAiSagmSoYPC
- rhB3yxG23qJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCay20wQAKCRCLPIo+Aiko
- 1Tm3CACDMmSWKewA1MNJODYs9vQT1uihEBEoWCp+j85gSXaaQjD6Ada1GIK0Ojc3PkcD8efvNB+
- awEO1rP9VQ2rWSpuoN4iucN4MLw8XbcJ6ccCCqDCobP+lyayOonRS6gRwIatvi9ilKAvQySud6R
- NWYbbveDYFMgO0oq9zLaziGucoYzm9JBB2gG+rO4xWpPR7JBzn+OXoGgFeaXp2h1D4ddJUsibJX
- 1VnsBuN5l0K9bYOeHAcFpU7VUeKdmw05VLG9w5ib8bY3TFvr/P51uWUN6pevQ/o91rkYgh6KDSg
- gi1Fn33MR6jBhckJshy9M4n2REnz5g9mbOnm9BEA4Z9wDNU6
-X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
- fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDAwMCBTYWx0ZWRfXzDj84v+aG49R
- vLlDoRHIDEwwACzd3JeAgjOIcXwxa1UZJ3dkXKRaTCU7wX6M5xWuHIKXyubgxplN2IZ6nx0ceK+
- LAAOVEtbwNGm28KvjlkY2TdNx8LjWII=
-X-Authority-Analysis: v=2.4 cv=ULBIjyfy c=1 sm=1 tr=0 ts=6b2db4ca cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=EUspDBNiAAAA:8
- a=nTuHtPsobGp8i-V5w_0A:9 a=QEXdDO2ut3YA:10 a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-GUID: tZztmgaPCB6cWDfxNU6M7Ueb1atJVmuW
-X-Proofpoint-ORIG-GUID: tZztmgaPCB6cWDfxNU6M7Ueb1atJVmuW
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDAwMCBTYWx0ZWRfX6E8EYc0S8Mgv
- KBCijT+Ob3pIYkhH6cMXVmr5jchom3joAd4FPk835Lnqt6eGnXRKxbWLlFyMzm6CYNf4czCLNms
- scDQiPyFQCy4ogEQKpwq/9i5omtsplYUiWRlb1c8z6vtoGvbK3hOLHjDTw5jaMX51mbaoJCfZBI
- NvCkaUO8U4a01LhS9NbyGpMdVHOzLS0uavZKhNGjnVev23CUcrvgJmn3ncBt5Tzd+atvxqgyFHD
- hQgrKXjK5qyuiKTBq8UfdqQqABkvRw+PSYP2fOY32noTrFpA66p6Hq1XZi0Rns+mWdLmAk/hlo9
- t4NnCo2j75iORRg4/kWI+PiAZiMQXrm6AXCsN32hFkl4ipPr3NuSKRsXVDvTtnghBRfnYkYumyo
- Dcq+BFnQeKMsMAYqc9Tzj+9lO7ZHI0GORFvnEf2Xf0W2laUrYxX5Yv5C2FS/sHiPJ1WMjGOonhn
- MoA1qwrlN5lBgPHwDpg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-24_06,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 phishscore=0 clxscore=1015 adultscore=0 lowpriorityscore=0
- bulkscore=0 priorityscore=1501 suspectscore=0 malwarescore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612250000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-The regulator core reads the current voltage a few times for every
-change, to apply the max step limit and to compute the ramp delay. Each
-read of a SAW leader is a pair of SPMI accesses, about 20 us each, and
-together they cost about 150 us of a VDD_APCC change on MSM8996, more
-than the SAW writes themselves.
+After the hibernation image has been created, devices are thawed so the
+image can be written. Since commit 530694f54dd5 ("drm/amdgpu: do not
+resume device in thaw for normal hibernation") amdgpu leaves its device
+suspended in ->thaw() in that case, as it is not needed for writing the
+image, using pm_hibernate_is_recovering() from commit c2aaddbd2ded ("PM:
+hibernate: add new api pm_hibernate_is_recovering()") to tell it from
+an error.
 
-Only this driver changes the voltage of a SAW leader, so return the
-selector it last programmed and read the PMIC only until the first change,
-as the vendor SPM regulator does. A change that times out leaves the
-PMIC at an unknown level, so it goes back to reading the PMIC.
+If swsusp_write() then fails, hibernate() frees the image, thaws tasks
+and returns without calling into drivers again. The device stays
+suspended while user space carries on using it.
 
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+On a POWER9 PowerNV machine with a Radeon RX 6600 XT and a GNOME session
+running, an image that did not fit in swap gave:
+
+  PM: Image saving failed: -28
+  [...]
+  amdgpu: Move buffer fallback to memcpy unavailable
+  [...]
+  EEH: Frozen PHB#0-PE#0 detected
+  [...]
+  amdgpu 0000:03:00.0: ring sdma1 timeout, signaled seq=3896, emitted seq=3898
+  amdgpu 0000:03:00.0: Starting sdma1 ring reset
+
+and the device did not come back.
+
+When the image cannot be saved, run the ->poweroff() callbacks followed
+by the ->restore() callbacks before tasks are thawed, like
+hibernation_platform_enter() does when it fails. amdgpu skips
+->poweroff() for a device it left suspended and resumes it in
+->restore(). Wakeup event checking is switched off and recorded wakeups
+are cleared first, so that an event from the failed transition does not
+abort the pass.
+
+This is not free, and it is a sequence drivers have not seen before on
+this path:
+
+ - Every device goes through ->poweroff() and ->restore(). On the test
+   machine USB devices are reset, the NVMe controller is shut down and
+   reset, and the network link, which went down at freeze, comes back
+   about four seconds later than it did before.
+ - In shutdown mode ->poweroff() was not called at all after a failed
+   write.
+ - The pass runs after platform_end() and without the ->begin(),
+   ->recover() and ->end() platform calls that
+   hibernation_platform_enter() makes around the same callbacks.
+ - A wakeup event that arrives during the pass (the power button, for
+   one) still aborts it. Devices whose ->poweroff() callback has not
+   run by then are not restored. The same holds if another device's
+   callback fails first.
+
+Resuming the device from the driver's PM_POST_HIBERNATION notifier was
+tried first. It is too late: tasks are already running, and with a
+compositor the device failed again about two seconds after the resume.
+
+Not changed here, although they can leave a device in the same state:
+
+ - user space hibernation: snapshot_release() and the SNAPSHOT_UNFREEZE,
+   SNAPSHOT_FREE and SNAPSHOT_POWER_OFF ioctls;
+ - hibernate_quiet_exec() (used by nvdimm);
+ - test_resume mode when the image cannot be checked or read back;
+ - power_down() when hibernation_platform_enter() is aborted before the
+   device's ->poweroff() callback has run.
+
+Tested on a Raptor Blackbird (POWER9, PowerNV) with v7.4 plus
+work-in-progress PowerNV hibernation patches and two amdgpu patches that
+reset the GPU at freeze, and in QEMU powernv9. In both, the swap of the
+resume device is switched off before hibernating, so swsusp_write()
+fails with "Cannot find swap device" before any I/O; the -ENOSPC failure
+above was not repeated. No test had a wakeup event pending or arriving.
+
+On the Blackbird, with a GNOME session on the Radeon, the devices are
+resumed and tasks are thawed 3.7 s after the failure. The session was
+still usable afterwards, and in the following 30 s the kernel logged
+only the network link coming up. Its windows had moved to another
+monitor. In QEMU the ->poweroff() and ->restore() callbacks of an NVMe
+device run and the device works afterwards. Not tested: any machine
+with ACPI.
+
+Signed-off-by: Trung Lê <8@tle.id.au>
 ---
- drivers/regulator/qcom_spmi-regulator.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
 
-diff --git a/drivers/regulator/qcom_spmi-regulator.c b/drivers/regulator/qcom_spmi-regulator.c
-index 7df44388750b..ce0886890da0 100644
---- a/drivers/regulator/qcom_spmi-regulator.c
-+++ b/drivers/regulator/qcom_spmi-regulator.c
-@@ -419,6 +419,7 @@ struct spmi_regulator {
- 	int					hpm_min_load;
- 	int					slew_rate;
- 	ktime_t					vs_enable_time;
-+	int					saw_selector;
- 	u16					base;
- 	struct list_head			node;
- };
-@@ -1416,9 +1417,21 @@ spmi_regulator_saw_set_voltage(struct regulator_dev *rdev, unsigned selector)
- 	ret = spmi_saw_set_vdd(voltage_sel);
- 	local_irq_restore(flags);
+Notes:
+    This is an RFC: I am asking where the fix belongs as much as proposing
+    one.
+    
+    include/linux/pm.h (v7.4) says of ->thaw():
+    
+      "Undo the changes made by the preceding @freeze(), so the device can
+       be operated in the same way as immediately before the call to
+       @freeze()."
+    
+    530694f54dd5 skips the resume in amdgpu's ->thaw() once an image has
+    been created, which saves a lot of time on machines with much VRAM.
+    That leaves a gap when the image is then not saved, because nothing
+    calls the driver again. I can see these ways to close it:
+    
+    1. In the core, as in this patch. It covers any driver that uses
+       pm_hibernate_is_recovering() the same way (amdgpu is the only caller
+       in v7.4). The costs and the cases it does not cover are listed in
+       the changelog. I am unsure whether the pass should be wrapped in the
+       platform ->begin()/->end() calls as in hibernation_platform_enter();
+       I have no ACPI machine to try it on.
+    
+    2. In amdgpu, by resuming the device when the hibernation is abandoned.
+       I tried this from the PM_POST_HIBERNATION notifier. It worked from a
+       text console but not with a compositor running, because tasks are
+       thawed before the notifier is called. I have not found an earlier
+       place a driver can hook.
+    
+    3. A new notifier event or callback issued before thaw_processes() when
+       the image is not going to be used, so that only drivers that skipped
+       the resume do any work. That would avoid the cost of 1 and could
+       cover the other exits too.
+    
+    If 2 or 3 is preferred I am happy to drop this patch and to test
+    whatever replaces it. The amdgpu maintainers and the author and
+    reviewers of 530694f54dd5 are in Cc for that reason.
+    
+    There is no Fixes: tag on purpose. The gap dates from 530694f54dd5, but
+    this changes what every machine does after a failed image write and I
+    do not think it is stable material as it stands.
+    
+    About the testing:
+    
+    - The test machine has no ACPI, and amdgpu needed two further fixes
+      there before it survived a freeze at all. I will send those to
+      amd-gfx separately; they do not touch this code. A test on an x86
+      machine with a discrete Radeon (hibernate with too little swap, or
+      with swap switched off) would be very welcome.
+    - The QEMU runs (TCG) print "hard LOCKUP" reports from the powerpc
+      watchdog, one of them 14 ms after this code starts. The same reports
+      appear without the patch, during boot and during image creation, and
+      none appear on the real machine, so I have treated them as an
+      emulation artefact and not looked further.
+
+ kernel/power/hibernate.c | 33 +++++++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+
+diff --git a/kernel/power/hibernate.c b/kernel/power/hibernate.c
+index e365e440cd52..c8dcd25791a1 100644
+--- a/kernel/power/hibernate.c
++++ b/kernel/power/hibernate.c
+@@ -762,6 +762,37 @@ static int load_image_and_restore(void)
+ #define COMPRESSION_ALGO_LZO "lzo"
+ #define COMPRESSION_ALGO_LZ4 "lz4"
  
-+	vreg->saw_selector = ret ? -1 : selector;
-+
- 	return ret;
- }
- 
-+static int spmi_regulator_saw_get_voltage(struct regulator_dev *rdev)
++/**
++ * hibernation_recover_devices - Resume devices after a failed image save.
++ *
++ * Once the image has been created, a driver may leave its device quiescent in
++ * ->thaw() if the device is not needed for saving the image, on the assumption
++ * that the system is about to power off.  If the image cannot be saved after
++ * all, run the ->poweroff() callbacks followed by the ->restore() callbacks,
++ * like hibernation_platform_enter() does when it fails, so that such a device
++ * is resumed before tasks are thawed.
++ *
++ * A device is only restored if its ->poweroff() callback has run, so this does
++ * not help if that pass is aborted by another device.
++ */
++static void hibernation_recover_devices(void)
 +{
-+	struct spmi_regulator *vreg = rdev_get_drvdata(rdev);
++	int error;
 +
-+	if (vreg->saw_selector < 0)
-+		return spmi_regulator_common_get_voltage(rdev);
++	pr_info("Image not saved, resuming devices\n");
 +
-+	return vreg->saw_selector;
++	/* Do not let a wakeup event recorded earlier abort the pass. */
++	events_check_enabled = false;
++	pm_wakeup_clear(0);
++
++	console_suspend_all();
++	error = dpm_suspend_start(PMSG_HIBERNATE);
++	if (error)
++		pr_err("Some devices may not have been resumed: %d\n", error);
++	dpm_resume_end(PMSG_RESTORE);
++	console_resume_all();
 +}
 +
- static struct regulator_ops spmi_saw_ops = {};
- 
- static const struct regulator_ops spmi_smps_ops = {
-@@ -2598,7 +2611,10 @@ static int qcom_spmi_regulator_probe(struct platform_device *pdev)
- 				spmi_saw_ops = *(vreg->desc.ops);
- 				spmi_saw_ops.set_voltage_sel =
- 					spmi_regulator_saw_set_voltage;
-+				spmi_saw_ops.get_voltage_sel =
-+					spmi_regulator_saw_get_voltage;
- 				vreg->desc.ops = &spmi_saw_ops;
-+				vreg->saw_selector = -1;
- 			}
- 			of_node_put(reg_node);
+ /**
+  * hibernate - Carry out system hibernation, including saving the image.
+  */
+@@ -851,6 +882,8 @@ int hibernate(void)
+ 				snapshot_test = true;
+ 			else
+ 				power_down();
++		} else {
++			hibernation_recover_devices();
  		}
+ 		in_suspend = 0;
+ 		pm_restore_gfp_mask();
 
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
 -- 
-2.47.3
+2.56.1
 
