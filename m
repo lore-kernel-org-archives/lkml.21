@@ -1,93 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798231613;
-	b=hlMyQlPc8lfjU1BLPutB4NRJU6uizx6vS5CTr1AiQdIEV4sKrs0nl4zJ8jRKU6Fni5E+
-	 IMONfVWMMf9DkDx514kS0GVlUkCgm8DSIhrKjy6OQooXL9uBPH4918HiOpYkmU7ibhRKc
-	 IEe88TNFYDZTFMYcKz8q5ovcH52Ybdo2UnYEwsXnWc4mf7AzNaYPewEpwj6gfRF3eLWPO
-	 uurIUMB+VI2fx37GqBTnh3ygcDwlPR8IB3xw6JuIzvU598Rsc9kaiJA7ahND9aKjOKwal
-	 H7h2JTKuBXMWy1YSdkQkHO5jqBuJJ2AKfz0ysBKZQj9/WmAm0yjX3e1phUEv0pgVgvA==
+	t=1798232084;
+	b=5P8JQ3C6V94BA48+ZEERZBIk5XxnrK30DW0ebv4PhSj7AWGZkOJpPm7a8Hr4vo6+eDGo
+	 NmsFRdjdCR4pzEo2ETx/F6uR92dJOQ2+0+gdOSuNpDV6hMCBdWSiQMR6yt6zcIS5IWNnZ
+	 iCGWxiZX1rynecLHK3qxuX2cqogBe/j9eR46UF/kcGB/eHRxwp5xHOck2JNPuIB6XeFw/
+	 Hg8OjyctZ4MzmhwEbXo/zfqDFxJL+hexdJjHybpy6i1MNYSLV+jpCvn3c21I9NzXn9Q+W
+	 ZcO2SbkMQgliXxe/jj5g80k41WL2B9d56HE3wMXSain8DbIJhNryqVnPJtEIU3FVueg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798231613;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798232084;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=uz1kBPllKoJ8T5EFVu/nOvSEq5IrrOhwqatUWARSwBA=;
-	b=QIPSQi4DXMWuKhc4bN6dUHdOu1VqZdRVcw9Y5TdOyHjOyeGphjrUyvDepgLWW6PZ98+W
-	 iThTAdy6K0xl/xgLhiM9nu1bPRH/Pb60kuinIm1Sf0WqGPXwsVIIvpCPOr5xTBeIa8gc0
-	 34Lo5FYrMhYB2kRr5Gvshqe9XuF/6iffcEY0nEDDfPvqs4O7z+jorRq0sxvqjvowlYKg4
-	 kXW7V6SQ6WbmKKioYab6fTbp1pMN+6coUrQAR5trdQcYIa0zek9cl4bjgEGPEfxKfmHKd
-	 7axL7ojyuNlftFCtCaIFcf7HAG0g2Mq8gMgGLOwsBWKppHWN8lCnhyCmSaLdqlNThcw==
+	bh=SIYsR7SKgYCioxmWAdc4fiL4bw6i4KsDtjJVGKJYpik=;
+	b=u/7oqT0paufru1gV0gVuA0NQLf6xNrJUXp+dG/Fo591IsKe8CEHjAETmm+exQmKWS5No
+	 7otJV0a+ZcOaEJYHfz7v/Eif4HuV6UTl/3bIFgcEGoUOWY3Rb7sPM/IXaVKJBoXkbj4VY
+	 EE8I1eSmO7Wdkkqd67ggoDPBlHU0Lh0DAXGhoTdXiVtNN4zVWcJCLfLaHOaGY3oKKvWJQ
+	 cKZKNWJvRp76NOLZdZCk/I8vI/fM4R6wXppVxlmskTLkbEDm+reG0bkKinDUR94uaD8WI
+	 rhRBKzw4PM7/vh0q4uNQjGaSgm8OQ8llvmz3Nk1dvHLuC5VyPqPHwMMGhQPyZ1lQxQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FW7tsWLP;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=maowtm.org;
+	spf=pass smtp.mailfrom=maowtm.org;
+	dkim=pass header.d=maowtm.org header.i=@maowtm.org header.a=rsa-sha256 header.s=fm1 header.b=Mapm9Q6v;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OVk6fLzQ;
+	arc=none smtp.remote-ip=103.168.172.154
+Received: from fhigh-a3-smtp.messagingengine.com (fhigh-a3-smtp.messagingengine.com [103.168.172.154])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0104C606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 20:46:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0104C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC416606A334
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 20:54:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC416606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=maowtm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=maowtm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FW7tsWLP
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so26788695e9.2
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 12:46:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798231611; x=1798836411; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uz1kBPllKoJ8T5EFVu/nOvSEq5IrrOhwqatUWARSwBA=;
-        b=FW7tsWLPbu5uXCmudZzrmphUzjKXewmL7941aPUnkE/KEVfgMWOwIXRdPv8AMpCMcG
-         oQbPAn5dyll39X5uGyKiXHOwlU92LT+tIXhnoWo3MTov4DXsZGPBBvo7YhxU+N9d0lj8
-         kFD1m4cwieyJGxk81FEK1Vj75v1yucSBK0o5/frmGe8VOeYXkbjUx4HRWJMyagJooqkq
-         Yv6jiyPuWHBei/twIGJf0DNUT2xj40oIDD4Ziee6tXYqVVQdwwmIkVzYOkWrgUkya08D
-         KuR8U8s+TjVtDLG3RBf67eDfZGZgdiQeiVVOb2d1Z/VbSf5mf9Uc2fUHpve0HKAGeiWS
-         pcvw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798231611; x=1798836411;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uz1kBPllKoJ8T5EFVu/nOvSEq5IrrOhwqatUWARSwBA=;
-        b=P5XRjHLek+74mzbx/LMdkD1jvPA5iyNinTzT+j6Uk0ejjvePJ0jTsIvFiRkyTeT5Qt
-         N6zNfUbc6ilUHf9CvgRP5eP1XL7oQXS2pimen94uCzbnAcEcr7t7RQt+aRlgG4lUSjMW
-         ukMYZUzeLffgF2RQs7Ly7ASat/oi+DUs8anL+p2qwnkWt4B/mVzhBmgSRDGbAiSDskDN
-         ISZvv3jS5GuiwkmrfaK9DwPeHZx23+MwE2hN9FzDzHL0Z1/BoM6wFVxJ1pxnfcsh9QVP
-         6dLL/7oB3gICQr3vWu+/CJ8wHVQohli6AUtznyxT/2Z3u0HtmUKx5r7bS39hTlhkO5Fu
-         553w==
-X-Forwarded-Encrypted: i=1; AL+hErEQuMPV7k21VwEf6n4ytc3QDOhuqo4qbIZxpJsaE9d2Ga1XtEiKhihhDkqV7EE4rxuQZyIqswF1WIhdKMA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHKMfdYlL1b9wgZhec9xvN4pwtbZnuwVYq756hhSbz8VMeelWpJ
-	JOAoYURvz3wMUb++BsJjfdevOT24kgbNKJpyqUlmYzWMsIZou25x9FsYmXtY1MTmyl4Jkw==
-X-Gm-Gg: AZFdTZe8zh4MA44CX2Z7MeQBiZ0eToz7TN+aKP5SQjztgUno+KhdKcCDpKcxHvI7kYL
-	3IT4VlFN48W3BpioNbvWuPnJ4PJKxLQyt7Zjx0nazUpyjUnnWZcdQ7Tt55Nn1g+nLnTk2DUvFOx
-	1QPzhosvlF8sb8P/taHcLLuEJXhatZLXWlQsIo+fzsa3911ZrDhfqaBIyqlUQl52NWisF2+Ioue
-	kp+g/hum48wO0Mkf4CpPUrMJBedntwJuRV9RYMQHank2umHYohH21FXegzPQnkR6QPrNM++W5XD
-	HeevXp5ededp1dnbFZMwrjctVU8ZKue3gtF1og28nY3bpt9HXiDjPhdfilqSUimCJInCskBXSQ5
-	HliVBghRtF1yG/qbXZpQMwojbE7nXlswrQnVzA3+X2asFdhVNUr+v7auI8gClM56vQU3xU8C6n7
-	sXYTs7lU830/kGLnTeMJ3HLlZMNbbqe21yrt3oOBMK1TMV52tGiRQbzJJXBeyhpWC043hZjnG22
-	ituBT3iemPR/4XVPV/XLnPN57GrEvo9yjYPb3j5YweYuP2tUGlAl+/scEsQDJILdwB1kW35pn4u
-	ZIfyS6Dihrm4uHW5Fa18OUl0KT+6lYK5Wrfjr34qSeZlZB+jKL2SCjRTG6QCJAS5HM9I5MMo8SN
-	O9yOoeae+7Wc1RzuMau75P2pbIPc=
-X-Received: by 2002:a05:600c:4e08:b0:4bc:36a1:e30e with SMTP id 5b1f17b1804b1-4bdcf8bffbfmr195406365e9.31.1798231611237;
-        Fri, 25 Dec 2026 12:46:51 -0800 (PST)
-Received: from hp-omnibook-14t-fm000 ([2.176.23.235])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4edd25sm517434495e9.11.2026.12.25.12.46.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 12:46:51 -0800 (PST)
-From: Alireza Ahani <alirezaahani1386@gmail.com>
-To: hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com
-Cc: platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Alireza Ahani <alirezaahani1386@gmail.com>
-Subject: [PATCH] platform/x86: hp-wmi: Add HP OmniBook X Flip 14-fm0xxx and use SBCO mode 0x04 for auto
-Date: Sat, 26 Dec 2026 00:16:46 +0330
-Message-ID: <20261225204646.762103-1-alirezaahani1386@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=maowtm.org header.i=@maowtm.org header.a=rsa-sha256 header.s=fm1 header.b=Mapm9Q6v;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OVk6fLzQ
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 02EE21400292
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 15:54:42 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-04.internal (MEProxy); Fri, 25 Dec 2026 15:54:43 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maowtm.org; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1798232082;
+	 x=1798318482; bh=SIYsR7SKgYCioxmWAdc4fiL4bw6i4KsDtjJVGKJYpik=; b=
+	Mapm9Q6vfKphjSWLuugqFicOgydYsq8DSWTGdAvtJgVLsYzD5ayrql7MgXQHcy0Q
+	EeDBwlFBe3eVcorcAEdl+tFaKfzVyFXQOaA9kwPCoIXKzeEUUPC6QYUSXHRUDs0f
+	bbBWHhzxPjHAHrEU7Y0l67okErVjpk66By8S/8peT3w+aWUq+kMO0cY382BSWpUz
+	Onlgbnu3LBO50zsXHJLHmtVvmdkCW7UAVqZN6AQ97x0aOglaEvhkTntn1KUa7meT
+	ViXN32rZGW+xgj5GeVAaHgBhJxrcB4xRln4SRNQ+me+Bj0PdBqU/EulG25SpGn63
+	JqXpZNFraRO9V/w48qHsug==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1798232082; x=
+	1798318482; bh=SIYsR7SKgYCioxmWAdc4fiL4bw6i4KsDtjJVGKJYpik=; b=O
+	Vk6fLzQmoTUmZE9tvNQUKOerCcC+HeDKaYPR03v+KIBr+fN4T/bA0FzRPB3v/2x4
+	H6BRbmHvmmFnLntRVMulRMfyJH5FHBUjFCxz845Wfa5e2MkHtp/NrSQ3AzSKqRFh
+	PlrJ7Z4mcTeLcq3apbch6Pwzx6OywFQ1lOGqvVvFWjMuPuOOrKpkw/64pCVboWvR
+	npouE1tzS4oGAVIG32Yk7iHGNUlmT4FahEkzu0e/Qc+yNKun1ascOQLlsxQAEa7o
+	XmqpAPJQscvJ+mN+uSj/sxFIuFVoKVAGLEofQzTTo5L+oLq33wGDDFYzxKa3ceRN
+	LIA9SwoL9ApoXDMOMj68w==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=maowtm.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798232082; d=maowtm.org;
+	mf=PG1AbWFvd3RtLm9yZz4=;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:d9TYjFrcKgKvAxieXM+LYjVUgKr8fGhsnTTDNJNTftZkQyI
+	2f+I8MUUnDK6zYH7Bp+/f+OXBylECQvbELmFGR1fdnIJpM/mGXi/HtQ/HkW3oPcB
+	69hJeXacuBPuQnmUJ5/dB3e7q+sHnPa8X2zKlL7I4JnA1o3S6D/uzkRabDMb9vnL
+	/24VmpnVQxtM70lelagAQkF7YxwZfiYXIXNuP6vZZAECQUgJtDHoJoIQfBAnoluq
+	We1hJUQMRFs794SMN6xIHH/j1CcUo13qjtf894Xmc5f6hg/eQc0qPu4NUNLidSl+
+	wNuiRO8NtZTGesE4zi2usUWSg32uZdQtBpbpZFw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=14;
+	hn=cc,content-language,content-transfer-encoding,content-type,
+	date,feedback-id,from,in-reply-to,message-id,mime-version,
+	references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:LJj7wzjouTH2wr8xLZlU3YaUviklAh2/9+KShUaJoQg=:OGnQ6X0Jd9ymqQwlD1DfiKEBgGnhUcMkinyB0paLSD4=;
+X-ME-Sender: <xms:Edgua4Ybix0H4WQqJ1sMTGi69XHDIF2mVH8THNWw3zNzWlNX_qnz3g>
+    <xme:Edgua9Y5Zpc_kA0Hkpi-86gA4ue_9BBXlBgHt_YevnbXBamIo4tWXs6pHwnWSA7ep
+    KTovRYkd69bWDUpkP5_CEeN6ji8L8sdizTLZ3n26DJ7_Am-rVfZWnbt>
+X-ME-Received: <xmr:Edgua5lyA1wmeMGglMPkMXO0fXytQWae4caZ6MJpV1jOyqt8W6T8CYMi9-56bS6aZk8rrS7mU8qd6Gg2-g>
+X-ME-Proxy-Cause: dmFkZTGw0VKYNet9SJx1LnxbjNhx5o44qYETWAbFX3yTrPmF6jCiAXc+o8s0CX0juqU+O4
+    t+6Pj0TAv6Ck6+u0RSwzOuyqpj+E0Mtg42MePlLT1QRFD9XTVM2bnWkAgskMEodjJHM1Yt
+    qs4/TUzXISCLtoJDKhMVM5fisJF1u4kp5ouFY1gctuZl6pBZ5GFsQWyGq1MdTGp93FCXW9
+    77SAyukxjbVgt+T4e54nPuPN3Kwgn3bVtfuiZ5vdJIC3TdDzpi2994YeMfTOlTDoJlZbSa
+    PAyuI/qmZLRpe1XzgQxrf/bEuwEfMnMU8OnOhdKWs1uvzmnHlvi1lgjNnK33+ttoFXowS3
+    +0JvEKd5d35ehy+B8hwGhBcZiqmrJbT4e4o56Rk1gwHcgMZiT54olL1cSVbDxCyDxtHIh+
+    U5UH30IaliUKQBePGqnUGE0rhESCpMVzZMYLQ2gbq1IGPnjzqrx8DuWwpO0YH72RnOKklK
+    OMS0mYujL4AgmOcZQVegPzk1XWgWSldftGh18SPJasznOWaxFGaSFKuGkmOe+C9shfw7SB
+    cIsu0BfoIwuDH9b1RSIzNOeXYjEHdfPj3PiOalzmckYaGhvojSL7XLOYCujJ6iEHgtzBnC
+    onyWpxe6QA3ffwhIBG3cBAS8IGEL3j36UJVcRpza8+k0RaAMYo3UQv4oiV2Q
+X-ME-Proxy: <xmx:Edguaw0_MXqpqSzmt1gZTJ28UG07z3CuKoksw1aVnkEJB8vcu4UEYQ>
+    <xmx:Edguax3XXC4Lr4pchpY0H5SVEWomPjHonNtKz49XATeMa3Aa_pqOKg>
+    <xmx:Edgua6qFO87vCHDE8QcD4spNVNbMuVAHtysFhaNC3ACiHQK3uiNJpw>
+    <xmx:Edgua1h6RHVDp0-rhAvGgR2QETX6zOyvj8fc5moGhZfYhh7ljTEKpA>
+    <xmx:Etgua9rjoCw6Pirjc1RtQItI_FeZ-zXLMBkHqnmUG3-XRbRXsPRfiqtt>
+Feedback-ID: i580e4893:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 25 Dec 2026 15:54:40 -0500 (EST)
+Message-ID: <b78e90ce-23cf-43de-9627-71a905e461a6@maowtm.org>
+Date: Fri, 25 Dec 2026 20:54:37 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,66 +119,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] fs/9p: Also drop APPEND for O_RDWR opens when writeback
+ cache is used
+To: Dominique Martinet <asmadeus@codewreck.org>,
+ Jiaming Fan <fan.jiaming@hotmail.com>
+Cc: Eric Van Hensbergen <ericvh@kernel.org>,
+ Latchesar Ionkov <lucho@ionkov.net>,
+ Christian Schoenebeck <linux_oss@crudebyte.com>, v9fs@lists.linux.dev,
+ linux-kernel@vger.kernel.org, Paulo Alcantara <pc@manguebit.org>
+References: <OS3PR01MB1025110F9268C45CC05DCF0DAE725A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+ <OS3PR01MB102513C24A5377E3D71036DC0E725A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+ <ay6SigX6XootTlks@codewreck.org>
+Content-Language: en-US
+From: Tingmao Wang <m@maowtm.org>
+In-Reply-To: <ay6SigX6XootTlks@codewreck.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On the HP OmniBook X Flip 14-fm0xxx (board vendor "HP", board name
-"8D9F", BIOS F.20), the firmware implements HP WMI 0x2B (\GBCO / \SBCO)
-with:
+On 12/25/26 15:58, Dominique Martinet wrote:
+> Jiaming Fan wrote on Fri, Dec 25, 2026 at 09:07:03AM +0000:
+>>> Commit a63dd8fd1379 ("fs/9p: Don't open remote file with APPEND mode when
+>>> writeback cache is used") only handles O_WRONLY. If a file is opened with
+>>> O_RDWR | O_APPEND, for example by fopen("a+"), APPEND is still passed to
+>>> the server.
+>>>
+>>> This corrupts files with QEMU as the server. QEMU opens the file with
+>>> O_APPEND, and pwrite() on such a file ignores the offset on Linux, so
+>>> writeback of a cached page goes to the end of the file instead of where
+>>> the page belongs. With cache=mmap, on a new file:
+>>>
+>>>   write "one\n", fsync, write "two\n", fsync
+>>>
+>>>   expected: one\ntwo\n
+>>>   got:      one\none\ntwo\n
+>>>
+>>> Drop APPEND for O_RDWR too. If the server refuses that open,
+>>> v9fs_file_open() retries with the original flags, same as for O_WRONLY.
+>>>
+>>> Fixes: 4eb3117888a9 ("fs/9p: Rework cache modes and add new options to Documentation")
+>>
+>> Thanks sashiko bot, this fixes are wrong
+>>
+>> So, Dominique, what do you think?
+>>
+>> Is this worth fixing, and does dropping APPEND for O_RDWR too look ok to you?
+>>
+>> If this approach is ok, I will post polished v2
+> 
+> I don't really care about the fixes tag (didn't check but both commits
+> got in around the same time so it'll get picked up with same versions),
+> but the [high] priority comment is correct (I think, from <2 mins
+> looking at it), and the current fix for O_WRONLY was bad wrt direct/sync
+> IO, so please send two commits for v2:
+> - one to only disable O_APPEND if P9L_DIRECT/NOWRITECACHE isn't set (see 
+> v9fs_fid_add_modes()) and
+> - one for O_RDWR (which is indeed something that needs to be fixed, so
+> thank you for the patch!)
 
-  - mode 0x05 (inhibit-charge): writes EC OCMD 0x51 = 0x81,
-    OCMD 0x58 = 0x80, BCCO = 1
-  - mode 0x00 (current HPWMI_CHARGE_MODE_AUTO): writes EC OCMD 0x51 = 0x81,
-    OCMD 0x50 = 0x81, BCCO = 0 (does NOT reset OCMD 0x58)
-  - mode 0x04: writes EC OCMD 0x51 = 0x81, OCMD 0x50 = 0x81,
-    OCMD 0x58 = 0x81, BCCO = 0
+Hi Dominique, Jiaming,
 
-Because mode 0x00 does not clear OCMD 0x58, writing "auto" after
-"inhibit-charge" (0x05) leaves the battery stuck in "Not charging"
-(power_now = 0 uW) on board 8D9F. Mode 0x04 is a strict superset of mode
-0x00 that also clears OCMD 0x58 and cleanly resumes charging without
-reconnecting AC.
+I had a bit of a think and back-and-forth with LLM about this.  I think
+while keeping O_APPEND in O_DIRECT / O_D?SYNC mode is probably the most
+correct in terms of semantics (it also allows multiple clients to all
+append correctly), it does open up the edge case where the same file
+is opened with and without O_DIRECT/O_SYNC at the same time by either the
+same or different processes.  In that case we might end up using the
+O_APPEND fid to writeback our page cache, thus potentially duplicating old
+data.  For example:
 
-Switch HPWMI_CHARGE_MODE_AUTO to 0x04 and add board 8D9F to
-hp_wmi_charge_control_quirks.
+    fd1 = open("file", O_RDWR | O_CREAT | O_APPEND, 0600);
+    write(fd1, "1234", 4);
+    fsync(fd1);
+    write(fd1, "5678", 4);
+    fd2 = open("file", O_RDWR | O_DIRECT | O_APPEND);
+    close(fd1);
+    close(fd2);
+    file becomes: 123412345678
 
-Tested on HP OmniBook X Flip Laptop 14t-fm000 (board 8D9F, BIOS F.20):
-  - GBCO initial read returned 0x00
-  - inhibit-charge (0x05) -> BAT0/status = "Not charging", power_now = 0 uW
-  - auto (0x00) -> remained "Not charging", power_now = 0 uW
-  - auto (0x04) -> cleanly resumed "Charging" (~27 W) without replugging AC
-  - force-discharge (0x02) -> BAT0/status = "Discharging"
+Also, it turns out that when we have cached new pages at the end of a file
+that we haven't sent to the server yet, if another O_DIRECT/O_SYNC +
+O_APPEND FD is opened and a write is done on it, we immediately send out
+that write without flushing any those earlier pages, thus causing the
+server to write our newly appended data to an incorrect offset within the
+file.  This was tested with a kernel that contains the fixes in [1] (which
+is itself correct - without it we have another problem), and with
+cache=mmap.  For example:
 
-Signed-off-by: Alireza Ahani <alirezaahani1386@gmail.com>
----
- drivers/platform/x86/hp/hp-wmi.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+    fd1 = open("file", O_RDWR | O_CREAT | O_SYNC | O_APPEND, 0600);
+    fd2 = open("file", O_RDWR | O_APPEND, 0600);
+    write(fd2, "a" x 4096, 4096);
+    write(fd1, "b", 1);  # we don't end up flushing any pages since offset is at new
+                         # page, meanwhile server writes b to the beginning of file.
+    close(fd2);
+    close(fd1);
+    file becomes: a x 4096 (no b)
 
-diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
-index 111111111111..222222222222 100644
---- a/drivers/platform/x86/hp/hp-wmi.c
-+++ b/drivers/platform/x86/hp/hp-wmi.c
-@@ -593,7 +593,7 @@
-  * GBCO returns literal status values in bits 7:0.
-  */
- #define HPWMI_CHARGE_MODE_MASK			GENMASK(15, 8)
--#define HPWMI_CHARGE_MODE_AUTO			0x00
-+#define HPWMI_CHARGE_MODE_AUTO			0x04
- #define HPWMI_CHARGE_MODE_FORCE_DISCHARGE	0x02
- #define HPWMI_CHARGE_MODE_INHIBIT		0x05
- 
-@@ -715,6 +715,13 @@ static const struct dmi_system_id hp_wmi_charge_control_quirks[] __initconst = {
- 			DMI_MATCH(DMI_BOARD_NAME, "8E3B"),
- 		},
- 	},
-+	{
-+		/* HP OmniBook X Flip 14-fm0xxx */
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
-+			DMI_MATCH(DMI_BOARD_NAME, "8D9F"),
-+		},
-+	},
- 	{}
- };
- #endif
--- 
-2.48.1
+With "netfs: Serialise unbuffered O_APPEND writes" [2], the original
+Sashiko review in which it said:
+
+> netfs_unbuffered_write_iter() only takes a shared inode->i_rwsem via
+> netfs_start_io_direct() and sets the write offset from the local cached
+> i_size in generic_write_checks().
+
+is no longer an issue for a single client (i.e. one VM), and I feel that
+making our fid O_APPEND while we potentially have other FDs that are using
+the page cache introduces too many problems.
+
+It is possible to "properly" keep server-side append semantics tho,
+probably by flushing any new pages before sending our O_APPEND write, and
+also making sure not to use an O_APPEND fid for writing back unrelated,
+previously cached pages.
+
+Hopefully this is useful information, it's of course up to Dominique and
+co.
+
+Best,
+Tingmao
+
+
+[1]: https://lore.kernel.org/all/20261213161520.1603884-3-pc@manguebit.org/
+[2]: https://lore.kernel.org/all/20261213161520.1603884-4-pc@manguebit.org/
