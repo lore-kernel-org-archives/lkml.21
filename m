@@ -1,89 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798172737;
-	b=fV67gI7/qDqRKq8kCAByG1azwxa4rZ4mMZYCxr+HdSdW5mkPlhpaVJ3HGohsgw7NHo5L
-	 Df426utgMu83X450he1oU7vymgp8+nmYKeBajpI2GEGi5kXQ8mCK1B/4svEQuuSV2qjTZ
-	 I/+uQTC7Pls+59GPf5GN55wT4VgZ/GNNwWQOHdY7UdIzOBrx7CqvTx/ng7eaVZhBT0UMT
-	 HQ9gbk3eNp2K6aUIFOvfl3/iVidFNy8FngAaOUjqITrxyJJ5ffJ+JZqHGwrXExWl3uMmL
-	 o0P4dDNQl7+4QizdaoeflCz1lYAErm58VnLrsWZO6H07Kg+Mvo85YP68ysO0WJddV1A==
+	t=1798173099;
+	b=JAX5qUQAlpNacvDX8wKdyceOaibfaxxYqG+uqwrUndqSg6V0OJ/THVuhBGYFkcaizGAf
+	 7e9b7liZO4rf9IN5v8JHl0Mk3+jfHutpnzog8nvu9m0nZyo3evKU7TDcWbA7VXFd3dPOQ
+	 umhmqci5VKu23VGhLOiKbBEt3gIndJLooxPZUGOrgwxnJeux12nN20mXDVqCkFUno4/Vv
+	 am9BCBvQE5y8UL1PiZ3Nh54gJIKnwAu1YxtRtgIUAQNq1GDX6rSm/fpo9jzAmuq0NaGhr
+	 Y1oHchgh5PGjwW/qWWDmQSroVG1KHji4OrJK8MYE64DTniajhHyijTivXulfUWNFXZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798172737;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=5oG3K8f5wbVsfrT4O8HHFpw94DsPFPN8wc0KQnvTNPM=;
-	b=kXJxbBwTNA1UsQNmAjneqaDz3NAqjI7BAdx71EoRMQlX9jMJ+751SrPaeDl8ghS7nf2i
-	 acXuaUG5VF8UnKmO7Ey04w0C3YPvsNVIRi9fo4AC2phLIYOFgeTq8bxi8O/Kte+KBjWZj
-	 s2VmOaNsdm1EY8V/L766mXBTcJEnt6q5L9ANTa8vKdZi8vHWGN+bkxni21XqxGqThQgk6
-	 v5aqxcHrPCsMHNS/V4TK8mkZw+7uqzAQE6wBhXrteru/KRzW31RCw3vn5CDICgi9p2SoI
-	 Lro2j43iyWpKwAvPNrAq8YMEx5D8wpK/t5FuEmVymBiZjUt9dbDnhs8Oyk4Fja56GKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798173099;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=YOi0v3Ok2d5naFzLf0H7hgUSi+ZT56d0qMcqWgrR7Bk=;
+	b=2DGhk4JW+ZYt4SkfuGoQkAOYRcmWm66ab4cKsG5AIvEBj8dr5XpYfyB+isrGN+qzEluq
+	 yczS/wuABNZYI68jgGIXc+WyZ2CkVEWZklpJi3J3hlWpH/e6lKdYKeq0d8h48l8RCXHTG
+	 2xGrRbtODFM081JtOER4axAx6guygP+40bTGG+V7JHxu/vmsZEdmCHU84lLb2W4HaFMe+
+	 +TgXilMb/iR8XVoE8LNSmZZLzcndEQOniRZ4zlGK+rJ/q7uGEhQbLFJch+1I9tOuM2VZp
+	 m3sa1jqwimEs74YaTZuBcj9B8YDmSe1kWTW3DJAk42ujRfxk+RoqblpD8FHsBH0e42A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=lU87mJMm;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BmVO5P/l";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 750CF606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 04:25:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 750CF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B0D0606A31A;
+	Fri, 25 Dec 2026 04:31:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=lU87mJMm
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4f1506ad89cso470216f8f.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 20:25:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798172735; x=1798777535; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5oG3K8f5wbVsfrT4O8HHFpw94DsPFPN8wc0KQnvTNPM=;
-        b=lU87mJMmU1emUeIBAFVfKRbDLzEAm/hWif6Vpt3g+RDlnV7J3Ts8l2x4ZZQMLVJ4Hs
-         AaA5LYxfUJUG0Baxd/V17/nxq3PB4NY13w0dUUIhyl5UYmeAm7Hc5gB9VriF9GicTTvu
-         C8ufBDUcgIvZPXPod415UJ7gmC2TWTORYf7ajV2l/BTHyQjGD1TQDqloittHzdoN9J3s
-         zOzPGyQOfk4Kcx++rcX62F1rkXUdKfzf8tcyeO8QlQf6RsYFsZqnNQ3+NgrMTTdOT2Ap
-         yhEooN+mI3xbyR1PtkqqYo+oV1PiEZ0iBefD1hxsAmL8ca4hdzF1TeRuq7xIp/VbcCtk
-         ypDw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798172735; x=1798777535;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5oG3K8f5wbVsfrT4O8HHFpw94DsPFPN8wc0KQnvTNPM=;
-        b=cqYeGlhhsPk6C2LXZUtfZdjzMW4do9OrKbnNlZZ2rk3BJVMRmfitU2Cp3VF/5BvswR
-         4noHKecqEPNlBMJDUmplH/LyejHxJTNbIwxOkkODoNO58rRN7+dpt4z7jWePFYd5d5Rs
-         /lZDOtt0JPuod61Rd5zKqgYQjG8Qlm4Eu25cgITesU9Hh1IC6PlUFmx+MvIG7QiHBQ/n
-         RrQYvLS7DDMNWMOMLyygOAukQ3/LnckAvkiHHkuLm//uzAkMMBABW5VvV4+ex7TFcxjo
-         FQg7oxH/XQeVWcU5grR+F0reuDY/VQ40yx5PffeQOh6OBm1EdSpgDT1rFwh5Tx9zoF37
-         udZA==
-X-Forwarded-Encrypted: i=1; AL+hErGGqh8MX8STeH/cGW6SpjWOA5QD1biIt5EvDWo3afAtd6aKA35GX/AuDPss+3QHVEdbqo4YwV04yWN5F5o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGO1UTgFcI4KUN4GaZvows1soIFpubVMOLuQ1zeUGWaWduP4ll5
-	bpDZLxNgItgK0YGPQtNYF6pl8pR5O27r2wlvn4UkR+Jxa5BNSpBzK5ZD2yZ9GtUbPWY=
-X-Gm-Gg: AZFdTZfoEB1Tb3nYLeF4cKpUhQargdDocJ8mIzZqBu+B4cNZVzok0jXUOIJdJ12Es3P
-	LxqogLzT/gbJCivViPstkrhUmk1TDFKWc3c0siH0h0Xr3Y9tiMKmC0K11hmTibxvlpiTd6esBbT
-	Mdr6+xZjwIP5sXsqrP1qiGWck7qP249HkbYNcrJqT14zEFy46sU22fbMvCB+Y6DGoyh5uGAKvR4
-	Xq0pG1sg+uEtXGnf6Wa8gvAlqDq0yLqxZsopL7FyTI1SEv1mf3V1qAsruySsnERltUYZ6u0MuRP
-	ycn1fFjC1jFZ3PAg6OxDjJ2oQVMENrJXMDFv6jymSWUrAl+1zlVIsxrrjJMRKlxuLDpXxuEuQVK
-	c3yR9kDR/+GUSmTHvH8NNiaqqd33+wgLsdligQXEayjAlCOH4ENwd0sZCCCWCO6IGzgJ44omsB9
-	FHlcuglvMusREK6xWK9aLkNKumFsCN9qiHm68vPfunHxEcdbUVttig6ig39kjG4Fvay9pDVhETh
-	k4IaJ3+qw2X6udWFC4NGK+9nRjj7HgP2T70wghZQgOe++ht1+rY1Za6s/r3ap4xdEXbiBBEfuon
-	5DY4549zhzO14LxhTmKFnysnQnH+9pKq1wKWvzrHNuEZvSNWKfUeEGUOqrHuMv0c3b4M/zK4Weu
-	ZiO4ldKrn+2ewkuYmfF03rLdHX8Wtk8zw
-X-Received: by 2002:a05:600c:3b9e:b0:4bd:d203:9e33 with SMTP id 5b1f17b1804b1-4bdd2039fbcmr176241525e9.32.1798172734709;
-        Thu, 24 Dec 2026 20:25:34 -0800 (PST)
-Received: from [192.168.1.5] ([112.22.227.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f752673088sm93407245ad.8.2026.12.24.20.25.31
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 24 Dec 2026 20:25:33 -0800 (PST)
-Message-ID: <9337ec69-6dea-41c1-9a0d-13749c3e3c77@clyso.com>
-Date: Fri, 25 Dec 2026 05:25:09 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BmVO5P/l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67E611F000DA;
+	Fri, 25 Dec 2026 04:31:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798173099;
+	bh=YOi0v3Ok2d5naFzLf0H7hgUSi+ZT56d0qMcqWgrR7Bk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=BmVO5P/lbny4ZBcgRwwjpL9r3EURu8hDw/NctRRwiKfatCPLjR9dia6+d3UnL0jEp
+	 x3+PNQnY5ZXPqBhaud/eqYDJckResufPHTx/Ga8dVuJHiXtNWxnkLz/hwuDok3aNko
+	 lCn1LBv/7LM/3qrcytkOAPwQpVvNz03VfHzuuy6ZYp6mQ9Yt1BmqZb9rLi4YpmkdHR
+	 8ifouTJ2v8c++EPykPI2p+BH5jy9zHH0S+P4CwZkfHQaNkra4398A4G+OvvihOiLV1
+	 RLihmdHQgUMFyU2UIXX0YL971U1fk5j7vSP5oSqMhzc5u98XKlGNarrnvKZPVHFXdO
+	 yFQbui7nkhEYA==
+Subject: Re: [PATCH v4 01/10] can: rockchip_canfd: Initialise timestamp
+ delayed work once in probe
+From: netdev-bot+sashiko@kernel.org
+To: lee@kernel.org
+Cc: mkl@pengutronix.de, mailhol@kernel.org, pengpeng@iscas.ac.cn,
+ haas@ems-wuensche.com, davem@davemloft.net, wg@grandegger.com,
+ linux-can@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, kuba@kernel.org
+Date: Fri, 25 Dec 2026 04:31:37 +0000
+Message-ID: <179817309792.3130.16323609884123166176@kernel.org>
+In-Reply-To: <20261223143500.2034586-2-lee@kernel.org>
+References: <20261223143500.2034586-2-lee@kernel.org>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,166 +64,373 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] ceph: refresh stale truncate_seq during writeback
- after concurrent truncate
-To: Daolong Zhang <dlzhangak@isoftstone.com>,
- Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
- Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: Peng Yong <ppyy@pubyun.com>, ceph-devel@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <1798162363.6B2DC7B9.001.4jwSsP1wgTz3CNs@fangwg01>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <1798162363.6B2DC7B9.001.4jwSsP1wgTz3CNs@fangwg01>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-Hi Daolong,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Thanks for the v2. It fixes the case in the changelog, but refreshing in
-place causes two new data corruptions, one with snapshots and one with a
-truncate from another client.
+Critical: 0 (1) · High: 1 (2) · Medium: 0 (4) · Low: 0 (2)
 
-I tested on current testing (44e42d117715) with a KASAN + lockdep kernel
-and two mounts, using a test hook that pauses a writeback pass between
-two requests. With a pass paused, a shrinking truncate and an append, the
-base lost 2018 of the appended pages; with v2 the file is right.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
- > +	if (ceph_wbc->head_snapc &&
- > +	    unlikely(READ_ONCE(ci->i_truncate_seq) != 
-ceph_wbc->truncate_seq)) {
+- [High] The fix is incomplete.
 
-1) head_snapc is only set when the pass starts. If a snapshot is taken
-after that, the folios of this pass belong to the cap_snap, but
-head_snapc is still true and pgsnapc still matches:
+Pre-existing issues:
+- [Critical] This problem wasn't introduced by this patch, but
+  rkcanfd_stop() cancels the timestamp work before it cancels the CAN…
+- [High] This problem wasn't introduced by this patch, but rkcanfd_open()
+  leaves NAPI enabled when request_irq() fails.
+- [High] This problem wasn't introduced by this patch, but
+  rkcanfd_start_xmit() can run while a bus-off restart resets the…
+- [Medium] This problem wasn't introduced by this patch, but driver
+  removal can leave the controller clocks enabled.
+- [Medium] This problem wasn't introduced by this patch, but priv->tc is
+  shared between rkcanfd_timestamp_work() (process context) and…
+- [Medium] This problem wasn't introduced by this patch, but other MMIO
+  readers are also not excluded from the reset pulse in…
+- [Medium] This problem wasn't introduced by this patch, but a manual
+  restart can start before the bus-off interrupt has finished its stop…
+- [Low] This problem wasn't introduced by this patch, but the comment in
+  rkcanfd_timestamp_init() (rockchip_canfd-timestamp.c:54-60) does not…
+- [Low] This problem wasn't introduced by this patch, but the
+  netdev_dbg() in rkcanfd_timestamp_init() (rockchip_canfd-…
 
-   write 4M, fsync, dirty the first page again
-   writeback pass starts (snapc S, seq N)
-   mkdir .snap/s1		cap_snap takes over S, with seq N
-   truncate to 64K		i_truncate_seq = N+1
-   pass goes on			refreshes to N+1/64K, writes with snapc S
+--
 
-The OSD sees the newer truncate_seq and truncates the object to 64K, and
-as S is older than s1 it does not clone the object first. The snapshot
-then loses the bytes from 64K to 4M, which were already fsynced. The base
-sends seq N here and keeps them.
+can: rockchip_canfd: Initialise timestamp delayed work once in probe
 
-It does not need the hook. With 64M files, a snapshot and a truncate
-during background writeback, synced data was missing from the snapshot
-in 24 of 44 rounds with v2, and in 0 of 22 on the base.
+This patch moves INIT_DELAYED_WORK() for priv->timestamp out of
+rkcanfd_timestamp_init() and into a new rkcanfd_timestamp_setup() helper
+called once from probe. It also drains the timestamp work synchronously at
+the start of rkcanfd_chip_start(), before the controller reset is asserted.
 
- > +		spin_lock(&ci->i_ceph_lock);
- > +		ceph_wbc->truncate_seq = ci->i_truncate_seq;
- > +		ceph_wbc->truncate_size = ci->i_truncate_size;
- > +		if (!ceph_wbc->size_stable)
- > +			ceph_wbc->i_size = i_size_read(inode);
- > +		spin_unlock(&ci->i_ceph_lock);
+Closes: https://sashiko.dev/#/bug/linux-57c7805f-a469-4fa0-8995-b51e7fafde50
 
-2) When another client truncates, the MDS lets this client keep Fb, so
-there can be dirty folios from before the truncate until
-__ceph_do_pending_vmtruncate() has run. If the other client then makes
-the file longer again, i_size covers them, and they are now written with
-the new seq, so the OSD keeps them:
+> diff --git a/drivers/net/can/rockchip/rockchip_canfd-core.c b/drivers/net/can/rockchip/rockchip_canfd-core.c
+> index 37c1c22c40c9f..cfe635d36e22e 100644
+> --- a/drivers/net/can/rockchip/rockchip_canfd-core.c
+> +++ b/drivers/net/can/rockchip/rockchip_canfd-core.c
+> @@ -264,6 +264,7 @@ static void rkcanfd_chip_start(struct rkcanfd_priv *priv)
+>  {
+>  	u32 reg;
+>  
+> +	rkcanfd_timestamp_stop_sync(priv);
+>  	rkcanfd_chip_set_reset_mode(priv);
 
-   client A                              client B
-   12M dirty, writeback pass running
-                                         truncate to 9M
-                                         truncate to 12M
-   pass goes on, truncate still pending
+[Severity: High]
+Can the timestamp register still be read while the core and APB resets are
+asserted, at bus-off entry rather than at restart?
 
-The range from 9M to 12M must read as zeros, but with v2 the old 3M came
-back, and they are still there after fsync. The base sends the old seq
-and the file is right. I needed the hook for this one. It happens both
-with a WB_SYNC_NONE pass and with the pass in ceph_inode_work(), where
-the truncate can only run after the writeback.
+The bus-off path in rockchip_canfd-core.c is unchanged and pulses the same
+reset without waiting for a running rkcanfd_timestamp_work():
 
-So while i_truncate_pending is set, the old seq is the right one for the
-head. When the refresh is needed, I think it is better to pick the
-context again with get_oldest_context(), as a new pass does. On top of
-your v2:
+rkcanfd_irq()
+  rkcanfd_handle_state_error_int()
+    rkcanfd_chip_stop()
+      rkcanfd_timestamp_stop()
+        cancel_delayed_work()           <- does not wait
+      __rkcanfd_chip_stop()
+        rkcanfd_chip_set_reset_mode()
+          reset_control_assert(priv->reset);
+          udelay(2);
+          reset_control_deassert(priv->reset);
 
-diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
-index 4394875ee901..31001e0315cf 100644
---- a/fs/ceph/addr.c
-+++ b/fs/ceph/addr.c
-@@ -924,6 +924,7 @@ struct ceph_writeback_ctl
-  	bool size_stable;
+If the work is already executing on another CPU, its read can land inside
+that window:
 
-  	bool head_snapc;
-+	bool stale;
-  	struct ceph_snap_context *snapc;
-  	struct ceph_snap_context *last_snapc;
+rkcanfd_timestamp_work()
+  timecounter_read(&priv->tc)
+    rkcanfd_timestamp_read()
+      rkcanfd_get_timestamp()           <- reads RKCANFD_REG_TIMESTAMP
 
-@@ -1428,6 +1429,7 @@ void ceph_init_writeback_ctl(struct address_space 
-*mapping,
-  	ceph_wbc->locked_pages = 0;
+The new rkcanfd_timestamp_stop_sync() only runs later, in
+rkcanfd_chip_start(), so it covers the second reset pulse but not this first
+one.
 
-  	ceph_wbc->done = false;
-+	ceph_wbc->stale = false;
-  	ceph_wbc->should_loop = false;
-  	ceph_wbc->range_whole = false;
+A synchronous cancel can't be used in hardirq context. Would this site need
+something different, such as deferring the reset to process context or
+serialising the timestamp read against the reset?
 
-@@ -1553,15 +1555,24 @@ int ceph_check_folio_before_write(struct 
-address_space *mapping,
+[Severity: Critical]
+This is a pre-existing issue, but can the timestamp work be left armed after
+rkcanfd_stop()?
 
-  	if (ceph_wbc->head_snapc &&
-  	    unlikely(READ_ONCE(ci->i_truncate_seq) != ceph_wbc->truncate_seq)) {
--		if (ceph_wbc->locked_pages)
--			return -EAGAIN;
-+		bool stale;
+rkcanfd_stop() in rockchip_canfd-core.c drains the timestamp work before
+close_candev() cancels the restart work that can re-arm it:
 
-+		/*
-+		 * While the page cache truncate is pending, what is dirty is
-+		 * from before the truncate and has to keep the old seq, unless
-+		 * a snapshot took these folios over.
-+		 */
-  		spin_lock(&ci->i_ceph_lock);
--		ceph_wbc->truncate_seq = ci->i_truncate_seq;
--		ceph_wbc->truncate_size = ci->i_truncate_size;
--		if (!ceph_wbc->size_stable)
--			ceph_wbc->i_size = i_size_read(inode);
-+		stale = !ci->i_truncate_pending ||
-+			ceph_wbc->snapc != ci->i_head_snapc;
-  		spin_unlock(&ci->i_ceph_lock);
-+		if (stale) {
-+			if (!ceph_wbc->locked_pages) {
-+				ceph_wbc->index = folio->index;
-+				ceph_wbc->stale = true;
-+			}
-+			return -EAGAIN;
-+		}
-  	}
+	rkcanfd_chip_stop_sync(priv, CAN_STATE_STOPPED);
+	close_candev(ndev);
 
-  	if (folio_pos(folio) >= ceph_wbc->i_size) {
-@@ -2198,6 +2209,13 @@ static int ceph_writepages_start(struct 
-address_space *mapping,
-  		ceph_process_folio_batch(mapping, wbc, &ceph_wbc);
-  		ceph_shift_unused_folios_left(&ceph_wbc.fbatch);
+	pm_runtime_put(ndev->dev.parent);
 
-+		if (ceph_wbc.stale) {
-+			/* pick the context again, as a new pass would */
-+			ceph_wbc.stale = false;
-+			folio_batch_release(&ceph_wbc.fbatch);
-+			goto retry;
-+		}
-+
-  		/* did we get anything? */
-  		if (!ceph_wbc.locked_pages)
-  			goto release_folios;
+With a non-zero restart-ms and a preceding bus-off, this looks possible:
 
-This passes all of the tests above, including the case in the changelog,
-and the snapshot test without the hook (0 of 22 rounds). No pass hangs or
-spins when the truncate is held for 5s.
+CPU0                                  CPU1
+rkcanfd_stop()
+  rkcanfd_chip_stop_sync()
+    cancel_delayed_work_sync(
+        &priv->timestamp)
+                                      can_restart_work()
+                                        can_restart()
+                                          rkcanfd_set_mode()
+                                            rkcanfd_chip_start()
+                                              rkcanfd_timestamp_start()
+                                                schedule_delayed_work()
+  close_candev()
+    cancel_delayed_work_sync(
+        &priv->restart_work)
 
-It also fixes another loss that the base and v2 both have: with 12M
-written, a pass running, then a snapshot and a truncate to 2M, the dirty
-folios beyond 2M are dropped, and the last 8M of the file are missing
-from the snapshot. Please mention that in the changelog.
+Nothing cancels priv->timestamp after that point.
 
-The patch has no Fixes tag. I think it should be
+After an interface down, the work would then read registers with the clocks
+disabled by rkcanfd_runtime_suspend(). After driver unbind,
+rkcanfd_remove()->free_candev() would free the private area that still
+contains the armed timer and work item, giving a use-after-free.
 
-Fixes: fc2744aa12da ("ceph: fix race between page writeback and truncate")
+The rkcanfd_timestamp_stop_sync() added here doesn't seem to help, because
+the re-arm in rkcanfd_timestamp_start() happens after it.
 
-Thanks,
-Xiubo
+[Severity: High]
+This isn't a bug introduced by this patch, but can rkcanfd_start_xmit() run
+while a bus-off restart is resetting the controller and the TX state?
+
+The driver does not stop its TX queue on bus-off, and can_restart() in
+drivers/net/can/dev/dev.c turns the carrier on before restarting the chip:
+
+	netif_carrier_on(dev);
+	err = priv->do_set_mode(dev, CAN_MODE_START);
+
+rkcanfd_chip_start()->rkcanfd_chip_fifo_setup() then clears the TX state
+without the TX lock:
+
+	WRITE_ONCE(priv->tx_head, 0);
+	WRITE_ONCE(priv->tx_tail, 0);
+	netdev_reset_queue(priv->ndev);
+
+If rkcanfd_start_xmit() fills an echo skb slot after can_flush_echo_skb() but
+before this reset, the frame is lost while the slot stays occupied.
+
+When that slot is used again, can_put_echo_skb() fails but tx_head still
+advances. rkcanfd_rxstx_filter() then compares received frames against the
+stale skb, so tx_tail stops moving. Would TX then stay stalled until the
+interface is brought down and up?
+
+In a tighter interleaving, netdev_sent_queue() runs before
+netdev_reset_queue(), while the tx_head increment and the TX command land
+after the restart. Could the later completion then hit this check in
+dql_completed()?
+
+	BUG_ON(count > num_queued - dql->num_completed);
+
+The cancel_delayed_work_sync() added by this patch can sleep after the
+carrier is turned on, so it lengthens this window when the timestamp work is
+running.
+
+[Severity: Medium]
+This is a pre-existing issue, but are other register readers excluded from
+the reset pulse in rkcanfd_chip_set_reset_mode()?
+
+rkcanfd_get_berr_counter() in rockchip_canfd-core.c, reached from a netlink
+link dump, only takes a runtime PM reference before
+rkcanfd_get_berr_counter_corrected() does:
+
+	bec->rxerr = rkcanfd_read(priv, RKCANFD_REG_RXERRORCNT);
+	bec->txerr = rkcanfd_read(priv, RKCANFD_REG_TXERRORCNT);
+
+That reference keeps the clocks on, but it doesn't exclude the bus-off
+interrupt or can_restart_work() on another CPU from asserting the reset at
+the same time.
+
+Can this report invalid error counters, and also save non-zero ones in
+priv->bec for later reuse?
+
+rkcanfd_irq() is registered with IRQF_SHARED and reads RKCANFD_REG_INT
+unconditionally. On a board where the interrupt line really is shared, could
+it also read that register during the restart-time reset?
+
+[Severity: Medium]
+This is a pre-existing issue, but can a manual restart enter
+rkcanfd_chip_start() before the bus-off interrupt has finished its stop
+sequence?
+
+In rkcanfd_handle_state_error_int() in rockchip_canfd-core.c, the bus-off
+state is published first:
+
+	can_change_state(ndev, cf, tx_state, rx_state);
+
+	if (new_state == CAN_STATE_BUS_OFF) {
+		rkcanfd_chip_stop(priv, CAN_STATE_BUS_OFF);
+		can_bus_off(ndev);
+	}
+
+With restart-ms set to 0, can_restart_now() on another CPU accepts the
+restart based on that state. It only synchronises with restart_work, not with
+the running interrupt handler:
+
+CPU0 (interrupt)                      CPU1 (manual restart)
+can_change_state()
+rkcanfd_chip_stop()
+                                      can_restart_now()
+                                        can_restart()
+                                          netif_carrier_on()
+                                          rkcanfd_chip_start()
+can_bus_off()
+  netif_carrier_off()
+
+Would this leave the interface in the error-active state with the carrier
+off, and further manual restarts failing with -EBUSY?
+
+If CPU1 gets to rkcanfd_chip_start() before CPU0 is done with
+rkcanfd_chip_stop(), can the interrupt also cancel the newly scheduled
+timestamp work and reset the restarted chip?
+
+>  
+>  	/* Receiving Filter: accept all */
+> @@ -929,6 +930,8 @@ static int rkcanfd_probe(struct platform_device *pdev)
+>  			priv->can.ctrlmode_supported |= CAN_CTRLMODE_FD;
+>  	}
+>  
+> +	rkcanfd_timestamp_setup(priv);
+> +
+>  	err = can_rx_offload_add_manual(ndev, &priv->offload,
+>  					RKCANFD_NAPI_WEIGHT);
+>  	if (err)
+
+[Severity: High]
+This isn't a bug introduced by this patch, but does rkcanfd_open() leave the
+NAPI instance of this RX offload enabled when request_irq() fails?
+
+In rkcanfd_open() in rockchip_canfd-core.c:
+
+	can_rx_offload_enable(&priv->offload);
+
+	err = request_irq(ndev->irq, rkcanfd_irq, IRQF_SHARED, ndev->name, priv);
+	if (err)
+		goto out_rkcanfd_chip_stop;
+	...
+out_rkcanfd_chip_stop:
+	rkcanfd_chip_stop_sync(priv, CAN_STATE_STOPPED);
+	pm_runtime_put(ndev->dev.parent);
+out_close_candev:
+	close_candev(ndev);
+	return err;
+
+The error path has no can_rx_offload_disable(), while rkcanfd_stop() does
+call it.
+
+On the next attempt to bring the interface up, would
+can_rx_offload_enable()->napi_enable() then hit this check in
+napi_enable_locked()?
+
+	BUG_ON(!test_bit(NAPI_STATE_SCHED, &val));
+
+[Severity: Medium]
+This is a pre-existing issue, but can driver removal leave the controller
+clocks enabled when the interface is up at unbind?
+
+rkcanfd_stop() in rockchip_canfd-core.c drops the last runtime PM reference
+asynchronously, and rkcanfd_unregister() then disables runtime PM:
+
+rkcanfd_remove()
+  rkcanfd_unregister()
+    unregister_candev()
+      rkcanfd_stop()
+        pm_runtime_put()                <- queues an async idle request
+    pm_runtime_disable()
+      __pm_runtime_barrier()            <- cancels a pending request
+
+If the idle request is still pending at that point, it is cancelled rather
+than completed. rkcanfd_runtime_suspend() would then not run, and
+clk_bulk_disable_unprepare() would be skipped.
+
+Should rkcanfd_stop() use pm_runtime_put_sync() instead?
+
+> diff --git a/drivers/net/can/rockchip/rockchip_canfd-timestamp.c b/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
+> index 72774cd2f94b7..2be030f857ffe 100644
+> --- a/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
+> +++ b/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
+> @@ -37,6 +37,11 @@ static void rkcanfd_timestamp_work(struct work_struct *work)
+>  	schedule_delayed_work(&priv->timestamp, priv->work_delay_jiffies);
+>  }
+
+[Severity: Medium]
+This is a pre-existing issue, but is priv->tc protected between
+rkcanfd_timestamp_work() and rkcanfd_skb_set_timestamp() in
+rockchip_canfd-timestamp.c?
+
+The work calls timecounter_read() in process context, which updates the
+timecounter in separate stores:
+
+timecounter_read()
+  timecounter_read_delta()
+    tc->cycle_last = cycle_now;
+  ...
+  tc->nsec = nsec;
+
+rkcanfd_skb_set_timestamp() reads both fields from hardirq context through
+timecounter_cyc2time(), and neither side takes a lock or uses a sequence
+counter.
+
+If an RX, TX-done or error interrupt arrives between the two stores, can it
+combine the new cycle_last with the old nsec? The skb hardware timestamp
+would then be too old by up to one full work interval.
+
+>  
+> +void rkcanfd_timestamp_setup(struct rkcanfd_priv *priv)
+> +{
+> +	INIT_DELAYED_WORK(&priv->timestamp, rkcanfd_timestamp_work);
+> +}
+> +
+>  void rkcanfd_timestamp_init(struct rkcanfd_priv *priv)
+>  {
+>  	const struct can_bittiming *dbt = &priv->can.fd.data_bittiming;
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but the comment in
+rkcanfd_timestamp_init() in rockchip_canfd-timestamp.c doesn't seem to match
+the code below it:
+
+	/* At the standard clock rate of 300Mhz on the rk3658, the 32
+	...
+	 * Divide it down to a reasonable rate, at least twice the bit
+	 * rate.
+	 */
+	bitrate = max(bt->bitrate, dbt->bitrate);
+	div = min(DIV_ROUND_UP(priv->can.clock.freq, bitrate * 2),
+
+Since the divider is rounded up, isn't the resulting rate at most twice the
+bit rate whenever the prescaler clamp doesn't apply? With a 300 MHz clock and
+an 8 Mbit/s data bitrate, div is 19 and the rate is about 15.79 MHz, below
+16 MHz.
+
+The comment also says rk3658, while rkcanfd_of_match[] only lists rk3568 and
+rk3588 variants.
+
+> @@ -73,7 +78,6 @@ void rkcanfd_timestamp_init(struct rkcanfd_priv *priv)
+>  	max_cycles = min(max_cycles, cc->mask);
+>  	work_delay_ns = clocksource_cyc2ns(max_cycles, cc->mult, cc->shift);
+>  	priv->work_delay_jiffies = div_u64(work_delay_ns, 3u * NSEC_PER_SEC / HZ);
+> -	INIT_DELAYED_WORK(&priv->timestamp, rkcanfd_timestamp_work);
+>  
+>  	netdev_dbg(priv->ndev, "clock=%lu.%02luMHz bitrate=%lu.%02luMBit/s div=%u rate=%lu.%02luMHz mult=%u shift=%u delay=%lus\n",
+>  		   priv->can.clock.freq / MEGA,
+
+[Severity: Low]
+This is a pre-existing issue, but does this netdev_dbg() in
+rkcanfd_timestamp_init() print the wrong bitrate fraction?
+
+The format uses %02lu, which needs hundredths, but the argument gives tenths:
+
+		   bitrate / MEGA,
+		   bitrate % MEGA / KILO / 100,
+
+A 500 kbit/s bitrate would be logged as 0.05MBit/s instead of 0.50MBit/s. The
+clock and rate arguments in the same call divide by 10.
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223143500.2034586-1-lee%40kernel.org
