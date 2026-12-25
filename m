@@ -1,45 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798188928;
-	b=pvwnn2V1EkV9Ad5h6P/gTallZ/EXMGJou7OV9FS4t0pLNGt+Gv28cExi6rj8FjF0KaYr
-	 KDkJxRijM3ev18G3znCrr7PTQy4rjNqU1Tf9JHRIza0fLoRoe9NUH1fnuYA6gpDMDLYgd
-	 lkTOZa2ICuHQ55WkkIta5pCKYk4YW/+GEXpyOci3pbUDAxSRa/tXuUOYcX+VDSqfsbRFX
-	 3VGohYaej0u4VJ0Z91MHbOp2E2qvH5UWm2+H1x76Jf83iIoJnt8fYK+o9vRgKvd6IN/wI
-	 6+DZwgbbC6QFvWlCwLtdAiTZRP98e6D7NajEw3+SEOmFJr1cREZJalLJeaBHJrz5CPQ==
+	t=1798189084;
+	b=DRN8rPaK97UqKZan26y7yKUzmlMSa5EB0KVhII73TZ0mm17vOVOG5rw2rwtsWS227L/I
+	 H4j05Y8/foYnYx8nyCsguVWtxcCdiJu88v4DqkOplSRQnuyUsMMnIJxACkkX2BTST1CvY
+	 HL9hzk2QKyJYSLNiaQ5oUC1Q9Z2vY5Xp2puxk6HlTKoW+bes8EErqYsw3VdDeJDbSwPe8
+	 SXtbc1lZBuM8ey9ZBWKemOejUOCs30p7+3ePlncCGCYXR237dBXW7sNHLF+zOhYBBLBBx
+	 NFKnTWO+yphQDP539UIItM3gcTZX5yhVX1V+dpKgaf2UH41JaJCyODZbzjwE/GF2Mew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798188928;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=GR2XLc9/hoTw0u1e4hIEMI5641D6RaaFfe0FPoHqzkY=;
-	b=0DPBK9yg8tMe4/pgadDZJGQtWF+5tHwBEMUhvrUEo71MZevUo4Gd2AAPjVoZKTi1AtJ0
-	 hDwhstTYyHQFl+1taa7hPH/N5ziFLdQp2MFKXdhTnn8BsdcdMwAp6kFgANTlX0Hl+tuwk
-	 sHRfk8qjDCRkPRbCJZZGlSA6cJZQBT1/tyPJVbpo4OThmZd8Fi9WW9+ahaSE4RHtJSSeA
-	 sxDAuIg+tUtx9xyc6zU5BqNLM77pKSIzJ94xxGBJNfd/RRSnB0jH2ddzqlg9VF+HMJUeo
-	 2tDLLJKE869scMU3rN9hSJ/P7kTtdxlqpzvx1XCAARtF7AJ5ck9qK8qsP8N4WmDpBaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798189084;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=cRNOLR1ptZmjCyM+uk25i6DhNv5FfE7XiOEmmzZ+BJ4=;
+	b=S5q0TR/4+7g/gtS2eU0rU5SrtCIMqbxkEbmjY66pCBNUtdstAW7MYILmDeAPJhaAnZVI
+	 mGFL9ggplrQPJRWZUku1HWBgO691dX6w6+SKb6uHrGCNfnNB/XqCfSly5ZCQ/J03m+LYI
+	 2zN9ZdR2E10KI2Uxr/t2AyqXy8dKGUkDcm3TLdtK8kSKw+v/4kMSm7SY1+Xl38N45RyVB
+	 bcuNI/KmmdyD6klT5cUCo46xlF2RJxXcrsbDtxmXmVjFl/cSO8BIYFcgmzfQOI7GDQ8f8
+	 9wcAskRbhEFCyo7OXRcFF3FBurhaPvtapgHElTIVJKfo9eN0cF2ktufRHcEzSaxJAog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ObpoEyvy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M3V6fbxV;
+	arc=none smtp.remote-ip=209.85.215.174
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2074606A31A;
-	Fri, 25 Dec 2026 08:55:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD5E7606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 08:58:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD5E7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ObpoEyvy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A30E1F000DA;
-	Fri, 25 Dec 2026 08:55:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798188928;
-	bh=GR2XLc9/hoTw0u1e4hIEMI5641D6RaaFfe0FPoHqzkY=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=ObpoEyvyEm6VRPEupajHulD8QWtt/xUCjYgjJQNkyWYt0tetPNYFKPrDulqKr96tN
-	 IUCg3JH8h5IgoprIccQWHrUd67Ba1l4uowXFp4JwlkRGhXDEOEWrOoTlqtdNwD7DEl
-	 2l493rw45RbcfPy5WIh8N9uzTkrzHNoE9oBEAuM+WIa9BSdhneGqZ5U7CrjeUnoo7m
-	 l2jguLYrh4JIReW71bI+LVWM09tLaOn4e6YsqC5E9/CzfjyPwFaaaQzr0exjC7m3ry
-	 iZp57CfGSU1mixw3QCTTfoM/ITp8uMfCNy51Ly5cTxsjyPCYBTAJIstF2JsN3KxGWb
-	 /YI/Q8bJX3z/g==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M3V6fbxV
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ce3f051738eso2086734a12.2
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 00:58:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798189083; x=1798793883; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cRNOLR1ptZmjCyM+uk25i6DhNv5FfE7XiOEmmzZ+BJ4=;
+        b=M3V6fbxVvpj6TVRwnGNAjZDrJKDRBTnOeBnw8A3Icmx3jVJSYOcgW5gY/HPpz6602Q
+         FYnoTJSEzXaGFuPX24MKhi0DE9qWMtNSJz96H+tErG5OUHZu2dbP7DDOrZ5/bE6zdfoN
+         7yRa1hSgrhmbJi+bDvgfht0YB/igOvW4xObLwit0l1qXAXPbKFnTfzhnSaAoomNESKRr
+         7IHe7mvzT7ESDJbFsk+2VSYlbkl4RhmbqOjDSwEq5qeRk5YR/ZznChuQwjCFqgC2Hi/F
+         WzfS0p1yUO2GWdxxebDZqDmUZcxri+9zznsUBkeGHLXwUILvKzjwg+B66NewAXIuB8oG
+         MdUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798189083; x=1798793883;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cRNOLR1ptZmjCyM+uk25i6DhNv5FfE7XiOEmmzZ+BJ4=;
+        b=ANMygl53/Mja/ymyIofq+E4unT2w25flpHEjnyjDaReOEDK77NPjYepGQ6PEVsowV7
+         SJDkoIYtMq1JO1o3dfpDfyGOUd7s+/vxdjSOvdwbYX7BwQ4md8tDQDg3ao1St6vhkt7j
+         OzN/TJuN2eDt8u3I+iiBamKzl3YjgY1mDEIIzbOrRhYLjjto5jiKjyaBWMY74b0tI7JH
+         YeK+t6TJ9ks3WiioTJvhuqtbXj0kcL1KMGMcqU3VR8vLNamDBL9pp/2pijcg+3dj1xfg
+         ttkuSTSwAkWM4weO1CD2lTo0fMSyWff4pfs8w35q6Zpxr4Y/arZAAT6LEST6ps2ccYKm
+         A8tw==
+X-Forwarded-Encrypted: i=1; AL+hErGfXxKmgolPFioEVkhFKG+cfWn8I1GgoTx4H7OLGUvP/QxKbPlGbY8qWyx2V6e/BRt4Gy9K8maiOxqY+Uo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uENZpnYlSPKELPKeU59zYcyzP9+5c6hyLarLxntNh03A40cza9i
+	6ntj3YW8gaxmOKnTSYFwIdZYeyCaQyz/k33VQSA29/Gkudd8yzWB6DOR
+X-Gm-Gg: AZFdTZdgeMXGjhCeFl3f1pHd+tAAhv30csemETvJWjUYWPMQGWHpPbeF124YElmiULL
+	4izij/QG32QBS5x7gcvO32+LxdtpOuIt9lb2g1XDMhbTJA+ZMRo0hamIElbOeVXBRWh/hfySLZU
+	1FcuN9b8Rwm52R3deTT4pyF5ExCtVdVAloYKzEOZHxuSRpy2sPusEBY0LGTHUbY9QU8nfzc9cuO
+	EUWidgQ93ELsfoJLFCAEflMfJ/2/4bpuxQMIEqEdyJLs7wvm7PRSSlJY1Icpj69MMa4bBQKu4A0
+	eje/T0I/Ko4RcB/7STan3bv8OlvBDTcia5SKLLHGAvFRgXrruX71Y53NpAyrfZ5yOQ9j4BFtCiz
+	LazXh+gczMBlDaYg24S9CTQVsS96MjhUkIVRTgj8JwqQL9dSaEw4W+XFkLVTQZfj1NM7569jU6S
+	YOZo+J85F2on4Zz3fzD1TcAfRCikq7KZrPYOQ3bXx2ePabbCBa9ihafjFtwHPwdvsHUtjsCE3f+
+	eMuSl9mlX4xWAR86DbFdlq8pgPU4bstUx1IEujoOAEDGM2rxzzNT6EZ+1l2usxNko8Bu2/D7kCo
+	J/agUPBsfcamR9xHknCPk6BWMtjOMXfluHM3W/04rxO2RrYwoNw=
+X-Received: by 2002:a05:6a20:2586:b0:42d:2212:c957 with SMTP id adf61e73a8af0-430dd031ff7mr10499809637.35.1798189082832;
+        Fri, 25 Dec 2026 00:58:02 -0800 (PST)
+Received: from xa-004773.. ([187.54.48.131])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce43c12aed8sm9553215a12.27.2026.12.25.00.57.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 00:58:02 -0800 (PST)
+From: Xingbang Liu <liu.airalert@gmail.com>
+To: catalin.marinas@arm.com,
+	will@kernel.org
+Cc: mark.rutland@arm.com,
+	david@kernel.org,
+	rppt@kernel.org,
+	weilin.chang@arm.com,
+	ljs@kernel.org,
+	anshuman.khandual@arm.com,
+	kas@kernel.org,
+	akpm@linux-foundation.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Xingbang Liu <liu.airalert@gmail.com>
+Subject: [PATCH] arm64: ptdump: make page table callbacks static
+Date: Fri, 25 Dec 2026 16:57:52 +0800
+Message-Id: <20261225085752.4125819-1-liu.airalert@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,42 +104,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 1/6] dt-bindings: arm: samsung: add Exynos2400 and
- Galaxy S24 (e1s)
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Nitescu Ion Laurentiu <me@nyl.ro>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, Rob Herring <robh@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Sylwester Nawrocki <s.nawrocki@samsung.com>, 
- Linus Walleij <linusw@kernel.org>, Tomasz Figa <tomasz.figa@gmail.com>, 
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-gpio@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <949198be008452dfc94595f9cbbf461a6dedd9b5.1798121855.git.me@nyl.ro>
-References: <cover.1798121855.git.me@nyl.ro>
- <949198be008452dfc94595f9cbbf461a6dedd9b5.1798121855.git.me@nyl.ro>
-Date: Fri, 25 Dec 2026 09:55:24 +0100
-Message-Id: <179818892435.33409.7695376578219695679.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-24 17:06 +0200, Nitescu Ion Laurentiu wrote:
-> Document the Samsung Exynos2400 SoC and the Galaxy S24 (SM-S921B, e1s)
-> board compatible strings.
+The note_page_{pte,pmd,pud,p4d,pgd} helpers are only used within
+arch/arm64/mm/ptdump.c. Make them static and remove their unused
+declarations and CONFIG_PTDUMP stubs from the arm64 ptdump header.
 
-Recently, for Exynos SoCs, we switched to naming based on SoC Id, rather
-the marketing name, partially because marketing names tend to conflict
-with older designs - you are catching up here with exynos3250 for
-example.
+note_page() and note_page_flush() remain externally visible for the
+KVM stage-2 ptdump path.
 
-You also should update the chip Id driver in this patch.
+Signed-off-by: Xingbang Liu <liu.airalert@gmail.com>
+---
+ arch/arm64/include/asm/ptdump.h | 10 ----------
+ arch/arm64/mm/ptdump.c          | 15 ++++++++++-----
+ 2 files changed, 10 insertions(+), 15 deletions(-)
 
-
-Best regards,
-Krzysztof
-
+diff --git a/arch/arm64/include/asm/ptdump.h b/arch/arm64/include/asm/ptdump.h
+index 3aa8fa2fcec7..be37c848a223 100644
+--- a/arch/arm64/include/asm/ptdump.h
++++ b/arch/arm64/include/asm/ptdump.h
+@@ -62,11 +62,6 @@ struct ptdump_pg_state {
+ void ptdump_walk(struct seq_file *s, struct ptdump_info *info);
+ void note_page(struct ptdump_state *pt_st, unsigned long addr, int level,
+ 	       pteval_t val);
+-void note_page_pte(struct ptdump_state *st, unsigned long addr, pte_t pte);
+-void note_page_pmd(struct ptdump_state *st, unsigned long addr, pmd_t pmd);
+-void note_page_pud(struct ptdump_state *st, unsigned long addr, pud_t pud);
+-void note_page_p4d(struct ptdump_state *st, unsigned long addr, p4d_t p4d);
+-void note_page_pgd(struct ptdump_state *st, unsigned long addr, pgd_t pgd);
+ void note_page_flush(struct ptdump_state *st);
+ #ifdef CONFIG_PTDUMP_DEBUGFS
+ #define EFI_RUNTIME_MAP_END	DEFAULT_MAP_WINDOW_64
+@@ -78,11 +73,6 @@ static inline void ptdump_debugfs_register(struct ptdump_info *info,
+ #else
+ static inline void note_page(struct ptdump_state *pt_st, unsigned long addr,
+ 			     int level, pteval_t val) { }
+-static inline void note_page_pte(struct ptdump_state *st, unsigned long addr, pte_t pte) { }
+-static inline void note_page_pmd(struct ptdump_state *st, unsigned long addr, pmd_t pmd) { }
+-static inline void note_page_pud(struct ptdump_state *st, unsigned long addr, pud_t pud) { }
+-static inline void note_page_p4d(struct ptdump_state *st, unsigned long addr, p4d_t p4d) { }
+-static inline void note_page_pgd(struct ptdump_state *st, unsigned long addr, pgd_t pgd) { }
+ static inline void note_page_flush(struct ptdump_state *st) { }
+ #endif /* CONFIG_PTDUMP */
+ 
+diff --git a/arch/arm64/mm/ptdump.c b/arch/arm64/mm/ptdump.c
+index 9d9bcb6738f4..a27acdaf96de 100644
+--- a/arch/arm64/mm/ptdump.c
++++ b/arch/arm64/mm/ptdump.c
+@@ -251,27 +251,32 @@ void note_page(struct ptdump_state *pt_st, unsigned long addr, int level,
+ 
+ }
+ 
+-void note_page_pte(struct ptdump_state *pt_st, unsigned long addr, pte_t pte)
++static void note_page_pte(struct ptdump_state *pt_st, unsigned long addr,
++			  pte_t pte)
+ {
+ 	note_page(pt_st, addr, 4, pte_val(pte));
+ }
+ 
+-void note_page_pmd(struct ptdump_state *pt_st, unsigned long addr, pmd_t pmd)
++static void note_page_pmd(struct ptdump_state *pt_st, unsigned long addr,
++			  pmd_t pmd)
+ {
+ 	note_page(pt_st, addr, 3, pmd_val(pmd));
+ }
+ 
+-void note_page_pud(struct ptdump_state *pt_st, unsigned long addr, pud_t pud)
++static void note_page_pud(struct ptdump_state *pt_st, unsigned long addr,
++			  pud_t pud)
+ {
+ 	note_page(pt_st, addr, 2, pud_val(pud));
+ }
+ 
+-void note_page_p4d(struct ptdump_state *pt_st, unsigned long addr, p4d_t p4d)
++static void note_page_p4d(struct ptdump_state *pt_st, unsigned long addr,
++			  p4d_t p4d)
+ {
+ 	note_page(pt_st, addr, 1, p4d_val(p4d));
+ }
+ 
+-void note_page_pgd(struct ptdump_state *pt_st, unsigned long addr, pgd_t pgd)
++static void note_page_pgd(struct ptdump_state *pt_st, unsigned long addr,
++			  pgd_t pgd)
+ {
+ 	note_page(pt_st, addr, 0, pgd_val(pgd));
+ }
 -- 
-Krzysztof Kozlowski <krzk@kernel.org>
+2.34.1
+
