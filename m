@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798237621;
-	b=jDboFHr/uCOTG0Ihp7IroFElexcO1ELUgx7XTG/PBT0bE3ARqb5fCpcYQxipuvYDgPu9
-	 41StWRJWVHh0bTMXUEmsbiCZD3ajaXSoj49bazBMBlq63J/ZjHTs7fBmDfwdotBV8nvnu
-	 AD4PivElSkgapiWyAQ7ypf6wYfvjSHkNC68Gx58Esi+mP8Zg8LoX8XssiD2HAHKfOt/VM
-	 3n2zAd8xgc9Q0ZmviIzl/mgWreDhC8rYBb6ZIJa0Ep253QpCGxzhJIIxvrxeqMU8jY4z6
-	 3D+Fnv8pJeZToihTlSSDEa5qFZNJ2aSf9YndEvyTYxbBl/DDilCQa83PZP9G4rcrJ4Q==
+	t=1798238054;
+	b=Pj4PvT2n1c1MH+0LewtKM/0WIe+tCb4Bm8mvy8Pu+zr0JIsj4c0msy0Yv4waCKy8wS/l
+	 DMNuGyTN4HobAYtRyKepbUVMbDKBvr11TEc1NAbrVlbt36P5m7gqvXz7VGQwHALzxsS+A
+	 tQ+U0M7pLjGNcX/29GloIyDaBwrUAGW3u6W+HxHnKHqiF2AHDUpWVFTxQvsRtOZcgqNQe
+	 XFrdOO5bV9orE8FcJFsSdjnecpPQKmwVz+E+xwoub3b8i592yHO5NmdtYDPMTmHUSkfoM
+	 TXqlLR8ps6BgsQFHnkst9mEKOrQQOZmA2VsCyoe1rlblKCxIMHQE+QoFJzpeezuRDhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798237621;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=4FI1eCBYxlwAlBhgitrfHVNGv964MTCD5l3FwTVCLII=;
-	b=OnyzaCRMvHKdN7b1daOml46/gBe9PMI9b3Y30haFYfkfA3+jw6mShEAv2PwH8PYNKEyd
-	 B3f/KYuxzmtcxW+dPtrfmqugEyKk3FCYR1wlqIfxN2R0uJOKfPS7qSDM1v9xN4qW86/jY
-	 EpazA96owEho624xSWxOypnzGH2l/d3mfVIS05wG00Oz9iHN5ZsGxSzvC83SF9n6LFC1s
-	 u8TUUfZCG9hvbXa+Y6PHKIO8Ijh6hZk7mr1+V1FR0n/MOXFCKTH/iLxctT4B8OqrZT9VP
-	 JLCCAtclbMVnrnuw2dXQNwGcD6aoIBvIwfyTvIVeporS+2zM7jbyPSo2gGOc3aLRz9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798238054;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=MqM/plrl6Q4oT2tvWgckVjhQvEaiLOUKNt6SfVvyO6Q=;
+	b=y2Hx4BJPAw6ld19jcIRCE+0aBC5HYWG1fqjYdw1p6MwOL1pZQcTgfmForklQx/RdZvVD
+	 88jsdGs6xyzk0KoI98xtrOn7c57dJwIRr0bLyyduYzBklF1SOgfkdIufaPoIemdpjCE2D
+	 +9pXxk2K2DaWu2d2S6yFdfpqH/ABto2Gxv6skHYpuiWN+9THhLxgircXuc3X23rfvGg6D
+	 aF82HrHoMEWL8tpocr302FLGQ8oqTOQgK3JZRdNyVtAPhVvBz0GX5EUMqQKCHNoX/Sug8
+	 C7e8tzVDvNhMZ+q8gzN7ZkTWvb8w1oPyyghFYooaJGeoYhCs9QyuBR8s2viKxUIqCgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jonasjelonek.de;
-	spf=pass smtp.mailfrom=jonasjelonek.de;
-	dkim=pass header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=A2SbaUJk;
-	arc=none smtp.remote-ip=212.227.126.131
-Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=muj2Yw3i;
+	arc=none smtp.remote-ip=209.85.222.173
+Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43945606A327
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 22:27:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43945606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jonasjelonek.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jonasjelonek.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06D09606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 22:34:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06D09606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=A2SbaUJk
-DKIM2-Signature:  i=1; m=1; t=1798237618;
- mf=PGpvbmFzQGpvbmFzamVsb25lay5kZT4=;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=jonasjelonek.de;
- s=s1-ionos:rsa-sha256:c7JPBUI+bmdVZ34D7y6vn2qg1Qy5
-   bkFVP8QKQz6t8ybu3Cyp+o39gTPd1yBI7gdC+RVmHgLr3kf9fpy7OkZsVyDDXnU0TiSoiAT6Lbe
-   pDn/QOmjDKm9y44GmQSAOUif4iAtRhereGswG+/inAelzi9PKxXAYBo7Sxt451JPOWHDvRPuo5S
-   bC3BaLIKb4yYR7KR4E13E3p/R6G/t1S2SHZ9vhPIrEJMowGzWpsKQiWnqOmvPkJjV0CPENdDwMw
-   4YlQaoIYYSXI4vgnGy4nY4MjMCRwfDngcO5V/p3zZEWheGak3uoMHCe8/t1PA1657emlYZ6cl9t
-   bNnOoHKzXP7x2A==;
-Message-Instance:  m=1;
- h=sha256:
-   SQuH4zBmw00IuqCbCZF2vL0nX1Lv2gqgrK6EFHWdzwQ=:
-   aE2/1Lw0Vg1QmPyilayDVNsG8kYM9tum0Z/To6DC554=,
-  sha512:
-   aFJh49V02OzQIF9lrxgI2vI3uSnFQ2LYV02pJJf75jNKuNcvhd9nHgu5C5xDDkYmY+J6e8VgBs16S1oVPoh46w==:
-   ATq1VV0tRrFDfSyi69EGZLTiyfZCKRUrOEXljyGcqGo/Oqh0qIFEUzqI7/goT7QhZud0LeKkcceVJssPt2DU2A==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jonasjelonek.de;
-	s=s1-ionos; t=1798237587; x=1798842387; i=jonas@jonasjelonek.de;
-	bh=4FI1eCBYxlwAlBhgitrfHVNGv964MTCD5l3FwTVCLII=;
-	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:cc:
-	 content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=A2SbaUJk0y3TBfP8AocM66SkyNyCMQygV0/zloKqaQU2zmLXsxk5WCj5dvZgsPBJ
-	 uL2gp/7nCx7vT2IlGz+XvKNagS/7SBV9ZDscALqkdbSVhh2B4XLtTclvvBO7aGqDk
-	 xCpLPoFrOqnEA8WcbuqFRrqVEVkxgloj8v4lQpLO3EBOI+p178y/T7pAhg+YzZdvj
-	 8wAg/iGWA7qLR6WAjDDqkGAiitrEJFW3WS/kmx1FZwxduaDhWzoRla0t2ViVZKg1c
-	 u+JsCVYqBNuvCIkIXUFQ4Kct9Gh0swIsI5fHVB340BO8Q6v+FxMjdXTBtkOBiwTlz
-	 l7QsDZII7WYNPbfDLg==
-X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
-Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue012
- [213.165.67.97]) with ESMTPSA (Nemesis) id 1M1JJC-1xeSr32Eeo-0000RD; Fri, 25
- Dec 2026 23:26:27 +0100
-From: Jonas Jelonek <jonas@jonasjelonek.de>
-To: Chris Packham <chris.packham@alliedtelesis.co.nz>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: linux-i2c@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jonas Jelonek <jonas@jonasjelonek.de>
-Subject: [PATCH v3 8/9] dt-bindings: i2c: add support for Realtek RTL9330 family
-Date: Fri, 25 Dec 2026 22:26:10 +0000
-Message-ID: <20261225222611.470496-9-jonas@jonasjelonek.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261225222611.470496-1-jonas@jonasjelonek.de>
-References: <20261225222611.470496-1-jonas@jonasjelonek.de>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=muj2Yw3i
+Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-95284f2cf2aso369602285a.1
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 14:34:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798238053; x=1798842853; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=MqM/plrl6Q4oT2tvWgckVjhQvEaiLOUKNt6SfVvyO6Q=;
+        b=muj2Yw3ikjeh6Nw6xN8zwzj405qm27ShfeiYyx5ocE3x+WEOKzWXsoBM5rqpudpx4i
+         Ryk4COsVmugvyKaRwUvFbqjbIst+WmN4DxAOgY0eFEVam76kndMtLsrFUa3MgQxAAuKs
+         AxoXFnbeukpkLZV52AAqZR/FnhJ7lncjPWZNdV7uFjh5bWzRGMNbAv2ftHjlGav82vOI
+         eIW9RbTRzIeJ5HO1NSklSLELuDh2sZqv627LOrw56L42OuWfZjslKyYNyW2Xk7T2sbVQ
+         dofs3SuaBw5SSu5+/tCU884o6UJPxSH7fbtpHxeL3mpKkqmByxWG87Ngaw0IEYwR6clm
+         bPQg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798238053; x=1798842853;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=MqM/plrl6Q4oT2tvWgckVjhQvEaiLOUKNt6SfVvyO6Q=;
+        b=rzuLXo7u4FxrLdSIM7wjJ/9HU7vkDu98kbJBX3gA2IW5C91qJCqUWY5FkNkSNNiPSK
+         FGPcheTvB9ThTlVJfTpH5rrtGN3jCzWpakILO7/vZF2k8PsulUddrvAalH2Fij0Kocqr
+         wW3nHwvUas1fDWbDE8tFIrJIllp064JQ6AF2oO9YKRv+9XDhN+FCvVroArnGElk9AIax
+         IvsRgn+EDzINd40sdnPGTT/JpccddeoHu1w5ZlU5U8U2qc9VmB9cEWMe2OdVZjTCs1YP
+         IcFKX3l9XYHOoupV+zJPwtfY6mD0j2954xNE0uBm+Kj6dTL4qn1LS+Ur8/sSeqqsHldX
+         GyUQ==
+X-Forwarded-Encrypted: i=1; AL+hErE6JCOfh8UGrh5DTrQisZ6hdunehXKOLnoRa/pZBl4vecLrIk4tO5g68D5zBXMolO1OBu7Pb6plYt+1SnQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGxkwUN5wBIhQiL9tSKBcLEgtPmDSslQIYQYjH87YjZsE1rRvjm
+	olz1BAx4duqGfnjUWSTmOmdxVFaCzpZ3UMlUKpzkxjqyanxGHqCeDQcS
+X-Gm-Gg: AZFdTZdHfQ4APW9PuSx527UjKpHUC+NyxYXBsM0Nhvd2dhN/XxvH3EglccGrKUX9tmD
+	LHsw/OmL3hvnPuMoaE454ECVLWIdYw0m0I3VKGMEErFy5W3IkXKAmgeeM/lnsrHDd6yigwWDSeC
+	5uYlKN6ChOIJm335oe8Khj9AmsQQq95QmmjMUe+j4H16YkdNY2XjEvbdCWSein0nQFGme+MkrKz
+	j5TCF91y/sRIVkA3qNvMfhxZXdHkGGXX5OQBgJpOFzS+Mgu7o272aMy3CbwX5XJd6IF9mqRm0Nf
+	iqAu27KvBJjDmkRllgMylRnKMbtSPFYyVKeGmAedah3mhYrOWALPuIXDarlWNQsVb8pLFVlhwjw
+	5OSHuVm0KmNeQ5/7/ICbx6eNx0JJ5Xnwpdk9C2dyjUcuR2eL+n3TT1OlnuZpC5Wj82BBX150H/H
+	Z84NwDi4L8An56UusmQoYZyyf7e13UxgbIFTZm+AGtbUsClp10jHUKbVD7WWsl7i4Jo21lle5O/
+	Inqx8M0FIUsdQVCqCmEN8FLDQO6dyHndS/hfApiSPgoZtZpihw2pkHBQBVBf9I07siaNjS+FGjq
+	3uD6wTnZfmKNH8C1rYQV057ZohzGJF0qhgBV1dyb+APx5l/VAzFliFnLP6BSqlfgRYMRksLgkoW
+	9p0E=
+X-Received: by 2002:a05:620a:f02:b0:953:de73:4554 with SMTP id af79cd13be357-9562c9bdd42mr2032221085a.60.1798238052937;
+        Fri, 25 Dec 2026 14:34:12 -0800 (PST)
+Received: from localhost ([72.53.202.194])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-95426a5efc9sm1251759385a.11.2026.12.25.14.34.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 14:34:11 -0800 (PST)
+From: Felix Huang <akafelixab@gmail.com>
+Subject: [PATCH v2 0/2] kfifo: extend KUnit coverage
+Date: Fri, 25 Dec 2026 17:33:32 -0500
+Message-Id: <20261225-kfifo-kunit-tests-v2-0-19920b4aee61@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,199 +93,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:rlrtSqlgQPr7/EBT3zziD1dT2OyUHHCxtz8J4B7X6TeWPW5crmZ
- dFa4cZf/hUpSXaeZ+lUDUsRiuDj0fCzGSmux4NsQnUmkJ690qRw/3yprfevQ8BkO58Te210
- aFvmplMMhNkLIHHuWSln1JJG3zWUvtDYBM0kf1l6cTRCqEAiylKhK5C0BPERyb8xfvBpvhB
- F/aJG7/ajMc0ileKW4qkQ==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:iKpHNH9cN4Q=;WqcE7trtINoTDy9eirkrhly/X+u
- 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
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32Nyw6CMBBFf8XM2jG0ggFX/odh0ccURoSathAN4
+ d8F3Ls8ybnnzhApMEW4HmYINHFkP6wgjwcwrRoaQrYrg8zkRchMYOfYeezGgRMmiilipa3S8qy
+ LqjSw7l6BHL/35r3+cRz1g0zaQpvRckw+fPbTSWzev/4kMMPSSpU7lxfK5remV/w8Gd9DvSzLF
+ xwDyg/EAAAA
+X-Change-ID: 20261201-kfifo-kunit-tests-9bdab23b598c
+To: Andrew Morton <akpm@linux-foundation.org>, 
+ Stefani Seibold <stefani@seibold.net>
+Cc: kunit-dev@googlegroups.com, linux-kernel@vger.kernel.org, 
+ Felix Huang <akafelixab@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798238049; l=983;
+ i=akafelixab@gmail.com; s=20261128; h=from:subject:message-id;
+ bh=v0un/NbXvc2844oxJSSfJhiXVW3zyRjGFxelbTEKPFo=;
+ b=RRs2AfU+Uxq5jMCISWl37BzTR0jlrhLhthMJ4kJGpR6UChLcEoPgiN1VRuynCqVS/X2A67Jnq
+ LCVGAgU26rsAs/dYL/cUIiT4CWyiAkcPifg21LVFG/1gdtc5lD15alv
+X-Developer-Key: i=akafelixab@gmail.com; a=ed25519;
+ pk=Axl3BM1UWa+m0/AWcEhRIdIk/WY9FnY4wZkyQn64uVY=
 
-The RTL9330 I2C engine contains four independent controllers with dedicate=
-d
-SCL/SDA pairs. Their control registers and data buffers are interleaved
-within one register block, rather than forming four private register
-regions.
+The first patch cleans up the existing kfifo KUnit tests without
+changing their behavior.
 
-Describe the engine as one device with a single switch-core-relative
-register resource and bus children identifying hardware controllers 0-3.
-Each bus contains its clients and frequency setting. Use a separate
-binding to describe this topology without changing existing Realtek
-bindings.
+The second patch checks that kfifo_avail() reports the expected free
+space before and after a write and after a reset. It also checks that
+a full FIFO rejects a write and accepts one after an element is read.
 
-Add RTL9332 and RTL9335 compatibles with an RTL9330 fallback and document
-the supported 50, 100 and 400 kHz bus frequencies.
+Signed-off-by: Felix Huang <akafelixab@gmail.com>
+---
+Changes in v2:
+- Apply the same cleanup to the in/out multiple-elements tests (Sashiko)
+- Link to v1: https://patch.msgid.link/20261201-kfifo-kunit-tests-v1-0-8d2a4ff45ad4@gmail.com
 
-Signed-off-by: Jonas Jelonek <jonas@jonasjelonek.de>
-=2D--
- .../bindings/i2c/realtek,rtl9330-i2c.yaml     | 99 +++++++++++++++++++
- MAINTAINERS                                   |  1 +
- 2 files changed, 100 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/i2c/realtek,rtl9330-=
-i2c.yaml
+---
+Felix Huang (2):
+      kfifo: clean up KUnit test style
+      kfifo: add tests for kfifo_avail and full-FIFO behavior
 
-diff --git a/Documentation/devicetree/bindings/i2c/realtek,rtl9330-i2c.yam=
-l b/Documentation/devicetree/bindings/i2c/realtek,rtl9330-i2c.yaml
-new file mode 100644
-index 000000000000..9f874de7e07f
-=2D-- /dev/null
-+++ b/Documentation/devicetree/bindings/i2c/realtek,rtl9330-i2c.yaml
-@@ -0,0 +1,99 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/i2c/realtek,rtl9330-i2c.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Realtek RTL9330 I2C Engine
-+
-+maintainers:
-+  - Jonas Jelonek <jonas@jonasjelonek.de>
-+
-+description: |
-+  The RTL9330 I2C engine contains four independent controllers, each with
-+  a dedicated SCL/SDA pair. Each bus subnode identifies one controller an=
-d
-+  contains the clients connected to that bus.
-+
-+  The engine is a child of the switch-core system controller.
-+  Register addresses are relative to the switch-core register
-+  block. The parent uses one address cell and one size cell.
-+
-+properties:
-+  compatible:
-+    oneOf:
-+      - items:
-+          - enum:
-+              - realtek,rtl9332-i2c
-+              - realtek,rtl9335-i2c
-+          - const: realtek,rtl9330-i2c
-+      - const: realtek,rtl9330-i2c
-+
-+  reg:
-+    description:
-+      The 0x74-byte register block, containing the slave-control register
-+      followed by the control registers, memory-address registers and dat=
-a
-+      buffers of all four controllers.
-+    maxItems: 1
-+
-+  "#address-cells":
-+    const: 1
-+
-+  "#size-cells":
-+    const: 0
-+
-+patternProperties:
-+  '^i2c@[0-3]$':
-+    type: object
-+    $ref: /schemas/i2c/i2c-controller.yaml#
-+    unevaluatedProperties: false
-+
-+    properties:
-+      reg:
-+        description: Hardware controller index.
-+        items:
-+          - items:
-+              - enum: [0, 1, 2, 3]
-+
-+      clock-frequency:
-+        enum: [50000, 100000, 400000]
-+        default: 100000
-+
-+    required:
-+      - reg
-+      - "#address-cells"
-+      - "#size-cells"
-+
-+required:
-+  - compatible
-+  - reg
-+  - "#address-cells"
-+  - "#size-cells"
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    /* This wrapper stands in for the switch-core syscon parent. */
-+    bus {
-+        #address-cells =3D <1>;
-+        #size-cells =3D <1>;
-+
-+        i2c@1000 {
-+            compatible =3D "realtek,rtl9335-i2c", "realtek,rtl9330-i2c";
-+            reg =3D <0x1000 0x74>;
-+            #address-cells =3D <1>;
-+            #size-cells =3D <0>;
-+
-+            i2c@0 {
-+                reg =3D <0>;
-+                #address-cells =3D <1>;
-+                #size-cells =3D <0>;
-+                clock-frequency =3D <100000>;
-+
-+                temperature-sensor@48 {
-+                    compatible =3D "national,lm75";
-+                    reg =3D <0x48>;
-+                };
-+            };
-+        };
-+    };
-diff --git a/MAINTAINERS b/MAINTAINERS
-index e73a0dd44097..18a011e3e679 100644
-=2D-- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -24775,6 +24775,7 @@ M:	Chris Packham <chris.packham@alliedtelesis.co.n=
-z>
- L:	linux-i2c@vger.kernel.org
- S:	Maintained
- F:	Documentation/devicetree/bindings/i2c/realtek,rtl9301-i2c.yaml
-+F:	Documentation/devicetree/bindings/i2c/realtek,rtl9330-i2c.yaml
- F:	drivers/i2c/busses/i2c-rtl9300.c
-=20
- RTRS TRANSPORT DRIVERS
-=2D-=20
-2.53.0
+ lib/tests/kfifo_kunit.c | 114 ++++++++++++++++++++++++++++++++++++------------
+ 1 file changed, 86 insertions(+), 28 deletions(-)
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261201-kfifo-kunit-tests-9bdab23b598c
+
+Best regards,
+--  
+Felix Huang <akafelixab@gmail.com>
 
