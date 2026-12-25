@@ -1,53 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798212572;
-	b=2EHKb1Jur4rra00vWOJRasH36Q4kf1VpL3KUrFmO554T7CZetBzFKWYmDa8Cw/IvSLM1
-	 YVbYQllvXgoYCWpoQ9mDfC6UvMog2JIgsGJbP1uvfGpYsQK1h7tXkmMCuUuq4s/lLpNWl
-	 KW3paeT/iAPN7kOUj88StdjHRHn59JguvV0qVOwu7bFprptsfnFJLQFc4HBOGSADpCaw8
-	 hox6Vz3dEHEWbQrgPQxAP9LbMEpOTiYyFuxVIotQioH0kMkMxsrDq3LBojcwA8RdN6kzb
-	 t1hTj8HOrVgZkmngzVBfPSnVL9H56jOZVBrXUgzyzwX4dPcciAFBQMxDPaFhf+ufeHQ==
+	t=1798212773;
+	b=3Oh3zJsle3an8Q6fVS7scXU5DQKDZzy4PTHFZoXhB1y9cU+Ae6Ww1M6DlbgkSHcA24xO
+	 K1gfB8PIxSzdtGHGSbhSUFBE0WMiX1Udl+5pBJvvYu1UJOoGNacycIiCRrynQ984FuV4A
+	 BaizT46vvbz4/BxGHcS3/LB8FdfOPOdHzwk4S39kRyL1rluF0cMzeAmTl8eQVzB2Y+oVi
+	 +zu4U4WvNigyNeBhqs7Am8PPdW14boQRAB0H4hsc7ZpSWzr/2H8PzPOcAvEhZs1fSh5bF
+	 3TpJgda6pDJVj4lkWSklKKlyMGhPzYN8OW1Iy7wrseH/pcIrBu2JScniCClMwM/Wlgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798212572;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=AZQLUi5IN1dUFwCcn7GuLjecb6vc10JMRW9t6RZcpic=;
-	b=GxxLZqg8e/e7r79VvB5Xthy4dxFqcYpaMlt2mBrELUmJMITUiayofW5x5Mj/kktlGUTn
-	 MQCnREI/+hQR6VtnDLExPUqHv/HyR44BBJZygfXbFSHD/tYKjab+MiPNlZvCRMWEGzUMJ
-	 AMaFmqghVg41Jm5RV/kvOxKCRrJBiizdcevm+TD/Px7ZwnC8wd6QEjPxzPDg7FZZgMY3s
-	 ARRYVQNdxeSE8pTMuWoiv9azNb1AWhwD0w8zht/IteEmN6IIiCptIBvMCuWBnTZrSGusX
-	 +XUxpwj0Wwium+m1fTZDq6Jqvd+2uCw/BIiyfKWl56lQvgLlw6HvsHJOXC+rLoeh+XA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798212773;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=sBuSJgZr4v8B1Xa8BoNAVqAYggI52LhjpfVhNq9nwf4=;
+	b=thDE28qseenfuPpklEFNII1IkqMnv8Sv0idKQyZH05NFvy8FqOdlCnzvytjE0cnYPgEA
+	 ilBN6eAwoZNFd202IkLCazbDK9Ezi0gqPptMUb1tHMDo0Q0ZOrbapyDSNq3lnTtxThcK9
+	 NbLK+IZMwG6vZPHGJ8EC0s17INPuCghccChKoOpsEwtdrHiJf9lElMWgQtvhU6vuDg1GJ
+	 81dEIdpbVJDqPuDWIMlVjGRYnbRUtdJeniy/R6atX1ue+5bqzl5H3+wa7MhCesJiknMkR
+	 cK6gsH3UtXDlyXwN2CcceOss0wRqZIir+mnYGWFLr1AtKanZ/RDujnWVMV8GShqrBPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8E1ecfA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=klRKZKYc;
+	arc=none smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45631606A31A;
-	Fri, 25 Dec 2026 15:29:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E23B606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 15:32:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E23B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8E1ecfA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 897721F000D9;
-	Fri, 25 Dec 2026 15:29:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798212571;
-	bh=AZQLUi5IN1dUFwCcn7GuLjecb6vc10JMRW9t6RZcpic=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=l8E1ecfAPZQd4/wftpg2IrxlKhCdXYV0xjiYP6cCw3fe4nduA94IppmpBZudYIR0c
-	 zbooxCnxkdgt5xS88y8ihXc2zdY//Ulclmn6HdtPBFUu+fd9cuJ6M5x9XttLWd2ewL
-	 DySeCyxFYWhLMy/PXUi+apnroaFcvZ8Uar272zNgkfbXugmXWsC5plkeQdxj8PTayX
-	 3fu8StGV4UftZ3VVB22vjnbxyZ6BMbaLZgrNlcmSq2yXg0kqPzCUiPVd2PrT5sXe75
-	 vgtTI4IJompbOAmrPKzStPXKGch/qtFq9p9l9GpKMYqxbNrUu/lSLG2J005tNDmNLR
-	 C+jNwHeptmskA==
-Date: Fri, 25 Dec 2026 16:29:27 +0100
-From: Carlos Maiolino <cem@kernel.org>
-To: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
-Cc: linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=klRKZKYc
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fffso4147299a12.3
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 07:32:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798212771; x=1798817571; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sBuSJgZr4v8B1Xa8BoNAVqAYggI52LhjpfVhNq9nwf4=;
+        b=klRKZKYco+HuozERA0bM4gsskcKdUtd3hapwupkz4NzS6Wj8H8HQOm3vL6XxOvqtnf
+         uxvUkHvsjdGRNHXTrvGGlK2pEGxpEJtV/xEFLLN23vPgh2T6mYCYwsVJ05q+6UN/dF3D
+         tBun1mgUU/gdhDOj80xuRUsosFUUIMR48dx3iBNGM+iy9HotMFWHfGHBVY3sBaRxpWr7
+         BPRi3IgfqSQkra/qJ5cF2IysGe31fRlX3VSs00xqcFduaUo6peHuCaWbnu4MEUDqYteO
+         YLSDUYpdsPcNjLGsKxT++KJLc7w24/4yXpBzwTkgJqs6ySsgfgD3O4UYp/2PSQTv/6nW
+         3zNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798212771; x=1798817571;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sBuSJgZr4v8B1Xa8BoNAVqAYggI52LhjpfVhNq9nwf4=;
+        b=pC+rpi4IdoAeMOlRNHjb5VRl48RSZrMMvWDSD3BZzkkVanxEupANTRanJ3oMN1Wnk/
+         qW0TVTtl6t4yjgCL2o1vYBs8KEcDSwBxmVMOJ/nOgsis6XXOyk6zbIifD0hvXrTnPWcQ
+         w54ANhqnsDEANeKTrOFNn7qDaZoI7vIJY2IMw+UHHsoOeoJuK51XbBgQMjENbbP3qdnO
+         bP6S6HaV9yfMsrE9E44bkosIYZuxMt20vcpcFItV7xxFaF/khf2hWrF/ZjjMlgveuovu
+         cQrzyZgP2B4vyKl1mu3Itvxe5TYfZ5Vnl7FbOczRZGrr96YFszG1P+0cSRwZssnDChTO
+         ajTA==
+X-Forwarded-Encrypted: i=1; AL+hErF3nilq+nAqi9vxQQzb1hVeZ8Rf6lHnZClz3pdsFCSyzt8ySNu/DxsYuM79pn5Tiio49gPxBwxx+5smbGk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH2qhvO2pLm6W5ha+k3QkDYBuXlJxAExWZsasi83YwAFOgLzk6a
+	jCczWqzn5h5rTumYW5kKE5V6T51G4vIeoC/bn0+8T9W3Cl6KY8n+Ldve
+X-Gm-Gg: AZFdTZdm6a7cnSmmBbh+bed7CL04iHc/bAND39jV/7sLHMOpsSmpvKOqitrKh2m5fAI
+	53DHy/tiIhmuM6RPfSq/4J+WmFv3Gz5McUCqpAi4usBMReS63RdIQisM5sx1vFPdgkq3v268yOE
+	ba52+3S6sjAzBgo+5S2KRxAQdy3TvzLYKQjRvGTNg/R/NNhHw6ixcSihu4tjgIbvq4H/YDCUj2y
+	CpmfNz7QqfaG49gPBXqoCoxIKC1L8x5agbQPzBIxcRGSM5Z/iL2id1TZyhjR/es/yWSLEb7R+Tr
+	b1OR/BKydGLDHJtyEYnEAwV6XM+qTS5hTipGvtH/s3Y1qur/4VhCKWpirejrMAY8YQKOxO/nSAr
+	ko2yFASckHVUB5Yv9D72TlbTHlLFEibtJe8f3CCNTbQl06as13nveZqIWz9Ge/ZD1JBn8RGOBGI
+	CbHheH7faz8D0aRo45jWefJ9SKjWJAA3ANCVPyhJ7QobCud+71ePhSpR2k1DdLS9EPt44U8T3ld
+	iOqK0zJiFy1U5Yn2qvn16vmtBfyBGFdW8G9+Q3mr1oNFGL4KBNvG9GKDVLZYy++3UOTTf7B1JKE
+	wPuVpBKPcAU2Ltu3Zw931+HZ5oHo8BB0sfK5fYBtVMcpqfiKYO1Xwrff+YesDueE1s0B6VzKjk9
+	6
+X-Received: by 2002:a05:6402:1d48:b0:6d4:5887:36c6 with SMTP id 4fb4d7f45d1cf-6d4588757d8mr4617341a12.19.1798212771329;
+        Fri, 25 Dec 2026 07:32:51 -0800 (PST)
+Received: from kordpc.lan ([80.248.138.39])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d3f3ae0924sm2938148a12.8.2026.12.25.07.32.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 07:32:50 -0800 (PST)
+From: Kordian Chmielewski <kudzo51@gmail.com>
+To: Jonas Gorski <jonas.gorski@gmail.com>
+Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
+	netdev@vger.kernel.org,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Russell King <linux@armlinux.org.uk>,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5] xfs: prevent realtime flag changes while zoned writes
- are in flight
-Message-ID: <ay6L1zmhtbFMbH_y@cronus.toxiclabs.cc>
-References: <20261224030007.47168-1-zhuruofan.zrf@alibaba-inc.com>
+Subject: Re: [PATCH net] net: dsa: bcm_sf2: enable assisted learning on the CPU port
+Date: Fri, 25 Dec 2026 16:32:48 +0100
+Message-ID: <20261225153248.982772-1-kudzo51@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <CAOiHx=mqK0O3POsw+Ku4LMmz4zLM8QcaQjbMc65Pw-VU7dBiUg@mail.gmail.com>
+References: <CAOiHx=mqK0O3POsw+Ku4LMmz4zLM8QcaQjbMc65Pw-VU7dBiUg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,68 +107,19 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261224030007.47168-1-zhuruofan.zrf@alibaba-inc.com>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 24, 2026 at 11:00:06AM +0800, Ruofan Zhu wrote:
-> xfs_fileattr_set() checks xfs_inode_has_filedata() to decide whether
-> the realtime flag can be changed.  Zoned writes drop their delalloc
-> extents on submission and zoned direct writes only record the real
-> extent on completion, so xfs_inode_has_filedata() can be false and
-> userspace can clear FS_XFLAG_REALTIME while a zoned write is still in
-> flight.  The zoned ioend then completes through
-> xfs_end_ioend_write_zoned() on an inode that is no longer realtime, or
-> takes the non-zoned completion path and loses the write and the open
-> zone reference.
+> Since learning is controlled by common b53 code, shouldn't this be set
+> globally/unconditionally by the common init code instead of requiring
+> both b53 and bcm_sf2 to set it? AFAIU only one fix should be needed.
 
-If you are going to spam the list with dozen versions of the same patch
-please save the maintainers some work and add a changelog to each patch.
-I don't want to go through 5 different versions of the same patch just
-to understand why you did send all 5 of them in a short period of time.
+Yes, you are right. bcm_sf2 gets its dsa_switch from b53_switch_alloc()
+too, so one line there covers both drivers, and bcm_sf2.c can stay as it
+is.
 
-> 
-> Do not wait for writeback or direct I/O while holding the inode lock
-> and MMAPLOCK: doing so can deadlock with zoned GC, which needs those
-> locks to free zones, or with direct I/O completion invalidating
-> dirty page cache.  Instead, in xfs_ioctl_setattr_xflags() reject the
-> realtime flag change under XFS_ILOCK_EXCL while the mapping still has
-> pages under writeback or the inode still has direct I/O in flight.
-> New writes and page faults cannot start while the VFS inode lock and
-> MMAPLOCK are held.  Once the I/O finishes, the real extent is recorded
-> or will make the existing filedata check reject the change.
-> 
-> Fixes: 058dd70c65ab ("xfs: implement buffered writes to zoned RT devices")
-> Fixes: 2e2383405824 ("xfs: implement direct writes to zoned RT devices")
-> 
-> Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
-> ---
->  fs/xfs/xfs_ioctl.c | 12 ++++++++++++
->  1 file changed, 12 insertions(+)
-> 
-> diff --git a/fs/xfs/xfs_ioctl.c b/fs/xfs/xfs_ioctl.c
-> index c76e36d..59427e0 100644
-> --- a/fs/xfs/xfs_ioctl.c
-> +++ b/fs/xfs/xfs_ioctl.c
-> @@ -562,6 +562,18 @@ xfs_ioctl_setattr_xflags(
->  		if (xfs_inode_has_filedata(ip))
->  			return -EINVAL;
->  
-> +		/*
-> +		 * Zoned direct I/O submits writes before recording the real
-> +		 * extent, and zoned buffered writeback drops the delalloc
-> +		 * extent before submitting the bio.  Refuse the realtime flag
-> +		 * change while either kind of zoned write is still in flight.
-> +		 */
-> +		if (xfs_is_zoned_inode(ip) &&
-> +		    (!inode_dio_finished(VFS_I(ip)) ||
-> +		     mapping_tagged(VFS_I(ip)->i_mapping,
-> +				    PAGECACHE_TAG_WRITEBACK)))
-> +			return -EINVAL;
-> +
->  		/*
->  		 * If S_DAX is enabled on this file, we can only switch the
->  		 * device if both support fsdax, and the zoned code does not.
-> -- 
-> 2.50.1 (Apple Git-155)
-> 
+Florian, you wanted to send the b53 part yourself. I can send a v2 that
+sets the flag in b53_switch_alloc(), or you can take it from here,
+whichever you prefer. I would drop your Reviewed-by from v2, because it
+would be a different patch.
+
+Kordian
