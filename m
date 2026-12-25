@@ -1,55 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798198771;
-	b=aF/ckZqMB+Ulgok5IjvQCKRIKdp2E0NTry9S6sgDeaBrZ5/9l46i05q/J6xRV7yZre1U
-	 Xlzp3T1ULV77DmA4WiPh04np/3YJCxLutreTrdIyjyCFf3Px8HtgCHIMuf3MUvEhPq4LF
-	 lSKgF2404CAWDe8Q4JjE7ovxVTchb9WmsmV8eeB6uEDUTIWXf4rXRqOBDwk3jgw8WO0cm
-	 BsjETOj136+N57sLUfG+2/I2OhhnDQ8uZ/YuazLJ6zM54NRppWEJF62smmFXaM0tDkC05
-	 MvBs/tEiF/wL3g/WB2p3t05uGfqfdNq/VdZgAZRTZZPSC8SpMEznT88v+dBQQe14Hhw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798198771;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=eQDdmtavO2Lk0245BDxZJG642HRFihKTcbDtvBdCHLY=;
-	b=xqFyGZA/Y+2Iw3xCsZr4gTtVWKzbvbY3fb0XLpt5ggvPLiRNnt342UzPnunwolrzXpoN
-	 Zx0WctkDk1XR6dhX53CDMFRJgS1rPsPEFc85OGknoZPp6qf5zqQr4HyP/QuvTNU+9kjBk
-	 diCLrTtHTxgKsAxskG6uNnkkK+6PJLlZxFUrodoNT1d8I78iKew4Z7FUbmqWeVhX+pqr/
-	 m28wJ7TV6SduXIaHBOJX6Elg4v9un47wOUZFKheClbTgpRahZdt5Z45Cpf5eF6NhpPnLB
-	 uIharSfKb24+eNoMMw83Uq8jwHPrxwe9R6wOTyfgpLF9R5/8XYQxOB5mJmb0oMzfx+Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdOhL0DK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798199082;
+	b=d6Jxq0Qc1M8dW9IUm9jmtoHokbdotfArEs/BjG+LHybu4zms4qZFsw3NzkdI7esmEVYN
+	 ZmTKFshRbimhTLqWpz8QhOB4hTXXW+q4aO3+oVIlnLyFcOBuklNGNAJH4CeLF4ApcWNsi
+	 H4k46NhcRweld4nmzGAIrKGHifQgBQnSyQ6mlNoEqWsjTd+C9N6qa5yHy8FhNpsmBM8Jm
+	 y0FzOIgapG3M6b9vgnYRFGzqFSu9PBQq04mqfizta0gjpz40J/cCLrzjsURQM3m+mhpFg
+	 1+aG6xHaLk4E9XOb7OomctZbuT1a8nFNcNWmfRwendwKzXVyYzI4qfOz+XNXhGVVlOg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798199082;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=236pgPFYkTpabrl6U8VoKPf9vXGuhqHX2OCe25z4S2Q=;
+	b=SEtobpKTkQzMWlju7z20S08Weyw4xTmy7TYkuklU3OER7GxhqZK459yAhXlVkbAMefOP
+	 lU8Ps3JihPVWZvAgYyEKaBq52I5W6r8GdAL2TbWIU1xN/XKYn8jDfGAeGToeW2hg5luvJ
+	 we5kHKpoaMHvnE+mSVztZeF2EB/K2BCXCy0VYGx+qEBMtpamdEcsSOQT/Vaw29Oaf2LmZ
+	 9VHkXhjYKNBK16u3mMji6DP0c5a6ATFvwPYR0JtJu+/CGpzrWht56W6WjUbgNIGXC6YaL
+	 +NJWTeYtQyLiS5VpZTGVHyzSrEQ5bw8R11/ZwEikIqTg/3vsVQQP+3ntKH8xIr/mx5A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t0kjXERZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.174
+Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D082B606A321
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 11:39:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACABE606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 11:44:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACABE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdOhL0DK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B7E81F008B5
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 11:39:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798198771;
-	bh=eQDdmtavO2Lk0245BDxZJG642HRFihKTcbDtvBdCHLY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=UdOhL0DKvzmwxzelnfSG55v47Vbfg+q6VRnbVCyePxJlRK0AlR5diykAjiSC2Xg0A
-	 scBVwfvCbwSUa+6zZ8ccz3Ryeh4P++S3sfYFt1IOEcHKV7co3a5ElmcrOuuXNgrBXM
-	 SE1Qhz/tdT3sbRr3nTno2NTt65dfFR5H8mQRyccGaQo8Uuktt1fRm4JRfE3gKrmBMS
-	 HjDRnHi8S4Y19KWWo0SAkvtnn+zZx0tax2G7G2jlDctpNqTaVLIzfh9xHPyDaPmJb+
-	 kDdHg2HWw+f+pYdQQaUWb0K02pkzFuJrWZAoOT8juKaFu8NaUL6BCuweJAFmj7y187
-	 hX84dC90HwsTg==
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4f14dee8137so904741f8f.0
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 03:39:31 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGc4iwwDIwiUpH+vHp+mLBCTYHv7IHG48d2fvd/wJ4n7oxavHPJIEVF4zjld/m1SKbmCjdX2hKlYEyxmW8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEcQ1TnTqcm/q7q6w3/I9PhchWZ45xbKH8k7gInJ+3dlVpCI6Rw
-	S2B+hiUpcSLk6fMWSpBZQvkkguYanRwqQFOzXdncAXVoHgGni+LINVGxc7ObO9pDeGoUlGISQAZ
-	yjHkpIeaxnV97U/OMA5RfjQIWu0umEI8=
-X-Received: by 2002:a05:6000:40c9:b0:4ef:f7c7:a3ff with SMTP id
- ffacd0b85a97d-4f00dbfcee7mr18770741f8f.20.1798198769913; Fri, 25 Dec 2026
- 03:39:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t0kjXERZ
+Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-954a626bf04so56885185a.3
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 03:44:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798199080; cv=none;
+        d=google.com; s=arc-20260327;
+        b=egUC2SKfkT1XaQ9+gCjgLjMsTGhd2LLSs6SSEYuYNtHjSkcnrEybEwr27OlIy6FHD9
+         4Wt6lPiGEnst1Ox9yEVf0OeXmfzDXAE7JZM944G/2D2Hz0s1cC06ol3pVlF3UhzmotlB
+         PyQ/GUGGXtmT0n5PXCMBO1BKGcEEyfif5h4xwAC/K6fJKnAcCRCUwKj4dmloOIivEusd
+         QolA80G05d+uE1r9HGGHqhFUnWozXgb/zmAjpOcc69qmY0MnMVLyRUfG56yGBNxFi9ks
+         JFhJNnLJuPmOgU4upoT7DdzwUQX/vQALU4fsZgg2VECLApQWeZxuw5UB+qu+KiSsBej8
+         dPXw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=236pgPFYkTpabrl6U8VoKPf9vXGuhqHX2OCe25z4S2Q=;
+        fh=pc7rXLqbuGuUKBOpnmoiMCqMgmNBw7/pKIEnmr+f0mw=;
+        b=SbdkIg7CMYHdIG+ZP0VjtPNx7uCH5WxIJD/ecnong+ezDGattQVFDhL/aaWVqkv3US
+         UFULbyrLIWoskdeA+Yd6jRoRCwfwgP3Reiuq3beUupU5TeRQxFsEfS72Du0c4iVl73/3
+         6ri4Jx+smmS4OZcNoAygz8SzOtz4qxxw5qDkex19Qcq8jzO19m0q9ghjZM7EDBDcaY1e
+         jP+52JsS2ceGUuwmGtOF91SsUE+iwbxDK8EVBGyFnsrMyH1PAfxUg4XoiYLET395CTlC
+         IkrB/KyYFPUwYJf/O4fD/s1Zdl1i1LxAJ4+JwYcoGbpArHgrXSZlbJEOQ7sb5taPhdmH
+         Hf0g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798199080; x=1798803880; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=236pgPFYkTpabrl6U8VoKPf9vXGuhqHX2OCe25z4S2Q=;
+        b=t0kjXERZ8yBI7OoNd1CF2Hqbx+LcbxTORAsT/7sWnL7O073OBpldq2YfEGNZJkEcBR
+         p7Cr41QozwHbnkDxbRCxzNxiHwAhOp+gtfCOMoN8i2Uu19Ndu83v+rFprLXhWRsb3vUs
+         94k0w47WRxGD/6LLipDUvB8vH9UVDP1ugnXMOVSQQVPsL7OGDP976c5O3SOd8CWLx+c9
+         fienc4Dd7o3Sb8CmPaW4aQV/InT+sVc/fZxF2Mg7cwEC5piyZE28DwhLRuKh8XYbcPre
+         UzxB54r34YZ7NMcu3WeiPhgDAOZOxfPPOmHiDxq7o2V9uZCt0iZj09fhdr1IlFNiyNVZ
+         EfIA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798199080; x=1798803880;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=236pgPFYkTpabrl6U8VoKPf9vXGuhqHX2OCe25z4S2Q=;
+        b=GUDm1qtHc5cp/GHs1PSQn4tujWtAq+1skB3vst+Et8/fbRYvioG17O7xgPowZ6TDKg
+         e/A8qa6m8fSDtzhiaLr2KxVPBuGm2CXkHx6zYPYXZlTEmd6hJVUi1GViMa0RiMJqSVvL
+         EddGl7k0j9sbBa6i8jbVlT3OrNci8n2bySMVZA3QM0GkdSCbdkZ8akfX9W1+mTvxezSZ
+         2jmN8QZXeBv6jRymjU/Kfp8kahWhIcjZuV83CmfdaIPR18BVQM4KnWUElge10K7efgjH
+         5ogp/5QQnuAzoTM9Hc6p9Ei7Qhwr0tAyw1Ed3p6cXliOVkwzrNKLw2waH+OEFl3UXJa7
+         eqsQ==
+X-Forwarded-Encrypted: i=1; AL+hErElK7TDU8YvPp4zdeZNswfyO3YlwzSflQ0XXyqUmWewePGX9Hn80JJ2jvTPT/A/pETlxPS9MdK17c1JNHs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF576sQ/vdtWTrVDGzJVmMWrUuh0MNEgV/gRGJGLWDAlRtn96mA
+	TycjVur7NT6n9YPCv9TTz+hNf+lXFMKHD3fm5lel4vmB7QGoc8rpPea9Qw3rmtih0ZpvUDPmv3r
+	Ot04BTnpRFzt19eynDC4u5Pdy8Lk1lnE=
+X-Gm-Gg: AZFdTZf9O03Lterne2bOO2ep/zVabEJSxk3kM/AGaxEtknoq1xPFo07Q9Ap2ZraIYcU
+	9cWIPXJpJEqd/g38Q4jotH23Tx6OeQkQfTdOJ5OvVm/2JTcv4aTagdZJIa7QyKwu+gbdfAhlqa+
+	5gjKUzoZ6PXSWJ1cbalow6qUUaeC10c2LfOMfmfNnFd2FYYsRBbVD9tRTWmb4yZtWlxIptti4+3
+	RWuqSHQumi07FMfIzyYVkaIff0jldrhfKBETJxbbaBCfpYh2aI6cEmN9lVxvzurkWIUiwbnmi1V
+	VJm5reAfRfyb123r7/DzJ+cCHnuE5Lq4VMtogtck7ip1hRd2AIuMRwbD0ioUVMTdDp3dWN89IZ2
+	K/tfA0QGXT6O3uPFBlVH+EWFXcRYeeh6NORI2i20YeUwjWvUcZm3rD1/e5A==
+X-Received: by 2002:a05:6214:c89:b0:924:9436:54c2 with SMTP id
+ 6a1803df08f44-9249fcb1361mr284185596d6.4.1798199080612; Fri, 25 Dec 2026
+ 03:44:40 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,94 +103,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261225112620890x98Udt9o-aXVkltI85Ttz@zte.com.cn>
-In-Reply-To: <20261225112620890x98Udt9o-aXVkltI85Ttz@zte.com.cn>
-From: Guo Ren <guoren@kernel.org>
-Date: Fri, 25 Dec 2026 19:39:17 +0800
-X-Gmail-Original-Message-ID: <CAJF2gTQmcdFODc2Z+6ehR7TEYeKSUX2f37aSqBN1TzPooy38RA@mail.gmail.com>
-X-Gm-Features: Aa3M54pukMQBhxDG4tFHRVtKttwkdr8AKowdOPryDLS4NSpfpcq3sFX_dsynYoM
-Message-ID: <CAJF2gTQmcdFODc2Z+6ehR7TEYeKSUX2f37aSqBN1TzPooy38RA@mail.gmail.com>
-Subject: Re: [PATCH v3] iommu/riscv: Use 32-bit MMIO accesses for 64-bit registers
-To: zhang.cheng35@zte.com.cn
-Cc: zhangzhanpeng.jasper@bytedance.com, robin.murphy@arm.com, pjw@kernel.org, 
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
-	david.laight.linux@gmail.com, wangruikang@iscas.ac.cn, zong.li@sifive.com, 
-	cuiyunhui@bytedance.com, yuanzhu@bytedance.com, iommu@lists.linux.dev, 
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	tomasz.jeznach@linux.dev, joro@8bytes.org, will@kernel.org, 
-	zhu.chaomin@sanechips.com.cn, li.hao305@sanechips.com.cn, 
-	wu.yong11@sanechips.com.cn, tan.hu@zte.com.cn, jia.yunxiang@zte.com.cn, 
-	dai.hualiang@zte.com.cn, liu.wenhong35@zte.com.cn, xue.lei1@zte.com.cn, 
-	jin.qi@zte.com.cn, liu.qingtao2@zte.com.cn, ye.zhihao1@zte.com.cn, 
-	lv.yating@zte.com.cn, he.yilin@zte.com.cn, song.yuna@zte.com.cn
+References: <20261222-sc2-pinctrl-v2-0-1c5966113162@gmail.com>
+ <20261222-sc2-pinctrl-v2-1-1c5966113162@gmail.com> <20261223-bazooka-mantra-61d57d5ce88e@spud>
+ <CAEsGsFnOomk53qAh4h+Y7oBvnjXay-5hBZt3mmcQbpV6t3uVLg@mail.gmail.com>
+ <5516705e-6ebf-43e8-b923-c6ddad5bba39@amlogic.com> <CAEsGsFm5Ptp-f2s3D4m2G75yqF8=W7s96ia4x4m0S5dxjM+ByQ@mail.gmail.com>
+ <2263aff6-6cac-4bfd-968e-fd695f9c3f16@amlogic.com> <30369e77-376a-4886-85b5-172b65022905@amlogic.com>
+In-Reply-To: <30369e77-376a-4886-85b5-172b65022905@amlogic.com>
+From: Mayank Raut <msingh2127@gmail.com>
+Date: Fri, 25 Dec 2026 17:14:30 +0530
+X-Gm-Features: Aa3M54rL_fV2zXcvSHLxbevE2UxNM-GfBw6TYtcv5jbtWUtAXa4buq811ECYwds
+Message-ID: <CAEsGsFkyTuq8BYta2UGiQ4wYDUE9YiMcbvAHp1xBsu3OyAaPew@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] dt-bindings: pinctrl: amlogic: Add SC2 peripherals
+ pin controller
+To: Xianwei Zhao <xianwei.zhao@amlogic.com>
+Cc: Conor Dooley <conor@kernel.org>, Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
+	Jerome Brunet <jbrunet@baylibre.com>, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Bartosz Golaszewski <brgl@kernel.org>, 
+	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 25, 2026 at 11:26=E2=80=AFAM <zhang.cheng35@zte.com.cn> wrote:
+On Fri, Dec 25, 2026, Xianwei Zhao wrote:
+> This brings us back to the inconsistency: GPIO_A14 would use an offset
+> of 14 for pinconf, but an offset of 0 when used as a GPIO. That's quite
+> confusing.
 >
-> Dear Zhanpeng Zhang
->
-> Hi=EF=BC=8C
->
-> Why does the patch remove 64-bit access ? We suggest that adding two 32-b=
-it
-> accesses support as an optional workaround while preserving the existing =
-64-bit
-> access, rather than removing them.
->
-> 1. In issue [1] ,Ved Shanbhogue pointed out that "Software may access a 6=
-4-bit
-> register using either a 64-bit access or two 32-bit accesses. This choice=
- is available
-> to software; it is not an implementation option for hardware. Hardware mu=
-st support
-> a naturally aligned 64-bit access to a 64-bit register." However, this pa=
-tch removes
-> all 64-bit access , which is inappropriate.
->
-> 2. The original RISC-V IOMMU driver uses 64-bit access functions by defau=
-lt.The
-> two 32-bit accesses should be a KCONFIG option or vendor specific switch.=
- ARM
-> added a workaround for two 32-bit accesses rather than removing native 64=
--bit
-> access [2] .
->
-> Above all=EF=BC=8Cwe suggest that adding two 32-bit accesses support as a=
-n optional
-> workaround while preserving the existing 64-bit access, rather than remov=
-ing
-> them.
+> Therefore, I would not recommend making this change. Keeping the offset
+> starting from 0 would result in minimal code changes, and we could
+> simply add a brief explanation in the DTS comments. What do you think?
 
-1. There is no guarantee of single-copy atomicity for 8-byte accesses
-in spec. Quite the contrary: the spec explicitly and unconditionally
-states that "Whether an 8-byte access to an IOMMU register is
-single-copy atomic is UNSPECIFIED" =E2=80=94 with no qualifications, and no
-exceptions attached.
+Hi Xianwei,
 
-2. The phrase "may be accessed" in that sentence does not imply any
-requirement that hardware must support 64-bit MMIO access =E2=80=94 it is
-permissive language, not mandatory.
-Notably, the very next sentence regarding 32-bit MMIO access states:
-"Registers that are 32-bit wide must only be accessed using a 32-bit
-access." The contrast is telling: when the spec intends to impose a
-strict requirement, it uses unambiguous normative terms such as "must
-only", which is conspicuously absent in the 64-bit case.
+Thanks for looking into it. I agree, offsets from 0 keep pinmux and GPIO
+specifiers consistent, so I'll describe bank A as a 2-pin bank with the
+datasheet names in a comment.
 
-   MAY   This word, or the adjective "OPTIONAL", mean that an item is
-   truly optional.  One vendor may choose to include the item because a
-   particular marketplace requires it or because the vendor feels that
-   it enhances the product while another vendor may omit the same item.
-   An implementation which does not include a particular option MUST be
-   prepared to interoperate with another implementation which does
-   include the option, though perhaps with reduced functionality. In the
-   same vein an implementation which does include a particular option
-   MUST be prepared to interoperate with another implementation which
-   does not include the option (except, of course, for the feature the
-   option provides.)
+The registers still need a shift that the DTS cannot express: pins 0
+and 1 of bank A are bits 14 and 15 of the bank A GPIO registers (bits
+28-31 of the drive strength register) and bits 31:24 of PIN_MUX_E. So v3
+would add SC2 match data with a multi_mux entry for the mux offset (24),
+like S7, plus a per-bank GPIO bit offset (14 for bank A) applied in
+init_bank_register_bit(). That is about 45 lines in
+pinctrl-amlogic-a4.c, and nothing changes for the existing SoCs. I'll
+test it on the board before sending v3.
 
-Ref: https://www.rfc-editor.org/rfc/rfc2119.html
-
---=20
-Best Regards
- GUO Ren
+Mayank
