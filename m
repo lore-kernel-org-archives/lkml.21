@@ -1,100 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=74.125.224.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1798180902;
-	b=ZYv6IAEIHS0wcl4wtiqZigKL9261AcKGYPy/prUUMdf/68G35sMgDf7kuPisr4C9vQjK
-	 SKaXThX2WVh6dkuW3+lrQV/tHB7EltnkCuN0dLDsZhb1VBN2jJnO7RVULfkeZI1cgtQpU
-	 BCWAwLD0dCuvv1x6LmFNkBgyTwSbT6eIV36ZBX9+qpGIczd1m6e/XtNbmYKDiDLyV8lMH
-	 8c4N70HegG77GybF/exEhJiA5Ux3STNSXP+Q+Y71ZF9KI6C7Z7RYheQZJGY9utmfnCb82
-	 BrgmhLkkQfRAqTAT5PREODRTSCQh3ijizOucPjVSzQtMLjvAoEesji5r0rKgEsbRA6A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798180902;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798180976;
+	b=RCqkYFb1EHnu9mZqZXwuWG5yAdQNkP7k6A9okvUDDvkiTJO0/aCwXvs9cmA270YBc+v0
+	 RlG2rI85EvUf8TaGl7+i51/dD3k/GaAr+z2e4GoFTyZgwovgky/PJH+O822BkRdGBpxXp
+	 4g1uv7pdjcAx0TQ6etjR4ycnOW9DgqX5VT8WZN8Jw4G/lz1aajj+krp5E2NbQAsaCRNTx
+	 kVYxddJ23+gwWa0kSOmT2zXhiqdvS+SIvFvhkZEjLIxsmswBhrg5wKAVPZTM3BTkWVg6f
+	 r2QvLXrJMVYmY7bX6fD1N9vKvN8+L/ne9skMbHw54uMqY1f9T+40ELei7HrBjsAGg3g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798180976;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=SfxT915EgOSySD4PAi8GoDraCXBQ05eAvhjWQjSr5hs=;
-	b=h7LtPcIco7adONLCkzqeuREgeb6/myxo074PD2G+RTGsUnWF+TepXKw5C1uUCj+0jivi
-	 O42S/RjDNDwtWqX6AfmuANF+iIQbtODT/tDNW07b9J2zWYafu85kZX6Z2U7aP8B11XWq5
-	 swSfSMtnFIXFa1igLmCXH2AvLBeTJeV7iXJYEWY5g4q6yNcpcUJAy+Unexbb0OY9jyMIP
-	 6Oy0NpUmgDsGPTKBGREFgTc0S9eY67dPxmg8a9XBeeTKXlU2rjK7tXsnbYVrIm45l2SW6
-	 6t9Wk83N2p/msuW0xk1cNzt3xzbSn0BBSFaa9Bd9p9QPSLxcHF8pDVS4iJ26vdSXueQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jJ1SRfArGmwYTHmHA0hzVDvqxPRyP8kIAjX4KGbu9/8=;
+	b=qBqcOeAE4ngfxr4nza0TI0wSfRXfCeiW+fMeHjm9ZRm4dgpyBNPlWhgV4y7yy+wU82DN
+	 8JnIAbs14hh3/0fCI5ovFy59nodpyNbywOi+YoU0NJhAMlzxe2xDPU3CFHoa2YkNu+Rvy
+	 bOG0KFXHPl3odWpOTJYPwb98ChgcYKA+HN6F4JPjcA8CCdfYLxhM3Mu5t8MXOR1xvIDwc
+	 WnySgeLtshnL7jeT7CACpT8G5CztM6EYbp+pL9qIRC1mAxEcSYco/n8Jz4Sjw2onhoEzT
+	 6S0EMwcHwVu7nJJg/PROxV0NTTLWabu1ZpILmx/E3vxkVOz5kjHxXwUXOW9QtcImvqQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J2uBrUtH;
-	arc=fail smtp.remote-ip=74.125.224.53
-Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XskLYMEO;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01E75606A321
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 06:41:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01E75606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6C69606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 06:42:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6C69606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J2uBrUtH
-Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-681efff34e1so2820966d50.3
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 22:41:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798180901; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NZM1PQhex8apuu7u5V4ojC0IIMZgWfsWvqQePjqyTAfM99SKJUz+hh+uCiJyVhv3CO
-         a5GCifclrAKR0xPLJWIEy4OXRDCIUlYNq4VhLq22SGkOgALGtbE1Jz9m5eGvrumMNd+7
-         aulgpqupAsD/KnF0xnFUPCymYa+hWvv46vaT9kJ/3ksB7A+Xqv3ecILRk0VldihAbHKa
-         8g98RSDb3+wS3x3CaDZ9PnYmVECsRA9kjlb67Bz9TKM3Xi4FxcXjSA9XO9iPoPW6xqEH
-         t/ENSqZPvGGL9o998x+vn7rmplCQhJXYsKKDuvIBzHiQdFRwKui/ZTEh3gzxoZ8w07R+
-         shVA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=SfxT915EgOSySD4PAi8GoDraCXBQ05eAvhjWQjSr5hs=;
-        fh=xhs41kufXydI5wSD00rvr6yxVIGStd1nyqXkba0mDF8=;
-        b=jh2Vggr5kUbvJD/G/ZvEnnW+td3+6eDNIndf3+jxlMtoZFRKXlBNhaaXnaVo33nRvX
-         /oOEdKmJnVx+Xo5qEMTPv1XCgtBDfZETFXGXAKfn1d9grBFRVIyMKyailAspSozVj91k
-         uK3ktHtRlaNW3Tdr+nfQpMXPk7E/O9HB5/x+5F56UosUIPz54JxzQdnfsoh08NyUdPAC
-         pXV3ae1Ollpr0R0FxDNCjooKRh4MD7N6In0VW/WyoD0KKSA2oZGfFwten3Eznj00EGqR
-         qsoATC7B9MEeZ84+E/mHcrA+pVWIvVPSJl80DtfkBbn5Dr/OmJ1NpQiPfIfF1hoia2Lr
-         rKeg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XskLYMEO
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso4844910eec.0
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 22:42:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798180901; x=1798785701; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SfxT915EgOSySD4PAi8GoDraCXBQ05eAvhjWQjSr5hs=;
-        b=J2uBrUtHzqKPs2IkDWJ6+cVUbIQZ1aEF7SXwuF0LUf+fK7Q/OJ28U7Ua3QjLwmzHKF
-         odq9FI+GmtXSE2NeKzdUgap+2LUTkuUOcddp7d4FKIWMl6UJqZOk592bZgPaoHXDwIsd
-         DhTr5UyRe9SU39+OUOEeSXb6M6HXXyPGNXi3vChsljiOw17kzCAuOOAAjgvs+1VbaqyK
-         Bt6udTLTg1hKRePWLul5Wccq6RJbVnwjeKyfcYgxYHV7Sr+i1GLWHKx07kbE5LNxXroX
-         n1lInjh7TTCmJzrJbnBN7yBtV9jKx4LrrWnEtzKiKZp+HJMTIIqqxkt8Bf8F9sdXd9uA
-         eFyg==
+        d=gmail.com; s=20260707; t=1798180975; x=1798785775; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jJ1SRfArGmwYTHmHA0hzVDvqxPRyP8kIAjX4KGbu9/8=;
+        b=XskLYMEORwY0UgQIJKxG7pI3Z4GEHEX8xKUH2N9OdWUXZN1muF/p5yhFCThwkNaUdN
+         BtCvTKVYhmKbAKfQ5idN8uyc+DRln8i8V9cw6jZnppkrGER4NVxusFrWs0fuzrIND80Q
+         onBcyOi+rQesB0Rh0TjDgwJswbV/Hzu6EfSW6O2s8OFpU5yOFkjbDI6QoxqBCLs0CmTR
+         T64KCDdDJf81sny6ycrLoHcx7tonKtMSo//zn9Ofzvctaqzpwk53o2ly5wDHHgi+/23Z
+         VHObBJ7ykOncFJT/i6izmmWseG7FmljW5YzX+B7PNxid80hDFIiobbdFtVxnMkaEQK+D
+         ImtA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798180901; x=1798785701;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SfxT915EgOSySD4PAi8GoDraCXBQ05eAvhjWQjSr5hs=;
-        b=qcx5PTrEyXU2fxtteeHDxgIWGk/m2NfeMap0mheBl54/qC27ZTNYHjVxz3172qFehE
-         fwFmrGyg7Qs6lzUdZM/ZuKF4LMYjWYofsGpNYg306Pi6BUeHlD+18bXqJx1tga5eB3t8
-         NgOJaCTUMsw382waD8IQdoZqG1OTMFODNulfFbMw/68UuG1VFbKxG2HKS3jHBhSbTgGC
-         MOi3C+4B7/uu6vKkbTZY/G9jT6snM5k+IBwHTAcLcGnyJr3vwzJkL73YMbboC1Nn5ICy
-         AQ0Iu6NKP/KCMZyTsasMJmvyMDzUyG6NpPQRzdOCWVotW+X0d0Jp2DIT/mbKz/mQSNJz
-         qxoA==
-X-Forwarded-Encrypted: i=1; AL+hErH58t7G9fEKnredlk7EZbzHq51C1ot3U6UcN/SmF45cuGI+s5z5ECTfZjOpsRjEmE4tSh8pFMCc5OgAu5Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFRA4CrWx/TBSkX6vrVyvDwXvKL1K2GP026PD//iK8crDGqfYyO
-	kM0EbDJFB9Ofk2StyImFAZxM0fkfsIfYl8Md3ivOFeKTv84K0gHdBomrG54VbbQE53aw74gfdqP
-	pNAdxjERbtR6xiGbLqZquP4F4G14+QaQ=
-X-Gm-Gg: AZFdTZfbLf6RcvXpfr1T/RA+sjq9lGwZfjtf4FNvDdHxy91zCNg5baI185wX856lWp9
-	v5lUaL/w6pcATYdHoKNEjoI7LUAKm5iLc0ktq8wDVHrdpDNYlf2+COlODt58Ak6DsSLE+G2umRg
-	hOiBiQ4bQ1xKw9H5kRKPvgfWP7Wyt3d+k7RvMxEm2Z5WufmuY7WtcQzd+zRweagNH+DDp6u9M7p
-	nNLPDIWywDqFZ6j5gStrNf8FNigOO8kIQ1wRlIwpJVNZ/66R509sB29o3cYGE3OtWolPiYZEkRO
-	MoCl8FmLwTUbAv48+zS2gvnYTVmAplQFuRmDzk7sZOMnd6D090ajcSre+k1lzzATYgZ4hrXDEOw
-	2kGlTHR4YfD5XfB7l2b57LeeW8Oq8+PA40tEX9DR5PuAEbhNPdy4FjD2IROnf
-X-Received: by 2002:a05:690e:1201:b0:67a:5ed4:9507 with SMTP id
- 956f58d0204a3-6820ebdf14dmr3681639d50.93.1798180900989; Thu, 24 Dec 2026
- 22:41:40 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798180975; x=1798785775;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jJ1SRfArGmwYTHmHA0hzVDvqxPRyP8kIAjX4KGbu9/8=;
+        b=pHtN7MAVV5opGz+kbJeRC5ptqEswPtwvc5d3U5D6nj86IIhT2vcDO13HLhzgqP/843
+         XF/i97LR9f2OPVqqrApiUqwQqtyP5Shl/bi1PJRsuheKujI40mF+f05cmR8uZDuXvFia
+         v2oAmSwEdIo+YCe1k38Egkn3TTFID1REknaq8TyXccJxH4/zl30em/8rlCYKeVN6YotX
+         T8+5T4e9OEmJ/CGHsF1DbccjR1KaN2mTrA9gPUUSBLyzz1aFPQwSqd0DbSJ/i/Nu00M6
+         1+zd5pzxXSLZY5UVRw3oAzJEXbfo3VJVmULctY0d9PTbEGHLgLPJUja4ydmvbHo/yE8Q
+         jXSA==
+X-Forwarded-Encrypted: i=1; AL+hErFt2bA2lgo0zhRvsmPlon2040yy53BTbW3bSZQi2bX4etjpwt8rKmuljaEjNoQ4ivZW8VinS4sfoOJ0GBA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGkm1/+wyp/5Gpdl0Tp+zE1ejbml+V6OoG7wVbYXHb7i/5cCDUN
+	nxNRsJl5fnI1yiJQ2+fIjpQGnbFYT1PrL6SPhy/nPSUOoa5aqTMjjjBO
+X-Gm-Gg: AZFdTZeZi7rkzG4pjsXduHtOSmYqLB+LwfqZdyRpw2ZhfX6s08XrRVQ1gpbQB6yINCO
+	3v/COqSudYn8cat32ypM9zNQXVAYf7B1Gffk3Ujeo/bfJ2bEMJIFJP37W8RxuHFz4NF33iui4yD
+	p9W5BvYFCPyGbFKqz1/KkCkocCzRANf8wcexxT3VjS8/MNyR35TQZ9BfFoIXBp6NNdWd4vgjomo
+	7ucOwc282TFftfrpRlFn0jsTB+bF6nDJqaaKdHiHnxL64jqS2zDsHvqwrz9bP7MxD7XLREtlZI4
+	ZaSZoa6OZ8LPe13YmqrgEmSdSnT5tHqdXVqrIQ7/CdaVu/PmAkHKnN2P6zw2ELIq3xZy1MGdORK
+	Zx1vMR38DMGRwQlYUKGax9NNgx83fxADtZ51x0ug5IjRp8ibVOGiB/WSfGgeL0Uj8AM7EBIfpU9
+	c6+S7YwXInF64K1MkaHJ+TO354nc7+i63V110XpecdRPllw8fq7ZfpwFTSJkyD/Uceo4xuXnUQN
+	pf881von6CBj/kGI6QJQMU9s/eE1N1yy+ZJHfR2WvYOIO/nwZXEjUVPuYybRdL94aJPBGKT1QxD
+	BwYr0QKF44v4f8tWEhUmn1UZI6MOoFOsUTG7BNPrEntPCjQ=
+X-Received: by 2002:a05:7300:8c2c:b0:38a:44df:5d21 with SMTP id 5a478bee46e88-38b27905219mr15134119eec.25.1798180974751;
+        Thu, 24 Dec 2026 22:42:54 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d065532a6sm23124141eec.25.2026.12.24.22.42.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 22:42:54 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: "Rafael J . Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>
+Cc: Zhang Rui <rui.zhang@intel.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Peng Fan <peng.fan@nxp.com>,
+	linux-pm@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] thermal/drivers/imx91: resume device before devm clock teardown
+Date: Fri, 25 Dec 2026 13:42:46 +0700
+Message-Id: <20261225064246.147738-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,54 +100,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261224140550.1456835-1-congnt264@gmail.com> <179812133260.3287.123287774755421506@kernel.org>
-In-Reply-To: <179812133260.3287.123287774755421506@kernel.org>
-From: =?UTF-8?B?Tmd1eeG7hW4gQ8O0bmc=?= <congnt264@gmail.com>
-Date: Fri, 25 Dec 2026 13:41:30 +0700
-X-Gm-Features: Aa3M54p7gelVmGZKHCMGknfDr_RWx7T5XOQODhEpr_iL1qdu6GefHxkDFxnCU6g
-Message-ID: <CAJpJ=Gs85vU0d891dWnG7wv9cnsN4d5yq8n09j-F5Fo-jx1bRw@mail.gmail.com>
-Subject: Re: [PATCH net 1/2] nfc: llcp: free the SDRES TLV list if the netlink
- message allocation fails
-To: netdev-bot+sinfo@kernel.org
-Cc: David Heidelberg <david@ixit.cz>, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Simon Horman <horms@kernel.org>, oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 24, 2026 at 9:08=E2=80=AFPM <netdev-bot+sinfo@kernel.org> wrote=
-:
->
-> Hi!
->
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
->
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
->
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel messages.
->
-> Please do not repost the series just to address the above. Instead,
-> reply to this email with the missing information, so that reviewers
-> can take it into account.
->
-> *IMPORTANT*: If you do repost (for other reasons) - please include
-> the relevant info in the cover letter or commit messages.
-> --
-> The evaluation is done by an LLM so it may be wrong, if you think
-> that is the case please reply and explain.
+imx91_tmu_probe() enables tmu->clk with devm_clk_get_enabled(), while
+imx91_tmu_runtime_suspend() disables and unprepares it. On unbind, the
+device is runtime suspended before imx91_tmu_action_remove() and the
+devm clock cleanup run, writing TMU registers with the clock off and
+disabling an already-disabled clock.
 
-Hi,
+Replace devm_pm_runtime_enable() with pm_runtime_enable() and a single
+devm action that resumes the device, disables runtime PM, and then drops
+the usage count with pm_runtime_put_noidle(), so the clock stays enabled
+for the remaining devm teardown.
 
-Both issues were found by code inspection of the error paths in
-net/nfc/netlink.c and net/nfc/llcp_commands.c (assisted by an LLM
-during an audit of net/nfc/). They were not triggered at runtime;
-both patches are compile-tested only.
+Fixes: c411d8bf0699 ("thermal/drivers/imx91: Add support for i.MX91 thermal monitoring unit")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+---
+Changes in v2:
+- Hold the runtime PM reference across pm_runtime_disable() in a single
+  devm action (replacing devm_pm_runtime_enable()) so teardown cannot
+  re-suspend the device before clock cleanup (Sashiko review of v1).
+- Link to v1: https://lore.kernel.org/r/20261224170934.1874273-1-congnt264@gmail.com
 
-Thanks,
-Cong
+ drivers/thermal/imx91_thermal.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/thermal/imx91_thermal.c b/drivers/thermal/imx91_thermal.c
+index 081e9f812886..834f4cc739e7 100644
+--- a/drivers/thermal/imx91_thermal.c
++++ b/drivers/thermal/imx91_thermal.c
+@@ -172,6 +172,19 @@ static void imx91_tmu_action_remove(void *data)
+ 	imx91_tmu_enable(tmu, false);
+ }
+ 
++static void imx91_tmu_pm_runtime_disable(void *data)
++{
++	struct device *dev = data;
++	int ret;
++
++	ret = pm_runtime_get_sync(dev);
++	if (ret < 0)
++		dev_err(dev, "Failed to resume device (%pe)\n", ERR_PTR(ret));
++
++	pm_runtime_disable(dev);
++	pm_runtime_put_noidle(dev);
++}
++
+ static irqreturn_t imx91_tmu_alarm_irq(int irq, void *data)
+ {
+ 	struct imx91_tmu *tmu = data;
+@@ -311,7 +324,8 @@ static int imx91_tmu_probe(struct platform_device *pdev)
+ 
+ 	pm_runtime_set_active(dev);
+ 	pm_runtime_get_noresume(dev);
+-	ret = devm_pm_runtime_enable(dev);
++	pm_runtime_enable(dev);
++	ret = devm_add_action_or_reset(dev, imx91_tmu_pm_runtime_disable, dev);
+ 	if (ret)
+ 		return ret;
+ 
+-- 
+2.25.1
+
