@@ -1,97 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798177554;
-	b=rEEXbRitJzrgKhj+jX619Syd7gRH4MyXpz4SfoBpSjj50+XQbRH9aUv0Rh59+VnIFqAe
-	 s+DHvLqfVNnpjuazoxcD9UweyfOVGecv4E3njnIYg7R+o8ZBWWQ041+eZRjpVJYXIMLCb
-	 VjZazriAP4CG06tdKumG5As1Yzi/1ZvBaEbJHzyVkiBZsFz0L20aA4LziUfpn1tNy/vRp
-	 gqDoB2Dc/ZUcnxHDskdtQ5uswRAHlRuqYMVre22wmunTFlHXMbgLoYDsmk39Ed/5ZAi2F
-	 4nKyH0T1Ry3HXhGZzr74aJgoNuzi3Oh0yS55Tq4JGwLo7404sq1RC2ZUOrI0PN1fRyQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798177554;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798178240;
+	b=z+YhXMJnD+AdYAKN9R3walfg51sPM+1FiDt3vsKz4L7cmP2LmQKt65eNeDF1uYyccJOJ
+	 CGEnQAQDaeIDobiarIb7c67X17K+6fZcA1/phTZjRLfaevCViaWsQ3DThl/7AOml4tcrT
+	 i9abDWpLPXTpFXL0aFtaGXdhiHOrb+oGlHXPcLDTjwjCGm6uH9Y9OCPpgqaQgEy57qRmV
+	 DNGl0XQV4g/PNFisKkB6h75fg2Lkjk0D6EGCEwVltwTozByNRejv7kQ3/LDU43S64l98u
+	 BrXnUh8RxkHrDiDdxf8w50N9/qc5yYxIvV1tXHlpYH6wUvzyyB/4o+i3WWTpQZIyp+g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798178240;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=MHW0wV8MsqK5aT3dglvyz54IWCn/FqigwsJOE3zWih4=;
-	b=cmV9SEVniWc8h7RrHJExo6ohnMIACTbdNOO+lVj1kT5RCXaRqKl73OhE6UISYdXk415+
-	 kIIRxOgMJaOMXgjmY5pOm97K3Gso3kSlqcuDM43saSvci4cTfLIJELjsPFmKFw9gaVPlM
-	 mEzQ5bKOkX3IbuSVzAfE0eWEo1W4n5/B/Vh11BAitVOP6h89wf+qBDbO6cTJiyF7Y4rXA
-	 +yeS6oxITNXQAl6YLkROgN/RjrFyWXIurp4BcINxdiiiksmP6PkKoPI3reFVmqbde1gE9
-	 1PT3A3/Fi8t1jyKn2AOzTzpRExrJTCOZ96Q5KoraajbnINEhixc5FDODmlaUtt+idqw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 From:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=nLPpfkESy351mWai+qfqMD0kyoARR/J69FjgEq6c63I=;
+	b=GLRs/QLjbelmKzIoAQmiVgsoHVak7IgF410sR4nOZ0TDsN4kbAPv96uxc4IwZU5b34CT
+	 DDSmnPHgMATspjSC5peoGmbSOrWooYzpAdF5UzSrLAfDtpuRcFOybwLtVuDYmPs6UC0u4
+	 hFO0A0KI1ux5pAw0RAHg+RAKIOgBJnPG6EaI27ttpAKdzZHfc7bP0ybwHw8DdKEHcxlpF
+	 oM/kR8NQkahaHyfBkdRsJsVnXrzPMzfQMQc7+b3MCvikkQWMzSgU4Gh736pERhUulVhJ/
+	 Ce/yqpxXpk7HhYWnsrj4d3yKxkrBj3159/iDGPwT8zR2QXjPyWnFspWlW5IejUQNaog==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cefsBB3t;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cou8Cahd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDB80606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 05:45:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDB80606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DAE6606A31F
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 05:57:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DAE6606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cefsBB3t
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38aa699ce1cso5627308eec.1
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 21:45:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cou8Cahd
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38af265f23cso6822737eec.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 21:57:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798178238; cv=none;
+        d=google.com; s=arc-20260327;
+        b=FXe8VycnTGQ4JGBqEuSegqZo+UN0WKXOet6uUJy1qCDo2Nyr0hV7UmoLc0dvNiHqX/
+         uevpmq9I6fMVbrn55KZp2TqIrGPC0qIBST3XmbIsmU8tbYBATh0Lt/dHrwPGysENPh6I
+         kRkcSBxJ0Y6E0oQ/W4yx71Mfwz/Q+B8daTe2wQ/CzCP3Ef2dQdzTrTxn/eGKe1Cgu0kb
+         fXRlI9pgY1HWI6ZlYBKRPmIckMrVZOaXtc+tt7FytzNE2g/+4741C5S195Dl5hCKq9wc
+         et7yacd6Gu9U2ISqorSpMllA7ztoNJxA3sTQTGLcyaDKywTN8a+bL9ymDPx+KFudes6I
+         ahJg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+        bh=nLPpfkESy351mWai+qfqMD0kyoARR/J69FjgEq6c63I=;
+        fh=WKmgFBXeALZkahNGeFJkdAz/kyxU+MOA4gVi9si+jJM=;
+        b=AjfWf+FitF//T2PxdvsYNt6Y2JaqIgG9+rn//89picd8TDZKjlrowMGMiGUZumYns5
+         JzqG+1tSpCpzEC29LVfdr86tl+U4Yjj+J2Vh1e1R07RAV3qQiYdX/5IYXEODJsSgtxqy
+         wHI26b/ijfa6dEMX9zKMlAJNwjiJUuqErRFiExxT04zGay9aCgnARfo5Du70F+aFJ8ha
+         n1ysoyYGb8EbAEdFbykG0huP8bI32Os9W6RZkpFp+TkJwwov7RCworqqx7uo6O8eWF2y
+         G8yfy/RVOjLpkwp2j/cHVi+nE/u75uBSU53aZKvrZ4iiPZKjJUyO5+Sb/2qtcx/nsZyt
+         zgSQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798177553; x=1798782353; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MHW0wV8MsqK5aT3dglvyz54IWCn/FqigwsJOE3zWih4=;
-        b=cefsBB3tVHyJFKVVHJJnYW+KvVzW14ZQbFLW+NNIEOfAfP3LHri5qpn4EPq8BOA4wi
-         4qAEkm/cctT5IAXXVgaHLSNUzi4ufnNqNr9wfsKNSdA6TAaJm1ahVKjAhcainabMudMj
-         iTLgVey90Tp8tNOSNYn/KQzpmTttNEggD9FgAcZAshO5GExDJomXjCiI9U/7VuDN92Z0
-         HKo1DM5MV8r/d6Uq/kpP13qeScdbBNbVmNBrzg6afalSC+1twk1sUc+3cDz0v66EIF2c
-         qRHOrI90PvFKXpuqEINwSNyukA08v5c313+nVXhDF4Vgv/hGnG8GUhoE0uth1fOolcKY
-         LiiA==
+        d=gmail.com; s=20260707; t=1798178238; x=1798783038; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nLPpfkESy351mWai+qfqMD0kyoARR/J69FjgEq6c63I=;
+        b=Cou8CahdUGJGL3gi/RoO4ZJVplaRyhkm5iLb4+3RVxcKzucKDE6S8zi2uqQ2HZzv5X
+         L+bzkrYvT7ASMVZnSxrh8cbDpt2WpgsD3RQhcbuTi17m7ysam9kdievrWWYkRmX7J3f+
+         p5c1MepFCEO9xCjlQfrxH0NHejVczxLWixOrTf45O8An3dBsPM5m4ks8H211E5aOXDzf
+         G5a4Eyw39a8xxKIFnAm9c+ZW1zGlEVVbmqQ3cDZA94rb57WlGL5U0WdCr1pXyDq/E6d4
+         kbP5sHRX+J8XSup54pJA2dty/ImGNamYEDol78JH38bk66M9na6BskwbgXkG5Y92NNMg
+         U2oA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798177553; x=1798782353;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MHW0wV8MsqK5aT3dglvyz54IWCn/FqigwsJOE3zWih4=;
-        b=iPxy/1V5duE/NfYcj3KON16LmovLcFxovZLkgCL6KMOT+IO9AcMmavrn7PQ9e95F7l
-         lRVWCqdA9iUbTJ7kLZqKqbCd0OlUkQ4H8njOIkQbxkwQteUW8+nUg+HELzr7tSoWFIGp
-         7OAaQOGXs62z3jW5rrrmUbnAocIJNBnPFhmSOO6BWX4Byuucftjl7MqPRNELTUrJypXs
-         kHFuMdvU9CTGBevo02Wd1Lks91dJ8S1MJcN9uvTiYnOotaG3INU5Hj0JKbcIu7023dpM
-         lSOWEcLZmb/LXyXcBtNGHVKH8ZsVT8/s2uoXHYpCoKHQ4ef6zF4ON53xs8cpxPkTmh4v
-         bJ9Q==
-X-Forwarded-Encrypted: i=1; AL+hErFgN605JB5Zt30R0dxPI6vwj55+BxxoahV4xjDHrPL/HYKheqgbIBYdKHUDPEZi7FCFlLyuftkiOYK0uZ4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGSfrwYJXOl0KNMBivJLbChvsdszGUykKqM9Ljz7doV77kYfz9U
-	lklCb3+i6JTZiUF7byS4g7B6VCfIoeBvJ/yLJ8kDXBeiLyfSKJGxcNCF
-X-Gm-Gg: AZFdTZe9Cck7dCA+hhoFbIt6Gz2D2B7PqO93++r37FlMpwsGH2Suj3qwgHcItcAuA2m
-	ab6gbac3YzRLFIfvf1wC5UjJHY49DAPC6QedENzjIXifQYSnIGPMrVkXQzRL3YwhNnzsKjE7N44
-	VppbRb9A2gYczbmHlnZ0YczqCRIoWne8XKk2PJaNfrGTLPxBtBKfEZ6Zz01cQ4vLbKffDTGRT5i
-	Aoe3dI6YU7lS0PjIXdbHrWzjS1ffuMa6tcIkYq3o0SOzbWIwtw+CI6/4z2V8oLTiG5xaBbb61Yc
-	AUTGn0le2J+GhckzSBnfxMiVLOuDoZtcgTBJ+kTXW+r38bDZ8s8EIY7U1+VuPHkU07YDGhqdxD4
-	vYo/v3YKi827SkZTewTqIJfLWF6Xa0jcTHz7Rw31tESIPe3cH4OCwHh0ixRCTavmeZej/vkCpqh
-	8HQHEkWsow2rt41ABeckzfXZVRfHvxlznqLSYgF0+GdaDOXRfGoetLXeAF9QzBflygK7HUAU9vK
-	Bl2DxB+blGg03+F4PThEXW8Ud260Pse18TbFvAcR+AQTLGWsXRZijaciTht+X0hmXYJdgNdgycb
-	sIwu2w2ojbPa8DdsY4DAdU2YJCWvw+KfNsUN/XbLFLu4
-X-Received: by 2002:a05:7300:72c3:b0:38a:b324:3aa8 with SMTP id 5a478bee46e88-38b27839c19mr14594923eec.11.1798177552600;
-        Thu, 24 Dec 2026 21:45:52 -0800 (PST)
-Received: from fedora ([2402:6b00:ff18:fc00:472e:5e51:4ce:61a5])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d11f40658sm20541382eec.28.2026.12.24.21.45.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 21:45:52 -0800 (PST)
-From: Hiraku Sato <hirap1939@gmail.com>
-To: Lyude Paul <lyude.paul@maintainer.cc>,
-	Danilo Krummrich <dakr@kernel.org>
-Cc: nouveau@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>
-Subject: [PATCH] drm/nouveau/disp: program HDMI audio AVAL on MCP89
-Date: Fri, 25 Dec 2026 14:45:33 +0900
-Message-ID: <20261225054533.203088-1-hirap1939@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1798178238; x=1798783038;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=nLPpfkESy351mWai+qfqMD0kyoARR/J69FjgEq6c63I=;
+        b=2LN73PsJks1CMf0Xpr2YGx0VXFv/xmEjCQ8Fbqr0X2RlMdRGy20pIJiGdXnl6gVsq7
+         wCWjfl6hjW0TODn+5mJQk0wfZkdSu+oY4MLhoPaimlrV4hL69YNll6GkSa+EkatKrMOs
+         vOJeiHapbzt1PkEf9EgZxaOK3MuJWQyUfMAsbGe1oQMeQHCP6ZtStx0yo8SWI2beh4fl
+         1vTEgAEZnbCsNKG38OACbsItetXLgL+WTBA00HVPmmLTTEK63oYZENvLtqrnWoHdvyw2
+         phhbB93O9Wk1SlaUl4AycfQ5Q0gZD6jcyIfp4sc+bKSqD8imn+DqVVtRB35q5l3jxjvw
+         c36Q==
+X-Forwarded-Encrypted: i=1; AL+hErGwOSLoa3tlm+Zicmr50+YNg9xZV0NEEfkt6jl+AwAwT7o8MvgNgpGyvQzwDa7u5uq4gNGbHT/m9WwksP8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHlF5UQIJOVW5xxs6BOVw7pInw2Y3ildnF18lpSgVyOhwW6blmp
+	vutvjgNAIC8YKnx9iq86wfpVINYSJnnh8o9gIeqNlnac3D6JGpb2X0sV7ZC0qQ7j3O0xhISAWk7
+	sA72WPilkfjVSFhA9qcrqnyMwe8WMCuo=
+X-Gm-Gg: AZFdTZdQy5wohXaNwFsy8zweDKefrdgf3wC/HSL8bGVilvOhTEyquJiYCoPsEuc01kk
+	i0J1+4HL2GCjkNfzKIf3pPLmwhEbjMZNeBq8G8TukDw71vPJma1wkpgtcveaA1RSnfWd2U7zkd7
+	3FkQR3ND8Riv/E+U5i4jrB1P4O9iqYEJafcnWM32IB9m5sB3xdD6v73qJ1iWOmV/ckAbkfkI+u3
+	nZf+4LyM+5fSoItbRZEO8N+vs5TVbbdV8f1eTIqQ9/eXTOXR4zKEL0Jg8ad/Ttp/dwyj9yImXk6
+	3vrrdIgaG5TtWJcAUxV2dPAlaEvrnpb1QCHPe7bEjUNQoqHfm8VV/soNBdLDXOouUbFGn3YpJqx
+	gnGypM3B02ct5cTaUGNwh+gd1YW4TMVb07TjmnC+P7QkCkB7Xxc6hmabuwkLVAcUGLWCiuzjpWf
+	VPzZqf
+X-Received: by 2002:a05:701a:814c:20b0:1b7:89dd:56da with SMTP id
+ a92af1059eb24-1c9b8b32aafmr9636915c88.24.1798178238110; Thu, 24 Dec 2026
+ 21:57:18 -0800 (PST)
+Received: from 407408718192 named unknown by gmailapi.google.com with
+ HTTPREST; Thu, 24 Dec 2026 23:57:17 -0600
+From: Hanyang Zhou <justiceupholdyqm@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,150 +105,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 24 Dec 2026 23:57:17 -0600
+X-Gm-Features: Aa3M54odTU1quj3gJ2fk-X-2VfhI9l5RBbfu2LVuKgRbvfToygMUrMUGrzruBvw
+Message-ID: <CA+TLk-7ct9inR6RE1SGtJcsO23EG1s5uBphzZP36r=trMGr9pA@mail.gmail.com>
+Subject: [PATCH net-next v4] net: dsa: mv88e6xxx: size ATU snapshot buffer and
+ region by num_macs
+To: Andrew Lunn <andrew@lunn.ch>, Florian Fainelli <f.fainelli@gmail.com>, 
+	Vladimir Oltean <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Luke Howard <lukeh@padl.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On the Mac mini 2010 (MCP89, GeForce 320M), HDMI audio playback runs
-without errors, but the sink stays silent.  The ELD is read correctly
-and the HDA stream is running.
+From: Luke Howard <lukeh@padl.com>
 
-The cause is that the AVAL registers (0x61c470 + soff, one per sample
-rate, eight in total), which the SOR uses to generate the CTS of the
-HDMI ACR packets, are left at their reset values.  nouveau never
-programs them, and the reset values assume a 54MHz clock (54000 for
-48kHz), while the HDA audio clock is 24MHz.  The resulting ACR packets
-are wrong and the sink mutes the audio.  54000 is also the value that
-NVIDIA's published GA102 dev_hdacodec manual lists as the reset value
-of AVAL_0480.
+The ATU devlink region and its snapshot buffer are both sized by the
+number of forwarding databases, but the ATU can hold up to
+mv88e6xxx_num_macs() entries (which is 8192 on the 6352 series).
 
-Give MCP89 its own HDMI ctrl that writes 24000000 * N / (128 * fs) to
-the AVAL register of each rate before enabling HDMI, the same formula
-the Tegra HDMI driver uses for its AVAL registers, and otherwise reuses
-gt215_sor_hdmi_ctrl.
-
-Only MCP89 is changed, as it is the only chipset this was tested on.
-Other GT21x chipsets share gt215_sor_hdmi and may need the same fix,
-but were not tested.
-
-AI was also used to investigate the cause.  I reviewed the result and
-tested it on real hardware.
-
-Signed-off-by: Hiraku Sato <hirap1939@gmail.com>
+Fixes: bfb255428966 ("net: dsa: mv88e6xxx: Add devlink regions")
+Assisted-by: Claude:claude-opus-4-8
+Signed-off-by: Luke Howard <lukeh@padl.com>
+Signed-off-by: Hanyang Zhou <justiceupholdyqm@gmail.com>
 ---
-Tested on:
-- Mac mini 2010 (Macmini4,1), Sony TV, direct HDMI connection
-- 1920x1080: all seven sample rates from 32 to 192kHz play
-- 1280x720 and 1024x768: 48kHz and 44.1kHz play
-- Without this patch, no sample rate plays
+v4: resend; no code change.  The copy that reached patchwork was
+    line-wrapped at 80 columns: long diff lines were split and the
+    blank context lines lost their leading space, so it could not
+    apply.  Following Andrew's suggestion I sent this revision to
+    myself, fetched the delivered copy and ran git apply; it is clean
+    against the current net-next devlink.c.  The body is now
+    base64-encoded, which survives the round trip byte for byte.
 
-The 44.1kHz family (44.1k, 88.2k, 176.4k) does not divide evenly at
-24MHz (26666.67), so I rounded it to 26667.  Audio plays with the
-rounded value, but I am not sure whether this is the right choice, so
-feedback would be appreciated.
+v3: regenerated so the patch survives mail transport intact (the v2 copy
+    arrived with the leading space stripped from blank context lines, which
+    is why it did not apply). The base blob is still 124f986 and the change
+    is byte-identical to v2; there is no code change in this revision.
+    Added the discovery/testing information requested by the patchwork bot.
 
- .../gpu/drm/nouveau/nvkm/engine/disp/gt215.c  |  6 ++--
- .../gpu/drm/nouveau/nvkm/engine/disp/ior.h    |  3 ++
- .../gpu/drm/nouveau/nvkm/engine/disp/mcp89.c  | 36 ++++++++++++++++++-
- 3 files changed, 41 insertions(+), 4 deletions(-)
+v2: repost of patch 16/17 of the July 2026 series
 
-diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/gt215.c b/drivers/gpu/drm/nouveau/nvkm/engine/disp/gt215.c
-index 6318721b6..d5bba776c 100644
---- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/gt215.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/gt215.c
-@@ -92,7 +92,7 @@ gt215_sor_dp = {
- 	.watermark = g94_sor_dp_watermark,
- };
- 
--static void
-+void
- gt215_sor_hdmi_infoframe_vsi(struct nvkm_ior *ior, int head, void *data, u32 size)
- {
- 	struct nvkm_device *device = ior->disp->engine.subdev.device;
-@@ -115,7 +115,7 @@ gt215_sor_hdmi_infoframe_vsi(struct nvkm_ior *ior, int head, void *data, u32 siz
- 	nvkm_mask(device, 0x61c53c + soff, 0x00010001, 0x00010001);
- }
- 
--static void
-+void
- gt215_sor_hdmi_infoframe_avi(struct nvkm_ior *ior, int head, void *data, u32 size)
- {
- 	struct nvkm_device *device = ior->disp->engine.subdev.device;
-@@ -137,7 +137,7 @@ gt215_sor_hdmi_infoframe_avi(struct nvkm_ior *ior, int head, void *data, u32 siz
- 	nvkm_mask(device, 0x61c520 + soff, 0x00000001, 0x00000001);
- }
- 
--static void
-+void
- gt215_sor_hdmi_ctrl(struct nvkm_ior *ior, int head, bool enable, u8 max_ac_packet, u8 rekey)
- {
- 	struct nvkm_device *device = ior->disp->engine.subdev.device;
-diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/ior.h b/drivers/gpu/drm/nouveau/nvkm/engine/disp/ior.h
-index 5d682a774..95f249b25 100644
---- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/ior.h
-+++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/ior.h
-@@ -150,6 +150,9 @@ void g94_sor_dp_watermark(struct nvkm_ior *, int, u8);
- 
- extern const struct nvkm_ior_func_bl gt215_sor_bl;
- extern const struct nvkm_ior_func_hdmi gt215_sor_hdmi;
-+void gt215_sor_hdmi_ctrl(struct nvkm_ior *, int, bool, u8, u8);
-+void gt215_sor_hdmi_infoframe_avi(struct nvkm_ior *, int, void *, u32);
-+void gt215_sor_hdmi_infoframe_vsi(struct nvkm_ior *, int, void *, u32);
- void gt215_sor_dp_audio(struct nvkm_ior *, int, bool);
- extern const struct nvkm_ior_func_hda gt215_sor_hda;
- 
-diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/mcp89.c b/drivers/gpu/drm/nouveau/nvkm/engine/disp/mcp89.c
-index e0c5fb6df..73a539bb9 100644
---- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/mcp89.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/mcp89.c
-@@ -26,6 +26,40 @@
- 
- #include <nvif/class.h>
- 
-+/*
-+ * Audio clock reference values (AVAL), one per sample rate, in the order
-+ * 32k, 44.1k, 88.2k, 176.4k, 48k, 96k, 192k and default.  Their reset
-+ * values assume a 54MHz clock, but the HDA audio clock is 24MHz, so each
-+ * value here is 24000000 * N / (128 * fs).  With the reset values the
-+ * ACR packets are wrong and the sink mutes the audio.
-+ */
-+static const u32
-+mcp89_sor_hdmi_aval[] = {
-+	24000, 26667, 26667, 26667, 24000, 24000, 24000, 24000,
-+};
-+
-+static void
-+mcp89_sor_hdmi_ctrl(struct nvkm_ior *ior, int head, bool enable, u8 max_ac_packet, u8 rekey)
-+{
-+	struct nvkm_device *device = ior->disp->engine.subdev.device;
-+	const u32 soff = nv50_ior_base(ior);
-+	int i;
-+
-+	if (enable) {
-+		for (i = 0; i < ARRAY_SIZE(mcp89_sor_hdmi_aval); i++)
-+			nvkm_wr32(device, 0x61c470 + soff + i * 4, mcp89_sor_hdmi_aval[i]);
-+	}
-+
-+	gt215_sor_hdmi_ctrl(ior, head, enable, max_ac_packet, rekey);
-+}
-+
-+static const struct nvkm_ior_func_hdmi
-+mcp89_sor_hdmi = {
-+	.ctrl = mcp89_sor_hdmi_ctrl,
-+	.infoframe_avi = gt215_sor_hdmi_infoframe_avi,
-+	.infoframe_vsi = gt215_sor_hdmi_infoframe_vsi,
-+};
-+
- static const struct nvkm_ior_func_dp
- mcp89_sor_dp = {
- 	.lanes = { 3, 2, 1, 0 },
-@@ -45,7 +79,7 @@ mcp89_sor = {
- 	.power = nv50_sor_power,
- 	.clock = nv50_sor_clock,
- 	.bl = &gt215_sor_bl,
--	.hdmi = &gt215_sor_hdmi,
-+	.hdmi = &mcp89_sor_hdmi,
- 	.dp = &mcp89_sor_dp,
- 	.hda = &gt215_sor_hda,
- };
--- 
-2.56.1
+    https://lists.openwall.net/netdev/2026/07/03/134
 
+    Rebased; no functional change. Reposted with the original author's
+    permission.
+
+On discovery and testing (requested by netdev-bot):
+
+ - How found: manual code inspection of the mv88e6xxx devlink region code
+   while reviewing the July 2026 series. The fix was written by Luke
+   Howard; I helped with the rebase and repost.
+ - Triggered: no. I do not have mv88e6xxx hardware to test with, so this is
+   a code-level fix. The mismatch is static: the region is created with
+   num_databases * sizeof(entry) bytes and the snapshot buffer is allocated
+   with the same count, while an ATU database can hold num_macs() entries,
+   so a region access beyond the FDB count walks past the allocation.
+ - No stack traces or kernel messages to include.
+
+ drivers/net/dsa/mv88e6xxx/devlink.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/dsa/mv88e6xxx/devlink.c
+b/drivers/net/dsa/mv88e6xxx/devlink.c
+index 124f986..add1811 100644
+--- a/drivers/net/dsa/mv88e6xxx/devlink.c
++++ b/drivers/net/dsa/mv88e6xxx/devlink.c
+@@ -380,7 +380,7 @@ static int mv88e6xxx_region_atu_snapshot(struct devlink *dl,
+ 	int fid = -1, err = 0, count = 0;
+
+ 	table = kzalloc_objs(struct mv88e6xxx_devlink_atu_entry,
+-			     mv88e6xxx_num_databases(chip));
++			     mv88e6xxx_num_macs(chip));
+ 	if (!table)
+ 		return -ENOMEM;
+
+@@ -776,7 +776,7 @@ int mv88e6xxx_setup_devlink_regions_global(struct
+dsa_switch *ds)
+
+ 		switch (i) {
+ 		case MV88E6XXX_REGION_ATU:
+-			size = mv88e6xxx_num_databases(chip) *
++			size = mv88e6xxx_num_macs(chip) *
+ 				sizeof(struct mv88e6xxx_devlink_atu_entry);
+ 			break;
+ 		case MV88E6XXX_REGION_VTU:
