@@ -1,79 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=134.76.10.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798203756;
-	b=2L7jAPGJfd6RwdDs0BaGcC8Z1jmO27/9ripul+OFCInzo3YmA/z8mTaX4iHgdv+t0SaN
-	 2RqZ2w/xvUc0qo7/OCINxj/tgX71qDhOYW38Z2L1OxNMLhlMSLd1PSLuw0J9GPlU7bOHX
-	 waZ5Tj4UblFd/DROeqbq7Ykpa8PiiiLcFUsK61uqRU14U9WAyvphevBe5mmz5tkBLNnEj
-	 YjeE2OyRW9XX8mPIA8/leC7G/FCpNsIUQuW22/tNS1feIk0d1QjNr64j3ZD9hbfxFcGNU
-	 1r+bpX12s04/1mrgMhJls0ZSlPLGTYAHJEXD5cdwe8HGAVjHriPXquGI6EN1ksyeUmw==
+	t=1798203877;
+	b=jsYBcNNn50u5UknutuQDK3keowhcsl+tZ6W3bCVELz+5WmlTSYMhTmEscObF2ikh2LkL
+	 oJBpCHvq2ngosQttwYTQPigykSVPusiQpwIsnPHOxUztBPlPfQvEuWn08xhWnV86cgnIc
+	 2xjDkYMO7KpmhwYkGgsywNCar261O1DZCXZniFwAjyj/j5+W/paGerOYwS6iSTx9axoTF
+	 X2gRniTqEIMjqGFtWvdJQODYzAokSiomLgFT2F8V8QXOOTSpBVpJFihQ5cWSbxlGeGbO5
+	 D3fbjSXPxKzImdaNgEZaZAiLEEjYnNixulZCiZPhjF1x83fhyDVUi6vsCXUbxkdSNOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798203756;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-Virus-Scanned:X-Spam-Level;
-	bh=TSR6Pe3yvygpADbt/QUZUKo8QeBHegu5zTL1oNjPEGM=;
-	b=h8uLn//kiRWjp6hUhwOMKPmM9KCHINgnXtb+2jtHlOou1O5mkId4GPpUOl1gnkiEYx+Y
-	 UVMJI5mci18TzmfBVmY+97uPVsdZBIlPUc0oiNjmPOmcoTWvP0c3zVvyXVRDhftOtiJwK
-	 QoeiLOkBAg99Ca/xyvC0RnJpsl65Y4NrNjJbueVxJb/Da6cfeQPQxejvRwSLn/Pt2OUy3
-	 ZFE6rKosTecCLLCjzQu023myWl7zKU1b/v428g9spDAPABzeb2PfqRr1uxBwSc2JL5ba5
-	 pgYEKHuotUk3CQIU+l8WUIJDqSr79PYBMrsYRKCXbDfUVKDE0pH5rwmNzF1rx3X25NQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798203877;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=av4ilhGO7MaIjflBRCjNZtzDB7KKLlnK4WaNs0FLnJU=;
+	b=BhTPZ3elo1TGujfqmGlu0B9dQmjwQQNiLn8NKlE+8UA9moovqJb8tTCrrNIndLr2CPgz
+	 pYF396UeTpveAMlmBo4LIJkpk0gX8mI16Dy2+SVwU/DmkLj3KotCWiZQzYX2kvsjd9B8u
+	 bEdEV6Y4d+eYlUyPt5fSlD4ryFfHPsYHBrNDi1l0yPVrz5c7PFSianIyiqrJH87WL+BoV
+	 o00BM4A/YYm7wovvDPaaRKlSGE0JwQWFV7f8awytDy7Nevx1oT3HXAz1pHfaAoe3VbPyF
+	 aN8n5VRJQDeu7M2U1c9CYQeh2ifH5Sdvk5fMXb4J4HMOn6qW3rxFUWfpk1k2e0H4vRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cispa.de;
-	spf=pass smtp.mailfrom=cispa.de;
-	dkim=pass header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=Wj3VXfKT;
-	arc=none smtp.remote-ip=134.76.10.21
-Received: from mx-2023-1.gwdg.de (mx-2023-1.gwdg.de [134.76.10.21])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X5bvN6ag;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E801606A31A;
-	Fri, 25 Dec 2026 13:02:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E801606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cispa.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cispa.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41291606A320
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 13:04:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41291606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=Wj3VXfKT
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=cispa.de;
-	s=2023-rsa; h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:
-	In-Reply-To:Message-ID:Date:Subject:CC:To:From:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=TSR6Pe3yvygpADbt/QUZUKo8QeBHegu5zTL1oNjPEGM=; b=Wj3VXfKTtaw1qQwJGy8JZpjOHa
-	F0fB8OVPutDCbwc7aH/kpJb+EcEoe20d6bUweSGElTr1RTRhCSqb2h/pZn1w0w95T/v09/JO3IHQ1
-	Lxv91HnwuZL8vFGxUiDMFN8zg68SZPxFTUIaVC5plXm51nvsXoUpWaVc9WfShG2Cv5d+uOiGbt8FC
-	ANCtkjI2SZMpvswlT1HZGw1jbemxFMxWdP/wk9UEPPw4ec9Y/drZQTO0o4ikMtIV3psqiikBeXe/7
-	2rU4pJxUCkM38IXMme1l+JfSlGnMs4YC7caKxzHac3RLo3+8ednfpu6eq9EwtXS4OTv/IRTwDj0iw
-	zlCF9X9A==;
-Received: from mailer.gwdg.de ([134.76.10.26]:55138)
-	by mailer.gwdg.de with esmtp (GWDG Mailer)
-	(envelope-from <amirmohammad.eftekhar@cispa.de>)
-	id 1xh4wI-009cIi-2U;
-	Fri, 25 Dec 2026 14:02:30 +0100
-Received: from mbx19-gwd-01.um.gwdg.de ([10.108.142.50] helo=email.gwdg.de)
-	by mailer.gwdg.de with esmtps (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256:secp384r1)
-	(GWDG Mailer)
-	(envelope-from <amirmohammad.eftekhar@cispa.de>)
-	id 1xh4wI-00000000D7K-30hu;
-	Fri, 25 Dec 2026 14:02:30 +0100
-Received: from localhost (10.250.9.200) by mbx19-gwd-01.um.gwdg.de
- (10.108.142.50) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Fri, 25 Dec
- 2026 14:02:24 +0100
-From: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
-To: <seanjc@google.com>, <pbonzini@redhat.com>
-CC: <sohil.mehta@intel.com>, <chao.gao@intel.com>, <kvm@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-	<shuah@kernel.org>, <tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>,
-	<dave.hansen@linux.intel.com>, <x86@kernel.org>, <hpa@zytor.com>,
-	<amirmohammad.eftekhar@cispa.de>, <amirmohammadeftekhar@gmail.com>
-Subject: Re: [PATCH 0/3] KVM: nVMX: Don't lose INT1 and MTF events injected by L1
-Date: Fri, 25 Dec 2026 14:02:13 +0100
-Message-ID: <20261225130213.25812-1-amirmohammad.eftekhar@cispa.de>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261225094123.4018057-1-amirmohammad.eftekhar@cispa.de>
-References: <20261225094123.4018057-1-amirmohammad.eftekhar@cispa.de>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X5bvN6ag
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so26222975e9.2
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 05:04:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798203876; x=1798808676; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=av4ilhGO7MaIjflBRCjNZtzDB7KKLlnK4WaNs0FLnJU=;
+        b=X5bvN6agczXeLvyoBPwMcV63AIc+RAGErJKm1Ppofv4E4f1Qn99R5hSRWaMQ+bJ8qA
+         4gcgghUH4wYMlBgSAZ+vV3pQ5hq491ecFb8qJuLSVxTxRfU/8ALhz8cDyg7sXZbaGLxk
+         zCIliasO2UswAtzMjGIDCBX7bVKgi4OagBbi6GEEZBMVI9zDBnIFfn/HbTRdr6CPzh7c
+         I47FKFUp5AkiatWMSi5ZS5LHQsO1heif2StaQXhQ1I5LOrfGCWRr7zjgxaKmMgrIYg1n
+         iBKFCA62Cr2BI36S4jqZXIlyktC4CsQ7mjMYcyGv/2FK2Np+ueQf6pyZWxWr6vi58064
+         awUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798203876; x=1798808676;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=av4ilhGO7MaIjflBRCjNZtzDB7KKLlnK4WaNs0FLnJU=;
+        b=uXewst1NLU7r46DZOTen3KLR4eT7ipTtY7ELa98oLwtsERwSl7Cdeu4+Qk7QKzgEq0
+         GWUyZmKKn0lDyAN+U3YGHeSXBCMMc5w/rnMTZKuKQD9frr7s0CiXBz9TwFlFIcevXFeV
+         oUqgitnz9G4y1vZMpeFHRnA3hKTXo2vYtsbrpxNdMWDkBPfAxn2/vsK1O1ZKWao/7xdQ
+         kVq+G52bpad9LZ3OiEALJsias7a6OWoXJLClhvIvF5d5hf353I9sfzE3krHA3H6tAlCc
+         ZJRb9qJz6+H4DgsbSW+uCRjPNVTf1f9cFxgM/vZewlhuIzhwPJrTzWjptwj0+riewdER
+         iOUw==
+X-Forwarded-Encrypted: i=1; AL+hErGuA8IhBha+nUMU4GOMnq+FxWd89G/clahnC9ib46Oe3eLplBkQI99TKUqkpUj1lDv2SLf4qje4dpuvWF8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHSFMbHRsVyrB1eIoUcLGMAjiy3dNo+LMnOd3hPfWuX5ivX32U9
+	Mnjgyk+wDwce6/fBL8pKAe3vsRUb6HR/3LuLmeJU58ekT4PMH07I9UeS
+X-Gm-Gg: AZFdTZdRWDFp+twXmGSylxSe5Cf4kxzhaNPCEfQuMkiTj3rHJCLi6tku8bcfiFIYRyc
+	SryD611r2CBx7Beiv6l5NNm3SuV0L5zzZdSijH/Z/20AmTco10pBF7XOvSi13INKAP9KCUHbKdR
+	9wr8kRjQIUQMQIucimrZuotnaFC3pWPEmCrjdr/f42pgtbYPbQT+c5kuaxqfalfKwydK2dqVA3Y
+	DBtuTEFhT5SguPCyEejezBSBQbNh567SVp6IvkWcMiuPmjacNGQ8bIiXvEtgJlIRmMHo+YHiMc8
+	/6H0eeuQ4kDbi/05lq76VktJ1VC7J2Xp/Jnb4b+euDQ605/MJUPjSdTeEB24hIxWTWg/sZgp6Ai
+	/tWVSOZbMMBJ4VNpq/T5YszFCdfh4Un4G/FrFjLVUggnbtT0ZsimuEH8dVHARCR1/0LYZSRFkQ3
+	aZXP7LTz7RLuMM2MJg+wA3U+58qQV0tIP4sM0N/gj2q1uFVGdHETdW/RgOWlQkCCo40JfUiLnOL
+	kvwnyqUV42cj52XgJBxtXcpUaF10xOAz+9fyHXqGZ88lvT1wCCpvGzOy4VGSOS81O4E5f/cV1JT
+	7XGZYpt9jKj74MBgeDINIPpNgzf+0k1WRNmH7Rbt4afhDmj5KLzEyi8=
+X-Received: by 2002:a05:600c:a00c:b0:4bd:97e8:ff39 with SMTP id 5b1f17b1804b1-4bdcf8b88bfmr197270845e9.27.1798203875465;
+        Fri, 25 Dec 2026 05:04:35 -0800 (PST)
+Received: from CachyOS ([85.153.238.143])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb0dd40a5sm439982565e9.1.2026.12.25.05.04.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 05:04:35 -0800 (PST)
+From: =?UTF-8?q?Asaf=20Nuri=20Bertizlio=C4=9Flu?= <asafbertizlioglu@gmail.com>
+To: andreas@kemnade.info
+Cc: linux@roeck-us.net,
+	yi1.lai@intel.com,
+	lkp@intel.com,
+	oe-lkp@lists.linux.dev,
+	michielvanbeers@gmail.com,
+	pmazzini@gmail.com,
+	git@hrdl.eu,
+	antoine@ayakael.net,
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] hwmon: Add consumer interface
+Date: Fri, 25 Dec 2026 16:04:16 +0300
+Message-ID: <20261225130416.509600-1-asafbertizlioglu@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261225160117.6ef938ba-lkp@intel.com>
+References: <20261218-hwmon-readout-v1-1-8d4cdeb2c2d1@kemnade.info> <20261225160117.6ef938ba-lkp@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,22 +106,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: mbx19-gwd-01.um.gwdg.de (10.108.142.50) To
- mbx19-gwd-01.um.gwdg.de (10.108.142.50)
-X-Virus-Scanned: (clean) by clamav
-X-Spam-Level: -
 
-Hi,
+Hi Andreas,
 
-one more thing: the INT1 half of this is already fixed by Sohil's series
-from December 2, which I missed, sorry:
+On Fri, 25 Dec 2026 16:17:18 +0800, kernel test robot wrote:
+> kernel test robot noticed "BUG:KASAN:slab-use-after-free_in_mutex_lock" on:
+[...]
+>  hwmon_device_unregister (linux/mutex.h:253 hwmon/hwmon.c:1299)
+>  coretemp_cpu_offline (hwmon/coretemp.c:784) coretemp
+[...]
+> Freed by task 1370:
+[...]
+>  kfree (linux/kasan.h:239 slub.c:2780 slub.c:6637 slub.c:6930)
+>  device_release (base/core.c:2640)
+>  kobject_cleanup (kobject.c:689)
+>  hwmon_device_unregister (hwmon/hwmon.c:1288)
 
-https://lore.kernel.org/all/20261202080224.4165883-3-sohil.mehta@intel.com
+The new block at the end of hwmon_device_unregister() takes
+hwdev->lock after device_unregister(). If nothing else holds a
+reference to the hwmon device, device_unregister() drops the last
+one, hwmon_dev_release() frees hwdev, and the following
+guard(mutex)(&hwdev->lock) uses freed memory. The "Freed by" trace
+above is that path.
 
-I'll drop patch 2.  v2 will only have the MTF fix and its test, that part
-isn't in Sohil's series.
+coretemp hits it when the last housekeeping CPU of a die goes offline
+(and on module unload), but it is not specific to coretemp: any driver
+that reaches hwmon_device_unregister(), including devm users via
+devm_hwmon_release(), can hit it if the device is freed before the
+mutex is released.
+
+Taking a reference for the duration fixes it for me, e.g.:
+
+	get_device(dev);
+	if (likely(sscanf(dev_name(dev), HWMON_ID_FORMAT, &id) == 1)) {
+		device_unregister(dev);
+		...
+	}
+
+	scoped_guard(mutex, &hwdev->lock)
+		hwdev->chip = NULL;
+	put_device(dev);
+
+I reproduced this in a two-socket QEMU guest with KASAN by taking the
+CPUs of the second socket offline, and by reloading the module. QEMU
+has no thermal MSRs, so I used a coretemp build changed to return
+fixed readings. The KASAN reports are gone with the change above.
+
+Clearing hwdev->chip before device_unregister() looks simpler, but
+the thermal zone callbacks and pec_store() still dereference
+hwdev->chip until the zones and the pec attribute are removed inside
+device_unregister().
 
 Thanks,
-Amirmohammad
+Asaf
