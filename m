@@ -1,89 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798186740;
-	b=COsYmL3u6fSqRqdm6rHNsKUT6tck1PmEmIPJQRedXcn7G45oPVaUmnYLz0IrWc+t1yFd
-	 ffJrSoDgVnYgDgjlTXYsNWnb2GlYTjaqtKu31/wphIu7eXo28gX9FNMilI9CPhONStwaG
-	 PwZOIV5CKyw/WwB+mdtgU4MPuMKE8WVt1Elb9sEm7wQ2yHgrZrU6TtRS0FK36vJtLoYSN
-	 YHnLdnbYg1nCvVi9aRDLCfPXnnKxTY8GCbZg8WXrCfeKH76miHabfICGsm7612XIG/FHs
-	 fUsbrM9RChSzEvKhGbgKcDNfzeGNL0OIH3IMmsyO2xGwW8N4oHZbOxc6olCZGrc/bEQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798186740;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798186911;
+	b=ROLBMBD0UvGKZzGDZ0WVGSU/JgFR7hrTx+WTwXCozqG8P/uuNLuhf3WLLJW3ZedbriU0
+	 k1M63h7XdcIxAReFECrEeLW5JvLaUGCbb2dQf8k9IvylW7JiEAJXHokETHK7S5ra9/7Wr
+	 4tU1sIGfim5dDxEj95Z38zsEyn1jpDbtnDp6OBiv617uDagxSf7vHrcVnXCTFzR/eS+NG
+	 Lpkd63H+/nmOu2tSkVtdEwGcC8YN+Qrk3BzduayXYwTfiJ5dVsQjdZ5nyUZj7m1BEYMFr
+	 UFXkKalD5Lmn0l/Ewpt+YyMs3YuTwH3xn5wlGsQukhJtjjVALNYIB7KM3fWSIh8lgsw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798186911;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=VOjuWBnZ+50RohWA6K5Ni0kPTd88QPJmgcAPuqbKuCY=;
+	b=feryWJHpzjMtnwuwoLuYnMDdP+rsUqsf1tBmm6+i15knoPRqpToqTxWMywHxH86nVR8W
+	 Fsg6mYrmooqsSyfOssUr80r15Hi2Az5nmFpooQDb07mXbqSPWjjhnNCd2xzOqMibsW6HU
+	 5NcGg+cEY+aXv4bbi+0KVQAShS8iFvBlYTZ9341z4LDRJ7UQcAkC0X2zbi2GK5NKPjxL1
+	 b4OUbwP/61IBNL7L1iSfjKaYXqv0DIeajePHgjfRqidZQWLov8D5GAgE3SGgzsviFtRuo
+	 q4Y5IssRsT0toEn3gsHWbiQG66w2lxT3vljYRd2WozwtLGI25fIAqi5DYftCdT++z3Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PHGt/UVT";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C520606A31A;
+	Fri, 25 Dec 2026 08:21:51 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PHGt/UVT
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798186911;
+	b=sVwCN/m0k+uysobXY/0gymqZeoT7T4mS+pW8LcvIG8dQpBHQW5WvOMO1iE4cpTt+oOIJ
+	 EtJ6M5eXK5CM4Ae/fNwwLgLHOO1xfuRqdZZ0Mmo+0geILJs72TpgP2tNVmclpZA8XmWQ8
+	 39zWtuX4bIxw9QNZzBjav8FGV2t1JEtHWP+GvdwRy6lOirSiTce7oUM+AkMiHS5L4jwRh
+	 IBbiEUIaJbLkC89iYQLrFBX1p9dUkXSamy1QjvayM5O1FIUCWREYCAz2x6lcs2d/+urKR
+	 1/oXJ348/up3sW2+2v3XZqHj5kHWpuw+cq8prbsSfG7wrXT+/xITLR0Hvunv3qoxi0g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798186911;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
 	 Content-Transfer-Encoding;
-	bh=U9bpdX1TUdZjm9hXN3LFjjkyFRnseb3NP1HQr5OWyQE=;
-	b=MT5UWZeMquyAkoL/NoE9zl1YkW1iggYhXi7lkASFU/W0q18fNtsAlCKMpCZjzF+FVlag
-	 1XKgwxV8Lo8e74zstYgSTW56MVdu05++Nekj88MND8uqsUMPK3sSoTMkgGufPPV6fUi+h
-	 oB28MpdXlTi1dRi2oScuQahnFeaitcfmrMco355ZkgW2u/qw8R++cEJAPA755Ra7qAVKb
-	 aZoKNSVufJnWk+v3nf/i3J9wQjp46tHvhcXwFLBm4iYZKsyZ74Nv9AQdIMiIuc0QZbR1v
-	 ogFwwrHrxV1doD0vB9BZQaahPnX5abodZZRBKBTOS0EO3IKIg8drWn5QmyCCAv/b83Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=KucRYnNl;
-	arc=none smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	bh=VOjuWBnZ+50RohWA6K5Ni0kPTd88QPJmgcAPuqbKuCY=;
+	b=DJAt3SyMpavFXeSUFUnBVTkXxNpPaCBR78cZSP+YSMjB8tQTMGuQJ4oAUBy6o8y5ne1b
+	 yv6vr8HmLJzGwdWHg4dyQDAmLRTp3GOe3tabKkT+GrXNOF3p5pnkHjTF/GXBh2IWBcgbo
+	 NU+gfYxZLDzzKwykUr81wH7Ct/iQXM8dxGsXJSH+ZUPCrocBJJPrZ8rBzieun90SmULX+
+	 feZCH8njfQI7QyopiXOV0GKAXibOaqvMCmiJW2rM+gp0KUfXH0ZJZDYFgOUO21F/EXJrE
+	 2OH5aDf6URO/mFjxoHPWqAeYyZ9y4riZRX2IcxF452lge8kfZyY80N8odCSOTAJLIAw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DBBE606A31F
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 08:18:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DBBE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=KucRYnNl
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b8977f2785so4092367a12.3
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 00:18:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798186737; x=1798791537; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=U9bpdX1TUdZjm9hXN3LFjjkyFRnseb3NP1HQr5OWyQE=;
-        b=KucRYnNlzPenEpAV9V4bfu2Vej2tCN6ADJK1PjF5OkvemRX8rjqkir5R1ZpdezXScT
-         h5JlA4hv85pKwUjQqNrbEW1Py5UqNGhvP7OaBpgSIpEbMH2srcCumblDiRE+TPncl7rr
-         QzGo7i0yceZFB4B1lK7lnGctWcnIy6l5jObHnQjSwpk4wqZyl4HtOCw3exHDbz+hxUlw
-         Hv/f8FM3E7iPpQvqaRMkVSIp0evJHNyBD/fwyOORUCVzfXYGBvYaSepRRoAGaUsdyJO9
-         w8apeG5tY6+iLYKCGovbP/xD2e0nvA+DOwvk6qeoqVfhn2/pvhfalqpAo98PkZavxlhM
-         CMzw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798186737; x=1798791537;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=U9bpdX1TUdZjm9hXN3LFjjkyFRnseb3NP1HQr5OWyQE=;
-        b=FB0AAN4T1mlQeSmwvv9dT3UfPX+dIM51omBUX7bcgFug0ZRryNopyVYUnnbVy7Og4C
-         cXJK/3tHWKPBhOOnRbUwaR8KaQU8qJbNzIxnU2dfQOUq86jtwTuR7Nz8iim/VPZtGRC2
-         H4Jb6Rdhwl1jlt7kSAxgAMPNCzg1rDIVJgkKEchfudZpoV9eeGwRHnn0HROmWlC4OxU7
-         sj1GpoltlZKSJZLbmHY8YUCFC5Nyc8cldQ9ODwy3i5v2RmlaA1q/nYEAsOWAZSzidnNq
-         BV/XCuI/NEZ9mpVyvuTijLgd76W7eY+XTMC6Qn8hPow0QduaWEUOsYg5Lb3BSRZN+7DJ
-         dzEA==
-X-Forwarded-Encrypted: i=1; AL+hErHZJjyEzBtICL1NeTpxXXlxGY9bwajE7SzMKcAyFfjrgBs+TiXrYPRYnOvgzMR5/xF47969AAldb0XcM1Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGhDx3enVKOK3ZKWxusSMF4o88dcZflW/nDKsng6yw4TsNjhhLI
-	YDK3K8ZyQ55KhdTCcs2zl0Qb6aiDAwZjBAoiWI94pxVJU8OFK7Hv2Ry+8V89SPHFzp0=
-X-Gm-Gg: AZFdTZfkXw/ACcWo1FUYywbCPu1mT1E4iNsaOOHYbzVfttywImFG/CSOzURLP35Wyrz
-	LqY/3k8UvWDUo0xexnn2HijBoKyMi+0T4c+e7dXf3yPSIGWRIMdCKLT1HpIKYi9Q9agib6qeC26
-	A5zMzBJjcmYTLYbujR/03v70R/zyHbgdeTa1XRt9WJ/jluJrVvL54+v9szP/qzvgRX3MRhX8a8b
-	momAAs1I4BvMOdUNwtVRayPnhy7rdFQ2vssbODsoP9g0PSbk2YS1XWL48WKpJDq63h5Vxcy//jT
-	tOgWqoYt2T+9VfLL6DnhJgo1gLLam5RR8ZUBdDPdVMlYAli9htS0+nSDhrfzJhbKSW80qMZUzcN
-	FiK93hJ0qn2aiWcWcYSc3+taMS6d+ok7TeJG9AgagFT5SEVhvCxPhwE7BrFCUTSVslOz4xNm+Td
-	GJHYsQFYeS7t2nsClVb2/nK3M0MaBuR3UHWSY5oPZeiRf/cMcZAcZNdYU7kbt2Ruct6UKIUvgUS
-	kFDTUPWBJtHR/SnL6ORgjFkoVoTj0AQsjRgcm4H7CqAkYl4yIFSkri1nZU+n9BpmSvgjoUk4sIm
-	aWq4ZdL7MO1WZbbv+8RnfAVzGXZ8VzJyQ3VGJiorV15fN5BDZdUH++XX5A+56XUalM23N+mEUEf
-	zcU9DedLaTF3+XVzztnxRHjAzER65A31M
-X-Received: by 2002:a05:6402:4287:b0:6cc:db97:4d9b with SMTP id 4fb4d7f45d1cf-6d30055976fmr6485677a12.43.1798186736997;
-        Fri, 25 Dec 2026 00:18:56 -0800 (PST)
-Received: from [192.168.1.5] ([112.22.227.25])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246294ab8sm14599421b3a.52.2026.12.25.00.18.53
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 25 Dec 2026 00:18:56 -0800 (PST)
-Message-ID: <b45a903d-ee91-43b5-ba4d-dfd9acf848e1@clyso.com>
-Date: Fri, 25 Dec 2026 09:18:50 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id A4F901F000DA;
+	Fri, 25 Dec 2026 08:21:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798186911;
+	bh=VOjuWBnZ+50RohWA6K5Ni0kPTd88QPJmgcAPuqbKuCY=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=PHGt/UVTRk9mU0670RFmM/aPYWIHiH3t3SoIGjMHjovLIWHAVwjiDurAiIh2voBvV
+	 m+qTLjNp5t+CNfPqUya16am61thNWPpa1BGiuXnZXCFXmwguCB5PjZRPAkNCXrURUd
+	 d3M1q6sCnMthgoxlSqu0MpkypUc4ZF6iCzxZmCjBcCL4C76Ikv7Mr7bXtFkqC2Hcxa
+	 bX9ZC2SnIAXgo4wAeI1wk73v4il8aBIsukReGvyoVlEeSTOHYNDiV07ytWDZLEtk2r
+	 O55poRxgeGgi34uv98ur50AJ0sTIcna/5xICqnL8hnja6Ym9u/tQSRqUeazGqJBlK5
+	 EblsIkJRLGB/g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 05F8C578DC;
+	Fri, 25 Dec 2026 08:21:50 +0000 (UTC)
+From: Chuan Liu via B4 Relay <devnull+chuan.liu.amlogic.com@kernel.org>
+Date: Fri, 25 Dec 2026 16:21:24 +0800
+Subject: [PATCH] pwm: amlogic: Avoid changing clock rate of enabled PWM
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,125 +82,178 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ceph: drop failed writeback folios and report wb errors
- on close()
-To: Daolong Zhang <dlzhangak@isoftstone.com>,
- Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
- Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <1798096837.6B2CC7C5.000.4jw0dK1rYMz5Z5T@fangwg01>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <1798096837.6B2CC7C5.000.4jw0dK1rYMz5Z5T@fangwg01>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261225-pwm_avoid_changing_clk_rate-v1-1-d762b8e29abb@amlogic.com>
+X-B4-Tracking: v=1; b=H4sIAIMnLmsC/x3M0QqDMAxA0V+RPFtoMlbBXxEpQaMGtUo73KD47
+ ys+Hi7cDEmiSoK2yhDl0qRHKMC6gmHhMIvRsRjIkkOitzm/u+fr0NE/XcPsh231kT9iGsvI8iK
+ 0DqEcziiT/p5719/3H1WV0A9tAAAA
+To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: linux-pwm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Xianwei Zhao <xianwei.zhao@amlogic.com>, 
+ Junyi Zhao <junyi.zhao@amlogic.com>, Chuan Liu <chuan.liu@amlogic.com>
+X-Mailer: b4 0.14.1
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798186906; l=5180;
+ i=chuan.liu@amlogic.com; s=20240902; h=from:subject:message-id;
+ bh=e+x9RM20afgS5RoorQ43JatLZT8uSh6fukRPnGoT9wg=;
+ b=5kEITyFnI5z2xigmyVLV4m3dbPblMIvaa5+P7iQzrx43vGByi7zj3zEVmYERAUr+ncXBMazcJ
+ 23XwFfXYWaLDybzT29DBzMxX737FyyVGHrsX+EcxjQvonqQW2M919l/
+X-Developer-Key: i=chuan.liu@amlogic.com; a=ed25519;
+ pk=fnKDB+81SoWGKW2GJNFkKy/ULvsDmJZRGBE7pR5Xcpo=
+X-Endpoint-Received: by B4 Relay for chuan.liu@amlogic.com/20240902 with
+ auth_id=203
+X-Original-From: Chuan Liu <chuan.liu@amlogic.com>
+Reply-To: chuan.liu@amlogic.com
 Content-Transfer-Encoding: 7bit
 
-Hi Daolong,
+From: Chuan Liu <chuan.liu@amlogic.com>
 
-Thanks for the patch.  I tested it on top of ceph-client testing plus the
-patches queued for it, KASAN + lockdep, with real -ENOSPC: dirty the file,
-let the data pool go full through a quota, then start writeback.
+The Amlogic PWM driver may change the input clock rate when configuring a
+channel that is already enabled.
 
-The case you describe reproduces.  Without the patch the writer still reads
-its new data, another client reads zeros and close() returns 0.  With it both
-clients read zeros and close() returns -ENOSPC.  On an encrypted file
-the failed folios are dropped as well.
+This can disturb a PWM output that was configured by the bootloader and
+is still driving a consumer, such as a pwm-regulator.
 
-The queue already has Andrew Morton's "ceph: preserve data writeback errors in
-fsync()", which fixes the same bug as your "ceph: do not clobber writeback
-error in ceph_fsync()".  With it fsync() after the failed writeback returns
--ENOSPC, so that part needs nothing more here.
+Use the current input clock rate when calculating the parameters for an
+enabled channel, and avoid changing its clock rate when applying an
+enabled state. Preserve the clock-rate setup needed for the special
+inverted-disabled state.
 
-Some problems remain, though:
+Signed-off-by: Junyi Zhao <junyi.zhao@amlogic.com>
+Signed-off-by: Chuan Liu <chuan.liu@amlogic.com>
+---
+The Amlogic PWM driver unconditionally calls clk_set_rate() when
+configuring a PWM channel, even if the channel is already enabled.
 
-On 12/24/26 15:20, Daolong Zhang wrote:
- > +static int ceph_flush(struct file *file, fl_owner_t id)
- > +{
- > +	if ((file->f_mode & FMODE_WRITE) == 0)
- > +		return 0;
- > +
- > +	return filemap_check_wb_err(file->f_mapping, file->f_wb_err);
- > +}
+This can cause unexpected changes to the PWM output waveform when Linux
+takes over a PWM channel that was configured and enabled by the
+bootloader.
 
-1) After one failure, close() keeps failing for every later writer.
+A typical example is pwm-regulator with regulator-boot-on and
+regulator-always-on. During initialization, pwm-regulator may apply a
+new PWM state while the PWM is already driving the regulator output.
 
-filemap_check_wb_err() does not mark the error as seen, and errseq_sample()
-returns 0 for an error nobody has seen, so each new open starts from 0 and
-finds the old error again.  After the failed close() I removed the quota and
-used the same file again, without fsync():
+Changing the input clock rate in this situation can cause voltage
+fluctuations. This is particularly critical when the regulator supplies
+the CPU, as it may lead to system instability or even a system crash.
 
-   open(O_WRONLY), close(), no write     close: -ENOSPC
-   open(O_TRUNC), write(), close(), x5   close: -ENOSPC, all 5 times
-   cp /etc/services <file>               "failed to close", exit status 1
+This patch checks the hardware enable state before changing the input
+clock rate. For an already enabled PWM channel, the current input clock
+rate is used to calculate the PWM parameters, and the clock rate is left
+unchanged.
 
-The data of that cp was complete when read from another client.  Without the
-patch all of these closes return 0 and cp succeeds.  With it the failures went
-on until somebody called fsync().
+The existing clock configuration behavior is retained for disabled
+channels, including the special inverted-disabled state.
+---
+ drivers/pwm/pwm-meson.c | 47 ++++++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 36 insertions(+), 11 deletions(-)
 
-This variant marks the error as seen but leaves f_wb_err alone:
+diff --git a/drivers/pwm/pwm-meson.c b/drivers/pwm/pwm-meson.c
+index 20e6cd07127c..8b673caea8c1 100644
+--- a/drivers/pwm/pwm-meson.c
++++ b/drivers/pwm/pwm-meson.c
+@@ -156,6 +156,22 @@ static void meson_pwm_free(struct pwm_chip *chip, struct pwm_device *pwm)
+ 	clk_disable_unprepare(channel->clk);
+ }
+ 
++static bool meson_pwm_is_enabled(struct pwm_chip *chip, struct pwm_device *pwm)
++{
++	struct meson_pwm *meson = to_meson_pwm(chip);
++	struct meson_pwm_channel_data *channel_data;
++	unsigned long flags;
++	u32 value;
++
++	channel_data = &meson_pwm_per_channel_data[pwm->hwpwm];
++
++	spin_lock_irqsave(&meson->lock, flags);
++	value = readl(meson->base + REG_MISC_AB);
++	spin_unlock_irqrestore(&meson->lock, flags);
++
++	return value & channel_data->pwm_en_mask;
++}
++
+ static int meson_pwm_calc(struct pwm_chip *chip, struct pwm_device *pwm,
+ 			  const struct pwm_state *state)
+ {
+@@ -177,14 +193,19 @@ static int meson_pwm_calc(struct pwm_chip *chip, struct pwm_device *pwm,
+ 	if (state->polarity == PWM_POLARITY_INVERSED && !meson->data->has_polarity)
+ 		duty = period - duty;
+ 
+-	freq = div64_u64(NSEC_PER_SEC * 0xffffULL, period);
+-	if (freq > ULONG_MAX)
+-		freq = ULONG_MAX;
++	if (meson_pwm_is_enabled(chip, pwm)) {
++		fin_freq = clk_get_rate(channel->clk);
++	} else {
++		freq = div64_u64(NSEC_PER_SEC * 0xffffULL, period);
++		if (freq > ULONG_MAX)
++			freq = ULONG_MAX;
++
++		fin_freq = clk_round_rate(channel->clk, freq);
++	}
+ 
+-	fin_freq = clk_round_rate(channel->clk, freq);
+ 	if (fin_freq <= 0) {
+ 		dev_err(pwmchip_parent(chip),
+-			"invalid source clock frequency %llu\n", freq);
++			"invalid source clock frequency %lu\n", fin_freq);
+ 		return fin_freq ? fin_freq : -EINVAL;
+ 	}
+ 
+@@ -221,7 +242,8 @@ static int meson_pwm_calc(struct pwm_chip *chip, struct pwm_device *pwm,
+ 	return 0;
+ }
+ 
+-static void meson_pwm_enable(struct pwm_chip *chip, struct pwm_device *pwm)
++static void meson_pwm_enable(struct pwm_chip *chip, struct pwm_device *pwm,
++			     bool force_rate)
+ {
+ 	struct meson_pwm *meson = to_meson_pwm(chip);
+ 	struct meson_pwm_channel *channel = &meson->channels[pwm->hwpwm];
+@@ -232,9 +254,12 @@ static void meson_pwm_enable(struct pwm_chip *chip, struct pwm_device *pwm)
+ 
+ 	channel_data = &meson_pwm_per_channel_data[pwm->hwpwm];
+ 
+-	err = clk_set_rate(channel->clk, channel->rate);
+-	if (err)
+-		dev_err(pwmchip_parent(chip), "setting clock rate failed\n");
++	if (force_rate || !meson_pwm_is_enabled(chip, pwm)) {
++		err = clk_set_rate(channel->clk, channel->rate);
++		if (err)
++			dev_err(pwmchip_parent(chip),
++				"setting clock rate failed\n");
++	}
+ 
+ 	spin_lock_irqsave(&meson->lock, flags);
+ 
+@@ -316,7 +341,7 @@ static int meson_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
+ 			channel->lo = 0;
+ 			channel->constant = true;
+ 
+-			meson_pwm_enable(chip, pwm);
++			meson_pwm_enable(chip, pwm, true);
+ 		} else {
+ 			meson_pwm_disable(chip, pwm);
+ 		}
+@@ -325,7 +350,7 @@ static int meson_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
+ 		if (err < 0)
+ 			return err;
+ 
+-		meson_pwm_enable(chip, pwm);
++		meson_pwm_enable(chip, pwm, false);
+ 	}
+ 
+ 	return 0;
 
-	errseq_t since = READ_ONCE(file->f_wb_err);
+---
+base-commit: 706f2c822c2e65b77d2be43618f8ad38e89ae495
+change-id: 20261225-pwm_avoid_changing_clk_rate-70a1ae321061
 
-	if (!errseq_check(&file->f_mapping->wb_err, since))
-		return 0;
-	return errseq_check_and_advance(&file->f_mapping->wb_err, &since);
+Best regards,
+-- 
+Chuan Liu <chuan.liu@amlogic.com>
 
-With it the first close() returns -ENOSPC, the later opens above all close
-with 0, and fsync() on another fd dup()ed from the closed one still returns
--ENOSPC.
 
- > -	remove_page = !(ceph_caps_issued(ci) &
- > +	remove_page = rc < 0 || !(ceph_caps_issued(ci) &
- >  			(CEPH_CAP_FILE_CACHE|CEPH_CAP_FILE_LAZYIO));
-
-2) With "-o fsc" the unwritten data still comes back.
-
-ceph_submit_write() copies the folios to fscache before the OSD has replied,
-and nothing invalidates that copy when the write fails.  For a file that
-already has a cache object, I overwrote stored data and let the writeback
-fail: with the patch the local client still read the new data, also after
-closing and reopening the file, while another client read the old data.
-
-Calling ceph_fscache_invalidate(inode, false) in the rc < 0 branch at the top
-of writepages_finish() fixed that in my test.
-
-3) write_folio_nounlock() has the same problem and is not covered.
-
-ceph_find_incompatible() uses it to write out a folio that is dirty in an
-older snap context.  On an error it sets the mapping error and leaves the
-folio clean and uptodate.  To reproduce: dirty the file through a mapping,
-let the pool go full, take a snapshot, and store to the last page again right
-away.  The store gets SIGBUS, and with this patch the local client still
-reads the new data from that page, while another client reads the old data in
-both the head and the snapshot.
-
-Removing the folio there after folio_end_writeback(), in the branch that
-sets the mapping error (not for -ERESTARTSYS, which redirties it), fixed
-that in my test.
-
-4) A shared mapping now loses its content while it is in use.
-
-A program that stored to a MAP_SHARED page sees the page go back to the old
-data as soon as the writeback fails, before any call has reported an error.
-Without the patch the page keeps the new data.
-
-Recovery changes too: I overwrote a page with write(), let its writeback fail,
-and after space was back stored one byte to it through a mapping and called
-fsync().  Without the patch the whole new page reaches the OSD; with it only
-that byte does, and the rest is the old data.
-
-iomap stopped dropping folios on writeback errors for this reason, see
-e9c3a8e820ed ("iomap: don't invalidate folios after writeback errors").
-
-Skipping the removal for a folio_mapped() folio kept the mapping's content in
-the first case.  It did not help in the second one, where the folio was not
-mapped yet when the write failed, and the local client keeps reading the
-unwritten data of a mapped folio.  So I would like to hear what you and the
-others think is the right rule here.
-
-The two changes are also independent of each other, so please split them into
-two patches: one for dropping the folios, one for close().
-
-Thanks,
-Xiubo
