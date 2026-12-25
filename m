@@ -1,75 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.247.119
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.26
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798190378;
-	b=uS+XffWpF0eXI60jz8pjOukF9sFT1vTBXuUsBCBR/qjRnnqjxE0efUMah2rojyOp17cW
-	 sowaG0gk8DLFYDtQSATQ58uvLKyj921X4TOPyyr/O1zGU1Gey01bjdS2NwHTq34DQ4/4D
-	 Jwd43airP7QjwhC2J8XYp8g2odSU9dvqc5m7WjkBdgF3jsc6glbv/hN44QwWgoHgbcPuN
-	 QTtXS494ensA2enRjFSgWTFrvtAQeG+Ag8xY/NA3UI3mJ6r5hv1J9aW5RQmxRDozQYgt+
-	 guD0stp2QGoDs3SHsOn0i668iuxhzv96AQwizZQ8OtQKHDp4dTJmgH+fSW45eEFnGXA==
+	t=1798190385;
+	b=uDlZbdM8kifEeCV3FTkcFm9Y5PHcgBhfHO2JO8L9WdiKA/RrXhqQs50SJyfkkokklTPn
+	 Io/xAxXln5GAC/6T9u8aqJomf3jp90cB8oOpTenoP/7n74xqhsM4Pw1IfXNFWiU0jnvCZ
+	 D49b/LgNHBwq35PYe8R5TUkQmnOIu8ezDEJpZ4R4+bM/IOZOz6E2aYe3/uOnIhvnAqldx
+	 0Pty9ySJDnENhcVAJwpY+j3emYSzXBP50O5jSZQIEnpI71E7wVLxORw91ZGPfBYYLWn3w
+	 VnvG0HnmV5+GtVPkzZcNQxY2v7a435huZyI+rdDTBYqy58zH04KEtkyPtpmMQdWZufQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798190378;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-Virus-Scanned:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-Rspamd-Action:X-NC-CID;
-	bh=3hnCgWl/gh2H0olQ9HNIwQt+F53MTjcmhKZ2EbeQcOM=;
-	b=pWGYoOhXZv+RvXgEIbUcteldU43IYaXndvg/CntTMwdIy8fLlatDLdiu6bZD/Qg9x0Jr
-	 F4KlWxW3bwKB94wz0136NGWsHlzMZl27lNKzRtSwCvaqcxWz2oXFGBmiQI+5GYwBIQj6Z
-	 uSuWJLxKH/8COBW4dpwfeZSrgoKxTU91hv+JPk+CBPY/jET5KcDz39BEIt6x00FRAb0TB
-	 Yl8EoR06jbSfn3DKAsUi6SZiUGyKAOpqlDrIGqvxabTbK1ywmbmbSz1LTs1kwMWUTjM8C
-	 mKS4W87ca3HRDtipchcZto4MYsoPAnx916+eQvBsQ5ggdGFsYEOpJVoEn8NA6XV7Frg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798190385;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=lb/E8MqyAI9O8W8TF+utyCAP47elLWzDZVQqtupGtVI=;
+	b=reEDlgr0t/tbuycQbw0Umhc1dTmZ/5UZeXWtVIVR81oHUsO3nXJtuiPKt8/citUUMtvA
+	 Ab/guJePPXfEYRqV92hAXJxcxztJ2BteNqywu5wUClWA34t8gP/+3MbNC+bHraUUTUkYU
+	 HUe1gcNE2zkoMjQpnExitgMipZc7U/WsoDSZRxjF7UKDMCsH/XOMXN4vPr/H6i90gKSmX
+	 4L/7JmPqFqG2cwG+53N1T3iTOMvPAWFLvuy6be+5CDTraj/f4HjMYObWayEi1ZyJeCov9
+	 /6ZrGvV5XSZzqxggdU2jwwrCbRXu/alvvZ2W/3bmC0ip/HHJdDhv2NDErVooF6lNKqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=D2loBCRg;
-	arc=none smtp.remote-ip=46.38.247.119
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [46.38.247.119])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Ih9r49w3;
+	arc=none smtp.remote-ip=95.215.58.26
+Received: from out-26.mta1.migadu.com (out-26.mta1.migadu.com [95.215.58.26])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B681606A68B;
-	Fri, 25 Dec 2026 09:19:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B681606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D9B2606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 09:19:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D9B2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=D2loBCRg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1798190368;
-	bh=EI/7GMLnnrSnnAgvnmzKZBQG2JmQP6jOnLwDnyUXyno=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=D2loBCRgWSXb9ZSXC4bxKLNQ/XCvbiDxHsvTljVxEaRxhCbspyLTwkuMfZ5Ae0kdq
-	 W9Cn25iDlEMPqlVi8fJzPcssYmJ6bLoTFtKYx3LFCq2d41WIXMFsKrsJTNlsRxJjUU
-	 BeJ8m3xXs8cmWjJY6ATaQdZH/KvhUsiRcusljkia6BqUK0CW6OyC4/9kvG+CZovPoM
-	 UAsTqPcBCvLKRM579huKEOgBHPmmz9DS1AlTlp4ERs++n/xr2C7FGv2blObx66lXRt
-	 7kYeMicW/fi+E5NqWouGaVhDKFHnGhCxoDF87SFpN5NWYLCcAWUPlzJJ/8PVnqRnVL
-	 hGmQBO3NS/UPQ==
-Received: from mors-relay-8404.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jwgD04VNcz8CHt;
-	Fri, 25 Dec 2026 10:19:28 +0100 (CET)
-Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jwgD03jwtz50TW;
-	Fri, 25 Dec 2026 10:19:28 +0100 (CET)
-X-Virus-Scanned: Debian amavis at policy01-mors.netcup.net
-X-Spam-Flag: NO
-X-Spam-Score: -2.901
-X-Spam-Level: 
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jwgD00hLlz8sh6;
-	Fri, 25 Dec 2026 10:19:28 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 974F25F762;
-	Fri, 25 Dec 2026 10:19:26 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <bbf88436-5996-483c-a2fe-4a8d94a962bb@leemhuis.info>
-Date: Fri, 25 Dec 2026 10:19:25 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Ih9r49w3
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=ptYR/B4/k67/68Nqfrusnw37lephxP983/fVY0dMg5k=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798190382; v=1; x=1798795182;
+ b=Ih9r49w3mkh/f5h0ArNLNsxIbY+YnGQ4qywrKi028PNrkts1WaC8ELFXHh/ZcGmqHGzUAjDj
+ cRneB4N3hy8cJyGd1lOp6Qum0+dBkrzI+xt9Iy5G6bOHa5zmjKdPPLJmMXDs+xXHpNkSiGA1JuZ
+ GLqKKEm8mLIZtisiV9mqv9lw=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id b02c3832745536e5;
+	Fri, 25 Dec 2026 09:19:42 +0000
+X-Mizu-Trace-ID: b02c3832745536e5
+X-Migadu-Flow: FLOW_OUT
+From: Baokun Li <baokun.li@linux.dev>
+To: fuse-devel@lists.linux.dev
+Cc: miklos@szeredi.hu,
+	bernd@bsbernd.com,
+	joannelkoong@gmail.com,
+	amir73il@gmail.com,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Baokun Li <libaokun@linux.alibaba.com>
+Subject: [PATCH 2/3] fuse: allocate unique request ids from per-CPU batched ranges
+Date: Fri, 25 Dec 2026 17:19:11 +0800
+Message-ID: <20261225091912.3691160-3-baokun.li@linux.dev>
+X-Mailer: git-send-email 2.55.0.427.g3ec1f9b5025c.dirty
+In-Reply-To: <20261225091912.3691160-1-baokun.li@linux.dev>
+References: <20261225091912.3691160-1-baokun.li@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,49 +71,149 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
-To: Liviu Nicoara <lnicoara@thinkoid.org>, Burke Cates
- <burke.cates@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- David Airlie <airlied@gmail.com>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- robin.clark@oss.qualcomm.com, Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- Dmitry Baryshkov <lumag@kernel.org>, Xilin Wu <sophon@radxa.com>,
- Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- regressions@lists.linux.dev
-References: <564c699b-394e-4111-b603-004be2e415e9@gmail.com>
- <20261224232857.5670-1-lnicoara@thinkoid.org>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <20261224232857.5670-1-lnicoara@thinkoid.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: <179819036756.1843958.130384844963561070@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8401
-X-Rspamd-Queue-Id: 974F25F762
-X-Rspamd-Action: no action
-X-NC-CID: WmpWQhPxURmwUFcKzuOb2IRYkn7D6MSmmGSZrAsJwufdlOE/qdg=
+Content-Transfer-Encoding: 8bit
 
-On 25.12.26 00:28, Liviu Nicoara wrote:
-> On Fri, 4 Dec 2026 00:58:15 -0800, Burke Cates wrote:
->> A Tested-by would help if you find the time.
-> 
-> Following up on my earlier status note: the organic
-> disp_cc_mdss_dptx1_link_clk -16 failure has now hit repeatedly on this
-> patched v7.4-rc5 kernel on Dell XPS 13 9345 (X1E80100) during external
-> [...]
-> Tested-by: Liviu Nicoara <lnicoara@thinkoid.org>
+From: Baokun Li <libaokun@linux.alibaba.com>
 
-Sadly this missed 7.4 final. Wondering how many people will be affected
-by this -- and if the answer is "likely quite a few or many" I wonder if
-we should we ask the stable team to pick this up rather sooner that later.
+fuse_get_unique() atomically increments the shared fiq->reqctr on
+every submission, causing cacheline contention under high concurrency.
 
-Burke, Liviu, what do you think?
+Static per-CPU partitioning would avoid contention, but shrinks the
+2^62 wrap window (~14 years at 10M IOPS for a 1/1024 slice).  Instead,
+keep fiq->reqctr as a shared pool.
 
-Ciao, Thorsten
+When a CPU runs out of ids, it reserves a disjoint range of 65536 ids
+with one atomic64_fetch_add() and hands them out locally.  This cuts
+global counter updates by 65536x while keeping ids unique, even, and
+non-zero within the 2^62 id window; wrap-around is not handled.
+
+Per-CPU ranges are allocated via alloc_percpu() and start empty, so
+idle CPUs do not hoard ids.  On allocation failure, the connection
+logs a warning and falls back to the shared counter.
+
+Benchmark: 64 fio jobs, 1 KiB direct random reads at QD256 over a
+single FUSE-over-io_uring mount on a 64C/256G VM:
+
+             IOPS             P50 (ms)   P99 (ms)
+  Before     5.03M            3.21       3.73
+  After      5.91M (+17.5%)   2.73       3.18
+
+Signed-off-by: Baokun Li <libaokun@linux.alibaba.com>
+---
+ fs/fuse/dev.c        | 37 ++++++++++++++++++++++++++++++++++++-
+ fs/fuse/fuse_dev_i.h | 14 ++++++++++++--
+ 2 files changed, 48 insertions(+), 3 deletions(-)
+
+diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
+index c7f5f156c3fa..a1e51b0e1306 100644
+--- a/fs/fuse/dev.c
++++ b/fs/fuse/dev.c
+@@ -194,9 +194,40 @@ unsigned int fuse_len_args(unsigned int numargs, struct fuse_arg *args)
+ }
+ EXPORT_SYMBOL_GPL(fuse_len_args);
+ 
++/* Counter span of a per-CPU range: 2^16 ids, FUSE_REQ_ID_STEP apart */
++#define FUSE_UNIQUE_RANGE (FUSE_REQ_ID_STEP * BIT(16))
++
++static void fuse_refill_unique_cache(struct fuse_iqueue *fiq,
++				     struct fuse_unique_cache *cache)
++{
++	cache->next = atomic64_fetch_add(FUSE_UNIQUE_RANGE, &fiq->reqctr);
++	cache->end = cache->next + FUSE_UNIQUE_RANGE;
++}
++
++/*
++ * Return the next unique id from this CPU's cached range, which is
++ * refilled on demand from the global pool as CPUs need ids.
++ *
++ * Task context only, so preempt_disable() keeps it CPU-private.
++ */
+ u64 fuse_get_unique(struct fuse_iqueue *fiq)
+ {
+-	return atomic64_fetch_add(FUSE_REQ_ID_STEP, &fiq->reqctr);
++	struct fuse_unique_cache *cache;
++	u64 unique;
++
++	/* alloc_percpu() failed at init, use the shared counter directly */
++	if (!fiq->ucache)
++		return atomic64_fetch_add(FUSE_REQ_ID_STEP, &fiq->reqctr);
++
++	preempt_disable();
++	cache = this_cpu_ptr(fiq->ucache);
++	if (cache->next >= cache->end)
++		fuse_refill_unique_cache(fiq, cache);
++	unique = cache->next;
++	cache->next += FUSE_REQ_ID_STEP;
++	preempt_enable();
++
++	return unique;
+ }
+ EXPORT_SYMBOL_GPL(fuse_get_unique);
+ 
+@@ -307,6 +338,9 @@ void fuse_iqueue_init(struct fuse_iqueue *fiq, const struct fuse_iqueue_ops *ops
+ 	fiq->priv = priv;
+ 	/* The first valid id is FUSE_REQ_ID_STEP */
+ 	atomic64_set(&fiq->reqctr, FUSE_REQ_ID_STEP);
++	fiq->ucache = alloc_percpu(struct fuse_unique_cache);
++	if (!fiq->ucache)
++		pr_warn("fuse: percpu id cache alloc failed, using shared counter\n");
+ }
+ EXPORT_SYMBOL_GPL(fuse_iqueue_init);
+ 
+@@ -324,6 +358,7 @@ void fuse_chan_release(struct fuse_chan *fch)
+ void fuse_chan_free(struct fuse_chan *fch)
+ {
+ 	WARN_ON(!list_empty(&fch->devices));
++	free_percpu(fch->iq.ucache);
+ 	kfree(fch->pq_prealloc);
+ 	kfree(fch);
+ }
+diff --git a/fs/fuse/fuse_dev_i.h b/fs/fuse/fuse_dev_i.h
+index 77b9d7f7994e..b77ad3d09630 100644
+--- a/fs/fuse/fuse_dev_i.h
++++ b/fs/fuse/fuse_dev_i.h
+@@ -12,6 +12,7 @@
+ #include <linux/wait.h>
+ #include <linux/workqueue.h>
+ #include <linux/fs.h>
++#include <linux/percpu.h>
+ 
+ /* Ordinary requests have even IDs, while interrupts IDs are odd */
+ #define FUSE_INT_REQ_BIT (1ULL << 0)
+@@ -154,22 +155,31 @@ struct fuse_iqueue_ops {
+ 	void (*release)(struct fuse_iqueue *fiq);
+ };
+ 
++/** A per-CPU range of unique request ids: [next, end) */
++struct fuse_unique_cache {
++	u64 next;
++	u64 end;
++};
++
+ struct fuse_iqueue {
+ 	/** Connection established */
+ 	unsigned connected;
+ 
+ 	/**
+ 	 * Lock protecting accesses to members of this structure,
+-	 * except @reqctr, which is accessed atomically
++	 * except @reqctr and @ucache, which are lockless
+ 	 */
+ 	spinlock_t lock;
+ 
+ 	/** Readers of the connection are waiting on this */
+ 	wait_queue_head_t waitq;
+ 
+-	/** The next unique request id */
++	/* Pool of unique request ids, allocated singly or in ranges. */
+ 	atomic64_t reqctr;
+ 
++	/* Per-CPU caches of unique request id ranges */
++	struct fuse_unique_cache __percpu *ucache;
++
+ 	/** The list of pending requests */
+ 	struct list_head pending;
+ 
+-- 
+2.43.7
 
