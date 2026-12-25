@@ -1,100 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798217586;
-	b=EgQfkEdRWRx+qZZXlYOc+5zokGVKJA+tvNgGIATn5MbByBokiWRoMJEGH46IWKL7+fBB
-	 bfuCMv9Gw6Ua+IVVCibthyYoN9xXwoav3RvV5So/HB7LqxzBbspREvZasSLxt4F2PyUMI
-	 gWqOLnG1/m3Mr9zlHsfJ6RIO7e8J5aiLeeZuFrIDj56YURZw09AXSfuoSOubaZqVbfS+l
-	 mEzkajyijLVlSavA4xzWwqjtaR9OdiLHtOaHBA51jLAnuGafgU+HBi5FK8n970hTu6P+D
-	 ksvwPz0OjeQw+/A/q9bZz+NY0d0o+XFE+iijdP2J7hZRmXBNdoAxnpskE/W1uoseOfg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798217586;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798217664;
+	b=44hKKycudygQ+IzqefG2027gzz/CY3J77E8P7rYb2DYRyeoKIJVSAdbCr9HIyl9bx89R
+	 HnqMTd/5eqgra5rEsSPit7ZdktitpxE/GNRthbVSSmU6YUB+UaZRHnRmIKP3njaqlavPU
+	 JIma0063drXvBM/k7StgHdie0y9ed/RrP3ltSof7j4NfOsdXJNMpy86ldvPSVDDRQGyGc
+	 269B6BGlWGTQnIHE8uaFvGZ1yxlLm9Mss0Z2ATyQmMImxls/ka0SZ0XtWyktigazoUe04
+	 mMLayoVjiYtREoBcuugTipk1qBR+lNm1LaD+N3csk+l6jqQSSyXCEcK2D99EnqswONg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798217664;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=2dEhZ1pNjV6YiATQA4h9IWpOs4RLRkKikuHIlUQddv4=;
-	b=UdvpXh9oXBgsnLWsILGSCSBehAP8f9QyWmfTbjYRiM1O58nVwUgJjBxCmhIurVF3Zp+f
-	 DywAbvJ6bky++6yXaVtBoZO+AJvHlJMnYHj4P70vUZqUSqI3Z6qJvQ9M1v30i7sBGj1XY
-	 QAODb9FEyFHXMcnbFof2uhwbZN2ksQCLzAvawMQa65J5Fb3bz6nY+D3mRrFN7PUgGvb9O
-	 UWZRxQiVXOUi8ZNMi/y/z5w0ObfSLskUMMeLI3fAzNADXeZrsTXUt8rQ95Yo7HSVEqVhK
-	 +AZn6VadQaQ7XJc2cbyFRHWGaepZit9L19lr+0MAIFyzI78ct/w6SmgnNvDbjkLZtug==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RM24vPzx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.174
-Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ewkUC6g5sd+nQioZ3O1NwnwL/QDPCaQYUBBsJJZF/RQ=;
+	b=KxleZY3v2w/8M6f0npHdzJulE6G/tn5nuEEqvOaadcBVpvNvsLk7hC5ns3DaBz7cjdPA
+	 HakNToq7Ibr/QsYzL9c1SKMgQ2T1DeMDMsc+d9DAKtHGIhjOkxPAt4gSyB+Ab44sS9FNK
+	 4zQtd90TVsS6F+bXrwNk4LuJVXKHeyQEy80F/o9ePu3c64r1fcg/2DdgPcnnD+tLjEgG1
+	 xo9JfNnbN6N6rUYcsqJeTPr6+gj9Gr3Nursl7Nz0UBuuCeixV8LrvXz+Dw0wAH9Jzcm6e
+	 6XKjn/yyczDg6ywWv2FD1dPu4Cr7wF0nYn91NTzEMqffkYQUc2M+ZiHwbSjVhXg+PFQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=thinkoid.org;
+	spf=none smtp.mailfrom=thinkoid.org;
+	dkim=pass header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=J6v9vvhH;
+	arc=none smtp.remote-ip=209.85.160.177
+Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37E63606A320
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 16:53:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37E63606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 179DF606A322
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 16:54:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 179DF606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thinkoid.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=thinkoid.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RM24vPzx
-Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ce46f965939so115819a12.2
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 08:53:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798217585; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pUO754xsiohuxyww+ddHSLI7UnXtL4panhihlB/KzCYaUr7N4My3/J7dP1T6CuCYDC
-         P67OtZYxbEeh5BAtSil/6aLKV9yVgeF+mcvqdqLsTjC4HF6k3Qs3hc4v+KKQpr+P2Hpn
-         fqG8wh3koBMGOOP03u5/cZLol0unbgtTiFCAg5IPXnfvIenyAfDe/DLALZ10pnS3ZHLQ
-         ypBuxOkpfZ74iLL3NKINP+QizH7vmHG3Ms7NzdgJTUPjMIMeCVTk5eNHv5/nWT9vnS7f
-         ybmJ2w6D/O/w2XLehGniqkxVF6WuBIRdTsYmjli1u4sHspJ4rDmbZPjDR/0B/iXq2UQa
-         Uv6g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=2dEhZ1pNjV6YiATQA4h9IWpOs4RLRkKikuHIlUQddv4=;
-        fh=DZVZU8mNvxGfqUs72h1Wlp3XLe/vSQLKCCYLyaxW9Rk=;
-        b=HE9zncA8hjhmDifv/Wj4kwPUDHI+kuGf3Tb+/u2ElxCgQ3uONSReJZFEGuQDCfh35d
-         WfblHhPql+xrtYWikOsp07MHeWQq0RAufh49DsHrHK/BGVvkIlVtyyZ6C3Qp29WpFBK5
-         vcKSyVjEkis2WPlVFmG1tkpHsvTYGrawRk8D4N++Kjjfa+RsHSHwZxoLz4WOsvOEVz0u
-         0j/3CvJ8t7z6CvDd1LMKJQePCgbvsxIbaV4ix0JJONmc0+haVAdn/RdtdOpcOh6C9dNs
-         YL4Gh826P+dpMIzlukk4X5EXw6u9WaIuGyks4Pw3HHL+8y1alwZV/kFmOthS/wiIbvzG
-         odQg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=J6v9vvhH
+Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-56026665960so54349191cf.2
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 08:54:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798217585; x=1798822385; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=2dEhZ1pNjV6YiATQA4h9IWpOs4RLRkKikuHIlUQddv4=;
-        b=RM24vPzxyxt3xI/z+3zKfsc7eZaaE/5iazoLTelZS+daWRBa5HXaLVhUMqpE0UZhEm
-         GK1Em9cGOgwX/kTyCBYNsPJVQaDPhrX9xGZjfqVVy3cN6DPE2gJ4d5uBgRdOfAsXBJHv
-         gZsde5u6DAhg36K4eGKeusjgt3A73IKmlML8CSXvG0Y1HmD0Nvi0lVE36YorExwf0v/d
-         RdCPJVVrAm5Aoz7gmwTK+553Sr2OGfjCmh2cl7aqtFsyEso+jhbNKlu8WtEWNcLg14WN
-         mFubqJ8cVXAFYGoaGVKeAAfvbpBdKdExoHK51ILQ1XC7FSeaaw8juaFuxNUMtofIyKHx
-         cGTg==
+        d=thinkoid-org.20260707.gappssmtp.com; s=20260707; t=1798217663; x=1798822463; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ewkUC6g5sd+nQioZ3O1NwnwL/QDPCaQYUBBsJJZF/RQ=;
+        b=J6v9vvhHzl1eIG6MEJGlwp58wfjAZfjjNUEYX0bG56CCNqulHKg6pYL50a/5/JG7nh
+         L4BnFqjqButnANbQGMYyk/GCslqnaI30fqgof3oj4ZfnxsNgVYiOkdsgW8ErdjlhC+rI
+         xu0AJFwtCaLH9T4ZgInJbTCIY2AjcBZWg1cvunk5SEgeyYkNtUe6Q6hWxx1wKIIpxEzb
+         HcKlzSJGNrK121In8GKk7O+U9pJIOQPP1NT2j23X8YduAUs+Z9E7HbdjXobDXN/4B4WN
+         BbUOTBS8biRy49Xt6Wk2QG5tt/OfdSNCA+Fru3Jb9BLLf1yJ3SCYm7KbK00F4rkm/98W
+         cNpA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798217585; x=1798822385;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2dEhZ1pNjV6YiATQA4h9IWpOs4RLRkKikuHIlUQddv4=;
-        b=Fmw4gGDwKapwmgGj1TKmfQnnWO0smVZCQwcaSrRGISY0hLlyMQxyXKpKoS+CkbLKmw
-         43x7gqEFaJgCPgEFRoGTBCZnqKagjAjPWsiiu7RgkTNJ2V/NhpyeNKTEBVA90p/Ztj5N
-         uVyEf0+r+a43nSe/AAh2Y7SxHhucMN6hC9HAfhCY2MWWAHvfjhp7aPjNDAfw0gxpjrGB
-         260iVocUF59fhzeogZGpOEUtHXSnq8aCT2KUfuQ1QqAS8D+VSvd4LTuc3Ysg1msfY21L
-         AKMydKv3VZPEry0lGCAP1MZuYcUslInLs7I4nNpJV3fmdMx8o9oHw2wAFhqg09Fk+9Pt
-         nzWg==
-X-Forwarded-Encrypted: i=1; AL+hErGTnXSo9200qcc/178ue9YGajopYHaMJ2SHxo81NX7NHGdu3k8td16ta0NAvHCl2P/Mef4ypzA6xM8heLg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHg9/3AJkbrx/klDxPf+spG2ZGQeFqej4zhjT0p0aTmPvArNowR
-	iKRcSsHknToyOPtLW6cAJVMugMvQbwLjmojpiHJemWVZIxIfw24xVNsOwa7vaySpGkcV8a/erha
-	1pMb3nOZI0fHkywyv6On5u01HC3Br0jfS/mcHEw==
-X-Gm-Gg: AZFdTZepULgPjFTwh1bK2UXNXxNI5rz5v/1iNnuCBHBjxVzZrQYD4zwqdSbhc8yfxAS
-	vyTSxVy4w5ui+k1bC8wHt+4mSnFOdlkxYgEocgkWOpCOmg6SezhUWpWuT5TEWFYjWNeeF+snp5D
-	6xndevChub6QIUd0agczO/YZfx0CKY7uEy/qF5dYiWJZd/xu2e+JDoZRyzyJyHU9fQDT3rxPd4r
-	2soxaxj3Ihf8cAWKn5DE9+DuEh3NFWHemZf5cMHh/N8xmxXSULUmbrRZh1oOxCKxY9mzoUzyQGZ
-	L4OgGyF3Z0DpHV5wSK9YgSnWFO40MgajdWtLLxoYY6OewPjzxARu0oHikdjCaEoIRw/hNLxHmF4
-	td/a4QI26zKta6JZyXE7ekw4D4QVLdnmWjEZHiHSQ1GgVswNCVYEfYqL6rw==
-X-Received: by 2002:a17:90b:44:b0:3b8:af5a:a9e5 with SMTP id
- 98e67ed59e1d1-3bbbb22701amr9728541a91.10.1798217585405; Fri, 25 Dec 2026
- 08:53:05 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798217663; x=1798822463;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ewkUC6g5sd+nQioZ3O1NwnwL/QDPCaQYUBBsJJZF/RQ=;
+        b=XCnkPJnmSsD0qdCYz55X8XeRVFIbHQkieCL1Ydzr0XipLf+zZ4W3QwQOaBjMs72p42
+         +7QV32HO56RwVpwORok20YoyDSbq6UuyM3sRRqXfScu0WGJvkY0dkL4a25rdQb/SkFtv
+         Hu5ZH3iMC3qegClU/HMqvQ/PGnctBWlkGqBxVNh4lbl4q5zzAG53bon+16pnLPGxpZBh
+         tjveB7izLnqLA1PQfxtjtZZeEYRTDt+mTs9xH1tyW+TyOslaiObH9LC9tM4j6bnpQRM9
+         k5Id8ZwcnV8cp6gwlIOqVjZL4I1KdWngajw1NV0Bu3Fc9QD2sC8EDf1xeQMvEpwm0q2t
+         UNgw==
+X-Forwarded-Encrypted: i=1; AL+hErEnjS0GbDfr6DMNHKCdDYQpZP4IQ2mwqeKoWPL75B6eN6zgta4o3qpEaZTzYTl4mPDWTq3FtvUmGZC9ETw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHLfT+CjxQqRJ+8QT6lPYKLQp6NwKEBuECnp7GRf4BKTYSha7y4
+	QtBfeoX/tcbsHnb2ktFk5c3AWCAgcP2aucsBkY/A98WRNwo1JCwCTQZ633WvJyje4EE=
+X-Gm-Gg: AZFdTZdM7nIWGAnd15KhOOhvslXTbanmBM7+gUeso4+3GSHGe4iCmb+tg5WPPMSw0D3
+	oVD7ZKb47pe3jPD7UdXxchZtuUWiLQo6fM90ImxBMpGvH+mpjZ79ODydHF+685kjYq+H+VTTgZI
+	Ba5+wVcsMCtGR5icwdld+B0TYQciDuurmpCyzIRlAU/KfMxYMYNqNNz28NpvVWSBu0YKyHeQzvJ
+	5ltwMTjxsiNQxW9BCO3vhvAqxqRSiibDGubh7ZEVyIDAF4UQAjFs3ArO2/bKaHpf4tQ8bBNP7fS
+	OyCQLc5c0e357jeV0zq0gsfDAzMJmVJtn8uGw/1TM2BCbzRF5Cba4y1SHJp4Z2QaawKaCAgrd0V
+	oCw8MZp8g1kgcedyefaXtbxJZSfuWPBGxZ+8C/uOSdYzeUWiZyZC188c3U6hYIP2n1Y7wbr6Rj7
+	DLueyL2w1cFETaoyifgV1Q+HoZOV1uTzg2IzkIzk5Va836QEFk1qvPAEQegI13OZ3aC42i2GBS3
+	C/GoWfCFZ/pFrk/oTA3MQYnzlNJP/eVVyNYuHCZ9lkJFCz/nqxUgygou2zclJvFApdxQ40q4ov5
+	64DL/X8RvfU+3Jl8Wg9mnrkCoko=
+X-Received: by 2002:ac8:5a43:0:b0:560:2e99:1d92 with SMTP id d75a77b69052e-5608f42f2bemr221489581cf.1.1798217663013;
+        Fri, 25 Dec 2026 08:54:23 -0800 (PST)
+Received: from armok ([2605:a601:9b7d:cc00::9])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a4cfcdbsm168273171cf.2.2026.12.25.08.54.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 08:54:22 -0800 (PST)
+From: Liviu Nicoara <lnicoara@thinkoid.org>
+To: Vinod Koul <vkoul@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	linux-phy@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] phy: qcom: qmp-combo: read DP_TUNNELING_CLOCK_GEN_EN from DP_COM_PHY_MODE_CTRL
+Date: Fri, 25 Dec 2026 11:54:17 -0500
+Message-ID: <20261225165417.14840-1-lnicoara@thinkoid.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,52 +100,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261108-b4-sm5714-fuel-gauge-v1-0-c659b6c0884a@dxdmail.cc>
- <20261114194800.503418-1-korryasdlerto@gmail.com> <0704b88a-c805-4277-94e6-f3428c548f89@dxdmail.cc>
-In-Reply-To: <0704b88a-c805-4277-94e6-f3428c548f89@dxdmail.cc>
-From: Asdlerto Korry <korryasdlerto@gmail.com>
-Date: Fri, 25 Dec 2026 18:52:54 +0200
-X-Gm-Features: Aa3M54rx5pzDT1w5yV6NIDz8TRfApz2jP2kLot9sI80tXlqBjsZ6B42dOM8Jqk4
-Message-ID: <CAARotkcJLk+N689u9Bd9webFYCU8wWsrFLAGDD9Tb++e2QNS+Q@mail.gmail.com>
-Subject: Re: [PATCH 0/2] power: supply: Add Silicon Mitus SM5714 fuel gauge
-To: Nizat Mikayilli <nacht@dxdmail.cc>
-Cc: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-pm@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Nizat,
+DP_TUNNELING_CLOCK_GEN_EN (BIT(3)) is a bit of
+QPHY_V3_DP_COM_PHY_MODE_CTRL, not QPHY_V3_DP_COM_RESET_OVRD_CTRL (where
+BIT(3) is SW_USB3PHY_RESET_MUX).
 
-Great to hear it is merged, thanks for the work.
+Read QPHY_V3_DP_COM_PHY_MODE_CTRL when checking for an active DP tunnel
+in qmp_combo_com_init().
 
-I am busy with other things right now, so I cannot say when I will get
-to the TEMP and VOLTAGE_OCV patches. If you want to add them yourself,
-please go ahead.
+Fixes: 89563a152973 ("phy: qualcomm: qmp-combo: Add preliminary USB4 support")
+Assisted-by: LLM
+Signed-off-by: Liviu Nicoara <lnicoara@thinkoid.org>
+---
+Apologies for sending a compile-tested-only patch -- I do not have a
+USB4 host-router setup here (nor is there an upstream QMP_USB43DP_USB4_PHY
+consumer in next/master yet to exercise QMPPHY_MODE_USB4), and I only
+spotted this by inspection while chasing an unrelated Type-C mode-switch
+issue.  Since the register mismatch is clear from the bit definitions, I
+figured it was better to send the one-liner than sit on it; please feel
+free to drop or fold it if it is already fixed in an out-of-tree USB4
+branch.
 
-I have charger and Type-C drivers running on the M52 in my own tree,
-but they are not ready to post yet. I will Cc you if I send them.
+While looking at the same QMPPHY_MODE_USB4 block, two other things caught
+my eye that I deliberately left alone without hardware to test:
+1. Both the pcs_aon clamp write and this DP_COM read happen before
+   regulator_bulk_enable() / clk_bulk_prepare_enable() in
+   qmp_combo_com_init().
+2. When DP_TUNNELING_CLOCK_GEN_EN is set, clearing SW_DPPHY_RESET_MUX
+   leaves SW_DPPHY_RESET set (hardware-controlled rather than held out
+   of reset), and the subsequent writel(USB4_MODE, ...) overwrites
+   DP_TUNNELING_CLOCK_GEN_EN.
 
-Best regards,
-Asdlerto
+ drivers/phy/qualcomm/phy-qcom-qmp-combo.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-On Thu, Dec 24, 2026 at 8:28=E2=80=AFPM Nizat Mikayilli <nacht@dxdmail.cc> =
-wrote:
->
-> Hi Asdlerto,
->
-> > If you're interested, I could send a follow-up on top of your series
-> > that adds TEMP through io-channels, and VOLTAGE_OCV from the gauge,
-> > once this is merged.
->
-> Thanks for testing, and sorry for the late reply. Yes, please send it. Th=
-e
-> driver is in Linus's tree now. The Tab S9 has its battery thermistor on a=
-n
-> ADC channel too, so I can test it.
->
-> Have you started on the charger and Type-C parts? I can test those as wel=
-l.
->
-> Best regards,
-> Nizat
+diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
+index cd3b30b99335..25020d853a6e 100644
+--- a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
++++ b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
+@@ -4113,7 +4113,7 @@ static int qmp_combo_com_init(struct qmp_combo *qmp, bool force)
+ 		qphy_setbits(pcs_aon, cfg->regs[QPHY_PCS_USB4_CLAMP_ENABLE], CLAMP_EN);
+ 
+ 		/* Do not disturb the DP PLL in case there's an active DP tunnel */
+-		if (readl(com + QPHY_V3_DP_COM_RESET_OVRD_CTRL) & DP_TUNNELING_CLOCK_GEN_EN)
++		if (readl(com + QPHY_V3_DP_COM_PHY_MODE_CTRL) & DP_TUNNELING_CLOCK_GEN_EN)
+ 			dp_reset_val &= ~SW_DPPHY_RESET_MUX;
+ 	}
+ 
+-- 
+2.56.1
