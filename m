@@ -1,75 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798194650;
-	b=iclCYjLgkB2MUApHteYWVfx5V3+sq/VYVPun6jLhTthTOdNdPYLdR+BwCj9ZZzpKL5AR
-	 RveI9Ew8ac7neSboo6iZxurMPuA71hZUhb9b+mT/afKsRclC0uHMWLaY3YxHf0tNVZewC
-	 IppJWoZ8L9bUsaXoTMw+mbpiQx70sfsuEp8PLLid5Jj91MC1Cxz8kw0A1hXLzepUT56z/
-	 XqK1w0GeZkMUQZ1toJ14l8DoIODtY9Cd5Y8DWt1gEt7RJ7WI9gbV7dq2NPg9Qb+4S3qAf
-	 aLbJOOCpshlZjA0FBwBC8vZexNLe7Q9ou7uae/n4FdUQaJ66IzFF8O1f0kKX/ZN2sxg==
+	t=1798194748;
+	b=fkZCAT+rSBb5XpIPVtncZx/Dqycp9gpO8Uix5iGKB9wsaTfauBwHThCYJ7DQszaHbPVz
+	 45NScOez8EoXzJBRRprPqx7vlgr41haH+IobYB4VjEDpEJbFrBXqe2TA1MQnHU7VpQpj4
+	 FMHuOqL2KJekc4YW+lMy3BGMM7eTU5knAzbopLLNWynD1mDXJjy1f84GOgOEzxQOfqTCd
+	 NWZ/3jq/1m7q279VCBjyuVfj/906qm39jnyBIKHOzQrTp78lGSR02sIJCwFtIyU8IleB0
+	 c5CJ3WrvBhimvard6TmupcBRYmqx0U+UGjpKy8GHPZId9R9ASwOjsnZhAM4FumCvqCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798194650;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
-	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=yPH/wEAz7H+tWp7LGhbnld3l5YVP+NlWSA+mNS+bsDY=;
-	b=BwevTdjd7F+qIZopotjOjSSx5MGRx3m+C7/CtnWWpJ9wE3FTKIGg0rCGKHwLvkbsIucy
-	 KP7CsdJXYpAfkh0uiYN7Wc7X/2z0txDOGYCZgvQhdSqDt9YI6V8vrO0hg+r2ijfq0WjW9
-	 AYAf3CUH3OVV4B74P20fTkEHNlxj2WbW1nLP5CcQ3Hx7cI3o0Z75K+LB12TloBlTnSNHG
-	 BjVYQwx5+6Jrz0xwpQ0nTO27LLH9bI4hZZmEbxNI1+o/56I+GJM1eotg6JUik3mYvQTnK
-	 zcikN7Pc54G7GmImscUMSi42hjDhFzN0tjltCnSY70tXg49LdzQ9jspZVPVdjrKSMEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798194748;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=BgjbPGHD4mTZfD/5SlOPTFsgU9WGU6WpMueFiXiF4E0=;
+	b=yWy7s3bVB/Bm9NN9c0c8p1zek+sp3Lnpyui+tfZwOS252Z/hx5+3VMA+bAVnsfkpKFbT
+	 NItEYfd9rpB5biTid6p7tNLNzE//6s/cnR+yFfjWOictOixIJeByQ4yaDqqkj/eG/r2rd
+	 6IvM22w2nGvpuNEhJl53K3PbcVA68/dfl2hR3ogazbtwH1yikdmNLMaSWSr0vWQXj4//1
+	 E5d6z2bsyTLl7Z6U/YZ5pa1195b5NJDXS4amH762/QJNng+ToP/pqasmTK4k/7bYmLYMC
+	 gixFuqbxXEwniePOzlNceVO6PBrx8RHozKSnHVtLh0wIWe10zAUk3FSiaSNJ+w6Yrjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=uxjMRc5E;
-	arc=none smtp.remote-ip=212.227.15.3
-Received: from mout.web.de (mout.web.de [212.227.15.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m+GR7w72;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1292B606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 10:30:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1292B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 787E2606A31F
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 10:32:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 787E2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=uxjMRc5E
-DKIM2-Signature:  i=1; m=1; t=1798194647;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=web.de;
- s=s29768273:rsa-sha256:IcI++Lys3moyrD4ygfNW80X1mqUs
-   pev82ZhfUmj8i7Ul4IsV0KEYbhSkqP1tPPNl8OFSQsj6JNViLWZR8MXlDXTYd+/BduThG6wxX+x
-   IWzoP1ETQh/RbZT6KxXJMO3WjjQOMxDKJD71A0ODMhAmat+/trr+KIB63c/lC9SEUqrPdG1Ir5m
-   EBGiMxViFAOU0u8ymggzd79PkQl9Qz3Jsme8xkI3SnS4zxg/lbS5QkU1XppEatEY8WopQGGMB1z
-   4dlSzfKPHKaIYxmsoJ9S309AlGT0PdVjYVeoQgnINdEhJ6furw/w5BVkg9yBIAEEjuwD19Nece+
-   X7Edz61UiCVrZw==;
-Message-Instance:  m=1;
- h=sha256:
-   06Vq13MlfkzayDDDooLF6Q/IO1l73CHUuUAQTN6CR4g=:
-   n4S2fE/+fOIqPKvfz6MuySHZ1+0tbLktJANDGrYExeg=,
-  sha512:
-   jtP3oThYepmOeCrzrdBHoQ92GQipRIOzbNLN2ETjkWlL9Kqkm7F9w2v3dzJDn+zXOckrmfv0dy9Ttw3sANS/+w==:
-   8miUhncJ+2Z6NXk2KqWNbxx2Ei9g1nuitMQ94mVYHnwIybxCxTk/A7OsNRIB78q2tv5KChXooTmp3/xx/GSWKA==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1798194637; x=1798799437; i=markus.elfring@web.de;
-	bh=yPH/wEAz7H+tWp7LGhbnld3l5YVP+NlWSA+mNS+bsDY=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
-	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 cc:content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=uxjMRc5E/YmlqCta91PUDKRDB81xbbxeCxELB2/+lORbls/mMAZ487DM2+ERChbO
-	 sJzhGClMebGfxAJkhhOO0gpq3WyxdiWpkh+QBe9EudRhfcyrW5q7byElzJry0GrAD
-	 WS4rFgkRAGWCg8sO4ZronBSidybJjuzFufxFPPa4ERjcBSjMC8cxss4p6feM0obq+
-	 xViypRYaGN1pD7RsOvtz2VKyYEGW+6CrTDP5PZzAyQ/TsWJYLknGvZlR/qZx/p6jX
-	 VVFbT78r/GDV16si6RGJkbNbv/CbeMRHcIrdL6r0Ax0Q/Fzn0J9XjDlnHJBZqFyGN
-	 gzooc/HBDGKQzmDahA==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb006
- [213.165.67.108]) with ESMTPSA (Nemesis) id 1N4NDG-1yNUJn02Fy-011axC; Fri, 25
- Dec 2026 11:30:37 +0100
-Message-ID: <75ae1f54-b760-4196-ab63-b366da2079a0@web.de>
-Date: Fri, 25 Dec 2026 11:30:17 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m+GR7w72
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1c00498b961so1939283c88.0
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 02:32:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798194747; x=1798799547; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BgjbPGHD4mTZfD/5SlOPTFsgU9WGU6WpMueFiXiF4E0=;
+        b=m+GR7w72vPSgVPfVTZ3he7iOadtOqYlg5O/Lkx1214nMTvbKKOOs23etFQdFOb7HN9
+         a8DgwtLb06ttFglBtaiZI6pdyK/baakKfem6/3kAfB2tzaaVT2a6/M/2KPUQZ8d4tplM
+         d1HhGB/rD5QsPOLBvEf7LnVlRL4UHgHqvGtrlyzCbAQpA0CeQEG77iUObrGtdr9fUYMR
+         7E0QgMSDVGCXBVyGcvRIfwPO6mwrL5+lBbcunlYJGinCczTcZnoJZRy5dWVygroRxwai
+         3dnamSoaHUAfk1mDXtMqzAuZi4iaSLWRSk41EOfowtrQ/hWCxbqxzP9qu958qr2QwMI6
+         G2vw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798194747; x=1798799547;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=BgjbPGHD4mTZfD/5SlOPTFsgU9WGU6WpMueFiXiF4E0=;
+        b=TFtGxy0HfO94yzDuV9tl/bjJknzAtprbABLwdxQFP+mW1Vj1SDViARD3LlO5/5B2au
+         goIu04a9xGAGp6L9lSyIpkDDhP/SiN+YAbVxz+k2Ms32uRxxSp32E+XIsXJxMe+za0rv
+         ewwQl9JmhxBpVDedetDd12MOpJOEB4iguxLariuS+clff8pCDQ+lXxMEZ0fHNLmQmcQr
+         jGHXl0ikZaYves5i4JNpZP83Q3ED0xod14cOgW1hiBBA1UnvC1evgewermM1AIGQhsVC
+         ujEvbJSaxikc3yHGnD7Dkghb+5xcC51+8H/7bKMiXoDiS0vDgJUri2UnbOQ9IoSdFyA2
+         LghQ==
+X-Forwarded-Encrypted: i=1; AL+hErEyzzC48JRKwojziuQVTs+TFxHvLZEs5vO/B4iVIfKzeFQ+qnb7EPUU2xctQQVKVBpL046RR112JeOPN/U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGetPBVzFeXnyh6EtWnKa04I9DqMiUoAZlER8+u6B9gkzasJ3bX
+	6pn5TDEz85pbmn6Te1OpoJzs3Fr1YsYj9G3Gu9gUAoZXCvWZFEnmQwVo
+X-Gm-Gg: AZFdTZdwFB9y5133ZbeKCtKQ6oA/Y7vXsGNpr1Kn721ad/55NyTAGlgRSvzDIbSUnjV
+	MfZqtbCpTWNSulKzYPAN1xYekP2oausiY/xB5CB+ORsxZ9g2eeiGTP5rT/UXkb9AeFXl3B7tBUy
+	FoVQrqOicwyaMmzy7FlhLanMtc3+wIHtLbtr5nJe0li5vvtZNRSmUk7wO2H7lzTi2NY3fJdUP89
+	YQTVhzxtNftuYlAW63dtxZGYDgT2dWaB+0ecVdTil+CcVzzUf72KSJvdJGLgcR8MAf/t5lCV8gw
+	mmMisayCdtQNlF8k1rRg0/9qtVzUvmW14lqSjPrI/cI4DjVUgwPpFTY+xVvsU8cMn0PJMRcmQhZ
+	DxfAdM+52sTd78GgzVCKrfLmzX79useufMr0X+I4hs4qD+4uLjjJaZj1aOEl1S7Jve/KDwYqXXj
+	g7b3Fj8bEiM7A+DywZzX1gPnU1JCVMIyIxnTGG4NoPqrqzSUwga3b43yvIG+Jf6D8tvYGItHCfo
+	2Xiw/MHSb5QQJDT4nrNVXNW7sx+RYWdmy5eu7t6otkgxgGphNb2/s7hWtSIhtjJJ/81cMSQ0JDw
+	Y+tk2Q43GiM0Hc9/WoXCR8sfqzoCHsozNzPyFNslisWkSN7lI1UAg0XqWky45ns9Ub2eiIysqFa
+	140Y0Eg7yT8vu5UEWVM6iKkIq8zzRZiv1WbNHN8M9Tl1BVruO5bgiGxJxIDo=
+X-Received: by 2002:a05:7300:d0c:b0:381:1eb7:938e with SMTP id 5a478bee46e88-38b181e7711mr16714157eec.4.1798194747381;
+        Fri, 25 Dec 2026 02:32:27 -0800 (PST)
+Received: from tmpuft6zc73.eml (209-87-93-164.client.dsl.net. [209.87.93.164])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d11f40658sm22938200eec.28.2026.12.25.02.32.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 02:32:26 -0800 (PST)
+From: Hanyang Zhou <justiceupholdyqm@gmail.com>
+To: Andrew Lunn <andrew@lunn.ch>, Florian Fainelli <f.fainelli@gmail.com>,
+ Vladimir Oltean <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>
+Cc: Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Luke Howard <lukeh@padl.com>
+Subject: [PATCH net-next v5] net: dsa: mv88e6xxx: size ATU snapshot buffer and
+ region by num_macs
+Date: Fri, 25 Dec 2026 18:32:19 +0800
+Message-ID: <179819473969.28596.9228144768098135270@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,160 +101,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Ginger Li <ginger.jzllee@gmail.com>, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, Harry Wentland <harry.wentland@amd.com>,
- Leo Li <sunpeng.li@amd.com>, Rodrigo Siqueira <siqueira@igalia.com>
-Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org
-References: <20261225081747.36195-1-ginger.jzllee@gmail.com>
-Subject: Re: [PATCH] drm/amd/display: Avoid lock inversion in HPD RX offload
- work
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <20261225081747.36195-1-ginger.jzllee@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:wCgzNHjdQYFX6QoFwsMaeiewwhXod5zGX49fmZwNnlG3rLZIenl
- KeDwvKmOfqKl3tw8EcxASGa0YBjpNb/Pn+Xdm67z9w7df58DxGtU/HZX1K5xcg1dUwCbnG9
- DVat9zkmO2E6NE3jIWuBSQqDyjjmHifKKOmedqsBh5pBSWWbe41ZEmZA9pB6zJMtx30r2xW
- V24OYoGP0OsxBN0OA6VoA==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:Dk32uvgu3/A=;YCk+nOhV7g/KnVrqZMjddTNpBjc
- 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
- yGI=
 
-=E2=80=A6
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-> @@ -1176,10 +1176,15 @@
+From: Luke Howard <lukeh@padl.com>
 
-Would another context hint become helpful for such a diff hunk?
-https://en.wikipedia.org/wiki/Diff#mwAcQ
+The ATU devlink region and its snapshot buffer are both sized by the
+number of forwarding databases, but the ATU can hold up to
+mv88e6xxx_num_macs() entries (which is 8192 on the 6352 series).
 
+Fixes: bfb255428966 ("net: dsa: mv88e6xxx: Add devlink regions")
+Assisted-by: Claude:claude-opus-4-8
+Signed-off-by: Luke Howard <lukeh@padl.com>
+Signed-off-by: Hanyang Zhou <justiceupholdyqm@gmail.com>
+---
+v5: resend; no code change.  v4 was submitted through the Gmail API,
+    which re-wrapped plain-text bodies at 80 columns on delivery, so
+    the copy patchwork stored has the diff lines split.  This revision
+    is submitted over SMTP, which preserves the body; sorry for the
+    noise.
 
->  		dc_link_dp_handle_automated_test(dc_link);
-> =20
->  		if (aconnector->timing_changed) {
-> -			/* force connector disconnect and reconnect */
-> +			/*
-> +			 * force connector disconnect and reconnect; drop dc_lock as
-> +			 * the HPD handlers take hpd_lock before dc_lock
-> +			 */
-> +			mutex_unlock(&adev->dm.dc_lock);
->  			force_connector_state(aconnector, DRM_FORCE_OFF);
->  			msleep(100);
->  			force_connector_state(aconnector, DRM_FORCE_UNSPECIFIED);
-> +			mutex_lock(&adev->dm.dc_lock);
->  		}
-=E2=80=A6
+v4: resend; no code change.  The copy that reached patchwork was
+    line-wrapped at 80 columns: long diff lines were split and the
+    blank context lines lost their leading space, so it could not
+    apply.  Following Andrew's suggestion I sent this revision to
+    myself, fetched the delivered copy and ran git apply; it is clean
+    against the current net-next devlink.c.  The body is now
+    base64-encoded, which survives the round trip byte for byte.
 
-Can an unlock guard become applicable for the implementation of the functi=
-on =E2=80=9Cdm_handle_hpd_rx_offload_work=E2=80=9D?
-https://elixir.bootlin.com/linux/v7.4/source/drivers/gpu/drm/amd/display/a=
-mdgpu_dm/amdgpu_dm_irq.c#L1178-L1183
+v3: regenerated so the patch survives mail transport intact (the v2 copy
+    arrived with the leading space stripped from blank context lines, which
+    is why it did not apply). The base blob is still 124f986 and the change
+    is byte-identical to v2; there is no code change in this revision.
+    Added the discovery/testing information requested by the patchwork bot.
 
-How do you think about to increase applications of scope-based resource ma=
-nagement accordingly?
-https://elixir.bootlin.com/linux/v7.4/source/include/linux/mutex.h#L253
+v2: repost of patch 16/17 of the July 2026 series
 
-Regards,
-Markus
+    https://lists.openwall.net/netdev/2026/07/03/134
+
+    Rebased; no functional change. Reposted with the original author's
+    permission.
+
+On discovery and testing (requested by netdev-bot):
+
+ - How found: manual code inspection of the mv88e6xxx devlink region code
+   while reviewing the July 2026 series. The fix was written by Luke
+   Howard; I helped with the rebase and repost.
+ - Triggered: no. I do not have mv88e6xxx hardware to test with, so this is
+   a code-level fix. The mismatch is static: the region is created with
+   num_databases * sizeof(entry) bytes and the snapshot buffer is allocated
+   with the same count, while an ATU database can hold num_macs() entries,
+   so a region access beyond the FDB count walks past the allocation.
+ - No stack traces or kernel messages to include.
+
+ drivers/net/dsa/mv88e6xxx/devlink.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/dsa/mv88e6xxx/devlink.c b/drivers/net/dsa/mv88e6xxx/devlink.c
+index 124f986..add1811 100644
+--- a/drivers/net/dsa/mv88e6xxx/devlink.c
++++ b/drivers/net/dsa/mv88e6xxx/devlink.c
+@@ -380,7 +380,7 @@ static int mv88e6xxx_region_atu_snapshot(struct devlink *dl,
+ 	int fid = -1, err = 0, count = 0;
+ 
+ 	table = kzalloc_objs(struct mv88e6xxx_devlink_atu_entry,
+-			     mv88e6xxx_num_databases(chip));
++			     mv88e6xxx_num_macs(chip));
+ 	if (!table)
+ 		return -ENOMEM;
+ 
+@@ -776,7 +776,7 @@ int mv88e6xxx_setup_devlink_regions_global(struct dsa_switch *ds)
+ 
+ 		switch (i) {
+ 		case MV88E6XXX_REGION_ATU:
+-			size = mv88e6xxx_num_databases(chip) *
++			size = mv88e6xxx_num_macs(chip) *
+ 				sizeof(struct mv88e6xxx_devlink_atu_entry);
+ 			break;
+ 		case MV88E6XXX_REGION_VTU:
