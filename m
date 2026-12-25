@@ -1,53 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798239173;
-	b=LQxVpnEIoTqTyicWNnWJuiHsMMeGedz74gMcFWvdSpE3N/jMUbosIOW3tB7DbRco8DlI
-	 NsclOk5bKaRmytQSxfTs1+bZJmZsFhvy1gaE++YArSoHjsnYaSiSkMD0qe9Xdo+3R88lR
-	 H/6Tc7ASG1l7vXv6qdTPwDXdP+u6Wp8tZ22bkjr3Wks7+2z4iq0p5+jeLUrpZ07vCZS0b
-	 oQeLivi/ljNGoEkzkp8sFsMVZHlsX5B2/tlVJpRCL+N7EhLD03qj3vsQrqw6d/kuO50XF
-	 ToEaewSjhPtCfnd3XQJ2bljrOOdPGkOz/ytVIgfkmkxFgKZgGtBO+RR8/0XMH9yYwhg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798239173;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
-	bh=5Iwb/FWPZhEzgD+UWFfrLqaZMpjno1+3/II+lyOR+3I=;
-	b=f+6J9vkhDsuf96y0ONkNHcjnOc7/ZRg11pfm8f41sp32IAYjbr9E/fyARrb0WDf07qGT
-	 lXRznpEcIMuyEMCmeYwkc/z/j34lgzA+RDck0wpNUQiJXOgvFgrFZRw69zkOnTE9+kJf9
-	 mWeb35UmwjfJJhx2Umndo4DqqNMruPueJZDWYVrELjAx08UHFegUo5Fs1C55eS4QLOpKn
-	 hnu1e4WH8rMSL98Y2BfPAL4l11f9m8jR+hPfRTdLH5Ag7hlcPGQFNb4aZp4BHPc+vILn2
-	 7XLnW4+ytoLaYM8OZpzS1hDYb3x1l7vmPN5ZLhS/zKEOfMICdSxE4Qa8Q3nrMC+2iKg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=molgen.mpg.de;
-	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=T90pRbBk;
-	arc=none smtp.remote-ip=141.14.17.11
-Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.119
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798239486;
+	b=L0VqjKCoFMe7C8Zb9cIyeH001THdZnl8xcWM2ZcHrcR/Tyffhh3Dtzt6U+rQHOBbqDjJ
+	 +XjfinnaF8atHeXW1PlkBwu1pRVm2Rnp3dNCiK+lVFkRcNy2lWUPa+Vheu86PA7hHioJ9
+	 2Vs53Fp/o/jWPjF7Dw+8l9g7CVR0yzh+pmy+rNgmv7O1toXORwFVDdWtw5ZLjPigHQkIa
+	 H99x7WznbzV4vq9h26SyBxj7LxymIxq1G4ZrFc77ZkzJCHUMvL3XXiHNJLOdC/eADqXK4
+	 FBjEXddj5b49OIDA29U7auLZ1fvj8ytzfTVJ5Nq8YBD9/K0oQ/jRiJKla12HOyaqxnA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798239486;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-ZohoMailClient;
+	bh=jfO7DvVyzF9rVMZrJ64oeMLBVz7GRajpB9saywEYjQs=;
+	b=3A9ms0HtvwaZvo80/xcRVUT9mTUjZLoHoyWTS45XpYELM0XUZ+0wFTKVhc7rz52M7dSJ
+	 A0wYzfF4QAxZg71jb+Rgjt1YGKbZqlT0H3FMUnDFYthkSFKTvlN/twmrDNyaOgcKN7ceq
+	 BxmMWpiJA4QFwpegBFleQTZiAR4rq3BPrp5KOh0Tg2x8tFEIIehHqSxw9ppJYNP1z9OUZ
+	 YrwUOlBi8fZLKkESvpvMVxRpTOtMw5yEaWr3cFwcbcpdgrQASxyWvsKslPei3aHsu1HD3
+	 whDA4+u7PM7Y6FADgLjl2OrN2P6t59ddErOhjNjTZ0xIYygf3vW/Y26+AOWjI7RDulg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bmak.me;
+	spf=pass smtp.mailfrom=bmak.me;
+	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=X2QpO8BI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.119
+Received: from sender5-pp-f119.zoho.com (sender5-pp-f119.zoho.com [165.173.182.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8BD4606A31F;
-	Fri, 25 Dec 2026 22:52:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8BD4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25939606A31A;
+	Fri, 25 Dec 2026 22:58:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25939606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=T90pRbBk
-Received: from abreu.localdomain (dynamic-077-011-039-177.77.11.pool.telefonica.de [77.11.39.177])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 989464C14F521F;
-	Fri, 25 Dec 2026 23:52:47 +0100 (CET)
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-To: akpm@linux-foundation.org
-Cc: linux-wireless@vger.kernel.org,
-	Paul Menzel <pmenzel@molgen.mpg.de>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] .get_maintainer.ignore: Add Wey-Yi Guy
-Date: Fri, 25 Dec 2026 23:52:38 +0100
-Message-ID: <20261225225238.344769-2-pmenzel@molgen.mpg.de>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (1024-bit key, unprotected) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=X2QpO8BI
+ARC-Seal: i=1; a=rsa-sha256; t=1798239479; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=Seo6lwFXSaj9GPjiiwKjWbR/8cCuz2FdCLe+mNHABeYnEvRJB7lPfeMWXFDTbpBPw39dqda4a+pPYqVBUEEZcL/1cpbzxL2U4W1V9EOqfnDouJ/n4e9Ge6iGuoqTjm5nYuhBVKN9Rwn/eESuOe8bKprfQj+P0or5gzLPpsgzAG0=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798239479; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=jfO7DvVyzF9rVMZrJ64oeMLBVz7GRajpB9saywEYjQs=; 
+	b=COIAybMx2YMolE1s0FqoFEhmlGAyWDcq7ysXQ0GwEWl/BDifTS/kAqS4goozSWGQLjmDR5wvvo4TpgEw8c7bdqJ7KxY2G4g5lEzke1deMHieD/BfWDccZ5vqeUzZyzX3Oa2r2TF7Wj53bVK4v2rIituL2KyDwuzayyPIRrPCFaw=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=bmak.me;
+	spf=pass  smtp.mailfrom=brian@bmak.me;
+	dmarc=pass header.from=<brian@bmak.me>
+DKIM-Signature: a=rsa-sha256; b=X2QpO8BI+FGpOZ2LIUP+cEaigM1lPkagmXS8tFKeE/ibk9rcN4hwcddz8QqbLWW5x5/VBqPYM+wHhWZt3sDF82aLPGAu6xOhlDwF/OQC+awUiJo6+aamapqVUL9gN+LZjwjy9HejDkmjANJ/dVjdl+w9xiqF+ShbGrSQlucIOWQ=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=jfO7DvVyzF9rVMZrJ64oeMLBVz7GRajpB9saywEYjQs=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798239478488345.04012630165244;
+	Fri, 25 Dec 2026 14:57:58 -0800 (PST)
+From: Brian Mak <brian@bmak.me>
+To: Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Sofia Schneider <sofia@schn.dev>
+Cc: linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Brian Mak <brian@bmak.me>
+Subject: [PATCH] MAINTAINERS: Add myself as reviewer of the hid-hp driver
+Date: Fri, 25 Dec 2026 14:56:02 -0800
+Message-ID: <20261225225748.264704-1-brian@bmak.me>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,39 +68,36 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1798239167; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=5Iwb/FWPZhEzgD+UWFfrLqaZMpjno1+3/II+lyOR+3I=; 
-	b=T90pRbBklX5TFmb72j68qHq/u4NaPBMu0za28OO+WgTgZmKJpdS7ua0xQozqyzJ3bVv9fnHpaP8+
-	DH2k2tMuH5pyAa9S3V10ed9BeR20/MEmKqKrYCyNLnFsQxnl4liDVszWAZhUB5KLAxuJs6PSFH8xWA
-	rErlaQNkt2ix49y6ty30u6qLiZVQK1PwzO7k1CycdDedtqHo/xZUGDoL/mpJx28frqBxKylS1FZK5K
-	eWYDlQqDYOGWAOjBI+LdDfjeVchu4ZtqAzG5Ub8hcyKP5Xy3Vk7Rv1RjAHT6QsSuurvhYLFK4aC5Zu
-	iJsDjcd68X7PijdG9Eu6CXfUx/kp6v/A==
+X-ZohoMailClient: External
 
-Wey-Yi was removed as iwlwifi maintainer in commit 6161b02b934b
-("iwlwifi: list Emmanuel in maintainers file") in 2013, having moved on,
-and the Intel address no longer works. But Wey-Yi signed off almost 1500
-wireless commits, so get_maintainer.pl still suggests the address, for
-example, for patches with a Fixes: tag referencing one of them.
+Add myself as a reviewer of the hid-hp driver, as I have already been
+reviewing its patches.
 
-No replacement address is known, so an entry in .mailmap is not possible.
-
-Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+Signed-off-by: Brian Mak <brian@bmak.me>
 ---
 
- .get_maintainer.ignore | 1 +
+Sofia has approved of having me as a reviewer, off the mailing list. I
+didn't want to add an Acked-by without her explicit tag on the patch
+though.
+
+Thanks,
+Brian
+
+ MAINTAINERS | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/.get_maintainer.ignore b/.get_maintainer.ignore
-index 230b001d7f249..7c5e5481af36c 100644
---- a/.get_maintainer.ignore
-+++ b/.get_maintainer.ignore
-@@ -11,3 +11,4 @@ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
- Marc Gonzalez <marc.w.gonzalez@free.fr>
- Nathan Chancellor <nathan@kernel.org>
- Ralf Baechle <ralf@linux-mips.org>
-+Wey-Yi Guy <wey-yi.w.guy@intel.com>
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 03abe803b307..2b26855ea49e 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -11931,6 +11931,7 @@ F:	tools/testing/selftests/hid/
+ 
+ HID HP DRIVER
+ M:	Sofia Schneider <sofia@schn.dev>
++R:	Brian Mak <brian@bmak.me>
+ L:	linux-input@vger.kernel.org
+ S:	Maintained
+ F:	drivers/hid/hid-hp.c
 -- 
-2.56.1
+2.47.3
 
