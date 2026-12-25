@@ -1,50 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798166932;
-	b=fUpYcVS+S8f2TKVsC+TIo0AVNNl6NMCG+xYioRjsJYxgsG+Lq3n1X8eE2AjYbKjN71Au
-	 2RQ5GvV3YXeqvB0UDCsa9MmlpEk8yzQSU5du6FMnD6pzY0VMDp3jIKjNIB6PJnkZwY6iz
-	 44Jlyq//v1/fqLP58jB4WetBlnC18j4YVYFmLUT/CZUV/v9RQfm8rXM9Fdai3ATkLcX7N
-	 QnazY76OXhA+ciMTAoAHqAO7Pq1q71C6auG/PYlKA+yyxUQ7rb5oR6LWzbJuXkxAZL888
-	 /mrVwh6ry7bJ3S8vdfZfDiaBgolQmtP/bfDzu13IFzxUan2TLQzitLMLq78oHMGdn5w==
+	t=1798167323;
+	b=xD45gGxN6/tI+4xwpQWz8AmoTTY9rknrjuYnqvDTUL6KoPRD7Kd9CRSQRXgz79ESTWyB
+	 GFkVHmTpFw9GEBDHGQa6EKz8nHuV8dRTERuaHy+eluF7wQUVUJwMt/tMejYGsSrucZV5G
+	 IefklBpDkjjvKuGdLZS4NcljNyUm0agLRs5v/D2VacX/Xv8xI9dStkL6KVh+bdB+DIaEt
+	 UFv0Lh27gCYkRFBKcPnsYpYgYlbAHPf5SJaT/93zHUz1mLtBSJlJTUJMGCkHte5GMwr9o
+	 uu01OAuZZFLk1MZ3Aas6is2M2iuD1gctfCesHYw5uQCFwFhFhH6R5mZZzuMLFU9ZCsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798166932;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=l62P2CON3krfT1myBgDM3ABpWp9M6c4wdGbvmsUEnGA=;
-	b=hN22p3o/3Spi+deXL+mks4GUJ0n2nxUppUlCbVr6N4mE/S6yB6HW9RxXpFfDiBtle5zX
-	 ywrTAss7YO09ClXJXW1cMHSaYGCTvMuHPRVJEFA+Kbe09auZ4NnZQ05nMVtoCQFYDBBk/
-	 8B7MDaS+YnAm8Jlf8VXmnjFYq6eqyxxL324qMk+tkvSdoDAcHtzp16yHYhgUGAF1vot+K
-	 JdBq1wsJ+xzlhOm4buZVYvhF44Rm6t6JHl4H+84yqN692RwCVqjSTMEMPoEMk5VPcs7hi
-	 4LD3CejPwEf1IS6PBd/HjNZdFvgdqlg+J2S5QDR1IBCAOtLFj2GcM+u5kh1PgZ0FLdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798167323;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=DdQ4ENnChUsTFBB8HkM+oIp/FvJ+3bUIJDX+ud5MKiw=;
+	b=j8Ciben+HsjE7fL/cw9TRxUf6hmms2UU4qXxEQ6IVge7N0C58SFA1Su3Bw0kChM6QJf0
+	 kJBzEMel1OfztwGm7sDIpFbqWr+7/m60NW5ZtYLyzEQNUKjDdMMY+sfVwF47/5nJO0etF
+	 R8PcumRmy6xWUC3jo9ILKixqJ02E/boaQJQMWinYukBIc4qRlCDrLBeLCwr1B9guqrJrm
+	 poEs6D9FmE2dCyDXujvy+OYu3/rbl0zTmN6xGhbesbEAEBmN/pzaiMRtsE74HpXGvjDAK
+	 9t0Tk5b9PD7BlEANoKjnTnTLjloK+WUT7DsaUfPU9UEcpVTpvmXNJoslJ8W5KJDLD+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MrSI0Y8k;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iU7qFfpf;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75DDA606A686;
-	Fri, 25 Dec 2026 02:48:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75DDA606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1E90606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 02:55:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1E90606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MrSI0Y8k
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=l62P2CON3krfT1myBgDM3ABpWp9M6c4wdGbvmsUEnGA=;
-	b=MrSI0Y8ks0FaEAQJPq/5WGwRPgOB8jHVbBoBbE/GCSeylI1T3KzUMhesZJPzLj
-	5AF1jDyyGCoKrXP3rt9cc89vmnycNgfCwXP5dm6y1OniZuWTbOPp8raJmyNmuvxD
-	91cP+QQSwGst81G3rfFQS9tHPX2bDmOceqsgTvTrnoNkg=
-Received: from [IPV6:2409:8950:6ed:703:72fe:cbf9:848d:f482] (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3_9pz2S1rP0tRQg--.33790S2;
-	Fri, 25 Dec 2026 10:48:20 +0800 (CST)
-Message-ID: <033d7c34-4346-4af3-944a-8133e616d23e@163.com>
-Date: Fri, 25 Dec 2026 10:48:19 +0800
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iU7qFfpf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798167322; x=1829703322;
+  h=date:from:to:cc:subject:message-id;
+  bh=DdQ4ENnChUsTFBB8HkM+oIp/FvJ+3bUIJDX+ud5MKiw=;
+  b=iU7qFfpf4lzhcTrORYy+qgNumq2S18x5lgjyV3cas8VwN5hDzZ/n+w0N
+   oBKjeW2n4e3M9aawS4p0AB+ktcGQNZZ76vkP2xvifXpcg2dVwPIIk9eSV
+   Jtn0yjokyeAtXtbdr20YAMkwiNSQQwaxioHbDCko21Cs7ktc0E+xs96Se
+   bkhXHPFfPL/OuOacaCpRXRlXTonxY7VToRAg7fVouhT/OSRiw9jzzwbrN
+   H1HPmV3w93HJ3dq55oVg33xEvd/gor5hrsVkaZ2GlWg1bNpYygvKIZ0Io
+   JcCJWkl+/umQHfiKNRgSuBjYF2cHUeSGOYvL9RrCeGG4iQTyktkePruun
+   A==;
+X-CSE-ConnectionGUID: ssFO5nlcQlKAESxP9AVX1A==
+X-CSE-MsgGUID: lKW0bY+1SguVq3fnqZfsNg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7192437"
+X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
+   d="scan'208";a="7192437"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 18:55:22 -0800
+X-CSE-ConnectionGUID: 02eK2N9aRZWu7k+RYETlXg==
+X-CSE-MsgGUID: lFdROTLoSgmjf3AJ1b0pJw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
+   d="scan'208";a="19733051"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa005.fm.intel.com with ESMTP; 24 Dec 2026 18:55:21 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xgvSh-0000000028t-0C9K;
+	Fri, 25 Dec 2026 02:55:19 +0000
+Date: Fri, 25 Dec 2026 03:54:34 +0100
+From: kernel test robot <lkp@intel.com>
+To: Thorsten Blum <blum@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Subject: include/linux/decompress/mm.h:undefined reference to
+ `__ashldi3'
+Message-ID: <20261225034402.UtVcIBZy-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,92 +80,27 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ntfs: fix mft_zone_multiplier being rejected on first
- mount
-To: Luciano Nery <luciano@lucianonery.dev>, linkinjeon@kernel.org,
- hyc.lee@gmail.com
-Cc: ntfs@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261224102628.1988111-1-luciano@lucianonery.dev>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <20261224102628.1988111-1-luciano@lucianonery.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3_9pz2S1rP0tRQg--.33790S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZF48CFW7ZrWDJFyDtr4fKrg_yoW5Xry3pr
-	WfXw15Aws7XFW3Kas2ka1rt3WFvws7JFyY9F92gw47Jw1kJry7ta4UtF18uF48urn7Xa1j
-	qry8tFy7WayUZa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U4v3nUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6hS5hGst2XTydgAA3s
 
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+commit: 1fc8ecaa6ac2d93549242abb4685fa9f84caecb3 MIPS: decompress: Mark error() and __stack_chk_fail() as __noreturn
+date:   2 weeks ago
+config: mips-randconfig-r2107-20261224 (https://download.01.org/0day-ci/archive/20261225/20261225034402.UtVcIBZy-lkp@intel.com/config)
+compiler: mips-linux-gcc (GCC) 9.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261225/20261225034402.UtVcIBZy-lkp@intel.com/reproduce)
 
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 1fc8ecaa6ac2 ("MIPS: decompress: Mark error() and __stack_chk_fail() as __noreturn")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261225034402.UtVcIBZy-lkp@intel.com/
 
-在 2026/12/24 18:26, Luciano Nery 写道:
-> Mounting with mft_zone_multiplier set to 2, 3 or 4 always fails:
-> 
->    # mount -t ntfs -o mft_zone_multiplier=2 /dev/loop0 /mnt
->    ntfs: ntfs_parse_param(): Cannot change mft_zone_multiplier on remount.
-> 
-> ntfs_init_fs_context() sets the multiplier to its default of 1 before
-> the options are parsed, so the check that is meant to refuse a change on
-> remount sees a nonzero value on the first mount too, and only accepts 1.
-> 
-> Do the check only when reconfiguring, and compare with the value the
-> mounted volume uses.
-> 
-> The bug was found with the help of an AI coding assistant, which also
-> helped write the fix. More exactly, I used an Opus 5.6 orchestrator with
-> Opus 5.6 subagents.
-> 
-> Tested in QEMU on an image made with mkntfs. With this change the values
-> 1 to 4 can be mounted and show up in /proc/mounts, changing the value on
-> remount is still refused, and remounting with the same value or without
-> the option works.
-> 
-> Fixes: 6251f0b0de7d ("ntfs: update super block operations")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
-> ---
-> pls dont judge me for the AI, I already got another model, but I didn't
-> want to throw away the limits we got for Christmas and already had
-> 
->   fs/ntfs/super.c | 6 ++++--
->   1 file changed, 4 insertions(+), 2 deletions(-)
-> 
-> diff --git a/fs/ntfs/super.c b/fs/ntfs/super.c
-> index a939484a01ae..1a172be72ae1 100644
-> --- a/fs/ntfs/super.c
-> +++ b/fs/ntfs/super.c
-> @@ -178,9 +178,11 @@ static int ntfs_parse_param(struct fs_context *fc, struct fs_parameter *param)
->   		}
->   		break;
->   	case Opt_mft_zone_multiplier:
-> -		if (vol->mft_zone_multiplier && vol->mft_zone_multiplier !=
-> +		if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE &&
-> +		    NTFS_SB(fc->root->d_sb)->mft_zone_multiplier !=
->   				result.int_32) {
-> -			ntfs_error(vol->sb, "Cannot change mft_zone_multiplier on remount.");
-> +			ntfs_warning(fc->root->d_sb,
-> +				     "Cannot change mft_zone_multiplier on remount.");
->   			return -EINVAL;
->   		}
->   		if (result.int_32 < 1 || result.int_32 > 4) {
-> 
-> base-commit: 9a88e54b751d5e6e155aee61bcae29cef695724c
+All errors (new ones prefixed by >>):
 
-Hi Luciano,
-    Thanks for the patch.
-    I tried it in QEMU on an mkntfs image: the values 1 to 4 now mount
-and show up in /proc/mounts, where the current code only takes 1.
-Remounting with a different value is still refused, and remounting with
-the same value or without the option works. An out-of-range value such
-as 5 used to fail the mount; with the patch it mounts with the default
-of 1, as the warning there says.
+   mips-linux-ld: arch/mips/boot/compressed/decompress.o: in function `get_bits':
+>> include/linux/decompress/mm.h:(.text+0xf8): undefined reference to `__ashldi3'
+>> mips-linux-ld: include/linux/decompress/mm.h:(.text+0x16c): undefined reference to `__ashldi3'
 
-Looks good to me, thanks.
-
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Tested-by: Baolin Liu <liubaolin@kylinos.cn>
-
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
