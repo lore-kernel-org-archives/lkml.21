@@ -1,81 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.78.210
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=134.76.10.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798203195;
-	b=OPYcem15r6fcg2/QnMJ9/kOM+ng9Z9M9fUJTIv6565sTQK6DEmGfU6VylqzqzVZq3VzY
-	 +UgOQ3y7p3qOGqqdAq0o4j/QHbAGnm/+rwgGpJB4Oa7RJnNNglMwbd4gFchW+r+N1qmtd
-	 DGKgW4kt9AEI5BHJcN1Qb67C4jpL4Ap29HdaodcY8IW76CLfqaRGqGSfdsE0WD3j6FCfX
-	 DD2ffbV8IIrsNHuuyCe8W3UtNPpv/Jomg9OXyOCPwZVs8m31ZVu1Y8oyqqzXB8hhd/j7M
-	 kweglF0obyGyfgPdJgzpXaJC91uVyAR+vqY1BEtYXHk8Hr2EdVTawmdvn0NrYLEXCxg==
+	t=1798203756;
+	b=2L7jAPGJfd6RwdDs0BaGcC8Z1jmO27/9ripul+OFCInzo3YmA/z8mTaX4iHgdv+t0SaN
+	 2RqZ2w/xvUc0qo7/OCINxj/tgX71qDhOYW38Z2L1OxNMLhlMSLd1PSLuw0J9GPlU7bOHX
+	 waZ5Tj4UblFd/DROeqbq7Ykpa8PiiiLcFUsK61uqRU14U9WAyvphevBe5mmz5tkBLNnEj
+	 YjeE2OyRW9XX8mPIA8/leC7G/FCpNsIUQuW22/tNS1feIk0d1QjNr64j3ZD9hbfxFcGNU
+	 1r+bpX12s04/1mrgMhJls0ZSlPLGTYAHJEXD5cdwe8HGAVjHriPXquGI6EN1ksyeUmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798203195;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=fr278bwnVnROQGyiaulHFgE5kTxW9fRdBgmWVzUxByE=;
-	b=s7tA060BnwM6KvO8boEhFhw4ARJum/dA5FJry8jxro1WMss/Y6npARuGf6Ez1A7hkytv
-	 pxdtCb+YpGDI/Gpko8nSq5Mltd13zFWfCKl+RywKuKhSOtNLK/2rqBRTzJYLMbO29y1pY
-	 HuwWGTtFrxcnmz4zdaFYrcAvuC8zPTopmlZytZ2RNtt650gV7p877AgLAGCuqLFN9lUf6
-	 rIk4QG+xygEcf080wUtN436VI2rdmsRJqFaT6ncKGcSn3/sU7ereNGFy40uwVBJj3KGbO
-	 1W76iHbj8rvyp7Ba4dX9mi53CsEZxgAZsGehuTHXrHV7ENTPT57hU9DzTQL4GOjNyIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798203756;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-Virus-Scanned:X-Spam-Level;
+	bh=TSR6Pe3yvygpADbt/QUZUKo8QeBHegu5zTL1oNjPEGM=;
+	b=h8uLn//kiRWjp6hUhwOMKPmM9KCHINgnXtb+2jtHlOou1O5mkId4GPpUOl1gnkiEYx+Y
+	 UVMJI5mci18TzmfBVmY+97uPVsdZBIlPUc0oiNjmPOmcoTWvP0c3zVvyXVRDhftOtiJwK
+	 QoeiLOkBAg99Ca/xyvC0RnJpsl65Y4NrNjJbueVxJb/Da6cfeQPQxejvRwSLn/Pt2OUy3
+	 ZFE6rKosTecCLLCjzQu023myWl7zKU1b/v428g9spDAPABzeb2PfqRr1uxBwSc2JL5ba5
+	 pgYEKHuotUk3CQIU+l8WUIJDqSr79PYBMrsYRKCXbDfUVKDE0pH5rwmNzF1rx3X25NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=email.cz;
-	spf=pass smtp.mailfrom=email.cz;
-	dkim=pass header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=SPIOvQ6A;
-	arc=none smtp.remote-ip=77.75.78.210
-Received: from mxd.seznam.cz (mxd.seznam.cz [77.75.78.210])
+	dmarc=pass header.from=cispa.de;
+	spf=pass smtp.mailfrom=cispa.de;
+	dkim=pass header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=Wj3VXfKT;
+	arc=none smtp.remote-ip=134.76.10.21
+Received: from mx-2023-1.gwdg.de (mx-2023-1.gwdg.de [134.76.10.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9054606A31A;
-	Fri, 25 Dec 2026 12:53:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9054606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=email.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=email.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E801606A31A;
+	Fri, 25 Dec 2026 13:02:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E801606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cispa.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cispa.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=SPIOvQ6A
-Received: from email.seznam.cz
-	by smtpc-mxd-6bbcf5698-nhqn5
-	(smtpc-mxd-6bbcf5698-nhqn5 [2a02:598:64:8a00::1000:a12])
-	id 0a646726f490d58c0aeae93e;
-	Fri, 25 Dec 2026 13:52:37 +0100 (CET)
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed; d=email.cz; s=szn1;
-	t=1798203157; bh=fr278bwnVnROQGyiaulHFgE5kTxW9fRdBgmWVzUxByE=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	b=SPIOvQ6AcHxbEuZGaxgRSDFspt0XerOweUqMHxjGmx+VkmU2l3KOz4wAeOvIxtCq3
-	 cASgmTKNEH5ZyCvtiEMxg0rXGHaNpsbcNqEuer1g7TcD4+zbRcQ/iHC/IhY+IqTHiK
-	 y/TGGq9Yc1qZStzZdJznVysua8TaB5rm8PY8Aeh4SUSzCkV9SBb5k5i92a+uEb565t
-	 ZeaCioSEwHpr2X3g/fq1w3N9NuYFYVDXKmUryRLUdBzPdD3zdIIhEVnBbhSJn7a6u/
-	 R6KFa+l1A2v/rgk1L/Vs2fTDuZKaSRbcT8oK6obUEVJZ6BdCRBlwRfKRBRlYpAUDWM
-	 bNHRyf3FHurkg==
-Received: from localhost.localdomain (184-143.ktuo.cz [82.144.143.184])
-	by smtpd-relay-5dfd47847-bx6cb (szn-email-smtpd/2.1.9) with ESMTPSA
-	id 540184c9-6ae6-4d07-8aa6-3c18aba700bd;
-	Fri, 25 Dec 2026 13:51:40 +0100
-From: Tomas Paukrt <tomaspaukrt@email.cz>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>
-Cc: Tomas Paukrt <tomaspaukrt@email.cz>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Radu Solea <radu.solea@nxp.com>,
-	Franck LENORMAND <franck.lenormand@nxp.com>,
-	Leonard Crestez <cdleonard@gmail.com>,
-	Marek Vasut <marex@denx.de>,
-	linux-crypto@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 2/6] crypto: mxs-dcp - Do not submit an empty bounce buffer
-Date: Fri, 25 Dec 2026 13:48:33 +0100
-Message-ID: <20261225124926.3025114-3-tomaspaukrt@email.cz>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261225124926.3025114-1-tomaspaukrt@email.cz>
-References: <20261225124926.3025114-1-tomaspaukrt@email.cz>
+	dkim=pass (2048-bit key) header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=Wj3VXfKT
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=cispa.de;
+	s=2023-rsa; h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:
+	In-Reply-To:Message-ID:Date:Subject:CC:To:From:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+	List-Post:List-Owner:List-Archive;
+	bh=TSR6Pe3yvygpADbt/QUZUKo8QeBHegu5zTL1oNjPEGM=; b=Wj3VXfKTtaw1qQwJGy8JZpjOHa
+	F0fB8OVPutDCbwc7aH/kpJb+EcEoe20d6bUweSGElTr1RTRhCSqb2h/pZn1w0w95T/v09/JO3IHQ1
+	Lxv91HnwuZL8vFGxUiDMFN8zg68SZPxFTUIaVC5plXm51nvsXoUpWaVc9WfShG2Cv5d+uOiGbt8FC
+	ANCtkjI2SZMpvswlT1HZGw1jbemxFMxWdP/wk9UEPPw4ec9Y/drZQTO0o4ikMtIV3psqiikBeXe/7
+	2rU4pJxUCkM38IXMme1l+JfSlGnMs4YC7caKxzHac3RLo3+8ednfpu6eq9EwtXS4OTv/IRTwDj0iw
+	zlCF9X9A==;
+Received: from mailer.gwdg.de ([134.76.10.26]:55138)
+	by mailer.gwdg.de with esmtp (GWDG Mailer)
+	(envelope-from <amirmohammad.eftekhar@cispa.de>)
+	id 1xh4wI-009cIi-2U;
+	Fri, 25 Dec 2026 14:02:30 +0100
+Received: from mbx19-gwd-01.um.gwdg.de ([10.108.142.50] helo=email.gwdg.de)
+	by mailer.gwdg.de with esmtps (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256:secp384r1)
+	(GWDG Mailer)
+	(envelope-from <amirmohammad.eftekhar@cispa.de>)
+	id 1xh4wI-00000000D7K-30hu;
+	Fri, 25 Dec 2026 14:02:30 +0100
+Received: from localhost (10.250.9.200) by mbx19-gwd-01.um.gwdg.de
+ (10.108.142.50) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Fri, 25 Dec
+ 2026 14:02:24 +0100
+From: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
+To: <seanjc@google.com>, <pbonzini@redhat.com>
+CC: <sohil.mehta@intel.com>, <chao.gao@intel.com>, <kvm@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+	<shuah@kernel.org>, <tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>,
+	<dave.hansen@linux.intel.com>, <x86@kernel.org>, <hpa@zytor.com>,
+	<amirmohammad.eftekhar@cispa.de>, <amirmohammadeftekhar@gmail.com>
+Subject: Re: [PATCH 0/3] KVM: nVMX: Don't lose INT1 and MTF events injected by L1
+Date: Fri, 25 Dec 2026 14:02:13 +0100
+Message-ID: <20261225130213.25812-1-amirmohammad.eftekhar@cispa.de>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261225094123.4018057-1-amirmohammad.eftekhar@cispa.de>
+References: <20261225094123.4018057-1-amirmohammad.eftekhar@cispa.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,44 +84,21 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: mbx19-gwd-01.um.gwdg.de (10.108.142.50) To
+ mbx19-gwd-01.um.gwdg.de (10.108.142.50)
+X-Virus-Scanned: (clean) by clamav
+X-Spam-Level: -
 
-The data of an AES request is copied to the bounce buffer, which is
-submitted when it is full, at the last entry of the scatterlist or when
-the length of the request has been reached. If the length of a request
-is a multiple of the size of the bounce buffer and the data ends at the
-end of a scatterlist entry that is not the last one, the full buffer is
-submitted first and then the empty buffer once more for the next entry.
+Hi,
 
-The transfer of zero length sets last_out_len to zero. The CBC
-completion path then subtracts AES_BLOCK_SIZE from this unsigned value
-when updating the IV, so the IV is copied from in front of the bounce
-buffer and the request returns a wrong output IV.
+one more thing: the INT1 half of this is already fixed by Sohil's series
+from December 2, which I missed, sorry:
 
-Submit the bounce buffer only if it contains data.
+https://lore.kernel.org/all/20261202080224.4165883-3-sohil.mehta@intel.com
 
-Fixes: fadd7a6e616b ("crypto: mxs-dcp - Fix AES issues")
-Cc: stable@vger.kernel.org
-Signed-off-by: Tomas Paukrt <tomaspaukrt@email.cz>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
----
- drivers/crypto/mxs-dcp.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'll drop patch 2.  v2 will only have the MTF fix and its test, that part
+isn't in Sohil's series.
 
-diff --git a/drivers/crypto/mxs-dcp.c b/drivers/crypto/mxs-dcp.c
-index ac021eccf051..d1d32a83056a 100644
---- a/drivers/crypto/mxs-dcp.c
-+++ b/drivers/crypto/mxs-dcp.c
-@@ -339,8 +339,8 @@ static int mxs_dcp_aes_block_crypt(struct crypto_async_request *arq)
- 			 * If we filled the buffer or this is the last SG,
- 			 * submit the buffer.
- 			 */
--			if (actx->fill == out_off || sg_is_last(src) ||
--			    limit_hit) {
-+			if (actx->fill && (actx->fill == out_off ||
-+					   sg_is_last(src) || limit_hit)) {
- 				ret = mxs_dcp_run_aes(actx, req, init);
- 				if (ret)
- 					return ret;
--- 
-2.43.0
-
+Thanks,
+Amirmohammad
