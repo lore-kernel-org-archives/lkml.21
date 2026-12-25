@@ -1,61 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798181892;
-	b=xs4JnhmvpKBzjsyeASXXN6dWsioHcmdXZT29IbytBvkXBuQojs6ckf9ugUxPgOhwc03z
-	 HeCVDz4VNWcAbBCUW79DardYHvYHPQAMsD+i9tlo9tOxvLigXKuW//cG/V82dAxpWECqv
-	 Z+8IyyYQceQLZoTsqDYfA67iBV+tjLuzg5dhcmk6U/d7t+76/dop43aIPDX1gLwdmZh8X
-	 ZtD9dnfhvjtNM4S6WiLBcUj1STbs0Fb5JvvlBtXqnJ3SuliRkMmEsh1nKqWrn+YZ3e0Ei
-	 weo8qhHD2Xp80d9r5BiF/kG7pOv+fR+QcMiegYHt6q0YzEw9RpcAEBfHbnBoY32wqpg==
+	t=1798182013;
+	b=PYDUDubGOMAGD60Kv+D++EJOnKymddEksOv8eKSdmxaR1qDlBLxFrNI2uer20EVGyK3G
+	 PqRDnULc5+AZVT4FtAz1aHzK5ZAapGkTBn9bBpWJrI1Bi4yJ1Ej43IuO66Yf5uWw0ck7O
+	 5vPykSSEiUaonaAla9cUsDe156F8koHKmO3fggAl1YEHOCsipi2RXCCHbxbDTAHiXRg1Y
+	 JNfVl6eVxljFkEcPyNFm/n6ZE5CetfNI9kkCv6dfnthabbdV2zEgP0UYK+G5zTDgeVv7E
+	 HxF0hbIjNcsXR9ozdwm1qEudh46/V334ceooZH2GJ17se7HcciMnQkO6EA5n9Tl7XQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798181892;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=rQWpRuT3mBbJmDpGt2cUhA6gc3/uD+1D4HTcbiuD1YM=;
-	b=sJwnI/IO1wbesJmkIwa6KLtoP+PtluGi+AhYy4fegp0sRYVo9kUDC76DEBKcbgjfhri7
-	 yB57kPkQF6hZehoyhIT79gfKOU8X/sgZ926K/aBa/MW799L2dUiP4VGPW35fuRywiwSCP
-	 hKzp9xTRcgNe1S41t0cHdRtonVSxeMMdBULBkhCxXy5U2xhb3V+u0tGUKyCpDMYyXDt73
-	 APheQcIzz8PD7VQA47OECIGUTnQ/QLJEqtdVnKdwOCxqL+/8FTndmmLoWdVEGlMicYncV
-	 07U340RoB9/tC+yIzDF8RZTq/7BH66B19myNYsCRUWjIeKmvUWXvRjP/c1v5IYCScWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798182013;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Juuoh+a26EKFISOfQbAsNOsWBxFeoYkEAPzIrK2/Jho=;
+	b=AeAKE6QYLC53BQNEka/j5nPwKUU/bRsrah4vJaPkJVi8AiYd5jV/NX/8MI/+MqqFPQxx
+	 cDvwnXLJqb4DqCVKl4gjTdWmiIiYSVSv1emV1Ys98/R5kgK2mLCHvdncvbl9Qbnsy+aiI
+	 57Lxv3rY9g7nmGWisE1RnINVFKMnqcFomT/5Fe1RHNzK1bN+apuHMghJcJO2pDsjDfmBD
+	 SQkkKyLr+JgJl+Sa6t12YwHbZaRjUyJ16XwtXW9w5NnUwHlmps71Ai/Gabugj1fpyd/QV
+	 aReDqnXcAAqSKDbkT4Yx7Bd3IpuZ4C/pUMw24fmvtZymU0qsCDup9FqIFNcAIvBBO7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XIFn/wVo";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nhYh1Dmo;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50FBD606A31A;
-	Fri, 25 Dec 2026 06:58:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DDC9606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 07:00:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DDC9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XIFn/wVo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E1491F000D9;
-	Fri, 25 Dec 2026 06:58:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798181891;
-	bh=rQWpRuT3mBbJmDpGt2cUhA6gc3/uD+1D4HTcbiuD1YM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=XIFn/wVoF8det+F8k9ipAiuw2E6x18L2+K3BhEGpOajJ9zp4zM24KUrKbGIHgazeD
-	 dcgDElCzaiCh1nD4F7xHoUiIUeTOi2M3R31HOJ45pjnMBCK9bU6Cv3LNPR/2KeDT3j
-	 1AT2N0HqY7SlSB8zCXy6wX0UA6xk1a5GyhFPKXzH99onofQIXEvtOYRkeyCqsH8xCV
-	 Dkm5YQ4jiPxUUFsuMVtxeRZ9lRz0ualbh6GTo3+l1Szw/xlh1tVJDHYxbQ3z5cxPm/
-	 d/jRCmvnQeg5nxxO1juwXuLqqGz6VnIrvHSC3Uyjntx5oqGnOYgLpB2IIsbJEY6GXr
-	 BEvtiHCUNFcjQ==
-Subject:
- Re: [PATCH net v3] ice: handle 200G PHY types in media type and PHY type dump
-From: netdev-bot+sashiko@kernel.org
-To: alexguo1023@gmail.com
-Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, aleksandr.loktionov@intel.com,
- intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Fri, 25 Dec 2026 06:58:10 +0000
-Message-ID: <179818189086.179043.16583790172317675141@kernel.org>
-In-Reply-To: <179800897210.3075337.13439309658448023989@gmail.com>
-References: <179800897210.3075337.13439309658448023989@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nhYh1Dmo
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38adaf3b69aso3549265eec.0
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 23:00:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798182007; x=1798786807; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Juuoh+a26EKFISOfQbAsNOsWBxFeoYkEAPzIrK2/Jho=;
+        b=nhYh1DmoHwICATdJYxKCfgXt4vFjE7GoGaE6n8/oR9ijI4uVGTykhvGcByTwKEkGA5
+         bx4atz0LnDOoeprp9ICBW1Uow2a+i9PudnnzJFDngT61nLdl//0EdMBgatSzOr7KzHhB
+         PVIMZNeMKJeGhuD5x8vl4o+DreKVT1TIhCyuUhdQKy0zAO78/O2YIdeDMb5nMQ6qlk5x
+         ZWDLnKZbs63oT5HE2yDH+e5rAFO3V50UOiul9ScCXVmtSqLF/3W1xhC9q9PWEtLsy2D3
+         2OrdftMtMLu7ss3+ZfQ68tHRxNXt3q4lbhr00fkjeHZCB718FECxeuiGlE2RfF1AcJhd
+         0fMA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798182007; x=1798786807;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Juuoh+a26EKFISOfQbAsNOsWBxFeoYkEAPzIrK2/Jho=;
+        b=vLvE65MrNQGQY491QKx8Xh1e18LMDvyU+gD0S4x5DH/ZzUhKVVTLAgt5rTGsHlg95E
+         lTmK6iETp2rsPVsTJx6pMWShhat0eXcSjO2RdEJO8X1Exe3KlKLo2P2tp3VsIPEliRcu
+         8HDUAdUoqH1DuWCVyTJUT89FJusybA5sj+tfKkMXLkmK9aQ0SyLbE6xG1erW/VVHTPna
+         SCf/alW6TawXtXTvmbqFBoGlPoBXdZO5PcD2F6ehqGt5am0bL3qtDOpbL0ojDqnFX50L
+         OIcZf7YzGL/Jy6q/8W7VsfOXvSlknZOfiP7yTrxVcczzeriMrpsGspOuzII5LWpXF0XJ
+         ycyQ==
+X-Forwarded-Encrypted: i=1; AL+hErGmt7Zs9SJ+PpJFjwVJAu0P5xnVXF9h0nKeCOOFAC7wO9AFSHQMN//nar1itsBdFshNCv/7R7r6WC+ZiTY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE5mX77JkOwhp68xpCZuLWLEqF6b4z1T/ZIPR2GXNpPI3aYeqii
+	9DRQ5tDGqTAdvwU6YUtFpLiWWVqCTGbns9y2F7ujxz+5NEH0GsXyNQuQ
+X-Gm-Gg: AZFdTZcv7wSk1xqA8QGERBVESQ6HzbIrSXYP/m1zgBP1P//GSsrP265ZSYLv5r+M3Ug
+	LGX47YLUh+yV4Y2baOrVdmHBDfJ6+hBCqHagAJw64x0uruxzftKGW3zgpJJRVNWotSQ3Y/M2zto
+	yDM+2bVep87eIwkdv6ELIkXxWmSIqe9OMWGj4rs/nLFdzMn18yZWfRvCMkYUZkPPDZpceLmxAco
+	3xl8162N/QlGEc4n65MY8xRmcXCNKlkYZvufAQjoTeOLYnLqnWdCaWdMPtxFdt09kyTSOTG6r4L
+	jypGx0eWpY7Z6cdTBz/iWr2fB6kSnFiqK/fB7D+mC4563vxLEgms/K5AgdBhmr7DYP9XPHGIbuZ
+	mdGGKODQw5hyvzWa1Ck/X1tZQ6Rjj7o35nkW1P0AjpLtNVFGztrYA9ycJEyuZxJMzTWDsJsFefI
+	NREUdxyRuzc3RDj8dqOFUiWu82i7cppn6YkGHP9ZHZKiLRRxSTiLyD08kokc1V7+TOQuPprQi7K
+	6A6c1BAfxgUnbhG1CDbiwnqBWZgHhNbn1WROWjYSJWCM/XYfyIxgjwxqHmfQaYF3WhbSKyagb9x
+	oxTTy4WQjO0c3MYlpZ1UyeQ0as/ycZbxbbCpYQj4KSlHbw==
+X-Received: by 2002:a05:7300:5b88:b0:387:4c40:b7a0 with SMTP id 5a478bee46e88-38b182a9d4amr14812874eec.14.1798182007383;
+        Thu, 24 Dec 2026 23:00:07 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a337c55sm57548181eec.10.2026.12.24.23.00.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 23:00:07 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Andi Shyti <andi.shyti@kernel.org>
+Cc: linux-i2c@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] i2c: hix5hd2: fix clock disable underflow in remove()
+Date: Fri, 25 Dec 2026 14:00:01 +0700
+Message-Id: <20261225070001.190721-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,213 +94,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+hix5hd2_i2c_probe() enables priv->clk with devm_clk_get_enabled(), while
+hix5hd2_i2c_runtime_suspend() disables and unprepares the same clock.
+hix5hd2_i2c_remove() does not hold a runtime PM reference across adapter
+removal and pm_runtime_disable(). If the device runtime-suspends before
+pm_runtime_disable() (for example with a zero autosuspend delay), the
+devm cleanup disables an already-disabled clock.
 
-Critical: 0 · High: 1 (1) · Medium: 0 (1) · Low: 0
+Resume the device in remove(), disable autosuspend, delete the adapter,
+then disable runtime PM and drop the usage count with
+pm_runtime_put_noidle() so the devm cleanup runs with the clock enabled.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Fixes: e1b9f99ff8c4 ("i2c: hix5hd2: add missed clk_disable_unprepare in remove")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+---
+ drivers/i2c/busses/i2c-hix5hd2.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-- [High] The fix is incomplete: advertised modes that include 200G still
-  cannot be set on a 200G link.
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  ice_set_link_ksettings() can release the ICE_CFG_BUSY bit lock while…
-- [Medium] This problem wasn't introduced by this patch, but
-  ice_aq_get_link_info() updates pi->phy.link_info and…
-
---
-
-ice: handle 200G PHY types in media type and PHY type dump
-
-This commit adds the 200G phy_type_high values to ice_get_media_type() so
-that E830 200G links no longer report ICE_MEDIA_UNKNOWN. It also adds the
-200G names to ice_link_mode_str_high[] so that ice_dump_phy_type() does not
-read past the end of that array.
-
-> diff --git a/drivers/net/ethernet/intel/ice/ice_common.c b/drivers/net/ethernet/intel/ice/ice_common.c
-> index 90e01eb49ea21..f49197a3b7ba8 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_common.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_common.c
-
-[ ... ]
-
-> @@ -605,14 +613,23 @@ static enum ice_media_type ice_get_media_type(struct ice_port_info *pi)
->  		switch (hw_link_info->phy_type_high) {
->  		case ICE_PHY_TYPE_HIGH_100G_AUI2:
->  		case ICE_PHY_TYPE_HIGH_100G_CAUI2:
-> +		case ICE_PHY_TYPE_HIGH_200G_AUI4:
->  			if (ice_is_media_cage_present(pi))
->  				return ICE_MEDIA_DA;
-
-[Severity: Medium]
-This is a pre-existing issue, but can concurrent link info refreshes leave
-pi->phy.media_type wrong here?
-
-ice_aq_get_link_info() in ice_common.c stores the firmware response into the
-shared port structure one field at a time without a lock, and
-ice_get_media_type() then reads those shared fields back:
-
-	li->phy_type_low = le64_to_cpu(link_data.phy_type_low);
-	li->phy_type_high = le64_to_cpu(link_data.phy_type_high);
-	*hw_media_type = ice_get_media_type(pi);
-	li->link_info = link_data.link_info;
-
-The service task reaches this through ice_link_event() without RTNL, while
-ice_set_link_ksettings() and ice_open_internal() reach it from their own
-contexts.
-
-If a link changes from a phy_type_low mode to a 200G mode, could the stores
-from an older and a newer response interleave like this?
-
-CPU1 (older response)            CPU2 (newer response)
-                                 li->phy_type_low = 0
-li->phy_type_low = X
-li->phy_type_high = 0
-                                 li->phy_type_high = Y
-
-Both fields are then non-zero and ice_get_media_type() returns
-ICE_MEDIA_UNKNOWN. With the link up, ice_set_link_ksettings() would return
--EOPNOTSUPP until the next refresh corrects the value.
-
-The new ICE_PHY_TYPE_HIGH_200G_AUI4 case also calls
-ice_is_media_cage_present(), which sends a sleeping admin queue command
-between the phy_type stores and the media_type store. That widens the window
-for this PHY type, as already happens for 100G AUI2 and CAUI2.
-
-Would it be better to derive the media type from the local link_data and
-publish the result under a lock?
-
->  			fallthrough;
->  		case ICE_PHY_TYPE_HIGH_100GBASE_KR2_PAM4:
-> +		case ICE_PHY_TYPE_HIGH_200G_KR4_PAM4:
->  			return ICE_MEDIA_BACKPLANE;
->  		case ICE_PHY_TYPE_HIGH_100G_CAUI2_AOC_ACC:
->  		case ICE_PHY_TYPE_HIGH_100G_AUI2_AOC_ACC:
-> +		case ICE_PHY_TYPE_HIGH_200G_SR4:
-> +		case ICE_PHY_TYPE_HIGH_200G_FR4:
-> +		case ICE_PHY_TYPE_HIGH_200G_LR4:
-> +		case ICE_PHY_TYPE_HIGH_200G_DR4:
-> +		case ICE_PHY_TYPE_HIGH_200G_AUI4_AOC_ACC:
->  			return ICE_MEDIA_FIBER;
-
-[Severity: High]
-Is this enough to make advertised modes that include 200G settable? The
-commit message says:
-
-    ice_set_link_ksettings() returns -EOPNOTSUPP while the link is
-    up, so the speed and advertised modes cannot be changed.
-
-These new cases let an up 200G link pass the media_type check in
-ice_set_link_ksettings(), but ice_speed_to_aq_link() in ice_ethtool.c still
-has no SPEED_200000 case:
-
-	case SPEED_100000:
-		aq_speed = ICE_AQ_LINK_SPEED_100GB;
-		break;
-	default:
-		aq_speed = ICE_AQ_LINK_SPEED_UNKNOWN;
-		break;
-
-ice_adv_lnk_speed_maps[] does have a 200000 entry, so
-ice_ksettings_find_adv_link_speed() turns it into ICE_AQ_LINK_SPEED_UNKNOWN,
-BIT(15), instead of ICE_AQ_LINK_SPEED_200GB, BIT(11). ice_update_phy_type()
-then never selects a 200G PHY type.
-
-On an up 200G link, doesn't that give the following results?
-
-- Advertising only 200G modes still fails with -EOPNOTSUPP, because
-  phy_type_low and phy_type_high are both 0. link_info.req_speeds has already
-  been overwritten with BIT(15) at that point, so ethtool then reports no
-  advertised speed modes.
-
-- Advertising 200G plus a lower speed supported by the media, such as 100G,
-  returns success. However, it takes the carrier down and calls
-  ice_aq_set_phy_cfg() with all of the 200G PHY types removed.
-
-- Advertising only 100G now succeeds, but no later ethtool request can select
-  200G again.
-
-In the two successful cases the mask without the 200G bit is also saved:
-
-	pi->phy.curr_user_speed_req = adv_link_speed;
-
-ice_phy_cfg() in ice_main.c later rebuilds the PHY types from that value, so
-200G stays excluded across later PHY reconfiguration.
-
-Before this patch the media_type check rejected all of these requests while
-the link was up.
-
-Should ice_speed_to_aq_link() also gain this case?
-
-	case SPEED_200000:
-		aq_speed = ICE_AQ_LINK_SPEED_200GB;
-		break;
-
-> +		case ICE_PHY_TYPE_HIGH_200G_CR4_PAM4:
-> +			return ICE_MEDIA_DA;
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can ice_set_link_ksettings()
-in ice_ethtool.c release ICE_CFG_BUSY while another context holds it? With
-the media types added here, up 200G links now get past the media_type check
-and can reach the error paths below.
-
-Several failures jump to done before the bit is acquired: a failing
-ice_aq_get_phy_caps(), an unsupported advertised mode, and a mismatch in the
-base settings. The acquisition timeout does the same when another context is
-known to own the bit:
-
-	while (test_and_set_bit(ICE_CFG_BUSY, pf->state)) {
-		timeout--;
-		if (!timeout) {
-			err = -EBUSY;
-			goto done;
-		}
-	...
-done:
-	kfree(phy_caps);
-	clear_bit(ICE_CFG_BUSY, pf->state);
-
-ice_ptp_update_cached_phctime() in ice_ptp.c relies only on this bit while it
-walks vsi->rx_rings[], and it does not hold rcu_read_lock().
-
-Could this sequence lead to a use-after-free write or a NULL pointer
-dereference of a ring?
-
-PTP kworker
-ice_ptp_update_cached_phctime()
-    test_and_set_bit(ICE_CFG_BUSY)
-    starts walking vsi->rx_rings[]
-
-ethtool, unsupported link mode
-ice_set_link_ksettings()
-    goto done
-    clear_bit(ICE_CFG_BUSY)
-
-ethtool, channel change
-ice_set_channels()->ice_vsi_recfg_qs()
-    test_and_set_bit(ICE_CFG_BUSY)
-    ice_vsi_rebuild()->ice_vsi_decfg()
-        ice_vsi_clear_rings()
-            kfree_rcu(vsi->rx_rings[i], rcu)
-
-PTP kworker resumes
-    WRITE_ONCE(vsi->rx_rings[j]->cached_phctime, systime)
-
-Could the failures where the bit is not owned jump to a label that only frees
-phy_caps? Replacing the bit with a real mutex would be preferable in the
-longer term.
-
->  		}
->  	}
->  	return ICE_MEDIA_UNKNOWN;
-
+diff --git a/drivers/i2c/busses/i2c-hix5hd2.c b/drivers/i2c/busses/i2c-hix5hd2.c
+index 95ab910b80c0..73fbab783ba9 100644
+--- a/drivers/i2c/busses/i2c-hix5hd2.c
++++ b/drivers/i2c/busses/i2c-hix5hd2.c
+@@ -468,9 +468,18 @@ static int hix5hd2_i2c_probe(struct platform_device *pdev)
+ static void hix5hd2_i2c_remove(struct platform_device *pdev)
+ {
+ 	struct hix5hd2_i2c_priv *priv = platform_get_drvdata(pdev);
++	int ret;
++
++	ret = pm_runtime_get_sync(priv->dev);
++	if (ret < 0)
++		dev_err(priv->dev, "Failed to resume device (%pe)\n", ERR_PTR(ret));
++
++	pm_runtime_dont_use_autosuspend(priv->dev);
+ 
+ 	i2c_del_adapter(&priv->adap);
++
+ 	pm_runtime_disable(priv->dev);
++	pm_runtime_put_noidle(priv->dev);
+ 	pm_runtime_set_suspended(priv->dev);
+ }
+ 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179800897210.3075337.13439309658448023989%40gmail.com
+2.25.1
+
