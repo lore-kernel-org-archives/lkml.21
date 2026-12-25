@@ -1,71 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798237567;
-	b=TySbvhFmvP0WCWTb3sN4fURaP6DVDQh2Fr7MB0VUmDJ9hugrvBgSxFhop9aXUebXZUR0
-	 Hw50panpWCtoO3QREm+gpUmlB6DL1clfxB7OJhFrSoQuobv3dqiXhy/oLdWCtMHdmvNRr
-	 AYWl/v1gEHRSZMKnebW8XyOfdP9bZzW+UiCeCxOUrhVc5ZjIfG8xUSylYDjcK1uGdDRyJ
-	 sdMOEAxxe0x1XDG0jv4UlFHKMWitiwvcSGfFgY0+y7pb0etHHANr+xSQQFA3DHbdmm7Vl
-	 G3K4M9DREDrCHbMWmkrddjQD+5zYrUI/UrJb7I8onZh6Zm6bBQ2gbLqViRyKnY6QXSg==
+	t=1798237600;
+	b=CJYgDx0hwJnmbmeyXtPDcia6E5OigmRnjoY+f9o1+ZrRKbP+hhVxcVBXrHyOYEdojPmb
+	 sAkkmssVkHjibd1tBRSLTSkZjkz9M7dUhB05FlW3wN8Mfl+/yWVblP0yzVCtG1ZQuMKEq
+	 /x7LR676hyUXTgGcLB5HRiOfDPRAlrHFW8tpdzYSfa/AdbSLq3i8azZOS+pAcjW9vxutD
+	 tLWR+5+jktC5lKsbSiI5eOeIz3OnVCf9QdxeBtn3UBrdmFAahWhGYXQ44slMLTD6/7Ds0
+	 +Ztr7aNz0/RyNmpkjZDvwwCD6FYw58kZSQ8UKq2RKWsVpyRVYfT3G5/T4C+AkLslyGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798237567;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=yfe5zc5/xYHetzE3bDnD1Huk5XpuJXx9h1I2v3H1eh8=;
-	b=x4ZJy4jJq8X+VnTIweUtuMgM6B5z3xBH5JF+KU3vlribp3cybvbXqgaSlkmRd1uQHaDB
-	 lRdfdoNwYKMnFHFFusNG079Hp04NUIKpEfnXfpIUmZCeuc6VMn7dLoFaqeUpKRQV1p7RW
-	 LpLGAl1APZC6mtMaG/0qLTBZyEPgmCnn9jJ7OOONIgjKbq165UmA6x6hkmYjFiuaNMzkR
-	 Nsh8hX0mkCiueznnFj7P1LfHHmTV92I9kCbQyBuVCFzXq4U5Xe1c3TegRNlIDiSIUyns2
-	 EFlzC7ZMoc3C5kFBomOQDYNaFoRbCGsQ+v76Ag+XycOp1EDPSlVn4JRt3W+YYQ0CyLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798237600;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=WLrMV+64xQQCfv8+0whp3KkrgJCYY4+3cpXAxaer5O8=;
+	b=gZvixi3It6oM4gztpekmF7TziUjrzsU0YpnM7nxQPqZOE0TaekzbaMUd5AX/Rz8QsCJp
+	 DWDkZnkD7NGplUrIrn3FvKLj/bJtTxnPE5GAmqE9YT3bOpd+bHn2JCtkUaDZbdyOIpm6Z
+	 6AB1wJxU2SXzyR6chC7MMW8D1H9RdrhbJ3E6o+iX0H34NfRJ0Qvt5O2tgaUZ9kYUhDTNg
+	 kw9TSsnW/RoCpKifhEDNAehMEcZUEY8mnR08jpFSUky+pHTxfi8rVCrGUgXAjfce7wY7R
+	 0Cl3NeYB+iUlvK8lpMUj58LT5LSo0Yc3RdQryp04gIdHCnaW0NA57Wt7B7OLcOs06Ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h6jkreBf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=jonasjelonek.de;
+	spf=pass smtp.mailfrom=jonasjelonek.de;
+	dkim=pass header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=PWmanEqS;
+	arc=none smtp.remote-ip=212.227.126.131
+Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D1F8606A31A;
-	Fri, 25 Dec 2026 22:26:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88C24606A33D
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 22:26:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88C24606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jonasjelonek.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jonasjelonek.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h6jkreBf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26AC81F000DD;
-	Fri, 25 Dec 2026 22:26:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798237567;
-	bh=yfe5zc5/xYHetzE3bDnD1Huk5XpuJXx9h1I2v3H1eh8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=h6jkreBf00HlTyuK2YGZPe/+F/eIC82EokXeBO3JDqdaLT7luYpOwDuI+6+6bA/y8
-	 2dsTKK6Ql1GFQiGfkZT5BK4LVuaNYCDAP8DKHcj0sJGMlc04PjG0xKdZSvW0zTv2yI
-	 e4rke1ogxTufjxqLjsvJKqNpjA6loRSEbia2FZ2+sByrm0qsuKJIBkMxkjFeLK0LMu
-	 ykksKBch4hMTtzMk33o5P/CB+Fjqw8+ETebLxSOwSnwdVXJP3qBd2v67vRscm6xSW9
-	 0U6hze/ltMdOMZnIyN3Ti4pqugVY2gjmUL2fx9hcFdgZAMaEHd2QLtXE+Zmfiarbif
-	 TZ5YJbRpZiKKA==
-From: Sasha Levin <sashal@kernel.org>
-To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
-	Gregor Herburger <gregor.herburger@linutronix.de>
-Cc: Sasha Levin <sashal@kernel.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=PWmanEqS
+DKIM2-Signature:  i=1; m=1; t=1798237597;
+ mf=PGpvbmFzQGpvbmFzamVsb25lay5kZT4=;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=jonasjelonek.de;
+ s=s1-ionos:rsa-sha256:ANClVon65eEaveDUrR1ky6iEgg5S
+   ANbQYqUzGzoCkU98GyXrf9YfBjz38SllsNLLgILAR/ztYlrtHOBSW6pX9CIr3SI6aPwdV5Mrsdv
+   OXTIlovQYrdDXMYZx8XLQqkRBctHq4rbSCUOwMPlNQf7SEGauJsuW6OXz+lHGCXHInstZlbEnl4
+   na/T8myQ3MQFM96d2eC5tpVgCXs2VqIiJwwM+48Dg/uVicy4oZ1k4BIZYrpZ4BMxuwXdLDyfaGu
+   F/a+IvEzajy+0tG/cHOfbTnWS2SfbUYKWs8lVTGgf4fPyD4bx/9xp7YKH4ADnqepi7B0D3ucWpq
+   gCRafuzWPihl5A==;
+Message-Instance:  m=1;
+ h=sha256:
+   i/hf1FtkF74gwW/tOr9Ntdqff3RJq12n+r69Thhwhb8=:
+   HHnv9R0v7ioeePtjJzogMQDvq+rRT8P6QSMaturQ/y8=,
+  sha512:
+   CISXHsCZdSWhpktc73+l7UCiJ+rk2umJJbOcstbOcRCsSLbwJApY0pSfJMKwQ1OJ74Qt84o2NWd3ss/6zGC10w==:
+   X7sl8VfN6QZFLg7iAXeRpMXR+6vf3HlryUhOUqWXt9A4lDecRsNTnRz7RSJ7SZC2msDeOMOH9CZSdJ1oAHCSnA==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jonasjelonek.de;
+	s=s1-ionos; t=1798237584; x=1798842384; i=jonas@jonasjelonek.de;
+	bh=WLrMV+64xQQCfv8+0whp3KkrgJCYY4+3cpXAxaer5O8=;
+	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:cc:
+	 content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=PWmanEqSpISaoqSOaRNgZwPdIAfu+v4Ml1DsYJtipQOuffXhXGltM5hceZs8A5oS
+	 Zga9fr1bEmnKM3TsJkI6RuqiEfdogz3ysVoaejcdB940uPjwXbWC0Pep1cPdwOjfs
+	 A2hcsP1irXnfxbUrN93pL3W3dhVmvIvW49HnKyyP+hatbvmiezX2PhNCyzz4K+S+L
+	 DQMqN8tDJJzVJlRm6WG/o96LFCvPLoKxf1KKhx9lzPumFd0CzZgg3f+x6HjPv3yYy
+	 fDAQ+qjuoRILZLjU416iow27eVpcNMJi408wtRDGAWCVeOP0d/xXgfHt+p0hlPG2+
+	 B+E5xVyMTemhI04nyg==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue012
+ [213.165.67.97]) with ESMTPSA (Nemesis) id 1MZSJa-1xsgMA2sB4-00YEFX; Fri, 25
+ Dec 2026 23:26:24 +0100
+From: Jonas Jelonek <jonas@jonasjelonek.de>
+To: Chris Packham <chris.packham@alliedtelesis.co.nz>,
+	Andi Shyti <andi.shyti@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Ray Jui <rjui@broadcom.com>,
-	Scott Branden <sbranden@broadcom.com>,
-	Eric Anholt <eric@anholt.net>,
-	Stefan Wahren <wahrenst@gmx.net>,
-	Dave Stevenson <dave.stevenson@raspberrypi.com>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: linux-i2c@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: Re: [PATCH v4 2/2] arm64: dts: broadcom: bcm2712-d-rpi-5-b: add compatible
-Date: Fri, 25 Dec 2026 17:25:53 -0500
-Message-ID: <2026-12-25-1-daily-reply-r2-0006@kernel.org>
+	Jonas Jelonek <jonas@jonasjelonek.de>
+Subject: [PATCH v3 1/9] i2c: rtl9300: select required syscon support
+Date: Fri, 25 Dec 2026 22:26:03 +0000
+Message-ID: <20261225222611.470496-2-jonas@jonasjelonek.de>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <ay5oircIf0RCLGqV@monoceros>
-References: <ay5oircIf0RCLGqV@monoceros>
+In-Reply-To: <20261225222611.470496-1-jonas@jonasjelonek.de>
+References: <20261225222611.470496-1-jonas@jonasjelonek.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,26 +93,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:vrGwvGI7uDtzBJlNT4AybrTkO/V/ZqvYXoeh3ukGi06m2dpGlJa
+ DRwfPLu9vvWMMEb0ayqkTFzeSUTkid52dZcsrXHw2OjHJuk8VP45hF6G9ub2tc9Ej6RwqTV
+ ikrqxMaKeEQoq8T2eRj5qNi+R+qxCdZqQcgDohhgS4VzoSFX/E9/LS9BIAywgcnZAqUk1qS
+ h8lcHEV61ExNRTtCfqWZA==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:jFg0zPXTOV0=;fsuZbLRf0k24CoRdVP9p987ZOi2
+ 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
 
-On Fri, Dec 25, 2026 at 02:06:12PM +0100, Uwe Kleine-König wrote:
-> This patch became v7.4-rc1~162^2~19^2~7 = ef76568f5191 ("arm64: dts:
-> broadcom: bcm2712-d-rpi-5-b: add compatible"). It was also backported to
-> 7.3.x (as v7.3.6~2456 = e5038c8f5007 ("arm64: dts: broadcom:
-> bcm2712-d-rpi-5-b: add compatible"))
+The driver obtains its register map with syscon_node_to_regmap() and uses
+regmap fields, but its Kconfig entry does not ensure that syscon or regmap
+support is enabled.
 
-6.18.y carries it as well, since v6.18.65, as bc94d4d5a346 ("arm64: dts:
-broadcom: bcm2712-d-rpi-5-b: add compatible"), so the stock firmware
-rejects the D0 dtb there too.
+With CONFIG_REGMAP disabled, the driver fails to compile because the
+regmap-field types and APIs are unavailable. If another driver enables
+regmap without CONFIG_MFD_SYSCON, the syscon stub instead returns
+-ENOTSUPP during probe.
 
-> Patching the dtb to use brcm,bcm2712 again makes the machine boot again.
+Select MFD_SYSCON to provide the required syscon implementation and pull i=
+n
+REGMAP_MMIO and REGMAP, rather than relying on unrelated drivers or manual
+configuration to enable them.
 
-We won't revert it in 7.3.y and 6.18.y alone, that would leave 7.4.y as
-the only tree with the bootloop. We'll take what mainline settles on (a
-revert, or a "brcm,bcm2712" fallback in the compatible) for 7.4, 7.3 and
-6.18 together.
+Fixes: c366be720235 ("i2c: Add driver for the RTL9300 I2C controller")
+Signed-off-by: Jonas Jelonek <jonas@jonasjelonek.de>
+=2D--
+ drivers/i2c/busses/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
--- 
-Thanks,
-Sasha
+diff --git a/drivers/i2c/busses/Kconfig b/drivers/i2c/busses/Kconfig
+index 8e54f24bb06d..ecaabffb7b7e 100644
+=2D-- a/drivers/i2c/busses/Kconfig
++++ b/drivers/i2c/busses/Kconfig
+@@ -1127,6 +1127,7 @@ config I2C_RK3X
+ config I2C_RTL9300
+ 	tristate "Realtek RTL9300 I2C controller"
+ 	depends on MACH_REALTEK_RTL || COMPILE_TEST
++	select MFD_SYSCON
+ 	help
+ 	  Say Y here to include support for the I2C controller in Realtek
+ 	  RTL9300 SoCs.
+=2D-=20
+2.53.0
+
