@@ -1,101 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798207386;
-	b=xQfcMDsD320V2gO3crjADcdB19a6X/u04NnBzTVX/CStBcglrb34qU0KV/6S8hbP+P3d
-	 Hb9iorJrax1AiQfUGpikoxXyuEZSvtEbPeUTEP3H4KKmKg4Q/a0uwaa5I+gDwaP/ShNJ7
-	 14eH0dnpMhoBwyFd1DEnIhVSXKzbeJpEfnlDkzjyFxqlGZg5Ob0sLhZFNefj6LmmevqzF
-	 EGSv2rYjhNPD9+grMblMjpnCT5X0R47rRBtlVRAfA1+m/wIcR+j20Umfbo4vdELMA2n15
-	 Wj0ZvR2Xd7I9TVTO1RP7+wUC5aeHO7xHcCiYUKViuccMXWZPDOhQLWOluZCND/N9yCA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798207386;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=gJd3PpRAa7ZuYgsAEOy622kDvA3hEYk5T90xW3F9UCE=;
-	b=eJ46WjuzbZkuT+rhSaoAHcr1T/xFQ3zUTkdS5ks0UC8M+aZ/lc+mt8exX29u7KYS4Hjs
-	 QOObdXQp0Y+BHBv4fa9mcFu1hyjHODAEgCSR7no8AvVgOHoRZQaXk3xVr4n83hc8htY8H
-	 iCKu5ROOYSTxnpxGz9dkWifg7hWN+xn+otNbtsqZJ5IukI7iv/bYKGo5FzpvXMNCmvxJF
-	 Hvr4Y0xeJmdc9AAce0OT3QvwNeOf4/qDdWgmowjAXGxf6m2r1F5/F0f41ADfZpaXaG0/b
-	 C6syCHycpW10MnywiF3BF/U8dLLsPrHA5fVQEzGQS4We/beOvsO5/LLD4prhIyPbdaA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hJbdeSPU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
-Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.12
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798207860;
+	b=XeVwIT/Me+B1vmDfMWTwicge0AfZAzDbrQRtN7+/OrRhKCjOCsw6q9w6tOewEktlS6zw
+	 wO8eSD4rLYRTy5TEGsP2N574dwWkTm8Kl8yXeXT9oqpTUXnBDfKu5E2+HvaoSzDdkuyk4
+	 77YBpUI1F4WcwUUuMQ2AxKsE1YrNejeZ3nAq2N+G4HpQee421WVgULkyvPe6dLW4k1sZh
+	 EM1QFucsGS/eWFSXH6gJwXewkEfMYsfsN37h4N80b9O+aEkjUjazchIyCRdUxI4GFnHfY
+	 1YsyOm0lGMtP4qwL/F7hwIkfCpUeKxA+VhKaFEYVI7wim38Zl+THulBkoK2JwHu8WOg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798207860;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
+	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=hglSeF5T3aa3lahDD8NEHDNjelH0tDbeyNQzCVuSBoY=;
+	b=AvMtfj36xm65IQYVm+BSxBC70dTmodBgWuSvCjng/1sMgw4B3wsIYwFo5gT52wLnbi9x
+	 rFrUUIUR+i9g4sJrxvyHDM3koH6X0i1Ar0t9Bh1eiK1yQFj7egsgFoCtN3yfDj5EfEQH7
+	 5OddWTH7/gdVbrlT8ut86n2OGgkS9HToSUbyrnl1NzH5l1jK2qK/oGSMGkduabP+so42s
+	 3j8+xShmfbRTVFqe9l/xMdlOIHjBDxLYSsRq9gSsumchBDjGaFat1wV5e2kmqwMs0Mazr
+	 LjiG+aQroFpxf0Pv7D7icJZgKFV/D6oIxKovr/IHwUfAw+X907riW1INRSnkiqj4j8A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=Co4NkMGB;
+	arc=none smtp.remote-ip=212.227.17.12
+Received: from mout.web.de (mout.web.de [212.227.17.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FDFE606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 14:03:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FDFE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 074B3606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 14:10:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 074B3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hJbdeSPU
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6bcbb79c939so4493020a12.2
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 06:03:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798207385; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TyrPUSa3ikrv0NnPRGV9JW99k7kISKn/Ei7MB/7GEHI+pXjrCAwhumbGKCW0Q2xThn
-         stPkvOkwaxY/1aq2dLEjVn5SRJ/DelD0jNuhlFTI0s0jLy68QIGXbcel8JyStcMdMb5m
-         CM0YtiW38x2L/4JmsGhoeUMGJTrp6P4LZR2QKg0V+dyikdzYMyi4ymiOGhLVKyRDv6xN
-         c3opkEtZd0QkRZWzdTmBY0OwEV/sfZcD7FzeXIOserI2fNGKJtno7JgqfJKOPvGqM5Cl
-         AJRqagQW1MoA02xrO/plhQSUXbmTBW+1yJBt4ecnn0T58nSAma68hRqALMHKwYhyCMk2
-         ik4w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=gJd3PpRAa7ZuYgsAEOy622kDvA3hEYk5T90xW3F9UCE=;
-        fh=QWqRLIoIqc4AzcoDgqzAwKLW+WxUBmSj0FnWRU5HqrA=;
-        b=RHVi5MhA5bbUjndRiSKF8UCbkLQtPv3xbP/MXDEEh2Y1Mi2LpNTsXD613gPZ/aMEXd
-         SMPpJnv5wHMgQkF1oETxAEz/ezHNGXxV0LXpUVWuQA/Ti3YGC2v3pyedoc7UbnFgU4pj
-         zx17lX29jhT0DTS0329PItlSb25B/o3ISwdJptT4S7HY+qXzoeIe8CO21Eg7hmupSJCq
-         uDT3+WEIy9YN0fvsoQH13ZqL7H0jNOXYxUaITgTjZhW3HezU9lWJUsZeop9GXo7tcWw3
-         eYrpZf6sdXFNB0eR5C6scQiv19io7X1UUUjWwxNNnCTRwRPhczma7DW6chd2wBhUr8PZ
-         jfTQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798207385; x=1798812185; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=gJd3PpRAa7ZuYgsAEOy622kDvA3hEYk5T90xW3F9UCE=;
-        b=hJbdeSPUG1Io7lfYEr6aSHnZHTCv/CGgmsbWdfqXde4f+6ANrKbDj4594pOpt9UgvR
-         BTNzgcSVJXODP1r00KiG4YgDS0pblw6YXmQEJzz2Pamf5NjGgq2JjKqHERF+WwIfLjXq
-         rP3rWJ4yyHl37SiUZ3HXmVqp/szZvd9UueQ8RGu9XILDOKSpxLsB4R1S7RgrFpE/yTCo
-         Bl45qiUUQipw6RfWkft1SDZLsxVAxwcrUG1T0LeJNSXYoH9L0s4v8jPOhZQ6cl34PNTK
-         UzXWf4r3jXVixZchXwGaSd58MPqfR1czmbeIWPvwKixF/09DgKNS7uzWJLWissvirCRW
-         RNzA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798207385; x=1798812185;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gJd3PpRAa7ZuYgsAEOy622kDvA3hEYk5T90xW3F9UCE=;
-        b=sECA280Ftqg/BO+UM5ELHi26s1bxI3g4S4OwNxrPGuB2i4ki7jxNb+zyvhI4mWzpDe
-         nPGITzJ50QqhueXV829svFiLZ6T2WFJqjk1f7q0DWWXvvnizrECO9Coq9X646s13pZz5
-         ma7wdX+kNexvI8uj4B4T2HlckKY3wLL5C3WQZXHo8aw/OUMAgp0rEV9ljwX8WHXkfyQ5
-         Nuk7aiRmILi1J3CwBT+HR67OU8cfYL0+7NR/Y1fCWiXF/uhOCu6X8mLl1Cz2nzfWc+gR
-         EDmWWulAPmGlq4Cjts8JMKU8pRPn9aIjbl1C5OysaVq0fRnOxq+MjsZAmtqvzc2C/eF2
-         u6fA==
-X-Forwarded-Encrypted: i=1; AL+hErEJvnWCgaS8diodFZMRnHS5HKcWRULeUiIXF2UA0caiVXuv/eZAsIQmMuu9yI1PWqZbYuMqKT1DzT8GNtg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH5WBGqzTglBvH5YaGrmhrLXKNthfgxW4DoD7pPu8RHlJndG/6A
-	9nJRXE+lsjFgJWK+TH+AabJA5t6Ab0jkVg1cOkJE+KXji5lHSTIslBnt2373TlPVE65qBlA9UOL
-	2rRfzIZDQJqjmadHBnS99L6iUDmI1wuA=
-X-Gm-Gg: AZFdTZd1j9mos/KqOF3aNpqi2ZlB2pOHheG9UlrbmTC8/invhKAVFlr2ZySVY0dgq+U
-	fMCPeMZhJCStXJZmbwcwgHQceiQKYkPE5sEPgOlcyZVjfIdhYugTQLe42drU8iS72THnH+ZwnUa
-	1vWVygMY7tQodmKJB8w0OsmWYfMRZBKwzSl840mV7Xk1KUDwIHSL0n4xUSKX1TVCmSnhm7om1Lx
-	qIRb+JiAgUAD6toGJ9u8YnuJGazA/DYpJoQTWw8nQZ7BhEcjsmQAkFq/99bBbE/R/+F6sgHu+l1
-	THrVnlwcsvbbfIYd681QiId7E02j459Ii/IfEZZqIMy87G7wyLWyFzi5ZPfp+Ioq27oWDWDdI9r
-	rvngKVB3BKqslDCmyZJ4G1OgNsFih2hELmVisPLrFaiSOLVPdYAk5jScM8wJie18S2st5Y5LeOk
-	gQP7cioMbgPt9T+rZt
-X-Received: by 2002:a05:6402:28c9:b0:6d7:ea4:ae62 with SMTP id
- 4fb4d7f45d1cf-6d70ea4b0e7mr1568634a12.41.1798207384547; Fri, 25 Dec 2026
- 06:03:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=Co4NkMGB
+DKIM2-Signature:  i=1; m=1; t=1798207857;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=web.de;
+ s=s29768273:rsa-sha256:he98YFr+V5XhA70kruOVKu3yT90p
+   V2lf21HFS6G+zbnDjMSfs/otTDLrOpYPqh02q42HFH4UrwHYhlM67PHpRiCepZ33VrjXvYBUmRj
+   srMW09/bu24WjYxAqRQoydbMKNrWZGjCSCnCfwf+QMkr5HYJufHGam9GiBgbXtezt3F1NyE91F1
+   mjvS00S6f/73NKHztwNsU9hee9yocIFnmuu1dD07mk9bhaBRoEFZyQv0K9xcUvBmfhO2lTh1Q9u
+   xu7upWo+5ARtwcjcyJ/RwgO4gzvXgRbCnG0HTqNVnSTtJB/CgSNGRyvvHbdt7zJy6H6i0wmPWdh
+   8OOdarxq0NYLcg==;
+Message-Instance:  m=1;
+ h=sha256:
+   oKNYYcpsqM59zodgSXqdjsrNkUlimyQpxgIC5IheFXo=:
+   B5bMERybyP0S3A+55JzWWgFgHahTkw6772NNigQet2w=,
+  sha512:
+   McoS7hQAcZu3Q3MPLTaO+AxJOlgM0W3saY9d1u3ZzByrWa+t62/ANr8qdG/3QnYFqXLP4NoH2ZKT4Y9SXN+1og==:
+   5vjNznQV/cPFU4CG493ijlH+HzqFzs3+U54YnB8wfNIMnyxnbuxK6ycJGhs5cLZ17SnLk2qPmwacGM33kbcFWw==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1798207820; x=1798812620; i=markus.elfring@web.de;
+	bh=hglSeF5T3aa3lahDD8NEHDNjelH0tDbeyNQzCVuSBoY=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=Co4NkMGBCr+rxMXBCAO2D/GrYQAESZqxXw/uXkXB/SHXCesvWmVT4ettcgZ33ax8
+	 RKjJYWjrw9sEkxA/oVW9t6sk2hdWGeMGpmr3jo1pThE50bNI3Dgchnh5ZV50MMk9d
+	 FnFV/5fW8rx0Q/EC6dqI7eBziCwLzls10P/du4qR7GvN/b5Kv2chvhZX7T6rEPzpC
+	 srVyL881FzHpaZ6o1ofZc1sZz6Mxm+z9oRZlvIy2rWDoJhdrNoJ0hAk395tLyO0Rc
+	 +Ojra9082QQAlUO0+uKJeO2ExyE8L1qxAyIs1pXj1ThVYP3LEqJt+I+BdPvE7LeD4
+	 /7zAvRxCin5cR8IrxA==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb105
+ [213.165.67.124]) with ESMTPSA (Nemesis) id 1MAcpW-1xW3Ns0FnE-00DJeC; Fri, 25
+ Dec 2026 15:10:20 +0100
+Message-ID: <473962f2-2ce4-4fc2-9487-55206e9d8edc@web.de>
+Date: Fri, 25 Dec 2026 15:10:07 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,93 +79,151 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261225023726.105514-2-eraykrdg1@gmail.com> <DNTRTNI4VCVK.WZ6O03KDBTRK@schn.dev>
-In-Reply-To: <DNTRTNI4VCVK.WZ6O03KDBTRK@schn.dev>
-From: Ahmet Eray Karadag <eraykrdg1@gmail.com>
-Date: Fri, 25 Dec 2026 17:02:28 +0300
-X-Gm-Features: Aa3M54rD9mU8_dmGeRsDri4tK6wAoIdwIfmFFm0XemHGPMwpmmPBjCMlZDLOjFg
-Message-ID: <CAHxJ8O9=Aiap7tGk_+iowNPwRYZzxD4v0Jxtvegk1Q1JaSTkow@mail.gmail.com>
-Subject: Re: [PATCH] HID: hp: Report mic mute button on HyperX Cloud III Wireless
-To: Sofia Schneider <sofia@schn.dev>
-Cc: jikos@kernel.org, bentiss@kernel.org, linux-input@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Brian Mak <brian@bmak.me>
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+To: Xiubo Li <xiubo.li@clyso.com>, ceph-devel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, netfs@lists.linux.dev,
+ Christian Brauner <brauner@kernel.org>, David Howells <dhowells@redhat.com>,
+ Paulo Alcantara <pc@manguebit.org>
+Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org
+References: <20261225-cachefiles-state-v1-6-583240f65562@clyso.com>
+Subject: Re: [PATCH 06/11] cachefiles: record on disk that the backing file
+ got a hole
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <20261225-cachefiles-state-v1-6-583240f65562@clyso.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:qAY7YAcXviF7MQVqKHDPq4Sep7WmlrfcugXAb25fhFizVdR+3EY
+ 6LYhoYBdweeCJuYUOEkGwJFKtXhClKHR7ICnV/AJe+FPazp7UXIf52Z3tlafP1K/7NYA+j4
+ mglg6epxR6Hv3WbQZoeD9N9Lt9llJb0x1l4AJrFyTMNzU7pAw0mvi58G9vZ7iiU0HYU3fxX
+ meBbRFeO3cMlYh/87zJEA==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:H5Yd4a8Ping=;ls1slqYbhx2jnbKkpRvAsZLO2YH
+ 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
+ pyAbLhV+22YIWrZHQtlUmaUJ
 
-Hi Sofia,
+=E2=80=A6
+> +++ b/fs/cachefiles/xattr.c
+=E2=80=A6
+> @@ -264,14 +265,20 @@ void cachefiles_prepare_to_write(struct fscache_co=
+okie *cookie)
+=E2=80=A6
+>  	_enter("c=3D%08x", object->cookie->debug_id);
+> =20
+> +	/* Don't let cachefiles_note_hole() replace the marker. */
+> +	nofs_flags =3D memalloc_nofs_save();
+> +	mutex_lock(&object->size_lock);
+>  	if (!test_bit(CACHEFILES_OBJECT_USING_TMPFILE, &object->flags)) {
+=E2=80=A6
+>  	}
+> +	mutex_unlock(&object->size_lock);
+> +	memalloc_nofs_restore(nofs_flags);
+> +}
+=E2=80=A6
 
-Thanks for explaining this, I had missed the ALSA path completely.
+Would you become interested to apply a macro call like =E2=80=9Cscoped_gua=
+rd(mutex, &object->size_lock)=E2=80=9D?
+https://elixir.bootlin.com/linux/v7.4/source/include/linux/mutex.h#L253
 
-On Fri, Dec 25, 2026 at 2:18=E2=80=AFPM Sofia Schneider <sofia@schn.dev> wr=
-ote:
->
-> On Thu Dec 24, 2026 at 11:37 PM -03, Ahmet Eray Karadag wrote:
-> > The mic mute button on the HyperX Cloud III Wireless mutes the micropho=
-ne
-> > in hardware. The headset reports the new state in a vendor defined repo=
-rt,
-> > which the driver ignores, so userspace never learns that the microphone=
- is
-> > muted.
-> >
-> > Handle this report and emit KEY_MICMUTE. Userspace treats the key as a
-> > toggle, so only send it when the reported state changes. The headset
-> > unmutes when it is powered off and the dongle reports that as well, so
-> > the state stays in sync across power cycles. This follows what hid-hype=
-rx
-> > does for the QuadCast 2.
->
-> Hi Ahmet,
->
-> I previously tried to implement mute button reporting in the exact same
-> way, emitting KEY_MICMUTE, but soon discovered it was not feasible.
->
-> The HyperX Cloud III Wireless exposes a hardware ALSA "Mic Capture
-> Switch" via snd-usb-audio. When the microphone is muted via ALSA (for
-> example, from GNOME or with `amixer -c Wireless sset Mic nocap`), the
-> headset syncs its internal state with the incoming request, but also
-> echoes it over HID through the HYPERX_RESP_MUTE event. This causes the
-> driver to emit KEY_MICMUTE, which makes userspace (such as GNOME) toggle
-> the mic back to unmuted via snd-usb-audio, triggering another HID echo
-> and an infinite loop.
->
-> Since we can't differentiate between that HID echo and an actual button
-> press, there is no way to reliably implement this feature as far as I
-> know. As Brian's reply showed, it is also debatable whether this
-> behavior is even wanted by all users.
-
-I can confirm this: the button and "amixer sset Mic nocap/cap" produce
-identical reports. KEY_MICMUTE does not work here, so please drop this
-patch.
-
-I looked at the ALSA side a bit more. Muting from the host reaches the
-headset, but the button does not reach ALSA: the switch does not change,
-"alsactl monitor" stays silent, and GNOME still shows the microphone as
-active. Reading the mute control over USB does not help either, it only
-returns the last value set by the host. So the HID report is the only
-place with the real state.
-
-Maybe the button should update the ALSA switch instead of sending a key.
-hid-hp could report SW_MUTE_DEVICE, and a snd-usb-audio quirk could listen
-for it, update "Mic Capture Switch" and notify userspace. mixer_quirks.c
-already has both parts: snd_dualsense_ih_event() listens for switch events
-from a HID driver, and snd_usb_soundblaster_remote_complete() notifies the
-mute control when the button on the remote is pressed.
-
-An echo would then only repeat the current state, so it should not loop.
-Setting the switch from the host still works after the button was used,
-and PipeWire follows changes to it. Only the headset's own microphone
-would be affected, not all of them as Brian described.
-
-I have not implemented this yet. Does it sound reasonable to you, or do
-you see a problem with it?
-
-Thanks,
-Eray
-
->
-> If you find a way around this limitation, please let me know so we can
-> discuss this further.
->
-> Best regards,
-> Sofia
+Regards,
+Markus
