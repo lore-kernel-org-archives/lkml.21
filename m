@@ -1,70 +1,144 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798176372;
-	b=SHY+/CjqCmsgRnTNFHuB0kfrnTyuYLFwV/ukiTGTbCVNUMF517+CsYY/TQmo9n73Tfgl
-	 gTy0oUJIPkj/bHpak1iFp8BKXbAjm8arDBK16IgVYKQ+ptpl1Jfos1LeJfPn1ZtDxGy9t
-	 O+LTVFaLuqw+yRByHyJbN9AAa8hrjwkB7uTieHysdaOGRuwzUKwDkC3QgNREdFbg1LqSP
-	 YiAfy1ERkpGqmczjDbley/S7LPT2JmHEbdxkjWg2egx5arbLAxwGSrxYaINclfF5YscXt
-	 dzr6FkOCxvE9j8f9jqrrNWNp/gmz6RoeqRbY0yNpI/xBO5/tKIEon36uRHiKpoFFiXQ==
+	t=1798176595;
+	b=u4ASW6gwTNytVeN1cnPpM2a/rzsMYngSWi7YNKB7TBinJY3uROe0DceNREHJT/ErUM/4
+	 n7EkmbzQZYkVz53I/lB+08bazas8v7koKKK2D9aaJd2Mp+ZhElDRNGca6qspJXVpgE73+
+	 lHARIoUNxhT8Z2aJON0CkDFRXz3wIrqraOeNv/Yd8MFwseXcmZeyFJPaCPRsv+0YRPGtf
+	 BKhSq3i1N+xo/xEoVFUbbClGYG/MjiNtR7BMbRE4LSwPi8rAv0qlNDYctPm1kRuahl5bo
+	 w7Kt4XduezFrxCXrIp+OlYUkIin76zz2tpu/E7OEdaxgsmRLMLOSXt3W9K1wjIRj4Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798176372;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=3cHJSJT7q4D0qyPRYoYjfRAxFfdbWUCUtM0eoj5AV6A=;
-	b=4qGQbWZiuprOg4AiBP5rNsND+xb6XJarbhfl+JFHc1QV0buqvbazQhqbiaooTZ7A0Ba/
-	 aAbAXpbnH066ef+hyn5UQTOD4A7Fbjxx3L7Pv87iIvayx4YZ0mPAz7a/kYuDZlOiD4LZu
-	 YQXNm5xRAL/f4cq42h+pEXqqoFzkeWcBlYGKf+u5PguIU4vl2tW+idWwulsQEledbfad+
-	 wfc0fHyToSfMAwCofdMFQMxaa6LsfvYCvmYbW4LK2ZOkdYvaVgX1Pj2lCdBSW/VJ6CEZ9
-	 RBjO4F/Wxv+o703SzZ/6fZs7N29uoJzyTU17gXYKq593bH2DoqCl5InUFTTbGqQapmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798176595;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:In-Reply-To:References:Date:Message-ID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=XaNMq2YeudOTWHf4wQJKiFl73vwEQber8qYuiM8lE9A=;
+	b=M4B7aAbvq0yETFrBqDHZiKKtyEdPBryn2lHcKjXaap+5m9txfVg8zjQdwZikUc4c3pcc
+	 zvfAJsc2wIijsQiTHFqkQgfGbOKl3l/3d6YIK+51gDD+k7f73bdZ3l+Snf1qMphXmktE5
+	 zNsJDEMMIHuHKBxX3HRT2XjWmwF0xHZPizbaeeOuhtd7LxWl4utPiA88FyxU+MUX6fcD3
+	 3L1DNuqFbdZOMEImsC+RiS7ePvR4c+pt18qdb9VjRkpctJOXFkg7S92dn9371AYg0Oco/
+	 92q3eOkQHoXdIFUOiNlx5/QzKjv/2LFpZS9kAQavDMsHknEMAW2ZDjx5EuEbphAhI0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NKX2cRr8;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GuqCfgHz;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ki1HyZwC;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E31606A33B;
-	Fri, 25 Dec 2026 05:26:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1E31606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8724E606A323
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 05:29:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8724E606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NKX2cRr8
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GuqCfgHz;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ki1HyZwC
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BP41YxM211503
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 05:29:55 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:date:from:in-reply-to:message-id:references:subject:to; s=
+	qcppdkim1; bh=XaNMq2YeudOTWHf4wQJKiFl73vwEQber8qYuiM8lE9A=; b=Gu
+	qCfgHz1DnajqOLCo5oBM4nDA7RsZUJYBbnmlclsVopeS1zAcza7A0h0ZZl7Kqk78
+	na9LRk2LaMyczbATnaKFhfO8Eor2uQiUDRLC2d5RRKIW7xNSv4Vib+72hWyNwBtl
+	uRoyMNGQbtBOiAV2bhDj5Rp7puSYbsYGE397sRgjYtCzR9ii+LIuGU8JOQ249Drj
+	qGuqlKnTjSdZ98HHGguYBcsYh92xcxiunFCQi1T6OcAaRsdZu+f3IJOa9VTR3px8
+	WiFahqXslcPaoldCjXdTPMBWjhrs7Sm8YE0ybloqxq03l8nHHu5aoFtY0KuUNQMU
+	3C44ylp2MXAT667DXQ8Q==
+Received: from mail-yx1-f70.google.com (mail-yx1-f70.google.com [74.125.224.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrrpdc8r3-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 05:29:54 +0000 (GMT)
+Received: by mail-yx1-f70.google.com with SMTP id 956f58d0204a3-681e767362dso5663520d50.3
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 21:29:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798176372; x=1829712372;
-  h=from:date:subject:mime-version:content-transfer-encoding:
-   message-id:references:in-reply-to:to:cc;
-  bh=3cHJSJT7q4D0qyPRYoYjfRAxFfdbWUCUtM0eoj5AV6A=;
-  b=NKX2cRr8eaD5SCH4M4ml7lM1QD1rqmJNOCw/LecH7mn15r9ofsH/8by8
-   Fr9Iw73lIJS/MA2JBiJNUvv+gPu0+IzWRm2Q2qNNk0pEyuLxl85myRHVV
-   RoENXiyJ04xXiKdfJq4Jgs32r/tf5P6EmHqL1Cp40b04CRDsBFDoFY8IR
-   MMsBwGCDdhy+K6/t8iYs8knaffKwmj7vMzR9+4Hqg5vzrRzs3QOayIC7v
-   kGd4K8NzLEXoL/EBX1mUER0042LirJ2VZZTBDkykWOWUyj9hHi09B5DGa
-   o0E+mCOxiI1c1gnLoldL19guAatjfjyiy7ob2e1bTMo3uKpEJO9yw9K/7
-   g==;
-X-CSE-ConnectionGUID: fdpz0bZXQpugj5xCmLBFfQ==
-X-CSE-MsgGUID: itoMoWfgQ46jx7OcI23GIA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7134053"
-X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
-   d="scan'208";a="7134053"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 21:26:11 -0800
-X-CSE-ConnectionGUID: NzrCrTCWQQOOf2A3hZ3Lxw==
-X-CSE-MsgGUID: vMNwOasAQCG1IakUhlO78w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
-   d="scan'208";a="21324325"
-Received: from timelab-spr11.jf.intel.com ([10.166.4.187])
-  by fmviesa012.fm.intel.com with ESMTP; 24 Dec 2026 21:26:11 -0800
-From: Christopher S M Hall <christopher.s.hall@intel.com>
-Date: Fri, 25 Dec 2026 05:12:37 +0000
-Subject: [PATCH RFC net-next 08/10] packet: Support
- SOF_TIMESTAMPING_BIND_CLOCKID
+        d=oss.qualcomm.com; s=google; t=1798176594; x=1798781394; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:subject:cc:to:from:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=XaNMq2YeudOTWHf4wQJKiFl73vwEQber8qYuiM8lE9A=;
+        b=ki1HyZwCwTxvQD5wl9wois+1AvlqvcbyVVRRsd0GG+dlJz2AV0kpd/6Yh3uVEZ3/T4
+         FtntRrgIUexyphw0c9wOUzPABM9jvWQoVQ8P2uy4KtJEcu9bqGZgu71T/v+X1xnMx0sH
+         DejJVXdzQQpGia+T/WX5RQ4Pj7iEdR1L7hWUY34Q5zGrZcJp+eE9y30+ldE+YAOJUt41
+         5CLw8B/D4dXBiNcq9s1jrR/6gp5ZyuUn63BKk6bAaj63bhCHRugeyBlg16RUoC5Y7/Ux
+         8Dj9Kwk394SGjwcHiKv4TAxEEr74j92VasXpL2l9P4WgaipMtlZ/RgtDx32o2NElX782
+         KOWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798176594; x=1798781394;
+        h=message-id:date:references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XaNMq2YeudOTWHf4wQJKiFl73vwEQber8qYuiM8lE9A=;
+        b=Kf69U/k+0+YKSu7Tz63Bm/yaM713fPfHUA35kkyb42HXUa6M2YYId/REZ+EHSNe9zB
+         XGrUVrs3qtst8R2MjAxXcu5r9eiASC5vYvS1loGr8wBcyNgEE+LbJzNb9+t6cKuzaXn4
+         8gAmAUA+LDUiRokwHGLCgmgIe+lRwcuIlJCoeGeFo6x3i2QK5KHmX+xZhWmhoFY1t4Cc
+         Ne9RUhXykXdREneeuOSJtfKjnkXUsGdG1Oq586VnLejb1K0Ug5m6NaMnuN0Bkor9RsyS
+         eZWbVlqth1rNj0w+Tl3TEZb4aSbPUBdlu0zezt4HNJalmqtP8cAPQHWutCC7JFvNUoZV
+         bE7w==
+X-Forwarded-Encrypted: i=1; AL+hErEPmLqeeQ0iEBEtOd1IugDTpD8ndAFj/DbVqQd/fjQ2jvWat8rl4DHapjMucEN49wcgoJd0owIwsPOiWhs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF4UcJ0LQbf+mrS+FAhGM+pEgxT9+vHHncQWSKzKMbysIwtpbPB
+	mi7mtNP0AlICAEdwIi/H5Jbg2rNBacHI7yZfY+UQAeV8aJDwneMe/KoyvjA+HeD/cVLbJEQmTIJ
+	1S7sQyiflp1AU3doHaXPVJamkkp2ae5B0xVUupfsydS4utmvdXBq/93n2X17WlzLrJOA=
+X-Gm-Gg: AZFdTZcXYyChi0vpvCKApLLH8t6SaBJDaPRt7lQKHGCdPfehCnnl9EUyIg1+QR8P4QT
+	QvRb30mLN6aSzW+trcgJRYiLt7Acrywpahyjqbi7Av8rBd/eu7IKVlQ4kgGFxHChEROFf/RXtLf
+	L+I8YGWvnEr4/3+7F9CAERBVIh7fEnf6vVJxWDY5M4mjgM1PPLLJ2FgDh2VfhbHBlq73guMU9Wt
+	agkLU0pM/EYl9ksz5+C15J4FlRoBtPKlCnI0K+6iz2j0TcQhN6jWUzHchaa0NB1DEI3+0jnPKlW
+	Vi+pxAm0iBTml2RjaJ9AL9E75hYVvDTu705Sqq35wkSnBW+ed+7C8lbajzUR5/CQMqYTD8hr8KL
+	TPv//RLp3eM2NuljTBDjaGi8RyVdS8d9e3xACjmGcO+nHqAximq70CWEno87hJOMb5t6dOblz7s
+	jmfqJalzi+duMtS5B22G8i+hOYuiA9CAeWttUe0d+PJPK6OBl1BDlRqTw=
+X-Received: by 2002:a05:690e:12cd:b0:682:418:4207 with SMTP id 956f58d0204a3-6820eb44feemr4095919d50.51.1798176593815;
+        Thu, 24 Dec 2026 21:29:53 -0800 (PST)
+X-Received: by 2002:a05:690e:12cd:b0:682:418:4207 with SMTP id 956f58d0204a3-6820eb44feemr4095898d50.51.1798176593046;
+        Thu, 24 Dec 2026 21:29:53 -0800 (PST)
+Received: from x2e.localdomain (108-208-224-205.lightspeed.gnbonc.sbcglobal.net. [108.208.224.205])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681ee1bb648sm7097036d50.12.2026.12.24.21.29.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 21:29:52 -0800 (PST)
+From: Tyler Baker <tyler.baker@oss.qualcomm.com>
+To: Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+        Haritha S K <haritha.k@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 16/17] arm64: dts: qcom: maili: Add GPU cooling
+In-Reply-To: <20261215-hawi-gpu-v2-16-25da554ab8bb@oss.qualcomm.com>
+References: <20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com> <20261215-hawi-gpu-v2-16-25da554ab8bb@oss.qualcomm.com>
+Date: Fri, 25 Dec 2026 00:29:49 -0500
+Message-ID: <179817658984.88008.7536500238491000394@oss.qualcomm.com>
+X-Proofpoint-ORIG-GUID: lH6aBmWyWcZh8DN2sOjkO-wOGi9LMFUF
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDAyMSBTYWx0ZWRfX0Y3crfqN5Tvx
+ u6wTofHhIxcRBGBOPTBcfDe4e3y8NW7VWNvyrYVy8see7idcyzsCdPZTNtk7IV7Y/ZTGZe5Bjd0
+ BpVrjriHtvzfzsbV5/1flGAJw02s3a/MJC6x863B03gMShKQ7dZ6ycgnno5h32dVYVB+Zwtk42e
+ jBG7koIEuP2TEfzxN6OCAQXMxtBQ+FdFkHP1wrIgU+H/NDQD/tcl8s6cy1/Z6FDlWaaQP9DQKhO
+ YMYfcJBe3aBv+J7q3A1cqvIx8t0SONkLY1zBlR/EKjiAYyH1DfvrP4WwDd6tKUAFvmjd7ddtaU5
+ wtpOu9RmeYikWoHQ7hlAHVUwyAxnFqQW3/X94gfSsclDC5j3CjkTkX5EfRYvOQDofita47FU+yv
+ CDkh5InNrEleEovI9wkljZhG1v9wtZ1lN36SUMpIv3ei1pUhsX+xXBi1eWAb3y6I3DYlXQgqPRP
+ D8y5xKGkQK3kcwVr0dA==
+X-Authority-Analysis: v=2.4 cv=ALtcAUhV c=1 sm=1 tr=0 ts=6b2dff52 cx=c_pps
+ a=S/uc88zpIJVNbziUnJ6G4Q==:117 a=PFxtTy0squD/fJwW5Be2sw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=6jbKIeu7AAAA:8
+ a=EUspDBNiAAAA:8 a=fR5yhG-y66bDnAyuGj4A:9 a=nd2WpGr1bMy9NW-iytEl:22
+ a=-0VUF4iAjVmhXKmeMUOz:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDAyMSBTYWx0ZWRfX3VaGMRgUU1Qu
+ Gkm8lGSY4UmhswiM4d6XNmWyhOaCh1TSm15+4qtWjHN3KNXs8PZxmbgZNd6A1WotkLvhOH08aQ/
+ 6cc4Smc5DKLaEw0gBRWb7t0uOEDuJAE=
+X-Proofpoint-GUID: lH6aBmWyWcZh8DN2sOjkO-wOGi9LMFUF
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-25_02,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 bulkscore=0 priorityscore=1501 suspectscore=0 phishscore=0
+ malwarescore=0 clxscore=1015 impostorscore=0 lowpriorityscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612250021
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,320 +147,16 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261225-auxclock_v3_netnext-v1-8-c90526c21bd4@intel.com>
-References: <20261225-auxclock_v3_netnext-v1-0-c90526c21bd4@intel.com>
-In-Reply-To: <20261225-auxclock_v3_netnext-v1-0-c90526c21bd4@intel.com>
-To: "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
- Simon Horman <horms@kernel.org>, Kuniyuki Iwashima <kuniyu@google.com>, 
- John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, Jason Xing <kerneljasonxing@gmail.com>, 
- Andrew Lunn <andrew@lunn.ch>, Matthieu Baerts <matttbe@kernel.org>, 
- Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
- Neal Cardwell <ncardwell@google.com>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>, 
- netdev@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, mptcp@lists.linux.dev, 
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- Christopher S M Hall <christopher.s.hall@intel.com>
-X-Mailer: b4 0.15.2
 
-Enable SOF_TIMESTAMPING_BIND_CLOCKID on AF_PACKET sockets across
-recvmsg(), PACKET_MMAP RX_RING (TPACKET_V1..V3), and TX_RING.
+On Tue, Dec 15, 2026 at 07:00:41PM +0530, Akhil P Oommen wrote:
+> [...]
+> Unlike the CPU, the GPU does not throttle its speed
+> automatically when it reaches high temperatures.
 
-- packet_rcv() and packet_rcv_spkt() resolve skb->swtstamp into
-  skb->tstamp after ensuring the skb is not shared.
-- tpacket_rcv() converts skb->swtstamp directly into the ring header via
-  tpacket_get_bound_timestamp() without mutating skb->tstamp, and clones
-  copy_skb when SOF_TIMESTAMPING_BIND_CLOCKID is set so ancillary reads
-  via PACKET_COPY_THRESH observe the bound timestamp without affecting
-  other ptype handlers.
-- TPACKET_V3 block headers read the bound clock in prb_open_block() and
-  the empty-block path of prb_close_block().
-- TX_RING frames attach zerocopy ubufs whose completion callback
-  (tpacket_ubuf_complete()) runs from skb_orphan_frags_rx() inside
-  __skb_tstamp_tx() and reads orig_skb->tstamp. Temporarily stamp
-  orig_skb around skb_clone() via skb_clone_stamped() so the TX_RING
-  frame receives the bound-clock software timestamp.
+Without this the Maili MTP shuts down under GPU load [1], with it the
+GPU throttles and the board stays up [2].
 
-Signed-off-by: Christopher S M Hall <christopher.s.hall@intel.com>
----
- net/core/skbuff.c      | 24 +++++++++++++-
- net/core/sock.c        |  2 ++
- net/packet/af_packet.c | 86 ++++++++++++++++++++++++++++++++++++++++++--------
- 3 files changed, 97 insertions(+), 15 deletions(-)
+Tested-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
 
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index ea623d70cfd3..f4cb3ffec3d8 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -6160,6 +6160,25 @@ static void skb_tstamp_tx_report_bpf_timestamping(struct sk_buff *skb,
- 	bpf_skops_tx_timestamping(sk, skb, op);
- }
- 
-+/*
-+ * Orphaning a zerocopy PF_PACKET frame completes the TX_RING entry, which
-+ * reads its software timestamp from @orig_skb.
-+ */
-+static struct sk_buff *skb_clone_stamped(struct sk_buff *orig_skb, ktime_t kt)
-+{
-+	ktime_t tstamp = orig_skb->tstamp;
-+	u8 type = orig_skb->tstamp_type;
-+	struct sk_buff *skb;
-+
-+	orig_skb->tstamp = kt;
-+	orig_skb->tstamp_type = SKB_CLOCK_REALTIME;
-+	skb = skb_clone(orig_skb, GFP_ATOMIC);
-+	orig_skb->tstamp = tstamp;
-+	orig_skb->tstamp_type = type;
-+
-+	return skb;
-+}
-+
- void __skb_tstamp_tx(struct sk_buff *orig_skb,
- 		     const struct sk_buff *ack_skb,
- 		     struct skb_shared_hwtstamps *hwtstamps,
-@@ -6205,7 +6224,10 @@ void __skb_tstamp_tx(struct sk_buff *orig_skb,
- #endif
- 			skb = alloc_skb(0, GFP_ATOMIC);
- 	} else {
--		skb = skb_clone(orig_skb, GFP_ATOMIC);
-+		if (bound && tstype == SCM_TSTAMP_SND && skb_zcopy(orig_skb))
-+			skb = skb_clone_stamped(orig_skb, bound_kt);
-+		else
-+			skb = skb_clone(orig_skb, GFP_ATOMIC);
- 
- 		if (skb && skb_orphan_frags_rx(skb, GFP_ATOMIC)) {
- 			kfree_skb(skb);
-diff --git a/net/core/sock.c b/net/core/sock.c
-index 7c30f9c6fe64..ac5bc9e3d038 100644
---- a/net/core/sock.c
-+++ b/net/core/sock.c
-@@ -912,6 +912,8 @@ static int sock_timestamping_bind_phc(struct sock *sk, int phc_index)
- static bool sock_bind_clockid_capable(const struct sock *sk)
- {
- 	switch (sk->sk_family) {
-+	case AF_PACKET:
-+		return true;
- 	case AF_INET:
- 	case AF_INET6:
- 		/* Only protocols that resolve the bound clock on receive. */
-diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
-index a62fb078b052..5b0dfb5801aa 100644
---- a/net/packet/af_packet.c
-+++ b/net/packet/af_packet.c
-@@ -204,7 +204,7 @@ static bool prb_retire_current_block(struct tpacket_kbdq_core *,
- 		struct packet_sock *, unsigned int status);
- static int prb_queue_frozen(struct tpacket_kbdq_core *);
- static void prb_open_block(struct tpacket_kbdq_core *,
--		struct tpacket_block_desc *);
-+		struct tpacket_block_desc *, struct packet_sock *);
- static enum hrtimer_restart prb_retire_rx_blk_timer_expired(struct hrtimer *);
- static void prb_fill_rxhash(struct tpacket_kbdq_core *, struct tpacket3_hdr *);
- static void prb_clear_rxhash(struct tpacket_kbdq_core *,
-@@ -473,6 +473,32 @@ static __u32 tpacket_get_timestamp(struct sk_buff *skb, struct timespec64 *ts,
- 	return 0;
- }
- 
-+/* A socket bound to a clock only gets software timestamps from that clock. */
-+static __u32 tpacket_get_bound_timestamp(struct sk_buff *skb, struct sock *sk,
-+					 struct timespec64 *ts,
-+					 unsigned int flags)
-+{
-+	__u32 ts_status;
-+	ktime_t kt;
-+
-+	ts_status = tpacket_get_timestamp(skb, ts,
-+					  flags & ~SOF_TIMESTAMPING_SOFTWARE);
-+	if (ts_status)
-+		return ts_status;
-+
-+	if (swtstamp_skb_time(skb, sk, &kt)) {
-+		*ts = ktime_to_timespec64(kt);
-+		return TP_STATUS_TS_SOFTWARE;
-+	}
-+
-+	if (swtstamp_fill_now(skb, sk, &kt))
-+		*ts = ktime_to_timespec64(kt);
-+	else
-+		*ts = (struct timespec64){};
-+
-+	return 0;
-+}
-+
- static __u32 __packet_set_timestamp(struct packet_sock *po, void *frame,
- 				    struct sk_buff *skb)
- {
-@@ -674,7 +700,7 @@ static void init_prb_bdqc(struct packet_sock *po,
- 		      CLOCK_MONOTONIC, HRTIMER_MODE_REL_SOFT);
- 	hrtimer_start(&p1->retire_blk_timer, p1->interval_ktime,
- 		      HRTIMER_MODE_REL_SOFT);
--	prb_open_block(p1, pbd);
-+	prb_open_block(p1, pbd, po);
- }
- 
- /*
-@@ -752,7 +778,7 @@ static enum hrtimer_restart prb_retire_rx_blk_timer_expired(struct hrtimer *t)
- 			 * opening a block thaws the queue,restarts timer
- 			 * Thawing/timer-refresh is a side effect.
- 			 */
--			prb_open_block(pkc, pbd);
-+			prb_open_block(pkc, pbd, po);
- 		}
- 	}
- 
-@@ -796,6 +822,24 @@ static void prb_flush_block(struct tpacket_kbdq_core *pkc1,
- #endif
- }
- 
-+/* A socket bound to a clock timestamps its blocks in that clock. */
-+static void packet_get_swtime(const struct packet_sock *po,
-+			      struct timespec64 *ts)
-+{
-+	const struct sock *sk = &po->sk;
-+	ktime_t kt;
-+
-+	if (!(READ_ONCE(sk->sk_tsflags) & SOF_TIMESTAMPING_BIND_CLOCKID)) {
-+		ktime_get_real_ts64(ts);
-+		return;
-+	}
-+
-+	if (swtstamp_clock_now(READ_ONCE(sk->sk_swtstamp_clockid), &kt))
-+		*ts = ktime_to_timespec64(kt);
-+	else
-+		*ts = (struct timespec64){};
-+}
-+
- /*
-  * Side effect:
-  *
-@@ -832,7 +876,8 @@ static void prb_close_block(struct tpacket_kbdq_core *pkc1,
- 		 * blocks. See prb_retire_rx_blk_timer_expired().
- 		 */
- 		struct timespec64 ts;
--		ktime_get_real_ts64(&ts);
-+
-+		packet_get_swtime(po, &ts);
- 		h1->ts_last_pkt.ts_sec = ts.tv_sec;
- 		h1->ts_last_pkt.ts_nsec	= ts.tv_nsec;
- 	}
-@@ -867,7 +912,7 @@ static void prb_thaw_queue(struct tpacket_kbdq_core *pkc)
-  * called may cause hrtimer to be removed and enqueued repeatedly.
-  */
- static void prb_open_block(struct tpacket_kbdq_core *pkc1,
--	struct tpacket_block_desc *pbd1)
-+	struct tpacket_block_desc *pbd1, struct packet_sock *po)
- {
- 	struct timespec64 ts;
- 	struct tpacket_hdr_v1 *h1 = &pbd1->hdr.bh1;
-@@ -882,7 +927,7 @@ static void prb_open_block(struct tpacket_kbdq_core *pkc1,
- 	BLOCK_NUM_PKTS(pbd1) = 0;
- 	BLOCK_LEN(pbd1) = BLK_PLUS_PRIV(pkc1->blk_sizeof_priv);
- 
--	ktime_get_real_ts64(&ts);
-+	packet_get_swtime(po, &ts);
- 
- 	h1->ts_first_pkt.ts_sec = ts.tv_sec;
- 	h1->ts_first_pkt.ts_nsec = ts.tv_nsec;
-@@ -961,7 +1006,7 @@ static void *prb_dispatch_next_block(struct tpacket_kbdq_core *pkc,
- 	 * open this block and return the offset where the first packet
- 	 * needs to get stored.
- 	 */
--	prb_open_block(pkc, pbd);
-+	prb_open_block(pkc, pbd, po);
- 	return (void *)pkc->nxt_offset;
- }
- 
-@@ -1100,7 +1145,7 @@ static void *__packet_lookup_frame_in_block(struct packet_sock *po,
- 			 * opening a block also thaws the queue.
- 			 * Thawing is a side effect.
- 			 */
--			prb_open_block(pkc, pbd);
-+			prb_open_block(pkc, pbd, po);
- 		}
- 	}
- 
-@@ -1938,6 +1983,8 @@ static int packet_rcv_spkt(struct sk_buff *skb, struct net_device *dev,
- 	/* drop conntrack reference */
- 	nf_reset_ct(skb);
- 
-+	swtstamp_resolve(skb, sk);
-+
- 	spkt = &PACKET_SKB_CB(skb)->sa.pkt;
- 
- 	if (dev_has_header(dev))
-@@ -2251,6 +2298,8 @@ static int packet_rcv(struct sk_buff *skb, struct net_device *dev,
- 	/* drop conntrack reference */
- 	nf_reset_ct(skb);
- 
-+	swtstamp_resolve(skb, sk);
-+
- 	spin_lock(&sk->sk_receive_queue.lock);
- 	po->stats.stats1.tp_packets++;
- 	sock_skb_set_dropcount(sk, skb);
-@@ -2295,6 +2344,7 @@ static int tpacket_rcv(struct sk_buff *skb, struct net_device *dev,
- 	__u32 ts_status;
- 	unsigned int slot_id = 0;
- 	int vnet_hdr_sz = 0;
-+	bool bind_clockid;
- 
- 	/* struct tpacket{2,3}_hdr is aligned to a multiple of TPACKET_ALIGNMENT.
- 	 * We may add members to them until current aligned size without forcing
-@@ -2308,6 +2358,7 @@ static int tpacket_rcv(struct sk_buff *skb, struct net_device *dev,
- 
- 	sk = pt->af_packet_priv;
- 	po = pkt_sk(sk);
-+	bind_clockid = READ_ONCE(sk->sk_tsflags) & SOF_TIMESTAMPING_BIND_CLOCKID;
- 
- 	if (!net_eq(dev_net(dev), sock_net(sk)))
- 		goto drop;
-@@ -2365,7 +2416,7 @@ static int tpacket_rcv(struct sk_buff *skb, struct net_device *dev,
- 		if (macoff + snaplen > po->rx_ring.frame_size) {
- 			if (READ_ONCE(po->copy_thresh) &&
- 			    atomic_read(&sk->sk_rmem_alloc) < sk->sk_rcvbuf) {
--				if (skb_shared(skb)) {
-+				if (skb_shared(skb) || bind_clockid) {
- 					copy_skb = skb_clone(skb, GFP_ATOMIC);
- 				} else {
- 					copy_skb = skb_get(skb);
-@@ -2375,6 +2426,8 @@ static int tpacket_rcv(struct sk_buff *skb, struct net_device *dev,
- 					memset(&PACKET_SKB_CB(copy_skb)->sa.ll, 0,
- 					       sizeof(PACKET_SKB_CB(copy_skb)->sa.ll));
- 					skb_set_owner_r(copy_skb, sk);
-+					if (bind_clockid)
-+						_swtstamp_resolve(copy_skb, sk);
- 				}
- 			}
- 			snaplen = po->rx_ring.frame_size - macoff;
-@@ -2443,11 +2496,16 @@ static int tpacket_rcv(struct sk_buff *skb, struct net_device *dev,
- 	/* Always timestamp; prefer an existing software timestamp taken
- 	 * closer to the time of capture.
- 	 */
--	ts_status = tpacket_get_timestamp(skb, &ts,
--					  READ_ONCE(po->tp_tstamp) |
--					  SOF_TIMESTAMPING_SOFTWARE);
--	if (!ts_status)
--		ktime_get_real_ts64(&ts);
-+	if (bind_clockid) {
-+		ts_status = tpacket_get_bound_timestamp(skb, sk, &ts,
-+							READ_ONCE(po->tp_tstamp));
-+	} else {
-+		ts_status = tpacket_get_timestamp(skb, &ts,
-+						  READ_ONCE(po->tp_tstamp) |
-+						  SOF_TIMESTAMPING_SOFTWARE);
-+		if (!ts_status)
-+			ktime_get_real_ts64(&ts);
-+	}
- 
- 	status |= ts_status;
- 
-
--- 
-2.34.1
-
+[1] https://lava.infra.foundries.io/scheduler/job/749763#L24303
+[2] https://lava.infra.foundries.io/scheduler/job/750723#L2885
