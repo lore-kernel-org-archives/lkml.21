@@ -1,98 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798194530;
-	b=V7V0kxa1YjQAWMLfWbz+mIiCb8FwYSZ0vhy7f2F98gASVCvC7lpKznUc5aiYHXbradpr
-	 S86d6R30fCibCLBhYzIJbfY2FynpGX9gVdV5/OWz0JsZLP3V307nfP08hM3bjwW/con1+
-	 IrNRZyQvyYDWERC4l4fl6XFlIqSzBQfutwKQojHhZIq0LPoIEhjw3/f22twmUs4iCeghB
-	 gGNSkfBR02IqivSgBwKCpVLUG3hJDA4j62dTiNtdBk/zMMO5vdeNClTJKUqBMIi4btECP
-	 MBf6zOiEqBPIJrfU+V0xsZl6hGD1QOYpAWcqsKZeCfUyrUzD1mlrbsNc6k1IzYAm2Ug==
+	t=1798194534;
+	b=jk6X6DFmJwK+WT2qcEsiZ5l+GITlg4Da9NoChCIyrqeHMOhLTAU4XiVcvbcvlhLT81bg
+	 6Qgzi07uQK3z/PMhWXGudJ6AclbrjNI1Mqh9qkFyZlaXduxlFqtOV36M/F6q8brN+Sc/L
+	 VfrKuBehYcAMVDxBt9W/qzFAZ+UGH4q2t4G7X/W3OTXWYweUsEUlBEWHHM+V8HZgr6QKi
+	 oqLDhN48gDTDaKIW4ZdCGyAcuH2Lv6mq4SQRWVENXdjCm2rLuVyB4f4dfl6Yy/ylFs9dI
+	 tZYAP5v+G8dNtkbtGRJKFCBIrlvmh7MP8+hbgKnQvf/T9GgUzuPgwEYfvm4V7VQambA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798194530;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798194534;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
 	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=Znp3wKRp8E6fw91fqn3tLR2o5a6+4mpNP+6RwHxc9kE=;
-	b=Gsbqj0Caxlx/M5yAIGO+pw8Bcp3HDYOnep8tz0iOgUgQwQwhTRPdZ9pVlR9L9isEyRUr
-	 0MYSgNh5kSxOQ/f75JXm9WSGhJqyAUAGIDUjUeKazTYjokqx0ktdHSnSA8AvNS5TBTDW/
-	 yV0VolAZUD3GdRfG16qPrMv4I3IClU1PwUFC5hkWRtP6b9XHtP+5PfGuV15e2PAs3owKW
-	 k1P1TrQOEz8wLtqQKmU9M782PTJkj3xuYDJban7MvGKaGbFSuDTgwC44H0wxUeFx7r6VM
-	 4QJ5sBqVYmc4JrWrpAspf8lhyS+Ym7AEBVRTjBH1AKLe7MepWRKfgUWVc6xul5m2IkQ==
+	bh=TgBUMW0A5vgSi/vNziJzG58w8ioOvV1X0eyvS40TGJI=;
+	b=R8l5UTQjT9I4zchdaRmdOX4FcRKnfxUKipO1QAFoiuZbzFADE2JNOazcDTpJX+Ufc2Ff
+	 gdJOvmRFZwU1rfbaFabr7qk5M/kt0ElkVEHI+YbKvZc26oRXssCKJEYUE2b+yX9dIerwP
+	 Qy2TVX294pqC0eBBsZBr0mrGF10GYLZtD0EsI+rHwGclp7gO3jrbppuuVUW6EuD5UN5oN
+	 aFUW8kef04xAeuXZb1rz3/g6BBy1DHcB46DkThswvXZIjgHEi5ztdOqsPA2hobInlKtmM
+	 3tl8eTrl7tsPgXfrKBaNLSqb4zFgHufyMTRsT9L+sykqj2eyxP+K62j9lreoEwrz9Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=AXZtekaM;
-	arc=none smtp.remote-ip=209.85.214.225
-Received: from mail-pl1-f225.google.com (mail-pl1-f225.google.com [209.85.214.225])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=amoVExJF;
+	arc=none smtp.remote-ip=74.125.224.97
+Received: from mail-yx1-f97.google.com (mail-yx1-f97.google.com [74.125.224.97])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C005606A320
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 10:28:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C005606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74BA3606A321
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 10:28:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74BA3606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=AXZtekaM
-Received: by mail-pl1-f225.google.com with SMTP id d9443c01a7336-2f721f49a7eso19658935ad.1
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 02:28:48 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=amoVExJF
+Received: by mail-yx1-f97.google.com with SMTP id 956f58d0204a3-6820cdfc952so3160989d50.0
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 02:28:54 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798194528; x=1798799328;
+        d=1e100.net; s=20260707; t=1798194533; x=1798799333;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Znp3wKRp8E6fw91fqn3tLR2o5a6+4mpNP+6RwHxc9kE=;
-        b=Sez920YHZvQYmQAIRNUGw5jlXPzk6Oawfm1hnaew7cn6kT6ffv6XhSI4B9Y3po6fED
-         Yi1BATqActz/hYR/sOM84qqodiUrvFk3wFE9cVCoNAFMQ+5IAbDAgYsZOjIuOdOXVmed
-         patOp4nGhSmz+yR65XmadgLOHAo+G/tB5bP2lc/r6mSMW3WV3BU7VJiI18YXGOPyyb5b
-         fQwJS/Ivr/yJJdHnXbOy2xwvsStOf9jPxBU3nBADI3dOL5txbqiWb96t1thVbD5GR8X1
-         Yp4t2iYNVYQq01zUbTIyFkHq2+Ap2W1jTXWqXRfQ+k6IHpLSNP4LDwnNkzMRvye/Cu2J
-         Wyqw==
-X-Forwarded-Encrypted: i=1; AL+hErGLqaiVM6yA3QRB6J7hb21V9ycGPptDPE2FrulDWTBuSEHCQ+T3H3ZA/ylgr8SHByy2BN5ePxXROSOsj8g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEdm3gf3cc0ioxgd4r20ehkv72GGY8NYlKcosvDnhBsCMHQFmlr
-	cj3jzM/4iol7n9oCagN3qRg13paCY53i3JzG/zUHQgxEn8OBO7drQ5xfO4AEisc+WFmnSu2eIp8
-	bFrnD/+aWKgPuOR01BHvqfCk0pKb5tx5aq8dmn9rJyd5g0g+YkUYA/uge4xok3gN8QoPrW2Jti0
-	0Tv+t4pM2jnlBXyjbjJ1v7KCuWVIptNx7e4eOd+VMa2Me85GtlNWX084zTKjlENW07AdxOLQiPF
-	AVf1PfIbQAU8xhA+g==
-X-Gm-Gg: AZFdTZdaWx/ewauCto4oy5RLh9g2nZJ2N7ThDkhmZFVs80la32nlrnnyu5kYWX8wJMb
-	/fY7IKxvJS7vIoFf0s0UbXSO6iDVasmg0ehp9Wsmns620OBq5izi/7Z1cBvywPAo0r7AxsqCwrs
-	avDrHbQoHJ5dwzURJi3yAdsYRgLEolaBkSXhxp5u5QIU5HDfaVy06RJHfdZq//sEjuMx6/sgn9i
-	RYpMLouHuCnGfKY/8pIWhhlkfu0AY+2UWDXDds8cEFc4Vr4vqDIEvhE/go2E7hBqQEtG3MGoqKv
-	9R0ftXIJrlRiuihOInwuPgWzNGbjznOCYzuI9HJqsZdvfBHTlCw+zireYMwzAPtYiXza2oQiY8z
-	6hLqBbKmkUXgnWDVccZ7mSZiZHRTx3X2GFjnLKajdCZ5nfEXJyAICX+qfDETiI0a1HRUEz9Vuzu
-	PqeeYQJBSCIwqnypORCNcwp7wDtEG6N7wfEfFYEpjyOA==
-X-Received: by 2002:a17:902:ce90:b0:2f7:22e3:cdf6 with SMTP id d9443c01a7336-2f772395bd7mr98633775ad.35.1798194528263;
-        Fri, 25 Dec 2026 02:28:48 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-0.dlp.protect.broadcom.com. [144.49.247.0])
-        by smtp-relay.gmail.com with ESMTPS id d2e1a72fcca58-8f2462987b9sm526789b3a.13.2026.12.25.02.28.47
+        bh=TgBUMW0A5vgSi/vNziJzG58w8ioOvV1X0eyvS40TGJI=;
+        b=L/Hch2ocotwBRkBPIzL8ewRQMtXkc30/ieM3AwvI4MbtDUEhul1Jx/HLGrS+MFjtL9
+         MYU+iIvz83qRkpREyjH0w+IPmtcZ32Br3EJ3EGJwX1xJPj2UxKCzsuDjUSeKUQmjBtHf
+         m2nggSavcAyvkgSw+U+6F0Y9majRIE820mDaoRO8yjMomr5srfQzLnoM3PgJfFJMOwqH
+         4XjA+kLglHdpxz0jSi60lf2YMU4fHOFlb1az1K52sK9MHikOA17SdQVugBAPthFLkaxj
+         iPtXK+pbiCwEFDIK5MVhENSo5g9vbgp9Zq/+D3fJax4b/IOz7AhQcP0YpsG0Pjd7vntM
+         WzUA==
+X-Forwarded-Encrypted: i=1; AL+hErHnc7TSfEuQ50Jn0+b1BylZ052isGqxvMh1cBJcboVqztsJo/seFDEgRGWVXUc5VadcK6/6fcqLe9F0Vkc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHFBPg2mNqpC1jou7v9yk1w9JP7he6z25rJqIBsSsPZoUCFipuP
+	txPB91Hchqj6La4l+aKDIzNashoVDd3PXws7ltXPrgLuI50ZnE7p8lA2pcvdWX+gS5Kxe0V7Lra
+	xFxcoGLASOu23L+Wl4hbP/5NFwvh+2p9b1/IYc5k53W/H470/a9AUK7/Ktqo8Ae9ACCuF0W0SuH
+	kWbKGCpvl9159Xp3WWDhnHNUa/J3clsGDkL1f6O7FpBB+INRGOBtMKUE4aa4b8xi3soOGnZL0uj
+	0QhLNEszaqZTf07vQ==
+X-Gm-Gg: AZFdTZc8MS5spC0dDA0R3VbucRTjZkfZM0Muww/3eFPtqLalUZNArdafRQQhdoURfG9
+	+4kjKvGmCsZFBePwiGaFxwIV5sx+wVZdtkDG3TgxhPNc42LB1OS1fDrtH9ypyLIbyqL7CWCGH4a
+	a8mekVLslLRkkqBf+RmGGpLrjEWcfx6JMCN5Xsvuju3uKRQMEgG4e8uW7ktc59JLAnZFK7F7ZjL
+	BTF7kacxn+jyg4Ex0PiTHBZ/EsCEXgbdQeQFodkJz5qR8QVfoVci/s4BqFeWD2WhtoXzutPqRA+
+	yeBp9YncI2dQcYpPGATfo9hLz58e+UyrhKX0KpTGRTS76YhQJMnNQNRp7ZHV8GGfwwRc3ekiqSy
+	eQzN5dm7SYoW+V01geOEASSrAxWlYQckeceBNy59kZ+2T1TqBiWNBoDlCRYvOdeZufSbkdn/Qjs
+	66verUGrs8K3S68vKsu+WNAfd6iRC7HxSEFWgKCM0xnznTYq0=
+X-Received: by 2002:a05:690e:134e:b0:67d:c29e:9446 with SMTP id 956f58d0204a3-6820eb5d7cbmr3809788d50.47.1798194533433;
+        Fri, 25 Dec 2026 02:28:53 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-122.dlp.protect.broadcom.com. [144.49.247.122])
+        by smtp-relay.gmail.com with ESMTPS id 956f58d0204a3-681d94a5523sm631067d50.13.2026.12.25.02.28.53
         for <linux-kernel@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Fri, 25 Dec 2026 02:28:48 -0800 (PST)
+        Fri, 25 Dec 2026 02:28:53 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1c68ac7feddso8810143c88.0
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 02:28:47 -0800 (PST)
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38aac41160eso8282915eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 02:28:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1798194527; x=1798799327; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1798194532; x=1798799332; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Znp3wKRp8E6fw91fqn3tLR2o5a6+4mpNP+6RwHxc9kE=;
-        b=AXZtekaMCZ8MKgbKBgv7pjTLmGYa+eSk8p6fjwz90xA93YWXfLRCWDF/zorXy1zDro
-         qUzPKQCx1HeplXKl44SABB8++4EJGOXP+oZGqtZUj/xO+rvImanw7Q7u0XvST341rIjj
-         7YjtupJJ55HTLUdZpHHcLPb4R4rL1EKzrFqHc=
-X-Forwarded-Encrypted: i=1; AL+hErGPE2p8hPGGa2ajv5PM1wg0Qb/VArJZGoFDJgNILx/qbl86msEjH2wPp9AgRSKpE18fuF4sqdvs7zCwncQ=@vger.kernel.org
-X-Received: by 2002:a05:7300:5403:b0:38a:d4f1:80a1 with SMTP id 5a478bee46e88-38b148088c5mr17007642eec.3.1798194526674;
-        Fri, 25 Dec 2026 02:28:46 -0800 (PST)
-X-Received: by 2002:a05:7300:5403:b0:38a:d4f1:80a1 with SMTP id 5a478bee46e88-38b148088c5mr17007602eec.3.1798194526061;
-        Fri, 25 Dec 2026 02:28:46 -0800 (PST)
+        bh=TgBUMW0A5vgSi/vNziJzG58w8ioOvV1X0eyvS40TGJI=;
+        b=amoVExJF7FWI5ftUuAlWDQV0voiHo3k+SZAbvn9CrPuvJ+1xmo/4mWFm1qQJUIF4fr
+         DDFZXgCLCTBApvuxiC5fCIxbQeIdSfyDNx+FRRYA8mo5Y35du9UmgCqOGllkLYlW6wik
+         93rhl0m1eY2R/cJiZlmuzlzzsnUsGF/EFTPBM=
+X-Forwarded-Encrypted: i=1; AL+hErFbiIr+D+oUfZQSjPZQXJokx/sPqSK58hb3c6krxldjopPOrrd8icpJO4lDwgp16NCIumd2EjA/XBsFFpI=@vger.kernel.org
+X-Received: by 2002:a05:7301:4195:b0:38a:5951:97b7 with SMTP id 5a478bee46e88-38b148088d0mr18117228eec.2.1798194532146;
+        Fri, 25 Dec 2026 02:28:52 -0800 (PST)
+X-Received: by 2002:a05:7301:4195:b0:38a:5951:97b7 with SMTP id 5a478bee46e88-38b148088d0mr18117198eec.2.1798194531509;
+        Fri, 25 Dec 2026 02:28:51 -0800 (PST)
 Received: from H5-S1 ([192.19.203.250])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d153e04ddsm26233793eec.1.2026.12.25.02.28.40
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d153e04ddsm26233793eec.1.2026.12.25.02.28.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 02:28:45 -0800 (PST)
+        Fri, 25 Dec 2026 02:28:51 -0800 (PST)
 From: Vikas Gupta <vikas.gupta@broadcom.com>
 To: davem@davemloft.net,
 	edumazet@google.com,
@@ -108,11 +108,10 @@ Cc: netdev@vger.kernel.org,
 	rajashekar.hudumula@broadcom.com,
 	dharmender.garg@broadcom.com,
 	ajit.khaparde@broadcom.com,
-	Vikas Gupta <vikas.gupta@broadcom.com>,
-	Siva Reddy Kallam <siva.kallam@broadcom.com>
-Subject: [PATCH net 1/2] bnge: Set the RoCE netdev before adding the auxiliary device
-Date: Fri, 25 Dec 2026 15:58:29 +0530
-Message-ID: <20261225102830.1689017-2-vikas.gupta@broadcom.com>
+	Vikas Gupta <vikas.gupta@broadcom.com>
+Subject: [PATCH net 2/2] bnge: detach RoCE auxiliary state before releasing it
+Date: Fri, 25 Dec 2026 15:58:30 +0530
+Message-ID: <20261225102830.1689017-3-vikas.gupta@broadcom.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20261225102830.1689017-1-vikas.gupta@broadcom.com>
 References: <20261225102830.1689017-1-vikas.gupta@broadcom.com>
@@ -128,49 +127,99 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-bnge_rdma_aux_device_add() stored the netdev in auxr_dev->net only after
-auxiliary_device_add() returned. If bng_re is already loaded, adding the
-device probes it at once, and bng_re_dev_add() reads auxr_dev->net while
-bnge may still be writing it: a data race that can leave the RoCE device
-without a netdev.
+From: Dharmender Garg <dharmender.garg@broadcom.com>
 
-bnge_netdev_alloc() has already created the netdev at this point, so
-store it before the auxiliary device is added.
+The auxiliary device release callback can run after the Ethernet device
+has freed its private state. A delayed release can then write through
+the obsolete bnge_dev pointer. The probe error paths can also leave
+pointers to an auxiliary device that has already been put.
+
+Clear the Ethernet driver's auxiliary pointers before dropping the
+device reference. Route the auxiliary init and add failure paths
+through the same helper and leave the release callback to free only
+the auxiliary allocations.
+
+The netdev is already registered when the add fails and open reads the
+auxiliary device under its ops lock, so clear the pointers under the
+same lock.
 
 This issue was found during Sashiko review.
 
 The fix has been tested on the Thor Ultra platform.
 
 Fixes: 8ac050ec3b1c ("bng_en: Add RoCE aux device support")
-Signed-off-by: Vikas Gupta <vikas.gupta@broadcom.com>
-Reviewed-by: Siva Reddy Kallam <siva.kallam@broadcom.com>
-Reviewed-by: Dharmender Garg <dharmender.garg@broadcom.com>
+Signed-off-by: Dharmender Garg <dharmender.garg@broadcom.com>
+Reviewed-by: Vikas Gupta <vikas.gupta@broadcom.com>
 ---
- drivers/net/ethernet/broadcom/bnge/bnge_auxr.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../net/ethernet/broadcom/bnge/bnge_auxr.c    | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_auxr.c b/drivers/net/ethernet/broadcom/bnge/bnge_auxr.c
-index d1cc2e8b6e9b..135ecde9b4f4 100644
+index 135ecde9b4f4..04a1376e7503 100644
 --- a/drivers/net/ethernet/broadcom/bnge/bnge_auxr.c
 +++ b/drivers/net/ethernet/broadcom/bnge/bnge_auxr.c
-@@ -192,6 +192,9 @@ void bnge_rdma_aux_device_add(struct bnge_dev *bd)
- 	if (!bd->auxr_dev)
- 		return;
+@@ -8,6 +8,7 @@
+ #include <linux/interrupt.h>
+ #include <linux/pci.h>
+ #include <linux/netdevice.h>
++#include <net/netdev_lock.h>
+ #include <linux/rtnetlink.h>
+ #include <linux/bitops.h>
+ #include <linux/irq.h>
+@@ -134,6 +135,12 @@ void bnge_rdma_aux_device_uninit(struct bnge_dev *bd)
  
-+	/* The RDMA driver can probe as soon as the device is added */
-+	bd->auxr_dev->net = bd->netdev;
-+
- 	aux_dev = &bd->aux_priv->aux_dev;
+ 	aux_priv = bd->aux_priv;
+ 	adev = &aux_priv->aux_dev;
++	/* The release callback may run later, e.g. with
++	 * CONFIG_DEBUG_KOBJECT_RELEASE. Forget the device now so that probe
++	 * does not add it or put it a second time.
++	 */
++	bd->aux_priv = NULL;
++	bd->auxr_dev = NULL;
+ 	auxiliary_device_uninit(adev);
+ }
+ 
+@@ -142,16 +149,13 @@ static void bnge_aux_dev_release(struct device *dev)
+ 	struct bnge_auxr_priv *aux_priv =
+ 			container_of(dev, struct bnge_auxr_priv, aux_dev.dev);
+ 	struct bnge_auxr_dev *auxr_dev = aux_priv->auxr_dev;
+-	struct bnge_dev *bd = pci_get_drvdata(to_pci_dev(dev->parent));
+ 
+ 	ida_free(&bnge_aux_dev_ids, aux_priv->id);
+ 	if (auxr_dev) {
+ 		kfree(auxr_dev->auxr_info);
+ 		kfree(auxr_dev);
+ 	}
+-	bd->auxr_dev = NULL;
+ 	kfree(aux_priv);
+-	bd->aux_priv = NULL;
+ }
+ 
+ void bnge_rdma_aux_device_del(struct bnge_dev *bd)
+@@ -199,8 +203,13 @@ void bnge_rdma_aux_device_add(struct bnge_dev *bd)
  	rc = auxiliary_device_add(aux_dev);
  	if (rc) {
-@@ -201,7 +204,6 @@ void bnge_rdma_aux_device_add(struct bnge_dev *bd)
+ 		dev_warn(bd->dev, "Failed to add auxiliary device for ROCE\n");
+-		auxiliary_device_uninit(aux_dev);
++		/* The netdev is already registered: open reads the auxiliary
++		 * device under its ops lock, so forget it under the same lock.
++		 */
++		netdev_lock_ops(bd->netdev);
++		bnge_rdma_aux_device_uninit(bd);
+ 		bd->flags &= ~BNGE_EN_ROCE;
++		netdev_unlock_ops(bd->netdev);
  		return;
  	}
  
--	bd->auxr_dev->net = bd->netdev;
- }
+@@ -259,7 +268,7 @@ void bnge_rdma_aux_device_init(struct bnge_dev *bd)
+ 	return;
  
- void bnge_rdma_aux_device_init(struct bnge_dev *bd)
+ aux_dev_uninit:
+-	auxiliary_device_uninit(aux_dev);
++	bnge_rdma_aux_device_uninit(bd);
+ exit:
+ 	bd->flags &= ~BNGE_EN_ROCE;
+ }
 -- 
 2.52.0
 
