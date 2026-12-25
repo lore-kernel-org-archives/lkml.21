@@ -1,99 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798167453;
-	b=HqbRB3SO339EPxYjcYEx8tijlRcAPpN6C3J3KKfZu7bNRwn4K5FJTMjA+6YIvTeLR85p
-	 AuO85cDd055BX5kagZOb8FdcV6zrzGd7Il00P6CFhOBLZptFMct5IMe4fc2bGmU3gYJr2
-	 sWCwNGO2qUw7ZIMa9OmHMAB3mne3UG2yO8kkV9ZTJEoInpuuGJxmQenQF5kZOBqLFR45Q
-	 cdq2iJ446BWyePrnSzFog/9Nkst+yZZK329dJfLy+bAp6QX/ukALJnJOPDSuwEAjoU8lJ
-	 2U74iu20sbiHWdT20fBkmxTewfW30Z4mVfxhxCuGM9t8MSM2VA0RiMNGlTFj0Lt8kAw==
+	t=1798167632;
+	b=HSeTTsih+j4Peo6ej28VHyn9VJQp5OJdJT24X6i6MZQw3R91H6kvd2DTCuQ2If1AzZAT
+	 b1nqhLaZz457rT7zOOuRGZiLKjaLq3LfMmeISwRYyPyAd7kMwk/r3UkYcfuyVqYJ88wTJ
+	 Z/joMywwwTSBF1ehVpIawkXYdX3ViGnEwUymwjkpmre4bcojTXRXxr/EhraZ3xfeV1FFE
+	 vwA3dSvLT6sIYscKAmi0za+KLRFQLCcD1x/vjBBDIO7a/S0smK6DXcts1BZFt3NTLY48g
+	 wT3pXTfbDQ6XdZAf815h6xsCIkjuzGx1ZrxmmxCRdtDjPHQW8igPtDt62VPQCSGBuuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798167453;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=GjXKriF3oD7ueI0tdnQ2tIzySD2uOdTsU2O5yUQ1ktM=;
-	b=K/9vaZ6UtKj/MOc9Ryk0NaQiwIAo2r/TY0ZxSGW6Ydie4d03rpKbvVrihwAM4z+9m0zc
-	 LyznhoajdY8d29mVBQljbWZHJErU2uSM57kEn/1IQ0zAB/e8za2HX+tUXlSYE9ciux8/X
-	 BTbx1udPmpC+10ShTLH1yHt/QtZpdfmnT4VeJ00Ff709cRk8WzdHjbOKMuTIgn7DDm346
-	 eHmV2l6pN5AL88zoSkYKNAnbzvNy4Q4WZ3Ru6ou1ZnKuVIJYOXt6KppBnHvTsqzNQbVTv
-	 fPFsZlAiVc8xAka/IsWpyOjjAr/W03LxskjkiGK1n23zlX+SDkQzh3fZnqPXcy1kPAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798167632;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=aLcazdkOJ6p06hKaQiz6kwJDLZOQVrKpvaY43ejV48U=;
+	b=rBNrMvVE7sITe7heG2itt2j2KJ6CvkyL/4wg7o+prAlRhy7vTIBTtOR4v3XYV59WUzsY
+	 oQ5vzaN2ByVB1KcQn6T+wuGQaXBU+E1a4glJ0j9Yr94jK6/lCg6RGtAa8EN2kdFCLbuZA
+	 imVO+UzW9O4MyKH+hzzidzx9k0HuOGbD7cSabaa2e9dx9wamLaHU0q3cwn5sVLlm4QzDD
+	 p82037mrZJKROgbvuLSkMB57/aynmq/7mNYqjggRfD9w8yqDUyXbtrm7J3lIZ6l+Faj9f
+	 Qm1Dd20lOM6oS5ada9mRH3ShZKxXJeBi5Y0XrUQ+TSE28afWOkSQu0K/4L7D1YZKdrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K6bzEL6F;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hxh/1Qaj";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C888606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 02:57:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C888606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D78EB606A324;
+	Fri, 25 Dec 2026 03:00:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K6bzEL6F
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-15ea896ddc8so3912241c88.0
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 18:57:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798167452; x=1798772252; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GjXKriF3oD7ueI0tdnQ2tIzySD2uOdTsU2O5yUQ1ktM=;
-        b=K6bzEL6FTdcvKs/L45ybcnLLQeaTMv3fRqMQIovhof29a4K1W0r9pTgMBfJIBxur2N
-         GLpbsMom1spBWfTNvkBjQOKF03Rj4NQgjj91CJK/v05gF9XBPl4EnFcQkx6vBVXoHAi4
-         wpcqaBCEgiX3L8PCxW+SZFAORRYkUKPYQlaRTws+yxgQ2w1ALMDAc2UbYnDyxjTjdFXb
-         KWsB/TaVqauat//bp1PISnTc3/prIMhIXuak9us1KIBfeYzazQcvgWdKBJCWklYrYZUA
-         CVfD3F/YhDzysxW58vblerqyLDwhU9kGPdGc0UtBthm8W65o7YVLJdIw7vu+t608D8C2
-         DAUw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798167452; x=1798772252;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GjXKriF3oD7ueI0tdnQ2tIzySD2uOdTsU2O5yUQ1ktM=;
-        b=EpToBMxaX6b6y0yKY6/lxYsmCZdb4RUcNAaLhtw1qSJJXT++3fUOhdRgWuT23KXvtk
-         4vCx16tFIzW7IVSxbeOzBEYBR+98HyGnSbtJhnC2Cj9gWC7f27BKTEmoFDreKQzd0nFQ
-         YT4SsdGSvvdYOh5s3+DpHqC3/fUfI7v06rZZSpP88EI27oo54mtop6FNqm8pj4hsqrz2
-         bhyle84nlVdLZF6NpZznoOb4YcHhtT2NUM3xtbXSoVsPETRZKNfI7QNR1IE04yg/rAmG
-         Ai9n81fUPlHDrtNIrFO8Phspdc9tdMc6u2pAOoew4eIJg93avLn0rAAMh5KomgjL3jfE
-         cVTA==
-X-Forwarded-Encrypted: i=1; AL+hErHsPfmQ+9bFG8Qk2F26FkVzR33vMkNRnq4MNGTuy069vSiHIcWTzrNck3o3rtYhlNvaFR59Z8a777hA0OU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHKe3/CZ/7QnQHylWUGKk9m5hWa4IOdXYgQvlKiwXRZ6/V41pPv
-	q6M70hU55n4ro7wsYXhoN7WGQ8gtsAejpk+VCf82Jyfqz5R1kdxqNF1occ5vsA==
-X-Gm-Gg: AZFdTZe9tTzwe+8UCCrwxO22KLg0YE848MWf4ULzVD+l1qEIsXiVKn23on2AatESD38
-	sCF1zecXdEUiHtNo0PdjdqtkCnu/b8rpMtDpNvmkQtW9T7vYVqh5eCZz+bp4n06gKOrqzQllALJ
-	zRGmqGU2H8d6aMTgxdPdyLpx9XZh06Hpek4dBdRY995jNruo/Gfc9WjXHBiD75tw+/Pa5zLjsFL
-	bmP5xAx1gVgGCO880/V3Jh4CbEkTfLKoYS6ZALNZdbqsnAsffDpwsAKGNlBYvNT/CWswU/JGoUp
-	Woj93Yl+pP77x3sAiJrB5xMKnYktd+/xCcPJT6EfHBnMtOcF4uaITkKYE8/5hMdMV5FmYZJPJlo
-	gGG4J+Pyz4d0BA44+ITH/heBxrIzjWFET1n7wz168t3SyceDUqpBkVZ6udnr7SRxVUHUvQBpTpu
-	qpVxQPYPCTxSSkiiYVa5F9b5v5wmcWpC4RuLQxrdKTQ+z6zPKbeG9XtmZODr/dMjm1tiyl9g6CN
-	HMyUvfDlBH3eQ2xy+msRFtk55DWSEa1C02gL1o7KlkIq29DbGWgdcT6oXb6HdRngWpCF/tfV0+A
-	LcHQZK0/nkhflN4Q00W4YLqCgVw7WMOHv13q/dU/d6V1lI57zZTvrBngNS2duiqaBlFwzW8srpW
-	+
-X-Received: by 2002:a05:7022:b1a2:20b0:1c9:88ba:1d3f with SMTP id a92af1059eb24-1c9b7db111cmr9584860c88.22.1798167451580;
-        Thu, 24 Dec 2026 18:57:31 -0800 (PST)
-Received: from yyh-VMware20-1.. ([45.32.131.238])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm54476517c88.7.2026.12.24.18.57.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 18:57:31 -0800 (PST)
-From: Yanghan Ye <yyh94306@gmail.com>
-To: Lorenzo Bianconi <lorenzo@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Yanghan Ye <yyh94306@gmail.com>
-Subject: [PATCH net] net: airoha: ppe: track PPE flow slot ownership
-Date: Thu, 24 Dec 2026 18:57:25 -0800
-Message-ID: <20261225025725.103374-1-yyh94306@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hxh/1Qaj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19DA51F000D9;
+	Fri, 25 Dec 2026 03:00:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798167632;
+	bh=aLcazdkOJ6p06hKaQiz6kwJDLZOQVrKpvaY43ejV48U=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=hxh/1Qaj0TcQxevaFJ9iTSkVVKslPEyj1TVL8QuabPpub5ElDvmpY8N856rfhfDWy
+	 UZZckugvKOvClI5Ju1NqqLOi9VyHsNznxutLeGySSMnQcW4HOk/IxnQnkFkgiYvLdR
+	 aatxp7viEr2dy9kBVmiDSY+KP4dk5/nBzSpCxjluQZMgQkX02dc5ZSvCc0+bBJavgk
+	 Nd4L2q8hlp68DQk29CruEoSMcwl51XhqMja9LxcRd17CvAxL+c17E5YtBRn7desmnX
+	 dZksvrjUlWDu11Gs2jhAe31h85GU/Dxlm2QCu4f0qFlF82C8Kk79k+NYpcfjsCGrlt
+	 vm2/Dcgj5VjLg==
+Subject: Re: [PATCH net v2 4/4] rxrpc: Fix release of the ID of a client conn
+ displaced from its bundle
+From: netdev-bot+sashiko@kernel.org
+To: ihopenre@gmail.com
+Cc: netdev@vger.kernel.org, linux-afs@lists.infradead.org, dhowells@redhat.com,
+ marc.dionne@auristor.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Fri, 25 Dec 2026 03:00:31 +0000
+Message-ID: <179816763167.179043.7381692104225193871@kernel.org>
+In-Reply-To: <20261222115807.289718-5-ihopenre@gmail.com>
+References: <20261222115807.289718-5-ihopenre@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,476 +64,215 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-When a hardware PPE entry ages out and transitions out of BIND, a new L3
-flow or L2 subflow can reuse the same hardware slot while the previous
-software flow entry still caches that slot index in e->hash.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-This causes three bugs:
-1. When the stale software entry is torn down,
-   airoha_ppe_foe_remove_flow() unconditionally invalidates e->hash and
-   clobbers the active flow that reused the slot.
-2. In airoha_ppe_foe_flow_l2_entry_update(), a stale FLOW_TYPE_L2_SUBFLOW
-   (whose software e->data is zeroed and cannot be verified with
-   airoha_ppe_foe_compare_entry()) reads the replacement flow's BIND
-   state and fresh timestamp, keeping the dead subflow alive.
-3. In airoha_ppe_flow_update_stats() (called from both
-   airoha_ppe_flow_offload_stats() and airoha_ppe_flow_offload_destroy()),
-   e->hash is read without ppe_lock and without verifying ownership (or
-   FLOW_TYPE_L4), so concurrent slot reassignment can attribute a
-   replacement flow's counters or read an invalidated sentinel.
+Critical: 0 · High: 0 (2) · Medium: 1 · Low: 1
 
-In addition, airoha_ppe_foe_commit_entry() mutates hwe before checking
-whether eth->npu is still present, and its callers ignore commit errors.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Track the active software owner of each hardware PPE slot in
-ppe->foe_owner[] under ppe_lock:
-- Check eth->npu before mutating hwe for non-INVALID commits in
-  airoha_ppe_foe_commit_entry() (while still allowing INVALID teardown
-  writes when eth->npu is absent), and report whether hardware flow
-  stats were reset.
-- In airoha_ppe_foe_insert_entry(), check slot ownership and the
-  subflow's own hardware slot state before retiring a stale subflow
-  (clearing ppe->foe_owner[] before resetting e->hash so removal never
-  leaves a dangling owner pointer), preserve upstream oldest-match L4
-  rule selection and commit the selected entry once. When moving an L4
-  entry to a new hash, invalidate any still-BIND old slot first and
-  abort on failure so the old slot remains tracked for teardown.
-- Claim ownership whenever a hardware commit was actually issued (i.e.
-  err != -ENODEV, including an SRAM ACK timeout whose write may still
-  complete late), detaching any displaced prior owner, starting
-  e->stats at zero when hardware counters were reset (avoiding lost
-  early packets or post-reset underflow) or snapshotting the current
-  counter baseline when they were not reset, and freeing a subflow
-  entry on -ENODEV.
-- Invalidate hardware state in airoha_ppe_foe_remove_flow() only when
-  the entry still owns ppe->foe_owner[e->hash] (always clearing the
-  pointer before the caller frees e).
-- Verify ownership under ppe_lock in airoha_ppe_foe_flow_l2_entry_update()
-  and airoha_ppe_foe_flow_entry_update(), collecting the final L4
-  counter delta for a matching tuple before detaching aged-out non-BIND
-  entries without overwriting e->data.ib1 with UNBIND.
+- [Medium] rxrpc: unlocked IDR access and TOCTOU in
+  rxrpc_put_client_connection_id()
+- [Low] rxrpc: duplicate rxrpc_put_client_connection_id() in
+  rxrpc_unbundle_conn()
 
-The slot-reuse race was spotted by code inspection while auditing
-Airoha AN7581 PPE offload lifetimes; compile-tested against net with
-aarch64 GCC 15.3.0 -Werror and hardware-verified on an Airoha AN7581
-board (Gemtek XR1710G, Linux 6.18.68) with 61 bidirectional IPv4 NAT
-flowtable-offloaded flows (122 hardware BND PPE entries, 39k+ packets
-sustained plus 60-flow churn) binding, updating, and tearing down
-cleanly to 0 entries without kernel warnings.
+Pre-existing issues:
+- [High] Bundle active-count leak when a client conn is displaced from
+  its bundle slot.
+- [High] A displaced conn corrupts the bundle's avail_chans bitmap for
+  the slot it no longer owns.
 
-Fixes: 00a7678310fe ("net: airoha: Introduce flowtable offload support")
-Fixes: cd53f622611f ("net: airoha: Add L2 hw acceleration support")
-Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
----
- drivers/net/ethernet/airoha/airoha_eth.h |   1 +
- drivers/net/ethernet/airoha/airoha_ppe.c | 211 ++++++++++++++++++-----
- 2 files changed, 166 insertions(+), 46 deletions(-)
+--
 
-diff --git a/drivers/net/ethernet/airoha/airoha_eth.h b/drivers/net/ethernet/airoha/airoha_eth.h
-index d270729..5699b4d 100644
---- a/drivers/net/ethernet/airoha/airoha_eth.h
-+++ b/drivers/net/ethernet/airoha/airoha_eth.h
-@@ -637,6 +637,7 @@ struct airoha_ppe {
- 
- 	struct rhashtable l2_flows;
- 
-+	struct airoha_flow_table_entry **foe_owner;
- 	struct hlist_head *foe_flow;
- 	u16 *foe_check_time;
- 
-diff --git a/drivers/net/ethernet/airoha/airoha_ppe.c b/drivers/net/ethernet/airoha/airoha_ppe.c
-index e1f7a90..ee1550a 100644
---- a/drivers/net/ethernet/airoha/airoha_ppe.c
-+++ b/drivers/net/ethernet/airoha/airoha_ppe.c
-@@ -630,7 +630,7 @@ static void airoha_ppe_foe_flow_stats_reset(struct airoha_ppe *ppe,
- 		airoha_ppe_foe_flow_stat_entry_reset(ppe, npu, i);
- }
- 
--static void airoha_ppe_foe_flow_stats_update(struct airoha_ppe *ppe,
-+static bool airoha_ppe_foe_flow_stats_update(struct airoha_ppe *ppe,
- 					     struct airoha_npu *npu,
- 					     struct airoha_foe_entry *hwe,
- 					     u32 hash)
-@@ -642,13 +642,13 @@ static void airoha_ppe_foe_flow_stats_update(struct airoha_ppe *ppe,
- 
- 	ppe_num_stats_entries = airoha_ppe_get_total_num_stats_entries(ppe);
- 	if (ppe_num_stats_entries < 0)
--		return;
-+		return false;
- 
- 	if (airoha_ppe_foe_get_flow_stats_index(ppe, hash, &index))
--		return;
-+		return false;
- 
- 	if (index >= ppe_num_stats_entries)
--		return;
-+		return false;
- 
- 	if (type == PPE_PKT_TYPE_BRIDGE) {
- 		data = &hwe->bridge.data;
-@@ -666,7 +666,7 @@ static void airoha_ppe_foe_flow_stats_update(struct airoha_ppe *ppe,
- 
- 	pse_port = FIELD_GET(AIROHA_FOE_IB2_PSE_PORT, *ib2);
- 	if (pse_port == FE_PSE_PORT_CDM4)
--		return;
-+		return false;
- 
- 	airoha_ppe_foe_flow_stat_entry_reset(ppe, npu, index);
- 
-@@ -683,6 +683,8 @@ static void airoha_ppe_foe_flow_stats_update(struct airoha_ppe *ppe,
- 		  AIROHA_FOE_IB2_PSE_QOS);
- 	*ib2 |= FIELD_PREP(AIROHA_FOE_IB2_PSE_PORT, 6) |
- 		FIELD_PREP(AIROHA_FOE_IB2_NBQ, nbq);
-+
-+	return true;
- }
- 
- static struct airoha_foe_entry *
-@@ -769,32 +771,39 @@ static int airoha_ppe_foe_commit_sram_entry(struct airoha_ppe *ppe, u32 hash)
- 
- static int airoha_ppe_foe_commit_entry(struct airoha_ppe *ppe,
- 				       struct airoha_foe_entry *e,
--				       u32 hash, bool rx_wlan)
-+				       u32 hash, bool rx_wlan,
-+				       bool *stats_reset)
- {
- 	u32 sram_num_entries = airoha_ppe_get_total_sram_num_entries(ppe);
- 	struct airoha_foe_entry *hwe = ppe->foe + hash * sizeof(*hwe);
- 	u32 ts = airoha_ppe_get_timestamp(ppe);
- 	struct airoha_eth *eth = ppe->eth;
- 	struct airoha_npu *npu;
-+	bool invalid = FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, e->ib1) ==
-+		       AIROHA_FOE_STATE_INVALID;
-+	bool reset = false;
- 	int err = 0;
- 
--	memcpy(&hwe->d, &e->d, sizeof(*hwe) - sizeof(hwe->ib1));
--	wmb();
--
--	e->ib1 &= ~AIROHA_FOE_IB1_BIND_TIMESTAMP;
--	e->ib1 |= FIELD_PREP(AIROHA_FOE_IB1_BIND_TIMESTAMP, ts);
--	hwe->ib1 = e->ib1;
--
- 	rcu_read_lock();
- 
- 	npu = rcu_dereference(eth->npu);
--	if (!npu) {
-+	if (!npu && !invalid) {
- 		err = -ENODEV;
- 		goto unlock;
- 	}
- 
--	if (!rx_wlan)
--		airoha_ppe_foe_flow_stats_update(ppe, npu, hwe, hash);
-+	memcpy(&hwe->d, &e->d, sizeof(*hwe) - sizeof(hwe->ib1));
-+	/* Ensure entry payload is visible before publishing ib1. */
-+	wmb();
-+
-+	e->ib1 &= ~AIROHA_FOE_IB1_BIND_TIMESTAMP;
-+	e->ib1 |= FIELD_PREP(AIROHA_FOE_IB1_BIND_TIMESTAMP, ts);
-+	hwe->ib1 = e->ib1;
-+
-+	if (npu && !rx_wlan)
-+		reset = airoha_ppe_foe_flow_stats_update(ppe, npu, hwe, hash);
-+	if (stats_reset)
-+		*stats_reset = reset;
- 
- 	if (hash < sram_num_entries)
- 		err = airoha_ppe_foe_commit_sram_entry(ppe, hash);
-@@ -804,6 +813,61 @@ unlock:
- 	return err;
- }
- 
-+static int airoha_ppe_foe_invalidate_old_slot(struct airoha_ppe *ppe,
-+					      struct airoha_flow_table_entry *e,
-+					      u32 new_hash)
-+{
-+	struct airoha_foe_entry *old_hwe;
-+
-+	lockdep_assert_held(&ppe_lock);
-+
-+	if (e->hash == 0xffff || e->hash == new_hash ||
-+	    ppe->foe_owner[e->hash] != e)
-+		return 0;
-+
-+	old_hwe = airoha_ppe_foe_get_entry_locked(ppe, e->hash);
-+	if (!old_hwe)
-+		return -EIO;
-+
-+	if (FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, old_hwe->ib1) ==
-+	    AIROHA_FOE_STATE_BIND) {
-+		struct airoha_foe_entry invalid = *old_hwe;
-+		int err;
-+
-+		invalid.ib1 &= ~AIROHA_FOE_IB1_BIND_STATE;
-+		invalid.ib1 |= FIELD_PREP(AIROHA_FOE_IB1_BIND_STATE,
-+					  AIROHA_FOE_STATE_INVALID);
-+		err = airoha_ppe_foe_commit_entry(ppe, &invalid, e->hash,
-+						  true, NULL);
-+		if (err)
-+			return err;
-+	}
-+
-+	ppe->foe_owner[e->hash] = NULL;
-+	e->hash = 0xffff;
-+
-+	return 0;
-+}
-+
-+static void airoha_ppe_foe_set_owner(struct airoha_ppe *ppe,
-+				     struct airoha_flow_table_entry *e,
-+				     u32 hash, bool stats_reset)
-+{
-+	struct airoha_flow_table_entry *prev;
-+
-+	lockdep_assert_held(&ppe_lock);
-+
-+	prev = ppe->foe_owner[hash];
-+	if (prev && prev != e)
-+		prev->hash = 0xffff;
-+
-+	ppe->foe_owner[hash] = e;
-+	e->hash = hash;
-+	memset(&e->stats, 0, sizeof(e->stats));
-+	if (e->type == FLOW_TYPE_L4 && !stats_reset)
-+		airoha_ppe_foe_entry_get_stats(ppe, hash, &e->stats);
-+}
-+
- static void airoha_ppe_foe_remove_flow(struct airoha_ppe *ppe,
- 				       struct airoha_flow_table_entry *e)
- {
-@@ -811,10 +875,15 @@ static void airoha_ppe_foe_remove_flow(struct airoha_ppe *ppe,
- 
- 	hlist_del_init(&e->list);
- 	if (e->hash != 0xffff) {
--		e->data.ib1 &= ~AIROHA_FOE_IB1_BIND_STATE;
--		e->data.ib1 |= FIELD_PREP(AIROHA_FOE_IB1_BIND_STATE,
--					  AIROHA_FOE_STATE_INVALID);
--		airoha_ppe_foe_commit_entry(ppe, &e->data, e->hash, false);
-+		if (ppe->foe_owner[e->hash] == e) {
-+			e->data.ib1 &= ~AIROHA_FOE_IB1_BIND_STATE;
-+			e->data.ib1 |= FIELD_PREP(AIROHA_FOE_IB1_BIND_STATE,
-+						  AIROHA_FOE_STATE_INVALID);
-+			airoha_ppe_foe_commit_entry(ppe, &e->data, e->hash,
-+						    false, NULL);
-+			/* Always detach owner before the caller frees e. */
-+			ppe->foe_owner[e->hash] = NULL;
-+		}
- 		e->hash = 0xffff;
- 	}
- 	if (e->type == FLOW_TYPE_L2_SUBFLOW) {
-@@ -858,7 +927,8 @@ airoha_ppe_foe_commit_subflow_entry(struct airoha_ppe *ppe,
- 	u32 mask = AIROHA_FOE_IB1_BIND_PACKET_TYPE | AIROHA_FOE_IB1_BIND_UDP;
- 	struct airoha_foe_entry *hwe_p, hwe;
- 	struct airoha_flow_table_entry *f;
--	int type;
-+	bool stats_reset;
-+	int type, err;
- 
- 	hwe_p = airoha_ppe_foe_get_entry_locked(ppe, hash);
- 	if (!hwe_p)
-@@ -868,10 +938,6 @@ airoha_ppe_foe_commit_subflow_entry(struct airoha_ppe *ppe,
- 	if (!f)
- 		return -ENOMEM;
- 
--	hlist_add_head(&f->l2_subflow_node, &e->l2_flows);
--	f->type = FLOW_TYPE_L2_SUBFLOW;
--	f->hash = hash;
--
- 	memcpy(&hwe, hwe_p, sizeof(*hwe_p));
- 	hwe.ib1 = (hwe.ib1 & mask) | (e->data.ib1 & ~mask);
- 
-@@ -894,19 +960,28 @@ airoha_ppe_foe_commit_subflow_entry(struct airoha_ppe *ppe,
- 	}
- 
- 	hwe.bridge.data = e->data.bridge.data;
--	airoha_ppe_foe_commit_entry(ppe, &hwe, hash, rx_wlan);
-+	err = airoha_ppe_foe_commit_entry(ppe, &hwe, hash, rx_wlan,
-+					  &stats_reset);
-+	if (err == -ENODEV) {
-+		kfree(f);
-+		return err;
-+	}
- 
--	return 0;
-+	hlist_add_head(&f->l2_subflow_node, &e->l2_flows);
-+	f->type = FLOW_TYPE_L2_SUBFLOW;
-+	f->hash = 0xffff;
-+	airoha_ppe_foe_set_owner(ppe, f, hash, stats_reset);
-+
-+	return err;
- }
- 
- static void airoha_ppe_foe_insert_entry(struct airoha_ppe *ppe,
- 					struct sk_buff *skb,
- 					u32 hash, bool rx_wlan)
- {
--	struct airoha_flow_table_entry *e;
-+	struct airoha_flow_table_entry *e, *target = NULL;
- 	struct airoha_foe_bridge br = {};
- 	struct airoha_foe_entry *hwe;
--	bool commit_done = false;
- 	struct hlist_node *n;
- 	u32 index, state;
- 
-@@ -923,8 +998,21 @@ static void airoha_ppe_foe_insert_entry(struct airoha_ppe *ppe,
- 	index = airoha_ppe_foe_get_entry_hash(ppe, hwe);
- 	hlist_for_each_entry_safe(e, n, &ppe->foe_flow[index], list) {
- 		if (e->type == FLOW_TYPE_L2_SUBFLOW) {
--			state = FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, hwe->ib1);
-+			struct airoha_foe_entry *sub_hwe;
-+
-+			if (e->hash == 0xffff ||
-+			    ppe->foe_owner[e->hash] != e) {
-+				airoha_ppe_foe_remove_flow(ppe, e);
-+				continue;
-+			}
-+			sub_hwe = airoha_ppe_foe_get_entry_locked(ppe, e->hash);
-+			if (!sub_hwe)
-+				continue;
-+
-+			state = FIELD_GET(AIROHA_FOE_IB1_BIND_STATE,
-+					  READ_ONCE(sub_hwe->ib1));
- 			if (state != AIROHA_FOE_STATE_BIND) {
-+				ppe->foe_owner[e->hash] = NULL;
- 				e->hash = 0xffff;
- 				airoha_ppe_foe_remove_flow(ppe, e);
- 			}
-@@ -934,13 +1022,19 @@ static void airoha_ppe_foe_insert_entry(struct airoha_ppe *ppe,
- 		if (!airoha_ppe_foe_compare_entry(e, hwe))
- 			continue;
- 
--		airoha_ppe_foe_commit_entry(ppe, &e->data, hash, rx_wlan);
--		commit_done = true;
--		e->hash = hash;
-+		target = e;
- 	}
- 
--	if (commit_done)
-+	if (target) {
-+		bool stats_reset;
-+
-+		if (!airoha_ppe_foe_invalidate_old_slot(ppe, target, hash) &&
-+		    airoha_ppe_foe_commit_entry(ppe, &target->data, hash,
-+						rx_wlan, &stats_reset) != -ENODEV)
-+			airoha_ppe_foe_set_owner(ppe, target, hash,
-+						 stats_reset);
- 		goto unlock;
-+	}
- 
- 	airoha_ppe_foe_set_bridge_addrs(&br, eth_hdr(skb));
- 	e = rhashtable_lookup_fast(&ppe->l2_flows, &br,
-@@ -1025,6 +1119,12 @@ airoha_ppe_foe_flow_l2_entry_update(struct airoha_ppe *ppe,
- 		u32 ib1, state;
- 		int idle;
- 
-+		if (iter->hash == 0xffff ||
-+		    ppe->foe_owner[iter->hash] != iter) {
-+			airoha_ppe_foe_remove_flow(ppe, iter);
-+			continue;
-+		}
-+
- 		hwe = airoha_ppe_foe_get_entry_locked(ppe, iter->hash);
- 		if (!hwe)
- 			continue;
-@@ -1032,6 +1132,7 @@ airoha_ppe_foe_flow_l2_entry_update(struct airoha_ppe *ppe,
- 		ib1 = READ_ONCE(hwe->ib1);
- 		state = FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, ib1);
- 		if (state != AIROHA_FOE_STATE_BIND) {
-+			ppe->foe_owner[iter->hash] = NULL;
- 			iter->hash = 0xffff;
- 			airoha_ppe_foe_remove_flow(ppe, iter);
- 			continue;
-@@ -1048,9 +1149,11 @@ airoha_ppe_foe_flow_l2_entry_update(struct airoha_ppe *ppe,
- }
- 
- static void airoha_ppe_foe_flow_entry_update(struct airoha_ppe *ppe,
--					     struct airoha_flow_table_entry *e)
-+					     struct airoha_flow_table_entry *e,
-+					     struct flow_cls_offload *f)
- {
- 	struct airoha_foe_entry *hwe_p, hwe = {};
-+	struct airoha_foe_stats64 stats = {};
- 
- 	spin_lock_bh(&ppe_lock);
- 
-@@ -1062,12 +1165,30 @@ static void airoha_ppe_foe_flow_entry_update(struct airoha_ppe *ppe,
- 	if (e->hash == 0xffff)
- 		goto unlock;
- 
-+	if (ppe->foe_owner[e->hash] != e) {
-+		e->hash = 0xffff;
-+		goto unlock;
-+	}
-+
- 	hwe_p = airoha_ppe_foe_get_entry_locked(ppe, e->hash);
- 	if (!hwe_p)
- 		goto unlock;
- 
- 	memcpy(&hwe, hwe_p, sizeof(*hwe_p));
- 	if (!airoha_ppe_foe_compare_entry(e, &hwe)) {
-+		ppe->foe_owner[e->hash] = NULL;
-+		e->hash = 0xffff;
-+		goto unlock;
-+	}
-+
-+	airoha_ppe_foe_entry_get_stats(ppe, e->hash, &stats);
-+	f->stats.pkts += (stats.packets - e->stats.packets);
-+	f->stats.bytes += (stats.bytes - e->stats.bytes);
-+	e->stats = stats;
-+
-+	if (FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, hwe.ib1) !=
-+	    AIROHA_FOE_STATE_BIND) {
-+		ppe->foe_owner[e->hash] = NULL;
- 		e->hash = 0xffff;
- 		goto unlock;
- 	}
-@@ -1078,9 +1199,10 @@ unlock:
- }
- 
- static int airoha_ppe_entry_idle_time(struct airoha_ppe *ppe,
--				      struct airoha_flow_table_entry *e)
-+				      struct airoha_flow_table_entry *e,
-+				      struct flow_cls_offload *f)
- {
--	airoha_ppe_foe_flow_entry_update(ppe, e);
-+	airoha_ppe_foe_flow_entry_update(ppe, e, f);
- 
- 	return airoha_ppe_get_entry_idle_time(ppe, e->data.ib1);
- }
-@@ -1289,17 +1411,9 @@ static void airoha_ppe_flow_update_stats(struct airoha_eth *eth,
- 					 struct flow_cls_offload *f,
- 					 struct airoha_flow_table_entry *e)
- {
--	u32 idle = airoha_ppe_entry_idle_time(eth->ppe, e);
-+	u32 idle = airoha_ppe_entry_idle_time(eth->ppe, e, f);
- 
- 	f->stats.lastused = jiffies - idle * HZ;
--	if (e->hash != 0xffff) {
--		struct airoha_foe_stats64 stats = {};
--
--		airoha_ppe_foe_entry_get_stats(eth->ppe, e->hash, &stats);
--		f->stats.pkts += (stats.packets - e->stats.packets);
--		f->stats.bytes += (stats.bytes - e->stats.bytes);
--		e->stats = stats;
--	}
- }
- 
- static int airoha_ppe_flow_offload_destroy(struct airoha_eth *eth,
-@@ -1625,6 +1739,11 @@ int airoha_ppe_init(struct airoha_eth *eth)
- 	if (!ppe->foe)
- 		return -ENOMEM;
- 
-+	ppe->foe_owner = devm_kcalloc(eth->dev, ppe_num_entries,
-+				      sizeof(*ppe->foe_owner), GFP_KERNEL);
-+	if (!ppe->foe_owner)
-+		return -ENOMEM;
-+
- 	ppe->foe_flow = devm_kzalloc(eth->dev,
- 				     ppe_num_entries * sizeof(*ppe->foe_flow),
- 				     GFP_KERNEL);
+rxrpc: Fix release of the ID of a client conn displaced from its bundle
+
+This patch makes rxrpc_unbundle_conn() release the connection ID for a
+client conn that rxrpc_add_conn_to_bundle() has already displaced from
+its bundle slot. It also changes rxrpc_put_client_connection_id() so it
+only removes the IDR entry if the entry still points at this conn. That
+makes a second release on final put safe.
+
+> diff --git a/net/rxrpc/conn_client.c b/net/rxrpc/conn_client.c
+> index 48519f0de1853..a9d2379d5a522 100644
+> --- a/net/rxrpc/conn_client.c
+> +++ b/net/rxrpc/conn_client.c
+
+[ ... ]
+
+> @@ -692,6 +698,13 @@ static void rxrpc_unbundle_conn(struct rxrpc_connection *conn)
+>  		rxrpc_put_client_connection_id(bundle->local, conn);
+>  		rxrpc_deactivate_bundle(bundle);
+>  		rxrpc_put_connection(conn, rxrpc_conn_put_unbundle);
+> +	} else {
+> +		/* The conn was displaced from the bundle by
+> +		 * rxrpc_add_conn_to_bundle(), but still has its ID.  Release
+> +		 * that now rather than when the last ref is put as a dead call
+> +		 * may hold a ref beyond the destruction of the local endpoint.
+> +		 */
+> +		rxrpc_put_client_connection_id(bundle->local, conn);
+>  	}
+>  }
+
+[Severity: Low]
+This isn't a bug, but both branches of rxrpc_unbundle_conn() now make
+the same rxrpc_put_client_connection_id(bundle->local, conn) call, and
+it is the only statement in the new else branch.
+
+The release only uses conn->proto.cid and local->conn_ids. It doesn't
+depend on bundle->conns[], bundle->conn_ids[] or bundle->avail_chans
+having been cleared first.
+
+Could the call be moved above the bundle->conns[bindex] == conn check,
+together with the comment about displaced conns, and the else branch
+dropped? The ID would still be released before rxrpc_deactivate_bundle()
+and rxrpc_put_connection(), and it would be clear that the ID is always
+released here whether or not the conn still owns its slot.
+
+[Severity: Medium]
+Is rcu_read_lock() enough to protect local->conn_ids here?
+
+It only covers the lookup in idr_find(). idr_remove() does no locking of
+its own and relies on the caller to exclude other modifications of the
+IDR. It also doesn't check that the entry is still the one idr_find()
+returned, so the check and the removal are not atomic.
+
+The other users of local->conn_ids all run in the local I/O thread
+without a lock: idr_alloc_cyclic() in rxrpc_alloc_client_connection(),
+the release in rxrpc_unbundle_conn(), and idr_destroy() in
+rxrpc_destroy_client_conn_ids().
+
+However, rxrpc_put_client_connection_id() is also called from
+rxrpc_kill_client_conn(). rxrpc_clean_up_connection() runs that in
+whatever context puts the last ref on the conn, or from the
+conn->destructor work item.
+
+Take the case in the commit message, where a dead call holds its conn
+ref past rxrpc_destroy_local(). Can't this happen?
+
+  I/O thread                        last put of the conn
+  rxrpc_destroy_local()
+    rxrpc_destroy_client_conn_ids()
+                                    rxrpc_kill_client_conn()
+                                      rxrpc_put_client_connection_id()
+      idr_destroy(&local->conn_ids)     idr_find(&local->conn_ids, id)
+
+idr_destroy() resets the tree root with a plain store, so this is a data
+race, and idr_find() may also run on an IDR that has already been
+destroyed.
+
+Since rxrpc_unbundle_conn() now releases the ID in both branches, the
+idr_find() from rxrpc_kill_client_conn() should no longer match, so I
+don't see the idr_remove() itself racing today. If it ever did, it could
+corrupt the radix tree or remove an ID that had just been reallocated to
+a live conn.
+
+The out-of-thread call predates this patch, but the new check under
+rcu_read_lock() makes it look safe when it isn't.
+
+Could the call in rxrpc_kill_client_conn() simply be dropped, leaving
+the I/O thread as the only user of local->conn_ids? Or can a client conn
+still get there with its ID allocated, without having gone through
+rxrpc_unbundle_conn()? In that case, would a lock covering the
+allocation, removal and destruction be needed instead?
+
+[Severity: High]
+This is a pre-existing issue, but it involves the same displaced-conn
+path this patch handles. Is bundle->active left one too high whenever
+a conn is displaced?
+
+rxrpc_add_conn_to_bundle() activates the bundle once for every conn it
+installs. It displaces the old conn without a matching deactivation:
+
+net/rxrpc/conn_client.c:rxrpc_add_conn_to_bundle() {
+    ...
+	old = bundle->conns[slot];
+	if (old) {
+		bundle->conns[slot] = NULL;
+		bundle->conn_ids[slot] = 0;
+		trace_rxrpc_client(old, -1, rxrpc_client_replace);
+		rxrpc_put_connection(old, rxrpc_conn_put_noreuse);
+	}
+    ...
+	rxrpc_activate_bundle(bundle);
+    ...
+}
+
+The only per-conn rxrpc_deactivate_bundle() is in the in-slot branch of
+rxrpc_unbundle_conn(). The new else branch copies only the ID release,
+so the activation taken for the displaced conn is never dropped.
+
+For example:
+
+  bundle allocated                       active=1
+  conn A added                           active=2
+  A's call cleaned up                    active=1
+  A aborted, new call finds the bundle   active=2
+  A displaced by conn B                  active=3
+  that call cleaned up                   active=2
+  A reaped via the else branch           active=2
+  B reaped in its slot                   active=1
+
+The atomic_dec_and_lock() in rxrpc_deactivate_bundle() then never hits
+zero. Doesn't that mean a non-exclusive bundle is never rb_erase()'d
+from local->client_bundles, and the tree's bundle ref is never put?
+
+That would leak the bundle along with its peer and key refs. Because
+the peer holds a ref on the rxrpc_local, the local would leak too.
+
+A remote peer can make a conn non-reusable by sending a connection
+ABORT, and busy clients hit it through the ID-distance check. Could an
+unprivileged user repeat this cycle and leak memory without bound?
+
+Should the else branch, or the displacement in
+rxrpc_add_conn_to_bundle(), also call rxrpc_deactivate_bundle()?
+
+[Severity: High]
+This is also a pre-existing issue and was not introduced by this
+patch. Can a displaced conn still corrupt bundle->avail_chans for the
+slot it no longer owns?
+
+rxrpc_add_conn_to_bundle() displaces a non-reusable conn even while it
+still has active calls. The replacement conn gets the same slot and the
+same bundle_shift. When a call on the old conn later disconnects,
+rxrpc_disconnect_client_call() sets the bit without checking that the
+conn still owns the slot:
+
+net/rxrpc/conn_client.c:rxrpc_disconnect_client_call() {
+    ...
+	/* Deactivate the channel. */
+	chan->call = NULL;
+	set_bit(conn->bundle_shift + channel, &conn->bundle->avail_chans);
+	conn->act_chans	&= ~(1 << channel);
+    ...
+}
+
+If the replacement conn B is already using that same channel, B's bit
+gets set again while its channel is still busy. The next waiting call
+then goes through rxrpc_activate_channels(). It takes the bit via
+__ffs(avail), picks conn = bundle->conns[slot], which is B, and calls
+rxrpc_activate_one_channel(B, channel). That function does:
+
+	chan->call		= call;
+
+Doesn't this overwrite B's live call on that channel?
+
+When B's original call later completes, it would hit:
+
+	if (WARN_ON(chan->call != call))
+		return;
+
+If B's original call was never exposed, chan->call_counter was not
+incremented. Would the new call then get the same call_id, so that two
+concurrent calls share one CID and callNumber, and replies could reach
+the wrong call?
+
+Should rxrpc_disconnect_client_call() skip the set_bit() when
+bundle->conns[conn->bundle_shift / RXRPC_MAXCALLS] != conn?
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222115807.289718-1-ihopenre%40gmail.com
