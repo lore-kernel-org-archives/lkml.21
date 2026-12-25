@@ -1,77 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=118.184.176.68
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798173505;
-	b=rq8qTRHHDLsSdbcF3KtKH8KwXdBf0jQHhBFDMh185zMEuX4km5xOE2DVDwNpKwNQzAvh
-	 gb2dOGC01YVvU3FmH2+prFowhaT4N+jTxxmCe+B4OaPO7554fHbSxoWcGljhLD5q5JJjb
-	 jyk4sL4/okZi14fgPFuLJQAyRFdqO6xifuK1C27JvDD+R9RWMypPkwGFyhVRmPDMOaTjE
-	 PsCwwyqtj8jCPPY01arf4Tr7487TaF8ltepYE5lajqKQ5V14PLy+oR1wSAnGIxjMEFyh6
-	 eVLAFlawOymQ55Nx5j2nm52KAKRrMAX4+fJgdtROKL2N00tsSgA4qFZ3V40cyfHFkbQ==
+	t=1798173614;
+	b=niyF7TtEyz+cI2rH6/cPIcooKguRciv8CA9GwmuY/YbsK6EffI2I3YTFB488eGknR5ek
+	 U1yX29tkh93xP37jko1hNHSDvehayVrM8N9pFBnom1WtdRxNkymrT7ap/Uu0HgCWB2ea9
+	 ldqjKJAhxMfr/fUPVr63pS0gfe8CT+SlCIsbSHlKrcuF1LwnqVAOpAXqmFN38Xkph2HdC
+	 DjaQCRmCU/YHvU52fIW0lyUw061ML05cuQ6R+pug9w9ZLENVYeEfwntTJMrYQYkIqJfNm
+	 3+eeLDyq81DnkklJMALn7gMPTh2ny2kenAo2uRwQvmYDRxZaBRwocorzQNTh9YSoCxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798173505;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=uTyCsFw0mmHJ4wNLxJkOmVGES/kFeMWhHmuPhZ5dEPo=;
-	b=zXFTp6auwhEIDFxGIBDb3k8DVAx8TrqUtCh9BvEMZ1f/159RsKGFXdl99TXO/K+Wvw5n
-	 FupzTOLj19ws3AaJyZo94erJhTWePJLEI+PuDl3nwi2XqE95zn+QLyjkB8UOAlQwZovo0
-	 WF4QeAwytk+6tPgJyHj/tDD1Kimw3g1OPmtgIbSHhxzw/vkz5s/mmH0MWjOB1e+CHJvgS
-	 15oMB85Q2UTmVfJu3nRDFe/Thcu2M9wbQELtPLb8HRg+Ry88UZTnw5yt4FwO5/jVdfyQ4
-	 fsnagkwrp0KaVHwZ6WIm3hJR5GhlHmlfSe7yYIFSw+IVcFhMv6Su7MXfKeacsJNx/jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798173614;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=w21SNadT88DFFaEMgDuOq4b56x0ScbrSi3yUpgVVUCo=;
+	b=qfC8up35yii4/lpgI5+GdnP8PuqL6PpKSwojYDyU06G7G55g61HTGec1wF2Yiao2/EO8
+	 nFCAFUhpqzvkzEr7TSklWgSd4Fmr9lhc80t1rosJg8zf8p5R6yY42ducOKJAihvs2wJFz
+	 iMCzD4SSmYJ/Te1GFJr8cjxYswWRzDEJEL6Xk/R6HUpWROKFXGvrhczyjPxHy0rj5eB0x
+	 cT1tIkBUd0Q/UEVafbd8uOmkv1RYB3+Kbrzhc/TpQuG7JzVQsgIa86AINLGy7gGwLnoxv
+	 zkMchAfw7HR5xZ4MqV1t0HFPKppkl0x6RLB2ZlQZstv507tDI6KjDO4u5few2RRkLHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CeeHGz3P;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6347A606A31F
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 04:38:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6347A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	dmarc=none header.from=pubyun.com;
+	spf=pass smtp.mailfrom=pubyun.com;
+	dkim=pass header.d=pubyun.com header.i=@pubyun.com header.a=rsa-sha256 header.s=mta header.b=l6Fcx70g;
+	arc=none smtp.remote-ip=118.184.176.68
+Received: from mta.pubyun.com (mta.pubyun.com [118.184.176.68])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D9BAB606A31A;
+	Fri, 25 Dec 2026 04:40:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9BAB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pubyun.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pubyun.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CeeHGz3P
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798173505; x=1829709505;
-  h=date:from:to:cc:subject:message-id;
-  bh=uTyCsFw0mmHJ4wNLxJkOmVGES/kFeMWhHmuPhZ5dEPo=;
-  b=CeeHGz3P4xTRcg35RLoxD3H44AzyEAuWOkqQBzYE1fqRP6mkD+8g+EdT
-   8wh+JE3Bx9IiIUumolVeNSAzcbjfgh4d58ilT7edIXifbEyDSGqVUBViJ
-   O727JuS/hFL/BqkYN5YFVI8jD/JAxwgwSv/3GIZieXktIAbx3vPi6EStI
-   PGt3JIvVXIrsS7Ab4eXrzsiT0AzG8Xj9Xj9tL0K7i5MqFYc6wPlKcq4Sd
-   d+5scm5NLlX/cuUhq2DShvjZRSFbr19xJbRb8mbOo32xjvOEUjATGat42
-   zA9Buf5+36mvbNl+H4VrpkhC1zX7OAV0tTVC35xunsFY2/1sAgI80fiEu
-   w==;
-X-CSE-ConnectionGUID: 3x0D36LnSdS7Do/pqj/kYg==
-X-CSE-MsgGUID: ZZzEIQdfRba+Tb99cyB6bw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7289946"
-X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
-   d="scan'208";a="7289946"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 20:38:25 -0800
-X-CSE-ConnectionGUID: 4Md+1uLlTa2quryrNgK+ug==
-X-CSE-MsgGUID: D1sroM42Rvu2QpR3A7amKw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,125,1794902400"; 
-   d="scan'208";a="21391848"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa011.fm.intel.com with ESMTP; 24 Dec 2026 20:38:23 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xgx4P-000000002BL-16yO;
-	Fri, 25 Dec 2026 04:38:21 +0000
-Date: Fri, 25 Dec 2026 05:38:16 +0100
-From: kernel test robot <lkp@intel.com>
-To: Mikulas Patocka <mpatocka@redhat.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- John Garry <john.g.garry@oracle.com>
-Subject: drivers/md/dm.c:1324:9: sparse: sparse: cast from restricted
- blk_opf_t
-Message-ID: <20261225053214.dDMDRgET-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=pubyun.com header.i=@pubyun.com header.a=rsa-sha256 header.s=mta header.b=l6Fcx70g
+Received: from mta2.pubyun.com (localhost.localdomain [127.0.0.1])
+	by mta.pubyun.com (Proxmox) with ESMTP id 1584230ADB30;
+	Fri, 25 Dec 2026 12:40:11 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pubyun.com; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:from:from:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=mta; bh=w21SNadT88DFFaEMgDuOq
+	4b56x0ScbrSi3yUpgVVUCo=; b=l6Fcx70grBbf4V7Baj55D0xzrmqmq+7pCwwhg
+	ddj7ZmmyAEMyEt8eHynWtEb1QzjO8q5GhMtKN4tXP8nDXsBNCGIg+bn5RQgymk+z
+	+XowWiD7Th24SbIi+Rd1uf+roohTEuftYHdGdzJt0U9pXUn9G5rxJKoAzldMlx3r
+	xz3dV3WXgBoAiL3AhWeCPsyPegQ1x1MiO3vSOVNsPxl1th4BMQj4jqOPUYBBGA0q
+	caXNkjF6+nRtFPrz5DG3acK9liYSXBKrJJQzgYBfcWBeV6Q6tZSVhYBqwBiFuK5E
+	f47PoMYViI3YcJB5G/YkKHGVeG0Qst3ECgl1k8P3wDkBjjnjw==
+Received: from pubyun.com (service.pubyun.com [118.184.176.3])
+	by mta.pubyun.com (Proxmox) with ESMTP id E304F30ADB47;
+	Fri, 25 Dec 2026 12:40:10 +0800 (CST)
+From: Peng Yong <ppyy@pubyun.com>
+To: Daolong Zhang <dlzhangak@isoftstone.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
+ Xiubo Li <xiubo.li@clyso.com>, Viacheslav Dubeyko <slava@dubeyko.com>,
+ ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ceph: drop failed writeback folios and report wb errors
+ on close()
+Date: Fri, 25 Dec 2026 12:40:10 +0800
+Message-ID:
+ <179817361084.1208087.5398332660147446347.ceph-p4-review@pubyun.com>
+In-Reply-To: <1798096837.6B2CC7C5.000.4jw0dK1rYMz5Z5T@fangwg01>
+References: <1798096837.6B2CC7C5.000.4jw0dK1rYMz5Z5T@fangwg01>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,94 +68,142 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-commit: de67c139b3846ece6b8bbb62abf1f010ae85c083 dm: test for REQ_ATOMIC in dm_accept_partial_bio()
-date:   1 year ago
-config: mips-randconfig-r2307-20261225 (https://download.01.org/0day-ci/archive/20261225/20261225053214.dDMDRgET-lkp@intel.com/config)
-compiler: mips-linux-gcc (GCC) 10.5.0
-sparse: v0.6.5-rc1-360-g56b9aef7
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261225/20261225053214.dDMDRgET-lkp@intel.com/reproduce)
+On Thu, 24 Dec 2026 15:20:36 +0800, Daolong Zhang wrote:
+> When an asynchronous writeback request fails in writepages_finish() (for
+> example, when ceph_osdc_abort_on_full() aborts in-flight writes with
+> -ENOSPC upon receiving an OSDMap with CEPH_POOL_FLAG_FULL),
+> writepages_finish() records the error via mapping_set_error() and ends
+> writeback, but leaves the folios in the page cache as clean and uptodate
+> whenever CEPH_CAP_FILE_CACHE is still held.
+[...]
+> Fix this by:
+> - Removing failed folios from the page cache in writepages_finish() when
+>   rc < 0.
+> - Implementing ceph_flush() in ceph_file_fops to check for any recorded
+>   writeback errors via filemap_check_wb_err() when closing a writable
+>   file, without forcing synchronous writeback or advancing f_wb_err (so
+>   closing a dup'd fd will not hide errors from a subsequent fsync()).
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: de67c139b384 ("dm: test for REQ_ATOMIC in dm_accept_partial_bio()")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261225053214.dDMDRgET-lkp@intel.com/
+Hi Daolong,
 
-sparse warnings: (new ones prefixed by >>)
->> drivers/md/dm.c:1324:9: sparse: sparse: cast from restricted blk_opf_t
+Thanks for the patch.  This patch bundles two distinct changes; I would
+suggest splitting them, dropping the ceph_flush() (.flush) part, and
+re-sending the failed-writeback cache eviction part as a standalone patch
+with a few gaps addressed.
 
-vim +1324 drivers/md/dm.c
+1. ceph_flush() (.flush): errseq_t sticky-error bug and VFS contract
 
-  1283	
-  1284	/*
-  1285	 * A target may call dm_accept_partial_bio only from the map routine.  It is
-  1286	 * allowed for all bio types except REQ_PREFLUSH, REQ_OP_ZONE_* zone management
-  1287	 * operations, zone append writes (native with REQ_OP_ZONE_APPEND or emulated
-  1288	 * with write BIOs flagged with BIO_EMULATES_ZONE_APPEND) and any bio serviced
-  1289	 * by __send_duplicate_bios().
-  1290	 *
-  1291	 * dm_accept_partial_bio informs the dm that the target only wants to process
-  1292	 * additional n_sectors sectors of the bio and the rest of the data should be
-  1293	 * sent in a next bio.
-  1294	 *
-  1295	 * A diagram that explains the arithmetics:
-  1296	 * +--------------------+---------------+-------+
-  1297	 * |         1          |       2       |   3   |
-  1298	 * +--------------------+---------------+-------+
-  1299	 *
-  1300	 * <-------------- *tio->len_ptr --------------->
-  1301	 *                      <----- bio_sectors ----->
-  1302	 *                      <-- n_sectors -->
-  1303	 *
-  1304	 * Region 1 was already iterated over with bio_advance or similar function.
-  1305	 *	(it may be empty if the target doesn't use bio_advance)
-  1306	 * Region 2 is the remaining bio size that the target wants to process.
-  1307	 *	(it may be empty if region 1 is non-empty, although there is no reason
-  1308	 *	 to make it empty)
-  1309	 * The target requires that region 3 is to be sent in the next bio.
-  1310	 *
-  1311	 * If the target wants to receive multiple copies of the bio (via num_*bios, etc),
-  1312	 * the partially processed part (the sum of regions 1+2) must be the same for all
-  1313	 * copies of the bio.
-  1314	 */
-  1315	void dm_accept_partial_bio(struct bio *bio, unsigned int n_sectors)
-  1316	{
-  1317		struct dm_target_io *tio = clone_to_tio(bio);
-  1318		struct dm_io *io = tio->io;
-  1319		unsigned int bio_sectors = bio_sectors(bio);
-  1320	
-  1321		BUG_ON(dm_tio_flagged(tio, DM_TIO_IS_DUPLICATE_BIO));
-  1322		BUG_ON(bio_sectors > *tio->len_ptr);
-  1323		BUG_ON(n_sectors > bio_sectors);
-> 1324		BUG_ON(bio->bi_opf & REQ_ATOMIC);
-  1325	
-  1326		if (static_branch_unlikely(&zoned_enabled) &&
-  1327		    unlikely(bdev_is_zoned(bio->bi_bdev))) {
-  1328			enum req_op op = bio_op(bio);
-  1329	
-  1330			BUG_ON(op_is_zone_mgmt(op));
-  1331			BUG_ON(op == REQ_OP_WRITE);
-  1332			BUG_ON(op == REQ_OP_WRITE_ZEROES);
-  1333			BUG_ON(op == REQ_OP_ZONE_APPEND);
-  1334		}
-  1335	
-  1336		*tio->len_ptr -= bio_sectors - n_sectors;
-  1337		bio->bi_iter.bi_size = n_sectors << SECTOR_SHIFT;
-  1338	
-  1339		/*
-  1340		 * __split_and_process_bio() may have already saved mapped part
-  1341		 * for accounting but it is being reduced so update accordingly.
-  1342		 */
-  1343		dm_io_set_flag(io, DM_IO_WAS_SPLIT);
-  1344		io->sectors = n_sectors;
-  1345		io->sector_offset = bio_sectors(io->orig_bio);
-  1346	}
-  1347	EXPORT_SYMBOL_GPL(dm_accept_partial_bio);
-  1348	
+> +static int ceph_flush(struct file *file, fl_owner_t id)
+> +{
+> +	if ((file->f_mode & FMODE_WRITE) == 0)
+> +		return 0;
+> +
+> +	return filemap_check_wb_err(file->f_mapping, file->f_wb_err);
+> +}
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+There are several issues with this approach:
+
+(a) ERRSEQ_SEEN is never set, poisoning future unrelated open()+close()
+
+filemap_check_wb_err() calls errseq_check(), which is read-only and never
+sets ERRSEQ_SEEN on mapping->wb_err.  When async writeback fails
+(mapping_set_error() clears ERRSEQ_SEEN) and the writer calls close()
+without fsync(), any subsequent unrelated open() of the same inode samples
+f->f_wb_err via filemap_sample_wb_err() -> errseq_sample(), which returns
+0 whenever !(old & ERRSEQ_SEEN).
+
+As a result, even after the pool-full or I/O condition has completely
+recovered, every subsequent writable open() + close() on that inode --
+even if it writes nothing or all of its writes succeed -- will keep
+returning the stale -ENOSPC / -EIO forever until something calls fsync()
+or the inode is evicted from cache.
+
+(b) Switching to errseq_check_and_advance() in .flush does not fix this
+
+- Advancing file->f_wb_err directly via file_check_and_advance_wb_err()
+  breaks dup()/fork(): closing one fd would hide the writeback error from
+  a subsequent fsync() on another fd sharing the same struct file (which
+  is why you avoided it).
+- Even calling errseq_check_and_advance(&file->f_mapping->wb_err, &since)
+  on a local copy of file->f_wb_err to set ERRSEQ_SEEN without advancing
+  file->f_wb_err breaks the errseq_t contract: multiple VFS paths call
+  filp_close() and discard the .flush return value (close_files(),
+  __range_close(), do_close_on_exec(), and do_dup2() in fs/file.c).  If
+  .flush marks the global mapping->wb_err as SEEN on those paths, the
+  error return value is thrown away and a later process that opens the
+  file to fsync() will sample a SEEN errseq and get 0, silently losing an
+  undelivered writeback error.
+
+(c) Mismatch with Linux VFS semantics and incomplete coverage
+
+Because ceph_flush() neither initiates nor waits for writeback (and CephFS
+should not pay the NFS/CIFS close-to-open synchronous flush penalty on
+every close()), most write()+close() sequences where dirty pages are still
+in the page cache or in flight will still return 0.  Linux VFS documents
+(Documentation/filesystems/vfs.rst, "Handling errors during writeback")
+that writeback errors are consumed via fsync()/fdatasync()/msync() using
+file_check_and_advance_wb_err().  Once ceph_fsync() stops losing writeback
+errors (addressed separately), CephFS should not add .flush.
+
+2. Dropping failed folios in writepages_finish(): good direction, please
+   split out and address a few gaps
+
+> -	remove_page = !(ceph_caps_issued(ci) &
+> +	remove_page = rc < 0 || !(ceph_caps_issued(ci) &
+>  			(CEPH_CAP_FILE_CACHE|CEPH_CAP_FILE_LAZYIO));
+
+In writepages_finish(), Ceph has already cleared dirty state, detached
+snapc, and will not retry the writeback.  Removing the failed folios via
+generic_error_remove_folio() while holding the folio lock is a reasonable
+way to avoid serving unwritten "ghost" data from clean uptodate page cache
+(concurrent buffered writes and ceph_page_mkwrite() are serialized by the
+folio lock and folio_mkwrite_check_truncate(), and folio_detach_private()
+runs beforehand so ceph_invalidate_folio() will not double-put
+i_wrbuffer_ref).
+
+If you split this out as a standalone patch, please also consider:
+
+(a) FS-Cache (-o fsc) invalidation
+
+ceph_submit_write() calls ceph_set_page_fscache() and
+ceph_fscache_write_to_cache() before submitting the OSD write request.
+When writepages_finish() later calls generic_error_remove_folio() ->
+ceph_invalidate_folio() -> netfs_invalidate_folio(), it only waits on
+PG_private_2 and does not invalidate the fscache cookie.  With -o fsc
+enabled, a subsequent local read can therefore still read back the
+unwritten data from local fscache even after the RAM folio is dropped.
+Calling ceph_fscache_invalidate(inode, false) when rc < 0 after all folios
+in the request have been unlocked (similar to
+ceph_fscache_write_terminated()) would close this gap.
+
+(b) Synchronous write_folio_nounlock() error path
+
+When ceph_find_incompatible() triggers synchronous writeback of an older
+snapc folio via write_folio_nounlock() and it fails (err < 0 &&
+err != -ERESTARTSYS), write_folio_nounlock() similarly clears dirty,
+detaches private/snapc, ends writeback, and leaves the unwritten folio in
+the page cache as clean and uptodate (after having also called
+ceph_fscache_write_to_cache()).  It would be worth auditing and handling
+that path consistently as well.
+
+(c) Comment and commit message details
+
+- The comment right above `remove_page = ...` in writepages_finish() still
+  only mentions losing the cache cap and should be updated.
+- It would be helpful to mention in the commit message what happens to
+  partially overwritten existing folios: dropping the whole folio causes
+  subsequent reads to re-read the pre-write on-OSD contents (consistent
+  with the persisted state once dirty state is discarded).
+
+(d) Rebase onto current upstream tree
+
+The fs/ceph/addr.c hunk (`@@ -1282,7 +1282,7 @@` and `if (num_ops > 1 &&`)
+does not apply cleanly to current linux-next / ceph-client testing
+(where writepages_finish() is around line 931).  Please rebase onto the
+latest tree when resending.
+
+Best regards,
+Peng Yong
+
