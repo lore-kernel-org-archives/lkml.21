@@ -1,105 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798217391;
-	b=3zpHl8AiyfNr5BxysT4vIW5bd9MvRyTNjeJL7drlbGfmkMP06QYsOwoBLOKwqyvY+28a
-	 eAMQ1nyAE+rMDK4pwGOka+wUz4/3gQ8vSwZis2/1aLbwPY/6jRry6qdMUS7ML94um1YrI
-	 o6Rjg4yK1gsxi8fEwvDgc85RApvpvgkWVFY34kDgKP+Qz0z1mKlYvUIBEbxVmMQMlRAOz
-	 sPYpwA8ugIwX85XTzFh6XRHOtn3wU3akw2QA6NClgpg1dOi0W95tU9kHOeVcF8o9kTEtR
-	 40yNkYTpcMIYd50uuO/D65Q+KAut9WS9bhT9sElb5uDRCeG/Z9e9n5QNDtYh4G99Sog==
+	t=1798217543;
+	b=QnBLLYEfe7Y+ryA5XFZMMVc6LOVDGBtW4levqIQo6GBYVKIAhQdWJ3NbWVpA0usfpRaB
+	 7zgyDMnfVJuH0EL89HgP7cu68FGzRhTR/OKaPzgqDZmgpd4YjfcggQlb46da4ps0Is1HJ
+	 PMDpUyvDoV6yiiq0dx1380YQAEPTqd4vk3xA40MyzPZEeIP1oYLFDQAJb3hkmJ/0VEqWA
+	 EooWvzFQ7AKrRnz8d07vgfx+3g8fCC/Y4itlmD5B9iMYBhjlL2RMuJw4buhFeAGp/mylr
+	 5Zv7oOZFkYj0gxSqBtSa+fMQzT95HgnuTQj0GwPL1Q1aj6rBXo4iaAY6IZeQmdD8mPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798217391;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=hJYGQa+/KnvHd4u4OvoODxenOETUbrk/gedeJTijuoQ=;
-	b=FVKNHk+hBr/HO+iNSY/qOhHvYVgVlNmyfMIoPomWKTOEOhRj9kZ32JdS4MJ23rl2vYm+
-	 MTkH9lD5cLyWpYS5mqt5/nVaLHZV9gWFPZoUdRl9Zo+0/wMDVHRKMNnu/fgFpWF1XG4S2
-	 0Ce5eV7vFU36YK3Ri15sComBsCc1kj+okzgkACOpVnIXm2cv4TZFikQ8Dx44E7TTPCojI
-	 6Z19FM+KpH/BURTAD+kCKHwZL2ZtPnyhR91LLs0fmZUvcgS9bTgUEcM0EhVh6+Qbz1gxd
-	 h+9qHRyG/J+cOsX4K+hstZbAQTLsYmLdhNND3Xq/cjFCcqCFMFscVo+EFUUa6sSiqyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798217543;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=g67XyjaVJdwYJ07cJ1GqIOC7HeJKkZQiYdzCyCiRrTo=;
+	b=wA6NS7R7Ahc+f7syDOL5GAGaoY8fq2cNSCrYcxAdGi8TeqjgSbl5ASeoaQN1uZL8ulC5
+	 1/qBOk+aSlPviXqrNDg9VWMs55kTJfDOKFuz6z5gcMMMUPmWUbEHbz9OW7F6DYC9eB12Z
+	 HizVy2XVZMe2rHDJdwI/RJ9PeW1zlEI2Itrq/udqhjhdjPtF5U0/AOIv5gvghCDyx0hZV
+	 L5gawPfihS+e0Bsu1VVakjY6PZqJ63U5KvwnXndeoXBfuAVmgC34SZTy6DDFifyWSgbV2
+	 iMTq4bylb08hxevRNZfvikAfTenwfzX8bCGN2ISvoVz5LZDv7ThOZm/G2Gsoe+OLqaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oMHEQsgG;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ow81T6Gm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51CD3606A31F
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 16:49:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51CD3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91E06606A31A;
+	Fri, 25 Dec 2026 16:52:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oMHEQsgG
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f71330bc20so32720365ad.0
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 08:49:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798217391; x=1798822191; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hJYGQa+/KnvHd4u4OvoODxenOETUbrk/gedeJTijuoQ=;
-        b=oMHEQsgGCL67J/Y9TPIw/gqiowW/R2Wn8l1EKAlDLryD1QIsRojQkvZdT8fjXI9mVN
-         nooeCRyAoPbz0ZraBo5Zy22VaI8WyQb5ei9Tcw6edYONXLaa2yllcUU9+ffbO4Tnkx0a
-         4aKuAYapOVYcXCOdyJ/VjW/ubrMndQhZWRsf4hPORSAHFbZ8RguRhXuvF1R7qASjUIXl
-         S54/yf1d513qKxnOAg4CMBZXql8KuXPaIbAN4BO57NDkPbDo1o48o1lRcOS6QIv0mtIv
-         tM7PfrDvjbd5aMU4rglJqe1Ie/WfASspA0ocgVmPqZodbIn8kMmEkMuJb3t8FAXD04hR
-         9oZg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798217391; x=1798822191;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hJYGQa+/KnvHd4u4OvoODxenOETUbrk/gedeJTijuoQ=;
-        b=0aA5EMWKsGZntWyMvFXYRbFrtdPEOhhYlFivO6WeCDvJf+Svqfc1aUdr/xA/cAshku
-         mQjL8wfFR73BJ0UBHCpNQPoXXs/QgOKhVuki4h7SIWFa9H7KFhwmLg+TiOUO2o3ltKc2
-         IuxRwyqj2clYFtLvPCjDBy+aknVqd2hOV6pKB8BVqpXJ6PjOIDI0FVfOzxOpG3+pbF82
-         EBoytVaqArr7hmh6IT64HIrBwxaTymoZU3k148+4ew9HRhmfqGiWRLBgSnBprF/Y/d+H
-         ucwJK9iqXEMKG0CJld/B7n5qaOcemplbFC0TQjNYtFfM1BMO9aJTAFITmTdymK99j/B+
-         I+Qw==
-X-Forwarded-Encrypted: i=1; AL+hErFQgHKgdWWKZ1/0QAwzpInawUxkKETFC8uud5PR4CSZKAv8U14VSDM5ZuNe5/Twdi0q0x+JX3l3y9mQbSg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGMcY/ylZcO05VJN653gHUVviQo/CsUksYkA+2x0+A3GRq6LfS5
-	q9KKYV0auOC0tNnDsEBWv633XJjx/APkpWXfGZsysiTdrmc8odsQB8CZ
-X-Gm-Gg: AZFdTZeRE08+w6T+FPkXc8jgZ8QwbRIu/0/9oCh2AfJBgmcdaOrIV7I0SoDrXtHLVo1
-	cB2Hx1C+4zuIahJYEG77wahrQqa6TKQnLpIMXdTEZZs9eVfpXFVxmpGVDGMovoQrNNInCsjnPu6
-	MObT2ILggPFcHG9tC/So6Kfyla2WUO2lNbYDs1af+gQt07wLdQcBmvMrWN3EysiuvA1RZhifZVF
-	Yhh7houk583TPpCsO6vCa+O6U2uaGdNdj3HLWqyEZmocUWqfNXjm/K66oQQvki5eQfQPkah+Exr
-	eUBEMX+yWv06GDm3Jbldhwxab3H8OtY2ae48F68p5gKwwQARLG3Twba6OLFjBT3xSD4VriBxLsO
-	p/R8VcJrOlo3BV8hg09aXw9yEBCbRCF2kFOleYorwdofnpk2RXzdO0+nL8wb2R+3OEqMgfhGX8c
-	P59Wm/WDm3WyN1WpEJTP+YQXwvC1Fy4PBift8GEteh9wbPLQIGxhWFFRMctu/HAG5CE+h5uq6MB
-	8NruNRlByJK8W5fBXsx18TzmGCu+vtxNBekX8DAjW/wfIh/b8uSPDLnLaq13z1Y/9I0O5DrGnJC
-	46L0ZiP1UyBACYI2WZlXABffoxynUvTabjx+VZ6LmjYFjUvaNDszYv7OOIEDeFAanBlqrdt5qKe
-	NkoNcmaAOHcwkUTUvYHuzqz26DsQXwk6kKrI9MXbe7860cC9++7hcHjO63yc3+9SGT7Xgl3zO4K
-	lfy/WkZnGmbNs9cl4n1o2fS0TFOpB3UoxcmR1LjKpftG/zD5ykykk2nKZrbAh4OV6euhR8
-X-Received: by 2002:a17:903:943:b0:2f5:317:6712 with SMTP id d9443c01a7336-2f77210dabemr113377155ad.7.1798217390586;
-        Fri, 25 Dec 2026 08:49:50 -0800 (PST)
-Received: from chuang-Aspire-AL15-72P.tail34016f.ts.net (2001-b011-e00d-d45a-d6f1-3f54-eb44-6fee.dynamic-ip6.hinet.net. [2001:b011:e00d:d45a:d6f1:3f54:eb44:6fee])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5a0644bf3sm128151565ad.70.2026.12.25.08.49.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 08:49:49 -0800 (PST)
-From: Pin-Chien Chuang <1a2b3c4d5e17@gmail.com>
-To: Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Rice Lee <ot_riceyj.lee@mediatek.com>,
-	Macpaul Lin <macpaul.lin@mediatek.com>,
-	Eric Lin <ht.lin@mediatek.com>,
-	Peter Wang <peter.wang@mediatek.com>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Koichiro Den <den@valinux.co.jp>
-Subject: [PATCH] arm64: dts: mediatek: mt8195: Set UFS lane count
-Date: Sat, 26 Dec 2026 00:49:38 +0800
-Message-Id: <20261225164938.890426-1-1a2b3c4d5e17@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ow81T6Gm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D02BE1F000DA;
+	Fri, 25 Dec 2026 16:52:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798217543;
+	bh=g67XyjaVJdwYJ07cJ1GqIOC7HeJKkZQiYdzCyCiRrTo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ow81T6GmdExD1YcQ6DoiriCj2vD+pfMnV2vn9FVx/r4H241GzU9KJbyDicAfzRA4m
+	 EZNYzce1UHUmqcEsby1gTSN7S7TWzz3GFZ+LTYjOf7A9O7IIF//a9H4wKnQhuX3DpZ
+	 MmViYe4bphK8si8yDVVePlHMN/rEaRNNxy9FEOIaMyp8B3W0KrWfdA31jpo+mPTB7n
+	 yJqiGg/jpcLX5J3h9iJ9MwF/PplbXGNiBMDbVFCEfK2xS+aqZak0+MGG+XsjIj1REu
+	 xXRRTkeNP6q0G/g3TA7juqKmEmCP8MRLFluTJGf/lFrN44iB8tB3VMnQi5iBMIm9pf
+	 RigNd7ZgN3b2w==
+Date: Fri, 25 Dec 2026 22:22:12 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Bjorn Helgaas <helgaas@kernel.org>, linux-pci@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>, 
+	Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>, Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
+	David Matlack <dmatlack@google.com>, Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, 
+	Arnd Bergmann <arnd@arndb.de>, Niklas Cassel <cassel@kernel.org>, 
+	Sebastian Reichel <sebastian.reichel@collabora.com>
+Subject: Re: [GIT PULL] PCI changes for v7.5
+Message-ID: <ay37cId-OC_uU1oy@debian>
+References: <20261223210358.GA4064065@bhelgaas>
+ <CAHk-=wiFuSMO_+JfW6ZwNLambKxfLjfcA6cwkKDG+YRdey-TZg@mail.gmail.com>
+ <ay1laqjLLcimnjYA@debian>
+ <CAHk-=wghfy2RVDUxwog6Dk8ewNj_mQ-NRcj9KwDaJPddt7OFOQ@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,59 +65,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAHk-=wghfy2RVDUxwog6Dk8ewNj_mQ-NRcj9KwDaJPddt7OFOQ@mail.gmail.com>
 
-Since commit e72323f3b09f ("scsi: ufs: core: Configure only active lanes
-during link"), the UFS host controller fails to probe, so an ADLINK
-LEC-MTK-I1200 (MT8195) can no longer mount its root file system:
+On Thu, Dec 24, 2026 at 01:56:35PM -0800, Linus Torvalds wrote:
+> On Thu, 24 Dec 2026 at 11:22, Manivannan Sadhasivam <mani@kernel.org> wrote:
+> >
+> > The log in your revert has:
+> >
+> >     pcieport 0000:40:03.1: PME: Spurious native interrupt!
+> >
+> > I don't know the bus topology of your machine, so I'm going by your description
+> > of a device behind a suspended bridge.
+> 
+> So that's what I think is going on.
+> 
+>   40:03.1 PCI bridge: Advanced Micro Devices, Inc. [AMD]
+> Starship/Matisse GPP Bridge
+> 
+> The things behind that bridge seem to be just my GPU - an Arc Pro B50:
+> 
+>   49:00.0 PCI bridge: Intel Corporation Device e2ff (rev 01)
+>   4a:01.0 PCI bridge: Intel Corporation Device e2f0
+>   4a:02.0 PCI bridge: Intel Corporation Device e2f1
+>   4b:00.0 VGA compatible controller: Intel Corporation Battlemage G21
+> [Arc Pro B50]
+>   4c:00.0 Audio device: Intel Corporation Device e2f7
+> 
 
-    ufshcd-mtk 11270000.ufshci: Tx lane mismatch [config,reported] [2,1]
-    ufshcd-mtk 11270000.ufshci: link startup failed -67
-    ufshcd-mtk 11270000.ufshci: error -ENOLINK: Initialization failed with error -67
-    ufshcd-mtk 11270000.ufshci: probe failed -67
+Thanks. If 85658db5ce93 is the culprit, then the PME must have come from the GPU
+card, not from the Root Port. But since it is not certain, I'll stop guessing
+and wait for your testing.
 
-The SoC has one UFS lane per direction. MediaTek's factsheet for the
-MT8395 (Genio 1200) lists the storage interface as "UFS 2.1, 1-lane" [1].
-Without lanes-per-direction, the UFS platform driver defaults to two
-lanes. That had no effect until the core started to compare the
-configured with the connected lanes.
+> I do want to point out the "I *think*" part. The problem hasn't
+> happened since I rebooted with the revert, but it could have been a
+> one-off.
+> 
+> And I haven't been at the computer (although that AFK is exactly when
+> it did seem to cause problems due to it going into low-power mode).
+> 
+> Normally I'd do more testing and try to reproduce this and actually
+> make sure this was the cause. Not today.
+> 
+> So that revert was an informed guess. It seems to fix things. But
+> "seems" is important here.
+> 
 
-Set lanes-per-direction to 1. R-Car S4 had the same problem [2] and got
-the same fix in commit 8dc2615d5702 ("arm64: dts: renesas: r8a779f0: Set
-UFS lane count").
+Understood. Happy holidays!
 
-Fixes: a28f98103890 ("scsi: arm64: dts: mediatek: mt8195: Add UFSHCI node")
-Link: https://www.mediatek.com/hubfs/Factsheet-Genio-1200.pdf [1]
-Link: https://lore.kernel.org/20260911073058.253000-1-den@valinux.co.jp [2]
-Cc: stable@vger.kernel.org # 7.2+
-Signed-off-by: Pin-Chien Chuang <1a2b3c4d5e17@gmail.com>
----
-- Tested on an ADLINK LEC-MTK-I1200 with v7.4. Without the property the
-  root disk is missing, with it the board boots. For the test the property
-  was set in the board file, which gives the same device tree.
-- mt8395-genio-1200-evk-ufs and mt8395-radxa-nio-12l enable the same
-  controller without the property. I could not test them.
-- The thread in [2] asks whether other platforms are affected. MT8195 is.
-- I used an AI coding assistant (Claude Code). It found the cause from the
-  boot log of my board, ran the tests and wrote the patch and this text.
+- Mani
 
- arch/arm64/boot/dts/mediatek/mt8195.dtsi | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/arch/arm64/boot/dts/mediatek/mt8195.dtsi b/arch/arm64/boot/dts/mediatek/mt8195.dtsi
-index 9aaf8b6edcb5..6f96f89eab5d 100644
---- a/arch/arm64/boot/dts/mediatek/mt8195.dtsi
-+++ b/arch/arm64/boot/dts/mediatek/mt8195.dtsi
-@@ -1489,6 +1489,7 @@ ufshci: ufshci@11270000 {
- 			freq-table-hz = <0 0>, <0 0>, <0 0>,
- 					<0 0>, <0 0>, <0 0>,
- 					<0 0>, <0 0>;
-+			lanes-per-direction = <1>;
- 
- 			mediatek,ufs-disable-mcq;
- 			status = "disabled";
-
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
 -- 
-2.34.1
-
+மணிவண்ணன் சதாசிவம்
