@@ -1,98 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798180039;
-	b=WlJIDDTTAXUD27Bwgxt6M0J7SnApPsfb8HJfm7udIsSNgUa1+9El6EsnJVwREovKOIPk
-	 HAGhw9afmw0Uu4z1C55082GZVIXQlvGmFSa3+AarvdYH7wWVwlHTzs8Jlp+09yT10ljGP
-	 TF3Ju+ldoQ2wLnBTjpOIE538Up4R45Q6akSEAYqW+K/wLv1u+SNF0/3mPsGaoBEUwH2X7
-	 jYvPEOP59WHbXUBdxi+CjYctexMsRzdCeAxqNAfIMGfVoBv6r+w1KgLyRYXhnhDNx8bIh
-	 1LN2eEGJKVjqnffr0iIDuFDxj1jyrfaswTbInyO3K/jjQQEAQNrNDUpMaHECR/ashAQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798180039;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=P72uagoVIw6CJ9CNI7LFJrJlKryItoDFl8HXMMjNwH8=;
-	b=lanSfNF6IGSYFCFszbLY6E/BzN7pJI2iP7ZPjqPW1LuzS15+g3zAnR8s+3PbUGMPRqoM
-	 fCEDLY1CM5dul0f3NQ9Um2ZwAQkoI3xiQW1LAmRBnvwkzKFrlJjsBLKOOz8wK8St5ewd2
-	 0sK8ZtgkPBXRPnmhMepYfrJgsNI8OEQXz4VAkMitbiysl8/R3URoi8tNA3EXABZVLwE+a
-	 /z5SLAQWo39cmPf+2xew3LBogooRBn0QX/2RxDoun6BGg7dB54ZSi9u12/nWLxqw0wpVr
-	 kR01LkQPUAa2juc5rRAwNGpzHJFBW+Cn9zZw3gnRIlF9vFNS941gCXgFsLKOEnO/VtA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="z2+6/98r";
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798180445;
+	b=mo5hKJNYLGGke/SKEkrB9i1JMr5yTi0qYSccQeXF42QAoKlx+XozAw55RSp9IDBsKtMr
+	 uNz7OM4LxM1wbE1jSFqNTP7ivzWth+VPUhpaOQxfcgfnoiZnOCu6PACiJcaVpxCrQh1wK
+	 khH0cLu753MKztAs2LTxQVMnHcJDWfDwGXSBPSJCnXceEWFqdjylGGKSl4b6sAItPgVFP
+	 IIY7QbxvMiDQ1wRegOXYO9V6ZE1m0myZpCIa6aHY8jOhIJdJ7s9Xq1eJlihD73Qy1jUi8
+	 TyeIseIY2vdg+jmClXtRjFsVobxow19AcOY3rJrzrpqA+FKhdizSwbleL7NQ4Sx7QDA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798180445;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=zcaLyMiM8/dD/RytsTyPCFYS2LPLuSqGN6pcgnCDe7Q=;
+	b=etfP+Koqy61r2w4NnZ5Lg5YLPoSlrlbLwJ0X6yPFR76gMHpGGvMwr0zApx5L7KiLpf+Z
+	 BbV7YmT52vz94WbubzIed6yJq50AWysOTIasgI6mwQ+7YE2IsnU1B0ryNM2+xrJqV5C48
+	 FSfii/2zgRcKuJNZ9Y5KJFBAAIv8Mza2Hq8oCOa/8b79qVUHVcDjRR2tIsIJIbgcHJYnr
+	 48PNp00kcaMzNyUivaKVIolorLOuV0LPhXF89rag8D+62lSDpf5K/6tjOf1sBs9rH4UzC
+	 oRTST/1SxAcNLHJVVa3zjBN4QTe7BZn+6T2fbWiUlTEQooKpS2Exz1sPoOfOXaM12dg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhAoQLsb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A54DF606A31A;
+	Fri, 25 Dec 2026 06:34:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhAoQLsb
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798180445;
+	b=odbqcA9wUHWxwniTVwpqBdS/NBXZsfLyoNajNiAYMR7DbvDlp7SiqQ3rJ6n1jomPbObo
+	 tbbE+ZqmtsOnOQQYSvIeIbUIrFG2EW9r/iiifariXgv3CsFNRgnUU4niBDGM78vkYHn/O
+	 5wwfRL9xGcJI1bY8tEGum3UZy/2sNH5hNNj9xPayTqJkNWe377nP9OvExEP2H8J5lPjdZ
+	 PHGujQS6Hr2Lo+Nxm13qGdZ/moRxBSRwsbE89dvNxFx/K+rQ94QfykKD2OzHUEa9yKQF2
+	 QULBwgJ7tZ1CjImu9OrdVh/SOqWwcEVKaFYnx41ZSUse+5dPlbfisjiBZwrcOEzBl5g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798180445;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=zcaLyMiM8/dD/RytsTyPCFYS2LPLuSqGN6pcgnCDe7Q=;
+	b=0yw+Se3GANi7Sr9IY/U7hfrTlUbnorrDZRTDb1qzcJjBQzYRNpkV8wPQ785pEtRERA9D
+	 w0y17sLqpd0lIOFruu7lg2NkLr1Dxy0IJvW0OsCJo3KUvX+rfXHaFF7OF4syz7W3vj5Nx
+	 slVwefWAgG/5t3ho6isUL0j2hJ0D1x0eLIVnKWXSwJhdkG+LudwYRBHBln7CWeblI7W/s
+	 g8D+Ya7Kj5/v5KTLaWqr//BzuTbPOAKi03iFPQR2AOiwxIlluh4bM58EDCdtHJcI6fnft
+	 VIA7wD4v9Ph9mmVzgjTJCwV0hDiFvtVOrS5JObh8R6KXfmp+UHtOLB63jtH9FJccpJQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F0EC606A324
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 06:27:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F0EC606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z2+6/98r
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38abd922fc3so5177112eec.0
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 22:27:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798180037; x=1798784837; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=P72uagoVIw6CJ9CNI7LFJrJlKryItoDFl8HXMMjNwH8=;
-        b=z2+6/98r5ZHVqp71HfcbG5b1D3bTvCS9VUYL8XEqeQQozBC6HgIuxuvkOiKcphvRlW
-         3U7bmoQKQ65AQXytQhPPFHObZO6VE3L4UIKPhcmed1ytIjB46SyuCmH1A86hgbpUOuTk
-         nKV0Ig5flkyIIlI91WbnEpYlv2lfoGl4tg/irLi1JYBt/fP9wwNWZXAxHFcphHWLNEKE
-         yBoXd04gsfPyJM6TCX48GXQvwWNroODMINTqoftvak2EMeJA72RVtnMkWqtYVg6kbbXv
-         3wMlaeDwItL2lUp+UcgXTD5viXd1bEOpoO8KMlL1vtRAtCxZU9lOIdBN9Tu219Qx46SG
-         W9lg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798180037; x=1798784837;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=P72uagoVIw6CJ9CNI7LFJrJlKryItoDFl8HXMMjNwH8=;
-        b=INqzzWVDb4HO1eakrfKBO9KRuwQUWStoeS/oA6sV0rVUBQzpk12GcLDjfM3thoEbR7
-         wlbG9Uc9izAwQ8SmEs0fbxJaSB/f/8Y6q9+RjfP+Vdw29XMoeUbJp1jkOqBM7QJljx2I
-         W29+ivseSKkZ10ibPFc7zxtB/9o+lIvlH2spdClLCh5n1dJ0j/sABgUXxGgqkZ5jC1Y2
-         sBetJ1d5gkFvuKumg3J5LduVJPQK2dOf/8hAeHw7BRVSIp4AnrTr06OeaCVYuUOCcjiJ
-         BfD4KOF0nww5wrTdCacYymudEcY78OkWoS1AKCKo+GRQelZp+gAb3vg1eA/uOtBtAt9t
-         CepQ==
-X-Forwarded-Encrypted: i=1; AL+hErGIHAi4ApsaI33zdyfWXDNaDbrhlvLk+8IypH+7ILgjPvz+fiadnwep5xJPvlbs0BvNfLNLrqagfT3QuFU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHcwJd156VHAuQjNyz+iJQb5LMhFdDJ9IZKR0mu8h3PPhR2z/1L
-	N6OElKywWjzt/WSfA6IVL5T3xZGk+9ayWNhApAd1op+axYFB8WG86L+9
-X-Gm-Gg: AZFdTZeoMhMZ209Bmcq0sHEMvwzNXIGJROVxJ852BR/180lcFfHmHgRAi3lAgJS28lk
-	225rV7GXebG30JCg3ZG2ASC7roQcCn5fNEn8GYtIwefKmq0kLzZXP7oeRflc8UwAw0UlDoGOeuD
-	P7gm6QPfzmjjm3/9Jyk4hxH2iviym8ohl1zyW9+lu4l/b+LaKHLG0atHAz/vkaYWPqXFPXMkdrK
-	0rajep+nuppMo0lNuCLy1ePb8FxFpo4oJv681dVUBvJB7T7flUasFSeXjD0LHRLVM0f/h+jikfS
-	/ceEmyJsuzxPgdmtfH570rFYcaHMrml6LMJH2WCqDe2oQJZYLz5J0Z7D9csulQVJksHmD2ejAem
-	SRhvyNoi9v+rBBrYj2/l8CLQyJCo/s7/X/RhIFtnZ7SHsGuVwYj6lu+1COzRL/cZ2FOtWsIGB/1
-	i736h23Aai/pxYL3u+Sqxk+JvQevbcHI2lpBCyqhOdsaUnSKT2siXk8UsEqn6jPCijO0JRlnaUF
-	DjnmF/LqUBuIRpLilXTgqnUtNDy+WVEaEWdpXzJHAqeKwgH99ToGZ5ujZXX3zYvfz6NRNsAiAVa
-	eXT/f3sgtdXk2drQrE3gGfeWfrLjGLJ4rWXVJyTogS6atUNUwcNpcSMvFuefYbao1DswWcIeqeo
-	jQR4oKt6jg8FxcYYiJgJAhP7h22ZKMuVNyLZwRX0QIpp9CbkW9Y/6ByK0e1cmrg==
-X-Received: by 2002:a05:7300:7481:b0:361:167c:2364 with SMTP id 5a478bee46e88-38b2783baeamr19163740eec.8.1798180037325;
-        Thu, 24 Dec 2026 22:27:17 -0800 (PST)
-Received: from nugod-NUC15CRHU5.tail9f095a.ts.net ([218.237.104.87])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d11f40658sm20876903eec.28.2026.12.24.22.27.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 22:27:16 -0800 (PST)
-From: HyeongJun An <sammiee5311@gmail.com>
-To: broonie@kernel.org
-Cc: oder_chiou@realtek.com,
-	shumingf@realtek.com,
-	jack.yu@realtek.com,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	HyeongJun An <sammiee5311@gmail.com>
-Subject: [PATCH] ASoC: rt715-sdca: Fix event generation in gain and switch put
-Date: Fri, 25 Dec 2026 15:27:10 +0900
-Message-ID: <20261225062710.716222-1-sammiee5311@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.kernel.org (Postfix) with ESMTPS id F3EB21F000DA;
+	Fri, 25 Dec 2026 06:34:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798180445;
+	bh=zcaLyMiM8/dD/RytsTyPCFYS2LPLuSqGN6pcgnCDe7Q=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=XhAoQLsbGoNZNeLLxl1cbrIkBpJi9q0AD135qIXs2g2lcJgAlMmJ3ft+lu7YqXEw8
+	 WLhkKvhTyh0FGHR/plh1OWDIoQ+vZgJe4JPddarA3pVq/vzpssZYR+z6GXmbkx3BUW
+	 +UiXyC/XrbdCkf345HJRWw3/nQV7gcgjUQ8s3p3L+X5aqanPgZEEA7GRS8ys8SHQXa
+	 +3YUCGDdmpPPAUUv5oapW2Po57FTwk5jlVKBGxLd8pefWB73gucyw60m+GPvZ9s2wr
+	 7X/iH1D6mnIbJJPXBu42QaHt2VbCg9wEANgpHwqaMOhFNdmPuClhZ8b2s59k6RvmlU
+	 Kzw0KtJqKR4wQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8577657850;
+	Fri, 25 Dec 2026 06:34:04 +0000 (UTC)
+From: Alexandre Hamamdjian via B4 Relay <devnull+azkali.limited.gmail.com@kernel.org>
+Date: Fri, 25 Dec 2026 13:34:04 +0700
+Subject: [PATCH v3] usb: chipidea: host: Bounce pre-mapped URBs properly
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,193 +82,139 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261225-chipidea-premapped-urb-v3-1-3feb5d62db16@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0K6toa2oaAr72FctNMWxog0LTQaw
+ t2luGFjXL7Mn/dmEm1AG8m5mEmwCSMOzxXEoSDQqWdrKZqVCS+5ZJw1FDr0aKyiPtheeW8NnYK
+ mWgIoUQrDHZD1eb06fG3i6+3LcdJ3C2O25UWHcRzCeysnlnd/I4lRRsGBZJWoedlUl7ZX+DjC0
+ JMcSXyvOf3U8KypNVPOSSEN32uWZfkA2Ms3jBUBAAA=
+X-Change-ID: 20261218-chipidea-premapped-urb-b6cca303d2fc
+To: Xu Yang <xu.yang_2@nxp.com>, Peter Chen <peter.chen@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Dmitry Osipenko <digetx@gmail.com>, Thierry Reding <treding@nvidia.com>, 
+ Peter Geis <pgwipeout@gmail.com>
+Cc: =?utf-8?q?Micha=C5=82_Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>, 
+ Xu Yang <xu.yang_2@oss.nxp.com>, linux-usb@vger.kernel.org, 
+ linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Alexandre Hamamdjian <azkali.limited@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798180443; l=4069;
+ i=azkali.limited@gmail.com; s=20260510; h=from:subject:message-id;
+ bh=Obq03Jq/tT2AReG1NCtVZW54PEVFLHiKUZMPEbaRB0A=;
+ b=LKfdmhNb1xzC8+D6YeOxE1RHAW42zco4l4BJ+3wvpc//lz/n8qewBAJ5gkshovvVBV8jFlGRn
+ HY4oWaKCdcdD5JZpFavSWa2BYbm5Q/Zkw453rANTVRUwDPyjCz5yf9P
+X-Developer-Key: i=azkali.limited@gmail.com; a=ed25519;
+ pk=I0Z0IdCdQJqNGX+FQUnXhrHg950u3cM6Xzz3YT6JOyQ=
+X-Endpoint-Received: by B4 Relay for azkali.limited@gmail.com/20260510 with
+ auth_id=774
+X-Original-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+Reply-To: azkali.limited@gmail.com
+Content-Transfer-Encoding: 7bit
 
-The volume, boost and switch put callbacks detect a change by comparing
-the new values with arrays in the private data. There is one array per
-callback, not per control, so FU02 and FU06 Capture Volume share one,
-for example. After a write to one control, a write to the other can
-report a change when there is none, or miss a real one.
+From: Alexandre Hamamdjian <azkali.limited@gmail.com>
 
-Compare with the current register value instead, as rt722-sdca does,
-and use the update_bits() result for the switches. This fixes three
-event_spurious failures in mixer-test.
+With URB_NO_TRANSFER_DMA_MAP the controller uses urb->transfer_dma, so
+replacing urb->transfer_buffer with a bounce buffer changes nothing: the
+transfer still goes to the original buffer, and for IN the untouched
+bounce buffer is then copied over the received data.
 
-Fixes: 20d17057f0a8 ("ASoC: rt715-sdca: Add RT715 sdca vendor-specific driver")
-Signed-off-by: HyeongJun An <sammiee5311@gmail.com>
+This breaks the SHIELD Portable (Tegra114) gamepad: its 14-byte HID
+reports never change.
+
+Check the alignment of transfer_dma for these URBs and drop the flag
+while the bounce buffer is in place, so the core maps it. transfer_dma
+and the flag are restored afterwards. Pre-mapped URBs without a CPU
+address or with an sg table are left alone.
+
+Fixes: fc53d5279094 ("usb: chipidea: tegra: Support host mode")
+Cc: stable@vger.kernel.org
+Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
 ---
-Tested on a Dell Latitude 9420 (rt714). Writing the same new value to
-FU02 and then FU06 Capture Volume gave no event for FU06 before this
-patch, and gives one now. mixer-test goes from 6 to 3 failures. The
-other 3 are about out of range values.
+Tested on the NVIDIA SHIELD Portable (Tegra114, roth) on v7.4-rc7:
+the built-in gamepad reports stick and button state again.
 
-The hardware test was on an earlier base, and on for-7.5 the patch is
-only build tested.
+I wrote v1. The v2 rework and v3 review updates were drafted with an AI
+assistant; I reviewed them and tested them on the device.
+---
+Changes in v3:
+- Rename original_flags to no_dma_map_flag since only
+  URB_NO_TRANSFER_DMA_MAP is saved.
+- Restore urb->transfer_dma and URB_NO_TRANSFER_DMA_MAP unconditionally
+  in ci_hdrc_free_dma_aligned_buffer().
+- Link to v2: https://patch.msgid.link/20261219-chipidea-premapped-urb-v2-1-c7b1aff636d2@gmail.com
 
-I prepared this with Claude Code.
+Changes in v2:
+- Bounce unaligned pre-mapped URBs instead of skipping all of them
+- Fixes tag points at the commit that added the bounce code
+- New subject, was "Do not bounce pre-mapped URBs"
+- Link to v1: https://patch.msgid.link/20261218-chipidea-premapped-urb-v1-1-cfc615372085@gmail.com
+---
+ drivers/usb/chipidea/host.c | 20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
 
- sound/soc/codecs/rt715-sdca.c | 66 ++++++++++++++++-------------------
- sound/soc/codecs/rt715-sdca.h |  4 ---
- 2 files changed, 31 insertions(+), 39 deletions(-)
-
-diff --git a/sound/soc/codecs/rt715-sdca.c b/sound/soc/codecs/rt715-sdca.c
-index 503c7715843ea..26329c65b3523 100644
---- a/sound/soc/codecs/rt715-sdca.c
-+++ b/sound/soc/codecs/rt715-sdca.c
-@@ -127,6 +127,23 @@ static inline unsigned int rt715_sdca_get_gain(unsigned int reg_val,
- 	return reg_val;
- }
+diff --git a/drivers/usb/chipidea/host.c b/drivers/usb/chipidea/host.c
+index 3862aebccb23..746c4ba13f1f 100644
+--- a/drivers/usb/chipidea/host.c
++++ b/drivers/usb/chipidea/host.c
+@@ -32,6 +32,8 @@ struct ehci_ci_priv {
  
-+/*
-+ * Report whether writing @val to @reg changes the gain, by comparing it
-+ * with the current register value of this control.
-+ */
-+static int rt715_sdca_gain_changed(struct rt715_sdca_priv *rt715,
-+				   unsigned int reg, unsigned int val)
-+{
-+	unsigned int old;
-+	int ret;
-+
-+	ret = regmap_read(rt715->mbq_regmap, reg, &old);
-+	if (ret < 0)
-+		return ret;
-+
-+	return old != val;
-+}
-+
- /* SDCA Volume/Boost control */
- static int rt715_sdca_set_amp_gain_put(struct snd_kcontrol *kcontrol,
- 		struct snd_ctl_elem_value *ucontrol)
-@@ -139,17 +156,13 @@ static int rt715_sdca_set_amp_gain_put(struct snd_kcontrol *kcontrol,
- 	int ret;
- 
- 	for (i = 0; i < 2; i++) {
--		if (ucontrol->value.integer.value[i] != rt715->kctl_2ch_orig[i]) {
--			k_changed = 1;
--			break;
--		}
--	}
--
--	for (i = 0; i < 2; i++) {
--		rt715->kctl_2ch_orig[i] = ucontrol->value.integer.value[i];
- 		gain_val =
- 			rt715_sdca_vol_gain(ucontrol->value.integer.value[i], mc->max,
- 				mc->shift);
-+		ret = rt715_sdca_gain_changed(rt715, mc->reg + i, gain_val);
-+		if (ret < 0)
-+			return ret;
-+		k_changed |= ret;
- 		ret = regmap_write(rt715->mbq_regmap, mc->reg + i, gain_val);
- 		if (ret != 0) {
- 			dev_err(component->dev, "%s: Failed to write 0x%x=0x%x\n",
-@@ -174,17 +187,13 @@ static int rt715_sdca_set_amp_gain_4ch_put(struct snd_kcontrol *kcontrol,
- 	int ret;
- 
- 	for (i = 0; i < 4; i++) {
--		if (ucontrol->value.integer.value[i] != rt715->kctl_4ch_orig[i]) {
--			k_changed = 1;
--			break;
--		}
--	}
--
--	for (i = 0; i < 4; i++) {
--		rt715->kctl_4ch_orig[i] = ucontrol->value.integer.value[i];
- 		gain_val =
- 			rt715_sdca_vol_gain(ucontrol->value.integer.value[i], p->max,
- 				gain_sft);
-+		ret = rt715_sdca_gain_changed(rt715, reg_base + i, gain_val);
-+		if (ret < 0)
-+			return ret;
-+		k_changed |= ret;
- 		ret = regmap_write(rt715->mbq_regmap, reg_base + i,
- 				gain_val);
- 		if (ret != 0) {
-@@ -210,18 +219,14 @@ static int rt715_sdca_set_amp_gain_8ch_put(struct snd_kcontrol *kcontrol,
- 	int ret;
- 
- 	for (i = 0; i < 8; i++) {
--		if (ucontrol->value.integer.value[i] != rt715->kctl_8ch_orig[i]) {
--			k_changed = 1;
--			break;
--		}
--	}
--
--	for (i = 0; i < 8; i++) {
--		rt715->kctl_8ch_orig[i] = ucontrol->value.integer.value[i];
- 		gain_val =
- 			rt715_sdca_boost_gain(ucontrol->value.integer.value[i], p->max,
- 				gain_sft);
- 		reg = i < 7 ? reg_base + i : (reg_base - 1) | BIT(15);
-+		ret = rt715_sdca_gain_changed(rt715, reg, gain_val);
-+		if (ret < 0)
-+			return ret;
-+		k_changed |= ret;
- 		ret = regmap_write(rt715->mbq_regmap, reg, gain_val);
- 		if (ret != 0) {
- 			dev_err(component->dev, "%s: Failed to write 0x%x=0x%x\n",
-@@ -349,7 +354,6 @@ static int rt715_sdca_put_volsw(struct snd_kcontrol *kcontrol,
- 	struct snd_ctl_elem_value *ucontrol)
- {
- 	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
--	struct rt715_sdca_priv *rt715 = snd_soc_component_get_drvdata(component);
- 	struct rt715_sdca_kcontrol_private *p =
- 		(struct rt715_sdca_kcontrol_private *)kcontrol->private_value;
- 	unsigned int val[4] = {0}, val_mask, i, k_changed = 0;
-@@ -360,23 +364,13 @@ static int rt715_sdca_put_volsw(struct snd_kcontrol *kcontrol,
- 	unsigned int invert = p->invert;
- 	int err;
- 
--	for (i = 0; i < 4; i++) {
--		if (ucontrol->value.integer.value[i] != rt715->kctl_switch_orig[i]) {
--			k_changed = 1;
--			break;
--		}
--	}
--
- 	for (i = 0; i < 2; i++) {
--		rt715->kctl_switch_orig[i * 2] = ucontrol->value.integer.value[i * 2];
- 		val[i * 2] = ucontrol->value.integer.value[i * 2] & mask;
- 		if (invert)
- 			val[i * 2] = max - val[i * 2];
- 		val_mask = mask << shift;
- 		val[i * 2] <<= shift;
- 
--		rt715->kctl_switch_orig[i * 2 + 1] =
--			ucontrol->value.integer.value[i * 2 + 1];
- 		val[i * 2 + 1] =
- 			ucontrol->value.integer.value[i * 2 + 1] & mask;
- 		if (invert)
-@@ -388,11 +382,13 @@ static int rt715_sdca_put_volsw(struct snd_kcontrol *kcontrol,
- 				val[i * 2]);
- 		if (err < 0)
- 			return err;
-+		k_changed |= err;
- 
- 		err = snd_soc_component_update_bits(component, reg + 1 + i * 2,
- 			val_mask, val[i * 2 + 1]);
- 		if (err < 0)
- 			return err;
-+		k_changed |= err;
- 	}
- 
- 	return k_changed;
-diff --git a/sound/soc/codecs/rt715-sdca.h b/sound/soc/codecs/rt715-sdca.h
-index e5d6928ecaba3..66e268157d04e 100644
---- a/sound/soc/codecs/rt715-sdca.h
-+++ b/sound/soc/codecs/rt715-sdca.h
-@@ -30,10 +30,6 @@ struct rt715_sdca_priv {
- 	int l_is_unmute;
- 	int r_is_unmute;
- 	int hw_sdw_ver;
--	int kctl_switch_orig[4];
--	int kctl_2ch_orig[2];
--	int kctl_4ch_orig[4];
--	int kctl_8ch_orig[8];
+ struct ci_hdrc_dma_aligned_buffer {
+ 	void *original_buffer;
++	dma_addr_t original_dma;
++	unsigned int no_dma_map_flag;
+ 	u8 data[];
  };
  
- struct rt715_sdca_kcontrol_private {
+@@ -397,6 +399,8 @@ static void ci_hdrc_free_dma_aligned_buffer(struct urb *urb, bool copy_back)
+ 	temp = container_of(urb->transfer_buffer,
+ 			    struct ci_hdrc_dma_aligned_buffer, data);
+ 	urb->transfer_buffer = temp->original_buffer;
++	urb->transfer_dma = temp->original_dma;
++	urb->transfer_flags |= temp->no_dma_map_flag;
+ 
+ 	if (copy_back && usb_urb_dir_in(urb)) {
+ 		size_t length;
+@@ -415,11 +419,20 @@ static void ci_hdrc_free_dma_aligned_buffer(struct urb *urb, bool copy_back)
+ static int ci_hdrc_alloc_dma_aligned_buffer(struct urb *urb, gfp_t mem_flags)
+ {
+ 	struct ci_hdrc_dma_aligned_buffer *temp;
++	bool aligned;
+ 
+ 	if (urb->num_sgs || urb->sg || urb->transfer_buffer_length == 0)
+ 		return 0;
+-	if (IS_ALIGNED((uintptr_t)urb->transfer_buffer, 4)
+-	    && IS_ALIGNED(urb->transfer_buffer_length, 4))
++
++	if (urb->transfer_flags & URB_NO_TRANSFER_DMA_MAP) {
++		if (!urb->transfer_buffer || urb->sgt)
++			return 0;
++		aligned = IS_ALIGNED(urb->transfer_dma, 4);
++	} else {
++		aligned = IS_ALIGNED((uintptr_t)urb->transfer_buffer, 4);
++	}
++
++	if (aligned && IS_ALIGNED(urb->transfer_buffer_length, 4))
+ 		return 0;
+ 
+ 	temp = kmalloc(sizeof(*temp) + ALIGN(urb->transfer_buffer_length, 4), mem_flags);
+@@ -431,7 +444,10 @@ static int ci_hdrc_alloc_dma_aligned_buffer(struct urb *urb, gfp_t mem_flags)
+ 		       urb->transfer_buffer_length);
+ 
+ 	temp->original_buffer = urb->transfer_buffer;
++	temp->original_dma = urb->transfer_dma;
++	temp->no_dma_map_flag = urb->transfer_flags & URB_NO_TRANSFER_DMA_MAP;
+ 	urb->transfer_buffer = temp->data;
++	urb->transfer_flags &= ~URB_NO_TRANSFER_DMA_MAP;
+ 	urb->transfer_flags |= URB_ALIGNED_TEMP_BUFFER;
+ 
+ 	return 0;
 
-base-commit: f0c110f765ceafb3e899298d80b6db61e607f8da
--- 
-2.43.0
+---
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+change-id: 20261218-chipidea-premapped-urb-b6cca303d2fc
+
+Best regards,
+--  
+Alexandre Hamamdjian <azkali.limited@gmail.com>
+
 
