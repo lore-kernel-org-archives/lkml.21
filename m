@@ -1,114 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798193377;
-	b=kseS+id01WDbuMG8MfoV2CIUPFBs8emt8QBHsFKXYKJPxY2FJIcosdXgEbU2Zosydzf2
-	 BrKaXe0XDtu1V2dIHdjgygZNE+dmPHYrx/tSePBIG4Ddp5cLd5OCfx+1VF+AJsu7tqznp
-	 TtPcF83QelZzhvn/M3+/vozSU2Sx/i75OQPOEBnHK0jH8CuHqIo1Z32kFCPyBmSmo2o9b
-	 /jTiRABAa75/x+AMr8YstQ8bLnhQdqrr3/AZrKhmf6Q32LHc5VV1Muh7heCMhv6jD4iu3
-	 LaENqF6LgrGtigVhPip1SHd0SQIiUdTbB7ZxCIYyCDFtCPrLea07v7yix6pKWRMuyZw==
+	t=1798193431;
+	b=Whka21FSPBgjlamED3DPzOpoGvNNjsXqkJ0FiipesfaMolrzn4Ntl4J+zABWFHZLxVGM
+	 NvfF3JAWWfsjfPXKYzvu9S/SYIU9Cs7PN87ZQdQLxCmJbuNjAGEUTGV9ruwBuu1GJVTDx
+	 RoHZy1ncYjm4WjcpZ6bPyy80abxHxcbleUQGvOS6UjrnR/dmjVyKcUkxG1fwxZ0M/xYO3
+	 toKV4PK0LZFgFj3H26X2FQU88nYQabYRnwH4HCnfzrvLuqeBXczx1qhBbLATGzPHc86r0
+	 478cyev3/wta6JgAFQUCNr+QOykXUSEsULWTjI2CwhXi/7GwIKOwZcXSScq9tlYvo0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798193377;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=jhYCwTSW9Nn2Di7Ii50Mpd9aVYd5UU5ROW/7ak9/gVo=;
-	b=B8aV5mo5eYv0d8AFhRlR7Gm2j34pwsKpLuvk0nJSIseFu8oiSMEM07mc6GdcCD3cXapH
-	 dxoC9rCHMnZKdWAG11FXOwvl5kE3koPf3CTZyZrQaszF+EdlSPY0BYrIOd8uOmyuGMguv
-	 BvTIgcvPvBjcxpF5k5FvEH7WIjIyIR8mjeHcsCBYi+AqZp/MRRAptMMeZ6vrz2Fyidhnb
-	 B/3ZdpM67rCamyhQ3egSjY/PPXbmIWSuFHLgceRQAHD5FkAGLe9FiB+fIg9o6cHQLiVlY
-	 ODQPiq2MZ33V9yAjkQXxS+HlwLJXVJ6RsvkiqNnklFRQ4/BdZ24MQNYggHg7+bPqkiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798193431;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=1le3lstdvdacRTHoyTTPgsAQbrKCwAxRNNtgi5zuzFg=;
+	b=S2olEZZyT414LGwvc6KdvZJ6bWcHpOVAsHuHhYHVYWsrmSuysWaYk8ZdCoNFqkYlgJvx
+	 kcETsjslLTzKEr+6vJXO5zoTqYnSEyJkd7HgBj7y1lNikPad0tVtVc92GAEf5ockUvyjh
+	 fpAQPyymkxE+5XZhZGINO5tVatFLB/klyCfbxWWeE+rqbkCANmEQQd7r1R+utkAvrDvCL
+	 +g57Z6fuQWupXv+v3wAd2rNioioxAonsLLduQePqx/aYIvTCWEroB9RU9LpeYV/bAyu2T
+	 k0tG3U5xHr/LDvb2H8A2IPfbjnhWi+IoXyA/5gpHkkvOKzARMjT0oPF72yhcX5Em31g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JGwHN7jE;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Lr6eU49N;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ajrn69f2;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFA72606A31F
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 10:09:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFA72606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DBF0606A31F
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 10:10:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DBF0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JGwHN7jE;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Lr6eU49N
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798193375;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=jhYCwTSW9Nn2Di7Ii50Mpd9aVYd5UU5ROW/7ak9/gVo=;
-	b=JGwHN7jE2JYMkTZbG1xxM5phV7+jxXr+3G/hvu3snpFJ3c+Kh1bquyYU33mYAtHVsG4foB
-	uyJmZ4WexYsHz08jl/O9xD5ZpyrchSnyg6l+OWj818QnRK+10mlN8zicry0VLmRdKaQb8z
-	JqQ/7g7knbjTiePAKN1ZaVyJMykAzU0=
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
- [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-517-I-7EwfbBPbSQW2eUsDjnoQ-1; Fri, 25 Dec 2026 10:09:34 +0000
-X-MC-Unique: I-7EwfbBPbSQW2eUsDjnoQ-1
-X-Mimecast-MFC-AGG-ID: I-7EwfbBPbSQW2eUsDjnoQ_1798193373
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bde266c90aso13372435e9.2
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 02:09:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ajrn69f2
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38aa699ce1cso5820223eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 02:10:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1798193373; x=1798798173; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jhYCwTSW9Nn2Di7Ii50Mpd9aVYd5UU5ROW/7ak9/gVo=;
-        b=Lr6eU49NVUZGqkFb6zCIzVIalZEnhIe7d7QLBsof/GLV0tN65E8bClm1RTHBFhUZuG
-         +6hhgAEiF7Tg7hztWTKAtLB2F2PPaELpUCXPnpgD/NDSOeC9Cs2d66ZOQDbKvLs9a+l3
-         vZ1smHxB3lVyds5UjOUG+7OPn1saTQEKUTbOqDFVSY+0c5bPt4RjhdcRZo2oopHsAJTA
-         Pn/qVmK7GxM+6b7rBo/UiZevWNSoJmHQX6FJLtoiHq470tKk/eTICUuaguD6dkTMuQWk
-         MFO/H4RQayHwwRAUrKpOuWgACC156eoS2Igk9SgZendALsvgyMFJ3Bb4EaupfQF2/o5J
-         oufQ==
+        d=gmail.com; s=20260707; t=1798193430; x=1798798230; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1le3lstdvdacRTHoyTTPgsAQbrKCwAxRNNtgi5zuzFg=;
+        b=ajrn69f29H90Fw9EVLKkzTopENMliIUEj2FN2AnuoCEu+htfNISQD7+LRSve+SY/tn
+         81nXR/lhAJI8qHcauJYpVKUILk5g+0FlcE4/P9/eYuM2Jj6KZ9vWHILCIxYsUJGV5ddB
+         zNtTnUlIB4SHb2YAnoGlCKbg21bpHFHgP7a3MHwDwC1ol/3atFA6OZp3ko5GJJa7aZvo
+         1/b5onLWM8AoCnFwSQctsoePgKFzYEg1vz1OhB3YUeHIQ9EjTQJR/5vCCxoKd2SzSsZn
+         fZAHDp9sKugFFIqTGInHab3TxKapTyYcPWKWbtZ1UY0xp4li5dxjc6j9G41T04I6RFtJ
+         952Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798193373; x=1798798173;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jhYCwTSW9Nn2Di7Ii50Mpd9aVYd5UU5ROW/7ak9/gVo=;
-        b=XmZB9+ocksFQdJF2P4isYP1JT7Os4bQVDD9sFQqXj43/i0vhaznrUMTRAUti79FYZW
-         e7n0hXNn7HYoTe8pHwKbYpsA7s0vSu6PfURO+OeFuvsLMPGOT30t86tFsbTpYODsc4Jf
-         ElO/poHlHw70ab/PDclxiCwL4TmRhGfgpmj/BJQ3ZwshZfsBXhwWRACZU5JEzZnuGLFu
-         f/UkxKd/FmjzuleM10ukDMiveIeFqHUIbeGrsoEI5/9Yp3Pl40kYYu3NU1e+NIOpvKoT
-         JTLvrHdb9UWBsNmZavi3X+EGMBbRvxkLSOSTvDquF7voNYtEe6cXDdQKnrgeXxezRLaJ
-         pDhw==
-X-Forwarded-Encrypted: i=1; AL+hErErAPfS32MwQLfP6dboX8daMNT4tNHRU/v5W9zpE4MiU1PspX/npUashByi8jKwMdayrNA23kwN8UO+k8s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFB/B3Lrq7CWq83YHvlIwQYwTdxDi8X3SDBuJPiGPpCLNX8yc0L
-	4kNsBoXDrYG8c9rIWmv5+b9aXoHahZRYP20G7qmnyK1gwlgj+Rq51hI51t/J1YO4h3ryYdM5TIO
-	FwugiVN1BPvF4BymZ/nLrVl+3chyxvKrQIpaCxO/OcWM4y8FsFlvrKM1W3aCcv4XGVA==
-X-Gm-Gg: AZFdTZd+uvrdH+jfsb+HSToxxjmRI3bSLv3+bhvDHpyFAMvFG8HJa9cMNL3vzlQGtdV
-	1J/TZk8+4cup6HofJjvC0WQbKlfLW+v46+RLYT2FyFA/xJy8wy6DO6haqo07NZFUC80ifitVsyM
-	4FlRe8JoVs8rB0dskt9+XVBATixEi+BbOXLXMzWBE85SgZZH9/s8asXuVwyzhSewAdq05kLnXr4
-	STGL5awe33eqWRbQtq7AAhkajjelnlf+III7zVea3juN/geFlgfUZUWv5ZH5iZHZ4xSP3y89v9n
-	XX0k5lFEEksmF+PL9HUx3u/TL4+phOZ787C5A/HIZ91PGQQJgGkBizK/mDyQp5fdMer8pmiydyE
-	+yczDsN0b2m1qJdjZSJKGgZR6/xuK3ojMkWQi0WHkPJK5w76tOMHLdA==
-X-Received: by 2002:a05:600c:8b84:b0:4bd:d20f:7999 with SMTP id 5b1f17b1804b1-4bdd20f7cf6mr160186165e9.4.1798193372555;
-        Fri, 25 Dec 2026 02:09:32 -0800 (PST)
-X-Received: by 2002:a05:600c:8b84:b0:4bd:d20f:7999 with SMTP id 5b1f17b1804b1-4bdd20f7cf6mr160185715e9.4.1798193371969;
-        Fri, 25 Dec 2026 02:09:31 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:1503:5600:8d78:c0aa:572c:214a])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm538745025e9.3.2026.12.25.02.09.29
+        d=1e100.net; s=20260707; t=1798193430; x=1798798230;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1le3lstdvdacRTHoyTTPgsAQbrKCwAxRNNtgi5zuzFg=;
+        b=DctdDZISnAqXO4DByT5eh+kfYW5x6EXYosu5BmdzRWCNJJlpemMnOZ0roFbSkxgtcG
+         7FKEq2ur9f7RO2cVmXG/aujeIlPAcjz9Tlxb6lp7NX1po64fFIFdeZDBD+8mSfF/PazP
+         SI72H3/ioJJ4WahBCa4lx7qpIeIK1Gzvf/bqq7hYvswYIVquDQy02oazJjbfEzL5/oe0
+         F7mF0mGP82vRWn3K4rOzZ1xGRkOtyEV6ydgbGf6Y7jsCb9MM+6PiSafJIiXCRRpRb2pA
+         w/NdXw5HDnO4/Tod9iNI2Mo7cycVcJUcmji+wrvJhvh2jneZR2mhYUEYT26UcZCJWo9V
+         K8/w==
+X-Forwarded-Encrypted: i=1; AL+hErGgJyWW9/qrZDZ7S2NGmi8I18T7wZUQwzLV2gB2Sps0+arAknOYn5UYjc0qWzzPDetjso4aQoX2AM1doBs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFCFMemP1mLkb8yf6zROkfVj0+f6JaBuSA5FpxHgFtkHT6KlDXo
+	Bt6WfJw/c+ohtD5ktA2AH0d2rsEfqQLnkGezEezzy4VjTleYElHN/NhE
+X-Gm-Gg: AZFdTZe/EjxovMWxnLkE7snLZOblzdl8Wkra39QY4tAm+P0PxwgLjtMj4NqgQ96SmPm
+	NHNDbTYgWPqHeFEkzDwAzVIU8ARia3aFPY1Ij1q/BBz9HJw8KJm2gpvpbBsr+ciZEzKTgmfSO5v
+	ZDZPb/5cgLm2Y17o3POeEW58Zi/v5LZ2v2V95IftttVNJdmG5OGc7z62MrXW7BCrSIMb3R17EnV
+	vg5bkYu7MDk5B+rzsS06WICwNFHLSb7AY8LhywfDZQCt/prfPRTMJL5WHIfs6ypRRQAPFG1rm7I
+	kR9yk2b6ivgv+OAiKnUOQ2z6imqwcInQmVXNy88e3NASmpsPBp+7X232XTzYVnSyixAw6rBe/u+
+	50MitVBt9aZrcOu7V1/f/F7LX62hvARiLE7+iLRBKWUz8ATdJuNjrqyzGyNCRJ9YDyWuRjwA7NR
+	p9KTEQuvLizB8ckLa2JoU8AjYnnfY1KLjuTn0f1s90Hd3kNzzOyAoQ1jQ1y6hyejaphAGJSEc6H
+	Ct/Oi5R27RL39ZKSrcfPg/CsiAYAgt4AabWxoUKNjfhN0qixPPCZZYZOcGd9fDU88lCacNs7SSx
+	/X6cdQho7fpvcmmlDo3s0tU41/vRU7yGArOlj1jbrlB0FrUR4T/YV4AiL8b7m1VnMquTbPBbi48
+	uS8JVXH6F
+X-Received: by 2002:a05:7300:2d07:b0:38d:1698:8bd7 with SMTP id 5a478bee46e88-38d16989053mr9530883eec.23.1798193429633;
+        Fri, 25 Dec 2026 02:10:29 -0800 (PST)
+Received: from vineet-kernel.. ([106.51.245.14])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d047cd103sm31624827eec.0.2026.12.25.02.10.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 02:09:30 -0800 (PST)
-Date: Fri, 25 Dec 2026 05:09:28 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Mingshu Liu <17868388227@163.com>
-Cc: jasowangio@gmail.com, eperezma@redhat.com, netdev@vger.kernel.org,
-	virtualization@lists.linux.dev, xuanzhuo@linux.alibaba.com,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-	byu@xidian.edu.cn, Mingshu Liu <26031212613@stu.xidian.edu.cn>
-Subject: Re: [PATCH v2] virtio-net: ignore announce requests without
- GUEST_ANNOUNCE
-Message-ID: <20261225050900-mutt-send-email-mst@kernel.org>
-References: <20261224154417.75606-1-17868388227@163.com>
- <20261225031413.95196-1-17868388227@163.com>
+        Fri, 25 Dec 2026 02:10:29 -0800 (PST)
+From: Vineet Thakran <vineet789thakran@gmail.com>
+To: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Vineet Thakran <vineet789thakran@gmail.com>
+Subject: Re: [PATCH net 1/2] net/sched: sch_htb: avoid signed deficit underflow in htb_dequeue_tree()
+Date: Fri, 25 Dec 2026 10:10:03 +0000
+Message-ID: <20261225101003.286565-1-vineet789thakran@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261220183654.419829-2-jbt24@mails.tsinghua.edu.cn>
+References: <20261220183654.419829-2-jbt24@mails.tsinghua.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,61 +107,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261225031413.95196-1-17868388227@163.com>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 25, 2026 at 11:14:13AM +0800, Mingshu Liu wrote:
-> From: Mingshu Liu <26031212613@stu.xidian.edu.cn>
-> 
-> virtnet_config_changed_work() acts on VIRTIO_NET_S_ANNOUNCE whenever
-> VIRTIO_NET_F_STATUS is negotiated. It does not check whether
-> VIRTIO_NET_F_GUEST_ANNOUNCE was negotiated.
-> 
-> A device may use this status bit for announcement only after
-> GUEST_ANNOUNCE has been negotiated. Checking the bit unconditionally
-> means the device cannot use it for any other purpose.
-> 
-> Ignore the bit unless GUEST_ANNOUNCE was negotiated. Link status
-> handling is unchanged.
-> 
-> The issue was found while testing virtio-net feature and config
-> combinations.
-> 
-> Fixes: 586d17c5a01b ("virtio-net: send gratuitous packets when needed")
-> Cc: Bin Yu <byu@xidian.edu.cn>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Mingshu Liu <26031212613@stu.xidian.edu.cn>
+On Sun, Dec 20, 2026 at 06:36:54PM +0800, Baiting Jiang wrote:
+> htb_dequeue_tree() first dequeues a packet on a leaf class's turn
+> without checking the signed int cl->leaf.deficit[level], then subtracts
+> qdisc_pkt_len(skb) from it. If the deficit is negative, it adds
+> cl->quantum once and rotates to the next class. As a result, if packets
+> larger than cl->quantum keep arriving, deficit drops monotonically until
+> it underflows INT_MIN and wraps to a large positive value near INT_MAX.
 
-Acked-by: Michael S. Tsirkin <mst@redhat.com>
+I independently reproduced this on linux-next 20261211 (arm64 QEMU, no
+KASAN, minimal config: NET_SCHED, NET_SCH_HTB, NET_CLS_U32, USER_NS,
+NET_NS) and confirmed both the underflow and the fix, as a user in a
+user and net namespace, on a dummy device:
 
+  htb default 9, class 1:1 (parent), 1:2 (default quantum, ~1000
+  bytes), 1:3 (quantum 200000), u32 filters splitting traffic to 1:2
+  and 1:3 by destination.
 
-But this needs PATCH net
+  1. Flood 45000 64000-byte pings at 1:2's destination while 1:1 has
+     an effectively unlimited rate, so 1:2's deficit is driven
+     negative every packet (~63000 bytes short of quantum each round)
+     for enough rounds to wrap a 32-bit signed int.
+  2. Lower 1:1 to 500kbit, then flood both destinations for 3 seconds
+     and compare how many packets each class dequeues.
 
+Unpatched, class 1:3 (the properly-configured one) is starved despite
+its much larger quantum:
 
-> ---
-> v2:
->   - rewrite the commit log
->   - describe the status bit handling instead of the observed
->     feature set and status value
-> v1: https://lore.kernel.org/netdev/20261224154417.75606-1-17868388227@163.com/
-> 
->  drivers/net/virtio_net.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-> index 5eef2c3..0e4e9f4 100644
-> --- a/drivers/net/virtio_net.c
-> +++ b/drivers/net/virtio_net.c
-> @@ -6369,7 +6369,8 @@ static void virtnet_config_changed_work(struct work_struct *work)
->  				 struct virtio_net_config, status, &v) < 0)
->  		return;
->  
-> -	if (v & VIRTIO_NET_S_ANNOUNCE) {
-> +	if ((v & VIRTIO_NET_S_ANNOUNCE) &&
-> +	    virtio_has_feature(vi->vdev, VIRTIO_NET_F_GUEST_ANNOUNCE)) {
->  		netdev_notify_peers(vi->dev);
->  		virtnet_ack_link_announce(vi);
->  	}
-> -- 
-> 2.34.1
+               final-burst packets      backlog left
+  1:2 (buggy)        ~180                   4
+  1:3 (good)            3                   4 (stuck, never served)
+
+As a control, repeating step 1 with only 20000 packets (not enough to
+wrap INT_MIN) gives normal sharing instead, which is what points to the
+wrap and not some other cause:
+
+  1:2    4
+  1:3  121                0
+
+With this patch applied, the same 45000-packet run no longer starves
+1:3:
+
+  1:2 (buggy)        ~45007 total           4
+  1:3 (good)            179                  2
+
+which is back in the same range as the unwrapped control. I did not
+verify the clamp at the exact INT_MIN boundary, and I have not looked
+at 2/2 of this series (quantum > INT_MAX going negative) closely enough
+to review it.
+
+Reviewed-by: Vineet Thakran <vineet789thakran@gmail.com>
+Tested-by: Vineet Thakran <vineet789thakran@gmail.com>
