@@ -1,58 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798175509;
-	b=wNzOJ70FK9EdAsO8dUHX+HXqlEiM55npJcEWgEZFdYHOUUnbQ2pqLbq9bD032PR/jEL+
-	 T8Tx4Uvst9452mzic9lh2/eLuUjBOo8b/zgS56tMKLyM6QchhE/EJFwcBaKk5OwHOLTr9
-	 C4o5+eT78W2eECnufRx9GWWusAUwwjD/YHJKbWirOcGgWz9gmU20QpXbEnyn778rcZfdl
-	 1uA1MNjXnAk0MEdaEeO9i39CkIq6CUNUs7W0eldwtxZhyjJ7IjNy5Berx7v7HceAs2aIz
-	 5P/pyeU2ulmMSSvsSEybq4WmxTnvLqOeAo9HE+Y/65NiQM3Q76zqFmYA4bRTiK1b4EQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798175509;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=/sq1hPGKEIxrxFpPvdr/ew1jWNfVVI+w5c57AVE5X+w=;
-	b=uXCKEV/Z7uJPnkcP9E41PD/ycNvon2cxH1Kd7RiT+GRQfdRR9hNBjIwgJcZ8azeknPW3
-	 tmHTL1URXeIgPla4ICHtRO7HDj1kdSq62v11c+exOzr1SDff2w8u5VfuR4vkbQjK7+Mn6
-	 V18QdwZ+CuEpdQBxyUZxWAEkgXs+o9YfexTzOw01DeUSPn93/RJ+kP+OHrIUqBX46j5XA
-	 ByLF5rJMjny8Xt9rHhpUuy6CDRgHmtQhzhlpEIhQkC51/0sCJ1+W+chUFwG8f5JJDNKcx
-	 34BzpaO0jXxhIzP2+cY4CXVMPpXRUCLEIfceGbkSq8lbYRtpu6gTzDeDTcWoXEtXU4A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=nYVwsuqh;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 36179606A31A;
-	Fri, 25 Dec 2026 05:11:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36179606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798175540;
+	b=kMU1KGYirxTLVhpGNY4asYvGCEl2OxGEvDP7DKGUnGSFq4y3BGyfpvUexKFfoSWzxHMW
+	 gPvpMoDSHOIpn/Ir8+a3QdB2NeuGaTWnwj0X8yGVSvn/yqGtKzWgK+tYz5m2CMo1Lk8Po
+	 cOGdoEE6Oy5OD5NfiNXImPV/T5ZwN7crApEtDNYkvoCFAD4JOks9RNWNveIOE6uhaYdF9
+	 NRb8I7Ap1RbQ9ciXpUTr+GKmhYYwYwr+LR8x89lihrp8dfNpE0zMwbMNDl1tqobw6M8WO
+	 3LibhUEHmYxLKUhSmg7TqOXEs8c9TSdAHh8uapczD5JItLckMjlPEHBslYUxuBZmjcw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798175540;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ryw9roiNFR8JVQ+rBLKeDEnf274eo5EU91Ivfl5PkG4=;
+	b=QF4zOT06fan+tOluAHno6SSAm+eU5/c6cyTgtQlqjr9SoHBxtujZQ8QR/epH9WXkwQMC
+	 tZyH6OPcqOz02D8kwwo8DQ5+ZYKQ+sP8CYj9hB7gU8Au9yChx5D2sKi88cpnNtj0lPSTn
+	 Yt0JbKwgzJS2xqFRPL+ReoHjoy0H9Tyr3eLFZFXwLqfFuhv5V0ZGZ+3ajUjIdKkGhRXZF
+	 BAlB5tvtkaBngnuHjkhK+2gReXeBmHxMjg5ee+3qjhFEoe+IIw19JZT/gfcjYis9AW6RC
+	 cU64HeweKFphh3F6zdyPW9xYA8dYOyGnGzk81xNv9z820FyZH/kI7fZV9hvzkEX6deg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kolivas.org;
+	spf=none smtp.mailfrom=kolivas.org;
+	dkim=pass header.d=kolivas-org.20260707.gappssmtp.com header.i=@kolivas-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=g2vqZa8G;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.179
+Received: from mail-oi1-f179.google.com (mail-oi1-f179.google.com [209.85.167.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC379606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 05:12:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC379606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kolivas.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=kolivas.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=nYVwsuqh
+	dkim=pass (2048-bit key, unprotected) header.d=kolivas-org.20260707.gappssmtp.com header.i=@kolivas-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=g2vqZa8G
+Received: by mail-oi1-f179.google.com with SMTP id 5614622812f47-586d85fe10dso1914882b6e.3
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 21:12:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798175538; cv=none;
+        d=google.com; s=arc-20260327;
+        b=CcBzNMhL7ruU6qRh1Pi7ppOZynkRv1SsHCFifrj+ejYtXTJqW34Md2+s7r3J/GfZS5
+         8C5A8alqxUcCYMtZV6YX9Vywu9PKM+UijUyhoW0cQAeqzvpT/rSClU/2oqYN7G5iwaEi
+         0NA6qrt8DeCRUIJqtbAaEvyxLIfTZQ+CHTuWwrM67BMzIAv/o66JOuKKKQtsn5hVvNO4
+         MMIqnxMIQzx34uZUnqlW8p4ztsRamFjoVLB8tq/vTukeQvURVVDf3zQgtWCkfQpEj3lY
+         Ap2KLx0NQwteYykbymtMVsq40VrFkV77HtKdzZ7K+A+4+0W47qCVsfQX7M5N4g2Fia7j
+         1U7Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:to:subject:message-id:date:from
+         :mime-version:dkim-signature;
+        bh=ryw9roiNFR8JVQ+rBLKeDEnf274eo5EU91Ivfl5PkG4=;
+        fh=B474tINvBy4U6CIGna0t8Sx/4wgBHL3wFMHQqyNiStM=;
+        b=UnZDzYyChZ7OXi0mXX01Ee/G+TZ8SXrvw82IJY1vkftDeQrTkTpZxHe7I3jn2hoaE3
+         GIwl1Cj5PbvP6pUCfm6WEDsq/ULNqWlV83CmlSqhb7l+Wacj0O96mwKFMbLihsIgEzuG
+         jweMdqlNpoiYCKaf3HDQaN52W6+UbqrPP+wU6nWTC6UL2Z05syCkjv6lx7TM+BQF8+/z
+         ueCaiTxtGfhKWmgmy4UU79XVwEoerbEtsxFcUygL9cL/lWpGkXLC2+i73dP+d1mjvjdh
+         Q95mDOpxst9liMt6TuanBjF3BuTGrgIySihJvbW0FGPyr7CMln84LdGIeTtCc/h4En2g
+         9hLA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=/sq1hPGKEIxrxFpPvdr/ew1jWNfVVI+w5c57AVE5X+w=;
-	b=nYVwsuqh9DOQ6mosZSQNkRdzGH9xV6FWt+IS2fO+rzFMvxDGOC/IcO76VVLtFO
-	UznHt2LjkEmBfKoa8Kywv0+OfO6sKJd93iiPWKJTyG67lm55BMlXt6+McNQimAbK
-	wTU7zM7Hp1YtA1BEMmQA8L5dlKJ9JzFua0SN7gpX5dWcU=
-Received: from [127.0.1.1] (unknown [114.214.189.190])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgA3w0cA+y1rEjCaAQ--.3610S2;
-	Fri, 25 Dec 2026 13:11:28 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: Kees Cook <kees@kernel.org>
-Cc: Tony Luck <tony.luck@intel.com>,
- Guilherme G. Piccoli <gpiccoli@igalia.com>,
- Alexander Viro <viro@zeniv.linux.org.uk>,
- Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] pstore/ram: refuse zones overlapping the initrd
-Date: Fri, 25 Dec 2026 13:11:28 +0800
-Message-ID: <179817548819.2753143.2141894663996874486@mail.ustc.edu.cn>
-In-Reply-To: <20261116040049.434247-1-xiaqinghuan@mail.ustc.edu.cn>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+        d=kolivas-org.20260707.gappssmtp.com; s=20260707; t=1798175538; x=1798780338; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:to:subject:message-id:date
+         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ryw9roiNFR8JVQ+rBLKeDEnf274eo5EU91Ivfl5PkG4=;
+        b=g2vqZa8G+rQKzQxPnCeHciIEmAxysGeDvrNecCrCWalzsCuwCRkJkru2lG4dMjW2mP
+         HtZY2rBN8ByymgAjjKbG9j+Mp8ZBD7YUKGYolx5mBPcxnFeHQMXpvvTd5tVhwlbgq/3S
+         MVDdMSJBHWJGNjXEVnfsqQoJMqu6fkiQ7g1115+AjNNDOn+ibb6+WoJZ0INW0dsAktxs
+         K1Dp6uZB01z+TVCtFOx1Z7UY80yDdGn9LHIuZweMPYEjn3Rx6nK/KaOAXGJjniQOMRkr
+         p4ARaedp82U2AMnWh5rP4ucQGQj//Yajkct5yl1idEP2yEa/sohQG7QH2hbVTMtNDTlC
+         BDXA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798175538; x=1798780338;
+        h=content-transfer-encoding:content-type:to:subject:message-id:date
+         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ryw9roiNFR8JVQ+rBLKeDEnf274eo5EU91Ivfl5PkG4=;
+        b=CSahoFhmeV04z3D0FIf/R3TZcjoEopFDOwJq6MflKh/nLjLUbF2QZrZeYlWQU59qfV
+         DKfNnXx/rvxDxUjUBoVOdDum5wEERRxcchBNUAH3a7WlTHyi/swhK1eCw4/S1iSb72h7
+         hBXXws1bY33d2a/M9aJ+h0ZLeJzMJ6vNDaq3fyZPPu8+TNR3Pq7m95Ay8/ZQDGFi020i
+         /3EjLh0qtc6f4vTTqqC9uwvArohHep5k6AvQkjJzBvu+cbqrybEuE9VE0winsHPkA9pj
+         /kJogvuXl9yru1CGHBBnssbHow5UFjt1c58C7KCzJbCErMVgN7nqPAyQqiHIaevFP2/x
+         5GnQ==
+X-Gm-Message-State: AB4q+uFIm4RC18L/s1ONnqpAprWe8h3eG5oYF09oEZceG1d79EPXn3O8
+	B0xaIHWtQD6W2Eneazfh4d3pzILFS8d0Dn3w3tKjuGa/jMRL5JpP0+FIo2ZnKfpz80dunDTNqLA
+	M3mjFuubFFotjqOo1DGK/YB+6+OtU69X4gyvLd7ARTZJY7bsDf/gAjOD5
+X-Gm-Gg: AZFdTZelW87ElJKRAlEu4h9qNmPIyaHF2SXunMHVQGd63cnma3wp+FFyuno5tnM5cS/
+	YKuuemBVEv8hCa3RnRODZSxh/Kpg8toPF9U1D+M9dCv+DGLCq1HvafQvoHcJHXahBQrErkmSJeN
+	aTyTOxDNMYPZ79QW886+jc5SLaz9jB78S83Z3Vkl8TeSQ8dF0oomTCDPv81uae67KxmPU6oK4zd
+	s+Bw8SgPwFEihzAh0SLQLOu2NBb6485cVbsGlXOY6CQKWPIEgKFi7usptLfCXwb2V8LyXgU6mwg
+	kKSPhBwDWTRauvmFoakOT4tDLB5EiNaJ5sOSo7pGpES+sUUz9TXMIvharIL40xV3k7vPglKw/uF
+	T3wJb2I1VsuqgmV+4ehlXWXzkQoqM6kYmWImblo+sXEYquhOMkJDj39M87an9tgzfirjY7WGY/a
+	uiPmMRH4Kin0TDpXPmp8H1Ef42FC4TXoiuGWXWvCJz1M3Y8bIA9tCAYb//lasB7admJJBxcQc4t
+	PeaGxKQGtrtkstaqwqLlBIWTbRFMH2byQ==
+X-Received: by 2002:a05:6808:4f5f:b0:583:61d6:cf30 with SMTP id
+ 5614622812f47-589a2d3c4c1mr8376766b6e.33.1798175538531; Thu, 24 Dec 2026
+ 21:12:18 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,57 +104,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:3pYKCgA3w0cA+y1rEjCaAQ--.3610S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7uw4xJFy5ArWrGw1fGFW3KFg_yoW8Gr18pF
-	ZrtFyYvr4DJa4rAw48Gr4Iqw1Fy3yfCay5XFyUGryUAa45GF1xArW2ga13uryUCrsag3Wj
-	vFsIg3ZrZF4qyaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUkEb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
-	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMc
-	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUAVWUtwCY02Av
-	z4vE14v_GrWl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4
-	xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43
-	MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I
-	0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWU
-	JVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07bOcT
-	dUUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARELB2ssWadj6QBGsp
+From: Con Kolivas <kernel@kolivas.org>
+Date: Fri, 25 Dec 2026 16:12:07 +1100
+X-Gm-Features: Aa3M54rfjflpIu-q5Oyc6yQ0QhsSBDXUR76vNNBHaxO6zH0VARXz2Ajnc70dpVY
+Message-ID: <CABqErrHaFAzM8d8h+p0NwHJUYCdAK+j6YuOPPB0twhAf1Hegxw@mail.gmail.com>
+Subject: [ANNOUNCE] linux-7.4-ck1, MUltiQueue Skiplist Scheduler for linux-7.4
+To: linux-kernel <linux-kernel@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hello Kees,
+These are patches designed to improve desktop and mobile device
+interactivity and responsiveness, mostly by replacing the CPU
+scheduler en-bloc with the MuQSS CPU scheduler.
 
-A second and last ping on this series.  The thread has four messages, all
-from me, and no reply; I will drop it after this one unless someone wants
-it.
+Resync with linux-7.4 porting new changes and bugfixes.
 
-The state is unchanged: initrd_phys_range() is not in linux-next and
-fs/pstore/ram.c has no initrd handling.  I refreshed the two patches
-onto current master; the diff is unchanged, only initrd.h context moved.
+Scheduling policies
 
-I am adding linux-fsdevel and the VFS maintainers this time, because 1/2
-touches init/initramfs.c; they were missing from the original posting.
+    SCHED_ISO (4): pseudo-realtime for unprivileged users.
+        It ranks just below real-time and above normal tasks. Once it
+uses up its CPU allowance (iso_cpu), it runs as SCHED_NORMAL until
+usage drops.
+        Ordinary users who ask for SCHED_FIFO or SCHED_RR without the
+rights get SCHED_ISO instead of an error.
+    SCHED_IDLEPRIO (5): another name for SCHED_IDLE, but it only runs
+when nothing else wants the CPU.
+        It's temporarily treated as a normal task when starving it
+could block others, such as while exiting or with a signal pending.
+        Unprivileged tasks can't switch back out of it.
+    Not supported: SCHED_DEADLINE and SCHED_EXT.
 
-The three questions from my first ping are still the ones I would like
-answered:
+Scheduler sysctls (/proc/sys/kernel/)
 
-- Layer: the check lives in the ramoops probe because that is where the
-  zone becomes dangerous.  If you would prefer it at the memblock or
-  reservation level instead, I will move it.
+    rr_interval (6): timeslice in ms, 1=E2=80=931000. Lower favours latency=
+;
+higher favours throughput.
+    interactive (1): 1 favours latency; 0 favours throughput.
+    iso_cpu (70): percentage of CPU that SCHED_ISO tasks can use as
+pseudo-realtime, over a rolling 5 seconds. 0=E2=80=93100.
+    yield_type (1): what sched_yield() does.
+        0: nothing.
+        1: yields only to tasks with better priority or an earlier deadline=
+.
+        2: also ends the timeslice and resets the deadline.
 
-- Cc: stable: I left it out, because it needs a bootloader and a device
-  tree that disagree about memory.  Say the word if it belongs there.
+Timer sysctls (/proc/sys/kernel/)
 
-- Limitation: a module loaded after the initrd is gone cannot see the
-  overlap and gets no protection.  This is documented in the code; if you
-  would rather refuse that configuration outright, I can do that instead.
+    hrtimer_granularity_us (100): shortest microsecond timeout the -ck
+minimum-timeout code will arm, 1=E2=80=9310000. It also caps how far the
+kernel can raise a clock device's minimum delta.
+    hrtimeout_min_us (500, was 100 in 7.3-ck): length of the minimum
+timeout that replaces one-tick sleeps, 1=E2=80=9310000.
 
-Happy to resend as v2 with whatever you ask for.
+Boot parameter
 
-(AI-assisted; I wrote the patches, built the kernel and reproduced the
-failure on the hardware.  The decision to post is mine.)
+    rqshare=3D (mc): which CPUs share a runqueue: none, smt, mc, llc, smp o=
+r all.
 
-Best regards,
-Qianhui Xu
+Build options
 
+    CONFIG_SCHED_MUQSS (y): enables MuQSS on x86 and ARM64.
+    CONFIG_RQ_* (RQ_MC): sets the default for rqshare=3D.
+    CONFIG_SMT_NICE (y): applies nice levels and policies across
+hyperthread siblings.
+    CONFIG_MUQSS_IOTIME (y): charges tasks for the disk time and
+kworker CPU time used on their behalf. Totals are in
+/proc/<pid>/iotime; there's nothing to tune at runtime.
+    CONFIG_PREEMPT_NODEF (default choice): full preemption, even if an
+old config selected another model.
+
+---
+
+Enjoy!
+=E3=81=8A=E6=A5=BD=E3=81=97=E3=81=BF=E3=81=8F=E3=81=A0=E3=81=95=E3=81=84\
+
+-ck
