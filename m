@@ -1,84 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798241391;
-	b=dlToQsy4INvWMmsDAbN/Ii8GlJu1zPSoGe4973IzGE66mQtCjyQduVN7w1jjH/rejJwQ
-	 G+2HWOocdMuXVxZWfPA7+voWYaseGGzoSN6B7HCIDdua9R5BzzYz8oD3MMhp4b88rHCpE
-	 bmF9kW5TyDCRjjJhc4BAzTkuHBp5ap92Xim0ZURnKSsO9ZhxVTKp1pMgIioNo4bWpVPgR
-	 vklGkNBbMpsHkNUapxXDx+Tc7Xqgb9DLDHub67Vpc2cmW8gvt0nr098vURZBjW7GidRWD
-	 uXigovokDOLRMiEeF1WISuK0bA0zB+Wm5QhJM47Xlt6oTzAUhZeAKlC13IxcHbOz3xw==
+	t=1798241393;
+	b=pLRGkkG7WvjJSxagUPiexuHuVQgOc1zwtD8BJqkZ2kSrn8g0WZEFBbKl8qOn509mh2Rd
+	 PA+3WgjBAwP/xpX0GUrwjzx9dVIQ+PwBCtiKyoyPJdUvAsGeVR3+YQ45pF1E4FHKKdPBx
+	 yNucVBxIk67v3BA64Q/DSLnLuj4LrWG8wXOoLtJ8Dd5PTvmr9tUuF1yaz6QyZMg5guA26
+	 Dmath29GbmZDJmnOM0PX5oBTWm0dlmvyMVjdVNeTSjW0/uCHNvJ4y1gXz1iYmCHw8l53v
+	 vpERiyT+dQSKASF7iZs0wRuOjwvkGc//JS+CStajbEtAGQ6Ozhb1cU11BvzN9kgx+1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798241391;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798241393;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=V2khiJVFcQYM463ekdubDOjZlwHG/Jldv06vsjkoZKo=;
-	b=DegXfy5Cem9OlYhTl9q5dUXXsxJ8PhNkZpz0QTtyq65lZZcsRFrHa1R4sXG/D1vX+ukt
-	 mkogEeejGLc+ebLWizwDLrQBo4L5fbK1MNCdqKqm57HIUo24ew6Um85I9KLf1AAm77wyk
-	 egh3PK+LZrOB9y6Q7lbZHzlI/4FE6amPg340SHsKiedzADg3ZOqV3G+LJj43ngtoVjPlS
-	 7FYGypCI8U/c841Eg5ju/xsF0BEX+ozMIqd6bebu1vS8uFjlQN3O+EAtNfWOAgJXQh1iY
-	 J40V2hHbb7REqRmhPQfvMuHmWollS00Qy8kzw2hsiS1e7oacdNwsNAYRwsmAUu3sL+g==
+	bh=LoLoS/v9NzKUZ/urzP/YB4Yp5P17LVZrnG+q4kIuEH8=;
+	b=LXLAwRlJHmOotMvsXjMYR577OhQ0/6EgnBDbTw7Soyj52+V8ZAIyCdFQSRBYpMcqBWZf
+	 ARYEEKe6mJl48cXvZJ2SJy0Ip+ZX/xeACROjUXsw/v6puO0vLRoqD07Oh6Xeh8nCTeIbe
+	 33JyzuppafFibUXvtQh0nfM79VRELRbQG7QG/rmCdzZVmgBtBxJzggjT8A8XMNvzY0tnn
+	 P6ytUPZt2daXEEy1+4+VC6oxjq/qs/JJ5fvR+PnwymvNtvQ9+Ah4Gl8qL01j8BLAHGajW
+	 FwpVzuNJhCtm4lEVja+F58yGZsnTpxq5PrJY9AYLqWVpW6QGpFbBMjVBOMFRcijKQaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I8bhBPgN;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aTEjhcuJ;
 	arc=none smtp.remote-ip=209.85.128.53
 Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A556B606A324
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 23:29:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A556B606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4174A606A327
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 23:29:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4174A606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I8bhBPgN
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso30187655e9.1
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 15:29:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aTEjhcuJ
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso26221095e9.0
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 15:29:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798241389; x=1798846189; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798241392; x=1798846192; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=V2khiJVFcQYM463ekdubDOjZlwHG/Jldv06vsjkoZKo=;
-        b=I8bhBPgNKK1mn2SbNFXP/YFdsHGfYysUOaO35q2QTBp4MIVEwuszjGns6dIlrOFfoA
-         jiOvslIUV1nbLSCHVbJI2YpJdbC1qbEEUL1Eemdd4cgboP6FVdNRgwcFM7sjzqoZxFek
-         GH9Z/Fx10hKYYq9owAMrtK2wucY1muiaaIAeIAWrmrzQpBPg1miEJKJTo6+QVvVfqz5Y
-         fNFT9/b33dUhUY3SX+RHlR911N0YaOY8nXdQNZq22q2pGFayVjiUagAP9LF0seWheSAX
-         GN3cyNAw8OCRShEYJVF0OlycVqUC3755HFyLG7goZwIFbDS8ZfnEBpWOnVphsx/ZFA1y
-         KWtg==
+        bh=LoLoS/v9NzKUZ/urzP/YB4Yp5P17LVZrnG+q4kIuEH8=;
+        b=aTEjhcuJks4wElcUezGcJgXnQuOBNYMA9PqBGQ+m1Sgh619VSEaJslaV1wD46/vfJh
+         ckFCAoNJIzdbCpKW3klGjswSdrR3Gez7QUkA91IYMLdwvvJHXRJX0JeY4o4f2YvnTt6Q
+         duq6neNng/J3hnUGEonbrIIv+WerjjlZxoh9n53hUxjireHglc7NHeR5/mVCpOgGIXcr
+         mM7F0BhYilRI4cXYXZcx+lBuq/cXqq+qVqmwdd3DdlEHSuroV5GWGGYCpplL4PEIlz6n
+         zQ7U+B4ZvXL+H5Cs4XwAocMDZROFsoFwEB5Forli2vp9VdvmAg5EXPwROhm/oGZVMH1+
+         Ffvg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798241389; x=1798846189;
+        d=1e100.net; s=20260707; t=1798241392; x=1798846192;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=V2khiJVFcQYM463ekdubDOjZlwHG/Jldv06vsjkoZKo=;
-        b=es9MJtLyT58R+nj5QOzEkd6IvnwIZS2hSgxpLOOm5rj9fQ6pqPSCAZzNavWhRjsNo4
-         uuF///xRPyZrKSR/FzKirtCfBv9tcPq9zA1NtLVxgpn78G9RYXi6/RSDWz1xOsSD81vu
-         SZ2PDGilpk7Bx56sMtcba7xzhvUUsxubuWnPRZ0JHQnyIxOt9Yz29tVC9SpEFdsficiz
-         k1XjnQvkArbe6ZeyvTeke+jT0NS8oS/lHjDxLWqdxqinrHnGjHgv8C1vE94XP7kU1E9M
-         DXwAIQRBpF+2erul3dJUYEhU8bKjpxyONO8jOWLb+dVAaqpUIoK/AN2/OehLWSd5rfmC
-         T4MA==
-X-Forwarded-Encrypted: i=1; AL+hErF9EuOQ5mhDvGcDLNIhMLVoF5b7xfvhwtGoOM65hvM809pJEuBd2OprTxqpsAjpkByrhV7YSjq8hXGDdOQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGd/2ipY7TqyRxzO9KpQXjORWtPUPozJREBtWuYucTQAtSQn62L
-	la7LK7nrXCiu5Ao3NkcttJA/5Zk3ysCfsjyPrXybINL2yaCmx4AKZI4=
-X-Gm-Gg: AZFdTZevTN6QTGxxUm+2VgyTKvNN0YNVmIynVwUWeITasPUy9ui1bPHgzGn+zEn5/bJ
-	EVyehmwGt1/n0UVDIKpfzqF3nSh3QJ9sMmQkUdWkpdqOuwTqb27SZfzISasoClfoR9zHPbi8OHq
-	zf1oU5v7wRPuxWjHpMz45jPhT3WM/6BsnfLx+RKfUymyi0Sno1goBcH6+MwfF6oBt4ulxooCZYr
-	u7pefvzIKG36hZknWlYAqAsiE4gWE1LEF3shyk1I1PFS8pzTA8zqzXFgY5F8TQT9MQokRvnfrvh
-	5SSnc8VkEmbpxpNmhbtVAoMMc0GW2n81ycZsfmpfHvKjowFcuMUP7zNcm2t9n1SuC1chqr2GRO6
-	KBXLHVzlCi6tAr1GZpjx6adMtM1otiMUVq+q59VBC1vQo/eGoDftTT+V3rE6ySj0kF/6Aq3ReiF
-	7GmgILbwxFQKiEBeP7PlYLFkDjv8Yp1bOK5/RKZoFp+pzCyPkyd21EbxQb6LY9q7Fo4vENWE6yi
-	omvCyRYh4M3eDrpigbTlq5lxW/1Gf0k+OIw7Bq9G2pxYrQASMULwvuLl9p0OGmPooMoLj9oDlI0
-	LfZLs0AM9ggdQsF2INP/GfLcTTXwMMTzKH9IAkATxFHcnlh75Kr1FEsrA3paeOVJablc9vDCcNb
-	fbEPomUuGUyg7cwmadA==
-X-Received: by 2002:a05:600d:82d1:b0:4bd:bcf1:8f7f with SMTP id 5b1f17b1804b1-4bdcf8d60cbmr214117615e9.19.1798241389025;
-        Fri, 25 Dec 2026 15:29:49 -0800 (PST)
+        bh=LoLoS/v9NzKUZ/urzP/YB4Yp5P17LVZrnG+q4kIuEH8=;
+        b=mLtCWrpjw8IGV5Io+Rwdy/Xe3y/WxGctvGTtZOZuhdywmrbGsVxPleRng+mS8G2Kz5
+         tJpR8cUCb3rpUKky6ytcJoEm8dBkqXqdBD+aTX1jXVlfy6oEGFEUterDnW7TCGLOW2By
+         hhgCoN7+WFwrNd+6wBynEDDQL0EM04mLJCGCkANWkW/1nn26MNB0dyotvv3zqQTuFvqF
+         f5d3B9WJCFGReljYCAIRh1EGkA8F1MfZI7u9IwmTP3HCQpAoFS5JqDUj2qg9fX4efUQX
+         3hCSlbgAlzzgAZyMm8PLjjSg/tLtmltXcyUYas4m/pykvA8UV03Qu8ci0iSRPCItQgDB
+         pY8w==
+X-Forwarded-Encrypted: i=1; AL+hErF2pHqU0l3jINVPZndw+r6DVG5eyi5pvJhpKYFaVMbx/PhQDm/7n4lb8AhUpNouxRLcHhSPp45lY35ELt8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEpt7651GSP5bhWa3bQs/FTa+bsfhqlRPnG1fDdRmVTolRR3fOh
+	vSZHRLJwGguBELzur4IGzS/JvPm3AUPRIWNcv/FwIMeuDC46XS4dCeI=
+X-Gm-Gg: AZFdTZcL+708w1zNqMmmAOWmbpq69GuN5PV8KZbmH1E2ReuyjTsuO76MRBhaT84o2tH
+	TxtPyIOC2SBI2KQxCoUbLPKx997U/PzOOXHS7BVqCECdNbkehky0YkKaaPz8Tg8Hf03ZlY6D1nn
+	wo4XXI8TFbHFtKNdLL7CGJONsRY3rQuIXeZeeJtkcd0kVSevRn8yfrNi40FWgUvxCrdHWgnLmSW
+	Im0hzXNcw4usyYX0zUcA9OX6Qwta4REy0LcItbDnsmua4Q16U66VhgO+pRuQJMn3BAVbXJ6WYRt
+	i51jmJ6f06AiXgSTLQ3Zvkwod7UuUnbuXut4QZu40mooWceDLt0ZvKaojkw+lIGBfde2UiMGjBm
+	6yaGIWGyPD9XmxuHK7hzkpXUTRjEeDRQ39PMWLq6mulytPxPd+vWUFDWVhRmhdzPx8pxHqOQWYA
+	QAxs86E1pzdMhwJwLjSYEHYj4xWZMtwM1wZMVQgK0e9anSs41oQrF86a/FxnUXWbrfgyId7xxcD
+	jsfEOZoXCLoKH7RCBK+zBHRaKmv2xZ+vnKGg4xnTgGC3gu6lpNufMohwzujv8Odt+VqwWNQLR/k
+	c4zXZGSM0TscZQv/KFt909f0qOeefRTdZ5718udeHeKjaRCwQ7BHiXt8O+4uKbfuFhLq3Ex87rt
+	TcZuiE05hHaCgeDcuDw==
+X-Received: by 2002:a05:600c:3b83:b0:4bd:bae4:b9c5 with SMTP id 5b1f17b1804b1-4bdcf85bb9bmr163527395e9.4.1798241391651;
+        Fri, 25 Dec 2026 15:29:51 -0800 (PST)
 Received: from gm-5411 ([193.207.99.255])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f74adsm517064325e9.14.2026.12.25.15.29.47
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f74adsm517064325e9.14.2026.12.25.15.29.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 15:29:48 -0800 (PST)
+        Fri, 25 Dec 2026 15:29:51 -0800 (PST)
 From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>,
 	Dmitry Baryshkov <lumag@kernel.org>,
@@ -98,9 +98,9 @@ Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 	freedreno@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Subject: [PATCH v4 2/6] drm/msm/dp: fix HPD plugged, AUX gate, and runtime PM tracking
-Date: Sat, 26 Dec 2026 00:29:32 +0100
-Message-ID: <20261225232936.23323-3-gianfranco.mariotti94@gmail.com>
+Subject: [PATCH v4 3/6] drm/msm/dp: keep PHY initialized while plugged across link unprepare
+Date: Sat, 26 Dec 2026 00:29:33 +0100
+Message-ID: <20261225232936.23323-4-gianfranco.mariotti94@gmail.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261225232936.23323-1-gianfranco.mariotti94@gmail.com>
 References: <20261225232936.23323-1-gianfranco.mariotti94@gmail.com>
@@ -115,359 +115,268 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Several edge cases across plug, unplug, connector detection, and branch
-dongle hotplug leave dp->plugged, AUX transfer enablement, or runtime PM
-references out of sync:
+When a DisplayPort output is disabled while the monitor stays plugged in
+(such as DPMS off), msm_dp_display_unprepare() calls
+msm_dp_display_host_phy_exit() whenever sink_count != 0. That leaves the
+PHY uninitialized while dp->plugged and AUX transfers remain enabled, so
+subsequent AUX reads from IRQ_HPD or connector detection time out. On
+the sink_count == 0 path, msm_dp_ctrl_reinit_phy() and
+msm_dp_ctrl_deinitialize_mainlink() also skipped msm_dp_ctrl_phy_reset(),
+causing spurious DP_INTR_PLL_UNLOCKED interrupts.
 
-- In msm_dp_hpd_plug_handle(), re-run msm_dp_display_process_hpd_high()
-  when dp->plugged is already set with sink_count == 0 so plugging a
-  monitor into an already-attached branch dongle is handled on external
-  HPD platforms. Unwind AUX, PHY init, and runtime PM on DPCD errors,
-  while keeping dp->plugged set when an empty branch dongle returns
-  -ENOTCONN so later downstream hotplugs are not ignored.
-- In msm_dp_hpd_unplug_handle(), bail out early when !dp->plugged and
-  factor downstream sink state cleanup into
-  msm_dp_display_clear_downstream_sink().
-- In msm_dp_bridge_detect(), stop writing priv->plugged directly,
-  disable AUX transfers on exit when !priv->plugged, and always release
-  detect's own runtime PM reference.
-- Check dp->plugged and sink_count under dp->plugged_lock before
-  preparing the link or enabling a stream, using asynchronous
-  pm_runtime_put() on error paths that still hold dp->plugged_lock.
-- In msm_dp_bridge_hpd_notify(), hold dp->plugged_lock across the branch
-  dongle disconnect check and unplug handling so dp->plugged stays set
-  when only the downstream monitor was unplugged from the dongle.
+Coordinate PHY lifecycle with link_ready under dp->plugged_lock:
+- In msm_dp_display_unprepare() and on stream-prepare failure, replace
+  the sink_count split and msm_dp_ctrl_reinit_phy() with a full
+  host_phy_exit() + host_phy_init() cycle whenever dp->plugged or is_edp
+  is set, and pulse msm_dp_ctrl_phy_exit()/init() in
+  msm_dp_ctrl_deinitialize_mainlink().
+- In msm_dp_hpd_unplug_handle(), only exit the PHY when !link_ready and
+  !is_edp, and keep PHY init/exit balanced across runtime PM suspend and
+  resume.
+- Unwind phy_power_on() (and re-init the PHY so AUX stays powered) if
+  enabling mainlink clocks fails, and gate mainlink teardown on
+  ctrl->link_clks_on.
 
 Fixes: 3ea2d1c3d154 ("drm/msm/dp: turn link_ready into plugged")
-Fixes: 5043357e75ba ("drm/msm/dp: rework HPD handling")
+Fixes: 1bda647ce61b ("drm/msm/dp: move link-level teardown from display_disable to display_unprepare")
 Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 ---
- drivers/gpu/drm/msm/dp/dp_display.c | 167 +++++++++++++++++++---------
- 1 file changed, 116 insertions(+), 51 deletions(-)
+ drivers/gpu/drm/msm/dp/dp_ctrl.c    | 69 ++++++++++++++---------------
+ drivers/gpu/drm/msm/dp/dp_ctrl.h    |  1 -
+ drivers/gpu/drm/msm/dp/dp_display.c | 55 ++++++++++++-----------
+ 3 files changed, 64 insertions(+), 61 deletions(-)
 
+diff --git a/drivers/gpu/drm/msm/dp/dp_ctrl.c b/drivers/gpu/drm/msm/dp/dp_ctrl.c
+index 03e256a99e88..a9010ffa41ad 100644
+--- a/drivers/gpu/drm/msm/dp/dp_ctrl.c
++++ b/drivers/gpu/drm/msm/dp/dp_ctrl.c
+@@ -2078,15 +2078,28 @@ static int msm_dp_ctrl_enable_mainlink_clocks(struct msm_dp_ctrl_private *ctrl,
+ 	ctrl->phy_opts.dp.ssc = drm_dp_max_downspread(dpcd);
+ 
+ 	phy_configure(phy, &ctrl->phy_opts);
+-	phy_power_on(phy);
++	ret = phy_power_on(phy);
++	if (ret) {
++		DRM_ERROR("Unable to power on phy. ret=%d\n", ret);
++		goto err_reinit_phy;
++	}
+ 
+ 	dev_pm_opp_set_rate(ctrl->dev, ctrl->link->link_params.rate * 1000);
+ 	ret = msm_dp_ctrl_link_clk_enable(&ctrl->msm_dp_ctrl);
+-	if (ret)
++	if (ret) {
+ 		DRM_ERROR("Unable to start link clocks. ret=%d\n", ret);
++		phy_power_off(phy);
++		goto err_reinit_phy;
++	}
+ 
+ 	drm_dbg_dp(ctrl->drm_dev, "link rate=%d\n", ctrl->link->link_params.rate);
+ 
++	return 0;
++
++err_reinit_phy:
++	/* phy_power_off() powers down the AUX block; reinit PHY */
++	msm_dp_ctrl_phy_exit(&ctrl->msm_dp_ctrl);
++	msm_dp_ctrl_phy_init(&ctrl->msm_dp_ctrl);
+ 	return ret;
+ }
+ 
+@@ -2260,17 +2273,16 @@ static int msm_dp_ctrl_deinitialize_mainlink(struct msm_dp_ctrl_private *ctrl,
+ 
+ 	phy = ctrl->phy;
+ 
+-	msm_dp_ctrl_mainlink_disable(ctrl);
+-
+-	msm_dp_ctrl_reset(&ctrl->msm_dp_ctrl, panel);
+-
+-	msm_dp_ctrl_link_clk_disable(&ctrl->msm_dp_ctrl);
+-
+-	phy_power_off(phy);
++	if (ctrl->link_clks_on) {
++		msm_dp_ctrl_mainlink_disable(ctrl);
++		msm_dp_ctrl_reset(&ctrl->msm_dp_ctrl, panel);
++		msm_dp_ctrl_link_clk_disable(&ctrl->msm_dp_ctrl);
++		phy_power_off(phy);
++	}
+ 
+ 	/* aux channel down, reinit phy */
+-	phy_exit(phy);
+-	phy_init(phy);
++	msm_dp_ctrl_phy_exit(&ctrl->msm_dp_ctrl);
++	msm_dp_ctrl_phy_init(&ctrl->msm_dp_ctrl);
+ 
+ 	return 0;
+ }
+@@ -3045,19 +3057,6 @@ int msm_dp_ctrl_on_stream(struct msm_dp_ctrl *msm_dp_ctrl, struct msm_dp_panel *
+ 	return ret;
+ }
+ 
+-void msm_dp_ctrl_reinit_phy(struct msm_dp_ctrl *msm_dp_ctrl)
+-{
+-	struct msm_dp_ctrl_private *ctrl;
+-	struct phy *phy;
+-
+-	ctrl = container_of(msm_dp_ctrl, struct msm_dp_ctrl_private, msm_dp_ctrl);
+-	phy = ctrl->phy;
+-
+-	/* aux channel down, reinit phy */
+-	phy_exit(phy);
+-	phy_init(phy);
+-}
+-
+ void msm_dp_ctrl_off_link(struct msm_dp_ctrl *msm_dp_ctrl,
+ 			  struct msm_dp_panel *panel)
+ {
+@@ -3067,19 +3066,19 @@ void msm_dp_ctrl_off_link(struct msm_dp_ctrl *msm_dp_ctrl,
+ 	ctrl = container_of(msm_dp_ctrl, struct msm_dp_ctrl_private, msm_dp_ctrl);
+ 	phy = ctrl->phy;
+ 
+-	if (ctrl->dprx_train_active)
+-		msm_dp_ctrl_clear_training_pattern(ctrl, panel, DP_PHY_DPRX);
+-
+-	msm_dp_ctrl_mainlink_disable(ctrl);
+-	msm_dp_ctrl_mst_config(ctrl, false);
+-
+-	msm_dp_ctrl_reset(&ctrl->msm_dp_ctrl, panel);
++	if (ctrl->link_clks_on) {
++		if (ctrl->dprx_train_active)
++			msm_dp_ctrl_clear_training_pattern(ctrl, panel,
++							   DP_PHY_DPRX);
++		msm_dp_ctrl_mainlink_disable(ctrl);
++		msm_dp_ctrl_mst_config(ctrl, false);
++		msm_dp_ctrl_reset(&ctrl->msm_dp_ctrl, panel);
++		msm_dp_ctrl_link_clk_disable(&ctrl->msm_dp_ctrl);
++		phy_power_off(phy);
++	}
+ 
++	ctrl->dprx_train_active = false;
+ 	ctrl->mst_mode = false;
+-
+-	msm_dp_ctrl_link_clk_disable(&ctrl->msm_dp_ctrl);
+-
+-	phy_power_off(phy);
+ }
+ 
+ void msm_dp_ctrl_mst_timeslot_setup(struct msm_dp_ctrl *msm_dp_ctrl,
+diff --git a/drivers/gpu/drm/msm/dp/dp_ctrl.h b/drivers/gpu/drm/msm/dp/dp_ctrl.h
+index c3d09c18ebfd..29205291c5b3 100644
+--- a/drivers/gpu/drm/msm/dp/dp_ctrl.h
++++ b/drivers/gpu/drm/msm/dp/dp_ctrl.h
+@@ -57,7 +57,6 @@ void msm_dp_ctrl_core_clk_disable(struct msm_dp_ctrl *msm_dp_ctrl);
+ void msm_dp_ctrl_enable_irq(struct msm_dp_ctrl *msm_dp_ctrl);
+ void msm_dp_ctrl_disable_irq(struct msm_dp_ctrl *msm_dp_ctrl);
+ 
+-void msm_dp_ctrl_reinit_phy(struct msm_dp_ctrl *msm_dp_ctrl);
+ bool msm_dp_ctrl_stream_clks_on(struct msm_dp_ctrl *dp_ctrl,
+ 				enum msm_dp_stream_id stream_id);
+ int msm_dp_ctrl_mst_send_act(struct msm_dp_ctrl *msm_dp_ctrl,
 diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp/dp_display.c
-index 9925eae78ebe..ed271d52f20d 100644
+index ed271d52f20d..fdaf91bcfbc9 100644
 --- a/drivers/gpu/drm/msm/dp/dp_display.c
 +++ b/drivers/gpu/drm/msm/dp/dp_display.c
-@@ -412,17 +412,28 @@ static int msm_dp_display_handle_irq_hpd(struct msm_dp_display_private *dp)
+@@ -523,8 +523,7 @@ static int msm_dp_hpd_unplug_handle_locked(struct msm_dp_display_private *dp)
  
- static int msm_dp_hpd_plug_handle(struct msm_dp_display_private *dp)
- {
--	int ret;
- 	struct platform_device *pdev = dp->msm_dp_display.pdev;
-+	bool phy_deinit;
-+	int ret;
+ 	msm_dp_aux_enable_xfers(dp->aux, false);
  
- 	drm_dbg_dp(dp->drm_dev, "Before, type=%d sink_count=%d\n",
--			dp->msm_dp_display.connector_type,
--			dp->link->sink_count);
-+		   dp->msm_dp_display.connector_type,
-+		   dp->link->sink_count);
+-	/* triggered by irq_hdp with sink_count = 0 */
+-	if (dp->link->sink_count == 0)
++	if (!dp->msm_dp_display.link_ready && !dp->msm_dp_display.is_edp)
+ 		msm_dp_display_host_phy_exit(dp);
  
- 	guard(mutex)(&dp->plugged_lock);
- 
--	if (dp->plugged)
-+	if (dp->plugged) {
-+		if (!dp->link->sink_count) {
-+			phy_deinit = msm_dp_display_host_phy_init(dp);
-+			ret = msm_dp_display_process_hpd_high(dp);
-+			if (ret && ret != -ENOTCONN) {
-+				if (phy_deinit)
-+					msm_dp_display_host_phy_exit(dp);
-+				return ret;
-+			}
-+		}
- 		return 0;
-+	}
- 
- 	ret = pm_runtime_resume_and_get(&pdev->dev);
- 	if (ret) {
-@@ -432,18 +443,26 @@ static int msm_dp_hpd_plug_handle(struct msm_dp_display_private *dp)
- 
- 	msm_dp_aux_enable_xfers(dp->aux, true);
- 
--	msm_dp_display_host_phy_init(dp);
-+	phy_deinit = msm_dp_display_host_phy_init(dp);
- 
- 	ret = msm_dp_display_process_hpd_high(dp);
-+	if (ret && ret != -ENOTCONN) {
-+		dp->link->has_sink_count = false;
-+		msm_dp_aux_enable_xfers(dp->aux, false);
-+		if (phy_deinit)
+ 	dp->link->has_sink_count = false;
+@@ -724,7 +723,9 @@ int msm_dp_display_prepare_link(struct msm_dp *msm_dp_display)
+ 	if (rc) {
+ 		if (!msm_dp_display->active_stream_mask) {
+ 			msm_dp_ctrl_off_link(dp->ctrl, dp->panel);
+-			msm_dp_ctrl_reinit_phy(dp->ctrl);
 +			msm_dp_display_host_phy_exit(dp);
-+		pm_runtime_put(&pdev->dev);
-+		return ret;
-+	}
++			if (dp->plugged || msm_dp_display->is_edp)
++				msm_dp_display_host_phy_init(dp);
+ 		}
+ 		goto err_pm_put;
+ 	}
+@@ -1450,10 +1451,9 @@ static int msm_dp_pm_runtime_suspend(struct device *dev)
  
- 	drm_dbg_dp(dp->drm_dev, "After, type=%d sink_count=%d\n",
--			dp->msm_dp_display.connector_type,
--			dp->link->sink_count);
-+		   dp->msm_dp_display.connector_type,
-+		   dp->link->sink_count);
+ 	disable_irq(dp->irq);
  
- 	dp->plugged = true;
- 
--	return ret;
--};
-+	return 0;
-+}
- 
- static void msm_dp_display_handle_plugged_change(struct msm_dp *msm_dp_display,
- 		bool plugged)
-@@ -459,11 +478,9 @@ static void msm_dp_display_handle_plugged_change(struct msm_dp *msm_dp_display,
- 							plugged);
- }
- 
--static int msm_dp_hpd_unplug_handle(struct msm_dp_display_private *dp)
-+static void msm_dp_display_clear_downstream_sink(struct msm_dp_display_private *dp)
- {
--	struct platform_device *pdev = dp->msm_dp_display.pdev;
--
--	guard(mutex)(&dp->plugged_lock);
-+	struct msm_dp *msm_dp_display = &dp->msm_dp_display;
- 
- 	dp->panel->video_test = false;
- 
-@@ -480,18 +497,31 @@ static int msm_dp_hpd_unplug_handle(struct msm_dp_display_private *dp)
- 	dp->link->link_params.num_lanes = 0;
- 	dp->link->link_params.rate = 0;
- 
--	msm_dp_aux_enable_xfers(dp->aux, false);
-+	/* Don't forget modes for eDP */
-+	if (!msm_dp_display->is_edp) {
-+		drm_edid_connector_update(msm_dp_display->connector, NULL);
-+		drm_dp_set_subconnector_property(msm_dp_display->connector,
-+						 connector_status_disconnected,
-+						 dp->panel->dpcd,
-+						 dp->panel->downstream_ports);
-+	}
-+
-+	/* signal the disconnect event early to ensure proper teardown */
-+	msm_dp_display_handle_plugged_change(msm_dp_display, false);
-+}
-+
-+static int msm_dp_hpd_unplug_handle_locked(struct msm_dp_display_private *dp)
-+{
-+	struct platform_device *pdev = dp->msm_dp_display.pdev;
- 
- 	drm_dbg_dp(dp->drm_dev, "Before, type=%d sink_count=%d\n",
--			dp->msm_dp_display.connector_type,
--			dp->link->sink_count);
-+		   dp->msm_dp_display.connector_type,
-+		   dp->link->sink_count);
- 
- 	if (!dp->plugged)
- 		return 0;
- 
--	/* Don't forget modes for eDP */
--	if (!dp->msm_dp_display.is_edp)
--		drm_edid_connector_update(dp->msm_dp_display.connector, NULL);
-+	msm_dp_aux_enable_xfers(dp->aux, false);
- 
- 	/* triggered by irq_hdp with sink_count = 0 */
- 	if (dp->link->sink_count == 0)
-@@ -504,27 +534,25 @@ static int msm_dp_hpd_unplug_handle(struct msm_dp_display_private *dp)
- 	 * We don't need separate work for disconnect as
- 	 * connect/attention interrupts are disabled
- 	 */
--	if (!dp->msm_dp_display.is_edp)
--		drm_dp_set_subconnector_property(dp->msm_dp_display.connector,
--						 connector_status_disconnected,
--						 dp->panel->dpcd,
--						 dp->panel->downstream_ports);
--
--	/* signal the disconnect event early to ensure proper teardown */
--	msm_dp_display_handle_plugged_change(&dp->msm_dp_display, false);
-+	msm_dp_display_clear_downstream_sink(dp);
- 
- 	drm_dbg_dp(dp->drm_dev, "After, type=%d, sink_count=%d\n",
--			dp->msm_dp_display.connector_type,
--			dp->link->sink_count);
-+		   dp->msm_dp_display.connector_type,
-+		   dp->link->sink_count);
- 
--	if (dp->plugged) {
--		pm_runtime_put_sync(&pdev->dev);
--		dp->plugged = false;
+-	if (dp->msm_dp_display.is_edp) {
+-		msm_dp_display_host_phy_exit(dp);
++	msm_dp_display_host_phy_exit(dp);
++	if (dp->msm_dp_display.is_edp)
+ 		msm_dp_aux_hpd_disable(dp->aux);
 -	}
-+	dp->plugged = false;
-+	pm_runtime_put_sync(&pdev->dev);
+ 	msm_dp_display_host_deinit(dp);
  
  	return 0;
- }
- 
-+static int msm_dp_hpd_unplug_handle(struct msm_dp_display_private *dp)
-+{
-+	guard(mutex)(&dp->plugged_lock);
-+
-+	return msm_dp_hpd_unplug_handle_locked(dp);
-+}
-+
- static int msm_dp_irq_hpd_handle(struct msm_dp_display_private *dp)
- {
- 	u32 sink_request;
-@@ -542,10 +570,13 @@ static int msm_dp_irq_hpd_handle(struct msm_dp_display_private *dp)
- 	if (!rc) {
- 		sink_request = dp->link->sink_request;
- 		drm_dbg_dp(dp->drm_dev, "sink_request=%d\n", sink_request);
--		if (sink_request & DS_PORT_STATUS_CHANGED)
-+		if (sink_request & DS_PORT_STATUS_CHANGED) {
- 			rc = msm_dp_display_process_hpd_high(dp);
--		else
-+			if (rc == -ENOTCONN)
-+				msm_dp_display_clear_downstream_sink(dp);
-+		} else {
- 			rc = msm_dp_display_handle_irq_hpd(dp);
-+		}
+@@ -1469,12 +1469,15 @@ static int msm_dp_pm_runtime_resume(struct device *dev)
+ 	 *
+ 	 * for DP, only host controller is enabled here.
+ 	 * HPD block is enabled at msm_dp_bridge_hpd_enable()
+-	 * PHY will be enabled at plugin handler later
++	 * PHY will be enabled at plugin handler later, or restored here
++	 * across system suspend if a sink is already plugged in
+ 	 */
+ 	msm_dp_display_host_init(dp);
+ 	if (dp->msm_dp_display.is_edp) {
+ 		msm_dp_aux_hpd_enable(dp->aux);
+ 		msm_dp_display_host_phy_init(dp);
++	} else if (dp->plugged) {
++		msm_dp_display_host_phy_init(dp);
  	}
  
- 	drm_dbg_dp(dp->drm_dev, "After, type=%d, sink_count=%d\n",
-@@ -660,11 +691,16 @@ int msm_dp_display_prepare_link(struct msm_dp *msm_dp_display)
+ 	enable_irq(dp->irq);
+@@ -1707,31 +1710,33 @@ void msm_dp_display_unprepare(struct msm_dp *msm_dp_display)
  
- 	drm_dbg_dp(dp->drm_dev, "sink_count=%d\n", dp->link->sink_count);
+ 	dp = container_of(msm_dp_display, struct msm_dp_display_private, msm_dp_display);
  
--	/* Serialized by modeset lock or mst_lock. */
-+	/*
-+	 * Serialized by dp->plugged_lock alongside modeset lock or mst_lock
-+	 * against concurrent HPD handlers.
-+	 */
-+	guard(mutex)(&dp->plugged_lock);
-+
- 	if (msm_dp_display->link_ready)
- 		return 0;
+-	if (!msm_dp_display->link_ready) {
+-		drm_dbg_dp(dp->drm_dev, "Link already disabled, return\n");
+-		return;
+-	}
++	scoped_guard(mutex, &dp->plugged_lock) {
++		if (!msm_dp_display->link_ready) {
++			drm_dbg_dp(dp->drm_dev, "Link already disabled, return\n");
++			return;
++		}
+ 
+-	if (msm_dp_display->active_stream_mask) {
+-		drm_dbg_dp(dp->drm_dev, "stream still active, return\n");
+-		return;
+-	}
++		if (msm_dp_display->active_stream_mask) {
++			drm_dbg_dp(dp->drm_dev, "stream still active, return\n");
++			return;
++		}
+ 
+-	/* dongle is still connected but sinks are disconnected */
+-	if (dp->link->sink_count == 0)
+-		msm_dp_link_psm_config(dp->link, &dp->panel->link_info, true);
++		/* dongle is still connected but sinks are disconnected */
++		if (dp->link->sink_count == 0 && dp->plugged)
++			msm_dp_link_psm_config(dp->link, &dp->panel->link_info,
++					       true);
+ 
+-	msm_dp_ctrl_off_link(dp->ctrl, dp->panel);
++		msm_dp_ctrl_off_link(dp->ctrl, dp->panel);
  
 -	if (dp->link->sink_count == 0)
-+	if (!dp->plugged || dp->link->sink_count == 0)
- 		return -ENOTCONN;
+-		/* re-init the PHY so that we can listen to Dongle disconnect */
+-		msm_dp_ctrl_reinit_phy(dp->ctrl);
+-	else
++		/* Keep PHY initialized while a sink remains plugged or on eDP */
+ 		msm_dp_display_host_phy_exit(dp);
++		if (dp->plugged || msm_dp_display->is_edp)
++			msm_dp_display_host_phy_init(dp);
  
- 	rc = pm_runtime_resume_and_get(&msm_dp_display->pdev->dev);
-@@ -698,7 +734,7 @@ int msm_dp_display_prepare_link(struct msm_dp *msm_dp_display)
- 	return 0;
- 
- err_pm_put:
 -	pm_runtime_put_sync(&msm_dp_display->pdev->dev);
-+	pm_runtime_put(&msm_dp_display->pdev->dev);
- 
- 	return rc;
- }
-@@ -712,7 +748,8 @@ static int msm_dp_display_enable(struct msm_dp_display_private *dp,
- 
- 	guard(mutex)(&dp->plugged_lock);
- 
--	if (!dp->link->link_params.num_lanes || !dp->link->link_params.rate)
-+	if (!dp->plugged || !dp->link->sink_count ||
-+	    !dp->link->link_params.num_lanes || !dp->link->link_params.rate)
- 		return -ENOTCONN;
- 
- 	drm_dbg_dp(dp->drm_dev, "sink_count=%d\n", dp->link->sink_count);
-@@ -736,7 +773,8 @@ static int msm_dp_display_post_enable(struct msm_dp *msm_dp_display)
- 
- 	guard(mutex)(&dp->plugged_lock);
- 
--	if (!dp->link->link_params.num_lanes || !dp->link->link_params.rate)
-+	if (!dp->plugged || !dp->link->sink_count ||
-+	    !dp->link->link_params.num_lanes || !dp->link->link_params.rate)
- 		return 0;
- 
- 	rate = dp->link->link_params.rate;
-@@ -1018,26 +1056,22 @@ enum drm_connector_status msm_dp_bridge_detect(struct drm_bridge *bridge,
- 	DRM_DEBUG_DP("aux link status: %x\n", ret);
- 	if (!priv->plugged && !ret) {
- 		DRM_DEBUG_DP("aux not connected\n");
--		priv->plugged = false;
- 		goto end;
- 	}
- 
- 	ret = drm_dp_read_dpcd_caps(priv->aux, dpcd);
- 	if (ret) {
- 		DRM_DEBUG_DP("failed to read caps\n");
--		priv->plugged = false;
- 		goto end;
- 	}
- 
- 	ret = drm_dp_read_desc(priv->aux, &desc, drm_dp_is_branch(dpcd));
- 	if (ret) {
- 		DRM_DEBUG_DP("failed to read desc\n");
--		priv->plugged = false;
- 		goto end;
- 	}
- 
- 	status = connector_status_connected;
--	priv->plugged = true;
- 
- 	if (drm_dp_read_sink_count_cap(connector, dpcd, &desc)) {
- 		int sink_count = drm_dp_read_sink_count(priv->aux);
-@@ -1051,17 +1085,16 @@ enum drm_connector_status msm_dp_bridge_detect(struct drm_bridge *bridge,
- end:
- 	/*
- 	 * If we detected the DPRX, leave the controller on so that it doesn't
--	 * lose the state.
-+	 * lose the state; always release detect's own runtime PM reference.
- 	 */
- 	if (!priv->plugged) {
--		if (phy_deinit) {
--			msm_dp_aux_enable_xfers(priv->aux, false);
-+		msm_dp_aux_enable_xfers(priv->aux, false);
-+		if (phy_deinit)
- 			msm_dp_display_host_phy_exit(priv);
--		}
--
--		pm_runtime_put_sync(&dp->pdev->dev);
- 	}
- 
-+	pm_runtime_put(&dp->pdev->dev);
-+
- 	return status;
- }
- 
-@@ -1764,6 +1797,35 @@ void msm_dp_bridge_hpd_disable(struct drm_bridge *bridge)
- 	pm_runtime_put_sync(&msm_dp_display->pdev->dev);
- }
- 
-+static bool msm_dp_display_is_dongle_plugged(struct msm_dp_display_private *dp)
-+{
-+	u32 hpd_link_status;
-+	bool phy_deinit;
-+	int sink_count;
-+
-+	if (!dp->plugged || !dp->link->has_sink_count)
-+		return false;
-+
-+	hpd_link_status = msm_dp_aux_is_link_connected(dp->aux);
-+	if (!dp->link->sink_count && hpd_link_status != ISR_DISCONNECTED)
-+		return true;
-+
-+	phy_deinit = msm_dp_display_host_phy_init(dp);
-+	sink_count = drm_dp_read_sink_count(dp->aux);
-+	if (sink_count < 0 || (sink_count > 0 && dp->link->sink_count)) {
-+		if (phy_deinit)
-+			msm_dp_display_host_phy_exit(dp);
-+		return false;
++		msm_dp_display->link_ready = false;
 +	}
-+
-+	if (!sink_count && dp->link->sink_count) {
-+		msm_dp_link_set_sink_count(dp->link, 0);
-+		msm_dp_display_clear_downstream_sink(dp);
-+	}
-+
-+	return true;
-+}
-+
- void msm_dp_bridge_hpd_notify(struct drm_bridge *bridge,
- 			      struct drm_connector *connector,
- 			      enum drm_connector_status status)
-@@ -1793,7 +1855,10 @@ void msm_dp_bridge_hpd_notify(struct drm_bridge *bridge,
- 			msm_dp_hpd_plug_handle(dp);
- 		}
- 	} else {
--		msm_dp_hpd_unplug_handle(dp);
-+		guard(mutex)(&dp->plugged_lock);
-+
-+		if (!msm_dp_display_is_dongle_plugged(dp))
-+			msm_dp_hpd_unplug_handle_locked(dp);
- 	}
  
- 	pm_runtime_put_sync(&msm_dp_display->pdev->dev);
+-	msm_dp_display->link_ready = false;
++	pm_runtime_put_sync(&msm_dp_display->pdev->dev);
+ }
+ 
+ void msm_dp_display_atomic_post_disable_helper(struct msm_dp *dp, struct msm_dp_panel *msm_dp_panel)
 -- 
 2.50.1
 
