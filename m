@@ -1,140 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798185239;
-	b=XjqhqGVzFE6A2MqKOlZ0q9sOG/t3EXZv21jvLWVog/5GzhXT9X8LfiKFYg3CLxmGX+eC
-	 5WqAmPvcTEOqjV5wOwi9t6aJKvguq++O9+z8eDp41ezEHft+KzwIH11+UgYro/U7sflTB
-	 nk8WxaWIlfnIdfFAQKIxXPRwpgG40ldaxp2Yxt0RgASTbSrgJuqasvGWnV2EDzb6seRLe
-	 VKnLu9l3hI9HhAaaFx7G9BhXkZX8J/RhgKoIN7FtoEcaqaBwd0OpfWphSNHnUwJcSMWIO
-	 q3jop7zSRy2uKwVR0lHvh7IPtbTgAy9U9ZGpknf7Szva+9zhjqFWNyrJjK8f4+ykyQQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798185239;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=bKgD0JqhUxASEbDkOtTjaoS4DR5YPMB6DADiyAPAekE=;
-	b=TUNj58FyPsTafbzl/5Vn1aweulddZePoSd7DGxpKpedpDJFj8tM6bKu6/+E0lvfS/KDQ
-	 2QRu24Gvci/OuVHHlgBKzGXu4tB8HUTs80WQ2fmVv+qG8PwolZEHLqqjKYJHb5m5lPqh1
-	 lU+7QERQpX0PfJSOhEJs0c6JhZ86pR35FIrBxcIuGaJTGoE4vdn+VZWokaioU5ywiCT5m
-	 wfNFoiG1pjpC+I95MB8kdZps61mYNODZcqob9nmXsuQVRy5qaioaLhraBVltA0l1sf1KO
-	 tULY4KbJ3lF411XFwSRgTbItB4B7j5NXIc84yukG7LoRzwIGw9IOURHKTE5UzThSkIA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cJmxazEN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798185335;
+	b=cOL6he+hjC8mLoVIoWlZC15pRFS107epquN0CmAQhbwq/E0IOV+3p76lPsPMQwu+vFH9
+	 E2Km3OQb+0nmpfBULTIplpcOj2f8dzG+5Oagm9k62b9VbBBu1KplG2dQb5D/LrQyaMijq
+	 yNuDSbnnfhdv6BOh/4C6Gyq+y9ufoSANbKWywj9QCUIweK3FLS0VwZUb6lM2ZjRzmPzRV
+	 c2PYfeWtCHqL4KYf5c9kyU6ovwZHfcfhcTWCAioWi/ALjsjOxqEgq2VKMq3XThaal5CNC
+	 p/6dDRyowp2gspR/Dy3iPdBTplYISoKvwr3qQsNI3LwhP7BTCaRFq2umwmUsQUqVglA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798185335;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=jmFlWH7GuWhq/jr1LCOVRVV+VB2oOFACNO+pgA7Fdhs=;
+	b=IjSe9F26ssksBaZ5RfSTUvVSvHugg8d24Uwsm6+p/+NA8EEqLNppi+XZ9kGqsTZuuSQt
+	 lIFlSwqYLg2h+xGYm9lGEgX7R+hHB6fDwQ9uWU9/kw1X4FH41TI7rm9RzeBwtf8QQdLyX
+	 +XJgVDvilddcJyRHLIy6pvmD/BFmX07IEuQiAzQGSmPAbzH7lFc9VIJJHKox/t7uyL+Fc
+	 PBjo+I2ztJKP6MY+PNEj6FGnURwoqtUnD5gQYr/DPCT5LfKU/CsMeVR/h59zrz1YSVFyf
+	 s0DCTwK68Mepti//I7XJrBv04ZhkZk+2ftb8m1XoomNib1Vxb3o1y81/oH2q1fluLKQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HvzG9nLT;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RZFCVr14;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB7F0606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 07:53:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB7F0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77E69606A31F
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 07:55:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77E69606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cJmxazEN
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HvzG9nLT;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RZFCVr14
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BP6JKEG2676567
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 07:55:33 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=jmFlWH7GuWhq/jr1LCOVRV
+	V+VB2oOFACNO+pgA7Fdhs=; b=HvzG9nLTDcDz2BHZLi9pqCVCVckNbPfowpJrIr
+	oNTML77nHMQmRZ/LUVTdmsH3FCwcKCGbF7uPnDBhDSXQiHUziSOY8F2F8uxkqgoC
+	PjKvuLL8DnvnHeCrPJ4sz2DWjm6zWy6Qh02ZuSP7io89o4INm2230UTZGVd5IMaq
+	PwT0oA4Nxv7QT5/GHL+x1xkCW2tF+u+wMS0YbdUuJ407CCxvAaomdF4S7/uxaFG6
+	431L3TiUjjWa7YB9t+/AdjaehcFSOJHQYtnBDu1Is6dJ/ysE9BLL/Q3NmdvwaUBI
+	AYehcEfwkkf/z6ph0ytwssmZ+4/FYrGO6BwJZv352fqBNgSA==
+Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jsk46r6bm-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 07:55:33 +0000 (GMT)
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b5fdc87a66so3345748c88.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 23:55:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798185238; x=1829721238;
-  h=date:from:to:cc:subject:message-id:references:
-   content-transfer-encoding:in-reply-to:mime-version;
-  bh=bKgD0JqhUxASEbDkOtTjaoS4DR5YPMB6DADiyAPAekE=;
-  b=cJmxazEN5VS1LQ0OdN3+7vFCb9WA16FvspKW1eAemHJqM+4x20S/6PW1
-   WK/hnBcNFkQffdKXWLCv3J14/BRnGTJlwz0wVRlImkbDT/1PjAP31drm8
-   WOsxidrpFG4ApVlicJ3NGCIgK/SFlmqZwYLr1hx1IppHhoobFhu6T46r9
-   DXt+/f8IwEdmdgpIdgm5TaFwPlGRivil4OwPEJsu0/ufNQEIUpyiomN4m
-   iXtW00ZqvBNW/0UtjH1dpbLZV+okQKEB+1aU1IF/rN9ZzxNFof4DrnaKg
-   lE8LJHmfenB8sGeNdm9j82tGDwwi/bBVrwfUaNMRqvqjAgUP15fJnFB8G
-   Q==;
-X-CSE-ConnectionGUID: CtP+20m0SuWsrES82oBg0w==
-X-CSE-MsgGUID: 0MLzVG49TdKBSMYf182S5A==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7273584"
-X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
-   d="scan'208";a="7273584"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 23:53:49 -0800
-X-CSE-ConnectionGUID: XGAk/aNjTuenj6fzI6SsZA==
-X-CSE-MsgGUID: SPHA+r/ySfioNZYC1tByZw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
-   d="scan'208";a="20387888"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
-  by fmviesa010.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 23:53:48 -0800
-Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 24 Dec 2026 23:53:48 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Thu, 24 Dec 2026 23:53:48 -0800
-Received: from BN1PR04CU002.outbound.protection.outlook.com (52.101.56.70) by
- edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 24 Dec 2026 23:53:47 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FiUAjKvEhYi0NjMyIxJH7po3nKtdVyfdDwxp1TFDzsVDsD0kE7IA5DvZo5nQNpPW8SUR8UBEjVDu7dByz+YYPuT77I50kA5Kv0rUzy3z3c0Jmt7CcREsgI6PwAvRfR/vHjGO5snjpx/pVHeKY+1nmEJL2dWkj5wzBWLhpMSbW9TeRqP7xRYezkZq/f2Zc5TQA6JEUPP6Ohe/f486EuR00kzZs372FXaC+gxbNC9EypH104LvmXACJBJXmdHVQixHFINebdSGC63A9XsUspgoIbW4CJXtJUJiuPGmpUgfB5wgCovjqmjeqItjm1kzkrb+DwHSYrjCAynAPvuhqB7Wjg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=bKgD0JqhUxASEbDkOtTjaoS4DR5YPMB6DADiyAPAekE=;
- b=J8HlOdcAD3+NRBD3CQRogBPArjqSopFQBIvI49XtpmN6PqGbkekVVsmrTpo72F15EAmpl4b6jn3zaX1Z0JTmfhide8sN2w5ThOkwQLF1EKKnUSYURsIONsFTfbUMYPRh7Zn4KeFxedvpElYcQOLiRUI0XiIQPQgP1Rmw4KSUAj+UP4VW7T1EnLiP+53K0eHFLIAtOlNSEjyphEpAFM2DkCPzCq0xEsWYbzhSqEXfxQpX2Euq6P4u1yJlDfvs0pszNClysI/7deH4q3frMFxAgIFAb/IubxmXLqidcUWBch1xKMZ4PQPAhO17SAGBNxSgOyuU4jd8Lq7L5nDGWPfXsg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DM4PR11MB6020.namprd11.prod.outlook.com (2603:10b6:8:61::19) by
- DS0PR11MB7958.namprd11.prod.outlook.com (2603:10b6:8:f9::19) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.755.12; Fri, 25 Dec 2026 07:53:42 +0000
-Received: from DM4PR11MB6020.namprd11.prod.outlook.com
- ([fe80::3058:1480:e4ac:5765]) by DM4PR11MB6020.namprd11.prod.outlook.com
- ([fe80::3058:1480:e4ac:5765%6]) with mapi id 15.21.0755.012; Fri, 25 Dec 2026
- 07:53:42 +0000
-Date: Fri, 25 Dec 2026 15:42:49 +0800
-From: Chen Yu <yu.c.chen@intel.com>
-To: Jithu Joseph <jithu.joseph@oss.qualcomm.com>
-CC: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>, K Prateek Nayak
-	<kprateek.nayak@amd.com>, Tim Chen <tim.c.chen@linux.intel.com>, Juri Lelli
-	<juri.lelli@redhat.com>, Dietmar Eggemann <dietmar.eggemann@arm.com>, "Steven
- Rostedt" <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman
-	<mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
-	<linux-kernel@vger.kernel.org>, Hang Zhengyang
-	<hang.zhengyang1010@gmail.com>, Jemmy Wong <jemmywong512@gmail.com>, "Jirka
- Hladky" <jhladky@redhat.com>, Phil Auld <pauld@redhat.com>,
-	<donet.tom@oss.qualcomm.com>, <punita@qti.qualcomm.com>
-Subject: Re: [PATCH 5/6] sched/cache: Account hint faults to the footprint as
- they arrive
-Message-ID: <ay4eef0T6N/JtE8L@chenyu-dev>
-References: <cover.1796981894.git.yu.c.chen@intel.com>
- <6206145bdb532fa2ead200a35f05a065c1b5fd5a.1796981894.git.yu.c.chen@intel.com>
- <36aa40f5-13c9-42dd-b820-c4c8d9dd66b0@oss.qualcomm.com>
- <ayuNjMwvL1Ycn4en@chenyu-dev>
- <dbb5d2a4-280a-4c77-9dfc-317537e3cada@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <dbb5d2a4-280a-4c77-9dfc-317537e3cada@oss.qualcomm.com>
-X-ClientProxiedBy: SI3PR03CA0008.apcprd03.prod.outlook.com
- (2603:1096:4:297::14) To DM4PR11MB6020.namprd11.prod.outlook.com
- (2603:10b6:8:61::19)
+        d=oss.qualcomm.com; s=google; t=1798185333; x=1798790133; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=jmFlWH7GuWhq/jr1LCOVRVV+VB2oOFACNO+pgA7Fdhs=;
+        b=RZFCVr14Yz+QCe5hMehIZ9LTBLx3qrpL3Ln5yqr6PYJwcKZ5nWj0BeXvVLcZ9aRjPC
+         seeY4V3nIC3WWlGYeeRTd2+giv6HFH7PvZjghSFTMA7P1yrahpCp3evWd4qiH03bxVLM
+         ti5wH0ri8JVrKxFfajFSvZVlHK8dBPE4cGkHmTbxaQI9wUVEzIQ7zdSl9AjVuSmENJNm
+         tBrU5fRNFmDqxN3Os9owO0ZIKWiixdI2h5YSguaGSnbGLwWsye02hj7kgqwiEh9E2SAA
+         bEhvWaiB2TpUpP/7tQYjJHSxe4mliuN7DoeMgStXm4sqsTq3kFglG9PgU8TydJ226U2M
+         lEkQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798185333; x=1798790133;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=jmFlWH7GuWhq/jr1LCOVRVV+VB2oOFACNO+pgA7Fdhs=;
+        b=DjtxNFIDNOUooiSsxnhfEysk9QwUTpeCUH01fpCbTPjsdLTQNyWP+gkceTKVeCLe1w
+         yDRVfWxgl8OVFLsXf+FaqQQreV21DMISo7B0y0fv1DqeIQccEKXW/VX+8HJ6ZZsuZDTz
+         tj+f7ApXXfDYaPu/khKF5qNgZDMO5/J2syza6d7pkMsg8WPm+XGMYf43NulxgNYzGQdG
+         HlgwCx2u/Fg8cHfnT1IxZTOFPD6WDNAX2iCz4X2MavhPXSYNAbSD3Z7U2+XNEfyZbcyg
+         wdWwqn0e7e8YlK5Vl9xe0oISzAmjbYpFxUDBPmwXiEp9Gtmr1cd/hSI5ArI+59BG3yLW
+         ZlSw==
+X-Forwarded-Encrypted: i=1; AL+hErFDvu+eep6YJHnoQxV20sdV0U+nr1LLmFdnXf3JN+tu1PPqxSOGbJS+cKBrwmM+e05XHSAqltSG+Z0E1nU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEJKpAl9LPNP4xpuoI75kAL2tiX78EowogXwcsGaxPbDojkkv93
+	C2Y78CFbresLwaQ767s/ssSzdYM6ytGjTrZXeeCVXRjsUG31gWSpV9kS2b1FKPnwBh2zd9z6Lwb
+	tYog7DlHYf3r1IF/yXoOzu1DqBPaNVkoEdDNIgbCHi4r/Ju0X/ef+oSmHeUnyhb4L1cw=
+X-Gm-Gg: AZFdTZf8BGW+VGYmRGt6sIfwfrBQ91zGdqEKgIFq013XmLXhLY/qGNvn4sBks4AQLTd
+	QbVITjDMjqdeigwS9dK3uqZyJBtpoMd6YlB6qzEANy8yFt3DJOch23Yx2ZWz9DmkGp9inNhC7zm
+	UJ7J+doSXVGulcqvqWwNnD/W0NwXPqYbq4uZNCPaWUdk37st0w4ehl855djX03GN9X24Guiyaqp
+	WB31Hq75QHpRXwg3exlnghF/7IiHAl44mSibrqvT50GUs2R4DD3w7jTjzOjI47yX8B4onlB1jk4
+	ESpa3d+A1BfOwdsjmFfWuf3WH9vqj2zyDx4HcPorouVnzgCxwHd2kg7vkqqpQ4BDK74FQvV6Xqf
+	2t7gwChLALFAfxwTg3dDlztqek99cFAmH55V8C6g/60iFRCqlhJ6Yh6gAxPbX9Lo9AfrrPWkau6
+	YfaM2/LvVkc1kuJIcA4YF6DwN2awsZB+m9L2lE
+X-Received: by 2002:a05:7023:c9c8:20b0:1c6:3104:b9df with SMTP id a92af1059eb24-1c9b94db263mr10491127c88.27.1798185332646;
+        Thu, 24 Dec 2026 23:55:32 -0800 (PST)
+X-Received: by 2002:a05:7023:c9c8:20b0:1c6:3104:b9df with SMTP id a92af1059eb24-1c9b94db263mr10491108c88.27.1798185332030;
+        Thu, 24 Dec 2026 23:55:32 -0800 (PST)
+Received: from hu-fenglinw-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb45204sm56529640c88.6.2026.12.24.23.55.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 23:55:31 -0800 (PST)
+From: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
+Subject: [PATCH v6 0/4] leds: leds-qcom-lpg: Add several fixes
+Date: Thu, 24 Dec 2026 23:55:25 -0800
+Message-Id: <20261224-led-qcom-leds-multiple-fixes-and-pwm-fm-support-v6-0-04ebfb794771@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -144,238 +115,242 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM4PR11MB6020:EE_|DS0PR11MB7958:EE_
-X-MS-Office365-Filtering-Correlation-Id: e20c655a-e608-468e-752c-08df625c31db
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|261223233116899003|7416014|376014|23010399003|366016|1800799024|56012099006|11063799006|4143699003|6133799003|22082099003|18002099003|261028144727099003|261026121527099003|261022105027099003|261022075727099003|261026140227099003|261021121427099003|261102123227099003|261021123027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: 4BPncApM+szTszLkl+PEUs2KvnHdgzgasSggr/ETlct0YciRMD9Gd9rUXX/ydffm7c/l1doVQpntAvgFoV/8YJPXimW/yctKNInapupQ4FPb/PSlDx3w/v7g0hqSfAB2V1z4ZFLOxOCn0f0IJUJgQI4zDqjdiy515OfzjJ+sYSlUOazmrV+b8OczcjkkGzZKTXCl1htMEAXb3M7ivFos8x8l1O96YRZbr5LGBku0bOZWBGHdPsfQgUlfhWHYsdBkIYajDB6UtXDIELGpqb7lICFgXfVwfPprO5wS/I/i6nS4nGeF3K+owY5Tib2p3rG49zOl+/4aX/56CCUYVoX2yc+tKXXjyvWKF3xjUd8RcpJHF9TCre2iPNbSWkJhDnhDTIz+8EC3h6fWx43/i7FhYx5zC0l+G7z27DJt8XE6DUTeMK2nByT2VOZQnL4Pp7YQu4ut0jBLR4vcpMdPzts4L33bAS3+/BaU+vlHkdAy8doKpnOHn71JnDuNMvOKW3PPSwsFr4qfaeMDHm2RWdTJ/CtKumB6QNz6CuhAMnSHhz6XaOF3fkgoBzczmnr/vfVoAfpyI79klINem+uyIdgS/1NvU+sb+E070ExBLZ67Wagj596w+bGJ+Iw6hisTEGXLCweyHstyBdAcbrSG/tcqLN0XMzvTUpR4GYuxKeanOuc=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR11MB6020.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(7416014)(376014)(23010399003)(366016)(1800799024)(56012099006)(11063799006)(4143699003)(6133799003)(22082099003)(18002099003)(261028144727099003)(261026121527099003)(261022105027099003)(261022075727099003)(261026140227099003)(261021121427099003)(261102123227099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RVZWK08zUlR3eDZTcW5UcHZkdklHbkJSZUkzWW04cU9oblJoQkI4NFU3d3lr?=
- =?utf-8?B?SUl5aGJQZXhTSHAyRWtjaWhnR216ZUtmWnJEaHRZZ0Zsb0dpNEFwaFgyella?=
- =?utf-8?B?ZWRqeHIra3pLQ2JTcWdteW9UUTR4NUJ5bFhEUTBLWmVnUUIzMm8zTXo3SHAr?=
- =?utf-8?B?d0NMYU9mOTFIaVczVW5jSVZ0VUNMYkRucTYzaStabHZzYXBZMUJDSTluMVN2?=
- =?utf-8?B?aDBnZnZkTmtKWjFDZTFPcGN1NGNiT1Z1dnZZSVRtRDN3NVlDWktMVWlJZElk?=
- =?utf-8?B?aVpmSUVzcC8zV1pDMEg4MDRoK2dJemEyTGV0djcrRFkyVnB2dlgzUXNSbjlv?=
- =?utf-8?B?N3AwTnd2eW9Eb1o4amc5TjdVbmgvZmJOV29QV3hVSURZZzJqK0VsOXRpVHFP?=
- =?utf-8?B?RXRnSlFvUURWUVJiZTIzT1BvT242SDFDUkdTNkNndERlZ0JOdjNBSGNIZzJS?=
- =?utf-8?B?bVpTRkRPOGJiYU1yaWMwY0ZFdG41K3o2dFRaN05jTmxQOFltK3Jnb3c3NFVZ?=
- =?utf-8?B?SGlrejhDSG14eXdoUU1VUEVQeU9ySXE4YXphaENSNTdJdWlnZExVeXBDeFhk?=
- =?utf-8?B?R0ZuOWplK2xxM3ByQjNiNExIT21qV2FqMHR2OWdyTk9Ua0RXb0s5Q2gzaUhj?=
- =?utf-8?B?Ym5HcWo5NTNSZDdWdExVNWFNSU9BUVQ0bndJRVdQMDdoUm9lM2s3QUVJSCtm?=
- =?utf-8?B?alplL3lqZHRkRXBjVUxQZEtad042by9WU2M4N1JsSXI3VjhSclIzWURUTlpm?=
- =?utf-8?B?ZUdYbnlJYWNWMUJ5YmFENjFyaVBCVUVwc293dUFKVjl5SkZCS1JJTW1HOXd3?=
- =?utf-8?B?bjQzSC9zRkJVcWh0d2hsRjNZZWo3TE1BazhGS3dVVytlcjVMVzZUN0s3UDNn?=
- =?utf-8?B?VDMwRXZtb1VXbmhQMW5SbGVRUS9CYVNMS2loOVlVWWh5ZWJOT3VzR2lqdmZR?=
- =?utf-8?B?d1FCOFU2TmY2VnpwRFNibjVRT3o2N1ZoZE52eTZwZDdZLzNNTSs2LzgyQlQ1?=
- =?utf-8?B?bzl2S1kvTHpYdUpXQ2hDaWYwWElBSFFLbXJlQzY0QUIyeU9TK3BiWkVNQzNR?=
- =?utf-8?B?NHptUGhLeGtlTmFXQzZZUGJLZU1FbGx5Z3ZTeWo2OU1pOGJJSXp6YldEdlZO?=
- =?utf-8?B?ZmlkTTNMekdhWExBWVRTcHFSU25PZEdXWm80S3pUK1JQVkJMMHljZzAwL1NU?=
- =?utf-8?B?Q0sxUWNTKzlUVVRQSUlmdXVZYVVKVEc2Sld3SExNaUNudkVzMkhSNGNjM1dz?=
- =?utf-8?B?d280MlBUTkJsdkYrWjZ3YWRpallYVXVTa2V4WkltcWJpVzFxUmNkU3o4K0My?=
- =?utf-8?B?Yk1uSm9OM0NsWTdVcG8xd2hUNUJGaDF5YjJTbkF0RitSUm5PVVM2dHBZZitx?=
- =?utf-8?B?VjFuamlZVUZYcGhDTmNENkMvQWtaOGFuR2J1eFJ6MjdEa0U2VTRxRXZIRlg0?=
- =?utf-8?B?ZDVaemF3cEp5SWJSbThXL3dUYWJNbWYxeU5UNkRYNXZHMlFwdWdHaU9ja0ZP?=
- =?utf-8?B?eDk5SzFCNFhKUzNkb3RtSndYbitTbzdyNTViS0tqZVdVelNrKzJVVGxYNUVk?=
- =?utf-8?B?NkJwazdBU29MUjQ5UVR2Vk0rSUhpNkxvTHRNRk9STlcyazdUdlRIOHFRajBB?=
- =?utf-8?B?Y2tINENGY3JSVGx3bW1Xa3Y2d0diazZDZlZLQ0VjWFZrTUg3UVQySzN3VDJX?=
- =?utf-8?B?cGExdzZtM2dDa1Y1VTJ1aVlDa3FmVU1PeGZLVWVYdjRuZHN1a2NUejJIcFdT?=
- =?utf-8?B?SkJIWHE3VElneTJJQlJLS2hMVTFjVXpvbjBKMFNzRk00aWpFY3RRUjhucG90?=
- =?utf-8?B?N1prdGp3cUJ0eGt6bnVuUEpKd0M1Z2RlQ0VaMEJWcmYvVjdubTBIcUlxN0hy?=
- =?utf-8?B?Um9Sb2lOQXRHZXhPVFlPa3RzVFB4dEU4T215N1kxMVB0cFhMZC90ZjN4Z3F1?=
- =?utf-8?B?TytKaVMrblRtam5FZDlDS2ppYnM4bXhCenFrUGQ3Rmd2TWNtclJuMHB0Y0M4?=
- =?utf-8?B?VWRRS3diUnJNVnZsRHNocWdKV09wazNkTVlRWENTeFQ2NmhDeUpDb04wb1Q1?=
- =?utf-8?B?RHEyckRwaStXTVZWRTBJNGRJenh2VmptZ2FXdnpLN3U0cm9hMS9EN3dITko2?=
- =?utf-8?B?djFIZjBueUpIaWdMMncxZUgxU2tHaytQc2NqZ2U2TGsvK0I0bjBkNHRoWEJB?=
- =?utf-8?B?Z3VROU9JbFFCSXp1bmdjWUJDS2N0QlVRTm1ZdjVQWjkwbVA2QkJpSWtGVEpk?=
- =?utf-8?B?dzVSUzRtRVBVMi9WOEFXUzYveWdrVng3ZisxL2hZN29sdFlDQVJPT3BlejF4?=
- =?utf-8?B?ZjNuMllSeXRvTTNVRGg0WmpabVZMcHBpMEZQcnVVWE9ORUw3emRiZz09?=
-X-Exchange-RoutingPolicyChecked: IAXxjEacfbOehLUM9jIqR8i/7X7ox1VdsfMTj3HLHkGQh88w9dMeVfpTxqDmtrm3WBgTZZaVmnTKwInzb4EzItWr+ZsiLcjqIv6Sbe3JNUF5HMKJt6mG2e6SlFYGa62D0+Ibl5LE/hMtQCghNIbRcno57xgVz9XmxYyEPDOpyvyFz4vTJaHLlo5Sncf88RjYzH4qBb3oIGKELFQOqpGGYQll6CFBoZ8WleeVnhfeWVPOsi1qPutCWxUt9a57CrdEhM2PymB303o/hVpIZgDdr7Dpfc5wYN1ldxRH0JeZOw07aglNQYfLAWhW29bBxZ4ON2lE3I5eKgKG+ayhOvmGGQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: e20c655a-e608-468e-752c-08df625c31db
-X-MS-Exchange-CrossTenant-AuthSource: DM4PR11MB6020.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 25 Dec 2026 07:53:42.5134
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: O6N1fouY3ksbCu9c5nQuLXIYPPrknScEGrsvhHpFQNCOzk8sIcoO2Pr5uiWALzkY7Yr7kyAJg99o7oLm3t3fhQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR11MB7958
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAG4hLmsC/6XOy07DMBAF0F+pvGaq8SOuw4r/QCwce0yN8mqcB
+ FCVf8cpSHRBFhEby1e6umeuLNEQKbHHw5UNNMcUuzYH/XBg7mzbV4Loc2YCheYcJdTk4eK6Zv0
+ kaKZ6jH1NEOIHJbCth/69gdBAmvq+G0aQFlUwhdNYlSyv9gPdunn0+eU7p6l6IzeuzNo4xzR2w
+ +ftpJmvvR+dn3brMweEkzVaCIXayPDUpXS8TLbOI80xP2w9YhZ3jBD7GZEZQcYUQWOoqNpg5D8
+ ZmZlQck7eK7SSbzDqlxEc9zMqM+iEdrr0AbHcYIp7xuxnisyQI0UlYuFP+g9mWZYvcNNjsKMCA
+ AA=
+X-Change-ID: 20261103-led-qcom-leds-multiple-fixes-and-pwm-fm-support-3a04f85c60b9
+To: linux-arm-msm@vger.kernel.org, Lee Jones <lee@kernel.org>,
+        Pavel Machek <pavel@kernel.org>,
+        Griffin Kroah-Hartman <griffin@kroah.com>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Anjelique Melendez <quic_amelende@quicinc.com>,
+        Guru Das Srinagesh <linux@gurudas.dev>,
+        =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+        Jonathan Corbet <corbet@lwn.net>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Randy Dunlap <rdunlap@infradead.org>
+Cc: David Collins <david.collins@oss.qualcomm.com>,
+        Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
+        Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
+        Pavel Machek <pavel@ucw.cz>, linux-leds@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-pwm@vger.kernel.org,
+        linux-doc@vger.kernel.org, Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+X-Mailer: b4 0.16-dev-17187
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798185330; l=9570;
+ i=fenglin.wu@oss.qualcomm.com; s=20260324; h=from:subject:message-id;
+ bh=AxTQQZfWEY3gRMQCfrS/BB7cZ1ovm+XWfSEzd0UVMWU=;
+ b=ct8YJ3oPwTlh4DinlwLHqw4pXDQ7LGYMGZc0Feh9QVOhOogOP9ATkU3kZet2WpgX2yEbj+YeA
+ 7pLsuVmFfruCbo28xWfxLqNpV+0I29WgikvW0j50ooW0VRTIZ9k0wcM
+X-Developer-Key: i=fenglin.wu@oss.qualcomm.com; a=ed25519;
+ pk=hJdt3E7o54lql+miD2GaxwF74cDyhgNwMbmFOZ46bRU=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDAzMSBTYWx0ZWRfX7B2BIFLh3JBa
+ MytsKIbjY8pIxVuArF0Otw3gu+Ep7CDVrP4LKO1SF5uFPrN3DbDRQPY7HqiTUPlbl0eF7hD2C0p
+ Z4C+2OpIlnW3NoQYZ5JfIFX399Q1qpM=
+X-Authority-Analysis: v=2.4 cv=Urf2pOwB c=1 sm=1 tr=0 ts=6b2e2175 cx=c_pps
+ a=JYo30EpNSr/tUYqK9jHPoA==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=1XWaLZrsAAAA:8 a=bC-a23v3AAAA:8
+ a=huOkLvfH1pjLOSUEzBUA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=Fk4IpSoW4aLDllm1B1p-:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-GUID: -3R5Qhz2BczvYm19YlV2xQhbz-1NtCl5
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDAzMSBTYWx0ZWRfX488P+Q2vx+PH
+ LXdK6ot9gpKMSNlubV29aXqDZAXX2pZobl8p/lOuwS6h5M6gQcD4XKzrj9XDXEKpPIi/HDva1J3
+ ErNo9K7szojmtxVJGVfh+S7gXUKrH1oUPBvUEikV68ctGuZIQzGGjkO7qyEa0mbD8lhW94NijeM
+ IeJ5hChz6C3GwzczaC+d82HYPStPKEZL1N6VXd5crBsQ6rnVNwZYOKswvdm9aW8LQdQ0I01iw3G
+ x+kqC4nTvC+dTn2DfKLuBvg2nOnlZ4E82lQjzA5VDgcekSA0aCwXOzGiRHjG0MvulyZ6zhNvnco
+ 5+k/HxZOpbN5xqzO07kfQF5IeoPl7tRlMNo9/rga9KZcTd6K7TPVw41qJ3HcbKnHmcRUCCfSEHe
+ 31/Kyxl2CfV0GtufCY/Ir4uDAJ38/if8cVSI7sitm0L0zmh1M7xIsGFjJRFYVLUvfEphNoDAbbz
+ tMq1OX+4wqgvv7CwnFg==
+X-Proofpoint-ORIG-GUID: -3R5Qhz2BczvYm19YlV2xQhbz-1NtCl5
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-25_02,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 priorityscore=1501 adultscore=0 clxscore=1015
+ lowpriorityscore=0 spamscore=0 phishscore=0 suspectscore=0 bulkscore=0
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612250031
 
-Hi Jithu,
+This series of changes combines and rebased these 2 series as they were
+changing the same driver file. It is easier to send them together to handle
+the dependency (the PWM frequency mode support from the second series has
+been dropped in v5, see the changelog below):
 
-On Wed, Dec 23, 2026 at 02:21:15PM -0800, Jithu Joseph wrote:
-> Hi Chen Yu,
-> 
-> On 12/23/2026 12:59 AM, Chen Yu wrote:
-> > Hi Jithu,
-> > 
-> > On Tue, Dec 22, 2026 at 06:32:44PM -0800, Jithu Joseph wrote:
-> >> Hi Chen Yu,
-> >>
-> >> On 12/11/2026 9:07 AM, Chen Yu wrote:
-> >>> From: Tim Chen <tim.c.chen@linux.intel.com>
-> >>>
-> >>> Problem Statement:
-> >>> Jirka Hladky reported that NAS MG Class D (112 threads) ran 65%
-> >>> slower with Cache-Aware-Scheduling on a two-socket Sierra Forest
-> >>> system. Jirka has traced the issue to the Cache-Aware-Scheduling
-> >>> footprint calculation, which keeps reporting 0 during the test.
-> >>> Thus NAS MG is always saturated on one socket, which causes performance
-> >>> degradation. The footprint remains 0 because a full VMA list sweep
-> >>> takes 30 to 40 seconds for NAS MG, which is longer than the real duration
-> >>> of NAS MG. As the footprint of a cache group only changes after a full
-> >>> VMA list sweep in task_numa_placement(), the footprint remains 0 for
-> >>> NAS MG. In summary, Cache-Aware-Scheduling loses track of the footprint
-> >>> between VMA sweeps performed by NUMA balancing.
-> >>>
-> >>> Proposal:
-> >>> Add a temporary per-task window that saves the NUMA page faults since
-> >>> the last VMA list sweep and accumulates all the faults into a matching
-> >>> group. task_numa_fault() adds the pages in batches of 512 pages (one THP)
-> >>> so as to reduce the frequency of writes to the group's shared footprint.
-> >>> After each VMA sweep completes, clear the task's window faults, and
-> >>> subtract the task's window from the group window sum.
-> >>>
-> >>> The following shows where the footprint comes from, for one task p:
-> >>>
-> >>>         task_numa_fault(pages)
-> >>>           |                  |
-> >>>           v                  v
-> >>>       p->batch          p->numa_faults[MEMBUF]
-> >>>           | >= 512           | placement
-> >>>           v                  v
-> >>>      p->contrib         p->total_numa_faults
-> >>>           |                  |
-> >>>           v                  v
-> >>>   grp->footprint_pending  grp->footprint
-> >>>          (window W)        (history H)
-> >>>
-> >>> At task_numa_placement() p->contrib is taken out of
-> >>> footprint_pending, its pages are already in MEMBUF and so in the history.
-> >>>
-> >>> What exceed_llc_capacity() uses:
-> >>>
-> >>>   grp->footprint (H) ------------------>+
-> >>>                                         |--> max() --> footprint
-> >>>   H / 2 + grp->footprint_pending (W) -->+
-> >>>
-> >>> exceed_llc_capacity() compares max(history, history / 2 + window): the
-> >>> history, or its value at the next boundary if no more faults arrive. The
-> >>> estimate is the growing window during the first sweep and a flat 2B once
-> >>> converged, for B pages touched per sweep. The sum of the two would count
-> >>> the current sweep twice and ramp from 2B to 3B within every sweep.
-> >>>
-> >>
-> >> Above you say that the estimate converges to a flat 2B for B pages touched per sweep. Since that value is compared with the LLC as is,
-> >> exceed_llc_capacity() starts returning true once the process's actual memory reaches about half of the LLC. 
-> >>
-> >> This contradicts the comment in exceed_llc_capacity() (This comment is not captured in this patch's diff , but it appears where indicated below ):
-> >>
-> >> <snip>
-> >> 		 * Suppose the L3 size is 32MB. If the
-> >> 		 * llc_aggr_tolerance is 1:
-> >> 		 * When the footprint is larger than 32MB, the
-> >> 		 * process is regarded as exceeding the LLC
-> >> 		 * capacity ..
-> >> </snip>
-> >>
-> >> I could see the 2× in practice on my emulation runs. A 4-thread process repeatedly
-> >> writing a shared 8/16/24 MiB working set gives a converged grp->footprint of
-> >> 16.5/35.4/53.2 MiB (2.06–2.22×), and a 48 MiB working set is rejected against a
-> >> 64 MiB L3 config ("measured on v7.4-rc7 with a tracepoint exposing grp->footprint;)
-> >>
-> >> Is the comment wrong, i.e. is tripping at about half the LLC intended? Or should the
-> >> converged footprint be scaled down (for example, comparing H/2) so that everything is
-> >> on the B scale ?
-> >>
-> > 
-> > Thanks very much for taking a look and for the test. This 2x factor was to align
-> > with/monitor the NUMA balancing's p->total_numa_faults calculation. It is not a
-> > standard EWMA:
-> > 
-> > diff = p->numa_faults[membuf_idx] - p->numa_faults[mem_idx] / 2;
-> > p->total_numa_faults += diff;
-> > 
-> > which is:
-> > 
-> > new = old/2 + buf
-> > 
-> > So the converged value is 2 times the real faults. For NUMA balancing, that is not
-> > a problem, because the values are compared with each other using faults. For
-> > cache-aware scheduling, this might overestimate the footprint, as you said. Either
-> > we can adjust it via:
-> > 
-> > return ((llc * 2 * (u64)scale) < (footprint * PAGE_SIZE))
-> > 
-> 
-> Thanks for sharing your thoughts and improving CAS 
-> 
-> I think not tripping the footprint gate till it reaches LLC is the more sane approach
-> 
-> I gave this some thought and looked at numbers I captured earlier while studying the benefit of packing a process's threads into one cluster on a multi-LLC Qcom system
-> (Snapdragon X2 Elite, single node; for this test two 6-core clusters with a 16 MiB L2 each as the LLC, the third, lower-capacity cluster offline). 4 threads of one process pointer-chase one shared buffer, either all pinned to one cluster
-> ("packed") or split 2 + 2 across the clusters by the default scheduler ("split"), mean of multiple runs:
-> 
-> buffer     buffer/LLC    throughput, packed vs split
-> 2-8 MiB    <= 1/2        no consistent gain
-> 12 MiB     3/4           +34%
-> 16 MiB     1x            +59%
-> 24 MiB     1.5x          +11%
-> (This measures placement by pinning, not CAS's decision; the footprint gate is not active on this single-node system.)
-> 
-> So a footprint gate that trips at about half the LLC rejects exactly the range where aggregation pays off most. (granted this is a toy benchmark , but the benefits might be more generally applicable)
-> 
-> So I'd go along the lines of this first option. One detail: the first-sweep window and the RSS floor (5/6, 6/6) are already on the B scale, so I'd apply the factor to the history only rather
-> than doubling the LLC for all three. Otherwise a young process could reach 2x the LLC before being rejected. For example something like:
-> 
-> footprint = max3(atomic_long_read(&grp->footprint) / 2,
->                   atomic_long_read(&grp->footprint_pending),
->                   READ_ONCE(grp->rss));
-> 
-> return ((llc * (u64)scale) < (footprint * PAGE_SIZE));
-> where grp->rss is 6/6's early floor and drops to 0 after the second sweep. That gives about B at any age: the window and RSS early on, the halved history once converged.
-> 
->
+https://lore.kernel.org/linux-leds/20260716-lpg-rgb-color-balance-fix-v6-1-b49d51528f61@oss.qualcomm.com/
+https://lore.kernel.org/linux-leds/20260827-lpg-pwm-fm-support-v3-1-88ae5208c57b@oss.qualcomm.com/
 
-In theory I agree the gate should trip at about 1x the LLC, but that is a
-trade-off and I'm afraid to break the over-aggregation in Jirka's case.
+Also, a new change is added to close the discussion in here:
+https://lore.kernel.org/linux-leds/20260827133753.GM770273@google.com/
 
-Suppose H = grp->footprint, W = grp->footprint_pending,
-rss = grp->rss, one concern with max3(H/2, W, rss): task_numa_placement() updates
-H as H/2 + B per sweep, so H/2 only approaches B over several sweeps
-(0.5B, 0.75B, 0.875B, ...). W cannot fill the gap, because it is
-cleared at every placement and starts each sweep near 0. Once the RSS
-floor expires, the footprint is underestimated for many sweep.
-For example, with B = 1.2x the LLC, H/2 is 0.9x the LLC after the
-second sweep. The process stays aggregated. If we really want to make
-the footprint aligned with 1X, might need to keep the last complete window
-(W_last), which is not cleared at placement:
+Following are the Changes in this series after the combination:
 
-footprint = max3(H / 2, max(W, W_last), rss);
+- Added changes to scale the pattern when the brightness and
+  multi_intensity is updated while the pattern is active.
+- Added a new change for explicit LUT ownership tracking to fix single-entry
+  LUT leaks during pattern cleanup.
+- Skipped LUT allocation for zero-intensity multicolor channels to fix
+  comments from Konrad.
 
-if we do this, we need Jirka's confirm if it works, otherwise keeping
-its current form is a better choice IMO. Let's revisit it in 2027.
+The change series was tested on Maili QRD device with pmh0101 (RGB LED in SDAM
+mode), checking the LED output by eye and the LPG/SDAM registers:
+1. The RGB LED pattern is scaled per sub-LED: red only, white, and orange
+   (255 128 0) patterns showed the expected colors, and equal-brightness
+   sub-LEDs shared one LUT range while zero-brightness ones had none.
+2. A hw_pattern written at brightness 0 started at full brightness while the
+   reported brightness stayed 0 (blue only, and red plus blue).
+3. Updating brightness or multi_intensity restarted a finished one-shot
+   pattern with the new color or brightness.
+4. A rejected hw_pattern write stopped a running pattern, and left a LED
+   lit at a constant brightness (no pattern) untouched.
+5. Writing brightness right before hw_pattern 30 times never stopped the
+   new pattern.
 
-thanks,
-Chenyu
- 
-> > or we can adjust the comment to keep the conservative aggregation and let the scale
-> 
-> every value above the default (tol >= 2) puts the footprint limit at 257x the LLC or more, which effectively disables it. So I think keeping the default sane is very important. Sizing it to LLC  also seems to have been the intention, given the comment in
-> exceed_llc_capacity() and the "footprint limit = LLC size" row in Tim's documentation patch.
-> 
-> > take effect - I would prefer the latter, considering the risk of overaggregation for
-> > memory-intensive workloads. Please let me know if it is OK for me to add a patch
-> > with your authorship for this comment fix.
-> > 
-> > thanks,
-> > Chenyu
-> 
-> (side note -  I would be away till end of year, so my responses would be delayed)
-> 
-> Thanks
-> Jithu
+Signed-off-by: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
+---
+Changes in v6:
+- Split the pattern-clear fix out of the color balancing patch into its own
+  patch, and apply it to single-color LEDs as well. A LED without a pattern
+  is no longer stopped by a clear.
+- Share one LUT range between multicolor sub-LEDs that have the same
+  brightness, so that white patterns don't need extra LUT space.
+- Flush the queued set_brightness work before installing a multicolor
+  pattern, so that it can't stop the new pattern.
+- Don't change the LED core's brightness when a multicolor hw_pattern is
+  written at brightness 0; the pattern still starts at full brightness.
+- Drop restoring the sub-LED brightness when the LUT space check fails in
+  lpg_pattern_mc_set(); it is recalculated before every use.
+- Document that a brightness or multi_intensity update restarts the pattern.
+- Link to v5: https://patch.msgid.link/20261218-led-qcom-leds-multiple-fixes-and-pwm-fm-support-v5-0-ece4e9005d76@oss.qualcomm.com
+
+Changes in v5:
+- Dropped the PWM frequency mode (FM) patch from this series so that the fixes
+  can be merged first. Selecting FM by comparing its timing accuracy against
+  the standard PWM mode, on the same channel, has these negative effects:
+  1. The period is no longer a monotonic function of the requested duty
+     cycle. Lowering the duty cycle below half of the FM period at a fixed
+     period (the usual dimming pattern) falls back to the standard mode's
+     shorter period, which makes CONFIG_PWM_DEBUG report ".apply didn't pick
+     the best available period".
+  2. The output duty ratio is not monotonic either. E.g. at a 50000ns period,
+     a 60% request gives 50% (FM) while a 48% request gives about 61%
+     (standard mode with a shorter period).
+  3. Any request with a duty cycle at or above half of the FM period, up to
+     100%, can be rounded to 50% when FM offers a longer period than the
+     standard mode, so a "fully on" request may produce only 50%.
+  4. Switching between FM and the standard mode disables the output, which
+     glitches the signal.
+  5. A channel left enabled by the bootloader has no cached configuration,
+     so a failed first apply can't be rolled back.
+
+  FM support will be reworked and sent separately, probably selecting FM per
+  channel from the devicetree and dedicate its uage for fixed 50% duty cycle
+  and frequency-controlled consumers.
+
+- Fixed review comments from Sashiko:
+  1. Free the LUT ranges and clear the cached pattern even if stopping the
+     pattern fails, in lpg_pattern_mc_update() and lpg_pattern_clear().
+  2. Recalculate the sub-LED brightness in lpg_pattern_mc_set() before
+     checking the LUT space, so that it doesn't use stale values from the
+     deferred set_brightness work.
+  3. Start a multicolor hw_pattern at full brightness when the global
+     brightness is 0, as lpg_pattern_single_set() does, and document it.
+  4. Use the maximum brightness, not LED_FULL, as the full brightness for a
+     multicolor hw_pattern written at global brightness 0, so that the
+     pattern isn't scaled to about half amplitude when max_brightness is 511.
+  5. Set the global brightness to its maximum value when a multicolor
+     hw_pattern is written at brightness 0, so that a multi_intensity update
+     keeps the pattern running, and let an explicit brightness of 0 turn the
+     LED off, as for single-color LEDs.
+  6. Restore the sub-LED brightness in lpg_pattern_mc_set() if the LUT space
+     check fails, as lpg_brightness_mc_set() does, and use a scratch buffer
+     allocated at probe time for it, instead of allocating one in
+     lpg_brightness_mc_set(), so that a brightness update can't fail with
+     -ENOMEM.
+  7. Stop the channels in lpg_pattern_clear() only for multicolor LEDs;
+     single-color LEDs keep their previous clear behavior.
+- Collected the Reviewed-by tags from Konrad on the LUT leak and
+  lpg_pwm_get_state() mutex patches.
+- Link to v4: https://patch.msgid.link/20261210-led-qcom-leds-multiple-fixes-and-pwm-fm-support-v4-0-0c26c69df009@oss.qualcomm.com
+
+Changes in v4:
+- Fixed review comments from Lee
+  1. Updated the LUT leakage fix by simply checking ``len > 2``when detecting
+     palindrome.
+  2. Updated to use BIT() instead of raw shifts in lpg_pwm_get_state().
+  3. Updated to check ``ret`` with non-zero value instead of negative value.
+  4. To avoid forward declarations, relocated ``lpg_pattern_mc_preflight()``,
+     ``lpg_pattern_stop()``, and ``lpg_pattern_mc_update()``. Also added
+     ``lockdep_assert_held()`` to all 3 functions to ensure ``lpg->lock`` is
+     held before they are called.
+- Fixed Sashiko offline review comments:
+  1. Updated usage of ``lpg_pattern_mc_preflight()`` and check if enough
+     LUT space is available before replacing the cached multicolor pattern
+     or recomputing the sub-LED brightness.
+  2. In frequency mode, if applying a new configuration fails, program the
+     previously cached configuration back when the period is not zero.
+
+- Link to v3: https://patch.msgid.link/20261122-led-qcom-leds-multiple-fixes-and-pwm-fm-support-v3-0-f911edd40a31@oss.qualcomm.com
+
+Changes in v3:
+- Fixed the review comments from Sashiko
+  1. Avoid ping-pong compression for two-step patterns to prevent programming
+     an unsafe single-entry LUT range.
+
+- Link to v2: https://patch.msgid.link/20261122-led-qcom-leds-multiple-fixes-and-pwm-fm-support-v2-0-2e885f60fbeb@oss.qualcomm.com
+
+Changes in v2:
+- Fixed the review comments from Sashiko
+  1. Replace the ``pattern_lo_idx == chan->pattern_hi_idx`` checks with the
+     ``has_lut`` flag, which is also used when releasing LUT allocations.
+     This correctly distinguishes a valid single-entry LUT from a channel
+     without a LUT.
+
+  2. In ``lpg_pattern_mc_update()``, scale multicolor patterns using each
+     sub-LED’s calculated ``brightness`` rather than its ``intensity``.
+     Document the resulting multicolor pattern-scaling behavior following
+     feedback from an OpenAI-assisted review.
+
+  3. Add a LUT allocation preflight in ``lpg_pattern_mc_update()`` to ensure
+     the complete replacement pattern fits in the LUT before stopping and
+     releasing the existing pattern.
+
+  4. Stop recalculating sub-LED brightness using LED_FULL in ``lpg_pattern_mc_set()``.
+     Scale the pattern using the existing calculated sub-LED brightness instead.
+
+  5. Update patch 3/4 commit message to clarify that the lock in lpg_pwm_get_state()
+     serializes register reads against register writes performed by the LED
+     callbacks.
+
+  6. In ``lpg_apply_freq_mode()``, preserve the PWM_FM_ENABLE bit when
+     disabling a channel so that a subsequent get_state() call can still
+     report the correct period and duty cycle.
+
+- Link to v1: https://patch.msgid.link/20261117-led-qcom-leds-multiple-fixes-and-pwm-fm-support-v1-0-7a862240683f@oss.qualcomm.com
+
+---
+Fenglin Wu (4):
+      leds: rgb: leds-qcom-lpg: Fix single-entry LUT leak
+      leds: rgb: leds-qcom-lpg: Add mutex lock in lpg_pwm_get_state()
+      leds: rgb: leds-qcom-lpg: Stop the channels when clearing a pattern
+      leds: rgb: leds-qcom-lpg: Fix LED color balancing in HW pattern mode
+
+ Documentation/leds/leds-qcom-lpg.rst |  11 +
+ drivers/leds/rgb/leds-qcom-lpg.c     | 495 ++++++++++++++++++++++++++++++-----
+ 2 files changed, 440 insertions(+), 66 deletions(-)
+---
+base-commit: 811324a0480318c72c662f66b2f895998ded4be7
+change-id: 20261103-led-qcom-leds-multiple-fixes-and-pwm-fm-support-3a04f85c60b9
+
+Best regards,
+--  
+Fenglin Wu <fenglin.wu@oss.qualcomm.com>
+
