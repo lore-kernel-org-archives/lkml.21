@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798161945;
-	b=z+/6GTsqxPT0vhSWr8nzPQ5Ft3iHs5LFZ+EYFJHq9qMUBQzIPomx46m4k1ZVymgHgjDU
-	 Yb1AMMoEtHxljiRZN2lizHl2lrvtKISg24QaOO7LFyFl8Quf7bOJ7rmnET76U94Tnk00c
-	 gDj9xxUCQrhQM0NJtBYRpUehxZ95Y8h8hzDBESsQ7n2fVKQjcqm4LOGjQyrMNoRzwAgyz
-	 wkhBI/xgUG20+AngZvvn5TxTfoClaraHVk05HlTyscu47ZIIUElny+aisxldnDFBRk6Hb
-	 MdRSHYwMGvoj09M2YJZ0SS+mp+LuM2+4RFL76uAfaIZ9uK1HKHz9sXGCjo0rDNEHfoA==
+	t=1798161942;
+	b=Ggb5KvpckbvKzdpV/KulDqjjmfrlxwnAPtStRfaXJbgM1xlSgMOgwmSNPaiUmxJsNrJL
+	 dW243v8XZEUcO2Ryt4mIfKfMn6PcSA3yo9r1uQgixwbY3reh7lm5Q4DE/PMJ5S0diNhp7
+	 jZP8N0xiRXKL1oyF2pa63FKk4eeRq6tpY0uqfKyqXCHYI/BCs9xch4piA+pUvuQTgwAno
+	 mC+lqG2xDMhfGsadkYplWYfLnVtqgry1VJg6M8EIizAl9/hRLeeb3WG3U+wgBr2Gn+Mq3
+	 XkZPsyk5FkXwHGuLIzyZNxopArSEUmsDCQteDZTT87cpGiblg7NkEgme6Y6P5MLMXRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798161945;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798161942;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
-	 Date:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=21KuTPy1SOJnU6PRTF3yFMYgcasV3yyJAmccoee9sOY=;
-	b=4Xz/w6qnXgpSzYkOqtQvr5mpIqbHtXemcUvPZwq504txfLmsuY9/hnMqkoDQK1JcJWII
-	 hn7VVc/UcEVbAc04BXlzUoQjSo5YUt8L8wCJjXwYivkZy764zjHhbKNHv1silpsCeQkmb
-	 h1+r7flab8yvrIWeqzgbv/TlZCD2Io6moFh521KBCNe90tiilxjOUEfNG4EgIzBSK+4w3
-	 SgKZBrLS9Ta1I8k8ERyiGnmgnwe802ehJX+ntqygqWPLXPxNyjmwjM0mK2F4blr5PR3Kc
-	 lpWQz8Bbxe/Akc1mH27GobCLcrQfMtQqe3Lbq8fuDd1o9BjJBX/x5O/K/fJpPLw9grg==
+	 Date:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Wu/dvzCV6hp/Fy5oN+EfDEbVKVu9eZWIdnARP9Y6GMM=;
+	b=ZXDuZB2QKofT/Pt6c6nYKs9xD1weJpWomOnrqtR73KTkL5wfLwmIHaj3CAfKXBh+Kl34
+	 dFh1h9gBLXZ7aPSt4kQNnekg3wlbz+nW2Z8oo92LGKH9g2YBynJNoX3vbHN1FdR8Wzyep
+	 OqSz43nLWEHYuyCOal95gAXZSgwkY1X8/vthuWR8yNSgSDUMDkbNHzssL8vJBirmbs3OB
+	 N8RbYTllEjwhEIgK8jEeDezDlPCYALoiiqdeXcirInthBW8c9TvpA0JKVkBv2Du5XcO29
+	 q+v8wAUU3ILpwJw2aWJSbyn8PfN17xKuC0ArV5CkvGU5vmF/3Wc0/G2xsvq4dEPXWow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=p53RIk9G;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=Eo6ILUMI;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4B433606A320;
-	Fri, 25 Dec 2026 01:25:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B433606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3566B606A31A;
+	Fri, 25 Dec 2026 01:25:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3566B606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=p53RIk9G
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=Eo6ILUMI
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 57B26C935A; Fri, 25 Dec 2026 10:25:43 +0900 (JST)
+	id 3778AC9358; Fri, 25 Dec 2026 10:25:40 +0900 (JST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798161943;
-	bh=lcQ4yuopTxcc++48F9/aNnU2L62L+Sw0mjd3+Dg4enc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=p53RIk9GdNe6WpwwEib6ObVa531wZQVNDgLorRvJj2CvRJ0X8spb1UV6QWgIVv+Iq
-	 I3qOTwYo5OpqDzr49b1lo+patMYkQ/dOk4Jq1MWP2gX7Kfg2PaFwx35GeNeBlhsTuL
-	 zMpEPRm9VKzazOYwGuiJQcd84qZisup5zk4UNSSbuBvrmIuI+Gmw0bNauBFdX4WoMZ
-	 0raNuqndvDu5csmqleOYZiMRMy+H9sLFPEQWQpN+3qxlhPOdAy1ohvxCHmr0Qb0GO9
-	 qv9oCAZqWHM/YEsuB3fUMhg2vm3VxztQhGnaO2kFr9XlhWkaJO1Weimoabghe6N/vV
-	 zlUYyeMZ61hTg==
+	s=bambi; t=1798161940;
+	bh=9RrKBg5teppFk4vkB7QZn6YY/xYYewApu4JtgRPCsW0=;
+	h=From:To:Cc:Subject:Date:From;
+	b=Eo6ILUMI6LdgKI24DnFUdDXMKBLAFcqfvrvOcIXtqphUgmA7vfIwXE2ZIawP3Wx2S
+	 DN6mKwTA6G5Iu/6/SwAKo7EAVrFgKckCs83lU130YgUgw/rQE8y8OvB+eiSDYRAc12
+	 wZRJmfSHPdyjfcm2gRk5scbd/9ul62nQBHIT/zXHda53TK++Oy4bRLhH0LYiAgH5Tv
+	 7bc1nGYHcG/2A8bb68iTDbVAQmV69AGyNtNrxsDcm/teQsq8QXpepOxQ2L1uN9ltXa
+	 TfQ7DMGOoNZ3hun9MlhmuFdTUzJI0iYJddIq7QfsBW9yOMwvD4ZPys60GQi616m7Tl
+	 16yF1/v0Fr4GQ==
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>
 Cc: Li Nan <magiclinan@didiglobal.com>, Ni Xiao <nixiao@fygo.io>,
 	Amy Chiang <amychiang@qnap.com>,
 	linux-raid@vger.kernel.org, linux-kernel@vger.kernel.org,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH 1/3] md/raid5: set min_offset_diff when a reshape is started
-Message-ID: <20261225-md-raid5-reshape-1@snowrabbit.org>
-Date: Fri, 25 Dec 2026 10:24:08 +0900
-In-Reply-To: <20261225-md-raid5-reshape-0@snowrabbit.org>
-References: <20261225-md-raid5-reshape-0@snowrabbit.org>
+Subject: [PATCH 0/3] md/raid5: fix data loss when a reshape is interrupted
+Message-ID: <20261225-md-raid5-reshape-0@snowrabbit.org>
+Date: Fri, 25 Dec 2026 10:24:07 +0900
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,127 +62,50 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 
-reshape_request() has to update the superblocks before it overwrites
-data that the recorded reshape_position still says is in the old layout.
-To know when that is about to happen it uses conf->min_offset_diff, the
-distance the data moves on the devices.  That is only calculated in
-raid5_run().  It is right for a reshape that is continued when the array
-is assembled, but a reshape that is started on a running array uses what
-raid5_run() saw before the new offsets were set, normally 0.
+A RAID5 or RAID6 reshape that moves the data offset needs no backup file,
+because the kernel updates the superblocks before it overwrites anything
+that they still describe as the old layout.  There are three cases where
+it does not do that.  If the machine then stops, the array assembles and
+finishes the reshape without an error, but part of the data is wrong.
 
-With 0, reshape_request() decides that the kernel cannot make this safe
-and that user space must have a backup, and leaves the superblocks to
-the update that is done every 10 seconds.  When disks are added this
-only lasts for the first few stripes, until the reads are far enough
-ahead of the writes.  When the number of data disks stays the same it
-lasts for the whole reshape.  But when mdadm can move the data offset it
-makes no backup, as none should be needed.
+The first patch is for a reshape that was started since the array was
+assembled.  Amy Chiang described this in 2018 and suggested the same
+change.  The second is for the case where the write ends exactly where
+the remaining reads begin.  The third is for a data offset that changes
+by less than two chunks.  With the smallest change that mdadm allows, all
+three are needed.
 
-If the machine stops before the next update, the reshape continues from
-the old position on the next assembly and reads blocks that already hold
-the new layout.  Nothing is reported.  Growing a 3 device RAID5 with 64K
-chunks to 4 devices can lose the first 256K of the array this way.
-Killing a guest while the chunk size of a 66M array was changed from 64K
-to 128K left up to 65M of it wrong.
+I tested this by killing a guest at random times during a reshape and
+comparing the array after the next assembly: adding a disk, going from
+RAID5 to RAID6, a larger and a smaller chunk and another layout, forwards
+and backwards.  Without the patches, changing the chunk size or the
+layout left wrong data nearly every time the reshape was still running.
+With them it did not happen again, on the md tree and on 6.1, 6.12 and
+6.18.
 
-Do the calculation in raid5_start_reshape() as well, as
-raid10_start_reshape() already does.
+One small window is left at the very end, with or without the patches.
+end_reshape() sets the new data offset and marks the reshape as finished,
+but the chunk size only follows in raid5_finish_reshape().  If the
+superblocks are written in between and the machine stops there, they have
+the new offset with the old chunk size.  I hit this in 9 of 1200 runs
+that were aimed at the end of the reshape with the patches, and in 16 of
+1200 without.  It is a separate problem, so I left it out of this series.
 
-The next two patches belong with this one.  By calculation, a few unusual
-geometries are safe today only because the offset is taken as 0.
+There is a cost when the offset changes by little, as the superblocks
+then have to be written for each chunk.  With disks that take 5 ms for a
+request, going from 64K to 128K chunks on 3 x 256M took 32 seconds
+instead of 7.5 with the smallest offset.  With the offset that mdadm
+picks when there is room, the time did not change.
 
-Fixes: b5254dd5fdd9 ("md/raid5: allow for change in data_offset while managing a reshape.")
-Reported-by: Amy Chiang <amychiang@qnap.com>
-Closes: https://lore.kernel.org/linux-raid/CAJtTb3GYuEL-tco3Uy7L0G3ssTFez3=Qwghd5DzqTU5y-snh3Q@mail.gmail.com/
-Cc: stable@vger.kernel.org
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
----
- drivers/md/raid5.c | 50 ++++++++++++++++++++++++++++------------------
- 1 file changed, 31 insertions(+), 19 deletions(-)
+The three belong together.  By calculation, there are a few unusual
+geometries that are safe today and are not with only the first patch.
 
-diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-index 29d4f57..b2c02e8 100644
---- a/drivers/md/raid5.c
-+++ b/drivers/md/raid5.c
-@@ -8127,6 +8127,33 @@ static int raid5_set_limits(struct mddev *mddev)
- 	return queue_limits_set(mddev->gendisk->queue, &lim);
- }
- 
-+/*
-+ * How far the data moves on each device in a reshape.  The devices can differ,
-+ * so take the least favourable one: the one where the writes to the new layout
-+ * are nearest to the reads from the old one.
-+ */
-+static long long raid5_min_offset_diff(struct mddev *mddev)
-+{
-+	struct md_rdev *rdev;
-+	long long min_offset_diff = 0;
-+	int first = 1;
-+
-+	rdev_for_each(rdev, mddev) {
-+		long long diff;
-+
-+		if (test_bit(Journal, &rdev->flags) || rdev->raid_disk < 0)
-+			continue;
-+
-+		diff = rdev->new_data_offset - rdev->data_offset;
-+		if (first ||
-+		    (mddev->reshape_backwards ? diff < min_offset_diff :
-+						diff > min_offset_diff))
-+			min_offset_diff = diff;
-+		first = 0;
-+	}
-+	return min_offset_diff;
-+}
-+
- static int raid5_run(struct mddev *mddev)
- {
- 	struct r5conf *conf;
-@@ -8135,8 +8162,7 @@ static int raid5_run(struct mddev *mddev)
- 	struct md_rdev *journal_dev = NULL;
- 	sector_t reshape_offset = 0;
- 	int i;
--	long long min_offset_diff = 0;
--	int first = 1;
-+	long long min_offset_diff;
- 	int ret = -EIO;
- 
- 	if (mddev->resync_offset != MaxSector)
-@@ -8144,25 +8170,10 @@ static int raid5_run(struct mddev *mddev)
- 			  mdname(mddev));
- 
- 	rdev_for_each(rdev, mddev) {
--		long long diff;
--
--		if (test_bit(Journal, &rdev->flags)) {
-+		if (test_bit(Journal, &rdev->flags))
- 			journal_dev = rdev;
--			continue;
--		}
--		if (rdev->raid_disk < 0)
--			continue;
--		diff = (rdev->new_data_offset - rdev->data_offset);
--		if (first) {
--			min_offset_diff = diff;
--			first = 0;
--		} else if (mddev->reshape_backwards &&
--			 diff < min_offset_diff)
--			min_offset_diff = diff;
--		else if (!mddev->reshape_backwards &&
--			 diff > min_offset_diff)
--			min_offset_diff = diff;
- 	}
-+	min_offset_diff = raid5_min_offset_diff(mddev);
- 
- 	if ((test_bit(MD_HAS_JOURNAL, &mddev->flags) || journal_dev) &&
- 	    (mddev->bitmap_info.offset || mddev->bitmap_info.file)) {
-@@ -8863,6 +8874,7 @@ static int raid5_start_reshape(struct mddev *mddev)
- 			return i;
- 	}
- 
-+	conf->min_offset_diff = raid5_min_offset_diff(mddev);
- 	atomic_set(&conf->reshape_stripes, 0);
- 	spin_lock_irq(&conf->device_lock);
- 	write_seqcount_begin(&conf->gen_lock);
--- 
-2.54.0 (Apple Git-157)
+The series is against md-7.5.  6.1 needs a small change in context.
+
+Showta Ishizaki (3):
+  md/raid5: set min_offset_diff when a reshape is started
+  md/raid5: update the superblock when readpos meets writepos
+  md/raid5: calculate readpos and safepos of a reshape exactly
+
+ drivers/md/raid5.c | 92 +++++++++++++++++++++++++++++++++---------------------
+ 1 file changed, 56 insertions(+), 36 deletions(-)
