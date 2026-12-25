@@ -1,99 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.174
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798199082;
-	b=d6Jxq0Qc1M8dW9IUm9jmtoHokbdotfArEs/BjG+LHybu4zms4qZFsw3NzkdI7esmEVYN
-	 ZmTKFshRbimhTLqWpz8QhOB4hTXXW+q4aO3+oVIlnLyFcOBuklNGNAJH4CeLF4ApcWNsi
-	 H4k46NhcRweld4nmzGAIrKGHifQgBQnSyQ6mlNoEqWsjTd+C9N6qa5yHy8FhNpsmBM8Jm
-	 y0FzOIgapG3M6b9vgnYRFGzqFSu9PBQq04mqfizta0gjpz40J/cCLrzjsURQM3m+mhpFg
-	 1+aG6xHaLk4E9XOb7OomctZbuT1a8nFNcNWmfRwendwKzXVyYzI4qfOz+XNXhGVVlOg==
+	t=1798199213;
+	b=pCPd+xqS3msZB6/VWOGIMOmdQOnvaMORCkKaMhOUZmYfJbQCoFCL51Afgsfl1LcceRVM
+	 nq5B9LQm2QsWadZwlPx95D8DaLUAGMsUBcESZhBqtygqEiH1qEvEHa1W5J4Pf/jvfTRXG
+	 MnkOW3YAVGptgumWlaPv1QswHCypfDKRO8dB4d5b9gLFHOmxFpoiSi3KkhX0YPLsML7gg
+	 miohQXWpOzdsZ43jxj0rXoopFJiBjxHpbwI0pbVyXkRxGq8pDIAGXWaHppJjV4q24rd31
+	 KL6d1Hofwy8jujnYfqEMtitBygcb8BEeKZPjVR40+VaKkT2WNteg8zCdZWLoT2RK9pg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798199082;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=236pgPFYkTpabrl6U8VoKPf9vXGuhqHX2OCe25z4S2Q=;
-	b=SEtobpKTkQzMWlju7z20S08Weyw4xTmy7TYkuklU3OER7GxhqZK459yAhXlVkbAMefOP
-	 lU8Ps3JihPVWZvAgYyEKaBq52I5W6r8GdAL2TbWIU1xN/XKYn8jDfGAeGToeW2hg5luvJ
-	 we5kHKpoaMHvnE+mSVztZeF2EB/K2BCXCy0VYGx+qEBMtpamdEcsSOQT/Vaw29Oaf2LmZ
-	 9VHkXhjYKNBK16u3mMji6DP0c5a6ATFvwPYR0JtJu+/CGpzrWht56W6WjUbgNIGXC6YaL
-	 +NJWTeYtQyLiS5VpZTGVHyzSrEQ5bw8R11/ZwEikIqTg/3vsVQQP+3ntKH8xIr/mx5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798199213;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:To:Cc:Message-Id:
+	 X-Mailer:MIME-Version:Content-Type:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=FfbMbK+W78s4DS9EM9u4gxsgZ6OmOz4Ao+A9NSgiXi4=;
+	b=FdTiv+vKYAJPN7EgX+Kwh3+nhEsf1fpLWMfKSdetEVpK9hugSRso4zCrr8/UIULGIoP1
+	 3xmoog6+9GsnVn9Hi2+25BU5fKL4cn8tIVHiu8IWsBwIdA0eWhOrOXHYAfpTO49U6NYyq
+	 K9VdJ82YDQpW1yBOYg97KDlp5Xl1MVPR0rb/q0LqR0yJj80K24YdZ3ox00vaLTEczwW1v
+	 OTr+EEZXMRLhIt3xVJp1IlthGcR+p55yZ5l/p//AmMPVkSGILHSTvQonm5iZ0QQ3Lqwho
+	 QoyZeMzBNUPqG6NFiEcF9wjsgfkUayVbIxCsUsae1DUGWBeBArwOLB1EMKct4CGhJog==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t0kjXERZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.174
-Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JVYCrU0+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B523D606A31A;
+	Fri, 25 Dec 2026 11:46:53 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JVYCrU0+
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798199213;
+	b=lfglXZ2Rk7+imh2GT6yfoq0WA59vofjw8MyrZZaTe87v80edAN2TB9k+0amd7jZ/Z7Ae
+	 2Q+QcJXud0kxj2uS6QTvncDafafbQs5qdhXp9Pp7LZKeNhG9uaKR35bNkWOGomaGH3jHi
+	 HR915Zp2vB/H30lCjS6Svc4MgkN8NsmaSaBSXRbF3YeN8P4zLWLF3QGCdqMhY3fwAze/s
+	 zD+N6iNB6F+nov5ZSo2UtGRgohGJyUx05WnY+40XSE0BDrDOWBL8BOL8bNq2qy5a+Qb74
+	 uzR0AFG+yP4s+P5EVjdK9ndi/pM2bP01S8wpwu6XF2elXQF4jcnjAHnGoB7+lghzjuQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798199213;
+	h=DKIM-Signature:Received:From:Subject:Date:To:Cc:Message-Id:X-Mailer:
+	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=FfbMbK+W78s4DS9EM9u4gxsgZ6OmOz4Ao+A9NSgiXi4=;
+	b=polQOaKdqpxYpPVMPlBgq6jgHMwnXTKqMVgLqOdSyd9lcm9OjhKbmOO9spQOO9/Vxtkr
+	 FuPhT+wU7nw/ssfFmi7vDONG3gVQflUxtIkhvqsYjT7OGsruSNNAcJAg2SKbe3bpZtRHG
+	 df+tS4ZycmtFBRbLtHXnwC+5ev6fgl6aFVGtzRE46msQjnKABhTj3sT9brED0JGgohxtw
+	 DTRFF5+KCVaiLfA5WQW/xHnPPMvr7XnFn8RTOSyRZgUCtfzUHzWYg6ulNtxXJsOfjJxAY
+	 C7uI/pnGw7LRSsJfbHp2oy9fUhWCxkmkLkJvSpCphsYDAWMf3NR3mAWNi2uYNv71Ziw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACABE606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 11:44:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACABE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t0kjXERZ
-Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-954a626bf04so56885185a.3
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 03:44:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798199080; cv=none;
-        d=google.com; s=arc-20260327;
-        b=egUC2SKfkT1XaQ9+gCjgLjMsTGhd2LLSs6SSEYuYNtHjSkcnrEybEwr27OlIy6FHD9
-         4Wt6lPiGEnst1Ox9yEVf0OeXmfzDXAE7JZM944G/2D2Hz0s1cC06ol3pVlF3UhzmotlB
-         PyQ/GUGGXtmT0n5PXCMBO1BKGcEEyfif5h4xwAC/K6fJKnAcCRCUwKj4dmloOIivEusd
-         QolA80G05d+uE1r9HGGHqhFUnWozXgb/zmAjpOcc69qmY0MnMVLyRUfG56yGBNxFi9ks
-         JFhJNnLJuPmOgU4upoT7DdzwUQX/vQALU4fsZgg2VECLApQWeZxuw5UB+qu+KiSsBej8
-         dPXw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=236pgPFYkTpabrl6U8VoKPf9vXGuhqHX2OCe25z4S2Q=;
-        fh=pc7rXLqbuGuUKBOpnmoiMCqMgmNBw7/pKIEnmr+f0mw=;
-        b=SbdkIg7CMYHdIG+ZP0VjtPNx7uCH5WxIJD/ecnong+ezDGattQVFDhL/aaWVqkv3US
-         UFULbyrLIWoskdeA+Yd6jRoRCwfwgP3Reiuq3beUupU5TeRQxFsEfS72Du0c4iVl73/3
-         6ri4Jx+smmS4OZcNoAygz8SzOtz4qxxw5qDkex19Qcq8jzO19m0q9ghjZM7EDBDcaY1e
-         jP+52JsS2ceGUuwmGtOF91SsUE+iwbxDK8EVBGyFnsrMyH1PAfxUg4XoiYLET395CTlC
-         IkrB/KyYFPUwYJf/O4fD/s1Zdl1i1LxAJ4+JwYcoGbpArHgrXSZlbJEOQ7sb5taPhdmH
-         Hf0g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798199080; x=1798803880; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=236pgPFYkTpabrl6U8VoKPf9vXGuhqHX2OCe25z4S2Q=;
-        b=t0kjXERZ8yBI7OoNd1CF2Hqbx+LcbxTORAsT/7sWnL7O073OBpldq2YfEGNZJkEcBR
-         p7Cr41QozwHbnkDxbRCxzNxiHwAhOp+gtfCOMoN8i2Uu19Ndu83v+rFprLXhWRsb3vUs
-         94k0w47WRxGD/6LLipDUvB8vH9UVDP1ugnXMOVSQQVPsL7OGDP976c5O3SOd8CWLx+c9
-         fienc4Dd7o3Sb8CmPaW4aQV/InT+sVc/fZxF2Mg7cwEC5piyZE28DwhLRuKh8XYbcPre
-         UzxB54r34YZ7NMcu3WeiPhgDAOZOxfPPOmHiDxq7o2V9uZCt0iZj09fhdr1IlFNiyNVZ
-         EfIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798199080; x=1798803880;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=236pgPFYkTpabrl6U8VoKPf9vXGuhqHX2OCe25z4S2Q=;
-        b=GUDm1qtHc5cp/GHs1PSQn4tujWtAq+1skB3vst+Et8/fbRYvioG17O7xgPowZ6TDKg
-         e/A8qa6m8fSDtzhiaLr2KxVPBuGm2CXkHx6zYPYXZlTEmd6hJVUi1GViMa0RiMJqSVvL
-         EddGl7k0j9sbBa6i8jbVlT3OrNci8n2bySMVZA3QM0GkdSCbdkZ8akfX9W1+mTvxezSZ
-         2jmN8QZXeBv6jRymjU/Kfp8kahWhIcjZuV83CmfdaIPR18BVQM4KnWUElge10K7efgjH
-         5ogp/5QQnuAzoTM9Hc6p9Ei7Qhwr0tAyw1Ed3p6cXliOVkwzrNKLw2waH+OEFl3UXJa7
-         eqsQ==
-X-Forwarded-Encrypted: i=1; AL+hErElK7TDU8YvPp4zdeZNswfyO3YlwzSflQ0XXyqUmWewePGX9Hn80JJ2jvTPT/A/pETlxPS9MdK17c1JNHs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF576sQ/vdtWTrVDGzJVmMWrUuh0MNEgV/gRGJGLWDAlRtn96mA
-	TycjVur7NT6n9YPCv9TTz+hNf+lXFMKHD3fm5lel4vmB7QGoc8rpPea9Qw3rmtih0ZpvUDPmv3r
-	Ot04BTnpRFzt19eynDC4u5Pdy8Lk1lnE=
-X-Gm-Gg: AZFdTZf9O03Lterne2bOO2ep/zVabEJSxk3kM/AGaxEtknoq1xPFo07Q9Ap2ZraIYcU
-	9cWIPXJpJEqd/g38Q4jotH23Tx6OeQkQfTdOJ5OvVm/2JTcv4aTagdZJIa7QyKwu+gbdfAhlqa+
-	5gjKUzoZ6PXSWJ1cbalow6qUUaeC10c2LfOMfmfNnFd2FYYsRBbVD9tRTWmb4yZtWlxIptti4+3
-	RWuqSHQumi07FMfIzyYVkaIff0jldrhfKBETJxbbaBCfpYh2aI6cEmN9lVxvzurkWIUiwbnmi1V
-	VJm5reAfRfyb123r7/DzJ+cCHnuE5Lq4VMtogtck7ip1hRd2AIuMRwbD0ioUVMTdDp3dWN89IZ2
-	K/tfA0QGXT6O3uPFBlVH+EWFXcRYeeh6NORI2i20YeUwjWvUcZm3rD1/e5A==
-X-Received: by 2002:a05:6214:c89:b0:924:9436:54c2 with SMTP id
- 6a1803df08f44-9249fcb1361mr284185596d6.4.1798199080612; Fri, 25 Dec 2026
- 03:44:40 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id B3EF21F000D9;
+	Fri, 25 Dec 2026 11:46:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798199213;
+	bh=FfbMbK+W78s4DS9EM9u4gxsgZ6OmOz4Ao+A9NSgiXi4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=JVYCrU0+N4mF3oEGULPfOOFNt0Mye1685KNxtqyzp3mw3GuV38Nud7Bu0otewcemB
+	 qBcsmsZ2pFpcQpwNOaTElClbfgw8tJketuqVTtqEu0rLVMR/bePfEjoyx3b82NOlCc
+	 4dk/YIg0nLIK+qqmuEXT/12GXOL5yCabwvH6i3ZFgEL+TT4Lh9zbpz5U/nkpfQkKJQ
+	 mf7a0fx/iiAiw4/aMdr0VW+yK75G6T7XK90vFLpYoxBsT/Dl3htIz/qNF6lvIXvH3n
+	 4ie8e8iWUOeUtlVvaa7i7SNmX+aC2pLBEF6GrmLAEgjaq8ddzt90qrP/qnhhRRwtJQ
+	 h6o+dWnbcXGnA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 106FD57936;
+	Fri, 25 Dec 2026 11:46:52 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+Subject: [PATCH] leds: trigger: pattern: Reject zero-duration step tuples
+Date: Fri, 25 Dec 2026 19:46:51 +0800
+To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>
+Cc: Griffin Kroah-Hartman <griffin@kroah.com>, 
+ Martin Kurbanov <mmkurbanov@salutedevices.com>, linux-leds@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Message-Id: <20261225114651.400-1-luob87709@gmail.com>
+X-Mailer: b4 0.16.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,51 +88,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261222-sc2-pinctrl-v2-0-1c5966113162@gmail.com>
- <20261222-sc2-pinctrl-v2-1-1c5966113162@gmail.com> <20261223-bazooka-mantra-61d57d5ce88e@spud>
- <CAEsGsFnOomk53qAh4h+Y7oBvnjXay-5hBZt3mmcQbpV6t3uVLg@mail.gmail.com>
- <5516705e-6ebf-43e8-b923-c6ddad5bba39@amlogic.com> <CAEsGsFm5Ptp-f2s3D4m2G75yqF8=W7s96ia4x4m0S5dxjM+ByQ@mail.gmail.com>
- <2263aff6-6cac-4bfd-968e-fd695f9c3f16@amlogic.com> <30369e77-376a-4886-85b5-172b65022905@amlogic.com>
-In-Reply-To: <30369e77-376a-4886-85b5-172b65022905@amlogic.com>
-From: Mayank Raut <msingh2127@gmail.com>
-Date: Fri, 25 Dec 2026 17:14:30 +0530
-X-Gm-Features: Aa3M54rL_fV2zXcvSHLxbevE2UxNM-GfBw6TYtcv5jbtWUtAXa4buq811ECYwds
-Message-ID: <CAEsGsFkyTuq8BYta2UGiQ4wYDUE9YiMcbvAHp1xBsu3OyAaPew@mail.gmail.com>
-Subject: Re: [PATCH v2 1/2] dt-bindings: pinctrl: amlogic: Add SC2 peripherals
- pin controller
-To: Xianwei Zhao <xianwei.zhao@amlogic.com>
-Cc: Conor Dooley <conor@kernel.org>, Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
-	Jerome Brunet <jbrunet@baylibre.com>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Bartosz Golaszewski <brgl@kernel.org>, 
-	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798199211; l=2439;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=wiljVTJ1JIJ+BokptO1YxVVNBDQx2ghhUtWAafYY/Y8=;
+ b=uLNIhZu/rScHc5se5Z+V2op83S4+PU7kj0BeaGvrh8nzlH87qa/z8HCQ9a76e3KC7opsNxmRO
+ 98gLB7YF/GjDVHKgV0j0WA1A5fW8xcys4shZwey+ho0NKTgXTZOH2io
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 25, 2026, Xianwei Zhao wrote:
-> This brings us back to the inconsistency: GPIO_A14 would use an offset
-> of 14 for pinconf, but an offset of 0 when used as a GPIO. That's quite
-> confusing.
->
-> Therefore, I would not recommend making this change. Keeping the offset
-> starting from 0 would result in minimal code changes, and we could
-> simply add a brief explanation in the DTS comments. What do you think?
+From: Bin Luo <luob87709@gmail.com>
 
-Hi Xianwei,
+When pattern_trig_timer_common_function() processes a step change
+(curr->brightness == next->brightness), it restarts the timer with
+curr->delta_t. Commit aa172ba73948 ("leds: trigger: pattern: Add support
+for hrtimer") added PATTERN_TYPE_HR using a hardirq hrtimer that calls
+hrtimer_forward_now(&data->hrtimer, ms_to_ktime(interval)) and returns
+HRTIMER_RESTART.
 
-Thanks for looking into it. I agree, offsets from 0 keep pinmux and GPIO
-specifiers consistent, so I'll describe bank A as a 2-pin bank with the
-datasheet names in a comment.
+Because pattern_trig_store_patterns_string() accepts delta_t == 0 for
+every tuple, writing a zero-duration step pattern such as "0 0 0 0" to
+hr_pattern causes hrtimer_forward_now() to clamp the 0 interval to
+hrtimer_resolution (1 ns) and re-arm continuously in hardirq context,
+locking up the CPU (e.g., triggering "clocksource: Watchdog remote CPU
+read timed out").
 
-The registers still need a shift that the DTS cannot express: pins 0
-and 1 of bank A are bits 14 and 15 of the bank A GPIO registers (bits
-28-31 of the drive strength register) and bits 31:24 of PIN_MUX_E. So v3
-would add SC2 match data with a multi_mux entry for the mux offset (24),
-like S7, plus a per-bank GPIO bit offset (14 for bank A) applied in
-init_bank_register_bit(). That is about 45 lines in
-pinctrl-amlogic-a4.c, and nothing changes for the existing SoCs. I'll
-test it on the board before sending v3.
+Validate software patterns before starting the timer by walking the
+reachable tuple sequence from index 0 and returning -EINVAL if any
+reachable step-change tuple has delta_t == 0. Valid step-change pairs
+like "0 100 0 0 255 100 255 0" (where the zero-duration second tuple is
+skipped) and gradual dimming patterns like "0 100 255 0" remain accepted.
 
-Mayank
+Fixes: aa172ba73948 ("leds: trigger: pattern: Add support for hrtimer")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Luo <luob87709@gmail.com>
+---
+ drivers/leds/trigger/ledtrig-pattern.c | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+
+--- a/drivers/leds/trigger/ledtrig-pattern.c
++++ b/drivers/leds/trigger/ledtrig-pattern.c
+@@ -167,6 +167,30 @@
+ 	return HRTIMER_RESTART;
+ }
+ 
++static int pattern_trig_validate_sw_pattern(struct pattern_trig_data *data)
++{
++	unsigned int i, curr = 0;
++
++	for (i = 0; i < data->npatterns; i++) {
++		unsigned int next = (curr + 1) % data->npatterns;
++
++		if (data->patterns[curr].brightness ==
++		    data->patterns[next].brightness) {
++			if (!data->patterns[curr].delta_t)
++				return -EINVAL;
++
++			if (!data->patterns[next].delta_t)
++				curr = (curr + 2) % data->npatterns;
++			else
++				curr = next;
++		} else {
++			curr = next;
++		}
++	}
++
++	return 0;
++}
++
+ static int pattern_trig_start_pattern(struct led_classdev *led_cdev)
+ {
+ 	struct pattern_trig_data *data = led_cdev->trigger_data;
+@@ -183,6 +207,9 @@
+ 	if (data->npatterns < 2)
+ 		return -EINVAL;
+ 
++	if (pattern_trig_validate_sw_pattern(data))
++		return -EINVAL;
++
+ 	data->delta_t = 0;
+ 	data->curr = data->patterns;
+ 	data->next = data->patterns + 1;
+-- 
+2.43.0
+
+
