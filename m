@@ -1,95 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798204856;
-	b=tTuUIiQfW66J71hAhRKF3XXb2s7utTxapCODsexxdSBHPIrKqR3Wj7UJN3+j9o8MgleE
-	 KH9vmWu0vXMogm2yMYx+erp5iqaq2Hdq36vb94ElH9fkmpdnQC62avFgML6/+gp05c0/r
-	 Pgt3zTSKMzobCQ7TsUR0tXMbCMH0Mgz8sB7+ZrH1IOpnhLu3TkJ8moxwAdJZUztAbnALI
-	 bgTY4kl62UFskchfLopdALYA62xXr8z9v7XJSjZJTP7bByLw7WVjnPuvTs1LSHRfeaQIn
-	 JqqvrpqOki1npIToWC0FmEc3ZFhTXqgcfbp6B36+uDKWkYJKMqctYgUKcCpcCjqQqQg==
+	t=1798205683;
+	b=ZrkwLzKF2EKKOes6Jb6RMj72740iyM1JJIpxP98N8fjWpkwyPWA2Cnwj5LLIqUm661tV
+	 /htSGt+7zXdAMpudLgb4famFcJLj5S9bWlWUmwmNPSkg059GoI+P0hjFBtL5vTbReY6ZQ
+	 n6ULwTRtUVjmRU1+e+wjWVEFfKl5/rgJSYCMRuC7HgPPspmIaJzTZQIG6MlYLIWJXyNAf
+	 cW3bB059pZCgIACmsucYDl2Y3eJPTiYhcSzaMWkLb4+YDiCaK3ge6shxC672vn2B1pSPd
+	 V+HjOcy0q/dWh8b6NR3lk17ngGNhJBdcDP2Gv+m5gdpYhKei5ShJbw/AGdoc7vSNwuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798204856;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798205683;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Xjq2p5DdFn2P09TvOaErW5RbiDkqHHJfh+1I0Gn2tYo=;
-	b=ycy35j7cJN5RocRe+ajLiHSur/2CywrEXGivp8ZI5EaWpJ62sCV7G+zzmA0ADBR6M/Yk
-	 dZM9StnLCdcy76dqrCzR6X8lHzG62Hmgvh5iCtRfc9UimKDsPVxRLy6fO5tSO7qnwQfF3
-	 xHFu/PvADFBfDu1oBBX9xuA9qgGBT8PJI6IB/vl3TlmNwvGYl6IFDrhiyJsuzQSBtiXp1
-	 CBQLXrhgXfGXjsxhxgB6c/1L9DP+k4uHMHZxNQRMY2bVIgblerFqmkbuuBEwo0zrzwdFA
-	 r7xUmXgbBKq9ZzHW2ZIkgiVckXHlDSYOReVAdxhgF/EEYntFYQNwPVMw7yDI4j4JH2Q==
+	bh=f3mi6loGYaT4U7dPD0YLP9W2z8Z8Ki7cSf4HORyr3QY=;
+	b=OTfyW8CccxrFAI7tT3M8/10ycOKX5o/CbMiVKSRBdcE4tOpZjzU1v+6W4u4h15+q8JaB
+	 uV0g3rHqDcnAkUjIOY2Jw3SIWqxDZbDzRJGW4MUEPlGNEICzE/gqe8tfCIIyOFDZzdfVw
+	 LwU/Itwf7OhGdhbxUF6ys3MNrycKQW3Bo6URX3k2i/Y1ahsj5nL72I75PGEDVk1Zo1Yl3
+	 CA8i8VCyOXuom8CbmbiiwsDFULvJr1GsT5LFYah2GlUa4y/2AekGau63ljLbtRkq7Sx3p
+	 yGZtQ6k1Lzip2Sw1M6w/W+ECx/8AR1MVg2xV99+V+1dckpp+a7jMMC50CPLoSM/Giyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZQi8czMc;
-	arc=none smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ylHuU84T;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95AEB606A31F
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 13:20:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95AEB606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8092A606A31F
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 13:34:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8092A606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZQi8czMc
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c598f0c533fso492231266b.0
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 05:20:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ylHuU84T
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38ab58f2d41so8093942eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 05:34:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798204854; x=1798809654; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798205682; x=1798810482; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Xjq2p5DdFn2P09TvOaErW5RbiDkqHHJfh+1I0Gn2tYo=;
-        b=ZQi8czMcEV5JuShgOh5yfkoc/s0VO3JjFqxC5fe9sJdQ6NW1cEDAIc4zWTKIhZK3mZ
-         4F2d2VeG5VUn86/PMXYSKIvdHWVFWjUgRmqqwFWItvYDwyoCGXhx607xao4XSfsVoVoC
-         rJCEFonFsAZqagxq3WYnMiZWuWt8JRtCInVnsEVWZGjCOWwQPoZle7YbfpOvy32Wqo56
-         4LLDlQQYFM8PTtIZEu49L40MRSYPhkMDii7upFPWx/MUS7oX5zr26YcepONd+ex4dKl4
-         AB0tLNQu37f4uRISDjsSDIyeLyDCMXWyu+2vUq+/NkYvoxXA0aVQC8lBPRFZihVMhTKA
-         dfnA==
+        bh=f3mi6loGYaT4U7dPD0YLP9W2z8Z8Ki7cSf4HORyr3QY=;
+        b=ylHuU84TJBfUlFlBhuHeT/9DbmmKyh5fHGs1+s/6nDttmaysiCh+wl+uo3Pn01a60l
+         aLDBIfw7Xp0sIUH0mOezCdAIMKU027/8djSIVtfqu8P741aWfqah8pzt4bViOotJBOMT
+         Ah64v/yv2aQus52hsBmYQ0PtKMYM6/RIw99XcnCHZVPnkU0o3tgkEOzsA0Dl/mp2zPtU
+         Eu6ZOx3OIusED7zGCXMygnF1Rq5Pp15JCLQ2NB7V3wYgDSIVSU3qMGaFEP11tcdMWIBy
+         ohwMJtQQoMG5tIjGbs2jA9W80zJbhHUS9sXpv3CvJDWb1s78K1OyO7Mhfsc3tRR141s6
+         ff/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798204854; x=1798809654;
+        d=1e100.net; s=20260707; t=1798205682; x=1798810482;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Xjq2p5DdFn2P09TvOaErW5RbiDkqHHJfh+1I0Gn2tYo=;
-        b=vY6fwP3g27+0T9KGofMJskd2QTW7XCRQDSvvsQCxKmZanfjlRJinn9denmKjcerwQq
-         RmAbZdjX+Qtn6RAOvBpbYF0YYDV+HiKrXU2yUrylBh+INl7ZO0j/tb6HKA+nCLrRsKGU
-         zKgBDQtdrWl62SRKzs2+om8vW3X+ZsvVvHdetYoL4zID4+gwhHHlcRN5qFJFYNb8yYlY
-         wXFvA/vvLN9/gS526ro5uhkCVNkYy3v3lLjZ+hYXCkfCG7QcCLRatEr+RPutpGc4YOmT
-         FKs9y8o0pjquPGkBkVKeRte9yamfXAJRVJXMOECsDrDuphIAX9nb2stCsgmshyJFUMYv
-         j18Q==
-X-Forwarded-Encrypted: i=1; AL+hErFgoNdSDN6hLLIvcTmmmjyxeZEr+lQo4ccfucRou//nSGvUDUgL26QG9uOEC9HuWANCEDH9d5O8zJX+QV0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHqsICGyUFtP3YeT4Uq6UItsW04mVFhTSWls8JtVdRx2KEFm2rs
-	LQ+r8bgMttbxyR0iqOy/W0feKjeMudj6oLAve/wuZq5k7aAwGmCv63dflrIoDFzZagne+A==
-X-Gm-Gg: AZFdTZexg3JhQKBa5dH3G5Fnnz5weoIECqa9rcFW1yCT8vx1EAzH4DWnyNKVtbdXgVh
-	3cHGlXwZc2Cl2H5NO/Q7Wk/ISehZd3e1gLjONb4sPVhskIiQNCxntcLYS+9DXqBQZvGruJK7mOA
-	UNKb6FzIwOfoIcZ7urGPRud3bmK6VX+GyfU5ZTTtb2bLBMPiyzQnFURKRCQk1r+HQR6s2JzUI1l
-	98fGrHltU1xBBXx3LBuiphPA4MKvwwvkIaBcv2xc+JHJ+rcpDKl4E/9bmGiGGK6NWrSqVSJ82eG
-	RFfhl9/TDdgwKhDuB8d02Q4isRp5rXNzHhThminj0NEGp36qgMsnRYfQ4a4XDOgGDH10JOwdfsL
-	7G7ck+1Tq0macchicrn+uRE37esDB5O+ZrKXMVnj1Cr11166lSPJ3cPC/p0k7XuRz39ioTWfqGf
-	1RCNcwOxeUu2MmuHM0Uc/j2WB/5wWQUBoUuGmwm87I1e2t9CcvtKux79DkgtLMPcsQIndKXSn05
-	YP3x1MQpMJBdC4Y2+J5UCPmbB6G8iPm/XemMqSFgMiWHny7Y1maVVgP/oyENVaCCPdZMGAo/1vh
-	q1LvPxItm63HJhhZQpsGbrikBM1yaCfck8MMDkuCIOuxHBQAb7wGyYvH6k05gIys2Q==
-X-Received: by 2002:a17:907:3e99:b0:c2e:6a4f:a88b with SMTP id a640c23a62f3a-c59ea4cd657mr721051666b.0.1798204853642;
-        Fri, 25 Dec 2026 05:20:53 -0800 (PST)
-Received: from archlinux.dubki.hse.ru ([31.77.236.36])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f2c9dsm521189166b.32.2026.12.25.05.20.51
+        bh=f3mi6loGYaT4U7dPD0YLP9W2z8Z8Ki7cSf4HORyr3QY=;
+        b=yTJc3OhuFxDRkAdSKhBI2RXkW+m90IwkVbEElp8PZDcbMw9ytq+fV7lSihh2PHw1oT
+         WYWCvqttkdOdTOmTb7vbTqBj/uyR6UH9W8NACTCib7cQbtguirca1YCiijePaJomZLGl
+         EX/Totqj77u1a+yBCm8LADKauF5lLpXSTocnioVoDAWLdYW0yhmc/yG157uhpya6RbIX
+         AzhvhGX/yGo37Q9O4M93r95EVJwq9Ep5mg7olMoiJG55nJ6q5Jcn6NDFLu+kDTUo+N84
+         52klH888Dn3Lk7zvr2E17UYPMC99p9s7DEYHgULN/i6zTZkmr/CQC4u/f2yTWIEsyzvR
+         bKXg==
+X-Forwarded-Encrypted: i=1; AL+hErHJw5aL6IEbo5QX5to+oOGdOYXUS6xhQFBt60/77xBCsmb5JULlRWbpprRoZIybkyYGLcLHgmqw8/oQveQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGhA6hFBcI+/A9d/8oZIoyHkSlQNOjyhgSTC2doG58LGW/ck3UG
+	Hwqas+XxGdzJ5p+IiasnAV7M62avm2II1SwG4tx/Ui2q/RWhvMwiKwnT
+X-Gm-Gg: AZFdTZeA85MGxSpbXs+C6zyAJNrtozZkUGUKtSa+l1GF8GKsfNBE+j2Xf681btbB6Sr
+	hJmm2PkU/9FZJjRUFBO4O+ca2vdGEvUsc6Ba3SbgKOo6kWMHDeQdcu4QFSSZwg0xC6WIV5zJ2kW
+	WDh7o5o80tF4ysdoB3BmJj6A1ymnIM7VZyA7PsUxQLFjggTdAVRIY+1D2vm29wyqmmeAuviPEa5
+	iXX5IwclE7Nr9YA2dD5k7/y126hjfJyRnIQgaqlEQKn9KAHpGFwlNB+G7/U4+hEqcQRE7xZZSsN
+	avj3vL2ZmvbZkiVd+qKzqEeMjPnTNXPUkDdPQV5Odud8vMG8JJrYdFGRygDbc1VJVa7p3ePNDSG
+	CWNHtyXBQo6tjTI+59tVS66lf3nL29OYk0qfen+gR24rOw8ErK8+5TC0Ai1k6RIaRpBl/AbAWjm
+	uhgrfCUPsJ/Dspf6cqLSHTpzVB6ILqVoaiDVg9KGAPqpyM1N0nzx8tmBIlFrOWj8kIUh1gNTjVI
+	gv+DtS+iIAy6GdmRUhQBbTHWu6z8PwQT7UfyhCseJbYcSELzwB+JBvMYVEs7CXJf8g5Px7MdmQu
+	MzXHNncUfaeidthirNo0l8tWK2OBR4ibtPGukgwEANbN/A==
+X-Received: by 2002:a05:7300:7301:b0:376:203e:7d7b with SMTP id 5a478bee46e88-38b181e9ac6mr15332066eec.2.1798205682425;
+        Fri, 25 Dec 2026 05:34:42 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm58089787eec.4.2026.12.25.05.34.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 05:20:53 -0800 (PST)
-From: Kirill Vanzha <vanzha.kirill@gmail.com>
-To: jaegeuk@kernel.org,
-	chao@kernel.org
-Cc: frank.li@vivo.com,
-	linux-f2fs-devel@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org,
-	lvc-project@linuxtesting.org,
-	Kirill Vanzha <vanzha.kirill@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] f2fs: flush s_error_work on early mount failures
-Date: Fri, 25 Dec 2026 15:43:07 +0300
-Message-ID: <20261225125358.560130-2-vanzha.kirill@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Fri, 25 Dec 2026 05:34:42 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Neal Liu <neal_liu@aspeedtech.com>,
+	Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	linux-aspeed@lists.ozlabs.org,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] usb: gadget: aspeed_udc: cancel wake_work on remove
+Date: Fri, 25 Dec 2026 20:34:36 +0700
+Message-Id: <20261225133436.1077014-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,100 +101,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-f2fs_fill_super() initializes s_error_work early, but the only
-flush_work() on the mount failure paths sits at the stop_ckpt_thread
-label.  Failure exits that jump to labels located after it in source
-order skip the flush while still freeing raw_super and sbi, a pending
-f2fs_record_error_work() can run afterwards and touch freed memory.
-The same holds for sbi->devs: exits to free_devices and below destroy
-the device list while the worker may still reach FDEV(i).bdev via
-f2fs_commit_super() -> f2fs_hw_is_readonly().
+ast_udc_wakeup() schedules udc->wake_work, which accesses device
+registers under udc->lock. ast_udc_remove() frees the IRQ and calls
+ast_udc_cleanup() without cancelling wake_work, leaving it able to run
+after the clock is disabled and udc is freed.
 
-A crafted image with a single-segment checkpoint area and zero-length
-SIT/NAT/SSA areas passes sanity_check_area_boundary(), which makes
-main_blkaddr == cp_blkaddr + 512.  f2fs_get_valid_checkpoint() then
-reads checkpoint pack 2 at cp_blkaddr + 512,
-f2fs_is_valid_blkaddr(META_GENERIC) rejects the address and calls
-f2fs_handle_error(ERROR_INVALID_BLKADDR), which schedules
-s_error_work.  Both checkpoint packs are unusable, the mount fails
-with -EFSCORRUPTED, and the cleanup frees raw_super/sbi with the work
-still queued.
+Cancel udc->wake_work before ast_udc_cleanup() in ast_udc_remove().
 
-Flush s_error_work at free_devices, before the device list is
-destroyed, and at free_sb_buf, before raw_super and sbi are freed.
-Also move INIT_WORK() above read_raw_super_block(), the
-sb_set_blocksize() failure path jumps to free_sb_buf before the
-current INIT_WORK() site flushing a never-initialized work.  On these
-early failure paths no background threads are running and the error
-worker does not requeue itself, so a plain flush_work() is sufficient
-and preserves pending error recording.
-
-Found by Linux Verification Center (linuxtesting.org) with Syzkaller.
-
-Fixes: ca8b201f2854 ("f2fs: fix to avoid potential deadlock")
-Cc: stable@vger.kernel.org
-Signed-off-by: Kirill Vanzha <vanzha.kirill@gmail.com>
+Fixes: 055276c13205 ("usb: gadget: add Aspeed ast2600 udc driver")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
 ---
-v2: Move flush_work() from stop_ckpt_thread to free_devices, so it
-runs before destroy_device_list(), as suggested by Chao Yu
+ drivers/usb/gadget/udc/aspeed_udc.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-The patch is based on the bugfix/common branch of the f2fs development
-tree:
-https://git.kernel.org/pub/scm/linux/kernel/git/chao/linux.git/log/?h=bugfix/common
-
- fs/f2fs/super.c | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
-
-diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
-index c8ed294ed74c..409960deefec 100644
---- a/fs/f2fs/super.c
-+++ b/fs/f2fs/super.c
-@@ -5326,6 +5326,7 @@ static int f2fs_fill_super(struct super_block *sb, struct fs_context *fc)
- 	init_f2fs_rwsem(&sbi->quota_sem);
- 	init_waitqueue_head(&sbi->cp_wait);
- 	spin_lock_init(&sbi->error_lock);
-+	INIT_WORK(&sbi->s_error_work, f2fs_record_error_work);
- 
- 	for (i = 0; i < NR_INODE_TYPE; i++) {
- 		INIT_LIST_HEAD(&sbi->inode_list[i]);
-@@ -5356,7 +5357,6 @@ static int f2fs_fill_super(struct super_block *sb, struct fs_context *fc)
- 		goto free_sb_buf;
+diff --git a/drivers/usb/gadget/udc/aspeed_udc.c b/drivers/usb/gadget/udc/aspeed_udc.c
+index cb0da726e45c..dc55bea6ded9 100644
+--- a/drivers/usb/gadget/udc/aspeed_udc.c
++++ b/drivers/usb/gadget/udc/aspeed_udc.c
+@@ -1473,6 +1473,7 @@ static void ast_udc_remove(struct platform_device *pdev)
  	}
  
--	INIT_WORK(&sbi->s_error_work, f2fs_record_error_work);
- 	memcpy(sbi->errors, raw_super->s_errors, MAX_F2FS_ERRORS);
- 	memcpy(sbi->stop_reason, raw_super->s_stop_reason, MAX_STOP_REASON);
+ 	devm_free_irq(&pdev->dev, udc->irq, udc);
++	cancel_work_sync(&udc->wake_work);
+ 	ast_udc_cleanup(pdev);
+ }
  
-@@ -5758,10 +5758,14 @@ static int f2fs_fill_super(struct super_block *sb, struct fs_context *fc)
- 	f2fs_destroy_segment_manager(sbi);
- stop_ckpt_thread:
- 	f2fs_stop_ckpt_thread(sbi);
--	/* flush s_error_work before sbi destroy */
--	flush_work(&sbi->s_error_work);
- 	f2fs_destroy_wq(sbi);
- free_devices:
-+	/*
-+	 * f2fs_record_error_work() may access sbi->devs via
-+	 * f2fs_hw_is_readonly(), so flush s_error_work before
-+	 * destroying the device list.
-+	 */
-+	flush_work(&sbi->s_error_work);
- 	destroy_device_list(sbi);
- 	kvfree(sbi->ckpt);
- free_compress_cache:
-@@ -5789,6 +5793,12 @@ static int f2fs_fill_super(struct super_block *sb, struct fs_context *fc)
- 	/* no need to free dummy_enc_policy, we just keep it in ctx when failed */
- 	swap(F2FS_CTX_INFO(ctx).dummy_enc_policy, F2FS_OPTION(sbi).dummy_enc_policy);
- free_sb_buf:
-+	/*
-+	 * s_error_work may be scheduled on early error paths that bypass
-+	 * the flush at free_devices, flush it before freeing raw_super
-+	 * and sbi.
-+	 */
-+	flush_work(&sbi->s_error_work);
- 	kfree(raw_super);
- free_sbi:
- #ifdef CONFIG_DEBUG_LOCK_ALLOC
 -- 
-2.56.1
+2.25.1
 
