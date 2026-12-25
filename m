@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798188117;
-	b=gT2wMgENpP2AMrJkJJjxemPCdRyIJGMSPJc2B8cLbzE4uzw6U2EMM2WNEp9y3V8xkZgA
-	 T0/7PKS9JTzutDpAHLvqva0XDdg8Elff0Py9cAJE5eSs2/uUq92CkWXvjgGMmkEius16S
-	 WogRjljwSVlernF2KH4J6HGY7Fjm8AMxChCsUCDRb+WrwzLJw6D84AGG2w0/QXF0u8tZG
-	 XU9i3BchzIEpZfnaM1YNBZHN5YFNhgpa0AiAf7BEak0WJDZVoqKcszg1HvL6KnbP9GwJT
-	 WECQ9uyoSD4ItZh4FG8hF2HvZPGBz8hYaOjdozpoQY+WcPiU+LkGWV02qq84xS4aTtQ==
+	t=1798188118;
+	b=AQzcQrAyIkSQOe0TC++ihpJ6XcHsVCkEVnMx70WpVOQNdqJuwLzp3AAWhqEdIgHMty/m
+	 er2raQf1OYArh6dQsnjl5p+ygirqs3gtHmKXdF/3gCqUAFJQn6yXTQ1i7tyvYkOlDofbD
+	 t+JsT4GdiI7S8XIQLcrceiOhncBCVL+qi28Jav6RawAhOHU25TV18gQ7LVmPHBtoYEkQI
+	 6JeKHkej+LqNmA+xALtS4H3JPm1745usOg1eGqv+vgHE2ib4WcLd0Abc/FTV8wn8Rzf+p
+	 ySR376s55MlL0M7WeZOVxzY87pIh39wxUm7+nLIGmTDZZ6jYZc6Qx8/3oJFFSC/9o4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798188117;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798188118;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=NHTpcENf3pbOiRt/xG8rmZjMDKn62keaQKLaF6b0Io0=;
-	b=RmcTY01GXP2IImF7xvjprJaIzefCG7xozc0ogprbeRmVx1DWLCfZgxwmofSERKulSKpU
-	 opv1LhJsDkH7xwq7rocs2pe6T2Ota7hxlXPco+SEyQQnI7akuV45YJO64TMghP8um9bxd
-	 6hy8b5MGhNX0QQhdb1nDZ9N/wiRDIyjms5pQyw01gmDiGXYDEXFIs/gq414S//Ap/Z+Db
-	 0y0tFirOA8QAn1HOLxtNg6G47vrYn2vI6EW2QUlYgaLQTEYyH544KVI83VE5OoPxlbcAH
-	 zUTeCuwFN5vZcFPA27z9WtTH2Dy4ipitIjM/+YJ5TkLcVpKFNMX5jsXoue8fMADfwjA==
+	bh=boQjguHBTB5MMVPK2RbVoldDeDiMNazddTjCs8Ah+Hs=;
+	b=GQr2yM6apg5uYuCKQednBuusRwtQddDbQJqpSyh2I8o77jLfPaBlmmIHNJRzy0UQQrHJ
+	 L4NRzUNxgOlJ66MUQhNQkh+Uu/tGPyH2HYHiZgQGdqCNJDPJbGfGO55UFEb8nt1vv+jr6
+	 eX5mjxnXKHBf4ZHMBikAWrawr6ZnVpsDCj4gWrXdY1gJVDnDgjcoTkHvjxYmQhhfZX7BF
+	 j0NrfnYHKZXhB1Cno97yprStipkyGxvqWOdc/IJULdx43lywpizSSUQD9rnPlXgFyceQN
+	 0i8EiSl2+s0Yfo7HHywefE4q34gtJ4msqabWbSjqzNgDY5dCeenLPgaWYK34Ny0OZiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XA/t/V3N";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DrIrppg2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB6F5606A336;
-	Fri, 25 Dec 2026 08:41:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36C9E606A33F;
+	Fri, 25 Dec 2026 08:41:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XA/t/V3N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C42C1F000D9;
-	Fri, 25 Dec 2026 08:41:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DrIrppg2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 297CB1F000D9;
+	Fri, 25 Dec 2026 08:41:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798188116;
-	bh=NHTpcENf3pbOiRt/xG8rmZjMDKn62keaQKLaF6b0Io0=;
+	s=k20260515; t=1798188118;
+	bh=boQjguHBTB5MMVPK2RbVoldDeDiMNazddTjCs8Ah+Hs=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=XA/t/V3Ndv0DDwqQYIgp+4ZmnYi+1Bc1tlj5aHG1HE9M4I1mPcyH1jfIMgnulRlH2
-	 PQB3UudKIpisXaNh512Ve3rV9aeeXGZdXk8qgJKSs/lA/lEKxNLGz9YRLuCkX6rG8u
-	 VKt5tGjxzcsNUiwkkanwOCB+bvfhF46187OlIspmW228X4wprf0x6nP61j03CXeDNt
-	 8RBmhjlzEyBX43LbaGNSpAYENoKabcGfjzAH4yGFqWsRovso6NkGYp61xjxGtvUrat
-	 sa3AWb+weMgsOE5WEDTb4pns4GZYHiWazE+YFAfmaxoyZ4Uo1RRn/xStVfMkDXszW/
-	 GHhlGY25aIN+Q==
-Subject: Re: [PATCH net v8 06/12] net: au1000: restore receive filtering
- before enabling RX
+	b=DrIrppg2uNmkqG+1IJCIXV13if2qz4eMgz+e+VyiIfLKTRBWX84hXgWY2MDs8D7l3
+	 ph5RlfG3ojbNUrNOHym0ncOilcZjseGX1B2UbEAGDxfknu872fzoK1RbfijRYdULaD
+	 sJLkny3sVpcEVZniiF8WJIlgu8zRpRu/99TOQg9klIpnni9b0gk2M8cz90S03HZRIM
+	 nTbQFIx5PkNnn0ogIn6nDyf8R+w7MA4npdRrVz8CrxSGp1cuWS1ZJU9mw0PHUp1C3r
+	 45dEX1ep3AnXC05Rj/Fgo2hiDoXHtymIdVKkboEWD4pM1Wp8TqePHuBmItzvuEK5oS
+	 nqLDLVd3JEW5w==
+Subject: Re: [PATCH net v8 07/12] net: au1000: restore RX buffer addresses
+ when restarting the MAC
 From: netdev-bot+sashiko@kernel.org
 To: f.fainelli@gmail.com
 Cc: netdev@vger.kernel.org, horms@kernel.org, andrew+netdev@lunn.ch,
@@ -50,10 +50,10 @@ Cc: netdev@vger.kernel.org, horms@kernel.org, andrew+netdev@lunn.ch,
  runyu.xiao@seu.edu.cn, mmyangfl@gmail.com, hvr@gnu.org,
  danny.kukawka@bisect.de, mugunthanvnm@ti.com, sebastian.hesselbarth@gmail.com,
  linux-kernel@vger.kernel.org, manuel.lauss@gmail.com
-Date: Fri, 25 Dec 2026 08:41:55 +0000
-Message-ID: <179818811512.179043.15173953077303562078@kernel.org>
-In-Reply-To: <20261222174133.2885567-7-f.fainelli@gmail.com>
-References: <20261222174133.2885567-7-f.fainelli@gmail.com>
+Date: Fri, 25 Dec 2026 08:41:56 +0000
+Message-ID: <179818811675.179043.8717262079110886578@kernel.org>
+In-Reply-To: <20261222174133.2885567-8-f.fainelli@gmail.com>
+References: <20261222174133.2885567-8-f.fainelli@gmail.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -73,74 +73,73 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] In drivers/net/ethernet/amd/au1000_eth.c this patch moves the RX-
-  filter logic out of the ndo_set_rx_mode callback…
+- [Low] In drivers/net/ethernet/amd/au1000_eth.c, the patch makes
+  au1000_init() reload each RX DMA buff_stat register with writel():…
 
 --
 
-net: au1000: restore receive filtering before enabling RX
+net: au1000: restore RX buffer addresses when restarting the MAC
 
-The patch moves the RX filter programming out of au1000_multicast_list()
-and into a new helper, au1000_rx_mode(). au1000_init() now calls that
-helper before the control write that enables RX, so promiscuous and
-multicast settings survive a watchdog reset. au1000_init() takes the
-address-list lock before aup->lock, and au1000_multicast_list() now
-holds aup->lock while it updates the control register.
+The MAC DMA engine advances each RX descriptor's address as it transfers
+data. Before this patch, au1000_init() only set RX_DMA_ENABLE on whatever
+address was left in the descriptor. The patch reloads each RX descriptor
+from rx_db_inuse before enabling it.
 
 > diff --git a/drivers/net/ethernet/amd/au1000_eth.c b/drivers/net/ethernet/amd/au1000_eth.c
-> index 60631f0dce183..ea2766343d518 100644
+> index ea2766343d518..ec28ed33bf698 100644
 > --- a/drivers/net/ethernet/amd/au1000_eth.c
 > +++ b/drivers/net/ethernet/amd/au1000_eth.c
-
-[ ... ]
-
-> @@ -738,11 +741,14 @@ static int au1000_init(struct net_device *dev)
->  		control |= MAC_FULL_DUPLEX;
->  	}
+> @@ -724,7 +724,8 @@ static int au1000_init(struct net_device *dev)
 >  
-> +	control = au1000_rx_mode(dev, control);
-> +
+>  
+>  	for (i = 0; i < NUM_RX_DMA; i++)
+> -		aup->rx_dma_ring[i]->buff_stat |= RX_DMA_ENABLE;
+> +		writel(lower_32_bits(aup->rx_db_inuse[i]->dma_addr) |
+> +		       RX_DMA_ENABLE, &aup->rx_dma_ring[i]->buff_stat);
 
 [Severity: Low]
-This isn't a bug, but calling the shared helper from au1000_init() also
-brings in the unconditional KERN_INFO message that au1000_rx_mode()
-inherited from au1000_multicast_list():
+This isn't a functional bug, but should this use the same accessor as the
+other writes to buff_stat?
 
-drivers/net/ethernet/amd/au1000_eth.c:au1000_rx_mode() {
+The commit message says the descriptor is reloaded "as the receive
+completion path already does". However, au1000_rx() reloads it with a
+plain store:
+
+au1000_rx() {
     ...
-	} else if ((dev->flags & IFF_ALLMULTI)  ||
-			   netdev_mc_count(dev) > MULTICAST_FILTER_LIMIT) {
-		reg |= MAC_PASS_ALL_MULTI;
-		reg &= ~MAC_PROMISCUOUS;
-		netdev_info(dev, "Pass all multicast\n");
+	prxd->buff_stat = lower_32_bits(pDB->dma_addr) | RX_DMA_ENABLE;
     ...
 }
 
-When IFF_ALLMULTI is set, or the multicast list is longer than
-MULTICAST_FILTER_LIMIT, the message now appears on every TX watchdog
-reset:
+au1000_reset_mac_unlocked() and au1000_probe() also use plain accesses on
+the same field:
 
-au1000_tx_timeout()->au1000_init()->au1000_rx_mode()
+	aup->rx_dma_ring[i]->buff_stat &= ~0xf;
+	aup->rx_dma_ring[i]->buff_stat = lower_32_bits(pDB->dma_addr);
 
-On every open it appears twice. It is printed once from
-au1000_open()->au1000_init()->au1000_rx_mode(). It is printed again
-when __dev_open() calls dev_set_rx_mode() right after ndo_open:
+After this patch, this register is written two different ways.
 
-dev_set_rx_mode()->au1000_multicast_list()->au1000_rx_mode()
+The pointer passed to writel() is also not __iomem. au1000_setup_hw_rings()
+drops the annotation when it casts the DMA base:
 
-Before this patch, only the ndo_set_rx_mode path printed it. The commit
-message does not mention this change. It is also still present at the end
-of the series: au1000_init() still calls au1000_rx_mode(), and the
-netdev_info() is still in the helper.
+	aup->rx_dma_ring[i] = (struct rx_dma *)
+		(tx_base + 0x100 + sizeof(struct rx_dma) * i);
 
-Would it make sense to move the netdev_info() back into
-au1000_multicast_list(), or turn it into a netif_dbg()?
+As a result, sparse will report one more address-space mismatch here.
 
->  	writel(control, &aup->mac->control);
->  	writel(0x8100, &aup->mac->vlan1_tag); /* activate vlan support */
+On the configs that can build this driver today, the stored bytes are the
+same either way. This mismatch is still present at the end of the series:
+"net: au1000: keep the MAC stopped until the PHY link is ready" and the
+later patches keep the writel() in au1000_init() and the plain store in
+au1000_rx().
+
+Would it be simpler to use the plain store that au1000_rx() uses? The other
+option is readl()/writel() everywhere, with rx_dma_ring and tx_dma_ring
+annotated as __iomem.
+
+>  
 >  	wmb(); /* drain writebuffer */
-
-[ ... ]
+>
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222174133.2885567-1-f.fainelli%40gmail.com
