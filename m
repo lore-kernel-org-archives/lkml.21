@@ -1,65 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798193621;
-	b=cWMAJB3qcyggkyOEiYbPibItshdAq27+brfXfZSUGm+mJNFF3ahDkkzO7EWL89XINjxz
-	 A/xd7SyS55YzQQUK8ZAAG+er0WKb8+JCF/YbhY7Mv1PPdfYEykbYwpz7wGbpGlnSzNI6N
-	 3kkY5Ph5YsLkT+8KXpradFbBetNRl3AmjrHOtxhpYZ74PglndfUVWQ7JCo2ca/kje5hLq
-	 DM6ZlJdH63tes79F6B0I8Hjaxv+y2a7aZiDbkZB1HBRN/+tk+3t8g3LJRrgDARB5ce+KR
-	 SEi0Bw59lk6KZF+ulpuwtBOxYUh4EBMNMZ169XGpQNt7uYizfsZTWeepYr3y+fuNj5Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798193621;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=5ST3PDtaOFEJm5dZEsWnPmPeYiu4KxvLgj2259rMo08=;
-	b=lrSyXAE9W1LajFbZ0Cursdz7vOdygsx66yEXZS56XttlJkDDoSTAQGUL77Tlzv1BXPZc
-	 fwshtMHhJEMDXP9NsoVrl5FHktP6vqeNmGpVACv52WhBZzR/r9re5sEnDH90/d7p1CClS
-	 +7imRI4Q1A9xolAMGWSopiTpckHK9slsVlNlT7/yqL11YgAGKvJFVTmQmv5QVX+/o/HP5
-	 NrdVVinQ3CvrwhUzgqd7MPXBonSToIh5TXa7uMWoe8cQFXU3AxEfqdxe7Go6w76qSeWoG
-	 KykZILQbT65wfdThVfgpZC6w3LAj5PA9P/frgGMSPCrhaFWhChZNk9zFxLp6V5Oo0Hg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=laveeshbansal.com;
-	spf=pass smtp.mailfrom=laveeshbansal.com;
-	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=DJfYIoyD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798193703;
+	b=w7Azo+h7YpFQzuVcxGxZPQGVJEihHKLmtrM39F9H+bze92QagyCEdw7SjJkVcToULIeL
+	 laPr27UN+X9s8VwVJtw9Rx76qzFL3EHG2dxN2ktxwa55qpMjyYSeLzz7UHEkzFTwuDZt6
+	 85RwhJDSWpEoRYKc6QHHm7x0DKkIOPW+QIEW6BHZqOdF3d0fqcZx8kabZBGpDpBAShCG+
+	 lpgNxM4W4sx/2lVsbkV/YdORHHTscdgMwbFlwsUTIOPyWm3Yr+KbWLPXr4qZadeCRjg5X
+	 K7tSxNs2GnX4m7xBrrieydrG/PRaRh3vDfAhMoCxytij2oYdyLwvy9AIDeI/f7xMK0g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798193703;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=A60wBivweh6QuVE7Vc1tEiyuwpdin/c+AD79wBwB950=;
+	b=PbtfK8Q82aJAzetdkoqJhf4MX+gFVM85TmL8sHfncmxZ6mjA9nb5ovdwKRr0AujeG5Bi
+	 jIZu73tHZLVkp8lEmGym/S9fOjbrg1AbM/FZHeePwp4IbXNTKnfAOJO6ImjwYsXt4wPEI
+	 UkWLKc1QmbzmAUpLjvJ5n/fDA6HgSPMH5N0r3Gs7X6esrKzgAnEVg/6TDVm6GE8dH9jUv
+	 leV5OBwElzIqTgFGZS+tH64KbrI0UB6U99OeqvGjGgkEg4WFQ+huIIO/THNdhsEzDEkVT
+	 i6rYSP/0WP2p3w+fOb7wQb18aAh4nVvP8o4bVHpDM7qBoz9m1hH1G9wNsylgoUCrXRQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vCrLuLwD;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96409606A31A;
-	Fri, 25 Dec 2026 10:13:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96409606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6790E606A31F
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 10:15:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6790E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=DJfYIoyD
-ARC-Seal: i=1; a=rsa-sha256; t=1798193608; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=VOB0r1DC7g0/UgtyDK4KOhJ+JINPD83TcFzZdhh15PYkvlu58oVi4sWpIsYgix/wIFIatIZkE1EYzs4S+pfemqGv+YsgtK1sHSRjldsSNwX7PS9jeMBhlAcaEttzSmlRfDZSgFrdWl0nlmWbNi2DlxCr3v9bIaCHKNdW8Cpbjmk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798193608; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=5ST3PDtaOFEJm5dZEsWnPmPeYiu4KxvLgj2259rMo08=; 
-	b=dYgcpJS9s6jtKww8jnUlY0bd6XWRjeEAM6DwrvMRM2T/11tWIzjW3fUVO/SjkaipfHZPJ1RRDW/zywAR7hJLotGOkTerFHLChizVNlsSqvO0TsTSlpvVoZwmcR1WdNMNG94XQANDn8KjahIQHD7NNw/ocGv+9LGdAvb0d/0kQAw=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=laveeshbansal.com;
-	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
-	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
-DKIM-Signature: a=rsa-sha256; b=DJfYIoyD/1UTjUE1pWpoaORLwwfMHPAMm4iDBb/YLf3fxDQUcoFfjtfWOYSxqn8fQlPRxAbesOKOzwkThuOJykER/PoAPo5fTW7rjHRO4Mj9m9pEUkauDJX5ylgR4+0esqNc96zCsHn0+CRro1xFHlmPnmA4N13/16sXfiKMqNY=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=5ST3PDtaOFEJm5dZEsWnPmPeYiu4KxvLgj2259rMo08=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 17981936049131007.10356337853;
-	Fri, 25 Dec 2026 02:13:24 -0800 (PST)
-From: Laveesh Bansal <laveeshb@laveeshbansal.com>
-To: Miklos Szeredi <miklos@szeredi.hu>
-Cc: Jeff Layton <jlayton@kernel.org>,
-	fuse-devel@lists.linux.dev,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vCrLuLwD
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38aa699ce1cso5824306eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 02:15:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798193702; x=1798798502; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=A60wBivweh6QuVE7Vc1tEiyuwpdin/c+AD79wBwB950=;
+        b=vCrLuLwDjVa3AN36XPDmn0cRmN43HSYjx2Zs+yJxNLShPwKiMBpO1r/bzn26QQhAc3
+         OZF1vW2yB4r349Kh/8fTnVLSJDMogChZDd7FJD9JlvlpTzdVoZGjOAXxpidiJrirwaR0
+         5sLx8GMBK5KEixkSVBhnDb70lK76OeCIPCwDVHvnX4w332ccuxrBd1m1xYorZYdaFcAU
+         Fu8VQbfy3QoA17+aQYRrjxjfPSQ6dO5qF754LeHQxq2rx3ZC1JVRWUe/gpbb3GR+gC7V
+         HOHEvDVMoPO7vR/BKx5tnLxuoTIxNBAl+rcvPRN4Q3ORf85fQqCJTaiM/YK9efCcz+JE
+         ofrg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798193702; x=1798798502;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=A60wBivweh6QuVE7Vc1tEiyuwpdin/c+AD79wBwB950=;
+        b=tRuXs2PeBCikC/LVM0KW3nHBCn8O6KrhcT57W11Gd7CyxxbdRMx4BZPojFnipZedHb
+         rhyDCfvat0ZQR6hLsVSDoN2jS+d+n6sJLKuVmWWNUXfNgfLonaAA6ybS4QH/2Peso8ZR
+         LIoP5Fz5MTvusYH2Nwkhdp7/92qAyOaW6Jh2rTk0acu+cafWJc7Dlvxa3jggQP0iz14/
+         kQWS/R5e3C1BkMBQlgY6lbLy0F9YDiQtobPfrAP6ck3pHLmuVxAUpJAie19SL+1sBGRB
+         w/8JvQyU9+fgyr37LEpVV8TLAEAWt3YmEzWGyrkoV7RDiJfqkoypMYpjDjl7hpX5ce7M
+         J+6g==
+X-Forwarded-Encrypted: i=1; AL+hErEM+dUi4up7jMeLWKqWlGLsCYfcrhmxnknZBA6IgffwhD6tZsUhteohW5FSpqEGXgz/cQ0RBlhCBkJiOec=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGmd0+/gpuNlfbmueUSb8RM5GQuWMaHaTNMBkFOj2qkY06PcR8D
+	T27klmc/s3UNTxcEhxeJrt0ayiasl/heWzX4j1kaQ6pzbHI8FAIxO2LF
+X-Gm-Gg: AZFdTZeiiht4/isdroNWY0XN4xmqih9Qdocn19+4f/+V08hqwNBwiKAfISVMSJpiZTT
+	4JuULAelMMo4ozMo1fL1bRyzAWhHeeBtP0AiOniXDj8wGRORzciESsfN+KnWU+LKogknzpISZyW
+	vgvNzWiHQPQwzyaJcr2PHan5Ysm4htXG+FLa63FR1cAGV1Rpde+CqOm6lyRDDfY2BH8N31JHnTz
+	cB5nTeDdPL8X3jE/odjADEg6WzG9xfi6vFLXmUsDnC+vzxhhnAxnKr7RSTA+jKjOEHmpit5pp5U
+	vsd6KFBtpQzaSsPEUyucfkPfSRa/JeCJICLH2W0/n61cqRrCOY+o/EJzX2DBZXkcysJ7DceZbDE
+	m5EkYCJC1uiJ25Omv5zPKFIMKwW7mixDV5IfRk65YQDZSJOsRO7afFRCUquIclz+c6lPShQfXWp
+	OMSRtWCj4g6kn+OHkCGYvuDfPHXMwQ9VQTxRCe5ORqf4JIToJUQ3RxeXYs5ch7JqxqW62mkFJBo
+	BhpcJM/jWFe7FtcMrr/HsiKmpPFVbecU+mrO4ZqrYLeXap+jvKpqznlQhi3pgUWIk7tIurg0NQX
+	9gJUjQYbg6RDx/y3AYtjuR+NVrm78ZseFbYnVSFyEsUs9vV0HX6SpAKitcQaVij+4BSyuIPMliF
+	3rK5TB6w=
+X-Received: by 2002:a05:7022:787:b0:1c9:38be:3d46 with SMTP id a92af1059eb24-1c9b6b6c442mr16058322c88.13.1798193702254;
+        Fri, 25 Dec 2026 02:15:02 -0800 (PST)
+Received: from vineet-kernel.. ([106.51.245.14])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm55592250c88.12.2026.12.25.02.14.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 02:15:01 -0800 (PST)
+From: Vineet Thakran <vineet789thakran@gmail.com>
+To: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH 2/2] selftests/fuse: test unlocking of OFD locks on close
-Date: Fri, 25 Dec 2026 02:13:18 -0800
-Message-ID: <20261225101318.36967-3-laveeshb@laveeshbansal.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261225101318.36967-1-laveeshb@laveeshbansal.com>
-References: <20261225101318.36967-1-laveeshb@laveeshbansal.com>
+	Vineet Thakran <vineet789thakran@gmail.com>
+Subject: Re: [PATCH net 2/2] net/sched: sch_htb: reject quantum above INT_MAX
+Date: Fri, 25 Dec 2026 10:14:55 +0000
+Message-ID: <20261225101455.305685-1-vineet789thakran@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261220183654.419829-3-jbt24@mails.tsinghua.edu.cn>
+References: <20261220183654.419829-3-jbt24@mails.tsinghua.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,242 +108,45 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
 
-Add a test that checks that an OFD lock held by the server is
-dropped on the last close of a file and on munmap() but not
-while a reference remains.
+On Sun, Dec 20, 2026 at 06:36:55PM +0800, Baiting Jiang wrote:
+> htb_change_class() assigns the userspace __u32 hopt->quantum directly to
+> the signed int cl->quantum without an upper bound check, while the
+> auto-derived path (!hopt->quantum) clamps its result to [1000, 200000].
+>
+> Any hopt->quantum > INT_MAX therefore becomes a negative int. When
+> deficit drops below zero in htb_dequeue_tree(), adding this negative
+> cl->quantum decreases deficit instead of increasing it, keeping deficit
+> negative and rotating the class after every packet. This inverts
+> borrowed-bandwidth sharing and causes tc class dumps to report negative
+> quantum values.
 
-Signed-off-by: Laveesh Bansal <laveeshb@laveeshbansal.com>
----
- .../selftests/filesystems/fuse/.gitignore     |   1 +
- .../selftests/filesystems/fuse/Makefile       |   2 +
- .../filesystems/fuse/fuse_ofd_lock_test.c     | 188 ++++++++++++++++++
- 3 files changed, 191 insertions(+)
- create mode 100644 tools/testing/selftests/filesystems/fuse/fuse_ofd_lock_test.c
+I reproduced this independently, same setup as my review of 1/2
+(linux-next 20261211, arm64 QEMU, no KASAN, unprivileged user and net
+namespace, dummy device), using your own reproducer with Q=4294967295
+against two sibling classes, plus a Q=10000/10000 control.
 
-diff --git a/tools/testing/selftests/filesystems/fuse/.gitignore b/tools/testing/selftests/filesystems/fuse/.gitignore
-index 0fe64246100b5..a6ea1dfd06794 100644
---- a/tools/testing/selftests/filesystems/fuse/.gitignore
-+++ b/tools/testing/selftests/filesystems/fuse/.gitignore
-@@ -9,3 +9,4 @@ fuse_acl_cache_test
- fuse_symlink_cache_test
- fuse_readdir_cache_test
- fuse_readdir_long_name_test
-+fuse_ofd_lock_test
-diff --git a/tools/testing/selftests/filesystems/fuse/Makefile b/tools/testing/selftests/filesystems/fuse/Makefile
-index 66690a32e24c1..f7b5a372f4f90 100644
---- a/tools/testing/selftests/filesystems/fuse/Makefile
-+++ b/tools/testing/selftests/filesystems/fuse/Makefile
-@@ -10,6 +10,7 @@ TEST_GEN_PROGS += fuse_acl_cache_test
- TEST_GEN_PROGS += fuse_symlink_cache_test
- TEST_GEN_PROGS += fuse_readdir_cache_test
- TEST_GEN_PROGS += fuse_readdir_long_name_test
-+TEST_GEN_PROGS += fuse_ofd_lock_test
- TEST_GEN_FILES := fuse_mnt
- 
- include ../../lib.mk
-@@ -38,5 +39,6 @@ $(OUTPUT)/fuse_acl_cache_test: fuse_common.c fuse_acl_cache_test.c
- $(OUTPUT)/fuse_symlink_cache_test: fuse_common.c fuse_symlink_cache_test.c
- $(OUTPUT)/fuse_readdir_cache_test: fuse_common.c fuse_readdir_cache_test.c
- $(OUTPUT)/fuse_readdir_long_name_test: fuse_common.c fuse_readdir_long_name_test.c
-+$(OUTPUT)/fuse_ofd_lock_test: fuse_common.c fuse_ofd_lock_test.c
- 
- EXTRA_CLEAN := fuse_common.o
-diff --git a/tools/testing/selftests/filesystems/fuse/fuse_ofd_lock_test.c b/tools/testing/selftests/filesystems/fuse/fuse_ofd_lock_test.c
-new file mode 100644
-index 0000000000000..a3a09f3b8eb7f
---- /dev/null
-+++ b/tools/testing/selftests/filesystems/fuse/fuse_ofd_lock_test.c
-@@ -0,0 +1,188 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Check that an OFD lock held by a FUSE server is dropped on the last close
-+ * of the file, and not before.
-+ */
-+
-+#include <fcntl.h>
-+#include <stdbool.h>
-+#include <sys/mman.h>
-+
-+#include "kselftest_harness.h"
-+
-+#include "fuse_common.h"
-+
-+#define FILE_INO	2
-+#define FILE_NAME	"file"
-+
-+/* The server's only lock: a write lock on the whole file. */
-+static bool locked;
-+static uint64_t lock_owner;
-+
-+static void fill_stat(fuse_ino_t ino, struct stat *st)
-+{
-+	st->st_ino = ino;
-+	st->st_mode = ino == FUSE_ROOT_ID ? S_IFDIR | 0755 : S_IFREG | 0644;
-+	st->st_nlink = 1;
-+}
-+
-+static void fs_lookup(fuse_req_t req, fuse_ino_t parent, const char *name)
-+{
-+	struct fuse_entry_param e = { .ino = FILE_INO };
-+
-+	if (parent != FUSE_ROOT_ID || strcmp(name, FILE_NAME)) {
-+		fuse_reply_err(req, ENOENT);
-+		return;
-+	}
-+	fill_stat(e.ino, &e.attr);
-+	fuse_reply_entry(req, &e);
-+}
-+
-+static void fs_getattr(fuse_req_t req, fuse_ino_t ino,
-+		       struct fuse_file_info *fi)
-+{
-+	struct stat st = {};
-+
-+	fill_stat(ino, &st);
-+	fuse_reply_attr(req, &st, 0);
-+}
-+
-+static void fs_open(fuse_req_t req, fuse_ino_t ino, struct fuse_file_info *fi)
-+{
-+	fuse_reply_open(req, fi);
-+}
-+
-+static void fs_getlk(fuse_req_t req, fuse_ino_t ino, struct fuse_file_info *fi,
-+		     struct flock *lock)
-+{
-+	if (!locked || lock_owner == fi->lock_owner)
-+		lock->l_type = F_UNLCK;
-+	fuse_reply_lock(req, lock);
-+}
-+
-+static void fs_setlk(fuse_req_t req, fuse_ino_t ino, struct fuse_file_info *fi,
-+		     struct flock *lock, int sleep)
-+{
-+	bool other = locked && lock_owner != fi->lock_owner;
-+
-+	if (lock->l_type == F_UNLCK) {
-+		if (!other)
-+			locked = false;
-+		fuse_reply_err(req, 0);
-+		return;
-+	}
-+	if (!other) {
-+		locked = true;
-+		lock_owner = fi->lock_owner;
-+	}
-+	fuse_reply_err(req, other ? EAGAIN : 0);
-+}
-+
-+static const struct fuse_lowlevel_ops fs_ops = {
-+	.lookup		= fs_lookup,
-+	.getattr	= fs_getattr,
-+	.open		= fs_open,
-+	.getlk		= fs_getlk,
-+	.setlk		= fs_setlk,
-+};
-+
-+static int ofd_lock(int fd, short type)
-+{
-+	struct flock fl = { .l_type = type, .l_whence = SEEK_SET };
-+
-+	return fcntl(fd, F_OFD_SETLK, &fl) ? errno : 0;
-+}
-+
-+/* Try to lock through another open of the file. */
-+static int try_lock(int fd)
-+{
-+	int err = ofd_lock(fd, F_WRLCK);
-+
-+	if (!err)
-+		ofd_lock(fd, F_UNLCK);
-+	return err;
-+}
-+
-+/* The unlock after munmap() is not waited for, so give it some time. */
-+static int wait_lock(int fd)
-+{
-+	int err, i;
-+
-+	for (i = 0; i < 100; i++) {
-+		err = try_lock(fd);
-+		if (err != EAGAIN)
-+			break;
-+		usleep(10000);
-+	}
-+	return err;
-+}
-+
-+FIXTURE(ofd_lock)
-+{
-+	struct fuse_common_ctx ctx;
-+	int fd;
-+	int other;
-+};
-+
-+FIXTURE_SETUP(ofd_lock)
-+{
-+	char path[MOUNTPOINT_SZ + sizeof(FILE_NAME)];
-+	char err[MAX_ERR_MSG];
-+
-+	if (fs_setup(&fs_ops, &self->ctx, err))
-+		SKIP(return, "%s", err);
-+
-+	snprintf(path, sizeof(path), "%s/%s", self->ctx.mountpoint, FILE_NAME);
-+	self->fd = open(path, O_RDWR);
-+	self->other = open(path, O_RDWR);
-+}
-+
-+FIXTURE_TEARDOWN(ofd_lock)
-+{
-+	close(self->other);
-+	fs_teardown(&self->ctx);
-+}
-+
-+/* Not in the setup: a failure there skips the teardown. */
-+static void take_lock(struct __test_metadata *_metadata,
-+		      FIXTURE_DATA(ofd_lock) *self)
-+{
-+	EXPECT_GE(self->fd, 0);
-+	EXPECT_GE(self->other, 0);
-+	EXPECT_EQ(ofd_lock(self->fd, F_WRLCK), 0);
-+	EXPECT_EQ(try_lock(self->other), EAGAIN);
-+}
-+
-+TEST_F(ofd_lock, released_by_close)
-+{
-+	take_lock(_metadata, self);
-+	close(self->fd);
-+	EXPECT_EQ(try_lock(self->other), 0);
-+}
-+
-+TEST_F(ofd_lock, held_until_last_close)
-+{
-+	int fd;
-+
-+	take_lock(_metadata, self);
-+	fd = dup(self->fd);
-+	close(self->fd);
-+	EXPECT_EQ(try_lock(self->other), EAGAIN);
-+	close(fd);
-+	EXPECT_EQ(try_lock(self->other), 0);
-+}
-+
-+TEST_F(ofd_lock, released_by_munmap)
-+{
-+	void *map;
-+
-+	take_lock(_metadata, self);
-+	map = mmap(NULL, getpagesize(), PROT_READ, MAP_SHARED, self->fd, 0);
-+	EXPECT_NE(map, MAP_FAILED);
-+	close(self->fd);
-+	EXPECT_EQ(try_lock(self->other), EAGAIN);
-+	munmap(map, getpagesize());
-+	EXPECT_EQ(wait_lock(self->other), 0);
-+}
-+
-+TEST_HARNESS_MAIN
--- 
-2.43.0
+Unpatched, class 1:2 (quantum set to Q) dumps as "quantum -1" and gets
+starved relative to its evenly-configured sibling, which is the
+inversion you describe:
 
+                final-burst packets
+  1:2 (Q=2^32-1)        15
+  1:3 (Q=10000)        111
+
+  control, both Q=10000:
+  1:2    65
+  1:3    60
+
+With this patch, "tc class add ... quantum 4294967295" fails outright
+with "Error: sch_htb: quantum exceeds INT_MAX", class 1:2 is never
+created, and the control case (both classes at Q=10000) behaves the
+same as on the unpatched kernel, so the fix does not change ordinary
+configurations.
+
+I have not tested a value just above INT_MAX (INT_MAX+1) specifically,
+only the Q=4294967295 case from your changelog, and I have not re-tested
+1/2 of this series together with this patch applied.
+
+Reviewed-by: Vineet Thakran <vineet789thakran@gmail.com>
+Tested-by: Vineet Thakran <vineet789thakran@gmail.com>
