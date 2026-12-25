@@ -1,78 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798186911;
-	b=ROLBMBD0UvGKZzGDZ0WVGSU/JgFR7hrTx+WTwXCozqG8P/uuNLuhf3WLLJW3ZedbriU0
-	 k1M63h7XdcIxAReFECrEeLW5JvLaUGCbb2dQf8k9IvylW7JiEAJXHokETHK7S5ra9/7Wr
-	 4tU1sIGfim5dDxEj95Z38zsEyn1jpDbtnDp6OBiv617uDagxSf7vHrcVnXCTFzR/eS+NG
-	 Lpkd63H+/nmOu2tSkVtdEwGcC8YN+Qrk3BzduayXYwTfiJ5dVsQjdZ5nyUZj7m1BEYMFr
-	 UFXkKalD5Lmn0l/Ewpt+YyMs3YuTwH3xn5wlGsQukhJtjjVALNYIB7KM3fWSIh8lgsw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798186911;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VOjuWBnZ+50RohWA6K5Ni0kPTd88QPJmgcAPuqbKuCY=;
-	b=feryWJHpzjMtnwuwoLuYnMDdP+rsUqsf1tBmm6+i15knoPRqpToqTxWMywHxH86nVR8W
-	 Fsg6mYrmooqsSyfOssUr80r15Hi2Az5nmFpooQDb07mXbqSPWjjhnNCd2xzOqMibsW6HU
-	 5NcGg+cEY+aXv4bbi+0KVQAShS8iFvBlYTZ9341z4LDRJ7UQcAkC0X2zbi2GK5NKPjxL1
-	 b4OUbwP/61IBNL7L1iSfjKaYXqv0DIeajePHgjfRqidZQWLov8D5GAgE3SGgzsviFtRuo
-	 q4Y5IssRsT0toEn3gsHWbiQG66w2lxT3vljYRd2WozwtLGI25fIAqi5DYftCdT++z3Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PHGt/UVT";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C520606A31A;
-	Fri, 25 Dec 2026 08:21:51 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PHGt/UVT
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798186911;
-	b=sVwCN/m0k+uysobXY/0gymqZeoT7T4mS+pW8LcvIG8dQpBHQW5WvOMO1iE4cpTt+oOIJ
-	 EtJ6M5eXK5CM4Ae/fNwwLgLHOO1xfuRqdZZ0Mmo+0geILJs72TpgP2tNVmclpZA8XmWQ8
-	 39zWtuX4bIxw9QNZzBjav8FGV2t1JEtHWP+GvdwRy6lOirSiTce7oUM+AkMiHS5L4jwRh
-	 IBbiEUIaJbLkC89iYQLrFBX1p9dUkXSamy1QjvayM5O1FIUCWREYCAz2x6lcs2d/+urKR
-	 1/oXJ348/up3sW2+2v3XZqHj5kHWpuw+cq8prbsSfG7wrXT+/xITLR0Hvunv3qoxi0g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798186911;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798186935;
+	b=cbS1yQvefZT9p6Vxy25x3pekJg2N5psMSasbA7iT+zjHTJ0KAmC/ntO7WUwAeh/4l3b8
+	 bw/xC9nVvl3URDH89FYqyJ0WHqp6IwwFpfO0OX1AWEA74sZy37e4YW/MiSUKPOoku/ICs
+	 6mIZpQXzOxZS8QcMtkopuJY0zU2PZZ/HR9cNvsvOMpuXmMcqURn8GAzDno6ctdtXl4koW
+	 ooWJrH/IIjqcA5lBvQL6PYkPHNMyY2F1i1AWO0wMt7pzNcNMBU2w2MOqLarEcCn8rT2+o
+	 XGRfeEqgBiEK6VPxiAxR5BYt5SmehRXER5v7Cv9aejI5j8LbdROVzVJ6uoOINI6arHQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798186935;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=VOjuWBnZ+50RohWA6K5Ni0kPTd88QPJmgcAPuqbKuCY=;
-	b=DJAt3SyMpavFXeSUFUnBVTkXxNpPaCBR78cZSP+YSMjB8tQTMGuQJ4oAUBy6o8y5ne1b
-	 yv6vr8HmLJzGwdWHg4dyQDAmLRTp3GOe3tabKkT+GrXNOF3p5pnkHjTF/GXBh2IWBcgbo
-	 NU+gfYxZLDzzKwykUr81wH7Ct/iQXM8dxGsXJSH+ZUPCrocBJJPrZ8rBzieun90SmULX+
-	 feZCH8njfQI7QyopiXOV0GKAXibOaqvMCmiJW2rM+gp0KUfXH0ZJZDYFgOUO21F/EXJrE
-	 2OH5aDf6URO/mFjxoHPWqAeYyZ9y4riZRX2IcxF452lge8kfZyY80N8odCSOTAJLIAw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	bh=B6IYjigIBFHvRKhCc1L+X9O+3XcLu1i7L9tIqVqCz5U=;
+	b=HrSvjzLlIJQ8B7xbRZepZiywCewKqNtrRjfkWZfJPgulZH2R2MCuntCcQM64ZeRKaFEg
+	 Mwj8A4AfSwy7s2tjB9i0NOcjNeS6aPl5fJfMyuLhmYlmtYu3fUAQOou5YlgH8624Qtqsq
+	 eJO3i32JXkc76bkttm0p3/J633HBVc60687M9lh3p5lXFthN1L8gta+8OhV9BOXMI48gz
+	 /smpbvId2AyJpRkjJsDkpfLHXnQ+PlT3UuA1BZALfh7c/bpr0ALL9HqX77OuueivSZCts
+	 Rucb4bcByD8oOZsXHt4UDEdFm0hXiu2PkQ7gYQ+bE59jmPS1ZOhItFeWqRBpG7sO/qA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mgRDoduq;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A4F901F000DA;
-	Fri, 25 Dec 2026 08:21:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798186911;
-	bh=VOjuWBnZ+50RohWA6K5Ni0kPTd88QPJmgcAPuqbKuCY=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=PHGt/UVTRk9mU0670RFmM/aPYWIHiH3t3SoIGjMHjovLIWHAVwjiDurAiIh2voBvV
-	 m+qTLjNp5t+CNfPqUya16am61thNWPpa1BGiuXnZXCFXmwguCB5PjZRPAkNCXrURUd
-	 d3M1q6sCnMthgoxlSqu0MpkypUc4ZF6iCzxZmCjBcCL4C76Ikv7Mr7bXtFkqC2Hcxa
-	 bX9ZC2SnIAXgo4wAeI1wk73v4il8aBIsukReGvyoVlEeSTOHYNDiV07ytWDZLEtk2r
-	 O55poRxgeGgi34uv98ur50AJ0sTIcna/5xICqnL8hnja6Ym9u/tQSRqUeazGqJBlK5
-	 EblsIkJRLGB/g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 05F8C578DC;
-	Fri, 25 Dec 2026 08:21:50 +0000 (UTC)
-From: Chuan Liu via B4 Relay <devnull+chuan.liu.amlogic.com@kernel.org>
-Date: Fri, 25 Dec 2026 16:21:24 +0800
-Subject: [PATCH] pwm: amlogic: Avoid changing clock rate of enabled PWM
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AC13606A31F
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 08:22:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AC13606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mgRDoduq
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f71bcc2762so19151955ad.3
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 00:22:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798186934; x=1798791734; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=B6IYjigIBFHvRKhCc1L+X9O+3XcLu1i7L9tIqVqCz5U=;
+        b=mgRDoduqXBy6VSRf+p+oaXr/5aLszHXDU1QO3v1uNoLpDiiEfcryph4oQD78jihCUV
+         c4o2dulJ/0+1p9d/+AsSZmhnPehwGtMoazRKcHVHYpwrlhIkWDQAa3q5gIOKRe2tMCYP
+         awJJyfBtiGAphPprVNlcu6AKyA6iXuX/25P00neEI69z0NVoj9y8NFNyGNrMFeVVtYm5
+         yF2b9NGG3hGXyjksya0B6N6bSHKSxgLwTMbP4RqeR2X7pjtAMY/95e4gUgUHspbAGOfa
+         zhNQGqxdpwfXE/fumJv1qJ+OnQYg63A5hZyTivSNOz5I40cKl2N4NkUXrQLBR3kLGC2B
+         PZ7w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798186934; x=1798791734;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=B6IYjigIBFHvRKhCc1L+X9O+3XcLu1i7L9tIqVqCz5U=;
+        b=gwOueET6IvQrvcGqxmIIUVJXgBbt03aUexx3wt4/+5Vk3yyAB5/lZ2JsNUgrhJwjiJ
+         NYjBz1cKzj4TNXKD8FVaH7mK7z0Qlm7IEsuynEtuvYDlMEaOH67p2Ep3bI+JX6NRE+QG
+         bL2Z//Qy92xFQinE8394rlFcSd1krMN4ReSOsMT6CibgcpH3SFyCE/FXNn8lrnegycpW
+         ABCu62ldVfVvxQKvFNAExyUsuC1bwPUr4lJTZw6GSjob11kEk9J2oHpiXB1XvYlVfxn/
+         Za61X2/dofAeHj1WVb7d5/E5QBYVXOkrRpJMTEfDvYjR8Tu446EhpJgN1wCpMExQ7ICZ
+         n+Zw==
+X-Forwarded-Encrypted: i=1; AL+hErHvcuVy94u1mB52s5J26XO0TaBGMI2Berrr4Fe41PLQrMC8ESAvTxIYOz9Ri0eP82pnek5IwwQf4rb3RXs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFCgKLeDr/LR+sFRyP6P6CeOjogxeHRsmHxzCemmetmB74oYdzm
+	2yJdtUJ3VU60yVklJIMMnY/fLEY4FslOefr8dpaS4GWQnovKxWrG67fyPP/ii5hwvYmq
+X-Gm-Gg: AZFdTZc+EuVEiJVJOAhipkDm9v6fKqdMbhNebyVwnA4IIFtKsaFv5X/ilQKUfNQ2yG+
+	N5Zjr85ZevxHd3gu2JtddKF8EIutviPSn50mDk/JrAjWAl2N7oUK5ZdEcpsRxmphZFyWVb9+IqH
+	YHfKm+WYlJ/Wtu93nRaGZG7G9hGBg6hSKVknUuVVmaVWMHkiiCI1hYjmtC4NPNsOgYvE7ZttuTG
+	C66LnYoBwFMZ5pAozWOQtVI0QgAgBAlLL/VbBkdDqlWfToGWx3estP65A9cUAOetltTa9yOOHxZ
+	AisyVW72mL8+r6LIbH7xHUqEdBLLDzCKKEMDhdNzT8MQ6LezIgStEEgY5jaUqFw/jWPwYKsayHI
+	ztMUmqkMxTMqwHqAbRljrspt7bErC+/2dQajSoOYUs0Tu2BXotET7dZcq1B+HZdLDtXyN1Fozci
+	dE6mH+tmxSGhh5W2aRp/2u6FzB4S+a3rYZxmw5oQ8DL90JAIlMPdR9AapbVfZd4mE/RIvViRiiH
+	K8CsGBUwWYLJtgPU81gyYRKa1Lzq8j5FCscfh3VHSBx8kk6EivM9ZuLRc9XBFySPGtxJQA4HhBA
+	7qVetafVR+7zEH8d6BN7iyzALnR3a9RKQRrLFEY3sUgHPud0b0lTdEwh6/9JS8+wAGvGG7/E8No
+	=
+X-Received: by 2002:a17:903:230f:b0:2f7:1d93:623a with SMTP id d9443c01a7336-2f7723824c7mr92547715ad.52.1798186934245;
+        Fri, 25 Dec 2026 00:22:14 -0800 (PST)
+Received: from main-desktop ([49.216.225.133])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f72cf31eaesm103693725ad.17.2026.12.25.00.22.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 00:22:13 -0800 (PST)
+From: Jhong-Ken Chen <kenny.kuo.fs@gmail.com>
+To: johannes@sipsolutions.net
+Cc: linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jhong-Ken Chen <kenny.kuo.fs@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH wireless] wifi: mac80211: don't build A-MSDUs on slow-path frames
+Date: Fri, 25 Dec 2026 16:21:44 +0800
+Message-ID: <20261225082144.553604-1-kenny.kuo.fs@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,178 +97,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-pwm_avoid_changing_clk_rate-v1-1-d762b8e29abb@amlogic.com>
-X-B4-Tracking: v=1; b=H4sIAIMnLmsC/x3M0QqDMAxA0V+RPFtoMlbBXxEpQaMGtUo73KD47
- ys+Hi7cDEmiSoK2yhDl0qRHKMC6gmHhMIvRsRjIkkOitzm/u+fr0NE/XcPsh231kT9iGsvI8iK
- 0DqEcziiT/p5719/3H1WV0A9tAAAA
-To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: linux-pwm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Xianwei Zhao <xianwei.zhao@amlogic.com>, 
- Junyi Zhao <junyi.zhao@amlogic.com>, Chuan Liu <chuan.liu@amlogic.com>
-X-Mailer: b4 0.14.1
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798186906; l=5180;
- i=chuan.liu@amlogic.com; s=20240902; h=from:subject:message-id;
- bh=e+x9RM20afgS5RoorQ43JatLZT8uSh6fukRPnGoT9wg=;
- b=5kEITyFnI5z2xigmyVLV4m3dbPblMIvaa5+P7iQzrx43vGByi7zj3zEVmYERAUr+ncXBMazcJ
- 23XwFfXYWaLDybzT29DBzMxX737FyyVGHrsX+EcxjQvonqQW2M919l/
-X-Developer-Key: i=chuan.liu@amlogic.com; a=ed25519;
- pk=fnKDB+81SoWGKW2GJNFkKy/ULvsDmJZRGBE7pR5Xcpo=
-X-Endpoint-Received: by B4 Relay for chuan.liu@amlogic.com/20240902 with
- auth_id=203
-X-Original-From: Chuan Liu <chuan.liu@amlogic.com>
-Reply-To: chuan.liu@amlogic.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Chuan Liu <chuan.liu@amlogic.com>
+ieee80211_amsdu_aggregate() appends to the last queued frame of a flow
+and assumes that the header of that frame has the length given by
+fast_tx->hdr_len. This isn't true if the frame was queued by the slow
+path: fast_tx->hdr_len includes the space for the IV, but on the slow
+path the IV is only inserted by the encrypt handler after dequeue.
 
-The Amlogic PWM driver may change the input clock rate when configuring a
-channel that is already enabled.
+Both kinds of frames can meet in one flow queue when a station leaves
+powersave. fast_tx is cleared while it sleeps, so its frames are queued
+by the slow path, and further data can arrive on the fast path after it
+wakes up, but before the driver has emptied the queue.
 
-This can disturb a PWM output that was configured by the bootloader and
-is still driving a consumer, such as a pwm-regulator.
+ieee80211_amsdu_prepare_head() then puts the first subframe header 8
+bytes too far (with CCMP), behind the LLC/SNAP header. The receiver
+takes the SNAP header for the DA, and the last two bytes of the real DA
+for the subframe length.
 
-Use the current input clock rate when calculating the parameters for an
-enabled channel, and avoid changing its clock rate when applying an
-enabled state. Preserve the clock-rate setup needed for the special
-inverted-disabled state.
+This was seen with rtw88 (RTL8822BE) in AP mode. A Pixel 6a acknowledges
+such frames and drops them, so their data is lost. A Pixel 10 that gets a
+large one (2296 bytes; 1504 bytes did no harm) stops receiving anything,
+including beacons, although it still acknowledges frames. It typically
+loses its connection about 50 seconds later.
 
-Signed-off-by: Junyi Zhao <junyi.zhao@amlogic.com>
-Signed-off-by: Chuan Liu <chuan.liu@amlogic.com>
+Only aggregate onto frames that were queued by the fast path.
+
+The cause was found and the patch and this description were written with
+Claude Opus 5.6, from a capture of the transmitted frames taken during a
+stall.
+
+Fixes: bb42f2d13ffc ("mac80211: Move reorder-sensitive TX handlers to after TXQ dequeue")
+Cc: stable@vger.kernel.org
+Assisted-by: LLM
+Signed-off-by: Jhong-Ken Chen <kenny.kuo.fs@gmail.com>
 ---
-The Amlogic PWM driver unconditionally calls clk_set_rate() when
-configuring a PWM channel, even if the channel is already enabled.
+Tested on 7.3.10 with an RTL8822BE AP (CCMP) and a Pixel 10, with bursts
+of small UDP packets forwarded to the phone as it wakes up, 25 seconds
+per run, and a monitor interface on the AP:
 
-This can cause unexpected changes to the PWM output waveform when Linux
-takes over a PWM channel that was configured and enabled by the
-bootloader.
+  before: 28 malformed A-MSDUs in one run, the phone stopped receiving
+  after:  none in three runs (about 17800 good A-MSDUs), and none in one
+          run with a Pixel 6a (about 8500 good A-MSDUs)
 
-A typical example is pwm-regulator with regulator-boot-on and
-regulator-always-on. During initialization, pwm-regulator may apply a
-new PWM state while the PWM is already driving the regulator output.
+Injecting a single A-MSDU with the same wrong layout also stops the Pixel
+10, while a correct one of the same size doesn't. The patch was not run on
+wireless.git itself, but the changed function is the same there. I can
+send the reproducer on request.
 
-Changing the input clock rate in this situation can cause voltage
-fluctuations. This is particularly critical when the regulator supplies
-the CPU, as it may lead to system instability or even a system crash.
+ net/mac80211/tx.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-This patch checks the hardware enable state before changing the input
-clock rate. For an already enabled PWM channel, the current input clock
-rate is used to calculate the PWM parameters, and the clock rate is left
-unchanged.
-
-The existing clock configuration behavior is retained for disabled
-channels, including the special inverted-disabled state.
----
- drivers/pwm/pwm-meson.c | 47 ++++++++++++++++++++++++++++++++++++-----------
- 1 file changed, 36 insertions(+), 11 deletions(-)
-
-diff --git a/drivers/pwm/pwm-meson.c b/drivers/pwm/pwm-meson.c
-index 20e6cd07127c..8b673caea8c1 100644
---- a/drivers/pwm/pwm-meson.c
-+++ b/drivers/pwm/pwm-meson.c
-@@ -156,6 +156,22 @@ static void meson_pwm_free(struct pwm_chip *chip, struct pwm_device *pwm)
- 	clk_disable_unprepare(channel->clk);
- }
+diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
+index 77d0325..200540f 100644
+--- a/net/mac80211/tx.c
++++ b/net/mac80211/tx.c
+@@ -3607,6 +3607,13 @@ static bool ieee80211_amsdu_aggregate(struct ieee80211_sub_if_data *sdata,
+ 	if (!head || skb_is_gso(head))
+ 		goto out;
  
-+static bool meson_pwm_is_enabled(struct pwm_chip *chip, struct pwm_device *pwm)
-+{
-+	struct meson_pwm *meson = to_meson_pwm(chip);
-+	struct meson_pwm_channel_data *channel_data;
-+	unsigned long flags;
-+	u32 value;
++	/* A frame queued by the slow path (e.g. while the station slept) has
++	 * no room for the IV yet, so fast_tx->hdr_len doesn't fit it.
++	 */
++	if (!(IEEE80211_SKB_CB(head)->control.flags &
++	      IEEE80211_TX_CTRL_FAST_XMIT))
++		goto out;
 +
-+	channel_data = &meson_pwm_per_channel_data[pwm->hwpwm];
-+
-+	spin_lock_irqsave(&meson->lock, flags);
-+	value = readl(meson->base + REG_MISC_AB);
-+	spin_unlock_irqrestore(&meson->lock, flags);
-+
-+	return value & channel_data->pwm_en_mask;
-+}
-+
- static int meson_pwm_calc(struct pwm_chip *chip, struct pwm_device *pwm,
- 			  const struct pwm_state *state)
- {
-@@ -177,14 +193,19 @@ static int meson_pwm_calc(struct pwm_chip *chip, struct pwm_device *pwm,
- 	if (state->polarity == PWM_POLARITY_INVERSED && !meson->data->has_polarity)
- 		duty = period - duty;
+ 	orig_truesize = head->truesize;
+ 	orig_len = head->len;
  
--	freq = div64_u64(NSEC_PER_SEC * 0xffffULL, period);
--	if (freq > ULONG_MAX)
--		freq = ULONG_MAX;
-+	if (meson_pwm_is_enabled(chip, pwm)) {
-+		fin_freq = clk_get_rate(channel->clk);
-+	} else {
-+		freq = div64_u64(NSEC_PER_SEC * 0xffffULL, period);
-+		if (freq > ULONG_MAX)
-+			freq = ULONG_MAX;
-+
-+		fin_freq = clk_round_rate(channel->clk, freq);
-+	}
- 
--	fin_freq = clk_round_rate(channel->clk, freq);
- 	if (fin_freq <= 0) {
- 		dev_err(pwmchip_parent(chip),
--			"invalid source clock frequency %llu\n", freq);
-+			"invalid source clock frequency %lu\n", fin_freq);
- 		return fin_freq ? fin_freq : -EINVAL;
- 	}
- 
-@@ -221,7 +242,8 @@ static int meson_pwm_calc(struct pwm_chip *chip, struct pwm_device *pwm,
- 	return 0;
- }
- 
--static void meson_pwm_enable(struct pwm_chip *chip, struct pwm_device *pwm)
-+static void meson_pwm_enable(struct pwm_chip *chip, struct pwm_device *pwm,
-+			     bool force_rate)
- {
- 	struct meson_pwm *meson = to_meson_pwm(chip);
- 	struct meson_pwm_channel *channel = &meson->channels[pwm->hwpwm];
-@@ -232,9 +254,12 @@ static void meson_pwm_enable(struct pwm_chip *chip, struct pwm_device *pwm)
- 
- 	channel_data = &meson_pwm_per_channel_data[pwm->hwpwm];
- 
--	err = clk_set_rate(channel->clk, channel->rate);
--	if (err)
--		dev_err(pwmchip_parent(chip), "setting clock rate failed\n");
-+	if (force_rate || !meson_pwm_is_enabled(chip, pwm)) {
-+		err = clk_set_rate(channel->clk, channel->rate);
-+		if (err)
-+			dev_err(pwmchip_parent(chip),
-+				"setting clock rate failed\n");
-+	}
- 
- 	spin_lock_irqsave(&meson->lock, flags);
- 
-@@ -316,7 +341,7 @@ static int meson_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
- 			channel->lo = 0;
- 			channel->constant = true;
- 
--			meson_pwm_enable(chip, pwm);
-+			meson_pwm_enable(chip, pwm, true);
- 		} else {
- 			meson_pwm_disable(chip, pwm);
- 		}
-@@ -325,7 +350,7 @@ static int meson_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
- 		if (err < 0)
- 			return err;
- 
--		meson_pwm_enable(chip, pwm);
-+		meson_pwm_enable(chip, pwm, false);
- 	}
- 
- 	return 0;
 
----
-base-commit: 706f2c822c2e65b77d2be43618f8ad38e89ae495
-change-id: 20261225-pwm_avoid_changing_clk_rate-70a1ae321061
-
-Best regards,
--- 
-Chuan Liu <chuan.liu@amlogic.com>
-
-
+base-commit: f6d1bb828be5f391126146200bc99f4b4ad0fee3
