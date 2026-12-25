@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798188120;
-	b=Nl86IdC3tW7LuCRg0ABLGaBqB4FDsxuIzqKJhpDEJ0FWW3phf3cYpKZTLq8iN4NM9gLb
-	 XQf8CcZnocjpvETqsmvOYsLDHVcFr+zgpyJB6hoR0hOkqb8JlWwvkj4CgycNKJyuAoRl4
-	 1e80WLUSGKy9TLMEE8wkXuXl0cWOLUzXQ0DskiH3oy+bJkGcSt+LhaYf2mRW9bySStY0j
-	 GgQnGl3y6cKv8vFoawy/0wAAEB7WNZPVlvaHASQK3mUwk0Bz0z/BD+FJhCOiSo6cymCY6
-	 V1bNpYf2WuymZ3ejdDHzvJ/X+PAxOB/RkAsHnYzHViZHMn1EgifBKzm7UZr57d+Kd/Q==
+	t=1798188115;
+	b=TDJVSnrcXxDkR0K8CHezW5RsMeGF2sD/1/ng+EtbAxZ6F15su+awFuhaHvI9CzAjoMdR
+	 fNSbcFVKRuqrxBHyUx6DPrw5lfr9kNGIGV0czG9nexioKcYAdrQQZBEJOjjIFtlJi5LGm
+	 sTB7U2//mfY2TSntAInJjNvGqwXkhT24ijjEJpQwWMKQBYJa5VW3tqbfW4xsI1BW3o5jn
+	 A3wIufQDWUa016tvD3PMUO0kJ+TjbvKUxO8pdnrjNsVztFCYTS/M8DInPYLA/ffdLQHEi
+	 800xJ7mnntgGgSNgVe2uBEo8QeGTbzFUAlq1R6c2U0+WXFS4DZvgDp6Bvf6WtmG7oDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798188120;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798188115;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=plnJD7UNIZO3VLVLJ7R/Bvwmu/HDW46pWtCtv2wON90=;
-	b=0qhynCY7FOv3M/50YKIp2wIDKHiWpBg3VWqLsEcNJUA0JalB/14ElFMaxSxTJanjV11H
-	 MXEwklUxBjxhc7PED5TdGhIM8s1y4l5O9Rg4OeRhr+Vy5pkcmCbNQu5mX02mrfDbFB4dr
-	 JuSkQN1+O73RYLL8oFVeKH5O86mgRp7amfWl7PhK2JCyzpZwg85+FBwtYlf8nPV+mIFcq
-	 52fcaGcNFhqZGVKlhARnJ1kwuTRNxOSgaHtxbHAQp3m97I20V5WImWYNOoMbIQ5y5JQnd
-	 STo18fBNMnb/5Yld9ujwMKRpCO5WAoonXi7hlaEqXM0eogpbLcfe+86aOFWWEY6MKcQ==
+	bh=KTMvKzMeF+R24Usf4HIV+kI034wRfAhKSzlqO1VLS2A=;
+	b=HqyKA82AsukMNqCHJlqEj1UqUfjA75aif5LC8P8YrovRQu1bXwcopTMXKl7UDI+2Qmt+
+	 EfZKcJc6jtaP6N11vaALjP6aEFu+ZUGuwbcZoKv/nmY/4y0dsOaNt5KRp8xpEyRShaHit
+	 519n6P0R7NY6O6uK4QWZq2IJakujxU1Pi0BF/MzuwjBTFy7Fgq8Rl7NcaHKcaGx6NAIxt
+	 5FoMQtNMQ5UlKm1NyhVgTbf8K4mop/bzfOGrLg8amPHHF0FDyXiBxfwktkCTyMVj8VbuY
+	 86kyvSH9PcFX7M8uFMaNtopv6vF3Sln5XDIDPaA5BWeDhVJCPCYW7wVCVelHYpuCzKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DOK3R2LW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQpRe7Ot;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E567606A336;
-	Fri, 25 Dec 2026 08:41:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 305C4606A31A;
+	Fri, 25 Dec 2026 08:41:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DOK3R2LW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A95D91F000D9;
-	Fri, 25 Dec 2026 08:41:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQpRe7Ot
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07C631F000DA;
+	Fri, 25 Dec 2026 08:41:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798188119;
-	bh=plnJD7UNIZO3VLVLJ7R/Bvwmu/HDW46pWtCtv2wON90=;
+	s=k20260515; t=1798188115;
+	bh=KTMvKzMeF+R24Usf4HIV+kI034wRfAhKSzlqO1VLS2A=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=DOK3R2LWq07uXgtTASKcGHQQIqB0+hqXbLCzcobtRyg5u7eQ3Ply875ZRu5cpMpBG
-	 mqwdTgABxw3Jy0fRgv41Hj5MM5hHtZq7cprNyEvvv5NZ3TzydxbXqDj6Jx/zPkaCPk
-	 TKugRfbmtBYiFIUs0jkBdHem+jd9v174J9oNIp0KjlZeRYyl7iwM9A2sSa2gurHMFp
-	 5MbtNYOKjGDRyt3W55EWQWtHNW8A5F8jOHS+xs3Wi348rlNlUP9h8hH2cVT9nGjhch
-	 K7IU2YfaLwbyzDhCRNFIoBUDtLYgF1+a6P5u71byG7Kt5BhGlOpcpM3GuW8/FC4h4x
-	 +hAZE6NmmFVfg==
-Subject: Re: [PATCH net v8 08/12] net: phy: smsc: wait for LAN83C183
- power-down recovery
+	b=VQpRe7OtHeRNio/iO1pOadqSXcrcai8l9/v8LqGUirwfU1t841Z+nnE6AaAyNaLwL
+	 FOrq1TBV0cBmeEkD3m4tPyqtgCzuv3B7SVmgpSW0PDzM59+jcbZea8QvlZMBrOYd5L
+	 LhZjXcjOv0X7ba2xOtkhbBIMPcDAG7/EKsnCnhsjmduyv1EA3LGQ/OxNC2KHz4xGk6
+	 FXorVy1ZaSELxwD93x7QhArRUmyanwdpaHLlXRKGBwezquMalhEZMMzocgtuheyJTY
+	 yUBtU61vlZOdaY4UQY3HtVcdP5JJkILcJSlNPvFkYNh5T/l3IW50+l55JagfHQDa1f
+	 277ol3zyM5LZA==
+Subject:
+ Re: [PATCH net v8 04/12] net: au1000: report MDIO transaction timeouts
 From: netdev-bot+sashiko@kernel.org
 To: f.fainelli@gmail.com
 Cc: netdev@vger.kernel.org, horms@kernel.org, andrew+netdev@lunn.ch,
@@ -50,11 +50,11 @@ Cc: netdev@vger.kernel.org, horms@kernel.org, andrew+netdev@lunn.ch,
  runyu.xiao@seu.edu.cn, mmyangfl@gmail.com, hvr@gnu.org,
  danny.kukawka@bisect.de, mugunthanvnm@ti.com, sebastian.hesselbarth@gmail.com,
  linux-kernel@vger.kernel.org, manuel.lauss@gmail.com
-Date: Fri, 25 Dec 2026 08:41:58 +0000
-Message-ID: <179818811824.179043.1776938990309146694@kernel.org>
-In-Reply-To: <20261222174133.2885567-9-f.fainelli@gmail.com>
-References: <20261222174133.2885567-9-f.fainelli@gmail.com>
-X-sashiko-severity: Low
+Date: Fri, 25 Dec 2026 08:41:53 +0000
+Message-ID: <179818811357.179043.17257632196572648132@kernel.org>
+In-Reply-To: <20261222174133.2885567-5-f.fainelli@gmail.com>
+References: <20261222174133.2885567-5-f.fainelli@gmail.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -67,102 +67,86 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] The only in-tree board config for the hardware this fix targets
-  is arch/mips/configs/mtx1_defconfig, and it does not meet the…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] net: au1000: sleeping MDIO poll races with MAC clock gating
+  and reset
 
 --
 
-net: phy: smsc: wait for LAN83C183 power-down recovery
-
-This adds a LAN83C183 entry to the smsc PHY driver. Its resume callback
-waits 500 ms after clearing BMCR_PDOWN, so the Au1000 MAC on MTX-1 does
-not start before the PHY recovers. The ID match also binds the LSI L80227.
-
-Link: https://pdf.dzsc.com/LAN/LAN83C183.pdf#page=44
-Link: https://datasheet.octopart.com/L80223-LSI-datasheet-11757091.pdf#page=73
-
-> diff --git a/drivers/net/phy/smsc.c b/drivers/net/phy/smsc.c
-> index 48487149c2252..c0713017e54b0 100644
-> --- a/drivers/net/phy/smsc.c
-> +++ b/drivers/net/phy/smsc.c
-
-[ ... ]
-
-> @@ -684,8 +685,33 @@ int smsc_phy_probe(struct phy_device *phydev)
->  }
->  EXPORT_SYMBOL_GPL(smsc_phy_probe);
+> diff --git a/drivers/net/ethernet/amd/au1000_eth.c b/drivers/net/ethernet/amd/au1000_eth.c
+> --- a/drivers/net/ethernet/amd/au1000_eth.c
+> +++ b/drivers/net/ethernet/amd/au1000_eth.c
+> @@ -320,6 +322,13 @@ static void au1000_mdio_write(struct net_device *dev, int phy_addr,
 >  
-> +static int lan83c183_resume(struct phy_device *phydev)
-> +{
-> +	int ret;
+>  	writel(value, mii_data_reg);
+>  	writel(mii_control, mii_control_reg);
 > +
-> +	ret = phy_modify_changed(phydev, MII_BMCR, BMCR_PDOWN, 0);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	/* The PHY needs up to 500 ms to restore operation after power-down. */
+> +	ret = readl_poll_timeout(mii_control_reg, mii_control,
+> +				 !(mii_control & MAC_MII_BUSY), 20, 20000);
 > +	if (ret)
-> +		msleep(500);
+> +		netdev_err(dev, "mdio_write completion timeout\n");
 > +
-> +	return 0;
-> +}
+> +	return ret;
+>  }
+>  
+>  static int au1000_mdiobus_read(struct mii_bus *bus, int phy_addr, int regnum)
 
-[Severity: Low]
-Should the MTX-1 defconfig be updated along with this change?
+[Severity: Medium]
+Can this sleeping poll race with the MAC being reset and clock-gated?
 
-The delay only runs when this smsc entry, not genphy, is bound at attach
-time. The commit message says:
+au1000_mdiobus_write() runs under the mii_bus mdio_lock and calls
+au1000_enable_mac(), which drops aup->lock before returning. The reset
+paths, au1000_reset_mac() and au1000_reset_mac_unlocked(), take only
+aup->lock, so nothing keeps the MAC enabled while au1000_mdio_write() is
+polling.
 
-    For a built-in au1000 MAC used during early boot, enable
-    CONFIG_SMSC_PHY=y.
+Before this patch au1000_mdio_write() never slept, so on a uniprocessor
+kernel without full preemption another task could not run in the middle
+of it. readl_poll_timeout() now sleeps in usleep_range() whenever the
+first read sees MAC_MII_BUSY, which opens this window:
 
-arch/mips/configs/mtx1_defconfig is the only in-tree config for the board
-this fix targets. It still has:
+  au1000_mdio_write()
+    writel(mii_control, mii_control_reg)
+    readl_poll_timeout()
+      usleep_range()
+                                au1000_close()
+                                  au1000_reset_mac_unlocked()
+                                    writel(0, aup->enable)
+                                    aup->mac_enabled = 0
+      readl(mii_control_reg)    <- MAC clock is gated
 
-    CONFIG_SMSC_PHY=m
+Reading a MAC register with the clock gated can hang the machine, as
+described for MTX-1 in commit 68439047d1ae.
 
-It also has no CONFIG_MIPS_AU1X00_ENET line. That symbol is tristate with
-no default, so the MAC is not built at all.
+Holding RTNL in au1000_close() does not exclude every MDIO writer. For
+example, phy_probe() calls phy_disable_interrupts() without RTNL, and
+the marvell PHY hwmon callbacks hold only the MDIO bus lock and stay
+reachable after phy_stop(). With phy_static_config, dev->phydev is NULL
+and au1000_close() skips phy_stop() altogether.
 
-Suppose a user starts from mtx1_defconfig and sets MIPS_AU1X00_ENET=y. The
-au1000 MAC probes at device initcall time, before smsc.ko can be loaded
-from the rootfs. phy_attach_direct() then falls back to genphy, so only
-genphy_resume() runs. As the commit message notes, loading smsc.ko later
-does not replace that binding. The reopen hang could then still happen.
+There is a related problem with au1000_tx_timeout(), which dev_watchdog()
+calls from timer softirq context. It resets and re-initializes the MAC
+without regard to an MDIO transaction in flight. If that clears
+MAC_MII_BUSY, readl_poll_timeout() returns 0 and the aborted write is
+reported to phylib as a success, which is what this patch is trying to
+prevent. The missing exclusion against au1000_tx_timeout() is not new,
+but the completion poll widens the window and adds the false success.
 
-arch/mips/configs/gpr_defconfig, another Alchemy config, has the same
-split:
-
-    CONFIG_MIPS_AU1X00_ENET=y
-    ...
-    CONFIG_SMSC_PHY=m
-
-It is not confirmed that the GPR board uses a LAN83C183 or L80227 PHY.
-
-Would setting CONFIG_MIPS_AU1X00_ENET=y and CONFIG_SMSC_PHY=y in
-mtx1_defconfig let a standard MTX-1 build pick up this fix?
-
-> +
->  static struct phy_driver smsc_phy_driver[] = {
->  {
-> +	/* LSI/SEEQ OUI 00:a0:7d, model 4; shared with L80227. */
-> +	.phy_id		= 0x0016f840,
-> +	.phy_id_mask	= 0xfffffff0,
-> +	.name		= "SMSC LAN83C183",
-> +
-> +	.get_features	= genphy_read_abilities,
-> +	.suspend	= genphy_suspend,
-> +	.resume		= lan83c183_resume,
-> +	.set_loopback	= genphy_loopback,
-> +}, {
-
-[ ... ]
+How do you intend to serialize MDIO accesses against MAC reset? Taking
+mdio_lock around the reset might work for au1000_close(), but it is a
+mutex and cannot be taken from au1000_tx_timeout() in softirq context.
+Would it make sense to move the timeout recovery to a work item so that
+both paths can use the same lock?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222174133.2885567-1-f.fainelli%40gmail.com
