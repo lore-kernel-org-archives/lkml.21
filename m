@@ -1,98 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.134
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798240365;
-	b=Ki+RKIbVj9wJqvoviO0DFqnjMO7zyu4ZVok1q5DicA/t+gugb8bS6hP0OVbYhkP6cZMP
-	 eaWONo8J/OnmL2H7o0pD+go7TcKBIB6bkCMHi1QEOi7CAKxohVBrUPL9er8Y2hAV3vGLG
-	 P3h71mbOe9mbyEHyX1NdSnbuuv0yYophSUSOnAmTZSOM+9zADevY5LSv6l6Z99swP9A9A
-	 xvMf6WApzTqrMIHUF1KZTZI2k2KfEQBk3vwK7/9CzUKxO7r872u2mC3ppCj/tt+NW3xaF
-	 UqBu1BO6gzXEFwmgCzPOIFBveCUxYnACjVFdNjU1wyVzkuYcuPYC5+usxgj20w4ZiDg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798240365;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=913b4U+rVMg7bP6UZ+LyQKp4iDPnLz9lVo1/axJQYdA=;
-	b=2KY/K4Vfvb23CqlRtQIIUl7vMJcFwe920PlETi77FvANKbEzakKPPPb3BwLnrMeb4bXy
-	 NIo/Ko6EcliW9EU+K1kNn6jG1c+5hotf+aN5c3WCJs25YPBwAH+JCkPV0iRCMGNlhgaN+
-	 c3WIUyDFH3Y0d/XqeO9prSq3yXj38LRhPmpozJRHLtmGuS0Zt4c1RBqZREkTqHyKHltyg
-	 mPv3OKn1WQFdq/dLW+JgDs5XIoig5nIEUkSz0LdiSCHskEJDLkKQRMOypFLKdE4X58ZuE
-	 JUVBNynY+b6PhSaw0TLb42DhwnT5i8upQNg27mooQQEg5uBP+ZPgrRhckXMaIaOj50w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Mw1K82/N";
-	arc=none smtp.remote-ip=74.125.229.134
-Received: from mail-dl2-f6.google.com (mail-dl2-f6.google.com [74.125.229.134])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798240611;
+	b=xNOxVUYIBdcexrv5HSrqu+3Fr6TJtC1I30wIbGVoFq/TMSwmTBywqK9ha+18uVgJWWXd
+	 rkNMYVi8ho4JA6txeeExIHqlcxi0BUvV4eWuhW3z0BwBcltRnEHa4ZA+EQxVNxVPr0izz
+	 gePiWOqSHHkiCH3HK7smCg5XEd1Yam42uU8z7DWsDZCLzcAFPHdPQ0hEqZPadErJhkuwy
+	 O2gpR13VfiMhjW+E01DyurMXG1R7hKE4oWbLS3UG7K8ZFITHeV/L4jIHzJteD0EXFoekn
+	 eIj3Jy/FTWUEzxAvaSY1DvUE7qUQ26y8NPgaThKBYtkinD9PzJZGNCA9wSMLA3oxcgQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798240611;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=hbtMl077DYeR+EhlxLIHY6K9Yr0kGKzG4/2+IzXU5yc=;
+	b=f6Dsf1vHzqm/1uL39HrdnPtPXi/sJd1CT5dcxVbUL3QzzQGso0Mp48yWBvssYpYeBRaW
+	 wdeRgDZUYGUAHKrTJyX2ZdKb+qqzg3TVnjBTQZmA5iL8AFw+fijBwmlGMhF8ciatEDbQk
+	 1m/3yN8L0OAxq+B/gFPP3ZvdAa4w/bIEVSwHfONLEQcHcIaPZB+cCpFaHPNh9ntHG69SG
+	 09HE1wgq+FyjfH+MBgC4Zc9eUt03NBhFNrhsRLeVXlY90GonjcSrBu5SoJca8UWZPEw9+
+	 l0xikQCm8/pjXa/9Cm8gAfQMnZZ4/x9zjHOJ0fuIZ4avezGjv5BpVgLVLTvS0PSUF0g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MdypHIXC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34B93606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 23:16:50 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MdypHIXC
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798240610;
+	b=KXHmBSvn5bm9fXL/p/otpazFaBBSZ9Mq95vfX7H7NRkH1nNd/PdxEEQYgrZe9Bqay+Db
+	 eqGJ2YPTRjekdQo2Amv5IO5e/SkbbAgPg3HCuTNd53p7wdYOaUAt8eefaXz+beZlZoPgC
+	 wJTbU9/2cPlmC8DYNin/yn7dMwDj+7JjhBHaXUvxISHWA6C1dOp4b5dKvuaTv+93EMowg
+	 W83JPVtShczi3172boxNVdWl0zt31AjuatAwD5V3OsCCghtRMpR/I5c3GCuewYsBjqyC4
+	 AeF2E/LCLnUfgtnn9Qp5rHMrRAO7wLVW/zgV7ZOyNSljKPKBe9uFtyK+V21eXS88WYw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798240610;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=hbtMl077DYeR+EhlxLIHY6K9Yr0kGKzG4/2+IzXU5yc=;
+	b=vzB2dybKKkCVm8PCkd7t7rxQtC0Omx2s6w9YckquWB0CvXKhUxmxtqdHHkqbxtqo2tRp
+	 9p8qrKcndCFW9MDbkg0xONUshKdCezryZhnRubfOKY79EHz0fjKFEtXYlqewDbiEUWXZl
+	 C4h3lGo1fJbTPkwucaNBQDwwHpB6T+LgWYSORSUS6N+WW3Hx7Kdto6CdVhnVPfJbYlKB4
+	 k+YCf4KWn5fb0+FD4/01+4oHZZvTATiVj8cAkYpWxwQodmnrKRwxuSKDeiabEa6slts6d
+	 dA/5IyAfYudwT3LAYpBHcF64qXO8xX8oXdO5vxnWuLTfhRyR50et93haiBqfuT1JlGA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53486606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 23:12:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53486606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mw1K82/N
-Received: by mail-dl2-f6.google.com with SMTP id a92af1059eb24-1397ad3d891so966602c88.0
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 15:12:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798240364; x=1798845164; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=913b4U+rVMg7bP6UZ+LyQKp4iDPnLz9lVo1/axJQYdA=;
-        b=Mw1K82/NfELmOAtOqYmbTpnCtVEcPw29vaigApYFDDxCaCKyYgHiv7T9PXfKfcuxOI
-         /MUgNRUgWZPyQdj6qwIji3Rbym4RmWHjQUG1A5QNlyUNo0tpLiAohPwgdiM8r+4GksiU
-         iAiGXYlgza8/Cctg7aCXe567beiQRt/4YJwqjjBYQDXsYr/0DSGeDV1Ev6X+rkwBFAxL
-         ram+kBq9S/RZbE0Sz2ue+WJS/Pm7Wt+OJe3Nvn8XpPINkr4m7tilyQL9F9TnQ6K+U5bH
-         Ma98fVq6ffYe/SCq2Xa30po877p5v7zzVzh1Efma8cdis+8beTOKctJsvA4f8Dpr8Ap3
-         7SkA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798240364; x=1798845164;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=913b4U+rVMg7bP6UZ+LyQKp4iDPnLz9lVo1/axJQYdA=;
-        b=O6yjfFROXcvIC+sTCgnvc4/jx0Vpdd54oHmp1Q3tTjrf6z+hC8I4x4LTm1cBRr7cyA
-         ydv925HqLn4XMs66yHp4j0Ur/doQZbiT2tsJrcimMKWbF51KrDHt/wn9O+9MYtsOrMN6
-         Hn59ILzQZhb5uL+xyrcDSYuM7F8YzXM1ZE34VIt+J8pTcf/E0qjAvi852+b0CvN0fE/W
-         /Ndn0dw08tnu7XIvy2J8appSzcgDwHD7R0vWvPpf79qmgWALZWm52nOmoXKQP0JF6vuy
-         kMMLL8jziouMSjrbYhNmYUWke8t1hom/wRj5dVc50C1xkZN/qoLl8rK9lWVWQOlvjJXh
-         giVA==
-X-Forwarded-Encrypted: i=1; AL+hErHhaXKroLhD9C6RyMOJh/IpfHm4vy9oTdFY6EEAvhm2uJtJMG3A2mDijj1uR2XXcVFwovlUtFbAgfAQgM8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHl7bT1HM/zvTfDoPiTgBXdPJyvaQgDYosVAaj9H6+lZDIT0RXg
-	NhZ45hPBS/PZo5f3F1D/3iDaGx1h9yCZPfLuf3ZhPwLq794M5HznC/Qk
-X-Gm-Gg: AZFdTZeIoUUC4kwj/2bQN1lyprJ4lZeb0OFVM2ONsABBsyUCMS2bpOn+lW8T3Lzoolz
-	i0RTvVJiNZ/A2ivKSpYfCTjjplriCDzDB02BHIlcIrtdWgupKAXFFjBLK8YLVdDnx5UiIHZMTQu
-	VLUAArRb56jiVt2cQLNa1LHsRVPmaE+AynTxffLb0PYSH8CKlT4iOU551zBUXJQ8c3//h0IHhNV
-	bEG4L1+zjQLIIpYB4gKq65S43PcagH5sYXMjyxlDjRf+8AGp0+MO5JhEBkoVWvPhXj96lCLt4IZ
-	34TopgvEMF33Ng0bdVPu2pWB0RBerIwPvPV3/Nu9/sGqh4IkikxPbufgmkcwXBy5nqO/nv4hNL+
-	hIrAhRucQDRLpUavyBh5rOiodEqQq09X/bVh/F9Nqw+PErWcW9C8/uSecyF5SRxQ7Wp/L//qBQe
-	dP2bwSamovyeqhX4b2wM28VbWNn8yGWSYaCOJIqziwOjQ5Ic0cPTCVWQHO++fmx1uxx4gAG7lya
-	hK5f+6Ak/aqnxEmFyX4XLRR50D3kvpe4Eqv9QdhZkaYHoORsaNtZg9jPxju7Jwf41cw93Mb/Tij
-	m4Dhc8oJSc2hlmS1Zk3VwO8ZhBZ/hkj4bWVziF7JnvohiuCtjNBMWGtKOeyC4UN7hrscT4O2KUc
-	85Xh7eK2F9R8lMUttzlYtcXa20ApO0cKOgrMgEaOcsW+do/80fuataoOyASSWDkcHixTnuHwgi5
-	k7F41KiqU3J8sOAp6sDqI=
-X-Received: by 2002:a05:7300:2148:b0:38d:1c2:d945 with SMTP id 5a478bee46e88-38d01c2dae6mr17215086eec.17.1798240364222;
-        Fri, 25 Dec 2026 15:12:44 -0800 (PST)
-Received: from localhost.localdomain ([76.91.113.9])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d075e9350sm28373076eec.23.2026.12.25.15.12.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 15:12:43 -0800 (PST)
-From: Hungyu Lin <dennylin0707@gmail.com>
-To: Balint Dobszay <balint.dobszay@arm.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Jens Wiklander <jenswi@kernel.org>
-Cc: Sumit Garg <sumit.garg@kernel.org>,
-	op-tee@lists.trustedfirmware.org,
-	trusted-services@lists.trustedfirmware.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	dennylin0707@gmail.com
-Subject: [PATCH] tee: tstee: reject an invoke request without parameters
-Date: Fri, 25 Dec 2026 23:12:24 +0000
-Message-ID: <20261225231224.25818-1-dennylin0707@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 413671F000DA;
+	Fri, 25 Dec 2026 23:16:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798240610;
+	bh=hbtMl077DYeR+EhlxLIHY6K9Yr0kGKzG4/2+IzXU5yc=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=MdypHIXCN86/22muHUZM+53aqYlB39nHsMrit1jThIF+o6DbJDhCb9xw9pow//0vO
+	 RbX02beR619AFMDWIFydEZ4AEn1KmP7yJZYJSllsWdQJCoCT+CVCOISJ+Kh+lSwgVM
+	 INhETdcMGzBh418aIyI+pwV3K4KQPdxh3sQD9bf9JtBhcS0V5ScI7lAwaQpZKQLENF
+	 JTHU/jqQ5tcoQVISFwVDVqvGC+8BgH1mdTnW5Nx8jaOtncosrSpx7YtviFeEAFJVUM
+	 Pq9YsnIIz+J6uwzwBf06Sk/ZfNCve9Ld3rEK/GySimPd9FjjvwByiqZjqn7sjin3gY
+	 DiOl+oZjq5h7A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C1CB957A9F;
+	Fri, 25 Dec 2026 23:16:49 +0000 (UTC)
+From: Sidharth Saha via B4 Relay <devnull+ssaha2000.gmail.com@kernel.org>
+Subject: [PATCH v3 0/3] drm/vkms: Add KUnit tests for packed RGB format
+ conversions
+Date: Fri, 25 Dec 2026 16:16:29 -0700
+Message-Id: <20261225-rgb565-test-v3-0-9415d61c3173@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,37 +84,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NQQ6CMBQFr0K6tob+QqWuvIdxUcovNBHQtjYaw
+ t0tuEATl/OSmTcRj86iJ8dsIg6j9XYcEvBdRnSnhhapbRITyEEwxgR1bV2Kkgb0gfKmMlJzLWu
+ OJBk3h8Y+19r58mGH90eKhm3srA+je62PkS3r/3hkNKdwMIXUTCkhi1PbK3vd67EnSyfC5gKwX
+ xeSa0QFAkvQwlTf7jzPb0A2Pp/3AAAA
+X-Change-ID: 20261116-rgb565-test-3d8f9c3c9b3e
+To: Louis Chauvet <louis.chauvet@bootlin.com>, 
+ Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Melissa Wen <melissa.srw@gmail.com>, Oarora Etimis <oaroraetimis@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ Sidharth Saha <ssaha2000@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798240609; l=2742;
+ i=ssaha2000@gmail.com; s=20261116; h=from:subject:message-id;
+ bh=DZyPl0QmUm/rl3/x6I6nWQKw21yoowGBX3qvMtoV2lY=;
+ b=+4evcwjzQRp8NykWyfLmIkdsNXm7W8xzp8oduZK6oQ2dRrz6l/NGMyuVQuwWWVtWuESyhHf3X
+ q9afJFJvm3zDyGuVZDLlBTT3h96S9yazSTAqrVOm6hz0sPcgm4GyraP
+X-Developer-Key: i=ssaha2000@gmail.com; a=ed25519;
+ pk=wMWW9xOklVZkO7Yh4yIXvhVVRs/3ROsqgjTt8XBGybI=
+X-Endpoint-Received: by B4 Relay for ssaha2000@gmail.com/20261116 with
+ auth_id=1541
+X-Original-From: Sidharth Saha <ssaha2000@gmail.com>
+Reply-To: ssaha2000@gmail.com
 
-tstee_invoke_func() reads the shared memory ID and the request length
-from param[0], but it never checks arg->num_params. When TEE_IOC_INVOKE
-is called with num_params set to 0, tee_ioctl_invoke() does not allocate
-the parameter array and passes NULL to the driver. If the session is
-valid, this leads to a NULL pointer dereference.
+This series adds KUnit tests for the packed RGB pixel format conversions
+touched by Matheus's series "drm/vkms: support more formats and fix
+RGB565 regression", now in drm-misc-next as 13d8b253a899..9d3951739d71.
 
-To fix this, return -EINVAL when there are no parameters.
+The RGB565 writeback rounding restored by 13d8b253a899 ("drm/vkms: make
+argb_u16_to_RGB565 round resulting values") was lost once before in a
+refactor. These tests are meant to keep it, and the new RGB332, BGR233
+and BGR565 conversions, from regressing.
 
-Fixes: c835e5a3153c ("tee: tstee: Add Trusted Services TEE driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+There is one table-driven test per converter signature: packed write,
+u8 read and __le16 read. Each row names its converter, so a new format
+only needs new rows. Expected values are computed by hand. All cases
+pass on drm-misc-next, and the suite builds and passes after each patch.
+
+An AI assistant (Claude Code) helped prepare v3: converting the v2 test
+values into the new tables, splitting and rebasing the series, fixing
+whitespace, and drafting the commit messages and this cover letter. I
+wrote the test structures and functions.
+
+Signed-off-by: Sidharth Saha <ssaha2000@gmail.com>
 ---
- drivers/tee/tstee/core.c | 3 +++
- 1 file changed, 3 insertions(+)
+Changes in v3:
+- Restructure the tests as suggested by Oarora: one table-driven test
+  per converter signature, with the converter in each row and the
+  format in the case name (e.g. "RGB565/red-only").
+- Use KUNIT_ARRAY_PARAM_DESC() instead of per-table description
+  functions.
+- Fold the five patches into three, one per signature.
+- Rebase onto current drm-misc-next.
+- Link to v2: https://patch.msgid.link/20261221-rgb565-test-v2-0-f6826e52c6f8@gmail.com
 
-diff --git a/drivers/tee/tstee/core.c b/drivers/tee/tstee/core.c
-index 79ae5d161638..1415673e7874 100644
---- a/drivers/tee/tstee/core.c
-+++ b/drivers/tee/tstee/core.c
-@@ -172,6 +172,9 @@ static int tstee_invoke_func(struct tee_context *ctx,
- 	u64 handle;
- 	u16 opcode;
- 
-+	if (!arg->num_params)
-+		return -EINVAL;
-+
- 	xa_lock(&ctxdata->sess_list);
- 	sess = xa_load(&ctxdata->sess_list, arg->session);
- 
--- 
-2.43.0
+Changes in v2:
+- Rebase onto drm-misc-next now that Matheus's series is merged, and
+  drop the dependency on it.
+- Fix the Signed-off-by address, which was a GitHub noreply address.
+- Patch 1: keep the {} terminator in vkms_format_test_cases[], so
+  patches 1-4 no longer read past the end of the array (Sashiko).
+- Patch 3: drop the duplicate argb_u16_to_RGB565() and
+  argb_u16_to_BGR565() prototypes in vkms_formats.h (Sashiko).
+- Link to v1: https://patch.msgid.link/20261116-rgb565-test-v1-0-27f49c1aa694@gmail.com
+
+---
+Sidharth Saha (3):
+      drm/vkms: Add KUnit tests for packed RGB writeback conversions
+      drm/vkms: Add KUnit tests for RGB332 and BGR233 read conversions
+      drm/vkms: Add KUnit tests for RGB565 and BGR565 read conversions
+
+ drivers/gpu/drm/vkms/tests/vkms_format_test.c | 170 ++++++++++++++++++++++++++
+ drivers/gpu/drm/vkms/vkms_formats.c           |  24 ++--
+ drivers/gpu/drm/vkms/vkms_formats.h           |   8 ++
+ 3 files changed, 194 insertions(+), 8 deletions(-)
+---
+base-commit: 5eb3613c6c87bfb44d8c5758d021aee28320622b
+change-id: 20261116-rgb565-test-3d8f9c3c9b3e
+
+Best regards,
+--  
+Sidharth Saha <ssaha2000@gmail.com>
+
 
