@@ -1,56 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798219499;
-	b=z74SiJMt3gpe2wmhfEfuyGV0X+ur1KllhpxVCbU0T+iC4fDXxZ+THqOwWPK4oRoL9e4g
-	 Bj0Xxt7NI1U+7sXkNMW/+9ZBRmf2V4q4w52RI6nx5CeH0q7u3W9o+xwXOTqoqtTuEqAwR
-	 0CBNXEwYEvpQ+M76ZEIGnLJAq6xjQjS9pKXcwEo/g5ot3JjS5lQViPF67nJOHCFL4e7Mo
-	 6OkjZH/nuDEqFbN874Mggbo41v7UjJjrP/dpYgSsbx/Tk2kgW2jbRiOLz37t88EaBSoo4
-	 qSnFZqh6PHzDR0kjPol7zrA/3GC2wgAmed28D5eHK9JUoQ4JBcEzsKVkaDdZ1RDkxJg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798219499;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6OwTuUNUVv0JECVGpKEPuFcLt/ovEdHLMx81Ox2dogY=;
-	b=5WnIwA0fY4mRgwmhgguga3zIeze5OaNme5vVQZEjB5R56OHKPVQ3SvIJxV2eKqJGZIUM
-	 hZxOyze7EoDTGQ0DGk9WG4/f7YK1EZMldGIsmigc8VVkNQbbKrueRYApmJwkWe8uYHiXC
-	 +GPla70c2bW7eUygsREYdn0/3moLXCtG3jvXc6ztu7gUnM7JD0syGtkiDNthYgg7YRciX
-	 BrcqKkdCohUhKWknCHUCTnz/ube4Gw5GsUDZ5237a/k0udsf7McVaRzxI7wsoIpzy5t7F
-	 lYyZw+yKlUiVK6kWgtIGuE6e0cKzK6lfXPEhnjSJbAsWAmbwXPY3D0xBskaGRth/VOw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eU4jZdgi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798219568;
+	b=x73JCruGgdB5IVwhz0pG+iskcdaKavsmUrqnv3/zIXgTwTcbjXwKMt3zUdenqOqi1iFM
+	 yV237TGOw1JAGWuxfx6GL9mYM4x3dvePtmZ2WO0F4qdD0GwU0Cs6t2YLvEErUB/TqphL6
+	 hwN590ISQLRUbgBvEVrOyZk+pJuDYanNgEQiZBs0gW9gglePYx1g4I5azbIOUka7cphbR
+	 FmlhDO2KCUtLRvbyFRHJJAAjsCPp4Yr+X6e8VGEZxEfROx0VpTT1SLiiGVnpFspbIDngx
+	 g+0yxziv2Af6dLhFxdyQCKlKs/eJKG8n3cFdeSD9Gmqb0aoJBeKmqWjRGO+5QJilfrA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798219568;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Message-ID:
+	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Importance:User-Agent:X-Mailer;
+	bh=EcAL34G6GVfgy1uprqaHegPYcJdo6n2sFhZDDHFmjS8=;
+	b=MFx6BCLtraCYfNMVMayUqrkWLr7KvQiDJ9UoJ0/StuxK68R4A95Ow/1PstQUFVxy73jz
+	 ITTwVVzfBgBvElHxG0NptghvB4Mv2Ay1yuPKR2oNGixeP+DrOhJPjAGCKFLjkAurmJzbv
+	 xi6idl5HPgXkYc7O9d7NyWAhmN6UIAtt7KNKvWaOfrY/tKQRY4ifi1l+PxJOtR13N/PAe
+	 Yuq8MFTqOw/M5q//afK+RKpdA+gpXUQ5HqrwPdPjeAXybywSmirHq85PraxqpwGEkG5xi
+	 sX33uKw9WiuVipnPsOE/V/osm1/DmMZ0rMYqNgp7ZHLN0xJdm1oXu2ygUeVq/v3nr9w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=lucianonery.dev;
+	spf=pass smtp.mailfrom=lucianonery.dev;
+	dkim=pass header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=Z6O8nBFb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.13
+Received: from sender-op-o13.zoho.eu (sender-op-o13.zoho.eu [136.143.169.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11C63606A31A;
-	Fri, 25 Dec 2026 17:24:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4984606A31A;
+	Fri, 25 Dec 2026 17:26:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4984606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lucianonery.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucianonery.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eU4jZdgi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7839B1F000D9;
-	Fri, 25 Dec 2026 17:24:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798219498;
-	bh=6OwTuUNUVv0JECVGpKEPuFcLt/ovEdHLMx81Ox2dogY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eU4jZdgiHPT+VxqXmC1ESaooxFwx95XrlEVrCbs6ZqKXbtxFFZniIeiBNKoERSPND
-	 H+cWzAgRwcYzSSJEF0YeHvFTiywyVkYm28z2x2Zqg5xZS95kla5JUj2noPZ9ashw3x
-	 1QD6+0CVKkmmX6KSdDUVgEyLwp/x7Pe9MYECrUSwAr52Zb0MKarhHhAVbVGfw8Y54Z
-	 UspoVqdJWdRwg+sq28Owq5ub0DNvh8N2f3fux5kTbGyiw2oPzu7hXoQhTQX1UPYZSR
-	 d6shEms6KehEvQOzcXROcUlRkM/UKDuyEVow0VHnII41+faZBtWkYMajn8crN2etNT
-	 gJ3iXMHL8u1Sg==
-From: SJ Park <sj@kernel.org>
-To: Cong Nguyen <congnt264@gmail.com>
-Cc: SJ Park <sj@kernel.org>,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC] mm/damon/sysfs: multiple contexts per kdamond, still wanted?
-Date: Fri, 25 Dec 2026 09:24:50 -0800
-Message-ID: <20261225172451.130483-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261225090511.468301-1-congnt264@gmail.com>
-References: 
+	dkim=pass (1024-bit key) header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=Z6O8nBFb
+ARC-Seal: i=1; a=rsa-sha256; t=1798219560; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=edNypOZFC4N71tXQJp+Q0BDdq9Z/VtPOz9U28jKWoh5DP+qGanWmH05nOSMs1P4pEgZ9cbGphrjeMzjEoNcsaNz7at0vRr/iiWPGuwhseaWNLFjsIilWtP85nqNtFqFno5DeN+5y7JpKBrBDWZHuwPE8THQ2rYwyPOLaoV9Ee1Q=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1798219560; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=EcAL34G6GVfgy1uprqaHegPYcJdo6n2sFhZDDHFmjS8=; 
+	b=cblRB7+tr1jtivavCx1WRTT9x8diEn1HG56S3mCGwUHPpqFaKxYOstWMP2MCiznWLWi2UCtUzmvMRik7beeHJzU4oKul+o1X2uiYj6zwB27mCeDboNsBwac/tLTIRF9qZjcTSvvmftxdAk+bLNB7YnGOIv3Zhx+hWoawELTFQFE=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=lucianonery.dev;
+	spf=pass  smtp.mailfrom=luciano@lucianonery.dev;
+	dmarc=pass header.from=<luciano@lucianonery.dev>
+DKIM-Signature: a=rsa-sha256; b=Z6O8nBFbBu5kCxl8WZfbt9nbCx178iHc6Jck4rYbF+UMX3m1HcZauVtOTNs4iZwpdxeHMtt8B6VmQf53kuSYEt5GnOQ6q8a989QQY1zzkO2jigCBC+LoJQiy2eENWXv2V8Umz4wiaNFppLB4wbbN8WhxLi2pQe2VSKa0YV4Gj0g=; c=relaxed/relaxed; s=zmail; d=lucianonery.dev; v=1; bh=EcAL34G6GVfgy1uprqaHegPYcJdo6n2sFhZDDHFmjS8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: from mail.zoho.eu by mx.zoho.eu
+	with SMTP id 1798219559612876.3631719217318; Fri, 25 Dec 2026 18:25:59 +0100 (CET)
+Date: Fri, 25 Dec 2026 18:25:59 +0100
+From: Luciano Nery <luciano@lucianonery.dev>
+To: "Svyatoslav Ryhel" <clamor95@gmail.com>
+Cc: "dmitry.torokhov" <dmitry.torokhov@gmail.com>,
+	"linusw" <linusw@kernel.org>,
+	"linux-input" <linux-input@vger.kernel.org>,
+	"linux-kernel" <linux-kernel@vger.kernel.org>,
+	"stable" <stable@vger.kernel.org>
+Message-ID: <1a2ae3cf2b0.1891401920802.8332946522608924000@lucianonery.dev>
+In-Reply-To: <CAPVz0n3u-csFs8weieONaJn6ZQEOY1dRvBuDBCePS41U_DmASw@mail.gmail.com>
+References: <20261224102310.1983759-1-luciano@lucianonery.dev> <CAPVz0n3u-csFs8weieONaJn6ZQEOY1dRvBuDBCePS41U_DmASw@mail.gmail.com>
+Subject: Re: [PATCH] Input: isa1200 - accept a missing "pwms" property
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,47 +68,18 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+Importance: Medium
+User-Agent: Zoho Mail
+X-Mailer: Zoho Mail
 
-Hi Nguyen,
+ 
+> Hilarious, this made my day. 
+>
+> This seems to be valid, your model did good. Pls apply Linus's comment
 
-On Fri, 25 Dec 2026 16:05:11 +0700 Cong Nguyen <congnt264@gmail.com> wrote:
+alright, i will be sending the v2 shortly, thanks for the review.
 
-> Hi SeongJae,
+i still have some usage left so i will be trying to get the utmost value out of it that i can possibly can.
 
-Please use the name on the latest MAINTAINERS file.
-
-> 
-> mm/damon/sysfs.c still has "TODO: support multiple contexts per kdamond"
-> and usage.rst says only one context per kdamond is supported.
-> 
-> As far as I can see in the code, every damon_ctx now has its own kdamond
-> thread (ctx->kdamond), and damon_start() starts one thread per ctx.
-> Multiple kdamond directories already allow parallel monitoring with
-> different parameters, so I am not sure what N contexts under one kdamond
-> would add over N kdamonds.
-> 
-> Is this TODO still something you want?
-
-No, not for now.  I want to do that only if we find a real use case of that.
-
-> If so, I can first refactor
-> sysfs.c to be index-based instead of hardcoding contexts_arr[0] (no ABI
-> change), and then lift the nr_contexts limit in a follow-up series with
-> selftests.
-
-If the TODO was confusing you, maybe you could update the comment to clarify
-the context: This TODO is only for a case that we find real use case of
-multiple contexts per kdamond.
-
-If you'd like to, please feel free to post such a patch.  Note that I am
-holding review [1] of all unurgent patches until the end of the holidays
-season, though.
-
-[1] https://lore.kernel.org/20261223072347.65676-1-sj@kernel.org
-
-
-Thanks,
-SJ
-
-[...]
