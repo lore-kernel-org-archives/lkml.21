@@ -1,90 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798192822;
-	b=sYKBj2GPALSwryQ2xh55V8K3emztWXaQ7sghNIOU6Tm9hdyS0F4X55BrK2mZZvD/YQXY
-	 uDcOi2F4ZscD33G3YOEPy1KuYiVCmyDuCDn7uB45U2N/SMe73VR0uzheJbizzi6KFER3I
-	 QlDf9wVP+fp4U/MnHw89llHX1MGB+iIHUEoBvQxwAJdo3KAdt80OByGWCJr45lWAOcvzm
-	 Rxf64nOBg5ddoDFwC0u52p4rx30NailImHWKv8RcBI8QXCRgrtIcfZEQQ0AbkBTxV+Ofd
-	 WlJ/y3yeSHbG/409/+MHZ9T/o+Pk322v41mpCDz5QoikWCQCpdgaFlCGLM4yY5H8VsA==
+	t=1798193377;
+	b=kseS+id01WDbuMG8MfoV2CIUPFBs8emt8QBHsFKXYKJPxY2FJIcosdXgEbU2Zosydzf2
+	 BrKaXe0XDtu1V2dIHdjgygZNE+dmPHYrx/tSePBIG4Ddp5cLd5OCfx+1VF+AJsu7tqznp
+	 TtPcF83QelZzhvn/M3+/vozSU2Sx/i75OQPOEBnHK0jH8CuHqIo1Z32kFCPyBmSmo2o9b
+	 /jTiRABAa75/x+AMr8YstQ8bLnhQdqrr3/AZrKhmf6Q32LHc5VV1Muh7heCMhv6jD4iu3
+	 LaENqF6LgrGtigVhPip1SHd0SQIiUdTbB7ZxCIYyCDFtCPrLea07v7yix6pKWRMuyZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798192822;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=h5Z8aVw04C7+EEq3bcPtRnEQ5oIRojdYQqvDU3CanZc=;
-	b=lTNO8Yup+KH1hWQO0AfI1N+a9LqTBz8LeK/9rfS1e2yg03WXflDY5s2cr+wk1UGBmNEJ
-	 01yuZjJAGGZutkRqFLBBdpvmemWQyrD2C3HMWEOoDQGvqCm26TmEn7x5HFbhwVaNQhEjt
-	 fvW+NvQdLO7PZigkAaYRqip/IbverdSMzcO5qd2TlRrW7Rt6bpxjsjJMkVpEfpThh5bkh
-	 gqts4uHkPdB5dvwvc3UHhjRMY8Kuy0GITUxb5sfHd27f/yi+4ZTm5iuBnprO1b4Cgtf2/
-	 cKrQirEFIt+4dJYr7e50ALudGWxNO4W/5VRbGDdNeGpFQkOTz4VXplDvG8Rd06FBNjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798193377;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=jhYCwTSW9Nn2Di7Ii50Mpd9aVYd5UU5ROW/7ak9/gVo=;
+	b=B8aV5mo5eYv0d8AFhRlR7Gm2j34pwsKpLuvk0nJSIseFu8oiSMEM07mc6GdcCD3cXapH
+	 dxoC9rCHMnZKdWAG11FXOwvl5kE3koPf3CTZyZrQaszF+EdlSPY0BYrIOd8uOmyuGMguv
+	 BvTIgcvPvBjcxpF5k5FvEH7WIjIyIR8mjeHcsCBYi+AqZp/MRRAptMMeZ6vrz2Fyidhnb
+	 B/3ZdpM67rCamyhQ3egSjY/PPXbmIWSuFHLgceRQAHD5FkAGLe9FiB+fIg9o6cHQLiVlY
+	 ODQPiq2MZ33V9yAjkQXxS+HlwLJXVJ6RsvkiqNnklFRQ4/BdZ24MQNYggHg7+bPqkiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Le/+cpNm";
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JGwHN7jE;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Lr6eU49N;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C73ED606A322
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 10:00:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C73ED606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFA72606A31F
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 10:09:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFA72606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Le/+cpNm
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3bb6841cc91so422259a91.3
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 02:00:21 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JGwHN7jE;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Lr6eU49N
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798193375;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=jhYCwTSW9Nn2Di7Ii50Mpd9aVYd5UU5ROW/7ak9/gVo=;
+	b=JGwHN7jE2JYMkTZbG1xxM5phV7+jxXr+3G/hvu3snpFJ3c+Kh1bquyYU33mYAtHVsG4foB
+	uyJmZ4WexYsHz08jl/O9xD5ZpyrchSnyg6l+OWj818QnRK+10mlN8zicry0VLmRdKaQb8z
+	JqQ/7g7knbjTiePAKN1ZaVyJMykAzU0=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-517-I-7EwfbBPbSQW2eUsDjnoQ-1; Fri, 25 Dec 2026 10:09:34 +0000
+X-MC-Unique: I-7EwfbBPbSQW2eUsDjnoQ-1
+X-Mimecast-MFC-AGG-ID: I-7EwfbBPbSQW2eUsDjnoQ_1798193373
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bde266c90aso13372435e9.2
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 02:09:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798192821; x=1798797621; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=h5Z8aVw04C7+EEq3bcPtRnEQ5oIRojdYQqvDU3CanZc=;
-        b=Le/+cpNmXdNjk6n60ZpW3ALgXQTLWltOKfG7YRvfDzHrMt5oUeuMYu1qGyPjwVsMPe
-         SdSsomDgNn3oYpeooy4K02Jmn7umM7X2tHdVDQb4cpX2wNaMOkD2IedSKiDejSoOL9kA
-         k/2zfxhTlJivRs+q8rlKKurp17BrExKV8b+uBKogEFje+ytkZ+1/HfoJUaHbol27pcEC
-         u6k0/kXhRYwlixrIzzzzE6fNZ8Vlefr10S1CojO7688Nvked19ge0fvzZIlsnT8B4GPu
-         XM7Azmhqf2HTd+vyHRJy8uoCEvpclBhJ1qyI7GmgRnQeXL69WBUSdFANBC4CE+Xnntbd
-         e4Mg==
+        d=redhat.com; s=google; t=1798193373; x=1798798173; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jhYCwTSW9Nn2Di7Ii50Mpd9aVYd5UU5ROW/7ak9/gVo=;
+        b=Lr6eU49NVUZGqkFb6zCIzVIalZEnhIe7d7QLBsof/GLV0tN65E8bClm1RTHBFhUZuG
+         +6hhgAEiF7Tg7hztWTKAtLB2F2PPaELpUCXPnpgD/NDSOeC9Cs2d66ZOQDbKvLs9a+l3
+         vZ1smHxB3lVyds5UjOUG+7OPn1saTQEKUTbOqDFVSY+0c5bPt4RjhdcRZo2oopHsAJTA
+         Pn/qVmK7GxM+6b7rBo/UiZevWNSoJmHQX6FJLtoiHq470tKk/eTICUuaguD6dkTMuQWk
+         MFO/H4RQayHwwRAUrKpOuWgACC156eoS2Igk9SgZendALsvgyMFJ3Bb4EaupfQF2/o5J
+         oufQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798192821; x=1798797621;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=h5Z8aVw04C7+EEq3bcPtRnEQ5oIRojdYQqvDU3CanZc=;
-        b=jwaKYvZqd8m/33TlDYV5OjImWN1qvAPSf+UoodS+SkITG40/GebmK6fPxeDSNDgKpH
-         q/OjssRjib0HWdCHKxKAWqZYkk+3l6umaDMyYEureIl6R+9d5tsLfk93R47UGI29jkWJ
-         W1Fq9AuPgvVoDzGvko9IMYiAmjxXJPjYb/tEqc9dP48wBSnAPg150KGTVitSY1lBM//H
-         jVBmk8/gb3pf4LhqMq+oiP0hhxM4GiSx+moGJw0OJlkC1K/VEDba8CRc+i0kGk/MAS9M
-         273OrD5MMcdax/4lrd554tzLejH7gbAYT5tK4c0fUAFi8s5nowVFIsadQD5eQQ1xyRQ9
-         6/5w==
-X-Forwarded-Encrypted: i=1; AL+hErFtu0uakxse1a33gwjL/Dt1MQq+0clwEVmf96pDfa+by1pjjFd3mQxMn44vmqCU8NABhFmXI6J77pSmXDs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHjbY+SHJOf3E+a844XUp7dH49QyzXiN8r2rnenrqdol0lKFhG4
-	+YEiNnPI+K5hxRL6r0KuzwktvnJUjfzJbu6m6lZTVgqZ25zoW6aKgFSmaAXY5Pen
-X-Gm-Gg: AZFdTZfPtdDZIAVPstORxFr+xDm+mxHOmyLAbnhCYwc8ESH+hzBvkdSN9CcCRvyctfV
-	pRv6CcslOksfBwsRVUMXUEYaLIJBadcCF+iiFrotGg5TVGYAwyoIQ+pJ0hm1Mo/e181Nj04naRC
-	O9tNLPKXEuLFng8lpwRrH4AKNi0f6YlT2uW6A5EQE7m5Wec6dR+NrpnH4udrSxBRztBKmsc0SUh
-	6HjMz0TUXfLT7nSpBQlwZ+kXk0KfENZAVCR3JgCSwlqVjX3O2TY+K8QbjziE1CFseIzUkWZc6HY
-	UlICxQ6v/KmeJO+p5yrR7TsFK6/l6Jv8ddrHxI527LTJUSbx/3xSSN9xaL4o/4dkJyRkWjtvidu
-	c/YImru9Y8t9Ga7w8x5rfEb0GFdTIA/g+iYoAcHCUY8PBlTunJm7ax85sYgyBxQWbuBPfYTMqdu
-	JNzzjcveubI05GyCTACib0qSTBfpFurlzNdJxekLpSU/txBu5v6wYknrp20XZ9uRsm5i6tgAf9D
-	80486XL9CJmXHBy+na12sREonbj1kAOocmIgoxlLcB5M2UJ1SuBEus457bvW470s+cXLtGupqEQ
-	V6NUJPjLA7SUljjbkuALcCGZFykGW6VrAcYXtxBkipdH06B/Aw24RBg0qDH5bVd7naWU96k=
-X-Received: by 2002:a17:90a:e7d1:b0:3bb:9fce:68ec with SMTP id 98e67ed59e1d1-3bbbaeeb40fmr16991506a91.1.1798192820919;
-        Fri, 25 Dec 2026 02:00:20 -0800 (PST)
-Received: from security.datascience.hku.hk ([175.159.181.20])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bae938e379sm15797690a91.4.2026.12.25.02.00.19
+        d=1e100.net; s=20260707; t=1798193373; x=1798798173;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jhYCwTSW9Nn2Di7Ii50Mpd9aVYd5UU5ROW/7ak9/gVo=;
+        b=XmZB9+ocksFQdJF2P4isYP1JT7Os4bQVDD9sFQqXj43/i0vhaznrUMTRAUti79FYZW
+         e7n0hXNn7HYoTe8pHwKbYpsA7s0vSu6PfURO+OeFuvsLMPGOT30t86tFsbTpYODsc4Jf
+         ElO/poHlHw70ab/PDclxiCwL4TmRhGfgpmj/BJQ3ZwshZfsBXhwWRACZU5JEzZnuGLFu
+         f/UkxKd/FmjzuleM10ukDMiveIeFqHUIbeGrsoEI5/9Yp3Pl40kYYu3NU1e+NIOpvKoT
+         JTLvrHdb9UWBsNmZavi3X+EGMBbRvxkLSOSTvDquF7voNYtEe6cXDdQKnrgeXxezRLaJ
+         pDhw==
+X-Forwarded-Encrypted: i=1; AL+hErErAPfS32MwQLfP6dboX8daMNT4tNHRU/v5W9zpE4MiU1PspX/npUashByi8jKwMdayrNA23kwN8UO+k8s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFB/B3Lrq7CWq83YHvlIwQYwTdxDi8X3SDBuJPiGPpCLNX8yc0L
+	4kNsBoXDrYG8c9rIWmv5+b9aXoHahZRYP20G7qmnyK1gwlgj+Rq51hI51t/J1YO4h3ryYdM5TIO
+	FwugiVN1BPvF4BymZ/nLrVl+3chyxvKrQIpaCxO/OcWM4y8FsFlvrKM1W3aCcv4XGVA==
+X-Gm-Gg: AZFdTZd+uvrdH+jfsb+HSToxxjmRI3bSLv3+bhvDHpyFAMvFG8HJa9cMNL3vzlQGtdV
+	1J/TZk8+4cup6HofJjvC0WQbKlfLW+v46+RLYT2FyFA/xJy8wy6DO6haqo07NZFUC80ifitVsyM
+	4FlRe8JoVs8rB0dskt9+XVBATixEi+BbOXLXMzWBE85SgZZH9/s8asXuVwyzhSewAdq05kLnXr4
+	STGL5awe33eqWRbQtq7AAhkajjelnlf+III7zVea3juN/geFlgfUZUWv5ZH5iZHZ4xSP3y89v9n
+	XX0k5lFEEksmF+PL9HUx3u/TL4+phOZ787C5A/HIZ91PGQQJgGkBizK/mDyQp5fdMer8pmiydyE
+	+yczDsN0b2m1qJdjZSJKGgZR6/xuK3ojMkWQi0WHkPJK5w76tOMHLdA==
+X-Received: by 2002:a05:600c:8b84:b0:4bd:d20f:7999 with SMTP id 5b1f17b1804b1-4bdd20f7cf6mr160186165e9.4.1798193372555;
+        Fri, 25 Dec 2026 02:09:32 -0800 (PST)
+X-Received: by 2002:a05:600c:8b84:b0:4bd:d20f:7999 with SMTP id 5b1f17b1804b1-4bdd20f7cf6mr160185715e9.4.1798193371969;
+        Fri, 25 Dec 2026 02:09:31 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:1503:5600:8d78:c0aa:572c:214a])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm538745025e9.3.2026.12.25.02.09.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 02:00:20 -0800 (PST)
-From: Junzhe Yu <junzheyu1@gmail.com>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: ntfs3@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [BUG] ntfs3: use-after-free of a file's $ATTRIBUTE_LIST cache with named data streams
-Date: Fri, 25 Dec 2026 10:00:16 +0000
-Message-ID: <20261225100007.244842674-1-junzheyu1@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        Fri, 25 Dec 2026 02:09:30 -0800 (PST)
+Date: Fri, 25 Dec 2026 05:09:28 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Mingshu Liu <17868388227@163.com>
+Cc: jasowangio@gmail.com, eperezma@redhat.com, netdev@vger.kernel.org,
+	virtualization@lists.linux.dev, xuanzhuo@linux.alibaba.com,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+	byu@xidian.edu.cn, Mingshu Liu <26031212613@stu.xidian.edu.cn>
+Subject: Re: [PATCH v2] virtio-net: ignore announce requests without
+ GUEST_ANNOUNCE
+Message-ID: <20261225050900-mutt-send-email-mst@kernel.org>
+References: <20261224154417.75606-1-17868388227@163.com>
+ <20261225031413.95196-1-17868388227@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,142 +118,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261225031413.95196-1-17868388227@163.com>
+
+On Fri, Dec 25, 2026 at 11:14:13AM +0800, Mingshu Liu wrote:
+> From: Mingshu Liu <26031212613@stu.xidian.edu.cn>
+> 
+> virtnet_config_changed_work() acts on VIRTIO_NET_S_ANNOUNCE whenever
+> VIRTIO_NET_F_STATUS is negotiated. It does not check whether
+> VIRTIO_NET_F_GUEST_ANNOUNCE was negotiated.
+> 
+> A device may use this status bit for announcement only after
+> GUEST_ANNOUNCE has been negotiated. Checking the bit unconditionally
+> means the device cannot use it for any other purpose.
+> 
+> Ignore the bit unless GUEST_ANNOUNCE was negotiated. Link status
+> handling is unchanged.
+> 
+> The issue was found while testing virtio-net feature and config
+> combinations.
+> 
+> Fixes: 586d17c5a01b ("virtio-net: send gratuitous packets when needed")
+> Cc: Bin Yu <byu@xidian.edu.cn>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Mingshu Liu <26031212613@stu.xidian.edu.cn>
+
+Acked-by: Michael S. Tsirkin <mst@redhat.com>
 
 
-Hello,
+But this needs PATCH net
 
-I am reporting memory-safety bugs in ntfs3 that show up when a file with
-named streams and an $ATTRIBUTE_LIST is written while its stream inodes are
-evicted and created. Only regular file operations on an ntfs3 mount are
-involved; the test runs as root because it uses drop_caches. I do not claim
-privilege escalation; the result we see is a KASAN report, in some runs
-followed by a panic (local DoS).
 
-Summary
-=======
-
-Two paths change the base file's attribute-list cache (ni->attr_list)
-without holding the base inode's ni_lock. The writer path does take
-ni_lock(ni), which locks ni->base, so it is not serialized against either.
-
-1. Eviction of a stream inode. A stream (ADS) inode has ni->base pointing at
-   the base file's inode, and al_destroy() follows that pointer before it
-   frees anything:
-
-     fs/ntfs3/attrlist.c
-     void al_destroy(struct ntfs_inode *ni)
-     {
-             ni = ni->base;
-             run_close(&ni->attr_list.run);
-             kvfree(ni->attr_list.le);
-             ni->attr_list.le = NULL;
-             ni->attr_list.size = 0;
-
-   ni_clear() calls al_destroy() for every inode it tears down, and
-   ntfs_evict_inode() calls ni_clear() with no ntfs3 lock. So evicting one
-   stream inode frees the cached $ATTRIBUTE_LIST of a base file that is
-   still in use and whose on-disk $ATTRIBUTE_LIST and extension records
-   still exist. From then on ni_enum_attr_ex() enumerates the base MFT
-   record only.
-
-2. Stream lookup. For a newly created stream inode ntfs_iget5_flags() calls
-   ntfs_init_ads_node() without ni_lock. With LOOKUP_CREATE a stream that
-   is not found is created with ni_insert_resident(), and when
-   attr_list.size is 0 that ends in ni_create_attr_list(), which allocates
-   and publishes a new list cache for the base file. A writer on another
-   thread walks the same cache under ni_lock: ntfs_set_size() ->
-   attr_set_size_ex() -> ni_find_attr() -> al_find_ex().
-
-The KASAN report below is the second case: the list buffer is allocated
-and freed by the lookup (task 472) and read by the writer (task 468).
-
-Affected
-========
-
-- Confirmed on Linux 7.4-rc3, commit c44104f3642d (2026-11-21), x86_64 KASAN
-  guest, CONFIG_NTFS3_FS=y, default mount options.
-- The stream support and both paths came in with be310476e886 ("fs/ntfs3:
-  Add basic support for alternative data streams", 2026-07-30).
-- Source review of torvalds/linux master as of a79543c10b20 (2026-12-24):
-  both paths are unchanged.
-- Files: fs/ntfs3/attrlist.c, fs/ntfs3/frecord.c, fs/ntfs3/inode.c
-
-Reproducer
-==========
-
-The volume needs 1 KiB MFT records (mkntfs with 512-byte sectors) so that a
-file with a dozen non-resident streams gets an $ATTRIBUTE_LIST. Then, on
-the mounted volume:
-
-- create files f0..f7, each with 12 named streams of 8 KiB; keep f0 open
-- thread A: open("f<i>:s07", O_CREAT) + unlink("f<i>:s07") in a loop
-- thread B: open() a stream, ftruncate() it to 0, pwrite() 4 KiB at 64 KiB
-  strides
-- thread C: echo 2 > /proc/sys/vm/drop_caches every 100 ms
-- thread D: re-open streams
-
-Runs of the program on 7.4-rc3 have hit four different reports, each
-within about two minutes of starting the threads: slab-use-after-free in
-al_find_ex() (below), slab-use-after-free in memcmp() from
-ntfs_test_inode(), double-free in al_destroy(), and a read with a bogus
-length in mi_pack_runs() (reported as slab-use-after-free or
-slab-out-of-bounds) that ends in an oops and a panic. I have not traced
-which interleaving produces each of them. In one run the four writer
-threads made no progress from the first seconds of the race on (357
-successful pwrite()s in 120 s against 191,151 errors from open() or
-pwrite(); the program does not record errno).
-
-The memcmp() one is a different defect. The freed 8-byte object is the
-stream name that ntfs_init_ads_node() kmemdup()s into ni->file.ads.name;
-another run shows it freed by ni_clear() from evict(), reached from
-sys_unlink, while a concurrent lookup still runs ntfs_test_inode() on
-the evicting inode from find_inode(). It does not need an
-$ATTRIBUTE_LIST and also shows on a volume with 4 KiB MFT records. I
-can report that one separately.
-
-Crash excerpt (7.4-rc3, KASAN)
-==============================
-
-BUG: KASAN: slab-use-after-free in al_find_ex+0x43c/0x4e0
-Read of size 2 at addr ff110001029fd804 by task repro/468
-CPU: 2 UID: 0 PID: 468 Comm: repro Not tainted 7.4.0-rc3 #2 PREEMPT(lazy)
-Call Trace:
- al_find_ex+0x43c/0x4e0
- ni_find_attr+0x160/0x5e0
- attr_set_size_ex+0x332/0x2c60
- ntfs_set_size+0x1d4/0x320
- ntfs_file_write_iter+0xb3f/0x1b10
- vfs_write+0x634/0xff0
- ksys_pwrite64+0xea/0x1e0
- do_syscall_64+0x116/0x630
-
-Allocated by task 472 (open with O_CREAT):
- __kmalloc_noprof+0x2df/0x790
- ni_create_attr_list+0x249/0x1300
- ni_ins_attr_ext.isra.0+0x6ad/0xa10
- ni_insert_attr.isra.0+0x2e4/0x880
- ni_insert_resident+0x147/0x490
- ntfs_iget5_flags+0xc86/0x4110
- dir_search_flags+0x49f/0x5c0
- ntfs_lookup+0x18f/0x430
- lookup_open+0x9dc/0x17a0
- path_openat+0xc6e/0x2010
- do_file_open+0x219/0x470
- do_sys_openat2+0x141/0x1b0
- __x64_sys_openat+0x131/0x1e0
-
-Freed by task 472: same path, the top frames are kfree+0x33b/0x5b0 ->
-ni_create_attr_list+0xb19/0x1300.
-
-The freed object is a 1024-byte kmalloc buffer, read at offset 4 (the size
-field of the first list entry).
-
-A self-contained C reproducer and the full logs are available on request.
-VM-only: the program triggers a guest KASAN report.
-
-I am happy to send the reproducer or test patches.
-
-Thanks,
-Junzhe Yu
-junzheyu1@gmail.com
+> ---
+> v2:
+>   - rewrite the commit log
+>   - describe the status bit handling instead of the observed
+>     feature set and status value
+> v1: https://lore.kernel.org/netdev/20261224154417.75606-1-17868388227@163.com/
+> 
+>  drivers/net/virtio_net.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+> index 5eef2c3..0e4e9f4 100644
+> --- a/drivers/net/virtio_net.c
+> +++ b/drivers/net/virtio_net.c
+> @@ -6369,7 +6369,8 @@ static void virtnet_config_changed_work(struct work_struct *work)
+>  				 struct virtio_net_config, status, &v) < 0)
+>  		return;
+>  
+> -	if (v & VIRTIO_NET_S_ANNOUNCE) {
+> +	if ((v & VIRTIO_NET_S_ANNOUNCE) &&
+> +	    virtio_has_feature(vi->vdev, VIRTIO_NET_F_GUEST_ANNOUNCE)) {
+>  		netdev_notify_peers(vi->dev);
+>  		virtnet_ack_link_announce(vi);
+>  	}
+> -- 
+> 2.34.1
