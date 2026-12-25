@@ -1,84 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798196585;
-	b=nNCnOE7nh73EM4UMHneTe0UKchsMqZupLJJWtNZnpCfhk9TYFz09VintzWqPhMj8xxOD
-	 TPbDHYq/378LeE3+c4as1O+GV+jehLWxRNKl2Gm25baKoe4ZSuI5ssa2PhgXC5Ev7WxT+
-	 Q8AQaL7wmULOe3IFd4Lj8/culXODqZrsnp8vbdN6tKlUCIAjHTSPW5NrybP39dCVbed+y
-	 NtAcc7CqJ+TOCK8d9KhrKbgr2gF6kOWI06YLKbkQrovuRfRWrNXVJTDwgD30Z+0J6ciBN
-	 +zIXjC51C51qY2ntE7yrjA7h3OjPkWBZ6Iglc5ik03HhwgwWfDlvw3pjoN+4ykKSbPw==
+	t=1798196769;
+	b=SzYcz8l79Va4RIf7exX+9KHLVrSPuJ8lRR3DIPGaCVTvXtyZGljo/dXKviJIY5NZ3ivc
+	 cat2SJ1+hY+Oz6GFpGTk/y3wtcZxEk+AnCakggAMQaMLEMswWVWCHis/kSmQd89C6CXvG
+	 Q6tee3U7kzvgIeXFS+fFvzqGcw7bIkqddW6m0dug0OJXhghB7t4MQhX0kqTL4EdLwC1C3
+	 skPk28PmKeuuaw9ReW6mB9c7QNc3Aeil/ZFfrplChsATDrxdqXntsZ45Z/1RGT14Vxj+k
+	 NkkQh1vNUBMOd92VqIFdYCUxQu5wR78go42WOHk3OfsCrdNW42mXx9ZheclXP3CxrTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798196585;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:Cc:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ypoLUISW4QdAxl2DzDbTfLWdGvJ3mEI5CU43oDdwhnw=;
-	b=Ui1ytImiHKeVG1ApGmQe3aKFF22doG37s49r5BE6EOxj5LdNfyhChG46nvbnjOe48XzJ
-	 jJYHUta54iXRCDTm7FU/SEDcedgLnQgIQpXMLVyzVZ3Z7aXVR5Mj1wROQq40ClE+1aZPJ
-	 peDlJ9bM6NfAIvuVe9aSqeAZYPODMbw0kesuq76RJDogaNCegnzzfIuhYjRYEzqsbA/eQ
-	 oxlWZmqx1ZiALDP8qPYtkl5aKfobl7CLG/JS6+MuruDeNTELM65GDqkPt/dXn7Xnwlo9C
-	 yu15sLTAqkRMtHjyQANOuW+YVPTB/haj/fC3Beenl0trrIPdoRqR9BUArYF5a/Yep/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798196769;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=xWNYPtzgEE9sfNG7nwrbsnj7RvcmvCofMaSU5l0iyac=;
+	b=i9mB5/WzGhR5cYlaVqUpXPOE5OJLbTCaouWmzcBpsbAXtKb1JckUZ6diMcOMsY7v69T+
+	 h/IJhl4Scl13EWxg7pSjOBO1ye3BcFBNfEBL3lCSP5Y+IiButgTexwHmBybf2lyZvh5bv
+	 E8U35vg2ax/ZeixabroArwwEcyCGoYuqPanqzgfoisVMb7rUi1ja3XORLMA7M+xDc+/8R
+	 nh0TE9eA47jfuaoMHjYeQJc2E1b5LNji38cGMpm8HM0rYvaHa6bVAweaid/razSxKttlS
+	 dV1lRti8V1p6+0564n3/fAzCmY+LEgebb0qRltBf6phMKUWBb424PlWnphy1iHOUBTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=exposition.systems;
-	spf=pass smtp.mailfrom=cf-bounce.exposition.systems;
-	dkim=pass header.d=exposition.systems header.i=@exposition.systems header.a=rsa-sha256 header.s=cf-bounce header.b=gAku+Axo;
-	dkim=pass header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b="N/j6Yx5k";
-	arc=none smtp.remote-ip=104.30.16.101
-Received: from bg-bab.cloudflare-smtp.net (bg-bab.cloudflare-smtp.net [104.30.16.101])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8JghCGc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5074606A320
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 11:03:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5074606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=exposition.systems
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.exposition.systems
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB305606A31A;
+	Fri, 25 Dec 2026 11:06:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=exposition.systems header.i=@exposition.systems header.a=rsa-sha256 header.s=cf-bounce header.b=gAku+Axo;
-	dkim=pass (2048-bit key) header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=N/j6Yx5k
-DKIM2-Signature: i=1; m=1; t=1798196585; d=exposition.systems; mf=PGIxYXVr
-	bXRhMjRpZHpjZ2ttZ2Y3emRnaXU3M3F5b29lZXZwbjRncnoyeWI2c2h1em1nbGFAY2YtYm91
-	bmNlLmV4cG9zaXRpb24uc3lzdGVtcz4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5v
-	cmc+; s=cf-bounce:rsa-sha256:R3XK5R77aI0NrMb8HBDOLbfuXEd8QZBuXvLp33IOt4af
-	5cnPi9SWUapgBiYqsRdgFOQTcHYebszz0Ceb80Z15RgGdVMC2UBmNE99qgQ2s0Bn9V9Mneji
-	oCwszS5Qq8IHctb1S8djs2bkx16FT0E9RQiwezh9itcPuhmQSJuYdZoTnCHc9Z+u5SkCbhZc
-	4pJ3Rx9WhcsFwy4dhV42FXv3sUo1CJS/7zbTMQoGPbTgn16hQWTGa6LDLi1rNznnhVimcYgP
-	Zi4pw9a8vfRl55hrXe1Gi/LbIc7j4j4W/H0Qhse++A2WULN5Rdb59npHMQamz+0T5ewoKf68
-	KOCGm2zGgQ==;
-Message-Instance: m=1; h=sha256:LD/wZHb5YJeElni+eEZfXAL86+3c+TXF+MEAmfeE
-	cmo=:mKCoRuno7k1fVToGyRpMVUpOLnAqbXS8yJKQzxqErJs=;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=exposition.systems; c=relaxed/relaxed;
-	h=References:In-Reply-To:Cc:To:Subject:Date:From:Feedback-ID:from:reply-to
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1798196585; x=1798801385; bh=
-	ypoLUISW4QdAxl2DzDbTfLWdGvJ3mEI5CU43oDdwhnw=; b=gAku+Axo/lAOxsiyu0S6Dzfk59B
-	ugwbOtbOrv4r6zA4JHi77l+a1zJfMgJ5xZmQ4twd7jK5ai1CxiPXXdRTHzFFXx8ePaW96+n4HqH
-	0/e4esx9JNs6v8TXazOHoRoraerOjbr0Y6zCGW3zDqvrqANXmUNKi9hm9FfEsgaTjVwMmroxseC
-	gIFC7PGg7PtKu9rJV615F80xPjdUqzNkxgduH2X52nrJZpuUBOV4JtRLOE2jVxnf0ytxVLMYC7F
-	LVspC2Plp1lvb0VrFBr4WNIczDx/Kv1JuQ3bYdn04WmiI9pynFpKGy6cBRACa8DeLaumWXis0U3
-	N+394Um0T9Me1sQ==;
-DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.net; c=relaxed/relaxed;
-	h=References:In-Reply-To:Cc:To:Subject:Date:From:Feedback-ID:from:reply-to
-	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
-	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
-	:list-owner:list-archive:otp-token:otp-token; t=1798196585; x=1798801385; bh=
-	ypoLUISW4QdAxl2DzDbTfLWdGvJ3mEI5CU43oDdwhnw=; b=N/j6Yx5kDbgokJkf7n7rcN7luvZ
-	ybJw60CXcPR7F4dzzabmXonBWLEOIT5pG7RFuHoH/+fzgWWlKbLs0EyLPri43kwM1t+tyRqyUGD
-	BleBM8UTRjJo9za7iGAML6V6dbnyHzYCZvtgK6naRrLzadYH1cwD1XQWSnGo8gIdkuuW2m3BLnB
-	+r1Ecn6z0i9FWf1tpDqcqIVAACCGFtnhpyXlOwyqNQCDoW7t184Ofua1i5GwFLEZxjM+bBAjYZC
-	EirYEVFknJZpqRUKp/M77mem3RqA3fvyCt/Jmr9+z3VgOLpbT171bqiMesK3Fp11dEgXcktHPYb
-	SK8uLc7QNsUD88w==;
-Feedback-ID: exposition.systems:5:5:Cloudflare
-From: "Scott Moeller" <disclosure@exposition.systems>
-Message-ID: <9OQo7Vr1knH1J7q3FjT5WnJ5MVtLBI25lz1x@exposition.systems>
-Date: Fri, 25 Dec 2026 11:02:56 +0000
-Subject: [PATCH v2 2/2] md/raid5-ppl: check entries_count when loading a PPL
- header
-To: song@kernel.org, yukuai@fygo.io
-Cc: magiclinan@didiglobal.com, nixiao@fygo.io, linux-raid@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <AjjwrVDW3Sfj49PDiv1mHsCSsYidu1rIwwJO@exposition.systems>
-References: <AjjwrVDW3Sfj49PDiv1mHsCSsYidu1rIwwJO@exposition.systems>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8JghCGc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 489C21F000D9;
+	Fri, 25 Dec 2026 11:06:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798196769;
+	bh=xWNYPtzgEE9sfNG7nwrbsnj7RvcmvCofMaSU5l0iyac=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=U8JghCGcB56bseNEJB9zTUB0yHFC3JYVpegGtiW+GJU9IF0DodR3LWScoc746Xpd9
+	 T3faofxQSGrARQQnM0s4ppVoYBqlfpyKXW8Wlg98J5XQUODkJ0LYi11BHqM1WZcxcs
+	 jEuskV3FkYyVZDePRFIVRoFqjQLymAE9tQF9CO8ayHva5OxbxzT4vtK2E5wQa447K7
+	 UEduJlnPs/Psl//PYFpfvvIiyu/Rq1NmwwCnlLQ6N1pyDlrAiWlySdMsZnLvA+Gxzp
+	 BRFHpp1Hv/6E9EP3NzcORBuTZ1qtlj+OCc/5rVJ20BEJQHfVejNL7wI/nfsOOZPema
+	 wFVX8gv5/CX7w==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xh37e-0000000FNyJ-3X3Y;
+	Fri, 25 Dec 2026 11:06:06 +0000
+Date: Fri, 25 Dec 2026 11:06:06 +0000
+Message-ID: <86sdzl39i9.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Jia He <justin.he@arm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	nd@arm.com,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] KVM: selftests: arm64: Test nested GICv3 ELRSR/EISR/MISR emulation
+In-Reply-To: <20261224080832.2582690-3-justin.he@arm.com>
+References: <20261224080832.2582690-1-justin.he@arm.com>
+	<20261224080832.2582690-3-justin.he@arm.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,56 +84,129 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: justin.he@arm.com, oupton@kernel.org, nd@arm.com, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-entries_count is read from disk and used as a loop limit without a check.
-A header with a valid checksum and a count above PPL_HDR_MAX_ENTRIES
-makes ppl_load_distributed() read past the header page. KASAN reports
-an invalid read, followed by an oops.
+On Thu, 24 Dec 2026 08:08:32 +0000,
+Jia He <justin.he@arm.com> wrote:
+> 
+> Test how KVM reports invalid LRs with a pending EOI. They must appear
+> in ICH_EISR_EL2 and stay out of ICH_ELRSR_EL2 without counting as
+> valid interrupts for underflow.
+> 
+> Give each LR a distinct vINTID. Configure 576 interrupts so that LR
+> bit 41 can also be tested as pINTID[9] when HW is set.
 
-md never writes such a header, so this needs crafted metadata.
+It took me 10 minutes to work out what you meant by this. This test
+only deals with at most 32 interrupt, but because you want to make use
+of the HW bit, you need to program pINTID, and the EOI bit is part of
+that field and needs to be interpreted differently.
 
-Treat it like a header with a bad checksum.
+So you effectively have two SPI ranges ([32,47], [544,559]), and
+that's rounded up to 576 because of the 32 SPI alignment requirement.
 
-Fixes: 4536bf9ba2d0 ("raid5-ppl: load and recover the log")
-Signed-off-by: Scott Moeller <disclosure@exposition.systems>
----
-Changes since v1:
-- Was patch 3/3.
-- Check before the signature is used. With external metadata, v1 kept the
-  signature of the rejected header and the array did not start (Sashiko).
+Probably worth making explicit.
 
-Tested on md-7.5 in QEMU with a crafted header on the last disk, with 1.2
-metadata and with an external metadata array set up through sysfs. Both
-oops before and start after. With external metadata and the bad header on
-the first disk, the array still does not start, because no signature is
-set for that disk. From the code, a bad checksum there does the same.
+> 
+> Signed-off-by: Jia He <justin.he@arm.com>
+> ---
+>  tools/testing/selftests/kvm/Makefile.kvm      |   1 +
+>  .../selftests/kvm/arm64/vgic_v3_nested_mi.c   | 252 ++++++++++++++++++
+>  2 files changed, 253 insertions(+)
+>  create mode 100644 tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
+> 
+> diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
+> index 283c59d7649c..194c31363cc9 100644
+> --- a/tools/testing/selftests/kvm/Makefile.kvm
+> +++ b/tools/testing/selftests/kvm/Makefile.kvm
+> @@ -198,6 +198,7 @@ TEST_GEN_PROGS_arm64 += arm64/vgic_init
+>  TEST_GEN_PROGS_arm64 += arm64/vgic_irq
+>  TEST_GEN_PROGS_arm64 += arm64/vgic_its_save
+>  TEST_GEN_PROGS_arm64 += arm64/vgic_lpi_stress
+> +TEST_GEN_PROGS_arm64 += arm64/vgic_v3_nested_mi
+>  TEST_GEN_PROGS_arm64 += arm64/vgic_v5
+>  TEST_GEN_PROGS_arm64 += arm64/vpmu_counter_access
+>  TEST_GEN_PROGS_arm64 += arm64/no-vgic
+> diff --git a/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c b/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
+> new file mode 100644
+> index 000000000000..fa1dea8018d2
+> --- /dev/null
+> +++ b/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
+> @@ -0,0 +1,252 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/* Check nested GICv3 list register and maintenance interrupt status. */
+> +#include "kvm_util.h"
+> +#include "gic.h"
+> +#include "processor.h"
+> +#include "test_util.h"
+> +#include "ucall.h"
+> +#include "vgic.h"
+> +
+> +#include <asm/sysreg.h>
+> +#include <linux/bitfield.h>
+> +#include <linux/bits.h>
+> +
+> +#define MAX_LRS		16
+> +#define HCR_IE_MASK	GENMASK_ULL(7, 1)
+> +#define VMCR_GROUPS	(ICH_VMCR_EL2_VENG0 | ICH_VMCR_EL2_VENG1)
+> +#define NR_IRQS		576	/* Include pINTIDs 544 through 559. */
+> +
+> +struct lr_case {
+> +	u8 state;
+> +	bool hw;
+> +	bool bit41;
+> +};
+> +
+> +/* Bit 41 is EOI for HW=0 and pINTID[9] for HW=1. Omit HW=1, State=11. */
+> +static const struct lr_case lr_cases[] = {
+> +	{ 0, false, false },
 
-Prepared with help from an LLM.
+Consider writing the state as 0b00, 0b01..., visually matching the
+spec.
 
- drivers/md/raid5-ppl.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+> +	{ 0, false, true  },
+> +	{ 1, false, false },
+> +	{ 1, false, true  },
+> +	{ 2, false, false },
+> +	{ 2, false, true  },
+> +	{ 3, false, false },
+> +	{ 3, false, true  },
+> +	{ 0, true,  false },
+> +	{ 0, true,  true  },
+> +	{ 1, true,  false },
+> +	{ 1, true,  true  },
+> +	{ 2, true,  false },
+> +	{ 2, true,  true  },
+> +};
+> +
+> +static u64 make_lr(unsigned int slot, const struct lr_case *c)
+> +{
+> +	u32 intid = MIN_SPI + slot;
+> +	u64 lr = FIELD_PREP(ICH_LR_STATE, c->state) | intid;
+> +
+> +	if (c->hw) {
+> +		u32 pintid = intid | (c->bit41 ? BIT(9) : 0);
+> +
+> +		lr |= ICH_LR_HW | FIELD_PREP(ICH_LR_PHYS_ID_MASK, pintid);
+> +	} else if (c->bit41) {
+> +		lr |= ICH_LR_EOI;
+> +	}
+> +
+> +	return lr;
+> +}
 
-diff --git a/drivers/md/raid5-ppl.c b/drivers/md/raid5-ppl.c
-index 83ebabd88..c507759aa 100644
---- a/drivers/md/raid5-ppl.c
-+++ b/drivers/md/raid5-ppl.c
-@@ -1109,6 +1109,15 @@ static int ppl_load_distributed(struct ppl_log *log)
- 			break;
- 		}
-=20
-+		if (le32_to_cpu(pplhdr->entries_count) > PPL_HDR_MAX_ENTRIES) {
-+			pr_debug("%s: invalid ppl entries_count: %u (offset: %llu)\n",
-+				 __func__, le32_to_cpu(pplhdr->entries_count),
-+				 (unsigned long long)pplhdr_offset);
-+			pplhdr =3D prev_pplhdr;
-+			pplhdr_offset =3D prev_pplhdr_offset;
-+			break;
-+		}
-+
- 		signature =3D le32_to_cpu(pplhdr->signature);
-=20
- 		if (mddev->external) {
+This really is over-complicated. Why can't you simply iterate over the
+two ranges independently, and simply drive the EOI bit as needed?
+Being able to reason about a test is important, and having to guess
+what this is doing doesn't strike me as a very good move.
 
+Thanks,
+
+	M.
+
+-- 
+Without deviation from the norm, progress is not possible.
