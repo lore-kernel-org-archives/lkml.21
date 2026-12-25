@@ -1,75 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.12
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798207860;
-	b=XeVwIT/Me+B1vmDfMWTwicge0AfZAzDbrQRtN7+/OrRhKCjOCsw6q9w6tOewEktlS6zw
-	 wO8eSD4rLYRTy5TEGsP2N574dwWkTm8Kl8yXeXT9oqpTUXnBDfKu5E2+HvaoSzDdkuyk4
-	 77YBpUI1F4WcwUUuMQ2AxKsE1YrNejeZ3nAq2N+G4HpQee421WVgULkyvPe6dLW4k1sZh
-	 EM1QFucsGS/eWFSXH6gJwXewkEfMYsfsN37h4N80b9O+aEkjUjazchIyCRdUxI4GFnHfY
-	 1YsyOm0lGMtP4qwL/F7hwIkfCpUeKxA+VhKaFEYVI7wim38Zl+THulBkoK2JwHu8WOg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798207860;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
-	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=hglSeF5T3aa3lahDD8NEHDNjelH0tDbeyNQzCVuSBoY=;
-	b=AvMtfj36xm65IQYVm+BSxBC70dTmodBgWuSvCjng/1sMgw4B3wsIYwFo5gT52wLnbi9x
-	 rFrUUIUR+i9g4sJrxvyHDM3koH6X0i1Ar0t9Bh1eiK1yQFj7egsgFoCtN3yfDj5EfEQH7
-	 5OddWTH7/gdVbrlT8ut86n2OGgkS9HToSUbyrnl1NzH5l1jK2qK/oGSMGkduabP+so42s
-	 3j8+xShmfbRTVFqe9l/xMdlOIHjBDxLYSsRq9gSsumchBDjGaFat1wV5e2kmqwMs0Mazr
-	 LjiG+aQroFpxf0Pv7D7icJZgKFV/D6oIxKovr/IHwUfAw+X907riW1INRSnkiqj4j8A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=Co4NkMGB;
-	arc=none smtp.remote-ip=212.227.17.12
-Received: from mout.web.de (mout.web.de [212.227.17.12])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798207934;
+	b=GzYmoFlSSj9m8Z+0GDa5a9SgrndS5basB8dblkkjJOKScsqN+o5xKm1NfEOt5MbOOBk3
+	 cTnp6LZOSrM3jRiipTIcTLogpKKVPUxrWnWTcM2CKwg+braOOBUdBLMyJ51CyVd5Z1qxI
+	 ViZi8uV7QRtSPzFALNz7H6MLdBxNGilshehiww0WhPikc+9keugJ/VEoCnTpVzrzbmSmN
+	 VmnJx4CNVOK9opFvaU6PKhJHkNzSxR3KOPrIfZMh+CMe58T/tANEN7ZzHVy/pNNBSU44g
+	 XPJzXZWEjUFHc2aTPHnd4wlGPrgM1BLXW71GN1mGN7geFjucqpiFelglTWnZ5VGDKkA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798207934;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=7n48dmcbUlJ9P0YctjkNvIoRgs30Uy2JscPEvcVvoMA=;
+	b=3cxLNcVpDKpZess2kXNq3N1a4Na15Z0K4Z35fOO/us6evXWhUCcI4sZr8q3PD2uouIu6
+	 Ja5AxOZAChhLDnOUAVRQyAENrujwWreGLKlkxpa8eSD6iNm+8lITsgvBOoZd3xkeSLQ+Z
+	 6iAIdAfLzUbHVVh5KgzpkLWf/MqR8Fv2WCno1leEoMikzea5fjnmWOQP4a4/AlSEs3wUw
+	 DjRQMLBiAC8oBXpgPY/px2hWnx412bKLGMZlYq7wcEdhV80E/b7vJ+VS57fiplmcF+cPJ
+	 jL9zOwOCqNgyc4qHrotMFCUs2243IHTq3oz+XTU7n3VV5Wz8ZlDYSlXX+NN6jt5DNNQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QOq8Ttd3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 074B3606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 14:10:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 074B3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B24CD606A31A;
+	Fri, 25 Dec 2026 14:12:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=Co4NkMGB
-DKIM2-Signature:  i=1; m=1; t=1798207857;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=web.de;
- s=s29768273:rsa-sha256:he98YFr+V5XhA70kruOVKu3yT90p
-   V2lf21HFS6G+zbnDjMSfs/otTDLrOpYPqh02q42HFH4UrwHYhlM67PHpRiCepZ33VrjXvYBUmRj
-   srMW09/bu24WjYxAqRQoydbMKNrWZGjCSCnCfwf+QMkr5HYJufHGam9GiBgbXtezt3F1NyE91F1
-   mjvS00S6f/73NKHztwNsU9hee9yocIFnmuu1dD07mk9bhaBRoEFZyQv0K9xcUvBmfhO2lTh1Q9u
-   xu7upWo+5ARtwcjcyJ/RwgO4gzvXgRbCnG0HTqNVnSTtJB/CgSNGRyvvHbdt7zJy6H6i0wmPWdh
-   8OOdarxq0NYLcg==;
-Message-Instance:  m=1;
- h=sha256:
-   oKNYYcpsqM59zodgSXqdjsrNkUlimyQpxgIC5IheFXo=:
-   B5bMERybyP0S3A+55JzWWgFgHahTkw6772NNigQet2w=,
-  sha512:
-   McoS7hQAcZu3Q3MPLTaO+AxJOlgM0W3saY9d1u3ZzByrWa+t62/ANr8qdG/3QnYFqXLP4NoH2ZKT4Y9SXN+1og==:
-   5vjNznQV/cPFU4CG493ijlH+HzqFzs3+U54YnB8wfNIMnyxnbuxK6ycJGhs5cLZ17SnLk2qPmwacGM33kbcFWw==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1798207820; x=1798812620; i=markus.elfring@web.de;
-	bh=hglSeF5T3aa3lahDD8NEHDNjelH0tDbeyNQzCVuSBoY=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
-	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 cc:content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=Co4NkMGBCr+rxMXBCAO2D/GrYQAESZqxXw/uXkXB/SHXCesvWmVT4ettcgZ33ax8
-	 RKjJYWjrw9sEkxA/oVW9t6sk2hdWGeMGpmr3jo1pThE50bNI3Dgchnh5ZV50MMk9d
-	 FnFV/5fW8rx0Q/EC6dqI7eBziCwLzls10P/du4qR7GvN/b5Kv2chvhZX7T6rEPzpC
-	 srVyL881FzHpaZ6o1ofZc1sZz6Mxm+z9oRZlvIy2rWDoJhdrNoJ0hAk395tLyO0Rc
-	 +Ojra9082QQAlUO0+uKJeO2ExyE8L1qxAyIs1pXj1ThVYP3LEqJt+I+BdPvE7LeD4
-	 /7zAvRxCin5cR8IrxA==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb105
- [213.165.67.124]) with ESMTPSA (Nemesis) id 1MAcpW-1xW3Ns0FnE-00DJeC; Fri, 25
- Dec 2026 15:10:20 +0100
-Message-ID: <473962f2-2ce4-4fc2-9487-55206e9d8edc@web.de>
-Date: Fri, 25 Dec 2026 15:10:07 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QOq8Ttd3
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798207934;
+	b=Gb3GAP4B5VWQcnGpXyEe6lr/ruOcpVFB4bYNsRvcjrHGwwz/HDdCG6uREuxDlzK6IC9J
+	 onB3prVS3s2ntnJ0kXpsolNsoNRB80XcircSER89+LrqxsJXkL/zgX/w2emxZbZDiHS5+
+	 mPViw1vnn2qS1cu8FrRgW0M3ZChDgPwRDR70+44sfyQV4txHOl+k9qG+P+UsBknLZlVoA
+	 0AolYTR9ClDyJa/08/cSyziBcvtuq+fAHOVKPmK7hS2AQg4/p6UkVwlZsNgtqm04XnYdM
+	 +3oq+cOlCAfz8Meomyo6UZH3W2XE6yHwaLY8sZ/NOUpVVahhh7wDpWHTUdg4nxhjnTA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798207934;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=7n48dmcbUlJ9P0YctjkNvIoRgs30Uy2JscPEvcVvoMA=;
+	b=wtYtisCRbqL4lWSY7Xy0rNu8KQw6zOYZvLotnjOhyBPIUZungY2aQ9Zq1UPbtPOO5Jgp
+	 QpcNrk8V+m8Njyoc2QaixeRWlkkV2D76lMAJuII+uKa34UzSKslVQOaQ8LsnMOsuHv+xc
+	 VEgCcaAo7YJj+dejr86qGwhEPSALt+EiMQvaQV+sff8jrbD2hXfWU4Yu3aIUB+9fmJ7bw
+	 DElUL0vubi0kaPfBgfhq1sU9v++PaawMe6mUGF3nLx3Bp8SLa+fmZvaxFPo/FLQBBzR74
+	 DyBFUg3ZxQQ+2V5bwo4YTupHvUco0yP7sgY+HVw1MoOgCxdg6Xwwkhw5P4TVJGX3iOQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A0AE51F000D9;
+	Fri, 25 Dec 2026 14:12:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798207934;
+	bh=7n48dmcbUlJ9P0YctjkNvIoRgs30Uy2JscPEvcVvoMA=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=QOq8Ttd3Ptf6Jm9mPNseKuovP25yL9kEG0qu5nXrOgcdqVQ33f5BdGNuPUafMjqMw
+	 YVFduWPbL1UOr7xSskVUhGntPpLNVJZBheU0xEa02bjp8Gqmy26KlrQNPrdNznJXYh
+	 yGWjhlpUKuGy/ZbJ4tYp0CM0zG5fnF6PW42hYfHioR3Fz1KS31iTpwKWJ1eHkQpbon
+	 b+I/xHpPvhtbcuzd3QOlPP/d5oTIYFp+LhEk3h060KhNbJzEOP9qwDobL2ZsfUFo0F
+	 LcMhiIpREvVBEs41/ZxpmNENWBvvKyCoQvml5CHLrQ90kf2Ovx5dukEc01arQPVs7Y
+	 GVBS853Pc4odQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 00D6E579AD;
+	Fri, 25 Dec 2026 14:12:12 +0000 (UTC)
+From: Bobek Brzeczyszczykiewicz via B4 Relay <devnull+admin.roadbobek.com@kernel.org>
+Subject: [PATCH v5 0/3] usb/phy: sunxi: Assert reset before deasserting on
+ init
+Date: Sat, 26 Dec 2026 01:13:21 +1100
+Message-Id: <20261226-usb-sunxi-reset-fix-v5-0-e1f66b70555d@roadbobek.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,151 +84,135 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Xiubo Li <xiubo.li@clyso.com>, ceph-devel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, netfs@lists.linux.dev,
- Christian Brauner <brauner@kernel.org>, David Howells <dhowells@redhat.com>,
- Paulo Alcantara <pc@manguebit.org>
-Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org
-References: <20261225-cachefiles-state-v1-6-583240f65562@clyso.com>
-Subject: Re: [PATCH 06/11] cachefiles: record on disk that the backing file
- got a hole
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <20261225-cachefiles-state-v1-6-583240f65562@clyso.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:qAY7YAcXviF7MQVqKHDPq4Sep7WmlrfcugXAb25fhFizVdR+3EY
- 6LYhoYBdweeCJuYUOEkGwJFKtXhClKHR7ICnV/AJe+FPazp7UXIf52Z3tlafP1K/7NYA+j4
- mglg6epxR6Hv3WbQZoeD9N9Lt9llJb0x1l4AJrFyTMNzU7pAw0mvi58G9vZ7iiU0HYU3fxX
- meBbRFeO3cMlYh/87zJEA==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:H5Yd4a8Ping=;ls1slqYbhx2jnbKkpRvAsZLO2YH
- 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
- pyAbLhV+22YIWrZHQtlUmaUJ
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33OwW7DIAwG4FepOI8JgyGhp73HtAMQZ2XTwgRJ1
+ KrKu5d0h1Ua2vG37O/3lRXKkQo7Hq4s0xpLTFMN+unAwslN78TjUDOTQhoA6PhSPC/LdI48U6G
+ Zj/HMB3BCCEAUzrJ6+Z2pju/q69tPLov/oDDv1L5ximVO+XKvXWHf+79hBS54kL4zJKhHgpec3
+ OCTp8/nkL7Y3rLKB0eqtiOrg6RhUM6gNdhy1KOj246qTq91QGUsjl3fcvDXkRLbDlaHRm8dKbS
+ q+/PPtm03I9pxL6QBAAA=
+X-Change-ID: 20261117-usb-sunxi-reset-fix-d1a0001440a9
+To: Bin Liu <b-liu@ti.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, Felipe Balbi <balbi@ti.com>, 
+ Hans de Goede <hansg@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Maxime Ripard <mripard@kernel.org>, 
+ Kishon Vijay Abraham I <kishon@kernel.org>, 
+ Andre Przywara <andre.przywara@arm.com>
+Cc: linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ linux-phy@lists.infradead.org, 
+ Bobek Brzeczyszczykiewicz <admin@roadbobek.com>, 
+ Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798208001; l=4142;
+ i=admin@roadbobek.com; s=20261117; h=from:subject:message-id;
+ bh=l2cX1RTAK6NTBlmE3F9T+LR112wQxC8mPP5NUzjCtII=;
+ b=Vlf2SxOqFyqRP7f9T4xsWOpQYqjVONXBRnddliTjj6Rr7zjn6NmlElkg/k/n4WlAOr/Gy0jBU
+ Tj5GGpzMdkaAqsjd6nsazFjq00S49IxwDvOgy0RVNrYGwnsyZZtTlxG
+X-Developer-Key: i=admin@roadbobek.com; a=ed25519;
+ pk=TcWSTwITMylwCZLYbw80sv2LQx1zButqiT90TFVvhas=
+X-Endpoint-Received: by B4 Relay for admin@roadbobek.com/20261117 with
+ auth_id=1548
+X-Original-From: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
+Reply-To: admin@roadbobek.com
 
-=E2=80=A6
-> +++ b/fs/cachefiles/xattr.c
-=E2=80=A6
-> @@ -264,14 +265,20 @@ void cachefiles_prepare_to_write(struct fscache_co=
-okie *cookie)
-=E2=80=A6
->  	_enter("c=3D%08x", object->cookie->debug_id);
-> =20
-> +	/* Don't let cachefiles_note_hole() replace the marker. */
-> +	nofs_flags =3D memalloc_nofs_save();
-> +	mutex_lock(&object->size_lock);
->  	if (!test_bit(CACHEFILES_OBJECT_USING_TMPFILE, &object->flags)) {
-=E2=80=A6
->  	}
-> +	mutex_unlock(&object->size_lock);
-> +	memalloc_nofs_restore(nofs_flags);
-> +}
-=E2=80=A6
+When a bootloader such as U-Boot (for example with
+CONFIG_USB_MUSB_HOST=y) initializes USB host mode and boots Linux
+without stopping USB first, both the MUSB controller and USB PHY
+reset lines are already deasserted when Linux probes them.
 
-Would you become interested to apply a macro call like =E2=80=9Cscoped_gua=
-rd(mutex, &object->size_lock)=E2=80=9D?
-https://elixir.bootlin.com/linux/v7.4/source/include/linux/mutex.h#L253
+Because reset_control_deassert() alone is a no-op on an already
+deasserted reset line, stale hardware register state persists across
+boot. On Allwinner A33, MUSB stays wedged in a_wait_bcon with
+DevCtl=0x99, Power=0xf0, and a frozen Frame counter even across
+hot-unplug and replug.
 
-Regards,
-Markus
+This series ensures both the MUSB controller and USB PHYs are reset
+cleanly regardless of prior bootloader state, and fixes a related
+PHY2 clock reference imbalance spotted during review:
+
+- Patch 1 briefly asserts glue->rst before deasserting it in
+  sunxi_musb_init().
+- Patch 2 asserts all PHY resets in sun4i_usb_phy_probe() before
+  registering the PHY provider, avoiding disrupting shared PHY2 on SoCs
+  with needs_phy2_siddq.
+- Patch 3 fixes a pre-existing phy2->clk2 reference imbalance in
+  sun4i_usb_phy_init() on SoCs with needs_phy2_siddq.
+
+Tested on an Allwinner A33 Q8 tablet (Laser MID-786).
+
+Signed-off-by: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
+---
+Changes in v5:
+- Use fsleep(10) instead of usleep_range(10, 20) in sunxi_musb_init()
+  (Greg Kroah-Hartman).
+- Link to v4: https://patch.msgid.link/20261224-usb-sunxi-reset-fix-v4-0-efb9ae349374@roadbobek.com
+
+Changes in v4:
+- Drop the unrelated devm_reset_control_get_exclusive() renames from
+  Patches 1 and 2 to keep the Fixes commits minimal (Manivannan
+  Sadhasivam).
+- Drop the unnecessary usleep_range(10, 20) from sun4i_usb_phy_probe()
+  and update the error log string to "Error asserting PHY reset"
+  (Manivannan Sadhasivam).
+- Collect Reviewed-by tag from Manivannan Sadhasivam on Patch 3.
+- Link to v3: https://patch.msgid.link/20261125-usb-sunxi-reset-fix-v3-0-855c43694f78@roadbobek.com
+
+Changes in v3:
+- Check the return value of reset_control_assert(glue->rst) in
+  sunxi_musb_init() and jump to error_clk_disable on failure
+  (Philipp Zabel).
+- Link to v2: https://patch.msgid.link/20261123-usb-sunxi-reset-fix-v2-0-4e51d3a64964@roadbobek.com
+
+Changes in v2:
+- Use devm_reset_control_get_exclusive() in both sunxi_musb_probe() and
+  sun4i_usb_phy_probe() (Philipp Zabel).
+- Move the USB PHY reset assertion from sun4i_usb_phy_init() to
+  sun4i_usb_phy_probe() so initializing PHY2 on SoCs with
+  needs_phy2_siddq does not reset an already active shared PHY2.
+- Add Fixes tags to both reset patches.
+- Add Patch 3 fixing the pre-existing phy2->clk2 clock reference
+  imbalance in sun4i_usb_phy_init().
+- Link to v1: https://patch.msgid.link/20261117-usb-sunxi-reset-fix-v1-0-c2b76e0e84e1@roadbobek.com
+
+To: Bin Liu <b-liu@ti.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Chen-Yu Tsai <wens@kernel.org>
+To: Jernej Skrabec <jernej.skrabec@gmail.com>
+To: Samuel Holland <samuel@sholland.org>
+To: Philipp Zabel <p.zabel@pengutronix.de>
+To: Felipe Balbi <balbi@ti.com>
+To: Hans de Goede <hansg@kernel.org>
+To: Vinod Koul <vkoul@kernel.org>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+To: Manivannan Sadhasivam <mani@kernel.org>
+To: Maxime Ripard <mripard@kernel.org>
+To: Kishon Vijay Abraham I <kishon@kernel.org>
+To: Andre Przywara <andre.przywara@arm.com>
+Cc: linux-usb@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-sunxi@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-phy@lists.infradead.org
+
+---
+Bobek Brzeczyszczykiewicz (3):
+      usb: musb: sunxi: Assert reset before deasserting on init
+      phy: sun4i-usb: Assert PHY resets in sun4i_usb_phy_probe()
+      phy: sun4i-usb: Fix phy2->clk2 reference imbalance in sun4i_usb_phy_init()
+
+ drivers/phy/allwinner/phy-sun4i-usb.c | 19 ++++++++++++++++++-
+ drivers/usb/musb/sunxi.c              |  5 +++++
+ 2 files changed, 23 insertions(+), 1 deletion(-)
+---
+base-commit: 666539eecdf4db623f5e3c3e55cf9f2dfad24aa4
+change-id: 20261117-usb-sunxi-reset-fix-d1a0001440a9
+
+Best regards,
+--  
+Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
+
+
