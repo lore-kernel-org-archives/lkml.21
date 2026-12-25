@@ -1,101 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798167832;
-	b=pxQgBsvTaK8Byk74poQv/iPLCpbXDdSLvHbVGZX+ZvBdmp95hmYX7GmVW/gJH1fE4pTy
-	 sTMTI+5ZbFM42wmHFP9D9eD3wV44D45t/roqRvuk+rU4XsatZ+LSrnnZSLh+Rq1Nl11e6
-	 cleK62qTFFpjCq5uB6tyHV3zM16CRzrUghbv7fhPyD0f3fe8Z4MC8KutK146oRUjCx5kU
-	 3bSDysDjp+4QJldNmMpbit2GQPCMJBW5cjQF3RuNzxwDhrh4SNjkVKUL3232nHuSJdlFE
-	 dxzEs2ZPOYWjdu6XR9sWaXXiE8E6QdX04LUXSeAQo2CqwzftuMHheY+Mtu8t0dRX/MQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798167832;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=NJUvjps3dgmhY1EP39y7P7slBs4jF788z2ZA2hufw5I=;
-	b=VH1ktLAJx4bCYuquFiiu6D0rU4HAaudEpni0YOJveSvmECLcJzwDmNylnx4VIaVh3BMp
-	 M5rJP8ZYSWZ3Vnhfl5M5/TTpmt2Hbet1xUQs9YKyc3+VkX6P2OJG2Aj4iPE45QzRGbltB
-	 0Zj/OqH78K/masO0DF9h8w8WB3yAIUH6vm8Qj+/Gzbk3+XLpOPxwXxvdByXs1/qMLL8qU
-	 zho0MpiFtZ5HYAyhIWqMjdPHWQAVj8OQ3QxIns9svTnQwbAvSFfWmxpDQ0OCv2Cxc6JC3
-	 5sDd795Mn5jQlel/cSFUslEbEGya1xiSOGDWyEwhU9AtvcbtVOpm+leuHfNNu1Pev0A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zgALhuCs;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.60
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798168027;
+	b=aoxuRWgGONVUKTXvI4Z0aAy1ij4p4urnfIP9ONb8EsJW/zINTwlzlM7s2GnELqdhx2C1
+	 LyFraDxojgtHrmndtxmiWUqV8zbsBn3sEvEm9FDFqMGXiQFjGQsOSOKKIkX4AwzrX8+/2
+	 xJQ31eadOfs2K8X8f4DfOg0VUWHfOkvvASuRjGjSx070yOLI3gxMZ9a7uRmBAHM+j7BT6
+	 Q7oqP10oM7Fj/vG3CCRGBiqDvfTaj0MCstSQtNfuT2KrA5/9MsjA3K01L9iI41diNZOAw
+	 Y4jnyFyKsxfnS7pxewYFag2QdKonE8i78ahnw5paf95YBOOmzCR2wfApMuLrXmtdGtQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798168027;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SharedMailbox-RoutingAgent-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=lyYipw507+C5C7XB3Lp0xzeAIc4B1AUEOOoDY0vVlPA=;
+	b=wP65BIAEgSbU6Ggj7lktFJq3+qJq4cA4C8QhphUC7iY5AjRjR8Ndb2DbApH8AcfmfoWa
+	 mTflR+/KsigZQzijbQPHp87X0HEg3J6JRH5CwVxBT1eJCADXGQx2GT2NM1kahvV3kwfAI
+	 uhTJoj8On5uN7vWwbOXfND9+Ux5y/ZCs9ykbphYjGLu95e+6w4Hwhfu60fjRpn18EAed7
+	 1CWITw+Cd95TsJ7pXszGFmoibyEAmb+N7sjIhtkCnk6AxOyQvhws0EW0Q4cUIvRjk0HtT
+	 bUbKFTG+RM42uS+sb66TKDpbndoUldoQH3k3AOxQp6xczCpWcc7oAikMIy8E8bRhyoA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=fwnYoGPO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.60
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013060.outbound.protection.outlook.com [52.101.72.60])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78FC5606A322
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 03:03:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78FC5606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AADB6606A31A;
+	Fri, 25 Dec 2026 03:07:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AADB6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zgALhuCs
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38ab58f2d41so7481184eec.0
-        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 19:03:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798167831; x=1798772631; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=NJUvjps3dgmhY1EP39y7P7slBs4jF788z2ZA2hufw5I=;
-        b=zgALhuCs/D887gf2vPSELvXMdjuAZ97LzRV3A8dxfCWn9BzrY0DHOVazY4vtG8260O
-         EKYEwiao/mZNSImvv/Lh16UqSmcZbHD8A/YFYZ+g3Jf8L7XVC3AOPq/GuGMhN4LLRrJ0
-         GLBsQY0r0kkIrWKCm1BIcG5KY2PwFk2CSScshz92pZR+cEsG4ch0wKb7Rxsh2uA/lbfZ
-         oD12ge9PeV32a246X/tMrRqk6pNfqxb+TwyX+3QwcDEpmZQmu4/7D/o4KPMKNMP16o2N
-         93ggMP+BMYvyHK0Mm4q4835yM/Y+zMIQTsr2FY/Ytzdp5hsOUiuglPQzdzlAMKDnAtGY
-         VlsA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798167831; x=1798772631;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NJUvjps3dgmhY1EP39y7P7slBs4jF788z2ZA2hufw5I=;
-        b=02Uf+SKx9jIxifMdOVxgaL3+0kjlKFpIYgivJjVmWfmYuuXfw29s10FulU/D7mvU4p
-         yTmy3/exMfHFruQ+Td0pAPR1POc/gz4NOxakTi8+lbQI7s7hZUSoku8CO2HL76Ts+ZEz
-         iYf3pHJ315WX5LASY4AstmE9xuJFTiAMTOKz5MJD8a8ogbMsDSX9pQbVL/eClMVg2Hq9
-         lhRHjMpMwfZ1C5UQNGfjlRQxbDnvhz4QW1le4r9IkjSuUJkKja5HI+r43dIMLXjEHE/D
-         XKsoaIejIjy7Mrzr0XbUDunbJsaXgXnWheHGZGXfxfTc3zrgK8GWYH1nkd54Mn+EaN6q
-         HKtw==
-X-Forwarded-Encrypted: i=1; AL+hErHISJTo/3q6/wzuyCbJBDWLmjM+5H/oObQVg0BpB5C05BO3CWvWfPYFdlN9Tng1AWYbENVy9BChbP9Uw9M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEXQOPnPkwYMtXC/qKgUTbkFAAUrIIQHSN6H1Y3xRr/WpOearNt
-	3w23l12SZxiVOV4sKpUKIqUERWnPEbkyeQ2LUmblmFwSpvhxF5SRlqA3
-X-Gm-Gg: AZFdTZdj0gN2DhpRChjxkgUvjnTgBI1Hj+KOgOrt4kkmzAvNfdX8bHf2iA7u7Kty9nQ
-	PDOBXjwzlZ5j6HgybOWLzYi7RjXE/qZ0hLU5bR3OhGj2kLSjOGww38qYOne4Mh/aO2zDeMfjyUR
-	BusUWHAw6MKtsMIa7YSJrIcSkqVI5lxIFNWZTdRxsYy2j8jh7fPCe0cm3prT5SRCG4JB8lXAH47
-	TuTtMM94rlYiQMQxUmCJMlDSB3fzy6zQw6dccYA8HKQaCgInLhQ3ZvIcIJ+7B6Sm1S7f1Shu4zF
-	a9OWsUGi10xQonlohMDV1IhbYkZooNwEqQP90shrA/XCY9Seo4PUw0xceovzf3gDC7VrdjZaj/0
-	OFffaY0ZYt2rlGsw+JnAXrf/PKbah3ST2SS9HOQu5/OvEli7cxcb28W1UbEIGYUEczkG6mztyJE
-	CKu5vJyaR8laY740UNWpiR14WuXkNpm4DgUhtQTPs0RflBHpXvqkDtsjHrtq1MVggxvviWi0oRM
-	3NPwBlqB4osT48r/4POok0s321TLpxm3obGMpGuFnJmwPSBSV2a73PXeUnozZeFf+wkG+QG6egI
-	u1lIoPZBqAJywAr3LaU/x/Q8WxFZhRqabKsghnMwnkdUfsszvs90dt1CBBH1EYUPA6Oqf4XxOrE
-	2cbdiz90sej8nQtY=
-X-Received: by 2002:a05:7300:6ca8:b0:38a:7c33:acb0 with SMTP id 5a478bee46e88-38b27895efamr13393801eec.6.1798167831497;
-        Thu, 24 Dec 2026 19:03:51 -0800 (PST)
-Received: from google.com ([2a00:79e0:2ebe:8:1c59:69ec:849c:eba])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm10085591eec.27.2026.12.24.19.03.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 19:03:51 -0800 (PST)
-Date: Thu, 24 Dec 2026 19:03:48 -0800
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: emcp@enser.io
-Cc: Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	"Jason A. Donenfeld" <Jason@zx2c4.com>, Matthias Schiffer <matthias.schiffer@ew.tq-group.com>, 
-	Vincent Huang <vincent.huang@tw.synaptics.com>, Abel Vesa <abelvesa@kernel.org>, 
-	Casey Connolly <casey.connolly@linaro.org>, Loic Poulain <loic.poulain@oss.qualcomm.com>, 
-	Roman Vivchar <rva333@protonmail.com>, linux-input@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/3] Input: synaptics-rmi4 - keep supplies on in
- suspend if wakeup is enabled
-Message-ID: <ay3dDc5u_gYPtwvZ@google.com>
-References: <20261224-b4-rmi4-wakeup-v2-0-a8e05f66d2ff@enser.io>
- <20261224-b4-rmi4-wakeup-v2-2-a8e05f66d2ff@enser.io>
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=fwnYoGPO
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=le0AE1BgtepTLCKJFFCiqZqSH89DH7/Wth0R/NYKSODvaoJaUGcuSaR4/HDuapt+wLWDtxckrnnUw68cDRSCJ/ayocUboTRhV0xKBEjq9HJ+9Tr2OdC67xX5NiurenL6bRXjz5aPY7HG+4NW0cNDF1EFyDjPZdUSGksbQzHQxxBJQPzPjWeM+UVTOCZpV9pX5+mlccBgt6PuVVbJtFsOTQCE4EyF0TSdNo1f9BhYbN1MPdbWWl66m4tyAK7pwuHDfMryO+HCKPBuDYvGnsAOwjDOR0Y6ZPl9MY6P9xJkZe7Q7NMsFmiSJ92Ts+AKJyM8hqQWINfdz5K0HKp1lb/mWg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=lyYipw507+C5C7XB3Lp0xzeAIc4B1AUEOOoDY0vVlPA=;
+ b=YNCfdQpKt6CEZiAyx0bTJfyCig2by3HIpw2VB20KrKARZVQP5S4KwzFmeqR0AWHyaruna2A9HJ+b4ITdVaaD38aaFx6Q3qcLKRC2ZFKqglez3EbjblE/QsruCJc6FcRMJQ0bZsUf5WT+e/uPbyfUhMcrl3VZd0ZOrvy15edqkNhPVED17CJ+8HmVZO1gibLBidhYHdtYDBo30vCYHTxwvnVnbyQs1c6U2mA1zkkrOG365aErA3ctF/oMHgN2Hm0OiNfQ2QfuD+YgYJlL+8aD4jGb6gTo6KzX2S1cYxGHZTXvVpgLtsdDFeXl3OCnAh81OdbPoZSciiBhhEchGdHXnA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=lyYipw507+C5C7XB3Lp0xzeAIc4B1AUEOOoDY0vVlPA=;
+ b=fwnYoGPOsaN0QJoWNrcgnVXWb6BiBAb+pke9CDtu8lkxwsb2H5PZXyIr+kRyTjvHTB0MHXKBYJ1Y9tYHsCas6jy+/PwykdED3CbZNDtiYOoZLpoV/AJaXDkOU3BXcl4Dy3coHXg9b7Fg+iYQ5o61m5czmx1yG621gSA8OayJV7GzgZNXtTjZu3tEhPdkCOQM+oWTPwCKmHYMYvWk+ICdEPKelyr734L/O9IIFzEUBj+j6B07vJrx3rirBPDn1vcKgzYVTlUAtPq+I9QLM5UCuD9tmqRJ+UMZaIMWVW5ta14SjO97AYir0f48I3GprwDwtS5cCYanyNtY7InkWjotoQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from AM0PR04MB6802.eurprd04.prod.outlook.com (2603:10a6:208:184::17)
+ by MRWPR04MB12093.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 25 Dec
+ 2026 03:07:00 +0000
+Received: from AM0PR04MB6802.eurprd04.prod.outlook.com
+ ([fe80::dc36:17b6:e5b1:fa51]) by AM0PR04MB6802.eurprd04.prod.outlook.com
+ ([fe80::dc36:17b6:e5b1:fa51%4]) with mapi id 15.21.0755.011; Fri, 25 Dec 2026
+ 03:07:00 +0000
+Message-ID: <50f6cbd6-25e0-48d0-af3d-884a487b3e79@oss.nxp.com>
+Date: Fri, 25 Dec 2026 11:06:50 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7] i2c: imx: honour I2C_M_IGNORE_NAK
+To: Haobin Jiang <lemonoutput@foxmail.com>, Andi Shyti
+ <andi.shyti@kernel.org>, Oleksij Rempel <o.rempel@pengutronix.de>,
+ linux-i2c@vger.kernel.org
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+ Fabio Estevam <festevam@gmail.com>, Vincent Jardin <vjardin@free.fr>,
+ dillon.minfei@gmail.com, imx@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <tencent_F0EFC5F395D25F28650064F4175F534BD608@qq.com>
+Content-Language: en-US
+From: Carlos Song <carlos.song@oss.nxp.com>
+In-Reply-To: <tencent_F0EFC5F395D25F28650064F4175F534BD608@qq.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: SI2P153CA0005.APCP153.PROD.OUTLOOK.COM
+ (2603:1096:4:140::11) To AM0PR04MB6802.eurprd04.prod.outlook.com
+ (2603:10a6:208:184::17)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,42 +103,266 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261224-b4-rmi4-wakeup-v2-2-a8e05f66d2ff@enser.io>
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-TrafficTypeDiagnostic: AM0PR04MB6802:EE_|MRWPR04MB12093:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 52794c17-4acf-48ef-8ba8-7dc5831aeea8
+request-id: ea2fb0f2-8a55-4304-cbe1-08df623424b6
+X-MS-Office365-Filtering-Correlation-Id: ea2fb0f2-8a55-4304-cbe1-08df623424b6
+X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|7416014|1800799024|19092799006|376014|261223233116899003|18002099003|22082099003|10067099003|261021123027099003|261021130227099003|261022105027099003|261022113327099003|261021121427099003|261022075727099003|261009221227099003|261009223027099003|261022115727099003|261102123227099003|261026140227099003|261026121527099003|261028144727099003|6133799003|56012099006|11063799006|3023799007|41080700001;
+X-Microsoft-Antispam-Message-Info:
+	HEuVmRQT0Eo8oOC2FJlzZi+rkM4UUEGCkKY0KQRTd18/OoP/hrUDX2Co8ZK8SfvmNzmyMhdpyceUczEdxfHTtxauIodtC3+QGV3S7QnBz70gXoyObih/pNzbnEgRF6D7YqLnGgcuETdhDBhHMP/+bQUWSdBMKZTNM83O/42Vr+HaTMSUzozgdO4fOZFFHyGPD9v86i6hhAJx9u6qtyGfU94KNFjOL2uQbvVLaaaCB9RjVSxAnMxDOo+ob0X320Awr9kBu+1M98dAsWG5xuUXDVtuRA047FV9UTZ10+xvFyNCp9CR/BF+w9h9CmFuY+LRnoVI+IE1f0GxS5h6g3xBDKMb0rm2MJfRaBHCAGmw7c5alRXGwSWyqjGjLqVgdbycE4eIVx1lgp0O7+lugxwK1WjSdG16mkZ3T7zGuXOkNFRwFan/woTCikMxNvtO8aVsw3AO13TUP27zONhoK87yknQ4RG4wKZjZZ21lpgQcWTSmMuopPO9A9zpRMWBm8ZmbPgnyVm9JDn2FNWz1MsoKmMLOrphULMeb3+5kwE0LY6zHP/TRK0SMIzY+ZPKf2/tXEAMg5+7X5378k2qzT8HuT9Qu6RrTni1WrJItQEZplOJDjJ2/Q5QNtP+gZ08UK6pHYefDNh4bo/ULVKLmPlMt+QYP1j5hWEJ0WlbXiHpDe94=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(7416014)(1800799024)(19092799006)(376014)(261223233116899003)(18002099003)(22082099003)(10067099003)(261021123027099003)(261021130227099003)(261022105027099003)(261022113327099003)(261021121427099003)(261022075727099003)(261009221227099003)(261009223027099003)(261022115727099003)(261102123227099003)(261026140227099003)(261026121527099003)(261028144727099003)(6133799003)(56012099006)(11063799006)(3023799007)(41080700001);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Rjg3Z0RkbHFEYWczSHhTZHJGY1k0R1A1TGluSGFoL0RRR3FWZmtQZ1pyU0FE?=
+ =?utf-8?B?eFMyK2V4bFgvVStkY0FsbXN5QU0zSXFKSUNTS2g5VC9aUi80elc3SWpFb0xz?=
+ =?utf-8?B?QVVIRkxXQlA5VmlYek5zSklWMnNaUnl2VTdYOGE2bjVTbFo4ek9GdklDd2g5?=
+ =?utf-8?B?eDhWVzc4cDRGM0c3bVMvVk00RjNZSHY0OTlJekxscWpyQ2JlK0FVSU9KMU55?=
+ =?utf-8?B?RU96eVBza3U4QnJ1VHR0ZS8zODl5bGJVbU4vRVNRbFNPcm5UUVBOK0M1S0p2?=
+ =?utf-8?B?eEI3SEt2eUJXWjVxQWxzbmlSbmxlaVNrbHVDQmQweXY4SlF4aUdNYzhNMTV0?=
+ =?utf-8?B?NElVMkQxWGJJcHBtUjJjYkpWS3l5L2ZIWVVZNXordnF2M2NyYjRPb0hlUHJV?=
+ =?utf-8?B?T1ZjN0hQRFNSU2xMRUJha3FrWWpmOEVWWmsvcm51Ym1jVWhBUWUzQ1BVUjhj?=
+ =?utf-8?B?eUVSOXNJQTBOSXVxdjg5ZjBYY1ZJbUpXcHNPQ2k3NGppNTB2dmh1Mkd6b2Iw?=
+ =?utf-8?B?WXZVcCt2ZGJBSitlYXRaMXU0Q1pqS3djOC83ZVo0Rm90MDJHM3kxSkV0Ylpi?=
+ =?utf-8?B?S2lEcm1tTlJ3MFBqNTduYm0zcDBwNjNIM3kvREtGUUtUQjFybWo1Z3Qwc2pY?=
+ =?utf-8?B?cjByTnRzQ1FtSEtZbFRUeHFWb2paKzBoUGlXdzczd0NsdEF2c0paNGJycEky?=
+ =?utf-8?B?QWFkeXYxczVTejJrVHdDMTI4TGRxQnBzekRaQVpRNjB4OEJ3bGlpL3psdTYr?=
+ =?utf-8?B?UzBlUDdFaDZsdGRmSEtndVc4QUlBVXh5N0dxd2t3TnFsRTNUWVpORmQySXQx?=
+ =?utf-8?B?S3FPSUd0WDFVNklQN0RzdXFrRTFDNmxMS0l6SW50cllBdElUSGI1WFZmRy9T?=
+ =?utf-8?B?a0tLNndWbnVMenpWcjBUcitRTW5YVHhGbnpnaVhFV0hwU1VvbFJJS2lLeExX?=
+ =?utf-8?B?aTltK1BQVS9YTFRETUpGcjZ4QWpUKzZhYitZRWFaT1FaTUFQdWxlbVEvMzJx?=
+ =?utf-8?B?ZTUvUWpRWENFNGgyYlNNd3YvU0k0R3pnelllck94QjFBS3dxQ29aS1BnNE03?=
+ =?utf-8?B?eUZOK3lhRFFPWWV5aCt1N1djNEw2SnFXTHVTYU41WXdubFFudzFNOWhVV3VS?=
+ =?utf-8?B?NUZka0RmWDFPMnpmN29rZ3VuUHhZTG9sckRPUlJBM051c2JyUUJ6RWhEZ3Nk?=
+ =?utf-8?B?V3Z2cURmbTAySkdrdmJwaG12NTNNL0RYUEQ5Y1dIRUp6emt3SHpXQzhVcHJI?=
+ =?utf-8?B?YTRkTGgwSnZ6RHh0dmFrNHFYdU1ycU9BL2dzVlVuWSt2Qkt4YklKb2JFQnhE?=
+ =?utf-8?B?U3k5YXpnUmZKWHlIM2htQWpYYzVjdVdSVGJzbVZSZVlUcEtUVXZDVDFzOG1y?=
+ =?utf-8?B?dWkycHh3Z2dYTlMvWEl6Wkd5MzBSSDVwcXl5RFhtcFBnQVV3MCt1NWpVQmpk?=
+ =?utf-8?B?YjlzWkFYOEhRU1g1RnJya3FESkM1Zk9xNndZa2lNMzdUT2NkZHBrZDRSV3Bw?=
+ =?utf-8?B?YWp1MXRzTCtiR3FBSlBCdnhYcUtEWUNsaDJYMnlpUXlQRWhIN1NZb091d0dm?=
+ =?utf-8?B?aXFwTkNBT1NXTmVVUHYzLzZEWmVFSENVV0xrcXdwTDdJL2xTN2NQREdzbVRF?=
+ =?utf-8?B?SWVyUFZaY1BwdWt3RDdPdy9xdXZZK1B3ajFzQjh2TWhKeVBqWXQwUG5tbzVp?=
+ =?utf-8?B?MUdkZzF3REVQNE50Sk5KaDlNVm5JMmhubGRVclpTL0V6WTdST29PUWJWenh1?=
+ =?utf-8?B?eDRPTHQrZTZIOFZYVHRjc0Fyb0E2cVcrcmNOK3VKc0dRaHlHL3h4U0pQNUx2?=
+ =?utf-8?B?ZlNhaC9MS0N1STFsVXRaL3krVTZtUlpZd0JYcUExSnRwMnlEZ2FUazVIZi81?=
+ =?utf-8?B?OGIwcnowZ1NhN2NGQUdwcjJaZmFWb0JsdTRaWlRLR1BYSjI1eUNpL1cxL1Nk?=
+ =?utf-8?B?RFpMZ0dpd3JpbUxENnlsdFVGVkxUYWZFY0VFQWRXN2wyYnZMMkRZbzA4V3k4?=
+ =?utf-8?B?MVlJWEd3eVVCVTJROGZPTCthSkd0ejVTVWhya00xSWVkbjJWR1lST2lUQjNT?=
+ =?utf-8?B?WElyOGlmb2Fubzg0WTRYL0dzeDdicHJLUW5PUGRqaEk5YTVQUTFVZ3JnWEJ1?=
+ =?utf-8?B?d0xUWWVVajBkMkI4Z3JWNlk2VXVZVFN6d0VZdTdkaFV1clVoM0ZNZGp3TWxs?=
+ =?utf-8?B?dVZ0RFViZDJiY2Q5OWNZMFA2cmZOM014TTZNcWtLZ1plSGIxN3RCNkZudDd1?=
+ =?utf-8?B?b2xEbWJud29tOXVSem9IUUdhTHVRaDBuZWpuOTJNNUhSMFRpWUZrMlp5ZThG?=
+ =?utf-8?B?M0ZnZ0orNFZKWVpVa1ZtMFd1anVEV2luaURLampQTnJsTEYrUFpBZz09?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ea2fb0f2-8a55-4304-cbe1-08df623424b6
+X-MS-Exchange-CrossTenant-AuthSource: AM0PR04MB6802.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 25 Dec 2026 03:07:00.7478
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: vwxjrNSRRzd0F+y2foGQxWlbuV+c9WY9USUTtV3czSRAhoH6lxgGpYOX/4K/08BL/+Cypza0JUtN/9zfXMP4Yw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MRWPR04MB12093
 
-On Thu, Dec 24, 2026 at 03:22:24AM +0000, Erik Peterson via B4 Relay wrote:
-> From: Erik Peterson <emcp@enser.io>
-> 
-> rmi_i2c_suspend() arms the attention interrupt for wakeup through
-> rmi_driver_suspend(..., true), and F01 selects its wakeup sleep mode,
-> but the function then disables the vdd and vio supplies. An unpowered
-> controller cannot report a touch, so the wakeup it has just armed can
-> never come from the user.
-> 
-> On a OnePlus 6T (S3706B, falling-edge attention GPIO, vio from a
-> GPIO-controlled fixed regulator) with the touchscreen marked as a
-> wakeup source, cutting the supplies also raised one attention
-> interrupt, and every s2idle ended after 3 to 4 seconds with nobody
-> touching the phone.
-> 
-> Keep the supplies on in system suspend when the device may wake the
-> system, as edt-ft5x06 does, and skip the matching re-enable and startup
-> delay on resume. A device that may not wake is powered down as before.
-> The cost is the controller's sleep current while suspended, which was
-> not measured.
-> 
-> Loic Poulain posted the same suspend and resume change in 2021 [1],
-> together with an unconditional device_init_wakeup(); it was not
-> applied. Here wakeup capability still comes from the "wakeup-source"
-> property.
-> 
-> [1] https://lore.kernel.org/all/1637085699-1914-1-git-send-email-loic.poulain@linaro.org/
-> 
-> Fixes: 946c8432aab0 ("Input: synaptics-rmi4 - support regulator supplies")
-> Signed-off-by: Erik Peterson <emcp@enser.io>
+Hi，
 
-Applied, thank you.
+LGTM. Thank you very much, Haobin!
 
--- 
-Dmitry
+Acked-by: Carlos Song <carlos.song@nxp.com>
+
+> The driver rejects I2C_M_IGNORE_NAK with -EOPNOTSUPP. This prevents
+> sending wake-tokens that need to continue after an address NACK.
+> Honour the flag in both interrupt-driven and polled PIO transfers.
+> Keep these messages off DMA to avoid DMA stalls.
+> 
+> Allowing the I2C_M_STOP flag preserves existing behavior and
+> backward compatibility [1]. Reject flagged zero-length reads before
+> START with -EOPNOTSUPP to avoid an existing receive-path overrun [2].
+> Unflagged zero-length reads are unchanged. Tested on an ALIENTEK
+> i.MX6ULL mini board [3].
+> 
+> AI assistance: GLM 5.3 assisted with driver code; GPT-6.1Sol/Codex
+> assisted with test plan and submission text.
+> 
+> Link: https://lore.kernel.org/linux-i2c/392c76a6-1ba5-4bc1-bfba-524025359042@oss.nxp.com/ # [1]
+> Link: https://lore.kernel.org/imx/sashiko-outbox-187010@kernel.org/ # [2]
+> Link: https://github.com/JHB11Hinson/i2c-imx-ignore-nak-test # [3]
+> 
+> Signed-off-by: Haobin Jiang <lemonoutput@foxmail.com>
+> ---
+> Changes in v7:
+> - Rebase onto 95793dd6f77d and rework the commit message following
+>   Carlos Song's review; no functional change from v6.
+> - Link to v6: https://lore.kernel.org/linux-i2c/tencent_D0E2628A4AA62FB8B265B2A28BBFA9566B07@qq.com/
+> 
+> Changes in v6:
+> - Clarify the I2C_M_STOP comment; no functional change from v5.
+> - Rebase onto f7813d226107; the base driver is unchanged from
+>   123cffeca4a3.
+> - Rework the commit message and review history following Carlos Song's
+>   feedback, and document AI assistance.
+> - Retest on an ALIENTEK i.MX6ULL mini board on the new base.
+> - Link to v5: https://lore.kernel.org/linux-i2c/tencent_E6D69775D91AD9FE45C994B3755CB1452506@qq.com/
+> 
+> Changes in v5:
+> - Reject zero-length reads carrying I2C_M_IGNORE_NAK before START,
+>   following Sashiko's review of v4.
+> - Link to v4: https://lore.kernel.org/linux-i2c/tencent_877C99956190215D644EB959DF1663542A0A@qq.com/
+> 
+> Changes in v4:
+> - Rebase onto i2c/i2c after Vincent Jardin's series was merged as
+>   c2867bb0fa1d ("i2c: imx: add I2C_M_REV_DIR_ADDR and I2C_M_NOSTART").
+> - No functional change from v3.
+> - Link to v3: https://lore.kernel.org/linux-i2c/tencent_342A87BFCECA70C9982E68A79AAD878B6909@qq.com/
+> 
+> Changes in v3:
+> - Rebase onto Vincent Jardin's I2C_M_REV_DIR_ADDR and I2C_M_NOSTART
+>   series; move flag checks to i2c_imx_check_msgs().
+> - Keep ignore_nak=false in the DMA write ACK check and leave
+>   I2C_M_STOP unhandled for compatibility, as agreed during review.
+> - Fix spacing, disclose AI assistance and record v6.6.44 backport tests.
+> - Link to v2: https://lore.kernel.org/linux-i2c/tencent_E6A52FBBB25132C90B8E296FEB96E2C8CA07@qq.com/
+> 
+> Changes in v2:
+> - Honour I2C_M_IGNORE_NAK on reads and force flagged messages to PIO.
+> - Reject I2C_M_NO_RD_ACK; leave I2C_M_STOP unhandled for ov2659/SCCB.
+> - Link to v1: https://lore.kernel.org/linux-i2c/tencent_0D2E46A782AC418BC52A1BBF04CA1AC98E09@qq.com/
+> 
+>  drivers/i2c/busses/i2c-imx.c | 37 +++++++++++++++++++++++++++---------
+>  1 file changed, 28 insertions(+), 9 deletions(-)
+> 
+> diff --git a/drivers/i2c/busses/i2c-imx.c b/drivers/i2c/busses/i2c-imx.c
+> index 38d15a8253c7..e91c0fb2573f 100644
+> --- a/drivers/i2c/busses/i2c-imx.c
+> +++ b/drivers/i2c/busses/i2c-imx.c
+> @@ -611,9 +611,12 @@ static int i2c_imx_trx_complete(struct imx_i2c_struct *i2c_imx, bool atomic)
+>  	return 0;
+>  }
+>  
+> -static int i2c_imx_acked(struct imx_i2c_struct *i2c_imx)
+> +static int i2c_imx_acked(struct imx_i2c_struct *i2c_imx, bool ignore_nak)
+>  {
+>  	if (imx_i2c_read_reg(i2c_imx, IMX_I2C_I2SR) & I2SR_RXAK) {
+> +		if (ignore_nak)
+> +			return 0;
+> +
+>  		dev_dbg(&i2c_imx->adapter.dev, "<%s> No ACK\n", __func__);
+>  		return -ENXIO;  /* No ACK */
+>  	}
+> @@ -970,11 +973,15 @@ static int i2c_imx_unreg_slave(struct i2c_client *client)
+>  	return ret;
+>  }
+>  
+> -static inline int i2c_imx_isr_acked(struct imx_i2c_struct *i2c_imx)
+> +static inline int i2c_imx_isr_acked(struct imx_i2c_struct *i2c_imx,
+> +				    bool ignore_nak)
+>  {
+>  	i2c_imx->isr_result = 0;
+>  
+>  	if (imx_i2c_read_reg(i2c_imx, IMX_I2C_I2SR) & I2SR_RXAK) {
+> +		if (ignore_nak)
+> +			return 0;
+> +
+>  		i2c_imx->state = IMX_I2C_STATE_FAILED;
+>  		i2c_imx->isr_result = -ENXIO;
+>  		wake_up(&i2c_imx->queue);
+> @@ -987,7 +994,7 @@ static inline int i2c_imx_isr_write(struct imx_i2c_struct *i2c_imx)
+>  {
+>  	int result;
+>  
+> -	result = i2c_imx_isr_acked(i2c_imx);
+> +	result = i2c_imx_isr_acked(i2c_imx, i2c_imx->msg->flags & I2C_M_IGNORE_NAK);
+>  	if (result)
+>  		return result;
+>  
+> @@ -1016,7 +1023,7 @@ static inline int i2c_imx_isr_read(struct imx_i2c_struct *i2c_imx)
+>  {
+>  	int result;
+>  
+> -	result = i2c_imx_isr_acked(i2c_imx);
+> +	result = i2c_imx_isr_acked(i2c_imx, i2c_imx->msg->flags & I2C_M_IGNORE_NAK);
+>  	if (result)
+>  		return result;
+>  
+> @@ -1248,7 +1255,8 @@ static int i2c_imx_dma_write(struct imx_i2c_struct *i2c_imx,
+>  	if (result)
+>  		return result;
+>  
+> -	return i2c_imx_acked(i2c_imx);
+> +	/* I2C_M_IGNORE_NAK messages never take the DMA path. */
+> +	return i2c_imx_acked(i2c_imx, false);
+>  }
+>  
+>  static int i2c_imx_prepare_read(struct imx_i2c_struct *i2c_imx,
+> @@ -1267,7 +1275,7 @@ static int i2c_imx_prepare_read(struct imx_i2c_struct *i2c_imx,
+>  		result = i2c_imx_trx_complete(i2c_imx, !use_dma);
+>  		if (result)
+>  			return result;
+> -		result = i2c_imx_acked(i2c_imx);
+> +		result = i2c_imx_acked(i2c_imx, msgs->flags & I2C_M_IGNORE_NAK);
+>  		if (result)
+>  			return result;
+>  	}
+> @@ -1400,7 +1408,7 @@ static int i2c_imx_atomic_write(struct imx_i2c_struct *i2c_imx,
+>  		result = i2c_imx_trx_complete(i2c_imx, true);
+>  		if (result)
+>  			return result;
+> -		result = i2c_imx_acked(i2c_imx);
+> +		result = i2c_imx_acked(i2c_imx, msgs->flags & I2C_M_IGNORE_NAK);
+>  		if (result)
+>  			return result;
+>  	}
+> @@ -1415,7 +1423,7 @@ static int i2c_imx_atomic_write(struct imx_i2c_struct *i2c_imx,
+>  		result = i2c_imx_trx_complete(i2c_imx, true);
+>  		if (result)
+>  			return result;
+> -		result = i2c_imx_acked(i2c_imx);
+> +		result = i2c_imx_acked(i2c_imx, msgs->flags & I2C_M_IGNORE_NAK);
+>  		if (result)
+>  			return result;
+>  	}
+> @@ -1612,8 +1620,9 @@ static int i2c_imx_read(struct imx_i2c_struct *i2c_imx, struct i2c_msg *msgs,
+>  	return ret;
+>  }
+>  
+> +/* I2C_M_STOP is not implemented between messages; leave it unhandled. */
+>  #define I2C_IMX_UNSUPPORTED_PROTOCOL_MANGLING_FLAGS \
+> -	(I2C_M_IGNORE_NAK | I2C_M_NO_RD_ACK | I2C_M_STOP)
+> +	I2C_M_NO_RD_ACK
+>  
+>  static int i2c_imx_check_msgs(struct i2c_msg *msgs, int num)
+>  {
+> @@ -1624,6 +1633,12 @@ static int i2c_imx_check_msgs(struct i2c_msg *msgs, int num)
+>  		if (msgs[i].flags & I2C_IMX_UNSUPPORTED_PROTOCOL_MANGLING_FLAGS)
+>  			return -EOPNOTSUPP;
+>  
+> +		/* The receive path cannot handle zero-length reads. */
+> +		if ((msgs[i].flags & I2C_M_RD) &&
+> +		    (msgs[i].flags & I2C_M_IGNORE_NAK) &&
+> +		    msgs[i].len == 0)
+> +			return -EOPNOTSUPP;
+> +
+>  		if (msgs[i].flags & I2C_M_NOSTART) {
+>  			/*
+>  			 * NOSTART continues an already open frame. The first
+> @@ -1711,6 +1726,10 @@ static int i2c_imx_xfer_common(struct i2c_adapter *adapter,
+>  		use_dma = i2c_imx->dma && msgs[i].len >= DMA_THRESHOLD &&
+>  			msgs[i].flags & I2C_M_DMA_SAFE &&
+>  			!(msgs[i].flags & I2C_M_NOSTART);
+> +
+> +		/* A NAK'd byte may not generate a further DMA request. */
+> +		if (msgs[i].flags & I2C_M_IGNORE_NAK)
+> +			use_dma = false;
+>  		if (msgs[i].flags & I2C_M_RD) {
+>  			int block_data = msgs->flags & I2C_M_RECV_LEN;
+>  
+> 
+> base-commit: 95793dd6f77dffe55ebc81c06df5880a5af88126
+
