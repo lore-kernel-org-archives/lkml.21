@@ -1,96 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798184819;
-	b=LsZJsEOA9WNYC0U61V6ToXIzsjxt66EeblBWB/qV/LvPCbhIqcK1CnabE6ULA+pqrYQ7
-	 2lbNxtViEx28FblY6R0aVkQ5yzNb+sJbcd/X7vMWfvZfEdNx7fI5zBY/35p6sd17Gi6C4
-	 3WUZkqSUBK1DFQHXVOGLTNCuvwrEv3cDzwtrJwHy8HxItH7iC6QBnlAu8AF316/eqXpeW
-	 I+o5Xv2liCxYfx+tkDHK1LEZq/A0Sel2fl/4hNJ6qh65XTHoLCqTDOlQFfUebF/LelP90
-	 QkDISgZOR6Zxu1f3fePtFEKesnvQwkXx5dTL2xb/2dws+bCNpEG7p9SAaIQijKcNOAg==
+	t=1798184879;
+	b=rWbMfgMxoo+l8TlCnmV8PdRu5jlwXBKxbOZRNu/ePfjh3IOGUPgqQpmn1TG/U9vHB93D
+	 uvX+gTHskvkjYKtPxaDD//VSoH6CiKuBCyjuGTc8U9uugD7esuHjW8SU6zf6TXsQWfpjh
+	 I/TaoGESeQefm1vingDWmKC3QFZWr9ZzB0fKLymqzbRii573lla/HwnwSAe0Ls8KQViYy
+	 WX/XFH0Ym7s/Aq1h30/U9h8SF4Zp2OBAIKNcfbAmouMYRcciIYOIS8rE46THjrzFQWStu
+	 MMQjcoxzJe0WWs5muLSsT1dFqHKuybuDbtpzSBiZjVlxKdN0va8aI1W8no5vQOuRcLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798184819;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:Reply-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=E41KZypUI3CPweOS1+GIxTkbbsTiJkG3ZLZZW5hTgVk=;
-	b=lc66/FY7nwIzJlRj0xRqjDafFV5MReKW5jODZ9r+/BOLQBHTOpGP1tuxsiNuRbhvpAfW
-	 K4I6oE+F0TM4V+88ro9/T0QTF7OtQDOnw6vD9qFWtwW0y56+g7WIRv63v5Zgw32QRP0Qf
-	 VGi37ZsYtl/EtCyLFWvnp7yZvqEnya1jPPs6kOAJD7PKhpzMs+S1enbaGQQMItkWrIz4x
-	 wR3sS4LQ3sy6CW6HWOU6gjsnBy8A4dm86uUy90QVMJwE70KOvUSs9PewDXP/FA63fZohV
-	 80zq1XpCr8L9CJbp4TXQz9TB/jn4WDkA1/nImxoejlYJViIq+z/sgoLRt3eNDwUvG4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798184879;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xH5E4V42gW7T83w5AsVUUvUg1uh9ENceqkUqOtl9DgU=;
+	b=hGZoJ+i4gCU35bu+OTFZbClH7xHDg/yHZmY7TsuxSUHzMnJQuZxQV01sA1qZ30mqbTB7
+	 KuLVPzzmDFOevsQJc8WWNtofciRo1YjEd2S6Z2AaV4rLBdRxth5qAojW0zgCdipT7bhN3
+	 6GAgb6GVVLEh0eDRFFcCqHO2Rt9Okjbd91DkKfcOHwO021lDpLvpaQMj1+D2KYcBS88Bd
+	 5KOdR9dVdjsxfZL7i6+q8YpIuA5qiSyDMjgyNNLXmYhCNw34S6a9Deqc0/WZEBQ4+FYZs
+	 EbHaR2sOHNtZhhmkZxjWZQSQ4ALJhcu+gCjoMEjXIvrcUvtUWSY+GXCLwab81ZkKgKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="hCfcn4Q/";
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xBajK9sP;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DECB8606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 07:46:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DECB8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C7FE606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 07:47:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C7FE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=hCfcn4Q/
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BP40gFK063923;
-	Fri, 25 Dec 2026 07:46:46 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:to; s=pp1;
-	 bh=E41KZypUI3CPweOS1+GIxTkbbsTiJkG3ZLZZW5hTgVk=; b=hCfcn4Q/tMjQ
-	2Kuap2exEDFiNjiNMTmsg+MjthsUhNsc87H0IWBV568wA1P+ilUeRq7fnaVT7VCz
-	tUtbh/JRBS4LiCUYyE/PIMX/p0rbFfg8+8WttceFuJx1Uti82VIKIqzmB7A2XkzN
-	kc92XQBrFvrMutZqJbHIT8JuMrgJLwKDIppRH00yviwq/6Q49j/WRti9obPIZIIq
-	GySUHnQwiuoMM/y0scxSWuk892zIIyJJQlYG52X8bUHXzhllyUKWIKLKZSHQlzNg
-	4waED0wk44SxNx2Voj1qxDqwOoX7/V3anOfdXs4Qfcf+75veBf43kAynWHETDHYv
-	MCzUv9161A==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jp2uf66q3-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 25 Dec 2026 07:46:45 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BP44KL43688793;
-	Fri, 25 Dec 2026 07:46:44 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jr40vr6s2-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 25 Dec 2026 07:46:44 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com [10.39.53.228])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BP7khWF23593640
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 25 Dec 2026 07:46:43 GMT
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 069A858055;
-	Fri, 25 Dec 2026 07:46:43 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 159315804B;
-	Fri, 25 Dec 2026 07:46:39 +0000 (GMT)
-Received: from linux.ibm.com (unknown [9.126.150.29])
-	by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Fri, 25 Dec 2026 07:46:38 +0000 (GMT)
-Date: Fri, 25 Dec 2026 13:16:37 +0530
-From: Srikar Dronamraju <srikar@linux.ibm.com>
-To: samir <samir@linux.ibm.com>, Shrikanth Hegde <sshegde@linux.ibm.com>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-        Ritesh Harjani <ritesh.list@gmail.com>,
-        Nysal Jan <nysal@linux.ibm.com>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] pseries/hotplug: Improve CPU lookup during DLPAR
- operations
-Message-ID: <ay4fXf9Yphmh38Ix@linux.ibm.com>
-Reply-To: Srikar Dronamraju <srikar@linux.ibm.com>
-References: <20261219023909.859278-2-srikar@linux.ibm.com>
- <fc7672c6-ceb2-4f42-8536-3a65b13d85a9@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xBajK9sP
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38acbc73b74so3391319eec.0
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 23:47:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798184877; x=1798789677; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xH5E4V42gW7T83w5AsVUUvUg1uh9ENceqkUqOtl9DgU=;
+        b=xBajK9sP4t1/YJVtJVDZG0mzJe7NbB9Lr5WGHYkAKT+vzm7SP3K+Nxt3vfLLtOvRmX
+         800DZ7jyfn0G+Gg5h9paXLKaMjuHSL4rhWMEMtL5ynwHPmbyVBgLYRZs5CUmzOfCkM8Z
+         cwB/IwXyT1lUwRcjPDtul2y6TeCvDadJ+5XVefZ4yq2eBDcfe27mPy2co24X5EU7FVeI
+         /yH6uppQ66UwKwz2RZlmGajvnIcvMdEQEf3FDwHADPzI4l1M0CcoJR5tuiaPEQYbujeB
+         Q3bVoOHL3e4yDMIUN30dtdGW+k6ZS06wfUgVM6sGPKhXNuor5Am4TVCkzTFUKbPY3ysT
+         sS9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798184877; x=1798789677;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xH5E4V42gW7T83w5AsVUUvUg1uh9ENceqkUqOtl9DgU=;
+        b=sxhCNjvFlEKl4T/L79kViA2ONQhHUiiOT7QH5jaGFQGvNedMk2nJm6/TIRDTNf4bgB
+         R9BIiQUvTUkrnhbSBepg1tJ6X6LHcmTZ/H8IG9rgF20hQsKZEfEJTuomnbc/DzQigylS
+         08qLol/NVI1sEGOUy6rHeAjzeeKqbFPa35xDJu717tS7sA0h26i/tUfKzrxgu5UABcrG
+         IQPIGR3ZDuVs4GeoCxH9PRPzRTYmraPLocrAxpuqar0xuyG0MoJ2XEaQwnMy+KgNtYoW
+         pIkYOxcG92EISU1nMW+pFTuC5AB0gU3HFU3zbWYGTcxlIy2kKizKpjytjv0nmrelkRT4
+         MOqA==
+X-Forwarded-Encrypted: i=1; AL+hErHNUpLxDGo9emM9B6RmFv8AcS3Ux6UnlBEDmkWN0guS2fUfkArO8jn0lwnuPG2d3Oq3ZNWFwTicgk8lYjI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGzTYBDS369ng+UTg6J+NVJ3Ajl05SNbn8eiJV8PtfE/fhqv6IP
+	qSB/eUrgGCyWUeGlfX/eMgWopirGqNNlB9Bq+mdiTf9lkF3tvfAdtI24w1hswLq2
+X-Gm-Gg: AZFdTZd5z3cZO7wCpajLEtwCuRyJPPq4hEVxXYdAF73VFk9y2fus+9PDt+TYnHCkiig
+	HQ8qZ5tiwHLpQYWMGTWRvNKJBEpx0+cCpoSpXRLA5U4Coo2nz4t6mH7GWIo9Ek/+G8we4HmSwhz
+	9kkpL6UKfOaBTVnjeQRajtpXHp615NAAYFiXSWOj0pS7JjkqfH8ubx8AIaRRwxEwUaMrgk6bwgk
+	VbTzxies88kACUrHvRtd3BbKMkh9SBhreRL5ejsXdpWtkla6FftA88pwAzHfzw+nKt4WrIwyXpP
+	3y+ufz/WU2Nr8QzVhwTH+IGbioQX9vLl2q9c6Azit1zPAAj0SZs9fTOaWUtpRshG+vljFP4ZZ2+
+	NdddytY4XqMVCVYdjLfw1B4FD98IKFwQjYkZdAMmuJBJN4lySu2VdLIgWf3zNH3MAeMP2I7kSj3
+	IQeh81N4ioukj2wLKyTRtqZQ6WpC/GMmg6u0Uyn+JJ2mNIJYv2rwvdghPQbHz4IJw/7DAlkh/+0
+	NhWkznXDdN+WDaV+M90dhrLG3+qYKlz8MQcCllanOFCyS1QLedSb+CQR09Tw+eGE2/1TU2dh1MT
+	AT54TBkZp6rOquZ2H+0uLBJUps/wJ+zgPoyTmsPHY0tuu7E=
+X-Received: by 2002:a05:693c:41cb:20b0:38d:2bad:2267 with SMTP id 5a478bee46e88-38d2bad262bmr2301126eec.9.1798184877349;
+        Thu, 24 Dec 2026 23:47:57 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a393391sm71766450eec.24.2026.12.24.23.47.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 23:47:57 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Hans Verkuil <hverkuil@xs4all.nl>
+Cc: Alain Volmat <alain.volmat@foss.st.com>,
+	Paul Kocialkowski <paulk@sys-base.io>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	linux-media@vger.kernel.org,
+	linux-sunxi@lists.linux.dev,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/7] media: platform: power off CSI controllers on remove
+Date: Fri, 25 Dec 2026 14:47:42 +0700
+Message-Id: <20261225074749.299670-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,144 +104,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <fc7672c6-ceb2-4f42-8536-3a65b13d85a9@linux.ibm.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDAyOSBTYWx0ZWRfX+ealcKDVwVOw
- ioFnpw6h1eAcCOV7xWmb3/8cd959hVqvZ3xiKZfW41So8vgyDqebp2RLZoXWbPAJGvQeNtAZiUS
- nkW2M7j/Tv9K4H0US+03JGHgdC5pRrc94eDmVhpQkXxx55f9Y3zT6EirOqdu6vPStIEb+IYQbWJ
- UVEectkqPQ9Xkxmt5ZFFAerXXnoiDsLF0Y54MWaR6AncAY8TM1oNVU33/YQEr2naTKZGear4Fb+
- ak0GWS2zy5FWFr0LoiyYETvBNcbzIfvm8tQ5e+w++ySTaLqjr3JlvefU5elMifHq22/TPgCGGeq
- HuBTQ6aiCsYcsNe2u9KmOf/UfZnD3KQiOYg+XEIRvKLEr7Dl5aoyt6rmBka1y40r/LPkR3u2Rvt
- tFFmctUGNgIVt+Na9KAm9C3XQL8QABqO9JHbiFHtvcmha+XywmuWtIyzgucCkmvhI3LUTaARVH7
- VmqqwEdRqrcTAFXg7zw==
-X-Proofpoint-ORIG-GUID: PWZq9Ck1Jea-uUcMczCKW2Z_9Id7pcwZ
-X-Authority-Analysis: v=2.4 cv=e6qT2qp/ c=1 sm=1 tr=0 ts=6b2e1f65 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=c92rfblmAAAA:8
- a=VnNF1IyMAAAA:8 a=i1kS0Ii6BD6G4QBrhe0A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDAyOSBTYWx0ZWRfXyIcYWvd5FS5W
- JBYrQ+inIqnqHECAnqL1qX0dcn55i3YJ0BabXrZaNjO7aTMxFAr7An1Ds6oxlLGWfIeXCThOCTj
- XpOsG8DRHn3SooK1MLfxaH4b4/4molc=
-X-Proofpoint-GUID: Uzv8ZFWyFrFLzIp5e0dkMgBC3CI7YOHL
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-25_02,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 malwarescore=0 clxscore=1015 priorityscore=1501 adultscore=0
- suspectscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612250029
 
-* samir <samir@linux.ibm.com> [2026-12-24 16:48:39]:
+These five media platform CSI drivers call pm_runtime_disable() on
+remove without powering the controller off if it is still runtime
+active. Because pm_runtime_disable() does not invoke the runtime suspend
+callback, clocks, resets, or regulators enabled in runtime resume can
+remain enabled after driver removal.
 
-> Hi Srikar,
+For each driver, if the device is not already runtime suspended, call
+its runtime suspend callback and mark it suspended with
+pm_runtime_set_suspended(). For stm32-csi and cdns-csi2rx, moving
+remove() below the PM callbacks is split into its own patch. For
+stm32-csi (which does not depend on CONFIG_PM), guard the call with
+IS_ENABLED(CONFIG_PM).
 
-Hi Samir,
+Compile-tested only (x86_64 COMPILE_TEST, W=1).
 
-> 
-> On 19/12/26 8:09 am, Srikar Dronamraju wrote:
-> > In pseries DLPAR CPU add and remove paths, finds the logical CPU
-> > corresponding to each interrupt server by walking cpu_present_mask.
-> > Currently, the lookup starts from the beginning of the mask for every
-> > thread.
-> > 
+Cong Nguyen (7):
+  media: stm32: csi: move remove() after the PM callbacks
+  media: stm32: csi: power off on remove
+  media: sun6i-mipi-csi2: power off on remove
+  media: sun8i-a83t-mipi-csi2: power off on remove
+  media: sun6i-csi: power off on remove
+  media: cadence: csi2rx: move remove() after the PM callbacks
+  media: cadence: csi2rx: power off on remove
 
-> I tried this patch on the latest upstream kernel and performed basic DLPAR
-> CPU add/remove operations. While testing DLPAR core add operations, I
-> encountered a kernel panic (“corrupted stack end detected inside
-> scheduler”).
-> 
-
-Thanks for testing the patch and finding a valid issue.
-
-> System Configuration:
-> #####################
-> 
-> Hardware: IBM, POWER8 (architected) pSeries.
-> Processor mode: Dedicated mode
-> Number of cores: 100
-> Memory: 1000 GB
-> Kernel: Latest upstream kernel
-> 
-> I tested the patch using three different methods to confirm reproducibility.
-> In all three cases, a kernel panic occurred during the DLPAR add operation,
-> though the call traces varied slightly:
-> ======================================================================
-> Case 1: Applied using b4 apply (applied directly via mbox)
-> ======================================================================
-> Applied cleanly on the latest upstream kernel. Upon booting and performing a
-> DLPAR add core operation, the following kernel panic was observed:
-> 
-> [ 1119.205676][ T8207] Kernel panic - not syncing: corrupted stack end
-> detected inside scheduler
-> [ 1119.205682][ T8207] CPU: 20 UID: 0 PID: 8207 Comm: drmgr Kdump: loaded
-> Tainted: G        W   E 7.4.0-150700.51-default+ #2 PREEMPT(lazy)
-> c1f0f53e08dbbfad13d66e003ebb26ddcb5a0920
-> [ 1119.205689][ T8207] Tainted: [W]=WARN, [E]=UNSIGNED_MODULE
-> [ 1119.205691][ T8207] Hardware name: IBM,9119-MHE POWER8 (architected)
-> 0x4d0200 0xf000004 of:IBM,FW860.A2 (SC860_236) hv:phyp pSeries
-> [ 1119.205694][ T8207] Call Trace:
-> [ 1119.205696][ T8207] [c00000008d9b13c0] [c0000000012d9320]
-> dump_stack_lvl+0x84/0xc0 (unreliable)
-> [ 1119.205733][ T8207] [c00000008d9b13f0] [c000000000231c98]
-> vpanic+0x1b4/0x480
-> [ 1119.205746][ T8207] [c00000008d9b1490] [c000000000231fa0]
-> do_panic_on_target_cpu+0x0/0x30
-> [ 1119.205757][ T8207] [c00000008d9b14b0] [c00000000134b874]
-> __schedule+0x1d94/0x1da0
-> [ 1119.205768][ T8207] [c00000008d9b15e0] [c00000000134bbd8]
-> preempt_schedule+0x48/0x80
-> [ 1119.205778][ T8207] [c00000008d9b1610] [c000000000303f0c]
-> vprintk_emit+0x1fc/0x410
-> [ 1119.205787][ T8207] [c00000008d9b1680] [c000000000305b10]
-> vprintk+0x30/0x80
-> [ 1119.205796][ T8207] [c00000008d9b16a0] [c0000000003056bc]
-> _printk+0x3c/0x50
-> [ 1119.205804][ T8207] [c00000008d9b16c0] [c000000000686734]
-> __dump_page+0x124/0x310
-> [ 1119.205815][ T8207] [c00000008d9b18a0] [c000000000686958]
-> dump_page+0x38/0xc0
-> [ 1119.205825][ T8207] [c00000008d9b1910] [c0000000006f88f4]
-> free_large_kmalloc+0x104/0x140
-> [ 1119.205836][ T8207] [c00000008d9b1980] [c0000000001c82c0]
-> dlpar_free_cc_nodes+0x60/0xc0
-> [ 1119.205848][ T8207] [c00000008d9b19b0] [c0000000001c82a4]
-> dlpar_free_cc_nodes+0x44/0xc0
-> 
-
-As pointed by Shrikanth, the same issue was found by Sashiko in its review.
-
-https://sashiko.dev/#/patchset/20261219023909.859278-2-srikar%40linux.ibm.com
-
-Returning -EINVAL when ibm,ppc-interrupt-server#s is absent is indeed
-breaking the code causing the panic.
-
-A fix to avoid calling pseries_add_processor() when
-ibm,ppc-interrupt-server#s is out of scope for this patch.
-
-I think the best option right now is to go with v1.
-
-Right now I can think of 2 options.
-1. pickup v1 as is. (preferred)
-2. I post Repost v1 as v3.
-
-> ======================================================================
-> Additional Note:
-> ======================================================================
-> I also tested the v1 version of this patch series in the same environment,
-> and DLPAR add/remove core operations worked without encountering any kernel
-> panic or errors.
-
-Thanks for verifying that v1 works.
-
-Madhavan, Shrikanth, do let me know which option to go?
+ drivers/media/platform/cadence/cdns-csi2rx.c  | 32 +++++++++++--------
+ drivers/media/platform/st/stm32/stm32-csi.c   | 27 +++++++++-------
+ .../platform/sunxi/sun6i-csi/sun6i_csi.c      |  6 ++++
+ .../sunxi/sun6i-mipi-csi2/sun6i_mipi_csi2.c   |  6 ++++
+ .../sun8i_a83t_mipi_csi2.c                    |  6 ++++
+ 5 files changed, 53 insertions(+), 24 deletions(-)
 
 -- 
-Thanks and Regards
-Srikar Dronamraju
+2.25.1
+
