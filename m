@@ -1,94 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.134
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798208585;
-	b=hvTCNPfNaWLbtjPzfDXtx6T+TUoEJDoTZl4yUPj+AWwESyFDDG5J6GtQ2kSP4tuh+LAe
-	 k2Mi+uT+L8+KqMiR4KpH+NZiiz1+iaIZNMiWXWfM5FM5L3nopIcxkKkpRXEw2/HXdXRNf
-	 kCLx++LpJZJ9P2rMbBW8yFsYdL8GcnQpeuSm8NjxNdiSr5tU4izXAj5wmDTDPUKodq+MF
-	 k2QVjmOhlrOv1/u7SXDwJ9C6ljhf36JIf2B7UikN7mtP9gazZP9ZkbHol4W/DMTolJ97I
-	 cHd77jljQA0l0ZL623cZget5TjUvWdVzT7Kv8AxH0OeTqr4Aj6dzYobgpakUBI7ConA==
+	t=1798208650;
+	b=iPx4yXRmNZ9VGApPKvDJ6j90NLWHh9PmuEjz04yZ7KEatd8sE6e3Oz0KIxjYAg0rTgWu
+	 MBN+cojua4XUwtf0BSuo/biIBAwX4awFVY4ADf96yU80Xxy6a+Do2gVXKtDdsxYrw/YJd
+	 yWFZ6DkUY908Y++6ZaxkGPYcfvI0L8BUJfanTaslysbwHUa7REk6DE048iLVvVG81bic/
+	 ERlAXhQjgBhfchsbUEZShMoxf2/62ZQAtZ+cw0Ti1Ni0jmnkOSEicrrkKSmiLt6Cdqyz+
+	 XbXIrqCrTFX6DCf0cgnIkcZ5ZYBv+K5Cmi+gtTpO86sDLMEgoL+6kONe9PXOnxlltAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798208585;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798208650;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=4PUZbcNtcOGVQ3+kApO4f52C2pyrvrirGX23xwQ3DOY=;
-	b=Ije5Bs18sP1TsBsEa8MBhT1v/qjW5kQtor0naP8S3JKPrKFQ78dPQK+Rr0PVmtjVuies
-	 omwxNxHeTBCrFY7GaYvOK2KUVyFV4SgGXuW1VqqXa9bMysk25UpkawOmyRk5PZlN3CY5a
-	 DYcIROHdeLxvUr4kbD30QVfk+A+5EMjj8AZh1z/soaNk8b07Vk/0KVlnRznxXAOSv1xwu
-	 cVuOxhBk+vbTMjUzU6OAIvObOq5GbvwVg6msmzxsKCJF/Ta67vb2r87epKp99tstP+3gx
-	 CZXd+LQegxRhi5IakBXjUUC4OGm5fK8oVvzL9Jwr7jFC8BStSzO4Nmqr6h7teekJ8Ng==
+	bh=A887y2USxrWpPTjQkCBPucr8+8z+qkBX84HVR9ZBwhU=;
+	b=E+FYQVjF2sWNfO3V5qAlz+MjYcm5oQf+Q7n3mj1AcM0CFAb87hdsBhhXNtUwzL9h0H/e
+	 fppncOvlLmT1MJGlgjbaxjOmbJjP02LwI82/vkGnqTimkfpMbX+XEY3X6vjuIKRnLnjpX
+	 3813rz5xW1eFPCmZYgPyDhN/JkVJVhwLTFhjmnYsBQxhYDKDfRS8942mcG97IwJWX78A5
+	 bplk/nMByKP7+n5ghWcCi2K93fpCWx8Ovagrbt9Pc5JORpMowBWXUWAVTS04RfMJuvK1C
+	 M2pU/AhfXKnBZcFlCyy/qLQXbtufUxlZpK+lmhZl2852NCz0Qne3mr8oTqhtM+7xvUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RpSh36Z4;
-	arc=none smtp.remote-ip=74.125.229.134
-Received: from mail-dl2-f6.google.com (mail-dl2-f6.google.com [74.125.229.134])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FCoUwGod;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76F5F606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 14:23:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76F5F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78B8F606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 14:24:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78B8F606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RpSh36Z4
-Received: by mail-dl2-f6.google.com with SMTP id a92af1059eb24-1cfa04e6ffbso182761c88.0
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 06:23:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FCoUwGod
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8e23e2f6fb2so1560712b3a.1
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 06:24:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798208584; x=1798813384; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798208649; x=1798813449; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4PUZbcNtcOGVQ3+kApO4f52C2pyrvrirGX23xwQ3DOY=;
-        b=RpSh36Z4Mn7jqf1Q7cF0xbF3YPFdS2ARNFn/x6BTNVvWvzt7WB4+c+07kgI/2lAKqJ
-         yNYsGmmBgL4Yly8pMhmmvCh57v2nk1XJRQ1ilviXF/S5NedXPAYWMXym0rru0+eAXBYn
-         PprdLHbJ83TRrtRK9SoxzMjnIVdeNAvgZUDXamjr7lrNtWcWrcFWY+c1hc3KKWIBLbTg
-         Uwa8AJvWBF+VxOxvmFpyXXS5IRiu1ExgopOKCD2l+Ck2kPkQAPIrTR5mZxw3V7dic8YA
-         65okx43scU3O3flG/0eODjOtSJQOZEaDCkTpcvkJvFVtlkqkXkhH7KiM4gswviUaUUY8
-         xG0g==
+        bh=A887y2USxrWpPTjQkCBPucr8+8z+qkBX84HVR9ZBwhU=;
+        b=FCoUwGodn9NVShV8GM1oqlKCnUQI3w2Pv+vBTkBo2sDeGP3DoJSPZAaxU+uDfDQv+o
+         HcJkz08p9mIMxVeb06DOBTM4LVpCNyctCvi6xqyBOvYy46D8+N9dAA5BPURKH+iv139E
+         Phab4qOnV0VdUgAchrz5NDIKBjljnfB34hd/VaX/fTREm8uBOfWxjgK2FY8NhGTp0zZm
+         n5GQ5R8ZHHGLw3IhzTR4w7R9E126kvEyOw6Yjk2q+Q6u8Z9E21I4zOUrtNWW6LCuNH+4
+         2AsZQ0kN6IwvhYZVuI7cb/FVNEF0AEJq4kC4g1/+rvU0hapLX8mfBODKNmyNOWO6k4dd
+         WxQw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798208584; x=1798813384;
+        d=1e100.net; s=20260707; t=1798208649; x=1798813449;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4PUZbcNtcOGVQ3+kApO4f52C2pyrvrirGX23xwQ3DOY=;
-        b=a+PVtuwrCyZ9Ry4sczLrRUKWbgmIYY5r1RGWyS1/wzX7oDdJrsc3lZ8A6u3W+Ya65y
-         1e0GbJXTIjOUc5qN5MY8s/0s+Jfx9ZAtsh+LhvNuh4sn/JmDOJ2//5dvusN3Nox+YhJL
-         6g76v3SM9Xf5Ip3X50Mi3rf+5WmrZBYlQOST3j29qxYIFeeXAlZg8FK3cZ8o0xaQMxdD
-         WJBLMsxXz6CJ67Qg7oUH7NToOa7N5xv2/XKaoVS/drDV2Rb2ENONejvovu8i4CuHK2BQ
-         Ez664LuumV1PNM1WeNC5Q2XYW2XR0VWndTc1NlJwmoWocGqdasKf9FVpaUNQxAHAHPt+
-         jX7g==
-X-Forwarded-Encrypted: i=1; AL+hErGN6yOt6Ivhx2Up2N2aDWf88EJQOKkjtYWM91VZjpwcP9g82Pjowpq8kLghConuBsHfT+eMXbZxboTMffk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEVsqFrh51LpLW6+bBfJFCVLE7tbUdE0Ndlk1Gb5+TQnh7/uA4L
-	BUFnsJFThATeQi1aRWtX60S1EYwmvjoESYRJPazjt7l8jfNH5NWacOr0z8U9E55F7HiMVZcNPtU
-	=
-X-Gm-Gg: AZFdTZc5F+yqQiPb6FM2sR9yhzs6guBK73cKDZZlFbG6vGPMhlfw7rotSR486ZlrgXZ
-	7WcPXnpxioOTv8wlchXu465RGTSDQFg/Yfm8puqN27tayayTn6Slg9EQA2MayJmn8q65VHLy1qP
-	i70IIOx383H57yaLRP8T4qJvHTS6cgHSOaZA5ycUy/rcfdJXU7mQO+cXFQxw8J91SOvpQFy+n5G
-	9MZCtPrcrSMrgFMDcNhZwfF9VWIu5N69tcu5VXelCMw/0eYSi9mzsytzldzDeDvSgdpoJXQr+V2
-	Btb8aUFx2tpLIao7i08BT8pgFUy2TZ8esBgML9p6rekJyVcSrefAoWO4cJC215i9GZfE7EkzHQi
-	bInfyj6F/Ktr70XK3lXMSoI7jz3WJu04/mHlHINBcP8cxl9XIKibX4EtFj+9BYrf4nCEIaWSpZM
-	9Z9KKaYvPss3npA91dQ5xvBij8G5jJ4R9kRMC8DQnfN625FHtUzIA+CdNxwA0YIVpkfE/3DZ90y
-	2GkOEzuvrD0Rq9e5Uh1CRPKsLT2GeLalGIIYjT/cVaHaIs53pfZZAtjWqy19Nz9csFf1uE9U41O
-	sPwMBHeY3hbq/4oCx/afFw6UoaNbj5mnBnwyd2DpEiuKzii/aGGVTJemaN6gdQ==
-X-Received: by 2002:a05:7300:3b1a:b0:38d:8e2:1cae with SMTP id 5a478bee46e88-38d08e2207fmr12304313eec.26.1798208584379;
-        Fri, 25 Dec 2026 06:23:04 -0800 (PST)
-Received: from kernel-lab.tail5e91bb.ts.net ([38.80.189.151])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm15475779eec.27.2026.12.25.06.23.01
+        bh=A887y2USxrWpPTjQkCBPucr8+8z+qkBX84HVR9ZBwhU=;
+        b=X9TDWGwXaQViiIVCtayNzfiooqklU1bTahLeUt/IOFDh9d9lWoZY1ccaVT1pBvOzju
+         Y8JZF2HWydUVs2nviWMnJjffQZV/n4VWUJzW3S8GhOi/eXKo/cyj0UkGBDfHFoSW4zkb
+         E3r04AyzZjqpyJv0PcGrQnAw3IrOW/MHfxd15aG3sDod6C8fG6YiFTBMxnEXK0vIAdoZ
+         klyeFtcs+eA9CC2/azZuaTmdHscy9WNdAU8h8wld7JN0biaTg563PNNgUbVM6JWn3T3l
+         FnxkdNWx1fojO3mFgrPsAABEPz5kSUkAB0OcHqYBIYm3njibPvehKUa+D7zbCaMI8ror
+         3ikA==
+X-Forwarded-Encrypted: i=1; AL+hErEi0AQX/SH5zzz0s1ZAewF8le/5pFtSoOnaJgMyvfAfe+oToasGrGlBvL2oo4iSsXkL84c8+bcPohf0T98=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGvJ9GpkpAwkjbOAagfctmsPZbYlkcHFMAwR8OSuWKAyHOHRFN1
+	jDlgBMK3hsJF/CKQRCD84Es/5bTY80BfiWzZCo9PppGmz4DYM74bveAK
+X-Gm-Gg: AZFdTZepMsIuX8By+n2sXLwZTc2PqkD3VHXQl6CB9oGzim/G97Hpwae0IB2Omipanj5
+	kYw801iuLZtK07YGSBJU9rJom0GVHq0l6/L01gSyff3tzq7vJNa8gNQ6VflPfH/v9/p9RWMcJYL
+	zb+ZV2l3rhpWxvmJ/WPlGx6ZjFo/pmmnxijUb/Lv9QXA8/9wLZ22ICpFYlBDbsu3QTg2jK3kMho
+	kHeCB+XaimIe9xqjj+Vj4rqx6JCecsFckz3XqO9bbzCNFi1NoxbloesqTvdPRrOisC+PnRKQgaz
+	9SdCoDArSEHCrl5ZUQ0/3/5h1vsC+1pMiwU616zNx/c9EvIjzqtUe3pqb6xT1Y7/YKVQbEZAksb
+	Oad2hqQ1XZRA3FT/zcPX/MWj2Inz+oRuP8xzEuebUf65HsTajgGipxt1+LeZYNLzMDBygdJxnei
+	dyRgFnZ5cfi5Ck7+pTpvmPl1fZNgNY2RpIWf4lW1RblVQtgbbuSQYrSBtoAIIBcixAw8TN2Mz2P
+	ERZKvdDNx1wczEm3GzDQPDJgY3tBuztmMx2/JgoCYFdosFgSCWVNYqAs0ycQNHz2KUhaWjX9q7O
+	6TQ30la88lTQji0/dGhIbb5ZQ5+0nk35Kq9F2fGdTlGVpoM+EyoeJYQiY2vMOJQIS/k=
+X-Received: by 2002:a05:6a00:2d04:b0:8e0:8606:43d7 with SMTP id d2e1a72fcca58-8f274d89399mr9346918b3a.35.1798208648637;
+        Fri, 25 Dec 2026 06:24:08 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24629fba4sm15110086b3a.55.2026.12.25.06.24.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 06:23:03 -0800 (PST)
-From: Yingjie Wang <flashhhhha@gmail.com>
-To: Ilya Dryomov <idryomov@gmail.com>,
-	Alex Markuze <amarkuze@redhat.com>,
-	Xiubo Li <xiubo.li@clyso.com>
-Cc: Viacheslav Dubeyko <slava@dubeyko.com>,
-	ceph-devel@vger.kernel.org,
+        Fri, 25 Dec 2026 06:24:08 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] ceph: fix NULL pointer dereference in param_set_metrics()
-Date: Fri, 25 Dec 2026 22:22:58 +0800
-Message-ID: <20261225142258.3718783-1-flashhhhha@gmail.com>
-X-Mailer: git-send-email 2.43.0
+Subject: [PATCH] usb: gadget: snps_udc_plat: fix extcon, work, and IRQ lifecycle
+Date: Fri, 25 Dec 2026 21:24:02 +0700
+Message-Id: <20261225142402.1193905-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,81 +97,95 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-create_fs_client() adds the new client to ceph_fsc_list, but fsc->mdsc
-stays NULL until ceph_mdsc_init() is done.  If 0 is written to the
-disable_send_metrics module parameter in between, param_set_metrics()
-walks the list and uses the NULL mdsc of the client being mounted:
+udc_plat_probe() registers the extcon notifier before initializing
+udc->drd_work, leaving usbd_connect_notify() able to schedule an
+uninitialized work item. On probe failure and in udc_plat_remove(),
+drd_work is never cancelled and devm-managed udc->irq is not freed
+before freeing DMA pools and powering off the PHY. In addition,
+udc_plat_remove() unregisters the extcon notifier only after teardown.
 
-  BUG: KASAN: null-ptr-deref in queue_delayed_work_on+0xd3/0x160
-  Write of size 8 at addr 0000000000000c28 by task metrics_race/300
-  Call Trace:
-   queue_delayed_work_on+0xd3/0x160
-   param_set_metrics+0x14e/0x1e0
-   param_attr_store+0x199/0x300
-   module_attr_store+0x58/0x80
-   sysfs_kf_write+0xf2/0x150
-   kernfs_fop_write_iter+0x3a7/0x570
-   vfs_write+0x6be/0x11d0
-   ...
+Initialize drd_work before registering the extcon notifier, unregister
+the notifier and cancel drd_work before teardown, and free udc->irq
+before freeing DMA pools and powering off the PHY.
 
-The oops leaves ceph_fsc_lock locked, so later ceph mounts spin on it.
-
-Add the client to the list only after ceph_mdsc_init() has succeeded.
-Taking ceph_fsc_lock there also makes sure that param_set_metrics()
-sees the initialized delayed work.  No wakeup is lost, because sending
-metrics needs an MDS session, and opening one schedules the work.
-
-destroy_fs_client() still calls list_del() when ceph_mdsc_init() fails,
-so initialize metric_wakeup in create_fs_client() to keep that valid
-for a client that was never added.
-
-Fixes: 18f473b384a6 ("ceph: periodically send perf metrics to MDSes")
-Signed-off-by: Yingjie Wang <flashhhhha@gmail.com>
+Fixes: 1b9f35adb0ff ("usb: gadget: udc: Add Synopsys UDC Platform driver")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
 ---
-Tested on ceph-client testing 8b09d6b21963 in x86_64 QEMU guests with
-KASAN.  There was no Ceph cluster, so every mount fails after its
-timeout, and sending metrics to an MDS was not tested.
+ drivers/usb/gadget/udc/snps_udc_plat.c | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
- - 8 threads mounting and 4 threads writing 0 to disable_send_metrics:
-   the oops above within seconds without the patch, no report in two
-   35-second runs with it (548 mounts);
- - writing 1, starting a mount and writing 0 while it waits for the
-   monitor: the metrics work of that client still gets scheduled;
- - with ceph_mdsc_init() made to fail with -ENOMEM: mount returns the
-   error and no report.
-
- fs/ceph/super.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/fs/ceph/super.c b/fs/ceph/super.c
-index 1d6400b5fb30..31b3a6375e18 100644
---- a/fs/ceph/super.c
-+++ b/fs/ceph/super.c
-@@ -934,9 +934,7 @@ static struct ceph_fs_client *create_fs_client(struct ceph_mount_options *fsopt,
- 	hash_init(fsc->async_unlink_conflict);
- 	spin_lock_init(&fsc->async_unlink_conflict_lock);
+diff --git a/drivers/usb/gadget/udc/snps_udc_plat.c b/drivers/usb/gadget/udc/snps_udc_plat.c
+index 97b4f1cabfd6..1e33bace60c5 100644
+--- a/drivers/usb/gadget/udc/snps_udc_plat.c
++++ b/drivers/usb/gadget/udc/snps_udc_plat.c
+@@ -165,6 +165,7 @@ static int udc_plat_probe(struct platform_device *pdev)
+ 			goto exit_phy;
+ 		}
  
--	spin_lock(&ceph_fsc_lock);
--	list_add_tail(&fsc->metric_wakeup, &ceph_fsc_list);
--	spin_unlock(&ceph_fsc_lock);
-+	INIT_LIST_HEAD(&fsc->metric_wakeup);
++		INIT_DELAYED_WORK(&udc->drd_work, udc_drd_work);
+ 		udc->nb.notifier_call = usbd_connect_notify;
+ 		ret = extcon_register_notifier(udc->edev, EXTCON_USB,
+ 					       &udc->nb);
+@@ -180,7 +181,6 @@ static int udc_plat_probe(struct platform_device *pdev)
+ 		} else if (ret) {
+ 			udc->conn_type = ret;
+ 		}
+-		INIT_DELAYED_WORK(&udc->drd_work, udc_drd_work);
+ 	}
  
- 	return fsc;
+ 	/* init dma pools */
+@@ -200,18 +200,22 @@ static int udc_plat_probe(struct platform_device *pdev)
  
-@@ -1402,6 +1400,11 @@ static int ceph_get_tree(struct fs_context *fc)
- 	if (err < 0)
- 		goto out;
+ 	if (udc_probe(udc)) {
+ 		ret = -ENODEV;
+-		goto exit_dma;
++		goto exit_irq;
+ 	}
+ 	dev_info(dev, "Synopsys UDC platform driver probe successful\n");
  
-+	/* param_set_metrics() uses fsc->mdsc of every client on the list */
-+	spin_lock(&ceph_fsc_lock);
-+	list_add_tail(&fsc->metric_wakeup, &ceph_fsc_list);
-+	spin_unlock(&ceph_fsc_lock);
+ 	return 0;
+ 
++exit_irq:
++	devm_free_irq(dev, udc->irq, udc);
+ exit_dma:
+ 	if (use_dma)
+ 		free_dma_pools(udc);
+ exit_extcon:
+-	if (udc->edev)
++	if (udc->edev) {
+ 		extcon_unregister_notifier(udc->edev, EXTCON_USB, &udc->nb);
++		cancel_delayed_work_sync(&udc->drd_work);
++	}
+ exit_phy:
+ 	if (udc->udc_phy) {
+ 		phy_power_off(udc->udc_phy);
+@@ -226,11 +230,18 @@ static void udc_plat_remove(struct platform_device *pdev)
+ 
+ 	dev = platform_get_drvdata(pdev);
+ 
++	if (dev->edev) {
++		extcon_unregister_notifier(dev->edev, EXTCON_USB, &dev->nb);
++		cancel_delayed_work_sync(&dev->drd_work);
++	}
 +
- 	if (ceph_test_opt(fsc->client, NOSHARE))
- 		compare_super = NULL;
+ 	usb_del_gadget_udc(&dev->gadget);
+ 	/* gadget driver must not be registered */
+ 	if (WARN_ON(dev->driver))
+ 		return;
  
-
-base-commit: 8b09d6b219638e86a0f1a01e6035f742eb3c7a25
++	devm_free_irq(&pdev->dev, dev->irq, dev);
++
+ 	/* dma pool cleanup */
+ 	free_dma_pools(dev);
+ 
+@@ -240,7 +251,6 @@ static void udc_plat_remove(struct platform_device *pdev)
+ 
+ 	phy_power_off(dev->udc_phy);
+ 	phy_exit(dev->udc_phy);
+-	extcon_unregister_notifier(dev->edev, EXTCON_USB, &dev->nb);
+ 
+ 	dev_info(&pdev->dev, "Synopsys UDC platform driver removed\n");
+ }
 -- 
-2.43.0
+2.25.1
 
