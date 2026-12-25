@@ -1,59 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798183930;
-	b=X9KHo5GJzUDXeK8poa7AVLCaw9BJvEwN+zTzuFloDH9HkRB997G1o48mxRVOc6IGbDl6
-	 lI+K/CVg/3J6aUN3kZWPoiXtzvFfIUoQQ4Q4nxvKjFGaulplY1XFtrb4vGUMz8EBwvxVT
-	 FReh1dgG+/FXcczTPbbTpkgTcEOp6/KweW2zAW9fm54Zn1XwedX4cZNjSghxMZYT5oAQs
-	 +tjhHSa4sb1VDkZY+zpy72NlCerxFfIxo+flRXTB0PO7IE+u91i7lYgOyJX8aKrGuOSyL
-	 EDaHgC/61S/5I4dF76zwwEYRHB9lEHiMZGwIF5P5gH84DH72/cLRCXneHVyHNg9zPnw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798183930;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=VPJ4vYhCfkPgjBS6cnpofjvPMG0pnL4pQHTFMyZKqSw=;
-	b=EvV4jwulEpbBZKOOkXsxTh6STJC+H9i0lKRSOUyY7TuLxnrYIFxucNowtNshFnFNRRTR
-	 iLc9XHXvKS4BmFLdiTzffz2o61YRLoO66k6ynnLf0bT4lTf/cd/Jr8fLIzAlMbKrN+Cpg
-	 ncClX4i/45P0dreSVA0klUGuJ5ZOPmUCjC2oTch++2BpRJ2bVKok3/C3qNwTirzBvU3xA
-	 vAr6xgek4REcw5cU9ChRjsb6+tFXu0HqQAHByaGqwj2RWKFa8ED6DzCHMfXBJkQ3cc60o
-	 kISz7OVPLre2ggaxWaAkGgywzGfiR+2QJ2/OdtgZFHdmjtQm0tRV3IqqsGEmdGc4DMQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SjmggxFp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.229.7
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798184374;
+	b=nIyrgEIiwQqvuqjAue47XIaVdN9L6oUHf8wchl4oCsSKhazxX8PPVAr8nMFD3nMGiyqh
+	 DWkoXziEWawmgy6ITDJL2e0d/L+sjPNHJidZP+yqaKhLFP2l9wkWB30c83fPoARlJaKfa
+	 7tZCxl5It7RGGBAx4ESqvb4/DXX80SmAGF/CjSAMvOHqkSW8IR+XvpuxORUaIIwKrbumV
+	 WyB2jsmD5laT769Bb9PeITPqKgHjnRp/2TU6z0QYE0aHXeFgxgUYxm8fFbZHWuu7mK8lv
+	 M02IHZXWXwBHU9KstHU3ZHQLx9CLxRTxmD8iiTSHUjLQL/dh+oV0On9gst7k7UUtoMg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798184374;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=Z/f5vwa5oTbfqLPKFkt6aqNsbUSKHGiE4loQmE+7xLU=;
+	b=duXGT24aIH52LmHwILAgXe+CaIm7JunYOxzO/yaGQo/+wyhv7ac8bhzRGdO967piZhMK
+	 u7VMIbBM6RXuBRTXKe+dtZ1JNdUproxd1nrf7qQzw0jwDvdLIM1Rgx/KIbNz9p8IgEMJe
+	 GeqPBjKTm0NQOyfFQxVeIakaKuF4pQK3V7iuc5ptpeU0DrW9BkfFWTMeLt/dHMsommzAI
+	 fYEF3o3EEB7EIuTQIZkTzJsMDtFi7D/kS0zNK4sJOhrrbY6tv0h2I8wam/z87Xl9I+L3Z
+	 0z+axPsoYmZiReVpsUZL4zEUNR1220zR4CFln/LO6+NaOgUsVY1EeDKxIu7e+/1Qhow==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bTCVhrUJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.229.7
+Received: from mail-dy2-f7.google.com (mail-dy2-f7.google.com [74.125.229.7])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D6C5606A32A;
-	Fri, 25 Dec 2026 07:32:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EB4C606A31F
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 07:39:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EB4C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SjmggxFp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B0611F000D9;
-	Fri, 25 Dec 2026 07:32:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798183930;
-	bh=VPJ4vYhCfkPgjBS6cnpofjvPMG0pnL4pQHTFMyZKqSw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=SjmggxFp+TTcBiSYAshhqDggj/kybIuQRIQKov+uQ87qEwipEhVG+tBJhxcUsRpuP
-	 udu9N/1C4hC7bUjgYqnheZbhMzA1+8g/Sl56MZGEGwe9Uym78zW7xLT3y1+gRYL9IZ
-	 byamnAXW34k74SqjSgubWpM3CwEqecTORC1FSeDw2NX19F8S4BfXOBAy2ZQR+JsKpa
-	 xEdXx4XpG+cwVAEDchUUflCT8yV4KQVN0okhklsHQ9BOxGlQxA4mhTTaBXjlhoiXdD
-	 MIfsOES5KYFjzTCBZXX9KxQlfK12jV6Vhevt2eiSBpvd5HX/k0OdUw4RQqm9IclmDo
-	 /IAehyzMQ1Lig==
-Subject: Re: [PATCH can 2/2] selftests: can: add a test for vxcan with can-gw
- across namespaces
-From: netdev-bot+sashiko@kernel.org
-To: benjamin.aregger@kognetwork.ch
-Cc: mkl@pengutronix.de, mailhol@kernel.org, socketcan@hartkopp.net,
- shuah@kernel.org, luca.niederhauser@joluna.ch, linux-kernel@vger.kernel.org,
- linux-can@vger.kernel.org, linux-kselftest@vger.kernel.org, kuba@kernel.org
-Date: Fri, 25 Dec 2026 07:32:08 +0000
-Message-ID: <179818392897.3130.6471531445467693828@kernel.org>
-In-Reply-To: <20261223182614.3041744-3-benjamin.aregger@kognetwork.ch>
-References: <20261223182614.3041744-3-benjamin.aregger@kognetwork.ch>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bTCVhrUJ
+Received: by mail-dy2-f7.google.com with SMTP id 5a478bee46e88-38753d0732aso1297967eec.1
+        for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 23:39:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798184373; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LaFgGT42XAsOCJOqjDHzAT2zZFCH73S/ycG0KrV3ulXiK+gccwYjuERuk325k5jGG+
+         ThHcT9cjlPj0lQYYpCHtPXmyINQP/yMOYvk25U+lRukNlaRKGluvkzSIZuJeooEiIlmM
+         WrOtiop0yfV75A5Sx92qQQPmD3aRt0uqc1JJwe3fUX7KqMQwGDGJWSAK4VTlQcrrSuZ+
+         WpwubysROZUBShXZi/6TDPWfOhZ7JS/NhrbmW6X/J+Gd0GBNPJuVBiQ0aH/A9j6JWwUj
+         stZx1LwOxcw2/bKy6gIkARHm8OYI4nMg24OHrZxMaK03RuU1G91h7GZ1CagG/q6gJ5iW
+         92ew==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Z/f5vwa5oTbfqLPKFkt6aqNsbUSKHGiE4loQmE+7xLU=;
+        fh=yHx+XZdmY4OKwrxWh7V8lPJgzEmv0RKlR7lsOYria5w=;
+        b=KUpU7ARsek3DxvM2msibF85rApqTPCqhnqAD4V+UcO1vaafjnQDrlM+ehDf8+4u4nP
+         jdWV0U3HjbHJDb5xQ4NRCMmO0+BVyCLSoDQu/uy8Ecvs6J7M13xeicWBPeVnFhMl/X2y
+         7tbl9eK2p7u4/0yG7AcPEuRgSe8ArKt7+q91FQsMDOfk0hQyRiMGVKO0NLmqLtdz+4uY
+         bZmYp70pw76+ABWA+dwJKZyvWzNralHMHsi77BTsI3HKnDSIdzAAp1bo1SNXjYjhwN2M
+         N/w6tRiciTmF+W4jrGs3x67CDGx9ZfKOuDrlWuyoD4J4xr5CuHWMdJRFrtHXRHVy4Q4S
+         vI2g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798184373; x=1798789173; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Z/f5vwa5oTbfqLPKFkt6aqNsbUSKHGiE4loQmE+7xLU=;
+        b=bTCVhrUJFe9KtuUPF/91HDhhrYDJuK+HGUqksS9KWWrJx94enY2X6PWWqCi+hs1yyK
+         GZVbYt6+kFW/NP8EObAbaddcZkQSkAVrbxQvyraymfmXnB4C0NrkHo8U1u50BZcv0Hef
+         0dTUGpCUg3szIxISYd3Uwn41Wjyw2o9R1z+b/bGoaqOeeHNZpZVV0PYx+uDMb5CUMSJB
+         xPO1NM8ifCKVwtNJGJJMFI8zIqK6pM7r1aKkpg4u5BoYkJHoYORsqiScVXd33hUDWB5C
+         5SWhEeusCe5Mk2/+AS5FfBjspxjiWH0fFE7yIqy4nC0sUVVcx0Su6cAldvAhIM3oLelm
+         GGZw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798184373; x=1798789173;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Z/f5vwa5oTbfqLPKFkt6aqNsbUSKHGiE4loQmE+7xLU=;
+        b=xlaQ7LBUTsNlaWN7AERyihvFud3k1aLA1RydhSCQBhaonfDI/ieTxlKkR4RdQ9sIR5
+         9pvfuvDPVFl9Ywr+uD4F6mYYU2Gl+9nUcxnLn5zQtPyWT4zwtiCZoleYNJxJ92GiSnD9
+         auUUEgYTdre8xDLIO4SRO14SNZrSHeMDukC8MkRBioFeIn+FWkk8sZaIb7DuBd9mOo/l
+         4IN3wZhirTfcJjIAYcoPdgNWmveyd7j6pbR8V5kC7Xn6XFkVXg6WxkJoQoCFjlJPMeVz
+         Odd15tvvhMiof0k+m03yqB9BSTPKFHFQM2Tcv6UihPWMiMKhLF3oY5tT6NYAeRyhNn2q
+         w5ig==
+X-Gm-Message-State: AB4q+uGTqh/Cp8QpAv4mq55glqYwBv4AQ8C2/fQjCMZ/qyjvWsHjaMAA
+	w9fdbujy1mDbOZK8XZuxNc1E4X+Fc5P4Reqxe0mwvE+zsC1snHKtwY3AeMH9T119PQrby9z1W1V
+	dvwQ0dom+9P+53K72yL/jZi3MNlwTBX0=
+X-Gm-Gg: AZFdTZc7y/vP0h1AceXjPGLGXebRTpVsZd70ewMlvrnHnzp4gsiJeYceyFULIERzPsM
+	9CH0AeiMbabMuxlozKxyAHrs0HnwWtapP8Sih7xCpwpSWwOBl1zW3J9q9kgoZrWKtpWfpnhpnrp
+	Iie0o5WaGLPx+k4TmFe3S8B0D/52ETIDKeBghDh5nPoVtxpPbacb8/9//MBAD1tsDqw9rWTw5bC
+	JDenYSMPQF8Y1sYf09uyh4ml/fLy1j5ZlLYibQYLgelprWfftX6qv663Y57xcJEaiRrl031hv+e
+	ihL8VryR8t89pYRGaL0llxI4I7B5ciMjMkRscUyQniRysFeaDBdUvsl7IMSHivEabKh20WIOBXC
+	M7L65QZ94YOiRviJ0SkTZwozQruYG0FT16xn9Sh3JFgN8nGICT3op662ZBIwtZzXRxbq9x4Ydjp
+	lFifAmVYCNcjSSuiOXM6u+Teftuha3LDcfL76VmhoMN7SF8g==
+X-Received: by 2002:a05:7022:29c:20b0:1b2:366a:e7d1 with SMTP id
+ a92af1059eb24-1c9b837494bmr10390377c88.32.1798184372557; Thu, 24 Dec 2026
+ 23:39:32 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,650 +103,159 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261225023530.75263-1-cnfourt@gmail.com>
+In-Reply-To: <20261225023530.75263-1-cnfourt@gmail.com>
+From: Mark Anthony Agarro <markanthonyagarro@gmail.com>
+Date: Fri, 25 Dec 2026 02:39:20 -0500
+X-Gm-Features: Aa3M54qeEsxyTp9ai9d5qGRywpQcIMKjv8br2s0bh0OsoGcDzQrzVDndZ_F-8Ik
+Message-ID: <CAD-8RTCb2hCYLNaPGnAedwuFqfE2YFjHEwpEKvVkAaxTXxZBCA@mail.gmail.com>
+Subject: Re: [PATCH] wifi: mt76: mt7921: fix use-after-free in CSA worker
+To: linux-wireless@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 9 potential
-issue(s) to consider.
+I exercised this on MT7921-family hardware (MT7922 / mt7921e) via the
+morrownr/mt76 out-of-tree build (same driver code), kernel 7.4.0-rc4.
 
-Critical: 0 · High: 0 · Medium: 4 · Low: 5
+With the patch applied I triggered an in-place channel switch from the AP.
+The station followed it with no deauth and the same BSSID (i.e. a real
+channel switch, not a reconnect):
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+before:
+# iw dev wlp7s0 info | grep channel
+channel 85 (6375 MHz), width: 160 MHz, center1: 6345 MHz
+# iw dev wlp7s0 link
+Connected to aa:f8:ff:96:5d:e1 (on wlp7s0)
+SSID: UniFi_UCG_UX7
+freq: 6375.0
+signal: -34 dBm
+tx bitrate: 2401.9 MBit/s 160MHz HE-MCS 11 HE-NSS 2
 
-- [Medium] no_jobs_anywhere() in test_vxcan_gw.sh checks only the current
-  network namespace and those listed by `ip netns list`.
-- [Medium] test_vxcan_gw.sh changes the global can_gw module state before
-  it defines cleanup() and installs `trap cleanup EXIT`.
-- [Medium] cleanup() in test_vxcan_gw.sh unloads the system-wide can-gw
-  module at exit without checking again for gateway jobs.
-- [Medium] setup_topology() in test_vxcan_gw.sh ends the whole script
-  with `exit "$ksft_skip"` when a setup step fails.
-- [Low] The file header of test_vxcan_gw.sh says the frames "are routed
-  by can-gw in the peer's namespace".
-- [Low] test_no_return_to_sender() in test_vxcan_gw.sh passes when the
-  pair0-to-bus0 job has handled all frames and no frame arrives at can0.
-- [Low] count_received() in test_vxcan_gw.c uses `while (poll(&pfd, 1,
-  timeout_ms) > 0)`, so a poll() error ends the loop in the same way as…
-- [Low] test_vxcan_gw.c accesses plain char arrays through netlink
-  structure pointers.
-- [Low] selftests: can: missing CONFIG_CAN_RAW skip check in
-  test_vxcan_gw
+after:
+# iw dev wlp7s0 info | grep channel
+channel 169 (6795 MHz), width: 160 MHz, center1: 6825 MHz
+# iw dev wlp7s0 link
+Connected to aa:f8:ff:96:5d:e1 (on wlp7s0)
+SSID: UniFi_UCG_UX7
+freq: 6795.0
+signal: -40 dBm
+tx bitrate: 2401.9 MBit/s 160MHz HE-MCS 11 HE-NSS 2
 
---
+dmesg was cleared before the switch; across the switch the driver logged
+nothing and there was no splat:
 
-selftests: can: add a test for vxcan with can-gw across namespaces
+# dmesg -C ; <AP channel change> ; dmesg | \
+grep -ciE 'WARNING|KASAN|BUG:|call trace|use-after|refcount'
+0
 
-This commit adds test_vxcan_gw.sh and the helper test_vxcan_gw, which check
-that can-gw forwards frames arriving over a vxcan pair from another network
-namespace and does not return them to their sender. The script loads or
-reloads can-gw with max_hops=2 for the second check and restores the module
-state at exit.
+AP side (hostapd on the station's VAP) issued the switch:
 
-> diff --git a/tools/testing/selftests/net/can/test_vxcan_gw.c b/tools/testing/selftests/net/can/test_vxcan_gw.c
-> new file mode 100644
-> index 0000000000000..34094c49304a4
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/can/test_vxcan_gw.c
-> @@ -0,0 +1,284 @@
+wifi2ap13: IEEE 802.11 driver had channel switch:
+iface->freq=6375, freq=6795, ht=1, ... cf1=6745
+wifi2ap13: CTRL-EVENT-CHANNEL-SWITCH freq=6795 ht_enabled=1
+ch_offset=1 ch_width=320 MHz cf1=6745 cf2=0 is_dfs0=0 dfs=0
 
-[ ... ]
+and its station table kept the same entry (association time continuous,
+not reset), confirming the client rode the switch rather than
+reassociating:
 
-> +static int count_received(int sock, int timeout_ms)
-> +{
-> +	struct pollfd pfd = {
-> +		.fd = sock,
-> +		.events = POLLIN,
-> +	};
-> +	struct can_frame frame;
-> +	int received = 0;
+# wlanconfig wifi2ap13 list sta
+ADDR AID CHAN ... ASSOCTIME ...
+ac:f2:3c:7e:09:bd 1 169 ... 00:06:28 ...
+
+So the added mt7921_add_chanctx()/mt7921_remove_chanctx() mutex did not
+deadlock on the connect or channel-switch paths, and mt7921_csa_work()
+completed cleanly.
+
+Caveat: this is a single switch on a non-KASAN kernel, so I did not force
+the concurrent-teardown window the patch addresses -- it confirms the CSA
+path runs cleanly with the fix rather than reproducing the race itself.
+
+Tested-by: Mark Anthony Agarro <markanthonyagarro@gmail.com>
+
+On Thu, Dec 24, 2026 09:35 PM, Gris Ge <cnfourt@gmail.com> wrote:
+>
+> `mt7921_csa_work()` reads `dev->new_ctx` under `dev->mt76.mutex`, but
+> `mt7921_add_chanctx()` and `mt7921_remove_chanctx()` update the pointer
+> without holding that mutex. The worker therefore races with a concurrent
+> teardown: mac80211 frees the reserved channel context (calling
+> `drv_remove_chanctx()`) before `drv_abort_channel_switch()` cancels the
+> worker, so it can use a context that was just cleared and freed.
+>
+> `mt7921_channel_switch_rx_beacon()` is serialized with the writers by the
+> wiphy mutex; the worker is not.
+>
+> Protect `dev->new_ctx` with `dev->mt76.mutex` in add_chanctx() and
+> remove_chanctx(), and validate it under the lock in `mt7921_csa_work()`.
+> Keep a local pointer so the context can neither become NULL nor be freed
+> while it is being used.
+>
+> `mt76_connac_mcu_uni_set_chctx()` tolerates a NULL context by falling
+> back to the current phy chandef, so this race does not always crash, but
+> it can still dereference a freed context and silently program the wrong
+> channel.
+>
+> Fixes: 8aa2f59260eb ("wifi: mt76: mt7921: introduce CSA support")
+> Cc: stable@vger.kernel.org # 6.14+
+> Signed-off-by: Gris Ge <cnfourt@gmail.com>
+> ---
+> Compile-tested only; I do not have MT7921 hardware to exercise the CSA path.
+> Reference: https://lore.kernel.org/linux-wireless/20261025140123.12056-1-cnfourt@gmail.com/
+>
+>  drivers/net/wireless/mediatek/mt76/mt7921/main.c | 14 +++++++++++++-
+>  1 file changed, 13 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/main.c b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
+> index 9b13e9c25cf3..6a575a2763f0 100644
+> --- a/drivers/net/wireless/mediatek/mt76/mt7921/main.c
+> +++ b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
+> @@ -1394,7 +1394,10 @@ mt7921_add_chanctx(struct ieee80211_hw *hw,
+>  {
+>         struct mt792x_dev *dev = mt792x_hw_dev(hw);
+>
+> +       mutex_lock(&dev->mt76.mutex);
+>         dev->new_ctx = ctx;
+> +       mutex_unlock(&dev->mt76.mutex);
 > +
-> +	while (poll(&pfd, 1, timeout_ms) > 0) {
-
-[Severity: Low]
-This doesn't look like a bug that can be hit today, but should
-count_received() in test_vxcan_gw.c tell a poll() error apart from a timeout?
-
-If poll() returned -1, the loop would end as if the interface had gone quiet.
-The helper would print the count so far and exit with 0, and
-test_no_return_to_sender() accepts a count of 0 as success.
-
-I found no way for this call to return -1: there is one valid pollfd, no
-signal handler is installed, and a socket error is reported as POLLERR and
-then caught by recvmsg(). An explicit check for a negative return value would
-only be a cleanup.
-
-[ ... ]
-
-> +static void add_job(const char *src, const char *dst, int echo)
-> +{
-
-[ ... ]
-
-> +	char reply[NLMSG_SPACE(sizeof(struct nlmsgerr)) + sizeof(req)];
-> +	struct nlmsghdr *nh = (struct nlmsghdr *)reply;
-> +	struct nlmsgerr *err = NLMSG_DATA(nh);
-
-[Severity: Low]
-Is reply[] guaranteed to be aligned for struct nlmsghdr in add_job() in
-test_vxcan_gw.c?
-
-struct nlmsghdr has __u32 members and needs 4-byte alignment, but a plain char
-array on the stack does not promise that. The NLMSG_* macros align offsets
-only, not the base address. dump_jobs() does the same with its receive buffer:
-
-	char reply[8192];
-	...
-	struct nlmsghdr *nh = (struct nlmsghdr *)reply;
-
-These accesses also go against strict aliasing, which applies to code under
-tools/. The net/can Makefile builds with -O2 and without -fno-strict-aliasing.
-add_attribute() has the aliasing part of this as well, since it stores through
-a struct rtattr pointer into char attributes[64].
-
-I have not seen a failure on a specific compiler or architecture.
-
-Could the receive buffers be a union with struct nlmsghdr, or could this use
-typed request and ack structures as j1939_gw.c does with struct cgw_req and
-struct cgw_ack?
-
-[ ... ]
-
-> diff --git a/tools/testing/selftests/net/can/test_vxcan_gw.sh b/tools/testing/selftests/net/can/test_vxcan_gw.sh
-> new file mode 100755
-> index 0000000000000..ab5cbd2cb5701
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/can/test_vxcan_gw.sh
-> @@ -0,0 +1,202 @@
-> +#!/bin/bash
-> +# SPDX-License-Identifier: GPL-2.0
-> +#
-> +# CAN frames that cross network namespaces over a vxcan pair and are routed by
-> +# can-gw in the peer's namespace.
-
-[Severity: Low]
-This isn't a functional problem, but which end does "the peer" refer to in the
-file header of test_vxcan_gw.sh?
-
-Here, and in the next paragraph of the header, it is the receiving end, pair0
-in NS_GW. The comment above setup_topology() and the check messages use "the
-peer" for can0 in NS_BOX, the namespace without the gateway jobs.
-
-Would naming the end in the header, for example "the receiving end, pair0",
-avoid the mixup?
-
-[ ... ]
-
-> +setup_topology()
-> +{
-> +	local fillers=$1
-> +	local i
+>         return 0;
+>  }
+>
+> @@ -1404,8 +1407,10 @@ mt7921_remove_chanctx(struct ieee80211_hw *hw,
+>  {
+>         struct mt792x_dev *dev = mt792x_hw_dev(hw);
+>
+> +       mutex_lock(&dev->mt76.mutex);
+>         if (dev->new_ctx == ctx)
+>                 dev->new_ctx = NULL;
+> +       mutex_unlock(&dev->mt76.mutex);
+>  }
+>
+>  static void
+> @@ -1501,6 +1506,7 @@ static int mt7921_switch_vif_chanctx(struct ieee80211_hw *hw,
+>
+>  void mt7921_csa_work(struct work_struct *work)
+>  {
+> +       struct ieee80211_chanctx_conf *ctx;
+>         struct mt792x_vif *mvif;
+>         struct mt792x_dev *dev;
+>         struct ieee80211_vif *vif;
+> @@ -1512,8 +1518,14 @@ void mt7921_csa_work(struct work_struct *work)
+>         vif = container_of((void *)mvif, struct ieee80211_vif, drv_priv);
+>
+>         mt792x_mutex_acquire(dev);
+> +       ctx = dev->new_ctx;
+> +       if (!ctx) {
+> +               mt792x_mutex_release(dev);
+> +               return;
+> +       }
 > +
-> +	setup_ns NS_GW NS_BOX || exit "$ksft_skip"
-> +
-> +	if ! ip -n "$NS_GW" link add name bus0 type vcan; then
-> +		echo "SKIP: cannot create a vcan interface"
-> +		exit "$ksft_skip"
-> +	fi
-
-[Severity: Medium]
-Can these exits in setup_topology() in test_vxcan_gw.sh hide a failure from an
-earlier test?
-
-setup_topology() is called by each of the three tests, and tests_run() runs
-them in the main shell, so an exit here ends the whole script:
-
-test_forward_same_index()
-    log_test()                 <- failure merged into EXIT_STATUS
-test_forward_other_index()
-    setup_topology()
-        setup_ns, vcan or vxcan creation fails
-        exit "$ksft_skip"      <- exit "$EXIT_STATUS" is never reached
-
-The runner then records a skip although a test has failed. The same applies to
-the exit after the vxcan pair creation.
-
-Could the skip be merged with EXIT_STATUS through ksft_exit_status_merge()
-before exiting, or could this use log_test_skip and return?
-
-[ ... ]
-
-> +test_no_return_to_sender()
-> +{
-
-[ ... ]
-
-> +	returned=$(box send-count-rx can0 "$FRAMES" "$QUIET_MS")
-> +	all_forwarded
-> +	check_err $? "$(gw handled pair0 bus0) of $FRAMES frames forwarded"
-> +	[ "$returned" = 0 ]
-> +	check_err $? "$returned of $FRAMES frames returned to their sender"
-
-[Severity: Low]
-This works on the current tree, but would test_no_return_to_sender() in
-test_vxcan_gw.sh notice if the echoed frames stopped reaching the job from
-bus0 to pair0?
-
-all_forwarded only looks at the job from pair0 to bus0. Its counter is
-incremented in can_can_gw_rcv() when can_send() succeeds, which says nothing
-about delivery of the echo to the reverse job.
-
-When the incoming interface check suppresses a frame, no counter changes:
-
-net/can/gw.c:can_can_gw_rcv() {
-    ...
-	if (!(gwj->flags & CGW_FLAGS_CAN_IIF_TX_OK) &&
-	    csx->can_iif == gwj->dst.dev->ifindex)
-		return;
-    ...
-}
-
-So a missing echo and a suppressed frame look the same to the test. A frame
-that is wrongly forwarded and then dropped in vxcan_xmit() is not noticed
-either, because vxcan_xmit() returns NETDEV_TX_OK on its drop paths.
-
-Could the test also check that the job from bus0 to pair0 has handled 0
-frames, and perhaps add a positive control with CGW_FLAGS_CAN_IIF_TX_OK?
-
-[ ... ]
-
-> +# Removing can-gw removes the jobs of every namespace. From here only the
-> +# current namespace and the named ones can be looked at.
-> +no_jobs_anywhere()
-> +{
-> +	local ns
-> +
-> +	"$test_dir/test_vxcan_gw" no-jobs || return 1
-> +	for ns in $(ip netns list | cut -d' ' -f1); do
-> +		ip netns exec "$ns" "$test_dir/test_vxcan_gw" no-jobs ||
-> +			return 1
-> +	done
-> +}
-
-[Severity: Medium]
-Can this delete gateway jobs that no_jobs_anywhere() in test_vxcan_gw.sh did
-not see?
-
-When can_gw is loaded with max_hops=1 and this function finds no jobs, the
-script unloads the module. Jobs hold no module reference, so the unload
-succeeds even if jobs exist, and it removes them in every namespace:
-
-cgw_module_exit()
-    unregister_pernet_subsys()
-        cangw_pernet_exit_batch()
-            cgw_remove_all_jobs()
-
-Jobs in unnamed namespaces, for example those of container runtimes, are
-missed here. So are jobs in the initial namespace under run_kselftest.sh -n,
-because runner.sh then starts the test through ip netns exec. A failure of
-ip netns list is not detected either.
-
-Reloading the module does not bring these jobs back. The commit message says:
-
-    and leaves the module as it found it: not loaded, or loaded
-    with the default. Jobs in a namespace without a name are not seen.
-
-It does not mention that the unseen jobs are deleted.
-
-Would it be better to skip the two-hop check when the module is already
-loaded, or to make the reload opt-in?
-
-> +
-> +# rtnetlink does not load can-gw on demand, and max_hops can only be set when
-> +# the module is loaded. The last test needs two hops: load the module with
-> +# them, or load it again when another test left it with the default of one
-> +# hop and no job is in use.
-> +GW_MODULE=kept
-> +if [ ! -d /sys/module/can_gw ]; then
-> +	modprobe -q can-gw max_hops=2 2>/dev/null && GW_MODULE=loaded
-> +elif [ "$(cat "$MAX_HOPS")" -lt 2 ] && no_jobs_anywhere &&
-> +     modprobe -q -r can-gw 2>/dev/null; then
-> +	modprobe -q can-gw max_hops=2
-> +	GW_MODULE=reloaded
-> +fi
-> +if [ ! -r "$MAX_HOPS" ]; then
-> +	echo "SKIP: no CAN gateway (CONFIG_CAN_GW)"
-> +	exit "$ksft_skip"
-> +fi
-
-[Severity: Medium]
-What restores can-gw in test_vxcan_gw.sh if the load with max_hops=2 fails
-after the unload has succeeded?
-
-The result of that modprobe is not checked. If it fails, $MAX_HOPS does not
-exist and the script exits here, before cleanup() is defined and before this
-line further down:
-
-	trap cleanup EXIT
-
-The module was loaded at the start and is now left unloaded. A SIGINT or
-SIGTERM before the trap is installed can also leave it unloaded, or loaded
-with max_hops=2.
-
-The commit message says that only "the check" is skipped when the module
-cannot be loaded again. In this case the two forwarding tests, which work with
-one hop, are skipped as well.
-
-Could cleanup() and the trap be set up before the module is touched, with
-GW_MODULE=reloaded set right after the unload and a fallback to a plain
-modprobe can-gw?
-
-> +
-> +# Leave can-gw as it was found.
-> +cleanup()
-> +{
-> +	cleanup_all_ns
-> +	case "$GW_MODULE" in
-> +	loaded)
-> +		modprobe -q -r can-gw
-> +		;;
-> +	reloaded)
-> +		modprobe -q -r can-gw
-> +		modprobe -q can-gw
-> +		;;
-> +	esac
-> +}
-
-[Severity: Medium]
-Can cleanup() in test_vxcan_gw.sh remove jobs that another process added while
-the test was running?
-
-Both branches unload can-gw without calling no_jobs_anywhere() again, and
-existing jobs do not prevent the unload. For example, run_kselftest.sh -n
-starts the tests in parallel:
-
-test_vxcan_gw.sh                    J1939 test
-modprobe can-gw max_hops=2
-                                    modprobe can-gw   <- already loaded
-                                    adds its gateway jobs
-cleanup()
-    modprobe -r can-gw              <- its jobs are gone
-
-There is a smaller window at the start, because the scan in no_jobs_anywhere()
-and the following unload are separate steps.
-
-If another process loads can-gw between the unload and the reload, the module
-comes back with max_hops=1. GW_MODULE is still set to reloaded, so cleanup()
-unloads the module under that user too.
-
-Checking for jobs again after cleanup_all_ns would narrow the window but not
-close it. Could the test avoid unloading a module that was already loaded?
-
-[ ... ]
-
-> @@ -0,0 +1,284 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * Helper of test_vxcan_gw.sh: the CAN gateway's netlink interface and raw CAN
-> + * sockets, so that the test needs nothing but ip(8).
-> + *
-> + *   test_vxcan_gw add-job SRC DST [echo]
-> + *	add a can-gw job that routes frames from SRC to DST
-> + *   test_vxcan_gw handled SRC DST
-> + *	print the number of frames that job has handled
-> + *   test_vxcan_gw no-jobs
-> + *	exit with 0 when this namespace has no can-gw jobs
-> + *   test_vxcan_gw send IF COUNT
-> + *	send COUNT frames on IF
-> + *   test_vxcan_gw send-count-rx IF COUNT TIMEOUT_MS
-> + *	send COUNT frames on IF and print how many frames come in over IF
-> + *	until it has been quiet for TIMEOUT_MS milliseconds
-> + */
-> +
-> +#include <poll.h>
-> +#include <stdio.h>
-> +#include <stdlib.h>
-> +#include <string.h>
-> +#include <unistd.h>
-> +
-> +#include <sys/socket.h>
-> +#include <sys/uio.h>
-> +#include <net/if.h>
-> +
-> +#include <linux/can.h>
-> +#include <linux/can/gw.h>
-> +#include <linux/can/raw.h>
-> +#include <linux/netlink.h>
-> +#include <linux/rtnetlink.h>
-> +
-> +#define TEST_CAN_ID 0x123
-> +
-> +struct gw_request {
-> +	struct nlmsghdr nh;
-> +	struct rtcanmsg rtcan;
-> +	char attributes[64];
-> +};
-> +
-> +static unsigned int ifindex_of(const char *ifname)
-> +{
-> +	unsigned int ifindex = if_nametoindex(ifname);
-> +
-> +	if (!ifindex) {
-> +		fprintf(stderr, "%s: no such interface\n", ifname);
-> +		exit(1);
-> +	}
-> +
-> +	return ifindex;
-> +}
-> +
-> +static int open_can_socket(const char *ifname)
-> +{
-> +	struct sockaddr_can addr = {
-> +		.can_family = AF_CAN,
-> +		.can_ifindex = ifindex_of(ifname),
-> +	};
-> +	int sock;
-> +
-> +	sock = socket(PF_CAN, SOCK_RAW, CAN_RAW);
-> +	if (sock < 0 || bind(sock, (struct sockaddr *)&addr, sizeof(addr)) < 0) {
-> +		perror("CAN socket");
-> +		exit(1);
-> +	}
-> +
-> +	return sock;
-> +}
-> +
-> +static int open_netlink_socket(void)
-> +{
-> +	int sock;
-> +
-> +	sock = socket(AF_NETLINK, SOCK_RAW, NETLINK_ROUTE);
-> +	if (sock < 0) {
-> +		perror("netlink socket");
-> +		exit(1);
-> +	}
-> +
-> +	return sock;
-> +}
-> +
-> +static void send_frames(int sock, int count)
-> +{
-> +	struct can_frame frame = {
-> +		.can_id = TEST_CAN_ID,
-> +		.len = 1,
-> +	};
-> +	int i;
-> +
-> +	for (i = 0; i < count; i++) {
-> +		frame.data[0] = i;
-> +		if (write(sock, &frame, sizeof(frame)) != sizeof(frame)) {
-> +			perror("write");
-> +			exit(1);
-> +		}
-> +	}
-> +}
-> +
-> +/*
-> + * Count the frames that come in over the interface. A frame that another
-> + * local socket sent on it is delivered as well and carries MSG_DONTROUTE.
-> + */
-> +static int count_received(int sock, int timeout_ms)
-> +{
-> +	struct pollfd pfd = {
-> +		.fd = sock,
-> +		.events = POLLIN,
-> +	};
-> +	struct can_frame frame;
-> +	int received = 0;
-> +
-> +	while (poll(&pfd, 1, timeout_ms) > 0) {
-> +		struct iovec iov = {
-> +			.iov_base = &frame,
-> +			.iov_len = sizeof(frame),
-> +		};
-> +		struct msghdr msg = {
-> +			.msg_iov = &iov,
-> +			.msg_iovlen = 1,
-> +		};
-> +
-> +		if (recvmsg(sock, &msg, 0) < 0) {
-> +			perror("recvmsg");
-> +			exit(1);
-> +		}
-> +		if (!(msg.msg_flags & MSG_DONTROUTE))
-> +			received++;
-> +	}
-> +
-> +	return received;
-> +}
-> +
-> +static void add_attribute(struct nlmsghdr *nh, unsigned short type, __u32 value)
-> +{
-> +	struct rtattr *rta;
-> +
-> +	rta = (struct rtattr *)((char *)nh + NLMSG_ALIGN(nh->nlmsg_len));
-> +	rta->rta_type = type;
-> +	rta->rta_len = RTA_LENGTH(sizeof(value));
-> +	memcpy(RTA_DATA(rta), &value, sizeof(value));
-> +	nh->nlmsg_len = NLMSG_ALIGN(nh->nlmsg_len) + RTA_ALIGN(rta->rta_len);
-> +}
-> +
-> +static void add_job(const char *src, const char *dst, int echo)
-> +{
-> +	struct gw_request req = {
-> +		.nh.nlmsg_len = NLMSG_LENGTH(sizeof(struct rtcanmsg)),
-> +		.nh.nlmsg_type = RTM_NEWROUTE,
-> +		.nh.nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK,
-> +		.rtcan.can_family = AF_CAN,
-> +		.rtcan.gwtype = CGW_TYPE_CAN_CAN,
-> +		.rtcan.flags = echo ? CGW_FLAGS_CAN_ECHO : 0,
-> +	};
-> +	char reply[NLMSG_SPACE(sizeof(struct nlmsgerr)) + sizeof(req)];
-> +	struct nlmsghdr *nh = (struct nlmsghdr *)reply;
-> +	struct nlmsgerr *err = NLMSG_DATA(nh);
-> +	int sock = open_netlink_socket();
-> +
-> +	add_attribute(&req.nh, CGW_SRC_IF, ifindex_of(src));
-> +	add_attribute(&req.nh, CGW_DST_IF, ifindex_of(dst));
-> +
-> +	if (send(sock, &req, req.nh.nlmsg_len, 0) < 0 ||
-> +	    recv(sock, reply, sizeof(reply), 0) < 0) {
-> +		perror("netlink");
-> +		exit(1);
-> +	}
-> +	if (nh->nlmsg_type != NLMSG_ERROR || err->error) {
-> +		fprintf(stderr, "adding the job from %s to %s failed: %s\n",
-> +			src, dst, strerror(-err->error));
-> +		exit(1);
-> +	}
-> +
-> +	close(sock);
-> +}
-> +
-> +/*
-> + * Go through a dump of all jobs of this namespace. Return the number of jobs
-> + * and put the handled counter of the one from src to dst into *handled, which
-> + * is left alone when there is no such job.
-> + */
-> +static int dump_jobs(__u32 src, __u32 dst, long *handled)
-> +{
-> +	struct gw_request req = {
-> +		.nh.nlmsg_len = NLMSG_LENGTH(sizeof(struct rtcanmsg)),
-> +		.nh.nlmsg_type = RTM_GETROUTE,
-> +		.nh.nlmsg_flags = NLM_F_REQUEST | NLM_F_DUMP,
-> +		.rtcan.can_family = AF_CAN,
-> +	};
-> +	int sock = open_netlink_socket();
-> +	char reply[8192];
-> +	int jobs = 0;
-> +
-> +	if (send(sock, &req, req.nh.nlmsg_len, 0) < 0) {
-> +		perror("netlink");
-> +		exit(1);
-> +	}
-> +
-> +	for (;;) {
-> +		struct nlmsghdr *nh = (struct nlmsghdr *)reply;
-> +		int len = recv(sock, reply, sizeof(reply), 0);
-> +
-> +		if (len <= 0) {
-> +			perror("netlink");
-> +			exit(1);
-> +		}
-> +
-> +		for (; NLMSG_OK(nh, len); nh = NLMSG_NEXT(nh, len)) {
-> +			__u32 job_src = 0, job_dst = 0, job_handled = 0;
-> +			struct rtattr *rta;
-> +			int rta_len;
-> +
-> +			if (nh->nlmsg_type == NLMSG_DONE) {
-> +				close(sock);
-> +				return jobs;
-> +			}
-> +			if (nh->nlmsg_type != RTM_NEWROUTE) {
-> +				fprintf(stderr, "cannot dump the jobs\n");
-> +				exit(1);
-> +			}
-> +
-> +			rta = (struct rtattr *)((char *)NLMSG_DATA(nh) +
-> +				NLMSG_ALIGN(sizeof(struct rtcanmsg)));
-> +			rta_len = NLMSG_PAYLOAD(nh, sizeof(struct rtcanmsg));
-> +			for (; RTA_OK(rta, rta_len); rta = RTA_NEXT(rta, rta_len)) {
-> +				__u32 value;
-> +
-> +				if (RTA_PAYLOAD(rta) != sizeof(value))
-> +					continue;
-> +				memcpy(&value, RTA_DATA(rta), sizeof(value));
-> +				if (rta->rta_type == CGW_SRC_IF)
-> +					job_src = value;
-> +				else if (rta->rta_type == CGW_DST_IF)
-> +					job_dst = value;
-> +				else if (rta->rta_type == CGW_HANDLED)
-> +					job_handled = value;
-> +			}
-> +
-> +			jobs++;
-> +			if (job_src == src && job_dst == dst)
-> +				*handled = job_handled;
-> +		}
-> +	}
-> +}
-> +
-> +static void print_handled(const char *src, const char *dst)
-> +{
-> +	long handled = -1;
-> +
-> +	dump_jobs(ifindex_of(src), ifindex_of(dst), &handled);
-> +	if (handled < 0) {
-> +		fprintf(stderr, "no job from %s to %s\n", src, dst);
-> +		exit(1);
-> +	}
-> +	printf("%ld\n", handled);
-> +}
-> +
-> +int main(int argc, char **argv)
-> +{
-> +	if (argc >= 4 && !strcmp(argv[1], "add-job")) {
-> +		add_job(argv[2], argv[3], argc > 4 && !strcmp(argv[4], "echo"));
-> +	} else if (argc == 4 && !strcmp(argv[1], "handled")) {
-> +		print_handled(argv[2], argv[3]);
-> +	} else if (argc == 2 && !strcmp(argv[1], "no-jobs")) {
-> +		long unused;
-> +
-> +		return dump_jobs(0, 0, &unused) ? 1 : 0;
-> +	} else if (argc == 4 && !strcmp(argv[1], "send")) {
-> +		send_frames(open_can_socket(argv[2]), atoi(argv[3]));
-> +	} else if (argc == 5 && !strcmp(argv[1], "send-count-rx")) {
-> +		int rx_sock = open_can_socket(argv[2]);
-> +
-> +		send_frames(open_can_socket(argv[2]), atoi(argv[3]));
-> +		printf("%d\n", count_received(rx_sock, atoi(argv[4])));
-> +	} else {
-> +		fprintf(stderr, "usage: see the comment at the top of %s.c\n",
-> +			argv[0]);
-> +		return 1;
-> +	}
-> +
-> +	return 0;
-> +}
-
-[Severity: Low]
-Should test_vxcan_gw.sh skip instead of fail when the kernel is built
-without CONFIG_CAN_RAW?
-
-The script skips when can-gw, vcan or vxcan is not available, but it
-never checks for raw CAN sockets. CONFIG_CAN_RAW is a separate option
-that CONFIG_CAN_GW, CONFIG_CAN_VCAN and CONFIG_CAN_VXCAN do not select.
-Without it, setup_topology() and gw add-job still succeed. Then the
-socket() call in open_can_socket() fails and the helper exits with 1,
-the same status as for any other error.
-
-check_forwarding() records that as a "cannot send" failure.
-test_no_return_to_sender() does not look at the exit status of
-box send-count-rx, so it reports "0 of 10 frames forwarded". That is
-the message the commit log gives for a kernel without the fix, so a
-missing config option can be mistaken for the bug under test.
-
-This only affects custom configurations, since CONFIG_CAN_RAW defaults
-to y and is listed in the net/can selftests config.
-
-The J1939 helpers in the same directory probe for the protocol with
-can_proto_missing() in j1939_helpers.c and skip when it is missing.
-Could this test do something similar, for example with a probe command
-in the helper that the script calls before it touches the can-gw module,
-and exit with $ksft_skip if socket() fails with EPROTONOSUPPORT or
-EAFNOSUPPORT?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223182614.3041744-1-benjamin.aregger%40kognetwork.ch
+>         ret = mt76_connac_mcu_uni_set_chctx(mvif->phy->mt76, &mvif->bss_conf.mt76,
+> -                                           dev->new_ctx);
+> +                                           ctx);
+>         mt792x_mutex_release(dev);
+>
+>         ieee80211_chswitch_done(vif, !ret, 0);
+> --
+> 2.98.0
+>
