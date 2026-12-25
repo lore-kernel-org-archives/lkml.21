@@ -1,56 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.21.217.86
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798223527;
-	b=ENM/V5mjq6J3ZhV4rRW0aBSboUXlnSD22bWFczn4CkiQ8YiAI96N8cacxiZQJiwVwxZT
-	 AQiXqLB1gGc67oHNl0PtyvneXu4vbc5CvY//+9e+BG7g9Npnlmyu89N2Xt9ZrlhTE+Xaj
-	 W9i4l+jlJxjbxWWJOxFHXeB3JjAHESLq+QsvBM0lP0Hc93qkK2IyqgdeV6oVzoKWCle0y
-	 fUX8Ziw8PkTVIgnrj5eUe+f2c4EqCRvZRzSrENeosF/RVl4fdIWPhqumQM/7Qh8cItKdc
-	 7NTAPFl0ZB2ryUpmJfrqQMOPZr9HeQACYdM4AaP1K/PBRuWsS+aVPArhVdQINc3dSIA==
+	t=1798223566;
+	b=sFsELeaxFe9yJruYOqxzIM//2NmGWG3gdraTWw6UMuXm26wdtI4MQlwfsUWa2OBRsa/f
+	 XyNg4/B92fjFQnrDItLgTCiAuehQCAERbw9rjEP5borPV+Lq6d4jbPJiUha+iXRLY0CJD
+	 OTh3vcT+gjCQSXWFIgAO3hZcAVysluQwPGOweIZZVeaICG6LyBh+QtvTxv5Qdk/X1JJqe
+	 gRkrsyCIQULcTYTlxf2ZZFRSazT29oDBs2tf/QKWzaOyXrbVa1gZrj+DfP1GOZpXgTAsV
+	 65xzRu1LX73+rNvj4g9KpeLY8le4SWr9XgGn89TYNDppyW57ueL6K7LOoRqYmOIG2bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798223527;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Z8OEuPG3urqREqw3ky3LwZtopWDwQwZhY0VGjd3m1ho=;
-	b=47Qj7nJ/SCowT5XTf9x/qi/Cl381dhVVml+3k87XJRA/jxBgXHuJVB4+x2hj0ALfEUeH
-	 5eYBpeGPrb0zLytvwyl5/uKwSbbqUEtc1cZpck/y5dN5QykqZ3+X+bfOubO/7SJmq9MGm
-	 8KKRrL5zVaBoceIQKXUBqa6pwcAJ44JL8h29lU4GiHeT6WDy4jNeJLHwq13DxqSv5dHqR
-	 Rbm6Bqw+zKf36+B7oC3eNiiQ8YTe6cbq3JFvJPKByCNXKJ+iMeVwnj0GmMpRZxbOkTwu8
-	 EiIbIEID4ARoFS1/J/Y2qenO3ERFINktwouiRyJCuDXJrLSNgUJjNslgvMBSMM4Vz/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798223566;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:Sender;
+	bh=qjmlnvf84hgXpQTFxeVlm0zrsWA/ugjZqUiEFFYqJOA=;
+	b=k95kdmBxPLwCUl93QtNJJMb3GGRz1f8zVpC/PSlqNVr+vQAtW4rURATKGXYcUunl8q5R
+	 DMSpmTWJ/yE0gLDC44z/bXVYr1LnHkIqJAws2KZfnfzWfaeS68/oM0yWtQ1au1TnvhOvT
+	 FUAfJYRTIm/X5RRcdn+dG0sQPEBUzLzu5KUvfxPoO0mnm/K0+iLb+ZixSBv1D1cnWr91o
+	 EZeTp/XbP4UpRgsIutEXu/xH0VizA7L4SH/RPiapBr4RwtC7rkpgXbX3PYwozj+dpZW5G
+	 pTNyomgwSvSiNTAnM3hw0xlIhw/QeHog02KCQMxY6m0WdQuXA2LF/p6/o09/o/MLCQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=FOupqFKV;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=hosting.lv;
+	spf=fail smtp.mailfrom=mail.hosting.lv;
+	dkim=pass header.d=hosting.lv header.i=@hosting.lv header.a=rsa-sha256 header.s=mail header.b=DM50iauX;
+	arc=none smtp.remote-ip=213.21.217.86
+Received: from smtp.hosting.lv (smtp.hosting.lv [213.21.217.86])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F8A1606A31A;
-	Fri, 25 Dec 2026 18:32:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F8A1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACA23606A31A;
+	Fri, 25 Dec 2026 18:32:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACA23606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hosting.lv
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=mail.hosting.lv
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=FOupqFKV
-Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 9D41B534020E;
-	Fri, 25 Dec 2026 19:32:01 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1798223521;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=Z8OEuPG3urqREqw3ky3LwZtopWDwQwZhY0VGjd3m1ho=;
-	b=FOupqFKVLUV0mF+vSQ3L5M1u+DpPNs0ZV7GeT9GtBx045zDFu/zZoE8lDe2qe4sBVHwIZi
-	oH6kmiez+St7RPkKqr5FlB75hLmwZGRfqdneoTsSOK9tf+WDfFpWHf0j+YCMUJoRrK6+Bf
-	ndAI5W/HV+KtbA55otkMu7DrkziWkqA=
-Message-ID: <8ce20327-7e9c-42e8-9dee-b0a8197b280d@ixit.cz>
-Date: Fri, 25 Dec 2026 19:32:01 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=hosting.lv header.i=@hosting.lv header.a=rsa-sha256 header.s=mail header.b=DM50iauX
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=hosting.lv;
+	 s=mail; h=Sender:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:
+	Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+	List-Post:List-Owner:List-Archive;
+	bh=qjmlnvf84hgXpQTFxeVlm0zrsWA/ugjZqUiEFFYqJOA=; b=DM50iauXnvSO7agdJFZoKvQNMf
+	XoxUxyIJHuK4bAHIHbGxuH7s1/UdSZUp1GsR9wbLmqrDGAkt40ZvrotEAILoRuINVWqzuaaXjkoq+
+	HTulLDiHFpcAJ9j87SUDEMJ9UfHFuvadyq3IAYtRiMFeTLK8JmW/L1mh4dn1/De9BBSg=;
+Received: from arkadi by mail.hosting.lv with local id 1xhA5A-0001bH-BZ; Fri, 25 Dec 2026 20:32:00 +0200
+From: Arkadi Shishlov <arkadi@hosting.lv>
+To: dri-devel@lists.freedesktop.org
+Cc: Natalie Vock <nat@pixelcluster.dev>,
+	Arun Pravin <arunpravin.paneerselvam@amd.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Matthew Auld <matthew.auld@intel.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+	linux-kernel@vger.kernel.org,
+	Arkadi Shishlov <arkadi.shishlov@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] drm/ttm: flush highmem pages before write-combined or uncached use
+Date: Fri, 25 Dec 2026 20:31:35 +0200
+Message-ID: <20261225183135.1049210-1-arkadi@hosting.lv>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,118 +65,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/5] Pixel 3 display fixes
-To: Abel Vesa <abelvesa@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Casey Connolly <casey.connolly@linaro.org>,
- Conor Dooley <conor+dt@kernel.org>, David Airlie <airlied@gmail.com>,
- Dmitry Baryshkov <lumag@kernel.org>, Jessica Zhang <jesszhan0024@gmail.com>,
- Konrad Dybcio <konradybcio@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- Maxime Ripard <mripard@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>,
- Simona Vetter <simona@ffwll.ch>, Sumit Semwal <sumit.semwal@linaro.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, Vinod Koul <vkoul@kernel.org>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
- phone-devel@vger.kernel.org
-References: <20261125-fix-blueline-panel-v3-0-914b4a30b73e@ixit.cz>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <20261125-fix-blueline-panel-v3-0-914b4a30b73e@ixit.cz>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Sender: User Arkadi <arkadi@mail.hosting.lv>
 
-On 25/11/2026 14:08, David Heidelberg via B4 Relay wrote:
-> 1. Update backlight intensity up to what vendor use for production
->     phones.
-> 
-> 2. Keep panel power supplies in sync so panel can recover from blanking.
-> 
-> Signed-off-by: David Heidelberg <david@ixit.cz>
+From: Arkadi Shishlov <arkadi.shishlov@gmail.com>
 
-Series long-term tested, just for me I can confirm it works very reliably on:
-Panel version:
-  - 45.90.11
-  - 45.91.11
+On 32-bit x86 the CPU cache is not flushed for highmem pages which TTM
+hands out for write-combined or uncached use:
 
-David
+ - set_pages_array_wc()/uc() skip highmem pages, as they have no linear
+   mapping, and ttm_pool_page_allocated() does not even call them for
+   newly allocated highmem pages;
 
+ - the pages are zeroed through a cached mapping, by __GFP_ZERO or by
+   clear_highpage() in ttm_pool_type_give().
 
-> ---
-> Changes in v3:
-> - Properly fix the panel driver power-on/off cycle.
-> - Vendor in later downstream kernel commits increased BL limit to 900.
-> - Link to v2: https://patch.msgid.link/20260810-fix-blueline-panel-v2-0-9344dfdbc3f9@ixit.cz
-> 
-> Changes in v2:
-> - Unintended change 255 -> 256 for default brigtness. Drop it.
-> - Added R-bs.
-> - Link to v1: https://patch.msgid.link/20260809-fix-blueline-panel-v1-0-e7f3a6beb1fa@ixit.cz
-> 
-> ---
-> David Heidelberg (5):
->        drm/panel: lg-sw43408: use the full DCS brightness range
->        drm/panel: lg-sw43408: skip backlight updates when unprepared
->        drm/panel: lg-sw43408: split enable/disable from prepare/unprepare
->        drm/panel: lg-sw43408: keep VPNL paired with VDDI and reset deasserted
->        arm64: dts: qcom: sdm845-google: drop panel regulator-always-on
-> 
->   .../arm64/boot/dts/qcom/sdm845-google-blueline.dts |   2 +
->   arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi |  10 --
->   .../boot/dts/qcom/sdm845-google-crosshatch.dts     |   3 +
->   drivers/gpu/drm/panel/panel-lg-sw43408.c           | 153 ++++++++++++++++++---
->   4 files changed, 138 insertions(+), 30 deletions(-)
-> ---
-> base-commit: 909ef7a9a30fa139e69e555e3606680f5cca7726
-> change-id: 20260809-fix-blueline-panel-af2b7c967f2d
-> 
-> Best regards,
-> --
-> David Heidelberg <david@ixit.cz>
+The dirty cache lines are written back later, over data which the CPU or
+the GPU has written in the meantime.
+
+With AGP this shows as screen corruption, black horizontal dashes in
+multiples of the cache line size. Flush once when the pages have been
+allocated, which covers both new and recycled pages.
+
+The issue was diagnosed and fixed with Claude.
+
+Cc: stable@vger.kernel.org
+Signed-off-by: Arkadi Shishlov <arkadi.shishlov@gmail.com>
+---
+Tested on a Radeon 9600 (RV350) with radeon.agpmode=8, VIA KT880, Athlon XP
+(no CLFLUSH), 2 GB of RAM, on drm-misc-fixes 7.4-rc1 and 6.18.71. Drawing a
+1024x512 window and reading it back gave about 1% wrong pixels on 7.4 before
+the change; none with mem=768M, and none in 200 rounds with the patch and all
+memory, on both kernels.
+
+Without CLFLUSH the flush is a wbinvd per buffer allocation. glxgears on 7.4
+was unchanged; I have no reliable 2D performance comparison.
+ drivers/gpu/drm/ttm/ttm_pool.c | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+
+diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
+index 0076594b0..2a8d6f923 100644
+--- a/drivers/gpu/drm/ttm/ttm_pool.c
++++ b/drivers/gpu/drm/ttm/ttm_pool.c
+@@ -42,6 +42,7 @@
+ #include <asm/set_memory.h>
+ #endif
+ 
++#include <drm/drm_cache.h>
+ #include <drm/ttm/ttm_backup.h>
+ #include <drm/ttm/ttm_pool.h>
+ #include <drm/ttm/ttm_tt.h>
+@@ -781,6 +782,28 @@ static unsigned int ttm_pool_alloc_find_order(unsigned int highest,
+ 	return min_t(unsigned int, highest, __fls(alloc->remaining_pages));
+ }
+ 
++/*
++ * Highmem pages have no linear mapping, so nothing has flushed the CPU cache
++ * for them, neither after zeroing nor when changing the caching attributes.
++ * Flush before they are used write-combined or uncached, or the dirty lines
++ * are written back over newer data.
++ */
++static void ttm_pool_flush_highmem(struct ttm_tt *tt)
++{
++	pgoff_t i;
++
++	if (!IS_ENABLED(CONFIG_X86) || !IS_ENABLED(CONFIG_HIGHMEM) ||
++	    tt->caching == ttm_cached)
++		return;
++
++	for (i = 0; i < tt->num_pages; ++i) {
++		if (PageHighMem(tt->pages[i])) {
++			drm_clflush_pages(tt->pages, tt->num_pages);
++			return;
++		}
++	}
++}
++
+ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 			    const struct ttm_operation_ctx *ctx,
+ 			    struct ttm_pool_alloc_state *alloc,
+@@ -859,6 +882,8 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
+ 	if (r)
+ 		goto error_free_all;
+ 
++	ttm_pool_flush_highmem(tt);
++
+ 	kfree(tt->restore);
+ 	tt->restore = NULL;
+ 
+-- 
+2.34.1
 
