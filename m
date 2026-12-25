@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798201605;
-	b=Bm3D+cKNQx+nnwU7gnDFod7LXQaLdtN+qdyw1DjpDB+8Fkr9vrlGudDRMr5F+rp4Jrbs
-	 h1PrlzJk/3/IdEFnLszkBKYcdem+xLRItMxqWH0MJBqhs7dwYF8uOinqnkwoentKDqnGV
-	 aYN4BZbp26ZbpLY/dFJFOtLhmjCzO+X6KGlXa63WoFVObaOP7mCjo/GAV7kZwjPXLsbrw
-	 ZHHx14xsj27MffcRGjnPIb0PfkeQMVYxw7ppghFh79PdpaGBvNRMXrbOw8dpwuV8BxMbd
-	 EiD1XhYRBLmfaC7aCKPljnI2xmvaSxcYY2MV5fPW8gURy1oL7xxUBRQGC4DIYaXzJ8A==
+	t=1798201606;
+	b=gxRxYW4EmGaCEGuFg9s55sJUrOdyiajwdzwPaDCXZtg3Gs7NTlfeZW5MpI2+OhbNBSSM
+	 DORGkgBCgABU3awoKvTPYGE41eaezrzgDFWSNp0Oc4BleProiGlJsY3dLgLXglpXfAESH
+	 QPL8F/230vSi3c6tS9mew4SKm7m5Uv4oqZwGxUicK+wFE4EALUEX9XAtv3pXZ5786ciFu
+	 tC0Wb4y0XGUvSl7xHZg28eZyAcWHqq6ct3m4kDaMlPGiwjwCjgMdgw11jWgjTFyspSYwS
+	 qqBJ4Y/pss7mAXW/a461sQjp7l0/kNHdA7eVCDHmctc5zWCHoLeunEhzVVbBt4ZNXMQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798201605;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=LZFw7ZKsQCPHFb1e/CFlx0OSf1Ibs3TML8Q38Lq4NaY=;
-	b=sMqMCFi9WPhOf8uhiLKFensJuGNFHZkEhlYHnmKaZaXAs4hE7zrjlNnXqfRGuJitQ3IR
-	 j3sMqbHvcbrPEDQt7zghYZ3LTJLV9R7e2wSg5+2EyDx7t8WeYqPEeoXoOVfKbP8ykshmt
-	 G8ou+aeJ/wwioC7xmMKzZD/WQp+hd+CcgJmEtVOItu2WsMpU/alE5Tq4nJ1tkk4D2a1my
-	 xVRgpfyFsLD90msLofEFaZ3H4x0okIgM/LDn/4XXnWYeHgNE3AcxHWG7l1Q1YAmDQGcxK
-	 9KggNIS84uzKwi02tEk96frYbCH2wM94EI5mTyPQJQbOZJtQ7Ht03vtvVzXIsKqFgbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798201606;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ojU/J3QOqFp7UkrPhQX3qwoD2peclKKwNrpp6dBE4b0=;
+	b=0+UACk3mAs7rshf7LV3Yvb9PMfboza/2+tI5ORN3rbhiWhspeciXMV17nn/IYwOHp88r
+	 iw6JccBMEcQjHZkZPAfiu79ZVUUL5tSQQ4WiH2FMT2252syRTvvjULcvKL3JbtRqLURMH
+	 Ibd5QANbxxChfHCCHwhwYky/oX1/eT3B/YuxpHhbjblIRgQVsuUSEtHo/Z6qqHivKQfIn
+	 HZwdGcBSJUKYodjJf41HLWP6Hx+1kGU2gXI/0gPudWHH+uzC9boRwlfGtO5gffAGYTCH1
+	 Md9l/TBhoIAy98J/lKE7psEZirN1MaWjiLN9+3ng3HQcE73zpPx00FRQEps5ySlX8eQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mpTLL0Fj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XAR5va60;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54BC5606A31A;
-	Fri, 25 Dec 2026 12:26:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 232AC606A33A;
+	Fri, 25 Dec 2026 12:26:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mpTLL0Fj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XAR5va60
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798201605;
-	b=CLN0Kynzxp7hGF5REd9mPaADfkHitNZf+5a9TiZEpF7a+JzNs0sF88sSSlVo2m4SfZx8
-	 gB9WEW6J1LiRBD/pF52kkbrJyKY9EbcBMWtyLPFp7VCyxng7+Wi4Sv8WNHeiXo65nmoD7
-	 pImEQ2RObbiXQOQ1IlljA+tbNObsPVy1tMi2Ec5WlcsukiK7NoSdfVFHqxXk0QamFMAYn
-	 Nf1H/yS1DKh0BG3dDqYIOOYFRnWO+xGV3zh3o4rZPjoY8Mv+Qa/s3az+QaYgR5y7+q26h
-	 0o6fX4fK4rTnF+vV/I/N1AJ0KIG1NqzciDyXd9AVzmp7ws9Aq3hj1Hd0iEt+dYSZ2fg==
+	b=Xy8POk9TlVS8cvTyOAlUzMvJuHgXhQu/WN0bkbXUbFDISXro2ES1Nu4y2fnujZ9TRrBl
+	 ZylDGUMFDYQ2VgbnkCeMiPj42SYFr+Umlx2GtHYtBn9fhMdC5eywaOgagI/Pa0Wy1CRh8
+	 3gQP49FUgiV5GHYcMiyAYsqfVHY01rDySIhl19r0KJX9iTt3f3Ydl1RFinhjcztqRdfSn
+	 CO6zBCpjzp3uQ8Y6pEY0aWVrpEjeXqwcNBxGuxFk2+YKmfJh5gOB7Kjr+JuXUAUc+ONqR
+	 gKS49YIsqXRCCdvx7GmpGyfhSUp4Krp1DkWhed++Bm6KNkCSlsUCL0Wab9uDsjs+9pw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798201605;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=LZFw7ZKsQCPHFb1e/CFlx0OSf1Ibs3TML8Q38Lq4NaY=;
-	b=g/c7Tv2xuD4HNG+VAEydLzpyxR+mL5y6ILXqu5BowTmIa1RXQB+UNnKDr3tdNhr2tCQj
-	 tAG7pl0gtwQOHNUgElbkg8HHM8QcYHuPTkxKUCeQLU5o6iu/yCV+cq/TYCakQZyGH3gr6
-	 JHbxvEHAXnb4Ud7f2Z+3OCGNQ7D6SguNfZUAEEaNjVNEiSvuvVq1aHX60DkYFcnuuTQRP
-	 3GtLvOl9si/fviYT3JddzqtrRlFwluR4cL+OGATx01VBs0t3OZbUnxDEVDEanzwdT+N/9
-	 0V+zWplhAQQoIVMd5W0wg2Wf7ckuz2tyuD4cdd7TCB3RUkGdbzgr5kqmAOZphv/CrXg==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ojU/J3QOqFp7UkrPhQX3qwoD2peclKKwNrpp6dBE4b0=;
+	b=0c16eeIQK5p6MwWuk5FWIpJSDY5y65X5CGqf88x+q0Us7yDTYNBinAYUQfRT5dn4Arx1
+	 JiJX8z5qAubTMxxSCCHQVgwnIQo8Lmjyt2R1XDGusAPZzwUQmUjl4LGkBFAT4X6xUMH2S
+	 1AaldstrQxnJ5wvwJUiqSkYWjNF/eM8HOdYaU9YI7t62jZLvDoqx15eWCe2nBLND2MYCh
+	 fKQsIhNae8y9GUAlEaM1l+LPAAiOMD9LkYK0ZshlT3GIhyDWZfTdLex8A4SAgxNMqKLBM
+	 v8/VyiV0IEbMvVy4jKQEz2HKYm0DxCEIq/IQ/ciNQM48kdtD56TosFkevzZVi92ehPA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 91DE71F000D9;
-	Fri, 25 Dec 2026 12:26:44 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 300A11F000DC;
+	Fri, 25 Dec 2026 12:26:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798201605;
-	bh=LZFw7ZKsQCPHFb1e/CFlx0OSf1Ibs3TML8Q38Lq4NaY=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=mpTLL0FjUHn7XG3bJCSiieAk3fYuqfEpZCu595pxbS195sJf1RhjevS+s3E2Dq7We
-	 KSvo9FEyT/zv+X/zfBdFX6wraK9+sPsrYzr+dVoESLX6eoWAzPN2C0XnXfM3dE2Idd
-	 TBwAMqJgOVZuo2Lv50UyAMmanHstZsz5l/JrpyV3XRsfvzd3t7IA2id17vlmvlj09u
-	 HGjPqfDgAemeJxwOE0D+JE4X4JkEQYOAchApTi2j6gs6J1CWvpHsyijQ4qv7OKF2a9
-	 SLZCkakAhi/VD5UsHNWUa8UA+ZUowiVLCUsm5KooHcNh77CSgzKZWcR/XZneXhmXJ9
-	 pK4B4jNeYWXww==
+	bh=ojU/J3QOqFp7UkrPhQX3qwoD2peclKKwNrpp6dBE4b0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=XAR5va60ppEaVmN69Smct4orbfLJnRG/r/dv92mNtP18FRRwQ1MffDwkk+Wq5MUGK
+	 0+iDkpF034mdQ2Bx3pFgtvGhXF/mrFsdc2vmUKCk29m9fduL633bFFetRRhO5PuVRZ
+	 0xvFKd9ZD3b7IXizzMbHRSUC8wVPeVdH5ensJnicQCh1FDXWgQUBdcRq5ZQRr5XLZF
+	 3D0VrKjl5J1/vz8MQf4TvadrP/N2+BdBIRLPO06Xr929Fwmg5a/5XdewGsvSHfCK1p
+	 e2T4J79x1WHZ/wE+uwchzG7DYT80o8FB45xfzOzw6qJJopWsHNXFa4P7oOZsTYg3na
+	 TxQF4iL1PhIWg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EB18E5796E;
-	Fri, 25 Dec 2026 12:26:43 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id B2E0F57976;
+	Fri, 25 Dec 2026 12:26:44 +0000 (UTC)
 From: Nizat Mikayilli via B4 Relay <devnull+nacht.dxdmail.cc@kernel.org>
-Subject: [PATCH v2 0/4] arm64: dts: qcom: sm8550-samsung-gts9wifi: Enable
+Date: Fri, 25 Dec 2026 13:26:44 +0100
+Subject: [PATCH v2 3/4] arm64: dts: qcom: sm8550-samsung-gts9wifi: Enable
  display
-Date: Fri, 25 Dec 2026 13:26:41 +0100
-Message-Id: <20261225-gts9wifi-enable-display-v2-0-9753842637b4@dxdmail.cc>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,12 +84,9 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CQAxFr0K6tgYKSsYV9zAsxk6BJghkhiCEc
- HdHLuDyveS/v0MQrxLgkezgZdGg4xCBLglwZ4dWUF1koJTuGVGB7RzMRxtFGeyrF3Qapt5umKd
- FyVSaIheGuJ68NLqe5WcdudMwj347j5bsZ/83lwxTvBk2LGRZ2FVudW+r/ZUZ6uM4vlDBxC2/A
- AAA
-X-Change-ID: 20261224-gts9wifi-enable-display-3047c27943ec
+Message-Id: <20261225-gts9wifi-enable-display-v2-3-9753842637b4@dxdmail.cc>
+References: <20261225-gts9wifi-enable-display-v2-0-9753842637b4@dxdmail.cc>
+In-Reply-To: <20261225-gts9wifi-enable-display-v2-0-9753842637b4@dxdmail.cc>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
  Jessica Zhang <jesszhan0024@gmail.com>, 
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -103,56 +99,137 @@ Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Nizat Mikayilli <nacht@dxdmail.cc>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798201602; l=1737;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798201602; l=2750;
  i=nacht@dxdmail.cc; s=20261004; h=from:subject:message-id;
- bh=5UkHyANnH9u4FyRLHjMIuW+oULHLFXO/pk32i6grwUU=;
- b=YFAHNgnxhWV1Tn24zHdLSxJi7HPK1su5Ks9qr65NAZRByMc8+pVUCNh7E3on4q9qcdh1SGsk1
- HZSpmiXitPrBySmvYIK6jNC7tZbKFs9qj7u0nSTGajRnxQHY/mYr+T/
+ bh=xLFC0pKQMtsCM4jkiTKIeSkfYnE7ELoQYNEt4Ib7Fmc=;
+ b=zYxR9vW4mf2eq3Go1lg4DKmo5PUqID3qRQh+9pTvZ0gKBAfjbXhhN3poLmuvFaQBintbJTZ/2
+ 9yXH/SdXf5nDozO6bP5Ei9UQWxDoCoGjUPMkYv6eUniX+7B5MpBkMj6
 X-Developer-Key: i=nacht@dxdmail.cc; a=ed25519;
  pk=Kay3P3pOJq5klUD+0/I8QX8JGOh0CeQXEwRVv7CMm4k=
 X-Endpoint-Received: by B4 Relay for nacht@dxdmail.cc/20261004 with
  auth_id=1111
 X-Original-From: Nizat Mikayilli <nacht@dxdmail.cc>
 Reply-To: nacht@dxdmail.cc
+Content-Transfer-Encoding: 7bit
 
-This enables the display of the Samsung Galaxy Tab S9 Wi-Fi. The panel
-binding and driver are new in 7.5, so patches 1 and 2 are fixes for
-drm-misc. Patches 3 and 4 are for the qcom tree. Without patch 1,
-dtbs_check warns about the missing vddio-supply in patch 3.
+From: Nizat Mikayilli <nacht@dxdmail.cc>
 
-The microphone series changes the lines next to patch 3. If that goes in
-first, there is a small conflict and only the dispcc node has to go:
-https://lore.kernel.org/r/20261225-gts9wifi-microphones-v1-0-eb9857ca21d5@dxdmail.cc
+Enable the display controller and describe the Samsung AMSA10FA01
+panel on DSI0.
 
-The driver and device tree changes are tested on the tablet, including
-suspend and resume.
+The panel's vci is switched by GPIO 187. After turning it on, the
+bootloader and the vendor kernel set up a MAX77816 boost over I2C.
+There is no driver for it, so leave vci on.
+
+Drop the dispcc override, which was only needed for simple-framebuffer.
 
 Signed-off-by: Nizat Mikayilli <nacht@dxdmail.cc>
 ---
-Changes in v2:
-- Drop vddio-supply instead of making it optional (Sashiko)
-- New patch 2: stop requesting vddio in the panel driver
-- New patch 4: enable the panel driver in the arm64 defconfig
-- Link to v1: https://lore.kernel.org/r/20261224-gts9wifi-enable-display-v1-0-59c9ce2acecd@dxdmail.cc
-
----
-Nizat Mikayilli (4):
-      dt-bindings: display: panel: anapass,ana38407: Drop vddio-supply
-      drm/panel: anapass-ana38407: Drop vddio supply
-      arm64: dts: qcom: sm8550-samsung-gts9wifi: Enable display
-      arm64: defconfig: Enable Anapass ANA38407 panel driver
-
- .../bindings/display/panel/anapass,ana38407.yaml   |  5 --
  .../boot/dts/qcom/sm8550-samsung-gts9wifi.dts      | 68 ++++++++++++++++++++--
- arch/arm64/configs/defconfig                       |  1 +
- drivers/gpu/drm/panel/panel-anapass-ana38407.c     | 25 ++++----
- 4 files changed, 75 insertions(+), 24 deletions(-)
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261224-gts9wifi-enable-display-3047c27943ec
+ 1 file changed, 63 insertions(+), 5 deletions(-)
 
-Best regards,
+diff --git a/arch/arm64/boot/dts/qcom/sm8550-samsung-gts9wifi.dts b/arch/arm64/boot/dts/qcom/sm8550-samsung-gts9wifi.dts
+index 4416d481eb76..352ac0b4e20d 100644
+--- a/arch/arm64/boot/dts/qcom/sm8550-samsung-gts9wifi.dts
++++ b/arch/arm64/boot/dts/qcom/sm8550-samsung-gts9wifi.dts
+@@ -79,6 +79,16 @@ switch-lid {
+ 		};
+ 	};
+ 
++	/* Kept on: the MAX77816 boost has no driver to set it up again. */
++	panel_vci: regulator-panel-vci {
++		compatible = "regulator-fixed";
++		regulator-name = "panel_vci";
++		gpio = <&tlmm 187 GPIO_ACTIVE_HIGH>;
++		enable-active-high;
++		regulator-always-on;
++		regulator-boot-on;
++	};
++
+ 	speaker_vdd: regulator-speaker-vdd {
+ 		compatible = "regulator-fixed";
+ 		regulator-name = "speaker_vdd";
+@@ -473,11 +483,6 @@ vreg_l3g_1p2: ldo3 {
+ 	};
+ };
+ 
+-/* Keep the bootloader-initialised display clocks for simple-framebuffer. */
+-&dispcc {
+-	status = "disabled";
+-};
+-
+ &gpi_dma1 {
+ 	status = "okay";
+ };
+@@ -678,6 +683,45 @@ &lpass_vamacro {
+ 	status = "okay";
+ };
+ 
++&mdss {
++	status = "okay";
++};
++
++&mdss_dsi0 {
++	vdda-supply = <&vreg_l3e_1p2>;
++
++	status = "okay";
++
++	panel@0 {
++		compatible = "samsung,amsa10fa01", "anapass,ana38407";
++		reg = <0>;
++
++		pinctrl-0 = <&panel_reset>, <&panel_te>;
++		pinctrl-names = "default";
++
++		vci-supply = <&panel_vci>;
++
++		reset-gpios = <&tlmm 125 GPIO_ACTIVE_LOW>;
++
++		port {
++			panel0_in: endpoint {
++				remote-endpoint = <&mdss_dsi0_out>;
++			};
++		};
++	};
++};
++
++&mdss_dsi0_out {
++	remote-endpoint = <&panel0_in>;
++	data-lanes = <0 1 2 3>;
++};
++
++&mdss_dsi0_phy {
++	vdds-supply = <&vreg_l1e_0p88>;
++
++	status = "okay";
++};
++
+ &pcie0 {
+ 	pinctrl-0 = <&pcie0_default_state>;
+ 	pinctrl-names = "default";
+@@ -905,6 +949,20 @@ hall_cover_n: hall-cover-n-state {
+ 		bias-disable;
+ 	};
+ 
++	panel_reset: panel-reset-state {
++		pins = "gpio125";
++		function = "gpio";
++		drive-strength = <8>;
++		bias-disable;
++	};
++
++	panel_te: panel-te-state {
++		pins = "gpio86";
++		function = "mdp_vsync";
++		drive-strength = <2>;
++		bias-pull-down;
++	};
++
+ 	tdm0_clk_active: tdm0-clk-active-state {
+ 		pins = "gpio126";
+ 		function = "i2s0_sck";
+
 -- 
-Nizat Mikayilli <nacht@dxdmail.cc>
+2.56.1
 
 
