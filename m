@@ -1,115 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798157236;
-	b=qm2rs1LJV30a1VXnbOoeaEyatc1VV66ESvrUsxeJVi6l4ARyTOGdNrlH/7u7AnOur0D3
-	 i8k2r+IUa2kI1hmCbfGj+BeQZxAlJAWRt8ptiL0mTZ/+z0kqQVjLXrU78+nBOHydNFIjI
-	 DK5OzyG08OTI9BYhGdgB/bq9b2sfxaarwxVjYN5PDiR2lhNVhjd1OxIjL3ygOQ0MXb/+Q
-	 XHUPwhlVWLYS5On9UXEp6OFo4V4a6pY9EUA2aYeKbdjX44yZA2Nx56cMPV+1Ht+PvbYrf
-	 RnMH4tehliLpp+X/Dd5lg3R5j9TzQhqLxds/B+h9ebzBJDMhXAIhwk2ogmDEnEThtmg==
+	t=1798157328;
+	b=B+hwHCiQyQLwegY0EXsxRQ9vqXcaC8yDJTefP3DXakQA6b2akFSVnEu+XgIGkUzmGpf6
+	 nfNiQfpU5FIS1OIpXLmegpNMLWYwU4HTsAeaAYiagBf9ap8F2f1CKUGnoPQO6VAxT2RKT
+	 81GcfD3T5YzoSd4ui62ixgxCL8hof4f+a1DFGyumYVXQRf8Iv6UHaP+D3fszFJ5f84iLa
+	 LDZ+8+r4PJsOchvap5jqPNd3dMiTFmAhtuIl0fDLLgSXVzW0B9xK/HRqqMrKeoWbpIfX+
+	 JAEPvmicY87qEE/UAKC+eHN9ZyXOg5Td7DgrjL3URLQdD02pLIvtzwKQhcmWbOR5iMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798157236;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=uE1CNUHMTUEXIbIJy0+/uiy9CVQ74bOdvM1DhqOU84Q=;
-	b=ZmcLo++FpUPqMPwAFiVQW+18rPcT4n60OmXMLeQ02TcsZ51G6gWkgZ5RRYvxjAwvqJxn
-	 Nt+l36atP1dDrt1RAOR++kpElFsEizL0qK6fJqPf7YspApAmDvn/nc2O8zE6O9akragv+
-	 o/3VG3noww5vXOw/t22nGYTSHPvi3iIFEV0aL4v4khsaxnbAd8KOTi021joywdjylw/mg
-	 PF8TWNnCTQ5FkAjO3CkiuBlImc9wIi1Mpct57uoZFDzftgya5lIvmHVi5GKDElJe2zjvX
-	 b7ajGRrsRd+kU4Ohs3hptnQqL0bBfdrB9xtgDZ+gN+KghEc99orVjcVzRVcj94e25yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798157328;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=cK0X84ZlogtVkalSAXISCFyqweRml0NzLLy70nMzp9M=;
+	b=EW+QbRZamWrfILN6KfR7/soUARElW4aS1XH721yZNGijoAxdJ2OickmSceQMq7FRzWsU
+	 NHQhdii/0C8BTil7lRUFqOk8Hjn8R8QUjGj8voc9cGm0mOKwJND/W5o6Y6aS89OdVzsFV
+	 k0VC18zTYe2U5liLBwWVYiwRlyWXPGQrIs9D9SL0g35o/LKlirNFiGwy7P/Sz2SnkiA9S
+	 udlJ6kYlIkPGVE6Jd07zzJiWwd8/YRoAde0UcgsmzVJ8z9onen4V6wQYZH5xM87duMdXd
+	 V5Hu7ShOFj8s4g+jeslcmeKO+ejylOKMbB3PoLFC0YQFdcfCtvG9743c6wI4W7DbMQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bsbernd.com;
-	spf=pass smtp.mailfrom=bsbernd.com;
-	dkim=pass header.d=bsbernd.com header.i=@bsbernd.com header.a=rsa-sha256 header.s=fm3 header.b=g9MCV62r;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=U8prlcUN;
-	arc=none smtp.remote-ip=202.12.124.146
-Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JVKfKlvO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86D5C606A321
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 00:07:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86D5C606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bsbernd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bsbernd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F886606A321;
+	Fri, 25 Dec 2026 00:08:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bsbernd.com header.i=@bsbernd.com header.a=rsa-sha256 header.s=fm3 header.b=g9MCV62r;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=U8prlcUN
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfout.stl.internal (Postfix) with ESMTP id 155601D000BC
-	for <linux-kernel@vger.kernel.org>; Thu, 24 Dec 2026 19:07:16 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-05.internal (MEProxy); Thu, 24 Dec 2026 19:07:16 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bsbernd.com; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1798157235;
-	 x=1798243635; bh=uE1CNUHMTUEXIbIJy0+/uiy9CVQ74bOdvM1DhqOU84Q=; b=
-	g9MCV62r2mkkkNodPY1j+G7vQDIQZha4HBCV0V3dxcQ+2XjIiTnqBg9Mo98/qAqa
-	gfS0Br8bjWA0bEd50bZvEHt1MEQyHB1yHVdOQKzIhtM241fR4NdrrWf6SO4awiyz
-	RVbxb6j7OAcvrlmR9Rc8MWAt2sQysidJbhYM0TffBb/J5GK0NayZ+vTOqWwSfYE0
-	OcP8O5EjsC24yvbo226gd9IOL4Efym9a8JgJKeLWUWTL9H3dWtxkw2ObcpAf6KaY
-	4K10A327tTSH9Y1zLTLkq6lpANoBnVS5xy4f6KQ/1td8WElzT67r508/FxPwDFOh
-	AZwVjz+X2yA09g05Rfv7lQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1798157235; x=
-	1798243635; bh=uE1CNUHMTUEXIbIJy0+/uiy9CVQ74bOdvM1DhqOU84Q=; b=U
-	8prlcUNwm2yFnEDEvioLl0aDUUAG+1PWvEUgDz7l+15PWHhEgms/A9+J45iAa2mQ
-	rbow9NT8q1spvcHP4ibnogZeTRQIjYQYMIja5VokprEWO9V3NmST5ClqOQ99JhL5
-	tRVXLda1QiArdMrWYPeGfWBBmMlClxDUxSjoQdf6l+W+4FPaVnf88CN7Kxrg11gm
-	QBT/36VKb1RaUwwGzOD8rc/EDEfDz/XIbk56HiYy+BixZu583xRaqUgdbjcgCr/p
-	hNrEvrAovAGzSGymhBtl/Z+v798ZPYgRRtYGgP5ihuq1tYzzcXobEmhBI6OqlSrR
-	dW7ddiukGwBjs1xFgMOiQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bsbernd.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798157235; d=bsbernd.com;
-	mf=PGJlcm5kQGJzYmVybmQuY29tPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:KTQOR/JO+uIwjPogpmDYl10tjxISPPqxret9Lt2uUaUMiha
-	VBZ0V5C4vZSSjm0FajRYm1WopwJ5oqtLL2wDkNNG18FF51b5NHOtvu+lo+WLeB5a
-	sMOOphv+XXkbwDxR/bdvnEc5WvO9R97aOWPOsO5Yj0ZP5swW8ha+56L/jXHXrXC1
-	jB7taKJCSo0w4ID+myDqMss7Pjn1LuSahirvhP1fmuyJ9qy+mp6RYIxTHjED0RCJ
-	5i5qzT6z+pVh/xKtsC9zx+enWepSAfxMGwxFMh2/QOFbfMH5sa1rwhzsbM3F7zmO
-	RWvpGsX9vaISQzsp3IDn6nrZiFtq/69+vzkJ5IQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:R07XewA2gAsjAzpKRz1REjYOi8QEdowT63ayXo22wk4=:7CrBwQzgq1e3OqkYYHOwzfNDMwNa16gso3EtFc32pjk=;
-X-ME-Sender: <xms:srMta0e5QTH1X5weRpNEWhnldazCV478GEhnW7FpPSLyjUclGgVtug>
-    <xme:srMta1SoTvMY7yGPd76sEpjs3Ukz5mTnOnt2xWf6hGyvqkRVfcJTOskH01rLBItha
-    9JKlquJF0x__BUEX9p-g40Kw-k5Lp9tGyrnAcd03SSi-koLMRIjFw>
-X-ME-Received: <xmr:srMta7vhtdybR2gFqhp_RIRAbAbIG-7MGjuIDsW66CoeRHzMnzJ__kS_ESGisSmTbSWAOPCcPlaUZYpWujgPEAq4P1eE7MYsRtgEHsKiZS-vwPvQBQ>
-X-ME-Proxy-Cause: dmFkZTFS8p6kPseG/sz4LiiqmDHFuALmMwcSJghxsB7LN4M9wsRlspqM8u+qQ09yH7zeBa
-    IspnBhS606fYaK36RC5nziSDtnzk2YGhPlDiXzh9LnIoro9Tooe3A/tp145IvXSRYq4ei7
-    s+/p9e06z4jW+gBxOi6RJqR2D2kUtMyEY1q7wCPeomPOqmrinjL5/JEOd4UxSsbYfV+gBF
-    sSvpliBbv1VIcZCirLiWP7UM5MBbtuYZEA9+xxVQC5iUeYcER6McrP/dqfRsOeH2vaSY2r
-    JuUD/Nj7Kg/87CXArBoGVJxg6J+ZX4E0DBW/Gi5lLlp90MS9axz7vdoYj8WGfC02WExMTN
-    1qc/J5HXNINrhIwYYmESMu+zpySLKhnah+1POgEe/ThA8qlrrytMMND8KHSlL4gCjx4wXj
-    wJos1mcEUi5jcWGV/ckF1u6FvkgUJkg42WQTx/HfwtqNxaT+bF4cjPZ6dHEDMZulnMEuj0
-    OWPedQXRuocHtQgxpnxQRDyOe3ORCwYbCuZ0twqfqRc8ZVzLofZTYbsabZznRgh9DgYE+a
-    rTCIkwGMN7GJCfDT1wTcWDFwLT/9Oe68Ve5O8uLtdtVcGxYamvoI0Wk4vbDSP6PY5FyboN
-    F9U9uIoO7TAR+qU7c0kD8fY9RDT+wdeMCNAZj4emN5L5IvUgigEDu10+SxfQ
-X-ME-Proxy: <xmx:srMta2c8jBmHvgTQUayx3eN4cb4RLI-a6fWC37XzHBDUz8XIfIe2nA>
-    <xmx:srMta1bQLAgmCpUEq9lVjfquE4MaL8RLeeZTcqJw-hzc-YkMDy_wTA>
-    <xmx:srMta4b2QUJ3vagWEjiNPJVxUnCzV8npyff2xFowuH94F3Ag955edA>
-    <xmx:srMta6Kr3XOobQkuo1BhbQcZa80yXjd35xssSAnKsuEbuBw16P_a-Q>
-    <xmx:s7Mta5VRH5u__t8NfL6BTaZd5SYsQj0hTVq4Rf0LSnsp6U9B73wColA5>
-Feedback-ID: i5c2e48a5:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 24 Dec 2026 19:07:13 -0500 (EST)
-Message-ID: <ab106bd5-bc69-41cb-b25e-d628b21296f5@bsbernd.com>
-Date: Fri, 25 Dec 2026 01:07:12 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JVKfKlvO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A91C1F000D9;
+	Fri, 25 Dec 2026 00:08:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798157328;
+	bh=cK0X84ZlogtVkalSAXISCFyqweRml0NzLLy70nMzp9M=;
+	h=Date:From:To:Cc:Subject;
+	b=JVKfKlvOgQgFSoKqCvwX5MD2Ytlir9yRVBy7b08fmj3kIxbbVwoRn111wCWk6x2DZ
+	 PSV6EC1Wma5zAeWjMpeKXVo04/qb7ucX7XXMRHANHJoFC5SmcpU1y1Wc32CKuK6RWv
+	 hiQlCXi7Ygst32YcdBwuMQe+ryIr5alVHA4qKNEARz9f7Tq4jX/JiBmzavdirY/rak
+	 0HD/mOSH1KXDxw4eZWqIQCjAl11pl5llS7XAELiIunkLSM4rI6pscWBg9SmRJ8c28p
+	 nTjc+WhQpYIIcP9v6ZZVFwNQoKTbYWmw0OCGPewMj63dMAdZy44ulB74fu+RhHivZK
+	 OQ1650iJipNjA==
+Date: Fri, 25 Dec 2026 01:08:42 +0100
+From: Alejandro Colomar <alx+linux-man@kernel.org>
+To: linux-man@vger.kernel.org, shadow@lists.linux.dev
+Cc: libc-alpha@sourceware.org, linux-kernel@vger.kernel.org, lwn@lwn.net
+Subject: Linux man-pages project maintenance
+Message-ID: <ay2sbs7hA4yy04_x@devuan>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,93 +54,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] io_uring: defer request file release for task
- completions
-To: Ruofan Zhu <zhuzhuzhuzai@gmail.com>, Jens Axboe <axboe@kernel.dk>,
- io-uring@vger.kernel.org
-Cc: Miklos Szeredi <miklos@szeredi.hu>, fuse-devel@lists.linux.dev,
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <179807563564.84257.4255806979003968176@mail.gmail.com>
-From: Bernd Schubert <bernd@bsbernd.com>
-Content-Language: fr, en-US, de-DE, ru-RU
-In-Reply-To: <179807563564.84257.4255806979003968176@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="z3y5mhwzelj34uc2"
+Content-Disposition: inline
 
 
+--z3y5mhwzelj34uc2
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-man@kernel.org>
+To: linux-man@vger.kernel.org, shadow@lists.linux.dev
+Cc: libc-alpha@sourceware.org, linux-kernel@vger.kernel.org, lwn@lwn.net
+Subject: Linux man-pages project maintenance
+Message-ID: <ay2sbs7hA4yy04_x@devuan>
+MIME-Version: 1.0
 
-On 12/24/26 02:27, Ruofan Zhu wrote:
-> From: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
-> 
-> __io_submit_flush_completions() holds ctx->uring_lock and calls
-> io_req_put_file(req, true), which can invoke __fput_sync() and block in
-> a file's ->release while still holding uring_lock.  For FUSE with
-> writeback cache, fuse_release() waits for writeback and the FUSE daemon
-> needs uring_lock to process the ring, creating an ABBA deadlock.
-> 
-> Keep the synchronous release for SQPOLL, where deferred task work would
-> delay the release until after the completion is visible to userspace.
-> For task submitters use deferred fput in the completion flush paths so
-> ->release runs after uring_lock is dropped.
+Hi all,
 
-Out of interest, what is the setup you run into the issue with? Like a
-daemon with two threads and one thread serves /mnt/fuse and the other
-does IO to /mnt/fuse itself? And both threads have a shared io-uring?
+As you may know, I've been maintaining the Linux man-pages project
+thanks to an agreement with several sponsors that paid me for working on
+them, for the last 2 years.  That sponsorship agreement came after
+<https://lwn.net/Articles/989215/>.
+
+That sponsorship started with a quantity on the low end of what I had
+proposed them, on the idea that companies didn't have time to look for
+more money, and that it would be increased in the future.  However, not
+only it has not increased, but it has stayed the same, and inflation has
+certainly not stayed exactly flag.  Moreover, we've lost some sponsors
+(from 5 to 3), which results in the total quantity having significantly
+dropped below reasonable levels.
+
+On top of that, the renewal process takes several months, and I remain
+uncertain of whether the agreement will be renewed each year.
+
+I was also getting some money from Google (thanks for that!) for
+improving the safety of the shadow project under the program at
+<https://bughunters.google.com/about/rules/open-source/patch-rewards-progra=
+m-rules#open-source-patch-rewards>,
+but that also seems to have stopped (Google doesn't consider the project
+in scope for that program anymore).
+
+I thank all of the sponsors for these two years of agreement!  It's been
+a pleasure to be able to do this work during this time!  Even those who
+dropped from the agreement, I understand the situation might not be easy
+for them, so thanks for what they've done!
+
+I'm sorry, but I cannot sustain this work economically any more, and
+will temporarily and indefinitely stop working on both the Linux
+man-pages project and the shadow project.
+
+The Sovereign Tech Agency and other entities have ignored so far my
+requests to get sponsorship for this work.  The Linux Foundation itself
+has also not been part of the sponsorship (even thought they've helped
+deal with the sponsors).
+
+As I did a bit more than 2 years ago, I'll ask again: If any company has
+interests in the future of the Linux man-pages and/or my work in the
+shadow project, I'd welcome an offer to sponsor my work here; if so,
+please let me know.
 
 
-Thanks,
-Bernd
+Merry Christmas!
+Alex
 
-> 
-> Fixes: aa001b5a2660 ("io_uring: put request files before posting the completions")
-> 
-> Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
-> ---
->  io_uring/io_uring.c | 11 +++++++----
->  1 file changed, 7 insertions(+), 4 deletions(-)
-> 
-> diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-> index ce264b3..9e0bfad 100644
-> --- a/io_uring/io_uring.c
-> +++ b/io_uring/io_uring.c
-> @@ -1254,6 +1254,7 @@ void __io_submit_flush_completions(struct io_ring_ctx *ctx)
->  	struct io_submit_state *state = &ctx->submit_state;
->  	struct io_wq_work_node *node;
->  	bool drain_done = false;
-> +	bool sync_fput = !!(ctx->flags & IORING_SETUP_SQPOLL);
->  
->  	/*
->  	 * For a lockless CQ, nothing is visible before io_commit_cqring().
-> @@ -1271,7 +1272,7 @@ void __io_submit_flush_completions(struct io_ring_ctx *ctx)
->  
->  			node = req->comp_list.next;
->  			if (!io_req_shared(req))
-> -				io_req_put_file(req, true);
-> +				io_req_put_file(req, sync_fput);
->  			if (!(req->flags & (REQ_F_CQE_SKIP | REQ_F_REISSUE)) &&
->  			    unlikely(!io_fill_cqe_req(ctx, req)))
->  				io_cqe_overflow(ctx, &req->cqe, &req->big_cqe);
-> @@ -1283,8 +1284,10 @@ void __io_submit_flush_completions(struct io_ring_ctx *ctx)
->  	}
->  
->  	/*
-> -	 * Drop the files before the CQEs are posted, so they're released by
-> -	 * the time the completions are visible. Not for requests that are
-> +	 * Drop the files before the CQEs are posted.  SQPOLL needs the
-> +	 * release done before the completion becomes visible, but for task
-> +	 * submitters defer it so a blocking ->release (e.g. FUSE writeback)
-> +	 * runs after uring_lock is dropped.  Not for requests that are
->  	 * requeued or still referenced, those aren't freed below.
->  	 */
->  	__wq_list_for_each(node, &state->compl_reqs) {
-> @@ -1292,7 +1295,7 @@ void __io_submit_flush_completions(struct io_ring_ctx *ctx)
->  					    comp_list);
->  
->  		if (!io_req_shared(req))
-> -			io_req_put_file(req, true);
-> +			io_req_put_file(req, sync_fput);
->  	}
->  
->  	__io_cq_lock(ctx);
+--=20
+<https://www.alejandro-colomar.es>
 
+--z3y5mhwzelj34uc2
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsttAQACgkQ64mZXMKQ
+wqkYDw/8CfHdQqXaQZBDaetXJhD+nUKrmUnA1eiViygLhF7Ldgnx+x26D+uG/mRZ
+hjW6vZaaucBJkKegh0bqrGNCQ+J7Tv7FkISpAshdVve+wXLbPlD5NYd1k/GksnTL
+oIdaYNtyj7bt+gYawRQVvMIn7wBUjl0cm5NSq8FDjIr19xwZYZIiBV3AP5B8CZVF
+c68Wb8qZhwE3vCz/Ht6QP9/S3JNgbYtuRQd0nIZDuuLyW8vmwWvqCRZOmXM2MZTo
+6LW/c18U0knR8ZPjBXRn5iTue9Jjpj7JKmcN68qUVoUDVQfuf7/0cEgCdi1OtQJx
+CEqVNZB0LsYkMW4a7cg+h4PiG8nYpjv15RBrn1h9htv5noPyE1v82H575j81taPu
+6X0pljQg13tugh1OOGGG+hrKkPLNhgr0XU6+V9RzqupE1W84/xfwmBLPLLON8flG
+TbrlJwBbSv4cxcsqzaUBqbcaQUPPYf2nZzh7CWGl0p0oBgV1waImoNhQnHGd8tio
+tVIp5AjutAwDWYb3NR6aYIwrlrIkYB0lI2cKztZPBvh8gdrsJTaRhpU+Wz11qKok
+2i9ppH0shQnzpy8wXWQrbXpOqQ/spbnh4Z6pseVNAdSANTcy3b8WddeYoASOAf4b
+v7/bfFq+/T6t6rl5vrQHAuB5XtQItp2eVVrjvsYsR23n5/DzCfo=
+=7sRM
+-----END PGP SIGNATURE-----
+
+--z3y5mhwzelj34uc2--
