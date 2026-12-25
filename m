@@ -1,61 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798217543;
-	b=QnBLLYEfe7Y+ryA5XFZMMVc6LOVDGBtW4levqIQo6GBYVKIAhQdWJ3NbWVpA0usfpRaB
-	 7zgyDMnfVJuH0EL89HgP7cu68FGzRhTR/OKaPzgqDZmgpd4YjfcggQlb46da4ps0Is1HJ
-	 PMDpUyvDoV6yiiq0dx1380YQAEPTqd4vk3xA40MyzPZEeIP1oYLFDQAJb3hkmJ/0VEqWA
-	 EooWvzFQ7AKrRnz8d07vgfx+3g8fCC/Y4itlmD5B9iMYBhjlL2RMuJw4buhFeAGp/mylr
-	 5Zv7oOZFkYj0gxSqBtSa+fMQzT95HgnuTQj0GwPL1Q1aj6rBXo4iaAY6IZeQmdD8mPA==
+	t=1798217550;
+	b=vcvKdTXmSsJ0XqC0oNScAMP9kJ07n5w6uKAI8TtnSpE6266eHSTZjzNBngM1tpZ4EMt4
+	 a5OgfUotMekbYTYWTGRj+jN92R7pyBS2H+TcvyCgn68PZpRTkhzACYsh0IVwrS9HRpBF3
+	 kxoPNrfXVMosGExdJbQxa7z8UgiADRfPj9CsCXkzghtWTJ6ID+5KsiJw9osI+GEBdVoUx
+	 wfWMHUDfLiESVPkMvu8IBS/LE5g7fhX8+tgf6x0autivaLq2gpor58huKlK9NUBfISKHj
+	 4UTMdD6qyLyCzB2tw2VzDkhYaFm2VGJZEA4JeQJEf2JcFypzWUAA8EsaVrtROlk3PmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798217543;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=g67XyjaVJdwYJ07cJ1GqIOC7HeJKkZQiYdzCyCiRrTo=;
-	b=wA6NS7R7Ahc+f7syDOL5GAGaoY8fq2cNSCrYcxAdGi8TeqjgSbl5ASeoaQN1uZL8ulC5
-	 1/qBOk+aSlPviXqrNDg9VWMs55kTJfDOKFuz6z5gcMMMUPmWUbEHbz9OW7F6DYC9eB12Z
-	 HizVy2XVZMe2rHDJdwI/RJ9PeW1zlEI2Itrq/udqhjhdjPtF5U0/AOIv5gvghCDyx0hZV
-	 L5gawPfihS+e0Bsu1VVakjY6PZqJ63U5KvwnXndeoXBfuAVmgC34SZTy6DDFifyWSgbV2
-	 iMTq4bylb08hxevRNZfvikAfTenwfzX8bCGN2ISvoVz5LZDv7ThOZm/G2Gsoe+OLqaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798217550;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=iygbjMmZkf7w886wxBqdKancIbTfS2+qvZBw3iv/Nec=;
+	b=oHf8B5ikixNth1/4kY1JgGeYBIYZSWQCube0YsoqOtVwbdH1VA8qqLsGKO1kXHaLl3D9
+	 S9HEI7EhBjyFwdkngg7nOQIxu0J6jMbX/EBENHsLr1VrWGY1tDWfxIFLL/XSz+ZQEhlxK
+	 BX/wLtraJ9WR0pBoim+1cRzNmGVcw0WC5RGlSnNSm+a/DWH/csl5jwlijUyfe7nPNkQgM
+	 7b5J20dbAhqMoEWW8CYy2cHlBiedh5Uy9WllaunV/2w16a+uOjVDHRtl2piAeYbwyFN7U
+	 vA/A+p69FOljGL0X4f6N7pdB0dq9HNzdNwSgqh0Nj80qIhQ+43pIu4nheJymsE0I3QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ow81T6Gm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=FgPLG43d;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91E06606A31A;
-	Fri, 25 Dec 2026 16:52:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6605606A329;
+	Fri, 25 Dec 2026 16:52:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6605606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ow81T6Gm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D02BE1F000DA;
-	Fri, 25 Dec 2026 16:52:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798217543;
-	bh=g67XyjaVJdwYJ07cJ1GqIOC7HeJKkZQiYdzCyCiRrTo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ow81T6GmdExD1YcQ6DoiriCj2vD+pfMnV2vn9FVx/r4H241GzU9KJbyDicAfzRA4m
-	 EZNYzce1UHUmqcEsby1gTSN7S7TWzz3GFZ+LTYjOf7A9O7IIF//a9H4wKnQhuX3DpZ
-	 MmViYe4bphK8si8yDVVePlHMN/rEaRNNxy9FEOIaMyp8B3W0KrWfdA31jpo+mPTB7n
-	 yJqiGg/jpcLX5J3h9iJ9MwF/PplbXGNiBMDbVFCEfK2xS+aqZak0+MGG+XsjIj1REu
-	 xXRRTkeNP6q0G/g3TA7juqKmEmCP8MRLFluTJGf/lFrN44iB8tB3VMnQi5iBMIm9pf
-	 RigNd7ZgN3b2w==
-Date: Fri, 25 Dec 2026 22:22:12 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Bjorn Helgaas <helgaas@kernel.org>, linux-pci@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>, 
-	Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>, Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
-	David Matlack <dmatlack@google.com>, Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, 
-	Arnd Bergmann <arnd@arndb.de>, Niklas Cassel <cassel@kernel.org>, 
-	Sebastian Reichel <sebastian.reichel@collabora.com>
-Subject: Re: [GIT PULL] PCI changes for v7.5
-Message-ID: <ay37cId-OC_uU1oy@debian>
-References: <20261223210358.GA4064065@bhelgaas>
- <CAHk-=wiFuSMO_+JfW6ZwNLambKxfLjfcA6cwkKDG+YRdey-TZg@mail.gmail.com>
- <ay1laqjLLcimnjYA@debian>
- <CAHk-=wghfy2RVDUxwog6Dk8ewNj_mQ-NRcj9KwDaJPddt7OFOQ@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=FgPLG43d
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:From:Reply-To;
+	bh=iygbjMmZkf7w886wxBqdKancIbTfS2+qvZBw3iv/Nec=; t=1798217549; x=2113577549; 
+	b=FgPLG43dpSMk9NhHTsSQi87wVUvm/fG16mNTZcRnLHoEELFA5UxD3+FQpXa08GNJZFNFTUCVW3G
+	oAz/7PKr7s23XDs+xhNm6RQE4Hr6Wfxrv0JeKRMcjY96PrPNMPUucQHQ14GfYBivGsJNg+PaXJU+E
+	QL3SN6Z0bocHSnXSdfycMeazlxf1LyKoil/hNk/3yOHu3Y6MrR+1akg9fw8is/ezsUtQA0vC8c/cp
+	DJTeSpI87Wm2C6UWDX3uUdmhpyZrMrAkFII2wugyUiO6WMRMD4qGMQFF4xRtWv5TWr7zxCMejpZGU
+	xR87v1OmzVt2dKU7ZgkqdFt2Xmk44MZAlnZg==;
+Received: from 200-207-32-218.dsl.telesp.net.br ([200.207.32.218] helo=[192.168.15.3])
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
+	(envelope-from <gpiccoli@igalia.com>)
+	id 1xh8Wo-0000000A3cO-16Oj;
+	Fri, 25 Dec 2026 17:52:26 +0100
+Message-ID: <26a1f761-3885-214d-9e9f-0feaadaf659f@igalia.com>
+Date: Fri, 25 Dec 2026 13:52:23 -0300
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,57 +59,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAHk-=wghfy2RVDUxwog6Dk8ewNj_mQ-NRcj9KwDaJPddt7OFOQ@mail.gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:102.0) Gecko/20100101
+ Thunderbird/102.15.1
+Subject: Re: [PATCH 2/2] pstore/ram: skip zones overlapping the initrd
+Content-Language: en-US
+To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Cc: linux-kernel@vger.kernel.org, Tony Luck <tony.luck@intel.com>,
+ Kees Cook <kees@kernel.org>, linux-arm-msm@vger.kernel.org
+References: <20261116040049.434247-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261116040049.434247-3-xiaqinghuan@mail.ustc.edu.cn>
+From: "Guilherme G. Piccoli" <gpiccoli@igalia.com>
+In-Reply-To: <20261116040049.434247-3-xiaqinghuan@mail.ustc.edu.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 24, 2026 at 01:56:35PM -0800, Linus Torvalds wrote:
-> On Thu, 24 Dec 2026 at 11:22, Manivannan Sadhasivam <mani@kernel.org> wrote:
-> >
-> > The log in your revert has:
-> >
-> >     pcieport 0000:40:03.1: PME: Spurious native interrupt!
-> >
-> > I don't know the bus topology of your machine, so I'm going by your description
-> > of a device behind a suspended bridge.
+On 16/11/2026 01:00, Qianhui Xu wrote:
+> The areas described in the device tree only exist in the kernel, so the
+> firmware placing the initrd cannot avoid them and the initrd may end up
+> inside one of them.  When that happens, registering the overlapping zone
+> silently corrupts the initrd: the console zone in particular is written
+> continuously once it is registered as a printk console, so the initrd is
+> destroyed within milliseconds of the zone being set up, and the boot
+> fails with "Initramfs unpacking failed: invalid magic at start of
+> compressed archive".
 > 
-> So that's what I think is going on.
+> Refuse to register any zone that overlaps the initrd and log which one
+> was dropped.  The dropped zone is not used for this boot only; the initrd
+> is freed later, and nothing stops the memory from being used afterwards.
 > 
->   40:03.1 PCI bridge: Advanced Micro Devices, Inc. [AMD]
-> Starship/Matisse GPP Bridge
+> This can only detect the overlap while the initrd still exists.  The
+> built-in driver probes at postcore_initcall(), well before the initramfs
+> is unpacked, so the check covers the normal case; a module loaded later
+> cannot see the initrd and gets no protection.
 > 
-> The things behind that bridge seem to be just my GPU - an Arc Pro B50:
+> Report the zone sizes from the effective context, not from the parsed
+> data, so /sys/module/ramoops/parameters/ describes what was registered.
 > 
->   49:00.0 PCI bridge: Intel Corporation Device e2ff (rev 01)
->   4a:01.0 PCI bridge: Intel Corporation Device e2f0
->   4a:02.0 PCI bridge: Intel Corporation Device e2f1
->   4b:00.0 VGA compatible controller: Intel Corporation Battlemage G21
-> [Arc Pro B50]
->   4c:00.0 Audio device: Intel Corporation Device e2f7
-> 
+> Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+> ---
 
-Thanks. If 85658db5ce93 is the culprit, then the PME must have come from the GPU
-card, not from the Root Port. But since it is not certain, I'll stop guessing
-and wait for your testing.
+Hi Qianhui Xu, thanks for the patch!
 
-> I do want to point out the "I *think*" part. The problem hasn't
-> happened since I rebooted with the revert, but it could have been a
-> one-off.
-> 
-> And I haven't been at the computer (although that AFK is exactly when
-> it did seem to cause problems due to it going into low-power mode).
-> 
-> Normally I'd do more testing and try to reproduce this and actually
-> make sure this was the cause. Not today.
-> 
-> So that revert was an informed guess. It seems to fix things. But
-> "seems" is important here.
-> 
+Logically it makes sense and I think it's a good safeguard - I might be
+missing some caveat, but overall I'd support this one.
 
-Understood. Happy holidays!
+Only 2 things, a bit of personal taste: I think comments are on the
+verbose side and again, using struct range on patch 1 would allow to
+simplify the checks by using range_overlaps(), etc.
 
-- Mani
+Cheers,
 
--- 
-மணிவண்ணன் சதாசிவம்
+
+Guilherme
