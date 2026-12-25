@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.219
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798190122;
-	b=eLr5Mxk5TSpHjgf1oiF29Iwt5Z3Np8df5ZIcWaujrf/Dl0x1fCa587kyXDYXHUbIpE2T
-	 8xu9EkH6tQoKNbAr3pJ4aMTsYxy2jaG2kMi1Ym38M8vJoJIXBZgLuwyrTnJtqDE9pLb9s
-	 4xM9hdyCLVLkn+U2CFq+Qb/rRL/Ow4BCVtiZ0jrfnjM9HzMf+jdLAmcqENm1VeJHDIQC2
-	 6PQbIzigspXDcxqS5sEj1voJxvUo3yhPydglgizU2Id8CQwoSXPiZqr42kDyp/ftQ5AZz
-	 axuWGLgzf1FCrbwa7NkPVTEiKr5XqF29C9YQcnvmxebREcS6e28D1pg9g5Il9QopvyQ==
+	t=1798190127;
+	b=5Xh4WfMnJ/99recYzoQR24M1GwGWkFq5yVsIrjlN3T4TSyr8eXuDRilVbwHzAEAf/led
+	 ouWIbfKg+uT2r0k5oY68TWeJr5dcsvungvhCCRWwu1pAH/Fss4GNJM/IFGBL3cAUoC3Ss
+	 7Q8ecxSZ6gfK+jRX6TT0Ckw1SHDWid8za0gfRji3VWVD/gI3fN8aq/l9Mln6wAarlXxhK
+	 uPPmbiXg9q5S7LXS0KpFZh9vSqBqcQhJEh/5u8FIeRWmMRlZaA7+uwMBjRX0OX3WINDrN
+	 DVc1E4+hYPs31MCnNCwWmisBLCh1UX0IPisOBgFIqKRNPT4Fg7VfeDrJyO+B5LttsFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798190122;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798190127;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=TNALMV6ZfRg8B66zHV8dXvZtFD0NGAt4EajN+7IJORk=;
-	b=TdF4hMh75ijJ2HZmkcIUHPMg5QNVMm0lHgjMuxSrXgTr9KI3WzqDw36rC9ewSmfAwxo4
-	 +givs7s2fCUKXhqKqkI7ES8RbYSHFlLIdCgSnrYXMdXyQ2S5GP2jLS6XHbL41qnDcZifd
-	 lBERV3JIDOw4yRihdhUpYPhFIES28fw37f+tSmLIJvH1qbYMEuQ3dH3VQfK2B9crFQBFe
-	 YJgZDMDSA2PmxKn0d2fFdDk4kNqCGm3c9/znJXA+KO+jDL4F0UAGDy/ODaSTuWgUeUg/t
-	 GPGDjtSwOH/Gny5XBKvK5ndFQVTcbRq5gxQaStTKch3T6LwG7hTWLZOY5yu85r9Qg0A==
+	bh=ethBuwlDH1l1KZPPUniwLv+Mqn1fqN87xF4Blkfd5g8=;
+	b=ITRVxZN5rXmGQogsVjV6ZrPoZvIDAqQhGahNy3pRpks2um8BVHeCAxRsVb9M/OdUvpV3
+	 TAJjUnhKQ3SqepnSmmUUeb1iSTmKESc87L74jOD5EJ3zqVI6YVXWK6afNp0VFNxhB0bMo
+	 005/QGXFU9Ahli6OwbTtK3IudGIC6f8CD6UDvUNuiuGWKRqZ6ebJpi+PVcKy9pcxVRbeb
+	 pSzfqRaCo9Imz6QOjUHfVU2gn/4X7bs9+0jBxxUT74sYZ3aUME8GH8b4RU0DYyjIbMaDE
+	 v/p0KbKALOx2hisPDB7Oc06sPGQyqjms+WQlEaAIMRuYSU3bRDFZUEiRsuf23pMu1Gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=t1zwOOuz;
-	arc=none smtp.remote-ip=113.46.200.219
-Received: from canpmsgout04.his.huawei.com (canpmsgout04.his.huawei.com [113.46.200.219])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ouwrTUXr;
+	arc=none smtp.remote-ip=113.46.200.225
+Received: from canpmsgout10.his.huawei.com (canpmsgout10.his.huawei.com [113.46.200.225])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8317606A320;
-	Fri, 25 Dec 2026 09:15:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8317606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 561E8606A322;
+	Fri, 25 Dec 2026 09:15:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 561E8606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=t1zwOOuz
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ouwrTUXr
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=TNALMV6ZfRg8B66zHV8dXvZtFD0NGAt4EajN+7IJORk=;
-	b=t1zwOOuz5jsgd/hR+XaMA77EQwf9X/wT/0vsqGKTroKUNP0eeFnEJWgXl3lYCmtME1uDoDUot
-	eKPlOt2t3sHw9cqTSJ/+sVqG9tqV92Q/3hdHPZhuyZgRVBxmRAkO+Y0w7rmnBPhdFJlVG2PQlls
-	t2NeEE2Yys3C8EPYdhbzfgQ=
-Received: from mail.maildlp.com (unknown [172.19.162.144])
-	by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jwg5H4lzYz1prQ0;
-	Fri, 25 Dec 2026 17:13:39 +0800 (CST)
+	bh=ethBuwlDH1l1KZPPUniwLv+Mqn1fqN87xF4Blkfd5g8=;
+	b=ouwrTUXrsS7lPUo97gh5fR+6TAuoEigBOmL19jy0U9o/TLVrruRHwuhqKeYGuvPD5QyTZ6YhC
+	/zwBadWXZjoy0UK5ObXuBRzTlL4ng57R9if+m6Z9q4U+gdbFqnVup6ty/XDZ6IYWvEop6hH38MP
+	/L+N+OqsZt6i1O2mIdOSM20=
+Received: from mail.maildlp.com (unknown [172.19.163.200])
+	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jwg5K4mVSz1K96k;
+	Fri, 25 Dec 2026 17:13:41 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 5429740538;
-	Fri, 25 Dec 2026 17:15:17 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 87E6B4055B;
+	Fri, 25 Dec 2026 17:15:19 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 25 Dec
- 2026 17:15:16 +0800
+ 2026 17:15:18 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <james.morse@arm.com>, <ben.horgan@arm.com>, <reinette.chatre@intel.com>,
 	<fenghuay@nvidia.com>, <catalin.marinas@arm.com>, <will@kernel.org>,
@@ -62,9 +62,9 @@ To: <james.morse@arm.com>, <ben.horgan@arm.com>, <reinette.chatre@intel.com>,
 	<jic23@kernel.org>, <x86@kernel.org>, <linux-arm-kernel@lists.infradead.org>,
 	<linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [RFC PATCH v2 2/6] arm_mpam: Save and restore the MBWU read/write filter
-Date: Fri, 25 Dec 2026 17:15:30 +0800
-Message-ID: <20261225091534.2823633-3-ruanjinjie@huawei.com>
+Subject: [RFC PATCH v2 5/6] arm_mpam: Require RWBW support on every RIS in a vMSC
+Date: Fri, 25 Dec 2026 17:15:33 +0800
+Message-ID: <20261225091534.2823633-6-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261225091534.2823633-1-ruanjinjie@huawei.com>
 References: <20261225091534.2823633-1-ruanjinjie@huawei.com>
@@ -82,33 +82,45 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
  kwepemk200008.china.huawei.com (7.202.194.74)
 
-MSMON_CFG_MBWU_FLT.RWBW selects whether a monitor counts all traffic, only
-reads, or only writes. mpam_save_mbwu_state() records the filter fields of
-each enabled monitor, but omits RWBW, so mpam_restore_mbwu_state()
-reprograms every monitor with RWBW set to 0 (count both) after a power
-management reset.
+mpam_enable_merge_vmsc_features() merges features from aliased RIS with
+bitmap_or(), so a vMSC advertises RWBW when only some of its RIS support
+it. Readings sum the monitors from all RIS in the vMSC; a RIS without
+RWBW counts both directions while the others apply the filter, producing
+mixed counts.
 
-Save RWBW in mon_cfg.opts when the MSC supports the filter.
+Clear mpam_feat_msmon_mbwu_rwbw on the vMSC unless every RIS supports
+it.
 
-Fixes: 41e8a14950e1 ("arm_mpam: Track bandwidth counter state for power management")
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 ---
- drivers/resctrl/mpam_devices.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/resctrl/mpam_devices.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
-index 02ae535be692..6b63424152fb 100644
+index b5199190e77e..215109334c86 100644
 --- a/drivers/resctrl/mpam_devices.c
 +++ b/drivers/resctrl/mpam_devices.c
-@@ -2069,6 +2069,8 @@ static int mpam_save_mbwu_state(void *arg)
- 		cfg->pmg = FIELD_GET(MSMON_CFG_x_FLT_PMG, cur_flt);
- 		cfg->match_pmg = FIELD_GET(MSMON_CFG_x_CTL_MATCH_PMG, cur_ctl);
- 		cfg->partid = FIELD_GET(MSMON_CFG_x_FLT_PARTID, cur_flt);
-+		if (mpam_has_feature(mpam_feat_msmon_mbwu_rwbw, &ris->props))
-+			cfg->opts = FIELD_GET(MSMON_CFG_MBWU_FLT_RWBW, cur_flt);
- 		mbwu_state->enabled = FIELD_GET(MSMON_CFG_x_CTL_EN, cur_ctl);
+@@ -2831,11 +2831,20 @@ static void mpam_enable_merge_vmsc_features(struct mpam_component *comp)
+ 	struct mpam_class *class = comp->class;
  
- 		if (!mbwu_state->enabled)
+ 	list_for_each_entry(vmsc, &comp->vmsc, comp_list) {
++		bool all_rwbw = true;
++
+ 		list_for_each_entry(ris, &vmsc->ris, vmsc_list) {
+ 			__vmsc_props_mismatch(vmsc, ris);
++			if (!mpam_has_feature(mpam_feat_msmon_mbwu_rwbw,
++					      &ris->props))
++				all_rwbw = false;
+ 			class->nrdy_usec = max(class->nrdy_usec,
+ 					       vmsc->msc->nrdy_usec);
+ 		}
++
++		if (!all_rwbw)
++			mpam_clear_feature(mpam_feat_msmon_mbwu_rwbw,
++					   &vmsc->props);
+ 	}
+ }
+ 
 -- 
 2.34.1
 
