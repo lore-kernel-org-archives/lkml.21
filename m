@@ -1,96 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798227194;
-	b=nc8DXctIm1SQONYD0um3FVy3gCq1Tlb8OY8N0psobj3nW/BYQ7CnNdL5C/8J42X9l1DB
-	 G6wGmMhu6QFHhW+QLo96I1Kip4PtZgTKuGXpuU16HBeESWjDOn9qebinOYaDiYzGlUuz1
-	 0t3IdkCWdJSjWcYy3lA5V13C9Ui1+Jj09lFl8tbaqitdAU/ToG1kW40gsOW9Vo6LskFYS
-	 40Kjtj3uN1uispXAemsnkob2NCIcDsOgz3W5S0QmXPm1KU+3+o6xXqg7VdpQgvdJuYBrJ
-	 RZ8TuUoWYKNtI50Ceh03X4Il5sRUomdEF6yE5y1m6BINReynG4mvSzMRfIJ8TeXViIg==
+	t=1798227190;
+	b=OiMQ7NPehBQ5P8IYl/2FGJwXlACF2zGNhFjcPOBlB3YiNu7TFZJzTqyM686xIKltxWgw
+	 R5cHaarIQuLDUkBH/EUnLzk49KNXWjRBJKSvMgupY4H5sQ6oFiK/bFPqfSPTWIteH5xSY
+	 be5fYoWaxAo2f7ea+LMS3Jh4S2poecSXr+UoVh+PEh0Sk7yhKgxRLCV0/zIG/A9H3/gHz
+	 1bnnrTVts7OiH9quodxtY65taIsYkZwwPBt+qGYJh4c0vvYWFAP0Mno8H81j7gKFbiltP
+	 2klVgNJlvFNUWGOmBuTv2QxXWEq9YOCW60MNW5deFUWl+WClugNYXgNL6SaLLWS3jYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798227194;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798227190;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=eKgadd+KOSFSj6gyaj4xA+6ZTlm6gVF/HD8N/xwRdec=;
-	b=4Gn9woUd7wAON1oH2GBglX6hmRK61pbDtdT7ZqDi5xaF9zDsXtrHJmZEUN96qxwjxQo/
-	 C8qRTLikW6rf8QcvEGP14X9FNmr5RETEkv5cn1JNfSIrLnjBPGI6EiKRlYf3cJF5jWi5e
-	 ux5mnr9M3/FjJRmzAssAQgSauT2UM6q/qkjlwMm9tJzAHNVmzsN8c+5j66ll9sR/s43Sa
-	 qJx+1zxpkBKMU9gqlf6ktxxCUKY6AapzUM3tHmpctPvpAUJnf18TX2G9OvBnngR0g7U+u
-	 v9xud4Bxt0VKvfFVQ2xDrCN1xPp0ZPSW0NHHbEQ38dtTdXTblLyG4RPNLCrYXnKdh2A==
+	bh=JGYuzuTSNzNCSJWTdYkYZo2YOSmP/fiJ1ZqH8nFne14=;
+	b=3jpY1uBK+O7NwV4S4okgIKke1xdE7NaDt198tM5pfiQ0JRJA8EUatIq/4LZBykBTh0jU
+	 YNO5B/p2iWhXqjdb9i0/Zp3kwfpVk9pxBvYQYGmvzdxF8/620wE5sZbeBgvA2CGmtbdUo
+	 BgI+iyH2Z8wxUwd+C5iggqfJBM1QZGr/hHM1ONGqQqT1tRzBsDHTiAQiDE2KmjtFrWZ+w
+	 G4+iLtzhzw+YUT3N2WvCywnQHs7yCpugdmb86RE6L3dbms4y/aIb6ctvMCq3rcpwOuty8
+	 V3CUrBTXYAaUGeLuQSfP62P7IHaM5UjixBI2SI8L0VD2mF7sZDFfdYHXgzwsLqylVKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gBs6WrrS;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d5SNZDgw;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BE1C606A320
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 19:33:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BE1C606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF9A0606A323
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 19:33:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF9A0606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gBs6WrrS
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-3282db206d3so4458868eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 11:33:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d5SNZDgw
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38adbe81e8dso4636592eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 11:33:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798227193; x=1798831993; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798227189; x=1798831989; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eKgadd+KOSFSj6gyaj4xA+6ZTlm6gVF/HD8N/xwRdec=;
-        b=gBs6WrrSkit/gW6voNtmVehpIwA0F59JdVYhHDUdz4EEJ9T7LfNtozdAxARv89etwY
-         vu3RQUiJ/PpGl9ZT8Bg4GaTAzfKFdlxA7nKHXOsL+LVv11XaszNHkpUjLoJpkUgVxyUP
-         aFqDEysOkDWfqBFxw0qnhRVw3N0d2fbkfScIah2Cn2UuMGVfdG3u/Q53Ieo3QAR7bnRI
-         K0Re9mOTSNNrInvDvKS8040mOyUW+OIi4dlRvnrKYAVpR1rE+Y5wcv1c7nV11oy1dDan
-         o+4njV8vFIoMP8HxqH4SzwVPGoR2UWftqY7m4PAaJj4FaJ79hvK73k8l/fWEb/zji0+c
-         SAAw==
+        bh=JGYuzuTSNzNCSJWTdYkYZo2YOSmP/fiJ1ZqH8nFne14=;
+        b=d5SNZDgwXFCcrnQYYFwMDgIJhcXsANMOE6HvTDV8YDWj/bme+uZihF1izbADm6WMux
+         beia+yFYKU2+qqlcXA3fQFpAzu6SOrk3ZYE4wLMniEt16sHQkpGaGSwXuY0d0gPApN5L
+         dJLBPWiBqR6nbEfRrcDog0WbnycGev26vwVo5tl3dcy631xD0YP5PffKSf+tFJWkQYNK
+         87W0LCXlF0VMfpEzMNVFG4zGnQlG0faYTKfrWapU7tsr+UNXGJaHBBIthpaFiXdQP/5J
+         ngbPwgJ6Xn2zwxoKvmYKZ+5gqgpZL3+ly1zPpRJPOjMIoxYISw3fSKCZZ+HkSuhjKAvO
+         7zfA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798227193; x=1798831993;
+        d=1e100.net; s=20260707; t=1798227189; x=1798831989;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=eKgadd+KOSFSj6gyaj4xA+6ZTlm6gVF/HD8N/xwRdec=;
-        b=laZG8kB2vZlAkdl6zW9XtLErLc7whGOFABQF3DFD0sMOWVhK6TPMTgODjkSpF4HwTL
-         GUqgtIdn4M0RwQ/yMkiP9Wt09GqZhCQ0q/wgnlem7PpJAs5gAp7+uKXEncBShH4SpsF1
-         aeEMBXC0yK9QaLR088iriRqUyjCuIDH7U1/8gbft7zaNajLIzPEBNI0V5mJwj+H3UPbp
-         wJSFiq+3LTnXeu4EaZkfgRpo4yuIryxHEKysROyy/gmFRqmn3C6ndjOeNH5ukk913OuH
-         VKPQgA7v0cCysZrPMtI4Ha/My5Ak69XdRsTrYaVBwDCz2rlRSC+X3riYiXmW+8jDPYWe
-         0G2w==
-X-Forwarded-Encrypted: i=1; AL+hErGz9+o1xZcJuYUlOA9Bc8jKl9pBPBJK9KsYyfdTjSiCf3BHGHSc1t6jL4bZ6NrEU3Zw9r4mdl6cItuygPM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFc0mBp7OEmcAJAOYPVGdZ/HzBQ3eFzdIn0FWKshhJ8geKXUjJp
-	jW3vVGv5BK0f9RtITKDWJUbU2bf+C0i809zrToKUIk2EVWyOCzm2tT0=
-X-Gm-Gg: AZFdTZeKUIYznkUJLEqm9m5w7tZ3V0kyR80Y7jnEEKem6lqO2AJy3nRSijNX1tEgtzE
-	qlakpYtmDxU85HP5blGXs42y/tQvEOnRUm3yv4n4yqbGbOGdnicFoLY0rNWk63CeZKXV32tXrFT
-	GcOhM9Kj8lkmEZZdPUVTUtRA/+3vn4oiqNasFMsm5hREHI7gZnHVDHmyy2FOXO/ZNXq183EK6MO
-	rBHaIHmiJI0e6r1QUc2m2530CwBBiC3KDHjhjBBH5M0h4rwaCBLLDXznHERs2VjdllATsT/uCeA
-	NFAODdrr8IBEoej05R/Dk/WTPZWcQnFiZ9hD5bMK9S2MT3Pp9bo3D6YjlN3fm9o7aieD/WEX7ug
-	ttL2ZoR0nyCz7B21sh4HzL02/+XnaDzX/Whw4LpsYPDq2vHaRlMMxX62r+Ex/IWNSDiZZM3Ain9
-	N/ne1Za6pStpU7ckLwoLPj+8gptt3cTPPUANq9GUoP2/B+vw9U59ajuV4q+P6+nAcgqHzWMJjn3
-	42LzxeTy1fgc664eWjYLb+LYZMYCV1ALy0L7VwFzw28x4gr8MBP0Vwslh6G3CIeM/obLc9mDczi
-	qwqlLiTjL1kjVcJ++drtKI4V/vQNnODip9JuYsVyPVW/icxmdqwifdPNjjb5ObVe2vVN/rOj5AR
-	TcpX9oTxnP3FI
-X-Received: by 2002:a05:7300:6c2b:b0:389:cbb7:257f with SMTP id 5a478bee46e88-38b27aa668cmr18630587eec.26.1798227193462;
-        Fri, 25 Dec 2026 11:33:13 -0800 (PST)
+        bh=JGYuzuTSNzNCSJWTdYkYZo2YOSmP/fiJ1ZqH8nFne14=;
+        b=VsGv7sJ5K2J96spec3ihYDFuunbUcqzdD3HzAkuVH76o8IQH08glYzyJjSPq5aCX9v
+         yJd6sbyo6SAeuxDKJDlu81+608cPEYSIjpGGhcqaGwzsCQKEOC3dKxt+QpmoCwheghmn
+         VB/a9IvDcTIaG9TQbU6ueMiDDXv4Kbfwo3GyMdYS+aw+93APyD5JzVtZ/jpTPOOL3Erv
+         +pZuz++yIP62FVJvO8p4ZzSYOsupL+lEJMnPbdYkpRcb5KBWq5hSSuk32hwnE8DC4Nnw
+         QVavxQYAeoBP1BBelTQygBbEuAkqIJPAwnXddhJRM811fVDbstzPoptktSmGY20PvkGA
+         SdbA==
+X-Forwarded-Encrypted: i=1; AL+hErFwCw3zJQorsnHLkfqJ4vymEjhpr97Av5u1EXV/dzieaqYNpsA4F3lljHUsyzeAay+VGJwGDCZrt7VePlk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF1J64sjwrGb11cIXXvdm9ajnmxZnSk4h5lvN1sp74VIw8k8goY
+	D8ROJ4EDH6p0ep6kuz/NHcM/Ss8SkUlssh+6wD/9u6Pd1gVJX4mst44=
+X-Gm-Gg: AZFdTZcrEOS/Xx44x1Xx+ZwNI4aMxBh6C8udGYeq1jilQMkgXlCjwrgSB6jWvb1c4Ym
+	ayvJZ6RIz1eRcrRcw2fZIY/C03feMNI9hS8LuOFVs5kH0sjQkcfX6p2K2yu1Nm1Pq2ZwoN/0yeP
+	EYS9RDmUj3eClMATWGcpB5XwRUzk71jr7NhAFKoeVA92XzJqX7ZbXOuucVk1uZk3Uzkjys/Ghv+
+	PQ0bbIskKJA/CGaGUWAGUcBY70zHECtq/QZzsqU6AzVbTC/CivXbsAWnIKoMIXdDuz4Q5UpvjSv
+	w2ma3yvuVIYaMQbYR9MCLH+7iRg0NeqA9gznAkAV1GH0WFqigwTe0ArhPdi1J4WLR7hxpPHt6PG
+	dg7mdTs4JHDmFHKBaVPgCTbvvco2fhFfeRyJAG6NjnxqD5eQcs21+Y68q9BnCdbwVpgPA3A4xP6
+	e0YywlN7+N7eP3KY7lGW4r9+4DMHoYqlegx1FPNlB9l3VdAJjxmD35imqGb6JVFCMJ/u2l98/kU
+	I8F/mzITGeKwj3mX6QbgOry/Y5cuLMlAS5kVmO/o26ytwpRDocImYV2xsp4VC5Nury2O/cpRVsJ
+	nEwHRg6QtXmN3eyN/Vsx/rO70NADtabdclNoeyjA/n2YxHa7YTqnpN5or8tvMp1fKkdO79a2zy7
+	4HC6jwMx7UpWC
+X-Received: by 2002:a05:7300:d0e:b0:38a:4b1b:19e with SMTP id 5a478bee46e88-38b27839b8cmr17856755eec.24.1798227188892;
+        Fri, 25 Dec 2026 11:33:08 -0800 (PST)
 Received: from MalHyuk.localdomain ([211.201.32.99])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm15075082eec.11.2026.12.25.11.33.11
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d20786ef2sm16488229eec.7.2026.12.25.11.33.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 11:33:12 -0800 (PST)
+        Fri, 25 Dec 2026 11:33:08 -0800 (PST)
 From: "JongHyuk Kim(MalHyuk)" <malhyuk97@gmail.com>
-To: John Johansen <john.johansen@canonical.com>,
-	Georgia Garcia <georgia.garcia@canonical.com>
-Cc: Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>,
-	"Serge E . Hallyn" <serge@hallyn.com>,
-	apparmor@lists.ubuntu.com,
-	linux-security-module@vger.kernel.org,
+To: Jens Axboe <axboe@kernel.dk>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Ming Lei <ming.lei@redhat.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	"James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K . Petersen" <mkp@kernel.org>,
+	linux-block@vger.kernel.org,
+	linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] apparmor: fix use-after-free in find_attach() after the xattr check
-Date: Sat, 26 Dec 2026 04:33:07 +0900
-Message-ID: <20261225193307.970107-1-malhyuk97@gmail.com>
+Subject: [PATCH] sbitmap: Fix out-of-bounds access when racing with sbitmap_resize()
+Date: Sat, 26 Dec 2026 04:33:03 +0900
+Message-ID: <20261225193303.970026-1-malhyuk97@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -103,130 +104,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a profile has xattr conditions, find_attach() takes a reference on
-that profile, drops the RCU read lock and calls aa_xattrs_match(), which
-can sleep. It then retakes the lock and, if ns->revision did not change,
-continues the walk from profile->base.list.next.
+__map_depth() uses sb->map_nr to find the last word and returns
+sb->depth - (index << sb->shift) for it. sbitmap_resize() updates the two
+fields one after the other, and scsi_change_queue_depth() and kyber call
+it while bits are being allocated. When the bitmap shrinks, __map_depth()
+can see the old map_nr together with the new depth. The subtraction then
+wraps and the callers treat the word as almost 4G bits long.
 
-An unchanged revision does not mean that the list position is still good:
+With a scsi_debug disk, root switching queue_depth between 192 and 1 and
+uid 1000 reading device_busy from sysfs:
 
- - ns_rmdir_op() removes a namespace and all its profiles without
-   changing ns->revision.
-
- - aa_remove_profiles() and aa_replace_profiles() change ns->revision
-   before they modify the lists. A walk that reads the revision after
-   that point and sleeps while the lists are modified sees no change.
-
-The reference keeps the current profile alive, but not the next one. When
-the namespace goes away, the walk reads a freed profile. When a child
-profile is inherited, __replace_profile() moves it to the list of the new
-parent, so the walk continues on that list, does not find the head it
-started from and uses the new parent's list head as a profile.
-
-root removes a policy namespace with rmdir while a uid 1000 task in that
-namespace executes a file on a FUSE mount, and the FUSE server delays the
-getxattr reply by 2 seconds:
-
-  BUG: KASAN: slab-use-after-free in find_attach+0xebd/0x1490
-  Read of size 8 at addr ffff8881041e0538 by task exploit/78
+  BUG: KASAN: slab-out-of-bounds in __bitmap_weight+0xc1/0xe0
+  Read of size 8 at addr ffff88810166d300 by task exploit/76
   Call Trace:
-   find_attach+0xebd/0x1490
-   profile_transition+0x3c5/0x1970
-   apparmor_bprm_creds_for_exec+0x11ed/0x21b0
-   security_bprm_creds_for_exec+0x2d/0x40
-   bprm_execve+0x3ce/0x1360
-  Last potentially related work creation:
-   call_rcu+0xd/0x10
-   aa_label_kref+0x97/0xd0
-   __remove_profile+0x4cd/0x680
-   __aa_profile_list_release+0x77/0xc0
-   destroy_ns.part.0+0x5b/0x410
-   __aa_remove_ns+0xe4/0x1b0
-   ns_rmdir_op+0x43f/0x830
+   __bitmap_weight+0xc1/0xe0
+   __sbitmap_weight+0xa7/0x1d0
+   sbitmap_weight+0x18/0x30
+   sdev_show_device_busy+0x18/0x40
 
-After retaking the RCU read lock, check that the profile can still be
-reached from the list head, and restart the walk if it cannot. If it can,
-its next pointer is safe to follow for the rest of the RCU read section.
+If the last word is full, sbitmap_get() can also return a bit behind the
+end of the map, and freeing that bit writes out of bounds. With uid 1000
+reading from the disk instead:
+
+  BUG: KASAN: slab-out-of-bounds in scsi_device_unbusy+0x171/0x310
+  Write of size 8 at addr ffff8881016bb340 by task exploit/113
+
+The per-word depth that was removed in the commit below was never larger
+than a word. Calculate the depth from sb->depth alone, limit it to the
+size of a word and return 0 for words behind the end. Both tests run
+without a report after this change. I have not tested kyber.
 
 Found with an LLM-assisted code audit.
 
-Fixes: 8c62ed27a12c ("apparmor: fix aa_xattrs_match() may sleep while holding a RCU lock")
+Fixes: 3301bc53358a ("lib/sbitmap: kill 'depth' from sbitmap_word")
 Cc: stable@vger.kernel.org
 Signed-off-by: JongHyuk Kim(MalHyuk) <malhyuk97@gmail.com>
 ---
-Tested in QEMU on 19ccdec18fd3 with KASAN: namespace rmdir,
-namespace removal through .remove, and profile replacement that inherits a
-child profile all crash without this patch and are quiet with it. The last
-two need the revision to be read while the removal or replacement is
-running. The policy had 402 and 41 top-level profiles to make that window
-longer. No delay was added to the kernel. Replacing a profile in a loop
-for 5 seconds while three tasks execute the matching file is quiet too,
-and profiles with xattr conditions still attach only when the value
-matches.
+ include/linux/sbitmap.h | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-The crashes also happen with "apparmor: hold candidate profile reference
-during attachment lookup" applied. That patch fixes a different problem.
-This one applies with or without it.
-
- security/apparmor/domain.c | 30 +++++++++++++++++++++++++++++-
- 1 file changed, 29 insertions(+), 1 deletion(-)
-
-diff --git a/security/apparmor/domain.c b/security/apparmor/domain.c
-index af9e843..76f32ac 100644
---- a/security/apparmor/domain.c
-+++ b/security/apparmor/domain.c
-@@ -374,6 +374,32 @@ out:
- 	return ret;
+diff --git a/include/linux/sbitmap.h b/include/linux/sbitmap.h
+index c06c4bd..b3a7425 100644
+--- a/include/linux/sbitmap.h
++++ b/include/linux/sbitmap.h
+@@ -173,9 +173,16 @@ int sbitmap_init_node(struct sbitmap *sb, unsigned int depth, int shift,
+ /* sbitmap internal helper */
+ static inline unsigned int __map_depth(const struct sbitmap *sb, int index)
+ {
+-	if (index == sb->map_nr - 1)
+-		return sb->depth - (index << sb->shift);
+-	return 1U << sb->shift;
++	unsigned int start = index << sb->shift;
++	unsigned int depth = READ_ONCE(sb->depth);
++
++	/*
++	 * sbitmap_resize() can run at the same time, so @index may already be
++	 * past the end of the bitmap.
++	 */
++	if (depth <= start)
++		return 0;
++	return min(depth - start, 1U << sb->shift);
  }
  
-+/**
-+ * on_profile_list - check that a profile is still reachable from a list head
-+ * @profile: profile to look for  (NOT NULL)
-+ * @head: profile list to walk  (NOT NULL)
-+ *
-+ * After sleeping, a list position is only good if it can be reached from
-+ * @head again: @profile may have been removed, or moved to another list by
-+ * __replace_profile().
-+ *
-+ * Requires: rcu_read_lock held, and kept held while continuing from @profile
-+ *
-+ * Returns: true if @profile is on @head
-+ */
-+static bool on_profile_list(const struct aa_profile *profile,
-+			    struct list_head *head)
-+{
-+	struct aa_profile *pos;
-+
-+	list_for_each_entry_rcu(pos, head, base.list) {
-+		if (pos == profile)
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
  /**
-  * find_attach - do attachment search for unconfined processes
-  * @path: path of file in question (NOT NULL)
-@@ -441,6 +467,7 @@ restart:
- 
- 				if (attach->xattr_count) {
- 					long rev = READ_ONCE(ns->revision);
-+					bool on_list;
- 
- 					if (!aa_get_profile_not0(profile))
- 						goto restart;
-@@ -448,8 +475,9 @@ restart:
- 					ret = aa_xattrs_match(path, profile,
- 							      state);
- 					rcu_read_lock();
-+					on_list = on_profile_list(profile, head);
- 					aa_put_profile(profile);
--					if (rev !=
-+					if (!on_list || rev !=
- 					    READ_ONCE(ns->revision))
- 						/* policy changed */
- 						goto restart;
 -- 
 2.43.0
 
