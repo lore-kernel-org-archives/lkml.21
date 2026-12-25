@@ -1,108 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798241126;
-	b=s6uiFWUwErgKchLdE7ubHP7trYMEv7tUibzRX6ASaGCtYeSXNpKEPa5YCNjNY+WGyk1E
-	 tec/TfJ1CB5PKJGgxB8oydVz4eg+qY1IeH4Lvg01S7WWKgVUmb3uUyPV4XqzG86uQ56+h
-	 Z2NhbPOwK8aMOa28Fewemc30jU1Be8BjCBM30w2DnXxe0KJH+R5O0s7esRO3d6yT+TPCj
-	 bIqkQ2+6B2YHAHJJio5jPegTXb0xP3CFEFOGb3oWAe0wrcNTH/Ss8vxZ0q08jH5MjFSdt
-	 bNecDLEMXWRpNR/J6CSav3WJZQxmzx84cneEBsJmTIBt1wyvK90EGf4oaQ3eAyRA3Wg==
+	t=1798241329;
+	b=pYX31OeHL7AhcmLV8T+wcCKjz8rfOx+ElOQ+vxl+u+rJJUAz+EOu5NwwpfYXdddEi91j
+	 U45lrCNFwCu6UO+5PnVqewkjrJL/jEQfJQYZixVLLi3DDgxjxw0tkzkqaHpsupjoHu9Pj
+	 PFMBENNju/+AkvYFE0YoJb4iCkWj0LJS4B0NB5edn+q7ZiuWsn22nwhRTYrA+ZoC3dq8u
+	 zIpj1V0vaXuPF8/0OF1UzGxNzrbBsjugKd8feHhEAqYFvaQtjKkR/msgd5u4hV8ZOSwEQ
+	 qs7DVsi3hIZcKBb9PyqddzVxcTuPJSSztdRFekS+xM+8qsgfuk6jbJWCbokquIJ7+sQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798241126;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=b92KVHXVcNAHplMKAYBhZEeZ9XyaDiN0jqrwSlEeXr0=;
-	b=ekPTXl1G8Y14tlRyNFV1XKVOfhKaYqc0Pfis9IcVI3fV6vJpVFkf1B83vgCbv8gVGf71
-	 QPDGcnGmoP0pRDGpvd8hjUUVW8EcfpuAeJ0jUoXtQE4YDhOujgV5eJH3ciQ4j1q4JBQTn
-	 i3BOVXAyAIWfgKDC4/ZFKtLr75NnRSQBqmVrUXYPImhWYIcUETw4kSqG8YSIVtSAagbHl
-	 syzzaNqrQtbe2Nq2cPd8/QGn9Tfl6Y0GbnOLdr2qRr2cipRn3GrcWSieI/v7I5J5Z5W69
-	 qLYrxjeWX9u8M2SuiIeqWHQlRvHq+guvV25cvNLHp11KbrjOsO6gDVe4tNIPwngJHXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798241329;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=mH7bVidmP4/RV4TzlVu/QGfbxN0hAQM+apV2JYaO/lE=;
+	b=duenLFVF8cFXFGFS3lkSmRcqFpRuf8fzwpdmBLavC8Z47dh6KFyC/fq4wlVfEYyJoUoq
+	 /5GVcB/TA42XkdVULKlD7YeMvurVqG8jdRMrrJgCEL2kXJcA5RF++PY2X7GDMo8xk6db0
+	 3ekqbkZfgYGgL6u6wa1xM9/+aa16w4hLEFU4NblhYjMJchqXXZocu5qQGRLI9y4w/4r2q
+	 P8JRX1GjXBM41HSpE6jDS6z+gkVim+EbBz87LA/f5nyUU4np49GqVicoVCU7yO4Oib0VT
+	 eOWs4LJbtKBNX1cras/V90cXmhT2ZJ6AjB4iRvs1aHVEKgaFx2UazPG+KISkaWmp8rQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nadDUDH9;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b7S23Atf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEB08606A329
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 23:25:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEB08606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 081A3606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 23:28:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nadDUDH9
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4f13ac1b76bso1621236f8f.1
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 15:25:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798241124; x=1798845924; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=b92KVHXVcNAHplMKAYBhZEeZ9XyaDiN0jqrwSlEeXr0=;
-        b=nadDUDH9WCKH4ZiyIJ3tn125VAEfqLPBnRig8Bz+RFS1j6RG8OwzyUxiQbsryoEvJ8
-         LnUElB4eZRikiTVoWz4o4XLG7Izvx7M5YSVIz67TPgc9zJ0bP9fbr7sXUh/ARSrEJP8n
-         xUj39Vk9XSQKUcdZCric0S/X482APmtSUn+9KdMyKym5+eJeCSXP3cdSCsyBvamR5mQB
-         Z5wnmYWW/CHLXdQk5jXyOA63chpzG/EBtpXmjZFL/mRkzlQBeI9bjbNCdkpgE8aUuniO
-         0MQx4MVULj0Vfrvkr06veguJcOqitBXJA1QKxaD/C/JLE0XQiA/7N/6v+kXc6pidY/zd
-         x3Gg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798241124; x=1798845924;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=b92KVHXVcNAHplMKAYBhZEeZ9XyaDiN0jqrwSlEeXr0=;
-        b=mqcjci4kpzWEjBhjR8yr0578IcKoti5nGuIsAVMwU+nCYULFBQBRR2uPdadfNVJr6s
-         WHCMPke/+9ENu7k4+3RFAxmdfmIiUyse3bQNpmpNimuheyrm66vdDRYQwu5VbO3l1uy5
-         +5YaWGbXe/ngZgoS7VI80817u+cH2ShxN/2iDQctmlXc+IkPRqCMWXJlxtMqFQcYkm7b
-         w7xZqvTFEOuJlGeERr07g2e2O/S4mhUEDJ0GbZx8PDR8W78r68YxgT/x1bDfAMKNkCw0
-         jc29Php3R7SX9VRK9nYnWLgN1EY2oX7bR8EqbhLg2LiIJkpkdZY6wTi2rnIdCk2USWa0
-         9G1w==
-X-Forwarded-Encrypted: i=1; AL+hErGjciO2il15hrwaWS1hzZ8pxXwetBkZJGFfAVjoP06IpIGy/UjsPQgRk558CaTaPoxQA5rswpZATthlVJM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF7GXnOmhJifNm18o2NyNCRw7zPSjp8AOuaKSmh17O60prByDEJ
-	lgGWtLHAaUe7B3UzRdAbzZVTFRb64yU9NF8Mw7D1k6jA0W8Xa3ZwKX4=
-X-Gm-Gg: AZFdTZcBILE7atBXTqoKdUzQ9EDH/8dxKiyuDlvzvNm5OZGN62eOi3GelUuZjqZdfF9
-	uygkXdUUKXO20voh8npEbHVOpCDyhvF1DTIkTYt4GpWN+eIgcb0UjjkdR8UhnjdPc2RexPbKN7P
-	ihzTVCeNDJZ3Je6ETa5dTjBIk4NtE9ibIhtyfxIAZyOAmhiPJXbqe7xi2coUZmz4fR69ada526C
-	Qn9l66e5WUW/bd2TeDCc6xsbpT008QuVRelvQzQeo6cA+ZV4yefqgOx++ELBKE0wLTgO4ASwTzq
-	+pcTYgDuoW6/iiQJv2CQBUPaZyAUHW9LlHqqX26IwMnAftoZFoxKtQQxisnB4KBOtxbCaGsXn3C
-	EOmCcA0UzNz3twLz0SUWrVosAdDUMTLhn1MFo6GMd4WfsacyugFcmMcaUDWGt8MuEF4SypBVzRu
-	VrNo975p8aogP3klR12X5dxc916rjUzTq19oIccwl+k3S34DNvqxj5wrr0bxlCVg70iQjH2vXin
-	Lyk+XaIwDJzMSe/qrBucAfMKDWfUWh5KiDeaRtJfzxzcrvXBFz0oL0FgLM8XtLT0unxRbtDzkv2
-	IZviYydX9TWdgL/N5TcCtOjC2OasaOaqSknR+zZDV/NJemty6OFr6p6KD2u7723pac3lXwEeSFQ
-	7+cG6Xr0sl7JiT9LZSA==
-X-Received: by 2002:a5d:5f46:0:b0:4ef:9d48:116b with SMTP id ffacd0b85a97d-4f00dbfa426mr22209005f8f.51.1798241123946;
-        Fri, 25 Dec 2026 15:25:23 -0800 (PST)
-Received: from gm-5411 ([193.207.99.255])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1413a3713sm19192816f8f.11.2026.12.25.15.25.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 15:25:23 -0800 (PST)
-From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jessica.zhang@oss.qualcomm.com>,
-	Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
-	Stephen Boyd <swboyd@chromium.org>,
-	Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Subject: [PATCH v4 5/5] drm/msm/dp: synchronize HPD IRQ before runtime PM put in hpd_disable
-Date: Sat, 26 Dec 2026 00:24:45 +0100
-Message-ID: <20261225232445.23102-6-gianfranco.mariotti94@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261225232445.23102-1-gianfranco.mariotti94@gmail.com>
-References: <20261225232445.23102-1-gianfranco.mariotti94@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b7S23Atf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7F951F000DB
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 23:28:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798241328;
+	bh=mH7bVidmP4/RV4TzlVu/QGfbxN0hAQM+apV2JYaO/lE=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=b7S23Atfb1R21Lu8RKSbMK4YIxWeLgIUEFVvwp6+vObthy/8dbE87aN9qVegepOD4
+	 t5RWTz7v0ecsBmIirm/SA2wieYDzg4G2Dz6U9gzSiPv1w/8ZDoM6ZGNVbrmGOLFBNy
+	 zVXjfK3L1AuK2fhaKnoJGeTcAmrFc5TQVwbCqwIegt3ueUrQfT4mjo9MxybFduKuFF
+	 rIuVhSQjXtgRn+ueyS8aZKkrH/bCd8fPhX8PPJvg5fVc0W8/kcgRmMQMlnTi24bcss
+	 rIgeYzfruD9pjzUMdWIGmfVYPo0rFlHeuk3tv5qgZfbD1Xw6qOr3/DcsPz/gOcvnFQ
+	 Ur8l37nn9etWQ==
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b7ddb99db4so4711357a12.0
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 15:28:48 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFHmiW6Q7+VNIX8Y5h+pCttwL/eCy28sNOQ2C9JqcLqIRDXxdiQZlIB8H0HclhHaAPYRTNh1S0Bge7gGL8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG9biO7j+7MijUWxF4XLtsSLDlPY+JLv7fZmYKxKopFZ27tnQKL
+	zU9LAmZcGkUgjJZQV6hY5IpiE0EI0Nu06/pf4nnPL35XeKufHqfwyZW8wtwRk3UVcDROc+7iDJX
+	DS1RYnFaCMi+GEoyAp/n6Zziik/cPf3w=
+X-Received: by 2002:a05:6402:2713:b0:6d2:f173:66df with SMTP id
+ 4fb4d7f45d1cf-6d300559a48mr7332354a12.45.1798241327580; Fri, 25 Dec 2026
+ 15:28:47 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,59 +59,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261225191239.hXnE786d-lkp@intel.com>
+In-Reply-To: <20261225191239.hXnE786d-lkp@intel.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Sat, 26 Dec 2026 08:28:35 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd8_XJ=T7ja+FfSi3uDq5Ko3DG8B1PYgo_KTMnYfjsgzsQ@mail.gmail.com>
+X-Gm-Features: Aa3M54rMwTrsyjeybvH7fL5SJPYyo4kIjCIYuMqnooWCXg3rdTk6NIIgKmFz9TM
+Message-ID: <CAKYAXd8_XJ=T7ja+FfSi3uDq5Ko3DG8B1PYgo_KTMnYfjsgzsQ@mail.gmail.com>
+Subject: Re: fs/smb/server/smb2pdu.c:1911:7-42: opportunity for
+ str_enabled_disabled(conn -> rdma_transform_ids & BIT ( SMB2_RDMA_TRANSFORM_ENCRYPTION
+ ))
+To: kernel test robot <lkp@intel.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-msm_dp_bridge_hpd_disable() drops its runtime PM reference via
-pm_runtime_put_sync() while msm_dp_display_irq_thread() may still be
-running. This can deadlock in two ways:
-
-1. If the IRQ thread is inside msm_dp_bridge_hpd_notify() when
-   msm_dp_bridge_hpd_disable() drops its reference, the IRQ thread's own
-   pm_runtime_put_sync() becomes the last reference and runs
-   msm_dp_pm_runtime_suspend() on the IRQ thread itself, hanging in
-   disable_irq(dp->irq).
-2. If msm_dp_bridge_hpd_disable() triggers msm_dp_pm_runtime_suspend()
-   first, disable_irq(dp->irq) waits for the IRQ thread while the IRQ
-   thread blocks in pm_runtime_resume_and_get().
-
-Mask HPD interrupts (reading back REG_DP_DP_HPD_INT_MASK to flush the
-posted write) and call synchronize_irq(dp->irq) in
-msm_dp_bridge_hpd_disable() before disabling the HPD block and calling
-pm_runtime_put_sync().
-
-Fixes: 5043357e75ba ("drm/msm/dp: rework HPD handling")
-Suggested-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
----
- drivers/gpu/drm/msm/dp/dp_aux.c     | 2 ++
- drivers/gpu/drm/msm/dp/dp_display.c | 1 +
- 2 files changed, 3 insertions(+)
-
-diff --git a/drivers/gpu/drm/msm/dp/dp_aux.c b/drivers/gpu/drm/msm/dp/dp_aux.c
-index 2c0bc719a221..0fde8bbef381 100644
---- a/drivers/gpu/drm/msm/dp/dp_aux.c
-+++ b/drivers/gpu/drm/msm/dp/dp_aux.c
-@@ -650,6 +650,8 @@ void msm_dp_aux_hpd_intr_disable(struct drm_dp_aux *msm_dp_aux)
- 	reg &= ~DP_DP_HPD_INT_MASK;
- 	msm_dp_write_aux(aux, REG_DP_DP_HPD_INT_MASK,
- 		     reg & DP_DP_HPD_INT_MASK);
-+	/* Flush posted write before callers synchronize_irq() */
-+	msm_dp_read_aux(aux, REG_DP_DP_HPD_INT_MASK);
- }
- 
- u32 msm_dp_aux_get_hpd_intr_status(struct drm_dp_aux *msm_dp_aux)
-diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp/dp_display.c
-index 84f65656adee..f0b8170bf17b 100644
---- a/drivers/gpu/drm/msm/dp/dp_display.c
-+++ b/drivers/gpu/drm/msm/dp/dp_display.c
-@@ -1751,6 +1751,7 @@ void msm_dp_bridge_hpd_disable(struct drm_bridge *bridge)
- 	struct msm_dp_display_private *dp = container_of(msm_dp_display, struct msm_dp_display_private, msm_dp_display);
- 
- 	msm_dp_aux_hpd_intr_disable(dp->aux);
-+	synchronize_irq(dp->irq);
- 	msm_dp_aux_hpd_disable(dp->aux);
- 
- 	pm_runtime_put_sync(&msm_dp_display->pdev->dev);
--- 
-2.50.1
-
+On Sat, Dec 26, 2026 at 3:22=E2=80=AFAM kernel test robot <lkp@intel.com> w=
+rote:
+>
+> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.gi=
+t master
+> head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+> commit: f7157d148d05a800a9a24028266f8f821f8b2b98 ksmbd: make RDMA encrypt=
+ion diagnostics conditional
+> date:   4 months ago
+> config: i386-randconfig-2102-20261225 (https://download.01.org/0day-ci/ar=
+chive/20261225/20261225191239.hXnE786d-lkp@intel.com/config)
+> compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+>
+> If you fix the issue in a separate patch/commit (i.e. not just a new vers=
+ion of
+> the same patch/commit), kindly add following tags
+> | Fixes: f7157d148d05 ("ksmbd: make RDMA encryption diagnostics condition=
+al")
+> | Reported-by: kernel test robot <lkp@intel.com>
+> | Closes: https://lore.kernel.org/oe-kbuild-all/20261225191239.hXnE786d-l=
+kp@intel.com/
+>
+> cocci warnings: (new ones prefixed by >>)
+> >> fs/smb/server/smb2pdu.c:1911:7-42: opportunity for str_enabled_disable=
+d(conn -> rdma_transform_ids & BIT ( SMB2_RDMA_TRANSFORM_ENCRYPTION ))
+Okay, I will change it.
+Thanks.
