@@ -1,133 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798223980;
-	b=wgaPy8g07LofrS2e7PwolheqCbu4fJhbcvOqOVfaFnlO9Ap0A+Ek9UvqZehJYZcmdIgY
-	 R6krvITIsGOVYb9pchmBi3QulTdaI5kdKGM+Xee4ViWerT798tzqmiDlg6E6IlJdvwEuQ
-	 ZURm69L7zYt1KeSRPhR1BBNiLFKFk8y+ET4MC7iD5eNDoifxJpHlp9naiCzjFQFgtTwLq
-	 ZQrktrV6/kYfPKVQgAi9nYIaEhi6POpESqh35XuNt4Ktq4shO0opqUyFesKnStsV8++S+
-	 FHdtxVUT9Ug9YQuM9Tx9ciQA4lFb8qqF+jQjU+9rYDdwbU/Tt+tcZjiLFnE93eQz5qw==
+	t=1798224238;
+	b=uRpic6l4Aita+8KzzS7YH4ycfC/WbwYZpiYmxEaskLJs5NA6cM2V9VsYpSgJ5l2B8mB/
+	 DRS9GMVjc6wHzRB1082Qa6n1bawx6lYb+9ur/7ymMhmFJ138dpGQySJUJJu/rqt4oYuEv
+	 LOHyd++SGp2wOkvNOd4Zvm6Zhy9H/WazcWIX0NJGilQFVcyE4cji6JBC0THPLbGPt75vc
+	 wK2E7hBMf0qxfPJ7jeg+PuJ+WOSXVcvlMKHiPrmjYgG7wNI8DjNl5/SPV/mf9XlgC7prv
+	 7aBA579PfIMslelYUbY1LU2ID9Se0GWlGzFgp166ehmbh7g+q6OcvU0u9L2qJuL3mrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798223980;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=Du7oTnKTuFOb/Dppp2uVF8K+mcodZZyuPhtj6gjwAJM=;
-	b=yboS9j8Pi3lIqKgqR/pzwFZ8T4Ten2svbCp3D2++ILkOnFy/TYDtlNtqq71w65rlft39
-	 G/sImxUmN8S8uzxQ6dnVld6KlmqzyGPQeZzCMBuRTtz8AJGjuEP683UA1s6VjY3xytc7w
-	 uY2UqWcm1yboL7KonRyKbAvXw69ETJwLaaMtdE6W35fwIZtGXcd4uV4stNrO9v+z0Qc9+
-	 Y9dJX9+vn3C8tzVpusoesPRlhzUz8bAOveR5Ez0xxXzan+vF00xCU6Y5+yu7V9iCPBCCy
-	 o3R8WyBMa4FSLzjQmO++HMJ+vpoP17BLYVUCQfXP8KBBk8Klfz1GhTW2cA/Up5PCSAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798224238;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=RkFtKmrsQL7yL7HCPEi66KQFaCJC4Nq3NdCy7yoXy7M=;
+	b=Yw0N6wuFnurbaMJfoS779Xd+0dlxtYMyq5OLsw3Z912A8ZnI7tJGV4JTnNMvh6Ru2y5q
+	 Hpq5SivGm9uOv693KjMunjmvEInqWPSVwxfsmiO1pMaMZxe5OdiLTwYMVfayR18dF2+9h
+	 JlRNNC/zOzOtb3rVX5FAsSpVDJnL0DY/JQAekQKM3dw+XkxriM4vQVIeULuDOAFBDg7mi
+	 D9Mcs2JgUc4k/FWUS0yVMsltXVEqCH8JXg9xkCCyxNDc+USEZxPDmqWz9pgPzLFYyWNcP
+	 NWWD4fDnBfyw5s1Pye2i43ninQP5UOJXy6pom86QKruZBcXfJgL6HDHVsHJG0zSP6PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dubeyko.com;
-	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FZqi7rh0;
-	arc=none smtp.remote-ip=209.85.128.182
-Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nuVJ2VtC;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1075F606A327
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 18:39:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1075F606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5526B606A31F
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 18:43:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5526B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FZqi7rh0
-Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b8fd3018cbso31777037b3.3
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 10:39:39 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nuVJ2VtC
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1798223979; x=1798828779; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Du7oTnKTuFOb/Dppp2uVF8K+mcodZZyuPhtj6gjwAJM=;
-        b=FZqi7rh0idsbKDOkBcM3JoivdWBzUZQ/zbusLAIN8URw2BvPiWoImwqrZtq07h5IBy
-         ydpyxL68myKKvJ8cdof5+IWysVP7XD+rUVxYQrBP6uaC6Jm7mSGxL2TyWqgoblL/UaHB
-         /nGZZmeCuy5ae2SdD3UnmOAmAOBIh5++tBY15oB3BAo5IojlTVOR1/VAQlIALIY1sYJZ
-         OipYul4x89vFccFGO+YnE6py/+epDwKLFISR3pQQ3cI4L/WlQmoEHf7rU+ghiFSWpXx2
-         EksNbXIs09ruuvlRoDsrMReIzJOX+7Y+SXIbtSQdaEzBBPY/m9T7XYa8xodX0ZGJK/Im
-         tMnw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798223979; x=1798828779;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Du7oTnKTuFOb/Dppp2uVF8K+mcodZZyuPhtj6gjwAJM=;
-        b=Lr0BKhrV4P5eUfCk0t3ltpvSUkJFwz/SIGXD+mNCDSrllkyPI2LARHMLIS+VtpkoqJ
-         Rmb/jflMQ5tQo6GK/BEurIyH2HWA54b7HUSfbI/kTNV4HH6dZraaovefIFs+BqPs7rMK
-         paXc4daaBiNRu3ZOD3+MKPxlRqtm/0E96cJ+D3jpXIvmRgdAFEpku2sMSQmSunlrD3v3
-         YvDYAQNMODkBWodsOcZV0QSjUucr/no2ZgFQH3rg2MjqiCSIduKmdfCMBu21LT4ciR/R
-         nSeJK9e7X+Y2gSwjvPjBHhJC3llZttWk2IflVj4UE1vozA5GiaQsqt0TqM62xLP0W//I
-         8kdg==
-X-Forwarded-Encrypted: i=1; AL+hErF93jkU5lZzBoVI/XcegifoF9VbC3kaa8gZ7Wsn+fgM4lO35biMHVcu96OhjU5dGWGmq+MH1Bonz28dLOo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGg42TpPqysF3vKk06opfeRBQvijVFD3K7zGI0C5c1PUvhxZPb6
-	ikSiHFOvQrQYrdFbH7mHkElPkBDcOo8lKgtgHFLoEAB2Cs/fJFsCdf9+2nWHz/2w8So=
-X-Gm-Gg: AZFdTZeX4qnpeSoDlzS5JWxkkSLk7zH0ZG3wxHMggYL/bdJV00hcn3U0stU2Ygvhp5u
-	noEtYS9naMic/cppSPaL0pU2XzJwjlYaPSFP8fPapaa2ncd3JiuZxTC5SJafMlQv+rJQVDbmPQf
-	zbQ6BkYZU9VMwRQN/+EYB82leGAe46Cdp3ztaD+3rpNS0qzLDovhIo0j+Mo0k+svxjol+D8ShJm
-	0wNDR0mzCXnApef6CWoP6X72qnLCuxPZExRnTRPEICkusnSHW4x0mgwAJ9NnTl2Ea74p47o8X6b
-	7DP0LGgbuxaCldPqD7myfynjXIX0Cb0mvmJHE7VjswmiCj3KmLHVH/FSCsTG9Eiz8Lb160nfPFW
-	wJHMXFe6jTa+X9LqUNPGwGvSh6LX12DBgQhimcIkRByEDn4MkRn4MEWFcfH2br9EkhVPVu7RpEb
-	lTzMDtM92YLv0mLZTJp4U57rDeGGeVfDGkHVXsblxrQIt4AB15rcuhIU/DKA3JADJMhRE1WT7ad
-	64jDviXgbbTGSK3niBUPgAnCGeCYvm5Z92kY/xDpjsrWsX5tulhn48j9Zdg/Xidl2WQ21iCNS0P
-	/yLnDGCr8dLhXh5icesi3LtvUUyr9ysb3WmKmEd4invbUv0A/trT8/GHpUxemDJE7dj0OBTVI+j
-	L+MqIYpaku6fJw9El5LvQJL2S7/eCQsKapLWfNeF0imHQTTpfqv+EMM+2jXxROSEWho24CxcGly
-	9UWDCTROJ3UjgPGN4w8uffZz2wtuYrsLFUUpIj47Xd
-X-Received: by 2002:a05:690c:8013:10b0:8b7:d258:b9a1 with SMTP id 00721157ae682-8b91913be50mr24979697b3.7.1798223979006;
-        Fri, 25 Dec 2026 10:39:39 -0800 (PST)
-Received: from ?IPv6:2600:1700:6476:1430:a981:bfe0:66f6:6ee1? ([2600:1700:6476:1430:a981:bfe0:66f6:6ee1])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b9132287c5sm57885787b3.15.2026.12.25.10.39.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 10:39:37 -0800 (PST)
-Message-ID: <1bf288dbdc3a178094167e7449b213dd2277be8e.camel@dubeyko.com>
-Subject: Re: [PATCH v2] hfsplus: reject reserved CNIDs for the hidden
- directory and in lookup
-From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: Shuai Liu <847807867@qq.com>, linux-fsdevel@vger.kernel.org
-Cc: glaubitz@physik.fu-berlin.de, frank.li@vivo.com, 
-	syzbot+0bd31fddddb14dd36714@syzkaller.appspotmail.com, 
-	linux-kernel@vger.kernel.org
-Date: Fri, 25 Dec 2026 10:39:36 -0800
-In-Reply-To: <tencent_C49918D14491BBAAB4040B973C5ED3036E06@qq.com>
-References: <tencent_C49918D14491BBAAB4040B973C5ED3036E06@qq.com>
-Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
- keydata=mQINBGgaTLYBEADaJc/WqWTeunGetXyyGJ5Za7b23M/ozuDCWCp+yWUa2GqQKH40dxRIR
- zshgOmAue7t9RQJU9lxZ4ZHWbi1Hzz85+0omefEdAKFmxTO6+CYV0g/sapU0wPJws3sC2Pbda9/eJ
- ZcvScAX2n/PlhpTnzJKf3JkHh3nM1ACO3jzSe2/muSQJvqMLG2D71ccekr1RyUh8V+OZdrPtfkDam
- V6GOT6IvyE+d+55fzmo20nJKecvbyvdikWwZvjjCENsG9qOf3TcCJ9DDYwjyYe1To8b+mQM9nHcxp
- jUsUuH074BhISFwt99/htZdSgp4csiGeXr8f9BEotRB6+kjMBHaiJ6B7BIlDmlffyR4f3oR/5hxgy
- dvIxMocqyc03xVyM6tA4ZrshKkwDgZIFEKkx37ec22ZJczNwGywKQW2TGXUTZVbdooiG4tXbRBLxe
- ga/NTZ52ZdEkSxAUGw/l0y0InTtdDIWvfUT+WXtQcEPRBE6HHhoeFehLzWL/o7w5Hog+0hXhNjqte
- fzKpI2fWmYzoIb6ueNmE/8sP9fWXo6Av9m8B5hRvF/hVWfEysr/2LSqN+xjt9NEbg8WNRMLy/Y0MS
- p5fgf9pmGF78waFiBvgZIQNuQnHrM+0BmYOhR0JKoHjt7r5wLyNiKFc8b7xXndyCDYfniO3ljbr0j
- tXWRGxx4to6FwARAQABtCpWaWFjaGVzbGF2IER1YmV5a28gPFNsYXZhLkR1YmV5a29AaWJtLmNvbT
- 6JAlQEEwEKAD4WIQRVwwtrZ87KC0La2wQ5XNnC34RAdQUCaBpd7AIbAQUJA8JnAAULCQgHAgYVCgk
- ICwIEFgIDAQIeAQIXgAAKCRA5XNnC34RAdYjFEACiWBEybMt1xjRbEgaZ3UP5i2bSwayDwYDvgWW5
- EbRP7JcqOcZ2vkJwrK3gsqC3FKpjOPh7ecE0I4vrabH1Qobe2N8B2Y396z24mGnkTBbb16Uz3PC93
- nFN1BA0wuOjlr1/oOTy5gBY563vybhnXPfSEUcXRd28jI7z8tRyzXh2tL8ZLdv1u4vQ8E0O7lVJ55
- p9yGxbwgb5vXU4T2irqRKLxRvU80rZIXoEM7zLf5r7RaRxgwjTKdu6rYMUOfoyEQQZTD4Xg9YE/X8
- pZzcbYFs4IlscyK6cXU0pjwr2ssjearOLLDJ7ygvfOiOuCZL+6zHRunLwq2JH/RmwuLVmWWSbgosZ
- D6c5+wu6DxV15y7zZaR3NFPOR5ErpCFUorKzBO1nA4dwOAbNym9OGkhRgLAyxwpea0V0ZlStfp0kf
- VaSZYo7PXd8Bbtyjali0niBjPpEVZdgtVUpBlPr97jBYZ+L5GF3hd6WJFbEYgj+5Af7CUjbX9DHwe
- GQ/tdXWRnJHRzorxzjOS3003ddRnPtQDDN3Z/XzdAZwQAs0RqqXrTeeJrLppFUbAP+HZTyOLVJcAA
- lVQROoq8PbM3ZKIaOygjj6Yw0emJi1D9OsN2UKjoe4W185vamFWX4Ba41jmCPrYJWAWHfAMjjkInI
- Pg7RLGs8FiwxfcpkILP0YbVWHiNAabQmVmlhY2hlc2xhdiBEdWJleWtvIDxzbGF2YUBkdWJleWtvL
- mNvbT6JAlcEEwEKAEECGwEFCQPCZwAFCwkIBwIGFQoJCAsCBBYCAwECHgECF4AWIQRVwwtrZ87KC0
- La2wQ5XNnC34RAdQUCaBpeTwIZAQAKCRA5XNnC34RAdew7D/48vw8dfTLcVjp4j6qUH9rOuXp5A2b
- jCEPeI0oOwRdqkyiGzUfUprHM48owvvye5u1mUZnKp8BWDDsjX4ddmhdloY0+6ecRAG73xlWMFKVK
- 4P5XGnHU9A2JOtRhnOWQfPTgFhy69BSYyOeG3e5J+xPyUUBeHajbMVPKnD10NMCx8Ux1D2bv8OWbv
- 3DvpUNx9D46UhBmkwIfrQWBkr0OGD2AXFfPqo08c3jcJMOAEc2vBI08Fij9o1gHwP2suFaG0X6jUN
- sy6KPOKg7TVMXtMzxNsKGyFxC1pG7lv+oaEBT6TJSVs/pm71ZrOezQANRzvBeXNUixWienTdAEG8a
- x4uOf3EF5WvYUhDiY8XBJyRv2ZnKJmBxZ3jPStadSuh3Bmo4mNgRVpFXrfb7h8oJC1l1WGdJa9aWi
- xUedku0/nH+nZMTqrtWYkXoLxaMswVM5S4f3pYKd7VlHxtlZiQ95RqQd5uWYcEN6xaSvAO3Cs4Co8
- D6etTHtKPcx1+d0x6BvkBvqNJ5yCiuzPPnKE6E0ss52KKvQt3injPyfe8ffofbW4s2nlEL1s0DoBv
- JslCebuQ6+Orb/Sl6zictIsv3XMq3jGFeZcDg2hXzngOC255+b0Z/To7jINTxYQot8jCOJQOLplxc
- NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798224237; x=1829760237;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=RkFtKmrsQL7yL7HCPEi66KQFaCJC4Nq3NdCy7yoXy7M=;
+  b=nuVJ2VtC3l3jc+eP3SLLZhA8ddsXAAYqkCLkRiPueMlsO/I25EH2A3UN
+   w7zlwHEVNxOBMED1BHaH3bINFIln0/B/8ayYxmgNAPe2tS0g4sr3mpL9l
+   QjjLM6UJqtzd/OvzwaJTkQBwYJK9L6sXrFX04luCSaUwHmTIU+A+ipiwy
+   PcCgYpCF0/bb6/4wH74SnuZBKmXMLPeBhbHs/rK7laa/i/Uo+MdX3sHjA
+   AKxtjczZ6MfTI5r2Fi5bpQdY136nFmOZbqSktUxAPKtqGwjScZBrSfWF4
+   uecD2+4a/5m+Qln7g9S013VA3iGtbjZMEoxoQ7ISLknSN1M0NatvOfw4U
+   Q==;
+X-CSE-ConnectionGUID: +QXK+no+SdWWRGP+fu+ksA==
+X-CSE-MsgGUID: APw6WJgVS5ScrbOFWpWDYw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7259264"
+X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
+   d="scan'208";a="7259264"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 10:43:57 -0800
+X-CSE-ConnectionGUID: HQYMpJDJTDaDVs6AH6N9aQ==
+X-CSE-MsgGUID: Dcku+qCLTX2M11pEevLFOw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
+   d="scan'208";a="19840256"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by orviesa002.jf.intel.com with ESMTP; 25 Dec 2026 10:43:55 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xhAGe-000000002YT-2OmF;
+	Fri, 25 Dec 2026 18:43:52 +0000
+Date: Fri, 25 Dec 2026 19:43:45 +0100
+From: kernel test robot <lkp@intel.com>
+To: Andrey Zakharov <dedemorow@gmail.com>, linkinjeon@kernel.org,
+	sj1557.seo@samsung.com
+Cc: oe-kbuild-all@lists.linux.dev, yuezhang.mo@sony.com,
+	exfat@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] exfat: add KUnit tests for checksums, timestamps and
+ names
+Message-ID: <20261225193949.9WkZc7ng-lkp@intel.com>
+References: <20261225130613.391157-1-dedemorow@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -137,123 +84,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261225130613.391157-1-dedemorow@gmail.com>
 
-On Fri, 2026-12-25 at 18:15 +0800, Shuai Liu wrote:
-> A crafted catalog record for the hidden directory
-> ("\0\0\0\0HFS+ Private Data") can carry the CNID 6
-> (HFSPLUS_ALLOC_CNID).=C2=A0 hfsplus_fill_super() passes this CNID to
-> hfsplus_iget() without any check, gets the already instantiated
-> allocation file inode and uses it as sbi->hidden_dir.
->=20
-> hfsplus_link() then moves the linked file into this "hidden
-> directory"
-> by means of hfsplus_rename_cat(), and dst_dir->i_size++ grows i_size
-> of the allocation file from 1024 to 1025.=C2=A0 The next writeback of the
-> allocation file calls hfsplus_get_block() beyond hip->fs_blocks,
-> which
-> reaches hfsplus_file_extend() and hfsplus_block_allocate().=C2=A0 The sca=
-n
-> does read_mapping_page() on the bitmap folio that the writeback
-> currently holds locked, and lock_page() deadlocks against the
-> writeback thread itself.=C2=A0 The delayed sync work hangs forever and
-> blocks all writeback of the device.
->=20
-> Reject reserved CNIDs (below HFSPLUS_FIRSTUSER_CNID) at mount time in
-> hfsplus_fill_super() and for folder and file records in
-> hfsplus_lookup(), which a crafted record can also use to expose a
-> special file inode to userspace.
->=20
-> With these checks, the mount of the syzbot image fails with
-> "hfsplus: invalid hidden directory CNID 6", there is no hang, and the
-> image stays unchanged.
->=20
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Reported-by: syzbot+0bd31fddddb14dd36714@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=3D0bd31fddddb14dd36714
-> Signed-off-by: Shuai Liu <847807867@qq.com>
-> ---
-> =C2=A0fs/hfsplus/dir.c=C2=A0=C2=A0 | 8 ++++++++
-> =C2=A0fs/hfsplus/super.c | 6 ++++++
-> =C2=A02 files changed, 14 insertions(+)
->=20
-> diff --git a/fs/hfsplus/dir.c b/fs/hfsplus/dir.c
-> index 4244493e02ab..d17cede0da84 100644
-> --- a/fs/hfsplus/dir.c
-> +++ b/fs/hfsplus/dir.c
-> @@ -104,6 +104,8 @@ static struct dentry *hfsplus_lookup(struct inode
-> *dir, struct dentry *dentry,
-> =C2=A0			goto fail;
-> =C2=A0		}
-> =C2=A0		cnid =3D be32_to_cpu(entry.folder.id);
-> +		if (cnid < HFSPLUS_FIRSTUSER_CNID)
-> +			goto bad_cnid;
-> =C2=A0		dentry->d_fsdata =3D (void *)(unsigned long)cnid;
-> =C2=A0	} else if (type =3D=3D HFSPLUS_FILE) {
-> =C2=A0		if (fd.entrylength < sizeof(struct
-> hfsplus_cat_file)) {
-> @@ -111,6 +113,8 @@ static struct dentry *hfsplus_lookup(struct inode
-> *dir, struct dentry *dentry,
-> =C2=A0			goto fail;
-> =C2=A0		}
-> =C2=A0		cnid =3D be32_to_cpu(entry.file.id);
-> +		if (cnid < HFSPLUS_FIRSTUSER_CNID)
-> +			goto bad_cnid;
-> =C2=A0		if (entry.file.user_info.fdType =3D=3D
-> =C2=A0				cpu_to_be32(HFSP_HARDLINK_TYPE) &&
-> =C2=A0				entry.file.user_info.fdCreator =3D=3D
-> @@ -160,6 +164,10 @@ static struct dentry *hfsplus_lookup(struct
-> inode *dir, struct dentry *dentry,
-> =C2=A0		HFSPLUS_I(inode)->linkid =3D linkid;
-> =C2=A0out:
-> =C2=A0	return d_splice_alias(inode, dentry);
-> +bad_cnid:
-> +	/* reserved CNIDs belong to the root and the special files
-> */
-> +	pr_err("invalid CNID %u in catalog record\n", cnid);
-> +	err =3D -EIO;
-> =C2=A0fail:
-> =C2=A0	hfs_find_exit(&fd);
-> =C2=A0	return ERR_PTR(err);
-> diff --git a/fs/hfsplus/super.c b/fs/hfsplus/super.c
-> index 61d518559e6b..5a4a486c5b34 100644
-> --- a/fs/hfsplus/super.c
-> +++ b/fs/hfsplus/super.c
-> @@ -834,6 +834,12 @@ static int hfsplus_fill_super(struct super_block
-> *sb, struct fs_context *fc)
-> =C2=A0			err =3D -EIO;
-> =C2=A0			goto out_put_root;
-> =C2=A0		}
-> +		if (be32_to_cpu(entry.folder.id) <
-> HFSPLUS_FIRSTUSER_CNID) {
-> +			pr_err("invalid hidden directory CNID %u\n",
-> +			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 be32_to_cpu(entry.folder.id));
-> +			err =3D -EIO;
-> +			goto out_put_root;
-> +		}
-> =C2=A0		inode =3D hfsplus_iget(sb,
-> be32_to_cpu(entry.folder.id));
-> =C2=A0		if (IS_ERR(inode)) {
-> =C2=A0			err =3D PTR_ERR(inode);
+Hi Andrey,
 
-Looks good.
+kernel test robot noticed the following build warnings:
 
-I tested v2 in a KASAN/lockdep VM on top of the HFS/HFS+ for-next tree:
+[auto build test WARNING on next-20261221]
+[also build test WARNING on linus/master v7.4]
+[cannot apply to brauner-vfs/vfs.all v7.4 v7.4-rc7 v7.4-rc6]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-- The syzbot reproducer: the mount fails with "hfsplus: invalid hidden
-  directory CNID 6", no hang, no D-state tasks. The allocation file in
-  the volume header still has the logical size 1024 after the mount
-  attempt, and fsck.hfsplus reports the same as before.
-- A fresh HFS+ volume with a file, a folder and a hard link, with the
-  CNIDs of the file, of the folder and of the iNode record of the hard
-  link changed to 6, 3 and 4: stat() of each of them fails with EIO
-  and "hfsplus: invalid CNID N in catalog record", and the other files
-  work. On the clean volume, the mount, reads, link() and fsck.hfsplus
-  are OK.
-- xfstests -g quick on HFS+: the same 7 failures as without the patch,
-  no KASAN or lockdep reports.
+url:    https://github.com/intel-lab-lkp/linux/commits/Andrey-Zakharov/exfat-add-KUnit-tests-for-checksums-timestamps-and-names/20261225-160613
+base:   next-20261221
+patch link:    https://lore.kernel.org/r/20261225130613.391157-1-dedemorow%40gmail.com
+patch subject: [PATCH v2] exfat: add KUnit tests for checksums, timestamps and names
+config: m68k-defconfig (https://download.01.org/0day-ci/archive/20261225/20261225193949.9WkZc7ng-lkp@intel.com/config)
+compiler: m68k-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261225/20261225193949.9WkZc7ng-lkp@intel.com/reproduce)
 
-Reviewed-by: Viacheslav Dubeyko <slava@dubeyko.com>
-Tested-by: Viacheslav Dubeyko <slava@dubeyko.com>
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261225193949.9WkZc7ng-lkp@intel.com/
 
-Thanks,
-Slava.
+All warnings (new ones prefixed by >>):
+
+   fs/exfat/exfat_test.c: In function 'exfat_nls_roundtrip_test':
+>> fs/exfat/exfat_test.c:306:1: warning: the frame size of 1568 bytes is larger than 1280 bytes [-Wframe-larger-than=]
+     306 | }
+         | ^
+
+
+vim +306 fs/exfat/exfat_test.c
+
+   286	
+   287	static void exfat_nls_roundtrip_test(struct kunit *test)
+   288	{
+   289		struct exfat_test_ctx *ctx = test->priv;
+   290		static const char * const names[] = {
+   291			"plain.txt", "Mixed Case",
+   292			"\xc3\xa9t\xc3\xa9", "\xf0\x9f\x98\x80 smile",
+   293			"\xe4\xb8\xad\xe6\x96\x87",
+   294		};
+   295		struct exfat_uni_name uni;
+   296		unsigned char out[4 * MAX_NAME_LENGTH + 4];
+   297		int i, lossy, ret;
+   298	
+   299		for (i = 0; i < ARRAY_SIZE(names); i++) {
+   300			ret = exfat_test_to_utf16(ctx, names[i], strlen(names[i]), &uni, &lossy);
+   301			KUNIT_ASSERT_GT(test, ret, 0);
+   302			KUNIT_EXPECT_EQ_MSG(test, exfat_utf16_to_nls(ctx->sb, &uni, out, sizeof(out)),
+   303					    (int)strlen(names[i]), "name %s", names[i]);
+   304			KUNIT_EXPECT_STREQ(test, (char *)out, names[i]);
+   305		}
+ > 306	}
+   307	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
