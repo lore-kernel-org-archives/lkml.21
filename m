@@ -1,75 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798214605;
-	b=XudDRTMPMDjt+xYnrUD+G0+/ugHkJsIbDSEAwi4YoMB+81LEA8E0JJ2KlwzTvu+qZvS7
-	 tvojAhZzxI09rnAWhuZI0+3vEsIAwCLUJAOAIsyn7bK4KVGP8ALTvpKi7q82+BDaH8MPu
-	 7w8nrpqb9D6EADjV86YtwKwNcXw5z4nNekxojnaqhWHh2FqOvUiypeaSuCfakaIGvCTV9
-	 1Grny3kBLCEsgB4NZ8uhOdCohe4Kbh1ZJykizB1i4kPxji6kooUwCgYg/GHe+Me1HP4a+
-	 GNyzmWZznyRhCE7Hpqherc2+oGyRM5nU2/qyZf5w5bcRkSE7wXwYCMiqkRMfrKc92Eg==
+	t=1798214929;
+	b=PmeunpOJkHdXHcrn9hQveQqhoROJXU+9OKnklv3UoxZnmlKdmYnrtrdrtY4PddsGNDAM
+	 nXzg5EavG+OYyOJejIjrDrHIFeTYX75rbIU6za+dY33LCaeW0flTa9/3ctkJwVnRSmNni
+	 QZTmKolPJpFESoCyxFd1q9v70n17L50Z0jSIZBaAPI37yn5pu+0dbAlFkt4MOdm8zFGYQ
+	 /1iKJ6DJ3W8XB0NfsY6xg4J6zjNjm9g1HO4NWbLp3UYhdFTYMlYQIizK2s3GnbB+c3bH3
+	 x306m4GSlDRLFmUjTsLK0uU9jDGC/W7FhYDnrDAn7ixmjixMqjiknv8Sf+TFWXD4lTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798214605;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
-	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=5331KS8O9qzPSVvVjGPFGG6zhOsLSbf0Tsbhhmyfb9E=;
-	b=OtDcS+lcxP3Udj2B3SBhQXoKBWReiwGTxybh4NwZwsB0IKMG453EQHZC/iTXyiqOsi7j
-	 PSIcmuXDMhlw+4A7w+zb1oSP0AyldmmxojvjY/0mfnq6yF52QZqiB2J+GQ9DRCV8RtkOL
-	 r70MB+tDqIS4QMcyKw9GoPqvlxSpO3LUUR3sSu0h9h+uQB2aIUGAbS8RReoQk7LbPCLxk
-	 vBbk0jFQbN009NfsoLSYBcYmWZCpRJNovHR8IqtgOeMFWFddkrZm+0QVABBGOUHhqC6Tu
-	 uC6VjFD2NBU7DSPdW3rCuLjk09fin9Cw9vGueYaY1u8D9eWx0BEpZxfKlgN5ptBa0Ag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798214929;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition;
+	bh=XsiuXm3bcqV7jfrsB8rIAPSkUahoyPUapdvQuhQXYEQ=;
+	b=Bl5eWD38sp+tWKv+Y2aRg1k9j6QGA/03X08luwyMynCPwedA3D0aTve9GoEtMj8189Gf
+	 myN8bqLBQSdPWrdZDf1brI5+MPtnFVifuZG5nAtrso/1BrdfgWZrNpDLY+PGxliWguV1G
+	 hwezDJWPjax2gGONnwBYvRTeiAIu5PcT+OgXdn0imfPfcSfQDGlC5gPO70LAmM8s+sDFw
+	 vvfOW143yZUwV5jqX49+PYL3VUFR7u4RTrb+dkK8cBDKDhrYRQgd0G53NYhETzI/Y+/zZ
+	 NRYanQX4aR+84rOuHBCK5eYs6e/S4GMIVkNPKTXD0s7IsK8ZPgXID9tNz1mQcaOvJkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=HKlYRG84;
-	arc=none smtp.remote-ip=212.227.17.12
-Received: from mout.web.de (mout.web.de [212.227.17.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linbit.com;
+	spf=pass smtp.mailfrom=linbit.com;
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=tcUJ0t6P;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF041606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 16:03:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF041606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B948606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 16:08:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B948606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=HKlYRG84
-DKIM2-Signature:  i=1; m=1; t=1798214602;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=web.de;
- s=s29768273:rsa-sha256:fGQhUKfhed37kv+d9oWaFiisPFxV
-   dmgBKutv7agbsQuSegSv6TnRuWX35aCk7iSua8yNAmN3kaRZmHNkTmm7xKuXzRvdZrgce47s7Mt
-   NwNtMpKFA8fmZjnHYUdZN2UbCj4mTxFCo29TpUDS3SrcsRZnikxlQdeSe40LllSRlOwo+JMHP9P
-   b46ZLmB8IOSMDMRqCix0x2LGfGoWLP7i3pd+/3LrEog1mBpT8iZD7YvhYCUfioFvWAS+Hr4y88Z
-   Vp/ZsMmyjuM9v/aEhbRqwD7JaolBL7uBgg0JZRZEZOcsjobkObPBebt8DbQEGyRks1iXfR2MiKH
-   0GOtQ0ICEZMWdw==;
-Message-Instance:  m=1;
- h=sha256:
-   CCfr9YuhEIjvfeYK64D3juJcMJcWkBIr9WQHQrLp6HQ=:
-   FrHucWbFnD8ryOZHEZ/avDUWC7yaMQbmDZuNF4q8q88=,
-  sha512:
-   IOH4lCpBvUPEZs4mdHYpkzgAd4npecH7dVVy70a6TFtGlNMSJo4tD5gfE/L9ajqkbuGBPddgRNPb+mYm+YQwkQ==:
-   epayK7bFD8SluyXIdBpqflOzdvic29+gGzWrJ9lIbQYrtPgQ2OJt6zcFszIU7pRJPN2wuBB7aFw7FT8y0Ai/mg==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1798214589; x=1798819389; i=markus.elfring@web.de;
-	bh=5331KS8O9qzPSVvVjGPFGG6zhOsLSbf0Tsbhhmyfb9E=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
-	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 cc:content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=HKlYRG84Q3mGW8qRlIcMW2iu7xRhg/L0wznAjFU3rYjVQJiA32hRcSUZDD1hNj7Y
-	 4eA8h4+prvPHGJKU9uibXbgn/LFT8u5WtWYd3exMszAB2eYae/+r9aDC1TlUQotqo
-	 QkI08HV1vEECAP942lFHor1XtnyP26TwAbCHPi1MtScjJqdQAOkNX+GWuW1wEeEHs
-	 tGxC+VHLDuOnEwqkf4qqfoi1Qk3N61WDiqUVtwzU2AcH2pckp5ol7LQaIeIlF+2sG
-	 2Umvk7vhsaWn9+JOU1sJKvB22HmFko1P3Wox0FrwOQ2UlHKU+J87Vq33Lwaqbkt2a
-	 FpjnKvXA8n/M7FOWOw==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb106
- [213.165.67.124]) with ESMTPSA (Nemesis) id 1MwA1O-1yWkwL2L24-00qt2G; Fri, 25
- Dec 2026 17:03:09 +0100
-Message-ID: <d3e23c17-8fd7-426f-b913-9e60fbfbbdb9@web.de>
-Date: Fri, 25 Dec 2026 17:03:03 +0100
+	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=tcUJ0t6P
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4f10ba7c8e8so2237884f8f.0
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 08:08:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linbit.com; s=google; t=1798214927; x=1798819727; darn=vger.kernel.org;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XsiuXm3bcqV7jfrsB8rIAPSkUahoyPUapdvQuhQXYEQ=;
+        b=tcUJ0t6PmNe8Nvqi4skVSeGlWOv41rWCIlEtFv8NVZJyKXlj/Nvy5EHejuCYuXWB1a
+         giudzs3gmko1AxjAtJS5pczmnme7xc8yKo6W8UpzAJ/+Av/DB6seps60F3TfgNQYpM/4
+         WNimgTqmN5wUr6IJBdiIFby7c2Fz1iDoJwbdL1Qi3z7+bnlrkoMAh/3d8QfuulhI4VmP
+         I25GOhsuaZp0OymkGB1p1vHjLHKBRYhXYr8LVHzL7h7te2zPdccHqDOVWnkf4wjAQZp1
+         ntsSECl5H5MUvLcnqsO+TxycNspbRbwgQr/zUptgpcKw4v+u8eWApK0L1D1lmpkMXK3D
+         yLLw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798214927; x=1798819727;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XsiuXm3bcqV7jfrsB8rIAPSkUahoyPUapdvQuhQXYEQ=;
+        b=dvX/iNjK9LRpW/OG6OC/Ggiuhiv9w/T+1LLoOZDKN1V25y8qtrlKZI6lC2oqqzEy3g
+         SeYtg5ruEuTQizxcuA33Uc4nvwBeHZUTmBVDFZiJF/osNm9s1LMNl2m07AdeNTqssKNM
+         GhuOGIyA8TbasxtluihdQNG8OrdTKQoEoUTwd/23yIS7YZnYhKQFYL0Z4WydihrzFbk1
+         MyRIepLyKarSkYadwizxCiqzTqDiAitGlpBC+2bijnouPYiDWqi8xjvcRBBSDf9dKPaD
+         xHm9+zV4wGlfzYYk+4SHA6B/IArHwsvQo4qJzapbhqPYZycqeY/+RMigBOp1styCTkSI
+         7gRQ==
+X-Forwarded-Encrypted: i=1; AL+hErGHHmTk2Yj+1Pvf8Bzj40E/E3lhJ0tHjz6m6UmmGo3hCo7SvAMkPMhG/VajHACZKmi+DjsgMTfCJhclSzk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGniTw22vFvDJFVbvWk0RjJHiOL6/YpYjCNGksp8KXJDcVq8alq
+	A3oXPzQjSJPklTGXQ2y9t8RfZWgPKCbo5MIhhU5/3tv2TkAsTOMK4GNfIgNr4N3MY/o=
+X-Gm-Gg: AZFdTZeMLWRa+QWIJ6febx617QhhwiYxbyE7gWJW6AEcmqkkYI6stt7M3/A+27fLzsK
+	pUZugHWF0zfr5y9L3FoX33FiQWtp1AXv6gpm+fjVjW/J4xz812AtXPyZpnn1UPTa1+g5qmU6x/F
+	JyrfoXO2IuTLHomyAyCVcqbz6FZ9PJwnVctFiZpcuRK3mVl126nMCQGiRjyfSiVpgtVdsJHKfz/
+	4Q5ZOLtdJv3/NMHOIkq3wI5WRrEsavI0s21cgxSbd2t//c1b3SDuU2g4qCdDPzCBAwM58EJcBNZ
+	iBdrc3Rc/5isTRsm5xV2R4quShC1is1YZXO9aZlYS7+Uo8w2nn9oU3VYUyfPhkZeyN0XKr48RKk
+	A28YzkjiDZ/68V/WGy/BKvLwZWRVtwoVoWXb6d7AM+nVrNeTvjbKOElVB5wwFPK705DSm/Lcxv5
+	8fvG8jyXJMVR6s/bipJe0Rk8H37c7+2yPKShmN/1ObHZWrGfQoa47+UkJCfnkgyU+a9ED3DSSWf
+	Za4qmbV0j2jWUQW0P2PIWuhhtG7L2k2RXGDHK8wTGcF7vXnxEfUQIwN+iGATqtnqV2GUivzrFza
+	c6SyT7o+tJu4bK5mGBDgnmzBaTXBrmA3+6tbGAetr4dFl0LiO/jKiN5dCEiQ1/VoT2j8g09DvQs
+	9UhQwoBAk9PtR0XakWLN33Q==
+X-Received: by 2002:a05:600c:5704:b0:4bd:8348:62b1 with SMTP id 5b1f17b1804b1-4bdcf8aa300mr151749225e9.13.1798214926677;
+        Fri, 25 Dec 2026 08:08:46 -0800 (PST)
+Received: from grappa.linbit (62-99-137-214.static.upcbusiness.at. [62.99.137.214])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f96d9sm645664925e9.8.2026.12.25.08.08.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 08:08:46 -0800 (PST)
+Date: Fri, 25 Dec 2026 17:08:44 +0100
+From: Lars Ellenberg <lars.ellenberg@linbit.com>
+To: Lars Ellenberg <lars.ellenberg@linbit.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	linux-fsdevel@vger.kernel.org
+Cc: Jan Kara <jack@suse.cz>, NeilBrown <neil@brown.name>,
+	Mateusz Guzik <mjguzik@gmail.com>, Josef Bacik <josef@bacik.io>,
+	Yafang Shao <laoar.shao@gmail.com>, linux-kernel@vger.kernel.org
+Subject: [PATCH] dcache: don't count unlink as a use of the negative dentry
+Message-ID: <ay6VDPIThTl7D4-e@grappa.linbit>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,153 +99,178 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Guixin Liu <kanie@linux.alibaba.com>, linux-nvme@lists.infradead.org,
- Christoph Hellwig <hch@lst.de>, Daniel Wagner <dwagner@suse.de>,
- Hannes Reinecke <hare@suse.de>, Jens Axboe <axboe@kernel.dk>,
- Keith Busch <kbusch@kernel.org>, Nilay Shroff <nilay@linux.ibm.com>,
- Sagi Grimberg <sagi@grimberg.me>
-Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org
-References: <20261225082807.1413615-1-kanie@linux.alibaba.com>
-Subject: Re: [PATCH v5] nvme: multipath: serialize the ANA state update of a
- namespace path
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <20261225082807.1413615-1-kanie@linux.alibaba.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:g6TtdHo462a6mV3v4aTMxBUL9dY83S7eEgf4aoLmkB2Mie3Ig+g
- ZnIVii2H3okO9HvIPrOhxoSvnomh8NiWu6EJyJ0n9p0fUtY0nCvohMoRhVeD0K1ooFOD90w
- 8nxewq0I+H4YTnvbJDFlI9WXqTVtuc0FvT4ck7SvTO6q6jwIY2qBB4RE8Zs62djj1c0FbQg
- +umoDpK4HYH321QqqHSbQ==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:olA584Z5TI8=;u440x7XzOU1BxRC3TBPb2HS7tiC
- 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
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-=E2=80=A6
-> +++ b/drivers/nvme/host/multipath.c
-=E2=80=A6
-> @@ -1512,34 +1528,60 @@ void nvme_mpath_remove_sysfs_link(struct nvme_ns=
- *ns)
-> =20
->  void nvme_mpath_add_disk(struct nvme_ns *ns, __le32 anagrpid)
->  {
-=E2=80=A6
-> +	mutex_lock(&ns->ctrl->ana_lock);
-> +	ret =3D nvme_parse_ana_log(ns->ctrl, &desc,
-> +				 nvme_lookup_ana_group_desc);
-> +	if (ret =3D=3D -ENOENT) {
-=E2=80=A6
-> +	}
-> +	ana_state =3D ns->ana_state;
-> +	pending =3D test_bit(NVME_NS_ANA_PENDING, &ns->flags);
-> +	mutex_unlock(&ns->ctrl->ana_lock);
-=E2=80=A6
+Since commit 563f40019d16 ("fs: don't set *REFERENCED on single use
+objects") the shrinker evicts a dentry on its first pass, unless it was
+used again. The final dput() of an unlink counts as such a use if the
+dentry is on the LRU already. So names that were just deleted, or that
+were missing already, outlive negative dentries that came from lookups.
 
-Would you become interested to apply a macro call like =E2=80=9Cscoped_gua=
-rd(mutex, &ns->ctrl->ana_lock)=E2=80=9D?
-https://elixir.bootlin.com/linux/v7.4/source/include/linux/mutex.h#L253
+Tell the final dput() with a flag, set in d_delete() and dput_unused().
+The name stays cached, at its old position in the LRU. A failed unlink
+keeps the mark of an earlier use. The same applies to all callers of
+lookup_one_qstr_excl() that need an existing name, such as rmdir and
+rename. A failed unlink of a cached name gets about 50 ns slower.
 
-Regards,
-Markus
+Evicted by one shrinker pass over the full LRU, ext4, 20000 names each:
+                            before    after
+    looked up once           20000    20000
+    left behind by unlink        0    20000
+    failed unlink twice          0    20000
+
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: Lars Ellenberg <lars.ellenberg@linbit.com>
+---
+
+
+unlink() followed by creat() of the same name still finds the negative
+dentry in the cache, and the new file's dentry is marked as used on close.
+This differs only if a shrinker pass over the full LRU comes in between.
+
+  rm something             # leaves negative dentries, while
+  rm something < something # drops the dentry.
+
+This difference has bothered me for years.
+Recent dentry work has reminded me again.
+
+Prior art: filebench regressed with the change reverted by 4a4be1ad3a6e
+("Revert "vfs: Delete the associated dentry when deleting a file"").
+In my setup, its webproxy workload varied too much between boots for a
+result, so this is open. My change is much cheaper for the normal unlink
+case than the change that was reverted back then.
+
+Tool use: Claude Code (claude-opus-5-6) helped me to adapt my
+(much older) idea and unfinished work, and to place and validate,
+write the commit message, and with "finding prior art".
+
+The idea to "bias" the dput via flag, and the implementation are mine.
+
+Tested in a VM, on the base commit below:
+- eviction tests on ext4 and XFS
+- 45 s stress test (create, unlink, lookup, rename, rmdir, shrinker,
+  umount) on ext4 and XFS with lockdep and list debugging
+
+Tested on 204d9a62039b (two days ago), with and without the change:
+- XFS with ascii-ci: no difference, it does not cache missing names
+- xfstests -g quick on ext4 (691 tests) and XFS (1028 tests) with lockdep:
+  same result per test. These failed with and without the change:
+  generic/223 and generic/572 on ext4; generic/453, generic/454,
+  generic/794 and xfs/841 on XFS
+- create+unlink with 1, 4 and 8 processes, without the failed unlink part,
+  eight boots per kernel: no slowdown found, boots differ by up to 17%
+- unlink of a missing, cached name: 1 to 3% slower (1.9 us per call)
+
+ fs/dcache.c            | 25 ++++++++++++++++++++++---
+ fs/internal.h          |  1 +
+ fs/namei.c             |  3 ++-
+ include/linux/dcache.h |  3 ++-
+ 4 files changed, 27 insertions(+), 5 deletions(-)
+
+diff --git a/fs/dcache.c b/fs/dcache.c
+index c427f6ed4e66..4f3d826dede7 100644
+--- a/fs/dcache.c
++++ b/fs/dcache.c
+@@ -425,7 +425,7 @@ static inline void __d_set_inode_and_type(struct dentry *dentry,
+ 
+ 	dentry->d_inode = inode;
+ 	flags = READ_ONCE(dentry->d_flags);
+-	flags &= ~DCACHE_ENTRY_TYPE;
++	flags &= ~(DCACHE_ENTRY_TYPE | DCACHE_PUT_UNUSED);
+ 	flags |= type_flags;
+ 	smp_store_release(&dentry->d_flags, flags);
+ }
+@@ -969,11 +969,16 @@ static inline bool retain_dentry(struct dentry *dentry, bool locked)
+ 	if (unlikely(!(d_flags & DCACHE_LRU_LIST))) {
+ 		if (!locked)
+ 			return false;
++		dentry->d_flags &= ~DCACHE_PUT_UNUSED;
+ 		d_lru_add(dentry);
+ 	} else if (unlikely(!(d_flags & DCACHE_REFERENCED))) {
+ 		if (!locked)
+ 			return false;
+-		dentry->d_flags |= DCACHE_REFERENCED;
++		// The put that ends an unlink does not use the negative dentry.
++		if (d_flags & DCACHE_PUT_UNUSED)
++			dentry->d_flags &= ~DCACHE_PUT_UNUSED;
++		else
++			dentry->d_flags |= DCACHE_REFERENCED;
+ 	}
+ 	return true;
+ }
+@@ -1117,6 +1122,18 @@ void dput(struct dentry *dentry)
+ }
+ EXPORT_SYMBOL(dput);
+ 
++// Like dput(), but do not count this reference as a use of the dentry.
++void dput_unused(struct dentry *dentry)
++{
++	spin_lock(&dentry->d_lock);
++	// Keep the mark of an earlier use, and leave other users alone.
++	if (dentry->d_lockref.count == 1 &&
++	    !(dentry->d_flags & DCACHE_REFERENCED))
++		dentry->d_flags |= DCACHE_PUT_UNUSED;
++	spin_unlock(&dentry->d_lock);
++	dput(dentry);
++}
++
+ void d_make_discardable(struct dentry *dentry)
+ {
+ 	spin_lock(&dentry->d_lock);
+@@ -2930,7 +2947,9 @@ void d_delete(struct dentry * dentry)
+ 	if (dentry->d_lockref.count == 1) {
+ 		if (d_delete_drop(dentry))
+ 			__d_drop(dentry);
+-		dentry->d_flags &= ~(DCACHE_CANT_MOUNT | DCACHE_UNCOVERED);
++		dentry->d_flags &= ~(DCACHE_CANT_MOUNT | DCACHE_UNCOVERED |
++				     DCACHE_REFERENCED);
++		dentry->d_flags |= DCACHE_PUT_UNUSED;
+ 		dentry_unlink_inode(dentry);
+ 	} else {
+ 		__d_drop(dentry);
+diff --git a/fs/internal.h b/fs/internal.h
+index 9b9f9f3a4e0b..1fccc03c88a3 100644
+--- a/fs/internal.h
++++ b/fs/internal.h
+@@ -231,6 +231,7 @@ extern long prune_dcache_sb(struct super_block *sb, struct shrink_control *sc);
+ extern struct dentry *d_alloc_cursor(struct dentry *);
+ extern struct dentry * d_alloc_pseudo(struct super_block *, const struct qstr *);
+ extern char *simple_dname(struct dentry *, char *, int);
++void dput_unused(struct dentry *dentry);
+ extern void dput_to_list(struct dentry *, struct list_head *);
+ extern void shrink_dentry_list(struct list_head *);
+ extern void shrink_dcache_for_umount(struct super_block *);
+diff --git a/fs/namei.c b/fs/namei.c
+index de0b71dd3734..45c3aa976dc2 100644
+--- a/fs/namei.c
++++ b/fs/namei.c
+@@ -1852,7 +1852,8 @@ static struct dentry *lookup_one_qstr_excl(const struct qstr *name,
+ 	if (IS_ERR(dentry))
+ 		return dentry;
+ 	if (d_is_negative(dentry) && !(flags & LOOKUP_CREATE)) {
+-		dput(dentry);
++		/* nothing to remove or rename, no reason to keep the name */
++		dput_unused(dentry);
+ 		return ERR_PTR(-ENOENT);
+ 	}
+ 	if (d_is_positive(dentry) && (flags & LOOKUP_EXCL)) {
+diff --git a/include/linux/dcache.h b/include/linux/dcache.h
+index bcd46719c73e..b626dd34f702 100644
+--- a/include/linux/dcache.h
++++ b/include/linux/dcache.h
+@@ -241,7 +241,8 @@ enum dentry_flags {
+ 	DCACHE_NORCU			= BIT(26),	/* No RCU delay for freeing */
+ 	DCACHE_PERSISTENT		= BIT(27),
+ 	DCACHE_UNCOVERED		= BIT(28),	/* Name that lost its mounts */
+-/* 29, 30 free */
++	DCACHE_PUT_UNUSED		= BIT(29),	/* Next final dput() is not a use */
++/* 30 free */
+ 	DCACHE_PRIVATE			= BIT(31)	/* fs-specific flag */
+ };
+ 
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.53.0
+
