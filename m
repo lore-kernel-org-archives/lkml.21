@@ -1,54 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798239997;
-	b=LVULSS4+CrHF7U65abhWrHltUmYQ+jtlN6cpZvxm24OPPJpaQs++bU8E0icxfzfSBD7N
-	 t9CKCb5Th8yl7NIQhR/2SsTJRBtW8XPdp3sEaEz0JEKI5SIaOlCDYOvNciLLYsfvCJrNS
-	 ne8ntCIBy+2ccDN4oDJrfCl6BAzXZTGADfIE1dZLe/ImmxAmsYrxG98LSOqPa8KQbn+5U
-	 BJYMnRihZBQ0BpXGZgSo2yi+ANjRfJc/nAixTEp7PsGbVDpDwUEoV9wHF1kuJCyKaOyfu
-	 yf0KOpPQdqjSyJRbn4pY0xD3Qb25rdYWjQ4y6IP3F/GDAvtg2iNAkXvyTiUuIVksVTQ==
+	t=1798240365;
+	b=Ki+RKIbVj9wJqvoviO0DFqnjMO7zyu4ZVok1q5DicA/t+gugb8bS6hP0OVbYhkP6cZMP
+	 eaWONo8J/OnmL2H7o0pD+go7TcKBIB6bkCMHi1QEOi7CAKxohVBrUPL9er8Y2hAV3vGLG
+	 P3h71mbOe9mbyEHyX1NdSnbuuv0yYophSUSOnAmTZSOM+9zADevY5LSv6l6Z99swP9A9A
+	 xvMf6WApzTqrMIHUF1KZTZI2k2KfEQBk3vwK7/9CzUKxO7r872u2mC3ppCj/tt+NW3xaF
+	 UqBu1BO6gzXEFwmgCzPOIFBveCUxYnACjVFdNjU1wyVzkuYcuPYC5+usxgj20w4ZiDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798239997;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=C/AnoBr7Sphlac8Tn8V1/PuQHlC6ZGMTbtpHTl254TQ=;
-	b=iRYIYfIENmqte3PtJguQkc0WcxlwHxq728qJMSDLTY8mk1plsYCnQupAYnTp6doRkKOz
-	 leplPunGQV6jJVOX4PuypjO5dAjGKDckqwuleeyivqTSX5vPmDfp9pHMD2vqVJ53s6njQ
-	 ZqvG0IGR2KjGE3g9lhYx8lJyLIDot1Q533haPJlUNCtd1JYWPWSyAsnE6n/YW+sbQg7D3
-	 grH9MShHFfgGcNOzM3mvxKz+5WINplwMLovYPx7jLfgjjrKlBjPcgYvG875N84LFZAHgd
-	 alFd0qsRFC+EDZI5C/mRQJB/q5OMCQ79Itn5tksvzmtd8hAeKhgyt2pa20lEcfP0Wnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798240365;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=913b4U+rVMg7bP6UZ+LyQKp4iDPnLz9lVo1/axJQYdA=;
+	b=2KY/K4Vfvb23CqlRtQIIUl7vMJcFwe920PlETi77FvANKbEzakKPPPb3BwLnrMeb4bXy
+	 NIo/Ko6EcliW9EU+K1kNn6jG1c+5hotf+aN5c3WCJs25YPBwAH+JCkPV0iRCMGNlhgaN+
+	 c3WIUyDFH3Y0d/XqeO9prSq3yXj38LRhPmpozJRHLtmGuS0Zt4c1RBqZREkTqHyKHltyg
+	 mPv3OKn1WQFdq/dLW+JgDs5XIoig5nIEUkSz0LdiSCHskEJDLkKQRMOypFLKdE4X58ZuE
+	 JUVBNynY+b6PhSaw0TLb42DhwnT5i8upQNg27mooQQEg5uBP+ZPgrRhckXMaIaOj50w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.75
-Received: from mail-oa2-f11.google.com (mail-oa2-f11.google.com [74.125.231.75])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Mw1K82/N";
+	arc=none smtp.remote-ip=74.125.229.134
+Received: from mail-dl2-f6.google.com (mail-dl2-f6.google.com [74.125.229.134])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF2DF606A31F
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 23:06:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF2DF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oa2-f11.google.com with SMTP id 586e51a60fabf-462dec1c4c5so1667776fac.0
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 15:06:36 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53486606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 23:12:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53486606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mw1K82/N
+Received: by mail-dl2-f6.google.com with SMTP id a92af1059eb24-1397ad3d891so966602c88.0
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 15:12:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798240364; x=1798845164; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=913b4U+rVMg7bP6UZ+LyQKp4iDPnLz9lVo1/axJQYdA=;
+        b=Mw1K82/NfELmOAtOqYmbTpnCtVEcPw29vaigApYFDDxCaCKyYgHiv7T9PXfKfcuxOI
+         /MUgNRUgWZPyQdj6qwIji3Rbym4RmWHjQUG1A5QNlyUNo0tpLiAohPwgdiM8r+4GksiU
+         iAiGXYlgza8/Cctg7aCXe567beiQRt/4YJwqjjBYQDXsYr/0DSGeDV1Ev6X+rkwBFAxL
+         ram+kBq9S/RZbE0Sz2ue+WJS/Pm7Wt+OJe3Nvn8XpPINkr4m7tilyQL9F9TnQ6K+U5bH
+         Ma98fVq6ffYe/SCq2Xa30po877p5v7zzVzh1Efma8cdis+8beTOKctJsvA4f8Dpr8Ap3
+         7SkA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798239996; x=1798844796;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=C/AnoBr7Sphlac8Tn8V1/PuQHlC6ZGMTbtpHTl254TQ=;
-        b=U8Kj8CcXwHiF8bHNg+GfEZyrSStXnt0HQsnxwc3m91xdWg8ZZW7w80r0JjwuGnM8u3
-         J4/POGQMHWF3YD/ReixrbEYZJzQ+hOeTQw1m70TyTTLaWqJSpDhAySmNDC1kEBYBFsKz
-         wEutWOAF2itYhFA9HRaPdMtavOknG46UAQSUymkURZ09D79yOJHabFO/auV3ufIwczcg
-         se3cRDjk+Qps0XbF19H6JjgMb9BNc/nhaZEHz68Sa3E571lC1tstGV5H9sgCo5cmkzM9
-         PKRK8dSNjER4tM2PBfcBJNorTdtGCr9gPlITAl3eYGBMFDU8DtzCeu6uOaACYk9v4kkP
-         /JrA==
-X-Forwarded-Encrypted: i=1; AL+hErFi+JL5eJYc9uQUJCboaWLrIQezB2OgegsnNQSNIyEFoqqAKWkhAblhT0/OkfmYha8pGQ+Qjf1DoCzCkVQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uESWeGMsCXvRwblI09pXQ+Pys9CAacKhLyr1x+n4n4YgqCf3Zps
-	hw3apw8dyR5Z5MjlttBPW1VLx7YGOgsiGhSUwhuWQElfN5zuFaHXoKAcczbYqYvEfxA8LwCoWWS
-	quJ33rJbV9qxnMo+X5654wxJ4LGIRVGqsyytpRQ1DyCSW//d12ig7dJtQ16A=
+        d=1e100.net; s=20260707; t=1798240364; x=1798845164;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=913b4U+rVMg7bP6UZ+LyQKp4iDPnLz9lVo1/axJQYdA=;
+        b=O6yjfFROXcvIC+sTCgnvc4/jx0Vpdd54oHmp1Q3tTjrf6z+hC8I4x4LTm1cBRr7cyA
+         ydv925HqLn4XMs66yHp4j0Ur/doQZbiT2tsJrcimMKWbF51KrDHt/wn9O+9MYtsOrMN6
+         Hn59ILzQZhb5uL+xyrcDSYuM7F8YzXM1ZE34VIt+J8pTcf/E0qjAvi852+b0CvN0fE/W
+         /Ndn0dw08tnu7XIvy2J8appSzcgDwHD7R0vWvPpf79qmgWALZWm52nOmoXKQP0JF6vuy
+         kMMLL8jziouMSjrbYhNmYUWke8t1hom/wRj5dVc50C1xkZN/qoLl8rK9lWVWQOlvjJXh
+         giVA==
+X-Forwarded-Encrypted: i=1; AL+hErHhaXKroLhD9C6RyMOJh/IpfHm4vy9oTdFY6EEAvhm2uJtJMG3A2mDijj1uR2XXcVFwovlUtFbAgfAQgM8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHl7bT1HM/zvTfDoPiTgBXdPJyvaQgDYosVAaj9H6+lZDIT0RXg
+	NhZ45hPBS/PZo5f3F1D/3iDaGx1h9yCZPfLuf3ZhPwLq794M5HznC/Qk
+X-Gm-Gg: AZFdTZeIoUUC4kwj/2bQN1lyprJ4lZeb0OFVM2ONsABBsyUCMS2bpOn+lW8T3Lzoolz
+	i0RTvVJiNZ/A2ivKSpYfCTjjplriCDzDB02BHIlcIrtdWgupKAXFFjBLK8YLVdDnx5UiIHZMTQu
+	VLUAArRb56jiVt2cQLNa1LHsRVPmaE+AynTxffLb0PYSH8CKlT4iOU551zBUXJQ8c3//h0IHhNV
+	bEG4L1+zjQLIIpYB4gKq65S43PcagH5sYXMjyxlDjRf+8AGp0+MO5JhEBkoVWvPhXj96lCLt4IZ
+	34TopgvEMF33Ng0bdVPu2pWB0RBerIwPvPV3/Nu9/sGqh4IkikxPbufgmkcwXBy5nqO/nv4hNL+
+	hIrAhRucQDRLpUavyBh5rOiodEqQq09X/bVh/F9Nqw+PErWcW9C8/uSecyF5SRxQ7Wp/L//qBQe
+	dP2bwSamovyeqhX4b2wM28VbWNn8yGWSYaCOJIqziwOjQ5Ic0cPTCVWQHO++fmx1uxx4gAG7lya
+	hK5f+6Ak/aqnxEmFyX4XLRR50D3kvpe4Eqv9QdhZkaYHoORsaNtZg9jPxju7Jwf41cw93Mb/Tij
+	m4Dhc8oJSc2hlmS1Zk3VwO8ZhBZ/hkj4bWVziF7JnvohiuCtjNBMWGtKOeyC4UN7hrscT4O2KUc
+	85Xh7eK2F9R8lMUttzlYtcXa20ApO0cKOgrMgEaOcsW+do/80fuataoOyASSWDkcHixTnuHwgi5
+	k7F41KiqU3J8sOAp6sDqI=
+X-Received: by 2002:a05:7300:2148:b0:38d:1c2:d945 with SMTP id 5a478bee46e88-38d01c2dae6mr17215086eec.17.1798240364222;
+        Fri, 25 Dec 2026 15:12:44 -0800 (PST)
+Received: from localhost.localdomain ([76.91.113.9])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d075e9350sm28373076eec.23.2026.12.25.15.12.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 15:12:43 -0800 (PST)
+From: Hungyu Lin <dennylin0707@gmail.com>
+To: Balint Dobszay <balint.dobszay@arm.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Jens Wiklander <jenswi@kernel.org>
+Cc: Sumit Garg <sumit.garg@kernel.org>,
+	op-tee@lists.trustedfirmware.org,
+	trusted-services@lists.trustedfirmware.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	dennylin0707@gmail.com
+Subject: [PATCH] tee: tstee: reject an invoke request without parameters
+Date: Fri, 25 Dec 2026 23:12:24 +0000
+Message-ID: <20261225231224.25818-1-dennylin0707@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,147 +102,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1314:b0:571:d998:332a with SMTP id
- 5614622812f47-5899d3b2beamr10681397b6e.47.1798239995779; Fri, 25 Dec 2026
- 15:06:35 -0800 (PST)
-Date: Fri, 25 Dec 2026 15:06:35 -0800
-In-Reply-To: <6b14f7ed.fe9f304b.d2479.00dc.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2ef6fb.7f7ffe79.20474.0004.GAE@google.com>
-Subject: Re: [syzbot] [media?] general protection fault in dmx_section_feed_release_filter
-From: syzbot <syzbot+504c8fb32a90d697fc6a@syzkaller.appspotmail.com>
-To: 906344049@qq.com, care@chinamailservice.com, linux-kernel@vger.kernel.org, 
-	linux-media@vger.kernel.org, mchehab@kernel.org, mchehab@redhat.com, 
-	nogunix@gmail.com, obi@linuxtv.org, support@mslogicmx.net, 
-	syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-syzbot has found a reproducer for the following issue on:
+tstee_invoke_func() reads the shared memory ID and the request length
+from param[0], but it never checks arg->num_params. When TEE_IOC_INVOKE
+is called with num_params set to 0, tee_ioctl_invoke() does not allocate
+the parameter array and passes NULL to the driver. If the session is
+valid, this leads to a NULL pointer dereference.
 
-HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=108368ed580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=7e8d55f22b0423eb
-dashboard link: https://syzkaller.appspot.com/bug?extid=504c8fb32a90d697fc6a
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-userspace arch: i386
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=1559d8ed580000
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=11ceffbb580000
+To fix this, return -EINVAL when there are no parameters.
 
-Downloadable assets:
-disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-a79543c1.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/3855cc981d3a/vmlinux-a79543c1.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/41446fb6e147/bzImage-a79543c1.xz
+Fixes: c835e5a3153c ("tee: tstee: Add Trusted Services TEE driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+---
+ drivers/tee/tstee/core.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-The issue was bisected by AI to:
+diff --git a/drivers/tee/tstee/core.c b/drivers/tee/tstee/core.c
+index 79ae5d161638..1415673e7874 100644
+--- a/drivers/tee/tstee/core.c
++++ b/drivers/tee/tstee/core.c
+@@ -172,6 +172,9 @@ static int tstee_invoke_func(struct tee_context *ctx,
+ 	u64 handle;
+ 	u16 opcode;
+ 
++	if (!arg->num_params)
++		return -EINVAL;
++
+ 	xa_lock(&ctxdata->sess_list);
+ 	sess = xa_load(&ctxdata->sess_list, arg->session);
+ 
+-- 
+2.43.0
 
-commit 1cb662a3144992259edfd3cf9f54a6b25a913a0f
-Author: Andreas Oberritter <obi@linuxtv.org>
-Date:   Tue Jul 14 23:28:50 2009 +0000
-
-    V4L/DVB (12275): Add two new ioctls: DMX_ADD_PID and DMX_REMOVE_PID
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=48f7f65f-cc0e-41a6-bfed-71167b888559
-
-AI-generated root cause summary:
-In dvb_dmxdev_start_feed() (drivers/media/dvb-core/dmxdev.c), when tsfeed->set()
-or tsfeed->start_filtering() fails, release_ts_feed() is called without
-resetting feed->ts to NULL, leaving a dangling pointer on the dmxdev_filter's
-feed.ts list. A concurrent open demux handle can reallocate the freed
-dvb_demux_feed and dvb_demux_filter slots as a section feed (DMX_TYPE_SEC),
-after which dvb_dmxdev_remove_pid() (DMX_REMOVE_PID) uses the dangling feed->ts
-pointer to stop and prematurely release that active section feed via
-dvbdmx_release_ts_feed(). A third handle can then reallocate the same feed and
-filter slots, causing two open handles to share ownership; closing them
-sequentially unlinks the filter on the first close (leaving dvbdmxfeed->filter
-== NULL while dvbdmxfilter->feed still points to dvbdmxfeed) and causes
-dmx_section_feed_release_filter() (drivers/media/dvb-core/dvb_demux.c) to
-dereference NULL->next at offset 0x70 on the second close.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=504c8fb32a90d697fc6a
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+504c8fb32a90d697fc6a@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 1cb662a31449 ("V4L/DVB (12275): Add two new ioctls: DMX_ADD_PID and DMX_REMOVE_PID")
-
-dvb_demux: dvb_demux_feed_del: feed not in list (type=0 state=0 pid=ffff)
-Oops: general protection fault, probably for non-canonical address 0xdffffc000000000e: 0000 [#1] SMP KASAN NOPTI
-KASAN: null-ptr-deref in range [0x0000000000000070-0x0000000000000077]
-CPU: 3 UID: 0 PID: 6186 Comm: syz.3.69 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-RIP: 0010:dmx_section_feed_release_filter+0x11a/0x2b0 drivers/media/dvb-core/dvb_demux.c:1044
-Code: 11 00 00 49 bc 00 00 00 00 00 fc ff df 48 39 dd 75 08 e9 08 01 00 00 48 89 c3 e8 41 4e b1 f9 48 8d 7b 70 48 89 f8 48 c1 e8 03 <42> 80 3c 20 00 0f 85 3f 01 00 00 48 8b 43 70 48 39 e8 75 d9 e8 1d
-RSP: 0018:ffffc90002cd7bb0 EFLAGS: 00010002
-RAX: 000000000000000e RBX: 0000000000000000 RCX: 0000000000000001
-RDX: ffff888024f10000 RSI: 0000000000000004 RDI: 0000000000000070
-RBP: ffffc90007571000 R08: 0000000000000001 R09: fffff5200059af68
-R10: 0000000000000003 R11: 0000000000000000 R12: dffffc0000000000
-R13: ffff888025ff84b0 R14: ffff888025ff8428 R15: ffffc9000eef1000
-FS:  0000000000000000(0000) GS:ffff88809528d000(0063) knlGS:00000000566ee480
-CS:  0010 DS: 002b ES: 002b CR0: 0000000080050033
-CR2: 0000000080001e00 CR3: 0000000025bdc000 CR4: 0000000000352ef0
-Call Trace:
- <TASK>
- dvb_dmxdev_filter_stop+0x17e/0x390 drivers/media/dvb-core/dmxdev.c:565
- dvb_dmxdev_filter_free drivers/media/dvb-core/dmxdev.c:856 [inline]
- dvb_demux_release+0x92/0x560 drivers/media/dvb-core/dmxdev.c:1256
- __fput+0x3fb/0xb50 fs/file_table.c:512
- fput_close_sync+0x118/0x250 fs/file_table.c:618
- filp_close_sync+0x75/0xa0 fs/open.c:1632
- __range_close+0x4a6/0x8b0 fs/file.c:919
- __do_sys_close_range fs/file.c:1003 [inline]
- __se_sys_close_range fs/file.c:954 [inline]
- __ia32_sys_close_range+0x1f8/0x430 fs/file.c:954
- do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
- __do_fast_syscall_32+0x14d/0x8e0 arch/x86/entry/syscall_32.c:286
- do_fast_syscall_32+0x32/0x70 arch/x86/entry/syscall_32.c:311
- entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-RIP: 0023:0xf708effc
-Code: Unable to access opcode bytes at 0xf708efd2.
-RSP: 002b:00000000ff8fa7dc EFLAGS: 00000202 ORIG_RAX: 00000000000001b4
-RAX: ffffffffffffffda RBX: 0000000000000003 RCX: 000000000000001e
-RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
-RBP: 0000000000000000 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000000000
- </TASK>
-Modules linked in:
----[ end trace 0000000000000000 ]---
-RIP: 0010:dmx_section_feed_release_filter+0x11a/0x2b0 drivers/media/dvb-core/dvb_demux.c:1044
-Code: 11 00 00 49 bc 00 00 00 00 00 fc ff df 48 39 dd 75 08 e9 08 01 00 00 48 89 c3 e8 41 4e b1 f9 48 8d 7b 70 48 89 f8 48 c1 e8 03 <42> 80 3c 20 00 0f 85 3f 01 00 00 48 8b 43 70 48 39 e8 75 d9 e8 1d
-RSP: 0018:ffffc90002cd7bb0 EFLAGS: 00010002
-RAX: 000000000000000e RBX: 0000000000000000 RCX: 0000000000000001
-RDX: ffff888024f10000 RSI: 0000000000000004 RDI: 0000000000000070
-RBP: ffffc90007571000 R08: 0000000000000001 R09: fffff5200059af68
-R10: 0000000000000003 R11: 0000000000000000 R12: dffffc0000000000
-R13: ffff888025ff84b0 R14: ffff888025ff8428 R15: ffffc9000eef1000
-FS:  0000000000000000(0000) GS:ffff88809528d000(0063) knlGS:00000000566ee480
-CS:  0010 DS: 002b ES: 002b CR0: 0000000080050033
-CR2: 00000000f708f000 CR3: 0000000025bdc000 CR4: 0000000000352ef0
-----------------
-Code disassembly (best guess):
-   0:	11 00                	adc    %eax,(%rax)
-   2:	00 49 bc             	add    %cl,-0x44(%rcx)
-   5:	00 00                	add    %al,(%rax)
-   7:	00 00                	add    %al,(%rax)
-   9:	00 fc                	add    %bh,%ah
-   b:	ff                   	lcall  (bad)
-   c:	df 48 39             	fisttps 0x39(%rax)
-   f:	dd 75 08             	fnsave 0x8(%rbp)
-  12:	e9 08 01 00 00       	jmp    0x11f
-  17:	48 89 c3             	mov    %rax,%rbx
-  1a:	e8 41 4e b1 f9       	call   0xf9b14e60
-  1f:	48 8d 7b 70          	lea    0x70(%rbx),%rdi
-  23:	48 89 f8             	mov    %rdi,%rax
-  26:	48 c1 e8 03          	shr    $0x3,%rax
-* 2a:	42 80 3c 20 00       	cmpb   $0x0,(%rax,%r12,1) <-- trapping instruction
-  2f:	0f 85 3f 01 00 00    	jne    0x174
-  35:	48 8b 43 70          	mov    0x70(%rbx),%rax
-  39:	48 39 e8             	cmp    %rbp,%rax
-  3c:	75 d9                	jne    0x17
-  3e:	e8                   	.byte 0xe8
-  3f:	1d                   	.byte 0x1d
