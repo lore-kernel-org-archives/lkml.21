@@ -1,123 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=68.232.141.245
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798197571;
-	b=FcE0+2YvFlG2ReUq76FtNRfn0Qg54H7jW03/1n3RuW2IYUB8jhFPvxHLFgRC/wSO3L2S
-	 D66ClohTxBjO9ztEx8d6RIWC7wqhN+u/5piIjTmBWUeL4qoz8WCG9LjW2zlSCkCNmpqa4
-	 m5LmMWaeJZCR25d26GDVrjbZ2l82jOMNCLzr0VY92pr0xWy7xiwnEMWGUE2Mrs22wOmkz
-	 sDbMd9zEEM0WRxwVdpp4kIYAI9qTSdWhn0o5mkxTiFejS0IQX/1B7TfUxyJQiVyFRPDuF
-	 4pJP7kRBQxf/um7I8e5F5xTWkpbHWPyQdGA6Ahbe00VtWEnzC5BRJVKY9ytT4IcoUew==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798197571;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 WDCIPOUTBOUND:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=FGHWeUukdAvg1rXlci7TMQjsvUblsRz24kN/n8dBs2A=;
-	b=JFgsm5Lr2YihH8RY/75tH+GoToyfD5xloDyoylBW3Db6X2ogJZnknDKlta+DJj+FkWyc
-	 SV0o2Jr4Y9gw4g3ioGaNRPNXGXVofWDERkx4NqWFdOmy5w77mAsxDrngG2pjTSJTVvLEC
-	 AQdrGmOZ57YXZqoyMFG9T1ty/wPeZ4SXZyX0JuApHS1XhwNCCZHAyIDvzn98A6WQHiioY
-	 f4QatlPdWH7c78jRQ4ofI4Kt/aJeYOysFxQtknOFEiQrfkn7oMhL8zmlM5Jw8hwVohb0O
-	 7YKqNDOvtcG0xz8WulPJigxldr15EJdCDDyiaqr37zAFxTSyxBM0WM5AAtLh6tcYUlw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wdc.com;
-	spf=pass smtp.mailfrom=wdc.com;
-	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=aoph4lDS;
-	dkim=pass header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=JDb47Kcq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=68.232.141.245
-Received: from esa1.hgst.iphmx.com (esa1.hgst.iphmx.com [68.232.141.245])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798197627;
+	b=s6Ctrt35jdHqJxCgwsQGS7HLuJSHvbVl7Af+DTdrHTBsnDCMATwSqR0W64QTFNGAX/0B
+	 M6LrAcSIgHgOqUBlrCMVlxLFuEWj8RrA9dqWtmOkEtDcXwDyesISpHCMVx/TH6gTeUSS6
+	 ejl7kUWIUyObGvWzAuy1b07LPcSBtLxKKttLmVuwNMNvty8742AuDv3EHFcn+hz1E0fEt
+	 Ylua1o6KVoArMPf+35WYkkhdoPKQNCQv56IwOLUU9gQAKkegvk2rga4pcYAgOGrJpv8eW
+	 a34iMNA7FSJg7DQYP/AxUMbE6bQM5Mq63T0DD521vMmkPtaagry4vWuAT0ZBdyYuT6g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798197627;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Lngzy9BDG5uBORzo7yXvjYi3VZ3fBWt1F9rWxeAnj4U=;
+	b=fgJvW8rOYwuF0c++MES2FWmGrigqGv1T9mvfW56K8HJCWKMTtZyof1snk8fti0otUkh5
+	 MzbLo9cw9W8PbLF3pBrFocpot8f9a3e4wbWMKYYdNuHlmMLkIw5gJuo5FfjdwlPwbvblE
+	 Y3d29KOzuOIwBHeSBkmxCIri50w2Sd2Wj+INb/PY0O2f/WL/AYPMV6u36MBW5Cc/BV4AL
+	 aWk9lSFePXrji+C89lGJxOOpJDZgfLRlURSErrIADLb6Y6+uwiBbheErSwmo6kFgmcCsC
+	 DqCNQEkFDMDhOPzyFW2La57Zi6Bp10QW/63hAfnHARsKWTWGznW2sJK18Kb7XIfa3dA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VMCFaqw6;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9189B606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 11:19:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9189B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wdc.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wdc.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89105606A320
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 11:20:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89105606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=aoph4lDS;
-	dkim=pass (1024-bit key) header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=JDb47Kcq
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
-  t=1798197570; x=1829733570;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=asZnyjbfHnUBzLjf27Q1MvHKgZ3Vuj/c7zYgZYkh++g=;
-  b=aoph4lDSBG//wc5tGWUEPVTDZkavQSql2nVfV0DtdNZcJyBzENaCW3WX
-   cN9b79J2BkMJounIW7v5zdlKhmpIvk9WsLlqXPXl2UJR6MgHFfXcaRPDz
-   fJYwJSeCHgsQxLz7yxApG+fNU6nrxPMudafSsofvSvY2bNRHAenFIH03R
-   WaAjE+yGg+FTZ+/wqk3sNqTWWp28WmBVtwQ8KJ4ezDg6nhnEG4Ku3Oxel
-   8hkZ/HgC7fVWezdp1ZHJRAkl0StWNDxcFTbJx9es3j0tz0c6RiGCrsCsp
-   UQzoCr7yyLHHXt3qCqn0hnqJJ9xcWe9Xk16U6IQ1SkIqhkWSHs+sWQ5B5
-   w==;
-X-CSE-ConnectionGUID: +/49dtIuSxqH5Dph2cQEIw==
-X-CSE-MsgGUID: 6MyP6BpKQuyLIQuWH16SbA==
-X-IronPort-AV: E=Sophos;i="6.29,126,1794844800"; 
-   d="scan'208";a="164244859"
-Received: from mail-westus3azon11010049.outbound.protection.outlook.com (HELO PH7PR06CU001.outbound.protection.outlook.com) ([52.101.201.49])
-  by ob1.hgst.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 25 Dec 2026 19:19:23 +0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ODpqyZl3V30HX+k4tcYouNjKno+ZoEeBQ6J2zdJXsRcKlZONnawjHsoxWCAKdO02Dm2R4IA3G28yGdAkcdPCEHn3RGYngXxmhShJDgDdKEwXy2pQpNxCp8G2OsWsYZP1/w2L7zvdeArtxC/fTBRKCY+xg7junbIYDtlnwinERm66GtLl1dzf9YfU+bnLiF6kuw4s5g6puC8DlPWgT8M26iF/ZAGp0dO1PH6vnB0LcpLClAMdPqCXzcS5bq/8LIj76RK3aiQ0aYXsU2BzDvcSghUkTNT6od5pLrTWdHDtJrwQplFGBHRo0PyqCe/SnWXRc6X84PbLMhzkuuQUE9FtIQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=FGHWeUukdAvg1rXlci7TMQjsvUblsRz24kN/n8dBs2A=;
- b=jMTLoGA/sktjkh9xuDb9SL6qIUrNHuqIq8GyQ79UR6GN1IdS/bsDXixQSZhC288CmpxWtUa/q/12kbbVMC1L75ApxtSEz4d6DPnRH+0rZG3RFvS84sqdq19N5akgkq8F2+yG3DvpDFdI35yoWIrt7j6BnY98qq3zjaYFSWlR4GUiKE5Big+O+FCY5DAqMm/JTKU6qZvwf2BXp0I38azDK7PskFiDOMeGxTfi+i1xMIvG4bqPnPwtLAjp+AeHTZwZERB5efF1Qn1B1xvqOW6Hr6yrX1QLNFNdEIalNtt7lC31MlpI03IzgFoe8h7+km62/T1qAEaie8kW+zPuoXXwlQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=wdc.com; dmarc=pass action=none header.from=wdc.com; dkim=pass
- header.d=wdc.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VMCFaqw6
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38abd922fc3so5378320eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 03:20:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=sharedspace.onmicrosoft.com; s=selector2-sharedspace-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=FGHWeUukdAvg1rXlci7TMQjsvUblsRz24kN/n8dBs2A=;
- b=JDb47KcqtkufBNIZsZkqjFgmlo5QA1M7M6fCxRgoCUG0x4TCZkty952Zesa8NxXJesnyi5DgBmMe6RAaa8SguoGnOSQK6sUjFlpwgLQIIADrjbQCuszQeBfLyrGQKZxV4rXRsDakGP71qPZ0i9P1/1pmwtwvqi9THT2ZNkzjTMg=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=wdc.com;
-Received: from SA1PR04MB10065.namprd04.prod.outlook.com
- (2603:10b6:806:4dd::14) by SA1PR04MB9802.namprd04.prod.outlook.com
- (2603:10b6:806:4a7::8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Fri, 25 Dec
- 2026 11:19:21 +0000
-Received: from SA1PR04MB10065.namprd04.prod.outlook.com
- ([fe80::9b98:bf8a:b0b1:ef85]) by SA1PR04MB10065.namprd04.prod.outlook.com
- ([fe80::9b98:bf8a:b0b1:ef85%5]) with mapi id 15.21.0731.011; Fri, 25 Dec 2026
- 11:19:21 +0000
-Date: Fri, 25 Dec 2026 20:19:13 +0900
-From: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-To: "Surabhi Gogte (she/her)" <sgogte@purestorage.com>
-Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, linux-nvme@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, mkhalfella@purestorage.com, randyj@purestorage.com, 
-	adailey@purestorage.com, Hannes Reinecke <hare@kernel.org>, dwagner@suse.de
-Subject: Re: [PATCH v4 3/3] nvme-tcp: parallelize I/O queue allocation and
- startup
-Message-ID: <ay5PrYQXN95qTVIA@shinmob>
-References: <20260922200718.3941465-1-sgogte@purestorage.com>
- <20260922200718.3941465-4-sgogte@purestorage.com>
- <atSzF3URmcpP2_i2@shinmob>
- <CAMof9cVxoNxM70uJa=N+a88YBMmh+EKfXrrckXz=N45U0EKQcg@mail.gmail.com>
- <avmUgnb87CHqIDOL@shinmob>
- <CAMof9cX9TNaXdL1ugdnCwxVG1Us8V-=c=Uk+YVKsMwFEYR7Vvg@mail.gmail.com>
- <avwxyzFIASk10lMI@shinmob>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <avwxyzFIASk10lMI@shinmob>
-X-ClientProxiedBy: TY6PR01CA0016.jpnprd01.prod.outlook.com
- (2603:1096:405:3bb::7) To SA1PR04MB10065.namprd04.prod.outlook.com
- (2603:10b6:806:4dd::14)
+        d=gmail.com; s=20260707; t=1798197626; x=1798802426; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Lngzy9BDG5uBORzo7yXvjYi3VZ3fBWt1F9rWxeAnj4U=;
+        b=VMCFaqw61QlfpRgheWu+UgGgf75HRlXt0vmxUrOZLUGcyjfQuxYjtIvlkXKRKyI8Ez
+         oATR5JlGZ+2pqC1JSVJBSgNekZbSW8pUyO22qahXaD8b/YwF/F6POeQlrGuxJvWpfX0y
+         sfjkOUW5MAxOwf/hInraL++Bz+JV94c8tFyToyOB79owfZrg74os+mBOaVGfsUed0F0E
+         wHZgXtsse1hnIvfeQDl+9y8VBAfIkGC7T+WtIo/tcDimO18+oX0wl3Cx2A86x0rwdPG7
+         thj+mhdZOLW66WTq3Pf/5MPnXZGd9CYM5B8/0MXQHKIS+YYn3qqQ8OBQUn5yXNdAnpWY
+         O4CQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798197626; x=1798802426;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Lngzy9BDG5uBORzo7yXvjYi3VZ3fBWt1F9rWxeAnj4U=;
+        b=jCYoBZGJEm4hDzptWNttaAHtXrgAYcPUYw5lNw9OeinGMBh21XjbLMwaFn6Webith/
+         mU5Tyq8XizUJF7y8ZRYZgRW16osvYS/y4g32K7lOG45PWtNs+UQoG/x4uoRyfLTSNlMq
+         lvzLrXx0WuzSBcbNcMK/9mH7ENu/yIfcCvD3CWpHRwZY3lB3Idwv2pp6RXkk/im5nB4h
+         ruyG3EtF6quMA1SKjsBWPcORA+l7n10qbn1Ywst6S2bpVcQ1YK+6ch6GC7cnx/15Zyx7
+         s03kh2/nBZqQ8PTHycg+9eqGeF+LSS0biZD/Pt4PfaGAuQve5jSnpXtfVyXA6Xe+Pkp4
+         zYvQ==
+X-Forwarded-Encrypted: i=1; AL+hErGvj9kZaDKh9hzV64SoDLWAcQQFoby+9Rzh6fcLnoqpgFNkVODus1U8Sq8pAs/t/xwUGtgRTujV+kpwtXY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFaA/2roVKClcwvwwhoBrUgpJqiTWVwK7TvcnO+CNIOq3F53OFZ
+	MkAyeSkPQy3GaPUr7XbWmbt1K7rDmQTKtQyTCuNUX8E7K43/zlfX01l3
+X-Gm-Gg: AZFdTZd7dnbCMKut65AIhsoFRauzyerzitQkweocIb4w1iGRI0dmt2n1kzyqOPMBJoH
+	78SfxICLIn2dRzmP1EKlqtc7x/MkKBBUxaOSdLaYaEAK/KdH7wRKKZMbgydukl4BOuor9oTA+Ll
+	kGGV0pOmZOw39a476X4yXcqvmLw9ZvOoC6NVR/LECo+1rqSCZq3DUpOMw2J6QjWxvlBseJJOdKa
+	e5T7vfsLR9YIBc3GxJnZHY2ezfG243LbiqIKbV7yYC1TQEu9yhiQUIVNaTxBOVtlebD3nVLxpEX
+	XpQXrQ0Bv63lvbwEifwXWQZKPVC+RgEE1brnvdeY4Qo5p9pJU6DMikwcwAho12E2yUoEFMxPgty
+	FVWDtkTOmMRM0M3Sf7zzRn4ldb/m28q0VgokT8W5YDa8vuDkcgbkwLJJAEiXsqYHK3ym3sCvPqB
+	IFICSF4rmGNAeGqjzun4InFjzxNIytHEKqf/TfxkRxoylaAj0kZX9oXclcV4ubEbJc+ntYsxdff
+	VwZMPy3XEhmEqr81lTiw+zsQvn2OXcNaXrtvXXkmTVehrcN6uV4qBmNF5WfXgkPCuV9/sgkp6oc
+	uZAbYrcIXpUJau6zUWR8EkoUtqjhGhlZIlKKZP/o8uPge6iEaCuYeVXnz0Y06XXfmKcuFmrHxUu
+	xw3eT7e3pGToSC7GLzhsEjp7pGIH9lxUBwnwN8G1YsoLa
+X-Received: by 2002:a05:7300:6d08:b0:38d:13b:21e5 with SMTP id 5a478bee46e88-38d013b264cmr14899659eec.1.1798197625461;
+        Fri, 25 Dec 2026 03:20:25 -0800 (PST)
+Received: from DESKTOP-TQQQPP3 ([211.226.111.4])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a363e7csm59227840eec.17.2026.12.25.03.20.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 03:20:25 -0800 (PST)
+From: GeunSoo Son <soovwv@gmail.com>
+To: David Sterba <dsterba@suse.com>
+Cc: Chris Mason <mason@kernel.org>,
+	Christian Brauner <brauner@kernel.org>,
+	linux-btrfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] btrfs: don't snapshot between mounts with different idmappings
+Date: Fri, 25 Dec 2026 20:20:06 +0900
+Message-ID: <20261225112006.460973-1-soovwv@gmail.com>
+X-Mailer: git-send-email 2.55.0.windows.2
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,92 +97,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR04MB10065:EE_|SA1PR04MB9802:EE_
-X-MS-Office365-Filtering-Correlation-Id: f346c47b-08f4-4067-8ab8-08df6278ec5d
-WDCIPOUTBOUND: EOP-TRUE
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|261223233116899003|376014|366016|1800799024|7416014|19092799006|11063799006|4143699003|56012099006|18002099003|22082099003|10067099003|261022075727099003|261028144727099003|261026121527099003|261026140227099003|261009223027099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info:
-	02BC2n4WyXt3fw6CZH91w5/sV5hSUVGHvoGwIPRFFC3JTXSOyrc9iICZqFnJBhycj0bIUC/3UKqT+f+j5mnij6PwUrLhWldCpAFiK/hJ+y0i2gSU+mrR7Gm/UScLWd3PY+V2WQMG5Dkuz5+YXuIlKPc5GhfrfAoYfLkJZh9IdZIw3/z9V0H6yxWJIuAX2u+ZSzKEu3S6FQ/0co2sP3yW1sCHX45qnvEhCqGCO7XERZd56nEcy5HO2eriD/utaZPoIkblGfCCvPHF5XW4aGZTv3NhOSYKfcs3JNLLIDNAeGUrpFBO0uxY0jQkRvsb4opydgc36vZuoXRWruP1vcaKZHtUC/R5OuxLuJaOJ30Rv0vaZZCtNcHNyjkqpwGWpCcJSze3OQQt71qgsvtvrZ8MblyPV75mRtd2L+zRsdF5HHvZxDJpVTBi4QpTs0DEK8BDhG0KU/MLnim/mHGmQKd13eEJZMKxJiMZdTRagayDTVuItnU4fzsaiSlAho32soKP3QB8avlG92cOjpX0WAyzagq5tXOIaCK7BpaJ7b9e6D9na4HMbR0g7njWPXveFHjnX9IBKjlZjJ8KdQrSLoBs8Ol4W15UQliLK/uzOnJmiSK5rj3w4LVrykDglhM+1hUN
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR04MB10065.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(261223233116899003)(376014)(366016)(1800799024)(7416014)(19092799006)(11063799006)(4143699003)(56012099006)(18002099003)(22082099003)(10067099003)(261022075727099003)(261028144727099003)(261026121527099003)(261026140227099003)(261009223027099003)(261022105027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?4Mh8+Rl0BKShc1tFacGyQwh7vlHEj5si44cSn0d/s08ISxK5+xR3WrpxX/7l?=
- =?us-ascii?Q?XopyQdw+S8oR+yw6zEpDnLIeg/dwb4bdDdNoUitinINT8lPhCNtoIFAgFVJt?=
- =?us-ascii?Q?f0M0rap0Zr5wIu+dk5e3dgY1xGgOiEDryYAhAE6EZPjRjXBs5IaVMA5qWlaI?=
- =?us-ascii?Q?yuBgUnfxon1jVYYm097r8J4zbret0to/AkYI55VYJ01KosXL8MS4hS7OwzSb?=
- =?us-ascii?Q?6th5YXz3n+mVD66pEtccXj9BctkWeUT8K+iDin3ZQxhIuDGEd0Z/Vkw4Ggkt?=
- =?us-ascii?Q?k1LyhTkk+WH7+PXzmrUEVUkgmA+iOHsx+KgIF7fExAhSmfCUh5mpnv2NyD7J?=
- =?us-ascii?Q?cXFvSSQsmNAja83GIjla7pLrLJbWT5NKAmTUdqpC4yQA5n5j1WGrZUS1DrNt?=
- =?us-ascii?Q?9nji4iuNrIOVHvOm3iGVfBmfBLBN9lmljm62eLy/l7OTFKYcZQ67qnhjJA7y?=
- =?us-ascii?Q?/6g1mgsJoOwYTtA8SEF29mxx+BOsujhaMphqqjPKakjSFdTu7OJ9HvArUv2W?=
- =?us-ascii?Q?hLafptU42A5yJmJFzRIRenTicQ8RK/73t4RqHovh2lovsHv1uoXvUGs7j7S7?=
- =?us-ascii?Q?H7ReuqH8yUgUsSbOfbx0vwfTm08R0Ig3+A3BMnDI9+E0OJ49J2Nmq92idZee?=
- =?us-ascii?Q?6EAvq9zniyc2lXu4HZOG1DERjxwh4r0cu7byX2V2Psf9hy+q0LU+EuBVQJSs?=
- =?us-ascii?Q?Vdla0KifevK8Zbwh2vQ+2uTSsWJauhhg7Vkv9e8WAkgOeIgGzaEiVxYXSnG1?=
- =?us-ascii?Q?c/VrY3VkwbNBC1TfK7vrO0tbDwGs9AqmJvFT6fMQsCz3kgvrpXg1mgc83TNT?=
- =?us-ascii?Q?ZH45aJqr42HSlns1GEJp82NCZ1EFFoCwUwiw9uqezklp3xjqItYwqV2ZOWzV?=
- =?us-ascii?Q?fosEf6uYRquDu/66NaQQkfucTwfaFCMxHQlk2EEQB+Kl7MdUwdN/cjxZCG73?=
- =?us-ascii?Q?QhxKWY3tzuCthnagT7/jcjQo9I8lO2uYLbP7vp9Rb0pjld2pd116H6DBilGt?=
- =?us-ascii?Q?hcbD0aQDaLDIu+SLNxhn+/pUjL5CqFt7FgeDIMqWgQGaVoyRxsy6DHm/R1el?=
- =?us-ascii?Q?9isqM8BW2sweBQBruGBwOIEXbF2uaoO2ucNXyTxp/wr+n9YGPeDxH+tg8Yia?=
- =?us-ascii?Q?G2eKl98HGFxbaMtTmjHa1/o2vahTSzl2foPNo1mLRgHexb+pujpbUtSGcgqR?=
- =?us-ascii?Q?xe4urLjlWwIJczEFBKvOMbSYVAcyOLpru3+1czHeEYBw8BVVIP66RSwH1lgI?=
- =?us-ascii?Q?PKh44++/A/x//QF35HaRZUdtDgw/u6SVCGgd5BS7nvRkd73Y0CciDe4wrVZu?=
- =?us-ascii?Q?7WPyv7QIdigIfmW1GhP/BqhtIvZpyZ6WzWw5m0Us3/HVF+1hj6awztp5sdC7?=
- =?us-ascii?Q?QdImU9BGAwU2taxi4W90IkHxqNyFffbMTtA677MtIk5sY/oVjw6HLmt42b+z?=
- =?us-ascii?Q?sNnEuVU7MC/HQR2GfsnkKfZW4fQ/XcGSVt9F0fTyuovm88Wk7hk3XAODdk43?=
- =?us-ascii?Q?4lDsR7A+PPwdIYgasF0MPH049lsyH3s34wlnJRXV2zEzvgPvp/WgCMVosrSa?=
- =?us-ascii?Q?bxNB/mwig9DH5DQzNlJpcKZE4TBCkFeYiuXqOyKY+PccqsEgg2MQAoVCVR9g?=
- =?us-ascii?Q?CKN61Eco2gn/+cg1emeHaz4ojK5pJznqLho5FhPuTvz1fqaIf9grB0Fb63+K?=
- =?us-ascii?Q?KZkerJNAxbLIiNqfvQ+mMfr7fuzGSwgbE1FPAxSGvIwwAaaPBmqMsizn48qu?=
- =?us-ascii?Q?Lg9FVdKORB6E8husRr3LeG9+QtBWOUU=3D?=
-X-Exchange-RoutingPolicyChecked:
-	jqlSyI93rui9ZnsdnngG4y1nqmi3aW0cKhkICilRwq9as2OwcWXs5Lgu27KDB7H5xQvJtSGF9mVTZweSQyUCZ3RkTwVYbyQ5jXvJwJaLsp8h6zPXv96ou0vpFJUMN/JqBguKRduHRrX62KR9DsrnSWo66wX3fXKXiqhgOxFcvIdIS1Snb2ubENpRV6H2fqGZqyzNy+OfggqXy4p2QKzn/tsS5dAnPQ0VelqqAtP5eqWD3Tb5/B6b6YmIE7eTVjuBqlG0WO/Dr0P79TxQE0JCgfpnd0iltIotSL63rlUzSoZsCHy+2ZV4967UH2IuMUlkdSA39e98eS5GT81eWQ+mLQ==
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	2XponzB9dGdQH2HdyA1FGxHfmSTxvsCohbIYM1EvxG6fJOcUYvqIU/wqZTq+8qvfmmyQSVIvSt0nY+oCCBM8fWUd+MrzKXxARD+odbvWDiL1svDg/rUNNlm0mYGNVSyN4xTzVUT9r+jlXfZOER2Xwv2wviIS7Ek51Nc0eCzRk3eQgTXkmIHtXUHCpSC0EJ3LHslwZQ/EX2IvFxFKKMbaLr22kXUJs26WIKl1biU48YsrIVyGRTmWg6XVVIvTrg0+hBGm06/OICa8SwdCt7RJXmtUhQsPHX2OTkeX0NMPNJwFLuRqGkirLJa5I52mE4yw/o4C5n5PB6ZErI1sAPZD5CXbw3frtChoo5A0OBho2Yu5jqZKn4+pquCUbsbG2GBDcvT28r83Bdlo8ketCHwYcfk9Mx8AGsYbBAtElOUUKlfsFbt43RvaTNfa98u5gNWkqkkqDJJXhs7rBES7EPwd88c3w1u9Mxs4q4RAoxLu5rSHeIDncBijQbjyElqUH+KCWtzQ7Pqz7RUlB2fhmp5HBAv05J0tScDsRdBX5NMK7SIc6cVH+RIJZPSJCE0MMBVzeOFOCjMoaoWDT0oZP6A8puq+RtBFmaOUIbakoE/h5D549LyXqcz+jhFFhNbi4IaW
-X-OriginatorOrg: wdc.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f346c47b-08f4-4067-8ab8-08df6278ec5d
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR04MB10065.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 25 Dec 2026 11:19:21.2001
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: b61c8803-16f3-4c35-9b17-6f65f441df86
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: mavaUkYEq2TkMb3K8sPT7wjZ3Uz9gcgycEwgqyBoN6TpSFpaoW/zBkgEf2TiQlfv7lfFyAwre9A+aVoq/YWGUW6Cd0O9Cig9349/hT138ac=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR04MB9802
+Content-Transfer-Encoding: 8bit
 
-On Nov 17, 2026 / 20:11, Shin'ichiro Kawasaki wrote:
-> On Nov 16, 2026 / 08:59, Surabhi Gogte (she/her) wrote:
-> [...]
-> > Hi Shin'ichiro, I ran bltkests with ktls 1.5.0. It contains the tlshd
-> > commit 3a6658e
-> > ("tlshd: Link the NFS keyrings per handshake instead of at startup")
-> > which fixes the keyring race during the handshake. Both tests 62 and
-> > 63 pass with it.
-> > Can you retest with that version to see if the issue persists? Can you
-> > also share the kernel logs of the failure.
-> > 
-> > Ref: https://lore.kernel.org/linux-nvme/CAMof9cU5s0ck20fcSAYSvK-xpcP5_Hv2BmN20Bh3btpLum7THg@mail.gmail.com/
-> 
-> Hi Surabhi, thanks for the response. Ah, the nvme/062 and 063 failures were
-> already reported, so I should have tried ktls-utils 1.5.0.
-> 
-> I uninstalled the Fedora ktls-utils package 1.4.0, and compiled ktls-utils 1.5.0
-> from source code [a]. With this, I tsill observe the failures [b]. I also share
-> dmesg for your reference [c].
+A user who is root in a container and also has an ordinary account on the
+host can become root on the host through a setuid file, and can read some
+files that only the host's root may read, by taking a btrfs snapshot
+between two mounts with different idmappings.
 
-Surabhi, please ignore my report above. I once reported that the test case
-nvme/062 and 063 failed for tcp transport even with ktls-utils v1.5.0, but it
-was a false-alert. Today, I tried to recreate the failure and rebuilt ktls-
-utils v1.5.0, And observed the test cases pass. Sorry for the noise.
+This needs a container in a user namespace whose root is an idmapped
+btrfs mount, and a host directory on the same filesystem that is shared
+with the container, writable and without an idmapping. To read a file,
+the user must also be able to open the top directory of its subvolume on
+the host, and passes that file descriptor to the container.
 
-  When I observed the failures, I specified the configure option
-  "--prefix=/usr/local" for ktls-utils build. Today, I did not specify the
-  option. I'm guessing it might caused tlshd service trouble.
+The container's root has capabilities only in its own user namespace, and
+could not open the file through the same descriptor. On the host, the
+same user could neither read the file nor take a snapshot of the
+subvolume it is in. An ordinary copy of the setuid file in the shared
+directory belonged to an unprivileged uid on the host.
+
+I tested this as a user of the "incus" group with Incus 7.8 on a host
+with a btrfs root. The user shared a directory from their own home, which
+Incus allows by default. Members of this group get a confined project,
+and the Incus documentation says that confined projects prevent users
+from gaining root access.
+
+BTRFS_IOC_SNAP_CREATE and its V2 take the source subvolume as a file
+descriptor, which can come from another mount of the same filesystem.
+The check of its owner uses the idmapping of the destination mount, so it
+can accept a subvolume that the caller does not own. Using the source's
+idmapping there would not be enough: the check only covers the top
+directory, and all files in the snapshot keep their on-disk owners. On a
+mount with a different idmapping, the same files belong to somebody else.
+A setuid file that the container's root creates on its idmapped root is
+owned by uid 0 on disk, so in a snapshot on a normal mount it is setuid
+root.
+
+Refuse the snapshot with -EXDEV if the idmappings differ. Still allow it
+with CAP_SYS_ADMIN in the initial user namespace, for container managers.
+Other users can no longer snapshot a subvolume into a mount with a
+different idmapping, even if they own it there.
+
+I led this work and used an AI coding assistant as a tool for research,
+code, tests and text.
+
+Fixes: 4d4340c912cc ("btrfs: allow idmapped SNAP_CREATE/SUBVOL_CREATE ioctls")
+Cc: stable@vger.kernel.org # 5.15+
+Signed-off-by: GeunSoo Son <soovwv@gmail.com>
+---
+Tested in virtual machines, each result in at least two runs or two
+containers, xfstests once.
+
+Without the patch, becoming root on the host and reading a root-only file
+both worked on:
+ - Arch Linux cloud image, which comes with a btrfs root, updated to
+   7.3.10, Incus 7.8 with its default settings
+ - Debian 13 copied to a btrfs root, 6.12.122, Incus 7.8 from the Zabbly
+   packages with its default settings
+ - the same Debian setup, LXD 6.10.3 (snap), user of the group set in
+   daemon.user.group
+ - Fedora 45, 7.2.11, SELinux enforcing, Incus 6.23
+ - mainline at a79543c10b20, Incus 7.8 and systemd-nspawn
+ - 6.12.123, systemd-nspawn
+On Arch and Fedora I first gave root a uid and gid range for containers.
+5.15 as the first affected version comes from reading the source.
+
+With the patch, snapshot creation fails with -EXDEV in both cases on the
+same mainline commit.
+Snapshots within one mount, by the host's root from an idmapped to a normal
+mount and between normal mounts, and between two mounts with equal
+idmappings still work. So do copy, snapshot and restore as the Incus admin.
+The systemd-nspawn tests with the patch also ran on a kernel with KASAN and
+lockdep, which reported nothing.
+
+The idmapped and snapshot groups of xfstests give the same results with and
+without the patch: 39 pass, 6 are skipped, and btrfs/284 and btrfs/339 fail
+in both. I ran them on 204d9a62039b, which has the same fs/btrfs.
+
+mnt_idmap_equal() is new in 2eaf29389c66 ("ovl: compare lower idmaps by
+their mappings"). btrfs for-next at 754436863abe does not have it yet, so
+this patch is based on mainline. 6.12.123 does not have it either, so I
+tested this change there with a copy of the helper, adjusted to build on
+6.12.
+
+A reproducer is available and can be sent privately to the maintainers.
+
+ fs/btrfs/ioctl.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/fs/btrfs/ioctl.c b/fs/btrfs/ioctl.c
+index 28fab57..e790635 100644
+--- a/fs/btrfs/ioctl.c
++++ b/fs/btrfs/ioctl.c
+@@ -1235,6 +1235,13 @@ static noinline int __btrfs_ioctl_snap_create(struct file *file,
+ 			btrfs_info(BTRFS_I(file_inode(file))->root->fs_info,
+ 				   "Snapshot src from another FS");
+ 			ret = -EXDEV;
++		} else if (!mnt_idmap_equal(file_mnt_idmap(fd_file(src)), idmap) &&
++			   !capable(CAP_SYS_ADMIN)) {
++			/*
++			 * The files in a snapshot keep their on-disk owners,
++			 * which are different users under a different idmapping.
++			 */
++			ret = -EXDEV;
+ 		} else if (!inode_owner_or_capable(idmap, src_inode)) {
+ 			/*
+ 			 * Subvolume creation is not restricted, but snapshots
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
