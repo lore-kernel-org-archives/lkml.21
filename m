@@ -1,65 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.189.79.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=134.76.10.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798191551;
-	b=3TuERoCD06RU87LnAENuBPUZ1HetHdX0gzYKysyQJPclep27MdCvuoKhxNSspmT8itkU
-	 XDOtCPtR5BXQtK0S0askUiQ56ASa9L91BdxMG6R9etrKR+pK/95/0EsmaLGRQUB91gZre
-	 lHJSY+9n8PKwFZ+jGjWmKpzqJatGrHRCW17o3RGpytMTlysqCrd7+5jFAGehXZVtojyer
-	 S8tQyQg/C+xlCaHi/tZYUepVc4pVJSe691QgxiLLO7Bbzgl+ozW3fz8C3wr3jRBmMYiBN
-	 XhH4F6QetQ5Wc+gCXhSOeCyKTLh3iOQiO+njoGvRYFQ7llCmq88mQOhCA6IE3TT+wTQ==
+	t=1798191715;
+	b=s9SSgHgqLflsrYF3+8nnPV0TJsTWPZdtp11tAN0KNd7cR6pmTEhrr7DHykIPqmWQd8cO
+	 DhQ4ubxlDfWRiANt6a50yh1EzBa2qrFwI04jCZBISHqok9S9XlmOHWYLxFXltma3WSMC9
+	 km3M+beb2N5rwNVL8k8PFue/iVoyWsvgRmOroeMWqEFKdLW51vOpJNL+JYA2TgY0unHLK
+	 LUbLQOt7ls4al8Bu7wbb1+p6mJNbpEpdJMTAO32TyyaTkF2V1xGYRlys3AlD2KSSo9XPT
+	 YL5oPUy10mH+GA5xIqNRK3Isy8xYzHe94oCJP8WrrAUKu8iyd/vW9XsSa8jLvz53U9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798191551;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=dKR3xy0scFr5zAMbqh3CDZagyvml7kvx5rrw6uEy0b8=;
-	b=Cka+KR5btLMMZEFwZauv344Z0NyWL3zxvCOVOGSKkjJBV/lcAH+hzOpM2bjlDuDTXdtW
-	 HHlkf8HkrTgNskPyQYiiOBvze6TuNKKSB9YSGdjMN9wWOLLF9947SDMUBIcJdcw5rsFyL
-	 LvOOh3yr2GQkqqLzdcKRQdBB1dVg9Q34m7yOU9M9zXxjKIGZBTHlhoqfM0+2Pu8EMHnir
-	 fHrteTCl2RICf7+ODEguvCHBzjZP2Myp/+XhX8oHewufIMHRs4TkUA3TBuUYzZne7lHVV
-	 9r4YBu4KEgGl7oBtrgrDbERuRiXHLGJEK2HBCmrlJ1k2XcJ3yjY23bo2nUa5yxJmvaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798191715;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-Virus-Scanned:X-Spam-Level;
+	bh=Tk0kvIpTmVOpXi/9npQ6pXji9OTjoHnb14187px39Iw=;
+	b=Ebbf8v6R3CTT/y8/aSt1a2Qtpb77yglm+W6AlVi7PUmSqwj+smhQ1mZ1/phpE+iJR8p2
+	 8+gYuPtWNT8dsbRemYu1WHQcM4kYLnicxfIugfvhNLz9jKi4RcVaPdSSfUqoWSEc8QfFP
+	 4aHMwo7X8nedkPIxwE3981D56k+s/94H0AB9cESPX2RNsmsf5lRYrrB6kFWrz9pecCR3c
+	 6fOZxI7SDtcfYinLo6l2VeUyBcXVJiaZOuVuXJnf0COSQdDPdP3cHlEYKI9SX9dbz6KJ8
+	 bbF9hiXb0bFncA4/XHi6hxKQK30o7FSxcHYA7Te0xj3lyctnsPWHeb/n1OvtRfz7ZVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=eswincomputing.com;
-	spf=pass smtp.mailfrom=eswincomputing.com;
-	dkim=pass header.d=eswincomputing.com header.i=@eswincomputing.com header.a=rsa-sha256 header.s=dkim header.b=blAtZH+T;
-	arc=none smtp.remote-ip=206.189.79.184
-Received: from zg8tmja2lje4os43os4xodqa.icoremail.net (zg8tmja2lje4os43os4xodqa.icoremail.net [206.189.79.184])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6B700606A31A;
-	Fri, 25 Dec 2026 09:39:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B700606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=eswincomputing.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eswincomputing.com
+	dmarc=pass header.from=cispa.de;
+	spf=pass smtp.mailfrom=cispa.de;
+	dkim=pass header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=JB6q4Fw2;
+	arc=none smtp.remote-ip=134.76.10.21
+Received: from mx-2023-1.gwdg.de (mx-2023-1.gwdg.de [134.76.10.21])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C925D606A31F;
+	Fri, 25 Dec 2026 09:41:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C925D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cispa.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cispa.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=eswincomputing.com header.i=@eswincomputing.com header.a=rsa-sha256 header.s=dkim header.b=blAtZH+T
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=eswincomputing.com; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=dKR3xy0scFr5zAMbqh3CDZagyvml7kvx5r
-	rw6uEy0b8=; b=blAtZH+TfJyMoWPvXF37tzka7e++iCcHbQ3U+nuB6UCzwQCiTW
-	Gzl+8trjTeOmeNQMU+qZ/8oTaWEBolo+zSUqfXJTyn1WezFz00UvNKDqXWhKNIWa
-	RN9ZLI4j78hs3rqIjkUpjhu4rEerngCZUQwfYlAO4RUh8e8/21vdbUr4I=
-Received: from E0005152LT.eswin.cn (unknown [10.12.112.113])
-	by app1 (Coremail) with SMTP id TAJkCgC3mOKzOS5rhSQGAA--.16620S2;
-	Fri, 25 Dec 2026 17:39:00 +0800 (CST)
-From: dongxuyang@eswincomputing.com
-To: "Daniel Lezcano" <daniel.lezcano@kernel.org>,
-	"Thomas Gleixner" <tglx@kernel.org>,
-	"Rob Herring" <robh@kernel.org>,
-	"Krzysztof Kozlowski" <krzk+dt@kernel.org>,
-	"Conor Dooley" <conor+dt@kernel.org>,
-	"Philipp Zabel" <p.zabel@pengutronix.de>,
-	linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org
-Cc: ningyu@eswincomputing.com,
-	linmin@eswincomputing.com,
-	pinkesh.vaghela@einfochips.com,
-	dongxuyang@eswincomputing.com
-Subject: [PATCH v1 2/2] clocksource/drivers/dw_apb_timer_of: Use reset array API for all resets
-Date: Fri, 25 Dec 2026 17:38:55 +0800
-Message-ID: <20261225093855.229-1-dongxuyang@eswincomputing.com>
-X-Mailer: git-send-email 2.55.0.windows.4
-In-Reply-To: <20261225093808.192-1-dongxuyang@eswincomputing.com>
-References: <20261225093808.192-1-dongxuyang@eswincomputing.com>
+	dkim=pass (2048-bit key) header.d=cispa.de header.i=@cispa.de header.a=rsa-sha256 header.s=2023-rsa header.b=JB6q4Fw2
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=cispa.de;
+	s=2023-rsa; h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:
+	In-Reply-To:Message-ID:Date:Subject:CC:To:From:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+	List-Post:List-Owner:List-Archive;
+	bh=Tk0kvIpTmVOpXi/9npQ6pXji9OTjoHnb14187px39Iw=; b=JB6q4Fw26DSOIUlGWNBaznhps0
+	+XUvilSotqor2F8X6cPGmisXD5ku2ifg/stq+Cm/MwaSfORqtBnkY8AyOipop7bU2QhtA+CS2oFAA
+	X0xYjPKwP9N84Neh5TrQywQCOfe743/dKz3Jh9r6MIfcR1R3QY9522LU5Eh2a9twz40EQwQoZ5q4B
+	Xpa6gwfd6c/nfACIYl7YGtqySvIlCS2LqIM8DQj/D9aBr/TqUWDzZNMyVGgVS5tpqAf0QXCaMwB8d
+	QPq0rqZ/JAYTCyp2V+yk+urx1bKTfzFqQWGvitt5wOm2s7Xzk505O2XBAga2nm0amQYXJkjvVvdY5
+	GteKVxSw==;
+Received: from mailer.gwdg.de ([134.76.10.26]:55340)
+	by mailer.gwdg.de with esmtp (GWDG Mailer)
+	(envelope-from <amirmohammad.eftekhar@cispa.de>)
+	id 1xh1ny-009apB-2q;
+	Fri, 25 Dec 2026 10:41:42 +0100
+Received: from mbx19-gwd-01.um.gwdg.de ([10.108.142.50] helo=email.gwdg.de)
+	by mailer.gwdg.de with esmtps (TLS1.2:ECDHE-RSA-AES256-GCM-SHA384:256:secp384r1)
+	(GWDG Mailer)
+	(envelope-from <amirmohammad.eftekhar@cispa.de>)
+	id 1xh1ny-00000000LWV-3XmG;
+	Fri, 25 Dec 2026 10:41:42 +0100
+Received: from localhost (10.250.9.200) by mbx19-gwd-01.um.gwdg.de
+ (10.108.142.50) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Fri, 25 Dec
+ 2026 10:41:36 +0100
+From: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
+To: <seanjc@google.com>, <pbonzini@redhat.com>
+CC: <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-kselftest@vger.kernel.org>, <shuah@kernel.org>, <tglx@kernel.org>,
+	<mingo@redhat.com>, <bp@alien8.de>, <dave.hansen@linux.intel.com>,
+	<x86@kernel.org>, <hpa@zytor.com>, <amirmohammad.eftekhar@cispa.de>,
+	<amirmohammadeftekhar@gmail.com>
+Subject: [PATCH 1/3] KVM: nVMX: Don't lose a pending MTF VM-Exit if VM-Enter is canceled
+Date: Fri, 25 Dec 2026 10:41:21 +0100
+Message-ID: <20261225094123.4018057-2-amirmohammad.eftekhar@cispa.de>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261225094123.4018057-1-amirmohammad.eftekhar@cispa.de>
+References: <20261225094123.4018057-1-amirmohammad.eftekhar@cispa.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,69 +84,49 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:TAJkCgC3mOKzOS5rhSQGAA--.16620S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7Ww4fuw4xGFWrAFyDWFy5XFb_yoW8uF1kpF
-	4fGry3Jryv9F4F9wsYyFyUuryfuF4rtFWDGr4Skw4kA3y3JFy8JFW2kry5AFW7ArW0vrya
-	vF4S9w4rua4UAFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBv14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4U
-	JVWxJr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gc
-	CE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E
-	2Ix0cI8IcVAFwI0_Jrv_JF1lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJV
-	W8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I648v4I1lFIxGxcIEc7CjxVA2
-	Y2ka0xkIwI1lw4CEc2x0rVAKj4xxMxkF7I0En4kS14v26r1q6r43MxkIecxEwVCm-wCF04
-	k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18
-	MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr4
-	1lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1l
-	IxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4
-	A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x0JUHCJQUUUUU=
-X-CM-SenderInfo: pgrqw5xx1d0w46hv4xpqfrz1xxwl0woofrz/
+Content-Type: text/plain
+X-ClientProxiedBy: mbx19-fmz-01.um.gwdg.de (10.108.142.52) To
+ mbx19-gwd-01.um.gwdg.de (10.108.142.50)
+X-Virus-Scanned: (clean) by clamav
+X-Spam-Level: -
 
-From: Xuyang Dong <dongxuyang@eswincomputing.com>
+If VM-Enter to L2 is canceled, e.g. because of a signal, and L1 has
+injected a pending MTF VM-Exit, have KVM synthesize the VM-Exit.  When it
+cancels the VM-Enter, KVM puts the event in vmcs02 back into its own
+queues, but ignores "other events", i.e. MTF.  L2 then keeps running as if
+L1 hadn't injected anything.  An L1 that uses the feature to regain control
+after an instruction or an event may not get it back any time soon.
 
-timer_get_base_and_rate() only fetched a single, index-0 reset control
-via of_reset_control_get(np, NULL), which does not consult reset-names
-and always resolves to the first entry. With the binding now allowing a
-second entry (APB interface reset), a device tree that lists both lines
-would leave the second entry permanently unasserted, since the driver
-never touches it.
+Hand the event over to nested.mtf_pending, which exists for MTFs due to
+emulated instructions.  vmx_check_nested_events() does the VM-Exit once the
+nested VM-Enter has completed, and the flag is part of the nested state,
+i.e. survives live migration.
 
-Replace it with of_reset_control_array_get_optional_exclusive() to
-fetch and trigger all reset lines listed in the device tree at once,
-ensuring every line is properly asserted and deasserted rather than
-only the first. The exclusive references are intentionally retained
-for the lifetime of the timer -- the hardware continues to operate
-after initialization, and holding the references keeps the resets
-deasserted, preventing other devices on the bus from re-asserting
-them while the timer is running.
-
-Signed-off-by: Xuyang Dong <dongxuyang@eswincomputing.com>
+Fixes: fe3ef05c7572 ("KVM: nVMX: Prepare vmcs02 from vmcs01 and vmcs12")
 ---
- drivers/clocksource/dw_apb_timer_of.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ arch/x86/kvm/vmx/vmx.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/clocksource/dw_apb_timer_of.c b/drivers/clocksource/dw_apb_timer_of.c
-index 3245eb0c602d2..3788b46e49ed3 100644
---- a/drivers/clocksource/dw_apb_timer_of.c
-+++ b/drivers/clocksource/dw_apb_timer_of.c
-@@ -29,9 +29,14 @@ static int __init timer_get_base_and_rate(struct device_node *np,
- 
- 	/*
- 	 * Reset the timer if the reset control is available, wiping
--	 * out the state the firmware may have left it
-+	 * out the state the firmware may have left it.
-+	 * Use the array variant to fetch and trigger all reset lines
-+	 * (e.g., timer and APB interface resets) together, without
-+	 * ordering requirements.
-+	 * The exclusive references are intentionally held to keep the
-+	 * resets deasserted while the timer is running.
- 	 */
--	rstc = of_reset_control_get(np, NULL);
-+	rstc = of_reset_control_array_get_optional_exclusive(np);
- 	if (!IS_ERR(rstc)) {
- 		reset_control_assert(rstc);
- 		reset_control_deassert(rstc);
+diff --git a/arch/x86/kvm/vmx/vmx.c b/arch/x86/kvm/vmx/vmx.c
+index 47608d6f015a0..bfd293fb0ca9e 100644
+--- a/arch/x86/kvm/vmx/vmx.c
++++ b/arch/x86/kvm/vmx/vmx.c
+@@ -7208,6 +7208,15 @@ static void __vmx_complete_interrupts(struct kvm_vcpu *vcpu,
+ 	case INTR_TYPE_EXT_INTR:
+ 		kvm_queue_interrupt(vcpu, vector, type == INTR_TYPE_SOFT_INTR);
+ 		break;
++	case INTR_TYPE_OTHER_EVENT:
++		/*
++		 * The only "other" event is a pending MTF VM-Exit, which only
++		 * L1 injects, and which is seen here only if VM-Enter to L2 is
++		 * canceled, as it's never reported as vectoring info.
++		 */
++		if (!WARN_ON_ONCE(!is_guest_mode(vcpu)))
++			to_vmx(vcpu)->nested.mtf_pending = true;
++		break;
+ 	default:
+ 		break;
+ 	}
 -- 
 2.34.1
 
