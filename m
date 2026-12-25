@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798240611;
-	b=xNOxVUYIBdcexrv5HSrqu+3Fr6TJtC1I30wIbGVoFq/TMSwmTBywqK9ha+18uVgJWWXd
-	 rkNMYVi8ho4JA6txeeExIHqlcxi0BUvV4eWuhW3z0BwBcltRnEHa4ZA+EQxVNxVPr0izz
-	 gePiWOqSHHkiCH3HK7smCg5XEd1Yam42uU8z7DWsDZCLzcAFPHdPQ0hEqZPadErJhkuwy
-	 O2gpR13VfiMhjW+E01DyurMXG1R7hKE4oWbLS3UG7K8ZFITHeV/L4jIHzJteD0EXFoekn
-	 eIj3Jy/FTWUEzxAvaSY1DvUE7qUQ26y8NPgaThKBYtkinD9PzJZGNCA9wSMLA3oxcgQ==
+	b=rTQFduUq7BNN5HRwga4JbEGWYD2zGMJ85xySedBSsD6/WWa/32aJzzkyoVWrZ5NzxpY4
+	 yWdqHqK3v+llFO2iWFJRZGLMTlJbSif33xwzUIrtSVNzr43tJobk9rD2SwTdGf3Gp9xoV
+	 yOa7k/5k7iBnswTtMqTx3fntiOQVlD/7JPWqAvGwguwP9p37wFwpCpLhaTXgSBDizASx8
+	 bTueiK+Ie4W5lRDGA8rCfKHEUlTKxOcp0BF/qTGCDfnQ+KkY0J6cDBybhAZ0brEsP9RQz
+	 E1e1PqNF8eLa6aMdAiqR6ESQSk/xJzF2gVUQi/tL7Iweo3OKBAx4dPSgfPF0gf4eTcw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798240611;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=hbtMl077DYeR+EhlxLIHY6K9Yr0kGKzG4/2+IzXU5yc=;
-	b=f6Dsf1vHzqm/1uL39HrdnPtPXi/sJd1CT5dcxVbUL3QzzQGso0Mp48yWBvssYpYeBRaW
-	 wdeRgDZUYGUAHKrTJyX2ZdKb+qqzg3TVnjBTQZmA5iL8AFw+fijBwmlGMhF8ciatEDbQk
-	 1m/3yN8L0OAxq+B/gFPP3ZvdAa4w/bIEVSwHfONLEQcHcIaPZB+cCpFaHPNh9ntHG69SG
-	 09HE1wgq+FyjfH+MBgC4Zc9eUt03NBhFNrhsRLeVXlY90GonjcSrBu5SoJca8UWZPEw9+
-	 l0xikQCm8/pjXa/9Cm8gAfQMnZZ4/x9zjHOJ0fuIZ4avezGjv5BpVgLVLTvS0PSUF0g==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=02dn6iFdzsO1n+OJgl4wN/5WihWZXIwPNyeW+jj2+4U=;
+	b=0P3LyDVuoqEyB822UORK0fg4l7a7avlulYu+6QE5k0HwHLbbUPfuORyB35AVPta9z0at
+	 FZHZHPXopJ076nzXPWWfXftKEYq4wDfLGiwkm3YeyhE0++v1xhTChXeoW0hVRzRYkKWan
+	 QDkUvVcHTLRmm1pZQR5tkv9gvpxMHHtHFwmGTDVzjoDeZJLMEZNhZxSWOjcm5BrWlDDk1
+	 O/oPY6WcHEdGusdFb3mG/eJ2QHIDJbbcnR11cFcmSDHvdnsmjEwWX3vKKx+4vMLxpiKrp
+	 gvhi9s1uQIrpQfzMuLaZqbNQgDJ0Ij5vUojtWKcWHLrmg1Gk0I8XuBOd20k/Z3k6Gog==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MdypHIXC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lm7eZ6NM;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34B93606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 23:16:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C5B5606A321
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 23:16:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MdypHIXC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lm7eZ6NM
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798240610;
-	b=KXHmBSvn5bm9fXL/p/otpazFaBBSZ9Mq95vfX7H7NRkH1nNd/PdxEEQYgrZe9Bqay+Db
-	 eqGJ2YPTRjekdQo2Amv5IO5e/SkbbAgPg3HCuTNd53p7wdYOaUAt8eefaXz+beZlZoPgC
-	 wJTbU9/2cPlmC8DYNin/yn7dMwDj+7JjhBHaXUvxISHWA6C1dOp4b5dKvuaTv+93EMowg
-	 W83JPVtShczi3172boxNVdWl0zt31AjuatAwD5V3OsCCghtRMpR/I5c3GCuewYsBjqyC4
-	 AeF2E/LCLnUfgtnn9Qp5rHMrRAO7wLVW/zgV7ZOyNSljKPKBe9uFtyK+V21eXS88WYw==
+	t=1798240611;
+	b=uilkYLUMjNLqIeualHd+oeJy4S0n+njEc8+5j5FkdNTaI1pBu6DIZBREEHS+DwkZKCA1
+	 yiSdJwFBTirZl+ihZpkLwJEKeFeGx3740CDSjaP+RSHUYeycXSgfL58blotyAGDbtYdy6
+	 TchCW6hNjhHiDZEJv18IPvPYj6ovsnVv34+XAk8JX5XEFnft828R1NqGMXeB9YktaamFB
+	 P10BL0hUQyPnPZQO3NM6wElZ8C+0+ElFzDbteL427EkH6+FdGf/qpDw2jME0jOg5FhoKy
+	 J+SdZd0+uSmeNOt8+9s5QLgNhwfaBnI8SjQPiFoAtUbkNKZxs5F1myef4I907D6wjZA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798240610;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=hbtMl077DYeR+EhlxLIHY6K9Yr0kGKzG4/2+IzXU5yc=;
-	b=vzB2dybKKkCVm8PCkd7t7rxQtC0Omx2s6w9YckquWB0CvXKhUxmxtqdHHkqbxtqo2tRp
-	 9p8qrKcndCFW9MDbkg0xONUshKdCezryZhnRubfOKY79EHz0fjKFEtXYlqewDbiEUWXZl
-	 C4h3lGo1fJbTPkwucaNBQDwwHpB6T+LgWYSORSUS6N+WW3Hx7Kdto6CdVhnVPfJbYlKB4
-	 k+YCf4KWn5fb0+FD4/01+4oHZZvTATiVj8cAkYpWxwQodmnrKRwxuSKDeiabEa6slts6d
-	 dA/5IyAfYudwT3LAYpBHcF64qXO8xX8oXdO5vxnWuLTfhRyR50et93haiBqfuT1JlGA==
+	c=relaxed/relaxed; t=1798240611;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=02dn6iFdzsO1n+OJgl4wN/5WihWZXIwPNyeW+jj2+4U=;
+	b=k+iDjmdJC+l9dfF3J5yZOSIaB2w0olzwutSiuKxHJoqCgiE65pfGjpjj6wGkH/arlOcB
+	 xxtF8/zaYntVUjG8Dg/GaVQfbu+cAyLolfc5yY9Za/+UWFu9He1jeB9LKoJCbWW/iY8/V
+	 a6Ees7JsCJAtxGTRrq3FSZutDbtq9TbC3GcO1TK73Y4YjLSOYyvkZp4up8AnBy+FFBD6t
+	 wIEIqi/zyMEJPVwT/Ltl+WLyYaly95R5EfHFumYRClES2NGaoXZD+au7dMK+uWfFCwje8
+	 KyUCVRthspodzGR2SpItMMwUYGlQk9p5HeDTzbwZke4g05b2hHgWT0qqO/lMpQpyfxA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 413671F000DA;
+	by smtp.kernel.org (Postfix) with ESMTPS id 876C11F000D9;
 	Fri, 25 Dec 2026 23:16:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798240610;
-	bh=hbtMl077DYeR+EhlxLIHY6K9Yr0kGKzG4/2+IzXU5yc=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=MdypHIXCN86/22muHUZM+53aqYlB39nHsMrit1jThIF+o6DbJDhCb9xw9pow//0vO
-	 RbX02beR619AFMDWIFydEZ4AEn1KmP7yJZYJSllsWdQJCoCT+CVCOISJ+Kh+lSwgVM
-	 INhETdcMGzBh418aIyI+pwV3K4KQPdxh3sQD9bf9JtBhcS0V5ScI7lAwaQpZKQLENF
-	 JTHU/jqQ5tcoQVISFwVDVqvGC+8BgH1mdTnW5Nx8jaOtncosrSpx7YtviFeEAFJVUM
-	 Pq9YsnIIz+J6uwzwBf06Sk/ZfNCve9Ld3rEK/GySimPd9FjjvwByiqZjqn7sjin3gY
-	 DiOl+oZjq5h7A==
+	s=k20260515; t=1798240611;
+	bh=02dn6iFdzsO1n+OJgl4wN/5WihWZXIwPNyeW+jj2+4U=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Lm7eZ6NMDMWcTY2GfBxvvK8F0buIrNJpm0PMWNGND/B+C7cEkVd9WlBYP2vFdyfJS
+	 ZFq5yb2NcC94R4OKCND4TFk5G4mYHFJ+mEWqt1+IhnkaeBIJxPcgH78fgj7i67Uyr6
+	 QgALwBxHgC8M3xkh9jLppkzIn8E3wgt+Tfm+KJUVEvR3tbrsF5Ev5jR2c7qaFHanR1
+	 Wl8Rkng7i7peaS4kU4MpDWOvSNOrSa9EqYohw04il56FDqVnAMnMXFuglG1itXFkVj
+	 RXfSDtlB4kCqVKjGOLe9/j6CsyKw56+lMvKCgmoJnpz+jpGnKQLERtVKGfQy6fKQax
+	 pJ6ILIWqT6SoA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C1CB957A9F;
-	Fri, 25 Dec 2026 23:16:49 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 14B5D57A58;
+	Fri, 25 Dec 2026 23:16:50 +0000 (UTC)
 From: Sidharth Saha via B4 Relay <devnull+ssaha2000.gmail.com@kernel.org>
-Subject: [PATCH v3 0/3] drm/vkms: Add KUnit tests for packed RGB format
+Date: Fri, 25 Dec 2026 16:16:30 -0700
+Subject: [PATCH v3 1/3] drm/vkms: Add KUnit tests for packed RGB writeback
  conversions
-Date: Fri, 25 Dec 2026 16:16:29 -0700
-Message-Id: <20261225-rgb565-test-v3-0-9415d61c3173@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,12 +84,9 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NQQ6CMBQFr0K6tob+QqWuvIdxUcovNBHQtjYaw
- t0tuEATl/OSmTcRj86iJ8dsIg6j9XYcEvBdRnSnhhapbRITyEEwxgR1bV2Kkgb0gfKmMlJzLWu
- OJBk3h8Y+19r58mGH90eKhm3srA+je62PkS3r/3hkNKdwMIXUTCkhi1PbK3vd67EnSyfC5gKwX
- xeSa0QFAkvQwlTf7jzPb0A2Pp/3AAAA
-X-Change-ID: 20261116-rgb565-test-3d8f9c3c9b3e
+Message-Id: <20261225-rgb565-test-v3-1-9415d61c3173@gmail.com>
+References: <20261225-rgb565-test-v3-0-9415d61c3173@gmail.com>
+In-Reply-To: <20261225-rgb565-test-v3-0-9415d61c3173@gmail.com>
 To: Louis Chauvet <louis.chauvet@bootlin.com>, 
  Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
  Melissa Wen <melissa.srw@gmail.com>, Oarora Etimis <oaroraetimis@gmail.com>, 
@@ -100,75 +96,212 @@ To: Louis Chauvet <louis.chauvet@bootlin.com>,
 Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
  Sidharth Saha <ssaha2000@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798240609; l=2742;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798240609; l=9004;
  i=ssaha2000@gmail.com; s=20261116; h=from:subject:message-id;
- bh=DZyPl0QmUm/rl3/x6I6nWQKw21yoowGBX3qvMtoV2lY=;
- b=+4evcwjzQRp8NykWyfLmIkdsNXm7W8xzp8oduZK6oQ2dRrz6l/NGMyuVQuwWWVtWuESyhHf3X
- q9afJFJvm3zDyGuVZDLlBTT3h96S9yazSTAqrVOm6hz0sPcgm4GyraP
+ bh=yqXDlLP4GUtuIjsaJjJS1hCtASXB02MeQZsqWZnm/y0=;
+ b=8NCuEjg9w2xeiy6C+xUWsZ+4aEhdh7ixc3RBJH204dR7CdzALNp7b/ogOOIRcVl2S0AJWE614
+ 8kPDFxJM3hCDnjFI7/hZtA9rLCOhDrxd/OV8CgfDXvmVZU3BxhXDy7L
 X-Developer-Key: i=ssaha2000@gmail.com; a=ed25519;
  pk=wMWW9xOklVZkO7Yh4yIXvhVVRs/3ROsqgjTt8XBGybI=
 X-Endpoint-Received: by B4 Relay for ssaha2000@gmail.com/20261116 with
  auth_id=1541
 X-Original-From: Sidharth Saha <ssaha2000@gmail.com>
 Reply-To: ssaha2000@gmail.com
+Content-Transfer-Encoding: 7bit
 
-This series adds KUnit tests for the packed RGB pixel format conversions
-touched by Matheus's series "drm/vkms: support more formats and fix
-RGB565 regression", now in drm-misc-next as 13d8b253a899..9d3951739d71.
+From: Sidharth Saha <ssaha2000@gmail.com>
 
-The RGB565 writeback rounding restored by 13d8b253a899 ("drm/vkms: make
-argb_u16_to_RGB565 round resulting values") was lost once before in a
-refactor. These tests are meant to keep it, and the new RGB332, BGR233
-and BGR565 conversions, from regressing.
+Add a table-driven test for the RGB565, BGR565, RGB332 and BGR233
+writeback conversions. Each row names the converter, its input and the
+expected packed value, so a new format only needs new rows.
 
-There is one table-driven test per converter signature: packed write,
-u8 read and __le16 read. Each row names its converter, so a new format
-only needs new rows. Expected values are computed by hand. All cases
-pass on drm-misc-next, and the suite builds and passes after each patch.
+The RGB565 rounding fixed in commit ab87f558dcfb ("drm/vkms: Fix RGB565
+pixel conversion") was lost once in a refactor and restored by
+commit 13d8b253a899 ("drm/vkms: make argb_u16_to_RGB565 round
+resulting values"). The below-step and above-step rows guard it.
 
-An AI assistant (Claude Code) helped prepare v3: converting the v2 test
-values into the new tables, splitting and rebasing the series, fixing
-whitespace, and drafting the commit messages and this cover letter. I
-wrote the test structures and functions.
+Make the four converters visible to KUnit.
 
 Signed-off-by: Sidharth Saha <ssaha2000@gmail.com>
 ---
-Changes in v3:
-- Restructure the tests as suggested by Oarora: one table-driven test
-  per converter signature, with the converter in each row and the
-  format in the case name (e.g. "RGB565/red-only").
-- Use KUNIT_ARRAY_PARAM_DESC() instead of per-table description
-  functions.
-- Fold the five patches into three, one per signature.
-- Rebase onto current drm-misc-next.
-- Link to v2: https://patch.msgid.link/20261221-rgb565-test-v2-0-f6826e52c6f8@gmail.com
+ drivers/gpu/drm/vkms/tests/vkms_format_test.c | 89 +++++++++++++++++++++++++++
+ drivers/gpu/drm/vkms/vkms_formats.c           | 12 ++--
+ drivers/gpu/drm/vkms/vkms_formats.h           |  4 ++
+ 3 files changed, 101 insertions(+), 4 deletions(-)
 
-Changes in v2:
-- Rebase onto drm-misc-next now that Matheus's series is merged, and
-  drop the dependency on it.
-- Fix the Signed-off-by address, which was a GitHub noreply address.
-- Patch 1: keep the {} terminator in vkms_format_test_cases[], so
-  patches 1-4 no longer read past the end of the array (Sashiko).
-- Patch 3: drop the duplicate argb_u16_to_RGB565() and
-  argb_u16_to_BGR565() prototypes in vkms_formats.h (Sashiko).
-- Link to v1: https://patch.msgid.link/20261116-rgb565-test-v1-0-27f49c1aa694@gmail.com
+diff --git a/drivers/gpu/drm/vkms/tests/vkms_format_test.c b/drivers/gpu/drm/vkms/tests/vkms_format_test.c
+index bbb1ad18c99f..0cbd524711c2 100644
+--- a/drivers/gpu/drm/vkms/tests/vkms_format_test.c
++++ b/drivers/gpu/drm/vkms/tests/vkms_format_test.c
+@@ -265,8 +265,97 @@ KUNIT_ARRAY_PARAM(yuv_u16_to_argb_u16, yuv_u16_to_argb_u16_cases,
+ 		  vkms_format_test_yuv_u16_to_argb_u16_case_desc
+ );
+ 
++struct packed_write_case {
++	const char *name;
++	void (*write)(u8 *out, const struct pixel_argb_u16 *in);
++	struct pixel_argb_u16 in;
++	u16 expected;
++	size_t width;
++};
++
++static const struct packed_write_case packed_write_cases[] = {
++	{ "RGB565/zero", argb_u16_to_RGB565,
++	  { .a = 0xffff, .r = 0, .g = 0, .b = 0 }, 0x0000, 2 },
++	{ "RGB565/max", argb_u16_to_RGB565,
++	  { .a = 0xffff, .r = 0xffff, .g = 0xffff, .b = 0xffff }, 0xffff, 2 },
++	{ "RGB565/midpoint", argb_u16_to_RGB565,	/* r=16, g=32, b=16 */
++	  { .a = 0xffff, .r = 0x8000, .g = 0x8000, .b = 0x8000 }, 0x8410, 2 },
++	{ "RGB565/below-step", argb_u16_to_RGB565,	/* r=0, g=0, b=0 */
++	  { .a = 0xffff, .r = 1057, .g = 0, .b = 0 }, 0x0000, 2 },
++	{ "RGB565/above-step", argb_u16_to_RGB565,	/* r=1, g=0, b=0 */
++	  { .a = 0xffff, .r = 1058, .g = 0, .b = 0 }, 0x0800, 2 },
++	{ "RGB565/distinct", argb_u16_to_RGB565,	/* r=31, g=32, b=0 */
++	  { .a = 0xffff, .r = 0xffff, .g = 0x8000, .b = 0 }, 0xfc00, 2 },
++	{ "BGR565/zero", argb_u16_to_BGR565,
++	  { .a = 0xffff, .r = 0, .g = 0, .b = 0 }, 0x0000, 2 },
++	{ "BGR565/max", argb_u16_to_BGR565,
++	  { .a = 0xffff, .r = 0xffff, .g = 0xffff, .b = 0xffff }, 0xffff, 2 },
++	{ "BGR565/midpoint", argb_u16_to_BGR565,	/* r=16, g=32, b=16 */
++	  { .a = 0xffff, .r = 0x8000, .g = 0x8000, .b = 0x8000 }, 0x8410, 2 },
++	{ "BGR565/below-step", argb_u16_to_BGR565,	/* r=0, g=0, b=0 */
++	  { .a = 0xffff, .r = 1057, .g = 0, .b = 0 }, 0x0000, 2 },
++	{ "BGR565/above-step", argb_u16_to_BGR565,	/* r=1, g=0, b=0 */
++	  { .a = 0xffff, .r = 1058, .g = 0, .b = 0 }, 0x0001, 2 },
++	{ "BGR565/distinct", argb_u16_to_BGR565,	/* r=31, g=32, b=0 */
++	  { .a = 0xffff, .r = 0xffff, .g = 0x8000, .b = 0 }, 0x041f, 2 },
++	{ "RGB332/zero", argb_u16_to_RGB332,
++	  { .a = 0xffff, .r = 0, .g = 0, .b = 0 }, 0x00, 1 },
++	{ "RGB332/max", argb_u16_to_RGB332,
++	  { .a = 0xffff, .r = 0xffff, .g = 0xffff, .b = 0xffff }, 0xff, 1 },
++	{ "RGB332/red-only", argb_u16_to_RGB332,
++	  { .a = 0xffff, .r = 0xffff, .g = 0, .b = 0 }, 0xe0, 1 },
++	{ "RGB332/green-only", argb_u16_to_RGB332,
++	  { .a = 0xffff, .r = 0, .g = 0xffff, .b = 0 }, 0x1c, 1 },
++	{ "RGB332/blue-only", argb_u16_to_RGB332,
++	  { .a = 0xffff, .r = 0, .g = 0, .b = 0xffff }, 0x03, 1 },
++	{ "RGB332/midpoint", argb_u16_to_RGB332,	/* r=4, g=4, b=2 */
++	  { .a = 0xffff, .r = 0x8000, .g = 0x8000, .b = 0x8000 }, 0x92, 1 },
++	{ "RGB332/steps-1", argb_u16_to_RGB332,	/* r=1, g=0, b=0 */
++	  { .a = 0xffff, .r = 4682, .g = 4681, .b = 10922 }, 0x20, 1 },
++	{ "RGB332/steps-2", argb_u16_to_RGB332,	/* r=0, g=1, b=1 */
++	  { .a = 0xffff, .r = 4681, .g = 4682, .b = 10923 }, 0x05, 1 },
++	{ "RGB332/round-trip", argb_u16_to_RGB332,	/* r=4, g=5, b=2 */
++	  { .a = 0xffff, .r = 37449, .g = 46811, .b = 43690 }, 0x96, 1 },
++	{ "RGB332/distinct", argb_u16_to_RGB332,	/* r=7, g=4, b=0 */
++	  { .a = 0xffff, .r = 0xffff, .g = 0x8000, .b = 0 }, 0xf0, 1 },
++	{ "BGR233/zero", argb_u16_to_BGR233,
++	  { .a = 0xffff, .r = 0, .g = 0, .b = 0 }, 0x00, 1 },
++	{ "BGR233/max", argb_u16_to_BGR233,
++	  { .a = 0xffff, .r = 0xffff, .g = 0xffff, .b = 0xffff }, 0xff, 1 },
++	{ "BGR233/red-only", argb_u16_to_BGR233,
++	  { .a = 0xffff, .r = 0xffff, .g = 0, .b = 0 }, 0x07, 1 },
++	{ "BGR233/green-only", argb_u16_to_BGR233,
++	  { .a = 0xffff, .r = 0, .g = 0xffff, .b = 0 }, 0x38, 1 },
++	{ "BGR233/blue-only", argb_u16_to_BGR233,
++	  { .a = 0xffff, .r = 0, .g = 0, .b = 0xffff }, 0xc0, 1 },
++	{ "BGR233/midpoint", argb_u16_to_BGR233,	/* r=4, g=4, b=2 */
++	  { .a = 0xffff, .r = 0x8000, .g = 0x8000, .b = 0x8000 }, 0xa4, 1 },
++	{ "BGR233/steps-1", argb_u16_to_BGR233,	/* r=1, g=0, b=0 */
++	  { .a = 0xffff, .r = 4682, .g = 4681, .b = 10922 }, 0x01, 1 },
++	{ "BGR233/steps-2", argb_u16_to_BGR233,	/* r=0, g=1, b=1 */
++	  { .a = 0xffff, .r = 4681, .g = 4682, .b = 10923 }, 0x48, 1 },
++	{ "BGR233/round-trip", argb_u16_to_BGR233,	/* r=4, g=5, b=2 */
++	  { .a = 0xffff, .r = 37449, .g = 46811, .b = 43690 }, 0xac, 1 },
++	{ "BGR233/distinct", argb_u16_to_BGR233,	/* r=7, g=4, b=0 */
++	  { .a = 0xffff, .r = 0xffff, .g = 0x8000, .b = 0 }, 0x27, 1 },
++};
++
++KUNIT_ARRAY_PARAM_DESC(packed_write, packed_write_cases, name);
++
++static void vkms_format_test_argb_u16_to_packed(struct kunit *test)
++{
++	const struct packed_write_case *c = test->param_value;
++	__le16 expected = cpu_to_le16(c->expected);
++	u8 out[2] = {};
++
++	c->write(out, &c->in);
++
++	KUNIT_EXPECT_MEMEQ(test, out, &expected, c->width);
++}
++
+ static struct kunit_case vkms_format_test_cases[] = {
+ 	KUNIT_CASE_PARAM(vkms_format_test_yuv_u16_to_argb_u16, yuv_u16_to_argb_u16_gen_params),
++	KUNIT_CASE_PARAM(vkms_format_test_argb_u16_to_packed, packed_write_gen_params),
+ 	{}
+ };
+ 
+diff --git a/drivers/gpu/drm/vkms/vkms_formats.c b/drivers/gpu/drm/vkms/vkms_formats.c
+index 9baf88d209b2..79e99c330533 100644
+--- a/drivers/gpu/drm/vkms/vkms_formats.c
++++ b/drivers/gpu/drm/vkms/vkms_formats.c
+@@ -693,7 +693,7 @@ static void argb_u16_to_channels(u16 *out_r, u16 *out_g, u16 *out_b, u16 *out_a,
+ 		*out_a = u16_to_channel(a_size, in_pixel->a);
+ }
+ 
+-static void argb_u16_to_RGB565(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel)
++VISIBLE_IF_KUNIT void argb_u16_to_RGB565(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel)
+ {
+ 	__le16 *pixel = (__le16 *)out_pixel;
+ 	u16 r, g, b;
+@@ -702,8 +702,9 @@ static void argb_u16_to_RGB565(u8 *out_pixel, const struct pixel_argb_u16 *in_pi
+ 
+ 	*pixel = cpu_to_le16(r << 11 | g << 5 | b);
+ }
++EXPORT_SYMBOL_IF_KUNIT(argb_u16_to_RGB565);
+ 
+-static void argb_u16_to_BGR565(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel)
++VISIBLE_IF_KUNIT void argb_u16_to_BGR565(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel)
+ {
+ 	__le16 *pixel = (__le16 *)out_pixel;
+ 	u16 r, g, b;
+@@ -712,8 +713,9 @@ static void argb_u16_to_BGR565(u8 *out_pixel, const struct pixel_argb_u16 *in_pi
+ 
+ 	*pixel = cpu_to_le16(b << 11 | g << 5 | r);
+ }
++EXPORT_SYMBOL_IF_KUNIT(argb_u16_to_BGR565);
+ 
+-static void argb_u16_to_RGB332(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel)
++VISIBLE_IF_KUNIT void argb_u16_to_RGB332(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel)
+ {
+ 	u16 r, g, b;
+ 
+@@ -721,8 +723,9 @@ static void argb_u16_to_RGB332(u8 *out_pixel, const struct pixel_argb_u16 *in_pi
+ 
+ 	*out_pixel = r << 5 | g << 2 | b;
+ }
++EXPORT_SYMBOL_IF_KUNIT(argb_u16_to_RGB332);
+ 
+-static void argb_u16_to_BGR233(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel)
++VISIBLE_IF_KUNIT void argb_u16_to_BGR233(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel)
+ {
+ 	u16 r, g, b;
+ 
+@@ -730,6 +733,7 @@ static void argb_u16_to_BGR233(u8 *out_pixel, const struct pixel_argb_u16 *in_pi
+ 
+ 	*out_pixel = b << 6 | g << 3 | r;
+ }
++EXPORT_SYMBOL_IF_KUNIT(argb_u16_to_BGR233);
+ 
+ /**
+  * vkms_writeback_row() - Generic loop for all supported writeback format. It is executed just
+diff --git a/drivers/gpu/drm/vkms/vkms_formats.h b/drivers/gpu/drm/vkms/vkms_formats.h
+index d969cc669a5e..dda4604c95b5 100644
+--- a/drivers/gpu/drm/vkms/vkms_formats.h
++++ b/drivers/gpu/drm/vkms/vkms_formats.h
+@@ -16,6 +16,10 @@ void get_conversion_matrix_to_argb_u16(u32 format, enum drm_color_encoding encod
+ #if IS_ENABLED(CONFIG_KUNIT)
+ struct pixel_argb_u16 argb_u16_from_yuv161616(const struct conversion_matrix *matrix,
+ 					      u16 y, u16 channel_1, u16 channel_2);
++void argb_u16_to_RGB565(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel);
++void argb_u16_to_BGR565(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel);
++void argb_u16_to_RGB332(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel);
++void argb_u16_to_BGR233(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel);
+ #endif
+ 
+ #endif /* _VKMS_FORMATS_H_ */
 
----
-Sidharth Saha (3):
-      drm/vkms: Add KUnit tests for packed RGB writeback conversions
-      drm/vkms: Add KUnit tests for RGB332 and BGR233 read conversions
-      drm/vkms: Add KUnit tests for RGB565 and BGR565 read conversions
-
- drivers/gpu/drm/vkms/tests/vkms_format_test.c | 170 ++++++++++++++++++++++++++
- drivers/gpu/drm/vkms/vkms_formats.c           |  24 ++--
- drivers/gpu/drm/vkms/vkms_formats.h           |   8 ++
- 3 files changed, 194 insertions(+), 8 deletions(-)
----
-base-commit: 5eb3613c6c87bfb44d8c5758d021aee28320622b
-change-id: 20261116-rgb565-test-3d8f9c3c9b3e
-
-Best regards,
---  
-Sidharth Saha <ssaha2000@gmail.com>
+-- 
+2.53.0
 
 
