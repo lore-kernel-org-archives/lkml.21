@@ -1,95 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.75
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798239618;
-	b=eo6Cq/t7ext7tKPF+b5ju+bzuLXJxQsY84N9deKNi10T2FeaSQTar/X4+nxaFGgPSTJa
-	 Uh1tFNXU7opdBOW5OVAbF0z687yffo0h5QyoiF5oM4snj8gXgxPwYllIyEKaOM5ujAfAT
-	 SYMjDAiyLmEu51ry0Am262q914VEXBBFasTym/ZhDCrC24CQxRcq8XAGkC8HMEbp7SlL9
-	 6wMiQBFsuqSaDbPctjNYZwk96U/l1/qiSbnpv68OodV8U0zuSM5plCE0gHX5acefuy/4+
-	 h5CHEh7Ys1RAy+J/Bw5HW8h2Qh9UoWuuUU/ZIg7MV0c2F+9Y6a8JkaMbq5URnMgojcg==
+	t=1798239997;
+	b=LVULSS4+CrHF7U65abhWrHltUmYQ+jtlN6cpZvxm24OPPJpaQs++bU8E0icxfzfSBD7N
+	 t9CKCb5Th8yl7NIQhR/2SsTJRBtW8XPdp3sEaEz0JEKI5SIaOlCDYOvNciLLYsfvCJrNS
+	 ne8ntCIBy+2ccDN4oDJrfCl6BAzXZTGADfIE1dZLe/ImmxAmsYrxG98LSOqPa8KQbn+5U
+	 BJYMnRihZBQ0BpXGZgSo2yi+ANjRfJc/nAixTEp7PsGbVDpDwUEoV9wHF1kuJCyKaOyfu
+	 yf0KOpPQdqjSyJRbn4pY0xD3Qb25rdYWjQ4y6IP3F/GDAvtg2iNAkXvyTiUuIVksVTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798239618;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=RDZS4QmXdIDU5zEzvHJkch1lDXe6Pg3pgkgghUQbjpY=;
-	b=RPG4ZWRrq/tB/BGGyMvXaCzu8b/dLiRd3FU4YDnkgnIDjoA5QwC8Ym14StBUvc/MZnmk
-	 qT6K2ot/h1gRnULYVummn3Kfz+0hdmkleIaKyjrb/2fEiJwYD/UfreQEkuYTuoWp6snwO
-	 ZySFM7HH8+DeQmXNrwXi9sPmZv8Fo1PWYWgOCIh0LbTSWDDipcdKrRRh6uNAuilba8zKq
-	 rPExDhUeMWtW7GPAhbFu6xHTRiqrUvzk11PBq5Q9CL7cZ4JWc5a88SnGjTEHrx6JOuduw
-	 U1McgFl0cL7wi+22OxMppHsvWjoXvh55UsnbP2Ua6G5Or6kzr3RKy20M27ADBHZsnGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798239997;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=C/AnoBr7Sphlac8Tn8V1/PuQHlC6ZGMTbtpHTl254TQ=;
+	b=iRYIYfIENmqte3PtJguQkc0WcxlwHxq728qJMSDLTY8mk1plsYCnQupAYnTp6doRkKOz
+	 leplPunGQV6jJVOX4PuypjO5dAjGKDckqwuleeyivqTSX5vPmDfp9pHMD2vqVJ53s6njQ
+	 ZqvG0IGR2KjGE3g9lhYx8lJyLIDot1Q533haPJlUNCtd1JYWPWSyAsnE6n/YW+sbQg7D3
+	 grH9MShHFfgGcNOzM3mvxKz+5WINplwMLovYPx7jLfgjjrKlBjPcgYvG875N84LFZAHgd
+	 alFd0qsRFC+EDZI5C/mRQJB/q5OMCQ79Itn5tksvzmtd8hAeKhgyt2pa20lEcfP0Wnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NNmgGMyV;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.75
+Received: from mail-oa2-f11.google.com (mail-oa2-f11.google.com [74.125.231.75])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 350EA606A322
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 23:00:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 350EA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NNmgGMyV
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38acbc73b74so3743071eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 15:00:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798239617; x=1798844417; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RDZS4QmXdIDU5zEzvHJkch1lDXe6Pg3pgkgghUQbjpY=;
-        b=NNmgGMyVPuPuN7viAMfRCH9Wk9j6xjoHm77CLQ8d6UYnU95mFv4Ihx29dHYsK+TKo3
-         XCa+9jjnmHtVIeFZ4/SXgVcAwx6ExjR7oBgzxydo94GYNgDD+Q1GbzBjhbVREhBVnfrm
-         bF/NQ6B2gYAsr6mLjG1Iq1LH64HfKa/8DUZ4hrNnrF5b7V0N18nkh22CUofmgGPHTvED
-         dW8TDa6lEpXcX6Wxiv/CSIXew6kqqmgXwKLDpiM6Pv5/s2+1MI5/Yceh69sL/uBKF6Io
-         DCkOX0RS+lgTn7lomalsfPH147k0qPFb/hNatXxJDmbBm8203hY0FplAIRUdr/Bgx+O/
-         y/wQ==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF2DF606A31F
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 23:06:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF2DF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oa2-f11.google.com with SMTP id 586e51a60fabf-462dec1c4c5so1667776fac.0
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 15:06:36 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798239617; x=1798844417;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RDZS4QmXdIDU5zEzvHJkch1lDXe6Pg3pgkgghUQbjpY=;
-        b=Oq1XsSo5Usfk7EWxuP7Z2D6U5oxGrI3fxaM/weHmF8ynWNyo/Uv57pVnRSTBZoC/PG
-         P9kmVcZ56mQ8ZIxZX3qllSb64NgDU+psh6uBqF4z1wwqBrauBtFQudbVaheHz5wp1KfW
-         qOJ0swA41e2EzilFONUs7CEm88E0K1qEtfi/lVBi0U6ZDETjxo3iJH9O3FgrnT8jLP5b
-         FjJpiApXroql4OCcC1l5ey/ZAYB6sLatbH/dIIAtR+Ky0ZL8Lf3/5Sh/qaIiLbCho8ZX
-         rsJA71RR8HryE8ew2pU4EMymE7IJDA9ZGrfDAq0C+Jmlat/2F4UL3qyp9G0jKHdiEaMP
-         Oo7Q==
-X-Forwarded-Encrypted: i=1; AL+hErGpw0Rub9iZjR/IVdhOziRcpQV/QORdXokxVG5x1cLfh4gxJYQvF+8pRcsRhG8qfzZJILk8/FILnIMzasg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF/l8+gj28yf2tX3+Q/SbYKyR/iCpdBEJ5RbIN7EvXKhy4ZbLeE
-	PC1cM9EP85RyYrR+773S2gv2ziWNl0CTzRUGH5VA0ePE8KgWmsuyNOIX
-X-Gm-Gg: AZFdTZeOTqBIGtosDq8KS6j+tFQyQIMMzNrGJ6IwHqDnbVIgNUdbLyBWqdrQbn63E95
-	EXqIqf/B13AfOWvXXrbCUrsGEq0pwBL1tJww1YzNwveigiMwhVdCtCyMWrO7Qd4F++8lMTv6P+d
-	4OSTvFIVZ/8LQchzZtooYm7oTC3iCoVk9ykptjGP7SCLJsyDWF0ks0V3FLADIAWPND3WbWbvHLt
-	XHflOA6LmoeErR1sl+zIE6Ulow6MCvlTjiH4aq22kljDSmrmLI3qYPb0IGwVayM3MxmzC4jElld
-	QCBWdfy1flRGSIMlv8QJuzAQ7WClpVgrIi6cCyTWYTJJdF4E8Xe94xSmhLyN06sQDoGVAtRBe2E
-	QVy6BSMw9Lueren/jcKFzamhKTDtt7lmTrb5n2YFM7xv9AD0O2O0nPDR8UQrO403mc04jI8ZTYf
-	3tBoGlIuKnFG9rKfa2tsh6jpVJ/HVUixtWMk2fcmFInd3ABuzgfMJQLqvyHuuB5lq1jP01IqQU+
-	XRxfHQMYbKe1rQXLbpmFTirh2Y50Rz1GUkLrS/XWrK4P3C37QXssBj1ejznFnAGqG8Qn0h+9rua
-	WzutffSDkT8XliAntzcdnB+GAhgpBs6gdW261l6sfZFlAOta1/hkSYHsbwHXFI4VwHLLdUg9wu5
-	z+qGB
-X-Received: by 2002:a05:701a:6962:10b0:1c6:77d1:15a2 with SMTP id a92af1059eb24-1c9b9c97489mr12340882c88.5.1798239617054;
-        Fri, 25 Dec 2026 15:00:17 -0800 (PST)
-Received: from archlinux ([2804:3bf0:fe29:9971:21a0:c046:b8ee:b921])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm61189486c88.14.2026.12.25.15.00.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 15:00:16 -0800 (PST)
-From: Munique Feitoza <muniquefeitoz4@gmail.com>
-To: christian.koenig@amd.com,
-	phasta@kernel.org
-Cc: dri-devel@lists.freedesktop.org,
-	linaro-mm-sig@lists.linaro.org,
-	linux-kernel@vger.kernel.org,
-	Munique Feitoza <muniquefeitoz4@gmail.com>,
-	syzbot+cba1a1f459230395a076@syzkaller.appspotmail.com
-Subject: [PATCH v2] dma-buf/sw_sync: Use dma_fence_get_rcu() when signaling timeline
-Date: Fri, 25 Dec 2026 20:00:05 -0300
-Message-ID: <20261225230005.13541-1-muniquefeitoz4@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1798239996; x=1798844796;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=C/AnoBr7Sphlac8Tn8V1/PuQHlC6ZGMTbtpHTl254TQ=;
+        b=U8Kj8CcXwHiF8bHNg+GfEZyrSStXnt0HQsnxwc3m91xdWg8ZZW7w80r0JjwuGnM8u3
+         J4/POGQMHWF3YD/ReixrbEYZJzQ+hOeTQw1m70TyTTLaWqJSpDhAySmNDC1kEBYBFsKz
+         wEutWOAF2itYhFA9HRaPdMtavOknG46UAQSUymkURZ09D79yOJHabFO/auV3ufIwczcg
+         se3cRDjk+Qps0XbF19H6JjgMb9BNc/nhaZEHz68Sa3E571lC1tstGV5H9sgCo5cmkzM9
+         PKRK8dSNjER4tM2PBfcBJNorTdtGCr9gPlITAl3eYGBMFDU8DtzCeu6uOaACYk9v4kkP
+         /JrA==
+X-Forwarded-Encrypted: i=1; AL+hErFi+JL5eJYc9uQUJCboaWLrIQezB2OgegsnNQSNIyEFoqqAKWkhAblhT0/OkfmYha8pGQ+Qjf1DoCzCkVQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uESWeGMsCXvRwblI09pXQ+Pys9CAacKhLyr1x+n4n4YgqCf3Zps
+	hw3apw8dyR5Z5MjlttBPW1VLx7YGOgsiGhSUwhuWQElfN5zuFaHXoKAcczbYqYvEfxA8LwCoWWS
+	quJ33rJbV9qxnMo+X5654wxJ4LGIRVGqsyytpRQ1DyCSW//d12ig7dJtQ16A=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,92 +58,147 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:1314:b0:571:d998:332a with SMTP id
+ 5614622812f47-5899d3b2beamr10681397b6e.47.1798239995779; Fri, 25 Dec 2026
+ 15:06:35 -0800 (PST)
+Date: Fri, 25 Dec 2026 15:06:35 -0800
+In-Reply-To: <6b14f7ed.fe9f304b.d2479.00dc.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2ef6fb.7f7ffe79.20474.0004.GAE@google.com>
+Subject: Re: [syzbot] [media?] general protection fault in dmx_section_feed_release_filter
+From: syzbot <syzbot+504c8fb32a90d697fc6a@syzkaller.appspotmail.com>
+To: 906344049@qq.com, care@chinamailservice.com, linux-kernel@vger.kernel.org, 
+	linux-media@vger.kernel.org, mchehab@kernel.org, mchehab@redhat.com, 
+	nogunix@gmail.com, obi@linuxtv.org, support@mslogicmx.net, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-A thread dropping the last reference to a sync_pt decrements
-pt->base.refcount to zero and enters timeline_fence_release(), where it
-waits to acquire obj->lock before removing the point from obj->pt_list.
+syzbot has found a reproducer for the following issue on:
 
-If sync_timeline_signal() acquires obj->lock first, it still sees the
-dead sync_pt on obj->pt_list, and calling dma_fence_get()
-unconditionally triggers a refcount_t addition-on-zero / use-after-free
-warning and crash.
+HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=108368ed580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=7e8d55f22b0423eb
+dashboard link: https://syzkaller.appspot.com/bug?extid=504c8fb32a90d697fc6a
+compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+userspace arch: i386
+syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=1559d8ed580000
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=11ceffbb580000
 
-Similarly, sw_sync_debugfs_release() called dma_fence_set_error() and
-dma_fence_signal_locked() directly under obj->lock without checking the
-refcount or deferring dma_fence_put() outside the lock, risking a
-recursive obj->lock deadlock or signaling a zero-refcount fence.
+Downloadable assets:
+disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-a79543c1.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/3855cc981d3a/vmlinux-a79543c1.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/41446fb6e147/bzImage-a79543c1.xz
 
-Use dma_fence_get_rcu() in both sync_timeline_signal() and
-sw_sync_debugfs_release(). When a point's refcount has already reached
-zero, unlink it from obj->pt_list and obj->pt_tree under obj->lock and
-skip it; otherwise move it to a local list and release the acquired
-references after dropping obj->lock.
+The issue was bisected by AI to:
 
-Fixes: e531fdb5cd5e ("dma-buf/sw_sync: Avoid recursive lock during fence signal")
-Fixes: ea4d5a270b57 ("dma-buf/sw_sync: force signal all unsignaled fences on dying timeline")
-Reported-by: syzbot+cba1a1f459230395a076@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=cba1a1f459230395a076
-Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
----
-Changes in v2:
-- Unlink zero-refcount sync_pt entries from obj->pt_list and
-  obj->pt_tree when dma_fence_get_rcu() fails.
-- Clarify the sw_sync_debugfs_release() changes in the commit message
-  and add Fixes tags.
- drivers/dma-buf/sw_sync.c | 21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+commit 1cb662a3144992259edfd3cf9f54a6b25a913a0f
+Author: Andreas Oberritter <obi@linuxtv.org>
+Date:   Tue Jul 14 23:28:50 2009 +0000
 
-diff --git a/drivers/dma-buf/sw_sync.c b/drivers/dma-buf/sw_sync.c
-index 8df20b0218a9ee..109e9889ce8bc0 100644
---- a/drivers/dma-buf/sw_sync.c
-+++ b/drivers/dma-buf/sw_sync.c
-@@ -221,7 +221,11 @@ static void sync_timeline_signal(struct sync_timeline *obj, unsigned int inc)
- 		if (!timeline_fence_signaled(&pt->base))
- 			break;
- 
--		dma_fence_get(&pt->base);
-+		if (!dma_fence_get_rcu(&pt->base)) {
-+			list_del_init(&pt->link);
-+			rb_erase(&pt->node, &obj->pt_tree);
-+			continue;
-+		}
- 
- 		list_move_tail(&pt->link, &signalled);
- 		rb_erase(&pt->node, &obj->pt_tree);
-@@ -326,17 +330,32 @@ static int sw_sync_debugfs_open(struct inode *inode, struct file *file)
- static int sw_sync_debugfs_release(struct inode *inode, struct file *file)
- {
- 	struct sync_timeline *obj = file->private_data;
-+	LIST_HEAD(signalled);
- 	struct sync_pt *pt, *next;
- 
- 	spin_lock_irq(&obj->lock);
- 
- 	list_for_each_entry_safe(pt, next, &obj->pt_list, link) {
-+		if (!dma_fence_get_rcu(&pt->base)) {
-+			list_del_init(&pt->link);
-+			rb_erase(&pt->node, &obj->pt_tree);
-+			continue;
-+		}
-+
-+		list_move_tail(&pt->link, &signalled);
-+		rb_erase(&pt->node, &obj->pt_tree);
-+
- 		dma_fence_set_error(&pt->base, -ENOENT);
- 		dma_fence_signal_locked(&pt->base);
- 	}
- 
- 	spin_unlock_irq(&obj->lock);
- 
-+	list_for_each_entry_safe(pt, next, &signalled, link) {
-+		list_del_init(&pt->link);
-+		dma_fence_put(&pt->base);
-+	}
-+
- 	sync_timeline_put(obj);
- 	return 0;
- }
--- 
-2.56.1
+    V4L/DVB (12275): Add two new ioctls: DMX_ADD_PID and DMX_REMOVE_PID
 
+reasoning:      https://syzkaller.appspot.com/ai_job?id=48f7f65f-cc0e-41a6-bfed-71167b888559
+
+AI-generated root cause summary:
+In dvb_dmxdev_start_feed() (drivers/media/dvb-core/dmxdev.c), when tsfeed->set()
+or tsfeed->start_filtering() fails, release_ts_feed() is called without
+resetting feed->ts to NULL, leaving a dangling pointer on the dmxdev_filter's
+feed.ts list. A concurrent open demux handle can reallocate the freed
+dvb_demux_feed and dvb_demux_filter slots as a section feed (DMX_TYPE_SEC),
+after which dvb_dmxdev_remove_pid() (DMX_REMOVE_PID) uses the dangling feed->ts
+pointer to stop and prematurely release that active section feed via
+dvbdmx_release_ts_feed(). A third handle can then reallocate the same feed and
+filter slots, causing two open handles to share ownership; closing them
+sequentially unlinks the filter on the first close (leaving dvbdmxfeed->filter
+== NULL while dvbdmxfilter->feed still points to dvbdmxfeed) and causes
+dmx_section_feed_release_filter() (drivers/media/dvb-core/dvb_demux.c) to
+dereference NULL->next at offset 0x70 on the second close.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=504c8fb32a90d697fc6a
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+504c8fb32a90d697fc6a@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 1cb662a31449 ("V4L/DVB (12275): Add two new ioctls: DMX_ADD_PID and DMX_REMOVE_PID")
+
+dvb_demux: dvb_demux_feed_del: feed not in list (type=0 state=0 pid=ffff)
+Oops: general protection fault, probably for non-canonical address 0xdffffc000000000e: 0000 [#1] SMP KASAN NOPTI
+KASAN: null-ptr-deref in range [0x0000000000000070-0x0000000000000077]
+CPU: 3 UID: 0 PID: 6186 Comm: syz.3.69 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+RIP: 0010:dmx_section_feed_release_filter+0x11a/0x2b0 drivers/media/dvb-core/dvb_demux.c:1044
+Code: 11 00 00 49 bc 00 00 00 00 00 fc ff df 48 39 dd 75 08 e9 08 01 00 00 48 89 c3 e8 41 4e b1 f9 48 8d 7b 70 48 89 f8 48 c1 e8 03 <42> 80 3c 20 00 0f 85 3f 01 00 00 48 8b 43 70 48 39 e8 75 d9 e8 1d
+RSP: 0018:ffffc90002cd7bb0 EFLAGS: 00010002
+RAX: 000000000000000e RBX: 0000000000000000 RCX: 0000000000000001
+RDX: ffff888024f10000 RSI: 0000000000000004 RDI: 0000000000000070
+RBP: ffffc90007571000 R08: 0000000000000001 R09: fffff5200059af68
+R10: 0000000000000003 R11: 0000000000000000 R12: dffffc0000000000
+R13: ffff888025ff84b0 R14: ffff888025ff8428 R15: ffffc9000eef1000
+FS:  0000000000000000(0000) GS:ffff88809528d000(0063) knlGS:00000000566ee480
+CS:  0010 DS: 002b ES: 002b CR0: 0000000080050033
+CR2: 0000000080001e00 CR3: 0000000025bdc000 CR4: 0000000000352ef0
+Call Trace:
+ <TASK>
+ dvb_dmxdev_filter_stop+0x17e/0x390 drivers/media/dvb-core/dmxdev.c:565
+ dvb_dmxdev_filter_free drivers/media/dvb-core/dmxdev.c:856 [inline]
+ dvb_demux_release+0x92/0x560 drivers/media/dvb-core/dmxdev.c:1256
+ __fput+0x3fb/0xb50 fs/file_table.c:512
+ fput_close_sync+0x118/0x250 fs/file_table.c:618
+ filp_close_sync+0x75/0xa0 fs/open.c:1632
+ __range_close+0x4a6/0x8b0 fs/file.c:919
+ __do_sys_close_range fs/file.c:1003 [inline]
+ __se_sys_close_range fs/file.c:954 [inline]
+ __ia32_sys_close_range+0x1f8/0x430 fs/file.c:954
+ do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
+ __do_fast_syscall_32+0x14d/0x8e0 arch/x86/entry/syscall_32.c:286
+ do_fast_syscall_32+0x32/0x70 arch/x86/entry/syscall_32.c:311
+ entry_SYSENTER_compat_after_hwframe+0x84/0x8e
+RIP: 0023:0xf708effc
+Code: Unable to access opcode bytes at 0xf708efd2.
+RSP: 002b:00000000ff8fa7dc EFLAGS: 00000202 ORIG_RAX: 00000000000001b4
+RAX: ffffffffffffffda RBX: 0000000000000003 RCX: 000000000000001e
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
+RBP: 0000000000000000 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000000000
+ </TASK>
+Modules linked in:
+---[ end trace 0000000000000000 ]---
+RIP: 0010:dmx_section_feed_release_filter+0x11a/0x2b0 drivers/media/dvb-core/dvb_demux.c:1044
+Code: 11 00 00 49 bc 00 00 00 00 00 fc ff df 48 39 dd 75 08 e9 08 01 00 00 48 89 c3 e8 41 4e b1 f9 48 8d 7b 70 48 89 f8 48 c1 e8 03 <42> 80 3c 20 00 0f 85 3f 01 00 00 48 8b 43 70 48 39 e8 75 d9 e8 1d
+RSP: 0018:ffffc90002cd7bb0 EFLAGS: 00010002
+RAX: 000000000000000e RBX: 0000000000000000 RCX: 0000000000000001
+RDX: ffff888024f10000 RSI: 0000000000000004 RDI: 0000000000000070
+RBP: ffffc90007571000 R08: 0000000000000001 R09: fffff5200059af68
+R10: 0000000000000003 R11: 0000000000000000 R12: dffffc0000000000
+R13: ffff888025ff84b0 R14: ffff888025ff8428 R15: ffffc9000eef1000
+FS:  0000000000000000(0000) GS:ffff88809528d000(0063) knlGS:00000000566ee480
+CS:  0010 DS: 002b ES: 002b CR0: 0000000080050033
+CR2: 00000000f708f000 CR3: 0000000025bdc000 CR4: 0000000000352ef0
+----------------
+Code disassembly (best guess):
+   0:	11 00                	adc    %eax,(%rax)
+   2:	00 49 bc             	add    %cl,-0x44(%rcx)
+   5:	00 00                	add    %al,(%rax)
+   7:	00 00                	add    %al,(%rax)
+   9:	00 fc                	add    %bh,%ah
+   b:	ff                   	lcall  (bad)
+   c:	df 48 39             	fisttps 0x39(%rax)
+   f:	dd 75 08             	fnsave 0x8(%rbp)
+  12:	e9 08 01 00 00       	jmp    0x11f
+  17:	48 89 c3             	mov    %rax,%rbx
+  1a:	e8 41 4e b1 f9       	call   0xf9b14e60
+  1f:	48 8d 7b 70          	lea    0x70(%rbx),%rdi
+  23:	48 89 f8             	mov    %rdi,%rax
+  26:	48 c1 e8 03          	shr    $0x3,%rax
+* 2a:	42 80 3c 20 00       	cmpb   $0x0,(%rax,%r12,1) <-- trapping instruction
+  2f:	0f 85 3f 01 00 00    	jne    0x174
+  35:	48 8b 43 70          	mov    0x70(%rbx),%rax
+  39:	48 39 e8             	cmp    %rbp,%rax
+  3c:	75 d9                	jne    0x17
+  3e:	e8                   	.byte 0xe8
+  3f:	1d                   	.byte 0x1d
