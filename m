@@ -1,51 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798200685;
-	b=IpzZl3tNTO3SNN3hQiZ5by8kOyZCRL0TUqr2BNYXMkxjR3VpD7Cc1KlbJSxzIxUtvRaq
-	 X63KHVfcPJmNRQx6jEjgsmz4zeY/aybabQ5R0xFIxghA8UEz5sqNf5NK82muxFoVcqg5B
-	 hwsnYrkET5vDbTuyd3QWgymkbyzytM6cjMb/UKPhGOCRjDyhmhGh0OI1l1Cw95c545I4G
-	 QMJ09Ox+Uz8fsVQnFhtqG9JtfC+4UX68MhyOC/mSoDlDoMdiQAgKH3BDuOZG3eoujGRbD
-	 1NJefblsTzfzDNXbpFESDu4N5mwpQ6qXxYUVmcZ5vBikpYvObgFCG4Q6IyQD/SBwZhA==
+	t=1798200708;
+	b=sv1Th9NoEW9KQoLJcTBnoDVR8sQ63OY2pr0Coi/hau1fZuBmvz8vritQLEtFZC8/HJF2
+	 HQkpIfQKXbl1URDmrTI/9MUJNfFQuaW1+BbN+Y9/7ssArh3GQdxfRXcyuu5mbLiZyeZte
+	 aLiWo9a3HgkuZvi8DatqeGqNWTmhrFBsacz65VFkzDghTA9SKLwLy54S95x7viWWS8QYW
+	 +oXLgI5fy7QwoedpR05SyWKKkaivMf49StXlZq7bKpc/Cw43YCP7KknG9T3/a+lquzL7e
+	 ap8NBnVpq4NS8WVekICU2BPBZlKuhYMmxKqMl1n62xArgs0wNWr/hk+RAT5HyIJrVpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798200685;
-	h=DMARC-Filter:DKIM-Signature:To:Message-Id:Mime-Version:User-Agent:
-	 Content-Transfer-Encoding:Cc:Subject:Date:Content-Type:In-Reply-To:
-	 Content-Language:From:Received:X-Lms-Return-Path:References:
-	 X-Original-From;
-	bh=aMfiCbFleXImObe8LdKISjGS/Vfr6Np+Ni/S/ATEgng=;
-	b=jzXsHCAIautbRa7SgOUcuqhf545VdLqoq+aFr6eabuQgS3mlFmOms8lURWFVRDrRp+Md
-	 eel8DQO1nWxZZTNyJx0J5mY0JpdLKVtreq1q7ZHjbxMd/sOZywiC70PGUtl50poC7Iphv
-	 TIc+tSkhv3dcGslpI88tUqfvMUyq/1mmfTC7efA9ulVr25/t+BVEIgWVpgAeGjVdD4VHt
-	 lx4azwYjO+HJPf4RIeUDZvvkRFOw0wa2ch8ov/1b4zO/+wfTALWrug4Of33jJFAAvK7A9
-	 guD5O85qEMbcgv/lwb66YvPtK8fAy/UvKV3yLcOs8GxFZ2LdVxZxDJJCMtrUlseZ7zA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798200708;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=sG6W3gfI9ueA8LgRpxaKeMoq+Suc4EwM8d5Bbjh8h6Q=;
+	b=4LwUaYyzqchPB4PGbG4zNe0LqyKqwm0hH2EtjL0TvxYTyJYrDSDfHIQMQVVYn0i5GJvi
+	 uV1RJDcG3EtdArDGxCBAhL2yWvYpAzgojhgbg5++FxKhxQzxKiil5GEaKemAdkyP8Cnl3
+	 JBwRoo+sJ1RePWmHrfO2QVYzx3V50gwWLUkQ6zyQCnbokr1SUnVUm99ppZM23Y9SXOrNt
+	 xbEr7ON7ikKERFxLakqth0sKRa717FHI+epqU4NDeuYR1juViUK37XIHVG63bUkULO6Hk
+	 O5FXDFYuSJbTms3tgaCKS6DSXioc+K5jnT0iHrV/eJlCIE69yXMCbOW5FJ4c+HWMqQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=picoheart.com;
-	spf=pass smtp.mailfrom=picoheart.com;
-	dkim=pass header.d=picoheart.com header.i=@picoheart.com header.a=rsa-sha256 header.s=feishu2604151535 header.b=EXbTxAq4;
-	arc=none smtp.remote-ip=209.127.231.28
-Received: from va-2-28.ptr.blmpb.com (va-2-28.ptr.blmpb.com [209.127.231.28])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=R1P0wxoe;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46BDA606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 12:11:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46BDA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=picoheart.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=picoheart.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5362B606A320;
+	Fri, 25 Dec 2026 12:11:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5362B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=picoheart.com header.i=@picoheart.com header.a=rsa-sha256 header.s=feishu2604151535 header.b=EXbTxAq4
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=feishu2604151535; d=picoheart.com; t=1798200679; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=aMfiCbFleXImObe8LdKISjGS/Vfr6Np+Ni/S/ATEgng=;
- b=EXbTxAq4eGhL8ox/tUPQ1mapgivlOOUnU/vqwx6efl2omLeDlmmPsecBM2FqxNUpDkc1+C
- CuGNpjjvujik3m6e9mluGjra5lD38U8drqgvwWuu2/f6ZdMatS36ELmbMjV86uVwapdnS6
- YoAIavway8Q9NyuFuQXHlev1dSjlpnn4VN46PoJrrSACS/6DavE/z5r4johl9BGqSxAkpj
- FPaWz4fpjmziZGIdKp3xAb7FOumqqpSNnl9ZVdtFkXnzkN+tcH2W4lrzju3vGj9S0c3cx+
- hkv7mMBwoZymSY+YUiDEkxxv1PyxbUqKgLB0RgB/XFd77/AreL5Yo7U3uOx0oQ==
-To: "yunhui cui" <cuiyunhui@bytedance.com>
-Message-Id: <af705779-766f-44f8-8e01-5fd9083cd0d2@picoheart.com>
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=R1P0wxoe
+Received: from LSSP.. (unknown [IPV6:2001:da8:7001:22:82ab:1a1c:8231:1d83])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 72415a472;
+	Fri, 25 Dec 2026 20:11:38 +0800 (GMT+08:00)
+From: Guanxin Li <202635561@mail.sdu.edu.cn>
+To: andriy.shevchenko@intel.com
+Cc: Guanxin Li <202635561@mail.sdu.edu.cn>,
+	Dan Carpenter <error27@gmail.com>,
+	Dawei Feng <dawei.feng@seu.edu.cn>,
+	Hans de Goede <hansg@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	andy@kernel.org,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-staging@lists.linux.dev
+Subject: Re: [PATCH v3 2/2] media: atomisp: Name the remaining ERR labels in sh_css.c
+Date: Fri, 25 Dec 2026 20:11:34 +0800
+Message-ID: <20261225121135.2499008-1-202635561@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <ayp8Bl2GmiG3FLcS@ashevche-desk.local>
+References: <20261222014728.2002253-1-202635561@mail.sdu.edu.cn> <20261222014728.2002253-2-202635561@mail.sdu.edu.cn> <ayp8Bl2GmiG3FLcS@ashevche-desk.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,57 +64,46 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Transfer-Encoding: quoted-printable
-Cc: <yang.yicong@picoheart.com>, <pjw@kernel.org>, <palmer@dabbelt.com>, 
-	<aou@eecs.berkeley.edu>, <linux-riscv@lists.infradead.org>, 
-	<conor@kernel.org>, <wangruikang@iscas.ac.cn>, <ganboing@gmail.com>, 
-	<alex@ghiti.fr>, <cleger@meta.com>, <geshijian@picoheart.com>, 
-	<niehaitao@picoheart.com>, <gaohan@iscas.ac.cn>, <jszhang@kernel.org>, 
-	<linux-kernel@vger.kernel.org>
-Subject: Re: [External] [PATCH v8 1/4] riscv: Make get_insn public for instruction fault handling
-Date: Fri, 25 Dec 2026 20:11:15 +0800
-Content-Type: text/plain; charset=UTF-8
-In-Reply-To: <CAEEQ3w=HSrZMT9Cwo7fqctHnAErsBLA3dKNEY59f=4L8JMJB5g@mail.gmail.com>
-Content-Language: en-US
-From: "Yicong Yang" <yang.yicong@picoheart.com>
-Received: from [172.16.155.39] ([120.234.49.250]) by smtp.feishu.cn with ESMTPS; Fri, 25 Dec 2026 20:11:16 +0800
-X-Lms-Return-Path: <lba+26b2e5d65+9965e1+vger.kernel.org+yang.yicong@picoheart.com>
-References: <20261207150604.44872-1-yang.yicong@picoheart.com> <20261207150604.44872-2-yang.yicong@picoheart.com> <CAEEQ3w=HSrZMT9Cwo7fqctHnAErsBLA3dKNEY59f=4L8JMJB5g@mail.gmail.com>
-X-Original-From: Yicong Yang <yang.yicong@picoheart.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2ad1d272103a1kunm5bebfcd3212ebc
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHUkaVhpLH0oeGU9KHxpKGlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJS0tKQR8aQ0FMS0tKQUlJQUNJGhlBShpKGEFDSUhKQUofQ0
+	hZV1kWGg8SFR0UWUFZT0tIVUJCSU5LVUpLS1VKQktCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=R1P0wxoeP1c+iR0l1pqoKwTD7h8O3PEb+xqHq+b1J6QpR1sl4kChBvJ4Z5uQJlKN1fy8bdVHMVFw1ecJDbb4zzHXNC4/Ft7Y5OxsZGlyGzlkB+hprYqRYQlV1hA11OdIEQFYDUfGWkwfRAYboIvUjwZo2Cp6WKz5D4+lZ1xwG90=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=sG6W3gfI9ueA8LgRpxaKeMoq+Suc4EwM8d5Bbjh8h6Q=;
+	h=date:mime-version:subject:message-id:from;
 
-On 2026/12/25 16:47, yunhui cui wrote:
-> Hi Yicong,
->=20
-> On Mon, Dec 7, 2026 at 11:06=E2=80=AFPM Yicong Yang <yang.yicong@picohear=
-t.com> wrote:
->>
->> Currently two places (vector and misaligned load/store) need
->> to get fault instructions for handling and they implement the
->> function separately. This is a common function so make
->> get_insn() public in asm/insn.h for doing this job to make it
->> less fragile and improve the maintainability.
->>
->> Also fix a bug that Bo Gan noticed: get_user() is insufficient
->> in this case since it's possible for the instruction segment
->> mapped as execute-only and get_user() doesn't have permissions
->> to load it. The architecture provides sstatus.MXR for handling
->> this so set MXR when reading userspace instruction. Allow the
->> page fault from get_insn() on execute-only page as well.
->>
->=20
-> Could you add a prep patch in the next revision to clear p->thread.sum
-> in copy_thread()? A child can inherit a stale SR_SUM bit from its parent
-> and restore it on its first switch-in. This predates the series and
-> goes back to 788aa64c01f1 ("riscv: save the SR_SUM status over switches")=
-.
->=20
+Hi Andy,
 
-It looks like this can happen in the vectorized unsafe_copy_{from, to}_user=
-()
-path, where a task may be scheduled out with SR_SUM set. I'll include your =
-fix
-in the series and rebase my patches on top of it.
+Sorry, we missed the cover letter in v3.
 
-thanks.
+For v4, I plan to send a complete series based on the original
+baseline, retaining the v3 leak fixes and adding the following changes:
+
+* Move the single-output constructor's trace and return before the
+  error-unwind labels. The success path will fall through to the trace,
+  while each allocation failure will unwind through the appropriate
+  label and then jump to the trace.
+
+* Split load_yuvpp_binaries() into a scaler-descriptor cleanup label
+  and a trace-only label. Failures during scaler setup will destroy a
+  partial descriptor. Paths after the normal descriptor release will
+  only trace and return.
+
+* Split ia_css_stream_create() into an error cleanup path and a
+  successful stream-registration path. Initialization failures will
+  destroy curr_stream, while the existing non-working-mode teardown
+  remains unchanged.
+
+I will also include a cover letter describing the series and the
+changes since v3.
+
+Does this approach look correct? If so, I will prepare and send v4.
+
+Thanks,
+Guanxin
