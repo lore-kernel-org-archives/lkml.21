@@ -1,98 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798215983;
-	b=Ak3H8feTHvg1qHY7/jOkhVZjdszUcCFq8J1rNJDw6uLXAXt/b+jRkbPsmXI2EEK4X0AS
-	 w/tyZ18TgU0AXJUnsO5idtimmqLM/8lSL4Hj+Jx07pwL0Fi3vdlK5UyEsxTr0ihLMdv7O
-	 8WB/W2o+GePIQb07kD2KFBO+3CkvA5tzc7HG4Vskbnc12yJbLsQDPjAT/N6FeWD/A+Hl7
-	 nzaRZXfHPJV65pK680I57QdCZvZigHs0tGn5UPCQWZYq3VyfU2UTDKnMCnRUjOUUcVsEp
-	 Z/YjAVdEzb8Wp/HEe5jrZjdnk9FrAxczj4qhufIejMX/K4o5gVkOjp3ntzEoaLXHT9Q==
+	t=1798216081;
+	b=er89xT20LRLFfBWhvL+Yi5q9hitTJ7Cn1SdG/aYf8lM21pqC6hkE/TlZw1Hig2/nAjdA
+	 QUt+x9iMyxTtlPdW8gs1ZYioUo1TwyzFIC9FDZys8RTtG7CHsMGTpxE6IJCJrRe++VQXv
+	 RLjdRSM8wsmgDYdziU5aH/7xb0XHO+aqp8OyCRXFAe+oCshxIwkne3zGrZkeH1QKZX3bY
+	 M5mPa8dXD5sIh98WxsfVb2I5Ear2gX9LVtGGelcIFzuu5YStE5sZvDKYQCWZt+JO7pa1S
+	 srUQFleDuGfrSi34tP/gBWxOHixOy+lYP0ndqCJDlmddmc0fxT7FJyB8/hdACtuJDrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798215983;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=dwYMkhhuW75T9BsITUWJAkyKvR2mwS2k3C7K80EAJaQ=;
-	b=kArlHKBmq1NzIcKZXK0r7xMdWK2CVBC8T9iHdvtxdjHBkfWRJUV2rYmt71Fw04CtHVL5
-	 8zO3sH+g21hAH/XaYXDEefDwBBVMlc3H1Z3Tvc2Pgi2s/znyp9cu1LKwhcWa7JCgAYc5v
-	 6ULfrj9+wcmtcYwmcyEgPBG09WiTQIpSdjoseD/8ys2RDre7kSO00HTnvaFJ8YhUT39Uf
-	 GyC2i4y34cAW0HenANS11sDOuz9OAtWrA/0DgYlra3yjyrZyLqVJHORaOqQItoecJWphv
-	 JRAxxy713DuSmArzCi+zojnrLXfoz40DuCFikkTcoxJu5hmjaP+ZXODEBrE+WHxHp2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798216081;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=DyOtz74q/yIJry62KfeG2yPp8yw0EkS8gefLDrS8GKQ=;
+	b=BEoAx888W+Z0TXKSC5FDt/IegF1ZiDvcQPvAT8z+dlDxt6hd34ZH2gYCqcVUiZoHxXiF
+	 usxhAPnUUOjTJRalciCCOhytkJiiGeyhHC/khZrNpcKE/ydIWm/pXAaCWSJKwPRwaBhcz
+	 yUO0ETRHgFjB2ijv4/7rl+N/BR8DmOt7XGesYN4qGcpWXyG0nD6aGOHqKhyc5ld5CohyY
+	 X67vxrHIS0X9PX2cU/sm7bLNiUSCjvpzz58mVHIftqcFNB7IHvtUDyw4X+WOebfPHeeTe
+	 YVwFeclGgslaoKljwdkXWDKppVDeZrIcXL+thKnM5KIRA4Jlgs4V30OMyoiUleeA9jA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cWjdgc14;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mPPGXKJf;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Psi+S1ek;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF128606A31F
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 16:26:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF128606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF1F9606A320
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 16:27:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF1F9606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cWjdgc14
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38d387cb0a3so109444eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 08:26:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mPPGXKJf;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Psi+S1ek
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BPG1WGb2519978
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 16:27:58 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=DyOtz74q/yIJry62KfeG2y
+	Pp8yw0EkS8gefLDrS8GKQ=; b=mPPGXKJfaSXFDY+bVFuIN1Qt8YgqEeC+QYlQCL
+	A5kAQ6yh5HCr8p9h3JxEq6oiDJ9hBVD9yuDzWFKn7HkEw2fOR+yLWmxf5UFqfbFr
+	UukJUwyZ3e9PivlcC3ESXFyCpNodJ7NFKRY/Yf3M4fZvVfbgCDjfiFF7h+0UjbWJ
+	mcxXDK2x9d62Yfm3Qt2Zwd+VrkFkseIocTAFPyuLSDL0eKkuIVpLBHpT3jNB9LQI
+	njWyIl/EvBGGj5X+UkPmJ3ypmtiykwm3oqC0nfwRHBTmJfDLeyzG7Jubp4hKiqAw
+	VFB/lvJ/jDdGJrQtwoUM5BEY4o3CxZ0yg+2dg4lLKzMpU9aQ==
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jsk3v14xh-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 16:27:58 +0000 (GMT)
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5fdc87a7eso3740497c88.1
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 08:27:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798215982; x=1798820782; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dwYMkhhuW75T9BsITUWJAkyKvR2mwS2k3C7K80EAJaQ=;
-        b=cWjdgc14xC1hsV2nQ/5TZ5poRuHzslSa4iBnQj2pHmi4otYW40KxLVNFH4os4Uv5w5
-         oHqnlTMbxhozAzXsqpr7BLHy3sgO2ePPFnLo1BQY30bH1UzCLanGxgDgIa9yWyhlf9Vz
-         /i8q9cx25qNT1ScXIhv766dHbish0gZzTfgcIoOnAbKD0qvySCq4bVVIFxpXqEaE60va
-         h5X4qWfsKKpqQeqVbtAF6uqSEi2zeDdHi9H02ckIjKuXbI6PnURlTXsgWiYAdB50RZ3v
-         f3wH6aY/7xk0CF9z7WU33DEf1aiSzE6DVAtk+wM6cmMARxbOg+6mJoZ6omdcmIyiki3I
-         oYkg==
+        d=oss.qualcomm.com; s=google; t=1798216078; x=1798820878; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=DyOtz74q/yIJry62KfeG2yPp8yw0EkS8gefLDrS8GKQ=;
+        b=Psi+S1ekZG4mjtP81ZpULbEg9qY4r8uSLUmblLc19XUlTlzvP3DtSakbtUO3Hgc4/Q
+         P5GAQkjRNEprApBi/dTWPje0zLSyYAlWZ8LsYQ5TsFkctR5SEiS5WjjE9LS+/4xTp2df
+         gsmiAV52Hk7mUc9XZ52aFNX90hijaF3XHkZ7N6khvMvqyhV+X/zAfMy035EjzFttuDey
+         ftZX7HsaTmE8hq6c2U+zRtz3yuSuwhvGiUyoAIFmJnvFXbGd/C/qeBSjRkgpQrwDBT7s
+         I4DIgmGtf7tJc2GNUD7yGQkBOTkzA0zlPsJbeSiLm1sjujP8IaS/ExStDdVbaEpo0Ez5
+         LhyQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798215982; x=1798820782;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dwYMkhhuW75T9BsITUWJAkyKvR2mwS2k3C7K80EAJaQ=;
-        b=yYubyDG0Nzxl9/ZHi7Pdb9Hj0DpD9fA60LCSrF/EW2cP5zupQ1oamNo8AxCXiZ4AxN
-         eBh6ITc5QZd5W3IEauEGy7KOYF7dglA21S/uISvuwULkr73EJpXORNeNErJYeoDzex/m
-         Fmw8yC1fHydbd4FjdC43tHBFkxzOJ1rAzKwDVPaURXxoToAZS64ELrC07j7ykDA+//QB
-         9zBiEFTg/1HsdVNlSGpP7+HBJmNT5MHQu4bq8jcqKcC/CVJEymkQdJc7Nj7DavYhaU22
-         L81vW2ZqUFE1ajRUXNE0KGh8PoRdEJnBSDepEXa5e0p45StDlTuyKthqlYvfTQaDecFq
-         lQ3Q==
-X-Forwarded-Encrypted: i=1; AL+hErGk5ukqH5tJ0OrfUsWFVm+NUJNz6xrMt9CaGDqti3DV5oujODtZQ/X9pZIXQFcElQ4T31DNXazRSY50yrM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFSuISXDWC2QbWApWxP7AIoygueSCEyy3okuZ/88PaLsMEtqUX+
-	UsAssds750LQHY34iWoNhNk0KJmFEPnlO8erU8auA9/u9y+Ayk9KlRL+
-X-Gm-Gg: AZFdTZdgh+UqMcZT9pJfBuiCd2fO3mW3hiwv/RVJ++JQ9iod+5Gzvd2QN+pRP/HNhZW
-	KzUbHA3/zEJ6YaQhgwxS0o725dcxPBnDd37ltr2SsyCMtu+ToIwHeriS+/DpjRSG9E1DfcR/eo4
-	MgpToKrAB+PwJ7L+9mBxsJvcQEyhRMERFIjNoVceSXsIMbz5B7x1hHfaD+nVNDbIFwJaDRaQK2O
-	tIvYaU/DIQq3i752GpgS7xdutB87bWgsXBaZRbwR3FRoRIwNwTZqdFLGSMDNwGFGjh7M34Lauj2
-	r1+OUyXun8buzJupIhVNBhYuFeqAfPjG7WRD+NfPp0DTVT8CRqZo1D9JdJe/8t0cCp0WC57eIF1
-	+AdJ9kA3y3AIPhfBM9K5bcd7cXx2dCZ82oOZymHQ6qnhm6p/F/nf2qVNbZWr7M+RJHm1b4h8uHR
-	TUQk9WpZGBUF6Jx1Xrbb7GuS6BvVvgKfHS2jQ1E9DnTsZV66YAAOq2cXUjl/92zCO4Byjgr99We
-	F/vsgcdj8aowqjM//BxSz/9KnlEooqK+d3fNI5gFmkQu1yHrfpbgcISyDX5xMOZzEar96NOOZH7
-	ZIYqNvFukntslrQ+hgAfP2gez5OzYFv6Uaur3zV65cPWwEPDm0F2hSfIC9sH29xRQehTGkqJzEc
-	j4Uu30ylXUrdEUqLLKdsV6SVnjzhyLE33NCLSJy7McW0zV9UASA==
-X-Received: by 2002:a05:7300:d51a:b0:385:5ea7:73f with SMTP id 5a478bee46e88-38b278dc714mr19752875eec.7.1798215981731;
-        Fri, 25 Dec 2026 08:26:21 -0800 (PST)
-Received: from nixos ([2804:3868:f3db:cf00:1146:1047:8735:34f])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d11f40658sm25519090eec.28.2026.12.25.08.26.18
+        d=1e100.net; s=20260707; t=1798216078; x=1798820878;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=DyOtz74q/yIJry62KfeG2yPp8yw0EkS8gefLDrS8GKQ=;
+        b=FSLQR55IA9IypVZz66zOx4yYIdrTsiUT1fek12CswFz0LJ03zcxcA9hK/iZzRq7E69
+         1DXuiAwKFFcsFcTuqDaIAXmDpoSW68L2kYzb23DnjxEgDdIvd55IXr2zw2Q39d6pg94J
+         b7pMRdT8i5pS3FbWMDHBkJrYWlBlUgkTS/ZANSlC9sohgEfH+/zInymwNLdTJfrOCxhP
+         f01yvcLcC3/rqkLkaPrH117C5vIduoLH//YaEy+Ej6QLCzsvU3g5Ttja/zLbfvvD2V8R
+         FsTbfcZ1nqJw1DF/5s+4XfWVp15HvfuqWYvY8HFxDej9i8kI3m1El8oUnEkBjunYueNy
+         WL3Q==
+X-Forwarded-Encrypted: i=1; AL+hErFBy4GNvDnxWSa5+IwLPCx7LWu5sA8+KdRHDUFNwTGI6I9e6hYv9C8Dje5es/PDZ4T0/3UzL32sTHS1NzE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uExMv2uSV2WCI9Wut0VMEF+0uYCIoIgCRskLIv2/GZL7PZwman5
+	dcwOg5inZrOcUUyHcLQPW/P9ZXKyfWKZHFJQa1ywMpxjaR+8mg32prDk9pb4yr5MAPSKaSphNqC
+	zjuYWGS9M9MXIRpwgtmXLUJFTyb00BjU+04QFsTFPKottSebRHI/jPySU+1/uRpru/z0=
+X-Gm-Gg: AZFdTZf+yIv94yrOGCp8JTnO3Delx7+U+6Y+ycoGbuTOjUnxfP3mQUSzE3cn6LaR1CQ
+	BHv7cXKrWu4MlJQORTpnT+MfLY86UoYBhwoXjZOcqrWJil74TZDXQg3ZQWUlTewZlbopq6RjO1c
+	jHfbCdWwoqrcrI9cph1ACQADGEuQMb3bmpVUcc89O9Rnm3bKgxOpC4ABPDDdXBM6NEALlbbmImZ
+	SZvFvpir1hl1C9pK/6/C3OTbT7234d4Fz1Pw01IK2ujwU3uDIEBvpSEqWkiBUhu5nlkvK4KjQpS
+	1B1gq9HKqjl8q+fmua70+6PsQcKhaEvDnvjzqCPWqdTiN10IP6Dluqqt813i8magH/wKOWxvmGi
+	x+MZSLIy3qmxMFcMdbExv3DfPx/hROuhhGx/JI3UCGOGw1NOx1IDx6vLxxZxqV8AwZdtSkccbUX
+	yciWvHtygLJk2Sihg=
+X-Received: by 2002:a05:7022:b056:20b0:1ba:f2ac:c7af with SMTP id a92af1059eb24-1c9b7db1084mr12314134c88.21.1798216077509;
+        Fri, 25 Dec 2026 08:27:57 -0800 (PST)
+X-Received: by 2002:a05:7022:b056:20b0:1ba:f2ac:c7af with SMTP id a92af1059eb24-1c9b7db1084mr12314110c88.21.1798216076911;
+        Fri, 25 Dec 2026 08:27:56 -0800 (PST)
+Received: from hu-jkona-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm59840220c88.1.2026.12.25.08.27.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 08:26:21 -0800 (PST)
-From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	linux-phy@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 RESEND] phy: sun4i-usb: don't touch PHY0 from the detect work after phy_exit()
-Date: Fri, 25 Dec 2026 13:26:06 -0300
-Message-ID: <20261225162606.2759897-1-vinicius.eduardo.pedrosa@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Fri, 25 Dec 2026 08:27:56 -0800 (PST)
+From: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
+Subject: [PATCH v2 00/11] Add support for CESTA Resource Manager & clock
+ control using it
+Date: Fri, 25 Dec 2026 21:57:36 +0530
+Message-Id: <20261225-cesta-sm870-dispcc-v2-0-236c24399aea@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,87 +115,209 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAHmZLmsC/22NwQ6CMBBEf4Xs2SWlgoAn/8NwKO0imwjFLhIN4
+ d+txKOXSd4k82YFocAkcE5WCLSwsB8j6EMCtjfjjZBdZNBKn1Se1WhJZoMyVKVCxzJZiwXlnWl
+ L3RZHgjicAnX82qXXJnLPMvvw3j+W7Nv+dFr90y0ZKqRWl67KC9fV9uJF0sfT3K0fhjQGNNu2f
+ QAXfVi/uwAAAA==
+X-Change-ID: 20260419-cesta-sm870-dispcc-5e4fab72b53e
+To: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Michael Turquette <mturquette@baylibre.com>,
+        Stephen Boyd <sboyd@kernel.org>,
+        Neil Armstrong <neil.armstrong@linaro.org>, Lee Jones <lee@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
+        Imran Shaik <imran.shaik@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
+        Maulik Shah <maulik.shah@oss.qualcomm.com>,
+        Taniya Das <taniya.das@oss.qualcomm.com>,
+        Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
+X-Mailer: b4 0.14.2
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDA2NSBTYWx0ZWRfX+zmiZi6r5GB1
+ sf3GckmMGl/NIPcawGkGyBPgAIA9zqXPK1jEc268lDzzBbb0s+zCiIosh+kFAV9+Nt7EmavFyno
+ AvR0g3biyaZgOZs1lRTjgQ8qr4cFl0o=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDA2NSBTYWx0ZWRfXzNDGeGEMpppX
+ USKGo/shiodNzctxDFgjks0wLNaQKNpuSkVufihn6w9zO75FnBGoDDmw4u9UaVn3GO+RVTxke2T
+ VYF+3PYUZ+58ExMpHjs5JP4MbE0veUGsy7WLc4oW8+8c1bXNvKGqLN4K0rJDEhyXMo/HyPFZavO
+ 6NOtuZHSOsNmx2jz3HY/ETVk8x3T6UYXENAPTXyT4wUWjoy8Ih43K643xolBFMyJuoqMwulgUlt
+ muIsgUvaBNlxVslMa8pHzsYL86qXB3iWzVBoCI8hj97H/Ikjriqn8iaELibBIDjseEciVq53SIg
+ eIbwt8iyHQYf+QogSVhypCY2BxCMdXKkQnTrgcLInhY4pKxjkp1XoA9o3lkNu0A8og+Nrukgjmc
+ BSqJWAUkfciQaZ6d535UhI0lYAWRh0M0A95Sua0odkGFdl+u9BpfQMBpyFVXvYVJGIhPPQzQZ3I
+ CAwPp7UHdxcfjrH6ZPw==
+X-Proofpoint-ORIG-GUID: dFKpulVVk7WXfjn_Ujv1cCIil9d1MGwk
+X-Authority-Analysis: v=2.4 cv=Ho3jiETS c=1 sm=1 tr=0 ts=6b2e998e cx=c_pps
+ a=SvEPeNj+VMjHSW//kvnxuw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=-CMJ9jaQXLQJFwqW5vEA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=Kq8ClHjjuc5pcCNDwlU0:22
+X-Proofpoint-GUID: dFKpulVVk7WXfjn_Ujv1cCIil9d1MGwk
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-25_05,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 priorityscore=1501 bulkscore=0 suspectscore=0 adultscore=0
+ impostorscore=0 lowpriorityscore=0 clxscore=1015 spamscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612250065
 
-sun4i_usb_phy0_id_vbus_det_scan() drops the PHY0 mutex before it
-forces the session end, sets the PMU passby bits and re-routes PHY0,
-and doesn't check phy0_init again. phy_exit() takes the same mutex and
-can finish in that window: the work then writes PMU and OTG routing
-registers of a PHY that was already shut down, and sets the passby bits
-sun4i_usb_phy_exit() has just cleared.
+The CESTA (Client State Aggregation) Resource Manager (CRM) accepts
+clock performance-level and interconnect bandwidth requests from
+clients. CESTA aggregates these requests and adjusts the clocks,
+interconnect bandwidth and associated voltage requirements.
 
-Do those accesses under the mutex and only while phy0_init is still
-set. The extcon notifications stay outside the lock as before. A
-work that was already running when PHY0 is exited and initialised
-again may still apply one sample taken before the exit, as it did
-before. The run that init queues samples again and corrects it.
+This series adds support for base display CRM driver and managing
+DISPCC MDP clocks through CESTA on Qualcomm SM8750 platform.
 
-This race was found by code inspection while reviewing the PHY0
-clock lifetime. It has not been reproduced on hardware. The change
-was checked with an interleaving model and a W=1 build.
+Without CESTA, the clock driver directly programs the clock tree (PLLs,
+RCGs, CBCs). With CESTA, the clock driver instead sends a performance
+level request to the CESTA Resource Manager (CRM) driver. The CESTA
+hardware then aggregates requests and scales clocks to the required
+frequencies.
 
-Fixes: 1aedf3a7a47b ("phy-sun4i-usb: Add support for boards with broken Vusb-detection")
-Fixes: 3ecc25e12f0e ("phy: sun4i-usb: support automatically switch PHY0 route to MUSB/HCI")
-Fixes: e6f32efb1b12 ("phy: sun4i-usb: Make sure to disable PHY0 passby for peripheral mode")
-Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+Without CESTA (direct clock programming)
+----------------------------------------
+
++------------------+
+|   Clock driver   |
++------------------+
+          |
+          |  programs PLLs / RCGs / CBCs directly
+          v
++------------------+      +------------------+      +------------------+
+|       PLLs       | ---> |       RCGs       | ---> |       CBCs       |
++------------------+      +------------------+      +------------------+
+
+With CESTA (clock driver invokes CRM API's)
+------------------------------------
+
++------------------+
+|   Clock driver   |
++------------------+
+          |
+          |   sends perf_level request
+          v
++------------------+
+|    CRM driver    |
++------------------+
+          |
+          |   sends received request to CESTA HW 
+          |  (CESTA HW programs PLLs / RCGs / CBCs)
+          v
++------------------+      +------------------+      +------------------+
+|       PLLs       | ---> |       RCGs       | ---> |       CBCs       |
++------------------+      +------------------+      +------------------+
+
+This series includes:
+1) Base support for the CRM drivers
+2) Clock drivers support to communicate with CRM and control clocks via
+CESTA
+3) SM8750 DISPCC changes to control the DISPCC MDP clock and display PLL0
+using CESTA. The remaining display clocks continue to be controlled by
+Linux.
+
+Signed-off-by: Maulik Shah <maulik.shah@oss.qualcomm.com>
+Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
+Signed-off-by: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
 ---
-Resending as my mail client mangled the patch. Sorry for the noise.
+Changes in v2:
 
-v2: add the three Fixes tags. The diff is unchanged.
-    v1: https://lore.kernel.org/r/20261208135332.2032644-1-vinicius.eduardo.pedrosa@gmail.com/
+CRM document / DT binding — qcom,crm.yaml
+  - Expanded the hardware description: resource voting,
+    active/sleep/wake states, completion interrupts, and
+    firmware-populated CRMC lookup tables.
+  - Added "qcom,crm" as the fallback compatible.
+  - Removed label and qcom,sw-drv-ids.
+  - Defined exactly three register regions, with required
+    reg-names = "drv", "crmc", "cfg".
+  - Replaced the variable interrupt count with six explicitly
+    described interrupts and required names drv-0 through drv-5.
+  - Updated the example to use resource-manager@af21000
 
- drivers/phy/allwinner/phy-sun4i-usb.c | 34 +++++++++++++++++----------
- 1 file changed, 21 insertions(+), 13 deletions(-)
+CRM driver — crm.c
+  - Moved software voter selection from DT into SoC match data. SM8750
+    now uses DRVs 0, 2 and 3, compared with all six selected by v1’s DT.
+  - Added validation of voter IDs against the hardware-supported count.
+  - Changed completion IRQ lookup from array index to names such as "drv-2".
+    See IRQ setup.
+  - Integrated CRMC register mapping into the CRM driver and added crm_read_lut()
+    to return raw RCG configuration or packed PLL L/alpha values. LUT offsets and
+    strides live in target data; reads validate the VCD, performance level, register
+    selector and mapped-region bounds. The caller must keep CRM powered. See LUT API.
+  - Changed platform matching to the generic "qcom,crm" compatible, with a separate SoC
+    table selecting target data.
+  - Removed DT-label handling and the local field_get() override; made register
+    tables/pointers const; cleaned up comments and formatting. Firmware-disabled CRM now
+    logs at debug level.
+  - The existing voting APIs and active/sleep/wake vote flow remain essentially unchanged;
+    trace changes are formatting only.
+  - Since the CRM APIs are used by Qualcomm clock drivers (clk-rcg2.c
+    and common.c) that are built into the kernel, the CRM driver is also
+    enabled as built-in (y) from Kconfig to satisfy the dependency.
 
-diff --git a/drivers/phy/allwinner/phy-sun4i-usb.c b/drivers/phy/allwinner/phy-sun4i-usb.c
-index e2fbf8ccf99e..097dcd3e9e75 100644
---- a/drivers/phy/allwinner/phy-sun4i-usb.c
-+++ b/drivers/phy/allwinner/phy-sun4i-usb.c
-@@ -633,21 +633,29 @@ static void sun4i_usb_phy0_id_vbus_det_scan(struct work_struct *work)
- 	if (id_notify) {
- 		extcon_set_state_sync(data->extcon, EXTCON_USB_HOST,
- 					!id_det);
--		/* When leaving host mode force end the session here */
--		if (force_session_end && id_det == 1) {
--			mutex_lock(&phy0->mutex);
--			sun4i_usb_phy0_set_vbus_detect(phy0, 0);
--			msleep(1000);
--			sun4i_usb_phy0_set_vbus_detect(phy0, 1);
--			mutex_unlock(&phy0->mutex);
--		}
- 
--		/* Enable PHY0 passby for host mode only. */
--		sun4i_usb_phy_passby(phy, !id_det);
-+		/*
-+		 * phy_exit() may have run since the unlock above, and it
-+		 * holds the same mutex: only touch PHY0 while it is still
-+		 * initialised.
-+		 */
-+		mutex_lock(&phy0->mutex);
-+		if (data->phy0_init) {
-+			/* When leaving host mode force end the session here */
-+			if (force_session_end && id_det == 1) {
-+				sun4i_usb_phy0_set_vbus_detect(phy0, 0);
-+				msleep(1000);
-+				sun4i_usb_phy0_set_vbus_detect(phy0, 1);
-+			}
-+
-+			/* Enable PHY0 passby for host mode only. */
-+			sun4i_usb_phy_passby(phy, !id_det);
- 
--		/* Re-route PHY0 if necessary */
--		if (data->cfg->phy0_dual_route)
--			sun4i_usb_phy0_reroute(data, id_det);
-+			/* Re-route PHY0 if necessary */
-+			if (data->cfg->phy0_dual_route)
-+				sun4i_usb_phy0_reroute(data, id_det);
-+		}
-+		mutex_unlock(&phy0->mutex);
- 	}
- 
- 	if (vbus_notify)
+Clock drivers:
+  - Removed the separate syscon CRMC regmap mapping and
+    qcom_clk_crm_soc_data struct, as frequency lookup tables for
+    CESTA-controlled RCGs are now read using the CRM driver's
+    crm_read_lut() API.
+  - The PLL configuration skip logic is currently limited to Taycan
+    PLLs, as the PLLs configured during CESTA initialization are mostly
+    of Taycan type and use clk_lucid_evo_pll_configure().
 
-base-commit: 6bdfbe223ed4735073c299a6645ebd3faac3f51f
+SM8750 DT — sm8750.dtsi
+  - Renamed crm@af21000 to resource-manager@af21000, retaining the disp_crm label.
+  - Added the fallback compatible, register names and interrupt names; removed the label
+    property and qcom,sw-drv-ids.
+  - Folded the former separate CRMC syscon region at 0xaf27800,
+    size 0x2000, into CRM’s reg list.
+  - Kept all six interrupt numbers and the MMCX power domain unchanged, although the driver
+    uses only three voters.
+- Link to v1: https://lore.kernel.org/r/20260420-cesta-sm870-dispcc-v1-0-eb27d845df9c@oss.qualcomm.com
+
+---
+Jagadeesh Kona (8):
+      dt-bindings: clock: qcom,sm8550-dispcc: Add display CESTA support on SM8750
+      clk: qcom: common: Add helpers to control clocks using CRM
+      clk: qcom: clk-alpha-pll: Add support for CRM based PLL ops
+      clk: qcom: clk-alpha-pll: Add support to skip PLL configuration
+      clk: qcom: clk-rcg2: Add support for CRM based RCG ops
+      clk: qcom: common: Add support to register and control clocks using CRM
+      clk: qcom: dispcc-sm8750: Add support to control MDP clocks using CESTA
+      arm64: dts: qcom: sm8750: Add CRM property to dispcc node
+
+Maulik Shah (3):
+      dt-bindings: soc: qcom: Add CESTA Resource Manager
+      soc: qcom: Introduce CESTA resource manager driver
+      arm64: dts: qcom: sm8750: Add Display CRM device
+
+ .../bindings/clock/qcom,sm8550-dispcc.yaml         |   41 +
+ .../devicetree/bindings/soc/qcom/qcom,crm.yaml     |   97 ++
+ MAINTAINERS                                        |    9 +
+ arch/arm64/boot/dts/qcom/sm8750.dtsi               |   18 +
+ drivers/clk/qcom/clk-alpha-pll.c                   |   15 +-
+ drivers/clk/qcom/clk-alpha-pll.h                   |    3 +
+ drivers/clk/qcom/clk-rcg.h                         |   23 +-
+ drivers/clk/qcom/clk-rcg2.c                        |  226 ++++
+ drivers/clk/qcom/common.c                          |   87 ++
+ drivers/clk/qcom/common.h                          |   39 +-
+ drivers/clk/qcom/dispcc-sm8750.c                   |   79 +-
+ drivers/soc/qcom/Kconfig                           |    9 +
+ drivers/soc/qcom/Makefile                          |    2 +
+ drivers/soc/qcom/crm.c                             | 1107 ++++++++++++++++++++
+ drivers/soc/qcom/trace-crm.h                       |  115 ++
+ include/soc/qcom/crm.h                             |   93 ++
+ 16 files changed, 1927 insertions(+), 36 deletions(-)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20260419-cesta-sm870-dispcc-5e4fab72b53e
+
+Best regards,
 -- 
-2.43.0
+Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
 
