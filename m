@@ -1,72 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798220835;
-	b=Nwq3orCfq3oV6qiuJhv4IT5WGTtANqimg2bLMeybfkt44vs7Txz8MR7lpN64aWvZWAb0
-	 4AY6UoBZxn5smDkw4ZC+PYrTp70BFSxicednS8+veNoDK4qgwvb/6UXcSjcg4Y5lUTVzf
-	 tZPpj8YeOhlOyFkJjPLrPMq4X+/lyJG1iAsjrzA79M6dCjenZVs13VoUUyxwNc9XVgC6v
-	 i+4RXtutw8rHJjLlfPbdKoPbeFujyZpmbcq0pp2RnJAMOmxQxB07TLPxXZ6EsrcqqZ9Cd
-	 vWvQwfl9ITwNncriHOE82a7DS2itadR0Lu8mzZ8RwwqLrIh2thlYKZtg3BOOITOc3CA==
+	t=1798220840;
+	b=JgDkgEJU7OAbNG8L+P70B3ff9yVXcp2KWj65IqMpmgisj64+I5tHGktUW+mKPWSd/dve
+	 KQb3x1v0OIjWmVrflV0OFEQoFcogLJ/vMukdwIOiC59DpKkn59WuT42lwA7lOaEfUiG2f
+	 oGkvqgAzAY0I0nvSirjtFp5LYEJOyq1LkspIuBulBpwSAwd7aHAO9409qrWHk0ad77V0k
+	 dA4xW2O69i21x6F1KNr3BjWgOfGDBxmzGZ4JmKDhEwIOIWe5/02lZXBll6WIoJs3P+2JH
+	 EIEAWSVUG7hRpxPDXJmBIGTqkQFidmyGzsxGYFXRFoBc8eZOdFGZSRwf7th6DbsQQTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798220835;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=7PHDW6Ga85RiuwdtWeyznMRC1EnBnGaiJk8oxEKQ9jY=;
-	b=rH/n6cKW0Yra/9AQ9LAqxdVq8iXTMlrosSFQtES6TcnbHmG8n/sFybns5RSn4AjxrSDc
-	 wSrSgnIOF/+7jJbkWCcwYDIucMkWJpCEzuf/WrRqnjdJpZgfvT3yXP3rI9HGhNybrfVUC
-	 g0kNyM57LyLBbbHEWhifoVdD2dgNvsbdNPgiqkX5yRxNE+fASETLlQ9sJjQBvHSMjqomW
-	 A7oKffDm0ljI0kzQuigfD3boHV2QPrV5cJGuol5iJNaqYsmYfsq4yeXdPdRwlJfCiqnHn
-	 DEzHS6QHTjPoEVOXlXhXHs5pwp9Qyi1ElEV4oFRll0FZqCLktOpezHCMZI6ciwTv6Vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798220840;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=YbirxwYO+Q/5LzyE32Q8ESdqH3t6w3BAdZ6PV/kM3IA=;
+	b=pgsJeGhE/UH5tUwAuehIFwyVI+QTUpFZHL6EZjWXb0WAv74PQXP/RVTB00oC2c7/t0C7
+	 T6wLdKbwr8q5xSefX4XWxxm5s87IIU4S85cmEJB3HTW/o+w3g9dAOvP9m/nX9psuMxhgd
+	 IuOGiBDr9uS4OaDW49NAfp/8Oa22W6gxkDNKVpyF+pVpVOhQwpUEXSfl7aU1iVjoojFYz
+	 2S8RkA4a7YWCg+dPsR5kdFx7gyrTdG7U60ZPJxgMDOEHVNFYZ+Nxr4Rh44nKSf1z/IevW
+	 Vmqe3b8MCmCcNcSoF678ykLiSWuArOuOdPfzW/zwq/HAiETMBKVvxOgKKZSfkzjtd+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jmiw5OCs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linbit.com;
+	spf=pass smtp.mailfrom=linbit.com;
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=gAi6lyBm;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63364606A690;
-	Fri, 25 Dec 2026 17:47:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF087606A320
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 17:47:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF087606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jmiw5OCs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FC7E1F000DA;
-	Fri, 25 Dec 2026 17:47:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798220835;
-	bh=7PHDW6Ga85RiuwdtWeyznMRC1EnBnGaiJk8oxEKQ9jY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Jmiw5OCsMdd7Lfb+s/GjEVFPB2itm4rb50KdgUmGViMBBsCyN1dDFKaRNGEZiNmmA
-	 ae+qSwNyuFRYJ7duMjYoflu8FsfxlUU+ta0negnoKDvIz+wcKcikrUXKKlT0sMYQax
-	 ykRktcKK8WCynU1BeYmEMplvRVf3E2XO1dyof20oyFU5kERM4YpX2BXHclPH3OV0aB
-	 dn1eunC2wBloh5NxCOwUjcQoj37f0+KTOJ60+Ayy2Oo84yd7xOc648HfyQ6FKsYkjn
-	 hs83ufDhtqhAlZCY+KyjCsd2ZCZOE6ZbMZ+WrtmFIzSPtXPRtESuL9WsHbPyPCEtA+
-	 qWj5VWtlwyouA==
-Date: Fri, 25 Dec 2026 18:47:12 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
-	Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>, 
-	Jessica Zhang <jesszhan0024@gmail.com>, Marijn Suijten <marijn.suijten@somainline.org>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Jordan Crouse <jordan@cosmicpenguin.net>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Mark Brown <broonie@kernel.org>, Oleksij Rempel <o.rempel@pengutronix.de>, 
-	Jon Hunter <jonathanh@nvidia.com>, Romain Gantois <romain.gantois@bootlin.com>, 
-	Robert Marko <robimarko@gmail.com>, Bjorn Andersson <andersson@kernel.org>, 
-	Lee Jones <lee@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Ulf Hansson <ulfh@kernel.org>, Viresh Kumar <viresh.kumar@linaro.org>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, 
-	Ilia Lin <ilia.lin@kernel.org>, Harry Austen <hpausten@protonmail.com>, 
-	Yassine Oudjana <y.oudjana@protonmail.com>, linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
-	freedreno@lists.freedesktop.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-pm@vger.kernel.org, mfd@lists.linux.dev, linux-clk@vger.kernel.org
-Subject: Re: [PATCH v16 16/70] dt-bindings: soc: qcom: cpr3: add the GFX CPR
- controllers
-Message-ID: <20261225-hallowed-coua-of-force-cda7f3@quoll>
-References: <20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com>
- <20261219-cpr3-gfx-v16-16-34de6f321794@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=gAi6lyBm
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so26349805e9.2
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 09:47:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linbit.com; s=google; t=1798220838; x=1798825638; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YbirxwYO+Q/5LzyE32Q8ESdqH3t6w3BAdZ6PV/kM3IA=;
+        b=gAi6lyBm7nQjHaURjH/TyfE3E98KlS3JjfT3VF3ypSH+tkArDVMeG5G6HUGjESBLA4
+         6cUvQ9fcN/HuslwdG+0xViTEixceVmDvQfXJXJTHacD2/wAur/MaQ5/3XIHGzcMveOoe
+         P4kKIdcqGAFbKKSNS7vpvxpEOiDyJUgvhmgDYe8jrYXUTG1NVBkLk+/VPXhbNzbWAwkU
+         HdpX9xiyGkz/uXj8065719q5zaAMGTegY6hcMouNTCdWC/lhPODZ+vtr+m/Sv8aUQrWX
+         A1TePT73yz5DEaJXMqotw7OpEJ3jpmt95GnvzRVXYPeyKLQQ1Scvrypoc4bhM/zf66rx
+         OLHw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798220838; x=1798825638;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=YbirxwYO+Q/5LzyE32Q8ESdqH3t6w3BAdZ6PV/kM3IA=;
+        b=nkeXeH9q2Je3aOHOqtZ1E7DxljocyKYAtkWrDgjdtN8bf44hRHjzU7QAr1OXHJ2yt+
+         VcyteloupXdzsiR5hCdPBLt1mKwQytdKlDXKihdSwlMswik/dKiUzthPZlS+g7cNbERP
+         tfLNjQzoDFI3t9w/h45ryoVGELLOflzMLQyu/ZHHnEo8GpkvMO3qvnj3+eApBziGTwVH
+         wq5H75RPWWUdv+DSCzLQHn+Ks5spXFnkC5Jq4yS/uw90dFWlBxFDqie4b5GM14Ypmjja
+         cvrrpOccRztpvkTchgS3z6BeGcLd2fO7lxN3UVAXiswge65fWGii7OSktGGJggzgIgQF
+         gzbQ==
+X-Forwarded-Encrypted: i=1; AL+hErFWXxzfx4Ht6ZwRr5ilVZtGKeBgW22TsF90MxKOQ5M4y4ryYqdNzxedVWIyNsY7mEFl0cm6kIYdJADXXoA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGHJq/wfeWcEiL3kA+hMH3t3ewzmnb75SJ+mTfhqkTbiepGoBt1
+	x0erghdezrZfXr5DpyG0Vy86o5MUv11B84Z3z8R3e5G7NJXOR1MPvlenxfdkzBLiwzY=
+X-Gm-Gg: AZFdTZf2X6DvV6yUNJGSAPXx3RWmdMCSw0LeO1H5LmmRhwLNtINDW3kk7XuAHqvt2i0
+	JsL/2o0s3vD4ou9N3Yy87oBNYWtJMy6Blz7NpJU4RyUCrZCr4cepBsHp5IrpzfqJUK/LF17iS5H
+	lzRVJvr0bgn05yXcxolUAZupKHqq9++wJuGISDVMHaOo+/9j4Wo8E2rbEY62arma04qb/Js7xmT
+	lvrvcgxffaHtWtqMZCFrCYPfl3HOZQYlOD+sRnkdt/eCH7vTPa/tcJO+15wtyyGZT5UdAI5WN7f
+	ByKBltXLDCYlpzilv/mmiUO+n/mrcwxz7g+TQC08pq5DylqFhvUD3VSxPG65sRk/IAxv1mgqfS8
+	tWRa7Rq9OFQhYdbVV4xXR/Oro43k8kV7NLW23Nm4pO4iTJrjbsPY25k4dZxMZJAEug4/7VSPnlG
+	zCWqqpT+MzgSn0EVRPm0nMxWPeSaNrQgAJRcYh9hCHowFz2fEgicJM7dwS3vLsiE0d9aZZ9kxvO
+	T11JY5YFFNdQ5/nKIc325k2VBsA5K2mv0VyFhbTW8v6NU3n2IQi2i2Frb0qS7TTSRM0UMA01TqS
+	wHqTbCizdc+E1ksy9SX3t9DCzSy0/6AUR0ZBOP7ApeY21a19RwYKzT50m+tfV83SWGaNtZR+WNG
+	3dhUFL+r32LdXGYIgun7Mgg==
+X-Received: by 2002:a05:600c:474c:b0:4bd:9564:39cc with SMTP id 5b1f17b1804b1-4bdcf8b197emr191816265e9.20.1798220838170;
+        Fri, 25 Dec 2026 09:47:18 -0800 (PST)
+Received: from grappa.linbit (62-99-137-214.static.upcbusiness.at. [62.99.137.214])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5d3a5f4sm455484485e9.15.2026.12.25.09.47.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 09:47:17 -0800 (PST)
+Date: Fri, 25 Dec 2026 18:47:16 +0100
+From: Lars Ellenberg <lars.ellenberg@linbit.com>
+To: Jens Axboe <axboe@kernel.dk>, Alasdair Kergon <agk@redhat.com>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>
+Cc: linux-block@vger.kernel.org, dm-devel@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	Eric Blake <eblake@redhat.com>, Christoph Hellwig <hch@lst.de>,
+	Ming Lei <tom.leiming@gmail.com>,
+	Ville Baillie <ville@vmb-tech.com>
+Subject: [RFC PATCH 6/9] dm btree: add dm_btree_find_next_absent()
+Message-ID: <c4f304160af5abde15e15b9fa3d76340da8c0e57.1798220518.git.lars.ellenberg@linbit.com>
+Mail-Followup-To: Jens Axboe <axboe@kernel.dk>,
+	Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	linux-block@vger.kernel.org, dm-devel@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	Eric Blake <eblake@redhat.com>, Christoph Hellwig <hch@lst.de>,
+	Ming Lei <tom.leiming@gmail.com>,
+	Ville Baillie <ville@vmb-tech.com>
+References: <cover.1798220518.git.lars.ellenberg@linbit.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,256 +114,126 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261219-cpr3-gfx-v16-16-34de6f321794@oss.qualcomm.com>
+In-Reply-To: <cover.1798220518.git.lars.ellenberg@linbit.com>
 
-On Sat, Dec 19, 2026 at 01:11:42AM +0200, Dmitry Baryshkov wrote:
-> Besides the CPU CPRh, MSM8996, MSM8996Pro, MSM8998, SDM630 and SDM660
-> have a CPR controller for the GPU, which the binding cannot describe:
-> it has a single register region and its own clocks and fuse layout.
-> 
+dm-thin needs the first unmapped block at or after a given block to
+answer SEEK_HOLE. With dm_btree_lookup_next() that takes one lookup per
+mapped block, so a long mapped range costs one btree descent per block.
 
-There is some Sashiko feedback...
+Add dm_btree_find_next_absent(). It descends to the leaf that holds the
+start key and walks the run of consecutive keys from there, leaf by leaf.
+An internal node's key is at most the lowest key of its child, so the
+walk continues into the next child only if the run reaches that key. The
+caller passes an end key, so it can bound the time it holds its lock.
 
-> - MSM8996 and MSM8996Pro use a CPR3 controller with core, iface and
->   bus clocks. They fuse the speed bin, the fusing revision, four
->   initial voltages, the initial aging sensor difference and closed-loop
->   offsets for the SVS and Turbo fuse corners.
-> - MSM8998 uses a CPR4 controller with a single clock. It has no speed
->   bin, but fuses a limitation, a force-highest-corner flag and
->   closed-loop offsets for every fuse corner.
-> - On SDM630 and SDM660 the GPU has no rail of its own and runs from
->   VDD_CX through a head switch. The controller is described with CX as
->   its power domain and no vdd supply, plus the TCSR holding the GFX
->   memory accelerator selector. It fuses six fuse corners, offsets for
->   the top three, and per-corner LDO enable and LDO closed-loop enable
->   bits, since the vendor kernel closes the loop only while the GPU runs
->   from its LDO. The SDM660 controller is the SDM630 one.
-> 
-> The MSM8996, MSM8996Pro and MSM8998 controllers set the GFX rail
-> voltage and run the closed loop, so they require the vdd supply and
-> the interrupt, as well as the memory accelerator selector.
-> 
-> Each GFX controller provides a single power domain, so it takes no
-> power domain specifier.
-> 
-> The TCSR holding the GFX memory accelerator selector is referenced
-> as acc-syscon, as in qcom,cpr.yaml.
-> 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> ---
->  .../devicetree/bindings/soc/qcom/qcom,cpr3.yaml    | 171 ++++++++++++++++++++-
->  1 file changed, 164 insertions(+), 7 deletions(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/soc/qcom/qcom,cpr3.yaml b/Documentation/devicetree/bindings/soc/qcom/qcom,cpr3.yaml
-> index cc26bddd0b01..0c5462898a12 100644
-> --- a/Documentation/devicetree/bindings/soc/qcom/qcom,cpr3.yaml
-> +++ b/Documentation/devicetree/bindings/soc/qcom/qcom,cpr3.yaml
-> @@ -19,12 +19,21 @@ maintainers:
->  
->  properties:
->    compatible:
-> -    enum:
-> -      - qcom,msm8998-cprh
-> -      - qcom,sdm630-cprh
-> -      - qcom,sdm660-cprh
-> +    oneOf:
-> +      - enum:
-> +          - qcom,msm8996-cpr3-gfx
-> +          - qcom,msm8996pro-cpr3-gfx
-> +          - qcom,msm8998-cpr4-gfx
-> +          - qcom,sdm630-cpr4-gfx
-> +          - qcom,msm8998-cprh
-> +          - qcom,sdm630-cprh
-> +          - qcom,sdm660-cprh
-> +      - items:
-> +          - const: qcom,sdm660-cpr4-gfx
-> +          - const: qcom,sdm630-cpr4-gfx
->  
->    reg:
-> +    minItems: 1
->      items:
->        - description: Register space of the CPR controller0
->        - description: Register space of the CPR controller1
-> @@ -33,14 +42,22 @@ properties:
->      maxItems: 1
->  
->    clocks:
-> -    items:
-> -      - description: CPR reference clock
-> +    minItems: 1
-> +    maxItems: 3
-> +
-> +  clock-names:
-> +    minItems: 1
-> +    maxItems: 3
->  
->    vdd-supply:
->      description: Autonomous Phase Control (APC) or other power supply
->  
->    '#power-domain-cells':
-> -    const: 1
+Assisted-by: LLM
+Signed-off-by: Lars Ellenberg <lars.ellenberg@linbit.com>
+---
+ drivers/md/persistent-data/dm-btree.c | 70 +++++++++++++++++++++++++++
+ drivers/md/persistent-data/dm-btree.h |  7 +++
+ 2 files changed, 77 insertions(+)
 
-Are you changing other in-flight patch? Feels like that and instead this
-should be rather combined/squashed.
-
-> +    enum: [0, 1]
-> +
-> +  acc-syscon:
-
-This must have qcom, vendor prefix.
-
-> +    $ref: /schemas/types.yaml#/definitions/phandle
-> +    description: phandle to syscon for writing ACC settings
->  
->    nvmem-cells:
->      description: Cells containing the fuse corners and revision data
-> @@ -72,6 +89,146 @@ required:
->  additionalProperties: false
->  
->  allOf:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            enum:
-> +              - qcom,msm8996-cpr3-gfx
-> +              - qcom,msm8996pro-cpr3-gfx
-> +              - qcom,msm8998-cpr4-gfx
-> +              - qcom,sdm630-cpr4-gfx
-> +    then:
-> +      properties:
-> +        '#power-domain-cells':
-> +          const: 0
-> +    else:
-> +      properties:
-> +        '#power-domain-cells':
-> +          const: 1
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            enum:
-> +              - qcom,msm8996-cpr3-gfx
-> +              - qcom,msm8996pro-cpr3-gfx
-> +              - qcom,msm8998-cpr4-gfx
-> +              - qcom,sdm630-cpr4-gfx
-> +    then:
-> +      properties:
-> +        reg:
-> +          maxItems: 1
-> +    else:
-> +      properties:
-> +        reg:
-> +          minItems: 2
-> +        clocks:
-> +          maxItems: 1
-> +        clock-names: false
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            enum:
-> +              - qcom,msm8996-cpr3-gfx
-> +              - qcom,msm8996pro-cpr3-gfx
-> +    then:
-> +      properties:
-> +        clocks:
-> +          items:
-> +            - description: CPR core reference clock
-> +            - description: interface clock
-> +            - description: bus clock
-> +        clock-names:
-> +          items:
-> +            - const: core
-> +            - const: iface
-> +            - const: bus
-> +        nvmem-cell-names:
-> +          items:
-> +            - const: cpr_speed_bin
-> +            - const: cpr_fuse_revision
-> +            - const: cpr_limitation
-> +            - const: cpr_init_voltage1
-> +            - const: cpr_init_voltage2
-> +            - const: cpr_init_voltage3
-> +            - const: cpr_init_voltage4
-> +            - const: cpr_aging_quot_diff
-> +            - const: cpr_offset_voltage2
-> +            - const: cpr_offset_voltage4
-> +      required:
-> +        - interrupts
-> +        - vdd-supply
-> +        - acc-syscon
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: qcom,msm8998-cpr4-gfx
-> +    then:
-> +      properties:
-> +        clocks:
-> +          items:
-> +            - description: CPR core reference clock
-> +        clock-names:
-> +          items:
-> +            - const: core
-> +        nvmem-cell-names:
-> +          items:
-> +            - const: cpr_fuse_revision
-> +            - const: cpr_limitation
-> +            - const: cpr_force_highest_corner
-> +            - const: cpr_init_voltage1
-> +            - const: cpr_init_voltage2
-> +            - const: cpr_init_voltage3
-> +            - const: cpr_init_voltage4
-> +            - const: cpr_offset_voltage1
-> +            - const: cpr_offset_voltage2
-> +            - const: cpr_offset_voltage3
-> +            - const: cpr_offset_voltage4
-> +      required:
-> +        - interrupts
-> +        - vdd-supply
-> +        - acc-syscon
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: qcom,sdm630-cpr4-gfx
-> +    then:
-> +      properties:
-> +        clocks:
-> +          items:
-> +            - description: CPR core reference clock
-> +        clock-names:
-> +          items:
-> +            - const: core
-> +        vdd-supply: false
-> +        power-domains:
-> +          description: VDD_CX, which supplies the GPU through a head switch
-> +        nvmem-cell-names:
-> +          items:
-> +            - const: cpr_fuse_revision
-> +            - const: cpr_ldo_closed_loop_enable
-> +            - const: cpr_init_voltage1
-> +            - const: cpr_init_voltage2
-> +            - const: cpr_init_voltage3
-> +            - const: cpr_init_voltage4
-> +            - const: cpr_init_voltage5
-> +            - const: cpr_init_voltage6
-> +            - const: cpr_offset_voltage4
-> +            - const: cpr_offset_voltage5
-> +            - const: cpr_offset_voltage6
-> +            - const: cpr_ldo_enable1
-> +            - const: cpr_ldo_enable2
-> +            - const: cpr_ldo_enable3
-> +            - const: cpr_ldo_enable4
-> +            - const: cpr_ldo_enable5
-> +            - const: cpr_ldo_enable6
-
-nvmem cells?
-
-
-Best regards,
-Krzysztof
+diff --git a/drivers/md/persistent-data/dm-btree.c b/drivers/md/persistent-data/dm-btree.c
+index abfbbab8c7c6..e160707f4d26 100644
+--- a/drivers/md/persistent-data/dm-btree.c
++++ b/drivers/md/persistent-data/dm-btree.c
+@@ -498,6 +498,76 @@ int dm_btree_lookup_next(struct dm_btree_info *info, dm_block_t root,
+ }
+ EXPORT_SYMBOL_GPL(dm_btree_lookup_next);
+ 
++static int find_next_absent_single(struct dm_btree_info *info, dm_block_t root,
++				   uint64_t key, uint64_t end, uint64_t *rkey)
++{
++	struct dm_block *node;
++	struct btree_node *n;
++	uint32_t nr_entries;
++	int r, i;
++
++	r = bn_read_lock(info, root, &node);
++	if (r)
++		return r;
++
++	n = dm_block_data(node);
++	nr_entries = le32_to_cpu(n->header.nr_entries);
++	i = lower_bound(n, key);
++
++	if (le32_to_cpu(n->header.flags) & INTERNAL_NODE) {
++		/* keys[i] is at most the lowest key in child i */
++		for (i = max(i, 0); i < nr_entries; i++) {
++			r = find_next_absent_single(info, value64(n, i), key,
++						    end, &key);
++			if (r || key >= end || i + 1 == nr_entries ||
++			    key < le64_to_cpu(n->keys[i + 1]))
++				break;
++		}
++	} else if (i >= 0 && le64_to_cpu(n->keys[i]) == key) {
++		while (i + 1 < nr_entries &&
++		       le64_to_cpu(n->keys[i + 1]) == key + 1) {
++			i++;
++			key++;
++		}
++		key++;
++	}
++
++	*rkey = key;
++	dm_tm_unlock(info->tm, node);
++	return r;
++}
++
++int dm_btree_find_next_absent(struct dm_btree_info *info, dm_block_t root,
++			      uint64_t *keys, uint64_t end, uint64_t *rkey)
++{
++	unsigned int level;
++	int r = 0;
++	__le64 internal_value_le;
++	struct ro_spine spine;
++
++	init_ro_spine(&spine, info);
++	for (level = 0; level < info->levels - 1u; level++) {
++		r = btree_lookup_raw(&spine, root, keys[level],
++				     lower_bound, rkey,
++				     &internal_value_le, sizeof(uint64_t));
++		if (r == -ENODATA || (!r && *rkey != keys[level])) {
++			*rkey = keys[info->levels - 1];
++			r = 0;
++			goto out;
++		}
++		if (r)
++			goto out;
++
++		root = le64_to_cpu(internal_value_le);
++	}
++
++	r = find_next_absent_single(info, root, keys[level], end, rkey);
++out:
++	exit_ro_spine(&spine);
++	return r;
++}
++EXPORT_SYMBOL_GPL(dm_btree_find_next_absent);
++
+ /*----------------------------------------------------------------*/
+ 
+ /*
+diff --git a/drivers/md/persistent-data/dm-btree.h b/drivers/md/persistent-data/dm-btree.h
+index 1b92acd7823d..fe487edb194b 100644
+--- a/drivers/md/persistent-data/dm-btree.h
++++ b/drivers/md/persistent-data/dm-btree.h
+@@ -117,6 +117,13 @@ int dm_btree_lookup(struct dm_btree_info *info, dm_block_t root,
+ int dm_btree_lookup_next(struct dm_btree_info *info, dm_block_t root,
+ 			 uint64_t *keys, uint64_t *rkey, void *value_le);
+ 
++/*
++ * Finds the first bottom level key >= the given one that is not in the
++ * btree.  Stops at @end, so *rkey may be @end even if that key is present.
++ */
++int dm_btree_find_next_absent(struct dm_btree_info *info, dm_block_t root,
++			      uint64_t *keys, uint64_t end, uint64_t *rkey);
++
+ /*
+  * Insertion (or overwrite an existing value).  O(ln(n))
+  */
+-- 
+2.53.0
 
