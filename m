@@ -1,102 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798195297;
-	b=HtHHUMgG1Iy2UvwoCbbXzazV+ckNMVa/zgN+uCcFwjshP469vpow/i+Q0KdSTroDLswc
-	 B+B+sKJOfEyfvTF3N5HcYGPDT3oyZJrWJvc8Eue1PtuQjnyzLEC5HEOAbICbaGYVxZMQj
-	 MDX1B1tuwCeSLO1vLbqM8kpi19niZRpWOvMBhZH1RejqdMxYjuXULecNn44z12soE+FDL
-	 HAH/ak6JnfgcmlH1Mbffqok8uiNx7ifoizjhtCtwMZVuAHWn+afiCboIYoFao01LHntdg
-	 sqUrsFnu0fITs/FgTN5d1/chhJUjfje8+BvhtuSHLuB2ejuEe3eSiPTuUuecy9cjVTQ==
+	t=1798195499;
+	b=zvh/j90bzfXZWv2OPDWAPbqFavRrfAycN1KrRzsJy9CuVh0Wvk5OQU3MvWNhUlIBGEjL
+	 UfJYpD4c4jlKINkYa+KcpGPAIaTRu1kvlX3Z5qaqIYpRgbZHWwocU8SsIZcV1zPA1tUL7
+	 +I7c0QRfocTD+M+Chcy5z8bMex3vfV1wlnLnfVJ70ag1p6MVswMHQW2Ucb68v0fm1rAJO
+	 000tDctMYxc8rpbwnoJLUaLuVIyC2i6hB/2NPtBJ+qj6l7k9L8i+jNFHH08tSZadcGFjs
+	 TR5acvNHuWdzYWSVRaiSZLlimHW1RXnpWQyDOMw4IGI0p/NIaRnNeJGhNO7zNtceZ8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798195297;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798195499;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=OixJmzInzLoui4p847skzVU/xAEYaUIzGK1LAIN5fQc=;
-	b=XyothrP3AbDZSnwt9bU+TsYPGiNkLlyo+1zjH3f51gHnC0D7jFzKK1nvOHkHLllZ6ueb
-	 40812ohfDDY5o/M2r7sM0ry2JeDvC/zjeT4quTOchtimp6NZAZozV9/LG0bVyRhijdCZh
-	 uizRfb68qrmHTNz6EDbbcCMNdJd7RGskt51+wks1BTDgywi2I4DL/DA+7H4i/UC0UdgRk
-	 QKogW3sYXvoMP+Lq5kDWi9Th0/zU6cfRWLg5YtEJQxvjdWbBOYy52Mib8hwes2uXivRsM
-	 3lLdAhhYHso3HvFtM6fidI2T3h5kJeEsDy/gmQqsLjOOBdoEOEorcCipa4WAIui0+vQ==
+	bh=cA8Pe4zZZgP7OyVzmepBcIUVofcmbQN9QTkAyoQWAVE=;
+	b=u9s5zgK+uFm8UGJjH83OKfyq7sY6NGm1sPUHkKBfBeONvqzkpR/+f1z1bUg6k1dGd89x
+	 Ol5vIOJtIjMq7Ckl80Mr7RzVT8k3FyrYgNLkpacV/UTxKFQf2+m7TLTJQQY1l3qPAXOvH
+	 4u7nczjvTyfQMbNgYDb2BB+P0S/Yki3PEUMMESTcxJzMaItO+7R7qtY/uTqMOrW0e9MQl
+	 PBgb94v0fvQu4sde/GHiJYfNP5oEujJTBHI0+xDdmL8vFzfXLdrw/OE0stxPiIVt7hrli
+	 3HoC/XmLkcUpbNclxDQemmC6VVIadexdFv/Hfv/DKQX9G3jqISsNNwZ3+YlRXc4x9Ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jZ7VsK4u;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=sPlxAV7d;
+	arc=none smtp.remote-ip=115.124.28.145
+Received: from out28-145.mail.aliyun.com (out28-145.mail.aliyun.com [115.124.28.145])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10546606A320
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 10:41:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10546606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22279606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 10:44:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22279606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jZ7VsK4u
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ef905a69b2so2158763f8f.1
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 02:41:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798195295; x=1798800095; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OixJmzInzLoui4p847skzVU/xAEYaUIzGK1LAIN5fQc=;
-        b=jZ7VsK4uO6qxLe6bTqnKuHFQld5ZbMckfqtLDZ3lYfQgUNOEI+F+nE93koYICh9xNC
-         yxpoYeqrZzNZkhZ1fJTRCLn5zQSrd3/Yp+t/KKwQ4b6ioa8tapSwjw4u0S0LTICQpBgp
-         nZqz+Y0cCfVJkYJhJpUw+ZZRWt/lrpYLudZfiFOhClnoDGfTz8dSnxEWp0VNU75gFEFv
-         yU/SoLU9bQiMPNq9EyvQ0LLLKABjsV9uvcoK0iLY27FVELDi98aAXPbU8wgjMbkriFus
-         I338u5Zzujy5PesHrzKCKRfQRRSEmEBd+i1Z6J6Nz7pjyiUuYrTbc1liUhsgslCSvm5/
-         2GUg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798195295; x=1798800095;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OixJmzInzLoui4p847skzVU/xAEYaUIzGK1LAIN5fQc=;
-        b=nngbN3p2p/0TkLlG2mFO0aurQxh++kS8mTrM3ipnZ+KaSJ5OR60WtH8dYTJy8w/dTt
-         DoVjz6h2hnbIaV0GyUxix7nuV5b4Auwjm9BwpIOMBpKSkIvijL7cET2uSbQNBW5WCBVp
-         gWV4sSYzJfxlMnr//6JrFGymjc/bjMCt2FBCmKjlMoB9QMQ2xWKigF5nzGCRSBSFbAe9
-         aHWaLtoYGhHn8Y6Kppzlj7OhnU3rcNVSqHu3MZNJWSoQPy1NmZsBTIZ9rr1+dyErjS2F
-         MC9fkzNGgMoHu2dPyObweppyWVTVlMmA8ANPOYAOjZ0FWyck8QifR0+SKucp7u8dy2Yn
-         OxgA==
-X-Forwarded-Encrypted: i=1; AL+hErEuRzdEjkN2mKwPxkSTv7Wrol6Yrx1CUO/FqufNPrDqOp3eprEC/g7l0GsH5dREJzt/HeD7Vf71L/htLiw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGC75HtvZ6rqcM5C6DQGGmnkiVyBF+V0ebRqXc7xkmpUN+P7xms
-	EOZjvwuH7HTGGXbdirKN+wllo0q9br60tWV8X6V/3lWf4z/VAOLlS3LT
-X-Gm-Gg: AZFdTZds7DnSYDAIoOR2TwIOrw+HBQYEi38e2ZwlWlurMAcb53djAykQF0cTlxxpk3p
-	M/62TInKJk/IMouSZzt3DUoOjd4TayawKTwF7anOIeCwiKRrEC7u1I9MfKShiu8VlXQhvDEHKY+
-	7HRpXPDhx6CtqkWsvIoXcix3fQ2qBgBssnznQkABfo5Ko8nFd+dvZ0bWldEPtY4TQjEAkL5vAjq
-	W8ythJd96uKH0ov+pfusGvodmZCTDs26fr18qb7QcMNkYDofxPzQtYMD0Gj230Yl1BmjBekGUWH
-	D0Asd5NkS2OtqYcXJlIfa+L1jokJPaWOAf96omyQimR/yxvcuuFfJSKFgEl5mcLkbdxongfN1/z
-	XmBZEO1F28Qe8J7+cr6YjDU35YKqRIBSuVZh7pC/RycW7a5qG38E78ypr3SsplFKYfjEvFNydMv
-	uIiUK5Y63zs49SxWpVyyZRDYf0olPNiHa9eRIMR4wwySO6/HVrepnmaYm0ZERMs5/gLqWIL6o9n
-	uZxTjDsgXUjtHsJ7cxjo7T2+i7LxDTV8z8j6gkL4AvMmazfzLrgDtp18RD8m0T3V8WvdQNzIY91
-	jXEGLaZOI52b8Dk6Zp3ED16sSUUFM1ed3JnJCBB7BbXYNnQ++N5ubfsVj0qfkwaH11gg4K+guPq
-	tmw==
-X-Received: by 2002:a05:600c:3acf:b0:4bd:8956:753a with SMTP id 5b1f17b1804b1-4bdcf8b091emr200767375e9.24.1798195295167;
-        Fri, 25 Dec 2026 02:41:35 -0800 (PST)
-Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2bab3baesm57155215e9.9.2026.12.25.02.41.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 02:41:34 -0800 (PST)
-From: Mehmet Fide <mehmet.fide@gmail.com>
-To: Andi Shyti <andi.shyti@kernel.org>,
-	Oleksij Rempel <o.rempel@pengutronix.de>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Stefan Eichenberger <eichest@gmail.com>,
-	Wolfram Sang <wsa@kernel.org>,
-	linux-i2c@vger.kernel.org,
-	imx@lists.linux.dev,
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=sPlxAV7d
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1798195489; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=cA8Pe4zZZgP7OyVzmepBcIUVofcmbQN9QTkAyoQWAVE=;
+	b=sPlxAV7dVOGUFrM0C4FABgINs/RQ0rGTJeQV5pQWzqFJzOO5/QfTRYWYfvDFEeXZ3NbTaBsZWfqkdy4EmVNQJgD+d2lzhnBWpAR7ZwFP54jF3JEBO/tMQxHVdhLepXjUkO5UrTVziMkkUOGQa8AjYdSo5Oa56uvb0FKUQamlCVY=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.04890548|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00290493-0.000969069-0.996126;FP=2373821544761632398|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045023102;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kVsKLgV_1798195487;
+Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kVsKLgV_1798195487 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Fri, 25 Dec 2026 18:44:48 +0800
+From: Fang Xieyan <fangxy@xiaopeng.com>
+To: Liang Yang <liang.yang@amlogic.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	linux-mtd@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	mehmet.fide@screeningeagle.com
-Subject: [PATCH v7 0/2] i2c: imx: fixes for a DMA write that is not acknowledged
-Date: Fri, 25 Dec 2026 11:41:31 +0100
-Message-ID: <20261225104133.1249134-1-mehmet.fide@gmail.com>
-X-Mailer: git-send-email 2.56.0
+	linux-amlogic@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] mtd: rawnand: meson: reject out of range CE index from device tree
+Date: Fri, 25 Dec 2026 18:44:43 +0800
+Message-ID: <20261225104443.91350-1-fangxy@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,54 +70,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Mehmet Fide <mehmet.fide@screeningeagle.com>
+meson_nfc_nand_chip_init() reads each chip-select index from the "reg"
+property of a child node and passes it directly to test_and_set_bit() on
+nfc->assigned_cs. Only the number of entries is checked, not the values.
+assigned_cs is a single unsigned long, so an index past its width makes
+test_and_set_bit() access memory past the field and corrupt adjacent
+members of struct meson_nfc.
 
-Patch 2 makes a NACKed DMA write fail with -ENXIO at once instead of
--ETIMEDOUT after DMA_TIMEOUT. Patch 1 ends a transfer under the lock of
-the interrupt handler, so that a late handler cannot end the DMA wait of
-the next transfer.
+The binding allows indices 0 and 1 (MAX_CE_NUM is 2). Reject any index
+>= MAX_CE_NUM with -EINVAL before test_and_set_bit().
 
-Tested on a Colibri VF50 with PREEMPT_RT and with lockdep.
+Fixes: 8fae856c5350 ("mtd: rawnand: meson: add support for Amlogic NAND flash controller")
+Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
+---
+Base: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
+Boundary analysis: MAX_CE_NUM is 2 and the DT binding allows 0 and 1.
+assigned_cs is one unsigned long followed by bool no_rb_pin; an index of
+64 or more accesses past the field. Rejecting tmp >= MAX_CE_NUM also
+covers the smaller invalid indices. The log format uses %u for the u32
+tmp variable.
+The device tree is trusted configuration, so this is robustness against
+a malformed DT rather than a low-privilege attack surface.
+Testing: compiled meson_nand.o for arm64 with GCC 9.4 from baseline B
+plus this patch; forward and reverse apply passed on B and C; a pure
+boundary model (not driver or hardware execution) accepted tmp 0 and 1
+and rejected 2, 64, 128 and UINT_MAX before bit operations. C was not
+compiled; no hardware run.
 
-Changes in v7:
-- 1/2: start leaves the state idle and clears I2SR_IIF (Sashiko)
-- 2/2: keep the NACK in the state instead of i2csr (Sashiko)
+ drivers/mtd/nand/raw/meson_nand.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Changes in v6:
-- 1/2: handler lock instead of synchronize_irq() (Sashiko)
-- 2/2: read i2csr under that lock (Sashiko), Reviewed-by dropped
-
-Changes in v5:
-- 1/2: new, synchronize_irq() in i2c_imx_stop() (Sashiko)
-- 2/2: was 4/4; 1/4 to 3/4 are in i2c/i2c-fixes
-
-Changes in v4:
-- 4/4: end the wait only while I2CR_DMAEN is set (Sashiko)
-- 2/4: no Cc stable (Frank)
-
-Changes in v3:
-- 2/3 split into 2/4 and 3/4 (Frank)
-
-Changes in v2:
-- 2/3: new, unmap the buffer of a terminated transfer (Sashiko)
-- 3/3: check the acknowledge of the last DMA byte (Sashiko)
-
-v6: https://lore.kernel.org/linux-i2c/20261224153537.321345-1-mehmet.fide@gmail.com/
-v5: https://lore.kernel.org/linux-i2c/20261215182952.2883404-1-mehmet.fide@gmail.com/
-v4: https://lore.kernel.org/linux-i2c/20261208181036.1795541-1-mehmet.fide@gmail.com/
-v3: https://lore.kernel.org/linux-i2c/20261207172344.3616028-1-mehmet.fide@gmail.com/
-v2: https://lore.kernel.org/linux-i2c/20261119134225.265242-1-mehmet.fide@gmail.com/
-v1: https://lore.kernel.org/linux-i2c/20261113073250.1037215-1-mehmet.fide@gmail.com/
-
-Mehmet Fide (2):
-  i2c: imx: end a transfer under the lock of the interrupt handler
-  i2c: imx: return -ENXIO at once when a DMA write is not acknowledged
-
- drivers/i2c/busses/i2c-imx.c | 75 +++++++++++++++++++++++++++---------
- 1 file changed, 57 insertions(+), 18 deletions(-)
-
-
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+diff --git a/drivers/mtd/nand/raw/meson_nand.c b/drivers/mtd/nand/raw/meson_nand.c
+index b8834aa96e81..13f7b99ed51f 100644
+--- a/drivers/mtd/nand/raw/meson_nand.c
++++ b/drivers/mtd/nand/raw/meson_nand.c
+@@ -1413,6 +1413,11 @@ meson_nfc_nand_chip_init(struct device *dev,
+ 			return ret;
+ 		}
+ 
++		if (tmp >= MAX_CE_NUM) {
++			dev_err(dev, "invalid CS %u\n", tmp);
++			return -EINVAL;
++		}
++
+ 		if (test_and_set_bit(tmp, &nfc->assigned_cs)) {
+ 			dev_err(dev, "CS %d already assigned\n", tmp);
+ 			return -EINVAL;
 -- 
-2.56.0
-
+2.50.1
