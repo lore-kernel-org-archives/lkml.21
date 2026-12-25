@@ -1,87 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798198108;
-	b=YOmGNiK3ShlcyDQJv2Gpo4lf30xFZkJb0/56nsG8sX0O1igkkurLTKAHOXjXYb+FP3+a
-	 uYysNFjDMvgbpxH+2ay3J+ORr8/G/T95Muwq85hxKqn2KtowWSFl3keNBgGm/RTRn3CwV
-	 ixQ23vEnA0AcTX6o/gOY0T3Ivc15X8d0ciZe9QwBbw1FlumiAKUSTinzJHtTY/XTN7EpA
-	 F9sVrLRAWtiw8U8YBI1Jmgegdjw2F6ikxz8gSlE31NYqsV7FQnxb+C+6rMoC2GQd+dASO
-	 JJb8bdBzbWC0IQsQq2p1Op4SDNk+Ru8AG3RkmLOc+o4Nxj3M7l1kT2chTbVIod18SOg==
+	t=1798198172;
+	b=c0CeDvnISasFOJsSTHfv7w37pO49ZvS6ygOsh7TU9KBIxz724O5NrJuQwRv2PA1h+SnW
+	 cdX5+aA1C6xpz2OknvF7oc1xDlp8+0bdDJrjFu8Ba0Z4lEL/hppKC3vMv5Am2SLDeINU0
+	 bAyFG+UKfGchBL80BaKomzjQBeQ4xBvgd1p20btBJVrTeYAZwIpM3KpWg8mNmLv8+MusW
+	 VAIHnwb0HAYkz6/7AKvyha1qiKG2rJDST7B2iQi7loJelQ2kYcPhuiG+CWg9NGySiQ8Uy
+	 qyzkRpbqmdtLqNesFSDloocD13FrDB5W1rSgwBx4J9zCUAed3CAPshtcSlJ6eSXywGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798198108;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Scanned-By;
-	bh=09iyWIW6819xKkQ2hwUZCKXB8XnGdJxbqixmUfi6a78=;
-	b=Z1Qy+8KZpR+hS16wGTmVlCeqpgYFs4NB2xWpv4MVndtZYkZ74HTaAgFsQv8WWJoj+AJd
-	 y1tsH772XWYLNj4CrW7/wGV5wqBlHoFHUoNpbExzlKYWxegMqRZHwCnnHQsxcBeqPIZ3j
-	 qPYSx5tV2IKGaPwAn+F4DykaLhjNYFt2eg1k0pUe67619MxSOCU9DIQppGFryXgmtMdjh
-	 PDUDKKWqK9w948q8gNjRnstqjs7zXwaiTiTmM1mHQkWy7Xrvji/GWi+iPI9yzvdEcrerP
-	 bdIsOw4JYv5WUU0yWP+FbYEO3+K0rMM941kDfQb/7DHvt81uc4HdwFDQIYjT9oLdBIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798198172;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=1JtALkWlnloE+ifajVgeAu7R4J/Q3zQXnO0RRiSe5hM=;
+	b=DzmpB29b08N++dM/x9Nlfho06fZTRJ0aIVixWnTDUlAWbA0dcMt5WqGni2Ie3mIBAl9I
+	 O85IY4Fg7byWdR2yBCihyjDIx7rybFX+cSChZU1MbKL+IWoqLU7n80ghQbHIxV91kpTue
+	 4U60WQBtlMc0TauCH1oP224+rzvcSP/v1ohKW2zLGEbgBiMFWIBJDB1rVpp5eLd+zcLiS
+	 4+1jALcGvxKi5BwORR9wEDsBgV2J6bytLcx4OLADLlx1R88E30hsjEFAZdGhV+3O+AGLm
+	 wBjNr+htj/ETEKkEy2VbH3Tp7jfBOvrzXO/6vqdwKImogsnWFhdvborf6hdsAriODWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=da6VD8B5;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3442FHa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85909606A31A
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 11:28:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85909606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90A9B606A31F
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 11:29:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=da6VD8B5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798198106;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=09iyWIW6819xKkQ2hwUZCKXB8XnGdJxbqixmUfi6a78=;
-	b=da6VD8B5h6G54/NSghq5C8u6EfBdeBhlZx6ffThV0p5/A2wex32+LOgYTMC4saoqdA9cFx
-	ueKGgUKg/3L8eZ/TTv+tmInjwOwyagFIxlyUJrktjCXp/hdJOxuCMwWw4LHuJ6dzCI/m8u
-	mxcdX77LjmaL4DB9L8THR6lZ/TQQZuA=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-504-aElOW272PP2aBaG9GcMKHg-1; Fri,
- 25 Dec 2026 11:28:21 +0000
-X-MC-Unique: aElOW272PP2aBaG9GcMKHg-1
-X-Mimecast-MFC-AGG-ID: aElOW272PP2aBaG9GcMKHg_1798198099
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 238DC1800471;
-	Fri, 25 Dec 2026 11:28:19 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 26FFD180063D;
-	Fri, 25 Dec 2026 11:28:14 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Fri, 25 Dec 2026 12:28:18 +0100 (CET)
-Date: Fri, 25 Dec 2026 12:28:13 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: Nikolai Dokutovich <ndokutovich@gmail.com>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	linux-trace-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] uprobes: Fix 32-bit offset truncation in
- find_active_uprobe_speculative()
-Message-ID: <ay5TTb274BEuQVMZ@redhat.com>
-References: <20261215221644.79-1-ndokutovich@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3442FHa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60FC31F000DE
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 11:29:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798198172;
+	bh=1JtALkWlnloE+ifajVgeAu7R4J/Q3zQXnO0RRiSe5hM=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=U3442FHa4YbTwTkfiaBnT23f1+Wiqo6xu+0QwQWo1rlT26O1iFQaDyojkb7p4f1WX
+	 /o0UAmq53jYrAsOvd27opjrvrRwEib/LcopwaoM10DRFSqeLdABofI3BP4tlg4IJLH
+	 mT6CDyp14Q2kuUXo1GEnBDvnOVUdBXmzt/r1rZRkKasYL2TxR3zgHxlMuJUsXoyQkb
+	 b/nEBTCYEJ4y2bNm3UpsD1BAzqHt0JLMovCwbc2HZMAWMJu5l1ltSn8YxN/2TNL2bD
+	 pfdXatHsgCIsJeGvEPQPiMXnH1Zysge1tUc0hU7bAc4aze6SpVpIcXhJGdSVbXdoIR
+	 FZm0ZcXzxckTA==
+Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c5c70874c0so1550645e87.3
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 03:29:32 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHYaBar+cWlgYLxopVOuXog300yi2bJ8nVo8cI+Yj1oAmoBuiaRI2ZuRv3Ux0CoNGjvJacyUbgBSzvNxmI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFvzarqA5Ol+Zudw2KVXq2RNJDQFHeiLvg12mw3z60oDB8bFdPW
+	YvZ/h3gV2CbNANfgFf1f09SxwsAo7LWs5QZRr04fCGYXjAZyhmD+w7DvJK0x2Hic29YIDVD6McD
+	D/YQVpwZ+FSq6u3ElrJoDiRkaRWMXqaA=
+X-Received: by 2002:a05:6512:158d:b0:5c5:819c:e843 with SMTP id
+ 2adb3069b0e04-5c5a3f1b29cmr2834451e87.53.1798198171121; Fri, 25 Dec 2026
+ 03:29:31 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,22 +59,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215221644.79-1-ndokutovich@gmail.com>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+References: <20261220061151.1717174-1-liuc63@xiaopeng.com>
+In-Reply-To: <20261220061151.1717174-1-liuc63@xiaopeng.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Fri, 25 Dec 2026 12:29:19 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=xaiopxOvcQ2smSB26ZLnn4n_tDP8_913F8UL27vQLqQ@mail.gmail.com>
+X-Gm-Features: Aa3M54ovf85QAKxt7d8QUg_MUROjLyqxggiEZkwnfdmwuwLjik1GcfuImL_zwGI
+Message-ID: <CAD++jL=xaiopxOvcQ2smSB26ZLnn4n_tDP8_913F8UL27vQLqQ@mail.gmail.com>
+Subject: Re: [PATCH] pinctrl: microchip-sgpio: reject an ill-formed port range
+To: Liu Chao <liuc63@xiaopeng.com>
+Cc: Steen Hegelund <Steen.Hegelund@microchip.com>, 
+	Daniel Machon <daniel.machon@microchip.com>, UNGLinuxDriver@microchip.com, 
+	Lin Qiaojie <linqj@xiaopeng.com>, Bartosz Golaszewski <brgl@kernel.org>, 
+	Lars Povlsen <lars.povlsen@microchip.com>, linux-arm-kernel@lists.infradead.org, 
+	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/16, Nikolai Dokutovich wrote:
+Hi Liu,
+
+thanks for your patch!
+
+On Sun, Dec 20, 2026 at 7:12=E2=80=AFAM Liu Chao <liuc63@xiaopeng.com> wrot=
+e:
+
+> microchip_sgpio_get_ports() validates every range it reads from the devic=
+e
+> tree and then folds it into the mask of the ports:
 >
-> --- a/kernel/events/uprobes.c
-> +++ b/kernel/events/uprobes.c
-> @@ -2484,8 +2484,7 @@ static struct uprobe *find_active_uprobe_speculative(unsigned long bp_vaddr)
->  	if (!vm_file)
->  		return NULL;
->  
-> -	offset = (loff_t)(vma_start_pgoff(vma) << PAGE_SHIFT) +
-> -		(bp_vaddr - vma->vm_start);
-> +	offset = vaddr_to_offset(vma, bp_vaddr);
+>     if (start > end || end >=3D SGPIO_BITS_PER_WORD) {
+>             dev_err(dev, "Ill-formed port-range [%d:%d]\n",
+>                     start, end);
+>     }
+>     priv->ports |=3D GENMASK(end, start);
+>
+> The error is only reported. With end past the width of the word GENMASK()
+> shifts by more than the width of the operand, and the resulting mask no
+> longer describes any port of the device.
+>
+> Reject the range instead of using it.
+>
+> Fixes: 7e5ea974e61c ("pinctrl: pinctrl-microchip-sgpio: Add pinctrl drive=
+r for Microsemi Serial GPIO")
+> Cc: stable@vger.kernel.org
 
-Acked-by: Oleg Nesterov <oleg@redhat.com>
+It's certainly not that serious. Tell your agent to be more
+conservative in slapping
+on stable tags to stuff.
 
+> Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
+> Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+
+This patch is a bit overzealous, I won't apply it until I get confirmation
+from the Microchip people that this is something they want in their driver.
+
+Yours,
+Linus Walleij
