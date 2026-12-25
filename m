@@ -1,94 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798186636;
-	b=AmZ0LzCv8SJSWdhvB7k2ClE6rZgyDjqEuXi0tEPpWH2ckzwoFcsBrhduJVxceid+YPm8
-	 UEmAnDxaoSRlmkq91QMIUm8IhFf1zy8Tmr0ELLoEvvSRpDvrLk7UzIeIErFQE33bJYo61
-	 jqVzUn9bKXMN0CbLKejUup8lGwkq3KGSsyFgNEiJBNbzqVba7HP44F/z8hVRgVg9kJ3Yk
-	 +TaZRrGzASL1qoCJGjpdmUv4XpxEZ5Nj7pkglBF87efMfocJj7OcxNKn8rBHP9VFiZWYe
-	 gflPF7oUl7hHyg8UtwyHgx91hSGHMZZdqOFLBn5sO5zu9f76lvzOr74qDTlnkI5krvQ==
+	t=1798186646;
+	b=d2FAYU66PeQaInvF448qB3+H17cMGTYletY4GJBxq5s2hYncBeJTmsAjDQb8NzRh7I4j
+	 nG4fUMEBnk7Eg21fEiJ4t41HKtsSptVR8EHgjlxeHco+czmujmm95c1h9YWExnYzmAWSB
+	 uzDSuvtDQs9zyY7JAO7++301OsxwLgefsEuzZamC65JQgfWUhurIHtrtQF5aE11sp+Tp6
+	 YycW8rMT2GOxkAXTJFJSdmROpNAWxYRU+jffNKQhxxI2p7BsiFA0eTyG+28teklYDzHPH
+	 /xi9y5G/kmucm9c6xXt6Vr1xwN8nziuZtotoPaTuBVo/bRSsckEckdo5lNN/Wp75iMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798186636;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=GVT/qgYWvP/l+1mGhPhq0+R6lbc2DNpnliJm3SbQ1DQ=;
-	b=RX2UPwbFFIKLZj4wYNg10w0JxuNRoA9Y+8boqz9BAx1Qt/233KqEhDE2v2pNsPj3Foli
-	 wvngKTH7N1hc593DmG3W9NI+CuW0D6FdclkZVjv/yBiLWX0ofAHRXxuUXMZmU70/n3YAO
-	 pW/oRkMbi14SlAjURrDuMQMgcjjmY2LJmsOIOapZNtvACWP6mWJIBixu2RLXY78cMpBD+
-	 0PODR4UjedZRqsoLZXJUyYmUrz++M421Tgs5EEbgOtp5y6ZwKwoDRviaCmF0ANdPCRDEa
-	 zjltA8/Z8hkVJMsSSh6ci5+k3e33b0RwVAyftU9zami9XfqwMikSrpFZSqb60iaYQyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798186646;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=l7R2CSZPx+mzl86IMll5TzXGEscthseHoNuXiC9wYCQ=;
+	b=s3Rg7XE40RJ5yQYacIHB+1fWXT0ptd2wH9S8owlrsQbFJgDi2rkfLyOMOg2gJ1OEd677
+	 gplzb63fppwxbMPSUN9gDp/fB7h34gdkDEoJ9whfke6h/BZ6CEHBvXyoFJpI9FwoAMgUI
+	 ErolvNz3v5ggXl0RbQHeKVGqxatPMxd2UJAjDah7BqoRDSMXcko5oaZ7gQ7ytk15AxDlx
+	 3qn/mLyCGWDsCCA/dk+zUv2S79Eu/QxvZIwgyfD4hpJh5CAd61cksYiauB4sGhDPkyPCn
+	 k69LCXOpvAF/nvKomAh2Nbi5mB9rz4esVUiRjAC2AKlG6JHkSxiloi79zgOdm1MHuFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jb+z71G+;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LBeEQHKv;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F030606A31F
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 08:17:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F030606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9203606A31A;
+	Fri, 25 Dec 2026 08:17:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9203606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jb+z71G+
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1d46385cc95so9107c88.0
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 00:17:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LBeEQHKv
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798186635; x=1798791435; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GVT/qgYWvP/l+1mGhPhq0+R6lbc2DNpnliJm3SbQ1DQ=;
-        b=jb+z71G+IzYTIpTS3LTsCg70xzxKS2Js0VWth82rY4HZP4BidqSMyZqBHvEwrRP9m6
-         zqnQkMAxNikYYzgLmeNoBteAv76+ZzFc8i5hC60L3brlzNuzBmWW++aWhA1UczteBYHp
-         Fl9n8Mr1BLUUNswNVR0uhQcHZMbUXulv4fwFjD8O0S4Skx7NdwlVvdAgXS/Gn5bcdLTv
-         jWwuw275q7q9q88L0mj4Hb7dhOT37NT8Abs5beoUTzByuY5TJmzou9Fu7F5ff0JbHZaZ
-         jDJXBuDJA5AaB5W40/65HFbDmzKtTaEtrqTpAKmupI8+axZxegJMLkyZVqW7js2MasrJ
-         IRyw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798186635; x=1798791435;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GVT/qgYWvP/l+1mGhPhq0+R6lbc2DNpnliJm3SbQ1DQ=;
-        b=fEocOOQ4/+VaBe6R/onKFs2poq7seujv4V/CdfsQnqIHL1nFevTwO9rlPPOkbDQcRb
-         R1vbfnk8935XLEVTXfNrYwZkS1BVqc8iL6x5JhmIvs4IjTHxK3/fKoUhRm2X5viZSpfX
-         lH55x8dYugbmEc3OXN/EaOW9eR3KzYtNHwnShdJHG3Y/35YeMVXb6go4Rtdl8JptJNn0
-         SsNY4WP1kt6oskFxfYisOX2/BCzWy9QvHfncp91zDU9PqCewXvKXhvkCadaEzc5C0phB
-         3S2RvKLaP/F9ERY4pukUWuCNgjacl71HyZh1zXJ27//5Y3xwg2qTPvRNAuGIjxFGn2mW
-         ECQg==
-X-Forwarded-Encrypted: i=1; AL+hErGy9Vsm1+7nwFVHFj9wDusMM0HFrFBz+jC9XeBUR4OyZNyAYS6ygZEhyHmxDn0gaZij7bxsuL7DqiExlXI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGOXP097t/S3UEM6kBI6GAogNDE5gcUz3ZRq4xZzaikOuHJ9Oal
-	L5W2ZqRAz4OaWCq6wy69G5RltDGPFKFHcz349708NfDbGXZB2f5WrHJq
-X-Gm-Gg: AZFdTZeQcdqCGJJE1nZtX78pk5OyuoGEzo29icgVVy1SzxrR9xq/52buE31uIxjUATE
-	cUS2uo6TPleyBLn5lSkcHjaVwvMEnnJ1QqVtSy2Yxg0pJn7UnLKzLEONMx+/SKKegUXMjknkH9K
-	XM3eLBwNu28TgRCquv2DCsDrpJ6O1ttlKkBts36lA3BvIcinyyGM0x5nvvCkLj8obuTXqFcCUOk
-	5YVlqXfB0/+ZJ3ddtByXTYS4behZvDTznnc+bDPV9s/135+or3Xkozq0wTJIOYWSpu8L3yOwGbn
-	EHnxCcrvV2GsNy0RHlGn08/b58Ko0g9ISVIGS/7bMyWE8ra32KFMyg+eqDmpgvCkUDH7TVYtZvI
-	a7wzBUa39ZlAmwkBgZHImqzwvhXBGv+/p1AJrowRAIe4dD6qCYyzRDgDIn4cCx+a/F8dMClf4G0
-	DGlmE8/XT8MQGwLRT331uWXH20O8v6f2TW3sl4XhREWt8HeSOX+6g7XuQNWO34P5/g9JGgEE50D
-	Rf5mn+vh6u1dO2UJz0ujERCPk/m+U8ohsAX/NHJKQAD7ENLaXk3QjCdNvYOWEAhmsvxv+Qaoo4r
-	1KAG8pjitnMnRs8OHB3jX57RzJxb3l+A3V8IFMwMlHzV1y9T9mqK/HfTJerZPrUbVYYtmfoI4w1
-	yvKJIPx9XzfULVa1BgXSOmtI46CFClQi06R/uspG6qHgwUfnLZcvcSYmTpK49Hr8vfF9SOxPHRS
-	9xDg==
-X-Received: by 2002:a05:701b:4188:20b0:1c6:fb26:83be with SMTP id a92af1059eb24-1c9b8187a7dmr10596176c88.18.1798186635226;
-        Fri, 25 Dec 2026 00:17:15 -0800 (PST)
-Received: from localhost.members.linode.com ([2400:8905::2000:ecff:fee4:9a8a])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18dd03sm57813744c88.5.2026.12.25.00.17.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 00:17:14 -0800 (PST)
-From: Rojar Smith <rojarsmith@gmail.com>
-To: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>,
-	Christian Brauner <brauner@kernel.org>
-Cc: Jan Kara <jack@suse.cz>,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] nls: cp950: fix uni2char() for U+0080..U+00FF
-Date: Fri, 25 Dec 2026 08:17:07 +0000
-Message-ID: <20261225081707.1881-1-rojarsmith@gmail.com>
-X-Mailer: git-send-email 2.43.0
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798186645; x=1829722645;
+  h=date:from:to:cc:subject:message-id:mime-version:
+   in-reply-to;
+  bh=l7R2CSZPx+mzl86IMll5TzXGEscthseHoNuXiC9wYCQ=;
+  b=LBeEQHKv2ChNCTUD5lP85nuZnkTyhs+LAvkHFRB5cX5oVmQrr7j0TLiy
+   mT4u5MVMBnS7YpenWaydzQRLvEUfuC8Io+FtAMMmaXEqLGyU2OAzkpDdL
+   NbR3cp8zHrE3kT6Knegw8ru8JWgVlMhtY9CDvuNpmZzn3JDY6JmS6XghK
+   CXiahrtern/gUN73kiIMKefPXjS16zNyD1612ByCK/Q+YeAaLR2cd9CQA
+   4yBJkyghYx2AxPZUH6tUHCNxVtoJGMYV52qmLN4QwMIRc8cl73CaPE0HZ
+   A1Z5ChnmiZpQJp/vAhm9VEV4QmZ4UEMA4Uf35SRU7+A2M2uq6zWTCOZJt
+   A==;
+X-CSE-ConnectionGUID: 68tsir8mSmaGN7Iu53CL8g==
+X-CSE-MsgGUID: 5Hd3UK5oQ4WthYFj4Jt7MA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7406041"
+X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
+   d="scan'208";a="7406041"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 00:17:24 -0800
+X-CSE-ConnectionGUID: L+qe8TNgQHK/BM0cmjg39A==
+X-CSE-MsgGUID: WhGP9R6TQOm3Gnpi8ClLog==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
+   d="scan'208";a="19588235"
+Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 00:17:22 -0800
+Date: Fri, 25 Dec 2026 16:17:18 +0800
+From: kernel test robot <yi1.lai@intel.com>
+To: Andreas Kemnade <andreas@kemnade.info>
+Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-hwmon@vger.kernel.org,
+	Guenter Roeck <linux@roeck-us.net>,
+	Michiel van Beers <michielvanbeers@gmail.com>,
+	Pablo Mazzini <pmazzini@gmail.com>, hrdl <git@hrdl.eu>,
+	antoine@ayakael.net, linux-kernel@vger.kernel.org,
+	Andreas Kemnade <andreas@kemnade.info>, yi1.lai@intel.com
+Subject: Re: [PATCH 1/2] hwmon: Add consumer interface
+Message-ID: <20261225160117.6ef938ba-lkp@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,102 +81,148 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218-hwmon-readout-v1-1-8d4cdeb2c2d1@kemnade.info>
 
-nls_cp950.c has no Unicode to charset page for U+00xx, and uni2char()
-emits the low byte as is for the whole range. That is only right for
-ASCII. U+00B7, for example, is 0xA1 0x50 in cp950 and char2uni() decodes
-it that way, but uni2char() returns the single byte 0xB7, which is a
-cp950 lead byte.
 
-As a result, a name on a vfat filesystem mounted with iocharset=cp950
-does not read back as it was written:
+Hello,
 
-  created:                33 a1 d1 34 2e 74 78 74   (3, U+00D7, 4.txt)
-  listed after a remount: 33 d7 34 2e 74 78 74
+kernel test robot noticed "BUG:KASAN:slab-use-after-free_in_mutex_lock" on:
 
-The name on disk is correct. If the stray byte and the byte after it
-form a valid cp950 code, the listed name decodes to another character.
+commit: 72b6a1b1d98cb20bc2c0d12998fd15feb83f979d ("[PATCH 1/2] hwmon: Add consumer interface")
+url: https://github.com/intel-lab-lkp/linux/commits/Andreas-Kemnade/hwmon-Add-consumer-interface/20261218-160426
+patch link: https://lore.kernel.org/all/20261218-hwmon-readout-v1-1-8d4cdeb2c2d1@kemnade.info/
+patch subject: [PATCH 1/2] hwmon: Add consumer interface
 
-Seven characters in this range exist in cp950: U+00A7, U+00AF, U+00B0,
-U+00B1, U+00B7, U+00D7 and U+00F7. Add a table for them, generated from
-the charset to Unicode tables in the same file, and return -EINVAL for
-the rest of U+0080..U+00FF, as nls_cp936.c and nls_cp932.c do. Callers
-then use their normal fallback for characters that cp950 does not have.
+in testcase: lkvs
+version: lkvs-x86_64-80afff8-1_20261222
+with following parameters:
 
-Tested with User Mode Linux on a vfat loop mount: names containing
-U+00B7, U+00D7 and U+00B0 change after a remount without this patch and
-stay the same with it. The seven characters also survive a round trip
-through uni2char() and char2uni().
+	test: pstate
 
-The problem was found, and the fix, the test and this changelog were
-written, with the help of an AI coding assistant, by comparing the
-kernel tables with Python's cp950 codec.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Rojar Smith <rojarsmith@gmail.com>
----
- fs/nls/nls_cp950.c | 36 +++++++++++++++++++++++++++++++++++-
- 1 file changed, 35 insertions(+), 1 deletion(-)
+config: x86_64-rhel-9.4-func
+compiler: gcc-14
+test machine: 224 threads 2 sockets Intel(R) Xeon(R) Platinum 8480CTDX (Sapphire Rapids) with 256G memory
 
-diff --git a/fs/nls/nls_cp950.c b/fs/nls/nls_cp950.c
-index e968aa801..2e170d2d1 100644
---- a/fs/nls/nls_cp950.c
-+++ b/fs/nls/nls_cp950.c
-@@ -9288,6 +9288,34 @@ static const unsigned char u2c_FF[512] = {
- 	0x00, 0x00, 0xA2, 0x44, 0x00, 0x00, 0x00, 0x00, /* 0xE4-0xE7 */
- };
- 
-+/* U+00A0..U+00FF, inverse of the c2u tables */
-+static const unsigned char u2c_00hi[256 - 0xA0][2] = {
-+	{0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, /* 0xA0-0xA3 */
-+	{0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, {0xA1, 0xB1}, /* 0xA4-0xA7 */
-+	{0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, /* 0xA8-0xAB */
-+	{0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, {0xA1, 0xC2}, /* 0xAC-0xAF */
-+	{0xA2, 0x58}, {0xA1, 0xD3}, {0x00, 0x00}, {0x00, 0x00}, /* 0xB0-0xB3 */
-+	{0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, {0xA1, 0x50}, /* 0xB4-0xB7 */
-+	{0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, /* 0xB8-0xBB */
-+	{0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, /* 0xBC-0xBF */
-+	{0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, /* 0xC0-0xC3 */
-+	{0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, /* 0xC4-0xC7 */
-+	{0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, /* 0xC8-0xCB */
-+	{0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, /* 0xCC-0xCF */
-+	{0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, /* 0xD0-0xD3 */
-+	{0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, {0xA1, 0xD1}, /* 0xD4-0xD7 */
-+	{0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, /* 0xD8-0xDB */
-+	{0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, /* 0xDC-0xDF */
-+	{0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, /* 0xE0-0xE3 */
-+	{0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, /* 0xE4-0xE7 */
-+	{0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, /* 0xE8-0xEB */
-+	{0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, /* 0xEC-0xEF */
-+	{0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, /* 0xF0-0xF3 */
-+	{0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, {0xA1, 0xD2}, /* 0xF4-0xF7 */
-+	{0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, /* 0xF8-0xFB */
-+	{0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, {0x00, 0x00}, /* 0xFC-0xFF */
-+};
-+
- static const unsigned char *const page_uni2charset[256] = {
- 	NULL,   NULL,   u2c_02, u2c_03, NULL,   NULL,   NULL,   NULL,   
- 	NULL,   NULL,   NULL,   NULL,   NULL,   NULL,   NULL,   NULL,   
-@@ -9415,9 +9443,15 @@ static int uni2char(const wchar_t uni,
- 		if (out[0] == 0x00 && out[1] == 0x00)
- 			return -EINVAL;
- 		n = 2;
--	} else if (ch==0 && cl) {
-+	} else if (ch == 0 && cl && cl < 0x80) {
- 		out[0] = cl;
- 		n = 1;
-+	} else if (ch == 0 && cl >= 0xA0 && u2c_00hi[cl - 0xA0][0]) {
-+		if (boundlen <= 1)
-+			return -ENAMETOOLONG;
-+		out[0] = u2c_00hi[cl - 0xA0][0];
-+		out[1] = u2c_00hi[cl - 0xA0][1];
-+		n = 2;
- 	}
- 	else
- 		return -EINVAL;
+(please refer to attached dmesg/kmsg for entire log/backtrace)
 
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
--- 
-2.43.0
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <yi1.lai@intel.com>
+| Closes: https://lore.kernel.org/oe-lkp/20261225160117.6ef938ba-lkp@intel.com
+
+
+kern  :err   : [  207.892236] [   T1370] BUG: KASAN: slab-use-after-free in mutex_lock (linux/instrumented.h:112 linux/atomic/atomic-instrumented.h:4456 locking/mutex.c:161 locking/mutex.c:318)
+kern  :err   : [  207.892720] [   T1370] Write of size 8 at addr ff1100222afc1b30 by task cpuhp/223/1370
+
+kern  :err   : [  207.893686] [   T1370] CPU: 223 UID: 0 PID: 1370 Comm: cpuhp/223 Tainted: G S                  7.4.0-rc7+ #1 PREEMPTLAZY 
+kern  :err   : [  207.893693] [   T1370] Tainted: [S]=CPU_OUT_OF_SPEC
+kern  :err   : [  207.893694] [   T1370] Hardware name: Quanta Cloud Technology Inc. QuantaGrid D54Q-2U/S6Q-MB-MPS, BIOS 3A11.uh 12/02/2022
+kern  :err   : [  207.893696] [   T1370] Call Trace:
+kern  :err   : [  207.893698] [   T1370]  <TASK>
+kern  :err   : [  207.893702] [   T1370]  dump_stack_lvl (dump_stack.c:94 dump_stack.c:120)
+kern  :err   : [  207.893709] [   T1370]  print_address_description+0x70/0x300
+kern  :err   : [  207.893716] [   T1370]  ? mutex_lock (linux/instrumented.h:112 linux/atomic/atomic-instrumented.h:4456 locking/mutex.c:161 locking/mutex.c:318)
+kern  :err   : [  207.893719] [   T1370]  print_report (kasan/report.c:482)
+kern  :err   : [  207.893722] [   T1370]  ? __virt_addr_valid (linux/mmzone.h:2212 (discriminator 1) linux/mmzone.h:2291 (discriminator 1) x86/mm/physaddr.c:54 (discriminator 1))
+kern  :err   : [  207.893727] [   T1370]  ? mutex_lock (linux/instrumented.h:112 linux/atomic/atomic-instrumented.h:4456 locking/mutex.c:161 locking/mutex.c:318)
+kern  :err   : [  207.893730] [   T1370]  kasan_report (kasan/report.c:595)
+kern  :err   : [  207.893735] [   T1370]  ? mutex_lock (linux/instrumented.h:112 linux/atomic/atomic-instrumented.h:4456 locking/mutex.c:161 locking/mutex.c:318)
+kern  :err   : [  207.893738] [   T1370]  kasan_check_range (kasan/generic.c:186 kasan/generic.c:200)
+kern  :err   : [  207.893741] [   T1370]  mutex_lock (linux/instrumented.h:112 linux/atomic/atomic-instrumented.h:4456 locking/mutex.c:161 locking/mutex.c:318)
+kern  :err   : [  207.893744] [   T1370]  ? __pfx_mutex_lock (locking/mutex.c:1164 (discriminator 1))
+kern  :err   : [  207.893747] [   T1370]  hwmon_device_unregister (linux/mutex.h:253 hwmon/hwmon.c:1299)
+kern  :err   : [  207.893751] [   T1370]  ? __pfx_hwmon_device_unregister (hwmon/hwmon.c:395)
+kern  :err   : [  207.893753] [   T1370]  ? kfree (linux/kasan.h:239 slub.c:2780 slub.c:6637 slub.c:6930)
+kern  :err   : [  207.893758] [   T1370] coretemp_cpu_offline (hwmon/coretemp.c:784) coretemp
+kern  :err   : [  207.893763] [   T1370]  ? pkg_thermal_cpu_offline (thermal/intel/x86_pkg_temp_thermal.c:457) x86_pkg_temp_thermal
+kern  :err   : [  207.893767] [   T1370]  cpuhp_invoke_callback (cpu.c:194)
+kern  :err   : [  207.893772] [   T1370]  ? __pfx___schedule (sched/core.c:8161 (discriminator 1))
+kern  :err   : [  207.893774] [   T1370]  ? __pfx__raw_spin_lock_irqsave (locking/spinlock.c:190)
+kern  :err   : [  207.893778] [   T1370]  ? _raw_spin_lock_irqsave (linux/instrumented.h:55 linux/atomic/atomic-instrumented.h:1301 asm-generic/qspinlock.h:112 linux/spinlock.h:188 linux/spinlock_api_smp.h:156 locking/spinlock.c:181)
+kern  :err   : [  207.893781] [   T1370]  cpuhp_thread_fun (cpu.c:1109)
+kern  :err   : [  207.893783] [   T1370]  smpboot_thread_fn (smpboot.c:162)
+kern  :err   : [  207.893788] [   T1370]  ? __pfx_smpboot_thread_fn (usercopy_64.c:?)
+kern  :err   : [  207.893790] [   T1370]  kthread (kthread.c:436)
+kern  :err   : [  207.893793] [   T1370]  ? recalc_sigpending (linux/instrumented.h:97 asm-generic/bitops/instrumented-atomic.h:41 linux/thread_info.h:109 signal.c:163)
+kern  :err   : [  207.893796] [   T1370]  ? __pfx_kthread (linux/list.h:419 (discriminator 2))
+kern  :err   : [  207.893799] [   T1370]  ret_from_fork (x86/kernel/process.c:158)
+kern  :err   : [  207.893802] [   T1370]  ? __pfx_ret_from_fork (x86/include/asm/entry-common.h:53)
+kern  :err   : [  207.893804] [   T1370]  ? __switch_to (x86/kernel/process_64.c:403 x86/kernel/process_64.c:663)
+kern  :err   : [  207.893806] [   T1370]  ? __pfx_kthread (linux/list.h:419 (discriminator 2))
+kern  :err   : [  207.893809] [   T1370]  ret_from_fork_asm (x86/entry/entry_64.S:245)
+kern  :err   : [  207.893816] [   T1370]  </TASK>
+
+kern  :err   : [  207.910639] [   T1370] Allocated by task 358:
+kern  :warn  : [  207.910946] [   T1370]  kasan_save_stack (kasan/common.c:57)
+kern  :warn  : [  207.911255] [   T1370]  kasan_save_track (kasan/common.c:79)
+kern  :warn  : [  207.911561] [   T1370]  __kasan_kmalloc (kasan/common.c:412 kasan/common.c:429)
+kern  :warn  : [  207.911868] [   T1370]  __kmalloc_cache_noprof (linux/kasan.h:267 slub.c:5680)
+kern  :warn  : [  207.912178] [   T1370]  __hwmon_device_register (linux/slab.h:991 linux/slab.h:1312 hwmon/hwmon.c:1074)
+kern  :warn  : [  207.912484] [   T1370] coretemp_cpu_online (hwmon/coretemp.c:714) coretemp
+kern  :warn  : [  207.912790] [   T1370]  cpuhp_invoke_callback (cpu.c:194)
+kern  :warn  : [  207.913090] [   T1370]  cpuhp_thread_fun (cpu.c:1109)
+kern  :warn  : [  207.913381] [   T1370]  smpboot_thread_fn (smpboot.c:162)
+kern  :warn  : [  207.913666] [   T1370]  kthread (kthread.c:436)
+kern  :warn  : [  207.913943] [   T1370]  ret_from_fork (x86/kernel/process.c:158)
+kern  :warn  : [  207.914211] [   T1370]  ret_from_fork_asm (x86/entry/entry_64.S:245)
+
+kern  :err   : [  207.914725] [   T1370] Freed by task 1370:
+kern  :warn  : [  207.914982] [   T1370]  kasan_save_stack (kasan/common.c:57)
+kern  :warn  : [  207.915238] [   T1370]  kasan_save_track (kasan/common.c:79)
+kern  :warn  : [  207.915491] [   T1370]  kasan_save_free_info (kasan/generic.c:599)
+kern  :warn  : [  207.915745] [   T1370]  __kasan_slab_free (kasan/common.c:267 kasan/common.c:299)
+kern  :warn  : [  207.915997] [   T1370]  kfree (linux/kasan.h:239 slub.c:2780 slub.c:6637 slub.c:6930)
+kern  :warn  : [  207.916247] [   T1370]  device_release (base/core.c:2640)
+kern  :warn  : [  207.916503] [   T1370]  kobject_cleanup (kobject.c:689)
+kern  :warn  : [  207.916757] [   T1370]  hwmon_device_unregister (hwmon/hwmon.c:1288)
+kern  :warn  : [  207.917013] [   T1370] coretemp_cpu_offline (hwmon/coretemp.c:784) coretemp
+kern  :warn  : [  207.917272] [   T1370]  cpuhp_invoke_callback (cpu.c:194)
+kern  :warn  : [  207.917533] [   T1370]  cpuhp_thread_fun (cpu.c:1109)
+kern  :warn  : [  207.917791] [   T1370]  smpboot_thread_fn (smpboot.c:162)
+kern  :warn  : [  207.918048] [   T1370]  kthread (kthread.c:436)
+kern  :warn  : [  207.918302] [   T1370]  ret_from_fork (x86/kernel/process.c:158)
+kern  :warn  : [  207.918554] [   T1370]  ret_from_fork_asm (x86/entry/entry_64.S:245)
+
+kern  :err   : [  207.919039] [   T1370] The buggy address belongs to the object at ff1100222afc1800
+                                          which belongs to the cache kmalloc-1k of size 1024
+kern  :err   : [  207.919537] [   T1370] The buggy address is located 816 bytes inside of
+                                          freed 1024-byte region [ff1100222afc1800, ff1100222afc1c00)
+
+kern  :err   : [  207.920290] [   T1370] The buggy address belongs to the physical page:
+kern  :warn  : [  207.920552] [   T1370] page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x222afc0
+kern  :warn  : [  207.920822] [   T1370] head: order:3 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
+kern  :warn  : [  207.921096] [   T1370] flags: 0x57ffffc0000040(head|node=1|zone=2|lastcpupid=0x1fffff)
+kern  :warn  : [  207.921376] [   T1370] page_type: f5(slab)
+kern  :warn  : [  207.921654] [   T1370] raw: 0057ffffc0000040 ff1100010c838dc0 dead000000000100 dead000000000122
+kern  :warn  : [  207.921942] [   T1370] raw: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
+kern  :warn  : [  207.922232] [   T1370] head: 0057ffffc0000040 ff1100010c838dc0 dead000000000100 dead000000000122
+kern  :warn  : [  207.922527] [   T1370] head: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
+kern  :warn  : [  207.922826] [   T1370] head: 0057ffffc0000003 fffffffffffffe01 00000000ffffffff 00000000ffffffff
+kern  :warn  : [  207.923125] [   T1370] head: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000008
+kern  :warn  : [  207.923429] [   T1370] page dumped because: kasan: bad access detected
+
+kern  :err   : [  207.924038] [   T1370] Memory state around the buggy address:
+kern  :err   : [  207.924350] [   T1370]  ff1100222afc1a00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+kern  :err   : [  207.924672] [   T1370]  ff1100222afc1a80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+kern  :err   : [  207.924989] [   T1370] >ff1100222afc1b00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+kern  :err   : [  207.925304] [   T1370]                                      ^
+kern  :err   : [  207.925618] [   T1370]  ff1100222afc1b80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+kern  :err   : [  207.925939] [   T1370]  ff1100222afc1c00: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+kern  :err   : [  207.926266] [   T1370] ==================================================================
+kern  :warn  : [  207.926664] [   T1370] Disabling lock debugging due to kernel taint
+kern  :warn  : [  208.097777] [   T1372] CPU 223 has 40 vectors, 23 available. Cannot disable CPU
+kern  :info  : [  208.123370] [   T1370] intel_rapl_common: Found RAPL domain package
+
+
+The kernel config and materials to reproduce are available at:
+https://download.01.org/0day-ci/archive/20261225/20261225160117.6ef938ba-lkp@intel.com
+
+
+--
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
+
 
