@@ -1,79 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798204697;
-	b=UHMHoefVzk1dwV1O4X7Z1BlkRLFPZAJVidMNJBWDuiDsS2IRu8Z6KdL9cTME9A9Z5lLC
-	 h7x8xA6VwJCHJ7refLQCOhDM2Gd//Welh9odeNHxLHjeZIigI9t1da7EcjojYE7PwrbCA
-	 48j049woS82iulVLhc5i40m9VknGnuAVosw/BWGssJ99pDmBsqz4TV8pIuv8tD34D4qke
-	 31gKplpUFNz3dfokxxR88LLrup7ZsLzo52waAzE9mmhChYC0CUVa0ZnO3hG3bBe7QxKxt
-	 X0T+TvWRSqY9jQwETCnCjrVF6p9tjTJJvdlwwqVb0atYWAbjVLqmVwQVX9513l1l3kg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798204697;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=f+QcVikOetXynQFaynFV8IclTJOi8hjgMs8KaB40Owc=;
-	b=Y63s0TnVF11kyb9s2xj3QfnyLhn+/7kvPp4156tJQ4DzKVTJiCl6ZJhc7G/BSMZGwwYI
-	 3XMd6AS8tBi4ct82X475db1ijeJc9Q5sPfS17k5nPlhtFfhot7rQadC9hzQRGJr1sKnXW
-	 5vtRkHYYeSvkAvsUBE1yoTYklOJaWuZBmHX68KzWMxKR3h1nvwxujhMiVnnT3k0gdrEWJ
-	 YpZpJSQJpLyUM37hsP39Xcd93HZQYrWuaJBtW5tladQwgl1jSF6LjSazXUawz713l0w/X
-	 BNznynxIBUbkXu5nnDehqqgfG6ivUYkN4KlwjsLqogtpPCRZ++/lnvOo4Y8rM5bOZtg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e8pvKlBi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22265606A31A;
-	Fri, 25 Dec 2026 13:18:17 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e8pvKlBi
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798204697;
-	b=BbkLrffYAyQEgUIsPL5VudQOVssH1FmQDuZe0J66kBWdV4AL0xFXyKNgNLS7/OOGtA5g
-	 GZr7+bYrQMMTL9kyzpNaleIbarFyWNH1kImvfMHG89W0IgqmKcaiCE9OG590cFFzdgaLG
-	 zk/W7SiKxyBL0ClJyTxo17Aycz2nAmxvN1gdMDahf/EoQJyatyps/KNzlaMy4csw22L0Z
-	 TyBfXR0g1el678xRkP7oZ3ELG8sqdv+60+yXE0Nfj/818wwhbdx3+9FB+QF1zmLru7pQO
-	 jQO52EEwkS/QJWVaZBOP1mNRM3qjw+1ERPiBU7fp49oZrLOA0fy4jtk0nkN/GUEK1Sg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798204697;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=f+QcVikOetXynQFaynFV8IclTJOi8hjgMs8KaB40Owc=;
-	b=jint53l5huxSQmr4DaUDzl/ngu400wm26JCdey0RHlK38FeEOpm0UDc022qXa9h/Tes5
-	 PGa6DUwr1nHO//rLP3u7OOBPs1l4Ae6mDKEj/JZbasDEcEYKbiRR/7oHXODphi+RGiaj5
-	 we2rAbhvMbdItq4XSJMQBiVQZg9bgupqXaWMqgex0PY1NmxKJsfYbQt60rnNQNP6PG+XS
-	 R0LraFsFXqR7nnfAq4HbjRLptCqpRgYfwd+IMYaU6AdVCokNHR7uAHRyG5pUHUZvXliXD
-	 DQEfRNVN53crhSg0Hv3+WadARqM3y4jYFJHQ8dD/55i68r1O/7bWjukQW2iCwBAKXTg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798204856;
+	b=tTuUIiQfW66J71hAhRKF3XXb2s7utTxapCODsexxdSBHPIrKqR3Wj7UJN3+j9o8MgleE
+	 KH9vmWu0vXMogm2yMYx+erp5iqaq2Hdq36vb94ElH9fkmpdnQC62avFgML6/+gp05c0/r
+	 Pgt3zTSKMzobCQ7TsUR0tXMbCMH0Mgz8sB7+ZrH1IOpnhLu3TkJ8moxwAdJZUztAbnALI
+	 bgTY4kl62UFskchfLopdALYA62xXr8z9v7XJSjZJTP7bByLw7WVjnPuvTs1LSHRfeaQIn
+	 JqqvrpqOki1npIToWC0FmEc3ZFhTXqgcfbp6B36+uDKWkYJKMqctYgUKcCpcCjqQqQg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798204856;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Xjq2p5DdFn2P09TvOaErW5RbiDkqHHJfh+1I0Gn2tYo=;
+	b=ycy35j7cJN5RocRe+ajLiHSur/2CywrEXGivp8ZI5EaWpJ62sCV7G+zzmA0ADBR6M/Yk
+	 dZM9StnLCdcy76dqrCzR6X8lHzG62Hmgvh5iCtRfc9UimKDsPVxRLy6fO5tSO7qnwQfF3
+	 xHFu/PvADFBfDu1oBBX9xuA9qgGBT8PJI6IB/vl3TlmNwvGYl6IFDrhiyJsuzQSBtiXp1
+	 CBQLXrhgXfGXjsxhxgB6c/1L9DP+k4uHMHZxNQRMY2bVIgblerFqmkbuuBEwo0zrzwdFA
+	 r7xUmXgbBKq9ZzHW2ZIkgiVckXHlDSYOReVAdxhgF/EEYntFYQNwPVMw7yDI4j4JH2Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZQi8czMc;
+	arc=none smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 498F01F000DA;
-	Fri, 25 Dec 2026 13:18:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798204696;
-	bh=f+QcVikOetXynQFaynFV8IclTJOi8hjgMs8KaB40Owc=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=e8pvKlBi9iLaq7/leWKuQLwSOPSzRb6on3MOT7QGybhp6vNeFZdUEs6/jpNo1z9xW
-	 jCnCm1QvyvPYcf72PA+VkwKhiIxEh78axPHx7eKAre6OzVuvwljEIv0/5NFR7u7MLv
-	 HOKmYcH9JHBSRSfDD14PxtaS8TVIrSgWnqCBxLDJ8ugMGi2/0yR+3rPdQEC9WUhM0i
-	 TrMee0D0PZpnL1QMIaa6/AejURAxgNSt19UL0G5Cx6I9mb3BF91tc8EblLVuzvbVLL
-	 BcqmnwWLmVxa/IJYNbl1FEpiv4qI9ppo6HRTnO3OMz6qx8ZE0ArvCsdHg1gfkQ+3DF
-	 fNE76XQu/c/Vw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C237357990;
-	Fri, 25 Dec 2026 13:18:15 +0000 (UTC)
-From: =?utf-8?q?Cl=C3=A9ment_Smagghe_via_B4_Relay?= <devnull+cle.smagghe.gmail.com@kernel.org>
-Date: Fri, 25 Dec 2026 14:18:01 +0100
-Subject: [PATCH] HID: nintendo: read user stick calibration the way the
- console does
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95AEB606A31F
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 13:20:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95AEB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZQi8czMc
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c598f0c533fso492231266b.0
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 05:20:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798204854; x=1798809654; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Xjq2p5DdFn2P09TvOaErW5RbiDkqHHJfh+1I0Gn2tYo=;
+        b=ZQi8czMcEV5JuShgOh5yfkoc/s0VO3JjFqxC5fe9sJdQ6NW1cEDAIc4zWTKIhZK3mZ
+         4F2d2VeG5VUn86/PMXYSKIvdHWVFWjUgRmqqwFWItvYDwyoCGXhx607xao4XSfsVoVoC
+         rJCEFonFsAZqagxq3WYnMiZWuWt8JRtCInVnsEVWZGjCOWwQPoZle7YbfpOvy32Wqo56
+         4LLDlQQYFM8PTtIZEu49L40MRSYPhkMDii7upFPWx/MUS7oX5zr26YcepONd+ex4dKl4
+         AB0tLNQu37f4uRISDjsSDIyeLyDCMXWyu+2vUq+/NkYvoxXA0aVQC8lBPRFZihVMhTKA
+         dfnA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798204854; x=1798809654;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Xjq2p5DdFn2P09TvOaErW5RbiDkqHHJfh+1I0Gn2tYo=;
+        b=vY6fwP3g27+0T9KGofMJskd2QTW7XCRQDSvvsQCxKmZanfjlRJinn9denmKjcerwQq
+         RmAbZdjX+Qtn6RAOvBpbYF0YYDV+HiKrXU2yUrylBh+INl7ZO0j/tb6HKA+nCLrRsKGU
+         zKgBDQtdrWl62SRKzs2+om8vW3X+ZsvVvHdetYoL4zID4+gwhHHlcRN5qFJFYNb8yYlY
+         wXFvA/vvLN9/gS526ro5uhkCVNkYy3v3lLjZ+hYXCkfCG7QcCLRatEr+RPutpGc4YOmT
+         FKs9y8o0pjquPGkBkVKeRte9yamfXAJRVJXMOECsDrDuphIAX9nb2stCsgmshyJFUMYv
+         j18Q==
+X-Forwarded-Encrypted: i=1; AL+hErFgoNdSDN6hLLIvcTmmmjyxeZEr+lQo4ccfucRou//nSGvUDUgL26QG9uOEC9HuWANCEDH9d5O8zJX+QV0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHqsICGyUFtP3YeT4Uq6UItsW04mVFhTSWls8JtVdRx2KEFm2rs
+	LQ+r8bgMttbxyR0iqOy/W0feKjeMudj6oLAve/wuZq5k7aAwGmCv63dflrIoDFzZagne+A==
+X-Gm-Gg: AZFdTZexg3JhQKBa5dH3G5Fnnz5weoIECqa9rcFW1yCT8vx1EAzH4DWnyNKVtbdXgVh
+	3cHGlXwZc2Cl2H5NO/Q7Wk/ISehZd3e1gLjONb4sPVhskIiQNCxntcLYS+9DXqBQZvGruJK7mOA
+	UNKb6FzIwOfoIcZ7urGPRud3bmK6VX+GyfU5ZTTtb2bLBMPiyzQnFURKRCQk1r+HQR6s2JzUI1l
+	98fGrHltU1xBBXx3LBuiphPA4MKvwwvkIaBcv2xc+JHJ+rcpDKl4E/9bmGiGGK6NWrSqVSJ82eG
+	RFfhl9/TDdgwKhDuB8d02Q4isRp5rXNzHhThminj0NEGp36qgMsnRYfQ4a4XDOgGDH10JOwdfsL
+	7G7ck+1Tq0macchicrn+uRE37esDB5O+ZrKXMVnj1Cr11166lSPJ3cPC/p0k7XuRz39ioTWfqGf
+	1RCNcwOxeUu2MmuHM0Uc/j2WB/5wWQUBoUuGmwm87I1e2t9CcvtKux79DkgtLMPcsQIndKXSn05
+	YP3x1MQpMJBdC4Y2+J5UCPmbB6G8iPm/XemMqSFgMiWHny7Y1maVVgP/oyENVaCCPdZMGAo/1vh
+	q1LvPxItm63HJhhZQpsGbrikBM1yaCfck8MMDkuCIOuxHBQAb7wGyYvH6k05gIys2Q==
+X-Received: by 2002:a17:907:3e99:b0:c2e:6a4f:a88b with SMTP id a640c23a62f3a-c59ea4cd657mr721051666b.0.1798204853642;
+        Fri, 25 Dec 2026 05:20:53 -0800 (PST)
+Received: from archlinux.dubki.hse.ru ([31.77.236.36])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f2c9dsm521189166b.32.2026.12.25.05.20.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 05:20:53 -0800 (PST)
+From: Kirill Vanzha <vanzha.kirill@gmail.com>
+To: jaegeuk@kernel.org,
+	chao@kernel.org
+Cc: frank.li@vivo.com,
+	linux-f2fs-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org,
+	lvc-project@linuxtesting.org,
+	Kirill Vanzha <vanzha.kirill@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] f2fs: flush s_error_work on early mount failures
+Date: Fri, 25 Dec 2026 15:43:07 +0300
+Message-ID: <20261225125358.560130-2-vanzha.kirill@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,207 +99,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-nintendo-stick-cal-v1-1-e16588fb1b48@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMywrCMBBFf6XM2oE2xWL9FXGRx8SOykQyUQql/
- 26iy3O552yglJkUzt0GmT6snKTCcOjAL1ZuhBwqg+nNNBhzRGEpJCGhFvYP9PaJcz+G6WTHmWK
- AKr4yRV5/0cv1z/p2d/KlldrDWSV02Ypf2hRTRqG1wL5/ARswOqiRAAAA
-X-Change-ID: 20261225-nintendo-stick-cal-903d68a39efd
-To: "Daniel J. Ogorchock" <djogorchock@gmail.com>, 
- Vicki Pfau <vi@endrift.com>
-Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
- linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
- =?utf-8?q?Cl=C3=A9ment_Smagghe?= <cle.smagghe@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798204695; l=7081;
- i=cle.smagghe@gmail.com; s=kernel; h=from:subject:message-id;
- bh=9xOvCragRg7wmUAbiZQGTSHhLxFapI/dUbTRpLTm1KE=;
- b=54if0iUWPaPv/1E6ebE+Wfe8u67SXPXXGydN9shPuZPd9anTdyVydh6eoTMTvwOtf0r0vQXRx
- XUFKJqGMGH0Dzy8Yhg4rBqPvpy8SKvdQ/ARteaxSB40+FYySmlIc81L
-X-Developer-Key: i=cle.smagghe@gmail.com; a=ed25519;
- pk=+6DB+ouu2gM8f1rGlbaTQP3+zsesl8Uzwid2BzvAmq4=
-X-Endpoint-Received: by B4 Relay for cle.smagghe@gmail.com/kernel with
- auth_id=1995
-X-Original-From: =?utf-8?q?Cl=C3=A9ment_Smagghe?= <cle.smagghe@gmail.com>
-Reply-To: cle.smagghe@gmail.com
 Content-Transfer-Encoding: 8bit
 
-From: Clément Smagghe <cle.smagghe@gmail.com>
+f2fs_fill_super() initializes s_error_work early, but the only
+flush_work() on the mount failure paths sits at the stop_ckpt_thread
+label.  Failure exits that jump to labels located after it in source
+order skip the flush while still freeing raw_super and sbi, a pending
+f2fs_record_error_work() can run afterwards and touch freed memory.
+The same holds for sbi->devs: exits to free_devices and below destroy
+the device list while the worker may still reach FDEV(i).bdev via
+f2fs_commit_super() -> f2fs_hw_is_readonly().
 
-Some third-party controllers pose as a Nintendo Switch Pro Controller
-(057e:2009), but have no real SPI flash: they only emulate it for the
-reads that the console does.
+A crafted image with a single-segment checkpoint area and zero-length
+SIT/NAT/SSA areas passes sanity_check_area_boundary(), which makes
+main_blkaddr == cp_blkaddr + 512.  f2fs_get_valid_checkpoint() then
+reads checkpoint pack 2 at cp_blkaddr + 512,
+f2fs_is_valid_blkaddr(META_GENERIC) rejects the address and calls
+f2fs_handle_error(ERROR_INVALID_BLKADDR), which schedules
+s_error_work.  Both checkpoint packs are unusable, the mount fails
+with -EFSCORRUPTED, and the cleanup frees raw_super/sbi with the work
+still queued.
 
-The driver reads the user calibration of a stick in two steps, the 2 byte
-magic and then the 9 bytes of data that follow it. A ShanWan pad
-(0079:181c when not in Switch mode) handles these reads as follows:
+Flush s_error_work at free_devices, before the device list is
+destroyed, and at free_sb_buf, before raw_super and sbi are freed.
+Also move INIT_WORK() above read_raw_super_block(), the
+sb_set_blocksize() failure path jumps to free_sb_buf before the
+current INIT_WORK() site flushing a never-initialized work.  On these
+early failure paths no background threads are running and the error
+worker does not requeue itself, so a plain flush_work() is sufficient
+and preserves pending error recording.
 
-  0x8010, 2 bytes (left magic):  no answer
-  0x801b, 2 bytes (right magic): magic is present
-  0x801d, 9 bytes (right data):  unrelated data
+Found by Linux Verification Center (linuxtesting.org) with Syzkaller.
 
-  nintendo 0003:057E:2009.0002: failed reading SPI flash; ret=-110
-  nintendo 0003:057E:2009.0002: using factory cal for left stick
-  nintendo 0003:057E:2009.0002: using user cal for right stick
-
-So the probe waits 2 seconds for the left stick, and the right stick gets
-a center of 15/1555 instead of 2048/2048. That passes the plausibility
-check, but the right stick reports 32767/-11620 at rest and can't go
-fully left or down: X stops at -3276 and Y at 13095.
-
-The console reads the user calibration of both sticks at once, 24 bytes
-from 0x8010 [1]. This pad answers that with a valid calibration for each
-stick, so do the same. Controllers with a real flash return the same data
-as before, in 1 to 3 requests instead of 4.
-
-Tested on 7.3.10 with the ShanWan pad over USB: both sticks have their
-full range, and the probe no longer times out. I don't have a genuine
-controller. With one emulated through uhid, for each combination of user
-and factory calibration, the stick positions are the same with and
-without this patch.
-
-Claude Code was used to find the cause, and to write this patch and the
-emulated controller.
-
-Link: https://github.com/Brikwerk/nxbt/blob/master/docs/Example%20Pairing%20Session.md [1]
-Fixes: 83d640c4f8f8 ("HID: nintendo: add support for reading user calibration")
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Clément Smagghe <cle.smagghe@gmail.com>
+Fixes: ca8b201f2854 ("f2fs: fix to avoid potential deadlock")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kirill Vanzha <vanzha.kirill@gmail.com>
 ---
-HID: nintendo: read user stick calibration the way the console does
----
- drivers/hid/hid-nintendo.c | 73 +++++++++++++++++++++++++++++++---------------
- 1 file changed, 50 insertions(+), 23 deletions(-)
+v2: Move flush_work() from stop_ckpt_thread to free_devices, so it
+runs before destroy_device_list(), as suggested by Chao Yu
 
-diff --git a/drivers/hid/hid-nintendo.c b/drivers/hid/hid-nintendo.c
-index 532ea1e19..9b83ddf44 100644
---- a/drivers/hid/hid-nintendo.c
-+++ b/drivers/hid/hid-nintendo.c
-@@ -126,6 +126,10 @@
- #define JC_CAL_USR_RIGHT_DATA_ADDR	 0x801D
- #define JC_CAL_STICK_DATA_SIZE \
- 	(JC_CAL_USR_LEFT_DATA_END - JC_CAL_USR_LEFT_DATA_ADDR + 1)
-+/* The console reads the user calibration of both sticks at once, with this size */
-+#define JC_CAL_USR_STICKS_SIZE		 24
-+#define JC_CAL_USR_RIGHT_OFFSET \
-+	(JC_CAL_USR_RIGHT_MAGIC_ADDR - JC_CAL_USR_LEFT_MAGIC_ADDR)
+The patch is based on the bugfix/common branch of the f2fs development
+tree:
+https://git.kernel.org/pub/scm/linux/kernel/git/chao/linux.git/log/?h=bugfix/common
+
+ fs/f2fs/super.c | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
+index c8ed294ed74c..409960deefec 100644
+--- a/fs/f2fs/super.c
++++ b/fs/f2fs/super.c
+@@ -5326,6 +5326,7 @@ static int f2fs_fill_super(struct super_block *sb, struct fs_context *fc)
+ 	init_f2fs_rwsem(&sbi->quota_sem);
+ 	init_waitqueue_head(&sbi->cp_wait);
+ 	spin_lock_init(&sbi->error_lock);
++	INIT_WORK(&sbi->s_error_work, f2fs_record_error_work);
  
- /* SPI storage addresses of factory calibration data */
- #define JC_CAL_FCT_DATA_LEFT_ADDR	 0x603d
-@@ -1101,7 +1105,9 @@ static int joycon_check_for_cal_magic(struct joycon_ctlr *ctlr, u32 flash_addr)
- 	return reply[0] != JC_CAL_USR_MAGIC_0 || reply[1] != JC_CAL_USR_MAGIC_1;
- }
- 
--static int joycon_read_stick_calibration(struct joycon_ctlr *ctlr, u16 cal_addr,
-+/* raw_cal is the user calibration, or NULL to read the factory calibration */
-+static int joycon_read_stick_calibration(struct joycon_ctlr *ctlr, u8 *raw_cal,
-+					 u16 fct_addr,
- 					 struct joycon_stick_cal *cal_x,
- 					 struct joycon_stick_cal *cal_y,
- 					 bool left_stick)
-@@ -1110,13 +1116,15 @@ static int joycon_read_stick_calibration(struct joycon_ctlr *ctlr, u16 cal_addr,
- 	s32 x_min_below;
- 	s32 y_max_above;
- 	s32 y_min_below;
--	u8 *raw_cal;
--	int ret;
-+	int ret = 0;
- 
--	ret = joycon_request_spi_flash_read(ctlr, cal_addr,
--					    JC_CAL_STICK_DATA_SIZE, &raw_cal);
--	if (ret)
--		return ret;
-+	if (!raw_cal) {
-+		ret = joycon_request_spi_flash_read(ctlr, fct_addr,
-+						    JC_CAL_STICK_DATA_SIZE,
-+						    &raw_cal);
-+		if (ret)
-+			return ret;
-+	}
- 
- 	/* stick calibration parsing: note the order differs based on stick */
- 	if (left_stick) {
-@@ -1177,30 +1185,48 @@ static void joycon_use_default_calibration(struct hid_device *hdev,
- 	cal_x->min = cal_y->min = DFLT_STICK_CAL_MIN;
- }
- 
-+/* Returns the calibration that follows the magic, or NULL if there is no magic */
-+static u8 *joycon_find_user_calibration(u8 *data)
-+{
-+	if (data[0] != JC_CAL_USR_MAGIC_0 || data[1] != JC_CAL_USR_MAGIC_1)
-+		return NULL;
-+
-+	return data + JC_CAL_USR_MAGIC_SIZE;
-+}
-+
- static int joycon_request_calibration(struct joycon_ctlr *ctlr)
- {
--	u16 left_stick_addr = JC_CAL_FCT_DATA_LEFT_ADDR;
--	u16 right_stick_addr = JC_CAL_FCT_DATA_RIGHT_ADDR;
-+	u8 usr_cal[JC_CAL_USR_STICKS_SIZE];
-+	u8 *left_usr_cal = NULL;
-+	u8 *right_usr_cal = NULL;
-+	u8 *reply;
- 	int ret;
- 
- 	hid_dbg(ctlr->hdev, "requesting cal data\n");
- 
--	/* check if user stick calibrations are present */
--	if (!joycon_check_for_cal_magic(ctlr, JC_CAL_USR_LEFT_MAGIC_ADDR)) {
--		left_stick_addr = JC_CAL_USR_LEFT_DATA_ADDR;
--		hid_info(ctlr->hdev, "using user cal for left stick\n");
--	} else {
--		hid_info(ctlr->hdev, "using factory cal for left stick\n");
--	}
--	if (!joycon_check_for_cal_magic(ctlr, JC_CAL_USR_RIGHT_MAGIC_ADDR)) {
--		right_stick_addr = JC_CAL_USR_RIGHT_DATA_ADDR;
--		hid_info(ctlr->hdev, "using user cal for right stick\n");
--	} else {
--		hid_info(ctlr->hdev, "using factory cal for right stick\n");
-+	/*
-+	 * Check if user stick calibrations are present. Read them the way the
-+	 * console does, both at once: some third-party controllers don't have
-+	 * a real flash, and answer other reads with unrelated data or not at
-+	 * all.
-+	 */
-+	ret = joycon_request_spi_flash_read(ctlr, JC_CAL_USR_LEFT_MAGIC_ADDR,
-+					    JC_CAL_USR_STICKS_SIZE, &reply);
-+	if (!ret) {
-+		/* the next request overwrites the reply */
-+		memcpy(usr_cal, reply, sizeof(usr_cal));
-+		left_usr_cal = joycon_find_user_calibration(usr_cal);
-+		right_usr_cal = joycon_find_user_calibration(usr_cal +
-+							     JC_CAL_USR_RIGHT_OFFSET);
+ 	for (i = 0; i < NR_INODE_TYPE; i++) {
+ 		INIT_LIST_HEAD(&sbi->inode_list[i]);
+@@ -5356,7 +5357,6 @@ static int f2fs_fill_super(struct super_block *sb, struct fs_context *fc)
+ 		goto free_sb_buf;
  	}
-+	hid_info(ctlr->hdev, "using %s cal for left stick\n",
-+		 left_usr_cal ? "user" : "factory");
-+	hid_info(ctlr->hdev, "using %s cal for right stick\n",
-+		 right_usr_cal ? "user" : "factory");
  
- 	/* read the left stick calibration data */
--	ret = joycon_read_stick_calibration(ctlr, left_stick_addr,
-+	ret = joycon_read_stick_calibration(ctlr, left_usr_cal,
-+					    JC_CAL_FCT_DATA_LEFT_ADDR,
- 					    &ctlr->left_stick_cal_x,
- 					    &ctlr->left_stick_cal_y,
- 					    true);
-@@ -1212,7 +1238,8 @@ static int joycon_request_calibration(struct joycon_ctlr *ctlr)
- 					       "left", ret);
+-	INIT_WORK(&sbi->s_error_work, f2fs_record_error_work);
+ 	memcpy(sbi->errors, raw_super->s_errors, MAX_F2FS_ERRORS);
+ 	memcpy(sbi->stop_reason, raw_super->s_stop_reason, MAX_STOP_REASON);
  
- 	/* read the right stick calibration data */
--	ret = joycon_read_stick_calibration(ctlr, right_stick_addr,
-+	ret = joycon_read_stick_calibration(ctlr, right_usr_cal,
-+					    JC_CAL_FCT_DATA_RIGHT_ADDR,
- 					    &ctlr->right_stick_cal_x,
- 					    &ctlr->right_stick_cal_y,
- 					    false);
-
----
-base-commit: 2bab49aaaa1c97aa7bb5a8ba8cbf80d2019981f1
-change-id: 20261225-nintendo-stick-cal-903d68a39efd
-
-Best regards,
---  
-Clément Smagghe <cle.smagghe@gmail.com>
-
+@@ -5758,10 +5758,14 @@ static int f2fs_fill_super(struct super_block *sb, struct fs_context *fc)
+ 	f2fs_destroy_segment_manager(sbi);
+ stop_ckpt_thread:
+ 	f2fs_stop_ckpt_thread(sbi);
+-	/* flush s_error_work before sbi destroy */
+-	flush_work(&sbi->s_error_work);
+ 	f2fs_destroy_wq(sbi);
+ free_devices:
++	/*
++	 * f2fs_record_error_work() may access sbi->devs via
++	 * f2fs_hw_is_readonly(), so flush s_error_work before
++	 * destroying the device list.
++	 */
++	flush_work(&sbi->s_error_work);
+ 	destroy_device_list(sbi);
+ 	kvfree(sbi->ckpt);
+ free_compress_cache:
+@@ -5789,6 +5793,12 @@ static int f2fs_fill_super(struct super_block *sb, struct fs_context *fc)
+ 	/* no need to free dummy_enc_policy, we just keep it in ctx when failed */
+ 	swap(F2FS_CTX_INFO(ctx).dummy_enc_policy, F2FS_OPTION(sbi).dummy_enc_policy);
+ free_sb_buf:
++	/*
++	 * s_error_work may be scheduled on early error paths that bypass
++	 * the flush at free_devices, flush it before freeing raw_super
++	 * and sbi.
++	 */
++	flush_work(&sbi->s_error_work);
+ 	kfree(raw_super);
+ free_sbi:
+ #ifdef CONFIG_DEBUG_LOCK_ALLOC
+-- 
+2.56.1
 
