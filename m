@@ -1,54 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.29
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798232179;
-	b=YLh0+95OkYCiP2oseSKApnDMTiASgF0O0wZnWsnHzewsFLlH7aXNW/8eu4ySNF8GJfs2
-	 iC/7dba0JFB8+iZHC24qpqbaBmKt4U5/wNiVGej+AN4r1c7Ir3pVflTSh4HiYlRbtXQjk
-	 mG/rVHI4deEKKuLTJalo2LadZdno1C1IAnS7TxyPOMItJZV5n54ulbbBkLv9qeK/4Yc49
-	 6sZxoibQ/6GrwgoKF0HO9gvJoYpV0bo6X0SeqaoDD+CKzrEFDbRUsffJ3qVzjFbmm2vHi
-	 emCAuFahWIeyH0FOdnfZmcke9asAKwyqekVB/T6kfsj0K3Rz4QprlEMRb11luuuMPsA==
+	t=1798232336;
+	b=S2VsK6khvdW9MnYg4tWuI621QDVI9cvuQ0DzZXQmJB28ThJVPICQimYSMhbc2Obq9qVV
+	 AUafyvui67CxDRgHCSiwOw6eYjy7Vsm2czvcSERttaP2uwWbs76ok/O4zAzoVXPHOwlp2
+	 cfjDOVo2SLzchQRoXmMXT499PBMgjDFI5yTcXxq0QVb6oh4pCO3+37b03Z4+MW7ZBfYg4
+	 TXYJAoKMw8W7aGExq3f90MIzPViqIc49hd+VdqG/oZG1GhkppkqLwkHt2kHJ4N4QmQuGm
+	 uq5u5PV2oSEMVQRhdSqBqIsrAeFNHL1A1Nr0fyfwtnDv+fEFKu1nrg6CGoOO/9nt05w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798232179;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=cKOto/MMZcP0y+P3E7NQdgZh+wu5xzVv6CrW3URvECA=;
-	b=lK9d5KeM546Thk2yyhy7fZ+M93pP4Na71Sg7EZfxj5uDcpxhwVxzgo/nFNnAta+7WBEl
-	 7bCxsnOdiPcPBKdE4H91FaRl3nz1Kqdbyenpo/KB0ts66EY2mYI+FpFDvhLf6ZpIB90vL
-	 83jxh4H7fx530cD+2ifGxDJAC8dSDSgeWNswbstRHoguw9wv85nyETeNqnKIZ1ca6BJn6
-	 7NpCdIMVCwc6kkSyC16FtSDpmSlGq42kIfF6igFdOFoIP/JMxA/anNOK2VXAGNrLzveEF
-	 pIuME8CLZyRUuNXKJf/0ad+XbM99PiZo0AfX3mLAuKIMpyiQsqZbHC10YQhemED64qg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798232336;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=em7A9k9elG2VFiHaqvpMrL4oupRjtFL+5LX9KjxRDEk=;
+	b=qVrwgQwfh0PRMWfVR1CR7UaGW6ugKwG5BwRzMoPDCSt2PBq0NoAVmEp7RPnlmgs/sjw9
+	 DkUZ/PM1zt7ES5ZKEtnWCxU8zxeasEGVfDnxhqr8hm7N4e4VvXi7HBGL4ubfqJ0BYGvY1
+	 Fe9vOqmTkc6nBDZR3nGb4HWIt7l+pRt1D7gWomUhgkTySB/inAFqsKQMrY25rww8zVYMU
+	 +m0FUXkvJbzPfPlWgEvUS1PcYAPbVjs1h8/+LlNK6dJSYx0h7GD+FTAM4fCQoNRRgVFHT
+	 4oWBhc1QTV1vij3B+yQvP5Y3ogrW/eQx+rCD9wxV1rKOTd17aGfGZcc1zTK/bpypj7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=anCHKAOG;
-	arc=none smtp.remote-ip=95.215.58.29
-Received: from out-29.mta1.migadu.com (out-29.mta1.migadu.com [95.215.58.29])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XxdV7dnx;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAE86606A31F
-	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 20:56:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAE86606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F4B5606A31A
+	for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 20:58:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F4B5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=anCHKAOG
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=gpqJn9hCmnK8F8/7VWVJfzE9i+CFEnK85qjvWqByw8M=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798232175; v=1; x=1798836975;
- b=anCHKAOGbUOna8xHoWzvoRb11+5UlAmSmd36ythqSYi/lmgtOXgdqvcHSbAk9Pa18cErBcx3
- xk1RdDJZSZ6lvOggNveoh1jmdGafeVSgjN+dDw3z9NQ4g/knMdbp5nVrJytQy0UHIkEKJASCbWX
- sbiWhf4a5ME1RNSW2Xre/fXE=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 6b6d258ca4f7e9be;
-	Fri, 25 Dec 2026 20:56:15 +0000
-X-Mizu-Trace-ID: 6b6d258ca4f7e9be
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <1a1c3cbe-4f5d-4abc-9627-6f4419059b55@linux.dev>
-Date: Fri, 25 Dec 2026 12:56:12 -0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XxdV7dnx
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd8154f27bso28616675e9.0
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 12:58:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798232334; x=1798837134; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=em7A9k9elG2VFiHaqvpMrL4oupRjtFL+5LX9KjxRDEk=;
+        b=XxdV7dnxvOj9Omjt/ZSX3TJD8/mF8dAMFOGwZyHPJyJxFxl7SrlZITcMmkIi/uoxS2
+         l2TGOAg64RQiHKdVa/0fXZeVMEDIRF2MD6IhnGG84w4iO9SgrwNyuF3FlIVVF4OygBcd
+         Aqa3pUaXAvG7WG7dgaCY1LWbl2OE6FgwYXuTQOdZS61EOD/Slb3CZVH47781tWD/yjb6
+         kiMCPYpbT4YR7EMTCalXUit2Ejg0z5Vn8c90L4KyA0lxenzZM3+G35ns1VxyMjoMXGbT
+         Xu8mhw4Op/eS3xtw1P/5uk3dz7ioOgsMfm14ghptZsBMxfP03XVKcfofIl4bQtHQkQ0A
+         AK0A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798232334; x=1798837134;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=em7A9k9elG2VFiHaqvpMrL4oupRjtFL+5LX9KjxRDEk=;
+        b=QmvtyTMhIt9KBsSFsnoNkXajnKnG2/bNICg0Oot9K5h4sxkSI6rujeaqWlRuLqrNFp
+         yUgr+XRH5RSddqlFg+X6XPwTq9wUaw0yIspDIALVGLXn+kA3SHm9WPh2iTJEaYsU0Gjr
+         nVrUcCRtcvHoB+wgeMF1Kb0SyR2ozgdudPTd0C0qUeN/TTKYfuPpMGKA5z6YlP9XXGiY
+         aAEbD0fy2Y8JJHQkVZMIUMm2m7ywzciYvfh8lDnnnQ1905Xp3pmx5OKlBWZPM5iAPrZy
+         SStLyDDvRXXeWY9TDwtGf4+q78WfGQvUyHrFJuXGgYAFItWprlE4ZuBWVh5sKGU/utj2
+         s2OQ==
+X-Forwarded-Encrypted: i=1; AL+hErE2xzddsQqxlGujkWhJyjptoD7ku56bFcStWpbLK6MQ+M7IesX9CmM3zxryFJcI+Y0gRtuqv3cIARq3/uk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEJw8usXJrj/XV2psEa9C1a1DqnHffSan19ahejbcEEkkCb8jMK
+	x+g11RU9hXWKeZ2rhMFaAi5O8dZiJ4he5QTmHharM5YLoixElWavq2FN
+X-Gm-Gg: AZFdTZdHlxUVUuZPHrl9bMwbt8Sf+EA5jV1rUyXCYqjuRmT+DBAdNfZEIhwRHFJ2ThV
+	Tt4sd3o6RYgDfBvhvY7Mwmnft0DOk0HtPfMNyeyDs+a+Rbl25xOatwjV5BBqNEaTdsuqjccFJeB
+	i5dE4S7GbAXH+qbjyVh9TnKWSOUxX0X1bjT/G9OuEI60tsAKRJMGmKLN12JAKxvsfTDjfSsDDaB
+	a4aOVeld6Z1jje/hrtHhWb7oPdhBK/YMq/360Tj1RLMN+JQtHDLdHlMN9hGGB9z9R83EvNzQsDN
+	+1fVvTt3OehzfL50HnhgcHj0CFf3xJ6hlM5zBIDTCQEz1OjOwQMzFripJuc/POJwwfFOrL+tTHZ
+	WW10eQaQsuUhNfXU0Pjtass7ftWH9M9bu5iAUgEP/CsQZG6ktILaO/qs0+5N361ovjv0ublenng
+	ldZj6A2IxEyVPP2swMvaLwwVoBxPEKJSnLirR5jDP5SXVi7xAHX1NxXtQ+DbJ6BDY2HM5qOPRIG
+	Tx7J25azrHCb3hKu37ffs4m+tLc94mJmLtFYp9M7R9GENAbEVYyZNNJi8Mdqx6qOXJn9sNLreX6
+	S7H6xxvj8ScKwXoc/DUjAcPHNQ099RtxjAh4pv8OfNm80qfONB+KMJyU++G1QvBx5tf54JnRsLB
+	PyR+l
+X-Received: by 2002:a05:600c:3ba8:b0:4bd:d10f:ff01 with SMTP id 5b1f17b1804b1-4bdd110009emr212511045e9.31.1798232334132;
+        Fri, 25 Dec 2026 12:58:54 -0800 (PST)
+Received: from pumpkin (host-92-21-235-9.as13285.net. [92.21.235.9])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101cc59sm479712845e9.4.2026.12.25.12.58.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 12:58:53 -0800 (PST)
+Date: Fri, 25 Dec 2026 20:58:48 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Bishnu Neupane <bishnuneup4ne@gmail.com>
+Cc: akpm@linux-foundation.org, linux-kernel@vger.kernel.org,
+ visitorckw@gmail.com
+Subject: Re: [PATCH v2] lib/math: handle x < 2 in slow_is_prime_number()
+Message-ID: <20261225205848.4282d3ba@pumpkin>
+In-Reply-To: <20261225135352.78621-1-bishnuneup4ne@gmail.com>
+References: <20261225135352.78621-1-bishnuneup4ne@gmail.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,151 +99,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH rdma-next] RDMA/rxe: Translate ODP IOVAs to user addresses
-To: Yifan Feng <evanfengff@gmail.com>, Zhu Yanjun <zyjzyj2000@gmail.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
- "yanjun.zhu@linux.dev" <yanjun.zhu@linux.dev>
-Cc: Daisuke Matsuda <matsuda-daisuke@fujitsu.com>,
- linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
- Yifan Feng <yifan.feng@bytedance.com>
-References: <20261225193344.98893-1-evanfengff@gmail.com>
-From: Zhu Yanjun <yanjun.zhu@linux.dev>
-In-Reply-To: <20261225193344.98893-1-evanfengff@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-在 2026/12/25 11:33, Yifan Feng 写道:
-> From: Yifan Feng <yifan.feng@bytedance.com>
+On Fri, 25 Dec 2026 19:38:52 +0545
+Bishnu Neupane <bishnuneup4ne@gmail.com> wrote:
+
+> slow_is_prime_number(1) currently returns true: int_sqrt(1) is 1, the
+> trial-division loop does not run, and the final check sees y == 1.
 > 
-> An ODP MR can use an IOVA base different from its user address.
-> RXE indexes the ODP page array and faults using the IOVA. With a
-> shifted base, RDMA READ returns another page and WRITE modifies it;
-> a zero-based MR fails remote access.
+> Return false for inputs smaller than 2 before computing the square root,
+> matching the definition of a prime number as an integer greater than 1.
 > 
-> Translate IOVAs to user addresses for ODP faults, copies, atomics,
-> flushes and prefetches. The prefetch paths take the IOVA and the
-> length from userspace, so check them with mr_check_range() before
-> translating, as mlx5's pagefault_mr() bounds io_virt and bcnt
-> against ibmr.iova and ib_umem_end().
+> The public is_prime_number() and next_prime_number() API serves small
+> values from the cached bitmap and only enters the slow paths for
+> x >= p->sz or x >= p->last, so this is not reachable through those
+> interfaces.  It is a correctness cleanup of the helper; extend the KUnit
+> test loop to cover inputs below 2.
+
+How about (untested):
+static bool nothing_like_as_slow_prime_number(unsigned long x)
+{
+	unsigned long y;
+
+	if (x <= 3)
+		return x >= 2;
+	if (!(x % 2) || !(x % 3))
+		return false;
+	for (y = 5; x / y >= y; y += 4) {
+		if (!(x % y))
+			return x != y;
+		y += 2;
+		if (!(x % y))
+			return x != y;
+	}
+	return false;
+}
+
+You can ignore multiples of 5 the same way, I think the sequence is
+2 4 2 4 2 4 6 2 6 4 2 4 2 4 6 2 6 ...
+but the gain diminishes a lot with each prime you ignore.
+Starting with the low numbers has to be better, you only need to check
+the primes and they are much denser near the bottom.
+
+David
+
 > 
-> Fixes: 2fae67ab63db ("RDMA/rxe: Add support for Send/Recv/Write/Read with ODP")
-> Signed-off-by: Yifan Feng <yifan.feng@bytedance.com>
+> Signed-off-by: Bishnu Neupane <bishnuneup4ne@gmail.com>
 > ---
-> Tested in arm64 RXE QEMU with KASAN and lockdep: on a shifted ODP MR, READ,
-> WRITE, atomic fetch-and-add and synchronous prefetch used the wrong page or
-> failed before this patch and were correct with it; a zero-based MR failed on
-> its first remote access; equal-base and pinned MRs did not change, and a
-> prefetch past the end of the MR is refused by both kernels. The asynchronous
-> prefetch answers before its work runs, and the persistent flush and the atomic
-> write need pmem, so those three paths were read, not run.
-> Found with the help of an AI coding assistant.
-
-Thanks for the patch. Just to be thorough and verify this scenario, 
-could you share the test program or reproducer you used (or let us know 
-how you tested the iova != uaddr case with ODP on rxe)?
-
-Thanks,
-Yanjun.Zhu
-
+> I used an AI coding assistant to help write this patch. I reviewed the
+> change, build-tested it with defconfig (lib/math/prime_numbers.o), and
+> the math-prime_numbers KUnit suite passes under UML.
+> ---
+>  lib/math/prime_numbers.c             | 6 +++++-
+>  lib/math/tests/prime_numbers_kunit.c | 2 +-
+>  2 files changed, 6 insertions(+), 2 deletions(-)
 > 
->   drivers/infiniband/sw/rxe/rxe_odp.c | 31 +++++++++++++++++++++++++----
->   1 file changed, 27 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/infiniband/sw/rxe/rxe_odp.c b/drivers/infiniband/sw/rxe/rxe_odp.c
-> index 522013ce22a2..faad87f5574a 100644
-> --- a/drivers/infiniband/sw/rxe/rxe_odp.c
-> +++ b/drivers/infiniband/sw/rxe/rxe_odp.c
-> @@ -161,6 +161,11 @@ static unsigned long rxe_odp_iova_to_page_offset(struct ib_umem_odp *umem_odp, u
->   	return iova & (BIT(umem_odp->page_shift) - 1);
->   }
->   
-> +static u64 rxe_odp_iova_to_va(struct rxe_mr *mr, u64 iova)
-> +{
-> +	return mr->umem->address + (iova - mr->ibmr.iova);
-> +}
+> diff --git a/lib/math/prime_numbers.c b/lib/math/prime_numbers.c
+> index 95a6f7960..204edce1d 100644
+> --- a/lib/math/prime_numbers.c
+> +++ b/lib/math/prime_numbers.c
+> @@ -77,8 +77,12 @@ static
+>  #endif
+>  bool slow_is_prime_number(unsigned long x)
+>  {
+> -	unsigned long y = int_sqrt(x);
+> +	unsigned long y;
+>  
+> +	if (x < 2)
+> +		return false;
 > +
->   static int rxe_odp_map_range_and_lock(struct rxe_mr *mr, u64 iova,
->   				      unsigned int length, u32 flags)
->   {
-> @@ -257,6 +262,7 @@ int rxe_odp_mr_copy(struct rxe_mr *mr, u64 iova, void *addr,
->   		return -EINVAL;
->   	}
->   
-> +	iova = rxe_odp_iova_to_va(mr, iova);
->   	err = rxe_odp_map_range_and_lock(mr, iova, length, flags);
->   	if (err)
->   		return err;
-> @@ -291,6 +297,7 @@ static enum resp_states rxe_odp_do_atomic_op(struct rxe_mr *mr, u64 iova,
->   		return RESPST_ERR_RKEY_VIOLATION;
->   	}
->   
-> +	iova = rxe_odp_iova_to_va(mr, iova);
->   	page_offset = rxe_odp_iova_to_page_offset(umem_odp, iova);
->   	if (unlikely(page_offset & 0x7)) {
->   		rxe_dbg_mr(mr, "iova not aligned\n");
-> @@ -325,8 +332,8 @@ enum resp_states rxe_odp_atomic_op(struct rxe_mr *mr, u64 iova, int opcode,
->   	struct ib_umem_odp *umem_odp = to_ib_umem_odp(mr->umem);
->   	int err;
->   
-> -	err = rxe_odp_map_range_and_lock(mr, iova, sizeof(char),
-> -					 RXE_PAGEFAULT_DEFAULT);
-> +	err = rxe_odp_map_range_and_lock(mr, rxe_odp_iova_to_va(mr, iova),
-> +					 sizeof(char), RXE_PAGEFAULT_DEFAULT);
->   	if (err < 0)
->   		return RESPST_ERR_RKEY_VIOLATION;
->   
-> @@ -348,6 +355,8 @@ int rxe_odp_flush_pmem_iova(struct rxe_mr *mr, u64 iova,
->   	int err;
->   	u8 *va;
->   
-> +	iova = rxe_odp_iova_to_va(mr, iova);
-> +
->   	/* A flush never modifies memory; read-only access suffices. */
->   	err = rxe_odp_map_range_and_lock(mr, iova, length,
->   					 RXE_PAGEFAULT_RDONLY);
-> @@ -392,6 +401,7 @@ enum resp_states rxe_odp_do_atomic_write(struct rxe_mr *mr, u64 iova, u64 value)
->   		return RESPST_ERR_RKEY_VIOLATION;
->   	}
->   
-> +	iova = rxe_odp_iova_to_va(mr, iova);
->   	err = rxe_odp_map_range_and_lock(mr, iova, sizeof(value),
->   					 RXE_PAGEFAULT_DEFAULT);
->   	if (err)
-> @@ -443,9 +453,16 @@ static void rxe_ib_prefetch_mr_work(struct work_struct *w)
->   	WARN_ON(!work->num_sge);
->   	for (i = 0; i < work->num_sge; ++i) {
->   		struct ib_umem_odp *umem_odp;
-> +		u64 user_va;
->   
-> +		if (mr_check_range(work->frags[i].mr, work->frags[i].io_virt,
-> +				   work->frags[i].length))
-> +			goto deref;
-> +
-> +		user_va = rxe_odp_iova_to_va(work->frags[i].mr,
-> +					     work->frags[i].io_virt);
->   		ret = rxe_odp_do_pagefault_and_lock(work->frags[i].mr,
-> -						    work->frags[i].io_virt,
-> +						    user_va,
->   						    work->frags[i].length,
->   						    work->pf_flags);
->   		if (ret < 0) {
-> @@ -493,8 +510,14 @@ static int rxe_ib_prefetch_sg_list(struct ib_pd *ibpd,
->   			return -EPERM;
->   		}
->   
-> +		if (mr_check_range(mr, sg_list[i].addr, sg_list[i].length)) {
-> +			rxe_put(mr);
-> +			return -EFAULT;
-> +		}
-> +
->   		ret = rxe_odp_do_pagefault_and_lock(
-> -			mr, sg_list[i].addr, sg_list[i].length, pf_flags);
-> +			mr, rxe_odp_iova_to_va(mr, sg_list[i].addr),
-> +			sg_list[i].length, pf_flags);
->   		if (ret < 0) {
->   			rxe_dbg_mr(mr, "failed to prefetch the mr\n");
->   			rxe_put(mr);
-> 
-> base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
+> +	y = int_sqrt(x);
+>  	while (y > 1) {
+>  		if ((x % y) == 0)
+>  			break;
+> diff --git a/lib/math/tests/prime_numbers_kunit.c b/lib/math/tests/prime_numbers_kunit.c
+> index 55ac160c6..d24016834 100644
+> --- a/lib/math/tests/prime_numbers_kunit.c
+> +++ b/lib/math/tests/prime_numbers_kunit.c
+> @@ -19,7 +19,7 @@ static void prime_numbers_test(struct kunit *test)
+>  	const unsigned long max = 65536;
+>  	unsigned long x, last, next;
+>  
+> -	for (last = 0, x = 2; x < max; x++) {
+> +	for (last = 0, x = 0; x < max; x++) {
+>  		const bool slow = slow_is_prime_number(x);
+>  		const bool fast = is_prime_number(x);
+>  
 
