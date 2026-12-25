@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798188118;
-	b=AQzcQrAyIkSQOe0TC++ihpJ6XcHsVCkEVnMx70WpVOQNdqJuwLzp3AAWhqEdIgHMty/m
-	 er2raQf1OYArh6dQsnjl5p+ygirqs3gtHmKXdF/3gCqUAFJQn6yXTQ1i7tyvYkOlDofbD
-	 t+JsT4GdiI7S8XIQLcrceiOhncBCVL+qi28Jav6RawAhOHU25TV18gQ7LVmPHBtoYEkQI
-	 6JeKHkej+LqNmA+xALtS4H3JPm1745usOg1eGqv+vgHE2ib4WcLd0Abc/FTV8wn8Rzf+p
-	 ySR376s55MlL0M7WeZOVxzY87pIh39wxUm7+nLIGmTDZZ6jYZc6Qx8/3oJFFSC/9o4A==
+	t=1798188120;
+	b=Nl86IdC3tW7LuCRg0ABLGaBqB4FDsxuIzqKJhpDEJ0FWW3phf3cYpKZTLq8iN4NM9gLb
+	 XQf8CcZnocjpvETqsmvOYsLDHVcFr+zgpyJB6hoR0hOkqb8JlWwvkj4CgycNKJyuAoRl4
+	 1e80WLUSGKy9TLMEE8wkXuXl0cWOLUzXQ0DskiH3oy+bJkGcSt+LhaYf2mRW9bySStY0j
+	 GgQnGl3y6cKv8vFoawy/0wAAEB7WNZPVlvaHASQK3mUwk0Bz0z/BD+FJhCOiSo6cymCY6
+	 V1bNpYf2WuymZ3ejdDHzvJ/X+PAxOB/RkAsHnYzHViZHMn1EgifBKzm7UZr57d+Kd/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798188118;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798188120;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=boQjguHBTB5MMVPK2RbVoldDeDiMNazddTjCs8Ah+Hs=;
-	b=GQr2yM6apg5uYuCKQednBuusRwtQddDbQJqpSyh2I8o77jLfPaBlmmIHNJRzy0UQQrHJ
-	 L4NRzUNxgOlJ66MUQhNQkh+Uu/tGPyH2HYHiZgQGdqCNJDPJbGfGO55UFEb8nt1vv+jr6
-	 eX5mjxnXKHBf4ZHMBikAWrawr6ZnVpsDCj4gWrXdY1gJVDnDgjcoTkHvjxYmQhhfZX7BF
-	 j0NrfnYHKZXhB1Cno97yprStipkyGxvqWOdc/IJULdx43lywpizSSUQD9rnPlXgFyceQN
-	 0i8EiSl2+s0Yfo7HHywefE4q34gtJ4msqabWbSjqzNgDY5dCeenLPgaWYK34Ny0OZiA==
+	bh=plnJD7UNIZO3VLVLJ7R/Bvwmu/HDW46pWtCtv2wON90=;
+	b=0qhynCY7FOv3M/50YKIp2wIDKHiWpBg3VWqLsEcNJUA0JalB/14ElFMaxSxTJanjV11H
+	 MXEwklUxBjxhc7PED5TdGhIM8s1y4l5O9Rg4OeRhr+Vy5pkcmCbNQu5mX02mrfDbFB4dr
+	 JuSkQN1+O73RYLL8oFVeKH5O86mgRp7amfWl7PhK2JCyzpZwg85+FBwtYlf8nPV+mIFcq
+	 52fcaGcNFhqZGVKlhARnJ1kwuTRNxOSgaHtxbHAQp3m97I20V5WImWYNOoMbIQ5y5JQnd
+	 STo18fBNMnb/5Yld9ujwMKRpCO5WAoonXi7hlaEqXM0eogpbLcfe+86aOFWWEY6MKcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DrIrppg2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DOK3R2LW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36C9E606A33F;
-	Fri, 25 Dec 2026 08:41:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E567606A336;
+	Fri, 25 Dec 2026 08:41:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DrIrppg2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 297CB1F000D9;
-	Fri, 25 Dec 2026 08:41:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DOK3R2LW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A95D91F000D9;
+	Fri, 25 Dec 2026 08:41:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798188118;
-	bh=boQjguHBTB5MMVPK2RbVoldDeDiMNazddTjCs8Ah+Hs=;
+	s=k20260515; t=1798188119;
+	bh=plnJD7UNIZO3VLVLJ7R/Bvwmu/HDW46pWtCtv2wON90=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=DrIrppg2uNmkqG+1IJCIXV13if2qz4eMgz+e+VyiIfLKTRBWX84hXgWY2MDs8D7l3
-	 ph5RlfG3ojbNUrNOHym0ncOilcZjseGX1B2UbEAGDxfknu872fzoK1RbfijRYdULaD
-	 sJLkny3sVpcEVZniiF8WJIlgu8zRpRu/99TOQg9klIpnni9b0gk2M8cz90S03HZRIM
-	 nTbQFIx5PkNnn0ogIn6nDyf8R+w7MA4npdRrVz8CrxSGp1cuWS1ZJU9mw0PHUp1C3r
-	 45dEX1ep3AnXC05Rj/Fgo2hiDoXHtymIdVKkboEWD4pM1Wp8TqePHuBmItzvuEK5oS
-	 nqLDLVd3JEW5w==
-Subject: Re: [PATCH net v8 07/12] net: au1000: restore RX buffer addresses
- when restarting the MAC
+	b=DOK3R2LWq07uXgtTASKcGHQQIqB0+hqXbLCzcobtRyg5u7eQ3Ply875ZRu5cpMpBG
+	 mqwdTgABxw3Jy0fRgv41Hj5MM5hHtZq7cprNyEvvv5NZ3TzydxbXqDj6Jx/zPkaCPk
+	 TKugRfbmtBYiFIUs0jkBdHem+jd9v174J9oNIp0KjlZeRYyl7iwM9A2sSa2gurHMFp
+	 5MbtNYOKjGDRyt3W55EWQWtHNW8A5F8jOHS+xs3Wi348rlNlUP9h8hH2cVT9nGjhch
+	 K7IU2YfaLwbyzDhCRNFIoBUDtLYgF1+a6P5u71byG7Kt5BhGlOpcpM3GuW8/FC4h4x
+	 +hAZE6NmmFVfg==
+Subject: Re: [PATCH net v8 08/12] net: phy: smsc: wait for LAN83C183
+ power-down recovery
 From: netdev-bot+sashiko@kernel.org
 To: f.fainelli@gmail.com
 Cc: netdev@vger.kernel.org, horms@kernel.org, andrew+netdev@lunn.ch,
@@ -50,10 +50,10 @@ Cc: netdev@vger.kernel.org, horms@kernel.org, andrew+netdev@lunn.ch,
  runyu.xiao@seu.edu.cn, mmyangfl@gmail.com, hvr@gnu.org,
  danny.kukawka@bisect.de, mugunthanvnm@ti.com, sebastian.hesselbarth@gmail.com,
  linux-kernel@vger.kernel.org, manuel.lauss@gmail.com
-Date: Fri, 25 Dec 2026 08:41:56 +0000
-Message-ID: <179818811675.179043.8717262079110886578@kernel.org>
-In-Reply-To: <20261222174133.2885567-8-f.fainelli@gmail.com>
-References: <20261222174133.2885567-8-f.fainelli@gmail.com>
+Date: Fri, 25 Dec 2026 08:41:58 +0000
+Message-ID: <179818811824.179043.1776938990309146694@kernel.org>
+In-Reply-To: <20261222174133.2885567-9-f.fainelli@gmail.com>
+References: <20261222174133.2885567-9-f.fainelli@gmail.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -73,73 +73,96 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] In drivers/net/ethernet/amd/au1000_eth.c, the patch makes
-  au1000_init() reload each RX DMA buff_stat register with writel():…
+- [Low] The only in-tree board config for the hardware this fix targets
+  is arch/mips/configs/mtx1_defconfig, and it does not meet the…
 
 --
 
-net: au1000: restore RX buffer addresses when restarting the MAC
+net: phy: smsc: wait for LAN83C183 power-down recovery
 
-The MAC DMA engine advances each RX descriptor's address as it transfers
-data. Before this patch, au1000_init() only set RX_DMA_ENABLE on whatever
-address was left in the descriptor. The patch reloads each RX descriptor
-from rx_db_inuse before enabling it.
+This adds a LAN83C183 entry to the smsc PHY driver. Its resume callback
+waits 500 ms after clearing BMCR_PDOWN, so the Au1000 MAC on MTX-1 does
+not start before the PHY recovers. The ID match also binds the LSI L80227.
 
-> diff --git a/drivers/net/ethernet/amd/au1000_eth.c b/drivers/net/ethernet/amd/au1000_eth.c
-> index ea2766343d518..ec28ed33bf698 100644
-> --- a/drivers/net/ethernet/amd/au1000_eth.c
-> +++ b/drivers/net/ethernet/amd/au1000_eth.c
-> @@ -724,7 +724,8 @@ static int au1000_init(struct net_device *dev)
+Link: https://pdf.dzsc.com/LAN/LAN83C183.pdf#page=44
+Link: https://datasheet.octopart.com/L80223-LSI-datasheet-11757091.pdf#page=73
+
+> diff --git a/drivers/net/phy/smsc.c b/drivers/net/phy/smsc.c
+> index 48487149c2252..c0713017e54b0 100644
+> --- a/drivers/net/phy/smsc.c
+> +++ b/drivers/net/phy/smsc.c
+
+[ ... ]
+
+> @@ -684,8 +685,33 @@ int smsc_phy_probe(struct phy_device *phydev)
+>  }
+>  EXPORT_SYMBOL_GPL(smsc_phy_probe);
 >  
->  
->  	for (i = 0; i < NUM_RX_DMA; i++)
-> -		aup->rx_dma_ring[i]->buff_stat |= RX_DMA_ENABLE;
-> +		writel(lower_32_bits(aup->rx_db_inuse[i]->dma_addr) |
-> +		       RX_DMA_ENABLE, &aup->rx_dma_ring[i]->buff_stat);
+> +static int lan83c183_resume(struct phy_device *phydev)
+> +{
+> +	int ret;
+> +
+> +	ret = phy_modify_changed(phydev, MII_BMCR, BMCR_PDOWN, 0);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	/* The PHY needs up to 500 ms to restore operation after power-down. */
+> +	if (ret)
+> +		msleep(500);
+> +
+> +	return 0;
+> +}
 
 [Severity: Low]
-This isn't a functional bug, but should this use the same accessor as the
-other writes to buff_stat?
+Should the MTX-1 defconfig be updated along with this change?
 
-The commit message says the descriptor is reloaded "as the receive
-completion path already does". However, au1000_rx() reloads it with a
-plain store:
+The delay only runs when this smsc entry, not genphy, is bound at attach
+time. The commit message says:
 
-au1000_rx() {
+    For a built-in au1000 MAC used during early boot, enable
+    CONFIG_SMSC_PHY=y.
+
+arch/mips/configs/mtx1_defconfig is the only in-tree config for the board
+this fix targets. It still has:
+
+    CONFIG_SMSC_PHY=m
+
+It also has no CONFIG_MIPS_AU1X00_ENET line. That symbol is tristate with
+no default, so the MAC is not built at all.
+
+Suppose a user starts from mtx1_defconfig and sets MIPS_AU1X00_ENET=y. The
+au1000 MAC probes at device initcall time, before smsc.ko can be loaded
+from the rootfs. phy_attach_direct() then falls back to genphy, so only
+genphy_resume() runs. As the commit message notes, loading smsc.ko later
+does not replace that binding. The reopen hang could then still happen.
+
+arch/mips/configs/gpr_defconfig, another Alchemy config, has the same
+split:
+
+    CONFIG_MIPS_AU1X00_ENET=y
     ...
-	prxd->buff_stat = lower_32_bits(pDB->dma_addr) | RX_DMA_ENABLE;
-    ...
-}
+    CONFIG_SMSC_PHY=m
 
-au1000_reset_mac_unlocked() and au1000_probe() also use plain accesses on
-the same field:
+It is not confirmed that the GPR board uses a LAN83C183 or L80227 PHY.
 
-	aup->rx_dma_ring[i]->buff_stat &= ~0xf;
-	aup->rx_dma_ring[i]->buff_stat = lower_32_bits(pDB->dma_addr);
+Would setting CONFIG_MIPS_AU1X00_ENET=y and CONFIG_SMSC_PHY=y in
+mtx1_defconfig let a standard MTX-1 build pick up this fix?
 
-After this patch, this register is written two different ways.
+> +
+>  static struct phy_driver smsc_phy_driver[] = {
+>  {
+> +	/* LSI/SEEQ OUI 00:a0:7d, model 4; shared with L80227. */
+> +	.phy_id		= 0x0016f840,
+> +	.phy_id_mask	= 0xfffffff0,
+> +	.name		= "SMSC LAN83C183",
+> +
+> +	.get_features	= genphy_read_abilities,
+> +	.suspend	= genphy_suspend,
+> +	.resume		= lan83c183_resume,
+> +	.set_loopback	= genphy_loopback,
+> +}, {
 
-The pointer passed to writel() is also not __iomem. au1000_setup_hw_rings()
-drops the annotation when it casts the DMA base:
-
-	aup->rx_dma_ring[i] = (struct rx_dma *)
-		(tx_base + 0x100 + sizeof(struct rx_dma) * i);
-
-As a result, sparse will report one more address-space mismatch here.
-
-On the configs that can build this driver today, the stored bytes are the
-same either way. This mismatch is still present at the end of the series:
-"net: au1000: keep the MAC stopped until the PHY link is ready" and the
-later patches keep the writel() in au1000_init() and the plain store in
-au1000_rx().
-
-Would it be simpler to use the plain store that au1000_rx() uses? The other
-option is readl()/writel() everywhere, with rx_dma_ring and tx_dma_ring
-annotated as __iomem.
-
->  
->  	wmb(); /* drain writebuffer */
->
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222174133.2885567-1-f.fainelli%40gmail.com
