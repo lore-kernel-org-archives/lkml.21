@@ -1,116 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.242
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798324087;
-	b=nR4KGxA/CRQN9zf0m6wY9e+3U9h17skFoPkZozH1Sf0q7LomWBis6r45MbMgw5WRIYJC
-	 JNanYiv4qkTEOOjUDTwcz6ftxT5J9ntsSS58cad9JVRO037IQHE4BlQoAKm5NRx+5EzJ8
-	 iijHcZYPh/WPN2cEI+2jxQOG/vgA+9iPUkX7PL3jjY0Ym8I5feZzrDSIJlfw85d02HVvS
-	 qJZfxQIglGt5TThAFWlGXa3hZkOokekhQEFQwotobjuAuoLzCeK3goHaz6j4PifefkUgU
-	 SKi4TgvrP+RufTjgT2VSdBZ/5At/C1G6gZyI3PtR/e/gKjff4+qcmHllYQl31BzvtHw==
+	t=1798326008;
+	b=qbeqqDeez3ffMYhjmFJ7pLbIjgzfPgqIqCVsx7VrdbQB0JixGmHdPDztDxDSqSjnT3VQ
+	 /Av1Qkf2HlHSH3iktQaRSZhX979TT9RpMh/4aZDTJeRfQo3jaRcElMV1ovCAskgvDB45Q
+	 /PsTxXlqd7TomHesuNZFI3sNVZcwIJB3ya3eOPtUlNKr5AoFhmmrHzjVrbPbXERegOB2w
+	 9j6qlV4CiSOvcf5o4/ZDxrekvIQB6FGlTmwKXEfrmqINXKqQSffZy9krOCSv7UJbZkAK3
+	 QGkLO3zzT3u57IISsZ3DxDWCTpdkvifKmZCoY6gP1aXEuFD1XBTe5oNCD9Y/R5J3JGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798324087;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Orig-IP:X-Proofpoint-Spam-Details;
-	bh=oTtUkv9BGM+8OY5IRHRM9B/QEtGNrXS5JRzxn2O4Krs=;
-	b=zTx8A29r2pu5FRawp7PxsguO2pGt/ljX8CIxD9SG/xh2hOK/xSO89Lna6kcZDC0SIJLZ
-	 pa+GIaIlhomdo+t1By5uuF3JgxmFrtoUtu8J41ElJKKojEKEDF+hIdsAVX4zLxx5Yk9jd
-	 3zfKYaRQ9Mvj5yfW+gfNwJYGJqQ0Y3BEy2ljWmueLb7IqBYa+80EqONMvWXhMy3jLlH1l
-	 Z+WB5ZgpVaAFFaQwthKDdvc56roZr6Sdqj9n3naCGd2Ypn2xi9cyUMUeYPifeYDMcCfJO
-	 X8Cja8PNIExEFVjXyJ3pNQI02ADnsGgpGtxlfJEIYWSs9/9ZBgF7dlmuBEEWWy7PI/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798326008;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=GloawuHtbDsZZHnlALQIqAO1/Ct5HRebRBsoO7nKsAU=;
+	b=aX2N/JP5IrVYeexXDP2D3uBIbddsGFlLq9N8wUFCJDrALPziswVsH6mKFxCxzLUrfe8H
+	 GNbaM5CLvcoYdMPlGGszZGXD1UEfzJE3idRtOJwY5nJQjFvtVkL3kr2n2EzwFOUoFv5fA
+	 Lt1s3z/UwDJFCtruZMvaSYNjWvgXjfXFaIeig98xrIYoLXjZmztuoV5gI5Hk3wIou9Dop
+	 HtYtdT5qvW4Rhi/7+Ztl6Sh3mUv2s7teO6dX4Q5zPsyTNrOCeMSJECgInM2+qivOR6ouR
+	 Yh3u4SGWppkVyWIl2w0lVJuUeOo3dG/pLvHfzncMbkLJmdaln7suaPCZue1YnDukuyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nyu.edu;
-	spf=pass smtp.mailfrom=nyu.edu;
-	dkim=pass header.d=nyu.edu header.i=@nyu.edu header.a=rsa-sha256 header.s=20180315 header.b=TU863PCK;
-	dkim=pass header.d=nyu.edu header.i=@nyu.edu header.a=rsa-sha256 header.s=nyu-googleapps1 header.b=k9wfcpMi;
-	arc=none smtp.remote-ip=67.231.153.242
-Received: from mx0b-00256a01.pphosted.com (mx0b-00256a01.pphosted.com [67.231.153.242])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gZJ5vj6d;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DED14606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 22:28:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DED14606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nyu.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nyu.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDF77606A31A;
+	Sat, 26 Dec 2026 23:00:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nyu.edu header.i=@nyu.edu header.a=rsa-sha256 header.s=20180315 header.b=TU863PCK;
-	dkim=pass (2048-bit key, unprotected) header.d=nyu.edu header.i=@nyu.edu header.a=rsa-sha256 header.s=nyu-googleapps1 header.b=k9wfcpMi
-Received: from pps.filterd (m0355792.ppops.net [127.0.0.1])
-	by mx0b-00256a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BQIW0JV1911864
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 17:27:59 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nyu.edu; h=cc
-	:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=20180315; bh=oTtUkv9BGM+8OY5IRHRM9B/QEtGNrXS5JRzx
-	n2O4Krs=; b=TU863PCKETLmUtUtjY+f3gsUzsfSC7MnrM+gEJveKee0fwtTSqqa
-	zGktEvuCzs50pEWsW/0RYYMd0giuNc01IA4XYqQlztFYwKrrF5ac/vogWnM5jGho
-	KkwuJokYNzO2g8Ow3Bc+CQr3DGxc2U1GknTltbAHKBXHosR3aELzoFu2PUDLuO+P
-	E+xa/Grc7yKeiSa/fj8MTCuG+VThG5Tenun4KkQ8tABCqUEV5kO6wjXmwzLHIiAb
-	ja5B1wuzKACdeDWmGrZc7nTcRMsuGq4XMx2KXU/8H50kzDPT1uYZ24lqWmi22SV4
-	D1ERWlEd05HepZecv/d9wUeuUc+NupawSQ==
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
-	by mx0b-00256a01.pphosted.com (PPS) with ESMTPS id 4jtanre20f-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 17:27:59 -0500 (EST)
-Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-924912a7277so18367096d6.3
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 14:27:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=nyu.edu; s=nyu-googleapps1; t=1798324079; x=1798928879; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oTtUkv9BGM+8OY5IRHRM9B/QEtGNrXS5JRzxn2O4Krs=;
-        b=k9wfcpMi4LIysGEQsrzPRAlZX1tLDRk55+EWYM7b8X9y+slzW7irlFVZoicPgr/C6e
-         etlnG4tYC2lyZfej8ISByO57iJ6kMGqu4U/boTbiw0FXGRAwpM6McPPjzqFwXcvmQ5zo
-         0/UjIaPk3aph+kvsdpHfJFKxoGRmypX0h1VClLUZFQNqCdpcrLxlQQTp3FECbepWk8og
-         7z6ksz5AuU6GkecVp6FBV9W/zWL3Ec/Ey6SaPbmU6OAx/1aOrn7LxqPtF7/r1xSNXyLx
-         TzSSilCYYmxsI/9pt2VQ6rAVDRRP2YL1Cb4MTtyH7s15bFxUMiZVUqRgkuu3szUkwXDO
-         7Bjg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798324079; x=1798928879;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oTtUkv9BGM+8OY5IRHRM9B/QEtGNrXS5JRzxn2O4Krs=;
-        b=sk5PWWOM9Ia3kzZF9dPrUWYSD89BBcvTuTbDIndSaMcZPXoGas7VDvW67fQw39qoTB
-         2GkgWWCo6cEAz3m+bKm/5MCYQ60yiET5jDDntDUrDi3TnfdzJTPuSMNflZzFgAvJ5Cvj
-         XTjMgtjcJeI1YSdYEaMbn0f1KQJXdwdm6lAOUZaCReVQ3kS35OG86dHPcxFTZwomkJGT
-         KwONpf3tpC4dCkPpoqoCP3qaQqPUaKvZThPI74ELjIVBOjihnpLdBKcgfO75Ga8swikV
-         qN2582MaNGxP56iUwBTewZtd0yKFSQIoHl6/F1KuCgAhXqhwNybN0N7QsuEbFU+4UsK1
-         2iNw==
-X-Forwarded-Encrypted: i=1; AL+hErGKBjPspbIh4wNe36CRQdZQ6QL/Kp/nZOhhoxeK/YfZeaB/FmNxGP3Vz+3WH9Nj940iT7tT37bWh5Nf89Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEjlRV5IDhYIzMa8OVHe3P6a+V0oeyJsT85EkafVOqOxNlCxd7q
-	RbaQRg4NN7k18Jl/RQgx75NhglyXH3DT03YyvzcM73n7XNMe5PnXhx0VH8Ck0RaHQPJx+fsVHeD
-	BSxTOj+IsQ8WMUCFxMM+mgapzfFQ+GzqA349yC/BRE4PXEy6TL7EIwB1H64I5BlE=
-X-Gm-Gg: AZFdTZfP02nHN+THhqSoOMQuI0m2oRd8QZiAeHwicxTHu2rpdUiQMa3e4S/YNWkn5np
-	C/kzY+nZ70wVfcl0AW7ICBwIzmm8O2twPPv5v9Min6U1lbLspI6JFlXtw1dXrlu9Bgn00urLOVC
-	nZOo0w0fiqb8Qevox+ptahQJwLkzT8oUJtGY+1kV2rb4MPYVe5QnuiwLMs/Wfb0ueBGzJJhaWhL
-	HUm/Pkug14Tg2xnSC2/eQ1ipTgYmN5pMQ/ANibboaSPSqdEkYacdig2egcwIVPsOt4AkWnbSb3O
-	RPhIeee8pVtgLKHjGhqcMn2bXbs2H8I6TZdr4nd1I9kFH40z6Xpux6LIgfKlv1m7YZm6M8XqPqh
-	u4A9wdPWMPm/njzh4YA+NKsRBn8Ryqo4cJR1M5xJEqZ1GBy7x0h8JdPnRbiRrwnAzp5SJ+xRgDC
-	7cQxWuzaH5WEiZgMIwUfxM
-X-Received: by 2002:a05:6214:1944:b0:926:4f71:9094 with SMTP id 6a1803df08f44-9264f719208mr250997426d6.13.1798324079033;
-        Sat, 26 Dec 2026 14:27:59 -0800 (PST)
-X-Received: by 2002:a05:6214:1944:b0:926:4f71:9094 with SMTP id 6a1803df08f44-9264f719208mr250997136d6.13.1798324078599;
-        Sat, 26 Dec 2026 14:27:58 -0800 (PST)
-Received: from jerrythepro.nyu.edu (216-165-95-152.natpool.nyu.edu. [216.165.95.152])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-926608ba563sm61726536d6.11.2026.12.26.14.27.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 14:27:57 -0800 (PST)
-From: Kaho Jiang <kj2864@nyu.edu>
-To: Paulo Alcantara <pc@manguebit.org>, Namjae Jeon <linkinjeon@kernel.org>,
-        Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-        Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>,
-        Bharath SM <bharathsm@microsoft.com>
-Cc: linux-cifs@vger.kernel.org, samba-technical@lists.samba.org,
-        linux-kernel@vger.kernel.org, co+4157b6e126521082@bugs.sh,
-        Kaho Jiang <kj2864@nyu.edu>, stable@vger.kernel.org
-Subject: [PATCH] cifs: fix out-of-bounds read in parse_reparse_native_symlink()
-Date: Sat, 26 Dec 2026 17:27:43 -0500
-Message-ID: <20261226222743.150682-1-kj2864@nyu.edu>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gZJ5vj6d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85C3A1F000D9;
+	Sat, 26 Dec 2026 23:00:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798326007;
+	bh=GloawuHtbDsZZHnlALQIqAO1/Ct5HRebRBsoO7nKsAU=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=gZJ5vj6dkGzO9S+YvFFZhC15hoZ/ySs4CLTTWPxuoiDZF8SX9YejBS5g89j8m5/2C
+	 Mj+J4jGhLoICv6F9B/Z7Eqt8QUTet3NNxm69gvfXaV0c10+y39ZyYMTWUt8c47TSa9
+	 G+DGlOeurb6f47BhVKl6ZrRsKDFyHft85LKppH594ocAkH1DaXzKeJPGX6tQGOUzQ0
+	 X2vodQiUYPpTOmM6nmafbEBN6miaPoEJ9kjpeDmArAYBQMZ57UXtbWnno4YEpb4Miw
+	 /pAO+5VCh6+Al5EK9z14q+Wi56V4LH5pnrbtKu9xVegi1x2b5pgxGeeOkivy6yXVs4
+	 zl7NDdSjqapHw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 79BF5392653D;
+	Sat, 26 Dec 2026 23:00:07 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -121,115 +54,46 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDA4OSBTYWx0ZWRfX9824Qh2/VcTl
- jy9qSXQbc9I4Ghh7L3wLHiCp1LGczSLNshAZut786GMNiec9fW0YEO5bBWO3Y6enAZTiKY0W84D
- Mvf3CCjXt9iyMjK944snOr/P/84BTKDIfnBAW09ChquW/HSTJpeyJHsjsWqwiw6dNv3qv3q7b/n
- ODsq+Y3gckvR/ER7a1mRKfoiRr2WJanmSGVm83YPjFLBU74qh7/24+l09UTljt5Bc7Cut4ApUOe
- t5mIs6i1DST8G/CU+/Cb1Xm5DRqllQHZwGVGUbcHozfulr6DCHDDHGpy0iLABNRli5DXQXnvjd+
- wkjqjevVCu5sCbo+fTJ7D6twXitLDhNHLj22FE34c82Cp5+VOgitJVzJaeuNYMiUB5swQdV8YFq
- KtP7BKKeSlvpUB7FywBgl07X/mQ4SJMGCvMA5NiQCYAhMmOybMMsHEmjQfkMjvlKbBJK1hio1Ex
- 0EdtnDfL6n6BkZxw9+A==
-X-Authority-Analysis: v=2.4 cv=R9WWitRX c=1 sm=1 tr=0 ts=6b303f6f cx=c_pps
- a=oc9J++0uMp73DTRD5QyR2A==:117 a=XOSEgz6QVjv06jN3H54KNQ==:17
- a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10 a=S0S_EcBMpFAA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=Se5WoFf3ZZRiLcel0nel:22 a=16cGfGHOS5B3VL_TWyp6:22
- a=VwQbUJbxAAAA:8 a=jpc4UREKgz8hz9QKxKUA:9 a=iYH6xdkBrDN1Jqds4HTS:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDA4OSBTYWx0ZWRfX/DHV+06ZfaXB
- nDllVEKMMlr1qbpdp/E9YYCstyDaz/yTUeoxyn/H3poGHylFgsy7wyiVvSRQBvYdYE02yuP34EM
- /bPhj1Dt4dc0nQhwg+q7bGfiL6lG4nM=
-X-Proofpoint-GUID: xli1ZCdVpKmhZk2hU97DslVYF84007ZL
-X-Proofpoint-ORIG-GUID: xli1ZCdVpKmhZk2hU97DslVYF84007ZL
-X-Orig-IP: 209.85.219.70
-X-Proofpoint-Spam-Details: rule=outbound_bp_notspam policy=outbound_bp score=0
- adultscore=0 impostorscore=0 malwarescore=0 bulkscore=0 priorityscore=1501
- phishscore=0 clxscore=1015 suspectscore=0 spamscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612260089
+Subject: Re: [PATCH net] net: fddi: skfp: unmap RX buffers only once on queue
+ teardown
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179832600630.1065663.8725907980272020585.git-patchwork-notify@kernel.org>
+Date: Sat, 26 Dec 2026 23:00:06 +0000
+References: <179756096374.20816.10042392164559759538@stu.xidian.edu.cn>
+In-Reply-To: <179756096374.20816.10042392164559759538@stu.xidian.edu.cn>
+To: Shuo Qin <23159100078@stu.xidian.edu.cn>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, 26031212453@stu.xidian.edu.cn,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ byu@xidian.edu.cn
 
-A malicious or compromised SMB2/3 server can reply to
-FSCTL_GET_REPARSE_POINT with ReparseTag = IO_REPARSE_TAG_SYMLINK,
-ReparseDataLength = 0 and OutputCount = 8. reparse_buf_ptr() only
-guarantees sizeof(struct reparse_data_buffer) (= 8) bytes and
-rdlen + 8 bytes, so such a reply passes every check while leaving
-exactly 8 readable bytes, and parse_reparse_native_symlink() then reads
-sym->SubstituteNameOffset and sym->SubstituteNameLength (bytes 8..11)
-before checking that the buffer is long enough, reading 4 bytes past the
-validated region.
+Hello:
 
-BUG: KASAN: slab-out-of-bounds in parse_reparse_point (fs/smb/client/reparse.c:1024 fs/smb/client/reparse.c:1112)
-Call Trace:
- <TASK>
- print_report (mm/kasan/report.c:378 mm/kasan/report.c:482)
- __pfx__raw_spin_lock_irqsave (kernel/locking/spinlock.c:304)
- __pfx_smb2_query_path_info (fs/smb/client/smb2inode.c:1249)
- parse_reparse_point (fs/smb/client/reparse.c:1024 fs/smb/client/reparse.c:1112)
- kasan_report (mm/kasan/report.c:595)
- parse_reparse_point (fs/smb/client/reparse.c:1024 fs/smb/client/reparse.c:1112)
- parse_reparse_point (fs/smb/client/reparse.c:1024 fs/smb/client/reparse.c:1112)
- reparse_info_to_fattr (fs/smb/client/inode.c:1243)
- __pfx_reparse_info_to_fattr (fs/smb/client/inode.c:982)
- __pfx_cifs_sb_tlink (fs/smb/client/cifsglob.h:1341)
- is_bpf_text_address (kernel/bpf/core.c:1076)
- cifs_get_fattr (fs/smb/client/inode.c:1333)
- __pfx_cifs_get_fattr (fs/smb/client/inode.c:1208)
- cifs_get_inode_info (fs/smb/client/inode.c:1469)
- cifs_lookup (fs/smb/client/dir.c:870)
- finish_lookup (fs/namei.c:1941)
- lookup_slow (fs/namei.c:1987)
- path_lookupat (fs/namei.c:2332 fs/namei.c:2852 fs/namei.c:2877)
- filename_lookup (fs/namei.c:2906)
- vfs_statx (fs/stat.c:367)
- vfs_fstatat (fs/stat.c:391)
- __do_sys_newfstatat (fs/stat.c:556)
- do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
- entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-Check ReparseDataLength against the fixed symlink fields before reading
-them, mirroring the guards the sibling reparse handlers already use, and
-report a malformed buffer through the new
-smb_eio_trace_reparse_native_symbuf tracepoint.
+On Fri, 18 Dec 2026 10:29:23 +0800 you wrote:
+> When draining the RX queue, mac_drv_clear_rx_queue() calls
+> dma_complete() for each descriptor. For an skb with a nonzero DMA
+> address, dma_complete() unmaps the buffer and clears the address.
+> mac_drv_clear_rxd() then calls dma_unmap_single() again with address
+> zero, which does not match the original mapping.
+> 
+> Drop the dma_complete() loop from mac_drv_clear_rx_queue(). Unlike
+> normal receive processing, draining the queue does not require access
+> to the packet data. Let mac_drv_clear_rxd() unmap each buffer using
+> its original DMA address before freeing the skb.
+> 
+> [...]
 
-Fixes: 5de254dca87ab ("cifs: fix crash querying symlinks stored as reparse-points")
-Cc: stable@vger.kernel.org
-Reported-by: co+4157b6e126521082@bugs.sh
-Assisted-by: LLM
-Signed-off-by: Kaho Jiang <kj2864@nyu.edu>
----
- fs/smb/client/reparse.c | 8 ++++++++
- fs/smb/client/trace.h   | 1 +
- 2 files changed, 9 insertions(+)
+Here is the summary with links:
+  - [net] net: fddi: skfp: unmap RX buffers only once on queue teardown
+    https://git.kernel.org/netdev/net/c/09af181a5f47
 
-diff --git a/fs/smb/client/reparse.c b/fs/smb/client/reparse.c
-index 8a1b9e8be5ba..99bd67be0db1 100644
---- a/fs/smb/client/reparse.c
-+++ b/fs/smb/client/reparse.c
-@@ -1011,6 +1011,14 @@ static int parse_reparse_native_symlink(struct reparse_symlink_data_buffer *sym,
- 
- 	/* We handle Symbolic Link reparse tag here. See: MS-FSCC 2.1.2.4 */
- 
-+	len = le16_to_cpu(sym->ReparseDataLength);
-+	offs = offsetof(typeof(*sym), PathBuffer) - offsetof(typeof(*sym), SubstituteNameOffset);
-+	if (len < offs) {
-+		cifs_dbg(VFS, "srv returned malformed symlink buffer\n");
-+		return smb_EIO2(smb_eio_trace_reparse_native_symbuf,
-+				len, offs);
-+	}
-+
- 	offs = le16_to_cpu(sym->SubstituteNameOffset);
- 	len = le16_to_cpu(sym->SubstituteNameLength);
- 	if (offs + 20 > plen || offs + len + 20 > plen) {
-diff --git a/fs/smb/client/trace.h b/fs/smb/client/trace.h
-index b442cccd1530..c78bf6513600 100644
---- a/fs/smb/client/trace.h
-+++ b/fs/smb/client/trace.h
-@@ -89,6 +89,7 @@
- 	EM(smb_eio_trace_reparse_native_len,		"reparse_native_len") \
- 	EM(smb_eio_trace_reparse_native_nul,		"reparse_native_nul") \
- 	EM(smb_eio_trace_reparse_native_sym_len,	"reparse_native_sym_len") \
-+	EM(smb_eio_trace_reparse_native_symbuf,		"reparse_native_symbuf") \
- 	EM(smb_eio_trace_reparse_nfs_dev,		"reparse_nfs_dev") \
- 	EM(smb_eio_trace_reparse_nfs_nul,		"reparse_nfs_nul") \
- 	EM(smb_eio_trace_reparse_nfs_sockfifo,		"reparse_nfs_sockfifo") \
+You are awesome, thank you!
 -- 
-2.43.0
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
