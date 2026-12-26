@@ -1,99 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798278217;
-	b=WKzHuZy3HntRNVRkhXXNM9QPS4Bu4n0w2qiZkg1ELXshwAo+i2StszPluObh80HKb6kS
-	 PWNFyI9HNRmnkFpvjgymhnuHModa47nttiWe7BwEGIXN1VcnkzC4C2NH8T6rO9yeUD3xO
-	 4p8RPWpjLvnxlbEHuLz9ttARN4hhavnLgEL08bEc76btvUZ3XYfFhE7Yii1Hsmr4/FxpW
-	 2wpP0arraWum11g9r4OCEus+HlT8KEG1vsZfspfcVl6riGMikxBZxmafcchvbwwZUxDzU
-	 U5k9RDBh8pV2EVl5RtGUfaUnFw+bjrGDo+r4qQNFRvm/PrUMXbZY9USJ+/3S9j7QHVw==
+	t=1798278322;
+	b=HOAx9az2pRLD5Mc2AjtkvTIbDoli0r2E1IKXOxlCb1CMLtGPbg0nIrYOiE6S9G7e4rrW
+	 C0FEuHq8Bmnqa43nNE4QQ5bBsrzjl9pC32Q8E7nPjzJIWxyIgriZO/E0aBHl6JIHsRTiH
+	 C7UQm9ZahFPiYUJH1fvVAY0rbO1czjmyb6e9BjFC65x8MPNHEI2SXv9E/9qm2LTNa8EEf
+	 QOtUHbefz2iFMRC1GvFL773AVeFyWZpyefwKrS6bRFn2zXe974h464w7diTuLNiBa6/5c
+	 n5OSMylNsqH+mRKJ8iFbQSON3xwCYqV5yv2C6VbuepjPOC9Tqfb8bYmsnoGv/AIZg1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798278217;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798278322;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=L/7Qsj+nYClA+cvlbdP69XyMMEsJBhJv4QW+hLKJUik=;
-	b=qiNDg3GdgGcVjXOA35S3eOiepwWwzeBfWaZwQ9OuLvBx6LPzm465EA7oTcuvAkPu2Nmd
-	 yD3eUBvQeUGXxVAeUIotzHAIJ8EP+gdnHdUrx1sxv7Jl2zDi+A1d5DaNKQ6/pG0atLT6H
-	 Hp536Xa1/dvLdVKhDj9rzdb7uRS8UqSMPDgDrHAuaQQdtqF4YnwoWu8ot1C1MBMPVf2Cn
-	 X16PDza7cbdrFFvOs5K7qrah8uWCmppLb1u6W0zKnUqWI0rq2DDhhgQWc5/pv5JgGLwuF
-	 wnEcWiWBqW6zvtvmfZYM/xIfN+eFw2K3w2Q1hXOx2cM4cdJNH/0MnpQxpbvebpjlhfw==
+	bh=vR/po20TeZlfwZlXKJo+cEzOwEowIl3GBihPN1rmG5c=;
+	b=dAOTbbW+easyWpidQXDDW/r4J9N7VHlTlGImYmmaTHEnBNmnuxp23hk43O5NGjcQ+D7Z
+	 VPNsi/otFyazXeccZtLSjKk9GLxQ34xZY4/g4e7/JqsE01wE0gJagKvgJsQTPelZ6Ftmd
+	 X1GMR3cyL8WRUa7PCZm//YYl4zxfM+Lx3cK1j8sITiielEIsFtp0W/5jhMu2xpC8RMCRu
+	 YWqCR9Fupj+x/7H7myEawdtluqc7XmzcrwUjPLbvXNsejyIKc0VrRZIrMoW38YFRuBIDu
+	 Hwj5ACnuhZ8W+jCgp1JGjNK1K3yLD8s9rw54F06mPnZ8l+1GpLa+LjglOCetQm5m90g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bo9up7nK;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SJGpMm8P;
+	arc=none smtp.remote-ip=74.125.225.139
+Received: from mail-wm2-f11.google.com (mail-wm2-f11.google.com [74.125.225.139])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A83E5606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 09:43:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A83E5606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35DB3606A320
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 09:45:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35DB3606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bo9up7nK
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4efc3dab70bso2138833f8f.3
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 01:43:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SJGpMm8P
+Received: by mail-wm2-f11.google.com with SMTP id 5b1f17b1804b1-4bf309e4aa6so1928125e9.1
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 01:45:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798278215; x=1798883015; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-disposition:content-type
-         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=L/7Qsj+nYClA+cvlbdP69XyMMEsJBhJv4QW+hLKJUik=;
-        b=bo9up7nKyeWK+fvbV716vptRTp9vv40qkg/2ipu5cvC42y4OKYRgGc3mv2/zlda3Im
-         lEI54N607E5M69tCe/a6CG9qgJV8Gx/fmNIFB6tEU0/z+PsBHD0JO5m5QZucOY01b4cl
-         MYDEsPTvLKOcoRRtt2rrCqLdYHu5EqP/Bzb0WghgqZB16qz+noqm4A3+jAxlEf53VpIM
-         kSDhAy6yJ4hs9DMN2LvXMh0icipBBb54xRYBJT2ch7XyRFMolY8ySLRmdvpfA4xvvVXb
-         tIxaVbhJC8sAlQGO1P3Cu/2yOh8xSSupBK1oIYc5CxrNsUV857HpiXY2F7aIGWzd6I/U
-         x/xA==
+        d=gmail.com; s=20260707; t=1798278319; x=1798883119; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vR/po20TeZlfwZlXKJo+cEzOwEowIl3GBihPN1rmG5c=;
+        b=SJGpMm8Pi+cqF8FGn5vvvPOkNgomaxeqVPCNAaaA6g7XekNC8bKPBXZUuUzYcbnYh8
+         XC4VOj49ZIjG7Yf0JmzAJ6EAFj95RzsYmU47epsWwogPAhwg2yEF5m8hjrCyF9kTcJc1
+         mPf6h1t8v1y3dzSidUFZ4uOx3X4mNECkKpr10iYz6l0CZSVX3kFXVtNI9Ck79TU2GE+H
+         4CUgoe8pLlgM8FLEzA+iyznTRcOIYLj9GFUqBybbYSJGZ9SI6LtHRM3b8x4eVie0e+wW
+         unCkP+C+SZQ1B3bdK+2u2y/LyW/YSWs/vOSkBkxjHLDjqjGgpdiD1zil0lYYZttzfQVn
+         KkPQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798278215; x=1798883015;
-        h=content-transfer-encoding:content-disposition:content-type
-         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=L/7Qsj+nYClA+cvlbdP69XyMMEsJBhJv4QW+hLKJUik=;
-        b=mFuHUvEQ0sYKEApO/AQdWvOTRUgfLVDI2Ov3dKeFtLWWKh6nn1HZZ2IbIZEbxktSgh
-         A9rVgDlJAcAxE1wVxH5T86kEe8Dn2k8bNAVsJ83RVPRpF+nIrmL9o09kOuNORwfcZixn
-         oB7r8bspDPaxgjgQpGxRPlfC+Pgi1NJ+P4WewMY9/0ty/qMTVUWooXrXWkLKFdwdrw3T
-         k+tGVXm7rfz3Am2NWWEWDO8Bj1akVbTZ2s/Qizmhxsoqt+jCXB7iBjwo28RSVjwvOvOL
-         QL5W7lhFvhcAAxyXhjl8+KaD8zUSP6YL4eM728YkaGt0SyI0VKN3m2U0xfbjTmb7/2WT
-         ug6Q==
-X-Forwarded-Encrypted: i=1; AL+hErHtIfxSS3DetXJkG0qqNm6H0NgmBY3VnLPMwENqFNUzbQx37M8MQHeDMV9EHmtoOdqCkKMWyFQgYuUIEEw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHLUCg6bGmBNQSnaAdfSSXol4rA/LRyuzL2Eq7rD3nNOUSqhBX1
-	Inw3gS6x5Mug2TkQKyeolTyewXxUKtPFR7DHJkpIlMaymIveKNjLFA2k
-X-Gm-Gg: AZFdTZeHjmY1q1MvuYV160NCfAxiBiV+e33n9Ij3Yof78ruEWiM0/JiwLUfnVbdKW1H
-	9G1QH7T9jjFiFeLk/Z7ODucdumz9a/ev8UJ/RQfZkhU6hcadrYeTCX+2+lMeSS3YdmikA+mZbk+
-	L8do8qcsZSEbCqgC7RLXEiugbUeqm/xcUTIrmfz21mZpGlDZlMLjTP2U6syf2aZbv29IQvUiluR
-	SCEs0lMwIlXt9fjuAZoDPTumwpnEcdz3jQIQJ/1WmKmj2ph7NhHUrq4xY9F6AeV5xvaWORax8kX
-	tpFea2nqZ7R60XMRc37mmjNykUUCHU/L+8zs17Gucn9GrMc9Fs/OzZxoHduLNUrIGFekcaQqeDN
-	OWSyqAo3Pqbs9JbVbK6X7N3Pd50gM3hBgXG/lLubZfBeyw/f/ChRhqEceEqF+TnvEksgHMGZhYW
-	dij9/tOkaQkPm3W/nq30o4OGEiHlU6HcUIWKsm3yolZtSStSlgVurymm67hVv93nWbecuEHE/d/
-	FeYAuka/dMlR20hKlaHaOvExTDeGtrFuVpZrcNYxZMzjY3rRLzYfejZeovO8cYet35bkqKBRhuU
-	Zyb/FWqxZlIt9un1nAEWLnQgFnJkU1s6uGqZElGui8kIaGhu2JHISWTN
-X-Received: by 2002:a05:6000:2083:b0:4f1:4658:d8bd with SMTP id ffacd0b85a97d-4f14658d9c9mr16206498f8f.11.1798278213008;
-        Sat, 26 Dec 2026 01:43:33 -0800 (PST)
-Received: from gmail.com ([2a00:1bb8:11c:be97:4f1c:a611:9eb5:e47a])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13ea99db3sm22884321f8f.45.2026.12.26.01.43.31
+        d=1e100.net; s=20260707; t=1798278319; x=1798883119;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vR/po20TeZlfwZlXKJo+cEzOwEowIl3GBihPN1rmG5c=;
+        b=lCbaDV6ojJiAMlp2QQ0gyoO8tXCWpBFOPmeyDddvsclosFbYuZ4Y4uXyOSZnVJWNkK
+         gV+hWgbBvRNHvNHfTp4xOKPo8eYc/QiPR1TdyZ0L2GTpvDFfvvkOWYUmcK6J/+Ijg+c2
+         TLyBR36RVd7lfUgIx9oNZoX1wOBCGCabha03BGBqnDjfws32LA/wcu1eG5UsRqfMhNOZ
+         /f5OOyTTOvI5qIXIYSA2Bz0Uk70e7upD65+d6d9jnH3cxslnXKE7774SFqDVVIMPi8sf
+         Nj6pCjxes01kbhgyO6N/MUCJ8OsZ29BsCQQbZfMcM5i2P+cJfGb2vavitJzsGjvRJu9h
+         8jMA==
+X-Forwarded-Encrypted: i=1; AL+hErFDFeSKek+3xLTPm3tFVYrAXij9wOqOCUraOwX1BLrYysBEPHtdOQnKEXSEWZaxo1WXY87GEOC8e7MpoJ0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG8EHHUWufN8gSnfaIPfAh9Q7XJtxDKZNV7nkJXifvpScjBOkaK
+	OfssqcPAGEccXnR3CkBwulMspfkN3NE6IPjYRpEP8lG3FPUj45AvoJQn
+X-Gm-Gg: AZFdTZcLDBkbjoXe80OUVa/gL024rrGoWchzSa+niNbXnlnMjngeya7RveJ2Bzak/Yi
+	vgRxVtQvkd9R/iQb9GHHuYfEPnRpJRs22d3bmRUiTKCyJP/9wY6KXUbPtFLuCYTswYkT2LOkwCU
+	g6Mt/lcWho/bJgFguCkdgdtzoMgtKQKtgHRJ5EfVPMwiaqajyWFPN0gX+GKwxj31/OXWlm1m3NA
+	X+sBoCGURJui9LcF7EhOdcPrWqvhI0jXZT6abbL7Tta0QrsXd0ML9rUfPTUfLDtDZjt/KYzVvlj
+	ezzHQTqgn5ZaC+2TNR3Dd83oKuV0pjnpIHhOIbAKPcI6+pXuKHPTrhNDQCg2Fmq3VIa0egij5Mc
+	6PwJmjlh8tHeRdASyUGpud28nNkdvq12DbZFfqyEQAWmXYuKPH0Ep/+5GYdrR9K7nstIid0oaKy
+	lmgPo8jwFSxZBxkd/ghXiRTwW6+kdECLO2tt8kzw8Zou4L9pV8ImlFBwcp0i2nAk68yTWD9AN76
+	i0IylWCygV/GZ0TTcq3/2ZRXkTzKBARSjiobbiNaVkV2dSOo0yZ/1wPo3AUB86l6AlWz3tY3kUK
+	d0uT9N1gtgl2DqmLTP8KlurMAz9Gz2fbA1DB4Vtf5ls1W6LqWn66jmoEQHRB6TrjS1bVsChvTiM
+	6LNRXjBincOhUdBo+HiA4sjAQz5vy/rK3hK2ndkgifQ==
+X-Received: by 2002:a05:600c:474a:b0:4bd:c09f:8d95 with SMTP id 5b1f17b1804b1-4bdcf891592mr244336285e9.8.1798278319358;
+        Sat, 26 Dec 2026 01:45:19 -0800 (PST)
+Received: from bullo-XPS.. ([154.73.242.114])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f74adsm542675825e9.14.2026.12.26.01.45.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 01:43:32 -0800 (PST)
-From: Stjepan Poljak <stjepan.poljak@gmail.com>
-To: Shahar Shitrit <shshitrit@nvidia.com>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowang@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net 2/2] virtio_pci: Access the admin virtqueue only under its lock
-Date: Sat, 26 Dec 2026 10:39:46 +0100
-Message-ID: <20261226094329.1977541-1-stjepan.poljak@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261222153907.3967572-3-shshitrit@nvidia.com>
-References: <20261222153907.3967572-1-shshitrit@nvidia.com> <20261222153907.3967572-3-shshitrit@nvidia.com>
+        Sat, 26 Dec 2026 01:45:19 -0800 (PST)
+From: Matteo Bulloni <matteo.bulloni.27@gmail.com>
+To: Mika Westerberg <westeri@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	linux-gpio@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Matteo Bulloni <matteo.bulloni.27@gmail.com>,
+	Mark Pearson <mpearson-lenovo@squebb.ca>,
+	Nitin Joshi <nitjoshi@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] gpiolib: acpi: Ignore GPIO 68 interrupt on ThinkPad T14s Gen 2a
+Date: Sat, 26 Dec 2026 11:45:09 +0200
+Message-ID: <20261226094509.278691-1-matteo.bulloni.27@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,28 +104,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
 
-Hi Shahar,
+The ThinkPad T14s Gen 2a firmware declares GPIO 68 as an edge-triggered
+interrupt in _AEI, but it uses the same pin as an output to switch the
+PrivacyGuard display filter: the HKEY SSSS method writes the output
+value bit of pin 68 (field PLEN in the DSDT, bit 22 at 0xFED81610).
+The _EVT handler for the pin only sends a Bus Check to a PCIe root
+port.
 
-I've taken a look at this patch series and after careful analysis, the
-locking and handling of admin_vq.info seem correct.
+When gpiolib registers the ACPI event, the pin is configured as an
+input and firmware writes can no longer control the filter. On machines
+with a PrivacyGuard panel the filter is then stuck on: Fn+D and
+/proc/acpi/ibm/lcdshadow change the state that the firmware reports,
+but not the panel.
 
-I have only one observation: virtqueue_detach_unused_buf() is now
-called with admin_vq.lock, but other functions like virtqueue_reset()
-and virtqueue_resize() reach it through virtqueue_disable_and_recycle()
-without admin_vq.lock.
+Booting with gpiolib_acpi.ignore_interrupt=AMDI0030:00@68 fixes it on a
+20XGS08D00 with BIOS R1NET68W (1.38): the filter is off after boot and
+Fn+D toggles it. Add a DMI quirk for the two machine types of this
+model, 20XG and 20XF, which use the same BIOS.
 
-That is fine for now as these functions are not applicable to the admin
-virtqueue. However, it's worth keeping in mind if someone later wants
-to add admin virtqueue reset or resize support (e.g. for live migration
-or error recovery), especially as virtqueue reset and resize require
-synchronization with other virtqueue operations themselves.
+Cc: Mark Pearson <mpearson-lenovo@squebb.ca>
+Cc: Nitin Joshi <nitjoshi@gmail.com>
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/platform-driver-x86/CAH1PsxNGVup1STj4+ZNSOP-2pruTTmQv7PwhM-i7oabpF50bgQ@mail.gmail.com/
+Link: https://bugs.launchpad.net/bugs/2044377
+Assisted-by: Claude Code (claude-fable-5-2)
+Signed-off-by: Matteo Bulloni <matteo.bulloni.27@gmail.com>
+---
 
-I'll leave it up to you whether this should be left in form of a short
-comment or some other documentation.
+Notes:
+    Testing and limits:
+    - Tested on a 20XGS08D00 running Ubuntu's 6.8 kernel with the equivalent
+      gpiolib_acpi.ignore_interrupt=AMDI0030:00@68 parameter. I have not
+      built or booted a kernel with these quirk entries; the modified table
+      was only syntax-checked.
+    - 20XF is untested. Lenovo ships one BIOS image (R1NET) for 20XF and
+      20XG.
+    - The same BIOS image also covers the ThinkPad X13 Gen 2a (20XH, 20XJ),
+      and the same symptom is reported for it in the Launchpad bug. I left
+      it out until someone confirms the parameter on that model.
+    - Nitin Joshi has opened a Lenovo-internal ticket for a BIOS fix (see
+      the linked thread).
+    
+    Use of AI: the ACPI table analysis, this patch and its changelog were
+    prepared with an AI assistant (Claude Code) from an acpidump of my
+    machine. I reviewed the result and ran the tests on the hardware myself.
 
-Regards,
-Stjepan
+ drivers/gpio/gpiolib-acpi-quirks.c | 32 ++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+
+diff --git a/drivers/gpio/gpiolib-acpi-quirks.c b/drivers/gpio/gpiolib-acpi-quirks.c
+index 53bc3150a4bb..af0bb95d4d0d 100644
+--- a/drivers/gpio/gpiolib-acpi-quirks.c
++++ b/drivers/gpio/gpiolib-acpi-quirks.c
+@@ -403,6 +403,38 @@ static const struct dmi_system_id gpiolib_acpi_quirks[] __initconst = {
+ 			.ignore_interrupt = "AMDI0030:00@11",
+ 		},
+ 	},
++	{
++		/*
++		 * ACPI incorrectly declares GPIO 68 as an interrupt in _AEI,
++		 * although the firmware uses the pin as an output to switch
++		 * the PrivacyGuard display filter. Requesting the interrupt
++		 * configures the pin as an input and leaves the filter stuck
++		 * on.
++		 * Found in BIOS R1NET68W (1.38).
++		 * https://lore.kernel.org/platform-driver-x86/CAH1PsxNGVup1STj4+ZNSOP-2pruTTmQv7PwhM-i7oabpF50bgQ@mail.gmail.com/
++		 */
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "20XG"),
++		},
++		.driver_data = &(struct acpi_gpiolib_dmi_quirk) {
++			.ignore_interrupt = "AMDI0030:00@68",
++		},
++	},
++	{
++		/*
++		 * Same PrivacyGuard control pin on GPIO 68 as the 20XG above.
++		 * 20XF is the other machine type of the ThinkPad T14s Gen 2a
++		 * and uses the same BIOS.
++		 */
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "20XF"),
++		},
++		.driver_data = &(struct acpi_gpiolib_dmi_quirk) {
++			.ignore_interrupt = "AMDI0030:00@68",
++		},
++	},
+ 	{
+ 		/*
+ 		 * Spurious wakeups from TP_ATTN# pin
+-- 
+2.43.0
+
