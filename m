@@ -1,79 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.209.12.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.64.212
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798290774;
-	b=nyeaPxn/2co4Da9IbHiIxE2qZDXFRZJE5k1vrEQMvbzjskBpCDScnj2rZ7Poe5VXbtYa
-	 aw3yGqLmwuqY83nol2hRXE5uj10wKbUbdlTGfLjLQ1C+TM2titPJ5pDwVZxwMMnuYTrNQ
-	 0/DOWYO3o3EbAEWiHxpbQgjmcVL1VbhIYndVcMwOUlMKf75uDfP/sQFjobCi8gGYTz3PI
-	 +iedA+8GGFTo5LXYAkXWjvPI3eN4wgDJcgsWNRfD6akuaHdv913KYJpTPT/+9WsHaHmqY
-	 /bJA6jJPjvZLWJcYUBMWqOKANQXFq8yyYqFdeX2H+fxU1E+5WCbbZKuSt9BpwadxLNQ==
+	t=1798290867;
+	b=MlZ5u1vw7G5HgDZBtm0BU2CGar1QmGAR4m/tBc/kri6HS2WZziccQe1/rYEnSYWmrLW8
+	 wuw677Je9IRa0Nyyn40NXbyNBU4HA6gr11+Vez/DTEZ8R3aqtSRiPHGlGWYiKiLIZz2SE
+	 EBeN97ygOIohu8sJ82IZjM3/poMLhJXaMH0yCDPHUwVfZEIjNtulG6m1+jEiI6Jl/9QhK
+	 nH8nhAPK9mHcRIbD/znILwZufZAAXb5cXkAsH5UO0+YYNteOtEOyxjQexv9c79/ELtpww
+	 BBA82KZmVaQ+rf5hJGL2ZGxJkKcDGKyK94BDisUM+njKOcsN25qqeiDyE4OkQA8kcQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798290774;
-	h=DMARC-Filter:Received:x-libjamoibt:DKIM-Signature:X-Hornet-Cause:
-	 X-Hornet-Score:X-Hornet-Verdict:X-CNFS-Analysis:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=E8JCstceaJHvbj9GQRNv55zH+KlOMVfERCv9mLV+Ka8=;
-	b=cG6cMbiwsxXkJLEuUS6WnsLMvQnkChHCRh2Cg/2hU3L1V+jT8DhFviN7i84VVzKZWvjs
-	 NWaG6rV9p5dYsViDLcD5sKuWdFLdOp4YAl3qgIcURVVD2R9sw32VWxqtiaLpgIsx3qNHv
-	 QaMLzPoMx5cmp/7LeBPX1k1gpuW75VpkFJeRzYjZKsmQRdEzWrAlvvSfeelIiqcqSJLwQ
-	 2FN5xM2JoQc6j7GHoaZhbcj7rosQXKwoOz/44lD/NOyOtlmLHLrHcHcyak0OFQdikHqDA
-	 Kf+Ty4UUq2t2uVON+ilSGLpWAKJbLiFQGI2/ITGsCrVDBy8SblEXzqJghpI4Tz/aHsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798290867;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Info-Out:X-Proofpoint-GUID:
+	 X-JNJ;
+	bh=SpbSbAf94a5M6SKhmULJDYQ7jKWDaYxtlUVk4p2azoA=;
+	b=MpFNlr58k7IJL4oIIChpfUwIsD94mt+5qYNsbj6uimtiPRQ2FPHvJqX/HGKbhQ6F5Bhg
+	 Pry3KJABdhs8aVMGC59x7ZHZ5dOrBCY8R7QUvq1Vrrpy3vWMlA4ujDHDHu1R7xxh+jRBx
+	 w1q/plkPKHyQoAva0/LUoK5+7SmujbdtgVjunau2U6JgNLxx+9V0FckGTOkRs19BBGO5j
+	 pePPMXp/4loAoOyuKnp++tONBjPl5iv4NfFhRqWWNhZPfGq52PCkeqHxLAwT1yXymu60L
+	 LV4zNu6HtrLDOXytQGZ+Y3zvWbaEdWe6uOVXpX+Tau4XTWd5eJTQItQDAAQI6fGQRDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=blu.it;
-	spf=pass smtp.mailfrom=blu.it;
-	dkim=pass header.d=blu.it header.i=@blu.it header.a=rsa-sha256 header.s=s2014 header.b=rypNhUcV;
-	arc=none smtp.remote-ip=213.209.12.17
-Received: from libero.it (smtp-17-i2.italiaonline.it [213.209.12.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=macfixer.at;
+	spf=pass smtp.mailfrom=macfixer.at;
+	dkim=pass header.d=macfixer.at header.i=@macfixer.at header.a=rsa-sha256 header.s=sig1 header.b=D1yLRQsP;
+	arc=none smtp.remote-ip=57.103.64.212
+Received: from outbound.pv.icloud.com (pv-2002e-snip4-1.eps.apple.com [57.103.64.212])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AC5F606A337
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 13:12:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AC5F606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=blu.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blu.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6152606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 13:14:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6152606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=macfixer.at
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=macfixer.at
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blu.it header.i=@blu.it header.a=rsa-sha256 header.s=s2014 header.b=rypNhUcV
-Received: from localhost ([79.33.110.223])
-	by smtp-17.iol.local with ESMTPA
-	id hRZYxMyZhmTA1hRZkxWcLa; Sat, 26 Dec 2026 14:12:45 +0100
-x-libjamoibt: 1601
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=blu.it; s=s2014;
-	t=1798290765; bh=E8JCstceaJHvbj9GQRNv55zH+KlOMVfERCv9mLV+Ka8=;
-	h=From;
-	b=rypNhUcVzaINHXFE7YZVd0SWKcLxWqhuvixhgEWYbbz0yJ8hUiny4DalPWBi/OWim
-	 WXh2wyonEN3yjsDqPIjHFjKCaLxcNwQd8FbtBGixRr1aETKlX71sy61BAObGg3zMl5
-	 hMmAerFAjXwcL1XrGyTANgtTOp5+J8mczeQ+8w7yHRZq195Uo2Ays33/BLukDgnZWE
-	 64xMcqBLoIXtDdEwUMZqui4k+AfboyFG0+cHCZseNffLSBrq5YlQvqGeWl4REEGu9E
-	 mV1rYCp9AiU9MjAnsuciR2qxyD9zxl4LZmwon4tqNzCMA2TfL0+pzkuXEek8DKjJTP
-	 Llj+DWCxMDo6g==
-X-Hornet-Cause: gggruggvucftvghtrhhoucdtuddrgeefjedrtddugdduheefgeegucdltddurdegfeeirddtvddmucetufdoteggodetrfdotffvucfrrhhofhhilhgvmecukffvtefnkfetqffpnffkpffgpdfqfgfvnecuuegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmdenucfjughrpefhvfevufffkffojghfggfgsedtkeertdertddtnecuhfhrohhmpefiihhulhhiohcuuegrrhgsrghgrghllhhouceoghhiuhhlihhordgssegslhhurdhitheqnecuggftrfgrthhtvghrnhepueduiefgvdelveetheekgffhjeejleeiteejjeeuhfffhfduveehudevvedttdetnecukfhppeejledrfeefrdduuddtrddvvdefnecuvehluhhsthgvrhfuihiivgeptdenucfrrghrrghmpehinhgvthepjeelrdeffedruddutddrvddvfedphhgvlhhopehlohgtrghlhhhoshhtpdhmrghilhhfrhhomhepghhiuhhlihhordgssegslhhurdhithdpoffvtefjohhsthepshhmthhpqddujedrihholhdrlhhotggrlhdpmhhouggvpehsmhhtphhouhhtpdhnsggprhgtphhtthhopeduhedpghgvohfkrfepkffvpdhrtghpthhtoheprghnuggvrhhsshhonheskhgvrhhnvghlrdhorhhgpdhrtghpthhtohepkhhonhhrrgguhigstghioheskhgvrhhnvghlrdhorhhgpdhrtghpthhtoheprggsvghlvhgvshgrsehkvghrnhgvlhdrohhrghdprhgtphhtthhopehrohgshheskhgvrhhnvghlrdhorhhgpd
-X-Hornet-Score: -100
-X-Hornet-Verdict: clean
-X-CNFS-Analysis: v=2.4 cv=YeCNIQRf c=1 sm=1 tr=0 ts=6b2fbd4d cx=a_exe
- a=lhwtEWkAuZ+IgPvQ8WOroA==:117 a=lhwtEWkAuZ+IgPvQ8WOroA==:17
- a=T3ZU8Xg3S3WvPdjjAUAA:9
-From: Giulio Barbagallo <giulio.b@blu.it>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Kees Cook <kees@kernel.org>,
-	Tony Luck <tony.luck@intel.com>,
-	"Guilherme G . Piccoli" <gpiccoli@igalia.com>
-Cc: ~postmarketos/upstreaming@lists.sr.ht,
-	phone-devel@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Giulio Barbagallo <giulio.b@blu.it>
-Subject: [PATCH 2/2] arm64: dts: qcom: sm6150: Add Samsung Galaxy A70
-Date: Sat, 26 Dec 2026 14:12:03 +0100
-Message-Id: <20261226131203.15121-3-giulio.b@blu.it>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261226131203.15121-1-giulio.b@blu.it>
-References: <20261226131203.15121-1-giulio.b@blu.it>
+	dkim=pass (2048-bit key, unprotected) header.d=macfixer.at header.i=@macfixer.at header.a=rsa-sha256 header.s=sig1 header.b=D1yLRQsP
+Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-1a-60-percent-7 (Postfix) with ESMTPS id D78551800B68;
+	Sat, 26 Dec 2026 13:14:23 +0000 (UTC)
+X-ICL-RepId: 01a2b27c-f619-779b-b5bd-e895400d43ad
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=macfixer.at; s=sig1; t=1798290865; x=1829826865; bh=SpbSbAf94a5M6SKhmULJDYQ7jKWDaYxtlUVk4p2azoA=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=D1yLRQsP5Nfqqd2YqVHXECHnFIV2+YIZZd5YC+DJ/+L8LpcCwk27dofjE+fQJF+37+iSL5cBoW+kmB7oRXr4c+W3jNElMt4Ukak2zsQVggHCtmpPmu3jc9CCGFGxMTEszbDeY8xP6nt8X5gCkoQi0jSLSGyPzBI3jPCgPr778XJQLCx1BytXqDVxcqPvKFGhPg4mRQAFc29Dc6KpX7wNrd1x9B93l0SkKLOdc08/ows6+K0N44nCiob+QuYJ6xtVJ0ixtQwAuRZtomWyMs28VgK2oTFRGFHHhp67yZk+j7ZibNxFJ1hhegJ5sTqJD0mt6/Z2dD5xLzPjQVtH8oNSLg==
+mail-alias-created-date: 1649092896769
+Received: from heidi-MacBook.telekom.ip (unknown [17.156.192.29])
+	by p00-icloudmta-asmtp-us-west-1a-60-percent-7 (Postfix) with ESMTPSA id 6B837180011C;
+	Sat, 26 Dec 2026 13:14:21 +0000 (UTC)
+From: Michael Kobler <office@macfixer.at>
+To: rafael@kernel.org,
+	linux-acpi@vger.kernel.org
+Cc: Len Brown <lenb@kernel.org>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] ACPI: SBSHC: Fix stalled battery updates on MacBook4,1
+Date: Sat, 26 Dec 2026 14:14:16 +0100
+Message-ID: <20261226131418.12050-1-office@macfixer.at>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,700 +64,74 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4xfGjX+DqSFcZSTuLkN5nY2WhCuDZ8YyEPc/skNZ/09xKbNP+rhwqYJRk2XQ/Neu80coVELvX8vHbSkUdIWVV4aMbANhvHtMNA3t6+7pZfOVG0Y+jON345
- sZVQ+XM0OLwZqk5RIW7uqNuSRuHKgHXLbijEqFFFqy+LbmHu/JJ9nQR7LEkD1WTQrZRx0tIVBFOO3QMygJXaHUeqYdWS7TAk03nl3Xsxe/7z0+qNJpVExtZp
- 3xfXlXAk2hSTgUE/sUWIEn+hke0p4d1eNqhWfJTQaS1Mjtam7NsqlVtR+BSdKXTBp7odmV+QC2u05MbxEgk2DofwloprsRCWosq38fa77qnIZOlP0lOM+mIz
- 6y2BaWJyYgqTcJylOcq0YJ9ch56e2GcnZAIKAlN9YGd7GnkYmi9w0ePPIM6UVU5WSlBE1cr1FYISyFtedKRfhj2epgNgTHJssoYhSow/3MYQz40CB8m4slPX
- nx58rFpvkFwdOEa+/05fV3GrKZYtOVw1dz+h/vXJuYfdtbl2oSlkMO6//c6hHWZhTSfCzcZ+Vnjvyt5V1FtoMfnnCuNZtPdSmnsSy+CLQMrcWzXNT1+Kqgph
- bkN7TW7Csk5ao8lncsWoQwA0FCfSjcp1n2vz6h4K9x6Su7G9oYlIUPlKg+IyS/ll5jA=
+X-Proofpoint-ORIG-GUID: Q_ZztsWzPFa9yYJuGmgB68uneMTf1KrG
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDA1MSBTYWx0ZWRfX/aj7YJvBrZms
+ /kI8O6VlvbzmYMJbPu/zNQIvZlwld+DTne9ravpilJ60f2JlsC4Zk87ugIHZzRWd2jWJzDYqMn4
+ JFwC3epsPJO3nGMbX7gsxuubPwS/GMc=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDA1MSBTYWx0ZWRfXxVwPB9Myl8ky
+ Pl0oR6zrBSnJvy0c4pTUtr4dN5qKJqqnAb/q1aPpFqL8Jh7lJ1konGQMlCMdBDRDnIjOhRNa4cl
+ rJqTOnnByvaEGVEVAX7X79u0mdXdt9OV4RYxnK10kSrlCGCIqoph5bQfv0thfm0qb4xXhNMbUcB
+ pc52/JV/RspELMyzq8hEVRK5KciY8+6MM9p0/CjTL5usgyYZqQfJl9Ve4ULM4AaXcfNnTtyOux+
+ LptzaVwP4xeRcAEzcGuRAQHAijgdKknKwOtDLgMY6wZkdR04riOcBE8mvQtcig0GF9g/wv/hhDk
+ QeDcjuJnVtCEDsYbUQ/lJNzW6MBRK8gRIE9OtT4HbXQj0IxLtkFHdVSUiZz9fU=
+X-Authority-Info-Out: v=2.4 cv=H7xOUOYi c=1 sm=1 tr=0 ts=6b2fbdb0
+ cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
+ a=aW9mcIavGNWWFvFFKOxBSA==:17 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=kibvr5HLtuNvmma_iept:22 a=th0q2FIQvm5gKUiVmdG8:22 a=UQ0qUFWoU5iKOLOPSPIA:9
+X-Proofpoint-GUID: Q_ZztsWzPFa9yYJuGmgB68uneMTf1KrG
+X-JNJ: AAAAAAABWUra0JELODPl1OBSkRvF8fwYbYNa5ybmFKc1dJwtQXH59M5YqRg0vtr3qohde0
+ EVe7vPw1un8MsAd49m1Cd95sy6Q6+RrL4S/IjpQi9Tou5jGCGyjfqY3qG9n/ok1zpFB8kU
+ 0qz+Dbak2CuGHKWOUP4M0U0ue8IbybNmrwHQgYBGAaaXU7l750cz4vCKJHIMsANPlwMrVp
+ uKAfc+dNDtQXaRKYPjtKMv8N9Z3j+FFOHexTTGCJbwfnAsmNNBr6d2tgCORKtuHJBh0J4I
+ 0CncUQ3i3eRAv972Wvt8RNGXJPwenHghWUYo+xagbpxszUdoOvdpgANLYcY9y0ebFdZln/
+ bJjs+kB1Eqejyj+nKt4rSp7ZsFhgmG8G1T6I3xIgAOrfgqtyx1GpOFMKQdAjiBp2NiH9+a
+ 1gqkbV4aRhMgtZ00x1H6YbUtA88zBVFinBAqTINKckzcx7pXJwyKPo7Bml65wzjkhZ+bVl
+ 1pI5qOhk5z/Y3qu0fBocSwO0MCIex0/xvm610RgAWkorlydmJtDdQExb0wwH2bwLP1xVJQ
+ BoaFXPt+Td+5BtesvQKkCJ3S0N19sCHtXYmJIijiozp3L9YQvF0Ff1ervrfFRNaeb4YJdA
+ s3TzHr22yz2CGJKes0IUDeRC46mTA4tcbUZxqzYmTE6oNJpOMFpvlTA+uXGKn6KMDq5fDG
+ CRk6GDP8T38+vtCMEhmR6Hd6YyGjggwQPn3oUy9oe7+ovKrU4lT8w1W100tDFGLOFp21Yw
+ Vz0soXegJ49P09zZ4LdsOuFVjORggYdO8VG7jncAcTot1q3AP86naQucIPINa4evDVtrKT
+ otxztH5R8pqMqxNntM5w40kN+OMmIZcFvIYYsBDzgJDnB6I3t7MrUrroY/jSZfZoVEgNpY
+ RtpnxWrlHAkAZiMfDw3ICC8QDlp5yTxUfO54AOrTUWD5A8acPUxqbdpoL/QHH+kDG488/i
+ 3jO6bFjqs86D+bV9kvGR+2KWU4bBsNfTzllT89SXiHqDYHU/8Mj3WvrSkcFLJpICSa0WD5
+ FpwUxQIIHcToPVoQIJ+ke4wxtNVCCxQCDNAmSDix/zbIXrh7u4327AUrUZsyfgmnqxZb/C
+ GB8wS3RfO0wMV7s+De50/RFmm9LbybSaMazUH1F/ZNIcRTise30HOhGLbXvV4TYcm7kvIo
+ MsherFSrtl5w6kpifFfoNQEqgzDPGoSLGjsOFU1LQMSXyW2vAm+r5q
 
-Add new device support for the SM6150-based Samsung Galaxy A70
-(SM-A705FN) phone.
+On a MacBook4,1 (early 2008) the smart battery behind the EC raises
+SMBus alarms continuously. Because smbus_alarm() takes hc->lock in EC
+query context while acpi_smbus_transaction() holds that lock waiting
+for a completion notify that is delivered through the same query
+handler, the kec_query workqueue fills up with blocked workers. Every
+transaction then times out, battery values in sysfs freeze and the
+load keeps rising.
 
-The initial device tree includes support for:
-* Regulators (PM6150, PM6150L)
-* UFS Storage
-* USB (peripheral)
-* SD card
-* Display via SimpleFB
-* Pstore/ramoops
-* Power & volume buttons
-* Camera flash/torch LED
-* Haptics
-* Hall Effect sensor
-* Real-time clock
-* Device-specific thermals
+Patch 1 makes the query handler non-blocking by moving alarm handling
+to a work item. Patch 2 rate limits the resulting SBS callbacks to one
+every 2 seconds, because on this machine each re-read of the batteries
+triggers new alarms (about 4600 GPE/s without it, about 31/s with it).
 
-Signed-off-by: Giulio Barbagallo <giulio.b@blu.it>
----
- arch/arm64/boot/dts/qcom/Makefile             |   1 +
- .../boot/dts/qcom/sm6150-samsung-a70q.dts     | 645 ++++++++++++++++++
- 2 files changed, 646 insertions(+)
- create mode 100644 arch/arm64/boot/dts/qcom/sm6150-samsung-a70q.dts
+Testing: an equivalent out-of-tree build of this driver (same logic,
+built via DKMS) was tested on a real MacBook4,1 with distribution
+kernels 6.14 and 7.0, on battery and with the adapter plugged in and
+unplugged; numbers are in the changelogs. These mainline patches were
+build-tested only (x86_64 defconfig plus ACPI_SBS=m, W=1, no warnings)
+and pass checkpatch --strict. They have not been booted on the
+hardware in this exact form. Other SBS machines were not tested.
 
-diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-index 61659615615e..43275a64251b 100644
---- a/arch/arm64/boot/dts/qcom/Makefile
-+++ b/arch/arm64/boot/dts/qcom/Makefile
-@@ -452,6 +452,7 @@ dtb-$(CONFIG_ARCH_QCOM)	+= sm6125-sony-xperia-seine-pdx201.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sm6125-xiaomi-ginkgo.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sm6125-xiaomi-laurel-sprout.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sm6125-xiaomi-willow.dtb
-+dtb-$(CONFIG_ARCH_QCOM)	+= sm6150-samsung-a70q.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sm6350-sony-xperia-lena-pdx213.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sm6375-sony-xperia-murray-pdx225.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= sm7125-samsung-a52q.dtb
-diff --git a/arch/arm64/boot/dts/qcom/sm6150-samsung-a70q.dts b/arch/arm64/boot/dts/qcom/sm6150-samsung-a70q.dts
-new file mode 100644
-index 000000000000..3254bfd4d600
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/sm6150-samsung-a70q.dts
-@@ -0,0 +1,645 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (c) 2026, Giulio Barbagallo <giulio.b@blu.it>
-+ */
-+
-+/dts-v1/;
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/input/input.h>
-+#include <dt-bindings/leds/common.h>
-+#include <dt-bindings/pinctrl/qcom,pmic-gpio.h>
-+#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
-+#include "talos.dtsi"
-+#include "pm6150.dtsi"
-+#include "pm6150l.dtsi"
-+
-+/ {
-+	model = "Samsung Galaxy A70";
-+	compatible = "samsung,a70q", "qcom,sm6150";
-+	chassis-type = "handset";
-+
-+	chosen {
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+		ranges;
-+
-+		framebuffer {
-+			compatible = "simple-framebuffer";
-+			memory-region = <&cont_splash_mem>;
-+			width = <1080>;
-+			height = <2400>;
-+			stride = <(1080 * 4)>;
-+			format = "a8r8g8b8";
-+		};
-+	};
-+
-+	clocks {
-+		sleep_clk: sleep-clk {
-+			compatible = "fixed-clock";
-+			clock-frequency = <32000>;
-+			#clock-cells = <0>;
-+		};
-+
-+		xo_board_clk: xo-board-clk {
-+			compatible = "fixed-clock";
-+			clock-frequency = <38400000>;
-+			#clock-cells = <0>;
-+		};
-+	};
-+
-+	gpio-keys {
-+		compatible = "gpio-keys";
-+		pinctrl-0 = <&key_vol_up_default>, <&hall_sensor_default>;
-+		pinctrl-names = "default";
-+
-+		event-hall-sensor {
-+			label = "Hall Effect Sensor";
-+			gpios = <&pm6150_gpios 10 GPIO_ACTIVE_LOW>;
-+			linux,input-type = <EV_SW>;
-+			linux,code = <SW_LID>;
-+			debounce-interval = <15>;
-+			linux,can-disable;
-+			wakeup-source;
-+		};
-+
-+		key-vol-up {
-+			label = "Volume Up";
-+			gpios = <&pm6150l_gpios 8 GPIO_ACTIVE_LOW>;
-+			linux,code = <KEY_VOLUMEUP>;
-+			debounce-interval = <15>;
-+			linux,can-disable;
-+			wakeup-source;
-+		};
-+	};
-+
-+	reserved-memory {
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+		ranges;
-+
-+		cont_splash_mem: memory@9c000000 {
-+			reg = <0x0 0x9c000000 0x0 (1080 * 2400 * 4)>;
-+			no-map;
-+		};
-+
-+		ramoops@a1300000 {
-+			compatible = "ramoops";
-+			reg = <0x0 0xa1300000 0x0 0x100000>;
-+			record-size = <0x40000>;
-+			console-size = <0x40000>;
-+			ftrace-size = <0x40000>;
-+			pmsg-size = <0x40000>;
-+		};
-+	};
-+
-+	reg_sd_vmmc: regulator-sdcard-vmmc {
-+		compatible = "regulator-fixed";
-+		regulator-name = "sdcard-vmmc";
-+		regulator-min-microvolt = <2950000>;
-+		regulator-max-microvolt = <2950000>;
-+
-+		gpio = <&tlmm 121 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+
-+		pinctrl-0 = <&sd_vmmc_en_default>;
-+		pinctrl-names = "default";
-+
-+		vin-supply = <&vreg_l9c_3p0>;
-+	};
-+
-+	thermal-zones {
-+		cam-flash-thermal {
-+			polling-delay-passive = <0>;
-+
-+			thermal-sensors = <&pm6150l_adc_tm 1>;
-+
-+			trips {
-+				active-config0 {
-+					temperature = <125000>;
-+					hysteresis = <1000>;
-+					type = "passive";
-+				};
-+			};
-+		};
-+
-+		pa0-thermal {
-+			polling-delay-passive = <0>;
-+
-+			thermal-sensors = <&pm6150l_adc_tm 0>;
-+
-+			trips {
-+				active-config0 {
-+					temperature = <125000>;
-+					hysteresis = <1000>;
-+					type = "passive";
-+				};
-+			};
-+		};
-+
-+		sdm-skin-thermal {
-+			polling-delay-passive = <0>;
-+
-+			thermal-sensors = <&pm6150_adc_tm 1>;
-+
-+			trips {
-+				active-config0 {
-+					temperature = <125000>;
-+					hysteresis = <1000>;
-+					type = "passive";
-+				};
-+			};
-+		};
-+
-+		xo-thermal {
-+			polling-delay-passive = <0>;
-+
-+			thermal-sensors = <&pm6150_adc_tm 0>;
-+
-+			trips {
-+				active-config0 {
-+					temperature = <125000>;
-+					hysteresis = <1000>;
-+					type = "passive";
-+				};
-+			};
-+		};
-+	};
-+
-+	vph_pwr: regulator-vph-pwr {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vph_pwr";
-+		regulator-min-microvolt = <3700000>;
-+		regulator-max-microvolt = <3700000>;
-+
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+};
-+
-+&aggre1_noc {
-+	/*
-+	 * FIXME: Disable clocks since the probe triggers a
-+	 * stall when configuring QoS.
-+	 */
-+	/delete-property/ clocks;
-+};
-+
-+&apps_rsc {
-+	regulators-0 {
-+		compatible = "qcom,pm6150-rpmh-regulators";
-+		qcom,pmic-id = "a";
-+
-+		vdd-s1-supply = <&vph_pwr>;
-+		vdd-s2-supply = <&vph_pwr>;
-+		vdd-s3-supply = <&vph_pwr>;
-+		vdd-s4-supply = <&vph_pwr>;
-+		vdd-s5-supply = <&vph_pwr>;
-+
-+		/*
-+		 * ARC regulators:
-+		 * S1 - cx.lvl
-+		 * S3 - mx.lvl
-+		 * L7 - lmx.lvl
-+		 * L8 - lcx.lvl
-+		 */
-+
-+		vreg_l1a_1p2: ldo1 {
-+			regulator-name = "vreg_l1a_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1252000>;
-+		};
-+
-+		vreg_l2a_1p0: ldo2 {
-+			regulator-name = "vreg_l2a_1p0";
-+			regulator-min-microvolt = <1000000>;
-+			regulator-max-microvolt = <1050000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l3a_1p0: ldo3 {
-+			regulator-name = "vreg_l3a_1p0";
-+			regulator-min-microvolt = <1000000>;
-+			regulator-max-microvolt = <1060000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l4a_0p9: ldo4 {
-+			regulator-name = "vreg_l4a_0p9";
-+			regulator-min-microvolt = <875000>;
-+			regulator-max-microvolt = <975000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-allow-set-load;
-+			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
-+						   RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l5a_2p7: ldo5 {
-+			regulator-name = "vreg_l5a_2p7";
-+			regulator-min-microvolt = <2500000>;
-+			regulator-max-microvolt = <2970000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l6a_0p6: ldo6 {
-+			regulator-name = "vreg_l6a_0p6";
-+			regulator-min-microvolt = <600000>;
-+			regulator-max-microvolt = <650000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l9a_0p7: ldo9 {
-+			regulator-name = "vreg_l9a_0p7";
-+			regulator-min-microvolt = <400000>;
-+			regulator-max-microvolt = <728000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l10a_1p8: ldo10 {
-+			regulator-name = "vreg_l10a_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1829000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l11a_1p8: ldo11 {
-+			regulator-name = "vreg_l11a_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1890000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l12a_1p8: ldo12 {
-+			regulator-name = "vreg_l12a_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1950000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l13a_1p8: ldo13 {
-+			regulator-name = "vreg_l13a_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1900000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l14a_1p8: ldo14 {
-+			regulator-name = "vreg_l14a_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1850000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l15a_1p8: ldo15 {
-+			regulator-name = "vreg_l15a_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1900000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l17a_3p1: ldo17 {
-+			regulator-name = "vreg_l17a_3p1";
-+			regulator-min-microvolt = <3000000>;
-+			regulator-max-microvolt = <3230000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l18a_3p0: ldo18 {
-+			regulator-name = "vreg_l18a_3p0";
-+			regulator-min-microvolt = <3000000>;
-+			regulator-max-microvolt = <3008000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+			regulator-boot-on;
-+		};
-+
-+		vreg_l19a_2p8: ldo19 {
-+			regulator-name = "vreg_l19a_2p8";
-+			regulator-min-microvolt = <2700000>;
-+			regulator-max-microvolt = <3008000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+	};
-+
-+	regulators-1 {
-+		compatible = "qcom,pm6150l-rpmh-regulators";
-+		qcom,pmic-id = "c";
-+
-+		vdd-s1-supply = <&vph_pwr>;
-+		vdd-s2-supply = <&vph_pwr>;
-+		vdd-s3-supply = <&vph_pwr>;
-+		vdd-s4-supply = <&vph_pwr>;
-+		vdd-s5-supply = <&vph_pwr>;
-+		vdd-s6-supply = <&vph_pwr>;
-+		vdd-s7-supply = <&vph_pwr>;
-+		vdd-s8-supply = <&vph_pwr>;
-+
-+		vdd-l2-l3-supply = <&vreg_s8c_1p3>;
-+		vdd-l4-l5-l6-supply = <&vreg_bob>;
-+		vdd-l7-l11-supply = <&vreg_bob>;
-+		vdd-l9-l10-supply = <&vreg_bob>;
-+
-+		vdd-bob-supply = <&vph_pwr>;
-+
-+		vreg_s1c_1p1: smps1 {
-+			regulator-name = "vreg_s1c_1p1";
-+			regulator-min-microvolt = <1128000>;
-+			regulator-max-microvolt = <1128000>;
-+		};
-+
-+		vreg_s2c_0p5: smps2 {
-+			regulator-name = "vreg_s2c_0p5";
-+			regulator-min-microvolt = <348000>;
-+			regulator-max-microvolt = <648000>;
-+		};
-+
-+		/* S7 - mss.lvl (ARC) */
-+
-+		vreg_s8c_1p3: smps8 {
-+			regulator-name = "vreg_s8c_1p3";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1400000>;
-+		};
-+
-+		vreg_l1c_1p8: ldo1 {
-+			regulator-name = "vreg_l1c_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1900000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l2c_1p3: ldo2 {
-+			regulator-name = "vreg_l2c_1p3";
-+			regulator-min-microvolt = <1304000>;
-+			regulator-max-microvolt = <1304000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l3c_1p2: ldo3 {
-+			regulator-name = "vreg_l3c_1p2";
-+			regulator-min-microvolt = <1232000>;
-+			regulator-max-microvolt = <1260000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l4c_1p8: ldo4 {
-+			regulator-name = "vreg_l4c_1p8";
-+			regulator-min-microvolt = <1650000>;
-+			regulator-max-microvolt = <2950000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l5c_1p8: ldo5 {
-+			regulator-name = "vreg_l5c_1p8";
-+			regulator-min-microvolt = <1650000>;
-+			regulator-max-microvolt = <2950000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l6c_3p0: ldo6 {
-+			regulator-name = "vreg_l6c_3p0";
-+			regulator-min-microvolt = <1650000>;
-+			regulator-max-microvolt = <3100000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l7c_3p0: ldo7 {
-+			regulator-name = "vreg_l7c_3p0";
-+			regulator-min-microvolt = <3000000>;
-+			regulator-max-microvolt = <3312000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l8c_1p8: ldo8 {
-+			regulator-name = "vreg_l8c_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1900000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l9c_3p0: ldo9 {
-+			regulator-name = "vreg_l9c_3p0";
-+			regulator-min-microvolt = <2950000>;
-+			regulator-max-microvolt = <3312000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l10c_3p3: ldo10 {
-+			regulator-name = "vreg_l10c_3p3";
-+			regulator-min-microvolt = <3200000>;
-+			regulator-max-microvolt = <3312000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l11c_3p0: ldo11 {
-+			regulator-name = "vreg_l11c_3p0";
-+			regulator-min-microvolt = <2950000>;
-+			regulator-max-microvolt = <3312000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_bob: bob {
-+			regulator-name = "vreg_bob";
-+			regulator-min-microvolt = <3296000>;
-+			regulator-max-microvolt = <3960000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
-+		};
-+	};
-+};
-+
-+&dispcc {
-+	/* HACK: disable until a panel driver is ready to retain simplefb */
-+	status = "disabled";
-+};
-+
-+&pm6150l_adc {
-+	channel@4e {
-+		reg = <ADC5_AMUX_THM2_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time = <200>;
-+		qcom,pre-scaling = <1 1>;
-+		label = "pa0_therm";
-+	};
-+
-+	channel@52 {
-+		reg = <ADC5_GPIO1_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time = <200>;
-+		qcom,pre-scaling = <1 1>;
-+		label = "camera_flash_therm";
-+	};
-+};
-+
-+&pm6150l_adc_tm {
-+	status = "okay";
-+
-+	pa0-therm@0 {
-+		reg = <0>;
-+		io-channels = <&pm6150l_adc ADC5_AMUX_THM2_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time-us = <200>;
-+	};
-+
-+	cam-flash-therm@1 {
-+		reg = <1>;
-+		io-channels = <&pm6150l_adc ADC5_GPIO1_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time-us = <200>;
-+	};
-+};
-+
-+&pm6150l_flash {
-+	status = "okay";
-+
-+	led-0 {
-+		function = LED_FUNCTION_FLASH;
-+		color = <LED_COLOR_ID_WHITE>;
-+		led-sources = <1>;
-+		led-max-microamp = <500000>;
-+		flash-max-microamp = <1500000>;
-+		flash-max-timeout-us = <1280000>;
-+	};
-+};
-+
-+&pm6150l_gpios {
-+	key_vol_up_default: key-vol-up-default-state {
-+		pins = "gpio8";
-+		function = PMIC_GPIO_FUNC_NORMAL;
-+		power-source = <0>;
-+		input-enable;
-+		bias-pull-up;
-+	};
-+};
-+
-+&pm6150_adc {
-+	channel@4c {
-+		reg = <ADC5_XO_THERM_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time = <200>;
-+		qcom,pre-scaling = <1 1>;
-+		label = "xo_therm";
-+	};
-+
-+	channel@4e {
-+		reg = <ADC5_AMUX_THM2_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time = <200>;
-+		qcom,pre-scaling = <1 1>;
-+		label = "sdm_skin_therm";
-+	};
-+};
-+
-+&pm6150_adc_tm {
-+	status = "okay";
-+
-+	xo-therm@0 {
-+		reg = <0>;
-+		io-channels = <&pm6150_adc ADC5_XO_THERM_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time-us = <200>;
-+	};
-+
-+	sdm-skin-therm@1 {
-+		reg = <1>;
-+		io-channels = <&pm6150_adc ADC5_AMUX_THM2_100K_PU>;
-+		qcom,ratiometric;
-+		qcom,hw-settle-time-us = <200>;
-+	};
-+};
-+
-+&pm6150_gpios {
-+	hall_sensor_default: hall-sensor-default-state {
-+		pins = "gpio10";
-+		function = PMIC_GPIO_FUNC_NORMAL;
-+		power-source = <0>;
-+		output-disable;
-+		input-enable;
-+		bias-disable;
-+	};
-+};
-+
-+&pm6150_resin {
-+	linux,code = <KEY_VOLUMEDOWN>;
-+	status = "okay";
-+};
-+
-+&pm6150_rtc {
-+	status = "okay";
-+};
-+
-+&pm6150_vib {
-+	status = "okay";
-+};
-+
-+&sdhc_2 {
-+	cd-gpios = <&tlmm 99 GPIO_ACTIVE_HIGH>;
-+
-+	vmmc-supply = <&reg_sd_vmmc>;
-+	vqmmc-supply = <&vreg_l6c_3p0>;
-+	bus-width = <4>;
-+
-+	pinctrl-0 = <&sdc2_state_on>, <&sdc2_card_det_n>;
-+	pinctrl-1 = <&sdc2_state_off>, <&sdc2_card_det_n>;
-+	pinctrl-names = "default", "sleep";
-+
-+	status = "okay";
-+};
-+
-+&tlmm {
-+	gpio-reserved-ranges = <0 4>,  /* SPI (fingerprint reader) */
-+			       <6 4>,  /* SPI (eSE - embedded Secure Element) */
-+			       <37 2>; /* MST */
-+
-+	sdc2_card_det_n: sdc2-card-det-n-state {
-+		pins = "gpio99";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-pull-up;
-+	};
-+
-+	sd_vmmc_en_default: sd-vmmc-en-default-state {
-+		pins = "gpio121";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-disable;
-+	};
-+};
-+
-+&ufs_mem_hc {
-+	reset-gpios = <&tlmm 123 GPIO_ACTIVE_LOW>;
-+
-+	vcc-supply = <&vreg_l11c_3p0>;
-+	vcc-max-microamp = <600000>;
-+	vccq2-supply = <&vreg_l12a_1p8>;
-+	vccq2-max-microamp = <600000>;
-+
-+	status = "okay";
-+};
-+
-+&ufs_mem_phy {
-+	vdda-phy-supply = <&vreg_l4a_0p9>;
-+	vdda-pll-supply = <&vreg_l11a_1p8>;
-+
-+	status = "okay";
-+};
-+
-+&usb_1 {
-+	/* USB 2.0 only, HW does not support USB 3.x */
-+	qcom,select-utmi-as-pipe-clk;
-+
-+	dr_mode = "peripheral";
-+	maximum-speed = "high-speed";
-+
-+	/* Remove USB3 phy */
-+	phys = <&usb_1_hsphy>;
-+	phy-names = "usb2-phy";
-+
-+	status = "okay";
-+};
-+
-+&usb_1_hsphy {
-+	vdd-supply = <&vreg_l4a_0p9>;
-+	vdda-pll-supply = <&vreg_l11a_1p8>;
-+	vdda-phy-dpdm-supply = <&vreg_l17a_3p1>;
-+
-+	status = "okay";
-+};
+Tools: the analysis, both patches and these changelogs were written
+with the help of an AI coding assistant (Claude, model
+claude-opus-5-5), working from measurements on the machine
+(/proc/interrupts, D-state kworkers, power_supply sysfs values). I
+reviewed the result and take responsibility for it.
+
+Michael Kobler (2):
+  ACPI: SBSHC: Do not block EC query workers in smbus_alarm()
+  ACPI: SBSHC: Rate limit alarm callbacks
+
+ drivers/acpi/sbshc.c | 86 +++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 73 insertions(+), 13 deletions(-)
+
 -- 
-2.34.1
+2.43.0
 
