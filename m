@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798316602;
-	b=iktkn69713b7NjfKZ2UTpwF9X6oqkd+85EOAb4E2Tn8OEOMYygV3F1bhTxEGmE70UzyN
-	 nAnC2i0NO/xh74RDN9FuVZnaQ5n6A9uL8Avb1E7z2Kjs5PTbh3SdJD0ASWO/7QCUmJ9oL
-	 0zgqR1sf0eud/0OI9D54HHEkFjfN6r8BECqCkH+Sii5KIprXW9LKRlI/YOhI32r2Okg6E
-	 3blzcgHQT3t0XtW9fvjgsmHXzu8sKZv8TYHsfT2qsu6TmE5fxhUpx5PJPeYyER8Np1+v8
-	 9HU6eefjooCp1WprpG3rPTrCOU+ulqcohDT6LIruJGotxQdkZvYCrCHr9BvYaQQbYZQ==
+	t=1798316734;
+	b=H/xY0tpMPMSlsyFDPt2CAEEXez0EgpSmV/Gq4X/65sxAPxP973N22gy3JHH3L/ks/Q+B
+	 gjEWPg1BW1hgq8Ok3QRApTdjg/FJiZg2ulfZsI0aa3lnoRx2K8f0AqTXfVlYRES6sSYSe
+	 8ZiW2XFVOAb6AKqRTgukqvrNUUXV8LmA7ysQi6B1DvYKtmHBnrFLFb1EvDZ6yV3t+3OkS
+	 iYArDQG1cm7zhl+PVIgWy74+t8aSH9nUFRa/KfCuPt3c2045YkhqHqsEsP2Ijc4IFMKNI
+	 Hy/GHFKndYnuEZ1HXIVmrlvsf14ffLlZwL9F78tFSkiJUwKV0SfhKScyFF29LZRfPkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798316602;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=pehzOC+s0qvMFYwnl/P6D7WHXY4ruP+iu02o6/YamJY=;
-	b=Mu+GuPgTSoQ9JQ+MvmwbLTYWRODjnWxInvbVD9VCv8Vtew7BkPbei4nhOKXjp7cFrKkX
-	 Xfekl9JbBz9c23MoThnMztGrxu3SPrVFTQuNWlOgPDrjKbbBeigVVZunOlrpzsSQufjcK
-	 iEhlDBou787X+WaaNNNKUKKpU8nQdrAQd44YJlYvTaONMl3s6f7ooix8jrz9fITcgHBdO
-	 I0NzPkIt/b6CZQ/7Z6Dyemgv/v+XydPft3uSdPhaYD4ji+ffccgr42bRXEZR+Yz0c+2cX
-	 YTCeZthRK7mmh6wcyMDqUuY7MtRiuebtCTLn0Atw+KMT/G3muTLR6rj+ZM4BZ9hWeoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798316734;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=ZPmv4LlawuJkRV1wgc1WxmFsBDa9I7a+uJi4LXpU5vw=;
+	b=hll7iKPWnMOziy/YQUQr5v6RqRhiGvEMlegprnUYq2zuc6a+9vRffC46H182P7zUTeab
+	 s2+lrZiWTEAVaAcCBbKh3ml1AfuaH2rh2h0zUHEQtHVB6PbfwmllP4Dc9vlIH2MJjun8Z
+	 /hfA4CMCI6MNU6+SIiiUitsFM9wGz6CL7vkmvk7xHwkdgBG8720Wr6+sms17gPfYtaZiK
+	 zGC9kE74i6dmgxHyahUnSaJVkWYjW7MKpRo9ZGPyEaMVidT26rtvl+uotjr1lGJF+aUXR
+	 G9yq2BBVROAkJado1ZYy5y96e1N+JLgJwSVL0uprjwrC3v9O8pxOgZqUO900SuCMTdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Zcyildt3;
-	arc=none smtp.remote-ip=79.135.106.98
-Received: from mail-10698.protonmail.ch (mail-10698.protonmail.ch [79.135.106.98])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cs+lDtWM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF901606A327
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 20:23:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF901606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C730B606A31A;
+	Sat, 26 Dec 2026 20:25:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Zcyildt3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1798316598; x=1798575798;
-	bh=pehzOC+s0qvMFYwnl/P6D7WHXY4ruP+iu02o6/YamJY=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=Zcyildt37buzvRMRwWwqL01OLtBcMye3CWAkSaI1MCBRW4mJsMHOM7PuAZFCbvc23
-	 GwjCKnHPnqY+ZmXKMIJZalpQdG4BA7aZZ89DEuJO2EjkT0+gIsZRC+2brDWRc2LfBH
-	 m9Mp/o4ZUgYuLSbT3C3etNJZ0ravSi04lKqP5Dl/lvak80sesaVgM6S6lxRl+mb2N3
-	 Mv6C61PacIRUzW03YgnCEJeQZWrZMRmsDxpt7M/T7e8D80lMfAo+vorkxnhTxQl0l4
-	 dESvXoA/wNmaBQ+vKAb7VJXknp5gLd8tx5N1wkjIMXCwPEttyLPjGtbT8hIWfj3E0P
-	 diL2JHFLZy6SA==
-Date: Sat, 26 Dec 2026 20:23:13 +0000
-To: "leitao@debian.org" <leitao@debian.org>
-From: severin <severinludwig@proton.me>
-Cc: "a.hindborg@kernel.org" <a.hindborg@kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: [PATCH] configfs: restore zero-length writes to text attributes
-Message-ID: <gRwheS4eIadQOlqLyF-mGFw5qIoKvf-22PNhrpeO5TgcGKa5ub8_IeL2nX8_ZxgZEjQayMDlb2b6pJhGA7s3p3ygO1r_g-7ecLyd1xH8V70=@proton.me>
-Feedback-ID: 237399685:user:proton
-X-Pm-Message-ID: 7c95bdb319860490e3215025bf2bf092097fe58b
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cs+lDtWM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45E8F1F000D9;
+	Sat, 26 Dec 2026 20:25:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798316734;
+	bh=ZPmv4LlawuJkRV1wgc1WxmFsBDa9I7a+uJi4LXpU5vw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Cs+lDtWM12CDfsh8wb8bgsSnVR5avow00oR6z04AlloXmV3Ha0lAlSQrJLdzV0bFR
+	 eFmH68AgK1YRyffDE9xog/1bT34O/07aHqbspDl0bW3kZzgeKjRSZ6VUvjO1f3SE7+
+	 jjjJ8d2Om1BMDIJIySEzC96bDt4jbU7/FuwwHVUefCIIcrKpKE0z3UXs1wjxpRFV67
+	 1Kdq1ZNU4AF9sczbJXa/YQLjouidMYC1tr2X6lw63g9p/gtcq2Tg9N6VUvZ+KFD/ou
+	 Ly2QpedqrFxhYQ96JqvwSbZ+cXQ2i4wJ+mWcfDbCEoWd/h4ObCpBPfIrNutsxfKIiw
+	 mwdJJLnXt2Edg==
+Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
+	id A92563EA55E6; Sat, 26 Dec 2026 20:25:31 +0000 (GMT)
+Date: Sat, 26 Dec 2026 20:25:31 +0000
+From: Mark Brown <broonie@kernel.org>
+To: MuXian Chen <a18165943161@gmail.com>
+Cc: Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
+	Venkata Prasad Potturu <venkataprasad.potturu@amd.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Mario Limonciello <superm1@kernel.org>
+Subject: Re: [PATCH v6 0/5] ASoC: amd: yc: do not bind the ACP when no DMIC
+ is wired
+Message-ID: <bcc89824-4e2b-4d84-abd2-666ae9526cf9@sirena.org.uk>
+References: <CA+gYdc0ZKz6V2Tuojpj6Q1bMx+K=E94g-idgoEg+W0Age5gUog@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,73 +64,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="7fSe3Dhn/zG6eQmy"
+Content-Disposition: inline
+In-Reply-To: <CA+gYdc0ZKz6V2Tuojpj6Q1bMx+K=E94g-idgoEg+W0Age5gUog@mail.gmail.com>
+X-Cookie: Phasers locked on target, Captain.
 
-After upgrading from Linux 5.4 to 6.6, I noticed that zero-length
-writes to configfs text attributes started failing with EFAULT.
 
-This breaks applications that rely on empty writes to refresh cached
-attribute values without reopening the file. In my benchmarks on two
-x86 systems and an NXP i.MX6 (ARM Cortex-A9), this approach was 5.7x
-to 9.9x faster than closing and reopening the file for each read.
+--7fSe3Dhn/zG6eQmy
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Since the switch to write_iter, fill_write_buffer() returns -EFAULT
-whenever copy_from_iter() returns zero, even for an empty request.
+On Fri, Dec 25, 2026 at 12:12:47AM -0800, MuXian Chen wrote:
+> The ACP6x function is present on every Yellow Carp platform, including
+> boards where nothing is wired behind it: no DMIC array, no I2S codec and
+> no SoundWire peripheral.  Firmware does not say so.  The ACPI node
+> carries no consumer description, and the _WOV method on some boards is a
+> template that unconditionally returns 1, so the driver cannot tell
+> "present" from "used".
 
-Check the requested length before copying. Return 0 for an empty
-write and keep -EFAULT if a nonempty write copies no bytes.
+This doesn't apply against current code, please check and resend.
 
-Fixes: 7fe1e79b59ba ("configfs: implement the .read_iter and .write_iter me=
-thods")
-Signed-off-by: Severin Ludwig <severinludwig@proton.me>
----
-Median time per read cycle on each patched kernel:
+--7fSe3Dhn/zG6eQmy
+Content-Type: application/pgp-signature; name="signature.asc"
 
-CPU                 Kernel   reopen + pread [us]  0-byte pwrite + pread [us=
-]
-Ryzen 5 3600        6.18.39               9.7959                      1.273=
-7
-Ryzen 7 PRO 7840U   6.18.68               4.5991                      0.723=
-7
-i.MX6, attribute A  6.6                   26.667                       4.66=
-7
-i.MX6, attribute B  6.6                   46.333                       4.66=
-7
+-----BEGIN PGP SIGNATURE-----
 
-The x86 tests used storeme, with five rounds of 100,000 reads per
-method, alternating the order. The i.MX6 tests used two application
-attributes, with three rounds of 22,460 reads per method. Each row
-compares the two read paths on the same kernel.
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCazAitgAKCRAv73Ows9A4
+ibWaAQDw5sFtc+p4cGU0vpLC8hG+b93XZrKz+Y4+KudtW0RziwD/boWotZFjrGKZ
+v8xjMQrqH3hP6byb9yZZHa4Uuqg4EQQ=
+=q0fc
+-----END PGP SIGNATURE-----
 
-I tested this with the configfs storeme sample. After a second
-descriptor wrote 2, the first still read 1. With the fix, a zero-length
-pwrite returned 0 and the next pread returned 2. A one-byte write
-from a PROT_NONE page still failed with EFAULT.
-
- fs/configfs/file.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/fs/configfs/file.c b/fs/configfs/file.c
-index a4b5861..cd7f5b7 100644
---- a/fs/configfs/file.c
-+++ b/fs/configfs/file.c
-@@ -181,6 +181,7 @@ out:
- static int fill_write_buffer(struct configfs_buffer *buffer,
- =09=09=09     struct iov_iter *from)
- {
-+=09size_t requested =3D iov_iter_count(from);
- =09int copied;
-=20
- =09if (!buffer->page)
-@@ -193,7 +194,7 @@ static int fill_write_buffer(struct configfs_buffer *bu=
-ffer,
- =09/* if buf is assumed to contain a string, terminate it by \0,
- =09 * so e.g. sscanf() can scan the string easily */
- =09buffer->page[copied] =3D 0;
--=09return copied ? : -EFAULT;
-+=09return copied || !requested ? copied : -EFAULT;
- }
-=20
- static int
-
+--7fSe3Dhn/zG6eQmy--
