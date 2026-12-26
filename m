@@ -1,108 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798274809;
-	b=PWDxW/gziNGhRk+oVu0K1/cvnDvlYRLuNwPXDiY6Ag0Upv6fBl+c+/Ss6mZrGp6AlFxD
-	 Ixxg7tnApYl2wEJ4rCvP3HC+cxQZF6okKxZ1pxoshiDM4gEFweLzpOioK68Au/HGq0256
-	 7VrLyOFt81WcY15SzXXlmUnp2t+JNabt+AxrM8bkjJOeiVzaqOtlToc4PkXcTyma1Gr2K
-	 BfZ7DUrborIyORELwm53OWmUPv0cijglHTc6EeYhBgvHQp5KbjoajY5HM/qnxKP8jZ4TE
-	 fbfjqQss6GHI+6KihBFJbJ20DUxTSbCRAz958KY4OuVogFQcoMLegdJD40EwRqOZFEQ==
+	t=1798275069;
+	b=jHuDrv/hcWP+LdEOkV4xhRyQtCBDs9NPAxh7KPR/VUOb1kwF8qA9Zuz8JAutaCZ3WXqC
+	 ZqsyPPyq5pxfrjmMsT1hZiMnYqA5soIY+tYqAkQ7KDu4Y27JhFaGthmwDVC+ju0lz/VQL
+	 qU/PEOiX9DD+O9KKdWfFlyTw2EdjChga/fk747HklZ0QcAnDyFBHqfqh28sXSbVYol9Al
+	 ASmw/Uixq9V+f7QUFRAM/6YX9DHYxllT2y2rBBgVZTNJyiKh5E0kbWMfOQfJI3oKlojTN
+	 x72Hg1qgkAbWeZP1R5Q+0eP8hFk98oZFEldFU3FcG4VAqDwahZMVn0Kf4bmOPgtj6qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798274809;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798275069;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=FjWXZ6nsc+ePzkjcss8H17/3m4FJGNe3P1q+HV3GEi8=;
-	b=vgZzUYnrJ/+YTmWdC1kRutxHB8M0foZjjkOSGD8yerma4GweiDfhkgOVBChBw0AFY6/D
-	 LaCnRaB9lfGHvLWIHl6FyePYj9JnhlN4pX3SkSmX4Eu58+CtTcM1ENqpWtkmZ1MQWky9j
-	 q1h14cOXcoMdRL90QhzTAxe3QXEU0uwxQtz4qIuRg4rRSjLmxrGyUxWppJNFiMq0yge/H
-	 Od9THSFqVrl9IMUUPw9vlVL+U8NJBhkkfZu2T/bsXzuYXBYhyvd1N+3G67yA3S6ytwX7N
-	 iOucbNIKwz5cNKBqW+mNidQKgqefnccJmpGtSCCKijLu0a0bjAQwydEW2AUdwhdu1tg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=fdSj0kR0ow4YmztEAcTu64bxIm3onrZawlg3k+Ph7Yo=;
+	b=AIOwnDkPa2Hs2XUaJIx6LJ9d0K3V62hUETD1WeyjMuWCmN3ehoIlQuc3oCQzzg8OdfKX
+	 6eRCr8rPvu87DUqMBhA2eFE+OS07LjPl6QVYnlV/oeNm660ltGTwHalC4ikvl1OMpNZpy
+	 DEpQ9CTofHaIX82s8fiyxieGqE5vZBcVuMPyTWEsmoL6p0mS0rAOBByf2QGAzP57BQYdD
+	 nLxZXoPEiA4jt5+8jKlwIx2fmtMKngN0ZMOSgvcXj4vnf4n5tIQRzfTSXJhQzgEszIvRB
+	 F7p2+Rop2tdQkWInctBkwPXzmqZkc3iS3LWxqv96HoWQa6eBlH5umXbL+XilwfmvFnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ogev/C1k";
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dvn5z2TE;
+	arc=none smtp.remote-ip=74.125.229.9
+Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6DAB606A32D
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 08:46:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6DAB606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C90B606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 08:51:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C90B606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ogev/C1k
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4ef523ef9aeso3530750f8f.1
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 00:46:48 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dvn5z2TE
+Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-3117f9b9e64so374807eec.0
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 00:51:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798274807; x=1798879607; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FjWXZ6nsc+ePzkjcss8H17/3m4FJGNe3P1q+HV3GEi8=;
-        b=ogev/C1kQMraZCgON7fKg2El8VqYgwnHv6m23167thxMLy9ppJUTZ37QlqmScNOPXZ
-         CE134+C0/ve/O+yGSE8SQ86Csc6NxNWQrevHO1OT6jsxC14DJPLLAzoIQWj6PprDg9/P
-         kmHYBNWyL2zxLstlUmn78Dgro9w+OB81C6H+fKtsHR8d3EXm3pjJnn6fW/X2t7Fys1vv
-         aUsQNnbNZ5QtDvkjz8corGfk33ZfS+8cYSs3cGuaJHBlpfqbFiuRybKcqEKKAFW21P3B
-         OuvgSK/HWWZr27bmlMniwgbmsUKSTMlhYdBO82R4D9f5Ngi9Z/frQkxhYzy8ChBIJc8i
-         SoSQ==
+        d=gmail.com; s=20260707; t=1798275068; x=1798879868; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fdSj0kR0ow4YmztEAcTu64bxIm3onrZawlg3k+Ph7Yo=;
+        b=Dvn5z2TE3E1LgcMDpI/PMYb7bqQIP3AJpIpNMabV2VlQ5ptW9IKaYEiq+mPcH68Ksg
+         4IcOsZa7m194vzsF5i+hgzNj0P1XY7f93Go5Pc3Tb+JSxTeiGN9T0ic76b3lDnniU5Mb
+         of+YYuzj1gmcG12d4RSlRe/feRsuhexfV08tWbdIbDeRLx9EUPlArVtL/dKza55EOVt/
+         Z8MHDFmUFXQGAzJJEX8FUf5iDhDkd/m6C4G3RSwM1qThQAlOYcR5+O98Lao6I5cXQ2ca
+         KFvxtl9GFLr7P2YHXOWfTWP3CU/FlLXU2JArOUiLz5Gz8IuLkktmVUl1H/0oOkug4/wW
+         +mDQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798274807; x=1798879607;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FjWXZ6nsc+ePzkjcss8H17/3m4FJGNe3P1q+HV3GEi8=;
-        b=qeNsctP6zsO7uppSZq6In7a4nBYqwpoT5ytLQBEG91cmnKhzciPEbA/Hq+GBHA61bB
-         nIXY5jPuRjoDxAiYslbplUBAZkSn/EK3S8vXKhj5jSIWVEwGDhO0FkL50fTaS7tm9aSm
-         3HRmNVd1qp9RFnENPQwnb/C0tsx/OTRddbF8zG7WiYtGM3fMGQvyoV/XcQivbXq3+eqc
-         03JOxDYu3hs6Cs1cja/RWRY/wyLCChtqCgAYcZeQqKCsmdypDC4GYuVXbAoK0Gnx9+pG
-         0B58eObmcTaNpqworIJp6IrkrT9cLbiSG+sca7+x72Vkr4cTGW4v4E4te8Mg/ZnNTLZ4
-         Wq+w==
-X-Forwarded-Encrypted: i=1; AL+hErEoTTXxKLb9573EPmU22811Ycxz5uHaOioJRRrOubm+Glo/qAtFK48V/1cCykuBfF4qDCkK/6DpECHZWwI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHP50KhLAttkbtqD4FrioHzMp4pJ/k0GTTxRtGMt4MORXAKsK5U
-	Gnu0XaY5SUJIJZNTQ28Jcov4YcDOVL6DLRfS8hej13NHnUvCw+axfiD+
-X-Gm-Gg: AZFdTZd9nnuwOEiX8lAEPTK+3p7yl1YOej3no0XZrhgm+pQV5SmeqnoNsLMQs9bj9nr
-	+jos90n6W+FUyYIym9UlGoPSWR97M8R0uNm4HF1sW/ymcUbcOE1Bsu9aAAOjDIJvIsWsmGMW9ux
-	KWVPA8X6Q2Hfwv8qgW7kZBwynQHE6pjS5m39VMl44a0j4dFMeatXiomGWeMdAG8TegV8Ltb/BIm
-	4ycPgLpR9U+RssqVpX/TFnqJtRXa9FeZXEZ2Rel0FAcovh/og7f8eDU800zxHmtivSCvN/pyTq0
-	tyboc0qEsC1P46wZzcJFaAQKdUiHSW7l+JmQUOiHOWp39vNOFmp9NHV4EtTRgjXcw6y4RzxMFg1
-	i31V52y9i0LEBAsOqAlJiCBlf5RxoeFqG5ZE/jDJ91dufNyYdtfrfYbVL5VApcjxlavVYTAvnCE
-	2QRXq1A2fYLVouPAvMW8smbUQbKWlStL6jpPQnxNnHj3XwYc/Vop46AUmtKajpknJSJNLuK27Jc
-	uKtYGHlh71bFzLnaIjBRnTYj0ZylhEV+9IWHBv2ht/CBjXNXd4XtRL5z543P4aTU8FibASUOVb7
-	Zux3RYq0exRMnmBcQSba4AX6u5OqbZAjAg7PRfKZJ0cWE33GUIKo+/SDIWgmSh/4kmACtnMv
-X-Received: by 2002:a05:6000:4308:b0:4f0:29a4:e36f with SMTP id ffacd0b85a97d-4f029a4e3e4mr24853879f8f.1.1798274807152;
-        Sat, 26 Dec 2026 00:46:47 -0800 (PST)
-Received: from angelo-Precision-7550 ([87.120.97.30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm43877926f8f.58.2026.12.26.00.46.44
+        d=1e100.net; s=20260707; t=1798275068; x=1798879868;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fdSj0kR0ow4YmztEAcTu64bxIm3onrZawlg3k+Ph7Yo=;
+        b=GC+oEiMe3w06FHaD36ck8gis2PgZdzhipwvBwLDbMEIRybkVIoXO3SpbXr8lfHiRrJ
+         /OCCbPTES6NzJKrBNKrAr0CSNhYuNLYfBuc4YxEwZIyun83X3wJmArgEjkJDiXG+eN73
+         I6nctv7dIpso7hPmEyUS8S/JVPIETgsiPI7MkP/5UI5PS9pH247o6T5r/XKsHtcxTf5O
+         jmnK5l5EWh6cck+sjaAfViETOOxc9jxRmJL0090LJ/GCjoFMWThM1P3BdYKjfsi0nLi6
+         b6qLZ0Z1PWCZjCFbKGzjCwZWoR0/u8IS0nv8Z8bnafQzaFeG9kiaIsDgJ6DhuJfMNtOc
+         qYFQ==
+X-Forwarded-Encrypted: i=1; AL+hErFgmcnlNl7FMn2UK1l+yAeULXp7DC2Q+LFGhXgmEJ8IBL6qhDA0nP8M6LvPpRT11BdAU+kAuutAGYGcDTs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHkI9MNUDYRDgiaF7KtqVJqzym4IzEqYvu1qy0b9zGkRAk3fEky
+	atnxtgxeJNRJaKA+Lktftc21Vb5qrIFMb4T9QfCrHm26h2SextEAFu0E
+X-Gm-Gg: AZFdTZcVp1wyvi532QiwMXVWy9GnLiMs+jj94+RRGOINunnRCxdK8/0Aez13CwjeD5Q
+	O7gED4ZeQepbutPP+nr3MSPDPkN/4v199TWWA1NY65rdL5ff/O6bMWhA1tnul1yDU5WKkJIAFzv
+	iAdD6lTICMjmKjMur4Vbx7YRmNVhamfmvA3imdoFEZRxfBXwIgjVTIFqrIGSNm5PGTYPquv7zzT
+	qpkgpQJaMeVsgyvijbKlpG0ON0+SzgMYYDwbFKNczKf7dRlpugDykNQPR1IBx67uHbLY5CG1Gcz
+	or+nyl70v1NuAYo9fWagmHZ3sxKB7ohJgNJ6R1KAUEK3ITZZShdx9d3XvhUtRVTf4ZIr6tWsJE1
+	X4CP+D+x8mCZ3Np16d6CYXVAd23nCF2D+CnSSTAYuwogHbWty8QWOxh8rhgKpWBGBEoOurxZ6+M
+	/TjHEKRjZ0CujJmgy8LqddrfuQs3P5iVfAnGRHdXeWrB+aDMdRTRln8S2ouh0pjkcS4lbLZNAxZ
+	qIsBo00DAAW6lHrQa6m2SAExZQcJ5ab4NeOKUld3gFZxGUSmm7kDi1jaWu3AU17SLOWcrRmzxUX
+	dJWaXDWxyV4rbSKCqB8EE5XuviB8Wk82R/QSR8ajy4LjujGMmAtxwxJn2+gAHA==
+X-Received: by 2002:a05:7300:fd13:b0:38a:b66c:f8ef with SMTP id 5a478bee46e88-38b181e8bbbmr24868936eec.2.1798275068238;
+        Sat, 26 Dec 2026 00:51:08 -0800 (PST)
+Received: from kernel-lab.tail5e91bb.ts.net ([38.80.189.151])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a393391sm83195210eec.24.2026.12.26.00.51.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 00:46:46 -0800 (PST)
-From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-To: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Lukas Schmid <lukas.schmid@netcube.li>,
-	Michal Piekos <michal.piekos@mmpsystems.pl>,
-	Alex Studer <alex@studer.dev>,
-	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: [PATCH v3 2/2] ARM: dts: allwinner: t113s: Add CPU OPP table
-Date: Sat, 26 Dec 2026 09:46:39 +0100
-Message-ID: <20261226084639.784618-3-angelo.compagnucci@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261226084639.784618-1-angelo.compagnucci@gmail.com>
-References: <20261226084639.784618-1-angelo.compagnucci@gmail.com>
+        Sat, 26 Dec 2026 00:51:07 -0800 (PST)
+From: Yingjie Wang <flashhhhha@gmail.com>
+To: Theodore Ts'o <tytso@mit.edu>
+Cc: Andreas Dilger <adilger.kernel@dilger.ca>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Jan Kara <jack@suse.cz>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	Ritesh Harjani <ritesh.list@gmail.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	linux-ext4@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ext4: fix BUG_ON when mb_group_prealloc is set to 0 during allocation
+Date: Sat, 26 Dec 2026 16:51:01 +0800
+Message-ID: <20261226085102.4073327-1-flashhhhha@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,94 +102,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The T113-S3 dtsi has CPU cooling maps but no OPP table. So cpufreq
-does not run, and the thermal zone has nothing to throttle.
+ext4_mb_group_or_file() uses group preallocation only when
+s_mb_group_prealloc is not 0.  ext4_mb_normalize_group_request() then
+reads s_mb_group_prealloc again for the goal length.  If 0 is written to
+/sys/fs/ext4/<disk>/mb_group_prealloc in between, the goal length becomes
+0, ext4_mb_use_best_found() cuts the extent it found down to 0 clusters,
+and the allocation ends in
 
-Add an OPP table from 480 MHz to 1104 MHz.
+  kernel BUG at fs/ext4/mballoc.c:4211!
+  RIP: 0010:ext4_mb_mark_diskspace_used+0x660/0x800
+  Call Trace:
+   ext4_mb_new_blocks+0x922/0x48a0
+   ext4_ext_map_blocks+0x1a2c/0x5240
+   ext4_map_create_blocks+0xe3/0x580
+   ext4_map_blocks+0xb47/0x13e0
+   ext4_do_writepages+0x1e30/0x3ed0
+   ext4_writepages+0x368/0x7b0
+   ...
 
-The table stops at 1104 MHz:
+which is BUG_ON(ac->ac_b_ex.fe_len <= 0).  After that, other writers to
+the file system hang.
 
-- The datasheet gives no maximum CPU frequency.
-- U-Boot already runs the CPU at 1008 MHz on all T113 boards.
-- 1104 MHz is the highest frequency tested: 1 hour of load on
-  both cores at a fixed 0.9 V, with no errors.
-- 1200 MHz is not stable at 0.9 V: the same test gives data
-  errors.
+Commit ebbe027797f6 ("ext4: use stream-alloc when mb_group_prealloc set
+to zero") fixed the same crash for a value that is already 0 when the
+allocation starts, but not for one that changes after the check.
 
-VDD-CORE also supplies the rest of the SoC. The datasheet gives
-0.85 V to 0.99 V for it, 0.95 V typical. The T113-S3 boards in mainline
-use a fixed 0.88 V regulator. So each OPP asks for the typical 0.95 V,
-but accepts the whole datasheet range.
+Read the value once in ext4_mb_normalize_group_request() and, if it is
+0, keep the goal at the length of the request, as set up by
+ext4_mb_initialize_context().  Such a request is then allocated without
+any extra blocks for the group.
 
-Only the 1104 MHz OPP needs at least 0.9 V, the lowest voltage tested
-at that frequency. The boards at 0.88 V stop at 1008 MHz.
-
-Tested on a T113-S3 board only.
-
-Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Fixes: ebbe027797f6 ("ext4: use stream-alloc when mb_group_prealloc set to zero")
+Signed-off-by: Yingjie Wang <flashhhhha@gmail.com>
 ---
- arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi | 37 ++++++++++++++++++++
- 1 file changed, 37 insertions(+)
+Only root can write mb_group_prealloc, and the window is small: a single
+write of 0 is unlikely to hit it (990 of them, one every 40 ms, did not),
+but a tight loop writing 512 and 0 hits it in about a second.
 
-diff --git a/arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi b/arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi
-index 3ca0897353bec..766c1b4557dd9 100644
---- a/arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi
-+++ b/arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi
-@@ -21,6 +21,7 @@ cpu0: cpu@0 {
- 			reg = <0>;
- 			clocks = <&ccu CLK_CPUX>;
- 			clock-names = "cpu";
-+			operating-points-v2 = <&cpu_opp_table>;
- 			#cooling-cells = <2>;
- 		};
+Tested on ext4 dev aceadbccd428 in x86_64 QEMU guests with KASAN, with
+8 threads writing and fsyncing small files during that loop:
+
+ - without the patch: the BUG above on 4k, 1k and bigalloc file systems;
+ - with it: no report in 40 seconds on each of them, e2fsck is clean and
+   the file contents are correct.  A counter in a test build showed that
+   the second read did return 0 more than 100 times;
+ - with a constant 512 or 0: same kind of preallocation as before.
+
+The ext4 KUnit tests pass.
+
+ fs/ext4/mballoc.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/fs/ext4/mballoc.c b/fs/ext4/mballoc.c
+index 81a4f45906d3..52ee96c7c7c1 100644
+--- a/fs/ext4/mballoc.c
++++ b/fs/ext4/mballoc.c
+@@ -4319,9 +4319,12 @@ static void ext4_mb_normalize_group_request(struct ext4_allocation_context *ac)
+ {
+ 	struct super_block *sb = ac->ac_sb;
+ 	struct ext4_locality_group *lg = ac->ac_lg;
++	unsigned int goal = READ_ONCE(EXT4_SB(sb)->s_mb_group_prealloc);
  
-@@ -30,10 +31,46 @@ cpu1: cpu@1 {
- 			reg = <1>;
- 			clocks = <&ccu CLK_CPUX>;
- 			clock-names = "cpu";
-+			operating-points-v2 = <&cpu_opp_table>;
- 			#cooling-cells = <2>;
- 		};
- 	};
+ 	BUG_ON(lg == NULL);
+-	ac->ac_g_ex.fe_len = EXT4_SB(sb)->s_mb_group_prealloc;
++	/* it may have been set to 0 since ext4_mb_group_or_file() checked it */
++	if (goal)
++		ac->ac_g_ex.fe_len = goal;
+ 	mb_debug(sb, "goal %u blocks for locality group\n", ac->ac_g_ex.fe_len);
+ }
  
-+	cpu_opp_table: opp-table-cpu {
-+		compatible = "operating-points-v2";
-+		opp-shared;
-+
-+		opp-480000000 {
-+			opp-hz = /bits/ 64 <480000000>;
-+			opp-microvolt = <950000 850000 990000>;
-+			clock-latency-ns = <244144>; /* 8 32k periods */
-+		};
-+
-+		opp-720000000 {
-+			opp-hz = /bits/ 64 <720000000>;
-+			opp-microvolt = <950000 850000 990000>;
-+			clock-latency-ns = <244144>; /* 8 32k periods */
-+		};
-+
-+		opp-912000000 {
-+			opp-hz = /bits/ 64 <912000000>;
-+			opp-microvolt = <950000 850000 990000>;
-+			clock-latency-ns = <244144>; /* 8 32k periods */
-+		};
-+
-+		opp-1008000000 {
-+			opp-hz = /bits/ 64 <1008000000>;
-+			opp-microvolt = <950000 850000 990000>;
-+			clock-latency-ns = <244144>; /* 8 32k periods */
-+		};
-+
-+		opp-1104000000 {
-+			opp-hz = /bits/ 64 <1104000000>;
-+			opp-microvolt = <950000 900000 990000>;
-+			clock-latency-ns = <244144>; /* 8 32k periods */
-+		};
-+	};
-+
- 	gic: interrupt-controller@1c81000 {
- 		compatible = "arm,gic-400";
- 		reg = <0x03021000 0x1000>,
+
+base-commit: aceadbccd428fb8e6593b27a3091d961f80225d1
 -- 
-2.53.0
+2.43.0
 
