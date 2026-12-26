@@ -1,56 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.121
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798262992;
-	b=xj4LcZnduoeqLNmGbu70PmVPDIPhb7syHlR9eZ0V1FGUQPK5tHNfXn5hMcfwCJvJ4pqw
-	 +UOynlSdmCPAKF0iFN2tr7/c+Sh8oo21Z+d/gLQayg1E12jAXl15pmZc6tbonnrZOt2Au
-	 gnu7nhH4kTwrRs14Pz5HeCS6l3sMiag0L5SjddD5ox3u3GSQcmHjtfnuWA9Dw2E26IL/a
-	 ZRTmL3fCysu8MUoDUJ9qgan8vYDH/MhOD2ly5J9PQzeoMiLmWP2FBi58aEgqiAlK0yNkj
-	 iqEtKtd/4iR3xJz/tzBEzNvR7fWi9a8KJM0eV1DpxJgPawCTX+0sg406X9EgzAWQjNw==
+	t=1798263158;
+	b=Y5GJ9V0bxSODzEqAPsAnLZ+XIHxicimcEezDsxrs1i6yHDmH2E2xWVj8oWE36qlXGEwQ
+	 IRRSK+O8iKxA4emkSGmSyRskLKkLKurwVCH3Chf35zMwAQhqu+0iD63DmVVjy3nfqmdPF
+	 Z63/0UkIlc7KgKaSlwANvIEj/CkupAjOE2IoB4rT3ECnIUYasP9fp2TATZLA8wTMBwLr0
+	 PVkR0dDP6SrQ4E9e58yvJ2XgarUUNUKvWhLaHQy4lvqsZDKPqpFoR3YmHaRheI4/t0xRO
+	 /jwpv15h+0fUC3g2AP5FqdIC60F73RyAdYrGjV5hmsYGmdPRO77rmwW1+YBXpSJy95A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798262992;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type;
-	bh=gBT2VyYqoEz0Bp6i5FnP9gQc0oHLjkzXbWsKhnCV/M4=;
-	b=pz9CVNgOc520WQoXjyuhqhc4KTnBuYU2ga/I/jFupVtgBhA7Xp67J17wVVMvBcH4oQPH
-	 C4zcp8gr9gXfkkaHXDZdlqJ2zLK2hb4z/jXvzn+sulY3zuJy0PWoEgFHe+EQul42SiFsg
-	 CeY6GyTC9QY2bkQeO23Y7NagBEhi/LN7BI76FU+K0FnIwqlu2EtwSOCnTgu748TUG4cB7
-	 SXoXxYsKFbBhNB7e/kGDR2sC6ATbzgZtcIR6F5qU/BukSae2c2VB7VAWOlUrcFOf3nvGF
-	 2D6sc6Rp8cQ8dSVhgscgVy71meYxArxa8GeKYWOKqMC0GbwodTg8cTUODQVL1br6QaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798263158;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Sender:Date:X-OQ-MSGID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=OxWiaLJxgPGkjIy8dRzrCHyCX/gYvqMPzuT/Ixxu2/0=;
+	b=BpQxa+zkZ4Ko3ohCzXVdm+hOwcjOcfPH9VDYsDdU9QgoKIvD5dxEo/47EeZftlbaY7OZ
+	 p2LefuJ39vrOBhpG+s6bYKSzmMoy0FddBqicrjbvMWuypWXT5Ff9OP1/RyfFl5K5o9Pgu
+	 7UNybatPR63uduxb1CEnCHevr9rJrsrV48IqdGmbS0fKruBjzO5pIX7y5NFzrgddie6x+
+	 7G3SdM3ErIWi13M4v+5IBPRkUFzZlovGIYDCxfRk4FUbiBvbqerhLM8nukoDOZzwJf1vU
+	 ET6Hu6WKGscG7RLouzz2Dekz1PhPKbI8knZhtLz1xBcEOv99dSgzKMoPCLhjbHC+YVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=pDyyppKY;
-	arc=none smtp.remote-ip=79.135.106.121
-Received: from mail-106121.protonmail.ch (mail-106121.protonmail.ch [79.135.106.121])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=vip.qq.com;
+	spf=pass smtp.mailfrom=vip.qq.com;
+	dkim=pass header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=QiKzQd88;
+	arc=none smtp.remote-ip=43.163.128.49
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.49])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 441AD606A31A;
-	Sat, 26 Dec 2026 05:29:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 441AD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5D9A606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 05:32:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5D9A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=vip.qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vip.qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=pDyyppKY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798262989; x=1798522189;
-	bh=gBT2VyYqoEz0Bp6i5FnP9gQc0oHLjkzXbWsKhnCV/M4=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=pDyyppKY5AKaEafd2CvPFXx+Qiq6t8BTzgVFhAaXUOZmMPWPvaKK389HWBYLXhiql
-	 VhWEtrAFXne3WpuvWoQiX7RL05LPC0Ba/rSEfix1WmDzF2Gk34BbkcUanjdf+FASTl
-	 hqOSy/uWXUCvGgFw+6nILl+SkK2okqbqQlBr8rtTVtVhsX4/5lAkK+X8W4e6HCTIJT
-	 Svf02s/QR0J6tO22HSKSl7SyxuriDiOtTGMH3Lhqcpz9a+ncTZ9HtHq8Dcvzstpzo2
-	 boydPIuqXTssughodCw86FP3Qybb6h6/ghB2YvB+BmpPO+r+bk+20BS6MkrwR2ToLD
-	 JwsjZWEQtk4lA==
-Date: Sat, 26 Dec 2026 05:29:45 +0000
-To: broonie@kernel.org, lgirdwood@gmail.com
-From: jasonfastner@protonmail.com
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] ASoC: dwc-i2s: restore stream config on prepare and trigger resume
-Message-ID: <179826298169.7097.14256682018475045622@homeserver>
-Feedback-ID: 38137374:user:proton
-X-Pm-Message-ID: 28eb85070d25fecfa0d10be5eb057c62d612537c
+	dkim=pass (1024-bit key, unprotected) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=QiKzQd88
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
+	s=s201512; t=1798263146;
+	bh=OxWiaLJxgPGkjIy8dRzrCHyCX/gYvqMPzuT/Ixxu2/0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=QiKzQd88a35lbjpTOTJ5eYmVd03AKGF4CTOjGmaUJkAatc146SEnHX6kdH5SQ0Tjh
+	 4CepKLA3abA4DfdQLHYlnJi1eDSEnyTgNv+EM1xfIzW6H2Rwcj850dmjs8Fms3BDdf
+	 qY+AmEXKoci4a2mSU4KnCB+An+yXA4JRuXGpB9BA=
+Received: from localhost ([122.4.102.198])
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id 818A582B; Sat, 26 Dec 2026 13:32:24 +0800
+X-QQ-mid: xmsmtpt1798263144tlhnf5rxw
+Message-ID: <tencent_C5B28AC4048E1A843560193A07E6CB5C0009@qq.com>
+X-QQ-XMAILINFO: NGZp1yYNf7Y+SCXf9ZDjb50/20KtKoQPLhOUW7GYVrOp1Y7G38ab6jjyH8sIvE
+	 F7psbu46rg3LNLWDZy70ZXH0cBLb89nMMnoyJRZS2JadXjW5/ER3WDQ6i4m5DiiyWU9zgUwtKe61
+	 7FLEQk9ae5ccIrKiVsJLeOVSV9ydkzn9HWUl/biL/s7CjczFuevCpvaF8oOcg9ChZbRCPxENuFUR
+	 xGHzG1s3gWA06J7CLFSVn7aV41bo3+7ZoTZjcgo/KePzSU/VJqprf7q/enZX8xQTOyGYRE++u8Gb
+	 q5+GL5BVCKnXnLl+zJ4J6Pt83REu1rVSOVIYUQFCdlIX7lAgGrKOua9fjYVuFpdFGlOKP9JwF+Xv
+	 Crhp0TbqCIvyt4x+VXzWqqUGCqa5nTe/qP2DH1exlsRORr/iErZ/qSiMwMM48IC6grklJAGjLX8P
+	 r6E4LkQahz9NC/z2wZwKpjQqMBJa8tb6QH809v0ReC3HwGXuHzVH1MX2SF9zF/vgeUDXNY71lBru
+	 WqjiuaGRputhmVuTeUZ6gXfy8CWlcRGChthHKBrevelOLtSGfFpI77SnO8PxHB0VWGQluKPtnl4c
+	 8zbirwjidLFxuHA7RD84wV5fsuSuI0Gab96UG8b1CxZUseHGJo6+PChdhTgvlNSANGJOWyYjR98/
+	 fX77UyayrvqPMknHjvcS+Rc82VnMIUjqSdkAncWB6UCANn+Rzv9e7tw2D+VwIQFOmH5rzasbJ5Rs
+	 t3TC3UipNMepXcDt9V6S6xjnclHmoO+C0Tnc9BalO276tQCSdgQgaWoAvEhN5KtQ/eENcY6VmTj+
+	 WMnDp0Uw6uGL5gIrDiR0VqDAbd3EnLLKHKJanz7hPUSQl7EIGFFLvCjNw9ygio7e4DT+cSx9SUU8
+	 E5Pmmm+ZSRQa5XD1Z6NpHhjxUQSgWotjDZD02ITyCRBKUI4lT6qz7FkUI72YDNB/Y0k3KgF6m8lj
+	 tHEmaQmxCi+/w5aC+l1tZiriMx2RIwsw9FS8eSsxaAAe0GPWSueSdDbrYALEWh01dT1/Vj5pDRTT
+	 0nEtqpNw+EpzJYP7pvwaP0MBbrPv+2EXoS4tEZg3P9Pin0MVe6zdYiaX//5RZoOx70wnT9mg==
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+Sender: pnut@vip.qq.com
+Date: Sat, 26 Dec 2026 13:32:24 +0800
+X-OQ-MSGID: <40e203681ac719632a4606a422daa6f4@vip.qq.com>
+From: Ruiqi Liu <Pnut@vip.qq.com>
+To: Alexey Charkov <alchark@flipper.net>
+Cc: Sebastian Reichel <sebastian.reichel@collabora.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Shengfei Xu <xsf@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>, linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH] regulator: rk808: Use write-masked is_enabled for RK806 LDOs
+In-Reply-To: <CAKTNdwFirR5pg5RkJaEw48GWRxaSBZ6HaknD2jBW2UkpMTdtmw@mail.gmail.com>
+References: <20261225-b4-rk806-ldo-is-enabled-v1-1-87e33e2ce3be@vip.qq.com> <ay8B7eWYmNs_wHuF@saturn> <CAKTNdwFirR5pg5RkJaEw48GWRxaSBZ6HaknD2jBW2UkpMTdtmw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,132 +79,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha256; boundary="------d8255b39ef1ce390a4e1f5d3e6790421ac253658ae4977f695f354035c09a3be"; charset=utf-8
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------d8255b39ef1ce390a4e1f5d3e6790421ac253658ae4977f695f354035c09a3be
-Content-Type: multipart/mixed;
- boundary=b600a46ce684b2106de2e0e4d4a998c68987840f96a52bf8ec980d893c64
-From: jasonfastner@protonmail.com
-To: broonie@kernel.org, lgirdwood@gmail.com
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject:
- [PATCH] ASoC: dwc-i2s: restore stream config on prepare and trigger resume
-Date: Sat, 26 Dec 2026 06:29:41 +0100
-Message-ID: <179826298169.7097.14256682018475045622@homeserver>
-MIME-Version: 1.0
+On Sat, Dec 26, 2026 at 08:39:31AM +0400, Alexey Charkov wrote:
+> Agreed: before the affected boards get fixed, applying this change
+> would make them unusable, so my series (or some variant of it) must
+> land first, and backporting should probably be skipped (the
+> alternative is trying to make sure that DT and three different
+> subsystem changes land as one block, which is fragile)
 
---b600a46ce684b2106de2e0e4d4a998c68987840f96a52bf8ec980d893c64
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Hi Alexey,
 
-On platforms such as AMD Stoney Ridge (acp_audio_dma + designware_i2s +
-cz-da7219-max98357a), S3 suspend/resume triggers acp_pcm_resume() ->
-acp_init(), which soft-resets the ACP block and reverts DesignWare I2S
-registers (such as TCR0 from 16-bit WLEN=3D2 back to its 32-bit reset
-default WLEN=3D5, and CCR).
+Agreed completely -- let's hold the RK806 fix until your RK3576 HDMI
+supplies series lands, and drop Cc: stable@vger.kernel.org.
 
-In dw_i2s_resume(), dw_i2s_config() is gated on
-snd_soc_dai_stream_active(dai, stream). Because snd_soc_suspend() already
-issued SNDRV_PCM_TRIGGER_SUSPEND prior to suspending components,
-dai->stream[stream].active has been decremented to 0, so dw_i2s_resume()
-skips restoring TCR/TFCR/TER and never restores CCR.
+> FWIW, this PMIC fix is exactly what I did locally, but note that more
+> rk8xx variants are affected the same way, not only rk806.
 
-When userspace (e.g. PipeWire) recovers an open PCM stream after resume
-via SNDRV_PCM_TRIGGER_RESUME or snd_pcm_prepare() without re-invoking
-hw_params(), the hardware keeps 32-bit word length on an S16_LE stream
-(with BCLK locked to 64 * LRCLK), consuming two 16-bit samples per channel
-per frame (2x playback speed / +1 octave pitch and continuous XRUNs).
+Thanks for the pointer. I audited all 8 variants in
+drivers/regulator/rk808-regulator.c and found two more affected:
 
-Measured on a Lenovo 14e Chromebook (Google Liara rev6, AMD Stoney Ridge,
-Coreboot UEFI) with an S16_LE/2ch/48000 Hz PipeWire stream held open over
-S3: after resume hw_ptr advanced at ~96,077 frames/s with XRUNs every
-~21.3 ms, while hw_params still reported 48000 Hz. Restarting PipeWire
-(re-running hw_params) restored 48,001.4 frames/s with 0 XRUNs without a
-reboot.
+- RK816 (4/10 rails, Fixes: 5eb068da74a0): all 4 DCDCs
+  (rk816_buck1_2_ops_ranges, rk816_buck4_ops_ranges, and dcdc3) use
+  regulator_is_enabled_regmap() on volatile write-masked
+  RK816_DCDC_EN_REG1. Note that dcdc3 currently shares rk808_switch_ops
+  with non-write-masked RK808/RK818 switches, so it needs a dedicated
+  rk816_switch_ops (which can also wire rk816_set_suspend_{enable,
+  disable} using the already-defined rk816_suspend_bits[RK816_ID_DCDC3]
+  instead of rk808_set_suspend_*).
 
-Re-apply CCR (when idle) and dw_i2s_config() in both dw_i2s_prepare()
-and SNDRV_PCM_TRIGGER_RESUME so the configured stream parameters are
-always programmed back into hardware before starting transfers.
+- RK801 (7/7 rails, Fixes: 3e10bbd9c8a6): rk801_buck_ops,
+  rk801_reg_ops, and rk801_switch_ops all use
+  regulator_is_enabled_regmap() with ENABLE_MASK() on
+  RK801_POWER_EN0_REG / RK801_POWER_EN1_REG.
 
-Tested on the Lenovo 14e Chromebook above: with this patch, playback
-resumes at normal speed after S3 with no XRUNs.
+(RK809/RK817 already use rk8xx_is_enabled_wmsk_regmap() everywhere;
+RK808/RK818 are non-write-masked and RK805 uses single-bit enable_mask
+with enable_val = 0, so they are unaffected for is_enabled. Separately,
+drivers/mfd/rk8xx-i2c.c also omits RK801_POWER_EN0/1 and
+RK816_LDO_EN_REG1/2 from volatile_reg.)
 
-Signed-off-by: Jason-Marshall Fastner <jasonfastner@protonmail.com>
----
- sound/soc/dwc/dwc-i2s.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+I only have RK806 hardware for testing (no RK801/RK816 boards), though
+neither RK801 nor RK816 currently has any in-tree DT users. Mark and
+Alexey, how would you prefer to proceed:
 
-diff --git a/sound/soc/dwc/dwc-i2s.c b/sound/soc/dwc/dwc-i2s.c
-index 96d9b99..40a433c 100644
---- a/sound/soc/dwc/dwc-i2s.c
-+++ b/sound/soc/dwc/dwc-i2s.c
-@@ -349,6 +349,10 @@ static int dw_i2s_prepare(struct snd_pcm_substream *su=
-bstream,
- {
- 	struct dw_i2s_dev *dev =3D snd_soc_dai_get_drvdata(dai);
-=20
-+	if (!dev->active)
-+		i2s_write_reg(dev->i2s_base, CCR, dev->ccr);
-+	dw_i2s_config(dev, substream->stream);
-+
- 	if (substream->stream =3D=3D SNDRV_PCM_STREAM_PLAYBACK)
- 		i2s_write_reg(dev->i2s_base, TXFFR, 1);
- 	else
-@@ -364,8 +368,12 @@ static int dw_i2s_trigger(struct snd_pcm_substream *su=
-bstream,
- 	int ret =3D 0;
-=20
- 	switch (cmd) {
--	case SNDRV_PCM_TRIGGER_START:
- 	case SNDRV_PCM_TRIGGER_RESUME:
-+		if (!dev->active)
-+			i2s_write_reg(dev->i2s_base, CCR, dev->ccr);
-+		dw_i2s_config(dev, substream->stream);
-+		fallthrough;
-+	case SNDRV_PCM_TRIGGER_START:
- 	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
- 		dev->active++;
- 		i2s_start(dev, substream);
+1. Send RK801 and RK816 as separate compile-tested-only patches now
+   (or let Alexey send them if already queued), and resend RK806 v2
+   (without Cc: stable, with Sebastian's Reviewed-by) once the RK3576
+   HDMI supplies series is merged; or
+2. Hold everything and send a 3-patch series once the RK3576 series
+   lands?
 
---b600a46ce684b2106de2e0e4d4a998c68987840f96a52bf8ec980d893c64
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="publickey -
- jasonfastner@protonmail.com - 0x41E6995E.asc"; name="publickey -
- jasonfastner@protonmail.com - 0x41E6995E.asc"
-Content-Type: application/pgp-keys; filename="publickey -
- jasonfastner@protonmail.com - 0x41E6995E.asc"; name="publickey -
- jasonfastner@protonmail.com - 0x41E6995E.asc"
-
-LS0tLS1CRUdJTiBQR1AgUFVCTElDIEtFWSBCTE9DSy0tLS0tCkNvbW1lbnQ6IGh0dHBzOi8vZ29w
-ZW5wZ3Aub3JnClZlcnNpb246IEdvcGVuUEdQIDIuMTAuMAoKeGpNRVl3b2JpUllKS3dZQkJBSGFS
-dzhCQVFkQXk3OW1FdmtUQUtnYTFYMDc5aXRqVis1M0FTSGF6dElmYlZnVApLcE91bExYTk9XcGhj
-Mjl1Wm1GemRHNWxja0J3Y205MGIyNXRZV2xzTG1OdmJTQThhbUZ6YjI1bVlYTjBibVZ5ClFIQnli
-M1J2Ym0xaGFXd3VZMjl0UHNLUEJCQVdDZ0FnQlFKakNodUpCZ3NKQndnREFnUVZDQW9DQkJZQ0FR
-QUMKR1FFQ0d3TUNIZ0VBSVFrUTJlc2pjZzFoTDFzV0lRUkI1cGxlS3ByblhNb3NDei9aNnlOeURX
-RXZXOVpUQVFEMwpjdW5MYmRtalZFV0d3VS9CZVhFL1JRYkZ2Y0ZqcUR4aTFHRUpmYkJvUXdEK09N
-dW1lT1Vmc3JJSGNDM0dmclIrCmROSGJobTFLQUpEaFNKSXFxdllMSVFUT09BUmpDaHVKRWdvckJn
-RUVBWmRWQVFVQkFRZEFJeEFkMFVSMzRzbFcKdWpxNzIvSFlVcTdrWWNWSzVsWFltaVhvUEtuTkFU
-VURBUWdId25nRUdCWUlBQWtGQW1NS0c0a0NHd3dBSVFrUQoyZXNqY2cxaEwxc1dJUVJCNXBsZUtw
-cm5YTW9zQ3ovWjZ5TnlEV0V2VzQ3SEFQMGZWNnVCQU0xWU4rNkYvM1BlCjlDallBcVBCUlp0M1V0
-MDlJelp6TmxDZDhnRC9ZSmVLcEQrRDJkdzFqL3d1UXdIaWpjbSt4Nk51Mm1JR3pYNjIKcG9kUjRB
-ST0KPXJTY0oKLS0tLS1FTkQgUEdQIFBVQkxJQyBLRVkgQkxPQ0stLS0tLQ==
---b600a46ce684b2106de2e0e4d4a998c68987840f96a52bf8ec980d893c64--
-
---------d8255b39ef1ce390a4e1f5d3e6790421ac253658ae4977f695f354035c09a3be
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-wqsEARYIAF0FgmsvUMgJENnrI3INYS9bNRQAAAAAABwAEHNhbHRAbm90YXRp
-b25zLm9wZW5wZ3Bqcy5vcmf5iVoUZVe1KOBOkJrr+NlXFiEEQeaZXiqa51zK
-LAs/2esjcg1hL1sAADaHAQCzddo/0wM42T+zuag7d9qiRfuOmBnUhkqRE2s5
-2JKmAwEAgxR3N2+jbeAFYynZ51eQ+78jElQszP4cFAlwHlQYAwE=
-=sQGk
------END PGP SIGNATURE-----
-
-
---------d8255b39ef1ce390a4e1f5d3e6790421ac253658ae4977f695f354035c09a3be--
+Best regards,
+Ruiqi
 
