@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798273747;
-	b=UaqZ84lvFQl9FMcTiJ7ckTy3ZqOzmE8wN2DsAIaUX940diYb6YpQbGSU6vXNp9Sb1tkz
-	 CWwx5ccQFF0iPTqr/V4g8C9fWKhXmqsn4j7EEoPuKRk5bz3mCgyVqLyRJJh6aQCu0zHIj
-	 qxbOtmpYDcGFVGM5b+RJwjyokMEqt9zwhZ5zx10Kux4Ni18sAqcuxPKznPP7LfnBldYNx
-	 F/BNBcNQDpHcBxv19yMT30gU0AEgNu3znNTEJltO6FrrHiV2XrzTkXqkJ/hpQJ27uW1Gi
-	 QfqbO2CRbGvUn0hkwGbDxrweIvWE7yicNd6MFKgRhoihodtb4oYPVA3DKZKY1ncmZ3A==
+	t=1798273750;
+	b=tqlfYbkXKwR9vn3Gt8sMf7nioZguR8CBvF+YNweG35I4fgmWVNoT3NiTaY2rz3O67DmQ
+	 8gf1lwilsikC7HS0wTxFAH/8C3gY6jNPM0ZySJDXvwqqgpZaKiX0EdmOrnUREzLQiQgmb
+	 +oSFysZ/T19sqiUaVF0ZUCfFmWDqUgEUHzr5eB3/P1Nh8iQCXgkDi+2YhjijxtkaCpS8H
+	 +Gsvuf1SfEDWcTuwhdbXi222JKkWzASuWv9htI4hrMJcXIuezREd7mLCen6okJy1xRiUV
+	 mjzGGgMe/KFsUjnh8FMEaLspjOVhRRKkU7L4WNIX//dk1qBWwwaL6K+5Ow9DGDbFcNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798273747;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798273750;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=mFTZsZQFT9uOLGO0IbaPFXA/ai5wWfGBghWISJYshh8=;
-	b=Q2DKDNJCjx/BGlRMeJAQH8H3Ftzw78wdVnnNVAnaAcAWbbd/MIOivByONBhFschOETMu
-	 Lvo+kGI4RKOuDLsb43DeEr3wZJc9eOxbI8dYsMVjM/gD36l925rhxHwNQAp+oMuT1Ig9h
-	 JGyKzv+rs6wcR3bySkaIhhE35gOZckXIfTOYvuqvUApEL8zjU0cPMI5e+rVYOe6/FUO61
-	 tC9BGuxDinzBfUrV2p39dctAADoFwm80m36D9m+JzzeFruC25vYiSadMqNSZZyqLSQvPU
-	 03xUgeYmJVVLvQWaGzxl7i8aPpoxBfG0J1ih4TI6BLqqJjIXhUXwkuf2PoA7Sc+7eVA==
+	bh=Tz9QEF3auLGiuRf6bFNkF11Tby7OaEjp4tW2PDv6l8E=;
+	b=DEp8GrMW3u3/rlikxyBZzsx6/i4dQ8xfdDvVVvf9cvgSto1ls2IDALBE5eKSZQqx0rK6
+	 FXuBTXfM5DNjEbRQ4iuRrvJleVeHlk5D1hlXtMlEQBsQeSWvpBKWdmm4UttBtM7R2Km+T
+	 ZOzhGxZNUjVrnv44TARCV/TA3wp20jRRCjd4XS2eSPv/QlGShLUVL48TCMsKhfBRAmXtl
+	 UvSyFprN8KfP8PIPOaq9lmLO7iMqtqTp1s0WAmLI5Yt856tGhvZ65WUz3qR48vD1O3KuG
+	 PDzgYU9i51kOmS6G+C4YA0vXfInYuIDKpJfmxh4O/V5qBT2ijckx9A1ZuQbmcP8M53g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=viuRuP80;
-	arc=none smtp.remote-ip=209.85.208.41
-Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=t+BT+yDh;
+	arc=none smtp.remote-ip=209.85.208.47
+Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66BC7606A324
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 08:29:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66BC7606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B42D606A6A5
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 08:29:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B42D606A6A5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=viuRuP80
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6baa6f27904so4463999a12.0
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 00:29:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=t+BT+yDh
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6ba12b00c76so4020747a12.0
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 00:29:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798273746; x=1798878546; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1798273749; x=1798878549; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mFTZsZQFT9uOLGO0IbaPFXA/ai5wWfGBghWISJYshh8=;
-        b=viuRuP80j9DyNydlYaujR/2VjWzM61O1R2Djr2M2we+0jwr4NN8oTLWkotKWUjzeVP
-         C/c2PcYyxrw8LiQUajTYSg/EOOiTeAxObataJqw9crtoItzJ1gq2QGym7aurUFIjjWx1
-         BWDsEl+AnTKTT7/Fj/E/E3HkZcrQ63uwYScA0AEmRS9H67Rr2UIxNB9Y9S0YIPs4gU8l
-         3EwrwdJJHRUe8jROGXQ2fuS8qQXwEPYSCq5hrX1xQTKifYP5JObIpzx/9J1ZluNYsEh/
-         Ks1myOug4kmHmGGXmbl5AL1zwNfmaj8fi7aUP0Mv6sHkQqCqmey+uBMv6zMDGeclv6sz
-         aexw==
+        bh=Tz9QEF3auLGiuRf6bFNkF11Tby7OaEjp4tW2PDv6l8E=;
+        b=t+BT+yDhAZGo1Gc2ykI94tYgmvYXDLzNep98fFW6I8QCx1rP6xj5+g0F3rf/Pz7J/5
+         DWczRbBRQCRjSbrPqutwDW9B5m7nchWoKGSYykD0u9/iD4MFNosgxH7FdGOwYqGmMbSw
+         JGE2OvZidg9eZjK+3FGKLhDvpDCsoWBIn8z9o+r6WoeUTl0yz0OIaDfXOqedzy9bjcNi
+         E7A6ofLl3LzE+bf5TOcd7c97ZozwgGFSicAx2FmlwcM/w5hGZihl8TTFsucTc0d631+8
+         vZyYtcTvYyx82YCfc+4Qa9ymDbVQJut9aojskosJD8Zg1RtFLy5Tk/ZBr+j7OTRAs6UK
+         5bAg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798273746; x=1798878546;
+        d=1e100.net; s=20260707; t=1798273749; x=1798878549;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mFTZsZQFT9uOLGO0IbaPFXA/ai5wWfGBghWISJYshh8=;
-        b=aSu5nGuZ20Z3OEqmzokaij83UN5RydMggJ1Rp+4u2NS1awSudjzUj63jFUbt7heZWs
-         5NKR7OECYv83sW7I1xY3mvHtGs5vR+bJswQH7Dn1a7cV6c5xtW2AMzhONkB8PiAtO+Ou
-         vlnZLWYyAQ1bl2d6fqM1tvU2IzRkchfxj4a4IDntXBfiDWI37qZEfFuikDaobl9SXFuf
-         eVgvHoKwj6vvAFqP0qMR0uehOejWAVafSZzwOAagsjIEdkXqBa0hReHKHxLJTzVTuEWL
-         a4GoCPCnmd0JDU31yyWYsq/qPIwGA3KodR8Me7kQP6drNR9asJ+RC1yolxxivuKw9fFW
-         HLNA==
-X-Forwarded-Encrypted: i=1; AL+hErEv3cBUH1Te+GSC15bGkBTckObLV+9rRvKl5ToI8n1CF7ABL1hSj2LQ9BIZdCIqcZNuxiSur3s5saQBRfE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE48q6ojy4L0LMaQUhtU2UgYl3gKPH4XQmw6BWwisxgOuLtCRTU
-	nfIkbV4eatek+vephuEglWumMXJ1RL6MgQ+DuESBCdFFe7Uyip0TBNCmK/NQqxYlMzg=
-X-Gm-Gg: AZFdTZc82DoVpYSlvoDsAFhqOEz+9fA3g2x2uQbWdfEOjosTC6O2p1u/7YLXLpixjw2
-	GKdx9vjw3BAyERYrd5tyCdGaSK03jI/dNZjaj/VpMLnjCPDP3f9OB4wNEoiIXcl9ol8QLvcQjmB
-	YLREbq2f63GNSTUUc5OvpGG0clha+l2kaS42wl96TeKHTk5MWWtdpkXPGGqBrtZBurKp45L33oT
-	03PeGM2EnAm5a7c3vcFJIYUv8A/OpAV13+nm4YJ4bJJLydTXs9j1fsz5KmyCBq+wouZGd9M3em5
-	JXIVRI9tpLMm/NCmMJd1ZRe6M+PeMVRYVBfqxoe8S/VkxrezksQQMmYO69RNnQBYWzYwBoTkZAZ
-	F8f+vfo7h+FXsnFdFzOimNRLZjCAtzIqbuRZQGdzkcwaGrW6VFZlQ1wGqJG8wSC/CojdmNZLepk
-	3MAiHYZu3a8JYeD1jHZIcrlSnFVJR8qVy8ys5E8TZd9ZcQJ8uAoVx4w8ksFjystLsAr30W3PTXE
-	6CWPQFWOElrR5rj34sckMkMWjRBKYNPZRGGvMDdN/jbPIR4t5TLV0Ye6tuehn1FOiUOkN1Hy7EI
-	oUdCEnx7o3l0LoQf4HOr/GXf0xmoa+gRl4zcHZN/Ze9HQA/gtyKCijcYEpneaUDY89SiftVTGYd
-	EHJAt2hXzHijY3gpTQ3u6zDBKZ5Ag0X5D4IbluVDjQUyG/W9aBdkQSxumnJTH
-X-Received: by 2002:a05:6402:42d1:b0:6d1:9179:d51d with SMTP id 4fb4d7f45d1cf-6d2ffda36e6mr7012781a12.35.1798273745913;
-        Sat, 26 Dec 2026 00:29:05 -0800 (PST)
+        bh=Tz9QEF3auLGiuRf6bFNkF11Tby7OaEjp4tW2PDv6l8E=;
+        b=by5pZmCVOj8IhaTYpF4dsgf+P6uq2RCSiN1uOXX8tZgu4P5ojQc7lv15qT2v+9YCpb
+         5D+L2K2NWWffcje4B4D+fm0naieWSecZOpeIC1+9wJmIeokZUEDNeu+RJm77s+GS40Mq
+         lOAWaYmrG8EwNV3u4+FepPFG+NBKQsO0LNCr7CdLBbMsKuHtjmn30rnoIhAbjDAm9SBt
+         E/WI77CunCf63rXgYOHelFIYDjy2QqCuxJOqL8ewJpU0H15XYNtVYdAZ35hWwqysxEh2
+         jo4fHCOhKjIvTJSGvUNWzemhcTcA7bJkxWRaEt3W+0R5ux9BVDO4EL7++FDI6a7yjBnf
+         rn1Q==
+X-Forwarded-Encrypted: i=1; AL+hErFPFAonr+YQaefDWd9c5UpMjesgJUEDUtEOJM8XtPjT99hM7k0MUptl2ntXXieXNHFoveYAtgJvBLIUG/E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE3s9gNmNnPDcGT4EOgSHB8PzKSTJgALkpGVNwdlFsXqWZ47gZI
+	AFeDYYG9x+d7U7gg+j4gPIxpQSg5nrblmiUvfhqUlRRXHPr6PC/OSX/EPrV4dbvHNEo=
+X-Gm-Gg: AZFdTZdu6OVw6ZNtjns0p8xHLKlTQK7WTYxZXOeB36zhyfJebtBXzLjwlE3Bo3LK2gN
+	UdJsFqU5YetDYzA9/pF8r4c4/q/m0WRelDiConqhxYxmSCeh7ggVFliYZBY2YTE1taUgeDH1XjK
+	9CLiYtvSyPbD31VvMyerODsb83nQHPiX2kYap7AVMVnRHZpDv/L7cdj3v2YGqEIP4fGAyzAehov
+	4KcUAr5MiTzBgmEwUVhul0daE3Xwnd7iY6A7ccc8rJQ7HapHdi7+pQOoht5Fb1tM9xXYZJ5x6YO
+	EXK2xMuAFBu4asIv+F9V4TB9k9En2dlM6Kz1fAvnU/eFgdMftc78mradGjQTebTqI6Hr3NLwkhF
+	uW1mMNl5ENCJLvbH1R0YYfd/UenfaXLD4vCAnWuy1xeQP9cnNszNP8ePl72VGAZEGN1PGeBGVMF
+	+hAfyr1We9viUsSIsQyj0wLLl2N3St2YMW4cgYREwAzS4vcWXFL1+UYfCCmEqPB8f/9z9QN0vDL
+	TehVF+I5azkbDCPytSq813oEjxO5wp5qQIaQyd65a8ordsbH5WTSCgJtvyL1v9PhLZblSbMq/Xx
+	UYb4Gd3+twEMzPqnDg1PnugRjaAL6MWkIVQppTXAFJX3Dt5+q+7c54hmMqUtFk5BmLiTG8N3qb4
+	fO2EP9bfv/ms1LlqzY4G/V5C6aAtzTuLzHeFJkbs=
+X-Received: by 2002:a05:6402:4445:b0:6c5:fa3:fa39 with SMTP id 4fb4d7f45d1cf-6d2fff9067cmr7349486a12.35.1798273748848;
+        Sat, 26 Dec 2026 00:29:08 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d3d4ab5458sm3656519a12.28.2026.12.26.00.29.05
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d3d4ab5458sm3656519a12.28.2026.12.26.00.29.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 00:29:05 -0800 (PST)
+        Sat, 26 Dec 2026 00:29:07 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Sat, 26 Dec 2026 08:28:56 +0000
-Subject: [PATCH v9 3/9] pmdomain: samsung: don't hard-code offset for
- registers to 0 and 4
+Date: Sat, 26 Dec 2026 08:28:58 +0000
+Subject: [PATCH v9 5/9] pmdomain: samsung: use dev_err() instead of
+ pr_err()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261226-gs101-pd-v9-3-82aed26e3e52@linaro.org>
+Message-Id: <20261226-gs101-pd-v9-5-82aed26e3e52@linaro.org>
 References: <20261226-gs101-pd-v9-0-82aed26e3e52@linaro.org>
 In-Reply-To: <20261226-gs101-pd-v9-0-82aed26e3e52@linaro.org>
 To: Ulf Hansson <ulfh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
@@ -110,77 +110,65 @@ Cc: Marek Szyprowski <m.szyprowski@samsung.com>,
  linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-pm@vger.kernel.org, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>
 X-Mailer: b4 0.15.2
 
-On platforms such as Google GS101, direct MMIO register access to the
-PMU registers does not necessarily work (writes require Arm SMCCC calls)
-and access must happen via a regmap created by the PMU driver instead.
+dev_err() gives us more consistent error messages, which include the
+device. Switch to using dev_err().
 
-When such a regmap is used, it covers the complete PMU memory region
-rather than an individual power domain, so the configuration and status
-register offsets must include the power domain's base offset instead of
-hard-coding 0 and 4.
-
-Store the configuration and status register offsets in struct
-exynos_pm_domain.
-
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@linaro.org>
 Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
 Tested-by: Marek Szyprowski <m.szyprowski@samsung.com>
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- drivers/pmdomain/samsung/exynos-pm-domains.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ drivers/pmdomain/samsung/exynos-pm-domains.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/pmdomain/samsung/exynos-pm-domains.c b/drivers/pmdomain/samsung/exynos-pm-domains.c
-index 6b2d6bee30a9..dabab5c9d461 100644
+index 3005364fc8f5..7c0237aae31c 100644
 --- a/drivers/pmdomain/samsung/exynos-pm-domains.c
 +++ b/drivers/pmdomain/samsung/exynos-pm-domains.c
-@@ -34,6 +34,8 @@ struct exynos_pm_domain {
+@@ -32,6 +32,7 @@ struct exynos_pm_domain_config {
+  */
+ struct exynos_pm_domain {
  	struct regmap *regmap;
++	struct device *dev;
  	struct generic_pm_domain pd;
+ 	struct of_phandle_args parent;
  	u32 local_pwr_cfg;
-+	u32 configuration_reg;
-+	u32 status_reg;
- };
- 
- static int exynos_pd_power(struct generic_pm_domain *domain, bool power_on)
-@@ -45,7 +47,7 @@ static int exynos_pd_power(struct generic_pm_domain *domain, bool power_on)
- 	pd = container_of(domain, struct exynos_pm_domain, pd);
- 
+@@ -50,8 +51,9 @@ static int exynos_pd_power(struct generic_pm_domain *domain, bool power_on)
  	pwr = power_on ? pd->local_pwr_cfg : 0;
--	err = regmap_write(pd->regmap, 0, pwr);
-+	err = regmap_write(pd->regmap, pd->configuration_reg, pwr);
+ 	err = regmap_write(pd->regmap, pd->configuration_reg, pwr);
  	if (err) {
- 		pr_err("Regmap write for power domain %s %sable failed: %d\n",
- 		       domain->name, power_on ? "en" : "dis", err);
-@@ -64,7 +66,7 @@ static int exynos_pd_power(struct generic_pm_domain *domain, bool power_on)
- 	while (true) {
- 		unsigned int val;
+-		pr_err("Regmap write for power domain %s %sable failed: %d\n",
+-		       domain->name, power_on ? "en" : "dis", err);
++		dev_err(pd->dev,
++			"Regmap write for power domain %s %sable failed: %d\n",
++			domain->name, power_on ? "en" : "dis", err);
+ 		return err;
+ 	}
  
--		err = regmap_read(pd->regmap, 0x4, &val);
-+		err = regmap_read(pd->regmap, pd->status_reg, &val);
- 		if (err || (val & pd->local_pwr_cfg) == pwr)
- 			break;
+@@ -82,8 +84,8 @@ static int exynos_pd_power(struct generic_pm_domain *domain, bool power_on)
+ 	}
  
-@@ -188,6 +190,8 @@ static int exynos_pd_probe(struct platform_device *pdev)
- 	pd->pd.power_off = exynos_pd_power_off;
- 	pd->pd.power_on = exynos_pd_power_on;
- 	pd->local_pwr_cfg = pm_domain_cfg->local_pwr_cfg;
-+	pd->configuration_reg += 0;
-+	pd->status_reg += 4;
+ 	if (err)
+-		pr_err("Power domain %s %sable failed: %d\n", domain->name,
+-		       power_on ? "en" : "dis", err);
++		dev_err(pd->dev, "Power domain %s %sable failed: %d\n",
++			domain->name, power_on ? "en" : "dis", err);
  
- 	/*
- 	 * Some Samsung platforms with bootloaders turning on the splash-screen
-@@ -198,7 +202,7 @@ static int exynos_pd_probe(struct platform_device *pdev)
- 	    of_device_is_compatible(np, "samsung,exynos4210-pd"))
- 		exynos_pd_power_off(&pd->pd);
+ 	return err;
+ }
+@@ -168,6 +170,8 @@ static int exynos_pd_probe(struct platform_device *pdev)
+ 	if (!pd)
+ 		return -ENOMEM;
  
--	ret = regmap_read(pd->regmap, 0x4, &val);
-+	ret = regmap_read(pd->regmap, pd->status_reg, &val);
- 	if (ret)
- 		return dev_err_probe(dev, ret, "failed to read status\n");
- 
++	pd->dev = dev;
++
+ 	pd->pd.name = exynos_get_domain_name(dev, np);
+ 	if (!pd->pd.name)
+ 		return -ENOMEM;
 
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
