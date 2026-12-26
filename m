@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798310140;
-	b=lZ/iSL42GsJhlMfLQYD8ZTTD46Oo9M/MQevCVgo+8yAWid74p12N5OiCgOPzB4BS3+R3
-	 C4SR6Htv3kqhkv82kCVQgo2p7goHKAIs1fnDgYFmmQZGTFVGopugrALQCy/v6ouU5qHu8
-	 3m+l44g2K9ZXp3KeUbWbhljrJBDhwhMFcKeSmFZswnC8VYtuKVaUJkKSlKWFxugQvM+80
-	 Cl2qgSWlRgmP3fdtIjtnxbGYONvmWmm+dKktS5yjcGJXBs3rC2VKv1oyZ0O+xHl0URO4n
-	 Yp3cP0UnrN51v7rfrUqTj2M2h5k8b0SstKsKhrjaTlJrPm1xcYwI9ktQkHpKntE9xuw==
+	t=1798310138;
+	b=Q3nX7GpMKJd2CkijP2Tm6EO7+Mph0tntHHcofcasLqncEnCXk7YmlaoMC98E86FY/BCJ
+	 nSfbrKr0nvVVJlqiAy00GrollEihfRJE1KCv6hDbdtk3rN4IQU8xKnDWnbs4lNY/I0XVQ
+	 dM5YasIYmsYMsAXNBOq2dxA3MIlzPRlQY/Ya8lU7uxD0uJYbJSTRpDSjyMtnXIVWm1ApO
+	 2cRzmVMx5sJuyNhLobwL/lW8AALz4cVfRddv+3P9x1HhiIlftqlKra9n1Xn5/Xh23D3Ww
+	 6xgbjvMH14EfZ0So8CNi/HQ/cuofAFk42CIOIKb+roAkq5yS61FtHeUHKel12VvoJyQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798310140;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OmqFxWrDCNtaqcQK+M6eyLX4zVIqKh3I7CrMDf4M1zY=;
-	b=SQE8P+jXa/KrMMsn47ls88mpm28srer7nffS9ouU6AGkAFGza89oe7CpX/ZubbNrBXnQ
-	 furOObN6BLxAiMZ6vKSX2Vc7g72ZF64UE9m5wbd4ZmjZmzvIe+FvMy5QMcfqD0xg72JZP
-	 2C5kMArwH/ZnGFIZ2UmzCxE7IluJzHa81v9nhSfSKek+01YWqBDwvWjKIIhgi7rHqXjON
-	 lNTvc4X9U2WyVAY6gYBR935pZd6svrH+k1D3wQwhpr0eKpqKFqTQZHnTNBnVMG2HCK6Gt
-	 I4pSZ5JWgUpwaX6x7O5XMtEVLc+/RY5/wQxEzr8Yq5k4unp9HDG9n2nP5iXCxWZkDUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798310138;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=mRnmfrGCwFwwp2GDEZNZt/KuysPFSB6MVEnePPxe7pA=;
+	b=mZo889Fnz97eIU5M9UnuwfwaM/bV/cRQqvIo0NSxfWuGCRmeU+RSClhhgdge/S2o4553
+	 cEmbBfrxDCJe2NgYypKXVBajevCQSgKM6AgB9u+W8a2M2O0IlPql+6e6Wv25lu1CuxbQh
+	 iUyTctTjkTYttdUubflcoDIfqdmDasBN5J+De3Sypooqwed2fBlhknT0gNCkQNifN+a40
+	 3qPYYpSw+uE5H0WaVSv7AEVO14elxi740GqaazII36txjzgTvoBwaVzEEdD1wpizOvywo
+	 cnz0wJddfADrh4GIW15soAlVWFlEjav9UvlmLwZKyMHkHoC7qbbsclV3Xvopnk0iLGg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZnBNGOad;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJA6A0QU;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE2CB606A689;
-	Sat, 26 Dec 2026 18:35:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F0C5606A31A;
+	Sat, 26 Dec 2026 18:35:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZnBNGOad
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJA6A0QU
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798310139;
-	b=xIHe9QEQ47l0AYXQRcstjerS/9Mpm0AeNKMRlvQNh/e9S3Mxozz9qCkx41/ZccK+FIEk
-	 qf7PCBnWbQScPSDU7UoBW7SsTro+z5A1MAc3Bidp+dzBGuAqVkCvOFsTx6q3gnvq5axGu
-	 W3Wz9AAamHoMCh0YssHYRtSsHPhInG2LovWM3S/GUd307kY0BZlvcglIesC7bWjBz4JMK
-	 CO8ElMqhUgOQfk49PeLBhI/7rkKfWNX84Q3u4R8GqFv0HchoUlVyYEWgeDCsNPbhie2kt
-	 AzmfJLWDKgaQCSEQ/uC22al96Vdg3FDKeMKhWpf2L7H1obomTVRTzYAuQUA58J+323w==
+	t=1798310138;
+	b=p2bOgkS/5vprKpRLh4PsXaitDJPGFmXCdLmYY2iyNCF9APmxoO6dB6/pT9txBTk8n8LX
+	 YDkJjlNTX52ttnRwEiaBJop1H4sbcb1EbJjqtgZxhq+mGInqU9919Inr9Q4BYutz6BBBO
+	 w/69CcDo5wvbGOFRleWcaeYnK3OZs3n2ncKDfH1AxEcaFoKaXqxt9Vn+/MTY6Gs2+S00U
+	 6unmeSVmfXliV1BTEqUsAWfPzl1+xLsL5QSD9QO1o4dQJ7FcpRk+bdsorKGJfcSJkYT90
+	 FTdA2eD7E+pduZZZJddsBtIb1dNZzLqYTkC04glXnnZvaJbOLO48Nt88JAEJzKRVWHw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798310139;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OmqFxWrDCNtaqcQK+M6eyLX4zVIqKh3I7CrMDf4M1zY=;
-	b=e/joN7fd0Jv8a3q2LBiLfc8wH6WIN3Nwh7OULv/NfzlUyl1d1q8b1WMWl6w1DqNd+dfK
-	 3IW+5Qy5hev3+DI1yDz7keJF2DHeUkSDc7v6MjHak9r/vFHG5Ke20VAsLLb6zRIItuU2U
-	 LhGuuIrdUS+R7tKn8+55S88ev3yu6U+tjZedowA36TE5c7K6bbb2liEf7yuxJbs7aqG/w
-	 ZSZZCTDA2Ju82U17yI5Zgg2Dd8GYU+D0DGmOpO0kwYgrjTNQoDqf4utIwWOKkDQjn6fhP
-	 fs27yA/qC0bdUNAmzxn9Uh4WTjTwhg2eeNfS6aKiwvtYmB/rbHAQROHHg3iAO51GebQ==
+	c=relaxed/relaxed; t=1798310138;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=mRnmfrGCwFwwp2GDEZNZt/KuysPFSB6MVEnePPxe7pA=;
+	b=b3iQ82SSKOfym+EfbJv5V7FFO4wcb7Ays3etArOFkj7bUhbws3Qe+weaewgKx/v5Cafm
+	 yJKctM32KXue1u7BH0q3tjODJvE7wBOyFxWiI+xL0veYkpqPVDbJGJVjGP8Wh1JblZxui
+	 n4qCdQInxEAeH+PMTHWXY/PmnJvynyHRy1FynQOdqYRzc8kYa5zp0R0WXrwZZEp87RkCA
+	 o9a1nQqkHQGYhqJGQl/vXSkeDnq13Mn95WxOgYM/g810obXESOfHHW6SpCZt2jsEwwCnQ
+	 Ebhpcg+4JGkug6YB05+9586ckNKcqxvLdJREPCAyISPxnmja+jpVfpKVE3ilPrmbRzw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B41F31F000D9;
-	Sat, 26 Dec 2026 18:35:38 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 79BCC1F000D9;
+	Sat, 26 Dec 2026 18:35:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798310139;
-	bh=OmqFxWrDCNtaqcQK+M6eyLX4zVIqKh3I7CrMDf4M1zY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZnBNGOadB9aO4I4AHKBKCGxQuU6HUfRbJXZqV3xUYq6tG9Ng/Xj60cYyAZewFkbaR
-	 YtPBVVPzEr8CNGtsJRuXYDDtxkpzi7SYfO/Q98E4ha3SkqfXYoiEACMMK8L3+4VnQR
-	 RyEgmLZIjZxY11b4+3hN5f0RRT7EgfmtDvBuWpTD9xZMNhWVGw2C5WeYJTlPiQ1/zu
-	 GSSGio6KQH+7qWW/s8A5veUSIiawoDX26FuvzFLmihZBdfOdYwzeBOwumhz6M2za7u
-	 qGALB0j/KT0UQW9JkWdDW9NqvqSJPQPRlrvpnooc/UOKmS0jLDvtqc1HfZtYQwhmUK
-	 /HZctJVsU2ijw==
+	s=k20260515; t=1798310138;
+	bh=mRnmfrGCwFwwp2GDEZNZt/KuysPFSB6MVEnePPxe7pA=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=KJA6A0QUfUx1Savif5kBd0KpW+ryfkAA+LFeoIF+/RVGSNHn2tLP8bqF4Df7T3Mgf
+	 5EiMxk5ciLGZaAiUpIhwXzWaTItG4QlUBCsGpDqSDGb2Tgi5vZMMeJWpCJN6bpK9Di
+	 EKeG7I/e8b48wowP1HRVbsJAb0J2L2GpOI1ZhV7AuFKiBmWGaWtXzLuAaw9/ntI5FT
+	 NZgPysSp+NnQCiH5MfWFIBgwiJ9pLJFBOPxXu7h8YSY53BgIbYg0NE3X1v8bXAQAKv
+	 VCZ+GrLvVy94h90tVc2eOjSUOZqGqJqkQ6jL3P+4FswpLiIBeqVBqjgYiYcRka0zN7
+	 IwJVB5+ib9DOA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1F34857E14;
-	Sat, 26 Dec 2026 18:35:38 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id EF2FB57E04;
+	Sat, 26 Dec 2026 18:35:36 +0000 (UTC)
 From: Jim Cromie via B4 Relay <devnull+jim.cromie.gmail.com@kernel.org>
-Date: Sat, 26 Dec 2026 11:35:19 -0700
-Subject: [PATCH v3 5/6] dyndbg.lds.h: keep __dyndbg sections explicitly in
- module linker script
+Subject: [PATCH v3 0/6] dyndbg,vmlinux.lds.h: enforce i386 section
+ alignment in BOUNDED_SECTION macros
+Date: Sat, 26 Dec 2026 11:35:14 -0700
+Message-Id: <20261226-vmlinux-lds-v3-0-245fba1c80de@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,9 +85,12 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-vmlinux-lds-v3-5-245fba1c80de@gmail.com>
-References: <20261226-vmlinux-lds-v3-0-245fba1c80de@gmail.com>
-In-Reply-To: <20261226-vmlinux-lds-v3-0-245fba1c80de@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/23MTQqDMBBA4auEWTsliTGkrnqP0kWMiQ74U5I2W
+ MS7F11Z6PbB+1ZIPpJPULMVos+UaJ6gZmXBwPV26jxSCzUDyaUWQgrM40DTe8GhTdhUVyW4UNq
+ YCgoGz+gDLYd2fxQMekqvOX4OPIu9/neyQI7qaoQJZaic47dutDRc3DzC7mR5fsvfVyJHHTQ3t
+ gmWK3l+t237AlbplNXiAAAA
+X-Change-ID: 20261121-vmlinux-lds-b59410146885
 To: Arnd Bergmann <arnd@arndb.de>, Jason Baron <jbaron@akamai.com>, 
  Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
  Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
@@ -94,169 +98,102 @@ To: Arnd Bergmann <arnd@arndb.de>, Jason Baron <jbaron@akamai.com>,
  Andrew Morton <akpm@linux-foundation.org>
 Cc: linux-kernel@vger.kernel.org, linux-arch@vger.kernel.org, 
  linux-modules@vger.kernel.org, Andy Whitcroft <apw@canonical.com>, 
- Joe Perches <joe@perches.com>, Jim Cromie <jim.cromie@gmail.com>
+ Joe Perches <joe@perches.com>, Jim Cromie <jim.cromie@gmail.com>, 
+ Louis Chauvet <louis.chauvet@bootlin.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798310136; l=5222;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798310136; l=3979;
  i=jim.cromie@gmail.com; s=20260203; h=from:subject:message-id;
- bh=L1HMpRxC4JJbob+T0IS2tcoSqE4oBh6uiUSABBkrhnU=;
- b=y/73CpxPZWQEgj0eLO61DvcxP8yG2mbkVx/KHsqg5dgmlHgdRwBLtTZE1a5htebTRhst5iW36
- 21zrh0Vvj3PBBxUlnMMdFiaB31mnojj5OlHxc1+wjl5Ru2MFF62XxLA
+ bh=mADY4Y4649EBVwl6zpyKhfec7rkdCPMM4PX0dNSjRsU=;
+ b=xvlSTziXhXksS1MCJzzIMstpqMHoOhle95FYnt2HoKw1mcZqjy7k7C5h2d9UG5uvUKvZw5tkb
+ XFORmcPK9RzBHNXtvw6WgoTN356slc3JS1L0IPDRQ9M9Ic+kv2aN/aD
 X-Developer-Key: i=jim.cromie@gmail.com; a=ed25519;
  pk=C6E5ODlPQo7ZBynATXH9wg7K6HxP0pIXyf4s38Qw0XE=
 X-Endpoint-Received: by B4 Relay for jim.cromie@gmail.com/20260203 with
  auth_id=958
 X-Original-From: Jim Cromie <jim.cromie@gmail.com>
 Reply-To: jim.cromie@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Jim Cromie <jim.cromie@gmail.com>
+This series hardens the BOUNDED_SECTION_* linker script macros with
+explicit alignment directives so sections following an unaligned or
+non-8-byte-multiple table cannot inherit a smaller alignment on i386.
+On i386, struct ddebug_class_map is 32 bytes today (with __aligned(8)),
+so mainline is safe for now; however, follow-up classmap patches shrink
+it without __aligned(8), which lets __start___dyndbg inherit the
+4-byte-aligned location counter `.` unless BOUNDED_SECTION_* enforces
+ALIGN(8) itself.
 
-Isolate dynamic-debug's linker script sections into
-include/asm-generic/dyndbg.lds.h with 2 macros:
+1. Drop the unused HEADERED_SECTION* macros from vmlinux.lds.h.
 
-- DYNDBG_SECTIONS(): move the 2 BOUNDED_SECTION_BY(__dyndbg*) calls
-  out of vmlinux.lds.h DATA_DATA into dyndbg.lds.h, preserving their
-  __dyndbg_classes then __dyndbg order.  vmlinux.lds.h now includes
-  dyndbg.lds.h and calls DYNDBG_SECTIONS().  DYNDBG_SECTIONS() stays
-  unguarded here to match existing vmlinux.lds.h behavior.
+2. Move BOUNDED_SECTION_* macros from vmlinux.lds.h into
+   include/asm-generic/bounded_sections.lds.h so dyndbg.lds.h can pull
+   in BOUNDED_SECTION_BY() without including all of vmlinux.lds.h from
+   scripts/module.lds.S.
 
-- MOD_DYNDBG_SECTIONS(): keeps the 2 sections by name with KEEP(),
-  aligns them to 8 bytes, and sets the output section base address to
-  0 for relocatable module linking.
+3. Add explicit ALIGN(8) defaults to BOUNDED_SECTION_* (with _ALIGNED
+   variants for non-8-byte tables including EXCEPTION_TABLE, BTF,
+   BTF_INLINE, ORC_UNWIND_TABLE, TRACEDATA, INIT_SETUP, and NOTES).
 
-dyndbg.lds.h includes bounded_sections.lds.h for BOUNDED_SECTION_BY().
+4. Remove now-redundant outer `. = ALIGN(8);` directives preceding
+   BOUNDED_SECTION* uses in vmlinux.lds.h (including the one added by
+   cb44c7cea16f in FTRACE_EVENTS()).
 
-scripts/module.lds.S now includes dyndbg.lds.h and calls
-MOD_DYNDBG_SECTIONS() right before MOD_SEPARATE_CODETAG_SECTIONS()
-(consistent with their placements in vmlinux.lds.h).
+5. Add include/asm-generic/dyndbg.lds.h with DYNDBG_SECTIONS() for
+   vmlinux.lds.h and MOD_DYNDBG_SECTIONS() (`0 : ALIGN(8)` + `KEEP`) for
+   scripts/module.lds.S, preserving __dyndbg_classes before __dyndbg.
 
-This isolates vmlinux.lds.h from further __dyndbg section additions.
+6. Generalize checkpatch linker script macro exceptions to match any
+   *.lds.h via a single `$is_linker_file` regex across all 4 checks.
 
-Cc: Arnd Bergmann <arnd@arndb.de>
+NB: most of this patchset was split out of a larger series fixing
+dyndbg-classmaps.
+
 Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
 ---
-v3:
-- Restore __dyndbg_classes before __dyndbg order.
-- Add blank line after #include.
-- Tighten v2 description wording.
-- Drop Reviewed-by: Petr Pavlu from v1 pending re-ack on the rewritten
-  MOD_DYNDBG_SECTIONS().
+Changes in v3:
+- Rebased onto a79543c10b20 (origin/master).
+- Patch 2: align SPDX to GPL-2.0-only, rename include guard to
+  __ASM_GENERIC_BOUNDED_SECTIONS_LDS_H, and clarify why the header is
+  split out.
+- Patch 3: correct struct ddebug_class_map (32 bytes on i386; latent
+  issue with follow-up classmap patches) and orc_header[] array notes;
+  convert BTF_INLINE to _ALIGNED and wrap INIT_SETUP to <=100 cols.
+- Patch 4: also drop the `. = ALIGN(8);` added by cb44c7cea16f before
+  BOUNDED_SECTION_BY(_ftrace_eval_map, _ftrace_eval_maps).
+- Patch 5: preserve __dyndbg_classes before __dyndbg order, add blank
+  line after #include, fix v2 description, and drop Reviewed-by: from
+  v1 pending re-ack on the rewritten MOD_DYNDBG_SECTIONS().
+- Link to v2: https://lore.kernel.org/r/20261123-vmlinux-lds-v2-0-6f608abfa042@gmail.com
 
-v2: Address linker script review feedback for relocatable modules.
+Changes in v2:
+- Drop unused HEADERED_SECTION* macros from vmlinux.lds.h before
+  moving BOUNDED_SECTION_* to bounded_sections.lds.h.
+- Fix broken `/\.lds\.h$` regexes in checkpatch.pl (remove leading `/`).
+- Introduce single `$is_linker_file = '\.lds\.h$'` in checkpatch.pl
+  for all 4 `.lds.h` checks (Joe Perches).
+- Link to v1: https://lore.kernel.org/r/20261121-vmlinux-lds-v1-0-49818f3f5cc0@gmail.com
 
-MOD_DYNDBG_SECTIONS() previously used BOUNDED_SECTION_BY(), which
-proved problematic for kernel modules for two reasons:
-
-1. Unwanted Empty Sections:
-   BOUNDED_SECTION_BY() automatically generates `__start` and `__stop`
-   symbols. When applied to `MOD_DYNDBG_SECTIONS()`, the linker assumes
-   the sections are populated due to the symbol definitions, forcing
-   empty `__dyndbg` and `__dyndbg_classes` output sections in every
-   compiled module, even those without `__dyndbg*` input sections.
-   Since the module loader uses `section_objs()` to locate data via
-   ELF headers instead of relying on `__start`/`__stop` symbols, these
-   assignments are completely unnecessary.
-
-2. Non-zero Output Addresses:
-   During relocatable linking (e.g., `ld.bfd -r`), omitting an explicit
-   base address causes the section to inherit the current location
-   counter. This results in non-zero sh_addr values in `.ko` files,
-   which is confusing, degrades compressibility, and can cause issues
-   with external tools parsing the ELF.
-
-Fix both issues by dropping `BOUNDED_SECTION_BY()` in favor of a simple
-`KEEP(*(...))` constraint and explicitly defining the sections with a `0`
-base address: `__dyndbg_classes 0 : ALIGN(8) { ... }`.
 ---
- MAINTAINERS                       |  1 +
- include/asm-generic/dyndbg.lds.h  | 19 +++++++++++++++++++
- include/asm-generic/vmlinux.lds.h |  6 ++----
- scripts/module.lds.S              |  2 ++
- 4 files changed, 24 insertions(+), 4 deletions(-)
+Jim Cromie (6):
+      vmlinux.lds.h: drop unused HEADERED_SECTION* macros
+      vmlinux.lds.h: refactor BOUNDED_SECTION_* macros into bounded_sections.lds.h
+      vmlinux.lds.h: enforce ALIGN(8) in BOUNDED_SECTION_* macros
+      vmlinux.lds.h: remove redundant ALIGN(8) directives
+      dyndbg.lds.h: keep __dyndbg sections explicitly in module linker script
+      checkpatch: generalize linker script exceptions to *.lds.h
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index f5e41ccacbdb..6ea8a28a76e0 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -9575,6 +9575,7 @@ DYNAMIC DEBUG
- M:	Jason Baron <jbaron@akamai.com>
- M:	Jim Cromie <jim.cromie@gmail.com>
- S:	Maintained
-+F:	include/asm-generic/dyndbg.lds.h
- F:	include/linux/dynamic_debug.h
- F:	lib/dynamic_debug.c
- F:	lib/test_dynamic_debug.c
-diff --git a/include/asm-generic/dyndbg.lds.h b/include/asm-generic/dyndbg.lds.h
-new file mode 100644
-index 000000000000..065d9dd0ee8e
---- /dev/null
-+++ b/include/asm-generic/dyndbg.lds.h
-@@ -0,0 +1,19 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+#ifndef __ASM_GENERIC_DYNDBG_LDS_H
-+#define __ASM_GENERIC_DYNDBG_LDS_H
-+
-+#include <asm-generic/bounded_sections.lds.h>
-+
-+#define DYNDBG_SECTIONS()						\
-+	BOUNDED_SECTION_BY(__dyndbg_classes, ___dyndbg_classes)		\
-+	BOUNDED_SECTION_BY(__dyndbg, ___dyndbg)
-+
-+#define MOD_DYNDBG_SECTIONS()						\
-+	__dyndbg_classes 0 : ALIGN(8) {					\
-+		KEEP(*(__dyndbg_classes))				\
-+	}								\
-+	__dyndbg 0 : ALIGN(8) {						\
-+		KEEP(*(__dyndbg))					\
-+	}
-+
-+#endif /* __ASM_GENERIC_DYNDBG_LDS_H */
-diff --git a/include/asm-generic/vmlinux.lds.h b/include/asm-generic/vmlinux.lds.h
-index aff2a57daede..a85789a4493d 100644
---- a/include/asm-generic/vmlinux.lds.h
-+++ b/include/asm-generic/vmlinux.lds.h
-@@ -52,6 +52,7 @@
- 
- #include <asm-generic/bounded_sections.lds.h>
- #include <asm-generic/codetag.lds.h>
-+#include <asm-generic/dyndbg.lds.h>
- 
- #ifndef LOAD_OFFSET
- #define LOAD_OFFSET 0
-@@ -346,10 +347,7 @@
- 	*(.data..do_once)						\
- 	STRUCT_ALIGN();							\
- 	*(__tracepoints)						\
--	/* implement dynamic printk debug */				\
--	. = ALIGN(8);							\
--	BOUNDED_SECTION_BY(__dyndbg_classes, ___dyndbg_classes)		\
--	BOUNDED_SECTION_BY(__dyndbg, ___dyndbg)				\
-+	DYNDBG_SECTIONS()						\
- 	CODETAG_SECTIONS()						\
- 	LIKELY_PROFILE()		       				\
- 	BRANCH_PROFILE()						\
-diff --git a/scripts/module.lds.S b/scripts/module.lds.S
-index d0f200428957..5950ff8edc31 100644
---- a/scripts/module.lds.S
-+++ b/scripts/module.lds.S
-@@ -5,6 +5,7 @@
-  */
- 
- #include <asm-generic/codetag.lds.h>
-+#include <asm-generic/dyndbg.lds.h>
- 
- SECTIONS {
- 	/DISCARD/ : {
-@@ -56,6 +57,7 @@ SECTIONS {
- 		*(.rodata..L*)
- 	}
- 
-+	MOD_DYNDBG_SECTIONS()
- 	MOD_SEPARATE_CODETAG_SECTIONS()
- }
- 
+ MAINTAINERS                                |  1 +
+ include/asm-generic/bounded_sections.lds.h | 31 +++++++++++++
+ include/asm-generic/dyndbg.lds.h           | 19 ++++++++
+ include/asm-generic/vmlinux.lds.h          | 72 +++++++-----------------------
+ scripts/checkpatch.pl                      | 11 ++---
+ scripts/module.lds.S                       |  2 +
+ 6 files changed, 74 insertions(+), 62 deletions(-)
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261121-vmlinux-lds-b59410146885
 
+Best regards,
 -- 
-2.56.1
+Jim Cromie <jim.cromie@gmail.com>
 
 
