@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798314615;
-	b=llzYrrYf4ysg+szNjZaoonpWkCiSgodDDGhuFgjU1py24xlAiKC4cCQqdBJqlN+foP1r
-	 ao/EiWKQJ3Yp4C0ZXPkjCpmyabekRNNGYu8BN7+sCzVEeJ5Sjwb59PvnGO0Z3hSF5w3sQ
-	 hN+gNnYuodvYwn03D0vZwQWKzUn63i437xDjCqdc0BkMElmFdK7K9W7pcoRSO7cqdGFnE
-	 vKf8mZ5GbCCSWzbIh7vsPbfUBmYDu0UX/ZIWE3rQPOUc+IGD8YAsOThHBO4awTNWaePpe
-	 UowT4Q1UTTX5+QkfoOlc7uvspZKQTCCvnDf0UEF49KWUJPWxdFUiVP5yu+D62+fG+hA==
+	t=1798314612;
+	b=u7X14ipL6+7e2YTsCpRIW0L5tPuRg83pDKMMNsxm76zsNB1CQGY2FWRXQdXipii6FH+1
+	 00RaZbwgbtNRzoPrTxRdyldPjHsOoY1gInZeA7ZP+N3WHONLXW7nVFOeUc8IwZ18aQaWd
+	 CTxgzlLouBAV2rylkgOEoJlj7ReadbswXJYR07/q04sY9IxnScyE7RwCvvJxMRUYr1/SQ
+	 NxtUHlyi58AecGq/Lyz0cfS9B9KK6cJ6cd7AzEC9hdrzkIvYkh6KLfzOSkMa4pQM+Y8Ju
+	 9UlMBhKmguLsPnkacX4CjA0uVRsac+jF6wewN9OTv1U/lj1/31hMmOOXZyLbMJlTNKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798314615;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798314612;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=eJSxJEpoz0+iB6gvadmQDWQ9tp9HtjjZbaZe+HKiE6Y=;
-	b=Flzj0Uo5JVmjANf/QghnCDErXaYjW44loNoUudooouuv8HASAPbQ5fquFUL1HfDfn68P
-	 5yQlyt95RGdoM2+t/+9mKsFQBjGuepQHBXjRhxp9ZJyTtV1RBMrKmJ0Na7cLp6MMHLJnx
-	 LcG3Iudr3+QmA/oTAP9X7olqeRZpswxH/GkXPdQdRLBwPeHtgHtKX5YfOYJRbchSnBzZ+
-	 69ejhYyNUismEInBABfO3Abnu0xScwvuIBsKu0DfRq1sxUH0A86Npotub6u/bncy6juK8
-	 72Z0CmUi1ANSpZNgEmpEA6Qcn60W9gjN+lgs3QbYPoI7BNbxOFCdPtWCFqYgiXHG/Xg==
+	bh=0VmsexrQxS0/7MiWQmJ6PyyPKuYmRJO7AZv7du08SZY=;
+	b=TwF3n95vyuMkjiBZNlvdf7+Aj7buZmmNvQJq0E0dqy4vvBxkrGG3pgLgtkIY8nOMMF0o
+	 vsqEMIka+adluw7MgGecd/AKs120lun+lOjUaD04cEk38YIhZL9TludfPzqS8HKZSA0Kh
+	 EgDdlxihKYVbCRsKgYj1bh0lyayF9QJzZoxEbb/QbMQgRS3Gp9N/zmLyod2cMD7fDMnyg
+	 gicPYSMlo5VU7L/C0W9ZUayk2Xy9zD3qrh81cr6oZMUGVUMXDqAwc8QnHjeT7mBB1QPmL
+	 9MhUctsia6in9UhNQVky/NpapwlrIvxx7w+FNSxIU4NW3fsGndk/wVFJIQVzt08WUqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CxgX9t7x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QmlgcMN8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CAA5606A69D;
-	Sat, 26 Dec 2026 19:50:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FD98606A687;
+	Sat, 26 Dec 2026 19:50:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CxgX9t7x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF5DB1F000DC;
-	Sat, 26 Dec 2026 19:50:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QmlgcMN8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C285F1F000D9;
+	Sat, 26 Dec 2026 19:50:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798314614;
-	bh=eJSxJEpoz0+iB6gvadmQDWQ9tp9HtjjZbaZe+HKiE6Y=;
+	s=k20260515; t=1798314611;
+	bh=0VmsexrQxS0/7MiWQmJ6PyyPKuYmRJO7AZv7du08SZY=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=CxgX9t7xO5W7DbymX75t77H1JDcB3OdBc+wO5jmtEm7CTDI60NvQeM1HV6ZW9nr87
-	 mlh+wfkkTWwJo2rLkg1li+ol9dCv27HQk0PI5nIQG4XIAjF1iI2/Co8cxzFZyK96tQ
-	 MNG+p9yG++fLz+iX3WOo4KfKXF2Imka73MWh69cTzrDQS84coUyVQmhPPUnduz6AE4
-	 hZ0I9y0R19P/jjjeMIvz+46z5cle4MiPhqSvtyU0+S5VoHk1JD7f1s7s3uagaAAUvd
-	 +4AjFWwHdZz1AM7uJPdXWkVwhWizlUCA7ZYweYXaO8fQO7cof/fGP+EB+5oCu7NUyT
-	 A8s90o+DDhk7A==
+	b=QmlgcMN89cup09lLXRTKiTwN3vpGB1zDnfZU0KOhgfnoJBR1AlQnw/J4HYE27/ptU
+	 xAdwHDWdBdPQ9gJQHFm3I+LgMmRTLyqGJZKRelEXOGy0Gn2/fHbsMJlHs6URz8hpdU
+	 rIEbZeb8huFSMujTfY8huQ+rl8AMe9szsxgyHOw10Tq+zqA0vUX3UH3rx1TsBeBC0W
+	 qsC9m2R3skGUFnssJpTaiog4Qcyb8fnWjiMZghnQ83Xr0/NCREI9N1mzJQmsV8TWRF
+	 HoblS6ZlmBQB8Ai4zP2rU2+j6lYNHdb5Hnrqa+wNUqhLgiRP6aPepoUYCuvVtKjhdr
+	 zOr/MB12Lr9pg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6D0D39253DF;
-	Sat, 26 Dec 2026 19:50:14 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6C4C39253DF;
+	Sat, 26 Dec 2026 19:50:11 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,43 +54,42 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net 0/2] ipv6: fix entries missing from ioam6 and seg6
- dumps
+Subject: Re: [PATCH net v2] net: initialize ICMP error queue opt_stats
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179831461328.1012555.13952533006147118199.git-patchwork-notify@kernel.org>
-Date: Sat, 26 Dec 2026 19:50:13 +0000
-References: <20261224103316.1996102-1-luciano@lucianonery.dev>
-In-Reply-To: <20261224103316.1996102-1-luciano@lucianonery.dev>
-To: Luciano Nery <luciano@lucianonery.dev>
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, justin.iurman@gmail.com, andrea.mayer@uniroma2.it,
- willemb@google.com, horms@kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
+ <179831461030.1012555.4363561311375579794.git-patchwork-notify@kernel.org>
+Date: Sat, 26 Dec 2026 19:50:10 +0000
+References: <20261222190014.1231546-2-bestswngs@gmail.com>
+In-Reply-To: <20261222190014.1231546-2-bestswngs@gmail.com>
+To: Weiming Shi <bestswngs@gmail.com>
+Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, kees@kernel.org, gustavoars@kernel.org,
+ netdev@vger.kernel.org, linux-hardening@vger.kernel.org, bpf@vger.kernel.org,
+ linux-kernel@vger.kernel.org, co+beaa1ed2d7aaec16@bugs.sh, idosch@idosch.org,
+ hangbin.liu@linux.dev, xmei5@asu.edu, stable@vger.kernel.org
 
 Hello:
 
-This series was applied to netdev/net.git (main)
+This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Thu, 24 Dec 2026 10:33:14 +0000 you wrote:
-> The generic netlink dumps of IOAM6 namespaces, IOAM6 schemas and SRv6
-> HMAC keys advance their hash table walk before they know whether the
-> entry fits in the skb, so each skb boundary loses one entry. Both patches
-> make the same change: peek at the entry, and advance once it is in the
-> skb.
-> 
-> Both bugs were found with the help of an AI coding assistant, which also
-> helped write the fixes. More exactly, I used an Opus 5.6 orchestrator
-> with Mythos 5.2 subagents.
+On Tue, 22 Dec 2026 11:00:15 -0800 you wrote:
+> ip_icmp_error() and ipv6_icmp_error() clone a received ICMP skb before
+> building its error queue entry.  skb_clone() preserves the complete control
+> buffer, while the IP receive paths initialize only the portion aliased by
+> sock_exterr_skb::header.  The two functions initialize ee, addr_offset, and
+> port, but leave the final byte containing opt_stats and unused untouched.
+> A TCX classifier can leave bpf_skb_data_end::data_end across that byte,
+> forging opt_stats and making __sock_recv_timestamp() pass skb->len bytes
+> from skb->data to put_cmsg().  For a non-linear ICMP skb, this reads beyond
+> its linear head.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,1/2] ipv6: ioam6: fix entries missing from namespace and schema dumps
-    https://git.kernel.org/netdev/net/c/f99a0fdebf80
-  - [net,2/2] ipv6: sr: fix entries missing from HMAC dumps
-    https://git.kernel.org/netdev/net/c/b604b62125f3
+  - [net,v2] net: initialize ICMP error queue opt_stats
+    https://git.kernel.org/netdev/net/c/6f8ce88e8de8
 
 You are awesome, thank you!
 -- 
