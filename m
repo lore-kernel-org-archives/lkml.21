@@ -1,78 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1798285807;
-	b=fX9NUEKAgYsz8o3SzNMeai+iJm4ZRGyzS7P4cczQ6m+VjF+IwH2vzOaT1V1A8jx7eHgC
-	 dSea2hnyGyQMsqhxPMhPDQW/W8MjDqw4MTDLfNwJR66aFM3HEm/shPjFN7PUCh5e3/RZ6
-	 Py4HDfkFgOmKri0rS2W+EsQA8i2jgP81/1FP/dpKsvfeRM6pD56cCWO4PiUdZdROBBp8m
-	 N++DJDJHQXJAvQ/NTN4burnoiBVqr7K8o+FajY8SEY1TeG2zrRJSzc9oSThA4kDCjpw/k
-	 3Qchijui70zLENY51H1AlKmanQP/V/DlIpluhwBaN/1eh3s/2FOODrEk1Fgn45vXeWA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798285807;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XUiIcLVYdQSeXsPSGNeUuRcqnszfFqg5LjD79LLTJ68=;
-	b=23CRCRUH/EJG/gxMYKv9HnqpxqGLAs8LY1WTLWnk3LoyZakwuPYnBby+l9bHRv4HnqdC
-	 W+K2jZD5xdbDdAf7lZ84gbailxb+tEYVPGjY8vNnGKPYyi2k35Q8owefn4OG9kZXEu4R4
-	 /q4DG3fXXqVdHmzklvba3KZsr01HExNxegd32sMckR0HFGq6um5yAQCZnSP0st/6srzD0
-	 02qobFBHhxhNYqcGJPR8T8g3h407uD4VmWAzCiC5seYErTJBXYS3+MI/SpMkfXpRsEE/b
-	 30QNKKnhrXUnXMfv3/gJzPsvRe8lPZJLAU7CTx3vkVXIe3tdrj7waLNl7p8VoBGethQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6gLb3Yg;
-	arc=fail smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.21
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798286144;
+	b=RpU9MNRadz1j9RJq0FIK7JNsOcJbB+jri3Y8i6S3owc86lkZpVCHCWVKB+qouaPIcU8j
+	 07F0v4Q46eN4QPFQl/Oee6DmekrehWqCzmmoTUaOi7SwsuDk/0Dl66g2FYwJrxwv6nKnQ
+	 mJy5umuJZ2hErERmVAJ6BylQV8y6Pe+Y/7lE3Z4k/1+laMNUXLkHJwrfD1MBSaLKzg+F0
+	 Ojlma1Zx+ZzY9Bw1VCw8EAALKoOIYwP5aiCaWCBXvKuHUM7AnbgAzDeW12n1yd4B7HGuX
+	 X24AJrbpmTQ8NifaMvtFW7beYkxl+tC/nziliXi16EgA95fnMNMZwIBt1dh4ZNKQquw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798286144;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=6h+v51foe9u6DSgp1xfXInAk+KJEtr7huWSCBHhjbRk=;
+	b=ebh5ETKoD3gfwuBFvqXAtDtU+14bXCH6Vrw4ptIlwoCMyRT31cdS4i0lsWUthLDVzPlz
+	 aFA1Oqntad5h7JP8XatChj158GfLxL2v1ozkMe53bnkp4CyjcoPTNIr+QrXO5AA6SHY3U
+	 4Eel8CIkHYz2P26/T8vpQpGKjAC5vodfaCU1zc7lY7cFjeK74AXOPKjdO7ZmxZGqY8gkg
+	 ZY5f9DlgEW1SB7ib67dvf4t/6oJUSZwWfX1UXcO+fViOYLLE9UCoTnGigPsvAvBOMdGRU
+	 4mva3F5LOZUlEf5a7xZ0g7qxVKJv1DNZ6fdnjgABTz0u2sVUgFW+ijf0jmyEuGn6SbA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HLKdbSD8;
+	arc=none smtp.remote-ip=95.215.58.21
+Received: from out-21.mta1.migadu.com (out-21.mta1.migadu.com [95.215.58.21])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB3160A2627;
-	Sat, 26 Dec 2026 11:50:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E04E7606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 11:55:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E04E7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6gLb3Yg
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798285807;
-	b=IyTcC3GvWaWNbyGoVJeu6kS4ZysQgu5oVDbsPDMLOAbLj9W2InDyxgQzQcwtNw1CUeAz
-	 6bDFhkT/WpdbvMyK8I1fjRmeY7484XD3flcA9iiQaJ05x94ZkhW4Ct+vnqerhPj7wgDb9
-	 A/RBO+zPqdZDV5v1KIy2pY4hOtTnZmySfqAooc7bgVN2kov5I5xRHPQpseOeGDPPenKIR
-	 /xWzx2Sxf+3JgIpkn3GozZ14FfgUQt5XVbMiGUaOsFO7C3OHppK7AOTWdrAkl7PDBVttU
-	 4/1O+T6Q3F4Z3HJ6V9UO9sG1GLItgi8WC+Mpod07x4aK48sad/n83hHXPKD0Dl/ukqw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798285807;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XUiIcLVYdQSeXsPSGNeUuRcqnszfFqg5LjD79LLTJ68=;
-	b=l+ipkQDVSr32D0W3AzFDT6rV2JriH6naBzoWxYIZ9ydJveRgztq6AQCHMGrLtOex6/Cl
-	 4qFhHGGcSYk6BaJeW7xj3+lIa2NGHVi5WxsKCDfveKDs7ptR6w7OpOVJIxbPZTKBRBOXi
-	 SMVj7nGdv1pA3bEtZhu5O6RY3Pp8bvwCDNq+blcZkPTvqk+DpBlriM5GJUE+rQ8GQbFCj
-	 1gL/abZ34TMqyDTA8UoFkNRai8CckYDhcR4jh7lENQkVWshAlAEpeqmGhI9vykPzeGqIb
-	 nYSg/qFF8FoQ8aVgOvcx5okFadJd1C7tmTFRUUBrzbrzKlgRwdOSLTRJzZw0PK7H15g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3A38C1F00AE9;
-	Sat, 26 Dec 2026 11:50:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798285807;
-	bh=XUiIcLVYdQSeXsPSGNeUuRcqnszfFqg5LjD79LLTJ68=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=n6gLb3YgEh43qUcp7F+61oKYgaIBEJ3A17xqLTx34R1E+V4jOogncLJuwTgCh1m+u
-	 QIHLSEdCo5i/Kh3qXHK2dDvPWu41J+fR2YK8Ex5jxxy9RjgzNonLoERMfmY/fAt3ET
-	 QIFKkJgFDCtksNXt4RZ9mJ6oWiIerYdcsNsCE233pqN+JULBNN3ZtpGbjfw+7ENgv6
-	 1zPWsAnv1dW35N2idpOpJYkwB54a00whv3/t2cNSuY/V8SkUz9J3XPqePRGy7BVVEi
-	 rU+TWhkoa1eM9WLsP2069XjIKQyRj+eBAdVrzOmRNvI5Ue5iJ+jW/knxWcWHShm42m
-	 h/Fst3CCbY3Hg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A800357CA8;
-	Sat, 26 Dec 2026 11:50:05 +0000 (UTC)
-From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Sat, 26 Dec 2026 11:50:07 +0000
-Subject: [PATCH v5 5/5] phy: samsung-usb2: Add Exynos7420 HSIC support
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HLKdbSD8
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=oEdgL55T0JU4r5dDjz4MKkfxEapsMBDKdbfIrlOkYqA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798286140; v=1; x=1798890940;
+ b=HLKdbSD8dwDAbiEUvXTW5zDapfbVOrZTcGv2LXvGdIjCa+6AcH67dtCc40cLiE4knBz6A81C
+ r/pgaTmWAbJju/j04lghlVeZOMTyLw04FgCTrkdQGohq/ypp/McIdAnT0XZEq9w5dma0mFXj+rD
+ gMse2oj0eIB4pEbJPQ/joBhU=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 3a5aa46c54d0000d;
+	Sat, 26 Dec 2026 11:55:40 +0000
+X-Mizu-Trace-ID: 3a5aa46c54d0000d
+X-Migadu-Flow: FLOW_OUT
+From: George Guo <dongtai.guo@linux.dev>
+To: jpoimboe@kernel.org,
+	puranjay@kernel.org
+Cc: peterz@infradead.org,
+	joe.lawrence@redhat.com,
+	song@kernel.org,
+	mbenes@kernel.org,
+	guodongtai@kylinos.cn,
+	live-patching@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 0/6] objtool/klp: Find ftrace call sites on arm64
+Date: Sat, 26 Dec 2026 03:55:17 -0800
+Message-ID: <20261226115523.224712-1-dongtai.guo@linux.dev>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,325 +69,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-phy-samsung-usb2-exynos7420-hsic-v5-5-e116e4d745e1@gmail.com>
-References: <20261226-phy-samsung-usb2-exynos7420-hsic-v5-0-e116e4d745e1@gmail.com>
-In-Reply-To: <20261226-phy-samsung-usb2-exynos7420-hsic-v5-0-e116e4d745e1@gmail.com>
-To: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
- vkoul@kernel.org, peter.griffin@linaro.org, s.nawrocki@samsung.com
-Cc: m.szyprowski@samsung.com, linux-arm-kernel@lists.infradead.org, 
- neil.armstrong@linaro.org, linux-kernel@vger.kernel.org, 
- linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org, 
- alim.akhtar@samsung.com, linux-phy@lists.infradead.org, mani@kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285802; l=12128;
- i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=hp/TFKZ9115JqSwZ/4njNPTaXpTRdmhH+EIS+yQ3utA=;
- b=8hvBdua+ukTh9e8XMewgy7ktsta0oWaUxlUfu5bNvoSsuwOef+9tFr6yt0t2TIpt5aDcT5+oK
- II6RjhdsoBQD93uc4jHgyiK/bErQ4GxUud651KfT09eKh7aEsQnl7uo
-X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
- pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
-X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
- auth_id=1914
-X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
-Reply-To: jiangtianyou189@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+From: George Guo <guodongtai@kylinos.cn>
 
-Use the shared USB2 PHY driver for the internal modem link on
-Exynos7420. Request the 480 MHz HSIC clock before its 48 MHz divider and
-select the two 60 MHz PHY outputs. Check the final rates on each
-power-up before enabling the gates and accessing the PHY.
+klp diff rejects a changed function which has no ftrace call site.  It
+looks for call sites only in __mcount_loc, but arm64 records them in
+__patchable_function_entries (PFE), so every changed function is
+rejected there:
 
-Update only the HSIC isolation bit in the PMU shared with USB3.
-Restore the PHY in power-up order if isolation fails on power-down.
-Allow the same settling time before returning the error.
+  error: objtool: target: no ftrace call site, can't patch
 
-Follow the Exynos7420 sequence in Samsung's GPL universal7420 kernel
-(drivers/usb/phy/phy-samsung-usb2-cal.c:28-67). It releases
-HOSTPHYCTRL0_PHYSWRSTALL before programming HSICPHYCTRL1; vendor
-phy-samsung-usb2-cal.c:35-37, 74-76 only toggle HOST_CTRL0_PHYSWRSTALL
-on HOSTPHYCTRL0 and do not issue the individual PHYSWRST pulse used on
-Exynos5250. Program HOSTOVRCURCTL after releasing PHYSWRSTALL so the
-override is not lost while the host block is in reset. Samsung's
-drivers/usb/phy/phy-samsung-usb2.c:242-252 writes HOSTOVRCURCTL before
-samsung_exynos5_cal_usb2phy_enable() (line 261) with a REVISIT comment
-asking to move it below that call; this driver follows that
-recommendation. Keep the two implementations in separate objects
-selected by Kconfig, allow COMPILE_TEST builds, and list the new file
-in MAINTAINERS.
+Patch 1 fixes the PFE lookup for objects where some functions start with
+BTI C and others don't.  Patch 2 makes klp diff find the call sites in
+the PFE sections.  Patch 3 builds the arm64 test fixtures with ftrace,
+and patches 4-6 add tests.
 
-Link: https://github.com/project289/android_kernel_samsung_universal7420/blob/cfd6a2f80d15ff7b8e71a8a3c85b4d174c4bf378/drivers/usb/phy/phy-samsung-usb2-cal.c#L28-L67
-Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
----
- MAINTAINERS                               |   1 +
- drivers/phy/samsung/Kconfig               |  11 ++
- drivers/phy/samsung/Makefile              |   1 +
- drivers/phy/samsung/phy-exynos7420-usb2.c | 177 ++++++++++++++++++++++++++++++
- drivers/phy/samsung/phy-samsung-usb2.c    |   6 +
- drivers/phy/samsung/phy-samsung-usb2.h    |   1 +
- 6 files changed, 197 insertions(+)
+The series applies on top of Josh's arm64 klp-build v5 [1].
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 38fdab4..7f04664 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -25148,6 +25148,7 @@ F:	Documentation/driver-api/phy/samsung-usb2.rst
- F:	drivers/phy/samsung/phy-exynos4210-usb2.c
- F:	drivers/phy/samsung/phy-exynos4x12-usb2.c
- F:	drivers/phy/samsung/phy-exynos5250-usb2.c
-+F:	drivers/phy/samsung/phy-exynos7420-usb2.c
- F:	drivers/phy/samsung/phy-s5pv210-usb2.c
- F:	drivers/phy/samsung/phy-samsung-usb2.c
- F:	drivers/phy/samsung/phy-samsung-usb2.h
-diff --git a/drivers/phy/samsung/Kconfig b/drivers/phy/samsung/Kconfig
-index b7ab402..9be9807 100644
---- a/drivers/phy/samsung/Kconfig
-+++ b/drivers/phy/samsung/Kconfig
-@@ -67,6 +67,17 @@ config PHY_EXYNOS5250_USB2
- 	depends on PHY_SAMSUNG_USB2
- 	default SOC_EXYNOS5250 || SOC_EXYNOS5420
- 
-+config PHY_EXYNOS7420_USB2
-+	bool "Support for Exynos7420"
-+	depends on PHY_SAMSUNG_USB2
-+	depends on ARCH_EXYNOS || COMPILE_TEST
-+	default ARCH_EXYNOS && ARM64
-+	help
-+	  Enable USB2 HSIC PHY support for Samsung Exynos7420. This option
-+	  requires that the Samsung USB 2.0 PHY driver is enabled and builds
-+	  support for the internal HSIC link into the driver, leaving other
-+	  Exynos SoCs unchanged.
-+
- config PHY_S5PV210_USB2
- 	bool "Support for S5PV210"
- 	depends on PHY_SAMSUNG_USB2
-diff --git a/drivers/phy/samsung/Makefile b/drivers/phy/samsung/Makefile
-index 3426826..0e7ce94 100644
---- a/drivers/phy/samsung/Makefile
-+++ b/drivers/phy/samsung/Makefile
-@@ -14,6 +14,7 @@ phy-exynos-usb2-y			+= phy-samsung-usb2.o
- phy-exynos-usb2-$(CONFIG_PHY_EXYNOS4210_USB2)	+= phy-exynos4210-usb2.o
- phy-exynos-usb2-$(CONFIG_PHY_EXYNOS4X12_USB2)	+= phy-exynos4x12-usb2.o
- phy-exynos-usb2-$(CONFIG_PHY_EXYNOS5250_USB2)	+= phy-exynos5250-usb2.o
-+phy-exynos-usb2-$(CONFIG_PHY_EXYNOS7420_USB2)	+= phy-exynos7420-usb2.o
- phy-exynos-usb2-$(CONFIG_PHY_S5PV210_USB2)	+= phy-s5pv210-usb2.o
- obj-$(CONFIG_PHY_EXYNOS5_USBDRD)	+= phy-exynos5-usbdrd.o
- obj-$(CONFIG_PHY_EXYNOS5250_SATA)	+= phy-exynos5250-sata.o
-diff --git a/drivers/phy/samsung/phy-exynos7420-usb2.c b/drivers/phy/samsung/phy-exynos7420-usb2.c
-new file mode 100644
-index 0000000..da0f306
---- /dev/null
-+++ b/drivers/phy/samsung/phy-exynos7420-usb2.c
-@@ -0,0 +1,177 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Samsung Exynos7420 HSIC PHY
-+ *
-+ * Register definitions based on phy-exynos5250-usb2.c.
-+ * Copyright (C) 2013 Samsung Electronics Co., Ltd.
-+ */
-+
-+#include <linux/array_size.h>
-+#include <linux/bits.h>
-+#include <linux/delay.h>
-+#include <linux/io.h>
-+#include <linux/regmap.h>
-+#include <linux/types.h>
-+
-+#include "phy-samsung-usb2.h"
-+
-+#define EXYNOS_7420_HOSTPHYCTRL0			0x0
-+#define EXYNOS_7420_HOSTPHYCTRL0_PHYSWRSTALL		BIT(31)
-+#define EXYNOS_7420_HSICPHYCTRL1			0x10
-+#define EXYNOS_7420_HSICPHYTUNE1			0x14
-+#define EXYNOS_7420_HSICPHYTUNE1_TXSRTUNE_MASK		GENMASK(7, 4)
-+#define EXYNOS_7420_HSICPHYTUNE1_TXSRTUNE_DEFAULT	(0x3 << 4)
-+#define EXYNOS_7420_HSICPHYTUNE1_TXPRDTUNE_MASK		GENMASK(3, 2)
-+#define EXYNOS_7420_HSICPHYTUNE1_TXPRDTUNE_DEFAULT	(0x2 << 2)
-+#define EXYNOS_7420_HSICPHYTUNE1_TXRPUTUNE_MASK		GENMASK(1, 0)
-+#define EXYNOS_7420_HSICPHYTUNE1_TXRPUTUNE_DEFAULT	0x2
-+#define EXYNOS_7420_HSICPHYCTRL1_REFCLKSEL_MASK		(0x3 << 23)
-+#define EXYNOS_7420_HSICPHYCTRL1_REFCLKSEL_DEFAULT	(0x2 << 23)
-+#define EXYNOS_7420_HSICPHYCTRL1_REFCLKDIV_MASK		(0x7f << 16)
-+#define EXYNOS_7420_HSICPHYCTRL1_REFCLKDIV_12		(0x24 << 16)
-+#define EXYNOS_7420_HSICPHYCTRL1_SIDDQ			BIT(6)
-+#define EXYNOS_7420_HSICPHYCTRL1_FORCESLEEP		BIT(5)
-+#define EXYNOS_7420_HSICPHYCTRL1_FORCESUSPEND		BIT(4)
-+#define EXYNOS_7420_HSICPHYCTRL1_PHYSWRST		BIT(0)
-+#define EXYNOS_7420_HOSTEHCICTRL			0x30
-+#define EXYNOS_7420_HOSTEHCICTRL_ENAINCRXALIGN		BIT(29)
-+#define EXYNOS_7420_HOSTEHCICTRL_ENAINCR4		BIT(28)
-+#define EXYNOS_7420_HOSTEHCICTRL_ENAINCR8		BIT(27)
-+#define EXYNOS_7420_HOSTEHCICTRL_ENAINCR16		BIT(26)
-+#define EXYNOS_7420_HOSTOVRCURCTL			0x58
-+#define EXYNOS_7420_HOSTOVRCURCTL_OVERCUR_SEL		BIT(1)
-+#define EXYNOS_7420_HOSTOVRCURCTL_OVER_CURRENT		BIT(0)
-+#define EXYNOS_7420_USB_ISOL_HSIC_OFFSET	0x704
-+#define EXYNOS_7420_USB_ISOL_HSIC_ENABLE	BIT(1)
-+
-+static void exynos7420_hsic_configure(struct samsung_usb2_phy_driver *drv)
-+{
-+	u32 val;
-+
-+	/*
-+	 * Follow the Exynos7420 CAL sequence from Samsung's universal7420
-+	 * kernel (drivers/usb/phy/phy-samsung-usb2-cal.c:28-67 at
-+	 * cfd6a2f80d15). Release HOSTPHYCTRL0_PHYSWRSTALL before
-+	 * configuring HSICPHYCTRL1. Vendor phy-samsung-usb2-cal.c:35-37,
-+	 * 74-76 only toggle HOST_CTRL0_PHYSWRSTALL on HOSTPHYCTRL0 and
-+	 * do not issue the Exynos5250 PHYSWRST pulse.
-+	 */
-+	val = readl(drv->reg_phy + EXYNOS_7420_HOSTPHYCTRL0);
-+	val &= ~EXYNOS_7420_HOSTPHYCTRL0_PHYSWRSTALL;
-+	writel(val, drv->reg_phy + EXYNOS_7420_HOSTPHYCTRL0);
-+
-+	val = readl(drv->reg_phy + EXYNOS_7420_HSICPHYCTRL1);
-+	val &= ~(EXYNOS_7420_HSICPHYCTRL1_REFCLKSEL_MASK |
-+		 EXYNOS_7420_HSICPHYCTRL1_REFCLKDIV_MASK |
-+		 EXYNOS_7420_HSICPHYCTRL1_SIDDQ |
-+		 EXYNOS_7420_HSICPHYCTRL1_FORCESLEEP |
-+		 EXYNOS_7420_HSICPHYCTRL1_FORCESUSPEND |
-+		 EXYNOS_7420_HSICPHYCTRL1_PHYSWRST);
-+	val |= EXYNOS_7420_HSICPHYCTRL1_REFCLKSEL_DEFAULT |
-+	       EXYNOS_7420_HSICPHYCTRL1_REFCLKDIV_12;
-+	writel(val, drv->reg_phy + EXYNOS_7420_HSICPHYCTRL1);
-+
-+	val = readl(drv->reg_phy + EXYNOS_7420_HOSTEHCICTRL);
-+	val |= EXYNOS_7420_HOSTEHCICTRL_ENAINCRXALIGN |
-+	       EXYNOS_7420_HOSTEHCICTRL_ENAINCR4 |
-+	       EXYNOS_7420_HOSTEHCICTRL_ENAINCR8 |
-+	       EXYNOS_7420_HOSTEHCICTRL_ENAINCR16;
-+	writel(val, drv->reg_phy + EXYNOS_7420_HOSTEHCICTRL);
-+
-+	val = readl(drv->reg_phy + EXYNOS_7420_HSICPHYTUNE1);
-+	val &= ~(EXYNOS_7420_HSICPHYTUNE1_TXSRTUNE_MASK |
-+		 EXYNOS_7420_HSICPHYTUNE1_TXPRDTUNE_MASK |
-+		 EXYNOS_7420_HSICPHYTUNE1_TXRPUTUNE_MASK);
-+	val |= EXYNOS_7420_HSICPHYTUNE1_TXSRTUNE_DEFAULT |
-+	       EXYNOS_7420_HSICPHYTUNE1_TXPRDTUNE_DEFAULT |
-+	       EXYNOS_7420_HSICPHYTUNE1_TXRPUTUNE_DEFAULT;
-+	writel(val, drv->reg_phy + EXYNOS_7420_HSICPHYTUNE1);
-+
-+	/*
-+	 * Program HOSTOVRCURCTL after releasing PHYSWRSTALL so the write
-+	 * is not lost while the host block is held in reset. Samsung's
-+	 * universal7420 driver (drivers/usb/phy/phy-samsung-usb2.c:242-252)
-+	 * writes HOSTOVRCURCTL before samsung_exynos5_cal_usb2phy_enable()
-+	 * with a REVISIT comment asking to move it below that call. The
-+	 * internal HSIC link has no external overcurrent input.
-+	 */
-+	val = readl(drv->reg_phy + EXYNOS_7420_HOSTOVRCURCTL);
-+	val |= EXYNOS_7420_HOSTOVRCURCTL_OVERCUR_SEL |
-+	       EXYNOS_7420_HOSTOVRCURCTL_OVER_CURRENT;
-+	writel(val, drv->reg_phy + EXYNOS_7420_HOSTOVRCURCTL);
-+
-+	fsleep(50);
-+}
-+
-+static int exynos7420_hsic_power_on(struct samsung_usb2_phy_instance *inst)
-+{
-+	struct samsung_usb2_phy_driver *drv = inst->drv;
-+	int ret;
-+
-+	/* Bit 0 in the same register controls the USB3 PHY. */
-+	ret = regmap_set_bits(drv->reg_pmu, EXYNOS_7420_USB_ISOL_HSIC_OFFSET,
-+			      EXYNOS_7420_USB_ISOL_HSIC_ENABLE);
-+	if (ret)
-+		return ret;
-+
-+	fsleep(10);
-+	exynos7420_hsic_configure(drv);
-+
-+	return 0;
-+}
-+
-+static int exynos7420_hsic_power_off(struct samsung_usb2_phy_instance *inst)
-+{
-+	struct samsung_usb2_phy_driver *drv = inst->drv;
-+	void __iomem *host = drv->reg_phy + EXYNOS_7420_HOSTPHYCTRL0;
-+	void __iomem *hsic = drv->reg_phy + EXYNOS_7420_HSICPHYCTRL1;
-+	u32 host_ctrl = readl(host);
-+	u32 hsic_ctrl = readl(hsic);
-+	int ret;
-+
-+	writel(host_ctrl | EXYNOS_7420_HOSTPHYCTRL0_PHYSWRSTALL, host);
-+	writel(hsic_ctrl | EXYNOS_7420_HSICPHYCTRL1_SIDDQ |
-+	       EXYNOS_7420_HSICPHYCTRL1_FORCESLEEP |
-+	       EXYNOS_7420_HSICPHYCTRL1_FORCESUSPEND, hsic);
-+
-+	ret = regmap_clear_bits(drv->reg_pmu, EXYNOS_7420_USB_ISOL_HSIC_OFFSET,
-+				EXYNOS_7420_USB_ISOL_HSIC_ENABLE);
-+	if (ret)
-+		/*
-+		 * The PHY core retains the power reference on error, and
-+		 * PHYSWRSTALL may have reset the host/tune/overcurrent
-+		 * registers. Re-apply the full power-up sequence.
-+		 */
-+		exynos7420_hsic_configure(drv);
-+
-+	return ret;
-+}
-+
-+/* Set the HSIC PLL rate before programming its 48 MHz divider. */
-+static const struct samsung_usb2_phy_clk exynos7420_hsic_clks[] = {
-+	{ "ahb" },
-+	{ "ahb2axi" },
-+	{ "axius" },
-+	{ "hsic", 480 * MHZ },
-+	{ "usbhost", 48 * MHZ },
-+	{ "free", 60 * MHZ },
-+	{ "hsic_phy", 60 * MHZ },
-+};
-+
-+static const struct samsung_usb2_common_phy exynos7420_phys[] = {
-+	{
-+		.label		= "hsic",
-+		.id		= 0,
-+		.power_on	= exynos7420_hsic_power_on,
-+		.power_off	= exynos7420_hsic_power_off,
-+	},
-+};
-+
-+const struct samsung_usb2_phy_config exynos7420_usb2_phy_config = {
-+	.no_vbus		= true,
-+	.extra_clks		= exynos7420_hsic_clks,
-+	.num_extra_clks		= ARRAY_SIZE(exynos7420_hsic_clks),
-+	.ref_rate		= 12 * MHZ,
-+	.num_phys		= ARRAY_SIZE(exynos7420_phys),
-+	.phys			= exynos7420_phys,
-+};
-diff --git a/drivers/phy/samsung/phy-samsung-usb2.c b/drivers/phy/samsung/phy-samsung-usb2.c
-index 2a24a53..93dd6ce 100644
---- a/drivers/phy/samsung/phy-samsung-usb2.c
-+++ b/drivers/phy/samsung/phy-samsung-usb2.c
-@@ -295,6 +295,12 @@ static const struct of_device_id samsung_usb2_phy_of_match[] = {
- 		.data = &exynos5420_usb2_phy_config,
- 	},
- #endif
-+#ifdef CONFIG_PHY_EXYNOS7420_USB2
-+	{
-+		.compatible = "samsung,exynos7420-usb2-phy",
-+		.data = &exynos7420_usb2_phy_config,
-+	},
-+#endif
- #ifdef CONFIG_PHY_S5PV210_USB2
- 	{
- 		.compatible = "samsung,s5pv210-usb2-phy",
-diff --git a/drivers/phy/samsung/phy-samsung-usb2.h b/drivers/phy/samsung/phy-samsung-usb2.h
-index 22086b9..61750ad 100644
---- a/drivers/phy/samsung/phy-samsung-usb2.h
-+++ b/drivers/phy/samsung/phy-samsung-usb2.h
-@@ -81,5 +81,6 @@ extern const struct samsung_usb2_phy_config exynos4210_usb2_phy_config;
- extern const struct samsung_usb2_phy_config exynos4x12_usb2_phy_config;
- extern const struct samsung_usb2_phy_config exynos5250_usb2_phy_config;
- extern const struct samsung_usb2_phy_config exynos5420_usb2_phy_config;
-+extern const struct samsung_usb2_phy_config exynos7420_usb2_phy_config;
- extern const struct samsung_usb2_phy_config s5pv210_usb2_phy_config;
- #endif
+Josh, patch 1 fixes "objtool/klp: Add arm64 support for prefix/PFE
+detection" from that series, so its Fixes: hash will change when you
+repost.  Feel free to fold patch 1 into yours.  Patch 2 fixes a commit
+which is already in tip objtool/core.
 
+Tested with the objtool klp self-tests:
+
+                                        before              after
+  arm64, GCC 15.2                       10 pass, 33 fail    46 pass, 0 fail
+  arm64, GCC 15.2, CALL_OPS layout      -                   46 pass, 0 fail
+  arm64, Clang 22                       10 pass, 34 fail    47 pass, 0 fail
+  arm64, Clang 22, CALL_OPS layout      -                   46 pass, 0 fail
+  x86, GCC 15.2                         48 pass, 0 fail     48 pass, 0 fail
+  x86, Clang 22                         51 pass, 0 fail     51 pass, 0 fail
+
+The CALL_OPS rows use KLP_TEST_PFE=4,2, which patch 3 adds.  The Clang
+rows use LD=ld.lld-22.  The remaining tests are skipped, as they need
+another compiler or a construct which the compiler didn't generate.
+
+Two notes for running them with a distro GCC, neither related to this
+series:
+
+  - Ubuntu's arm64 GCC needs -fno-pie in CC, like the kernel build.
+    Otherwise the jump label and static call fixtures don't build.
+
+  - test-local-to-global-flip fails when every fixture is built with BTI
+    or, on x86, with CET, which Ubuntu's GCC enables by default.  Making
+    the function global adds a BTI C or ENDBR64, so it really changes.
+    The x86 results above use -fcf-protection=none.
+
+Changes since v2:
+  - Patch 2: allow either object to contain only orphan PFE entries,
+    i.e. entries without a function symbol, such as those left by
+    overridden weak definitions (Sashiko).  Drop the "can't find
+    __patchable_function_entries offset" error, as klp diff can't
+    reliably distinguish orphan entries from an unknown PFE layout.  The
+    arm64 kernel currently uses only the layouts handled by this series.
+  - Patch 2: skip __patchable_function_entries on x86, where it comes
+    from CALL_PADDING (Sashiko).
+  - Patch 2: skip R_NONE relocations when reading the PFE offset and
+    looking for call sites.  Sashiko reported this on Josh's series.
+  - Patch 3: select the PFE layout with KLP_TEST_PFE instead of looking
+    at $CC, so that the ThinLTO tests get the same flags when THIN_CC is
+    set (Sashiko).
+  - Patch 4: check the addend sign in the output (Sashiko).
+  - New patch 6: add a test for objects containing only orphan PFE
+    entries.
+  - Patches 2-5: reword the commit messages, and say how the tests were
+    verified.
+
+Changes since v1:
+  - New patch 1: handle PFE offsets of 0 and +4 in the same object, for
+    both the call site lookup and the cloned PFE entries (Sashiko).
+  - Read the PFE offset separately from the original and patched objects,
+    as the patch may make the last traceable function notrace (Sashiko).
+  - Read the PFE offsets only after finding a changed or added function,
+    so that klp diff doesn't fail on an unchanged object.  Sashiko
+    reported this on Josh's series.
+  - New patch 3: set the arm64 ftrace flags in lib.sh, as offered in v1.
+  - New patches 4 and 5: add tests for the first two items.
+
+[1] https://lore.kernel.org/all/cover.1797232818.git.jpoimboe@kernel.org/
+
+v2: https://lore.kernel.org/all/20261220155739.400833-1-dongtai.guo@linux.dev/
+v1: https://lore.kernel.org/all/20261215025438.40243-1-dongtai.guo@linux.dev/
+
+George Guo (6):
+  objtool/klp: Handle mixed arm64 BTI offsets in PFE relocations
+  objtool/klp: Find ftrace call sites in __patchable_function_entries
+  objtool/klp: Build arm64 test fixtures with ftrace
+  objtool/klp: Add test for mixed arm64 BTI offsets
+  objtool/klp: Add test for a function made notrace on arm64
+  objtool/klp: Add test for arm64 objects with only orphan PFE entries
+
+ .../objtool/Documentation/klp-test-design.txt |   1 +
+ tools/objtool/klp-diff.c                      | 100 ++++++++++++------
+ .../tests/arm64/fixtures/pfe_mixed_bti.c      |  26 +++++
+ .../tests/arm64/fixtures/pfe_notrace.c        |  17 +++
+ .../objtool/tests/arm64/fixtures/pfe_orphan.c |  56 ++++++++++
+ tools/objtool/tests/arm64/pfe.sh              |  14 +++
+ .../objtool/tests/arm64/test-pfe-mixed-bti.sh |  37 +++++++
+ tools/objtool/tests/arm64/test-pfe-notrace.sh |  29 +++++
+ tools/objtool/tests/arm64/test-pfe-orphan.sh  |  82 ++++++++++++++
+ tools/objtool/tests/lib.sh                    |   5 +
+ 10 files changed, 336 insertions(+), 31 deletions(-)
+ create mode 100644 tools/objtool/tests/arm64/fixtures/pfe_mixed_bti.c
+ create mode 100644 tools/objtool/tests/arm64/fixtures/pfe_notrace.c
+ create mode 100644 tools/objtool/tests/arm64/fixtures/pfe_orphan.c
+ create mode 100644 tools/objtool/tests/arm64/pfe.sh
+ create mode 100755 tools/objtool/tests/arm64/test-pfe-mixed-bti.sh
+ create mode 100755 tools/objtool/tests/arm64/test-pfe-notrace.sh
+ create mode 100755 tools/objtool/tests/arm64/test-pfe-orphan.sh
+
+
+base-commit: be0790732a9e9c69f465b0543b91cc69c5ad02f5
 -- 
-2.98.0
-
+2.53.0
 
