@@ -1,94 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.95.204
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798288782;
-	b=mdz7YTzAzCCIiQmOilEtsZHXhIqTAk683kntMgzwGJrHCGx5PjuvAU6J1M3iTGiTnR7A
-	 hGgCXBFjHzQ1dLh0s4QwBVUB2f9iyKZ1x8DHQP9P/W/NtOTLG1ztev5NHILoqI3GCxg+3
-	 z2zdDuaKGOXFD8WkkvGGEMksrxbamlAkR3xEi9kp2NTOopenKeRuZoFZOgHT3qO1QWIkV
-	 QYz0FtVqqkgzxlvrGs13WmVPzybA9QRCu3psDnJyZyR7yd+W6r/aWB61rlg4n1P+065E7
-	 Pe1ZrR0f7MfDJ5x/Jxd4GtytVpXhjmJ9q7AVvh9bkzPmOl5lNogflQcNkegjOLd6AVw==
+	t=1798288923;
+	b=SX02dOfDKhcZvMwfxvdY9H2rHxIDanIsJjnOthie8j5/GK73zT7NeX53V+27s7xFV3Bf
+	 b4JBmVp2Ih8q0VxvIfmelS16qP8XIxtKusBOnW2t2jlwArvcTy+vv5RYuIKRKJp88YEIa
+	 e2/6SrsyMmaUaM/DuKvQGEFsyG9THz6KFlNme3d1SwBqa75UhWl1NBhX0oqjqUwisJnPD
+	 nqVrxnJarNF2kc7Ftxryl0hvVA4QtJzcuJi73+vZsQt4ID66u+/zal2cojRQ9V2b0n+4/
+	 RxLYLlQVHjHyBAuZlfWaCuOJWBbZ1tklF01yamOpiiNeXpIANdIOPOJCX0J0K+fWZlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798288782;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=M4H6Ti74v35upL5TH12F/7yV08nKGiUDdgzZcfha8XI=;
-	b=2PMcS+4/mtUVUvjAe5EbyUbO/aDTwgKEEHfzbOtXXquE9c+2cLJzG0fIg6xr5fPx5XTU
-	 wNCvNC5vMdObg8HmXrrUue2U/2HL2RZnUzd3RrjAe1A23vhDI7UPQmMxOuKN7XnHhIiRW
-	 S0NVx1/KoK5VOSRDdyDAGElx06y5PfpxfmWVRfd4S+VE/KNDrC248GtExiRqz281tw015
-	 Po30s6YnBzIwMccIWGixyYaGXJPvvAii9SxoKBpXEz5DjXTAfYszSA3sXdC/xGmVPS6lm
-	 OFC4kF+6NXHDAM0WPCvDSrIXwl0rvW8z5rltdjMxAtnTli+pEJ8IzQmf+YD/iYQNxhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798288923;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=/jkIKbgx2qpZtMw4Y3DiKc0azwz+M3XUHyUrpdu1ZAs=;
+	b=vCJ7RDsEIKj0/O5bt7gzFwTh932vFElju09dbY7ItGw4u57zhI+FTXPMFhQh3UHXCP6V
+	 yqrfL/CP6h44DaXReUwx9qKFuLkvbwQpWzMLfaXSqhi+xMe0OmpJjZRQMHPoItMo2NvdW
+	 nhnmgnamxygdSWULcSLvuC2Cwf9ThBG+DBYQrYHaLYxC48A/J6qbGOMtcBeWFnlJzJKHe
+	 utkTYbVaGNhUwvnjkGneJYaLd2Pg+JvOF/V9yER3eLE01kPKg9+TF5kdNY6rZpM4ufjiu
+	 T8om1qZnF8FYfA2Hs4t2Gr/5A21UKzKcBKlrll1puNyOTpYP2jQHZ1nBMAgK0GGtUyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X6hPxyaY;
-	arc=none smtp.remote-ip=209.85.215.177
-Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=wunner.de;
+	spf=pass smtp.mailfrom=wunner.de;
+	arc=none smtp.remote-ip=83.223.95.204
+Received: from mailout1.hostsharing.net (mailout1.hostsharing.net [83.223.95.204])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9C68606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 12:39:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9C68606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X6hPxyaY
-Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-cd60c5da24cso2506595a12.0
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 04:39:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798288781; x=1798893581; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=M4H6Ti74v35upL5TH12F/7yV08nKGiUDdgzZcfha8XI=;
-        b=X6hPxyaYUciqrjNc7zHuEtDe12jYe/XY0xN5AP83mrxPWngzgq/aiHJEtUkRENqA8C
-         l6gWYZRjhCpK9DyD0QR5SM4Cfgd04rDu4ttsA48MBm+maoPNRxLj/6pQp+KoU9n8GxDZ
-         Bh60pdQCUShLjF7GeX00etdwM0D9Htd9aX8qvYazSedttK0L4FEll7OobK9M07Xjj8Sz
-         CT4UZH61h0yrO1+Jt1wqzjQFaHXmCLHNXAVRqupn41w//7/q5NdjW2YqNB7W5oycHHVI
-         Thf3UuRtA6RBXVARi74g97MaUIjnYv/wIjNVC8fbhi46muKQJDuuGfOMwWfKNuHuXMkG
-         hqmA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798288781; x=1798893581;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=M4H6Ti74v35upL5TH12F/7yV08nKGiUDdgzZcfha8XI=;
-        b=j8MD8YPgq07gyBCLHHqbyl2zw/IuZM+i5zK6CZVtIYWyzr/L7OGyE1+f19m4HLXAig
-         AC924Y4RKylCwUAvf2zmzFKcYAv9wewE1psLNvJgIZN6wxMoW2BVjHEM5bI8k4pvzReI
-         cBtr9kCc3+Rspvo5k2LAcNPPjkMmq2IA3YrZzx6EvPxM6zqpvgU9tu9bqHChfR6wtKq1
-         t8SLBamakpZ9xSAgzVNTh/D/nQFVV3fBfbWnmNt5fqW9hZfbEF8PxJxHs8cM3c0p0dAO
-         6bAePeLeG9Avid8GsjKngRIrIUmnNsrGOVlAUEbc3cA/4D0fAgLcDLQMGD0nY1caIqEO
-         N8dA==
-X-Forwarded-Encrypted: i=1; AL+hErFpQwlU4KOY3iWyz/rstJbwfFUgjY4Mq19SCpxdUttJWuev/Je4qvIwZA0et4dalSLiJO2SGMbAhjOGPjg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEs40iLSnkMHWq3CKN59jCIXSFxOBrEPR1miE+1EPCpYOK78vHt
-	WAZUChlY0Ygp4pJtNGM3t9Z3R+NRKKzGdPagZ+g0pERL/GwUUtrpUS+Q
-X-Gm-Gg: AZFdTZeCCoguPAmNxaIfjcjJhw+5XQmdflpoDcZOhGRXSsssobTmpEm5HDP+Of+ByL0
-	XoWChYaStK+m3VjNOHdA07w8XXejy0xE99OvgQaC8eNEf4nxCY9nuIM8VXatOE/+csehS+wO/z8
-	GdPAmnNi79Gw35JaYRA730T78+LESD5qxwzpw5caDo9Serdvulf63vIUu30yzUca1FAhty8yMj+
-	OlCSUE4EFvpkquh/bMSiXGVXN7g4jfDfxun7Avi4QOGV531D+kH5fWd96WCuCin9Jz/jbiBv1w2
-	+cckw2GocSF42Uegl5S3MkGLjhmMPo0ns7n850vMT4sDfQEdrP763S+Sj3zo9/pv2feNnC7DHSS
-	VtLV0NUAoefNvcR5VmYw5xNVj0/uXCYbE0TxFrWQjzr3ZLPUqfPxL+e3X8Zva+5EGeZhrpyRC60
-	HkGzfAR9YOWDvBztHDXgmCcaDEiB4aa2290p+9p0Yx9o+n6wDtIaEAjHDepItOHYdS0PmcQ+Uj0
-	u8geuLpSMDccnjNXe1GDp08OcRvYjJxuBAfiFO3sasUjaZD/UEIkXNNe6m44oaBZmZZtathNN0U
-	pQeuE5B+y3Zd8jOyw7smupWYaj5QBd13ZAolQH/CxvBWR3lyiyq7WUsFWhTzSwsuO69uyD3k02u
-	UWjpm5a8tQg==
-X-Received: by 2002:a05:6a20:c915:b0:42e:2ca5:8bbb with SMTP id adf61e73a8af0-430ddb14986mr12578695637.51.1798288780958;
-        Sat, 26 Dec 2026 04:39:40 -0800 (PST)
-Received: from google.com (61-230-41-105.dynamic-ip.hinet.net. [61.230.41.105])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d34fc6csm16935042a12.23.2026.12.26.04.39.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 04:39:40 -0800 (PST)
-Date: Sat, 26 Dec 2026 20:39:36 +0800
-From: Kuan-Wei Chiu <visitorckw@gmail.com>
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Bishnu Neupane <bishnuneup4ne@gmail.com>, akpm@linux-foundation.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] lib/math: handle x < 2 in slow_is_prime_number()
-Message-ID: <ay-1iDYbM44SpT19@google.com>
-References: <20261225135352.78621-1-bishnuneup4ne@gmail.com>
- <20261225205848.4282d3ba@pumpkin>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59EE2606A31A;
+	Sat, 26 Dec 2026 12:42:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59EE2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
+Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
+	by mailout1.hostsharing.net (Postfix) with ESMTPS id D4805365;
+	Sat, 26 Dec 2026 13:41:52 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id BBF2F6033ECA; Sat, 26 Dec 2026 13:41:52 +0100 (CET)
+Date: Sat, 26 Dec 2026 13:41:52 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: "Mario Limonciello (AMD)" <superm1@kernel.org>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, westeri@kernel.org,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, linux-pci@vger.kernel.org,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Freeman Z <SHD-ISAC@outlook.com>, Aico <igotmysoul@gmail.com>,
+	Marco Sousa <marcomsousa@gmail.com>,
+	Joe Curzone <jcurzone@gmail.com>
+Subject: Re: [PATCH 0/2] PCI: Disable PME IRQ in D3 on AMD USB4 tunneled Root
+ Ports
+Message-ID: <ay-2EMZER3XrMPGh@wunner.de>
+References: <20261223-amd-usb4-rp-no-msi-v1-0-edf94f443358@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,55 +65,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261225205848.4282d3ba@pumpkin>
+In-Reply-To: <20261223-amd-usb4-rp-no-msi-v1-0-edf94f443358@kernel.org>
 
-Hi David,
+On Wed, Dec 23, 2026 at 07:53:02AM -0600, Mario Limonciello (AMD) wrote:
+> On some AMD platforms, a runtime-suspended Root Port used for USB4 PCIe
+> tunneling cannot deliver its own PME as an MSI: the platform returns
+> Unsupported Request for the MSI write while the Root Port is in D3hot.  The
+> UR triggers DPC, which disables the tunneled link, so a device hot-plugged
+> in this state never enumerates.
 
-On Fri, Dec 25, 2026 at 08:58:48PM +0000, David Laight wrote:
-> On Fri, 25 Dec 2026 19:38:52 +0545
-> Bishnu Neupane <bishnuneup4ne@gmail.com> wrote:
-> 
-> > slow_is_prime_number(1) currently returns true: int_sqrt(1) is 1, the
-> > trial-division loop does not run, and the final check sees y == 1.
-> > 
-> > Return false for inputs smaller than 2 before computing the square root,
-> > matching the definition of a prime number as an integer greater than 1.
-> > 
-> > The public is_prime_number() and next_prime_number() API serves small
-> > values from the cached bitmap and only enters the slow paths for
-> > x >= p->sz or x >= p->last, so this is not reachable through those
-> > interfaces.  It is a correctness cleanup of the helper; extend the KUnit
-> > test loop to cover inputs below 2.
-> 
-> How about (untested):
-> static bool nothing_like_as_slow_prime_number(unsigned long x)
-> {
-> 	unsigned long y;
-> 
-> 	if (x <= 3)
-> 		return x >= 2;
-> 	if (!(x % 2) || !(x % 3))
-> 		return false;
-> 	for (y = 5; x / y >= y; y += 4) {
-> 		if (!(x % y))
-> 			return x != y;
-> 		y += 2;
-> 		if (!(x % y))
-> 			return x != y;
-> 	}
-> 	return false;
-> }
-> 
-> You can ignore multiples of 5 the same way, I think the sequence is
-> 2 4 2 4 2 4 6 2 6 4 2 4 2 4 6 2 6 ...
-> but the gain diminishes a lot with each prime you ignore.
-> Starting with the low numbers has to be better, you only need to check
-> the primes and they are much denser near the bottom.
-> 
-If the prime number API were used in any real use cases or hot paths,
-I think this would definitely be worth considering. However, AFAICS it
-is currently only used by drm selftests and its own kunit test, so I
-wonder if we really need to optimize its performance.
+Huh?  Why does the UR trigger DPC?
 
-Regards,
-Kuan-Wei
+Unsupported Request Error Severity defaults to 0 (Non-Fatal) per PCIe r7.1
+sec 7.8.4.4.  The DPC port service driver configures DPC to trigger only
+on Fatal Errors, see dpc_enable():
+
+	pci_read_config_word(pdev, dpc + PCI_EXP_DPC_CTL, &ctl);
+	ctl &= ~PCI_EXP_DPC_CTL_EN_MASK;
+	ctl |= PCI_EXP_DPC_CTL_EN_FATAL | PCI_EXP_DPC_CTL_INT_EN;   <---
+	pci_write_config_word(pdev, dpc + PCI_EXP_DPC_CTL, ctl);
+
+So the narrative above doesn't look right, DPC should not trigger
+in this situation.
+
+Thanks,
+
+Lukas
