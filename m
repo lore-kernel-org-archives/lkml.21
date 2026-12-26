@@ -1,75 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798290156;
-	b=WXuwBlF2NkeYG40dJ6PCl39fTaFuwoPy8uIHqXQlEWvTtef0m6vPA3+BEsTcXbPspku9
-	 DSPAKAC4bI7vBhjPxYt8dTGTDz3DqP4DCt/UFOl8wFH9QiQ/HPJGf5TLnCNdK3oruYZ9w
-	 +cH8rNcgJP9x1FN5VnoN9VCtstFLcLvorH0ZU8qDgQEuVxv+ZeKxaukf0fKmhjVcux60X
-	 cZCn8kS5IwJ6rPICIMrZvg0C7NWR27XSZ6gw33tUCtWrPFP5QUE2+/G15bvH6GrAnh+Qo
-	 FH7pCtfN8ijTo5+4mxbI7Tkn19+i55qYi2QsrVgHsiE7oSndw4opC+ar5QsTekll3ww==
+	t=1798290322;
+	b=pVcLQWhb77qI6aZdPni8oH5SGEPexIZj3pifg/xu4n+B4MFzaypuH2sV3pTcHolcU9UT
+	 +1pPXIjRLVehjnWCAB8yHTi7ABMO3/+ec/WagSd0SRN8ZtHDIuzov4cGYzQga9iGA1v7k
+	 e1fVLeHoOOVUQiCmYYOCpHouOCdVLe1wbkUp3rk7sw7bR/EWsT14xHRvKLV3rvUQRcWKW
+	 19515m0LHQIDazZj4tlouyGkhG0bqml+B8kGFx6+FkjF2wZNJN/G3KK+ZxDCP/HKrXl1H
+	 HrBGemVM4jBmoRPxR/AiyGTV2CKZpprAeeMvXuOOkgvOQ2gSKxpxT0hcfhzay4Gr7fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798290156;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
-	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=x1cFqVXXKY8rArwZ2N5xaky0iISt2eLNiTHi64bBy4k=;
-	b=dF8yiZrvvZRmwG6BCW3E3JOPAeDEFIs72FD9P1rKC6/pPX86mmVyOJOHryoJZDZG4WTO
-	 wUM1U9i/3RKvPnnh4A9URf6xO2pcVg58L6JpCC1TZSwb7Iz3+smRsC/mbNiTfgBw0NedS
-	 AsF/pU12rY/Wyfi9XHk/wcwRZIkowM8WGca9diHuCFpQbw9ICCLlFGchj8gQPvV7JeRNY
-	 BeGegT/HQ7yONb+z151YA570s3B764uB2IZ8nlVjw6vVLBG0y6HIML6MwFxsg4Wr/z13n
-	 AJyTQRTuSZGoUZpvx6Ca4As1FvuYbcLyhC1rSfcldnbEA7fKVLkXVQlKCrX9ABdbA0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798290322;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=WEFMLB/8xBby6ktzIjRtqekNGpkhgfCEV33tUHv1yKc=;
+	b=tGO2zOugDN4riapHkiPufhWL0aH0Tv2HG8o4UsRyN466TQtmxlkQXwvLH4nkU7LNMYoZ
+	 UwUjyGPLp26/rbfgKOBJxU8QtChyEZb66bMBP0/jCViPbjhIp5jonmflh1A34H39sNNPj
+	 AwlMr8f6jEklPdqqgaw4iBQNY9gZ4Fv2Pyt3aMaYj24aD4c85u/4lLk0w8XR6UNDzofh8
+	 PzE1DkKmwqfBDUCAAhbq78eJBNG0EnkUYQSHPJFZ7l3wCL/Md0JankmmDBjCUNmBqhRnP
+	 GgfS5AcyUZMxGXg+P2blFQstRxamUX9b7RZbMh/DnYHNrkjweCBGUEYPvD3P7MfY+FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=Cc2RYYek;
-	arc=none smtp.remote-ip=212.227.17.11
-Received: from mout.web.de (mout.web.de [212.227.17.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b1fEejNf;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEF3C606A31F
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 13:02:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEF3C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DED7A606A31F
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 13:05:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DED7A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=Cc2RYYek
-DKIM2-Signature:  i=1; m=1; t=1798290153;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=web.de;
- s=s29768273:rsa-sha256:bkTVzd68x8oWqenc2Omh/G35Gvuc
-   jvwwYkHSFzH5YcRE1QIEPbFQ9DyS+L21V2HVjSVMt4s0mFKIGNNn2ff8vaKr5+5YaVPQaI2jS/h
-   d/AxIquRtHByZnUuATpGv0h8n7zBfkcwxD+oPVf83kY0QMWL8plx0So34IQTrbTwoLg5IrowFKG
-   PH00GTFGRM0ihTcGiBCvuUURqE+DVLilTKEV9i6JPBB8QYTG1gUIAc65unPXHcOCREBz7rf+cMf
-   vWFhNEuN4o1bOw/Jj/4CXbQ3iN/X7zzVGrysTQsJ/FvdzrVcy0xkRIOvC7x8MrQmj1gMc67Aat7
-   oMbqoZJNvTvlWQ==;
-Message-Instance:  m=1;
- h=sha256:
-   SpVYBrBqCNq8y/GHE59L4jeuFIpQjHEHiEWHHgUZ2zc=:
-   K1GOim9Tfeqmhhhs72HUfE0xkM8ukg2jGYzdC0gzj0g=,
-  sha512:
-   TNxGWx6FIgl+fbat52rOFVhW5KBzW5PYMIE+6CGuwoBBe/KiY+ehn/Sp5fhh1ydOnA6mpjaGnPFz779Nip9gqw==:
-   PWCiz64MZGgxXtgHt4jnCOKaLcr4FxO8Mj2eLxegk2GT0gPP6UU1D288wIYOku1MTx3sa2sBzcwEhbBkRR7VXw==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1798290142; x=1798894942; i=markus.elfring@web.de;
-	bh=x1cFqVXXKY8rArwZ2N5xaky0iISt2eLNiTHi64bBy4k=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
-	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 cc:content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=Cc2RYYekMabh1m2a6lEe3ldAxPXYYovZ3jIhHErV53cj/ac/72BuKAtguQ6dUqje
-	 YmMfP1UwoIo+BamM/xfY3hEXym1hflOfSpCX1Q/i7y8o4BQ49dgHYe/dyrPkKokYa
-	 FMuXELr7+xp6XRHQ6Vv05dr+VXHnUIAltaF/JIS6kotBsSbdbM/lkhN3ZRO6A6ZT5
-	 LmbgF2TU9ilzcwy41/Qz7f6iXdwzDeJ5nE6WaD20fqKdUFm2ZXBVMkon3fMG4Io0x
-	 e3jP2OsNQ/krV3x8lnARdBeGylocaTmY8DRc75W9OIyVsvcntMmeew0oCSasCZM/g
-	 kEgj17Yp3CmgCnH5aA==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb106
- [213.165.67.124]) with ESMTPSA (Nemesis) id 1MZjET-1xsjfd0EcB-00Vs0j; Sat, 26
- Dec 2026 14:02:22 +0100
-Message-ID: <26403a13-f46d-49e7-90ac-1718636444b7@web.de>
-Date: Sat, 26 Dec 2026 14:02:19 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b1fEejNf
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-33bb5afa736so393712eec.1
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 05:05:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798290321; x=1798895121; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=WEFMLB/8xBby6ktzIjRtqekNGpkhgfCEV33tUHv1yKc=;
+        b=b1fEejNfmL0h3DlOUcrvCdgLpDF/s3q8RgGvEvOJ3Y6JxZUel0gS7UMHoFFFv6shZw
+         UMBle6h9aWV1SAYE9gSVxi4FWruv9H3FlQHvWbSPL5i5oofC1KRYRFjFSMGKrKHbj9Sr
+         5sly228uKohpI59QJwWBJ3j34fazshxfj4eFWI3hdhnfpVPxOJmMXh6NZvU7ppZwB3HW
+         iswQscnSSWMj+quSkOI4RzJRRHY2nQvYRv768Tr2bBws0xsuILySYvi4V/DBC91+1aMz
+         O+UL5s20GpH21iw/FHQO+V6KuPFq2a2RqJOftIzYaBY7NniypR0vZT47NNfE/VbUBoTy
+         ahBA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798290321; x=1798895121;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=WEFMLB/8xBby6ktzIjRtqekNGpkhgfCEV33tUHv1yKc=;
+        b=0/c3k2x/XzrL3j7NirQiHpXtsym3P9ngEC7B66M8sOgOZ71y0+BvSago31I/+9PDt/
+         alXi05MNZvbiF2hBNuc30NPUKtrzD3b246Y4/zQcf12WELWJc5aehtaSRe5fU3LToXl+
+         5s+4lxZfJblO+1PC/zxetPtQa0zn9wGiV5q8TCt8alauh8/Z0OcphCM9BPcAgyhBLQSw
+         iIi2+SWXwbFMtN3lyi9ZLO+z7Z6HoPgRr0Z9KTzrP/Dl9vrmh1u5XmnLtUsWvw9u8Ooz
+         VuK2J2LBpJbyTDGEiMOx+setPwpuMdR8cFi6s1JtjhopPGfW5TB65OHsEH4zicWhCInI
+         zYQw==
+X-Gm-Message-State: AB4q+uGUA3/UzpM0HLg9vDUFo2RmVVrAoT3BfIgt7743eJaK+HyWNxpX
+	TsfRJvsTFKo7mBnQhfV6C8qI9HeUXNtPjRqzt6wHZmMN8kQSUC+ZJoHV
+X-Gm-Gg: AZFdTZcngjx0e9ZyxJRUKnbCvS/gCgItiV+SZSCyq0WOg59uMaCpwnI275wpxT2FzSq
+	2zb/3QVywRkirrH3KuKAg9jqEvajXN0RBKz9swC/s+k9oldEbumE0pyoy3Rol5hbbQekisjAbbN
+	+PCOT1X12Co/+rfsuGpQt7Lx6spQRISUgXYnm0l6Ys02/YHeY/y+jIq8edeBAFtqVzcbI4lIDpA
+	42qhLB8+TJ5onIC0FD0A6J/pR4IonYwrPc++UurRKf5s8TYnl9dShIn1AdBoA7ibJ1bXuxVpalf
+	oop6pfY9LWg5sqpcQKrHdMaJOlSxiIm37wP6Fn0FATaNtjnTl/3zdCET9rvqXxErXOQKKZwjzhf
+	uIOGyYpCZ0huwLfwcYdQTavqghEeZq0TZQ6UeAmmnzywA072vtFXMWaPlGUdUMlNdRlJ+W6+cSX
+	V1V5T7UOOZUcIXDQNe2RUsL9pICdLuJGci5dD2UNV0d6/+JoSak48nJ5UFTcLXwkKDnLsr+3LZn
+	wQtd7fsjXzBU42ceVx2m/E4qRdRquHf20dOiO7RlxgRWwgy0Uejk8dMhOj+VCD5/IARTKopSk8l
+	8HTxPnaz54N0uDCcC3AM2tf/uD/BIX5AsSgulk1oxef+jReUc7BvJs2ZtYkD5wrI1DayTi2zWYd
+	pYdM=
+X-Received: by 2002:a05:693c:a892:10b0:38d:1ff1:36b3 with SMTP id 5a478bee46e88-38d1ff1430cmr10074947eec.1.1798290320755;
+        Sat, 26 Dec 2026 05:05:20 -0800 (PST)
+Received: from [192.168.20.112] ([2400:4050:d860:9700:75bf:9e2e:8ac9:3001])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d075e9350sm33706606eec.23.2026.12.26.05.05.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 05:05:20 -0800 (PST)
+From: Masaharu Noguchi <nogunix@gmail.com>
+Date: Sat, 26 Dec 2026 22:05:02 +0900
+Subject: [PATCH] lib/tests: extend KUnit test for bitops with rol/ror APIs
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,144 +91,330 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Jiang Tianyou <jiangtianyou189@gmail.com>, linux-pm@vger.kernel.org,
- linux-samsung-soc@vger.kernel.org, mfd@lists.linux.dev,
- Chanwoo Choi <cw00.choi@samsung.com>, Krzysztof Kozlowski <krzk@kernel.org>,
- Lee Jones <lee@kernel.org>, Sebastian Reichel <sre@kernel.org>
-Cc: LKML <linux-kernel@vger.kernel.org>
-References: <20261226-power-supply-max77843-charger-v4-1-3ed918e7fe64@gmail.com>
-Subject: Re: [PATCH v4 1/5] extcon: max77843: Drain MUIC work before releasing
- the IRQ domain
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <20261226-power-supply-max77843-charger-v4-1-3ed918e7fe64@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:ZfSmpR+9WxvkceheAYFMV9Cng7eKxHVulnF8oOpNw89kt7SEUNz
- XWGQcsTPZSswWn/Z7qj7JIseEYJERhkcYPlQbqAaEzBnQC0iKMXrGIk/vQRiAk/gQLYxqbv
- FDFpvu/BRJM4nTbg6bJx1N9bXDhIbPQYmlAmsg3MvHvbMsHftr3I00YszKAl42THjAsVINZ
- 7e1B1OQpfdbjvvdIUNEvg==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:dtu0WXcXuDE=;u4fEohxAGdHwm/u7++eFm4jU5g7
- N7APVNNnXK5cZGSsHNIALyU/huN9V0KJ9cfZlZ8VLKfG64mL7wJSWTWyiqNYSA1sP4zAux/AG
- P5p0S4nAhXX3JFyW3Nn5fqiQ+kCiV8ECjVwqELHGyJJ7e+Q+LoRX2xJ5Q9Mxh6XpYqO3lqV3d
- HqS8lKYzllc59CFNrPQrheSuJd9z06IpmxAOYzhZJDUoqbbV8pjTH4YUTqJb2lXytddYkdvVm
- bv1JOn17PVBNYSiV2Q2PvcPhoulG1kfFdI5y/z98H2NZv+nWhOnOT/CMzo2CsjIwNIMlCOZMh
- h0HDtqoPa+It+PcViRzymUqizJA8/1mBFQDwHgw8TV7yT2mEmbF39ejax1idzWcy/jc50kbkg
- OPDcrEX/ifHNxVVuL2/Jo4zFhAKUhA8t52zqNfrFPkHDBixa5WzOZ5ytFRh02DHfLPC6iA6Y6
- PjwIzeNSjx9bEAI+ym4Ex+N5lzvA1BOQkCm8VHNq5H4XjChHPkY1YXrlT7uNnJyRwh5BUc/8Z
- iqCPKhsegoubqL6wP13CKwSCoDa37p7+qvGXGH+XRhOvbY/28+VAYtXh6oLJSwLekCTwyLFD7
- jCyNFErBvEB5oITMXO8on/EGR2tuH/3poLie5YQQ8IGcqtql01Nn0NHn5Ji2sDy/Ns2sJqq+N
- DxrgtwVfu2avi+1TiMUJwkujHlkP+pXlMJz/XX0Kd4ZY3H3S9RooA9QORl/ltJctuQdGEnLjX
- MwablEfIRJi+umKv9EtEeciyDXPy2CB67rXxGykLqjmG+KWrTwrziahBrIg5puvkPWesPxQEV
- 0P40Nw516KoZo8m5hbzARggdOrkUfVZ8uUZi1yB9wuTwJiAUul6E01JpmgyR+xJsbNSVuQsX6
- AaPhETyuVdrd0pGu7uEoLiaO1kEvXEnHC3awIuwM3RcJkdfFtDGys1pvb4KL3yaie6eLVSxMk
- 8VqVpDEPiwNj4Lynx8WwtNeejLqncOVn8QbWKfSclfVyTFIsRFWAUaApEODGOFLMOXyyb3/u9
- tp8CBuh6JuTR8JUdxOJkg3l9s0ub90Wo1Cqlm+Nq702gHAyL4axnxqZdDUgImt76OxkhCJHEl
- EeYUGGv6wBNP6H3Mt2LgkRPfr92FvyRz2zoy0asSYTuwiDaWTf7pmbHT/c/9rTufRkrA3I0kt
- NLk4CbrxJt6h6a7b9zIIFAJUvfSCkY/zTJtqzqaVpcFy/0Uric39sp9ousK/PcEVflf9+wUlV
- 2p/ICG8ST9SYgqfGXZdzKuOkM5hiWW9tMj0jeX8ZBqZ4eOqnv7Et2u+wb6F+kmCE3tqZJ34KX
- bG1Pv8ymjZX1lOkpSUiHo2sh/YCAhWW/dpW8uWv+CCkF+a6+AX2uOen8iocSlXSuv9Nd2d6Fv
- +zlJxUaHx0ncsG9RCGF4uEPyG+0jHAng0DDwmQWnTMVME34vP8G0RGn+Zy83nlvVCBKlpCDto
- jwBnW/APlQtQ8lDCUHFcmMbhtImrLQ9fxZPaL7/pTCvKJsvNMazXKeqSvhMm2hO2qAr6EJUXQ
- h2OjdilvTQZ0PnGeSfWrxkQs86QJbDJWOFS5UfZxEFF/phrYOr6hbu0TOR5/aIC4SDV92xWg7
- hDHfpkULaRiuECQ+wdjhQYX9HAAaJEy8vaLgcLW4j5FPz5x80vz61KCr4SY53Uft7UaxPK1/O
- X41lf8KeMDJtefsyGz/jS+rNAV8CWq7jDdvTjWn1WzZGbcphvCL0YAQl5XprO+FRIgDyB5Yks
- Oi/JDjMAutTObkJqTuI1Pfb2zT6kUjAgEJ0arvNo1Ieo1i2/8THeu5Mn9SRrJfyiz9LBgdnUK
- +b9Qtae6ncRbtklFyWU6DJZGPJPw55VyM5mqtONJbZvNV3FAs476Dv22Eb5nu3neQptamYoW8
- dmFIhFcdsU6wHwLwJeMJ0TC+iu5jAUfRSSXuRf7jyzxn6bZOsWDax+1+HcJRDYFqyVmkYSBKg
- ws4QKIPXbJ48EfcBs9/LUnMQOvO14BuQiJ7e2RqImcAKtiFo2H3WGKIWTDcPGG/JwvqeYfT/m
- E3DaVm+heRhinLh+CKoxedKI7niqqT0yla41TdCK8AuLCpHXq+J+Cza3UmG7rskQYlJfVDOoH
- CCft4anV37Sw+4TfbVYBWjCMUkgkRe/FMFQmnFT/r8cTaYd+7lqW53hXxUgh7qq/hw6s/zPxN
- Ofhw9g0T5Wgv2vjTktcTXCLosByGDbiCiZgQy7Fu5l1Z0ZOTwosgbv6Kfr7+C5i9k7iCn2doi
- tYoYSnjfFT4ZyWNcYBInxQjKNSwsbB3JpHAV11boZKVb4pcTgT4Qsbolu5LgjhQ0WRQwDbiaJ
- VU8TnQzpSZ02KP/UvYveqZaq0RwpEhDwdvfTwQsRtoXWEHwtBiLO8l0ES2UGwfFdQNVveuECe
- zLob+1+mMeYarCINgVNTV7QVHkac8xNSK9gJozoGdPsub1RFLkrRbpcuxsYniFoWBxY7+KY1L
- 8CmzlVb1N4q4jOkt6ZmZ9xeRMbghwWNZ6VMr0AFgPTkIKBT3OCmNrJLuyPa/ROISt0zN+5QtI
- s1gTXpsJq872NPuZl1SdKzegtJRmkEt1Hpe9QFR9DWXrkGbj3qpbiwvDXcoYlbpZBXxQ/CRHn
- O+t/navYcDp+8c1dduBueW5sz4iu1AhrWs5ypLvRSSQELGICtNvwsR04I2r27/TKXP+u7tIZp
- 7nbY4ZJmwdWJHTQgnqp8DNYspux66HYPZpZFOwYsYDhnvecdXkarWJNSodbqRXr+lfvd62Q9n
- VD2juTpzaAt1KMUYOaR2oYLN1yIbvWu7gRcTUSbv/+FfXoZqlhRBdccAIbq8m+sp6rNolOLvW
- FnX/wcq6w8OQBSiGiQEuWXSp5/yS6wXc7Hy6vSJLaOZSU3/Hf5B9LQtZNZlaPcYYGu0YpWJhi
- Jd4CF3oUyfcbqjTOMg5OFjMFmrUBnTyi4jmsK4NvdL9PPqEmkZhlkKaEJZJnnmmXcUOg3Sy+l
- TQr65huq5OACGl1K1tkH/KuVcNjaoYG5tLB0I8HQ/QB9Nji9ma3KCvQGko2EZqe9Xgwnjfe/x
- Wr5AsoTEX+lyBuxcvBmdxBYq4U/tT6H88SMNpuDxlw2VNRyhq0zatE0E3IrFfrYx7VT0ONCRf
- dcTAYTRVAP1cevDUp/UJtrPhRqSphOVzwvAtBjF3tSycNvfVZRQUqHGYtqjap4CotxGnxaoF8
- 9zSlysAjloa+v0MWbvvIguN4+5pvmM0SszzMicQXnGKsLy92cjxmofShu5Zkp56qOWd/IjTY5
- FUrs+8DKmUhNWQXcM3W49InCO/RGxxcGeGhfO6NeTnrUJiqP12dAUKN79luZnMJMLBTN7/oIy
- +HX3JmDLYg/pRG8a3xS1la2jqEuC/uJYt3s4E8M4R23UPTex4oSvJOCZEFDYIZ+bIqzpVEDHz
- tf5N9/lQcMEmcTFnYfeW16LuCWy35AtcXBMgNGeBuvRiu6OSrUAXOTj+Cu0Po+nZPPbdZBRdA
- UODDQrmZ1dkXBFAnxBqNpjuyIjAcTjtTLKymQGw98nokacyhTmmSDAhDGwpwNyDEHSqBzX4GJ
- A6SCZD5gNTo70CUHTEEuDBfTNZDRR5QfZxbrYjEFmb8mRXw4Ud9tl5r/ULhBq6dUBqCzRh5KV
- jnDD6fcPfqzl0QmhxbXg1nAJnNeKcoQvxeaKgt/QyFlPhaXlv+eC3mujtNNe5v9ssyAiSDV0o
- IO3MSkkAaqLUrFx3X9HPCl3OOmYmOwf2IGZp5IbnRDpqQK50JiUlSIMMpX0tZHRcToFLXONmS
- NonDxzV9V2Grry7R40HJqsIEVzLprChDdsvHfYvDNiqfjJ/wDBz2BAvgqKvWQ1iNxT0uu6WuB
- 6xUxY/8xN3hHV9QTnMXtJKtZeb7/GFHGqnqg2+EgfZnezFTykPE742u97lnQASUFgTvptbg3i
- 7IZZM042O8prDZgYUntf3jkVt0OwDQFi+79sXI2wQQ825EkIoX+UzS6W44+Iw/RA5zIdTu2VA
- 4SH0KjKizleSpT313wYH/MQqOivjDQqSeGnMdHRLr6jQQwuWuNY0h3oU1Sj9vkGNgFya3PSUl
- GDZVMlOHqGkELxEDZsYhNjzFiC42SmFbXNgshUxy2qx10oBf6u1KvOC/ZaYdqUR+enoL7DxKZ
- MbzxEU8QuJSSvlhY6wLXtaxzXrTH4262EX2UQfUIDd6cSPb+sNWZMXeo3rMbjujueTJ996nEQ
- FlCIqlQfidglQUdIECX1KAFZ6tzNISoZhVzv3cmfFKbFKyK3GJnkY+VicfDfK9Fdc/a8gy0Jo
- PZlxgz3stAGbCKGJTg/FbCXhCE7oquiaHmtJ7yD0gRMEnFFiZX7f7+Cfqb1rzbpBGTnHlLodd
- u7zpwhnRaFyHGdqovcsQPmJi4huHouZSaUX/UcUUYXid7yh/M7fzhL1c6HWMRvcyp9qTbQnWz
- E5E5moGVkNC7HWEBYIngxnUXniABR4G5M5joA2JzbRrN1uVh/jpdKDBVEa4DbY+pjxfLAabUq
- 2NxYSx9t9L8tJfJB/4jfXps+7448fnS7lqJoDK6+UKRaprW3ZolcShtOXiazwVXmjod+SY9wj
- chVtT/yUUdSHbLyVdWAVZQuJLwPm8iW9mzEs+ziKwXmG5aSMkFRyv/fcUqUkMYp5yNqWEejvm
- GpdKi8xBVDhjV8oErlK3oTbaUbnMWOXFVJJuhV6GuAiM67hhrCg7GOVMcOf1V3nJ2sCqMuD81
- OykR8I9XMoGhDHHyUiTbKtioIoYGug6QNi7thgFOhzdeEbWnRxm1iRD+4LW0E6boKml39qF10
- jmcuGDmmN8juhDFE08wgV/mNthTTWpKptAoSQHarwvm6yxtve+myDZ6gdTWMBaxre3s9k7HiU
- BhZ3zP0q5SB5BzEopmXjIr4hGAJvPZyw9/R2GFt+NEh6JRrDde6LBl2mm2cbaa07FZo6TgJJr
- oYBlo3UJghT0CyOJ9mEk2BgQPwfwluRk43GMB3XTJ3OSqPAet+xaL5ku/Cwc6sLhnie3x8Eqw
- euozb+VKNvo0Sm9K1yK/O3Ufg3T0XhocemcfOFaJVOsDUhUEwlEwTaQPptO31s9jj5BFHk/3a
- GRjQtYrt5Q1NN1QQnHT04CeAMKPAsnIthazgj9AxETleTmNbgViCZujMHaZFBt7EhEBbd425N
- fBGDxrqhcgesd7kccSSWmZPEO/Zv9dQm4LD4tVe6Hv7QJeXI9prpo+e4Bz9zyvwHYawBoqYnL
- XjXtv1ir+5GnksRMs3h5sVF1gNt74Pwv7CxtqQS7KUM+Sq0GvNMO3VZm/HoT4jseWR5Osc2ss
- BS9o9vLe6rP0GviI9GupnOMKmvU/GUnb24Dkl8s5+3FYhcplzihTchQeGGyiWxTqXwrJJO7R2
- pnRIl9WMLpN0wGVWu6EziTmSe4LwGbHY9IZVQ1QUgBh913/1ggZvyQrEKxHhm5rr7wej0L4p+
- TJV0oCocLBDEWoy1xZtHfCJGSN/Xcb6fzFPToFr62upQVWhyFkDR9lv02WogfSOiQPZoAqIZa
- JSyk1uuiZRvJ+ZmIwf9AFjAP5lt+jWFYjHU8j7KAIlBaMm6Psuf5Yge9+jEdn+4TzBR3hhM4C
- Y81pFq/YK9o0hSj1RbID6h52Wj0Xb0J5u+Sos0zQ3LGuMEWKj+csMGN11HwiL/GvzaEFQpYe8
- DFXqWESiaR5oV7qiQSdFl+cl7tkTzYrELYPoi826BAd9uz9eU26Atwxtt12E95xAYmseprfnn
- 3pHRGoWvj0HXj/ytehHstnd4MfsOcjdg7QlrhwnaJ+faBulPCJdRrnpCIqOvFDSxy5EFhpDXL
- glHJ57gxpxNWwiXTNsNYCJhAupddKcePvOf8HLSr4CGxMGsj3raF7fG0m7g3lIN5TOXsIptMG
- tw2mJqk7JN6590zy2tqFiJSx5UIjyAoa/WXskRE3HLUr/46CVud5PnGm5z6n0eBNRqNd9WnSv
- 3mabJsS6vD7Qvk6LcPzDx62Gf3ofuT1eYe5aHTkrnHhWW1rAAxsenJrnRFYayIuRNGnKhO6b1
- cHazRkKxgwJxRBMFYIWfzzmG2jSmA/7B4gbAy4CEBWBUuACyExraaJAbapbS38SoEH2IEPvlt
- Rd2UnobxsMje7iQKb3sx8i2DsJMM//glz77JfZ/wMhL7ni7+z3Z8hT9cMHceeIPGihjXGggt8
- QcA7jcVDT99EmqPyTwL8SnVJS1vMh6r1dNgZ9DpOpznUCru/R7Cu6uLEZofjzONX2GNY0K1nW
- SroZKgcSG3Zz7Ow8iZDs8IfOq10R1MyynfkUyqy8NJzxKGh7ocsllOLZpY1lTPcccEaKJLCC7
- Qr5eATnwtbZuwZ6j431HSy/4X4BjLKiE3vy8rc4ef/nfaKKm9XIEyNBDdbxDV4PpRsGMoRGIC
- F8CH+i+5B1QGlmMiXqPu9gGt0el7K/tmCJSjRiHBdbsnmTVKbZqkmasxsmI8J+bzW1Dl10Nb4
- dUH0MPqD37bKOO1/Pm0e5ix2E1P/O349V+Phx1uw6zL4wsoLn59EZuAysblKpglaEJ/l3fyYp
- QTwmset6aTMvLATg48A1wDcZeyUh22fZ8TnI6QZ5c1XWIi6/Qus8bOnVxe/WugnuYly7wq8wt
- VU69OX+/kAcppwCQWzNQL5qHeJJ8DG0hFmnb5sRrv3D0+5cKicGGWsRhRxnh5VijolWNfBLYl
- j9EuRVnd5P7K6h0tCkL9tc3yBwXjc7Gd6DkmNVQ/3MHBKct9ZxbNScP2VHF+JcYJRM2ZZhbhU
- NN9q6Qy4xHTjm9oD2MQPa6eELAlSfHSoAk5WnoU9eY06DFTdF366ksHruj9BUiaAwSU0l2K81
- Qs3KF+zH7GaqzqhsVylrHQc/oqpUV1sofYhA9VUSvDWRAHLpkoBaxXwzPu4VcuuMYG/oek4sD
- 01g9Zeux/3vgdeffcCZL3JTOR8MS/jCoA6q8J0dgeWKawdXDtGqa3JEVOoTFls2B3JhdFwN2y
- sIME4dFa3VKWFkxec8mCCFsywOJTSbwEQGv0+bX+wkmK332Gb+3ZnOW9esBkjlYVF01R/Zv66
- V3Uy+WvaelHhmIsHEO4b2m8kC/RHAaDTIyMVHsD0NrearImSeFsHA1cb6F8YG6c7OeARMlKO6
- 9NRYUmwLh/XIQ0yW0smraSGt1G/qgbJcxs2peDFvBnaUWFSNsRjhm4wygacw4MJpfWIsPmQ09
- vH3HICCumSTcFInbjTvSFaMZI1Wkqut4p9zwq3s2Xo6CzzPsx018sBKIldlsbbjzqqpUa+TPP
- bjRy0At+HDCe2QMvRt7b2NwvgNhjJSCxtrjOpt1tUp53V6MVl2WJB8R6kYMpXgUe3/mV5rF2y
- JXWKSQgEpGKpEhRrK8yo2VzM
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261226-b4-bitops-rol-ror-v1-1-2fad76342eed@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MWwqDQAwF0K2E+21AUxlxtlL64SOjAXEkU0QQ9
+ 17oWcC5UdRNCyLdcD2tWN4RqakI0zrsi7LNiASpJTQigceWR/vmo7DnjT07q4TUv5Ik7VpUhMM
+ 12fU/35/n+QFLkEsvYwAAAA==
+X-Change-ID: 20261226-b4-bitops-rol-ror-e26f93f2fe74
+To: Yury Norov <yury.norov@gmail.com>, 
+ Rasmus Villemoes <linux@rasmusvillemoes.dk>
+Cc: linux-kernel@vger.kernel.org, Yury Norov <ynorov@nvidia.com>, 
+ kunit-dev@googlegroups.com, linux-kselftest@vger.kernel.org, 
+ Masaharu Noguchi <nogunix@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798290318; l=10245;
+ i=nogunix@gmail.com; s=20261202; h=from:subject:message-id;
+ bh=3K3eDWCRnk0invf7K+AitdD4FZ81yxLZZBvIco0PViI=;
+ b=Ueko/MMOD3TFdwvKtk7G0D0RBQhjkKzNHpfNOtzROXrdQ/cWgjDHFL/S3uLqSJDg2ALbGvb5z
+ JBUe8X+oYPvAbQJwjwHME2TscTPo1WdTgQCrTPpeIo+N2VSSKXkkGnI
+X-Developer-Key: i=nogunix@gmail.com; a=ed25519;
+ pk=NgtNsZ+zeVmdqlocewi1nv2/pD3VYxk5S++pnPHKDf8=
 
-=E2=80=A6
-> +++ b/drivers/extcon/extcon-max77843.c
-=E2=80=A6
-> @@ -628,31 +633,45 @@ static void max77843_muic_irq_work(struct work_str=
-uct *work)
-=E2=80=A6
->  	int ret =3D 0;
-> =20
->  	mutex_lock(&info->mutex);
-> =20
-> +	scoped_guard(spinlock_irqsave, &info->irq_lock) {
-=E2=80=A6
+Extend lib/tests/bitops_kunit.c with KUnit tests for the bit rotation
+helpers rol8(), ror8(), rol16(), ror16(), rol32(), ror32(), rol64(),
+and ror64() defined in include/linux/bitops.h.
 
-Can further lock guards become applicable here?
-https://elixir.bootlin.com/linux/v7.4/source/include/linux/mutex.h#L253
+These primitives have previously had shift-count undefined-behavior bugs,
+fixed in commit d7e35dfa2531 ("bitops.h: correctly handle rol32 with 0
+byte shift") and commit ef4d6f6b275c ("include/linux/bitops.h: sanitize
+rotate primitives"), for shift == 0, shifts >= bit width, and integer
+promotion of u16 with bit 15 set.  Add regression tests covering:
 
-Regards,
-Markus
+ - known rotation vectors across widths 8, 16, 32, and 64
+ - boundary and wraparound shifts (0, bit width, width + 1, 0x80000000U,
+   UINT_MAX), including masked-shift equivalence checks
+ - bit-15 inputs on 16-bit rotations (including both shift == 0 and
+   shift == 16)
+ - single-bit sweeps and inverse/complement identities across runtime
+   shift counts, with inputs, shift counts, and intermediate results
+   hidden via OPTIMIZER_HIDE_VAR() to exercise runtime codegen and
+   UBSAN_SHIFT instrumentation
+ - compile-time constant shift counts with runtime inputs to exercise
+   immediate-shift codegen
+
+Also move <linux/limits.h> out of the CONFIG_BITREVERSE guard and
+include <linux/array_size.h> and <linux/compiler.h> explicitly so the
+test builds cleanly regardless of CONFIG_BITREVERSE.
+
+Tested under ARCH=um with:
+  ./tools/testing/kunit/kunit.py run \
+    --kconfig_add CONFIG_BITREVERSE=y \
+    --kconfig_add CONFIG_BITOPS_KUNIT=y \
+    --kconfig_add CONFIG_UBSAN=y \
+    --kconfig_add CONFIG_UBSAN_SHIFT=y 'bitops'
+
+Sample KUnit output:
+
+    [PASSED] test_rol_ror8
+    [PASSED] test_rol_ror16
+    [PASSED] test_rol_ror32
+    [PASSED] test_rol_ror64
+    ===================== [PASSED] bitops ======================
+    Testing complete. Ran 49 tests: passed: 49
+
+Also verified W=1 compilation of lib/tests/bitops_kunit.o with both
+CONFIG_BITREVERSE=y and CONFIG_BITREVERSE=n, as well as 32-bit
+ARCH=i386 builds with both GCC and Clang (LLVM=1), with no warnings.
+
+Signed-off-by: Masaharu Noguchi <nogunix@gmail.com>
+---
+Note: An LLM (Gemini) was used to help draft the initial test cases and
+commit message; all changes were reviewed, verified, and signed off by
+the submitter.
+---
+ lib/tests/bitops_kunit.c | 212 ++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 211 insertions(+), 1 deletion(-)
+
+diff --git a/lib/tests/bitops_kunit.c b/lib/tests/bitops_kunit.c
+index a414597e113f..08ad5e888c47 100644
+--- a/lib/tests/bitops_kunit.c
++++ b/lib/tests/bitops_kunit.c
+@@ -4,12 +4,14 @@
+  * Copyright (C) 2026 Ryota Sakamoto <sakamo.ryota@gmail.com>
+  */
+ 
++#include <linux/array_size.h>
+ #include <linux/bitops.h>
+ #ifdef CONFIG_BITREVERSE
+ #include <linux/bitrev.h>
+ #include <linux/build_bug.h>
+-#include <linux/limits.h>
+ #endif
++#include <linux/compiler.h>
++#include <linux/limits.h>
+ #include <linux/module.h>
+ #include <kunit/test.h>
+ 
+@@ -578,6 +580,210 @@ static void test_bitrev_const(struct kunit *test)
+ }
+ #endif
+ 
++#define DEFINE_ROL_ROR_TEST(bits)					\
++static void test_rol_ror##bits(struct kunit *test)			\
++{									\
++	static const unsigned int extra_shifts[] = {			\
++		0x80000000U, UINT_MAX,					\
++	};								\
++	enum { width = bits, mask = width - 1 };			\
++	unsigned int i, s;						\
++									\
++	for (i = 0; i < ARRAY_SIZE(rol_ror##bits##_cases); i++) {	\
++		u##bits v = rol_ror##bits##_cases[i].val;		\
++		unsigned int sh = rol_ror##bits##_cases[i].shift;	\
++									\
++		OPTIMIZER_HIDE_VAR(v);					\
++		OPTIMIZER_HIDE_VAR(sh);					\
++		KUNIT_EXPECT_EQ(test, rol##bits(v, sh),			\
++				rol_ror##bits##_cases[i].rol);		\
++		KUNIT_EXPECT_EQ(test, ror##bits(v, sh),			\
++				rol_ror##bits##_cases[i].ror);		\
++	}								\
++									\
++	for (s = 0; s <= 2 * width; s++) {				\
++		u##bits one = 1;					\
++		unsigned int sh = s;					\
++									\
++		OPTIMIZER_HIDE_VAR(one);				\
++		OPTIMIZER_HIDE_VAR(sh);					\
++		KUNIT_EXPECT_EQ(test, rol##bits(one, sh),		\
++				(u##bits)BIT_ULL(s & mask));		\
++		KUNIT_EXPECT_EQ(test, ror##bits(one, sh),		\
++				(u##bits)BIT_ULL((-s) & mask));		\
++	}								\
++									\
++	for (i = 0; i < ARRAY_SIZE(rol_ror##bits##_vals); i++) {	\
++		for (s = 0; s <= 2 * width; s++) {			\
++			u##bits v = rol_ror##bits##_vals[i];		\
++			unsigned int sh = s;				\
++			unsigned int comp = width - (s & mask);		\
++			u##bits tmp;					\
++									\
++			OPTIMIZER_HIDE_VAR(v);				\
++			OPTIMIZER_HIDE_VAR(sh);				\
++			OPTIMIZER_HIDE_VAR(comp);			\
++			tmp = rol##bits(v, sh);				\
++			OPTIMIZER_HIDE_VAR(tmp);			\
++			KUNIT_EXPECT_EQ(test, ror##bits(tmp, sh),	\
++					rol_ror##bits##_vals[i]);	\
++			tmp = ror##bits(v, sh);				\
++			OPTIMIZER_HIDE_VAR(tmp);			\
++			KUNIT_EXPECT_EQ(test, rol##bits(tmp, sh),	\
++					rol_ror##bits##_vals[i]);	\
++			KUNIT_EXPECT_EQ(test, rol##bits(v, sh),		\
++					ror##bits(v, comp));		\
++		}							\
++		for (s = 0; s < ARRAY_SIZE(extra_shifts); s++) {	\
++			u##bits v = rol_ror##bits##_vals[i];		\
++			unsigned int sh = extra_shifts[s];		\
++			unsigned int masked = sh & mask;		\
++			u##bits tmp;					\
++									\
++			OPTIMIZER_HIDE_VAR(v);				\
++			OPTIMIZER_HIDE_VAR(sh);				\
++			OPTIMIZER_HIDE_VAR(masked);			\
++			tmp = rol##bits(v, sh);				\
++			KUNIT_EXPECT_EQ(test, tmp,			\
++					rol##bits(v, masked));		\
++			OPTIMIZER_HIDE_VAR(tmp);			\
++			KUNIT_EXPECT_EQ(test, ror##bits(tmp, sh),	\
++					rol_ror##bits##_vals[i]);	\
++			tmp = ror##bits(v, sh);				\
++			KUNIT_EXPECT_EQ(test, tmp,			\
++					ror##bits(v, masked));		\
++			OPTIMIZER_HIDE_VAR(tmp);			\
++			KUNIT_EXPECT_EQ(test, rol##bits(tmp, sh),	\
++					rol_ror##bits##_vals[i]);	\
++		}							\
++	}								\
++									\
++	/* Exercise immediate-shift codegen. */				\
++	{								\
++		const u##bits expected = (u##bits)(BIT_ULL(mask) | 2);	\
++		const u##bits rol1 = 5;					\
++		const u##bits ror1 = (u##bits)(BIT_ULL(mask - 1) | 1);	\
++		u##bits v = expected;					\
++									\
++		OPTIMIZER_HIDE_VAR(v);					\
++		KUNIT_EXPECT_EQ(test, rol##bits(v, 0), expected);	\
++		KUNIT_EXPECT_EQ(test, ror##bits(v, 0), expected);	\
++		KUNIT_EXPECT_EQ(test, rol##bits(v, width), expected);	\
++		KUNIT_EXPECT_EQ(test, ror##bits(v, width), expected);	\
++		KUNIT_EXPECT_EQ(test, rol##bits(v, 1), rol1);		\
++		KUNIT_EXPECT_EQ(test, ror##bits(v, 1), ror1);		\
++		KUNIT_EXPECT_EQ(test, rol##bits(v, mask), ror1);	\
++		KUNIT_EXPECT_EQ(test, ror##bits(v, mask), rol1);	\
++		KUNIT_EXPECT_EQ(test, rol##bits(v, width + 1), rol1);	\
++		KUNIT_EXPECT_EQ(test, ror##bits(v, width + 1), ror1);	\
++		KUNIT_EXPECT_EQ(test, rol##bits(v, UINT_MAX), ror1);	\
++		KUNIT_EXPECT_EQ(test, ror##bits(v, UINT_MAX), rol1);	\
++	}								\
++}
++
++static const struct {
++	u8 val;
++	unsigned int shift;
++	u8 rol;
++	u8 ror;
++} rol_ror8_cases[] = {
++	{ 0x12, 0, 0x12, 0x12 },
++	{ 0x12, 1, 0x24, 0x09 },
++	{ 0x12, 4, 0x21, 0x21 },
++	{ 0x81, 1, 0x03, 0xc0 },
++	{ 0x81, 8, 0x81, 0x81 },
++	{ 0x81, 9, 0x03, 0xc0 },
++	{ 0x81, 0x80000000U, 0x81, 0x81 },
++	{ 0x81, UINT_MAX, 0xc0, 0x03 },
++};
++
++static const u8 rol_ror8_vals[] = {
++	0x00, 0x01, 0x80, 0x81, 0x12, 0xa5, U8_MAX,
++};
++
++DEFINE_ROL_ROR_TEST(8)
++
++static const struct {
++	u16 val;
++	unsigned int shift;
++	u16 rol;
++	u16 ror;
++} rol_ror16_cases[] = {
++	{ 0x1234, 0, 0x1234, 0x1234 },
++	{ 0x1234, 4, 0x2341, 0x4123 },
++	{ 0x1234, 8, 0x3412, 0x3412 },
++	{ 0x8000, 0, 0x8000, 0x8000 },
++	{ 0x8001, 1, 0x0003, 0xc000 },
++	{ 0x8001, 16, 0x8001, 0x8001 },
++	{ 0x8001, 17, 0x0003, 0xc000 },
++	{ 0x8001, 0x80000000U, 0x8001, 0x8001 },
++	{ 0x8001, UINT_MAX, 0xc000, 0x0003 },
++};
++
++static const u16 rol_ror16_vals[] = {
++	0x0000, 0x0001, 0x8000, 0x8001, 0x1234, 0xa55a, U16_MAX,
++};
++
++DEFINE_ROL_ROR_TEST(16)
++
++static const struct {
++	u32 val;
++	unsigned int shift;
++	u32 rol;
++	u32 ror;
++} rol_ror32_cases[] = {
++	{ 0x12345678U, 0, 0x12345678U, 0x12345678U },
++	{ 0x12345678U, 4, 0x23456781U, 0x81234567U },
++	{ 0x12345678U, 16, 0x56781234U, 0x56781234U },
++	{ 0x80000001U, 1, 0x00000003U, 0xc0000000U },
++	{ 0x80000001U, 32, 0x80000001U, 0x80000001U },
++	{ 0x80000001U, 33, 0x00000003U, 0xc0000000U },
++	{ 0x80000001U, 0x80000000U, 0x80000001U, 0x80000001U },
++	{ 0x80000001U, UINT_MAX, 0xc0000000U, 0x00000003U },
++};
++
++static const u32 rol_ror32_vals[] = {
++	0x00000000U, 0x00000001U, 0x80000000U, 0x80000001U,
++	0x12345678U, 0xa55a5aa5U, U32_MAX,
++};
++
++DEFINE_ROL_ROR_TEST(32)
++
++static const struct {
++	u64 val;
++	unsigned int shift;
++	u64 rol;
++	u64 ror;
++} rol_ror64_cases[] = {
++	{ 0xf123456789abcdefULL, 0,
++	  0xf123456789abcdefULL, 0xf123456789abcdefULL },
++	{ 0xf123456789abcdefULL, 4,
++	  0x123456789abcdeffULL, 0xff123456789abcdeULL },
++	{ 0xf123456789abcdefULL, 32,
++	  0x89abcdeff1234567ULL, 0x89abcdeff1234567ULL },
++	{ 0x8000000000000001ULL, 1,
++	  0x0000000000000003ULL, 0xc000000000000000ULL },
++	{ 0xf123456789abcdefULL, 64,
++	  0xf123456789abcdefULL, 0xf123456789abcdefULL },
++	{ 0x8000000000000001ULL, 65,
++	  0x0000000000000003ULL, 0xc000000000000000ULL },
++	{ 0x8000000000000001ULL, 0x80000000U,
++	  0x8000000000000001ULL, 0x8000000000000001ULL },
++	{ 0x8000000000000001ULL, UINT_MAX,
++	  0xc000000000000000ULL, 0x0000000000000003ULL },
++};
++
++static const u64 rol_ror64_vals[] = {
++	0x0000000000000000ULL, 0x0000000000000001ULL,
++	0x8000000000000000ULL, 0x8000000000000001ULL,
++	0xf123456789abcdefULL, 0xa55a5aa55aa5a55aULL,
++	U64_MAX,
++};
++
++DEFINE_ROL_ROR_TEST(64)
++
++#undef DEFINE_ROL_ROR_TEST
++
+ static struct kunit_case bitops_test_cases[] = {
+ 	KUNIT_CASE_PARAM(test_set_bit_clear_bit, bitops_gen_params),
+ 	KUNIT_CASE_PARAM(test_change_bit, bitops_gen_params),
+@@ -600,6 +806,10 @@ static struct kunit_case bitops_test_cases[] = {
+ 	KUNIT_CASE(test_bitrev8x4),
+ 	KUNIT_CASE(test_bitrev_const),
+ #endif
++	KUNIT_CASE(test_rol_ror8),
++	KUNIT_CASE(test_rol_ror16),
++	KUNIT_CASE(test_rol_ror32),
++	KUNIT_CASE(test_rol_ror64),
+ 	{},
+ };
+ 
+
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261226-b4-bitops-rol-ror-e26f93f2fe74
+
+Best regards,
+-- 
+Masaharu Noguchi <nogunix@gmail.com>
+
