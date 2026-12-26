@@ -1,54 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798281346;
-	b=Aayk48JyQT6HQdTn5dqK5p3AmWaQr8SHbkDD0xPilXNP8PrsY7gHaNYT4SfY60yzRi7X
-	 Y//16vPHoNxKqzfuAOMwrfDOJhnj2vbtof9tDAoqdp54Mi48XV8+5pFjydXN75CfrCTb3
-	 YfX4PZRheOifgTHTzKIPpYqp+g8Hpjd+CKTSxEHUqe5Voybxr3UPlgLF04VpNef1VVnlw
-	 JnmtJSKaCVTLCyozXMLoyjTTn+ZiWea6xVhoBvbnK6Hlj1GQ2AuxR2SkDXwL+YMQDRmAQ
-	 DLaCh8u7OjdfmDilkbjhmrl5ZonJ+KUAK+Uh0aXU/+AgzGNNSgNsPiL8KgUCDjsZVxA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798281346;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 From:Subject:To:Cc:Content-Language:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=bRcvYQZH40UEF3+EfgPfbaBU4KE0yhW8lyEqTSR7duE=;
-	b=F/d539BefVCuoMZJXz9ccmjNmXI/1Gx/Ae6ksOBRkwY0cFZwI2CzrDYxVtomq1RMmK+e
-	 ztEsFGpMPqPvbYHr8KleXBxa8iIo1aQDNQnZOMsCCnftX2fUv/bwUiExPJWF5c0tQAQ4U
-	 M+kVpnphZx31ZnfrqC6kaSpb3HD5abJvxptO5SphSSxXgd5z7pUDtRaWDlNr1rrGfrGt8
-	 8lbzAt6x247poOAqrz4eUYKLPK04KOM+Ko2r/r/zFcp+olfZneIucNMgEmaUIETRNyn3e
-	 1ylU2KzWFm/PoMCBIe0iSO9MXibAooKceETvdnmSXYroL0SDaT38cRVPF7Q5gXo6ZQw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="gPup4/d0";
-	arc=none smtp.remote-ip=95.215.58.44
-Received: from out-44.mta1.migadu.com (out-44.mta1.migadu.com [95.215.58.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798281564;
+	b=WVHwaJMxFRTnhJ9X80tAm63QpHAcYkbdZwV3EwNM+prVioU7xa3QMdu7w25UbRdDXC5o
+	 +zYa0X+GRRXzia/7RM+oqHZ/y5nHgHqjogNEM3ZaASk+yr03rR5iUcQStVjx1VaJQrTN7
+	 7mEQQQc2cFjoRj2Uca0JNlCBIrkvdpM4IJqr8QDns1tsQE6V7FicPTyH+BZI6Wo76XCvD
+	 qqpZW24VuyiUdHlTbX3NT7uWYXudcV904lvi5El0SMxbAS7GVNilMJ7gcdK93i8t4jdw1
+	 2he4Q99fLWJK8yRGlK6dKCbcaZm6ILR1g8eAfVc9EO9R79XhMn8DXf8SmrxS7p59g8w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798281564;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=F1I/D7+ouBZbYTSYkfzkVGUoRAU/KL1bT8urpbs4e0o=;
+	b=IfaLnlg+++tBeGO3JlDW8G+z4EkQ60NOZJV6XQqSBP5zd1Kw4Qi7cLq5TpY4F+g2Wk+Z
+	 hgdtFXz+JFjRdgzqp8XQQR8L0DdG4PccHgvnaXZagmNtS+PEiqA+SiR49XSUS+svoZV/g
+	 WZmOIRd/5o0hsQ1gtT4t87IxaHGavxmaNTb0WJrQnU/Cyy1VtuOfg8Ivzm5DJdxlPnSQ8
+	 06+k1IWD8RAtO2tDRbL5JcVmbIpOKQ2yhQ6nxG4H92EAOrNPcww6AXOGB8XfVttWzAtIF
+	 k4th11e35BwSQGOO/wp4S+cXDKcHZwo4SibATi0Irs12A+eGy++yxK3aiHwjGfGlV/g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOuGXF8+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ABDD606A320
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 10:35:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3ABDD606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60E51606A31A;
+	Sat, 26 Dec 2026 10:39:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gPup4/d0
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=yuUR2g411jbm8hJl4KZr81dQ8SJ5zoZ0FERO+0S0qMg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798281343; v=1; x=1798886143;
- b=gPup4/d02MTH2yoDQBKgmA67eWB75cuMSEwzx1o0ftsnR/L1XstJnMmKO9t7l5rG1QPg/OGX
- QcSkPoY5nIObw0YYLUdrn37d74hCtjCAc/ov7+YiLyzWOgXDL/l/8LPVn29Pe+dUImljuqN9vcA
- gR+LHw0bvS0QIxUijWyPaSs8=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d3d8f6552c4cbc59;
-	Sat, 26 Dec 2026 10:35:43 +0000
-X-Mizu-Trace-ID: d3d8f6552c4cbc59
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <6bc2c9eb-4b34-4b3f-bc24-c260cdd05ff3@linux.dev>
-Date: Sat, 26 Dec 2026 11:35:30 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOuGXF8+
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798281564;
+	b=Zz16rO6anaLxM1pM3O6wqeOqKey2YbZ02kJgoaSX2kOHhU5+QaoFbok5G6LBOAsx4es5
+	 44sYYOmnE7hWfvAWy4YMpdO81/T1vc0PVxTeqb/hWfTDiAskeCR+RYLEJg9xBTeh3p5NU
+	 Kms4lYqP2sykqplnsouIZEkosw3/njVI33xZiihTowM5Q03KTDeg818lfrHO/4KxZNrzi
+	 zDt7agCvfAD+bW72k7UQnT+WR2KzvSxxP9q9Ei6k4Dewrv5tzC4y003P36rsIi4ZqxJeT
+	 a6IeW/oWTixpsFxNGDG9nM7562PzjDrqhP+FQFx9uYA2L2XzlIKSBB6rrGcd7Qfrm0A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798281564;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=F1I/D7+ouBZbYTSYkfzkVGUoRAU/KL1bT8urpbs4e0o=;
+	b=VbPlHHU8VQ4XE126sF5Ffc1zOQzivwEFMKaxXRxtiuD1Jjlam2J6DS+VEQ1lsGNBSQyf
+	 nNFoF5PzPqc5YGs6qYk+tHX6OX5FS7+8ruKUO3UzpVm0VPobLMto+W3P/bvQFopvfaK4a
+	 tUi5r3HKUNdsJ+GVcr/RpEoPLbk4COAlINh85JcD2XZff4U+xO30ZlLlshEoCJfjDzqsp
+	 dRXtR9ANAgeDEPCiQ0H/tYtFnActp39ZBytVMFivZQxdyl69oVMgrNMZCEQltplG0kcMs
+	 fyGyjT3CWkoy8b8OFonh6DmCAxL8gf5+cv+a2HjY1t5ppOukLGYdVYV4FLIdqpJBInQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 65EDC1F000D9;
+	Sat, 26 Dec 2026 10:39:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798281563;
+	bh=F1I/D7+ouBZbYTSYkfzkVGUoRAU/KL1bT8urpbs4e0o=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=BOuGXF8+lSTNae2eMA1rXsoUtjDRlo+BXV6U893VWNqrNOzLmzksHO//Wnp833dVm
+	 R3Iew7RGV0QupcX6wEIkcwU3p/6W7aDYfYOWJnyWL68lF+jsLxpxMlb3hMa5ZTh8Q3
+	 6hGkRYFOH0TrHx/XBdhiJN7AVXnRXEDy0m4TNUKPyK1QCnE6oceoEzLdOiJ7+A6iLK
+	 oy5Z6lwG9ggPprV98ip9K5N1Dq9nQ1rt1ld7PbKy+s256qo8HeRfnHblGZmF0LsJ0L
+	 3BPdXCd+NsPf1oxfZooT/XUkJ/X6q6nf2fWFajB7nLAJVttF2ulkMYV4XKSjmGdzPl
+	 ygHpeqITwXApw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BBB4257BD1;
+	Sat, 26 Dec 2026 10:39:22 +0000 (UTC)
+From: Nizat Mikayilli via B4 Relay <devnull+nacht.dxdmail.cc@kernel.org>
+Subject: [PATCH 0/2] media: i2c: Add SK Hynix Hi-1337 image sensor driver
+Date: Sat, 26 Dec 2026 11:39:19 +0100
+Message-Id: <20261226-hi1337-v1-0-0304832682ab@dxdmail.cc>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,115 +83,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-Subject: Re: [PATCH 00/12] soundwire: mediatek: add MediaTek SoundWire master
- driver
-To: =?UTF-8?B?VHJldm9yIFd1ICjlkLPmlofoia8p?= <Trevor.Wu@mediatek.com>,
- Vinod Koul <vkoul@kernel.org>, Bard Liao <yung-chuan.liao@linux.intel.com>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>,
- "linux-arm-kernel@lists.infradead.org"
- <linux-arm-kernel@lists.infradead.org>,
- "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>,
- =?UTF-8?B?V2VpeWkgSHNpZWggKOisnee2reavhSk=?= <Weiyi.Hsieh@mediatek.com>,
- David Cemin <dcemin@nvidia.com>
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyMz3YxMQ2Njc92URJMkc2MLgzQTy1QloOKCotS0zAqwQdGxtbUApFF
+ h4VgAAAA=
+X-Change-ID: 20261226-hi1337-da4b7380f49e
+To: Nizat Mikayilli <nacht@dxdmail.cc>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: Venkat Yadlapati <venkat.yadlapati@yahoo.com>, 
+ linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798281562; l=2068;
+ i=nacht@dxdmail.cc; s=20261004; h=from:subject:message-id;
+ bh=lqa/ivYvcniP3a0ASPNLfFBD/0B62Z9IUOJ28465d5A=;
+ b=e5mingvvAYyIeas2LwzY1soXkynq2lMnOP87U7HKQD0ZtLoEK0iyRzrQoQ4KH/5oLONToZgXx
+ gV3gQy9Og4TBwLy7PejMC47fy66m7/lvxXuGAXOSnV7YRzR67HRFpgv
+X-Developer-Key: i=nacht@dxdmail.cc; a=ed25519;
+ pk=Kay3P3pOJq5klUD+0/I8QX8JGOh0CeQXEwRVv7CMm4k=
+X-Endpoint-Received: by B4 Relay for nacht@dxdmail.cc/20261004 with
+ auth_id=1111
+X-Original-From: Nizat Mikayilli <nacht@dxdmail.cc>
+Reply-To: nacht@dxdmail.cc
 
+This adds a driver for the SK Hynix Hi-1337, a 13 MP image sensor. The
+Samsung Galaxy Tab S9 (SM-X710) uses it for its front and rear cameras.
+The driver has one mode, 4000x3000 RAW10 at 30 fps.
 
->> Don't you have an ACPI0018 HID that was defined to describe machine
->> connections? That's supposedly how Windows drivers build the moral
->> equivalent of the machine support - which endpoint is connected where.
->> Maybe this isn't used in Windows-on-ARM platforms?
->>
-> 
-> Windows on ARM also uses the ACPI0018 HID. We never take it into
-> consideration because it is not a private HID, and no precedent has used
-> this HID. Do you suggest that we use this ID to register the machine
-> driver?
+The control registers are the same as in hi847.c and in the Hi-1336 driver
+posted on 13 December [1], but the code loaded into the sensor and many
+register values are different. hi847.c also only supports ACPI and has no
+supplies and no reset GPIO, so I wrote a new driver. If you prefer one
+driver for the Hi-1336 and the Hi-1337, please tell me.
 
-Well if your machine driver models chip-specific connections between AFE
-and SoundWire manager that wouldn't work indeed. The ACPI0018 was
-intended to model external connections for different endpoints, not
-internal routing. So I guess your existing choice of registering a new
-device is the only solution. You should just document this design choice
-for the record.
+The register values are from Samsung's GPL kernel source. I have no
+datasheet and don't know the size of the full pixel array, so NATIVE_SIZE
+is not reported. PIXEL_RATE is calculated from the link frequency.
 
-> The Oxxx/Ixxx widgets and the 'Oxxx Iyyy Switch' are defined in the AFE
-> driver under sound/soc/mediatek, while the PDIx widgets are defined by the
-> SoundWire manager. Only the machine driver can see both, so the routes
-> linking them (for example O150 -> PDI2, PDI7 -> I168) are added there as
-> card routes. The I/O port widgets, the mixers and the FE-to-port routes
-> stay on the ASoC side, as in the existing MediaTek drivers.
-> 
-> Do you have any better suggestions?
+Tested with the rear camera on next-20261221 plus three camera fixes from
+the list. Colours, frame rate, exposure and gain are right, and it works
+with libcamera. The picture is not sharp, nothing controls the lens yet.
+The sensor passes v4l2-compliance, with two warnings because the crop is
+fixed.
 
-I don't. Traditionally the machine driver is a way to connect SoC and
-codec, not two parts of the SoC handled by different drivers, but that's
-not "illegal" either.
+Unbinding the driver gives a clock warning on SM8550, because the power
+domain of the camera clock is already off then.
 
->> And actually how would you identify and handle different chips since you
->> rely on fixed HIDs?
->>
-> 
-> Currently, hw_ver is configured in both soundwire and AFE ACPI to identify
-> different chips. Additionally, different machine drivers exist for
-> different chips in the existing MediaTek driver. However, the driver
-> implementation for follow-up chips is still under discussion, and the plan
-> has not been finalized.
-> 
-> Have you observed a potential problem in the current design?
+The device tree change for the tablet will be sent separately.
 
-No, if you use some sort of hardware identifier in addition to the HIDs
-you're good.
+[1] https://lore.kernel.org/r/20261213-aries-camera-v1-4-88d84cb310dc@yahoo.com
 
-> Each playback PDI (PDI2-PDI6) has a demux that can connect it to any of
-> DP2-DP6, and each capture PDI (PDI7-PDI15) has a mux that selects which
-> of DP7-DP15 feeds it. The "PDIn Demux Select" / "PDIn Mux Select" control
-> chooses the active DP, so a PDI is connected to at most one DP at a time.
-> 
->  Playback:
-> 
->               +- "DP2" -> DP2
->               +- "DP3" -> DP3
->  PDI2 -> PDI2 +- "DP4" -> DP4
->         Demux +- "DP5" -> DP5
->               +- "DP6" -> DP6
-> 
->  "PDI2 Demux Select" = None/DP2..DP6
-> 
->  Capture:
-> 
->  DP7  - "DP7"  -+
->  DP8  - "DP8"  -+
->   ...           +-> PDI7 Mux -> PDI7
->  DP15 - "DP15" -+
-> 
->  "PDI7 Mux Select" = None/DP7..DP15
-> 
-> 
-> A PDI can connect to only one DP, but it can actually connect to any DP
-> (though this limitation may be removed in V2, where playback could only
-> connect to DP2~DP6 and capture could only connect to DP7~DP15).
+Signed-off-by: Nizat Mikayilli <nacht@dxdmail.cc>
 
-Ah ok, I think we were talking past each other.
+---
+Nizat Mikayilli (2):
+      dt-bindings: media: i2c: Add SK Hynix Hi-1337
+      media: i2c: Add SK Hynix Hi-1337 image sensor driver
 
-In the original Cadence design, the PDI had scatter/gather capabilities,
-where the data could be send to multiple data ports or received from
-multiple data ports. In this design, the 'Mux' is really only a 1:1
-route selector.
+ .../bindings/media/i2c/hynix,hi1337.yaml           | 100 +++
+ MAINTAINERS                                        |   6 +
+ drivers/media/i2c/Kconfig                          |  10 +
+ drivers/media/i2c/Makefile                         |   1 +
+ drivers/media/i2c/hi1337.c                         | 963 +++++++++++++++++++++
+ 5 files changed, 1080 insertions(+)
+---
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+change-id: 20261226-hi1337-da4b7380f49e
 
-We had a similar flexibility in the Intel design, but we ended-up
-routing PDIn to DPn. There was no point in managing a more flexible
-routing since the SoC-side data ports could be programmed at will
-(Hstart, Hstop, offset, etc).
-
-Unless you have a strong reason to keep a flexible DPIn-DPm routing I
-would suggesting simplifying it to 1:1 - or fixed assignments for
-playback and capture as required.
+Best regards,
+-- 
+Nizat Mikayilli <nacht@dxdmail.cc>
 
 
