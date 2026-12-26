@@ -1,68 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798262714;
-	b=btQiQAOJlCMJ4ovoj3xmzJlHI96xn+mtKGV7cdJkEOzv9zuGnHuPdSbj0tmvCYDgaDpC
-	 3MvolR6tVTcVSstKDA+EAjqSieHoxBAuRbujg9V0ayPGVgJVLj1e6pzb12g2rKqfrbGcm
-	 8XhX/UAqr19yTCQKMnGG3kDwwsx64L9x/qu1eD396DRbHAxveTSgl4V6KtgzrNiadd7Ku
-	 WJFWRyRctj33hzce+qInhIl+6OB8qhT6QIGRBYhk8K1u8QXBsl54lBO4uxZ04zMOG26tK
-	 5TJcoTmlrjjRkk0s7aLNTLNyfj5XV0yhW2NnmG1Xo+LylNBk1/LgSxA5B4ZmwWTr91Q==
+	t=1798262800;
+	b=emYz72+WmdbI8/ZnYQtoqNT6iZOxBorQvjRPhW5z6W7MoE0J9AEgcDH/PBd85qYX/ZEr
+	 YGFt+63bxBQk5V9G4MwBqAO5Xla1e7YKuwcSiCBy0MlTyRW7NSCzDch45fyCW0ylJelF3
+	 9/F6uyUS3mQHp8Httnu1PUr0k8/lkVqWjGwgdr/Fhc4z6J12cIgVFjmvbEzir5pS1UbOa
+	 WEsi7YtEZ7J2d2C6WjATjBCT8fz/EtXduVqFe4Kn5lLxX4LDPeBNsRwLp2oL4XWpMdkAG
+	 sTfhGPrRIunGsx7R+dN6uQpWMngqcYW/YTIHSB9sXlkEZIxzFEwMz6r+wFJ+8kT/wXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798262714;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-OQ-MSGID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=azJg4i+clIfE1D2XxeJ/8MeWq95l2YH7MbTuVnjo9SE=;
-	b=AHI5BepKyzjWy9aT6qor3J6AOndtUekn7Xgtuq9m2iZ9Jfr6FPnMTc5SWZIVDgHOZ7vp
-	 SETWeEthw9Z3BX3CtSEI84n8jEBWixLORA2rQODGIUoD83ssSNtLbNDFJSZ8LRqs8Io4Y
-	 7cTsRGLWlsdNcDn34hZDE+k86fQaXT9oNsj5tWBUIkPn6iqw/7gSSs5kx6B3S16OwTK3e
-	 Qtez/eAiIZufsCXkZKm7uWOKJC0VqCBRJvqwyY9MTO+Pkf4fV8aKyIEPAsk37Tsx3p1jO
-	 SWsJVl1pKPp81vejVYMQ6mCIj6t1HuDRAZQJrQDohtyoJ9+R1yJt40Xw3+YRGmgOFjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798262800;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=hgX0fYTygr5U6pMm0C29UMFUQnzIetLbeCO6SAwWpTE=;
+	b=OsjUE+o5DnhCnJ4CB5pOGGF2gJdxQ7BPK0S4StLUOd1jFsheM7RU2L+3bLF8eR9aH6Qs
+	 Z6UfSSizf+eDbhecL38JUAl5FwBxZyyncXaMj0Pklw3IB3hAoKYEkpBxD2lsYGmiGRdN7
+	 5Exw5+oy2XA09mOD/tDK9Oe2tE7PP1jcaN+jZDBXEitIiVIT+Tceo0MM31u6R+kRNWxG3
+	 1pINwNecySWwTQS7Qt/DmBneGP5h+g5hossCfGZZUxo5BXzcAB+yNBh/atBOuzb9yL155
+	 buwSfK5kN4eM3Q/4I6Ckr6khZGcM311MoAlqUPjzj1OonBmSW8H4H3dDCumXoDyWzTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=OPTUsSM8;
-	arc=none smtp.remote-ip=43.163.128.48
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.48])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ocqsIzK2;
+	arc=none smtp.remote-ip=209.85.221.169
+Received: from mail-vk1-f169.google.com (mail-vk1-f169.google.com [209.85.221.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59AAB606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 05:25:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59AAB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91C43606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 05:26:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91C43606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=OPTUsSM8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798262703; bh=azJg4i+clIfE1D2XxeJ/8MeWq95l2YH7MbTuVnjo9SE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=OPTUsSM8HyQQw9Yl8iWgI+Fw/w2+PECDjxopNYVAwpyt2ttMctpAmwrNlDj4lRQQR
-	 98Aa2f7HxLmln00csfrLAqklJr/KUw6/pg7D0hcGGIM3YSgfyXwtjGZiit3msPxoM1
-	 G4W8xE5T0mjiMSf+UCbvfxTHeLW2bFx5MtytGOPQ=
-Received: from [198.18.0.1] ([240e:604:311:b457:ce38:64fc:a408:efe4])
-	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
-	id 640952D9; Sat, 26 Dec 2026 13:25:00 +0800
-X-QQ-mid: xmsmtpt1798262700tk0s0rq4e
-Message-ID: <tencent_1FCBDE52676133D6A9D8D96A5E0F6225A108@qq.com>
-X-QQ-XMAILINFO: MapnONytPuziWNg5wjdpuynzL8DsgSwFtAG5tT6r5qozStyKAeNE/fSfH0boH/
-	 jylRCIYOzB+rV/JQhRuYMZR/WG6ZLeAstD1hyN5sD1BQcVv2kOBePDfCd3r5D2x8X+qsZmGuNOMc
-	 MVDD3f+iRU/pX4Tp4SU2TKvp0Oi6uD85T98a0fF3TN3+rqqVnSDt/MS3g/ocfS2CEmJ5uzel4wLO
-	 VXTdRX7q7K87HM/CVXpqX+1ZVY/WkquGs7HUDGHePGe1SWAymzhEhPyRXfVOZ6IL2SRvZSAEuRou
-	 NvFQoo7BjtuWJUWZGcBVVDIIxdnNBfkrpBGCXV2y+iYUP9ba/EnKSEaVXSMjT2yE9rds7NxrPaa5
-	 kBtcq8k/DVhafj91+uLa4T2QilxKYrq+DUl6fwgwlJzH3EPJxcPmH0rd91lzLnvm+buDSCQJxMRp
-	 QCgXtzcn5LdXqkdVItlBRMNHbpoqdB2sSKCGWXZdqwN6cZl6Ly3Nh22Zc3Xd/96F8JuUhSmVbbr+
-	 6qXlAmrM4s8Sz55/Abgnw/eIvZNGuq4HM2cGXDY6NUJgh6ws/9mgp9rFsw5lu3GAWEC+HCk7zh7z
-	 Mahl88fnC3Hnr/0GsHUJ2Ew8ldPg6AhKXP9uJOOAuykWVEaX2fou5g545Spa92CFZWVnxuKEFwFq
-	 ed9aeU9IT6XfHt76J44GgrKljhEvLzdnMXrs4odV6t8YhcXg7FzxlAbUF4V0rGLj+HG1o2+VZPJC
-	 3OrP4+An4gqxcPFfX4h1o+aEP70zrSJ4loGF3nio/0SuTIaHvlqqln9GGApSwwltSi7Bok+/kTwP
-	 BRokxXEKp4OnOHMXIGzeV4vv41SPanYy7264YJxEzA4P9LIDz4E/hX3wGp+8nE5LjfrDYZD0EbnA
-	 79XsrLdpTj6Kii3CDnHWE92AYBlFvFDgdN5fdSmq8h5ndCFdxohMLr+qXhJBj+0jm9h8d2jLJ5Qn
-	 yvrdMIqs+EEjxOMEyAbEEJlZYVogQQvKFy0GFzrfB3MgwjbzYSU0GsvKVaOH4XmPQJA4IppMppWQ
-	 gcv8KWxvp6+iNT75BRSryFeTdRfkWPBhI9SclMrBFsM+JLHqXnAJwd5akySO5+Wat2WIltWNT+DW
-	 VjKYnUvkdKmVfoAR6CwP3YNrWagw==
-X-QQ-XMRINFO: NyFYKkN4Ny6FkoHWQ69xB/ivhUQAeuxh7Q==
-X-OQ-MSGID: <8513c059-46c2-425d-a3e7-75a758b26ad2@qq.com>
-Date: Sat, 26 Dec 2026 13:24:58 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ocqsIzK2
+Received: by mail-vk1-f169.google.com with SMTP id 71dfb90a1353d-5f1d313e901so1208449e0c.3
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 21:26:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798262798; x=1798867598; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hgX0fYTygr5U6pMm0C29UMFUQnzIetLbeCO6SAwWpTE=;
+        b=ocqsIzK2QY92UaVCMxVfYjm9TT5WXJZxBEunFNfkvCxkL8lp+6vYTqUtcUlMOEWQJU
+         wrqc9div2rspC2XR6Q/uts2jnWwWsavEqnl9Cy7Tv0ULepv59QhomzSCkSkw3FyEibAw
+         GidhiaMhs0SFadJ5N52WREPxA1eju5CNgRNJHg9lk1yjqj+/Sf6MolMOGDP7ZxDqWxlA
+         GxvZEVKvhYimDmBR9F7uboFu/5OePcIPMYGQ99zhgcQ66mfxWRMJVhNesGs0xNJG7XTK
+         3LN2j97j4IGxWuKHamNk/uKuVvQlc1pfZDCFsSYFqhdREZcMsK6qGQFcdOKYD/JVeqNJ
+         zr8g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798262798; x=1798867598;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hgX0fYTygr5U6pMm0C29UMFUQnzIetLbeCO6SAwWpTE=;
+        b=TZ7+8f4lsOwWzQUEvfdtEqjiY98hqpxJbYXfC4cMve9i3RoT3IC7I3BWeqBle2ka4d
+         VqlUNaJeJWMhLg0GDP3/z018tIpKbwAujk3CjzFx/E+wMn12UAfIqNkPP4/zmqppVVaC
+         ej6PsoFLXcRLUUlWDbUW5JR+3b2Z7OUWzTS6yFoBz0AOFx9maWSFGowzqVBRJFoaU9D1
+         rpzogHHxOxPRKxKTq5R3mHk3l83Yi0dnz9NWDHIuAyCSqc3aulKXjIO9Yc8Ttm9J4r3a
+         YIdwNCzOcTpKUhAFE2Gv35JUQphZtcC6uZJeZzNMDGqULmN2BndJ8d2E5qYbVWD9AjSG
+         NpKw==
+X-Forwarded-Encrypted: i=1; AL+hErEnDCcugFJdYvE0uhLCR8D13tLVeYMqnNznOtBORjiXT4r1i+NZxEvaa/fv/tkGZ/q+zAJXCaJb1gtKaKA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF2EgF6Cjq1l7qcASXEO3FfdoVjudv3hCRub4u8yS0KLTIVvGk7
+	wpc4ScmFjEHuziqzQZll1GHoduTLQ3o8faU5jw5fh+wYafc12a50wVpo
+X-Gm-Gg: AZFdTZePnaDML01Irtq2tEMm6PBGMKhUGY6cGBqCxU7GUqtg2ivVQWdvMAVBLX/rAux
+	38rMYz4cIeD4Rwy0nsnAlZ5rzd5eHMMnwcX45H8DgVH62NsxUcb9B9r2+HgvDdbGKGZ2ajclJP5
+	QG7MR252+6MTwSaQX1HwrcHNDQMcfplaEUWX2IAktAqCqfzZgs5IsT7udaOsOIguZ0Vvg8+LXCw
+	G4EC9Hw46LSbQj/WwWV7Rbep6F10FIbrXZQObz4ziGgg8Jv1YMH5fBrnJappzKpVc2b0j39N+S9
+	ANYDN8tL7v7zrUJAwZ4+acA4RzAlir2rtEr491S367CB9A+S2IKdhn1opmY42FLQG9Ccy8tctvF
+	FFCKsTF2oFRUbogaVsgeEnCMXtZqpL/Tb4BD4EEg9DDBaAbeMRDDvO5VXZbIUCzJK9gzq9kEpwh
+	GmjyeRwSVN7ywJA/alMB4RKcDuXiLaBOYtC+MSq7IJoaDtJ9Zzvni/JkOzletMcItBXnsrG684R
+	qVGS4fDpB2TtPury3FkNGCed4mjZRcegMn1nJhLl662mZo5P9IZUfqqkUsEKIVnLXoRnnv4RzpW
+	eg/kLANOJCPIc2tCU3pifpYEl8TocwkFUgb9NDvDEwXIJZwO86IpXTmLyZ4k05ykyoGIgq/pHDi
+	RDLclVFfpJg44rt9zr5v4MUlfkSX6Ty1n92cjXg5r3KDwsLEbHfXk1SmymrAolt7kLs7nTHspUF
+	EQBfcg8JLq4FbFCetoHzg=
+X-Received: by 2002:a05:6122:e26a:b0:5f0:3994:6311 with SMTP id 71dfb90a1353d-5f1f4bfb8cfmr4043984e0c.18.1798262798350;
+        Fri, 25 Dec 2026 21:26:38 -0800 (PST)
+Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d9012763sm5859288e0c.4.2026.12.25.21.26.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 21:26:37 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 25 Dec 2026 21:26:33 -0800
+Message-Id: <DNUEYIZ11TUM.1D38N7MAZT1EG@gmail.com>
+Cc: "Martin KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>,
+ "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>,
+ "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
+ <ihor.solodrai@linux.dev>, <bpf@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] bpf: fix NULL name passed to snprintf() in
+ iter_destroy_kfunc()
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Bingxian Yan" <yanbingxian86@gmail.com>, "Daniel Borkmann"
+ <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Eduard
+ Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
+ <memxor@gmail.com>
+In-Reply-To: <CAKoTxXOxxhoyP4WLdRqheXURumq3nq+uMaxd6NPfLzqJmnKpVQ@mail.gmail.com>
+References: <CAKoTxXOxxhoyP4WLdRqheXURumq3nq+uMaxd6NPfLzqJmnKpVQ@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,42 +108,16 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] greybus: operation: fix NULL-deref on short request
-To: Johan Hovold <johan@kernel.org>
-Cc: Alex Elder <elder@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- greybus-dev@lists.linaro.org, linux-kernel@vger.kernel.org
-References: <tencent_1CB189506DEFA4B38099D654FE6C2A2F2E07@qq.com>
- <tencent_617A1B9F1DCD78A45A65AB7AFD8AAD84460A@qq.com>
- <apqCRJXccCSZEMrn@hovoldconsulting.com>
-Content-Language: en-US
-From: Yang Zi <2959243019@qq.com>
-In-Reply-To: <apqCRJXccCSZEMrn@hovoldconsulting.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
 
-
-在 2026/9/4 16:33, Johan Hovold 写道:
-> You should put a short change log here (after ---) when revising
-> patches.
+On Fri, Dec 25, 2026 at 09:01 PM Bingxian Yan <yanbingxian86@gmail.com> wrote:
+> btf_name_by_offset() can return NULL, but iter_destroy_kfunc() passes
+> the result to snprintf() as a %s argument without checking it. With
+> W=1 and CONFIG_WERROR=y this breaks the build:
 >
-> No need to resend this time, but keep in mind for the future.
->
-> Reviewed-by: Johan Hovold <johan@kernel.org>
->
-> Johan
+>   kernel/bpf/pads.c:223:39: error: '%s' directive argument is null
 
+The build is not broken.
+Looks like you ran 'make kernel/bpf/pads.o' with CONFIG_BPF_SYSCALL=n.
+Pls tell your bot to stop doing stupid things.
 
-Hi Johan,
-
-Friendly ping on the v3 below — Johan gave Reviewed-by on 2026-09-04
-and I have not seen further comments or a merge since.
-
-Is there anything you would like me to fix or rebase, or is it simply
-waiting for the merge window? If this patch has been superseded by
-64c5c62356c5 in linux-next, I am happy to drop it.
-
-Thanks,
-Yang Zi
-
+pw-bot: cr
