@@ -1,105 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798321175;
-	b=u2RQszY1B52nlURPnNjI0u73y6XiDOJ1ssCyr1RVbekU8Wc1fTqvqSHaKdwy+d8wgdyr
-	 YsN+VRZV2Qfug9XIVUOP0wO5k/N++rWxQGtShlOb8BTHrSs6UUTrmtqfX+Y0CD6vUYzLf
-	 65NZbifxz5DR65UD33j8xeP2fgWls9x1ImJjYGEJ5v/V3VoETXU2iOXsO0DPmYNTcAfH5
-	 BkksNiL58flr9t2L42tGJ4r88KN1Oon2q5DjpA0kaFS7e1D+mNmQoML5QURfzxq1aTV3q
-	 YpjTS3UI47fijKV771IEo3OyDqV/7KBLSJ4fE0CTTFBlctTSSuROcKgxKEARvSdFG8Q==
+	t=1798321287;
+	b=5DRrhJX68KhyQ7+T0rS81cICzJXJhR6wTW0aYhJMnIfLHGdIPPHgwurCV33Z/pTX/t/S
+	 Nr4P8UTO7WDwdByBXfqYOlj2IQW4BHHYI5Gp5dBLT3IQRnSX6x9dntKoQCqqp964y+chu
+	 trWidYUBG4nJkKm+cOnJ6S1ZxdS9hGiu0HGuHbcwcCJaFKWZSJ7X6SxJebYuPB70lriHb
+	 ReJu0hvT9G75laYZ0HuNDRdY2p1lC6tIfaIALEPgcfhgWzAAvKpz2WaoFSKWhwQrMzOs3
+	 B2KxSjTg3XXYMvfqosD5wgwyXspgL2v9WdnHOGGMXm37fKIX5IgYrfKBW+FC2mBUPHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798321175;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798321287;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Content-Disposition;
-	bh=Czi6EwUEDroB+zbuUwdmBX8mLvqRkfehL3XGD4CqsA0=;
-	b=yopvchnZoIy0pXUl7OsBaG8ONsNWPBPWAtqIXFGFMiG3ucmxxkKa0srLj7az/79KQzUf
-	 EZTz2AMX+MPHA5/ZiIrQXNf9/BBoNcwiI0WxTZswJ0sa/RX4K4gEaD3h3g8CbUwh3cDqP
-	 /1xrLC8MFhVIqi503zqvOpIINYcxunoblaxxjG2QRgbw7ECB7qjnYTV5puaVSvfsHzeSR
-	 ywF8jMQOjqSAQL+y4BgIigTBoNevFgJSixv8MgZ9nWp+dobwiNbg/FuMmHdwPoKMInIDZ
-	 m7mhmnXP9v5rsb2tTBNN+bY6b3p17CI8kUQXTsVWElmBjvXM46mP2UgzQzTcDoqeHig==
+	bh=dzDU0PJ3ttaQAWZk0y4qR9f/26PDUq5Nshv2yFLOK2U=;
+	b=ZveMnd5i2e8iVUmkHOdHI1jn+lEMQMQH31RH6ifeo4hceJ76UHrKpR+0LF20WTZ2yFlF
+	 1rOPgyCreKfwe+zxShL9vse7B20g+XKAFgf9sJIAivSuwsITfbEBInoB3ls0AV5CpK4KV
+	 7p69oGA8TpSl/ule5hzJ7dVaSHQWQqEW0ZX292z1wNDHdHp4myJcIFvxAED9gCGD9lGCa
+	 gbybJc3d2zqbzY1Edn07wS2Ax/iDlsC2+CFJhTjm8X9sp3pbdgP4/OvMVwPg+RK9cBPWe
+	 s7RPKQ/D1ZCCwuDQHO1IV63H7htqaxuFm9sPIOBmuJAtj47jOEWF5z4AYlgSWBKendQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="UTDX/veo";
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LFIYpmrZ;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39017606A31F
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 21:39:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39017606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2169E606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 21:41:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2169E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UTDX/veo
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38a3a7cb097so8138332eec.0
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 13:39:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LFIYpmrZ
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38d1f92f073so1613774eec.1
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 13:41:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798321174; x=1798925974; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798321286; x=1798926086; darn=vger.kernel.org;
         h=content-disposition:content-transfer-encoding:content-type
          :mime-version:references:in-reply-to:subject:cc:to:from:message-id
          :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Czi6EwUEDroB+zbuUwdmBX8mLvqRkfehL3XGD4CqsA0=;
-        b=UTDX/veogiYA6Zg0lT9fHIBxb0C/K9f6vrujJHqhjp4UUgWuEmLgfYeGruHoyVty2N
-         GbmnE4AAf5IUsgrJUPZms2TpzoR+Ue7uaQH3xA5IDJnN5phiV+9v/VdkhHI1t7oJfdjN
-         GPuF+9Xgu647OvHjoP+y6dEpMaudumRGiW6bbDLXH0PXb5T57+OX4AscO4kSxO0VGVfW
-         nCk8kHMaoTqNySDiHAIz0qgfgo2jlKi7x+FzVCiKt96IssUEhjsfR+zYz8Rp4bFDF4fY
-         BoVspXnybdUUJLpDYIPe1mcCX7B0sqxgmQCfwggb3DE9FpSDFk/6+u45eHsnRHOQcGDA
-         glUA==
+        bh=dzDU0PJ3ttaQAWZk0y4qR9f/26PDUq5Nshv2yFLOK2U=;
+        b=LFIYpmrZcn/laPrsirGBlL0wDk06oqDQwzO8h3rFx2aB0SgZSah23EJ+NSzwlTt/06
+         Gl4pvAt+EEFci+NBMmRdpH0azUBxmWHV8Ycmgd/2h9K10AC3NgKSNGlmNdNE0EEoMdd3
+         vOCsCR30xAA7XhSWZ5NUXPEu7AM6JkMvuS2Z7niuSSW7HeJ+IIclEFG6nOy8XKpxQDL9
+         wpg3x3AOmbDSfhSFErSjys9JTY1xPgAA1pSmTSN2kVP6oXipWBcLi0iA4vwCBzOWOomU
+         n/PxNAopynQlXw8PIj5jDGTFBU1clnBauEcKpVY7PD+m10W8IyOKX4+/3Q/lFo2OeYl1
+         nqyQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798321174; x=1798925974;
+        d=1e100.net; s=20260707; t=1798321286; x=1798926086;
         h=content-disposition:content-transfer-encoding:content-type
          :mime-version:references:in-reply-to:subject:cc:to:from:message-id
          :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=Czi6EwUEDroB+zbuUwdmBX8mLvqRkfehL3XGD4CqsA0=;
-        b=THExC8E6Q3x3mWgb6AlVLrmBtXC/17jlgAy7Lltp5FwPb/TpFH1JLeRH9AZ8+4Z8KE
-         UkZO563sp14rwr1sOPA99rdNemEo5lo1S/h69JlXkgaTk4SpmXpUDdYtixZCPs1rS2q7
-         GQdvPQJHe6wYFzQxOWZh+3zN65o9VfAcre9+QrFQOa5kkjgXqUyEmQziq7wG/uNrH0ay
-         N+OF5/dZNltvNRBo1wgXp+2VWemWPlnHEM0rqdxXRGNCubxjlMgskgVmP8nYCspGdVUJ
-         wAqOjXY11Q8yC6geleqOwipygXAJeiysBqwNeo0FvAGTIKFzVlYeZ8hFIt44ju4WUMww
-         rltw==
-X-Forwarded-Encrypted: i=1; AL+hErERS5jglFIEXBWz/Xyupj5e3DziobKjVfhWM5BUYm19X+nN2NxomKAGaiDNFGb5FtdaG0PlrRHRwfrbmLQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEK+CDV+UdPLsnze3jQOAuLbA+wdrA70PC5mU1pZex3viz9W1MY
-	V4xqyq1I+qvHcAHiKhwBHcyAs2Lt6/GpuFW+NadI1cbI1thbOUj+6iCs
-X-Gm-Gg: AZFdTZfkl/O0tuMaXjnbyfb6kjRqc4O7+MAJ02WLJlJkSitVkYVFKPLvIbK5mfaGK9y
-	68H03kyb8fN8f/gh3Ky9tjqvInhuq+lTez4ewrnHnBxPyKJ1IRZ1z+G6bYBBg52TmN4u8QDVbRk
-	1qzZRUb0O3Q7aLQ5sQqEkHlc5UT1FvZZNd0Zm+ClBRpEf4LFljzth3bBczxc7g1LPsxq/zbsuqC
-	ZLHNqs9F8VZXRLRk694PWzo5ZNGzmPgH80CDfBK/uNcB2LKBhSrhlnuJuAJ/EPcPFYYrSqLF0ob
-	fgU9fqLxZH1GLd3PdIB9jzi0C+mXkxjkTCy1IOazIhcffscDmBTm7nmyknlJcXQYlSAkcs41FeS
-	C88BYL513GJtBqUZUoO6zsPOdt1KGo3fLiegzCAMcIdzt5sHqqtF8sxZKYbp7C4cTfH2O06HLd2
-	mDVSsAq3NQJtORwMduGLhi8RaWd9KHkMqdqAIGIPkVAQDNgOXzvdWNeemVQAaI86BQ2dILs/92r
-	3DDuK/SJcVPIgNg0GmtVywyjyRq1g7mB6xFYIAxATg5KA1/hzV/Py+xmWaLFLpodOkentZogYlO
-	1PwqRhYfxWQuwaGBJojV9pMrbVUTdykIDrCr41JnEyUsMVuTVTITusiU3g0KfybJ5NU1MyljJun
-	+oja+GN3qmJ9UdA==
-X-Received: by 2002:a05:7300:d70b:b0:38a:a854:b707 with SMTP id 5a478bee46e88-38b2787b7edmr21401290eec.9.1798321174181;
-        Sat, 26 Dec 2026 13:39:34 -0800 (PST)
+        bh=dzDU0PJ3ttaQAWZk0y4qR9f/26PDUq5Nshv2yFLOK2U=;
+        b=xEPRzB7PQUyWKUc7bGMwVZCBkeLsCubNWJ69pLXmvy6E3Rn4kdCRaLmZ40HGP8V6x4
+         9Aw4IjXXr+MMonXjYfxbXCg00ardLobrrhtWAjSiOqyni1ZvfXuzXHgaxukoaXGWqE4z
+         Da+wLrVrtwyql+AFDCK5jrQY7i+sSHvkImTLVSv3s7f10p48pkKX8dhdJ4VmiizLGPYK
+         9QIfBH3/qe8/McJ00Va+8svJD8CaOvSwm+ECNvQujj7sZpL5rfQtnAx0TQkLazoygpWt
+         jXjHV5eqsIvCzNYI9BOyK52fdct/Ma4GIMBW60qn5soy0RPpeLy9C30+fDNCNOTajI/3
+         zOqQ==
+X-Forwarded-Encrypted: i=1; AL+hErEudOfm/hJhe+G0yd7BM4b3BlIknfvCz7btyKAbJG7J8L092hj/0g9FLYm0mp9Bm8EbK0CgJXaCnqvWkQs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGzu+IJZkWd/B4pLoRGLiXPnX7e5GH8sGjlTjKO3QZuF+Ie+8aw
+	wDT+GDGOUDa1GtpVp5oR0p13dAz2Yl1ObzBEZHB1pyr1gI+5tdwsTRmf
+X-Gm-Gg: AZFdTZdXNe9ZPsuzQK8RJXkngWvCyCCtseQqdJq3x+rZOHuasJUmdIlQKHHPMBPodPA
+	NH/xaAkrcYkfw0HqgJ6Mr7uyAtWoYZkB9ljM4OgvK5RVoFTJr+MA0fTPkzJ6eHuRegeF+idEvIh
+	s2Tb30zg1xhAKkie8ViHfuLaJ7VJLyG6jfv83dPx9/3IIHAkMxZ2Xp9VTAqwoGvAMeoAC81bRRb
+	eFbCc2GPLX5BRJ3uZmNRL1C8DBHm9lSDF1/nEuVC2JtgqY4ZPQJtVvSsziRknQJc9yDhnjpIxWm
+	AkY+K/hMH++IltTkyqU/E08obkBbnjW7zFK0R6IMSp+Xzwkw7sRJD4UUrt+L4HSsi9cSGS8MlqN
+	S0ePf6T0pLtvvA3NwYEMtGaloNedBvlMbJG1ieEgWzJoBuSDvlPhHjBKLirpR7z/4GBMam8i+JE
+	QSI3eICNT3qUeK1+KBNn1SeEEOdbKN7cqBjE1RTgbl8AHfKz7/8Yn9uuK5lutOT/7130LTgKpT6
+	txSoEPf1yuVOnTZYfob6JdFoldqNWQvDDHUQqCEpcHsrrZNAN5J7L5GKuUM5H25xb91Vw5SSVAe
+	I9Fr09zZgXCR5Y+no/DAfOMLpZrf92n8An64wql74RmOIgSGznndFfHNW0Pp+8WcM1a6CgbivMx
+	S/gGilG6x3DEaBw==
+X-Received: by 2002:a05:7300:115f:20b0:36c:a3ae:936e with SMTP id 5a478bee46e88-38ad4a4aeedmr16966929eec.5.1798321286134;
+        Sat, 26 Dec 2026 13:41:26 -0800 (PST)
 Received: from localhost ([2a00:79e0:2ebe:8:9448:3a1:219d:d761])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1d542840sm28498601eec.20.2026.12.26.13.39.33
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d217346eesm27288049eec.2.2026.12.26.13.41.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 13:39:33 -0800 (PST)
-Date: Sat, 26 Dec 2026 13:39:33 -0800
-Message-ID: <405e3f13529784cb852e5a11a01a1e1c@gmail.com>
+        Sat, 26 Dec 2026 13:41:25 -0800 (PST)
+Date: Sat, 26 Dec 2026 13:41:25 -0800
+Message-ID: <87a186e741e1adbde8fcb54a4838fdc1@gmail.com>
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Chen Zhong <chen.zhong@mediatek.com>,
-	linux-input@vger.kernel.org,
-	devicetree@vger.kernel.org,
+To: Hao Jiang <haojiang@stu.pku.edu.cn>
+Cc: linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH 2/3] Input: mtk-pmic-keys - Tell press from release by the interrupt
-In-Reply-To: <20261213-aries-keys-v1-2-1ba26a95e838@yahoo.com>
-References: <20261213-aries-keys-v1-0-1ba26a95e838@yahoo.com> <20261213-aries-keys-v1-2-1ba26a95e838@yahoo.com>
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Subject: Re: [PATCH v2] Input: max8997-haptic: cancel work before releasing resources
+In-Reply-To: <20261213141840.3543679-1-haojiang@stu.pku.edu.cn>
+References: <20261212093039.2754117-1-haojiang@stu.pku.edu.cn> <20261213141840.3543679-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,55 +104,60 @@ Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
-On Sun, Dec 13, 2026 at 02:04:20PM +0530, Venkat Yadlapati wrote:
-> With separate press and release interrupts, the interrupt already says
-> what happened. The debounced status read back may have changed again by
-> the time the threaded handler runs, which is likely on a slow bus such
-> as SPMI, and a quick press is then reported as two releases or two
-> presses.
->
-> Use the interrupt when there is a release interrupt.
->
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> ---
-> diff --git a/drivers/input/keyboard/mtk-pmic-keys.c b/drivers/input/keyboard/mtk-pmic-keys.c
-> index 6f14318f3b87..401e7143185e 100644
-> --- a/drivers/input/keyboard/mtk-pmic-keys.c
-> +++ b/drivers/input/keyboard/mtk-pmic-keys.c
-> @@ -207,11 +207,18 @@ static irqreturn_t mtk_pmic_keys_irq_handler_thread(int irq, void *data)
->  	struct mtk_pmic_keys_info *info = data;
->  	u32 key_deb, pressed;
->  
-> -	regmap_read(info->keys->regmap, info->regs->deb_reg, &key_deb);
-> -
-> -	key_deb &= info->regs->deb_mask;
-> -
-> -	pressed = !key_deb;
-> +	/*
-> +	 * With separate press and release interrupts the interrupt tells
-> +	 * what happened; the debounced status may already have changed again
-> +	 * by the time a slow bus (SPMI) gets to read it.
-> +	 */
-> +	if (info->irq_r > 0) {
-> +		pressed = irq == info->irq;
-> +	} else {
-> +		regmap_read(info->keys->regmap, info->regs->deb_reg, &key_deb);
-> +		key_deb &= info->regs->deb_mask;
-> +		pressed = !key_deb;
-> +	}
->  
->  	input_report_key(info->keys->input_dev, info->keycode, pressed);
->  	input_sync(info->keys->input_dev);
+Hi Hao,
 
-Sashiko's concern about IRQ ordering seems valid. Both
-mt6358_irq_sp_handler() and the SPMI PMIC IRQ handler dispatch latched
-bits in ascending order, so a quick release and re-press can run press
-before release and leave the key stuck released while held.
+On Sun, Dec 13, 2026 at 10:18:39PM +0800, Hao Jiang wrote:
+> max8997_haptic_remove() unregisters the input device, puts the regulator and
+> frees the chip without cancelling chip->work first.  chip->work is normally
+> cancelled by max8997_haptic_close(), which the input core calls when the last
+> user closes the device.  If the input device was inhibited before the platform
+> device is unbound, input_close_device() skips dev->close() entirely, so that
+> cancel_work_sync() never runs.  A work item queued earlier by the ff-memless
+> timer can still be running inside max8997_write_reg() when the chip and the
+> regulator reference are released; when it resumes, it calls
+> max8997_haptic_enable() and uses the freed regulator, which is a
+> use-after-free.
+>
+> The report below was captured on 7.4-rc6 with a synthetic MAX8997 MFD device
+> model.  debugobjects reports that the work_struct was freed while active, and
+> the KASAN stack names max8997_haptic_play_effect_work as the user of the freed
+> regulator and max8997_haptic_remove() as the free path.
+>
+> Call cancel_work_sync(&chip->work) after input_unregister_device() and before
+> regulator_put() and kfree(chip).  input_unregister_device() removes the only
+> source of new work items: evdev_cleanup() flushes the force-feedback effects
+> through input_flush_device(), and input_ff_destroy() shuts the ff-memless
+> timer down synchronously, so the cancel only has to wait for work queued
+> before the unregistration.  The call cannot deadlock: the remove path does
+> not hold chip->mutex, and the work item never re-queues itself.  On the
+> normal close path the extra cancel is a no-op.
+>
+> The same path also leaves the regulator enabled, and the PWM running in
+> external mode: max8997_haptic_close() is the only caller of
+> max8997_haptic_disable(), so when close() is skipped the enable count taken
+> by the work item above is never dropped and regulator_put() triggers the
+> regulator core's WARN_ON(regulator->enable_count).  Disable the chip after
+> cancelling the work, before the regulator and the PWM are released.
+> max8997_haptic_disable() checks chip->enabled first and is therefore
+> idempotent; on the normal close path it is a no-op.
+>
+> Fixes: 104594b01ce7 ("Input: add driver support for MAX8997-haptic")
+> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
 
-Did you hit missed presses on regular taps, or mainly on power key
-wakeup from s2idle? If MT6363_TOPSTATUS reflects live debounced state,
-we could report the edge from the interrupt and then check deb_reg to
-reconcile if the key has already moved to the opposite state.
+As Sashiko pointed out, this belongs in the input core and ff-memless
+instead of a workaround in max8997_haptic_remove().
+
+input_inhibit_device() does call dev->close(), so max8997_haptic_close()
+already runs on inhibit. The real fix is to stop active force-feedback
+effects and ml->timer in input_inhibit_device() before calling
+dev->close(), and skip ff->playback() in erase_effect() when
+!dev->ready. That keeps inhibited devices from being re-enabled by
+ml_effect_timer() and covers all ff-memless drivers, not just
+max8997-haptic.
+
+I am already looking into fixing this in the input core and ff-memless,
+so I will handle it there.
 
 Thanks.
 
