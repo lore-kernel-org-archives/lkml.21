@@ -1,53 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.190
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798247909;
-	b=ok+t30AVOHWkDdtmtJQaVbfIukN6p+zvE2FD5aa3Qui97JFBhphwyzLJ1dgSCTxS/NYg
-	 Rw1BvfoZi0pLoYVxXdIpXPZ5UxH59cCAUAnIU3Bbq+eXKtRVTA+D88IkFKc9mqew2clxi
-	 0N2SQmKXQdyWC8H8eAmaoZpocOQV598+0+J62Sq/mvA2++tPXqXPMFvjlnMvwWhhsQ8ib
-	 AzpA5CuyBa760F9yeJLKlALTVIq8XLNWaiKMlEF08F/FyVxI3+GpZqYALfMacJsOZzv6g
-	 dvFfi0iNUf9PuE/SBbZ4A75YJvITLuchD3nR/tKLxgkhXsnCUrq18qOjyG0TmpH6Dqw==
+	t=1798247987;
+	b=spbaGc5WfXplbh8exTCKkgEeegESUR30DIcbTXAX77U2l4xkn7DBVDmf3/T+G7TGUJnz
+	 kSmgJxb38513p7N45Aw3Uw7SkUpaoxjyRv3PK1p5vZqY15DbZbcA/SZv4vyKQVH5s7SCv
+	 i8JuIO85X5lzuV9+XplPkn4fRASo2WAeDxx07r8/wRZ2LZH2mjvwRjLCNAYfBBkMpgtRS
+	 Nrm318ePNY2DvnRSAp5f2gF39kNRwghBZpTcCQgUlfhGuMzr9VPDYMB2mbCJovlGDYOnF
+	 RToMXGcux17GH+qC16HyLN7RzNffsyZGzj9dfs3Ihasr+MsmVlKaSuXzaDEtDp2kNVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798247909;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 MIME-Version:X-Received:Date:In-Reply-To:X-Google-Appengine-App-Id:
-	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:
-	 Content-Type;
-	bh=fHKEKHdPjoZhYVJRZoCAKKckDq3mCm+7VXF61UEPMbE=;
-	b=MTsG0RF++orf50DEffTk7Nn7T30/OsADEwq8aEVUP+eOrJ/AIbb+9NykElUKK05Ui16v
-	 qOMkCt6tPDxS9d+et4s4SmFzDLz00XaCbmqd8Ls1JDLWsezL+F098OPrh9rmCYaNpFIKe
-	 5wH56RlNWOJHw4VPu4UtK80i/UvIjKsDeh509uH8JBYKaE5QvKttWpTEo2zFEEtLYxVUp
-	 Rfi5GW3s2LtoC/m1h/pJww2PiiW+tOyyB3RVC/C328GgjwcQzBYG9HR0yYwS5CxoGksNp
-	 ib9CwOV/x87sCQnHV+5ObVmDk09NO1ef4vV3B0d2GnP1VdL3vUTY0UwEF8wiVM06rXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798247987;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=7APYr3wrS5yE0J81R7Ic+gdGmteZinselq1IHVP7+8A=;
+	b=2laTZg4dGkD8MKS5CfvVXDlNlcJTkOOcEdjaI/w6hIT0dg7gS0xGlmn03izytJHZrBTE
+	 cjsER1dY2L5Nmd1yqG9ugKEKdcMA7NZIh+er7wXYulO9qFKDBczS/YVBQnwSzosVarZKk
+	 n7Ec624jm7Fm+HLMlpt09qewXbC4YQqnLf3/aeRzVVBiCRSAiH2vsuHnpAaeUmTk0wa0m
+	 H1x7CoxNQSEYyURfD6QCVU373xBJlpUwtGZNbH1BAIMBsJNUk0skgTr2SGPKEoBw/E9dS
+	 nWaJQiMEZFjVSUqBg7jLYBpEiS4Smib0LycGmcwps1AhkCNg7sGdlyofB4IR0j/Y4Aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.161.69
-Received: from mail-oo1-f69.google.com (mail-oo1-f69.google.com [209.85.161.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=djIkzQen;
+	arc=none smtp.remote-ip=203.205.221.190
+Received: from out203-205-221-190.mail.qq.com (out203-205-221-190.mail.qq.com [203.205.221.190])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54CCF606A320
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 01:18:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54CCF606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo1-f69.google.com with SMTP id 006d021491bc7-72f754f5135so3502744eaf.0
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 17:18:29 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798247908; x=1798852708;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=fHKEKHdPjoZhYVJRZoCAKKckDq3mCm+7VXF61UEPMbE=;
-        b=u/wWTMvOvQEswl+7iL5P4yhL2xdwD/ZQWsuSlug7EUeLRKWNgZiEzsM1CyVSz4QgWl
-         DHBpOFUfCGZ5p99c/9ZG6o28X3Ljb3UEcbsIHZV75cufQg8x8uI7WZbDNX7xYO3h+rdg
-         Nqqbk16ksy1Ommk7hhEqWXn09MmIZftb0y67cNTwLzYq4s08b1JMrJlhyfz+HvMbeSFd
-         fNBNOviNXiQdmTsVp2T3D7A8J8HLBi63O5iWhXkKBGT5Hrc/tFYFNFj+oGm7j5ytZMhs
-         mIRFP9PEjzuRZUARr3ygvNQ41zvcsk6nnfJH7J8ThE/Ob7ftnQdj4AbRE89HRZdFuQD4
-         +VVg==
-X-Gm-Message-State: AB4q+uEs/k+FJf43Wd2u0N2m+dp+P2clF84/mvIT2D+QrZHUz1GsjDMj
-	fdm9b+i/cLwja22TPWryZDAeGSCjpsZqoym3aPfrAaoylq3Iiia43ZT0XOteWC4SJyIWTw5mjTl
-	QXLYx2dNC3N/rqkNcu1OsEPtJs/y+2UuQx27OawlToVU4Qe6Qyz9PDFcuhJI=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E79EB606A31A;
+	Sat, 26 Dec 2026 01:19:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E79EB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=djIkzQen
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798247974; bh=7APYr3wrS5yE0J81R7Ic+gdGmteZinselq1IHVP7+8A=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=djIkzQenh3EO9fyKyZ0McItWhKV3cgaqYNHrkTF17sMW5NBnFtSjIp55LJ2JoJV9T
+	 yuU+iQlTaHuh/cRBbc0CAiHOtDSTF/jy+gYCUzXgmBh5Wn6c1ynCAFsoScssvtsriB
+	 1rNLUexQMdY5aP94O6b6Cq0yw5AzRyxSGdqoO4aI=
+Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
+	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
+	id 4E0A7EE2; Sat, 26 Dec 2026 09:19:32 +0800
+X-QQ-mid: xmsmtpt1798247972t80ka6y0s
+Message-ID: <tencent_66754DD8BA534817B1DCC81B37C9E08E8B0A@qq.com>
+X-QQ-XMAILINFO: NWEwCzsFJJ7KBeKtscz8F9eyijSH8NOesIw8TMabxZqTToqDv6NfabvSjf2Klt
+	 RXj6gPCf74BQ6jIKVrAmVSPYCxcPRZ2ZL22zihMb8abZD8S9+GJHULhles5uIW8AjaokWLyrvFPL
+	 /c2jTMxOwSO2RFn7EL4HOUSyjI7sGAnk8XNmaoTtbQHQ4VT6q4bqvc/w4twyGzTZaRZSiBE9BS4R
+	 7xFCANEDAa+KsEQQ6ibChGIq2Imab5+0AFtIUtb0PLNEbtnUCwHnutJ8KbxqcMbRn/XWcSePjz1c
+	 VLcihmYN+SaFGo/x2SFRREQGcHe9jB0t3+7KZOfVUKlC7bxSmNBHBom2snme3kxSS2RYVtT7ezBd
+	 kTRdcQMwbDaFHBPivDk6lvtovFL2M8qfoACoUPa6qrO22hkBvrKYiVQrmArQOEXggGwN5jSKb31m
+	 GBEH+VBSAgIdVj4p/7nCvY8lw4tbzn4wZl3RsAZzT52Ji1GjngTsIjyj0nlE5qDi0SMAFWtIkuRY
+	 CssOp+/PXtclFxZAEl22GabQ7aoPtoU93jGq7FjfQR4R920k9uFMvY5C8eyQ0gH9WJ/MQpo2UprL
+	 Y7VLDpwsHbuW5x3ad2iGn19Ayj3V2q8pH83C5hdId+YFHwfl4Vq5SG4P+FQLSYtNTib+9WLFm1X9
+	 QdzLZFlJxqxHDriun6vvcbIFxrIqzztMpmzL8Sg+hoObO4pEoUM0Fuj9yh98uzRKaFj946N6n2FX
+	 6kCZxIOGuBp1KAzjc6m1EzlhqIFfesP7/jAERfLBJWBB5wYIkJg/qN2RcA21O/5i63h+GkBd31Os
+	 wbotHRAwTof2J7hDco7Sh89bsPDUA0tCMALDhNH22iatA7hUCQeguHCyQkyZcPJCtguI66TU94Nb
+	 CU5zYwLGAMij2Tp1/8lhM41prI/zHf9D/FygAkQEoG+87+Uq1YiX5imkKvMHcTO3aoSA9IvUuixu
+	 evFwgXLLMhkD/DTUgTxhHynbgsyuWQh6LVUd/LNrkw6jCOWuYohoKdE+VAkmjw3FKnZ4kw9ffIRx
+	 JG35+AfgtsgYsrIRu/VGUZKG1hCxdtqRuc5lpHRsf3VO52PJxB+LLWODynUwMzutNpB5C4qsBAsN
+	 JEngnW
+X-QQ-XMRINFO: MYTJVxP1dBxwtiABCNfZE0rVJLV6TFYRrQ==
+From: Shuai Liu <847807867@qq.com>
+To: slava@dubeyko.com
+Cc: linux-fsdevel@vger.kernel.org,
+	glaubitz@physik.fu-berlin.de,
+	frank.li@vivo.com,
+	syzbot+0bd31fddddb14dd36714@syzkaller.appspotmail.com,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] hfsplus: reject reserved CNIDs for the hidden directory and in lookup
+Date: Sat, 26 Dec 2026 09:19:32 +0800
+X-OQ-MSGID: <20261226011932.901266-1-847807867@qq.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <1bf288dbdc3a178094167e7449b213dd2277be8e.camel@dubeyko.com>
+References: <1bf288dbdc3a178094167e7449b213dd2277be8e.camel@dubeyko.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,20 +83,16 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:4441:b0:587:ee90:1971 with SMTP id
- 5614622812f47-589a3a75789mr12272418b6e.62.1798247908423; Fri, 25 Dec 2026
- 17:18:28 -0800 (PST)
-Date: Fri, 25 Dec 2026 17:18:28 -0800
-In-Reply-To: <6a906011.4d659fcc.734b4.0010.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2f15e4.53970c4d.2a0f3.002a.GAE@google.com>
-Subject: Re: [moderation] KCSAN: data-race in cpuhp_bringup_ap / cpuhp_should_run
-From: syzbot <syzbot+7a8157b6d979dc7367e8@syzkaller.appspotmail.com>
-To: linux-kernel@vger.kernel.org, peterz@infradead.org, 
-	syzkaller-upstream-moderation@googlegroups.com, tglx@kernel.org, 
-	zhujun2@cmss.chinamobile.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Auto-closing this bug as obsolete.
-Crashes did not happen for a while, no reproducer and no activity.
+Hi Slava,
+
+Thanks a lot for the thorough review and testing, especially for
+checking the crafted volumes and running xfstests.  Much appreciated.
+
+Please let me know if there is anything else you would like me to do
+with this patch.
+
+Thanks,
+Shuai
+
