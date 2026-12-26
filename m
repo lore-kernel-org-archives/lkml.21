@@ -1,57 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798314980;
-	b=D4jGSd5Oe8p9BIC9ro5gPvBQ/D5+1RM9rmPpjnSexu7Ikwv/GkKfNDhgTspCyF6Tn2X/
-	 ZBHxJAbAPe4iO6+de8ctKh9j5JoVNDVMdxbalQMMj5FinPKSJJK+lvrWNog7krM05itxG
-	 ZCS6rbeu3w6UWU2NWDiMJoKqu/SQ33WzMSDhFvl8yDzmpELHqbuw83vDyFr1scVnEFwFu
-	 UF5dofhtQRz4JikPpz4eS7W4SwKFFMHUcn+M8ltiDcUQP9Ik8CNP2rpOVxnmDMFVZhtrY
-	 JNkxEbNA4Mms+6HAd5julARVODB7y5KKWRr9mw7UpbXHQiRqFwnrtU+Pq4oQxgP257w==
+	t=1798315015;
+	b=aBErSgtx/eEOOem/vrFZlCrJ1DAO7PIKPxfLKZdUAYk4gzFSzLxv74cjX5Z6VIxpNxkQ
+	 Yb9ciwtzYmLCVtOQc6hWJgZcP3NlE4IDfOW2uIm6em5ME9/g92hP6Q9a2rJuJWl6SGLDh
+	 vkRVSsVbhSb0UwKpypzrHbegMIjaXUmcYBaALMEEFQSUDtnTTooaOnEkh0MYOZZ8VRBuC
+	 f2mJIlk/cXvu4VbdSDGgh8J++uhqfZSPofD1NzTD1aRu8UL8InivGBRE6ClRKYhpC7/Te
+	 qHOYGI+V+zhvIzbahXbHpzE8yb5UeWrEvgKhAfxmetEws+BkrbG4wR/ZZ/8+PLp0+/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798314980;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=FYOpSenNBEpxhPe9zKmfZp7YTmBaRKh04h+2njfam9k=;
-	b=HpUkD8wxXc6nqdCL3N/r8yGdQCRZ5b8M3VpvT/VWj5B777Kkc4Akufj+7GiFbtrOElcY
-	 MotyL24EFWMxDHqno2hyvXC639TJijS16lTgu/FasVPrfXMr8J3Ov4IBHnUsoJDxUa0OZ
-	 jrsmBoOvjF7ljKnNXLo39Wc9PvY/C9BGVgj7cRVs808+it2zCpxwi84G0WP48BNzGm/+y
-	 YsJBfeBHEu0U/POFS1tUdSiEPS1BXx5mVXd8jf4DrmlBu+VZi1JwqMcQnd1Y6mlerQl5H
-	 ZfN2lUHuNqH+cg2o4jShV+xWNpldJNDjaCNrtUmg66M9t2rUcLdOElUbs8YpS+7z1yQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798315015;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:CC:Subject:User-Agent:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=HDQDO6tCgOEoRlAdGE18+XWDvdioITzh2FFKdcV3nFY=;
+	b=OXr6FUjfG2HkuJ7vdbyaJstZkHcLorIOKNiTA39vBFglU0DknmoWB1X+JpSogxUr0SZl
+	 FOHmXfnuiyDg4LrbpLwvExV3We4sf0wY+valsg82187dgQu0cN47nUIdvIxikAx50tHAn
+	 vxH4j6C3LUsOeAE2oiQO4bzLkfLxC/jGrvg7dDdtWEJ0pZkayewt763bn3hWmGVg8CvF4
+	 SA4V8kcfJIwcoGlhUxexZ3hTWQJENFHhpdPUf4KTNRHojSVRqXgoo1qFSMisR0QO99d9C
+	 CqtRSe8dk2xXHtFhtr/UdtlAy7hytYCbzEKG240ViIqSzzjCcHpEPd9TlWA+ZUmWZlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=SVqvi1a9;
-	arc=none smtp.remote-ip=185.70.43.166
-Received: from mail-43166.protonmail.ch (mail-43166.protonmail.ch [185.70.43.166])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IGtYFnBj;
+	arc=none smtp.remote-ip=209.85.222.171
+Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66DA0606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 19:56:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66DA0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A467606A31F
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 19:56:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A467606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=SVqvi1a9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1798314977; x=1798574177;
-	bh=FYOpSenNBEpxhPe9zKmfZp7YTmBaRKh04h+2njfam9k=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=SVqvi1a9CHQQupDZSlrQffimVI2zEtQv1LqKeFKYVyxlndwN8LlbxjxczYNuNC814
-	 qFqiI/Ac27LRPmyRNe8l6zPD84Q+zKQrJakeKq4qQAmantoG0UJd0bxGbZoTKsZ0k6
-	 DJN4OaSswoPQh42HW9K6OeapxWfcGhS/BkECsiuu4dw5MGL+sWNcR+9Ll3+ia7gYcp
-	 H/7P7jJMzxyg341M7bppjBbUX07gLpdy2mXcxeZc+j1hq9XLB9e7YWJWrBmf+ldRNB
-	 +ci/4LTYtrK1eJkKI7gYlFdPr5kkUqoiBexe7Q6z2+XzoCmDivdQPWNiyq27+FLol9
-	 zf0/FjzZGaHiw==
-Date: Sat, 26 Dec 2026 19:56:13 +0000
-To: "kbusch@kernel.org" <kbusch@kernel.org>, "hch@lst.de" <hch@lst.de>
-From: BadgyHedgehog <BadgyHedgehog@proton.me>
-Cc: "linux-nvme@lists.infradead.org" <linux-nvme@lists.infradead.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "regressions@lists.linux.dev" <regressions@lists.linux.dev>
-Subject: Kingston NV2 (2646:5017): IOMMU page faults on 7.4, fixed by dmapool_align_512 quirk
-Message-ID: <z9X39ZW_RD7Ta0u5QaexrUpJr56-wESoacLbT3UM3iCK2wHZxOF65ALfejyvBQrztAudXAPCdvW9NMGkKXg2hhIjhgtCSO3p1QZK64jmSWo=@proton.me>
-Feedback-ID: 229614647:user:proton
-X-Pm-Message-ID: 2e878d0d0567b2c86749e282de6f9e22eb746f05
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IGtYFnBj
+Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-95302c86c24so537771385a.0
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 11:56:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798315014; x=1798919814; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id
+         :references:in-reply-to:user-agent:subject:cc:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=HDQDO6tCgOEoRlAdGE18+XWDvdioITzh2FFKdcV3nFY=;
+        b=IGtYFnBj8iGkeBSOck/ch/DW7qLyhv579RrxEKpyEX77rHCxbQ+5iXn4fNbn2suGVL
+         Gds1gahcFiaW2R90ZCoYmI55YLi1IbHvj69R9RLpGmcGgC5i0njzhkJB/Bz6OQ8gUiLh
+         f7lK7SzTpIyp5HcSPyCmsH8d2xXb/YiBk6/RQ2FxhQ048tpFKjQDRPk0YsbDUXmGT25w
+         L6vnqAXNv1/xsGMGrDQ5+WFqZ5DBMWa6dHM+twJDqQTNo1gmZD8SbJFg9Tn/jqDQ5PNU
+         23IV+lIVeOpGSTCj+Ecqzmaoqa2RNM4T08YtDOWXBGzr6HgU7ZM+1EQbP3E7jFZF63e+
+         Wtbw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798315014; x=1798919814;
+        h=content-transfer-encoding:content-type:mime-version:message-id
+         :references:in-reply-to:user-agent:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HDQDO6tCgOEoRlAdGE18+XWDvdioITzh2FFKdcV3nFY=;
+        b=i9mpdN7EUmSoe3FqCSSyVAZr8COv6SGSxkM6RwR7r5MwJstT8EwS++eHi/uKFHqi3L
+         qyw6LlekrT49zy3/Wv2IctSl9DTksXyI7MReFMPy7Y78VohQJ/YlmBLARkEhKFUsm+A5
+         Ch0oshSSF2QPKCazAQh4m4JEPdzlqLNOHtQzhcz2vRBwnScMS+mM/AHNq35T0SoFrgO+
+         s1kqh3AvG4bEA+fEZ762nSWodrdJuteRG2TlTeumvUSfKbPjbZawoccArbk4y1kb2TaM
+         MtnnmpDlqftS1UZR7XetmXRld+q8Pp9xQ5DvzB78xV8d02yBYOHOsDsc8lA9k9hL/84J
+         FrZQ==
+X-Forwarded-Encrypted: i=1; AL+hErFC6D6QPWp6aOtB1+pFhUQzxG8m277qMxl3CRAoq1tK3aucsVxLOec4PZq6GI81Z/zchg+IEm+E5qUnjdU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHScyY+7vD/afdQeTI0cCMGM0LdO/HIljwJJakLG5VWQiLHMEIe
+	4ZVFntWhfPSOUxG9UnzML/0tXnJHY68ALanbR6KI7fmiN8HXH8Xsf+Qs
+X-Gm-Gg: AZFdTZeoMAQsirfo5B6/XiPGWmwUWPcFBWfFcgeJPbSPeuPd3YYawrqpoh70tWQqnJs
+	5DqIVpK/FZpsmqFTJBmHRltaxB4T05Fh2s2KhtyckhWQmN5jHyQXGXUaKJYpemEbQr871m0TrPo
+	6PH0HSxUQZyjyxZjv2sI9WC1E9Hefjjre2b4ygzVS1fQEED7BR2RtYbpKNFiWINDolieAdzqF/s
+	ntp/+cJ7w+/jZWwgFBGQQL7pMxMRrL/Sd6Qcgo4DbFwvmi/uu+pT6H/xM2BA3ADI1cP3eW7UzWR
+	6oBIyhk7XSxPqwqdQsoFkEoG6a4nr9kkXA3UsF28FYZ1E0CJRNEQ31rhXNt/OkSdm0X1rn08MoC
+	H5eCVLbRtEX8m/XJxtTuqZRJkUDnk754B2cEfR9sBH917s2oIoI0t47JMPZ9IRoNgdmPDhbhwLo
+	nNSQNr8PDMb4mlMTucyjVCrbdNaZ4AdsTUSvOyQEz7k8bLXe4OdXHLIgywbBkwREeywj6DcJcrh
+	Dp41KY/sCSqEC3oEWyw3OcA9GvLyNUZb9lZYD8aC+TBBb3LHWWD9zQMSq4PQ2x0yc7qG0CnXB6N
+	FWDPsq5MnhZnCpY9HktDii2FtLfHhTxsq+S4QUb3eCcvlOpHFFjJUaxzSXcBEDDKV2E+XBa1dT2
+	KJIv8ROQU2iKzx6AkOipt6Avy1QJvCTKyc/HB+8BmKoRI13poiHV33dqRq17JIY3Bfg==
+X-Received: by 2002:a05:620a:4004:b0:949:727a:44e8 with SMTP id af79cd13be357-9562c5d1e59mr2936055785a.35.1798315014357;
+        Sat, 26 Dec 2026 11:56:54 -0800 (PST)
+Received: from ehlo.thunderbird.net (108-228-232-20.lightspeed.sndgca.sbcglobal.net. [108.228.232.20])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-9526c2bca86sm1729897985a.14.2026.12.26.11.56.53
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 26 Dec 2026 11:56:53 -0800 (PST)
+Date: Sat, 26 Dec 2026 11:56:53 -0800
+From: "Derek J. Clark" <derekjohn.clark@gmail.com>
+To: Aryan Sinha <sinha.aryan03@gmail.com>, jikos@kernel.org, bentiss@kernel.org
+CC: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] HID: hid-msi: Use str_true_false() helper
+User-Agent: Thunderbird for Android
+In-Reply-To: <20261226172347.4747-1-sinha.aryan03@gmail.com>
+References: <20261012154537.42113-1-sinha.aryan03@gmail.com> <20261226172347.4747-1-sinha.aryan03@gmail.com>
+Message-ID: <C4A4BA76-6EA5-43FC-9CAC-621FB8B3AA9B@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,41 +98,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain;
+ charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-Hey,
+On December 26, 2026 9:23:27 AM PST, Aryan Sinha <sinha=2Earyan03@gmail=2Ec=
+om> wrote:
+>Hi Derek, Jiri, Benjamin,
+>
+>Gentle ping on this small cleanup=2E By mistake I had sent the same patch=
+ again
+>on 16th October, please ignore that one and check this one only=2E
+>
+>It is still applying fine on next-20261221=2E Derek, I saw your v5 series=
+ is
+>also changing this file, so if you want I can rebase it on top of that on=
+ce
+>it is merged=2E
 
-since 7.4 my Kingston NV2 (SNV2S2000G, SM2267XT, DRAM-less,
-PCI 2646:5017, firmware SBM02103) causes AMD-Vi IO_PAGE_FAULTs
-under heavy I/O:
+Hi Aryan,
 
-  nvme 0000:02:00.0: AMD-Vi: Event logged [IO_PAGE_FAULT domain=3D0x000f ad=
-dress=3D0x81d60000 flags=3D0x0050]
+I'll be submitting a v6, shooting for Monday=2E Once that is up on LKML fe=
+el free to rebase on top of that=2E
 
-I got 164 of these in about 5 hours on 7.4.0. On 7.3.x there were
-none (max_hw_sectors_kb is 128 there, 256 on 7.4), so my guess is
-it started with 2e8e30b3cf9f (the revert of the max_hw_sectors
-clamp). I haven't bissected it.
+Thanks,
+Derek
 
-Booting 7.4.0 with:
+>Thanks,
+>Aryan
 
-  nvme.quirks=3D2646:5017:dmapool_align_512
-
-the quirk shows up in /sys/class/nvme/nvme1/quirks, and I got 0
-faults over about 3 hours with 1.7 TB read and 180 GB written.
-A btrfs scrub afterwards found no errors.
-
-This looks like the same thing as the Micron 2200, KIOXIA XG10d and
-UMIS AM6B0 that got this quirk in the 7.4 cycle. Could 2646:5017 be
-added too?
-
-The Kingston NV3 (2646:5028) seems to need it as well: CachyOS
-added it to their kernel after a user reported the same faults:
-https://discuss.cachyos.org/t/40636
-
-System: AMD Ryzen 7 9800X3D, Gigabyte B850 AORUS ELITE WIFI7 ICE.
-The kernel is the PikaOS build of 7.4.0, not vanilla.
-
-thanks and greetings,
-Ben
