@@ -1,80 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.55
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798323059;
-	b=eWpLOHIVV9lyqJGOZk8jHI0zzABcTsDMQM9gamBqj8bOyjWrFBlM2rer6islxjCOLv87
-	 l0IzjnB3F2Q9YfPdKYh03DEfDkYKMkXj2K4kJ4txeqTlpc0sLoMPrawbc5Bmu3e3+iGaI
-	 jjhhhpsZU2lPrdaC9+5oCMGD7k5BRlsw9W0xFAtkKA0SrpuITBW2GubeeTtdUDzUaDSgq
-	 fU46AQZEmMZIyvvVm9qCMKFCeREb80WHIXjFB9XxFIXeFp0aitUh1oS/AIb4mKKM+iBUr
-	 3G2wVMGQKbnKIXEf9cZTNH2gVFjil6JW/DyxoEyUd/110GhpjcR8BJ1uP9ikQbuK9aA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798323059;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=UIwCSp77rz2XozPl/UGpzO+sHMOk+2MNoBMj8wai5TU=;
-	b=QIaQ7tK665XqQoS4SiCz7F+CVYzunm6dqc0+nxb2jIWjyjwFmIK2tOKZ6qeAEmWXSE2W
-	 q4TMVnrzxnZd7lH5e+5KHg/6C8dMfZ0Wd9/wjplY9J3HcdXLRpq9C6CI6gLXZAguKFEui
-	 wDDCFF21PXcPlyyxO4B8PaJ9kcntwZAhBVbjkb3zN6LvNs1q3LZlWVaQFRZot85gnfFVO
-	 eSlO/LyqqjOC02xubAP0MyvKxkWOr+/qQkGTNo/Xk3izhYcTQ/X7vL4uTSRnNaIh38S1o
-	 aaih4+8JSH1OiMj9s9tO4TVQxs3BDiCo8CPKii+bmiXzLgNeml5XW6C3+v9p5vs6HTg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=soqUyCy8;
-	arc=none smtp.remote-ip=92.121.32.55
-Received: from inva130.nxp.com (inva130.nxp.com [92.121.32.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798323161;
+	b=dmsmETwfSx3ugUA9ryDQLqs4no7FQ8tC3ZVF8A8KID/QN3LzjWgYyTdrWciZxYasG2+d
+	 hzb4mFJ0fc+JjlFjGAKDrOPotzgcGBuSjiSlfryMJ2SXqo4zD1seDQfZgBJ0WJcl4+5o2
+	 VZ7ueTgPKh2UTKmZGqfi5BJIdGHFzcHPHxLz1KYldZuInAFyOhT7KQE7ptlDxjVxOA4LT
+	 xxXBCtWOFMo+ObtvBWFWB3SX+kG47MyWW9vNG2nngdnlnoY3W3MxoYMHYvGNEUZbePbnU
+	 s57USlLt9PmOzoVh1jZgPEZDYimc+3OiakA/H7eOHDwCw4iopIZwXuY8IVELmdR1MSA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798323161;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=j8vt3Y3M+TfZfYLfug8XxcOPfjY+3Sqr2HhDE/u9EBY=;
+	b=AzcitZfxXPLSBuwiqZJyKxQt2TXwzTcq08uOPk/CLVIpAiQLZOX0rRGVniysL4+8aBKt
+	 pWVaomvPhkpCFv6vnxWgRd5gtlwnxaNTF9vovF3JfXnzgg4ZfaTuHMrLHL6jNmoZRrjO2
+	 KnEoKVZ2K7jOZV0OwZTfOSVfcRXoHAPk8XIj7BcKEIGfg06D2/uS4RGr3Uu6W7o2hywEJ
+	 hw1PcVZ6gPjgTigq/TAINqJyw6DJ9WE4VtvJTV8YWq29oUX4JJ7WVCHcXZ4m0lc5FbXiF
+	 vHjJlxLn9n8Y4Dmr8WfI4oYKZ/k3xtHlKdG8FvR4ZM1nfIIh4q9WJVH9zougtaK8KKg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lYHeUj5p;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.46
+Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DCB6606A32D;
-	Sat, 26 Dec 2026 22:10:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DCB6606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4D04606A320
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 22:12:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4D04606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=soqUyCy8
-Received: from localhost (localhost [127.0.0.1])
-	by inva130.nxp.com (Postfix) with ESMTP id 7D13F600009C;
-	Sat, 26 Dec 2026 23:10:51 +0100 (CET)
-X-Virus-Scanned: amavis at nxp.com
-Received: from inva130.nxp.com ([127.0.0.1])
- by localhost (inva130.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
- id E4GIyb-Stupg; Sat, 26 Dec 2026 23:10:50 +0100 (CET)
-Received: from aprdc01srsp001v.ap-rdc01.nxp.com (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
-	by inva130.nxp.com (Postfix) with ESMTP id B766360000A0;
-	Sat, 26 Dec 2026 23:10:49 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 inva130.nxp.com B766360000A0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
-	s=nselector2; t=1798323050;
-	bh=UIwCSp77rz2XozPl/UGpzO+sHMOk+2MNoBMj8wai5TU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=soqUyCy8Ch87yiylevNA98QETb7J9oDvnkjfb0pkcsMKPGYsx4M5pO6SGndQnjE6y
-	 zQxJtcdSqWNcZanrh697U976iG0o2OD/u2HvnKvbHk1LnQ9nBfH9PcEo/Ut5B4iANk
-	 4MWBCUlGZ0bd2RYFoox9rwJYnKUBM4gnFeROE+PxTzFaZ1Oo5j9RHIKa/8am1N1KnY
-	 W6x2Jno8Ikd4r8ElTIxSuly0zLm/lQxWO3ey1+5elP2fD1C73iL8L0ZU3vpwR/JmzO
-	 5ChGS8SRN/me6cMbaDKPmI5OdZTtt6r+HmUId8ZKfPLHwgZ6CTZ4ouEnknOzGHs2AK
-	 mMwUULo7bfwhg==
-Received: from lsv031125.swis.in-blr01.nxp.com (lsv031125.swis.in-blr01.nxp.com [10.12.177.172])
-	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 047DB18000B5;
-	Sun, 27 Dec 2026 06:10:46 +0800 (+08)
-From: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-To: andi.shyti@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	peda@lysator.liu.se,
-	linux-i2c@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: vikash.bansal@nxp.com,
-	priyanka.jain@nxp.com,
-	Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-Subject: [PATCH v5 2/2] i2c: mux: Add NXP PCA9641 I2C bus master arbiter driver
-Date: Sun, 27 Dec 2026 03:40:38 +0530
-Message-Id: <20261226221038.4069835-3-shivprakash.gupta@nxp.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261226221038.4069835-1-shivprakash.gupta@nxp.com>
-References: <20261226221038.4069835-1-shivprakash.gupta@nxp.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lYHeUj5p
+Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-866d2f23036so926764a34.1
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 14:12:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798323160; cv=none;
+        d=google.com; s=arc-20260327;
+        b=UzUWEcFugevKNr6t+8D2XONPJL+PcYv/crSsb7kGTQdcOX9QUNZiETkKWlzhI/UuVz
+         hmppUBf/wG2flr40mk4zzRiEyqEZf2r7GC2Lulxk/cfkgUQO75BjN0HrmSpJEuFff8L6
+         O6Eq2dOgJQbfoxMNcKe/pqhU0H3rKfY5XjnFJoTY1M4u8pTL7mHxb1sTEWAyBWB7j2Ez
+         u9wDJoD5Xg1xqKUDSqGyXT8yDxBsRJbncoKqV920S+wAe0bD9Cs13DEK0hL7KcX1ciMN
+         64XmDjL1N0kF53guRBm258h9cMNgQZtUKB0hZabSi87+6sfdwQFAmQbV4UpZSe10I/e8
+         DoJw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=j8vt3Y3M+TfZfYLfug8XxcOPfjY+3Sqr2HhDE/u9EBY=;
+        fh=EAB8XtbzEjcT9yG+rlZAlyMJVQo4epvdYysjPgLSnOc=;
+        b=E7dkS1s73G5Gry+0oP1VA9e7XkMZ8ka5PLtHdFX5lXJbbKwofZLcQ8v7cs7c1TZSZX
+         0OW+lRBQfqGhxh1muxSYdcYfJ0ULoudsc0pCrAX8Btx1UyDIUoS0J6Qe4HGI5dEvNS1+
+         G/WZRXXtNAXdXlXXD7dIj9XXgXLCIzIhDRpY3qfA3/4oIQ7figoofWAsHAhKMAOzB/MN
+         pHURcq8V0d8VgDVCiHzL8FVl102WIaXEzMtw47mSCdC2nr/9hDUtepid/UwrztuBN5hh
+         S1l7xo+VErBjjQJr8r57St6UCT1lgUSD/2txzR9wo/QWbKj6138NrQ5L8FsuUKnMvI91
+         gyTQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798323160; x=1798927960; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=j8vt3Y3M+TfZfYLfug8XxcOPfjY+3Sqr2HhDE/u9EBY=;
+        b=lYHeUj5p01VeMYKzXgkFRE36BT9zH41fCjP7pgMJ5oKFzq4/dHPxJCok+ci6j8nYmM
+         22gCP7p1c9AF5rMXFrS1vMJmL+1+KlkmvmwUoeCXoifCsH1umJrt6IwbsPctSR76W0yN
+         FRXoYY2AT5Ieu+BABYTqcL6UmfwAUuxhgi6b+bSLcCukcY6H7H6avKdBJat2ZC0tAlpn
+         Wf3a7SZsTyCxjemG6dtTbo4EYNc8rUtA/Sqw3ByAxbHEf2GD+JDo29eYwPj6qJQhkfhJ
+         kEwDXooFi3sGxkGJ4kwuLOaZmtsVF7/2EFDTWew6rTY9wsgtUnqTTLpdejxzirE/lAts
+         FC2A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798323160; x=1798927960;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=j8vt3Y3M+TfZfYLfug8XxcOPfjY+3Sqr2HhDE/u9EBY=;
+        b=FoT+D2VU0hBwa0EhgtzoFWLcZbpuCglbtLCqCcq5txGVfe65n3pfVnR9/o+ZwWKOSR
+         vJtu1QQm2HAR2SmDaxXTWGLP6c8LfLR8LALeQM+qTRDQzmIHV98xah9rodS6JaZKH4Br
+         Qu1chVvPjbIVE1Qs3s8sycTUhAjOIoBsrPahThCfETRhqtzxPdy07b9fxp0oIoRGSLR1
+         cm9MRETsD9DOrxvVpGQOE2AHZ8J+6GFOPp58SveqkefQU4d+h0rTs9cgrfj78Ulyf0iu
+         tnK9zx7Ezy9ZmueWdumx93MJOZ+WhwbjxFdlbMvkhVN9buZcY3K9m9fp5LOEfiH5PXR3
+         JH3g==
+X-Forwarded-Encrypted: i=1; AL+hErHLTYUQdvNH7tyPT5HDz17dSDkInHU4e/z4ZUct47VikL9tpFdLrsFMUBdPSR6UnCzNabh3SjRm5MIqPhU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHN7BymjuXyzkmNx3oR0dnxsaCuypn9HgYBWnl0NCLdOA3vbBe6
+	U+QMlHoGJ5JnLNCp89neukRQbvdRDccI3opmufZa1Jfm8kpZYPipwGNjrANzqR4XEHNs7OBxUN/
+	GcYsWhdqY+tqZYY6waD3rHBJB/jG/ncY=
+X-Gm-Gg: AZFdTZdyPWE46VYRnsflmSAlAA3s1mMGffG+kXE9jzZSzZmZ2k189HA2hV6n5dZJjSJ
+	InWSv4XvjLwhHWtbKvBSg0PHIHh6b7rwbFM3/k29MO9WRqEmuRxq7O9kWzHnDUHn4jFvjoqIYsB
+	dQA8PnGsw4nE+JRiSuxheOoBaxkg8ptjVd3v3QVNae03RrCz7ESmNvNBf0fdqhBiQKQTOiUOx3/
+	WQcCdj/tiYYxZX64c0Ovi9zGHh7QpaRdYoQ3CArD2xhhCX5wfHK1hPlUpv0Q7vD2Li7pPI5SC6B
+	xFk5JRJccvI+QRxTQrNqTdNuddIT2Q2auxDuV3XLoLYkCDupspAiTh9E8+PFcutEZPGQs35Zo+A
+	uN4BrmHwxVoMMIQV9CwYWrvI5vAxIzDLg00O68+Gfj/M/uIwrLTZXCSKPI7252TERD39KQ8ZaT+
+	bxA4mesmuV+52cPLBYuzbMWhVHpgCQn6Y9Y1LBc90JG9c+6DydICbIY6dnERRGjRz3GueS+YkU7
+	dlacLC4IVSG
+X-Received: by 2002:a05:6830:680c:b0:85b:895:a015 with SMTP id
+ 46e09a7af769-8667b123eadmr12341889a34.4.1798323159692; Sat, 26 Dec 2026
+ 14:12:39 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,609 +103,223 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: malcolm macdonald <malcmacd@gmail.com>
+Date: Sun, 27 Dec 2026 09:12:03 +1100
+X-Gm-Features: Aa3M54p2ylhATKrGWMt9cNr_bcGoL35SZEPIGAMRlQfTbRn_buTetp3dd8KfBtg
+Message-ID: <CACmSc3idUVm1rm-EAoNO6PzWz0ugpX2F9MxeNiSHGBH9_ixnmA@mail.gmail.com>
+Subject: Re: [PATCH] ext4: bound online discard scan and keep WAS_TRIMMED in FITRIM
+To: maxing.lan@bytedance.com
+Cc: tytso@mit.edu, jack@suse.cz, yi.zhang@huawei.com, 
+	libaokun@linux.alibaba.com, ojaswin@linux.ibm.com, ritesh.list@gmail.com, 
+	yebin10@huawei.com, linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Add a driver for the NXP PCA9641 2-to-1 I2C bus master arbiter.
+This is a reply to the patch at
+https://lore.kernel.org/all/20261222113355.1448910-1-maxing.lan@bytedance.com/
+(Gmail's web client can't put it into the thread, sorry.)
 
-The PCA9641 allows two upstream I2C masters to share a single downstream
-slave bus using a lock/grant protocol: a master asserts LOCK_REQ, waits
-for LOCK_GRANT, sets BUS_CONNECT to close the switch, performs
-transactions, then clears LOCK_REQ to release the bus.
+On Tue, Dec 22, 2026 at 11:33:55AM +0800, Xing Ma wrote:
+> Because ext4_discard_work() shares this helper, online discard scans
+> past the freed extent into adjacent trailing free space, amplifying
+> discard I/O and temporarily marking unrelated free clusters used while
+> discard runs.
 
-The driver supports interrupt-assisted arbitration when INT0/INT1 is
-connected to a GPIO. The interrupt is requested as an exclusive hard IRQ
-that is disabled while idle and armed in select_chan() only when the bus
-is not granted immediately. The handler wakes the waiter, which always
-re-reads LOCK_GRANT; a level-triggered line is also disabled until the
-grant source is masked. Polling mode is used when no usable interrupt is
-configured.
+I hit this on real hardware, and your patch fixes it there. Thank you!
 
-Signed-off-by: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
----
- MAINTAINERS                         |   7 +
- drivers/i2c/muxes/Kconfig           |  15 +
- drivers/i2c/muxes/Makefile          |   1 +
- drivers/i2c/muxes/i2c-mux-pca9641.c | 515 ++++++++++++++++++++++++++++
- 4 files changed, 538 insertions(+)
- create mode 100644 drivers/i2c/muxes/i2c-mux-pca9641.c
+The machine is an iPad mini 1 (32-bit ARM) running v6.12 with
+out-of-tree device support; its ext4 is unmodified. The root is ext4
+with -o discard on raw NAND, and the block driver counts the blocks it
+is told to discard. Deleting 26,655 files (4.5 GiB) at once made ext4
+discard 850 GiB in total, on a 6 GiB filesystem.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 7985b68b7ac0..1e83dc5bebed 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -20562,6 +20562,13 @@ L:	linux-i3c@lists.infradead.org
- S:	Maintained
- F:	Documentation/devicetree/bindings/i3c/nxp,p3h2840.yaml
- 
-+NXP PCA9641 I2C BUS MASTER ARBITER DRIVER
-+M:	Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-+L:	linux-i2c@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/i2c/nxp,pca9641.yaml
-+F:	drivers/i2c/muxes/i2c-mux-pca9641.c
-+
- NXP PF5300/PF5301/PF5302 PMIC REGULATOR DEVICE DRIVER
- M:	Woodrow Douglass <wdouglass@carnegierobotics.com>
- S:	Maintained
-diff --git a/drivers/i2c/muxes/Kconfig b/drivers/i2c/muxes/Kconfig
-index 6d2f66810cdc..57d2ae8b30f7 100644
---- a/drivers/i2c/muxes/Kconfig
-+++ b/drivers/i2c/muxes/Kconfig
-@@ -64,6 +64,21 @@ config I2C_MUX_PCA9541
- 	  This driver can also be built as a module.  If so, the module
- 	  will be called i2c-mux-pca9541.
- 
-+config I2C_MUX_PCA9641
-+	tristate "NXP PCA9641 I2C Master Arbiter"
-+	help
-+	  If you say yes here you get support for the NXP PCA9641
-+	  2-to-1 I2C bus master arbiter.
-+
-+	  The PCA9641 arbitrates between two upstream I2C masters competing
-+	  for a single downstream slave bus using a lock/grant ownership
-+	  model. The driver waits for ownership by polling or, when an
-+	  interrupt line is described and usable, by using the INT0/INT1
-+	  output. Atomic I2C transfers are not supported.
-+
-+	  This driver can also be built as a module.  If so, the module
-+	  will be called i2c-mux-pca9641.
-+
- config I2C_MUX_PCA954x
- 	tristate "NXP PCA954x/PCA984x and Maxim MAX735x/MAX736x I2C Mux/switches"
- 	depends on GPIOLIB || COMPILE_TEST
-diff --git a/drivers/i2c/muxes/Makefile b/drivers/i2c/muxes/Makefile
-index 4b24f49515a7..a50df4013224 100644
---- a/drivers/i2c/muxes/Makefile
-+++ b/drivers/i2c/muxes/Makefile
-@@ -12,6 +12,7 @@ obj-$(CONFIG_I2C_MUX_LTC4306)	+= i2c-mux-ltc4306.o
- obj-$(CONFIG_I2C_MUX_MLXCPLD)	+= i2c-mux-mlxcpld.o
- obj-$(CONFIG_I2C_MUX_MULE)	+= i2c-mux-mule.o
- obj-$(CONFIG_I2C_MUX_PCA9541)	+= i2c-mux-pca9541.o
-+obj-$(CONFIG_I2C_MUX_PCA9641)	+= i2c-mux-pca9641.o
- obj-$(CONFIG_I2C_MUX_PCA954x)	+= i2c-mux-pca954x.o
- obj-$(CONFIG_I2C_MUX_PINCTRL)	+= i2c-mux-pinctrl.o
- obj-$(CONFIG_I2C_MUX_REG)	+= i2c-mux-reg.o
-diff --git a/drivers/i2c/muxes/i2c-mux-pca9641.c b/drivers/i2c/muxes/i2c-mux-pca9641.c
-new file mode 100644
-index 000000000000..4ebfdda0e283
---- /dev/null
-+++ b/drivers/i2c/muxes/i2c-mux-pca9641.c
-@@ -0,0 +1,515 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * I2C bus master arbiter driver for the NXP PCA9641
-+ *
-+ * Copyright (C) 2026 Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-+ * Based on i2c-mux-pca9541.c by Guenter Roeck <linux@roeck-us.net>
-+ *
-+ * Datasheet: https://www.nxp.com/docs/en/data-sheet/PCA9641.pdf
-+ */
-+
-+#include <linux/atomic.h>
-+#include <linux/bitops.h>
-+#include <linux/completion.h>
-+#include <linux/delay.h>
-+#include <linux/device.h>
-+#include <linux/i2c.h>
-+#include <linux/i2c-mux.h>
-+#include <linux/interrupt.h>
-+#include <linux/irq.h>
-+#include <linux/jiffies.h>
-+#include <linux/ktime.h>
-+#include <linux/module.h>
-+#include <linux/preempt.h>
-+#include <linux/workqueue.h>
-+
-+#define PCA9641_ID		0x00
-+#define PCA9641_CONTR		0x01
-+#define PCA9641_RT		0x03
-+#define PCA9641_INT_STATUS	0x04
-+#define PCA9641_INT_MSK		0x05
-+
-+#define PCA9641_CTL_LOCK_REQ	BIT(0)
-+#define PCA9641_CTL_LOCK_GRANT	BIT(1)
-+#define PCA9641_CTL_BUS_CONNECT	BIT(2)
-+
-+#define PCA9641_INTS_BUS_LOST	BIT(1)
-+#define PCA9641_INTS_LOCK_GRANT	BIT(2)
-+#define PCA9641_INTS_ARB	(PCA9641_INTS_BUS_LOST | PCA9641_INTS_LOCK_GRANT)
-+#define PCA9641_MSK_ALL		GENMASK(6, 0)
-+#define PCA9641_MSK_GRANT_ONLY	(PCA9641_MSK_ALL & ~PCA9641_INTS_LOCK_GRANT)
-+
-+#define PCA9641_ID_MAGIC	0x38
-+#define PCA9641_POLL_US		1000
-+#define PCA9641_IRQ_CHECK_MS	50
-+#define PCA9641_RECOVERY_MIN_MS	100
-+#define PCA9641_RECOVERY_MAX_MS	30000
-+
-+struct pca9641 {
-+	struct i2c_client *client;
-+	struct completion grant;
-+	struct delayed_work recovery_work;
-+	atomic_t irq_fired;
-+	int irq;
-+	unsigned int recovery_ms;
-+	bool irq_level;
-+	bool selected;
-+	bool release_pending;
-+	bool irq_cleanup_pending;
-+};
-+
-+/* The mux core holds the parent adapter lock around select and deselect. */
-+static int pca9641_reg_write(struct i2c_client *client, u8 reg, u8 val)
-+{
-+	union i2c_smbus_data data = { .byte = val };
-+
-+	return __i2c_smbus_xfer(client->adapter, client->addr, client->flags,
-+				I2C_SMBUS_WRITE, reg, I2C_SMBUS_BYTE_DATA,
-+				&data);
-+}
-+
-+static int pca9641_reg_read(struct i2c_client *client, u8 reg)
-+{
-+	union i2c_smbus_data data;
-+	int ret;
-+
-+	ret = __i2c_smbus_xfer(client->adapter, client->addr, client->flags,
-+			       I2C_SMBUS_READ, reg, I2C_SMBUS_BYTE_DATA,
-+			       &data);
-+	return ret ?: data.byte;
-+}
-+
-+/* No atomic transfers: the arbiter can wait for an external master. */
-+static bool pca9641_cannot_sleep(void)
-+{
-+	return irqs_disabled() ||
-+	       (IS_ENABLED(CONFIG_PREEMPT_COUNT) && !preemptible());
-+}
-+
-+/* Retain failure state because the mux core may discard deselect errors. */
-+static int pca9641_release_bus(struct pca9641 *data, bool retry)
-+{
-+	struct i2c_client *client = data->client;
-+	int ret;
-+
-+	ret = pca9641_reg_write(client, PCA9641_CONTR, 0);
-+	if (ret && retry)
-+		ret = pca9641_reg_write(client, PCA9641_CONTR, 0);
-+	data->release_pending = !!ret;
-+	if (ret)
-+		dev_err_ratelimited(&client->dev,
-+				    "Failed to release bus: %d\n", ret);
-+	return ret;
-+}
-+
-+static int pca9641_mask_irqs(struct pca9641 *data)
-+{
-+	struct i2c_client *client = data->client;
-+	int ret;
-+
-+	data->irq_cleanup_pending = true;
-+	ret = pca9641_reg_write(client, PCA9641_INT_MSK, PCA9641_MSK_ALL);
-+	if (ret)
-+		return ret;
-+
-+	ret = pca9641_reg_write(client, PCA9641_INT_STATUS, PCA9641_INTS_ARB);
-+	if (!ret)
-+		data->irq_cleanup_pending = false;
-+	return ret;
-+}
-+
-+/*
-+ * Keep trying to release the peer, but back off on persistent faults.
-+ * All accesses to the pending flags and delay hold the parent bus lock.
-+ */
-+static void pca9641_schedule_recovery(struct pca9641 *data)
-+{
-+	if (!data->release_pending && !data->irq_cleanup_pending) {
-+		if (data->recovery_ms != PCA9641_RECOVERY_MIN_MS) {
-+			cancel_delayed_work(&data->recovery_work);
-+			data->recovery_ms = PCA9641_RECOVERY_MIN_MS;
-+		}
-+		return;
-+	}
-+
-+	if (queue_delayed_work(system_freezable_wq, &data->recovery_work,
-+			       msecs_to_jiffies(data->recovery_ms)))
-+		data->recovery_ms = min(data->recovery_ms * 2,
-+					(unsigned int)PCA9641_RECOVERY_MAX_MS);
-+}
-+
-+static void pca9641_recovery_work(struct work_struct *work)
-+{
-+	struct pca9641 *data = container_of(to_delayed_work(work),
-+					   struct pca9641, recovery_work);
-+	struct i2c_client *client = data->client;
-+	int ret;
-+
-+	i2c_lock_bus(client->adapter, I2C_LOCK_SEGMENT);
-+	if (data->irq_cleanup_pending) {
-+		ret = pca9641_mask_irqs(data);
-+		if (ret)
-+			dev_err_ratelimited(&client->dev,
-+					    "Failed to mask/clear IRQ: %d\n", ret);
-+	}
-+	if (data->release_pending)
-+		pca9641_release_bus(data, false);
-+	pca9641_schedule_recovery(data);
-+	i2c_unlock_bus(client->adapter, I2C_LOCK_SEGMENT);
-+}
-+
-+/*
-+ * The waiter owns the I2C lock. Disable an asserted level IRQ until it
-+ * masks the device source. An edge IRQ can remain enabled: a stale edge
-+ * must not prevent a subsequent genuine grant from waking the waiter.
-+ */
-+static irqreturn_t pca9641_irq_handler(int irq, void *dev_id)
-+{
-+	struct pca9641 *data = dev_id;
-+
-+	if (data->irq_level && !atomic_xchg(&data->irq_fired, 1))
-+		disable_irq_nosync(irq);
-+	complete(&data->grant);
-+
-+	return IRQ_HANDLED;
-+}
-+
-+/*
-+ * enable_irq() and disable_irq*() may call the leaf irqchip's bus-lock
-+ * callbacks. They must not sleep or acquire the I2C lock held by select.
-+ * There is no consumer API to distinguish sleeping bus-lock callbacks
-+ * from non-sleeping ones, so conservatively use polling for those chips.
-+ */
-+static bool pca9641_irq_usable(unsigned int irq)
-+{
-+	unsigned int type = irq_get_trigger_type(irq);
-+	const struct irq_chip *chip = irq_get_chip(irq);
-+
-+	if (type != IRQ_TYPE_LEVEL_LOW && type != IRQ_TYPE_EDGE_FALLING)
-+		return false;
-+
-+	return chip && !chip->irq_bus_lock && !chip->irq_bus_sync_unlock &&
-+	       (chip->irq_disable || chip->irq_mask);
-+}
-+
-+static void pca9641_irq_start(struct pca9641 *data)
-+{
-+	reinit_completion(&data->grant);
-+	atomic_set(&data->irq_fired, 0);
-+	enable_irq(data->irq);
-+}
-+
-+/* Leave one disable held; balance the level handler's disable if needed. */
-+static void pca9641_irq_stop(struct pca9641 *data)
-+{
-+	disable_irq(data->irq);
-+	if (atomic_xchg(&data->irq_fired, 0))
-+		enable_irq(data->irq);
-+}
-+
-+/* Wait for ownership; the hardware status, not the IRQ, is authoritative. */
-+static int pca9641_wait_grant(struct pca9641 *data, ktime_t deadline,
-+			      bool irq_armed)
-+{
-+	struct i2c_client *client = data->client;
-+	unsigned long wait;
-+	s64 remaining;
-+	int ctrl;
-+
-+	for (;;) {
-+		ctrl = pca9641_reg_read(client, PCA9641_CONTR);
-+		if (ctrl < 0)
-+			return ctrl;
-+		if (ctrl & PCA9641_CTL_LOCK_GRANT)
-+			return 0;
-+
-+		remaining = ktime_us_delta(deadline, ktime_get());
-+		if (remaining <= 0)
-+			return -ETIMEDOUT;
-+
-+		if (irq_armed && !atomic_read(&data->irq_fired)) {
-+			/* Periodically check for a lost or miswired IRQ. */
-+			wait = usecs_to_jiffies(min_t(s64, remaining,
-+						      PCA9641_IRQ_CHECK_MS * 1000));
-+			wait_for_completion_timeout(&data->grant, max(1UL, wait));
-+		} else {
-+			usleep_range(PCA9641_POLL_US, PCA9641_POLL_US + 500);
-+		}
-+	}
-+}
-+
-+static int pca9641_select_chan(struct i2c_mux_core *muxc, u32 chan)
-+{
-+	struct pca9641 *data = i2c_mux_priv(muxc);
-+	struct i2c_client *client = data->client;
-+	int ret, cleanup_ret, ctrl;
-+	bool irq_armed = false;
-+	ktime_t deadline;
-+
-+	/* Deselect may run even when select fails; neither may sleep here. */
-+	if (pca9641_cannot_sleep())
-+		return -EOPNOTSUPP;
-+
-+	data->selected = false;
-+	if (data->release_pending) {
-+		ret = pca9641_release_bus(data, true);
-+		if (ret) {
-+			pca9641_schedule_recovery(data);
-+			return ret;
-+		}
-+	}
-+
-+	if (data->irq_cleanup_pending) {
-+		ret = pca9641_mask_irqs(data);
-+		if (ret) {
-+			pca9641_schedule_recovery(data);
-+			return ret;
-+		}
-+	}
-+	pca9641_schedule_recovery(data);
-+
-+	/* RT=0 disables the reserve timer; release explicitly after STOP. */
-+	ret = pca9641_reg_write(client, PCA9641_RT, 0);
-+	if (ret)
-+		return ret;
-+
-+	deadline = ktime_add_ms(ktime_get(),
-+				jiffies_to_msecs(max(1, client->adapter->timeout)));
-+	/* Clear optional disconnect, priority and initialization controls. */
-+	data->release_pending = true;
-+	ret = pca9641_reg_write(client, PCA9641_CONTR, PCA9641_CTL_LOCK_REQ);
-+	if (ret)
-+		goto release;
-+
-+	ctrl = pca9641_reg_read(client, PCA9641_CONTR);
-+	if (ctrl < 0) {
-+		ret = ctrl;
-+		goto release;
-+	}
-+
-+	/* An uncontended request needs neither IRQ setup nor IRQ cleanup. */
-+	if (!(ctrl & PCA9641_CTL_LOCK_GRANT)) {
-+		if (ktime_compare(ktime_get(), deadline) >= 0) {
-+			ret = -ETIMEDOUT;
-+			goto release;
-+		}
-+
-+		if (data->irq > 0) {
-+			/*
-+			 * A masked grant from an earlier request may be sticky.
-+			 * Clear it before unmasking. The wait loop rechecks CONTR
-+			 * even if this write races with a new grant.
-+			 */
-+			ret = pca9641_reg_write(client, PCA9641_INT_STATUS,
-+						PCA9641_INTS_ARB);
-+			if (ret)
-+				goto release;
-+
-+			pca9641_irq_start(data);
-+			irq_armed = true;
-+			data->irq_cleanup_pending = true;
-+			ret = pca9641_reg_write(client, PCA9641_INT_MSK,
-+						PCA9641_MSK_GRANT_ONLY);
-+		}
-+
-+		if (!ret)
-+			ret = pca9641_wait_grant(data, deadline, irq_armed);
-+	}
-+
-+	if (irq_armed) {
-+		/* Quiesce the chip before disabling the Linux IRQ. */
-+		cleanup_ret = pca9641_mask_irqs(data);
-+		pca9641_irq_stop(data);
-+		if (cleanup_ret) {
-+			dev_err_ratelimited(&client->dev,
-+					    "Failed to mask/clear IRQ: %d\n", cleanup_ret);
-+			if (!ret)
-+				ret = cleanup_ret;
-+		}
-+	}
-+	if (ret)
-+		goto release;
-+
-+	ret = pca9641_reg_write(client, PCA9641_CONTR,
-+				PCA9641_CTL_LOCK_REQ | PCA9641_CTL_BUS_CONNECT);
-+	if (ret)
-+		goto release;
-+
-+	ctrl = pca9641_reg_read(client, PCA9641_CONTR);
-+	if (ctrl < 0) {
-+		ret = ctrl;
-+		goto release;
-+	}
-+	if ((ctrl & (PCA9641_CTL_LOCK_REQ | PCA9641_CTL_LOCK_GRANT |
-+		     PCA9641_CTL_BUS_CONNECT)) !=
-+	    (PCA9641_CTL_LOCK_REQ | PCA9641_CTL_LOCK_GRANT |
-+	     PCA9641_CTL_BUS_CONNECT)) {
-+		ret = -EIO;
-+		goto release;
-+	}
-+
-+	data->selected = true;
-+	return 0;
-+
-+release:
-+	if (data->release_pending)
-+		pca9641_release_bus(data, true);
-+	pca9641_schedule_recovery(data);
-+	return ret;
-+}
-+
-+static int pca9641_release_chan(struct i2c_mux_core *muxc, u32 chan)
-+{
-+	struct pca9641 *data = i2c_mux_priv(muxc);
-+	int ret;
-+
-+	if (pca9641_cannot_sleep())
-+		return -EOPNOTSUPP;
-+
-+	/* The mux core calls deselect even after a failed select. */
-+	if (!data->selected)
-+		return 0;
-+
-+	data->selected = false;
-+	ret = pca9641_release_bus(data, true);
-+	pca9641_schedule_recovery(data);
-+	return ret;
-+}
-+
-+/* Called only when no downstream transfer can be in progress. */
-+static void pca9641_cleanup(struct pca9641 *data)
-+{
-+	struct i2c_client *client = data->client;
-+	int ret;
-+
-+	/* Cancel outside the parent lock: recovery may be waiting for it. */
-+	cancel_delayed_work_sync(&data->recovery_work);
-+
-+	/* Linux IRQ is already disabled at idle. Never re-enable on removal. */
-+	i2c_lock_bus(client->adapter, I2C_LOCK_SEGMENT);
-+	ret = pca9641_mask_irqs(data);
-+	if (ret)
-+		ret = pca9641_mask_irqs(data);
-+	if (ret)
-+		dev_warn(&client->dev, "Failed to mask/clear IRQ: %d\n", ret);
-+	pca9641_release_bus(data, true);
-+	i2c_unlock_bus(client->adapter, I2C_LOCK_SEGMENT);
-+
-+	if (data->irq > 0)
-+		irq_clear_status_flags(data->irq, IRQ_DISABLE_UNLAZY);
-+}
-+
-+static int pca9641_probe(struct i2c_client *client)
-+{
-+	struct i2c_adapter *adap = client->adapter;
-+	struct i2c_mux_core *muxc;
-+	int id, ret, release_ret;
-+	struct pca9641 *data;
-+
-+	if (!i2c_check_functionality(adap, I2C_FUNC_SMBUS_BYTE_DATA))
-+		return -EOPNOTSUPP;
-+
-+	id = i2c_smbus_read_byte_data(client, PCA9641_ID);
-+	if (id < 0)
-+		return dev_err_probe(&client->dev, id, "Failed to read ID\n");
-+	if (id != PCA9641_ID_MAGIC)
-+		return dev_err_probe(&client->dev, -ENODEV,
-+				     "Unexpected ID 0x%02x\n", id);
-+
-+	muxc = i2c_mux_alloc(adap, &client->dev, 1, sizeof(*data),
-+			     I2C_MUX_ARBITRATOR, pca9641_select_chan,
-+			     pca9641_release_chan);
-+	if (!muxc)
-+		return -ENOMEM;
-+
-+	data = i2c_mux_priv(muxc);
-+	data->client = client;
-+	data->irq = -1;
-+	data->recovery_ms = PCA9641_RECOVERY_MIN_MS;
-+	init_completion(&data->grant);
-+	INIT_DELAYED_WORK(&data->recovery_work, pca9641_recovery_work);
-+	atomic_set(&data->irq_fired, 0);
-+	i2c_set_clientdata(client, muxc);
-+
-+	i2c_lock_bus(adap, I2C_LOCK_SEGMENT);
-+	ret = pca9641_mask_irqs(data);
-+	release_ret = pca9641_release_bus(data, true);
-+	if (!ret)
-+		ret = release_ret;
-+	if (!ret)
-+		ret = pca9641_reg_write(client, PCA9641_RT, 0);
-+	i2c_unlock_bus(adap, I2C_LOCK_SEGMENT);
-+	if (ret) {
-+		pca9641_cleanup(data);
-+		return dev_err_probe(&client->dev, ret,
-+				     "Failed to initialize arbiter\n");
-+	}
-+
-+	if (client->irq > 0) {
-+		ret = devm_request_irq(&client->dev, client->irq,
-+				       pca9641_irq_handler,
-+				       IRQF_NO_AUTOEN | IRQF_NO_THREAD,
-+				       dev_name(&client->dev), data);
-+		if (ret == -EPROBE_DEFER)
-+			return ret;
-+		if (ret) {
-+			dev_warn(&client->dev,
-+				 "Failed to request IRQ (%d), polling instead\n", ret);
-+		} else if (!pca9641_irq_usable(client->irq)) {
-+			/* The IRQ is still disabled and the parent lock is not held. */
-+			devm_free_irq(&client->dev, client->irq, data);
-+			dev_warn(&client->dev,
-+				 "Unsupported IRQ provider or trigger, polling instead\n");
-+		} else {
-+			data->irq = client->irq;
-+			data->irq_level = irq_get_trigger_type(data->irq) ==
-+					  IRQ_TYPE_LEVEL_LOW;
-+			/* A sticky level IRQ must be masked in hard IRQ context. */
-+			irq_set_status_flags(data->irq, IRQ_DISABLE_UNLAZY);
-+		}
-+	}
-+
-+	ret = i2c_mux_add_adapter(muxc, 0, 0);
-+	if (ret) {
-+		pca9641_cleanup(data);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static void pca9641_remove(struct i2c_client *client)
-+{
-+	struct i2c_mux_core *muxc = i2c_get_clientdata(client);
-+	struct pca9641 *data = i2c_mux_priv(muxc);
-+
-+	i2c_mux_del_adapters(muxc);
-+	pca9641_cleanup(data);
-+}
-+
-+static const struct i2c_device_id pca9641_id[] = {
-+	{ .name = "pca9641" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(i2c, pca9641_id);
-+
-+static const struct of_device_id pca9641_of_match[] = {
-+	{ .compatible = "nxp,pca9641" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, pca9641_of_match);
-+
-+static struct i2c_driver pca9641_driver = {
-+	.driver = {
-+		.name = "pca9641",
-+		.of_match_table = pca9641_of_match,
-+	},
-+	.probe = pca9641_probe,
-+	.remove = pca9641_remove,
-+	.id_table = pca9641_id,
-+};
-+module_i2c_driver(pca9641_driver);
-+
-+MODULE_AUTHOR("Shiv Prakash Gupta <shivprakash.gupta@nxp.com>");
-+MODULE_DESCRIPTION("NXP PCA9641 I2C bus master arbiter driver");
-+MODULE_LICENSE("GPL");
--- 
-2.34.1
+To compare, I write 500 files of 16 KiB, delete every other one, and
+then the rest. That last step frees 1000 blocks of 4 KiB. Blocks
+discarded for it, in three runs each:
 
+  v6.12              159040    313488   1650992
+  v6.12 + patch        1000      1000      1000
+
+I also tested the same tree on x86-64 in KVM, with lockdep and KASAN.
+There ext4 is on a loop device on tmpfs, so a discard that hits live
+data reads back as zeroes:
+
+ - The same kind of test with 4 KiB blocks, 1 KiB blocks and 64 KiB
+   clusters (bigalloc): without the patch ext4 discards 991, 244 and
+   268 times what was freed, with it 1.00 times in all three.
+ - Four threads creating, truncating, hole-punching and deleting files
+   while discards run, 3 x 90 s: all contents are correct, also after a
+   remount, e2fsck is clean, and lockdep and KASAN report nothing.
+ - FITRIM: a second run has nothing left to trim, and a free extent
+   that straddles two calls, with less than minlen on either side, is
+   still trimmed in full.
+
+The obvious one-line fix, max + 1 instead of last + 1 in
+ext4_try_to_trim_range(), also bounds online discard, but then FITRIM
+misses that straddling extent. So the separate limit is needed.
+
+The patch applied to v6.12 with offsets only. I haven't tested it on
+current mainline. I saw no difference in run time, but my tests are too
+small to show one.
+
+I used an AI coding assistant (Anthropic's Claude, run through Hermes
+Agent): it traced the bug, found this patch, wrote and ran the tests
+and drafted this mail.
+
+Tested-by: Malcolm Macdonald <malcmacd@gmail.com> # v6.12, arm and
+x86-64This is a reply to the patch at
+https://lore.kernel.org/all/20261222113355.1448910-1-maxing.lan@bytedance.com/
+(Gmail's web client can't put it into the thread, sorry.)
+
+On Tue, Dec 22, 2026 at 11:33:55AM +0800, Xing Ma wrote:
+> Because ext4_discard_work() shares this helper, online discard scans
+> past the freed extent into adjacent trailing free space, amplifying
+> discard I/O and temporarily marking unrelated free clusters used while
+> discard runs.
+
+I hit this on real hardware, and your patch fixes it there. Thank you!
+
+The machine is an iPad mini 1 (32-bit ARM) running v6.12 with
+out-of-tree device support; its ext4 is unmodified. The root is ext4
+with -o discard on raw NAND, and the block driver counts the blocks it
+is told to discard. Deleting 26,655 files (4.5 GiB) at once made ext4
+discard 850 GiB in total, on a 6 GiB filesystem.
+
+To compare, I write 500 files of 16 KiB, delete every other one, and
+then the rest. That last step frees 1000 blocks of 4 KiB. Blocks
+discarded for it, in three runs each:
+
+  v6.12              159040    313488   1650992
+  v6.12 + patch        1000      1000      1000
+
+I also tested the same tree on x86-64 in KVM, with lockdep and KASAN.
+There ext4 is on a loop device on tmpfs, so a discard that hits live
+data reads back as zeroes:
+
+ - The same kind of test with 4 KiB blocks, 1 KiB blocks and 64 KiB
+   clusters (bigalloc): without the patch ext4 discards 991, 244 and
+   268 times what was freed, with it 1.00 times in all three.
+ - Four threads creating, truncating, hole-punching and deleting files
+   while discards run, 3 x 90 s: all contents are correct, also after a
+   remount, e2fsck is clean, and lockdep and KASAN report nothing.
+ - FITRIM: a second run has nothing left to trim, and a free extent
+   that straddles two calls, with less than minlen on either side, is
+   still trimmed in full.
+
+The obvious one-line fix, max + 1 instead of last + 1 in
+ext4_try_to_trim_range(), also bounds online discard, but then FITRIM
+misses that straddling extent. So the separate limit is needed.
+
+The patch applied to v6.12 with offsets only. I haven't tested it on
+current mainline. I saw no difference in run time, but my tests are too
+small to show one.
+
+I used an AI coding assistant (Anthropic's Claude, run through Hermes
+Agent): it traced the bug, found this patch, wrote and ran the tests
+and drafted this mail.
+
+Tested-by: Malcolm Macdonald <malcmacd@gmail.com> # v6.12, arm and
+x86-64This is a reply to the patch at
+https://lore.kernel.org/all/20261222113355.1448910-1-maxing.lan@bytedance.com/
+(Gmail's web client can't put it into the thread, sorry.)
+
+On Tue, Dec 22, 2026 at 11:33:55AM +0800, Xing Ma wrote:
+> Because ext4_discard_work() shares this helper, online discard scans
+> past the freed extent into adjacent trailing free space, amplifying
+> discard I/O and temporarily marking unrelated free clusters used while
+> discard runs.
+
+I hit this on real hardware, and your patch fixes it there. Thank you!
+
+The machine is an iPad mini 1 (32-bit ARM) running v6.12 with
+out-of-tree device support; its ext4 is unmodified. The root is ext4
+with -o discard on raw NAND, and the block driver counts the blocks it
+is told to discard. Deleting 26,655 files (4.5 GiB) at once made ext4
+discard 850 GiB in total, on a 6 GiB filesystem.
+
+To compare, I write 500 files of 16 KiB, delete every other one, and
+then the rest. That last step frees 1000 blocks of 4 KiB. Blocks
+discarded for it, in three runs each:
+
+  v6.12              159040    313488   1650992
+  v6.12 + patch        1000      1000      1000
+
+I also tested the same tree on x86-64 in KVM, with lockdep and KASAN.
+There ext4 is on a loop device on tmpfs, so a discard that hits live
+data reads back as zeroes:
+
+ - The same kind of test with 4 KiB blocks, 1 KiB blocks and 64 KiB
+   clusters (bigalloc): without the patch ext4 discards 991, 244 and
+   268 times what was freed, with it 1.00 times in all three.
+ - Four threads creating, truncating, hole-punching and deleting files
+   while discards run, 3 x 90 s: all contents are correct, also after a
+   remount, e2fsck is clean, and lockdep and KASAN report nothing.
+ - FITRIM: a second run has nothing left to trim, and a free extent
+   that straddles two calls, with less than minlen on either side, is
+   still trimmed in full.
+
+The obvious one-line fix, max + 1 instead of last + 1 in
+ext4_try_to_trim_range(), also bounds online discard, but then FITRIM
+misses that straddling extent. So the separate limit is needed.
+
+The patch applied to v6.12 with offsets only. I haven't tested it on
+current mainline. I saw no difference in run time, but my tests are too
+small to show one.
+
+I used an AI coding assistant (Anthropic's Claude, run through Hermes
+Agent): it traced the bug, found this patch, wrote and ran the tests
+and drafted this mail.
+
+Tested-by: Malcolm Macdonald <malcmacd@gmail.com> # v6.12, arm and
+x86-64This is a reply to the patch at
+https://lore.kernel.org/all/20261222113355.1448910-1-maxing.lan@bytedance.com/
+(Gmail's web client can't put it into the thread, sorry.)
+
+On Tue, Dec 22, 2026 at 11:33:55AM +0800, Xing Ma wrote:
+> Because ext4_discard_work() shares this helper, online discard scans
+> past the freed extent into adjacent trailing free space, amplifying
+> discard I/O and temporarily marking unrelated free clusters used while
+> discard runs.
+
+I hit this on real hardware, and your patch fixes it there. Thank you!
+
+The machine is an iPad mini 1 (32-bit ARM) running v6.12 with
+out-of-tree device support; its ext4 is unmodified. The root is ext4
+with -o discard on raw NAND, and the block driver counts the blocks it
+is told to discard. Deleting 26,655 files (4.5 GiB) at once made ext4
+discard 850 GiB in total, on a 6 GiB filesystem.
+
+To compare, I write 500 files of 16 KiB, delete every other one, and
+then the rest. That last step frees 1000 blocks of 4 KiB. Blocks
+discarded for it, in three runs each:
+
+  v6.12              159040    313488   1650992
+  v6.12 + patch        1000      1000      1000
+
+I also tested the same tree on x86-64 in KVM, with lockdep and KASAN.
+There ext4 is on a loop device on tmpfs, so a discard that hits live
+data reads back as zeroes:
+
+ - The same kind of test with 4 KiB blocks, 1 KiB blocks and 64 KiB
+   clusters (bigalloc): without the patch ext4 discards 991, 244 and
+   268 times what was freed, with it 1.00 times in all three.
+ - Four threads creating, truncating, hole-punching and deleting files
+   while discards run, 3 x 90 s: all contents are correct, also after a
+   remount, e2fsck is clean, and lockdep and KASAN report nothing.
+ - FITRIM: a second run has nothing left to trim, and a free extent
+   that straddles two calls, with less than minlen on either side, is
+   still trimmed in full.
+
+The obvious one-line fix, max + 1 instead of last + 1 in
+ext4_try_to_trim_range(), also bounds online discard, but then FITRIM
+misses that straddling extent. So the separate limit is needed.
+
+The patch applied to v6.12 with offsets only. I haven't tested it on
+current mainline. I saw no difference in run time, but my tests are too
+small to show one.
+
+I used an AI coding assistant (Anthropic's Claude, run through Hermes
+Agent): it traced the bug, found this patch, wrote and ran the tests
+and drafted this mail.
+
+Tested-by: Malcolm Macdonald <malcmacd@gmail.com> # v6.12, arm and x86-64
