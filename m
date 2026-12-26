@@ -1,98 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.40
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798299699;
-	b=GuYRm/LkHN70769oZkWQy3Ime/yadDqVnUvFMJjxDJrdUKLp4qmXrhisxB2TmMiyD6Bq
-	 aOEbFHGFc5aOvmFzIpDKjrgWDn2d3sa/HRdVeI15NQsxMy7LmZ0nDOIpYMXV3PPW92sGT
-	 XRda1FXXNctozc3N4Bttd8DYMpGlbfEIp6W4kO6KlnnfGYAhjjsXsA6+6vYLQKTDnal+h
-	 KcsgONIB5G38/i9EOslXLzmaR3oCey3YdolDYYDTR0Bmd642Z+MqWQVR89LWx8ShJ9Imj
-	 iWyiIU5TZYv0ckpa8FML2nN3PGcOa4sKYZYqikYjlipd54exnEs27EXCyP3de2tAkqg==
+	t=1798300146;
+	b=zLfbSq6OZYlqufLqiXj28pZCpSZj/H1nRcF1VIeEb7yiTVCRm7xr/SBPiMyj0mwy5D6f
+	 cJNRe0XNpbcep8w3eCtJiQQXVkXEr97p2Vg+gEGkekBaTzEj9F+VvUqH/pwWRZ3wAIzXu
+	 mOCvpZ3TTb6tTdWq/GzOFdAtbt4k0FSobio8lXg5Q800R7guC90Oyqejy+3VeVttJzlRS
+	 9VSk+AtRH/5Y58f68BuqLoBi/cV2q77vd/CEHdlxoHk3ybaj5jNtci5OBJBfM4OcXeG0Y
+	 jb0kDDNzQ73ofn6dL4vnbjVuv/NXUdA5q9MFD9FUeN52e5nPtJ7oRJ1Wsmrw9n9AQNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798299699;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798300146;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 References:Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ihYyVPcRLPMAb7sb+qGTO0Tn0eqWOsQgiuxcYt02XgU=;
-	b=PyXunUimi+TyOkXjcJeRuix9kKunXahIXrhnKNy74NhXajEBbnLYnsfrEKX5bf+vFUqV
-	 9eJXaT+Z8nVsGTLp/xYHQ/rTRYWoRc6LJkH++uN1owD/6oZBezcqx74GTTccUMMGVbFoQ
-	 yF/u5q42kpzUC92i1NEt1QtGcpPjB3hg3/JEkCEMTN2uft4gvd2jc+Sou6KIGMwsdMFOT
-	 onJXM3Je0Al0MkRbqS6nw7KB77UDtMdrFV+/4U+B/vWO1Pa2Z2UyAhA5eyxSXbmFhV17p
-	 Mil1ZBl6dUzatPKKgNj1bZMPWEPTm47sWfocGaz8JYdehkOQuJpbiWb7y/n+PPMoDBg==
+	bh=3xUV9X5prOI/DQsh2DvlBhIWVLAToVqAEwPtNTpvFnE=;
+	b=E4LofSHy6bf7yXnfEIBmmE3PPPEPgmjmktSPBEx/UqwHzt4jHYzzarQMthZooEWPNpQS
+	 i4B/a83a4OqHYStWuFzXcCkSa8npk+q5rRDHa2BkdxQlEnGTE5/Lxi2Vfb1EL73q9u9jq
+	 TQNrH4ieJeZdsDTpFSHsvzwD+I6CyWpn3+HS19SA9cpBPsADKl8fH0cKt56Zc9vf3Gi5I
+	 r3b5KncH0nk5J+dWg3SFBoTbWg3fUmUvHjpOtrItvnDHFDtBwh28YshtIObytD6d1cEZD
+	 OTHCk4n8FPiinX6Tra8s5gmUQMSrvniF+TWJlEtSJOd+1q0Ohs3qzCGFXT8jiaWZr+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bHsUeIPw;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Hq8H7bLQ;
+	arc=none smtp.remote-ip=95.215.58.40
+Received: from out-40.mta1.migadu.com (out-40.mta1.migadu.com [95.215.58.40])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A01D4606A320
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 15:41:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A01D4606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 441A6606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 15:49:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 441A6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bHsUeIPw
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38d03109f4cso3011206eec.0
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 07:41:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798299698; x=1798904498; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ihYyVPcRLPMAb7sb+qGTO0Tn0eqWOsQgiuxcYt02XgU=;
-        b=bHsUeIPwh9IVwLRODs+FLCHFlnV51R2F1LQ7dtz0kq58cEzG4vUMLBqVoUP0ah2xZH
-         opnmknGV2sFPIkmgACnXpcX6Ge7zq20D8JYxq38zfT7jdSxAHKntszLsSJeodLMSdHRy
-         R5DhYRa6Km97sAcetBCCnM827D8a/uyuhsqw5PsKlCKPn50OKSQrYWjUebOeSq3HYH+n
-         XLuouiK1G1Q/uxzE9Y9ubFIR+LO9vcGt5M1wuVzsTbqoiksyZYigfVt0Gn1NXpLfjk1M
-         l+O9jhoy+1vo/9ZFo6Qs4nHGH8Do5rKyZxY8elPX4NllgXLs9MaEO6kTgkR1yQSROzmY
-         KprQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798299698; x=1798904498;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ihYyVPcRLPMAb7sb+qGTO0Tn0eqWOsQgiuxcYt02XgU=;
-        b=nn+Djk5ATcxGZuKf40YCbNvKOHsqz/tFMI0EYFcNB6t8hvzpeiKW6odEHYysM4Nh8b
-         oWmojMAvc3HfO+5srjczLYdoVUZ5EalZSMFUtSrGBjgMV/dJlJbd5q9Sb/V7uIrhs3BO
-         JE8zpxIKKWV4uKavd226iKHnRjd87CqKFphfdwS2plThNyM7P5bqzKY4NqgNV92ZR6Gi
-         HUAqALONUmxvm14hSE/LKJI2HHvtn9CZFK0YPrbljqpXefJpCmhwlbZB8MgueCMBwX3X
-         Nh6FthYErqwPf/+7TKDVI8o30/OmqiugJ4zb5Wt+pfoFF58WwsFR1fGuce2WctB8SvhI
-         grhw==
-X-Forwarded-Encrypted: i=1; AL+hErHj61iwVHqqEYm9Oorzoev/S5rkHf282VYDuiTNiWVWsshYzjHEgfX3EnEQaGKf96Dh9hkvh2tCcb8/PrU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH9TUplUaFMTgY8MtSMuaBpUo2z7dSeT96SlNhMHeC1HTFvfbYO
-	NYmQxJ1IgSjEWx633lN+o6wnjhPCuXb+Hj1EyU/eoTxFuElf1uv0AEy0
-X-Gm-Gg: AZFdTZf4efgN/wpKlggCtR/tvaxz45PcoDpoUwEbyA0LMr95Ud50cC5vBHsmzfn9SVg
-	ThkRIKkWd9+kvXgHBrP9ysDOnda/gqV2u8rsVSWxG3lvd2bFdS6DbB6Fo1ky61z/n+oNgBoPt6I
-	TkaVJkd/sdW3y+CYrN+VmW3I8kTrU2uf/QI0OVEvM+8cIU+/eub/OhBk41qF6R67KeoU55x0Jzp
-	DcScG/ni/s+g3Kg7/YtdLvbG0EDh8N+CG57eEVNeKvoN5rHcQEBdYO5F9G+91y83f8u2dx5i//W
-	8RZuMO3qCDINZ8rmdL4OoVft/u/EeFBhB368ci1A3CUCSQTLNHQN4yHkafQHvBUNE28ZaCTs3cK
-	BaZ3lr/BXW+tacftNDdhJHD1KhlnW2K8fQTon9uk+5CHN5rZHRPM6IC2MKaSsqqPrF4YKXgZUf1
-	vYq4yS+85h7l5f9QboJpNip+XHrttGpvqISxDMsajXunKR4MCKe8Bhe86QE8Wa7pTcA6lbEYGyk
-	sNrJgPAcjaD0DjFdLHYU1mjb4bPN3bcbdbf5tEUacuhlrA/3N4S17qRTD+2H0aksc0/5NySRd9b
-	ZKiilBDItv1hAjCnZHYIMz6BH3R8Pq80OkCjMmESzp6hlZlF/xv/LrnZJTUuqzzyovUCnr39S6R
-	wN6RREuw/XJvnyI1fh9mZnDY=
-X-Received: by 2002:a05:7301:9c81:b0:38d:3a33:7f81 with SMTP id 5a478bee46e88-38d3a3381c2mr4628016eec.12.1798299697614;
-        Sat, 26 Dec 2026 07:41:37 -0800 (PST)
-Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d032063cdsm37629051eec.29.2026.12.26.07.41.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 07:41:37 -0800 (PST)
-From: Weiming Shi <bestswngs@gmail.com>
-To: Valentina Manea <valentina.manea.m@gmail.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Hongren Zheng <i@zenithal.me>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	co+66c3f58096d0bde8@bugs.sh,
-	Xiang Mei <xmei5@asu.edu>,
-	Weiming Shi <bestswngs@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] usbip: stub: keep URB array state consistent on errors
-Date: Sat, 26 Dec 2026 07:41:03 -0800
-Message-ID: <20261226154101.1108001-3-bestswngs@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Hq8H7bLQ
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Ub/HKWWOl5ZOYVvYPr9389e+FtdN6eBoh7YcOZrxw3I=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798300143; v=1; x=1798904943;
+ b=Hq8H7bLQ7k+87vv7n0Ugs9rhStokjx+zzfMSfIk9t+4cmJntJhWaLEH86ZhAXaltVH5PfqfK
+ KudEblq5L2lwtaSpuWTIxM7fMBtr/un6a8rVZX2ROoeSQp5nbjGr1uJU2B4Ko+OkwP/jf93YaYt
+ zcqT8dgHY/aHilitFlQo7xR4=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 8a57638262eaa005;
+	Sat, 26 Dec 2026 15:49:03 +0000
+X-Mizu-Trace-ID: 8a57638262eaa005
+X-Migadu-Flow: FLOW_OUT
+Date: Sat, 26 Dec 2026 15:48:59 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: Li Ruijian <li.richking@gmail.com>, Jason Wessel <jason.wessel@windriver.com>,
+ Daniel Thompson <danielt@kernel.org>,
+ Douglas Anderson <dianders@chromium.org>
+CC: kgdb-bugreport@lists.sourceforge.net, linux-kernel@vger.kernel.org,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Naveen Kumar Chaudhary <naveen.osdev@gmail.com>,
+ Tim Bird <tim.bird@sony.com>, Jens Axboe <axboe@kernel.dk>,
+ Johannes Thumshirn <johannes.thumshirn@wdc.com>
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v3=5D_kdb=3A_fix_NULL_dereference_?=
+ =?US-ASCII?Q?in_kdb=5Fsummary=28=29_before_bdev=5Fcache=5Finit=28=29?=
+In-Reply-To: <20261226051836.194855-1-li.richking@gmail.com>
+References: <20261226051836.194855-1-li.richking@gmail.com>
+Message-ID: <04BE6097-56A3-4B5F-8C24-20277E2D9267@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,109 +71,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain;
+ charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-stub_priv_alloc() links a zeroed stub_priv onto sdev->priv_init before
-stub_recv_cmd_submit() allocates the URB array. When an allocation
-fails and raises SDEV_EVENT_ERROR_MALLOC, the usbip_event worker runs
-stub_shutdown_connection() -> stub_device_cleanup_urbs(), which loops
-from 0 to priv->num_urbs - 1 and dereferences priv->urbs[i] before
-calling stub_free_priv_and_urb(). Setting priv->num_urbs before
-kmalloc_objs() leaves priv->urbs NULL with a non-zero count on
-err_urbs, causing a NULL pointer dereference in cleanup:
+On 26 December 2026 05:18:36 GMT, Li Ruijian <li.richking@gmail.com> wrote:
+>Running the kdb "summary" command at an early kgdbwait prompt crashes
+>with a NULL pointer dereference in nr_blockdev_pages(), because
+>kdb_summary() calls si_meminfo() before bdev_cache_init() has allocated
+>blockdev_superblock.
+>
+>Calling nr_blockdev_pages() from kdb is also unsafe later on since a
+>stopped CPU may hold blockdev_superblock->s_inode_list_lock. Read
+>totalram_pages() and global_zone_page_state(NR_FREE_PAGES) directly in
+>kdb_sysinfo(), and report "Buffers:" as "unavailable" unconditionally.
+>
+>Fixes: 1008fe6dc36d ("block: remove the all_bdevs list")
+>Cc: stable@vger.kernel.org
 
-  KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
-  Workqueue: usbip_event event_handler
-  RIP: 0010:stub_device_cleanup_urbs (drivers/usb/usbip/stub_main.c:356)
-  Call Trace:
-   stub_shutdown_connection (drivers/usb/usbip/stub_dev.c:191)
-   event_handler (drivers/usb/usbip/usbip_event.c:79)
-   process_one_work (kernel/workqueue.c:3522)
-   worker_thread (kernel/workqueue.c:3606 kernel/workqueue.c:3687)
-   kthread (kernel/kthread.c:436)
-   ret_from_fork (arch/x86/kernel/process.c:158)
-   ret_from_fork_asm (arch/x86/entry/entry_64.S:245)
-  Kernel panic - not syncing: Fatal exception
+Looks sane now,
 
-On later failures, err_urb frees priv->urbs without clearing priv->urbs
-or priv->num_urbs (so cleanup reads and double-frees the freed array)
-and leaks any URBs already allocated by the !support_sg loop. Set
-priv->num_urbs only after kmalloc_objs() succeeds, and on err_urb free
-any allocated URBs (clearing transfer_buffer first so URB_FREE_BUFFER
-cannot pass sgl_alloc() pages to kfree()) and reset priv->urbs and
-priv->num_urbs.
+Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
 
-Fixes: ea44d190764b ("usbip: Implement SG support to vhci-hcd and stub driver")
-Cc: stable@vger.kernel.org # 5.4+
-Reported-by: co+66c3f58096d0bde8@bugs.sh
-Closes: https://lore.kernel.org/all/J3vQPnNHSkQ6YUiFvu1bk8ai3Q8aZ7a9J1Y7%40bugs.sh/
-Signed-off-by: Weiming Shi <bestswngs@gmail.com>
----
-v2:
-  - Expand commit message to explain the cleanup path and reproduction
-    details (Shuah Khan).
-  - Free any partially allocated URBs in the !support_sg loop on err_urb
-    (clearing transfer_buffer first so URB_FREE_BUFFER does not pass
-    sgl_alloc() pages to kfree()), and drop the stale comment.
-  - Prepared with AI coding assistant help (changelog refinement and
-    !support_sg error-unwind review).
 
-v1: https://lore.kernel.org/linux-usb/20260912083925.587987-2-bestswngs@gmail.com/
+See how small it is now? Saves backporters time :)
 
- drivers/usb/usbip/stub_rx.c | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/usb/usbip/stub_rx.c b/drivers/usb/usbip/stub_rx.c
-index 1e9ae578810d..5f223194d6f9 100644
---- a/drivers/usb/usbip/stub_rx.c
-+++ b/drivers/usb/usbip/stub_rx.c
-@@ -476,7 +476,7 @@ static void stub_recv_cmd_submit(struct stub_device *sdev,
- 	int use_sg = pdu->u.cmd_submit.transfer_flags & USBIP_URB_DMA_MAP_SG;
- 	int support_sg = 1;
- 	int np = 0;
--	int ret, i;
-+	int ret, i = 0;
- 	int is_tweaked;
- 
- 	if (pipe == -1)
-@@ -534,10 +534,10 @@ static void stub_recv_cmd_submit(struct stub_device *sdev,
- 	}
- 
- 	/* allocate urb array */
--	priv->num_urbs = num_urbs;
- 	priv->urbs = kmalloc_objs(*priv->urbs, num_urbs);
- 	if (!priv->urbs)
- 		goto err_urbs;
-+	priv->num_urbs = num_urbs;
- 
- 	/* setup a urb */
- 	if (support_sg) {
-@@ -570,9 +570,6 @@ static void stub_recv_cmd_submit(struct stub_device *sdev,
- 	} else {
- 		for_each_sg(sgl, sg, nents, i) {
- 			priv->urbs[i] = usb_alloc_urb(0, GFP_KERNEL);
--			/* The URBs which is previously allocated will be freed
--			 * in stub_device_cleanup_urbs() if error occurs.
--			 */
- 			if (!priv->urbs[i])
- 				goto err_urb;
- 
-@@ -640,7 +637,13 @@ static void stub_recv_cmd_submit(struct stub_device *sdev,
- 	return;
- 
- err_urb:
-+	while (i-- > 0) {
-+		priv->urbs[i]->transfer_buffer = NULL;
-+		usb_free_urb(priv->urbs[i]);
-+	}
- 	kfree(priv->urbs);
-+	priv->urbs = NULL;
-+	priv->num_urbs = 0;
- err_urbs:
- 	kfree(buffer);
- 	sgl_free(sgl);
+>Signed-off-by: Li Ruijian <li.richking@gmail.com>
+>---
+>v3:
+>- Print "Buffers: unavailable" unconditionally and drop <linux/fs.h> and
+>  the blockdev_superblock check (Bradley Morgan).
+>- v2: https://lore.kernel.org/r/20261224104633.3159354-1-li.richking@gmail.com
+>
+>v2:
+>- Rewrite the commit message concisely (Greg Kroah-Hartman, Bradley Morgan).
+>- v1: https://lore.kernel.org/r/20261223070203.461205-1-li.richking@gmail.com
+>
+> kernel/debug/kdb/kdb_main.c | 15 ++++++++++-----
+> 1 file changed, 10 insertions(+), 5 deletions(-)
+>
+>diff --git a/kernel/debug/kdb/kdb_main.c b/kernel/debug/kdb/kdb_main.c
+>index 40c332d2179d..4ea0e835cc63 100644
+>--- a/kernel/debug/kdb/kdb_main.c
+>+++ b/kernel/debug/kdb/kdb_main.c
+>@@ -24,6 +24,7 @@
+> #include <linux/vmalloc.h>
+> #include <linux/moduleparam.h>
+> #include <linux/mm.h>
+>+#include <linux/vmstat.h>
+> #include <linux/init.h>
+> #include <linux/kallsyms.h>
+> #include <linux/kgdb.h>
+>@@ -2371,9 +2372,13 @@ static void kdb_sysinfo(struct sysinfo *val)
+> 	val->loads[1] = avenrun[1];
+> 	val->loads[2] = avenrun[2];
+> 	val->procs = nr_threads-1;
+>-	si_meminfo(val);
+>-
+>-	return;
+>+	/*
+>+	 * si_meminfo() calls nr_blockdev_pages(), which dereferences
+>+	 * blockdev_superblock before bdev_cache_init() and takes
+>+	 * s_inode_list_lock, which a stopped CPU may already hold.
+>+	 */
+>+	val->totalram = totalram_pages();
+>+	val->freeram = global_zone_page_state(NR_FREE_PAGES);
+> }
+> 
+> /*
+>@@ -2413,8 +2418,8 @@ static int kdb_summary(int argc, const char **argv)
+> 	/* Display in kilobytes */
+> #define K(x) ((x) << (PAGE_SHIFT - 10))
+> 	kdb_printf("\nMemTotal:       %8lu kB\nMemFree:        %8lu kB\n"
+>-		   "Buffers:        %8lu kB\n",
+>-		   K(val.totalram), K(val.freeram), K(val.bufferram));
+>+		   "Buffers:        unavailable\n",
+>+		   K(val.totalram), K(val.freeram));
+> 	return 0;
+> }
+> 
+>
 
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
--- 
-2.56.1
 
+--- Thanks!
