@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798326388;
-	b=eLcY08dcRHvJxQVdJI+4InsN+5bjR5Z3caBQP2zXGVdjuBQ8/AwI5KAXH8Gu+qB2H/pP
-	 usaVANgjWTj9NC7PFG+SZEf/+2TMmC0ovsCBijMoqkjKZfHfwZ0U9SfyHQ1UXIrq3Vm0g
-	 N9/UOU0AH+HuWJeVcoE5A6gerwbAchySBg9YWblTu49ntBput9wYvNsGvCdZzETUvH9jz
-	 I5EVy2v72l9BWAIytYUm2yRve2qUBx2CNvIKcYbxEJWbMNq+Natp+QqMoMZ0UZ+lTM2g7
-	 Y2HQtQj8ugMlPy6ZmfrFaAMnBQlk+Sm8uu7Z6uIlOR+2CdCoULM1wJ4oTPMz0XMaVCw==
+	t=1798326390;
+	b=U5T9pBtzPYoQQsDB1kACkBbePreDN/iQdBbgOMWd4ZyPpPmZb7XlPkCmfTKgxB3Ii0H9
+	 NySciMKm7YY7n9GG5joNBXRtdJe76T20tfY/xNocDjpLWzPXdcroR+BctupFIVEF0uTue
+	 iSFClnV8RSane/gm9xAZGs1PN0RvmEkK6AgrYaVXe8XRGSDf+hU33DvjTjCN1BWlEgorx
+	 bGiNgP+tcVq3NRlu/YbWJeDK3aCDB0qkDazNkaCk1uj3s7rciGoofGRdDF8ZCD3qLWHUW
+	 /iNXvst3ta/X2h9K9tbURQJOtZNOLwAwvaTEmkgZul8AteNFhq5C/B87PARwH3m6NjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798326388;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798326390;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nEAQAYKE0/P8N/zcOlSCKunFAh5l0BQkLTONotEasgY=;
-	b=xXLf880B+6Fz7fm36fVTrWlYqwS0sR9cDCyPVt2FUXYUGfi1xHg3PmJyFTAFPc/K5C1O
-	 Y+loXVu71JdNAgLvGRolkM7d1ZvxruydwN7pfAhTaMvrSlGXG53sjRyVGWSISLcMmZ/Fa
-	 Pl7/Rwr5ELdwxAOZcUErKZMBmvqLUz+JH955vJfFC4CEF1PRywx9MCr6+3ZH5Tg5j2/PP
-	 CiXy01/P8GQuHC4n/wrYNuSkgx0Sv6PYrjAleOK6jdJW82O+GbbbBDLWu8MT1HD+l/sVj
-	 FdEKz6HNnv84SNSozAz3rRHTj3kvEKWVaYqWGxpMsRxWBvGEVlbO1kzuC5hgB5l1c9g==
+	bh=fTxfTPCzmhBVQi/oRZZG0hTJ9UKNDBjw9uDx5DEcTss=;
+	b=VWsDlGgYhdeSl+/gyWuto2flUVWQi4IKzCjxmUUWqHkl8AKi2G9iqwOUr1vQcq2/bP9Z
+	 kxCP7e20ADAHoR7KUaB2VOXjp94RxduAiQvAnluVjZTJSQx9koV8MyeMJz34xUn9y+UBM
+	 px/Tor2dT4pJK4Cyg8+AZkLouGgyTJDLZiEc+mChvGvi/GnGPdaNEVXgOcUOXL8YohxZ2
+	 PBD2ywC+GHcpb98nQ6kJkGP4lmBiRMVibPYUqSe/a9+Ajtk/5i0lwLi7Gn8klhG4enAsd
+	 U+20I4kJBjKgwrpsVTHG2E6WQv/NkwwIGYOQxvDfscyOT71PC95TNnGf9tXW6Xy1j7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SPRoG7nB;
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="q6GDlP/h";
+	arc=none smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BD95606A327
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 23:06:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BD95606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CBD1606A687
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 23:06:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CBD1606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SPRoG7nB
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5ffcf1681so5619072c88.1
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 15:06:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q6GDlP/h
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1d1abd4ecfdso2681108c88.1
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 15:06:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798326388; x=1798931188; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798326390; x=1798931190; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nEAQAYKE0/P8N/zcOlSCKunFAh5l0BQkLTONotEasgY=;
-        b=SPRoG7nBocqJ9cSEXOwdqcVuWwYtW+Z+h8UdrNAYw1kWZjQevfzHDZfZzSW2R5l+BM
-         gxJ+197Tj/pkTH+cWznZ+SB70mSy7OfX5eA1gn/4exvQtRJbHRadn3g7x+5zzU2a8jLf
-         m6DqMduBLXpOpeswBQ7HHLkIE0Es6wFTyWEukqCqwbX08VzrpyWZoZRr9saaStCberHJ
-         Z0eCzKq5aR6g0sROBAtZ715jqK49JhTY+b0dIyBngkr5tmt5z/wBoWD5pvWWVdIhSnTr
-         ZPhmkB2rALr9VOtcgibWfVSsG80jmzitME4Pdx/wWdOFimWfYErgFJxr4Y9hSqjehVGC
-         1RwQ==
+        bh=fTxfTPCzmhBVQi/oRZZG0hTJ9UKNDBjw9uDx5DEcTss=;
+        b=q6GDlP/hjDW32AYTa6zzqIj+wssN7R8NGRRZbOu2jDYgaioMyaXo2XaKIofDa6TSKM
+         LsUCovUuEYtBTtRXp5k2GCA5WiH3SzAL8itT8r1R/hkzARV81oRT1uD2yvuBEEfbUr9v
+         3xqXj6b2K0qHKNmRXfp7C8HTyU++PFrb2rEDENHKhaj4fv/EW36o/EaFhrUZWjztjwUn
+         1oVOUPMy1XnRy2llqrR9njF0TLmI1tCQOAvh/vvMEHFgSxKFKoLsBT+eFdqgHbIggdXf
+         y0PkUogHC0Jzry1NOFGb55Pax6sWEi0/h5zxANMC54+CnYBk6Gh39nR46Egz9Bi3gHmZ
+         CMFA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798326388; x=1798931188;
+        d=1e100.net; s=20260707; t=1798326390; x=1798931190;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nEAQAYKE0/P8N/zcOlSCKunFAh5l0BQkLTONotEasgY=;
-        b=AvotIlwnK622POwS5f3YnlY3CUPfFDqHn2mXy45m/zn9VVh2vkW+rSFZ8p9cRh8kH8
-         1v7D5St2T7gyZv2nDV7Nnuty7O3gKAsNANo1XX6T/WGcteYDmtt1cqGBFnsKyY3ZK+pv
-         EZAMrORzohlT9vjfyG3B7d1lXLz7XGOwX1YAwnZ6Ieby/SeUXGqriYNT4L3gEPxhZRtV
-         a3tPqSFtmfrl6zHIiZ4mqC20Oye2iAnNQwiCr0z/yK1damr19iEJdvQKB/3Y3C+SMavZ
-         FYGulVkN+R1wSY8dE+KDAGhUWgaZB+gExJpQfHuTkCpQpceX5z8h7d4bDDPbIKH0u0Yu
-         mOkA==
-X-Forwarded-Encrypted: i=1; AL+hErEXlhl0vL+1Ce0hCVe4/snsCWCR3vKck6eZzWl5foK/g9AjkrWUxd9bWXjIvsXZZgBfkel72P6gvXo54NE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF59nReG9Lb3YrmitTu2Sl76eTQd0THHIRKWpPjIW9rrHuWMGCy
-	bqz0GUL8uyWbsLuDUb4WH346sHITsr6ofsta3Wk3ghfL6N22k6etYo5g
-X-Gm-Gg: AZFdTZcm7qkJpf8b7543swxngKaqR4FVdku/N1TWbyp6et77G6X7a4091/a/PvUs2yA
-	FT6z2hUZ+deE4fCwljHi1JBKV8c0q5/z3m+evsW3QUeMJumefr/7SvvNh4QEv15hNvrfKdxI55+
-	NQ7wqVZ+peLpmSjCbDCTfFyz8N9+1d8RS0qDkqONfW/PQEj3RHY5BfSklPwxvMuT3eok6pyNh6t
-	tm3JFYrtn0QybhXejO/7I1M7djaTGYCcD2sGSr65OlfXqq4JxIxeXs9MW+imRe7AuaS+iDCyve6
-	Qt8NGpXihW3pALgoB1x1D/hbX1IkxI0Aehy4p8TwP91QUb1mAJepDm6nzcQZ0Wb4IJpLvk7Hv/l
-	LLnMuDTUhOlf0Q92XIEaVe/K8kW8qVM2FTlYUMOKsisgTXdRqWheyY2+YV4UiZPJEGqRx+k4Ema
-	HnamJwdhMB5nRxeP0qVbCwByuExBkmon8iolxwQfmxsCixnwnXr7KxnfFwltq+v/qF5l0wqDj+t
-	nS9aAah4eL6v8dEJ5F/QEzt3Awf1ifVbcCyU61mZxaSp0KPSrNEoBSi23TtT+vaBvccCPQAR5tz
-	4MvDE3SML6BO+viwNb39KOpq3OvZVNXFsA3GdWrjlN/z5wrnOuzz2kLPo/BmhlFx8E9kdrtYXJO
-	9qKa3QovbagEYcvC8d4csWlfcuAiL0oUjcCYYyQ==
-X-Received: by 2002:a05:701a:cc58:10b0:1b5:6e71:3f0b with SMTP id a92af1059eb24-1c9b8f0d488mr14039193c88.18.1798326387659;
-        Sat, 26 Dec 2026 15:06:27 -0800 (PST)
+        bh=fTxfTPCzmhBVQi/oRZZG0hTJ9UKNDBjw9uDx5DEcTss=;
+        b=f2JIfjuYYnmNTJ3WZOXXclfSrkJJZJcdTkxlJYjXADACdyfUQ8YHWp7aISbG9VIe10
+         jQWfJMtg660WSaSuR6SHWC7tWfVQTc3Ix/TvmatGXBU9Duo75tVlWcRGhRp432GigMep
+         Ef7OKg/zrweZRJmNPUe2RDwrU5ZLwp/dqP/rAFLR/NXpIvueAVcfQPlQOHqxrQf+wdqN
+         OKwUQ2bO4as8MXxzAYt4j9P+SPjVL1LskaO1XkPgGjJh7kmsxRp5q4X9aJJ1uQOa0M3a
+         JjX8Oa6gX+Bfw1LD71CHfDin5+sf0QlaUIvnsIXDbKtCsTsKbFqTdukowMtl7dfHa16D
+         soyQ==
+X-Forwarded-Encrypted: i=1; AL+hErH0dmSzAMaq8Au5WE+BmuAYdngaX6HpXnMZztvj+Nvp9nSR2QGwgZ/Jk1l+RTg3gRDxXGzW9GiE7/8HxVU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH8NvxighwttZ6IsvSf2anM9xT3AoQaOkZHDAu1Xa0pis4SAxtA
+	uAcUJ3N7jy3UGH3SAxDIf43iUziFJS56JIa6Ott4rVt9EYf6+h6N/q3H
+X-Gm-Gg: AZFdTZcxd4+lvZ8pJ9N8HIjrhROrdMp0/7kFCbT2HpbFRTvHlPUwKc/Igav8LkbHjXY
+	StMd8MRatJ1xtDoIBnmYDV4NDulwBDe8W8NniAn0WPnib89tLNoyn5/g41D4aHSuLEBnD+lsgnS
+	z9AP2c6XEpP64kvFTfZigfogMbM+V7QmspsRyiblzVJb/yx+KTHDZIVxY/xmIbDBQDcvsGs7+UU
+	gXvS1wSL1iZyz30ChsZSP4PFZ9FuezARwhxTY+M5WVZ2Cek0dCfXOwxTcKFV+tRQj+6Pztgu2PL
+	sTMxTftpdGEVLgZqFIEoGgwmOFtUWax7ReMwujOaQZS7dp6+Bvz+f4vqn2VNDJvYHcOrbkDZX35
+	XoI5HuozeFwa4zHCJWu7Fd/jH2mfXcno9BNy4un2MJdSn5HsX+DFGp7lWcwfrKtsMXbqf8lrt2N
+	NIXMZsyWMy/N9Yhzx/mhY2EHZWXKc2x+ZNzEGKNYBzykjYGpC9+fxCGDVTQdq7iq7Gh/jmKZOHa
+	5T5DeIAWk5EtbcePGR4UqRH/yoBdTmaHdB51L0cOQOyJSWuYmu9dXp9VDOIpJVgfnPVtEQ9DP0W
+	X0TMz+nsovEzldabKn4jQ3TWpWiLMJVUabQXkFDnyDnNcmF6ZfnZDwNZATbVfDzQaEWMmI7U8E0
+	whs2yVwv9HSiQI7C4w7zsJ9ZInQLT/gT8/m3nxQ==
+X-Received: by 2002:a05:701a:cc8c:10b0:1c7:4301:e0a9 with SMTP id a92af1059eb24-1c9b78e4139mr13807894c88.25.1798326389527;
+        Sat, 26 Dec 2026 15:06:29 -0800 (PST)
 Received: from dtor-ws.sjc.corp.google.com ([2a00:79e0:2ebe:8:9448:3a1:219d:d761])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm69495004c88.14.2026.12.26.15.06.26
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm69495004c88.14.2026.12.26.15.06.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 15:06:26 -0800 (PST)
+        Sat, 26 Dec 2026 15:06:28 -0800 (PST)
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 To: linux-input@vger.kernel.org
 Cc: Naor Livne <naorlivne@gmail.com>,
@@ -88,11 +88,10 @@ Cc: Naor Livne <naorlivne@gmail.com>,
 	Andrew Duggan <aduggan@synaptics.com>,
 	Vincent Huang <vincent.huang@tw.synaptics.com>,
 	regressions@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 1/4] Input: synaptics-rmi4 - do not write zero doze_holdoff in F01 config
-Date: Sat, 26 Dec 2026 15:06:18 -0800
-Message-ID: <20261226230621.1562985-2-dmitry.torokhov@gmail.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 2/4] Input: synaptics-rmi4 - keep F01 ctrl0 unchanged across suspend
+Date: Sat, 26 Dec 2026 15:06:19 -0800
+Message-ID: <20261226230621.1562985-3-dmitry.torokhov@gmail.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261226230621.1562985-1-dmitry.torokhov@gmail.com>
 References: <20261226230621.1562985-1-dmitry.torokhov@gmail.com>
@@ -107,39 +106,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On ThinkPad T490 (LEN205b, TM3471-010) over RMI4/SMBus, short taps are
-missed because rmi_f01_config() writes 0 to the doze holdoff register.
-When platform data does not override doze_holdoff, rmi_f01_probe() reads
-the register, which returns 0, and rmi_f01_config() later writes 0 back
-to the hardware, overwriting firmware-internal holdoff state.
+rmi_f01_suspend() modifies ctrl0 in place to set the sleep mode and
+clear NOSLEEP, relying on old_nosleep to restore it on resume. On
+SMBus and HID transports, resume triggers a reset that runs
+rmi_f01_config() before rmi_f01_resume(), writing sleep mode back to
+the freshly reset sensor while functions are reconfigured.
+Back-to-back suspends, such as runtime suspend followed by system
+suspend, also overwrite old_nosleep and permanently drop NOSLEEP.
 
-Skip writing the doze holdoff register in rmi_f01_config() when the
-configured value is 0.
+Compute the suspend register value locally instead of mutating ctrl0
+in place, write the cached ctrl0 directly on resume, and drop
+old_nosleep.
 
 Fixes: 2b6a321da9a2 ("Input: synaptics-rmi4 - add support for Synaptics RMI4 devices")
-Reported-by: Naor Livne <naorlivne@gmail.com>
-Closes: https://lore.kernel.org/r/CA+zHp_bnBpWbnU3nhFQYvubbAG58XDy+sfUP3DLJpJEYGcjxwQ@mail.gmail.com
-Tested-by: Naor Livne <naorlivne@gmail.com>
-Cc: stable@vger.kernel.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 ---
- drivers/input/rmi4/rmi_f01.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/input/rmi4/rmi_f01.c | 25 +++++--------------------
+ 1 file changed, 5 insertions(+), 20 deletions(-)
 
 diff --git a/drivers/input/rmi4/rmi_f01.c b/drivers/input/rmi4/rmi_f01.c
-index 7d7ed463f74e..8871f85437c4 100644
+index 8871f85437c4..7d8d3a91b6ae 100644
 --- a/drivers/input/rmi4/rmi_f01.c
 +++ b/drivers/input/rmi4/rmi_f01.c
-@@ -615,7 +615,8 @@ static int rmi_f01_config(struct rmi_function *fn)
- 		}
+@@ -129,7 +129,6 @@ struct f01_data {
+ 	u16 doze_holdoff_addr;
+ 
+ 	bool suspended;
+-	bool old_nosleep;
+ 
+ 	unsigned int num_of_irq_regs;
+ };
+@@ -632,26 +631,18 @@ static int rmi_f01_config(struct rmi_function *fn)
+ static int rmi_f01_suspend(struct rmi_function *fn)
+ {
+ 	struct f01_data *f01 = dev_get_drvdata(&fn->dev);
++	u8 ctrl0 = f01->device_control.ctrl0;
+ 	int error;
+ 
+-	f01->old_nosleep =
+-		f01->device_control.ctrl0 & RMI_F01_CTRL0_NOSLEEP_BIT;
+-	f01->device_control.ctrl0 &= ~RMI_F01_CTRL0_NOSLEEP_BIT;
+-
+-	f01->device_control.ctrl0 &= ~RMI_F01_CTRL0_SLEEP_MODE_MASK;
++	ctrl0 &= ~(RMI_F01_CTRL0_NOSLEEP_BIT | RMI_F01_CTRL0_SLEEP_MODE_MASK);
+ 	if (device_may_wakeup(fn->rmi_dev->xport->dev))
+-		f01->device_control.ctrl0 |= RMI_SLEEP_MODE_RESERVED1;
++		ctrl0 |= RMI_SLEEP_MODE_RESERVED1;
+ 	else
+-		f01->device_control.ctrl0 |= RMI_SLEEP_MODE_SENSOR_SLEEP;
++		ctrl0 |= RMI_SLEEP_MODE_SENSOR_SLEEP;
+ 
+-	error = rmi_write(fn->rmi_dev, fn->fd.control_base_addr,
+-			  f01->device_control.ctrl0);
++	error = rmi_write(fn->rmi_dev, fn->fd.control_base_addr, ctrl0);
+ 	if (error) {
+ 		dev_err(&fn->dev, "Failed to write sleep mode: %d.\n", error);
+-		if (f01->old_nosleep)
+-			f01->device_control.ctrl0 |= RMI_F01_CTRL0_NOSLEEP_BIT;
+-		f01->device_control.ctrl0 &= ~RMI_F01_CTRL0_SLEEP_MODE_MASK;
+-		f01->device_control.ctrl0 |= RMI_SLEEP_MODE_NORMAL;
+ 		return error;
  	}
  
--	if (f01->properties.has_adjustable_doze_holdoff) {
-+	if (f01->properties.has_adjustable_doze_holdoff &&
-+	    f01->device_control.doze_holdoff) {
- 		error = rmi_write(fn->rmi_dev, f01->doze_holdoff_addr,
- 				  f01->device_control.doze_holdoff);
- 		if (error) {
+@@ -663,12 +654,6 @@ static int rmi_f01_resume(struct rmi_function *fn)
+ 	struct f01_data *f01 = dev_get_drvdata(&fn->dev);
+ 	int error;
+ 
+-	if (f01->old_nosleep)
+-		f01->device_control.ctrl0 |= RMI_F01_CTRL0_NOSLEEP_BIT;
+-
+-	f01->device_control.ctrl0 &= ~RMI_F01_CTRL0_SLEEP_MODE_MASK;
+-	f01->device_control.ctrl0 |= RMI_SLEEP_MODE_NORMAL;
+-
+ 	error = rmi_write(fn->rmi_dev, fn->fd.control_base_addr,
+ 			  f01->device_control.ctrl0);
+ 	if (error) {
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
