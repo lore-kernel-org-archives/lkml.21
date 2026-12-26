@@ -1,52 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.90.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798318123;
-	b=J7uaRhN+nBLzGHRm7w4fhof8lwpKEpfrPx2KimJx5mpQ0lu843BOF4RBpeeXmcZw4JAc
-	 BfohWG9+yDxIKSsclFV2aa79L+8cMs8Jzh3Ic2WuJ5g62BQHYWas/2hmmYF2GplwT8KFk
-	 t4d20lA5azQyt39j8G2N9PvJQT1Ay0/qOgJhuKMldP5s7FQKWJoejphBZIF2AYlCWSlxZ
-	 /QILzytw8JCoXCGqvpEsO/nxkbet9w29uCJ7qfl+qdtv3J/w1KooSgKj+X789wXyb/pI4
-	 Be12zzzelgkM5/X4cUIOOKD82CXnj+/IjSqOaZQrspsVjJijI3ZmifUtl2NzN4W6M/w==
+	t=1798318128;
+	b=T7xxe7XRn7TMfcAur1GXT/Og+/w868Il1gSo7X7vwy5mugq7qH+FRQfFarpTm4xcezP1
+	 zE3GhWQWKuIGYEtlMhzH0cW7XauDLVeuFvG71QVTNCFIHxGAoFc8URX853T+Yo2/1Rm0P
+	 0STsFmVp9cLPvq+IxKh/3Uug29Zgzr+AVeCCyYrqlTrZCj33r/SSojakj+OiByikgwLkb
+	 l2Fq8Ay7BVU8FnAvtGZfPixlitKQrEJJwPW11AQ2w7KlWpyAxhSYYuyDdkMrsfDmV9z7C
+	 D8JYYDNUsfemWh1N1RmM7n90D/qFH+Zj7jHpJ3wIGFQ2mymDZ9F8kPlC/ipravoXkZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798318123;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Info-Out:X-Proofpoint-GUID:X-JNJ;
-	bh=zfzeFCfV8HC+LIZrly410psL/h5OnJxSpl+VTc5bpRc=;
-	b=4BApPVePeHSE80azy5zfuiMme0CKyUnroay86n8c6Ke7aV0q+8hc2+lTNo8ib0ORp9td
-	 d2OQgyByeZSnX0I4+YlTZYADUSazYNnqaly+/8FUeAPwRXghSbT6+eEr0fLkYH507N8oD
-	 48Xco4HXhWab+S3xEsDpRxi2uYiP5amjh1yuJgWgsClejkTMJj8Y0r/KXtZigR7Uc5hWm
-	 57r52pUAjGJM89fE7ifLC0p2nERb8s/gYYKqJfZHF2FE49Thii3PO91P00ZNvF1AY4jqM
-	 y0g6WMyQvA+l9zMS5GDI4+j89LZhSXTcCbm3NJEtUMk8pZ0Bwoxg3Kytkhe2aC2RujA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798318128;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:Content-Type:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding;
+	bh=oyRr+ITlEkDzpuCDEhEHnP4FBHBN2bzYqfLKnIRAEp4=;
+	b=Hf0oVTV0Y7xF2qzwf7cy/mpoWOrokbOpUvaY5d/xXzf5Ztbw19wCnTjEul+TPSMYEf9R
+	 XW6YR5PLSPfRnCAQhb93l7W1XaFGNG6q186FgAvtV7dRXBgW2iI6TQ2ZyFLqNJymuCk9H
+	 mP08uiasr6vYdSmXs1i1TqZzeKWm24PZ2UXVRO6irN2tC0ygOGgsN9hMeRizruYGjZPnz
+	 DAAkRTS++zz0Svq7YOe4wLsM0BtYSaz0mHAubj5Z48SlpJniYV/Yn61bVuiJYTt4b5z9G
+	 5tSqHLTd3lDogt7f2lO3LxbInsqXdY7rY7NEH/aEYkOR+05RE4z0apseYwHGF9d8B8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dxdmail.cc;
-	spf=pass smtp.mailfrom=dxdmail.cc;
-	dkim=pass header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b=dsC3bHF+;
-	arc=none smtp.remote-ip=57.103.90.161
-Received: from outbound.ci.icloud.com (ci-2006c-snip4-11.eps.apple.com [57.103.90.161])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=m9kPqsDB;
+	arc=none smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85D85606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D332A606A323
 	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 20:48:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85D85606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=dxdmail.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dxdmail.cc
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D332A606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b=dsC3bHF+
-Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-central-1k-60-percent-10 (Postfix) with ESMTPS id B87C418001BC;
-	Sat, 26 Dec 2026 20:48:40 +0000 (UTC)
-X-ICL-RepId: 01a2b41c-dee2-74c2-9e7b-55f66aad7484
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dxdmail.cc; s=sig1; t=1798318121; x=1829854121; bh=zfzeFCfV8HC+LIZrly410psL/h5OnJxSpl+VTc5bpRc=; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type:x-icloud-hme; b=dsC3bHF+n/UoNS5rqW4vnqq2NiWQ1ciF4mmrsuKHCSiaEtm+Mk3F1OJ+KGkKI7zVYyyoI/dvpOp2eJrziAbcc0GhuUrK2lYcypCAev2EJaa9beAyW0bEeI9PEA9hZdpH8pGubyTIaRiswCI38IkytQfgqV08uxUwCK1YxTbtOfi/wi0lmmsKje0mNZsS2YgRe93Df14JXXAdwSzVKeV6zq8mzM3jNB0uhrrEzM2nTFPz+5tQsjXQcKXGq810AvNksOEqpUJlTLAF9fGDpiPy1Jl2iRGHXhqwL6BOkP1DVtoMjNucJZP03HFYot/u/uUkSbVAAjDZzbafRG4omJqjpA==
-mail-alias-created-date: 1790174225171
-Received: from [192.168.178.181] (unknown [17.57.156.36])
-	by p00-icloudmta-asmtp-us-central-1k-60-percent-10 (Postfix) with ESMTPSA id F3CCF18000A1;
-	Sat, 26 Dec 2026 20:48:38 +0000 (UTC)
-Message-ID: <3e0da81c-2a4a-4047-bba8-15b872370d77@dxdmail.cc>
-Date: Sat, 26 Dec 2026 21:48:37 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=m9kPqsDB
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c598e3634b5so729905066b.1
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 12:48:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1798318121; x=1798922921; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:content-type
+         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oyRr+ITlEkDzpuCDEhEHnP4FBHBN2bzYqfLKnIRAEp4=;
+        b=m9kPqsDBJOKGy3+m/DMwj2mTO4hBeeS9yUZvqadsC0YfI3g0lBGgnciGhYJ2qK1Fvo
+         OHHbTv/D0/2dAIlo8ZB5nQBap2WurID35YOz6sJh4T0+9uREH6204blcN8ae4/tNNBab
+         Lww65hhTIOQojZ6vMWWG1PiFedEhxIVLBjJgB9Rf8UK7R8oR5F86op7fnqKcCoJc253n
+         A2IZlEZv1ZQGsLUN6ShLwCQMxdoaOo+f1erjBx5UBEFiAClgCRVf31eJYxBM8GRIAnG5
+         HTQZhrTecDeadYvleQ/+jIfWqw6PDXY4BstaAeBZm0Q/NVidA4/OBUi2Ot1ifMNdp78D
+         qtWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798318121; x=1798922921;
+        h=content-transfer-encoding:mime-version:message-id:date:content-type
+         :references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oyRr+ITlEkDzpuCDEhEHnP4FBHBN2bzYqfLKnIRAEp4=;
+        b=X32LFW3zHZfjnVQeG9BaQIPz9qKcvCZcwqGoS2hKuwsQMVLAWMyYvj/h2Rll2DzzNY
+         2FVhGTYH78lBjlFopiX4ZE0J5s3crRbQgjmS7pk64ghH/yfjDMxdT5mtcyxhIyDPdTSo
+         FR8Dpx8OpK4XAV6v1tM7Kr7w+GLcYPIRAGpuq7E/mw+dAqIdx3489L7h+b0/yJJ/lI0u
+         HrMoaBTFWhuhsb9S3cFM1P546ZetTK+jkdL19vEpEYnMRtCgSESkYkmGMlgiOwdmDMIL
+         KssLZRFq7zslBu6VN9K0KHUao4PzGBII1D9E4w4fXQDj+UFDfMhoTdNxPyEfKLNrGkBH
+         HkSw==
+X-Forwarded-Encrypted: i=1; AL+hErGeOP/XRwYTcSdoHHbKdMIZtveKr1CiPqfReLhIFNUGtKH0UCrzbWLWBNo6qtBVxJlScVPfcqPV5NnzOZ4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGpfxWrwkeT6hRTR9jtSFF+YC7Jl3NB47oxcvL1nGGJeXV6rTiu
+	WzbR2N07KdlDueHP/zcRxpJEOHwWH7tHP5WQa5DnXX7ZwZv7B9AXn2JLk/gkktNGIQ==
+X-Gm-Gg: AZFdTZc6VuODB/XTxMC95SALZId3zsKxvJSgaaVMp8xgIfXgWWLKNJk8TfOYFWxup/D
+	QTls2Ks34eNfYJFleySxNV/hT7Sos3zqatKmeuEO3GmUnYQksRaRGw/K/I/z3a0Y1/bOPBWOfUH
+	xPQL0c0HJ4dNs4/9x8wWyn8Tj956ywUP9goRK9OOyzPbuwI7i5sRiYE5hsIl8dQ5YH5gybyrUy2
+	VR/dqYRYObmj7+uKuzfHVkzuwAK6R2O8xo3qzbHauA1DHIUT3LdRQJK4n4vZZ96qEVrqz/FDbz6
+	M9vy7A0XZ0QnIhjxoXX50c8Wx3/8nOHKeSb5iHfkCaNFLunE9GQNY1n8hIwd6lmdSd7XohCLeCP
+	3Eyu0WiazXDJ5sqIUy4pF3+UymDURnBN1zaykMYkpSiGmSctrgfrR9l56SM/NnH1Cdf1n4xxwQO
+	Jta+hxrGBZgLWvU9oio/eIt0Fi8NzD3c+4gzGVQuQepLBnIxRpzfOYVIZlzFbxmKqXdxLqUUKRC
+	wERK417WoYXZBo+friexwcC2/MUaYK8fNiloBtR33WF4adS4KbmbCqTZTaQ1o/tVvn/G6YYN3Sc
+	eM4o1ksf9y9DNj2KQ2LBWBLiCIq2nkBTn9H6QTVlUfvjHvBJuIUOak6g5FWibTBE703kS7iKNwg
+	32vqzlCt2LpukO15hv7pixGcEFjH/KngeSZZkJwwVJ0QNbipfmmM6OWGw6S4g6ofYdcg02/eg1u
+	fsIalwBXvhfBFoiHaSeB+fuNRb8kNL86rlR6sAhYIurPTUAfpy4fKVfXGE3sgiHMPkDOjKZSHZe
+	yc9WHr/zLl4lvwij0TRKcaeQQaXOBrucGyJ6+Kny3xbplq47LDR47HlSCpnEUulflxAbFn7Rpxk
+	mp2/tqCGst0le25ptOjuk7pDQfygUILfHfuAzeTfeEKeWe04XuJbB9NP3Whjjr3pSoMVsqN66NQ
+	=
+X-Received: by 2002:a17:907:5189:b0:c2e:5efe:f1cb with SMTP id a640c23a62f3a-c59ea7f879cmr961853266b.8.1798318121249;
+        Sat, 26 Dec 2026 12:48:41 -0800 (PST)
+Received: from [127.0.1.1] (p200300f247324800dea632fffe500eda.dip0.t-ipconnect.de. [2003:f2:4732:4800:dea6:32ff:fe50:eda])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f3368sm628335966b.38.2026.12.26.12.48.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 12:48:40 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: ath11k@lists.infradead.org, linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH ath-next v2 00/10] wifi: ath11k: cut the per-packet cost of the RX path
+In-Reply-To: <20261207072751.1536114-1-julius@bairaktaris.de>
+References: <20261207072751.1536114-1-julius@bairaktaris.de>
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 26 Dec 2026 21:48:39 +0100
+Message-ID: <20261224-12-1233981-julius@bairaktaris.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,68 +102,12 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] media: i2c: Add SK Hynix Hi-1337 image sensor driver
-To: Hans de Goede <johannes.goede@oss.qualcomm.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>
-Cc: Venkat Yadlapati <venkat.yadlapati@yahoo.com>,
- linux-media@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261226-hi1337-v1-0-0304832682ab@dxdmail.cc>
- <20261226-hi1337-v1-2-0304832682ab@dxdmail.cc>
- <1cec0ad1-db97-4a86-bace-82edd9031608@oss.qualcomm.com>
-Content-Language: en-US
-From: Nizat Mikayilli <nacht@dxdmail.cc>
-In-Reply-To: <1cec0ad1-db97-4a86-bace-82edd9031608@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: 6O5QszfakWWkUcSnCx4mALSxzUV8ZOm6
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDA4MiBTYWx0ZWRfX1djsMGuyMs0y
- vSTMkgL1vMyoinUEPf20KiAqkegROKuJYBN0NEnpRCZexuaGgp6oNOQKo3XHQu5yXnQEGR00xq0
- /l1nkAmUJLZVWxeVNVX4g05zJCI4zaQ2RPx1LhtfNyL1PVSmWKbHG3qkXRRTCAT0U/OXYh/NBWr
- KczfqeWHQZgtmA6NY4qMCzP1Q31E7IyX3/B5T+cnUviXOn/TqIzIqRxrUtQxB0du/z/IStvBjeq
- ynxHtz2j77FebjHkenQHr0AOEkMaa/GKfCgPSqWlTlIhjr0WwB+4/gQZQV87tSa6xqCJsodB8uB
- G3TIJbpQNHwzWq6+BEUn2OLWCrB3DKQvuTcRd0SJXBZrks9ecsVzUOv3xhH4Y8=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDA4MiBTYWx0ZWRfX6Yp5zPetTwUL
- Dgi097zUMZKVdzs+vzkOTVqf1zROcT2tY+3xHM2hl6Z9Uk4D3KOm4FvkbH53/dVZPvTStISq+g8
- 0Hle/0haxEcyM6wORVtcEYzbM5yiIqU=
-X-Authority-Info-Out: v=2.4 cv=Cv8q4X4D c=1 sm=1 tr=0 ts=6b302829
- cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
- a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=IkcTkHD0fZMA:10 a=MKtGQD3n3ToA:10
- a=1oJP67jkp3AA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=Lz8lNifEoAKVmCoaIBl5:22 a=BNv5N7yem5ZazZjAFbAa:22 a=b8iX37R2JA2j8srVOXgA:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: 6O5QszfakWWkUcSnCx4mALSxzUV8ZOm6
-X-JNJ: AAAAAAABai/jBBVsqlgflxgHNsvfdXBp8U5X81ab3BhgqT0zZ3pDL0vwPuBuUYR5QY5yGx
- 2YpWkTy0eYU37TUHNJmI8w9oAr7m8qWVmNMNSA/T6mPL/uE4S9N0n9Kat++7dLIfHv0vkt
- PYoZ3pYxe25h0hBWCgyS2AAxB/3Q7vPexN1UxE3dhT8/SaXigFIuCKYpRVfJA2Ec++wuKI
- DyoPaxsAUj7+yKjT9pE4h0B6J1Tfsg3ecwX15XFB3n8SIO7YzkIhftQ8TV3b4Mu0Yk/iC+
- T63kNa5XKxVLlf4FWZP5VFGqjD7cj6Sm7Xpt0fuAigOaCDu3Ppl/3/5hm4gCSsu3L1otEE
- Tz3zKEcXqFUZK5JjZM1SIa5wdJGU3YNImHrqKsBMzfDSBSl4b7snhvCJoc/yeO6f++c0tK
- QPmM03jXinJPOZP2OOcar5qZzXKKLBz2yB+2rFC22+HtHo1kKmNPeTFgGS1KqxWox9W5Wa
- VFBaOyfYzYd40nZg5C2ZkR9AfWN/YZGsXc0wXfL6VuWXKcPYg0W73YZ7BGorh3sFqTlPmS
- 0LIKJjKdUmG/aqlqe4vwhQSLH7pTJWKXX+374s3wh8SMNqc+/T+Rt5XV9WW3HgFvFdX8hs
- QCsevbvIV1RI5LDOcalsuNRdFeC3M/g0mR5v+1EMboD+7hldf2b+VNQ4Rq0rXjRnZ6paAr
- /UxDTjUJ+QXVR+BrYx7PpnlgHXz9XHYdy0DDqEKVqUcFAi+x+z8ev/Y2OVvPAhX9tFiVgB
- 2Lf/T8MLMzg9hqNmNuc4iziUfgAr99W8GwwLZKVfSQuspnmHBJAGYgjZgwtNe+03XHPHfP
- X2vYRFQAb6OFBUkMuHhEZV+iwk8xtBvtfgIpsampS5hXhUGtN4f3HLivgGA/15ALZCNy7z
- GJc3PVhKttpX3rUbX2H8LQxh96tiZ/m35aRvf4FxmAZUnrzwz+xyKNX5hiR6OG7rfoRQww
- sT8diTdIiWaBRgaDFW7P36hM7a4ld8PUFvelst9OrbyAw7XVqEqKvEuWPWGZgLEIDiXgfi
- oReqj0ih/acSTH/bT5QZztaJWJZo2zBshyknYtTTt/HkJnUOJ3NKptS9KSACkcs4mBl+9A
- enWJ4kd8A3z1rp4btUZQZwu1TnT6HzsuPQuYeH21dpmGMG/f5bjdwb6fbi+89sqxHVG3Rt
- bPJUH1pJE/nL3u+st+ZsQaFNRGODZ4EhmYwEkHndm9uODHT+A8Ygv9roXymjrf1jjXDP7+
- qgzs1b1ppYG9Lsg5aNp164fV/L34p1379X3dQh8NetHh4uoWwJemdwAm24y46d+2jN6o+R
- waVfmRB4Y+RfjEfiU3t6NPvwqNPbl+WeqGOwhjEjFnPH1DXgg=
 
-> So despite the merging of the v4l2-ml-sensor helpers not being a done
-> deal yet, I hope you can give converting your driver on top a try.
+On Mon, 07 Dec 2026 08:27:41 +0100, Julius Bairaktaris wrote:
+> On a Xiaomi AX3600 (IPQ8074) access point with one HE160 station sending [...]
 
-Hi Hans,
+I withdraw v2. 1/10 syncs a buffer past its end, and 9/10 updates
+reo_dst_cont too early. v3 will fix both.
 
-Thanks for the quick look. Sure, I'll convert it and test it on the tablet.
-If something doesn't fit or breaks, I'll write it in your thread.
-
-Best regards,
-Nizat
+Julius
