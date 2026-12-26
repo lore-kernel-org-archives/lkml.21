@@ -1,86 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.63.194
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798248880;
-	b=qHJmKMSfo5L3Q1KDodzPESiqnK0rVw/J2kWmEzeILixqkQCb6t5hNUv0VCqBEFINhkDN
-	 BA12506nKbSq5rmRyEXL9R2f/LNtAR6qzzKR9QFq7uzkkdQSxcyMgHjWxNmAgODsYUU4x
-	 /sDzW38g73DIhqKFKlr1/sejxQHDrX9Wqk+2zmFFt3lYbDW2GEkqYFAb7+RQ5sMK+iSwD
-	 22m3dbt6iUYA7RNRzi09XdL1beLbvpkoRI5RfsufBmjpb02/CLKOpj8gq8Xt9e19vcUnH
-	 zIXFua8EhEa5ZaMovkGuKc0YxKIBOcL1SqThurVgLRb65clEbT5tQA8QJPn5PpVqzqg==
+	t=1798249470;
+	b=kCv8t0WMjNd16MxRi2XOastU2ygJ0W8158IQqqGELYn2nlUxWazX/C8Qm+lhwM53yh2P
+	 JGHlGSUG6AZZ3Rbh47eFoQ3iG2ZUcWVbZZbOduJLmhhRAffTNOSU8JvNtQM/8jYX3fkl4
+	 1FSL+kp1aAdOkSsg2a4m0ctYdko0DJ3XoQzVwyBzRJBBQCKAnie12as4BxgQn/EJPtLvo
+	 okx2V9FWQNFkyMVsoGfFELbTYrsABvxuF7Ev4gKXRp9xWZGesWRuidpGuAn6Gnp0+OC9Q
+	 UozGKu0Q3nZVnj7Z5EPTTnzdLvsLT7ahGmryk3mDoPF7muDkcDCYfoOvUhcDhVoX0Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798248880;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798249470;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-USESPAMBG:From:To:Cc:Subject:Date:
-	 X-OQ-MSGID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=VdqAFmkYptCrbUQ8IueEF1Mlst1cUUpqO/NllBDMa2A=;
-	b=HqBI5e9kbY9yQSzizACI2HgLpsXLeloiOQ719ocI9lLJ+Ot1dVk7/9bHlCoSzxsFDvM2
-	 sX4YCRCo1P2drcovIcPNCmgi2ZlXQzxFa0iRxuQRLDLB2Ddc8wLjtqiTHRBDDKQsqWIYF
-	 VBLpxL8ekKvbpKJswuM99P/o2kAuGOMwzKGPuhMNFo8LxNLZkvxBGSuEgbW9ptX799cHc
-	 1G7cwF32piaJRbfi4NrNVeN6at0OdMTiKpN6/WWiX3a97X6oCGO9INDPjYc9vqanIahbO
-	 NVxjq+eXjPpc9SpZeCMgtAEgT3zJuiYyTWJb6IxJMYSd8JTkpnAdYxMpyRZ1FJimKYw==
+	bh=zSdkKERmEEfJnIKP4Es/AkhgIoZkPkKHzcRh/HJ92Z8=;
+	b=ocBcVEkM/4WYCiPJ2/m5t0inScuiKmuU4FeECPeyAu6GKz/dvIQrh4QL536HyAcEgUAz
+	 shCwSapn+FaFYs9Kkxus56iROByB9/JrNSYXq5JcM4SkGpNIahW/LD+Hfvis/L4qQRsJI
+	 7bCluq/9fxnWFiw0w1oqEFGmgC1qh+S0H400uzQf3QtUALte4HbU+VVWQ64xyThx1fIM7
+	 4i9CITMf+e0FhWlQwd8pCZcLydLC2FNzzF8ecVwNHIb0vtN3P7ojwt0dMnwAAygjPQgOt
+	 dm8+Ahqkz499Ny56oNSJU7g1neaxkmmTI6M1fAthja18qAyQeOvsBAVfrmOg7/Ry3Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=iKZmLt9b;
-	arc=none smtp.remote-ip=162.62.63.194
-Received: from out162-62-63-194.mail.qq.com (out162-62-63-194.mail.qq.com [162.62.63.194])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Yf3vVE1T;
+	arc=none smtp.remote-ip=162.62.57.137
+Received: from out162-62-57-137.mail.qq.com (out162-62-57-137.mail.qq.com [162.62.57.137])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBC33606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 01:34:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBC33606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 691B1606A320
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 01:44:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 691B1606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=iKZmLt9b
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Yf3vVE1T
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798248873; bh=VdqAFmkYptCrbUQ8IueEF1Mlst1cUUpqO/NllBDMa2A=;
+	t=1798249458; bh=zSdkKERmEEfJnIKP4Es/AkhgIoZkPkKHzcRh/HJ92Z8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iKZmLt9bAceOzDHjy1uAAbJdg0tWiSJjd+s4D+iEcoVa40jwoIAhEAa7NVHCuJNm9
-	 vQ1JMUtkgp0jGuNjkZd7rbqO9yBno5/Lkvsqgd17Rfb8tb4PBMILhU5NNuu4YeaqBI
-	 DvCT+HEWCPTP8drFFy16pfbkttih+W5FS5OGm0vc=
-Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
-	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
-	id 896B526C; Sat, 26 Dec 2026 09:34:22 +0800
-X-QQ-mid: xmsmtpt1798248862tp7mkdvnc
-Message-ID: <tencent_E1857CE0A7D1F65A624EABDDB175F32A7C09@qq.com>
-X-QQ-XMAILINFO: OZMlMiGBv3y9P2KjeZZRgu/GlAPs7jyj0HG/h83PCE100UA7zV1pi7rvB3Or23
-	 hLBtmso/PiRycQEKxYXBibigMm/OY5SE1CDAEEKhu6f5PwHGLpRDMZ2nm676Lb3mpRRRzyH9B6zA
-	 0e7ixqxopcrEqwuUBiVPfN/MlA4XfgW1lOKpGpRJe8N4pGuimXmbJM1pEFMC43NWMiHc8z5kWnY7
-	 YJxS7lUeU6HxSxbVZVv4n2+wVz1SVG0lo8YYda6P6bxeozn0FxUM7nH5Lc1XXFiglCCW2DbmWw8i
-	 ez6djIDDnJotblt1OnyYMgok9RN+h66YQzUMbz9JNX+m91F0irZ0GPCdFhV2tv1s8SF403KV6/Up
-	 ydTpO/tOki82llwOica6Rj1kr9aX0QFgwjPiTqrUQo7ZA9G99iTbfJ+Klbh9v9Bf1kgGg1iVuNc8
-	 oQXs166F1bEk0moei0rL09mWfR6YpPyBdHyZCfMOMAf2jR1uAqbr+7HKmo+mvyftrbeHLCGAdysS
-	 kHoBtJb5LspnXjPURcUwwqIM+Tgd1kAI82hbhbATH568wXXB3Ga/T+lu8ZaPfdUIvUg7GWllPSqp
-	 Mp0rbQbvSGEGfy+YewNQypfu+Q1CuwqD0DdtqIBxR6xC/d3NGO++bfVbpiAsFq5+HAnlvLAqfMds
-	 VXx+NFe+N3pvD7N7bAlDelP7sKO5Tnz89+4B1mI7gIwwzqQ+7kyQVF3NJn7TdIgHBKr0h29o1WWf
-	 lIEGnoa0XmT+1qZI3CnpomQA+jI0vS9NDbYRT0Rn2pIgkvMjUm7I/whOWomWVAimJvOU11nW+t8B
-	 NKttoqsEMfyeALDWqoS1uutM62WN94lpxw9iyykT/HXVNT65mCjKx5OukjXa9afJ4kxS+dvup/KB
-	 aDJe8B2gVhYmApESrwRnMplPv/9EMngqrriHL+u2wEvTXPJYh0eiMMVYcZx7ir/U/iTL3dU+vOu0
-	 v2Erfn0aBu5mdLTTypou7EFmYdSgfO1E/C3SN7A2l2CQpAh+ASBpf57hO8E/i0GCjiCAOS40ZwF5
-	 E09mqUluBT6pUY4FaEs0uXasjcFySk4ZCGyhZpeiJhnR4gUugCEuUi5T9GKmxED2yQE19pwPl7/x
-	 O6teED
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-X-QQ-USESPAMBG: true
-From: Jingyi Sun <1045704958@qq.com>
-To: Brian Mak <brian@bmak.me>
-Cc: Pavee Zheng <pavee.zheng@gmail.com>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	David Hildenbrand <david@kernel.org>,
-	linux-riscv@lists.infradead.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Jingyi Sun <1045704958@qq.com>
-Subject: Re: [PATCH RESEND] riscv: mm: make pud_leaf() only care about the leaf bits
-Date: Sat, 26 Dec 2026 09:34:16 +0800
-X-OQ-MSGID: <20261226013416.31068-1-1045704958@qq.com>
+	b=Yf3vVE1T4BrSaf4rbVSXKWont/u+/ZXQPzSFCndLMDkUoCMTehEh8z6kzVy+VOSer
+	 nRrDA33gqzRFY9wAE6dFoI9zhbKdR0hflIqao9v4n6Aqf22zBX2xyInzZ1Duiugjuh
+	 DasSKyuTH6iCG3Q2HnQunxzHkDMK/H7YSrKTpZvc=
+Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id B1086694; Sat, 26 Dec 2026 09:44:16 +0800
+X-QQ-mid: xmsmtpt1798249456thwf012id
+Message-ID: <tencent_B4623413B4EE66D27A2CFBF2DE4D95B81408@qq.com>
+X-QQ-XMAILINFO: NC4p7XQIBeahrVTwBEPa81jWpYfgF3R3QgGudbDQ+gZreMzwAYK3Of02heu4NY
+	 dR6F9AU4VSTrY5COTM2J+dq8J4Rz3kIm3qe4DlnjCb3G0W0yvFV8c9yewpbN9aJBRm/pD2vNkJWN
+	 c0VaG24XgTt07w9PJy6insM1NYWX1VR960SYm/MlnwPRQwhg8Iethxl5l/JbU8yE0VOzzJ1fR78T
+	 yxemKrNiTzZBsoWBPVIICSnM0sbdXxlBFbHp9S58YwsDKZygmpmmgG0dy3vES5OY2v9/v/6Ew1Hs
+	 HaTu0p91vbBFFVrDx4F7QMD64mXfLev4mp0LW+l5SgFp/CqYSL+Uj4t3cML2VNKvtzmWvtG/diAT
+	 rDFn9NNdXEXw1fEwgPuvUO4nNJOonyzlDnSn52+KviR40/HvwDLd8N3IdAhgiYEsz8om8KPhLA2W
+	 onfqquoPWQEGhV+xMuncM1KJ7QwjlZj+4T/5PdioTeLaPh9lP/Yv8WPhZhv8FDq0IZB13kXrT6Ls
+	 s88trcCRUCtovejCfU3ugY4lRKOJm9EOh7NnembqfnTzSu0h1mVuMn/ar3zNl9YoYNYa2n5dhacb
+	 /Fb7pTAeux7yuzwMW3KhiG8JEj9p1bzIjUg/Q8klddH1YqQNxMNTwEKjKy6bjdy+6Ku9IOhAeiXD
+	 hiIdkm+u7JVbk5MXl3tP8mIB1PxQGdvvUedzMEl3kn2il8Pt+GlpE/WeIit9/NqXiwe9f7hLbKVT
+	 tB0N7wh032q1vseqeVAG/iUNDv3r9JOJhrulM4j7rWDqMwzfHt0gNJH+oVFMyb276W98O/VO8726
+	 ucn41TCPqoKRQ4B4ReLv3i085sFg2c5m1267b4qV834q6dRv/mbXEvSWSbkQyg9zxckgV90h6FT0
+	 JSrHEqd3hg45n0MVA8zyx5ASHmKy2rmeb8jsyPdm98UkU6UgSHq/TmVyNCk0W7SfW/RU2JXrLeZb
+	 CCzuTFSWEBzGtSggZ64RV4oDQlCOYOwcwXRgMe6+j2px63V5l+kt0D7js9KzhbXUoAEJybgVvXZO
+	 RdY3r0p7/j5GHVl2ylMa0V26IhMKrRmQXBVbWrf5UUOgyRnImaUs5k3fu50V9pD+Z5FXaw//m508
+	 HX0uBSUfZwH0m678Dhe0M2Zj9Bcjun5cMEoTWX
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+From: Shuai Liu <847807867@qq.com>
+To: jack@suse.cz
+Cc: linux-kernel@vger.kernel.org,
+	syzbot+0969bfaa0d6994c4c43a@syzkaller.appspotmail.com
+Subject: [PATCH] udf: Fix WARN_ON in udf_truncate_extents() when extents end before i_size
+Date: Sat, 26 Dec 2026 09:44:16 +0800
+X-OQ-MSGID: <20261226014416.944875-1-847807867@qq.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <ay10-UVMJblwp4hf@bmak.me>
-References: <ay10-UVMJblwp4hf@bmak.me>
+In-Reply-To: <6b2d33db.c821cf8b.1dec71.0004.GAE@google.com>
+References: <6b2d33db.c821cf8b.1dec71.0004.GAE@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,37 +82,107 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Brian, Pavee,
+A crafted UDF image can carry an inode whose informationLength is not
+covered by its allocation descriptors (e.g. i_size = 0x2000 with zero
+extents). When such an inode is truncated to a size which is still
+beyond the end of its extents, inode_bmap() walks to the end of the
+extent list and returns 0 together with a non-zero block offset.
+udf_truncate_extents() then computes a non-zero byte_offset and hits:
 
-Thanks for pointing out Pavee's series!
+  WARNING: fs/udf/truncate.c:225 at udf_truncate_extents
+  ...
+  RIP: 0010:udf_truncate_extents+0xd79/0xef0
+  Call Trace:
+   udf_setsize+0xa6d/0x1090
+   udf_setattr+0x412/0x6f0
+   notify_change+0xd76/0x10a0
+   do_truncate+0x1c2/0x250
+   vfs_truncate+0x4b7/0x540
+   ksys_truncate+0xf3/0x1c0
 
-I took a closer look at [1] and agree that Pavee's series addresses the
-problem more broadly -- in addition to the change_huge_pud()/zap_pud_range()
-PROT_NONE PUD failure we reproduced on a 1G VFIO BAR, it also covers the
-1 GiB HugeTLB FOLL_FORCE livelock and wires pud_protnone() into GUP/HMM.
+For a shrink, the truncation point is always covered by extents when
+the metadata is consistent, so extents ending before the truncation
+point can only mean corrupted on-disk state. Instead of warning and
+pretending success, report the corruption and fail the operation with
+-EFSCORRUPTED, consistent with udf_extend_file() rejecting extents
+past EOF. Also release the buffer head held by inode_bmap() on this
+and the error path, which was previously leaked.
 
-Looking closely at Patch 4/5 also reminded me of an edge case in my
-standalone patch: on riscv with CONFIG_MEM_SOFT_DIRTY (SVRSW60T59B),
-_PAGE_SWP_SOFT_DIRTY borrows _PAGE_EXEC (bit 3, which is inside
-_PAGE_LEAF), so checking bare (pud_val(pud) & _PAGE_LEAF) without gating
-on (_PAGE_PRESENT | _PAGE_PROT_NONE) would misclassify a soft-dirty
-non-present PUD swap entry as a leaf.
+Verified with QEMU: the syzbot reproducer triggers the WARN_ON on the
+unpatched kernel (twice), and on the patched kernel reports
 
-At the same time, note that with Patch 4/5 making pud_present() return
-true for _PAGE_PROT_NONE, mm/memory.c:follow_pfnmap_start() currently
-checks pud_present() and pud_leaf() without rejecting pud_protnone() (as
-also flagged by sashiko-bot on Patch 4/5). That path directly intersects
-with VM_PFNMAP 1G BAR mappings revoked via mprotect(PROT_NONE).
+  UDF-fs: error (device loop0): udf_truncate_extents: (ino 303)
+  truncation beyond EOF (i_size 4100, extents end 0)
 
-Since fixing the full pud_present()/pud_protnone() contract cleanly is
-better long-term, I am happy to hold/drop my standalone patch in favor of
-Pavee's series once the follow_pfnmap_start() PROT_NONE check is addressed
-(after the holiday freeze). I already have a QEMU riscv64 Sv57 + ivshmem
-VFIO 1G BAR reproducer set up and would be glad to test v2 of Pavee's
-series against it and provide a Tested-by.
+with truncate() returning -EFSCORRUPTED and no WARNING/Oops/BUG.
 
-[1] https://lore.kernel.org/all/20261221-patch-fix-mm2-pud-hugetlb-gup-v1-0-ad2d165c88a4@gmail.com/
+Reported-by: syzbot+0969bfaa0d6994c4c43a@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=0969bfaa0d6994c4c43a
+Fixes: 7e49b6f2480c ("udf: Convert UDF to new truncate calling sequence")
+Signed-off-by: Shuai Liu <847807867@qq.com>
+---
+ fs/udf/truncate.c | 25 +++++++++++++------------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
 
-Best regards,
-Jingyi Sun
+diff --git a/fs/udf/truncate.c b/fs/udf/truncate.c
+index 75151a59f0da..c7404a3e0b19 100644
+--- a/fs/udf/truncate.c
++++ b/fs/udf/truncate.c
+@@ -217,13 +217,14 @@ int udf_truncate_extents(struct inode *inode)
+ 
+ 	ret = inode_bmap(inode, first_block, &epos, &eloc, &elen, &offset, &etype);
+ 	if (ret < 0)
+-		return ret;
++		goto out;
+ 	byte_offset = (offset << sb->s_blocksize_bits) +
+ 		(inode->i_size & (sb->s_blocksize - 1));
+ 	if (ret == 0) {
+-		/* We should extend the file? */
+-		WARN_ON(byte_offset);
+-		return 0;
++		udf_err(sb, "(ino %llu) truncation beyond EOF (i_size %llu, extents end %llu)\n",
++			inode->i_ino, inode->i_size, iinfo->i_lenExtents);
++		ret = -EFSCORRUPTED;
++		goto out;
+ 	}
+ 	epos.offset -= adsize;
+ 	extent_trunc(inode, &epos, &eloc, etype, elen, byte_offset);
+@@ -260,8 +261,10 @@ int udf_truncate_extents(struct inode *inode)
+ 			epos.bh = sb_bread(sb,
+ 					udf_get_lb_pblock(sb, &eloc, 0));
+ 			/* Error reading indirect block? */
+-			if (!epos.bh)
+-				return -EIO;
++			if (!epos.bh) {
++				ret = -EIO;
++				goto out;
++			}
+ 			if (elen)
+ 				indirect_ext_len =
+ 					(elen + sb->s_blocksize - 1) >>
+@@ -274,10 +277,8 @@ int udf_truncate_extents(struct inode *inode)
+ 		}
+ 	}
+ 
+-	if (ret < 0) {
+-		brelse(epos.bh);
+-		return ret;
+-	}
++	if (ret < 0)
++		goto out;
+ 
+ 	if (indirect_ext_len) {
+ 		BUG_ON(!epos.bh);
+@@ -288,7 +289,7 @@ int udf_truncate_extents(struct inode *inode)
+ 	} else
+ 		udf_update_alloc_ext_desc(inode, &epos, lenalloc);
+ 	iinfo->i_lenExtents = inode->i_size;
+-
++out:
+ 	brelse(epos.bh);
+-	return 0;
++	return ret;
+ }
+-- 
+2.43.0
 
