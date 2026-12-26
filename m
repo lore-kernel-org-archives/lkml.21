@@ -1,90 +1,88 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798273752;
-	b=wC2nOhdUr5d5aZSondAqsnJ/MolpgHShdJYQjudZXEIa2jmDAHa/gUGJXlcHtQD8Wk37
-	 7Vn/Qf62QecsOMCYitU9P9tSD8vwu+kVMOokt4pjUWC2l0TcazdiUOkW6q1YQbho9DPf7
-	 xzJ9v3sWmT+sAqSl6yZ7jxfr/6bkNWAG8c0eewsK1QialkGgC1e6hB1PkvIucA+jGPkmC
-	 xGhzZUzz0QTpGX8ZBtmLtJP1JKFjYfH/KWrkcCQEM9EJyk+VNeUTnZDD9PFDC4xSYsSZR
-	 c7rxkD8JnR7Y3HLOnDcJy/Xik4gzt7aB5oz+3VUGv43Nm0av3BtcEE7tLj5em2MjkLg==
+	t=1798273749;
+	b=zBqznesf6H35HRakxAEBSF9kUQ9N2vtDbueD+urKaRSoPaoxWoVokzSJ74xIxSnwm5mS
+	 gIJWd5bPKYgvKwSasDryu7jrxUc2C+IOaci5qxh8ezK2VfVPOyRd+hs+VLLy1wvtEaCUT
+	 vub4be8edoEvip9E+RyAaMzHAmeThGjpZMSLC6dx8BWRUDVFyBougSAoYmHtyq/9t2nMO
+	 6okfG4MB8d2hlc4nusIJL3EZq2cCU8+11ADuPJxjailrBN0ARMVviAIvLpNivGfgd1QD0
+	 VoY7WApHdpvKNBt9u1Bd3IiWAG46UJ4RsQ24OSCCb+1+3ahYf6IFb2CCXVSP7YjJf9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798273752;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798273749;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=tqm6dfbWGILT8UPbOYW8Dl0mfrNimkpu19jk62rhi48=;
-	b=rpm0gNX49o518JrLaqGkqPauylnOiz6MKUZ+QoHmixooN4R9Lkdsbezr+tSMbsgNxBZ5
-	 4joANBiwMeKdoHd5qlJ5ficegT5OjJ/EPVNLhjtvqcfkM1H5Ya006cb8GlqM+A7dvi1Xv
-	 zwYOYAtBbCrlxYLMIP/FmdHC5pes0ehT285oo2OjezLHeRmIYLpm1qy4JFDp9LeIGT1gK
-	 OhrK+5nqN6lYDTCMesgo439N90vvPAlZzXbWC1DdyoMFcCiKs6Zx48HJ3fdm5lugqLBP+
-	 bz992BQwcsaFi9PaiO3JKqk7wgtFAzRc647rcnzfL11ZGGiy+qYJUct7a4G1hDsXuew==
+	bh=JQXfTE3nc/cGsS2mBZwI25DRJrHodUNkceKig9SuVJ8=;
+	b=CEyEXa7K1exTtesA5MNK6xYXO51VJeZ4E4dc7Xh9BrgQrnTZtAqPtN96sPb/FF174bIy
+	 4KU5cmjHexqoMkfGZBTkSoC30PvNdN7Okt8ed29E1dsXhRX8AURCGRPFibfi2R30ApDf+
+	 lrp6I1dwVlkArqSfbUwXZ3BlsVakrnr3/pi54e08855a0kiAUFHYrZecP2OsUkbXwGij/
+	 88qJa23xw7zjNNYq4I4Xr9gyWf5aKhf+mb8GuKl9iUW+GCHN0doSrp4lz7owi0xMNI/Jx
+	 pXQQDadGLJJSdZJfoYsLFPZowJYOL2/Ky0rgoFO6f+XVKhE1tje1CvHB9/I/sMAdgHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=uIByi+ge;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=eHhDKDal;
 	arc=none smtp.remote-ip=209.85.208.48
 Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 829D4606A680
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 08:29:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 829D4606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1A17606A337
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 08:29:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1A17606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=uIByi+ge
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6c30ea07359so5515206a12.2
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 00:29:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=eHhDKDal
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b8a2518f7cso3858363a12.2
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 00:29:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798273750; x=1798878550; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1798273747; x=1798878547; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tqm6dfbWGILT8UPbOYW8Dl0mfrNimkpu19jk62rhi48=;
-        b=uIByi+geWIooapXbJwTK2hIk0ve+8LfLghbdLN3k4JGauLslD93bNSPwvj0bTgBoap
-         QTyP1Qew8KTj3vsdnGJG8vq7i0KmZ3H/ZeVi1qct44VY9iiB62dcjt0oltnFlNeuGrBb
-         zKmr3vPW0n+T/8P/SAq3fVP40VEufAHcmuMFIMVv8W5OfDwrb84s4cKseYHyHDOVrvwP
-         cZ4LvhkfzaMOYK85vbrOV8nGrQ/msXiOwcYHOEaLzURuq8lS4Lm8Ec4NlI0MCjc6Jegy
-         lRHftPHgkZ9Bk7XSjvaPOGiT+yWlSrXXXXriGlySZx62OyxYsVR0bwIgs96xa9eQRXEN
-         Zamg==
+        bh=JQXfTE3nc/cGsS2mBZwI25DRJrHodUNkceKig9SuVJ8=;
+        b=eHhDKDalTCs74KTCvUAWwUqQVhgRwK2lfFXH+0Nz+9KmcMZgHFLcODfYzhic7q3GV6
+         nScQZErepy45JWeuZ7/RGWc8lbKkD9Qshfnp/ePZL3EnvgVSsYbs13W9ihkSRQ5aZgNJ
+         S+7ll61SoJjja5hZqbh5BnS9jY1qDJXC3iM1zh1MKV8VEqnK2YX2EnGID4yz2MQ++Mzl
+         eySYphI6pPaxHTYx4aGIi3UjKcl0p5QRaTiwC2JKr0yPfLAORT0shlIgsbs5cPtmau6J
+         k7aa+eD0aGflS0IMSCnf6TGbT+MBlcuuqnsTSOXBzPLFleNcMSnzrEXy1Mlynbt+55rg
+         w4fQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798273750; x=1798878550;
+        d=1e100.net; s=20260707; t=1798273747; x=1798878547;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tqm6dfbWGILT8UPbOYW8Dl0mfrNimkpu19jk62rhi48=;
-        b=vSqBIbmSImybjyms3mZwmV0ZCel/JmNIaLqiTOJRJmf1bjUsDyPWQKb7kKOWVKDz1f
-         IAVcxEmcxwcDB4VflRvQXLYbcy8d72ZyUl0pxoB2EFKdiJ8XMSJqSP2vxQkNVjIFa5uZ
-         dLmgAq5++xsfgQps577AkKlRD+lmPq4lWIndsRyAuQSNfcHy2hF46JJzk/U3/X32mslD
-         dRssG0yYYRTkASbaoZcxS8/A61IivLqa+wxavCJPlV7g6C4/eDBviXakRl1ZTysyN2O6
-         odDkUDXbU2EpZKybqKvkrmhSb/4s1njvPFb07oqNzv2vSQXaZUznWxUi9eytobhHTU3D
-         V4yg==
-X-Forwarded-Encrypted: i=1; AL+hErHfAlPJ4dVlRMGH4PbvLQPmNj5bC3nccmbStyTdHNHPWBRjaNIJ97nm//BlMJHRlxfBNaf8dMryaU2e770=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGbrDpfwlgtGw1I8jRnMOjUp9A1CCstVUjxnMLjjtmZaSF9Oh6C
-	LQn8kalwjBOzfq/h10Zbwzan2qIt1jOilAIGxOls8L+bAKcqidGJEVX0H+k1JFH16MO+QklAiyL
-	SkjyqWIA=
-X-Gm-Gg: AZFdTZfUDvjQ1Fh7GKHOj1vKx3dVNlpLhchiiJiPIUkIUcf085bJyaOL0mKK8uuXog5
-	EmFOxtbThDWEXT12tSk+hWJpwdM7za3nqSk3dam1nvbK7r4qGRE8m6MIEsbzrtGhMmF9yGMAnuP
-	1qdDOJgRwEbUv5MxBkjXN+v+HBXoLCFEISUj5EGHAtvtNyGFQc2lapwCe/kMZkopLkQVqYBlDhz
-	Rah/LB/ErD8Pnfpzs8WzJQWjsOSaRj6bKe6Kbq4p7GLCTZ5u6yQnCPY/Q7gD02hkRxInlXFyXNC
-	hDgYOBAkC1vo/HgIK0u3Q5zS+m0qtgel/MOp0ibVHzidblr8wkKFEqAav98WbwMo9adCBh+PxRr
-	mPqM7+29sExlE2SRsYISkJffS4WIwcHNFO4m0raZcXJLIv2ZXEJz2TnZ25ZUGkZm8nPO5dQdZTi
-	lmuvZuiz1NQ3V+bJRzYY6T8kzsOeRy3R4bC3MWCLjGureea9v9rdwdREXYdkDsrJzSZlKwI50vm
-	icestHVaQ+ey1B2LaTrDW0lUv6XRYzYH0YTv7hgEedAPc925nPH7o/cnD1En/5meiv7qIpzOUtn
-	2ANzWEwlcKdqvQuE2tyToXN90gTxHDhnTEawFueR2bRo2zsS5OW7aTCb37Q8Ke8NZxd7DWjB5A3
-	ZAAzm87IhsRLFvKqo3gTEmkKHlJbfCkrdcdq29CE=
-X-Received: by 2002:a05:6402:4287:b0:6cc:db97:4d9b with SMTP id 4fb4d7f45d1cf-6d30055976fmr7747928a12.43.1798273750005;
-        Sat, 26 Dec 2026 00:29:10 -0800 (PST)
+        bh=JQXfTE3nc/cGsS2mBZwI25DRJrHodUNkceKig9SuVJ8=;
+        b=vs44+WFkZQRCnCjanq5CGfnjElZfbPmjmm7WtOd/Vv1qXpc5cduyeNJ+QnROnhbn6S
+         oYT+3iO1pbr6dGHcHCDjvzPZhr09g+UKYSxrAwpPRSHMXqTuyCFJAwwnN3X4XbFB5TGv
+         PY1e+egTb1MM59N//HeNOQQK2G3ENOiVvM2iIIiW0MlUHCQ3GSc570gEM4f/Fd0fmc7y
+         qc/bUXPDasDsAJJETbworsLthetWEGFl4Fi9B42wbY185BgV7H3TsKFneijHVrQXqgTO
+         8Vemr5zXBOWDz94BUbs/Sehk6MOeGOqYx/+Rnvo93lb4LYZpn2pgTnfSkDK5R1mxgHkZ
+         fkfw==
+X-Forwarded-Encrypted: i=1; AL+hErFBexfaPJ6x1G5ZLJNHREJFeFvAHNyExzMkky4HRVrWDhE56tEs3s1j0cb1kyhZ/jS1Q6Ykg/2+nvqBY1U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHgPfbUXpF7Gm4JLTlbQXk+lom33cvKw0cv0CshvlDuHZMXqd8u
+	5ksxA0/3R3NKlu/skdYCHxh0+/ovZGJbngG9qKYGcqqQ2K9qH+gcF6qKz15Qa8NWd2E=
+X-Gm-Gg: AZFdTZezX90MNMhqVR6DffTnV5qOApwsLyXV/E5t1RQb0djebh6bU7EQ8fEx503kCqb
+	A2ZDfkgMy+8Rrrevp5sOIvm5ispM9DzZbEd1A7MfsUCUiSb+lQFaptfNCU0bmzKt2fH/QUjvuu6
+	6QWTsVfHg+mzGSx5h+k8cvi3b5c0Oj417Zp+0U3pra0VmlMtFR6ZTLb8EJZhSYGQXUwGiYBSdN4
+	VanoDWF2GE4QC6tGm8ExFlDom6fbhF5jQUfhxxZvEh/7QCmULT/6/JYxFXQVWLkD56warDj1pGU
+	mtBgYrtpDC1aFqrFKIJDE3hlXZPUAeQTH77tad4ytkshGgNZxOjd52wFEeDbsXdWsHIvtpjnsuq
+	c/z7C2NxC3PkM7Kj74eHZhkPOlavQ4UrMVXEjwXB5Ar+wLOCU2x+rALsl9ulPN7+L42W8Ft4xVN
+	ow38TZGS5ywvlNsOuYXLofiLwtyYxYEmHwNJLOqxmZxr2sJSnlguhfnsRAMR/Yde69M14gpRJgV
+	ghlEe4hkVgfdfh6mlUnL+aqhgzX7Tx+CwRtPniZveVre9uGk7IcjQPHXyZyZ3efJ7PxZzeDQuAf
+	/2k9N3xx7xb7UCCR2UpCb0ST984EjcCYQ+2kvLMx5/RaKivjE2tKl72VklKz2OCE+FIbehYJVhT
+	F83nExTYRAwcqvLedheQUcvQLYGiNYs0hWH2N5w0=
+X-Received: by 2002:a05:6402:280d:b0:6ca:e1c7:2d46 with SMTP id 4fb4d7f45d1cf-6d2fcc619f5mr7069978a12.3.1798273747064;
+        Sat, 26 Dec 2026 00:29:07 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d3d4ab5458sm3656519a12.28.2026.12.26.00.29.08
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d3d4ab5458sm3656519a12.28.2026.12.26.00.29.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 00:29:09 -0800 (PST)
+        Sat, 26 Dec 2026 00:29:06 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Sat, 26 Dec 2026 08:28:59 +0000
-Subject: [PATCH v9 6/9] pmdomain: samsung: allow obtaining regmap from
- parent PMU
+Date: Sat, 26 Dec 2026 08:28:57 +0000
+Subject: [PATCH v9 4/9] pmdomain: samsung: implement remove callback
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261226-gs101-pd-v9-6-82aed26e3e52@linaro.org>
+Message-Id: <20261226-gs101-pd-v9-4-82aed26e3e52@linaro.org>
 References: <20261226-gs101-pd-v9-0-82aed26e3e52@linaro.org>
 In-Reply-To: <20261226-gs101-pd-v9-0-82aed26e3e52@linaro.org>
 To: Ulf Hansson <ulfh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
@@ -114,113 +112,105 @@ Cc: Marek Szyprowski <m.szyprowski@samsung.com>,
  =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
 X-Mailer: b4 0.15.2
 
-On platforms such as Google GS101, direct MMIO register access to the
-PMU registers does not necessarily work (writes require Arm SMCCC
-calls) and access must happen via a regmap created by the PMU driver
-instead.
+Exynos power-domain devices have no platform driver remove callback.
+Existing samsung,exynos4210-pd and samsung,exynos5433-pd nodes sit
+directly under soc, so they are never removed through a parent driver.
+In preparation for Google GS101, where power-domain nodes are populated
+as children of the exynos-pmu device via devm_of_platform_populate(),
+unbinding that parent device removes its children and releases
+devm-managed struct exynos_pm_domain while its generic_pm_domain, OF
+provider, and subdomain link stay registered, causing a use-after-free.
 
-Add a use_parent_regmap flag to the device match data and obtain the
-regmap from the parent PMU node when set, computing the power domain's
-register offset relative to the parent's IO resource, while keeping the
-direct MMIO regmap path for existing SoCs. Select MFD_SYSCON so
-syscon_node_to_regmap() is always available.
+Although exynos-pd sets suppress_bind_attrs, that only blocks direct
+sysfs unbind of the power-domain device and does not prevent removal
+when a parent device is unbound.
+
+Implement a platform driver remove callback that disables runtime PM,
+removes any registered subdomain link and releases the parent node
+reference, deletes the OF genpd provider, and removes the genpd. Keep
+devm_kzalloc_obj() for struct exynos_pm_domain and log an error if
+pm_genpd_remove() fails, matching the standard pmdomain teardown
+pattern. With the default enforcing fw_devlink, consumers are unbound
+first so pm_genpd_remove() succeeds (this does not hold under
+fw_devlink=off or fw_devlink=permissive, or with unmanaged consumers,
+where parent- or devm-owned resources are still freed on unbind).
 
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- drivers/pmdomain/samsung/Kconfig             |  1 +
- drivers/pmdomain/samsung/exynos-pm-domains.c | 45 ++++++++++++++++++++++++----
- 2 files changed, 41 insertions(+), 5 deletions(-)
+ drivers/pmdomain/samsung/exynos-pm-domains.c | 41 ++++++++++++++++++++++++++--
+ 1 file changed, 38 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/pmdomain/samsung/Kconfig b/drivers/pmdomain/samsung/Kconfig
-index f7f21953ccae..fa22b1d8d5e0 100644
---- a/drivers/pmdomain/samsung/Kconfig
-+++ b/drivers/pmdomain/samsung/Kconfig
-@@ -4,6 +4,7 @@ if SOC_SAMSUNG
- config EXYNOS_PM_DOMAINS
- 	bool "Exynos PM domains" if COMPILE_TEST
- 	depends on (ARCH_EXYNOS && PM_GENERIC_DOMAINS) || COMPILE_TEST
-+	select MFD_SYSCON
- 	select REGMAP_MMIO
- 
- endif
 diff --git a/drivers/pmdomain/samsung/exynos-pm-domains.c b/drivers/pmdomain/samsung/exynos-pm-domains.c
-index 7c0237aae31c..a0e42943624c 100644
+index dabab5c9d461..3005364fc8f5 100644
 --- a/drivers/pmdomain/samsung/exynos-pm-domains.c
 +++ b/drivers/pmdomain/samsung/exynos-pm-domains.c
-@@ -14,6 +14,7 @@
- #include <linux/io.h>
- #include <linux/ioport.h>
- #include <linux/limits.h>
-+#include <linux/mfd/syscon.h>
- #include <linux/minmax.h>
- #include <linux/of.h>
- #include <linux/platform_device.h>
-@@ -25,6 +26,7 @@
- struct exynos_pm_domain_config {
- 	/* Value for LOCAL_PWR_CFG and STATUS fields for each domain */
+@@ -33,6 +33,7 @@ struct exynos_pm_domain_config {
+ struct exynos_pm_domain {
+ 	struct regmap *regmap;
+ 	struct generic_pm_domain pd;
++	struct of_phandle_args parent;
  	u32 local_pwr_cfg;
-+	bool use_parent_regmap;
- };
+ 	u32 configuration_reg;
+ 	u32 status_reg;
+@@ -223,21 +224,55 @@ static int exynos_pd_probe(struct platform_device *pdev)
+ 		child.np = np;
+ 		child.args_count = 0;
  
- /*
-@@ -177,9 +179,13 @@ static int exynos_pd_probe(struct platform_device *pdev)
- 		return -ENOMEM;
+-		if (of_genpd_add_subdomain(&parent, &child))
++		if (of_genpd_add_subdomain(&parent, &child)) {
+ 			pr_warn("%pOF failed to add subdomain: %pOF\n",
+ 				parent.np, child.np);
+-		else
++			of_node_put(parent.np);
++		} else {
+ 			pr_info("%pOF has as child subdomain: %pOF.\n",
+ 				parent.np, child.np);
+-		of_node_put(parent.np);
++			pd->parent = parent;
++		}
+ 	}
  
- 	/*
--	 * The resource typically points into the address space of the PMU.
-+	 * The resource typically points into the address space of the PMU and
-+	 * we have to consider two cases:
-+	 *   1) some implementations require a custom regmap (from PMU parent)
-+	 *   2) this driver might map the same addresses as the PMU driver
- 	 * Therefore, avoid using devm_platform_get_and_ioremap_resource() and
--	 * instead use platform_get_resource() and devm_ioremap() to avoid
-+	 * instead use platform_get_resource() here, and below for case 1) use
-+	 * syscon_node_to_regmap() while for case 2) use devm_ioremap() to avoid
- 	 * conflicts due to address space overlap.
- 	 */
- 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-@@ -188,9 +194,38 @@ static int exynos_pd_probe(struct platform_device *pdev)
- 	if (resource_size(res) < 8)
- 		return dev_err_probe(dev, -EINVAL, "IO resource too small\n");
++	platform_set_drvdata(pdev, pd);
+ 	pm_runtime_enable(dev);
+ 	return 0;
+ }
  
--	pd->regmap = exynos_pd_init_regmap(dev, res);
--	if (IS_ERR(pd->regmap))
--		return PTR_ERR(pd->regmap);
-+	if (pm_domain_cfg->use_parent_regmap) {
-+		const struct resource *pres;
++static void exynos_pd_remove(struct platform_device *pdev)
++{
++	struct exynos_pm_domain *pd = platform_get_drvdata(pdev);
++	struct device_node *np = pdev->dev.of_node;
++	struct device *dev = &pdev->dev;
++	int ret;
 +
-+		if (!dev->parent || !dev_is_platform(dev->parent) ||
-+		    !dev->parent->of_node)
-+			return dev_err_probe(dev, -ENODEV,
-+					     "missing parent device\n");
++	pm_runtime_disable(dev);
 +
-+		pres = platform_get_resource(to_platform_device(dev->parent),
-+					     IORESOURCE_MEM, 0);
-+		if (!pres)
-+			return dev_err_probe(dev, -ENXIO,
-+					     "missing parent IO resources\n");
-+		if (!resource_contains(pres, res))
-+			return dev_err_probe(dev, -EINVAL,
-+					     "resource not within parent\n");
-+		if (res->start - pres->start > U32_MAX - 4)
-+			return dev_err_probe(dev, -EINVAL,
-+					     "resource offset out of range\n");
++	if (pd->parent.np) {
++		struct of_phandle_args child = {
++			.np = np,
++			.args_count = 0,
++		};
 +
-+		pd->regmap = syscon_node_to_regmap(dev->parent->of_node);
-+		if (IS_ERR(pd->regmap))
-+			return dev_err_probe(dev, PTR_ERR(pd->regmap),
-+					     "failed to acquire PMU regmap\n");
-+
-+		pd->configuration_reg = res->start - pres->start;
-+		pd->status_reg = res->start - pres->start;
-+	} else {
-+		pd->regmap = exynos_pd_init_regmap(dev, res);
-+		if (IS_ERR(pd->regmap))
-+			return PTR_ERR(pd->regmap);
++		ret = of_genpd_remove_subdomain(&pd->parent, &child);
++		if (ret)
++			dev_warn(dev, "failed to remove subdomain %s: %d\n",
++				 pd->pd.name, ret);
++		of_node_put(pd->parent.np);
 +	}
- 
- 	pd->pd.power_off = exynos_pd_power_off;
- 	pd->pd.power_on = exynos_pd_power_on;
++
++	of_genpd_del_provider(np);
++
++	ret = pm_genpd_remove(&pd->pd);
++	if (ret)
++		dev_err(dev, "failed to remove power domain %s: %d\n",
++			pd->pd.name, ret);
++}
++
+ static struct platform_driver exynos_pd_driver = {
+ 	.probe	= exynos_pd_probe,
++	.remove	= exynos_pd_remove,
+ 	.driver	= {
+ 		.name		= "exynos-pd",
+ 		.of_match_table	= exynos_pm_domain_of_match,
 
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
