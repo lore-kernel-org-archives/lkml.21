@@ -1,93 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798263834;
-	b=migjkkbREqerimI3yjj6/FDbbN/bAgqV8egA0hEzCo78nzhCMFnaYW9YPgvHnQ36Edjm
-	 +VOMVTZi6xyQLvRk26FmGWY1Z2g5r+V31EhidmjZM/rG1uHbQB5P4LekrHq6IKnCmQmcb
-	 LeAyVGKy5BN1BznWxVOHqWu+vwaUSjB5693bDBOv4WRQ74VS345lFv/oEXUZkphLpReBU
-	 gs/2/jn9ZoEVo48IpLOGGW9v8pGMy6N9QSqLMBN77+BAuhMjytSpR4qp5mu3nxTw5SLNF
-	 mtRoMF9E/CykdstUShdhGOkz0oDR1TZxNUWR28L4ktv4IvZ2nyskn/I0xKxhFrdiUzQ==
+	t=1798263867;
+	b=KH5C9F52ccGef31dLvALCkcJHTXb/27yd6Vsd6ew5cN3jDByg190jCDVfQ2dVB07WMNY
+	 BAWTaWak/CuKXU5uLVVXvNGVp9OlVtdDAF+RFkGiqNoBjdgWj+bl7ozD3Spgllgzn9Gsu
+	 ERx0Fek+2pKPZ7gDMOjlrug0khLm+tycvR5vq/mGAeQWt93ZXa+m8A484Q4FavAU48Muf
+	 DWYVFEaG4EK08SW9jfidjFLc1pXJYaScdVTA7cROhkh/rQEYhwSt6M8/cTc5DWECaqePs
+	 S1C4wtg9Hyccakp4BGjormAOfaC6lmmDpESvuZVXCwzqlnpHRVCmWa9iSb2w8g8wmHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798263834;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798263867;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=IMjohLbocFDP41O6LW4j/kb32Kwi4Db/XwagoMoJXHs=;
-	b=fO2c42Dea7pYy9JslbWJgZZmZ+2WFakefD6QM36wow8i/Y6Bikn2AyUambX1ey8WmJyi
-	 G3FqpGx/M9aMRhfhur25jr8w8XwA30DYMLr72GXYbb+6VNH7dJcx1hzIrS3Yta8cVv9yx
-	 NcaLab6PR+7FSRi+6tqDF04lsZknnhECJhkZqcLobFqarcpFNh+6+L1ramsmcnqQu16Xz
-	 kZhhzYrJFhtGtrV1AO8pL4QxE+1Ojl4x3GNhzH7XNmtk9dxaa2ZCU5EPhMx/EfahDIGU3
-	 aejdFf527iF+hkT6z/rh6yA3achmaubW7HkKT6gh8eidC3mT2AjQ8qrkpZkh11IsUUg==
+	bh=+8P4ep5mnnF74OiUowOJGSWF0DfQOsK9Y2NS1ZtGTQM=;
+	b=eMWn/z7rHlytlWCQsnJmTLshYh3b076ER50Xd6fRtK/C+L+YFLaTGFvW9lIkt0nobZ05
+	 ckHx251ahCJQ5oJZmUoUKxSexSm1cwn+bMKQJ31CqoWbkg5b0jdfcXvrP32ky/NbP0rvF
+	 qvUnwtiueE+TBMLolaZOAn24wX+jrbqirUXmOCAtbS1tiyi6HtO3/LFdRwFba/BlzZ/cZ
+	 oA7gPAzA5v1Jidcc8N528Wz5iKKbYAL0OB4+CeOUmzu7iRZ0pYSs8GT09n4sEXx9JAhN0
+	 Zb+36lEYRESRR4dbRwZAKFnioQguesfXXCPEMqzIkvUUIPQnpKpK+yiT41HJaoPBZ/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uvdx4V3y;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uwQhAiHI;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68447606A324
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 05:43:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68447606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1E3D606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 05:44:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1E3D606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uvdx4V3y
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38ab58f2d41so8999155eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 21:43:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uwQhAiHI
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1a3c08d6928so4209506c88.0
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 21:44:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798263833; x=1798868633; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798263866; x=1798868666; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IMjohLbocFDP41O6LW4j/kb32Kwi4Db/XwagoMoJXHs=;
-        b=Uvdx4V3yuQjclyVF2HoJtChmcOrlDepSw/ZGV2nY7dLmgT70roJDDakUX7ZPqovQ2Q
-         lVkIK5TKaN/bLeqgIsynJcmzEvHhbruD3Jo0gKT36T1ZXMPr0lgj8Xa9Nwu3+PIMn/5i
-         TR/yuCy4KXBk5IMBIABxA5Nzi1gUmz1ZB74c2PS1pGCOaZwIrOuQ8bneYoX6x4ENqF1m
-         A7CYOFLFTpP3cGJHp2af2qOnyR7FgKLjKPjOOCTgiBrWgapyJ08t9DAlCZ+LgkmUvLey
-         CvXcZ2U9sjTulkeFpA/0qdQm39x81w80RyEawgIJgFWzxeeOMEMmIS+Qv2qzgV4eBy5V
-         qBFw==
+        bh=+8P4ep5mnnF74OiUowOJGSWF0DfQOsK9Y2NS1ZtGTQM=;
+        b=uwQhAiHIovEagWGGWkxXpLe2BRzNp7GFTVUWB6A1o/2Tdg8YS7QhTnegeyfd9T163z
+         94kHdK8vJ9P+E8D8+6zV5R3uTrKezulEaGDGIV1ANLzl/EZSBPL3VLmMu/goUG40+0nQ
+         /0QjAX1XWc1z9jlwIJYHAreMkixrcQLqW12tMnrEhevyEreh/wgZW8Ifl4OpMWbul6QJ
+         L+zXE6TX1JhZ0EAp+PswnHDfl5WWitBeXdq7gyyYReFv3zxMzBiSI6HCf1+BcFYAVks/
+         zQYYvOJCjc810lmG1kwhtYP5g/01EHGae+hjdQz3nIJl9ZPEd22eNutZqAF4cSq1ZJbt
+         gctQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798263833; x=1798868633;
+        d=1e100.net; s=20260707; t=1798263866; x=1798868666;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IMjohLbocFDP41O6LW4j/kb32Kwi4Db/XwagoMoJXHs=;
-        b=fMPyfqw/TxCHtqpIVJPoLnx17sPczD4aSwSdqiMTOvRDE02c97xuij0rZVt1oKuNxw
-         iVGM72U9FogQVU98fRDBez4JMQmTTjVcKwcA/fb3Rwi20w5FlFTuVcPdFGT3KZxIRBF8
-         T+Qwi7m9fmLt8zKakVw1MJKbm+q1hJP/8C+WU8issAVqc28AlxbiOPO0U7Oxw+JDmcvC
-         7AMHo2xRUPNNdRbBstGvRNncPytm4hu4E0peITcPl0ffVZZkfsOAd78ODr/GVhfXkClG
-         jJjVn0nfECmMGxHF7v+ziDyDOxzgVwfGhFfkdJxSGGJ7Jvpe2TAoSSOz6qoydDDtTiDr
-         uaiQ==
-X-Forwarded-Encrypted: i=1; AL+hErEdnhr/T1KUPtF9SHaTGBx98VJKOrGjfq7zHw1Y6NnbBTzgh2w6MquEaLo5iIHoGhmT8xuTPaJ4u7BAH5U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFV2y8B/CbQjPht6EfKzrtHpRlTsxdmIhhftaRlHASzH30ZfyTe
-	/hFhmvtez46auZDhXRyTLu38FenXMRG6ZNrblcyvHeJTLPpt+E9iCwTp
-X-Gm-Gg: AZFdTZfd0YfGTp9xA0LFMOUdCGdP52hJU1W9qRUgMimMKBPa6teAA4HW6AK8q3UMl4x
-	vUNNl4Nv4IVyKnG2xIlEogUjfFhM/E4WfPaZXYoq+ZCFQ3YRLh7Js3qExzDmyA0SgMtVGzNwEqZ
-	eoG75ywKhktq6779iUsIIbdBRS1sI9eyN5eNTlWR62Le17KgQ1GTv4wDX7gbILUCOOdbCUVPXvx
-	zoQHVLH7/YdRPn6xTu2P8lKffmgapG0ph7bPs2UJs5PQWXvNonwxBhs/I6/hx//RAnJcWxVVHAv
-	BSngfCvo5/mCV3CUaGCFuCLvRMjjZXplWcRgz7AILKbdUu7UYwit7ybBl5zhP/vDImYG+Sq9mZE
-	RbRuKYxN+aQG3nOziZ4glm2J8D4cqDZCHiyjvKBvGcMckbPctg5iWnLOlyUi1qSmi+lCLdvuzR6
-	jEi7jq37lFKyRNeq5kadgcyw3SnqkoIP2MDXFaWviGZnpi2i3KyyO5SjapgVHnvSnykt0lMxpZ2
-	5SOAw/lJtAeWrDjgzgeVJSbuZpY6TlEYFGO1hW/wtILmWjOyqIrZC3PIxE7/B52meH4AHwxw5sw
-	oSi0z/kNWX5S5wjWBdz0WUIQa06sTVDQCw3A6poyGFGQwKBxB3K3kz0rrsGy5XZ+rZNg1D8HidJ
-	NwOURnTxvEs1dstsPO4NsaCNu2Bc=
-X-Received: by 2002:a05:7301:2f85:b0:38a:abc3:9e67 with SMTP id 5a478bee46e88-38b27967bf8mr20830825eec.27.1798263833404;
-        Fri, 25 Dec 2026 21:43:53 -0800 (PST)
-Received: from localhost.localdomain (dsl253-046-181.wdc1.dsl.speakeasy.net. [66.253.46.181])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d217346eesm21069515eec.2.2026.12.25.21.43.51
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 25 Dec 2026 21:43:52 -0800 (PST)
-From: Jingbo Fan <fanjingbo1@gmail.com>
-To: Carlos Maiolino <cem@kernel.org>
-Cc: Christoph Hellwig <hch@lst.de>,
-	"Darrick J. Wong" <djwong@kernel.org>,
-	linux-xfs@vger.kernel.org,
+        bh=+8P4ep5mnnF74OiUowOJGSWF0DfQOsK9Y2NS1ZtGTQM=;
+        b=OI7KqnLoqIiY3WsoBssN/kUqNJEAWb0G6MjcBzOcjBLkC3BJf1cFckKGhsyiFJeb7/
+         5mp/suCmcL8rfPu8Kb9BOUlBI966dOMtWqvOyNdo41FUQutuIEOuzp4Lrkww5OfWDe03
+         V+ER/EK1JAZ8+v70geRd06Agb9hsAvzp0yfjkp7xnu93z8h94fNWVRsYfqCoCxvuFDoX
+         M1aUJXe2wkgbxBzjfis6V0JjJCzLZiTD2P648J5/oR2BQ7gfkSM65M8cdJ1VtLaob+sQ
+         +scu9A3zwrzL030Ek3kmS9BWgpUAMKmYSKZulxAtMBkM7edjTgKlJFiufErYtCFTrz+L
+         8yWQ==
+X-Forwarded-Encrypted: i=1; AL+hErFqYij5HGefTnvvVrugkc9kEIffH7cvj5YsjHOJ8rAnhNEFbk4m/JpD7Ke5is+0/vbSHZjqU1CjQ3Sj6JU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGe6swLi6TexCk5+URdMNPXF/CBg/0In6WZnrrY8OifZuGfiMEk
+	U6rMZTutgIiXM8FwG7jWOQEna72Ikmp2EgMpQXrpZgEvnmlc+Y0RTuOw
+X-Gm-Gg: AZFdTZfDmUGZglhC4DtZ4aCSKIe7AbIrGhrB75SqEsiqTNRZerYYmuONhBEqCQwiTdf
+	J83wux3yOYg5nCw/RDSdjszgke8CuTv+Rxg6jsqNgWxbOb4hqarkZ1TLihugwhDlj+LJnJEpdoH
+	ylV7n2yOBKvVhM6ChZDz/uv0/4qqi5KRIvA3xGsCCwdtiMZwrwoNjA7Bmj+z0IjLms6GrCOF+mx
+	6N4S9FZNIapGoowrXYlijrzzrsZheGVGJmYrfUazoYVNkWWWFA52xsiwBCIREQMEHKswskOb6Zt
+	yaI+1EJGA/wxm2ZBD/xqJStdUXYRfEB4FlHm/PNA/S3snqffHsyl5la0/wIQhgGKfzk3vxZKnt0
+	jfRVs4FVo63P9VpbF0faCuG2oZk67n0njdiABo4quu5u3FfEgrqZQJMYGW2zIr8NKX2h8OQ2pUr
+	won38ouVz9FsGbWsR3zcAqrDMgULbiQsLOcn3rUiz48ynTNgMWHt0h8v/1iB9sQd4Z1XIdk2JnL
+	GFvqzlWXMel8wqv9dLTsn+GRs2KNh33vy1Kz+Ky9kcSl6mQhYX1xn/HSZ67II0PpSZSR+iffB1C
+	t+i5OGEYRrKDvidI+JsbyQ4fX5ZK6qBB+j5t20i1qhuo5xIn6PstLieoaVGprPbl/a/yyTN8LbC
+	ijGFQKbydiqEP
+X-Received: by 2002:a05:701b:4651:10b0:1c4:2a17:734a with SMTP id a92af1059eb24-1c9b7bc7f2emr12050790c88.31.1798263865764;
+        Fri, 25 Dec 2026 21:44:25 -0800 (PST)
+Received: from localhost.localdomain (104.194.92.52.16clouds.com. [104.194.92.52])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160d18635sm61922474c88.15.2026.12.25.21.44.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 21:44:25 -0800 (PST)
+From: Qijun Xie <xqjun0315@gmail.com>
+To: joel.granados@kernel.org,
+	kees@kernel.org
+Cc: linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] xfs: flush zeroed page cache data on synchronous fallocate
-Date: Sat, 26 Dec 2026 13:43:43 +0800
-Message-Id: <20261226054343.55369-1-fanjingbo1@gmail.com>
-X-Mailer: git-send-email 2.40.0
+Subject: [PATCH] sysctl: drop unused headers from kernel/sysctl.c
+Date: Sat, 26 Dec 2026 05:44:22 +0000
+Message-ID: <20261226054422.336682-1-xqjun0315@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,58 +98,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When fallocate() is invoked with FALLOC_FL_PUNCH_HOLE,
-FALLOC_FL_ZERO_RANGE, or FALLOC_FL_WRITE_ZEROES on an O_SYNC, O_DSYNC,
-IS_SYNC, or wsync file, XFS zeroes partial unaligned edge blocks (and
-full ranges when forced) in the page cache via iomap_zero_range(),
-leaving those zeroed pages dirty in memory.
+The sysctls for uevent_helper, overflowuid and overflowgid now live
+in lib/kobject_uevent.c and kernel/sys.c. Drop the corresponding
+kobject.h and highuid.h includes. The remaining handlers and tables
+also need no declarations from writeback.h, initrd.h or syscalls.h.
 
-At the end of __xfs_file_fallocate(), XFS only calls
-xfs_log_force_inode(ip, false, NULL) when xfs_file_sync_writes(file)
-is true.  That neither writes back the dirty zeroed page cache pages
-nor flushes the data device cache when the log force is a no-op (for
-example, a partial-block punch whose metadata is already durable), so
-a power failure after a synchronous fallocate() returns 0 can resurrect
-the pre-zeroing contents on disk.
+On x86-64 defconfig this reduces the number of header dependencies
+recorded by Kbuild for kernel/sysctl.o from 722 to 495.
 
-Call xfs_file_fsync(file, offset, offset + len - 1, 0) for those three
-synchronous zeroing modes so dirty zeroed pages are written back with
-per-file writeback error reporting, metadata is forced to the log, and
-the data device cache is flushed when the log force is a no-op.  Keep
-xfs_log_force_inode() for the remaining fallocate modes.
+Made with an AI coding assistant, reviewed by the submitter.
 
-Discovered and verified with a KVM power-cut crash-consistency harness
-on mainline (isolated unaligned and sub-block O_SYNC
-PUNCH_HOLE crash-recovery tests plus GCC/Clang W=1 =y and =m builds).
-
-Fixes: 3c2bdc912a1c ("xfs: kill xfs_zero_remaining_bytes")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jingbo Fan <fanjingbo1@gmail.com>
+Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
 ---
- fs/xfs/xfs_file.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+Built kernel/sysctl.o with W=1:
+  GCC 14.2: x86_64 and i386 defconfig, x86_64 with CONFIG_SYSCTL=n
+  Clang 19: arm64 and riscv defconfig, loongson64_defconfig
 
-diff --git a/fs/xfs/xfs_file.c b/fs/xfs/xfs_file.c
-index f55a2de84..416bf3e5d 100644
---- a/fs/xfs/xfs_file.c
-+++ b/fs/xfs/xfs_file.c
-@@ -1702,8 +1702,14 @@ __xfs_file_fallocate(
- 		break;
- 	}
+For x86_64 defconfig, I counted the distinct .h paths in
+kernel/.sysctl.o.cmd. The two objects differ only in the numeric
+suffixes of local __UNIQUE_ID_addressable_* symbols.
+
+ kernel/sysctl.c | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/kernel/sysctl.c b/kernel/sysctl.c
+index efec2e304..62b5426cb 100644
+--- a/kernel/sysctl.c
++++ b/kernel/sysctl.c
+@@ -9,12 +9,7 @@
+ #include <linux/ctype.h>
+ #include <linux/init.h>
+ #include <linux/kernel.h>
+-#include <linux/kobject.h>
+-#include <linux/highuid.h>
+-#include <linux/writeback.h>
+-#include <linux/initrd.h>
+ #include <linux/limits.h>
+-#include <linux/syscalls.h>
+ #include <linux/capability.h>
  
--	if (!error && xfs_file_sync_writes(file))
--		error = xfs_log_force_inode(ip, false, NULL);
-+	if (!error && xfs_file_sync_writes(file)) {
-+		if (mode & (FALLOC_FL_PUNCH_HOLE | FALLOC_FL_ZERO_RANGE |
-+			    FALLOC_FL_WRITE_ZEROES))
-+			error = xfs_file_fsync(file, offset, offset + len - 1,
-+					       0);
-+		else
-+			error = xfs_log_force_inode(ip, false, NULL);
-+	}
- 
- out_unlock:
- 	xfs_iunlock(ip, iolock);
+ #include "../lib/kstrtox.h"
 -- 
-2.53.0
+2.47.3
 
