@@ -1,86 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.51.188.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798283498;
-	b=k+Dre9tVKFAjNDeoFbnXcJBG5jSSBjbDOm2as5CLNkyz5Fc/kW48nUWUiDlYpWa0fAYa
-	 niuiLAaqiBZnLy+QihI87DBMKwXK7EAKjHLqhVctigFu4DfKWTDGaeoA7HnPZ/IV4MUOC
-	 JXg7R4cGUarZ6BqOsSNJcP5rk1K3Hm6YC7iJvPmo5AVm5z/qTKaob8O9egxIyjnd6Qldp
-	 yl9Ofkd/5LlzYQZZnqdhcLL7cDeaE3RFOe8K8lQqGD3c93mQ8ii2CY6qPq+l3xENveTha
-	 JdsAKTViFf4C0p575IhjBti5W+zORM8L1hVu8qolkJPQKOsL+rY8SXGBUcBLnBYhwng==
+	t=1798283752;
+	b=fJTOj0q747yw3bK/tniJUA/Gbg/kevWwkDwIZXXk1HPzAX8LpWkxSXsr4LIKWI7ecjem
+	 aR9rf4U+HSiHuAr9D6mouIOTfa4bEDH42sypwqdqf/tClgab1vpnd97MN7me+soQ6BGIt
+	 jyn+IWb+lGCikPty7Tp5ulaVN8i1fLswR2T7xxK4mZCxukFYiqLbBOZDokfYcScQjsubr
+	 E2oMyF0ALSfOTo0M1sd/xCN5JQcWnX+iqOUCrziTajLu8iZXaddL0Z3VMA1lQKdhHGHlZ
+	 IliW67xMlAv/l/Aj94LZrg7VMcMQtXJ02vGWeJzRdDJpILAWcZFiujcpku0z6F1fwCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798283498;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=l4Rbh5k2TD9xiEN//T/N1CWQJbHCx5jGE3wlCZiclp4=;
-	b=IwxfpKUA03Gz8Pa+N9EQPU3mJkSIeyalB+IvYzY7TYNGAqVMdoPKNc9BwXFgr0kUohhK
-	 rQhmgOWU/zpVVavXldoTOKSNeWPPTa1zKYxIVF3Pn5GYmdzHSXY2dMSwFIoLyIWSfbYde
-	 V2Hvs1JVJVjEj/tKJ3dFACWtbDRUZtrSe7FExlp+J/chG9Z0UCiSPtqejncxYndbcuQa0
-	 gwArkYbvSDwelhnMSZoC/mVwmvBuJLyyZXUFFdpL8xoje2zwjeWAFu61Bh574NP7R9w7C
-	 s01WShogGs2V3SfjrCGXYqErYmRZGoTgs+0Ejp2NyeZN6gQpKq3+wZJ/XoPNHvr7O1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798283752;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:User-Agent:MIME-Version:Content-Type;
+	bh=QHRe+RX0px7Q+vZII8REWQ/mVL7+6QCCqykMoSETR24=;
+	b=H9zMMLwGChUC5oT+06Gmx122mO43WwKlPLJ3vj6vu2Je9gnhAaRZSXHnSDDj1aq99Zs0
+	 ZTLyIr1vaqtu0ghlrx6XyMlW2PIhdEpWImpggbsgz/pPtuMl/8CXiP/KqwRFH0ozZcQPn
+	 7uEgUc9iL6GGKtHV7d259x4foxa6rNFlYDf4MWFTBPjn7qTJVumJUyfrSezecEjfWO4qo
+	 yHNqX698UQqPfWK/ep2FI6mgGfz4+57HqcX9VmCFQwM9H+GgNmBbsrpxrz7dciHDqn8Ox
+	 UryEpQo3EeXjc6FYX+y6Q2So4Csj8uZhOz1tsYtGu7Ia6rmlecWG9XHOxsOh6PyE1vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.li;
-	spf=pass smtp.mailfrom=gmx.li;
-	dkim=pass header.d=gmx.li header.i=arc@gmx.li header.a=rsa-sha256 header.s=s31663417 header.b=AkgS3pHS;
-	arc=none smtp.remote-ip=212.227.15.19
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.19])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gnu.org;
+	spf=pass smtp.mailfrom=gnu.org;
+	dkim=pass header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=io4KYBcE;
+	arc=none smtp.remote-ip=209.51.188.92
+Received: from eggs.gnu.org (eggs.gnu.org [209.51.188.92])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 970A6606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 11:11:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 970A6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.li
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.li
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6BD9606A31A;
+	Sat, 26 Dec 2026 11:15:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6BD9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gnu.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gnu.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmx.li header.i=arc@gmx.li header.a=rsa-sha256 header.s=s31663417 header.b=AkgS3pHS
-DKIM2-Signature:  i=1; m=1; t=1798283495;
- mf=PGFyY0BnbXgubGk+;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=gmx.li;
- s=s31663417:rsa-sha256:DeGV1Ou3HhvKs0/m77ItXC8r3Q5i
-   GzpR5XjYU7IPGR7ffDtO98cn+gjXItGrBSdz2m7LjOINIPSaOHSCk9xCjMn8myDYI+pOVlTrWjR
-   3oktjqs7aHTXynGq/zppTfNkQTKINzLjArRyzoSwdxUj8MtF+xglzo0yUs5XW1bxwcj0qFFFKap
-   ab3ggMQswUy9LYbrHPmNB5UaIt692DZUJ5Aq7vZlQnO0CmB3aanr3+SSfIG6MX0bV8eEoqQGlHS
-   5eNIzZS4aMy4x7I8agTzFWEWygZZSRoaiXCYwR/gN4qFIfaHEa4WTc2aAdRdSTS/+rfjZ0R0JYl
-   9FDAM5pP/WtgCg==;
-Message-Instance:  m=1;
- h=sha256:
-   D7Svtg45V06+gDbhq2SMBEPbMgiWgHup1085mm6tJEQ=:
-   1aYLZSrp5nJZ+0EPGhgmUF5AdCPjc2A23a16j6GtNBY=,
-  sha512:
-   2K3XQHlsq7gVXQtm0amJdKuWBDgTPJXXMnUndwOLnjFkVkheblH3nFfUzWS72j2Ff5asPjXYuCw/EmhQzTVW+g==:
-   6auFyw0qVLYNE0VuCPE8FdaEg+5TMSnHigjXADh+NTvlk55eeHZQBc5P/6iEG1XmH8ob9LLYvKIcKYXPas+vrA==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.li;
-	s=s31663417; t=1798283491; x=1798888291; i=arc@gmx.li;
-	bh=l4Rbh5k2TD9xiEN//T/N1CWQJbHCx5jGE3wlCZiclp4=;
-	h=X-UI-Sender-Class:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:
-	 cc:content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=AkgS3pHSiWy+bSgqsshJBE91+wqHrsKHcWchwl2jbSuGpQfDiYiggfRZUiHZoZ+a
-	 rtjWQ7+D5mDXKlPEU8mE5b1+EHg/G6mOXkcif1jsBXXPabB2iUHjoQoQJPm6gFrux
-	 1rgMtib89QrP4sJBbVMVZJZA4D+fTNrjMnuhUy9asV90mwLnOdHyVaVMWnTzu6BdB
-	 qD32ArctfcBCnbmLDsTtWshX7oujyWAi8qLo3lyei5A2kEzMK4rA4emqK3iyguPCS
-	 1NaAdKxnsFTuEXXRciXcB0kJdvO7uH3LMQs52ijd/VI9j/apKBoQW+x57Pw94Ic/h
-	 BTKdj29Ejm8aHJXLwQ==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1MIx3I-1xwLEm3ohm-00I2Ut; Sat, 26
- Dec 2026 12:11:31 +0100
-Date: Sat, 26 Dec 2026 12:11:30 +0100
-From: Christian Ruppert <arc@gmx.li>
-To: Will Porter <mrwillporter@gmail.com>
-Cc: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Neil Andrews <neil@androos.io>, Nikita Tarasov <nik@tarasov.top>,
-	Etienne Robert <etiennerobert33@gmail.com>
-Subject: Re: [PATCH v5 22/22] ALSA: mixer_audient: Restore cached controls on
- resume
-Message-ID: <ay-g2TA_7WSZJZRp@khmer.arcnet>
-References: <aybHcOFFcah1jaot@khmer.arcnet>
- <20261221030248.45154-1-mrwillporter@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=io4KYBcE
+Received: from fencepost.gnu.org ([2001:470:142:3::e])
+	by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+	(Exim 4.90_1)
+	(envelope-from <j@gnu.org>)
+	id 1xhPkU-00053A-JY; Sat, 26 Dec 2026 06:15:43 -0500
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=gnu.org;
+	s=fencepost-gnu-org; h=MIME-Version:Date:Subject:To:From:in-reply-to:
+	references; bh=QHRe+RX0px7Q+vZII8REWQ/mVL7+6QCCqykMoSETR24=; b=io4KYBcE065P72
+	3Z0zO5BCKR/VBB763XFOfme4Kx4NqBnY6ACp/YxNJgTByVak9Z0mYQD4z/jG/kH99YEwzFlzM6IFe
+	dEBS7/6OO0ERiBNe8OM0qZL9Gf247mWDgLJl4AjBej1n3RdBwK1SR49O8OjTCOC+28F9BUA0CpHDH
+	eRsjh+bNzj3KgW2NfTbRv0ELt61NkVaRkxAAuZb1Y7a6GPb/JQYakdomlbgACx7uVA3n1Ud4uE0qN
+	+7vNVDJoEVbzbGDnEWjFnhLMC7EButU45gL+ha1MwNBSlO2ticxTHmFDp3Fzz8CcW++ozGYQu57s/
+	XWZGj0rsLn++QanlQgoQ==;
+From: Anush Veeranala <j@gnu.org>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+    Maxime Ripard <mripard@kernel.org>,
+    Thomas Zimmermann <tzimmermann@suse.de>,
+    Helge Deller <deller@gmx.de>
+Cc: David Airlie <airlied@gmail.com>,
+    Simona Vetter <simona@ffwll.ch>,
+    Rob Clark <robin.clark@oss.qualcomm.com>,
+    Scott Wells <gscottwells@protonmail.com>,
+    Craig Andrews <candrews@integralblue.com>,
+    John Mehawej <john.mehawej@gmail.com>,
+    dri-devel@lists.freedesktop.org,
+    linux-fbdev@vger.kernel.org,
+    linux-kernel@vger.kernel.org
+Subject: [PATCH v7 0/3] drm/fb-helper: Keep blanked outputs off across
+ restores and pans
+Date: Sat, 26 Dec 2026 16:43:10 +0530
+Message-ID: <cover.1798282399.git.j@gnu.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,159 +72,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261221030248.45154-1-mrwillporter@gmail.com>
-X-Provags-ID: V03:K1:/wWsko0n8quulGuaShOx1BpJ5ESfexqMMkDXV8TBqPLOTYtThcU
- Xy5KOKUqzq7aHREhET6zBQ/fRmjUH3+EnN9NYjinbq3qJQiwXC300PUmJMzCHJ0WmgrR+hO
- YhEL6s3suvWUN3SgvhfdsEGCkIa38egHq1oCv8HHtcXiHthUG1gJiAaeFCzxVwOR4hVxJCo
- iw5Xw3oThaDvZYPvQqAWg==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:EI4/oW1ML4U=;NJ9PcXysfIaaSmg3j+UGXHrRvPF
- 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
+Content-Type: text/plain
 
-Hi Will,
+Closing the last file on a DRM device, a hotplug or a pan can light a
+blanked console's display. The console still counts itself blanked, so
+the display stays lit until a key is pressed.
 
-On Sun, Dec 20, 2026 at 09:02:48PM -0600, Will Porter wrote:
-> Thanks for testing.
->=20
-> Since the restore runs on every runtime resume, it sounds like the EVO4
-> crosspoints can hit this race in normal use even if the device keeps
-> its state across suspend.
+Patch 1 keeps fbcon from leaving a framebuffer blanked under an
+unblanked console. Patches 2 and 3 keep blanked outputs off across
+restores and pans respectively. Without patch 1 they would leave that
+console dark.
 
-OK, so that means my testing probably didn't bring much news as I could
-neither produce a situation where the value set by the resume callback
-would actually make a difference nor show any difference patch 23 would
-make :(
+Scott Wells saw the restore on NVIDIA's fbdev after a sysfs blank,
+Craig Andrews on amdgpu when a render client closed the last file,
+and John Mehawej on i915.
 
-> I agree that fixing resume locking should make the ordering patch
-> unnecessary.
-> [...]
-> How about keeping the ordering fix as a separate patch 23 in v6? That
-> lets one revert remove it once the resume-locking RFC lands. Or would
-> you still rather initialize the crosspoints to safe defaults instead?
+Changes in v7:
+- Patch 1: For the foreground VT too, record info->blank only when
+  fb_blank() succeeds. Sashiko found that v6 counted a failed unblank
+  during suspension as successful.
+- Patch 2: During an oops, remember only an unblank. Clear
+  FB_ACTIVATE_KD_TEXT once read so a later sysfs mode change won't
+  force another restore. Both changes follow Sashiko's suggestions.
+- Add Craig's Tested-by to all three patches. He tested v6 on Gentoo
+  7.4.0 with an RX 580 and two monitors, adjusting only patch 1's
+  context. Both stayed off across last close and chvt, woke on
+  unblank and stayed on across an unblanked last close.
+  https://lore.kernel.org/r/20261225032003.117431-1-candrews@integralblue.com
+- Keep John's Tested-by on patch 2 for the last-close behavior he
+  tested with v4 on 6.18.68. Both tags refer to those backports.
 
-My thinking is that we plan to submit two patches to fix separate issues
-to a broader audience (both issues touch the generic driver and several
-specific ones). I'm not sure how these discussions will go and if one will
-be accepted much faster than the other.
+v6: https://lore.kernel.org/r/cover.1798137943.git.j@gnu.org
+v5: https://lore.kernel.org/r/cover.1797587418.git.j@gnu.org
+v4: https://lore.kernel.org/r/87y0a1vbsx.fsf@gnu.org
+v3: https://lore.kernel.org/r/877bhm3wyi.fsf@gnu.org
+v2: https://lore.kernel.org/r/87fqwbit6c.fsf@gnu.org
+v1: https://lore.kernel.org/r/875wx7rfwp.fsf@gnu.org
 
-If we now introduce an interdependency between both patches solely in our
-own driver (the fixes are independent in other drivers because they expose
-both bugs) we potentially complicate the process of fixing them because we
-can't apply the second one without the first if fixing the first turns out
-to be more complicated or if the discussion simply takes longer - and we
-might even end up mixing both discussions which will complicate things
-further.
+I tested each patch in QEMU on drm-misc-next at the base below with
+PROVE_LOCKING, qxl and vfb. I read CRTC state from debugfs and traced
+fb_blank() with kprobes. With the series, a blank survives last close,
+hotplug, a VT switch, a pan and a mode set. With VTs on two cards or
+after suspend and resume, drm-misc-next can leave the display lit at
+the next blank, and the series turns it off. Registration alone
+doesn't call fb_blank(). With fbcon=vc:2-63, a sysfs blank after VT 2
+was deallocated no longer oopses.
 
-That said, it's probably preferable to fix both issues more or less at
-the same time anyway because unless if we manage to find a more beautiful
-interrupt patch, it will increase the resume race window for everyone so
-if there's no way to keep the fixes independent I'm OK with keeping patch
-23 separate (any patch fixing this should be separate anyway as we might
-want to revert it to remove dead code after the fix).
+I suspended fbcon via fb0/state, switched to graphics mode and back to
+text, then blanked fb0. Writing 0 to fb0/rotate lit the display with
+v6. It stays off with v7. On vfb, v7 retries a failed unblank on
+resume. I haven't tested v7 on hardware, legacy DRM or other fbdev
+drivers.
 
-> Also, I will update the v6 cover letter's Tests section with the EVO4
-> results you mentioned.
+Two visible changes are worth noting. If a VT_PROCESS owner blanks
+/dev/fb0 with FBIOBLANK and dies in graphics mode, its last close now
+leaves the display off. With or without the series, fbcon can stop
+drawing then because reset_vc() doesn't unblank. If fbcon is unbound
+while blanked, the next close now leaves the display off until fbcon
+binds again.
 
-OK, thanks.
-  Christian
+To reproduce the last close, use a root shell over SSH or serial with
+fbcon on an atomic DRM device (card0 here). Close all clients of the
+device, including render clients, and let the console blank.
+
+  s=/sys/kernel/debug/dri/0/state
+  grep -E '^[[:space:]]*(enable|active)=' "$s"
+  : <> /dev/dri/card0
+  grep -E '^[[:space:]]*(enable|active)=' "$s"
+
+For an enabled CRTC, active goes from 0 to 1 on drm-misc-next and
+stays 0 with this series.
+
+Claude Code helped write the patches, the test program and this letter.
+
+Anush Veeranala (3):
+  fbcon: Keep a framebuffer's blank state in step with the console
+  drm/fb-helper: Keep blanked outputs off across restores
+  drm/fb-helper: Keep blanked outputs off across pans
+
+ drivers/gpu/drm/clients/drm_fbdev_helper.c | 89 ++++++++++++++++++----
+ drivers/video/fbdev/core/fbcon.c           | 39 ++++++++--
+ drivers/video/fbdev/core/fbcon.h           |  5 +-
+ drivers/video/fbdev/core/fbmem.c           |  2 +-
+ include/drm/clients/drm_fbdev_helper.h     | 13 ++++
+ include/linux/fb.h                         |  2 +
+ 6 files changed, 125 insertions(+), 25 deletions(-)
+
+
+base-commit: 5eb3613c6c87bfb44d8c5758d021aee28320622b
+-- 
+2.47.3
+
