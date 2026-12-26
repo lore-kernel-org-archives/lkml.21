@@ -1,105 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798301088;
-	b=OBQFwfapKYyf0L6cczJQHpnTD39umiS7PuZ1g8FghaJtEBL0NCxn3kR72J+0Qo1TuZFq
-	 r23K2BiudZ3maPBOZRz9CyCONTIpzJwkeQEcKHnyFxEk+Ki3fM6u3N75M/kd1u+fPzYmW
-	 QDPOQfKXC07qanRIaFV7MAb72vKm0StbJ7ixaEho0NyeHYoLFyIDMonc7nx/CuqkY/EDR
-	 eNj9ScWOEnjeOZhOjNMVBSBEolcUVoIHZ2dotdh80XljgaUT+c0S7ZrpCqvPhTCo8N6qa
-	 zldQEC5u5LERhNV8bC14BRgjtDrcAwyAVgpMyJgTJ4+dc4QK+2YL/HS9guEIuZboULQ==
+	t=1798301099;
+	b=W1eqRKwx2Kn1QbRMi24/XIQo/bmeRFkw0nSJHDAoVTWHLYpYZ8ydAF+r3DXUOQXi6em7
+	 GRfNnSPakLKyyY0Jl4jPVs+Y5may9yc/ITIZLmMew1j+Ee8Q7+MWOpBRD+G07obHli9FI
+	 2X6tgXe7pZiITWlkq/4L9X61+UScZWP2XXXtxxnJC++WPl1A7OeUXaCSuJLGZ23RjAYlk
+	 NS2noajsC6Qrc19wPiJJh3zymaoYOfBTPUHSrmfxv48B4MBHdk6vcDOETtTjXhyv5ZklE
+	 h9YOR8tUSAlTv+wc7c9mFKNBEWfGBYh5T4KG6EUj980t9DAHh0+7av9Xreoehi2mnmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798301088;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798301099;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=JFqYPBb9AfE7LxovIbF89gEkFOO6XVe75PCilWdZ6/Q=;
-	b=E4ux7yXfKlGb6HZL1hvzNR0zsiOcaXndWO2q64ZiA1lFabEGzSdqsGJh5TNucJtqBvq2
-	 dTyeOXquRwx+axLzaC4exGx5dG8w5Jaqul/9siL5/Ha3uDG1PF7QxoOp2Idkwjnpzfd0j
-	 ZYa3aoDoHk4fy813dKxSTDDiOYl473Liy6cWQFXZFvrl86B7GPkBZW032iIqSqXaw21rg
-	 KgpPSeOf/6tl9wIzKcvRnbRhT/WzM2RQEU7uIg2u+8BZAr2Kgia2D/rxSASbDN8BXHp1I
-	 +hUsCZ2G7Ma6B004ZszMMZopyPe2j7DRzBj+x/STAHJUTfAHLLeEKosATxuoZUesxNg==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VMoy+4u8rEVbMHPsvMAEwcVsWGpLYmvDfjT4OzRZcYA=;
+	b=i+z+9gCINxudLcrkT8RxlUC2lHZOgjK0L7PzAmHxRKP/RXJ6Oz+l6FerTc40A/MlQrzp
+	 KCljuwW6L/FNNVC5b1lS3qbvoQwcPKXvimFFcQ49kf8vSJTpvVplj/PmuFu2UU98H77ON
+	 0mm2rELWwVhuskegblsVM576gvhH0B4EsnCaLP2PTYjeUdPSgzjIO5xhUbHRNzzTwk9L+
+	 tuSt0wnsupiPFgQuD7cS7dr901Xsf17/r7X/vsgCwc326Qi10HzyX2FAT63xG8fsr3hZY
+	 rb+saCHz+xW2kzQpkgKlOAq0qzvzINgnHm2Zhvyr0z4yBCZplyrKFbMZtErf99Qlm2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C12RJ8wu;
-	arc=none smtp.remote-ip=209.85.208.41
-Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zVmAqqQ6;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84D74606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 16:04:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84D74606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43114606A320
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 16:04:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43114606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C12RJ8wu
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6d02bc3dc44so5273358a12.0
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 08:04:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zVmAqqQ6
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8f29820c39fso725167b3a.0
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 08:04:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798301086; x=1798905886; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JFqYPBb9AfE7LxovIbF89gEkFOO6XVe75PCilWdZ6/Q=;
-        b=C12RJ8wuN6B/9MOgB5gDt5WB+E5mnUK6CCY6+SPjBGqbSKDxK/HRPJ1JQr3btSAYiV
-         1fxIwtUNf42DjbHREvPdfoywHMiJh5AZ0ywqIoRSfNHl16byecDNb+dnQ0hXs3+1Xo2U
-         br4OkbU9mLqIvd7rhARbfLIfwLlzT82gPQ7IHczSNmycyq3zGUdgdzKVihHRpGy4pzUN
-         a0S0733D5G+/EDIfF3c3gwkq5xZxdm2HvgMgatRflLFqmOtfOhQd2EQ5s1ZKPi62VtiI
-         IPcGeiwQPhEGwndVy9/zCKr5Diy4J07x6zWaRwiab/3+5wtLEAgEUm28i3h+oORgQ3Aw
-         KXIw==
+        d=gmail.com; s=20260707; t=1798301097; x=1798905897; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VMoy+4u8rEVbMHPsvMAEwcVsWGpLYmvDfjT4OzRZcYA=;
+        b=zVmAqqQ6CGHLQTsW3Cqoa8liz2MHP2Tb5GwN7eRXN9HooCdlc0zlFaHuKir593jQMH
+         B0yu72l8m/wNBN/ewHFBSbpkmKFNJBq71NAmxbUt8U2qJw7iyzQ5nDfQC/7cCd9Iqy9X
+         ZVlRczwtFRvXzUbG717rqoLMUyInJUkTwkWp/Nh+YxBMTAVngbhkXGV1fRwi0NCMivwr
+         fU+fO9Q1YknWbI57IhHlTjcTDG6VmGwwkB4gZmsuFiAg6KWZ7N+OeQ/TGmrHzJBQ1Nzu
+         wqN0VjWTs+M8ZUO2gRb0B/goUsWpykzVv90PEfSfIVM3SgxWaBFBcZXdiIHutnuxN/Vq
+         zz0Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798301086; x=1798905886;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JFqYPBb9AfE7LxovIbF89gEkFOO6XVe75PCilWdZ6/Q=;
-        b=EOu/f5NvQAWLohIYpWR80T/T32Xewbz/NYUAYNM8FwYiwdLnkBlQko4BI78Yt9gypb
-         12uazrbMj4NGg0tFFk5WYA/CMxfgmD1GoVJvuvm2F749m5unmtZ7W+UsH2JXxNbeVXtB
-         9g1mOtU+jEmjEi8mlLcjbj/7gYpJjFakOuX1n1c71lEmVL6zgl0NgvfiARdQVGNfWWsb
-         sEevXF6NJdi5mrU8sq8qfK/VQmaPYlYJUnN2Fj7oKLCBYCDKDvOJ9mM1JbjE3VGs+Hfd
-         Ukm4GZ7o/XL0mIALJZ1OMLOlxQhkZvjh5X90bXSdAKVUKX6m0Q8Ez5UpNBgQ3E411aJH
-         L6ww==
-X-Forwarded-Encrypted: i=1; AL+hErHq7pheStjdEhZSoVxOojGSDTIMA1+c5C9X1y1EER54p+NuNTqGutNeYqPVV146ZLBpzevBWl4JPLquFhQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFNSGzQHjhjiD6sP/URF3dqu21HHDgYHhiXFYCd1r66TZ/D/m4r
-	lbrYPMZh3JWWtu4sfxzh+cn3ATtZR1rPG3/VsA71fQRx5etnr2FtAZhS
-X-Gm-Gg: AZFdTZeKdijrpzglIj+OZShazHO2dQWckWXyRLwF9F0wlxNsv0rS6EMMZ3eWjR1jTYg
-	1oOA2MqSwpqxtI88MquDLoUQwE8ozU/j8ov6tp07srVWhEiDGNbqdInKu3wUABLIj7bAN4OFQtp
-	oxTa9qPLdwgo/dZ8uXmKBcuGLxJEptnqGDK4waP0MWDL6UWb36Gbrk5zWHoLMDeDlb0q/HNrgVd
-	GgX/DBAwioDbJn70fBwvYZ/zIrEDxP7Ghl7T63tLu4i6kF9rJPB+/CqE3PYhRVjSOywbPPRQeuO
-	xl92iqdkPKaEA5PQ6z7kI6ba0MpkWcRIq3JB8cEIEZufi0u9C5lpv18CVsg0nQOu1rVFP3aIcxt
-	XlFYCBRJ0ble5xu/i3TnU4GoZaFnsCtyixNCcfOXJsJkD5ZwbveoUrOd505kq4qTRLSo0Et0ufX
-	IX8WiLPxBL+mSzgW6gc/ExAfOqNM8OR5Ej/1wsx6TI38K+5RMWxikFUz70BRQFScIkEXD0c91ZI
-	djI8emGjWUP7pov8YH94+yNnR2xZBZyn3/ft01rsICHFGtJnmQcBr/R+lC3g83q6mG75mZZNFF5
-	jWbXYmFhyexD1S4cblqXTllzKFD2SRpgQ5pbxE42uU4CpeC4/Uv6DuCZwu0pjrnM68VaS/srW2y
-	JMqUQzYGxtzqEGZEA9LJlEkiGfrHVc7uV9gHxs1amv4Blge2X/Pv/lQ5geoIuSj9uQsSWa69ADH
-	I0ox9BoX3aCWAko5uiy8uyuK3jJaSTjBFPubn2bK/xBq6s8ktH/g9mtaUKms415cKrLFvLFSD9t
-	zw=
-X-Received: by 2002:aa7:cd6f:0:b0:6cf:c421:42a with SMTP id 4fb4d7f45d1cf-6d26403f242mr6752224a12.5.1798301086265;
-        Sat, 26 Dec 2026 08:04:46 -0800 (PST)
-Received: from Ubuntu.lan (87-205-15-91.static.ip.netia.com.pl. [87.205.15.91])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d01122a70dsm5499008a12.5.2026.12.26.08.04.45
+        d=1e100.net; s=20260707; t=1798301097; x=1798905897;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VMoy+4u8rEVbMHPsvMAEwcVsWGpLYmvDfjT4OzRZcYA=;
+        b=nysHBUp+B3Iq0GEGHYtBXY58JALGQ5ujUu42ctffw3uJBPY+bCIVIqu8ngurDgpeAt
+         zvMYxOjSIjljBIZe2Orc9dQkoshx3lc6kY2q6plFQ5h7FjL84TTG7vgZFHDJgtKMSsYj
+         knm6EAJ30II6cb/n8e8fgkJOSslKJwx8Oc7IRW1XrbcrGzPJv1G4wLo+HFsgWf66N2fz
+         VQQ3lySdGRlszS1BaN2YkjKrSXePQuegJ4Jwwwk4/Yg28XG4wtJuiwZESYNOgtw1ZwKu
+         rtTBmz+K0PHNQkfNsp089DalvR2qjiGwu9ra5pE5PZi+MuvyMzrD3lKH5I7Svif/NUAt
+         LU7g==
+X-Forwarded-Encrypted: i=1; AL+hErF7eTxoFaRB2JNAbn9io4591wxp3OBaVAlq3QHpgJYRF8/kkkTTLYzEFDIT6id+ikmmi9e/jCMXv+uy4bQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH/Zkx8UvR+fxhry+to5E6ZgHqiSluQ8KyQ2dLatqe318GByKXG
+	q5bwD8LQAf6tZwcAAkwfbAij1ssR5vCXWK7HYE7yQQhxJyiWuw0XA0S7
+X-Gm-Gg: AZFdTZf/PQxMeG2G5wcqCVPV/Myqe8U/3EOSqDbBOonJRPu4F48FCkhy2m+RTR8+Hn5
+	M9q+b5Bu1YmUfV3eNVoeD0+NuqIffhoy9VmMcPge6PcWkhQFyp/yomvjF4rKvr0rYNpyy5bsO3L
+	xfwncvxmgNwfm9VaINzFiAmzCNB40EQtggFJqH/D5ys1hcW97kx2yzkpZeNR5VpZYyPWOuO9oRJ
+	qAvCqLCP2AehTRBcX07VKqEZSQUb6yJl2GiJ0a4CYQRVk3KI2/cjbLKkkCPgpHrqzXQF5lAS8Vs
+	3x9DPDEdW1GIVyfzsK3ENM9fsqJ+2YXi5TTJDlKnpcBlO3Ai6mPNUushyLMysVhMwr37KhCY+IK
+	wo96dz37dI/iH8yNPid5GbsN6s9L+Lo6oUV3iMnRyVE6NBJ4HYNAt64UdRJRguWKw3pvJkUBdsQ
+	6GKn6kK/1ZM3y8aYzGuXu5NJGuxKpKNqFoZc4n3nZwJaYts4HTVpus2GYiue51rMF204N1IHJnk
+	hL3/Eon5rZorqObtdgZPqvY24BnDjWYrM9XTsBwr2mbTAnTReuEUe0z7i0kUTe0RRB6RFOl2Z+S
+	MqY9mKjJ1e2YqvnlNJiWhGg8YkgkxJW5V6QJ6X1+0C2+Gw==
+X-Received: by 2002:a17:90b:1c09:b0:3b4:1877:8d35 with SMTP id 98e67ed59e1d1-3bbbb8dd542mr12090781a91.52.1798301097513;
+        Sat, 26 Dec 2026 08:04:57 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6afb8aesm39055541a91.3.2026.12.26.08.04.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 08:04:45 -0800 (PST)
-From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
-To: Alan Stern <stern@rowland.harvard.edu>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Neill Kapron <nkapron@google.com>,
-	linux-usb@vger.kernel.org,
-	Christian Brauner <brauner@kernel.org>,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzkaller-bugs@googlegroups.com,
-	syzbot+da381387152f0dd8bedf@syzkaller.appspotmail.com,
-	syzbot@lists.linux.dev,
-	syzbot@syzkaller.appspotmail.com
-Subject: Re: [PATCH v3] usb: gadget: f_mass_storage: use kern_path() and file_open_root()
-Date: Sat, 26 Dec 2026 17:04:41 +0100
-Message-ID: <20261226160443.3376818-2-krystianmkaniewski@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2cef82d3-5aa4-4d63-aa59-7ac668aa8537@rowland.harvard.edu>
-References: <20261223150726.2436905-2-krystianmkaniewski@gmail.com> <2cef82d3-5aa4-4d63-aa59-7ac668aa8537@rowland.harvard.edu>
+        Sat, 26 Dec 2026 08:04:57 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Jiri Kosina <jikos@kernel.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-input@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] HID: sensor-hub: validate report size in sensor_hub_raw_event()
+Date: Sat, 26 Dec 2026 23:04:50 +0700
+Message-Id: <20261226160450.1223764-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,36 +98,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> By the way, do you know why the slow lookup path of filp_open() calls
-> mnt_want_write()?  It can't be specifically because of the O_RDWR
-> setting, since file_open_root() doesn't call mnt_want_write() even
-> though it gets the same O_RDWR flag.
->
-> And if you don't know the answer, can you suggest someone else to ask?
+sensor_hub_raw_event() advances ptr across report fields using the
+descriptor-computed size sz = (report_size * report_count) / 8 and
+passes (ptr, sz) to memcpy(), kmemdup(), and callback->capture_sample()
+without checking that sz bytes remain in raw_data. A short HID input
+report therefore causes an out-of-bounds read past raw_data + size.
 
-From what I understand, O_RDWR does trigger mnt_want_write(), but only
-after the open path enters lookup_open().
+Track the remaining report bytes rem and abort before accessing ptr
+(skipping callback->send_event() on a truncated report) if sz < 0 or
+sz > rem.
 
-filp_open() has to look up the last part of the path. If that lookup
-uses the slow path, it enters lookup_open(), which calls
-mnt_want_write() before checking whether the filesystem's
-->atomic_open() will be used.
+Fixes: 401ca24fb34a ("HID: sensors: introduce sensor framework")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+---
+ drivers/hid/hid-sensor-hub.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-In this patch, kern_path() resolves the full path first.
-file_open_root() is then called with that path and an empty name. There
-is no last part left to look up, so lookup_open() and its
-mnt_want_write() call are skipped.
+diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-hub.c
+index f3592df1a8db..38a2f6807a03 100644
+--- a/drivers/hid/hid-sensor-hub.c
++++ b/drivers/hid/hid-sensor-hub.c
+@@ -544,7 +544,7 @@ static int sensor_hub_raw_event(struct hid_device *hdev,
+ {
+ 	int i;
+ 	u8 *ptr;
+-	int sz;
++	int sz, rem;
+ 	struct sensor_hub_data *pdata = hid_get_drvdata(hdev);
+ 	unsigned long flags;
+ 	struct hid_sensor_hub_callbacks *callback = NULL;
+@@ -560,9 +560,15 @@ static int sensor_hub_raw_event(struct hid_device *hdev,
+ 	if (report->type != HID_INPUT_REPORT)
+ 		return 1;
+ 
++	if (size <= 0)
++		return 1;
++
+ 	ptr = raw_data;
+-	if (report->id)
++	rem = size;
++	if (report->id) {
+ 		ptr++; /* Skip report id */
++		rem--;
++	}
+ 
+ 	spin_lock_irqsave(&pdata->lock, flags);
+ 
+@@ -574,6 +580,8 @@ static int sensor_hub_raw_event(struct hid_device *hdev,
+ 					report->field[i]->report_count)/8);
+ 		sz = (report->field[i]->report_size *
+ 					report->field[i]->report_count)/8;
++		if (sz < 0 || sz > rem)
++			goto err_unlock;
+ 		collection = &hdev->collection[
+ 				report->field[i]->usage->collection_index];
+ 		hid_dbg(hdev, "collection->usage %x\n",
+@@ -586,6 +594,7 @@ static int sensor_hub_raw_event(struct hid_device *hdev,
+ 				&hsdev, &priv);
+ 		if (!callback) {
+ 			ptr += sz;
++			rem -= sz;
+ 			continue;
+ 		}
+ 		if (hsdev->pending.status && (hsdev->pending.attr_usage_id ==
+@@ -628,10 +637,12 @@ static int sensor_hub_raw_event(struct hid_device *hdev,
+ 					callback->pdev);
+ 		}
+ 		ptr += sz;
++		rem -= sz;
+ 	}
+ 	if (callback && collection && callback->send_event)
+ 		callback->send_event(hsdev, collection->usage,
+ 				callback->pdev);
++err_unlock:
+ 	spin_unlock_irqrestore(&pdata->lock, flags);
+ 
+ 	return 1;
+-- 
+2.25.1
 
-It seems to me that the temporary writer is needed for creating or
-truncating a file, or for ->atomic_open(). For a plain O_RDWR lookup on
-a filesystem without ->atomic_open(), this may be more locking than
-needed.
-
-I am still quite new to contributing to the Linux kernel upstream, so I
-am not sure who would be the best person to ask. Al Viro authored commit
-64894cf84327 ("simplify lookup_open()/atomic_open() - do the temporary
-mnt_want_write() early"), which moved this call earlier in the slow
-lookup path. He may be the right person to ask.
