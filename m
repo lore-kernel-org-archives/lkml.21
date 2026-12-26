@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798285771;
-	b=03eqcHULh1qroE/SzttC9NxCz8TjgK67AwMICrSHVVX73WcLILLWqxCNToOStjGQcTQM
-	 1sGmKgHMdJ58KJod8KBYhpJzGlBFkOfOb028jxrwD/1FEpBDIhhiQ9b2GSN3qisjxi4c7
-	 zVtQLP4rsX2EwH4IqEZ6BirrZN+SmInBiXeBXRyVjqkSTVj1QyB+cBkJiWBe21Vh8npxe
-	 AwoO0qU3X857Z94bszow2SmoMVz8QVkBZwz+nXyBn0ghg6v91IQEKmWy8j0CYL0+qkCqq
-	 8K0yY1X8W2TPqABYFl+5o+k3gq9eGtXrSV7QEJ1BQNKxyS1HXW+w94P9o/DZ8AEDm2g==
+	t=1798285772;
+	b=TykIej6mt0xUFTnQuYSD1NlkIeuWI4Vcv9EPMD6w2gEtggYwCoFUfNDCu3wn0fjB0hE2
+	 Aa41JznW23atSbqyaFkkbY3It/wRTWLdgq9RsPLN3/JqKliKfklOhj21D9SdAI2Izc5Ng
+	 S21IGoRsHZoUIv4EyEv7gmhLRbi/fTFFHm8vyAeyvI5G/Y9ridV6IlxopVGQkhbS4dFQs
+	 kphI3QgmIXgEIi77OrzbeJIgIjlG3cg9I7S9ewymNecMdfnH6dzFsFf5h9dvGLG9XB8AX
+	 QP6JCjPf/8nlwrsEetQptWlbtZmwghHb3LIskF0VrA8sqOY4oyr6JCIhIqGR2V2sG9g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798285771;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798285772;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=oI55H8PwIwDcqXYeSW8dhfiBxVonj4PyrJwj2Q+1C4s=;
-	b=gq3V6l8iL46HWiO7xw5EX2BmpAKr97HInthXaQPo3d56OLkvOV/nTFRP+hBa1qGE7h9G
-	 21UmxZMI5icnFua822tPHZauM/oP8XcIHOyi7c7iVVPPI8JquthKHNGecNGmBGc426xzq
-	 FOREbotEIHhIUQ3+mAC1q1HQpWIbvOwThFFEg87f0wbvW7SaILhRWAQ67fvWjdosVFuYy
-	 9s4jzeWGvo49RpSUdwdRfbvErVnKgOx3060od0GPt6M8lsBOV7kOZcEl728BoSgrZJY3z
-	 cFjhAGjlubYljH1wRxicla72C24NZW/3Kb7MQ5lOHZZd0LajvRAYwWXHOEaZB76alOg==
+	bh=vePpcyzSO6t9Wr1SJ0nnlEHzIQsu0Otonu6FVlYzzTw=;
+	b=3dNXTpWEIj4DC4c5zXEnpt9Jm7lYD+GP43/j4FKxHWnfLjyOEgMZ5XLXs/Y3o1PujVn1
+	 jJr+xvgbVgLneW9vaGRbDbcQ6uiQgZCEJg+zYc0E1lo2ZY9kG97kR8BxDwLLZwli4d5O6
+	 vCErIlN9b8g1anl027n27NR7d7gomBh3Yu4+QNnzeCzSltHRjhU5QTOevG0l+4aliGldt
+	 JmzkcmVNPUvvKue3ChYNE+pQ4IkZ6Q080aFs5yQRcC3EHkduSHD7UG1v8P4nrWgHjR1wZ
+	 gZ2WOfEIpVnsHSdwblDkOd5D1iAMpJOJto7Wf81hV4YW+q521l8JUF1DQFTZaeFvYvg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AIurZvr4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kxew4nfP;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9FEF606A33E;
-	Sat, 26 Dec 2026 11:49:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 764A4606A334;
+	Sat, 26 Dec 2026 11:49:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AIurZvr4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kxew4nfP
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798285771;
-	b=mPcTSa8e6DjMXZoBjLsQNrcbX4xns4yioow3yQJSE3dDAh6uJebyqkJ7gAYUoVhmF119
-	 OHldAmirJueezfb7eM+st3G7H2mrp8Qe0bVcb6qVUgHDOi3TXmMmp0aLk0sBgEQ2xL/RS
-	 Twk09ME8MjrlMxnEbcG4WHCPerEvIITuaVbfuoNmFcB7dAEwNH4C7OrJcoHZCQ6T7DDp5
-	 5LtTwZlNMz3uIIuNxZZUjsAeednp1k1Xu+pkjslTyBs5U0YnO1ZxtChmnv4O6ScZ5rUMD
-	 bEk8BqAzXBbhGQpYANAfP7jkz7ffaGmoRnELjk8mTfabCJoCJIp3ZY8bl/VF6F1kxmg==
+	t=1798285772;
+	b=jY4ewHSn9g8f0C2/dXUPUHA42uiNHvEiA/yfJU1pgDVkm5tENZoT3EJNu9RIXPmHDcA1
+	 Ss1yANPLkP7Ds8iFvzXayycS+jAsUmv/j31AXcFie7qIimZHk5eCfhc8rpNFkp7yitWph
+	 zqXZVKg+7/MQrVrtb549kHGVT4+iowlfYdtLHAK62ou+cmis/RNpSKpAKRiE6YXnoADQJ
+	 DDXU4CBgPY12Ti/A+bdYoc+ivxopyPg7WIRDTx2y3EtrCBXCVhrKzQPDg0hLOFg4hF8lI
+	 0DeuLqCYofmicZghSB03ClJn/Tabp53/X7Mm8NEDUi/3ezKHZ/tsxvULNSvfXRPkM3g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798285771;
+	c=relaxed/relaxed; t=1798285772;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=oI55H8PwIwDcqXYeSW8dhfiBxVonj4PyrJwj2Q+1C4s=;
-	b=a+2RptgyO/BaAape+/PWm6ci9x5b8N/uIK8m6dDayk4VC4zLTRgwOQ+azJfnxPfPQEvm
-	 N1HMRR4uW2+lEIIsKIx4+H2rhsuWXFIW0VtWx+ETwVBl5PKHoYJ6SnEbDFNCxLeEmDswn
-	 5cgXY+b0NufAm1GWlzd6LiZugOLNKpJAoYCppM894GRbGQmhDkgZuQgIFX1aw+C9t44or
-	 pyahHgEEVQJz/hE0hgtldQ1mccgFDPrLEnubRSUneWuGlQtRhXqJdWP4ozNBCqvYsqR5h
-	 PziW/3vlDq4Gx0Q0PHhG0n+HtmZw5Mr/kRgvCryp9xQVsr7fNF3zUtlnqL22bAXC8FA==
+	bh=vePpcyzSO6t9Wr1SJ0nnlEHzIQsu0Otonu6FVlYzzTw=;
+	b=lYY4RwO1tFO4EbAcxax9yTaGC7Ka7s4W4jV9KGqU1b2YtOtaYucwfjtFRcKLK8AAiuhd
+	 j448zAo0Mx4HM/jyQflx/kiyc3YPpCvzp60KvXh1UbfJVf5d1jS41qDJmdRkmUIZ0qa5U
+	 h3SnLKtfLRobTaUjg1jD0QcVI/FX5MtfE9teQKgAMbEEEcderr66LzkzzpbUuaepmBAy3
+	 FjQALmymRT3Ggh/szV/NuGB5DnfPMjR2pmovGrdhO37o1wEG6jZpNr5iIo46pqn4mAdMU
+	 4WLB27FCtHwC6izzsfJisQJj+lWWKXPwICDSI1haOeuICkz4dKAjY3ENtcKG9g6lNfg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 149601F00ACA;
+	by smtp.kernel.org (Postfix) with ESMTPS id 4FA271F008B4;
 	Sat, 26 Dec 2026 11:49:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798285771;
-	bh=oI55H8PwIwDcqXYeSW8dhfiBxVonj4PyrJwj2Q+1C4s=;
+	s=k20260515; t=1798285772;
+	bh=vePpcyzSO6t9Wr1SJ0nnlEHzIQsu0Otonu6FVlYzzTw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=AIurZvr4Y3vZQyiPnMCNaM9S4PU8wzlte1h+XFd2HwK8TIRpQ9Gdimj83Q9QLR3Fw
-	 2F+PNV9mMkP6pMetap7d9nTMZsnbumkCMX2E+VjfCJ5ggUjjfH30CAv+I/dFKVkDjD
-	 AYSbDGKJQZJMuYkkcl7Spm81gm4yfh7NmRelOIKBXS02XF4lFW367NXz/DrB0WwJPN
-	 L6RdFkHJRAtp25R1g2hSI9q2Ex5zG8I2d3jwgTn/dQlaz+lvGcABA4yuQqm32Q0ryn
-	 E+ZkrgHOs14rL/x7XSAl3BAZQsGw4G5YDtRPy6A+amUGqpxbKBaVlIRO968VN6/33q
-	 QL7F1lyVxGuCw==
+	b=kxew4nfPb7KYPrj56qcCmtyDSxiP3OMX0Bnu6qzMxxJv5A5k9gb3VP4SaVnAKNvwS
+	 /EPL7B9MRHLkCGwcv+GSjigt5EG/jO6SA4g00ziU+uZCgbUbl+PS51DGmtWvrUyYbB
+	 mtcjBCnr4+9uF9vaJqRUmEwHvdBXPJUelQU+zwAMc2o5xs5oCemKhLiUS7CQVZvVfc
+	 MmKteYlzO3tode1LKV+SdfGDRn4GedzaSXirdlAUMVGe39CyAMec74cz4eaEUKqhzK
+	 IbCsvAoRvAphzHGw8Ip8Aq78ncA1w8eJNjp/zVd4bpmfSMrnrf2nXqMTIvG7kvoyUf
+	 HZZRTIMU2bxzQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9506E57C69;
+	by lkml.kernel.org (Postfix) with ESMTP id D046357C73;
 	Sat, 26 Dec 2026 11:49:30 +0000 (UTC)
 From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Sat, 26 Dec 2026 11:49:30 +0000
-Subject: [PATCH v4 2/5] mfd: max77843: Remove children before releasing the
- charger regmap
+Date: Sat, 26 Dec 2026 11:49:31 +0000
+Subject: [PATCH v4 3/5] regulator: max77693: Preserve the MAX77843 OTG
+ current limit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,18 +84,18 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-power-supply-max77843-charger-v4-2-3ed918e7fe64@gmail.com>
+Message-Id: <20261226-power-supply-max77843-charger-v4-3-3ed918e7fe64@gmail.com>
 References: <20261226-power-supply-max77843-charger-v4-0-3ed918e7fe64@gmail.com>
 In-Reply-To: <20261226-power-supply-max77843-charger-v4-0-3ed918e7fe64@gmail.com>
 To: lee@kernel.org, sre@kernel.org, krzk@kernel.org, cw00.choi@samsung.com
 Cc: linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-pm@vger.kernel.org, mfd@lists.linux.dev
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285768; l=4987;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285768; l=1892;
  i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=dNL7FFPoWcyE9RGp+xi9FZNew+AWdVKcJ6mQjKNS+xY=;
- b=bc5gmkoUuGVe1x9C4MWSTJDVVIomKy44MP501VIeM16QzPim8269M5z3laODn2OnvIO1YC0vj
- b+tduQDM09gAWq1EOcunTdHgHLxSekJEs8RmEFOsmmIwAGnVdjh4Ojk
+ bh=ePXKSVdy7o7D1emm+TUJbAZYN6LQhI3LbL+Z7Lcog90=;
+ b=2lBhUOSbslIaWPl85av8+RXG0WiNMjTeHwrS6h4PolDE7cnJvRlQlFRTth8gCGdzkHLrqNhxQ
+ 9ITwRSwOjffDi2mabzBxZrvM9+Vbbt5sb8WyMrj4A2UUMdKDoBM4aip
 X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
  pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
 X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
@@ -106,147 +106,52 @@ Content-Transfer-Encoding: 7bit
 
 From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-The MAX77843 driver is built in, but removing its I2C adapter can
-still remove the client. Without a remove callback the MFD children
-outlive their parent's data and the dummy client's charger regmap.
-Probe failures after charger setup also leave the address occupied.
+The MAX77843 uses the low six bits of CHG_CNFG_02 for fast charge
+current. Writing the entire register resets the OTG current limit
+in bits 7 and 6, even though it is independent of charging.
 
-Manage the TOPSYS IRQ chip, dummy client, children and wakeup state
-on the parent. Release the children before unregistering the dummy
-client and freeing the shared regmap.
+Bound the selector search to the per-device mask and update only the
+current field. This also preserves the unrelated high bit of
+CHG_CNFG_09 on MAX77693 and rejects out-of-range 2560-2580 mA
+requests (selectors 0x80-0x81) with -EINVAL instead of wrapping
+to 60 mA.
 
-Fixes: c7f585fe46d8 ("mfd: max77843: Add max77843 MFD driver core driver")
-Fixes: 38f70da3c932 ("mfd: max77843: Make it explicitly non-modular")
+Fixes: 9e9a08e86733 ("regulator: max77693: Add support for MAX77843 device")
 Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
- drivers/mfd/max77843.c | 67 ++++++++++++++++++++------------------------------
- 1 file changed, 26 insertions(+), 41 deletions(-)
+ drivers/regulator/max77693-regulator.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/mfd/max77843.c b/drivers/mfd/max77843.c
-index d38f1da..21fcdfd 100644
---- a/drivers/mfd/max77843.c
-+++ b/drivers/mfd/max77843.c
-@@ -6,6 +6,7 @@
- // Author: Jaewon Kim <jaewon02.kim@samsung.com>
- // Author: Beomho Seo <beomho.seo@samsung.com>
- 
-+#include <linux/device.h>
- #include <linux/err.h>
- #include <linux/i2c.h>
- #include <linux/init.h>
-@@ -14,6 +15,7 @@
- #include <linux/mfd/max77693-common.h>
- #include <linux/mfd/max77843-private.h>
- #include <linux/platform_device.h>
-+#include <linux/pm_wakeup.h>
- 
- static const struct mfd_cell max77843_devs[] = {
- 	{
-@@ -66,29 +68,22 @@ static const struct regmap_irq_chip max77843_irq_chip = {
- /* Charger and Charger regulator use same regmap. */
- static int max77843_chg_init(struct max77693_dev *max77843)
+diff --git a/drivers/regulator/max77693-regulator.c b/drivers/regulator/max77693-regulator.c
+index a8b3a20..1ac29b1 100644
+--- a/drivers/regulator/max77693-regulator.c
++++ b/drivers/regulator/max77693-regulator.c
+@@ -85,18 +85,21 @@ static int max77693_chg_set_current_limit(struct regulator_dev *rdev,
  {
--	int ret;
-+	struct device *dev = max77843->dev;
+ 	const struct chg_reg_data *reg_data = rdev_get_drvdata(rdev);
+ 	unsigned int chg_min_uA = rdev->constraints->min_uA;
+-	int sel = 0;
++	unsigned int max_sel = reg_data->linear_mask - reg_data->min_sel;
++	unsigned int sel = 0;
  
--	max77843->i2c_chg = i2c_new_dummy_device(max77843->i2c->adapter, I2C_ADDR_CHG);
--	if (IS_ERR(max77843->i2c_chg)) {
--		dev_err(&max77843->i2c->dev,
--				"Cannot allocate I2C device for Charger\n");
--		return PTR_ERR(max77843->i2c_chg);
--	}
--	i2c_set_clientdata(max77843->i2c_chg, max77843);
-+	max77843->i2c_chg = devm_i2c_new_dummy_device(dev, max77843->i2c->adapter,
-+						      I2C_ADDR_CHG);
-+	if (IS_ERR(max77843->i2c_chg))
-+		return dev_err_probe(dev, PTR_ERR(max77843->i2c_chg),
-+				     "Cannot allocate I2C device for charger\n");
+-	while (chg_min_uA + reg_data->uA_step * sel < min_uA)
++	while (sel <= max_sel &&
++	       chg_min_uA + reg_data->uA_step * sel < min_uA)
+ 		sel++;
  
-+	i2c_set_clientdata(max77843->i2c_chg, max77843);
- 	max77843->regmap_chg = devm_regmap_init_i2c(max77843->i2c_chg,
--			&max77843_charger_regmap_config);
--	if (IS_ERR(max77843->regmap_chg)) {
--		ret = PTR_ERR(max77843->regmap_chg);
--		goto err_chg_i2c;
--	}
-+						    &max77843_charger_regmap_config);
-+	if (IS_ERR(max77843->regmap_chg))
-+		return dev_err_probe(dev, PTR_ERR(max77843->regmap_chg),
-+				     "Failed to init charger regmap\n");
+-	if (chg_min_uA + reg_data->uA_step * sel > max_uA)
++	if (sel > max_sel || chg_min_uA + reg_data->uA_step * sel > max_uA)
+ 		return -EINVAL;
  
- 	return 0;
--
--err_chg_i2c:
--	i2c_unregister_device(max77843->i2c_chg);
--
--	return ret;
+ 	/* the first four codes for charger current are all 60mA */
+ 	sel += reg_data->min_sel;
+ 
+-	return regmap_write(rdev->regmap, reg_data->linear_reg, sel);
++	return regmap_update_bits(rdev->regmap, reg_data->linear_reg,
++				  reg_data->linear_mask, sel);
  }
+ /* end of CHARGER regulator ops */
  
- static int max77843_probe(struct i2c_client *i2c)
-@@ -115,9 +110,9 @@ static int max77843_probe(struct i2c_client *i2c)
- 		return PTR_ERR(max77843->regmap);
- 	}
- 
--	ret = regmap_add_irq_chip(max77843->regmap, max77843->irq,
--			IRQF_TRIGGER_LOW | IRQF_ONESHOT | IRQF_SHARED,
--			0, &max77843_irq_chip, &max77843->irq_data_topsys);
-+	ret = devm_regmap_add_irq_chip(&i2c->dev, max77843->regmap, max77843->irq,
-+				       IRQF_TRIGGER_LOW | IRQF_ONESHOT | IRQF_SHARED,
-+				       0, &max77843_irq_chip, &max77843->irq_data_topsys);
- 	if (ret) {
- 		dev_err(&i2c->dev, "Failed to add TOPSYS IRQ chip\n");
- 		return ret;
-@@ -127,15 +122,13 @@ static int max77843_probe(struct i2c_client *i2c)
- 			MAX77843_SYS_REG_PMICID, &reg_data);
- 	if (ret < 0) {
- 		dev_err(&i2c->dev, "Failed to read PMIC ID\n");
--		goto err_pmic_id;
-+		return ret;
- 	}
- 	dev_info(&i2c->dev, "device ID: 0x%x\n", reg_data);
- 
- 	ret = max77843_chg_init(max77843);
--	if (ret) {
--		dev_err(&i2c->dev, "Failed to init Charger\n");
--		goto err_pmic_id;
--	}
-+	if (ret)
-+		return ret;
- 
- 	ret = regmap_update_bits(max77843->regmap,
- 				 MAX77843_SYS_REG_INTSRCMASK,
-@@ -143,24 +136,16 @@ static int max77843_probe(struct i2c_client *i2c)
- 				 (unsigned int)~MAX77843_INTSRC_MASK_MASK);
- 	if (ret < 0) {
- 		dev_err(&i2c->dev, "Failed to unmask interrupt source\n");
--		goto err_pmic_id;
--	}
--
--	ret = mfd_add_devices(max77843->dev, -1, max77843_devs,
--			      ARRAY_SIZE(max77843_devs), NULL, 0, NULL);
--	if (ret < 0) {
--		dev_err(&i2c->dev, "Failed to add mfd device\n");
--		goto err_pmic_id;
-+		return ret;
- 	}
- 
--	device_init_wakeup(max77843->dev, true);
--
--	return 0;
--
--err_pmic_id:
--	regmap_del_irq_chip(max77843->irq, max77843->irq_data_topsys);
-+	/* Remove the children before releasing their shared charger regmap. */
-+	ret = devm_mfd_add_devices(max77843->dev, PLATFORM_DEVID_NONE, max77843_devs,
-+				   ARRAY_SIZE(max77843_devs), NULL, 0, NULL);
-+	if (ret)
-+		return dev_err_probe(&i2c->dev, ret, "Failed to add MFD devices\n");
- 
--	return ret;
-+	return devm_device_init_wakeup(max77843->dev);
- }
- 
- static const struct of_device_id max77843_dt_match[] = {
 
 -- 
 2.98.0
