@@ -1,60 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798267078;
-	b=MJc287PDJT5BZ1JDGrjd8WZvOXc7WOUwlJmmmDWr3u+zhEfE5tBQLm1EKRQu6pw62iBp
-	 DrWvlyxXawQaTgW6TNYR6WJw4IhIAedKFnHyumjktyinwUG+S6AS5+o5LGuUHOwIfqdXq
-	 N5YQHIFWY06dsHRqRSwcGaau/Iw/cbDnVTtrta16JjXAO1nWbXTDrnvRau8/F8jJK/8SI
-	 dYEvWNqdnhvu1biYpf7tMYxFZpX1kNppnf2oQ9mlun7TtIDzPoGfHbIU+/lsimryb++P1
-	 gqLhzK9F53udb1lLZd5xqMDOFPbmOJd9Z6zaJhrT5CRH/asbnZbVp5dantL8prQPn4w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798267078;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=DmkVtT9Yp1lC2G5lP89kWLB8DWXEGFf3M3HW+zp5dqo=;
-	b=rlChkqCEUXHo72mTqRTvWNv8fIyMQiKY4h7QBnFiEUpOVkopamQsVOjtwhptgzQoUTpy
-	 tfFOaoSJ67BblSC+Dbbv84ZfBNsO8+BU1kGZRhfUTgeYbzsXWa+RS73BK8NkSbJr6xurx
-	 yzSoZHymSHc1pXXZzvM88VidAczvmwcjC6fNJFLCqKymG0Q7Y6+J3nrnjkSdxPfZEP9Tu
-	 UH9+Iw5vypfCiFSiesMXZmPMKqssey19e180wNfTt5aXtDGrrw4U4/PVcfrabu0Dn5SNK
-	 ITclZvFb9CA75GzsORi4q6gO3kVUZ5JmH0UCJIZn0fOywHRJwIs3snHzr3hBSdnDp3A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7cpIP0t;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.21
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798267103;
+	b=loU931DRIAfsHP4HOV/Q7W2x+yCO1v1c4KboLINJEugKM7iEJ2TVk0h9aSNv3smhgoV5
+	 uJPfOkiWE4EKpy4Xpt5LgusYPqzbsdc+afckL3TAnw+vpV9Aks1T2UlXjpUNnrlBUU/C/
+	 Hnv3+JNMwf22cj89EStQ3W19kTkFgVkR7Vb7v/7fiMR0Ig0i0cq7ywbxh1Z6g+y4Ny7FX
+	 5+uEKh3yt0X4mH8sJ9vSK9c4PonoduWBWhjcTjB51Yw0M+JRiJF65DZ08YAxhEZbMmtxW
+	 WHwXHelBIZl0SPGThwBusNVtk2y+Fuww3GfREkyIuyLt32S8moZbO+Bleuu5+UXpMcQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798267103;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
+	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=kjETfeDZXgYCCzuk7UMszM8eGbzMy41z5BBO3YNqM7s=;
+	b=MlfWT9fvht/c5rz7qHompoE2OpYqwFeYgaUIobE8V/7H0FFEDQGCIOOI4vudpjpvOKgI
+	 /DuiPdI50yDmfuRvUsULILX6mFjNNaittwwO7t3RikYRnnXejSe++2wKHZtSfIMFCCnct
+	 DyWI0ciCj0SnyqE3V4WbRWZtvibUJMmv4enLCD4GKh9T0iIi73j/GH+hmOfoCnE55fZy5
+	 K1DeHYK7LPATYfqe9VV+a3IgfvfYVFpDduRFM98C+s5ditcm3fIlVWaUrdAu1F8Gx0d3X
+	 G66C/E5vXxoEfC1RmZbhTGPH0Zki+dJUDVNhhN/aRr2bHKEhDo2XiYswSXDjEvujw3Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hotmail.com;
+	spf=pass smtp.mailfrom=hotmail.com;
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=bAgUBTgG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.21
+Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazolkn19010021.outbound.protection.outlook.com [52.103.43.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4870C606A31A;
-	Sat, 26 Dec 2026 06:37:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2BA8606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 06:38:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2BA8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7cpIP0t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 031BE1F000D9;
-	Sat, 26 Dec 2026 06:37:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798267077;
-	bh=DmkVtT9Yp1lC2G5lP89kWLB8DWXEGFf3M3HW+zp5dqo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=H7cpIP0tU9YavXD84OBUx/iW8pRNX/1UPYcjY2ai+yQTNBJ9Twiu+G0CwIkz4YNap
-	 g9KH8ud7EdivD2t+CoYmbCc2S/DlZhAmesgtTElLscMAv4rYNO91VYSfP3cLQ4W5sk
-	 BFJDb3rC6tm2rYsBgxLKjzwuuKyc5he1hn57XiJCgQ0njxFCiI4xOMe6c6UYao5ctS
-	 5dEpYxQ86srXI7AoRwUyDmKWC+gfaEeQHnSTiuVypBQfRaEPt4fgnzlVHTea0R+ojL
-	 bICKi0H2s/NJb8hf3c89jOcrxr94Ch6cOdmsTDXCdDV8lgY/XyPv0CZh9VRkydPtwM
-	 kLQNPbdu9Okzg==
-Subject: Re: [PATCH v4] can: j1939: cancel ECU timers in j1939_ecu_unmap_all()
-From: netdev-bot+sashiko@kernel.org
-To: tristmd@gmail.com
-Cc: robin@protonic.nl, o.rempel@pengutronix.de, kernel@pengutronix.de,
- socketcan@hartkopp.net, mkl@pengutronix.de, bigeasy@linutronix.de,
- clrkwllms@kernel.org, rostedt@goodmis.org, linux-can@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, tristan@talencesecurity.com, kuba@kernel.org
-Date: Sat, 26 Dec 2026 06:37:56 +0000
-Message-ID: <179826707651.3130.12332808060483878828@kernel.org>
-In-Reply-To: <20261224173604.2361657-1-tristmd@gmail.com>
-References: <20261224173604.2361657-1-tristmd@gmail.com>
-X-sashiko-severity: Critical
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=bAgUBTgG
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=voJ5axENYGgbmY/phvof7C4UuzxblZ9bX7IEglaFcq04jc7hsQAVbLONWpFDrQkrDJO380icaDQDoep0m2An+R1lCORIVYH8vWwWDciG/tu0FKQv4ku7ji4dFEXSYpMCi6d1JaOtNFOnYZn85JtnfadI2r4Lc63gGXAgQxPUT4Z/i/CdnGemojy9+Vawvi1usonZ4EkkOZE3Ry3jDgTTV/29YZWrWoGCBkPckA0kP0kr7T9A/cxOMbKhfmo6crTD1hxY0cU8Oizru846j6k57rXZ3rI20JdlWcWRmyGuJHSvSrwXjhbQJn19+/5JnH7pMwlqTkP7LqICL98k/wAbZA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=kjETfeDZXgYCCzuk7UMszM8eGbzMy41z5BBO3YNqM7s=;
+ b=iUbqFKCzXvkr5kLroh4lEjpzMSw5pa6QjSEKHqX5iMS+xkEZMIZF8Ckawh9zS+axwoj9sSgsr5tZkmcbxWmR4qlXrOYMaPs0eRRDy0bkEp5+Vyx5VcjK8Alf0ZH+y2RhnXjkfEveWUBMzICClpMGMtpG0F9DgOVF0vSzFydSyVUuNb6Jrj3rMXK9DpEjLy6iU5n/rHICgT1+fECgf9d3N5SzhUNDbJv7ekH6UrwN/rxKWzexgKZEvR7n9kH+GBLkpMaL84dLyunHJdUQJ0rBpO/Ht77jhq8NTnEHo1D5TCW+koseVVMCFclG09BmAQeQoDF/dk0rYLwXxEzKGhYNkA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=kjETfeDZXgYCCzuk7UMszM8eGbzMy41z5BBO3YNqM7s=;
+ b=bAgUBTgG3ZnpQRQxjaGw3xZ2m6P5PK+JYsem31uekyw10diQkKaQx8E2d7qUQCj/8bft9jRM5ACvl3aiuP7/96IqdIycZM722zHJoUaEuUOpTKlaudFxXrYLL/onHGg4hLhxzNSI2IV5Ck2R9fAcIffEA8PIIhmUfs9mwvCiSMRrM8BkJRH2I2AZ6WVaoPB6OwpphZgiv1dZozGFImNOqvdAp1/t4+MPhBdujYZDtQ+Gd8FDAGOlfIFRcqQF9gTsGVcuYBvQNVLJXaFRLA84cxWOGp3/07CZqwgVWmYXt+CqbKhLAoRSpC3HUdNTL7hwg8mJOfMMj4UnuIy84K4zXw==
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
+ by OS7PR01MB11613.jpnprd01.prod.outlook.com (2603:1096:604:240::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Sat, 26 Dec
+ 2026 06:38:19 +0000
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0755.013; Sat, 26 Dec 2026
+ 06:38:18 +0000
+From: "Jiaming Fan" <fan.jiaming@hotmail.com>
+Subject: =?us-ascii?Q?Re:_[PATCH]_fs/9p:_Also_drop_APPEND_for_O=5FRDWR_o?=
+	=?us-ascii?Q?pens_when_writeback_cache_is_used?=
+Message-ID:
+ <OS3PR01MB102515F828342838B4FC08B43E724A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+To: "Dominique Martinet" <asmadeus@codewreck.org>
+Cc: "Jiaming Fan" <fan.jiaming@hotmail.com>, 
+	"Eric Van Hensbergen" <ericvh@kernel.org>, 
+	"Latchesar Ionkov" <lucho@ionkov.net>, 
+	"Christian Schoenebeck" <linux_oss@crudebyte.com>, 
+	"Tingmao Wang" <m@maowtm.org>, <v9fs@lists.linux.dev>, 
+	<linux-kernel@vger.kernel.org>
+In-Reply-To: <ay6SigX6XootTlks@codewreck.org>
+References: <OS3PR01MB1025110F9268C45CC05DCF0DAE725A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+	<OS3PR01MB102513C24A5377E3D71036DC0E725A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+	<ay6SigX6XootTlks@codewreck.org>
+Date: Sat, 26 Dec 2026 06:38:13 +0000
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: TPYP295CA0005.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:7d0:9::15) To OS3PR01MB10251.jpnprd01.prod.outlook.com
+ (2603:1096:604:1e1::9)
+X-Microsoft-Original-Message-ID:
+ <f95d9514-3262-45a1-b1b2-c6d191cb6920@milk.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,332 +102,161 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
-
-Critical: 1 (1) · High: 2 (1) · Medium: 1 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Critical] j1939_ecu_unmap_all() in net/can/j1939/bus.c pins the ECUs
-  on priv->ecus under priv->lock (lines 120-125), drops the lock, walks…
-- [High] j1939_ecu_unmap_all() in net/can/j1939/bus.c sets ecu->addr =
-  J1939_IDLE_ADDR for every ECU on priv->ecus (line 122) before the…
-- [High] j1939_ecu_unmap_all() in net/can/j1939/bus.c cancels each
-  address-claim timer once (lines 139-140) but nothing stops the timer…
-- [Medium] The commit message and the new comment in
-  j1939_ecu_unmap_all() (net/can/j1939/bus.c lines 135-137) misdescribe…
-
-Pre-existing issues:
-- [Critical] This problem wasn't introduced by this patch, but
-  j1939_ac_recv() (net/can/j1939/address-claim.c lines 260 and 268) and…
-- [High] This problem wasn't introduced by this patch, but the priv->lock
-  versus softirq_expiry_lock ABBA deadlock that the new comment in…
-
---
-
-can: j1939: cancel ECU timers in j1939_ecu_unmap_all()
-
-This commit makes j1939_ecu_unmap_all() cancel the address-claim timers of
-all ECUs on priv->ecus, so that a pending timer no longer pins the ECU, priv
-and ndev after teardown. It pins each ECU and resets its address under
-priv->lock, cancels the timers without the lock, then drops the pins and
-unmaps the remaining priv->ents[] entries.
-
-> j1939_ecu_unmap_all() iterates priv->ents[] to unmap ECUs during
-> NETDEV_UNREGISTER, but does not cancel the address-claim timers.
-
-[ ... ]
-
-> The pending timer holds a kref on the ECU, keeping the ECU, priv, and
-> ndev structures pinned until the timer eventually fires.  While the
-> rx_kref guard in j1939_ecu_map_locked() prevents re-mapping after
-> teardown, the stale timer still delays resource release.
-
-[Severity: Medium]
-Is this description complete? j1939_netdev_notify() in net/can/j1939/main.c
-also calls j1939_ecu_unmap_all() directly for NETDEV_DOWN:
-
-	case NETDEV_DOWN:
-		j1939_cancel_active_session(priv, NULL);
-		j1939_sk_netdev_event_netdown(priv);
-		j1939_ecu_unmap_all(priv);
-		break;
-
-j1939_sk_netdev_event_netdown() leaves the sockets bound, so they still hold
-their rx_kref references on this path. The rx_kref guard in
-j1939_ecu_map_locked() therefore doesn't prevent re-mapping there.
-
-The new comment in j1939_ecu_unmap_all() in net/can/j1939/bus.c relies on the
-same assumption to justify the lockless list walk:
-
-	 * The list is stable during this traversal: rx_kref is zero,
-	 * so no new ECUs can be mapped, and the extra kref above
-	 * prevents any ECU from being freed and unlinked.
-
-Even when rx_kref is zero, the guard only covers writes to priv->ents[]. It
-does not cover j1939_ecu_create_locked(), which adds to the priv->ecus list
-being walked.
-
-Could the commit message and the comment be updated to cover the NETDEV_DOWN
-caller, including that every link down now cancels in-progress claims and
-resets all ECU addresses?
-
-> diff --git a/net/can/j1939/bus.c b/net/can/j1939/bus.c
-> index b045d5c177e37..b21c504abb50b 100644
-> --- a/net/can/j1939/bus.c
-> +++ b/net/can/j1939/bus.c
-> @@ -109,9 +109,40 @@ void j1939_ecu_unmap(struct j1939_ecu *ecu)
->  
->  void j1939_ecu_unmap_all(struct j1939_priv *priv)
->  {
-> +	struct j1939_ecu *ecu, *tmp;
->  	int i;
->  
-> +	/*
-> +	 * Pin each ECU and reset its address under the lock.  The extra
-> +	 * kref prevents j1939_ecu_timer_cancel() -> j1939_ecu_put() from
-> +	 * freeing or unlinking the ECU while we iterate locklessly below.
-> +	 */
->  	write_lock_bh(&priv->lock);
-> +	list_for_each_entry(ecu, &priv->ecus, list) {
-> +		ecu->addr = J1939_IDLE_ADDR;
-
-[Severity: High]
-Does resetting ecu->addr here turn the unmap loop at the end of
-j1939_ecu_unmap_all() into a no-op for every mapped ECU?
-
-j1939_ecu_unmap_locked() uses ecu->addr to find the priv->ents[] slot, and
-returns early if the address isn't unicast:
-
-net/can/j1939/bus.c:j1939_ecu_unmap_locked() {
-	...
-	if (!j1939_address_is_unicast(ecu->addr))
-		return;
-	...
-	ent = &priv->ents[ecu->addr];
-	ent->ecu = NULL;
-	ent->nusers -= ecu->nusers;
-	j1939_ecu_put(ecu);
-}
-
-J1939_IDLE_ADDR is 0xfe, which is above J1939_MAX_UNICAST_ADDR (0xfd), so the
-early return is always taken. The reference taken by j1939_ecu_map_locked()
-is then never dropped, and __j1939_ecu_release() never runs its netdev_put()
-and j1939_priv_put().
-
-If an ECU has completed an address claim before the last socket closes, would
-this leak the ECU, j1939_priv and net_device references, and leave a later
-unregistration of the CAN device waiting forever in netdev_wait_allrefs_any()?
-
-On NETDEV_DOWN with sockets still bound, the stale ents[] entry also survives
-the link coming back up. A different ECU claiming that address would then
-either be rejected against the stale entry or hit "Trying to map already
-mapped ECU" in j1939_ecu_map_locked().
-
-j1939_ac_process() in net/can/j1939/address-claim.c unmaps first and changes
-the address afterwards:
-
-	if (ecu->addr != skcb->addr.sa)
-		j1939_ecu_unmap_locked(ecu);
-	ecu->addr = skcb->addr.sa;
-
-Could the same order be used here?
-
-> +		j1939_ecu_get(ecu);
-
-[Severity: Critical]
-This is a pre-existing issue, but can this j1939_ecu_get() find an ECU whose
-refcount is already zero?
-
-j1939_ac_recv() and j1939_ac_fixup() in net/can/j1939/address-claim.c call
-j1939_ecu_put() without holding priv->lock. If that is the final put,
-__j1939_ecu_release() modifies priv->ecus and frees the ECU with no lock held:
-
-	list_del(&ecu->list);
-	netdev_put(priv->ndev, &ecu->priv_dev_tracker);
-	kfree(ecu);
-
-For a remote ECU whose only reference is its mapping:
-
-CPU0
-j1939_ac_recv()
-  j1939_ecu_get_by_addr()            takes a reference, drops priv->lock
-
-CPU1
-j1939_ac_process()                   claim for the same address, lower name
-  j1939_ecu_unmap_locked(prev)       drops the mapping reference
-  j1939_ecu_put(prev)
-
-CPU0
-  j1939_ecu_put()                    final put, unlocked list_del() and kfree()
-
-This already races with users that hold priv->lock, such as
-j1939_ecu_find_by_name_locked() and the list_add_tail() in
-j1939_ecu_create_locked(). The new pin loop adds another one, which then goes
-on to walk the list without the lock.
-
-Should the final put be serialized with priv->lock, or should list users take
-references with kref_get_unless_zero() together with locked unlinking?
-
-> +	}
-> +	write_unlock_bh(&priv->lock);
-> +
-> +	/*
-> +	 * Cancel address-claim timers without holding priv->lock.
-> +	 * hrtimer_cancel() may wait for a running callback, and on
-> +	 * PREEMPT_RT that blocks on softirq_expiry_lock.  If another
-> +	 * soft hrtimer callback (e.g. j1939_tp_txtimer) tries to
-> +	 * acquire priv->lock from under the same softirq_expiry_lock,
-> +	 * holding priv->lock here would cause an ABBA deadlock.
-
-[Severity: High]
-This isn't a bug introduced by this patch, but doesn't the deadlock described
-in this comment also exist in j1939_ac_process() in
-net/can/j1939/address-claim.c?
-
-That function cancels the timer while holding priv->lock for write:
-
-	write_lock_bh(&priv->lock);
-	...
-	/* cancel pending (previous) address claim */
-	j1939_ecu_timer_cancel(ecu);
-
-On PREEMPT_RT, with ac_timer and a session txtimer on the same CPU base:
-
-CPU0
-hrtimer_run_softirq()                holds softirq_expiry_lock
-  j1939_ecu_timer_handler()          running
-
-CPU1
-j1939_ac_process()                   holds priv->lock
-  j1939_ecu_timer_cancel()
-    hrtimer_cancel()
-      hrtimer_cancel_wait_running()  blocks on softirq_expiry_lock
-
-CPU0
-  j1939_ecu_timer_handler()          write_trylock() fails, returns
-  j1939_tp_txtimer()
-    j1939_send_one()
-      j1939_ac_fixup()
-        j1939_name_to_addr()         blocks on priv->lock
-
-hrtimer_sync_wait_running() only drops the expiry lock between callbacks if
-timer_waiters is already non-zero, so CPU0 can keep holding it if CPU1
-registers as a waiter just after that check.
-
-The write_trylock() in j1939_ecu_timer_handler() only protects against that
-timer's own callback, not against other soft hrtimers on the same base. Could
-j1939_ac_process() be changed to avoid the synchronous cancel under
-priv->lock as well?
-
-> +	 *
-> +	 * The list is stable during this traversal: rx_kref is zero,
-> +	 * so no new ECUs can be mapped, and the extra kref above
-> +	 * prevents any ECU from being freed and unlinked.
-> +	 */
-> +	list_for_each_entry(ecu, &priv->ecus, list)
-> +		j1939_ecu_timer_cancel(ecu);
-
-[Severity: High]
-What prevents an address-claim timer from being re-armed after this loop has
-passed it?
-
-__j1939_rx_release() in net/can/j1939/main.c starts the ECU teardown right
-after removing the receiver:
-
-	j1939_can_rx_unregister(priv);
-	j1939_ecu_unmap_all(priv);
-
-can_rx_unregister() only does hlist_del_rcu() and call_rcu(), so a
-j1939_can_recv() already running on another CPU isn't waited for. On
-NETDEV_DOWN the receiver stays registered.
-
-That callback can still reach:
-
-j1939_ac_process()
-  j1939_ecu_timer_start()
-    j1939_ecu_get()
-    hrtimer_start()                  another 250 ms
-
-Neither j1939_ecu_create_locked() nor j1939_ecu_timer_start() checks for
-teardown, so the new timer can again pin the ECU, priv and ndev until it
-fires. On NETDEV_DOWN it can also map the ECU again after the unmap.
-
-The address reset above seems to make this easier to hit. A repeated claim
-for the same name and address no longer takes this early exit in
-j1939_ac_process(), and restarts the timer instead:
-
-	if (ecu && ecu->addr == skcb->addr.sa) {
-		...
-		goto out_ecu_put;
-	}
-
-The delay is bounded, but it is the same stale timer the commit message sets
-out to remove. Would a teardown state checked under priv->lock before
-creating ECUs or starting timers close this for both callers? An RCU grace
-period after receiver removal would only cover __j1939_rx_release().
-
-> +
-> +	write_lock_bh(&priv->lock);
-> +	list_for_each_entry_safe(ecu, tmp, &priv->ecus, list)
-> +		j1939_ecu_put(ecu);
-
-[Severity: Critical]
-Can this loop drop a reference on an ECU that the first loop never pinned?
-
-priv->lock is released between the pin loop and this one, and
-j1939_ecu_create_locked() adds to priv->ecus without checking rx_kref or any
-teardown state. New ECUs can appear in that window from:
-
-  - j1939_ac_process(), via a j1939_can_recv() still in flight in the
-    __j1939_rx_release() path, or via the still registered receiver on
-    NETDEV_DOWN
-
-  - j1939_sk_bind() -> j1939_local_ecu_get(), when an already bound socket is
-    bound again with a new name
-
-If j1939_ac_process() adds an ECU after the cancel loop has finished:
-
-CPU0
-j1939_ecu_unmap_all()
-  pin loop, then write_unlock_bh()
-  cancel loop finishes
-
-CPU1
-j1939_ac_process()
-  j1939_ecu_create_locked()          kref 1
-  j1939_ecu_timer_start()            kref 2
-  j1939_ecu_put()                    kref 1, owned by the timer
-
-CPU0
-  j1939_ecu_put()                    kref 0, kfree()
-
-__j1939_ecu_release() doesn't cancel ac_timer, so would the hrtimer softirq
-then use the freed ECU when the timer expires?
-
-If the ECU is added while the cancel loop is still walking the list,
-j1939_ecu_timer_cancel() can drop the last reference instead. In that case
-list_del() and kfree() run without priv->lock, and the non-safe
-list_for_each_entry() reads ecu->list.next from freed memory.
-
-In the re-bind case the single reference belongs to the socket, so this put
-would free an ECU that the socket still expects to release later through
-j1939_local_ecu_put().
-
-Before this patch priv->lock was held across the whole function, so this
-window is new. Could the function track which ECUs it pinned and only drop
-references on those?
-
-> +
->  	for (i = 0; i < ARRAY_SIZE(priv->ents); i++)
->  		if (priv->ents[i].ecu)
->  			j1939_ecu_unmap_locked(priv->ents[i].ecu);
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224173604.2361657-1-tristmd%40gmail.com
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|OS7PR01MB11613:EE_
+X-MS-Office365-Filtering-Correlation-Id: 542788f8-910c-4f0a-de75-08df631ad3ca
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|24021099003|55001999006|8060799015|25010399006|19110799012|12121999013|8022599003|25031999004|15080799012|23021999003|24121999003|22091999003|6090799003|5072599009|261223233016899003|3071699003|3412199025|440099028|1710799026;
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?WVZBamZ2NVU2SFAzNWV3RFpINHQxQllkSm0xeUV4Y3F3amlZdUZ6Y0JNVEVG?=
+ =?utf-8?B?L3A1Q3VLL2dlUXJyTk9FWFFOM1N1bDZZQzY5RzJ6bzkydWZnRGRQb3ZqWHN5?=
+ =?utf-8?B?dEgyL2grYlR0MTROK3EzSTB3endXSXdVQ2hPcGo4Y3E4Ynd1anhXZGhqMzE1?=
+ =?utf-8?B?eVUxVG5zRFFUL3VhYjhIVU9MYjVKTWx5aUlrZW9TMVpTUXRKTzk3WHNmZ3NX?=
+ =?utf-8?B?SFAwWTdwRm1yZytIN2p0OG1sYXJxWG9nbHF5MXNQUUNRVnpZWklSZE9wSmZH?=
+ =?utf-8?B?ci9JRklwRkdDU3dqcENoeXBGS3VsdUZsOHdNMjRkQXprMlV3R3JtektqdkV1?=
+ =?utf-8?B?YkRoY3BLYlBQL3JBZVZJamw0TzRUeDRaVHJIb25Yd1QxZkdqeGsyUE03U1F4?=
+ =?utf-8?B?M1h4Z0ZCeUlxT001RHpzVUVReUlNaVlMeHZKYTltU0lGKzVSM1Bza2lzcTZM?=
+ =?utf-8?B?SFNGSWVZQm9TZkN2cTFoMW9nOUNDdkZLL2RqTFZmRGRsb0EwN2syKzlqUjRK?=
+ =?utf-8?B?QTJsK0NneUNyN0M3ZXZuVytPYU1ieit1WXcxQ2ZSZE1EMituTUc1dnQ4WmMx?=
+ =?utf-8?B?UlVoMHE0OWNrTDVXYXJka1ZIMmZYa0xjNFhXSXZmK1MyMm5HSmtvYmlrVEZT?=
+ =?utf-8?B?aVlwbi9mWjAxMHRRaEhiQVU2WDlqN3NTcXpXVTJtbHB4UlhraW40R1E1Yytl?=
+ =?utf-8?B?SFdkd1FPYjBlbXJUUkJzOU9qSmd1N05rNHFJVmQ4M0QyUzQzN0dJQlF1dHc3?=
+ =?utf-8?B?SXlGbDFBdEhkejNBQ1Y4UHNjQUpJTVdWRUY2T25wcUYrN3BYK1NUZ090QjlM?=
+ =?utf-8?B?M1FyNzJ6SFhrQllvbmhCWmdLSVNOaUROOTBzYm5mcjRpU1NnS2xnczZyTWhF?=
+ =?utf-8?B?SThDKytXWkVNczNxUE5LdnNKdGdZd1l0TW44ZVl1cWFGK0Jvb2RmeU5XUzFY?=
+ =?utf-8?B?SGpHTm5CTzltdW9XemxWYnlUUUltNHNoeXFyd2pyZDZCTk5YMmFHL2puSGI4?=
+ =?utf-8?B?dEJqT3pIOUtHRkZrZzNvUjhRQ3VTZmhXdGZ0ektXOWR3V2ZMSGFrbEM5SEVR?=
+ =?utf-8?B?WkFtSE5odlNVcVNZQ0gwalBhblRqc005YUFSZm1hQTl3TmxKSnN6NDRadWJ2?=
+ =?utf-8?B?ZmZjV2VGbTdFK1JxdUg4YkgzMnBIeUszUkVGZk5JRUlaeXE4N1FxNG50V2lJ?=
+ =?utf-8?B?KzVrN2lyMEZCYjBiOGd5SlpFVEU2RUZPZ04yT1JaSnlFNFVoV1FxQW9VT3JQ?=
+ =?utf-8?B?RkZLUlJGdGNyV252L1F2aWVMTEhOak13QjM0TVFIYzJUOUM2ZnhCVVJQQktr?=
+ =?utf-8?B?dlN5Q1NIQ0VtWXJDQUpydGQ1QlRaQXhXWWs1QW1lYzdUKzdrdnVvd3NyYjJx?=
+ =?utf-8?B?SEY3aGV3aW1TbDk4dDVpRXBkdVNSWTBPSzdYTkNiMVN4UFMzVFJPaWp0d3RZ?=
+ =?utf-8?B?OEtnMWxjOEEva3pKK0ZxRzN5S2xtN202YlIwZjV0b2JtdnpvaExJNHlZazJD?=
+ =?utf-8?B?WldEWjUxT1BQRmwvUUs5Vnkrc0Qrc08zbWp1ak1GTWR1amhpa2FWdjJ1ZTBy?=
+ =?utf-8?B?bFFrQT09?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?dmNOZGllN3dwWitVMEFVbkVDYlhNeWdKd1NQUDNyL0Y1cERuRWFBRDJYTEVm?=
+ =?utf-8?B?SWhFcG1hZHpZMWFBRGlhMjFtcDJIak9XdkpBWkJrREJNZ1hsSnZvRklvbFNX?=
+ =?utf-8?B?ZFBoN2NHNXZCWHFLZnJxb256akxVVkY2SWpBMFR2TDdCQXl6eXdxS3A0bnRG?=
+ =?utf-8?B?M2pQT2JxelI3L2N1ZmxTVUlIU2l1N0RqazJkd21SZk9NSG5xbVA5OHdoL0Mz?=
+ =?utf-8?B?SFk3SXZqWjJvTGpuWmROU1lTUWM2dnByRDdocjZ3R1VnaE5TL1c4dnROSGc3?=
+ =?utf-8?B?NkswYUgxMHAvZVlaZzlRMEhtVS9HM2wyZlBrakpORUtFTmU0ZnF1SVhOMmhy?=
+ =?utf-8?B?VTE5alR2OXNxMEk0RUJISmlMZ1QrMjM5TzZDRXJrWUlPWmROV0MrL0xzWEVE?=
+ =?utf-8?B?M0JDcHdVV0ZPQURwNGlQdGRhbmlQalM4N2VwQzVYQWNnZlJMOVRPb1Y4UUJx?=
+ =?utf-8?B?dEMrREEwY0tHcXlNaklESTI2NERoWUFkZmlCSkJPbDFudTgrUEQ2d2hMaDNx?=
+ =?utf-8?B?R1hLQ0ZTMm1SZ3p0dFF6ODh4QmdLK2VjcjBJRWg4ekZKdGR5ZzNEYUZXRk9w?=
+ =?utf-8?B?cUs1enlhTDl0NS9VTFpCdWdzN0YybENsRFNHaHNWZ0RNTVZhRjNXbHVnUHdq?=
+ =?utf-8?B?TEh3T1VYaG5XVjFPZ2xKbGxPbzhMWUxjOWZiZjVUZDdmcEdZQTVmNlFvKy9a?=
+ =?utf-8?B?dHNjalhvZjVjT0p4YzhzdWFIcEJsSnNMenYrelBwNEM2ejQzU05keGp0S09X?=
+ =?utf-8?B?QUtnSnVSd2E4a3VEOW5PL2FvUVpmK2dPRjlWMGZoTHAxeFA5Qzd6RTdJMkF5?=
+ =?utf-8?B?NXB2cjRnb0MyNHB4bmRvdVlhS28wMXFqZkIyVERaSXh2bEFGQ3oySDB6cGhN?=
+ =?utf-8?B?bDVydXgzNFh4eEpNKzBvSmIybGpORXlaeE1vM3BLbjEyS09qTDM1clR5MzNW?=
+ =?utf-8?B?M3FzV0tGZVZXUFRtNUlvSmhpeVdsNDI2VXNjK0Fxa2hVR2F0dVBObTE2aFoz?=
+ =?utf-8?B?amZkdVhQb1JMV3cvZkxPTXZQek9obUtJdDdYOVR3OUtPVzBHU1lyU3RQeFhI?=
+ =?utf-8?B?TTB6dFJzNUtCMGgwbDI4SGtWNFNxY1FNWnNhOVZXQXQ3OXRFakVGTm0yVm9C?=
+ =?utf-8?B?aHVGd0NyMDNjakZzOE9GRG16QXJobHBtYkNZcTQ3dHRQblFyUXFTNFlwRERB?=
+ =?utf-8?B?RkMwRnp5LzMwakxvTUc4Uk9Sam9pN21CWEFEQ1NUQkRZR2NLQnRzYlFZamxH?=
+ =?utf-8?B?ZGJNZVdVNFRlR1A2Q1RoNlVUdStEdCtudExnVHFiWDRBMkR5bVhkcHAxQjBU?=
+ =?utf-8?B?WmpOZXFvUDA5eWxmZ3gvS1RTQkZVK2VkQWVzVTVNM3RZanhOVE1Ja1NOSnVG?=
+ =?utf-8?B?Wmh0aG5BczQ0ZDY3UnY3MkVqdEVrTVREempDVFoxVUY4SSs3OExUdE84YUt0?=
+ =?utf-8?B?a2lyTDBsVXMva3ZWc3Y4dkZmcEVPNTFlS3FyNTFOYytFcGJhdUcrZ1BiK0pO?=
+ =?utf-8?B?ZTVDYlNVNDY1dHNtZkxDSWtIVU1MUWtqT21zTG9yNVRpc2NDNmRRNE96TFJS?=
+ =?utf-8?B?bWJvU1BGUmpYRFhxM2gvMUcrUjBiVlBveW9qUlFvSGNkTmxPV2kvaTF5Wm00?=
+ =?utf-8?B?SlBQQS9NMmpZVGwxTE9WRVB4ZVB0dkUvbmpQVU9rdzNqcTRDMGJtM1pyQzdu?=
+ =?utf-8?B?akxvZEJ3MERRaWxQMXRYQ1BPK2xibXVxTG9JMlljWjVDUTNqSlJrdWdYQ0l3?=
+ =?utf-8?B?cmc5dVRRTTZJOElFSFJ5aW9LY3RlbmtIQXd1Uy9EaTRCaGVwRUJEU1ByWEtZ?=
+ =?utf-8?B?R3M0RXpUUFIxVEJOVkNyNEU1bWxiNDIrcU5aaEV2SldnRzNVdHUyWEFnVzF5?=
+ =?utf-8?B?T0NibUwrenZwNW1zdlZvWkV0YVJSaXdQUTU4WVB1ZUVtZDVYa3lKZGNTL3Fn?=
+ =?utf-8?Q?hAEH7aIg9FAyvQILLiyJbr5WobtOkG7S?=
+X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: 542788f8-910c-4f0a-de75-08df631ad3ca
+X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 26 Dec 2026 06:38:18.8583
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS7PR01MB11613
+
+The key of the issue is that the cache belongs to the file, and it doesn't =
+know which fid the data came from.
+
+Here is an example with two program, A & B
+prog action cache file
+A open(O_RDWR|O_APPEND) - -
+A write("1234") 1234 -
+A fsync 1234 1234
+A write("5678") 12345678 1234
+B open(O_RDWR|O_APPEND|O_DIRECT) 12345678 1234 <- B's fid is now first
+A close 12345678 123412345678 <- bug!
+
+b6f0f0dc85ef ("netfs: Serialise unbuffered O_APPEND writes") makes "check t=
+he length" and "write" a single operation,
+so writers on the same client no longer overwrite each other. It's in mainl=
+ine but not in 9p-next yet, so this patch needs it first
+
+Unlike virtiofsd, which allows for a per-write decision on whether to appen=
+d, 9p write requests have no way to say "append this time", only open does.
+So removing APPEND entirely in writeback modes is the simplest approach, an=
+d also the least error-prone.
+
+Unfortunately, I don=E2=80=99t have any other email addresses I regularly u=
+se, but no need to forward your replies to me, I'll read them on lore.
+
+Thanks for reviewing my patch even on holiday, Merry Christmas :)
+
+> Jiaming Fan wrote on Fri, Dec 25, 2026 at 09:07:03AM +0000:
+> > > Commit a63dd8fd1379 ("fs/9p: Don't open remote file with APPEND mode =
+when
+> > > writeback cache is used") only handles O_WRONLY. If a file is opened =
+with
+> > > O_RDWR | O_APPEND, for example by fopen("a+"), APPEND is still passed=
+ to
+> > > the server.
+> > >
+> > > This corrupts files with QEMU as the server. QEMU opens the file with
+> > > O_APPEND, and pwrite() on such a file ignores the offset on Linux, so
+> > > writeback of a cached page goes to the end of the file instead of whe=
+re
+> > > the page belongs. With cache=3Dmmap, on a new file:
+> > >
+> > >   write "one\n", fsync, write "two\n", fsync
+> > >
+> > >   expected: one\ntwo\n
+> > >   got:      one\none\ntwo\n
+> > >
+> > > Drop APPEND for O_RDWR too. If the server refuses that open,
+> > > v9fs_file_open() retries with the original flags, same as for O_WRONL=
+Y.
+> > >
+> > > Fixes: 4eb3117888a9 ("fs/9p: Rework cache modes and add new options t=
+o Documentation")
+> >
+> > Thanks sashiko bot, this fixes are wrong
+> >
+> > So, Dominique, what do you think?
+> >
+> > Is this worth fixing, and does dropping APPEND for O_RDWR too look ok t=
+o you?
+> >
+> > If this approach is ok, I will post polished v2
+>
+> I don't really care about the fixes tag (didn't check but both commits
+> got in around the same time so it'll get picked up with same versions),
+> but the [high] priority comment is correct (I think, from <2 mins
+> looking at it), and the current fix for O_WRONLY was bad wrt direct/sync
+> IO, so please send two commits for v2:
+> - one to only disable O_APPEND if P9L_DIRECT/NOWRITECACHE isn't set (see
+> v9fs_fid_add_modes()) and
+> - one for O_RDWR (which is indeed something that needs to be fixed, so
+> thank you for the patch!)
+>
+> Thanks,
+> --
+> Dominique Martinet | Asmadeus
+>
