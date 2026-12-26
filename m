@@ -1,88 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798312021;
-	b=jRK2w71tE5dRNpl8d7Koih83JwjzUl2Iog689Ga19LgciNMeULwFeyyOifaJ4HMQn2L3
-	 t3C+S4mudlkfU2ed8jS2fFttKZaNc1OV1geJ06dSrlQsZdS5fHszL0CnyoxNJgL79G45U
-	 gucsDnvK8hLbDuT+ogMHPKrtgagawuS5r3mPHA0fEAgtE3IiciYcOi4+uHsServlI3Fo0
-	 PVXf+7t648e1sU7omjQTPGwvkW+um9otLVaRitxaKciKOd7UtZ0zpuPoOcDjsD+Hw+Y6f
-	 XkdqszY0TkblNzHjrqerxdeXPDrjXDp/fkORAOivyvsiz649roPxdHKztwucgZa/pPg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798312021;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798312365;
+	b=bB6gPtO+pK0NgXql4VyxC7f6bbMQbQbg5d1rqKKHy7vlawo2dewd8qai67Dr76qRYSrr
+	 8FC9yHf0G697K9c/MBOfK82TzSRkr1ZJmXMwc9YRxyryu2xeLgIlvag27A3szy0xaP7oS
+	 f20YoXC6oOsMPn3jYIjYxXEVu2KYP+nYHASL4bxdNr3HP0a7cwb9M8s6NZC74FhZUBicJ
+	 cfcgZaf/uxTfXT28DKHaZM7eNjQDvYkqXr/H36tDX1CYWdktQPYNF5KnsVv4u3i3GEM/q
+	 +Gyu4LU2NHxMRnu471LUHttOBr8DEgrdXXR0vc8hnv4v3pBxOYEU/PNNHnNKb1gmYFw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798312365;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=bcQ3OAMFZfnN31xLy4oBK7iWHZzaeiNNXImK+XxywRQ=;
-	b=t0bRI8vUCJ4sgN2iGGicDtWtGgGuyo+gP4umb1nz20wuDyrbpH8dTvqw7RxE39RxILCJ
-	 /4/rArrhrZ/DVYKFE513jzXVGD3b3AlPuvKl2vOiD7ElyX8h0snH3ckbK4oylRAnPAL8K
-	 Rm3CmSAfm27xJ5Ad7lPpIOySbmA9UMt4gyzpiqSAllX4qSwyPuFTAOBYzvClQd/tFf1lu
-	 8V42MGudN0qkaBe3xSE3WANq21gOtHgaaJlH/DlrMz8VAat20YgsGxFdmf3nSHHe/ZZLe
-	 0ZUCd0XbpMYvkGhL9mwF+s79ES5xs0IEB3H5vdJ+NYyqcEVW/3JqBjqgck9hAiuM0DA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iUoxFJh9;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=il8BewDbPGr6mpB2RG04iwW++4N4L691Anh+hLgWVzY=;
+	b=0tTKTeE2gA1pOXhB4CNZquL/eK2sZTvnhKD6sulqwGrnInd1IdWlHo1AxtFmy/SBs7u9
+	 HWefZkdPAdIFvkijBqpFH0B89pLh6k7v5QWV8bPGv/bHNCeY4+bkNpbFNSLTZzDdl4Wir
+	 SDYHYqu0wwWOl4zblv22D+08cg18zlWYQjqM+NV0QZoLstucVgKz+SjTk7aoEuIXPZuCp
+	 U3fKmghAdFYW1honNaHEQVTL07KiALo+FQm7s/NFEQ9JLm2iMTeg0g0HHpG7w34QsTRW1
+	 bWJe5ATH8gszuYWx+pn3gG23hVuWAf2o/0WiMH/AKrLqRKoKJ+dh3jI+IDkaAaJQ9LA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mojatatu.com;
+	spf=none smtp.mailfrom=mojatatu.com;
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=w3DFj6bR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
+Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com [74.125.224.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56C19606A31F
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 19:07:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56C19606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C459606A31F
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 19:12:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C459606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iUoxFJh9
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38d03109f4cso3278342eec.0
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 11:07:00 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=w3DFj6bR
+Received: by mail-yx1-f52.google.com with SMTP id 956f58d0204a3-682570df1feso135071d50.1
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 11:12:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798312364; cv=none;
+        d=google.com; s=arc-20260327;
+        b=HR4KELe++V1/WOqA/MkU70sj8T4axJyHUMbyleJH1f0d14PKh612wwU/cSkwmR2uKo
+         LjDkqpoqRvtqjggdlbXmb9c8+Sxkkd4Et607lq40sgnHcxkqn1QmoH3gKRoW0/PCYpw3
+         9UDY84xvUdt2eUQQ6YnNDJ4aFXWU8IUZA0dOPGHMObg6o8YVP+qT0fXa9DPopEhMY0og
+         qm8Wp4PrhUXoP+TMxAH4hBAkhbHtMLuTfZQJ9H3giPeqbCv48kkyPcR0i860VeXQQGfe
+         7WS8aKUdrKNwtVt2EMSZ6n2bx1Zk1sq5MAK5PBWA8/YgjPIWKX7r3xT4f+9ffTeJUDnN
+         huiw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=il8BewDbPGr6mpB2RG04iwW++4N4L691Anh+hLgWVzY=;
+        fh=7FcGrI+rlsmIo3e1ZZ0rsX5VASOSdoZjGA95I1+e7FM=;
+        b=I5ViIhxaqcU7ecH15tHB6d9zp2JgKNP7KlKAyqP4XrhVN2jucDgjhtEPYrAvSOSkdR
+         +faVmKqbOzTL9KzD3Gpm9+YW/1wIPyJQlpN5KHOGWK8JgVGCNdXfkiks6PtA0xBb+jDN
+         EPJ/L34d+0Ckl8IAodRh1eaFIaDhKLk0uN+ssC9ia3thdy70oZjd1c9mlEYbACKsof/1
+         nG3SoXtIzfh1vw1yOAg9HColf3mAzjw13a5g0rHEWkcVDeR9OLY3yAfaIf6TNrvZp71s
+         +iDM0+Z9ijZ+5jctnWP4PBPEUXPx1jTV4MuTt7/J7p14PXiDecDt3u6Dtw6BSfvGYWGg
+         UcFQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798312020; x=1798916820; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bcQ3OAMFZfnN31xLy4oBK7iWHZzaeiNNXImK+XxywRQ=;
-        b=iUoxFJh9NMDFyqam9uxVybhxcLWzVmZMjo42klFf7JkW1zdCSWgTqiWhv5xa/cDLtU
-         n1GgvR3SdhtxO6UZtAQgb9lgGUDqBDrSWB0fRqj5spTsk6MbgnPvC6J5fuZYug4YUZmx
-         5hq8NvmOuFeYEt7+hNzag1FQ0J8ZUpndqo99uM6x65yZSGQ/o34Ny7DuFVD4VOz6wUX/
-         5qAE9xGwmChS4l1NweW5ojFeWVfexW7nfDa03UOSuzh9zHndmvmGxOBngnrzI+jhTSzV
-         UH6AOwwWhwNEjL0ajGNlfLaVEgSdwVT1m3nIZI0SVQs0oIo3QCnm52RQido5nnXOSQjo
-         20/w==
+        d=mojatatu.com; s=google; t=1798312364; x=1798917164; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=il8BewDbPGr6mpB2RG04iwW++4N4L691Anh+hLgWVzY=;
+        b=w3DFj6bRGnfqympoJRMyxS93XuGAU/S2XA17tZlPaIfpdIj+uHvfMgi7JXVDc+EuIR
+         8t69q+8CKthcsHL8BpbQdL1sP4twDvzDuCbV6uOcfqMZ/yjdzOHy/Dto1AIuO0IBpt54
+         pHgYpgu9aM0HRtaGPLrmhTjB3WTM85psR9UL8=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798312020; x=1798916820;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1798312364; x=1798917164;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=bcQ3OAMFZfnN31xLy4oBK7iWHZzaeiNNXImK+XxywRQ=;
-        b=UXbJfIRwmc2Zj3R13v/OPSScJXx4rf3Lei4AHV1G8cilpGqH9pj0OlWB98j3UDtxjD
-         GguaYWrskn/QI60m68cGyk92TaKmu9rD5P+noqDhoL072xm7fNfEEKFUQ6UkmHf4dguT
-         fq33gCuN+FvWzQzR1fhNTrkpGfEaxNugXsPnEkmC/0xuRjsCPx1cxiUEpDk20cc2z80s
-         auwxaYc0kZNo/8EZE8Viq0Q/5T2yA2UlnL1Riu8R/gwJ/L26ypuOuHxfn9tpXkDzp/QU
-         CnR8wEAWhklxTGF5As/OnFU8kU54TLv0K84QgoiSc1Q5cNs5pv3tn2j+KCpI5KMqsyrK
-         5lCQ==
-X-Forwarded-Encrypted: i=1; AL+hErE5lWuPknMthGaDvcc3gs7cR9b3jteOThsHmLJK7qoZag/UZcwu74PV0aIIa4JrRXUbrYlWAU14TWG9mvY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEbd6Whbp6IhnW2yOUcCHEjra3e7zjd+sO3xoVZv2NSuTrBcQNA
-	W5JxHuSnyKhHC7SgMFrQnSrheCYDeA5OmTHlpMHs4iMUiRcO6wxT52nv
-X-Gm-Gg: AZFdTZegTAqPlcLD4UG+Aj0dXMjrBeyO5t9TZdZ+1GJvsRf60amljI/WsubN1rewNKu
-	NQdxZxsX5jkdmZwh3jAR3drApnSNtpJZMIu8fWfukTZiNAHz+L3as4VxfLG2bOcfRFd6xjSsvmU
-	6fgBPD45p+EHR/S42ABGRplWlrds/wghi3HGhtZsHEkqnZLZOS4Q671gcsBA1HPk3+ikgG2p4Ja
-	2NziY001FsHlcNzxVWg/zW2102cyua9qT+pSfiJPpeVrfiFFFs2c7K9Kk0y3xqz0zUXBDzc0n5i
-	OlPpqmoG3hIOTsLUQPSgsi6OGeLUBK0t9rEA3ciPN6izTCXdAZ27pnuVj+Tneie4T4T1hmh5cU/
-	1W2vnTGlDI7Zlr8Q4VtDFc4i0Ygo4a+K5vGceTiFq3CkIPSpN/tVFuLSmkzViMwiO24T9j0TdWv
-	CziCbah2jFuGo6q7oj+NC769BX+KPYxGOpiKyaik+A0CDDx0ZLGOlUIkuc0uppEq4Oond8Cs5G2
-	0JP/ZYuKPlvDJ2lBIPfav8lBtxoVsKIeVhqAmusazYrKank1HbWkQwgjx4vlgXnPHtHdP3okXKX
-	egEpKZjO3LM8AWajwCPzNLfI0F7A1q7tAShuCGwd79OXjU4=
-X-Received: by 2002:a05:693c:2294:b0:386:ebc5:3dfe with SMTP id 5a478bee46e88-38b1fc8a16emr28309194eec.22.1798312019370;
-        Sat, 26 Dec 2026 11:06:59 -0800 (PST)
-Received: from [127.0.1.1] ([121.125.115.175])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2cc2384esm19967224eec.9.2026.12.26.11.06.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 11:06:58 -0800 (PST)
-From: Gyeyoung Baek <gye976@gmail.com>
-Date: Sun, 27 Dec 2026 04:05:42 +0900
-Subject: [PATCH v2 7/7] drm/imagination: Consolidate map and unmap into one
- bind path
+        bh=il8BewDbPGr6mpB2RG04iwW++4N4L691Anh+hLgWVzY=;
+        b=UEJBcvt82KUlqPOOPHxw4bASfgdBZPe/xFALG8RwH4wpONMlfN1BzINBhlvhfe+RcS
+         aBsS/iMJlz6Ov8up4BWI76jwxTArTByxQkpRrAmiqQ0jKLQutB2EcSLkL6O/mFXvI2Eq
+         E3B96Ts6VsVv2C8oSGpC1hhOO8vRP9/4LU12x4s5r774p7+4YnCE8XKfjhULnzjr3B2e
+         cWhyIqkFW7M7EFKQ3R0sCG3RIiJdp38yXdsF//yswRS4AT1830kY4xJR6HpPsjaIdvhD
+         CNu0XxPjDUpECApB9CVhjoMCxu7OzwkIc9S6MTHhUqienQPNwqpLSIBPQKMsnIBZfFjT
+         k2jw==
+X-Forwarded-Encrypted: i=1; AL+hErGgef8oXIJHQGc/efk28WGRLuDWbtXw+j9djjdk+dfmmEKR+5QDaj2PMrxb/Tbp6nQsHe4On3p+AAYgu/M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGXTOelQ6ZrVWoQwpQ4EqfsdCMP1SdodHIPo50j7P3lTBcxHBKv
+	nUtxGRlckqALvshB1KGQISVsLwAe9poJvmOR79z3fnc1AGFgfolqnPm89QMEr6sDErPFIdTbbud
+	TokLCxaHbcI8QqQ7PkVZFLFGqA6FkFrJHA28VM1O1pdCc79R1H8jIsQEz
+X-Gm-Gg: AZFdTZfgqpDmuOZnMzalETRk4EBuZODtkENu5Tp0MOUiZ1EVZW0r2ftFgJB+tup7HOO
+	OlpTnmIdu8/o3E0JCmFSTR8Zy7U9kcuigIbr133pfzjTKCeVsjEGtIIZ4jKf6Kwn0CuknCIkcPG
+	7IXGxDy9cG1Q+tNKhId+VcFebcrIiWnu3yLga0Qq5r18+hxfLw9jotDo/1tpSfstGs24bzMNXuY
+	90DtfuwXWGobNbeYzcM+yXxlG5GzbiFvJCgXGX9cn8rfWKarHyViFLs6cVIR15IuJQ6Rf+A3yBc
+	YumyQjV1sPII4K13SAc7SlMW28+dbOmv+mnKu/Cp3wP1sT3b+6mfAMrjuClPdssTIMtL2gJ8d1Z
+	4/XNyNnLrwllbT9XdzSiLdOQBIfoEEjWmxoGifZAdU55RrH+vcD/7AAmtyggo+ohTPYDjYyQteM
+	LwTQx9h5qiFL9YhdPLkA==
+X-Received: by 2002:a05:690e:4009:b0:682:bf1:d303 with SMTP id
+ 956f58d0204a3-6820ebc1c50mr5808525d50.103.1798312363998; Sat, 26 Dec 2026
+ 11:12:43 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,683 +102,158 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261227-pvr-vm-bind-v3-prep-v2-7-fb534da51a76@gmail.com>
-References: <20261227-pvr-vm-bind-v3-prep-v2-0-fb534da51a76@gmail.com>
-In-Reply-To: <20261227-pvr-vm-bind-v3-prep-v2-0-fb534da51a76@gmail.com>
-To: Alessio Belle <alessio.belle@imgtec.com>, 
- Luigi Santivetti <luigi.santivetti@imgtec.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Matt Coster <opensource@mtcoster.net>, 
- Sarah Walker <sarah.walker@imgtec.com>, 
- Donald Robson <donald.robson@imgtec.com>, Sumit Semwal <sumits@kernel.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, Brendan King <Brendan.King@imgtec.com>
-Cc: imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
- linaro-mm-sig@lists.linaro.org, Ryan Brue <ryanbrue.dev@gmail.com>, 
- Gyeyoung Baek <gye976@gmail.com>
-X-Mailer: b4 0.15.1
+References: <tencent_DFF54D075A84892BDDBEEF67AA16AD4E680A@qq.com> <tencent_C7DE5AEC3BAA62AC7268FD4E1B5854891F0A@qq.com>
+In-Reply-To: <tencent_C7DE5AEC3BAA62AC7268FD4E1B5854891F0A@qq.com>
+From: Victor Nogueira <victor@mojatatu.com>
+Date: Sat, 26 Dec 2026 16:12:33 -0300
+X-Gm-Features: Aa3M54raVA70vqZb114BJtfCk7k4udv_k13ImA9US6vXMk_YDEbgGcX4fY3Jyc8
+Message-ID: <CA+NMeC9W9nxJUbPS0m3VfZb_jGiKjvmOEETX8n11PM_EhYRY=w@mail.gmail.com>
+Subject: Re: [PATCH net v2 1/2] net/sched: sch_qfq: handle reentrant
+ qlen_notify in qfq_dequeue()
+To: pikaball <pikaball@foxmail.com>
+Cc: Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+	netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Jeremy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Map, unmap and unmap_all each have their own code to allocate, lock,
-execute and release, and the order differs between them. For example,
-map allocates and releases outside the lock, but unmap does both inside
-it.
+On Thu, Dec 24, 2026 at 10:33=E2=80=AFAM pikaball <pikaball@foxmail.com> wr=
+ote:
+>
+> qfq_dequeue() caches q->in_serv_agg in a local pointer before calling
+> qfq_peek_skb(), which invokes the active child qdisc's ->peek()
+> callback. A child qdisc may drop its last queued packet during ->peek()
+> (for instance sch_netem feeding a zero-limit child qdisc) and call
+> qdisc_tree_reduce_backlog(), synchronously re-entering
+> qfq_qlen_notify() -> qfq_deactivate_class() -> qfq_deactivate_agg().
+>
+> When that occurs for the last active class of the current in-service
+> aggregate, qfq_deactivate_agg() already charges it and selects a new
+> q->in_serv_agg via qfq_choose_next_agg(), unlinking that newly chosen
+> aggregate from its group slot with hlist_del() (setting pprev to
+> LIST_POISON2) and advancing grp->S.
+>
+> Once qfq_peek_skb() returns NULL (len =3D=3D 0), qfq_dequeue() continues
+> with its stale local in_serv_agg pointer and invokes
+> qfq_choose_next_agg() a second time:
+>
+> 1. If another aggregate is eligible, the second qfq_choose_next_agg()
+>    overwrites q->in_serv_agg and strands the previously chosen
+>    aggregate: it still holds active queued packets, is no longer
+>    q->in_serv_agg, and has already been unlinked with LIST_POISON1/2.
+>    Subsequent class deletion, qdisc replacement/deletion, qdisc reset,
+>    or netns teardown enters qfq_slot_remove() and faults in hlist_del()
+>    on LIST_POISON2:
+>
+>   [    5.827915] Oops: general protection fault, probably for non-canonic=
+al address 0xfbd59c0000000024: 0000 [#1] PREEMPT SMP KASAN NOPTI
+>   [    5.830230] KASAN: maybe wild-memory-access in range [0xdead00000000=
+0120-0xdead000000000127]
+>   [    5.832782] RIP: 0010:qfq_deactivate_agg+0x1a3/0xc40
+>   [    5.842289]  <TASK>
+>   [    5.842538]  qfq_qlen_notify+0x1b8/0x260
+>   [    5.843489]  qdisc_tree_reduce_backlog+0x13f/0x440
+>   [    5.844013]  qfq_delete_class+0x24a/0x530
+>   [    5.845912]  tc_ctl_tclass+0xf5e/0x1230
+>   [    5.851647]  rtnetlink_rcv_msg+0x37a/0xab0
+>
+> 2. If no further aggregate is eligible on the second call,
+>    qfq_choose_next_agg() returns NULL and qfq_peek_skb(NULL, ...)
+>    dereferences a NULL pointer.
+>
+> Reload q->in_serv_agg and retry whenever q->in_serv_agg changes or the
+> peeked class becomes inactive across qfq_peek_skb() (bounded because
+> each deactivation removes an active class and reduces sch->q.qlen).
+> If qfq_choose_next_agg() still returns NULL, warn with
+> DEBUG_NET_WARN_ON_ONCE(sch->q.qlen) and return NULL.
+>
+> Discovered by an AI code review agent and reproduced in QEMU (KASAN) on
+> an unmodified kernel without error injection using the two tdc cases
+> added in the follow-up patch (a root qfq qdisc on dummy with class 1:1
+> hosting netem delay -> pfifo limit 0 and one or two delayed peer
+> classes).
+>
+> Before this patch, tdc case 7e31 triggers a NULL pointer dereference in
+> qfq_dequeue() and tdc case 7e32 triggers a LIST_POISON2 GPF in
+> qfq_deactivate_agg(). After this patch (built with W=3D1, KASAN, and
+> CONFIG_DEBUG_NET), all 13 non-scapy qfq.json tdc tests including 7e31
+> and 7e32 pass cleanly without warnings.
+>
+> Fixes: 462dbc9101ac ("pkt_sched: QFQ Plus: fair-queueing service at DRR c=
+ost")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: pikaball <pikaball@foxmail.com>
+> [...]
 
-Make them all share three stages: init, apply and fini.
+Looking at this again, I see a case that still causes an oops...
 
-- The order is now the same on every path. The use-after-frees fixed by
-  the previous commits also came from allocation, execution and release
-  being mixed together.
-- This prepares the VM layer for asynchronous VM_BIND. Its run_job() is
-  in the fence signalling path, where it cannot allocate or release
-  anything. So allocation has to go to init and release to fini, leaving
-  only apply to run in run_job(). (apply does not meet all the rules of
-  the signalling path yet. The asynchronous series will do the rest.)
+It's essentially the same idea behind your reproducer, but on
+agg_dequeue's peek instead.
+It needs a qfq as the child. Something like the setup below:
 
-Before:
+tbf 1: (root, rate 8kbit)
+ |
+qfq 2:
+ |
+ +-- class 2:1 (weight 1)
+ |    |
+ |   qfq 3:
+ |    |
+ |    +-- class 3:1 (weight 1)
+ |    |    |
+ |    |   netem 4: (delay 100ms)
+ |    |    |
+ |    |   bfifo 5: (limit 500)
+ |    |
+ |    +-- class 3:2 (weight 10)
+ |         |
+ |        pfifo (default)
+ |
+ +-- class 2:2 (weight 10)
+      |
+     pfifo (default)
 
-  pvr_meta_vm_map() ----+
-  pvr_riscv_vm_map() ---+--> pvr_vm_map()
-  pvr_ioctl_vm_map() ---+    init -> lock -> exec -> sync -> unlock -> fini
+Now say the inner qfq has two packets left, A and B, both in the netem
+class, and B is larger than the bfifo limit, so it gets rejected:
 
-  pvr_meta_vm_unmap() --+
-  pvr_riscv_vm_unmap() -+--> pvr_vm_unmap_obj()
-                             lock -> init -> exec -> sync -> fini -> unlock
+outer qfq_dequeue()
+  agg_dequeue()
+    qdisc_peek_len()
+      inner qfq_dequeue()
+        qdisc_qlen_dec()                qlen 2 -> 1
+        agg_dequeue()                   takes A
+          qdisc_peek_len()
+            netem drops B               qlen 1 -> 0
+              outer qfq_qlen_notify()   class and agg deactivated
+      A is requeued in gso_skb          qlen 0 -> 1
+      returns the length of A
+    list_move_tail()
 
-  pvr_ioctl_vm_unmap() ----> pvr_vm_unmap()
-                             lock -> find -> init -> exec -> sync -> fini
-                             -> unlock
+If the deficit is smaller than the length of A, list_move_tail() puts
+the class back on agg->active, but agg is no longer in service or in a
+group slot.
+After that cl_is_active() is true, so new packets don't schedule the
+class and it stalls. Deleting its child qdisc then calls hlist_del()
+on agg a second time and causes the same oops you reported.
 
-  pvr_vm_unmap_all() ------> init -> lock -> exec -> sync
-                             -> unlock -> fini
+To be clear, the idea behind your patch looks fine and is not the one
+introducing this issue, but since you are already touching this area
+you could fix this one as well.
+What fixes it, on top of your patch, is decrementing the qlen after
+agg_dequeue returns a packet:
 
-After:
+skb =3D agg_dequeue(in_serv_agg, cl, len);
+if (!skb)
+        return NULL;
 
-  pvr_meta_vm_map() ----+
-  pvr_riscv_vm_map() ---+--> pvr_vm_map() -----+
-  pvr_ioctl_vm_map() ---+                      |
-                                               |
-  pvr_meta_vm_unmap() --+                      +--> init -> lock -> apply
-  pvr_riscv_vm_unmap() -+--> pvr_vm_unmap() ---+    -> unlock -> fini
-  pvr_ioctl_vm_unmap() -+                      |
-                                               |
-  pvr_vm_unmap_all() --------------------------+
+qdisc_qlen_dec(sch);
 
-A bind has three stages:
-- init (outside the lock): does all the allocation.
-- apply (under the lock): updates and syncs the page tables, then
-  flushes the MMU if needed.
-- fini (outside the lock): only releases.
+That way, the inner qlen doesn't reach 0 while it still holds A, so
+the outer class isn't deactivated by mistake. hfsc_dequeue() already
+does it in this order. WDYT?
 
-Other changes:
-- pvr_vm_unmap() sets the exact flag, since VM_UNMAP only removes a
-  mapping that exactly matches the range. Unmaps without the exact flag
-  remove everything in the range.
-- A batch is not atomic: it stops at the first error, and a failed op
-  is still synced. The MMU is flushed once per batch.
-- The only userspace-visible change: VM_UNMAP returns -EINVAL instead
-  of -ENOENT for an invalid address or size.
-
-Signed-off-by: Gyeyoung Baek <gye976@gmail.com>
----
- drivers/gpu/drm/imagination/pvr_fw_meta.c  |   6 +-
- drivers/gpu/drm/imagination/pvr_fw_riscv.c |   6 +-
- drivers/gpu/drm/imagination/pvr_vm.c       | 342 +++++++++++++++++------------
- drivers/gpu/drm/imagination/pvr_vm.h       |   3 -
- 4 files changed, 207 insertions(+), 150 deletions(-)
-
-diff --git a/drivers/gpu/drm/imagination/pvr_fw_meta.c b/drivers/gpu/drm/imagination/pvr_fw_meta.c
-index 41f5e9ddc7f0e..321cf499e9aa8 100644
---- a/drivers/gpu/drm/imagination/pvr_fw_meta.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw_meta.c
-@@ -541,10 +541,8 @@ pvr_meta_vm_map(struct pvr_device *pvr_dev, struct pvr_fw_object *fw_obj)
- static void
- pvr_meta_vm_unmap(struct pvr_device *pvr_dev, struct pvr_fw_object *fw_obj)
- {
--	struct pvr_gem_object *pvr_obj = fw_obj->gem;
--
--	pvr_vm_unmap_obj(pvr_dev->kernel_vm_ctx, pvr_obj,
--			 fw_obj->fw_mm_node.start, fw_obj->fw_mm_node.size);
-+	pvr_vm_unmap(pvr_dev->kernel_vm_ctx, fw_obj->fw_mm_node.start,
-+		     fw_obj->fw_mm_node.size);
- }
- 
- static bool
-diff --git a/drivers/gpu/drm/imagination/pvr_fw_riscv.c b/drivers/gpu/drm/imagination/pvr_fw_riscv.c
-index cd064194d2a6b..f9c731c5f81d5 100644
---- a/drivers/gpu/drm/imagination/pvr_fw_riscv.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw_riscv.c
-@@ -150,10 +150,8 @@ pvr_riscv_vm_map(struct pvr_device *pvr_dev, struct pvr_fw_object *fw_obj)
- static void
- pvr_riscv_vm_unmap(struct pvr_device *pvr_dev, struct pvr_fw_object *fw_obj)
- {
--	struct pvr_gem_object *pvr_obj = fw_obj->gem;
--
--	pvr_vm_unmap_obj(pvr_dev->kernel_vm_ctx, pvr_obj,
--			 fw_obj->fw_mm_node.start, fw_obj->fw_mm_node.size);
-+	pvr_vm_unmap(pvr_dev->kernel_vm_ctx, fw_obj->fw_mm_node.start,
-+		     fw_obj->fw_mm_node.size);
- }
- 
- static bool
-diff --git a/drivers/gpu/drm/imagination/pvr_vm.c b/drivers/gpu/drm/imagination/pvr_vm.c
-index 58d8f1808a10f..445adbe047d86 100644
---- a/drivers/gpu/drm/imagination/pvr_vm.c
-+++ b/drivers/gpu/drm/imagination/pvr_vm.c
-@@ -120,11 +120,45 @@ struct pvr_vm_gpuva {
- 
- #define to_pvr_vm_gpuva(va) container_of_const(va, struct pvr_vm_gpuva, base)
- 
-+/**
-+ * enum pvr_vm_bind_type - Type of a &struct pvr_vm_bind_desc.
-+ * @PVR_VM_BIND_TYPE_MAP: Map @pvr_vm_bind_desc.obj into a device-virtual range.
-+ * @PVR_VM_BIND_TYPE_UNMAP: Unmap a device-virtual range.
-+ */
- enum pvr_vm_bind_type {
- 	PVR_VM_BIND_TYPE_MAP,
- 	PVR_VM_BIND_TYPE_UNMAP,
- };
- 
-+/**
-+ * struct pvr_vm_bind_desc - A bind operation for pvr_vm_bind_ops_run().
-+ */
-+struct pvr_vm_bind_desc {
-+	/** @type: Map or unmap. */
-+	enum pvr_vm_bind_type type;
-+
-+	/**
-+	 * @obj: Object to map. Map only; must be %NULL for an unmap.
-+	 * pvr_vm_bind_ops_run() does not consume the caller's reference.
-+	 */
-+	struct pvr_gem_object *obj;
-+
-+	/** @offset: Offset into @obj to begin mapping from. Map only. */
-+	u64 offset;
-+
-+	/**
-+	 * @exact: Fail with -%ENOENT unless a single mapping spans exactly
-+	 * the range. Unmap only.
-+	 */
-+	bool exact;
-+
-+	/** @device_addr: Device-virtual address at the start of the range. */
-+	u64 device_addr;
-+
-+	/** @size: Size of the range. */
-+	u64 size;
-+};
-+
- /**
-  * struct pvr_vm_bind_op - Context of a map/unmap operation.
-  */
-@@ -135,6 +169,9 @@ struct pvr_vm_bind_op {
- 	/** @pvr_obj: Object associated with mapping (map only). */
- 	struct pvr_gem_object *pvr_obj;
- 
-+	/** @exact: See &pvr_vm_bind_desc.exact. */
-+	bool exact;
-+
- 	/**
- 	 * @vm_ctx: VM context where the mapping will be created or destroyed.
- 	 */
-@@ -188,6 +225,7 @@ struct pvr_vm_bind_op {
-  *
-  * Returns:
-  *  * 0 on success,
-+ *  * -ENOENT if @bind_op is an exact unmap and no mapping matches its range,
-  *  * Any error code returned by drm_gpuva_sm_map(), drm_gpuva_sm_unmap(), or
-  *    a callback function.
-  */
-@@ -207,6 +245,11 @@ static int pvr_vm_bind_op_exec(struct pvr_vm_bind_op *bind_op)
- 	}
- 
- 	case PVR_VM_BIND_TYPE_UNMAP:
-+		if (bind_op->exact &&
-+		    !drm_gpuva_find(&bind_op->vm_ctx->gpuvm_mgr,
-+				    bind_op->device_addr, bind_op->size))
-+			return -ENOENT;
-+
- 		return drm_gpuvm_sm_unmap(&bind_op->vm_ctx->gpuvm_mgr,
- 					  bind_op, bind_op->device_addr,
- 					  bind_op->size);
-@@ -220,16 +263,30 @@ static int pvr_vm_bind_op_exec(struct pvr_vm_bind_op *bind_op)
- 	return -EINVAL;
- }
- 
--static void pvr_vm_bind_op_sync(struct pvr_vm_bind_op *op)
-+static int pvr_vm_bind_ops_apply(struct pvr_vm_context *vm_ctx,
-+				 struct pvr_vm_bind_op *ops, u32 count)
- {
--	pvr_mmu_op_context_sync(op->mmu_op_ctx);
-+	bool flush = false;
-+	int err = 0;
-+
-+	lockdep_assert_held(&vm_ctx->lock);
-+
-+	for (u32 i = 0; i < count && !err; i++) {
-+		err = pvr_vm_bind_op_exec(&ops[i]);
-+
-+		/* A failed op may already have changed page tables. */
-+		pvr_mmu_op_context_sync(ops[i].mmu_op_ctx);
-+		flush |= !list_empty(&ops[i].unlink_vas);
-+	}
- 
- 	/*
- 	 * Removing a mapping, by an unmap or by an overlapping map, must be
- 	 * flushed immediately. Flushes for pure maps can be deferred.
- 	 */
--	if (!list_empty(&op->unlink_vas))
--		pvr_mmu_flush_exec(op->vm_ctx->pvr_dev, true);
-+	if (flush)
-+		pvr_mmu_flush_exec(vm_ctx->pvr_dev, true);
-+
-+	return err;
- }
- 
- /**
-@@ -249,29 +306,42 @@ static void pvr_vm_bind_op_unlink_vas(struct pvr_vm_bind_op *bind_op)
- 	}
- }
- 
--static void pvr_vm_bind_op_fini(struct pvr_vm_bind_op *bind_op)
-+/**
-+ * pvr_vm_bind_ops_fini() - Release what an array of bind ops holds.
-+ * @bind_ops: Array of initialized bind ops, executed or not.
-+ * @count: Number of entries in @bind_ops.
-+ *
-+ * Release prepared and executed ops alike. The apply stage must finish
-+ * syncing all modified tables under the VM lock before dropping it.
-+ * Does not free @bind_ops itself, which can be a single op on the stack.
-+ */
-+static void pvr_vm_bind_ops_fini(struct pvr_vm_bind_op *bind_ops, u32 count)
- {
--	pvr_vm_bind_op_unlink_vas(bind_op);
-+	for (u32 i = 0; i < count; i++) {
-+		struct pvr_vm_bind_op *bind_op = &bind_ops[i];
- 
--	drm_gpuvm_bo_put_deferred(bind_op->gpuvm_bo);
-+		pvr_vm_bind_op_unlink_vas(bind_op);
- 
--	kfree(bind_op->new_va);
--	kfree(bind_op->prev_va);
--	kfree(bind_op->next_va);
-+		drm_gpuvm_bo_put_deferred(bind_op->gpuvm_bo);
- 
--	if (bind_op->pvr_obj)
--		pvr_gem_object_put(bind_op->pvr_obj);
-+		kfree(bind_op->new_va);
-+		kfree(bind_op->prev_va);
-+		kfree(bind_op->next_va);
- 
--	if (bind_op->mmu_op_ctx)
--		pvr_mmu_op_context_destroy(bind_op->mmu_op_ctx);
-+		if (bind_op->pvr_obj)
-+			pvr_gem_object_put(bind_op->pvr_obj);
-+
-+		if (bind_op->mmu_op_ctx)
-+			pvr_mmu_op_context_destroy(bind_op->mmu_op_ctx);
-+	}
- }
- 
- static int
- pvr_vm_bind_op_map_init(struct pvr_vm_bind_op *bind_op,
- 			struct pvr_vm_context *vm_ctx,
--			struct pvr_gem_object *pvr_obj, u64 offset,
--			u64 device_addr, u64 size)
-+			const struct pvr_vm_bind_desc *desc)
- {
-+	struct pvr_gem_object *pvr_obj = desc->obj;
- 	struct drm_gem_object *obj = gem_from_pvr_gem(pvr_obj);
- 	const bool is_user = vm_ctx != vm_ctx->pvr_dev->kernel_vm_ctx;
- 	const u64 pvr_obj_size = pvr_gem_object_size(pvr_obj);
-@@ -281,17 +351,19 @@ pvr_vm_bind_op_map_init(struct pvr_vm_bind_op *bind_op,
- 
- 	INIT_LIST_HEAD(&bind_op->unlink_vas);
- 
--	if (check_add_overflow(offset, size, &offset_plus_size))
-+	if (check_add_overflow(desc->offset, desc->size, &offset_plus_size))
- 		return -EINVAL;
- 
- 	if (is_user &&
--	    !pvr_find_heap_containing(vm_ctx->pvr_dev, device_addr, size)) {
-+	    !pvr_find_heap_containing(vm_ctx->pvr_dev, desc->device_addr,
-+				      desc->size)) {
- 		return -EINVAL;
- 	}
- 
--	if (!pvr_device_addr_and_size_are_valid(vm_ctx, device_addr, size) ||
--	    offset & ~PAGE_MASK || size & ~PAGE_MASK ||
--	    offset >= pvr_obj_size || offset_plus_size > pvr_obj_size)
-+	if (!pvr_device_addr_and_size_are_valid(vm_ctx, desc->device_addr,
-+						desc->size) ||
-+	    desc->offset & ~PAGE_MASK || desc->size & ~PAGE_MASK ||
-+	    desc->offset >= pvr_obj_size || offset_plus_size > pvr_obj_size)
- 		return -EINVAL;
- 
- 	bind_op->type = PVR_VM_BIND_TYPE_MAP;
-@@ -317,7 +389,9 @@ pvr_vm_bind_op_map_init(struct pvr_vm_bind_op *bind_op,
- 		goto err_bind_op_fini;
- 
- 	bind_op->mmu_op_ctx =
--		pvr_mmu_op_context_create(vm_ctx->mmu_ctx, sgt, device_addr, offset, size);
-+		pvr_mmu_op_context_create(vm_ctx->mmu_ctx, sgt,
-+					  desc->device_addr, desc->offset,
-+					  desc->size);
- 	err = PTR_ERR_OR_ZERO(bind_op->mmu_op_ctx);
- 	if (err) {
- 		bind_op->mmu_op_ctx = NULL;
-@@ -325,17 +399,16 @@ pvr_vm_bind_op_map_init(struct pvr_vm_bind_op *bind_op,
- 	}
- 
- 	bind_op->pvr_obj = pvr_obj;
-+	pvr_gem_object_get(pvr_obj);
- 	bind_op->vm_ctx = vm_ctx;
--	bind_op->device_addr = device_addr;
--	bind_op->size = size;
--	bind_op->offset = offset;
-+	bind_op->device_addr = desc->device_addr;
-+	bind_op->size = desc->size;
-+	bind_op->offset = desc->offset;
- 
- 	return 0;
- 
- err_bind_op_fini:
--	pvr_vm_bind_op_fini(bind_op);
--	/* Drain what fini() deferred. */
--	drm_gpuvm_bo_deferred_cleanup(&vm_ctx->gpuvm_mgr);
-+	pvr_vm_bind_ops_fini(bind_op, 1);
- 
- 	return err;
- }
-@@ -343,14 +416,14 @@ pvr_vm_bind_op_map_init(struct pvr_vm_bind_op *bind_op,
- static int
- pvr_vm_bind_op_unmap_init(struct pvr_vm_bind_op *bind_op,
- 			  struct pvr_vm_context *vm_ctx,
--			  struct pvr_gem_object *pvr_obj,
--			  u64 device_addr, u64 size)
-+			  const struct pvr_vm_bind_desc *desc)
- {
- 	int err;
- 
- 	INIT_LIST_HEAD(&bind_op->unlink_vas);
- 
--	if (!pvr_device_addr_and_size_are_valid(vm_ctx, device_addr, size))
-+	if (!pvr_device_addr_and_size_are_valid(vm_ctx, desc->device_addr,
-+						desc->size))
- 		return -EINVAL;
- 
- 	bind_op->type = PVR_VM_BIND_TYPE_UNMAP;
-@@ -363,22 +436,23 @@ pvr_vm_bind_op_unmap_init(struct pvr_vm_bind_op *bind_op,
- 	}
- 
- 	bind_op->mmu_op_ctx =
--		pvr_mmu_op_context_create(vm_ctx->mmu_ctx, NULL, device_addr, 0, 0);
-+		pvr_mmu_op_context_create(vm_ctx->mmu_ctx, NULL,
-+					  desc->device_addr, 0, 0);
- 	err = PTR_ERR_OR_ZERO(bind_op->mmu_op_ctx);
- 	if (err) {
- 		bind_op->mmu_op_ctx = NULL;
- 		goto err_bind_op_fini;
- 	}
- 
--	bind_op->pvr_obj = pvr_obj;
- 	bind_op->vm_ctx = vm_ctx;
--	bind_op->device_addr = device_addr;
--	bind_op->size = size;
-+	bind_op->exact = desc->exact;
-+	bind_op->device_addr = desc->device_addr;
-+	bind_op->size = desc->size;
- 
- 	return 0;
- 
- err_bind_op_fini:
--	pvr_vm_bind_op_fini(bind_op);
-+	pvr_vm_bind_ops_fini(bind_op, 1);
- 
- 	return err;
- }
-@@ -726,154 +800,145 @@ void pvr_destroy_vm_contexts_for_file(struct pvr_file *pvr_file)
- }
- 
- /**
-- * pvr_vm_map() - Map a section of physical memory into a section of
-- * device-virtual memory.
-+ * pvr_vm_bind_ops_init() - Prepare an array of bind operations.
-  * @vm_ctx: Target VM context.
-- * @pvr_obj: Target PowerVR memory object.
-- * @pvr_obj_offset: Offset into @pvr_obj to map from.
-- * @device_addr: Virtual device address at the start of the requested mapping.
-- * @size: Size of the requested mapping.
-+ * @bind_ops: Zeroed array to prepare, provided by the caller.
-+ * @descs: Descriptions of the operations.
-+ * @count: Number of entries in @bind_ops and @descs.
-  *
-- * No handle is returned to represent the mapping. Instead, callers should
-- * remember @device_addr and use that as a handle.
-+ * Performs every allocation the operations need, so that applying them cannot
-+ * fail for want of memory. On failure, nothing is left to release.
-  *
-- * Return:
-- *  * 0 on success,
-- *  * -%EINVAL if @device_addr is not a valid page-aligned device-virtual
-- *    address; the region specified by @pvr_obj_offset and @size does not fall
-- *    entirely within @pvr_obj, or any part of the specified region of @pvr_obj
-- *    is not device-virtual page-aligned,
-- *  * Any error encountered while performing internal operations required to
-- *    destroy the mapping (returned from pvr_vm_gpuva_map or
-- *    pvr_vm_gpuva_remap).
-+ * Return: 0 on success, or a negative error code on failure.
-  */
--int
--pvr_vm_map(struct pvr_vm_context *vm_ctx, struct pvr_gem_object *pvr_obj,
--	   u64 pvr_obj_offset, u64 device_addr, u64 size)
-+static int
-+pvr_vm_bind_ops_init(struct pvr_vm_context *vm_ctx,
-+		     struct pvr_vm_bind_op *bind_ops,
-+		     const struct pvr_vm_bind_desc *descs, u32 count)
- {
--	struct pvr_vm_bind_op bind_op = {0};
--
--	int err = pvr_vm_bind_op_map_init(&bind_op, vm_ctx, pvr_obj,
--					  pvr_obj_offset, device_addr,
--					  size);
--
--	if (err)
--		return err;
--
--	pvr_gem_object_get(pvr_obj);
-+	int err;
- 
--	mutex_lock(&vm_ctx->lock);
--	err = pvr_vm_bind_op_exec(&bind_op);
--	pvr_vm_bind_op_sync(&bind_op);
--	mutex_unlock(&vm_ctx->lock);
--	pvr_vm_bind_op_fini(&bind_op);
-+	for (u32 prepared = 0; prepared < count; prepared++) {
-+		const struct pvr_vm_bind_desc *desc = &descs[prepared];
-+		struct pvr_vm_bind_op *bind_op = &bind_ops[prepared];
-+
-+		switch (desc->type) {
-+		case PVR_VM_BIND_TYPE_MAP:
-+			if (WARN_ON(!desc->obj || desc->exact))
-+				err = -EINVAL;
-+			else
-+				err = pvr_vm_bind_op_map_init(bind_op, vm_ctx, desc);
-+			break;
-+
-+		case PVR_VM_BIND_TYPE_UNMAP:
-+			if (WARN_ON(desc->obj))
-+				err = -EINVAL;
-+			else
-+				err = pvr_vm_bind_op_unmap_init(bind_op, vm_ctx, desc);
-+			break;
-+
-+		default:
-+			err = -EINVAL;
-+		}
- 
--	drm_gpuvm_bo_deferred_cleanup(&vm_ctx->gpuvm_mgr);
-+		if (err) {
-+			pvr_vm_bind_ops_fini(bind_ops, prepared);
-+			/* Release the vm_bos that fini() deferred. */
-+			drm_gpuvm_bo_deferred_cleanup(&vm_ctx->gpuvm_mgr);
-+			return err;
-+		}
-+	}
- 
--	return err;
-+	return 0;
- }
- 
- /**
-- * pvr_vm_unmap_obj_locked() - Unmap an already mapped section of device-virtual
-- * memory.
-+ * pvr_vm_bind_ops_run() - Apply a batch of bind operations to a VM context.
-  * @vm_ctx: Target VM context.
-- * @pvr_obj: Target PowerVR memory object.
-- * @device_addr: Virtual device address at the start of the target mapping.
-- * @size: Size of the target mapping.
-+ * @bind_ops: Zeroed array to hold the operations, provided by the caller.
-+ * @descs: Operations to apply, in array order.
-+ * @count: Number of entries in @bind_ops and @descs.
-  *
-- * Return:
-- *  * 0 on success,
-- *  * -%EINVAL if @device_addr is not a valid page-aligned device-virtual
-- *    address,
-- *  * Any error encountered while performing internal operations required to
-- *    destroy the mapping (returned from pvr_vm_gpuva_unmap or
-- *    pvr_vm_gpuva_remap).
-+ * Not atomic: if an operation fails, the earlier ones stay applied.
-  *
-- * The vm_ctx->lock must be held when calling this function.
-+ * Return:
-+ *  * 0 on success, or
-+ *  * A negative error code on failure.
-  */
- static int
--pvr_vm_unmap_obj_locked(struct pvr_vm_context *vm_ctx,
--			struct pvr_gem_object *pvr_obj,
--			u64 device_addr, u64 size)
-+pvr_vm_bind_ops_run(struct pvr_vm_context *vm_ctx,
-+		    struct pvr_vm_bind_op *bind_ops,
-+		    const struct pvr_vm_bind_desc *descs, u32 count)
- {
--	struct pvr_vm_bind_op bind_op = {0};
-+	int err;
- 
--	int err = pvr_vm_bind_op_unmap_init(&bind_op, vm_ctx, pvr_obj,
--					    device_addr, size);
-+	err = pvr_vm_bind_ops_init(vm_ctx, bind_ops, descs, count);
- 	if (err)
- 		return err;
- 
--	pvr_gem_object_get(pvr_obj);
--
--	err = pvr_vm_bind_op_exec(&bind_op);
--	pvr_vm_bind_op_sync(&bind_op);
-+	mutex_lock(&vm_ctx->lock);
-+	err = pvr_vm_bind_ops_apply(vm_ctx, bind_ops, count);
-+	mutex_unlock(&vm_ctx->lock);
- 
--	pvr_vm_bind_op_fini(&bind_op);
-+	pvr_vm_bind_ops_fini(bind_ops, count);
-+	drm_gpuvm_bo_deferred_cleanup(&vm_ctx->gpuvm_mgr);
- 
- 	return err;
- }
- 
- /**
-- * pvr_vm_unmap_obj() - Unmap an already mapped section of device-virtual
-- * memory.
-+ * pvr_vm_map() - Map part of an object into a VM context.
-  * @vm_ctx: Target VM context.
-  * @pvr_obj: Target PowerVR memory object.
-- * @device_addr: Virtual device address at the start of the target mapping.
-- * @size: Size of the target mapping.
-+ * @pvr_obj_offset: Offset into @pvr_obj to map from.
-+ * @device_addr: Virtual device address at the start of the requested mapping.
-+ * @size: Size of the requested mapping.
-  *
-- * Return:
-- *  * 0 on success,
-- *  * Any error encountered by pvr_vm_unmap_obj_locked.
-+ * A wrapper around pvr_vm_bind_ops_run() with a single map operation.
-+ *
-+ * Return: 0 on success, or a negative error code.
-  */
- int
--pvr_vm_unmap_obj(struct pvr_vm_context *vm_ctx, struct pvr_gem_object *pvr_obj,
--		 u64 device_addr, u64 size)
-+pvr_vm_map(struct pvr_vm_context *vm_ctx, struct pvr_gem_object *pvr_obj,
-+	   u64 pvr_obj_offset, u64 device_addr, u64 size)
- {
--	int err;
--
--	mutex_lock(&vm_ctx->lock);
--	err = pvr_vm_unmap_obj_locked(vm_ctx, pvr_obj, device_addr, size);
--	mutex_unlock(&vm_ctx->lock);
--
--	drm_gpuvm_bo_deferred_cleanup(&vm_ctx->gpuvm_mgr);
-+	const struct pvr_vm_bind_desc desc = {
-+		.type = PVR_VM_BIND_TYPE_MAP,
-+		.obj = pvr_obj,
-+		.offset = pvr_obj_offset,
-+		.device_addr = device_addr,
-+		.size = size,
-+	};
-+	struct pvr_vm_bind_op bind_op = {};
- 
--	return err;
-+	return pvr_vm_bind_ops_run(vm_ctx, &bind_op, &desc, 1);
- }
- 
- /**
-- * pvr_vm_unmap() - Unmap an already mapped section of device-virtual memory.
-+ * pvr_vm_unmap() - Remove a mapping from a VM context.
-  * @vm_ctx: Target VM context.
-  * @device_addr: Virtual device address at the start of the target mapping.
-  * @size: Size of the target mapping.
-  *
-+ * A wrapper around pvr_vm_bind_ops_run() with a single exact unmap operation.
-+ *
-  * Return:
-  *  * 0 on success,
-- *  * Any error encountered by drm_gpuva_find,
-- *  * Any error encountered by pvr_vm_unmap_obj_locked.
-+ *  * -%ENOENT if no mapping starts at @device_addr and spans exactly @size, or
-+ *  * Any other error returned by pvr_vm_bind_ops_run().
-  */
- int
- pvr_vm_unmap(struct pvr_vm_context *vm_ctx, u64 device_addr, u64 size)
- {
--	struct pvr_gem_object *pvr_obj;
--	struct drm_gpuva *va;
--	int err;
--
--	mutex_lock(&vm_ctx->lock);
--
--	va = drm_gpuva_find(&vm_ctx->gpuvm_mgr, device_addr, size);
--	if (va) {
--		pvr_obj = gem_to_pvr_gem(va->gem.obj);
--		err = pvr_vm_unmap_obj_locked(vm_ctx, pvr_obj,
--					      va->va.addr, va->va.range);
--	} else {
--		err = -ENOENT;
--	}
--
--	mutex_unlock(&vm_ctx->lock);
--
--	drm_gpuvm_bo_deferred_cleanup(&vm_ctx->gpuvm_mgr);
-+	const struct pvr_vm_bind_desc desc = {
-+		.type = PVR_VM_BIND_TYPE_UNMAP,
-+		.exact = true,
-+		.device_addr = device_addr,
-+		.size = size,
-+	};
-+	struct pvr_vm_bind_op bind_op = {};
- 
--	return err;
-+	return pvr_vm_bind_ops_run(vm_ctx, &bind_op, &desc, 1);
- }
- 
- /**
-@@ -899,14 +964,13 @@ pvr_vm_unmap_all(struct pvr_vm_context *vm_ctx)
- 	pvr_mmu_op_context_init(&mmu_op_ctx, vm_ctx->mmu_ctx);
- 
- 	mutex_lock(&vm_ctx->lock);
--	WARN_ON(pvr_vm_bind_op_exec(&bind_op));
--	pvr_vm_bind_op_sync(&bind_op);
-+	WARN_ON(pvr_vm_bind_ops_apply(vm_ctx, &bind_op, 1));
- 	mutex_unlock(&vm_ctx->lock);
- 
- 	pvr_mmu_op_context_fini(&mmu_op_ctx);
- 	/* On the stack: fini() must not free it. */
- 	bind_op.mmu_op_ctx = NULL;
--	pvr_vm_bind_op_fini(&bind_op);
-+	pvr_vm_bind_ops_fini(&bind_op, 1);
- 	drm_gpuvm_bo_deferred_cleanup(&vm_ctx->gpuvm_mgr);
- }
- 
-diff --git a/drivers/gpu/drm/imagination/pvr_vm.h b/drivers/gpu/drm/imagination/pvr_vm.h
-index 266d39f5c4442..1664db1bf3108 100644
---- a/drivers/gpu/drm/imagination/pvr_vm.h
-+++ b/drivers/gpu/drm/imagination/pvr_vm.h
-@@ -36,9 +36,6 @@ struct pvr_vm_context *pvr_vm_create_context(struct pvr_device *pvr_dev,
- int pvr_vm_map(struct pvr_vm_context *vm_ctx,
- 	       struct pvr_gem_object *pvr_obj, u64 pvr_obj_offset,
- 	       u64 device_addr, u64 size);
--int pvr_vm_unmap_obj(struct pvr_vm_context *vm_ctx,
--		     struct pvr_gem_object *pvr_obj,
--		     u64 device_addr, u64 size);
- int pvr_vm_unmap(struct pvr_vm_context *vm_ctx, u64 device_addr, u64 size);
- void pvr_vm_unmap_all(struct pvr_vm_context *vm_ctx);
- 
-
--- 
-2.43.0
-
+cheers,
+Victor
