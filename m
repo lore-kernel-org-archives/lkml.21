@@ -1,68 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798286181;
-	b=ropJwhmjQeLJzmKl8lAs1XLqSiOoUajqVwB/SHpPAjFYdXuY6FK8NojKC8jt04cG5vT+
-	 OCgNcZ8kp9CHJ0nMldODNy1dVc+BzNWAelWlPVHNSg11Vdg4a0IkYCL7nPNLRpxKmJiE6
-	 Vb06t0A14sM3cwYciAXJPw/v9r6NZ8fWQKEahGbFQh0mIOknazogHI/k+7jGK5l0jsht8
-	 6gWs10IBvju0rM/PkMoVMl/kv1/kh1FYyji8qFqpDThFnUf+53chUPMD+EBj7zmn6mNG2
-	 KJxM2tltZHlsmgXbYA93RAca1ol3+9dF3V7G3qnq0ao+KFVZ7a8yiQYPXota58yGhzg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798286181;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8AZdwkeuNjmy6QS8tsCiSEmIJzk5hi9g6zecw6QlwII=;
-	b=fZN0SE13lJmPUGsmZ977dSVwW49gGNhA7ji2QaolJPsewTTJZM+NjV5kDpoXEkp94Nyh
-	 Y4V3jt2Kdc0RCzQ5oVHQFWsGiEJYl2+XBo2Adf9XVhbKhAKXotIQNJ5FAjl6gj4yju5Ag
-	 oaVr3x26LRlNnePLnmH0yoyDsiiwZKjPuBs3IBobjjrBIZrL638KzDbCUmoCHWFDsNWOR
-	 NwCi0an9SQH+U6RpUIE86MGvI7DNCdJhHhX7P9F5noyeKJbmMYn4BjI2klthO7N1os3VI
-	 VsoLKjByEgHr5axvIDTQbs5jwYpDp1E+iGyLHhK3+S+ZgV1kzRv5bygKjoXaIFs0OUg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mBpSY9XO;
-	arc=none smtp.remote-ip=95.215.58.47
-Received: from out-47.mta1.migadu.com (out-47.mta1.migadu.com [95.215.58.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798286446;
+	b=tLxdPODgo2mU5GfAcGgDT5XWA7pgAUHjkp1o4JmCnVxbYsXCD5tpQdhMLSOfb/7ylXAO
+	 U0SjZeaCgG9ExjCMvFONvoFpc0oODI2beHGmUMmNvaAEVoK5XGfArAb/evkxl+1ACHwvJ
+	 PVzWGfZ/gExMSjCBg7CuzWaO/BE9tR7fAYJjXhX33Bp/yrhpGLqX7PI1ZrXuz5GYcxhOT
+	 ag+o8P6DSJgyWqZi+vWYg7xixupnnU0GAU/VoHehJGu0w8/4feCu2T0b7lXSUn5rytB6g
+	 eCrukEad2PIEmE4FPD8Hz3z7X88b1+arrMj6GQK7UVujJDn5ge251cQE3Rmtr/bsZTg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798286446;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=XDvCML0T0zQdKLe1zYVVLow4uWvnNSYUi/gYZYQI8+w=;
+	b=hdlTIbuA2F4l7jf1CbJqu3bX5DmtEyO/fNvajoZJqdf36WDVEZ1vgmohCyMev/z4X0ZB
+	 e9fMt4wxYvrRn84nKsghoFU+/oksYdeoUA2yXnnpj01m4zHFjGXTtXyTEnsO/gqeqMeWC
+	 BY62fiaElJ7xtIIoFyYC3hS5GHVPnG2NkIkf2eER3m8FiC3W14dCcgmqDpU5RYShnk/0a
+	 CujV0gZfT1XuSaX4QNr8999HuaBpY9ebfzqdd9+NWMwav7oN/vUzYG7BDvWKLhpco65sT
+	 g+dHxx/YOMj8Ykig/ZIYPHX09sPFJU+n6R7ExAN1JYEYppiUf9h4aE2gCglO3DtmjxQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzyIt0Px;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05DA0606A320
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 11:56:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05DA0606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEF12606A31A;
+	Sat, 26 Dec 2026 12:00:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mBpSY9XO
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=DmuApgNg5wMXU7vZBvpsBslQ6haIVqk/CWbmCs0J/gc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798286179; v=1; x=1798890979;
- b=mBpSY9XO9oYWYcueAGxdYuspu3kIB1uKi9rSgzDQidu950Uww1kvNowPMmOxlxy1aUhNP64m
- Oojsek3zZookpXLw885mfAS7lUk7cfQUdeOPDaHQs7RNv1IHM9D6D0ifvD93txDjQe1w/PRJY0A
- OGp9IjG+smzUgiCcd52WyKso=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id dc5c26adb1308ba2;
-	Sat, 26 Dec 2026 11:56:19 +0000
-X-Mizu-Trace-ID: dc5c26adb1308ba2
-X-Migadu-Flow: FLOW_OUT
-From: George Guo <dongtai.guo@linux.dev>
-To: jpoimboe@kernel.org,
-	puranjay@kernel.org
-Cc: peterz@infradead.org,
-	joe.lawrence@redhat.com,
-	song@kernel.org,
-	mbenes@kernel.org,
-	guodongtai@kylinos.cn,
-	live-patching@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 6/6] objtool/klp: Add test for arm64 objects with only orphan PFE entries
-Date: Sat, 26 Dec 2026 03:55:23 -0800
-Message-ID: <20261226115523.224712-7-dongtai.guo@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261226115523.224712-1-dongtai.guo@linux.dev>
-References: <20261226115523.224712-1-dongtai.guo@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzyIt0Px
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798286446;
+	b=vLrzf9k3n742ohMBpE2HZ+1E//nLLxAmyAQp++fTw2vkZMfY4u+RNAvP2Nraf+6XbO4B
+	 NR0xw45EkkGT+SpGIW4wBTN2z58rlvsHGtAg7Ohbhk2Iozt+m/7Xr32G37aeso1DN4ELE
+	 spt+Wu79521nXZG74MfE1lK1mpy4VDdgA7TKLUzct3+kgPlh67dgxwAfZJfrM/zJAUZ5h
+	 z+UdeKL/3KwVXMjYkF9Qd4LlPQ4JP6ry4XcNo/3lKcEzoidnsKztI5quhmqyO0vrpygS9
+	 Cdn8iNB62LiCdXfvqjZdhbRKuHw6ZBtkvU3ReDtXImPLX1LFCGuEaDBcbE9iSC7a5nA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798286446;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=XDvCML0T0zQdKLe1zYVVLow4uWvnNSYUi/gYZYQI8+w=;
+	b=QLkF0J4G8jIy1PjCxqxdDNqz1CoAuahBYHRA2lpFA3nQDAe4pxFyYRNVU+klbG1GBMdK
+	 rByar4XpkKqFK/6Y7KsmKOyRLt/bROvkBCOqudN0yNIxvISez0CiV0qnvT+4VZFdXqfjq
+	 tB6CyQzwOFHIl7REcEKPQa5tgjXSpm6Z8Zca6cUOI7e0P6no3eXDt3xfSSi1ckLaGVVK2
+	 qULpfy1/Z/GgJewda5IxN+syPBmQcDMOT4svHHPdB8EXwPYBw3jiKyQUECq8bj8ikw+yO
+	 7NF34yBsgrh97j+W7tN2rttPSxePuhHftyMpopKfWtrv9N/hNp64mmF7pdAP9mBE1XA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id B70181F000D9;
+	Sat, 26 Dec 2026 12:00:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798286446;
+	bh=XDvCML0T0zQdKLe1zYVVLow4uWvnNSYUi/gYZYQI8+w=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=kzyIt0Px4NDKYc3UZ2CZHiuQHbGZUbZbKyLOpMmsZ5W1t5o2Qye+3b7i2wKUHR9x/
+	 vmQU0xdOtA9d+y5uDZAXI94xY/2z5i0sIYrEIKxVoopecXzOtB9Imf1kFQxGEOBXWT
+	 ro96cQ1F8+fpBNtjX3Rn7Roafa4l3iM9IKWNLxhaNRx1K1+jwja/Vt/mUXVw4nyM7b
+	 BkCaT0mmmyh9R7X7f9tKJhRaKmNZQEWmF5mKOWTHlm8QhB5xG53MiCPsrxiEKBZEdl
+	 w9Jje0YdwxswyudlDpiSQCsEqi8ApfvwycjHDI4MLPmiiaYXxi8FkDvcsD03hxiZSC
+	 3q5oVotFXSG8g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1425657BF4;
+	Sat, 26 Dec 2026 12:00:45 +0000 (UTC)
+From: Michail Tsapas via B4 Relay <devnull+pro.tspmi.eu@kernel.org>
+Date: Sat, 26 Dec 2026 13:00:10 +0100
+Subject: [PATCH] media: uvcvideo: clamp probe defaults before SET_CUR
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,204 +82,200 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261226-uvcvideo-clamp-probe-defaults-v1-1-fae9ebc3627b@tspmi.eu>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MTQqDMBAG0KvIrDtQZ6GkVyld5OeLHbAmJDUI4
+ t0bunybd1JFUVR6DCcVNK2ato7xNpB/220Ba+gmucs0iky8N980ILFf7SdzLsmBA6Ld129lBJm
+ NNyaKc9SPXBD1+P/P13X9AAPy/XtvAAAA
+X-Change-ID: 20261226-uvcvideo-clamp-probe-defaults-ed279c99f2bb
+To: Hans de Goede <hansg@kernel.org>, 
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Cc: linux-media@vger.kernel.org, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ linux-kernel@vger.kernel.org, Michail Tsapas <pro@tspmi.eu>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798286444; l=5824;
+ i=pro@tspmi.eu; h=from:subject:message-id;
+ bh=E56AJfAOUm1iT55Gvfj/pgsehDeVpeYS8lNTsZSKDIo=;
+ b=gY4DEly5NWeasggdn3/3hxT4+bLRagIRN7ijfMW++GS3HoFSYRsESQIIYU//7xHXHNYnL4a59
+ onAtIOLMjhMDFTFDw4toUEgXJ963TTFAXCCLJP9a5mY6IZ8sHqGvc/r
+X-Developer-Key: i=pro@tspmi.eu; a=ed25519;
+ pk=+mzSIHIQ5xgMNFLrk4K83SsuCCPqtDIbDpjkpdPjxGg=
+X-Endpoint-Received: by B4 Relay for pro@tspmi.eu/default with auth_id=1997
+X-Original-From: Michail Tsapas <pro@tspmi.eu>
+Reply-To: pro@tspmi.eu
+Content-Transfer-Encoding: 7bit
 
-From: George Guo <guodongtai@kylinos.cn>
+From: Michail Tsapas <pro@tspmi.eu>
 
-An overridden weak definition can leave a PFE entry without a
-corresponding function symbol.  If an object contains only such entries,
-klp diff can't determine the PFE layout from it.
+Some UVC devices (observed on Dell UltraSharp WB7022, 413c:c015,
+bcdDevice 0821) return bFormatIndex = 0 and dwMaxVideoFrameSize = 0 on
+cold attach for both VS_PROBE_CONTROL GET_DEF and GET_CUR.
 
-Check that unrelated orphan entries don't prevent klp diff from adding a
-traceable function, making the only traceable function notrace, or
-adding a notrace function.
+As already noted in the comment above uvc_video_init(), devices may
+report zero format/frame indices. However, uvc_video_init() currently:
 
-Also check that changing an existing notrace function is rejected with a
-missing ftrace call site error.
+1. Echoes the unclamped GET_DEF response (with bFormatIndex = 0) right
+   back in SET_CUR(PROBE), causing -EPIPE (-32) stalls on both
+   streaming interfaces.
+2. Runs uvc_fixup_video_ctrl() inside uvc_get_video_ctrl() before
+   clamping bFormatIndex to a valid descriptor format (such as sparse
+   bFormatIndex = 3 on the IR interface), so uvc_fixup_video_ctrl()
+   returns early on format == NULL and leaves
+   stream->ctrl.dwMaxVideoFrameSize == 0.
 
-Verified that making read_pfe_offset() fail on objects containing only
-orphan PFE entries breaks all four test cases.
+Extract uvc_video_clamp_probe_ctrl() to clamp out-of-range format/frame
+indices and re-run uvc_fixup_video_ctrl() both before SET_CUR(PROBE)
+and after GET_CUR(PROBE). Devices returning valid default indices are
+unaffected.
 
-Signed-off-by: George Guo <guodongtai@kylinos.cn>
+Tested on Dell UltraSharp WB7022 (413c:c015, bcdDevice 0821): eliminates
+both cold-attach SET_CUR(PROBE) -EPIPE stalls and populates
+dwMaxVideoFrameSize (460800 bytes for NV12 640x480 IR) immediately on
+attach.
+
+Signed-off-by: Michail Tsapas <pro@tspmi.eu>
 ---
- .../objtool/tests/arm64/fixtures/pfe_orphan.c | 56 +++++++++++++
- tools/objtool/tests/arm64/pfe.sh              | 14 ++++
- tools/objtool/tests/arm64/test-pfe-orphan.sh  | 82 +++++++++++++++++++
- 3 files changed, 152 insertions(+)
- create mode 100644 tools/objtool/tests/arm64/fixtures/pfe_orphan.c
- create mode 100644 tools/objtool/tests/arm64/pfe.sh
- create mode 100755 tools/objtool/tests/arm64/test-pfe-orphan.sh
+ drivers/media/usb/uvc/uvc_video.c | 99 +++++++++++++++++++++++++--------------
+ 1 file changed, 64 insertions(+), 35 deletions(-)
 
-diff --git a/tools/objtool/tests/arm64/fixtures/pfe_orphan.c b/tools/objtool/tests/arm64/fixtures/pfe_orphan.c
-new file mode 100644
-index 000000000000..76dcf9803a77
---- /dev/null
-+++ b/tools/objtool/tests/arm64/fixtures/pfe_orphan.c
-@@ -0,0 +1,56 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+static const char __modinfo[]
-+	__attribute__((section(".modinfo"), used, aligned(1))) = "\0name=vmlinux";
-+
-+/* Match notrace with CC_USING_PATCHABLE_FUNCTION_ENTRY. */
-+#define notrace __attribute__((patchable_function_entry(0, 0)))
-+
-+/*
-+ * A PFE entry with no function symbol at its target.  Written by hand because
-+ * the compiler gives every function it emits a symbol.
-+ */
-+#if !defined(NEW_ORPHAN) || defined(PATCHED)
-+asm(".pushsection .text.orphan, \"ax\", %progbits\n"
-+    "	nop\n"
-+    "	nop\n"
-+    "	ret\n"
-+    ".popsection\n"
-+    ".pushsection __patchable_function_entries, \"awo\", %progbits, .text.orphan\n"
-+    "	.balign 8\n"
-+    "	.quad .text.orphan\n"
-+    ".popsection\n");
-+#endif
-+
-+#ifdef ADD_FUNCTION
-+
-+notrace int unchanged(int x)
+diff --git a/drivers/media/usb/uvc/uvc_video.c b/drivers/media/usb/uvc/uvc_video.c
+index a92a986..70f7303 100644
+--- a/drivers/media/usb/uvc/uvc_video.c
++++ b/drivers/media/usb/uvc/uvc_video.c
+@@ -2214,13 +2214,68 @@ int uvc_video_resume(struct uvc_streaming *stream, int reset)
+  *
+  * This function is called before registering the device with V4L.
+  */
++static int uvc_video_clamp_probe_ctrl(struct uvc_streaming *stream,
++				      struct uvc_streaming_control *probe,
++				      const struct uvc_format **out_format,
++				      const struct uvc_frame **out_frame)
 +{
-+	return x + 1;
++	const struct uvc_format *format = NULL;
++	const struct uvc_frame *frame = NULL;
++	unsigned int i;
++	bool clamped = false;
++
++	/*
++	 * Check if the default format descriptor exists. Use the first
++	 * available format otherwise.
++	 */
++	for (i = stream->nformats; i > 0; --i) {
++		format = &stream->formats[i - 1];
++		if (format->index == probe->bFormatIndex)
++			break;
++	}
++
++	if (format->nframes == 0) {
++		dev_info(&stream->intf->dev,
++			 "No frame descriptor found for the default format.\n");
++		return -EINVAL;
++	}
++
++	/*
++	 * Zero bFrameIndex might be correct. Stream-based formats (including
++	 * MPEG-2 TS and DV) do not support frames but have a dummy frame
++	 * descriptor with bFrameIndex set to zero. If the default frame
++	 * descriptor is not found, use the first available frame.
++	 */
++	for (i = format->nframes; i > 0; --i) {
++		frame = &format->frames[i - 1];
++		if (frame->bFrameIndex == probe->bFrameIndex)
++			break;
++	}
++
++	if (probe->bFormatIndex != format->index ||
++	    probe->bFrameIndex != frame->bFrameIndex) {
++		probe->bFormatIndex = format->index;
++		probe->bFrameIndex = frame->bFrameIndex;
++		clamped = true;
++	}
++
++	if (clamped)
++		uvc_fixup_video_ctrl(stream, probe);
++
++	if (out_format)
++		*out_format = format;
++	if (out_frame)
++		*out_frame = frame;
++
++	return 0;
 +}
 +
-+#ifdef PATCHED
-+#ifdef NEW_ORPHAN
-+notrace
-+#endif
-+int added(int x)
-+{
-+	return x * 3;
-+}
-+#endif
-+
-+#else /* !ADD_FUNCTION */
-+
-+#if defined(PATCHED) || defined(CHANGE_NOTRACE)
-+notrace
-+#endif
-+int target(int x)
-+{
-+#ifdef PATCHED
-+	return x + 2;
-+#else
-+	return x + 1;
-+#endif
-+}
-+
-+#endif
-diff --git a/tools/objtool/tests/arm64/pfe.sh b/tools/objtool/tests/arm64/pfe.sh
-new file mode 100644
-index 000000000000..3fe47d781fca
---- /dev/null
-+++ b/tools/objtool/tests/arm64/pfe.sh
-@@ -0,0 +1,14 @@
-+# SPDX-License-Identifier: GPL-2.0
-+# Print the offset of a section-relative PFE from its function symbol.
-+pfe_offset()
-+{
-+	local obj="$1" name="$2" entry start
-+
-+	entry="$(in_relocs "$obj" | awk -v s=".text.$name" '
-+		/\.rela__patchable_function_entries/,/^$/ {
-+			if ($3 == "R_AARCH64_ABS64" && $5 == s && $6 == "+") print $7
-+		}')"
-+	start="$(in_symbols "$obj" | awk -v f="$name" '$4 == "FUNC" && $8 == f { print $2 }')"
-+	[[ $entry =~ ^[[:xdigit:]]+$ && $start =~ ^[[:xdigit:]]+$ ]] || return 1
-+	echo "$((16#$entry - 16#$start))"
-+}
-diff --git a/tools/objtool/tests/arm64/test-pfe-orphan.sh b/tools/objtool/tests/arm64/test-pfe-orphan.sh
-new file mode 100755
-index 000000000000..7ff1527474dd
---- /dev/null
-+++ b/tools/objtool/tests/arm64/test-pfe-orphan.sh
-@@ -0,0 +1,82 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Some PFE entries have no function symbol.  If one object has only such
-+# entries, klp diff can't tell the PFE layout from it, but must still accept
-+# the patch when the other object shows the layout.
-+
-+. "$(dirname "$0")/../lib.sh"
-+. "$(dirname "$0")/pfe.sh"
-+
-+# pfe_syms <object>: the symbols its PFE relocations refer to.
-+pfe_syms()
-+{
-+	in_relocs "$1" | awk '/\.rela__patchable_function_entries/,/^$/ {
-+		if ($3 == "R_AARCH64_ABS64") print $5
-+	}' | sort | xargs
-+}
-+
-+# check_input <object> <expected symbols>
-+check_input()
-+{
-+	local syms
-+
-+	syms="$(pfe_syms "$1")"
-+	[ "$syms" = "$2" ] ||
-+		fail "expected PFE entries for '$2' in $1, found '$syms'"
-+}
-+
-+# Only the patched object shows the layout.
-+setup
-+build_pair pfe_orphan.c -DADD_FUNCTION
-+check_input "$orig_obj" ".text.orphan"
-+check_input "$patched_obj" ".text.added .text.orphan"
-+run_diff
-+assert_patched added
-+assert_not_patched unchanged
-+assert_reloc_count __patchable_function_entries 1
-+# In this fixture the input entry is relative to .text.added and the
-+# output entry is relative to added.  Check the resulting target.
-+offset="$(pfe_offset "$patched_obj" added)" || fail "missing input PFE for added"
-+case "$offset" in
-+-8) expected="- 8" ;;
-+0|4) expected="+ $offset" ;;
-+*) fail "unexpected input PFE offset $offset" ;;
-+esac
-+section_relocs __patchable_function_entries |
-+	awk -v e="$expected" '$3 == "R_AARCH64_ABS64" && $5 == "added" && $6 " " $7 == e' |
-+	grep -q . || fail "expected a PFE relocation to added $expected"
-+cleanup
-+
-+# Only the original object shows the layout.
-+setup
-+build_pair pfe_orphan.c
-+check_input "$orig_obj" ".text.orphan .text.target"
-+check_input "$patched_obj" ".text.orphan"
-+assert_checksum_differs target
-+run_diff
-+assert_patched target
-+assert_no_section __patchable_function_entries
-+cleanup
-+
-+# Without a valid PFE, reject a changed notrace target by name.
-+setup
-+build_pair pfe_orphan.c -DCHANGE_NOTRACE
-+check_input "$orig_obj" ".text.orphan"
-+check_input "$patched_obj" ".text.orphan"
-+assert_checksum_differs target
-+run_diff 255
-+assert_diff_log "target: no ftrace call site, can't patch"
-+cleanup
-+
-+# A new notrace function needs no PFE from the unrelated orphan section.
-+setup
-+build_pair pfe_orphan.c -DADD_FUNCTION -DNEW_ORPHAN
-+check_input "$orig_obj" ""
-+check_input "$patched_obj" ".text.orphan"
-+run_diff
-+assert_patched added
-+assert_no_section __patchable_function_entries
-+cleanup
-+
-+pass "orphan PFE entries do not affect unrelated functions"
+ int uvc_video_init(struct uvc_streaming *stream)
+ {
+ 	struct uvc_streaming_control *probe = &stream->ctrl;
+ 	const struct uvc_format *format = NULL;
+ 	const struct uvc_frame *frame = NULL;
+ 	struct uvc_urb *uvc_urb;
+-	unsigned int i;
+ 	int ret;
+ 
+ 	if (stream->nformats == 0) {
+@@ -2239,11 +2294,12 @@ int uvc_video_init(struct uvc_streaming *stream)
+ 
+ 	/*
+ 	 * Set the streaming probe control with default streaming parameters
+-	 * retrieved from the device. Webcams that don't support GET_DEF
+-	 * requests on the probe control will just keep their current streaming
+-	 * parameters.
++	 * retrieved from the device. Clamp invalid format/frame indices (such
++	 * as bFormatIndex == 0 on cold boot) before SET_CUR so devices do not
++	 * stall on their own uninitialized defaults.
+ 	 */
+-	if (uvc_get_video_ctrl(stream, probe, 1, UVC_GET_DEF) == 0)
++	if (uvc_get_video_ctrl(stream, probe, 1, UVC_GET_DEF) == 0 &&
++	    uvc_video_clamp_probe_ctrl(stream, probe, NULL, NULL) == 0)
+ 		uvc_set_video_ctrl(stream, probe, 1);
+ 
+ 	/*
+@@ -2271,36 +2327,9 @@ int uvc_video_init(struct uvc_streaming *stream)
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	/*
+-	 * Check if the default format descriptor exists. Use the first
+-	 * available format otherwise.
+-	 */
+-	for (i = stream->nformats; i > 0; --i) {
+-		format = &stream->formats[i-1];
+-		if (format->index == probe->bFormatIndex)
+-			break;
+-	}
+-
+-	if (format->nframes == 0) {
+-		dev_info(&stream->intf->dev,
+-			 "No frame descriptor found for the default format.\n");
+-		return -EINVAL;
+-	}
+-
+-	/*
+-	 * Zero bFrameIndex might be correct. Stream-based formats (including
+-	 * MPEG-2 TS and DV) do not support frames but have a dummy frame
+-	 * descriptor with bFrameIndex set to zero. If the default frame
+-	 * descriptor is not found, use the first available frame.
+-	 */
+-	for (i = format->nframes; i > 0; --i) {
+-		frame = &format->frames[i-1];
+-		if (frame->bFrameIndex == probe->bFrameIndex)
+-			break;
+-	}
+-
+-	probe->bFormatIndex = format->index;
+-	probe->bFrameIndex = frame->bFrameIndex;
++	ret = uvc_video_clamp_probe_ctrl(stream, probe, &format, &frame);
++	if (ret < 0)
++		return ret;
+ 
+ 	stream->def_format = format;
+ 	stream->cur_format = format;
+
+---
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+change-id: 20261226-uvcvideo-clamp-probe-defaults-ed279c99f2bb
+
+Best regards,
 -- 
-2.53.0
+Michail Tsapas <pro@tspmi.eu>
+
 
