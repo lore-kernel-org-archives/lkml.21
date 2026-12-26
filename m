@@ -1,105 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798321289;
-	b=YloPmQuoy+tCap2N/0qyioZ1vpc+Ecx+SxCQryQ2OL9N3dGFGQZGCsm67GA98uHm3jrp
-	 w36gWJrg44FdX+4iP+XiMJqN0JvBO8OPFbQ08hzNLJ2p/kRc4R4bq5G0JsMAnfjWaJDXl
-	 xi0CwT403mLFX6jnI2lsfgMmhzEn4abg0mPQbP2GlhFq5r82aHGXGGzsNeqL1UbTOUIZ6
-	 tLV9Mr4sVhbdOdBi1A/TzOtmttsW8nrMgha1Mji+wQtaM3KbwVesTYQKlcZxBZQJ4SMve
-	 +4PYFd8lqJc73TjUiCQ7aKxVekCREnVINL6HaAiEM5n8qo9B+09RjKvymr/TNS5fTeA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798321289;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=6RGJXeuBTy34FbY/4es4GLetQLzSOWRUFYDPJ15LY58=;
-	b=Q2O57cYK95YSPwBt7M1Ve6QzIvmrspJaCgMLHsLeMfYHMDKAXXyPS9MKWLr3vPNQqdt2
-	 4vtiunQP9FFYfr2dXyYo+Fn3HfRKTUwBKCeR6oRIcMhW9yMrzZvsn4yzyfYxx6gNYiXhe
-	 ilA3c3oJMjPLuEnu5owW9EpN3KjUxeRc/FydRzLeCyu77UJQcZTJf3vl/3rMJwqKHKqX8
-	 k5VjesPHl29Rqo37+K230Pc2idTo6BD0AoOK7wxUstTfAm/Jf7BP12etIfgNdId1gXJiY
-	 XwsXxq4usgztyl7yBWUyb1jlutM8kVaErBCqxkKFvsk8VnIiaxQar+UWPd5u6gwuEjw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bsiPdcQg;
-	arc=none smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798322105;
+	b=A3FMx3XMezqFtuNdr8blpdtNQGbGOW0uyP8/4eAgyhNC6iEycnei+JEBP9SJbnsfM0bn
+	 fYvxSYGy22OWtIMokJBre9v/dF2I7bEefH1+D8la6kCbWrqF+gkKe8aHTkrHNJKi4jb5j
+	 Rs2Isw8/N2Pf9DC2n3Szikkcgjfj6Pn2ZE7AeWf9F8HeAHMKDcC77UFqmII+f67TpHT8f
+	 mr0E2yPl7TYSHT+QDhyTjZA/0EigIW5+pXo5mCmVucm7hN/DOC1+XVRkJD0phCj+1R8Y4
+	 Tn/fpQ3DeLYSnE/5H14tqTyE8ao/pQqqSmXnyVTkgyQ5rBT2HTW+YVI8C6uX1lvXemA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798322105;
+	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-ZohoMailClient;
+	bh=OIhwihJ2SfySbdIShL7t7lVHrGcPLAkm16JlPb6SU9U=;
+	b=FmQcq1bRzt9z+fa0h+sx0yavfFKm5lQbFGOXWh+ArKur1I5zhK6XIBmNMo/7vofnEwvH
+	 Xy1ZF1NMUzCkwZlszAZMqZaLQqsY6j6iUDRywyQuuIcfJiXUAsEX3l6n9HPdzfcaDOEM6
+	 hxKmNqYGlse1+Mjx2XTDG7BTrk/faYcuFWqml8lQSGXvVZGyRQcjYOksj5WcYqQ4wHy4k
+	 oh35VxSlkDI6i5OMgxK9t8d84eXSR7SUl8R2B0oKBoZP3xEwlUXjEStOCJuuMdLeb0cAt
+	 k0XLRqKEyLh/PdoBq6ECM+WJfp+tuhYWMnkH/tBUHd3HUKv9h8cYVdR7Q1mMbFrjbpA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=YodVtq0T;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
+Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com [165.173.180.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D5E8606A334
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 21:41:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D5E8606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6349F606A31A;
+	Sat, 26 Dec 2026 21:55:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6349F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bsiPdcQg
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1d46385cc95so1053358c88.0
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 13:41:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798321288; x=1798926088; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6RGJXeuBTy34FbY/4es4GLetQLzSOWRUFYDPJ15LY58=;
-        b=bsiPdcQgrUO2cx30wZSWT1ZkDiHArV0gnAFBmxpby2PQBlpAvJwj+6gIe6bwz+t2D/
-         kJBay0O3mQ81CWg9X80XsyEl31ocnaCGTlc/zhxdyrKUhC1VtY/QHjzjJEOYudosK/L6
-         c2ZYAqL1c9ASrk9c5roKGK3sECGnUPftQWVAmVjdo7tZXsIZndaB7gUFLc+o1ukEsDXi
-         zRnOOJGBU6w+xpIJp3P3aFdfgyuHIz8SSfoGVYc4zsP70qt+MKFi4g4Qmo2aFNZ2jvm0
-         cW4DJkvTXVYTmvSegUd868DR/i9kO2KVMG4U16px1GeFLYYXaUkO3YnX6vSYzX94lmzR
-         rA2g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798321288; x=1798926088;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=6RGJXeuBTy34FbY/4es4GLetQLzSOWRUFYDPJ15LY58=;
-        b=jpGm8p51ac39MnndnfNKuVOr/YfaLLCq/XsgcLIE9M8Ot6hWuAI/+wl/4qDQmew+p/
-         qk8OcgdCCaIc74beYOEUqOl0BCPhp3aNWCBnfesq4BiN0bDfE9yt6XRnyiCHSMuBX1ZS
-         kX83HHecTXuEAPeS6wvzECvy6PnShCYV9Wfj+hkwvwvvGb6eF2VHLLdMBkRRzsnB1u/X
-         vBz+KrKZ/ftUGsvXVHGru+mRstmh+VxJxeCAtIW4RxvjyuSnRaVkdBdfqiO/pWAO2bIb
-         9xptT3nHQVK/Uenjb3CFPsbPfKdQFfD7XJ/hRgbr+H8cwexeOgEmeAYQ2Gm+KIkLb8pV
-         Tl8w==
-X-Forwarded-Encrypted: i=1; AL+hErHctvYBRdaQvbQK1ktTm05nPNvSEdmyAeEu4Z2u9/ZLDOrIS7kRfM2w/OtgNZ1aALamCl1yxVkgLtcK+V0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEpBJr9fRj7fPYWpqwWePwgOuiCydc0ImjGJd/l/rWRoKqsfixc
-	6EAG535GoueJfPXo23RfOQtHjHBZ1lQWhO0+eOEfihL4srDU7SFVbAR9
-X-Gm-Gg: AZFdTZdZgUinu4Q9QfHDa78UvpVQTkk4v71kdYeisQelY5Hjc37sGpY5FWNyf+fPhx3
-	qVuzD8yIayzy5oXOhvsVQ9OIafvDNd32qu63YVP4cYTvY9zwhlPCgI2t9avQ8uhhGBFlhs17mh0
-	OaSJLgmzoGh2X1ixjVbB+QO2o54IW7JOCs0c7cFxuvVcyA1krwYEEu2OsMKqUTZJJ3vNwvuoukw
-	SwfePxSyac+V1sv6hvToR4oIzy71uthkwEeW+uMUU5g5h4fat91H0pUZ2ebGY0JiJOrdWg9rFb4
-	YMFcyzrTafV94Zub7foRIbUKXQbxmF9QhPRuftGG2dPhZfxM4zWMwWJ9Bl7xe51rOBluw3t/PbZ
-	Edmpp709FtnXZLcxjqGs0ahXn67Rh6W/UmyO5zHnY7QeUUXXttrl9B38zwwW73T2f5fSsGM/MwH
-	JxXwiwrhGnvUwy1/z0YBENBf7ptfCnCPuN/Efu76p+836jYBR2TYDYvSs7PHQBkyn87OI7VhHRz
-	KFlbek6g54ZRBasmVFjkYYuBOKBOd1qL1IZYi9u9Ry5GOX7vH0DVmU7UfBcr/zEK2xgNMTCFxze
-	WgGsLTAUbmauB8o5ScUi/GZ0ezfbQbAK6KzHnl5M1GunUF0BM5tC5o8uXNq0unj7Fm0H15U5Rkx
-	PlimDqBL0v2yvRQPbe3PeVBQ4psFwA6YmcI4=
-X-Received: by 2002:a05:701a:6954:20b0:1c4:eeca:e052 with SMTP id a92af1059eb24-1c9b76f9530mr14898589c88.8.1798321287875;
-        Sat, 26 Dec 2026 13:41:27 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:9448:3a1:219d:d761])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c153320c87sm72724891c88.0.2026.12.26.13.41.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 13:41:27 -0800 (PST)
-Date: Sat, 26 Dec 2026 13:41:27 -0800
-Message-ID: <4751d3bfda711bf1ec2727368e5469f3@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Chen Zhong <chen.zhong@mediatek.com>,
-	linux-input@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH 3/3] Input: mtk-pmic-keys - Add MT6363
-In-Reply-To: <20261213-aries-keys-v1-3-1ba26a95e838@yahoo.com>
-References: <20261213-aries-keys-v1-0-1ba26a95e838@yahoo.com> <20261213-aries-keys-v1-3-1ba26a95e838@yahoo.com>
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=YodVtq0T
+ARC-Seal: i=1; a=rsa-sha256; t=1798322089; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=TrjBJI8p7BG8MYnC2ZQgK5zPbya3y5gWTW0eRa6J/LyjLQfTFax619lZB/CTS/0PGjxcE27TLMStd2lq2n5UHkk6lLAtM0CTVkw9KBW2lbEmDH8OR0rdZch4+iJUnNF94D0YU+k3TmSHswlNRAaiuiL505X8IvU29e/OFBuZjeo=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798322089; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=OIhwihJ2SfySbdIShL7t7lVHrGcPLAkm16JlPb6SU9U=; 
+	b=OuD8mcI1zthsyw5/Lki63blZ0lPWUv3Gd3jpwfk65nsUYBdCcAfWsNfCYMeUZ3BKefx8swaupWbaOMigEQFfktYPHLF1sKFnVdwF319C0j9I+fCvcgsnKcKB94EfJvpNvB913PL+EG1cUAPQEpd67w+h/9vReOQQB3GBuH8VqK0=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=YodVtq0TsrURDPYpdkztM5IdY6ggt9A+uU5t7TisHorT5cz/woYMr3gl0KdCU+kJUdICy5ItHGiAfXgSX7vmUqbbDUytZSNHpIu5ESaH4/YIzUjH9ro4cJKY5TiUrlRK/zoIH+tucvHvZyOMm8Jb/E2mNp1LmdamTtI+fbR2yFx0XlH+BlFk0Cq5T7/KO3DoYNktmpxkBC6B+rcQBWAfoXAPKaBaAvw4F4/d4a0MrlvHxGS7maOcwG+acWS52i8ETFf5xvk2ccg3+L4FCRPpUAHA+0/q66SShs/p2RzWT8QYiRhHkw1Jqk78A3VbtTtNL276L3C1Y+jbWSzPyJPFcQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=OIhwihJ2SfySbdIShL7t7lVHrGcPLAkm16JlPb6SU9U=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798322085058200.54032935422504;
+	Sat, 26 Dec 2026 13:54:45 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,88 +56,136 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Subject: Re: [PATCH v7 1/3] platform/x86: x86-android-tablets: Isolate
+ optional GPIO IRQ clients
+From: Rong Zhang <i@rong.moe>
+To: Maurizio Casciano <mauriziocasciano7@gmail.com>
+Cc: hansg@kernel.org, mpearson-lenovo@squebb.ca, derekjohn.clark@gmail.com, 
+ i@rong.moe, linux-input@vger.kernel.org, ilpo.jarvinen@linux.intel.com, 
+ dmitry.torokhov@gmail.com, platform-driver-x86@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261224232935.572695-2-mauriziocasciano7@gmail.com>
+References: <20261224232935.572695-1-mauriziocasciano7@gmail.com>
+ <20261224232935.572695-2-mauriziocasciano7@gmail.com>
+Date: Sun, 27 Dec 2026 05:54:38 +0800
+Message-Id: <179832207881.25444.16029585355801433909.b4-review@b4>
+X-Mailer: b4 0.17-dev-106ec
+X-ZohoMailClient: External
 
-On Sun, Dec 13, 2026 at 02:04:21PM +0530, Venkat Yadlapati wrote:
-> Add the keys of the MT6363 SPMI PMIC. Its parent is a plain regmap
-> device rather than an MT6397 MFD. The long press reset is configured by
-> the bootloader and left alone.
->
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Hi Maurizio,
+
+Thanks for working on this.
+
+On Fri, 25 Dec 2026 00:29:33 +0100, Maurizio Casciano wrote:
+> A failure to instantiate an additional peripheral currently tears
+> down working clients as well. This one-shot platform probe cannot
+> retry deferred GPIO dependencies. Let boards mark a GPIO interrupt
+> client as optional if its driver sets the IRQ trigger on request.
+> Release its GPIO on failure, including failure to map the IRQ,
+> and clear the failed slot. Avoid changing the trigger before the
+> client is registered.
+> 
+> The Yoga Book needs this for its headset detector, which depends
+> on a GPIO controller unrelated to its existing fuel gauge.
+> 
+> Sashiko highlighted the failure path. OpenAI Codex assisted
+> with implementation, testing and the commit message.
+
+This paragraph should be moved under the `---' below.
+
+> 
+> Signed-off-by: Maurizio Casciano <mauriziocasciano7@gmail.com>
 > ---
-> diff --git a/drivers/input/keyboard/mtk-pmic-keys.c b/drivers/input/keyboard/mtk-pmic-keys.c
-> index 401e7143185e..a2541851cb19 100644
-> --- a/drivers/input/keyboard/mtk-pmic-keys.c
-> +++ b/drivers/input/keyboard/mtk-pmic-keys.c
-> @@ -56,6 +56,7 @@ struct mtk_pmic_regs {
->  	u32 pmic_rst_reg;
->  	u32 rst_lprst_mask; /* Long-press reset timeout bitmask */
->  	bool key_release_irq;
-> +	bool parent_regmap; /* the parent is a plain regmap device, not an MT6397 MFD */
->  };
-...
-> @@ -134,6 +135,23 @@ static const struct mtk_pmic_regs mt6359_regs = {
->  	.key_release_irq = true,
->  };
+>  .../platform/x86/x86-android-tablets/core.c   | 32 +++++++++++++++++--
+>  .../x86-android-tablets/x86-android-tablets.h |  1 +
+>  2 files changed, 30 insertions(+), 3 deletions(-)
+>
+> diff --git a/drivers/platform/x86/x86-android-tablets/core.c b/drivers/platform/x86/x86-android-tablets/core.c
+> index 2c262f117235..3f97499993a1 100644
+> --- a/drivers/platform/x86/x86-android-tablets/core.c
+> +++ b/drivers/platform/x86/x86-android-tablets/core.c
+> @@ -203,13 +203,29 @@ get_i2c_adap_by_pci_parent(const struct x86_i2c_client_info *client_info)
+>  }
 >  
-> +/*
-> + * MT6363 (SPMI): long-press reset is configured by the bootloader in
-> + * STRUP_CON11/12 and left alone (pmic_rst_reg = 0).
-> + */
-> +#define MT6363_TOPSTATUS		0x1e
+>  static __init int x86_instantiate_i2c_client(const struct x86_dev_info *dev_info,
+> -					     int idx)
+> +					     int idx, struct gpio_desc **gpio)
+>  {
+>  	const struct x86_i2c_client_info *client_info = &dev_info->i2c_client_info[idx];
+>  	struct i2c_board_info board_info = client_info->board_info;
+>  	struct i2c_adapter *adap;
+>  
+> -	board_info.irq = x86_acpi_irq_helper_get(&client_info->irq_data);
+> +	if (client_info->optional_gpio_irq) {
+> +		const struct x86_acpi_irq_data *irq = &client_info->irq_data;
+> +		int ret;
 > +
-> +static const struct mtk_pmic_regs mt6363_regs = {
-> +	.keys_regs[MTK_PMIC_PWRKEY_INDEX] =
-> +		MTK_PMIC_KEYS_REGS(MT6363_TOPSTATUS,
-> +				   0x2, 0, 0, 0),
-> +	.keys_regs[MTK_PMIC_HOMEKEY_INDEX] =
-> +		MTK_PMIC_KEYS_REGS(MT6363_TOPSTATUS,
-> +				   0x8, 0, 0, 0),
-> +	.key_release_irq = true,
-> +	.parent_regmap = true,
-> +};
+> +		if (irq->type != X86_ACPI_IRQ_TYPE_GPIOINT)
+> +			return -EINVAL;
+> +
+> +		/* Leave trigger configuration to the requesting driver. */
 
-Leaving intsel_reg and intsel_mask as 0 still causes
-mtk_pmic_key_setup() to call regmap_update_bits() on register 0x0, and
-_regmap_update_bits() reads the register even when mask is 0. Guard that
-call with "if (info->regs->intsel_mask)".
+So the optional_gpio_irq flag has this side-effect, which is neither
+implied by its name nor documented. It could become a trap in the
+future.
 
-Move MT6363_TOPSTATUS to the top of the file, or pull it from the
-MT6363 registers header once the MFD series lands.
+> +		ret = x86_android_tablet_get_gpiod(irq->chip, irq->index, irq->con_id,
+> +						   false, GPIOD_ASIS, gpio);
+> +		if (ret)
+> +			return ret;
+> +
+> +		board_info.irq = gpiod_to_irq(*gpio);
 
-...
-> @@ -348,8 +372,13 @@ static int mtk_pmic_keys_probe(struct platform_device *pdev)
->  		return -ENOMEM;
+I think it's harmless to preserve the error message in
+x86_acpi_irq_helper_get(), but replicating the subset of its code drops
+it.
+
+This also cannot work with the free_gpio flag in case we need it in the
+future.
+
+For scalability, I'd suggest:
+
+- Add a new flag to x86_acpi_irq_data for skipping configuration
+
+- Extend x86_acpi_irq_helper_get() to return gpio and skip
+  initialization when the flag is set
+- Alternatively, you may also:
+  - Extend x86_acpi_irq_helper_get() and rename it
+    __x86_acpi_irq_helper_get()
+  - Add a new x86_acpi_irq_helper_get() wrapper which keeps the current
+    function signature
+  - Add a new x86_acpi_gpio_irq_helper_get() wrapper which checks
+    irq->type and returns gpio
+
+> +	} else {
+> +		board_info.irq = x86_acpi_irq_helper_get(&client_info->irq_data);
+> +	}
+>  	if (board_info.irq < 0)
+>  		return board_info.irq;
 >  
->  	keys->dev = &pdev->dev;
-> -	keys->regmap = pmic_chip->regmap;
->  	mtk_pmic_regs = of_id->data;
-> +	if (mtk_pmic_regs->parent_regmap)
-> +		keys->regmap = dev_get_regmap(pdev->dev.parent, NULL);
-> +	else
-> +		keys->regmap = pmic_chip->regmap;
-> +	if (!keys->regmap)
-> +		return -ENODEV;
+> @@ -539,7 +555,17 @@ static __init int x86_android_tablet_probe(struct platform_device *pdev)
+>  
+>  	i2c_client_count = dev_info->i2c_client_count;
+>  	for (i = 0; i < i2c_client_count; i++) {
+> -		ret = x86_instantiate_i2c_client(dev_info, i);
+> +		struct gpio_desc *gpio = NULL;
+> +
+> +		ret = x86_instantiate_i2c_client(dev_info, i, &gpio);
+> +		if (ret < 0 && dev_info->i2c_client_info[i].optional_gpio_irq) {
+> +			dev_warn(&pdev->dev, "skipping optional I2C client %s: %pe\n",
+> +				 dev_info->i2c_client_info[i].board_info.type, ERR_PTR(ret));
+> +			if (gpio)
+> +				devm_gpiod_put(&pdev->dev, gpio);
 
-We do not need parent_regmap or struct mt6397_chip at all here.
-mt6397_probe() gets its regmap from its own parent, so trying
-dev_get_regmap() on pdev->dev.parent and falling back to
-pdev->dev.parent->parent works for both SPMI and PMIC wrapper devices
-and lets us drop linux/mfd/mt6397/core.h too.
+It's very ugly. A failure inside the callee should finish the cleanup on
+its own instead of leaking the job to the caller. Could you move the
+devm_gpiod_put() path inside x86_instantiate_i2c_client()?
 
-Kconfig dependencies need to be updated to allow selecting this driver
-on SPMI-only systems.
-
-mtk_pmic_key_setup() hardcodes IRQF_ONESHOT | IRQF_TRIGGER_HIGH,
-overriding DT trigger flags on MT6363. Existing irqchips do not
-implement irq_set_type(), so pass just IRQF_ONESHOT.
-
-Please respin once Angelo's SPMI MFD v13 lands or settles on the IRQ
-handling.
-
-Thanks.
+If you don't want to introduce goto paths, try DEFINE_FREE().
 
 -- 
-Dmitry
+Thanks,
+Rong
+
