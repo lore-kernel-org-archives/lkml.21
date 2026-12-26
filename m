@@ -1,94 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.90.161
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798317986;
-	b=v4BCl1AqqGjwEcHKbgDAIIZyQKoeo1oSpCMHW3I4WfwDqS/l3DM2Evl19IRCqmWWKXvD
-	 E0+pzdoOqZBk4qIzM3mZvWyx180A/QTVP1zEKq3EFqOXNIYdGWv9PVIOoSxu38bFwd5UR
-	 gVr1CyGUQCTdbwKuHQW/TxDnbGUo66AfiEK9NyFkYAu+P4nfyXAadGM9PfKsUA6GnFfyh
-	 gnIyEFfCnBv9q2N0gAKtTdDM8cuQvPxr+RqPMBXS3vs5WuiT+lk+L2H3puuzVMTty8m3m
-	 lQzXr/7px+QOlMD6UeoCEBCxYsI2JRQNLwzKWEjGGF/El1f5JsxrbqkMxJ2AUFjSiZg==
+	t=1798318123;
+	b=J7uaRhN+nBLzGHRm7w4fhof8lwpKEpfrPx2KimJx5mpQ0lu843BOF4RBpeeXmcZw4JAc
+	 BfohWG9+yDxIKSsclFV2aa79L+8cMs8Jzh3Ic2WuJ5g62BQHYWas/2hmmYF2GplwT8KFk
+	 t4d20lA5azQyt39j8G2N9PvJQT1Ay0/qOgJhuKMldP5s7FQKWJoejphBZIF2AYlCWSlxZ
+	 /QILzytw8JCoXCGqvpEsO/nxkbet9w29uCJ7qfl+qdtv3J/w1KooSgKj+X789wXyb/pI4
+	 Be12zzzelgkM5/X4cUIOOKD82CXnj+/IjSqOaZQrspsVjJijI3ZmifUtl2NzN4W6M/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798317986;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=yQDvC3HdUzopw8UW7gTtQ11S3fFcp/ZO0PR9ixx4hkI=;
-	b=F0r75AwzgyyHGmuHTT5i9Gu3Ar+5maSqoBDyoafu978VEdvfHdP/6QZH3+5wXYp1rdWe
-	 3oaIWvkrUBh0w4U4Wo8cSyYWwPrFlH9dKPAJIw3dUtBriZbaVpZV6O09DgzCe2SUkNjEo
-	 Dl78F5ez/puv3b4xpGNv3q0OVCq9hdOJAQdQwXt/rPALazYgUmBjyD6WS/yZq9RlTuHFJ
-	 Xd/KxHvF0m68XAMx2XPHQfc+Tn2hqnd++sNCSlVxotBJG05K14MEo+kkt7z59d2phswWJ
-	 e8Vi6qKoxUqKg7Zq8Sbvc6dwfrdXenm/KekqPxrGq+Y5koIKt7YrK8Htbq0KdtOtowA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798318123;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Info-Out:X-Proofpoint-GUID:X-JNJ;
+	bh=zfzeFCfV8HC+LIZrly410psL/h5OnJxSpl+VTc5bpRc=;
+	b=4BApPVePeHSE80azy5zfuiMme0CKyUnroay86n8c6Ke7aV0q+8hc2+lTNo8ib0ORp9td
+	 d2OQgyByeZSnX0I4+YlTZYADUSazYNnqaly+/8FUeAPwRXghSbT6+eEr0fLkYH507N8oD
+	 48Xco4HXhWab+S3xEsDpRxi2uYiP5amjh1yuJgWgsClejkTMJj8Y0r/KXtZigR7Uc5hWm
+	 57r52pUAjGJM89fE7ifLC0p2nERb8s/gYYKqJfZHF2FE49Thii3PO91P00ZNvF1AY4jqM
+	 y0g6WMyQvA+l9zMS5GDI4+j89LZhSXTcCbm3NJEtUMk8pZ0Bwoxg3Kytkhe2aC2RujA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ySHZFxXn;
-	arc=none smtp.remote-ip=209.85.128.177
-Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=dxdmail.cc;
+	spf=pass smtp.mailfrom=dxdmail.cc;
+	dkim=pass header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b=dsC3bHF+;
+	arc=none smtp.remote-ip=57.103.90.161
+Received: from outbound.ci.icloud.com (ci-2006c-snip4-11.eps.apple.com [57.103.90.161])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A1BE606A336
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 20:46:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A1BE606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85D85606A320
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 20:48:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85D85606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=dxdmail.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dxdmail.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ySHZFxXn
-Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b9638d228cso2158667b3.0
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 12:46:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798317985; x=1798922785; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yQDvC3HdUzopw8UW7gTtQ11S3fFcp/ZO0PR9ixx4hkI=;
-        b=ySHZFxXnMJXWltp6vDPvI+5YYXubWOH5HK8MoRa8oYr3GG+o/GUR0EUzVFUfUqcoWH
-         GbeYoql0DLGU4f4+K4dOW1Jlritl4SZVfqph5/9sVapvadW4oW/Yc5eFuOgqOr9Y51EL
-         NkdUVa7at5PydUgAYKusLs1VCx4muMLa+m4a0ax8CCXMaR8kxIolcy6r5EIR6jNDJZjn
-         pGGgIKQ9TJ43z8l3zI+OG402LPs35kFpEF/0sD/juzfaeVcQdJoT+E46Gh9j1DqcfuXg
-         jT1gH/Q6Wv8acgPiS6mO9TbmN3DWUrQZGxHO0hnSQl/u+Bg170AR2Vy7U+Q9e3OZh7IE
-         xOng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798317985; x=1798922785;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yQDvC3HdUzopw8UW7gTtQ11S3fFcp/ZO0PR9ixx4hkI=;
-        b=FLSziGEtEeU/A75YUCLIQb1/HJKQYFR2O9ePf4tITwlsxDW6NDXFixIC1B7iVvGaMA
-         bvdciSCUjwW6SyVpHAgQmc8wl3tSv4sKv8wywZ6tcLwhkIP45ACO6L66qE2vNdyXc2hE
-         qRwhEHg0X7LEoJtRh4KUFgZYj8Py7rTY7DJWOnfRdfbgla2XizkFOpZaGjqzd9Ohy0P7
-         wIY9DB4fkh4AadzuXD5NPv++cIN5MkLrLjRHGTZaGVJRfzj7tZS5AMVKN7jpuuxwEu2J
-         nZ0Wd3tprTS7ZpuCFV/1IdpZVig6Q937qtW3w6Zei6BDFDz146NNYP9kabFpe/+IwHav
-         ARFA==
-X-Forwarded-Encrypted: i=1; AL+hErF1jVyNmnihlyv12B3DVHo7CUbjji4h4KR9+C3XncmD5IjG6jTdrlzRlQsvf69i1g9RK2ZjmYsfpvDXm3E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGf+Io1cIQm+MV8/9sF/hDe+0J7VrZNQK2QirIalyHUaaCPjyLM
-	49jtBCxXtW+kVCl6K7REht5SRHpS48whuqfvzrAulYtUmuK3kT2LRSh4
-X-Gm-Gg: AZFdTZej0BpOE6pJNGjK8HS29+0bgyZ7JsWF+HsoubUzgvxu3/vncHMc9nsSHxCafFs
-	iOsrJcZFrvYdV0uFz0V+USLHtR4LPsXved+e+Pr4MA94W9WHBPxoHGkJCXVu5EQ40/P2pnwp8IF
-	f8UreWMmkER+DEO5mhbd2YW1XjUNEN+Puqq8JAuQv/vEb6q3RQgMH4sPj+y1zn5iHtUxyE0nSqq
-	T4yzL4VTKvUkQpCVEE7oHWQUP2HG+rjfdeehTgXt+rNAmR1UoRP0CDIfMphLU5Oq2jFmBtB/Bbj
-	4JxPOjvJzHrtS6rcTF8n9uO+Q6BEzC3cqtmh8nFHCLB9RmYPdEya/LCoFx2NlpW9geFbpWN/I8N
-	Nsis0WJKeMKN86EO5vfGNOigajfLijjMz3SuWyuPxz5ZJbuSs0mrOXlf1h8Kl5FAjCPfwkOkSwg
-	c7iNhOdt5j7Sa1obPWZ48E0xx+1hIKAixW6EV/hthe3eSYqGRgmvPzUWO8N6oMp0uJLc4GFqGea
-	+8SI5QH9ANY6Zsa/fYrbgJecbgCTZZN7pU/vXTOY6yIXQlmcf1M81imVpX5u32Un5awKs2QIkTR
-	omMr2VabLlwX9N+0jjg0FMayR7O5D7upsBr42z/Hq1sq
-X-Received: by 2002:a05:690c:3012:b0:8b5:3360:f29f with SMTP id 00721157ae682-8b911a3d3efmr63812207b3.14.1798317985488;
-        Sat, 26 Dec 2026 12:46:25 -0800 (PST)
-Received: from beelink ([187.13.208.246])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d94be5desm10046712d50.10.2026.12.26.12.46.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 12:46:25 -0800 (PST)
-From: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
-To: Justin Sanders <justin@coraid.com>,
-	Jens Axboe <axboe@kernel.dk>
-Cc: linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] aoe: limit data frames to MAX_SKB_FRAGS sectors
-Date: Sat, 26 Dec 2026 17:46:09 -0300
-Message-ID: <20261226204609.1336984-3-qwe.aldo@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261226204609.1336984-1-qwe.aldo@gmail.com>
-References: <20261226204609.1336984-1-qwe.aldo@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b=dsC3bHF+
+Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-central-1k-60-percent-10 (Postfix) with ESMTPS id B87C418001BC;
+	Sat, 26 Dec 2026 20:48:40 +0000 (UTC)
+X-ICL-RepId: 01a2b41c-dee2-74c2-9e7b-55f66aad7484
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dxdmail.cc; s=sig1; t=1798318121; x=1829854121; bh=zfzeFCfV8HC+LIZrly410psL/h5OnJxSpl+VTc5bpRc=; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type:x-icloud-hme; b=dsC3bHF+n/UoNS5rqW4vnqq2NiWQ1ciF4mmrsuKHCSiaEtm+Mk3F1OJ+KGkKI7zVYyyoI/dvpOp2eJrziAbcc0GhuUrK2lYcypCAev2EJaa9beAyW0bEeI9PEA9hZdpH8pGubyTIaRiswCI38IkytQfgqV08uxUwCK1YxTbtOfi/wi0lmmsKje0mNZsS2YgRe93Df14JXXAdwSzVKeV6zq8mzM3jNB0uhrrEzM2nTFPz+5tQsjXQcKXGq810AvNksOEqpUJlTLAF9fGDpiPy1Jl2iRGHXhqwL6BOkP1DVtoMjNucJZP03HFYot/u/uUkSbVAAjDZzbafRG4omJqjpA==
+mail-alias-created-date: 1790174225171
+Received: from [192.168.178.181] (unknown [17.57.156.36])
+	by p00-icloudmta-asmtp-us-central-1k-60-percent-10 (Postfix) with ESMTPSA id F3CCF18000A1;
+	Sat, 26 Dec 2026 20:48:38 +0000 (UTC)
+Message-ID: <3e0da81c-2a4a-4047-bba8-15b872370d77@dxdmail.cc>
+Date: Sat, 26 Dec 2026 21:48:37 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,56 +56,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] media: i2c: Add SK Hynix Hi-1337 image sensor driver
+To: Hans de Goede <johannes.goede@oss.qualcomm.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: Venkat Yadlapati <venkat.yadlapati@yahoo.com>,
+ linux-media@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261226-hi1337-v1-0-0304832682ab@dxdmail.cc>
+ <20261226-hi1337-v1-2-0304832682ab@dxdmail.cc>
+ <1cec0ad1-db97-4a86-bace-82edd9031608@oss.qualcomm.com>
+Content-Language: en-US
+From: Nizat Mikayilli <nacht@dxdmail.cc>
+In-Reply-To: <1cec0ad1-db97-4a86-bace-82edd9031608@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: 6O5QszfakWWkUcSnCx4mALSxzUV8ZOm6
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDA4MiBTYWx0ZWRfX1djsMGuyMs0y
+ vSTMkgL1vMyoinUEPf20KiAqkegROKuJYBN0NEnpRCZexuaGgp6oNOQKo3XHQu5yXnQEGR00xq0
+ /l1nkAmUJLZVWxeVNVX4g05zJCI4zaQ2RPx1LhtfNyL1PVSmWKbHG3qkXRRTCAT0U/OXYh/NBWr
+ KczfqeWHQZgtmA6NY4qMCzP1Q31E7IyX3/B5T+cnUviXOn/TqIzIqRxrUtQxB0du/z/IStvBjeq
+ ynxHtz2j77FebjHkenQHr0AOEkMaa/GKfCgPSqWlTlIhjr0WwB+4/gQZQV87tSa6xqCJsodB8uB
+ G3TIJbpQNHwzWq6+BEUn2OLWCrB3DKQvuTcRd0SJXBZrks9ecsVzUOv3xhH4Y8=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDA4MiBTYWx0ZWRfX6Yp5zPetTwUL
+ Dgi097zUMZKVdzs+vzkOTVqf1zROcT2tY+3xHM2hl6Z9Uk4D3KOm4FvkbH53/dVZPvTStISq+g8
+ 0Hle/0haxEcyM6wORVtcEYzbM5yiIqU=
+X-Authority-Info-Out: v=2.4 cv=Cv8q4X4D c=1 sm=1 tr=0 ts=6b302829
+ cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
+ a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=IkcTkHD0fZMA:10 a=MKtGQD3n3ToA:10
+ a=1oJP67jkp3AA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=Lz8lNifEoAKVmCoaIBl5:22 a=BNv5N7yem5ZazZjAFbAa:22 a=b8iX37R2JA2j8srVOXgA:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: 6O5QszfakWWkUcSnCx4mALSxzUV8ZOm6
+X-JNJ: AAAAAAABai/jBBVsqlgflxgHNsvfdXBp8U5X81ab3BhgqT0zZ3pDL0vwPuBuUYR5QY5yGx
+ 2YpWkTy0eYU37TUHNJmI8w9oAr7m8qWVmNMNSA/T6mPL/uE4S9N0n9Kat++7dLIfHv0vkt
+ PYoZ3pYxe25h0hBWCgyS2AAxB/3Q7vPexN1UxE3dhT8/SaXigFIuCKYpRVfJA2Ec++wuKI
+ DyoPaxsAUj7+yKjT9pE4h0B6J1Tfsg3ecwX15XFB3n8SIO7YzkIhftQ8TV3b4Mu0Yk/iC+
+ T63kNa5XKxVLlf4FWZP5VFGqjD7cj6Sm7Xpt0fuAigOaCDu3Ppl/3/5hm4gCSsu3L1otEE
+ Tz3zKEcXqFUZK5JjZM1SIa5wdJGU3YNImHrqKsBMzfDSBSl4b7snhvCJoc/yeO6f++c0tK
+ QPmM03jXinJPOZP2OOcar5qZzXKKLBz2yB+2rFC22+HtHo1kKmNPeTFgGS1KqxWox9W5Wa
+ VFBaOyfYzYd40nZg5C2ZkR9AfWN/YZGsXc0wXfL6VuWXKcPYg0W73YZ7BGorh3sFqTlPmS
+ 0LIKJjKdUmG/aqlqe4vwhQSLH7pTJWKXX+374s3wh8SMNqc+/T+Rt5XV9WW3HgFvFdX8hs
+ QCsevbvIV1RI5LDOcalsuNRdFeC3M/g0mR5v+1EMboD+7hldf2b+VNQ4Rq0rXjRnZ6paAr
+ /UxDTjUJ+QXVR+BrYx7PpnlgHXz9XHYdy0DDqEKVqUcFAi+x+z8ev/Y2OVvPAhX9tFiVgB
+ 2Lf/T8MLMzg9hqNmNuc4iziUfgAr99W8GwwLZKVfSQuspnmHBJAGYgjZgwtNe+03XHPHfP
+ X2vYRFQAb6OFBUkMuHhEZV+iwk8xtBvtfgIpsampS5hXhUGtN4f3HLivgGA/15ALZCNy7z
+ GJc3PVhKttpX3rUbX2H8LQxh96tiZ/m35aRvf4FxmAZUnrzwz+xyKNX5hiR6OG7rfoRQww
+ sT8diTdIiWaBRgaDFW7P36hM7a4ld8PUFvelst9OrbyAw7XVqEqKvEuWPWGZgLEIDiXgfi
+ oReqj0ih/acSTH/bT5QZztaJWJZo2zBshyknYtTTt/HkJnUOJ3NKptS9KSACkcs4mBl+9A
+ enWJ4kd8A3z1rp4btUZQZwu1TnT6HzsuPQuYeH21dpmGMG/f5bjdwb6fbi+89sqxHVG3Rt
+ bPJUH1pJE/nL3u+st+ZsQaFNRGODZ4EhmYwEkHndm9uODHT+A8Ygv9roXymjrf1jjXDP7+
+ qgzs1b1ppYG9Lsg5aNp164fV/L34p1379X3dQh8NetHh4uoWwJemdwAm24y46d+2jN6o+R
+ waVfmRB4Y+RfjEfiU3t6NPvwqNPbl+WeqGOwhjEjFnPH1DXgg=
 
-skb_fillup() adds one page fragment for every segment of the bio range
-that a write frame covers, without checking the number of fragments.
+> So despite the merging of the v4l2-ml-sensor helpers not being a done
+> deal yet, I hope you can give converting your driver on top a try.
 
-The frame size comes from the sector count in the config query response
-and from the interface MTU. With an MTU of 9252 bytes or more a frame
-can carry 18 or more sectors. A direct write made of 512-byte iovecs,
-each in its own page, then needs more than MAX_SKB_FRAGS fragments and
-skb_fill_page_desc() writes past the end of skb_shared_info:
+Hi Hans,
 
-  BUG: KASAN: slab-out-of-bounds in ata_rw_frameinit+0x108e/0x1620
-  Write of size 8 at addr ffff888007fbcc80 by task kworker/0:0H/11
+Thanks for the quick look. Sure, I'll convert it and test it on the tablet.
+If something doesn't fit or breaks, I'll write it in your thread.
 
-The queue has the default DMA alignment of 511, so every segment is at
-least 512 bytes long. Cap the number of sectors per frame at
-MAX_SKB_FRAGS. Frame sizes for MTUs up to 9000 do not change with the
-default MAX_SKB_FRAGS of 17; with a larger MTU a frame now carries at
-most MAX_SKB_FRAGS sectors.
-
-Fixes: 3d5b06051cd5 ("aoe: for performance support larger packet payloads")
-Cc: stable@vger.kernel.org
-Signed-off-by: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
----
-Testing (QEMU, base a79543c10b20, KASAN; veth pair with MTU 65535 and a
-user space AoE target that advertises 255 sectors):
- - unmodified kernel: one O_DIRECT pwritev() of 18 iovecs of 512 bytes,
-   each in its own page, gives the KASAN report above.
- - with this patch: the device uses 8704 byte data frames, and writes
-   of 16, 17, 18, 32, 64 and 127 such iovecs and a read of 127 complete
-   without a report.
-Not tested: real hardware or a real AoE target.
-
- drivers/block/aoe/aoecmd.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/block/aoe/aoecmd.c b/drivers/block/aoe/aoecmd.c
-index c7f7621..401160f 100644
---- a/drivers/block/aoe/aoecmd.c
-+++ b/drivers/block/aoe/aoecmd.c
-@@ -1599,6 +1599,9 @@ aoecmd_cfg_rsp(struct sk_buff *skb)
- 	n /= 512;
- 	if (n > ch->scnt)
- 		n = ch->scnt;
-+	/* skb_fillup() may need one frag per 512-byte segment of the bio */
-+	if (n > MAX_SKB_FRAGS)
-+		n = MAX_SKB_FRAGS;
- 	n = n ? n * 512 : DEFAULTBCNT;
- 	setifbcnt(t, skb->dev, n);
- 
--- 
-2.53.0
-
+Best regards,
+Nizat
