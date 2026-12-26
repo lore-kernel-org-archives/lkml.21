@@ -1,79 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798309847;
-	b=kEmGY0HbueGlW8rwRsT0ikelW5FtmCxbhsEngDAexUOz0JiX4nmFyXWKrUcQ50iYl8yw
-	 GALz1dDRf5j6Ziq0QsihXK5H3vqAhLynmW3KKanh6WtCzzOtrD20kobPttH8a99UQvfFN
-	 C3+T7UPcLrby0gNHzYYTi6LuvFKD0Kmzp7hDAZSQ6Gl0yxo7uCE3JCIWBHXAdg+35BjGZ
-	 Pt9Q/GPztK3u5JoG3Q4+JkFWrX8IW2GJV/w/asEwobEQ6sxNoQRdnpDWzIO0S8durd4NF
-	 dVF6wZEb0rQbeJERkd1Cl/0acnNv8KrjJMSL8yF3sF7lfr1l35GHCzsvHaw/a0u/aiw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798309847;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MzakwAnmIMyi4+ljeUTlc9vdD8BdYfywJ3Lmu6ZGW6g=;
-	b=s9S8EZ0kZIssl4ss11agHLiJOyZhpUq6Bke2r6Xse12WeRTcoH6gRi3zhKvdZH6jTaiw
-	 L7OQRcnuIobN0gTeRlzJExa0QtqEmTqQ8aQ2iUm1hEwcCpr8l41P+kvJZqh+C83Iow3IV
-	 p96RwEIaeHvYPlPWy3WCeji+zwn2YTwaxCe8qBTj+hjwmfOBEFX5EOWI9U9GaycMNVGLX
-	 SUbMqUN1ZzIltNs2peQdKNYo+XKIXel15iqRwlMg8HxwS2NtGqDmFtPtZGy4FEZPCt5Oh
-	 DY/GUNaPAZMUVgzDYJg5F7a5LTUuVR3DARXS3USwpMA4poFgtdjOJmb4PrUlhD5RGGw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P0U4vQN6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.98
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798309954;
+	b=5e1y2dsdb7C47qH1/p1QcuFgF50TmtoPAKC0Y3AnvvHCVLEEzFFxZ6nZl1zcb0vHD0yR
+	 MM3s3/EN8hB88HvRpVRblUYSqLb6j9uInfAgd110X1z+vSft52OULgSNruD4IvzUs8n5I
+	 ypi80gsbBUCqNQiZESc1FJHqIaW7k8sbkoa2dtFy/aUX2GzVImpfcab0ivxC3A2WtC2yR
+	 Ys7uHrYggNV6IQ9yWLzXswDKD+hf/ha8qt5m4kki57Jv77K4MFIcI2I+VCdECAhVRthvR
+	 OrJB9tctCmYjppt3HphOYPJin/B/qj2A5NuCdkDO+BX3ikMiz0wRvJ5zRPiGVuWHhRA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798309954;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=q5+H3hbd7pK57BinK/+yjuAq0NOXuPck0altgtsehVI=;
+	b=EkH56oquw87wjlXJaMlx/NAzA1d9R3j1p1FtqoRses8cCtn6w2RXQS6DWRS+WwlIEvz+
+	 ufdsfIb17RMFBHnExrI8YPbzVKOf902oa8E7/i3Hqh/5EAbqEM6VH/eXhl1cPVowZT71b
+	 RUNx4KLk5jCH7+bmvYYtQ/jws80B4MRhn4y+yDjed9eQUct0u6+lB7rijTsiTt5pmlnPY
+	 8R927Oj0oez2rgTOYOqFK1bSAmFiTw3Jmb05sS1cUalwQH6g88yKH1sereMPD55s4HrJ7
+	 pebeP3dASbgA159RuR+cUMP9go7f5WnrhQg6abS3loizSAWr61akTc4fGX5A1BWWqgw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=g+pDDwuV;
+	arc=none smtp.remote-ip=91.218.175.98
+Received: from out-98.mta0.migadu.com (unknown [91.218.175.98])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2E1E606A31A;
-	Sat, 26 Dec 2026 18:30:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60FA3606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 18:32:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60FA3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P0U4vQN6
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798309846;
-	b=EZ9QpyzLP1tu7+1H3v6WrIX2GO4lDA4G9cYk5svopmvshmwCUUIeBO/ZTX9IgCNpPTG3
-	 VEeP5GuemkO2oAtvq/1Q1F0/gLL5YdVidE6X5r8uYVi8HqH1BXASZ9O00SnnYvF1O+EEk
-	 mUZn40lyCZY5pPknu7DGiuXVRUCktQnRbKfTd4LU7i4DqUpx0Pdr7Pz/M4VkPiS67vhU6
-	 MnOIvwfRQK+PfCIZwqU8Bgoz2zeviRHScp5UmPxUhezaxq/7rjlAhPiolDf18fJdvwBbA
-	 38ZcKc6ZMqtTyufVCEFgCHPy8EvbxDhUL+Of4VVx8SEwTo3bU89r01Qr2TzeXYNauwA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798309846;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MzakwAnmIMyi4+ljeUTlc9vdD8BdYfywJ3Lmu6ZGW6g=;
-	b=hSzcrUo9ajmE/uAg+1NCyzQkQ0HvOUNAVPET/6PJRvjWr75Yu26FiikQBbuDs0psUECL
-	 F+/py4RzZWemha4T5DVn5FZcQEmUPf8W3LTl9rztL34L8Eie9V8+S8oO1BEwfsxYqIO30
-	 G50HZLMgwuKgQu3vg2ZZFPjai2bioBQYuRjX3Ujjg2hm1k/ysW0KS53rB4q9wZeW0MFJ7
-	 dQ8wwItrux66oWYZrxDRwXRciMgfXoLlWfwUza99+zYthpB/0MY6QVFBK+UnYOb2u7KPq
-	 ijfnle3u/DVK5yoqRjH9+VZCbcFcgKp99v/Dn97ER33QP/SoUH2O1MnX3AumEqhRo3w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 02D4D1F000D9;
-	Sat, 26 Dec 2026 18:30:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798309846;
-	bh=MzakwAnmIMyi4+ljeUTlc9vdD8BdYfywJ3Lmu6ZGW6g=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=P0U4vQN6AU8xVijE4DkxuvbSZYZXGqw61vap0j8QBAWIDZxfRtaXE9DmRXaA0gzV6
-	 EKzVgOGR812g7VYTVu262BAClKDaAgj5d/zrFJpuGstUgePFBFIfwpbGLqJIP48Te0
-	 URrapvS8SZka037IEbJSedI0fJgKUmJ8D12ySLGjIyfAvoe+T2LJgSZCypKEBItytK
-	 JQE/AQAMUDT36FK60AX2BDLdMIqOIRWoHMQ887dzKkzihA6E6d1WQ7gwrH7MpkQOo3
-	 TQYi8HcYk6hlO2ZywMDrf1WJslmHOclHjjAbkm7f34i1sXWgu5S1jv6nNAxgvjZH4p
-	 bvH5ThdvmeV5Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 89DD157DEE;
-	Sat, 26 Dec 2026 18:30:45 +0000 (UTC)
-From: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 02:30:43 +0800
-Subject: [PATCH v2] ASoC: qdsp6: q6routing: Serialize stream open/close
- with routing_data lifetime
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=g+pDDwuV
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=OlhiDDsnO3Rr1No3hzEZRaWSBY0DcM4nb9JNOGMujzs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798309951; v=1; x=1798914751;
+ b=g+pDDwuVghv3c6E8vZOH+CyHleFRuwwFODR4aGfD31QWMPZ0m1HNX/NNg6lO7KfGn+PcRngE
+ JrexN8b/YulWtRnVit058G0HKzsp49vz2UKJ7ZMJ3QVsf/7MmxF3T6seAZldG7Yk9DDJI/N1nxK
+ tap9MvhOeluJwW/856bd5MFs=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 8d37f4fd6783cf62;
+	Sat, 26 Dec 2026 18:32:31 +0000
+X-Mizu-Trace-ID: 8d37f4fd6783cf62
+X-Migadu-Flow: FLOW_OUT
+Date: Sat, 26 Dec 2026 18:32:28 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: Daniel Thompson <daniel@riscstar.com>, Li Ruijian <li.richking@gmail.com>
+CC: Jason Wessel <jason.wessel@windriver.com>,
+ Daniel Thompson <danielt@kernel.org>,
+ Douglas Anderson <dianders@chromium.org>,
+ kgdb-bugreport@lists.sourceforge.net, linux-kernel@vger.kernel.org,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Naveen Kumar Chaudhary <naveen.osdev@gmail.com>,
+ Tim Bird <tim.bird@sony.com>, Jens Axboe <axboe@kernel.dk>,
+ Johannes Thumshirn <johannes.thumshirn@wdc.com>
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v3=5D_kdb=3A_fix_NULL_dereference_?=
+ =?US-ASCII?Q?in_kdb=5Fsummary=28=29_before_bdev=5Fcache=5Finit=28=29?=
+In-Reply-To: <ay_5E7RFiSxsN6DV@aspen.lan>
+References: <20261226051836.194855-1-li.richking@gmail.com> <ay_5E7RFiSxsN6DV@aspen.lan>
+Message-ID: <7E60F28B-1BFD-43C7-9DE2-DB1290033859@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,207 +72,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-lumia-11-q6routing-close-lock-v2-1-cac895277006@gmail.com>
-X-B4-Tracking: v=1; b=H4sIANIHMGsC/42OQQ6CMBBFr2K6dgzTSCGuvIdhUYYBRgvVFoiGc
- HcBL+DyJS/v/1lFDsJRXQ6zCjxJFN+voI8HRa3tGwapVlY60Qa1zsCNnVhAhJcJfhykb4Ccjwz
- O0wNyk9ucyaR0NmptPAPX8t77t+LHcSzvTMMW3YxW4uDDZz8w4eb9uzUhIGR1olM2VYWluTadF
- Xci36liWZYvm784kdwAAAA=
-X-Change-ID: 20261227-lumia-11-q6routing-close-lock-868a8ec65c46
-To: Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
- Srinivas Kandagatla <srini@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
- Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Bin Kong <0x200kb@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798309843; l=5822;
- i=0x200kb@gmail.com; s=lumia-b4; h=from:subject:message-id;
- bh=+lLoBHu2PI4DhAyikLeNWxG9OOepw4QYlOzUKHgiRFM=;
- b=dz4z4oJL9BacWLyZ+dn33hUtsAg75Chng478pO5OjoqjQ3Ism/NcLywTKfeZOrZY5KECo+L+R
- kpEalSJhoMCDLbGGs0GN7OWB+fOFwnBT0PCSd0Vcf8qmg/Um5zJUj8F
-X-Developer-Key: i=0x200kb@gmail.com; a=ed25519;
- pk=JxrXstI7t0Ch0PtgQy9T7B6frkqCxfLPD8H4RK9kxxU=
-X-Endpoint-Received: by B4 Relay for 0x200kb@gmail.com/lumia-b4 with
- auth_id=1779
-X-Original-From: Bin Kong <0x200kb@gmail.com>
-Reply-To: 0x200kb@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-From: Bin Kong <0x200kb@gmail.com>
+On 26 December 2026 17:27:47 GMT, Daniel Thompson <daniel@riscstar.com>
+wrote:
+>On Sat, Dec 26, 2026 at 01:18:36PM +0800, Li Ruijian wrote:
+>> Running the kdb "summary" command at an early kgdbwait prompt crashes
+>> with a NULL pointer dereference in nr_blockdev_pages(), because
+>> kdb_summary() calls si_meminfo() before bdev_cache_init() has allocated
+>> blockdev_superblock.
+>>
+>> Calling nr_blockdev_pages() from kdb is also unsafe later on since a
+>> stopped CPU may hold blockdev_superblock->s_inode_list_lock. Read
+>> totalram_pages() and global_zone_page_state(NR_FREE_PAGES) directly in
+>> kdb_sysinfo(), and report "Buffers:" as "unavailable" unconditionally.
+>>
+>> Fixes: 1008fe6dc36d ("block: remove the all_bdevs list")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Li Ruijian <li.richking@gmail.com>
+>> ---
+>> v3:
+>> - Print "Buffers: unavailable" unconditionally and drop <linux/fs.h> and
+>>   the blockdev_superblock check (Bradley Morgan).
+>> - v2:
+>https://lore.kernel.org/r/20261224104633.3159354-1-li.richking@gmail.com
+>>
+>> v2:
+>> - Rewrite the commit message concisely (Greg Kroah-Hartman, Bradley
+>Morgan).
+>> - v1:
+>https://lore.kernel.org/r/20261223070203.461205-1-li.richking@gmail.com
+>>
+>>  kernel/debug/kdb/kdb_main.c | 15 ++++++++++-----
+>>  1 file changed, 10 insertions(+), 5 deletions(-)
+>>
+>> diff --git a/kernel/debug/kdb/kdb_main.c b/kernel/debug/kdb/kdb_main.c
+>> index 40c332d2179d..4ea0e835cc63 100644
+>> --- a/kernel/debug/kdb/kdb_main.c
+>> +++ b/kernel/debug/kdb/kdb_main.c
+>> @@ -24,6 +24,7 @@
+>>  #include <linux/vmalloc.h>
+>>  #include <linux/moduleparam.h>
+>>  #include <linux/mm.h>
+>> +#include <linux/vmstat.h>
+>>  #include <linux/init.h>
+>>  #include <linux/kallsyms.h>
+>>  #include <linux/kgdb.h>
+>> @@ -2371,9 +2372,13 @@ static void kdb_sysinfo(struct sysinfo *val)
+>>  	val->loads[1] = avenrun[1];
+>>  	val->loads[2] = avenrun[2];
+>>  	val->procs = nr_threads-1;
+>> -	si_meminfo(val);
+>> -
+>> -	return;
+>> +	/*
+>> +	 * si_meminfo() calls nr_blockdev_pages(), which dereferences
+>> +	 * blockdev_superblock before bdev_cache_init() and takes
+>> +	 * s_inode_list_lock, which a stopped CPU may already hold.
+>> +	 */
+>> +	val->totalram = totalram_pages();
+>> +	val->freeram = global_zone_page_state(NR_FREE_PAGES);
+>>  }
+>>
+>>  /*
+>> @@ -2413,8 +2418,8 @@ static int kdb_summary(int argc, const char
+>**argv)
+>>  	/* Display in kilobytes */
+>>  #define K(x) ((x) << (PAGE_SHIFT - 10))
+>>  	kdb_printf("\nMemTotal:       %8lu kB\nMemFree:        %8lu kB\n"
+>> -		   "Buffers:        %8lu kB\n",
+>> -		   K(val.totalram), K(val.freeram), K(val.bufferram));
+>> +		   "Buffers:        unavailable\n",
+>
+>What is the purpose of reporting that Buffers in unavailable?
+>
+>I don't see how telling the user of the debugger that buffers are
+>unavailable will help them. It seems to me more like it will
+>make them waste their time trying to figure out what they must
+>do to make them available again.
 
-q6routing_stream_close() accesses the global routing_data pointer and
-mutates session->copps[], session->copp_map, and session->fedai_id
-without checking for NULL or holding routing_data->lock, allowing
-concurrent open/close paths to race on the same session entry.
+I talked to him about that in v2, he probably thought he "must" keep some
+sort of the check, but I don't find much of a point in it
 
-In addition, q6pcm_routing_remove() clears routing_data to NULL without
-synchronizing with in-flight callers, after which devres frees the
-msm_routing_data allocation. Because q6adm_open() and q6adm_close() can
-sleep while holding routing_data->lock, an ADSP subsystem restart or
-driver unbind can free routing_data underneath an active
-q6routing_stream_open() or q6routing_stream_close() call, causing a
-use-after-free and NULL pointer dereference.
+>
+>
+>Daniel.
+>
 
-Add a static routing_data_lock mutex to synchronize global routing_data
-updates in q6pcm_routing_probe() and q6pcm_routing_remove() against
-q6routing_stream_open() and q6routing_stream_close(), and hold
-routing_data->lock inside q6routing_stream_close().
-
-Tested on Nokia Lumia 1020 (MSM8960 QDSP6 audio).
-
-Fixes: e3a33673e845 ("ASoC: qdsp6: q6routing: Add q6routing driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Kong <0x200kb@gmail.com>
----
-Base: linux-next (next-20261221)
-
-Tool disclosure: an AI coding assistant assisted with auditing QDSP6
-routing concurrency during audio playback/teardown and drafting this
-patch; verified on real MSM8960 QDSP6 hardware (Nokia Lumia 1020 RM-875)
-running Linux 6.12 and rebased onto linux-next (next-20261221).
----
-Changes in v2:
-- Add a static routing_data_lock mutex guarding the global routing_data
-  pointer across q6pcm_routing_probe(), q6pcm_routing_remove(),
-  q6routing_stream_open(), and q6routing_stream_close(), preventing
-  concurrent driver unbind / ADSP SSR from clearing and freeing
-  routing_data while q6adm_open() or q6adm_close() is sleeping.
-- Clear routing_data under routing_data_lock if component registration
-  fails in q6pcm_routing_probe().
-- Link to v1: https://patch.msgid.link/20261227-lumia-11-q6routing-close-lock-v1-1-7f025e6dd1b6@gmail.com
----
- sound/soc/qcom/qdsp6/q6routing.c | 48 +++++++++++++++++++++++++++++++++-------
- 1 file changed, 40 insertions(+), 8 deletions(-)
-
-diff --git a/sound/soc/qcom/qdsp6/q6routing.c b/sound/soc/qcom/qdsp6/q6routing.c
-index 5e532b833..51ac187ce 100644
---- a/sound/soc/qcom/qdsp6/q6routing.c
-+++ b/sound/soc/qcom/qdsp6/q6routing.c
-@@ -378,6 +378,7 @@ struct msm_routing_data {
- 	struct mutex lock;
- };
- 
-+static DEFINE_MUTEX(routing_data_lock);
- static struct msm_routing_data *routing_data;
- 
- /**
-@@ -399,7 +400,9 @@ int q6routing_stream_open(int fedai_id, int perf_mode,
- 	int copp_idx;
- 	struct session_data *session, *pdata;
- 
-+	mutex_lock(&routing_data_lock);
- 	if (!routing_data) {
-+		mutex_unlock(&routing_data_lock);
- 		pr_err("Routing driver not yet ready\n");
- 		return -EINVAL;
- 	}
-@@ -408,6 +411,7 @@ int q6routing_stream_open(int fedai_id, int perf_mode,
- 	if (session->port_id < 0) {
- 		dev_err(routing_data->dev, "Routing not setup for MultiMedia%d Session\n",
- 			session->fedai_id);
-+		mutex_unlock(&routing_data_lock);
- 		return -EINVAL;
- 	}
- 
-@@ -430,6 +434,7 @@ int q6routing_stream_open(int fedai_id, int perf_mode,
- 
- 	if (IS_ERR_OR_NULL(copp)) {
- 		mutex_unlock(&routing_data->lock);
-+		mutex_unlock(&routing_data_lock);
- 		return -EINVAL;
- 	}
- 
-@@ -450,6 +455,7 @@ int q6routing_stream_open(int fedai_id, int perf_mode,
- 				 payload, perf_mode);
- 	}
- 	mutex_unlock(&routing_data->lock);
-+	mutex_unlock(&routing_data_lock);
- 
- 	return 0;
- }
-@@ -481,9 +487,19 @@ void q6routing_stream_close(int fedai_id, int stream_type)
- 	struct session_data *session;
- 	int idx;
- 
-+	mutex_lock(&routing_data_lock);
-+	if (!routing_data) {
-+		mutex_unlock(&routing_data_lock);
-+		return;
-+	}
-+
-+	mutex_lock(&routing_data->lock);
- 	session = get_session_from_id(routing_data, fedai_id);
--	if (!session)
-+	if (!session) {
-+		mutex_unlock(&routing_data->lock);
-+		mutex_unlock(&routing_data_lock);
- 		return;
-+	}
- 
- 	for_each_set_bit(idx, &session->copp_map, MAX_COPPS_PER_PORT) {
- 		if (session->copps[idx]) {
-@@ -494,6 +510,8 @@ void q6routing_stream_close(int fedai_id, int stream_type)
- 
- 	session->fedai_id = -1;
- 	session->copp_map = 0;
-+	mutex_unlock(&routing_data->lock);
-+	mutex_unlock(&routing_data_lock);
- }
- EXPORT_SYMBOL_GPL(q6routing_stream_close);
- 
-@@ -1222,23 +1240,37 @@ static const struct snd_soc_component_driver msm_soc_routing_component = {
- static int q6pcm_routing_probe(struct platform_device *pdev)
- {
- 	struct device *dev = &pdev->dev;
-+	struct msm_routing_data *data;
-+	int ret;
- 
--	routing_data = devm_kzalloc_obj(dev, *routing_data);
--	if (!routing_data)
-+	data = devm_kzalloc_obj(dev, *data);
-+	if (!data)
- 		return -ENOMEM;
- 
--	routing_data->dev = dev;
-+	data->dev = dev;
-+	mutex_init(&data->lock);
-+	dev_set_drvdata(dev, data);
- 
--	mutex_init(&routing_data->lock);
--	dev_set_drvdata(dev, routing_data);
-+	mutex_lock(&routing_data_lock);
-+	routing_data = data;
-+	mutex_unlock(&routing_data_lock);
-+
-+	ret = devm_snd_soc_register_component(dev, &msm_soc_routing_component,
-+					      NULL, 0);
-+	if (ret) {
-+		mutex_lock(&routing_data_lock);
-+		routing_data = NULL;
-+		mutex_unlock(&routing_data_lock);
-+	}
- 
--	return devm_snd_soc_register_component(dev, &msm_soc_routing_component,
--					  NULL, 0);
-+	return ret;
- }
- 
- static void q6pcm_routing_remove(struct platform_device *pdev)
- {
-+	mutex_lock(&routing_data_lock);
- 	routing_data = NULL;
-+	mutex_unlock(&routing_data_lock);
- }
- 
- #ifdef CONFIG_OF
-
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261227-lumia-11-q6routing-close-lock-868a8ec65c46
-
-Best regards,
---  
-Bin Kong <0x200kb@gmail.com>
-
-
+--- Thanks!
