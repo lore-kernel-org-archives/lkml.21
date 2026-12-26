@@ -1,76 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.224
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798272161;
-	b=E9V1gJYX5xp7txk5UeXPp2q5KncdRILowEWEYQt0v1GN1Eczst2nMCY52bj4Y6dbgvxj
-	 5PRHgN0Wtg9zefk3lPhxZ8NRoLA38vZyYJtgj/FKg1FyQb2RnQyU5x4Kpcs9Pai+US4vy
-	 JULHjo21mk1iwgK9phcc+oy6Q6vCkaoW2WvrOYc5n0KlL48aB8e2+m7qNDYP+pBh4w4zW
-	 0lOEyeL1E62wjLLG09Wn2y0QE7GmX7i8rzETaZXB6CIzaSszF2gPUuR+EZZ4HpKk7V4Yd
-	 /bXoWu1YSmcAF2MWIR27vvu1+d+AjI/HrlU9yUOhkGb8CGgNxLfKT7akVTkAlpNCysA==
+	t=1798272275;
+	b=QQmPbzcsrCd+zzDCNQ++J3WfHJunJ8vNZIla+DVK5dzNKWFlYVt9FT+ZXnbPiaowiiEk
+	 DHh35PkAREGfZ3VPfXxNhj8xGMmzPHKEe9ZPqZDktxGgONaNMc2dLm69pIxn6oGphdGCK
+	 56VkcuDs3yUxs8pZbHTddaR6LzAHaRVKE5WRxpqHm7PyxGfsgC9u6TYQEjdyoANggvESE
+	 IHbijLCSR0fjo4el3ZW3MwW1kRooaKd55zdgcBS2K8j3atbBEiNzBtQ4rcbj2Sct7KUkO
+	 3Y/axlYiZCsrdWAEbHJtuU3NW6hWvSb/sOgzQ/ZFBtYcbcZcvSb/KSU9d1mbaompZvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798272161;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=YCmLaM9g/EWvPPHuheQGGoB+CskdtqNvri4F0Xo5br4=;
-	b=LqAsdXAMZpbIqh/2v4Qy/Qc1QnqiLzLIUVqkof6OYeEmEJK/loVMbHYfcOlVCLxkJYNP
-	 OHm6S23D/JbsyNKrD1j21uCdeynhQ6w64e03iJNmJGxEgMJF0LyMuzky6CIeY4PQC/c0n
-	 xHw0nmnsmlQzNX3HsJHBdnj6nE5s8zFcPCa1kjaTipavrp8t4IQbLOO6Hv+tuLVPqW2Q2
-	 ZGW23xOMIfHkg1Tow0t3T/Nf+vyrXpNmhb/jYwFfhFdzBqFH/QHekTqECh3zU1yuHMg8P
-	 HjOqBPKnUNDQUlGAcXjiV/dMNiJ8jju5N4t6240Mzp9psWkHXZvXwaZsnRmx2SdAYaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798272275;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=5OdW0cBPLdPBb5O23Wdy1bN2Wx3Vd+6LMZjf35u+yFU=;
+	b=Ijjj8SEmDgtrGBwt3KOaJ93DqM9VLbSZ89FAeI+BFQiKqS9B7Yp2pPc6x5ZAOuKZXbgf
+	 Z45hMm9WcTJ0ofWCNb9DCt595E4RhHrdMu8ey4wVtHGLI6Ni6FtR+HM0exv//ezmQ4lDm
+	 GkB2es+BrwNvasysemG9UKCSZAwziUW8ankE02la+XFFxfAjQlS6ww20ELlIuonB0WcjG
+	 3u5Z2dPXlH7+/NF8/zmF5ZvHJJLNuRAzp71bZa0Yy4wSUH1A41REDjnO161omo/Ak2TCg
+	 469h/g0HIYgstOUEKft2HjN7lp+2q7YegqgNTonDvkDUDzj7D0fQnr6UW7hOxLYJNFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=RC5u02yI;
-	arc=none smtp.remote-ip=113.46.200.224
-Received: from canpmsgout09.his.huawei.com (canpmsgout09.his.huawei.com [113.46.200.224])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cbrIzzFH;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5468B606A32C;
-	Sat, 26 Dec 2026 08:02:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5468B606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B49AD606A31F
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 08:04:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B49AD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=RC5u02yI
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=YCmLaM9g/EWvPPHuheQGGoB+CskdtqNvri4F0Xo5br4=;
-	b=RC5u02yICfJyiiTrKNgE/JoBA5ys+DHkSVWiKQHYuwdkv3OtehDmnHO6iwEUTtA4k0AnC4f4O
-	WV1IqEEpUbC+8SNDhUD8gOcB43s6vpNGzOeSxeekw66aKbX4BkEJpWPDiJkNPzwQme5UquKdumx
-	TbX5TVmoPWFklXQG2oKMb84=
-Received: from mail.maildlp.com (unknown [172.19.163.200])
-	by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jxFQk2pxcz1cyPs;
-	Sat, 26 Dec 2026 16:00:46 +0800 (CST)
-Received: from kwepemr100010.china.huawei.com (unknown [7.202.195.125])
-	by mail.maildlp.com (Postfix) with ESMTPS id 4C67540563;
-	Sat, 26 Dec 2026 16:02:31 +0800 (CST)
-Received: from huawei.com (10.50.163.32) by kwepemr100010.china.huawei.com
- (7.202.195.125) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Sat, 26 Dec
- 2026 16:02:30 +0800
-From: Tian Zheng <zhengtian10@huawei.com>
-To: <pbonzini@redhat.com>, <corbet@lwn.net>, <catalin.marinas@arm.com>,
-	<will@kernel.org>, <maz@kernel.org>, <oupton@kernel.org>,
-	<zhengtian10@huawei.com>
-CC: <seanjc@google.com>, <skhan@linuxfoundation.org>, <rdunlap@infradead.org>,
-	<mark.rutland@arm.com>, <fuad.tabba@linux.dev>, <joey.gouly@arm.com>,
-	<seiden@linux.ibm.com>, <suzuki.poulose@arm.com>, <yuzenghui@huawei.com>,
-	<kvm@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <kvmarm@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-	<linuxarm@huawei.com>, <wangzhou1@hisilicon.com>, <yangjinqian1@huawei.com>,
-	<caijian18@h-partners.com>, <chenxuebin4@huawei.com>,
-	<tangchengchang@huawei.com>, <liuyonglong@huawei.com>,
-	<yezhenyu2@huawei.com>, <yubihong@huawei.com>, <leo.bras@arm.com>
-Subject: [PATCH v6 06/13] KVM: arm64: Add HDBSS per-vCPU buffer management
-Date: Sat, 26 Dec 2026 16:02:16 +0800
-Message-ID: <20261226080223.1666764-7-zhengtian10@huawei.com>
-X-Mailer: git-send-email 2.33.0
-In-Reply-To: <20261226080223.1666764-1-zhengtian10@huawei.com>
-References: <20261226080223.1666764-1-zhengtian10@huawei.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cbrIzzFH
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bdbc3dd062so27512445e9.0
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 00:04:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798272273; x=1798877073; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5OdW0cBPLdPBb5O23Wdy1bN2Wx3Vd+6LMZjf35u+yFU=;
+        b=cbrIzzFHWV4BM+iAStENErhwsBuakYuMLuASZMtIwzitHsgsG1GsLtcJl8KImqgYkj
+         xzzTddPkXyIqQKhuOSRkIo9EgE2zQhQQNjnL6vdWms5inJN6I+F41xT5gn7XwRDfSmnI
+         EIkv4ioGUiJoY9gWE4ejsnf6uZiucNMDP5z/fdSvJFDugrTdGHd1+Fl3LzTWNChMGz1R
+         X6xlrBZF53iTzLApBDLrM3VlZdaqfyL0Y0eTOiR+mXXR4kwbR6vCw1qBZ9Kc93owK0Uj
+         Jg6gucO+FzfLDyMXWbVtc8bMnfMJgfH3s2bDivxTc8QNcTdPJSGWI53qqY8VZ0aY47NK
+         p6+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798272273; x=1798877073;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5OdW0cBPLdPBb5O23Wdy1bN2Wx3Vd+6LMZjf35u+yFU=;
+        b=GjlwDrSbCUqD0ewls/fk5UwJ3p8ILaOv6KwyiCkN00M+ewoMbSmWZF2G1GOElj1PrQ
+         fRNm2tJpY0PkMKgXq38Kw0larlU0hVT97wuM+4dvKthza3Amu5sk4jRu4vXq4T9U27ZR
+         Chod8mM9C9nlnXbpvvUj6kY0HvSeeq5JulKiSnczJmzwxBrz8iAW72C1caFP332AmPsh
+         cOBCP382xYeVkz+6B5oT4KI5MjbKwlKYxB4lb8HbhJdUc3OHixvPXf8W1k/x/aKBWHcT
+         qQ+WpAg17wtKOvTkKWkWmF7+KyzJIENGexhbc+mu2fcWvor8WS3yWxdLtbUewKKvPy2m
+         hC7w==
+X-Forwarded-Encrypted: i=1; AL+hErETTq+BDH6ryILX3tUn9NeqtjCjGmzw2IvwOBBWnBm62hRBML8RpS00RFsq++YsdDuaaJuzSyysyZu9nP8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFi3raCTDcHVrtT7RiEALrsr4j2b53ZHFB4r1lloxaItQQ5tIGo
+	t2cs7P/XgaLxA+RI8chtMJjgmGfKhFIoY+x82RLBN2bBxDIQPV3yRXE=
+X-Gm-Gg: AZFdTZdKNL+qGIQt4+9Da4G/UfRSiVpG83fgd0MrTidU7ZyX9m76eSlL/5fFJPlJe5L
+	HLJkg8RhFz+f0ztsnni+FKDFoqLw58UK89q+y9dqTIZFwYAF10tkehJIfpqDDmLrC2Dgg3I5xD4
+	lT5/Srlvxo74CAj8KC9+PXuPBfrjLJJRpxIv4M01rcH/6/ZK7pQrF3KPnh3LNCkKPZh1ISql6FN
+	7XvaR5Zry2RoSrgEYRBA80wuXS+baIS4C34nn1sVNbfZa92lMgSO/q8NAAv3Udt7/6HB3da7sKe
+	OeGXi38j8j0ikiF5I2k+LvzARhD/GVs0zvFnzQVdk7ijqyyu40bP6q0I9dtDaDi9ZPCIkzjxQS/
+	RSPXRr1mHwlXPnzELpgkWg5KelVv13f0rP2b+1vQxLngxo6ECsN2Caba2w6C3lfgvgc+US81pQ5
+	IEAr9qHz8FfrLmNB008xajydvAo3OS/h937HR209/U2JDOJZB+nSBl8PCZ6eOQV9kN3mKMtY7SE
+	vOfYnSgreXP/WgMmJzV5jr03d//8cIXNcWddONRt5ydJFy9gO29xk5r6kE0pIXBmPKHZ2PGWI5o
+	ysYGwimFtTXVdAgmwUgUD7f0JVRYtcSKmDSjNYub9zoWKSr8DjEPYeTcGsaXe11YMf2LQYn/Wj+
+	oXKyLpbXTwVuzrHEpon3PWv95zOx78Q==
+X-Received: by 2002:a05:600c:e554:b0:4bd:c1eb:19a1 with SMTP id 5b1f17b1804b1-4bdcf8cd934mr166942135e9.22.1798272272849;
+        Sat, 26 Dec 2026 00:04:32 -0800 (PST)
+Received: from localhost.localdomain ([151.57.14.6])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101cc59sm507405395e9.4.2026.12.26.00.04.29
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 26 Dec 2026 00:04:31 -0800 (PST)
+From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+To: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Cc: Helge Deller <deller@gmx.de>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Robert Foss <rfoss@kernel.org>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Sandy Huang <hjc@rock-chips.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Andy Yan <andyshrk@163.com>,
+	kernel@collabora.com,
+	linux-fbdev@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH 16/27] drm/rockchip: dw_hdmi_qp: Wire up FRL operating mode
+Date: Sat, 26 Dec 2026 09:04:09 +0100
+Message-ID: <20261226080411.59917-1-pavone.lawyer@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261223-hdmi21-frl-v1-16-ec4c74878c2e@collabora.com>
+References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com> <20261223-hdmi21-frl-v1-16-ec4c74878c2e@collabora.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,320 +119,51 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
- kwepemr100010.china.huawei.com (7.202.195.125)
 
-From: Eillon <yezhenyu2@huawei.com>
+Hi Cristian,
 
-Each vCPU owns an HDBSS buffer, described by HDBSSBR_EL2 (base
-address and encoded size) and advanced by HDBSSPROD_EL2 as hardware
-appends entries. The allocation is lazy, so a VM that never enables
-hardware dirty tracking never allocates one. VCPU_INIT ensures a
-vCPU has a buffer before it can be run if HDBSS is armed, and
-destruction frees whatever is left.
+On 2026-12-23, Cristian Ciocaltea wrote:
+> +	if (conn_state->hdmi.frl_rate_per_lane) {
+> +		s->frl_enabled = true;
+> +		mode = PHY_HDMI_MODE_FRL;
 
-__load_hdbss() programs HDBSSBR_EL2 and HDBSSPROD_EL2 at vcpu_load(),
-and vcpu_put() saves HDBSSPROD_EL2 back.
+On a ROCK 5B+ with an LG C1, sway going from 2560x1440@120 (TMDS) to
+3840x2160@120 (FRL) failed every time I tried:
 
-The buddy order is kept separate from the HDBSSBR_EL2.SZ encoding,
-since the two only coincide on 4KB pages.
+  FRL LTS:3 timed out
+  POST_BUF_EMPTY irq err at vp0
 
-Signed-off-by: Eillon <yezhenyu2@huawei.com>
-Signed-off-by: Tian Zheng <zhengtian10@huawei.com>
----
- arch/arm64/include/asm/kvm_dirty_bit.h | 27 +++++++++++
- arch/arm64/include/asm/kvm_host.h      | 13 ++++++
- arch/arm64/include/asm/sysreg.h        |  9 ++++
- arch/arm64/kvm/Makefile                |  1 +
- arch/arm64/kvm/arm.c                   | 15 ++++++
- arch/arm64/kvm/dirty_bit.c             | 64 ++++++++++++++++++++++++++
- arch/arm64/kvm/hyp/vhe/switch.c        | 17 +++++++
- arch/arm64/kvm/reset.c                 |  3 ++
- 8 files changed, 149 insertions(+)
- create mode 100644 arch/arm64/include/asm/kvm_dirty_bit.h
- create mode 100644 arch/arm64/kvm/dirty_bit.c
+I tested your branch of 12 December, not v1, but this function is the
+same in both.
 
-diff --git a/arch/arm64/include/asm/kvm_dirty_bit.h b/arch/arm64/include/asm/kvm_dirty_bit.h
-new file mode 100644
-index 000000000000..351f573d4a45
---- /dev/null
-+++ b/arch/arm64/include/asm/kvm_dirty_bit.h
-@@ -0,0 +1,27 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * Hardware-assisted stage-2 dirty tracking support.
-+ *
-+ * Copyright (C) 2026 Huawei Technologies Co., Ltd
-+ * Author: Tian Zheng <zhengtian10@huawei.com>
-+ */
-+
-+#ifndef __ARM64_KVM_DIRTY_BIT_H__
-+#define __ARM64_KVM_DIRTY_BIT_H__
-+
-+#include <asm/kvm_pgtable.h>
-+#include <asm/sysreg.h>
-+#include <linux/kvm_host.h>
-+
-+#define KVM_ARM_HDBSS_DEFAULT_SIZE  PAGE_SIZE
-+
-+static inline bool kvm_hdbss_enabled(struct kvm *kvm)
-+{
-+	return READ_ONCE(kvm->arch.mmu.vtcr) & VTCR_EL2_HDBSS;
-+}
-+
-+int kvm_arm_vcpu_alloc_hdbss(struct kvm_vcpu *vcpu);
-+void kvm_arm_vcpu_free_hdbss(struct kvm_vcpu *vcpu);
-+void __load_hdbss(struct kvm_vcpu *vcpu);
-+
-+#endif /* __ARM64_KVM_DIRTY_BIT_H__ */
-diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-index b1e3b0a16f23..802192c13f1c 100644
---- a/arch/arm64/include/asm/kvm_host.h
-+++ b/arch/arm64/include/asm/kvm_host.h
-@@ -513,6 +513,9 @@ struct kvm_arch {
- 	 */
- 	struct kvm_protected_vm pkvm;
+wlroots tests a mode with DRM_MODE_ATOMIC_TEST_ONLY before it commits
+it. The test switches the PHY to FRL and updates hdmi->tmds_char_rate,
+but frl_enabled is set in a state that is thrown away. The real commit
+then finds the same rate, takes the early return above this hunk, and
+keeps the old frl_enabled. So the frl-enable GPIO stayed off, and
+ACLK_VOP stayed at 500 MHz.
 
-+	/* HDBSS: per-VM buffer size in bytes (0 = system without HDBSS) */
-+	u32 hdbss_buffer_size;
-+
- #ifdef CONFIG_PTDUMP_STAGE2_DEBUGFS
- 	/* Nested virtualization info */
- 	struct dentry *debugfs_nv_dentry;
-@@ -930,6 +933,13 @@ extern s64 kvm_nvhe_sym(hyp_physvirt_offset);
- extern u64 kvm_nvhe_sym(hyp_cpu_logical_map)[NR_CPUS];
- #define hyp_cpu_logical_map CHOOSE_NVHE_SYM(hyp_cpu_logical_map)
+What works for me is to fill in the CRTC state on every check, only call
+phy_validate() there, and move phy_set_mode_ext() and phy_configure() to
+atomic_mode_set(). With that, the same switch trains at 10 Gbps on 4
+lanes and runs at 120 Hz:
 
-+struct vcpu_hdbss_state {
-+	struct page *hdbss_pg;		/* HDBSS buffer */
-+	u64 hdbssbr_el2;		/* programmed into the CPU on load */
-+	u64 hdbssprod_el2;		/* producer index, saved on put */
-+	unsigned int buddy_order;	/* allocation order for __free_pages() */
-+};
-+
- struct vncr_tlb;
+https://github.com/beryllium-org/linux-beryllium/commit/49cdc635ea37
 
- struct kvm_vcpu_arch {
-@@ -1037,6 +1047,9 @@ struct kvm_vcpu_arch {
+It needs a small fix in the PHY driver, where validate() ignores
+submode. I'll send that one separately.
 
- 	/* Hyp-readable copy of kvm_vcpu::pid */
- 	pid_t pid;
-+
-+	/* HDBSS buffer state */
-+	struct vcpu_hdbss_state hdbss;
- };
+sashiko pointed at the same code [1]. This is how it shows up on
+hardware.
 
- #if ARM64_S390_COMMON == 1
-diff --git a/arch/arm64/include/asm/sysreg.h b/arch/arm64/include/asm/sysreg.h
-index e1a70e8197be..fa6b0b53b69a 100644
---- a/arch/arm64/include/asm/sysreg.h
-+++ b/arch/arm64/include/asm/sysreg.h
-@@ -1023,6 +1023,15 @@
+The early return and the phy_configure() in atomic_check() are already in
+7.4. Would you rather fold this into v2, or should I send a TMDS-only
+version first?
 
- #define GCS_CAP(x)	((((unsigned long)x) & GCS_CAP_ADDR_MASK) | \
- 					       GCS_CAP_VALID_TOKEN)
-+
-+/*
-+ * Definitions for the HDBSS feature
-+ */
-+#define HDBSSBR_EL2(baddr, sz)	(((baddr) & HDBSSBR_EL2_BADDR_MASK) | \
-+				 FIELD_PREP(HDBSSBR_EL2_SZ_MASK, sz))
-+
-+#define HDBSSPROD_IDX(prod)	FIELD_GET(HDBSSPROD_EL2_INDEX_MASK, prod)
-+
- /*
-  * Definitions for GICv5 instructions for the Current Domain
-  */
-diff --git a/arch/arm64/kvm/Makefile b/arch/arm64/kvm/Makefile
-index 7aaeeb84e788..a38b92f2ded4 100644
---- a/arch/arm64/kvm/Makefile
-+++ b/arch/arm64/kvm/Makefile
-@@ -18,6 +18,7 @@ kvm-y += arm.o mmu.o mmio.o psci.o hypercalls.o pvtime.o \
- 	 guest.o debug.o reset.o sys_regs.o stacktrace.o \
- 	 vgic-sys-reg-v3.o fpsimd.o pkvm.o \
- 	 arch_timer.o trng.o vmid.o emulate-nested.o nested.o at.o \
-+	 dirty_bit.o \
- 	 vgic/vgic.o vgic/vgic-init.o \
- 	 vgic/vgic-irqfd.o vgic/vgic-v2.o \
- 	 vgic/vgic-v3.o vgic/vgic-v4.o \
-diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-index 86ed0b34ea2f..89818d327342 100644
---- a/arch/arm64/kvm/arm.c
-+++ b/arch/arm64/kvm/arm.c
-@@ -37,6 +37,7 @@
- #include <asm/virt.h>
- #include <asm/kvm_arm.h>
- #include <asm/kvm_asm.h>
-+#include <asm/kvm_dirty_bit.h>
- #include <asm/kvm_emulate.h>
- #include <asm/kvm_hyp.h>
- #include <asm/kvm_mmu.h>
-@@ -245,6 +246,9 @@ int kvm_arch_init_vm(struct kvm *kvm, unsigned long type)
+I worked on this with the help of an LLM (Claude), which also ran the
+tests on my board.
 
- 	mutex_init(&kvm->arch.config_lock);
+[1] https://lore.kernel.org/all/sashiko-outbox-286167@kernel.org/
 
-+	if (system_supports_hdbss())
-+		kvm->arch.hdbss_buffer_size = KVM_ARM_HDBSS_DEFAULT_SIZE;
-+
- #ifdef CONFIG_LOCKDEP
- 	/* Clue in lockdep that the config_lock must be taken inside kvm->lock */
- 	mutex_lock(&kvm->lock);
-@@ -1868,6 +1872,17 @@ static int __kvm_vcpu_set_target(struct kvm_vcpu *vcpu,
- 	    kvm_vcpu_init_changed(vcpu, init))
- 		goto out_unlock;
-
-+	/*
-+	 * A vCPU created while HDBSS was being armed may have missed the
-+	 * arm-side allocation. It is visible in the vcpu array by now, so
-+	 * make sure it has a buffer before it can be run.
-+	 */
-+	if (kvm_hdbss_enabled(kvm)) {
-+		ret = kvm_arm_vcpu_alloc_hdbss(vcpu);
-+		if (ret)
-+			goto out_unlock;
-+	}
-+
- 	bitmap_copy(kvm->arch.vcpu_features, &features, KVM_VCPU_MAX_FEATURES);
-
- 	ret = kvm_setup_vcpu(vcpu);
-diff --git a/arch/arm64/kvm/dirty_bit.c b/arch/arm64/kvm/dirty_bit.c
-new file mode 100644
-index 000000000000..39029ae89e7c
---- /dev/null
-+++ b/arch/arm64/kvm/dirty_bit.c
-@@ -0,0 +1,64 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Hardware-assisted stage-2 dirty tracking support.
-+ *
-+ * Copyright (C) 2026 Huawei Technologies Co., Ltd
-+ * Author: Tian Zheng <zhengtian10@huawei.com>
-+ */
-+
-+#include <asm/kvm_dirty_bit.h>
-+#include <asm/kvm_mmu.h>
-+#include <asm/sysreg.h>
-+#include <linux/gfp.h>
-+#include <linux/kconfig.h>
-+#include <linux/log2.h>
-+#include <linux/mm.h>
-+
-+int kvm_arm_vcpu_alloc_hdbss(struct kvm_vcpu *vcpu)
-+{
-+	struct page *hdbss_pg;
-+	u32 size;
-+	unsigned int buddy_order;
-+	u32 sz_encoded;
-+
-+	if (vcpu->arch.hdbss.hdbss_pg || !system_supports_hdbss())
-+		return 0;
-+
-+	size = vcpu->kvm->arch.hdbss_buffer_size;
-+
-+	buddy_order = get_order(size);
-+	sz_encoded = ilog2(size) - 12;
-+
-+	hdbss_pg = alloc_pages(GFP_KERNEL_ACCOUNT | __GFP_ZERO, buddy_order);
-+	if (!hdbss_pg)
-+		return -ENOMEM;
-+
-+	vcpu->arch.hdbss.hdbssbr_el2 = HDBSSBR_EL2(page_to_phys(hdbss_pg), sz_encoded);
-+	vcpu->arch.hdbss.hdbssprod_el2 = 0;
-+	vcpu->arch.hdbss.buddy_order = buddy_order;
-+	/* Publish the buffer last: lockless readers gate on hdbss_pg. */
-+	WRITE_ONCE(vcpu->arch.hdbss.hdbss_pg, hdbss_pg);
-+
-+	return 0;
-+}
-+
-+/*
-+ * Free a vCPU's HDBSS buffer. The owning vCPU's reload path frees it on
-+ * disable or after a failed enable; vCPU teardown is the only other caller,
-+ * once the vCPU no longer runs. Must not be called while the vCPU may be
-+ * running on another CPU.
-+ */
-+void kvm_arm_vcpu_free_hdbss(struct kvm_vcpu *vcpu)
-+{
-+	struct page *pg = READ_ONCE(vcpu->arch.hdbss.hdbss_pg);
-+	unsigned int order = vcpu->arch.hdbss.buddy_order;
-+
-+	if (!pg)
-+		return;
-+
-+	WRITE_ONCE(vcpu->arch.hdbss.hdbss_pg, NULL);
-+	vcpu->arch.hdbss.hdbssbr_el2 = 0;
-+	vcpu->arch.hdbss.hdbssprod_el2 = 0;
-+	__free_pages(pg, order);
-+}
-+
-diff --git a/arch/arm64/kvm/hyp/vhe/switch.c b/arch/arm64/kvm/hyp/vhe/switch.c
-index dc7cb4136cc8..edc7ce0c5d1e 100644
---- a/arch/arm64/kvm/hyp/vhe/switch.c
-+++ b/arch/arm64/kvm/hyp/vhe/switch.c
-@@ -19,6 +19,7 @@
- #include <asm/cpufeature.h>
- #include <asm/kprobes.h>
- #include <asm/kvm_asm.h>
-+#include <asm/kvm_dirty_bit.h>
- #include <asm/kvm_emulate.h>
- #include <asm/kvm_hyp.h>
- #include <asm/kvm_mmu.h>
-@@ -230,6 +231,17 @@ static void __vcpu_put_deactivate_traps(struct kvm_vcpu *vcpu)
- 	local_irq_restore(flags);
- }
-
-+void __load_hdbss(struct kvm_vcpu *vcpu)
-+{
-+	if (!READ_ONCE(vcpu->arch.hdbss.hdbss_pg))
-+		return;
-+
-+	write_sysreg_s(vcpu->arch.hdbss.hdbssbr_el2, SYS_HDBSSBR_EL2);
-+	write_sysreg_s(vcpu->arch.hdbss.hdbssprod_el2, SYS_HDBSSPROD_EL2);
-+
-+	isb();
-+}
-+
- void kvm_vcpu_load_vhe(struct kvm_vcpu *vcpu)
- {
- 	host_data_ptr(host_ctxt)->__hyp_running_vcpu = vcpu;
-@@ -237,10 +249,15 @@ void kvm_vcpu_load_vhe(struct kvm_vcpu *vcpu)
- 	__vcpu_load_switch_sysregs(vcpu);
- 	__vcpu_load_activate_traps(vcpu);
- 	__load_stage2(vcpu->arch.hw_mmu);
-+	__load_hdbss(vcpu);
- }
-
- void kvm_vcpu_put_vhe(struct kvm_vcpu *vcpu)
- {
-+	/* Saved under the same ownership condition as __load_hdbss(). */
-+	if (READ_ONCE(vcpu->arch.hdbss.hdbss_pg))
-+		vcpu->arch.hdbss.hdbssprod_el2 = read_sysreg_s(SYS_HDBSSPROD_EL2);
-+
- 	__vcpu_put_deactivate_traps(vcpu);
- 	__vcpu_put_switch_sysregs(vcpu);
-
-diff --git a/arch/arm64/kvm/reset.c b/arch/arm64/kvm/reset.c
-index aaaa1b8634ba..91d33aae5182 100644
---- a/arch/arm64/kvm/reset.c
-+++ b/arch/arm64/kvm/reset.c
-@@ -25,6 +25,7 @@
- #include <asm/ptrace.h>
- #include <asm/kvm_arm.h>
- #include <asm/kvm_asm.h>
-+#include <asm/kvm_dirty_bit.h>
- #include <asm/kvm_emulate.h>
- #include <asm/kvm_mmu.h>
- #include <asm/kvm_nested.h>
-@@ -151,6 +152,8 @@ void kvm_arm_vcpu_destroy(struct kvm_vcpu *vcpu)
- 	free_page((unsigned long)vcpu->arch.ctxt.vncr_array);
- 	kfree(vcpu->arch.vncr_tlb);
- 	kfree(vcpu->arch.ccsidr);
-+
-+	kvm_arm_vcpu_free_hdbss(vcpu);
- }
-
- static void kvm_vcpu_reset_sve(struct kvm_vcpu *vcpu)
---
-2.33.0
-
+Regards,
+Francesco
