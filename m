@@ -1,95 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798273153;
-	b=PXv4jFKIEHk0LbUXkI9OwxUrX4PgOG8Pek010rTPgk8ZyhrFFXkeJSAfn6qkCTRFW71E
-	 lkV2iyDdRSntW8h8qcg/8OWHts0OAiHasovfjYEkVBtfAtxz2bNlgta3GktToagfBisBN
-	 9NeyYh7i8P0e8eupB/krL1fEo+Xm5ll5tcldGhrpuJvl+oCDB3ExtZg8eOlD5eSPB2SN4
-	 KTvBARtf7xY81LLn3ZQyK1vmuGLl4jJk537zGuewg0leo7Fc0dKEVxAuT4zC/OozNUr/U
-	 vgqFYn3HSDeuxCW8j6jhRRMq6fnMcX32+NHEXp/iKHUBUOvcM2+FahzT6KnK4orrbrw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798273153;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=vmJWefwwk3cPTvbLoMqfFwHZykYk0DLbXTDfErJK9ZY=;
-	b=BEePL2m373VbsXOndUNYt9cBAJgcCcXhj03S8JkVKOSfdvYJF3OvNLaVluNw7wVku7pW
-	 5Yt0aqVaoAszQkMmIjNfkkXraZmq2IKEZub3Swyoic544e95D+5rWJGiQfs6ah/55ZFDw
-	 HzYMLAAcMmQKhzjPk9gxkX1xxqsjoWtbxCewfS92qUnEF9bKH113TIZEskRcqFB5JBhkc
-	 o6Kaw6pfCYrxkCLlwBCVIIILpicR6w0D+0kMyIOoK5agxYaIsvXfmcRQbtb4umqc3x29R
-	 Y/TrYQwGPi1AA1MgwxWkfwjkEcUHDuLyHfzPffJK5lWvmJj3o5Gvh/370qZLjS3fbjg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UwREslhz;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798273488;
+	b=0OVzCBa3ImNlt4UjOqWcC096qvJ6i0G1/HU+Vv578DMCiktX9r43tBgPWTYlTB0CVdIp
+	 IWWD1PMR09jBIYmIXSV1n4FAVfUlIL0J83J0mytFGtYYdN8dNYVyL1+ZMTaxPAfn2VnoF
+	 kjS68MtfNbsJNqTW+R4Js3NZE3J4ZOHampGFU8yZ1sKyAS6wKBx8uy9DC7ge0aBJ4soHj
+	 WJe+uPpO/RiktL4jrveXH3TC/e8om07yKFAsGsCYIZgQjRSd1dHta15BTdd6qr/P/BClC
+	 UdXY0GcCJoxBACZGgyOJsqDlxpSS7SN4iiwzyzMcY8CevCQ+ng0Sv2+nOC/V2yjPiiA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798273488;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=0CbNxh0lsZSoUKJGSpxsVArFqiIlzsFh4eVUfiprkFE=;
+	b=MNu59q6E83786m+sBPhEXC4b2NbKqCSOSD9Davmv2F9HWHIB3xHi6N9WEezurPOpRnSl
+	 bi2VVSlEV1BaWzYVeuGKseTqveckVC69O/uzlgxGHdnmSZQQf8tDm/l8QrzfNq/FtUpdy
+	 7lk5yx1AZI/uMPlWArROn24+M7rgRF8ZSHKXVbsWajOREGfrgj8Q09EYQRa2K+uTUoFb1
+	 DLmnDquYEALrw4h6e8IdPrx4WZED4KXlVEWTzk0PZdLGOYSQ4FXyHqibELmu8D4K4frDU
+	 IQEnfiA95rDDBSH2s6DPbxi3/enPyAzjIzBJmMBqHDrX9pAQyIh6Ckpfiwzefr+UceQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CmUXhBf+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 226C2606A323;
+	Sat, 26 Dec 2026 08:24:48 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CmUXhBf+
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798273487;
+	b=JczAQjujVgykftfuRixzpL8cKEOHSLZX2oJ4GJye20Cf8o0UhMcfEog/B06/dHzWR1iB
+	 DPIeC7JmZ+rpaf80l4FBFXphErJvjdew7MzDEuFEuyJpsBahK2B2ewa80lGDjXiwYvOZ+
+	 WbAsHPuG5PhvcfkcAOgQIqmVzeE6s1Ryxw/6GRCi8Vmz5fS1/4tU5jSHbrnmniF4VwAeo
+	 wU11V55HP7gFDSuFGxInfooG7uFBulJVdKtHN3vx7q7SJ1cK7vorYGT/xn0T9j95/sw7E
+	 lQjPvT4/nnP9tozbi7ih6RYhOib6D5bLfrT5YyBnKvUIXcaGK1+XB8M4hmGsA4MfnIA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798273487;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=0CbNxh0lsZSoUKJGSpxsVArFqiIlzsFh4eVUfiprkFE=;
+	b=AcH+NGniz+uaGKIVr572J7LxBjisYmHm/eiVKb8mVVQ9gUyofVuOCPTHVdMfjhVfe0rC
+	 6g2PQDfyGjhVSj1EIVtmRYpxp5btnmwk5x1V605r5/QTp3mAZ/Ja6NMc0t9HJ9HCfUm9u
+	 7bZeGaPEt74M6IAHZmdwiRAVGowUurucW70FCVmjYJacjtdRTM2B7jTqiA+WtId9/mt4p
+	 Lu7tfxQ6OeTuzbhd/iVQZvQ11H450EPWTaZxDHqF2gDEKUgEgUh0DmaKewu2EviDAj1y8
+	 4O59m3FaYLzqRkdXxM9OsO7gAuisjqiJwIVhDPldRbbKwZ8MrFGnqZ2l9JRqFJgATRw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F01AB606A329
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 08:19:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F01AB606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UwREslhz
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce3cb325425so1685919a12.1
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 00:19:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798273152; x=1798877952; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vmJWefwwk3cPTvbLoMqfFwHZykYk0DLbXTDfErJK9ZY=;
-        b=UwREslhzMTg5YHGcoMbJusnNxD3p2BmFY4rMKo75GiLYM9L3nbH6aRUFixddS+P1b0
-         RQG3LK3swRaHXzy5sh76+9k0aEfAg9i0f8DTbP0j/tKm4xyTYyEbsK4ifaIFEEsbpRlt
-         5epTo6itT3Pkb9l7LuQWn14MKXLOUmZakWb3hveX3AlOIU5Zyjt7K7E2ujfl8jUmPyQ9
-         AVIiAS5iSawsuL1AGddWRaGY+mcaVnyk9oRuy5RV/LCPiZ0ytyZwfLkOf8uvmAI1cPEr
-         chPuuMISdmV5/REtIcMmbDwh0FUPT+pg2Zo5W/TGou+sU1m/Q7IPRGc+lEUEerco6c4a
-         l1/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798273152; x=1798877952;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vmJWefwwk3cPTvbLoMqfFwHZykYk0DLbXTDfErJK9ZY=;
-        b=S4qN163FjRTaFrbk1NKktms1f0/kkgdXcXWe2BTVFxfL2CaHNPaPGLtWAgmcRNNJ9S
-         w8oNQIAEZg0btKuCZXXtpwYnbdLp3CcCUvIJ33GVvUVnOgvwrW2Wl/IRoUY5nijdjnpu
-         AIQ2co1oSA4vVx7pX9lXd3qv6HzVludnREnnVogaRh1yp93UnR8oQ1d9tP23Bzwmbl0Z
-         6V0cpV1GEqRWqTV/wpUiDtP/8/5Ydt9a+JxKywXT4JlI4k9A5wh+bgLXkdgxnmlyMrUA
-         t4+y8GQG31bq5o9oGpBlkKI5UL8jKwUn94Wq+GuXj+o7G5DiAgIrUzLe8HnUCqv9I3ps
-         elUw==
-X-Forwarded-Encrypted: i=1; AL+hErGX00JpCQJaWBWem5FQdyGtiLuMWIvDMYnd8783iL7jaKxdvM3wiJm8O9TEsHP27eXqnVseEDhzdcyXvFY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH1Ugig1hlhoVcQzRuAp1OlPhgm1O0aQoml4IPwFAR+Vof4gNCw
-	ET5ZriH2En98JfmjAIuKUMjG3oVjSjByhQMNtLc6vjz/sbKOqoEnOEVJ
-X-Gm-Gg: AZFdTZff9GJaOMsp5e6rEGOGqYc/zg11hRnsAPzqgzbTDPoCmIlEDdM467qgFPpmjR0
-	re7Q/+8LyJeKqTPUHuBXzhow3eseqL3/XcXeI1Ug8M2WskVBnLaINRo/RYPljGov2w2SiVcYraU
-	SrfT12gIs9CuyaAgcsvGVtBZt5NWkCRoJnjjVysACp02WWoYMSIfvvefcRwr9iWtAS5NI9vQLBJ
-	aQ1/3FZqXJDVikLA5cJtLopszp9Ma88vHdosr5xbexsEAyUa+VMiSKFbqTiiU8N7NruhxTtHVCo
-	Q06jlgFEhUhQK/w6nnRVPqr5F4xOduLX8hhpEvaGXc0kbt7KMjoAMEFyPGE1UgF42iCMOu9ghe0
-	PEoGHEED1ev3FJ+FV9oi5j9Nkf2BZnLnbfBVjTB6V5DctwDghaB2+y6ndFMv9Fu7Le1z+lTNhi7
-	QESZku9l7PiIE/h4Nxh8Z5JZEneonZoYB3e9JORXfL+OeS6W+43oEnbtU0d3kerq55LPJ7U94mG
-	Yee8Tn0nR15CZgCS+j+2M3f4nZhJBbkyBTm5N48IPns6cQCOwVA7BiBtUeEzrBwk43NSJXkSIzb
-	dn4kLFI8jFwgynfIZ7LxdcPSOC7wR+ZYpq07hssd5Pi5Q7MR2H6UabEoRZFULQBrc+I=
-X-Received: by 2002:a05:6a20:a105:b0:42f:772d:ebb2 with SMTP id adf61e73a8af0-430dd31dffcmr13689977637.13.1798273152190;
-        Sat, 26 Dec 2026 00:19:12 -0800 (PST)
-Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d1535a5sm16041386a12.18.2026.12.26.00.19.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 00:19:11 -0800 (PST)
-From: Cong Nguyen <congnt264@gmail.com>
-To: Christoph Hellwig <hch@lst.de>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	Chaitanya Kulkarni <kch@nvidia.com>
-Cc: linux-nvme@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] nvmet: pci-epf: release DMA channels on epc_init() error
-Date: Sat, 26 Dec 2026 15:19:03 +0700
-Message-Id: <20261226081903.125079-2-congnt264@gmail.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261226081903.125079-1-congnt264@gmail.com>
-References: <20261226081903.125079-1-congnt264@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id B62BA1F000DB;
+	Sat, 26 Dec 2026 08:24:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798273487;
+	bh=0CbNxh0lsZSoUKJGSpxsVArFqiIlzsFh4eVUfiprkFE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=CmUXhBf+axg8lDbgYQqq2kFN9ugydsf2ZePl1wsDlR9lcIS3KCL/pj3sTB2xJB+C0
+	 b8xnHsYNsbqzZTOQQgrRpq32TOwsjPjAZjgCKfZb9AH26iNNLg2+2/r6TlZYbuBtfD
+	 ynh+2KzpqsoIEDW0q4VfozKQywzBteFZmhlkpeQv7vG5ms6YmP0qtdfFdukwfoSPHY
+	 y89MDyjosRtcbaJO+2TmUShd3LzilpmeRh8PT0RWuZYUyGt8pg5b3y9OLZvMbXRZqq
+	 6ht9raPJr2du5KHyCFuDmbgxacqgm1IZVkWMPi41vPmdjtAq1SUCYKB7JDi1QHjJQ8
+	 HWvEYpMmKKKlw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4281B57B86;
+	Sat, 26 Dec 2026 08:24:46 +0000 (UTC)
+From: Vyacheslav Yurkov via B4 Relay <devnull+V.Yurkov.EXT.bruker.com@kernel.org>
+Date: Sat, 26 Dec 2026 08:24:36 +0000
+Subject: [PATCH v5 1/2] dt-bindings: bus: Add Altera AXI Timeout Bridge
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,34 +82,140 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261226-feature-timeout-ip-v5-1-8bdfccb30891@bruker.com>
+References: <20261226-feature-timeout-ip-v5-0-8bdfccb30891@bruker.com>
+In-Reply-To: <20261226-feature-timeout-ip-v5-0-8bdfccb30891@bruker.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Vyacheslav Yurkov <uvv.mail@gmail.com>, 
+ Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798273485; l=3192;
+ i=V.Yurkov.EXT@bruker.com; s=20260318; h=from:subject:message-id;
+ bh=UaIx1d4/stKTengCCtwm1rLn7uKbEsyuTK9G5y1tM2s=;
+ b=jxtYTGOs0mbGi1NhJAoSnWCGGh4eW6RD60amxTMbYDl4/xHvLAfd/cYYlqNcNjsQZ+2ySPRwR
+ 2Nw7Svj4AJOBRTssWMCuuaHJsl9G2KOZlrZNFvJFTFukuKpZY9CYv7p
+X-Developer-Key: i=V.Yurkov.EXT@bruker.com; a=ed25519;
+ pk=snJmgYVOKlp7aQtK9tWnEI7QTYxpPpJJvxdVsnxA7Fk=
+X-Endpoint-Received: by B4 Relay for V.Yurkov.EXT@bruker.com/20260318 with
+ auth_id=686
+X-Original-From: Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>
+Reply-To: V.Yurkov.EXT@bruker.com
+Content-Transfer-Encoding: 7bit
 
-nvmet_pci_epf_epc_init() calls nvmet_pci_epf_init_dma() before writing
-the PCI header, setting BAR 0, and initializing IRQs. If any of those
-fail, the error path destroys the controller without calling
-nvmet_pci_epf_deinit_dma(), leaking the RX and TX DMA channels.
+From: Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>
 
-Call nvmet_pci_epf_deinit_dma() on the error path in
-nvmet_pci_epf_epc_init().
+Add Devicetree bindings for the Altera AXI Timeout Bridge IP core,
+which monitors AXI transactions between a host and FPGA fabric
+peripherals, terminating timed-out requests and reporting the faulting
+address via interrupt and status registers.
 
-Fixes: 0faa0fe6f90e ("nvmet: New NVMe PCI endpoint function target driver")
-Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+While the IP was originally introduced in Quartus 14.1, its behavior
+changed in version 22.2. Because the hardware registers do not expose
+an IP version or revision ID, the compatible string is explicitly
+versioned for the 22.2 IP.
+
+Signed-off-by: Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>
 ---
- drivers/nvme/target/pci-epf.c | 1 +
- 1 file changed, 1 insertion(+)
+ .../bindings/bus/altr,axi-timeout-bridge-22.2.yaml | 86 ++++++++++++++++++++++
+ 1 file changed, 86 insertions(+)
 
-diff --git a/drivers/nvme/target/pci-epf.c b/drivers/nvme/target/pci-epf.c
-index fd5343caabd4..26a12d4dd667 100644
---- a/drivers/nvme/target/pci-epf.c
-+++ b/drivers/nvme/target/pci-epf.c
-@@ -2369,6 +2369,7 @@ static int nvmet_pci_epf_epc_init(struct pci_epf *epf)
- 	nvmet_pci_epf_clear_bar(nvme_epf);
- out_destroy_ctrl:
- 	nvmet_pci_epf_destroy_ctrl(&nvme_epf->ctrl);
-+	nvmet_pci_epf_deinit_dma(nvme_epf);
- 	return ret;
- }
- 
+diff --git a/Documentation/devicetree/bindings/bus/altr,axi-timeout-bridge-22.2.yaml b/Documentation/devicetree/bindings/bus/altr,axi-timeout-bridge-22.2.yaml
+new file mode 100644
+index 000000000000..b9dccaf28bac
+--- /dev/null
++++ b/Documentation/devicetree/bindings/bus/altr,axi-timeout-bridge-22.2.yaml
+@@ -0,0 +1,86 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/bus/altr,axi-timeout-bridge-22.2.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Altera AXI Timeout Bridge
++
++maintainers:
++  - Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>
++
++description: |
++  The Altera AXI Timeout Bridge is an FPGA soft IP placed between an AXI
++  host, such as the HPS-to-FPGA bridge, and the downstream peripherals
++  implemented in the FPGA fabric. It forwards transactions unchanged and
++  monitors each one for completion.
++
++  If a downstream peripheral does not respond within a configured number
++  of clock cycles, the bridge terminates the outstanding transaction with
++  an error response so that the host does not hang,
++  and raises an interrupt.
++
++properties:
++  compatible:
++    const: altr,axi-timeout-bridge-22.2
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  ranges:
++    maxItems: 1
++
++  "#address-cells":
++    const: 1
++
++  "#size-cells":
++    const: 1
++
++patternProperties:
++  "@[0-9a-f]+$":
++    type: object
++    description: |
++      Device connected to the timeout bridge.
++
++    required:
++      - compatible
++      - reg
++
++    additionalProperties: true
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - ranges
++  - "#address-cells"
++  - "#size-cells"
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    bus@10000 {
++        compatible = "altr,axi-timeout-bridge-22.2";
++        #address-cells = <1>;
++        #size-cells = <1>;
++        reg = <0x10000 0x10>;
++        interrupts = <0 12 IRQ_TYPE_LEVEL_HIGH>;
++        ranges = <0x0 0x10010 0x1000>;
++
++        gpio@100 {
++            compatible = "altr,pio-1.0";
++            reg = <0x100 0x10>;
++            interrupts = <GIC_SPI 13 IRQ_TYPE_EDGE_RISING>;
++            interrupt-controller;
++            #interrupt-cells = <2>;
++            gpio-controller;
++            #gpio-cells = <2>;
++        };
++    };
+
 -- 
-2.25.1
+2.34.1
+
 
