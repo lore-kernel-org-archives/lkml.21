@@ -1,59 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798322983;
-	b=zvyRZRs1inHaeci3bbfuzQKKLhoi9qrh3B8MLkFlEp5RYNXqMcL0h+BCVodgNKRPel5f
-	 X085VPDAJ0xWHhI5rm4d1I6u4Rx8MPsYUHpRIn3D39nFEigMilmVBbzqoZn3w8tLF449V
-	 xaYiKCctMmXifo3vDSxXBPBchEX1TJbbBXDo6pZZP7KRcR36hqHzB0yp/Hk2k76ubEkJo
-	 NMhNGOVNFD8QR+ki4yZirOk3NSbDadYrGks9FVvmrjO/sQ247YMjYgQ4sLz8c6o5oakOB
-	 IvMUJFWz1kV/wjl59IM0dP43BUds3uCTCe3NDCxB2JJwYwyGPp657W1HnZJRbkpHqSg==
+	t=1798323054;
+	b=CCuXnS4b65Bz8VGs/qAro67w+1TKszCYqtjLB7XoF5QUpgLbNiGsxGtAQqEa1zXB0WY6
+	 /CZey3Fdr3l7tJOKZhyO0br3152W6JJjHPWX3+GyBoZ9d3yjlq4kZqNcomoxVS5iHk/42
+	 KZ3jmn29TeIyB25o+tTg8RHppZ8EBpoug1VrE8hN2b4U75+5wH5W4a3xj2Xgu1exBzxaB
+	 +RgRja27V5QQz0ZatKC1bsBSFKnDJfl4GJRKRMYvS+rKGxBoy+XgvwSNJUShUgOXmCOgW
+	 9/+wG02sJ7auQGP4h12hL5icBUF4lWXNb5vD8SxIjI+WcFhc6TzXkUXbxiRSr77zQAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798322983;
-	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
-	 Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=tzL2k1rxN5wrZEKnBqnSnqoagabGs2/Pjy1dSoPF7wk=;
-	b=tYaAG7dAKzsk/ZvPlxoo11fTFoRZIL1aAJJA47BRFA0TUY1IOJAJkzCGN+g3KOuTQU36
-	 IaV1oHx17+95fUS5DtBmWo6QxT8e0G6OUiw6Ejrn2BkUcIRi/Jsxlhk9Aspn2r9LqNpY/
-	 2LbKMVLZnOJAMqra6NQm7e4y42RU/nPTaBtOyNORwaUdVAZP5nUglw9v/SGuxFilbmiWB
-	 3IeNARr4dp3Rmf6YNiyiHynhMFbfybHxZPgk60ue1Dnhiz2hWVOusawe5fMgBCgYHBgn3
-	 oscyCPGURH3WlXc/MJ1iZ3oA98ns2xaDqgserxz5pOH2uK2hgimA4JJqYm+o2zS2QYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798323054;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=HwSPQRSyK8ZcIlmzgjZjccbSw4eTsH2umI/IWbrOEsM=;
+	b=LcgrIV3QgYav04qAppMgweZrFd+oN0fsysFHPks3tBzMXWlyJn8t7zRxcfcHutuWCpaa
+	 hItQJbuTIAgUUWGk9aUtrCIm0BJ9Y0QpPTMHAvNoZ3J6kEef4F53SKrOTwqFc0RkbuLPF
+	 XQLagYlB/mhYbhYLts6s9Js8q+OgSoegEG67oeksIoxID4g1LSLMCcx3jmOha3lhQlFhn
+	 f5GE9cPwaK1P8FHq1je2Kog9OT1gYjE7Z3hUrQQay3iuoyCHFYn8o426RWqm1J4LQH9nv
+	 Pc5Lxy6/WxA5diSQiayiCtNL88ap6WY/sErq+UtUOJlQfKfG3PUuBw0yMMfEdU8Snzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kdnuIaq/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=dT3TojFf;
+	arc=none smtp.remote-ip=92.121.32.54
+Received: from inva129.nxp.com (inva129.nxp.com [92.121.32.54])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7024606A334;
-	Sat, 26 Dec 2026 22:09:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12DF9606A31A;
+	Sat, 26 Dec 2026 22:10:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12DF9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kdnuIaq/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92CD31F000DA;
-	Sat, 26 Dec 2026 22:09:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798322983;
-	bh=tzL2k1rxN5wrZEKnBqnSnqoagabGs2/Pjy1dSoPF7wk=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=kdnuIaq/gpdUcPBTZSWNEnDjehS12Ss9EJAYn68N0l/8zNMCC0VSUS3ocUxVKvF8d
-	 o88gxyztrthYXvvA3qPyfJH7c5WAiYSOxRvPram3ZF+UC8sclkZ4o6tCOGaHnDx+P3
-	 ilmL9a9zu+Ltd/FzBESXldkzAPBnXIPcMEWenkTclVQhNcKv3SPc/H3bUPjwD0TRur
-	 9nzuuSetbSy9hkXD+KElrb+XWEdCxFRl/emOiWl0np91SzCCeR0yf1gbogWzWAw2NP
-	 ribkA9MpKmrxtfJ2F88TFpBu1Dt5wcCjt5yoXzQ2j7s6kiZbMN3gseXJLLB1TF47C2
-	 bMURPt4ZH3gFw==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id DD7493EE080D;
-	Sat, 26 Dec 2026 22:09:41 +0000 (GMT)
-From: Mark Brown <broonie@kernel.org>
-To: srini@kernel.org, Yong Zhang <zy349931@163.com>
-Cc: lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com, 
- linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261213140729.11981-1-zy349931@163.com>
-References: <20261213140729.11981-1-zy349931@163.com>
-Subject: Re: [PATCH] ASoC: codecs: wcd938x: quiet impedance ramp errors
-Message-Id: <179812847501.962067.11948638127197482929.b4-ty@b4>
-Date: Thu, 24 Dec 2026 16:07:55 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=dT3TojFf
+Received: from localhost (localhost [127.0.0.1])
+	by inva129.nxp.com (Postfix) with ESMTP id C1D6B6000096;
+	Sat, 26 Dec 2026 23:10:45 +0100 (CET)
+X-Virus-Scanned: amavis at nxp.com
+Received: from inva129.nxp.com ([127.0.0.1])
+ by localhost (inva129.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id WBTrlqcH295M; Sat, 26 Dec 2026 23:10:45 +0100 (CET)
+Received: from aprdc01srsp001v.ap-rdc01.nxp.com (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
+	by inva129.nxp.com (Postfix) with ESMTP id 0FC3B6000092;
+	Sat, 26 Dec 2026 23:10:45 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 inva129.nxp.com 0FC3B6000092
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
+	s=nselector2; t=1798323045;
+	bh=HwSPQRSyK8ZcIlmzgjZjccbSw4eTsH2umI/IWbrOEsM=;
+	h=From:To:Cc:Subject:Date:From;
+	b=dT3TojFfYs2KTaR96y/svLP+1hMC1c2eE1QHZw+tuZFn46K66msMvyacBa28erYnq
+	 wylEryE/HSTsmGqBZ0zuYKQTj88rpmkvtzYbjiM55WIKz1Zdsy24AFSMv1YowXAXgj
+	 0SCvCL4rSEwssNt1fiFr6+TmPTbKttpRCOJZgw4pHNF/sCYLPXljOR5XzVpoIDfULi
+	 U2xSh8fVX5Zdeo+m/CfK9HUDrSDhu/HMmvDVfeMSYykfaecoc7jQlzG36ERhTVoadu
+	 4JfLwzij6hxCjCnSfk4BUewt3wNuDaaRqtNEND8z/RvQm7k8A77MKJeZta0uq7jjR8
+	 4PnZo+7f/JsMw==
+Received: from lsv031125.swis.in-blr01.nxp.com (lsv031125.swis.in-blr01.nxp.com [10.12.177.172])
+	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 7DB9C18000AD;
+	Sun, 27 Dec 2026 06:10:42 +0800 (+08)
+From: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
+To: andi.shyti@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	peda@lysator.liu.se,
+	linux-i2c@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: vikash.bansal@nxp.com,
+	priyanka.jain@nxp.com,
+	Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
+Subject: [PATCH v5 0/2] Add NXP PCA9641 I2C bus master arbiter support
+Date: Sun, 27 Dec 2026 03:40:36 +0530
+Message-Id: <20261226221038.4069835-1-shivprakash.gupta@nxp.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,46 +82,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1116; i=broonie@kernel.org;
- h=from:subject:message-id; bh=Js9R0iX1T6HauBLQRz6UxyNeRmdPOyj32sK+BfMskiY=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLINrFXnH2bVPfqJeWqJCLNlVfea6WKBsTnzpxSoFvd8v
- iekclOvo5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABNZv4zhr+CGw5XlDtpPBTTt
- OvqzvFWd842bo67IGR8yaL9lOy9NjeF/5dr+dCfFdae43DuyTskUu05Pet81u5jJzV2O3dz51TN
- +AA==
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Transfer-Encoding: 8bit
 
-On Sun, 13 Dec 2026 22:07:29 +0800, Yong Zhang wrote:
-> ASoC: codecs: wcd938x: quiet impedance ramp errors
+This series adds a device tree binding and an I2C mux driver for the NXP
+PCA9641 2-to-1 I2C bus master arbiter. The PCA9641 lets two upstream I2C
+masters share a single downstream slave bus using a lock/grant protocol:
+a master sets LOCK_REQ, waits for LOCK_GRANT, sets BUS_CONNECT to close
+the switch, performs its transactions and then clears LOCK_REQ to release
+the bus. The driver plugs into the i2c-mux core as an I2C_MUX_ARBITRATOR.
+Ownership is awaited by polling or, when an interrupt is described and
+its provider is suitable, with the INT0/INT1 output.
 
-Applied to
+Changes in v5:
+- Binding: describe the hardware rather than the driver: INT0/INT1 is an
+  active-low output; add optional reset-gpios, vdd-supply,
+  interrupt-controller and #interrupt-cells for the INT_IN input.
+- Binding: use IRQ_TYPE_LEVEL_LOW in the interrupt example.
+- Binding: drop the Acked-by from Conor Dooley because the binding
+  changed; a fresh review is requested.
+- Driver: set IRQ_DISABLE_UNLAZY so a level-low interrupt is masked in
+  the hard handler. The handler disables only a level-triggered line;
+  an edge line stays enabled so a stale replayed edge cannot hide the
+  next genuine grant.
+- Driver: mask and acknowledge the device interrupt before disabling the
+  Linux IRQ, and clear any stale arbitration status before unmasking.
+- Driver: request ownership first and arm the interrupt only when the
+  bus is not granted immediately; mask repair is done only when a
+  previous cleanup failed.
+- Driver: back off failed release/cleanup retries from 100 ms up to
+  30 s instead of retrying every 100 ms.
+- Driver: use irq_get_chip() on the leaf chip instead of walking
+  parent_data, after the IRQ is requested disabled. Free the IRQ and
+  poll if the chip has bus-lock callbacks or no mask/disable callback.
+- Driver: the INT_IN interrupt controller, RESET and VDD are described
+  in the binding but not handled by the driver in this series.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+Changes in v4:
+- Address review comments from Andi Shyti <andi.shyti@kernel.org>:
+- Driver: use GENMASK() for PCA9641_MSK_ALL.
+- Driver: drop the stop_irq label in pca9641_select_chan() and request
+  ownership only when the preceding setup succeeded.
+- Driver: drop the -EPROBE_DEFER check on client->irq in probe; the I2C
+  core already defers probing in that case.
 
-Thanks!
+Changes in v3:
+- Binding: unchanged, the Acked-by from Conor Dooley is retained.
+- Driver: the interrupt is now an exclusive hard IRQ that is disabled
+  while idle and armed only during select. The handler does not access
+  the bus; it disables the line and wakes the waiter, which masks and
+  acknowledges the sticky status under the parent adapter lock.
+- Driver: unmask only LOCK_GRANT and always verify LOCK_GRANT in CONTR,
+  so a spurious or missing interrupt only causes bounded polling.
+- Driver: use polling when the interrupt provider needs bus locking, when
+  the trigger is neither level low nor falling edge, or when the request
+  fails.
+- Driver: return -EOPNOTSUPP from select and deselect in atomic context;
+  atomic transfers are not supported.
+- Driver: cancel pending lock requests on failed acquisition and retry
+  failed bus releases and interrupt cleanup from delayed work while the
+  device remains bound.
+- Driver: set the Reserve Time register to 0.
+- Kconfig: describe only the implemented functionality.
+- MAINTAINERS: move the entry to its alphabetical position.
 
-[1/1] ASoC: codecs: wcd938x: quiet impedance ramp errors
-      https://git.kernel.org/broonie/sound/c/f0c110f765ce
+Changes in v2:
+- Binding: add Acked-by from Conor Dooley; no functional changes.
+- Driver: drop IRQF_SHARED from the IRQ request.
+- Driver: clear the latched LOCK_REQ on every timeout path in
+  pca9641_select_chan() so a master that gives up does not block the
+  peer master.
+- Driver: reorder probe interrupt setup: mask all sources and clear
+  stale INT_STATUS before requesting the IRQ.
+- Driver: re-mask interrupts if i2c_mux_add_adapter() fails.
+- Driver: unregister the child adapter before masking interrupts in
+  pca9641_remove().
+- Driver: use a named initializer for the i2c_device_id table.
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+Shiv Prakash Gupta (2):
+  dt-bindings: i2c: Add NXP PCA9641 I2C bus master arbiter
+  i2c: mux: Add NXP PCA9641 I2C bus master arbiter driver
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+ .../devicetree/bindings/i2c/nxp,pca9641.yaml  | 119 ++++
+ MAINTAINERS                                   |   7 +
+ drivers/i2c/muxes/Kconfig                     |  15 +
+ drivers/i2c/muxes/Makefile                    |   1 +
+ drivers/i2c/muxes/i2c-mux-pca9641.c           | 515 ++++++++++++++++++
+ 5 files changed, 657 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/i2c/nxp,pca9641.yaml
+ create mode 100644 drivers/i2c/muxes/i2c-mux-pca9641.c
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
+-- 
+2.34.1
 
