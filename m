@@ -1,47 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.99
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798269750;
-	b=4YDBI+T1jmhzkhGzk5rRsEa92eiupb/eadg/N2QZoO/nfkIIg7kGcyLn66yNHramrlbX
-	 C3SCijYo4rMkMbtSKqLcjwbJWLLueYq0K8bqSUJ4W3f+/4jvRl+FTcIXtKLSOjEscDFaf
-	 t/TaUpL5KKq+ZfPFSkC3W+e9rzchBopCE0kBtgTGdQDDv3D1mg6fyXWF3z2yNKJl4V5l2
-	 0cYPBhcEt+eYpsniJpoHUjjUrOO/HegvWdorp4Bg9OTaSSRRFZZhHnLsoPvSWXsCXYyNf
-	 OHYt8Qq+BxqO6j4QffzLF3QxBzlmFGDNjv2dcACpxb3HugLWJ5lfckdWWfo2COUCv8w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798269750;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:Content-Language:From:To:Cc:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=EkZUR8yLTUPOfYN7l/s+ePHjgKIp8T4ohn8PFBY1Q2c=;
-	b=Wqeaa7nGgauG5Ja6Dp/hz3aIbLoviDZxUnxYVLx2+lJMh6W0nW4U3MU5Hu2e/ST0Akxq
-	 toSaVSW/ems83yi/xei3+YDbMG3qUNEdXF8+DnzqaWpwiirt0gQAG7J0zrE900UNoKJpG
-	 XUQvcFPs7ZXlvKSEsuvnWGzzR9Lo1ZD0KrMHEPfoN+rEzkYesz/kHcucEaXG2G+OsUO+R
-	 SC+EnVrj0B49iQIq7ycN9nYUVa5nn6+OBvJIxzNQ+H/nYWbFnNLASq0j9mXgIMswux4GH
-	 bRerYL/YHYBlHwocXujplVjPq30xeZjHr8M3pqO4mr9DFYAvuPvbmLL3jny/x0MpCzw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.93.99
-Received: from dggmsgout11.his.huawei.com (dggmsgout11.his.huawei.com [124.71.93.99])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.182
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798269845;
+	b=m6YumdazEwzljAah9o6bZDt9jBW2tJU8yiB/JK3QOQe5zvYVfOs3bRkTXYWbGuVTgBAa
+	 iHA6ZAE1dLRFTpl9JAd3vAwDfTotc3JmXnVHEZ35/xv4ptuIXjvyEU1HuGL9w3K1fXMN1
+	 AnxKLYr+52vDtX9ypKXtdmmoAgZ+efEN+74K7LppPUXCtgfnJdsexhENadusf+KLy+I5u
+	 6NB0wudFBBj/jCyobT0bC16PCQQU2xVbiBrNte+W7DEgiG/7fyYNpa2Q9NoFgFO+Qxwj/
+	 UaOuZp6WunR+LrcoKH5Rjqfa8u+8uDQqjoYWmYS4REE7f2Wddmr522bm+Q1A7ELE7KA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798269845;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=I5B9nm5RAmTycMG8gABE35O7FFc9XFCTP+VwQKAuSf4=;
+	b=1iRoes6BR9Kce4bNlqRD2JClqwuTvMQu74m/ktc0pOHLsIP/NbX93450sjSBn5pXfLxn
+	 3t8+YnxIo2anRdwZPqj0aJpunHi4ieZ9FyJnvUPtWKFuA83Bi0L3+ypP0Ps9qKhWAh9ZF
+	 VkAYBXieOGAAP90TXrWgr4Isyv5OKlAspVbyWvJyzbRUTY8W63GoT/VBmW5QXsFSqxmO2
+	 /e66ZREZuv6gzY26AqlJ/+/KodsWPEWD+nrirYHxZ3+4hE3t2i0swL0ArAffhIUc7xa6i
+	 zzsd/CCgjzSsup2b1uz/1A/RThqcAwR+YXn5/DShHpGjTXtBg775Jj0z5SATyuiwxoA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JKDyIFed;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.182
+Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4908606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 07:22:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4908606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.177])
-	by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jxDYF3dSPz1c0Tv
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 15:21:21 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id 2C90E4073B
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 15:22:22 +0800 (CST)
-Received: from [10.67.109.234] (unknown [10.67.109.234])
-	by APP1 (Coremail) with UTF8SMTPA id cCh0CgBXQJcsay9rI7hHCg--.23066S2;
-	Sat, 26 Dec 2026 15:22:21 +0800 (CST)
-Message-ID: <1eff1e86-1aab-4ed1-94b8-f9cd5949e0c9@huaweicloud.com>
-Date: Sat, 26 Dec 2026 15:22:20 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2125D606A320
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 07:24:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2125D606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JKDyIFed
+Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-55f5dd35dd8so36387821cf.2
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 23:24:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798269844; cv=none;
+        d=google.com; s=arc-20260327;
+        b=OdPjdIpTVSJkbspr9rTo8dh9U0gFXDhxUfEc7bNxZHb2KpmUOT2WLAstATfjrti2IY
+         fh8ybDVdqSKSwtn7Sl8BczMmRJ1Lb0+Ppw5/LjHwGqN1hzzsWvIn2gsV8Of8HM2Reapj
+         lloMumSLEKfQqRrcBBXglvzxiq3x0jabJ7VJ/GM5H2DMlaT5IDivtVxArsxPABwFzQ6F
+         52nDSXrwD0usNriiSMF1bbJ2EuifO32lvuz029aUPyYZrlBJ1glGO/WpwxNDM3UpdtPk
+         4KWcd1YQ/a1LYkq8Xq42a/Z1dzYi72Xuoa1hrCG/uqxzs/j9oDgqJIWSApjFPVxbJ+9a
+         1MeQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=I5B9nm5RAmTycMG8gABE35O7FFc9XFCTP+VwQKAuSf4=;
+        fh=ykyE6iKulkZRMxoXKtzioeRAY6jLAvCZOiNlq3jEC48=;
+        b=Q73a4Os565KsnBwxb/KHeQsavjSSaCPWJsmeB9LEZSm4/ym86IVxueszZIepSBPvNC
+         rhb+5rObU0nywdnESX4L0pc/gKeJqVXCRDkff9QBTdgf9IvT/8edh2FzdLTt/j/+Sxh1
+         IHreaYlD84KnNVv4a/nTvccOQDT51RCj9bs1cJKWJkmSPMA6Q3RsasTAq+GWdBJLjd2W
+         OBY2Lfq4phQlBcX8TIiQDe5F78ZUlz3LVOQIUKROm5PcpSxapvJHQ4nOE9PRYIKeRHct
+         CmxaW8HIIPDR/NZD7YY57FD3Aj/stMn1Du8Ct8PCy5JtdXkeIPmTJ+wZoQI6k/vDmBvz
+         EzcA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798269844; x=1798874644; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=I5B9nm5RAmTycMG8gABE35O7FFc9XFCTP+VwQKAuSf4=;
+        b=JKDyIFedL5AaSuJRBUF2U0nsZ33x7z7cIsovvH5N4RcoxL/I13hha3gG1zqRCui3MH
+         hJdRoHDVqUbyq/PHukiPrE9VEJucV/PHfTDs0jTed6mNxZHmdFF6sWkGvaAzInCuvBHL
+         ZjsxnGKkENBSM0y1NqBFePCDlwjFCCe0vJ//TDyclh7Gx4D8jAvuBvRgOYmNdTVhlWut
+         4Guow6VzJdQ3HCc9ggZbQfePSWKDHFw2/VtQaIDDFY1tm8wbjXloD7pWZxruFAp8sRJn
+         AUqV/9iSe0zNUu6ZggUwIsfEooklICOvWB/dXMHwTQpz1BlIH0wLrcwe7tesU5sRKLRW
+         zRqw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798269844; x=1798874644;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=I5B9nm5RAmTycMG8gABE35O7FFc9XFCTP+VwQKAuSf4=;
+        b=N7UWsdbMdUuLQss4JmCMi2Jev2LX0eIiN+k0nM2DdwZD8xQRC4PaOyNin/Qz6UaOFu
+         SvT19w7eBnNhN7Ba+CEnGNLFpjPIAWGbhri9IHLTclK5rnoOgDZa2zNLHT9I+eW5LaUC
+         kvY3n6GGvPyhx8+yONBuY+nYKFJihsoyB4iv6UvaTpavWMlnZuFtlTaKha1ToE9ieUu1
+         c8HjcduIKmN5+qez8g+ADK1T6L4Ik259uNsurqCG5dVIQzqInqCzkKquCQWxyczVpdXV
+         OKtu3md14n3B8Fzg221fbZLb4IP0EogoakQhvAe4RZ+tpc2cTcPGftqeaXXYYWitzP2O
+         TZSQ==
+X-Forwarded-Encrypted: i=1; AL+hErFSv1ZrKATdtFxRX1xa2NstZ+3rzPFsPvWiRRrBXaNzVFfB5W0KbGd+qqqsN6lsl0zF76csd7SNO6U7YAo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEr5bak+a74XnsBjPPpMdv44+oxWDEqeL17OI8/T72WkCWK9D3w
+	Xg2IIcTJvjf95jwQfIgXus50C7rlLcUW36Y/uQezshbSvg/ken0uySKTgcpC5e94Gzc35OySMXk
+	EQSLtIbVOxucFJbRfSkDdNDIMMq1KV8U=
+X-Gm-Gg: AZFdTZf7phNkb2BMm4trcl0hoToDCh6eXTRE1Ef4ihbSgfHsIPo7QsJlk0QE14gSom1
+	HlwgA1+FAL7POBXJGy83GzaOsd39WvbOv9Wl/qDrslomv/MZvLSlpZbQydmv9t8Bhwpz+K5evRh
+	w2GrMJLuBhxMOgk8qTbUW95OPQg82v8Hqg9tKPBe/CIR+I7z29tMbMCHBiboMUbnCqtlVJSzMOq
+	Ct6GEOlf20fJF8OowtSCkxqEpJSYEtwVaaMFDrwejx1O9Rrolfvl7vtAfVl+k62nc0Q06/f92vP
+	eFbQj4pXdDVAA3MRP8HGwhsszx6H5hfj5+B30ZAwS7I56F6qghGrJmRkc/JqGjFtidkPbtrZU4X
+	fDnofj5UiwGRU4Fp5S0osyqDKE+6Kf42Tl3cbrM6LXxu3YVtoU/T0osyg5mBrV0GF4nI6qyT4Uf
+	pq
+X-Received: by 2002:a05:622a:648:b0:560:2105:5006 with SMTP id
+ d75a77b69052e-5622a081c09mr38075201cf.26.1798269844087; Fri, 25 Dec 2026
+ 23:24:04 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,157 +105,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] sched/cache: Round nr_running_avg away from zero
-Content-Language: en-US
-From: Luo Gengkun <luogengkun@huaweicloud.com>
-To: Chen Yu <yu.c.chen@intel.com>
-Cc: hang.zhengyang1010@gmail.com, bsegall@google.com,
- dietmar.eggemann@arm.com, jemmywong512@gmail.com, jhladky@redhat.com,
- juri.lelli@redhat.com, kprateek.nayak@amd.com, linux-kernel@vger.kernel.org,
- mgorman@suse.de, mingo@redhat.com, pauld@redhat.com, peterz@infradead.org,
- rostedt@goodmis.org, tim.c.chen@linux.intel.com, vincent.guittot@linaro.org,
- vschneid@redhat.com
-References: <34ee7023301c5f1afa10fa0b87b26dbe43057540.1796981894.git.yu.c.chen@intel.com>
- <20261225093928.3548663-1-luogengkun@huaweicloud.com>
- <ay5Sfn2TSwKYm5dB@chenyu-dev>
- <4dd3f75e-2f98-4a45-a38e-ad1b3df6d6a7@huaweicloud.com>
-In-Reply-To: <4dd3f75e-2f98-4a45-a38e-ad1b3df6d6a7@huaweicloud.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:cCh0CgBXQJcsay9rI7hHCg--.23066S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxGr18tF15XFWUZw43KF1kuFg_yoW7JFyrpr
-	Z5Ka4UKrW8ur1Sgw1Ik3W8XryUK34fGa45Ww10kFWxAwsIgw1agrySgF4j9FyUAr4rtr1a
-	qws8XFZrZryYkFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUv0b4IE77IF4wAFF20E14v26ryj6rWUM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
-	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7Cj
-	xVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Cr1j6rxdM28EF7xvwVC2z280aVCY1x
-	0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG
-	6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFV
-	Cjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS
-	14v26r4a6rW5MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I
-	8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVW8ZVWr
-	XwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x
-	0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_
-	Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU0
-	s2-5UUUUU==
-X-CM-SenderInfo: 5oxrwvpqjn3046kxt4xhlfz01xgou0bp/
+References: <20261223095529.953352-1-akkun11.open@gmail.com>
+In-Reply-To: <20261223095529.953352-1-akkun11.open@gmail.com>
+From: Akari Tsuyukusa <akkun11.open@gmail.com>
+Date: Sat, 26 Dec 2026 16:23:53 +0900
+X-Gm-Features: Aa3M54oW9PCAsfXm4RYWj24cH45WGm1VE0QuJ_3j0rD-dFTYghaP4ROH8XhQ_90
+Message-ID: <CAKr_iV40R02jCjzfU8JNe9uozKd6c+tJ9EK2RZh3MBsmvhGH_g@mail.gmail.com>
+Subject: Re: [PATCH 0/2] watchdog: mediatek: Fix MT7629 TOPRGU resets
+To: Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Ryder Lee <ryder.lee@mediatek.com>, Chuanhong Guo <gch981213@gmail.com>, 
+	"open list:WATCHDOG DEVICE DRIVERS" <linux-watchdog@vger.kernel.org>, 
+	"open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS" <devicetree@vger.kernel.org>, 
+	"open list:ARM/Mediatek SoC support" <linux-kernel@vger.kernel.org>, 
+	"moderated list:ARM/Mediatek SoC support" <linux-arm-kernel@lists.infradead.org>, 
+	"moderated list:ARM/Mediatek SoC support" <linux-mediatek@lists.infradead.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 2026/12/26 14:32, Luo Gengkun wrote:
-> On 2026/12/25 19:24, Chen Yu wrote:
->> Hi Gengkun,
->>
->> On Fri, Dec 25, 2026 at 09:39:28AM +0000, Luo Gengkun wrote:
->>> update_avg_scale() tracks nr_running_avg as an integer, and
->>> div64_s64(nr_running - nr_running_avg, divisor) truncates any delta
->>> smaller than divisor to zero. Once a thread burst pushes nr_running_avg
->>> over the LLC limit, the average gets stuck and never decays back below
->>> the threshold, permanently disabling cache-aware scheduling for the group.
->>>
->>> Round the delta away from zero before dividing, the same way
->>> perf_adjust_period() does after commit 62c0b1061593 ("perf/core: Fix small
->>> negative period being ignored"). A nonzero delta now always moves the
->>> average by at least one, so the average properly decays when the group
->>> shrinks and converges exactly to a steady sample.
->>>
->>> For example, assuming an LLC of 16 logical CPUs (SMT2) and a divisor of
->>> 4, nr_running_avg behaves as follows:
->>>
->>> 1. Steady load (sample = 10):
->>>     epoch:   1  2  3  4  5  6  7  8  9 10
->>>     before:  2  4  5  6  7  7  7  7  7  7  (stuck at 7)
->>>     after:   3  5  7  8  9 10 10 10 10 10  (converges to 10)
->>>
->>> 2. Load drops from 10 to 4 at epoch 11 (LLC threshold = 6):
->>>     epoch:  11 12 13 14 15 16 17 18 19 20
->>>     before:  7  7  7  7  7  7  7  7  7  7  (never recovers)
->>>     after:   8  7  6  5  4  4  4  4  4  4  (recovers, settles at 4)
->>>
->>> Fixes: deee5e27d5b6 ("sched/cache: Disable cache aware scheduling for processes with high thread counts")
->>> Signed-off-by: Luo Gengkun <luogengkun@huaweicloud.com>
->>> ---
->>> Hi ChenYu, Zhengyang,
->>>
->>> While reviewing this patch, I noticed a remaining edge case with
->>> nr_running_avg. Even after updating it before exceed_llc_nr(), integer
->>> truncation in update_avg_scale() can still cause nr_running_avg to get
->>> stuck above the LLC threshold once a thread burst happens, preventing
->>> cache-aware scheduling from ever recovering when the load drops.
->>>
->>> Here is a follow-up fix on top of this series to round the delta away
->>> from zero before dividing. Any feedback is appreciated!
->>>
->>
->>
->> The same truncation was discussed under patch 6/6: Jirka saw nr_running_avg stuck at 1 for a
->> 2-thread process on POWER9[1]. I first proposed a symmetric minimum step, which is nearly equivalent
->> to yours, then made it upward-only because one snapshot that misses a running thread drops the
->> average from 2 to 1 and lets the process pass the check. Your example shows that the upward-only
->> version can still get stuck above the limit when the load drops, so we need to handle both cases.
->> Maybe you can consider that direction and create a new version?
->>
->> https://lore.kernel.org/lkml/ayZgw5nw2kDLoYW0@chenyu-dev/
-> Thanks for the pointer! I've read the discussion under patch 6/6.
-> 
-> I think the root issue is relying on the periodic snapshot, which tends
-> to undercount active threads (and cpumask_weight(visited_cpus) could
-> also be skewed by task migrations).
-> 
-> For v2, I'm considering tracking the runnable task count directly via
-> account_llc_enqueue/dequeue (e.g., maintaining a nr_runnable counter per
-> cache group) and feeding that into the moving average instead of the
-> snapshot sample.
-Hi ChenYu,
+On Wed, Dec 23, 2026 at 6:56=E2=80=AFPM Akari Tsuyukusa <akkun11.open@gmail=
+.com> wrote:
+>
+> Patch series [1] added support for the MT7629 TOPRGU reset controller,
+> which made it incompatible with the mediatek,mt6589-wdt fallback
+> compatible string.
 
-Actually, thinking more about this: maintaining a shared nr_runnable
-counter in the cache group on every enqueue/dequeue will likely cause
-heavy cacheline bouncing on the wakeup hotpath (especially for
-contention-heavy workloads like stress-ng sem).
+The MT7629 TOPRGU reset lines are a superset of MT6589's.
+I withdraw this series because it was due to my misunderstanding.
+Sorry for the noise.
 
-So please ignore that idea for now. I'll rethink another approach.
-
-Thanks,
-Gengkun
-> 
-> I will send out v2 once I've implemented and tested this. How do you
-> like this approach?
-> 
-> Thanks,
-> Gengkun
->>
->> thanks,
->> Chenyu
->>> Thanks,
->>> Gengkun
->>> ---
->>>   kernel/sched/fair.c | 12 ++++++++++++
->>>   1 file changed, 12 insertions(+)
->>>
->>> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
->>> index 44dbc3a02668..cb751f707cb7 100644
->>> --- a/kernel/sched/fair.c
->>> +++ b/kernel/sched/fair.c
->>> @@ -1984,6 +1984,18 @@ static inline void update_avg_scale(u64 *avg, u64 sample)
->>>        * factor of EWMA in update_avg().
->>>        */
->>>       divisor = clamp_t(u32, (factor >> 2), 2, 8);
->>> +
->>> +    /*
->>> +     * Round away from zero, like perf_adjust_period(). Otherwise,
->>> +     * small deltas get truncated to zero, leaving the average stuck
->>> +     * above the LLC limit when load drops or unable to reach a steady
->>> +     * sample.
->>> +     */
->>> +    if (diff >= 0)
->>> +        diff += divisor - 1;
->>> +    else
->>> +        diff -= divisor - 1;
->>> +
->>>       *avg += div64_s64(diff, divisor);
->>>   }
->>> -- 
->>> 2.34.1
->>>
-> 
-
+Best regards,
+Akari
