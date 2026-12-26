@@ -1,89 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798290029;
-	b=ztUfGIEaJv6auvL6rea6t6euErQZ1anTNm4JB4qEqkP2N/IX7v1Bxx7xsoY9XZnnMhNX
-	 T3PlcuxBzNBUdom8cDBovjRq40ibSeYyavP3adQaIxuzedx0sXd2mITFEKoiif0lTqBgk
-	 WikjridErHge+6TlBf6j9NATwOETZC5Lz55VJX6+p0kPrgZahmU1LTgyrEkHVlNB1+bxs
-	 NbPJOQV6NoVSRSNkqdQDEkqq68HVzWUGikCEqG3kYHYlb0gLuWMIjmKxBVN3R20HLgGpa
-	 GV+C0bkdyN6kQaP4HwApx3rsHHjm9mOcAQYctclGd1dIIgFsMgCEVrYPN6vY0mLBouA==
+	t=1798290046;
+	b=lKgtCrYhHT6L/QXSHmtNjn1/BFsXWvrCbaWOiSPwsMd/E7+01I8Lk4RhYlBznSGMCsqs
+	 HthDAYjhuzALsAYRL7/sdnQbaGVzyU0rO38iC6ycAnpnleKW1GXuWNDOvexoITyhV8hmH
+	 c9ZRzTLG+8yljSxP37s5ARm5bHSUBZSaL8n4PEzm2TrBTrhtWBg1vRUeQC2l5vBZvsI8r
+	 DBq7QJz8ppl5prz29RVSBWhImsWFKjbdoCGUqLv2MTJQMXYnO3dpJTzpDHhIaWrW6rZIS
+	 tPdCLWRw3bJksKdZn8ReUzQZ/YXH5xa91SeFKtqaFaWs50OlRZ5r0piqP2Wd7+uxp1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798290029;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798290046;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=HH4VNdzFIyPib9zzSJy8R+i10FRrw7PaE2xCZpu9X1c=;
-	b=Ime4VH+qrJX9ZIQ/RC+HoeCX7RX0UE20W2v86TdCkUS6d4MS+8TYaPUAlOB071Uki+e8
-	 5O8+xCsIfgFpFac5KVwnVEFjuCLeLKmtOBp0o6bNaWWLYKqBzY/KNyTcXZ9rMipDc77dz
-	 yLSBPm2yVJ4lmFxe2aJg6BIkc1WJiB18PJCIUvZGnRy/0U59MORwmQVPljc83oazfQH8F
-	 pRYUL65o5ywviIuTDfTxzdlQxeWhWXjeJfAIzIeO+2SuHerrK+B86GsAcbOZc6nPpY4ZD
-	 7xdjKn/qYkFLi9Rgpma4OcwHvyxIlnw1cliJqYh9zmbFAW5dRkctd7r51IhN3LhnsSQ==
+	bh=Y4aN7jrO33G/918bhMhGCareyKXNX8q7XwsvIbIoXkY=;
+	b=syEPrkNKQV+BOSucR/N+yxWa7mxToqTtA5jr6iJjQVnug2aUfA2B3LBKpmntfo1TuTUp
+	 nI/ABxCP7IrBoEZqQyhik3Zi0QlaIhMYTD7RfuJi0Sf87aXXA3aPbG9z6T+HE+F4aRL+R
+	 +5CTToC9bWo3lthNBqwbruCEM16/FkIoZi6WzsN/sJelKoU7/QdWnUq0Qc+leEVkgH1Sp
+	 AsNAeEkL1V5ndiZV+qP8ex3MK8eSSDFyuueaKGJrc4R64MMKD250yEuKekjeSbtahTkNk
+	 hf7To38urFK9swYif4ZQnrYW89Hrt+JrebJA7sFfmfL1JUBAaSfI8716qM9qPGhxWEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tW0xwH0T;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ierRgFYk;
+	arc=none smtp.remote-ip=209.85.210.177
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 346A3606A31F
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 13:00:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 346A3606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00861606A320
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 13:00:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00861606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tW0xwH0T
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38ab327ff1bso2661194eec.0
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 05:00:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ierRgFYk
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8f262056765so1933059b3a.0
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 05:00:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798290028; x=1798894828; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798290044; x=1798894844; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HH4VNdzFIyPib9zzSJy8R+i10FRrw7PaE2xCZpu9X1c=;
-        b=tW0xwH0T9vbAtNk55QGM3MsIaE3Huad6eB06qZrinkF+Awz/2QPE4O01DKB6NrhhIu
-         z5ukqEXgbrbYP4uvfzsb05YS70AK4I/VTQG4HdSbbMt/9sfSJ7LB7sLDK1r+6tNVtMW2
-         h/sF+6LtTd7YADvjDyViLSVysBeyptRxJeRTTViEV3UI0JKN1WWo4HA96NPUCFnflSTe
-         kPPquvDKe3FvkLtbjUPZJ+6lNtKcenC1HvXTVo4EJncMYuA6hEPbhf1nw5h+ZXuk0laG
-         0Q2G2ZvutkhSAHXsXuI0Loq39wPuhfrOgEYJBw1VHMRd4y7+gg95mwDLuyEaNCVkGxNs
-         0uJg==
+        bh=Y4aN7jrO33G/918bhMhGCareyKXNX8q7XwsvIbIoXkY=;
+        b=ierRgFYkgcmRPSPZGHql1+SljnPh7aobj6NTJjuKXSgQ903nTs8Msiji2skZnx6M2G
+         NdTEvcQtGirHec+aSIvJz9c6HT5D5N8qRRSf0x7rBSDF+et4yGOnxG4yL8s2k3BipyZm
+         n2vZWMjh5GXXZrDYMP1Ng80h7Y/2j6TiA1+ugOFOwwcNPTK6qfRHmPRX+bKCbVdr+Rxm
+         dBKjVSNBjj68CX4dWz0uD2agZlMha1iMusUfI5Srx397QbDnRiyd99SehqamDLOTprm0
+         kmvg8cY1nGi6+emJLt5/GYhboPd089ka5+jxSc/KIigGU1b//ilmcaZvRFSbfo81cSSj
+         8mPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798290028; x=1798894828;
+        d=1e100.net; s=20260707; t=1798290044; x=1798894844;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=HH4VNdzFIyPib9zzSJy8R+i10FRrw7PaE2xCZpu9X1c=;
-        b=gUGGopn1ux727vDN5BcQ6zwZfSQ0KZ9Zb7Bjuhc8TPPJr6qXCv0qubAoe1cHcJ1mNT
-         zO/6k6HrPDNos729araQoGfIX1GEw4QnchALGOa3PYYDBalxL8wSEMNsAic5l3kOwnKG
-         qa0+iJU/t0h9Z8AOYX4eItM3d0AGd2TxLUn8xYYMJUiH81N/gStos6CAhtc/+sN3vBDp
-         D0l7HNBpA5eb/LIQ9e0earqQJmK+0GJXpv237qDngME3dZdeEcGhqQ6OU5Nx2LyVZPB7
-         Sa7BYS1YMPrJXlfwUF7Tp2DzX7STB4WqRQWd0HUswy3Su3ez0cwPwKVzhd7xS5hSIw8I
-         Juuw==
-X-Forwarded-Encrypted: i=1; AL+hErEeUMls1TAzIm8USIf/u1A9IQRqfrWyUmic08a5KFCaNqTHIJU76Lzc7h9xjofgjYyBGTEzzKRKh383WMw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGpVjprKr3EkuiLV4WM+2730npVWYxCXknmB+7hizVPCMI8UKHI
-	AV0KVbKcdxPyEOg0i0DqoQGBChZMv8sCRYIuiRESMVMtWi9SmAn1DqAX
-X-Gm-Gg: AZFdTZfTVaZQxOO/bAfeSvNGRGAtn+x+oBQO9EFuoUNWDklHiC70/nlisWI4aL4JlPx
-	kE9lVKdyU9Jz/77NYYRLn1GeW1uQyVg3gPSyY1dT0mxsL+ARvYWqlj4XapIL00WpF5+2MjX9i/L
-	f3Co36GF+aBWSYsagat6Y0q5ecreSMdBVmyFl3jFiZro0NqFDevSqj6WcVHhH3IT1oAzwdNoZ2l
-	HYGXtxa6sz8gd+E4Y38oonegk45ewYpzn4my5f5W6NkSxia5EH2iCcVX6toLIA1i8BSk2h+YAex
-	IERyhxbqofGljUc6diGX7iK+2SkR/5qw2EOw2I1i1+T2h7CHmMM/UQ977l72dCdhAVlRY/tv0Wd
-	sIqj09oyO/G+4TEECe96RMQDLrbqoA4pG3HBgWIOs8ApOqlQqtsvsiGvDtiRC0/CcJdtcivVQGd
-	ubLFjNaur+87POm3ROSG8f6qOI3fPlx0LIxZpLJyCQZraX6dsm2ykC/ilJuY/Y61LBoDTuMsKLG
-	EL6nDlvaej7VEObF1rhSrMVYht83ks991TTNi//OwEsoB244Su9WjlMZpPpK5Tm9jm7vSkCnP70
-	DBz1miNs5za5Qj1SHhTrfCnGsfrPoWpF06/e90mFk59ySqqSheiFOxj5ZMs=
-X-Received: by 2002:a05:7301:408c:b0:381:5fe2:a079 with SMTP id 5a478bee46e88-38b181e7731mr23118985eec.1.1798290027969;
-        Sat, 26 Dec 2026 05:00:27 -0800 (PST)
+        bh=Y4aN7jrO33G/918bhMhGCareyKXNX8q7XwsvIbIoXkY=;
+        b=AymqQKhAUaGMPIc+Ymd09m2voYKkBivHNADPjlNq2RyRJgB1FlS7RGOhIVcyHsw7sn
+         IHrzCcGLVpYHTtBrjn0P0p8Dqd9V+1G++NBlvoe6kvAQCVK7e4XFOtHYV4J4Oystynsu
+         eyLByqhgXRNOLlzMYusmnK8Yl3MeEoOmiRI1y8JydsgzXQxpn2qFK3bk1PaSpbyB+ZDW
+         yDx2Vo9ocS8KYX5oTQo4QoJb2kTddZvJx+P6g9Nv3Q05gVRzgXcr2vrbhyBXV6DMlCiq
+         KST7+tP9fuBQdVWyk00+JJCZ0T1sbU8QRgoZz4RZPkHGzdHLteofY+Mu3lwI/CQhehtR
+         9Chg==
+X-Forwarded-Encrypted: i=1; AL+hErGYG0O2If2oNLw/fM6aptEhtcatbA9eN1M+6nlKM0Wr7BxUKrasiJhWDr5jnUHifTO2mb7VZQg2JoYpbE0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFQw0pRAYIH1ljd6DAIoYwE0kWkkSfVFTMojnyrmL8sn9Kxlp74
+	1EKQ4MdCxSSPPv2kGVkJhG9JS9Xd2BF/nf7pvQ/Pmzso7fav2y7vdlQg
+X-Gm-Gg: AZFdTZe1Ze5TNcB1NAsdP+T5yiiNuvZwaeUWLE/0971ytZHnOBGmQZeRVDjbkzbF9mq
+	jk65PLqyyxvnpVHJ2OaaVS/QD6DuKQd24Stb3+piLG6A2ua4c/NQYyYkRoFcp21uzD8wP5/GMoy
+	uMcrSRDNg9eqMA/rD9pk3xC2l/mjNRJvSOrp2W9Nn9XWQ8xbUPYcED2LBNOd0gqOA3U9V/EtrLa
+	cq9I2ei4gdEWb9Rcg1ySiZpLFIkWC+03/ADrxZg3ocpwxGz3bwEAryicPrC7TcFXo815bZkvoy9
+	2ry/gD06whhu0oQOct26vaTiwvnxETnCLMPumhVP/zQegj7gyNQXroMVxgqxF4m5xxezPLjHEmw
+	E1M+nTPdTGJaAun6/tl9TqFm6HjIY78xbouKMz+V9qzz9vNzE9NotHAvxVWQnzIQOe1/IcK0gGD
+	0zr3hoDUcD/GPYW+IyWqnepmLqPlOZ9oMoLUa1jrRRc2f3x9TGLoy6gWywCbqsR8lETwy3QVphZ
+	1WYg1/k13JqRqktRQc9W7fOUQgO+rb+gAmh956Gb+YG85RMhYZF43LTDuCwz18mWIOjK4kPApUo
+	ZQ5RwyX+DT4FbwIKWNzsjA2Z3WqMAANwnHv0XUouuTNW8EZTPUv3wtZX9rg=
+X-Received: by 2002:a17:902:fc86:b0:2f7:4ed9:3bbb with SMTP id d9443c01a7336-2f772110a99mr95336015ad.4.1798290044228;
+        Sat, 26 Dec 2026 05:00:44 -0800 (PST)
 Received: from [192.168.1.199] ([129.225.233.215])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1f6b7ad0sm30126074eec.12.2026.12.26.05.00.25
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58d8ad16esm148431775ad.60.2026.12.26.05.00.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 05:00:27 -0800 (PST)
+        Sat, 26 Dec 2026 05:00:43 -0800 (PST)
 From: Taiqi Ding <yinshibai114@gmail.com>
-To: Stefani Seibold <stefani@seibold.net>, Andrew Morton <akpm@linux-foundation.org>
-Cc: Brendan Higgins <brendan.higgins@linux.dev>, David Gow <david@davidgow.net>, Rae Moar <raemoar63@gmail.com>, linux-kselftest@vger.kernel.org, kunit-dev@googlegroups.com, linux-kernel@vger.kernel.org
-Subject: [PATCH] lib/tests: kfifo: Cover short peeks and reads of records
-Date: Sat, 26 Dec 2026 21:00:05 +0800
-Message-ID: <179829000591.35100.11475160912494031184@gmail.com>
+To: Kees Cook <kees@kernel.org>, Andy Shevchenko <andy@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
+Cc: Brendan Higgins <brendan.higgins@linux.dev>, David Gow <david@davidgow.net>, Rae Moar <raemoar63@gmail.com>, linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, kunit-dev@googlegroups.com, linux-kernel@vger.kernel.org
+Subject: [PATCH] lib/tests: string_helpers: Test sysfs string matching
+ boundaries
+Date: Sat, 26 Dec 2026 21:00:19 +0800
+Message-ID: <179829001994.15208.2866272516152050934@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,71 +97,61 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The existing peek test uses an element FIFO. A record FIFO also has to
-skip the record header and decide how much to consume when the output
-buffer is smaller than the record.
+Exercise the sysfs comparison through sysfs_match_string() with one
+and two trailing newlines. Check both sides of the explicit count
+boundary with __sysfs_match_string().
 
-Queue two records of different lengths. Check that a short peek leaves
-the first record intact and that a short read drops its uncopied suffix.
-Read back the second record to check both its length and its payload.
+Place a valid entry after a NULL in the same array so an implementation
+that skips the terminator can be distinguished from one that stops there.
 
 Signed-off-by: Taiqi Ding <yinshibai114@gmail.com>
 ---
 AI assistance: OpenAI Codex helped draft the test and run validation.
 
- lib/tests/kfifo_kunit.c | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
+ lib/tests/string_helpers_kunit.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/lib/tests/kfifo_kunit.c b/lib/tests/kfifo_kunit.c
-index a85eedc31..1e866f968 100644
---- a/lib/tests/kfifo_kunit.c
-+++ b/lib/tests/kfifo_kunit.c
-@@ -7,6 +7,7 @@
- #include <kunit/test.h>
+diff --git a/lib/tests/string_helpers_kunit.c b/lib/tests/string_helpers_kunit.c
+index 9fbe91079..fc1e3ff58 100644
+--- a/lib/tests/string_helpers_kunit.c
++++ b/lib/tests/string_helpers_kunit.c
+@@ -8,11 +8,13 @@
  
- #include <linux/kfifo.h>
+ #include <linux/array_size.h>
+ #include <linux/bug.h>
++#include <linux/errno.h>
+ #include <linux/limits.h>
+ #include <linux/module.h>
+ #include <linux/random.h>
+ #include <linux/slab.h>
+ #include <linux/sprintf.h>
 +#include <linux/string.h>
+ #include <linux/string_helpers.h>
+ #include <linux/types.h>
  
- #define KFIFO_SIZE 32
- #define N_ELEMENTS 5
-@@ -198,6 +199,32 @@ static void kfifo_test_peek_should_not_remove_elements(struct kunit *test)
- 	KUNIT_EXPECT_EQ(test, kfifo_len(&my_fifo), 3);
+@@ -621,11 +623,25 @@ static void test_escape(struct kunit *test)
+ 		test_string_escape(test, "escape 1", escape1, i, TEST_STRING_2_DICT_1);
  }
  
-+static void kfifo_test_short_record_read(struct kunit *test)
++static void test_sysfs_match_string(struct kunit *test)
 +{
-+	STRUCT_KFIFO_REC_1(KFIFO_SIZE) fifo;
-+	const u8 first[] = { 11, 22, 33, 44 };
-+	const u8 next[] = { 55, 66 };
-+	u8 buf[sizeof(first)] = {};
++	static const char * const names[] = { "red", "blue", NULL, "green" };
 +
-+	INIT_KFIFO(fifo);
-+	KUNIT_ASSERT_EQ(test, kfifo_in(&fifo, first, sizeof(first)), sizeof(first));
-+	KUNIT_ASSERT_EQ(test, kfifo_in(&fifo, next, sizeof(next)), sizeof(next));
++	KUNIT_EXPECT_EQ(test, sysfs_match_string(names, "blue\n"), 1);
++	KUNIT_EXPECT_EQ(test, sysfs_match_string(names, "blue\n\n"), -EINVAL);
 +
-+	/* A short peek leaves the entire first record available. */
-+	KUNIT_ASSERT_EQ(test, kfifo_out_peek(&fifo, buf, 2), 2);
-+	KUNIT_EXPECT_MEMEQ(test, buf, first, 2);
-+	KUNIT_ASSERT_EQ(test, kfifo_peek_len(&fifo), sizeof(first));
-+
-+	/* A short read consumes the record, including the uncopied suffix. */
-+	memset(buf, 0, sizeof(buf));
-+	KUNIT_ASSERT_EQ(test, kfifo_out(&fifo, buf, 2), 2);
-+	KUNIT_EXPECT_MEMEQ(test, buf, first, 2);
-+	KUNIT_ASSERT_EQ(test, kfifo_peek_len(&fifo), sizeof(next));
-+	KUNIT_ASSERT_EQ(test, kfifo_out(&fifo, buf, sizeof(buf)), sizeof(next));
-+	KUNIT_EXPECT_MEMEQ(test, buf, next, sizeof(next));
-+	KUNIT_EXPECT_TRUE(test, kfifo_is_empty(&fifo));
++	/* Neither the explicit count nor the first NULL may be crossed. */
++	KUNIT_EXPECT_EQ(test, __sysfs_match_string(names, 1, "blue"), -EINVAL);
++	KUNIT_EXPECT_EQ(test, __sysfs_match_string(names, 2, "blue"), 1);
++	KUNIT_EXPECT_EQ(test, sysfs_match_string(names, "green"), -EINVAL);
 +}
 +
- static struct kunit_case kfifo_test_cases[] = {
- 	KUNIT_CASE(kfifo_test_reset_should_clear_the_fifo),
- 	KUNIT_CASE(kfifo_test_define_should_define_an_empty_fifo),
-@@ -209,6 +236,7 @@ static struct kunit_case kfifo_test_cases[] = {
- 	KUNIT_CASE(kfifo_test_define_should_equal_declare_init),
- 	KUNIT_CASE(kfifo_test_alloc_should_initiliaze_a_ptr_fifo),
- 	KUNIT_CASE(kfifo_test_peek_should_not_remove_elements),
-+	KUNIT_CASE(kfifo_test_short_record_read),
- 	{},
+ static struct kunit_case string_helpers_test_cases[] = {
+ 	KUNIT_CASE(test_get_size),
+ 	KUNIT_CASE(test_upper_lower),
+ 	KUNIT_CASE(test_unescape),
+ 	KUNIT_CASE(test_escape),
++	KUNIT_CASE(test_sysfs_match_string),
+ 	{}
  };
  
