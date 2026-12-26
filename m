@@ -1,103 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798265089;
-	b=tjEOQeGBYKWMH+4DjfMD8j/d1Q0K1r/WrfP2AcKsUvV6/8BPsrROVzi8yON6ios23Lbu
-	 H3/A+O9GwP8pWDooOP8vLHZkGYOCILuXhNnlOQW63MXSyg+4RypPFJ7ag3+D1VB5PRmyu
-	 79ZoW42RDH6yycIk/UVjU0B0xt0C0cPZo1qCU6TWrkgAQsA53ll24QXvFnTAAxUSoizFg
-	 aw/B1M0iVkypqSYbwQztQMsLyuGyYjK/8HkCQZ5z/pJ6MJRUcDPyVNBz94dpXuVLQbtrM
-	 P0j7vprwk4h78MluLRz3NcqQru9LS7jLUyRBimxoL7hunGqvmRGzwApt3F6mJvi0+qQ==
+	t=1798265394;
+	b=o0G4Hcx7NADf7LRu8WZi4CbPZ+bp1EIC3Fobhz01x+6coWHTCuPMpAdNUV7VtV+nOFj/
+	 Dc9H3qR2GeWFdbdOny3pu4s6PUFO5sfyWasHFzLisLQvNaMgfBx+utVwNR4naklxE9PGN
+	 slilFyRHzj4kXq5sCNLzZHjZQFRePiPFkVllLbgeDECSuXKtvSkXK1g+ohjTxYZa24QUd
+	 3/3sRZ1WuQCzeGC6nl6w+kR28ACRwEPm4UJcR+PQhYaC92+QK/enClhBKNj5eEuMmMlDK
+	 oblWHl6deEJpy1jG7g720fzQ35urcCfVZrEhr/PXlg8+Xx1ZfYYsXVQjtTXNZq5Xo9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798265089;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=qwpj+5zrMoB+9h+RQV8AU/Tm7d9/ASySxczL/qZrkAo=;
-	b=mRVWnCug4ZePK63nP9IX2WgBNoISIkmBkXQLI7jDhUM6nwnL9tMdVBLFOI+4+QLKFeEt
-	 gIrc7vY+X8PmyyV5JQbFxMGfFNgMudrxrmZsJdrM+UleITP3g2Ubcyp5LKtUgvhJjDj70
-	 Aj8+UPEa7P7XObvAdcOfN6sr/HyUgSbAyuC+gsitIO2feSMJ+RnEjXidnITh/FoADIDYh
-	 iOR3DQl6gteMhupM2x5yRWaZY/4ziI8NeZdmq0e0Z8hH3WipHJDICOW1DpMY9D6/guWyA
-	 +InOR5WiYmFGniD44FfRuZNTpNoPd417cgV6HXV/TwJnK/8Ng5xBxV7FJIoPw/ysBvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798265394;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=d0ebNYI1S+I58V2Ll1HWpdGZM+5fOW8Lu1PBCGntosM=;
+	b=Ld0U97qTzK6K6Kn/895Jx9EqhHOToOoqxnp9d9OZ0rXj3M1GWG0FLs1W6iaX7KnLtkPw
+	 maAwjYQYN0iua81UE2dluujCweIWNOg4fbiyylo95ssBBAiI7z6C3eRbux9tFQZW5j7Qa
+	 Fek/j2RlNK1YtRGF4hZZE1iY/i2IGfpSmlMRJz6AMQp6HD0SMeCuE3iJ/xxdp4RlpccA3
+	 xw3ZPss1VlolYQKjQ6MG1vZoCDsdygVf+DcWauhrQ9UqP/umJ2yoA7CBenEbjUvMOYfBR
+	 aVCwYVpUTEGBOJ8TYFxqlqTAlnJQNi1N4OXbHaCdsPqmdi+I2V73IzkxO/tjvevWfcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mRopPr4D;
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TIN1+OpU;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cjMRBPko;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 242B1606A31F
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 06:04:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 242B1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86287606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 06:09:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86287606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mRopPr4D
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce3f051738eso2318242a12.2
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 22:04:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TIN1+OpU;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cjMRBPko
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BQ3b8mt1978203
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 06:09:52 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=d0ebNYI1S+I58V2Ll1HWpdGZM+5fOW8Lu1P
+	BCGntosM=; b=TIN1+OpU0mifo32F2oulIfNL5Uip6/1LTG4tQr3o08Kp3JOt9US
+	lpwnZ5SN1RKEwSQ9JuLCxs2mXYFO78MJno2KrcANCtIXpLnB0icuKTZqogl85VaS
+	cXp98xVRAqPS7lkjvLoUGr+Dp1AObOX/xhoJKQjCPnUv/tCgr9J1V/lBKZgOBgSn
+	s5X2QaCTJPMpG/o8v8Xlwnap1WvVrOLShn5p0LSyWLwWIilGHFhi4HlhWZhfiV7m
+	zEYhcqwokayi6qUDkXQj4TXScl1FgpbD+6vSH6pNZo/qyGAWfangtUNaiT/t4Myh
+	830UmXztHAB3ChixuCIBV48QEAxqkGaFFiw==
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt55yg7hk-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 06:09:52 +0000 (GMT)
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3bbf18761e5so2246020a91.3
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 22:09:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798265088; x=1798869888; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798265391; x=1798870191; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qwpj+5zrMoB+9h+RQV8AU/Tm7d9/ASySxczL/qZrkAo=;
-        b=mRopPr4D0OxNgR2yb9ak6JaftgWb+PTrpCSoVmPj7EkiBo547Rej02OY/joDHDb0YT
-         QFSso5lskbBa1q3t/3Zb5JYEP/TX12nNAzZjfqK5FP0L5QkCLNdM1j1h0eg8zEFf0oCb
-         d2dBYxClY2DecLzdNTsLVgxZa0EjNOz7Lh0Wdy4ucw6FHHzo6DK72uaa1svObA30SwDf
-         UrAC6Af301DVndqCXJ6IFnn6RugsxYFTLQKKOYP0AYw/WyDvLyC95riPQ86XhU+hf38o
-         iQbiDRgVI9MyUfHbgWP49MTnJUalsavdWoylaW4Z0S0/7oNzQuLKYx5QpYd71FDKqqAc
-         sZHQ==
+        bh=d0ebNYI1S+I58V2Ll1HWpdGZM+5fOW8Lu1PBCGntosM=;
+        b=cjMRBPkoLCud2CNKPaSkQk2LTlmNlXWslarI0hU/AWk+d9Kowr3p9hDkVG8G1s448F
+         ui6sOn1JzWd4524QyC3zTm2Hdum6foAPdp+TfWTN+Vqpu6bqxM2jP3Uhaup4UUXJDfLJ
+         NxtOgVStDus8XGqf67J8fVmujW4ESfbrXGxoX13ae6pLbLP4GOp7srgMF3ul9DCNMU//
+         22WBOEYIYQTCcheazSXECGXTxGxo1gXWk8lCqs0jT4as4QOn3913xZT691j9ykMsGH4a
+         Tz0r3zS4eRgQQDzkNu8NeNya47wjQ3UEZkOXMV7LsS7PuvkMCjOEgpe/9P2wNs+7VaBc
+         O4Ew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798265088; x=1798869888;
+        d=1e100.net; s=20260707; t=1798265391; x=1798870191;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qwpj+5zrMoB+9h+RQV8AU/Tm7d9/ASySxczL/qZrkAo=;
-        b=pRWvbZwvMmJDkPi6H1psjP0+UO5JeeAHVAokKb0J52i5BCg9HmeEcuRNegCeM8wAlu
-         /tu4zdWvTJTYB3pSIPWseCsa2JClWTBC07nCUu8AJ5JGcbXLkoCyNBqv67h5olexLAgf
-         IiHprBB6QXmERi961dXU9VYYBGrmaVgMATal2zMY3op231QS5B3T848uzqgg8wHo3ZXy
-         gWkXJ67lFXJsR7liGEISw1Ix32HMHq7BiYpsEM4mrN5By3oSrLA+u3AqKlK6DmMq5Fgy
-         MRoMLLbY+0FNx9f0syc6u+4gJXaPJcrP586QX+YLmvQDaZ6OPIkbQicopyeGdwGbNzuS
-         TS0A==
-X-Forwarded-Encrypted: i=1; AL+hErHxf39yNUvxaxJ523O3Rw9CkMw+EEoia47qnDO1zVd1xm71MBLjEQTgaWNdSrb06wPOr59TjgbCeT844bk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGa4J2dzwUvniHQuOzaZ6vLkYaywI0MC83U7wl3n7wY0CKxaypF
-	aC5lKY74Kml2aN3Og4V0moWBAVvf54OqDTz0FTgKDDOWNfjE/3TKQBx3
-X-Gm-Gg: AZFdTZeTiQPRNuQSU/haHfneTQd95CdIiiPtSwoY5NRh2vJN2j7JN5u53khHMJZn9oT
-	rKLqdvuCkk6Um4CwAoOnXeE35vUlULre+qk3csi5/TXwx/NPrKa0y0sq/nAdykk5f2q5g5LztUB
-	DdFLXFV1epAKv0gHK3A8pyQJzDIY5W7Kq3HRgmih5jiwd7VU1nFKvQjdkHu5RxSlj6N6RO8nmJ6
-	HG+5JgOenyAeQsri3in34GCX+guXNIhuNBCT6G3p4LUsJVIj4E1xBblCzTDOtOsuYL6fOKlJj4L
-	jMnKEEAfST089X3tUs8uHD6SPX0vG7LUq1pHcpXp1Grj6JZIx4Nv7tt+gxpUyK1gx/iC2ApWi2q
-	pquMDhKtVZzvSkDuMWrfuJbzirVnhCPrer0hqUKOXjbSE8iBNpOnvnXflxeppve82+a0ecTwW9+
-	kiHmy4TwdGihN5Y+wvvBWUonIaG1dCpeTYjMdauy0gzG6kvfzrWbrWUFL4Zm4eeBiIKeYZT0wVB
-	157Hjd8NdpPShX2le7/sHu/MPzCo5vSgwGDuF/w/B2Uga2BsJXChPmaL8khdri6pjaKZqvlws88
-	o9emXCp4H8T0E5xAXLPn+mKLnXPLqnXnJ3OBE1wvLJXSyKbIzSAaG2SyiZZU3US806UPyLi1XkM
-	UHdpy2zBc
-X-Received: by 2002:a17:902:f651:b0:2f5:a149:efed with SMTP id d9443c01a7336-2f772300d4bmr107426715ad.55.1798265088318;
-        Fri, 25 Dec 2026 22:04:48 -0800 (PST)
-Received: from a-virtual-machine.localdomain ([218.194.32.161])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f75509fb9bsm109174725ad.34.2026.12.25.22.04.43
+        bh=d0ebNYI1S+I58V2Ll1HWpdGZM+5fOW8Lu1PBCGntosM=;
+        b=uXWISSU3OC009mFNNqEeVG1EZqDvSR1IjqECOMGxWIOxpVYT9VojdDSeOt311bafBU
+         4DwAi+lZ62p3I42bv3zfw1YP1OkKMnLkWe0vV1moUko1FgWPel6n92EkIbFKfEFxjV7y
+         rHFMYy9eKbUZX/cnLVoT96ZZqSGPQCAXi5d9SiLvPHEXTb4B2cgEXGfJZ9NBroF+VVIT
+         WRN9lQ3tcaLdzj7FoCRs7416b+cqYaya+6gA8hq4UilvJO68p42nL56EZFsE4Y7sJsb6
+         GoK0OpFIF3CsLZTCLB0f/ZXB4uU1N/J0vLzvfsLlON77By5k/siwaz4y1SADKBFUChzy
+         VFKA==
+X-Forwarded-Encrypted: i=1; AL+hErFDYPDeCnpDoDYZ3HFQcey9TdGJmyVtmAH+6NoB1gc3iRfgeri6uW6k3mvQuHqG5FIbpL7D1R/zjBdhGLQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGP+P7LQxoH1LesXOSha9siGYkeh7bF5kl/zXIdiDLnDNl8GP1K
+	ymq+7Kteo4D/CFMeUt8vSpwlC3IgJ8hFbXOYIJz5hxKjCsuZl5LOI0Lu5reKbzz1abzwA72v3Zk
+	S0/5XPJVpEjsAPIAIW4V2u3GJxpsvZAGL0ggPrC5r2N/B7q4/wA6u2DjiiyAdOdvCEMc=
+X-Gm-Gg: AZFdTZeQjLZF9wvaLxXfH31nmCutdpCe8BWDaHom/pD7RL6XjJxJ2jA4N1bI4dIDrq9
+	Rb5h5aHbvTL3G0Wt8Pdh7ZMI546FV1Fn9HaAT/+uLLvaxImfRmvYepB6ws16S/ikNz+LaTgr8rE
+	sfUgH7L6IxXOfzLtmMAxuCgTaDh4FZT75XS7XyfA+jJxiRfRLaDXhjiI3dUyuAdRbpbwMXRtSyv
+	p/vmTbxL4oQnZSHZNKFrJj5Z2tbL5lC1vQSsW0kLoELGxzTFHxX9dyBo+Wlsa6TD7UlQAYpFXRO
+	7hb1UL9C/AjtnvmQrQSdOCQD6dt3GotV+IvGdAi1B0PzukDcrDlwvsS7lZn2bVQEizEaHCi2pJA
+	g7s0ze8oamP1la94UNB/iRJZnlnKlTCR/MNiD/F/Uto0nfTNNze1dzK885S/C4sbRxCchCsJiOg
+	G4f5CIIyDzfmtezLhouhH/xMqp9Q1D8fdY6j/4mNo+hYU=
+X-Received: by 2002:a17:90b:2812:b0:3b9:b78b:d10b with SMTP id 98e67ed59e1d1-3bbbadf383fmr11138329a91.0.1798265391221;
+        Fri, 25 Dec 2026 22:09:51 -0800 (PST)
+X-Received: by 2002:a17:90b:2812:b0:3b9:b78b:d10b with SMTP id 98e67ed59e1d1-3bbbadf383fmr11138317a91.0.1798265390749;
+        Fri, 25 Dec 2026 22:09:50 -0800 (PST)
+Received: from QCOM-aGQu4IUr3Y.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc0099250bsm12927693a91.2.2026.12.25.22.09.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 22:04:48 -0800 (PST)
-From: "Yuhang.chen" <yhchen312@gmail.com>
-To: Anup Patel <anup@brainfault.org>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Shuah Khan <shuah@kernel.org>
-Cc: Sean Christopherson <seanjc@google.com>,
-	Atish Patra <atish.patra@linux.dev>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Quan Zhou <zhouquan@iscas.ac.cn>,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	kvm-riscv@lists.infradead.org,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] KVM: selftests: Add a RISC-V read-only memslot test
-Date: Sat, 26 Dec 2026 14:04:38 +0800
-Message-Id: <20261226060438.1148541-1-yhchen312@gmail.com>
-X-Mailer: git-send-email 2.34.1
+        Fri, 25 Dec 2026 22:09:49 -0800 (PST)
+From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: "Martin K . Petersen" <mkp@kernel.org>
+Cc: "James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
+        Nayeon Kim <nayeoni.kim@samsung.com>, Bean Huo <beanhuo@micron.com>,
+        linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Subject: [PATCH] scsi: core: Include scsi_proto.h in scsi_dbg.h
+Date: Sat, 26 Dec 2026 14:09:40 +0800
+Message-ID: <20261226060940.1490945-1-shengchao.guo@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,138 +120,64 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDAyNCBTYWx0ZWRfXxLQi4ca/W0Tp
+ Vpylelf9SGegfCWTwZssTxi91SOzScqe6IHxhn5hewGaFl+yp6W2Fy/dvdGAng2idg1vC5OeaTk
+ a64kh9X/ufiDaBJGFGFcuib57cFoF50=
+X-Proofpoint-ORIG-GUID: 8yqnzEoz5eTTa9tPmT6_WmrR5TaRz8Gr
+X-Proofpoint-GUID: 8yqnzEoz5eTTa9tPmT6_WmrR5TaRz8Gr
+X-Authority-Analysis: v=2.4 cv=c/Q+0h9l c=1 sm=1 tr=0 ts=6b2f5a30 cx=c_pps
+ a=RP+M6JBNLl+fLTcSJhASfg==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8
+ a=zJU7c2DFRYlowFXkvxkA:9 a=iS9zxrgQBfv6-_F4QbHw:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDAyNCBTYWx0ZWRfXy0RBLPy8VJF5
+ 8Zu+xXMbgaNvZDhyHr+uiqS21/IMq5w2R6EscpUp2ANkqmhVWkbghzNQn/UzJKBe6yLLO5P8fte
+ r/w9dbyLhVK4NP5REew4oOdl+5Td1g1993RAesT/39U1W0N4FdbytW9FD3jKq/bkcsFTYK1vsnu
+ mkS6dtOHfAU87+P8oY0Tl/xib5p9PxnJlNHIZGmDhTMLBXDGBmwAXHFPRvz3HA9YXAoBcf/af2U
+ EXJD9oMcIIUA0QJFE+kF41pqcY+FZ1fGCHf1E7K1k2M3B2+zEaeM2DEwrw2yJwS/x6RnILGwGkj
+ LOKxZFXWjxAgU81ukHGFtEqhT+kBGcdNLAjRyQ+mc/Qkqbd7ay+usH+N8V12htqPs9uAAHIMN2W
+ 6V0+pWqDBdLv5MSu1ZrD/L11qEnChWPDPeHgM+tdI5f6Cgnpd/bhmlbWfBdyQ099Y3DDJBLb7Kf
+ BrYxHiIwDb7WvWRzzEg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-26_01,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 bulkscore=0 adultscore=0 clxscore=1015 impostorscore=0
+ spamscore=0 phishscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612260024
 
-RISC-V KVM supports KVM_CAP_READONLY_MEM, but its selftests do not
-exercise guest accesses to a read-only memslot.
+When CONFIG_SCSI_CONSTANTS is disabled, scsi_dbg.h provides an inline
+scsi_opcode_sa_name() that uses opcodes such as VARIABLE_LENGTH_CMD and
+MAINTENANCE_IN, but the header does not include <scsi/scsi_proto.h>,
+which defines them. Its users have so far included that header first.
 
-Add a test that reads and executes code from a read-only memslot, then
-checks that a guest store exits to userspace as MMIO with the expected
-address, direction, access size, and data. Resume the guest without
-emulating the write and check that both guest and host observe the
-original backing value.
+drivers/ufs/core/ufs-rpmb.c now includes scsi_dbg.h before any other
+SCSI header, so the build fails with CONFIG_SCSI_CONSTANTS=n:
 
-Keep the host backing and the guest VS-stage mapping writable to
-exercise the G-stage permissions enforced by the read-only memslot.
+  ./include/scsi/scsi_dbg.h:34:14: error: 'VARIABLE_LENGTH_CMD' undeclared (first use in this function)
 
-OpenAI ChatGPT drafted the test and changelog. OpenAI Codex reviewed
-the test and verified it with an RV64 cross-build and KVM runtime
-tests inside RV64 Linux booted by QEMU TCG.
+Include <scsi/scsi_proto.h> in scsi_dbg.h.
 
-Co-developed-by: Quan Zhou <zhouquan@iscas.ac.cn>
-Signed-off-by: Quan Zhou <zhouquan@iscas.ac.cn>
-Signed-off-by: Yuhang.chen <yhchen312@gmail.com>
+Fixes: 8bcfd8f64734 ("scsi: ufs: rpmb: Return -EIO instead of SCSI result on failure")
+Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 ---
- tools/testing/selftests/kvm/Makefile.kvm      |  1 +
- .../kvm/riscv/readonly_memslot_test.c         | 86 +++++++++++++++++++
- 2 files changed, 87 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/riscv/readonly_memslot_test.c
+ include/scsi/scsi_dbg.h | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index 6e70ee45854e..927a83a75d09 100644
---- a/tools/testing/selftests/kvm/Makefile.kvm
-+++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -249,6 +249,7 @@ TEST_GEN_PROGS_s390 += s390/irq_injection
- TEST_GEN_PROGS_riscv = $(TEST_GEN_PROGS_COMMON)
- TEST_GEN_PROGS_riscv += riscv/sbi_pmu_test
- TEST_GEN_PROGS_riscv += riscv/ebreak_test
-+TEST_GEN_PROGS_riscv += riscv/readonly_memslot_test
- TEST_GEN_PROGS_riscv += access_tracking_perf_test
- TEST_GEN_PROGS_riscv += arch_timer
- TEST_GEN_PROGS_riscv += coalesced_io_test
-diff --git a/tools/testing/selftests/kvm/riscv/readonly_memslot_test.c b/tools/testing/selftests/kvm/riscv/readonly_memslot_test.c
-new file mode 100644
-index 000000000000..0f73008b83f5
---- /dev/null
-+++ b/tools/testing/selftests/kvm/riscv/readonly_memslot_test.c
-@@ -0,0 +1,86 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+#include "kvm_util.h"
-+#include "ucall_common.h"
+diff --git a/include/scsi/scsi_dbg.h b/include/scsi/scsi_dbg.h
+index f21a5e3caca9..8ff47b636820 100644
+--- a/include/scsi/scsi_dbg.h
++++ b/include/scsi/scsi_dbg.h
+@@ -2,6 +2,8 @@
+ #ifndef _SCSI_SCSI_DBG_H
+ #define _SCSI_SCSI_DBG_H
+ 
++#include <scsi/scsi_proto.h>
 +
-+#define TEST_GPA	0xc0000000UL
-+#define TEST_SLOT	10
-+#define CODE_OFFSET	8
-+#define INITIAL_VALUE	0x12345678U
-+#define STORE_VALUE	0x87654321U
-+#define CODE_RESULT	42
-+
-+static void guest_code(gva_t gva)
-+{
-+	u32 *data = (u32 *)gva;
-+	int (*func)(void);
-+
-+	func = (void *)(gva + CODE_OFFSET);
-+
-+	GUEST_ASSERT_EQ(READ_ONCE(*data), INITIAL_VALUE);
-+	asm volatile("fence.i" ::: "memory");
-+	GUEST_ASSERT_EQ(func(), CODE_RESULT);
-+
-+	/*
-+	 * The VS-stage mapping permits writes. KVM must exit to userspace
-+	 * for this store because the G-stage memslot is read-only.
-+	 */
-+	WRITE_ONCE(*data, STORE_VALUE);
-+
-+	/* Userspace completes the MMIO without modifying the backing memory. */
-+	GUEST_ASSERT_EQ(READ_ONCE(*data), INITIAL_VALUE);
-+	GUEST_DONE();
-+}
-+
-+int main(void)
-+{
-+	/* addi a0, zero, 42; jalr zero, 0(ra) */
-+	const u32 insns[] = { 0x02a00513, 0x00008067 };
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	struct kvm_run *run;
-+	struct ucall uc;
-+	gva_t gva;
-+	u32 *data, value;
-+
-+	TEST_REQUIRE(kvm_has_cap(KVM_CAP_READONLY_MEM));
-+
-+	vm = vm_create_with_one_vcpu(&vcpu, guest_code);
-+	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS, TEST_GPA,
-+				    TEST_SLOT, 1, KVM_MEM_READONLY);
-+	gva = vm_unused_gva_gap(vm, vm->page_size, KVM_UTIL_MIN_VADDR);
-+	virt_pg_map(vm, gva, TEST_GPA);
-+	vcpu_args_set(vcpu, 1, gva);
-+
-+	/* Keep the host mapping writable to test the memslot protection. */
-+	data = addr_gpa2hva(vm, TEST_GPA);
-+	*data = INITIAL_VALUE;
-+	memcpy((u8 *)data + CODE_OFFSET, insns, sizeof(insns));
-+
-+	run = vcpu->run;
-+	vcpu_run(vcpu);
-+	if (get_ucall(vcpu, &uc) == UCALL_ABORT)
-+		REPORT_GUEST_ASSERT(uc);
-+	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_MMIO);
-+	TEST_ASSERT_EQ(run->mmio.is_write, 1);
-+	TEST_ASSERT_EQ(run->mmio.phys_addr, TEST_GPA);
-+	TEST_ASSERT_EQ(run->mmio.len, sizeof(value));
-+	memcpy(&value, run->mmio.data, sizeof(value));
-+	TEST_ASSERT_EQ(value, STORE_VALUE);
-+	TEST_ASSERT_EQ(*data, INITIAL_VALUE);
-+
-+	/* Complete the MMIO write and verify that the guest resumes. */
-+	vcpu_run(vcpu);
-+	switch (get_ucall(vcpu, &uc)) {
-+	case UCALL_DONE:
-+		break;
-+	case UCALL_ABORT:
-+		REPORT_GUEST_ASSERT(uc);
-+		break;
-+	default:
-+		TEST_FAIL("Unexpected guest exit: %u", run->exit_reason);
-+	}
-+	TEST_ASSERT_EQ(*data, INITIAL_VALUE);
-+
-+	kvm_vm_free(vm);
-+	return 0;
-+}
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+ struct scsi_cmnd;
+ struct scsi_device;
+ struct scsi_sense_hdr;
 -- 
-2.34.1
+2.47.3
 
