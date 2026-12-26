@@ -1,78 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798301707;
-	b=B7FgRlyrPY8C0lpDOmdRLBMr4Ym0ZuTUZf4FrTp+bXaz2rKr/Gvp3v4FTpZr+URpaWeM
-	 88tzU922Pj0YVqWmseBQo8Nbj3cCmsH/YUDi0xBjNNVlShwWruGlT2E4WsmkUAJkT441B
-	 HoKD+7u/fvYiTDWvxlUHaqAaF66ZScsdOu6hmr2agM0WRAXaEdHMSUXKAPBcdDO7lw+Bk
-	 wi7geXFwNg+mStABdftKmBepMVzBVCDPvxeUgVlUO7M9xDF2DtqwnopFMEC0TMtSFnKte
-	 XkEIp9CKbjytkBhSKcWTAdNBJoGsRGunfkAmr8ym3UVT//kwlrGPC3wGWIHu/ZSGI3g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798301707;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+gNwD/re11PXpcko/jTLJFM8aKxZetgI2leRSf1N0e0=;
-	b=Yz/MbetgNrSCr1AC9IPhhg8SCY5rhNjX2pTZ8upw/3QNPdkuzZFFNVSviwAdP9jpCNM4
-	 b0EjeuKc1AIWe3chy7ZOl9MbvPj/IUgePoAyub2U23Qh1P4FyrB3laivs5Xfmv0XFgxnr
-	 jIPHVOK3EYd0kCEE5QionGo3Cv1VQauFRNrkKF5vvDd1xgqvm7PudmFt+eMBKtFsBGlTj
-	 aBMV2b6B3RfS8jPk0eGzqYDf2GlhHMDm7MbEboBKjM48ZavgB212jMcVWZQXCBam+MQ4T
-	 0E1DTEeL/SdkPPyOZG36JJ4d6XzdjDytq34RTvye4uwx+d9cHNaTeQI0aFqdObxV+nA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aH5kWEfV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34CDE606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 16:15:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aH5kWEfV
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798301706;
-	b=YEIKvZIcxXvzBmqPpqGgHWnsPf0Fs+t7rIflaooP7FH+ZhGRNaRr9MizYs5Vkmaa7RmE
-	 ulVsKHLtVl+aj2Ynm42No9fzdtXNrZDOUsgovaLdjCdLHy9GUB6Tri0uyZX0fFv+u9qx9
-	 EJ461zw2hoUNRG0Bhz1jgyF6AGyqdB9B8QD2oR3Onrfx16b5t6xo/olm7fWQCC3cOIL65
-	 UEX4C7p1PXvgmh+UCiqVdkY+gQb4zwGV6tDxRBlyi3XTrzQiPPotKZu0ANlwaNWKWmJc6
-	 TxfIWz1q7q8A2fEtmZiCHNxNMLEfoXWVZJa+DuAGVtBrQT/jinN60fgokcM7OQa+AGg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798301706;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+gNwD/re11PXpcko/jTLJFM8aKxZetgI2leRSf1N0e0=;
-	b=SUILcVuiHfY8ZWXQ/czDDbXEiQdZxz6FYNgS1MYqghHjr+zcD4bifKYJXJYAE6lVEgaB
-	 6ZjrvOeyyJHn2br4jtQtjfv56bDAtzL41Sh3hdMYqIp1syWddnNHg0IpZszcCCnjRTFf3
-	 ot8QFm0H0appmCUWPr/bU6jfi0g+ZbEJlFt060/1SVYiK9FHB7w0q1TQENx1WxuYKGmMN
-	 t2FAbORa7mnMxEFIFsT3RVjwgitGPo17xCIpbJ69bfVJRmhktQ7ueMMvl8b+tifDAMEm4
-	 jCrtg4EpcZdeXp3xPm6yN4WmHy0VXUz2cxebzgsKESXV7mPY4PNAF9cUXcVZAm50B7A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.99
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798301727;
+	b=hVX5l4yEX5SD8DgMaBCDoCe0wPAyWFaNP5V6KqD6m61ya/BXmeyg2gpJnIstsVnW2KUy
+	 pkr36KPcfZjHcDHhqnFKaNZC1PNY9nOCMGW+7wWVc2imah45DOVT/HqsHYCh9odquuUYf
+	 cpRB/QehYnfZm7jCsRm8HoFew/XuSigC+raFHCgO/OisN5WOf5+bErzJbMZAJdWu00lLS
+	 IA8s6+ytDe/2Juva3z+RlPPCBbav6+jHGmC2Z8jNui9QMNi/sSwsvA0LNgBDtIumQNN4p
+	 arZMhgyWz7FlJrGoYGzD1U9KMwMo4TD2TZZiZ8UStjJk/u4lg3KKlkgmm4oGzsNnbPQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798301727;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=BfOE20Ul9fpw4V8pQ2EiDZ1HJnUezPV735rynTugaZg=;
+	b=dqWEDJ3BcYwsIslEzgZ8gIZsYb0yuHxqtRHyEWfiXFKh4gKit7aR4GWfIEbYkBUnrtvf
+	 0rp1A3uaQ9Hs11O3epLzSuZQG1iahKzhOqhHRE0Cwm9pLeY4foTDqFHLunpGFRnBa2GDz
+	 vQwSsEvgnaycUhirTFpWTDEqs/Mp0jH+zIKyt2GC3BQy7bojofhhn3Fj4qYL4yHlG7PyZ
+	 1N1PYdz1kPDyFLl6S2s2ZAm1ZmEEtDZM+ArS3stpwGaFA/LvjsE+vZwYtE2RUcSxLM23z
+	 tIvvgBVjw6Y//uUf5vBbM235S8ysVo680gAKiTGPE0kcKEq/N2A4qhCromz4gy390ag==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=bvNaj3Gn;
+	arc=none smtp.remote-ip=209.85.216.99
+Received: from mail-pj1-f99.google.com (mail-pj1-f99.google.com [209.85.216.99])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1B4BF1F000D9;
-	Sat, 26 Dec 2026 16:15:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798301706;
-	bh=+gNwD/re11PXpcko/jTLJFM8aKxZetgI2leRSf1N0e0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=aH5kWEfV/sv+Th3QfoLwyWzRXn3HurABSRFu2IncoiGLlWUdfCBzpQWzeyStjFYR+
-	 E8atj2OlxvBnjWWNn8B443VxMJa55sTmT5/OP2CGQ8SlvjPvYvaKT6VCoa+JnKzp2K
-	 WG0mpzS1xtP2dwHzX3BuaA/uUB+ef/+VlLC+1aEgQfiD+LXhPzu6GBeDmgWH8e1mvI
-	 vNAId3rlXxElcDV+eMFtL5UhJ5xc2zcfJsNpuY99CnQQ7JhKnqCRvTH+SDkpSEr4be
-	 I3tys7WKEUw63AtLC7g3trLQftMGd+6Mhh0iHsunVFPvLC4IYdlxga1DefDlPyid1M
-	 tqGer2ZwNCaJA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6E08957D71;
-	Sat, 26 Dec 2026 16:15:05 +0000 (UTC)
-From: Aaron Kling via B4 Relay <devnull+webgeek1234.gmail.com@kernel.org>
-Date: Sat, 26 Dec 2026 10:14:36 -0600
-Subject: [PATCH] drm/nouveau: Support reclocking on gv11b
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1020A606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 16:15:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1020A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=bvNaj3Gn
+Received: by mail-pj1-f99.google.com with SMTP id 98e67ed59e1d1-3bbfd658606so1943616a91.0
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 08:15:26 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798301726; x=1798906526;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=BfOE20Ul9fpw4V8pQ2EiDZ1HJnUezPV735rynTugaZg=;
+        b=K6M9tiQKu1y/eWcqXYNQk+UaCcDwU3GJ0Iy3luou4NOjtkbW93cgG0wB9yrF70c2Fm
+         5X4RggaRhfutlzp0mbskH1KQrsNDRqsRLldpwAYMsb83tmyQwKIXZo6QrkJPRzELWixe
+         /I89fC5fZbML94aExhWArVhssaAD4uhqJUkdBZMzn6c/2YxiR0lrqDxwpMbavGs3jhx/
+         eVGasrTAxykSQJTDjpet3pSUx5y8yH/hLmOOinkp4AxxPyE9+xjnwzFah4USHuIY7Omp
+         DpDDmWvOAd4ATU3eRz6WmTQUTTak/5BE0+SbRWEG/Iv/rNi5FCe0G6OPSFMGDJX8g+Un
+         rC5A==
+X-Forwarded-Encrypted: i=1; AL+hErGqUbQKTnkNSAtQBJl61MD7+XHcQhKbS3O9JV5DC2ouROwZc53gy2ACEUZuiSsMky1rrRug3bVJXI++92Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFJkpXCxXRHZcYWRvEFalo3Pyr6er94IsnUkZerQbBdTtV3bWJJ
+	6PcPwMUvHtiiWUtMT6cVG5oehtbmPmuHnWtE5FqN+jQxTFUfQkrMHcJ1aJ8GReH1xvjZlo4p7W+
+	XZhkxnssW1ynorX8qpvpc2Zk/Q3lxvoPrg6spqn4zhZCZvPO+KM6hBHqi/jrJW6H877HwrKMiTO
+	UjmN1uPd01XUXwLeXf0LX8JKAm5C4bCb0nrwCJR4QM0shHtBDYpt3Jw+35vNnf8d9aJv32+luFt
+	JTHQ7H8QhZFN50D0uJgesEd
+X-Gm-Gg: AZFdTZfhVPdxRXjOB10gFhOKd+OIsbxWIzA7z3ENhECC54A2ahh9kWF4p2cZvUN6LoM
+	Snh8OAgJWsyI/W+7IfRJPMKhunCDXHJxx0q96/CGeHPf24h0dKZq0FWbiNmCfC4wBPNdNG0SO7P
+	Ebw1Nk9+97+CX1IgOcRRdIxx5KhbltkWbNcG9ab74OB6sy43jVnRmBcFI1QgaaSqdepSvnyMPm4
+	RTYmpW8uwFMW36lYM+yy+Fdkaxd/v6Ss0367kSVVR6uXzNIAQTP+ovDiiLQzdM0i0sdbfSpy4Y4
+	4Io7Aqgq81EyJvK6GVG0i7tnjJyQeUcHmQE0iZsAZ8yrZbHlv8lWoUAqsBsQXpQ3tyshfknltjw
+	INlVpI/FRO8X+9RoNjrgcAIS0mxaNktL8W4S1KpE8TdRwNdnaWJttZEauVLS+YwHDOodF84tTiU
+	1hph+3Vw6C6jp2VqOXzNc5mogooHHe5Klv7ZMKgRnM70CZNqUj
+X-Received: by 2002:a17:90b:39af:b0:3b8:d7ee:8fbf with SMTP id 98e67ed59e1d1-3bbbb6b5b45mr12813088a91.32.1798301726331;
+        Sat, 26 Dec 2026 08:15:26 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-0.dlp.protect.broadcom.com. [144.49.247.0])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3bbab8b4abcsm10124179a91.6.2026.12.26.08.15.25
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Sat, 26 Dec 2026 08:15:26 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38aae88a7b5so13874860eec.1
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 08:15:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1798301725; x=1798906525; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BfOE20Ul9fpw4V8pQ2EiDZ1HJnUezPV735rynTugaZg=;
+        b=bvNaj3Gnp5JwlAlf4/bnjjXPYTN8EbFB0b4xsFO80zRTI9Gd1Kb7UG+iUqnW3L1xP0
+         /Aj0W/AsGqdU9i4eCwUxph4x6636+I4sOQE63n08vfuggIkYumRK8VbjqFT+HYZJ0avP
+         jCrFth8cK7dRBDl3aiaqWNMU4kco5RpalHWYc=
+X-Forwarded-Encrypted: i=1; AL+hErEe+fpjrgOSWyBVdjelaEOi+7N9P3pp50iwcxGG9PLDvDFNrSEZ8SJgRJ7SHm7ng9afBLqF5LCS+ITecYo=@vger.kernel.org
+X-Received: by 2002:a05:7300:f691:b0:36a:1709:458 with SMTP id 5a478bee46e88-38b27aa842cmr22747783eec.27.1798301724709;
+        Sat, 26 Dec 2026 08:15:24 -0800 (PST)
+X-Received: by 2002:a05:7300:f691:b0:36a:1709:458 with SMTP id 5a478bee46e88-38b27aa842cmr22747740eec.27.1798301723853;
+        Sat, 26 Dec 2026 08:15:23 -0800 (PST)
+Received: from [192.168.10.3] (ip70-187-214-22.oc.oc.cox.net. [70.187.214.22])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3eff0d06sm6478600eec.17.2026.12.26.08.15.22
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 26 Dec 2026 08:15:23 -0800 (PST)
+Message-ID: <1e047168-d8b8-4e42-b180-dd527cceeca1@broadcom.com>
+Date: Sat, 26 Dec 2026 08:15:21 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,338 +106,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-gv11b-devfreq-v1-1-ba291b05db47@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqDMBAF0KsMf23AySJorlK6aJKvzkbbBEJBv
- LvgO8A70ViNDVFOVHZrduyIooMgb599pbOCKPCjD+p9cGtXTa6wL5U/V5QhpzmRecIg+FYu9n+
- +1/u6bnw4v0ZfAAAA
-X-Change-ID: 20261226-gv11b-devfreq-d1e6cb9beec8
-To: Lyude Paul <lyude.paul@maintainer.cc>, 
- Danilo Krummrich <dakr@kernel.org>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- nouveau@lists.freedesktop.org, Mikko Perttunen <mperttunen@nvidia.com>, 
- Aaron Kling <webgeek1234@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798301705; l=8806;
- i=webgeek1234@gmail.com; s=20250217; h=from:subject:message-id;
- bh=NYx2DMHEOND6fXDlGs/mOHsW3cwk8WMiXqJNq0uvnXs=;
- b=V06s8wR+/dd2pnKlnhYbHdX3CoGg136Ka0ZH90O/IjAnMfC+VaWgLlrD6RyTBe/KPv6JdOmE2
- wmPoKXNWDiPCzInPrKgHSgbz7O8Y0+vnV1ZGjeJzJmq8V81FGeLN+qf
-X-Developer-Key: i=webgeek1234@gmail.com; a=ed25519;
- pk=TQwd6q26txw7bkK7B8qtI/kcAohZc7bHHGSD7domdrU=
-X-Endpoint-Received: by B4 Relay for webgeek1234@gmail.com/20250217 with
- auth_id=342
-X-Original-From: Aaron Kling <webgeek1234@gmail.com>
-Reply-To: webgeek1234@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: dsa: bcm_sf2: enable assisted learning on the
+ CPU port
+To: Kordian Chmielewski <kudzo51@gmail.com>,
+ Jonas Gorski <jonas.gorski@gmail.com>
+Cc: netdev@vger.kernel.org, Florian Fainelli <f.fainelli@gmail.com>,
+ Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Russell King <linux@armlinux.org.uk>,
+ linux-kernel@vger.kernel.org
+References: <CAOiHx=mqK0O3POsw+Ku4LMmz4zLM8QcaQjbMc65Pw-VU7dBiUg@mail.gmail.com>
+ <20261225153248.982772-1-kudzo51@gmail.com>
+Content-Language: en-US
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
+ xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
+ M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
+ JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
+ PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
+ KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
+ AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
+ IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
+ ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
+ bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
+ Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
+ tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
+ TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
+ zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
+ WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
+ IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
+ U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
+ 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
+ pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
+ MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
+ IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
+ gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
+ obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
+ N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
+ CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
+ C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
+ wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
+ EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
+ fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
+ MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
+ 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
+ 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
+In-Reply-To: <20261225153248.982772-1-kudzo51@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-From: Aaron Kling <webgeek1234@gmail.com>
 
-This is functionally the same as gp10b, but with a different pstate
-table. There are also multiple skus with different max frequencies. This
-is handled by reading the gpu clock, which defaults to max frequency,
-and selecting the appropriate table from that.
 
-Signed-off-by: Aaron Kling <webgeek1234@gmail.com>
----
- drivers/gpu/drm/nouveau/include/nvkm/subdev/clk.h  |   1 +
- drivers/gpu/drm/nouveau/nvkm/engine/device/base.c  |   1 +
- drivers/gpu/drm/nouveau/nvkm/subdev/clk/Kbuild     |   1 +
- .../drm/nouveau/nvkm/subdev/clk/gk20a_devfreq.c    |   1 +
- drivers/gpu/drm/nouveau/nvkm/subdev/clk/gp10b.c    |   8 +-
- drivers/gpu/drm/nouveau/nvkm/subdev/clk/gp10b.h    |   5 +
- drivers/gpu/drm/nouveau/nvkm/subdev/clk/gv11b.c    | 173 +++++++++++++++++++++
- 7 files changed, 186 insertions(+), 4 deletions(-)
+On 12/25/2026 7:32 AM, Kordian Chmielewski wrote:
+>> Since learning is controlled by common b53 code, shouldn't this be set
+>> globally/unconditionally by the common init code instead of requiring
+>> both b53 and bcm_sf2 to set it? AFAIU only one fix should be needed.
+> 
+> Yes, you are right. bcm_sf2 gets its dsa_switch from b53_switch_alloc()
+> too, so one line there covers both drivers, and bcm_sf2.c can stay as it
+> is.
+> 
+> Florian, you wanted to send the b53 part yourself. I can send a v2 that
+> sets the flag in b53_switch_alloc(), or you can take it from here,
+> whichever you prefer. I would drop your Reviewed-by from v2, because it
+> would be a different patch.
 
-diff --git a/drivers/gpu/drm/nouveau/include/nvkm/subdev/clk.h b/drivers/gpu/drm/nouveau/include/nvkm/subdev/clk.h
-index 6a09d397c651a..0e4d466f3b241 100644
---- a/drivers/gpu/drm/nouveau/include/nvkm/subdev/clk.h
-+++ b/drivers/gpu/drm/nouveau/include/nvkm/subdev/clk.h
-@@ -135,4 +135,5 @@ int gk104_clk_new(struct nvkm_device *, enum nvkm_subdev_type, int inst, struct
- int gk20a_clk_new(struct nvkm_device *, enum nvkm_subdev_type, int inst, struct nvkm_clk **);
- int gm20b_clk_new(struct nvkm_device *, enum nvkm_subdev_type, int inst, struct nvkm_clk **);
- int gp10b_clk_new(struct nvkm_device *, enum nvkm_subdev_type, int inst, struct nvkm_clk **);
-+int gv11b_clk_new(struct nvkm_device *, enum nvkm_subdev_type, int inst, struct nvkm_clk **);
- #endif
-diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/device/base.c b/drivers/gpu/drm/nouveau/nvkm/engine/device/base.c
-index da274a0a46574..a3955bedd8b7b 100644
---- a/drivers/gpu/drm/nouveau/nvkm/engine/device/base.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/engine/device/base.c
-@@ -2341,6 +2341,7 @@ nv15b_chipset = {
- 	.acr      = { 0x00000001, gv11b_acr_new },
- 	.bar      = { 0x00000001, gv11b_bar_new },
- 	.bus      = { 0x00000001, gf100_bus_new },
-+	.clk      = { 0x00000001, gv11b_clk_new },
- 	.fault    = { 0x00000001, gv100_fault_new },
- 	.fb       = { 0x00000001, gp10b_fb_new },
- 	.fuse     = { 0x00000001, gm107_fuse_new },
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/clk/Kbuild b/drivers/gpu/drm/nouveau/nvkm/subdev/clk/Kbuild
-index be8f3283ee16f..6e3803ed4d2ef 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/clk/Kbuild
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/clk/Kbuild
-@@ -11,6 +11,7 @@ nvkm-y += nvkm/subdev/clk/gk104.o
- nvkm-y += nvkm/subdev/clk/gk20a.o
- nvkm-y += nvkm/subdev/clk/gm20b.o
- nvkm-y += nvkm/subdev/clk/gp10b.o
-+nvkm-y += nvkm/subdev/clk/gv11b.o
- nvkm-$(CONFIG_PM_DEVFREQ) += nvkm/subdev/clk/gk20a_devfreq.o
- 
- nvkm-y += nvkm/subdev/clk/pllnv04.o
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/clk/gk20a_devfreq.c b/drivers/gpu/drm/nouveau/nvkm/subdev/clk/gk20a_devfreq.c
-index 94deb699bedcc..b5b7f9df67356 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/clk/gk20a_devfreq.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/clk/gk20a_devfreq.c
-@@ -82,6 +82,7 @@ static struct gk20a_devfreq *dev_to_gk20a_devfreq(struct device *dev)
- 	case 0x12b: /* GM20B */
- 		return gk20a_clk(clk)->devfreq;
- 	case 0x13b: /* GP10B */
-+	case 0x15b: /* GV11B */
- 		return gp10b_clk(clk)->devfreq;
- 	default:
- 		return NULL;
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/clk/gp10b.c b/drivers/gpu/drm/nouveau/nvkm/subdev/clk/gp10b.c
-index 7fa8beb951806..4ba8fb4c1e840 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/clk/gp10b.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/clk/gp10b.c
-@@ -9,7 +9,7 @@
- #include "gk20a.h"
- #include "gp10b.h"
- 
--static int
-+int
- gp10b_clk_init(struct nvkm_clk *base)
- {
- 	struct gp10b_clk *clk = gp10b_clk(base);
-@@ -31,7 +31,7 @@ gp10b_clk_init(struct nvkm_clk *base)
- 	return 0;
- }
- 
--static int
-+int
- gp10b_clk_read(struct nvkm_clk *base, enum nv_clk_src src)
- {
- 	struct gp10b_clk *clk = gp10b_clk(base);
-@@ -46,7 +46,7 @@ gp10b_clk_read(struct nvkm_clk *base, enum nv_clk_src src)
- 	}
- }
- 
--static int
-+int
- gp10b_clk_calc(struct nvkm_clk *base, struct nvkm_cstate *cstate)
- {
- 	struct gp10b_clk *clk = gp10b_clk(base);
-@@ -57,7 +57,7 @@ gp10b_clk_calc(struct nvkm_clk *base, struct nvkm_cstate *cstate)
- 	return 0;
- }
- 
--static int
-+int
- gp10b_clk_prog(struct nvkm_clk *base)
- {
- 	struct gp10b_clk *clk = gp10b_clk(base);
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/clk/gp10b.h b/drivers/gpu/drm/nouveau/nvkm/subdev/clk/gp10b.h
-index 178e3bcdbbf75..7c4184b356d87 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/clk/gp10b.h
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/clk/gp10b.h
-@@ -15,4 +15,9 @@ struct gp10b_clk {
- 
- #define gp10b_clk(p) container_of((p), struct gp10b_clk, base)
- 
-+int gp10b_clk_init(struct nvkm_clk *);
-+int gp10b_clk_read(struct nvkm_clk *, enum nv_clk_src);
-+int gp10b_clk_calc(struct nvkm_clk *, struct nvkm_cstate *);
-+int gp10b_clk_prog(struct nvkm_clk *);
-+
- #endif
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/clk/gv11b.c b/drivers/gpu/drm/nouveau/nvkm/subdev/clk/gv11b.c
-new file mode 100644
-index 0000000000000..c07a2ef5b7f36
---- /dev/null
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/clk/gv11b.c
-@@ -0,0 +1,173 @@
-+// SPDX-License-Identifier: MIT
-+#include <subdev/clk.h>
-+#include <subdev/timer.h>
-+#include <core/device.h>
-+#include <core/tegra.h>
-+
-+#include "priv.h"
-+#include "gk20a_devfreq.h"
-+#include "gk20a.h"
-+#include "gp10b.h"
-+
-+static struct nvkm_pstate
-+gv11b_pstates[] = {
-+	{
-+		.base = {
-+			.domain[nv_clk_src_gpc] = 114750,
-+		},
-+	},
-+	{
-+		.base = {
-+			.domain[nv_clk_src_gpc] = 204000,
-+		},
-+	},
-+	{
-+		.base = {
-+			.domain[nv_clk_src_gpc] = 306000,
-+		},
-+	},
-+	{
-+		.base = {
-+			.domain[nv_clk_src_gpc] = 408000,
-+		},
-+	},
-+	{
-+		.base = {
-+			.domain[nv_clk_src_gpc] = 510000,
-+		},
-+	},
-+	{
-+		.base = {
-+			.domain[nv_clk_src_gpc] = 599250,
-+		},
-+	},
-+	{
-+		.base = {
-+			.domain[nv_clk_src_gpc] = 701250,
-+		},
-+	},
-+	{
-+		.base = {
-+			.domain[nv_clk_src_gpc] = 752250,
-+		},
-+	},
-+	{
-+		.base = {
-+			.domain[nv_clk_src_gpc] = 803250,
-+		},
-+	},
-+	{
-+		.base = {
-+			.domain[nv_clk_src_gpc] = 905250,
-+		},
-+	},
-+	{
-+		.base = {
-+			.domain[nv_clk_src_gpc] = 956250,
-+		},
-+	},
-+	{
-+		.base = {
-+			.domain[nv_clk_src_gpc] = 1007250,
-+		},
-+	},
-+	{
-+		.base = {
-+			.domain[nv_clk_src_gpc] = 1058250,
-+		},
-+	},
-+	{
-+		.base = {
-+			.domain[nv_clk_src_gpc] = 1109250,
-+		},
-+	},
-+	/* Only available on AGX sku's */
-+	{
-+		.base = {
-+			.domain[nv_clk_src_gpc] = 1198500,
-+		},
-+	},
-+	{
-+		.base = {
-+			.domain[nv_clk_src_gpc] = 1287750,
-+		},
-+	},
-+	{
-+		.base = {
-+			.domain[nv_clk_src_gpc] = 1377000,
-+		},
-+	},
-+};
-+
-+static const struct nvkm_clk_func
-+gv11b_clk = {
-+	.init = gp10b_clk_init,
-+	.read = gp10b_clk_read,
-+	.calc = gp10b_clk_calc,
-+	.prog = gp10b_clk_prog,
-+	.tidy = gk20a_clk_tidy,
-+	.pstates = gv11b_pstates,
-+	.nr_pstates = ARRAY_SIZE(gv11b_pstates),
-+	.domains = {
-+		{ nv_clk_src_gpc, 0xff, 0, "core", GK20A_CLK_GPC_MDIV },
-+		{ nv_clk_src_max }
-+	}
-+};
-+
-+static const struct nvkm_clk_func
-+gv11b_p3668_clk = {
-+	.init = gp10b_clk_init,
-+	.read = gp10b_clk_read,
-+	.calc = gp10b_clk_calc,
-+	.prog = gp10b_clk_prog,
-+	.tidy = gk20a_clk_tidy,
-+	.pstates = gv11b_pstates,
-+	/* P3668 caps at 1109.25 MHz */
-+	.nr_pstates = ARRAY_SIZE(gv11b_pstates) - 3,
-+	.domains = {
-+		{ nv_clk_src_gpc, 0xff, 0, "core", GK20A_CLK_GPC_MDIV },
-+		{ nv_clk_src_max }
-+	}
-+};
-+
-+int
-+gv11b_clk_new(struct nvkm_device *device, enum nvkm_subdev_type type, int inst,
-+	      struct nvkm_clk **pclk)
-+{
-+	struct nvkm_device_tegra *tdev = device->func->tegra(device);
-+	const struct nvkm_clk_func *func;
-+	struct gp10b_clk *clk;
-+	int ret, i;
-+
-+	/* BPMP default is max clock, so this effectively gets max frequency */
-+	switch (clk_get_rate(tdev->clk) / GK20A_CLK_GPC_MDIV) {
-+	/* P2888, full spec */
-+	case 1377000:
-+		func = &gv11b_clk;
-+		break;
-+	/* P3668, lower max clock */
-+	case 1109250:
-+		func = &gv11b_p3668_clk;
-+		break;
-+	default:
-+		return -EOPNOTSUPP;
-+	}
-+
-+	clk = kzalloc_obj(*clk);
-+	if (!clk)
-+		return -ENOMEM;
-+	*pclk = &clk->base;
-+	clk->clk = tdev->clk;
-+
-+	/* Finish initializing the pstates */
-+	for (i = 0; i < func->nr_pstates; i++) {
-+		INIT_LIST_HEAD(&func->pstates[i].list);
-+		func->pstates[i].pstate = i + 1;
-+	}
-+
-+	ret = nvkm_clk_ctor(func, device, type, inst, true, &clk->base);
-+	if (ret)
-+		return ret;
-+
-+	return 0;
-+}
-
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261226-gv11b-devfreq-d1e6cb9beec8
-
-Best regards,
+Please go ahead and send a v2 for b53, thanks!
 -- 
-Aaron Kling <webgeek1234@gmail.com>
-
+Florian
 
