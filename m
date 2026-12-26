@@ -1,57 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.209
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798290088;
-	b=VfnfLV2bY0GcS8yL1EKJEiiF/58iK1f/4BKXm/bC04gy1L/039o5lS4z6EeeQdzyQpLw
-	 scQv3qvNJ/gG+dVhsSBFDITjouT1Re1ey8DodEurL7BfVU9RbG0zDZmq9P0dntkneR1ji
-	 2lTCeaPs5ogr66S1WB1zULvQMyq/NrQQm/f9ai9KtQMUuy0/4ZRzun9F35RLcLSBxDhl9
-	 PYkQLuagocWb7V7pmgQAQvQDJnvVCSD7bQpaE2lIOgK8TpDPMwfT6jawiB+Whx/wLNpar
-	 WVJz2YqXlmJXyJqDovB+uJ9rBuMbClgyYsYiAE7nBU6rhCNzFbigSi6H+D/cc+LrIEw==
+	t=1798290156;
+	b=WXuwBlF2NkeYG40dJ6PCl39fTaFuwoPy8uIHqXQlEWvTtef0m6vPA3+BEsTcXbPspku9
+	 DSPAKAC4bI7vBhjPxYt8dTGTDz3DqP4DCt/UFOl8wFH9QiQ/HPJGf5TLnCNdK3oruYZ9w
+	 +cH8rNcgJP9x1FN5VnoN9VCtstFLcLvorH0ZU8qDgQEuVxv+ZeKxaukf0fKmhjVcux60X
+	 cZCn8kS5IwJ6rPICIMrZvg0C7NWR27XSZ6gw33tUCtWrPFP5QUE2+/G15bvH6GrAnh+Qo
+	 FH7pCtfN8ijTo5+4mxbI7Tkn19+i55qYi2QsrVgHsiE7oSndw4opC+ar5QsTekll3ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798290088;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=d5zpf750070YHRsu16+/w0xmNgSn3/T+GG3G6Lj+jW8=;
-	b=o0WigxgAHqchYgCDOKZhuQi1gCMiQu1eKynMIKf+V0Nlg+iAiy+4GTa8lf3kI7Hy5YIG
-	 WI08bY6ScERw3qIvtNoxOAqCRPvIIzr37ScliEKuXj2tR8p+F2UoprFNuj7fbp9qIWtIg
-	 SwegxCwSkUfbCBeYjYXjUdWOoftlPoEFSyINf83q9/+M/4Fuu9vm+6QkzQ0jyFEkJ/Mnw
-	 OqfMk9YesCzOzmYtSVSKHjwUz0cFEkw15TEOrycrmi9l+s7r7Fhf9Lr3fTd50Xc7Aro3A
-	 R/n+pjl/0C/zeCBAZbGCdBxYrDn4DBAtmUUCaiqp74gkMXgnQOVG6IOQeznCmGn7qVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798290156;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
+	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=x1cFqVXXKY8rArwZ2N5xaky0iISt2eLNiTHi64bBy4k=;
+	b=dF8yiZrvvZRmwG6BCW3E3JOPAeDEFIs72FD9P1rKC6/pPX86mmVyOJOHryoJZDZG4WTO
+	 wUM1U9i/3RKvPnnh4A9URf6xO2pcVg58L6JpCC1TZSwb7Iz3+smRsC/mbNiTfgBw0NedS
+	 AsF/pU12rY/Wyfi9XHk/wcwRZIkowM8WGca9diHuCFpQbw9ICCLlFGchj8gQPvV7JeRNY
+	 BeGegT/HQ7yONb+z151YA570s3B764uB2IZ8nlVjw6vVLBG0y6HIML6MwFxsg4Wr/z13n
+	 AJyTQRTuSZGoUZpvx6Ca4As1FvuYbcLyhC1rSfcldnbEA7fKVLkXVQlKCrX9ABdbA0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=hitmux.com;
-	spf=pass smtp.mailfrom=hitmux.com;
-	dkim=pass header.d=hitmux.com header.i=@hitmux.com header.a=rsa-sha256 header.s=default header.b=GHb8Yg+8;
-	arc=none smtp.remote-ip=115.124.28.209
-Received: from out28-209.mail.aliyun.com (out28-209.mail.aliyun.com [115.124.28.209])
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=Cc2RYYek;
+	arc=none smtp.remote-ip=212.227.17.11
+Received: from mout.web.de (mout.web.de [212.227.17.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59A3E606A324;
-	Sat, 26 Dec 2026 13:01:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59A3E606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hitmux.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hitmux.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEF3C606A31F
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 13:02:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEF3C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hitmux.com header.i=@hitmux.com header.a=rsa-sha256 header.s=default header.b=GHb8Yg+8
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=hitmux.com; s=default;
-	t=1798290075; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=d5zpf750070YHRsu16+/w0xmNgSn3/T+GG3G6Lj+jW8=;
-	b=GHb8Yg+8Itlex/cYThOFXbPIp/JMf+1gH4IFdVgfSvp7ecrFTJH9xeGpWV9CafZjxhwSXef6IbKdPYeFmaBgCHrIzJyXgH8WxSRbhc0V/d30kG3egLWQcggBTC5A0bnkU7Y2ycgaCCmGr5NF0CfGtUPoO60lFkC58H4pfxF8bule7Zdz8+cSmUHo0jRaOnau1oILXX8wu7Hk2It5j1++rmalcB21P1KTNFapmvUXTyrVi+jfI9FLGIPEFnba1lmsmFtNgWAp5p2t6vEj5zHKS7ALRqc8nCDvFahtS7EJ7BRuUSkZayp5ZB8wUxUfGZj1wOOHvpefSkPNYO376RQdAQ==
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;BR=01201311R121S75rulernew998_84748_2000303;CH=blue;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00147464-0.000153742-0.998372;FP=3266728951877812471|1|1|1|0|-1|-1|-1;HT=maildocker-contentspam033037033194;MF=ck@hitmux.com;NM=1;PH=DS;RN=3;RT=3;SR=0;TI=SMTPD_---.kWbegQW_1798290073;
-Received: from hitmux.org(mailfrom:ck@hitmux.com fp:SMTPD_---.kWbegQW_1798290073 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Sat, 26 Dec 2026 21:01:14 +0800
-From: Cao Kai <ck@hitmux.com>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: io-uring@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] io_uring/timeout: split non-sequence timeouts into separate list
-Date: Sat, 26 Dec 2026 21:01:02 +0800
-Message-ID: <20261226130103.486775-3-ck@hitmux.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261226130103.486775-1-ck@hitmux.com>
-References: <20261226130103.486775-1-ck@hitmux.com>
+	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=Cc2RYYek
+DKIM2-Signature:  i=1; m=1; t=1798290153;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=web.de;
+ s=s29768273:rsa-sha256:bkTVzd68x8oWqenc2Omh/G35Gvuc
+   jvwwYkHSFzH5YcRE1QIEPbFQ9DyS+L21V2HVjSVMt4s0mFKIGNNn2ff8vaKr5+5YaVPQaI2jS/h
+   d/AxIquRtHByZnUuATpGv0h8n7zBfkcwxD+oPVf83kY0QMWL8plx0So34IQTrbTwoLg5IrowFKG
+   PH00GTFGRM0ihTcGiBCvuUURqE+DVLilTKEV9i6JPBB8QYTG1gUIAc65unPXHcOCREBz7rf+cMf
+   vWFhNEuN4o1bOw/Jj/4CXbQ3iN/X7zzVGrysTQsJ/FvdzrVcy0xkRIOvC7x8MrQmj1gMc67Aat7
+   oMbqoZJNvTvlWQ==;
+Message-Instance:  m=1;
+ h=sha256:
+   SpVYBrBqCNq8y/GHE59L4jeuFIpQjHEHiEWHHgUZ2zc=:
+   K1GOim9Tfeqmhhhs72HUfE0xkM8ukg2jGYzdC0gzj0g=,
+  sha512:
+   TNxGWx6FIgl+fbat52rOFVhW5KBzW5PYMIE+6CGuwoBBe/KiY+ehn/Sp5fhh1ydOnA6mpjaGnPFz779Nip9gqw==:
+   PWCiz64MZGgxXtgHt4jnCOKaLcr4FxO8Mj2eLxegk2GT0gPP6UU1D288wIYOku1MTx3sa2sBzcwEhbBkRR7VXw==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1798290142; x=1798894942; i=markus.elfring@web.de;
+	bh=x1cFqVXXKY8rArwZ2N5xaky0iISt2eLNiTHi64bBy4k=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=Cc2RYYekMabh1m2a6lEe3ldAxPXYYovZ3jIhHErV53cj/ac/72BuKAtguQ6dUqje
+	 YmMfP1UwoIo+BamM/xfY3hEXym1hflOfSpCX1Q/i7y8o4BQ49dgHYe/dyrPkKokYa
+	 FMuXELr7+xp6XRHQ6Vv05dr+VXHnUIAltaF/JIS6kotBsSbdbM/lkhN3ZRO6A6ZT5
+	 LmbgF2TU9ilzcwy41/Qz7f6iXdwzDeJ5nE6WaD20fqKdUFm2ZXBVMkon3fMG4Io0x
+	 e3jP2OsNQ/krV3x8lnARdBeGylocaTmY8DRc75W9OIyVsvcntMmeew0oCSasCZM/g
+	 kEgj17Yp3CmgCnH5aA==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb106
+ [213.165.67.124]) with ESMTPSA (Nemesis) id 1MZjET-1xsjfd0EcB-00Vs0j; Sat, 26
+ Dec 2026 14:02:22 +0100
+Message-ID: <26403a13-f46d-49e7-90ac-1718636444b7@web.de>
+Date: Sat, 26 Dec 2026 14:02:19 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,266 +79,144 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+To: Jiang Tianyou <jiangtianyou189@gmail.com>, linux-pm@vger.kernel.org,
+ linux-samsung-soc@vger.kernel.org, mfd@lists.linux.dev,
+ Chanwoo Choi <cw00.choi@samsung.com>, Krzysztof Kozlowski <krzk@kernel.org>,
+ Lee Jones <lee@kernel.org>, Sebastian Reichel <sre@kernel.org>
+Cc: LKML <linux-kernel@vger.kernel.org>
+References: <20261226-power-supply-max77843-charger-v4-1-3ed918e7fe64@gmail.com>
+Subject: Re: [PATCH v4 1/5] extcon: max77843: Drain MUIC work before releasing
+ the IRQ domain
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <20261226-power-supply-max77843-charger-v4-1-3ed918e7fe64@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:ZfSmpR+9WxvkceheAYFMV9Cng7eKxHVulnF8oOpNw89kt7SEUNz
+ XWGQcsTPZSswWn/Z7qj7JIseEYJERhkcYPlQbqAaEzBnQC0iKMXrGIk/vQRiAk/gQLYxqbv
+ FDFpvu/BRJM4nTbg6bJx1N9bXDhIbPQYmlAmsg3MvHvbMsHftr3I00YszKAl42THjAsVINZ
+ 7e1B1OQpfdbjvvdIUNEvg==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:dtu0WXcXuDE=;u4fEohxAGdHwm/u7++eFm4jU5g7
+ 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
+ JXWKSQgEpGKpEhRrK8yo2VzM
 
-Sequence-based timeouts and non-sequence (pure timer and multishot)
-timeouts currently share ctx->timeout_list, with sequence timeouts kept
-sorted by target_seq at the head and non-sequence timeouts appended at
-the tail.
+=E2=80=A6
+> +++ b/drivers/extcon/extcon-max77843.c
+=E2=80=A6
+> @@ -628,31 +633,45 @@ static void max77843_muic_irq_work(struct work_str=
+uct *work)
+=E2=80=A6
+>  	int ret =3D 0;
+> =20
+>  	mutex_lock(&info->mutex);
+> =20
+> +	scoped_guard(spinlock_irqsave, &info->irq_lock) {
+=E2=80=A6
 
-When many pure or multishot timeouts are armed, inserting a sequence
-timeout in io_timeout() walks backwards from the tail of
-ctx->timeout_list and must skip every non-sequence entry under the
-IRQ-disabled ctx->timeout_lock. Likewise, io_flush_timeouts() and the
-empty-sequence check in io_timeout() have to check
-io_is_timeout_noseq().
+Can further lock guards become applicable here?
+https://elixir.bootlin.com/linux/v7.4/source/include/linux/mutex.h#L253
 
-Add a dedicated ctx->timeout_noseq_list for non-sequence and multishot
-timeouts, packing cq_last_tm_flush next to timeout_lock so the live
-fields remain 56 bytes within a single 64-byte cacheline on non-debug
-SMP x86_64 builds (verified with pahole: timeout block occupies offsets
-640..695 in cacheline 10 with 8 bytes tail padding, and total
-sizeof(struct io_ring_ctx) stays unchanged at 1536 bytes / 24
-cachelines while removing one 4-byte internal hole). Keep
-ctx->timeout_list strictly for sequence timeouts so insertion and
-flushing never inspect non-sequence entries, and factor
-__io_timeout_find(), __io_timeouts_armed(), and __io_kill_timeouts() to
-walk both lists.
-
-Verified with dedicated multishot, sequence-to-noseq update, process
-exit, and ring teardown tests as well as liburing timeout regression
-tests (all IORING_OP_TIMEOUT tests passing; only min-timeout-wait.t
-hit host scheduling jitter on its tight wall-clock bound in KVM,
-matching baseline). In a 4-vCPU KVM VM pinned to CPU 0 (warmup + 11
-runs, submitting and flushing a sequence timeout alongside N armed
-non-sequence/multishot timers, measured on top of patch 1):
-
-  N=256:   3.50 us -> 1.51 us (-56.9%; baseline 2.96 us)
-  N=1024:  9.07 us -> 1.24 us (-86.3%; baseline 8.24 us)
-  N=4096: 80.41 us -> 1.45 us (-98.2%; baseline 86.67 us)
-
-Signed-off-by: Cao Kai <ck@hitmux.com>
----
- include/linux/io_uring_types.h |  5 +-
- io_uring/io_uring.c            |  1 +
- io_uring/timeout.c             | 83 ++++++++++++++++++++++------------
- 3 files changed, 59 insertions(+), 30 deletions(-)
-
-diff --git a/include/linux/io_uring_types.h b/include/linux/io_uring_types.h
-index 7a835113e..7f07c3647 100644
---- a/include/linux/io_uring_types.h
-+++ b/include/linux/io_uring_types.h
-@@ -463,9 +463,12 @@ struct io_ring_ctx {
- 	/* timeouts */
- 	struct {
- 		raw_spinlock_t		timeout_lock;
-+		unsigned int		cq_last_tm_flush;
-+		/* sequence timeouts, sorted by target_seq */
- 		struct list_head	timeout_list;
-+		/* non-sequence and multishot timeouts */
-+		struct list_head	timeout_noseq_list;
- 		struct list_head	ltimeout_list;
--		unsigned		cq_last_tm_flush;
- 	} ____cacheline_aligned_in_smp;
- 
- 	spinlock_t		completion_lock;
-diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index e04c86901..73d64eb43 100644
---- a/io_uring/io_uring.c
-+++ b/io_uring/io_uring.c
-@@ -280,6 +280,7 @@ static __cold struct io_ring_ctx *io_ring_ctx_alloc(struct io_uring_params *p)
- 	INIT_LIST_HEAD(&ctx->iopoll_list);
- 	INIT_LIST_HEAD(&ctx->defer_list);
- 	INIT_LIST_HEAD(&ctx->timeout_list);
-+	INIT_LIST_HEAD(&ctx->timeout_noseq_list);
- 	INIT_LIST_HEAD(&ctx->ltimeout_list);
- 	mpscq_init(&ctx->work_list, &ctx->work_head);
- 	INIT_LIST_HEAD(&ctx->tctx_list);
-diff --git a/io_uring/timeout.c b/io_uring/timeout.c
-index 6584ac14a..73e3cbc34 100644
---- a/io_uring/timeout.c
-+++ b/io_uring/timeout.c
-@@ -119,7 +119,7 @@ static void io_timeout_complete(struct io_tw_req tw_req, io_tw_token_t tw)
- 		    io_req_post_cqe(req, -ETIME, IORING_CQE_F_MORE)) {
- 			/* re-arm timer */
- 			raw_spin_lock_irq(&ctx->timeout_lock);
--			list_add(&timeout->list, ctx->timeout_list.prev);
-+			list_add_tail(&timeout->list, &ctx->timeout_noseq_list);
- 			hrtimer_start(&data->timer, data->time, data->mode);
- 			raw_spin_unlock_irq(&ctx->timeout_lock);
- 			return;
-@@ -184,9 +184,6 @@ __cold void io_flush_timeouts(struct io_ring_ctx *ctx)
- 		struct io_kiocb *req = cmd_to_io_kiocb(timeout);
- 		u32 events_needed, events_got;
- 
--		if (io_is_timeout_noseq(req))
--			break;
--
- 		/*
- 		 * Since seq can easily wrap around over time, subtract
- 		 * the last seq at which timeouts were flushed before comparing.
-@@ -330,13 +327,12 @@ static enum hrtimer_restart io_timeout_fn(struct hrtimer *timer)
- 	return HRTIMER_NORESTART;
- }
- 
--static struct io_kiocb *io_timeout_find(struct io_ring_ctx *ctx,
--					struct io_cancel_data *cd)
--	__must_hold(&ctx->timeout_lock)
-+static struct io_kiocb *__io_timeout_find(struct list_head *list,
-+					  struct io_cancel_data *cd)
- {
- 	struct io_timeout *timeout;
- 
--	list_for_each_entry(timeout, &ctx->timeout_list, list) {
-+	list_for_each_entry(timeout, list, list) {
- 		struct io_kiocb *req = cmd_to_io_kiocb(timeout);
- 
- 		if (io_cancel_req_match(req, cd))
-@@ -345,6 +341,18 @@ static struct io_kiocb *io_timeout_find(struct io_ring_ctx *ctx,
- 	return NULL;
- }
- 
-+static struct io_kiocb *io_timeout_find(struct io_ring_ctx *ctx,
-+					struct io_cancel_data *cd)
-+	__must_hold(&ctx->timeout_lock)
-+{
-+	struct io_kiocb *req;
-+
-+	req = __io_timeout_find(&ctx->timeout_list, cd);
-+	if (!req)
-+		req = __io_timeout_find(&ctx->timeout_noseq_list, cd);
-+	return req;
-+}
-+
- static struct io_kiocb *io_timeout_extract(struct io_ring_ctx *ctx,
- 					   struct io_cancel_data *cd)
- 	__must_hold(&ctx->timeout_lock)
-@@ -518,7 +526,7 @@ static int io_timeout_update(struct io_ring_ctx *ctx, __u64 user_data,
- 		time = timens_ktime_to_host(io_timeout_get_clock(data), time);
- 	data->time = time;
- 
--	list_move_tail(&timeout->list, &ctx->timeout_list);
-+	list_move_tail(&timeout->list, &ctx->timeout_noseq_list);
- 	hrtimer_setup(&data->timer, io_timeout_fn, io_timeout_get_clock(data), mode);
- 	hrtimer_start(&data->timer, data->time, mode);
- 	return 0;
-@@ -689,7 +697,6 @@ int io_timeout(struct io_kiocb *req, unsigned int issue_flags)
- 	struct io_timeout *timeout = io_kiocb_to_cmd(req, struct io_timeout);
- 	struct io_ring_ctx *ctx = req->ctx;
- 	struct io_timeout_data *data = req->async_data;
--	struct io_timeout *first;
- 	struct list_head *entry;
- 	u32 tail, base, off = timeout->off;
- 
-@@ -708,7 +715,7 @@ int io_timeout(struct io_kiocb *req, unsigned int issue_flags)
- 	 * a pure timeout request, sequence isn't used.
- 	 */
- 	if (io_is_timeout_noseq(req)) {
--		entry = ctx->timeout_list.prev;
-+		entry = ctx->timeout_noseq_list.prev;
- 		goto add;
- 	}
- 
-@@ -720,9 +727,7 @@ int io_timeout(struct io_kiocb *req, unsigned int issue_flags)
- 	 * timeouts waiting for one. CQEs may have been posted since the last
- 	 * flush, and a target that has been reached must not fall behind it.
- 	 */
--	first = list_first_entry_or_null(&ctx->timeout_list, struct io_timeout,
--					 list);
--	if (!first || io_is_timeout_noseq(cmd_to_io_kiocb(first)))
-+	if (list_empty(&ctx->timeout_list))
- 		ctx->cq_last_tm_flush = tail;
- 	base = ctx->cq_last_tm_flush;
- 
-@@ -741,10 +746,7 @@ int io_timeout(struct io_kiocb *req, unsigned int issue_flags)
- 	 */
- 	list_for_each_prev(entry, &ctx->timeout_list) {
- 		struct io_timeout *nextt = list_entry(entry, struct io_timeout, list);
--		struct io_kiocb *nxt = cmd_to_io_kiocb(nextt);
- 
--		if (io_is_timeout_noseq(nxt))
--			continue;
- 		/* no target is behind the last flush, see io_flush_timeouts() */
- 		if (timeout->target_seq - base >= nextt->target_seq - base)
- 			break;
-@@ -795,29 +797,55 @@ static bool io_match_task(struct io_kiocb *head, struct io_uring_task *tctx,
- 	return false;
- }
- 
--__cold unsigned int io_timeouts_armed(struct io_ring_ctx *ctx,
--				      struct io_uring_task *tctx)
-+static __cold unsigned int __io_timeouts_armed(struct list_head *list,
-+					       struct io_uring_task *tctx)
- {
- 	struct io_timeout *timeout;
- 	unsigned int nr = 0;
- 
--	guard(mutex)(&ctx->uring_lock);
--	raw_spin_lock_irq(&ctx->timeout_lock);
--	list_for_each_entry(timeout, &ctx->timeout_list, list) {
-+	list_for_each_entry(timeout, list, list) {
- 		struct io_kiocb *req = cmd_to_io_kiocb(timeout);
- 
- 		if (req->tctx == tctx)
- 			nr += io_linked_nr(req);
- 	}
-+	return nr;
-+}
-+
-+__cold unsigned int io_timeouts_armed(struct io_ring_ctx *ctx,
-+				      struct io_uring_task *tctx)
-+{
-+	unsigned int nr;
-+
-+	guard(mutex)(&ctx->uring_lock);
-+	raw_spin_lock_irq(&ctx->timeout_lock);
-+	nr = __io_timeouts_armed(&ctx->timeout_list, tctx);
-+	nr += __io_timeouts_armed(&ctx->timeout_noseq_list, tctx);
- 	raw_spin_unlock_irq(&ctx->timeout_lock);
- 	return nr;
- }
- 
-+static __cold void __io_kill_timeouts(struct io_ring_ctx *ctx,
-+				      struct list_head *timeout_list,
-+				      struct io_uring_task *tctx,
-+				      bool cancel_all, struct list_head *list)
-+	__must_hold(&ctx->timeout_lock)
-+{
-+	struct io_timeout *timeout, *tmp;
-+
-+	lockdep_assert_held(&ctx->timeout_lock);
-+	list_for_each_entry_safe(timeout, tmp, timeout_list, list) {
-+		struct io_kiocb *req = cmd_to_io_kiocb(timeout);
-+
-+		if (io_match_task(req, tctx, cancel_all))
-+			io_kill_timeout(req, list);
-+	}
-+}
-+
- /* Returns true if we found and killed one or more timeouts */
- __cold bool io_kill_timeouts(struct io_ring_ctx *ctx, struct io_uring_task *tctx,
- 			     bool cancel_all)
- {
--	struct io_timeout *timeout, *tmp;
- 	LIST_HEAD(list);
- 
- 	/*
-@@ -826,12 +854,9 @@ __cold bool io_kill_timeouts(struct io_ring_ctx *ctx, struct io_uring_task *tctx
- 	 */
- 	spin_lock(&ctx->completion_lock);
- 	raw_spin_lock_irq(&ctx->timeout_lock);
--	list_for_each_entry_safe(timeout, tmp, &ctx->timeout_list, list) {
--		struct io_kiocb *req = cmd_to_io_kiocb(timeout);
--
--		if (io_match_task(req, tctx, cancel_all))
--			io_kill_timeout(req, &list);
--	}
-+	__io_kill_timeouts(ctx, &ctx->timeout_list, tctx, cancel_all, &list);
-+	__io_kill_timeouts(ctx, &ctx->timeout_noseq_list, tctx, cancel_all,
-+			   &list);
- 	raw_spin_unlock_irq(&ctx->timeout_lock);
- 	spin_unlock(&ctx->completion_lock);
- 
--- 
-2.47.3
-
+Regards,
+Markus
