@@ -1,100 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798270744;
-	b=OpgUUDai3bGKndpXv9HZtU3GWXqm759y+PkUmwQzYKgjWAbf5RLi85PVVtbruKjyXAKw
-	 b7uNP+L+hcHd/jHTmPC+t6KSVGRjd0gaUaqh+Ii/hXtWPAqF9Gxq4w/qhnTQm1hKsU3mP
-	 EqBsIMpRLzDW5hNCQpj6bnAfZ9M40gIIV3OUItMmcaGqwVyqqc22Y02EaNXOTxR9UfGiw
-	 uFSGvbyHHTXNyvgtdHB4qTzPJcE9gwKgsD8BfxROWhS8fX6D/oL50hI0kLDP19Hz1N+fe
-	 UjEhYuq4ixvK/g7q0mSOtIXxyJOTXI46vqa4PPUETRbzfCkGZMWazwwoLGDEWoS/7YQ==
+	t=1798271175;
+	b=BBPlU1u9K1+9I8QbQoO+Lf/iKE/CWNWmeLug1FurT1j/1RiadK3PT8hH8QLRZq92ULWl
+	 EksKK0F9VRhlkGypWSaZ19agrk9Gue9kE1fWoCwW7TLzzTarADjoRojQSGQfsB8shnAbb
+	 isBogaM7o3jhhcmC3d2Mv9d4uB6tJl7VXi3UQ+KJhYn09C8ok2xz8+XG5MAzu4nvp8d5J
+	 UPM+qQGPAYNVEwXSK6h6n34rsMczb78uejXWPHcqtaXYD9AkO7K3Tw99I2jTQA9JOBKro
+	 x/rkd3N0S1WlSgZjjwBXYO0agGXkWP1vqj7ab9hj2EFjS2i5G0I4FWNCjSCzrI8D6bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798270744;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798271175;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=SCW1V+BOHZtd1e/Oys3uHJW0/tgttKkZmK77x+C9PAs=;
-	b=ZHKHCI8s8fEyxk8ZiXxXh9IyH2nGj9Ci8l5iaq3vvBTh+TRRlzO1U5IGXFL8jtq8GaA9
-	 eIcQFrUSMT/i3IxZ3VVTzRzjdMjpq4u7JlnJCSm9r7VsqQUrA/R8u+q2xDIyhTWVMG6gd
-	 RbSVdCQuUKE9fyloT2Z07+zLXnFOUaOYKUyBYKW4AbIW90VNvNdDACAkwy5CE5YFdXfHi
-	 O42Aaf3kx3fpIJzRpC+kqr6QkS38wcUHd77/1VBF7cpB05unsHZhLG5HRrw37PVqi+7ji
-	 JzerJM6V0xOUjVymeBmw9PV6PI/KJa5Yk4PjahcmW1zeCFKTHzK9/5HYkYwlC14x/fw==
+	bh=AQjDYqXZ7PYEwyfY2chtr0lmCAhpXSUXfrPID5rYRdA=;
+	b=Ue9GJ4qN0Ydet8qZx+LV/prAsYHpWr73l16lxFHqwqjxy/gIXF2L1+m0vNiT1kKihAhn
+	 osOUy7Be7X1498h985hocGefHr5sI/wJajcWCI5OZhoEvsB5CiTGhEyeOp1ol06JZlXEN
+	 nPwa06c6rnM1jqEM+/YyIRhANhbmPO7GzybMyDJvntIiEXJBBxFKj/DgnivGLmarKCezA
+	 BBj3kL+pKVX/JBRRBi3vzg+WdmW1bqBNF5iXVCcJPar20V+I+3VpKj1JbD/SxAumv9Y8J
+	 0nmhoKzQRFMCLVkfpOlS1ALQ1XdIk/n0m2LTPE4J93U5LyECwfv6DAQsRZCheXZad2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="J/UmjDJY";
-	arc=none smtp.remote-ip=209.85.208.170
-Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cDVfmusl;
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4E3F606A322
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 07:39:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4E3F606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B225606A31F
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 07:46:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B225606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J/UmjDJY
-Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3c334d36a4bso28477121fa.1
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 23:39:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cDVfmusl
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1d46385cc5aso141655c88.0
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 23:46:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798270742; x=1798875542; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798271174; x=1798875974; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SCW1V+BOHZtd1e/Oys3uHJW0/tgttKkZmK77x+C9PAs=;
-        b=J/UmjDJYHUjHnuE4l3FCJbvqQxe6VHSQXlnMoExbkKCGcKQ+T3181ytlg4l95NCY3o
-         HHp/4vSR/MkdjzRV49yPs5cwutN7bwR0drhlhArx+N81Gxt1KHKcJuUlTLX85w0F6BG2
-         B3djK79JHWkFsaxOwxe8d44D1M9R0ujRJgtvllEuP+OVY4NIXygi3Nfi8/0bPpWwEkbf
-         /xU7HEGO/Hg0nELPay5KD6QNXvn0x8Lg6vRxQaNSgVc8wPvyVttFdLwY+9B7EsMlPgxd
-         dsNiQcxl9wn42apuBdenXR5HGu+Sk43HwzRhP7RZtfmdTvIof8giNMR5J5x6pYKfikB2
-         sccw==
+        bh=AQjDYqXZ7PYEwyfY2chtr0lmCAhpXSUXfrPID5rYRdA=;
+        b=cDVfmusll04+KoVBU+09YxLDPcQI+dZ7YPYt5jVbwmVjC7uhhQr+ZIIMSdhzk40cdS
+         dPFqTdVaV8r+3xanCy9lNh5vs9p4z0zXQm/aZzZ+QA9tizGjlBvuVVTt5Zw7MefQVxRV
+         OwJk30XqKfO+2UeU92v/kxAWepDPNY34hjP6qX7Q0b8Wc7dB8loThZ2HvGD0lbTKNnZS
+         xyBmZfWyRp3Lc7MdY6qxzR+A0hlZu8iPE1ybIPq1rMsmTBCZ8nw4qQBVyhxaqhk4H/UX
+         zhP/Yhl7fGJO4b24VXMjfFwXjS2Qg2pWuRlMPHzQS8i++a0MvoMhNjGbM0yILX44jPne
+         AHyA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798270742; x=1798875542;
+        d=1e100.net; s=20260707; t=1798271174; x=1798875974;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SCW1V+BOHZtd1e/Oys3uHJW0/tgttKkZmK77x+C9PAs=;
-        b=axwjEdArtNugWVfemITXo8DjTIfl9BNZ7oWdMHSH3JNhigVdU83dlevrxkjFK2lBoc
-         Wz3uhuke6Rg0ThQBnfrycXX51ZpJh5NGMd2x5azBUPuSB0Ytqk+xjbQT34lDED1FWYi2
-         6o5BMa0LATLyXOvC8irGGKcaFPc9XCSn9UAJLpJy0YRq4NCDhDtL0JOgD2IyAR8/+bUF
-         ml+4salnHGR/abw76MBz2xIsmYds5hTSdySCs8Abrr2OpLj7hTUJ+vpqMBOgfYo8yBV7
-         p+vPVTOCcwU870/Mjxt0oih108z4vDIUDEKqEDVg6Tyn44ug/Izqvb3PnhwSV085+4Fv
-         5O2g==
-X-Forwarded-Encrypted: i=1; AL+hErGmkzfQdaU93AT4LmoYtOBdIiwwNfx7WB1z67vmc2hgf57gUUuic1kzhQ63yTlfmwoEEvsyCs+56sfesAk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH6D0tZViWLTl9Xc2CziPGhpadc1KnJuGcECzKcbABOKkhnP8jb
-	LWXD3nqyLCk+TuM43DNAOHRPjvHyVtcm3fNFX657ARJrMJgEn0C+8Qbz9d5ilGFGh7o=
-X-Gm-Gg: AZFdTZfKkPqo1N0Oqo8HOwQl6UMdaBB+bDpPgNB5bswSl8RUYH3AdNquKvjgaHdjgKM
-	tsEXbv3EOceO4ovVMwrjN924JV4srm59JbokTq2V6Bn3j+Tw1QoRW1JUWGLH+07x9rhO2khlRlH
-	WMMqCOrVQIJdojkL/wkDwWwPcFArKbWUqzmwV35pxLIs2L7g8jVKG+Qq5C/Ua8x+TN8WMVx9oZw
-	xLmjejwMNKW8G3ZUvdbojsUBgiVIDpig5MlZ2LMyzrIu8eKSzP+QbYMfgsmBv39heJCOXSlajHm
-	fW5Zfg4w9g/OzjxLZKfbLIF7qBW2Tb0ybnFgFCYtvZBAsikAm8QCREzhPy+dAvq+8wumsN8VZtQ
-	hP+JHQ0tmS3BTDRJvz5GpXd0Q2MfQMjs7+rzaB9bcqYbgAR7JugNBLj17/O2H0zv2T64+RIdIVO
-	3GxgxBJKk2grGRtBki/eVEcGdXymzaCadcjTX2jC/m9OiT0npsCGoPPlqZQ3Npc5zXDZCIBfOLo
-	YxF5NXUIXw2VOObXjl2WjP73YYk6ADejXS5hRyuwKQN5PtTF5+yhnVmxLZIjntEhiUh3AlnqYQ7
-	TfuHbhg595LyYEvSj+pqxd6uQwR+YcR9hKV/2zg1o3p4ekIbkGE=
-X-Received: by 2002:a05:6512:39d6:b0:5c5:c6e3:c99b with SMTP id 2adb3069b0e04-5c5c6e3cbe4mr2049462e87.44.1798270741595;
-        Fri, 25 Dec 2026 23:39:01 -0800 (PST)
-Received: from ice-home-ai ([92.253.236.56])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5dd1325e0sm754701e87.53.2026.12.25.23.39.00
+        bh=AQjDYqXZ7PYEwyfY2chtr0lmCAhpXSUXfrPID5rYRdA=;
+        b=btB81JOzln8Vz6Z9UMyxb3YRR9UmqbX0YQKNdW8BTlrN4XgauGwhLlKrGh7EKO4i18
+         UZrV9udW48bOf8b2NDenRImZi5tLmcdEacgCtZUhO3viMzjdce7A1s1LjoqW51KlxEYU
+         s/ypxwyr7dmE2C67ARcYEX+ZDj3iU42jcxMiHqCd27y2lwzm1vieodXFxIxCcCApQzt+
+         PraM+Bm84TW2Joh9AdofTB5XGxTcSPXeKkKuffF/3nLP7g8YQH4ZMBO5P/rFkBDCnA4J
+         FMG8tGrrJRa2jY8+LxeCH6y9nLgfxLTq2qcrfsxCzmdZyZJ51zBnYzubk0zk6GUsq1Mq
+         zY0w==
+X-Forwarded-Encrypted: i=1; AL+hErHFV+8jOSfSG7WQMG5XqTGrVsGNtW1wqbcFIqBxlu/CApnLDEUiuP3TWx9Hon14ysyyHKmDlIXmrhjFmIw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGOKHluRjdWMX9MIaWg01eETNOfoswsjZxEtuKTyyd8v52nObmw
+	EALpQNOhfC4xKDb5WCPZLUV39onKeosJxAec5jtmdGRcKANPokt6SJWY
+X-Gm-Gg: AZFdTZdRwE5MNWw2BafFgg6ZmZ+HvkYdkCOoyyPp8Gcs0WiDq2c8TlkCYhYmSBIVcFO
+	nQYbf5sRc0AX9JN3hA1v/G5heiotlKVsILIcRVWAKBrjMYPujxxfbXxoAlecEtFoz6shL0pC8BR
+	Hi9zYMHKIbPq+jQ5idcvFeaUKWxWsoxdhCRobooMhGjZlM64ug0RKWqhmH9KhF/eeXuxQTQmEm6
+	iTC8OL1zjJn1aaNQrpp8ZExPo3lPNgb7s0M9+XWy5Y0cPOQjcZOt7nyCd/g+UOEATWyIpqSAKMD
+	hY++jrdQ5kEKnckNv3IuBgWigL+SoEu+hzZjmME5/DLmdzDPkkLZon5fd/HOntsWaiBpN2Kq7D0
+	971QCWKhRAuILjvamIZYe0ER86gQtwpTcWDYsMwChZTn5plkmmctJA2RU5fyqwyOIj3EcxlQ7Gn
+	KsQA54Zm7EumFg6lsyU8Fg/L6mAiV27uXgC5gHiN8wvmOTr8p2+MNChlBM7M25dSxa8zf6QFgxj
+	rqb/+BSozrfGRz7v+zdC6Mth64QN2j4fRsp8sR6LEHKmlIMLhV3eEkl/h8R34/CuFTAXEaQNMH5
+	kmBhMyQnf+x8mb3MPAgU/ZYKOmbdaaQK2m3tmR4w9kbmT2sgnqtvXxSStXbbs6GKGe1pF4q98I8
+	Dbv52f3SPZFLtLG33/dwMO9FMrmvdpL7x3Flw0+C3vuBMU8dltkxOPWLoRQxYrrJe8KvXMy9ohp
+	a30oJwk1/WbwsEmAVl3ndH8Qjm7yIm6Bs+DwdSkaIVK1zQs5twMY7bhywLixjiqN8xUMFRiFs4E
+	OHT/5XmwkvTzbmxi9xp35WomOy2WCoNW/WNoX7OTkOp
+X-Received: by 2002:a05:701a:cc86:10b0:191:444:425 with SMTP id a92af1059eb24-1c9b38321ffmr11297226c88.2.1798271174080;
+        Fri, 25 Dec 2026 23:46:14 -0800 (PST)
+Received: from desktop-murilo ([177.34.164.82])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c49572fea9sm54289801c88.4.2026.12.25.23.46.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 23:39:01 -0800 (PST)
-From: Serhii Ivanov <icegood1980@gmail.com>
-To: jikos@kernel.org,
-	bentiss@kernel.org
-Cc: safinaskar@gmail.com,
-	westeri@kernel.org,
-	andriy.shevchenko@linux.intel.com,
-	linusw@kernel.org,
-	brgl@kernel.org,
-	linux-input@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Serhii Ivanov <icegood1980@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] HID: i2c-hid: Skip SET_POWER SLEEP for Cirque touchpad 0488:1036
-Date: Sat, 26 Dec 2026 09:38:59 +0200
-Message-ID: <20261226073900.106607-1-icegood1980@gmail.com>
-X-Mailer: git-send-email 2.55.0
+        Fri, 25 Dec 2026 23:46:13 -0800 (PST)
+From: Murilo Scolari <murilo.v.scolari@gmail.com>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3] Input: xpad - add GameSir Tegenaria Lite support
+Date: Sat, 26 Dec 2026 04:46:02 -0300
+Message-ID: <20261226074602.10511-1-murilo.v.scolari@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,83 +99,173 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The Cirque touchpad 0488:1036 of the Dell Precision 7770 raises an
-interrupt when it receives SET_POWER SLEEP on system suspend, without
-being touched. As the touchpad is a wakeup source, this can abort the
-suspend:
+Add the GameSir Tegenaria Lite wired controller (0x3537:0x1093) to
+xpad_device[] and introduce FLAG_ALWAYS_POLL for devices whose firmware
+requires continuous polling of the interrupt IN endpoint.
 
-  PM: Triggering wakeup from IRQ 14
-  ...
-  PM: resume from suspend-to-idle
+Unlike standard Xbox 360 controllers, the GameSir Tegenaria Lite firmware
+resets its USB stack and enters a disconnect/reconnect loop every ~2-3
+seconds whenever the host stops polling the interrupt IN endpoint
+(EP 2 IN). Testing with usbmon confirmed that:
+- Sending the Xbox 360 vendor init control message (bRequest 0x01,
+  wValue 0x0100) and LED output packet alone does not prevent the reset.
+- Keeping xpad->irq_in submitted continuously prevents resets even without
+  any userspace process holding the input device open.
+- Killing xpad->irq_in (as happens in xpad_close()) triggers a USB
+  disconnect ~2 seconds later.
 
-As an early wakeup also cancels systemd's suspend-then-hibernate, the
-laptop then stays on until the battery is low.
+Store xpad_device[].flags directly in struct usb_xpad (converting
+delay_init to use FLAG_DELAY_INIT). When FLAG_ALWAYS_POLL is set, omit
+input_dev->open/close callbacks, start polling in xpad_init_input() and
+xpad_resume(), and stop polling in xpad_deinit_input() and
+xpad_suspend().
 
-Commit 26dd6a5667f5 ("HID: i2c-hid: Skip SET_POWER SLEEP for Cirque
-touchpad on system suspend") fixed the same problem for 0488:1063. Use
-the same quirk for 0488:1036. With it, the interrupt count of the
-touchpad no longer increases during suspend.
-
-The cause was tracked down, and this patch and its changelog were
-written, with the help of an AI coding assistant (Claude Opus 5.6).
-
-Cc: stable@vger.kernel.org
-Signed-off-by: Serhii Ivanov <icegood1980@gmail.com>
+Signed-off-by: Murilo Scolari <murilo.v.scolari@gmail.com>
 ---
+Changes in v3:
+- Store u8 flags directly in struct usb_xpad and convert delay_init to
+  check FLAG_DELAY_INIT instead of adding per-flag booleans.
+- Move xpad_start_input() into xpad_init_input() before
+  input_register_device() and xpad_stop_input() into xpad_deinit_input()
+  before input_unregister_device(), leaving xpad_probe() and
+  xpad_disconnect() untouched.
+- Fold FLAG_ALWAYS_POLL checks into the existing wired branches of
+  xpad_suspend() and xpad_resume().
 
-Notes:
-    Tested on a Dell Precision 7770 (BIOS 1.43.0) with the patched i2c-hid
-    module on 7.3.0-23-generic (Ubuntu), touchpad wakeup enabled: suspends
-    last until the RTC alarm, with no touchpad interrupt, and touching the
-    touchpad wakes the system up. Without the patch, one of two suspends was
-    aborted after 4 seconds.
-    
-    Proposal: this may also make the gpiolib quirk for the Precision 7780
-    unnecessary, commit 2d967310c49e ("gpiolib: acpi: Add quirk for Dell
-    Precision 7780"), https://lkml.iu.edu/2512.0/04377.html
-    That quirk ignores the wakeups of a touchpad with the same ACPI ID and
-    GPIO pin (VEN_0488:00@355), so touching it cannot wake the system at all.
-    If the cause is the same, it could be removed, and the 7780 would get
-    wakeup by touchpad back.
-    
-    I have no 7780, so I cannot test this and do not include the removal.
-    Askar, could you check the product ID of your touchpad (0488:xxxx in
-    dmesg), and whether the wakeups are gone with this patch and with
-    gpiolib_acpi.ignore_wake=none@0 on the kernel command line? If the ID is
-    not 1036, it needs its own entry in i2c_hid_quirks[]. You also reported
-    wakeups after about 30 minutes, which may have another cause.
+Changes in v2:
+- Dropped FLAG_RESET_RESUME / udev->quirks mutation from xpad_probe() per
+  Sashiko AI review; USB_QUIRK_RESET_RESUME for 0x3537:0x1093 is submitted
+  separately to drivers/usb/core/quirks.c.
 
- drivers/hid/hid-ids.h              | 1 +
- drivers/hid/i2c-hid/i2c-hid-core.c | 2 ++
- 2 files changed, 3 insertions(+)
+ drivers/input/joystick/xpad.c | 39 +++++++++++++++++++++++++++--------
+ 1 file changed, 30 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-index 9ff3b4fa5..b3715c94f 100644
---- a/drivers/hid/hid-ids.h
-+++ b/drivers/hid/hid-ids.h
-@@ -359,6 +359,7 @@
- #define USB_VENDOR_ID_CIDC		0x1677
+diff --git a/drivers/input/joystick/xpad.c b/drivers/input/joystick/xpad.c
+index 969f6b5..5668d28 100644
+--- a/drivers/input/joystick/xpad.c
++++ b/drivers/input/joystick/xpad.c
+@@ -72,6 +72,7 @@
+ #define PKT_XBE2_FW_5_11    4
  
- #define I2C_VENDOR_ID_CIRQUE           0x0488
-+#define I2C_PRODUCT_ID_CIRQUE_1036     0x1036
- #define I2C_PRODUCT_ID_CIRQUE_1063     0x1063
- #define I2C_PRODUCT_ID_CIRQUE_D0C1     0xD0C1
+ #define FLAG_DELAY_INIT BIT(0)
++#define FLAG_ALWAYS_POLL BIT(1)
  
-diff --git a/drivers/hid/i2c-hid/i2c-hid-core.c b/drivers/hid/i2c-hid/i2c-hid-core.c
-index bf54c6102..dbed38e5d 100644
---- a/drivers/hid/i2c-hid/i2c-hid-core.c
-+++ b/drivers/hid/i2c-hid/i2c-hid-core.c
-@@ -138,6 +138,8 @@ static const struct i2c_hid_quirks {
- 		 I2C_HID_QUIRK_RESET_ON_RESUME },
- 	{ USB_VENDOR_ID_ITE, I2C_DEVICE_ID_ITE_LENOVO_LEGION_Y720,
- 		I2C_HID_QUIRK_BAD_INPUT_SIZE },
-+	{ I2C_VENDOR_ID_CIRQUE, I2C_PRODUCT_ID_CIRQUE_1036,
-+		I2C_HID_QUIRK_NO_SLEEP_ON_SUSPEND },
- 	{ I2C_VENDOR_ID_CIRQUE, I2C_PRODUCT_ID_CIRQUE_1063,
- 		I2C_HID_QUIRK_NO_SLEEP_ON_SUSPEND },
- 	{ I2C_VENDOR_ID_CIRQUE, I2C_PRODUCT_ID_CIRQUE_D0C1,
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+ static bool dpad_to_buttons;
+ module_param(dpad_to_buttons, bool, S_IRUGO);
+@@ -414,6 +415,7 @@ static const struct xpad_device {
+ 	{ 0x3537, 0x100f, "GameSir Nova 2 Lite", 0, XTYPE_XBOX360 },
+ 	{ 0x3537, 0x1010, "GameSir G7 SE", 0, XTYPE_XBOXONE },
+ 	{ 0x3537, 0x1040, "GameSir Nova Lite", 0, XTYPE_XBOX360 },
++	{ 0x3537, 0x1093, "GameSir Tegenaria Lite", 0, XTYPE_XBOX360, FLAG_ALWAYS_POLL },
+ 	{ 0x3537, 0x109c, "GameSir G7 Pro", MAP_SHARE_BUTTON, XTYPE_XBOXONE },
+ 	{ 0x3651, 0x1000, "CRKD SG", 0, XTYPE_XBOX360 },
+ 	{ 0x366c, 0x0005, "ByoWave Proteus Controller", MAP_SHARE_BUTTON, XTYPE_XBOXONE, FLAG_DELAY_INIT },
+@@ -797,7 +799,7 @@ struct usb_xpad {
+ 	const char *name;		/* name of the device */
+ 	struct work_struct work;	/* init/remove device from callback */
+ 	time64_t mode_btn_down_ts;
+-	bool delay_init;		/* init packets should be delayed */
++	u8 flags;			/* device quirk flags */
+ 	bool delayed_init_done;
+ };
+ 
+@@ -1091,7 +1093,7 @@ static void xpadone_process_packet(struct usb_xpad *xpad, u16 cmd, unsigned char
+ 	} else if (data[0] == GIP_CMD_ANNOUNCE) {
+ 		int error;
+ 
+-		if (xpad->delay_init && !xpad->delayed_init_done) {
++		if ((xpad->flags & FLAG_DELAY_INIT) && !xpad->delayed_init_done) {
+ 			xpad->delayed_init_done = true;
+ 			error = xpad_start_input(xpad);
+ 			if (error)
+@@ -1282,7 +1284,7 @@ static bool xpad_prepare_next_init_packet(struct usb_xpad *xpad)
+ 	 * controller connects. In these cases, we need to wait until we get
+ 	 * an announce packet from them to send the init packet sequence.
+ 	 */
+-	if (xpad->delay_init && !xpad->delayed_init_done)
++	if ((xpad->flags & FLAG_DELAY_INIT) && !xpad->delayed_init_done)
+ 		return false;
+ 
+ 	/* Perform initialization sequence for Xbox One pads that require it */
+@@ -1945,6 +1947,9 @@ static void xpad_deinit_input(struct usb_xpad *xpad)
+ 	if (xpad->input_created) {
+ 		xpad->input_created = false;
+ 		xpad_led_disconnect(xpad);
++		if (xpad->xtype != XTYPE_XBOX360W &&
++		    (xpad->flags & FLAG_ALWAYS_POLL))
++			xpad_stop_input(xpad);
+ 		input_unregister_device(xpad->dev);
+ 	}
+ }
+@@ -1972,7 +1977,8 @@ static int xpad_init_input(struct usb_xpad *xpad)
+ 
+ 	input_set_drvdata(input_dev, xpad);
+ 
+-	if (xpad->xtype != XTYPE_XBOX360W) {
++	if (xpad->xtype != XTYPE_XBOX360W &&
++	    !(xpad->flags & FLAG_ALWAYS_POLL)) {
+ 		input_dev->open = xpad_open;
+ 		input_dev->close = xpad_close;
+ 	}
+@@ -2044,13 +2050,28 @@ static int xpad_init_input(struct usb_xpad *xpad)
+ 	if (error)
+ 		goto err_destroy_ff;
+ 
++	if (xpad->xtype != XTYPE_XBOX360W &&
++	    (xpad->flags & FLAG_ALWAYS_POLL)) {
++		/*
++		 * Some controllers reset their USB stack if the host
++		 * stops polling the interrupt IN endpoint.
++		 */
++		error = xpad_start_input(xpad);
++		if (error)
++			goto err_disconnect_led;
++	}
++
+ 	error = input_register_device(xpad->dev);
+ 	if (error)
+-		goto err_disconnect_led;
++		goto err_stop_input;
+ 
+ 	xpad->input_created = true;
+ 	return 0;
+ 
++err_stop_input:
++	if (xpad->xtype != XTYPE_XBOX360W &&
++	    (xpad->flags & FLAG_ALWAYS_POLL))
++		xpad_stop_input(xpad);
+ err_disconnect_led:
+ 	xpad_led_disconnect(xpad);
+ err_destroy_ff:
+@@ -2101,8 +2122,7 @@ static int xpad_probe(struct usb_interface *intf, const struct usb_device_id *id
+ 	xpad->mapping = xpad_device[i].mapping;
+ 	xpad->xtype = xpad_device[i].xtype;
+ 	xpad->name = xpad_device[i].name;
+-	if (xpad_device[i].flags & FLAG_DELAY_INIT)
+-		xpad->delay_init = true;
++	xpad->flags = xpad_device[i].flags;
+ 
+ 	xpad->packet_type = PKT_XB;
+ 	INIT_WORK(&xpad->work, xpad_presence_work);
+@@ -2289,7 +2309,8 @@ static int xpad_suspend(struct usb_interface *intf, pm_message_t message)
+ 	} else {
+ 		guard(mutex)(&input->mutex);
+ 
+-		if (input_device_enabled(input))
++		if ((xpad->flags & FLAG_ALWAYS_POLL) ||
++		    input_device_enabled(input))
+ 			xpad_stop_input(xpad);
+ 	}
+ 
+@@ -2309,7 +2330,7 @@ static int xpad_resume(struct usb_interface *intf)
+ 
+ 	guard(mutex)(&input->mutex);
+ 
+-	if (input_device_enabled(input))
++	if ((xpad->flags & FLAG_ALWAYS_POLL) || input_device_enabled(input))
+ 		return xpad_start_input(xpad);
+ 
+ 	if (xpad->xtype == XTYPE_XBOXONE) {
 -- 
-2.55.0
+2.98.0
 
