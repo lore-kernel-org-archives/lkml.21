@@ -1,101 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798252155;
-	b=e5Iu/EtkZqThDKzF3y/EpBkL+YKtdW5qSXsHUkCz8Ghw01QwrtC+aN4mxe/KjKsyMTtG
-	 iR9bG8D2SjRfkbx9HWXhZEz0Mvo1zrYxEpEUUKvTLLETWopRCv04xyo9dnCt7zkX0o6cG
-	 qC1PVJa6R18s+IwZXhK8YryC3l2SeFOSLPAslArGTrPHevDDZ5zEjBAQcfoNE3kj76Mo1
-	 Bz3tvXyYOCk2sWLkn206a+4HzC24A3jDSpoSCJn1/6KFaLPCQJdUvqrlncXbiyJ1VKtAH
-	 4slrTSvdnI53LrfzaIorN5mtsh9CG/X0l/Bv97/S8iI7EoWsoydASuvcjbQXWNA/WJg==
+	t=1798252341;
+	b=YJQ8lkX/OO1zUS3bmf5MFJ0iWtQoV2SycGyBJHJWC/rvDDUop15uft5tJ0zvd7uwsRqM
+	 CuhVubxrW1ALpgMJiZCcHmE0Arj5d9QnA+5lqKFnBgd2Xz0bdCicetecNn0ftPzdoVo3f
+	 7W6p7kGLcZULMOTVsMIhEao3Eo5MpDvLhfA8mNkEvzWhl/jtVCz2GpQl1g9HHJm2mZbvB
+	 0OBl+kEnL06ztgWKxpz6VDDiXMB42/JT4juuJOqGvEIJK/+ZF7DY/4ckddqMfq3OOX6Sf
+	 E/2BctVQi+wyPPU6IDLt82r0VsOOMojxRkv351NVLpztgc35dUAgIY2P9etvoFZOc+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798252155;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798252341;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=qCaUOkG7EARkg206x3tNcDebPh1SxC4f2aIduAgX6kI=;
-	b=K27wQf5Y5XMyYY3/5GgbpFk9l8s77KSaomm4tlPFDVoFvr8ryNI4AyDhNm1YB0Wxm6fB
-	 RfvPT8Pt3E/JyOBw86G7tD6185XHAz3l0JNduYXyz2/GeVrNl8qUPZiC4i+dti9oAr3cJ
-	 ovoDGLztOSmhAV3ix1j9mwlFuLtJd8Qecpc0iGfLn8ftChWP0mHbO2fPiCGrsCjRIYHYh
-	 q+OZrrxRw2XQWMSHQ3vqAKpBb7TlMQIHMeH163y76KOefeOn+dK95k3Cm99nXPvMuUmCs
-	 9qvPf45VWzFVi7jcsofa8hJEah7EMKpFNHSma1T+sqxnyAG2uoLcKbXTEH1TQTAHnPg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=k6Qfc5yGWYzxLd1PQdoNeviWJkULudyI/COU9tiWx0M=;
+	b=Xbau/z3aAOYIAqQhK9vKiFecY15uBCYyH+j5NKxOH/1bRPiahN4YtoQqa8gB/p0OhLcj
+	 ldALHZ1Hk8/TEPzVnpg5tUhzqAcoDOcAvHg+fMhgU+xR9lfWXOPOYm5VkZrGNEdxoi6gQ
+	 idDoGBWHceXA3v+q54hB4xLr6EGt/wvkAw8Yef1BnHR/gXGRV1jHkl1baYlb5nufMmc6m
+	 E0tMT39pN7YXf4vcv0kAwke/IzX5Zlz+dRnen7KGXVyz5NFVPDMWuUbk9Gw6TTNIARCr7
+	 KW8hXZGf868CU+mIDF8xFJwzukwQtCRzrjw5ycGKX1lm2+lLyW56kOFXFCT03T0/xMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZmucwJMH;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k6sFNx8H;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 93BC8606A31F
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 02:29:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93BC8606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F01C0606A321
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 02:32:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F01C0606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZmucwJMH
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38aa42d64daso6264004eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 18:29:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k6sFNx8H
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-33fb4680717so5561350eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 18:32:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798252154; x=1798856954; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qCaUOkG7EARkg206x3tNcDebPh1SxC4f2aIduAgX6kI=;
-        b=ZmucwJMHxo8z46U6ABN0SWIO51kKddQlm6z45zka3RkWN1dnlVWv5vCNG1o79ABYOD
-         cjxX1petiMvcOlPEz+lyPM1652GS7ebAeYcbzBF+A5WzBZCfmDYOWVlT2ZE15EUQVk2T
-         BucxB3GGEHBmFbWO2ok3mtBoRJlNJ4o4NZGq72orEIUnnpKjyFDigTLB+aTqWB1e+Est
-         1b4Y0ivv6ZWg381HWyR11p8f2d7PvOy8KXarj5+c9OHCGC0q934+t2wpTpyGfOqZBx/1
-         6MibgmbOMeCM27m2g2dmMvf5J2KV61BY8JP4RhSimFDqlVGNvgPWniP6dxzWJ84C+dEs
-         R0og==
+        d=gmail.com; s=20260707; t=1798252339; x=1798857139; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=k6Qfc5yGWYzxLd1PQdoNeviWJkULudyI/COU9tiWx0M=;
+        b=k6sFNx8HMBU2AqT+Q2uOCodaj25YzaFbnQQ5sv45bjRS/OY29kT4U92SAyXeE73PVB
+         y9xhEWdk9V3WpG+W3GMqFS2B+0xRuKKslIBCz3Y0WQn4vJZpvpFojLtp4fDaP9S/zBxw
+         9FZB5E+iPLjtiC8GRAiSQ8IqE4hqqy3M2sMy+BYu9NITYkbnVGhR0w7gcSo5w2LrGanV
+         m3cqTx4Zzuzjj2RZiJf1A3WGYWXuRBEzPTBga41toRJtpJclYs3Yx56t2PiaTzuxDuuI
+         rWwNOMqTKTOh/tQVsqJkJVxOfaag89VVyIUsOkskJMt9tXbWgx1TOQ/Egg7sPE45y3Rc
+         OAiA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798252154; x=1798856954;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=qCaUOkG7EARkg206x3tNcDebPh1SxC4f2aIduAgX6kI=;
-        b=G3cI6QGv0AMOhi7ua+ZA+DD6rE6jE38BK7MSBiyyiNgk1vDgcuBTUaaQ6wOWODA3N/
-         Dhd+ridvGnwkjlOJeaq0tRVF1qfW7kGJix998ldQ9roMY0TtmtZAgdiGhuI4ApLFa71A
-         GHYvN/nGCzVfMz3VPp+XJD0s5wlLKsPRwwRjwmXkiFKOdLm8VQBt6lAxHtcp0jTAtotf
-         IovbXl+rR/hqpx2yXdRc9HfD388maAPXCmEpdr2aWm0NXIAxhWpbCOWdM+nFwLWcCCTB
-         rFpvknGXDmwiTVWwBQA04Fuoe43zXFhlBkrTh43J6FmGBqKASu3vSXSTt4vAYGgdQQVk
-         JbPg==
-X-Forwarded-Encrypted: i=1; AL+hErHj766xKXKtVSYBVFaG4t9Tor3vmatkRFOLFtj5l8e5ZmtRvnFobX2LvoU9MnWOHsnm30bW7PRZoEDJKgE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFZt45lCVISRezoL+82fd/3H1hbY8MQfPhjRAl/fq7vNa0eB9pW
-	kmbqDnmJjB4PkgZR6YuCDELuCFUQ313GJ9KmLfS2qs9MTL42XX78Bagi
-X-Gm-Gg: AZFdTZc7ioP++Kol0J19wS7zj2RWB+d8Z0fawq9O8nNbfgvexsexC+kkBqCVgyLksVL
-	dgTp5R9A694TkLdGjPoBdQceFML87dJItSD8sZNwchujvIzPh89ApTgq195pVVrZuesSuzbVRj0
-	Av2QXCKc/ugaOozVwrEWkpeBgN5L7amkWH4TOmbnhwOgxnIijsY+A6CLi+NMaBeklYkG1veVeqJ
-	Edqpkb7MBxuaSfqfXQs21QRbU7ylfeDx9K/FpZp8mPIeAYZxeh3qDx11wK5qM7PF8AQO7mWp/tQ
-	gh+TNfJDKGmdLOAQd8Jcf4OL6ZPbsbsV71JSuhT+EGCxWts7JSDhm+Xrjx2CckoVdnVdLGiTzap
-	iLsqx9XK5rmnFy9HGiMNmu8xnAlfDTyTO6w0/cWRBqJh4werTi44FFfNORn+3TEdbBkBMm+a934
-	bfws2s69p8Ce4qdBC1ulGIWEqoUgqEMMf8OcZrbiBNcxFiVZYMyHpp3W1D8PgC1R53nsghdaf8y
-	zgRQpOYSWYbXEU26YjBzlkJe4oSwdLtaZRQXY7ZaJN5bXl2Ha0ug2zlAqs6IrtgyrExqh/BD0qb
-	KDXznjars+WtQhqAufUtsuUb68U23FBWj6XDjVCvnNdVZZFprDfurS97zvSQ0tOFelZjMej2CJu
-	KK4VMB6CDygvSGQ==
-X-Received: by 2002:a05:7300:434b:b0:387:717a:9086 with SMTP id 5a478bee46e88-38b277ec23emr18538453eec.21.1798252153619;
-        Fri, 25 Dec 2026 18:29:13 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:1c59:69ec:849c:eba])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3eff0d06sm768432eec.17.2026.12.25.18.29.13
+        d=1e100.net; s=20260707; t=1798252339; x=1798857139;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=k6Qfc5yGWYzxLd1PQdoNeviWJkULudyI/COU9tiWx0M=;
+        b=O/aq9SEYSSAB8Mp/dqaZ0Hhz90o8OmOA4CdpMI8z22jhD8FkKl2n9H5F4vb9cW/YDb
+         g0bYsCH4SIYlLGdgWb86yE7RUPXyM3tLDsx5VshgnGKsAkpMp60klXs9ZaWSiwhP1F7F
+         8tX2F/PhWvORgmOfqQY0V2NbFbxEyVRcLR6SNnlrSIItGMxqb5MamCkMPPIb7QaGWdhN
+         L8xhD1MQ28s4CnYKuyac91dgGsEShZmLkTZD7q/JhD/eG/u24DqRGS0gj8hHkmeZlo6I
+         UQEYhR8jfJcLu7OD31wpyfdFTRPsX1deFo60op3eza1XZT7ue2Na24yEh1nRpueFYl8U
+         uITg==
+X-Forwarded-Encrypted: i=1; AL+hErHLYx54okZ8Bmwcxpmdo90qmMX6ItjCt9xkQ3TboU2EwxxhFZfSu3rP19jKdKwIPknxFS+63coh3Fak8/A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH8MFS4t/AaTWvK6K0jvuaibj/ixmPUVDvn8PiWo6Yd7DiOJTqU
+	wCAhw9Qf5+9PZpw/nCYuRyT8xaKbCz2VDMGtCc9zWq7aX8I3ySpYYUTW
+X-Gm-Gg: AZFdTZdQWTBO2tdwRe4pLXa39EHraHNaJ4TY4uI9Wxi2Zdsv8ZgvkAG4WHmvoFqDcML
+	jCH/IM2w602GQrSnovjrmKpiBCvrc+dcvbjPQQkbCbrhAAYYXS3Hil+ooox5fZncuZJ6YvsHf9o
+	6SKWft4+ZvI0wB02hiLOF+G5+SIDlfFDzSh/HpKMBM79v/7THKwQ3fwXFzcEuQdMq+47Y80pz8I
+	JvxK0BSEakmJjNeeepsjhH4i/ze41/saAZeBeE/f+9Hde/VGOSraSvQtv8dWMz43jEGgSNBXiyl
+	o2IN7NBPyXpXtmNeL13rtYY8x4Ux1rJvlZrXGAY8pAj2CC9rG0jwb1JuGD5zaWoPHC5YMwZ9PnI
+	aCULPm2RfyAErRd9f1VSLI/e3ORH+Qwq9m+iS3rins7QoagXTRGwGUiiKlQJIbq9GE1OE0yPoQB
+	KYe2feUpWyAbrwIyLAggwQ8qqPFxgVjSXZtVydFFkauXyujcNqaBpXGm6kgToXHGnyJiVi99eii
+	FuXzhudyJp/A/ZtoYiHfP6trzANIYiLJqxnMpWoXL8qzBG4LDRGE90g37FzULXMmIpS9E5eBSHa
+	ppKTj41QYgNGD432LEzcqpQZvlQnK3biS0WKtd68SRTBSwVsGe3krESdxMAkwmO0QX1eXYLXdxH
+	UdNHBBY1f2eKKpb6P5DshWJtaldXWxTsVyL35uYHJrdqItcPN+yZcIGYRspTYHdcYgM3zRSmh7D
+	ZZ/5j8pxrCqiEgymbgUrwVQTiyZtx+3J0os8jON8hOeQIk11zLFXwentQ1tR+BdQ==
+X-Received: by 2002:a05:7300:fd13:b0:38a:42e6:f9f with SMTP id 5a478bee46e88-38b27aa251fmr16204317eec.25.1798252338821;
+        Fri, 25 Dec 2026 18:32:18 -0800 (PST)
+Received: from ubuntu ([149.50.212.226])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c078a3dsm3184709eec.26.2026.12.25.18.32.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 18:29:13 -0800 (PST)
-Date: Fri, 25 Dec 2026 18:29:12 -0800
-Message-ID: <77ad1660f19497c79ed85a71baf08e6f@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Daniel Golle <daniel@makrotopia.org>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Uwe Kleine-König <u.kleine-koenig@baylibre.com>,
-	Oleh Kuzhylnyi <kuzhylol@gmail.com>,
-	linux-input@vger.kernel.org,
-	devicetree@vger.kernel.org,
+        Fri, 25 Dec 2026 18:32:18 -0800 (PST)
+From: Omer Oz <farukozderim@gmail.com>
+To: Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	linux-fsdevel@vger.kernel.org
+Cc: OmerOz007 <44067394+OmerOz007@users.noreply.github.com>,
+	Jeff Layton <jlayton@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Alejandro Colomar <alx@kernel.org>,
+	linux-mm@kvack.org,
+	linux-api@vger.kernel.org,
+	linux-man@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 4/5] Input: hynitron-cst816x: time out gesture key release
-In-Reply-To: <d73d26d8c9d75fa230e3dd64058acb65f45da64d.1791233147.git.daniel@makrotopia.org>
-References: <cover.1791233147.git.daniel@makrotopia.org> <d73d26d8c9d75fa230e3dd64058acb65f45da64d.1791233147.git.daniel@makrotopia.org>
+Subject: [RFC PATCH] fs: add RWF_WRITEBACK for early writeback without eviction
+Date: Fri, 25 Dec 2026 18:29:49 -0800
+Message-ID: <20261226023008.542985-1-farukozderim@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,52 +115,265 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-On Mon, Oct 05, 2026 at 10:12:14PM +0100, Daniel Golle wrote:
-> The controller reports a gesture code once and can then stay quiet
-> until the next touch, which leaves the gesture key pressed for as long
-> as the panel is left alone. Release the gesture keys 40 ms after the
-> last report that carried a gesture code, so that the release comes
-> from whichever happens first, the timeout or a report without a
-> gesture code. The 40 ms matches TSC200X_PENUP_TIME_MS, chosen there
-> for the same want of a lift event from the controller, and has to stay
-> above the interval between consecutive reports of a held gesture.
->
-> Signed-off-by: Daniel Golle <daniel@makrotopia.org>
+From: OmerOz007 <44067394+OmerOz007@users.noreply.github.com>
 
-Does the controller actually emit repeated gesture reports while a long
-press is held, or are all gestures one-shot events reported once?
+RWF_DONTCACHE couples early writeback with dropbehind. When readers
+follow closely behind a writer, dropping newly cached folios can force
+them to reread data from disk. The alternative, sync_file_range(),
+requires a separate syscall and submits I/O in the writer's context.
 
-If gestures are one-shot (which is what the cover letter and the trace
-on v2 suggest), we do not need a timer or spinlock at all: you can
-simply report the key press, call input_sync(), and immediately report
-the key release and sync, similar to
-drivers/input/touchscreen/iqs7211.c:iqs7211_report().
+Add RWF_WRITEBACK to reuse the RWF_DONTCACHE flusher wakeup at buffered
+write completion without marking folios for eviction. The hint neither
+targets a specific range nor changes durability guarantees.
 
-...
-> +static void cst816x_release_timeout(struct timer_list *t)
-> +{
-> +	struct cst816x_priv *priv = timer_container_of(priv, t, release_timer);
-> +	unsigned long flags;
-> +
-> +	spin_lock_irqsave(&priv->lock, flags);
-> +
-> +	/* a re-arm while this waited for the lock supersedes the timeout */
-> +	if (!timer_pending(&priv->release_timer) && cst816x_release_keys(priv))
-> +		input_sync(priv->input);
-> +
-> +	spin_unlock_irqrestore(&priv->lock, flags);
-> +}
+These writes do not contribute to WB_DONTCACHE_DIRTY, so estimate their
+share of the per-wb writeback budget from the number of bytes written.
+Cap the combined budget at WB_RECLAIMABLE when adding this estimate.
 
-If we do end up keeping the timer, please use
-guard(spinlock_irqsave)(&priv->lock) here and in cst816x_irq_cb(). Also,
-input_sync() already drops empty frames, so cst816x_release_keys() does
-not need to return a bool.
+Link: https://lwn.net/ml/all/20260511-dontcache-v7-3-2848ddce8090@kernel.org/
+---
+Repeated overwrites can inflate the estimate and trigger writeback of
+unrelated inodes on the same wb. Should the hint be scoped to the inode
+instead?
 
-Thanks.
+Testing: arm64 build only. Runtime tests on ext4 under QEMU covered an
+earlier prototype without the cap.
 
--- 
-Dmitry
+An AI coding assistant drafted the patch, changelog and tests, and ran
+the prototype tests.
+
+ fs/fs-writeback.c                | 46 +++++++++++++++++++++-----------
+ include/linux/backing-dev-defs.h |  5 ++--
+ include/linux/fs.h               | 18 ++++++++++---
+ include/trace/events/writeback.h |  2 +-
+ include/uapi/linux/fs.h          |  5 +++-
+ 5 files changed, 53 insertions(+), 23 deletions(-)
+
+diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
+index e94a4f8..25a6289 100644
+--- a/fs/fs-writeback.c
++++ b/fs/fs-writeback.c
+@@ -2545,20 +2545,30 @@ static long wb_check_start_all(struct bdi_writeback *wb)
+ 	return nr_pages;
+ }
+ 
+-static long wb_check_start_dontcache(struct bdi_writeback *wb)
++static long wb_check_early_writeback(struct bdi_writeback *wb)
+ {
+ 	long nr_pages;
++	u64 bytes;
+ 
+-	if (!test_and_clear_bit(WB_start_dontcache, &wb->state))
++	if (!test_and_clear_bit(WB_start_early_writeback, &wb->state))
+ 		return 0;
+ 
+ 	nr_pages = wb_stat_sum(wb, WB_DONTCACHE_DIRTY);
++	/*
++	 * WB_DONTCACHE_DIRTY counts pages in dirty folios marked for
++	 * eviction. RWF_WRITEBACK doesn't set that mark, so estimate
++	 * how many pages to write back from the bytes written instead.
++	 */
++	bytes = atomic64_xchg(&wb->writeback_hint_bytes, 0);
++	if (bytes)
++		nr_pages = min_t(u64, nr_pages + DIV_ROUND_UP_ULL(bytes, PAGE_SIZE),
++				 wb_stat_sum(wb, WB_RECLAIMABLE));
+ 	if (nr_pages) {
+ 		struct wb_writeback_work work = {
+ 			.nr_pages	= nr_pages,
+ 			.sync_mode	= WB_SYNC_NONE,
+ 			.range_cyclic	= 1,
+-			.reason		= WB_REASON_DONTCACHE,
++			.reason		= WB_REASON_EARLY_WRITEBACK,
+ 		};
+ 
+ 		nr_pages = wb_writeback(wb, &work);
+@@ -2587,10 +2597,8 @@ static long wb_do_writeback(struct bdi_writeback *wb)
+ 	 */
+ 	wrote += wb_check_start_all(wb);
+ 
+-	/*
+-	 * Check for dontcache writeback request
+-	 */
+-	wrote += wb_check_start_dontcache(wb);
++	/* RWF_DONTCACHE and RWF_WRITEBACK share the same flusher. */
++	wrote += wb_check_early_writeback(wb);
+ 
+ 	/*
+ 	 * Check for periodic writeback, kupdated() style
+@@ -2667,8 +2675,9 @@ static void wakeup_flusher_threads_bdi(struct backing_dev_info *bdi,
+ }
+ 
+ /**
+- * filemap_dontcache_kick_writeback - kick flusher for IOCB_DONTCACHE writes
++ * filemap_kick_early_writeback - request early buffered writeback
+  * @mapping:	address_space that was just written to
++ * @cached_bytes: bytes written with RWF_WRITEBACK, zero for RWF_DONTCACHE
+  *
+  * Kick the writeback flusher thread to expedite writeback of dontcache dirty
+  * pages. Queue writeback for the inode's wb for as many pages as there are
+@@ -2679,8 +2688,12 @@ static void wakeup_flusher_threads_bdi(struct backing_dev_info *bdi,
+  * writeback and reclaim of dontcache pages, it keeps the amount of dirty pages
+  * in check. Over longer term dontcache pages get written and reclaimed by
+  * background writeback even with this rough heuristic.
++ *
++ * RWF_WRITEBACK adds to the same writeback budget based on @cached_bytes
++ * without marking the written pages for eviction.
+  */
+-void filemap_dontcache_kick_writeback(struct address_space *mapping)
++void filemap_kick_early_writeback(struct address_space *mapping,
++				  size_t cached_bytes)
+ {
+ 	struct inode *inode = mapping->host;
+ 	struct bdi_writeback *wb;
+@@ -2689,11 +2702,14 @@ void filemap_dontcache_kick_writeback(struct address_space *mapping)
+ 
+ 	/* An inode which was never dirtied has no wb and nothing to flush. */
+ 	wb = unlocked_inode_to_wb_begin(inode, &cookie);
+-	if (wb && wb_has_dirty_io(wb) &&
+-	    !test_bit(WB_start_dontcache, &wb->state) &&
+-	    !test_and_set_bit(WB_start_dontcache, &wb->state)) {
+-		wb_get(wb);
+-		need_wakeup = true;
++	if (wb && wb_has_dirty_io(wb)) {
++		if (cached_bytes)
++			atomic64_add(cached_bytes, &wb->writeback_hint_bytes);
++
++		if (!test_and_set_bit(WB_start_early_writeback, &wb->state)) {
++			wb_get(wb);
++			need_wakeup = true;
++		}
+ 	}
+ 	unlocked_inode_to_wb_end(inode, &cookie);
+ 
+@@ -2702,7 +2718,7 @@ void filemap_dontcache_kick_writeback(struct address_space *mapping)
+ 		wb_put(wb);
+ 	}
+ }
+-EXPORT_SYMBOL_GPL(filemap_dontcache_kick_writeback);
++EXPORT_SYMBOL_GPL(filemap_kick_early_writeback);
+ 
+ /*
+  * Wakeup the flusher threads to start writeback of all currently dirty pages
+diff --git a/include/linux/backing-dev-defs.h b/include/linux/backing-dev-defs.h
+index 7713fd6..1f308b3 100644
+--- a/include/linux/backing-dev-defs.h
++++ b/include/linux/backing-dev-defs.h
+@@ -26,7 +26,7 @@ enum wb_state {
+ 	WB_writeback_running,	/* Writeback is in progress */
+ 	WB_has_dirty_io,	/* Dirty inodes on ->b_{dirty|io|more_io} */
+ 	WB_start_all,		/* nr_pages == 0 (all) work pending */
+-	WB_start_dontcache,	/* dontcache writeback pending */
++	WB_start_early_writeback, /* early writeback pending */
+ };
+ 
+ enum wb_stat_item {
+@@ -57,7 +57,7 @@ enum wb_reason {
+ 	 */
+ 	WB_REASON_FORKER_THREAD,
+ 	WB_REASON_FOREIGN_FLUSH,
+-	WB_REASON_DONTCACHE,
++	WB_REASON_EARLY_WRITEBACK,
+ 
+ 	WB_REASON_MAX,
+ };
+@@ -121,6 +121,7 @@ struct bdi_writeback {
+ 	spinlock_t list_lock;		/* protects the b_* lists */
+ 
+ 	atomic_t writeback_inodes;	/* number of inodes under writeback */
++	atomic64_t writeback_hint_bytes;	/* RWF_WRITEBACK bytes since last kick */
+ 	struct percpu_counter stat[NR_WB_STAT_ITEMS];
+ 
+ 	unsigned long bw_time_stamp;	/* last time write bw is updated */
+diff --git a/include/linux/fs.h b/include/linux/fs.h
+index 5fe20b3..bab1fec 100644
+--- a/include/linux/fs.h
++++ b/include/linux/fs.h
+@@ -347,6 +347,7 @@ struct readahead_control;
+ #define IOCB_ATOMIC		(__force int) RWF_ATOMIC
+ #define IOCB_DONTCACHE		(__force int) RWF_DONTCACHE
+ #define IOCB_NOSIGNAL		(__force int) RWF_NOSIGNAL
++#define IOCB_WRITEBACK		((__force int)RWF_WRITEBACK)
+ 
+ /* non-RWF related bits - start at 16 */
+ #define IOCB_EVENTFD		(1 << 16)
+@@ -370,6 +371,7 @@ struct readahead_control;
+ 	{ IOCB_APPEND,		"APPEND" }, \
+ 	{ IOCB_ATOMIC,		"ATOMIC" }, \
+ 	{ IOCB_DONTCACHE,	"DONTCACHE" }, \
++	{ IOCB_WRITEBACK,	"WRITEBACK" }, \
+ 	{ IOCB_EVENTFD,		"EVENTFD"}, \
+ 	{ IOCB_DIRECT,		"DIRECT" }, \
+ 	{ IOCB_WRITE,		"WRITE" }, \
+@@ -2702,7 +2704,8 @@ extern int __must_check file_write_and_wait_range(struct file *file,
+ 						loff_t start, loff_t end);
+ int filemap_flush_range(struct address_space *mapping, loff_t start,
+ 		loff_t end);
+-void filemap_dontcache_kick_writeback(struct address_space *mapping);
++void filemap_kick_early_writeback(struct address_space *mapping,
++				  size_t cached_bytes);
+ 
+ static inline int file_write_and_wait(struct file *file)
+ {
+@@ -2735,8 +2738,9 @@ static inline ssize_t generic_write_sync(struct kiocb *iocb, ssize_t count)
+ 				(iocb->ki_flags & IOCB_SYNC) ? 0 : 1);
+ 		if (ret)
+ 			return ret;
+-	} else if (iocb->ki_flags & IOCB_DONTCACHE) {
+-		filemap_dontcache_kick_writeback(iocb->ki_filp->f_mapping);
++	} else if (iocb->ki_flags & (IOCB_DONTCACHE | IOCB_WRITEBACK)) {
++		filemap_kick_early_writeback(iocb->ki_filp->f_mapping,
++				(iocb->ki_flags & IOCB_WRITEBACK) ? count : 0);
+ 	}
+ 
+ 	return count;
+@@ -3592,7 +3596,13 @@ static inline int kiocb_set_rw_flags(struct kiocb *ki, rwf_t flags,
+ 		if (!(ki->ki_filp->f_mode & FMODE_CAN_ATOMIC_WRITE))
+ 			return -EOPNOTSUPP;
+ 	}
+-	if (flags & RWF_DONTCACHE) {
++	if (flags & RWF_WRITEBACK) {
++		if (flags & RWF_DONTCACHE)
++			return -EINVAL;
++		if (rw_type != WRITE || (ki->ki_flags & IOCB_DIRECT))
++			return -EOPNOTSUPP;
++	}
++	if (flags & (RWF_DONTCACHE | RWF_WRITEBACK)) {
+ 		/* file system must support it */
+ 		if (!(ki->ki_filp->f_op->fop_flags & FOP_DONTCACHE))
+ 			return -EOPNOTSUPP;
+diff --git a/include/trace/events/writeback.h b/include/trace/events/writeback.h
+index b7dfc9f..a2b93b3 100644
+--- a/include/trace/events/writeback.h
++++ b/include/trace/events/writeback.h
+@@ -45,7 +45,7 @@
+ 	EM( WB_REASON_FS_FREE_SPACE,		"fs_free_space")	\
+ 	EM( WB_REASON_FORKER_THREAD,		"forker_thread")	\
+ 	EM( WB_REASON_FOREIGN_FLUSH,		"foreign_flush")	\
+-	EMe(WB_REASON_DONTCACHE,		"dontcache")
++	EMe(WB_REASON_EARLY_WRITEBACK,		"early_writeback")
+ 
+ WB_WORK_REASON
+ 
+diff --git a/include/uapi/linux/fs.h b/include/uapi/linux/fs.h
+index a79c44f..14cad78 100644
+--- a/include/uapi/linux/fs.h
++++ b/include/uapi/linux/fs.h
+@@ -461,10 +461,13 @@ typedef int __bitwise __kernel_rwf_t;
+ /* prevent pipe and socket writes from raising SIGPIPE */
+ #define RWF_NOSIGNAL	((__force __kernel_rwf_t)0x00000100)
+ 
++/* Request early buffered writeback without asking for cache eviction. */
++#define RWF_WRITEBACK	((__force __kernel_rwf_t)0x00000200)
++
+ /* mask of flags supported by the kernel */
+ #define RWF_SUPPORTED	(RWF_HIPRI | RWF_DSYNC | RWF_SYNC | RWF_NOWAIT |\
+ 			 RWF_APPEND | RWF_NOAPPEND | RWF_ATOMIC |\
+-			 RWF_DONTCACHE | RWF_NOSIGNAL)
++			 RWF_DONTCACHE | RWF_NOSIGNAL | RWF_WRITEBACK)
+ 
+ #define PROCFS_IOCTL_MAGIC 'f'
+ 
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
