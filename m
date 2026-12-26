@@ -1,68 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798256474;
-	b=Bu+MjbeTevxNYLoFsqwvjJTpSNWKN1z9EQ1L3SQFgbLkJeUXlAXCyBqWK1ySHkM7/pNj
-	 STvyl8cv8HjB4I3s6ArzeQ94gdBKLYXws4ScLwVPC761vfq9iQHWHME0l7Ah0UVH4IARO
-	 Dqm6kcTMvSBhZlABi6taHjszKPf2gWQ1EHwRRny2ppPTLUmYe3leQ7sw9zSgBX+F1f1RI
-	 7RLejnzIhXIUsReEtlfsmpUMIfJz7j95tz/rcRl8u5cnUqQk+rNC3Ny+lSSgSw5oVgqci
-	 Rjxz7Qre997bOWvNiHA22iFOmqvqOuElOLuRi2UkgzMKwxbADI1dSjb/xhCOahv+V0Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798256474;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=iTL9Ssk8FOfvQiIXYMMpMkbp+4+UwyxMTczzNAyDkRA=;
-	b=J244L5KoExiLxgzeSh8rhANgI2BHAfgXH3jQtERoCesHgxYoW6fu5aiGuO9lEC76lSwM
-	 IKdynHVid0y8Sh9PvXfBeMOKXBfFmYxuw8LApVm+obUE4qgLR2v6G2CRuPjLLSymlfnrF
-	 GanyPhhiEQHz3KSkc01l0GG1NuDlQGFTws3QCBetE6DFAo+GcT/us8OYambD0NVh00B0w
-	 cuC3fdsvXW2rnU/fZhajugi3srwsaB3WYBXJo+/eRypkHg3DJa66cu9hkVi17DB/OawFp
-	 k3PTDeCZQsgRulerI6tFfkW3apKw5ZbYJt2RFrTBJ+jHLkungCriAeZ4e5mb2mTtfyg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=laveeshbansal.com;
-	spf=pass smtp.mailfrom=laveeshbansal.com;
-	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=JdVdtXsB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9794C606A31A;
-	Sat, 26 Dec 2026 03:41:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9794C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798256702;
+	b=LwuKcxh67dszvdpQ6zWQd8rgjEYaHhPUPCTfqU94xVaYq/2sELmTW6DTqJHjPBoLUM8F
+	 IReUO/qpUmcWxJ2fmByXObbrMwBTb1w42UFLoSh8pmi9Catk64zA/But1Qg2FcmrXhjKT
+	 C/1sjSODTyABTlOe36Y+0NoDTNOk8mR/7ARShDxx6IIma0yfRxsVUuQvOdkUzJxDX1U5n
+	 DeYZCy6KDdcOqPcVeYfdPqdYXJaY4oF5lt+iCatysYShVhx9fvMIK1v2sUogN8LbhaIPB
+	 rqw+bBlUgAjskk7flwmcKKXkKgFQmGAyuExmjo3Yq0xShncK3+CoHBzcImVU6m1RCrA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798256702;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
+	 Date:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=fjNFzdS+A8RfD5w/IGUfKDQSKFGGItLG96gLT+T5tp4=;
+	b=eholUwHhGiniDFm1VYifgiZZ/nj2kbUh+FzxDNG1MXk7YEUG62i117mu4Z2OGtMAGuui
+	 r5ZvTNzCcbPfngsDC9gAhrrJwl1+cWcspcTBy9BU7fnY34vgvHEbxKTxxL83hUcaACcd6
+	 AngJJN4TXb0OU4JRip2AZsdz83ZkUUX5fL7uT34887yRR7F/whn2sIjC6oB19veOeigr1
+	 R/qquRR6loXa+Q9fIqlJcgmoklRPEuMakprqX9yPuNLuEV7kxp23y63rEdNyc3fuCKdXY
+	 TxJ77saj3+34oZUadN2MpBRv9u05Gu8+/3mKbliv2dkhUdPaCY2gVxco8K94yORPibw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=M4OCBkru;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B8901606A31A;
+	Sat, 26 Dec 2026 03:45:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8901606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=JdVdtXsB
-ARC-Seal: i=1; a=rsa-sha256; t=1798256437; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=S2dO+sAL+IyF7PaSK5HvCqlkrB5HZyZEp8fyU5Z/MbxqBX+TCR0eDdU7r8iVoRNM8QBcDOXX42tTei06YGuveE4hT3DDSRWd1QiV5cxyO2ZsCvpaee+1Wawk+pwJw+DGqShj6bvBTR5bEmrwdqPNW7ZK7+Hjy5I6n9hMUmwJudI=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798256437; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=iTL9Ssk8FOfvQiIXYMMpMkbp+4+UwyxMTczzNAyDkRA=; 
-	b=Aj0J8ihogISnlTu4ZXfV9k79BJe8O/W6bp3UqXo144J2RhruYiqBQruyBdrcOcH4AbrWhKF2w3YvNpXEm7mzn17BvS0Jem26bRj82ptl9fhPWnvxHUXFjj7SOQA/heE+yCWvLL9W6OoACfSR56PPswAOMbLCXflO3m9hPqfcEao=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=laveeshbansal.com;
-	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
-	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
-DKIM-Signature: a=rsa-sha256; b=JdVdtXsBWf6zYWYvoaewzC50ZFWD2egGHUKn3COIukcyJBD/CJAJdHHe/vfIPit/a/ATkc21V+uPMEO3/ASoCgUCs78ZoIqbcdJ2bEdA/ltPY37BOggGkHcrwkVsdFVUplwFAGHtnVwJtETN+X7EoVm13fN0fSkeNKyYDAE/k/s=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=iTL9Ssk8FOfvQiIXYMMpMkbp+4+UwyxMTczzNAyDkRA=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798256435746730.9060520025931;
-	Fri, 25 Dec 2026 19:40:35 -0800 (PST)
-From: Laveesh Bansal <laveeshb@laveeshbansal.com>
-To: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-Cc: Jens Axboe <axboe@kernel.dk>,
-	Nilay Shroff <nilay@linux.ibm.com>,
-	Ming Lei <tom.leiming@gmail.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Yu Kuai <yukuai@fygo.io>,
-	Reindl Harald <h.reindl@thelounge.net>,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] block: only serialize elevator switches of the same queue
-Date: Fri, 25 Dec 2026 19:40:29 -0800
-Message-ID: <20261226034029.73139-1-laveeshb@laveeshbansal.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <at3xNpJLZ1PeGKUA@shinmob>
-References: <20261023201704.20577-1-laveeshb@laveeshbansal.com> <at3xNpJLZ1PeGKUA@shinmob>
+	dkim=pass (2048-bit key, unprotected) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=M4OCBkru
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id 2A341C9336; Sat, 26 Dec 2026 12:44:59 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
+	s=bambi; t=1798256699;
+	bh=S4YtxsmvQVwzm4JNqosOcgkKkTWh51OEfJAbNfKVOVU=;
+	h=From:To:Cc:Subject:Date:From;
+	b=M4OCBkru1BbwGlAxsM1yj3NWsbIcXIRlHBYRswSfUa5WAqCBmNRzJezydRDRU7TxX
+	 p8DXDX1o/+Rg4R6/dhOV773j0PCnA+zfgjK9RfktB/ECyFjUProczdBUs3sTUrKd+9
+	 FGxRsN+DGa3NFBXOscf2c7UCDPIpMlnFIzF3Hm0IltsfpoitukzlIN8oYd+/J3mrEc
+	 qmXFn1CxFBAY4pk0m6QkLamMYGuh2BXXrhj46as9U1pGL3PuEHgE1AnER8wZ+95Qmc
+	 ZQ24y4GNdsIlWhQVyEwxu3xgKI13xTdhOXamBzSh9Il1LRQxLh9QsEqHJHe1GSgVoN
+	 2S1W4Ot9CLS+Q==
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>
+Cc: Li Nan <magiclinan@didiglobal.com>,
+	Ni Xiao <nixiao@fygo.io>,
+	linux-raid@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: [PATCH] md/raid5: set STRIPE_EXPANDING after the zeroed blocks are
+ marked
+Message-ID: <20261226-md-raid5-expanding-1@snowrabbit.org>
+Date: Sat, 26 Dec 2026 12:42:51 +0900
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,25 +62,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-Hi Shin'ichiro
+The mdadm test 07reshape5intr, which grows a RAID5 and interrupts the
+reshape a few times, sometimes never ends.  The reshape stops making
+progress.  At that point a destination stripe has STRIPE_EXPANDING set
+and R5_Expanded on all of its data blocks, but not STRIPE_EXPAND_READY.
 
-> FYI, this patch looks similar as the RFC patch that I created before [*]. It
-> adds another mutex in similar manner as this patch.
->
-> [*] https://lore.kernel.org/linux-block/aiqaXfTqCLMu2DwF@fedora/
->
-> I ran whole blktests applying this patch on top of the kernel v7.3. I
-> observed no regression, then looks good from testing point of view.
+reshape_request() sets STRIPE_EXPANDING on a destination stripe first,
+and then zeroes the blocks that are beyond the end of the old array and
+sets R5_Expanded on them.  A source stripe that was read for the previous
+call can hold data for this stripe too.  If raid5d handles it at that
+time, handle_stripe_expansion() copies its block, does not see the
+R5_Expanded of the zeroed blocks yet, and leaves STRIPE_EXPAND_READY to
+whoever copies the last one.  When it was the last one, nobody does.
 
-This one is a bit overdue. Thanks for running all of blktests on v1 and
-for pointing me to your RFC.
+Set STRIPE_EXPANDING only after the zeroed blocks are marked.  If
+handle_stripe_expansion() comes earlier it skips the stripe, as it does
+when the stripe has not been requested, and the source stripe is handled
+again because reshape_request() asks for it after that.
 
-In v2 I dropped the mutex for a queue flag. It is now in mainline as
-603523fd5466.
-https://lore.kernel.org/r/20261031044141.5569-1-laveeshb@laveeshbansal.com
+The flags are used without a lock, so add the barriers as well.  Who sees
+STRIPE_EXPANDING has to see the marks of the zeroed blocks, and when two
+threads copy the last two blocks, one of them has to see both.
 
-Thanks
-Laveesh
+The test stopped 15 times in 371 runs, and with this change it did not
+stop in 200.  With a 0.2 ms delay after the set_bit() it stopped in the
+first run on all of 15 boots, and with the same delay and this change it
+passed 60 runs.
+
+Fixes: ccfcc3c10b2a ("[PATCH] md: Core of raid5 resize process")
+Cc: stable@vger.kernel.org
+Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+---
+The case of two threads that copy the last two blocks was found by reading
+the code.  I have not reproduced it.
+
+ drivers/md/raid5.c | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
+index 29d4f57..e23ae33 100644
+--- a/drivers/md/raid5.c
++++ b/drivers/md/raid5.c
+@@ -4707,6 +4707,12 @@ static void handle_stripe_expansion(struct r5conf *conf, struct stripe_head *sh)
+ 
+ 			set_bit(R5_Expanded, &sh2->dev[dd_idx].flags);
+ 			set_bit(R5_UPTODATE, &sh2->dev[dd_idx].flags);
++			/* Another thread can copy a block to this stripe now.
++			 * One of the two must see that all are there.  This
++			 * also pairs with reshape_request(): the marks of the
++			 * zeroed blocks are read after STRIPE_EXPANDING.
++			 */
++			smp_mb__after_atomic();
+ 			for (j = 0; j < conf->raid_disks; j++)
+ 				if (j != sh2->pd_idx &&
+ 				    j != sh2->qd_idx &&
+@@ -6633,7 +6639,6 @@ static sector_t reshape_request(struct mddev *mddev, sector_t sector_nr, int *sk
+ 		int skipped_disk = 0;
+ 		sh = raid5_get_active_stripe(conf, NULL, stripe_addr+i,
+ 					     R5_GAS_NOQUIESCE);
+-		set_bit(STRIPE_EXPANDING, &sh->state);
+ 		atomic_inc(&conf->reshape_stripes);
+ 		/* If any of this stripe is beyond the end of the old
+ 		 * array, then we need to zero those blocks
+@@ -6654,6 +6659,14 @@ static sector_t reshape_request(struct mddev *mddev, sector_t sector_nr, int *sk
+ 			set_bit(R5_Expanded, &sh->dev[j].flags);
+ 			set_bit(R5_UPTODATE, &sh->dev[j].flags);
+ 		}
++		/* A source stripe that the previous call asked for can have
++		 * data for this one too, and handle_stripe_expansion() may be
++		 * looking for it already.  The last block to be copied sets
++		 * STRIPE_EXPAND_READY, so the zeroed ones have to be marked
++		 * before it finds this stripe.
++		 */
++		smp_mb__before_atomic();
++		set_bit(STRIPE_EXPANDING, &sh->state);
+ 		if (!skipped_disk) {
+ 			set_bit(STRIPE_EXPAND_READY, &sh->state);
+ 			set_bit(STRIPE_HANDLE, &sh->state);
+-- 
+2.54.0 (Apple Git-157)
+
