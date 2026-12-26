@@ -1,58 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798256702;
-	b=lDUQkgZBW82rJZE9s6B3aIRj8tY+DVBoTnA1N4TCG6cmFLoPAcpcrJXhlvaUJxOS2qYe
-	 00k2ViTshANffU/xcsjAgNnmsia8E9mPdvbKmx83LoK291s3aAuWllBFZPasnR3HV3RQ/
-	 SKmK+9gGpVw3SVqmz8DCpWhgibiZ26/3McxZhtD5M7yyKQLIEb9p+O9ECpU76MApxaW6B
-	 vEAinkhq+V2nTLmhuZ1OnwUb++Q+J+Ub6YVwW6dzuSTFMPsm+rz9oyY/LPvQY2vllHUt7
-	 ZAHsy268uXMS74zjuOKchtNq5aAx+c2oyWAqwT2oR+hbh7uoMCFKZm58iuBa8dmTU4Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798256702;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
-	 Date:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=LH7RQaWE8y4eyEFK152yso3RqQ0PfjmfsdLHu7asLWE=;
-	b=woFhkHddMNmaETxpcU7Lq2bB49GyjK2VmMVNKKkms03SuMBp8Zj4qyu2Nwcuc94o3ruL
-	 S0wcSCxL2WPM5gnWyPAfj5qQNUaSNWZTSWg3TxGGlWeJPX9K/8YhRG7ppbm+UWuYGybl9
-	 aD38olLlZ/p9ie/Eos+Geqoe+66PJzrNEAU0WXS4/aapvXLEScCP6WvJLcwetb3RIknxr
-	 eMYWNxiE7ZRgrbbRsj28oCn3/MEspZiD2jPzLHGt63BaJW6fwk5i1bvBULrFcYTmiRYEu
-	 TBubeq0KF+C0o1+PABW+ne9rvwI0Iu49QGD5oKoZyrQlekYMWfyltINDMtcimNAXxOA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=QrThJibG;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B89B5606A31F;
-	Sat, 26 Dec 2026 03:45:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B89B5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798256964;
+	b=kVeZtGONZoT1lVa6GAY0LkKT0NNH06ZFkxxRqmpj/5vWsKJHP1lJmL7VZgA0kldiiDwe
+	 fGD9FAaHCPP1uIWCJRAB4zyG6gIFd67FRNkrscrxXZP2jzchLiYPksfKRaP5D8Z73lc6O
+	 3sTp7guiGGasOCIlpFm5IvrvHD1tEtkqBCrEDbdQ9rUrFMvzwX4v1AtCFla0q44Sne7df
+	 E6cCwvyiIYX5f8if9TvGNU90cG7uTt3wjINuvqVyOY0k9YP2PCDfAt6ZduUqOW4OVQLMN
+	 lZWqIrAweFjkxDa8MxSNEKbxEeFzAUkYuWyptdH5BbpG/Bm+RRhgiWDsz3G87aRDadQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798256964;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-ZohoMailClient;
+	bh=S8+1WSmTc3OLLYM9TxqnB3vVqkA3JTVfUloWQY9IsOM=;
+	b=ZpyRBkKNxib9abpH5CdhZJvRi17amZGFLV7wqNf+skDIwTo3ItuJD79djTycjHr1xjhl
+	 VEKuta4zkDg6t6Xe+3HXQltK8keF8xl6yalLri6WWox9HJlDRkFz0DBYgs9Forjca1GBw
+	 pmsxZVbGIiN9HAavmwW1pQeVO1rE4picjw6jFL6t7gWjFH/0ZNoBW7SX8/GXyLOgx4/Qk
+	 8IOP82fTdOiFxOyFYUQ2kov074tizc394X1tXmAnEyLwu/P2WPDu9jaLSTya0ckS5h9Sa
+	 xAt5wEXvHJTm//vLT634fvj22nTJ0+932ux4pDQtQTy4f/yiuS33jOa+LNPw24Ax3sg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=laveeshbansal.com;
+	spf=pass smtp.mailfrom=laveeshbansal.com;
+	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=LWzAcEfU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
+Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0412D606A31A;
+	Sat, 26 Dec 2026 03:49:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0412D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=QrThJibG
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 644C3C9019; Sat, 26 Dec 2026 12:44:59 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798256699;
-	bh=49x8Eg4tI3hNW+htZaBgYV8PtO90n0zJ8UAXyKCmZ2Q=;
-	h=From:To:Cc:Subject:Date:From;
-	b=QrThJibGYRyqXK3ZBRUXjJNAlX1hLW2xd70AEebkq0PQoRrPDEuK+aiT6kjOexyjt
-	 Fm5Z6c8Sx6cftP6vmmwEG9ry9AR8da1marm+tMwSJZDzOBk+EgMTVEQoVT+12BGk4q
-	 amc8ObU6BK/JYpXK3CfCOId9gKwHoMQ7bauTOShpmUJ980QXEN+hP99xTeieBk4hW2
-	 lww7fgEAJdjoVqDIjt2eFwMe/KETvz4uK8H6oHo1vwD4UYUzXYrV/n245PayWMFk/h
-	 WiG9sZgD06WGw7SLtC/vKXpZeNbZ5dPahbwjnxSFdB6tWLcvTygQsSrONLc9RltiQD
-	 qQ0kRlUmvms1w==
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>
-Cc: Li Nan <magiclinan@didiglobal.com>,
-	Ni Xiao <nixiao@fygo.io>,
-	linux-raid@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH] md/raid10: set the stride of the new geometry when a reshape
- is started
-Message-ID: <20261226-md-raid10-stride-1@snowrabbit.org>
-Date: Sat, 26 Dec 2026 12:42:51 +0900
+	dkim=pass (1024-bit key) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=LWzAcEfU
+ARC-Seal: i=1; a=rsa-sha256; t=1798256946; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=MySEIwAgFqfVnMc5z/tPCbfsE5TEIIr/LD/LBKkQU3cfCRtEWLN9bUXgtpb2fNOowZoF9c2wF9hnibRzjTD0z8KqhG2zLI2gxmlAQeoU8zajnemh3h8Ww8jX/YbNfmgqUgyGZkfs8XkhW/037NWmt3vnIENZ41zqhTNAheg5srU=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798256946; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=S8+1WSmTc3OLLYM9TxqnB3vVqkA3JTVfUloWQY9IsOM=; 
+	b=GcDwAfWMA/KsTG3kG07kG9uV1I6ExuWqOVAA3cgGHyAqcmPjMSylMbYTEbmhqVyge6BgdS5acdhBGeByUHDPmmYy6RqPrNxl11yneg6gI3+sn5OOnCve1q3+Gz1MRCVHuUTrpPQQS5yoLJzFqZmDVlw7Okg4pfbfRMEakg3ZHZk=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=laveeshbansal.com;
+	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
+	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
+DKIM-Signature: a=rsa-sha256; b=LWzAcEfUx5BQlsNls3V60nbjSdtcpaXZg3JoSw1BdellxFCLviHy0lLe3lOTmnC4H2orrHqIfQ/96IvfBd0/nh0zoxQ12XJUvfVKP2zMl41JueEmuf4ooTseuZJhqxunz+g8ANHXHHrcz4nhb4fhjHSxT3hHtoaR2co9ulK+n8o=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=S8+1WSmTc3OLLYM9TxqnB3vVqkA3JTVfUloWQY9IsOM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798256944292390.2463673983359;
+	Fri, 25 Dec 2026 19:49:04 -0800 (PST)
+From: Laveesh Bansal <laveeshb@laveeshbansal.com>
+To: Reindl Harald <h.reindl@thelounge.net>
+Cc: linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: Linux 7.2 regression - udev setting scheduler
+Date: Fri, 25 Dec 2026 19:48:54 -0800
+Message-ID: <20261226034854.73504-1-laveeshb@laveeshbansal.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <077dd42e-cbc9-4c23-a5ef-3d20e4fc7757@thelounge.net>
+References: <077dd42e-cbc9-4c23-a5ef-3d20e4fc7757@thelounge.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,85 +66,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-A RAID10 is damaged by "mdadm --grow --layout=o2" when it had a near
-layout, and by "mdadm --grow --chunk" when it has an offset layout.
+Hi Reindl
 
-raid10_start_reshape() fills in conf->geo with setup_geo(), which does
-not touch geo.stride.  Only calc_sectors() sets that, when the array is
-assembled or resized, so the reshape runs with the stride of the old
-geometry.
+> the rules are in place since at least 2019 and with 7.2 now fire errors
 
-For an offset layout the stride is the distance to the next copy, one
-chunk.  After a near layout it is the size used on each device, and the
-second copy is written that far beyond its place.  Without spare room on
-the devices these writes fail, and two of four members were kicked.
-With enough room nothing is reported, and the second copies are found to
-be in the wrong place when the array is assembled again.  With a changed
-chunk size the stride is the old chunk, and the copies overwrite other
-data.  On an array of 64 MiB between 29% and 53% of the blocks read back
-wrong right after the reshape, again with nothing reported.
+Thanks for reporting this. The fix is commit 603523fd5466 ("block: only
+serialize elevator switches of the same queue"). It is in 7.3.5 and
+later.
 
-From an offset to a near layout the data is moved correctly.  But
-raid10_find_virt() uses the stride as well, and when a device was
-replaced before the array was assembled again, the recovery hit a
-BUG_ON() in raid10_sync_request().
+7.2 is end of life so this patch won't be backported to it.
 
-When a reshape is continued after an assembly, setup_conf() has set both
-strides.  Use the same calculation for the new geometry when a reshape is
-started.
+Please feel free to let me know if you still see the regression in the
+newer versions.
 
-Fixes: 3ea7daa5d7fd ("md/raid10: add reshape support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
----
- drivers/md/raid10.c | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-index 8a3bfd0..15efaa3 100644
---- a/drivers/md/raid10.c
-+++ b/drivers/md/raid10.c
-@@ -3717,6 +3717,16 @@ static void calc_sectors(struct r10conf *conf, sector_t size)
- 	}
- }
- 
-+/* calc_sectors() does this for an array that is not being reshaped. */
-+static void set_reshape_stride(struct r10conf *conf, struct geom *geo)
-+{
-+	if (geo->far_offset)
-+		geo->stride = 1 << geo->chunk_shift;
-+	else
-+		/* far_copies must be 1 */
-+		geo->stride = conf->dev_sectors;
-+}
-+
- enum geo_type {geo_new, geo_old, geo_start};
- static int setup_geo(struct geom *geo, struct mddev *mddev, enum geo_type new)
- {
-@@ -3846,11 +3856,7 @@ static struct r10conf *setup_conf(struct mddev *mddev)
- 			goto out;
- 		}
- 		conf->reshape_progress = mddev->reshape_position;
--		if (conf->prev.far_offset)
--			conf->prev.stride = 1 << conf->prev.chunk_shift;
--		else
--			/* far_copies must be 1 */
--			conf->prev.stride = conf->dev_sectors;
-+		set_reshape_stride(conf, &conf->prev);
- 	}
- 	conf->reshape_safe = conf->reshape_progress;
- 	spin_lock_init(&conf->device_lock);
-@@ -4390,6 +4396,7 @@ static int raid10_start_reshape(struct mddev *mddev)
- 		conf->mirrors_new = NULL;
- 	}
- 	setup_geo(&conf->geo, mddev, geo_start);
-+	set_reshape_stride(conf, &conf->geo);
- 	smp_mb();
- 	if (mddev->reshape_backwards) {
- 		sector_t size = raid10_size(mddev, 0, 0);
--- 
-2.54.0 (Apple Git-157)
-
+Thanks
+Laveesh
