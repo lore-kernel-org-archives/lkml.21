@@ -1,105 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798254661;
-	b=ir2IgPgZWLngna0nwI/YnUdUKBPMM9sZItLFjS9813pRYeab0gxxQNVn2UbfovD72DO5
-	 V6GZ6nja8W3KOVuoXUI0zZrCLikY3gfv2LYBurkofSnXtjlILxZBAlpm6yIJs6Yc5LVpY
-	 3LABY6zzKjm4Foe6zrVv8m0btC3Ft4R9xONbgpWEva4qCDUEfVgj5n+XT3Ms+sb6f4Do8
-	 6nHYr5K29oI8/kWG0xBiqr6vjUarIo+x1KyjJjzGPsnFJIKPN45wGXS0uiBssB7CW++op
-	 BnVFVhnboDf8tm7zvdgiz3JvFYZEs2JMZTQBfo5D+SWhhW8wIQItLK8gstqrh9eh3HA==
+	t=1798254892;
+	b=ibK6oQWHlNGSNSD0mbBYj/WW3Vd2f830wUrwPO74eyXAWId0ryu+tZ3PzN8AxToDlcrw
+	 4mbN0POGtofOqC6lzgrrvq2ar1tKM4gS+iaJ6LUji/VnAd8qqmhLOkFgTVHlFpPZ5vtII
+	 8ozWIN69YxVbhuekuTqS3isWIAJrCwbhRTlyDsy4a15rArKRoAzxFiLOIsO3t3bBD61Vd
+	 SQ5LYCLTN4herZOL58CBGA8VhNuaujGahZaV2TCLkEKquZ2MtWX8iKk/HM+/gYbRyHXeR
+	 pInCIiD+71oXc9Z58KhzKFKepmLKqVj25WEA2y0zXNM9a2AeRlaqfRprZGmKdXhoAAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798254661;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798254892;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=a1dKfd6dipR3OtisxV4ZWrovfdQlKfFzsEDwqzRDZik=;
-	b=hOjOA6P9oVJb4D36g2rwcK961147RK8KnxDT/FbbwNJxpyzOSz//RjNhwMMbsL+kKa6B
-	 jP9JJLmdmb1txfi8ovWdkcX5nGELUYFg/2xYENyWglRCh0qn08Y1fvDgCdb9ZG9JM5CwR
-	 OB81q3ZTrJdmYzU9/ukA/u7tYyCLLcqyBlqAgd1FR2hOu201suZuyjpeLkGpL51tiZvgg
-	 5DBShZab+GnLDPRRVSh4GztoQBLKNE17xYdDFKPui1Z+R5epkLAzHR1xio/hYb/VG6RpL
-	 Z5ckKzxCQupmjRCxQuj0gf8xR4YoGuTEvGGbJ2nOVDRd+Msgzw1wZJUGGp9SWGUTZwA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=NUVriGP++Y4AZm44SPepjcombGHwz1t2eeiWdpebgwo=;
+	b=U0cTN1lZt6q77MrzZYaCLgCsO6d8ZHyRCC7226U/xbsJRpLpBvUWkqzAK99vJjMY3zAy
+	 QmDsbRHiazRYW1jRbdn7PhA66mSRrZT8wUSsMB2xTPLySxegimmeC7NrOosuOw8RfK9RV
+	 rEo2CrM9bkNeopqU+LpHzRtCluM53yLN97nBlCdNBS4sLDkCshuTcUkyVUMNYkQ6QqPMo
+	 5CIv/UvNOxfbian2QZF1eLFLMLjzc0+xk9S8lcQIEOXqse9DdrMwSCqggIkFRXvT5KvdA
+	 65l7p4+2kSDgGlz4jjaztOhf8KE6UvB/A/Mc71HTUCciFjyS/x6w0wVQ233MAs9ti7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="wFz9v/x3";
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uNHlLD6q;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D6F7606A320
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 03:11:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D6F7606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34C6C606A329
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 03:14:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34C6C606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wFz9v/x3
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38431138772so4623763eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 19:11:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uNHlLD6q
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f7607efdb3so34538025ad.3
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 19:14:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798254660; x=1798859460; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=a1dKfd6dipR3OtisxV4ZWrovfdQlKfFzsEDwqzRDZik=;
-        b=wFz9v/x35OvB0W8/rJV7ev9IYKWlG5ng3dbtNZloIldcSk2Eb9U2us1P3fJigaqFjK
-         5aClc7sWe9s8qkEAw4a2R9/fciX4SxqZfpJl4eGOre0M7A/WJBLVOL3lNVVPoFSILR/w
-         S3+KN4lyP5fgzz8UxVJQ3ByaZHJ7lJOlKfIfD7/KnrQOjDHJ0+POnKCPq19EdPpKloZC
-         XTb5g7uUT2nIzsy9NVpxqCepLOvUZMJCgnNFE890aPCdiUTVsXf536/pl39kktVBYi2a
-         PXpJ/wq6DsRVorh5J/HhNlrN8lzP2wpjzs429WTFw6Te6Pvnn4Nl/OOBL2qwZh5AXqLc
-         /iaQ==
+        d=gmail.com; s=20260707; t=1798254891; x=1798859691; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=NUVriGP++Y4AZm44SPepjcombGHwz1t2eeiWdpebgwo=;
+        b=uNHlLD6qMJyNo+u5VCajsybNKZI9BuPypB2ybuq0Cwf7tdlJGWFrIki85P/fu7NSm6
+         SodBNM4XP31VHJZSK/MrB+Lxhd7rloJ7iwMwEisQiItXq+AYpQ2DKJuW2+sJN96urMXw
+         bBF+5hxcQq3ZZwTQhBmIcIWGgqIITBOZwcuFWriX6OiYREFjBWv6gIVA8XsfTX33l1GZ
+         V3jXxp+4zyKiGVTZOOsteuBeNKTJW5Ae6mEhqm6lfsCQmkB/PrYBKT9LnL2lTWa3yzaw
+         9iquR8dnSIk+hKsBE/aoNEdTMVPdjMnfNJ2ZMXPka6UWh4bCvrY1dbGy4RFdkNErJKo/
+         z5Mw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798254660; x=1798859460;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=a1dKfd6dipR3OtisxV4ZWrovfdQlKfFzsEDwqzRDZik=;
-        b=2DMi7/XS18qtYhBaW43xsQqFkh4MXTlNE1Q2frwz+U/sxDcuXRJHh7PQvnnCcIoE6J
-         Xuh2dhd4c5zNti33M6f4eFoc0wbdS4nOMNEO13AOPzcK8RR9zyK9QSu0ByrY/wIRtwBx
-         53QSlyQr8c3+DMbUVfUOkThdjHV3lSU9940SAjCafpRBMKlxKHFrqYJb49ICIAvukZ4G
-         bxXM4ha42sojflQZEo0/+bWtdt2egOKYMvNfBBiEo609BwEzNNADhq4/fJ+491y2Pw4f
-         bZEstEjz4ogBrBES1QjHoi3MYZSuWIJib6pxpoN2Z3kufY5U5InwcYE4MMU2VtSJemOC
-         /D+A==
-X-Forwarded-Encrypted: i=1; AL+hErEIicEn2mHY/lmzeX9j+Hgxgn/zhWcnCD5Kdba6vozXuu8BXsA0Iy2MkxUnAO6xUNCMXWRV7v2HewqlSIM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHOZsjRBNx9H3O1/cwhRuz0CY9HDueYYNOOzdIcYa907of57BB5
-	ChV6grWa2luREmwKyEjoMuG1zyPHmD+j13UaYLxR2H48wevD1FnW4v+3
-X-Gm-Gg: AZFdTZfs+UVf4s5RS7NgfcgTqgy8A6mOPUaufiTP2zcOnkqGEqA+v/4wSrANvGuUZFr
-	3QU55sQaTtYz1vQjtBY1WZC12f/95STsy7vZLAC2//0A18Z1RJ+969x+ICwEDlg/AHByEiEqI9W
-	F5+cL05F5s969HxyuiAVeR0AHcMiZ2W02kudzAM5Gy60TLR5FBek3o/epNATVbQsypbqchGadIA
-	tDfIm3oVXcJXBukHn7wwEYV+BuR8Fq847+Iw0ZnwD/S+56uaOjGd4nu5cYBZBJI4OXdC+Dny8Ix
-	zmEeQisv1JexcdBOHWKwhc627k4vAY6arUvUZ5qUwAjH1lH2+4SZOnPY9o5vUA3Xzo7xqbldbEI
-	AcbCWxwRzCbgaPGgwjx8sMNM8Do00eHJ6ANx2aj0Hnzp3atFwhKkeXDd5N3/2ZP8CyVzgbXsraT
-	C2le3iZQJTBYJja9mqu0cu2Yz/qoLXHcCf7v0qEoX8/GLrfgUT2AW2W4EElzvY8j0cmkuVMwnh8
-	nZJwBsSLlnjURM0HCIwrjcM9fIPt1vQSuKlzmoLRZbVF7Jbt8tMZ2KHs+KR5qEunnLxMy/nxSaL
-	P292KeAt3Afhhsd1f3MeO0DZegnZnKYQRz/JLFhVX9VcxpoI4ZxVReeqyxUlmMeLMNxDH1uR296
-	ENXBW/i8zQ766nw==
-X-Received: by 2002:a05:7300:6d06:b0:38d:a31:3aac with SMTP id 5a478bee46e88-38d0a313ec9mr16624217eec.11.1798254660000;
-        Fri, 25 Dec 2026 19:11:00 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:9448:3a1:219d:d761])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3eff0d06sm986504eec.17.2026.12.25.19.10.59
+        d=1e100.net; s=20260707; t=1798254891; x=1798859691;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NUVriGP++Y4AZm44SPepjcombGHwz1t2eeiWdpebgwo=;
+        b=bsy1blssRMcnCth7C+vfdG3QRRYVLO3xKvlpcTPVWulkJAwVSz3+bKvItOdxgQMHyC
+         UE9abBoCsibyH8KxEESiw7y/YC3XTlE0T0Rr5cvQgZd6/CypsIYMHuDPbAxZLTZ8fYsM
+         1W07CXgCrGuWimVZQzyKmJcrLTTF4E68o6Rp00o9CJGP6U/cPhrpJlJx17KgRHnUDDKC
+         AgOYfRr7B7w/HhHljKw+zp/xJ9gR5Sx2SteZeJbXnfuCsEOHC1nBBeVVnniLVXQ93Pmf
+         yTRMvPXYF7Mb/lLDM2mRwJnu/zUXtPsh3svqDydifS3lw5+lWMw14qn+TQSaomRQNM0H
+         QtLA==
+X-Forwarded-Encrypted: i=1; AL+hErHh6AULYihOMidYCgfVV9d5gpSZthG7l6lYQPRpWxSFNgGGOlLmbno66qg5yYnSF9FbrotqNnfadsJhZUQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGf6xwJae94pA9k8oNED0WWD9W3sEX6Wrb0etVCJ14S7l7XuzFf
+	ieUu0PkyN81uA9kXxHpw6P61oXzzdVZsxAujOZAzYBksJe1SRhJszLGD
+X-Gm-Gg: AZFdTZelrq6WxZaaqaDPriRB5Se0SWaNrKni0sHcqSaiPTLte4xk+69bn2eaHJdeR8H
+	1paUbq0GekNMjEljv/X5DFpkaDRiJ/iAl1S0QdohKF5Vp4CMQz+NCIm9FzcjIQrsLAuCX223Ktf
+	N0wPgHv3yvFlcHPdCCRZLML+hTvskUBvl3/QIEOlj/lJwzjMiB+klua8ENSZ/b4BpvTtsivDwKe
+	7KGVNZP/0WIP+3aX1M+8O2/CI4n/Aw6+AHIEz5ozJYjXARIzMVq4Dk9Zz5vC3oylnkKr00vMDVs
+	MRpQnR04uiSZRfZi5v4FVChfcDiZJB7LrAXOygzGzLGXMeGOvTlxY0bjVKyuwUoHubGGyzLKsVo
+	rx8FUTU7nV7nFM1Yt9y/2pylgLlyNwMGn3Rxfntd6vUXc3lh3QhphxrOfidMbCmnOSa/V65dF/k
+	iCO03GZUBDDXQAvSyBEBBrvospLYBMSK+os65s/agdvovfqXLAxMHfGClt+cDNol0C4Em2QzURl
+	3OzcKhI43fhz61vj+HQ+YJ2480uJn4H9AJx/1LLyn7CS48aFZ9qfgnzXLWGHzsz6eMdhEbcNe0m
+	xfMHVT7sYCYpH7KmK8j6HpdPiMqAaCA5baNYJzEr1INOe3EEblbv8YxCyBRQSJP9uPFzCTDguJv
+	OmxvqS0BRoag4
+X-Received: by 2002:a17:903:46c8:b0:2f5:3f6f:128 with SMTP id d9443c01a7336-2f7722fcdcfmr99442755ad.13.1798254891447;
+        Fri, 25 Dec 2026 19:14:51 -0800 (PST)
+Received: from archlinux ([2402:e280:3d52:6ed:433e:591b:123:597e])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f793fa385esm62993875ad.71.2026.12.25.19.14.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 19:10:59 -0800 (PST)
-Date: Fri, 25 Dec 2026 19:10:58 -0800
-Message-ID: <66682413626cd834d69617b488533fc8@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Kendall Willis <k-willis@ti.com>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	francesco@dolcini.it,
-	msp@baylibre.com,
-	s-kochidanadu@ti.com,
-	a-kaur@ti.com,
-	s-tripathi1@ti.com,
-	vishalm@ti.com,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v5 0/2] Input: gpio-keys - support wakeup pinctrl state
-In-Reply-To: <20261117-upstream-gpio-wakeup-v5-0-0e10aa2f7c1e@ti.com>
-References: <20261117-upstream-gpio-wakeup-v5-0-0e10aa2f7c1e@ti.com>
+        Fri, 25 Dec 2026 19:14:50 -0800 (PST)
+From: Danish Khateeb <danishkhateeb03@gmail.com>
+To: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: Paul Moore <paul@paul-moore.com>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	John Johansen <john.johansen@canonical.com>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	=?UTF-8?q?Ondrej=20Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Christian Brauner <brauner@kernel.org>,
+	Bradley Morgan <bradley.morgan@linux.dev>,
+	"Dr. David Alan Gilbert" <linux@treblig.org>,
+	Adam Williamson <adamwill@fedoraproject.org>,
+	selinux@vger.kernel.org,
+	apparmor@lists.ubuntu.com,
+	linux-security-module@vger.kernel.org,
+	regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] selinux: don't check setfcap when creating a user namespace
+Date: Sat, 26 Dec 2026 08:44:40 +0530
+Message-ID: <20261226031440.23761-1-danishkhateeb03@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <ay6fx9dg6zbMnvzT@hallyn.com>
+References: <20261225024254.88465-1-danishkhateeb03@gmail.com> <ay6fx9dg6zbMnvzT@hallyn.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,40 +112,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Kendall,
+On Fri, 25 Dec 2026 10:54:31 -0600, Serge E. Hallyn wrote:
+> > > Can skipping cred_has_capability() when ns == &init_user_ns let a confined
+> > > root process bypass an SELinux capability setfcap denial?
+[...]
+> Yeah see this is weird.  The CAP_OPT_USERNS_CREATE is in the wrong place,
+> isn't it?  It is not actually gating the namespace creation.  It's only being used
+> to check parent_could_setfcap.  That check should NOT have CAP_OPT_USERNS_CREATE.
 
-On Tue, Nov 17, 2026 at 02:37:25PM -0600, Kendall Willis wrote:
-> Add 'wakeup' pinctrl state to support separate pin wakeup
-> configurations for GPIO. Upon suspend the 'wakeup' pinctrl state is
-> chosen if it exists. On resume the 'default' pinctrl state is selected.
-> The 'wakeup' pinctrl state allows wakeup from low-power states if a
-> specific pin configuration is needed.
->
-> On TI K3 AM62 family of devices, the GPIO controller is turned off in
-> suspend to RAM states, so no interrupt can be received by the
-> controller. This prevents system wakeup from low-power states.
-> Alternatively, the pins can wakeup the system if a wakeup flag is set on
-> the pin by using pinctrl.
->
-> A corresponding device tree patch using the 'wakeup' pinctrl state can
-> be found under "arm64: dts: ti: k3-am62l3-evm: add wakeup-source for GPIO
-> button" [1].
->
-> Tested GPIO wakeup from suspend on AM62L EVM and AM62P EVM.
->
-> [1] https://lore.kernel.org/all/20260912-upstream-gpio-wakeup-dts-v1-1-2057d76c63aa@ti.com/
->
-> Signed-off-by: Kendall Willis <k-willis@ti.com>
+The bot is right, so v2 will only skip the check if the parent isn't
+init_user_ns. The Fedora login screen still works with that.
 
-In patch 2 I moved pinctrl_pm_select_default_state() after the button
-loops in gpio_keys_enable_wakeup() and gpio_keys_disable_wakeup(), so
-that teardown mirrors suspend.
+But SELinux needs the flag to tell this check from a normal CAP_SETFCAP
+one. Would you do it differently?
 
-Applied the series, thank you.
-
--- 
-Dmitry
+Danish
