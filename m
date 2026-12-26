@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798307676;
-	b=bjis58zeYhceSW+30nv2/GSgwcPxjcRghn8es/HRkvWcl/g9C0SCvy5Fj5M84V0wbMa/
-	 zFVCz8z5HvQIdaKMQZdYQZe+HE1u/QpQaYcj1qVZmq8KS+gc+Idk2GhJbW5jvQ1QTKCqd
-	 Fhrlc9bpEkEsnfEX4tPIUiWYig9+WLi8qUU+gA4+QRvKCgLOPUbFeCLBiwFq2W/7+YcEE
-	 jwgYS2CGKjQ+6MJV3Xf2Xgls0MfIIQBaEDlLBR5kfnvH+eUy/53ksgX6cFObDVyw2uNli
-	 Oq+UuU6MqshFufWaXSIyKTR66CK0LMgWPNqHYCNckoot3/YG09KIFz1Bn8llo2lV1/A==
+	t=1798307684;
+	b=utzOnxoy7v2ivqCxhbr9sRHhkRVgxZvVbrZ2SHylC/4GBdtSdJejsuR6wFKZN9UtpbMh
+	 4fI3lNiNcng6BlC5/4FPr02Qsaf4a04YUi+zuSB5p/qOKVGJsoFc5vy9TcMFP+1LlUCEb
+	 12TX1RvY8HqyE8Mva4ziljuyuuneh4rPFjInp57ZCxfcXs5Ux6ZTUKE1KNEaIsYfF4nG7
+	 +SkpuNuNTyrOrn9/xDI25/VXGMqV+tOVojnpiFwovQbDi5e7FrMcjDBDlEVAPiBAsUy83
+	 xH32KZ834eI9ZD5N/cqzK7EEzrr/itik7OsOIfh7cGKwYzMQftYi26Q61nf7gUz3lrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798307676;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798307684;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MKG5Q1qvw0/fCLBeiM3OtsKLfyKUBmG1mEQBxJI5eh0=;
-	b=j+f8dIW0CuEN7ThXAZJFyiEwvyvH9JTtFTYpuzT2N8jFuHJ1fPhZt9+H3L5+CzVXIlMD
-	 gd70QDzHJ5a2goicW4GK7s+nJ5iSMCjXfpw5giyWQ763Y73s6eXwpUaIeAkger48bLHml
-	 TrYMWbT/LcQ+wFLgqp75Yb/A7juixia3uk9kikeRSvJXNbpqB6h7lDbMnLI7Exuh8pnZV
-	 sID9ELtrtwJjMM/cDb3qpfr+HE+oUvhatPOiLIv1nYmNDzTRNzJ1ca0QoN30ccAWPIEYw
-	 2bSlltSVDW90ZxDerNln/H21c0zVRHI7eVtckcR1agDuboMabjyb4EROjE6TJgbbq2A==
+	bh=NkViYoew7X3VJSkf9gqjbj4Wrtro11JuMk3vRlTq9Ec=;
+	b=NU7uOu0uljORI1FH1k1hAPdsK/IANA3bCgNfg/0w2L3q/FUyiQdCDNc5awpRO+DDsGum
+	 Pm7XXLRfUjHY1zVHWkQKWwn6hF+2S+Kb4tvhrv2tPly2mHEHtw/p6lu0jKu5ujtMdYAcC
+	 fORD4d90MXPpjuRrob3vda+SjbQcwGIeUh2gSvT7BHwoaGglHqc61vtjnwwvW1dRsyp6Q
+	 arUprsytAKU4QZ3CQmzMpi07D0AEUMw9nq8U3300wMZA+str8v8tVhA4AkY1ZkMGW2CAQ
+	 BBVdgNJ8DtbrETa9+wlLc9PLKtNL4F2GyyJAY3jchOH992Zqa00vCH61Sgkod1QMdcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="D/VTP1rD";
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wAPFdG09;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B707606A31F
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 17:54:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B707606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAF50606A321
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 17:54:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAF50606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D/VTP1rD
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38abd922fc3so6376649eec.0
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 09:54:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wAPFdG09
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38ab327ff1bso2749119eec.0
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 09:54:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798307674; x=1798912474; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798307683; x=1798912483; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MKG5Q1qvw0/fCLBeiM3OtsKLfyKUBmG1mEQBxJI5eh0=;
-        b=D/VTP1rDU3TdDr3l+5407v5j+8lNOsuWmym6jUpJv5fTZHzH+cGzzsrsU8hxdF27yR
-         MngQFEQvfVV/CCuxkb6IzMOV5D0bUSPxfi0/KEU/Dsc95qXnF0unP2vGsETwB1Eg6eD9
-         /ZOpU7G5wVK7UmjU4f5PWrWOJbyxhP41TMfQ+NUMX5QNCpFB0LEE7pbIdAAsXRQw+i9u
-         dZL3hcs/WScKeuT26nvnbTdo6Hp1HwsrlrgS6xPoGf/sDQAverPmvvrsKwIdCv8bn1g1
-         FBvBLEt+4bjEpIfON965oDgUPfRDkPyw2VnhNlKhbI1lgi7o8+92YQ7tJrDMbGEcwOng
-         buhw==
+        bh=NkViYoew7X3VJSkf9gqjbj4Wrtro11JuMk3vRlTq9Ec=;
+        b=wAPFdG09S6TgBirscMm4Olo+gRozVBTzIoPNMtkXs0aRBtmcUvYcYBtp01fztZB1R5
+         JaC3zMJmWoCD/Fo75vzmegyHlNLfmmNWYPKMKD+Ix+qh5cy3jGz+Xttd5fKzop8qK+EX
+         rjSDKgnEs/sHjebs2efq0kR9+x669WtyNkcEtwC4g0xI3DtkxPfRk2poiQElVR7kPZg9
+         U730uxG8v6o1ZWSTHyzDs+EYiYKhyZsgJs0caQ6naW75d0oMslyimTF7cX8GVP9LarwT
+         Xi81FKSDIHgR/cPxAjG8llt7x3W4dCr8e6em/ajib9T9OdEDM/uwQKysN8wnqhY8javb
+         Lp/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798307674; x=1798912474;
+        d=1e100.net; s=20260707; t=1798307683; x=1798912483;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MKG5Q1qvw0/fCLBeiM3OtsKLfyKUBmG1mEQBxJI5eh0=;
-        b=zTR6F+mQAcg+dEd9s6h9+bOIxvnOmevFBvJYXjE0XQA07WxQfsN7fyE6M7oGpmR0B5
-         pIc3uM9P0xV52fDVmtHHT2NseQTQmhnNN3MpZXl8NIZ4lJAx0SMTMCJJVhG+GCGQbgQw
-         +PFxZK5R3UziEI+WeKIcJG3RXgxr6eaqerjOt4ykIqMmyh6leknhGyVj68qF9tfJpBp+
-         uGsTbBDPxMFvtzu4SVjMk20dGjiQX4WH+wnJ3VggUU8ArjoTwVHToK8VSm/iBb57m2m0
-         ZLUynidsva89S7Wm9NcXzzsUm50U6LvVi607IjI5CrNu+7gD2+mg0HtvShhbiCTUYxrP
-         flNg==
-X-Forwarded-Encrypted: i=1; AL+hErFhkaxVY0/FO7Xua8FwcQsVdcxiRGGhwic1J/ziUUUKUfHEVpdjifBdIpOw9HBzQr7mmsWqkJ4UB45BF/o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHubtj3H0sxsbCHjlfTlHX2OP14AXJsm3LXYsVkyDIyhx8iZrCS
-	TKfEVQosGFc1SBT7bo+MTU1SxDqFb4J4aTUrwkp8YjwRpRjlSb5QNayi
-X-Gm-Gg: AZFdTZdYLHGZVSXwYGJ/VZykeh85fhMpUs4J/cLL4HPzgWK/ZPkeJjBQFZHpDpfHX6a
-	LFKqhfcgqkzeedKkYuW6vajsiUl83biqE8DKKk2ynj/QjAK3pFwe6tHXMdQshXsTd3E3VPWtS1k
-	JyXOstv6F9Luq2V2/RBFhivBnuNvDJCQ1BmxVdN+MAIIUoxhzoTExGGTqWE/Y6v2NSkmFgv4eJM
-	EZ8UR+yu++uVy+2tKOFLNb50vTRBT9eSyvVeTxH6zaYDvGPweMClI2/Nd6FZ1+ppNGH8h/sfTZ5
-	YffF/ZzDkXxerdJJTo7YHzpJzKK/JAWlRfXjleSQmc1P5yBIYoOIqmjhB03V5gNKsO3gD9JLMvO
-	aP0l3UZT3j91shUjEOEU7j3vn3J9dMd5hKdgjdTdPi1/af+w25zLbAf608mx3oNWtXBUkIp8iHe
-	mLjzAkRQcJVek4E0elBVN8+x8Yrk6YVQDD2A1amMIujaaz1LQroWH7p7WS0cdVgqy8iMrN+XA3N
-	2WUeNy7kPfI15fZMpvHbCSD113rZYfNusrhzjtMx0h/f8pGYIrpNjgwUIzw1iC+OCt6Om4FKRko
-	5eW2jWoPlRKWa0mGVQjZCW3EdoLuVSHScrt/tKvh9LjjTDzw5h9wlSbWuNXmK6sgbwOTqJz6khA
-	uC5cNkzVZ+Rhg9zSWC9NmZJTdgRGsumRxX+YChAH2HVszKUb+
-X-Received: by 2002:a05:7300:f692:b0:38a:cc6b:bbbe with SMTP id 5a478bee46e88-38b2788a73emr22689040eec.18.1798307674388;
-        Sat, 26 Dec 2026 09:54:34 -0800 (PST)
+        bh=NkViYoew7X3VJSkf9gqjbj4Wrtro11JuMk3vRlTq9Ec=;
+        b=WZ0BKYZF+4miQRu9qgQjsWbNulk/BmxkcKnkLJJ+1wjwQ+jUXI1Vsu4A3TnPBust6i
+         njd0l2MUQyw+e/PZbFNasq68EDKo8s2duiUfCWLUpqtTstAcbBShA0VxrF5m1NQ5BWoF
+         yDBJ/nFMWa/sVvg/yZakrr5opkISGLho/nbmUOuzXs7r6Mer2nlbTYfsYEejb62PKUcV
+         VsIoLNs/p7PWwqfKN2jrETg4cAamVKf4MxfZ7CQhrNF27RjPqrrw/Tl7snpxFmKpgHS4
+         Fl/hMJDKaKd+k6kmkIkq48AtGYJfD9J3//ZrlhJrZdVi1Qz8ivDiYVk9Sfm86sfwHEdg
+         grLg==
+X-Forwarded-Encrypted: i=1; AL+hErFZ/1wrUFKDGiunZdzxEsAB0cMYikBr51w3saJoSFdcS3rXPPxfCJM1GQ0WZ2PaNN/FuU3US2HFi/AD8II=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFLo4Y1Xeu6nCjGzVUFCKmMMz0Ps96KCix4GQvVTeUHVFuDRLHF
+	lB8QDu21aPdbvqgs/LqV93ALLdUtVqTuKUnkA4qy6JhcEu87NpQGwly5
+X-Gm-Gg: AZFdTZfn7+LaHGEMGBcOkzsRdEov2oy2UOyqckJFzJxGUsSPsyVzzQ0eT3BRcA0KPTV
+	Sws8lsIbUYyNWqh856/9FkJDc9vglnzRUUeClPOqXphw6T0emNNDrE/CQCdWFmP1hK6vB0qewja
+	+Sf+EYy14krQjE6lbTveDL5dZSlkkOh/UDpPbENAdE8+5BLDACourUIrNmp18z5pY8nAay5xbCj
+	coVluIytwlvalozJekZcrJ9ROJffkxkuwBszvxPFELqHBWO7TZAOVSZXg+CQu9VRDaJ2O5kHD7Q
+	sI0FROcssyAF3LKcgz60V5CslcRa+LnmoFNtn3TMcyHjjIh+9jobOMdkptlpzAxFbsL+EUkh+SX
+	Y4JGfWAAzOJHRB6j5X5R0oSPuM1wpQ1nIbnwkRqdG0ocAQR1Y0oVXazzKmAtdU0VXf1e59PQk7+
+	0ZnnftQrRuEjkP/lkWvInLPcRIYeCQHsx7Q5+GW0PN9bfKhrSfoUUIU90IRLgt0/t9bovdl9bRC
+	GuLsoE7KC0IBWIryp5WJF2048AF8FC/6USkKE1sS3ePXFTlrNr4x66GgDzQevudfAGXzjpwcEJZ
+	F8tiTWqa1k1HOcd+bRQmB+YwlhY8Ghb1GjCKY7P5UVgv9HeOdXnQd5f0cWS6+WcRE3r+HGBZ06B
+	uBVIGfOriFKg9XFTV8obLvfOAiyPfOyhyEzvKNKV2I2c1bVNe
+X-Received: by 2002:a05:7300:115f:20b0:36c:a3ae:936e with SMTP id 5a478bee46e88-38ad4a4aeedmr16472467eec.5.1798307682885;
+        Sat, 26 Dec 2026 09:54:42 -0800 (PST)
 Received: from localhost.localdomain ([2405:201:301c:f8cd:550c:e6fd:8f14:e269])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d20786ef2sm25055411eec.7.2026.12.26.09.54.27
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d20786ef2sm25055411eec.7.2026.12.26.09.54.36
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 26 Dec 2026 09:54:34 -0800 (PST)
+        Sat, 26 Dec 2026 09:54:42 -0800 (PST)
 From: Aryan Sinha <sinha.aryan03@gmail.com>
 To: catalin.marinas@arm.com,
 	will@kernel.org,
@@ -100,9 +100,9 @@ Cc: fuad.tabba@linux.dev,
 	asahi@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Aryan Sinha <sinha.aryan03@gmail.com>
-Subject: [PATCH RFT 1/2] arm64: Add CPU part numbers for Apple M4 Pro, M4 Max and M5
-Date: Sat, 26 Dec 2026 23:23:58 +0530
-Message-ID: <d565eddfca839e4859a4af9fa8042a920ba2a2eb.1798307360.git.sinha.aryan03@gmail.com>
+Subject: [PATCH RFT 2/2] arm64: Apply Apple Silicon CPU workarounds to M4 Pro, M4 Max and M5
+Date: Sat, 26 Dec 2026 23:23:59 +0530
+Message-ID: <aff8135f718bcc6a27932ce5ecdf94f79d8dea1a.1798307360.git.sinha.aryan03@gmail.com>
 X-Mailer: git-send-email 2.46.0
 In-Reply-To: <cover.1798307360.git.sinha.aryan03@gmail.com>
 References: <cover.1798307360.git.sinha.aryan03@gmail.com>
@@ -117,58 +117,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add the part numbers and MIDR definitions of these CPUs, so that the CPU
-workarounds can identify them.
+Device trees of these Macs got merged for 7.5, but the CPUs are missing
+in the lists which KVM depends on.
 
-The numbers are from cpuid.h of xnu, where M4 Pro is called Brava S, M4
-Max is Brava C and M5 is Hidra. m1n1 is also having the same numbers.
+Apple CPUs do not advertise the GICv3 CPU interface in the ID registers,
+so without the list entry vgic_ich_vtr() gives 0. KVM then uses only one
+list register and traps all the common registers. The broken SEIS
+workaround is also not applied, and guests do not get a PMU.
 
-Link: https://github.com/apple-oss-distributions/xnu/blob/xnu-12377.121.6/osfmk/arm/cpuid.h
+Add them to apple_cpus and has_vgic_v3, same as it is done for the other
+Apple CPUs.
+
 Signed-off-by: Aryan Sinha <sinha.aryan03@gmail.com>
 ---
- arch/arm64/include/asm/cputype.h | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ arch/arm64/kernel/cpu_errata.c | 6 ++++++
+ arch/arm64/kernel/cpufeature.c | 6 ++++++
+ 2 files changed, 12 insertions(+)
 
-diff --git a/arch/arm64/include/asm/cputype.h b/arch/arm64/include/asm/cputype.h
-index 0cfa7b640..ce5ea439e 100644
---- a/arch/arm64/include/asm/cputype.h
-+++ b/arch/arm64/include/asm/cputype.h
-@@ -164,8 +164,14 @@
- #define APPLE_CPU_PART_M3_EVEREST_MAX	0x049
- #define APPLE_CPU_PART_M4_DONAN_ECORE	0x052
- #define APPLE_CPU_PART_M4_DONAN_PCORE	0x053
-+#define APPLE_CPU_PART_M4_PRO_BRAVA_ECORE	0x054
-+#define APPLE_CPU_PART_M4_PRO_BRAVA_PCORE	0x055
-+#define APPLE_CPU_PART_M4_MAX_BRAVA_ECORE	0x058
-+#define APPLE_CPU_PART_M4_MAX_BRAVA_PCORE	0x059
- #define APPLE_CPU_PART_A18_PRO_TAHITI_ECORE	0x060
- #define APPLE_CPU_PART_A18_PRO_TAHITI_PCORE	0x061
-+#define APPLE_CPU_PART_M5_HIDRA_ECORE	0x062
-+#define APPLE_CPU_PART_M5_HIDRA_PCORE	0x063
- #define APPLE_CPU_PART_M5_PRO_SOTRA_MCORE	0x064
- #define APPLE_CPU_PART_M5_PRO_SOTRA_PCORE	0x065
- 
-@@ -272,10 +278,20 @@
- #define MIDR_APPLE_M3_EVEREST_MAX MIDR_CPU_MODEL(ARM_CPU_IMP_APPLE, APPLE_CPU_PART_M3_EVEREST_MAX)
- #define MIDR_APPLE_M4_DONAN_ECORE MIDR_CPU_MODEL(ARM_CPU_IMP_APPLE, APPLE_CPU_PART_M4_DONAN_ECORE)
- #define MIDR_APPLE_M4_DONAN_PCORE MIDR_CPU_MODEL(ARM_CPU_IMP_APPLE, APPLE_CPU_PART_M4_DONAN_PCORE)
-+#define MIDR_APPLE_M4_PRO_BRAVA_ECORE \
-+	MIDR_CPU_MODEL(ARM_CPU_IMP_APPLE, APPLE_CPU_PART_M4_PRO_BRAVA_ECORE)
-+#define MIDR_APPLE_M4_PRO_BRAVA_PCORE \
-+	MIDR_CPU_MODEL(ARM_CPU_IMP_APPLE, APPLE_CPU_PART_M4_PRO_BRAVA_PCORE)
-+#define MIDR_APPLE_M4_MAX_BRAVA_ECORE \
-+	MIDR_CPU_MODEL(ARM_CPU_IMP_APPLE, APPLE_CPU_PART_M4_MAX_BRAVA_ECORE)
-+#define MIDR_APPLE_M4_MAX_BRAVA_PCORE \
-+	MIDR_CPU_MODEL(ARM_CPU_IMP_APPLE, APPLE_CPU_PART_M4_MAX_BRAVA_PCORE)
- #define MIDR_APPLE_A18_PRO_TAHITI_ECORE \
- 	MIDR_CPU_MODEL(ARM_CPU_IMP_APPLE, APPLE_CPU_PART_A18_PRO_TAHITI_ECORE)
- #define MIDR_APPLE_A18_PRO_TAHITI_PCORE \
- 	MIDR_CPU_MODEL(ARM_CPU_IMP_APPLE, APPLE_CPU_PART_A18_PRO_TAHITI_PCORE)
-+#define MIDR_APPLE_M5_HIDRA_ECORE MIDR_CPU_MODEL(ARM_CPU_IMP_APPLE, APPLE_CPU_PART_M5_HIDRA_ECORE)
-+#define MIDR_APPLE_M5_HIDRA_PCORE MIDR_CPU_MODEL(ARM_CPU_IMP_APPLE, APPLE_CPU_PART_M5_HIDRA_PCORE)
- #define MIDR_APPLE_M5_PRO_SOTRA_MCORE \
- 	MIDR_CPU_MODEL(ARM_CPU_IMP_APPLE, APPLE_CPU_PART_M5_PRO_SOTRA_MCORE)
- #define MIDR_APPLE_M5_PRO_SOTRA_PCORE \
+diff --git a/arch/arm64/kernel/cpu_errata.c b/arch/arm64/kernel/cpu_errata.c
+index 0ded97d7c..c1837dc40 100644
+--- a/arch/arm64/kernel/cpu_errata.c
++++ b/arch/arm64/kernel/cpu_errata.c
+@@ -325,8 +325,14 @@ static const struct midr_range apple_cpus[] = {
+ 	MIDR_ALL_VERSIONS(MIDR_APPLE_M3_EVEREST_MAX),
+ 	MIDR_ALL_VERSIONS(MIDR_APPLE_M4_DONAN_ECORE),
+ 	MIDR_ALL_VERSIONS(MIDR_APPLE_M4_DONAN_PCORE),
++	MIDR_ALL_VERSIONS(MIDR_APPLE_M4_PRO_BRAVA_ECORE),
++	MIDR_ALL_VERSIONS(MIDR_APPLE_M4_PRO_BRAVA_PCORE),
++	MIDR_ALL_VERSIONS(MIDR_APPLE_M4_MAX_BRAVA_ECORE),
++	MIDR_ALL_VERSIONS(MIDR_APPLE_M4_MAX_BRAVA_PCORE),
+ 	MIDR_ALL_VERSIONS(MIDR_APPLE_A18_PRO_TAHITI_ECORE),
+ 	MIDR_ALL_VERSIONS(MIDR_APPLE_A18_PRO_TAHITI_PCORE),
++	MIDR_ALL_VERSIONS(MIDR_APPLE_M5_HIDRA_ECORE),
++	MIDR_ALL_VERSIONS(MIDR_APPLE_M5_HIDRA_PCORE),
+ 	MIDR_ALL_VERSIONS(MIDR_APPLE_M5_PRO_SOTRA_MCORE),
+ 	MIDR_ALL_VERSIONS(MIDR_APPLE_M5_PRO_SOTRA_PCORE),
+ 	{},
+diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
+index 866385b49..acadf08d8 100644
+--- a/arch/arm64/kernel/cpufeature.c
++++ b/arch/arm64/kernel/cpufeature.c
+@@ -2213,8 +2213,14 @@ static bool can_trap_icv_dir_el1(const struct arm64_cpu_capabilities *entry,
+ 		MIDR_ALL_VERSIONS(MIDR_APPLE_M3_EVEREST_MAX),
+ 		MIDR_ALL_VERSIONS(MIDR_APPLE_M4_DONAN_ECORE),
+ 		MIDR_ALL_VERSIONS(MIDR_APPLE_M4_DONAN_PCORE),
++		MIDR_ALL_VERSIONS(MIDR_APPLE_M4_PRO_BRAVA_ECORE),
++		MIDR_ALL_VERSIONS(MIDR_APPLE_M4_PRO_BRAVA_PCORE),
++		MIDR_ALL_VERSIONS(MIDR_APPLE_M4_MAX_BRAVA_ECORE),
++		MIDR_ALL_VERSIONS(MIDR_APPLE_M4_MAX_BRAVA_PCORE),
+ 		MIDR_ALL_VERSIONS(MIDR_APPLE_A18_PRO_TAHITI_ECORE),
+ 		MIDR_ALL_VERSIONS(MIDR_APPLE_A18_PRO_TAHITI_PCORE),
++		MIDR_ALL_VERSIONS(MIDR_APPLE_M5_HIDRA_ECORE),
++		MIDR_ALL_VERSIONS(MIDR_APPLE_M5_HIDRA_PCORE),
+ 		MIDR_ALL_VERSIONS(MIDR_APPLE_M5_PRO_SOTRA_MCORE),
+ 		MIDR_ALL_VERSIONS(MIDR_APPLE_M5_PRO_SOTRA_PCORE),
+ 		{},
 -- 
 2.46.0
 
