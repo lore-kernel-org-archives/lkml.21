@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798278559;
-	b=tmeIEExi5WYWCENUVOpHeU4ImSb2NjUu3EWCvp99iLdiigVRekRhC4GsZh4ebfOsprE7
-	 CDswP1v62Htk3oocH4gszeTMq8dewmvRprw0GtE3900eEoqi5ZgBrLfhlKdNH7SkPwKa+
-	 OFJI5HJhNhp4ZLwkMzgp7a7W5SE0+6dHDVh9AWwjcEltd2hRru3CT7GW8tIoBt3FsGd4w
-	 yErN6Hg8Q8T8eNVaWZxw5bxjuRY8kAEqL0xzJOEoCtWb16W8rjiAzCQS2+R5Sb4deIM2Y
-	 WmGrzYP5FhCB+9OkQMlzo9TFFzyXciZIdBPR9NcqkOaXJDxE+1+Mja+F9jFLV4LCLZg==
+	t=1798278566;
+	b=rae4Lamva3IKklQ0GYuOOLRAmizXTK7L2R0HIuvb6JBwnxpWchgkq9d0Rs3N6ZGFFwM0
+	 Q0NeSg6LBEf5knZtbH0g85KyEjzWTBKTaEqGlAPxG1+1A2GNPcB2pGVCrI4Mc8WF8Q55P
+	 cgXK4+aJ0tIDPBMLhv4smjrfWqdczTByyPJGPECtVFkC3NvlFsG83Mj2On0vjqjgroVBE
+	 TIKTFa8UPcFfcK+xZHuqPHnmyU5xTjt1fIIDy3cNacrp9GCcbMqMW3z0fM5PKYpIe7MaR
+	 NKcZDz/hVobX+O/amkUni8OOwFqWo0xO8CWZ4LgMmQema7MD31CGqw7Xj7aD4bYQ/aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798278559;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798278566;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=EE4goYo8WPpW4j+sBW77EjNdff1mglsTuvWO/g2HuQk=;
-	b=QFHieuZf3klgMM6qY5lXvaO1YouGDFL0CyA6gLwyB1vQnqgiypBzmpKhOiNTPhazoKhV
-	 WcUcK/Q1RJs9rkNo1DE+LN4bTP1VBxuq7OsdNceJL9Obb4Lj6eKAYrJI41WRruKy7+bPx
-	 NVmN05N5z+SWwrDSy5tpY5PJd2ypRMcyIwYrczhpL3d+HXuSG1A4pGGIZCw3cEY1XtCRf
-	 /Kh6LLbp/qa+1xzep4EDYWXxJ7oTwhpV0Y5Hnq5hN06OCwLOeJePN/IWSt5lrgHMDnA+6
-	 ATigH3v5AWL/SwnXza584MsFmy0BDy2kXMjzHPLgeUBZlKTdsfYo9NgKFnQeXuZfS1A==
+	bh=9NJRC5vrY8VdqgY7FKFCaPuoochz+CflrZcXjEly7SQ=;
+	b=s3WZgtc/talXXEkGgvVer7oV33uZs32O0hcs4zBxbMBN2kJQbtwl/Bg1f+M0KtEq0/a9
+	 8949BklnjqT7uq73JDhuEFazEoTD+3tCZtWQZgWnAmm+sIRgJjL9iOjNy8uejUTwYWBGC
+	 TzUCrofKBLJc64sS6eF9KEDPyNEzUuHha2bQy2QU82aXGqr+G0urCOc6ZZzCKFdIRQBI6
+	 kr3psQGpMjd/xYwra+3InP8LrpM6D2OlwSuJEfqaJVq+mPvwjdvEvMaASRhLonSpsJOGH
+	 DaHB9k0BoqEYQaUhJNUZDzLBDmRIH6MnZ55k5nzeDqZ7DdCE4rDl0ialnTj2dMxkG6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wUIvK4TK;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ceh3doqL;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B19D606A320
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 09:49:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B19D606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A084606A31F
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 09:49:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A084606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wUIvK4TK
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f554371927so22731455ad.1
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 01:49:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ceh3doqL
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f715bcb8fcso24133135ad.0
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 01:49:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798278558; x=1798883358; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798278565; x=1798883365; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EE4goYo8WPpW4j+sBW77EjNdff1mglsTuvWO/g2HuQk=;
-        b=wUIvK4TKupYBZAPUbd3RvT1Q4X3D9Yr5s75idUEs2lt5zEBVntmGcxT3iukYsb/7+e
-         RfBHKo0vXlVaOnmmja0UX2WQPt9BM74GyenQEaUtUWa1+d2I5roB7sVdkEFC58azmygq
-         TrN0i7S5eiFxaFXLKMuU9BOoE+cTrUkBW4XOzYflHmDvWSytu687nf8C9eGOxI8Zq11U
-         AdvvP/NRu2FNVahMmN5ejjtgUSFPIWHIFNtPhC9FD+RjinL36PpTLJgSfyegi1Gw1QBv
-         cE6HL3oPF32+Lb+JUG7v8YC0egcpU+vQbcrSNrAj8A0lTpj9WL3+d7pNRGtW1IcR0JLi
-         MGqg==
+        bh=9NJRC5vrY8VdqgY7FKFCaPuoochz+CflrZcXjEly7SQ=;
+        b=Ceh3doqL798x/XihWM/FH5pRT25WKexbp4pw7hG17+giwJH+HLJUi2LxNPUQQqEn7c
+         xwHd46B3e1nS1YirX1db3+gek+tp+V3Ln2zaa16n/dKD0zHK5FK1JilCrxH2tqVfyM9G
+         T7VdW5r28J6SfZ5Nmgjv3ExWyy0huE3n5d7IV1/AZqti5W+XnMsDbRZjTKhpAIJSfxod
+         Si68QR6Hytd8rtZFTh+IFIHkGK+uUGhqnayCuW2tuFWSRJLURAXc8z71Ds8puKw1/aGz
+         SPIzfkdskbhntgJAGd64D6jG6C30U43W6aqW8W4zbG6jp20lxEyWyxFHiqtNLZmaodIS
+         Ntvg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798278558; x=1798883358;
+        d=1e100.net; s=20260707; t=1798278565; x=1798883365;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EE4goYo8WPpW4j+sBW77EjNdff1mglsTuvWO/g2HuQk=;
-        b=W5XRS67gM0UVN6qrArmG51IcNIx7ko0+DV/YR5eR78DEflXl2Zn1RSzC9QgZ33FEcA
-         cMP8oaPUr5nLl3k46aRS9zWwH8iiSk+ZN01x7iqsAGOsDU9kLn+NuP47DOKxMDPaD7zy
-         LyzdFFQvDHjABiFqqvikvvQw+5/zUvQtTZIhJUUfvXjbh0EgKnJWcIBQOhvSoFnqU4iw
-         v/KwF4GgIATB72Ky/MYtDjzCZV1mzxBedUFfujj57WarIYZW890Hnaseu1+RNJm+FEAI
-         jBA6TUgHL+2Giozw9XBU3JRbcnyqTR7Q5I91OjJQW56tKegVFK+Wutva5CCxEWrk3BfI
-         9p7A==
-X-Forwarded-Encrypted: i=1; AL+hErH6g9Mr5rEiZSabgNWScRmKlymTEnZbQh+qImkrBil4axRA5qBrcYSGXO0CnRolX9jj/QQKttLbP3l9tO4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHWuDjjO66MtbGjCHwSHP1igjjlI2lVYHdc+WJzHl0yOkvPIoXG
-	DGnvKSZwd6ccG2MnuBAQ3fD2godG6fFjSXpwFRi36uY5njC6SlY8VAKq
-X-Gm-Gg: AZFdTZftJQdZULl60ySn8tOlBZsGKgDQ3ENEhBQJBlX/hxFdYE8gQ7xYEiQ2mCMDtuN
-	4Oa7M0ch8pmvEUcmsyAn0cHpnnFPQEbpUV6pyNpTeRSQEpDNWUKp0iHwGTxnv5QpDbNo2mDX00m
-	PodEawwj0bozhTVMSEdawPf089ZTJ8Jc6LhxrXKKnTXQkLFg8MMihesYvMpBkUXwSrkHfhAjSrJ
-	s5QKjh7V87p5Xex+qwi8AWzM//EOmbPMSxIoqb/d3s/5eyDd0SXg7eV1BHyommBWmPK5HJbWENI
-	UX2BT3zW8AdYryqCjHR4dzPcJfRPsUFr4blyQlrf7Nvnc64DtmcXz6wRW+h9mQmCL2xYDr/okn3
-	RUm6eGY0tUsgnbNie3kjrNPvC4baqQhu7jjrnSmWxF/GZLqLeQ3RI0+dqRY6BOTW/IwNX+KDf0U
-	AUf5FvBdJRxHbWAoqLSdpOGMD0JaJKC1/KUco6Jcz6Pf/JQoxGN3SQDScyPwnb7kY53T5fWLsSc
-	w5Q/sjiC/3Fkss2YCM2u4TQ8tl3d/Mif1n+6NayJIPVTiQeDEvLbl8JkDuGEoIjXa2eQo+wBR81
-	TDboJzsFW7uYxnplWv23BQK5N+HeBUUSyUWNzilaJEz7xTR1mfOQfdyewoUTbGZBIvQ4lyhLaMh
-	ETo60wBePZMGTX1lAx0b4BfwiTxuuU+lTJQI7mykTgFDdbKHpQ4ZOW3h+WoBKg48P
-X-Received: by 2002:a17:902:bf05:b0:2f7:577f:ff1f with SMTP id d9443c01a7336-2f7659eb471mr69397675ad.34.1798278558371;
-        Sat, 26 Dec 2026 01:49:18 -0800 (PST)
+        bh=9NJRC5vrY8VdqgY7FKFCaPuoochz+CflrZcXjEly7SQ=;
+        b=oZ9G6/MQyo+gKbQhXBI+0A2Q10ffYCT/u54hssWGPC4RW+z1lgyXkoP1eiZ2SkwZpr
+         Ws3kvj5IzMYiq/RcTbkDkjdDVqeFTvsFgStvAMNWF8fxfdhzINxEDfjWgdW5wZuMAsk6
+         S1Zqik7aqDOyjzZOMs/MJcA1tWjjAxLVekXniv8BcvvmHeEO0OzP7pBh2iG2QIJZXIbr
+         PJR+jK1RmvkzPWPqiqIA+jy5Pb15j2OB+WBp+1fdjQ/1nNxZ/6TXdyEQ9LY0ux1ERw/m
+         ea336sa1dHP3V5AP+1dpxp8badR36U5H2TwGoJYhBEs8THBPGqnXbyiXgxwUfzlOHZo8
+         xMFA==
+X-Forwarded-Encrypted: i=1; AL+hErGsOpPakkF1Ix6RnSfs47Bs5eEVQpY0ctOKkO5ofC5V+wF6ZHsIhXTBoPJZLaoq/3fFnCkLPXslWBN23go=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFKbf2ytRGFNDRrMOOCqQ6NWRzWlxcQhQVSNjIXElhFNxIZmG1+
+	S48UnsqD7yAVaIuQ4XFhUIZAJj0mPu5DWIF9OJGO7TxRcejJ50PxNauN
+X-Gm-Gg: AZFdTZdh5+139Ry6u7k0L/RHB8zb5/SmwJhMoZBDCgJ5IVYWwHWy2+JbIeRb3eqUa+E
+	dNKI96SHSdNwhkJ60tcCyhmtp6hgZLFbF9MYff/bF+w89Qw3la5RVpheiQ4IlUSWPgPNPoB9JPK
+	7aKv8l8n+Gq8WWOo6KRAAMaRwOu42fr7FiQsGZOHtx7vubFa1H0E+dIyYF1t8PYvBSaFz1Ms40f
+	HoEscs038bCTDFXWVklq/qVUV6VVOKAGiNKAaw6I8kbSPFxBKiEcV5Zlx3nWIXykbDHzCGdI/pH
+	6Eeu+sEaLzg24rPZGNsU+cF8pUCGgBcvVtfZC/bBenGKvGDL47Phe3cWwdtxKtunMa2ssgIRUHw
+	clyefkZNcVDcV5OU3/U9X6tUc6H+wAQMpiGKXnlOOYEPHrdawwB5xwU4G3PDDLpTGmQfF0o7+eQ
+	zgkzX2DFnFCk/89OELxPUOBW87TW4eUplLdeAhbiTK6GAw71vOdhHHwHUcOrosUihfn4lJnk88E
+	18+wJhgFaNFKiNC2AYnm1FERAddPuMuZjZALRdUqmpnRn+0b/RFB+jv/hxYK3vkWdv3XpNvAZe3
+	7a7FQi+y8weCx0jsel9750yoqn64mpCG2/QdW4d/bVKrn3LIo6rde42XHwlsW3pOQUI1GbyWxJg
+	IK8F1qfkAX4csN5G6Gxeb1ivTSuGKz6LgaXtnl5Na4Z4Nw/GWZ7FnTGaVhQEY/dnOjSCxMew0uV
+	B6M7eJHj3PuQ==
+X-Received: by 2002:a17:903:230f:b0:2ef:e20f:3edf with SMTP id d9443c01a7336-2f7722e7751mr120121515ad.13.1798278565499;
+        Sat, 26 Dec 2026 01:49:25 -0800 (PST)
 Received: from kernel.. ([185.220.238.42])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f75afe41d3sm108568085ad.41.2026.12.26.01.49.12
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f75afe41d3sm108568085ad.41.2026.12.26.01.49.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 01:49:18 -0800 (PST)
+        Sat, 26 Dec 2026 01:49:24 -0800 (PST)
 From: Kunwu Chan <kunwu.chan@gmail.com>
 To: "Paul E . McKenney" <paulmck@kernel.org>
 Cc: Davidlohr Bueso <dave@stgolabs.net>,
@@ -101,9 +102,9 @@ Cc: Davidlohr Bueso <dave@stgolabs.net>,
 	rcu@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	Kunwu Chan <kunwu.chan@gmail.com>
-Subject: [PATCH v3 11/17] rcutorture: Add randomized bursts of expedited waits
-Date: Sat, 26 Dec 2026 17:47:59 +0800
-Message-ID: <20261226094805.1081268-9-kunwu.chan@gmail.com>
+Subject: [PATCH v3 12/17] rcutorture: Check NMI coverage
+Date: Sat, 26 Dec 2026 17:48:00 +0800
+Message-ID: <20261226094805.1081268-10-kunwu.chan@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261226091355.1070781-1-kunwu.chan@gmail.com>
 References: <20261226091355.1070781-1-kunwu.chan@gmail.com>
@@ -118,152 +119,168 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Exercise the idle SRCU expedited fast path with back-to-back waits
-from the same torture writer. When an iteration selects a synchronous
-expedited update, choose one to gp_exp_burst wait operations. This lets
-one run exercise both single waits and longer bursts without the usual
-writer delay between waits. Default to one wait.
+A kvm.sh run can succeed without exercising the requested NMI path.
+Check the saved scenario log after the run so the tester can choose
+reader coverage, callback coverage or both.
 
-Put the old object into the retirement pipeline after the first wait
-and advance the pipeline after every extra wait. The writer replaces
-one object per iteration, so the pipe check can miss a premature
-return from an extra wait while a reader holds the current object.
+Periodic statistics use printk continuations and can split across
+console lines. Emit a single NMI coverage summary after the perf
+events and statistics thread stop and the callback barrier completes.
 
-Report a Tasks RCU quiescent state between waits because a long
-burst can keep the writer away from stutter_wait(). Tiny RCU has no
-GP sequence number for the forward-progress test, so also check for
-completed waits when bursts are enabled.
+Require one valid summary followed by SUCCESS from the same flavor.
+Return 0 when the requested activity was observed, 4 when a successful
+run lacked it, or 1 when the log or run failed a check.
 
-Suggested-by: Paul E. McKenney <paulmck@kernel.org>
+Accept the optional printk priority prefix used with
+console_msg_format=syslog when reading the final records. Recognize
+malformed summary markers as candidates and reject them even when
+the log also contains a valid summary.
+
 Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
 ---
-Changes in v3
-  - Report a Tasks RCU quiescent state between expedited waits
-    even when cond_resched() does not schedule.
-  - On Tiny RCU with gp_exp_burst > 1, count completed writer waits
-    as progress even when the version stays fixed.
-
 Changes in v2
-  - Randomize the burst length when gp_exp_burst exceeds one, using it
-    as the cap on the total number of wait operations.
-  - Explain what the pipe check can miss during extra waits.
+  - Document post-run usage and SKIP.
+  - Accept syslog prefixes and reject malformed summary markers even
+    when a valid summary follows.
 
- .../admin-guide/kernel-parameters.txt         |  7 +++++
- kernel/rcu/rcutorture.c                       | 26 +++++++++++++++----
- 2 files changed, 28 insertions(+), 5 deletions(-)
+ kernel/rcu/rcutorture.c                       | 22 +++++
+ .../rcutorture/bin/kvm-recheck-nmi.sh         | 88 +++++++++++++++++++
+ 2 files changed, 110 insertions(+)
+ create mode 100755 tools/testing/selftests/rcutorture/bin/kvm-recheck-nmi.sh
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index a49523c52c759..047185af6ad7d 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -6148,6 +6148,13 @@ Kernel parameters
- 	rcutorture.gp_exp= [KNL]
- 			Use expedited update-side primitives, if available.
- 
-+	rcutorture.gp_exp_burst= [KNL]
-+			Maximum number of consecutive synchronous expedited
-+			update operations per writer iteration. When the writer
-+			selects this operation, it randomly chooses a count
-+			from one to this maximum. Defaults to one. Values below
-+			one are treated as one.
-+
- 	rcutorture.gp_normal= [KNL]
- 			Use normal (non-expedited) asynchronous
- 			update-side primitives, if available.
 diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
-index 9781b7164b94d..af25b8c46369b 100644
+index af25b8c46369b..1411d2ba49e26 100644
 --- a/kernel/rcu/rcutorture.c
 +++ b/kernel/rcu/rcutorture.c
-@@ -102,6 +102,8 @@ torture_param(int, gp_cond_wi, 16 * USEC_PER_SEC / HZ,
- torture_param(int, gp_cond_wi_exp, 128,
- 		   "Wait interval for expedited conditional grace periods, us (default 128 us)");
- torture_param(bool, gp_exp, false, "Use expedited GP wait primitives");
-+torture_param(int, gp_exp_burst, 1,
-+	      "Maximum consecutive expedited wait operations per writer iteration");
- torture_param(bool, gp_normal, false, "Use normal (non-expedited) GP wait primitives");
- torture_param(bool, gp_poll, false, "Use polling GP wait primitives");
- torture_param(bool, gp_poll_exp, false, "Use polling expedited GP wait primitives");
-@@ -1837,6 +1839,7 @@ rcu_torture_writer(void *arg)
- 	unsigned long cookie;
- 	struct rcu_gp_seq cookie_full;
- 	int expediting = 0;
-+	int extra_waits;
- 	unsigned long gp_snap;
- 	unsigned long gp_snap1;
- 	struct rcu_gp_seq gp_snap_full;
-@@ -1963,8 +1966,17 @@ rcu_torture_writer(void *arg)
- 				break;
- 			case RTWS_EXP_SYNC:
- 				rcu_torture_writer_state = RTWS_EXP_SYNC;
-+				/* Retire the old object even at shutdown. */
- 				do_rtws_sync(&rand, cur_ops->exp_sync);
- 				rcu_torture_pipe_update(old_rp);
-+				extra_waits = 0;
-+				if (gp_exp_burst > 1)
-+					extra_waits = torture_random(&rand) % gp_exp_burst;
-+				for (i = 0; i < extra_waits && !torture_must_stop(); i++) {
-+					cond_resched_tasks_rcu_qs();
-+					do_rtws_sync(&rand, cur_ops->exp_sync);
-+					rcu_torture_pipe_update(NULL);
-+				}
- 				break;
- 			case RTWS_COND_GET:
- 				rcu_torture_writer_state = RTWS_COND_GET;
-@@ -3534,8 +3546,7 @@ static void rcu_torture_mem_dump_obj(void)
- static void
- rcu_torture_print_module_parms(struct rcu_torture_ops *cur_ops, const char *tag)
- {
--	pr_alert("%s" TORTURE_FLAG
--		 "--- %s: nreaders=%d nwriters=%d nfakewriters=%d "
-+	pr_alert("%s%s--- %s: nreaders=%d nwriters=%d nfakewriters=%d gp_exp_burst=%d "
- 		 "stat_interval=%d verbose=%d test_no_idle_hz=%d "
- 		 "shuffle_interval=%d stutter=%d irqreader=%d "
- 		 "fqs_duration=%d fqs_holdoff=%d fqs_stutter=%d "
-@@ -3550,8 +3561,8 @@ rcu_torture_print_module_parms(struct rcu_torture_ops *cur_ops, const char *tag)
- 		 "nocbs_nthreads=%d nocbs_toggle=%d "
- 		 "test_nmis=%d nmi_calls=%d "
- 		 "preempt_duration=%d preempt_interval=%d n_up_down=%d\n",
--		 torture_type, tag, nrealreaders, nwriters, nrealfakewriters,
--		 stat_interval, verbose, test_no_idle_hz, shuffle_interval,
-+		 torture_type, TORTURE_FLAG, tag, nrealreaders, nwriters, nrealfakewriters,
-+		 gp_exp_burst, stat_interval, verbose, test_no_idle_hz, shuffle_interval,
- 		 stutter, irqreader, fqs_duration, fqs_holdoff, fqs_stutter,
- 		 test_boost, cur_ops->can_boost,
- 		 test_boost_interval, test_boost_duration, test_boost_holdoff, shutdown_secs,
-@@ -3895,6 +3906,7 @@ static unsigned long rcu_torture_fwd_prog_cbfree(struct rcu_fwd *rfp)
- static void rcu_torture_fwd_prog_nr(struct rcu_fwd *rfp,
- 				    int *tested, int *tested_tries)
- {
-+	bool check_wgps = IS_ENABLED(CONFIG_TINY_RCU) && gp_exp_burst > 1;
- 	unsigned long cver;
- 	unsigned long dur;
- 	struct fwd_cb_state fcs;
-@@ -3905,6 +3917,7 @@ static void rcu_torture_fwd_prog_nr(struct rcu_fwd *rfp,
- 	bool selfpropcb = false;
- 	unsigned long stopat;
- 	static DEFINE_TORTURE_RANDOM(trs);
-+	unsigned long wgps;
+@@ -3476,6 +3476,27 @@ rcu_torture_stats_print(void)
+ 	writer_snap_valid = rtcp != NULL;
+ }
  
- 	pr_alert("%s: Starting forward-progress test %d\n", __func__, rfp->rcu_fwd_id);
- 	if (!cur_ops->sync)
-@@ -3923,6 +3936,8 @@ static void rcu_torture_fwd_prog_nr(struct rcu_fwd *rfp,
- 	}
- 	cver = READ_ONCE(rcu_torture_current_version);
- 	gps = cur_ops->get_gp_seq();
-+	/* Tiny RCU reports no GP sequence and a burst can outlast this test. */
-+	wgps = check_wgps ? READ_ONCE(rcu_torture_writer_gp_completed) : 0;
- 	sd = cur_ops->stall_dur() + 1;
- 	sd4 = (sd + fwd_progress_div - 1) / fwd_progress_div;
- 	dur = sd4 + torture_random(&trs) % (sd - sd4);
-@@ -3944,7 +3959,8 @@ static void rcu_torture_fwd_prog_nr(struct rcu_fwd *rfp,
- 		(*tested)++;
- 		cver = READ_ONCE(rcu_torture_current_version) - cver;
- 		gps = rcutorture_seq_diff(cur_ops->get_gp_seq(), gps);
--		WARN_ON(!cver && gps < 2);
-+		WARN_ON(!cver && gps < 2 &&
-+			(!check_wgps || wgps == READ_ONCE(rcu_torture_writer_gp_completed)));
- 		pr_alert("%s: %d Duration %ld cver %ld gps %ld\n", __func__,
- 			 rfp->rcu_fwd_id, dur, cver, gps);
- 	}
++/* Print one complete record after the NMI sources stop and callbacks drain. */
++static void rcu_torture_nmi_coverage_print(void)
++{
++	unsigned long count, samples = 0;
++	unsigned int too_old = 0;
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(rcu_torture_nmi_pipe); i++) {
++		count = atomic_long_read(&rcu_torture_nmi_pipe[i]);
++		samples += count;
++		if (i > 1 && count)
++			too_old = 1;
++	}
++	pr_alert("%s%s NMI coverage: reads=%lu samples=%lu too-old=%u calls=%lu callbacks=%lu\n",
++		 torture_type, TORTURE_FLAG,
++		 (unsigned long)atomic_long_read(&n_rcu_torture_nmi_read),
++		 samples, too_old,
++		 (unsigned long)atomic_long_read(&n_rcu_torture_nmi_call),
++		 (unsigned long)atomic_long_read(&n_rcu_torture_nmi_cb));
++}
++
+ /*
+  * Periodically prints torture statistics, if periodic statistics printing
+  * was specified via the stat_interval module parameter.
+@@ -4743,6 +4764,7 @@ rcu_torture_cleanup(void)
+ 	rcu_torture_mem_dump_obj();
+ 
+ 	rcu_torture_stats_print();  /* -After- the stats thread is stopped! */
++	rcu_torture_nmi_coverage_print();
+ 
+ 	if (err_segs_recorded) {
+ 		pr_alert("Failure/close-call rcutorture reader segments:\n");
+diff --git a/tools/testing/selftests/rcutorture/bin/kvm-recheck-nmi.sh b/tools/testing/selftests/rcutorture/bin/kvm-recheck-nmi.sh
+new file mode 100755
+index 0000000000000..04476b07a0e3b
+--- /dev/null
++++ b/tools/testing/selftests/rcutorture/bin/kvm-recheck-nmi.sh
+@@ -0,0 +1,88 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0-only
++#
++# Check NMI coverage after a kvm.sh run.
++# Usage: kvm-recheck-nmi.sh resdir [readers|calls|both]
++#
++# Pass the scenario result directory containing console.log. rcutorture
++# prints the final counts after the NMI sources stop and pending callbacks
++# drain. The log must contain exactly one final NMI coverage summary
++# followed by SUCCESS from the same torture flavor.
++#
++# readers requires at least one protected object sampled from NMI.
++# calls requires at least one callback submitted from NMI and a matching
++# number of completions. both (the default) requires both.
++#
++# Exit 0 if a successful run has the requested coverage. Exit 4 (SKIP)
++# if the run succeeded with a valid summary but lacked that coverage.
++# SKIP alone does not tell us whether the guest supports NMIs. Exit 1
++# if the run failed, a required record is missing or invalid, or a
++# counter check failed.
++#
++# Author: Kunwu Chan <kunwu.chan@gmail.com>
++
++resdir="${1-}"
++mode="${2-both}"
++case "$mode" in
++readers|calls|both) ;;
++*) echo "Usage: $0 resdir [readers|calls|both]" >&2; exit 1 ;;
++esac
++if test -z "$resdir" || test ! -f "$resdir/console.log" ||
++   test ! -r "$resdir/console.log"
++then
++	echo "FAIL: unreadable console.log in $resdir" >&2
++	exit 1
++fi
++
++LC_ALL=C awk -v mode="$mode" '
++function fail(message) { print "FAIL: " message; exit 1 }
++function skip(message) { print "SKIP: " message; exit 4 }
++{
++	sub(/\r$/, "")
++	sub(/^<[0-9]+>/, "")
++	sub(/^\[[[:space:]]*[0-9]+\.[0-9]+\][[:space:]]*/, "")
++	sub(/^\[[[:space:]]*[CT][0-9]+\][[:space:]]*/, "")
++}
++/printk messages dropped/ { dropped = 1 }
++/^[^[:space:]]+-torture:[[:space:]]+NMI coverage([[:space:]:]|$)/ {
++	if (++summaries != 1 || results || NF != 8 || $3 != "coverage:" ||
++	    $4 !~ /^reads=(0|[1-9][0-9]*)$/ ||
++	    $5 !~ /^samples=(0|[1-9][0-9]*)$/ ||
++	    $6 !~ /^too-old=[01]$/ ||
++	    $7 !~ /^calls=(0|[1-9][0-9]*)$/ ||
++	    $8 !~ /^callbacks=(0|[1-9][0-9]*)$/) {
++		malformed = 1
++		next
++	}
++	flavor = $1
++	reads = substr($4, 7)
++	samples = substr($5, 9)
++	too_old = ($6 == "too-old=1")
++	calls = substr($7, 7)
++	callbacks = substr($8, 11)
++}
++/^[^[:space:]]+-torture:(---)?[[:space:]]+End of test:/ {
++	result_flavor = $1
++	sub(/---$/, "", result_flavor)
++	if (++results != 1 || result_flavor != flavor || $5 !~ /^SUCCESS:?$/)
++		bad_result = 1
++}
++END {
++	if (dropped) fail("console reports dropped printk messages")
++	if (!summaries) fail("missing final NMI coverage summary")
++	if (malformed) fail("invalid, duplicate or misplaced NMI coverage summary")
++	if (bad_result || !results) fail("missing matching successful test completion")
++	if (too_old) fail("NMI reader observed a too-old object")
++	# Compare decimal strings exactly, including counts beyond awk precision.
++	if (length(samples) > length(reads) ||
++	    (length(samples) == length(reads) && "n" samples > "n" reads))
++		fail("NMI object samples exceed reader count")
++	if (mode != "readers" && "n" calls != "n" callbacks)
++		fail("NMI callback count differs after cleanup")
++	if (mode != "calls" && samples == "0")
++		skip("no protected object sampled from NMI")
++	if (mode != "readers" && calls == "0")
++		skip("no callback submitted from NMI")
++	printf "PASS: NMI reads=%s object-samples=%s calls=%s callbacks=%s\n", \
++		reads, samples, calls, callbacks
++}' < "$resdir/console.log"
 -- 
 2.43.0
