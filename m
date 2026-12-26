@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798273488;
-	b=MtKFgh8f5qY0EV3NsfBkcFEHL02X/EXuOROAYoCROZQFP2rZQyZPZAQSgwXgPNXOuaAb
-	 MWL3/wJj28UtfZiMuKxcWKTnoFPStFyduRKP4iCHMrjXloRvfEK+BkHtVxUXCtvU6KAmw
-	 FAsi/23TOtbl+6XMVLuennrI1Fz+JlcyVeppag3YFjTRbFhPIcHlxiijoYH0yQnIToOR+
-	 pVyV8HDgl4D89gEwOiDMTgrnXzjaNMRc+M/fU3quziYe1vp7B6cbZjTESztCnzdv23x4r
-	 MwhK8o2sWa42bxPqaGNxNPoZYS+SMWkC577iZtqRzFpLTixXmcwTkJJGpO+ermXY7KQ==
+	t=1798273487;
+	b=YFr+93iC+gdG92LOI4dSesDzK7SFckywIsQFT1P29gQP9v3f4uFfWOeKVyfl7bweLCjt
+	 QfDqWKNvtE9sEKdZJ5Vx8M+7nv2f9dndcHgyUEst7/4mfZv19OO3sL31YmKOx74lvnQrg
+	 lxXkKl5rzoss54FdSvJOdJ4UzTSdmlK5Sco6z4lYhXIIY7n/XoiWJFER0EWmmIbFwjkxF
+	 FzpMR5bH4flvAtma+MNkk4ngh98GkG6qe/8IemlGEKagSvdlcK9kcx1tgyb4/TbYGqlFa
+	 bfFNHGYeP/x3bojx3+zW6UDCVoV76vOxcrCu28lz4cVGQLgOQkNdZWaPGAZcoz82BTQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798273488;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VutDV+IntVwdkeVc3tr3j/kp5VWrIrBfYK/h16cypdo=;
-	b=ivDNk8JOpVRLRyYUTUwiL2MQgkGMpIBoONPtxLf3ckTu6u/OgpkpKTRwBmljAH2PjVBb
-	 WdVEbRJWQkQYzaCrEunG8ztNa/fChGUdRHKSGOqik1Qbn13AGrLkJHpUEjeMOIofCEukM
-	 Zks9UFMNn8f3R6LMUG/dhTotvtwB8GB3GKrVZ1a97QyQMDYLe98FayZ3UTxS3quSSVZhW
-	 VwZBzUHPh0nm7+Tz/8PilYMnJx2/HslybuPzsMbEsjHROca6bpR1qHK5j7B84RFRxYbIF
-	 EgHO3XIuj3xcK6/VBXU+KWDm9kqSk7h9od1wBAI5hnpZGvy1PHA8OnRwRn8n2C8urGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798273487;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=nrHW5DymS8L0NPvKpylmwUbui0iMUxdFiEeS3szKGY4=;
+	b=ZglHKJfgSsLIF73HwiBPZspG1R8Lqh0vwWUTNSFuwik9hoqLIZ4OuphUA1R0lRYmsanG
+	 s02jdvQHrJgcH1Yq0Go2KGXP65wOxnLzsEEH/THlsQoSRCGVkOjxXW+fJGDfdqgH+rcIH
+	 9IdE6Y+WPCcKsl5PURZiWGlzBIVR7DE97nPSmwWBEr8HQ2lW/COmIQfUHeO4eas4XlDSr
+	 wWzt8MfzjaJ/zoEvUqWqI3GM8xiJpDJC9/yC07FwhE6lAnJs9gR39X93HZBg/R8Eklbhs
+	 ngqWKzm6gsd+/Vv2lj2+r4RM2nkuLLxYelxyvwC00Ved3vGw1SekhFkUFjYqVlBtkdA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NcJ6CWIS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=at662D4R;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F404606A333;
-	Sat, 26 Dec 2026 08:24:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A95D0606A31A;
+	Sat, 26 Dec 2026 08:24:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NcJ6CWIS
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=at662D4R
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798273488;
-	b=LFGA6CPp4bcgPp8F3X+RjDDLqbsA9XuUM4+0dQV4llKUaN8QQzXIoLpL+yYrCYC1Nt7Z
-	 Cp3uSQr69BaFjvnh+PBScSItVP6hud6PZRbd/qrSPGec/9MWSFc80JE6qD7nMwFk5wako
-	 EUUxn2mS0GJwzAXyHAhUYqgr1s877Cd4tBMKzqpYZyQ+mhdhkUDhu0QyJfrWenE/JgBUJ
-	 ZolCYlq1JH9F5YoaedWfn8R3IEe7iz1RLovXhlthL/Pe5gUZh++UnQ/2Db63DtT/bWM0J
-	 GXMcmF4jmkP4kyZlUqxw4qF3LlERPvWf5dM3+WXFYJUHryKMqmuq9A+1oHa8QYDt3ZA==
+	t=1798273487;
+	b=DycM24eWiXb1dhkT4IVMYzSJ0stXRQEfHAZNoGhcWp8l/RX3Gdll+GHG91Meuq63RVhg
+	 0g5rWkrObnQnOWUpD3BliWCdpFl1b+pUhDzQbZ1x+3VCuEH0aDxD50Az1CvY66dnZpLOr
+	 rV7Vo+QfNMfADmCnrIoErU4CN+mEopAjJYxfv23dF6ZMUr48CCpzhPq8KiYMnJVp03+4y
+	 FXObXyq9RDxwOVJYL5yM5LfHOYmwbPaHkwtB4BrnUYor3ZLH3JzFZOlLtwVVNcaSWWYkz
+	 4u+4fa9+pIqGS55TAVzjp0xxc8Wswjrp3CYF2MHCTnb2ThpNm+5o1WCW9qbFtNqh0OA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798273488;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VutDV+IntVwdkeVc3tr3j/kp5VWrIrBfYK/h16cypdo=;
-	b=Lf3sQhlK7h02XgeCL4IJffZXeH4UDWpc0Z7pv2vMfAdqkCEwIMwDYOp8HWf/mAtmrBF1
-	 lt+CrCtHgGlUHF4AKD6Q5k3pvNReqfioZUymUppxgmtnRQGMod1ssscepB1mxlpBTdT/h
-	 /eJcXcRI6LdR0uAfiTwxPlpkmrjTSYR259lQ1jAWK8cWTt0YnyTSTfOVp6l0rnb9aT0LB
-	 /+9hi0PQYlICxYWj/sNhKUpOYcHvEKV48S0zE6o43Scga34v8P2fIWhfM6odivuiN1GQ4
-	 YLAlBJCs1c4hOmHTgzZtB6EjxZppsfnm43ZtkK1WemD9r27q70r5y+NwOpFP96hM01A==
+	c=relaxed/relaxed; t=1798273487;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=nrHW5DymS8L0NPvKpylmwUbui0iMUxdFiEeS3szKGY4=;
+	b=28PcDTBereofsVzRMfe7LfBrJn3ZuSqO9I5tTCKanK2tiq0Q8IJRwJwUHkD6mm05Yg/5
+	 rAeWYG/RzflncVvJPnpe1Er6tP24EFIjAyrwdziFQ2TnRoU3P1XoiRzDpyt7r76aUJvh3
+	 YdST4rHGqHTt/F3g+VA38RU2UrJQZAonlPOp41zyVo+/nEmenXANJlbcx7JI30uuGAuAH
+	 4Fhk90gwfcvEGvgvoXrcFKgL5ee5N4DMTIOkuEJb+DxYBar4DdvcsZT/lNcZBP+U6u99z
+	 IjK3008e9xeLPcTKukKlr7J8ypWDw+vRRNnHACg7YuaRbK1tcMBe/QVlQ9pzlZsGqGw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 07E9D1F000DC;
-	Sat, 26 Dec 2026 08:24:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798273488;
-	bh=VutDV+IntVwdkeVc3tr3j/kp5VWrIrBfYK/h16cypdo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=NcJ6CWIS++PlyU7PWTrI/fbinjSKNjaUn6b4IsBH43bAYshNbIltnXX/mr7vh2CB2
-	 8FlBwUya5wy4qmGPOI2Hf7nPG/On4kT1K3+oJp+o1eB0cWI+PAn22h0WLDc1oLx5Ts
-	 Tf2g6YQuA2dCiJBkqvIUVOQrADPxCr2nHk9sCVrB7CyYdO+UDx5qMd++KFPIpSi9D1
-	 xz+ZDG6rGNxwvKH+nboTnKyLdb3dBvlkZoSYvjY4EY64r8XgCrxZSjIPOJ5Uq3mpzQ
-	 pdCy77ip+s2WMpivA7MrgscvyTtNjz6cFulDmrcLB/R57DT0zU1SbVu0qhDtUI/4DZ
-	 93ScvQ8qLd6Rw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 87AEC57B9D;
+	by smtp.kernel.org (Postfix) with ESMTPS id 9EBB81F000DA;
 	Sat, 26 Dec 2026 08:24:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798273487;
+	bh=nrHW5DymS8L0NPvKpylmwUbui0iMUxdFiEeS3szKGY4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=at662D4Rj95JhSRpHHHFHNOX9BSBeakatiiiamD+dRHbU8qUtKiHYclpwQ4aOqCgv
+	 vpbdHCJugpmfxeUfOJ9n6BHicaJ4hVuIUvfY0T855/4/R84NhfOeJMHI36GdrraXME
+	 oWS7XhtHxOeDyQMD65qwWhsNi3JnCeD8q+4D8Uowj1kS9JQFlAX15U/avYX9xdmz91
+	 bNiU1o+IptT8CFnEitemvwbYUMUk2blxOgjlbXap62aikNQ1Ct4ou/hJs+ALCMgFBA
+	 JGlPB0DhPrV+XiHBnvbgasifUwTnOqEStab5BIzvQt2Xrg22wm5FpXO21S/QxWt7fe
+	 GaO3sdbwH6gbg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id F09CA57B99;
+	Sat, 26 Dec 2026 08:24:45 +0000 (UTC)
 From: Vyacheslav Yurkov via B4 Relay <devnull+V.Yurkov.EXT.bruker.com@kernel.org>
-Date: Sat, 26 Dec 2026 08:24:37 +0000
-Subject: [PATCH v5 2/2] bus: Add Altera AXI Timeout Bridge driver
+Subject: [PATCH v5 0/2] Add Altera timeout bridge driver
+Date: Sat, 26 Dec 2026 08:24:35 +0000
+Message-Id: <20261226-feature-timeout-ip-v5-0-8bdfccb30891@bruker.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,332 +84,84 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-feature-timeout-ip-v5-2-8bdfccb30891@bruker.com>
-References: <20261226-feature-timeout-ip-v5-0-8bdfccb30891@bruker.com>
-In-Reply-To: <20261226-feature-timeout-ip-v5-0-8bdfccb30891@bruker.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAMN5L2sC/33NTQ6CMBCG4auYrq3pTFugrryHcVHKVBujkPITj
+ eHuFjdoIC7fL5lnXqylGKhl+82LRRpCG+p7Cr3dMHex9zPxUKVmKDADIST3ZLs+Eu/Cjeq+46H
+ huTUyk6IiNIalwyaSD48PejylvoS2q+Pz82OAaf3LDcAFLwqZOwlQ6RwOZeyvFHeuvrHJG/DLQ
+ Fg1MBlWyLwkURgNxcKQswEoVg05Gd47lyllvaaFoWYDUa0aajIsGF2CzbTCH2Mcxzd/ytuRgQE
+ AAA==
+X-Change-ID: 20261003-feature-timeout-ip-7a93630de299
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>
 Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Vyacheslav Yurkov <uvv.mail@gmail.com>, 
  Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798273485; l=10328;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798273485; l=2156;
  i=V.Yurkov.EXT@bruker.com; s=20260318; h=from:subject:message-id;
- bh=Psbn0XguQgMSkkzyZDD/9mIHuECt1t21lkO0H8wlBiY=;
- b=qvfQOVyGu9gIAAvyPQusSX1EU62Lg4BYcZtV0MJeI2EosUmwORJ+uxhdpLJUPIdcWza0zCUAA
- EORqt5/MVo7D5iHeAN42hDGuCiOyarJeXJPBRQIHJj8EmQH32Ao3gwV
+ bh=G/CsrVlDY+ASoXLumzlF4r3Gz+sMB3adVsWmb6X5p0s=;
+ b=6QJS9L52TjNrvl3uMG+5JoOZLkAp4X36cdylRG6FDKqQES/SudIHcba21f1rSF6u2XN/uoIov
+ koIAf3eR78IA+KAp95XnnQcozpOIsXqxbDuw5X28R1SAYelBxPw5Vcf
 X-Developer-Key: i=V.Yurkov.EXT@bruker.com; a=ed25519;
  pk=snJmgYVOKlp7aQtK9tWnEI7QTYxpPpJJvxdVsnxA7Fk=
 X-Endpoint-Received: by B4 Relay for V.Yurkov.EXT@bruker.com/20260318 with
  auth_id=686
 X-Original-From: Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>
 Reply-To: V.Yurkov.EXT@bruker.com
-Content-Transfer-Encoding: 8bit
 
-From: Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>
+This series adds support for the Altera's AXI Timeout Bridge IP. 
 
-The Altera AXI Timeout Bridge sits between an AXI host and peripherals
-in the FPGA fabric. When a peripheral fails to respond, the bridge
-completes the transaction with an error response instead of letting
-the host hang, raises an interrupt, and latches the address of the
-timed-out transaction.
+The timeout bridge connects an Axi bus to the HPS and provides a
+downstream address space for devices implemented in the FPGA. The
+bridge also exposes status information and generates an interrupt when
+a timeout occurs.
 
-Add a driver that populates the peripherals behind the bridge as child
-devices and handles the timeout interrupt. On each timeout, the driver
-logs the address, clears the interrupt, and notifies user space through
-sysfs:
+The driver registers the timeout bridge as a bus and allows child
+devices behind the bridge to be described as the child nodes in the
+device tree.
 
-  irq_count             number of timeouts since the driver was bound
-  last_timeout_address  address of the most recent timed-out transaction
-
-last_timeout_address supports poll(), so a monitoring application can
-wait for timeouts without busy-polling.
-The sysfs group is registered manually in order to get the kernfs node
-in probe, .dev_groups would register it after the probe is already done.
-
-On the host, the error response is reported as an external abort.
+The latest bridge documentation (as of November 2026):
+https://docs.altera.com/r/docs/683609/26.1/quartus-prime-pro-edition-user-guide-platform-designer/axi-timeout-bridge-ip
 
 Signed-off-by: Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>
 ---
+Changes in v5:
+- Use scoped_guard macro for the spinlock
+- Link to v4: https://lore.kernel.org/r/20261224-feature-timeout-ip-v4-0-aa195b1a6542@bruker.com
+
+Changes in v4:
+- Adjust compatible string to the Quartus version
+- Use a new devm_kzalloc_obj.
+- Link to v3: https://lore.kernel.org/r/20261120-feature-timeout-ip-v3-0-affcc644af5e@bruker.com
+
+Changes in v3:
+- Addressed sashiko findings.
+- Link to v2: https://lore.kernel.org/r/20261021-feature-timeout-ip-v2-0-a037be089518@bruker.com
+
+Changes in v2:
+- Address review notes
+- Simplify error handling
+- Provide better description for DT Schema
+- Link to v1: https://lore.kernel.org/r/20261003-feature-timeout-ip-v1-0-8837c311d571@bruker.com
+
+---
+Vyacheslav Yurkov (2):
+      dt-bindings: bus: Add Altera AXI Timeout Bridge
+      bus: Add Altera AXI Timeout Bridge driver
+
  .../ABI/testing/sysfs-driver-altera-timeout-bridge |  21 +++
+ .../bindings/bus/altr,axi-timeout-bridge-22.2.yaml |  86 ++++++++++
  MAINTAINERS                                        |   7 +
  drivers/bus/Kconfig                                |  13 ++
  drivers/bus/Makefile                               |   1 +
  drivers/bus/altera-timeout-bridge.c                | 183 +++++++++++++++++++++
- 5 files changed, 225 insertions(+)
+ 6 files changed, 311 insertions(+)
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261003-feature-timeout-ip-7a93630de299
 
-diff --git a/Documentation/ABI/testing/sysfs-driver-altera-timeout-bridge b/Documentation/ABI/testing/sysfs-driver-altera-timeout-bridge
-new file mode 100644
-index 000000000000..7af69e74668f
---- /dev/null
-+++ b/Documentation/ABI/testing/sysfs-driver-altera-timeout-bridge
-@@ -0,0 +1,21 @@
-+What:       /sys/bus/platform/devices/<dev>/irq_count
-+Date:       October 2026
-+KernelVersion:  7.5
-+Contact:    Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>
-+Description:
-+        (RO) Number of transaction timeouts reported by the
-+        Altera AXI Timeout Bridge since the driver was bound.
-+
-+What:       /sys/bus/platform/devices/<dev>/last_timeout_address
-+Date:       October 2026
-+KernelVersion:  7.5
-+Contact:    Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>
-+Description:
-+        (RO) Address of the most recent transaction that timed
-+        out, reported as the translated CPU address, formatted as
-+        a hexadecimal number with a 0x prefix. Reads 0x0 until
-+        the first timeout occurs.
-+
-+        The attribute supports poll(): user space can wait for
-+        POLLPRI | POLLERR to be notified of each new timeout,
-+        re-reading the attribute from offset 0 afterwards.
-diff --git a/MAINTAINERS b/MAINTAINERS
-index f5e41ccacbdb..80c1f374bcc3 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -1004,6 +1004,13 @@ ALPS PS/2 TOUCHPAD DRIVER
- R:	Pali Rohár <pali@kernel.org>
- F:	drivers/input/mouse/alps.*
- 
-+ALTERA AXI TIMEOUT BRIDGE DRIVER
-+M:	Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>
-+S:	Maintained
-+F:	Documentation/ABI/testing/sysfs-driver-altera-timeout-bridge
-+F:	Documentation/devicetree/bindings/bus/altr,axi-timeout-bridge-1.0.yaml
-+F:	drivers/bus/altera-timeout-bridge.c
-+
- ALTERA MAILBOX DRIVER
- M:	Tien Sung Ang <tiensung.ang@altera.com>
- S:	Maintained
-diff --git a/drivers/bus/Kconfig b/drivers/bus/Kconfig
-index e4b1db809187..e0c8c0a6a932 100644
---- a/drivers/bus/Kconfig
-+++ b/drivers/bus/Kconfig
-@@ -247,6 +247,19 @@ config DA8XX_MSTPRI
- 	  configuration. Allows to adjust the priorities of all master
- 	  peripherals.
- 
-+config ALTERA_TIMEOUT_BRIDGE
-+	tristate "Altera AXI Timeout Bridge bus"
-+	depends on ARCH_INTEL_SOCFPGA || COMPILE_TEST
-+	depends on OF && HAS_IOMEM
-+	help
-+	  Driver for the Altera AXI Timeout Bridge, an FPGA IP core that
-+	  sits between an AXI host and peripherals in the FPGA fabric.
-+	  When a peripheral does not respond in time, the bridge
-+	  terminates the transaction with an error response and raises
-+	  an interrupt. This driver populates the peripherals behind the
-+	  bridge and reports the address of each timed-out transaction
-+	  through sysfs.
-+
- source "drivers/bus/fsl-mc/Kconfig"
- source "drivers/bus/mhi/Kconfig"
- 
-diff --git a/drivers/bus/Makefile b/drivers/bus/Makefile
-index a01f97fef3e8..ad4e6d7b1e49 100644
---- a/drivers/bus/Makefile
-+++ b/drivers/bus/Makefile
-@@ -39,6 +39,7 @@ obj-$(CONFIG_UNIPHIER_SYSTEM_BUS)	+= uniphier-system-bus.o
- obj-$(CONFIG_VEXPRESS_CONFIG)	+= vexpress-config.o
- 
- obj-$(CONFIG_DA8XX_MSTPRI)	+= da8xx-mstpri.o
-+obj-$(CONFIG_ALTERA_TIMEOUT_BRIDGE)	+= altera-timeout-bridge.o
- 
- # MHI
- obj-y				+= mhi/
-diff --git a/drivers/bus/altera-timeout-bridge.c b/drivers/bus/altera-timeout-bridge.c
-new file mode 100644
-index 000000000000..61d49b4023a7
---- /dev/null
-+++ b/drivers/bus/altera-timeout-bridge.c
-@@ -0,0 +1,183 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Altera AXI Timeout Bridge Bus Driver
-+ *
-+ * Copyright (C) 2026 Bruker Corporation
-+ */
-+
-+#include <linux/atomic.h>
-+#include <linux/interrupt.h>
-+#include <linux/io-64-nonatomic-lo-hi.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/of_address.h>
-+#include <linux/of_platform.h>
-+#include <linux/platform_device.h>
-+#include <linux/spinlock.h>
-+#include <linux/sysfs.h>
-+
-+#define ALTERA_TIMEOUT_BRIDGE_REG_IRQ_STATUS_RESET 0x00
-+#define ALTERA_TIMEOUT_BRIDGE_REG_TIMED_OUT_ADDRESS_LO 0x08
-+#define ALTERA_TIMEOUT_BRIDGE_REG_TIMED_OUT_ADDRESS_HI 0x0C
-+
-+struct altera_timeout_bridge_data {
-+	struct device *dev;
-+	void __iomem *bridge_registers;
-+	atomic_t irq_count;
-+	u64 last_timeout_address;
-+	struct of_range range;
-+	spinlock_t lock;
-+	struct kernfs_node *irq_node;
-+};
-+
-+static ssize_t last_timeout_address_show(struct device *dev,
-+					 struct device_attribute *attr,
-+					 char *buf)
-+{
-+	struct altera_timeout_bridge_data *driver_data = dev_get_drvdata(dev);
-+	u64 addr;
-+
-+	scoped_guard(spinlock_irqsave, &driver_data->lock) {
-+		addr = driver_data->last_timeout_address;
-+	}
-+
-+	return sysfs_emit(buf, "0x%016llx\n", addr);
-+}
-+
-+static ssize_t irq_count_show(struct device *dev,
-+			      struct device_attribute *attr,
-+			      char *buf)
-+{
-+	struct altera_timeout_bridge_data *driver_data = dev_get_drvdata(dev);
-+
-+	return sysfs_emit(buf, "%u\n", atomic_read(&driver_data->irq_count));
-+}
-+
-+static DEVICE_ATTR_RO(last_timeout_address);
-+static DEVICE_ATTR_RO(irq_count);
-+
-+static struct attribute *altera_timeout_bridge_sysfs_attrs[] = {
-+	&dev_attr_last_timeout_address.attr,
-+	&dev_attr_irq_count.attr,
-+	NULL /* sentinel */
-+};
-+
-+static const struct attribute_group altera_timeout_bridge_sysfs_group = {
-+	.attrs = altera_timeout_bridge_sysfs_attrs,
-+};
-+
-+static irqreturn_t altera_timeout_bridge_isr(int irq, void *data)
-+{
-+	struct altera_timeout_bridge_data *driver_data = data;
-+	u64 raw, addr;
-+
-+	atomic_inc(&driver_data->irq_count);
-+
-+	/* Read and print the timed-out address. If the ADDRESS_WIDTH of more
-+	 * than 32 bits, two CSR reads (from addresses 0x8 and 0xc) are
-+	 * required to get the complete address, given that the data width
-+	 * of the CSR interface is only 32 bits wide.
-+	 */
-+	raw = lo_hi_readq(driver_data->bridge_registers +
-+		ALTERA_TIMEOUT_BRIDGE_REG_TIMED_OUT_ADDRESS_LO);
-+	addr = driver_data->range.cpu_addr +
-+		(raw - driver_data->range.bus_addr);
-+
-+	spin_lock(&driver_data->lock);
-+	driver_data->last_timeout_address = addr;
-+	spin_unlock(&driver_data->lock);
-+
-+	dev_err_ratelimited(driver_data->dev, "timeout at 0x%llx\n", addr);
-+
-+	/* Reset IRQ status in the bridge */
-+	writel(0x1,
-+		driver_data->bridge_registers +
-+		ALTERA_TIMEOUT_BRIDGE_REG_IRQ_STATUS_RESET);
-+	/* notify the user space */
-+	sysfs_notify_dirent(driver_data->irq_node);
-+
-+	return IRQ_HANDLED;
-+}
-+
-+static void altera_timeout_bridge_put_dirent(void *data)
-+{
-+	sysfs_put(data);
-+}
-+
-+static int altera_timeout_bridge_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct altera_timeout_bridge_data *driver_data;
-+	struct of_range_parser parser;
-+	int ret;
-+	int irq;
-+
-+	driver_data = devm_kzalloc_obj(dev, *driver_data);
-+	if (!driver_data)
-+		return -ENOMEM;
-+
-+	spin_lock_init(&driver_data->lock);
-+	driver_data->dev = dev;
-+	platform_set_drvdata(pdev, driver_data);
-+
-+	driver_data->bridge_registers = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(driver_data->bridge_registers))
-+		return PTR_ERR(driver_data->bridge_registers);
-+
-+	ret = of_range_parser_init(&parser, dev->of_node);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "invalid ranges\n");
-+
-+	if (!of_pci_range_parser_one(&parser, &driver_data->range))
-+		return dev_err_probe(dev, -EINVAL, "missing ranges entry\n");
-+
-+	if (driver_data->range.cpu_addr == OF_BAD_ADDR)
-+		return dev_err_probe(dev, -EINVAL, "untranslatable ranges entry\n");
-+
-+	ret = devm_device_add_group(dev, &altera_timeout_bridge_sysfs_group);
-+	if (ret)
-+		return ret;
-+
-+	driver_data->irq_node = sysfs_get_dirent(dev->kobj.sd, "last_timeout_address");
-+	if (!driver_data->irq_node)
-+		return -ENOENT;
-+
-+	ret = devm_add_action_or_reset(dev, altera_timeout_bridge_put_dirent,
-+				       driver_data->irq_node);
-+	if (ret)
-+		return ret;
-+
-+	irq = platform_get_irq(pdev, 0);
-+	if (irq < 0)
-+		return irq;
-+
-+	ret = devm_request_irq(dev, irq,
-+			       altera_timeout_bridge_isr,
-+			       0,
-+			       dev_name(dev),
-+			       driver_data);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to request IRQ\n");
-+
-+	return devm_of_platform_populate(dev);
-+}
-+
-+static const struct of_device_id altera_timeout_bridge_of_match[] = {
-+	{ .compatible = "altr,axi-timeout-bridge-22.2", },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, altera_timeout_bridge_of_match);
-+
-+static struct platform_driver altera_timeout_bridge_driver = {
-+	.probe = altera_timeout_bridge_probe,
-+	.driver = {
-+		.name = "axi-timeout-bridge",
-+		.of_match_table = altera_timeout_bridge_of_match,
-+	},
-+};
-+
-+module_platform_driver(altera_timeout_bridge_driver);
-+
-+MODULE_LICENSE("GPL");
-+MODULE_DESCRIPTION("Altera AXI Timeout Bridge Bus");
-+MODULE_AUTHOR("Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>");
-
+Best regards,
 -- 
-2.34.1
+Vyacheslav Yurkov <V.Yurkov.EXT@bruker.com>
 
 
