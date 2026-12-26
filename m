@@ -1,46 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798255235;
-	b=lyIhIjONg3mFS+iNyCJaE+CpNtSPLyR6Kq7r0mVbvr5xa5XGqX/PLAC9OiG+RYzJse5M
-	 uJInDhXzl8piwKTwR/pJjJlRi9ufy0kCpZMyfrsuEjIgPk8Z1mF5OvdWXWLnkjsYM9Lqp
-	 VFKNL8/h8Aj3qe/4GguHB/BoT7vPJwotqNqCaTggvGTVPBAC512G8QqpKkr9OJg29qxKz
-	 wjiIgFqra2ub9+g0d7LobSO2V4z9VBdk7+fpbLYNxuu9r4M0qbqXZEmIdUJFAs3dQzrl5
-	 TXRVwQAWBK/KYiABslhMxgF8AfwbKHR7SMffUGDHbYWkv83TuMgMCuCdHnt4yLFwG8Q==
+	b=GKAHwNMwBUfRZc14x0WK0Nc2FTMLZcmakwYxzEKaN3j3Qj5sqn3kIIRb4/m65ysVX9jY
+	 hq3IgsYusvPgcgjPJwMsNYJUzGo0rvgFxIobPuNuNYavdYubBQUwnNPkPXzCPODXm14Sv
+	 V3ESuhTXsJX5GlSnwRgsb/52mH/7wUALmyAx2wFtxqepfe+SweiodJ5+ZsLHihDB34Psf
+	 B6RSX9Cp/QeLyWjceM0LO0ygZLjlPKtS55ZpKINuHo1HvxzLeRBWfFFXd8ih9VQVuQ+Ag
+	 1QpMXZv1NaFn300VX+72KZnimGpW7SAcgA8n7uSfsP0aFhUsDtz/8clqiY4d6iT+mHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798255235;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=T02hCOtG7v8LUYHV0mXdn10V/1/PGa3QrBNc273/MXM=;
-	b=BZn2G6sx1NW00QyBOjbD/rFd5tAEYFef9ijqS5xBHzem8OF2nhrfuV+wHGME8nj1zxdN
-	 yi9/RbWuOMYYEpf8KKPntkjg0Z5ke3SSV/v+fB2NdU9EqruBhjfNZqtnKLL+GAz8mJ2gX
-	 ydL+ysj4alC8hH7DBt1cU/HA3yoXc26ITmlhblbdq+YwAR0IdJ0Ed+3kmagxewBXy63UD
-	 nlan7tM+0ykmMj5bPrudOewmm1Q4cEufW1SiCTZkb8fidTcOUYlWyxbDTv1FGZkqW55S3
-	 l+Gyej7cOiDR/mBrhUDq95gsjcF/B8/Gf/RjqcYPVY6HVGsyqNIbDcejdGVOLqUYtcw==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=akzqD0FVSaqh8rYFzJ1nVnrlpitmn6oV35mIsOSGwWo=;
+	b=03GX5DwZVNFEfDwO0WsR3XoY7qSaqhzm6J9KdhW1n5q4AoWAQRW0OhMiu360/sJBIUD4
+	 WtVG08FwenkZOfOLPvtAElDLKvGLfnbKWk4CMAO2wMR08zvtMIO3lYKt8N/fxUTxGMmB2
+	 9Ok2U2YVQTvv5shD84wWTEFRlhZRCTh2WnGgWXGFxgMun8O9RsVan9y+T7QBO2xWj2y0a
+	 tj7xYzVkTSsJddnVRvePWljNFCCj3kWBdWOs+I7RQjUm+85n8ySGVZCeRQ0TXiJUgchjv
+	 TAjAs6m1E/2odlJggpzDReTFFx8lpDhdEUnJ48ZDHf8ZwhM52yPINRAdxBDccOgCi1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.ustc.edu.cn;
 	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b="VLcC/Fet";
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=dLWYL0YZ;
 	arc=none smtp.remote-ip=202.38.64.46
 Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 19D0D606A321;
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 19AF7606A31A;
 	Sat, 26 Dec 2026 03:20:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19D0D606A321
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19AF7606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=VLcC/Fet
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=dLWYL0YZ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=T02hCOtG7v8LUYHV0mXdn10V/1/PGa3QrB
-	Nc273/MXM=; b=VLcC/FethWoHpvD2dn4fpGl3DTjDDlcLlTqDaiBcSzU2lN6uJc
-	EGzteitY0BRmZzCsGVQjHOy339sPvvH55OMi5Vvkc6sba3D5PmN0Qu1+05+ZxmOA
-	rYZo3rpEHyy7zGIHTG6VEEtHjRVCoRxBbi5ruZWrMsF9tUIYuK+yh7FqM=
+	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=akzqD0FVSa
+	qh8rYFzJ1nVnrlpitmn6oV35mIsOSGwWo=; b=dLWYL0YZZrexLvJ2fNfUTdA0RI
+	wXw5wOtnLlb9reCrpOOMfdlBN21mqrR/ndYgdwUeUJ1Wt3m/oNlPvbOyZQ3E3Buo
+	n5hXnTrQAiSJA4wWsqU/I7KGpdxyKm7bEFtNEeZjFCa+TVC2E0/lgA+Y7Bh+V2UZ
+	jyazrC/rjxTTo75ZU=
 Received: from xuqianhui.ustc.edu.cn (unknown [114.214.186.175])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgBXyy92Mi9r32ydAQ--.63S5;
-	Sat, 26 Dec 2026 11:20:24 +0800 (CST)
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgBXyy92Mi9r32ydAQ--.63S2;
+	Sat, 26 Dec 2026 11:20:23 +0800 (CST)
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 To: linux-arm-msm@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
@@ -56,16 +55,11 @@ Cc: devicetree@vger.kernel.org,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
 	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: [PATCH v9 3/3] arm64: dts: qcom: sm8750: describe the second MDSS block reset
-Date: Sat, 26 Dec 2026 11:20:22 +0800
-Message-ID: <20261226032022.2058653-4-xiaqinghuan@mail.ustc.edu.cn>
+	Simona Vetter <simona@ffwll.ch>
+Subject: [PATCH v9 0/3] drm/msm/mdss: reset all block resets described in DT
+Date: Sat, 26 Dec 2026 11:20:19 +0800
+Message-ID: <20261226032022.2058653-1-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261226032022.2058653-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261226032022.2058653-1-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,69 +70,88 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgBXyy92Mi9r32ydAQ--.63S5
-X-Coremail-Antispam: 1UD129KBjvJXoW7KFy5Zw1UWFyxJrW5uFy5twb_yoW8tw4xpw
-	47Ca12grWvk3Z5K347Kr40g3yrWwn5JFyUGFWDK3y2kwsxGFn3XF93tFnagFyUAFs5u3Wr
-	WrWSgr4IqF1kA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPEb7Iv0xC_KF4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUWwA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF
-	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8IcV
-	CY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280
-	aVCY1x0267AKxVWxJr0_GcWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4
-	CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvj
-	eVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kIc2xKxw
-	CY1x0262kKe7AKxVW8ZVWrXwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8
-	JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1V
-	AFwI0_GFv_WrylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xII
-	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I
-	8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73
-	UjIFyTuYvjxU3byCDUUUU
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREMB2stqydX8ABWsg
+X-CM-TRANSID:3pYKCgBXyy92Mi9r32ydAQ--.63S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxXF4kWr17Zr45CF1fKr13CFg_yoWrGF4kpr
+	97CFyDW3WjqFy2g392gFy8urWUXwnYy34fJFs8Za47ta15Jw43K34agryDXF4UCFWxZa48
+	tF47W3yav395Jr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvKb7Iv0xC_KF4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVWxJr0_GcWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xv
+	F2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r
+	4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kI
+	c2xKxwCY1x0262kKe7AKxVWUtVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbV
+	WUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF
+	67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42
+	IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF
+	0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxh
+	VjvjDU0xZFpf9x07j0fOwUUUUU=
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREMB2stqydX8ABTsl
 
-The SM8750 display clock controller provides two block resets for the
-MDSS core area: DISP_CC_MDSS_CORE_BCR and DISP_CC_MDSS_CORE_INT2_BCR,
-at 0x8000 and 0xa000.  The second one belongs to a domain that dispcc
-describes with its own GDSC (mdss_int2_gdsc) and its own clock family
-(disp_cc_mdss_mdp1_clk, disp_cc_mdss_ahb1_clk, ...).  The RSCC is not
-part of the MDSS node reset list: it is not described as an MDSS child
-upstream, and dispcc keeps its AHB and VSYNC clocks enabled at boot
-through disp_cc_sm8750_critical_cbcrs.
+*** AI-assistance disclosure ***
+This cover letter and the three patches were prepared with the help of an
+LLM coding assistant.  The author reviewed every line, checked every
+statement against the tree and his own logs, and takes full responsibility
+for the content.
 
-Bootloaders hand over with the display hardware still running, so the
-MDSS reset should return the whole group to a known state before any
-display hardware is programmed.  Describe both resets so that the
-array-API change in the previous patch asserts and releases the group
-together.  On this board, resetting only DISP_CC_MDSS_CORE_BCR leaves
-the display intermittently broken at cold boot (command DMA timeouts
-followed by a panel init failure, 5 of 9 cold PORs), while asserting
-the group gave 15 clean boots out of 15.  That measurement used the
-three-reset shape that also included RSCC; the two-reset shape is
-untested and the second reset was not isolated as a single variable.
-Resetting the group correlates with a working display at cold boot.
+This is v9 of the MDSS block-reset series.  It supersedes v8
+(<20261218043240.1908744-1-xiaqinghuan@mail.ustc.edu.cn>) and addresses
+the comments on the v8 patches:
 
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
----
- arch/arm64/boot/dts/qcom/sm8750.dtsi | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+- 1/3 also limits qcom,sm7250-mdss.yaml to one reset; that binding is in
+  drm-msm-next, so the other 29 platforms are each capped (28 to one reset,
+  SM8750 to two).  The commit message no longer claims SM8750 is the only
+  SoC whose dispcc defines a second MDSS core reset: the series converts
+  SM8750 only and leaves the other platforms' bindings at one reset.
+- 2/3 releases the reset control array right after the reset pulse with
+  reset_control_put(), keeping the one-shot behavior: the resets are no
+  longer pinned by devres until unbind.
+- 3/3's diff is unchanged; its commit message now states why RSCC is not
+  part of the MDSS reset list, and it keeps its three Reviewed-by tags.
 
-diff --git a/arch/arm64/boot/dts/qcom/sm8750.dtsi b/arch/arm64/boot/dts/qcom/sm8750.dtsi
-index 28cf22d..810bf86 100644
---- a/arch/arm64/boot/dts/qcom/sm8750.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sm8750.dtsi
-@@ -3138,7 +3138,8 @@ mdss: display-subsystem@ae00000 {
- 				 <&gcc GCC_DISP_HF_AXI_CLK>,
- 				 <&dispcc DISP_CC_MDSS_MDP_CLK>;
- 
--			resets = <&dispcc DISP_CC_MDSS_CORE_BCR>;
-+			resets = <&dispcc DISP_CC_MDSS_CORE_BCR>,
-+				 <&dispcc DISP_CC_MDSS_CORE_INT2_BCR>;
- 
- 			interconnects = <&mmss_noc MASTER_MDP QCOM_ICC_TAG_ALWAYS
- 					 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
+
+Qianhui Xu (3):
+  dt-bindings: display: msm: mdss-common: describe additional block
+    resets
+  drm/msm/mdss: reset all block resets described in DT
+  arm64: dts: qcom: sm8750: describe the second MDSS block reset
+
+ .../devicetree/bindings/display/msm/mdss-common.yaml        | 4 +++-
+ .../devicetree/bindings/display/msm/qcom,eliza-mdss.yaml    | 3 +++
+ .../devicetree/bindings/display/msm/qcom,glymur-mdss.yaml   | 3 +++
+ .../bindings/display/msm/qcom,kaanapali-mdss.yaml           | 3 +++
+ .../devicetree/bindings/display/msm/qcom,milos-mdss.yaml    | 3 +++
+ .../devicetree/bindings/display/msm/qcom,msm8998-mdss.yaml  | 3 +++
+ .../devicetree/bindings/display/msm/qcom,qcm2290-mdss.yaml  | 3 +++
+ .../devicetree/bindings/display/msm/qcom,qcs8300-mdss.yaml  | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sa8775p-mdss.yaml  | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sar2130p-mdss.yaml | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sc7180-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sc7280-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sc8180x-mdss.yaml  | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sc8280xp-mdss.yaml | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sdm670-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sdm845-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm6115-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm6125-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm6150-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm6350-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm6375-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm7150-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm7250-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm8150-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm8250-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm8350-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm8450-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm8550-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm8650-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm8750-mdss.yaml   | 6 +++++-
+ .../devicetree/bindings/display/msm/qcom,x1e80100-mdss.yaml | 3 +++
+ arch/arm64/boot/dts/qcom/sm8750.dtsi                        | 3 ++-
+ drivers/gpu/drm/msm/msm_mdss.c                              | 4 +++-
+ 33 files changed, 100 insertions(+), 4 deletions(-)
+
 -- 
 2.53.0
 
