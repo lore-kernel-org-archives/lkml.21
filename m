@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798288727;
-	b=KcL4BTk3uCzJ2O+VCB4MTbc+uSIY21qW6qPIUlXs5Zup54ANWzoTOULtx0bgeXDwJLO8
-	 CXiPia5hgIRsWqvdICt2HX21By16LzkR8rE1ttOYS9gqy3boHNQ5pIG6aKVHRvbxnlTPd
-	 WRgV8AeLdW+kyx5MWqmvLjDcQkv1xXoCcqcxrPMm7YJr1l013Th/KLFw0IRi2K2/BGenK
-	 +bEL0YFM4GRw/93EvyPw8rrVBSZPKBbzRuDzoAIFAAlVt06UWb4bA8n6Jx9Eh6y2dmKQE
-	 rC2aWbY/jTVRa5/GbYeiAaAs1kU9Tzgvd/R364Ikp6sJaQ+6XN3MJNF+eVe2vRGkPLA==
+	t=1798288746;
+	b=wcAcAJXaEqzyC+Mb/YqwtN5A5KB0mxstQQD6ppcDaFxmTcQt0hyxstGG7/dxuecdt9Yx
+	 TjmddzsOFxRC0xAwwPKvqXBwhLX5PRRblkx0Rm5tAlSHeqLhiPL+grRJBb5d4O4MWHTJ3
+	 IZP8sNqy8BPCFS54xsXLee4MysWSjzzxSO5YzOejff/15lMdpr3rB1CarY4J5zk/kizj7
+	 alXNE9KdYQkXZ+BsYc75RDltdljV0t2RCxtVdKukyYcuqsllqcOMQO6Hzydjeh/h51+8F
+	 8aESnsXRcnyMd1S2gTTQdEXI475thxZbATLVcjwiVIaMuNMznszkWhmc+50Ptk7ZsSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798288727;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798288746;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=xiSshnxgdP/gjyvku8bMyZ5x9VRhZ06jl+qAgUplGC4=;
-	b=EeaC6po7vBl3dQa3TKsGS4Y6QQ8gJryN4bQ87nKlQ376LjPMm7bpyHLTe9/KXJjmOtxT
-	 PsukQ/hUaEGXSd5vhfuU4VEeQr4elXx94ye8fNvnZWPMBaObScbhsJmnu9mV3Pb1I6B6N
-	 6witcuim9T2qslpKbUTR/1KRJbrD5/5NvBEeDWIA18lX9yXSWL6RpQMVTasHy4sVGFdc6
-	 bSN6efquO/uihA5PldAQDEvsIcwgPr+2LIaFLhdCDUIyJc5Kp9yG75jArdFcxh8HgiVyH
-	 NE7wv+La/rgVwHr1M66LMvBwGFn6yqEjj54FalDImoQFZ9t3FBPhtGAUcSF6iwRAFDQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=p7BySNGK/kvQYZlfEoHRO1Tmt9NzIpATdtbuaQXJngY=;
+	b=sviOkEqNdQiRm9O31/xvSwqFbf1PuXd+aXJhbK6u3mLcxyjzse0b5dz9f/gDpM/ubSVu
+	 c3DZEAu4Z6gxU8TaTX0iiYPx1b2fuust3iCebsLxczpK6/TczZqDOaXcspgBjlA/IK1Af
+	 +pRr0JpVdDnE60VtlRg6VjQ1kUZ7D6evlf0mtqOYBbOyyCiGJYH2B1zDwrbhSFJPnt456
+	 fRJsI+q6NyV3Kgu8057tWJ9wNQqQVl1mRNS+IoKQO2JJzGaHWgmPH1SEdmQKyLVECQe1s
+	 tUiuW2dCzqrfZ2zhP/XgwCxd+GZbVCph3NlZMRK6Y9up1MBdAxJnKbMewnOCm/gMZ7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rkDcV+gz;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h32gifU5;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C165606A320
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 12:38:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C165606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52BD8606A31F
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 12:39:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52BD8606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rkDcV+gz
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38a456f1491so2400504eec.1
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 04:38:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h32gifU5
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1d1abd4ecfdso2236452c88.1
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 04:39:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798288726; x=1798893526; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xiSshnxgdP/gjyvku8bMyZ5x9VRhZ06jl+qAgUplGC4=;
-        b=rkDcV+gzIr6GQtJ3A12mvc1azUUQTrmmATIQtyQE/jZn1k3q0LZ6O37kqhAorrJ4bz
-         Ugyk4BXwC51pPUDpnNSc0Uhtd1npf9KB6Or7Dr/hogz5x9xERijWa8/Dy78GSpbn2mPa
-         YN3LnMrKtCcqTOzN4AYCicgGF0k8SzXw+0EPKlzgTXvH+qTr2dxewld7jgNAs7/FVpsx
-         sOyDr1oLe07I8W9boVCFul372cZ7jPbEYBtYIhJJgLRoK4Za8PT3g9lEOLvrzbgFrp9R
-         1o6asl8KmwkIHTidmc2Y6QloNAaowQE8Y76jTXb7Q77k1Wl9F4SFOU1QNmZJ389+v/GV
-         EsAw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798288726; x=1798893526;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798288745; x=1798893545; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xiSshnxgdP/gjyvku8bMyZ5x9VRhZ06jl+qAgUplGC4=;
-        b=UMXIU8vCA0b1fKYjaWLEqa3lwuHak6LYCCZJTwKRPqbq/NiL7jQyBXPXuEglEbAwJU
-         3t3Pmo5Wb8OSeDcOfL+JKypVwQr8G9VdGlZBtoJSH9EfnL+NpxIyPsIvIfOETBKEkfQz
-         mOzAOuQQDBdtxqadNR5/JxPLlh7dYi1d7kX69zjfLORCyQMHkoxMPfm1WV5V9N1EmuIx
-         kQSJPa2h0dDntwbUe0IduZCN5OsVrjSdb7xiSKbbmv6h5YekDUT/Dbas2jSPxQ+QxwQR
-         5IxLjsGUaZNoJ8pMBU0vD6WjlixX4+b81quAD7Ccrc7t5S1LNYQSD24/9Q7UyU9P1Zj/
-         09sw==
-X-Forwarded-Encrypted: i=1; AL+hErGWd9NNM6ji/DGrWXULab7+Hq5ZMCQyEYrEm3xDoYLRc5tgziULHkYNk++hJE3jqCw/oXSlb7NFe777YrU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHGapXViJY2lk0scL0r/me/3VSxQwKxQgJF1yco4zbtdSlIpyRL
-	cXYjsR/nchBp0peJjSIA/HZIBz8FUnHCyetd6tMpY5g0PyX5KKWPtR8f
-X-Gm-Gg: AZFdTZdWe2xO7kvUYsdIhUDf7fjxxnVwsKCkZwjD84+U0a++CgKS/Hyi4fjrqPdPF/S
-	mx8IqeXqspCIZwYsDuhAI9ZNZrfpgccH/Piu2MXPJB82kclQrfLdsdeN/O+Ucgq/UNCvfysLA6C
-	63zpw3FfgveeJM4QBrk57fSqzLiMhfic2LFvoMSY430nhEvPKAxhOzUsD8NTY0eeuuKUHf/FNF7
-	CjrZOzYDKhRScc0nEKjuUgcoom9o8E2OHDci5r2+vw3Xf+mjyw3v4a6/QNFI3+iyIF7udeZIK+H
-	hjokS/I6q4EM/HdxZpXR3sKa0dXJJ2K+lS9K+IGmDSbTLFr2jNSFEdlqDQHzMdKeJItBdc23Aqb
-	h+XaSDmYbsYqAwSWf8AbyIlrixhzwcimeaV0shY9sry/6QKxS/Y9qu69M3abXQe64DzcFvO6prj
-	ey35T38eXtG7WOVnqWNvIEHitC20HOzRSZJY+tkUqtwMF9BYDqnGj6S519irR4eixXwmrb5MXVR
-	ZNula8InMMNwTQ+RjxvUwutNMXDKTicOq9+ZzWUk1t5z2obxAz5LWNKpvF1/+NSu/Ziu+GoYhW8
-	bVpSWU7+MkeDN9YO+57Mm1LKZbl5gAd3ZkR/RY6y7spwv/ZbL1eOvMkctOz7/9CRTeHBrfWx9Go
-	Q95JNDuEeXFN+rOygY+fF01z+uEcItl5Vj/yKJP8jrqnoWpTR5dwT+SkoKAGL9U/wu3yNKjImU2
-	CikTG61HpGBxDedQNTUwDeXQ==
-X-Received: by 2002:a05:693c:2202:20b0:38c:ff4f:45a7 with SMTP id 5a478bee46e88-38cff4f46f4mr14860183eec.1.1798288725462;
-        Sat, 26 Dec 2026 04:38:45 -0800 (PST)
+        bh=p7BySNGK/kvQYZlfEoHRO1Tmt9NzIpATdtbuaQXJngY=;
+        b=h32gifU5n9M6j1AyQQqLZq6c+u9XFzwuvxEjV93MUYb/Ge0SmZ6v/QGfVAq7Eaq1st
+         2e0kMsyKgqpzlkWsfAibiDXNEEXaEYInHxMVCfyBmVUEXqr+ViTPTAtGd5y2R4lI1iG3
+         +wpW15PLhVysO+HfZzVpfj54SW5/rkOm/LLGHztPU3SXYl90GAFiyw9QPLBdGOYOlhVd
+         kOq/gQ0zOLUiXUEmEXBeFw6Kf97bLNoPOr17bRHAsJ8oXiG5VnrcbTMcYbGyooPpqSQR
+         +hpmDDRW8pDdxOPADcp7oq/FTR0ltsn6snlym7gGG5DItjQcU1CBp0857wnrSdnWUpWX
+         /JDg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798288745; x=1798893545;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=p7BySNGK/kvQYZlfEoHRO1Tmt9NzIpATdtbuaQXJngY=;
+        b=z6cmhxibAP85+nLhhrjxxDK9g7DluR2K0Up8+RL7P/voQ69Hk8JKGIDqyuJ4TNuVxR
+         omt2qED0efzhWRkt2dUuwoT9ab4L5ZjXB7NiZlBD6BG1kh5cjxanFRNDhQirPiq7u+Xt
+         3unQ+pztrBj1V2s5VT01X2sodmqW5YV80RPAyH5MUZFRzYslUBaL0jOhkJ429N3dokMM
+         Np9jMSuyuapNQAve02X9gzNBtpXT4ddSF1RjifOTVYdJPrRzFwMsgOLDR9Sb/H9ONSwA
+         UHccYS5A3aslGXyoKajZnRA3rE69Q+PdEKkI7gAV711Cr3bmdYTQfMbIWrWUDdKcoJUb
+         M+hA==
+X-Forwarded-Encrypted: i=1; AL+hErEaYg318ck8DAz/LfdCmiG50d0VS5DX08Iz0pDcyQpK+QgynzALr98TS0sICKf45ZJVoElGnEQ1hhr+X+4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGQkXj+6DB2RxNc8ideCrDL2jvVmsia89ZN8bwugdm9c2OGVAjd
+	MmZE8u2TPMFsxRcH4RjD6lYK8rOY55Ex54T3WNbN/JxwKoKezU2TZboi
+X-Gm-Gg: AZFdTZcAZdeFw+0+Sv3aN9byIpjW7TjCAEY4IGaGayHWZS6rBXKQzmtlWgCL1cHEPkr
+	N40r+p78BbwkLQ2la1OLPE8P7kY7Ot+yyRhRmdD8t5LAp/3SKsJVn3ubFx2xmd7dsVPaQ86SKPn
+	wNwnxnlJywsy0M61GuNgJr3pFuXKm9+JB3YDvehI58tR0fGRVIXtXHQYSgc37m8Ci/xR+O9UeJ+
+	YF/8f70EglXu/pRjPglVh4hUPNQ156ZPIzsuug0iMCvuePYe97UsPXeGybyJBhkT44HpiPn4eHY
+	PdJHb2w5yUiKX6tcgBKCAl+Be2Kya6crCh4kWN0j97wwDxKnNW/AG8DmgvR6LisiXhWLEG0VV/s
+	fycQ35MPT5Io/KUPFMZU9srWfItey+2mdDYLVcGEoh4LypHcWtqoB4IyfHwfngAkZ3bX1619fZH
+	Ylhm1wwomWI1LEUySBRcE00044lAuZyphAdeu30bRy1XXLTTpXuDtuNCxV9SkFX/4gdAVkPMbCF
+	I5Bp+EGUpv3gkk6uUf8AhdYeHPj/SF0VwLJYuBFiT++f/LP2jXG65WI3eHzCjLgtC4MAd12I8YN
+	vJ2IOHZ5S2QRMOpK0NikrMYkYknJ5S49FkBAYVyr5qz35IUuq09/Hbv8LXfoab2g6PO0v9H+nIb
+	ZAv/F5wl23xBT8bWpDxicSFJuZDSrPaN43DGLuKJPlJtdD1jSEbCJhDhhlNQCL1Qpd2tuMw30DP
+	u0Fo8hviXO/BbE3qjD54Tkw/I=
+X-Received: by 2002:a05:7023:c9e2:10b0:189:d6bf:7eaa with SMTP id a92af1059eb24-1c9b6b6c44dmr11895013c88.16.1798288745106;
+        Sat, 26 Dec 2026 04:39:05 -0800 (PST)
 Received: from localhost.localdomain ([118.69.116.162])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm76772181c88.11.2026.12.26.04.38.41
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm76772181c88.11.2026.12.26.04.39.01
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 26 Dec 2026 04:38:44 -0800 (PST)
+        Sat, 26 Dec 2026 04:39:04 -0800 (PST)
 From: Adrian Nguyen <thenguyen1024@gmail.com>
 To: Sebastian Reichel <sre@kernel.org>,
 	Rob Herring <robh@kernel.org>,
@@ -89,11 +90,14 @@ Cc: linux-pm@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Casey Connolly <casey.connolly@linaro.org>,
-	Adrian Nguyen <thenguyen1024@gmail.com>
-Subject: [PATCH v4 0/2] power: supply: Add Qualcomm SMB1351 charger driver
-Date: Sat, 26 Dec 2026 19:38:24 +0700
-Message-ID: <20261226123826.63923-1-thenguyen1024@gmail.com>
+	Adrian Nguyen <thenguyen1024@gmail.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: [PATCH v4 1/2] dt-bindings: power: supply: Add Qualcomm SMB1351 charger
+Date: Sat, 26 Dec 2026 19:38:25 +0700
+Message-ID: <20261226123826.63923-2-thenguyen1024@gmail.com>
 X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261226123826.63923-1-thenguyen1024@gmail.com>
+References: <20261226123826.63923-1-thenguyen1024@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,60 +109,115 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The Vsmart Active 1 (SDM660, PM660) has a second charger, a Qualcomm
-SMB1351, next to the one in its PMIC. Nothing controls it in mainline:
-when qcom_smbx stops charging, the SMB1351 keeps charging the battery.
+The Qualcomm SMB1351 is a switch-mode battery charger with an I2C
+interface. Some phones use it as a parallel charger next to the charger
+in their PMIC: both take power from the same USB input and charge the
+same battery. On the Vsmart Active 1 (SDM660, PM660) the SMB1351 is
+powered from that input alone, so it does not respond on I2C while the
+input is absent.
 
-Patch 1 adds the binding. Patch 2 adds a driver that keeps the SMB1351
-from charging. Parallel charging is left for later.
+The SMB1350 has the same programming interface, and the two can be told
+apart by their version register, so the SMB1350 gets its own compatible
+with qcom,smb1351 as the fallback. The version register of the chip on
+the Vsmart Active 1 identifies it as an SMB1350.
 
-Tested on the phone with a 7.2 sdm660-mainline kernel [1], plus
-backports of the power_supply_desc.init callback and devm_kzalloc_obj():
-- With the PM660 input suspended, the battery now discharges. Without
-  the driver it charged at about 390 mA.
-- After an unplug the charger goes offline in about 2.4 s. After a
-  replug it is configured again within about 0.4 s.
-- Unbind/bind, module reloads and probing without VBUS work, with no
-  kernel warnings.
+Document the chip with the battery it charges and its STAT output,
+which it can drive as an interrupt line. On a parallel charger,
+power-supplies refers to the PMIC charger whose USB input also powers
+the SMB1351. The SMB1351 can also be the only charger of a board, with
+no PMIC charger to refer to, so that property is optional.
 
-I used an LLM coding assistant for this series. It found the cause,
-wrote the code and the texts, and ran the checks. I chose the design,
-did the cable tests and reviewed the result.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Adrian Nguyen <thenguyen1024@gmail.com>
+---
 
-[1] https://github.com/sdm660-mainline/linux
+Notes:
+    Changes in v4:
+    - None.
 
-Changes in v4:
-- Patch 2: fix races between status reads, the retry work and probe
-  (Sashiko); read the battery info in an init callback (Sebastian); use
-  guard() and devm_kzalloc_obj() (Sebastian, Markus).
-- Rebase onto sre/for-next.
-- Link to v3: https://lore.kernel.org/r/20261114112155.85068-1-thenguyen1024@gmail.com
+    Changes in v3:
+    - Drop the Assisted-by tag: since commit 1e035297ffda ("docs: remove
+      Assisted-by references") the cover letter carries that information.
 
-Changes in v3:
-- Patch 2: set the retry deadline and queue the work under a spinlock
-  (Sashiko).
-- Drop the Assisted-by tags; the tool use is described above.
-- Link to v2: https://lore.kernel.org/r/20261021082841.79147-1-thenguyen1024@gmail.com
-
-Changes in v2:
-- Patch 1: drop monitored-battery from properties (Krzysztof) and add
-  his Reviewed-by.
-- Link to v1: https://lore.kernel.org/r/20261011072135.12757-1-thenguyen1024@gmail.com
-
-Adrian Nguyen (2):
-  dt-bindings: power: supply: Add Qualcomm SMB1351 charger
-  power: supply: Add Qualcomm SMB1351 charger driver
-
- .../bindings/power/supply/qcom,smb1351.yaml   |  69 +++
- drivers/power/supply/Kconfig                  |  14 +
- drivers/power/supply/Makefile                 |   1 +
- drivers/power/supply/qcom_smb1351.c           | 476 ++++++++++++++++++
- 4 files changed, 560 insertions(+)
+ .../bindings/power/supply/qcom,smb1351.yaml   | 69 +++++++++++++++++++
+ 1 file changed, 69 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/power/supply/qcom,smb1351.yaml
- create mode 100644 drivers/power/supply/qcom_smb1351.c
 
-
-base-commit: 0573359ca7a313cfe272982d817e128af914aac5
+diff --git a/Documentation/devicetree/bindings/power/supply/qcom,smb1351.yaml b/Documentation/devicetree/bindings/power/supply/qcom,smb1351.yaml
+new file mode 100644
+index 000000000000..468899c15fa2
+--- /dev/null
++++ b/Documentation/devicetree/bindings/power/supply/qcom,smb1351.yaml
+@@ -0,0 +1,69 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/power/supply/qcom,smb1351.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Qualcomm SMB1351 battery charger
++
++maintainers:
++  - Adrian Nguyen <thenguyen1024@gmail.com>
++
++description:
++  The Qualcomm SMB1351 is a switch-mode single-cell battery charger with an
++  I2C interface. Some boards use it as a parallel charger next to the
++  charger in a PMIC, taking power from the same USB input and charging the
++  same battery. On some of them it is powered from that input only, so it
++  does not respond on I2C and loses its configuration while the input is
++  absent. The SMB1350 has the same programming interface, and the two can be
++  told apart by their version register.
++
++allOf:
++  - $ref: power-supply.yaml#
++
++properties:
++  compatible:
++    oneOf:
++      - const: qcom,smb1351
++      - items:
++          - const: qcom,smb1350
++          - const: qcom,smb1351
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    description:
++      The STAT output, which the chip can drive as an interrupt line.
++    maxItems: 1
++
++  power-supplies:
++    description:
++      The PMIC charger whose USB input (VBUS) also powers this charger, on
++      boards that use it as a parallel charger.
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++  - monitored-battery
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        charger@1d {
++            compatible = "qcom,smb1350", "qcom,smb1351";
++            reg = <0x1d>;
++            interrupts = <61 IRQ_TYPE_LEVEL_LOW>;
++
++            monitored-battery = <&battery>;
++            power-supplies = <&pm660_charger>;
++        };
++    };
 -- 
 2.43.0
 
