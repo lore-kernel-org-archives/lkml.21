@@ -1,56 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.72.192.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798281002;
-	b=DxzcRaFqrFbVioUYCAsAMvBDBsZT63ZgWlAJWPuUHXNQgqranziBYaR6bHvFsJB9iHqz
-	 BZg1EVWMcx91ZNfBQ7QykH5fp5XwjNydaygbvX8Jh4EcnTqnMmAqSgeVTtz9FP+ciSIRK
-	 z0UBgxmZoHYaxN1+nnWa5p8Rz3TCZP+kbFtD2380mTaE+SIbNOWdmCFbf5wL6y7wJ1jZ/
-	 KJKBg/i+PGsRdIA8dduSRkLhCprgBJ2NGyHVjZ5d6ESTTIeuGc2OY8Tpfq9yRhgh1mvEI
-	 M6mW0/6Cyt91xa2mHaxp2tAdIA0s44HNAFvbldN0KWGKIUYnRe8gBjHme7R9PXmAQkw==
+	t=1798281036;
+	b=roetBryO5OYWzi0LXGakqT17RPTA/2po2dAP1cNl8kzHjODPhKzK0EPubcuMUg2o64Zp
+	 dcVDi67oGjIFHAZtXuYu4KpqjbZ/NPPbHDMnPJT3eYMAs2GOKkN+xFcrqf0+st1sBzADC
+	 IcgoY0EiqvkIwOKNIwSpIbqjTf6iDaa2YbS1SVo42gcS6gDLXJM7vt6+ORmGcg3EsAujk
+	 /iQJgWW1XfBhdBGQotRo9+EYo4YfnZFQQtkAnLw9lou4HrfZpqkDfHtsiTq9ujmefhGEq
+	 7Cg3zu1UTb95KjEBEJOt4oYVPbiUuYVGXoq8YZIee/2Ka4FUDn5uOY7q9PEEk37WNLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798281002;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ncGk7OqH0TokN5EomyWA5S1NE4yiGThaA9ST4GH0CX0=;
-	b=oofNduTbjrJagnglhkPD+R4hsccbqT0JI3Kqg5FRJ5APTgTUxPEK0Cu3Yk6FtXkfCgiU
-	 seTRyLNfrCkdfDE5nGeXrud1dCe2mvSB2PrgDrDBiaNsOw/j34GoRRIF7ONHCZoCl8YHV
-	 lI5qW7TzgpcMFH6YFJmBPy6uBRdfbgseC9LS24ikqUI4UCXbKoefYu4q/bp3WveY4IzkI
-	 Tc4oy8VYkMZwa7mP3XwRWZZAJN/gXT+mkmyN4aKQNWZ+CO1yswmoNc3ZxSq1eOUZ+SlVA
-	 D9MFdqbqCsO1/rhieDA32TNpqiEoJo0D262A6zHy+oNhj4AFLvFVsc/3Q6JgqrFcYKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798281036;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
+	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=tvqw6afXbNRTpWTVnaUwC7ALrSKRUo3YQdKpN/HHhNI=;
+	b=jN0djmD3cCQI1TfZlQsTJgzo+z6Jds9acdAyCaoHFfZj2dEZdEujGGq+jI7MzILqM4Ey
+	 HB/pG+Mu2vlqZmiAIdU82fYYft/o9Yaex5NNxSWDBu5KPOFNFAsfh6NTzPZSU+TDa6j9y
+	 XfbMdBxhZZUbXLMphludpkqaGTwmVNoWNTEafu46EqaDkh4o4pCauipg5njYz1TvH+kue
+	 HeigvH9pv9KJNnOzKtLGxi9B2CdzSSRvgS4oFxa3uWBS1hK2KMF0mvl7deO/Ij3GrXoy2
+	 3GuQe4oD4pnKtr2bAFx6WoZ/YdvGlp2awjSYouaZMgtyk5Re1p+DygY2p94+BbENoLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YEMOAFvj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=gP58pQkF;
+	arc=none smtp.remote-ip=217.72.192.78
+Received: from mout.web.de (mout.web.de [217.72.192.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91B99606A31A;
-	Sat, 26 Dec 2026 10:30:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8116A606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 10:30:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8116A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YEMOAFvj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68CCF1F000DA;
-	Sat, 26 Dec 2026 10:30:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798281002;
-	bh=ncGk7OqH0TokN5EomyWA5S1NE4yiGThaA9ST4GH0CX0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YEMOAFvjXE2jKWE7DhmVGoZ8H3Sc1N35CbUNf1qTi7Z0RbFzG+lDlGVwYEgM7aFny
-	 VKXfHNCM3t8OMvVGpc/T4p5rqCkHCNsvICcmjWwGasUyDcgR8JrEjFNQfVE1QW44s+
-	 kofIHhn+YYSRGuZF+6xwj7pjvSzn7Lqx5WSz+lDkZLFR84gN+6cCa1qfQzBGok252s
-	 oQDvAaHZk4aJMoh7iNyz0gecT7fLkqIyYN9fzluMrF1ygHazQ0NBXaBovz8y8jyhU3
-	 t228y7mrR9H+/inTPdi75Iy0tfHSfSxD2Ubr3LGvbnRwxy84n7a2iIbT7/6Tnaf/h8
-	 vCTrbOL9qDp0A==
-Date: Sat, 26 Dec 2026 11:29:58 +0100
-From: Lorenzo Bianconi <lorenzo@kernel.org>
-To: Yanghan Ye <yyh94306@gmail.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] net: airoha: ppe: filter shared GDM port MTU by PPE
-Message-ID: <ay-XJTb4RemM6ZyM@lore-qca>
-References: <20261225025717.103336-1-yyh94306@gmail.com>
+	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=gP58pQkF
+DKIM2-Signature:  i=1; m=1; t=1798281033;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=web.de;
+ s=s29768273:rsa-sha256:jS/NW1OW7KC8H+A7MKcHTQiftcuT
+   W+Op7CdBMd4PynmSXbI+bAWpNyttvqpWKDDY1XnWuQMW0zeSAzqpeOf4jc1MHF3ZL6/nvXxIcVP
+   5omsveN0zHD73TPIwffhWE+ccwXG8CzBNvFQUZI2BXe13QGN8b6fjat7h7VvZQ6CKOSWyr2vOqj
+   RQ71ZkjQM6SeA6k/ZcFiwX3xx8s/ERTpXWa5UaHuInIGjlr0D7IK2YB2Zxd/5Qqk6NyVJE2ylgf
+   jrzmhoMezWMPqHS8V1WbEF9T7B9p+cfBbfKQPcxHVwueFMeTp/3X/uEOveBqp70GqjdRD3afzWz
+   uZ/OVxpv8I/wiA==;
+Message-Instance:  m=1;
+ h=sha256:
+   KUMTyrMV8PNNaiz6IjCzhk+YviBmzUmLNpz6NUP9ZB4=:
+   JEttPf6sTNe2UdpQpR5AE1MUUn369BcsK+9mCYz8OUo=,
+  sha512:
+   Kvy9b3FggqCZVgEh87Q540N7siiKTCAx8GbX5DBZv7e2YwUOSkSkfEdfvxLo0MBvOC2JKYrxqElsZC12Y9I6IQ==:
+   ybl1cN0+Zvx4eGYL3i/islC6Z/JDXNX8RLRgTj0p0GbMo5PWPswSYPiX+4R+OuDOLqyhITB/dBNKZC36o7GogA==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1798281019; x=1798885819; i=markus.elfring@web.de;
+	bh=tvqw6afXbNRTpWTVnaUwC7ALrSKRUo3YQdKpN/HHhNI=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=gP58pQkFTeNmAbaLVdhvWxH/e6RwCCTdqHHzDpYWK7/nkV/+TiyXZ5sqspvmT9zM
+	 HdaOfBUP+1H1y2UoEk0JIrSvqswQ6/UecYsMvVZxeWWa5ccYBOeu4c1wjqPITRJ1O
+	 aMPwwMfQe+0VJNIB377IUam2qCYhQevOrOuhEWHUA9MVSimh8xJvUq/RwBUPdyK5z
+	 y2IHMec7VrHOWxQ0wzT7QE6v0fh112mHoxxmdrfWJ+K/f2G43voJhp/Bff1zm6sen
+	 pVvWBaq6djksVV4LA6+XwI3v85DjKX2qgG+EuiR9djpvZ5OYZinAbx3/HyMWWcYBo
+	 ZIF5d5x4QK7h6I/gGA==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb106
+ [213.165.67.124]) with ESMTPSA (Nemesis) id 1M2ggX-1xdHN62X6d-003Bve; Sat, 26
+ Dec 2026 11:30:19 +0100
+Message-ID: <584d94cf-05f0-4b78-b830-09f326eb5e15@web.de>
+Date: Sat, 26 Dec 2026 11:30:16 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,152 +79,164 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="GZjdeNj6CUxgZFVX"
-Content-Disposition: inline
-In-Reply-To: <20261225025717.103336-1-yyh94306@gmail.com>
-
---GZjdeNj6CUxgZFVX
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+To: Maurizio Casciano <mauriziocasciano7@gmail.com>,
+ linux-sound@vger.kernel.org, linux-gpio@vger.kernel.org,
+ Mark Brown <broonie@kernel.org>
+Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org,
+ Bard Liao <yung-chuan.liao@linux.intel.com>,
+ Bartosz Golaszewski <brgl@kernel.org>,
+ Cezary Rojewski <cezary.rojewski@intel.com>,
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, Jaroslav Kysela
+ <perex@perex.cz>, Kai Vehmanen <kai.vehmanen@linux.intel.com>,
+ Liam Girdwood <lgirdwood@gmail.com>, Linus Walleij <linusw@kernel.org>,
+ Oder Chiou <oder_chiou@realtek.com>,
+ =?UTF-8?Q?P=C3=A9ter_Ujfalusi?= <peter.ujfalusi@linux.intel.com>,
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+ Takashi Iwai <tiwai@suse.com>, Yauhen Kharuzhy <jekhor@gmail.com>
+References: <20261226001341.211005-8-mauriziocasciano7@gmail.com>
+Subject: Re: [PATCH v13 07/10] ASoC: rt5677: Provide a bias path for headset
+ buttons
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <20261226001341.211005-8-mauriziocasciano7@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:EMajUEUO/YMo45Jl6mVyiBOyLNyKRtWmClMja7lrmdGfYAaNTFm
+ ZomnQr2+MACZAlIywcRB9dxPy6if+EIxvE8+KDvZwUe54dKo3UjLX+LyMMupRV26EcaitdI
+ 8LYMlj99IRyGIWqBN5HipR1MNDabJiUEPovh4mbFk0ktE5yeluIXy5c+cVSItS9LiZNltJf
+ lnCDf1ALBmNhPgHb90bCA==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:bV80DJGiKkA=;HSuwN09jD3xyb2CZytQ48z49oBc
+ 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
+ UuTwZX9Fi3ln/NFNmZKD5poc
 
-> airoha_ppe_set_xmit_frame_size() aggregates the maximum MTU across all
-> running net_devices attached to a GDM port and writes the result only
-> to the calling device's REG_PPE_MTU(ppe_id, index). When a single GDM
-> port hosts both LAN and WAN net_devices and PPE1 is enabled, LAN
-> devices use PPE0 while WAN devices use PPE1, so aggregating across all
-> port->devs[] leaks a WAN interface's MTU into PPE0 (or vice versa), and
-> a WAN/LAN role swap (via airoha_enable_qos_for_gdm34() /
-> airoha_disable_qos_for_gdm34()) leaves the vacated PPE instance stale.
->=20
-> Snapshot airoha_ppe_is_enabled(eth, 1) once, track the maximum running
-> MTU per mapped PPE instance across port->devs[], and update every
-> enabled PPE instance's MTU register for that port. When PPE1 is
-> disabled, all running devices still map to and update PPE0 together.
->=20
-> Spotted by code inspection while auditing Airoha AN7581 PPE offload;
-> compile-tested against net with aarch64 GCC 15.3.0 -Werror and
-> hardware-verified on an Airoha AN7581 board (Gemtek XR1710G, Linux
-> 6.18.68) by reading REG_PPE_MTU(0/1, index) across GDM1/GDM2/GDM4 MTU
-> updates, confirming both PPE0 and PPE1 registers stay initialized and
-> isolated.
->=20
-> Fixes: a7c6debfec17 ("net: airoha: fix max receive size configuration")
-> Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
+=E2=80=A6
+> +++ b/sound/soc/codecs/rt5677.c
+=E2=80=A6
+> +static int rt5677_set_dsp_vad(struct snd_soc_component *component, bool=
+ on)
+>  {
+=E2=80=A6
+> +	/* Complete outstanding DAPM changes before requesting VAD. */
+> +	snd_soc_dapm_mutex_lock(dapm);
+> +	if (on) {
+=E2=80=A6
+> +	}
+> +	scoped_guard(mutex, &rt5677->dsp_mode_lock) {
+> +		rt5677->dsp_vad_en_request =3D on;
+> +		rt5677->dsp_vad_en =3D on;
+> +		mod_delayed_work(system_percpu_wq, &rt5677->dsp_work, 0);
+> +	}
+> +	snd_soc_dapm_mutex_unlock(dapm);
+> +	return 0;
+> +}
+=E2=80=A6
 
-I think the fundamental issue here is FP_EGRESS_MTU_MASK() subfield is used=
- to
-configure egress maximum transmission size while airoha_is_lan_gdm_dev() re=
-fers
-to ingress configuration. What about the following patch instead? Please no=
-te I
-have not tested it ;)
+Can another lock guard become relevant for such a function (or macro) call=
+ pair?
+https://elixir.bootlin.com/linux/v7.4/source/include/sound/soc.h#L1476-L14=
+81
 
 Regards,
-Lorenzo
-
-diff --git a/drivers/net/ethernet/airoha/airoha_ppe.c b/drivers/net/etherne=
-t/airoha/airoha_ppe.c
-index e1f7a90ec560..8b53d72da772 100644
---- a/drivers/net/ethernet/airoha/airoha_ppe.c
-+++ b/drivers/net/ethernet/airoha/airoha_ppe.c
-@@ -104,7 +104,7 @@ void airoha_ppe_set_xmit_frame_size(struct airoha_gdm_d=
-ev *dev)
- {
- 	struct airoha_gdm_port *port =3D dev->port;
- 	struct airoha_eth *eth =3D dev->eth;
--	int i, ppe_id, index;
-+	int i, index;
- 	u32 len =3D 0;
-=20
- 	for (i =3D 0; i < ARRAY_SIZE(port->devs); i++) {
-@@ -120,11 +120,15 @@ void airoha_ppe_set_xmit_frame_size(struct airoha_gdm=
-_dev *dev)
- 	}
- 	len +=3D VLAN_ETH_HLEN;
-=20
--	ppe_id =3D !airoha_is_lan_gdm_dev(dev) && airoha_ppe_is_enabled(eth, 1);
-+	/* The PPE egress MTU is configured per destination port and the PPE
-+	 * instance processing the flow depends on the ingress port, so
-+	 * configure the same value on all the available PPE instances.
-+	 */
- 	index =3D port->id =3D=3D AIROHA_GDM4_IDX ? 7 : port->id;
--	airoha_fe_rmw(eth, REG_PPE_MTU(ppe_id, index),
--		      FP_EGRESS_MTU_MASK(index),
--		      __field_prep(FP_EGRESS_MTU_MASK(index), len));
-+	for (i =3D 0; i < eth->soc->num_ppe; i++)
-+		airoha_fe_rmw(eth, REG_PPE_MTU(i, index),
-+			      FP_EGRESS_MTU_MASK(index),
-+			      __field_prep(FP_EGRESS_MTU_MASK(index), len));
- }
-=20
- static void airoha_ppe_hw_init(struct airoha_ppe *ppe)
-
-> ---
->  drivers/net/ethernet/airoha/airoha_ppe.c | 24 ++++++++++++++----------
->  1 file changed, 14 insertions(+), 10 deletions(-)
->=20
-> diff --git a/drivers/net/ethernet/airoha/airoha_ppe.c b/drivers/net/ether=
-net/airoha/airoha_ppe.c
-> index e1f7a90..f055df7 100644
-> --- a/drivers/net/ethernet/airoha/airoha_ppe.c
-> +++ b/drivers/net/ethernet/airoha/airoha_ppe.c
-> @@ -104,8 +104,10 @@ void airoha_ppe_set_xmit_frame_size(struct airoha_gd=
-m_dev *dev)
->  {
->  	struct airoha_gdm_port *port =3D dev->port;
->  	struct airoha_eth *eth =3D dev->eth;
-> -	int i, ppe_id, index;
-> -	u32 len =3D 0;
-> +	bool ppe1_en =3D airoha_ppe_is_enabled(eth, 1);
-> +	int index =3D port->id =3D=3D AIROHA_GDM4_IDX ? 7 : port->id;
-> +	u32 len[2] =3D {};
-> +	int i, ppe_id;
-> =20
->  	for (i =3D 0; i < ARRAY_SIZE(port->devs); i++) {
->  		struct airoha_gdm_dev *d =3D port->devs[i];
-> @@ -115,16 +117,18 @@ void airoha_ppe_set_xmit_frame_size(struct airoha_g=
-dm_dev *dev)
->  			continue;
-> =20
->  		netdev =3D netdev_from_priv(d);
-> -		if (netif_running(netdev))
-> -			len =3D max_t(u32, len, netdev->mtu);
-> +		if (!netif_running(netdev))
-> +			continue;
-> +
-> +		ppe_id =3D !airoha_is_lan_gdm_dev(d) && ppe1_en;
-> +		len[ppe_id] =3D max_t(u32, len[ppe_id], netdev->mtu);
->  	}
-> -	len +=3D VLAN_ETH_HLEN;
-> =20
-> -	ppe_id =3D !airoha_is_lan_gdm_dev(dev) && airoha_ppe_is_enabled(eth, 1);
-> -	index =3D port->id =3D=3D AIROHA_GDM4_IDX ? 7 : port->id;
-> -	airoha_fe_rmw(eth, REG_PPE_MTU(ppe_id, index),
-> -		      FP_EGRESS_MTU_MASK(index),
-> -		      __field_prep(FP_EGRESS_MTU_MASK(index), len));
-> +	for (ppe_id =3D 0; ppe_id <=3D ppe1_en; ppe_id++)
-> +		airoha_fe_rmw(eth, REG_PPE_MTU(ppe_id, index),
-> +			      FP_EGRESS_MTU_MASK(index),
-> +			      __field_prep(FP_EGRESS_MTU_MASK(index),
-> +					   len[ppe_id] + VLAN_ETH_HLEN));
->  }
-> =20
->  static void airoha_ppe_hw_init(struct airoha_ppe *ppe)
-> --=20
-> 2.43.0
->=20
-
---GZjdeNj6CUxgZFVX
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCay+XJQAKCRA6cBh0uS2t
-rOpsAQCqudICBhNyMP2Cb1MXG65Wrwcxc5P6PhM6piTC9eeDlwEA1VkTLQEXYKSb
-3Ww6sxHlFoNGuL7RY/8Y3YZt0DlLpww=
-=+Z/Q
------END PGP SIGNATURE-----
-
---GZjdeNj6CUxgZFVX--
+Markus
