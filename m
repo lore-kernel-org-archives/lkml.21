@@ -1,68 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.98
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798309954;
-	b=5e1y2dsdb7C47qH1/p1QcuFgF50TmtoPAKC0Y3AnvvHCVLEEzFFxZ6nZl1zcb0vHD0yR
-	 MM3s3/EN8hB88HvRpVRblUYSqLb6j9uInfAgd110X1z+vSft52OULgSNruD4IvzUs8n5I
-	 ypi80gsbBUCqNQiZESc1FJHqIaW7k8sbkoa2dtFy/aUX2GzVImpfcab0ivxC3A2WtC2yR
-	 Ys7uHrYggNV6IQ9yWLzXswDKD+hf/ha8qt5m4kki57Jv77K4MFIcI2I+VCdECAhVRthvR
-	 OrJB9tctCmYjppt3HphOYPJin/B/qj2A5NuCdkDO+BX3ikMiz0wRvJ5zRPiGVuWHhRA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798309954;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=q5+H3hbd7pK57BinK/+yjuAq0NOXuPck0altgtsehVI=;
-	b=EkH56oquw87wjlXJaMlx/NAzA1d9R3j1p1FtqoRses8cCtn6w2RXQS6DWRS+WwlIEvz+
-	 ufdsfIb17RMFBHnExrI8YPbzVKOf902oa8E7/i3Hqh/5EAbqEM6VH/eXhl1cPVowZT71b
-	 RUNx4KLk5jCH7+bmvYYtQ/jws80B4MRhn4y+yDjed9eQUct0u6+lB7rijTsiTt5pmlnPY
-	 8R927Oj0oez2rgTOYOqFK1bSAmFiTw3Jmb05sS1cUalwQH6g88yKH1sereMPD55s4HrJ7
-	 pebeP3dASbgA159RuR+cUMP9go7f5WnrhQg6abS3loizSAWr61akTc4fGX5A1BWWqgw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=g+pDDwuV;
-	arc=none smtp.remote-ip=91.218.175.98
-Received: from out-98.mta0.migadu.com (unknown [91.218.175.98])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798310138;
+	b=isdjfUAD/UDcdADS9mNB9Z8SSU9l3EM0mO8XZ/yTGTh2ua1Jv/ByMArrAJ0UCXwp/zfC
+	 C/a0r5j+rU5sg6OL8a01mqt+gxnof8ldTW4v1wm+hEyXzucILcn60ugapB2wtDwgj+mnB
+	 2xl2ZfZYuq7p3QL/eCkNtEAneR5t3Uaws1JC0ldPJKmOwwN1JpVTMJKWFOVA3Q8Yvnr5R
+	 I6U3pLNP4He85OziOaRuTKSd82npsZ/H+xlGq1SN6roy1IErgkT8U5jY/6/wUa+1oAK4n
+	 uINQM50o82d9OU31r6Rr0G3KWP67dt3YmOykfzWYJg8AZVcULlD4OLux/ZWygZ4KVOQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798310138;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Fj363dUTD2YicLexgp3X8tDspSEe84RM1Bh3K2K5ACs=;
+	b=X9gxHo9+K+6E12SWw17YQ6WKdmC0p/s4ZLlqpqBGeez/NB7WmFV16xuvvZWuwX6fjdf8
+	 7YVsuVaaXfUWsPPDQH5o/c+/o1IfPqmFHljJdHLgVr0Nx9i79chSl4BGOtBVURnpBw1jk
+	 2DVim8EntMmQSsob5jqJvPAXAnA/84Qtj6n0TbdXLkV8kGMy3m9mlTDuebGff+pqOLEaS
+	 JXcu+Kj0k+uvhG+aIBLhfBnoEI7H9PoU702STpyZDDoBKDDJ9N5qh9dcnbIx9emMOK7EZ
+	 PyGrwOf02BN5wSPuO1Nb51AsJIt5AIywAFWccdXq8kuNDiB6ZzjjYdnovTQs4RyiKzQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mcst6XWW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60FA3606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 18:32:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60FA3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92172606A31F;
+	Sat, 26 Dec 2026 18:35:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=g+pDDwuV
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=OlhiDDsnO3Rr1No3hzEZRaWSBY0DcM4nb9JNOGMujzs=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798309951; v=1; x=1798914751;
- b=g+pDDwuVghv3c6E8vZOH+CyHleFRuwwFODR4aGfD31QWMPZ0m1HNX/NNg6lO7KfGn+PcRngE
- JrexN8b/YulWtRnVit058G0HKzsp49vz2UKJ7ZMJ3QVsf/7MmxF3T6seAZldG7Yk9DDJI/N1nxK
- tap9MvhOeluJwW/856bd5MFs=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 8d37f4fd6783cf62;
-	Sat, 26 Dec 2026 18:32:31 +0000
-X-Mizu-Trace-ID: 8d37f4fd6783cf62
-X-Migadu-Flow: FLOW_OUT
-Date: Sat, 26 Dec 2026 18:32:28 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: Daniel Thompson <daniel@riscstar.com>, Li Ruijian <li.richking@gmail.com>
-CC: Jason Wessel <jason.wessel@windriver.com>,
- Daniel Thompson <danielt@kernel.org>,
- Douglas Anderson <dianders@chromium.org>,
- kgdb-bugreport@lists.sourceforge.net, linux-kernel@vger.kernel.org,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Naveen Kumar Chaudhary <naveen.osdev@gmail.com>,
- Tim Bird <tim.bird@sony.com>, Jens Axboe <axboe@kernel.dk>,
- Johannes Thumshirn <johannes.thumshirn@wdc.com>
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v3=5D_kdb=3A_fix_NULL_dereference_?=
- =?US-ASCII?Q?in_kdb=5Fsummary=28=29_before_bdev=5Fcache=5Finit=28=29?=
-In-Reply-To: <ay_5E7RFiSxsN6DV@aspen.lan>
-References: <20261226051836.194855-1-li.richking@gmail.com> <ay_5E7RFiSxsN6DV@aspen.lan>
-Message-ID: <7E60F28B-1BFD-43C7-9DE2-DB1290033859@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mcst6XWW
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798310138;
+	b=c78ng9/zJaSH1y9l0rOdKw2vZ9LdLIq+gLim8hcW6WA9wewkA+w3JmzaapROmGuLBxep
+	 HPIRcRYdDoiCg+UeNPE6AQRS4xB6Ljsv6SoUYNhEz2uCM6FTAz7uw2RuoTXTpZtKD+SCt
+	 kiK1GrbuZky0GDxKzZJYUjOlBULOz0SMDhD/Px2JcpeGv9+05M9xJ0k9oTGQ8Lfna6Sh/
+	 PcEYJgih74nNfQX/UKYaIiUOxzYVtoCIZgHSqqUczWSznrSKSWAhQ4+b52/apJhTf7DpG
+	 mIu3+l3SDr29N7xsr3aM7mwkE/YzedBYZpxERfpnIHWkepvJHLSVz9r6Dyup01eALrQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798310138;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Fj363dUTD2YicLexgp3X8tDspSEe84RM1Bh3K2K5ACs=;
+	b=abAWHmNwW4GYIHM6070Arrbki8gyd4ef9x8B/VaBzGNZyAgO1M6R7WYNvsxegWeqtgSX
+	 taU/FGTZ5tucDtYSs4iCzKvIhDlCS3Jd3sDngqn4xl7BW2DnJPI62MbezIt3gdko9Duus
+	 HgifJoxRG9eot6wA3xAuLZ+pFxs8NC6Oq7MjUAmmlWrcJ8KX8gUTLQokOmQ7/Eptw6GpE
+	 1p1XmKHDAADN5t5gzmtroUF8bkPf1sAEsjCJMrdN3TzJc8adW6A1KqdOszl1NfmoihUFD
+	 HzNxb6g7V0TGg8OUgpdeIr/oHcR/eG9N3uv1qUovC2sAXHdl5VefNSHfZqIZ9p4iXkw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A409A1F000DA;
+	Sat, 26 Dec 2026 18:35:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798310138;
+	bh=Fj363dUTD2YicLexgp3X8tDspSEe84RM1Bh3K2K5ACs=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Mcst6XWWd/ZvU+9nZzFER913FIvzJtyzcrVfLY5S9D4rMjf5nPmCzQzF/IhUHd3uf
+	 zzXDawraLkFwAMNhUtq1Dl6Qv9pn8MQGC4XrEhqr049OTJ7p98o7IKjTGVYUq9x8Xk
+	 dsVrzk+g1p7SlonhHjt8J1hlqAt8fji+XOYrA6pVPdniBm/f8mp37d/+SibfFsmA+z
+	 AUJmDNkYktnKKPF8ZsDBN+j2glbTSaOiRHu2jY7I8pUVYgZ0uhhNyO63/1mVjX8MRX
+	 N738qkn3QUTuraOFJYLrRquMezrYOy6WFkzUaqWRxGt1bgs01XDAZpA3RMkCxr+Ao5
+	 VgypejsM+YKyA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 34B7F57E03;
+	Sat, 26 Dec 2026 18:35:37 +0000 (UTC)
+From: Jim Cromie via B4 Relay <devnull+jim.cromie.gmail.com@kernel.org>
+Date: Sat, 26 Dec 2026 11:35:15 -0700
+Subject: [PATCH v3 1/6] vmlinux.lds.h: drop unused HEADERED_SECTION* macros
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,93 +82,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261226-vmlinux-lds-v3-1-245fba1c80de@gmail.com>
+References: <20261226-vmlinux-lds-v3-0-245fba1c80de@gmail.com>
+In-Reply-To: <20261226-vmlinux-lds-v3-0-245fba1c80de@gmail.com>
+To: Arnd Bergmann <arnd@arndb.de>, Jason Baron <jbaron@akamai.com>, 
+ Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
+ Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
+ Aaron Tomlin <atomlin@atomlin.com>, 
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-kernel@vger.kernel.org, linux-arch@vger.kernel.org, 
+ linux-modules@vger.kernel.org, Andy Whitcroft <apw@canonical.com>, 
+ Joe Perches <joe@perches.com>, Jim Cromie <jim.cromie@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798310136; l=1342;
+ i=jim.cromie@gmail.com; s=20260203; h=from:subject:message-id;
+ bh=fmQ0B1pJwN6qsfaAoIvj0LNG94Ae6Qw3OfnLzi7T1Zk=;
+ b=jyxJKoCtY0ycTUpMJkdlsUkc/1bqpHKTdGkJ6RfN7A6RNI9hZ3x5TdNyoEqCPd7VnZnLm2Tz6
+ /PmmKJCWQwsAsrm3Tq+0yw57qIBmL6+BbSSu1ovWG1sBGBFlPQIHlEx
+X-Developer-Key: i=jim.cromie@gmail.com; a=ed25519;
+ pk=C6E5ODlPQo7ZBynATXH9wg7K6HxP0pIXyf4s38Qw0XE=
+X-Endpoint-Received: by B4 Relay for jim.cromie@gmail.com/20260203 with
+ auth_id=958
+X-Original-From: Jim Cromie <jim.cromie@gmail.com>
+Reply-To: jim.cromie@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On 26 December 2026 17:27:47 GMT, Daniel Thompson <daniel@riscstar.com>
-wrote:
->On Sat, Dec 26, 2026 at 01:18:36PM +0800, Li Ruijian wrote:
->> Running the kdb "summary" command at an early kgdbwait prompt crashes
->> with a NULL pointer dereference in nr_blockdev_pages(), because
->> kdb_summary() calls si_meminfo() before bdev_cache_init() has allocated
->> blockdev_superblock.
->>
->> Calling nr_blockdev_pages() from kdb is also unsafe later on since a
->> stopped CPU may hold blockdev_superblock->s_inode_list_lock. Read
->> totalram_pages() and global_zone_page_state(NR_FREE_PAGES) directly in
->> kdb_sysinfo(), and report "Buffers:" as "unavailable" unconditionally.
->>
->> Fixes: 1008fe6dc36d ("block: remove the all_bdevs list")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Li Ruijian <li.richking@gmail.com>
->> ---
->> v3:
->> - Print "Buffers: unavailable" unconditionally and drop <linux/fs.h> and
->>   the blockdev_superblock check (Bradley Morgan).
->> - v2:
->https://lore.kernel.org/r/20261224104633.3159354-1-li.richking@gmail.com
->>
->> v2:
->> - Rewrite the commit message concisely (Greg Kroah-Hartman, Bradley
->Morgan).
->> - v1:
->https://lore.kernel.org/r/20261223070203.461205-1-li.richking@gmail.com
->>
->>  kernel/debug/kdb/kdb_main.c | 15 ++++++++++-----
->>  1 file changed, 10 insertions(+), 5 deletions(-)
->>
->> diff --git a/kernel/debug/kdb/kdb_main.c b/kernel/debug/kdb/kdb_main.c
->> index 40c332d2179d..4ea0e835cc63 100644
->> --- a/kernel/debug/kdb/kdb_main.c
->> +++ b/kernel/debug/kdb/kdb_main.c
->> @@ -24,6 +24,7 @@
->>  #include <linux/vmalloc.h>
->>  #include <linux/moduleparam.h>
->>  #include <linux/mm.h>
->> +#include <linux/vmstat.h>
->>  #include <linux/init.h>
->>  #include <linux/kallsyms.h>
->>  #include <linux/kgdb.h>
->> @@ -2371,9 +2372,13 @@ static void kdb_sysinfo(struct sysinfo *val)
->>  	val->loads[1] = avenrun[1];
->>  	val->loads[2] = avenrun[2];
->>  	val->procs = nr_threads-1;
->> -	si_meminfo(val);
->> -
->> -	return;
->> +	/*
->> +	 * si_meminfo() calls nr_blockdev_pages(), which dereferences
->> +	 * blockdev_superblock before bdev_cache_init() and takes
->> +	 * s_inode_list_lock, which a stopped CPU may already hold.
->> +	 */
->> +	val->totalram = totalram_pages();
->> +	val->freeram = global_zone_page_state(NR_FREE_PAGES);
->>  }
->>
->>  /*
->> @@ -2413,8 +2418,8 @@ static int kdb_summary(int argc, const char
->**argv)
->>  	/* Display in kilobytes */
->>  #define K(x) ((x) << (PAGE_SHIFT - 10))
->>  	kdb_printf("\nMemTotal:       %8lu kB\nMemFree:        %8lu kB\n"
->> -		   "Buffers:        %8lu kB\n",
->> -		   K(val.totalram), K(val.freeram), K(val.bufferram));
->> +		   "Buffers:        unavailable\n",
->
->What is the purpose of reporting that Buffers in unavailable?
->
->I don't see how telling the user of the debugger that buffers are
->unavailable will help them. It seems to me more like it will
->make them waste their time trying to figure out what they must
->do to make them available again.
+From: Jim Cromie <jim.cromie@gmail.com>
 
-I talked to him about that in v2, he probably thought he "must" keep some
-sort of the check, but I don't find much of a point in it
+No callers of HEADERED_SECTION* exist in the tree; drop them before
+moving BOUNDED_SECTION_* out to its own header.
 
->
->
->Daniel.
->
+Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
+---
+ include/asm-generic/vmlinux.lds.h | 15 ---------------
+ 1 file changed, 15 deletions(-)
 
---- Thanks!
+diff --git a/include/asm-generic/vmlinux.lds.h b/include/asm-generic/vmlinux.lds.h
+index ba2d8234aecb..40b465195d56 100644
+--- a/include/asm-generic/vmlinux.lds.h
++++ b/include/asm-generic/vmlinux.lds.h
+@@ -226,21 +226,6 @@
+ 
+ #define BOUNDED_SECTION(_sec)	 BOUNDED_SECTION_BY(_sec, _sec)
+ 
+-#define HEADERED_SECTION_PRE_LABEL(_sec_, _label_, _BEGIN_, _END_, _HDR_) \
+-	_HDR_##_label_	= .;						\
+-	KEEP(*(.gnu.linkonce.##_sec_))					\
+-	BOUNDED_SECTION_PRE_LABEL(_sec_, _label_, _BEGIN_, _END_)
+-
+-#define HEADERED_SECTION_POST_LABEL(_sec_, _label_, _BEGIN_, _END_, _HDR_) \
+-	_label_##_HDR_ = .;						\
+-	KEEP(*(.gnu.linkonce.##_sec_))					\
+-	BOUNDED_SECTION_POST_LABEL(_sec_, _label_, _BEGIN_, _END_)
+-
+-#define HEADERED_SECTION_BY(_sec_, _label_)				\
+-	HEADERED_SECTION_PRE_LABEL(_sec_, _label_, __start, __stop)
+-
+-#define HEADERED_SECTION(_sec)	 HEADERED_SECTION_BY(_sec, _sec)
+-
+ #ifdef CONFIG_TRACE_BRANCH_PROFILING
+ #define LIKELY_PROFILE()						\
+ 	BOUNDED_SECTION_BY(_ftrace_annotated_branch, _annotated_branch_profile)
+
+-- 
+2.56.1
+
+
