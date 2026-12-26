@@ -1,88 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.232.182.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798320964;
-	b=0+Fc/Xk2irr9yJ6A5TwoixMlYT/7SHCjludIDkeaqXO0VaiPhGSHEDbbq94ITxgzUQsu
-	 MQist830jyltAdfu9fHdzQn8J67P743P6EdnsErVEIhvDlnhx363lXQdSKrtYqR4r/tZo
-	 eqkjjinyCqtHvdrgI4KvQqMSTwEYeF2AtXiGy2z5rEv+24CeCtGnJsAgW44VmjoJl40/a
-	 S4JVGiVKx6AXTfvsdfCElyEM8j2Z4+O/plRdHtlXaZWkGD6+ITFV5S+moIgXeTArOB2S/
-	 QwJgPfluRQ/8K2/y4dNvXu4UbhxHbwHadlVokmX3xO82qpJ+PcYioWxEL7G3ouvlTqQ==
+	t=1798321175;
+	b=u2RQszY1B52nlURPnNjI0u73y6XiDOJ1ssCyr1RVbekU8Wc1fTqvqSHaKdwy+d8wgdyr
+	 YsN+VRZV2Qfug9XIVUOP0wO5k/N++rWxQGtShlOb8BTHrSs6UUTrmtqfX+Y0CD6vUYzLf
+	 65NZbifxz5DR65UD33j8xeP2fgWls9x1ImJjYGEJ5v/V3VoETXU2iOXsO0DPmYNTcAfH5
+	 BkksNiL58flr9t2L42tGJ4r88KN1Oon2q5DjpA0kaFS7e1D+mNmQoML5QURfzxq1aTV3q
+	 YpjTS3UI47fijKV771IEo3OyDqV/7KBLSJ4fE0CTTFBlctTSSuROcKgxKEARvSdFG8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798320964;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Get-Message-Sender-Via:
-	 X-Authenticated-Sender:X-Originating-IP:X-Spampanel-Domain:
-	 X-Spampanel-Username:X-Spampanel-Outgoing-Class:
-	 X-Spampanel-Outgoing-Evidence:X-Recommended-Action:X-Filter-ID:
-	 X-Report-Abuse-To:X-Complaints-To;
-	bh=pmLCUOXvS/r1H7QQgQZOZ0PrOSxWYPCIH7B9MedLB/E=;
-	b=UMyldWAyUcUQsVCj+8l16vDxdtb+OXTgFhm3lHQpZtCrF5ow8JrO7eUV87/ZoKE8oWs6
-	 BkPxmGZpbgzbs3BPeUt6IfyTA7E7AYyc/7RERzNucjERGPpfo0xepXQizoCNbY6dv7nKe
-	 d3Qb4qHxBrMmvM/Lnpnx3i0I/70h312Vxe85KFpMgmPltjDILdlNR0DEEE2ATMODJrsj6
-	 86qj5MfZOs6UfEeAiMM2eUNhAo05KYY2l1KwKgB0KMfSdj2F+kDh5SZC0f60OPIUyX6gf
-	 rb7HF8CZCwCVn+OoDRi59qALreB9vZfKQsiCAOpRAU2T6vVVclYLoFOkO4UxS2uj3lw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798321175;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Content-Disposition;
+	bh=Czi6EwUEDroB+zbuUwdmBX8mLvqRkfehL3XGD4CqsA0=;
+	b=yopvchnZoIy0pXUl7OsBaG8ONsNWPBPWAtqIXFGFMiG3ucmxxkKa0srLj7az/79KQzUf
+	 EZTz2AMX+MPHA5/ZiIrQXNf9/BBoNcwiI0WxTZswJ0sa/RX4K4gEaD3h3g8CbUwh3cDqP
+	 /1xrLC8MFhVIqi503zqvOpIINYcxunoblaxxjG2QRgbw7ECB7qjnYTV5puaVSvfsHzeSR
+	 ywF8jMQOjqSAQL+y4BgIigTBoNevFgJSixv8MgZ9nWp+dobwiNbg/FuMmHdwPoKMInIDZ
+	 m7mhmnXP9v5rsb2tTBNN+bY6b3p17CI8kUQXTsVWElmBjvXM46mP2UgzQzTcDoqeHig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kognetwork.ch;
-	spf=pass smtp.mailfrom=kognetwork.ch;
-	dkim=pass header.d=kognetwork.ch header.i=@kognetwork.ch header.a=rsa-sha256 header.s=default header.b=nAa5CJ5U;
-	arc=none smtp.remote-ip=46.232.182.223
-Received: from out14.tophost.ch (out14.tophost.ch [46.232.182.223])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="UTDX/veo";
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C005B606A31A;
-	Sat, 26 Dec 2026 21:36:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C005B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kognetwork.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kognetwork.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39017606A31F
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 21:39:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39017606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kognetwork.ch header.i=@kognetwork.ch header.a=rsa-sha256 header.s=default header.b=nAa5CJ5U
-Received: from srv21.tophost.ch ([193.33.128.221])
-	by filter3.tophost.ch with esmtps  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.94.2)
-	(envelope-from <benjamin.aregger@kognetwork.ch>)
-	id 1xhZQY-00CbGv-KT; Sat, 26 Dec 2026 22:35:48 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kognetwork.ch; s=default; h=Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
-	Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=pmLCUOXvS/r1H7QQgQZOZ0PrOSxWYPCIH7B9MedLB/E=; b=nAa5CJ5UWroj
-	jokNzgyoDnLZe5FMgAeVsb/zg+19gEsvEQ3SoUNz8nuD6ApgGu2C5A5QEsjJmWwbc7wH6XeXO4kfo
-	5WQk8lRr+VWc08WMGeg82UDAQ6wBEPI6ClYbZU80CIr5Oj2DGSLaDMWMrtTd3wYdLq4aIDrdgf+fH
-	ia4zbMXrJT83GAO9Y6V+4Z7WSAzgz1nfWqzE2gw20oCMWM9ck62prVPjatlSJcmlSgrlz/dU15rgI
-	dn3exLXa8rzxPnx7UMlESd3ykL/xl0pNyS45quL9zNo057GY3PUq9SA0N2U6OFc+dxCG5sVGRJtsj
-	9gt9VLyaIEmfKN9LSlJQGQ==;
-Received: from 31-45-239-77.dyn.cable.qlnet.ch ([77.239.45.31]:46840 helo=kognetwork.ch)
-	by srv21.tophost.ch with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <benjamin.aregger@kognetwork.ch>)
-	id 1xhZQZ-00000009bXW-0pOH;
-	Sat, 26 Dec 2026 22:35:45 +0100
-From: "Benjamin Aregger (HESS AG)" <benjamin.aregger@kognetwork.ch>
-To: Marc Kleine-Budde <mkl@pengutronix.de>,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Oliver Hartkopp <socketcan@hartkopp.net>
-Cc: "Benjamin Aregger (HESS AG)" <benjamin.aregger@kognetwork.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Luca Niederhauser <luca.niederhauser@joluna.ch>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UTDX/veo
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38a3a7cb097so8138332eec.0
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 13:39:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798321174; x=1798925974; darn=vger.kernel.org;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Czi6EwUEDroB+zbuUwdmBX8mLvqRkfehL3XGD4CqsA0=;
+        b=UTDX/veogiYA6Zg0lT9fHIBxb0C/K9f6vrujJHqhjp4UUgWuEmLgfYeGruHoyVty2N
+         GbmnE4AAf5IUsgrJUPZms2TpzoR+Ue7uaQH3xA5IDJnN5phiV+9v/VdkhHI1t7oJfdjN
+         GPuF+9Xgu647OvHjoP+y6dEpMaudumRGiW6bbDLXH0PXb5T57+OX4AscO4kSxO0VGVfW
+         nCk8kHMaoTqNySDiHAIz0qgfgo2jlKi7x+FzVCiKt96IssUEhjsfR+zYz8Rp4bFDF4fY
+         BoVspXnybdUUJLpDYIPe1mcCX7B0sqxgmQCfwggb3DE9FpSDFk/6+u45eHsnRHOQcGDA
+         glUA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798321174; x=1798925974;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Czi6EwUEDroB+zbuUwdmBX8mLvqRkfehL3XGD4CqsA0=;
+        b=THExC8E6Q3x3mWgb6AlVLrmBtXC/17jlgAy7Lltp5FwPb/TpFH1JLeRH9AZ8+4Z8KE
+         UkZO563sp14rwr1sOPA99rdNemEo5lo1S/h69JlXkgaTk4SpmXpUDdYtixZCPs1rS2q7
+         GQdvPQJHe6wYFzQxOWZh+3zN65o9VfAcre9+QrFQOa5kkjgXqUyEmQziq7wG/uNrH0ay
+         N+OF5/dZNltvNRBo1wgXp+2VWemWPlnHEM0rqdxXRGNCubxjlMgskgVmP8nYCspGdVUJ
+         wAqOjXY11Q8yC6geleqOwipygXAJeiysBqwNeo0FvAGTIKFzVlYeZ8hFIt44ju4WUMww
+         rltw==
+X-Forwarded-Encrypted: i=1; AL+hErERS5jglFIEXBWz/Xyupj5e3DziobKjVfhWM5BUYm19X+nN2NxomKAGaiDNFGb5FtdaG0PlrRHRwfrbmLQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEK+CDV+UdPLsnze3jQOAuLbA+wdrA70PC5mU1pZex3viz9W1MY
+	V4xqyq1I+qvHcAHiKhwBHcyAs2Lt6/GpuFW+NadI1cbI1thbOUj+6iCs
+X-Gm-Gg: AZFdTZfkl/O0tuMaXjnbyfb6kjRqc4O7+MAJ02WLJlJkSitVkYVFKPLvIbK5mfaGK9y
+	68H03kyb8fN8f/gh3Ky9tjqvInhuq+lTez4ewrnHnBxPyKJ1IRZ1z+G6bYBBg52TmN4u8QDVbRk
+	1qzZRUb0O3Q7aLQ5sQqEkHlc5UT1FvZZNd0Zm+ClBRpEf4LFljzth3bBczxc7g1LPsxq/zbsuqC
+	ZLHNqs9F8VZXRLRk694PWzo5ZNGzmPgH80CDfBK/uNcB2LKBhSrhlnuJuAJ/EPcPFYYrSqLF0ob
+	fgU9fqLxZH1GLd3PdIB9jzi0C+mXkxjkTCy1IOazIhcffscDmBTm7nmyknlJcXQYlSAkcs41FeS
+	C88BYL513GJtBqUZUoO6zsPOdt1KGo3fLiegzCAMcIdzt5sHqqtF8sxZKYbp7C4cTfH2O06HLd2
+	mDVSsAq3NQJtORwMduGLhi8RaWd9KHkMqdqAIGIPkVAQDNgOXzvdWNeemVQAaI86BQ2dILs/92r
+	3DDuK/SJcVPIgNg0GmtVywyjyRq1g7mB6xFYIAxATg5KA1/hzV/Py+xmWaLFLpodOkentZogYlO
+	1PwqRhYfxWQuwaGBJojV9pMrbVUTdykIDrCr41JnEyUsMVuTVTITusiU3g0KfybJ5NU1MyljJun
+	+oja+GN3qmJ9UdA==
+X-Received: by 2002:a05:7300:d70b:b0:38a:a854:b707 with SMTP id 5a478bee46e88-38b2787b7edmr21401290eec.9.1798321174181;
+        Sat, 26 Dec 2026 13:39:34 -0800 (PST)
+Received: from localhost ([2a00:79e0:2ebe:8:9448:3a1:219d:d761])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1d542840sm28498601eec.20.2026.12.26.13.39.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 13:39:33 -0800 (PST)
+Date: Sat, 26 Dec 2026 13:39:33 -0800
+Message-ID: <405e3f13529784cb852e5a11a01a1e1c@gmail.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Chen Zhong <chen.zhong@mediatek.com>,
+	linux-input@vger.kernel.org,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-can@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH can v4 3/3] can: gw: document CGW_FLAGS_CAN_IIF_TX_OK
-Date: Sat, 26 Dec 2026 22:35:26 +0100
-Message-ID: <20261226213526.238269-4-benjamin.aregger@kognetwork.ch>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261226213526.238269-1-benjamin.aregger@kognetwork.ch>
-References: <20261226213526.238269-1-benjamin.aregger@kognetwork.ch>
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH 2/3] Input: mtk-pmic-keys - Tell press from release by the interrupt
+In-Reply-To: <20261213-aries-keys-v1-2-1ba26a95e838@yahoo.com>
+References: <20261213-aries-keys-v1-0-1ba26a95e838@yahoo.com> <20261213-aries-keys-v1-2-1ba26a95e838@yahoo.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,103 +109,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Get-Message-Sender-Via: srv21.tophost.ch: authenticated_id: benjamin.aregger@kognetwork.ch
-X-Authenticated-Sender: srv21.tophost.ch: benjamin.aregger@kognetwork.ch
-X-Spampanel-Domain: smtpout.tophost.ch
-X-Spampanel-Username: 193.33.128.221
-Authentication-Results: tophost.ch; auth=pass smtp.auth=193.33.128.221@smtpout.tophost.ch
-X-Spampanel-Outgoing-Class: ham
-X-Spampanel-Outgoing-Evidence: SB/global_tokens (0.00229628813762)
-X-Recommended-Action: accept
-X-Filter-ID: 9kzQTOBWQUFZTohSKvQbgI7ZDo5ubYELi59AwcWUnuV7QLyEt45mRcjBPWyMoR3/YI098orZCJww
- sVyTWWvnRSu2SmbhJN1U9FKs8X3+Nt2aQQDG4BVFQIZ+h3dYT7MVweOcyCSJZDKiCsPrV9jkop2/
- +AJSVqYhC5zCcEuiAMXj9NFstqHSAfz3T2G8y9WIBMmyNbDn7R5kilAhwr3KtFb3AgNUGvQRnUF+
- Lycvfx+SVUSshQka8VpEeqGYZUq9IuPUuyX6wbufSMbHCR2n0YhSnw9YyoGHx/ukuag1WKC0dSPA
- WF5lX33NAMOfDhW5x+HXNdUmkiGmW/r5/KmoLL0ZFs7AIGlqJcSMQo9hh7ZMxlWmNvECMW5x4ZlZ
- lIP/Qe+bc+r9MxWEuItVKVsOcgaWZebLForKfrUVUaaaBLpr/xSif3CfLfscPZHu3S83Prrgu04P
- VFZHtUBmGzDRzG4qUbap909k6dNRcnDwstDD277fVWfJx4jr/kBOV0D3vmHac32RMftuxlmX6fDa
- uFCc4sSlvPQ5LwtENdhrUPLnxrvPUkgNaZLoRcUUNTPJ2+43UPhLGxdAKd464DpGffl34gnRzxxb
- VS051MT1UQy/9HEbj+cOrUcvX+HSofXSb0GmX1T8DCt5ILGmJK5KIu/s+CDIxrylwfCYUsu6qQ+2
- hVebeELFtoafeYOCK1D/Xm8Yo5ypGxms8UaNVJ160hT4RrcEJ78Or/OpjI/0raYw09hGF65vJrEe
- 72cYi7ay2V1zxrL+SzjLB3TMlTslTE9We6AoBNBClM4AvOMnhxzGQdeBNIkLb6r47afaw/CH+sjU
- Kbr6fz8W7NLjcOM6d81ut2Ge9V+ZtTMBKLU8EVJ7GoRPh8Cl+/2u45mzdYTZ23wuiSl6aMoQLe6C
- J3eN6jGqyCHwWoFdnJdRPVjv7gy3wL2Y4F0412ezGCyTUPan7qeDdWksmHdCv1yP7tNbiA5N+YFO
- C8nz2YH9n85VkTvlgTl6fJxyntEfhZCKje4Z7/UhFbNz0iUfdrj8VYz9LXcZGhY0b1gdoSDQVfgn
- 2crTcTEzi/lPNfORI70eWd/yP3oZV8GsOS6rS7M7c9OI3+idX4Ts4xdG+C13IyWeZaLalTryGWFa
- dWqkMjPt7vk42nPqK4VO45D8uP6E8XporwzREF6M0zqzAwrxji02GpIQ+U8m5ua99U1AahDFKT5N
- kmsHValO+kiLLsVqn5v+ac8QYRq2n2u/DR6gjQepQNhKydt4txuZ7HY7SSWldjeBvho9MLwpf/PK
- w2/V2xHH0iGFMs+AseKuV+w0d4Q+EwJL8CCsaP9VR37jXgLS9UlVHHASJNUmoOHSoqgqxfHmWXK6
- lvryG3CEd0C89ccipeHMaa9saLQwGrhY80MwKh4l7Coksm7UK1kHiNOgoWN7TL4aPTC8KX/zysNv
- 1dsRx9IU1/N1BYyP6CTSvFuB/ivbGlK+QStG/T4eta6JZGr387EdN2bil7o2vvtQWkJjh/SIKhfp
- /x22T8C5srUFm0mpOZjtRv9x0vgNRwblAWzmMg==
-X-Report-Abuse-To: spam@filter1.tophost.ch
-X-Complaints-To: abuse@filter1.tophost.ch
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-can-gw does not route a CAN frame back to its incoming interface unless
-the job has CGW_FLAGS_CAN_IIF_TX_OK. The flag is not documented, and the
-incoming interface is only valid within one network namespace: a frame
-that enters another namespace over a vxcan pair starts there with a new
-incoming interface and hop counter, so routing loops across namespaces
-are not detected.
+On Sun, Dec 13, 2026 at 02:04:20PM +0530, Venkat Yadlapati wrote:
+> With separate press and release interrupts, the interrupt already says
+> what happened. The debounced status read back may have changed again by
+> the time the threaded handler runs, which is likely on a slow bus such
+> as SPMI, and a quick press is then reported as two releases or two
+> presses.
+>
+> Use the interrupt when there is a release interrupt.
+>
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> ---
+> diff --git a/drivers/input/keyboard/mtk-pmic-keys.c b/drivers/input/keyboard/mtk-pmic-keys.c
+> index 6f14318f3b87..401e7143185e 100644
+> --- a/drivers/input/keyboard/mtk-pmic-keys.c
+> +++ b/drivers/input/keyboard/mtk-pmic-keys.c
+> @@ -207,11 +207,18 @@ static irqreturn_t mtk_pmic_keys_irq_handler_thread(int irq, void *data)
+>  	struct mtk_pmic_keys_info *info = data;
+>  	u32 key_deb, pressed;
+>  
+> -	regmap_read(info->keys->regmap, info->regs->deb_reg, &key_deb);
+> -
+> -	key_deb &= info->regs->deb_mask;
+> -
+> -	pressed = !key_deb;
+> +	/*
+> +	 * With separate press and release interrupts the interrupt tells
+> +	 * what happened; the debounced status may already have changed again
+> +	 * by the time a slow bus (SPMI) gets to read it.
+> +	 */
+> +	if (info->irq_r > 0) {
+> +		pressed = irq == info->irq;
+> +	} else {
+> +		regmap_read(info->keys->regmap, info->regs->deb_reg, &key_deb);
+> +		key_deb &= info->regs->deb_mask;
+> +		pressed = !key_deb;
+> +	}
+>  
+>  	input_report_key(info->keys->input_dev, info->keycode, pressed);
+>  	input_sync(info->keys->input_dev);
 
-Describe the flag in the uapi header, and name in the comment in
-vxcan_xmit() every field that is changed in the copied skb extension.
+Sashiko's concern about IRQ ordering seems valid. Both
+mt6358_irq_sp_handler() and the SPMI PMIC IRQ handler dispatch latched
+bits in ascending order, so a quick release and re-press can run press
+before release and leave the key stuck released while held.
 
-Claude Code (Claude Fable 5.2 and Claude Opus 5.6) was used to write this
-patch.
+Did you hit missed presses on regular taps, or mainly on power key
+wakeup from s2idle? If MT6363_TOPSTATUS reflects live debounced state,
+we could report the edge from the interrupt and then check deb_reg to
+reconcile if the key has already moved to the opposite state.
 
-Signed-off-by: Benjamin Aregger (HESS AG) <benjamin.aregger@kognetwork.ch>
----
+Thanks.
 
-Notes:
-    v3 => v4, as Oliver asked:
-     - Reduced to the flag and the comment in vxcan_xmit(): the sentence on
-       CGW_LIM_HOPS and the change in include/net/can.h are dropped.
-     - New subject, shorter description and AI note.
-    
-    New in v3.
-    
-    v3: https://lore.kernel.org/linux-can/20261225212533.1586186-4-benjamin.aregger@kognetwork.ch/
-
- drivers/net/can/vxcan.c     | 4 ++--
- include/uapi/linux/can/gw.h | 8 ++++++++
- 2 files changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/can/vxcan.c b/drivers/net/can/vxcan.c
-index 8475e2830..d241aafe3 100644
---- a/drivers/net/can/vxcan.c
-+++ b/drivers/net/can/vxcan.c
-@@ -68,8 +68,8 @@ static netdev_tx_t vxcan_xmit(struct sk_buff *oskb, struct net_device *dev)
- 
- 	/* the cloned skb points to the skb extension of the already cloned
- 	 * oskb with an increased refcount. skb_ext_add() creates a copy to
--	 * separate the skb extension data which is needed to start with a
--	 * fresh can_gw_hops counter in the other namespace.
-+	 * separate the skb extension data, as can_skb_uid and, in another
-+	 * network namespace, can_gw_hops and can_iif are changed below.
- 	 */
- 	csx = skb_ext_add(skb, SKB_EXT_CAN);
- 	if (!csx) {
-diff --git a/include/uapi/linux/can/gw.h b/include/uapi/linux/can/gw.h
-index e4f095755..bfbbea179 100644
---- a/include/uapi/linux/can/gw.h
-+++ b/include/uapi/linux/can/gw.h
-@@ -177,6 +177,14 @@ enum {
-  * load time of the can-gw module). This value is used to reduce the number of
-  * possible hops for this gateway rule to a value smaller then max_hops.
-  *
-+ * CGW_FLAGS_CAN_IIF_TX_OK (flag of struct rtcanmsg):
-+ * Allow sending a CAN frame back to its incoming interface, the first one
-+ * it appeared on since it last entered this network namespace. Without this
-+ * flag the rule skips such frames without counting them, and a rule with the
-+ * same source and destination interface is rejected. A frame that enters
-+ * another namespace via vxcan starts there with a new incoming interface and
-+ * hop counter. Routing loops across namespaces are therefore not detected.
-+ *
-  * CGW_MOD_UID (length 4 bytes):
-  * Optional non-zero user defined routing job identifier to alter existing
-  * modification settings at runtime.
 -- 
-2.53.0
-
+Dmitry
