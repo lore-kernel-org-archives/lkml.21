@@ -1,99 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.85
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798295076;
-	b=SXGymqb38ifPjRZtjmWEd+7Jcq5irVvgyLHrbCXFkn9ZEyvKmCYr9Vy22X+LaSgu2cuB
-	 iQRxsdFafpUHbuED7RIXM7oT8JlTeJm8c486SVSwhadBwy+c7qTgWVeYlJdIGf+nhpqpo
-	 wXGtnriqcRtDLpk6AIAKwF95cVPTnIkfugC5bhDOt40i5fzkVfdMXPj0+IZb1W/iJ74Uh
-	 83td0C0zw2JuB6CC8Z7nLNlRv173zoh+VaswsKb8xo/jj4tMIa3gFbkq42yHt8ujKPcKC
-	 vYHNh4SajE/TB0+cgfoU01soJSBZ0Vvv8m3szOsI+IabMzqzxRN+RAYgVcdeiOKR+/w==
+	t=1798295251;
+	b=M1lHbgwZGvegoShoad3c0NYTfHZPFxRobuof+eZo3JBAAFOANgKqrCdCc7KnGNZS1st/
+	 xPjHKZkrc0Fnj/XHujPsqBS6lnQ3glhgGl/wrT/IP8CskG39vzIFMk2mu1K6P2a9EJV0s
+	 HDJujsEv9DSOMteFXdcdC+9MbgqPP7dGBIoj0OxcTJMBHbACdRtPHXpUxvIE2lEwPOnCf
+	 iV57pjf0+DvRNXBvWAcIv8k5hTORIBjsIBA21dmmjnqQlMLmCxuUOOolqji+2ymzTU5xc
+	 UflNEfC/BxbNIhQ2N8ikkQb8HSmro82S8QUPIOdGOGDOrlRqbakij9uKPDRqNPBv6Ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798295076;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Dj3sbPEZZKUd+FF96vq9kVD2ldG1PnlpsfSFojbtQ2A=;
-	b=khNqW7GHs/uwzOlwDFIyejJB53BRykRZogaXHQz/BZbGhaW0Kq2uLf3kva/843FDuYsa
-	 LfwxcJ90gkL78cpnhhIhvgRYcc7iLmqU8Tj096I6cXs399oNOa3jExTQb7bInF2lnJUlT
-	 HzrtypOoKN54ILKJ4coKVUHNyUBsNdYX8fVRiMM12+w4aqJueuDj3R4IR3pBd7QL5TjKM
-	 o49gwHEakbMkOFgo5anR07mqVR+J9aREta9XnGVOWAut60xR5/VGu0Ci7/ytUJ0PODdz/
-	 7BqJpl8nw5lnXC/zP7ibU5xCkj9R0EdqXLc2EVuUAoTnuvDIcL5e86/l2mGHRQkgcwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798295251;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=zHcWAQogbQX9FHJ9nlA///mzONFGt1ql4BKJGYXa9O4=;
+	b=WluFyJp7nqXzEn5FvfE+txNzz9x1YMZn93xrLfq0+xze7Xx9Y1VTUk6Qe8aL6OGcMKhC
+	 cEJMBEuoiT74Cyg7EERNPlSi+2rmpQRBDCB6ua4z5yrbg9j27R5px3YT8evf9Dp6Oec0l
+	 b/pqavWyFHNNyPM8AlwxXK0nhIRtCkJq+kUydCaJXo3cFj0H0yIFtiRsTAtF9YVXmxXnJ
+	 ZO4wPnCG7ZffRS1Slr/t7O1zjHDVvFX/19zTTCAhPV6/+VQREqBRdQ9gm2rZ6Oih8EwUM
+	 9lBSTU8KUpj3Jr6yIKlHFwuMmvILmh6I5lfMdeknigkeKeKC7B2VNY2XLA+LEzlBeQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=thinkoid.org;
-	spf=none smtp.mailfrom=thinkoid.org;
-	dkim=pass header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=J0Tg4yOB;
-	arc=none smtp.remote-ip=209.85.219.49
-Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=rainchan.win;
+	spf=pass smtp.mailfrom=rainchan.win;
+	arc=none smtp.remote-ip=115.124.28.85
+Received: from out28-85.mail.aliyun.com (out28-85.mail.aliyun.com [115.124.28.85])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9B1F606A320
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 14:24:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9B1F606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thinkoid.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=thinkoid.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=J0Tg4yOB
-Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-9243e459b1aso55908156d6.1
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 06:24:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=thinkoid-org.20260707.gappssmtp.com; s=20260707; t=1798295074; x=1798899874; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Dj3sbPEZZKUd+FF96vq9kVD2ldG1PnlpsfSFojbtQ2A=;
-        b=J0Tg4yOB0qRx+b0m/Pkk5rzw/LDfrKt9kBUEKMJFPemsH7ND6ifELgrglEDQWLPYt1
-         Nbzha/Yj62lZVjMVncPb0Oj5Pdr79gUpRiOJg/xEqrnT+ngKa1FNnSsSLc+WFNCICp/9
-         cSYPIkFQ5C2mCMN9x/5NYpbUp3bB3N/jlMPaw9uT4K5RPfrQile//nwpNTC390dFJclQ
-         oqSVPhtd1h7KJ/xlfqdQYISAm6Cpz6wL6vRanGMe36giT0ht1Izv7Ln5QKwm3KzHFHeu
-         yA9zvjRWjQYWBHwPJahn8tYj6dsK9zSjAW2j/YrCnevFeVKdNGOgZ0npf2dVqBIkPG4a
-         kKNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798295074; x=1798899874;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Dj3sbPEZZKUd+FF96vq9kVD2ldG1PnlpsfSFojbtQ2A=;
-        b=oIFIKhQzE2yJwgxQfKsMes15PCA9trE793G5cIy6YgcOGZ3UJPpuc9AyNPJmcu3qvn
-         Y1Srg0kcmPlpxUdBHo4JZMo8zMrOyASC4gEXQ/E4mLVy7CBcbj1IOi/i8lUDn3bUY4Uo
-         LE58orNJFsiTqCUD3hqNk2RNQ5p5k7ht9QrbJoWmKtOsH2uIL0ylyij++sc5N1iPYJrC
-         Yv/8JAuqZnLVdjlya++NOVlsofMCsmevE3vQGRCdugtlsUeJO5Jn/Xt3SreejWcf5B/K
-         E0kdP6OjdhCVzXmF+dtZbF1yLWq2sf47J5kqNu0VjIvYUVI98S24M65uvJA+F1keiI0R
-         0KZg==
-X-Forwarded-Encrypted: i=1; AL+hErGrfykletd6qSZBq6x93KdFBQgMApWVyw7MjxYtVMNU6jOR2bvDlwYii6Yb/w3e6u2tpau9j5CAJpXA7qQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH4Et/HOXXwZqqGVPNzBaJwTCXObos+1eClMOIVltnobrXpu+oU
-	CXIHT99Dx29mi7EWiX6rNgWQ5zFU7zBpq43VFMJI8qJ29gJIJtuAl1LwHHsKHnEWV/E=
-X-Gm-Gg: AZFdTZdZJiRUAYh0SEXsao3xPQuLRi7ugbte3hSUKHqQ8FyBIoMMNcslGH2262Fs97n
-	hcm+841CZEjHIIYuvQuBJ5dXMPu5XwkXxe6FRIA4BtQHGHFI6iiyAvIOaFrLUvDC2lGbdcEtRho
-	GmYvZPxIAzVv9UzDiopY19QTZgmqq5wCueQig7vSK+cyM3oDoSaTcvoU3W6QunzPgxgitONG9p/
-	mQJu377l0S83pxAaVfC23IOcfyt2VCrI8iRJaN/kq3clKLHiqPSjwyxiK8QWUFRd2saGDa9Av9J
-	kvSRbvqFnNgmnB+6EFsTdG2obhgq2EYewfPIesAZfbxZAMB7I7u7mC9yA/T0uuUOffBP1rhpeaa
-	JdCdkUbV6Q7TatQvc5FsRXf31IamxuhwepWI4L9NtxM5TefKlsOfL8bdcBTdEocCQcocVLk5eKD
-	Bs7rIkzYbaJoos3b03kwb+HMi/ywrk3+pyUC7WP7H6zy+riduW/paKGOWzyp/l0suGhzb951bFa
-	QA51aIvVIFBUoyptRD4nDiIuceSHHFiiob5a+xnszZ9ta4Zrz4yHPMx5xE3XS/qT/1Sar18GoIT
-	X+tiU70bQzpRqlh/3xy6on4/R+U=
-X-Received: by 2002:a05:6214:8348:10b0:924:9e7d:185b with SMTP id 6a1803df08f44-9249e7d1a14mr158397056d6.24.1798295074669;
-        Sat, 26 Dec 2026 06:24:34 -0800 (PST)
-Received: from armok ([2605:a601:9b7d:cc00::9])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef423d7sm182383556d6.36.2026.12.26.06.24.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 06:24:34 -0800 (PST)
-From: Liviu Nicoara <lnicoara@thinkoid.org>
-To: Aleksandrs Vinarskis <alex@vinarskis.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: x1e80100-dell-xps13-9345: wire touchscreen power enable GPIO
-Date: Sat, 26 Dec 2026 09:24:30 -0500
-Message-ID: <20261226142430.6112-1-lnicoara@thinkoid.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <js9cgnIV77Amw1Mj9LiufOPQ19bKTj7P3x5uC6gaRpK84KnqEkIlMbhIUfXR32Ik7atr_rg9k-BnUVxuBKIJOxEjM93G1w7aiAYCmRU8bg8=@vinarskis.com>
-References: <js9cgnIV77Amw1Mj9LiufOPQ19bKTj7P3x5uC6gaRpK84KnqEkIlMbhIUfXR32Ik7atr_rg9k-BnUVxuBKIJOxEjM93G1w7aiAYCmRU8bg8=@vinarskis.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3F29606A31A;
+	Sat, 26 Dec 2026 14:27:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3F29606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=rainchan.win
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rainchan.win
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436287|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.201502-0.00432322-0.794175;FP=17189731708520435362|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045005058;MF=i@rainchan.win;NM=1;PH=DS;RN=10;RT=10;SR=0;TI=SMTPD_---.kWbbb7L_1798295232;
+Received: from legato-dev-debian13.java-acrux.ts.net(mailfrom:i@rainchan.win fp:SMTPD_---.kWbbb7L_1798295232 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Sat, 26 Dec 2026 22:27:19 +0800
+From: Guoping Luo <i@rainchan.win>
+To: Eric Dumazet <edumazet@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>
+Cc: Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Guoping Luo <i@rainchan.win>
+Subject: [PATCH net] net: use a bounce buffer for copying SO_RXQ_OVFL dropcount
+Date: Sat, 26 Dec 2026 14:26:01 +0000
+Message-ID: <20261226142601.2162702-1-i@rainchan.win>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,44 +59,105 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Alex,
+skbuff_fclone_cache is created via kmem_cache_create() without a
+usercopy whitelist, unlike skbuff_head_cache which whitelists the cb[]
+field in commit 79a8a642bf05 ("net: Whitelist the skbuff_head_cache
+"cb" field").
 
-> > +		regulator-boot-on;
->
-> Is regulator-boot-on required here? Confirmed working
-> without it.
->
-> Otherwise,
-> Tested-by: Aleksandrs Vinarskis <alex@vinarskis.com>
-> Reviewed-by: Aleksandrs Vinarskis <alex@vinarskis.com>
+When an skb allocated from skbuff_fclone_cache (for example, a fast-
+cloned TCP skb encapsulated into UDP over a virtual interface) is
+queued onto a UDP socket with SO_RXQ_OVFL enabled and a non-zero
+dropcount, sock_recv_drops() passes &SOCK_SKB_CB(skb)->dropcount
+directly to put_cmsg().  Under CONFIG_HARDENED_USERCOPY=y this fails
+__check_heap_object() and triggers usercopy_abort() / BUG():
 
-Not required: gpio75 is dedicated to the touchscreen, so nothing needs
-the rail up before i2c-hid-of probes, and dropping regulator-boot-on
-also avoids powering it at boot on non-touch SKUs or when the driver
-isn't loaded. It was left in taking after the other fixed regulators in
-the file (and to avoid fixed.c pulling gpio75 low at probe if UEFI left
-it high; though a clean off/on cycle via off-on-delay-us is harmless
-here).
+[   16.092324] usercopy: Kernel memory exposure attempt detected from SLUB object 'skbuff_fclone_cache' (offset 316, size 4)!
+[   16.093004] kernel BUG at mm/usercopy.c:102!
+[   16.096883] Oops: invalid opcode: 0000 [#1] SMP NOPTI
+[   16.097609] CPU: 0 UID: 0 PID: 184 Comm: tailscaled Not tainted 7.4.0-g4fce10a18a46 #3 PREEMPT(lazy)
+[   16.098949] RIP: 0010:usercopy_abort+0x74/0x76
+[   16.104559] Call Trace:
+[   16.105210]  <TASK>
+[   16.105605]  __check_heap_object+0xa8/0xc0
+[   16.105968]  __check_object_size+0x1cc/0x1f0
+[   16.106246]  put_cmsg+0x80/0x1b0
+[   16.106456]  __sock_recv_cmsgs+0x113/0x1d0
+[   16.106715]  udp_recvmsg+0x257/0x4c0
+[   16.106934]  ____sys_recvmsg+0x191/0x1a0
+[   16.107180]  ___sys_recvmsg+0xc2/0xe0
+[   16.107459]  do_recvmmsg+0xfc/0x2d0
+[   16.107677]  __x64_sys_recvmmsg+0xbd/0xe0
+[   16.107911]  do_syscall_64+0xdf/0x4b0
 
-Thank you for testing it without regulator-boot-on and for the
-tags. I'll drop it, give it a quick boot/suspend sanity check here, and
-send v2 with your Tested-by and Reviewed-by.
+Offset 316 corresponds to skb2.cb + SOCK_SKB_CB_OFFSET within
+struct sk_buff_fclones (sizeof(struct sk_buff) 232 + offsetof(cb) 40 +
+SOCK_SKB_CB_OFFSET 44 = 316, size 4).  Without slab_nomerge, SLUB
+merges skbuff_fclone_cache into pool_workqueue (same 512-byte object
+size), masking the true cache name in default crash logs.
 
-> P.S. Just curious, was this tested with or without EC driver?
-> I wonder if EC kills power to anything else besides touch row
-> when entering suspend.
+Copy SOCK_SKB_CB(skb)->dropcount into a stack bounce buffer before
+calling put_cmsg(), matching sock_recv_mark() and commit
+2a71a1a8d0ed ("net: sock: fix hardened usercopy panic in
+sock_recv_errqueue").
 
-With your dell-xps-ec v9 driver (I sent a Tested-by on the v9 thread
-with the breakdown as well). Adding dell-xps-ec on top of the
-clock/sync_state baseline took lid-closed deep-suspend drain from 0.78 W
-down to 0.60 W (-0.18 W, 29-min run), and adding this touchscreen patch
-plus the qcom-rpmh-regulator initial-enable readback on top of that took
-it down further to 0.435 W gross / ~0.37 W net (8-hour overnight run).
+The crash was initially observed during WireGuard/Tailscale testing;
+AI assistants were used to analyze the trace, run QEMU verification
+on net.git, and help draft this patch and commit message.
 
-So the EC isn't cutting the touchscreen rail itself (or the unconsumed
-PMIC LDOs); those savings stacked on top of 0xb9. I didn't isolate
-whether 0xb9 gates anything else on the EC side beyond the capacitive
-touch row.
+Fixes: 6d07d1cd300f ("usercopy: Restrict non-usercopy caches to size 0")
+Signed-off-by: Guoping Luo <i@rainchan.win>
+---
+Notes for reviewers (not part of the commit message):
 
-Best,
-Liviu
+- Verification (net.git 4fce10a18a46, CONFIG_HARDENED_USERCOPY=y,
+  QEMU x86_64 with slab_nomerge oops=panic):
+  - Unpatched: deterministically triggers usercopy_abort() / BUG() on
+    SLUB object 'skbuff_fclone_cache' (offset 316, size 4) as shown
+    above (also reproduced on Debian 6.12.122-1 / Linux 6.12.122).
+  - Patched: builds cleanly with W=1 on net/socket.o (0 warnings) and
+    completes the same 64-stream workload across 12,076 UDP receive
+    buffer drops (UdpRcvbufErrors) with 0 oopses and 0 warnings.
+  - Selftests (tools/testing/selftests/net on patched net.git in QEMU
+    with CONFIG_HARDENED_USERCOPY=y slab_nomerge oops=panic):
+    test_so_rcv.sh, run_netsocktests, rxtimestamp.sh, cmsg_so_mark.sh,
+    cmsg_so_priority.sh, cmsg_time.sh, cmsg_ip.sh, udpgso.sh,
+    udpgro.sh, so_incoming_cpu, so_netns_cookie, so_reserve_mem all
+    passed (12/12, 0 skipped, 0 oopses/warnings), plus a local
+    SO_RXQ_OVFL cmsg delivery check confirmed dropcount reporting.
+- Reproducer:
+  - Per Documentation/process/security-bugs.rst and threat-model.rst,
+    the reproducer is not posted publicly and can be shared privately
+    with maintainers on request.
+- Tool disclosure (Documentation/process/generated-content.rst):
+  - AI coding assistants were used to analyze the crash trace, confirm
+    the SLUB alias with slab_nomerge, verify the call site in
+    net/socket.c, build/test in QEMU, and draft this patch and
+    changelog.
+
+ net/socket.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/net/socket.c b/net/socket.c
+index d32eb37e1..2f2c89abd 100644
+--- a/net/socket.c
++++ b/net/socket.c
+@@ -1100,9 +1100,14 @@ EXPORT_SYMBOL_GPL(__sock_recv_wifi_status);
+ static inline void sock_recv_drops(struct msghdr *msg, struct sock *sk,
+ 				   struct sk_buff *skb)
+ {
+-	if (sock_flag(sk, SOCK_RXQ_OVFL) && skb && SOCK_SKB_CB(skb)->dropcount)
+-		put_cmsg(msg, SOL_SOCKET, SO_RXQ_OVFL,
+-			sizeof(__u32), &SOCK_SKB_CB(skb)->dropcount);
++	if (sock_flag(sk, SOCK_RXQ_OVFL) && skb) {
++		/* We must use a bounce buffer for CONFIG_HARDENED_USERCOPY=y */
++		__u32 dropcount = SOCK_SKB_CB(skb)->dropcount;
++
++		if (dropcount)
++			put_cmsg(msg, SOL_SOCKET, SO_RXQ_OVFL,
++				 sizeof(__u32), &dropcount);
++	}
+ }
+ 
+ static void sock_recv_mark(struct msghdr *msg, struct sock *sk,
+-- 
+2.47.0
