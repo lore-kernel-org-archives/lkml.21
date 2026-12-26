@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798277708;
-	b=ZnGQZyNhYFd5HhkM3+r81VhVrNA9xCSHgxschjoGKFrDO+op1UK9ZaP/NQ/5IUAg4MJ3
-	 ch5EwinPDOkuFaw7b1EkkPaNbL1Uft0nuFNC25QZJia1tB+PPWz8gSV9+RpAzmLEx+z7m
-	 ZJzbDoz9OepRdBmzfLzGjG33fTYInZklAah+fuw8DLT6Hx+jvVZJaM6NtCbopn9B/uRmS
-	 pkM97eK+glAwZbliuNKw72V13k9hXPW9Ca9k5v+BMK82he4TrxoqNE1yjx2Qm5xfZ+ZzZ
-	 Tx19mVqYaUfXrM3OZOpIt9t+Uyln3NqC3nloDgExct/5DWKMBsErqx7Y/y463jk7JRg==
+	t=1798277711;
+	b=XTGKJfjXYwkxf9w6DiOUwCR1cg/43uXYa7XGpib9omkv/BySdQOlKxCMXv8/RTYpqALk
+	 4G3J8iqT57dqa3oAq/S1S36j7h+fE+44mi3oBz4Pd3Nd8jW2HZrQBkDrG4aI9qgwXeBSZ
+	 9Yk5cnj8eb7CCaVYK/+eB03X2vi1an5bgbHakfRwTsSEm3Oz6dyXJm5QN5Ho783/sX06B
+	 /f6NHxm0yNr1O4G2F77P5hoIQ7GNxSIKJkb/f29gTNGmjn2+OgWGsYCW19GcLvmBcCU3k
+	 1S8xbeV/mnQGXVEVRyV/3wEi+Ze8dS6XmGpke6EbzZfHriMCZgnMATiPci/fRpYccuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798277708;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798277711;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wVLLYMo7N9IaM8V7Axhh8DrZLVL5HU9jO39OUrkFHFY=;
-	b=TJ84p98paZUhVb+PHE3BuQ4zopyHPmv/It37JXgDfdPMSoUzW9L40+VNM7Mdi2olwh9r
-	 N0FTmUP0Cs32u6gg+XDXcbIIjq4ggWJuILf+Ozr1PaJNVFJyKxiS/Wcywzbks1B2FCHqi
-	 7nNwoFwSHrOzau6Slwz3oZl2rwwi2q6cNdEJZ0y1sgfJa8c7E1PwzGCZ6mMy7gtTKD6X5
-	 5gOVivxbpDoSIGEq64RpFYFllMTWd10QWBgchMvFEZiHZkeURupyv0MGbn19OdAGEMAda
-	 aowlnN0VoFzVHp170O5Tb4j44CALfBs5VaQ+MoEPK0+wmvaSXArV4dV1J/sj8zkxIzA==
+	bh=9XpNld4j8N1jDlaHGmjTDn/TJzLG745VO3ReyE/7jns=;
+	b=orKUW1uGdwDRUalbefCecVZopt0LHHLsWu7f9akS+szURclyB7onY1zwgimJzG5rqoUQ
+	 4MWT38OGhoGruvhtuK6iH/i7r+KLGkAlEGwLp1LrLEnByy5rENJFdNcOEwTNjT4YN6teE
+	 Xfb1xrwG5f3WiKlGByDfu7s9ncfEtSAiTM5tFrRkCXUfxmTJficHwD/FypwLLmuFrFhTc
+	 jgCwa6T/uDtrqeSc98gutxkzOH6Ydoh4xAgf3x2WycC3+rGa5c+H3bpWhQMioM36d5rCk
+	 72Yt2YGo7dIEHNPgsq5MKJ6KVi6TN857d8cE3ja2N1vhs7EKcNEr3RuDiVSMyWEvJWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=mswin.me;
 	spf=none smtp.mailfrom=mswin.me;
-	dkim=pass header.d=mswin-me.20260707.gappssmtp.com header.i=@mswin-me.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=g004+WcS;
-	arc=none smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+	dkim=pass header.d=mswin-me.20260707.gappssmtp.com header.i=@mswin-me.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Puyx81iA;
+	arc=none smtp.remote-ip=209.85.208.42
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EADF606A329
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 09:35:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EADF606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5215606A324
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 09:35:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5215606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=mswin.me
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mswin.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mswin-me.20260707.gappssmtp.com header.i=@mswin-me.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=g004+WcS
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6d30bdc64cdso4482148a12.2
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 01:35:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=mswin-me.20260707.gappssmtp.com header.i=@mswin-me.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Puyx81iA
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b587538a37so4580774a12.2
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 01:35:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mswin-me.20260707.gappssmtp.com; s=20260707; t=1798277706; x=1798882506; darn=vger.kernel.org;
+        d=mswin-me.20260707.gappssmtp.com; s=20260707; t=1798277709; x=1798882509; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wVLLYMo7N9IaM8V7Axhh8DrZLVL5HU9jO39OUrkFHFY=;
-        b=g004+WcSeaYfHrHNvWnuFB3lXIdQhHhFVzVOc1srlTzbBH2Zb4RFuPfjCfIleXXoOu
-         VJZltjaX0W6GdqhymL14l5HMXkSG+VpsukmFtxP64s/oGFA8fMb+yRhk7JQEnlF6jCwo
-         5mHsdej4kv38JheRu8+DKWtkUfSLGDI4Uf0U5XsRSD4nlQok7o+U+vr/c12JaveSxEDQ
-         XeLqeP8su0TKdEQqFPCKdOH1Ka4D9SlzPQw1yNI093GAEzyV/c+Oynh4zBRp12mkgY9q
-         EkRwElV+Ou90+QGed5BBv+3yj2rO/9hi7iFWxTI7HAMT2LdLYBonH4FMRRAnSn1/O/in
-         xmgA==
+        bh=9XpNld4j8N1jDlaHGmjTDn/TJzLG745VO3ReyE/7jns=;
+        b=Puyx81iASLWz6z80pYlnpJDcz1HJayzRVHIRpbm44ayTPZ0bZrZTFyIwe1TILpjIrU
+         NwIY9ZoZZcP2zlsPt/PLKwza2K2wQG+iPNCYp3FtddT37MdGM3HYvM5dj+xlnWQ6yBzO
+         REeIP0n3srrvwTj6fWY8gt8EpF8bJvCplLahdTXMfdSFf8n//IZk104oSlzCrrzTERT/
+         HmkKJ/xDftLthprKvXdLoN9LAjhD7J1wfmwXj3x2InFEC9pdU09RMcZ1kcRyRTi3mKw1
+         ieNGE/P+yADgtl27rldFt5vrwGre3ZkfUHHzI9McA7wwBqCVWqA8q6WicB5+/GF3k3Fh
+         xgZQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798277706; x=1798882506;
+        d=1e100.net; s=20260707; t=1798277709; x=1798882509;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wVLLYMo7N9IaM8V7Axhh8DrZLVL5HU9jO39OUrkFHFY=;
-        b=EWYrbCP1lzw6cXtUqDEL/ZHi0ieA+zefkOQk6yAJlm6Xg0gok3DX+5OHdD6sG7KVyj
-         wSrAkKnxv075juoYtv0zdUMZ3pkVDOPFatqBSAtuKUbxlgMBvVX865CtQQnq/a9Jl2OQ
-         Z/++2jDKI2jSm5aTURqoMtr6gQE+aGg6q+UnjP4UEtKh0DRGVjVbKhY3fb/0k1ZMw/EA
-         FQVNhA/HcmSU7NzdoEOhYqHWviH3HDONt4Khikd3Pf2oVO3W9IfnlymawmBM49nSxANo
-         cF8YKhYB1NJTSI105x0yB0Ryasq41hY5cJpPLrJ2mrjPWquvWUed5Luu3p1l6Ohl0ol5
-         +Mig==
-X-Forwarded-Encrypted: i=1; AL+hErHiOn+rqdpM6h0bHn1RJrkdL8E1T5Un43mIKD6QO5ySGXMljxjgzjj9vutA1seDlL3KiAfYrKxl6OC5Ubo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG4LDQQCLOYl1slcd6Kre6UpLbP5NIEzyuacPYWQWKyfoSN22pM
-	2LreiolOP3gFMyzpOlw4a9JChzGbyEyD6jmLpw9UgNdjdK7GwQ9mEuUM78YGl8QPeYU=
-X-Gm-Gg: AZFdTZfsuceKFRSys/eAdyhrTi6kLn5xkrhSAYHIdrV0YYlWDo3BK2JvOJoD1Ptz/I3
-	TlPb2ayiJd7acFn1p3lHTx9ynIPI68VbSi+anfkeKDCRxFrYuibH0nEzqtFWX+AG1o/v7LBpChE
-	XBeQSGA8wcDfHlwPISK1hGjyD8xjDygKvm8jJDWvGvzn/LjJJOcL1hB9CnbQblbw8N4wvmsrbRY
-	Okx226Z+9ADNLGSIWxIPN/DNukbG/90Ij01mudzYtHKlVyx24uTDoqH82j5l/gSmGMBf0J/lXzD
-	vhbRcvcVQpxjBrgQKIprucnRFBRG/zVLWe+F4M+trCDI/GY4OUMDOVF8RvsYO+tHTsH6VaFEgnw
-	jg9e3emF11w9+xRpS8u/EKoRFPg7iAorh0GCN3iiSffSM5ulIsanblDv9jw9bMd3P4jNZ/j+6pU
-	Ll9HfUHrkvfr/aD84IsIFAlOORQdywDDK5TYGke+uxVxZJfUv3O2j5ypaMmWZVaeMmc33BNMjx+
-	TPdgtSgjiNjVVllRXnUgEoSP+/TftwXczRJ5PjX1C+QWX4vP3JkN8J0PiM5IeofHPqFgtlTwT8y
-	kYuaTK1riKE+MA0EzhmCsTSGUf/VBQs9tq/pmnr2mXpOLQ==
-X-Received: by 2002:a05:6402:2b91:b0:6d1:8dc1:740d with SMTP id 4fb4d7f45d1cf-6d2ff7d41eemr6511201a12.18.1798277706175;
-        Sat, 26 Dec 2026 01:35:06 -0800 (PST)
+        bh=9XpNld4j8N1jDlaHGmjTDn/TJzLG745VO3ReyE/7jns=;
+        b=Ro8x1QlvgykU7F5RcMi9idgTlu2653iZ4llm+rzMpXsHk6l0lCyinNtQFBcePyIDbS
+         QHAOGGucV7ZC+6Iuz3tvl92pKORdmmnxxyoci4Ut6dqYip6pb9Cr1+6OIXyquDTMb7A8
+         vOnxwYPospGQJzFWHMmMwV1mhCTZTdBuB/AH+ofdJ+llycAw6fSa3g/WCce9SeClgBFS
+         es+O3QywSFAm/wRJ5qL5ynF5h6KTfWMjV1Chy9hs3FUot4IAx5GZha5JwP3ECA480mPA
+         4v+Uqvy+qkJmdTwY/wAsI9kgMM6/eiBeFWIDyVwRDttLC9d15Dd7/xmtkOmiOronrSkH
+         G2FQ==
+X-Forwarded-Encrypted: i=1; AL+hErEGHIlE+r2rEL8jAZcQO6ZyTNaNH5llgeNcx2T360HkTVr7JaKkpEFgmUGw6BGdRBSA6RX2HJR/oORnDUI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEcBYwRp/N/ronVpv1G1zicjzPlFbF/CzI1kGaz6U8q3S1ekt/b
+	61ESErv9u4iankQz8InMwk2YW3YnkWgdF1/HHgjXkx3Ltmfb+UBaErYHQmQBbUdX5Jw=
+X-Gm-Gg: AZFdTZcZlPQL627/82K/5DjUMWM4nA44KBqlmDF40fDGCDprEh4fvdZd7KxpUImzeoZ
+	tDpIgKfGun7H6rb04tkka3+/qCfNWqwGaAUxx/Tn1Id8pE2iN6kCm9UEDPHrLgt0b31BWawqSMN
+	klg9YNbf4zmyZrhVHCx2eNDzmGAggcTr5pBI+ZsWLW1XOeQvdAjMEp8REMVoUyZY/nJh3p4DTT5
+	fwBRrCiNcl1Tex5zhQw5qAcH4C5DUkWYhrVfvgDdQG6cE1QmHKNWXRkLXnPcloOKsUCApJq2yCw
+	gECgPL5tFHdhaqnln2EzNMJh8j5Exo00UmkYmAI7Vw9hEWGPU1Mt6qXeQ4LxrRlJ1xeVgVjPL5+
+	NSDBjm7m3acsudRklcvj/FH+sMSWFK3w6+71kD8MGdMUfVo0OJZnT/iB+BWzKhm6c33fQ9113aJ
+	pbHWtKJcVAJeQrXZBirUngUnk4Rr69ECAL0yGiIO7j3mH9l3PyOGVELzm1u/J4yQUCxFPUhymCF
+	SwiQiFtbtMi3XQQO5xwcahrXGcZzVdrjDLHZvwOHy+kRYWEo8iebuPM8XryF7EsaQXihXeNJKwa
+	zTApBWkUE7BcfFo0+aDHHg8Fid0n+9aIu5TxlY0Qgv0KIg==
+X-Received: by 2002:a05:6402:42ca:b0:6da:7d63:98ee with SMTP id 4fb4d7f45d1cf-6da7d63a2c4mr669086a12.18.1798277709225;
+        Sat, 26 Dec 2026 01:35:09 -0800 (PST)
 Received: from zephyr.int.serkovo.ru ([169.40.129.30])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d0b9893065sm5050568a12.34.2026.12.26.01.35.03
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d0b9893065sm5050568a12.34.2026.12.26.01.35.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 01:35:05 -0800 (PST)
+        Sat, 26 Dec 2026 01:35:08 -0800 (PST)
 From: Roman Linev <admin@mswin.me>
 To: amitk@kernel.org,
 	thara.gopinath@gmail.com,
@@ -96,9 +96,9 @@ Cc: rafael@kernel.org,
 	linux-pm@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 1/2] dt-bindings: thermal: qcom-tsens: add qcom,sm6125-tsens
-Date: Sat, 26 Dec 2026 12:34:58 +0300
-Message-ID: <20261226093459.3957913-2-admin@mswin.me>
+Subject: [PATCH v3 2/2] arm64: dts: qcom: sm6125: Add TSENS and thermal zones
+Date: Sat, 26 Dec 2026 12:34:59 +0300
+Message-ID: <20261226093459.3957913-3-admin@mswin.me>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261226093459.3957913-1-admin@mswin.me>
 References: <20261226093459.3957913-1-admin@mswin.me>
@@ -113,33 +113,448 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-SM6125 has a TSENS v2 block with 16 sensors. Its register and interrupt
-layout is identical to SM6115's, and it needs no calibration cells
-because v2 self-calibrates, so it is generic apart from the SoC-specific
-compatible.
+SM6125 has one TSENS v2 controller with 16 sensor IDs. Describe its
+TM and SROT register regions and the separate threshold and critical
+interrupts so the thermal driver can read die temperatures.
 
-Document it in the v2 list, bound by the qcom,tsens-v2 fallback.
+Use the sensor assignments from Xiaomi's downstream trinket device
+tree. It does not reference sensor 5, so leave that ID unmapped.
+Sensors 9 through 12 monitor CPUs 4 through 7 respectively. Connect
+each of these zones to the corresponding CPU for passive cooling.
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Link: https://github.com/MiCode/Xiaomi_Kernel_OpenSource/blob/d3766fc8cda2d96de2850faa9ce58e5a37ea9f9c/arch/arm64/boot/dts/qcom/trinket.dtsi#L1151-L1159
+Link: https://github.com/MiCode/Xiaomi_Kernel_OpenSource/blob/d3766fc8cda2d96de2850faa9ce58e5a37ea9f9c/arch/arm64/boot/dts/qcom/trinket-thermal.dtsi#L209-L563
 Signed-off-by: Roman Linev <admin@mswin.me>
 ---
-v3: Rebased the same compatible addition. No change since v1.
+v3: Sort the thermal zones, adjust property order and spacing, and
+    cite the downstream sources. The binding does not assign sensor
+    IDs. The register sizes and trip settings are unchanged from v2.
+v2: Add CPU cooling maps and use 4 KiB TM and SROT ranges. Do not
+    carry the v1 Reviewed-by after these changes.
 
-An OpenAI coding assistant recovered the posted patch, rebased it
-and ran the host checks.
+An OpenAI coding assistant compared the sources, prepared the v3
+patch and message and ran the host checks. The Mi A3 observations
+in the cover letter predate this revision.
 
- Documentation/devicetree/bindings/thermal/qcom-tsens.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ arch/arm64/boot/dts/qcom/sm6125.dtsi | 338 ++++++++++++++++++++++
+ 1 file changed, 338 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/thermal/qcom-tsens.yaml b/Documentation/devicetree/bindings/thermal/qcom-tsens.yaml
-index 3b440f395fe8..2436e51d7e20 100644
---- a/Documentation/devicetree/bindings/thermal/qcom-tsens.yaml
-+++ b/Documentation/devicetree/bindings/thermal/qcom-tsens.yaml
-@@ -81,6 +81,7 @@ properties:
-               - qcom,sdm845-tsens
-               - qcom,shikra-tsens
-               - qcom,sm6115-tsens
-+              - qcom,sm6125-tsens
-               - qcom,sm6350-tsens
-               - qcom,sm6375-tsens
-               - qcom,sm8150-tsens
+diff --git a/arch/arm64/boot/dts/qcom/sm6125.dtsi b/arch/arm64/boot/dts/qcom/sm6125.dtsi
+index 5f558b54807e..7b1fcb95f2aa 100644
+--- a/arch/arm64/boot/dts/qcom/sm6125.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm6125.dtsi
+@@ -11,6 +11,7 @@
+ #include <dt-bindings/gpio/gpio.h>
+ #include <dt-bindings/interrupt-controller/arm-gic.h>
+ #include <dt-bindings/power/qcom-rpmpd.h>
++#include <dt-bindings/thermal/thermal.h>
+ 
+ / {
+ 	interrupt-parent = <&intc>;
+@@ -45,6 +46,8 @@
+ 			enable-method = "psci";
+ 			capacity-dmips-mhz = <1024>;
+ 			next-level-cache = <&l2_0>;
++			#cooling-cells = <2>;
++
+ 			l2_0: l2-cache {
+ 				compatible = "cache";
+ 				cache-level = <2>;
+@@ -59,6 +62,7 @@
+ 			enable-method = "psci";
+ 			capacity-dmips-mhz = <1024>;
+ 			next-level-cache = <&l2_0>;
++			#cooling-cells = <2>;
+ 		};
+ 
+ 		cpu2: cpu@2 {
+@@ -68,6 +72,7 @@
+ 			enable-method = "psci";
+ 			capacity-dmips-mhz = <1024>;
+ 			next-level-cache = <&l2_0>;
++			#cooling-cells = <2>;
+ 		};
+ 
+ 		cpu3: cpu@3 {
+@@ -77,6 +82,7 @@
+ 			enable-method = "psci";
+ 			capacity-dmips-mhz = <1024>;
+ 			next-level-cache = <&l2_0>;
++			#cooling-cells = <2>;
+ 		};
+ 
+ 		cpu4: cpu@100 {
+@@ -86,6 +92,8 @@
+ 			enable-method = "psci";
+ 			capacity-dmips-mhz = <1638>;
+ 			next-level-cache = <&l2_1>;
++			#cooling-cells = <2>;
++
+ 			l2_1: l2-cache {
+ 				compatible = "cache";
+ 				cache-level = <2>;
+@@ -100,6 +108,7 @@
+ 			enable-method = "psci";
+ 			capacity-dmips-mhz = <1638>;
+ 			next-level-cache = <&l2_1>;
++			#cooling-cells = <2>;
+ 		};
+ 
+ 		cpu6: cpu@102 {
+@@ -109,6 +118,7 @@
+ 			enable-method = "psci";
+ 			capacity-dmips-mhz = <1638>;
+ 			next-level-cache = <&l2_1>;
++			#cooling-cells = <2>;
+ 		};
+ 
+ 		cpu7: cpu@103 {
+@@ -118,6 +128,7 @@
+ 			enable-method = "psci";
+ 			capacity-dmips-mhz = <1638>;
+ 			next-level-cache = <&l2_1>;
++			#cooling-cells = <2>;
+ 		};
+ 
+ 		cpu-map {
+@@ -720,6 +731,17 @@
+ 			#interrupt-cells = <4>;
+ 		};
+ 
++		tsens0: thermal-sensor@4411000 {
++			compatible = "qcom,sm6125-tsens", "qcom,tsens-v2";
++			reg = <0x0 0x04411000 0x0 0x1000>,
++			      <0x0 0x04410000 0x0 0x1000>;
++			interrupts = <GIC_SPI 275 IRQ_TYPE_LEVEL_HIGH>,
++				     <GIC_SPI 190 IRQ_TYPE_LEVEL_HIGH>;
++			interrupt-names = "uplow", "critical";
++			#thermal-sensor-cells = <1>;
++			#qcom,sensors = <16>;
++		};
++
+ 		rpm_msg_ram: sram@45f0000 {
+ 			compatible = "qcom,rpm-msg-ram";
+ 			reg = <0x0 0x045f0000 0x0 0x7000>;
+@@ -1635,6 +1657,322 @@
+ 		};
+ 	};
+ 
++	thermal-zones {
++		aoss0-thermal {
++			thermal-sensors = <&tsens0 0>;
++
++			trips {
++				trip-point0 {
++					temperature = <95000>;
++					hysteresis = <2000>;
++					type = "passive";
++				};
++
++				trip-point1 {
++					temperature = <115000>;
++					hysteresis = <1000>;
++					type = "critical";
++				};
++			};
++		};
++
++		camera-thermal {
++			thermal-sensors = <&tsens0 3>;
++
++			trips {
++				trip-point0 {
++					temperature = <95000>;
++					hysteresis = <2000>;
++					type = "passive";
++				};
++
++				trip-point1 {
++					temperature = <115000>;
++					hysteresis = <1000>;
++					type = "critical";
++				};
++			};
++		};
++
++		cdsp-thermal {
++			thermal-sensors = <&tsens0 1>;
++
++			trips {
++				trip-point0 {
++					temperature = <95000>;
++					hysteresis = <2000>;
++					type = "passive";
++				};
++
++				trip-point1 {
++					temperature = <115000>;
++					hysteresis = <1000>;
++					type = "critical";
++				};
++			};
++		};
++
++		cpu4-thermal {
++			polling-delay-passive = <250>;
++
++			thermal-sensors = <&tsens0 9>;
++
++			cooling-maps {
++				map0 {
++					trip = <&cpu4_alert0>;
++					cooling-device = <&cpu4 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
++
++			trips {
++				cpu4_alert0: trip-point0 {
++					temperature = <95000>;
++					hysteresis = <2000>;
++					type = "passive";
++				};
++
++				trip-point1 {
++					temperature = <115000>;
++					hysteresis = <1000>;
++					type = "critical";
++				};
++			};
++		};
++
++		cpu5-thermal {
++			polling-delay-passive = <250>;
++
++			thermal-sensors = <&tsens0 10>;
++
++			cooling-maps {
++				map0 {
++					trip = <&cpu5_alert0>;
++					cooling-device = <&cpu5 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
++
++			trips {
++				cpu5_alert0: trip-point0 {
++					temperature = <95000>;
++					hysteresis = <2000>;
++					type = "passive";
++				};
++
++				trip-point1 {
++					temperature = <115000>;
++					hysteresis = <1000>;
++					type = "critical";
++				};
++			};
++		};
++
++		cpu6-thermal {
++			polling-delay-passive = <250>;
++
++			thermal-sensors = <&tsens0 11>;
++
++			cooling-maps {
++				map0 {
++					trip = <&cpu6_alert0>;
++					cooling-device = <&cpu6 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
++
++			trips {
++				cpu6_alert0: trip-point0 {
++					temperature = <95000>;
++					hysteresis = <2000>;
++					type = "passive";
++				};
++
++				trip-point1 {
++					temperature = <115000>;
++					hysteresis = <1000>;
++					type = "critical";
++				};
++			};
++		};
++
++		cpu7-thermal {
++			polling-delay-passive = <250>;
++
++			thermal-sensors = <&tsens0 12>;
++
++			cooling-maps {
++				map0 {
++					trip = <&cpu7_alert0>;
++					cooling-device = <&cpu7 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
++
++			trips {
++				cpu7_alert0: trip-point0 {
++					temperature = <95000>;
++					hysteresis = <2000>;
++					type = "passive";
++				};
++
++				trip-point1 {
++					temperature = <115000>;
++					hysteresis = <1000>;
++					type = "critical";
++				};
++			};
++		};
++
++		cpuss0-thermal {
++			thermal-sensors = <&tsens0 6>;
++
++			trips {
++				trip-point0 {
++					temperature = <95000>;
++					hysteresis = <2000>;
++					type = "passive";
++				};
++
++				trip-point1 {
++					temperature = <115000>;
++					hysteresis = <1000>;
++					type = "critical";
++				};
++			};
++		};
++
++		cpuss1-thermal {
++			thermal-sensors = <&tsens0 7>;
++
++			trips {
++				trip-point0 {
++					temperature = <95000>;
++					hysteresis = <2000>;
++					type = "passive";
++				};
++
++				trip-point1 {
++					temperature = <115000>;
++					hysteresis = <1000>;
++					type = "critical";
++				};
++			};
++		};
++
++		cpuss2-thermal {
++			thermal-sensors = <&tsens0 8>;
++
++			trips {
++				trip-point0 {
++					temperature = <95000>;
++					hysteresis = <2000>;
++					type = "passive";
++				};
++
++				trip-point1 {
++					temperature = <115000>;
++					hysteresis = <1000>;
++					type = "critical";
++				};
++			};
++		};
++
++		display-thermal {
++			thermal-sensors = <&tsens0 14>;
++
++			trips {
++				trip-point0 {
++					temperature = <95000>;
++					hysteresis = <2000>;
++					type = "passive";
++				};
++
++				trip-point1 {
++					temperature = <115000>;
++					hysteresis = <1000>;
++					type = "critical";
++				};
++			};
++		};
++
++		gpu-thermal {
++			polling-delay-passive = <250>;
++
++			thermal-sensors = <&tsens0 15>;
++
++			trips {
++				trip-point0 {
++					temperature = <85000>;
++					hysteresis = <1000>;
++					type = "passive";
++				};
++
++				trip-point1 {
++					temperature = <95000>;
++					hysteresis = <2000>;
++					type = "passive";
++				};
++
++				trip-point2 {
++					temperature = <115000>;
++					hysteresis = <1000>;
++					type = "critical";
++				};
++			};
++		};
++
++		modem0-thermal {
++			thermal-sensors = <&tsens0 13>;
++
++			trips {
++				trip-point0 {
++					temperature = <95000>;
++					hysteresis = <2000>;
++					type = "passive";
++				};
++
++				trip-point1 {
++					temperature = <115000>;
++					hysteresis = <1000>;
++					type = "critical";
++				};
++			};
++		};
++
++		video-thermal {
++			thermal-sensors = <&tsens0 4>;
++
++			trips {
++				trip-point0 {
++					temperature = <95000>;
++					hysteresis = <2000>;
++					type = "passive";
++				};
++
++				trip-point1 {
++					temperature = <115000>;
++					hysteresis = <1000>;
++					type = "critical";
++				};
++			};
++		};
++
++		wlan-thermal {
++			thermal-sensors = <&tsens0 2>;
++
++			trips {
++				trip-point0 {
++					temperature = <95000>;
++					hysteresis = <2000>;
++					type = "passive";
++				};
++
++				trip-point1 {
++					temperature = <115000>;
++					hysteresis = <1000>;
++					type = "critical";
++				};
++			};
++		};
++	};
++
+ 	timer {
+ 		compatible = "arm,armv8-timer";
+ 		interrupts = <GIC_PPI 1 IRQ_TYPE_LEVEL_LOW>,
