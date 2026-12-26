@@ -1,62 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798288516;
-	b=coVR4G1XMWqWVeOMhpYObSLtwtD/gEnxuYiTRaNcExv+hzlx/kU7/JzaSENOe8VjdIvc
-	 0Iu8aipvracS4nxQgaRsq4RfGkGWx+tkCDe5t0awdbZyvsn4m0EsFpBUhfITF3g2A60hV
-	 bnB+Xe11X7b+Uc/HdgznHwePe0vdnBmVi1eRGFW+U5wXAoD+sA4VyqmohzTO1jkKqZIG9
-	 iqDmsSObLcWjRmGAt8MbiyfO5CcRhbK5hqnP4ir7Stl+aa6saqmyeaKIu+3qHRSfcgh70
-	 qEAMxenH4WZlnEr6FQtq1CBnwR6XsQHWryQqVSPvM/zR4gQ+9zuMBm/kzrLiEelk1KA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798288516;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-ZohoMailClient;
-	bh=kIdQLSW6JbFoVHce7g2DOrCDXMIosYyLqqhxf+G4Sas=;
-	b=RAjAWH9LeJ5Fae5GYbcQjeVCIp3uzxl5V0fVMBuJxZ57aCT6Vjeavvgm0VOOHxHNkwBM
-	 6Fx1+g6/Qk8ddjDu5gX8bleaWh8cHsAmajwuDHAqen9l3PkiuplCZvW6xnv1EI5gU4cL1
-	 Ggb0pPFSHDFhGHTj2ufOahIZLCbRFSzxGQs478jZbwQor1tGg4NZ2gmvNbhr4Lnil/YPO
-	 de22Kachq953z8uKSdW5v7q5x+YFPvFl4yj+qjA3Ce6qgCfpWrvTzBUIgdEsUHshMEsqR
-	 +XslPiMns1ubnIvdpYKOWLN0DomUwBd1VVr1mMyCxZNro7ZKoSt8v9+SjCb/SfMi/eA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lucianonery.dev;
-	spf=pass smtp.mailfrom=lucianonery.dev;
-	dkim=pass header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=L8biggPi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.18
-Received: from sender-op-o18.zoho.eu (sender-op-o18.zoho.eu [136.143.169.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798288727;
+	b=KcL4BTk3uCzJ2O+VCB4MTbc+uSIY21qW6qPIUlXs5Zup54ANWzoTOULtx0bgeXDwJLO8
+	 CXiPia5hgIRsWqvdICt2HX21By16LzkR8rE1ttOYS9gqy3boHNQ5pIG6aKVHRvbxnlTPd
+	 WRgV8AeLdW+kyx5MWqmvLjDcQkv1xXoCcqcxrPMm7YJr1l013Th/KLFw0IRi2K2/BGenK
+	 +bEL0YFM4GRw/93EvyPw8rrVBSZPKBbzRuDzoAIFAAlVt06UWb4bA8n6Jx9Eh6y2dmKQE
+	 rC2aWbY/jTVRa5/GbYeiAaAs1kU9Tzgvd/R364Ikp6sJaQ+6XN3MJNF+eVe2vRGkPLA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798288727;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xiSshnxgdP/gjyvku8bMyZ5x9VRhZ06jl+qAgUplGC4=;
+	b=EeaC6po7vBl3dQa3TKsGS4Y6QQ8gJryN4bQ87nKlQ376LjPMm7bpyHLTe9/KXJjmOtxT
+	 PsukQ/hUaEGXSd5vhfuU4VEeQr4elXx94ye8fNvnZWPMBaObScbhsJmnu9mV3Pb1I6B6N
+	 6witcuim9T2qslpKbUTR/1KRJbrD5/5NvBEeDWIA18lX9yXSWL6RpQMVTasHy4sVGFdc6
+	 bSN6efquO/uihA5PldAQDEvsIcwgPr+2LIaFLhdCDUIyJc5Kp9yG75jArdFcxh8HgiVyH
+	 NE7wv+La/rgVwHr1M66LMvBwGFn6yqEjj54FalDImoQFZ9t3FBPhtGAUcSF6iwRAFDQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rkDcV+gz;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4476D606A31A;
-	Sat, 26 Dec 2026 12:35:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4476D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lucianonery.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucianonery.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C165606A320
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 12:38:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C165606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=L8biggPi
-ARC-Seal: i=1; a=rsa-sha256; t=1798288507; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=NIe8i7ka9Ml7zg4xIcRiTGDKDlRx1bSUk86XXctkXJ4UUtTX+pO2Tq4icDU2JcZQ82NKzpCLlayX8MgnNlnfQCH98MHArlzke03OSazNvzc+dtcABXAsxCG6faShbFgK6AhGNQif1DpECYOTMr56f4FdxyTY/HtI0yv2MOzdgJM=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1798288507; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=kIdQLSW6JbFoVHce7g2DOrCDXMIosYyLqqhxf+G4Sas=; 
-	b=fHxMIKMTRlLqYRiQTPeDumq4Oe1mBCxEaL8ZRPV8x7CIKp7rZlc+8bYf/MdnA0DUSmnXqkc9YTyM/dgfuyKJ2kCvqdExHFmrfTvTPahZ9GiakQhO29cnJUBAFe6yU7lKacEw8ktgoQbxhHEBrlFPXFlbJz9pMzcJs4cXMyXC6Ko=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=lucianonery.dev;
-	spf=pass  smtp.mailfrom=luciano@lucianonery.dev;
-	dmarc=pass header.from=<luciano@lucianonery.dev>
-DKIM-Signature: a=rsa-sha256; b=L8biggPiKdbvstcvx9y9xp/6faQ6lOAtuMKZUD8vy0h4F7FoxLFRQan150l6ImWyon45DyxfV3tmF+pDmyrQBQMqoSlTx+ouKeD88tjtDW+nrv3tI6CqZjMKEeJHoxeFoxeoAoetpuBXrkqolR4z6hXJEaKh5cPX4uXdSYdLf60=; c=relaxed/relaxed; s=zmail; d=lucianonery.dev; v=1; bh=kIdQLSW6JbFoVHce7g2DOrCDXMIosYyLqqhxf+G4Sas=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1798288507563164.15378046782325;
-	Sat, 26 Dec 2026 13:35:07 +0100 (CET)
-From: Luciano Nery <luciano@lucianonery.dev>
-To: dmitry.torokhov@gmail.com
-Cc: linusw@kernel.org,
-	clamor95@gmail.com,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3] Input: isa1200 - only look up the PWM when there is no clock
-Date: Sat, 26 Dec 2026 12:35:06 +0000
-Message-ID: <20261226123506.111265-1-luciano@lucianonery.dev>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rkDcV+gz
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38a456f1491so2400504eec.1
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 04:38:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798288726; x=1798893526; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xiSshnxgdP/gjyvku8bMyZ5x9VRhZ06jl+qAgUplGC4=;
+        b=rkDcV+gzIr6GQtJ3A12mvc1azUUQTrmmATIQtyQE/jZn1k3q0LZ6O37kqhAorrJ4bz
+         Ugyk4BXwC51pPUDpnNSc0Uhtd1npf9KB6Or7Dr/hogz5x9xERijWa8/Dy78GSpbn2mPa
+         YN3LnMrKtCcqTOzN4AYCicgGF0k8SzXw+0EPKlzgTXvH+qTr2dxewld7jgNAs7/FVpsx
+         sOyDr1oLe07I8W9boVCFul372cZ7jPbEYBtYIhJJgLRoK4Za8PT3g9lEOLvrzbgFrp9R
+         1o6asl8KmwkIHTidmc2Y6QloNAaowQE8Y76jTXb7Q77k1Wl9F4SFOU1QNmZJ389+v/GV
+         EsAw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798288726; x=1798893526;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xiSshnxgdP/gjyvku8bMyZ5x9VRhZ06jl+qAgUplGC4=;
+        b=UMXIU8vCA0b1fKYjaWLEqa3lwuHak6LYCCZJTwKRPqbq/NiL7jQyBXPXuEglEbAwJU
+         3t3Pmo5Wb8OSeDcOfL+JKypVwQr8G9VdGlZBtoJSH9EfnL+NpxIyPsIvIfOETBKEkfQz
+         mOzAOuQQDBdtxqadNR5/JxPLlh7dYi1d7kX69zjfLORCyQMHkoxMPfm1WV5V9N1EmuIx
+         kQSJPa2h0dDntwbUe0IduZCN5OsVrjSdb7xiSKbbmv6h5YekDUT/Dbas2jSPxQ+QxwQR
+         5IxLjsGUaZNoJ8pMBU0vD6WjlixX4+b81quAD7Ccrc7t5S1LNYQSD24/9Q7UyU9P1Zj/
+         09sw==
+X-Forwarded-Encrypted: i=1; AL+hErGWd9NNM6ji/DGrWXULab7+Hq5ZMCQyEYrEm3xDoYLRc5tgziULHkYNk++hJE3jqCw/oXSlb7NFe777YrU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHGapXViJY2lk0scL0r/me/3VSxQwKxQgJF1yco4zbtdSlIpyRL
+	cXYjsR/nchBp0peJjSIA/HZIBz8FUnHCyetd6tMpY5g0PyX5KKWPtR8f
+X-Gm-Gg: AZFdTZdWe2xO7kvUYsdIhUDf7fjxxnVwsKCkZwjD84+U0a++CgKS/Hyi4fjrqPdPF/S
+	mx8IqeXqspCIZwYsDuhAI9ZNZrfpgccH/Piu2MXPJB82kclQrfLdsdeN/O+Ucgq/UNCvfysLA6C
+	63zpw3FfgveeJM4QBrk57fSqzLiMhfic2LFvoMSY430nhEvPKAxhOzUsD8NTY0eeuuKUHf/FNF7
+	CjrZOzYDKhRScc0nEKjuUgcoom9o8E2OHDci5r2+vw3Xf+mjyw3v4a6/QNFI3+iyIF7udeZIK+H
+	hjokS/I6q4EM/HdxZpXR3sKa0dXJJ2K+lS9K+IGmDSbTLFr2jNSFEdlqDQHzMdKeJItBdc23Aqb
+	h+XaSDmYbsYqAwSWf8AbyIlrixhzwcimeaV0shY9sry/6QKxS/Y9qu69M3abXQe64DzcFvO6prj
+	ey35T38eXtG7WOVnqWNvIEHitC20HOzRSZJY+tkUqtwMF9BYDqnGj6S519irR4eixXwmrb5MXVR
+	ZNula8InMMNwTQ+RjxvUwutNMXDKTicOq9+ZzWUk1t5z2obxAz5LWNKpvF1/+NSu/Ziu+GoYhW8
+	bVpSWU7+MkeDN9YO+57Mm1LKZbl5gAd3ZkR/RY6y7spwv/ZbL1eOvMkctOz7/9CRTeHBrfWx9Go
+	Q95JNDuEeXFN+rOygY+fF01z+uEcItl5Vj/yKJP8jrqnoWpTR5dwT+SkoKAGL9U/wu3yNKjImU2
+	CikTG61HpGBxDedQNTUwDeXQ==
+X-Received: by 2002:a05:693c:2202:20b0:38c:ff4f:45a7 with SMTP id 5a478bee46e88-38cff4f46f4mr14860183eec.1.1798288725462;
+        Sat, 26 Dec 2026 04:38:45 -0800 (PST)
+Received: from localhost.localdomain ([118.69.116.162])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm76772181c88.11.2026.12.26.04.38.41
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 26 Dec 2026 04:38:44 -0800 (PST)
+From: Adrian Nguyen <thenguyen1024@gmail.com>
+To: Sebastian Reichel <sre@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Casey Connolly <casey.connolly@linaro.org>,
+	Adrian Nguyen <thenguyen1024@gmail.com>
+Subject: [PATCH v4 0/2] power: supply: Add Qualcomm SMB1351 charger driver
+Date: Sat, 26 Dec 2026 19:38:24 +0700
+Message-ID: <20261226123826.63923-1-thenguyen1024@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,87 +104,61 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
 
-The binding describes a chip that runs from either a clock and
-"imagis,period-ns" or a PWM. ste-ux500-samsung-janice.dts and
-ste-ux500-samsung-gavini.dts use a clock. The driver handles this case
-by treating -ENODEV and -EINVAL from devm_pwm_get() as "no PWM", but on
-a device tree node without "pwms" the PWM core returns -ENOENT, so probe
-fails whenever CONFIG_PWM is enabled:
+The Vsmart Active 1 (SDM660, PM660) has a second charger, a Qualcomm
+SMB1351, next to the one in its PMIC. Nothing controls it in mainline:
+when qcom_smbx stops charging, the SMB1351 keeps charging the battery.
 
-  isa1200 0-0049: error -2: getting PWM
+Patch 1 adds the binding. Patch 2 adds a driver that keeps the SMB1351
+from charging. Parallel charging is left for later.
 
-With CONFIG_PWM disabled the stub returns -ENODEV and probe succeeds.
-u8500_defconfig leaves CONFIG_PWM off, but multi_v7_defconfig turns it
-on. Neither enables this driver.
+Tested on the phone with a 7.2 sdm660-mainline kernel [1], plus
+backports of the power_supply_desc.init callback and devm_kzalloc_obj():
+- With the PM660 input suspended, the battery now discharges. Without
+  the driver it charged at about 390 mA.
+- After an unplug the charger goes offline in about 2.4 s. After a
+  replug it is configured again within about 0.4 s.
+- Unbind/bind, module reloads and probing without VBUS work, with no
+  kernel warnings.
 
-Look up the PWM only when there is no clock, and treat every error from
-the lookup as fatal then. A clock board no longer depends on which error
-the PWM core returns and no longer logs a message about the missing
-property, and a real lookup error is reported as it is.
+I used an LLM coding assistant for this series. It found the cause,
+wrote the code and the texts, and ran the checks. I chose the design,
+did the cable tests and reviewed the result.
 
-If a node has a clock, "imagis,period-ns" and also a PWM, which the
-binding does not allow, the chip now runs from the clock and the PWM is
-not touched. Before, it was put in PWM input mode.
+[1] https://github.com/sdm660-mainline/linux
 
-The bug was found with the help of an AI coding assistant, which also
-helped write the fix. More exactly, I used an Opus 5.6 orchestrator with
-Sonnet 5.6 subagents.
+Changes in v4:
+- Patch 2: fix races between status reads, the retry work and probe
+  (Sashiko); read the battery info in an init callback (Sebastian); use
+  guard() and devm_kzalloc_obj() (Sebastian, Markus).
+- Rebase onto sre/for-next.
+- Link to v3: https://lore.kernel.org/r/20261114112155.85068-1-thenguyen1024@gmail.com
 
-Tested in QEMU with i2c-stub, a fake PWM chip and five device tree
-nodes. The node with a clock fails to probe without this change, and
-binds and plays an effect with it. The node with a PWM works before and
-after. A node with both runs from the clock with this change, and from the
-PWM without it. A node with neither, and a node whose PWM has no driver,
-do not bind before or after. Not tested on real hardware.
+Changes in v3:
+- Patch 2: set the retry deadline and queue the work under a spinlock
+  (Sashiko).
+- Drop the Assisted-by tags; the tool use is described above.
+- Link to v2: https://lore.kernel.org/r/20261021082841.79147-1-thenguyen1024@gmail.com
 
-Fixes: 8fc62e1d7429 ("Input: isa1200 - new driver for Imagis ISA1200")
-Suggested-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
----
-v3: Look up the PWM only when there is no clock, instead of accepting
-    -ENOENT, and drop the "clock or PWM are required" check (Dmitry
-    Torokhov, also reported by the Sashiko bot). The subject changed
-    with it. I did not carry over the Reviewed-by tags from Linus
-    Walleij and Svyatoslav Ryhel, because the code is different now.
-v2: https://lore.kernel.org/r/20261225173501.3334027-1-luciano@lucianonery.dev/
-v1: https://lore.kernel.org/r/20261224102310.1983759-1-luciano@lucianonery.dev/
+Changes in v2:
+- Patch 1: drop monitored-battery from properties (Krzysztof) and add
+  his Reviewed-by.
+- Link to v1: https://lore.kernel.org/r/20261011072135.12757-1-thenguyen1024@gmail.com
 
- drivers/input/misc/isa1200.c | 16 +++++-----------
- 1 file changed, 5 insertions(+), 11 deletions(-)
+Adrian Nguyen (2):
+  dt-bindings: power: supply: Add Qualcomm SMB1351 charger
+  power: supply: Add Qualcomm SMB1351 charger driver
 
-diff --git a/drivers/input/misc/isa1200.c b/drivers/input/misc/isa1200.c
-index 8885c13c57d5..c2042edc87f9 100644
---- a/drivers/input/misc/isa1200.c
-+++ b/drivers/input/misc/isa1200.c
-@@ -311,19 +311,13 @@ static int isa1200_of_probe(struct i2c_client *client)
- 		return dev_err_probe(dev, PTR_ERR(isa->clk),
- 				     "failed to get clock\n");
- 
--	isa->pwm = devm_pwm_get(dev, NULL);
--	if (IS_ERR(isa->pwm)) {
--		err = PTR_ERR(isa->pwm);
--		if (err == -ENODEV || err == -EINVAL)
--			isa->pwm = NULL;
--		else
--			return dev_err_probe(dev, err, "getting PWM\n");
-+	if (!isa->clk) {
-+		isa->pwm = devm_pwm_get(dev, NULL);
-+		if (IS_ERR(isa->pwm))
-+			return dev_err_probe(dev, PTR_ERR(isa->pwm),
-+					     "failed to get PWM\n");
- 	}
- 
--	if (!isa->clk && !isa->pwm)
--		return dev_err_probe(dev, -EINVAL,
--				     "clock or PWM are required, none were provided\n");
--
- 	err = devm_regulator_bulk_get_const(dev, ARRAY_SIZE(isa1200_supplies),
- 					    isa1200_supplies, &isa->supplies);
- 	if (err)
+ .../bindings/power/supply/qcom,smb1351.yaml   |  69 +++
+ drivers/power/supply/Kconfig                  |  14 +
+ drivers/power/supply/Makefile                 |   1 +
+ drivers/power/supply/qcom_smb1351.c           | 476 ++++++++++++++++++
+ 4 files changed, 560 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/power/supply/qcom,smb1351.yaml
+ create mode 100644 drivers/power/supply/qcom_smb1351.c
 
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+
+base-commit: 0573359ca7a313cfe272982d817e128af914aac5
 -- 
-2.47.3
+2.43.0
 
