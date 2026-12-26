@@ -1,47 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798311906;
-	b=N1rieSAI9jaltau4kw97DrXFYCZOw2gnDVVVzona7yj2Ex3RndFOs3YluckVP1ibm6KF
-	 RB5m5KAMhrR4vYC37ql4gDyg6HATXWE4ZhANrARtxNeHMTI9hZZUfXQHOpvFTrI+6wtGo
-	 QFkYVwG1k8v2kn6MQJgZ9NFn7x+ntLCvk41Eqj51AC+YfVf/fyJydiUj/GPchgPqienaN
-	 Stgw90d631rc27gDp8PLWzAWH3FRV9QRtFzyjE/2umQZHwlBJOeXSuTMReHS7jJN32JFL
-	 JDWrgy7AnwnbIDFZaftCZFiqezlGiS/qeZHaanVjMG3uh+xiZEGnERQ2QS8oqtDEUvw==
+	t=1798311989;
+	b=EwAZ02/wP7R2mgj32e6u687J6ZAzS5v1bIBEhpV8+JCx7Z3g9cupJMQASO2S47yxqgzR
+	 KBM0p8krFTE/HFqZRnd69VTi3/TWupXNi6/XBrWAQr6hH3uCAaYPP7mdRypA8GV2Ig+8s
+	 kPG4XICBCDqzI+VOFjY/d2hDEJBVsrLLh9ffQ/p+EXwJjDnteJ8R2uvTZsn72DTbtW15N
+	 QgZV21kCi2yvlsGB9uKsHgX4j6pARCgl8Bi2Qu/zaBHCmdgwMRSYAQ/iQgeLjXUGQCQ4K
+	 L+C+c/vekKAJN/dQnoabwVLYhnWsqoid4wPonWng6il4tw2xSgOa7LM6Z7y3DVoq8Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798311906;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Od7PbU4jNghAM5arDJ35YNIsz6d8gFCM87Ny9PNVUF0=;
-	b=yscIiRcITsHH0CS7fv7vlwDviagJE3JkgFlGg6Kii6fgCeLHlgTQFgXxVj48wO0N0XAi
-	 UG0FqNn/S8y20XviQB7PA7ZTUqKR1/2WYsohjkv3biXTnRBWCK0RWI9OtstJp5duKZymW
-	 1yndcGIjY2mUl3ic8IR5RJSVjFsn6C92qOQ/7ZAXfPslqtZy5U3I+IBzswpZXZoO1cEst
-	 ViEYiYr97zOPLilF4HQxGdj3X0+ZpZm3fv+AWgEic4QBUZg7Y8A+vetkjTK5k3A0+r/gP
-	 pfTtg1p4EKSaKVbWxrEYKhevJRUGvYO/DzWeN8qHnvR4u3j1mwx5JdQrX6LiiTW82ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798311989;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=1dRC3QMunAU1k2w73AzVh/tBFFqb3DsG70w5f7t813g=;
+	b=NNGXd04Bo6zRk++tJzC5+zoRxQqT6LZC9/L+BCBCiFS1Wq95xSxAwy/geX0P/HsoBU3n
+	 6dwILw/bmVzi7Bro0yLGQR3zHnAPv11hRfXesf1z7oKq5DsDgHQi3cX5ZFDEBVz5QLe0c
+	 tST8P7ptQ4xTMdrk+Q5SLENg1uUVLkMGOeV9ipZCnBrRCuqz0SRqST0YaXDJf1tEdCkTS
+	 WEabcNmAQemMphjNmijqppYj5+4NsDryfZMoqqNXZt0UyN0HJBygT3NRH+pL+Y4he7W5p
+	 K00UD6/7q8b9x0qnIeYViryMGpmTAD7g1GdWXWBPqhkAic+/NHcgnnIBaHQCNjQShXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ck6jtQRk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wgjko6JT;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76CE4606A31A;
-	Sat, 26 Dec 2026 19:05:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EE85606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 19:06:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EE85606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ck6jtQRk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD6711F000D9;
-	Sat, 26 Dec 2026 19:05:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798311906;
-	bh=Od7PbU4jNghAM5arDJ35YNIsz6d8gFCM87Ny9PNVUF0=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=ck6jtQRkGUsgfTy+TN95BqDUfklP9iBk3iy1XeorxqDeJ8aqvGVGomvF6EPu1gZQ/
-	 P0xpSA6NN9fR47T0kEMC6ecAQKPoFLakjfvNWa5bW9tAdznZAbhrWwrkZ7Ox8T8U+M
-	 gie5rtMRb+i5aVjkXZYnxOA7GgCaaRwylDbnPPyMcuUIEsiodAFgC0YuLyLHJBkyeY
-	 BqRZssGJabqIsj9OZNeWpnsWMjOZdflj87/VIi69zGeWPh6VAWPBNOQbtKFoadMkdC
-	 x+L+dvwGQhtO9aqmydvzuEZyK7+l7zChyoSboubjS1Gnlnr24AyHauoZy0yhA6N8JE
-	 1TMGcdsrf5iIA==
-Message-ID: <8e435f5e-401a-4b4b-a548-e66e8b6b5a1b@kernel.org>
-Date: Sat, 26 Dec 2026 13:05:01 -0600
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wgjko6JT
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38ab58f2d41so9822324eec.0
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 11:06:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798311988; x=1798916788; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=1dRC3QMunAU1k2w73AzVh/tBFFqb3DsG70w5f7t813g=;
+        b=Wgjko6JTObgROY3ploFgq/n2A/+6zmdUNmQvvNaunFdp7RQBAfg7mbKUrUYmc4FHTB
+         Ct1tRp/tk0IfInwN2HcUqfGwCcecOnzZgk6nZ1FnhDR9FihYLNxHhaZK8MRkcboVDEAg
+         U8dP+omUko3dFJAHGWDg91lyrLyUQUfmWckNSYLB84W2/qJ93PfrT/WFd0pI792B8c28
+         5e06fEzPiEGxV1LM9sNtC3T6/S95dYjhy0Tj63TUcw+XkyeWRi8GoTWJW2B3UYzbjlk1
+         mRvs5aC1f1cPW1NDekg4om74QVEIeohaF8bT/jvw5MbVPnfxHV/LQmvQzjlNxVCURKL/
+         tk2A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798311988; x=1798916788;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=1dRC3QMunAU1k2w73AzVh/tBFFqb3DsG70w5f7t813g=;
+        b=ag5Wpwz6rtaUk6USB/5ktpT/FBLpKA7mvY/YmNKXYAbWqhFEZzY2vuLrKk3xsextAx
+         1VVFkqFRNus0aXEHU50QVV14/Ks58xT6pueF4AB1v2Dy2epQNp0QL4ZkKZDa3cCTIv4q
+         pKt3UChGyerxGw/SA+jp1ecfOUj76Ldf+5wGPV8TZiVUo1KSN9PLQx4QD+KFdnIhjZEC
+         rrQRhtfFMSFM4cJ4w0uxulJmPWk4aWCxoQYq58g++C0l66fIVJ7iTr92ZKqF8PuVQdGq
+         l915ddEQ/t80MncRYea6aYyWgYtRGjitsn/QhXgYmLobMkh7p4KT8xGbpaMwqKS2J3AN
+         FLiw==
+X-Forwarded-Encrypted: i=1; AL+hErFwIlNshvMk6H4/1PwqU61w+Ws7jH9Dnr7bZZCpI/5dxW7dbOUvoYt8d74gOfBzOpW371ZN51jC1DWWr+U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHghFrDIqY7LGt1/idF3/qLTm+p3b9oF4ZAmcy65e4VZ1Bh+I/I
+	7HF43onzsh7R7wUOESRZGY/vp4qpDSaOiLg85tHodEeQ6FgJPL+76hCO
+X-Gm-Gg: AZFdTZdRdCAIQpzNURU1/URcCA2U7f8SvRZ5P6NLKfR3/XK6Esu99d/tNnqTy/vZMg5
+	rwO3Uq230Hg4N7cWdTod8F2ck3KbdwPBeVOjNUl9soPNIB8Y6lI6+PPrqdN8hJMjVWtR+PF9nXM
+	9Nf1gkR5k70FKJ8D50TvvLUQ+SrfGKmQTYkkVP5cpId4eTUbQrcffneMr9Ry7e56P1epD4oN8ER
+	JGS1obMKD4PhGh/DubgtYyGIuJLISYN6ZZRkgTnQf8h1wpt+Uio9Sfau5IbIRwLLxz0RPh8vcJ9
+	U2OwetYzuw8OtDkaMxcNvDfnQFYS4B61YzMeTXjNam+ACulQ5cZ1Ro54SYxJWUwsXsdLdvD6JBd
+	ipUck+AnXTxRyBjej1K+x1OMfuGR/VxeAVoAebLxaZksAgEkrt9LAeMAunfcVN43xh/t4nz/xCk
+	bCFCaH7tNeyd4gHNmmBYv2iaaC43E2DzGdFX+c/9u+sfGPMGC/7ui4IHytyrCsaPMOb5r5rHovq
+	hJCJ9Sj/qY3dUzdLXNeJ7w0SL+h6GxmXrWlLKNtfYgOU8/29B3IlInuCTaFPxWycy6I14N/esVj
+	PbHX4zY3N6d56KHc+Cp/NO01A9T4etMDj1dtojNGkq39ZsXsfVcf87iOquN7T46XnKGs
+X-Received: by 2002:a05:7300:fd13:b0:386:9b9c:ef1b with SMTP id 5a478bee46e88-38b181e8086mr24283760eec.3.1798311988370;
+        Sat, 26 Dec 2026 11:06:28 -0800 (PST)
+Received: from [127.0.1.1] ([121.125.115.175])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2cc2384esm19967224eec.9.2026.12.26.11.06.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 11:06:27 -0800 (PST)
+From: Gyeyoung Baek <gye976@gmail.com>
+Subject: [PATCH v2 0/7] drm/imagination: Fix and consolidate the VM bind
+ paths
+Date: Sun, 27 Dec 2026 04:05:35 +0900
+Message-Id: <20261227-pvr-vm-bind-v3-prep-v2-0-fb534da51a76@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,127 +92,128 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] PCI: Disable PME IRQ in D3 on AMD USB4 tunneled Root
- Ports
-From: Mario Limonciello <superm1@kernel.org>
-To: Borislav Petkov <bp@alien8.de>,
- Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, westeri@kernel.org,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, linux-pci@vger.kernel.org,
- linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
- Freeman Z <SHD-ISAC@outlook.com>, Aico <igotmysoul@gmail.com>,
- Marco Sousa <marcomsousa@gmail.com>, Joe Curzone <jcurzone@gmail.com>
-References: <20261223-amd-usb4-rp-no-msi-v1-0-edf94f443358@kernel.org>
- <20261226041024.GAay8-MLATerLh-2CV@fat_crate.local>
- <eed4323f-1b5b-41a3-9978-0c8cb1293e82@kernel.org>
-Content-Language: en-US
-In-Reply-To: <eed4323f-1b5b-41a3-9978-0c8cb1293e82@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAQMGsC/32Oyw6CMBBFf4V07SgtBsSV/2FY9DHAGFtIiw2G8
+ O9SjFt3c27unNyFBfSEgV2zhXmMFGhwG4hDxnQvXYdAZmMmclFywWsYo4doQZEzEAsYPY6gqlK
+ ZtuJlwQ3bPrewpXm33psvh5d6oJ6SKjWUDAjKS6f7FBlvwVLQp98BDucpFXsK0+Df+77Ik/D/l
+ Mghh1YLec7ztsZLceuspOdRD5Y167p+AMLt+CXxAAAA
+X-Change-ID: 20261219-pvr-vm-bind-v3-prep-b76bdf71631d
+To: Alessio Belle <alessio.belle@imgtec.com>, 
+ Luigi Santivetti <luigi.santivetti@imgtec.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Matt Coster <opensource@mtcoster.net>, 
+ Sarah Walker <sarah.walker@imgtec.com>, 
+ Donald Robson <donald.robson@imgtec.com>, Sumit Semwal <sumits@kernel.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>, Brendan King <Brendan.King@imgtec.com>
+Cc: imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
+ linaro-mm-sig@lists.linaro.org, Ryan Brue <ryanbrue.dev@gmail.com>, 
+ Sashiko <sashiko-bot@kernel.org>, Gyeyoung Baek <gye976@gmail.com>, 
+ Jiwoo Kim <arpe1618@gmail.com>
+X-Mailer: b4 0.15.1
 
+This series prepares for asynchronous VM_BIND. However, it fixes bugs
+that exist in the driver today, so it stands on its own and can be
+reviewed and merged independently.
 
+The current bind paths do not separate allocation, application and
+release; the three are mixed together. This causes the following
+problems:
 
-On 12/26/26 1:00 PM, Mario Limonciello wrote:
-> 
-> 
-> On 12/25/26 10:10 PM, Borislav Petkov wrote:
->> On Wed, Dec 23, 2026 at 07:53:02AM -0600, Mario Limonciello (AMD) wrote:
->>> On some AMD platforms, a runtime-suspended Root Port used for USB4 PCIe
->>> tunneling cannot deliver its own PME as an MSI: the platform returns
->>> Unsupported Request for the MSI write while the Root Port is in 
->>> D3hot.  The
->>> UR triggers DPC, which disables the tunneled link, so a device hot- 
->>> plugged
->>> in this state never enumerates.
->>>
->>> The firmware also signals the same wake as an ACPI GPE that does
->>> Notify(Device Wake) on the Root Port, and that path works.  These Root
->>> Ports have no INTx pin, so MSI can't be turned off without breaking
->>> pciehp, and disabling native PCIe PME permanently would drop in-band
->>> PM_PME from downstream tunneled devices while the Root Port stays in D0.
->>>
->>> Instead, keep native PCIe PME enabled in D0 and disable PME Interrupt
->>> Enable (and clear PCI_EXP_RTSTA_PME) while the Root Port is suspended in
->>> D3, re-enabling it on resume.  Also clear pme_poll on these Root 
->>> Ports to
->>> avoid 1s polling in D3hot before the first ACPI wake.
->>>
->>> Patch 1 adds a per-device no_d3_pme_irq flag and runtime PM callbacks to
->>> pcie_pme so a quirk can disable PME interrupts while suspended while
->>> keeping native PME active in D0.  Patch 2 sets no_d3_pme_irq and clears
->>> pme_poll for AMD Root Ports with a "usb4-host-interface" property.
->>
->> I was looking at Linus' revert in
->>
->>    569b416e5104 ("Revert "PCI/PME: Reject invalid PMCSR when checking 
->> PME status"")
->>
->> and this here sounds very similar to that one.
->>
->> Linus, have a look here, this is talking about a suspended port not 
->> being able
->> to deliver a PME while yours talks about a PME coming from behind a 
->> suspended
->> bridge. And although that doesn't sound exactly the same, I'm still 
->> wondering,
->> though, whether that is two incarnations of the same bug...
->>
-> 
-> I don't *think* they're the same.
-> 
->> As in: maybe those PMEs should be disabled...
-> 
-> YES.  Reportedly Windows doesn't enable PMEs on these root ports that 
-> are used for tunneling.  It relies purely on the ACPI event while in D3.
-> 
-> I'm not sure logically how that policy decision is reached though.
+- Bugs:
+  - pvr_vm_unmap_all() endless loop (hang): it allocates on a path that
+    cannot fail, so an allocation failure makes the unmap fail. The same
+    VA is then found again, and the loop never terminates.
+  - Three UAFs: a page table sync outside the lock, an MMU flush after
+    release, and a VA unlink before the flush. In the last two, the GPU
+    can reach freed pages through its TLB.
+  - Others: a missing flush for maps that overwrite existing mappings,
+    and an unlocked GPUVA list update when a map fails.
+- No asynchronous VM_BIND: its upcoming run_job() is in the fence
+  signalling path, so it cannot allocate, release or take a dma_resv,
+  but the current apply stage is mixed with all of these.
 
-To add to this, I'm really wondering if we have policy wrong given 
-issues shown in
+This series moves allocation to the front and release to the end,
+leaving only the application itself in the apply stage:
+- init: does all the allocation up front.
+- apply: updates the page tables, syncs them and flushes the MMU if
+  needed.
+- fini: only releases, after the flush.
 
-commit 86ac6bb68b57b ("PCI/PME: Resume Catlow Lake Root Ports on PME 
-with PME Status clear")
+Patches 1-6 separate the mixed parts on each path, fixing the bugs
+above, and patch 7 makes every path share these three stages.
 
-too..
+- Patch 1 separates the sync and the flush from the release and moves
+  them under the lock. (two UAFs)
+- Patches 2-3 switch the GPUVM to immediate mode, so that map and unmap
+  no longer take a dma_resv. This also fixes the unlocked GPUVA list
+  update. (taken from [1], which this series supersedes)
+- Patch 4 defers unlinking removed VAs until after the flush (UAF), and
+  flushes maps that overwrite existing mappings right away as well.
+- Patch 5 splits MMU op context init and fini from allocation.
+  (no functional change)
+- Patch 6 turns pvr_vm_unmap_all() into a single op that does not
+  allocate. (endless loop; supersedes [2])
+- Patch 7 consolidates every bind path into the three stages.
+  The only userspace-visible change: VM_UNMAP returns -EINVAL instead
+  of -ENOENT for an invalid address or size.
 
->>
->> Leaving in the rest for reference.
->>
->>> Changes in v2:
->>> - Drop the patch moving PCI_CLASS_SERIAL_USB_USB4 to pci_ids.h; trust 
->>> the
->>>    "usb4-host-interface" ACPI property on AMD Root Ports directly.
->>> - Keep PCIE_PORT_SERVICE_PME enabled in D0 so in-band PM_PME from
->>>    downstream tunneled devices still works; disable PMEIE only while
->>>    suspended (runtime suspend and system suspend) instead of 
->>> permanently.
->>> - Clear PCI_EXP_RTSTA_PME on suspend and resume (including runtime 
->>> PM) so
->>>    ACPI runtime wakeup is not blocked by stale Root PME Status.
->>> - Clear pme_poll on matched AMD USB4 tunneled Root Ports to avoid 1s
->>>    polling in D3hot before the first ACPI wake.
->>>
->>> ---
->>> Mario Limonciello (AMD) (2):
->>>        PCI/PME: Allow quirks to disable PME interrupts while suspended
->>>        x86/PCI: Disable PME IRQ in D3 on AMD USB4 tunneled Root Ports
->>>
->>>   arch/x86/pci/fixup.c   | 27 +++++++++++++++++++++++++++
->>>   drivers/pci/pcie/pme.c | 49 +++++++++++++++++++++++++++++++++++++++ 
->>> +++++++---
->>>   include/linux/pci.h    |  1 +
->>>   3 files changed, 74 insertions(+), 3 deletions(-)
->>> ---
->>> base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
->>> change-id: 20261222-amd-usb4-rp-no-msi-9114b0e53e09
->>>
->>> Best regards,
->>> -- 
->>> Mario Limonciello <superm1@kernel.org>
->>>
->>
-> 
+The VM_BIND ioctl, the asynchronous mode and sparse mappings will be
+sent separately on top.
+
+[1] https://lore.kernel.org/r/20261011-pvr-gpuvm-immediate-v2-0-744ddc6644c3@gmail.com
+[2] https://lore.kernel.org/r/20261212-pvr-unmap-all-loop-v2-1-e1a86e3d491e@gmail.com
+
+---
+Changes in v2:
+- Patch 1: Move the sync and the flush after the dma_resv unlock.
+  Waiting with it held could deadlock with the IRQ thread. (Sashiko)
+- Patch 2: Drop a redundant deferred cleanup call, as
+  pvr_vm_unmap_all() already does it. No functional change, so Luigi's
+  Reviewed-by is kept.
+- Patch 4: Flush only if a VA was actually removed. VM_UNMAP on a range
+  with no mapping and unmap_all on an empty VM no longer flush.
+  (Ryan, Sashiko)
+- Patch 7:
+  - Keep the op on the caller's stack instead of allocating it. Unmaps
+    could fail at the memcg limit. (Sashiko)
+  - Flush the MMU once per batch instead of once per op. (Sashiko)
+  - Do not claim that apply meets all the rules of the signalling path:
+    a failed flush leads to a GPU reset. (Sashiko)
+  - Fix the pvr_vm_bind_ops_fini() doc and drop an unused include.
+    (Sashiko)
+  - Rename pvr_vm_bind() to pvr_vm_bind_ops_run() and make it static.
+    Rename the create stage to init.
+- Add Ryan's Tested-by to patches 1-6. Patch 7 does not carry it, as
+  its code changed substantially since the tested v1.
+- Link to v1: https://patch.msgid.link/20261219-pvr-vm-bind-v3-prep-v1-0-fc2a400f9e83@gmail.com
+
+---
+Gyeyoung Baek (7):
+      drm/imagination: Sync and flush the MMU before releasing bind resources
+      drm/imagination: Switch the GPUVM to immediate mode
+      drm/imagination: Stop locking reservations around map and unmap
+      drm/imagination: Fix UAF of GEMs freed before the MMU flush
+      drm/imagination: Split MMU op context init and fini from allocation
+      drm/imagination: Fix pvr_vm_unmap_all() hang on unmap failure
+      drm/imagination: Consolidate map and unmap into one bind path
+
+ drivers/gpu/drm/imagination/pvr_fw_meta.c  |   6 +-
+ drivers/gpu/drm/imagination/pvr_fw_riscv.c |   6 +-
+ drivers/gpu/drm/imagination/pvr_mmu.c      | 165 +++-------
+ drivers/gpu/drm/imagination/pvr_mmu.h      | 123 +++++++-
+ drivers/gpu/drm/imagination/pvr_vm.c       | 466 +++++++++++++++++------------
+ drivers/gpu/drm/imagination/pvr_vm.h       |   3 -
+ 6 files changed, 438 insertions(+), 331 deletions(-)
+---
+base-commit: 5eb3613c6c87bfb44d8c5758d021aee28320622b
+change-id: 20261219-pvr-vm-bind-v3-prep-b76bdf71631d
+
+Best regards,
+--  
+Gyeyoung Baek <gye976@gmail.com>
 
