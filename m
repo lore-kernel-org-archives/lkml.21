@@ -1,60 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.122
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798317597;
-	b=ZJCb7RywXxPtxS2p0BGoy3l553r0wdlJR9COX37xebl+ObLDfPI2QeNXnnPyFTNUmwlg
-	 zMDWFlAKQaCNupT6y3CVOMTh6pu9QVowUOE6zdOektQefI3MSeQXs0mTo46KoHHyKSQMl
-	 8gwee+o/dxAxQBqDorNS/3jDAxiqbsKgFvWkQRhBdx4Gtz4wh0e5fCvYfJxlolDC/7syf
-	 d1e3lUIq5fdMPR/NixDDmWdk/3NYc50HRDPjv2csbJK7RtIu6GGFqfqOwCMSY3R/xk9gz
-	 h88ZSr9+Suk0klHIZTLnhcRcW4wWpSiK0Tus86naNzHUO1E2mzIwmZMKeFk/iourbwA==
+	t=1798317648;
+	b=GDEhBCo0s9Ky7Qbi0An3JH62F7lvwRiogidKF8QPjoSuJTH5PBWNtguy3J+/8AJpq9oX
+	 BmFp9gTTeRMRfma3NBV2+YRli8JDgctu0sBEJbdhcjiQyDKAJ2KsRg9qXltW3MqNWABQH
+	 Qio4ARWepMqqrGK/8ZyhWj7nOXhTnmsU1nBMBk4m6MY5j/0fs956mkDZYaXGv7kLNrEXN
+	 w8erf+/eiaTZcHqVTNVcpJzTs/8y8fwJVeYVkza/d/lS8MREdTnKPBsVII7dybbd2Rp9n
+	 /hTy6NirVp3kmfs+ssPXm091OeztYlM4EdpKJGu5UMj+dA97WtD6waCIH734sE9x5OQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798317597;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type;
-	bh=Bh3kNxdGpPGKef+o+QKLbDg/lL+Rn/pRaRSy7Cq99jI=;
-	b=bSeCD2iQARsL7CkDnR3MB3sut7cI2lzRgPnHD30ezQYtcSQdLJ8RsNdW9yzUXXOEa9fJ
-	 ow5BzmnrchczpRyM4K0TMzmeKPHBA+1/sTC1Z0kUHc0B9KQGOG0HeaJ3vb3voVzkZ0e2+
-	 j4D8tP7xVy4/y0vmu3Bz7IALv6vtTKF2xjc3xiVa92Ss2uUxUEoRE7ghuGuGiDo21D98T
-	 cr+yILLBOz1eNS9bXGhxvV1MFrGO2BbiDbvU5nBpo47GI1eEAQG6Ye20KBa+wwnc95obC
-	 0BGzHmIZ0MZL3GDY6mENZP6QQwgKbAuiFg4RhX8UtgaSJOrw1pROSh9fYjyDC0llL2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798317648;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=GCsOq/NP6USrlvnL3Cae8twHR/a/RPmJKcH1QU4qFhY=;
+	b=uLB4fUNsYbbLp+B3h4pG/JRtoZHk4vOZ2F5MjzyTRxGK5S4P0/V7HXf6Gq/G0YdU0t7/
+	 YaHmxHFuWOYrEOd+u+kursaWHSt1BKv7N3U+W1Sao1AmOUW5souHNop9/7DvkFaTB98m9
+	 q6ZnwroPR/OjrxOTfRsfQucmJ2Tu1XnKcKJwpm8TMrdIZM6Nk0mwLhS5RmwE6BAqG0f3J
+	 MHWg5NkH2+lomGFPXbKxSdM7rr6afgKH+YqtRu2Tb5cQK177WQkXbNK0halPQ5Z79vsHS
+	 dGAOaJTC2JiTuyHToq5lABRVACNnSAzFxjSCNRHzs302u5QgpkLUGN4HnPPPyKN1sAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=YjZ02EJy;
-	arc=none smtp.remote-ip=109.224.244.122
-Received: from mail-244122.protonmail.ch (mail-244122.protonmail.ch [109.224.244.122])
+	dmarc=pass header.from=raidlab.org;
+	spf=pass smtp.mailfrom=raidlab.org;
+	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=tN0QKan+;
+	arc=none smtp.remote-ip=185.70.43.172
+Received: from mail-43172.protonmail.ch (unknown [185.70.43.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A640606A31F
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 20:39:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A640606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E3CD606A31F
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 20:40:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E3CD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=YjZ02EJy
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798317595; x=1798576795;
-	bh=Bh3kNxdGpPGKef+o+QKLbDg/lL+Rn/pRaRSy7Cq99jI=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=YjZ02EJyYjW/6uuHhaWUBcCPo+zrVyrssHA3IPA4pbc7z3SP9IaXtgxtDYwvqYe4j
-	 3XeIPwTX0LT2fkvPF8dLOYhnT0XcpISTWgEFNe8bzAm715MRi3VTSdNkHZ/erIcMsz
-	 KVFyRr03FN+1jFEIiTnFjjtgAfPSZv9oeQasv3mx/wRwNGvBQRg7sN4jv9aHcNvDj8
-	 6LeUlPSiCqefF+4zF7NeL2wF7NZ1iKnhfKuQGyz1Dpi0mWqC/RhYJObIQ373M9L/07
-	 Ycs10IC+ID5AO9j1phohzx683eCuMZm/zcRAoI0fDAzhME7/7AbU8vDaZVrQExoC4x
-	 07hraXZwtBycg==
-Date: Sat, 26 Dec 2026 20:39:50 +0000
-To: broonie@kernel.org
-From: jasonfastner@protonmail.com
-Cc: lgirdwood@gmail.com, linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] ASoC: dwc-i2s: restore stream config on prepare and trigger
-Message-ID: <179831758794.7097.2428001216627084174@homeserver>
-In-Reply-To: <3c56e23d-ada8-4430-be3c-895130b2aba3@sirena.org.uk>
-References: <179826298169.7097.14256682018475045622@homeserver> <179826548557.7097.987343940024642911@homeserver> <3c56e23d-ada8-4430-be3c-895130b2aba3@sirena.org.uk>
-Feedback-ID: 38137374:user:proton
-X-Pm-Message-ID: 68faa25da95eff4a3957312b5f157366edebc36a
+	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=tN0QKan+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
+	s=protonmail; t=1798317644; x=1798576844;
+	bh=GCsOq/NP6USrlvnL3Cae8twHR/a/RPmJKcH1QU4qFhY=;
+	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
+	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=tN0QKan+3DDIkdVeof9oJmKsRTzxowI3driH6AVjpMyVWX9aLAbDjzw2zcEe8Ad2e
+	 cbJ3TKqggQ0PSPrfiijZzry/HEqPnCuuaXPrx5dWv3Z/NpLbKNlYUf/csVprK4wc3U
+	 7n9DZZywpDEaqY5pZwWqk5mupCqPXSQQVAOpw+6RnIMfQmU/LLG3jsSitGXIkAmowW
+	 /XE9ILO1Eo2ZZ6uBMv0uYS/yBPcoWNE9jcfZAEUi3Unbd+Ev3huoalbFroMRn+oihh
+	 EIY5MTkM37coaBL4EtGXR2x4+WdVJkNZoS2mPo3iAg0wG5T4Skke1tCgkq+JhsFmjn
+	 /xDjxJjml9j5Q==
+X-Pm-Submission-Id: 4jxZHY2DKJz2SdPP
+From: Miroslav Cimerman <mc@raidlab.org>
+To: Alasdair Kergon <agk@redhat.com>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>
+Cc: Josef Bacik <josef@toxicpanda.com>,
+	Zach Brown <zab@zabbo.net>,
+	dm-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] dm-log-writes: keep the order of the log when the target is removed
+Date: Sat, 26 Dec 2026 20:40:36 +0000
+Message-ID: <20261226204036.2050534-1-mc@raidlab.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,72 +66,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha256; boundary="------3cc2ae65989bbe307aff192984ed127e7075ec2cdb22b34346f2d822fb89a0bc"; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------3cc2ae65989bbe307aff192984ed127e7075ec2cdb22b34346f2d822fb89a0bc
-Content-Type: multipart/mixed;
- boundary=f71183fd5c60fd57e0f7337a8c23e57de36a7cac1d18590c27d52067f389
-From: jasonfastner@protonmail.com
-To: broonie@kernel.org
-Cc: lgirdwood@gmail.com, linux-sound@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject:
- Re: [PATCH v2] ASoC: dwc-i2s: restore stream config on prepare and trigger
-Date: Sat, 26 Dec 2026 21:39:47 +0100
-Message-ID: <179831758794.7097.2428001216627084174@homeserver>
-In-Reply-To: <3c56e23d-ada8-4430-be3c-895130b2aba3@sirena.org.uk>
-References: <179826548557.7097.987343940024642911@homeserver>
- <3c56e23d-ada8-4430-be3c-895130b2aba3@sirena.org.uk>
-MIME-Version: 1.0
+log_writes_dtr() puts the writes that no flush has covered yet in front
+of the blocks that the log thread still has to write. If the thread is
+behind, newer writes end up in the log before older ones. A replay to a
+mark can then contain writes that were issued after the mark.
 
---f71183fd5c60fd57e0f7337a8c23e57de36a7cac1d18590c27d52067f389
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Put them at the end of the list, like normal_end_io() does.
 
-Sorry about that, and thanks for pointing it out. I have resent v2 as a new=
- thread.
+Fixes: 0e9cebe72459 ("dm: add log writes target")
+Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
+---
+fstests generic/455 failed this way on btrfs with a slow log device.
 
-Jason-Marshall
+Reproducer, with a log device that takes 200 ms per write. Without the
+patch, "second" comes before "first" in the log:
 
---f71183fd5c60fd57e0f7337a8c23e57de36a7cac1d18590c27d52067f389
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="publickey -
- jasonfastner@protonmail.com - 0x41E6995E.asc"; name="publickey -
- jasonfastner@protonmail.com - 0x41E6995E.asc"
-Content-Type: application/pgp-keys; filename="publickey -
- jasonfastner@protonmail.com - 0x41E6995E.asc"; name="publickey -
- jasonfastner@protonmail.com - 0x41E6995E.asc"
+  modprobe null_blk nr_devices=0
+  cd /sys/kernel/config/nullb
+  for d in n0 n1; do
+    mkdir $d; echo 1 > $d/memory_backed; echo 64 > $d/size
+    echo 1 > $d/power
+  done
+  dmsetup create slow --table "0 131072 delay /dev/n1 0 0 /dev/n1 0 200"
+  dmsetup create log --table "0 131072 log-writes /dev/n0 /dev/mapper/slow"
+  for i in $(seq 10); do dmsetup message log 0 mark mark$i; done
+  echo first | dd of=/dev/mapper/log oflag=direct conv=sync,fsync
+  echo second | dd of=/dev/mapper/log oflag=direct conv=sync
+  dmsetup remove log
+  grep -abo -e first -e second /dev/n1
 
-LS0tLS1CRUdJTiBQR1AgUFVCTElDIEtFWSBCTE9DSy0tLS0tCkNvbW1lbnQ6IGh0dHBzOi8vZ29w
-ZW5wZ3Aub3JnClZlcnNpb246IEdvcGVuUEdQIDIuMTAuMAoKeGpNRVl3b2JpUllKS3dZQkJBSGFS
-dzhCQVFkQXk3OW1FdmtUQUtnYTFYMDc5aXRqVis1M0FTSGF6dElmYlZnVApLcE91bExYTk9XcGhj
-Mjl1Wm1GemRHNWxja0J3Y205MGIyNXRZV2xzTG1OdmJTQThhbUZ6YjI1bVlYTjBibVZ5ClFIQnli
-M1J2Ym0xaGFXd3VZMjl0UHNLUEJCQVdDZ0FnQlFKakNodUpCZ3NKQndnREFnUVZDQW9DQkJZQ0FR
-QUMKR1FFQ0d3TUNIZ0VBSVFrUTJlc2pjZzFoTDFzV0lRUkI1cGxlS3ByblhNb3NDei9aNnlOeURX
-RXZXOVpUQVFEMwpjdW5MYmRtalZFV0d3VS9CZVhFL1JRYkZ2Y0ZqcUR4aTFHRUpmYkJvUXdEK09N
-dW1lT1Vmc3JJSGNDM0dmclIrCmROSGJobTFLQUpEaFNKSXFxdllMSVFUT09BUmpDaHVKRWdvckJn
-RUVBWmRWQVFVQkFRZEFJeEFkMFVSMzRzbFcKdWpxNzIvSFlVcTdrWWNWSzVsWFltaVhvUEtuTkFU
-VURBUWdId25nRUdCWUlBQWtGQW1NS0c0a0NHd3dBSVFrUQoyZXNqY2cxaEwxc1dJUVJCNXBsZUtw
-cm5YTW9zQ3ovWjZ5TnlEV0V2VzQ3SEFQMGZWNnVCQU0xWU4rNkYvM1BlCjlDallBcVBCUlp0M1V0
-MDlJelp6TmxDZDhnRC9ZSmVLcEQrRDJkdzFqL3d1UXdIaWpjbSt4Nk51Mm1JR3pYNjIKcG9kUjRB
-ST0KPXJTY0oKLS0tLS1FTkQgUEdQIFBVQkxJQyBLRVkgQkxPQ0stLS0tLQ==
---f71183fd5c60fd57e0f7337a8c23e57de36a7cac1d18590c27d52067f389--
+ drivers/md/dm-log-writes.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---------3cc2ae65989bbe307aff192984ed127e7075ec2cdb22b34346f2d822fb89a0bc
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+diff --git a/drivers/md/dm-log-writes.c b/drivers/md/dm-log-writes.c
+index 982a240f031c..ecafc561b1fb 100644
+--- a/drivers/md/dm-log-writes.c
++++ b/drivers/md/dm-log-writes.c
+@@ -617,7 +617,7 @@ static void log_writes_dtr(struct dm_target *ti)
+ 	struct log_writes_c *lc = ti->private;
+ 
+ 	spin_lock_irq(&lc->blocks_lock);
+-	list_splice_init(&lc->unflushed_blocks, &lc->logging_blocks);
++	list_splice_tail_init(&lc->unflushed_blocks, &lc->logging_blocks);
+ 	spin_unlock_irq(&lc->blocks_lock);
+ 
+ 	/*
 
------BEGIN PGP SIGNATURE-----
-
-wqsEARYIAF0FgmswJhYJENnrI3INYS9bNRQAAAAAABwAEHNhbHRAbm90YXRp
-b25zLm9wZW5wZ3Bqcy5vcmdx5y/PLL12v760d1Pzl1cjFiEEQeaZXiqa51zK
-LAs/2esjcg1hL1sAAKL0AP48wyPXJ9zzVds1mj4jLNvrs2VdrYJWLhd5RGZX
-jYDmhQEA462R/JNPAmzLZ/2p9G/sKCwcyjSfqMPWafCBNX4NqAc=
-=7kUy
------END PGP SIGNATURE-----
-
-
---------3cc2ae65989bbe307aff192984ed127e7075ec2cdb22b34346f2d822fb89a0bc--
+base-commit: ddbc383fddf8bd27e9e49401ce775f5ec80b8fbe
+-- 
+2.53.0
 
