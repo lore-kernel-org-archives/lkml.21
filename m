@@ -1,102 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798306073;
-	b=XjFwDxAksvuxYV2rxgQoeLXkgdf4qa5JBpjUexcEFIqEtxOw1zNimqTCy6BF8x5qUXDG
-	 3pzZPnuldppgDB+PPwz73sKmXI7QmlC5r4ob1m3YnELbwDdjEBGcUsp3gqLBjIKPoc0nm
-	 eseOAkfB/Eayr1rfJYIZXYIgnkp3UtNzJPiuvPx6lMvSbh2eKvqZL34E33h+o+CKm1KzK
-	 00GRQPqKaLIhLGxWSuyJQJGA0ILQTC/F5q5a2xJAb67hUpU+1bj8bU0i7Qs+wHRmlD18+
-	 uBAdE8xFAeLXfXrrDEn6gLkvJ2DghAo6flR04CqJuXW9GDelZgc1GQ/+PMpELh5SCLQ==
+	t=1798307299;
+	b=5YMHVnFGFoo3J+5IpGaeMgx7WYHn8jT7hCQskSaJ1Sgomp6SQtp5NXKJQE2EOrw0ys3v
+	 FGBHVfS10tSrF1gF9W8sXbbsUHPjjqXNfHjdlKv2JBjXz+nnqzG98oBni1J7r/EUsC2dA
+	 kHG9re47Y37DSa05zJrnz6d5Y9Ns/HKd9vq8fRvULRQm3wxiyF/gJfX1BuPE9UYNrHG8V
+	 x9aFqBbLSgQ0GRbnoFCAXd+I9FiyVk+ZbpOWx6LWUJ0m506A+yeO69aieQsTRywZbx8rj
+	 lqquYWMDnaT3FalNqRnWZHkKPfNygWv839i/YHPl/ixSqH11HNYVMuT+AkKboKzc+KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798306073;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798307299;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=clmwyZ7wYeo8+Hy/rz3cRk2lknpg1c/qpZ6rDBSSXO8=;
-	b=bd378CwEYcvf0GBkawnrbvqz+iO7uHOaSFunWR2KiM+nO5OAtmAkOUe24Tx4wBcGNE3w
-	 5kANYMChNgKvKOwu9zlTathqYUceT4UGv/ofq+l+iKF/04J+5eX2iMdW+qfjbyy+QjnMa
-	 LxUWinQVYVuKLEw3nuzIZriOvs6ttwU+QmryRbOXg8DEtEeUf9YHwdJu32hWXKRVIpj0c
-	 PD80mOfImfPc1A/PNsSFrSbEBD3W+AQRgnboaB0yEt+OOMKKcuHxpwq3CdzlBdM+fFv6m
-	 tnCQHu32DEdVKwmFXC7cmH3zbJCI8atum4WdUhqfJ3srtEgCUpcO2v0qwRmPsx43QIg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=9GqQJ17sHZMvr3ddfm630bwBtxEVeyoc40gUZn1uc4I=;
+	b=p5mCJl5YSkyOnZc1UT8zAUp5B8aILpuIKRHymQ2YPG6PN2BAIBqUY+DkwVqPuIZBdTwR
+	 SNuvyXxFR8nnKQbFmjdrqlPpJvyAd2GUGN7Bez38fnDfbt5eXCtYYc5gVMQQCHQXX0da8
+	 e38nCjsdv5bFW1Uwz3rn4uzvy3joswAUVvR2T51klOVjzAr60VdfoIidPxMPk9sGyWomr
+	 mE7GKi3FTIjJkKyqUi1UYM6FHElKjaaqxbsU7N0Hlh5JciG5Py4sl3uormjWqtizuq2XV
+	 2Eqf5bohqlhYwXAEH17nnjTmmGsphoYoNd7q4gWWbmIK74QbTg7IdTHdsPGO7w7eEpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=ViW3ZQNf;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fJ4H0HeF;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C328F606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 17:27:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C328F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB61E606A320
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 17:48:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB61E606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=ViW3ZQNf
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4efee1d20d1so2029737f8f.2
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 09:27:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fJ4H0HeF
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4f14dee8137so1325128f8f.0
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 09:48:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1798306071; x=1798910871; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1798307297; x=1798912097; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=clmwyZ7wYeo8+Hy/rz3cRk2lknpg1c/qpZ6rDBSSXO8=;
-        b=ViW3ZQNfnDiy/2hdYF7W/3b/Xu3xVXarRpICG6uIwaLuQtxEsgwOjYcTsmnPJ/cnQ2
-         ixr9cc2o8S1rXYr2tHjJFT8I3AjHJSnDF8gdo+QNJHl5J7JtqmqQfL1v1lbHpIrXlWxO
-         TiM7EsGjzLCS9tkaxCcNN3grxaYHljwYW/i8wXdn+i/34hYOzJdeQIfJINn5n6TKPNzF
-         RshkD9f4W+BEHNHk6gILimi8zUTVry1t9tseQRGmBafFAzy4rjEwbB2uEEyJ3uvXZk/S
-         JtsiQ06PonEMZbmYo60evN5k0uA8HGMA07I1fTccng+Nx8RaL8EraHhTqp0AqbUFs0XB
-         VKMg==
+        bh=9GqQJ17sHZMvr3ddfm630bwBtxEVeyoc40gUZn1uc4I=;
+        b=fJ4H0HeFwJ97G77syk2DFffrLyqt7sXlWo4PqiNgOcrorvzRvaTlXPgP2z8FM6tk15
+         rKRrz30LJdX1TOx93utYOXNJEeHEsvdAbaIlVMCDP1OqwMDYwBm0mClrGJbHbEq9VXH7
+         XC4vFGjj/auVDEodiXDYqjXvp96adLmlFaQKQDueEAOXuGLJnaAR6CTm/FHH1SrcWgpE
+         pKhKOTySIsW1Fk2JrKkJIHqhAuZvb1fSqD0FkLEnAAu3zrmOQ+g5ZuwvXWqptWauYDaO
+         a5UiRodeEAdD6WS0B1CYeCwhC7To0KDDjwZ/Ild3C4VRhS4OrjSVb3but0koBMy6839s
+         xBkQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798306071; x=1798910871;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1798307297; x=1798912097;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=clmwyZ7wYeo8+Hy/rz3cRk2lknpg1c/qpZ6rDBSSXO8=;
-        b=lkI4RRqFmkNYMcRXKnJVgQBeNmw82mpESngJWtjuwbuNmucZ1/so6HRX3gmw5qG8GA
-         BrAjhl8pL2k0zgYRiM8KrJD7vDAc3inW+00g9V7vK1a84k6oTTt4CInwKaP8n/E+Dyzr
-         lkseecbFNhMgNA68Uqi2xiAqmj2QidsQtXe7kb0BS1bvfpvEkjTqYbn8FUQsGxLDk+y6
-         /dltvlcTgQNkwA9m3UGZRDUHV/lnr1VG8fqUSM+G74egxeq+Idoj6a4R75TUyNTNoBtH
-         wFMjR19j+thkDUVt1cyRVM4QFi7Rzf/wVb2bsZ9KL3twnY6EYufvRrCiK6JIkwYd3yNO
-         ASWQ==
-X-Forwarded-Encrypted: i=1; AL+hErEFjOd8w9lKnqMXnxNHDtqmuq26PWWM+Dsxz0L5DEBSPofiQiSofCs/GkpI44eoXwnzrQh5yf3KvXhntyE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGn9wGqj6ThWg1uk2wW7D3BxBxqTgCtpIC7RUsM18wYxyati07i
-	e7r2f3/Q0gGHRpom+uvMOCmAGHJsJfHT1G4ugIPjpXYIsHIkMtu5QkiTlX54UeALTmQ=
-X-Gm-Gg: AZFdTZcb8USPkUTopcb67pU3c7bNmCZWsEZeDtX9EqkwROc8XjRJeRgtTuRRgtbpM6X
-	YaZ73Zuw6svs+sdz3Hb2uTAQtvX5b/+3DK41fbVDcAROSw98COvFCBZrij+9VM9V3NBgmnMQIP1
-	pAMu28+fUms25rvalPmPrIQmsvbbUR4lU9hKk9i69OroaYGDdlZtCrCzp0DJ8ea0flSupLV+Ghe
-	c5MgSsRbVl8lkTy+hxy6V7cBsLyT6Alvh1S97G/+zcodx3klR4lsKWWy+FRsFQ08EzuMrDLieFx
-	8z5Er81Z3L5wW5tQT1lO2BSwX2cRiCGIHxwaZXady5KUQczEcxzuTeu3FVeFwYSdow9yZCLJVtU
-	QIRXH1ge5Ez5xK1coCC++ybAWJBJaNwBHEABuzr2Hull1TykZdwB/EwjZJfTZQaVbwRfhARTxwU
-	VkMBcItwVYfaq3M/+gfN1Z5mgzBHed1860sMJ3ksrGtAhqSjEjzFjWu5S1Bm0Q4KkRm7FGYbOGT
-	ICvyFcs4kzhygk6yBAzepqdhHfdD3YgV9HTIyHDsnoKDRRkZ+2ZdtW+N1kle+ItsmxRJJlwJNso
-	RxiWrBRfTdsgJn7QGRUUE0JUvce8P2Namok4Lfk8NKE9lutrY5dyrN+XWd3DDaRuCjg45VBREeE
-	wwGoOObAif1rMpEcaBVew3JNNDfsg6Rhz0FYz5rFZqz0D9HpMCCxSXEpxbh+KlrCfjNGqH7Knz1
-	NmOPhMr7RQdgRRGbQD2PhlpXW6Eukwcyay/So=
-X-Received: by 2002:a5d:6f09:0:b0:4f1:3775:15f5 with SMTP id ffacd0b85a97d-4f137751901mr22828375f8f.47.1798306070942;
-        Sat, 26 Dec 2026 09:27:50 -0800 (PST)
-Received: from aspen.lan (aztw-33-b2-v4wan-169864-cust3247.vm26.cable.virginm.net. [92.239.204.176])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1379f6f89sm26482365f8f.52.2026.12.26.09.27.49
+        bh=9GqQJ17sHZMvr3ddfm630bwBtxEVeyoc40gUZn1uc4I=;
+        b=ECbIL926C8h070MpECh+VOQdyPw5S+uoJTs/RaeyJ1Udldsyc07HmlOl7jtzld51WC
+         TvjcxVGae6FAr13cGHNoLY1ahOOL3/enwV0FSCRS0MvRs39Id2BO1V9TM68bF2LIXs38
+         yUJa23evLamxCQbxK5bhuKD5IuK4P53+QEEO3Edk9o7+gbz64pYcNb2Q+M5gTrJqb0Dt
+         6ad1BB49yYaLLpzbHFKspMqZqNCmns9/LH7EIn/WZQo+J++8IY91ljxhVIpl16KT2E6E
+         ipX3K9YgQM3iu7fytRYArjDgDDXUlFfORJjBf8AvX0YlWQdKm8xPg3Wmn42IIkrPq3Bk
+         qhVQ==
+X-Forwarded-Encrypted: i=1; AL+hErHDdgtkEb36SaGnbd4tW6+VA6FHuHp879qPxE6GadJOclj/Cya3TdGvQ/JysCkEIvROdBx5sXHHut67EBo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFTVhypoe2EOpUQmB2PQjYRQso+OctzJ0cJaIeiIeaMCkkDvPL5
+	G3xBjkZBxrWS6XvLBzI0QLFMzlGUXB8eZX8Sbsmu7F94uAAwmY96CTyQ
+X-Gm-Gg: AZFdTZd9PvsisoHKVzpYVe/yTJlnbW6ydaVF82jk3VY8DcJQtGxKF2pGEsh3PLW1YpO
+	YeAaCYJEHj+ZT8sRxlYssvqZWYmRAuP0uBKVumFva60mLv8w3lNx4h5hMyqvVkbegnJ7oR4Trhq
+	2/hva5UpD5vkNya9a12f3arfokBNeut4EU6LpXb/wTTSCQBl5FVGDag55StdXdPWk27UxsJjzud
+	FlfiKtV+DA/2ZCtEYcRG9FeNdWavcmqGms3Q029SqpK/0FOccB/9wmBr3+ddl4VqezMjrSKEvGH
+	Hrm0AXcTrH5BGcnddHLyHnpamwnPeii6VEGIpTY8OiPyWzERy4AW3niaUbSkmdocUKbldOc/VLk
+	n3bfuE7SVwBHUl4Pyf/jKA/kJ/F7OD7I7GTnEti5pbYqHaQFzSegnzIlYD9uUjlCZtxgpalSjop
+	6521q/nTEIm/TPqrSEEsIYe25shmZSRd7T72FL+usLvTyO/XuESvGtvd9u/mui7nVY3J49xdZaN
+	Ee3A12xyneRutfNu4VTs9dGr9nd4JJUYN/ICEGMHXPGjrL2RCS7LCcnv24shUkRxXcb1QGWXURP
+	DNvNEIpAkkMExwQpwqSLnaztlFMAo60aeEvZsAVFLMhKyhuynfAlIXa9p9Jx9TRFYG9YY04SYIn
+	a3WletklVCFX8qDE=
+X-Received: by 2002:a05:6000:250e:b0:4dd:1803:25e7 with SMTP id ffacd0b85a97d-4f00dbfdb24mr24961516f8f.19.1798307297199;
+        Sat, 26 Dec 2026 09:48:17 -0800 (PST)
+Received: from mbp16.tendawifi.com (cm-93-156-217-70.telecable.es. [93.156.217.70])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efae474099sm43351206f8f.1.2026.12.26.09.48.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 09:27:50 -0800 (PST)
-Date: Sat, 26 Dec 2026 17:27:47 +0000
-From: Daniel Thompson <daniel@riscstar.com>
-To: Li Ruijian <li.richking@gmail.com>
-Cc: Jason Wessel <jason.wessel@windriver.com>,
-	Daniel Thompson <danielt@kernel.org>,
-	Douglas Anderson <dianders@chromium.org>,
-	kgdb-bugreport@lists.sourceforge.net, linux-kernel@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Bradley Morgan <bradley.morgan@linux.dev>,
-	Naveen Kumar Chaudhary <naveen.osdev@gmail.com>,
-	Tim Bird <tim.bird@sony.com>, Jens Axboe <axboe@kernel.dk>,
-	Johannes Thumshirn <johannes.thumshirn@wdc.com>
-Subject: Re: [PATCH v3] kdb: fix NULL dereference in kdb_summary() before
- bdev_cache_init()
-Message-ID: <ay_5E7RFiSxsN6DV@aspen.lan>
-References: <20261226051836.194855-1-li.richking@gmail.com>
+        Sat, 26 Dec 2026 09:48:16 -0800 (PST)
+From: =?UTF-8?q?Ignacio=20Gallegos=20S=C3=A1nchez?= <igallaecus@gmail.com>
+To: srinivas.pandruvada@linux.intel.com
+Cc: jic23@kernel.org,
+	jikos@kernel.org,
+	bentiss@kernel.org,
+	dlechner@baylibre.com,
+	nuno.sa@analog.com,
+	andy@kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/3] iio: hid-sensors: Apply the unit exponent to the report interval
+Date: Sat, 26 Dec 2026 18:47:49 +0100
+Message-ID: <20261226174749.162652-1-igallaecus@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <97995242e82b7b3d2843bd4d8ded19426816b765.camel@linux.intel.com>
+References: <20261222094123.30757-1-igallaecus@gmail.com> <20261222094123.30757-3-igallaecus@gmail.com> <97995242e82b7b3d2843bd4d8ded19426816b765.camel@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,80 +106,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261226051836.194855-1-li.richking@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 26, 2026 at 01:18:36PM +0800, Li Ruijian wrote:
-> Running the kdb "summary" command at an early kgdbwait prompt crashes
-> with a NULL pointer dereference in nr_blockdev_pages(), because
-> kdb_summary() calls si_meminfo() before bdev_cache_init() has allocated
-> blockdev_superblock.
->
-> Calling nr_blockdev_pages() from kdb is also unsafe later on since a
-> stopped CPU may hold blockdev_superblock->s_inode_list_lock. Read
-> totalram_pages() and global_zone_page_state(NR_FREE_PAGES) directly in
-> kdb_sysinfo(), and report "Buffers:" as "unavailable" unconditionally.
->
-> Fixes: 1008fe6dc36d ("block: remove the all_bdevs list")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Li Ruijian <li.richking@gmail.com>
-> ---
-> v3:
-> - Print "Buffers: unavailable" unconditionally and drop <linux/fs.h> and
->   the blockdev_superblock check (Bradley Morgan).
-> - v2: https://lore.kernel.org/r/20261224104633.3159354-1-li.richking@gmail.com
->
-> v2:
-> - Rewrite the commit message concisely (Greg Kroah-Hartman, Bradley Morgan).
-> - v1: https://lore.kernel.org/r/20261223070203.461205-1-li.richking@gmail.com
->
->  kernel/debug/kdb/kdb_main.c | 15 ++++++++++-----
->  1 file changed, 10 insertions(+), 5 deletions(-)
->
-> diff --git a/kernel/debug/kdb/kdb_main.c b/kernel/debug/kdb/kdb_main.c
-> index 40c332d2179d..4ea0e835cc63 100644
-> --- a/kernel/debug/kdb/kdb_main.c
-> +++ b/kernel/debug/kdb/kdb_main.c
-> @@ -24,6 +24,7 @@
->  #include <linux/vmalloc.h>
->  #include <linux/moduleparam.h>
->  #include <linux/mm.h>
-> +#include <linux/vmstat.h>
->  #include <linux/init.h>
->  #include <linux/kallsyms.h>
->  #include <linux/kgdb.h>
-> @@ -2371,9 +2372,13 @@ static void kdb_sysinfo(struct sysinfo *val)
->  	val->loads[1] = avenrun[1];
->  	val->loads[2] = avenrun[2];
->  	val->procs = nr_threads-1;
-> -	si_meminfo(val);
-> -
-> -	return;
-> +	/*
-> +	 * si_meminfo() calls nr_blockdev_pages(), which dereferences
-> +	 * blockdev_superblock before bdev_cache_init() and takes
-> +	 * s_inode_list_lock, which a stopped CPU may already hold.
-> +	 */
-> +	val->totalram = totalram_pages();
-> +	val->freeram = global_zone_page_state(NR_FREE_PAGES);
->  }
->
->  /*
-> @@ -2413,8 +2418,8 @@ static int kdb_summary(int argc, const char **argv)
->  	/* Display in kilobytes */
->  #define K(x) ((x) << (PAGE_SHIFT - 10))
->  	kdb_printf("\nMemTotal:       %8lu kB\nMemFree:        %8lu kB\n"
-> -		   "Buffers:        %8lu kB\n",
-> -		   K(val.totalram), K(val.freeram), K(val.bufferram));
-> +		   "Buffers:        unavailable\n",
+On Fri, 25 Dec 2026 10:16:49 -0800, Srinivas Pandruvada wrote:
+> Suggestion: Use check_mul_overflow() (from <linux/overflow.h>) and
+> return S32_MAX on overflow.
 
-What is the purpose of reporting that Buffers in unavailable?
+Good catch, I'll do that in v2. The wrapped product happens to always be
+above S32_MAX, so the result is still right today, but the code
+shouldn't rely on that.
 
-I don't see how telling the user of the debugger that buffers are
-unavailable will help them. It seems to me more like it will
-make them waste their time trying to figure out what they must
-do to make them available again.
+> Please check this path if there is any side effect.
 
+You're right again. From a quick look, it seems there could be some side
+effects: the limit is saved from a readback, so it could be lost or stale
+on resume, and it's no longer applied for unknown units or exponents
+above 0. In v2 hid_sensor_limit_poll_value() will write and save it
+itself again, as it did before this patch.
 
-Daniel.
+I'll return -EINVAL from the sensor hub in patch 1 too, as you suggested.
+No hurry with the rest, I'll wait for your review before sending v2.
+
+Thanks for the careful review, and happy holidays,
+Ignacio
