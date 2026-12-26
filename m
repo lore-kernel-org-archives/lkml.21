@@ -1,112 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798284306;
-	b=Y/VGDVKJmqtHlT+tLnIHt/6Uu8AxTG96HZtL47ToMAQ2hPAq3Sn46lIoc5qHWL1IxcWJ
-	 7uNRsiNnpj+3YviuqZNv0pcMV3Y3r6rgZNwAkv1WqYGwp5ppFvzIwhwUtc53DK42hk8vX
-	 MpXzoXvoaPn+UdSrHyElZ5vSlBEqCRrH571rBz4acyFBC5ahfoWYIEnAJZTYSTE7qHR6Q
-	 /tFyKQucHw48KItZOBgztswp44xpaOWQiQyL95MGe+hoQlQGCE5vfC4HnnrSOIWNsENPS
-	 xfngY+wykPMsOw+xlrI3ZWbSfSfEiiULrpjR7jR6W2WYU6bQ4qW/QYKY+70Z5cs5+EA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798284306;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=tQ2yE5FvVoACvuTYMZKvOixHtk8lcqKyKX1cOG6rAls=;
-	b=BQQj6+o0u7wGNwOO8lE4FoQWmyByDUFy6+XXERQfwyzJ414LtYsDg0n1Akb2Ghe5rZvO
-	 QFVEL4tmMb+Q+pzSttjiJuVEw3m/zWPnsW6llalZPH/7ttKdOmsmVcMGB0z/23+HF+qje
-	 3fy5JQsO+qtI29VJUXE46FPcACJfaXUN8eMj/mMGjNqUTJDQle6Lcd1Jv6yy2QSagOR+4
-	 MAiAOegzVDeJQ7/Tscs01Zuc12XyFcPLdLKlmR5vzpIeizOOfK5/6JVKwlFACfyonGi0J
-	 dfYdUYPzln8Z7H4ev9Jlnd7Jp0CmRXLhvRhSfRx38N/xB56XLRnQty0jD9VdukidnbA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Yh7WpsI9;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hk74RlbF;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798284470;
+	b=F5zs7cgDL0At4ov10z2D9MBzcKL1gf9d7P2DR8LO+2JJ1bI7t86UAVfLjfyxE/rt5ZAn
+	 3uFpC3NqkXESI0AztuhOMwRB1v5BUyakG+UbSj1Eq1kY4eOGsGDCshq1Izc3FcSChmpqm
+	 kduk4/+fpwc9/AMudpRDFRr+I13ef3mnptMRcJQYrKRTw5wE6VRFtyLRXZ7wJ9ZC1Fzoj
+	 m6o09YiQ+g2cPqYQ7WTSfC4OGWuIsmCN3sAYUOE4Y321XKLrnFvad/lEGM+EQYooIZsVP
+	 0PCVsD++HwJi3BDI6KiaiXVrCVueY/G27eHiBA3WFZ/0iV0/8CkCoXBwNp5G7In7odw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798284470;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:To:Cc:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=szOc2akc5QzmPA2YgxBeISpifTmQ3NLzU65HDMdodCo=;
+	b=zZSpErVP7trgx2XXjQB/S8baG2dZ/vE0fM20+wOk6NH+acKcgD/Dn6crflKo154iIUCu
+	 RWf+NH3bXbemg7pGoQj9z2ilqCZUu+wS5eQO8axS1+LB05TWCgSOzVsH7tR7eDF/VvSu7
+	 vYtBSvG3jnT0Yk2F4FM4ATFuHFXrEcbYoKFYmcEnmj9ABxenVVrNDaHSvrigP80hB7g9Y
+	 6ZgBTEBPxVMJqQQ9VuYfHgvHzD6RLX4gmuqpS5q1R6Q84e+ysIZtvdjOR+vSQs7131w7O
+	 cYi3nkSTHSFeDpKJTMxzAO9MzBIBUxNznuHJOoVWH5AM+PvpVU11WoJkPtq95huZCag==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOcaUEgK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B306606A31A;
+	Sat, 26 Dec 2026 11:27:49 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOcaUEgK
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798284469;
+	b=r5Whb/kZQLNPv5TyZdmjPQhmwgWalPdab21OT5AJ6OVnf5+hDpQ68EwoP5XQkCGi1Fvh
+	 zwGjd1CF/xVHDz4cCiMcUgg87ig5RG8NtwIubXYpeEj58iAlZTwtwylVWDhsz2+6gpU69
+	 UszPHsO096Sgns5BtggycV0kxulDYt1Rl4fiNwv8J+HsHgALok2mCDS5rXvc9A7SQVflo
+	 86JX/eRhAM318naTrRhB9UvOWvmwJcBjsgrEoeVUAENqdJduES07/S69xTUWkVcc6+sJT
+	 SctKsFjqvTQRUG01KT6iuocwzznJ8WjYmRWf13ZokBPs8EJ0sHvSN0uVrAyJgvgeeuQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798284469;
+	h=DKIM-Signature:Received:From:Date:Subject:To:Cc:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=szOc2akc5QzmPA2YgxBeISpifTmQ3NLzU65HDMdodCo=;
+	b=Fp0DAOYHPd05rzxWe/ArLycFpo6TlvVFffoa/LJTpn/vaMDsOk2usvL911x4jsGtEFAz
+	 XhrScN+tN/mToC0KAZEf/THPE1pKfGVD2QbNM/6Vv4oixTvi/2gm03T1pUULye/CGeA2w
+	 D9FpRtV/bppQHb4hV6He9H0JqL0WT9iLFZyjgW1P/C+y+zFYeaP4S/0cQFgd8JSJFk6d0
+	 Top2R9ZM05WTVXsINJ/z76WnfiQ00ygognwtpqYxLbDn0wQrgJD4meXd5ZQkVciwRAXqm
+	 IzJM4nzqwLTiBb3ZgqhJ+S8WhQjYmOGJyZ5BUMoFuJGzJDGlvWgd8FhTzQCAlD5BuPA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ABF0606A31F
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 11:25:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9ABF0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Yh7WpsI9;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hk74RlbF
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BQ7anxB2476186
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 11:25:04 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	tQ2yE5FvVoACvuTYMZKvOixHtk8lcqKyKX1cOG6rAls=; b=Yh7WpsI98cLSL8v4
-	bk5Gofv7jFpuTCZx/4PNEzzIXNHLn5SQlI3Mfje4BCyRKrqYKDPqswSttk4fzXA4
-	CX1NtNQ0me1B8CU+XYqJIyuW0wDl11/K4aVDORJajuUwIYLw2ALMC4r3BXrg0NCF
-	px6YMjamxcaBDf1TWwbJHAFAxO/HRk6RLFZGmhvv1KJ4EwBvJImVU0fHo1IaEYPp
-	aW8Epz2EFiXJpE2HL4RB1ebV+TDLIWtvENzvLhUR+QJsbRaKJuroecL6P3jb8jjY
-	Knxg5bNytM+1jxHhapuxw0XUECXDXHrSOFzwzo4fdfgOAXfgpUJkt7oBtThsLkES
-	Ngb60w==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt55ygmm6-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 11:25:04 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-9308eafb465so643889685a.2
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 03:25:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798284304; x=1798889104; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tQ2yE5FvVoACvuTYMZKvOixHtk8lcqKyKX1cOG6rAls=;
-        b=hk74RlbFmkyxVMawMQpPU4xHi55ejcZvMFeiadevBzeR4a38FY91HbZCnNUrc9XaLG
-         WiZRxazxpIUkjmQbYfU70MAOuMLA0k+dW4KbkzFjbPGvEw9m57NJ1BUW1WH6uvfUc9xe
-         vljndVjWsq8P+PBLuo1GemkvxdCBOZGzI+PKAD5+DnL4xcjfJrza+85rsv3uHDzk700R
-         9nA0x+of/Vjb/EvlXWApdujKe1IUZ6cNAzbO2jFuKiGggYS8W8jV91gO8yRS+t+eyQE1
-         R0/Tc98RqPnihwP6KaY6wJGhZ1CKVXh8ddMAe241j85Iq9ixWm/LjDxyOujzc6rrMJwM
-         AWrw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798284304; x=1798889104;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tQ2yE5FvVoACvuTYMZKvOixHtk8lcqKyKX1cOG6rAls=;
-        b=wbkU/w/ot7hawi+A8q3gQDCW+gsD+wE7cxLiujvYfJgCsWL8sNc0LOo2640cZAfSbS
-         /jlJyJtS12YSV3HihojYmSExRnTarN9Iz9sacueGTqHiR+Qly8uYeU5YBG3rmOdNI8Jj
-         QXAeVgasVIQgIpiV/VQJaHE1uR5evHpnU8oKTTofoq6MHay0rIrsKv1MWMrzstcw8vMW
-         Ej4Gu2gdG+GEDcSmzBj2y8LCHcy84n4rlFQBhzKASKtV7G9pu2hrOInq/FI7Hfkg0YlQ
-         9JKWghWQLZ6hZ1FFTR/HvKNHe8KFkR7G0qgTK3Vi5mc957gcLdXPbBQdNHsbaMsv4Vhx
-         vn0w==
-X-Forwarded-Encrypted: i=1; AL+hErF7GReKvW+7vctmoAnsv3dBW4EykbwhODE9+otZqrxPVU4PM55BrIT9lNSrBQUCF0gF8k8MQ/AeB3Syp3A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFlnZ5Kj14aiHpdDAeshsZ3OwWxhqdSFb3NGj/8i0kUkApyKhte
-	cEv55NULUA54HB46ixifssA7kII/XY7fNkdfTT+d2kXiFyIN8SULQmnYp7uEV+YoObLtnj66Qg/
-	SoH0JkDlW8N6t7pFGEzC8Rh7lg/WL8DNzL/KHILA5oi66VHh7/iiBwroqzvZm+KKZJZ8=
-X-Gm-Gg: AZFdTZf0OQiv9tx0YpqEd92gKHKm4bKP/X7ciBBkUlpGybHbWwhceeNDD12K6qjE35y
-	Km+ube+obEOtm39haoNVns+LGrcVpiLzqyF+oiogY4QrIdwXSWhcaZs+aekB0eS9lhRkghR8sib
-	z74lJQmnDpD2Lvb7fR2g4WGVzSz3YN0J2zJ77h9onjaTJs2IV5ZwLPbCJkLD0STp1JM87T3CVod
-	xkrnkx6pAHzXKbyoLOgsnECFRjMlPjnxTS+0MRoQTnhcfyRx7ydtgw/Q8YvVSat0pGDLBvhNFQt
-	oJ65b/gZ3xvE0D0NQRgBA32+I0+N3baykxDflXVYTDvuxwnkX4rLpvgwcFmEozTd1ZvbVycGdWn
-	OKmjZ9xXLC7rr1jgvNcZaJpW1zo5KXvvm8zHCA/lEJL+qJNUxUv/kJ87QzRYhaVzFo7r3JSGclU
-	PHEV5R3Ldf7Sd0kv1Gll/KmlATw6DhzCxC05Q4ZRurJO5iYw==
-X-Received: by 2002:a05:620a:408f:b0:957:74ac:16f4 with SMTP id af79cd13be357-95774ac26d9mr1982948685a.78.1798284303594;
-        Sat, 26 Dec 2026 03:25:03 -0800 (PST)
-X-Received: by 2002:a05:620a:408f:b0:957:74ac:16f4 with SMTP id af79cd13be357-95774ac26d9mr1982944685a.78.1798284303114;
-        Sat, 26 Dec 2026 03:25:03 -0800 (PST)
-Received: from ?IPV6:2a05:6e02:1041:c10:f8bd:c006:5314:1901? ([2a05:6e02:1041:c10:f8bd:c006:5314:1901])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4fe89esm514432575e9.15.2026.12.26.03.25.01
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 26 Dec 2026 03:25:02 -0800 (PST)
-Message-ID: <5864ed50-5359-4e02-bdf1-a158305da7a6@oss.qualcomm.com>
-Date: Sat, 26 Dec 2026 12:25:01 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id 052DE1F000DB;
+	Sat, 26 Dec 2026 11:27:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798284469;
+	bh=szOc2akc5QzmPA2YgxBeISpifTmQ3NLzU65HDMdodCo=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=BOcaUEgK46K/rbkbHFqWvQuSpb0r0a/X2FMB48izU+lJOpyYc9UHli7ZqCQz2Nppj
+	 XQB5qT2S9r7sZuA7Git7oDXw9YyEkr3rRVKsIaXXDq/uoGAkEKaYEhkToVomoOdeaf
+	 wEGcW1WWhmRFdqi78xPWLcQnBvhn9AVOMI6gqr0WprSmSX4LhTkN8rh7GgMBnFeFDQ
+	 AzjZLiBBuoHaiv63TKOvIqpm/9rGIYTVQFelMDdMQ5WhNXgnfdp6p1CwVwxrRa0NOG
+	 vyJvajoeq+DRPuLsA2HSW7gOvOjGZJXfDBPAHiojVfeBKtwxF9wkbTsKSEa0XbpXXB
+	 dVNJjYpt4b1Ig==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 578B757BEC;
+	Sat, 26 Dec 2026 11:27:48 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+Date: Sat, 26 Dec 2026 19:26:48 +0800
+Subject: [PATCH net] ovpn: disallow TCP ULP stacking on ovpn sockets
+To: Antonio Quartulli <antonio@openvpn.net>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Neal Cardwell <ncardwell@google.com>
+Cc: Ralf Lici <ralf@mandelbit.com>, Sabrina Dubroca <sd@queasysnail.net>, 
+ Kuniyuki Iwashima <kuniyu@google.com>, Simon Horman <horms@kernel.org>, 
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+Message-ID: <179828446712.377.14245712116673847307.ovpn-tcp-ulp-v1@b4>
+X-Mailer: b4 0.16.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,101 +93,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] thermal/drivers/tegra-bpmp: cancel update work on remove
-To: Alexander Gerasiov <gerasiov@avride.ai>, congnt264@gmail.com
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
-        Daniel Lezcano <daniel.lezcano@kernel.org>,
-        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-        Thierry Reding
- <thierry.reding@kernel.org>,
-        Jonathan Hunter <jonathanh@nvidia.com>,
-        Mikko Perttunen <mperttunen@nvidia.com>, Fan Wu <fanwu01@zju.edu.cn>,
-        Song Li <songl@zju.edu.cn>, linux-pm@vger.kernel.org,
-        linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261225123558.944660-1-congnt264@gmail.com>
- <20261225163434.1344057-1-gerasiov@avride.ai>
-Content-Language: en-US
-From: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
-In-Reply-To: <20261225163434.1344057-1-gerasiov@avride.ai>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798284467; l=4161;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=7WjFyJzG9nqgnPbfKXHV+gtgrNnn+LlrBVfLPo7NQXA=;
+ b=p3/EXrlM24PGuLi2L8bqlgRtgpH0x+AOoJ85Bf2/VcL5T6qZCCKBbuRy17bIhcZvZbRAiXjMz
+ jKOwL8tqcNlCvvCaEpaQIJybCB5uo4FJ+4B3GVFDyAddQrjShi8wAaC
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDA0NSBTYWx0ZWRfXzZQOS7hjuRUZ
- uBSbxeLoPG5N8dDsnXOLP4GQ8UcMrgPpwnYI26YbANk8BuRzOwvfgAIseOuXEWelPeFcL7LJjK3
- 1daxMRiQZA4/5wbMY64/cB9Ra/LWE0s=
-X-Proofpoint-ORIG-GUID: 5_EVAXw_eluKgY5pxE7grWYCK1uSVCWq
-X-Proofpoint-GUID: 5_EVAXw_eluKgY5pxE7grWYCK1uSVCWq
-X-Authority-Analysis: v=2.4 cv=c/Q+0h9l c=1 sm=1 tr=0 ts=6b2fa410 cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=VwQbUJbxAAAA:8
- a=2xWBe_leTdJ0asSSGF4A:9 a=QEXdDO2ut3YA:10 a=NFOGd7dJGGMPyQGDc5-O:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDA0NSBTYWx0ZWRfXy/6CgXa6FfHU
- +buiMFJ/w9Mm1oA6qFmT7olNbz+TnHEpS6TU7BL87+uomT1s1iV8qX8BZ+tey1UlbL28BB6jQ1x
- 4PrN/QpN2hdnWWQAS9FkZwRc8RjaGAtk/5g8AFmzXe+lXRhv8ZbNx4pO/TiDJkpzL4e9R/K2who
- bUH3aJCDEVnys4q7ANhUapaVmjTlUJpzEy10WxjyYLw5bhQc+gw6VwjuiKtRRSmAjjcQCVdBnbJ
- ed0zFINs1fBFhxq8QPEPciNf+dVw8502o0S9hwbTMi4nSkgM4ojcaEHkrfA8VHGXA/efKCrKBDf
- 7U+Ovpxo54wzDpAzqWJObHWjkH5c9Hatin9si8SA6GT2QBVH/Asr23jU5rYBCAsi8IzftZbF6Ds
- ENX/k8/Zy+0dbWlFFVMYhxztWSCYZ+Z8c818NuSq07ML73Fam6YvoplX5KM82OwXRRvGMzSTIKh
- A+EvMrKgLOCALTuNDsw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-26_02,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 bulkscore=0 adultscore=0 clxscore=1015 impostorscore=0
- spamscore=0 phishscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612260045
 
+From: Bin Luo <luob87709@gmail.com>
 
-Hi Alexander,
+ovpn replaces sk->sk_prot on attached TCP sockets and unconditionally
+restores the saved sk_prot on detach, which is incompatible with TCP
+ULPs such as kTLS or espintcp that also install their own sk_prot and
+cleanup callbacks.
 
-thanks for the heads up
+Currently ovpn_tcp_socket_attach() only checks sk->sk_user_data, which
+ULPs leave NULL, and ovpn_tcp_build_protos() inherits tcp_setsockopt(),
+allowing a ULP to be stacked onto an ovpn TCP socket in either order.
+Attaching kTLS after ovpn and then deleting the peer clobbers
+sk->sk_prot back to tcp_prot, bypassing tls_sk_proto_close() on close,
+leaking the TLS context, and triggering WARN_ON_ONCE(sk->sk_forward_alloc)
+in inet_sock_destruct() when an open TX record is present.
 
-On 12/25/26 17:34, Alexander Gerasiov wrote:
-> On Fri, 25 Dec 2026 19:35:58 +0700, Cong Nguyen wrote:
->> Cancel each zone's tz_device_update_work after tegra_bpmp_free_mrq().
-> 
-> Fan Wu sent a functionally identical fix in September. I found no
-> replies to it in Patchwork, and it is not in mainline or linux-next:
-> 
-> https://lore.kernel.org/all/20260909152505.712508-1-fanwu01@zju.edu.cn/
-> 
-> That version also has "Cc: stable@vger.kernel.org". Rafael, Daniel,
-> could you please pick up one of the two?
+Reject sockets that already have a ULP in ovpn_tcp_socket_attach(),
+reject TCP_ULP in a dedicated ovpn_tcp_setsockopt() wrapper, and use
+WRITE_ONCE() when swapping sk->sk_prot.  Also check
+sk->sk_prot->setsockopt under lock_sock() in __tcp_set_ulp() so a
+concurrent setsockopt(TCP_ULP) cannot race with
+ovpn_tcp_socket_attach() after loading tcp_prot.
 
-If the patch was ignored it is because it did not get the maintainers 
-review. We can take the decision to pick a fix without maintainer 
-blessing if it is trivial.
+Fixes: 11851cbd60ea ("ovpn: implement TCP transport")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Luo <luob87709@gmail.com>
+---
+ drivers/net/ovpn/tcp.c | 20 +++++++++++++++-----
+ net/ipv4/tcp_ulp.c     |  4 ++++
+ 2 files changed, 19 insertions(+), 5 deletions(-)
 
-As the driver is explicitly mentioned in the MAINTAINER file, it is 
-better if Thierry or Johnathan can give their a-b | r-b
+diff --git a/drivers/net/ovpn/tcp.c b/drivers/net/ovpn/tcp.c
+index f6a64e0..8aac85a 100644
+--- a/drivers/net/ovpn/tcp.c
++++ b/drivers/net/ovpn/tcp.c
+@@ -209,7 +209,7 @@ void ovpn_tcp_socket_detach(struct ovpn_socket *ovpn_sock)
+ 	/* restore CBs that were saved in ovpn_sock_set_tcp_cb() */
+ 	sk->sk_data_ready = peer->tcp.sk_cb.sk_data_ready;
+ 	sk->sk_write_space = peer->tcp.sk_cb.sk_write_space;
+-	sk->sk_prot = peer->tcp.sk_cb.prot;
++	WRITE_ONCE(sk->sk_prot, peer->tcp.sk_cb.prot);
+ 
+ 	/* tcp_close() may race this function and could set
+ 	 * sk->sk_socket to NULL. It does so by invoking
+@@ -554,8 +554,8 @@ int ovpn_tcp_socket_attach(struct ovpn_socket *ovpn_sock,
+ 	};
+ 	int ret;
+ 
+-	/* make sure no pre-existing encapsulation handler exists */
+-	if (ovpn_sock->sk->sk_user_data)
++	/* make sure no pre-existing encapsulation handler or ULP exists */
++	if (ovpn_sock->sk->sk_user_data || inet_csk_has_ulp(ovpn_sock->sk))
+ 		return -EBUSY;
+ 	rcu_assign_sk_user_data(ovpn_sock->sk, ovpn_sock);
+ 
+@@ -591,10 +591,10 @@ int ovpn_tcp_socket_attach(struct ovpn_socket *ovpn_sock,
+ 	ovpn_sock->sk->sk_write_space = ovpn_tcp_write_space;
+ 
+ 	if (ovpn_sock->sk->sk_family == AF_INET) {
+-		ovpn_sock->sk->sk_prot = &ovpn_tcp_prot;
++		WRITE_ONCE(ovpn_sock->sk->sk_prot, &ovpn_tcp_prot);
+ 		ovpn_sock->sk->sk_socket->ops = &ovpn_tcp_ops;
+ 	} else {
+-		ovpn_sock->sk->sk_prot = &ovpn_tcp6_prot;
++		WRITE_ONCE(ovpn_sock->sk->sk_prot, &ovpn_tcp6_prot);
+ 		ovpn_sock->sk->sk_socket->ops = &ovpn_tcp6_ops;
+ 	}
+ 
+@@ -669,6 +669,15 @@ static __poll_t ovpn_tcp_poll(struct file *file, struct socket *sock,
+ 	return mask;
+ }
+ 
++static int ovpn_tcp_setsockopt(struct sock *sk, int level, int optname,
++			       sockptr_t optval, unsigned int optlen)
++{
++	if (level == SOL_TCP && optname == TCP_ULP)
++		return -EBUSY;
++
++	return tcp_prot.setsockopt(sk, level, optname, optval, optlen);
++}
++
+ static void ovpn_tcp_build_protos(struct proto *new_prot,
+ 				  struct proto_ops *new_ops,
+ 				  const struct proto *orig_prot,
+@@ -681,6 +690,7 @@ static void ovpn_tcp_build_protos(struct proto *new_prot,
+ 	new_prot->disconnect = ovpn_tcp_disconnect;
+ 	new_prot->close = ovpn_tcp_close;
+ 	new_prot->release_cb = ovpn_tcp_release;
++	new_prot->setsockopt = ovpn_tcp_setsockopt;
+ 	new_ops->poll = ovpn_tcp_poll;
+ }
+ 
+diff --git a/net/ipv4/tcp_ulp.c b/net/ipv4/tcp_ulp.c
+index b58045d..dc9d10d 100644
+--- a/net/ipv4/tcp_ulp.c
++++ b/net/ipv4/tcp_ulp.c
+@@ -136,6 +136,10 @@ static int __tcp_set_ulp(struct sock *sk, const struct tcp_ulp_ops *ulp_ops)
+ 	if (icsk->icsk_ulp_ops)
+ 		goto out_err;
+ 
++	err = -EBUSY;
++	if (READ_ONCE(sk->sk_prot)->setsockopt != tcp_setsockopt)
++		goto out_err;
++
+ 	err = -EINVAL;
+ 	if (sk_has_decrypt_user(sk))
+ 		goto out_err;
 
-But I'll consider to pick the fix when 7.5-rc1 is out with or without 
-maintainers' tag
-
-> I can reproduce the bug with a KUnit test on UML with KASAN, on 7.3.10.
-> The test runs the real driver and thermal core against a fake BPMP. It
-> keeps the trip work pending on a blocked workqueue, removes the device
-> and then unblocks the queue. Without the fix, the workqueue code and
-> then the driver access the freed zone. The report from the driver
-> (shortened):
-> 
->    BUG: KASAN: slab-use-after-free in tz_device_update_work_fn+0x8b/0x90
->    Read of size 8 at addr 0000000061e63440 by task kworker/u4:0/7
->    Workqueue: tegra-bpmp-thermal-test tz_device_update_work_fn
->    Call Trace:
->     tz_device_update_work_fn+0x8b/0x90
->     process_one_work+0x6c4/0xf50
->     worker_thread+0x51d/0x10c0
->     kthread+0x36e/0x560
->     new_thread_handler+0xce/0x130
-> 
-> With either patch applied the work does not run after remove, and there
-> are no KASAN reports. I have not tested this on Tegra hardware.
-> 
-> Tested-by: Alexander Gerasiov <gerasiov@avride.ai> # KUnit on UML
-> 
-> Regards,
-> Alexander
 
