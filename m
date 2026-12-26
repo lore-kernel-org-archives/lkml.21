@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798308217;
-	b=ZgnZ6ahfOEF8Xl3ulq1B71VuWFIoHfSKJWgfA6F8GqeutikkPh0n/FLIGLzpLhD9wA4O
-	 zoiTnzOneykLFJxMEb9SwJCowwrs+w4VmAqJ2MXE7qI2O28KkM5fUzQZGDH7ibtf/qgGr
-	 gJhcRV6KFr7X6vJdIfKXE1pDSfCI1gFLwXpYisCaNbYOZj5Ee3qGpXgEyt/sO4y7lzp/D
-	 HEf45QaEeosGhGgb3EKhLq2LL5DZzgnCeVF+raXxuFZxjBSE0TY1ujhPuu8UN0eZSIWwx
-	 3TlyxE3Qs92bPHy0FOHTNm8GE50QQDIKE3YXA5HBylp4NtpZbqlvuv14zQxcwTUOWkw==
+	t=1798308277;
+	b=bF8feopi4fXFu7AsVjg3bBLCq5lJB7Rbwma0u3x1sWy0NSerO23v7AZ6Dkh7OPIwrN89
+	 ZIPrMjFXsS0/LwsO5PVK8CujieCWeTUOEA+AVeHs6SbGDJpPhZm6VxBqV0hDjNEQ6Uf88
+	 4p0uLAAck/MKX7wyAdPXO31Ll5QBfbjd0LQpWCXqVUqBUST5Kh6I13hyINZ+pfvV4Cjh2
+	 TxNySUcAozbTOylSsLC52tcZGx3e6jF+YUUuTn1c/WojHHfq6sQWptQl7764rEI9ojFnr
+	 7zefRYHsHGprsWUiErBD/NEWR+xX1H8DieomG9gRGIGlYl9gxkZRuvf7JTWwb59P6mQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798308217;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798308277;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KkREIRPfgSn+RQdRlxdFowu97y/FonEJRwI1tHcz2Jk=;
-	b=vjH3qY1JqNmrK/9KgbyzEkJxFbM4f+QgDxQcrf0gjldLi8VFWjCHHBwUt8QE74PEi9Kr
-	 FU98jur/DhkpNZ5RiuHrkZ+tFomXnn1qnMX7HaI6SNRer4los9dvqhAbi63GdDi+jKnxb
-	 1dEVNiUuJi2RDzHxaqGTuNv2OruCNJHBQpy4wimc2DdDzYfwlsMxdPq0wJ30aF51wVa72
-	 M3Dm8H4ou/y5yCAbWb9xUWQJno4VcFzfgUn2UdL+MmfFvgYSJoLXMrt48RcbhEPMmFO+Z
-	 MLnv428e2CjBB5DpSB0m5QY6V1tb6+iGt9VNWyZTVv2Rjuf4r+pzczK5sgmOfn2hlbA==
+	bh=u3GpWzy8ve2H/FqocbAIsMXZxuHNaRguG1nwblt8wH4=;
+	b=qmgNZl2hISFH4yejrQTAHvEvNthOLyF4iaaHMooC/QwaDZktLQ4pF+UmepSuxWvkr9c6
+	 8SQClGIfEc4VGVChU7c4Z/dZlKYqHfLGcE0XhIbdKK9oi6y9hfAJSfooe499KlPYKSkCP
+	 mILqbwpnDOcUrMNQ8ZpM6Q8/TF+YYa9cuwxQcAPWJuPURuwMmRTqU1g4fGsYB707BfruD
+	 xNCdjwG3K0sgca1NbYse4iBGJO22wZtsZ2TPVc92m1082hgTSJu3afzr5OHLT+NWd5Mqw
+	 kNb1K8CcdggqMfEwyQ5lI57s+tHtZrxUDJ1wRTalU17fk+vfiovneX4y816wUf0qhwQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyXSYQrN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aC6psQ6q;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9162F606A32A;
-	Sat, 26 Dec 2026 18:03:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0BF4606A31A;
+	Sat, 26 Dec 2026 18:04:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyXSYQrN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aC6psQ6q
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798308217;
-	b=THHc2dyh2SFlPomTinFl4TIPGqsj5Qz9QzHuXc00TE9Rpgk2j4SDL1MnPdIop2vfDxeC
-	 JeTuHb1+Rresyv9ouHr160MoKOxULGe/OoRn8ow+0dEZGXnoq3xSRXfQA9BLOqO0dhMY+
-	 yo8nb9nFo3ZRdjEq2eH0fDlIndwu3I4guTDi1KvRSwzDANuK0eIqOrxCdD7cYn9KBUw7w
-	 CKfANfJYqebucAOqaVj+HoyoegadMpol8DGJG8ts6r7biiYM/SUUHYcq8SQl8LuSYma/y
-	 YfZv7znQ/GtFr8csoAH6XcDb5lbWekgtqDqrJ9C5D0Due5cAT3dLnryZEzTEwcCLFfw==
+	t=1798308277;
+	b=BoX5FPvyhAqr/FjvSn3nk5myzeuZfGGlZlYnfLMfpLWlViWSKBB8OjrgmgW2kI+YzIBK
+	 B1E6IUveNmB8ZBxrZ08REf+eOkplDUgUyXG4T1gTVcIYKJTM189Fhc1DsWVBA/yYQcCJ/
+	 RJMzygJ/8busLpLrlsOodBXDWIDL46B9vHst5H6pukCZNti8m4Ko396TmSFEkrRZP7q9T
+	 4RBeLlPeY4voG5CZiZE/u80ZGGnpSZsv3R8RcD+d5N9iJNeYIIFgv7FalBTq+Adjh8rVL
+	 FBNRT2YOaEF/EWrDCYlcVixZ5o8s/UsN2memoWy/ZyX6rVir8E0n8IsgAI6MexhA9Eg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798308217;
+	c=relaxed/relaxed; t=1798308277;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KkREIRPfgSn+RQdRlxdFowu97y/FonEJRwI1tHcz2Jk=;
-	b=AFPMiJ50tlQBSTKcEeq3eeZhNOj+dHj//8iHkOvAZjw4C0QN73i/bZb6h3wXc/d5S4pv
-	 VCNBb1Z+CSP3FqTpxAWGzZQrPMw5l93ptmC7a+m5c04rAzTaopD+5h6f5qcjEKbaNzr/V
-	 5Zy6QYAbLDTmS+2DOZdUQx4kVBvYQcsHe36svXPrIYGVFhb3yAgq0ZXyZg5Fbw+9+Zs8/
-	 NFwGe0moPK5jZBG3CrXerPVg7YpPH5npiBkpn4ETY9L+5M5gt7pQx6r+IRoT3rLZu9LtR
-	 HMOb7ihlLYXJpK09SkxyzGNpmjp9XFezMI6UMMWgRdgiNYYgtM8dAvi6enWrXxNJGtg==
+	bh=u3GpWzy8ve2H/FqocbAIsMXZxuHNaRguG1nwblt8wH4=;
+	b=mzk+cj4RP7zZGWRHEiEfqb2eFfE07fExMKGt1xmtsIhjv5l5eJoGDWXTJ/60ZnzyqS5w
+	 o/O9hfhsF/gD4AqUZWfDgc2wM+BgUxE9mvz8W84mDaDDUJ7ECVwVhBkVT04nT+ZGrmQRY
+	 UrOoqgPFA66PXIelFWFs2HxPydzoEv4tnjq3WbU7pL2irj+f/Ca75nZxi6DkjDvQmZ5Eq
+	 cS17DxO0o2ZvAUk0t+qjnmdG5oPyGohSSnlrwQuRFSBJkX6mopm+jF1mLMInoDYJDoN/y
+	 OecTZLzNTRYjbJvJv9UQIN/HK5a/jXrvnC/1cmiwfW6hEJjM8mGjrGHOonirron+dQg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EACFA1F000DE;
-	Sat, 26 Dec 2026 18:03:36 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D2FED1F000D9;
+	Sat, 26 Dec 2026 18:04:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798308217;
-	bh=KkREIRPfgSn+RQdRlxdFowu97y/FonEJRwI1tHcz2Jk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fyXSYQrNAA6evs+F64V/npGz5kYeh3xorteDg8yhu/QerEt8TReJC/oH0c7xKRvVb
-	 hovJdrRdaxRbmg8zchGz5dLlbh8cCCxEjWC+iapqGth4OpbT8Hbbd1MGqbPqYx1Bgc
-	 4IWDnJjn2+HIsp+TuG0fYeR0nR6AlJuoWwCpE95x7lI1VtWxIj1HJgIDUisnEgyy1E
-	 icZdfvn6Jv1E589YpWGG5NL35HAp1kL/b5Z7RQRPqZnEU8wWQwv1FiwnkUirCuAxQx
-	 J/UEtT4uE7dWCdZFh6A57FmaXu94eIT2OwAWDFo7t74hA309xjxD+oRDjtwMlizwwr
-	 4RPyc0ZJzJ23g==
+	s=k20260515; t=1798308277;
+	bh=u3GpWzy8ve2H/FqocbAIsMXZxuHNaRguG1nwblt8wH4=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=aC6psQ6qbYPbwp/x6rjMeaCHHadYtblUtErirRi2Hm9r0CJHALhk4pSgGK6tNKMls
+	 72OuHMb0QWcTLWmJkX53xYkxcqvtBxjQwxl27yMGjK+GW+HAKFGC2gLiCvBAm0uOEs
+	 5yA+urM3MysSSjr5A7UDystlcEV43ZP4l194qhLaSsInRbz3drnLuOoQgyXIb2i3jm
+	 88FEh47HNFTUnXBezhQH76fMU96cEJ0r5XGwVFqd4gks7DVp7PFaNMfuAxZhvFpXim
+	 6w81bYP5Tda+uBzNSMRQ0iYbdkblNQjaUaNYc6RkyBA8xBhu0CEEkFL2p5vOgX5fsA
+	 JQ/AMe/Uh6HRQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7750357DB9;
-	Sat, 26 Dec 2026 18:03:36 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 63B2F57DAB;
+	Sat, 26 Dec 2026 18:04:36 +0000 (UTC)
 From: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 02:03:35 +0800
-Subject: [PATCH 2/2] clk: qcom: clk-rcg: Round up divider in clk_rcg_esc
- ops
+Date: Sun, 27 Dec 2026 02:04:34 +0800
+Subject: [PATCH] iio: adc: qcom-pm8xxx-xoadc: Assign amux_ip_rsv for parsed
+ channels
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,21 +84,23 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-lumia-03-clk-rcg-dsi-v1-2-92ddf380ee8b@gmail.com>
-References: <20261227-lumia-03-clk-rcg-dsi-v1-0-92ddf380ee8b@gmail.com>
-In-Reply-To: <20261227-lumia-03-clk-rcg-dsi-v1-0-92ddf380ee8b@gmail.com>
-To: Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Bjorn Andersson <andersson@kernel.org>, Stephen Boyd <sboyd@kernel.org>
-Cc: linux-kernel@vger.kernel.org, Abel Vesa <abelvesa@kernel.org>, 
- linux-clk@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- stable@vger.kernel.org, Bin Kong <0x200kb@gmail.com>
+Message-Id: <20261227-lumia-02-xoadc-rsv-v1-1-0950a874fdd0@gmail.com>
+X-B4-Tracking: v=1; b=H4sIALEBMGsC/yXMQQqDQAxA0atI1gbGMGjxKqWLOJPWFKsyqSKId
+ +9Yl2/x/w4mScWgLXZIsqrpNGZUZQGh5/ElqDEbyFFdkWtwWD7K6Ai3iWPAZCuyrz0R30L0HeR
+ wTvLU7T+9Py7b0r0lfM8THMcPCHzejHYAAAA=
+X-Change-ID: 20261207-lumia-02-xoadc-rsv-a46422a8cd4b
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ linux-kernel@vger.kernel.org, David Lechner <dlechner@baylibre.com>, 
+ linux-arm-msm@vger.kernel.org, Andy Shevchenko <andy@kernel.org>, 
+ linux-iio@vger.kernel.org, stable@vger.kernel.org, 
+ Bin Kong <0x200kb@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798308215; l=1494;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798308275; l=2262;
  i=0x200kb@gmail.com; s=lumia-b4; h=from:subject:message-id;
- bh=ksIyWC/nSZXITe69k45Wfk3iXxm6TbGM3L03PYR/vDU=;
- b=FA49STEQkvhHr+kivi28PlsLvflPDzgAfOPJ+T0ZL5vJyl02tSQ1VDNV/eVBxHfaqeVKv7Kkx
- 0OziXMqAGF+DLJTw9Lo3by8QI2Oysp3zWu5M2E7+gZnCAm4nWcUPhLy
+ bh=+aWNADxt/9kmOs8SQbBCt/XylkrHCApyzjZ9DWWajMw=;
+ b=MMIzvPNBExpuUkG6cy81LAERofIjN8AlifpPAAEG8vS9C3wUHzoQ8YK0BSQ5OvwkVrooKOUjE
+ p1L22TMCr4hAu4qVLLkWdzdeAVCcy6RlvSGOLJmeQIcuiwOYFJ5tJMi
 X-Developer-Key: i=0x200kb@gmail.com; a=ed25519;
  pk=JxrXstI7t0Ch0PtgQy9T7B6frkqCxfLPD8H4RK9kxxU=
 X-Endpoint-Received: by B4 Relay for 0x200kb@gmail.com/lumia-b4 with
@@ -109,48 +111,61 @@ Content-Transfer-Encoding: 7bit
 
 From: Bin Kong <0x200kb@gmail.com>
 
-clk_rcg_esc_determine_rate() and clk_rcg_esc_set_rate() compute the
-pre-divider using truncating division (src_rate / rate). When the parent
-rate is not an integer multiple of the requested escape rate, the
-resulting divider is too small and produces an escape clock above the
-requested rate, violating the 20 MHz MIPI DSI LP escape clock limit.
+pm8xxx_read_channel_rsv() uses ch->amux_ip_rsv to program the
+ADC_ARB_USRP_RSV reference selection bits on variants without
+broken_ratiometric (PM8018, PM8038, and PM8921), and
+pm8xxx_xoadc_parse_channel() validates the optional "qcom,ratiometric"
+property into local variable rsv. However, ch->amux_ip_rsv is never
+assigned anywhere in pm8xxx_xoadc_parse_channel(), leaving it stuck at
+0 (AMUX_RSV0) for every channel instead of the channel table default or
+the device-tree override.
 
-Use DIV_ROUND_UP() in both functions so the resulting clock stays at or
-below the requested rate.
+Initialize ch->amux_ip_rsv from hwchan->amux_ip_rsv and update it with
+rsv when "qcom,ratiometric" is present.
 
-Tested on Nokia Lumia 1020 (MSM8960 DSI0 command-mode display).
+Tested on Nokia Lumia 1020 (MSM8960 + PM8921).
 
-Fixes: d8aa2beed870 ("clk: qcom: clk-rcg: Add customized clk_ops for DSI RCGs")
+Fixes: 63c3ecd946d4 ("iio: adc: add a driver for Qualcomm PM8xxx HK/XOADC")
 Cc: stable@vger.kernel.org
 Signed-off-by: Bin Kong <0x200kb@gmail.com>
 ---
- drivers/clk/qcom/clk-rcg.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Base: linux-next (next-20261221)
 
-diff --git a/drivers/clk/qcom/clk-rcg.c b/drivers/clk/qcom/clk-rcg.c
-index 4c47e8b85..97d9c0077 100644
---- a/drivers/clk/qcom/clk-rcg.c
-+++ b/drivers/clk/qcom/clk-rcg.c
-@@ -691,7 +691,7 @@ static int clk_rcg_esc_determine_rate(struct clk_hw *hw,
- 
- 	src_rate = clk_hw_get_rate(req->best_parent_hw);
- 
--	div = src_rate / req->rate;
-+	div = DIV_ROUND_UP(src_rate, req->rate);
- 
- 	if (div >= 1 && div <= pre_div_max) {
- 		req->best_parent_rate = src_rate;
-@@ -728,7 +728,7 @@ static int clk_rcg_esc_set_rate(struct clk_hw *hw, unsigned long rate,
+Tool disclosure: an AI coding assistant assisted with investigating the
+PM8921 XOADC miscalibration and drafting this patch; the fix was verified
+on real PM8921 hardware (Nokia Lumia 1020 RM-875) running Linux 6.12 and
+rebased onto linux-next (next-20261221).
+---
+ drivers/iio/adc/qcom-pm8xxx-xoadc.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/iio/adc/qcom-pm8xxx-xoadc.c b/drivers/iio/adc/qcom-pm8xxx-xoadc.c
+index bb86b2f3a..464f84367 100644
+--- a/drivers/iio/adc/qcom-pm8xxx-xoadc.c
++++ b/drivers/iio/adc/qcom-pm8xxx-xoadc.c
+@@ -776,6 +776,7 @@ static int pm8xxx_xoadc_parse_channel(struct device *dev,
+ 	ch->label = hwchan->datasheet_name;
+ 	fwnode_property_read_string(fwnode, "label", &ch->label);
+ 	ch->hwchan = hwchan;
++	ch->amux_ip_rsv = hwchan->amux_ip_rsv;
+ 	/* Everyone seems to use absolute calibration except in special cases */
+ 	ch->calibration = VADC_CALIB_ABSOLUTE;
+ 	/* Everyone seems to use default ("type 2") decimation */
+@@ -791,6 +792,7 @@ static int pm8xxx_xoadc_parse_channel(struct device *dev,
+ 			dev_err(dev, "%s invalid RSV value %d\n", name, rsv);
+ 			return -EINVAL;
  		}
++		ch->amux_ip_rsv = rsv;
  	}
  
--	div = parent_rate / rate;
-+	div = DIV_ROUND_UP(parent_rate, rate);
- 
- 	if (div >= 1 && div <= pre_div_max) {
- 		f.pre_div = div;
+ 	/* Optional decimation, if omitted we use the default */
 
--- 
-2.52.1
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261207-lumia-02-xoadc-rsv-a46422a8cd4b
+
+Best regards,
+--  
+Bin Kong <0x200kb@gmail.com>
 
 
