@@ -1,98 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798302581;
-	b=QAy7V55ogGaiqKkwn5csk3KOrhzaf0Pb9kca9pqSAf9bAi1SarBDLbmEZiZwT785U+2z
-	 +JJThM/Rs8tpxl2Gf3nEySNTA44OUBtoKXEsy1RuiZ6JTSKOcwN8cIWVf257G3UfvTlO2
-	 GJTxnHtUqn/KK97OXJVHFEkGJAQfz2EKEJBR3hTMOQ4/BTZZKv1Gw2uoNj8uqJDYL3dVH
-	 n/PHB7foBDV2MOkd8UV6bI1wfyNDLznAe3kdLY8zEFWaYeudvkdVt7TOIYWHRjI3J3nt6
-	 QhzQ1g9/QpodiB1OKABACYdOnCJXQoNlHu+9fMqqtYYuavP/x4ZCnvMivxwKSDhxlkQ==
+	t=1798302622;
+	b=TEHM/hx2pQi2RNtrwOqp6WM6fjAMAKqjinQvVHqykpuZpo42erCo/vKN0YCnUe6VKjim
+	 1ydZcu4fTM+A4OE9lkhcFWYvzOgiSO336isPUUwcyAuQHXD4/v/HvA3vioQGI3ri5nnfS
+	 LGwHUeWjp5GVY95+5dffx3eVlX7doGeZ4INPwMz5ntdwg6Gup5bPgUeJvrbCZR5i2BG/i
+	 jwQiiqylVmN6O3XVP/LAa7k5RqZ8g4tRXoAuw0x+LFm8w4bBMxTZKLeS2F/E8w1Vu9kmD
+	 YFfninxdXFakffcIsnzckGWeFjOyEDFRg7D2MoLheY8VmlugcIW0TK9DF/xsPfwsTvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798302581;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=1og5m0ZlUugylfhyGAyLlh1gxZPD+FJV8MSGf1wuOW8=;
-	b=IUmEymYLePzpPTM+ZwR2r+LW8f6jdcaNk1TXAEEzwyu+H2biRi0xr14Y6C4vhn2Ng0KG
-	 9IdsYWOIQUZiByHXMb4qyt98oFcVTlC+qtWukgveGRxgjUaQ72Z+AlVgtr357DaYjPBST
-	 MsbO0Zs0sS72Rz3jBEHieihaa0ZC9VEqKJjUhQepMztp8jn8oIaa9bgF11k9Z3ccCrjt3
-	 96XsGKAZQHTlIk3yinlX640p6Gu3OVrnkKAInYDxYzb7Lb6b18zepjrIso4VkS1RjbEm8
-	 NVJmsjkwpJzJvhDRF3YWcWa5uiw8YTQI1ZROLeGripfno9Oa9dlomoScu2JOZGSySqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798302622;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=rqneCGsfZnv83kMNeoFdaALIt0EKLNlvPKqudpE0R9M=;
+	b=c0ghgVl7PFLeA+21N1rHBQ9JqNsi1mBHFck1MR++K7AkLBLHr5riji7wrdBk1uxzLdBj
+	 lUHNiyaGLZ5eM7onWPPWLLey0TLZxeVbafmIqrfKFJKb2CLuB2ktJtjEUT+f6Txfg0/5m
+	 TQZ61h2QqpYBsiaf50AyW+m/UfzK+1pT+Ckd5ub918+azTpSJmEcvKOa54BtJ/D6qkUcA
+	 6xbxuYDnxMcAf/bqG1m40XEXTGlv1GtT7XiTGoq2U1JH0gH+RnAK+XDTCx3CFR92q2GPS
+	 Rn1wmeisBoiotnU3Gnc8Cct6uoA44zzZ2ykDOdsRg6FZtMIio72TZsvsahm+VbOnRSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z+th+W8m;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=pN5aKMj3;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05F98606A320
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 16:29:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05F98606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72DC4606A320
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 16:30:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72DC4606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z+th+W8m
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38aa699ce1cso6920585eec.1
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 08:29:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798302580; x=1798907380; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1og5m0ZlUugylfhyGAyLlh1gxZPD+FJV8MSGf1wuOW8=;
-        b=z+th+W8m65e9PjJOgodJbEorkljcYM9UzpSfjcTZfcgo3FCz6v/mmL8xDyb1AsLtww
-         /WJd3lid95OuR3d6c+mgVQkZ44y+SbN5VHox7E1bmr4SXnwCF+ojWV1xQhWTU7fHarrU
-         IdUVkProztYA9viQGebeXgcAdjviEUEM+G7aTj/YgaxXP+rT50dVhHcEW//LvXbHOhZR
-         UtrMSGZDHb4fzPK2tnNr5IV76303RjM+fdaC4wyc5VXo4i+9y3If1+48s+nkFhqn7Ipw
-         VdAUodMGJC8iwrHVI3QgXHbflBGo3IFnxOspIipTIjMtQMQCHLwn51tQiUgfSevKp7mq
-         RYng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798302580; x=1798907380;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1og5m0ZlUugylfhyGAyLlh1gxZPD+FJV8MSGf1wuOW8=;
-        b=F1f9L+9+5/T4Ga/i0+UAplzVX3vaUO1iIHEfmng7OQYhLfQgBA4DanXBf1RVhs2CP4
-         2QnQWTW0hWWuhERwtaqpPeUZKzOSjDOPfYsIfbOOEY2ebXs40T3OQg+SAlC7klrVkmt6
-         ZykZfCvOVqZre1NHwVF/hco5tHq2SaxJhEEPI4kMslKcgKi8UFQYyVpa3Oj5m0tRwSg4
-         DdpHZ2bG7WmLau6+J2otCUJpXrZ9ZVC6Tn5DPTifjf/qF4HslGv9JsSaDCZKQqA8Ol9a
-         Rr5X5GeWkbPfxfDZ1cKTJbRt1Ham69vtRL9ECqBYdLPCCVnNayK4e/ApZMT7N4eTTGLr
-         5diQ==
-X-Forwarded-Encrypted: i=1; AL+hErFKEipUBWpRxq9yDydLS2gnd5W2ESPn7ReUFV4p52zFrDxVgNxyp49sqZ45eTzbTvzRrShyBx7D/bsZaXc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFNs83KEWMmbHof2g3mxKEpK1IMkBxFm1BJyDsa9B/G8Z4Wgz/a
-	YPsGT3/0noniwnOqEmjGTDKwiyeV8cOPfF89DcPo0d1Y7ZTiAMASJPy+
-X-Gm-Gg: AZFdTZdsEBoL6D4JlCdvZ48sa2JMHA7hybNB63glluA0hNsvWtlQr2BPPmrLFltoKU/
-	g2vk8ZkPYF2OEk98Vu5mL6VI0Pb0/OgRkD011UKE0+n8WrJb2Yf4/AwhQTQkXc/9LcI7AN17vgR
-	6VFrGv+1b+myN54+UpO4Y/IzJad6vSsTpjXB2jFipCplh10A0+CGIvM7qJD96J9vyJ+gGCSk4ys
-	OwaQ2bDB6+YOcO6GUYT8Gi+v4PH7QsyVqH/VFgfZR9yVC9sH6Mjo+3ZoSaSQVMxJg2bVSR+WOhY
-	+p7CrbgQDXo1/L4Kxtv+cdRvswOovzAId4RP/MY9K0rP6KmtjB07wTLQhqS1S1gwptC3Feiwwsx
-	qjALZUE0BvHui4ShEDr+9WM/Ql09pjBv4eiC7w9LD5NbPGbJSsUCjhPYwYRSXD5ou/Lk8HJ7nDH
-	eEuKHvv8M88ZGh8IEQZUoLlS56UYQXKv+uUhonQYs6gs3MCrdv5VnJfn4ShhwWYYG7nsse+WqcN
-	b7RhK+E+p5beJzt2/oeOYLOXmGdw2VMpOjcD5i7NAB3eSOiwI/OwFFMi/PiqWG7/QbsgEHQ03H2
-	JVYC+1sAhbaoHw1XhFHWlryEiycqiMM=
-X-Received: by 2002:a05:7300:238f:b0:386:b526:251e with SMTP id 5a478bee46e88-38b27845c59mr20402222eec.10.1798302579927;
-        Sat, 26 Dec 2026 08:29:39 -0800 (PST)
-Received: from eldorado ([2600:8802:b00:1f88::287])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d267a474csm23380839eec.22.2026.12.26.08.29.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 08:29:39 -0800 (PST)
-From: Florian Fainelli <f.fainelli@gmail.com>
-To: linux-mips@vger.kernel.org
-Cc: kaloz@kernel.org,
-	theo.lebrun@bootlin.com,
-	Florian Fainelli <f.fainelli@gmail.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Manuel Lauss <manuel.lauss@gmail.com>,
-	linux-kernel@vger.kernel.org (open list),
-	linux-rt-devel@lists.linux.dev (open list:Real-time Linux (PREEMPT_RT):Keyword:PREEMPT_RT)
-Subject: [PATCH] MIPS: Alchemy: Serialize USB block control with a mutex
-Date: Sat, 26 Dec 2026 08:29:32 -0800
-Message-ID: <20261226162935.2673378-1-f.fainelli@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=pN5aKMj3
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 802EF4E41AD1;
+	Sat, 26 Dec 2026 16:30:13 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 1C26D608A6;
+	Sat, 26 Dec 2026 16:30:13 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 22C6311550051;
+	Sat, 26 Dec 2026 17:30:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1798302604; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=rqneCGsfZnv83kMNeoFdaALIt0EKLNlvPKqudpE0R9M=;
+	b=pN5aKMj3FP3lvQXwewIsqQh9g55mhLEciqJe08hGunKVvnfv/RBW8oZBFVR70yQM16N5rP
+	IXZIo+0qsmWunvkdPwx49XNgXnXlzVLtR2/N42czXItMklSkgxuB6DngtQFhTe3ChJ1b6T
+	BuzrU747lYBUXClRYQgy2JNR58YnnvNvJcg+uEXMnxhrh8hdLn0S8cX0qqfQ2PJrytznj5
+	7UURakctYVGpq175MGkuBUSBnn7epYAoiW0/blkLnJodMnq1Y432PbIQqN6tKyFC2jvfmG
+	FUmmV2dqtsqHUYoNjgVo/K5H5oq5pt2mA6Ypn10COHfhSbGtN2uO7O8PGqAD0g==
+Date: Sat, 26 Dec 2026 17:30:00 +0100
+From: Alexandre Belloni <alexandre.belloni@bootlin.com>
+To: Jimmy Chen <chunchichen@linux.microsoft.com>
+Cc: Frank Li <Frank.Li@nxp.com>, linux-i3c@lists.infradead.org,
+	linux-kernel@vger.kernel.org, Jeremy Kerr <jk@codeconstruct.com.au>,
+	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
+	Shubham Patil <shubhamsanjay.patil@amd.com>,
+	Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>,
+	Adrian Ng Ho Yin <adrian.ho.yin.ng@altera.com>,
+	Meagan Lloyd <meaganlloyd@linux.microsoft.com>,
+	Thara Gopinath <tgopinath@linux.microsoft.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] i3c: dw: Do not complete a transfer on an IBI-only
+ interrupt
+Message-ID: <202612261630003f449448@mail.local>
+References: <20261218054744.358196-1-chunchichen@linux.microsoft.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,68 +74,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218054744.358196-1-chunchichen@linux.microsoft.com>
+X-Last-TLS-Session-Version: TLSv1.3
 
-During OHCI probe on an MTX-1, alchemy_usb_control() takes a
-spinlock before calling __au1xx0_ohci_control(). clk_get() then
-takes a mutex in clk_find_hw(). The clock prepare and unprepare
-operations may sleep too.
+Hello,
 
-Use a mutex to serialize USB block control. The platform power
-callbacks run in sleepable context. The syscore suspend and resume
-paths access the registers separately and do not take this lock.
 
-OpenAI Codex reproduced the lockdep report with and without
-PREEMPT_RT, prepared the change and tested OHCI probe on the MTX-1.
+On 18/12/2026 13:47:44+0800, Jimmy Chen wrote:
+> dw_i3c_master_irq_handler() calls dw_i3c_master_end_xfer_locked() for
+> every interrupt that is enabled in INTR_STATUS_EN. Before IBI support
+> was added only RESP_READY and TRANSFER_ERR were enabled, so every call
+> was backed by a response. Since then INTR_IBI_THLD_STAT is enabled as
+> well, and an IBI that arrives while a transfer is in flight also reaches
+> dw_i3c_master_end_xfer_locked(), with no response queued yet.
+> 
+> dw_i3c_master_end_xfer_locked() does not check that a response is
+> present. It completes the current transfer with success and starts the
+> next queued one. The response of the first transfer then arrives while
+> the second one is current (every transfer uses a single command, so both
+> use TID 0) and is consumed as the second transfer's response. The second
+> transfer completes with no data, and its real response and RX data are
+> left in the FIFOs with no current transfer, which keeps RESP_READY
+> asserted.
+> 
+> This was observed on a downstream 6.6 based kernel as a write
+> immediately followed by an IBI and a 65 byte read: the read returned
+> zero bytes, and the controller then raised RESP_READY at a rate of
+> roughly 230k interrupts per second until the CPU reported a soft lockup.
+> 
+> Only call dw_i3c_master_end_xfer_locked() for the interrupts that report
+> a transfer result, RESP_READY and TRANSFER_ERR. IBI handling is
+> unchanged.
+> 
+> Fixes: e389b1d72a62 ("i3c: dw: Add support for in-band interrupts")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jimmy Chen <chunchichen@linux.microsoft.com>
+> ---
+>  drivers/i3c/master/dw-i3c-master.c | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/i3c/master/dw-i3c-master.c b/drivers/i3c/master/dw-i3c-master.c
+> index 34aa8f8e1..566090ac6 100644
+> --- a/drivers/i3c/master/dw-i3c-master.c
+> +++ b/drivers/i3c/master/dw-i3c-master.c
+> @@ -1527,7 +1527,9 @@ static irqreturn_t dw_i3c_master_irq_handler(int irq, void *dev_id)
+>  	}
+>  
+>  	spin_lock(&master->xferqueue.lock);
+> -	dw_i3c_master_end_xfer_locked(master, status);
+> +	/* An IBI interrupt alone is not a command completion. */
+> +	if (status & INTR_MASTER_MASK)
+> +		dw_i3c_master_end_xfer_locked(master, status);
+>  	if (status & INTR_TRANSFER_ERR_STAT)
+>  		writel(INTR_TRANSFER_ERR_STAT, master->regs + INTR_STATUS);
+>  	spin_unlock(&master->xferqueue.lock);
 
-Fixes: 3feae78416ae ("MIPS: Alchemy: usb: use clk framework")
-Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
----
- arch/mips/alchemy/common/usb.c | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+This doesn't apply cleanly on my tree, please rebase.
 
-diff --git a/arch/mips/alchemy/common/usb.c b/arch/mips/alchemy/common/usb.c
-index a55f32bf517c..4b74e60619eb 100644
---- a/arch/mips/alchemy/common/usb.c
-+++ b/arch/mips/alchemy/common/usb.c
-@@ -14,7 +14,7 @@
- #include <linux/export.h>
- #include <linux/init.h>
- #include <linux/io.h>
--#include <linux/spinlock.h>
-+#include <linux/mutex.h>
- #include <linux/syscore_ops.h>
- #include <asm/cpu.h>
- #include <asm/mach-au1x00/au1000.h>
-@@ -93,7 +93,7 @@
- #define USB_INTEN_OHCI1			0x02
- #define USB_INTEN_OHCI0			0x01
- 
--static DEFINE_SPINLOCK(alchemy_usb_lock);
-+static DEFINE_MUTEX(alchemy_usb_lock);
- 
- static inline void __au1300_usb_phyctl(void __iomem *base, int enable)
- {
-@@ -477,10 +477,9 @@ static inline int au1000_usb_control(int block, int enable, unsigned long rb,
-  */
- int alchemy_usb_control(int block, int enable)
- {
--	unsigned long flags;
- 	int ret;
- 
--	spin_lock_irqsave(&alchemy_usb_lock, flags);
-+	guard(mutex)(&alchemy_usb_lock);
- 	switch (alchemy_get_cputype()) {
- 	case ALCHEMY_CPU_AU1000:
- 	case ALCHEMY_CPU_AU1500:
-@@ -501,7 +500,6 @@ int alchemy_usb_control(int block, int enable)
- 	default:
- 		ret = -ENODEV;
- 	}
--	spin_unlock_irqrestore(&alchemy_usb_lock, flags);
- 	return ret;
- }
- EXPORT_SYMBOL_GPL(alchemy_usb_control);
 -- 
-2.53.0
-
+Alexandre Belloni, co-owner and COO, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
