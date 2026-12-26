@@ -1,95 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798309524;
-	b=1qLDweXHR/SBud0G2vpygUZ2/x4d9SVbdiTSps4hmf3MLMqW6mxQ8tt35sqg9XBUXb6N
-	 sx89HiXN7aWf/NlPcbe3C5hmen0enw8JolJ6C8AwITqWqun+GR52aufk3kg0ZGJzgfYgH
-	 DVAtwnmdBE0M5n8/d+lNVVnT4xUtcnMLTsbqi7d2/pjvTXW6ibmX6gAxIofydGSMVTcqD
-	 wqoBONIFNHODk9sqYPCL82h6aU1taz/9NYyOfoa+pJN7s4P5cnrUYWfZOBxa2VEapvSug
-	 566qY2QPoHcjYfeFBzFMwJFvsW2Ikx7xWbYUI/8gqXOkXZEskUvl1HZ/ehhwxTVhOqQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798309524;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=nfZrPORdu/Cvi2NAboMfaHG6oR35+h/OXD2MBUSV548=;
-	b=xHsyXQ21AhA2aDioo9J6kFGhdOjFoX/e2mhfmABz7DrUlqfJozgOJGLn9SGiE4zFVrMB
-	 4ekaZo67kuNRu1Khe1DNDOWr4q14B2ujeHNdTas2syNbuNLgs7CJ6x8ntJneTkQlHUc3T
-	 Sni0hgtaAITzJj+wd3YhTyNmkNXeikfS1BBzwsfNSFsiJTSRzQ9Qd+IG/O0kdbRJC6QU9
-	 9/lh3W0w2jkZ5TVxV8fagjaMKYehWeofMek6ZBQpSRHk9tqamcJqc6LPlOVGTXrUVsiln
-	 PF64faSzhh6sJqU6+8ij8qztjLkH0Qc1RUjBoklosxjTRKL+rjoxeTDaoL78fVpLR1A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fTwp8Ji4;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798309804;
+	b=ijyYv+vEDG4B6FDYO8NChhQYWXbmNj5TnyykS6LFCLpmIKZzNv7CW/xrscmT52ODFDeQ
+	 avCBeqvgYEz053CBdtUyvu6B1uoLzV9YAEFiM66Crz6m4fOD1QeLhLOff4TqESM+H8HZK
+	 apdlYj8UOa3KiI4HSCGaKx1Z7cVdvVH4PziPMgVyewcSiAxlPhstnljT61F583j6Te33S
+	 YR3kG+AzsnHb2DmnyCqPPFCmdxqY0A98qTHs6OJcBDpVIZ2BB7hz03ULR0ayXF1wkUZRn
+	 xQ/KJMoMOo3S3CO7Rn+vqokcD6w8QyhLhZeYTq5H4pkYXUVpfGkc8Vj04W7EtejJpwA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798309804;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=oC5TT0B7Wxe/xQ/ZOfsd4l259mJR2tSj++uQS/azxcQ=;
+	b=wHCX6DkQh3Ju9PMyjmXRdZij64X+14PhdN/cxo+9Z5jUVyGODLSJlFIAEXdctiYlfgWy
+	 SNL8AF84csNOa04TteRE7YPacrqqYubjyUtnwGcOwvmNCNRLEJTg9xORLb02sMRFZ6BvD
+	 0AQGEovQHd2ZnO7UX0oFLUUlJuuazz3EVRgQ0xFZwRzNUoZDXPRrYA+N6kkUhyaiHEOEN
+	 DOZ8IWoyeSGIm9tFRDzGFgHhahJZdslIJN3Sq5zlBoZuPjeS/KIjYIkbEXsNtcIJtvwAD
+	 L3ZSjHzUsRcZGyHjJaqU5FF67Rw5qVEa/mBiRQ8fUbJrQDx6fLBH0TISzX38ayH9kaA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fzAfc70u;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AFFF606A31A;
+	Sat, 26 Dec 2026 18:30:04 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fzAfc70u
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798309804;
+	b=Io45QA/YhCf99KSYxqTq1vtFCCjyXmNrJqQB3SN5z91Tkv3sKnirvC9DTKnx+e4cOwxX
+	 TqZbPMNIP8R46wQe98n80IuVPCF8hmmue2dPqJcfBnozFznQ0pKsLKPl3DOx1avUmBu4k
+	 esIB4U66q7fpahqP3YH1HJX/COp3q265G1kcRTJJ6MHpOgBfc0fyLnBp4dLziS6hBjWuJ
+	 d9rohtGFrU+dAEq7NulThlWrgZDgz8Vh4Tk72oTSU81Z7C0sj3DLo6B22OJJ99dEVsCkG
+	 9g5TKPBRTKIjC//Z+sWFgA9rpIkcZOUwEhOIEyoln8QK7OFym2RS89oniQb2q0zCnuw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798309804;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=oC5TT0B7Wxe/xQ/ZOfsd4l259mJR2tSj++uQS/azxcQ=;
+	b=JeYzXa2CzegRVvTA1Xsy/6DGPDBFuM4RoNPJXJ6z93BdSss0pdScj9fLwJfQUQrON9aO
+	 DP6hAkvH/mqNpK/aK96zrPNhg9NXi2WCRBFIl1ztbHCQxefKdU9OlnDtwWL/sOlrvGyvu
+	 h4/gXSrncgrZhpkYy3xlzmgylkM1eD3CIgui4MevH/fmZOTEmZLaGlvt86bCjZbXYV+bo
+	 DRoSph/g6CqJmoKT89qcDxkXOj9jsPlFbVmggnvIio9cEqbQ5FEICMSYRvoeLoIs4AzWh
+	 +vl7NogSUYUJWhUncTtO/u9xkSiBSCQPXnhzlUrxDB1faNm9uJNcRC7DzZqLdWss9BQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3C92606A31F
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 18:25:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3C92606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fTwp8Ji4
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdb7bf1054so27722435e9.1
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 10:25:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798309522; x=1798914322; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nfZrPORdu/Cvi2NAboMfaHG6oR35+h/OXD2MBUSV548=;
-        b=fTwp8Ji42gUmsD0lpb3DYXFOTD2BDncT+FX8JYdPWjUkt5Yo+2NkWS1NAiHJYIgFhS
-         +6L1qT4FHMkG8RB6M2hj4/t4DRpknzNcA+kB0+szv00/ihfEVKRLLs0YMjGkksPZLCYt
-         TgzIaGynWatMXcWuHUF4jJqDG5BDUGSjkbf+REmEYDijrKh3tNeCOJRy77UD8LTweq1t
-         kd3AJabj6zZ3hR57b0bETbdGM2i5Up4Eq+T7G9Nx6IfT7nymLWjsks4KY3ns38bZBmyP
-         MZ4Hj75W3016EwNn62ULQJe2rZUMys3zDilTaeCsNkXCZn1gseaBZaS6A7kaiDMnTG2s
-         O/EQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798309522; x=1798914322;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nfZrPORdu/Cvi2NAboMfaHG6oR35+h/OXD2MBUSV548=;
-        b=YacwP7ttNK4O7gEV7H/ZjvwpY4tAY/8lPl85Dbl0Dx2BZsQidLiZM41aOTJLx/LU6w
-         kzdabmnFo3HZKvtzUcF6B1kY+5dolxYgzP7h/KRWhc10RVuvhSGRu4B2svh3YK3MR3Zm
-         1K+OnpozQ8WJ8rdF+uy6M21zepLx/IgFE4DESMzecuUAwQODM3I5GbYvXb2tahchpZGM
-         JvOuMPkS2GYAZDBRAPJ3uS76g9uBaya5GAGYtoeNleqfkJy3nE+5gEQAfSJ1s6sA6qFg
-         WjK9ez6UDCVXzje7EtHEBsg/5U/eV5rqRQ+NpFWhFOWQsfvLtjur8kQfHk3CGpPVREQM
-         onwA==
-X-Forwarded-Encrypted: i=1; AL+hErFKDsKDt4VpuyGPEZra5P8rGcPL1qrT7zKnBZKEjwjDPC9OhrGf5y11a1nY2AhetvNhiAePVVeOglfokL4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHo0Laig9/zWmgJwWfnxZ9n/iN4y6ipTHIxNuZwzdCEOXtcPYYO
-	TKoLBxmcXHesnzPdBtcq5EwOUX2TIB4Tmwz6GAY5F7RdKR4VIlI36v70
-X-Gm-Gg: AZFdTZcuUpIbodH7JnZDvmaBbZ7fMRi/Q3Ys3lEHGG0tZGP5rKSiWQxbJMTLXu0tc5B
-	DhtnLKCaQewFkU+b/qz0i2cTC6O5KR3HupoeZ1ougLxr1IvAjQc6pj/TB7Jsb2VoY+wL1iYJDhV
-	GlBSXUQUrYi0OHhN6bZhVL/oBo1GVl4mB9RUqDkbmrA23vcUskr8qmlNKNsKar7Sz7otFU1jUTM
-	fihew56xMWH0ou1PyNVcdigtZVNQ0xTG+WyPJqplj3jDupITN90S6H5d0K+2GQAZlP4Zc5frxlO
-	OP2Smy9wHuWxhtsKE8tegv+s+rOURgsgPKYHzibwBYdm2Aex2njxN/KRj+z+s3sbG4S+neUp82m
-	SvkbVi+ZbVozY7XuVpIAvLeM0rRKMqKa3yEnIM3KktxST3TE9yAD7V9WKnIz3IfAQ1oSwl+sKgS
-	Y6mLAvgU/EfYzonFF6qWlu4KGZw5NTjylY8Z4hJ7yM7g/0YsuH9UGFAw0x7TRh1WR5PV2HqWXFv
-	a7JD1Auc+k27YZPbxvCVjMCV2AuNkk86OZanUe/b3pQxJ7MC4TLQ2egycDk28VnKEWeLBdNTVHF
-	78wpAXVmTuH0EK/mzicbJCDNpOadna64URslcO26VoojztHkVA==
-X-Received: by 2002:a05:600c:8b17:b0:4bd:a1a5:d500 with SMTP id 5b1f17b1804b1-4bdcf8b02camr250861445e9.21.1798309522247;
-        Sat, 26 Dec 2026 10:25:22 -0800 (PST)
-Received: from TPE16G3.. ([37.142.158.214])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb4d445bdsm570192595e9.4.2026.12.26.10.25.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 10:25:21 -0800 (PST)
-From: Vladislav Perepelichnyi <9884070144v@gmail.com>
-To: Stafford Horne <shorne@gmail.com>
-Cc: Jonas Bonn <jonas@southpole.se>,
-	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
-	Jonathan Corbet <corbet@lwn.net>,
-	linux-openrisc@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Vladislav Perepelichnyi <9884070144v@gmail.com>
-Subject: [PATCH] openrisc: Enable HAVE_IOREMAP_PROT
-Date: Sat, 26 Dec 2026 20:25:15 +0200
-Message-ID: <20261226182515.239162-1-9884070144v@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 71C1F1F000D9;
+	Sat, 26 Dec 2026 18:30:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798309804;
+	bh=oC5TT0B7Wxe/xQ/ZOfsd4l259mJR2tSj++uQS/azxcQ=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=fzAfc70ug+tukH1I5+gWPM5MG9pcs5Jhm6vcR64d7sSU8wharpI0KiLCcw72LEL/a
+	 l3nIbmErCSuRKxFAB0QL1AM93VsuxNJ5WMs0BkFsOmMgBVx416G01H1X+YHe1/VrzG
+	 pqtGX7YNHYQEFPhgXF7khsjvf/X/HA6Pl+F+x1C1DbW92H7TevPw5KQkS0wQCs4/E/
+	 5DtAVgHZL9/oDwnxI+8pIgWt4xSviQwu1DAi14y2Qc+pz5z0jPT/yc8vUaRS+qvh+U
+	 hYQXWljqq+ahCi6URF4pBVcj6hq2DuGE7NyC4vvQxvdoBm8+5CfZCQ2jIjbQ360u4o
+	 AeQwbJKXN9dnQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C97F357DF4;
+	Sat, 26 Dec 2026 18:30:02 +0000 (UTC)
+From: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
+Subject: [PATCH v2 0/2] soc: qcom: spm: Fix regulator init divide-by-zero
+ and v1.1 voltage error handling
+Date: Sun, 27 Dec 2026 02:29:59 +0800
+Message-Id: <20261227-lumia-07-qcom-spm-fixes-v2-0-777c60a4705f@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,121 +84,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAKcHMGsC/4WNTQ6CMBCFr0K6dkw7/Ikr72FYYBlgDKXYAtEQ7
+ m7BA7j88r733io8OSYvrtEqHC3s2Q4B8BQJ3VVDS8B1YIESM4WYQz8brkDm8NLWgB8NNPwmD3G
+ CcSZ1jpSgCO3R0RGE8r38sZ8fT9LTPrcbHfvJus9xvajd+/+yKJCgdHop0jrDptC31lTcn4Mly
+ m3bvkRJw+jQAAAA
+X-Change-ID: 20261227-lumia-07-qcom-spm-fixes-342360c72e42
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>
+Cc: linux-kernel@vger.kernel.org, Abel Vesa <abelvesa@kernel.org>, 
+ linux-arm-msm@vger.kernel.org, stable@vger.kernel.org, 
+ Bin Kong <0x200kb@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798309801; l=1908;
+ i=0x200kb@gmail.com; s=lumia-b4; h=from:subject:message-id;
+ bh=pWULGzrvSkwVNpxwGzQO55pvVheakqU+t4s43ekRjsQ=;
+ b=iExaMCQn9l7xUKtOSyK+JzJmEuUKU8aHeANnuZlMFrg3udRqdGuclt8tzoPMxPSbUcQn4CIHt
+ XVSPFYV8Jo3BtAT2bz8GAdos7OgfghB6qpVacKYsgIEib64QvfzXu49
+X-Developer-Key: i=0x200kb@gmail.com; a=ed25519;
+ pk=JxrXstI7t0Ch0PtgQy9T7B6frkqCxfLPD8H4RK9kxxU=
+X-Endpoint-Received: by B4 Relay for 0x200kb@gmail.com/lumia-b4 with
+ auth_id=1779
+X-Original-From: Bin Kong <0x200kb@gmail.com>
+Reply-To: 0x200kb@gmail.com
 
-When a process maps device MMIO into its address space, for example
-through /dev/mem, that mapping cannot be accessed with ptrace() or
-/proc/<pid>/mem on OpenRISC. The access fails with EIO, because
-generic_access_phys() is only available with HAVE_IOREMAP_PROT.
+Base: linux-next (next-20261221)
 
-Add pte_pgprot() and ioremap_prot(), and select HAVE_IOREMAP_PROT.
+Two bug fixes for the SAW2 v1.1 voltage regulator path in drivers/soc/qcom/spm.c:
+1. Remove a bogus DIV_ROUND_UP() with rdesc->uV_step == 0 in
+   spm_register_regulator() that divides by zero before
+   linear_range_get_selector_high() initializes drv->volt_sel.
+2. Mask SPM_REG_STS1 with SPM_VCTL_VLVL in smp_set_vdd_v1_1(), revert
+   the SAW voltage registers on timeout so hardware stays in sync with
+   drv->volt_sel, propagate -ETIMEDOUT errors back to callers, and
+   preserve probe success when the target CPU is offline (-ENXIO).
 
-ioremap_prot() gets the protection bits of the user mapping. Reject
-mappings that the kernel cannot read, such as PROT_NONE, and clear the
-user access bits, so that user space cannot access the kernel mapping.
+Tool disclosure: an AI coding assistant assisted with investigating
+MSM8960 SAW2 v1.1 regulator failures and drafting these patches; both
+fixes were verified on real MSM8960 hardware (Nokia Lumia 1020 RM-875)
+running Linux 6.12 and rebased onto linux-next (next-20261221).
 
-This depends on pgprot_noncached() for OpenRISC: without it, the user
-MMIO mapping is cached, and the kernel MMIO mapping would be cached as
-well.
-
-Tested on the QEMU virt machine: reads and writes through
-/proc/self/mem and reads through ptrace() of memory mapped from
-/dev/mem failed before and work now.
-
-Signed-off-by: Vladislav Perepelichnyi <9884070144v@gmail.com>
 ---
-Depends on: https://lore.kernel.org/openrisc/20261225193711.278470-1-9884070144v@gmail.com/
+Changes in v2:
+- Patch 1: unchanged.
+- Patch 2:
+  - Revert SPM_REG_VCTL, SPM_REG_PMIC_DATA_0, and SPM_REG_PMIC_DATA_1 to
+    their pre-call values on timeout in smp_set_vdd_v1_1() so the SAW
+    registers remain in sync with the rolled-back drv->volt_sel.
+  - Handle -ENXIO from spm_set_voltage() in spm_register_regulator()
+    when the target CPU is offline (e.g. maxcpus=1), keeping init_sel
+    cached without failing probe or breaking cpuidle registration.
+- Link to v1: https://patch.msgid.link/20261227-lumia-07-qcom-spm-fixes-v1-0-1c5895d62f9c@gmail.com
 
- .../features/vm/ioremap_prot/arch-support.txt     |  2 +-
- arch/openrisc/Kconfig                             |  1 +
- arch/openrisc/include/asm/io.h                    |  1 +
- arch/openrisc/include/asm/pgtable.h               |  9 +++++++++
- arch/openrisc/mm/ioremap.c                        | 15 +++++++++++++++
- 5 files changed, 27 insertions(+), 1 deletion(-)
+---
+Bin Kong (2):
+      soc: qcom: spm: Remove bogus DIV_ROUND_UP() with zero uV_step
+      soc: qcom: spm: Mask STS1 VLVL and propagate v1.1 voltage errors
 
-diff --git a/Documentation/features/vm/ioremap_prot/arch-support.txt b/Documentation/features/vm/ioremap_prot/arch-support.txt
-index c0a2d8f56046..a857fcfbb794 100644
---- a/Documentation/features/vm/ioremap_prot/arch-support.txt
-+++ b/Documentation/features/vm/ioremap_prot/arch-support.txt
-@@ -17,7 +17,7 @@
-     |  microblaze: | TODO |
-     |        mips: |  ok  |
-     |       nios2: | TODO |
--    |    openrisc: | TODO |
-+    |    openrisc: |  ok  |
-     |      parisc: | TODO |
-     |     powerpc: |  ok  |
-     |       riscv: |  ok  |
-diff --git a/arch/openrisc/Kconfig b/arch/openrisc/Kconfig
-index 3a2fce6ffee3..30db9d11308a 100644
---- a/arch/openrisc/Kconfig
-+++ b/arch/openrisc/Kconfig
-@@ -37,6 +37,7 @@ config OPENRISC
- 	select GENERIC_CPU_DEVICES
- 	select HAVE_ARCH_JUMP_LABEL
- 	select HAVE_ARCH_JUMP_LABEL_RELATIVE
-+	select HAVE_IOREMAP_PROT
- 	select HAVE_PCI
- 	select HAVE_UID16
- 	select HAVE_PAGE_SIZE_8KB
-diff --git a/arch/openrisc/include/asm/io.h b/arch/openrisc/include/asm/io.h
-index 5a6f0f16a5ce..ad26f83ed3fd 100644
---- a/arch/openrisc/include/asm/io.h
-+++ b/arch/openrisc/include/asm/io.h
-@@ -29,6 +29,7 @@
- #define PIO_OFFSET		0
- #define PIO_MASK		0
- 
-+#define ioremap_prot ioremap_prot
- /*
-  * I/O memory mapping functions.
-  */
-diff --git a/arch/openrisc/include/asm/pgtable.h b/arch/openrisc/include/asm/pgtable.h
-index e862310c3e57..e6b65aec94e9 100644
---- a/arch/openrisc/include/asm/pgtable.h
-+++ b/arch/openrisc/include/asm/pgtable.h
-@@ -346,6 +346,15 @@ static inline pgprot_t pgprot_noncached(pgprot_t _prot)
- 
- #define pgprot_noncached pgprot_noncached
- 
-+static inline pgprot_t pte_pgprot(pte_t pte)
-+{
-+	unsigned long pfn = pte_pfn(pte);
-+
-+	return __pgprot(pte_val(pfn_pte(pfn, __pgprot(0))) ^ pte_val(pte));
-+}
-+
-+#define pte_pgprot pte_pgprot
-+
- extern pgd_t swapper_pg_dir[PTRS_PER_PGD]; /* defined in head.S */
- 
- struct vm_area_struct;
-diff --git a/arch/openrisc/mm/ioremap.c b/arch/openrisc/mm/ioremap.c
-index 3b352f97fecb..12c97297bf75 100644
---- a/arch/openrisc/mm/ioremap.c
-+++ b/arch/openrisc/mm/ioremap.c
-@@ -43,3 +43,18 @@ pte_t __ref *pte_alloc_one_kernel(struct mm_struct *mm)
- 
- 	return pte;
- }
-+
-+void __iomem *ioremap_prot(phys_addr_t addr, size_t size, pgprot_t prot)
-+{
-+	unsigned long val = pgprot_val(prot);
-+
-+	/* Reject non-accessible mappings, such as PROT_NONE */
-+	if (!(val & _PAGE_SRE))
-+		return NULL;
-+
-+	/* Never expose kernel ioremap mappings to userspace */
-+	val &= ~(_PAGE_URE | _PAGE_UWE);
-+
-+	return generic_ioremap_prot(addr, size, __pgprot(val));
-+}
-+EXPORT_SYMBOL(ioremap_prot);
+ drivers/soc/qcom/spm.c | 53 ++++++++++++++++++++++++++++++++++++--------------
+ 1 file changed, 38 insertions(+), 15 deletions(-)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261227-lumia-07-qcom-spm-fixes-342360c72e42
 
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-prerequisite-patch-id: 3fe35f8d8bd0849bb2a3a0d1b2a1db0f12e9fd94
--- 
-2.43.0
+Best regards,
+--  
+Bin Kong <0x200kb@gmail.com>
+
 
