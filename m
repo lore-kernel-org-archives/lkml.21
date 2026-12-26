@@ -1,61 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798276496;
-	b=I+RpWaesI8vIF9T30Ju1zn8phSr0ST7gL9k6ED95z20i/R1QGPv95I7LLyzsOQGlkZLi
-	 vwhzLm+KbJUPFmPKXRm37NWuj9QN8bkS/QuUkowsnnPmMnzxoRVRwOg9b+LUr+HNz+HEo
-	 hyqbURRfkrIbnApK/oyGh8ZtnKMqDQeUmL7Q5p++kgd3fq+lkFiLrKPGaN/oYIMyKYh57
-	 eL1GX5TE1V9OtUHGDMt9njFCKm/r2+IEd7T+s/gcbN1vDp3QzqpBMPxTPjBN9Q4brNiNU
-	 DHVUa3lHdCcZvNmHDy1bVjFZrpJl97avnDjDr5Pq4KMt7cLKxTIdB1WeZ9m9wsZ/tVw==
+	t=1798276716;
+	b=2pwBSJMYr2gXcN3me8cbyCLgeuGfI7bHc0z0r6lemcRjyDW6Sw0Oluh3aas3DQ6LYS1i
+	 DTOIQQUoiRMwYf7NDtDE11YJTL4oj8ecnuuCLSrb4rN9rnKgtSiriW0FV4/1o7hyp+4Lh
+	 Ajuwy3tZHnIphjDjhSQFMvX0idHNcPCmKEFjdWnHHTRVQZePN8bnyw48TkyJTwuGP6rUj
+	 9xfOU8hthjjLOA/gw8ZgvoFm07kG3aAOnp/rZPrwrmMXcJbP2xzA724MggEwGfifivjjN
+	 4oSm+PoN2qufhYjBGy2++HapaqBY9Wl7nV+XHxiAdfupg+6VB8Ak4L2hiYOE8lzIEyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798276496;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=CqRxQCMa3YMMN9F8weaoflVdwFZRL2hyuoRltax+O9A=;
-	b=crVdlqUUiICXLD8vkvllrrY1F5wHg3WgnzxeCis4gNHHstLMhsNCjctZl3TdC2MZkBXC
-	 d1aq2XKZ2KJ5rrFBw5LIM/q5fwgU94wHT8r2CSfR5mV5WnoHTHUBCSY1IApoeeb2MviDQ
-	 Ikj7icg9L4L3mI0Cw4w5J0FXggYCRTtPIy698xT4EgIlWuQGWTdtq6MRY8fro17s6jQHf
-	 TNCEahCNCE/TQigfU6lkoGVwg3p3L/ydZ/syMnQD9txedpyj0x+yYxhgRCTyvVuf24NEY
-	 hXf5fJJFewzGm3sKqj18r3S+28igN1U+15kZKUgnhILEs7s8xKze09qbXfJv+ybsUgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798276716;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=e3NLKxvPDT6jFiFakOSnPrC2mGDJmhkwFchLx4SL8jM=;
+	b=2WYHRmwoSOZi9wTGPpjf5KKYbmXzCImg0PtBw9s0jYDzMmo1I+G42hRR57OHIF/nNHcY
+	 HeoOUS9KM4y42idZq7ClWmlxtnJo4ojnu8F5JMDRQiYHRSlaKDbd/QGIjerQV4HENDKtC
+	 2GyBw+hggm7LgQFJvH9FjnZQ+QfaxAhhtvqRjldu8tEzmP+7MnP8sUXSw5TdBBJb2y2iq
+	 wsdQIKwGMX/z6uypUjk6w3rX2el8CMsdD2pT+b/WeWqd/crP/GNnfrhzxYpYwvFhWYaBk
+	 /UWkEVlu/N8sfI7scLuYNkAiUbokmeHmMTCDWi0OmXTNvZVxhnejELN4yK+nWARAPKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JPpK70rL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C7B7606A31A;
-	Sat, 26 Dec 2026 09:14:55 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JPpK70rL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D6CC1F000D9;
-	Sat, 26 Dec 2026 09:14:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798276495;
-	bh=CqRxQCMa3YMMN9F8weaoflVdwFZRL2hyuoRltax+O9A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JPpK70rLCqJ0a0Wh+ot3RzvrBkTYXiZW0BZeYEa3ldWgEG7MSRqny5I7xEGF1C1Ta
-	 fdDkmUHGAhBxSezlgArmYU8fBOeU41QqDh1U01DmM73zlf37fOp1olRDSBZVKI5yrp
-	 EykfDeZcHpBFFnIzPSFHq+h1iNoQiA/+wzUYtkS0lDy2pMgfUGTyVx2wlECj4HDoVe
-	 rp9cnCJYAGka8mt5nHSdN0U9Z3mlTv4/EViAd0bZtUgfgY6Jw4RxZ2F2npSsjeeRxe
-	 aE4LR0qe6XihXq2O8k3tM6W7vIqOUvo94LrSz0F+nCVw8wyiAJNUI5ISumtU41EPxD
-	 5XJLXFXEhJpdg==
-Date: Sat, 26 Dec 2026 10:14:52 +0100
-From: Lorenzo Bianconi <lorenzo@kernel.org>
-To: Ryan Brue <ryanbrue.dev@gmail.com>
-Cc: Felix Fietkau <nbd@nbd.name>, Ryder Lee <ryder.lee@mediatek.com>,
-	Shayne Chen <shayne.chen@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Deren Wu <deren.wu@mediatek.com>,
-	Wang Zhao <wang.zhao@mediatek.com>, linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH v2 2/4] wifi: mt76: mt7663s: park the TX worker across
- suspend
-Message-ID: <ay-FjKKCMPSlu-5G@lore-qca>
-References: <20261224-rbrue-sheldon-upstreaming-mt76-sdio-suspend-v2-0-1ee107d895d8@gmail.com>
- <20261224-rbrue-sheldon-upstreaming-mt76-sdio-suspend-v2-2-1ee107d895d8@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17E15606A321
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 09:18:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17E15606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4b37620eb73so4297144b6e.1
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 01:18:35 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798276715; x=1798881515;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=e3NLKxvPDT6jFiFakOSnPrC2mGDJmhkwFchLx4SL8jM=;
+        b=M7A1gpgwcw0eZKmAgA5LOYYWhTT3pUnV5g+tfg9v5llwjME5CIq/9bspKYvai3CXiQ
+         Uj6AbMbdX6EaUh9fu/yU+/PGtELqGgezQpQew7MG890F0XBa5p2KIgG86EvdD8X0QJnc
+         2vtUw4j+SYWnoXWQB/Lfh7XFb+XDpPjMez4iuZuXi/vTJtaoIH2kmpIFeFAjJNzYQV0K
+         UxC32eXxFhhO5q85gXQ52DnO7SfAujFEkG5oVEf4rxVwnewZTteOVYxRw490442utR4s
+         K7viTdyH+xio2U5OufXnLk5wDrqZdWXqZBgDid50tJi2+irldVpiDJXoT9sp4j/PiEeB
+         aKWw==
+X-Forwarded-Encrypted: i=1; AL+hErGYV3YvEvA/3GOYfW5rb2YFVoIlnliKFii+sKjDIboYTzujBQbJzU9IpULDzJyNvuBgZuNvz7+IY3ZGWBQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFsdxiPjUry3Gf+ljPLp+iKnOLu6/40N5eBE1zh8KUmBaHhz9ij
+	7E0dR/bsAmIVob6YCO8ifyYNotxtdi7wDh56GFKaTSiSty96L5+5Y7GJMp55k2IYD/Pani0DSSL
+	BTFlbdX7Uc/2gcy/7Xoh5wANV8vvIi52X3hnJa1/gFcJYWCb5WBIt5852qTk=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,95 +58,185 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="fR42qCXUSlmaNlRB"
-Content-Disposition: inline
-In-Reply-To: <20261224-rbrue-sheldon-upstreaming-mt76-sdio-suspend-v2-2-1ee107d895d8@gmail.com>
+X-Received: by 2002:a05:6808:171a:b0:572:f1d1:d6c3 with SMTP id
+ 5614622812f47-589a376b781mr10897118b6e.41.1798276715063; Sat, 26 Dec 2026
+ 01:18:35 -0800 (PST)
+Date: Sat, 26 Dec 2026 01:18:35 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2f866b.cb0b2b3a.6cf20.0063.GAE@google.com>
+Subject: [syzbot] [media?] KASAN: vmalloc-out-of-bounds Write in tpg_fill_plane_pattern
+From: syzbot <syzbot+22410cdef2f649f80393@syzkaller.appspotmail.com>
+To: arnd@arndb.de, hans.verkuil@cisco.com, hverkuil+cisco@kernel.org, 
+	linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
+	m.chehab@samsung.com, mchehab@kernel.org, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
---fR42qCXUSlmaNlRB
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Hello,
 
-> During a WoWLAN suspend the TX worker keeps running and takes the chip
-> back from the firmware. Every MCU command in mt7615_resume() then times
-> out after 20 s, and the resume hangs. Park the worker across suspend, as
-> the mt7615 PCIe driver does.
->=20
-> Fixes: a66cbdd6573d ("mt76: mt7615: introduce mt7663s support")
-> Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
+syzbot found the following issue on:
 
-Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
+HEAD commit:    9c9253b2eda8 Merge branch 'for-next/core' into for-kernelci
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=11a71365580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=17a56a55036ef4ac
+dashboard link: https://syzkaller.appspot.com/bug?extid=22410cdef2f649f80393
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+userspace arch: arm64
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=15a71365580000
 
-> ---
->  drivers/net/wireless/mediatek/mt76/mt7615/sdio.c | 15 +++++++++++----
->  1 file changed, 11 insertions(+), 4 deletions(-)
->=20
-> diff --git a/drivers/net/wireless/mediatek/mt76/mt7615/sdio.c b/drivers/n=
-et/wireless/mediatek/mt76/mt7615/sdio.c
-> index 51cfd5951cc5..c4806723892f 100644
-> --- a/drivers/net/wireless/mediatek/mt76/mt7615/sdio.c
-> +++ b/drivers/net/wireless/mediatek/mt76/mt7615/sdio.c
-> @@ -201,20 +201,21 @@ static int mt7663s_suspend(struct device *dev)
->  	struct mt7615_dev *mdev =3D sdio_get_drvdata(func);
->  	int err;
-> =20
-> +	/* The TX worker would take the chip back from the firmware. */
-> +	mt76_worker_disable(&mdev->mt76.tx_worker);
-> +
->  	if (!test_bit(MT76_STATE_SUSPEND, &mdev->mphy.state) &&
->  	    mt7615_firmware_offload(mdev)) {
-> -		int err;
-> -
->  		err =3D mt76_connac_mcu_set_hif_suspend(&mdev->mt76, true, true);
->  		if (err < 0)
-> -			return err;
-> +			goto restore_tx_worker;
->  	}
-> =20
->  	sdio_set_host_pm_flags(func, MMC_PM_KEEP_POWER);
-> =20
->  	err =3D mt7615_mcu_set_fw_ctrl(mdev);
->  	if (err)
-> -		return err;
-> +		goto restore_tx_worker;
-> =20
->  	mt76_worker_disable(&mdev->mt76.sdio.txrx_worker);
->  	mt76_worker_disable(&mdev->mt76.sdio.status_worker);
-> @@ -226,6 +227,11 @@ static int mt7663s_suspend(struct device *dev)
->  	mt76_tx_status_check(&mdev->mt76, true);
-> =20
->  	return 0;
-> +
-> +restore_tx_worker:
-> +	mt76_worker_enable(&mdev->mt76.tx_worker);
-> +
-> +	return err;
->  }
-> =20
->  static int mt7663s_resume(struct device *dev)
-> @@ -234,6 +240,7 @@ static int mt7663s_resume(struct device *dev)
->  	struct mt7615_dev *mdev =3D sdio_get_drvdata(func);
->  	int err;
-> =20
-> +	mt76_worker_enable(&mdev->mt76.tx_worker);
->  	mt76_worker_enable(&mdev->mt76.sdio.txrx_worker);
->  	mt76_worker_enable(&mdev->mt76.sdio.status_worker);
->  	mt76_worker_enable(&mdev->mt76.sdio.net_worker);
->=20
-> --=20
-> 2.56.1
->=20
+The issue was bisected by AI to:
 
---fR42qCXUSlmaNlRB
-Content-Type: application/pgp-signature; name=signature.asc
+commit ef834f7836ec0502f49f20bbc42f1240577a9c83
+Author: Hans Verkuil <hans.verkuil@cisco.com>
+Date:   Mon Aug 25 10:56:18 2014 +0000
 
------BEGIN PGP SIGNATURE-----
+    [media] vivid: add the video capture and output parts
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCay+FjAAKCRA6cBh0uS2t
-rCJGAQCcB++JzhGPpuTmH2i4DZkM7i5oMxIdanBOkFOZpHX0HQD/dHn1h09f0wK6
-niSs2pdwzo0Dj9JpZWe/+5vV5pM18Qo=
-=HtiU
------END PGP SIGNATURE-----
+reasoning:      https://syzkaller.appspot.com/ai_job?id=9b4b7a6a-d739-4862-a3e9-1fb4a8954fec
 
---fR42qCXUSlmaNlRB--
+AI-generated root cause summary:
+In `vivid_vid_cap_s_selection()`
+(`drivers/media/test-drivers/vivid/vivid-vid-cap.c:945-1005`), all three
+branches handling `V4L2_SEL_TGT_CROP` can enlarge `dev->fmt_cap_rect` (and
+`compose`) and update `tpg->buf_height` and `tpg->compose` without calling
+`tpg_s_bytesperline()` to keep `dev->tpg.bytesperline[p]` large enough for the
+new `dev->fmt_cap_rect.width`, and without rounding `fmt.height` down to a
+multiple of the maximum `vdownsampling[p]`. Because `vid_cap_queue_setup()` and
+`vid_cap_buf_prepare()` compute buffer sizes using the stale
+`tpg->bytesperline[p]` (and unrounded `dev->fmt_cap_rect.height`), the allocated
+vmalloc buffer is smaller than what `tpg_fill_plane_buffer()` writes. During
+capture, `tpg_fill_plane_buffer()` passes `params.img_width = tpg_hdiv(tpg, p,
+tpg->compose.width)` (e.g., 1440 bytes for 720-wide 16bpp formats) and the stale
+`params.stride = tpg->bytesperline[p]` (e.g., 1024 bytes) to
+`tpg_fill_plane_pattern()`, whose `memcpy()` writes past the end of the buffer
+(e.g., at offset `15 * 1024 = 0x3c00` in a 16 KiB 4-page allocation, overflowing
+by 416 bytes). A secondary defect in the same branches allows odd heights for
+vertically subsampled formats (e.g., `NV12M`, `YUV420M`) after dividing by
+`factor` (2) or `MAX_ZOOM` (4), bypassing the `rounddown(mp->height, vdiv)`
+invariant enforced in `vivid_try_fmt_vid_cap()`.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=22410cdef2f649f80393
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+22410cdef2f649f80393@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: ef834f7836ec ("[media] vivid: add the video capture and output parts")
+
+==================================================================
+BUG: KASAN: vmalloc-out-of-bounds in tpg_fill_plane_pattern+0x5bc/0x1264 drivers/media/common/v4l2-tpg/v4l2-tpg-core.c:-1
+Write of size 1440 at addr ffff8000934fec00 by task vivid-000-vid-c/5075
+
+CPU: 0 UID: 0 PID: 5075 Comm: vivid-000-vid-c Not tainted syzkaller #0 PREEMPT 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+Call trace:
+ show_stack+0x2c/0x3c arch/arm64/kernel/stacktrace.c:499 (C)
+ __dump_stack+0x30/0x40 lib/dump_stack.c:94
+ dump_stack_lvl+0xd8/0x12c lib/dump_stack.c:120
+ print_address_description+0xb0/0x238 mm/kasan/report.c:378
+ print_report+0x68/0x84 mm/kasan/report.c:482
+ kasan_report+0x8c/0xc4 mm/kasan/report.c:595
+ check_region_inline mm/kasan/generic.c:-1 [inline]
+ kasan_check_range+0x17c/0x1ac mm/kasan/generic.c:200
+ __asan_memcpy+0x54/0x84 mm/kasan/shadow.c:106
+ tpg_fill_plane_pattern+0x5bc/0x1264 drivers/media/common/v4l2-tpg/v4l2-tpg-core.c:-1
+ tpg_fill_plane_buffer+0xcd4/0x1ae0 drivers/media/common/v4l2-tpg/v4l2-tpg-core.c:2707
+ vivid_fillbuff drivers/media/test-drivers/vivid/vivid-kthread-cap.c:470 [inline]
+ vivid_thread_vid_cap_tick+0x130c/0x4b58 drivers/media/test-drivers/vivid/vivid-kthread-cap.c:629
+ vivid_thread_vid_cap+0x6f0/0xe28 drivers/media/test-drivers/vivid/vivid-kthread-cap.c:767
+ kthread+0x304/0x3d4 kernel/kthread.c:436
+ ret_from_fork+0x10/0x20 arch/arm64/kernel/entry.S:854
+
+The buggy address belongs to a 4-page vmalloc region starting at 0xffff8000934fb000 allocated at vb2_vmalloc_alloc+0xf8/0x304 drivers/media/common/videobuf2/videobuf2-vmalloc.c:47
+The buggy address belongs to the physical page:
+page: refcount:2 mapcount:1 mapping:0000000000000000 index:0x0 pfn:0x131233
+flags: 0x5ffc00000000000(node=0|zone=2|lastcpupid=0x7ff)
+raw: 05ffc0000
+raw: 05ffc00000000000 0000000000000000 fffffdffc3c48cc8 0000000000000000
+raw: 0000000000000000 0000000000000000 0000000200000000 0000000000000000
+page dumped because: kasan: bad access detected
+
+Memory state around the buggy address:
+ ffff8000934fef00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+ ffff8000934fef80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+>ffff8000934ff000: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+                   ^
+ ffff8000934ff080: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+ ffff8000934ff100: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+==================================================================
+Unable to handle kernel paging request at virtual address ffff80009382d000
+KASAN: probably user-memory-access in range [0x000000049c168000-0x000000049c168007]
+Mem abort info:
+  ESR = 0x0000000096000047
+  EC = 0x25: DABT (current EL), IL = 32 bits
+  SET = 0, FnV = 0
+  EA = 0, S1PTW = 0
+  FSC = 0x07: level 3 translation fault
+Data abort info:
+  ISV = 0, ISS = 0x00000047, ISS2 = 0x00000000
+  CM = 0, WnR = 1, TnD = 0, TagAccess = 0
+  GCS = 0, Overlay = 0, DirtyBit = 0
+swapper pgtable: 4k pages, 48-bit VAs, pgdp=00000002193fe000
+[ffff80009382d000] pgd=0000000000000000, p4d=100000021f734003, pud=100000021f735003, pmd=10000001059ef403, pte=0000000000000000
+Internal error: Oops: 0000000096000047 [#1]  SMP
+Modules linked in:
+CPU: 1 UID: 0 PID: 5075 Comm: vivid-000-vid-c Tainted: G    B               syzkaller #0 PREEMPT 
+Tainted: [B]=BAD_PAGE
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+pstate: 23400005 (nzCv daif +PAN -UAO +TCO +DIT -SSBS BTYPE=--)
+pc : __pi_memcpy_generic+0x158/0x22c arch/arm64/lib/memcpy.S:175
+lr : __asan_memcpy+0x68/0x84 mm/kasan/shadow.c:109
+sp : ffff80009acf7590
+x29: ffff80009acf7590 x28: 000000000000000f x27: ffff8000982aa000
+x26: 000000000000000f x25: 0000000000000001 x24: ffff8000982aa000
+x23: ffff8000982aa000 x22: ffff800083bad30c x21: ffff80009382cc00
+x20: ffff8000982aa000 x19: 00000000000005a0 x18: 1fffe000359cae30
+x17: 0000000000000003 x16: ffff8000898f7000 x15: 1080108010801080
+x14: 0000000000000000 x13: 40d3406340d34063 x12: 40d3406340d34063
+x11: 227222d3227222d3 x10: 40d3406340d34063 x9 : 40d3406340d34063
+x8 : 40d3406340d34063 x7 : 40d3406340d34063 x6 : 40d3406340d34063
+x5 : ffff80009382d1a0 x4 : ffff8000982aa5a0 x3 : ffff80009382cfc0
+x2 : 0000000000000150 x1 : ffff8000982aa400 x0 : ffff80009382cc00
+Call trace:
+ __pi_memcpy_generic+0x158/0x22c arch/arm64/lib/memcpy.S:174 (P)
+ tpg_fill_plane_pattern+0x5bc/0x1264 drivers/media/common/v4l2-tpg/v4l2-tpg-core.c:-1
+ tpg_fill_plane_buffer+0xcd4/0x1ae0 drivers/media/common/v4l2-tpg/v4l2-tpg-core.c:2707
+ vivid_fillbuff drivers/media/test-drivers/vivid/vivid-kthread-cap.c:470 [inline]
+ vivid_thread_vid_cap_tick+0x130c/0x4b58 drivers/media/test-drivers/vivid/vivid-kthread-cap.c:629
+ vivid_thread_vid_cap+0x6f0/0xe28 drivers/media/test-drivers/vivid/vivid-kthread-cap.c:767
+ kthread+0x304/0x3d4 kernel/kthread.c:436
+ ret_from_fork+0x10/0x20 arch/arm64/kernel/entry.S:854
+Code: a9022468 a9422428 a9032c6a a9432c2a (a984346c) 
+---[ end trace 0000000000000000 ]---
+----------------
+Code disassembly (best guess):
+   0:	a9022468 	stp	x8, x9, [x3, #32]
+   4:	a9422428 	ldp	x8, x9, [x1, #32]
+   8:	a9032c6a 	stp	x10, x11, [x3, #48]
+   c:	a9432c2a 	ldp	x10, x11, [x1, #48]
+* 10:	a984346c 	stp	x12, x13, [x3, #64]! <-- trapping instruction
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
