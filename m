@@ -1,54 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798276716;
-	b=aglxaVGyQVc/meodGprxV3VfJ9eXzuNbu85Jy9Vq13aOSz0r6wxUtsTwjwZM3Sqs75Vw
-	 PnCexf+kNs1Ozr+eeoWGIZLhNe2zUD3N+vQrU+r2WqLUzcty2gQQplVkzMW2apVMa23HP
-	 3qs6ZCdmfgKMzpQT2oOmDDMZa0JMCqa0dL007WicV7woYKfFe1WLWgCriC7oZm6qnAs7q
-	 lhg6cZqYe64PMs5CAX2xfxUBUG+EPOjgDHFLiKuyE4EEDoDtdE1sMQHuqg5N68jqvqBfi
-	 dx7JAQwmgIRde3hrqYoFGLetbpxqpYH1b3lc0Jn9so/Za0kzkP5u7jnFny8ducV5ZYw==
+	t=1798276793;
+	b=j4A6UE9Ozs4whV97AhrXZPxBk+cfc0ERQoqwhDf/PsRFM/WY6wskQHQKhKjYjQXrewm4
+	 U9tXb7HLTlsDAZl8CgoT14jptOps6Kv/ecoXmiyTmdDY2mKJah7u5npdhYRktzSNp+xDd
+	 7LjUu0IRBorzgpOTV9cKuF/QkgIPvTCYnsJ5nulAKaLTJICeBsFRX7lPtBJjn57GabLVr
+	 ObA8Li9/15MrcCl4hG5eGJExkZICaLa7eldxPzdL8QzKux++ygcH1GEu5euVMDhlmtCBZ
+	 OiMsApYZJVs6Orq73zReEbIb0cFBHRQOdp7mYlQHTwwG3Wn7BabddeKdY4ZUR/TDmQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798276716;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=ZDGiAL7/Vle5aPqSD/cMASRMC1+Tylfzd3ZMXXlntis=;
-	b=dGB038ILfU69NYdhSJ1njnAbQAKTUCmAfWFiuLqk/LP1yN2qFrphpwtv+me10t9UQN8M
-	 3FAJLy8oVmppCiL5NaxLcnA6hZEvv62AWxFqKsPZ6ryejOn3akbr3uqqC07VCbrUPRNSq
-	 nkw/ZrUmPcnyjRqKsrRBxnb6J0AP4mSlTmURedHDY826NK2VcPRGloWgtRpl7L6nZ3Pa6
-	 UAhtjruuFGEKwhvX8WocAkcK8Tj/+COO3vQTHf3qBqX8Gj0NHa2wlRc9APzA7nBWhPkNO
-	 ulg0wBRIs2cq1aTZt+3LIkeAOn0Er4e9MPGYKEk4IHMo82ACu3+Xo0jRB3xyDp4nOhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798276793;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=ukkh7F86kDXLdORcRYsQ+32VAc5hGl22MgjJ4UJMuUc=;
+	b=3AYJjNz7I1IkEj/z8yF6Qwwk6O8cJBUb+/YYEq4Nk5PuNoInnnFc4tJIdbDiYeOS6/DP
+	 CjYrgiZY1WjZtus06tkXL1MLxnm97XNpo8XVHZvHA4Cc762sP96qQgJZik6nPe+HKsb6H
+	 7gFbBRPSZy9ok7tm8eeflBzV0tPe4EHc4jIj6Jxich1ewTrkA5Gh2CtRPrhbk3PBqQDq7
+	 oHp7fhMgQePQCQrazSlRD/6I2ocLn7A8JPI9ueTYgHwlZBJhbAEIrGQSCkyPPWXuv7pjW
+	 bXLSqsHbchw8srJrBVi9l7mGiF+fYs3z93Wo488Cdu2gqGiPAulRzBvEXyY6jG1sTOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.69
-Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jFUIATHJ;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB855606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 09:18:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB855606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-8628955a085so6370695a34.3
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 01:18:35 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798276715; x=1798881515;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZDGiAL7/Vle5aPqSD/cMASRMC1+Tylfzd3ZMXXlntis=;
-        b=Dm3522vKLhM0BiiOwK2KhdOULZN5H95r/ga9gSoSxCKip9+b+rFg4puXLQ23li4p1y
-         asv/3liiWwiNbihj6MvaJFWyGPNSCLZ4/RaZ4JZRn1VaCdaXKw3vUnbPuqXDKCAQkRHV
-         Ipg039KTuhA+HVNbz/S4RHDLWU10PLCJ40FjYbuUz+wp5I02+HLXMLZNisCt7++dEpmY
-         bxDAGZgWT3WLAKFYSfHoowAsKAKY11Jz0YD8apVhR3voIvhb7RjUUrOQJt4SgddItDT8
-         RMgqACJILI+2+73MlPYJl5Gfyd3QMu/IqBNzk3PIIf2KEd+jaKXEKJCXvWamS16EJbYa
-         0oOA==
-X-Forwarded-Encrypted: i=1; AL+hErFVN/CWO8ErJfZXLEaC4e/9HCnXpS7p89rIgfQQER4JbHAfKqkl1i7CvqGRIWlLfhAmgAP7RHwbqUPHdF4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFbg3AwNq0BJw3ZYZtmn2+X03Z0l6qax64i1X2c+1hMbPKSAR3q
-	Wtt4XRLgXlMMSkyiteBk+nv5Ei7sNU8Q9LPdP1NdTW+L1fIK/vbQVFSo4s5pgj1y9FlqJ8T2Hmb
-	zlqIXQtcKMi9rT8rBM/kM661ROJCF9JZqqmJRsWz3I3SVkpRW4z5dLjMLQx8=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 535A9606A323
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 09:19:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 535A9606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jFUIATHJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798276791; x=1829812791;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=FcKGg4Yo/MSBD0THkN0dTRJ3LVMYg02pNrj/xJUaFrI=;
+  b=jFUIATHJa9PbLgWmOSh1PNi7oTKdK1lvjmczeaafoBOk7LaV0PCm5oOS
+   4K7KyZnWVJ2lSDT0UxaIsLYgUJD5QxQNB+o7uSA1X1V0te5vRTeoTcZ2j
+   SgUadZGSgdsPrBIBp+a2K5cBV/RSbVw6FsnW/TZEmUEQ81RK4bo2CNWwC
+   RJzKNhmu88t5NdtBTa3QgsHnKlcymoxMI4nPQplPsgSKlLTVvGHNYXi3U
+   enZGcpEa7Zgsg9SINTmkt3ERP+89G2QGwmqsBxhuDe4L0lPN5ACgRiJSh
+   g0/np1R1kbOyjZiGChBfzyCv/+w93jD6h02XfiHAdKUGe1lH2Rec9B265
+   Q==;
+X-CSE-ConnectionGUID: 61tq1jZuSR26XNm0sgfyzA==
+X-CSE-MsgGUID: gmCIlDnaSOGENtOXB1ca+g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="2057450"
+X-IronPort-AV: E=Sophos;i="6.29,128,1794902400"; 
+   d="scan'208";a="2057450"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 26 Dec 2026 01:19:51 -0800
+X-CSE-ConnectionGUID: LHWkYWyRRxKSKZmtzY9Tkw==
+X-CSE-MsgGUID: sBJSHN7zRXiusTQWa296ww==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,128,1794902400"; 
+   d="scan'208";a="19718892"
+Received: from lkp-server01.sh.intel.com (HELO b8d787386343) ([10.239.97.150])
+  by orviesa003.jf.intel.com with ESMTP; 26 Dec 2026 01:19:48 -0800
+Received: from kbuild by b8d787386343 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xhNwI-00000000Buh-0wR8;
+	Sat, 26 Dec 2026 09:19:46 +0000
+Date: Sat, 26 Dec 2026 17:18:57 +0800
+From: kernel test robot <lkp@intel.com>
+To: Andrey Zakharov <dedemorow@gmail.com>, linkinjeon@kernel.org,
+	sj1557.seo@samsung.com
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	yuezhang.mo@sony.com, exfat@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] exfat: add KUnit tests for checksums, timestamps and
+ names
+Message-ID: <20261226171209.SphGBNEV-lkp@intel.com>
+References: <20261225130613.391157-1-dedemorow@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,163 +85,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:3c4c:b0:583:50ec:bb21 with SMTP id
- 5614622812f47-5899c4c01e1mr13997004b6e.22.1798276714804; Sat, 26 Dec 2026
- 01:18:34 -0800 (PST)
-Date: Sat, 26 Dec 2026 01:18:34 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2f866a.cb0b2b3a.6cf20.0062.GAE@google.com>
-Subject: [syzbot] [media?] BUG: spinlock bad magic in dvb_frontend_release
-From: syzbot <syzbot+411cc3d819cd0e8ae553@syzkaller.appspotmail.com>
-To: hverkuil+cisco@kernel.org, linux-kernel@vger.kernel.org, 
-	linux-media@vger.kernel.org, max@duempel.org, mchehab@kernel.org, 
-	mchehab@s-opensource.com, ribalda@chromium.org, 
-	syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261225130613.391157-1-dedemorow@gmail.com>
 
-Hello,
+Hi Andrey,
 
-syzbot found the following issue on:
+kernel test robot noticed the following build warnings:
 
-HEAD commit:    19ccdec18fd3 Merge tag 'for-v7.5' of git://git.kernel.org/..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=16b61365580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=b3f1e1c92b3ef8ea
-dashboard link: https://syzkaller.appspot.com/bug?extid=411cc3d819cd0e8ae553
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=13feda87580000
+[auto build test WARNING on next-20261221]
+[also build test WARNING on linus/master v7.4]
+[cannot apply to brauner-vfs/vfs.all v7.4 v7.4-rc7 v7.4-rc6]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-The issue was bisected by AI to:
+url:    https://github.com/intel-lab-lkp/linux/commits/Andrey-Zakharov/exfat-add-KUnit-tests-for-checksums-timestamps-and-names/20261225-160613
+base:   next-20261221
+patch link:    https://lore.kernel.org/r/20261225130613.391157-1-dedemorow%40gmail.com
+patch subject: [PATCH v2] exfat: add KUnit tests for checksums, timestamps and names
+config: hexagon-allmodconfig (https://download.01.org/0day-ci/archive/20261226/20261226171209.SphGBNEV-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261226/20261226171209.SphGBNEV-lkp@intel.com/reproduce)
 
-commit fe35637b0a9f8837a63ec4ffc52831de2af98fe4
-Author: Max Kellermann <max@duempel.org>
-Date:   Mon Jul 4 12:08:51 2016 +0000
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261226171209.SphGBNEV-lkp@intel.com/
 
-    [media] dvb_frontend: eliminate blocking wait in dvb_unregister_frontend()
+All warnings (new ones prefixed by >>):
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=94c4469d-0bc5-41e3-a2cf-3bb4c16d800d
-
-AI-generated root cause summary:
-Use-after-free of `struct dvb_adapter` (`fe->dvb`) in `dvb_frontend_release()`
-when a DVB device disconnects while userspace still holds an open frontend file
-descriptor. Unlike `dvb_dmxdev_release()` and `dvb_ca_en50221_release()`,
-`dvb_unregister_frontend()` never waits on `dvbdev->wait_queue` for active users
-(`dvbdev->users`) to close, and `struct dvb_adapter` has no reference count
-(`dvb_unregister_adapter()` only unlinks it from `dvb_adapter_list`). USB DVB
-drivers (e.g., `dvb-usb`, `dvb-usb-v2`, `as102`, `ttusb-budget`, `ttusb-dec`,
-`flexcop-usb`) immediately free their device struct containing the embedded
-`struct dvb_adapter` on disconnect. When the orphaned frontend fd is later
-closed (`do_exit()` -> `__fput()` -> `dvb_frontend_release()`), line 2942 calls
-`mutex_lock(&fe->dvb->mdev_lock)` on freed/reallocated memory, triggering
-`spinlock bad magic` (`.magic: ffffffff`) on the `rt_mutex` `wait_lock` and a
-cascading `UBSAN: array-index-out-of-bounds` in `decode_tail()` from the
-corrupted `qspinlock` tail value.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=411cc3d819cd0e8ae553
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+411cc3d819cd0e8ae553@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: fe35637b0a9f ("[media] dvb_frontend: eliminate blocking wait in dvb_unregister_frontend()")
-
-BUG: spinlock bad magic on CPU#0, syz-executor229/6030
- lock: 0xffff888026248100, .magic: ffffffff, .owner: <none>/-1, .owner_cpu: -1
-CPU: 0 UID: 0 PID: 6030 Comm: syz-executor229 Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- spin_bug kernel/locking/spinlock_debug.c:78 [inline]
- debug_spin_lock_before kernel/locking/spinlock_debug.c:86 [inline]
- do_raw_spin_lock+0x1e5/0x2f0 kernel/locking/spinlock_debug.c:115
- __raw_spin_lock_irqsave include/linux/spinlock_api_smp.h:156 [inline]
- _raw_spin_lock_irqsave+0x4c/0x60 kernel/locking/spinlock.c:181
- rt_mutex_slowlock+0xe9/0x780 kernel/locking/rtmutex.c:1826
- __rt_mutex_lock kernel/locking/rtmutex.c:1842 [inline]
- __mutex_lock_common kernel/locking/rtmutex_api.c:562 [inline]
- mutex_lock_nested+0x163/0x1d0 kernel/locking/rtmutex_api.c:580
- dvb_frontend_release+0x1c2/0x4d0 drivers/media/dvb-core/dvb_frontend.c:2942
- __fput+0x41a/0xa70 fs/file_table.c:512
- fput_close_sync+0x11f/0x240 fs/file_table.c:618
- filp_close_sync fs/open.c:1632 [inline]
- __do_sys_close fs/open.c:1655 [inline]
- __se_sys_close+0xa2/0x160 fs/open.c:1642
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7fcec7d7068e
-Code: 08 0f 85 45 ec ff ff 49 89 fb 48 89 f0 48 89 d7 48 89 ce 4c 89 c2 4d 89 ca 4c 8b 44 24 08 4c 8b 4c 24 10 4c 89 5c 24 08 0f 05 <c3> 90 41 57 41 56 4d 89 c6 41 55 4d 89 cd 41 54 55 53 48 83 ec 08
-RSP: 002b:00007ffe1aec66d8 EFLAGS: 00000246 ORIG_RAX: 0000000000000003
-RAX: ffffffffffffffda RBX: 000055558d913400 RCX: 00007fcec7d7068e
-RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000044
-RBP: 0000000000000044 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000100
-R13: 00007ffe1aec6bf0 R14: 00007ffe1aec6c00 R15: 00007ffe1aec69f0
- </TASK>
-------------[ cut here ]------------
-UBSAN: array-index-out-of-bounds in kernel/locking/qspinlock.h:68:9
-index 16382 is out of range for type 'unsigned long[8]'
-CPU: 0 UID: 0 PID: 6030 Comm: syz-executor229 Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- ubsan_epilogue+0xa/0x30 lib/ubsan.c:233
- __ubsan_handle_out_of_bounds+0xe8/0xf0 lib/ubsan.c:455
- decode_tail kernel/locking/qspinlock.h:68 [inline]
- __pv_queued_spin_lock_slowpath+0xaf3/0xbc0 kernel/locking/qspinlock.c:307
- pv_queued_spin_lock_slowpath arch/x86/include/asm/paravirt-spinlock.h:37 [inline]
- queued_spin_lock_slowpath arch/x86/include/asm/paravirt-spinlock.h:71 [inline]
- queued_spin_lock include/asm-generic/qspinlock.h:115 [inline]
- do_raw_spin_lock+0x26c/0x2f0 kernel/locking/spinlock_debug.c:116
- __raw_spin_lock_irqsave include/linux/spinlock_api_smp.h:156 [inline]
- _raw_spin_lock_irqsave+0x4c/0x60 kernel/locking/spinlock.c:181
- rt_mutex_slowlock+0xe9/0x780 kernel/locking/rtmutex.c:1826
- __rt_mutex_lock kernel/locking/rtmutex.c:1842 [inline]
- __mutex_lock_common kernel/locking/rtmutex_api.c:562 [inline]
- mutex_lock_nested+0x163/0x1d0 kernel/locking/rtmutex_api.c:580
- dvb_frontend_release+0x1c2/0x4d0 drivers/media/dvb-core/dvb_frontend.c:2942
- __fput+0x41a/0xa70 fs/file_table.c:512
- fput_close_sync+0x11f/0x240 fs/file_table.c:618
- filp_close_sync fs/open.c:1632 [inline]
- __do_sys_close fs/open.c:1655 [inline]
- __se_sys_close+0xa2/0x160 fs/open.c:1642
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7fcec7d7068e
-Code: 08 0f 85 45 ec ff ff 49 89 fb 48 89 f0 48 89 d7 48 89 ce 4c 89 c2 4d 89 ca 4c 8b 44 24 08 4c 8b 4c 24 10 4c 89 5c 24 08 0f 05 <c3> 90 41 57 41 56 4d 89 c6 41 55 4d 89 cd 41 54 55 53 48 83 ec 08
-RSP: 002b:00007ffe1aec66d8 EFLAGS: 00000246 ORIG_RAX: 0000000000000003
-RAX: ffffffffffffffda RBX: 000055558d913400 RCX: 00007fcec7d7068e
-RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000044
-RBP: 0000000000000044 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000100
-R13: 00007ffe1aec6bf0 R14: 00007ffe1aec6c00 R15: 00007ffe1aec69f0
- </TASK>
----[ end trace ]---
+>> fs/exfat/exfat_test.c:287:13: warning: stack frame size (1608) exceeds limit (1280) in 'exfat_nls_roundtrip_test' [-Wframe-larger-than]
+     287 | static void exfat_nls_roundtrip_test(struct kunit *test)
+         |             ^
+   1 warning generated.
 
 
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+vim +/exfat_nls_roundtrip_test +287 fs/exfat/exfat_test.c
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+   286	
+ > 287	static void exfat_nls_roundtrip_test(struct kunit *test)
+   288	{
+   289		struct exfat_test_ctx *ctx = test->priv;
+   290		static const char * const names[] = {
+   291			"plain.txt", "Mixed Case",
+   292			"\xc3\xa9t\xc3\xa9", "\xf0\x9f\x98\x80 smile",
+   293			"\xe4\xb8\xad\xe6\x96\x87",
+   294		};
+   295		struct exfat_uni_name uni;
+   296		unsigned char out[4 * MAX_NAME_LENGTH + 4];
+   297		int i, lossy, ret;
+   298	
+   299		for (i = 0; i < ARRAY_SIZE(names); i++) {
+   300			ret = exfat_test_to_utf16(ctx, names[i], strlen(names[i]), &uni, &lossy);
+   301			KUNIT_ASSERT_GT(test, ret, 0);
+   302			KUNIT_EXPECT_EQ_MSG(test, exfat_utf16_to_nls(ctx->sb, &uni, out, sizeof(out)),
+   303					    (int)strlen(names[i]), "name %s", names[i]);
+   304			KUNIT_EXPECT_STREQ(test, (char *)out, names[i]);
+   305		}
+   306	}
+   307	
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
