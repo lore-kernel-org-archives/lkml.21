@@ -1,102 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.68
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798261300;
-	b=CBzJ9lktv04+H6IJcG5tScm/E1owbFbK+mnFo5REQTfFM7dFSsPrg+DrYYsNIgQdURev
-	 34XW2Iml9NaBhqi9vbhGoX+N0qqeoytLKO0grsi2DOWOGVWBh8fTit7UHB+9Gm1NtXr/I
-	 3lHSxTZiKgmaOv7BHNotk8LX5IcOuVySrw4Z7XB+BhS/x0cGpbpxiPHeyDVY6tNxYfZwQ
-	 yCNdLdP3bV2r/wnLaVMzw1P+RNNLSbcuNikxhTDcWV8CpvB+kpIdtgk1BACXIM4pFed7r
-	 DlEtG9mgIDiXWBjDIjY6mirlR+44FopRC4KOg1HX/tf3zJvRixbkquyjf4paNMG53IQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798261300;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Mailer:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type;
-	bh=J3kyg4+bAVMQ4a8Pmh2a60nwoY9+9edPQZkQyLN9cy4=;
-	b=BUPJM7h7qJODyXhhE7+A6jSyBng1WrLUXfqmR9gm6BDEP1co9aA+3psoqjWhr9yUZrAC
-	 R6VGn8Gmz3hyM8ABOWEMUwMsUw4B3CrG1Sd1YwbuPcDyaAJSnsmiJWJM+vefoP5GhSVdo
-	 McQZi57QHqimImruU7lRhfKBvFxhhgo/vli5TIugNSryqLXvDjAGdG8yyrrLAXWMULTqn
-	 NbTOx9dX/IEh8cc3fo5YL57HmEThf4tdAXtTqxV/fyLdNyeARI2d5cDjVU0/iNGvMl5kZ
-	 ODEcFsrmGbNs2WkD3wte8ueI9ciP6m+/EIfnOts5owAOHiggMzeA20OqkDhzPTi29rA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ozEqF5nt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.68
-Received: from mail-lr2-f4.google.com (mail-lr2-f4.google.com [74.125.230.68])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798261429;
+	b=wNwzwwKvd3/fOzHTE+oLfPyf3wti4Tq4J0ScqACvCRo5vMlutcRDs2O7iiBMoQqxUEqU
+	 wXJ7v5mKOSRSlEn56CbcUhKWayd2FHdgR3/OiXdtTDleLw6lTJLvo7+wq6T0LlGSnRKbM
+	 BQaE8BWEmktRppO0AbSMD+eUPLgaEp/O8ThwHdOx+4aZsEOPDqayEFeN81pdrOu5C3hUT
+	 u/iFaaFt3hjrrL9yzF9my6NYwOQ7Pg9SprDwL1+aFuT4nWwXx1o+PpEVQfdND8XI/n06Z
+	 03mtlYzy3UAqyTRaYxzzAUDp0nsHqsLsragKvit4+nzThv+Owj/1mWhcI6AuwDoK/fg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798261429;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=GomO6JoQdG9y2V96E3JMPSGVu5ozw7dPYscxUH6Kdzw=;
+	b=RjVoJcoGvjEzFpjSenT9SABgKYnbmm0nn5JtzIZT/Al/7W+Z2kKeKGlsrgBMYORgG5AI
+	 AK/crwKLKQ5csa6HV2/TFaggoBQsYfkml/i5dFPw8vNLV9sbRD5OT3dfIT6+047W1PXKh
+	 4SU3ILY2eWNzQzdp8DLAhW6E72k7zWC/hDUvetU733nRzNlUnRmzo+NzHywEefDs1XAgM
+	 SOu/1gScMX3CV/9F59lUSRW6fBjpz5oGyXR/FABBUkV/qTMDfbFWrFKkTk8Qv8Qj/246v
+	 Bml+4POJN0PXZIIquS5E8CAn7cg8BzjsFXsjgNnx8QAIcBz97JwHfVyWqrTA1sQZ4HQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=H70324Z7;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 413D2606A320
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 05:01:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 413D2606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B112A606A31A;
+	Sat, 26 Dec 2026 05:03:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B112A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ozEqF5nt
-Received: by mail-lr2-f4.google.com with SMTP id 38308e7fff4ca-3c2789ca991so20555271fa.0
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 21:01:39 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798261298; cv=none;
-        d=google.com; s=arc-20260327;
-        b=QKGozzMzbuBDLMscI6irXjmPuCBQfQrf72teyjvPZoP/IuaGrHPJSMfji+8vR4DDl9
-         +/VGt1kmiHdEXXRnU+vAVHzEfowa9zM5vsz12FB3W3wzJbFHljFD0zv/kC0uXiojC3j6
-         IerTE96A3grHUnGM1p42zgtGiOEpT6QDmFNdHHZW+Q2JbTPiMzSVAdPFIMhWdVaaHO9b
-         7cPg4wRjoCJN/sK2Zv7Etv9mtvHbmr7NEdS7VqQold7ZkS3BmeCvOJyukDyBS2yxR1CR
-         edH9xoeQMACrfQEObOQbQ1t+NwszGntv7Tcn3/fz8pzieOXGIybOOQWoc6kC4JV9Rfge
-         N3UA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
-        bh=J3kyg4+bAVMQ4a8Pmh2a60nwoY9+9edPQZkQyLN9cy4=;
-        fh=Pl/mc9ymCAKbXGMVzLdR2Bhg9D7VtlSd1S90HTYZSxY=;
-        b=IM2S2ugYPIb5gNJn61fTC4eTayoN0yHtFCHjK4HN4TiBmAL+Z6qJKx3sIeWZBKkRKU
-         T7hBwfxZITcDjONghdOp0PTbrJyrKZVx2J+Ps0bMqj7ub2t3DGvUWZfDFv/TEdqmapvS
-         44O1hi0byBT0RxRuHymj2lKN78C8XBjTS33aFU2RSuV4LRw4TTaSKNuxRn/YiE9F3Fu0
-         CDq/86MYsfJhjPTX9BQ3g0t7Sqr795caIX8gohKoHORAfT5QMYH+vn0l7G9735k8JBeD
-         XmeaPLKyCY69uDR9mkIuQEq1NzAr4DfCgtR+VBDSY7s95NU7Jh+89tw8ZKR1RrpjWhrW
-         KpUg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798261298; x=1798866098; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=J3kyg4+bAVMQ4a8Pmh2a60nwoY9+9edPQZkQyLN9cy4=;
-        b=ozEqF5nt6hc6HzZFK/gkgxzq6Y9fDBZFBnPBovDHO6021tSmByktDmjSSY8zDQjsaP
-         LF4eY490guW1cU8+WclXP9cOfd2+mK4tBAMmmrSXPAxeCBIGX5zufkNoKAqww/l7NUmx
-         z7Nid/MaLpkeW3iUuLd5SerjHu3q9YF0xrlZk/us65xiS5IEQC0OSb5wS0POSiRXBUfR
-         jznpaGyySCeNyVKqf9YFZwA1kX34z3JBw+/9KmulBeNDgus3YlxP+sl5t7fFc4yC9lIa
-         V80AuWFDfjkChmSwi+2snWnVAiFstJvkP0XuHEQsOulZzdaVGK07CYuL6Z+fhE9Y5TFX
-         mteA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798261298; x=1798866098;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=J3kyg4+bAVMQ4a8Pmh2a60nwoY9+9edPQZkQyLN9cy4=;
-        b=NaobqR4HAKz4FFQ7IqGJVLS6wFSTuYjx2TvjuowvpC8H0LxRG5f2Zp7DuWHPM+qam8
-         hNET/bc2EaW6XAgjz/2hKlW4B2kvJLucPKFZGDaeMUHPx9gKZoEDFIPtcfpNdmVKwEZw
-         vfG2cz6feLyGZ/grH/dsTChzgC4TqYV+SU9hirbflHtSRiJioitZY+xGByRIZzwK6pgz
-         PNWKIIjnTkXK3Wh95ihpcRZeANsNguABF3dDaGDlsXS/BhjkYTKn4tr/Fk4KRuch1Qdj
-         zAs08z6B5KVujWcjZRIBJTTOCoZinkPCPzR/i76j1QqXjG5WQMolnJd5T2Zzc/vJG9hb
-         JWJw==
-X-Forwarded-Encrypted: i=1; AL+hErE9kO8AbWpVpebu3mcqE7mTtawI6UNkldB14pm2H0dpMIvz6BmsMCYgknsCYVIdFw24t4pSJfz9mnb3PNs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGzAgBrMhWnzFKQfN05BZ4g0lb9Qhse8TZ3Ma/Oim94ptHH8POL
-	3y4/Itju2xVCCkXUSqZCShrnPbCbX/ZfxKedH1PpPlmtiJgBUqA1jxxsQ3x90+XkRDikFyRXPie
-	pwOF0Ai7fVQaN9peBhEQOSBUvkNGqs90QvmDnmJPX49qSUFQ=
-X-Gm-Gg: AZFdTZey6BW3ixCsmrxweuIvtp2Ef0msrhrO2Rw/yZr+D8pqXE5E30HLeI78jqoEgk+
-	6ofMptc/nAjuImkcyIbpD825VJG0Ktb6w7PlGLdoewH5Liqb9v6OguOinsm6p6lCxNaIVVO5yUp
-	Zw5Z+fQAv72bWhQzLIx/GtD7K0Fkz40rO94MLY4lKBgDUy95p/Dv+Fs+KK0AniNN/e0lLuoiOY4
-	vcsT9K9AVNaeIUFLLSoQAs7wkSHs3FsNrtnN9a4hf1B7o0/7MSP3CFX+7rGCuwhxYgAg18uO4qn
-	t5qL2Fbiy51rR1wB/Em6MIm8QNQ72cfw6SnThFxsfcHM1qBc3KGNpy96cpSee24j1CKlRnvn4MY
-	8uCT1D+0LQi6j6wCgX5skUpxZob+CZsQFf/uwDqh22hW1nISALKfCZgbwiZ71mEYZXrqVQishjq
-	u/5hJyX6xBMb6GLEKRIpz2ssUzoB13lHHdx/2LAkqgPjJlaCdp
-X-Received: by 2002:a05:651c:a10c:10b0:3af:f419:970f with SMTP id
- 38308e7fff4ca-3c254721a17mr19025651fa.23.1798261298239; Fri, 25 Dec 2026
- 21:01:38 -0800 (PST)
-Received: from 406964657835 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 25 Dec 2026 23:01:37 -0600
-From: Bingxian Yan <yanbingxian86@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=H70324Z7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Go
+	mO6JoQdG9y2V96E3JMPSGVu5ozw7dPYscxUH6Kdzw=; b=H70324Z7qtHysitvQ/
+	EA6XMkkNU/omFkSfxxdbr9itcmlD51DGdPZ4/wsPQ9bhPk/h75st6nDQyf8Mu7Sa
+	M97jROHZd9Gd73FuCjJecu7L5/DHIY24j5KutwLvhbcySXGlObOF0tfsoo0aZ+Dj
+	zjc6FOhHEd9tiuHN3yZgOENIY=
+Received: from niu-virtual-machine.. (unknown [])
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3n+t7Si9rbMFIQw--.11765S2;
+	Sat, 26 Dec 2026 13:03:01 +0800 (CST)
+From: niu xiaolong <n482525715@163.com>
+To: Bjorn Helgaas <bhelgaas@google.com>,
+	Manivannan Sadhasivam <mani@kernel.org>
+Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	linux-pci@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	niu xiaolong <n482525715@163.com>
+Subject: [PATCH] PCI: dw-rockchip: Don't fail suspend if L23 ready times out
+Date: Sat, 26 Dec 2026 13:02:49 +0800
+Message-Id: <20261226050249.3565-1-n482525715@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,62 +68,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 23:01:37 -0600
-X-Gm-Features: Aa3M54q-qzaD9mEpEZm5e6GnwPIgANA9WvNBQUvwol7CVXjt918-fj_-ZOJfx28
-Message-ID: <CAKoTxXOxxhoyP4WLdRqheXURumq3nq+uMaxd6NPfLzqJmnKpVQ@mail.gmail.com>
-Subject: [PATCH] bpf: fix NULL name passed to snprintf() in iter_destroy_kfunc()
-To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Cc: Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, bpf@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3n+t7Si9rbMFIQw--.11765S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJF15Kr47Kr4kWw1DCr1DGFg_yoW8ZF48pa
+	98ArW2yrWUKF4Svr1vka1vvFyfuF9Iv3yDAa4kG342vasIqr1rKry5tFySqr1ftr4rC34j
+	kr4qga4DAFsxAFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piA9N3UUUUU=
+X-CM-SenderInfo: rquyjkysvxiki6rwjhhfrp/xtbC4AVavGsvSoXAzQAA3F
 
-btf_name_by_offset() can return NULL, but iter_destroy_kfunc() passes
-the result to snprintf() as a %s argument without checking it. With
-W=1 and CONFIG_WERROR=y this breaks the build:
+Commit 659ec6aafb18 ("PCI: dwc: Fail system suspend if driver PME_Turn_Off
+fails") made .pme_turn_off() return an error that aborts system suspend.
+Its commit log says that Rockchip only returns an error when PME_Turn_Off
+could not be sent, and that the PME_TO_Ack and L23 ready timeouts remain
+non-fatal.
 
-  kernel/bpf/pads.c:223:39: error: '%s' directive argument is null
+The code doesn't do that. rockchip_pcie_pme_turn_off() ends with "return
+ret", where ret is the result of polling for L23 ready. If an endpoint does
+not get there in time, -ETIMEDOUT is returned and the whole system suspend
+is aborted.
 
-Check the type lookup and the returned name, and return -ENOENT if
-either is missing.
+Return 0 once PME_Turn_Off has been sent, as documented. This also matches
+dw_pcie_suspend_noirq(), which only warns if the link doesn't enter L2.
 
-Fixes: d8ce9b3b2a37 ("bpf: Release iterators and dynptrs in landing pads")
-Signed-off-by: Bingxian Yan <yanbingxian86@gmail.com>
+Fixes: 659ec6aafb18 ("PCI: dwc: Fail system suspend if driver PME_Turn_Off fails")
+Signed-off-by: niu xiaolong <n482525715@163.com>
 ---
- kernel/bpf/pads.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Tested on an RK3568 board with an NVMe SSD (Gen3 x2), using pm_test=platform
+and a test-only hack that forces the L23 ready poll result to -ETIMEDOUT:
+without this patch suspend is aborted with -110, with it suspend and resume
+complete and the SSD is still readable. The timeout was injected; it was not
+seen naturally on this board.
 
-diff --git a/kernel/bpf/pads.c b/kernel/bpf/pads.c
-index b7cb5186fd8c..cee2a58f9c14 100644
---- a/kernel/bpf/pads.c
-+++ b/kernel/bpf/pads.c
-@@ -210,6 +210,7 @@ static s32 iter_destroy_kfunc(struct
-bpf_verifier_env *env, const struct bpf_reg
- {
- 	const struct btf *btf = iter->iter.btf;
- 	const struct btf_type *t = btf_type_by_id(btf, iter->iter.btf_id);
-+	const char *tname;
- 	struct bpf_call_arg_meta meta;
- 	char name[128];
+An AI coding assistant was used to find this bug, write the fix and commit
+message, and run the tests.
 
-@@ -220,7 +221,12 @@ static s32 iter_destroy_kfunc(struct
-bpf_verifier_env *env, const struct bpf_reg
- 			return -ENOENT;
- 		*off = insn->off;
- 	}
--	snprintf(name, sizeof(name), "%s_destroy", btf_name_by_offset(btf,
-t->name_off));
-+	if (!t)
-+		return -ENOENT;
-+	tname = btf_name_by_offset(btf, t->name_off);
-+	if (!tname)
-+		return -ENOENT;
-+	snprintf(name, sizeof(name), "%s_destroy", tname);
- 	return btf_find_by_name_kind(btf, name, BTF_KIND_FUNC);
+ drivers/pci/controller/dwc/pcie-dw-rockchip.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/pci/controller/dwc/pcie-dw-rockchip.c b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
+index fbcd89864..246e9ae81 100644
+--- a/drivers/pci/controller/dwc/pcie-dw-rockchip.c
++++ b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
+@@ -500,7 +500,7 @@ static int rockchip_pcie_pme_turn_off(struct dw_pcie_rp *pp)
+ 	if (ret)
+ 		dev_err(dev, "Failed to get ready to enter L23 message\n");
+ 
+-	return ret;
++	return 0;
  }
+ 
+ static const struct dw_pcie_host_ops rockchip_pcie_host_ops = {
 
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
-2.56.1
+2.47.3
+
