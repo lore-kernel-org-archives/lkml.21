@@ -1,94 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798319107;
-	b=NJZYF+49MahKSfcZ5EdQ7IbcOYLlPGNkADacYPcLPaT1TXUMVGPgMGqNWz7mDJXMA2Kc
-	 aV6LoXyqSluiNIYXOxjTWU5dgMT4licozepeyTQfqGh7x+hUdO4w6W2nPl9EA2rDXRQCX
-	 6rqUTSN9eW6wbkWQkiCmxwwj7nt92LqIGxZWZrBjCEGRhsAUTmkOKTzqOph4cCmsfh1QB
-	 SNOeUR8VFsVxl1nESNPubXCHteS/xzxB2MqOT9BkRvDfxZAowXWbYtRCTUtkKe1N/Upy+
-	 m9dvQTp9oXV6AKFTi3L00vkUubNiEkfyutdOdZhbm3+IMuyMMdOnjtlWmdbUqiE4G5Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798319107;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.169
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798319240;
+	b=EX/EbxE4zyla5B+IpJqwBqSusHfKWJYB49yK3aT3qdk88T24bsN7Ida0B5EjMENzv/5F
+	 V2pqwGXmVLWOLvcc8R3piXYKEvpVx4f1QGpb2Uq97tBWqVhlBUv4VYgkVXHR39VEhOi2d
+	 ddhA0q7DnW0ZEGCd0GWzOQib5aOiMe0aR54NTyXjOGaet3mBHHobSZyxTy4Td5YXmmmuP
+	 +gITIHvmMiFegfkeQ3aJaW6wivNpRFRYD/sXtHA/IkTIQD70f5CG1reu5vHh34DEOXSof
+	 4i3sTNgx3KHFBZR5J2kdqfRCCbaWS/orBaq07Q95UBiT/hC368xFTbi6xsUVGBBHzkQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798319240;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=b0lPHcH6zlbhjgH7DQG4IUnuLHJA+/OeIwsL6jzZwjA=;
-	b=OlBMYbao/5ZhoTdgVQ8ZEvjrKpcvkj1nbAMVVvApottV7ImJFA7SPVmbH03J7dVfitSR
-	 QrM8XzWDuKNjKi4yYwFjhni0GTLS6oDA9eLheGK43Nzg7y5VMWNK1Q4Rx3uXufz2/hxm7
-	 CFb/HDYRxEjRchMnv+0FVM/6hlymICRMeWyoJpMi4RBQ3VDW5+PJcp6bwDkEfCAM6FNQJ
-	 WizuTepEWzCEACOjFrm0NupM22Uv50Bvqv8qf3fich5UK3zz5u18kSF26e0vqclZuq6F0
-	 IpkHBtqvF8H4tLPVof6jWYbAmxK3rfSYSpVtrzspvVB1S1wb1wSE2zWsbmv5GoKBYGg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=PigpHAishVSYNusd+ZiRJ/56IGB+raJBFOwaz2xAIoI=;
+	b=Jzq+7La6cs7bBvRnZL94h/F6nPlBQM8f7Oz6DSec4rwMs3Wqd6zHyE+LH+vnkzxchaFX
+	 lysHv5EqzM7BxarQ2NE0Tn40ChdAWUTQlroZqeLdLq1dty0XwH7x85PEoNY5OO/OnSFVV
+	 GmjdTgsooPCwoUth5bzf6f1FOQIVqjKkUyYRx+uxfIfZdDK83SZ5kVekUCijSd9XMwcIs
+	 ua5mnwH7KqiZomFG+TbFGsfzJ1jcLn4aUEzeZDFsfDWFYr+iM+bwmhNg/7P+nxyEl3ghv
+	 lJExyLhDqEa+j01t71BgMlM2BdYlmaaMUDEwgshfvPfBglHQbsU0UhlfcM88CYxgDlA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k06Mpq7H;
-	arc=none smtp.remote-ip=209.85.167.172
-Received: from mail-oi1-f172.google.com (mail-oi1-f172.google.com [209.85.167.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AitpDUmZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.169
+Received: from mail-oi1-f169.google.com (mail-oi1-f169.google.com [209.85.167.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 310C8606A31F
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 21:05:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 310C8606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E178606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 21:07:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E178606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k06Mpq7H
-Received: by mail-oi1-f172.google.com with SMTP id 5614622812f47-585faccec3dso2453269b6e.1
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 13:05:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AitpDUmZ
+Received: by mail-oi1-f169.google.com with SMTP id 5614622812f47-580417d2c44so2447237b6e.1
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 13:07:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798319238; cv=none;
+        d=google.com; s=arc-20260327;
+        b=fT/FBU6evuFTQXt3CROTnJdLS3+hgje1A3e5KGvVjSAoSiDylhgIx2dE3O/voUCLno
+         TaSfYdmHnzuBXUY0CigfpsUk0BpQBZbNHb+qd9XHPAtpSVuw+5pvSqLSqpXkvitMLHon
+         9yKOkrc7IB30Kopd2KSWH1SbRENDq+Aln4VNqKreHjAO8134ZXkdkQQEIiSTZBJDvcTj
+         WyEmdoVRdAUvWBZrJwRaJp0Qej90PRZt6W88PI8z0d3LqZwdduRQ5gqKKZcP9lWC/XfN
+         zQ4LKuWQLv7yKnmzpkXm/3CqzcKCPcan21KsWLPsGRUkE8v0aw6GhMxcSVGPML3dZ4eh
+         6AZA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=PigpHAishVSYNusd+ZiRJ/56IGB+raJBFOwaz2xAIoI=;
+        fh=eEvEC9VFc7hQ+YlM+ke2HwmZoP2lUAQGKMipmgd3mio=;
+        b=qiTCrGEl4HJ42pBE6C6uuOIHBzx6HGMohPBG5fsIDpO1nTvABpd1DgG2+sd0CJHQu/
+         txG8fg+3OL59Ux87//D+A7jmgSIMVma1WBof8aiHdns7HjHX3GLmTa4EeYhGMsOb+2sB
+         SH26YETl9aPaynvyHFhEejw66bz0UcJd3qWsOXZlpkRXBVXgDtwKoO3jMNSAPEQB+5Lh
+         B0GhHXLqT2y/jSdDb0n8wiu+YT2U2EbaN0fcakTKBELj8KKsdTMizj43lAGVN1mqycta
+         fOmsii8XnlreD7J3ooyY1l6uSq/SkeSBpDjemO1umukp02d2tng9tCHq/0ZGSQZJ5I9P
+         9Vbw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798319106; x=1798923906; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=b0lPHcH6zlbhjgH7DQG4IUnuLHJA+/OeIwsL6jzZwjA=;
-        b=k06Mpq7HsPgxPTU7hVfrrKPWm4ujXdiJWq650oXiEYcw1t24VDAdQTXYgwdyGeDvM4
-         Jkogn6W00lAWe93oZtQLPddRrT7DbILOgt3N5JnEPps75EwJ5uDxt7eaZwHpFb6uZQUe
-         gtTxuQ8XjFQAnQffbvM9opajdMldxzV1Vd18uhJS1uHkAupQLbSjZqCFUzEXKdfcPHuV
-         Iy/0ywYPBppseH720Pk0i4v2+riHr7Fy+HEMmvxYGMzMNEHQzavRXlM+b7mXI+P0ojGf
-         O1QZ4UrjhuSofu+9ZMkcJ8Aw+1ujjMKAj5a1xI83vA3McIRrp9qlgzd7crQQp6cJus4l
-         V4Bg==
+        d=gmail.com; s=20260707; t=1798319238; x=1798924038; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PigpHAishVSYNusd+ZiRJ/56IGB+raJBFOwaz2xAIoI=;
+        b=AitpDUmZmM33Ky8VVtwqAADCPbspLMD8vuwgHhue41xpGrYVZPltsO+DZsJsVyb17i
+         klWs5obpHPzzL4VNBEnXaTZuPAeVht97zd7wycFbxCTQ73ONvIQtOZZO5eOmaQ+1V4D6
+         gKBq+Wqvfu1Hd6egBh/AqLUw/H0t8uzAgjvvnwLeABEf15bI5iKHIeSz1ucTX0tZgae5
+         i5NYadFGNGnWYF1SLy4i7gHNsuGkffjI/da4HA+8DqZG+PcTNyL4VCIu1LXohUl1rii5
+         fsv0hWUBAIEzugUCdRy757snkVqWFywd4722QX9EKMN3B6TUGT3pmrINTo9d/pkCpbTf
+         FVXg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798319106; x=1798923906;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=b0lPHcH6zlbhjgH7DQG4IUnuLHJA+/OeIwsL6jzZwjA=;
-        b=yxAMppvKSzl0+aPi01yVL9TLHxQEXnyCxt/FXVaQsQ9owuKsoteq6j+0bXKwlgxa8K
-         M/w+VHbof3pICWmM347aVcz/gdXXQzoqlgJY4j16zDnFQwpp2GNpE3p62GK0vflqKMqx
-         nY8uLaoucoUO8/H0RLVUNopsF1evwqEN9KT5WHr75DT5uCgukvTw7SKu0K80t05pr5w0
-         VDFi/W5INWSzUaVkmFadG5q2E2yxGlv8IJOE4dBEZNVSoenNIP4XF0wTmR7AqlFt2GpT
-         qgJicoUphkCRjBzqrouon1wZfICUAOjCS1s9XHrWJDFgRB6r7q3AfoMJ4+nqlpWrgzmZ
-         Xj8g==
-X-Forwarded-Encrypted: i=1; AL+hErFRsxFlfcvXntHtUTvl9c4cAo/T1TAb3hDnF5FjwJJ5eNeW0jSDsitV97iNe/POUgoH88kVu0h4HbSYH/0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGwLYvaS1KADvdw8oKPxQbVUsMkVeCK7+q6lmdmzAodDXVKSnzZ
-	KpShEphVXOsSQ5Vht2WFU5+0CPZz4nK+p1+PeoIUdkIdfXzGK0O+mt8G
-X-Gm-Gg: AZFdTZe8kDvTWIM5oxmhH/337MJnF7qFb7JZ1t6xvEICnOKJzgonUQbfU2bw9tbSeAg
-	fG2G1QYkQjDP9EvXWVnKkrk+esUXcBp1UXIqWwvU17Iyin40WWGIi9RKLeXk+cXXve06YR+F5B9
-	0O+m8IvimBdawl3TjAJQI4vF+PS0nR8qQnRSCzsgNA72AFWcSpNqbyQ/6aCAd9PKYi/S0IIFwzm
-	HACCUczxUZ1whaJUzj3c/fochKbIlR9KLQtytZjoe/+tvksOOOeHD3LUVsQj1opRY5XIwfyPr3K
-	n1U4DtLMaSGb5q5PsVECuuaE9gP9XpVpCFA+J2mexa325tzDwjk6FXDMcF+KmmvhNXnh5Ixc+ZW
-	gtyWmUTrer7BuwI4tuN0FqsAN8eAjJrgMTZkxNClhfelW/ue6mT2Nem2M5rjcNKiHFWR/VI9/RL
-	beErh2RIJQyx0wNLzZBY/CcsagQ6PvOpKZFSvVlh29VGrYWBCwBokUpw1xQ/2dqIJEXruOj0ja0
-	L3vIx2wvHSb7HWhGvG3Yeqpp9np1SiHN5lllf6JatMNW/MVVjJAPNEWiGPPc+ukt1vFlzwapdux
-	u6qs8mlQT98x+FqsBjchaGJxA173KUxe1AW/0ykt7rDFWenKrLV2j+c1inyqomZKty9VApUqvqu
-	Vs0htVz00FJQIDM0bbm3Fm0w+myy0Bp5QLgWkmmRFHCAi5NPiT8g=
-X-Received: by 2002:a05:6808:c236:b0:581:4c78:2927 with SMTP id 5614622812f47-5899cabccb5mr11681843b6e.36.1798319106122;
-        Sat, 26 Dec 2026 13:05:06 -0800 (PST)
-Received: from 192.168.1.16 ([2806:230:403e:cd92:7c58:aa46:edba:e])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-58565cad355sm15927019b6e.5.2026.12.26.13.05.05
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 26 Dec 2026 13:05:05 -0800 (PST)
-From: Cole Zill <coleazill@gmail.com>
-To: Ryusuke Konishi <konishi.ryusuke@gmail.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: linux-nilfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Cole Zill <coleazill@gmail.com>,
-	syzbot+dab3cb93879bd14d4b65@syzkaller.appspotmail.com
-Subject: [PATCH] nilfs2: fix link count warning in nilfs_rename()
-Date: Sat, 26 Dec 2026 15:05:02 -0600
-Message-ID: <20261226210502.37797-1-coleazill@gmail.com>
-X-Mailer: git-send-email 2.54.0
+        d=1e100.net; s=20260707; t=1798319238; x=1798924038;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=PigpHAishVSYNusd+ZiRJ/56IGB+raJBFOwaz2xAIoI=;
+        b=WhrO0eE62IlbGhdcUyhL1rxzb6qx8Ngyv7yUYcm6hvx9HJLQLqG2RI/7nVt9BWAa45
+         Z4+pvyeFKxOjvku+7tx/vzUQWDpxkLUNjAOfW5iWsmBB6xc9fQvI/SsI/bAPBo6KKIoy
+         35o2FFXsuYhYGx72wJXiIaaRZjUmyIacB5yfGlWqMRIs4IrQrZdhBYk1/rszgzafLm4n
+         dKsuiRfKumD1Njg/ejMlgjj52w3uU+U3ZrvE6tVIl6MhV5SuXNFFuU5EaB4XQO8+54jm
+         a1K3MkpDlFFoFh2b9tl7Tw2PkZnRCsnGCDtd8MFIHs2COLPDSSe/6VYYwOxsJY+28Kha
+         VLNA==
+X-Forwarded-Encrypted: i=1; AL+hErFGDo4HVe81DAmN7c7tdfAIQTfdSvHX/ES2ox3E6NWIB83RVsw7s2lI2JzXv2jh8EQ6KBLIg+eKGKvzUT4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG9iPLj+TQ8kuniFRettiTf99f5zxio1/BZfDIWLj41eLRntis4
+	t+fYpgKGbi3gfVm1BD0SoCFikmgY8UbDwRvLleQJfA2qfqtS9sQVR20WVqfX7YW5tODwaETp+gV
+	N0c8DUNmbsGiiUOm/E8bnyxapfaUSyJY=
+X-Gm-Gg: AZFdTZf3222Z9sjH5eo0C+1bM3vOvKrsy8DyPZNLl2StbcfkMKywyTY8h8s0whRiTfP
+	/MmuiHl6SJYnA3xc21U5CRC3sgHALxa0jT8EWQTmYbSAfqyL0aUgALe7PqwDzHmV3Z4NJ6xCt8R
+	dSjfNybtgiSy1NmsDlfJipwC5pjqN/b1rarQQb9PC01122aQaopzXCArYzKmUye6tLp047N6SGh
+	mYmkHjRUPUIeru84tWCLo2TPYW649Mw/33LI9y9bzUMdBHoo/vX3KWe1osyMHjSiaZcz0/3HA4I
+	oZ5j3maukBYcafWBwEbQ5AZ1GdPPhGyeCw26MvvkJ1/gm+OJgsCxtXX7Cbrn1hupm2BGAuuB3MC
+	QqDnxehhR4wXIx3pkLbQwek7QWAPzvlgKFeLKH+lhh6grYXPyEOZ7ciLFHSMdM1a8YFjaIN7BlH
+	zd6389SUUFjx6hnOp/
+X-Received: by 2002:a05:6808:10d2:b0:589:6b54:fa9c with SMTP id
+ 5614622812f47-589a3974c2amr13884023b6e.58.1798319238539; Sat, 26 Dec 2026
+ 13:07:18 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,50 +104,265 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261221-sp11-5g-dt-v2-0-88a5dc3ecf74@gmail.com> <20261221-sp11-5g-dt-v2-2-88a5dc3ecf74@gmail.com>
+In-Reply-To: <20261221-sp11-5g-dt-v2-2-88a5dc3ecf74@gmail.com>
+From: Dale Whinham <daleyo@gmail.com>
+Date: Sat, 26 Dec 2026 21:06:41 +0000
+X-Gm-Features: Aa3M54qDVbk5Q9z-BqJM4ZF_z-CeaKksT_fVJyCaOaXyUOVYkzyRMnywnuRwfCM
+Message-ID: <CAFcmK8iynhF3qQFq=Zf_du446G9S4eaR0YVPFH4_HxT-wr_oaA@mail.gmail.com>
+Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: Add Surface Pro 11 5G (LCD and OLED)
+To: jimmie.lin@gmail.com
+Cc: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-When nilfs_rename() overwrites an existing empty directory, it calls
-drop_nlink(new_inode) twice without checking new_inode->i_nlink. On a
-corrupted filesystem image where an empty directory inode has a link
-count less than 2, the second drop_nlink() triggers
-WARN_ON(inode->i_nlink == 0) and underflows i_nlink.
+On Tue, 22 Dec 2026 at 02:55, Haipeng Lin via B4 Relay
+<devnull+jimmie.lin.gmail.com@kernel.org> wrote:
+>
+> From: Haipeng Lin <jimmie.lin@gmail.com>
+>
+> Add devicetrees for the 5G variants of Surface Pro 11 (Snapdragon):
+> LCD, X1P-64-100 and OLED, X1E-80-100.
+>
+> The 5G variants have a Snapdragon X65 Modem (SDX65 17cb:0308) on pcie5.
+> UEFI powers up the modem and leaves it running (gpio221 VPH load switch
+> and PM8550VE gpio4 power-on high, PERST# released).
+> Windows does not power it on from ACPI, only off or power cycles it.
+>
+> Describe the pcie5 supplies and pins in the common
+> x1-microsoft-denali.dtsi and model the VPH switch there as a boot-on
+> fixed regulator, to keep modem power and the power-on line as left from
+> UEFI (same behavior as X1 CRD, X13s, and SP9 5G). pcie5, its PHY and the
+> regulator stay disabled in the common file. The LCD and OLED 5G board
+> files include the corresponding non-5G board file and enables these
+> nodes, to keep pcie5 or modem rail enablement out of non-5G units.
+>
+> Also add EL2 variants similar to other X1 boards.
+>
+> The pins match the Qualcomm reference design and verified against
+> Windows ACPI and UEFI state:
+>
+> - CLKREQ# on gpio150 (pcie5_clk), pull-up, 2 mA, from the PCIe5 D0
+>   power-engine entry in the DSDT.
+> - PERST# on gpio149, no pull, from the PCIe port helper's per-port
+>   reset list.
+> - WAKE# on gpio151: ACPI exposes only a virtual interrupt for this port,
+>   so this is the reference-design pin.
+> - The modem's VPH load switch enable on gpio221, 4 mA, no pull, as
+>   left from the UEFI.
+>
+> Tested on a Surface_Pro_with_5G_11th_Edition_2077 (LCD): the link
+> trains at Gen3 x2 as under Windows, the modem boots its own firmware
+> into mission mode, and with the matching MHI MBIM channel config it
+> registers and passes data over 5G NR.
+>
+> Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
+> ---
+>  arch/arm64/boot/dts/qcom/Makefile                  |  4 ++
+>  arch/arm64/boot/dts/qcom/x1-microsoft-denali.dtsi  | 71 ++++++++++++++++++++++
+>  .../dts/qcom/x1e80100-microsoft-denali-oled-5g.dts | 24 ++++++++
+>  .../boot/dts/qcom/x1p64100-microsoft-denali-5g.dts | 24 ++++++++
+>  4 files changed, 123 insertions(+)
+>
+> diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+> index 9072da5c3848..e5ba2478587a 100644
+> --- a/arch/arm64/boot/dts/qcom/Makefile
+> +++ b/arch/arm64/boot/dts/qcom/Makefile
+> @@ -570,6 +570,8 @@ x1e80100-medion-sprchrgd-14-s1-el2-dtbs     := x1e80100-medion-sprchrgd-14-s1.dtb x1
+>  dtb-$(CONFIG_ARCH_QCOM)        += x1e80100-medion-sprchrgd-14-s1.dtb x1e80100-medion-sprchrgd-14-s1-el2.dtb
+>  x1e80100-microsoft-denali-oled-el2-dtbs        := x1e80100-microsoft-denali-oled.dtb x1-el2.dtbo
+>  dtb-$(CONFIG_ARCH_QCOM)        += x1e80100-microsoft-denali-oled.dtb x1e80100-microsoft-denali-oled-el2.dtb
+> +x1e80100-microsoft-denali-oled-5g-el2-dtbs     := x1e80100-microsoft-denali-oled-5g.dtb x1-el2.dtbo
+> +dtb-$(CONFIG_ARCH_QCOM)        += x1e80100-microsoft-denali-oled-5g.dtb x1e80100-microsoft-denali-oled-5g-el2.dtb
+>  x1e80100-microsoft-romulus13-el2-dtbs  := x1e80100-microsoft-romulus13.dtb x1-el2.dtbo
+>  dtb-$(CONFIG_ARCH_QCOM)        += x1e80100-microsoft-romulus13.dtb x1e80100-microsoft-romulus13-el2.dtb
+>  x1e80100-microsoft-romulus15-el2-dtbs  := x1e80100-microsoft-romulus15.dtb x1-el2.dtbo
+> @@ -596,5 +598,7 @@ x1p42100-lenovo-thinkbook-16-el2-dtbs       := x1p42100-lenovo-thinkbook-16.dtb x1-el2
+>  dtb-$(CONFIG_ARCH_QCOM)        += x1p42100-lenovo-thinkbook-16.dtb x1p42100-lenovo-thinkbook-16-el2.dtb
+>  x1p64100-microsoft-denali-el2-dtbs     := x1p64100-microsoft-denali.dtb x1-el2.dtbo
+>  dtb-$(CONFIG_ARCH_QCOM)        += x1p64100-microsoft-denali.dtb x1p64100-microsoft-denali-el2.dtb
+> +x1p64100-microsoft-denali-5g-el2-dtbs  := x1p64100-microsoft-denali-5g.dtb x1-el2.dtbo
+> +dtb-$(CONFIG_ARCH_QCOM)        += x1p64100-microsoft-denali-5g.dtb x1p64100-microsoft-denali-5g-el2.dtb
+>  x1p42100-microsoft-sp12in-el2-dtbs     := x1p42100-microsoft-sp12in.dtb x1-el2.dtbo
+>  dtb-$(CONFIG_ARCH_QCOM)        += x1p42100-microsoft-sp12in.dtb x1p42100-microsoft-sp12in-el2.dtb
+> diff --git a/arch/arm64/boot/dts/qcom/x1-microsoft-denali.dtsi b/arch/arm64/boot/dts/qcom/x1-microsoft-denali.dtsi
+> index cc7cbd46c0d7..a545ee86234d 100644
+> --- a/arch/arm64/boot/dts/qcom/x1-microsoft-denali.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/x1-microsoft-denali.dtsi
+> @@ -324,6 +324,29 @@ vreg_wcn_1p9: regulator-wcn-1p9 {
+>                 vin-supply = <&vreg_wcn_3p3>;
+>         };
+>
+> +       /*
+> +        * Switched VPH rail for the SDX65 modem, only populated on 5G SKUs.
+> +        * UEFI powers the modem up and leaves it on.
+> +        * Leave its power-on line (PM8550VE GPIO 4) untouched.
+> +        */
+> +       vreg_wwan: regulator-wwan {
+> +               compatible = "regulator-fixed";
+> +
+> +               regulator-name = "SDX_VPH_PWR";
+> +               regulator-min-microvolt = <3300000>;
+> +               regulator-max-microvolt = <3300000>;
+> +
+> +               gpio = <&tlmm 221 GPIO_ACTIVE_HIGH>;
+> +               enable-active-high;
+> +
+> +               pinctrl-0 = <&wwan_sw_en>;
+> +               pinctrl-names = "default";
+> +
+> +               regulator-boot-on;
+> +
+> +               status = "disabled";
+> +       };
+> +
+>         sound {
+>                 compatible = "qcom,x1e80100-sndcard";
+>                 model = "X1E80100-Microsoft-Surface-Pro-11";
+> @@ -1016,6 +1039,24 @@ wifi@0 {
+>         };
+>  };
+>
+> +/* SDX65 modem, only populated on 5G SKUs which enable pcie5 and its PHY */
+> +&pcie5 {
+> +       vddpe-3v3-supply = <&vreg_wwan>;
+> +
+> +       pinctrl-0 = <&pcie5_default>;
+> +       pinctrl-names = "default";
+> +};
+> +
+> +&pcie5_phy {
+> +       vdda-phy-supply = <&vreg_l3i_0p8>;
+> +       vdda-pll-supply = <&vreg_l3e_1p2>;
+> +};
+> +
+> +&pcie5_port0 {
+> +       reset-gpios = <&tlmm 149 GPIO_ACTIVE_LOW>;
+> +       wake-gpios = <&tlmm 151 GPIO_ACTIVE_LOW>;
+> +};
+> +
+>  &pcie6a {
+>         vddpe-3v3-supply = <&vreg_nvme>;
+>
+> @@ -1258,6 +1299,29 @@ wake-n-pins {
+>                 };
+>         };
+>
+> +       pcie5_default: pcie5-default-state {
+> +               perst-n-pins {
+> +                       pins = "gpio149";
+> +                       function = "gpio";
+> +                       drive-strength = <2>;
+> +                       bias-disable;
+> +               };
+> +
+> +               clkreq-n-pins {
+> +                       pins = "gpio150";
+> +                       function = "pcie5_clk";
+> +                       drive-strength = <2>;
+> +                       bias-pull-up;
+> +               };
+> +
+> +               wake-n-pins {
+> +                       pins = "gpio151";
+> +                       function = "gpio";
+> +                       drive-strength = <2>;
+> +                       bias-pull-up;
+> +               };
+> +       };
+> +
+>         pcie6a_default: pcie6a-default-state {
+>                 perst-n-pins {
+>                         pins = "gpio152";
+> @@ -1309,6 +1373,13 @@ wcn_sw_en: wcn-sw-en-state {
+>                 bias-disable;
+>         };
+>
+> +       wwan_sw_en: wwan-sw-en-state {
+> +               pins = "gpio221";
+> +               function = "gpio";
+> +               drive-strength = <4>;
+> +               bias-disable;
+> +       };
+> +
+>         cam_indicator_en: cam-indicator-en-state {
+>                 pins = "gpio225";
+>                 function = "gpio";
+> diff --git a/arch/arm64/boot/dts/qcom/x1e80100-microsoft-denali-oled-5g.dts b/arch/arm64/boot/dts/qcom/x1e80100-microsoft-denali-oled-5g.dts
+> new file mode 100644
+> index 000000000000..93d6a346e063
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/qcom/x1e80100-microsoft-denali-oled-5g.dts
+> @@ -0,0 +1,24 @@
+> +// SPDX-License-Identifier: BSD-3-Clause
+> +/*
+> + * Copyright (c) 2026 Haipeng Lin <jimmie.lin@gmail.com>
+> + */
+> +
+> +#include "x1e80100-microsoft-denali-oled.dts"
+> +
+> +/ {
+> +       model = "Microsoft Surface Pro 11th Edition (OLED, 5G)";
+> +       compatible = "microsoft,denali-oled-5g", "microsoft,denali-oled",
+> +                    "microsoft,denali", "qcom,x1e80100";
+> +};
+> +
+> +&pcie5 {
+> +       status = "okay";
+> +};
+> +
+> +&pcie5_phy {
+> +       status = "okay";
+> +};
+> +
+> +&vreg_wwan {
+> +       status = "okay";
+> +};
+> diff --git a/arch/arm64/boot/dts/qcom/x1p64100-microsoft-denali-5g.dts b/arch/arm64/boot/dts/qcom/x1p64100-microsoft-denali-5g.dts
+> new file mode 100644
+> index 000000000000..d62c329f9c10
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/qcom/x1p64100-microsoft-denali-5g.dts
+> @@ -0,0 +1,24 @@
+> +// SPDX-License-Identifier: BSD-3-Clause
+> +/*
+> + * Copyright (c) 2026 Haipeng Lin <jimmie.lin@gmail.com>
+> + */
+> +
+> +#include "x1p64100-microsoft-denali.dts"
+> +
+> +/ {
+> +       model = "Microsoft Surface Pro 11th Edition (LCD, 5G)";
+> +       compatible = "microsoft,denali-lcd-5g", "microsoft,denali-lcd",
+> +                    "microsoft,denali", "qcom,x1p64100", "qcom,x1e80100";
+> +};
+> +
+> +&pcie5 {
+> +       status = "okay";
+> +};
+> +
+> +&pcie5_phy {
+> +       status = "okay";
+> +};
+> +
+> +&vreg_wwan {
+> +       status = "okay";
+> +};
+>
+> --
+> 2.56.1
+>
+>
 
-Follow the same pattern as nilfs_rmdir(): warn with nilfs_warn() when
-new_inode->i_nlink != 2 and use clear_nlink(new_inode) instead of
-calling drop_nlink(new_inode) twice, keeping a single drop_nlink()
-for non-directory targets.
+Tested on a non-5G Surface Pro 11 (X1E80100, OLED) to check that moving the
+modem bits into x1-microsoft-denali.dtsi doesn't affect Wi-Fi-only units:
+vreg_wwan, pcie5 and pcie5_phy stay disabled, GPIOs 149-151 and 221 are left
+unclaimed, and Wi-Fi (pcie4) and NVMe (pcie6a) come up as before, with no new
+warnings in the boot log.
 
-Reported-by: syzbot+dab3cb93879bd14d4b65@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=dab3cb93879bd14d4b65
-Fixes: d25006523d0b ("nilfs2: pathname operations")
-Signed-off-by: Cole Zill <coleazill@gmail.com>
----
- fs/nilfs2/namei.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+Tested-by: Dale Whinham <daleyo@gmail.com> # Surface Pro 11 OLED (non-5G)
 
-diff --git a/fs/nilfs2/namei.c b/fs/nilfs2/namei.c
-index 4a65f37533..2aa850e60c 100644
---- a/fs/nilfs2/namei.c
-+++ b/fs/nilfs2/namei.c
-@@ -419,9 +419,16 @@ static int nilfs_rename(const struct mnt_idmap *idmap,
- 			goto out_dir;
- 		nilfs_mark_inode_dirty(new_dir);
- 		inode_set_ctime_current(new_inode);
--		if (old_is_dir)
-+		if (old_is_dir) {
-+			if (unlikely(new_inode->i_nlink != 2))
-+				nilfs_warn(new_dir->i_sb,
-+					   "inconsistent empty directory link count %u (ino=%llu)",
-+					   new_inode->i_nlink,
-+					   (unsigned long long)new_inode->i_ino);
-+			clear_nlink(new_inode);
-+		} else {
- 			drop_nlink(new_inode);
--		drop_nlink(new_inode);
-+		}
- 		nilfs_mark_inode_dirty(new_inode);
- 	} else {
- 		err = nilfs_add_link(new_dentry, old_inode);
--- 
-2.54.0 (Apple Git-157)
-
+Best regards,
+Dale
