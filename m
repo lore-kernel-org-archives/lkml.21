@@ -1,88 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798248252;
-	b=qAn5DuhT0Ggt1K6oqFtNuE8gtV7qZ00GDul6TepIhMcHu7V6pkp8EbtU3CZTCslxW1GY
-	 0vYquaqNYlvPvhxZUE4inXqB1yqufXLgGCwjDiTEUWfHCUz/LAt7Rvf8kL0sVYUKnE8JY
-	 PuGakovzsyXlilTW7xJVqpH12ZrZLsv2hTAsR7hCJ9eU74VIw65VyiFuA+VVCtqPCTlXe
-	 bGjtXI3JQ8628Ni+/Q1VHrQBAQD/5yKA9joDGQxKEpBrctI0T3CH7N2usmyk6s3bHoZar
-	 pkmLU2xYIKcNAVsoLCnZc6cvxof5pgbBWltngk5nSTguaexa5WngrnIEjxQF1W57V4g==
+	t=1798248432;
+	b=sloVO2JRA8/eyDgb3bi9u8cqXo92cn0hUvYdz1UpCbh7y42zGD8JavtZ/pqFPoPHHWtD
+	 QYWDZ3a1DI8vUKUKhNkKf438yRLq1cA48UMq5GidPLRuhm6/V6rWihI8p52yiAgkU/14y
+	 Pt+GTFSXogVEvG/XFNZvjnHy8iRJ41dfj4wQyj831Xv4pc//ZONIbm+0E2cEMCA4OF/HG
+	 /eS/J91B8TigYE9Gxea8skm4e3XBBWyBREy0lIEu6YRy2l/bgD4t/OYs80vO0zWXFoLLJ
+	 PbQeMmsH+BaExHYjAgTPdk6/QKmVy6bCyayR0ItYvkv/Mxvd5CkYR9URKth5n6Kgzbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798248252;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798248432;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=C4/zaCDkTIdX6E0hWno2R+oUJnmAbtrikrhS/7TmwPQ=;
-	b=mYTH5trwZeczyV9+ir0+705ivTjUfUwdepyYp9NkdKjrA4k2D3zJ0iYPdV/AYqayO44n
-	 CoyR/g+0ie2SiDGgoqyAO8o2lxGpCj9GtlZDFiy+Gr+uyRhxS+3qQ9jfu7Q0UmQXCy9cb
-	 6ovbh372odbETJAxKix/1Eat66ScOkc02yGowF7f2y+2tmB7tc50LYW5/ZXxZc4bnU7zK
-	 d2DREwSSTVJ9fl45PXJSwlMnCdOr16l1FvGxKIMRJka+Mt29U67lh8aBreMv+6xe8sILC
-	 TBxLWrqqMsTUQlHFzR8i8GXwa+MKiNHB4Kd9WqeIB5uLklhhGcXqx6EQPmxC3lt31cw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=c24ouE+M4pJ96XvH92gm4ur6WHRLeG5ExowyMqLAatQ=;
+	b=T+P+cvQ3kRjyI2wn1UfRVB0mzDFbUctR2qKBMWG/9uPMdWXwAqbkp1g3Ls5EAqT5Vrjc
+	 nYkt6kUJc9iwXcOTFJmbRW8ZGnyA+sGAVbN0M8WHxVqaI/oE4uM297/NZO5XBj9TqiaUB
+	 YhA7B+2febQFQhJlhHl+3kvPM0SDRK8jf5Iy2oPt7YKLUVbsUHu848DMnvVkR9weCic60
+	 BHJF0V9hY9FpmiGyyuA0iYYWFPcWZ9caGuCfLDZ446xPkek1Y2E/GUDXEf7YJnQe7jx9C
+	 L5ELNpzAIsPdrsIReop0zVJSMSdOyc/xejsCCpUaN/U7Xf2vA3xxQ0Y2n4EGDYKczDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=B3+uMcX7;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dmarc=none header.from=thinkoid.org;
+	spf=none smtp.mailfrom=thinkoid.org;
+	dkim=pass header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ILsbzXtj;
+	arc=none smtp.remote-ip=209.85.219.48
+Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com [209.85.219.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD9A1606A322
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 01:24:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD9A1606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E66B606A320
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 01:27:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E66B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thinkoid.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=thinkoid.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=B3+uMcX7
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bdc46187d0so25857285e9.3
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 17:24:11 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ILsbzXtj
+Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-92106d5371dso51402176d6.1
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 17:27:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798248250; x=1798853050; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=C4/zaCDkTIdX6E0hWno2R+oUJnmAbtrikrhS/7TmwPQ=;
-        b=B3+uMcX74hheWZEyB98bt5kygiRTvQ/j3x1Zk6oRU5ElZo1HIgiRAvFh3f5xSRT811
-         MZVgU8blBHGjaM+XL6lmOHDO4kVmCbIKMuNqAv+47bwaNeTFXJa8m4TbGUqrNcOwoBCV
-         KPAdI26Jcv1ftOYMXvZVXhE//YN//aSdymeOcWd+hyMqxejWhQEPv+NeXPU6qS7W7bql
-         lvjL/rLI5f3L5vB8IatcQl2FWmMwTw9z3AfUGW/dIO/6OLYa9UKNfC3LaFhezyJDuK2Q
-         MP0sc0IjXugbPVVTLoYuVkEUQwBGtvyUHuIg84OmGhUVSdukqAhkykALuJ/Pkxpr2k5Z
-         5JPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798248250; x=1798853050;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=thinkoid-org.20260707.gappssmtp.com; s=20260707; t=1798248426; x=1798853226; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=C4/zaCDkTIdX6E0hWno2R+oUJnmAbtrikrhS/7TmwPQ=;
-        b=Ddic1Hzw1j52Ki/h9gBP3GtEfYo6oU/gjZAaALN2IGBn8Iy+kQgDzeUsiU9Y6oId3q
-         dqiGtTgQthTwq873j5xQHVs8MJ0ylh9MNPaA7YWF2vWTJdmWKPc3C/PHmpO47ViKVO0i
-         eS/lqpQtDufIC2iXEKorWDbGctaja/lnVTRC68u/TcfPXv3Bgi3tWTbwaP//nOltzoJq
-         BAOWRmgl1ZOLX9Gg1baXx3Nu4m4Ji9YDVlKVsj7ZGF4KE0o4V6IpPCqyJt1+frFiMQkP
-         2GjXB5VtDqP5tcB3ms9jBF5HGzBU+I4V0WBaX3EJr84m6HdQTxOnUoxWAt3rmE5yh9dM
-         uq7Q==
-X-Gm-Message-State: AB4q+uFPYZfcKns44di6uS20vXi0BUzHQVmVKWgTHHAwyHeCrlod1G6e
-	t+xx8MMu5ljLGgdj2LVFMxJwVjYvARm87J5y4HyqEHeLhLSUZaarj2+YTpPNf+FzcJA=
-X-Gm-Gg: AZFdTZdgZje7KFPAYdpYfez0L/QDE3aMa7Idi9H2FFejuhur6U46v/cT8r78xhztIWZ
-	G/KpewFgRGVg5D9ZNgn50m1Of6G4/f4m5VbauKGLlB/NtD8OLZDdSxNnpMlqY1zjy2FIUg48Geh
-	5sMnl6ZyrEcJ3XafyLRnZ7SC6smzywJ80Lgor71BQyH0KNu/YukEIhrwi+Rcuxa14Z3OF4kYzwT
-	J910QnZx8oz7XU8E7jn7bNDyKaK5Z42s1z0p6vKYtGHko3EbwDsdP4xozYD9U1eWXIopX9R/sqc
-	8qEYKYsRAa5dB/08w8EfWelUIpLDyugxbcrOpW++7CJ5d36vNX84+wvn9UG2E1b9SJ14ijNt0Io
-	4mfowcG6AeEfkFDErGDCYfelbM0cC/3vSKDrAyAKXaZlNZ3zmWocvpKmxq3gC4y2L89aMmR3Msv
-	lwP1OBK7M/18pOuyCYR+MSpFyehqn8IVWJjJN0YefFyHmhAV+XyCS6qwhp5y0edtjd5Vn4xLf8y
-	O+g7vnBXikEXVhEH+Zz/M1pXO0kBDIHM/TIMDyQ9Fys9e8mn04JgnT9qaC3qOusKsWiQjBD4H/K
-	gVbuSnjyOkzWlYPGcw5QaBJD0RJUcEf5SCO2/DKDWgC6ETiwJRpD1I1onN7RI7k8H/146P55gtg
-	kSI+UlCDX/yxFQwQyocfst3H2feMdCNOycjDzdEqvy5WxWIi2fIbL02Ypz/TaPKVXSiHM/gAlXh
-	xDYfBL4KZMsH8s+gTOfLKFQ+I9jA==
-X-Received: by 2002:a05:600c:3b8b:b0:4bc:39e5:cdd1 with SMTP id 5b1f17b1804b1-4bdcf8913cdmr198171125e9.5.1798248249995;
-        Fri, 25 Dec 2026 17:24:09 -0800 (PST)
-Received: from ?IPV6:2409:8a20:4ac5:d50:d72d:8be3:4778:2a6c? ([2409:8a20:4ac5:d50:d72d:8be3:4778:2a6c])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9edd7ac03sm17714248a91.1.2026.12.25.17.24.04
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 25 Dec 2026 17:24:09 -0800 (PST)
-Message-ID: <69879eb5-ab69-407f-a128-a84eea71c4d8@clyso.com>
-Date: Sat, 26 Dec 2026 02:24:02 +0100
+        bh=c24ouE+M4pJ96XvH92gm4ur6WHRLeG5ExowyMqLAatQ=;
+        b=ILsbzXtjasNOZ2SIO1irWUvNGjhisA81jgISjXuCMm87T/eHk85gx25M2gOTNQ/9r0
+         OoxS4h0khIDgCT9Bt8JOjpb9rQmrwj/cocuBBRz0ou5155mebXgBMOx7hPqbaJn0fzcT
+         joXqRpgM8fPbD8NRsZmXcJ80JQM8DLih8EEGkpFKrHOTrMwX40hVKC726WOGVA5NPPkS
+         voeS6hjwBgZ3LVRbSUR38LEmNwaslVDlnZqknl/0iBG5lAJWi0RNmBBuA+vAbtclgI7d
+         zE40VfcNqiv61Znv7yseFGrldosN8U69bG9/fsvfEqxk3I85f1lK5o7u/tTbaQH8mLmY
+         fN9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798248426; x=1798853226;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=c24ouE+M4pJ96XvH92gm4ur6WHRLeG5ExowyMqLAatQ=;
+        b=CE1AbCHtgDfRM88+4GUV4rNYvAdGOvsiQXR6UvkvT9ERHCykjDjx3DdgA/YPGHmDxv
+         xEO9DO7zX44AMCl1b/FOGh/08MFSwonze+S8mm8ocus0VzDaTsrkAAG2wZHsE9jZ7vLi
+         NT48VOe0MjFkz1/i6rUOxmTWv8KuU5cDRpknNBGQs1LlLZ6L/nJ9FgG47PxEi+sN+WaI
+         t+cfmGc+f9tqir7bPropUqE30fCSOpG/yGVid/RRl0qfb1jj7F6gWQd06aN5pThmW2n3
+         OCkMO7Uzoc08OtyfIXkuvavLCeBcOVS2y2U2bcczxYSeeZGIrSzPhKlz8x5zn2oVZca8
+         c2Tg==
+X-Forwarded-Encrypted: i=1; AL+hErEhWL4E809jIRS7AMiIlyN335PKTigiSMythRCA9F7Txi7E0z+6njWPKRxAY3dXhg3E3QqET3dTwB/dHBk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHHZR6zE12tkUxCzBSRNOaXPnBTpOV7sHYyfjQnaaOtyJ7+4OWc
+	1SLXzIOlcHdDbesWnEXxs33Itml4BmCrN7Yj5FI5ExEGnZuVmlgEJulopTwxlMT4fKU=
+X-Gm-Gg: AZFdTZep5bfh4pArymg0RQqo0iY1HCUOJRDnI6fshYKD/uPjMxxX7J8VUMxPMxQQVKf
+	DHwU03ymK3IpbB+rTBNCb/sqgjngx3w9tWujSb/fYiVzxGxuo0FbjJTTlUE4YOtHlmRs1clw5WD
+	JxfDSjOkw8Bgb45jCWiGSaJ2R/vTZxeKPxGvU9Vdcl6IixFlnou2X5iGjJ4CMakiEeTZsYPe91K
+	8TFfXjNV+O92XOY85pRNGHKGyyyWnJ0NQXHGpfgZDANULzQTdXe+CeOS7+2WaHITuxZwhoRDAfM
+	JPXxkh7mib23FXtkYklHePf3G3eRbkmyC5UfSTIYkeLO33EUNrgrfTT6yhp2sLu3cpGS7b2qDr9
+	ifrPp3+pcQOh4Ne2Pob1aacvUT/H5iVDp/o0IJkdMh481I9N04JbjbBI90geVbyUL6HstvYso/2
+	gkR2ROyC+DE5prFJYDvj7UhE6ytbZsr9PrYaHsr7WN4W4guI01JBSmAbCdzyiBvgMaQsD9hUd1H
+	Zfw+8JJ8PT4mhFSRfXdPLsoCUqGU3YWo8eBCaliz4d3KO4XMiQBR5LN3TY28BX00g8yPpjnBfjb
+	o0cZ2MglRSIdKlfgxTbSx96QahU=
+X-Received: by 2002:ad4:5de1:0:b0:924:729e:afba with SMTP id 6a1803df08f44-9249fdc7b36mr221170586d6.10.1798248426152;
+        Fri, 25 Dec 2026 17:27:06 -0800 (PST)
+Received: from armok ([2605:a601:9b7d:cc00::9])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92490207a86sm139087596d6.37.2026.12.25.17.27.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 17:27:05 -0800 (PST)
+From: Liviu Nicoara <lnicoara@thinkoid.org>
+To: Aleksandrs Vinarskis <alex@vinarskis.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+	Kees Cook <kees@kernel.org>,
+	"Gustavo A . R . Silva" <gustavoars@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Tobias Heider <tobias.heider@canonical.com>,
+	Val Packett <val@packett.cool>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Stephan Gerhold <stephan.gerhold@linaro.org>,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	platform-driver-x86@vger.kernel.org,
+	linux-hardening@vger.kernel.org
+Subject: Re: [PATCH v9 0/3] Introduce EC driver for Snapdragon X1E based Dell XPS 13 9345
+Date: Fri, 25 Dec 2026 20:27:02 -0500
+Message-ID: <20261226012702.13779-1-lnicoara@thinkoid.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261207-dell-xps-9345-ec-v9-0-682283292169@vinarskis.com>
+References: <20261207-dell-xps-9345-ec-v9-0-682283292169@vinarskis.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,64 +119,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 06/11] cachefiles: record on disk that the backing file
- got a hole
-To: Markus Elfring <Markus.Elfring@web.de>, ceph-devel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, netfs@lists.linux.dev,
- Christian Brauner <brauner@kernel.org>, David Howells <dhowells@redhat.com>,
- Paulo Alcantara <pc@manguebit.org>
-Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org
-References: <20261225-cachefiles-state-v1-6-583240f65562@clyso.com>
- <473962f2-2ce4-4fc2-9487-55206e9d8edc@web.de>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <473962f2-2ce4-4fc2-9487-55206e9d8edc@web.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-Hi Markus,
+On Mon, 07 Dec 2026 12:07:09 +0900, Aleksandrs Vinarskis wrote:
+> This series adds Embedded Controller (EC) driver for Dell XPS 13 9345.
 
-Thanks for your feedback so quickly.
+Thanks for doing the teardown and settling the thermistor map.
 
-On 12/25/26 3:10 PM, Markus Elfring wrote:
-> …
->> +++ b/fs/cachefiles/xattr.c
-> …
->> @@ -264,14 +265,20 @@ void cachefiles_prepare_to_write(struct fscache_cookie *cookie)
-> …
->>   	_enter("c=%08x", object->cookie->debug_id);
->>   
->> +	/* Don't let cachefiles_note_hole() replace the marker. */
->> +	nofs_flags = memalloc_nofs_save();
->> +	mutex_lock(&object->size_lock);
->>   	if (!test_bit(CACHEFILES_OBJECT_USING_TMPFILE, &object->flags)) {
-> …
->>   	}
->> +	mutex_unlock(&object->size_lock);
->> +	memalloc_nofs_restore(nofs_flags);
->> +}
-> …
-> 
-> Would you become interested to apply a macro call like “scoped_guard(mutex, &object->size_lock)”?
-> https://elixir.bootlin.com/linux/v7.4/source/include/linux/mutex.h#L253
-> 
+I tested v9 on my XPS 13 9345 (BIOS 2.15.0) on v7.4-rc5 with the merged
+board thermal zones (1738fe52e5fd) carried alongside; 1/3 and 2/3
+applied verbatim and 3/3 applied after re-contexting the pinctrl hunk
+against a local camera carry.
 
-I'd rather keep it as it is.  cachefiles_prepare_to_write() has a single
-exit, so there is no unlock path that a guard would save, and the
-memalloc_nofs_save()/memalloc_nofs_restore() pair around the mutex stays
-open-coded either way.  fs/cachefiles and fs/netfs don't use guard() or
-scoped_guard() anywhere today, and the other four users of size_lock
-take it with mutex_lock()/mutex_unlock(); a fix that is meant for stable
-shouldn't be the place to start a different style.
+1. Probe, IIO labels, and thermal zones: clean.
 
-What do you think ?
+   dell_xps_ec probes and binds to i2c5 (0x3b) with no dmesg warnings
+   or missing-thermistor messages, and b94000.i2c polls steadily
+   (~90-100 IRQ/s). All seven in_temp*_label entries match your
+   teardown table and read within 0.025 C of sys-therm1..7:
 
-Thanks,
-Xiubo
+     in_temp330  lpddr5_therm             40.241 C  (sys-therm1: 40.266)
+     in_temp331  sys_therm2               35.114 C  (sys-therm2: 35.108)
+     in_temp324  vph_pwr_therm            41.534 C  (sys-therm3: 41.541)
+     in_temp325  usb_charger_right_therm  35.084 C  (sys-therm4: 35.090)
+     in_temp326  ssd_conn_therm           36.309 C  (sys-therm5: 36.303)
+     in_temp327  vreg_rtmr0_1p8_therm     32.295 C  (sys-therm6: 32.283)
+     in_temp328  keyboard_therm           40.228 C  (sys-therm7: 40.228)
 
+2. Lid-close interrupt on TLMM 66 (IRQ_TYPE_LEVEL_LOW + IRQF_ONESHOT):
+   not an infinite storm, but a tight burst on every lid transition.
 
+   With handle-lid-switch inhibited and /proc/interrupts sampled every
+   second across a 14 s lid-closed hold:
 
-> Regards,
-> Markus
+   - lid closed:  0 -> 856 in < 1 s, then flat at 856 while closed;
+   - lid opened:  856 -> 1330 (+474) in < 1 s, then flat.
 
+   By comparison, gpio-keys on TLMM 92 counted 2 interrupts total (one
+   close, one open). A later lid-closed suspend/resume cycle counted
+   1,169 on the EC line. So the EC deasserts EC_INT_N on its own after
+   a short active-low pulse, which keeps it from locking up the system,
+   but returning IRQ_HANDLED from the stub handler without clearing the
+   EC event causes Linux to re-enter the threaded handler several
+   hundred times per transition. Either acknowledging the event in the
+   handler, switching the trigger type, or deferring the IRQ request
+   until event handling is implemented would avoid that.
+
+3. Suspend/resume and key-wake behavior:
+
+   The 0xb9 suspend/resume command works well: the capacitive touch row
+   goes dark in deep suspend and comes back cleanly on resume (0.31 s
+   suspend, 0.71 s resume). Over a 29-minute lid-closed deep-sleep run
+   on battery (with USB host wakeups disabled and local RPMh clock
+   fixes), adding dell-xps-ec cut total drain by ~0.18 W (0.78 W down
+   to 0.60 W, 290 mWh over 1747 s asleep).
+
+   The key-wake shutdown from v6 is unchanged on v9: waking from
+   lid-open deep suspend with spacebar delivers no event on the i2c-hid
+   keyboard, while pm8941-pwrkey emits a short KEY_POWER press/release
+   that triggers logind's default HandlePowerKey=poweroff when no
+   desktop holds the power-key inhibitor. Holding
+   "elogind-inhibit --what=handle-power-key" blocks the shutdown and
+   resumes cleanly; lid-open wake via SW_LID is unaffected.
+
+Holding off on Tested-by for now because of (2) and (3), but happy to
+retest v10 once those are settled.
+
+Best,
+Liviu
