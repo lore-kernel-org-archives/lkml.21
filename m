@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798285773;
-	b=pRYPv+gDwwRaItQ95P/3jcKdJp8q/5jQnfwXMjpM6BoMfZnVQCAJVJdvikRJy1JhXnOx
-	 ihh5p08k8z2aB1rYvBmJmTNCGFtjipkeS9Z4rKUCXCbdWNopoChjisxmQgPyTjSVVWNVu
-	 d2ww/zDVYTked7YDZ1NVZ8E+qhmd+E14TUAsBWEwKOKpvXce8LjayIL6i9xTcI6uUy6KF
-	 Gt5e5egDEJ4+JzZlElGIHS9HgyW8x0koleSz1Io2aEU3kdHZ4PCO1OYyf1eYIDSKtwUMP
-	 KjC/wmceBysSpCNbik9zRcI0AGXvpywGSC68hTbwHILjmKV2MFfV8HhuNagIbxxYENQ==
+	t=1798285782;
+	b=CxK00k6GXv03ZIphCzM/9YiwCFhX1YIezMXF5HxgmLdAFDI2HQvtwL49PSssJZEHxOxF
+	 nFVU0ALm4Gx6EBzn/PVXMOwVfSuQXpROelD6ExJO/khXquqMoXpCJYd22j7gLQdW3wsGC
+	 XbuVL26SKHP5VYNWbiRSkwPdmIsth2u4zH97AJcBfjxU/NwdZ6aqKlk2MqiX4qXUzvPzO
+	 sYQdvF8vYVhrRHUQoo0cjCaJssr6hN4CEfAtIJ3ythy/ertjIXBgINIP1h6PzHU6OjA2a
+	 k/q8bZMmjUimTdlI51zymwWg2Ufbs83eC6iFdNkful0rePlzzRMusAOZ2c8Yj5Dx7JQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798285773;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798285782;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=js5rCNGf+Eh/WVC6XZwToncR7FK4ZsvydL9wgbQu8h4=;
-	b=qWCPexCTMtessAN7hUmzzFY1Q4Y8zuIZtK7Tc+FmipuVnsYMZNqqN9NW7q9p1EJY18x0
-	 0ZvLgLiEgeGKZHTMAuM7JwkYzqGaVD5WRlxV1Wu5qnLekemZAnm9X6Hl9vtnHALptFQHr
-	 ZRaLwkRyQJXLO3S6QJ1epqOKB9rGI+kYLDXN4uQy4RqulCU90cJlcYDN/OequjppeiPTj
-	 Or2gSrYHh6lt9tCIpbFgJ+8pbGmx/N4ls5dIBOOBqvYfum3Yhq/hJvyHTKlG8EVLMU7wJ
-	 GK58VykfIsTFGOua2/Md9esHzCT37+7rURz/zsuiTa/OEPZuHPk+5s4KQLENcmpO7Pw==
+	bh=ppE/qUp7viQUEGPG5QbE4JhinEe+sS+Gn5MzcXqFcN0=;
+	b=3fR5fU39LbZpAfHZTYlGrqPAWgAUpPfG2QN2fuj+6yn7A53kOA/6hTiwvYJJ7yjMpxFh
+	 2M/ihve8FVgdLJY1fJ8PagXkvUUHl8/If9k85j2dmh/sAAii1WPVin7pKub5OmMpEZKtu
+	 KvbIHANZwulUCz9piQ85LNVaxuZXqymJNDZoN03ZhV00R35Wk39TXmG29sS9qjkbBDxdU
+	 vdN6IZ3srqzn65cz9x36IXhanFFeUwMbaNoxq/iWdXRUZMPV1K92J4nspTM6tJW4xqTH2
+	 tL6mwIQ88et75kDAtFIkGJ/wK1/uqqDtpjPbN1QHOUJ59HKZRuW0Q1JEuu4WA+NLaUw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VBsdkdCS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=goc8+Kab;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49D87606A689;
-	Sat, 26 Dec 2026 11:49:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4392C606A32A;
+	Sat, 26 Dec 2026 11:49:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VBsdkdCS
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=goc8+Kab
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798285773;
-	b=Vh1QLl9mT1FPo8trFLlmW1pwLTfUy4c7IJHnCeTi+eoFj+eWnRazlxDP0qwWE+54GU7P
-	 5jZG6FlcVJMBUF3yf+2l354ITavYk2FbqaAb60omGJIODHPSf3UzpLErXFQDXRDjYIX5m
-	 vEH/ScdlytOKu8ID6vtsx3cKuT0sfukDaL/PhTVxaK6WrbkcJF+LPAlmGMqMUTTh5o35u
-	 R4TMUGWk8Q8QAWpYachb9mUwR7Wx2Pf+rsSEZPQwXI2ZH3m8YEfzl+kaDexI1FR9POeJv
-	 CTxQfe1V8oql40Ta22h3LZ8gfwH1hornoaTeW2sw7bhuvjPTxBSkzXkCIxdpttYxegg==
+	t=1798285782;
+	b=UtOno0RKuRVwqmMQGXBPAOMStUoUT/BO4iUTbqDb82bnFPoon92sfNGtBdWpyTuWHDLk
+	 +Nw5G5R6M9pBO8CFJl2AXHbTiN98R/4+wjNszfWZ8vH2XNcX9ZiqBihcnQ/ZyJv9RlGJ8
+	 eYci6nHIndV4WnDeAX8i9W7X0u4HUK+7lYofJ3GMpOvjs3EDXCcn4TwVE1LOnnLQGJONk
+	 DB++IRIibrhhaCtPIbggjNTzOSxVQWrOn0R2Sjo/zgUjcOJeUyDO/E/EaoGjKob4j4eLA
+	 yb2SUeMszx+5EodtWSfI8Z/NLZo7usuFx4yMABwWZ+hbl38PQ1vUbm7AYjxJWr3vzVA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798285773;
+	c=relaxed/relaxed; t=1798285782;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=js5rCNGf+Eh/WVC6XZwToncR7FK4ZsvydL9wgbQu8h4=;
-	b=NyG2uzt+MptcVs7H8MbcVkLMIr+99KDYN+ktSU0HH7xdQAQ/h25FSBT7cCv0/ZAVOJeI
-	 IiBhuKWEzwFqpLXqxiF5/+FXTTPxeP00lL1hZPuTh+bVtFKwwJGUPZdOOHJ9ZeuPW/UIk
-	 j5hfzzIq3Aonthi/2qstL4szUuQgMYQ/fS+vzgdXvBVhR5FKjN4/zP8ld5pFeIVgQxV3k
-	 O7PZ0qcEyQSKHsR3ZlpF3Dey/kf4ZOXFDXITPrYO2NHOjjT+OvRwN+iSeEBjc2ymzFzXd
-	 CE8jzeN0qhdI479J6Z1nMUwDtLneSSSzwpCWPUbQ72KtrfDjYlFggzqKYgGTLe/s3cw==
+	bh=ppE/qUp7viQUEGPG5QbE4JhinEe+sS+Gn5MzcXqFcN0=;
+	b=K4MgTvluXAJ3DBPgz35hYnabWZEGwgkYR2MYyS+PvKC2YQaXzu9tSyW4KF72nxeGrjRb
+	 /XDzhUsIKCMBCAq3rauqE3VzXGNQVjJhqjbWzsu99xpcHngIpqt/Opmf1dgEb7KtB85+7
+	 V2ZyBvxo7SBH9nmf7pXleTitQ3h1nIO2xwxHH6YT4ysNp0LgOFBYcSO91IEvFb1xQZrKm
+	 hLmaYJ9pIkwRVLhnyhju1fc4rb6te5ZZUN8dOJOg5PuM7LUcTctGnziUVJgCQmbGl7oY+
+	 U0HUoAhcM6JnLPqD67O77N7hp5wi2avaCACk0FBfY+yIg37p8QP2bu4x6j4MHLU4gCw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CB9CC1F00AE9;
-	Sat, 26 Dec 2026 11:49:31 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8A97E1F000DA;
+	Sat, 26 Dec 2026 11:49:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798285773;
-	bh=js5rCNGf+Eh/WVC6XZwToncR7FK4ZsvydL9wgbQu8h4=;
+	s=k20260515; t=1798285782;
+	bh=ppE/qUp7viQUEGPG5QbE4JhinEe+sS+Gn5MzcXqFcN0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=VBsdkdCSixKJJdCxjN4SZP5m2NvRXKGQm73HubBzrgonnfhjwscNS84OV00VOUyoD
-	 KvMxasNaWZRlBMJQcf4rioK1yYHduoCJN2IqgQsN6I6i+plqIh04XeEtW4yx928Y9+
-	 oZeWRLEq6G1HRiaNE390RvkcrUS7/4CKZeyOmZDjSeL/3P/4K9m6bMc64coqwQq7Xf
-	 uuKN1rQxsLDtlFTHmcZV9tmeIDD5p2xBsTmUk9aLNpHyvvgeHalTG3KcSzt0Fv6Sev
-	 18yYaa83hdBXF59XY/bwcuuenRpXowboTm8Z9EOwiXORUiXKNlsyUuvcETgL1eYWHm
-	 aY9LhKE6k3+Uw==
+	b=goc8+Kabzmoq1wbNAHIUYlyktW8tJAOY/nadNm0zoaDc8WgmwKaVzN7k8HnHc3GUK
+	 xwN+hpO4ffiqtM3/YpQVRvYsCUhy0fktF4nzhKD1rihasSCl1eEwrj1p0JsXo9krNR
+	 wgihB3XaTauCbOcZQL2zvNs6/ppTozI58F7p51riIhnogDfmkSjLzmRxDVrE3kLtOF
+	 zsCg0h9YS35kqVNPbr51Gjw5NbAE7bZ0WO87bH1fWqxxRkVSbi2JU/NfLTDkYb65Q3
+	 Wcu+cw10n1dlkH2mg3FItQnjTkG0T1i4188P/2x2tvIUojmtKIO9/5DqjilVAst25r
+	 +bTKYzX8juHkA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 569B357C7B;
-	Sat, 26 Dec 2026 11:49:31 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 17B1557C7E;
+	Sat, 26 Dec 2026 11:49:41 +0000 (UTC)
 From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Sat, 26 Dec 2026 11:49:33 +0000
-Subject: [PATCH v4 5/5] power: supply: max77843: Report wired charger state
+Date: Sat, 26 Dec 2026 11:49:40 +0000
+Subject: [PATCH v5 1/4] clk: samsung: exynos7: Keep the PERIC bus clocks
+ enabled
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,18 +84,21 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-power-supply-max77843-charger-v4-5-3ed918e7fe64@gmail.com>
-References: <20261226-power-supply-max77843-charger-v4-0-3ed918e7fe64@gmail.com>
-In-Reply-To: <20261226-power-supply-max77843-charger-v4-0-3ed918e7fe64@gmail.com>
-To: lee@kernel.org, sre@kernel.org, krzk@kernel.org, cw00.choi@samsung.com
-Cc: linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-pm@vger.kernel.org, mfd@lists.linux.dev
+Message-Id: <20261226-clk-exynos7-peric-mct-aud-v5-1-7487c87b6e8a@gmail.com>
+References: <20261226-clk-exynos7-peric-mct-aud-v5-0-7487c87b6e8a@gmail.com>
+In-Reply-To: <20261226-clk-exynos7-peric-mct-aud-v5-0-7487c87b6e8a@gmail.com>
+To: krzk@kernel.org, conor+dt@kernel.org, s.nawrocki@samsung.com, 
+ peter.griffin@linaro.org, cw00.choi@samsung.com, bmasney+clk@redhat.com, 
+ robh@kernel.org, sboyd@kernel.org, jbrunet+clk@baylibre.com
+Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ alim.akhtar@samsung.com, linux-clk@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-samsung-soc@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285768; l=16228;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285779; l=2227;
  i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=diOXgKHIWHEfWiSOSmj2j45Yc6ijPf4RnGXDYcADeMo=;
- b=9IDZgbNGm6yVLD+hEtuncxR0oimMxQODMsp6Ijnmh2RB6l+2bmBn2lxEZkUtajyzoIkKewsm6
- /XQ82y/4MABAmt1f3A1IhQSgah6+XJiH+EsUfiJA7G0mA/gatyWv39x
+ bh=cqmvk+3V9MQp+p49r8DwUy1cwFY+YBEO9aEesrE8W1k=;
+ b=Zhzz+J4kL1Mdyh4VZI4ULSh3o+S4+p+G8S9C1T77KOxsJXhlpdMaTeDIX4xY7ri/hZl7VSQ83
+ DmMDwiBy3SHDkARb1Q5h7DpUvp39dfC8jr4RwRQIKpeeXJQ3RYQfSjU
 X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
  pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
 X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
@@ -105,546 +109,54 @@ Content-Transfer-Encoding: 7bit
 
 From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-Bind to the MFD platform device and use the parent's firmware node
-and charger regmap. No separate charger node or interrupt is needed.
+When a PERIC user mux selects its bus clock, releasing the last
+peripheral clock (for example, when suspending a UART or I2C controller)
+can propagate a disable to aclk_peric0_66 or aclk_peric1_66. The next
+register access to that CMU can then hang. Skipping unused clock cleanup
+alone does not prevent this last-user transition.
 
-Report wired CHGIN status, battery presence and health, programmed
-fast-charge current and input current limit. Match the MAX77693
-driver's status and charge-type mapping for top-off and
-high-temperature foldback (both remain charging). Exclude VBUS driven
-by the MUIC in OTG mode from wired input detection.
+These CMUs are registered through CLK_OF_DECLARE via
+samsung_clk_init(NULL, ...) and have no runtime PM device. Keep both
+TOP0 gates critical, matching aclk_ccore_133 and clk-exynos5433, while
+retaining rate propagation as for the other bus clocks. Include their
+enable register in the TOP0 sleep state so a restore also covers the
+two gates.
 
-Poll on a freezable workqueue without acknowledging interrupts or
-writing shared registers, and reschedule immediately on resume so
-changes during suspend are reported promptly. Include role and
-programmed current changes even when the status registers remain
-unchanged. Discard partial samples and ignore unrelated bits. Route
-future changes to the Maxim PMIC maintainers as well as the power
-supply maintainers. Allow COMPILE_TEST builds since MFD_MAX77843
-depends on I2C=y.
-
+Fixes: 3f54fb1e09da ("clk: samsung: exynos7: Correct CMU_PERIC0 clocks names")
+Fixes: 33b8b739ef5e ("clk: samsung: exynos7: Correct CMU_PERIC1 clocks names")
 Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
- MAINTAINERS                             |   1 +
- drivers/power/supply/Kconfig            |  11 +
- drivers/power/supply/Makefile           |   1 +
- drivers/power/supply/max77843-charger.c | 462 ++++++++++++++++++++++++++++++++
- 4 files changed, 475 insertions(+)
+ drivers/clk/samsung/clk-exynos7.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 38fdab4..1f042ea 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -16599,6 +16599,7 @@ F:	drivers/*/max77705*.c
- F:	drivers/clk/clk-max77686.c
- F:	drivers/extcon/extcon-max14577.c
- F:	drivers/extcon/extcon-max77693.c
-+F:	drivers/power/supply/max77843-charger.c
- F:	drivers/rtc/rtc-max77686.c
- F:	include/linux/mfd/max14577*.h
- F:	include/linux/mfd/max77686*.h
-diff --git a/drivers/power/supply/Kconfig b/drivers/power/supply/Kconfig
-index ee7dc5f..0649c40 100644
---- a/drivers/power/supply/Kconfig
-+++ b/drivers/power/supply/Kconfig
-@@ -653,6 +653,17 @@ config CHARGER_MAX77759
+diff --git a/drivers/clk/samsung/clk-exynos7.c b/drivers/clk/samsung/clk-exynos7.c
+index 99e3095..15f4e28 100644
+--- a/drivers/clk/samsung/clk-exynos7.c
++++ b/drivers/clk/samsung/clk-exynos7.c
+@@ -277,6 +277,7 @@ static const unsigned long top0_clk_regs[] __initconst = {
+ 	DIV_TOP0_PERIC1,
+ 	DIV_TOP0_PERIC2,
+ 	DIV_TOP0_PERIC3,
++	ENABLE_ACLK_TOP03,
+ 	ENABLE_SCLK_TOP0_PERIC0,
+ 	ENABLE_SCLK_TOP0_PERIC1,
+ 	ENABLE_SCLK_TOP0_PERIC2,
+@@ -347,10 +348,13 @@ static const struct samsung_div_clock top0_div_clks[] __initconst = {
+ };
  
- 	  If built as a module, it will be called max77759_charger.
+ static const struct samsung_gate_clock top0_gate_clks[] __initconst = {
++	/* CLK_OF_DECLARE CMUs have no runtime PM; keep their bus clocks on. */
+ 	GATE(CLK_ACLK_PERIC0_66, "aclk_peric0_66", "dout_aclk_peric0_66",
+-		ENABLE_ACLK_TOP03, 20, CLK_SET_RATE_PARENT, 0),
++		ENABLE_ACLK_TOP03, 20, CLK_SET_RATE_PARENT |
++		CLK_IS_CRITICAL, 0),
+ 	GATE(CLK_ACLK_PERIC1_66, "aclk_peric1_66", "dout_aclk_peric1_66",
+-		ENABLE_ACLK_TOP03, 12, CLK_SET_RATE_PARENT, 0),
++		ENABLE_ACLK_TOP03, 12, CLK_SET_RATE_PARENT |
++		CLK_IS_CRITICAL, 0),
  
-+config CHARGER_MAX77843
-+	tristate "Maxim MAX77843 battery charger driver"
-+	depends on MFD_MAX77843 || COMPILE_TEST
-+	help
-+	  Say Y or M here to enable support for the battery charger block of
-+	  the Maxim MAX77843 companion PMIC. The driver reports wired input
-+	  status, battery health, charge state and programmed charge and
-+	  input currents. It never writes settings.
-+
-+	  If built as a module, it will be called max77843-charger.
-+
- config CHARGER_MAX77976
- 	tristate "Maxim MAX77976 battery charger driver"
- 	depends on I2C
-diff --git a/drivers/power/supply/Makefile b/drivers/power/supply/Makefile
-index f3c0d10..991bc9b 100644
---- a/drivers/power/supply/Makefile
-+++ b/drivers/power/supply/Makefile
-@@ -87,6 +87,7 @@ obj-$(CONFIG_CHARGER_DETECTOR_MAX14656)	+= max14656_charger_detector.o
- obj-$(CONFIG_CHARGER_MAX77650)	+= max77650-charger.o
- obj-$(CONFIG_CHARGER_MAX77693)	+= max77693_charger.o
- obj-$(CONFIG_CHARGER_MAX77705)	+= max77705_charger.o
-+obj-$(CONFIG_CHARGER_MAX77843)	+= max77843-charger.o
- obj-$(CONFIG_CHARGER_MAX77976)	+= max77976_charger.o
- obj-$(CONFIG_CHARGER_MAX8971)	+= max8971_charger.o
- obj-$(CONFIG_CHARGER_MAX8997)	+= max8997_charger.o
-diff --git a/drivers/power/supply/max77843-charger.c b/drivers/power/supply/max77843-charger.c
-new file mode 100644
-index 0000000..c238849
---- /dev/null
-+++ b/drivers/power/supply/max77843-charger.c
-@@ -0,0 +1,462 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/*
-+ * Battery charger driver for the Maxim MAX77843 companion PMIC
-+ *
-+ * Copyright (C) 2026 Jiang Tianyou <jiangtianyou189@gmail.com>
-+ */
-+
-+#include <linux/array_size.h>
-+#include <linux/bitfield.h>
-+#include <linux/bits.h>
-+#include <linux/container_of.h>
-+#include <linux/dev_printk.h>
-+#include <linux/device.h>
-+#include <linux/device/devres.h>
-+#include <linux/devm-helpers.h>
-+#include <linux/err.h>
-+#include <linux/jiffies.h>
-+#include <linux/mfd/max77693-common.h>
-+#include <linux/mfd/max77843-private.h>
-+#include <linux/minmax.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+#include <linux/pm.h>
-+#include <linux/power_supply.h>
-+#include <linux/property.h>
-+#include <linux/regmap.h>
-+#include <linux/string.h>
-+#include <linux/workqueue.h>
-+
-+#define MAX77843_CHARGER_NAME			"max77843-charger"
-+
-+/* CHG_DTLS_00 (0xB3) */
-+#define MAX77843_CHG_CHGIN_DTLS_MASK		GENMASK(6, 5)
-+#define MAX77843_CHG_CHGIN_DTLS_UVLO		0x00
-+#define MAX77843_CHG_CHGIN_DTLS_WEAK		0x01
-+#define MAX77843_CHG_CHGIN_DTLS_OVP		0x02
-+#define MAX77843_CHG_CHGIN_DTLS_VALID		0x03
-+
-+/* CHG_DTLS_01 (0xB4) */
-+#define MAX77843_CHG_OVER_TEMP_MODE		0x0a
-+#define MAX77843_CHG_WDT_EXPIRED_MODE		0x0b
-+#define MAX77843_CHG_BAT_STATE_MASK		GENMASK(6, 4)
-+
-+/* CHG_CNFG_09 (0xC0) */
-+#define MAX77843_CHG_CHGIN_ILIM_MASK		GENMASK(6, 0)
-+#define MAX77843_CHG_CHGIN_ILIM_MAX_CODE	0x78
-+
-+static const char max77843_charger_model[] = "MAX77843";
-+static const char max77843_charger_manufacturer[] = "Maxim Integrated";
-+
-+struct max77843_chg_state {
-+	u8 status[3];
-+	u8 otg;
-+	u8 fast_current;
-+	u8 input_limit;
-+};
-+
-+struct max77843_charger {
-+	struct delayed_work poll;
-+	struct max77843_chg_state state;
-+	struct regmap *regmap;
-+	struct power_supply *psy;
-+};
-+
-+static int max77843_chg_get_otg(struct max77843_charger *chg, u8 *otg)
-+{
-+	unsigned int mode;
-+	unsigned int mask = MAX77843_CHG_OTG_MASK | MAX77843_CHG_BOOST_MASK;
-+	int ret;
-+
-+	ret = regmap_read(chg->regmap, MAX77843_CHG_REG_CHG_CNFG_00, &mode);
-+	if (ret)
-+		return ret;
-+
-+	*otg = (mode & mask) == mask;
-+	return 0;
-+}
-+
-+static int max77843_chg_get_online(struct max77843_charger *chg, int *val)
-+{
-+	unsigned int reg;
-+	u8 otg;
-+	int ret;
-+
-+	/* In host mode the PMIC itself supplies VBUS. */
-+	ret = max77843_chg_get_otg(chg, &otg);
-+	if (ret)
-+		return ret;
-+	if (otg) {
-+		*val = 0;
-+		return 0;
-+	}
-+
-+	ret = regmap_read(chg->regmap, MAX77843_CHG_REG_CHG_DTLS_00, &reg);
-+	if (ret)
-+		return ret;
-+
-+	*val = FIELD_GET(MAX77843_CHG_CHGIN_DTLS_MASK, reg) ==
-+	       MAX77843_CHG_CHGIN_DTLS_VALID;
-+
-+	return 0;
-+}
-+
-+static int max77843_chg_get_present(struct max77843_charger *chg, int *val)
-+{
-+	unsigned int int_ok, dtls;
-+	int ret;
-+
-+	ret = regmap_read(chg->regmap, MAX77843_CHG_REG_CHG_INT_OK, &int_ok);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_read(chg->regmap, MAX77843_CHG_REG_CHG_DTLS_00, &dtls);
-+	if (ret)
-+		return ret;
-+
-+	*val = (int_ok & MAX77843_CHG_BATP_OK) ||
-+	       !(dtls & MAX77843_CHG_BAT_DTLS);
-+
-+	return 0;
-+}
-+
-+static int max77843_chg_get_status(struct max77843_charger *chg, int *val)
-+{
-+	unsigned int reg;
-+	int ret, online;
-+
-+	ret = regmap_read(chg->regmap, MAX77843_CHG_REG_CHG_DTLS_01, &reg);
-+	if (ret)
-+		return ret;
-+
-+	switch (reg & MAX77843_CHG_DTLS_MASK) {
-+	case MAX77843_CHG_PQ_MODE:
-+	case MAX77843_CHG_CC_MODE:
-+	case MAX77843_CHG_CV_MODE:
-+	case MAX77843_CHG_TO_MODE:
-+	/* Top-off and high-temperature foldback still charge. */
-+	case MAX77843_CHG_HT_MODE:
-+		*val = POWER_SUPPLY_STATUS_CHARGING;
-+		break;
-+	case MAX77843_CHG_DO_MODE:
-+		*val = POWER_SUPPLY_STATUS_FULL;
-+		break;
-+	case MAX77843_CHG_TF_MODE:
-+	case MAX77843_CHG_TS_MODE:
-+		*val = POWER_SUPPLY_STATUS_NOT_CHARGING;
-+		break;
-+	case MAX77843_CHG_OFF_MODE:
-+	case MAX77843_CHG_OVER_TEMP_MODE:
-+	case MAX77843_CHG_WDT_EXPIRED_MODE:
-+		*val = POWER_SUPPLY_STATUS_DISCHARGING;
-+		break;
-+	default:
-+		*val = POWER_SUPPLY_STATUS_UNKNOWN;
-+		break;
-+	}
-+
-+	if (*val == POWER_SUPPLY_STATUS_NOT_CHARGING) {
-+		ret = max77843_chg_get_online(chg, &online);
-+		if (ret)
-+			return ret;
-+		if (!online)
-+			*val = POWER_SUPPLY_STATUS_DISCHARGING;
-+	}
-+
-+	return 0;
-+}
-+
-+static int max77843_chg_get_charge_type(struct max77843_charger *chg, int *val)
-+{
-+	unsigned int reg;
-+	int ret;
-+
-+	ret = regmap_read(chg->regmap, MAX77843_CHG_REG_CHG_DTLS_01, &reg);
-+	if (ret)
-+		return ret;
-+
-+	switch (reg & MAX77843_CHG_DTLS_MASK) {
-+	case MAX77843_CHG_PQ_MODE:
-+	case MAX77843_CHG_TO_MODE:
-+		*val = POWER_SUPPLY_CHARGE_TYPE_TRICKLE;
-+		break;
-+	case MAX77843_CHG_CC_MODE:
-+	case MAX77843_CHG_CV_MODE:
-+	case MAX77843_CHG_HT_MODE:
-+		*val = POWER_SUPPLY_CHARGE_TYPE_FAST;
-+		break;
-+	case MAX77843_CHG_DO_MODE:
-+	case MAX77843_CHG_TF_MODE:
-+	case MAX77843_CHG_TS_MODE:
-+	case MAX77843_CHG_OFF_MODE:
-+	case MAX77843_CHG_OVER_TEMP_MODE:
-+	case MAX77843_CHG_WDT_EXPIRED_MODE:
-+		*val = POWER_SUPPLY_CHARGE_TYPE_NONE;
-+		break;
-+	default:
-+		*val = POWER_SUPPLY_CHARGE_TYPE_UNKNOWN;
-+		break;
-+	}
-+
-+	return 0;
-+}
-+
-+static int max77843_chg_get_health(struct max77843_charger *chg, int *val)
-+{
-+	unsigned int dtls00, dtls01;
-+	int ret;
-+
-+	ret = regmap_read(chg->regmap, MAX77843_CHG_REG_CHG_DTLS_00, &dtls00);
-+	if (ret)
-+		return ret;
-+
-+	if (FIELD_GET(MAX77843_CHG_CHGIN_DTLS_MASK, dtls00) ==
-+	    MAX77843_CHG_CHGIN_DTLS_OVP) {
-+		*val = POWER_SUPPLY_HEALTH_OVERVOLTAGE;
-+		return 0;
-+	}
-+
-+	ret = regmap_read(chg->regmap, MAX77843_CHG_REG_CHG_DTLS_01, &dtls01);
-+	if (ret)
-+		return ret;
-+
-+	switch (dtls01 & MAX77843_CHG_BAT_STATE_MASK) {
-+	case MAX77843_CHG_NO_BAT:
-+		*val = POWER_SUPPLY_HEALTH_NO_BATTERY;
-+		break;
-+	case MAX77843_CHG_LOW_VOLT_BAT:
-+	case MAX77843_CHG_OK_BAT:
-+	case MAX77843_CHG_OK_LOW_VOLT_BAT:
-+		*val = POWER_SUPPLY_HEALTH_GOOD;
-+		break;
-+	case MAX77843_CHG_LONG_BAT_TIME:
-+		*val = POWER_SUPPLY_HEALTH_SAFETY_TIMER_EXPIRE;
-+		break;
-+	case MAX77843_CHG_OVER_VOLT_BAT:
-+		*val = POWER_SUPPLY_HEALTH_OVERVOLTAGE;
-+		break;
-+	case MAX77843_CHG_OVER_CURRENT_BAT:
-+		*val = POWER_SUPPLY_HEALTH_OVERCURRENT;
-+		break;
-+	default:
-+		*val = POWER_SUPPLY_HEALTH_UNKNOWN;
-+		break;
-+	}
-+
-+	return 0;
-+}
-+
-+static int max77843_chg_get_fast_chg_current(struct max77843_charger *chg,
-+					     int *val)
-+{
-+	unsigned int reg, code;
-+	int ret;
-+
-+	ret = regmap_read(chg->regmap, MAX77843_CHG_REG_CHG_CNFG_02, &reg);
-+	if (ret)
-+		return ret;
-+
-+	code = reg & MAX77843_CHG_FAST_CHG_CURRENT_MASK;
-+	if (code <= 2)
-+		*val = MAX77843_CHG_FAST_CHG_CURRENT_MIN;
-+	else
-+		*val = code * MAX77843_CHG_FAST_CHG_CURRENT_STEP;
-+
-+	return 0;
-+}
-+
-+static int max77843_chg_get_input_current_limit(struct max77843_charger *chg,
-+						int *val)
-+{
-+	unsigned int reg, code;
-+	int ret;
-+
-+	ret = regmap_read(chg->regmap, MAX77843_CHG_REG_CHG_CNFG_09, &reg);
-+	if (ret)
-+		return ret;
-+
-+	code = FIELD_GET(MAX77843_CHG_CHGIN_ILIM_MASK, reg);
-+	if (code <= 3) {
-+		*val = MAX77843_CHG_INPUT_CURRENT_LIMIT_MIN;
-+	} else if (code >= MAX77843_CHG_CHGIN_ILIM_MAX_CODE) {
-+		*val = MAX77843_CHG_INPUT_CURRENT_LIMIT_MAX;
-+	} else {
-+		unsigned int quotient = code / 3;
-+		unsigned int remainder = code % 3;
-+
-+		*val = quotient * 100000;
-+		if (remainder == 1)
-+			*val += 33000;
-+		else if (remainder == 2)
-+			*val += 67000;
-+	}
-+
-+	return 0;
-+}
-+
-+static int max77843_chg_get_property(struct power_supply *psy,
-+				     enum power_supply_property psp,
-+				     union power_supply_propval *val)
-+{
-+	struct max77843_charger *chg = power_supply_get_drvdata(psy);
-+
-+	switch (psp) {
-+	case POWER_SUPPLY_PROP_STATUS:
-+		return max77843_chg_get_status(chg, &val->intval);
-+	case POWER_SUPPLY_PROP_ONLINE:
-+		return max77843_chg_get_online(chg, &val->intval);
-+	case POWER_SUPPLY_PROP_PRESENT:
-+		return max77843_chg_get_present(chg, &val->intval);
-+	case POWER_SUPPLY_PROP_CHARGE_TYPE:
-+		return max77843_chg_get_charge_type(chg, &val->intval);
-+	case POWER_SUPPLY_PROP_HEALTH:
-+		return max77843_chg_get_health(chg, &val->intval);
-+	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT:
-+		return max77843_chg_get_fast_chg_current(chg, &val->intval);
-+	case POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT:
-+		return max77843_chg_get_input_current_limit(chg, &val->intval);
-+	case POWER_SUPPLY_PROP_MODEL_NAME:
-+		val->strval = max77843_charger_model;
-+		return 0;
-+	case POWER_SUPPLY_PROP_MANUFACTURER:
-+		val->strval = max77843_charger_manufacturer;
-+		return 0;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static enum power_supply_property max77843_chg_props[] = {
-+	POWER_SUPPLY_PROP_STATUS,
-+	POWER_SUPPLY_PROP_ONLINE,
-+	POWER_SUPPLY_PROP_PRESENT,
-+	POWER_SUPPLY_PROP_CHARGE_TYPE,
-+	POWER_SUPPLY_PROP_HEALTH,
-+	POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT,
-+	POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT,
-+	POWER_SUPPLY_PROP_MODEL_NAME,
-+	POWER_SUPPLY_PROP_MANUFACTURER,
-+};
-+
-+static const struct power_supply_desc max77843_chg_desc = {
-+	.name = MAX77843_CHARGER_NAME,
-+	.type = POWER_SUPPLY_TYPE_USB,
-+	.properties = max77843_chg_props,
-+	.num_properties = ARRAY_SIZE(max77843_chg_props),
-+	.get_property = max77843_chg_get_property,
-+};
-+
-+static int max77843_chg_read_state(struct max77843_charger *chg,
-+				   struct max77843_chg_state *state)
-+{
-+	unsigned int reg;
-+	int ret;
-+
-+	ret = regmap_bulk_read(chg->regmap, MAX77843_CHG_REG_CHG_INT_OK,
-+			       state->status, sizeof(state->status));
-+	if (ret)
-+		return ret;
-+
-+	/* Keep only fields used by the power supply properties. */
-+	state->status[0] &= MAX77843_CHG_BATP_OK;
-+	state->status[1] &= MAX77843_CHG_BAT_DTLS | MAX77843_CHG_CHGIN_DTLS_MASK;
-+	state->status[2] &= MAX77843_CHG_DTLS_MASK | MAX77843_CHG_BAT_STATE_MASK;
-+
-+	ret = max77843_chg_get_otg(chg, &state->otg);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_read(chg->regmap, MAX77843_CHG_REG_CHG_CNFG_02, &reg);
-+	if (ret)
-+		return ret;
-+	state->fast_current = max_t(u8, reg & MAX77843_CHG_FAST_CHG_CURRENT_MASK, 2);
-+
-+	ret = regmap_read(chg->regmap, MAX77843_CHG_REG_CHG_CNFG_09, &reg);
-+	if (ret)
-+		return ret;
-+	state->input_limit = clamp_t(u8, FIELD_GET(MAX77843_CHG_CHGIN_ILIM_MASK, reg),
-+				     3, MAX77843_CHG_CHGIN_ILIM_MAX_CODE);
-+
-+	return 0;
-+}
-+
-+static void max77843_chg_poll(struct work_struct *work)
-+{
-+	struct max77843_charger *chg = container_of(to_delayed_work(work),
-+						    struct max77843_charger, poll);
-+	struct max77843_chg_state state = {};
-+	int ret;
-+
-+	ret = max77843_chg_read_state(chg, &state);
-+	if (!ret && memcmp(&state, &chg->state, sizeof(state))) {
-+		chg->state = state;
-+		power_supply_changed(chg->psy);
-+	}
-+
-+	queue_delayed_work(system_freezable_wq, &chg->poll, 5 * HZ);
-+}
-+
-+static int max77843_chg_probe(struct platform_device *pdev)
-+{
-+	struct max77693_dev *max77843 = dev_get_drvdata(pdev->dev.parent);
-+	struct power_supply_config psy_cfg = {};
-+	struct device *dev = &pdev->dev;
-+	struct max77843_charger *chg;
-+	int ret;
-+
-+	if (!max77843 || !max77843->regmap_chg)
-+		return -ENODEV;
-+
-+	chg = devm_kzalloc_obj(dev, *chg);
-+	if (!chg)
-+		return -ENOMEM;
-+
-+	chg->regmap = max77843->regmap_chg;
-+	platform_set_drvdata(pdev, chg);
-+
-+	ret = max77843_chg_read_state(chg, &chg->state);
-+	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "failed to read charger status register\n");
-+
-+	psy_cfg.fwnode = dev_fwnode(dev->parent);
-+	psy_cfg.drv_data = chg;
-+
-+	chg->psy = devm_power_supply_register(dev, &max77843_chg_desc,
-+					      &psy_cfg);
-+	if (IS_ERR(chg->psy))
-+		return dev_err_probe(dev, PTR_ERR(chg->psy),
-+				     "failed to register power supply\n");
-+
-+	ret = devm_delayed_work_autocancel(dev, &chg->poll, max77843_chg_poll);
-+	if (ret)
-+		return ret;
-+
-+	queue_delayed_work(system_freezable_wq, &chg->poll, 5 * HZ);
-+	return 0;
-+}
-+
-+static int max77843_chg_resume(struct device *dev)
-+{
-+	struct max77843_charger *chg = dev_get_drvdata(dev);
-+
-+	mod_delayed_work(system_freezable_wq, &chg->poll, 0);
-+	return 0;
-+}
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(max77843_chg_pm_ops, NULL,
-+				max77843_chg_resume);
-+
-+static struct platform_driver max77843_chg_driver = {
-+	.driver = {
-+		.name = MAX77843_CHARGER_NAME,
-+		.pm = pm_sleep_ptr(&max77843_chg_pm_ops),
-+	},
-+	.probe = max77843_chg_probe,
-+};
-+module_platform_driver(max77843_chg_driver);
-+
-+MODULE_ALIAS("platform:" MAX77843_CHARGER_NAME);
-+MODULE_AUTHOR("Jiang Tianyou <jiangtianyou189@gmail.com>");
-+MODULE_DESCRIPTION("Maxim MAX77843 battery charger driver");
-+MODULE_LICENSE("GPL");
+ 	GATE(CLK_SCLK_SPDIF, "sclk_spdif", "dout_sclk_spdif",
+ 		ENABLE_SCLK_TOP0_PERIC0, 4, CLK_SET_RATE_PARENT, 0),
 
 -- 
 2.98.0
