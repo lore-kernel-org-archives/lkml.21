@@ -1,92 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798273150;
-	b=Pd79TSsfTQJNuu0k50QNDvVkFTLmETpFSp10rVmH1D6pB78kgCeLryaH+n0FYvtzoIBK
-	 8pGHMyg9dN/2qlb9DIOI+AxRKARRc1xeWbz1fxcRc5hHKRz8buuBnwnKjs0BMroS+keKm
-	 c3cgqfBY42JtDyQIjTNm8yObFbC8Visyww0lNGiil1roWpUCM/KWe5slu0j5nc/VpAQIc
-	 z5oE05vYGTPc4QAAe/1iemIavtzWOGB/UwoD5ZPolofeMm/oRje11CA9dY1zcpAfy7xgL
-	 bArL/bK+jueEpF9BUrslNfMjcTt7mYwx2KOe/QRoNTHyLzlXdI9NTYh6o/PROJt1GLg==
+	t=1798273153;
+	b=PXv4jFKIEHk0LbUXkI9OwxUrX4PgOG8Pek010rTPgk8ZyhrFFXkeJSAfn6qkCTRFW71E
+	 lkV2iyDdRSntW8h8qcg/8OWHts0OAiHasovfjYEkVBtfAtxz2bNlgta3GktToagfBisBN
+	 9NeyYh7i8P0e8eupB/krL1fEo+Xm5ll5tcldGhrpuJvl+oCDB3ExtZg8eOlD5eSPB2SN4
+	 KTvBARtf7xY81LLn3ZQyK1vmuGLl4jJk537zGuewg0leo7Fc0dKEVxAuT4zC/OozNUr/U
+	 vgqFYn3HSDeuxCW8j6jhRRMq6fnMcX32+NHEXp/iKHUBUOvcM2+FahzT6KnK4orrbrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798273150;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798273153;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=n+CWa1Re/Jmj2uL9JihSav7ZATevi9f/OWBFn/lG6UY=;
-	b=eoyiBypqPy5KCBx+6Ymmuxo3mbelPMPRCsIzSUCgd7C6u2CMjVRCM88gxDwZZ6Ht0nEG
-	 afKUDiSoSprmOF7R5zqTZJEQWY4dqLqAJFlbl9KRI77WJoOuu2is66eGZ03A+UF9ih9Y6
-	 7RMQcaw50gftQr5RGmHZiWr97FVLVao57FrsyJwoqvpspw+QiXAwKmvtRURAHkBx2/2nL
-	 Jo4Y04KQZTwdd3H75PoF2GML3G4337tY6Qb+snRMmrNkcO2Fa8IisVESllns4pCL1Vc1h
-	 6HeGzffUyzqYbgBXCk2V8GkPB0F6GB/3MC9cN5pueY4RFqT57WvezeU+YLu0MOObT0w==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=vmJWefwwk3cPTvbLoMqfFwHZykYk0DLbXTDfErJK9ZY=;
+	b=BEePL2m373VbsXOndUNYt9cBAJgcCcXhj03S8JkVKOSfdvYJF3OvNLaVluNw7wVku7pW
+	 5Yt0aqVaoAszQkMmIjNfkkXraZmq2IKEZub3Swyoic544e95D+5rWJGiQfs6ah/55ZFDw
+	 HzYMLAAcMmQKhzjPk9gxkX1xxqsjoWtbxCewfS92qUnEF9bKH113TIZEskRcqFB5JBhkc
+	 o6Kaw6pfCYrxkCLlwBCVIIILpicR6w0D+0kMyIOoK5agxYaIsvXfmcRQbtb4umqc3x29R
+	 Y/TrYQwGPi1AA1MgwxWkfwjkEcUHDuLyHfzPffJK5lWvmJj3o5Gvh/370qZLjS3fbjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HatpsLFq;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UwREslhz;
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71F8E606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 08:19:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71F8E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F01AB606A329
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 08:19:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F01AB606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HatpsLFq
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce3f051738eso2349415a12.2
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 00:19:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UwREslhz
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce3cb325425so1685919a12.1
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 00:19:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798273150; x=1798877950; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=n+CWa1Re/Jmj2uL9JihSav7ZATevi9f/OWBFn/lG6UY=;
-        b=HatpsLFqlG0fJEUe8SLbH+in+e7xEH7Ge4oA5rB5IwOHW/XvVqcyJZ3yOuxU+fGJUQ
-         OQCT3dDg+3uCmTskIoCb2oLp96jFu6oE72e26A7cknn29kACHaxEXR5eGAq2f1nJCqTX
-         6JjJufuGh+jzjyMnOTSs6T6B7RWm7mN0HCNyTfJrVxn+FytQMZ7r6tMARQJ5fog7xUSH
-         tGKs/sekkKAxL2bgrOZU+fpGDbZ0RSF8TyEYqVG/jMIQoFVdSYW4tDDt/ftklYoO84j2
-         jlbv2D/paoZhjQPmEfCDVbDcbXS1RobIrmdQZPKJv4oQRpEQHOJvUH1YS+4RNpqKyXhX
-         54DQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798273150; x=1798877950;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798273152; x=1798877952; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=n+CWa1Re/Jmj2uL9JihSav7ZATevi9f/OWBFn/lG6UY=;
-        b=lhCJzLFAtfmuDKZnIPMIaRaVi79Jr2DoNXTg1Aq2/bXHCVPiC+AXi1GYGJTD48JrPF
-         P5AyzIK4A+ihFV9ubLRobRONKkLwtRIIY5hcxletxreKbZEDJyrE0F9KYQXVEvX64jpF
-         PsdD0yzB0bPuqCwDVYZaN1QvgRIJS8b0iAJ6Je5vZGOulsmaNJVpKa+rY1CtNvgCtHBQ
-         kDDZXTTuI34ujiayDPjdcnuQOAAaryz+9qWTWe391yyRZ9LYSSKEyt4o6Qfv+0l31N47
-         RwUrU8KExm/UVetIAn0LX6G4u2qunotVaI4U8OLVoW1ovgeX1X5Qoib4Q5udXrXr4ZQk
-         4Zzw==
-X-Forwarded-Encrypted: i=1; AL+hErFjedZFjR4851wCY6n0/DpqmMGnTme3DG1CKoIhvwCV7KjzyG0YAPiFR+Dxw3d5gtXGOnvuZYfQbAeLbCI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEpZ5SQ9a5gSXPAoeI3yvvBn8m9mHPWZQySRsTYUIchrRSSNVZu
-	7SZXjpP4lhCLFa3kLDU2EQQ8rtKpZTM5rUIQyEJLG+h2tExOyIohtr8p
-X-Gm-Gg: AZFdTZf6Z7qkcs0kFn1OtKPjAOAYST5wFiPcG18W/eRxyvcW848JKLdfgIkAxyB46DC
-	6iFoRLAoAKLi2aSVwBo3TzK06n+Kt6DiCvtGOUOHNiseDJgmzsmhwm5C5FroqlN1SK+rpqjWfg1
-	3Vz9j+0HQqwdN117qwLWRtxgymwBCnk2LqJeNs9jbspP9BFIgYYuHXCP1P5swYdRWyL0M7jzb7k
-	qGtNOBqTOX50Uj3RVupVp0A7oLDNzvtn3tUbXzn7fENr8kXnQWMVI8UWKKRRTQTfgczRHd7OQMM
-	61VVRsFTmY1t8aJm0OBFfwEA6KVdhmcKTsPa/to2qADIDZm770oLpi5+SyoJJqVia20aGIzSLuo
-	nfBYv+T5NsriSJUNLkjPcdvHHljX43vv3q3CRr7UXBdCrNogpZsgRNiwS2LNZVtk5d4rQeEChjo
-	T0+R747tDk2nURpTCFrXn6Dpq2E3ED1Q/J4Gcy6Ag4bxB2IFiZMRxVM3MVWj+z4ukhA19PJfgYL
-	3Bx7kzj/XxEt7iTUIIdIY0dX9BTiuxifI+eVeipZ/1vZUKparlpT/MIA//vdSm/ZLyPoPAqseUW
-	xv1Ul7KRbru2Jgbay9R6DMWyW/5UsngJy6F8n5pNPNmHMw==
-X-Received: by 2002:a05:6a20:734f:b0:40a:5bd0:458e with SMTP id adf61e73a8af0-430dabf12dfmr13218500637.2.1798273149803;
-        Sat, 26 Dec 2026 00:19:09 -0800 (PST)
+        bh=vmJWefwwk3cPTvbLoMqfFwHZykYk0DLbXTDfErJK9ZY=;
+        b=UwREslhzMTg5YHGcoMbJusnNxD3p2BmFY4rMKo75GiLYM9L3nbH6aRUFixddS+P1b0
+         RQG3LK3swRaHXzy5sh76+9k0aEfAg9i0f8DTbP0j/tKm4xyTYyEbsK4ifaIFEEsbpRlt
+         5epTo6itT3Pkb9l7LuQWn14MKXLOUmZakWb3hveX3AlOIU5Zyjt7K7E2ujfl8jUmPyQ9
+         AVIiAS5iSawsuL1AGddWRaGY+mcaVnyk9oRuy5RV/LCPiZ0ytyZwfLkOf8uvmAI1cPEr
+         chPuuMISdmV5/REtIcMmbDwh0FUPT+pg2Zo5W/TGou+sU1m/Q7IPRGc+lEUEerco6c4a
+         l1/g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798273152; x=1798877952;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vmJWefwwk3cPTvbLoMqfFwHZykYk0DLbXTDfErJK9ZY=;
+        b=S4qN163FjRTaFrbk1NKktms1f0/kkgdXcXWe2BTVFxfL2CaHNPaPGLtWAgmcRNNJ9S
+         w8oNQIAEZg0btKuCZXXtpwYnbdLp3CcCUvIJ33GVvUVnOgvwrW2Wl/IRoUY5nijdjnpu
+         AIQ2co1oSA4vVx7pX9lXd3qv6HzVludnREnnVogaRh1yp93UnR8oQ1d9tP23Bzwmbl0Z
+         6V0cpV1GEqRWqTV/wpUiDtP/8/5Ydt9a+JxKywXT4JlI4k9A5wh+bgLXkdgxnmlyMrUA
+         t4+y8GQG31bq5o9oGpBlkKI5UL8jKwUn94Wq+GuXj+o7G5DiAgIrUzLe8HnUCqv9I3ps
+         elUw==
+X-Forwarded-Encrypted: i=1; AL+hErGX00JpCQJaWBWem5FQdyGtiLuMWIvDMYnd8783iL7jaKxdvM3wiJm8O9TEsHP27eXqnVseEDhzdcyXvFY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH1Ugig1hlhoVcQzRuAp1OlPhgm1O0aQoml4IPwFAR+Vof4gNCw
+	ET5ZriH2En98JfmjAIuKUMjG3oVjSjByhQMNtLc6vjz/sbKOqoEnOEVJ
+X-Gm-Gg: AZFdTZff9GJaOMsp5e6rEGOGqYc/zg11hRnsAPzqgzbTDPoCmIlEDdM467qgFPpmjR0
+	re7Q/+8LyJeKqTPUHuBXzhow3eseqL3/XcXeI1Ug8M2WskVBnLaINRo/RYPljGov2w2SiVcYraU
+	SrfT12gIs9CuyaAgcsvGVtBZt5NWkCRoJnjjVysACp02WWoYMSIfvvefcRwr9iWtAS5NI9vQLBJ
+	aQ1/3FZqXJDVikLA5cJtLopszp9Ma88vHdosr5xbexsEAyUa+VMiSKFbqTiiU8N7NruhxTtHVCo
+	Q06jlgFEhUhQK/w6nnRVPqr5F4xOduLX8hhpEvaGXc0kbt7KMjoAMEFyPGE1UgF42iCMOu9ghe0
+	PEoGHEED1ev3FJ+FV9oi5j9Nkf2BZnLnbfBVjTB6V5DctwDghaB2+y6ndFMv9Fu7Le1z+lTNhi7
+	QESZku9l7PiIE/h4Nxh8Z5JZEneonZoYB3e9JORXfL+OeS6W+43oEnbtU0d3kerq55LPJ7U94mG
+	Yee8Tn0nR15CZgCS+j+2M3f4nZhJBbkyBTm5N48IPns6cQCOwVA7BiBtUeEzrBwk43NSJXkSIzb
+	dn4kLFI8jFwgynfIZ7LxdcPSOC7wR+ZYpq07hssd5Pi5Q7MR2H6UabEoRZFULQBrc+I=
+X-Received: by 2002:a05:6a20:a105:b0:42f:772d:ebb2 with SMTP id adf61e73a8af0-430dd31dffcmr13689977637.13.1798273152190;
+        Sat, 26 Dec 2026 00:19:12 -0800 (PST)
 Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d1535a5sm16041386a12.18.2026.12.26.00.19.07
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d1535a5sm16041386a12.18.2026.12.26.00.19.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 00:19:09 -0800 (PST)
+        Sat, 26 Dec 2026 00:19:11 -0800 (PST)
 From: Cong Nguyen <congnt264@gmail.com>
 To: Christoph Hellwig <hch@lst.de>,
 	Sagi Grimberg <sagi@grimberg.me>,
 	Chaitanya Kulkarni <kch@nvidia.com>
 Cc: linux-nvme@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] nvmet: pci-epf: fix buffer overflow in subsysnqn_store()
-Date: Sat, 26 Dec 2026 15:19:02 +0700
-Message-Id: <20261226081903.125079-1-congnt264@gmail.com>
+Subject: [PATCH 2/2] nvmet: pci-epf: release DMA channels on epc_init() error
+Date: Sat, 26 Dec 2026 15:19:03 +0700
+Message-Id: <20261226081903.125079-2-congnt264@gmail.com>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261226081903.125079-1-congnt264@gmail.com>
+References: <20261226081903.125079-1-congnt264@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,52 +101,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-nvmet_pci_epf_subsysnqn_store() passes the user-controlled configfs
-write length len to strscpy() as the destination size instead of
-sizeof(nvme_epf->subsysnqn) (NVMF_NQN_SIZE, 256 bytes). A write larger
-than NVMF_NQN_SIZE overflows nvme_epf->subsysnqn, and a write without a
-trailing newline truncates the last character.
+nvmet_pci_epf_epc_init() calls nvmet_pci_epf_init_dma() before writing
+the PCI header, setting BAR 0, and initializing IRQs. If any of those
+fail, the error path destroys the controller without calling
+nvmet_pci_epf_deinit_dma(), leaking the RX and TX DMA channels.
 
-Reproduced under QEMU with KASAN by writing 2048 bytes to the configfs
-subsysnqn attribute, triggering a slab-out-of-bounds write past the
-kmalloc-1k allocation from nvmet_pci_epf_probe().
-
-Strip an optional trailing newline, reject empty or oversized strings,
-and bound strscpy() to the validated length. Verified under QEMU with
-KASAN that the same 2048-byte write now returns -EINVAL with no splat.
+Call nvmet_pci_epf_deinit_dma() on the error path in
+nvmet_pci_epf_epc_init().
 
 Fixes: 0faa0fe6f90e ("nvmet: New NVMe PCI endpoint function target driver")
 Signed-off-by: Cong Nguyen <congnt264@gmail.com>
 ---
- drivers/nvme/target/pci-epf.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ drivers/nvme/target/pci-epf.c | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/drivers/nvme/target/pci-epf.c b/drivers/nvme/target/pci-epf.c
-index 8bc660937a92..fd5343caabd4 100644
+index fd5343caabd4..26a12d4dd667 100644
 --- a/drivers/nvme/target/pci-epf.c
 +++ b/drivers/nvme/target/pci-epf.c
-@@ -2531,15 +2531,19 @@ static ssize_t nvmet_pci_epf_subsysnqn_store(struct config_item *item,
- {
- 	struct config_group *group = to_config_group(item);
- 	struct nvmet_pci_epf *nvme_epf = to_nvme_epf(group);
-+	size_t n = len;
- 
- 	/* Do not allow setting this when the function is already started. */
- 	if (nvme_epf->ctrl.tctrl)
- 		return -EBUSY;
- 
--	if (!len)
-+	if (n && page[n - 1] == '\n')
-+		n--;
-+
-+	if (!n || n >= sizeof(nvme_epf->subsysnqn))
- 		return -EINVAL;
- 
--	strscpy(nvme_epf->subsysnqn, page, len);
-+	strscpy(nvme_epf->subsysnqn, page, n + 1);
- 
- 	return len;
+@@ -2369,6 +2369,7 @@ static int nvmet_pci_epf_epc_init(struct pci_epf *epf)
+ 	nvmet_pci_epf_clear_bar(nvme_epf);
+ out_destroy_ctrl:
+ 	nvmet_pci_epf_destroy_ctrl(&nvme_epf->ctrl);
++	nvmet_pci_epf_deinit_dma(nvme_epf);
+ 	return ret;
  }
+ 
 -- 
 2.25.1
 
