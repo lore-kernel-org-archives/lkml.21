@@ -1,97 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798320591;
-	b=YMPctnxf5zVXk2hAC6UQ0L3mvkNSBliW6fbpJO/j3PhSXlrTuIx6WU8Hp+3M611t6c7j
-	 JVZeAzcKBfjDVZkfL5nSBKAifyXdihXJtjtdF09kjZhBLetP6sCNY+4SqNAWVKptOq26W
-	 z8wdC9GfZwP0guD6HXqlcIyo8Y7qH020CfqAq81QYRUFZEMosAOEe0Lt7jcAs8VVzsaIJ
-	 vmSROmYZzClyZcZYEuUSSCXMo+9HOIEypyq1YXxc5DVt81QitONOqwM38cXwvllYGMN5L
-	 O8RIYhj/Mc+gtVn5sAoYtxMn9wOU1JiATkw2Ven44drPFLRjJnLGx/ch6JK8sDmrrDg==
+	t=1798320822;
+	b=LxAQvCJo0nMhq43K5Wyf/kVF3jGIYit2aznQ0+h67e3d2aNouE6bLzsjw3qQkkMwMsMK
+	 36Ticxi7s6pePSsybpU/+HZHXQiS5BJQj3zQHSSFZHWfEQ2pTYUvSZ3UlPfmqdzcG5U3S
+	 Qbco7YNGu/ByjPei/5T85drBSP9zJDym5NclOYB8WmNch0100lpzPvgFTTJQ5c0VKB8P1
+	 Nu6j+nlztdfWa3r02EDmWh33lOXyAkas62jgNAexsZDxZxKTqNwUdkeSt1BX5nbiKAlgb
+	 pddH0tYSZIOA03kOWeRIUfPagvF39MwbYXLxwQmxCD1jrpNC1zUiTiMPX83BJWjuDGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798320591;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798320822;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=AGQpC+E8PYXbJhipBah/sY9ABheEt/mK2WsWFmhsSX0=;
-	b=up4lt8JyLYeQV5p8yGNy0OZs58obCbrsgmg8BnaOR52bbeK45T3Z4Za4aVgJlySJmjHZ
-	 UsIqNWT33cAHb2djn2BS4RIFxb6uCDRhrIeujO55DUUJzOimEDbsY0bFaTmIsvNihRcA4
-	 YD4t+clfymP2f9skP06QwbIM3NazmXXCZEgIgpAROY2KzKfkqRcj2uQZbvmz3rYyi1JyE
-	 TR0uyDO2NaXVNb4pjEDmCf2SEbK7O7O2CREszJm658zUZp/SyyMVIVDS0OogL6+1xS1lm
-	 MyG6w5qz56NafRzTQQOZQ5EY++5vvi6wkIQQWT6tS4ce8Lu7TCP+cKXfPsLra5Ct6MA==
+	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Content-Disposition;
+	bh=1wPk4/AOcXJ3zqcKuRoQWkE/XOREQ5bcx5+WHY5oJD4=;
+	b=oCEA1F1lkgL71hM3gQNvGVqIRxriu7Z1SzLMngqUodWL6rUCcnaQfG4FQ7MhRcp6HhUt
+	 PkcttxS9VkCX7+PMzwU4bD0AYqLfnpmvcCzEqMP6AVIiyLQzfhI5YZkVZD3+8AN3eVGdQ
+	 oEb/Me96/G/HGuKlK1r2ZmYvSV0dlmrEG2WVjbFMbf46RVloXGMLWJnToU+fxa3DarV0x
+	 plAKv0AlPpZFSL/wtkVm/PWC5BrAXN/0dXf5nv8876KLd4ez2naaok2WkdB80wXhtplIA
+	 O/OoHTiql5Wtag8/yMNeDQ/BXL4hYP5Do80bocmvt3de9EEmrqGNHGyrNjDIwvjFfZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NKBtLWIL;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=scJYZWXS;
+	arc=none smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7898606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 21:29:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7898606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7097606A31F
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 21:33:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7097606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NKBtLWIL
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38ab327ff1bso2798932eec.0
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 13:29:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=scJYZWXS
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1d6231bbce7so1383550c88.0
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 13:33:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798320590; x=1798925390; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AGQpC+E8PYXbJhipBah/sY9ABheEt/mK2WsWFmhsSX0=;
-        b=NKBtLWILXeDp1BNFM1vrORoOBhxF/cXygD2Umno6gdg9+bkIOR5EcuuA0ovMwHWpdl
-         /2fFxT+WEOcWQsz7LIbzYO1mw8fCLwSmp1tTUw4UydqjyX4U6lRzwT9cUxsFCgzp54D4
-         e+K3i0ODmHni9PWQc1QvVMSSW5cUueew0zfH0/eazhmEq/+gDkMRkGAufdbs4dLWtdPv
-         LZvUZPa01D1vG+CDHqcmsaL06yF2ga62yEnXIz+Nqap5Rk2yy8ZRVVQ9xcQ/IDT9fkm9
-         U7FwqP6ZezOAssLsbbsHA4MtbNEdyUMLxmfpEJUj4iU/TcUame7cLypdISRsvFCmJ2YT
-         xYaQ==
+        d=gmail.com; s=20260707; t=1798320821; x=1798925621; darn=vger.kernel.org;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1wPk4/AOcXJ3zqcKuRoQWkE/XOREQ5bcx5+WHY5oJD4=;
+        b=scJYZWXSBOlqpVzs4EAjbXkGpasownwZFzLsvBD/NkgKsrxXVxUgQ/vO1eIwsURXJi
+         KStGZyxBxP+ooxx+2VzZhmE0K5MeLOQOLEpCntAXErGD0nGWNYclvVAWV1SBx/493ULt
+         +e1XbAuX5NBpsJlRzIM4CDWWzNQEoCi6CY2ckea46tzUoE05cSE4dteLKRDGXB0V5ILF
+         +JJZ36DnCpBlc5iTX0yOr+RkmbOmAuYJhdj7LzPmDheREzKpjRjNT4vY/k0eHJDQ8ioU
+         +0GpwZEGa/V7uotG4lRExdproFTK9iAhFo95f+2LaPVhPdQH+PaQwCJn3upu2thNtU4+
+         CU0g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798320590; x=1798925390;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AGQpC+E8PYXbJhipBah/sY9ABheEt/mK2WsWFmhsSX0=;
-        b=geCOPWV/OjpSJ72zBNxXvfL9r0sLxGcDT0eBk8DygW2/0YfzEbs7ePw8o8BrnRY+N2
-         yq3Ws15+OD2y41g3GsnJSoKYjiVOe8m5Dn/j24sgORN9IFDQ3KB5oDKGfjUvmPvcD8s6
-         rt0iTOVP4srAJ9pgZi1yaNeu1oHNv7g+gXeSWTEdn7A9h3tgXAvfB6oLd8d5/yPBuDyi
-         iqPILoWVmdqqEKLFAZ6EYcvObSFZFoT/7NmXEZUy+9pwSzhMLHRCeiJ+eU5SruUF0oS3
-         XXI5a+F62+IUbZWfly4fxclhyWzeM2NbgB/IH871ua3ZuzPEzGm6R767MXlC+2ZW735L
-         jBWg==
-X-Forwarded-Encrypted: i=1; AL+hErFwiCdFHivrY6Nrribu1aRrs7ehsUMewobOZd66L2oZuUggwD4rp8tiTZF5ZPcKYlfnKc8sW0wV71luQD4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE618nuHpfDcM9Ot/KzZEm0bU+hpb2m2DKKSwsJrPGwmhLKUudO
-	LqlHi3lMZNJlCF4Tt92ZG8tk+sTqwxEfs8jeIdSR0HbslvrPj4ax6ulC
-X-Gm-Gg: AZFdTZfKha5pfUY8yaMFyAYX/bKxX+iU/pDrToTfQc9F2QIbyoXJtSCsuuiAaXYUWf6
-	C7lSK2nOENw2+J1adQOk86vGAXhBAGfH+0cqhDOQeFbNuPmQSuf9RIGxMWAHJ8Dy+bdf2pt0CA7
-	hiYVQPHXrsWke6rrLPHLN+3czVrZTfRsvyoN2Z/89vw5b23+Mwcy2u9NGM6za5t/r0F0zfmG1b0
-	v4LaXrjiadv6dSAoaFQofzF9fomAhxQKjtUvG9GQhVDQosZAfxHm08/Q56NrEYc7xphgvVnVLqb
-	UTcbSYuw71dV9fOKhkXuTb23kWZ/AtBM0q1TridtoZBq36U5cQeMEBfh6HU+oo9CwRqh8WjTR4/
-	LOOC4z0wFLvFiAo60753Uzz1ZRy7q0u+HqYhels6uTG+uT+Nk84lAHq070Iu9dahzGnKNrkFec5
-	4NW42ZFdp68CNQeof5Q6opIm0TaIbUNWJY89mpkU/Q/umXtZlrr7QUwsSx/sfiPsbl5AjA/9uz4
-	+frN4roCwSoRYjMtTVDZMfUBRS+/TA9F3KColH/HszPyAahd0rs9m4XYsC93+GfqwTB9SHWZpKk
-	tJvT8eZi9y4aRxBGEYPX7zuJOU0yHSz2Y950hwp2jICF7ZV6bg2vwGoj8FvLRl33Q2SrphLwG4E
-	3V4T1gE47Z4lWC1gAsnpvPCdHOrNg+F5rJgih9IFYoFs3jhehQsKr3QCM+VECtyN2/4oF6ywMHV
-	WOLe2NimFHE0j3AuNG6Fg0g0o=
-X-Received: by 2002:a05:693c:2202:20b0:38a:b07b:555 with SMTP id 5a478bee46e88-38ad4a4976bmr17966343eec.4.1798320589814;
-        Sat, 26 Dec 2026 13:29:49 -0800 (PST)
-Received: from localhost.localdomain (c-107-3-155-154.hsd1.ca.comcast.net. [107.3.155.154])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1d542840sm28440307eec.20.2026.12.26.13.29.48
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 26 Dec 2026 13:29:49 -0800 (PST)
-From: Yifan Feng <evanfengff@gmail.com>
-To: Leon Romanovsky <leon@kernel.org>
-Cc: Bernard Metzler <bernard.metzler@linux.dev>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH rdma-next 1/2] RDMA/siw: Skip zero-length SGEs in transmit work requests
-Date: Sat, 26 Dec 2026 13:29:46 -0800
-Message-Id: <20261226212946.80462-1-evanfengff@gmail.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
-In-Reply-To: <20261223112720.GE119829@unreal>
-References: <20261222044323.48920-1-evanfengff@gmail.com> <20261223112720.GE119829@unreal>
+        d=1e100.net; s=20260707; t=1798320821; x=1798925621;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=1wPk4/AOcXJ3zqcKuRoQWkE/XOREQ5bcx5+WHY5oJD4=;
+        b=Vpf+MdwZ2m4/RX+xDib6GmMWtcCf0x/UhVI6w6oAPoBHZdyxtnk4E2LpC6kFSxuDVO
+         XjgRUjWlPBDBkVh+v/bzGaMNOIqUV5fhZ3At7r1GR3J4Te2YISBb6JhnI7zXW9yNGuxE
+         I/9flIBRraZaPw0C4/23RBrDj+vSab4a5nZg6uk+YJne+J/+HiWrq6D7tfTBkx4n4zOd
+         pBtblQUV1GHGey+n0Wc5W5axJirQK8rUsTVeZznhqzgHkbz7Da73d8dPBIJEiKjsadFl
+         WrQj4JWUJppy5r7dtyygRCjxlAtQ+wJsKgwSQm+8MNL9kHsZayddOGJOJQx3uoqICtdE
+         d13A==
+X-Forwarded-Encrypted: i=1; AL+hErHUeOgW3knVPGvG3bvIeA/X3LzqKd4evTwFAre5NN6mHNzcB0HmWoxzMEB5vjidElEob0YGIB1Wgso8M+Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFd3EFFz9B/r6HYy92ITn7djj9R9JjTZUHLSnBRtuF9J+hV0H2a
+	WVAwD8XRghnjRfrcBAOH4Lzi/uQL4em3pfuffmtymWMIQgLwhObMikII
+X-Gm-Gg: AZFdTZdNhsFZIz7ZH/d6+hizOfisXuEzPmt3s0Phbp7RwhJbkfhuHynO7YtAwfBq5oN
+	u1WmndDD9RrxChXjHCEp+2txsRf3eUhxdutgQm6k8y0zUs7FOiDhywwf2pgIpGOnBw+ak8hGeUE
+	vcgCn1kUTi35pq7Wdc8dny1nH+KPE4fUjokQPsaUxVASxOags4EKj+OAcxvwEVUonBjgn2oj+/Q
+	3fw/k/xOOofT3nThla6yFGwQz2+8Uc/3abQbyQRmpTSFg5ACP1suYfh+0CBnaz6xE9fq2cxhI0e
+	uFXAb2SlMazMdsWF4xxHbyY6rdYfBpsAO33RKRQyp2RQdeazoDh4ApL19EhGOo6/Sacawt5/LQq
+	tOg3truyI0H0XEgjkLIWh4do9oXLGwYanetcF52Rr8km4KLVvWzU8HHgoS99p0doJiDf7/iFe0r
+	dRQGTtKJbYLUY2kQ7L5xbSZ3JDtAI1AZ348RvLXCk7XLhFi/xa9d/2byIQ8rvdwKbtXa7N9Kd4P
+	FaGyCh6CKWrov+YIX/Ob/kw95AXn3apJiEIbdkmyhFPl+uQT4vn/mNoXhDY4x6oFWBt/0rSYyoV
+	/Cnu4mJR76Bbk0uKEz589/hOaltX2dZnHM8k9hIivvgyKdZH9Jy8ycMs8tM9gvIK7qpfoi2x+1k
+	2Gbv8AIY57ZMb2+w=
+X-Received: by 2002:a05:7023:c9c6:10b0:1c3:bf29:9e2f with SMTP id a92af1059eb24-1c9b373834dmr16269546c88.3.1798320820868;
+        Sat, 26 Dec 2026 13:33:40 -0800 (PST)
+Received: from localhost ([2a00:79e0:2ebe:8:9448:3a1:219d:d761])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm59249201c88.2.2026.12.26.13.33.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 13:33:40 -0800 (PST)
+Date: Sat, 26 Dec 2026 13:33:39 -0800
+Message-ID: <6fcdd8397a4c5eec22b7ff32a02c39c8@gmail.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Chen Zhong <chen.zhong@mediatek.com>,
+	linux-input@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH 1/3] dt-bindings: input: mediatek,pmic-keys: Add MT6363
+In-Reply-To: <20261213-aries-keys-v1-1-1ba26a95e838@yahoo.com>
+References: <20261213-aries-keys-v1-0-1ba26a95e838@yahoo.com> <20261213-aries-keys-v1-1-1ba26a95e838@yahoo.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,32 +109,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-On Wed, Dec 23, 2026 at 01:27:20PM +0200, Leon Romanovsky wrote:
-> On Mon, Dec 21, 2026 at 08:43:22PM -0800, Yifan Feng wrote:
-> > siw_check_sgl_tx() leaves a zero-length SGE without a memory
-> > reference, but siw_tx_hdt() still walks it and dereferences the
-> > NULL pointer.
+Hi Venkat,
+
+On Sun, Dec 13, 2026 at 02:04:19PM +0530, Venkat Yadlapati wrote:
+> Add the keys of the MT6363 SPMI PMIC. Their press and release interrupts
+> come from the interrupt controller of the PMIC and, unlike on the MT6397
+> family, are described in the keys node.
 >
-> IMHO, these zero-length SGEs should not be in the SGL in the first place.
-> Why do we need them?
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> ---
+> diff --git a/Documentation/devicetree/bindings/input/mediatek,pmic-keys.yaml b/Documentation/devicetree/bindings/input/mediatek,pmic-keys.yaml
+> index 140a862ecfbe..920f6510fb2a 100644
+> --- a/Documentation/devicetree/bindings/input/mediatek,pmic-keys.yaml
+> +++ b/Documentation/devicetree/bindings/input/mediatek,pmic-keys.yaml
+> @@ -11,6 +11,21 @@ maintainers:
+>  
+>  allOf:
+>    - $ref: input.yaml#
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          const: mediatek,mt6363-keys
+> +    then:
+> +      description:
+> +        The interrupts of the MT6363 keys come from the interrupt controller
+> +        of the SPMI PMIC, and are given in the keys node.
+> +      required:
+> +        - interrupts
+> +        - interrupt-names
+> +    else:
+> +      properties:
+> +        interrupts: false
+> +        interrupt-names: false
 
-siw does not need them. They come from the application, and with this
-patch they are removed before the transmit code walks the list.
+Why put interrupts on the parent keys node instead of reusing
+"interrupts" and "interrupt-names" that patternProperties already
+defines on each child key node? Right now MT6363 allows interrupts in
+both places even though the driver only checks the parent. Looking them
+up on the child node first with of_irq_get_byname() and falling back to
+platform_get_irq_byname() would match the existing schema and avoid the
+unpaired 3-interrupt gap below.
 
-For a user QP the kernel cannot keep them out earlier. The send queue
-is mapped into the process (vmalloc_user() in siw_create_qp()), the
-process writes the SQEs there itself, and siw_post_send() takes no
-work request for such a QP. siw_check_sgl_tx() is the first place
-where the kernel reads the SGEs, and that is where the patch drops
-them.
+> @@ -31,12 +46,25 @@ properties:
+>            - mediatek,mt6357-keys
+>            - mediatek,mt6358-keys
+>            - mediatek,mt6359-keys
+> +          - mediatek,mt6363-keys
+>            - mediatek,mt6397-keys
+>        - items:
+>            - enum:
+>                - mediatek,mt6365-keys
+>            - const: mediatek,mt6359-keys
+>  
+> +  interrupts:
+> +    minItems: 2
+> +    maxItems: 4
+> +
+> +  interrupt-names:
+> +    minItems: 2
+> +    items:
+> +      - const: powerkey
+> +      - const: powerkey_r
+> +      - const: homekey
+> +      - const: homekey_r
 
-I dropped them instead of failing the request because siw already
-skips an empty SGE in siw_proc_send() and in siw_copy_inline_sgl(),
-and mlx5_ib_post_send() skips them as well.
+If DT maintainers prefer keeping these on the parent node for MT6363,
+then child-node interrupts should be forbidden for MT6363 and this needs
+to reject a 3-interrupt configuration.
 
-I can add this to the commit message in a v2 if that helps.
+We will also need to coordinate with Angelo's SPMI MFD series once v13
+is posted so the keys child node is described in mediatek,mt6363.yaml.
 
-Thanks,
-Yifan
+Thanks.
+
+-- 
+Dmitry
