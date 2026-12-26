@@ -1,61 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.65.190
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.202
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798290879;
-	b=CBwg92JVJf5IUkA7eKLMUFH9GfFg8WhBLhS8s0Ic2DeTU+JeEs33M7feNEUhHF54qZ9e
-	 IQ6MYDL2xCEfsT06bL7SzR4XFk/gz36tOtCUNlMhBbWTVimqdUhSlkQctHz9GZnfWxADI
-	 EvjLCl4i7TW/jzIR7BvugaXTauBm6Z/28ieFtup5W3pQk0gguyyBg3L743fmV5iF6twbk
-	 qYK39qbAHuOpntmfZJQ33RTMlBqInftR3zmdIokRcHCR2TLOCs32Heq/4USYjrOukyoTc
-	 p7kFFzz4un8QLbNWhbBjRWIHtyqnOo515EQYo7HGe3T+rI81nx+yqhltDgOJ9WnvFug==
+	t=1798290930;
+	b=pmCt8ckm0aHApF2+ML27CbGqNlegaO6G/Q4mivkcDLtGbm4ApD2fb18j0b2v/E/+9cik
+	 1UelNAoRLwS7gtqbUhKQgH8Al/O4Da6nCwYGnmP8C0td6hKP+CDNmRUPJHIC/gdO4LA24
+	 9CS9506b0wh2hFgwWo7cSSpVOpoFmPw9qtKTcYW5AGPGUcbLaOGay38/j7vdYInMTVPGR
+	 cxWuyh/HGErKgU8jQJJccsgNuiRTAOGFeKYRpAwGi0lpvrsGOsEaAJo9JV9H4uzodJ3jB
+	 fDQGmFbVnf409Pr3wKi/rWUrDKX/z0UIyKuUI4jWcZYqD9XjJKFXs0dRj5kONF40c6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798290879;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Info-Out:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-JNJ;
-	bh=EXmb6rw1l3X+vrIQktZeBkY+3cTadWfaizngSYUYftg=;
-	b=lEPmygSArXkAACIEZcpoIM5wZkjOmRU0amZsrPTv0O/w9mocm1x5bLiTN/XLl5ASW0Aq
-	 B2+qkr/Qfitp7lNaAOJRl+I/061QJwTxBBFBIZHEINbBeVf2kuDSdNVibJ+0ZfVHEoJ5m
-	 E8LxlHYCBdeuKwXQzJ/ud4BqWSdOGHH8yEzW7zNwxH8k70L1nRGijfAo75/JnXLxTCGOW
-	 4gQDlpo6HQYJBFJHgXZtRDLZo2oTbKC2PnKlmc6r/ZcAro9wm+Vj9BLci4uJReAGE5EYJ
-	 y8NBynSzNYL6m77aKAERI8xxRYI7GdHRPX1MaZ5w9noyLvGMIqdFoRCIHgtuyT8Trnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798290930;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=3PABOxFRl2QGF9SxXy/vnMzbppFv6Lm8UdRO8Z6AZLg=;
+	b=xgLgnbcNc5bt7KvMtc0+CjHST4hf1/3JXHDkrUEtyveFP6+Kn1pohiWBPYX42fXblaBj
+	 Tea4BhueYwC72Sbf22+Hi7oG9vJJNTZNbSt93ukBXfAxMDHR245e/YRvKMmovpoUBFvok
+	 SM2BGiJKLA/dGTbRDXPr6R5eJcQJ55r5kWuQA/h2h0WsFF0wBKrt0qgX+qeqiH7sJU1e5
+	 4AexSqDnX+3IXCzQFlbX1su9oXBkZPzoiMM2hkClngSKRbGnzRQNdnALJc3KJX7+j9E+5
+	 A5FTqISMKpbK+ltmSGzLsRQq1ZpLjk40jt6L3TbDVm9R82hRVQc0HGlPOULyAYsUa2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=macfixer.at;
-	spf=pass smtp.mailfrom=macfixer.at;
-	dkim=pass header.d=macfixer.at header.i=@macfixer.at header.a=rsa-sha256 header.s=sig1 header.b=jFTn1If+;
-	arc=none smtp.remote-ip=57.103.65.190
-Received: from outbound.pv.icloud.com (pv-2004h-snip4-10.eps.apple.com [57.103.65.190])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.202
+Received: from mail-oi2-f10.google.com (mail-oi2-f10.google.com [74.125.231.202])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD7B3606A31F
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 13:14:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD7B3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=macfixer.at
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=macfixer.at
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=macfixer.at header.i=@macfixer.at header.a=rsa-sha256 header.s=sig1 header.b=jFTn1If+
-Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-1a-60-percent-7 (Postfix) with ESMTPS id AECA6180014E;
-	Sat, 26 Dec 2026 13:14:25 +0000 (UTC)
-X-ICL-RepId: 01a2b27d-00a7-7477-97dc-579f1b769832
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=macfixer.at; s=sig1; t=1798290878; x=1829826878; bh=EXmb6rw1l3X+vrIQktZeBkY+3cTadWfaizngSYUYftg=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=jFTn1If+NEiKB7bX4ZeKMQdnCtm6YzmGNi+4zPiciyrYaWdyzeN82pONdonVzBQAVtg9+5v87CAXXFMeVdn+sge1LRicYvCCWthFWW9IsdgXNCCL+Akozycu2xqnJcgY6fYlv2wZrW/KPlYYRzNzMCAstoDxWRoLc0l/SrQctUBW0KlErSnu6xHO45J6k3bDWKeK1isUZg1vayjf/U8cHPlL2VLMu0Fvv5G3+UwL13+8GdcW++/AjsDVZFaBUlZuEV/oGfvOE2+5Wi1Kfbk4mBDqbJGNDacmmieOZSm1R0r6tTIAvEdjxidtUOzcSt+I675O1Z3UgyJenxyj1CngqA==
-mail-alias-created-date: 1649092896769
-Received: from heidi-MacBook.telekom.ip (unknown [17.156.192.29])
-	by p00-icloudmta-asmtp-us-west-1a-60-percent-7 (Postfix) with ESMTPSA id F3B4A1801090;
-	Sat, 26 Dec 2026 13:14:22 +0000 (UTC)
-From: Michael Kobler <office@macfixer.at>
-To: rafael@kernel.org,
-	linux-acpi@vger.kernel.org
-Cc: Len Brown <lenb@kernel.org>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] ACPI: SBSHC: Do not block EC query workers in smbus_alarm()
-Date: Sat, 26 Dec 2026 14:14:17 +0100
-Message-ID: <20261226131418.12050-2-office@macfixer.at>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261226131418.12050-1-office@macfixer.at>
-References: <20261226131418.12050-1-office@macfixer.at>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 547B1606A31F
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 13:15:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 547B1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f10.google.com with SMTP id 5614622812f47-5803be34d75so1540014b6e.0
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 05:15:30 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798290929; x=1798895729;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3PABOxFRl2QGF9SxXy/vnMzbppFv6Lm8UdRO8Z6AZLg=;
+        b=iOXojpNbMP2uuL+cC++fAKs6cbGzOsJpG0uqmA1es4MQ2RlT+WxG6fa10Pofq8RknK
+         uneXMLCePxQp8EoVQkx4nW8eUNFHyEqkETKDZISdze18YvJrnppehCz8n7jfWvSvDy+Y
+         iOZViP65520Qjpr5OkJ0FZEedIfvUJDIzblX/027YyvGL9287VjezXOMqXzz90eeuyjL
+         LoA9hBCzXWvRm3kMS5gEGzc+lPbHrqy9rihUfG8sxAF91c1RXsmHng/0LBqWOTQQ6/HU
+         hlxjEpcqP/CnfnjHTyRNqGLIH24EIGsY/oSbQJGRob4FCKLdKitPwqcaExgO781PdZyU
+         Cn8A==
+X-Forwarded-Encrypted: i=1; AL+hErGK+h8UGJZKx2L3TD7RVYe+WJV+HtmRiheGhMq8dTDj7K5gQ174/K0GDbv1f9BXoXk+9tzQ6HgF4mpt6yM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGXAWpqhXWpEfuUjyLz+iiMGSio6k5MdN68Rqok1m9z1KMEmcQv
+	h8pOU12PA+zPD1XYlaZP7t1wiC4c98fimHVDjfw5F96WELJ6LNZvoOGdUIM3kYipnYgt/R96xrP
+	gnHa3iZ30kU4CiKdMN63rEQpACohGsAC6wqnkiHXNRcxCfOPMTH2qI1hbVPk=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,173 +58,165 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDA1MiBTYWx0ZWRfXyAhxObASGlY3
- ECTKzv9hdZktmVi1DcBJyX8P30A7GTI3qxdrOSwB3/1r6JUgNNynr79MDfQEpwepPpXqtiMR7IB
- OShDHXdNqjQOs/c/kXWHHiz8A4DI3gU=
-X-Authority-Info-Out: v=2.4 cv=fvdJ914f c=1 sm=1 tr=0 ts=6b2fbdb4
- cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
- a=aW9mcIavGNWWFvFFKOxBSA==:17 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=wbbCu9YnSpm8ZdSLOl1R:22 a=_mclknXjrhVi08tC7Eh6:22 a=TUyi9QIpz63GpgradrwA:9
- a=+jEqtf1s3R9VXZ0wqowq2kgwd+I=:19
-X-Proofpoint-ORIG-GUID: J3pn8HW3p613KdBjFeX4reolFW-J1eaQ
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDA1MiBTYWx0ZWRfX27QcfGyLcFPT
- Dg+YzCLKG9taYuG4I9soxX+MYTstCRNhM5QQloszn3lHRhamVvllP/6LjsHDNVRfjb3Cc7ST3yP
- q4vaUdoN/MhmnEex5sJGiPxFmU9QFxFbiKjryX4jbV2idp0BazFtoTCmJDez97qeat0Kn3rMsw0
- NGCYIy/mLRCBZW8UqsMf+wlVI65yJvnJkDNvZFRoEUsauBfhBJPfk+uqALGnkY2lCEzF0NwJtZK
- ngB1Hhq+JtC9k0jdBpNl5JiMy8paOrHdpgGBffvUhaUH9JIP1TMIC/aLrJuRex/haERcrwRpeHj
- diYeSUHCQt/DIPWUcssn5PijnqXQCJFtdsfeJoxljmz6EYFW6ItCaZnVkGEkNQ=
-X-Proofpoint-GUID: J3pn8HW3p613KdBjFeX4reolFW-J1eaQ
-X-JNJ: AAAAAAABVdIy5gT1/mhhkAIc/zdKQ3JNiuDW8nMc2jnZhbN86hYnuQqKB3IgrzqFoEhpVJ
- E+bErhRbz2IG5E6+S84QdLJXX1bq+BXV5jZOGZxPJiH60xnenNfRQOLDYYhbEwTQ88e/pL
- nI44Zw2Vp/3taT037qqmijEATNvdLMbxudwUWKTvepgx2kFNYBapQxCbqLib0YHEBv18y7
- LwolyBGT9n63PjtY/WIUmgJ23YmL6ZjAPKi0vviOQGFaJPkXaq78O65V/XIHd3BCV976ER
- /oPyVwkYzt6vq86ARTGgqywkD44q97KeaHyfwLZp4eFMjDnd7PDZpnOpLDoefT9vND2BrI
- C6caOcpFBU3LGtpFbf0HkaeW2BdAiuKQMweEG11wC8KYzu6lXpek1ejoUSnpZj35GQUPGM
- sMcAOGTIB5gRMPKyDCrADp0GQ4lidHpaLCSsmMGv5xB/e6ROjLTtKW4Mcx1JWE7fnhl39g
- GvKAZCljlWKQROO875aSHxIX49pBgA8hcJm1p4Yn9OZBh2U8/Ssi2zgblcnazzawO2A023
- NBgiyFXfNiT6bNpRcm7mbgkF27Dc0WkBitCVS+I0pIYThM1TLiK1QHUFwef2KExs233qhl
- cqyoUouQ8683heWFvP8A5uKTP9+c58W+VCFGYDJ4z7GqovTPOc1K6n+99FK9Z/pDbIxA3+
- 2GkVAOYISUziFuaMMqqMub/Ep+LmHgxZLxpds347MMD/ktdg2xXHkUWVPcP/5/x4ir7JSU
- /+9oIaZUsHgw6qcFwLXBpC5nHMEmcofg==
+X-Received: by 2002:a05:6808:10cc:b0:588:9171:c770 with SMTP id
+ 5614622812f47-5899dccf411mr12204140b6e.34.1798290929474; Sat, 26 Dec 2026
+ 05:15:29 -0800 (PST)
+Date: Sat, 26 Dec 2026 05:15:29 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2fbdf1.61d2ff64.2be1a.0016.GAE@google.com>
+Subject: [syzbot] [net?] KMSAN: uninit-value in flow_classify
+From: syzbot <syzbot+433fcdf30a7bbd08fe2f@syzkaller.appspotmail.com>
+To: davem@davemloft.net, edumazet@kernel.org, horms@kernel.org, 
+	jhs@mojatatu.com, jiri@resnulli.us, kaber@trash.net, kuba@kernel.org, 
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org, pabeni@redhat.com, 
+	syzkaller-bugs@googlegroups.com, willemb@google.com
+Content-Type: text/plain; charset="UTF-8"
 
-smbus_alarm() is registered as an EC query handler and runs on the
-kec_query workqueue, which allows at most ec_max_queries concurrent
-work items. The same handler delivers two things: the completion
-notify for an SMBus transaction (hc->done) and SMBus alarms. For an
-alarm it takes hc->lock.
+Hello,
 
-acpi_smbus_transaction() holds hc->lock while it waits for the
-completion notify. If an alarm arrives during a transaction, the query
-work item blocks on hc->lock. When alarms arrive faster than
-transactions complete, blocked handlers occupy all kec_query slots, the
-completion notify can no longer be processed, every transaction runs
-into its 1 s timeout and the queue never drains.
+syzbot found the following issue on:
 
-This happens on a MacBook4,1 (early 2008, SBS battery behind the EC,
-query bit 0x10), whose battery raises alarms continuously. With
-ec_max_queries=16 we observed 31 kworkers in D state waiting on
-hc->lock, charge_now and status in /sys/class/power_supply stayed
-unchanged for many minutes and the load average kept growing.
-Raising acpi.ec_max_queries to 128 only delayed it (about 250 blocked
-workers and a load of 257 after 25 minutes).
+HEAD commit:    c912c0c963de Merge tag 'for-linus' of git://git.kernel.org..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=11f3dfd9580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=44dcc26838d949d8
+dashboard link: https://syzkaller.appspot.com/bug?extid=433fcdf30a7bbd08fe2f
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
 
-Never sleep in the query handler: signal completion as before and
-defer alarm handling to a work item that reads and clears the alarm
-under hc->lock. Alarms that arrive while the work is pending are
-coalesced, which is fine because the alarm status is re-read from the
-hardware.
+Unfortunately, I don't have any reproducer for this issue yet.
 
-With this change the same machine shows 1-2 tasks in D state at most,
-battery values update again and the load stays around 5.
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/d1bb38f5f2a5/disk-c912c0c9.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/1807e5164e4d/vmlinux-c912c0c9.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/628bc3314b60/bzImage-c912c0c9.xz
 
-Fixes: 91087dfa51a2 ("ACPI: SBS: Split host controller (ACPI0001) from SBS driver (ACPI0002)")
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Michael Kobler <office@macfixer.at>
+The issue was bisected by AI to:
+
+commit 9ec138101f8a79007bc571174976a7814ed616f8
+Author: Patrick McHardy <kaber@trash.net>
+Date:   Wed Feb 6 00:21:04 2008 +0000
+
+    [NET_SCHED]: cls_flow: support classification based on VLAN tag
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=07615e96-3a31-4989-87ba-b9a5667229ac
+
+AI-generated root cause summary:
+`__vlan_get_tag()` in `include/linux/if_vlan.h` casts `skb->data` to `struct
+vlan_ethhdr *` via `skb_vlan_eth_hdr()` and reads `h_vlan_proto` (offset 12) and
+`h_vlan_TCI` (offset 14) without checking that `skb_headlen(skb)` covers those
+bytes. When a TC `cls_flow` filter with `FLOW_KEY_VLAN_TAG` classifies an
+ingress packet on a device without `NETIF_F_HW_VLAN_CTAG_TX` (such as
+`loopback`), `flow_get_vlan_tag()` calls `vlan_get_tag()` -> `__vlan_get_tag()`
+even though `skb->data` has already been pulled past the Ethernet header and the
+remaining linear payload may be shorter than 16 bytes. As a result,
+`__vlan_get_tag()` reads uninitialized bytes from the `sk_buff` linear tailroom
+allocated by `kmalloc_reserve()`, triggering the KMSAN uninit-value report.
+Additionally, if `skb_headlen(skb) == 14`, a sender can place
+`ETH_P_8021Q`/`ETH_P_8021AD` at bytes 12..13 to deterministically read 2
+uninitialized bytes as `h_vlan_TCI` into `cls_flow`'s classification key.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=433fcdf30a7bbd08fe2f
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+433fcdf30a7bbd08fe2f@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 9ec138101f8a ("[NET_SCHED]: cls_flow: support classification based on VLAN tag")
+
+=====================================================
+BUG: KMSAN: uninit-value in __vlan_get_tag include/linux/if_vlan.h:567 [inline]
+BUG: KMSAN: uninit-value in vlan_get_tag include/linux/if_vlan.h:605 [inline]
+BUG: KMSAN: uninit-value in flow_get_vlan_tag net/sched/cls_flow.c:236 [inline]
+BUG: KMSAN: uninit-value in flow_key_get net/sched/cls_flow.c:282 [inline]
+BUG: KMSAN: uninit-value in flow_classify+0x1b5c/0x2ed0 net/sched/cls_flow.c:326
+ __vlan_get_tag include/linux/if_vlan.h:567 [inline]
+ vlan_get_tag include/linux/if_vlan.h:605 [inline]
+ flow_get_vlan_tag net/sched/cls_flow.c:236 [inline]
+ flow_key_get net/sched/cls_flow.c:282 [inline]
+ flow_classify+0x1b5c/0x2ed0 net/sched/cls_flow.c:326
+ tc_classify include/net/tc_wrapper.h:198 [inline]
+ __tcf_classify net/sched/cls_api.c:1779 [inline]
+ tcf_classify+0x866/0x1d30 net/sched/cls_api.c:1875
+ tc_run+0x488/0x7c0 net/core/dev.c:4637
+ sch_handle_ingress net/core/dev.c:4712 [inline]
+ __netif_receive_skb_core+0x1d84/0x4f10 net/core/dev.c:6300
+ __netif_receive_skb_one_core net/core/dev.c:6455 [inline]
+ __netif_receive_skb net/core/dev.c:6570 [inline]
+ process_backlog+0x50c/0x14f0 net/core/dev.c:6921
+ __napi_poll+0xd8/0x900 net/core/dev.c:8022
+ napi_poll net/core/dev.c:8085 [inline]
+ net_rx_action+0x71a/0x1940 net/core/dev.c:8242
+ handle_softirqs+0x1ac/0x7b0 kernel/softirq.c:669
+ __do_softirq+0x14/0x1b kernel/softirq.c:703
+ do_softirq+0x59/0x90 kernel/softirq.c:569
+ __local_bh_enable_ip+0xa4/0xb0 kernel/softirq.c:473
+ local_bh_enable include/linux/bottom_half.h:33 [inline]
+ rcu_read_unlock_bh include/linux/rcupdate.h:923 [inline]
+ __dev_queue_xmit+0x3edc/0x5b50 net/core/dev.c:5139
+ dev_queue_xmit include/linux/netdevice.h:3485 [inline]
+ packet_xmit+0x8f/0x710 net/packet/af_packet.c:277
+ packet_snd net/packet/af_packet.c:3179 [inline]
+ packet_sendmsg+0x9358/0xa3d0 net/packet/af_packet.c:3211
+ sock_sendmsg_nosec net/socket.c:798 [inline]
+ __sock_sendmsg net/socket.c:816 [inline]
+ __sys_sendto+0x958/0x9f0 net/socket.c:2281
+ __do_sys_sendto net/socket.c:2288 [inline]
+ __se_sys_sendto net/socket.c:2284 [inline]
+ __x64_sys_sendto+0x130/0x200 net/socket.c:2284
+ x64_sys_call+0x29b3/0x3350 arch/x86/include/generated/asm/syscalls_64.h:45
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Uninit was created at:
+ slab_post_alloc_hook mm/slub.c:4735 [inline]
+ slab_alloc_node mm/slub.c:5033 [inline]
+ kmem_cache_alloc_node_noprof+0x77a/0x10f0 mm/slub.c:5105
+ kmalloc_reserve net/core/skbuff.c:616 [inline]
+ __alloc_skb+0x760/0x1240 net/core/skbuff.c:716
+ alloc_skb include/linux/skbuff.h:1391 [inline]
+ alloc_skb_with_frags+0xca/0xb40 net/core/skbuff.c:6971
+ sock_alloc_send_pskb+0xf79/0x1100 net/core/sock.c:3101
+ packet_alloc_skb net/packet/af_packet.c:3025 [inline]
+ packet_snd net/packet/af_packet.c:3119 [inline]
+ packet_sendmsg+0x757c/0xa3d0 net/packet/af_packet.c:3211
+ sock_sendmsg_nosec net/socket.c:798 [inline]
+ __sock_sendmsg net/socket.c:816 [inline]
+ __sys_sendto+0x958/0x9f0 net/socket.c:2281
+ __do_sys_sendto net/socket.c:2288 [inline]
+ __se_sys_sendto net/socket.c:2284 [inline]
+ __x64_sys_sendto+0x130/0x200 net/socket.c:2284
+ x64_sys_call+0x29b3/0x3350 arch/x86/include/generated/asm/syscalls_64.h:45
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+CPU: 1 UID: 0 PID: 9362 Comm: syz.3.919 Tainted: G             L      syzkaller #0 PREEMPT(lazy) 
+Tainted: [L]=SOFTLOCKUP
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+=====================================================
+
+
 ---
- drivers/acpi/sbshc.c | 49 ++++++++++++++++++++++++++++++++++----------
- 1 file changed, 38 insertions(+), 11 deletions(-)
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-diff --git a/drivers/acpi/sbshc.c b/drivers/acpi/sbshc.c
-index ac628212c0482..140e52671d8a7 100644
---- a/drivers/acpi/sbshc.c
-+++ b/drivers/acpi/sbshc.c
-@@ -14,6 +14,7 @@
- #include <linux/module.h>
- #include <linux/interrupt.h>
- #include <linux/platform_device.h>
-+#include <linux/workqueue.h>
- 
- #include "sbshc.h"
- #include "internal.h"
-@@ -27,6 +28,7 @@ struct acpi_smb_hc {
- 	smbus_alarm_callback callback;
- 	void *context;
- 	bool done;
-+	struct work_struct alarm_work;
- };
- 
- static int acpi_smbus_hc_probe(struct platform_device *pdev);
-@@ -205,21 +207,17 @@ static inline void acpi_smbus_callback(void *context)
- 		hc->callback(hc->context);
- }
- 
--static int smbus_alarm(void *context)
-+static void acpi_smbus_alarm_work(struct work_struct *work)
- {
--	struct acpi_smb_hc *hc = context;
-+	struct acpi_smb_hc *hc = container_of(work, struct acpi_smb_hc,
-+					      alarm_work);
- 	union acpi_smb_status status;
- 	u8 address;
--	if (smb_hc_read(hc, ACPI_SMB_STATUS, &status.raw))
--		return 0;
--	/* Check if it is only a completion notify */
--	if (status.fields.done && status.fields.status == SMBUS_OK) {
--		hc->done = true;
--		wake_up(&hc->wait);
--	}
--	if (!status.fields.alarm)
--		return 0;
-+
- 	mutex_lock(&hc->lock);
-+	if (smb_hc_read(hc, ACPI_SMB_STATUS, &status.raw) ||
-+	    !status.fields.alarm)
-+		goto unlock;
- 	smb_hc_read(hc, ACPI_SMB_ALARM_ADDRESS, &address);
- 	status.fields.alarm = 0;
- 	smb_hc_write(hc, ACPI_SMB_STATUS, status.raw);
-@@ -231,7 +229,34 @@ static int smbus_alarm(void *context)
- 			acpi_os_execute(OSL_NOTIFY_HANDLER,
- 					acpi_smbus_callback, hc);
- 	}
-+unlock:
- 	mutex_unlock(&hc->lock);
-+}
-+
-+/*
-+ * EC query handler, runs on the kec_query workqueue. It must not sleep on
-+ * hc->lock: acpi_smbus_transaction() holds that lock while it waits for the
-+ * completion notify, which is delivered by this very handler. If alarms come
-+ * in faster than transactions complete, handlers blocked on hc->lock occupy
-+ * all ec_max_queries slots, the completion can no longer be delivered, every
-+ * transaction runs into its 1 s timeout and battery data stops updating.
-+ *
-+ * So only signal completion here and defer alarm handling to a work item.
-+ */
-+static int smbus_alarm(void *context)
-+{
-+	struct acpi_smb_hc *hc = context;
-+	union acpi_smb_status status;
-+
-+	if (smb_hc_read(hc, ACPI_SMB_STATUS, &status.raw))
-+		return 0;
-+	/* Check if it is only a completion notify */
-+	if (status.fields.done && status.fields.status == SMBUS_OK) {
-+		hc->done = true;
-+		wake_up(&hc->wait);
-+	}
-+	if (status.fields.alarm)
-+		schedule_work(&hc->alarm_work);
- 	return 0;
- }
- 
-@@ -256,6 +281,7 @@ static int acpi_smbus_hc_probe(struct platform_device *pdev)
- 	if (!hc)
- 		return -ENOMEM;
- 	mutex_init(&hc->lock);
-+	INIT_WORK(&hc->alarm_work, acpi_smbus_alarm_work);
- 	init_waitqueue_head(&hc->wait);
- 
- 	platform_set_drvdata(pdev, hc);
-@@ -276,6 +302,7 @@ static void acpi_smbus_hc_remove(struct platform_device *pdev)
- 	struct acpi_smb_hc *hc = platform_get_drvdata(pdev);
- 
- 	acpi_ec_remove_query_handler(hc->ec, hc->query_bit);
-+	cancel_work_sync(&hc->alarm_work);
- 	acpi_os_wait_events_complete();
- 	kfree(hc);
- }
--- 
-2.43.0
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
