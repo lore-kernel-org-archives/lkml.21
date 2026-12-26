@@ -1,100 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798317854;
-	b=QHXDFfZ3iOZH+mGEd3Yp1IEcftJtX5JDKHp2U6GDb5awKYD5sJCzxgYgQLW3WOfOeWFQ
-	 j5sYGENmh0cGUbP32UawHwbh+IsRSbtPl9tZ3fqDhqEwCvafxA0lsB8MO8CqKKUqXNI8E
-	 onDUg2/Wp0woP65yXfkdTBZtTq4TYeo9P3vS7FT4QjRZzgZ2IWpiMW2J0JXrz4trmbMH1
-	 1SSk1UZNrhyD6ou2nNRLYWHviRsSqPBVoT5f/yhKtaxb/UpM/g65AG2pB0x/qPvnQDA03
-	 mFBK7+wIYgHDHRvYYllKuftG3dnUtRZyxI7FcTpJTRqfHKWDtLoRONXa2LbHeU7ESDA==
+	t=1798317926;
+	b=1Wvu8JpilEND+rrxIOQLTlypuZLpqOsKreu+jVwd5bSrZLzkW2oy+I8h9wA08R9mkgFi
+	 Nv0H0u0Pommgq1HawubyJQrlQguipHmSyvBUFCEDfLg4XQLoKqXvQChiDnDnqVocITAQP
+	 UGLDW09L+h510XAcgEBF9J5TVvk0Xn4lidxs1Ah6mX0XHpSyGzslO/nshX7V5Sps7aUyM
+	 knV9AUIPgQ8qgIen3dYZPzF4jkS6Z6DuchdE7zxQl4qLxtHNscx+drdpbmIZGNnDpJwC2
+	 pBTKsBa0S9Aj7snmzZtLkOePwkFgaqSGqCnJxJ79Or9oNNeGmkwlSLrprz2tzvy7T9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798317854;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798317926;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=5RcCLfU+vIS7eHFbBiVKmeUeZcq3+rgWn1Cz5+CroO4=;
-	b=2+udOpUKy8iFigDk4xKED9p5nfKiQWf4/OmJbRXfgls2OrxbvrumWazTp5gs/HuxwNAN
-	 jon0Yp/dNZ4SK7EggJjSW+cSkG4N3kYPl1O1jWLkdMpXC0WJL7JpS4zUomE0w4qG6XqvG
-	 msJTBzc4Gb3BhwK/+VOt0ImdAFRhJexjFXrbICSitNEZyZPZMYTuW3CQJzmiEfneGXUcf
-	 PJVK1CciGYnJyfTeULYxU7DL9O5gStO+qAo4INbqg0UVUq6nFiwSNUgrFASkkJB+pNsU3
-	 6+jNJj+1C/lEW/I3aSBT7bi4NxrCBgJjBAnNvLE2KaBZNoPvXK8uUx0YKeQZPSMZ8bA==
+	 From:To:Cc:Subject:In-Reply-To:References:Content-Type:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding;
+	bh=z32TQodbOATRKadeoJ6PGa3397MkX8BLOdvsI0Wmv4o=;
+	b=fwoZuwZ8iQ6SF0Er9XK1/DLnGhHuM35xM7z4C8XZRgjDItpCXKa7tWgfitppftg3sByo
+	 O1HEpWBPuG6QSXNtW4WZIcukAiB4YOj7LCaExGHzv2tf77egEK0EHjOv/hw414Ep1H47F
+	 aXDCJoOh4mxvvW/aP22D4FXsmrZentlcnOa8IUi2EwVJ6BSGiBDQawUopsZRdVxshZLbe
+	 7AC9ltJ1YhBVznkKpDHT0TRO9NDXcIWp+6EMs7CVdPcodTsg/1XL/CQY/neYR+08SnW2G
+	 C6hAkX19kTtZUVJoPXNDf7nxobZnJHIbq73yPvyT4X2ElJ1ZoDyqbdvrf7NR01enJ6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=jIow3CRV;
-	arc=none smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ng7J7H9Z;
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E756606A31F
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 20:44:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E756606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE053606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 20:45:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE053606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=jIow3CRV
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-55e6cf94434so47835611cf.3
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 12:44:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ng7J7H9Z
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c59f8a10782so436414166b.2
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 12:45:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1798317852; x=1798922652; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5RcCLfU+vIS7eHFbBiVKmeUeZcq3+rgWn1Cz5+CroO4=;
-        b=jIow3CRVCGRH/Zdwd9mNx1cQHAkg8URiOEUkJEiBvxWFWqzEBhHHDBF++ZPdSDsoL0
-         6RcBHyGrwWLb0Ok3L3oiQVrtcEqIw4+XP3LtVOvjPQuoAMgPgL3VWSSo0PKAnQg1ANj/
-         yXbMn8ArBoXMxmuMQJ9QSYApeAlJLU4OH76iA6PZiFtnMvZLWfnRep4BX5I/uxq10Qtf
-         brR5Up4TZBoSBr4OKG0HYibpo3qvU2y+uJ5IIkG6hqVEciMlPjsJTdUeLlA9UNLqCwtV
-         En9DZhm9PLgbuddgbdcLQNU3UMtZXJtgLtMrTuMXO8gl/FmtU4r3/Ppa8oZ8mmjNKMbA
-         1JEQ==
+        d=bairaktaris.de; s=google; t=1798317924; x=1798922724; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:content-type
+         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=z32TQodbOATRKadeoJ6PGa3397MkX8BLOdvsI0Wmv4o=;
+        b=ng7J7H9ZSH7Ea+SVL4smOkmFGN7onDyg0IupYyzjssxphZcEljb9x6ZBjOA+3ttn2A
+         7a3RnZtJx3wT/P/VMtnZvsPsXxI5h/+JRk2LfxofgLdlR+OQClDRpeU+b7NXjXBKHUZa
+         Ukpr8sZoxiTl63umfJaqO9FiC0VebrVh/HWoZ7oAJLS7YaEEkQJDU4ZycbDH1D6xC3xH
+         Vn7ExbFX7z9bsokt0EusR0+Z/JRr5pY2Rfj1J/ZCeyQ0tK9UNRckGqYJgydJmP8MmM+m
+         IXgRZKQP811vomeEaXBxwLQ7rQmSslxP08UYT9SyFcA4btF9NtvsQCWCkPRW9FfKmxse
+         vSbA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798317852; x=1798922652;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1798317924; x=1798922724;
+        h=content-transfer-encoding:mime-version:message-id:date:content-type
+         :references:in-reply-to:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=5RcCLfU+vIS7eHFbBiVKmeUeZcq3+rgWn1Cz5+CroO4=;
-        b=xEIHV8/+yURbCUo5I0GzHo2BAf+QqHUUc7qAcO7YmQlxQzNlutQ5SZ2avZUNulEaQN
-         yWqdfNlCFo/OdP3sl+GUvDxOei4xMz3vkvNtA/HaZMfgo/2kkF+beYFw3ulQwlkvZxgV
-         kyf9imab4H0T2MfU15tTOJAAMpxVO5Ba0pSNfZAjxDJALy/kfp0EcJKp1kX01/Ja9k84
-         NtpG2CckmfsJcbyQSOrRSTUxjRaZRhjDGRhKxBtnsG27jbH/yRG3HEt7aUcYbpGrk41a
-         tNeuC3sVVNvgWMqF5F6ciIJs5ZjpltaDbHPoi8naSOV+ZRzXlsar6QDzsAexs9x7PMG1
-         KaFg==
-X-Forwarded-Encrypted: i=1; AL+hErGpupw1smDnt38c6BD/8sQTqD9tjh5IoJm/QwwPTUsXro61XUsdqBLKX3lXiGMlZYpUuVtwJMmt36qmUmU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEi/jj36CJoMDOFJW8GO4JZrjVgc0J4b/xqVFuKLw2JoDEYL4eH
-	uj/7umCXBUQVBH+dPRG6EUIKleNZ82gIuqkHbVgUsmq1lODzUBteSa38bMlKl93D/rAp20rcSpt
-	k5EySCg==
-X-Gm-Gg: AZFdTZeEnRspP+0MIZrUFQktDt+vOlV17ziINNWJ149wbfmorLZjsXZf04Me80sHOwP
-	LRecqHHokY/ZSJ3MA/w2l+7RwHTgxUSw3+foPwWzGBdAaZxW657Y5Ov2eK8eDeH1erd9I73WEp2
-	NeEmYsP10Kffpigc2egGDkGgBQ63sXdMMFz6W9BZnWDS+BUh+5yh+yJ5z00Er5R7ub+2Orqnl9n
-	hDGSS2VXO9IK1O5eMOrnbGry6MZ8c90ljdOYfpBqn3cNHHtFKZHmXdHb72AiVbaj/nL25gxiJxC
-	ahASkL9oL9b3d2kEdE5dBGz8kljlL0aejmXav59jRS9kRCJ/R0xULpILKpTBdiLTpQKIZFC5q/Q
-	bKEypX+5H3XOyW/EjmNAwtNGWohSowZ4LmUWvpXLfjH92C/wJn+VHCMQDfbLf9g6q3oCmPA7rxG
-	QrUiff5SgkVkY45j0CppZ9PRJyOxmfqZpYg+CY6Wvv3CGMLz3bRgc5wryCkc2baboEJ6zPpjW4C
-	dJBdcRmhS73QWQjb+a1py4sZCHvM6RwyImPp+pemB1E41yNbMeA3SE5blpIIgtv2qCCHU9j879/
-	kHCAR6mfxpfEA1/gFNTho0QKubCMHC/CBAytErkb1n5lZ0elOSV/jjm/MaMS+ZK60hgmZLpq
-X-Received: by 2002:ac8:5d16:0:b0:560:2320:8ab3 with SMTP id d75a77b69052e-5608f42f170mr254500071cf.3.1798317852106;
-        Sat, 26 Dec 2026 12:44:12 -0800 (PST)
-Received: from rowland.harvard.edu ([2601:19b:d00:161a::83b6])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-56088dd424fsm132435061cf.3.2026.12.26.12.44.10
+        bh=z32TQodbOATRKadeoJ6PGa3397MkX8BLOdvsI0Wmv4o=;
+        b=ljZwrEjSJgyxeIJvQ8wrobVZsr0x2bgG9B30tREDpZKIJeJvL2NPCvfrTeFyidDePI
+         0umVHNDFNkmRDnPwUC3l0hzY2a7bXKfqdlF0fRN8RPmfMoq6leBY94c1ZNRVzbQ09dZV
+         PmDadUDrMZMuNz+hW8aZJruoGgMWABRyaN81LvYIRgA/9KnNTVAyQEfAZ2l3shep47jF
+         HGD3rW6ryv1fVoF5yzrYUYqAVQGmjqs0oFzC69yi6/B/aCs4DDIoIQtnKNngEzlM4ObT
+         W7H22qRHxJvSKZg0rVg+xViTqk1Kl4CQQzhOg/WedrwvmX7IQcQXqqP64//FOqMw4/GC
+         RX6w==
+X-Forwarded-Encrypted: i=1; AL+hErEEhcmimztS7BqwBCCU/dJghU24zt2dS6zmJPvb8YJe8MUKbnk15Fe+d8vCCdy80lP+9UAI3pvTlvSdUfc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFHawrn/VfG6tXxO7UpX7qld24sGMPWW6Wwf7FlrykrnLsixvfV
+	SOz1nSv6kYVKcUXAOQ92Xkv+Km/6XjVOiW5+PDLe8dle/A/sgsQPT00okWDgUlPHew==
+X-Gm-Gg: AZFdTZed2XnsVHRr8I41AuJa4khDeMgM/ucU2qBqYRseXuE5OATUNj5zEr2HLu8nALA
+	emiFl5snfnOebb7VFg7qMNXmbzqprvgj8TPGjrKXsRGi3QwOF6Isbl6o7ogojY8ep6ceKBrT6El
+	geoiGXOWgUtCoKUSop6730cR7RX5UJ71GnbN85phTYpIDDdcMPkMWnwNsCBDHvGafUhWSNPUK7T
+	AsfsELAja5cSJzIneSLkjrPJdmUGy+1kd0C4jn8Aako2Kp14qnOnkXq7rINmYRl5U5SeoNdMce/
+	V64FB1wEYeN7qblbDGxcLaqsCLS0py7NxhNbXkTe2taydVYcJzSGFNOZztFG53j4/WKzr6Jywxu
+	W3mzwRKJPrsSOuNdlRs/6ntzGbwma4fUp0Dv6l22amOcFPvDkoom4qZfNOczwdTh4ShO2X5s8+1
+	3+xHQI0j5jtrRn6f6f6mDB73pbIguPrTBCvgl4a4wS16jmgmGKuc5LwY/pHCm0pHpOiL66Lvcvq
+	XEf3T/A6AMSnG+U4amMsZnOb+UhaiOJjGPdJYwFIi/n6QnNRURJD2Sa6yL6u9JWke482UBY1NdG
+	NxbASjvJ37JwYmTB1qPOUjBf/ZE80PYiIDrgMTCNCqp8HWhSe5urU5pGFlgLIxuiLIcS3Z7L2z0
+	ANwEaMYnSM2jjQ29TfsnNxTeUnVJcr4py21Mz4Q3bWFhr5CadLaSsxqOjqiBcR0XwLr74SGPzZs
+	74CkbPNebfLNgadDvcvU9Qk14mAxCLY6YsJCH6urofht3cl9pAAwAhJ1QSe6JhVmO7CfXL7HAGd
+	ztuwli2FKo+N5U7dLem4V0Tvy3SfkmF5Z3U4QdqW1C6MzDZUxvbGeIc0vCrtXePQLr4WGjoW00F
+	bLw/oQLK8pmyh5tPcnMWlhQtzzIZomE/nWzxAivhtopg0FEElmkHeRa52AA/IK071BxTWtCB2L4
+	=
+X-Received: by 2002:a17:907:608d:b0:c26:1648:a062 with SMTP id a640c23a62f3a-c59ea80eb73mr957747466b.29.1798317924304;
+        Sat, 26 Dec 2026 12:45:24 -0800 (PST)
+Received: from [127.0.1.1] (p200300f247324800dea632fffe500eda.dip0.t-ipconnect.de. [2003:f2:4732:4800:dea6:32ff:fe50:eda])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65ec44sm612306466b.80.2026.12.26.12.45.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 12:44:11 -0800 (PST)
-Date: Sat, 26 Dec 2026 15:44:08 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: Daniel Owens <dowens@arescorporation.com>
-Cc: "gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>,
-	"mdharm-usb@one-eyed-alien.net" <mdharm-usb@one-eyed-alien.net>,
-	"usb-storage@lists.one-eyed-alien.net" <usb-storage@lists.one-eyed-alien.net>,
-	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [usb-storage] RE: [EXTERNAL] Re: [PATCH] usb: storage: add
- timeout budgets to alauda and freecom status polling
-Message-ID: <1c696362-3e9c-457b-be70-2650495db1e6@rowland.harvard.edu>
-References: <PH1P110MB1363D29B82C1F2EBAD07F87DDA25A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
- <97e6b8f9-aa73-4baa-a909-88480f25af0c@rowland.harvard.edu>
- <PH1P110MB13637FD57C3423F7884A36C4DA25A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
+        Sat, 26 Dec 2026 12:45:23 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: ath11k@lists.infradead.org, ath12k@lists.infradead.org, linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH ath-next v2 00/15] wifi: ath11k/ath12k: reset and teardown fixes
+In-Reply-To: <20261219055956.3803827-1-julius@bairaktaris.de>
+References: <20261219055956.3803827-1-julius@bairaktaris.de>
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 26 Dec 2026 21:45:22 +0100
+Message-ID: <20261224-11-1248681-julius@bairaktaris.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,105 +102,12 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <PH1P110MB13637FD57C3423F7884A36C4DA25A@PH1P110MB1363.NAMP110.PROD.OUTLOOK.COM>
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 25, 2026 at 09:51:12PM +0000, 'Daniel Owens' via USB Mass Storage on Linux wrote:
-> Hi Alan,
-> 
-> Thank you for the review. I will split this into two separate patches
-> (one for alauda and one for freecom) and send them as v2 shortly.
-> 
-> Regarding testing: we identified both unbounded loops via static
-> analysis across 6.1 through 7.4 and verified the polling behavior and
-> timeout fixes in a QEMU test environment with simulated peripheral
-> responses rather than physical legacy Alauda/Freecom hardware.
+On Sat, 19 Dec 2026 06:59:41 +0100, Julius Bairaktaris wrote:
+> Reset and teardown fixes for ath11k, mostly for PCI devices and [...]
 
-But you didn't answer any of the questions I raised in the review of the 
-patch.  They remain quoted below so you can read and respond to them 
-now.
+I withdraw v2. I am rebuilding the series on the order that ath12k uses
+for reset and teardown.
 
-Alan Stern
-
-> > diff --git a/drivers/usb/storage/alauda.c 
-> > b/drivers/usb/storage/alauda.c
-> > --- a/drivers/usb/storage/alauda.c
-> > +++ b/drivers/usb/storage/alauda.c
-> > @@ -377,16 +377,31 @@
-> >  }
-> >
-> >  /*
-> > + * Wall-clock budget for waiting on the media-ready bit. Reporting 
-> > +ready is
-> > + * a short hardware operation, so this is generous for a working 
-> > +reader and
-> > + * stops one that never reports ready from polling for the lifetime 
-> > +of the
-> > + * command.
-> > + */
-> > +#define ALAUDA_READY_TIMEOUT_MS              5000
-> > +
-> > +/*
-> >   * Examines the media and deduces capacity, etc.
-> >   */
-> >  static int alauda_init_media(struct us_data *us)  {
-> > +     unsigned long deadline = jiffies +
-> > +                     msecs_to_jiffies(ALAUDA_READY_TIMEOUT_MS);
-> >       unsigned char *data = us->iobuf;
-> >       int ready = 0;
-> >       const struct alauda_card_info *media_info;
-> >       unsigned int num_zones;
-> >
-> >       while (ready == 0) {
-> > +             if (time_after(jiffies, deadline)) {
-> > +                     usb_stor_dbg(us, "Media never became ready\n");
-> > +                     return USB_STOR_TRANSPORT_ERROR;
-> > +             }
-> > +
-> >               msleep(20);
-> >
-> >               if (alauda_get_media_status(us, data) != 
-> > USB_STOR_XFER_GOOD)
-> 
-> alauda_get_media_status() calls usb_stor_ctrl_transport(), which does not have a timeout.  What happens if that call lasts a very long time?
-> 
-> > diff --git a/drivers/usb/storage/freecom.c 
-> > b/drivers/usb/storage/freecom.c
-> > --- a/drivers/usb/storage/freecom.c
-> > +++ b/drivers/usb/storage/freecom.c
-> > @@ -226,6 +226,7 @@
-> >       int result;
-> >       unsigned int partial;
-> >       int length;
-> > +     unsigned long deadline = jiffies + scsi_cmd_to_rq(srb)->timeout;
-> >
-> >       fcb = (struct freecom_cb_wrap *) us->iobuf;
-> >       fst = (struct freecom_status *) us->iobuf; @@ -276,10 +277,21 @@
-> >        * command that only waits for the interrupt and then sends status,
-> >        * without having to send a new ATAPI command to the device.
-> >        *
-> > +      * Re-reading the status is therefore how a legitimately long command
-> > +      * is waited out, so the only safe bound on it is the command's own
-> > +      * SCSI timeout: once that has passed the error handler is going to
-> > +      * abort the command anyway, while a bridge that never clears
-> > +      * FCM_STATUS_BUSY would otherwise keep this thread polling forever.
-> > +      *
-> 
-> I don't get the point of this comment.  What is it trying to say?  That the deadline value should be computed using the SCSI timeout?  If that's the case, why isn't this comment placed where the deadline is computed?
-> 
-> >        * NOTE: There is some indication that a data transfer after a timeout
-> >        * may not work, but that is a condition that should never happen.
-> >        */
-> >       while (fst->Status & FCM_STATUS_BUSY) {
-> > +             if (time_after(jiffies, deadline)) {
-> > +                     usb_stor_dbg(us, "Bridge still BUSY, giving up\n");
-> > +                     return USB_STOR_TRANSPORT_ERROR;
-> > +             }
-> > +
-> >               usb_stor_dbg(us, "20 second USB/ATAPI bridge TIMEOUT occurred!\n");
-> >               usb_stor_dbg(us, "fst->Status is %x\n", fst->Status);
-> 
-> Doesn't the regular SCSI command timeout handle this already?  What additional benefit is there in checking against this deadline?
-> 
-> Alan Stern
+Julius
