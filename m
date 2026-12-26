@@ -1,63 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798271809;
-	b=j8DKI1m2tmwMGzNwZS8y0Swqf6M2C/GGlKioFFHRxGe7Es5pXE1vPCyPix6cJmIxpa2r
-	 xRBjekAoC5/lYx3v1CNcZn/glXEVOL7pHl4WSIMTO1nFEY5OadVhG3F2pq8Jbf3+wJ2E2
-	 NYPFJkAtAsGjJPTsRchocwUjw36djIt9HQnUH62RrUHXhWy0zROs8d1l5uLHYnj3U+ICt
-	 HWMUCOcsEZzRFE6tEnXGBhqIV1rto0HeCFqJJtlpUeL5CZJ4oSo7Q8SLoGNCFuGCEYt5h
-	 k6RWhVmfwMx2DRVHFJfH8mEttopi2xCjqEi1oqivGdj86x5WGMwC6g5LbdmbUtwL+Kg==
+	t=1798272093;
+	b=YvC+bOZIDIHOmH1qXbyxqEOUYKkjfVLhvS/fqnjdYCVY12h+lqWKjpawx/wACT60B7GK
+	 5wpj0f3vzO7C4lxoQv4o8fcElg42rZXeYm3Diz+GJsVXPn/SKvU9/Jif9phrJTCYC2VPV
+	 pJ7fmg1DHwvevtappdc97MgVzwPq3kV7uYJxYMjAwU6DgrHAhTpviImDDAWdz4JTF6niU
+	 QmYLebExRAqij7qdO5Px8kxfTset5Vw2UIXpqcMg3IZ7CYslCSvXf0NwCfz9TnD51PbxW
+	 TXr0M3hC7oY5g42OOT72l5RDud1WtgaC6DZeKaBf+uvgNtatLSeK5t+FmE9YCiYlR2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798271809;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=2+pRTDPfhe6XL6zlMp5ji1TXQPhY+F0HL5xwBExMdhE=;
-	b=ld67LSwK/+csPyZjyssVf07uU+zDo2jxu8qGebnobpLndKZhPCjRnKVKiU093tsVOoO2
-	 e2cGkn+kke6cE/5b8iApXbw0FmvkoeszRJB/3cwBfyBQ1O2g/CSXGduGdO/Z8uGT/DIU1
-	 ypgPErVMlKCn6hKiGK8rQZtWe976MCO2R7P4NMkFjPvludY/NmHBSCYkM2aueHIsIZ3SY
-	 VcREB7c5J6ylbay6oDi/XAaoOU7C9uBIhRJNIcV4SyVm9JOtm9OFgmm96puj/OQcgmFG5
-	 YARWCOCUX0wNSpvMraIiGHyizPDAX0hRhGU9RCwVMlKa2IN1FBCxOpX6E007uZeMg7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798272093;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=sBx00cz++gV/Pyvgzy4Vy4wiW+rdtgyqmEnY7atd/w8=;
+	b=MyWhJ/fhGvMREuYE7v0bcFzrd0kbWXKT4KUt4jOa0bAd5BFXxN3tT/P2Friq7caeFuVd
+	 LWUP2I5LJ0oIDOOwXnSmJ5ePGKU51EL/oXVm5DgpAwZHagakxYDSSMq23WfZBjX98XV5l
+	 nuOkaOXLJeDlxC0wnMW2MmTQqywx2eni45kJTHd8+NC+CxRUzYMK6hQ35+UxfEg3ZWtu7
+	 V/l/bBoVeuATmZuZ0BRZCkaUdJYPFrlem2W3BIY2EA1ywJj0Kx1XYtQY5cKUs+xPQHN8k
+	 gBLNv2rN/ek0+Ldp3lM5Zv2Hni6N30eslutppLre2IK95eErS2IpUEq5hfnKu8rVMlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9WuaPps;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=bVLNVa8O;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 335AB606A33D;
-	Sat, 26 Dec 2026 07:56:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F42C606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 08:01:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F42C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9WuaPps
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9ECA81F000E4;
-	Sat, 26 Dec 2026 07:56:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798271808;
-	bh=2+pRTDPfhe6XL6zlMp5ji1TXQPhY+F0HL5xwBExMdhE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=X9WuaPpsbPgz99XYA+qwM0G7J8waMn9AiRxzhU1NTkklYYHdMIh2w7cvASsd/m2SK
-	 W1JJg6X3JFrJxSqYO95Mu0cOt4mSuNcxOZkQFaKl0eZ8o5hJIzXfaLHIbURo6yg0bh
-	 yKB41+wBsVY4FU7dpn2w7jNbLEc6iRWTR1waSRTqI5MGF0bNqACAteUbGY5Gpuj+dJ
-	 vnfy/sbpNDT6UhLG9+skw1d42L8oSyvRXOqto1Ufbqiij4wFQoZJTKs6sgl7IVWFzw
-	 EmTed3xFZWkCRZoOxqHGtQiGPyVGVResLyw9g3dk/pwBHWMC6WEpZO3hMXdNdbnGFH
-	 ntkQA4kX5gXxg==
-Subject: Re: [PATCH v20 net-next 5/5] net: dsa: motorcomm: Add support for
- Motorcomm YT922x
-From: netdev-bot+sashiko@kernel.org
-To: kyle.switch@motor-comm.com
-Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
- edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, mmyangfl@gmail.com,
- horms@kernel.org, linux@armlinux.org.uk, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, david.laight.linux@gmail.com, ming.xu@motor-comm.com,
- xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com, wei.zhang@gl-inet.com,
- sijia.huang@gl-inet.com, robh@kernel.org, willemb@google.com, mail@tioan.org
-Date: Sat, 26 Dec 2026 07:56:47 +0000
-Message-ID: <179827180721.179043.17879796839832515901@kernel.org>
-In-Reply-To: <20261222071251.3430711-6-kyle.switch@motor-comm.com>
-References: <20261222071251.3430711-6-kyle.switch@motor-comm.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=bVLNVa8O
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4f13ac1b5e1so2550176f8f.2
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 00:01:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1798272092; x=1798876892; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=sBx00cz++gV/Pyvgzy4Vy4wiW+rdtgyqmEnY7atd/w8=;
+        b=bVLNVa8O92HLma+Ng0TnL2m+EgwNidT9UaZ8VjRQqKyXsRD6qD/++1Zwk3JXAKf1Np
+         BrS7EsHDuxqgz+D1n+sLyhQOZQZA/rFfxv8ID34MDzSGA1pUtqDLRSLg5c3FvefWnAK+
+         3E059NpLOCC1VbJEaeG60DPnfheZhM9T02urjCMCl1oslThwg6TyWgOo3EUqlbUi0r/1
+         3L//Ju49jOvjCU9cXJM5L2aXro6K76pG8L1Fq28XCQZ7RtwYJhToj+esqcwFex259mPJ
+         WAn9D7WY4yfota6xCpsrDloV72AWrZUS60rJUGliVBNRHvlZuEjyMLCtIsQ+rngTSTIX
+         esQQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798272092; x=1798876892;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sBx00cz++gV/Pyvgzy4Vy4wiW+rdtgyqmEnY7atd/w8=;
+        b=FdfAOzmdu9k/urMprq4+iK8zM5utz3GVLSpYVCn1HQTCJPYi152QSMRhGNFfVLx/KV
+         9mt8/OZHA4RhC8SqHVIp/3FZ3WmTvvQlBsTZ7WCnxbmflGjHhmUodzLDWD4QpQ8D7kOh
+         rMsi9Fv4wl+d/5cioXkNGSZCUi35Y+lfMN588xIhls7xqdln902yf1Msu/MNo5huwt7q
+         Qmi8RavJ50094Lfi4fdYvu36vD2f24wva0Bym4m0aaQ9jSK6z3I0V5ZYmbflAsWe+Zue
+         skhe3UfhlGhx0+hPt/MGLczO8acEVYBmB6u6mS1FvoTQz67+gN6L4Ai5PDdhoXzxB9wg
+         +IqQ==
+X-Forwarded-Encrypted: i=1; AL+hErH+ZlqFKCtLtqbAt4Z54dYRHI7kGZLEGvgDogWTXA0giW/iHU6rNkl6o8FifBECukIPgSptePQ2LJL+eas=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHwnaaeKjKbCXnnikkCVH6tEgfRxXYmSJ5rWkEHku5nbN1ISJDU
+	EhJifwn1I/sX+GGcGP/snTZe7hhnV4wiMRF8M+yrQmCoDk7UgqcS2rFwWR1X3y78kwM=
+X-Gm-Gg: AZFdTZfsQ/oWbo1byTnjxmmj1YlSjvY1jK7DoYF23wMdC72CoW/s0oWN475JJ8wk1Q9
+	v6u9v9XI5w4Dq96wrAGOHyUVzebQ5XLjFoqhwwCJIy6Ida/hxO88lLfX67wcZdhjZz66mKhbB24
+	uxLgDejI1X1C5lg6stJiQ/iYNHv1ohUg5005RKhWBUI6YJN+xELg56pKjR6po4VM8yN6cJM8nOL
+	ArIb9OuoliUx3eVZ0gary3xvM0++KgT4LQ33TX6syHtAGh6+sbgLcGEHXjDlnJZu6G8lVGIykX+
+	GcoPIB1yiihEpeMQ5IqdL+tCgvGxMFVPp4WKFmcjFLpiYwAxifRj91HRYcDn5ggPiwz+wNAOt/h
+	gr6M3VlaKI2pzrq0pPRSrcvLtURjz8fAuaflaO1J6Zhg5xge0mKzJSVgE7Si/j+RRYzAL+0t4FS
+	jTJoX/6jprL5sqrB6Jcf2Brw3yni8pUk27O20ACSdhDm9uEPbzZsA0n6cwFz4Y0TvhdbQcHUErw
+	/TA+bIonM1u14+8E7cbg5TQo/meA9lDCZ8hQ6ryFgxDBzeGII23AWIfGhjvFkh1CEKeUWMVEpLU
+	TJpvNmHh5oVNytBplN7oF914d+uEIX60Fg84AQcfWZp5yBwW6Hef3kUMKiZDAO6tTP3+RJJU2Co
+	0/w==
+X-Received: by 2002:a05:6000:4503:b0:4f1:4c52:2738 with SMTP id ffacd0b85a97d-4f14c52296bmr9047687f8f.48.1798272091612;
+        Sat, 26 Dec 2026 00:01:31 -0800 (PST)
+Received: from [10.1.1.59] ([109.255.181.4])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef8425c812sm40667064f8f.24.2026.12.26.00.01.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 00:01:30 -0800 (PST)
+Message-ID: <0ad0867212bc0ce100370cf609603c18a21a10de.camel@linaro.org>
+Subject: Re: [PATCH v4 4/4] regulator: Add support for Samsung S2MPB02
+From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+To: jiangtianyou189@gmail.com, lee@kernel.org, broonie@kernel.org, 
+	krzk+dt@kernel.org, robh@kernel.org, conor+dt@kernel.org,
+ lgirdwood@gmail.com
+Cc: linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-leds@vger.kernel.org,
+ mfd@lists.linux.dev, 	dsankouski@gmail.com
+Date: Sat, 26 Dec 2026 08:02:20 +0000
+In-Reply-To: <20261221-regulator-s2mpb02-v4-4-23b95da1b2c9@gmail.com>
+References: <20261221-regulator-s2mpb02-v4-0-23b95da1b2c9@gmail.com>
+	 <20261221-regulator-s2mpb02-v4-4-23b95da1b2c9@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1-4 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,358 +106,208 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issue(s) to consider.
+On Mon, 2026-12-21 at 13:27 +0000, Jiang Tianyou via B4 Relay wrote:
+> diff --git a/drivers/regulator/Kconfig b/drivers/regulator/Kconfig
+> index 83a76b7..b671ef8 100644
+> --- a/drivers/regulator/Kconfig
+> +++ b/drivers/regulator/Kconfig
+> @@ -1480,6 +1480,17 @@ config REGULATOR_S2MPA01
+> =C2=A0=09 This driver controls Samsung S2MPA01 voltage output regulator
+> =C2=A0=09 via I2C bus. S2MPA01 has 10 Bucks and 26 LDO outputs.
+> =C2=A0
+> +config REGULATOR_S2MPB02
+> +=09tristate "Samsung S2MPB02 voltage regulator"
+> +=09depends on MFD_SEC_I2C
 
-Critical: 0 · High: 0 · Medium: 3 · Low: 5
+Use depends on MFD_SEC_I2C || COMPILE_TEST (all sibling drivers
+REGULATOR_S2DOS05, S2MPA01, S2MPS11, S5M8767 allow || COMPILE_TEST, and
+regmap.h has !CONFIG_REGMAP stubs
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] In drivers/net/dsa/motorcomm/chip.c,
-  yt922x_dsa_port_change_mtu() does nothing (returns 0) for every non-…
-- [Medium] Neither yt922x_pcs_config() nor yt922x_pcs_enable() in
-  drivers/net/dsa/motorcomm/pcs-922x.c clears BMCR_ISOLATE in the SerDes…
-- [Medium] net: dsa: yt922x_port_up()/down() write FORCE_OP via write-
-  eliding RMW
-- [Low] The commit message says the YT9224 early return in
-  yt921x_chip_detect() skips "the CHIP_MODE, EXTMODE" reads.
-- [Low] yt922x_port_up() (drivers/net/dsa/motorcomm/chip.c) sets
-  YT922X_PORT_FC_AN only when `mode == PHYLINK_PCS_NEG_INBAND_ENABLED &&…
-- [Low] The DT binding
-  (Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.yaml)…
-- [Low] The YT92XX_MODE_YT922X entry in yt92xx_series_table copies
-  YT921x-style capability fields: num_lag_ids = YT922X_LAG_NUM (4),…
-- [Low] yt922x_pcs_config() sets pp->inband = (neg_mode &
-  PHYLINK_PCS_NEG_INBAND), which is also true for…
-
---
-
-net: dsa: motorcomm: Add support for Motorcomm YT922x
-
-This commit adds basic DSA support for the Motorcomm YT9224 switch to the
-yt921x driver. It adds separate dsa_switch_ops and phylink_mac_ops sets and
-a new PCS driver in pcs-922x.c. It also changes shared code by adding a
-5000 speed value and an early return for YT9224 in yt921x_chip_detect().
-
-> diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
-> index 057459660183d..fcaab00bd38ab 100644
-> --- a/drivers/net/dsa/motorcomm/chip.c
-> +++ b/drivers/net/dsa/motorcomm/chip.c
-
-[ ... ]
-
-> @@ -2287,6 +2294,16 @@ static int yt921x_chip_detect(struct yt921x_priv *priv)
->  		return -ENODEV;
->  	}
->  
-> +	if (!is_extmode_check(major)) {
-> +		dev_info(dev,
-> +			 "Motorcomm %s ethernet switch, chipid: 0x%x\n",
-> +			 info->name, chipid);
-> +		priv->info = info;
-> +		priv->series = &yt92xx_series_table[info->series_mode];
+> +=09help
+> +=09=C2=A0 Support the two buck converters, one buck-boost converter and
+> +=09=C2=A0 eighteen low-dropout regulators of the Samsung S2MPB02 PMIC.
+> +=09=C2=A0 The Samsung I2C PMIC driver creates this regulator device and
+> +=09=C2=A0 provides access to the shared register map.
 > +
-> +		return 0;
-> +	}
+> +=09=C2=A0 If built as a module, it will be called s2mpb02-regulator.
 > +
-
-[Severity: Low]
-The commit message says this early return skips "the CHIP_MODE, EXTMODE"
-reads. It also returns before the YT921X_SYS_CLK read and the cycle_ns
-switch further down, so priv->cycle_ns stays 0 for YT922x. Should the
-commit message mention this in the shared code section?
-
-priv->cycle_ns is the time base in yt921x_chip_setup_tc():
-
-    op_ns = 8 * priv->cycle_ns;
-
-    ctrl = max(priv->meter_slot_ns / op_ns, YT921X_METER_SLOT_MIN);
-
-Right now that function is only called from yt921x_chip_setup() on the
-YT921x path, so nothing divides by zero yet. It would if the tc, meter or
-shaper setup were later reused for YT922x.
-
-[ ... ]
-
-> +static int
-> +yt922x_port_up(struct yt921x_priv *priv, int port, unsigned int mode,
-> +	       phy_interface_t interface, int speed, int duplex,
-> +	       bool tx_pause, bool rx_pause)
-> +{
-
-[ ... ]
-
-> +	/* Link auto-negotiation: enable LINK_AN as long as inband is true */
-> +	if (pp->inband)
-> +		ctrl |= YT922X_PORT_LINK_AN;
-> +	else
-> +		ctrl |= YT922X_PORT_LINK;
-
-[Severity: Low]
-yt922x_pcs_config() sets pp->inband like this:
-
-    bool inband = neg_mode & PHYLINK_PCS_NEG_INBAND;
-
-That is also true for PHYLINK_PCS_NEG_INBAND_DISABLED. phylink_pcs_neg_mode()
-picks that mode for a 1000BASE-X or 2500BASE-X port with
-managed = "in-band-status", no PHY, and autoneg turned off with ethtool. In
-that case yt922x_pcs_config() clears BMCR_ANENABLE. This code still sets
-YT922X_PORT_LINK_AN and leaves YT922X_PORT_LINK cleared.
-
-If LINK_AN makes the MAC take link from the autoneg result rather than
-from PCS sync, can the port pass no traffic while phylink reports link up?
-
-The yt921x code uses the same inband logic, so this may be intended. Can
-the datasheet meaning of YT922X_PORT_LINK_AN be confirmed for this case?
-
-> +
-> +	if (mode == PHYLINK_PCS_NEG_INBAND_ENABLED &&
-> +	    interface != PHY_INTERFACE_MODE_SGMII)
-> +		ctrl |= YT922X_PORT_FC_AN;
-
-[Severity: Low]
-Can this condition ever be true? The mode argument comes from
-mac_link_up(), which phylink_link_up() calls with pl->act_link_an_mode.
-That is an MLO_AN_* value (MLO_AN_PHY, MLO_AN_FIXED or MLO_AN_INBAND, so 0
-to 2). PHYLINK_PCS_NEG_INBAND_ENABLED is a PCS neg_mode value (0x50).
-
-So YT922X_PORT_FC_AN is never set. Pause still ends up correct, because
-tx_pause and rx_pause are written as forced bits above. This branch is
-dead code, though.
-
-The yt921x code sets the matching bit in yt921x_serdes_config(), using the
-real PCS neg_mode and checking permit_pause_to_mac:
-
-    if (neg_mode == PHYLINK_PCS_NEG_INBAND_ENABLED && permit_pause_to_mac &&
-        interface != PHY_INTERFACE_MODE_SGMII)
-            ctrl |= YT921X_PORT_CTRL_PAUSE_AN;
-
-Should this branch be removed, or moved into yt922x_pcs_config() with the
-permit_pause_to_mac check? Just comparing against MLO_AN_INBAND here would
-drop that check.
-
-[ ... ]
-
-> +static int yt922x_dsa_port_change_mtu(struct dsa_switch *ds, int port,
-> +				      int new_mtu)
-> +{
-
-[ ... ]
-
-> +	/*
-> +	 * Since the configuration is global, the current setting
-> +	 * applies to all ports, and the frame size is calculated
-> +	 * on the CPU port.
-> +	 */
-> +	if (!dsa_port_is_cpu(dp))
-> +		return 0;
-
-[ ... ]
-
-> +	if (port == YT922X_SDS0 || port == YT922X_SDS1) {
-> +		if (port == YT922X_SDS1)
-> +			index = 1;
-> +
-> +		/* bit4: means the configuration has taken effect */
-> +		data = ((frame_size / 1024) - 2) | (1 << 4);
-> +		res = yt921x_reg_update_bits(priv,
-> +					     YT922X_XGMAC_WATCHDOG_REG(index),
-> +					     YT922X_XGMAC_WDOG_M,
-> +					     YT922X_XGMAC_WDOG(data));
-> +		if (res)
-> +			goto out;
-> +	} else {
-> +		res = yt921x_reg_update_bits(priv,
-> +					     YT922X_GAC_GLOBAL_REG,
-> +					     YT922X_GMAC_GLOBAL_M,
-> +					     YT922X_GMAC_GLOBAL(frame_size));
-> +		if (res)
-> +			goto out;
-> +	}
-
-[Severity: Medium]
-Does this leave the frame-size limits of the user ports at their reset
-defaults?
-
-Only the CPU port gets this far. After the global YT922X_JUMBO_CTRL_REG
-write, the code programs exactly one MAC limit, chosen by the CPU port's
-own index.
-
-On YT9224, yt922x_port_config() allows SerDes modes only on ports 0 and 8,
-and only PHY_INTERFACE_MODE_INTERNAL on ports 4-7. The CPU port is
-therefore normally a SerDes port (port 8 in the binding example), and the
-first branch is always taken.
-
-In that case YT922X_GAC_GLOBAL_REG, which covers the GMAC user ports 4-7,
-is never written. The XGMAC watchdog of the other SerDes port is never
-written either. yt921x_dsa_port_max_mtu() still reports 9190 on every user
-port, so a command like "ip link set lan1 mtu 9000" is accepted.
-
-Would the MAC then drop or truncate jumbo frames on ports 4-7 and on the
-other SerDes port?
-
-The comment also says the configuration is global, but
-YT922X_XGMAC_WATCHDOG_REG() is per SerDes:
-
-    #define YT922X_XGMAC_WATCHDOG_REG(port)	(0xd0008 + 0x800 * (port))
-
-[ ... ]
-
-> +static int yt922x_dsa_setup(struct dsa_switch *ds)
-> +{
-
-[ ... ]
-
-> +	/* Register the internal mdio bus. */
-> +	child = of_get_child_by_name(np, "mdio");
-> +	if (child) {
-> +		res = yt921x_mbus_int_init(priv, child);
-> +		of_node_put(child);
-> +		if (res)
-> +			goto err;
-> +	}
-
-[Severity: Low]
-What happens to an "mdio-external" node on a YT9224? The binding in
-motorcomm,yt921x.yaml says:
-
-    External PHYs for GMACs
-    (Port 8-9 on YT921x) or SerDes ports (Port 0 and 8 on YT9224) are
-    expected to be connected to the external MDIO bus
-
-yt922x_dsa_setup() registers only the internal "mdio" bus, and
-yt922x_dsa_teardown() cleans up only mbus_int. On a board that follows the
-vendor reference design, a phy-handle on port 0 or 8 would point at a bus
-that is never registered. The PHY would then fail to attach, with no
-message explaining why.
-
-yt921x_dsa_setup() at least detects that node and fails with "Untested
-external mdio bus" and -ENODEV. Should the YT922x path do the same, or
-should the binding text be changed?
-
-[ ... ]
-
-> @@ -2709,6 +3273,17 @@ static const struct yt92xx_series yt92xx_series_table[] = {
->  		.switch_ops = &yt921x_dsa_switch_ops,
->  		.mac_ops = &yt921x_phylink_mac_ops
->  	},
-> +	[YT92XX_MODE_YT922X] = {
-> +		.name = "YT922x",
-> +		.max_ports = YT922X_PORT_NUM,
-> +		.num_lag_ids = YT922X_LAG_NUM,
-> +		.ageing_time_min = 1U * YT922X_AGEING_TIME_UNIT,
-> +		.ageing_time_max = U16_MAX * YT922X_AGEING_TIME_UNIT,
-> +		.dscp_prio_mapping_is_global = true,
-> +		.assisted_learning_on_cpu_port = true,
-> +		.switch_ops = &yt922x_dsa_switch_ops,
-> +		.mac_ops = &yt922x_phylink_mac_ops,
-> +	},
-
-[Severity: Low]
-This has no visible effect today, but are these capability fields meant
-to be set yet?
-
-yt92xx_register_switch() copies num_lag_ids, ageing_time_min/max,
-dscp_prio_mapping_is_global and assisted_learning_on_cpu_port into
-struct dsa_switch. However, yt922x_dsa_switch_ops has no port_lag_join or
-port_lag_leave, set_ageing_time, DSCP/DCB ops, port_fdb_add or
-port_fdb_del, or port_bridge_join.
-
-With the current DSA core all of these fall back to software or do
-nothing. The descriptor still advertises offloads that the ops table does
-not implement, which could cause problems once some of those ops are
-added.
-
-Could these fields be left out until the matching ops exist?
-
-[ ... ]
-
-> diff --git a/drivers/net/dsa/motorcomm/pcs-922x.c b/drivers/net/dsa/motorcomm/pcs-922x.c
+> =C2=A0config REGULATOR_S2MPS11
+> =C2=A0=09tristate "Samsung S2MPS11/13/14/15/S2MPU02/05 voltage regulator"
+> =C2=A0=09depends on MFD_SEC_CORE || COMPILE_TEST
+> diff --git a/drivers/regulator/Makefile b/drivers/regulator/Makefile
+> index 6aabcc5..25063cf 100644
+> --- a/drivers/regulator/Makefile
+> +++ b/drivers/regulator/Makefile
+> @@ -170,6 +170,7 @@ obj-$(CONFIG_REGULATOR_RTQ6752)=09+=3D rtq6752-regula=
+tor.o
+> =C2=A0obj-$(CONFIG_REGULATOR_RTQ2208) +=3D rtq2208-regulator.o
+> =C2=A0obj-$(CONFIG_REGULATOR_S2DOS05) +=3D s2dos05-regulator.o
+> =C2=A0obj-$(CONFIG_REGULATOR_S2MPA01) +=3D s2mpa01.o
+> +obj-$(CONFIG_REGULATOR_S2MPB02) +=3D s2mpb02-regulator.o
+> =C2=A0obj-$(CONFIG_REGULATOR_S2MPS11) +=3D s2mps11.o
+> =C2=A0obj-$(CONFIG_REGULATOR_S5M8767) +=3D s5m8767.o
+> =C2=A0obj-$(CONFIG_REGULATOR_SC2730) +=3D sc2730-regulator.o
+> diff --git a/drivers/regulator/s2mpb02-regulator.c b/drivers/regulator/s2=
+mpb02-regulator.c
 > new file mode 100644
-> index 0000000000000..5ecf3519eaa51
+> index 0000000..e151112
 > --- /dev/null
-> +++ b/drivers/net/dsa/motorcomm/pcs-922x.c
-
-[ ... ]
-
-> +static int yt922x_pcs_config(struct phylink_pcs *pcs, unsigned int neg_mode,
-> +			     phy_interface_t interface,
-> +			     const unsigned long *advertising,
-> +			     bool permit_pause_to_mac)
-> +{
-
-[ ... ]
-
-> +	res = yt921x_intif_read(priv, addr, MII_BMCR, &bmcr_old);
-> +	if (res)
-> +		goto err;
+> +++ b/drivers/regulator/s2mpb02-regulator.c
+> @@ -0,0 +1,214 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * Regulator driver for the Samsung S2MPB02 companion PMIC.
+> + */
 > +
-> +	bmcr_new = bmcr_old;
-> +	if (neg_mode == PHYLINK_PCS_NEG_INBAND_ENABLED)
-> +		bmcr_new |= BMCR_ANENABLE;
-> +	else
-> +		bmcr_new &= ~BMCR_ANENABLE;
+> +#include <linux/bits.h>
+> +#include <linux/module.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/regmap.h>
+> +#include <linux/regulator/driver.h>
 
-[Severity: Medium]
-Can this FORCE_OP write be silently skipped? yt921x_reg_set_bits() is a
-wrapper around yt921x_reg_update_bits(), which does not touch the
-hardware when the value it read back would not change:
+linux/array_size.h linux/err.h linux/dev_printk.h are pulled in only transi=
+tively
+and should probably be added explictly.
 
-    u = v;
-    u &= ~mask;
-    u |= val;
-    if (u == v)
-            return 0;
+> +
+> +#define S2MPB02_REG_B1CTRL1=09=090x0b
+> +#define S2MPB02_REG_B1CTRL2=09=090x0c
+> +#define S2MPB02_REG_B2CTRL1=09=090x0d
+> +#define S2MPB02_REG_B2CTRL2=09=090x0e
+> +#define S2MPB02_REG_BB1CTRL1=09=090x0f
+> +#define S2MPB02_REG_BB1CTRL2=09=090x10
+> +#define S2MPB02_REG_LDO1=09=090x1e
+> +#define S2MPB02_REG_LDO2=09=090x1f
+> +#define S2MPB02_REG_LDO3=09=090x20
+> +#define S2MPB02_REG_LDO4=09=090x21
+> +#define S2MPB02_REG_LDO5=09=090x22
+> +#define S2MPB02_REG_LDO6=09=090x23
+> +#define S2MPB02_REG_LDO7=09=090x24
+> +#define S2MPB02_REG_LDO8=09=090x25
+> +#define S2MPB02_REG_LDO9=09=090x26
+> +#define S2MPB02_REG_LDO10=09=090x27
+> +#define S2MPB02_REG_LDO11=09=090x28
+> +#define S2MPB02_REG_LDO12=09=090x29
+> +#define S2MPB02_REG_LDO13=09=090x2a
+> +#define S2MPB02_REG_LDO14=09=090x2b
+> +#define S2MPB02_REG_LDO15=09=090x2c
+> +#define S2MPB02_REG_LDO16=09=090x2d
+> +#define S2MPB02_REG_LDO17=09=090x2e
+> +#define S2MPB02_REG_LDO18=09=090x2f
+> +
+> +#define S2MPB02_BUCK_ENABLE_MASK=09GENMASK(7, 6)
+> +#define S2MPB02_LDO_VSEL_MASK=09=09GENMASK(6, 0)
+> +#define S2MPB02_LDO_ENABLE_MASK=09=09BIT(7)
 
-    return yt921x_reg_write(priv, reg, u);
+sec-i2c.c and sec-irq.c will need S2MPB02 register and IRQ constants,
+based on the discussion in v3, so they should live in
+include/linux/mfd/samsung/s2mpb02.h (and S2MPB02_IRQ_* in
+include/linux/mfd/samsung/irq.h) like every other sec-* PMIC driver,
+rather than defining regulator registers privately inside here and
+MFD registers separately.
 
-If YT922X_PORT_FORCE_OP reads back as 1, the strobe is never issued.
-That could happen if the bit really is W1C as the comment says, or if
-the hardware has not yet cleared the previous strobe.
+Pull S2MPB02_REG_* (and masks) from include/linux/mfd/samsung/s2mpb02.h
+once Patch 3 adds it, instead of keeping private #defines in the
+regulator driver.
 
-The preceding yt921x_reg_clear_bits() call also leaves
-YT922X_PORT_FORCE_OP out of its mask. A bit that reads as 1 is then
-written back together with the new configuration, before the intended
-strobe.
+> +
+> +static const struct regulator_ops s2mpb02_ldo_ops =3D {
+> +=09.list_voltage =3D regulator_list_voltage_linear,
+> +=09.map_voltage =3D regulator_map_voltage_linear,
+> +=09.get_voltage_sel =3D regulator_get_voltage_sel_regmap,
+> +=09.set_voltage_sel =3D regulator_set_voltage_sel_regmap,
+> +=09.is_enabled =3D regulator_is_enabled_regmap,
+> +=09.enable =3D regulator_enable_regmap,
+> +=09.disable =3D regulator_disable_regmap,
+> +};
+> +
+> +static int s2mpb02_buck_enable(struct regulator_dev *rdev)
+> +{
+> +=09const unsigned int *mode =3D rdev_get_drvdata(rdev);
+> +
+> +=09return regmap_update_bits(rdev->regmap, rdev->desc->enable_reg,
+> +=09=09=09=09=C2=A0 S2MPB02_BUCK_ENABLE_MASK, *mode);
+> +}
 
-yt922x_port_up() has the same sequence, with yt921x_reg_update_bits()
-followed by yt921x_reg_set_bits(). In both functions, could the MAC miss
-the new settings, so that speed, duplex, pause, MAC enable or link state
-no longer match what phylink asked for? No error would be returned in
-that case.
+This hardcodes S2MPB02_BUCK_ENABLE_MASK, while s2mpb02_probe() uses
+desc->enable_mask - using rdev->desc->enable_mask would be more
+consistent.
 
-Other trigger bits in this driver, such as YT921X_RST_HW and
-YT921X_MBUS_OP_START, are issued with an unconditional
-yt921x_reg_write(). Would it be safer to do the same here: read
-YT922X_PORTn_CTRL once, write the new configuration with
-YT922X_PORT_FORCE_OP masked out, then write it again with the bit set?
+> +
+> +static const struct regulator_ops s2mpb02_buck_ops =3D {
+> +=09.list_voltage =3D regulator_list_voltage_linear,
+> +=09.map_voltage =3D regulator_map_voltage_linear,
+> +=09.get_voltage_sel =3D regulator_get_voltage_sel_regmap,
+> +=09.set_voltage_sel =3D regulator_set_voltage_sel_regmap,
+> +=09.is_enabled =3D regulator_is_enabled_regmap,
+> +=09.enable =3D s2mpb02_buck_enable,
+> +=09.disable =3D regulator_disable_regmap,
+> +};
+> +
+> +#define S2MPB02_LDO(n, step) {=09=09=09=09=09=09\
+> +=09.name =3D "LDO" #n,=09=09=09=09=09=09\
+> +=09.of_match =3D "ldo" #n,=09=09=09=09=09=09\
+> +=09.regulators_node =3D "regulators",=09=09=09=09\
+> +=09.id =3D (n),=09=09=09=09=09=09=09\
 
-Can you also confirm how this bit behaves? "write-1-to-clear (W1C) to 0"
-reads like a status bit, but the code uses it as a self-clearing
-trigger. If it is self-clearing, does the driver need to wait for it to
-clear before the next update?
+An enum for regulator IDs is clearer than magic 18 + (n) and 21.
 
-[Severity: Medium]
-Should BMCR_ISOLATE be cleared here? Neither yt922x_pcs_config() nor
-yt922x_pcs_enable() touches it. yt922x_pcs_config() changes only
-BMCR_ANENABLE. yt922x_pcs_enable() only clears BMCR_PDOWN and sets
-BMCR_ANRESTART.
+> +=09.ops =3D &s2mpb02_ldo_ops,=09=09=09=09=09\
+> +=09.type =3D REGULATOR_VOLTAGE,=09=09=09=09=09\
+> +=09.owner =3D THIS_MODULE,=09=09=09=09=09=09\
+> +=09.min_uV =3D 600000,=09=09=09=09=09=09\
+> +=09.uV_step =3D (step),=09=09=09=09=09=09\
+> +=09.n_voltages =3D 128,=09=09=09=09=09=09\
+> +=09.vsel_reg =3D S2MPB02_REG_LDO##n,=09=09=09=09=09\
+> +=09.vsel_mask =3D S2MPB02_LDO_VSEL_MASK,=09=09=09=09\
+> +=09.enable_reg =3D S2MPB02_REG_LDO##n,=09=09=09=09\
+> +=09.enable_mask =3D S2MPB02_LDO_ENABLE_MASK,=09=09=09=09\
+> +=09.ramp_delay =3D 12000,=09=09=09=09=09=09\
+> +=09.enable_time =3D 180,=09=09=09=09=09=09\
+> +}
+> +
+> +#define S2MPB02_BUCK(n) {=09=09=09=09=09=09\
+> +=09.name =3D "BUCK" #n,=09=09=09=09=09=09\
+> +=09.of_match =3D "buck" #n,=09=09=09=09=09=09\
+> +=09.regulators_node =3D "regulators",=09=09=09=09\
+> +=09.id =3D 18 + (n),=09=09=09=09=09=09=09\
 
-The yt921x PCS code clears it explicitly in yt921x_serdes_config():
+An enum for regulator IDs is clearer than magic 18 + (n) and 21.
 
-    bmcr &= ~BMCR_ISOLATE;
-    res = yt921x_intif_write(priv, port, MII_BMCR, bmcr);
+> +=09.ops =3D &s2mpb02_buck_ops,=09=09=09=09=09\
+> +=09.type =3D REGULATOR_VOLTAGE,=09=09=09=09=09\
+> +=09.owner =3D THIS_MODULE,=09=09=09=09=09=09\
+> +=09.min_uV =3D 400000,=09=09=09=09=09=09\
+> +=09.uV_step =3D 6250,=09=09=09=09=09=09\
+> +=09.n_voltages =3D 256,=09=09=09=09=09=09\
+> +=09.vsel_reg =3D S2MPB02_REG_B##n##CTRL2,=09=09=09=09\
+> +=09.vsel_mask =3D 0xff,=09=09=09=09=09=09\
 
-The YT9224 SerDes could come out of the YT921X_RST_HW reset in
-yt922x_dsa_setup() with ISOLATE set, or a bootloader or strap could leave
-it set. Could a SerDes port, possibly the CPU port, then report link up
-while passing no traffic?
+Use GENMASK(7, 0) (or a S2MPB02_BUCK_VSEL_MASK macro) for .vsel_mask instea=
+d
+of the raw value.
 
-[ ... ]
+> +=09.enable_reg =3D S2MPB02_REG_B##n##CTRL1,=09=09=09=09\
+> +=09.enable_mask =3D S2MPB02_BUCK_ENABLE_MASK,=09=09=09\
+> +=09.ramp_delay =3D 12000,=09=09=09=09=09=09\
+> +=09.enable_time =3D 100,=09=09=09=09=09=09\
+> +}
+> +
+> +static const struct regulator_desc s2mpb02_regulators[] =3D {
+> +=09S2MPB02_BUCK(1),
+> +=09S2MPB02_BUCK(2),
+> +=09{
+> +=09=09.name =3D "BB1",
+> +=09=09.of_match =3D "bb1",
+> +=09=09.regulators_node =3D "regulators",
+> +=09=09.id =3D 21,
 
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222071251.3430711-1-kyle.switch%40motor-comm.com
+An enum for regulator IDs is clearer than magic 18 + (n) and 21.
+
+All the other Samsung regulator drivers (s2dos05, s2mpa01, s2mps11,
+s5m8767) use an enum (e.g. S2MPB02_LDO1..18, S2MPB02_BUCK1..2,
+S2MPB02_BB1) instead of hardcoded 18 + (n) and 21.
+
+
+Cheers,
+A.
