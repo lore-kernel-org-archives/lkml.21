@@ -1,96 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798321287;
-	b=5DRrhJX68KhyQ7+T0rS81cICzJXJhR6wTW0aYhJMnIfLHGdIPPHgwurCV33Z/pTX/t/S
-	 Nr4P8UTO7WDwdByBXfqYOlj2IQW4BHHYI5Gp5dBLT3IQRnSX6x9dntKoQCqqp964y+chu
-	 trWidYUBG4nJkKm+cOnJ6S1ZxdS9hGiu0HGuHbcwcCJaFKWZSJ7X6SxJebYuPB70lriHb
-	 ReJu0hvT9G75laYZ0HuNDRdY2p1lC6tIfaIALEPgcfhgWzAAvKpz2WaoFSKWhwQrMzOs3
-	 B2KxSjTg3XXYMvfqosD5wgwyXspgL2v9WdnHOGGMXm37fKIX5IgYrfKBW+FC2mBUPHw==
+	t=1798321289;
+	b=YloPmQuoy+tCap2N/0qyioZ1vpc+Ecx+SxCQryQ2OL9N3dGFGQZGCsm67GA98uHm3jrp
+	 w36gWJrg44FdX+4iP+XiMJqN0JvBO8OPFbQ08hzNLJ2p/kRc4R4bq5G0JsMAnfjWaJDXl
+	 xi0CwT403mLFX6jnI2lsfgMmhzEn4abg0mPQbP2GlhFq5r82aHGXGGzsNeqL1UbTOUIZ6
+	 tLV9Mr4sVhbdOdBi1A/TzOtmttsW8nrMgha1Mji+wQtaM3KbwVesTYQKlcZxBZQJ4SMve
+	 +4PYFd8lqJc73TjUiCQ7aKxVekCREnVINL6HaAiEM5n8qo9B+09RjKvymr/TNS5fTeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798321287;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798321289;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Content-Disposition;
-	bh=dzDU0PJ3ttaQAWZk0y4qR9f/26PDUq5Nshv2yFLOK2U=;
-	b=ZveMnd5i2e8iVUmkHOdHI1jn+lEMQMQH31RH6ifeo4hceJ76UHrKpR+0LF20WTZ2yFlF
-	 1rOPgyCreKfwe+zxShL9vse7B20g+XKAFgf9sJIAivSuwsITfbEBInoB3ls0AV5CpK4KV
-	 7p69oGA8TpSl/ule5hzJ7dVaSHQWQqEW0ZX292z1wNDHdHp4myJcIFvxAED9gCGD9lGCa
-	 gbybJc3d2zqbzY1Edn07wS2Ax/iDlsC2+CFJhTjm8X9sp3pbdgP4/OvMVwPg+RK9cBPWe
-	 s7RPKQ/D1ZCCwuDQHO1IV63H7htqaxuFm9sPIOBmuJAtj47jOEWF5z4AYlgSWBKendQ==
+	bh=6RGJXeuBTy34FbY/4es4GLetQLzSOWRUFYDPJ15LY58=;
+	b=Q2O57cYK95YSPwBt7M1Ve6QzIvmrspJaCgMLHsLeMfYHMDKAXXyPS9MKWLr3vPNQqdt2
+	 4vtiunQP9FFYfr2dXyYo+Fn3HfRKTUwBKCeR6oRIcMhW9yMrzZvsn4yzyfYxx6gNYiXhe
+	 ilA3c3oJMjPLuEnu5owW9EpN3KjUxeRc/FydRzLeCyu77UJQcZTJf3vl/3rMJwqKHKqX8
+	 k5VjesPHl29Rqo37+K230Pc2idTo6BD0AoOK7wxUstTfAm/Jf7BP12etIfgNdId1gXJiY
+	 XwsXxq4usgztyl7yBWUyb1jlutM8kVaErBCqxkKFvsk8VnIiaxQar+UWPd5u6gwuEjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LFIYpmrZ;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bsiPdcQg;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2169E606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 21:41:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2169E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D5E8606A334
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 21:41:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D5E8606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LFIYpmrZ
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38d1f92f073so1613774eec.1
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 13:41:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bsiPdcQg
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1d46385cc95so1053358c88.0
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 13:41:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798321286; x=1798926086; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798321288; x=1798926088; darn=vger.kernel.org;
         h=content-disposition:content-transfer-encoding:content-type
          :mime-version:references:in-reply-to:subject:cc:to:from:message-id
          :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dzDU0PJ3ttaQAWZk0y4qR9f/26PDUq5Nshv2yFLOK2U=;
-        b=LFIYpmrZcn/laPrsirGBlL0wDk06oqDQwzO8h3rFx2aB0SgZSah23EJ+NSzwlTt/06
-         Gl4pvAt+EEFci+NBMmRdpH0azUBxmWHV8Ycmgd/2h9K10AC3NgKSNGlmNdNE0EEoMdd3
-         vOCsCR30xAA7XhSWZ5NUXPEu7AM6JkMvuS2Z7niuSSW7HeJ+IIclEFG6nOy8XKpxQDL9
-         wpg3x3AOmbDSfhSFErSjys9JTY1xPgAA1pSmTSN2kVP6oXipWBcLi0iA4vwCBzOWOomU
-         n/PxNAopynQlXw8PIj5jDGTFBU1clnBauEcKpVY7PD+m10W8IyOKX4+/3Q/lFo2OeYl1
-         nqyQ==
+        bh=6RGJXeuBTy34FbY/4es4GLetQLzSOWRUFYDPJ15LY58=;
+        b=bsiPdcQgrUO2cx30wZSWT1ZkDiHArV0gnAFBmxpby2PQBlpAvJwj+6gIe6bwz+t2D/
+         kJBay0O3mQ81CWg9X80XsyEl31ocnaCGTlc/zhxdyrKUhC1VtY/QHjzjJEOYudosK/L6
+         c2ZYAqL1c9ASrk9c5roKGK3sECGnUPftQWVAmVjdo7tZXsIZndaB7gUFLc+o1ukEsDXi
+         zRnOOJGBU6w+xpIJp3P3aFdfgyuHIz8SSfoGVYc4zsP70qt+MKFi4g4Qmo2aFNZ2jvm0
+         cW4DJkvTXVYTmvSegUd868DR/i9kO2KVMG4U16px1GeFLYYXaUkO3YnX6vSYzX94lmzR
+         rA2g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798321286; x=1798926086;
+        d=1e100.net; s=20260707; t=1798321288; x=1798926088;
         h=content-disposition:content-transfer-encoding:content-type
          :mime-version:references:in-reply-to:subject:cc:to:from:message-id
          :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=dzDU0PJ3ttaQAWZk0y4qR9f/26PDUq5Nshv2yFLOK2U=;
-        b=xEPRzB7PQUyWKUc7bGMwVZCBkeLsCubNWJ69pLXmvy6E3Rn4kdCRaLmZ40HGP8V6x4
-         9Aw4IjXXr+MMonXjYfxbXCg00ardLobrrhtWAjSiOqyni1ZvfXuzXHgaxukoaXGWqE4z
-         Da+wLrVrtwyql+AFDCK5jrQY7i+sSHvkImTLVSv3s7f10p48pkKX8dhdJ4VmiizLGPYK
-         9QIfBH3/qe8/McJ00Va+8svJD8CaOvSwm+ECNvQujj7sZpL5rfQtnAx0TQkLazoygpWt
-         jXjHV5eqsIvCzNYI9BOyK52fdct/Ma4GIMBW60qn5soy0RPpeLy9C30+fDNCNOTajI/3
-         zOqQ==
-X-Forwarded-Encrypted: i=1; AL+hErEudOfm/hJhe+G0yd7BM4b3BlIknfvCz7btyKAbJG7J8L092hj/0g9FLYm0mp9Bm8EbK0CgJXaCnqvWkQs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGzu+IJZkWd/B4pLoRGLiXPnX7e5GH8sGjlTjKO3QZuF+Ie+8aw
-	wDT+GDGOUDa1GtpVp5oR0p13dAz2Yl1ObzBEZHB1pyr1gI+5tdwsTRmf
-X-Gm-Gg: AZFdTZdXNe9ZPsuzQK8RJXkngWvCyCCtseQqdJq3x+rZOHuasJUmdIlQKHHPMBPodPA
-	NH/xaAkrcYkfw0HqgJ6Mr7uyAtWoYZkB9ljM4OgvK5RVoFTJr+MA0fTPkzJ6eHuRegeF+idEvIh
-	s2Tb30zg1xhAKkie8ViHfuLaJ7VJLyG6jfv83dPx9/3IIHAkMxZ2Xp9VTAqwoGvAMeoAC81bRRb
-	eFbCc2GPLX5BRJ3uZmNRL1C8DBHm9lSDF1/nEuVC2JtgqY4ZPQJtVvSsziRknQJc9yDhnjpIxWm
-	AkY+K/hMH++IltTkyqU/E08obkBbnjW7zFK0R6IMSp+Xzwkw7sRJD4UUrt+L4HSsi9cSGS8MlqN
-	S0ePf6T0pLtvvA3NwYEMtGaloNedBvlMbJG1ieEgWzJoBuSDvlPhHjBKLirpR7z/4GBMam8i+JE
-	QSI3eICNT3qUeK1+KBNn1SeEEOdbKN7cqBjE1RTgbl8AHfKz7/8Yn9uuK5lutOT/7130LTgKpT6
-	txSoEPf1yuVOnTZYfob6JdFoldqNWQvDDHUQqCEpcHsrrZNAN5J7L5GKuUM5H25xb91Vw5SSVAe
-	I9Fr09zZgXCR5Y+no/DAfOMLpZrf92n8An64wql74RmOIgSGznndFfHNW0Pp+8WcM1a6CgbivMx
-	S/gGilG6x3DEaBw==
-X-Received: by 2002:a05:7300:115f:20b0:36c:a3ae:936e with SMTP id 5a478bee46e88-38ad4a4aeedmr16966929eec.5.1798321286134;
-        Sat, 26 Dec 2026 13:41:26 -0800 (PST)
+        bh=6RGJXeuBTy34FbY/4es4GLetQLzSOWRUFYDPJ15LY58=;
+        b=jpGm8p51ac39MnndnfNKuVOr/YfaLLCq/XsgcLIE9M8Ot6hWuAI/+wl/4qDQmew+p/
+         qk8OcgdCCaIc74beYOEUqOl0BCPhp3aNWCBnfesq4BiN0bDfE9yt6XRnyiCHSMuBX1ZS
+         kX83HHecTXuEAPeS6wvzECvy6PnShCYV9Wfj+hkwvwvvGb6eF2VHLLdMBkRRzsnB1u/X
+         vBz+KrKZ/ftUGsvXVHGru+mRstmh+VxJxeCAtIW4RxvjyuSnRaVkdBdfqiO/pWAO2bIb
+         9xptT3nHQVK/Uenjb3CFPsbPfKdQFfD7XJ/hRgbr+H8cwexeOgEmeAYQ2Gm+KIkLb8pV
+         Tl8w==
+X-Forwarded-Encrypted: i=1; AL+hErHctvYBRdaQvbQK1ktTm05nPNvSEdmyAeEu4Z2u9/ZLDOrIS7kRfM2w/OtgNZ1aALamCl1yxVkgLtcK+V0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEpBJr9fRj7fPYWpqwWePwgOuiCydc0ImjGJd/l/rWRoKqsfixc
+	6EAG535GoueJfPXo23RfOQtHjHBZ1lQWhO0+eOEfihL4srDU7SFVbAR9
+X-Gm-Gg: AZFdTZdZgUinu4Q9QfHDa78UvpVQTkk4v71kdYeisQelY5Hjc37sGpY5FWNyf+fPhx3
+	qVuzD8yIayzy5oXOhvsVQ9OIafvDNd32qu63YVP4cYTvY9zwhlPCgI2t9avQ8uhhGBFlhs17mh0
+	OaSJLgmzoGh2X1ixjVbB+QO2o54IW7JOCs0c7cFxuvVcyA1krwYEEu2OsMKqUTZJJ3vNwvuoukw
+	SwfePxSyac+V1sv6hvToR4oIzy71uthkwEeW+uMUU5g5h4fat91H0pUZ2ebGY0JiJOrdWg9rFb4
+	YMFcyzrTafV94Zub7foRIbUKXQbxmF9QhPRuftGG2dPhZfxM4zWMwWJ9Bl7xe51rOBluw3t/PbZ
+	Edmpp709FtnXZLcxjqGs0ahXn67Rh6W/UmyO5zHnY7QeUUXXttrl9B38zwwW73T2f5fSsGM/MwH
+	JxXwiwrhGnvUwy1/z0YBENBf7ptfCnCPuN/Efu76p+836jYBR2TYDYvSs7PHQBkyn87OI7VhHRz
+	KFlbek6g54ZRBasmVFjkYYuBOKBOd1qL1IZYi9u9Ry5GOX7vH0DVmU7UfBcr/zEK2xgNMTCFxze
+	WgGsLTAUbmauB8o5ScUi/GZ0ezfbQbAK6KzHnl5M1GunUF0BM5tC5o8uXNq0unj7Fm0H15U5Rkx
+	PlimDqBL0v2yvRQPbe3PeVBQ4psFwA6YmcI4=
+X-Received: by 2002:a05:701a:6954:20b0:1c4:eeca:e052 with SMTP id a92af1059eb24-1c9b76f9530mr14898589c88.8.1798321287875;
+        Sat, 26 Dec 2026 13:41:27 -0800 (PST)
 Received: from localhost ([2a00:79e0:2ebe:8:9448:3a1:219d:d761])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d217346eesm27288049eec.2.2026.12.26.13.41.25
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c153320c87sm72724891c88.0.2026.12.26.13.41.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 13:41:25 -0800 (PST)
-Date: Sat, 26 Dec 2026 13:41:25 -0800
-Message-ID: <87a186e741e1adbde8fcb54a4838fdc1@gmail.com>
+        Sat, 26 Dec 2026 13:41:27 -0800 (PST)
+Date: Sat, 26 Dec 2026 13:41:27 -0800
+Message-ID: <4751d3bfda711bf1ec2727368e5469f3@gmail.com>
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Hao Jiang <haojiang@stu.pku.edu.cn>
-Cc: linux-input@vger.kernel.org,
+To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Chen Zhong <chen.zhong@mediatek.com>,
+	linux-input@vger.kernel.org,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Subject: Re: [PATCH v2] Input: max8997-haptic: cancel work before releasing resources
-In-Reply-To: <20261213141840.3543679-1-haojiang@stu.pku.edu.cn>
-References: <20261212093039.2754117-1-haojiang@stu.pku.edu.cn> <20261213141840.3543679-1-haojiang@stu.pku.edu.cn>
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH 3/3] Input: mtk-pmic-keys - Add MT6363
+In-Reply-To: <20261213-aries-keys-v1-3-1ba26a95e838@yahoo.com>
+References: <20261213-aries-keys-v1-0-1ba26a95e838@yahoo.com> <20261213-aries-keys-v1-3-1ba26a95e838@yahoo.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,60 +113,82 @@ Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
-Hi Hao,
-
-On Sun, Dec 13, 2026 at 10:18:39PM +0800, Hao Jiang wrote:
-> max8997_haptic_remove() unregisters the input device, puts the regulator and
-> frees the chip without cancelling chip->work first.  chip->work is normally
-> cancelled by max8997_haptic_close(), which the input core calls when the last
-> user closes the device.  If the input device was inhibited before the platform
-> device is unbound, input_close_device() skips dev->close() entirely, so that
-> cancel_work_sync() never runs.  A work item queued earlier by the ff-memless
-> timer can still be running inside max8997_write_reg() when the chip and the
-> regulator reference are released; when it resumes, it calls
-> max8997_haptic_enable() and uses the freed regulator, which is a
-> use-after-free.
+On Sun, Dec 13, 2026 at 02:04:21PM +0530, Venkat Yadlapati wrote:
+> Add the keys of the MT6363 SPMI PMIC. Its parent is a plain regmap
+> device rather than an MT6397 MFD. The long press reset is configured by
+> the bootloader and left alone.
 >
-> The report below was captured on 7.4-rc6 with a synthetic MAX8997 MFD device
-> model.  debugobjects reports that the work_struct was freed while active, and
-> the KASAN stack names max8997_haptic_play_effect_work as the user of the freed
-> regulator and max8997_haptic_remove() as the free path.
->
-> Call cancel_work_sync(&chip->work) after input_unregister_device() and before
-> regulator_put() and kfree(chip).  input_unregister_device() removes the only
-> source of new work items: evdev_cleanup() flushes the force-feedback effects
-> through input_flush_device(), and input_ff_destroy() shuts the ff-memless
-> timer down synchronously, so the cancel only has to wait for work queued
-> before the unregistration.  The call cannot deadlock: the remove path does
-> not hold chip->mutex, and the work item never re-queues itself.  On the
-> normal close path the extra cancel is a no-op.
->
-> The same path also leaves the regulator enabled, and the PWM running in
-> external mode: max8997_haptic_close() is the only caller of
-> max8997_haptic_disable(), so when close() is skipped the enable count taken
-> by the work item above is never dropped and regulator_put() triggers the
-> regulator core's WARN_ON(regulator->enable_count).  Disable the chip after
-> cancelling the work, before the regulator and the PWM are released.
-> max8997_haptic_disable() checks chip->enabled first and is therefore
-> idempotent; on the normal close path it is a no-op.
->
-> Fixes: 104594b01ce7 ("Input: add driver support for MAX8997-haptic")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> ---
+> diff --git a/drivers/input/keyboard/mtk-pmic-keys.c b/drivers/input/keyboard/mtk-pmic-keys.c
+> index 401e7143185e..a2541851cb19 100644
+> --- a/drivers/input/keyboard/mtk-pmic-keys.c
+> +++ b/drivers/input/keyboard/mtk-pmic-keys.c
+> @@ -56,6 +56,7 @@ struct mtk_pmic_regs {
+>  	u32 pmic_rst_reg;
+>  	u32 rst_lprst_mask; /* Long-press reset timeout bitmask */
+>  	bool key_release_irq;
+> +	bool parent_regmap; /* the parent is a plain regmap device, not an MT6397 MFD */
+>  };
+...
+> @@ -134,6 +135,23 @@ static const struct mtk_pmic_regs mt6359_regs = {
+>  	.key_release_irq = true,
+>  };
+>  
+> +/*
+> + * MT6363 (SPMI): long-press reset is configured by the bootloader in
+> + * STRUP_CON11/12 and left alone (pmic_rst_reg = 0).
+> + */
+> +#define MT6363_TOPSTATUS		0x1e
+> +
+> +static const struct mtk_pmic_regs mt6363_regs = {
+> +	.keys_regs[MTK_PMIC_PWRKEY_INDEX] =
+> +		MTK_PMIC_KEYS_REGS(MT6363_TOPSTATUS,
+> +				   0x2, 0, 0, 0),
+> +	.keys_regs[MTK_PMIC_HOMEKEY_INDEX] =
+> +		MTK_PMIC_KEYS_REGS(MT6363_TOPSTATUS,
+> +				   0x8, 0, 0, 0),
+> +	.key_release_irq = true,
+> +	.parent_regmap = true,
+> +};
 
-As Sashiko pointed out, this belongs in the input core and ff-memless
-instead of a workaround in max8997_haptic_remove().
+Leaving intsel_reg and intsel_mask as 0 still causes
+mtk_pmic_key_setup() to call regmap_update_bits() on register 0x0, and
+_regmap_update_bits() reads the register even when mask is 0. Guard that
+call with "if (info->regs->intsel_mask)".
 
-input_inhibit_device() does call dev->close(), so max8997_haptic_close()
-already runs on inhibit. The real fix is to stop active force-feedback
-effects and ml->timer in input_inhibit_device() before calling
-dev->close(), and skip ff->playback() in erase_effect() when
-!dev->ready. That keeps inhibited devices from being re-enabled by
-ml_effect_timer() and covers all ff-memless drivers, not just
-max8997-haptic.
+Move MT6363_TOPSTATUS to the top of the file, or pull it from the
+MT6363 registers header once the MFD series lands.
 
-I am already looking into fixing this in the input core and ff-memless,
-so I will handle it there.
+...
+> @@ -348,8 +372,13 @@ static int mtk_pmic_keys_probe(struct platform_device *pdev)
+>  		return -ENOMEM;
+>  
+>  	keys->dev = &pdev->dev;
+> -	keys->regmap = pmic_chip->regmap;
+>  	mtk_pmic_regs = of_id->data;
+> +	if (mtk_pmic_regs->parent_regmap)
+> +		keys->regmap = dev_get_regmap(pdev->dev.parent, NULL);
+> +	else
+> +		keys->regmap = pmic_chip->regmap;
+> +	if (!keys->regmap)
+> +		return -ENODEV;
+
+We do not need parent_regmap or struct mt6397_chip at all here.
+mt6397_probe() gets its regmap from its own parent, so trying
+dev_get_regmap() on pdev->dev.parent and falling back to
+pdev->dev.parent->parent works for both SPMI and PMIC wrapper devices
+and lets us drop linux/mfd/mt6397/core.h too.
+
+Kconfig dependencies need to be updated to allow selecting this driver
+on SPMI-only systems.
+
+mtk_pmic_key_setup() hardcodes IRQF_ONESHOT | IRQF_TRIGGER_HIGH,
+overriding DT trigger flags on MT6363. Existing irqchips do not
+implement irq_set_type(), so pass just IRQF_ONESHOT.
+
+Please respin once Angelo's SPMI MFD v13 lands or settles on the IRQ
+handling.
 
 Thanks.
 
