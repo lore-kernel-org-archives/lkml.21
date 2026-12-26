@@ -1,86 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.23
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798291540;
-	b=35XVW0fbYXPRmWN5e24NWo01RgpJklQgoH14VzBOvE/ufuvQENoa+0h4L+lCZSda1QVj
-	 RZq/KiUfChsT7STO/tnwiu136Q9uqJ7zOAR9yb2ZSWRhLLYr2f8Z0x98jkQxB63iw+EY9
-	 r9ZnL/i7p/fXmMW2jxRgn3LkHSnfdDY5msICcbmq+0yE+XrGbrmxtmpL9DB9ef1snZslL
-	 pc7a0/hPXzd6ikX8Ye6cifSVVi5GMTG3ETKEhXxmE6L2uAf1RbaO1PzyuHDQqAf6UnGTY
-	 +SAcVVW/5mFfjntbfnjrhJaabJUd3rtfAZtXvmZ1gSBHHSt6hI5vTraNwOoDmGs0PVQ==
+	t=1798291621;
+	b=Ca3FwqmR0yVf7Za8GffVtMOjDifr+2M5J67VHPHVi3HVLa7mR5Q9A9OId+p6NkNAm0GZ
+	 NdkVaeakSB6AIqiD+7DAPl7sgQjHEybsrOzh7RSPYoDl8CKWkySTWPr5MVyXmTJ3fd9Lt
+	 UzwhrwvbrTbuGdFo0qxwo89dRRzmD5u2sdT/ziuCH9cFjzkpT47N6r4cilBiMDoXsesZX
+	 lY9jICgA7wDgiZMBh8/TGJLJRV+54bP2ztcC4IKrGg5Gwvy/PmRUdRQehzOLtfwY5pLx/
+	 FPtVKsseK36s1clFQ1ol01m8VMN0CA3tzIvZ2xFNWWTzUOV25vsBZap+t1NUbpJ5LWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798291540;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=QSMXBie7ffA+D+xY3eDl5K+4QIv+/x1/UFd9aCDmYic=;
-	b=PY8AvMBB3WNdBvt4ExBmIrKMcwKEdLbifcJvR0VLDOXmltr9NY0zEtJcs5iBcXvX8kFp
-	 Tiy81vCA9PIHrGXxYNZ5oANGbf/AQf2fTeuo57FzT1ahcUooLaJjXca753WXIQaSFRmzl
-	 gGHRT1S8qRVzuo/3RJOzTuxwI/Qgy7JEkUAhohlkAvjIJKtGQJWa4sL2JrfLNrCGF1RlQ
-	 IdYWi0sbFL8/aMWKZHLa54wmMSsZUquttsRwe2m5r13nzMnqzs9FY+zrQqpn8wHB9GQ12
-	 KSjS3GdDopD78of3RfFeFOoX9qaOTurZwgBGdNejFGEy/nkrpov18DdKgTOgtOOPvhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798291621;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=jQJ1ov5M7q3JhkAeUMeBhcwIUf5879j7JCnrKiJUCqE=;
+	b=KS8ProwETa7uyzNnbuSB0UAjLlxOKiji8TvBxd5r2ZKlJla/xR2qGz3rBbVjryguCdno
+	 rNZ1j16vqWLAmehyrYDVq5rtN699PUoJ1poKJG3jwUKA7BzB27wjFcm+sz9uETAEOV2JS
+	 sh+uMH1OhiitabcG3wyssoh1OhQvbo0D+vg81KsufvcU51gHdBacuDEvGPHnGvABUWRs8
+	 pkaWCuCudlhzhbC7fYDzLqAQqTqV2TjiUkBcm0JdWh/9CxgPXfh6k48K8Rka2SgcHy55C
+	 9E9JD4PdyBV5M5OF6SV0bmDG9TILE/A8FEs8Azk1/rcPVcAGa6HLcuINnkBypzcLAJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=9elements.com;
-	spf=pass smtp.mailfrom=9elements.com;
-	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=XWTyBnLc;
-	arc=none smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=vinarskis.com;
+	spf=pass smtp.mailfrom=vinarskis.com;
+	dkim=pass header.d=vinarskis.com header.i=@vinarskis.com header.a=rsa-sha256 header.s=protonmail3 header.b=rYQyhTe3;
+	arc=none smtp.remote-ip=185.70.43.23
+Received: from mail-4323.protonmail.ch (mail-4323.protonmail.ch [185.70.43.23])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B31DC606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 13:25:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B31DC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 757E3606A320;
+	Sat, 26 Dec 2026 13:26:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 757E3606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=vinarskis.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vinarskis.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=XWTyBnLc
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c55ca0025c1so640316866b.0
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 05:25:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=9elements.com; s=google; t=1798291538; x=1798896338; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=QSMXBie7ffA+D+xY3eDl5K+4QIv+/x1/UFd9aCDmYic=;
-        b=XWTyBnLcWwFeRRvHGJO93xdeX9eKD/eMeM1RutKdPbc5hYKVgc7JgPx7GGKOD/Zhej
-         hXFVrTQI/znCt6HnUH7fTF9Qo+wHd3sUzY6TlQ2YNiGnwgHiC4TdhGnndkOpCQiAb24t
-         cBmcR1q1tTDi/ntvepfiOcPNcn1uNHQxSTRft2g0pHK2myROOgUnQZvVAHNHrVU+S1Sv
-         uHSebX9sjPhwC+qg/80QULwGKiH8zPhw3cnkJBOzDjCS5LKWNOox9whsHmg+KXanULxd
-         qskVvDFf/jN8CgHfudoWd4plRWpcy7GfVmYbigIWcQOuU1bwDRb1auR3UfWJdAoMNk3r
-         yMlg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798291538; x=1798896338;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QSMXBie7ffA+D+xY3eDl5K+4QIv+/x1/UFd9aCDmYic=;
-        b=Zf9dLE8V+zO14ac2yTko4mGUAGmV9aBII627f7MGFB9OXHymdsrGjaPN+BW4kUhn45
-         pq2hV+jAQpJlaTulp5z7FzYcDQzfpiGwDGFoxyvccstjXG7O5h5LuGZ2/KKf7/bd66Gm
-         rrQw/T/WmEBznZAxQVtYXL6zo7Zhxn8ssJlkoG3Y1T6DyjskHxQdv6fa3a50mY+jyDY4
-         6smi/ipuTm1m195tpm55kCZtA2gcHx4coWoWbFu1kra4izGD82T6lcQ4HUCh3Em2KSEA
-         JEhcxQc7AJUGu0fTu5jC+/YvJn9nD0cHwIWtyiiRtW/yPutD/YnWQ552E87J5a5VLfKe
-         9/EQ==
-X-Forwarded-Encrypted: i=1; AL+hErE6NP7kFlrKorXfO5dQgxB8V7NJ775jWEK0S0aSJEAx6yB4v6n2+qirl9lu8P3HrGyWZATT9Y+KA33rMuA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG9tQnO99w64HZSeHpVBpjy0Hr7AiN8HUn9oLuLnOwteaP/g+S1
-	SoIAQfY9dJyjzs4BcyUsoOpeD1HJY6XJmEg2LtlGCz8Vrztmgx+bb47q1D1PDaUKUew=
-X-Gm-Gg: AZFdTZf2cWxEfNymQLEWzkbn2xVyb1ytSvhHKEQ7vljSI4BnFrcahpKPAqtGptu5rA+
-	TcFr72mR9O6SP0lzbTi+BbK1iLZL/ItAYICddO/ENWPPl+TxlSmSoONa1WodQriIN6yWqBHIF3T
-	VpT1GE6k+xIub4v6uQoKI2OflHNpZPYsuLcYbfqPZvd34k681IqEsJizHbKu/wRaR7hxCbGf0pb
-	9rrgqnTDZR4VJUuGx5ZrYmleaqNjiS1yHcXcBd/ooSnEZ+bYOeFAxkXd4d+nUF4u725PgerjgPI
-	9vbtwMDPO8CYOrHtXxmHsIvvak1/vaJqmn7prZyxLzFZdd71TjKW9hNAw5O/Lkb8/vRIiDfYrRe
-	qDESu5spsPNout9WdHwDp8Uvfl8Kb6aMCo0FgTIW/ExoW7Gxv0ieYhgZi2w4RaWDRHPwINBif2Z
-	WyoFpXNuOlrTTrxbbw+j7852jsNirx3GZt3XEre1v26gbXdsM9DZ+ollSlIWBeFdKNMDvqffUdO
-	dXP/USXuXD/uoq7kGXeabWFmSk7yeE2/jdrqdXDSKKGTlw2Q7zzp+I9T0QRTBUrWnoWpCAiVujT
-	BKqRP1N83l9Wtr7aexNJpjp8+dqWrWD84b1Ud1Bm2xTz0KIr92b0TMW2uWLxPCckHzbQfafKoO6
-	RuvuIkLmgYjAqzA==
-X-Received: by 2002:a17:907:1611:b0:c35:babe:ab44 with SMTP id a640c23a62f3a-c59ea4a0363mr903590366b.0.1798291537644;
-        Sat, 26 Dec 2026 05:25:37 -0800 (PST)
-Received: from white-mocha.local ([2001:67c:20a1:1911:1f5c:bc97:7fb3:af77])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5999fa7f9esm584693766b.0.2026.12.26.05.25.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 05:25:37 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=vinarskis.com header.i=@vinarskis.com header.a=rsa-sha256 header.s=protonmail3 header.b=rYQyhTe3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vinarskis.com;
+	s=protonmail3; t=1798291616; x=1798550816;
+	bh=jQJ1ov5M7q3JhkAeUMeBhcwIUf5879j7JCnrKiJUCqE=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=rYQyhTe3KxJsXit+1WFiSepIdIWVAGnDB/YwLetkUqMBePCb40QKwtyxiNvIJsArQ
+	 1WYI1NDpj1ryCSQyNYvSyq+VGfgrgXaYTUJC5PPQBJrlwHhazb6tHwZ4JFx5/ElsiX
+	 UlNHPa3nSa44ja7gbLJxYXoeqHI1DvpQ7WuIXfgdN38G2/XYIsrqw6hklD8Nz19TZh
+	 hRWE1wfsK5lJwfds2mDa9FkIm+xULcHVtIu4h35J3TbyC8j5e4ReCcSVQdR80GXciV
+	 +jAdH4DMsXwbjyLSCArxAMmfg5my+CzSgnmGqfxubGdbabM/JaFdzOtZA2khsGDq30
+	 N8kzIEuaxl2pw==
+Date: Sat, 26 Dec 2026 13:26:48 +0000
+To: Liviu Nicoara <lnicoara@thinkoid.org>
+From: Aleksandrs Vinarskis <alex@vinarskis.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, Conor Dooley <conor+dt@kernel.org>, Hans de Goede <hansg@kernel.org>, =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>, Kees Cook <kees@kernel.org>, "Gustavo A . R . Silva" <gustavoars@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Abel Vesa <abel.vesa@oss.qualcomm.com>, Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Tobias Heider <tobias.heider@canonical.com>, Val Packett <val@packett.cool>, Neil Armstrong <neil.armstrong@linaro.org>, Stephan Gerhold <stephan.gerhold@linaro.org>, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, platform-driver-x86@vger.kernel.org, linux-hardening@vger.kernel.org
+Subject: Re: [PATCH v9 0/3] Introduce EC driver for Snapdragon X1E based Dell XPS 13 9345
+Message-ID: <WNpYZMFw3WRGYisArRMKhtU1casAToXY4mj_J0dQ2VOJu9J6Bjh83YKUhUEVkOEpBLED9duvtugqe4edj_Yl_Lg0VEr5-4D5vnOdyRlW8AI=@vinarskis.com>
+In-Reply-To: <20261226012702.13779-1-lnicoara@thinkoid.org>
+References: <20261207-dell-xps-9345-ec-v9-0-682283292169@vinarskis.com> <20261226012702.13779-1-lnicoara@thinkoid.org>
+Feedback-ID: 158356072:user:proton
+X-Pm-Message-ID: a44b7ff33f1ec5c707ebfbdce94c0ec477b7de47
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,106 +64,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v5] clk: aspeed: ast2700: Fix orphaned BCLK and MAC
- clock gate parents
-From: Tan Siewert <tan.siewert@9elements.com>
-To: Mo Elbadry <elbadrym@google.com>
-Cc: Ryan Chen <ryan_chen@aspeedtech.com>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Cooper Huang <cooper_huang@aspeedtech.com>, Joel Stanley <joel@jms.id.au>, 
- Andrew Jeffery <andrew@codeconstruct.com.au>, 
- Billy Tsai <billy_tsai@aspeedtech.com>, 
- Yongbing Chen <yongbingchen@google.com>, linux-clk@vger.kernel.org, 
- linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Tan Siewert <tan.siewert@9elements.com>
-In-Reply-To: <1798047305.series_2_clk_ast2700.v5.elbadrym@google.com>
-References: <1797372954.series_2_clk_ast2700.00.elbadrym@google.com>
- <1797374303.series_2_clk_ast2700.v2.elbadrym@google.com>
- <1797378648.series_2_clk_ast2700.withdraw.elbadrym@google.com>
- <1797531294.series_2_clk_ast2700.ping.elbadrym@google.com>
- <1797617040.series_2_clk_ast2700.v3.elbadrym@google.com>
- <PUZPR06MB7874918CEECE8D6FFC9333586FF258A@PUZPR06MB787491.apcprd06.prod.outlook.com>
- <1798046763.series_2_clk_ast2700.v4.elbadrym@google.com>
- <1798047305.series_2_clk_ast2700.v5.elbadrym@google.com>
-Date: Sat, 26 Dec 2026 14:25:27 +0100
-Message-Id: <179829152710.6457.12737246677263988292.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798291528; l=3348;
- i=tan.siewert@9elements.com; s=20260527; h=from:subject:message-id;
- bh=IS3ci1DoOxBOPdqdRCjAa/8YD10VJ9gB3Ccbb/nH0Hk=;
- b=MVNK1yfiwxJ8UlOr5lfTpTTybnFPzEKBENJUAV1jB2y+iU3r1TMPE++LtyAMYIErjFpSWtkRW
- 0INtA3cnIkUDVqYM9hS2cpssy8PrmjHd3Bl9IxiH5Dm7JTQQDchwSZs
-X-Developer-Key: i=tan.siewert@9elements.com; a=ed25519;
- pk=ORQd/zQf+LsAvJGXP1CjQwVO6t6iEOGq/eGUsmRVTG4=
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-> In drivers/clk/aspeed/clk-ast2700.c, SCU0_CLK_GATE_BCLK ("bclk-gate")
-> and SCU1_CLK_GATE_MAC{0,1,2}CLK ("mac{0,1,2}clk-gate") are registered
-> with parent_id = -1, leaving them as parentless root gates that report
-> 0 Hz in the Common Clock Framework.
+
+
+
+
+On Saturday, December 26th, 2026 at 02:27, Liviu Nicoara <lnicoara@thinkoid=
+.org> wrote:
+
+> On Mon, 07 Dec 2026 12:07:09 +0900, Aleksandrs Vinarskis wrote:
+> > This series adds Embedded Controller (EC) driver for Dell XPS 13 9345.
+>=20
+> Thanks for doing the teardown and settling the thermistor map.
+>=20
+> I tested v9 on my XPS 13 9345 (BIOS 2.15.0) on v7.4-rc5 with the merged
+> board thermal zones (1738fe52e5fd) carried alongside; 1/3 and 2/3
+> applied verbatim and 3/3 applied after re-contexting the pinctrl hunk
+> against a local camera carry.
+>=20
+> 1. Probe, IIO labels, and thermal zones: clean.
+>=20
+>    dell_xps_ec probes and binds to i2c5 (0x3b) with no dmesg warnings
+>    or missing-thermistor messages, and b94000.i2c polls steadily
+>    (~90-100 IRQ/s). All seven in_temp*_label entries match your
+>    teardown table and read within 0.025 C of sys-therm1..7:
+>=20
+>      in_temp330  lpddr5_therm             40.241 C  (sys-therm1: 40.266)
+>      in_temp331  sys_therm2               35.114 C  (sys-therm2: 35.108)
+>      in_temp324  vph_pwr_therm            41.534 C  (sys-therm3: 41.541)
+>      in_temp325  usb_charger_right_therm  35.084 C  (sys-therm4: 35.090)
+>      in_temp326  ssd_conn_therm           36.309 C  (sys-therm5: 36.303)
+>      in_temp327  vreg_rtmr0_1p8_therm     32.295 C  (sys-therm6: 32.283)
+>      in_temp328  keyboard_therm           40.228 C  (sys-therm7: 40.228)
+>=20
+> 2. Lid-close interrupt on TLMM 66 (IRQ_TYPE_LEVEL_LOW + IRQF_ONESHOT):
+>    not an infinite storm, but a tight burst on every lid transition.
+
+Hey,
+
+>=20
+>    With handle-lid-switch inhibited and /proc/interrupts sampled every
+>    second across a 14 s lid-closed hold:
+>=20
+>    - lid closed:  0 -> 856 in < 1 s, then flat at 856 while closed;
+>    - lid opened:  856 -> 1330 (+474) in < 1 s, then flat.
+>=20
+>    By comparison, gpio-keys on TLMM 92 counted 2 interrupts total (one
+>    close, one open). A later lid-closed suspend/resume cycle counted
+>    1,169 on the EC line. So the EC deasserts EC_INT_N on its own after
+>    a short active-low pulse, which keeps it from locking up the system,
+>    but returning IRQ_HANDLED from the stub handler without clearing the
+>    EC event causes Linux to re-enter the threaded handler several
+>    hundred times per transition. Either acknowledging the event in the
+>    handler, switching the trigger type, or deferring the IRQ request
+>    until event handling is implemented would avoid that.
+
+Will check. I am not aware of the way to clear interrupt, as Windows
+does not appear to do that. Fwiw may as well just not register
+interrupt handler, but I need to validate it.
+
+>=20
+> 3. Suspend/resume and key-wake behavior:
+>=20
+>    The 0xb9 suspend/resume command works well: the capacitive touch row
+>    goes dark in deep suspend and comes back cleanly on resume (0.31 s
+>    suspend, 0.71 s resume). Over a 29-minute lid-closed deep-sleep run
+>    on battery (with USB host wakeups disabled and local RPMh clock
+>    fixes), adding dell-xps-ec cut total drain by ~0.18 W (0.78 W down
+>    to 0.60 W, 290 mWh over 1747 s asleep).
+>=20
+>    The key-wake shutdown from v6 is unchanged on v9: waking from
+>    lid-open deep suspend with spacebar delivers no event on the i2c-hid
+>    keyboard, while pm8941-pwrkey emits a short KEY_POWER press/release
+>    that triggers logind's default HandlePowerKey=3Dpoweroff when no
+>    desktop holds the power-key inhibitor. Holding
+>    "elogind-inhibit --what=3Dhandle-power-key" blocks the shutdown and
+>    resumes cleanly; lid-open wake via SW_LID is unaffected.
+
+
+It was unchanged because on my setup (GNOME) waking with spacebar
+works fine, and the earlier reports did not make it clear what the
+actual problem was. It was also tested on Thena platform by multiple
+community members without such issue.
+
+I looked into how `pm8941_pwrkey` events behave, and seems you are
+right - after notifying EC of suspend, it appears to cause a
+'power button' press on resume, which was not there previously.
+I _assume_ difference in behavior is because GNOME handles
+power button event differently and emitted key event on resume
+does not actually have effect of power button press.
+
+When sending wakeup sequence to EC, it attempts to wake up
+the system (by sending "KPDPWR"? just a guess). The actual
+power press even is definitely simulated, as it happens too fast:
+
+```
+Event: time 1798280557.276880, type 1 (EV_KEY), code 116 (KEY_POWER), value=
+ 1
+Event: time 1798280557.276880, -------------- SYN_REPORT ------------
+Event: time 1798280557.276886, type 1 (EV_KEY), code 116 (KEY_POWER), value=
+ 0
+Event: time 1798280557.276886, -------------- SYN_REPORT ------------
+```
+
+Its a bit tricky; Cannot stop EC from attempting to wake the
+system, nor can change anything in EC driver to ignore it. I
+will look into pm8941-pwrkey driver (commit be8fc023ef64 looks
+like it may have something to do with it) and will append the
+series with patch there if applicable. If not, IMO it's not a
+bug in the EC driver, but rather how the EC is designed to work,
+now need to find a way around it.
+
+Alex
+
+>=20
+> Holding off on Tested-by for now because of (2) and (3), but happy to
+> retest v10 once those are settled.
+>=20
+> Best,
+> Liviu
 > 
-> On AST2700:
-> - SCU0_CLK_SEL1[22:20] (SCU0 0x280) selects the P-Bus BCLK divider from
->   MPLL as MPLL / ((div + 1) * 4) (divisors 4..32, default 0 = MPLL/4),
->   gated by SCU0_CLK_STOP[4] (SCU0 0x240).
-> - SCU1_CLK_STOP[10:8] (SCU1 0x240) gate the MAC controller bus clock
->   (SCU1_CLK_MACHCLK, selected by SCU1_CLK_SEL1[31:29]) for all three
->   MAC controllers (MAC0/MAC1/MAC2).
-> 
-> Register an internal read-only "soc0-bclk" divider using a dedicated
-> ast2700_bclk_div_table ((div + 1) * 4) via
-> devm_clk_hw_register_divider_table_parent_hw() parented to
-> hws[SCU0_CLK_MPLL] when registering SCU0_CLK_GATE_BCLK, and reparent
-> SCU1_CLK_GATE_MAC{0,1,2}CLK to SCU1_CLK_MACHCLK. The "soc0-bclk"
-> divider is kept internal because no consumer needs it directly. Since
-> ast2700_clk_hw_register_gate() is already devm-managed on clk-next,
-> LIFO devres teardown unregisters bclk-gate before soc0-bclk,
-> soc0-mpll, and clk_ctrl.
-> 
-> Fixes: fdc1eb624ddc ("clk: aspeed: add AST2700 clock driver")
-> Signed-off-by: Mo Elbadry <elbadrym@google.com>
-
-Please fix your threading... You've sent all your new versions in reply to the
-previous version which makes it unnecessarily more complicated for reviewers.
-See the kernel documentation [0].
-
-> ---
-> Changes in v5:
-> - Added Fixes: fdc1eb624ddc ("clk: aspeed: add AST2700 clock driver")
->   trailer (per Sashiko AI).
-> - v4: https://lore.kernel.org/r/1798046763.series_2_clk_ast2700.v4.elbadrym@google.com
-> 
-> Changes in v4:
-> - Renamed internal divider clock from "bclk" to "soc0-bclk" to match the
->   other SCU0 clocks (per Ryan Chen).
-> - Dropped the DT binding ABI / __counted_by rationale from the commit
->   message; kept "soc0-bclk" internal simply because no consumer needs it
->   directly (per Ryan Chen).
-> - Wrapped the comment and MAC gate table lines to <=80 columns. (Note: the v3 email reached
->   vger.kernel.org / Patchwork unwrapped, so the wrapping seen on reply
->   appears to have happened on the receiving mail client side; Patchwork
->   v3: https://patchwork.kernel.org/project/linux-clk/patch/1797617040.series_2_clk_ast2700.v3.elbadrym@google.com/)
-> - v3: https://lore.kernel.org/r/1797617040.series_2_clk_ast2700.v3.elbadrym@google.com
-> - v2: https://lore.kernel.org/r/1797374303.series_2_clk_ast2700.v2.elbadrym@google.com
-> - v1: https://lore.kernel.org/r/1797372954.series_2_clk_ast2700.00.elbadrym@google.com
-> 
-> Testing: compile-tested only against clk-next (ARM64, W=1 with -Werror,
-> both CONFIG_PM=y + CONFIG_UBSAN_BOUNDS=y and CONFIG_PM=n). Runtime
-> /sys/kernel/debug/clk/clk_summary on AST2700 hardware has not been
-> exercised yet.
-
-As Ryan has already pointed out, please test on hardware as well.
-
-> 
-> Disclosure: An AI coding assistant (Gemini) assisted with drafting and
-> compile verification against clk-next; code and register definitions
-> were reviewed by the author.
-
-The author?
-
-[0] https://docs.kernel.org/process/submitting-patches.html#explicit-in-reply-to-headers
-
--- 
-Tan Siewert <tan.siewert@9elements.com>
