@@ -1,98 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798315595;
-	b=x/RhnCOXeCYSh9EhS6gAMtYVGZKgLtNDe3qCbthSOE+0n4XT6IXf4Ye8vCBEJ9TBM+G8
-	 2SBaBn6nF5/YhLVWmkqmquQd25FzhGuvpKUcAJ2om4BhXUUJDNjFCJs55cSV25JtNRIax
-	 5nZu6s6biy4wsCCFwh1Efju7lbPloEuLQmhI87vpWbBsXwmGe4amX1ektlsP+f63hnaI4
-	 +1BtsSSUr/AY88VPf3tFBw44JepV2NoKHfKplooy05yI+M4w5Y/IkhbTeosBCz+f1mOdS
-	 UuQOwV4b4VGFWqfW7DeNCSBWrBYyDJO7m+rCdJXY6inkRSeNY1RMy8HLSzIUoWES4Ng==
+	t=1798316005;
+	b=VO1LOIX/EQtE0U7mey75qiOwHISJTuVV4JqYKFlT92L1iRaQSNS8+dLO2imCzEo2NHAl
+	 xvVpSkeDi57/60x1AKy7aUXhsHfu2/kAeEjkaB9BedoZpGWzsTJMZFE3q6ft3YTIdq88Q
+	 sYuA3p6GwtfMZnnF5sKtVmap+h13cMSYwSDQCQYE9BE7RuGXu3L+82TR5gZN70V3hqSLL
+	 ABjEG4fTH8LHvU78LmtqG/ErwIVwL9a87XeUpIlK5sDt1aGFz1tpAKW6A/9vsn5UXuR1L
+	 8SbRjY7CoIsW5AoKYcJUXhpVwm7GT1V05ZuooqyWittCDTNZmp/nhWaBE3ZFPM0fp5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798315595;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Content-Type:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding;
-	bh=pDBc0GVQ1mLS/Hb4JlCX6A0/qpT5R/TO6hgo3SS1+IY=;
-	b=0mFhsRoDYr5f9L/W+q3qETwetfs1GKjTNV/yPQlJrFUEa42PWr/dDetgqm+jiyXNw/3q
-	 FROz0wQJQ1WO71Irq97eVPMLnskMDclOdD/u3K/6iD+aheZNLwt9VGVjcU+r6Io+oXniL
-	 VtNEYzjPczvSByFOD7t3sQ3Q1Q/IDiDqWBYw7cpgJKZTaXlCn8dUROWdrYYW2RKJvyIvM
-	 JMmJrDrCa5Mwl34wXFd65vv5e5MVun/Z/WTMcbRC5xi2u4cUgorg/G2FnVn0ANxXCPyxp
-	 nN4fs71NsS07S7kYNc5IiefvzWHeqPsNvmcc7YEIAFs40QiD4uz3qkE8RbIclQ4CELA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798316005;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding;
+	bh=P1Q7j/b8CKZlSo1AK6cyqhlmDHrAuDGbXfqModQMvFM=;
+	b=tOC5csjVOPamsBbErx3X1ao5WI0Q3ARmxToKR4O9a68/GkH8pzjfycnVczAJRyfGckb8
+	 y6zbrhhqVvi7SnQhqVLgdK6m9pda/rgJdYgesF5FFwJhaPlMrTpqeOKkDle38EcvxTiWJ
+	 YvDL2ESaA2lvShnvGWjQaeBPA/711lTuj2CgMcPwcXrKIk2avsc/+W5f9Vbb5re13ZGEJ
+	 DeMAx1Quxk2SDrlxc94/9dMaeMiCEuxdR/IMOaneh++8Vfm8hRPd0EltKf4QOwCU9YnV1
+	 m/w4CCEtMkqB57vLrQmwtrJ24VkDvSwwIDU5CK2h8MRY++CqU4SefZHlE4PWlNtNIPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=OZOgfL6u;
-	arc=none smtp.remote-ip=209.85.208.51
-Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EuSxngYd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79799606A31F
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 20:06:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79799606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BAE8606A31A;
+	Sat, 26 Dec 2026 20:13:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=OZOgfL6u
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6d9f4089debso1118401a12.3
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 12:06:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798315593; x=1798920393; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:content-type
-         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pDBc0GVQ1mLS/Hb4JlCX6A0/qpT5R/TO6hgo3SS1+IY=;
-        b=OZOgfL6u3ctvtr30X5huggW8ZpWWtV/rNKxDy2RhOCfAZ3Yuk+jdgngd59GXJagMnT
-         4683x+pu4qP7XTQNJJh2W6VzvYGfHavJ28L4fv8jAz3BvMSLXdr5lFaJBYC89dAUQABF
-         NDvEAT0y9pFnfCrZu9R32pXKFElbnr4VsozAD0yxwRDNRcrsMKuDjkzxvPc5kbye0Kjg
-         jALiDggBSL1ebk2PIJbc+WZWs+DQCCnPnDIZsB2QdIYOYUOSI9K23V40BeM16B+zwRZF
-         d8/fvYeUfHH92ehPgQjjZMgUS9kNfVRCTc3ojqHKcs9YQwKeDdD3/mquf99YlCZyH127
-         Gu1Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798315593; x=1798920393;
-        h=content-transfer-encoding:mime-version:message-id:date:content-type
-         :references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pDBc0GVQ1mLS/Hb4JlCX6A0/qpT5R/TO6hgo3SS1+IY=;
-        b=rjTqwOUrOlVvn7n4XVjLLgWObUdCv+zkXTspA3F7T3Lbn6p/CjlGbL9rsOk6Gqisyw
-         NDePMPVr0rxopwvGuPxjZB1KM9nbAnHBw/UNSzP4djeXBFFSeLbeSd3XTzJWwg3/6sPN
-         zm7mae+LFYcm1mM0104RVNRTA0f5G0TtTw2mqHJP03Vja7ASKPVf9/zTgp6kcTcm2z46
-         ah59DY/yFPDc37OjCTKlfxbIGruOEdnk8CPLPVnEaZQ3AbIGBEyu26TUmPPKl7Wqxsq0
-         Ssse19xR2F5GWXRSET2CS9PZ/HCM7TDflyYU51zJhESi7YU/4NfgmXVuaO7dDZ4NEHcE
-         DBEw==
-X-Forwarded-Encrypted: i=1; AL+hErFa4xkRyHMK0usdfgucggbuTLRwmAtNfmGrCsRZmmxZKsguoSomabIvahklSSo/fmw7a0tJygwvrzsIuEk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uENtX3sZYr38aSEREhxCVpOVfhRrfacvH2Q49Xv4g6F6l4S+7RD
-	AUmDyxd3vtF49lWup1quD3u0TKvOo5n+tmUg/s1xH4DLJw9fPUg74bJFmqwvEjI0Rw==
-X-Gm-Gg: AZFdTZf7M+IlHILSs9RqfMkFm9p16A+8I0wG42qbQ8vjHCx8JAbspuydwEtB+SOL4Gz
-	zeanEaEXWIfNmwqgeZBFGUV7KBIjaqubKsEN6f0gwCVaxOjJFtdGLpOhmpgbszMYjzSGiAHFMqq
-	Lg8pbRs1KdFOly61jfXTd/vTywpdsS7JAbnzkLYCl+xktjptYSfXJPq6kxhOzgLRecfj37RSp9f
-	EnlLmZdhLRYevAPaty6TwPTD9hUvo12Y3GHaVMW0VyqLI7CLnWhyh9um/FlKeKSsKZOa4KI2CXa
-	0MDPa1gXbRwwlpKuA9A7CCfpag2wEwrnmwOIml8rE6tyg5XTTBXb8k1VhzWXK9pXbfnRxKetxU/
-	eFedoNMtYZgf5uVxPULPpKOEHVdWe6f/3bk8I/vtzOF5+KRpNB3h5fXPkb5Y0Y5+OP6w2GFEAuV
-	GAQIr71LlVJdGb7Tk2vs2Tyy9wYahIJh1XZ7RUpEFTduVRM+A6oO8hFgnTXsqbBAkJOew1k2oE2
-	6JcK2GDMuMPX+vVL/4GPRXYjl1WcwKhEZqcAL+eUWd7u+9mougLSa+bA7vzIAJiw/oNXJaTE8+J
-	sarpSHBkgyb8Vz+4u6g1DpB/7lEB4UOjqkQ/UdVMIuyEUfI1TwqQNBjsxUs/r0zIHK3yVU5lpk2
-	zmG193IqyQVCy0iNQsINhSMf29bPV2/Y2o16+f5fEOsnqaalmb1BZel9b20EI53rwD1VYE2lqCY
-	pLOhedOBLyh9cxdGCcg/S30TbAQZoB2pmbhjYPWd7cNcGlCvTgWF8xlFfMh8vGVm1dHFvAnfy62
-	tW5aqTDPOUouJ4NmSGvsZorrfXEyJhuC5/MVDLBrHssdB7amfbBaWMj36pxRoJO+sSSLHsSJ7EJ
-	cYJBo2vrrJ1paz+YlMEZl5b6LCeNlq0Ll3b0jFlZ/VcjMmfahQVIDNXsu4eEBsrDnsR2tqkxy06
-	M
-X-Received: by 2002:a05:6402:1ece:b0:6d0:b84e:2dd2 with SMTP id 4fb4d7f45d1cf-6d2fff908a4mr8571381a12.33.1798315592732;
-        Sat, 26 Dec 2026 12:06:32 -0800 (PST)
-Received: from [127.0.1.1] (p200300f247324800dea632fffe500eda.dip0.t-ipconnect.de. [2003:f2:4732:4800:dea6:32ff:fe50:eda])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d2f20eaff2sm4584347a12.31.2026.12.26.12.06.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 12:06:31 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Lachlan Hodges <lachlan.hodges@morsemicro.com>
-Cc: jjohnson@kernel.org, linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, ath12k@lists.infradead.org, linux-kernel@vger.kernel.org, quic_msinada@quicinc.com, sven@narfation.org, quic_murugana@quicinc.com, slakkavalli@datto.com, karthikeyan.periyasamy@oss.qualcomm.com, quic_rgnanase@quicinc.com, kvalo@kernel.org, quic_mpubbise@quicinc.com, quic_pradeepc@quicinc.com, quic_jouni@quicinc.com, quic_vnaralas@quicinc.com, quic_rdevanat@quicinc.com, quic_sidhanta@quicinc.com, vasanthakumar.thiagarajan@oss.qualcomm.com, sriram.ramachandran@oss.qualcomm.com, baochen.qiang@oss.qualcomm.com, gsustek@gmail.com, john@phrozen.org
-Subject: Re: [PATCH ath-next RESEND 00/12] wifi: ath11k, ath12k: HTT statistics fixes
-In-Reply-To: <p3szpysmmd2cwvlwzbb5s7tocpfvhsbotofcwddweou36qvq2e@rgymlhjewe5t>
-References: <cover.1798028779.git.julius@bairaktaris.de> <p3szpysmmd2cwvlwzbb5s7tocpfvhsbotofcwddweou36qvq2e@rgymlhjewe5t>
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 26 Dec 2026 21:06:23 +0100
-Message-ID: <20261224-00-lachlan-julius@bairaktaris.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EuSxngYd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AAAE1F000D9;
+	Sat, 26 Dec 2026 20:13:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798316005;
+	bh=P1Q7j/b8CKZlSo1AK6cyqhlmDHrAuDGbXfqModQMvFM=;
+	h=Date:From:To:Cc:Subject;
+	b=EuSxngYdspdtp+ktmf4gpSwEj6uAxDGwnfQsjWSSFUrw92Xz3p2RGpEF/ImNTWgnx
+	 WNaIzRgk7jLKHpcqhQXOX6+mx1GpTDhrr8F32a7Q3pFJUQDK1MdczB1GmHO+MNi6YE
+	 lnT7usevXTC9ARiCGNS2+TNMf27m0q1rYMON9/2tLG7Pol19klEmNQPX9hxldQ/gdz
+	 W3US+Ptx8mMu53OSz1fb9qOJxTIs7T1RdLRQ2BUoYtjIefEDgFwhQbjOn/EF62tm4p
+	 cg+to4Je43gLT/uhrZup7j16Jufz6IpVlwMfpZaN33Z/VIXwJ2vts9J88WiwvsnPma
+	 XQNAjuAftMTOw==
+Date: Sat, 26 Dec 2026 21:13:21 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: lkml <linux-kernel@vger.kernel.org>, 
+	linux-i2c <linux-i2c@vger.kernel.org>, Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+	Igor Korotin <igor.korotin@linux.dev>, Andi Shyti <andi.shyti@kernel.org>
+Subject: [GIT PULL] i2c for v7.5, part 2
+Message-ID: <azAcK1Wjt9JKc1Je@zenone.zhora.eu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,41 +57,233 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=iso-8859-15
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-Hi Lachlan,
+Hi Linus,
 
-> You currently have 264 pending patches on patchwork, and 150 have been
-> sent in the last ~2 days. [...] I would suggest slowing down, nobody can
-> review at the rate you are posting and you are spamming the list
-> daily at this point.
+as anticipated, here's the second part of the I2C pull request
+for v7.5.
 
-Some background on where they come from: I maintain an OpenWrt fork,
-ppe-nss [1], for Qualcomm IPQ807x routers. The fixes and improvements
-that come out of that work I send upstream instead of keeping them in
-the fork.
+I took advantage of a quiet period both on my side and on the
+mailing list to catch up on some fixes that had slipped through
+the cracks. That's why there are quite a few this time.
 
-The new series of the last two days came out of adding AP_VLAN support
-to ath11k:
+Besides the fixes, there are some cleanups, additional hardware
+support and DT binding updates. There are also a couple of Rust
+patches.
 
-- the feature itself: "wifi: ath11k: support AP_VLAN, and encapsulation
-offload beyond it" and "wifi: mac80211: hardware group keys for AP_VLAN
-interfaces"
-- bugs I found while working on it: "RX fixes, part 2", "HTT statistics
-fixes", "monitor mode fixes and filter flags", "capability fixes",
-"channel switch, radar and cooling device fixes", "keep settings over a
-firmware restart" and "wifi: cfg80211: fix the per-TID rate and a
-background CAC race"
+The patches other than fixes had already been sitting in my
+branches for many weeks before the merge window opened, waiting
+for their dependencies to be sorted out.
 
-Most of the others are new versions of series that were already on the
-list. Answering Sashiko accounts for a lot of that traffic.
+Wolfram helped me collect some of the patches for this round
+as well.
 
-To shorten the queue I am withdrawing about 80 of the pending patches
-today.
+The branch is based on your merge commit for part 1[*].
 
-I know that this is a lot to review, and nobody needs to look at it over
-the holidays.
+That should be all from I2C for this merge window.
 
-[1] https://github.com/JuliusBairaktaris/openwrt-ppe-nss
+Thanks and happy new year!
+Andi
 
-Julius
+[*] 10810086dca8 ("Merge tag 'i2c-7.5-part1' of ...")
+
+The following changes since commit 10810086dca85c9193a4dd5465615f7c30eff784:
+
+  Merge tag 'i2c-7.5-part1' of git://git.kernel.org/pub/scm/linux/kernel/git/andi.shyti/linux (2026-12-22 10:53:54 -0800)
+
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/andi.shyti/linux.git tags/i2c-7.5-part2
+
+for you to fetch changes up to 111c5758f04db99006081b2d7401fc5278d7e0a1:
+
+  i2c: cadence: Fix unbalanced clock disable on removal (2026-12-25 00:19:28 +0100)
+
+----------------------------------------------------------------
+i2c for v7.5, part 2
+
+Mostly driver fixes and cleanups, including several fixes for
+SMBus block reads and a round of runtime PM cleanups. The rest
+covers additional hardware support, DT binding updates and the
+Rust I2C pull request from Igor Korotin.
+
+Fixes:
+
+- acpi: narrow down the Dell touchpad quirk
+- cadence: fix clock handling on removal
+- designware: fix SMBus block length handling
+- designware: release SCL when disabling the target
+- imx: prevent late IRQs from overwriting read errors
+- imx: ACK the count byte in atomic block reads
+- imx: skip DMA for variable-length reads
+- imx-lpi2c: fix PEC and NACK handling in SMBus block reads
+- mlxbf: propagate target registration errors
+- ocores: keep the controller running during client removal
+- piix4: fix SPD detection
+- qcom-cci: keep clocks enabled during controller removal
+- qcom-cci: fix IRQ and clock ordering on probe failure
+- xiic: check the RX FIFO before reporting a read error
+
+Core and generic cleanups:
+
+- core: add subsys_i2c_driver() for early driver registration
+- simplify init/exit functions across several drivers
+- remove redundant autosuspend cleanup across six drivers
+- minor cleanups in pca954x and pxa-pci
+- imx, rcar, sh_mobile: use dmaengine_get_dma_device()
+- rcar: free DMA channels on probe failure
+
+Rust:
+
+- replace i2c_match_id() with i2c_get_match_data()
+- fix adapter reference counting during unregistration
+
+New support and DT bindings:
+
+- continue the move towards inclusive language
+- i801: add support for Intel Lunar Lake-M
+- omap: add DMA support and enable it on AM33xx
+- qcom-cci: add compatibles for Hawi, SM8150 and SM8350
+- tiny-usb: add USB IDs for Zephyr and Better Internet SFPdebug
+
+----------------------------------------------------------------
+Andi Shyti (1):
+      Merge tag 'rust-i2c-for-7.5' of https://github.com/ikrtn/linux into i2c/i2c
+
+Andrew Davis (1):
+      rust: i2c: Remove use of bindings::i2c_match_id
+
+Andrew Gigena (1):
+      dt-bindings: i2c: qcom-cci: Document SM8150 compatible
+
+Antoni Pokusinski (3):
+      dt-bindings: i2c: ti,omap4-i2c: Add DMA properties
+      ARM: dts: am33xx-l4: Add missing DMAs for I2C controllers
+      i2c: omap: add DMA support
+
+Atif Ashhar (1):
+      i2c: designware: Release slave SCL hold in __i2c_dw_disable()
+
+Baek Kyu, Kim (1):
+      i2c: designware: preserve invalid SMBus block count
+
+Bartosz Golaszewski (1):
+      i2c: pxa-pci: use platform_device_set_fwnode()
+
+Benjamin Cabé (1):
+      i2c: tiny-usb: add Zephyr Project VID/PID pair
+
+Cong Nguyen (1):
+      i2c: cadence: Fix unbalanced clock disable on removal
+
+Frank Li (1):
+      i2c: use dmaengine_get_dma_device() instead of chan->device->dev
+
+Hangxiang Ma (1):
+      dt-bindings: i2c: qcom,i2c-cci: Add Hawi compatible
+
+Joshua Crofts (6):
+      i2c: cadence: remove redundant pm_runtime_dont_use_autosuspend() call
+      i2c: img-scb: remove redundant pm_runtime_dont_use_autosuspend() call
+      i2c: imx: remove redundant pm_runtime_dont_use_autosuspend() calls
+      i2c: riic: remove redundant pm_runtime_dont_use_autosuspend() calls
+      i2c: stm32f7: remove redundant pm_runtime_dont_use_autosuspend() calls
+      i2c: xiic: remove redundant pm_runtime_dont_use_autosuspend() calls
+
+Loic Poulain (2):
+      i2c: qcom-cci: Hold a runtime PM reference while halting in remove()
+      i2c: qcom-cci: Free the interrupt before disabling the clocks on probe error
+
+Marcus Hughes (1):
+      i2c: tiny-usb: Add Better Internet SFPdebug
+
+Matthias Goergens (1):
+      i2c: ocores: delete adapter before disabling controller
+
+Mehmet Fide (3):
+      i2c: imx: keep the error of a failed read
+      i2c: imx: acknowledge the count byte of an atomic block read
+      i2c: imx: test the block read flag of the message that is read
+
+Michael Walle (2):
+      i2c: imx-lpi2c: fix SMBus block read with PEC
+      i2c: imx-lpi2c: don't treat a NACK in SMBus block read as an error
+
+NanamiKite (1):
+      i2c: i801: Add support for Intel Lunar Lake-M
+
+Paul Menzel (1):
+      i2c: acpi: Limit DLL0945 100 kHz quirk to Dell Precision 5560 and XPS 15 9510
+
+Peng Fan (2):
+      i2c: Convert to subsys_platform_driver()
+      i2c: add subsys_i2c_driver() macro
+
+Priya Bala Govindasamy (1):
+      rust: i2c: fix adapter refcounting during unregistration
+
+Rosen Penev (1):
+      i2c: piix4: don't register SPDs on the AUX adapter
+
+Sanman Pradhan (2):
+      i2c: muxes: pca954x: use sysfs_emit() in idle_state_show()
+      i2c: muxes: pca954x: constify pca954x_irq_chip
+
+Siddarth Chilukuri (1):
+      i2c: xiic: don't fail a read whose data is already in the RX FIFO
+
+Vladimir Zapolskiy (1):
+      dt-bindings: i2c: qcom-cci: Document SM8350 compatible
+
+Wolfram Sang (1):
+      dt-bindings: i2c: use inclusive language in macro name
+
+Yige Jiang (1):
+      i2c: rcar: release DMA channels in probe cleanup
+
+Ziheng Wei (1):
+      i2c: mlxbf: return error code from mlxbf_i2c_reg_slave()
+
+ Documentation/devicetree/bindings/i2c/qcom,i2c-cci.yaml |   6 ++
+ Documentation/devicetree/bindings/i2c/ti,omap4-i2c.yaml |  12 +++
+ Documentation/i2c/busses/i2c-i801.rst                   |   1 +
+ arch/arm/boot/dts/ti/omap/am33xx-l4.dtsi                |   4 +
+ drivers/i2c/busses/Kconfig                              |   1 +
+ drivers/i2c/busses/i2c-at91-core.c                      |  14 +--
+ drivers/i2c/busses/i2c-cadence.c                        |  11 ++-
+ drivers/i2c/busses/i2c-davinci.c                        |  13 +--
+ drivers/i2c/busses/i2c-designware-common.c              |  46 +++++++++
+ drivers/i2c/busses/i2c-designware-master.c              |   9 +-
+ drivers/i2c/busses/i2c-designware-platdrv.c             |  13 +--
+ drivers/i2c/busses/i2c-designware-slave.c               |   2 +-
+ drivers/i2c/busses/i2c-i801.c                           |   3 +
+ drivers/i2c/busses/i2c-img-scb.c                        |   1 -
+ drivers/i2c/busses/i2c-imx-lpi2c.c                      |  21 +++--
+ drivers/i2c/busses/i2c-imx.c                            |  29 ++----
+ drivers/i2c/busses/i2c-mlxbf.c                          |   2 +-
+ drivers/i2c/busses/i2c-mxs.c                            |  13 +--
+ drivers/i2c/busses/i2c-ocores.c                         |   9 +-
+ drivers/i2c/busses/i2c-omap.c                           | 391 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-------
+ drivers/i2c/busses/i2c-piix4.c                          |   4 +-
+ drivers/i2c/busses/i2c-pnx.c                            |  16 +---
+ drivers/i2c/busses/i2c-pxa-pci.c                        |   2 +-
+ drivers/i2c/busses/i2c-pxa.c                            |  14 +--
+ drivers/i2c/busses/i2c-qcom-cci.c                       |  17 +++-
+ drivers/i2c/busses/i2c-rcar.c                           |   9 +-
+ drivers/i2c/busses/i2c-riic.c                           |   2 -
+ drivers/i2c/busses/i2c-s3c2410.c                        |  13 +--
+ drivers/i2c/busses/i2c-sh_mobile.c                      |  21 ++---
+ drivers/i2c/busses/i2c-stm32f7.c                        |   2 -
+ drivers/i2c/busses/i2c-tiny-usb.c                       |   7 +-
+ drivers/i2c/busses/i2c-versatile.c                      |  14 +--
+ drivers/i2c/busses/i2c-xiic.c                           |  28 +++++-
+ drivers/i2c/i2c-core-acpi.c                             |  36 ++++++-
+ drivers/i2c/muxes/i2c-mux-pca954x.c                     |   4 +-
+ include/dt-bindings/i2c/i2c.h                           |   4 +-
+ include/linux/designware_i2c.h                          |   1 +
+ include/linux/i2c.h                                     |  13 +++
+ rust/kernel/i2c.rs                                      |  57 +++++------
+ 39 files changed, 617 insertions(+), 248 deletions(-)
