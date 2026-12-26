@@ -1,86 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798304333;
-	b=bTiZxrEgNr41z0p5zArdyp8d2op0y3AiOO+EXNbUCxuZYgEKpboq39eemdG0te+v2sgb
-	 k0r6pvcvymWNr7oMLgc5RQ8tZX7UeEfr5hwsXadlsZW1R15ybP2fuA8D8xaYZaA4OT4w9
-	 OKLEJgholThTzec4kexFh+0/LBf9TygaWqEW7GMW7CVKcKWfCxylsOthQSiu5gA8oo2GP
-	 FlhXmxITsZRHDJU1SZcwOKNiIuwEgk5nmyhXXxvd7xpFqLYprko0B2vFF0MYaVtR8e5Ul
-	 HO1mBMsToPlHwlJGkGV9lAX5GNi0y8kbIzlDOMYK6I4+ZAUjg1cloU2wKu9/uGi9VEw==
+	t=1798304335;
+	b=yzLWPCC9ATTsWSw84VR/hDXfNnGpZ/+54lfbMCsb4GyWwTtH80fNUOTxJHTs1Lru23ia
+	 mATed1cGuAcNj018x0pXiWXCnvQmGTS1xgRpZsn6+/Jhk2IVFEDs7QuNRJOb2FD4GfTsv
+	 GAWcE11gu7/cgJdzz0Pk6dTEht3DoRCxU1dBF1y5RgRu+ee/Ht02gCZhkh/UsIhXu84iQ
+	 o5KGcN+FwI2eK1zyNOvCyjWAqAXIRWbWodzoge7mKTavwOkKgPkQkiJCNnFPHeOS777ZU
+	 gcuO0mmvynrfFjquftvdFCXeuJWr8IxJoF0SxwrvhDSLIeCWVSUz47lppTrPlNM+yyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798304333;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798304335;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ag29rOB30ETcNNJlIQANcrm8VfgMDFePsmnGu6ZEWjo=;
-	b=XIMY/IHOM12S6gj+xU0xYGZMCa/nJA6b+ZZEe7ysf5jgihs+gjHZsht5DkS0uFeoiPBB
-	 R5xpWZJY4gIY+CiLePXQEv2Rr5R8nN4RTF6fwy5Jt61s7QRzysLMgOEQJ59syIEeZYhw+
-	 Pmr25IvQpkBzHRCjZ5SI9VuPOWPlqpb3CaxEQnUFLtZWqIEv1pIIxjkKkQywOiOu15/I+
-	 z6/+qUcDmUPuQ2lxBgiVW3wvRzZeTb94rBwMjYFHQJHbKYZFIVqHXrL7Zj9L6md8yBWnR
-	 82lFTHy1nnVzV9yk2eqNTFvlJF0B7DQ6WnkEe+3OqGVVOMkEU1yuDUP2DezLujanGJA==
+	bh=KKfq4GCLd6HUHyFmJD4fbQID4Un01+HtqpJPHb3tBZI=;
+	b=gLrJsFZjEGTiIQXcQygP9EGtKgVNuSL6UBKLqGn9QYjVaHPFqF1YDF9eg8AFCPRiMznj
+	 o4Kc5kcfSMytfU+gIz1sH4j1p9b1zr/ZGIHE+ejKOb/8IDmzevoTFVT9ZI3lsbE5CAnbP
+	 b5B9ZBr6ktsaJD1Nr0xj81OmDA6ndwY+p2zpISGZI4QpPi0GHxMJIkR0EZp+xGzF+FL5e
+	 K5Wd9o0+DmYNNIiSmgpQdRusJo3/W3pn19VK9JtprMYEFO50LcD595EAWFQT/XyuLkAlP
+	 z+/5H/fMuWS0Cq3vgBlmTragxLqiXRVPbbkJk8m94hYuZ3R9hVCAIXmJlxiRjFmFL2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ka2BS35B;
-	arc=none smtp.remote-ip=209.85.222.178
-Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fuYqBFVk;
+	arc=none smtp.remote-ip=209.85.160.174
+Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91773606A338
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 16:58:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91773606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F3BD606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 16:58:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F3BD606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ka2BS35B
-Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-953020da262so639260585a.2
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 08:58:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fuYqBFVk
+Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-56081eabcefso32257261cf.0
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 08:58:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798304332; x=1798909132; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798304334; x=1798909134; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Ag29rOB30ETcNNJlIQANcrm8VfgMDFePsmnGu6ZEWjo=;
-        b=Ka2BS35B+CKSiTybPMDP6xJpGpHj8tAHBkhiZ7fVGA/AHEXG9L0CNxZ505KDYshOaq
-         4XbOFSS4IENyNMuvVOKpbaV4tH467mqu3mknwjoGi3vXJmvZJd37/u0O+pFfwGPcMp5C
-         lHlZFuNag/ZEKpnVlgwAUCvu3lvZ5sqs1zBNHorQQO9SEz2yJuBrrG2L1JJOsd+nDraK
-         +9xCxi3Iyo7VklUs6SgJnrCemnAJy4A+KvnCsynk6+p/V7NRo+SLl7bSFXZS3xicRhEy
-         GSm5UWqQl7nWftlWe5NxfxJ79w1Rk25sjGZqEFMdvNNM3KLN30VYpVb96XQGHtAGr+tV
-         GSKg==
+        bh=KKfq4GCLd6HUHyFmJD4fbQID4Un01+HtqpJPHb3tBZI=;
+        b=fuYqBFVklsyrw/axyd4f/LFnKsJ15A5DgUZOLy61Df8z0Me99mUyMeYPbPwcAVWLVc
+         ypwCvTum+w3KQmo7xuFGodJeplcIINgfWGMVNqhs95Tag461DsiRFJDMCRHS6p1y95HA
+         sWj79dk3Akif5Yi63zUV2fQfK/6/e2LuxW+H8ANZvUX9enrSL7eALojFG7MnqFMKLVr6
+         8RU7/5yaXAA4wRs0OaB9EoyvwP58v8NiKpbfhtrIMw6+1vuzjAsavS9ZTz/vheDD1UEJ
+         aUhFd4jJN60Wh5Fkh49HxwRheuZE3BlwDGLVJwx90PDBqMm035EaAxceMJZMdWSQs6Nw
+         kxzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798304332; x=1798909132;
+        d=1e100.net; s=20260707; t=1798304334; x=1798909134;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ag29rOB30ETcNNJlIQANcrm8VfgMDFePsmnGu6ZEWjo=;
-        b=QKKP6WhHkZi7VKI67cHl6HMq3ij7bMRia1FtWSAy7Md43N8Kxjukdc9n1KudneMp+B
-         nHt3hLdlS5J3Rq0ZT8rAX6mmN3Q3homaKb+c+ZwdNb0KbApQYkiaIoMKl29m5p5FMXs1
-         fw/TueqpVkMkEZ9Ude6RVrGp8n+VB4nYZ1n9U9REy9bEfv6fPH9aEniIlBegERNs//mm
-         +7OfDqEdFMq6QYR0rEGVfqKRMdGtIF9PhUOkbdaJFKZXJ58mFI5ZEgdn7vSdUflrauF1
-         WZGmYbSDU/Q2AEJqW6hQcYIi8iuiExALs9aAVI44MYhG9COmaeSST8U5wm53bH+39Xi3
-         9VIg==
-X-Forwarded-Encrypted: i=1; AL+hErF+usGr+ywh9bD41dQuywECUdPRTcmsGf6j8OwOVPwQsdemAWWSE01FpX+ZBczTSt9cATNZ8xRkG8QXzlE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uELFOAyimZVR4txd4VUeCp0wirkDnRd/dUWgLzJgYXyMismXKUP
-	zOSkqs0eo49xiNFGdyumeBelGp0Fk6G+w0wrCTYiQAPtqBEqIiEzI6gW
-X-Gm-Gg: AZFdTZcnKFi161gQ3SKBghgO2Q/PsEVIPfMMGlR4Y01zqr/ixXiLK+EOgr0QLg6uMc0
-	COUmgeafJ+O/oXWd+6Mo4PJ/IpgKhskfEDzsFtI0T+a/BGrgM+W0ojXof+Q/SYoaRKUdB3LRu80
-	5YmB5bfSUc8DtXe7W9h1uYTU2keejc18sD9E11Ae7OqvS1t/+BfMJIOJS/llfj7CogxhS/6JkGn
-	Fo6Fpu+k51WBfNlXVipzhBjCq7l2V0fSLXfC2RFJ0Hb09kMPAe637dvrce6W46z+4cOoFWtdmOp
-	sz622bsb1jBPW2mtjsVdZul81ylVkIAJ0g0zxxLztnWfD4E7wC6HNZKBYaZHS4m/KAf/oLa5RiA
-	ODXGn3RWBbjyOQ8/kjO+wMawf+hO2SicDzdbfgo7qXy+C67Hd1s0G0ns1r3IFWKsZvGSGh07mr3
-	msMKlxvmQL09N5nuCK3q0H29rVCVVtAuNp50IJSb8ynSAY/Yt4w5tcPqI6tJnKp7wKL3DKFm4b0
-	kzgFCyTcBjgXzzz4+Ap1Nhpr3mbIL4jikO2mNOx23tWWvpkq73BJ53hoVP64BRfzhPZo6jhIWud
-	HIi+rz+ENeo15B1JxfbwjRdDAJrzmN4INJMnMYr0HSN7KiCPS4KuOP+xBATjxNbvRL6jHsmhMo4
-	aWSITAWqt9OmSPqNMA/HmDQaQu81sNOlwTrAta4xd/MkC31EVHZFb0Ge2Bh/vO7NuqjD30k/Ou1
-	vyD+n7pu8RFD92Vx7ZjzAnJdjRMkiK4EQFWxdhf+zSuqyRFljkQb3PThkleORr1wY1kXAW+lXQu
-	G0=
-X-Received: by 2002:a05:620a:298d:b0:952:e017:382c with SMTP id af79cd13be357-9562a7bddd8mr2726463085a.26.1798304332597;
-        Sat, 26 Dec 2026 08:58:52 -0800 (PST)
+        bh=KKfq4GCLd6HUHyFmJD4fbQID4Un01+HtqpJPHb3tBZI=;
+        b=W5DDtrraGHpiwyjPZ1EiTsT+V1rBSTiitjJoPjzC39FSWisz8WMPpZSGQxsGRsgLq9
+         r413/8ChUj0PfgeMOt9QqaASm7gM1IUvsxcJXPszFjBsLMMuQaSnVZ81aSJ71gpBnJRY
+         RGkK0C22BUE497tUzdNPsnKqrW9x4tOyn04QJqATQS5l5igD16plYNxe4jYKBzsvdXWK
+         vyTvyoR7I1ZROQaKZbTZej4ZwGk3hWMxt3bLNApDywLL2Rg66Pfvw8xXYX8ZaQNBYMrI
+         j3YdkSQNcHiuVGdbMTBh/x5DwlCfYEtWUqly5y/YyJIPe03wECdEPiOydsb5bWuXGbcZ
+         GL8g==
+X-Forwarded-Encrypted: i=1; AL+hErHZ37o1IwLXB41B+//pFcSpZya2MfQDK9sHmKbFnTqkhlUeW0RKpQ8IwrV5I279R02ilJ+dBUP9d0GX5Vc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZPtATFwVYGe2M8+p4R43UCQfU91yakE4sY2wz698TvAEzAhdX
+	z2nf+5rjP718JD9P3rdDkvja+Wl6hbH5rUeLvrEh2eNQAp/MoXYi5dTk
+X-Gm-Gg: AZFdTZeIzHUjBtdsk7xG0beh+SRL+s9LieeGuPlw/D3vos0uWzlzpxIaLThYbdizoUy
+	gozIP3M2C59Anl3jtL1Nat2Fwujh4Whojrljxp8KMOajDY+Zyj1JPX40yZ63Y5hRv7Y3qT3T7Qg
+	6Te98AYzsZiiZvlAhuSfJpUos+j6BbwoP2JfqXtLqpX8r2r7QfWmGrQiL20TDf4BGcVPUI9vZ+9
+	gJ2Tdv1ZKYBHfzRX8EW38IlCDAcb4ACu1gTtlx6JBfdKePY+pMyKA3tf+LtCOl2tnfjM1jaNtCx
+	yihWEKV+WOgjrIqKGfeG8gNgG8TAMQh1ZHHo1gGtFySmQUNgPe5Yr47a2/3H9WS/4YZ3NS9nVTL
+	PXJa1GH3xxtEmqKXF7egdQtToFk2RhctyOBYBgodxATva2Tu9/3e7wk7vvSa8dYizQlYNdMO9ke
+	b82BQaptANcLk3DBNOQ968BWDfi4OuPAyFoBjM570UZN1+PgdZ3+aK1fUDk/zNkoXbXPGtPe2CS
+	MPnfBfxt2moUm/lgHN10N//QKjbYJypoMcd3cswp9XYjV94voqM12rmeuIgrcW8lDRZEJm09Bad
+	7UPuq2XlgjkWpurcn2GyUk6qHQFJxUd+t3oJAj8L482HNawJ8je1d/XoD5po5agqkAs2tN5hgzk
+	BnciPQoYl/En59d98GYjT9ldbinXCx04ndHn7yYSp6E9yGjlhsb8/CnWholkkLATL3zNOs+o/tu
+	ry+dvO7ii8LDHm919VUTG4laN3iRarUWocnUVst5AgCCZqsinUMyWEXA==
+X-Received: by 2002:a05:622a:492:b0:560:2144:8d6d with SMTP id d75a77b69052e-5608f4a2cd0mr207196811cf.75.1798304334182;
+        Sat, 26 Dec 2026 08:58:54 -0800 (PST)
 Received: from cachyos-mpg-x870e.home (bras-base-toroon0418w-grc-06-70-50-140-205.dsl.bell.ca. [70.50.140.205])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9264c9049a1sm113383736d6.31.2026.12.26.08.58.51
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9264c9049a1sm113383736d6.31.2026.12.26.08.58.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 08:58:52 -0800 (PST)
+        Sat, 26 Dec 2026 08:58:53 -0800 (PST)
 From: Trijal Saha <trijalsaha2012@gmail.com>
 To: Krzysztof Kozlowski <krzk@kernel.org>,
 	Sylwester Nawrocki <s.nawrocki@samsung.com>,
@@ -99,9 +98,9 @@ Cc: Rob Herring <robh@kernel.org>,
 	linux-samsung-soc@vger.kernel.org,
 	linux-gpio@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/5] dt-bindings: pinctrl: samsung: Add zuma and zumapro pinctrl compatibles
-Date: Sat, 26 Dec 2026 11:58:37 -0500
-Message-ID: <20261226165841.95848-2-trijalsaha2012@gmail.com>
+Subject: [PATCH 2/5] dt-bindings: pinctrl: samsung: Add zuma and zumapro wakeup-eint
+Date: Sat, 26 Dec 2026 11:58:38 -0500
+Message-ID: <20261226165841.95848-3-trijalsaha2012@gmail.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261226165841.95848-1-trijalsaha2012@gmail.com>
 References: <20261226165841.95848-1-trijalsaha2012@gmail.com>
@@ -116,104 +115,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add the "google,zumapro-pinctrl" compatible to the dt-schema bindings
-documentation. Like on gs101, the registers are only accessible while the
-bus clock runs, so the clock is required.
+Like on gs101, more than one pin controller of zumapro has external wakeup
+interrupts. Unlike on gs101, only two of the wakeup mask registers can be
+written, so add a dedicated compatible for it.
 
-The pin controllers of zuma (Google Tensor G3) have the same banks, so add
-"google,zuma-pinctrl" with the one of zumapro as the fallback.
+The wakeup interrupts of zuma have the same numbers, so add a compatible
+for it that falls back to the one of zumapro.
 
 Co-developed-by: Luka Gejak <luka.gejak@linux.dev>
 Signed-off-by: Luka Gejak <luka.gejak@linux.dev>
 Signed-off-by: Trijal Saha <trijalsaha2012@gmail.com>
 ---
- .../bindings/pinctrl/samsung,pinctrl.yaml     | 64 ++++++++++---------
- 1 file changed, 35 insertions(+), 29 deletions(-)
+ .../bindings/pinctrl/samsung,pinctrl-wakeup-interrupt.yaml  | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/pinctrl/samsung,pinctrl.yaml b/Documentation/devicetree/bindings/pinctrl/samsung,pinctrl.yaml
-index 7e49ca7b560a..b2c2587d5971 100644
---- a/Documentation/devicetree/bindings/pinctrl/samsung,pinctrl.yaml
-+++ b/Documentation/devicetree/bindings/pinctrl/samsung,pinctrl.yaml
-@@ -34,35 +34,40 @@ properties:
-     pattern: "^pinctrl(@.*)?"
- 
-   compatible:
--    enum:
--      - axis,artpec8-pinctrl
--      - axis,artpec9-pinctrl
--      - google,gs101-pinctrl
--      - samsung,s3c64xx-pinctrl
--      - samsung,s5pv210-pinctrl
--      - samsung,exynos2200-pinctrl
--      - samsung,exynos3250-pinctrl
--      - samsung,exynos4210-pinctrl
--      - samsung,exynos4x12-pinctrl
--      - samsung,exynos5250-pinctrl
--      - samsung,exynos5260-pinctrl
--      - samsung,exynos5410-pinctrl
--      - samsung,exynos5420-pinctrl
--      - samsung,exynos5433-pinctrl
--      - samsung,exynos5515-pinctrl
--      - samsung,exynos7-pinctrl
--      - samsung,exynos7870-pinctrl
--      - samsung,exynos7885-pinctrl
--      - samsung,exynos850-pinctrl
--      - samsung,exynos8855-pinctrl
--      - samsung,exynos8890-pinctrl
--      - samsung,exynos8895-pinctrl
--      - samsung,exynos9610-pinctrl
--      - samsung,exynos9810-pinctrl
--      - samsung,exynos990-pinctrl
--      - samsung,exynosautov9-pinctrl
--      - samsung,exynosautov920-pinctrl
--      - tesla,fsd-pinctrl
-+    oneOf:
-+      - enum:
-+          - axis,artpec8-pinctrl
-+          - axis,artpec9-pinctrl
-+          - google,gs101-pinctrl
-+          - google,zumapro-pinctrl
-+          - samsung,s3c64xx-pinctrl
-+          - samsung,s5pv210-pinctrl
-+          - samsung,exynos2200-pinctrl
-+          - samsung,exynos3250-pinctrl
-+          - samsung,exynos4210-pinctrl
-+          - samsung,exynos4x12-pinctrl
-+          - samsung,exynos5250-pinctrl
-+          - samsung,exynos5260-pinctrl
-+          - samsung,exynos5410-pinctrl
-+          - samsung,exynos5420-pinctrl
-+          - samsung,exynos5433-pinctrl
-+          - samsung,exynos5515-pinctrl
-+          - samsung,exynos7-pinctrl
-+          - samsung,exynos7870-pinctrl
-+          - samsung,exynos7885-pinctrl
-+          - samsung,exynos850-pinctrl
-+          - samsung,exynos8855-pinctrl
-+          - samsung,exynos8890-pinctrl
-+          - samsung,exynos8895-pinctrl
-+          - samsung,exynos9610-pinctrl
-+          - samsung,exynos9810-pinctrl
-+          - samsung,exynos990-pinctrl
-+          - samsung,exynosautov9-pinctrl
-+          - samsung,exynosautov920-pinctrl
-+          - tesla,fsd-pinctrl
+diff --git a/Documentation/devicetree/bindings/pinctrl/samsung,pinctrl-wakeup-interrupt.yaml b/Documentation/devicetree/bindings/pinctrl/samsung,pinctrl-wakeup-interrupt.yaml
+index d5200b04a1dd..008981a4ce77 100644
+--- a/Documentation/devicetree/bindings/pinctrl/samsung,pinctrl-wakeup-interrupt.yaml
++++ b/Documentation/devicetree/bindings/pinctrl/samsung,pinctrl-wakeup-interrupt.yaml
+@@ -48,6 +48,7 @@ properties:
+       - items:
+           - enum:
+               - google,gs101-wakeup-eint
++              - google,zumapro-wakeup-eint
+               - samsung,exynos2200-wakeup-eint
+               - samsung,exynos5515-wakeup-eint
+               - samsung,exynos9610-wakeup-eint
+@@ -56,6 +57,11 @@ properties:
+               - samsung,exynosautov9-wakeup-eint
+           - const: samsung,exynos850-wakeup-eint
+           - const: samsung,exynos7-wakeup-eint
 +      - items:
-+          - const: google,zuma-pinctrl
-+          - const: google,zumapro-pinctrl
++          - const: google,zuma-wakeup-eint
++          - const: google,zumapro-wakeup-eint
++          - const: samsung,exynos850-wakeup-eint
++          - const: samsung,exynos7-wakeup-eint
  
    interrupts:
      description:
-@@ -140,6 +145,7 @@ allOf:
-           contains:
-             enum:
-               - google,gs101-pinctrl
-+              - google,zumapro-pinctrl
-               - samsung,exynos8890-pinctrl
-     then:
-       required:
-
-base-commit: d795f062a8d693600b8bda45ad820ac39ef2b9e9
 -- 
 2.98.0
 
