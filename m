@@ -1,90 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.242
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798308291;
-	b=rgFOujb/MfYr6j/jFWfszbjXFaQKbcZ9eh+uVb1uYe+w9+qy2J8SB0WIP17kwdXrrn6z
-	 9GsLOBFopX/P0K6c5GFgB84yeRZvYUL+UvIx+DEa2gWsPa0JAlV1c1IcWLPM5uEiiqLA8
-	 fzz4fboi7LXIw3cuVIjOmSytsc7nUteufRYuQ4k/PtN0Ej7dgW3najzzSb7BPAT2BBzzi
-	 dvNYX5VNZ9pCCk5n9nBy389TsbkV1Zzn6PBlWnmI1eQ6cA3sCtrJCqi9KHWEC29cpWooG
-	 U+tpVg+e0ZLUWk26024PkxfdMMeotU4mglZZo6pTkYMxluk7cmXjKctAlHai3TxAtoA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798308291;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Sender:Date:X-OQ-MSGID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=KtbY2vRFIFpBKAgrG1gu57OHERNcUQOy6Gd4y2eK/5U=;
-	b=JVW01fXvJiEbYeSRR1NX9xOZWUj8y4A2tw3zvpICT+aICuhRvyO11BsZHosyfZ+9qbEb
-	 Q4a5qi+ZOBYuFgrlvAexZ894NMuWRZLKQCw+nXpe4CTvmPDoymmkqZ63sHLk0nSYzpUGe
-	 8V8HgXgroA1jir/1g9mZmt9OUvSSYg6n8KJnXFkjVS4Z+NdSqVvh6DhZ7qkbnC3qlGfeA
-	 I1g/HGMZiTuKEI/DBgCbTHhd8dNlO5zuTgq9jv35K8yiJI1pXGSFxcFIdMwLNErj/MuQ7
-	 m7mX2PF6mDiwczwkGEQJr1hrtoj7qutlmscq9p3/UVILetbOLsrXh7gij6C9rvwvctA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vip.qq.com;
-	spf=pass smtp.mailfrom=vip.qq.com;
-	dkim=pass header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=jsc72sTc;
-	arc=none smtp.remote-ip=203.205.221.242
-Received: from out203-205-221-242.mail.qq.com (out203-205-221-242.mail.qq.com [203.205.221.242])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798308330;
+	b=mJuLXZw85Lz1A7HVZRpJbNjfOCBuiTOw/reIMIdFZHpRzvfMgvZNRps+U6Fng/cOqlVF
+	 3h6fK3wJdUGNhwetuveUn532XuWe3JIYbzB6cClrp5PyZ2SYFqQjCe8hnhJxd7xpF/j3E
+	 wWXXO//+Eo6vgHunRXLDjvdJt6zCxVIYMla/gkpd4uIBGdXU2oYUuX3xJDXoPsi92wIhh
+	 opcMjLyF6eSpSDUE0cHjJNuFMCMLr2GMAoSM/rTZi8Unn5DlyD0gPR7CT7UL2qMJqNiMY
+	 wWAM3Nwydi788mGkShozHn+JmFR2la+pRM5OfAeks8YhDjLzR7ytCaOuxkS1Cq83Zfg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798308330;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=1SYXm2mHWYsdQnqBl7pLrg/S8SMmwaQxAMP+mPYV99Y=;
+	b=S2AwQTXnqD1nxBfpo56CLB3ASS0qZqaN3hoKi6MlZDGgyt0MV3F33C/jXy0/oEOCx3++
+	 wupQ5wkBqVVn0SJjB2OJHFvHGh8PvcXb94Emp8Vf6wYEAEiMNzlf8lvmh28gtze3wRRKX
+	 e18EdMmwBOaBzdge9xUlw+bM14P+EGHMOlbW2Xm+JCKiyaFMttcutEKNNKxAqO4K8fRNy
+	 zCWkOOp9TwEjPMyxVJFiTPYNZeLweMfyiwH5Qq445Jwnz0wxe6rQXgKavbVacb7O9inGL
+	 mzeXYps28m3b3ZTXupoNqaelXXJZLN3oaGAQ14kR/8c6jz595XsSIkwG+ErJp5SD9Cw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L/IV/el4";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31E8C606A329;
-	Sat, 26 Dec 2026 18:04:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31E8C606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=vip.qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vip.qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50B96606A31F;
+	Sat, 26 Dec 2026 18:05:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=jsc72sTc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
-	s=s201512; t=1798308282;
-	bh=KtbY2vRFIFpBKAgrG1gu57OHERNcUQOy6Gd4y2eK/5U=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=jsc72sTcocd71g7DSFo5bZAwLket6hHA8vRtll0xhiXQ8QBIo5LH0yTdH+LJAkLfn
-	 8iKxErqvbnzh8KUNndG/rLSeEbU/SeFqcVVin2QzE0P0g7lrssCcyKHMfFJtRxOIuX
-	 mRuKM6PE+BiNI0brAhDd9Ihgs7rpDEzqs/Y/IL9U=
-Received: from localhost ([122.4.102.198])
-	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
-	id 1270FE1B; Sun, 27 Dec 2026 02:04:39 +0800
-X-QQ-mid: xmsmtpt1798308279tgznuueg3
-Message-ID: <tencent_EAB2C2B5B07B9D4EF34D2E115911624A4708@qq.com>
-X-QQ-XMAILINFO: NGbyafB8LluuMsOUsih0ln49quFVLKsMnezssAfJTlpRi2dFaK95Rq7LB6wLo2
-	 KwuhW+sAOKa0o6zdrFuzs4jxIszmYh++zQ8Bx46NXhJ60gesbyG6O7Pzcb7lxFukGklp6VIgNziY
-	 SiFi2yfci8lwTDvzNpOdU8HG9desAQXTtP7+q/Ct4Lf3ozJMX+6VDMxlhX391dvti+k73QH81QN1
-	 F5/EehIwlQBOCqa2cJwcUxVuKcM2PAKZnTgnyfO7+9ifw3Kps31uB2VWJ8+Wk7ACLyrJSUJXhief
-	 0OYO65PWe3yBZqAoH94PbzQnJgaFzJT308wNNdA+IHNjUu33r8MqryD0Wtr5xLtSG3xsb/tAhQ3m
-	 6GoZ+I0CqsN8JXknjcGDleVa7U/ce7PaJ652uu0aKtAgcCCdOOIVgZAGfEYfXLWDQdztX/FWmHRq
-	 l1gg/6mtrKWBmfPR/uDMfdlB46t0Xz27NJo5VDv+9etbozAHNAq9IY3U+tuFzls0HcHIjhdhCI5V
-	 jxIDdECu2rjDjQ5kfqZ4IyCVXa8EIfT2aSpMXEUccjyhN48JTcvFYddDBxUA9RgwDB6OwlPUTzxo
-	 3vChgUDA07Ez7RJSwe9w8cEmUfe43M019x3zaFgRJehxUu2f+kca3vvz8KX3BRLubFutGtYgqPa0
-	 hVIaiXlEKirJoDypYPGeQR9lgLrZx71/agri/nxGZlEajV7rDmZUmhu0jJ+bIF7y3h0jIh3t9Naf
-	 3JpBQ3teiIgLBGebYSpqbnHt0Ky2wMQN5F77SSTL8mf6ep4qmgSEY+EfbiaqkXIjuG7Z/OQF6UPz
-	 ZsFQs48zgrOslcd4LSpgr0tsvVrZPUrsnNzz7qPsnJ77zlvwDBhdGFu/8IpbGxu08RbKAy6MkWVy
-	 1p5wN5qKDpgcG32rOGoJbXmCXHq/u8Syh/sspKgBNTkbXcQs5BY0NXkCerUthKnPHhKxJKcs77VO
-	 wDhwoY4hjhVDrKjl5CCsw1mnkcvEXlK8scSaWBYadAR/Gb5+nOXY8mO74Db6Jv7jzVnGvfbsnp5J
-	 1CXYs7GGNa7DHF8QqHQD5WhLaZVyxWwtKFlqnUUw==
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-Sender: pnut@vip.qq.com
-Date: Sun, 27 Dec 2026 02:04:39 +0800
-X-OQ-MSGID: <9d4788e1e3ff59feda5836cdc8cabc5d@vip.qq.com>
-From: Ruiqi Liu <Pnut@vip.qq.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Sandy Huang <hjc@rock-chips.com>,
-    Heiko Stuebner <heiko@sntech.de>,
-    Andy Yan <andyshrk@163.com>,
-    Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-    Maxime Ripard <mripard@kernel.org>,
-    Thomas Zimmermann <tzimmermann@suse.de>,
-    David Airlie <airlied@gmail.com>,
-    Simona Vetter <simona@ffwll.ch>,
-    Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-    Damon Ding <damon.ding@rock-chips.com>,
-    Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
-    dri-devel@lists.freedesktop.org,
-    linux-rockchip@lists.infradead.org,
-    linux-arm-kernel@lists.infradead.org,
-    linux-kernel@vger.kernel.org,
-    stable@vger.kernel.org
-Subject: Re: [PATCH] drm/rockchip: vop2: Preserve LAYERSEL_REGDONE_SEL on unchanged VPs
-In-Reply-To: <sashiko-outbox-288376@kernel.org>
-References: <20261226-b4-vop2-layersel-regdone-sel-v1-1-da94304db9cb@vip.qq.com> <sashiko-outbox-288376@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L/IV/el4
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798308330;
+	b=RjbP4kAknRhqimyfkMmbY2IA3jvF6Qh54PQN7d3HUju7btL7v2D7pT2zaNXNXQGEDkXU
+	 3C9mFpEKN3ZylahFuneVw8CAYhFWVN4MitoJuKwWH7x9m0TEFQjbS/AaxmojK5avIjNt9
+	 /eKbJIjgk/MYGe5tkqsFZMy6Vrjv56XOGIA9XVG84McAYbVTukelNl8N4B2OOQV9i1EbX
+	 QtY6aBB75XCWVd6c8BKUYt0aX9deho+xBo3IFqR81OQCwOv/JFDuq/W/i1JA7moPfMg/b
+	 vJjhewVTUPVZK5ejyM2pIjZ9OIiVXA0Q9vXFxbOE5GF243WN6TzSbgDB83kW/30ksuw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798308330;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=1SYXm2mHWYsdQnqBl7pLrg/S8SMmwaQxAMP+mPYV99Y=;
+	b=TEdPfj9EipdSufPuGnuzzwl2zz28S9whrWEhpyq8qTbUhgiBnvg2fVm36NHy2DnzRejZ
+	 B5xvoyLZkrICB0w7+OLpuNIt0tU+kX9L1KaByqd85+yVNjRPIu6S9+bFq1CBcuf3ITJUm
+	 ZftKa+FGvGXFIrE+ciXluLLn1TwOm3XyVy3oOi9/LDZtmdsCH/EVG6BWOlIJ9fpyNl+Nl
+	 KObZIbcVuTV7R5MCgU8R+n1gKMvPOpzrwyOzZzP6iDCPZ4ksC97vHvtlV7kV0u3A2nVG7
+	 Mps2klOOPEFJ8MCxMkjOrXdU4OJJJDmJVfK6VaK1MohqGbdOqu41wfI3A8GG2mc+nYA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id AB1F91F000DB;
+	Sat, 26 Dec 2026 18:05:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798308330;
+	bh=1SYXm2mHWYsdQnqBl7pLrg/S8SMmwaQxAMP+mPYV99Y=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=L/IV/el4Pi48VYhRv030zDqc1XTczAwmfKB0MxG6NYhBNLz9L1knJD++XExrx1OI4
+	 MK8+AvsWxrI3posc3KbKjrn5XcvD2jjXsapAKGL3GDamw1AkVPpoRQ/egZteeMu7Ce
+	 q0bQiOPrIcjfeET8R7QNb0IUqrx6ABcGFn8D/9UpppO+QMJJKER8kxNC4n4iK4mLtu
+	 qMeJyGza965cb7sKAyzumc6IfWnx0rfWKSxbBfeDJRAOhHTwjkdNLAdCBOLzaBb/iX
+	 iqRIUMYiWpbywIQk98BWT3tytJIgh6grRp3bybD9K7Qd1+l1fcgKkmdVRJvGFifgcf
+	 FUqnwvdRAJvYg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3C13557DAB;
+	Sat, 26 Dec 2026 18:05:29 +0000 (UTC)
+From: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
+Date: Sun, 27 Dec 2026 02:05:27 +0800
+Subject: [PATCH] wifi: wcn36xx: Use v0 STA and BSS config for WCN3660 fw
+ 0.1.1.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,33 +83,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261227-lumia-05-wcn36xx-v0-v1-1-92dd359fca5b@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAOYBMGsC/yXMyw6CMBBA0V8hs3aSPrQEfsWwKHWAMVBNy6MJ4
+ d+tsDyLe3eIFJgi1MUOgVaO/PEZ8laAG6zvCfmVDUooI5UocVwmtigeuDmvTUq4ClTWaWm6e6V
+ LDbn8Buo4nddnczku7Zvc/F/BcfwA9O9jhXcAAAA=
+X-Change-ID: 20261207-lumia-05-wcn36xx-v0-2ac316f49373
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ wcn36xx@lists.infradead.org, Bin Kong <0x200kb@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798308328; l=2946;
+ i=0x200kb@gmail.com; s=lumia-b4; h=from:subject:message-id;
+ bh=Kna6tEIWK6goBZt8q4Sn/bpfs2yUrYbl/UrJVjR6p10=;
+ b=7VxS+JoWWeBxrb1TWuyh3ZD33n6uWDC2NiwGAtr8qpMbMDqpOmXHQB+ELokLdnQBZdr15eMMP
+ qSap3Zt/EcxCf9S6k8ttuNmbgCSz1CHOc6bwtGz5g6yKREQanF886ml
+X-Developer-Key: i=0x200kb@gmail.com; a=ed25519;
+ pk=JxrXstI7t0Ch0PtgQy9T7B6frkqCxfLPD8H4RK9kxxU=
+X-Endpoint-Received: by B4 Relay for 0x200kb@gmail.com/lumia-b4 with
+ auth_id=1779
+X-Original-From: Bin Kong <0x200kb@gmail.com>
+Reply-To: 0x200kb@gmail.com
 Content-Transfer-Encoding: 7bit
 
-> Can widening this check to ovl_sel_changed cause a guaranteed 50 ms
-> busy-wait timeout on port_sel-only updates when three or more VPs are
-> active?
+From: Bin Kong <0x200kb@gmail.com>
 
-Yes. I reproduced the extra wait in v1 with mocked register reads.
-VP0 changed only the layer mapping (0x76542130 to 0x76543120), so it
-had not set CFG_DONE yet. VP1 then changed only the Esmart1 route.
-With only BIT(2) pending, VP1 entered the layer poll. The same commit
-thread cannot reach VP0's atomic_flush() until that poll returns,
-so it can burn the full 50 ms. I haven't observed this on hardware.
+WCN3660 firmware 0.1.1.0 shipped on MSM8960 Nokia Lumia devices uses the
+v0 HAL STA and BSS configuration message layout rather than v1. Sending v1
+messages causes STA/BSS configuration to fail during association.
 
-For v2 I propose reading the previous LAYERSEL_REGDONE_SEL from
-ovl_ctrl before updating it. After excluding the current VP, I would
-wait only for the previous owner's CFG_DONE bit. With this change the
-replay skips the wait and a pending update on another owning VP still
-waits.
+Select the v0 STA and BSS helpers when RF_IRIS_WCN3660 is running firmware
+0.1.1.0, in addition to firmware 1.2.2.24.
 
-On RK3566/RK3568 the two-bit selector can encode 3, but there are
-only three VPs. I'd check prev_vp < nr_vps and keep the old check of
-all other valid VPs for an out-of-range value.
+Tested on Nokia Lumia 1020 (MSM8960 / WCN3660 fw 0.1.1.0): 5 GHz WPA2
+association and 48 MiB download with zero SHA-256 errors.
 
-Would the maintainers be comfortable with this fallback before I send
-v2?
+Signed-off-by: Bin Kong <0x200kb@gmail.com>
+---
+Base: linux-next (next-20261221)
 
-Thanks,
-Ruiqi
+Note: wcn36xx_smd_missed_beacon_ind() also special-cases fw 1.2.2.24, but
+was left unchanged as missed-beacon indication format on fw 0.1.1.0 has
+not been verified.
+
+Tool disclosure: an AI coding assistant assisted with debugging the
+association failure and drafting this patch; the fix was verified on real
+WCN3660 hardware (Nokia Lumia 1020 RM-875) running Linux 6.12 and rebased
+onto linux-next (next-20261221).
+---
+ drivers/net/wireless/ath/wcn36xx/smd.c | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/net/wireless/ath/wcn36xx/smd.c b/drivers/net/wireless/ath/wcn36xx/smd.c
+index 32dec45db..317c55bf3 100644
+--- a/drivers/net/wireless/ath/wcn36xx/smd.c
++++ b/drivers/net/wireless/ath/wcn36xx/smd.c
+@@ -1494,6 +1494,13 @@ static int wcn36xx_smd_config_sta_v0(struct wcn36xx *wcn,
+ 	return wcn36xx_smd_send_and_wait(wcn, msg.header.len);
+ }
+ 
++static bool wcn36xx_uses_v0_sta_bss(struct wcn36xx *wcn)
++{
++	return wcn36xx_is_fw_version(wcn, 1, 2, 2, 24) ||
++	       (wcn->rf_id == RF_IRIS_WCN3660 &&
++		wcn36xx_is_fw_version(wcn, 0, 1, 1, 0));
++}
++
+ int wcn36xx_smd_config_sta(struct wcn36xx *wcn, struct ieee80211_vif *vif,
+ 			   struct ieee80211_sta *sta)
+ {
+@@ -1501,10 +1508,10 @@ int wcn36xx_smd_config_sta(struct wcn36xx *wcn, struct ieee80211_vif *vif,
+ 
+ 	mutex_lock(&wcn->hal_mutex);
+ 
+-	if (!wcn36xx_is_fw_version(wcn, 1, 2, 2, 24))
+-		ret = wcn36xx_smd_config_sta_v1(wcn, vif, sta);
+-	else
++	if (wcn36xx_uses_v0_sta_bss(wcn))
+ 		ret = wcn36xx_smd_config_sta_v0(wcn, vif, sta);
++	else
++		ret = wcn36xx_smd_config_sta_v1(wcn, vif, sta);
+ 
+ 	if (ret) {
+ 		wcn36xx_err("Sending hal_config_sta failed\n");
+@@ -1828,10 +1835,10 @@ int wcn36xx_smd_config_bss(struct wcn36xx *wcn, struct ieee80211_vif *vif,
+ 
+ 	mutex_lock(&wcn->hal_mutex);
+ 
+-	if (!wcn36xx_is_fw_version(wcn, 1, 2, 2, 24))
+-		ret = wcn36xx_smd_config_bss_v1(wcn, vif, sta, bssid, update);
+-	else
++	if (wcn36xx_uses_v0_sta_bss(wcn))
+ 		ret = wcn36xx_smd_config_bss_v0(wcn, vif, sta, bssid, update);
++	else
++		ret = wcn36xx_smd_config_bss_v1(wcn, vif, sta, bssid, update);
+ 
+ 	if (ret) {
+ 		wcn36xx_err("Sending hal_config_bss failed\n");
+
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261207-lumia-05-wcn36xx-v0-2ac316f49373
+
+Best regards,
+--  
+Bin Kong <0x200kb@gmail.com>
+
 
