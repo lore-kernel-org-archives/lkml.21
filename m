@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798317140;
-	b=d/K2qWQ9sKTRGt45mLKJoCrB0YmUgSDi7QvGNUchNlR0rKJaugWYA1wtBpiIfEgRsVHC
-	 FN+XafcvmI1gHZwmp+nF130vhcgUNlfDC2N0RyLIsQibzuaZffEn09IHnkxvijgLJsInw
-	 p/y2QvzZGlW13FdNlejPw5yBbKLR3G8lqUnDx4sVXPyxYU8kQjBpMU8bZ8/nrpb8ko0BP
-	 a5yAWYWNehUTESKOOzBTULHR8ZdBN/CXAfFI66/XvvhF/dRjcJzzjAcZq+t4+yIB4pMDA
-	 SCN37CVTkjN206/QcwCB5TWr8g9iyBmcYARwmYGDjXuXZdz2ohrPyCgCAyugY2p/vSw==
+	t=1798317139;
+	b=qQVWLKxKG13vw5eZyUdiFdqkr3KxhssLg88Wtfg0tpw8JyfL41X+3gjz5siGq/RZf7oZ
+	 UMfsgv1dfSHmHGrB1Mvongi3psQjJs0vKZ13DH0LRQeJFJ6UxSzP+Wad6rQ/YgJx9V4F0
+	 2mg7mUv8PFdr5efnLdSXw7BwfVstOLWPeouwOxm7UxLkn1QHmQO9XD2+LCERHtzmoLyT1
+	 FfUfG06b+l3dAUvaGbUKT5L0wWs4EWMv8wyitHkf/+PoEzfZuSLKNAPf431Ai2ZgR/qLQ
+	 aj0tR5j6/xKj9jvyCXOxwdefZjuS5k/SgIFBiOqY4BErhD6nbifOUVkyNQkyaxiX8WA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798317140;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798317139;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=R/6coEBlixuXWQjgsvG+1DqlYDHLTF+Oj/2/cCUNJ7w=;
-	b=CIVnC63nUgYgBipbBcXAl5SoYAWpk6E2P5wXMM8vhurIzuBM8y0AQ5U1yyuyJM7UJ+IR
-	 XBeaNpXacaeKOXn8JIjCWMJasil8SIg5ifNZTQafw4nElvJnl0IrJWEwZz9m1Xh6Yr1eH
-	 4GdNCGRT5PGTqZk19yQUPHGOoG2LfJKYE6DCPP+BBBBwX/qJ5DUDtg6e3Gb8zb/UsN4u4
-	 iHJXex2ZuwcHOnB9mNUW1qf6ilog9g9IqtKdoyG/s1lvJDb2oaPLTRgIpnkbfyE3PHCLB
-	 3hxIqGtlg1Lha/MEkPOKeXBsimih67cOxe6hMEk2IL+a0i2xE4CdGT+KpvJ9IXT/5cg==
+	bh=g/R4YDHPwmjG0LnbuGpe568yA5Mo7tXrVNXVE0xbOOo=;
+	b=haOVCkNeY5bjQ8DFOU30gkhwoq3YLvYDMQaPTTYqmzAiQxB632+Bq6NodIrnopEK08vL
+	 9ukKVUXFtqr35Ld1v2lUQrti+NxOi+g0buPgLPS8tH/taOx5SSRaK615bMwEBkV3JrdEG
+	 Q+94Nrp8LeRajaqsPNhRrSlNFjEY1SkEeJxRtMNHv9VwfUtVU3ah8MtIQBaR94PACBCh9
+	 v2XyStalqrOuq7lzNu4U+tXLeosvGtRE+1rfhfu1jqHMF02TWry7LwSvh3lFcta2on0aB
+	 Jl+ULZwvZYOg0xU/s7xqL6CXwnazmmbAenBbZyZ8IzhflqJWoEaPPImRYJIwFhtvTaQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+2uj3uR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtWkCjHH;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB835606A33B;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8517E606A329;
 	Sat, 26 Dec 2026 20:32:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+2uj3uR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtWkCjHH
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798317139;
-	b=HL7quOSgztlAiEIXOKPFy/s2UyV7Uf/D3/MVriV2mUYsxZbKPjcSfeAsNDH0kFSot5Pg
-	 0cltpN8htngWWGQux7gEEEuSAsGbAbnFKwDwlzNp2Q2panfI/nHH7xAIInZEf6FWkKxrY
-	 nlU0OC5HvHyHrdYn8C16w3OErF4zqMCfLUNcIJZTg8RBusRGbEmon4U7LD0XhUJrmv4HI
-	 FpNpPwm+h9bOZTCwB8ih5DtIt+YgthZgKdKV1Pwr7R8jQDfUHZ8AqjJjsSliQ1bcaAw7J
-	 Kvpwd3pSct5fP39+sszVDUSH//HwHty/uVdHR6+OQAga/FUrqlBHp2lkitqc/POZBaQ==
+	b=zBoqfvyiZQpaEln4D18Cx7EOl9i/zLRCNmJlqfzvDKJI/5RkivSJXDYesyOmWWInSXFu
+	 Xq3BYr6TioQSololmlYlAmFZ3zpsU8UA5tcvjwZNC+bj4QcmiysKnAaoX3Q5tFu1ttese
+	 TWL2SK257h7Kae4XylPOSuU57TSx1WoAZZriglKOnQDmF6CS4EUTzuc1mvhkNkf7KJvup
+	 +H7DfzIkSMl/sKAYjINPiUbLePZ8FG533BAydicQP941JJa0XMoT7GxHrttsgvx+RI27o
+	 49kAE+XcQXtplFvFhr2DRi3/N2KHZTHE0U77B9YalcFA7Emp5zB5rVVtlG6pvz9Krsg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798317139;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=R/6coEBlixuXWQjgsvG+1DqlYDHLTF+Oj/2/cCUNJ7w=;
-	b=LjphpYsRYS8PrTxml6hqk+QOcqdu17UMPHLRd/0dH4iZFSuZi9LDyDS86o2/VdpTNoFb
-	 01+HfqZQiULYR9utsyXh4W4ea6OdmpqjNmfbEyQ70dISaIgtnb1Xfaj+IpFiYzp/ZW8fY
-	 4+hPYmfDsUI+/AS03LoVY3A++yvp+KrqOfZrxv5v4jt6NFFt1St5ueM6WfJKGvIIZzdDT
-	 BCGSDoS/Lxu9mUEa75GMOjQcyXoDBHxonmMEg9Cr3Z0QFztR1SvZJUBFc6EC84vhwfyxp
-	 kOQ7d/D4DD9tFBnK8ZJMkz66Uc9YtvsRZxHSeGtJc12W6OMpVOCls0uD2jr4E3EZ8Gw==
+	bh=g/R4YDHPwmjG0LnbuGpe568yA5Mo7tXrVNXVE0xbOOo=;
+	b=NSXZ7/FbbHOg7jWAiL8uuQ9qyq9OOS+fv56P6NCtxSi1RDC6KdwOOipDq5QOyXaokIHR
+	 K7MwIxL98jlRS+fWwacBy1WdRvi0txw1K5I9mg8dsw9VYWfiWkU1JZA/jkWqg7CkxGLSG
+	 OUIrLmUOQ0RAtJk6u8bLDmelkqiUpO9rHQTGKwtFy20PfQEa3nDn8cuQGOKONnFqZrs8F
+	 o1gUuxB6/3bTdoYJdNdDKFa7gNOfnR6bkrDlcShUOIT266cTBSfGRUo9hG+g9T2UPuwSs
+	 5AsD7StY+EYVfk31fprEAPK300bU7597vC4JWaUcXjeLCjnAUUu1aUnIwPJi/f/xvfg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3F01A1F000DA;
+	by smtp.kernel.org (Postfix) with ESMTPS id 920901F000DC;
 	Sat, 26 Dec 2026 20:32:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798317139;
-	bh=R/6coEBlixuXWQjgsvG+1DqlYDHLTF+Oj/2/cCUNJ7w=;
+	bh=g/R4YDHPwmjG0LnbuGpe568yA5Mo7tXrVNXVE0xbOOo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=M+2uj3uReiKG0jqDquQQm9sPdRwhAMGBlYEGkAx/5Y3cXM81lTLtEE3sOPQdN36hZ
-	 odkLqz4N1KzC6ALIlj4CpGzvrbMTPzZBrf6A1+PZ7TQdhtmzLaXZuRSpru2hBsGF8W
-	 NWJRs91RmW94t2tJxxGrMUcaygi2pqzy084ezcE4jk3y2dOWXfYa48LvwgqhyuYefO
-	 XmwMryu8A+6G2VN1VnaO7Pd5ozzrzEj9GwUyFURsE8cc2eODenVo2WqEzdQ+Wu0jct
-	 wBBoRWcCJmAZYGIUzsJjFjyqBxb5oV8cVyL1JwcUjfHPgwv7wKNqWHOTGNK8brutB/
-	 eWfsnjMvjyqPw==
+	b=XtWkCjHH1fbq/vAhu+N7gEJ6nL58KNTJj4a+xVJMVcoDpxyb3IGUwRPxc3dx/XZ8B
+	 hI6oWlitf4ioIgPuQinxnMYqvbq++fS0E+dhcTR1QtOwQhSVphcQZeQh6OLFY7JObJ
+	 0GbM2OgymmUpvNK/ar9lxulSeWMsIHt/uvFGRvAduPoaxZu4zNWBPgP3OAYbTur/A+
+	 cp6aI1TXwLzBBhn9hw9rhDvS/jwBPwz5CLKBK1nclHgAjxIw6saYDZLc5R+Uffgq6Y
+	 pSG4EjhjG2d2vG8R0Gw/AWS5ES3UKXvdGG9VPMvGVBnpv4pQTpDOemQ4yHyHwRF7Pm
+	 g98ydTiUoMk2A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B559557E3C;
-	Sat, 26 Dec 2026 20:32:17 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 14ACE57E59;
+	Sat, 26 Dec 2026 20:32:18 +0000 (UTC)
 From: Vladlen Grachev via B4 Relay <devnull+webholt.gmail.com@kernel.org>
-Date: Sat, 26 Dec 2026 20:32:06 +0000
-Subject: [PATCH 1/3] arm64: dts: qcom: msm8996-oneplus3t: Add qcom,msm-id
+Date: Sat, 26 Dec 2026 20:32:07 +0000
+Subject: [PATCH 2/3] arm64: dts: qcom: msm8996-oneplus-common: Set USB to
+ peripheral mode
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-op3t-boot-usb-v1-1-e1592444dcf2@gmail.com>
+Message-Id: <20261226-op3t-boot-usb-v1-2-e1592444dcf2@gmail.com>
 References: <20261226-op3t-boot-usb-v1-0-e1592444dcf2@gmail.com>
 In-Reply-To: <20261226-op3t-boot-usb-v1-0-e1592444dcf2@gmail.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -93,11 +94,11 @@ To: Bjorn Andersson <andersson@kernel.org>,
 Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Vladlen Grachev <webholt@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798317136; l=936;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798317136; l=862;
  i=webholt@gmail.com; s=20261029; h=from:subject:message-id;
- bh=OtOocOALpQYElyNc9hrGiFFNTA86WCVh8r1A+O9flzI=;
- b=gTPRd4mtgvBkeru8jON/zOqSl1myQ3sbSuLjrJXZMpRMzE1xWmMSmZwtPe4WGPSuPtCQZ0TcG
- CQRQJL6QDvHBhvTbQGbDf7Txb5N0b7EuYkMjgqpR+HBetmenXjI2NuG
+ bh=OuqVw8iugm4Few5PZRuTwFEPm2tYYwxBZ6tiI8kgDGY=;
+ b=rV7NPeMCuHcwOtI/z2q6k4wUSSanGLx56XAJ9iucgs9bKb+Qmf26IMExiHBWUmzGZGO8PbvGB
+ 8rLRoWxwjL6DN+KhcRifHxqx7p6cJTMnxLSRoZUpzNz0XdSIZ46jGia
 X-Developer-Key: i=webholt@gmail.com; a=ed25519;
  pk=8kq937AiLEx3pRQ9J+BUXm28cQqT4RyMTPY5dyb04kc=
 X-Endpoint-Received: by B4 Relay for webholt@gmail.com/20261029 with
@@ -108,30 +109,28 @@ Content-Transfer-Encoding: 7bit
 
 From: Vladlen Grachev <webholt@gmail.com>
 
-The stock bootloader (LK) of the OnePlus 3T picks the appended device tree
-by qcom,msm-id and qcom,board-id. Without qcom,msm-id it refuses to boot
-with "dtb not found".
-
-The 3T has the MSM8996 Pro (MSM8996SG, id 305) v1.0; the vendor device
-tree uses the same value.
+There is no upstream driver for the FUSB301 Type-C controller, so nothing
+reports the USB role to the DWC3. Left in OTG mode it comes up as a host
+and the phone never shows up as a USB device. Set it to peripheral mode,
+as other Qualcomm phones without a role switch do.
 
 Signed-off-by: Vladlen Grachev <webholt@gmail.com>
 ---
- arch/arm64/boot/dts/qcom/msm8996-oneplus3t.dts | 1 +
+ arch/arm64/boot/dts/qcom/msm8996-oneplus-common.dtsi | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/msm8996-oneplus3t.dts b/arch/arm64/boot/dts/qcom/msm8996-oneplus3t.dts
-index 1d7b27c5aff6..7864fe9ded69 100644
---- a/arch/arm64/boot/dts/qcom/msm8996-oneplus3t.dts
-+++ b/arch/arm64/boot/dts/qcom/msm8996-oneplus3t.dts
-@@ -11,6 +11,7 @@ / {
- 	model = "OnePlus 3T";
- 	compatible = "oneplus,oneplus3t", "qcom,msm8996";
- 	chassis-type = "handset";
-+	qcom,msm-id = <305 0x10000>;
- 	qcom,board-id = <8 0 15811 26>,
- 			<8 0 15811 27>,
- 			<8 0 15811 28>;
+diff --git a/arch/arm64/boot/dts/qcom/msm8996-oneplus-common.dtsi b/arch/arm64/boot/dts/qcom/msm8996-oneplus-common.dtsi
+index 546ca9fcd9af..d6613cce5a50 100644
+--- a/arch/arm64/boot/dts/qcom/msm8996-oneplus-common.dtsi
++++ b/arch/arm64/boot/dts/qcom/msm8996-oneplus-common.dtsi
+@@ -791,6 +791,7 @@ &usb3 {
+ };
+ 
+ &usb3_dwc3 {
++	dr_mode = "peripheral";
+ 	phys = <&hsusb_phy1>;
+ 	phy-names = "usb2-phy";
+ 
 
 -- 
 2.56.1
