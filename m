@@ -1,101 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798273546;
-	b=y1M3ADdZZ9lD/71RAvpS9Kb3P3mOTNElteil+otzA6AXcriKpeD+iXCqrE4nGgTDXXi3
-	 0lJsPaw5n4BLoTh7R17OFyKuC7L7+c4Uv8QS5ebnATUq/GvkDagMOsPBBSVi2ZsfDf6q1
-	 q3lSK0Hc5t3U7mfj++acGHX0m5jZpYypZo2sYSb3tJcrqz90Vl2n/vQfa5aWKVxTaNxSt
-	 JKYlkKQh8RrFyvb6tmZ4xiHdzVNzWEz0+Lo/h4jPfaZDA+O7WN3EEDV4FdSDHy5OdOndF
-	 C06KUbqTs1snuAP10FPhu+H3h9drg9vkD1F1H0wvDjXl2fvDE4O0TBgVspCCmH+Wz2Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798273546;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Content-Type:Date:
-	 Message-ID;
-	bh=IyD7xApZhQ5EeAV43CqeckHdNZ2ZssyMEgmUroPI304=;
-	b=4mQRIXHN6rsVHz6PMaXm3kplxCx19bC4AHA87bmi6ugDJ8xYU+WjbsEdp0f3gq1EwvpB
-	 zjHkKeCWvh7u5w/mRKFmLSGDjZfg0oDEu5PJOlO3c655YFFWX0v20LMaFskNrCgYbKGeo
-	 OOTWLDaNyCfQc/qaVELP6Yco2V0cnWmQsoppuERv7+U4v7CMYLm+LIjbWSnb2CMFFQeyN
-	 tEpu1neTn+VeE1oMSpkq8q1Ht9ne1lg1w4Krqhcb2BtyEHGwjuf00+heuNo7/4sg4LnZ0
-	 oonbLKx460zxvrY0MDyyyIshqJIx865DWcLrgUj2/pQ+C2h7lltrXmzAie/UUmc1i6g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vdo7RB75;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798273711;
+	b=ahlQNcIerZq50mwpyIupgjWsTjtzIJrz/dbN2uRPrydICtr7Nx3LXL+zSOunXWguLTuS
+	 msb+XkqCjXHhk4bVzc0mviQHd+xkuHMXlDpVJhWUy17g3p9Ll5xJEFPBpufEt84e8yz9L
+	 TZn2R5D74Jz8tOC36gMKjD0/48AOqqNL7E5AsVxhll8vo8RPIdqBRarodXP3ee7TphZ4k
+	 r2INosBBQuiHBhIlnD1ZJkAKqd+s9t29yGJAKuiag+sYwkoe8BhVTTfr9U9ELvQ0BxpCc
+	 NkuH7pRaBA/o1CJR8DrDhv+gowJOeK1IRUCn1qM2Lvtfe05nl/cNYDvFW2HThlk51wQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798273711;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=Ijmty7DzKnhHQ3pbnCPfMJEpXGaxxJosIILtbnU2kQ0=;
+	b=PsOS5lXJTaTdd05zqMWak3kKRlZ5PV/06TFkJiQfZ428cmuqClpwRXVMEaDXYnVZ5nNN
+	 O8VwkaZ6bOblG0JKmxFff9yiaCy2SKI2KhHTjLiIv6JCD7CsD2zUO+gtIZ8ZZR6B1JGP9
+	 DkBrXovnMxVcBkSfp54OAlMm/9i9utU8AHC247QgTIjzp1CYZDRpGX3R686BruWAWpY8V
+	 xFnCHGl0HOtewc5Hc4foLfliPxsdmmkES1Dkdfk6TZTWqs2z4MgwtqmKcBeTl7LR16HgY
+	 jnARBcida+42tPbyNTU66R5lH1+zxu7hZs30na75gKsoFuG46Qf4cTFllFzgA2c65mg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AiYfvOeS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4146606A31A;
+	Sat, 26 Dec 2026 08:28:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AiYfvOeS
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798273711;
+	b=b7gyG3ZFBwaUNu7Mq57G4HW4dQfyWtNc9oaviZU2JQarD6+C8v67vTwe7iGotibdA4bc
+	 LsIlPBoKfsXW9qBq7RUFfV19HCZKXxeHPPL7QXUM/2XEHwZVOZCLPqmFBUjNIq1gS7KnU
+	 HBRuZ7zrU5E1WlPMqZQ17IIi2qFUjE2eSxAxZBtj0neZZfVNaOAmjwLOeyzBR5oc+AUWf
+	 Jp6acjSc+78LP9R8v4V4ZlwUFcRAbxQ9gvfBjdv2dAbh8dQa9cULVdLWoT6vNqtDxv/Nk
+	 HFIeAb1eRCr1ZcTRZSTRcJAg5mK3y8GrK8BkBCxyJBIXc/fAnRG37uDCr1bRFFe4B4Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798273711;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=Ijmty7DzKnhHQ3pbnCPfMJEpXGaxxJosIILtbnU2kQ0=;
+	b=hLDZE5+4x/H6xRiRSyuWWdyL3Z4N4LM/96mqLwRwuKxjOmz9ebADfVJt/FvngnaOknyw
+	 Gtn/tmuyNJbir4mEOuTJ2nZG8YxhrCHYxvHJElHVar7iYnL/I2x6s+1Y+cyyB7eVoS/JL
+	 VD7+Z2zRN/G3hbLATaFTZ6u7MLBAxDNbU79VH1DeN14vr3O3cz5NvLy2DvCpamkpVlHZY
+	 VdtGVse1bAsU+UI/g2rGGFS+3/DbUPxnVsOtWw6cwc1IxO8AG4H2IClQsaJ4ncuvns0Og
+	 VyUUMtbqwLXziMG+vRv1jRFjIj2Vh33rW6PkQ+yU8S/OMvGNG22ZU6DjmIc+ZXzuDLw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12F7E606A31F
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 08:25:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12F7E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vdo7RB75
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f715e64388so24504045ad.0
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 00:25:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798273545; x=1798878345; darn=vger.kernel.org;
-        h=message-id:date:content-type:references:in-reply-to:subject:cc:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IyD7xApZhQ5EeAV43CqeckHdNZ2ZssyMEgmUroPI304=;
-        b=vdo7RB755b+fHo7DPbRpTWsAoW6yVLkEHNYRv3mo0wA5+LI1tBCFJO5AmdIwH3Wqk8
-         rv1ZzwPQXIdidoFAtbQX9IdyL6mXu6v9VlFxh0t+PoS+wL4x6X6t8NkI/M7iGV/z99J6
-         4g0aRsSxzxcZ3fpSY449+8FBvZVjy0gbisExnJQLYczA6G15ACLIYCAcas5z9/D/P/TA
-         17mBTq0naelbr6y6V/a+oDYgP9o9ftztxWjK0kJyDBkC+Y/K6pfC2e31iI1ojT6r+l4f
-         D0+UaYbu/0QUe2Dpxgkp2Wg9ld3+6fLaHoy+rjmWaFI/Y/cTK+xwmQXY2vMbQZUp2BKM
-         f3HQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798273545; x=1798878345;
-        h=message-id:date:content-type:references:in-reply-to:subject:cc:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=IyD7xApZhQ5EeAV43CqeckHdNZ2ZssyMEgmUroPI304=;
-        b=wnbaGJsmT1br752eDwHShuKXMf19G96QF2rjMj5O6UbfCFWsg6DlHrs2JBVb1cZimj
-         FoXkUZ0YbEnVTlOtwfUBMBpCySektyJj+jw7sqlRjuU0g0kYKls8gRxv7c8P046BmvcR
-         ThX/aOcsl97sL9EtbfrEWTdD9iURJTFT+iBDGUJiWYufnZHnfi53K6/zZ+e2kYCF1R/s
-         Mz9gBcdETOXVSMrg+nV2p7u8hhmWKjZ9N5xdZWhDr5ylgaXkNXDIymAFDedgEa5/mP/g
-         +0PuGRNyz/hUIAeLbJEBDo2luLdwLNg/lW0Fr8tDBVNfMYsjpvGnsjbA+oZaBCZS0Itl
-         uK/A==
-X-Forwarded-Encrypted: i=1; AL+hErFwY3VR5n0O3Rj2OBhq1bHFZWkYR+jjAUsAw5hmbU1V7VCIW7YRwsQQlXzJE0KI0xlnFKGpxv1+v8Nr4/0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHRqAC0HLs36zJ1q8WZ/6+uhPc4FyLTo8asQjXsgp/IM8LjTjaL
-	o/CUQrYF8XOfZDAa16Vtn0dLz8Jz0tLb/X11Z5Yu1pes1KCvYq7yy1+P
-X-Gm-Gg: AZFdTZeP+LsGR9mxzyjq/ZpkZxRZ5YFqjTXAe6cWosW2RPferB6/vZWTwbO+24/jedn
-	Lvip23EPlUsZgJ5YQvqbXd6dPCV5uRXPd9BJrziaQovaxTUiRFvKPVjSKc8RgXdmkkznope22Fp
-	5uEzA9EOXhb9LzfX3HtNwWfVWQhMd7uUn4ty1gC2JV9uaWA/v4houQ53o1+z92nLB10IQJHjMwB
-	XjuE0kLSSTBg3vOK5H/aUT0ezHN4H4OYfvHdvgDZtvXPEFDGTYjLU/In58IiGx/xnwSAFynNBaM
-	aTBTX+yvyb+nAmoJg4G0K05w4KWeT3mUJ3DrPSVz8HeeGEcyL+zKFBPhCuXKuNzW4iLlhm+OHYr
-	BoV/cv+o52RmCzhq367+wmBhpppvRhklDBF+NzNDG6+IVvyoHhxjktFTr2DO9EZ4uq8ASQG3pBZ
-	G3LjBtgP5WuIYNADEvKHQh+5ZnqjrZo6TmcWAXNKVB96H3rjP0xnoqXfqHje+aYHlLgb5gmpK3s
-	NDLE3ya7yLvFpfKTOcQgqzD2Vvsmt0wBCQ8m7DizA232j0iy8DvyRb9jpyRhMTu5Cyu0z4bxKDN
-	SGZmmciGb2h0Hyi0a0IENTMEIHNXu8U3FZXqPsQlk4Zi2878pYTiuHoqK2b6Kjlr+cywl/hvC1/
-	i5aeCW6Ou8HKPNEbK/zidbvWCddwFzfKfS4jRRCaHcLBl5Eb8RgqDX0XUkx17gZcmn+M2kJ6B1T
-	Hr5ilG3xbhqrd1rBVI+3lrpnwUZst6LtJA6fuyQ95j
-X-Received: by 2002:a17:902:ce81:b0:2f0:2250:7abd with SMTP id d9443c01a7336-2f77228eb5cmr126087005ad.10.1798273545324;
-        Sat, 26 Dec 2026 00:25:45 -0800 (PST)
-Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa (cm-110-169-31-154.revip16.asianet.co.th. [110.169.31.154])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f792a6050dsm69622685ad.5.2026.12.26.00.25.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 00:25:44 -0800 (PST)
-From: Ilia Snezhkov <iasnezhkov@gmail.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
- Takashi Iwai <tiwai@suse.com>, Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- linux-sound@vger.kernel.org, linux-mediatek@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- phone-devel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 2/2] ASoC: mediatek: mtk-btcvsd: synchronize IRQ before
- clearing substream on close
-In-Reply-To: <179805380349.962067.12850616260889876947.b4-review@b4>
-References: <20261217000841.23794-1-iasnezhkov@gmail.com>
- <20261217000841.23794-3-iasnezhkov@gmail.com>
- <179805380349.962067.12850616260889876947.b4-review@b4>
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 26 Dec 2026 15:25:38 +0700
-Message-ID: <179827353827.71063.3096957111192100203@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 96E4C1F000D9;
+	Sat, 26 Dec 2026 08:28:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798273711;
+	bh=Ijmty7DzKnhHQ3pbnCPfMJEpXGaxxJosIILtbnU2kQ0=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=AiYfvOeSdXVqneEx0bOwWYUPCDGjYybq/KjrrmvrvCctNu1BYWk5xo2qspa/UV2We
+	 scYbYARgi4bTxHhbluf38N8ZsXXuEkkarV6eZIhxewL3dZtluGOHALakJZ+Ez3BhXh
+	 2wYdBb5z7zNxN775NlXxRZFXZN9HGzNKnqu5eiRISeYuHF9a0pWWrhCf8CvqnpsojB
+	 pZVxjJA8svECyc/K/NqcvvT7PthztBBo3YnqRtq6QP2VVh03U5otg47VzCKKyVgD5w
+	 zog9BapdQazLOSdvIQ2rBbpCMdg8BpyUZXMlUYBhUiW5sJuEYZ1rnhQftItVmVMeBC
+	 W6DoXl5MEo65g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id ECA3F57B97;
+	Sat, 26 Dec 2026 08:28:29 +0000 (UTC)
+From: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>
+To: boris.brezillon@collabora.com, robh@kernel.org, steven.price@arm.com, 
+ adrian.larumbe@collabora.com
+Cc: maarten.lankhorst@linux.intel.com, mripard@kernel.org, 
+ tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+Subject: [PATCH] drm/panfrost: Init coherency features after hw_features
+Date: Sat, 26 Dec 2026 08:28:28 +0000
+Message-Id: <20261226082828.74531-1-iasnezhkov@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,29 +88,106 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798273708; l=4007;
+ i=iasnezhkov@gmail.com; s=mindone2026; h=from:subject:message-id;
+ bh=/30DnU0izhIMFxKE3lO1OaZzfrIyEAQXZ5Kw/OWDxmU=;
+ b=gDfn8KjvwjlP46fFOCkigStrTsygcDIf8bpaVJmsZu5l3Rbe7SL8VcKpufPO//mmoXTzhMqBO
+ yN4x0IZNOL5CLlxzVit4+cVAhUewwqX+69IXx/sTV3Rg7WR3G/Q/PIR
+X-Developer-Key: i=iasnezhkov@gmail.com; a=ed25519;
+ pk=hQgXfiWi4ukk2jh4BHu1vRVhg9BUivo//AFp50AKMag=
+X-Endpoint-Received: by B4 Relay for iasnezhkov@gmail.com/mindone2026 with
+ auth_id=1643
+X-Original-From: Ilia Snezhkov <iasnezhkov@gmail.com>
+Reply-To: iasnezhkov@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 23, 2026 at 07:23:23PM +0000, Mark Brown wrote:
-> 	mtk_btcvsd_snd_set_state(bt, bt_stream, BT_SCO_STATE_IDLE);
-> +	synchronize_irq(bt->irq_id);
-> 	bt_stream->substream = NULL;
-> 	return 0;
-> }
->
-> What stops control writes scheduling more work between the sync and the
-> stream reset?
+From: Ilia Snezhkov <iasnezhkov@gmail.com>
 
-Nothing at the moment. btcvsd_loopback_set() calls
-mtk_btcvsd_snd_set_state() without locking against open/close, and
-clearing loopback puts both tx and rx into BT_SCO_STATE_RUNNING even if
-a stream is closing or already closed.
+panfrost_gpu_init_features() checks HW_FEATURE_COHERENCY_REG before
+matching the model and filling pfdev->features.hw_features. Since
+hw_features is still zeroed, GPU_COHERENCY_FEATURES is never read and
+coherency_features always falls back to BIT(COHERENCY_ACE_LITE).
 
-I already sent v2 [1] dropping patch 1/2, though this close() change
-stayed the same as v2 3/3 and still has that race. In v3 I'll serialize
-open/close/prepare and btcvsd_loopback_set() with a mutex, keep closed
-streams idle when loopback is cleared, and update state directly in
-trigger() instead of calling mtk_btcvsd_snd_set_state().
+On Bifrost and Valhall this breaks full coherency detection (affecting
+selected_coherency and skipping the perfcnt cache flush) and stops the
+Mali-G71 quirk in panfrost_gpu_init_quirks() from matching.
 
-[1] https://lore.kernel.org/r/20261217140017.38344-1-iasnezhkov@gmail.com
+Move the coherency setup after bitmap_from_u64().
 
-Thanks,
-Ilia
+Fixes: 2396d65d94fc ("drm/panfrost: Expose the selected coherency protocol to the UMD")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
+---
+Found while porting panfrost fixes to an out-of-tree driver (assisted
+by Gemini). Apply-checked against drm-misc-next and drm-misc-fixes; not
+runtime-tested on a coherent board.
+
+ drivers/gpu/drm/panfrost/panfrost_gpu.c | 40 ++++++++++++-------------
+ 1 file changed, 20 insertions(+), 20 deletions(-)
+
+diff --git a/drivers/gpu/drm/panfrost/panfrost_gpu.c b/drivers/gpu/drm/panfrost/panfrost_gpu.c
+index 6081b27..12e93e9 100644
+--- a/drivers/gpu/drm/panfrost/panfrost_gpu.c
++++ b/drivers/gpu/drm/panfrost/panfrost_gpu.c
+@@ -267,26 +267,6 @@ static int panfrost_gpu_init_features(struct panfrost_device *pfdev)
+ 	pfdev->features.thread_max_workgroup_sz = gpu_read(pfdev, GPU_THREAD_MAX_WORKGROUP_SIZE);
+ 	pfdev->features.thread_max_barrier_sz = gpu_read(pfdev, GPU_THREAD_MAX_BARRIER_SIZE);
+ 
+-	if (panfrost_has_hw_feature(pfdev, HW_FEATURE_COHERENCY_REG))
+-		pfdev->features.coherency_features = gpu_read(pfdev, GPU_COHERENCY_FEATURES);
+-	else
+-		pfdev->features.coherency_features = BIT(COHERENCY_ACE_LITE);
+-
+-	BUILD_BUG_ON(COHERENCY_ACE_LITE != DRM_PANFROST_GPU_COHERENCY_ACE_LITE);
+-	BUILD_BUG_ON(COHERENCY_ACE != DRM_PANFROST_GPU_COHERENCY_ACE);
+-	BUILD_BUG_ON(COHERENCY_NONE != DRM_PANFROST_GPU_COHERENCY_NONE);
+-
+-	if (!pfdev->coherent) {
+-		pfdev->features.selected_coherency = COHERENCY_NONE;
+-	} else if (pfdev->features.coherency_features & BIT(COHERENCY_ACE)) {
+-		pfdev->features.selected_coherency = COHERENCY_ACE;
+-	} else if (pfdev->features.coherency_features & BIT(COHERENCY_ACE_LITE)) {
+-		pfdev->features.selected_coherency = COHERENCY_ACE_LITE;
+-	} else {
+-		drm_WARN(&pfdev->base, true, "No known coherency protocol supported");
+-		pfdev->features.selected_coherency = COHERENCY_NONE;
+-	}
+-
+ 	pfdev->features.afbc_features = gpu_read(pfdev, GPU_AFBC_FEATURES);
+ 	for (i = 0; i < 4; i++)
+ 		pfdev->features.texture_features[i] = gpu_read(pfdev, GPU_TEXTURE_FEATURES(i));
+@@ -362,6 +342,26 @@ static int panfrost_gpu_init_features(struct panfrost_device *pfdev)
+ 	bitmap_from_u64(pfdev->features.hw_features, hw_feat);
+ 	bitmap_from_u64(pfdev->features.hw_issues, hw_issues);
+ 
++	if (panfrost_has_hw_feature(pfdev, HW_FEATURE_COHERENCY_REG))
++		pfdev->features.coherency_features = gpu_read(pfdev, GPU_COHERENCY_FEATURES);
++	else
++		pfdev->features.coherency_features = BIT(COHERENCY_ACE_LITE);
++
++	BUILD_BUG_ON(COHERENCY_ACE_LITE != DRM_PANFROST_GPU_COHERENCY_ACE_LITE);
++	BUILD_BUG_ON(COHERENCY_ACE != DRM_PANFROST_GPU_COHERENCY_ACE);
++	BUILD_BUG_ON(COHERENCY_NONE != DRM_PANFROST_GPU_COHERENCY_NONE);
++
++	if (!pfdev->coherent) {
++		pfdev->features.selected_coherency = COHERENCY_NONE;
++	} else if (pfdev->features.coherency_features & BIT(COHERENCY_ACE)) {
++		pfdev->features.selected_coherency = COHERENCY_ACE;
++	} else if (pfdev->features.coherency_features & BIT(COHERENCY_ACE_LITE)) {
++		pfdev->features.selected_coherency = COHERENCY_ACE_LITE;
++	} else {
++		drm_WARN(&pfdev->base, true, "No known coherency protocol supported");
++		pfdev->features.selected_coherency = COHERENCY_NONE;
++	}
++
+ 	dev_info(pfdev->base.dev, "mali-%s id 0x%x major 0x%x minor 0x%x status 0x%x",
+ 		 name, gpu_id, major, minor, status);
+ 	dev_info(pfdev->base.dev, "features: %64pb, issues: %64pb",
+-- 
+2.54.0 (Apple Git-157)
+
+
+
